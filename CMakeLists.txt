@@ -101,6 +101,8 @@ add_subdirectory(src/replay)
 add_subdirectory(src/gameplay)
 # d05 2D UI text/glyph atlas; must come after src/render so dg_ui can link dg_render.
 add_subdirectory(src/ui)
+# r22 localization (<->) font atlas runtime integration; needs dg_text, dg_ui and dg_boot_sequence.
+add_subdirectory(src/loc_ui)
 add_subdirectory(src/slice)
 
 if(DG_BUILD_TESTS)
@@ -111,6 +113,7 @@ if(DG_BUILD_TESTS)
   add_subdirectory(tests/slice)
   add_subdirectory(tests/gameplay)
   add_subdirectory(tests/text)
+  add_subdirectory(tests/loc_ui)
   add_subdirectory(tests/replay)
   add_subdirectory(tests/avsync)
 endif()
