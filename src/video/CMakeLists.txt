@@ -6,13 +6,26 @@
 #   DG_VIDEO_PS4_ORBIS=ON  compiles the OpenOrbis VideoOut / direct-memory
 #                          bindings (ps4_videoout_orbis.cpp). Requires
 #                          DG_OPENORBIS_INCLUDE_DIR (contains orbis/VideoOut.h).
+#                          Defaults ON for PS4 targets configured with the
+#                          OpenOrbis toolchain file (PS4_TOOLCHAIN/include has
+#                          orbis/VideoOut.h), matching the platform/audio/input
+#                          PS4 backend auto-selection; stays OFF on host builds.
 #   DG_VIDEO_ENABLE_FFMPEG=ON
 #                          compiles the FFmpeg software decode hook
 #                          (ps4_ffmpeg_hook.cpp). Requires
 #                          DG_FFMPEG_INCLUDE_DIR and DG_FFMPEG_LIBRARY_DIR (plus
 #                          DG_FFMPEG_EXTRA_LINK_LIBRARIES for static FFmpeg).
+set(_dg_video_ps4_orbis_default OFF)
+if(CMAKE_SYSTEM_NAME STREQUAL "Orbis" OR CMAKE_SYSTEM_NAME STREQUAL "PS4" OR DG_TARGET_PS4)
+  if((PS4_TOOLCHAIN AND EXISTS "${PS4_TOOLCHAIN}/include/orbis/VideoOut.h") OR
+     (DEFINED ENV{OO_PS4_TOOLCHAIN} AND EXISTS "$ENV{OO_PS4_TOOLCHAIN}/include/orbis/VideoOut.h") OR
+     (OPENORBIS_INCLUDE_DIR AND EXISTS "${OPENORBIS_INCLUDE_DIR}/orbis/VideoOut.h") OR
+     (DG_OPENORBIS_INCLUDE_DIR AND EXISTS "${DG_OPENORBIS_INCLUDE_DIR}/orbis/VideoOut.h"))
+    set(_dg_video_ps4_orbis_default ON)
+  endif()
+endif()
 option(DG_VIDEO_PS4_ORBIS
-       "Compile the OpenOrbis VideoOut/direct-memory bindings" OFF)
+       "Compile the OpenOrbis VideoOut/direct-memory bindings" ${_dg_video_ps4_orbis_default})
 set(DG_OPENORBIS_INCLUDE_DIR "" CACHE PATH
     "OpenOrbis include/ directory (contains orbis/VideoOut.h)")
 option(DG_VIDEO_ENABLE_FFMPEG
@@ -56,7 +69,14 @@ endif()
 if (DG_VIDEO_PS4_ORBIS)
   find_path(DG_OPENORBIS_VIDEOOUT_HEADER
     NAMES VideoOut.h
-    HINTS "${DG_OPENORBIS_INCLUDE_DIR}" "$ENV{OPENORBIS_INCLUDE_DIR}"
+    HINTS
+      "${DG_OPENORBIS_INCLUDE_DIR}"
+      "${OPENORBIS_INCLUDE_DIR}"
+      "${PS4_TOOLCHAIN}/include"
+      "$ENV{DG_OPENORBIS_INCLUDE_DIR}"
+      "$ENV{OPENORBIS_INCLUDE_DIR}"
+      "$ENV{OO_PS4_TOOLCHAIN}/include"
+      "$ENV{OPENORBIS_ROOT}/include"
     PATH_SUFFIXES orbis)
   if (NOT DG_OPENORBIS_VIDEOOUT_HEADER)
     message(FATAL_ERROR
@@ -67,6 +87,12 @@ if (DG_VIDEO_PS4_ORBIS)
   target_sources(dg_video PRIVATE ps4_videoout_orbis.cpp)
   target_compile_definitions(dg_video PRIVATE DG_VIDEO_PS4_ORBIS=1)
   target_include_directories(dg_video SYSTEM PRIVATE "${_dg_orbis_include_root}")
+  if(CMAKE_SYSTEM_NAME STREQUAL "Orbis" OR CMAKE_SYSTEM_NAME STREQUAL "PS4" OR DG_TARGET_PS4)
+    # ps4_videoout_orbis.cpp calls sceVideoOut* and sceGnmSubmitDone; link the
+    # OpenOrbis stub libraries so PS4 executables that pull the bindings in
+    # resolve them (mirrors dg_audio's SceAudioOut and dg_input's ScePad).
+    target_link_libraries(dg_video PUBLIC SceVideoOut SceGnmDriver)
+  endif()
   message(STATUS "dg_video: OpenOrbis VideoOut backend enabled (${_dg_orbis_include_root})")
 endif()
 
