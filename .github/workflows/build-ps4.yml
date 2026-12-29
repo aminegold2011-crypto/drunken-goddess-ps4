@@ -57,6 +57,12 @@ env:
   LIBSSL11_DEB_URL: "https://archive.ubuntu.com/ubuntu/pool/main/o/openssl/libssl1.1_1.1.0g-2ubuntu4_amd64.deb"
   LIBSSL11_DEB_SHA256: "82e424d50e144320319414a1964d3a980abde4bc39fc7d8c2885819328cb5cb4"
   LIBSSL11_ROOT: "/opt/pacbrew/ps4/libssl1.1"
+  # Pinned Khronos glslang release used to compile GLSL -> SPIR-V before PSBC
+  # emits the PS4 GNM .sb files (sha256 verified by install-glslang-ci.sh).
+  GLSLANG_VERSION: "16.7.0"
+  GLSLANG_SHA256: "d0b5b4e5c49555481787cbe609dc1852e5b3c2c077d2ff2c1c1286f2d8697b9c"
+  GLSLANG_URL: "https://github.com/KhronosGroup/glslang/releases/download/16.7.0/glslang-16.7.0-linux-x86_64-release.tar.gz"
+  GLSLANG_ROOT: "/opt/pacbrew/ps4/glslang-16.7.0"
   PS4_OUT_DIR: "${{ github.workspace }}/artifacts"
 
 jobs:

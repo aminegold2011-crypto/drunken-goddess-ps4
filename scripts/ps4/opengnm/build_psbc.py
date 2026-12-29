@@ -253,9 +253,12 @@ def generate_codegen(
         # `generated` target itself only runs the in-tree Python generators.
         env["OO_PS4_TOOLCHAIN"] = str(work_dir / "openorbis-dummy")
 
+    # Make on Windows drives recipes through sh, which strips backslashes from
+    # an absolute C:\... path; forward slashes work in both sh and Windows.
+    make_python = python_exe.replace("\\", "/") if os.name == "nt" else python_exe
     log("running `make -f Makefile.orbis generated` (17 Mesa codegen outputs)")
     run(
-        [make_exe, "-f", "Makefile.orbis", "generated", f"PYTHON={python_exe}"],
+        [make_exe, "-f", "Makefile.orbis", "generated", f"PYTHON={make_python}"],
         cwd=source_root,
         env=env,
     )
@@ -372,6 +375,10 @@ def write_config_mak(
         "-Icmd/psbc",
         "-Iinclude/mesa",
         "-D_XOPEN_SOURCE=500",
+        # glibc only exposes pthread_barrier_t / pthread_getcpuclockid with
+        # POSIX.1-2001 or GNU feature macros; SUSv2 (_XOPEN_SOURCE=500) alone
+        # is not enough (clang-18 + glibc 2.39 in CI fails on u_thread.h).
+        *([] if is_windows else ["-D_GNU_SOURCE"]),
         "-DUTIL_ARCH_LITTLE_ENDIAN=1",
         "-DUTIL_ARCH_BIG_ENDIAN=0",
         "-DHAVE_STRUCT_TIMESPEC=1",
