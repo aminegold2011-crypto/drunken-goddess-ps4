@@ -1,0 +1,89 @@
+{
+  "entries": [
+    {
+      "format": "json",
+      "meta": {
+        "dataset": "input_map",
+        "encoding": "utf-8",
+        "schema": "dg.config.input_map/1"
+      },
+      "note": "Runtime input bindings, DS4/OpenOrbis mapping, deadzones and modifiers",
+      "path": "data/config/input_map",
+      "priority": 12,
+      "raw_size": 241039,
+      "residency": "resident",
+      "sha256": "921df85c01d7d4668b64dd7e9a536cd2a2bf80943e938363af91b0e05769e520",
+      "source": "data/config/input_map.json",
+      "type": "data"
+    },
+    {
+      "format": "json",
+      "meta": {
+        "dataset": "audio_cues",
+        "encoding": "utf-8",
+        "schema": "dg.config.audio_cues/1"
+      },
+      "note": "Audio cue manifest linked to canonical and predicted x02 asset IDs",
+      "path": "data/config/audio_cues",
+      "priority": 24,
+      "raw_size": 416091,
+      "residency": "preload",
+      "sha256": "ae35f9d0b7a079b95b5d59064d9eaa158209938b4bf5273310e4dcf28905a730",
+      "source": "data/config/audio_cues.json",
+      "type": "data"
+    },
+    {
+      "format": "json",
+      "meta": {
+        "dataset": "boot_config",
+        "encoding": "utf-8",
+        "schema": "dg.config.boot_config/1"
+      },
+      "note": "Boot flow config: maps, languages, logo variants, timings, switches, events",
+      "path": "data/config/boot_config",
+      "priority": 0,
+      "raw_size": 25243,
+      "residency": "resident",
+      "sha256": "024c80ae72d6ee0a9e635c255418f9bfc6be3ff97d692f8294008ec2dcbf8f23",
+      "source": "data/config/boot_config.json",
+      "type": "data"
+    },
+    {
+      "format": "json",
+      "meta": {
+        "dataset": "save_schema",
+        "encoding": "utf-8",
+        "schema": "dg.config.save_schema/1"
+      },
+      "note": "DGRS envelope, save paths, settings/profile/challenge/system/achievements schemas and defaults",
+      "path": "data/config/save_schema",
+      "priority": 8,
+      "raw_size": 46310,
+      "residency": "resident",
+      "sha256": "569ae5e2b0a7297cbfa765773616a076e0b379bad3adafe72d356b132e63d7c9",
+      "source": "data/config/save_schema.json",
+      "type": "data"
+    },
+    {
+      "format": "json",
+      "meta": {
+        "dataset": "replay_version",
+        "encoding": "utf-8",
+        "schema": "dg.config.replay_version/1"
+      },
+      "note": "Replay format/version constants, limits and canonical JSON/binary layout metadata",
+      "path": "data/config/replay_version",
+      "priority": 96,
+      "raw_size": 13496,
+      "residency": "ondemand",
+      "sha256": "cdc5b9d2d66271606376060c10b17f93948fbc67aaa640feeabaf42084e50d31",
+      "source": "data/config/replay_version.json",
+      "type": "data"
+    }
+  ],
+  "generated_utc": "2026-12-29T00:00:00Z",
+  "notes": "Compiled runtime config/data bundles (task x11); payloads are clean-room JSON under data/config/. Build with tools/assets/build_manifest.py.",
+  "producer": "x11-config/1.0",
+  "schema": "dg.asset-fragment/1",
+  "source_root": "../.."
+}
