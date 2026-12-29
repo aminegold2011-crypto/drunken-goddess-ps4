@@ -32,6 +32,7 @@ endif()
 
 set(_dg_platform_sources
   platform.cpp
+  file.cpp
   timer.cpp
   paths.cpp
   library.cpp
@@ -42,6 +43,7 @@ set(_dg_platform_sources
 if(_dg_platform STREQUAL "windows")
   list(APPEND _dg_platform_sources
     platform_win32.cpp
+    file_win32.cpp
     timer_win32.cpp
     paths_win32.cpp
     thread_win32.cpp
@@ -52,6 +54,7 @@ if(_dg_platform STREQUAL "windows")
 elseif(_dg_platform STREQUAL "linux")
   list(APPEND _dg_platform_sources
     platform_linux.cpp
+    file_linux.cpp
     timer_linux.cpp
     paths_linux.cpp
     thread_linux.cpp
@@ -62,6 +65,7 @@ elseif(_dg_platform STREQUAL "linux")
 else()
   list(APPEND _dg_platform_sources
     platform_ps4.cpp
+    file_ps4.cpp
     timer_ps4.cpp
     paths_ps4.cpp
     thread_ps4.cpp
@@ -106,15 +110,67 @@ elseif(_dg_platform STREQUAL "linux")
     target_compile_definitions(dg_platform PRIVATE DG_PLATFORM_HAVE_X11=0)
   endif()
 else()
-  # PS4 stub configuration.  This can be selected on a host (for compile
-  # checking) with -DDG_PLATFORM_TARGET=ps4.
+  # PS4 configuration.  A real PS4 target (CMAKE_SYSTEM_NAME Orbis/PS4, set by
+  # cmake/toolchains/ps4.cmake) compiles the *_ps4.cpp files against the
+  # OpenOrbis libkernel headers and requires them to be present.  Selecting
+  # -DDG_PLATFORM_TARGET=ps4 on a Windows/Linux host is a compile-check mode:
+  # it uses the same PS4 code paths with standard-library fallbacks
+  # (DG_PLATFORM_PS4_SDK=0) unless OpenOrbis headers are supplied explicitly.
   target_compile_definitions(dg_platform PUBLIC
     DG_PLATFORM_WINDOWS=0 DG_PLATFORM_LINUX=0 DG_PLATFORM_PS4=1)
+  # OpenOrbis's C headers hide declarations such as nanosleep() and locale_t
+  # under strict ANSI modes (-std=c++XX defines __STRICT_ANSI__), which breaks
+  # libc++ headers used by the platform sources.  Build the PS4 target with
+  # GNU language extensions (-std=gnu++XX) even if the parent project sets
+  # CMAKE_CXX_EXTENSIONS OFF (the top-level runtime does).
+  set_property(TARGET dg_platform PROPERTY CXX_EXTENSIONS ON)
+
+  set(_dg_ps4_device_target FALSE)
+  if(CMAKE_SYSTEM_NAME STREQUAL "Orbis" OR CMAKE_SYSTEM_NAME STREQUAL "PS4")
+    set(_dg_ps4_device_target TRUE)
+  endif()
+
+  # Optional override: a directory containing orbis/libkernel.h (or the
+  # OpenOrbis root that contains include/orbis/libkernel.h).
+  set(DG_PLATFORM_PS4_SDK_INCLUDE_DIR "" CACHE PATH
+    "OpenOrbis include directory containing orbis/libkernel.h for PS4 builds")
+  set(_dg_ps4_sdk_include "")
+  if(DG_PLATFORM_PS4_SDK_INCLUDE_DIR)
+    if(EXISTS "${DG_PLATFORM_PS4_SDK_INCLUDE_DIR}/orbis/libkernel.h")
+      set(_dg_ps4_sdk_include "${DG_PLATFORM_PS4_SDK_INCLUDE_DIR}")
+    elseif(EXISTS "${DG_PLATFORM_PS4_SDK_INCLUDE_DIR}/include/orbis/libkernel.h")
+      set(_dg_ps4_sdk_include "${DG_PLATFORM_PS4_SDK_INCLUDE_DIR}/include")
+    endif()
+  endif()
+  if(NOT _dg_ps4_sdk_include AND PS4_TOOLCHAIN)
+    if(EXISTS "${PS4_TOOLCHAIN}/include/orbis/libkernel.h")
+      set(_dg_ps4_sdk_include "${PS4_TOOLCHAIN}/include")
+    endif()
+  endif()
+  if(NOT _dg_ps4_sdk_include)
+    if(_dg_ps4_device_target)
+      message(FATAL_ERROR
+        "dg::platform: PS4 target requires OpenOrbis headers (orbis/libkernel.h). "
+        "Configure with cmake/toolchains/ps4.cmake and -DPS4_TOOLCHAIN=<root>, "
+        "or pass -DDG_PLATFORM_PS4_SDK_INCLUDE_DIR=<dir>.")
+    endif()
+    target_compile_definitions(dg_platform PRIVATE DG_PLATFORM_PS4_SDK=0)
+    message(STATUS
+      "dg::platform: PS4 host compile-check build (OpenOrbis headers not found; using standard-library fallbacks)")
+  else()
+    file(TO_CMAKE_PATH "${_dg_ps4_sdk_include}" _dg_ps4_sdk_include)
+    set(DG_PLATFORM_PS4_SDK_INCLUDE_DIR "${_dg_ps4_sdk_include}" CACHE PATH
+      "OpenOrbis include directory containing orbis/libkernel.h for PS4 builds" FORCE)
+    target_compile_definitions(dg_platform PRIVATE DG_PLATFORM_PS4_SDK=1)
+    target_include_directories(dg_platform SYSTEM PUBLIC "${_dg_ps4_sdk_include}")
+    message(STATUS
+      "dg::platform: PS4 backend using OpenOrbis headers from ${_dg_ps4_sdk_include}")
+  endif()
 endif()
 
 if(DG_PLATFORM_BUILD_TESTS)
   if(_dg_platform STREQUAL "ps4")
-    message(STATUS "dg::platform: PS4 stub selected; host unit tests are not built")
+    message(STATUS "dg::platform: PS4 target selected; host unit tests are not built")
   elseif(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/../../tests/platform/CMakeLists.txt")
     if(DG_PLATFORM_STANDALONE)
       enable_testing()
