@@ -2,6 +2,7 @@
 // All strings used here are synthetic (not original game text).
 #include <algorithm>
 #include <cstddef>
+#include <cstdint>
 #include <exception>
 #include <fstream>
 #include <iostream>
@@ -29,6 +30,14 @@ int g_failures = 0;
 void record_failure(const char* file, int line, const std::string& message) {
   ++g_failures;
   std::cout << "  FAIL " << file << ":" << line << ": " << message << "\n";
+}
+
+// ostream has no char32_t overload in C++20 (and MinGW libstdc++ deletes it),
+// so format code points explicitly when a failing check prints them.
+inline std::string show(char32_t value) {
+  std::ostringstream os;
+  os << "U+" << std::hex << static_cast<std::uint32_t>(value);
+  return os.str();
 }
 
 template <typename T>
