@@ -2,6 +2,7 @@
 
 #include <cerrno>
 #include <climits>
+#include <cstdio>
 #include <cstring>
 
 #ifdef _WIN32
@@ -370,7 +371,7 @@ Result<void> atomic_write_file(const std::string& path, const std::string& bytes
         return Result<void>::failure(ErrorCode::IoError,
                                      posix_error("atomic_write_file: close failed: " + tmp, e));
     }
-    if (::rename(tmp.c_str(), path.c_str()) != 0) {
+    if (std::rename(tmp.c_str(), path.c_str()) != 0) {
         int e = errno;
         ::unlink(tmp.c_str());
         return Result<void>::failure(
@@ -415,7 +416,7 @@ Result<void> rename_replace(const std::string& from, const std::string& to) {
     }
     return Result<void>::success();
 #else
-    if (::rename(from.c_str(), to.c_str()) != 0) {
+    if (std::rename(from.c_str(), to.c_str()) != 0) {
         int e = errno;
         ErrorCode code = (e == ENOENT || e == ENOTDIR) ? ErrorCode::NotFound : ErrorCode::IoError;
         return Result<void>::failure(code, posix_error("rename failed: " + from + " -> " + to, e));

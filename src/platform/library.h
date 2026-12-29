@@ -1,4 +1,5 @@
-// Dynamic library loading (LoadLibrary on Windows, dlopen on Linux, stub on PS4).
+// Dynamic library loading (LoadLibrary on Windows, dlopen on Linux, PRX modules
+// via sceKernelLoadStartModule on PS4).
 #pragma once
 
 #include <string>
@@ -38,7 +39,7 @@ class DynamicLibrary {
   const std::string& path() const noexcept { return path_; }
 
   // Platform shared-library conventions (compile-time target).
-  // Windows: ".dll"; Linux: ".so"; PS4 stub: ".prx" (TODO verify).
+  // Windows: ".dll"; Linux: ".so"; PS4: ".prx" (OpenOrbis relocatable module).
   static const char* defaultSuffix() noexcept;
 
   // Windows: "<baseName>.dll"; Linux: "lib<baseName>.so"; PS4: "lib<baseName>.prx".

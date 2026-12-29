@@ -21,7 +21,10 @@
 #endif
 
 #include "dg/save/codec.hpp"
+#include "dg/save/dgrs.hpp"
 #include "dg/save/error.hpp"
+#include "dg/save/game_user_settings.hpp"
+#include "dg/save/gameplay.hpp"
 #include "dg/save/json.hpp"
 #include "dg/save/paths.hpp"
 #include "dg/save/save_io.hpp"
@@ -1295,6 +1298,1423 @@ TEST_CASE(PathsDefaultsAndEnvOverride) {
     }
 }
 
+// ---------------------------------------------------------------------------
+// r04: DGRS envelope, b08-reconciled settings/gameplay schemas and stores
+// ---------------------------------------------------------------------------
+
+uint16_t test_u16_at(const std::string& bytes, size_t off) {
+    return static_cast<uint16_t>(static_cast<unsigned char>(bytes[off]) |
+                                 (static_cast<unsigned char>(bytes[off + 1]) << 8));
+}
+
+uint32_t test_u32_at(const std::string& bytes, size_t off) {
+    return static_cast<uint32_t>(static_cast<unsigned char>(bytes[off])) |
+           (static_cast<uint32_t>(static_cast<unsigned char>(bytes[off + 1])) << 8) |
+           (static_cast<uint32_t>(static_cast<unsigned char>(bytes[off + 2])) << 16) |
+           (static_cast<uint32_t>(static_cast<unsigned char>(bytes[off + 3])) << 24);
+}
+
+void test_put_u16(std::string& out, uint16_t v) {
+    out.push_back(static_cast<char>(v & 0xFFu));
+    out.push_back(static_cast<char>((v >> 8) & 0xFFu));
+}
+
+void test_put_u32(std::string& out, uint32_t v) {
+    out.push_back(static_cast<char>(v & 0xFFu));
+    out.push_back(static_cast<char>((v >> 8) & 0xFFu));
+    out.push_back(static_cast<char>((v >> 16) & 0xFFu));
+    out.push_back(static_cast<char>((v >> 24) & 0xFFu));
+}
+
+std::string test_dgrs_frame(const std::string& body, uint16_t env_version,
+                            uint16_t encoding, uint32_t length_override, bool bad_crc,
+                            bool bad_sha, bool raw_crc) {
+    std::string out;
+    out.append(kDgrsMagic, 4);
+    test_put_u16(out, env_version);
+    test_put_u16(out, encoding);
+    test_put_u32(out, length_override);
+    uint32_t crc = raw_crc ? 0u : crc32_ieee(body);
+    if (bad_crc) crc ^= 0x1u;
+    test_put_u32(out, crc);
+    auto sha = sha256_bytes(body);
+    if (bad_sha) sha[0] = static_cast<uint8_t>(sha[0] ^ 0x01u);
+    out.append(reinterpret_cast<const char*>(sha.data()), sha.size());
+    out.append(body);
+    return out;
+}
+
+TEST_CASE(DgrsEnvelopeVectorsAndRoundTrip) {
+    CHECK_EQ(crc32_ieee(""), static_cast<uint32_t>(0u));
+    CHECK_EQ(crc32_ieee("123456789"), static_cast<uint32_t>(0xCBF43926u));
+    CHECK_EQ(crc32_ieee("The quick brown fox jumps over the lazy dog"),
+             static_cast<uint32_t>(0x414FA339u));
+
+    CHECK_EQ(sha256_hex(""),
+             std::string("e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"));
+    CHECK_EQ(sha256_hex("abc"),
+             std::string("ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"));
+    auto sha = sha256_bytes("abc");
+    CHECK_EQ(bytes_to_hex(std::string_view(reinterpret_cast<const char*>(sha.data()), sha.size())),
+             sha256_hex("abc"));
+
+    Json payload = Json::object();
+    payload.set("alpha", 1);
+    payload.set("name", std::string("dgrs"));
+    auto encoded = encode_dgrs(payload, false);
+    CHECK(encoded.ok());
+    if (!encoded.ok()) return;
+    const std::string& bytes = encoded.value();
+    CHECK(bytes.size() > kDgrsHeaderSize);
+    CHECK_EQ(bytes.substr(0, 4), std::string("DGRS"));
+    CHECK_EQ(test_u16_at(bytes, 4), static_cast<uint16_t>(1));
+    CHECK_EQ(test_u16_at(bytes, 6), static_cast<uint16_t>(1));
+    const std::string body = bytes.substr(kDgrsHeaderSize);
+    CHECK_EQ(test_u32_at(bytes, 8), static_cast<uint32_t>(body.size()));
+    CHECK_EQ(test_u32_at(bytes, 12), crc32_ieee(body));
+    CHECK_EQ(bytes_to_hex(std::string_view(bytes.data() + 16, 32)), sha256_hex(body));
+
+    auto decoded = decode_dgrs(bytes);
+    CHECK(decoded.ok());
+    if (decoded.ok()) {
+        CHECK_EQ(decoded.value().envelope_version, static_cast<uint16_t>(1));
+        CHECK_EQ(decoded.value().payload_encoding, static_cast<uint16_t>(1));
+        CHECK_EQ(decoded.value().payload_crc32, crc32_ieee(body));
+        CHECK_EQ(decoded.value().payload_sha256_hex, sha256_hex(body));
+        CHECK(decoded.value().payload.is_object());
+        CHECK(decoded.value().payload.find("alpha") != nullptr);
+        CHECK_EQ(decoded.value().payload.find("alpha")->as_int(), static_cast<int64_t>(1));
+        CHECK_EQ(decoded.value().payload.find("name")->as_string(), std::string("dgrs"));
+    }
+
+    // Non-object payloads are rejected by the encoder.
+    auto bad_payload = encode_dgrs(Json::array(), false);
+    CHECK(!bad_payload.ok());
+    CHECK(bad_payload.error().code == ErrorCode::InvalidEnvelope);
+    auto scalar_payload = encode_dgrs(Json(std::string("x")), false);
+    CHECK(!scalar_payload.ok());
+
+    // Every proper prefix of a valid file is rejected.
+    CHECK(decode_dgrs(bytes.substr(0, kDgrsHeaderSize - 1)).ok() == false);
+    for (size_t len = 0; len < bytes.size(); ++len) {
+        if (decode_dgrs(bytes.substr(0, len)).ok()) {
+            CHECK_MSG(false, "prefix accepted");
+            break;
+        }
+    }
+    CHECK(decode_dgrs(bytes + "x").ok() == false);  // trailing byte rejected
+
+    // Header corruption cases.
+    {
+        std::string b = bytes;
+        b[0] = 'X';
+        auto r = decode_dgrs(b);
+        CHECK(!r.ok());
+        if (!r.ok()) CHECK(r.error().code == ErrorCode::InvalidEnvelope);
+    }
+    {
+        std::string b = bytes;
+        b[4] = static_cast<char>(kDgrsEnvelopeVersion + 1);
+        auto r = decode_dgrs(b);
+        CHECK(!r.ok());
+        if (!r.ok()) CHECK(r.error().code == ErrorCode::UnsupportedVersion);
+    }
+    {
+        std::string b = bytes;
+        b[6] = 9;
+        auto r = decode_dgrs(b);
+        CHECK(!r.ok());
+        if (!r.ok()) CHECK(r.error().code == ErrorCode::InvalidEnvelope);
+    }
+    {
+        std::string b = bytes;
+        b[8] = static_cast<char>(b[8] + 1);  // wrong length
+        auto r = decode_dgrs(b);
+        CHECK(!r.ok());
+        if (!r.ok()) CHECK(r.error().code == ErrorCode::ParseError);
+    }
+    {
+        std::string b = bytes;
+        b[12] = static_cast<char>(b[12] ^ 0x01);  // wrong CRC
+        auto r = decode_dgrs(b);
+        CHECK(!r.ok());
+        if (!r.ok()) CHECK(r.error().code == ErrorCode::ChecksumMismatch);
+    }
+    {
+        std::string b = bytes;
+        b[16] = static_cast<char>(b[16] ^ 0x01);  // wrong SHA-256
+        auto r = decode_dgrs(b);
+        CHECK(!r.ok());
+        if (!r.ok()) CHECK(r.error().code == ErrorCode::ChecksumMismatch);
+    }
+    {
+        std::string b = bytes;
+        b[b.size() - 1] = static_cast<char>(b[b.size() - 1] ^ 0x01);  // flipped body byte
+        auto r = decode_dgrs(b);
+        CHECK(!r.ok());
+        if (!r.ok()) CHECK(r.error().code == ErrorCode::ChecksumMismatch);
+    }
+
+    // Declared oversize payload rejected via header before allocation.
+    {
+        std::string b = test_dgrs_frame("{}", 1, 1, kDgrsMaxPayloadBytes + 1, false, false,
+                                        true);
+        auto r = decode_dgrs(b);
+        CHECK(!r.ok());
+        if (!r.ok()) CHECK(r.error().code == ErrorCode::InvalidEnvelope);
+    }
+    // Valid frame with non-JSON payload body -> ParseError.
+    {
+        std::string b = test_dgrs_frame("not json", 1, 1, 8, false, false, false);
+        auto r = decode_dgrs(b);
+        CHECK(!r.ok());
+        if (!r.ok()) CHECK(r.error().code == ErrorCode::ParseError);
+    }
+}
+
+TEST_CASE(DgrsCodecMigrationsAndVersioning) {
+    auto failing_validator = [](const Json& payload, std::string& error) {
+        const Json* v = payload.find("value");
+        if (!v || !v->is_integer()) {
+            error = "value must be an integer";
+            return false;
+        }
+        return true;
+    };
+    DgrsCodec codec("demo", 2, failing_validator);
+    CHECK_EQ(codec.name(), std::string("demo"));
+    CHECK_EQ(codec.current_version(), 2);
+    CHECK(!codec.has_migration(1));
+    CHECK(!codec.register_migration(2, [](Json&, std::string&) { return true; }));
+    CHECK(!codec.register_migration(0, [](Json&, std::string&) { return true; }));
+    CHECK(codec.register_migration(1, [](Json& payload, std::string& error) {
+        const Json* old = payload.find("oldValue");
+        if (!old || !old->is_integer()) {
+            error = "oldValue missing";
+            return false;
+        }
+        payload.set("value", old->as_int() * 2);
+        return true;
+    }));
+    CHECK(codec.has_migration(1));
+
+    Json current = Json::object();
+    current.set("value", 7);
+    auto enc = codec.encode(current, false);
+    CHECK(enc.ok());
+    if (enc.ok()) {
+        auto raw = decode_dgrs(enc.value());
+        CHECK(raw.ok());
+        if (raw.ok()) {
+            const Json* sv = raw.value().payload.find("schemaVersion");
+            CHECK(sv != nullptr && sv->is_integer() && sv->as_int() == 2);
+        }
+        auto dec = codec.decode(enc.value());
+        CHECK(dec.ok());
+        if (dec.ok()) CHECK_EQ(dec.value().find("value")->as_int(), static_cast<int64_t>(7));
+    }
+
+    // Explicit mismatching schemaVersion rejected on encode.
+    Json wrong = Json::object();
+    wrong.set("value", 1);
+    wrong.set("schemaVersion", 1);
+    auto bad = codec.encode(wrong, false);
+    CHECK(!bad.ok());
+    if (!bad.ok()) CHECK(bad.error().code == ErrorCode::ValidationFailed);
+
+    // Validation failure on encode.
+    Json invalid = Json::object();
+    invalid.set("value", std::string("not-int"));
+    auto inv = codec.encode(invalid, false);
+    CHECK(!inv.ok());
+    if (!inv.ok()) CHECK(inv.error().code == ErrorCode::ValidationFailed);
+
+    // v1 payload migrates to v2 via decode.
+    Json legacy = Json::object();
+    legacy.set("schemaVersion", 1);
+    legacy.set("oldValue", 21);
+    auto legacy_bytes = encode_dgrs(legacy, false);
+    CHECK(legacy_bytes.ok());
+    if (legacy_bytes.ok()) {
+        auto dec = codec.decode(legacy_bytes.value());
+        CHECK(dec.ok());
+        if (dec.ok()) {
+            CHECK_EQ(dec.value().find("value")->as_int(), static_cast<int64_t>(42));
+            CHECK_EQ(dec.value().find("schemaVersion")->as_int(), static_cast<int64_t>(2));
+        }
+    }
+
+    // Newer payload schemaVersion -> UnsupportedVersion.
+    Json newer = Json::object();
+    newer.set("schemaVersion", 3);
+    newer.set("value", 1);
+    auto newer_bytes = encode_dgrs(newer, false);
+    CHECK(newer_bytes.ok());
+    if (newer_bytes.ok()) {
+        auto dec = codec.decode(newer_bytes.value());
+        CHECK(!dec.ok());
+        if (!dec.ok()) CHECK(dec.error().code == ErrorCode::UnsupportedVersion);
+    }
+
+    // Missing schemaVersion -> InvalidEnvelope.
+    Json no_version = Json::object();
+    no_version.set("value", 1);
+    auto no_version_bytes = encode_dgrs(no_version, false);
+    CHECK(no_version_bytes.ok());
+    if (no_version_bytes.ok()) {
+        auto dec = codec.decode(no_version_bytes.value());
+        CHECK(!dec.ok());
+        if (!dec.ok()) CHECK(dec.error().code == ErrorCode::InvalidEnvelope);
+    }
+
+    // Missing migration -> MigrationMissing; failing migration -> MigrationFailed.
+    DgrsCodec v3("demo3", 3, failing_validator);
+    CHECK(v3.register_migration(2, [](Json&, std::string&) { return true; }));
+    auto missing = v3.decode(legacy_bytes.ok() ? legacy_bytes.value() : std::string());
+    CHECK(!missing.ok());
+    if (!missing.ok()) CHECK(missing.error().code == ErrorCode::MigrationMissing);
+
+    DgrsCodec bad_mig("demo_bad", 2, failing_validator);
+    CHECK(bad_mig.register_migration(1, [](Json&, std::string& error) {
+        error = "boom";
+        return false;
+    }));
+    if (legacy_bytes.ok()) {
+        auto r = bad_mig.decode(legacy_bytes.value());
+        CHECK(!r.ok());
+        if (!r.ok()) CHECK(r.error().code == ErrorCode::MigrationFailed);
+    }
+}
+
+TEST_CASE(DgrsStoreRoundTripBackupRecoveryAndNewerUntouched) {
+    TempDir dir;
+    const std::string path = dir.file("save/profile.sav");
+    DgrsCodec codec("demo", 1, [](const Json& payload, std::string& error) {
+        const Json* v = payload.find("level");
+        if (!v || !v->is_integer() || v->as_int() < 0) {
+            error = "level must be a non-negative integer";
+            return false;
+        }
+        return true;
+    });
+    DgrsStore store(codec, path);
+    CHECK_EQ(store.primary_path(), path);
+    CHECK_EQ(store.backup_path(), path + ".bak");
+    CHECK_EQ(store.quarantine_path(), path + ".corrupt");
+
+    Json defaults = Json::object();
+    defaults.set("level", 0);
+
+    auto missing = store.load(defaults);
+    CHECK(missing.status == LoadStatus::DefaultsFileMissing);
+    CHECK(missing.used_defaults);
+    CHECK_EQ(missing.payload.find("level")->as_int(), static_cast<int64_t>(0));
+
+    Json one = Json::object();
+    one.set("level", 1);
+    CHECK(store.save(one).ok());
+    auto raw_one = read_file(path);
+    CHECK(raw_one.ok());
+    if (raw_one.ok()) CHECK(raw_one.bytes.compare(0, 4, "DGRS") == 0);
+
+    Json two = Json::object();
+    two.set("level", 2);
+    CHECK(store.save(two).ok());
+    auto bak = read_file(path + ".bak");
+    CHECK(bak.ok());
+    if (bak.ok() && raw_one.ok()) CHECK_EQ(bak.bytes, raw_one.bytes);
+
+    auto loaded = store.load(defaults);
+    CHECK(loaded.status == LoadStatus::Loaded);
+    CHECK(!loaded.used_defaults);
+    CHECK_EQ(loaded.payload.find("level")->as_int(), static_cast<int64_t>(2));
+
+    // Invalid payload rejected without touching files.
+    Json invalid = Json::object();
+    invalid.set("level", -5);
+    auto bad_save = store.save(invalid);
+    CHECK(!bad_save.ok());
+    if (!bad_save.ok()) CHECK(bad_save.error().code == ErrorCode::ValidationFailed);
+    auto still = store.load(defaults);
+    CHECK_EQ(still.payload.find("level")->as_int(), static_cast<int64_t>(2));
+
+    // Corrupt primary -> recovered from backup (level 1) and primary rewritten.
+    CHECK(atomic_write_file(path, std::string("garbage-not-dgrs")).ok());
+    auto recovered = store.load(defaults);
+    CHECK(recovered.status == LoadStatus::RecoveredFromBackup);
+    CHECK(!recovered.used_defaults);
+    CHECK_EQ(recovered.payload.find("level")->as_int(), static_cast<int64_t>(1));
+    CHECK(path_exists(path + ".corrupt"));
+    CHECK(path_exists(path));
+    auto rewritten = read_file(path);
+    CHECK(rewritten.ok());
+    if (rewritten.ok()) CHECK(rewritten.bytes.compare(0, 4, "DGRS") == 0);
+
+    // Corrupt primary + corrupt backup -> quarantined, defaults returned.
+    CHECK(atomic_write_file(path, std::string("bad-primary")).ok());
+    CHECK(atomic_write_file(path + ".bak", std::string("bad-backup")).ok());
+    auto double_corrupt = store.load(defaults);
+    CHECK(double_corrupt.status == LoadStatus::DefaultsAfterCorruption);
+    CHECK(double_corrupt.used_defaults);
+    CHECK_EQ(double_corrupt.payload.find("level")->as_int(), static_cast<int64_t>(0));
+    CHECK(path_exists(path + ".bak.corrupt"));
+    CHECK(!path_exists(path + ".bak"));
+
+    // Newer schema version -> file left byte-identical and untouched.
+    CHECK(remove_file(path + ".corrupt").ok());
+    CHECK(remove_file(path + ".bak.corrupt").ok());
+    Json newer = Json::object();
+    newer.set("schemaVersion", 99);
+    newer.set("level", 5);
+    auto newer_bytes = encode_dgrs(newer, false);
+    CHECK(newer_bytes.ok());
+    if (!newer_bytes.ok()) return;
+    CHECK(atomic_write_file(path, newer_bytes.value()).ok());
+    auto nudged = store.load(defaults);
+    CHECK(nudged.status == LoadStatus::UnsupportedNewerVersion);
+    CHECK(nudged.error == ErrorCode::UnsupportedVersion);
+    CHECK(nudged.used_defaults);
+    CHECK(!path_exists(path + ".corrupt"));
+    auto intact = read_file(path);
+    CHECK(intact.ok());
+    if (intact.ok()) CHECK_EQ(intact.bytes, newer_bytes.value());
+
+    // Backup disabled: missing primary and corrupt primary both return defaults.
+    CHECK(remove_file(path).ok());
+    StoreOptions no_backup;
+    no_backup.enable_backup = false;
+    DgrsStore plain(codec, path, no_backup);
+    auto plain_missing = plain.load(defaults);
+    CHECK(plain_missing.status == LoadStatus::DefaultsFileMissing);
+    CHECK(plain_missing.used_defaults);
+    CHECK(atomic_write_file(path, std::string("corrupt")).ok());
+    auto plain_corrupt = plain.load(defaults);
+    CHECK(plain_corrupt.status == LoadStatus::DefaultsAfterCorruption);
+    CHECK(plain_corrupt.used_defaults);
+    CHECK(path_exists(path + ".corrupt"));
+
+    // Primary missing, valid backup -> recovered and primary rewritten.
+    Json three = Json::object();
+    three.set("level", 3);
+    CHECK(store.save(three).ok());
+    CHECK(store.save(three).ok());  // second save rotates valid primary into .bak
+    CHECK(remove_file(path).ok());
+    auto from_bak = store.load(defaults);
+    CHECK(from_bak.status == LoadStatus::RecoveredFromBackup);
+    CHECK_EQ(from_bak.payload.find("level")->as_int(), static_cast<int64_t>(3));
+    CHECK(path_exists(path));
+}
+
+TEST_CASE(GameUserSettingsDefaultsAndValidation) {
+    const GameUserSettings defaults = default_game_user_settings();
+    CHECK_EQ(defaults.text_speed_type, std::string("Normal"));
+    CHECK_EQ(defaults.sound_volume_master, 100);
+    CHECK_EQ(defaults.sound_volume_bgm, 100);
+    CHECK_EQ(defaults.sound_volume_se, 100);
+    CHECK_EQ(defaults.sound_volume_voice, 100);
+    CHECK_EQ(defaults.language, std::string("en"));
+    CHECK_EQ(defaults.borderless_render_resolution, std::string("1080p"));
+
+    const auto& cultures = supported_culture_names();
+    CHECK_EQ(cultures.size(), static_cast<size_t>(15));
+    CHECK_EQ(canonical_culture_name("pt-br"), std::string("pt-BR"));
+    CHECK_EQ(canonical_culture_name("ZH-HANS"), std::string("zh-Hans"));
+    CHECK_EQ(canonical_culture_name("es-419"), std::string("es-419"));
+    CHECK_EQ(canonical_culture_name("xx"), std::string(""));
+    CHECK(is_supported_culture_name("zh-Hant"));
+    CHECK(!is_supported_culture_name("zh-hant"));
+    CHECK_EQ(screen_resolution_names().size(), static_cast<size_t>(7));
+
+    Json json = game_user_settings_to_json(defaults);
+    CHECK(json.is_object());
+    for (const char* key : {"textSpeedType", "soundVolumeMaster", "soundVolumeBGM",
+                            "soundVolumeSE", "soundVolumeVoice", "lookSensitivityMouse",
+                            "lookSensitivityGamepad", "bSpecialScreenEffect",
+                            "searchFieldOfView", "searchMoveSpeedPercent", "bInvertLookYMouse",
+                            "bInvertLookYGamepad", "moveKeyPreset",
+                            "borderlessRenderResolution", "dialogueTextSpeedScale",
+                            "bDialogueIgnoreUserTextSpeed", "bBacchusDefaultsApplied",
+                            "bMoveKeyPresetInitialized", "keyMappings", "keySwaps",
+                            "autoSelectLayoutKeys", "frameRateIndex", "windowModeIndex",
+                            "qualityIndex", "resolutionSizeX", "resolutionSizeY",
+                            "lastUserConfirmedResolutionSizeX", "lastUserConfirmedResolutionSizeY",
+                            "preferredFullscreenMode", "frameRateLimit", "bUseVSync",
+                            "audioQualityLevel", "bUseDynamicResolution",
+                            "lastCPUBenchmarkResult", "lastGPUBenchmarkResult", "language"}) {
+        CHECK_MSG(json.find(key) != nullptr, key);
+    }
+
+    auto back = game_user_settings_from_json(json);
+    CHECK(back.ok());
+    if (back.ok()) CHECK(back.value() == defaults);
+
+    // Missing fields default, unknown fields ignored.
+    auto empty = game_user_settings_from_json(Json::object());
+    CHECK(empty.ok());
+    if (empty.ok()) CHECK(empty.value() == defaults);
+    Json unknown = Json::object();
+    unknown.set("someFutureField", 123);
+    unknown.set("language", "fr");
+    auto unknown_res = game_user_settings_from_json(unknown);
+    CHECK(unknown_res.ok());
+    if (unknown_res.ok()) CHECK_EQ(unknown_res.value().language, std::string("fr"));
+
+    // Sanitization clamps and normalizes.
+    GameUserSettings wild = defaults;
+    wild.sound_volume_master = 250;
+    wild.sound_volume_bgm = -10;
+    wild.look_sensitivity_mouse = 99.0;
+    wild.look_sensitivity_gamepad = 0.0;
+    wild.search_field_of_view = 500.0;
+    wild.search_move_speed_percent = 1.0;
+    wild.dialogue_text_speed_scale = std::numeric_limits<double>::quiet_NaN();
+    wild.quality_index = 7;
+    wild.frame_rate_index = -3;
+    wild.preferred_fullscreen_mode = 9;
+    wild.text_speed_type = "Bogus";
+    wild.borderless_render_resolution = "8K";
+    wild.language = "pt-br";
+    wild.key_mappings.push_back(KeyMapping{"W", "Up", "Up"});
+    wild.key_mappings.push_back(
+        KeyMapping{std::string("bad\nkey"), std::string("bad\x7f"), ""});
+    wild.key_swaps.push_back(KeySwap{"A", "B"});
+    sanitize_game_user_settings(wild);
+    CHECK_EQ(wild.sound_volume_master, 100);
+    CHECK_EQ(wild.sound_volume_bgm, 0);
+    CHECK_EQ(wild.look_sensitivity_mouse, 5.0);
+    CHECK_EQ(wild.look_sensitivity_gamepad, 0.1);
+    CHECK_EQ(wild.search_field_of_view, 120.0);
+    CHECK_EQ(wild.search_move_speed_percent, 10.0);
+    CHECK_EQ(wild.dialogue_text_speed_scale, 1.0);
+    CHECK_EQ(wild.quality_index, 3);
+    CHECK_EQ(wild.frame_rate_index, 0);
+    CHECK_EQ(wild.preferred_fullscreen_mode, 2);
+    CHECK_EQ(wild.text_speed_type, std::string("Normal"));
+    CHECK_EQ(wild.borderless_render_resolution, std::string("1080p"));
+    CHECK_EQ(wild.language, std::string("pt-BR"));
+    CHECK_EQ(wild.key_mappings.size(), static_cast<size_t>(1));
+    if (!wild.key_mappings.empty()) {
+        CHECK_EQ(wild.key_mappings[0].from_key, std::string("W"));
+    }
+    CHECK_EQ(wild.key_swaps.size(), static_cast<size_t>(1));
+
+    // Strict JSON type errors.
+    auto check_type_error = [&](const char* key, Json bad_value) {
+        Json bad = game_user_settings_to_json(defaults);
+        bad.set(key, std::move(bad_value));
+        std::string error;
+        CHECK_MSG(!validate_game_user_settings_payload(bad, error), key);
+        auto parsed = game_user_settings_from_json(bad);
+        CHECK_MSG(!parsed.ok(), key);
+        if (!parsed.ok()) CHECK_MSG(parsed.error().code == ErrorCode::ValidationFailed, key);
+    };
+    check_type_error("soundVolumeMaster", Json(std::string("loud")));
+    check_type_error("lookSensitivityMouse", Json(true));
+    check_type_error("bUseVSync", Json(1));
+    check_type_error("language", Json(5));
+    check_type_error("textSpeedType", Json(1));
+    check_type_error("keyMappings", Json::object());
+    check_type_error("keySwaps", Json(3));
+
+    // Key array cap enforced by validator.
+    Json too_many = game_user_settings_to_json(defaults);
+    Json arr = Json::array();
+    for (size_t i = 0; i <= kMaxKeyMappingEntries; ++i) {
+        Json item = Json::object();
+        item.set("keyA", std::string("A"));
+        item.set("keyB", std::string("B"));
+        arr.push(std::move(item));
+    }
+    too_many.set("keySwaps", std::move(arr));
+    std::string cap_error;
+    CHECK(!validate_game_user_settings_payload(too_many, cap_error));
+    CHECK(cap_error.find("maximum") != std::string::npos);
+}
+
+TEST_CASE(GameUserSettingsLegacyMigration) {
+    Settings legacy = default_settings();
+    legacy.audio.master_volume = 0.4;
+    legacy.audio.bgm_volume = 0.25;
+    legacy.audio.se_volume = 0.8;
+    legacy.audio.voice_volume = 0.9;
+    legacy.input.mouse_sensitivity = 2.5;
+    legacy.input.gamepad_sensitivity = 0.5;
+    legacy.input.invert_y = true;
+    legacy.language.language = "pt-br";
+    legacy.language.text_speed = 0.5;
+    legacy.display.width = 1280;
+    legacy.display.height = 720;
+    legacy.display.fullscreen = false;
+    legacy.display.vsync = false;
+
+    GameUserSettings migrated = game_user_settings_from_legacy_v1(legacy);
+    CHECK_EQ(migrated.sound_volume_master, 40);
+    CHECK_EQ(migrated.sound_volume_bgm, 25);
+    CHECK_EQ(migrated.sound_volume_se, 80);
+    CHECK_EQ(migrated.sound_volume_voice, 90);
+    CHECK_EQ(migrated.text_speed_type, std::string("Slow"));
+    CHECK_EQ(migrated.dialogue_text_speed_scale, 0.5);
+    CHECK_EQ(migrated.look_sensitivity_mouse, 2.5);
+    CHECK_EQ(migrated.look_sensitivity_gamepad, 0.5);
+    CHECK(migrated.invert_look_y_mouse);
+    CHECK(migrated.invert_look_y_gamepad);
+    CHECK_EQ(migrated.language, std::string("pt-BR"));
+    CHECK_EQ(migrated.resolution_size_x, 1280);
+    CHECK_EQ(migrated.resolution_size_y, 720);
+    CHECK_EQ(migrated.last_user_confirmed_resolution_size_x, 1280);
+    CHECK_EQ(migrated.last_user_confirmed_resolution_size_y, 720);
+    CHECK_EQ(migrated.preferred_fullscreen_mode, 2);
+    CHECK(!migrated.use_vsync);
+
+    // Threshold boundaries are clean-room guesses documented as such.
+    auto speed_type = [](double scale) {
+        Settings s = default_settings();
+        s.language.text_speed = scale;
+        return game_user_settings_from_legacy_v1(s).text_speed_type;
+    };
+    CHECK_EQ(speed_type(0.5), std::string("Slow"));
+    CHECK_EQ(speed_type(0.75), std::string("Normal"));
+    CHECK_EQ(speed_type(1.0), std::string("Normal"));
+    CHECK_EQ(speed_type(1.25), std::string("Normal"));
+    CHECK_EQ(speed_type(1.5), std::string("Fast"));
+    CHECK_EQ(speed_type(1.75), std::string("Fast"));
+    CHECK_EQ(speed_type(2.0), std::string("Maximum"));
+
+    // JSON payload migration hook (v1 d09 payload -> v2 GameUserSettings).
+    Json v1 = settings_to_json(legacy);
+    v1.set("schemaVersion", 1);
+    auto wrapped = encode_dgrs(v1, false);
+    CHECK(wrapped.ok());
+    if (wrapped.ok()) {
+        auto codec = make_game_user_settings_codec();
+        CHECK_EQ(codec.name(), std::string("settings"));
+        CHECK_EQ(codec.current_version(), 2);
+        CHECK(codec.has_migration(1));
+        auto decoded = codec.decode(wrapped.value());
+        CHECK(decoded.ok());
+        if (decoded.ok()) {
+            CHECK_EQ(decoded.value().find("schemaVersion")->as_int(), static_cast<int64_t>(2));
+            CHECK(decoded.value().find("master_volume") == nullptr);
+            auto parsed = game_user_settings_from_json(decoded.value());
+            CHECK(parsed.ok());
+            if (parsed.ok()) {
+                CHECK_EQ(parsed.value().sound_volume_master, 40);
+                CHECK_EQ(parsed.value().language, std::string("pt-BR"));
+                CHECK_EQ(parsed.value().text_speed_type, std::string("Slow"));
+            }
+        }
+    }
+
+    // Invalid v1 payload fails migration with MigrationFailed.
+    Json broken_v1 = Json::object();
+    broken_v1.set("schemaVersion", 1);
+    broken_v1.set("audio", std::string("nope"));
+    auto broken_bytes = encode_dgrs(broken_v1, false);
+    CHECK(broken_bytes.ok());
+    if (broken_bytes.ok()) {
+        auto codec = make_game_user_settings_codec();
+        auto r = codec.decode(broken_bytes.value());
+        CHECK(!r.ok());
+        if (!r.ok()) CHECK(r.error().code == ErrorCode::MigrationFailed);
+    }
+}
+
+TEST_CASE(GameUserSettingsStoreLegacyImportAndMigration) {
+    TempDir dir;
+
+    // 1) Legacy d09 FNV JSON envelope at the settings path is imported,
+    //    migrated, rotated to .bak and rewritten as DGRS v2.
+    const std::string legacy_path = dir.file("config/settings.sav");
+    Settings legacy = default_settings();
+    legacy.audio.master_volume = 0.4;
+    legacy.language.text_speed = 1.5;
+    legacy.language.language = "ja";
+    auto legacy_env =
+        encode_envelope(Envelope{"settings", 1, settings_to_json(legacy)}, true);
+    CHECK(legacy_env.ok());
+    if (!legacy_env.ok()) return;
+    CHECK(atomic_write_file(legacy_path, legacy_env.value()).ok());
+
+    GameUserSettingsStore store(legacy_path);
+    auto imported = store.load();
+    CHECK(imported.status == LoadStatus::Loaded);
+    CHECK(imported.error == ErrorCode::Ok);
+    CHECK(!imported.used_defaults);
+    CHECK_EQ(imported.settings.sound_volume_master, 40);
+    CHECK_EQ(imported.settings.text_speed_type, std::string("Fast"));
+    CHECK_EQ(imported.settings.language, std::string("ja"));
+    CHECK(imported.detail.find("migrated legacy d09 settings envelope v1") !=
+          std::string::npos);
+    CHECK(imported.detail.find(".bak") != std::string::npos);
+
+    auto rewritten = read_file(legacy_path);
+    CHECK(rewritten.ok());
+    if (rewritten.ok()) CHECK(rewritten.bytes.compare(0, 4, "DGRS") == 0);
+    auto backup = read_file(legacy_path + ".bak");
+    CHECK(backup.ok());
+    if (backup.ok()) CHECK_EQ(backup.bytes, legacy_env.value());
+    CHECK(!path_exists(legacy_path + ".corrupt"));
+
+    // Subsequent load is a plain DGRS load with identical values.
+    auto reloaded = store.load();
+    CHECK(reloaded.status == LoadStatus::Loaded);
+    CHECK(reloaded.settings == imported.settings);
+    CHECK(reloaded.detail.find("migrated legacy") == std::string::npos);
+
+    // 2) Legacy envelope version newer than v2 -> unsupported, untouched.
+    const std::string newer_path = dir.file("config/settings_newer.sav");
+    auto newer_env =
+        encode_envelope(Envelope{"settings", 3, settings_to_json(legacy)}, true);
+    CHECK(newer_env.ok());
+    if (newer_env.ok()) {
+        CHECK(atomic_write_file(newer_path, newer_env.value()).ok());
+        GameUserSettingsStore newer_store(newer_path);
+        auto out = newer_store.load();
+        CHECK(out.status == LoadStatus::UnsupportedNewerVersion);
+        CHECK(out.error == ErrorCode::UnsupportedVersion);
+        CHECK(out.used_defaults);
+        CHECK(out.settings == default_game_user_settings());
+        auto intact = read_file(newer_path);
+        CHECK(intact.ok());
+        if (intact.ok()) CHECK_EQ(intact.bytes, newer_env.value());
+        CHECK(!path_exists(newer_path + ".corrupt"));
+    }
+
+    // 3) Invalid legacy envelope payload falls through to DGRS corruption
+    //    handling: primary quarantined, defaults returned.
+    const std::string broken_path = dir.file("config/settings_broken.sav");
+    Json broken_payload = Json::object();
+    broken_payload.set("audio", std::string("bad"));
+    auto broken_env = encode_envelope(Envelope{"settings", 1, broken_payload}, true);
+    CHECK(broken_env.ok());
+    if (broken_env.ok()) {
+        CHECK(atomic_write_file(broken_path, broken_env.value()).ok());
+        GameUserSettingsStore broken_store(broken_path);
+        auto out = broken_store.load();
+        CHECK(out.status == LoadStatus::DefaultsAfterCorruption);
+        CHECK(out.used_defaults);
+        CHECK(out.settings == default_game_user_settings());
+        CHECK(path_exists(broken_path + ".corrupt"));
+        CHECK(!path_exists(broken_path));
+    }
+
+    // 4) DGRS-framed v1 legacy payload migrates in memory via the codec.
+    const std::string dgrs_v1_path = dir.file("config/settings_dgrs_v1.sav");
+    Json dgrs_v1 = settings_to_json(legacy);
+    dgrs_v1.set("schemaVersion", 1);
+    auto dgrs_v1_bytes = encode_dgrs(dgrs_v1, false);
+    CHECK(dgrs_v1_bytes.ok());
+    if (dgrs_v1_bytes.ok()) {
+        CHECK(atomic_write_file(dgrs_v1_path, dgrs_v1_bytes.value()).ok());
+        GameUserSettingsStore v1_store(dgrs_v1_path);
+        auto out = v1_store.load();
+        CHECK(out.status == LoadStatus::Loaded);
+        CHECK(!out.used_defaults);
+        CHECK_EQ(out.settings.sound_volume_master, 40);
+        CHECK_EQ(out.settings.language, std::string("ja"));
+    }
+
+    // 5) DGRS-framed newer schema -> UnsupportedNewerVersion, untouched.
+    const std::string dgrs_newer_path = dir.file("config/settings_dgrs_newer.sav");
+    Json dgrs_newer = game_user_settings_to_json(default_game_user_settings());
+    dgrs_newer.set("schemaVersion", 3);
+    auto dgrs_newer_bytes = encode_dgrs(dgrs_newer, false);
+    CHECK(dgrs_newer_bytes.ok());
+    if (dgrs_newer_bytes.ok()) {
+        CHECK(atomic_write_file(dgrs_newer_path, dgrs_newer_bytes.value()).ok());
+        GameUserSettingsStore newer_store(dgrs_newer_path);
+        auto out = newer_store.load();
+        CHECK(out.status == LoadStatus::UnsupportedNewerVersion);
+        CHECK(out.used_defaults);
+        auto intact = read_file(dgrs_newer_path);
+        CHECK(intact.ok());
+        if (intact.ok()) CHECK_EQ(intact.bytes, dgrs_newer_bytes.value());
+    }
+
+    // 6) DGRS corrupt primary + valid backup -> recovered from backup.
+    const std::string rec_path = dir.file("config/settings_recover.sav");
+    GameUserSettingsStore rec_store(rec_path);
+    GameUserSettings custom = default_game_user_settings();
+    custom.sound_volume_bgm = 30;
+    custom.language = "de";
+    CHECK(rec_store.save(custom).ok());
+    CHECK(rec_store.save(custom).ok());
+    CHECK(atomic_write_file(rec_path, std::string("corrupt!")).ok());
+    auto rec = rec_store.load();
+    CHECK(rec.status == LoadStatus::RecoveredFromBackup);
+    CHECK(!rec.used_defaults);
+    CHECK_EQ(rec.settings.sound_volume_bgm, 30);
+    CHECK_EQ(rec.settings.language, std::string("de"));
+    CHECK(path_exists(rec_path + ".corrupt"));
+
+    // 7) Save sanitizes input and missing file loads defaults.
+    const std::string sanitize_path = dir.file("config/settings_sanitize.sav");
+    GameUserSettingsStore sanitize_store(sanitize_path);
+    auto missing = sanitize_store.load();
+    CHECK(missing.status == LoadStatus::DefaultsFileMissing);
+    CHECK(missing.used_defaults);
+    CHECK(missing.settings == default_game_user_settings());
+    GameUserSettings loud = default_game_user_settings();
+    loud.sound_volume_master = 999;
+    loud.language = "pt-br";
+    CHECK(sanitize_store.save(loud).ok());
+    auto sanitized = sanitize_store.load();
+    CHECK(sanitized.status == LoadStatus::Loaded);
+    CHECK_EQ(sanitized.settings.sound_volume_master, 100);
+    CHECK_EQ(sanitized.settings.language, std::string("pt-BR"));
+}
+
+TEST_CASE(ProfileSaveRoundTripAndValidation) {
+    ProfileSave profile = default_profile_save();
+    CHECK(profile == default_profile_save());
+    profile.last_saved_time = "2026-12-29T12:00:00Z";
+    profile.clear_round_index = 3;
+    profile.unlocked_drink_ids = {"drink_a", "drink_b"};
+    profile.current_skill_item_ids = {"skill_1"};
+    profile.achieved_ending_ids = {"ending_true"};
+    profile.ending_ids_reached_this_run = {"ending_a"};
+    profile.acquired_tip_ids = {"tip_1"};
+    profile.read_tip_ids = {"tip_1"};
+    profile.seen_painting_ids = {"paint_2"};
+    profile.owned_key_item_ids = {"key_main"};
+    profile.ever_acquired_key_item_ids = {"key_main", "key_old"};
+    profile.pending_next_round_soul_ids = {"soul_9"};
+    profile.recent_acquired_soul_ids = {"soul_1"};
+    profile.acquired_soul_counts = {{"soul_1", 2}, {"soul_2", 1}};
+    profile.each_round_win_counts = {{"round_1", 4}};
+    profile.search.in_progress = true;
+    profile.search.win = true;
+    profile.search.player_alcohol = 12.5;
+    profile.search.fam_alcohol = 3.0;
+    profile.search.remaining_search_count = 2;
+    profile.search.max_search_count = 5;
+    profile.search.lock_drink = "drink_a";
+    profile.search.reset_glass_location = true;
+    profile.search.soul_assignments.push_back(SoulAssignment{"spot_3", "soul_7"});
+    profile.search.rabbit_spot_name = "spot_4";
+    profile.search.rabbit_found = true;
+    profile.search.rabbit_assignments.push_back(RabbitAssignment{"spot_5", "memo_2", true});
+    profile.search.fam_room_documents_read = true;
+    profile.search.bar_drink_used = true;
+    profile.has_seen_fam_rule_suggest = true;
+    profile.has_seen_drink_deck_help = true;
+    profile.has_seen_first_play_help = true;
+    profile.has_seen_level_help = true;
+    profile.has_seen_fam_trick_help = true;
+    profile.has_acquired_rabbit_memo = true;
+    profile.has_pressed_challenge_button = true;
+    profile.one_night_count = 2;
+    profile.coins = 150;
+    profile.player_level = 4;
+    profile.total_xp = 980;
+    profile.run_alcohol_consumed = 42.5;
+
+    Json json = profile_to_json(profile);
+    for (const char* key : {"lastSavedTime", "clearRoundIndex", "unlockedDrinkIDs",
+                            "currentSkillItemIDs", "achievedEndingIDs",
+                            "endingIDsReachedThisRun", "acquiredTipIDs", "readTipIDs",
+                            "seenPaintingIDs", "ownedKeyItemIDs", "everAcquiredKeyItemIDs",
+                            "pendingNextRoundSoulIDs", "recentAcquiredSoulIDs",
+                            "acquiredSoulCounts", "eachRoundWinCounts", "search",
+                            "bHasSeenFamRuleSuggest", "bHasSeenDrinkDeckHelp",
+                            "bHasSeenFirstPlayHelp", "bHasSeenLevelHelp",
+                            "bHasSeenFamTrickHelp", "bHasAcquiredRabbitMemo",
+                            "bHasPressedChallengeButton", "oneNightCount", "coins",
+                            "playerLevel", "totalXP", "runAlcoholConsumed"}) {
+        CHECK_MSG(json.find(key) != nullptr, key);
+    }
+    const Json* search = json.find("search");
+    CHECK(search != nullptr && search->is_object());
+    if (search) {
+        for (const char* key : {"bInProgress", "bWin", "playerAlcohol", "famAlcohol",
+                                "remainingSearchCount", "maxSearchCount", "lockDrink",
+                                "bResetGlassLocation", "soulAssignments", "rabbitSpotName",
+                                "bRabbitFound", "rabbitAssignments", "bFamRoomDocumentsRead",
+                                "bBarDrinkUsed"}) {
+            CHECK_MSG(search->find(key) != nullptr, key);
+        }
+    }
+    auto parsed = profile_from_json(json);
+    CHECK(parsed.ok());
+    if (parsed.ok()) CHECK(parsed.value() == profile);
+
+    // JSON integer ID tokens normalize to decimal strings.
+    Json int_ids = Json::object();
+    int_ids.set("unlockedDrinkIDs", Json::array({Json(static_cast<int64_t>(7)), Json(static_cast<int64_t>(-2))}));
+    auto int_parsed = profile_from_json(int_ids);
+    CHECK(int_parsed.ok());
+    if (int_parsed.ok()) {
+        CHECK_EQ(int_parsed.value().unlocked_drink_ids.size(), static_cast<size_t>(2));
+        if (int_parsed.value().unlocked_drink_ids.size() == 2) {
+            CHECK_EQ(int_parsed.value().unlocked_drink_ids[0], std::string("7"));
+            CHECK_EQ(int_parsed.value().unlocked_drink_ids[1], std::string("-2"));
+        }
+    }
+
+    // Unknown fields ignored, missing fields default.
+    Json sparse = Json::object();
+    sparse.set("futureField", "ignored");
+    auto sparse_parsed = profile_from_json(sparse);
+    CHECK(sparse_parsed.ok());
+    if (sparse_parsed.ok()) CHECK(sparse_parsed.value() == default_profile_save());
+
+    // Validation errors.
+    auto check_invalid = [](const Json& payload, bool expect_parse_error) {
+        std::string error;
+        bool valid = validate_profile_payload(payload, error);
+        CHECK_MSG(!valid, error);
+        auto parsed = profile_from_json(payload);
+        if (expect_parse_error) {
+            CHECK(!parsed.ok());
+            if (!parsed.ok()) {
+                CHECK(parsed.error().code == ErrorCode::ValidationFailed);
+            }
+        } else {
+            // Shape-valid but out-of-range/content-invalid values are rejected
+            // by the on-disk validator and clamped/cleaned by from_json.
+            CHECK_MSG(parsed.ok(), error);
+        }
+    };
+    {
+        Json p = Json::object();
+        p.set("coins", std::string("many"));
+        check_invalid(p, true);
+    }
+    {
+        Json p = Json::object();
+        p.set("coins", -1);
+        check_invalid(p, false);
+    }
+    {
+        Json p = Json::object();
+        p.set("playerLevel", static_cast<int64_t>(kMaxGameplayCounter) + 1);
+        check_invalid(p, false);
+    }
+    {
+        Json p = Json::object();
+        p.set("runAlcoholConsumed", -0.5);
+        check_invalid(p, false);
+    }
+    {
+        Json p = Json::object();
+        p.set("lastSavedTime", std::string(1, '\n'));
+        check_invalid(p, false);
+    }
+    {
+        Json p = Json::object();
+        p.set("unlockedDrinkIDs", Json(std::string("not-array")));
+        check_invalid(p, true);
+    }
+    {
+        Json p = Json::object();
+        Json arr = Json::array();
+        for (size_t i = 0; i <= kMaxIdEntries; ++i) arr.push(Json(std::string("id")));
+        p.set("unlockedDrinkIDs", std::move(arr));
+        std::string error;
+        CHECK(!validate_profile_payload(p, error));
+        CHECK(error.find("maximum") != std::string::npos);
+    }
+    {
+        Json p = Json::object();
+        p.set("unlockedDrinkIDs", Json::array({Json(std::string(kMaxIdLength + 1, 'x'))}));
+        check_invalid(p, false);
+    }
+    {
+        Json p = Json::object();
+        Json counts = Json::object();
+        counts.set("soul_1", -3);
+        p.set("acquiredSoulCounts", std::move(counts));
+        check_invalid(p, false);
+    }
+    {
+        Json p = Json::object();
+        Json s = Json::object();
+        s.set("bInProgress", std::string("yes"));
+        p.set("search", std::move(s));
+        check_invalid(p, true);
+    }
+    {
+        Json p = Json::object();
+        Json s = Json::object();
+        Json arr = Json::array();
+        for (size_t i = 0; i <= kMaxAssignments; ++i) {
+            Json item = Json::object();
+            item.set("spotID", std::string("s"));
+            item.set("soulID", std::string("x"));
+            arr.push(std::move(item));
+        }
+        s.set("soulAssignments", std::move(arr));
+        p.set("search", std::move(s));
+        std::string error;
+        CHECK(!validate_profile_payload(p, error));
+        CHECK(error.find("maximum") != std::string::npos);
+    }
+
+    // Sanitization clamps, dedupes, drops invalid entries and caps lists.
+    ProfileSave wild = profile;
+    wild.coins = -50;
+    wild.player_level = kMaxGameplayCounter + 50;
+    wild.total_xp = kMaxGameplayCounter + 100;
+    wild.run_alcohol_consumed = std::numeric_limits<double>::infinity();
+    wild.unlocked_drink_ids = {"ok", "ok", "", "bad\nid", std::string(kMaxIdLength + 1, 'a')};
+    wild.acquired_soul_counts = {{"soul_1", -4}, {"", 2}, {"soul_2", 7}};
+    wild.search.player_alcohol = -2.0;
+    wild.search.max_search_count = -9;
+    wild.search.soul_assignments = {SoulAssignment{"spot_1", "soul_1"},
+                                    SoulAssignment{"", "soul_2"},
+                                    SoulAssignment{"spot_2", ""}};
+    wild.search.rabbit_assignments = {RabbitAssignment{"spot", "memo", true},
+                                      RabbitAssignment{"", "memo", false}};
+    wild.search.rabbit_spot_name = "bad\tname";
+    sanitize_profile_save(wild);
+    CHECK_EQ(wild.coins, 0);
+    CHECK_EQ(wild.player_level, kMaxGameplayCounter);
+    CHECK_EQ(wild.total_xp, kMaxGameplayCounter);
+    CHECK_EQ(wild.run_alcohol_consumed, 0.0);
+    CHECK_EQ(wild.unlocked_drink_ids.size(), static_cast<size_t>(1));
+    if (!wild.unlocked_drink_ids.empty()) {
+        CHECK_EQ(wild.unlocked_drink_ids[0], std::string("ok"));
+    }
+    CHECK_EQ(wild.acquired_soul_counts.size(), static_cast<size_t>(2));
+    CHECK_EQ(wild.acquired_soul_counts["soul_1"], 0);
+    CHECK_EQ(wild.acquired_soul_counts["soul_2"], 7);
+    CHECK_EQ(wild.search.player_alcohol, 0.0);
+    CHECK_EQ(wild.search.max_search_count, 0);
+    CHECK_EQ(wild.search.soul_assignments.size(), static_cast<size_t>(1));
+    CHECK_EQ(wild.search.rabbit_assignments.size(), static_cast<size_t>(1));
+    CHECK_EQ(wild.search.rabbit_spot_name, std::string(""));
+
+    // Store round-trip, sanitization on save, missing/corrupt handling.
+    TempDir dir;
+    const std::string path = dir.file("save/profile.sav");
+    ProfileStore store(path);
+    ProfileLoadOutcome missing = store.load();
+    CHECK(missing.status == LoadStatus::DefaultsFileMissing);
+    CHECK(missing.used_defaults);
+    CHECK(missing.save == default_profile_save());
+    CHECK(store.save(profile).ok());
+    CHECK(store.save(wild).ok());
+    CHECK(store.save(wild).ok());  // backup now holds sanitized wild payload
+    auto loaded = store.load();
+    CHECK(loaded.status == LoadStatus::Loaded);
+    CHECK(!loaded.used_defaults);
+    CHECK(loaded.save.coins == 0);
+    CHECK_EQ(loaded.save.player_level, kMaxGameplayCounter);
+    CHECK_EQ(loaded.save.unlocked_drink_ids.size(), static_cast<size_t>(1));
+    ProfileSave check_wild = wild;
+    sanitize_profile_save(check_wild);
+    CHECK(loaded.save == check_wild);
+    CHECK(atomic_write_file(path, std::string("corrupt profile")).ok());
+    auto recovered = store.load();
+    CHECK(recovered.status == LoadStatus::RecoveredFromBackup);
+    CHECK(recovered.save == check_wild);
+    CHECK(path_exists(path + ".corrupt"));
+}
+
+TEST_CASE(ChallengeSaveRoundTripAndValidation) {
+    ChallengeSave challenge = default_challenge_save();
+    CHECK(challenge == default_challenge_save());
+    challenge.last_saved_time = "2026-12-29T12:00:00Z";
+    challenge.max_started_internal_level = 3;
+    challenge.battle_round = 2;
+    challenge.battle_uses_level4 = true;
+    challenge.bgm_game_level = 5;
+
+    Json json = challenge_to_json(challenge);
+    for (const char* key : {"lastSavedTime", "maxStartedInternalLevel", "battleRound",
+                            "battleUsesLevel4", "bgmGameLevel"}) {
+        CHECK_MSG(json.find(key) != nullptr, key);
+    }
+    auto parsed = challenge_from_json(json);
+    CHECK(parsed.ok());
+    if (parsed.ok()) CHECK(parsed.value() == challenge);
+    CHECK(challenge != default_challenge_save());
+
+    Json wild = Json::object();
+    wild.set("maxStartedInternalLevel", -4);
+    wild.set("battleRound", static_cast<int64_t>(kMaxGameplayCounter) + 50);
+    wild.set("bgmGameLevel", -1);
+    auto wild_parsed = challenge_from_json(wild);
+    CHECK(wild_parsed.ok());
+    if (wild_parsed.ok()) {
+        CHECK_EQ(wild_parsed.value().max_started_internal_level, 0);
+        CHECK_EQ(wild_parsed.value().battle_round, kMaxGameplayCounter);
+        CHECK_EQ(wild_parsed.value().bgm_game_level, 0);
+    }
+
+    auto check_invalid = [](const Json& payload, bool expect_parse_error) {
+        std::string error;
+        CHECK(!validate_challenge_payload(payload, error));
+        auto parsed = challenge_from_json(payload);
+        if (expect_parse_error) {
+            CHECK(!parsed.ok());
+            if (!parsed.ok()) {
+                CHECK(parsed.error().code == ErrorCode::ValidationFailed);
+            }
+        } else {
+            CHECK_MSG(parsed.ok(), error);
+        }
+    };
+    {
+        Json p = Json::object();
+        p.set("battleRound", std::string("two"));
+        check_invalid(p, true);
+    }
+    {
+        Json p = Json::object();
+        p.set("battleRound", -1);
+        check_invalid(p, false);
+    }
+    {
+        Json p = Json::object();
+        p.set("battleUsesLevel4", 1);
+        check_invalid(p, true);
+    }
+    {
+        Json p = Json::object();
+        p.set("maxStartedInternalLevel", static_cast<int64_t>(kMaxGameplayCounter) + 1);
+        check_invalid(p, false);
+    }
+    {
+        Json p = Json::array();
+        check_invalid(p, true);
+    }
+
+    TempDir dir;
+    const std::string path = dir.file("save/challenge.sav");
+    ChallengeStore store(path);
+    auto missing = store.load();
+    CHECK(missing.status == LoadStatus::DefaultsFileMissing);
+    CHECK(missing.used_defaults);
+    CHECK(missing.save == default_challenge_save());
+    CHECK(store.save(challenge).ok());
+    auto loaded = store.load();
+    CHECK(loaded.status == LoadStatus::Loaded);
+    CHECK(loaded.save == challenge);
+    CHECK(atomic_write_file(path, std::string("junk")).ok());
+    auto corrupt = store.load();
+    CHECK(corrupt.status == LoadStatus::DefaultsAfterCorruption);
+    CHECK(corrupt.used_defaults);
+    CHECK(corrupt.save == default_challenge_save());
+    CHECK(path_exists(path + ".corrupt"));
+}
+
+TEST_CASE(SystemSaveRoundTripAndValidation) {
+    SystemSave def = default_system_save();
+    CHECK_EQ(def.language, std::string(""));
+    CHECK(def.no_language_select);
+    CHECK(!def.boot_flow_played);
+    CHECK_EQ(def.last_window_title, std::string(""));
+
+    Json def_json = system_to_json(def);
+    for (const char* key : {"language", "noLanguageSelect", "bootFlowPlayed",
+                            "lastWindowTitle"}) {
+        CHECK_MSG(def_json.find(key) != nullptr, key);
+    }
+    auto def_back = system_from_json(def_json);
+    CHECK(def_back.ok());
+    if (def_back.ok()) CHECK(def_back.value() == def);
+
+    Json wild = Json::object();
+    wild.set("language", "pt-br");
+    wild.set("noLanguageSelect", true);
+    wild.set("bootFlowPlayed", true);
+    wild.set("lastWindowTitle", "Drunken Goddess");
+    auto wild_parsed = system_from_json(wild);
+    CHECK(wild_parsed.ok());
+    if (wild_parsed.ok()) {
+        CHECK_EQ(wild_parsed.value().language, std::string("pt-BR"));
+        CHECK(!wild_parsed.value().no_language_select);
+        CHECK(wild_parsed.value().boot_flow_played);
+        CHECK_EQ(wild_parsed.value().last_window_title, std::string("Drunken Goddess"));
+    }
+
+    // Unknown culture is rejected by validation and cleared by sanitize.
+    Json unknown_culture = Json::object();
+    unknown_culture.set("language", "xx-YY");
+    std::string error;
+    CHECK(!validate_system_payload(unknown_culture, error));
+    CHECK(error.find("language") != std::string::npos);
+    SystemSave raw;
+    raw.language = "xx-YY";
+    raw.no_language_select = false;
+    sanitize_system_save(raw);
+    CHECK_EQ(raw.language, std::string(""));
+    CHECK(raw.no_language_select);
+
+    Json wrong_type = Json::object();
+    wrong_type.set("bootFlowPlayed", std::string("yes"));
+    CHECK(!validate_system_payload(wrong_type, error));
+    auto bad_parsed = system_from_json(wrong_type);
+    CHECK(!bad_parsed.ok());
+
+    TempDir dir;
+    const std::string path = dir.file("save/system.sav");
+    SystemStore store(path);
+    auto missing = store.load();
+    CHECK(missing.status == LoadStatus::DefaultsFileMissing);
+    CHECK(missing.save == default_system_save());
+    if (wild_parsed.ok()) {
+        CHECK(store.save(wild_parsed.value()).ok());
+        auto loaded = store.load();
+        CHECK(loaded.status == LoadStatus::Loaded);
+        CHECK_EQ(loaded.save.language, std::string("pt-BR"));
+        CHECK(!loaded.save.no_language_select);
+        CHECK(loaded.save.boot_flow_played);
+        SystemSave expected = wild_parsed.value();
+        sanitize_system_save(expected);
+        CHECK(loaded.save == expected);
+    }
+}
+
+TEST_CASE(AchievementsSaveRoundTripAndValidation) {
+    AchievementsSave save = default_achievements_save();
+    CHECK(save == default_achievements_save());
+    AchievementRecord rec;
+    rec.unlocked = true;
+    rec.unlocked_at_utc = "2026-12-29T12:00:00Z";
+    rec.pending = false;
+    save.records["ACH_FIRST"] = rec;
+    AchievementRecord pending;
+    pending.pending = true;
+    save.records["ACH_PENDING"] = pending;
+    save.stats["STAT_DRINKS"].value = 12;
+    save.stats["STAT_DRINKS"].pending_delta = -3;
+    save.stats["STAT_RUNS"].value = 4;
+    save.stats["STAT_RUNS"].pending_delta = 2;
+
+    Json json = achievements_to_json(save);
+    const Json* records = json.find("records");
+    const Json* stats = json.find("stats");
+    CHECK(records != nullptr && records->is_object());
+    CHECK(stats != nullptr && stats->is_object());
+    if (records && records->is_object()) {
+        const Json* item = records->find("ACH_FIRST");
+        CHECK(item != nullptr && item->is_object());
+        if (item && item->is_object()) {
+            CHECK(item->find("unlocked") != nullptr && item->find("unlocked")->as_bool());
+            CHECK(item->find("unlockedAtUtc") != nullptr);
+            CHECK(item->find("pending") != nullptr);
+        }
+    }
+    if (stats && stats->is_object()) {
+        const Json* item = stats->find("STAT_DRINKS");
+        CHECK(item != nullptr && item->is_object());
+        if (item && item->is_object()) {
+            CHECK(item->find("value") != nullptr && item->find("value")->as_int() == 12);
+            CHECK(item->find("pendingDelta") != nullptr &&
+                  item->find("pendingDelta")->as_int() == -3);
+        }
+    }
+    auto parsed = achievements_from_json(json);
+    CHECK(parsed.ok());
+    if (parsed.ok()) CHECK(parsed.value() == save);
+
+    // Sanitization clamps and caps.
+    AchievementsSave wild = save;
+    wild.stats["STAT_DRINKS"].value = kMaxGameplayCounter + 10;
+    wild.stats["STAT_DRINKS"].pending_delta = -kMaxGameplayCounter - 10;
+    wild.records[""] = rec;
+    wild.stats["bad\nkey"] = AchievementStatRecord{1, 1};
+    sanitize_achievements_save(wild);
+    CHECK(wild.records.find("") == wild.records.end());
+    CHECK(wild.stats.find("bad\nkey") == wild.stats.end());
+    CHECK_EQ(wild.stats["STAT_DRINKS"].value, kMaxGameplayCounter);
+    CHECK_EQ(wild.stats["STAT_DRINKS"].pending_delta, -kMaxGameplayCounter);
+    std::string wild_error;
+    CHECK(validate_achievements_payload(achievements_to_json(wild), wild_error));
+
+    // Validation errors.
+    auto check_invalid = [](const Json& payload, bool expect_parse_error) {
+        std::string error;
+        CHECK(!validate_achievements_payload(payload, error));
+        auto parsed = achievements_from_json(payload);
+        if (expect_parse_error) {
+            CHECK(!parsed.ok());
+            if (!parsed.ok()) {
+                CHECK(parsed.error().code == ErrorCode::ValidationFailed);
+            }
+        } else {
+            CHECK_MSG(parsed.ok(), error);
+        }
+    };
+    {
+        Json p = Json::object();
+        p.set("records", Json::array());
+        check_invalid(p, true);
+    }
+    {
+        Json p = Json::object();
+        Json recs = Json::object();
+        recs.set("ACH_X", std::string("bad"));
+        p.set("records", std::move(recs));
+        check_invalid(p, true);
+    }
+    {
+        Json p = Json::object();
+        Json recs = Json::object();
+        Json item = Json::object();
+        item.set("unlocked", std::string("yes"));
+        recs.set("ACH_X", std::move(item));
+        p.set("records", std::move(recs));
+        check_invalid(p, true);
+    }
+    {
+        Json p = Json::object();
+        Json stats_obj = Json::object();
+        Json item = Json::object();
+        item.set("value", static_cast<int64_t>(kMaxGameplayCounter) + 1);
+        stats_obj.set("STAT_X", std::move(item));
+        p.set("stats", std::move(stats_obj));
+        check_invalid(p, false);
+    }
+    {
+        Json p = Json::object();
+        Json recs = Json::object();
+        Json item = Json::object();
+        item.set("unlocked", true);
+        for (size_t i = 0; i <= kMaxAchievementRecords; ++i) {
+            recs.set("ACH_" + std::to_string(i), item);
+        }
+        p.set("records", std::move(recs));
+        check_invalid(p, true);
+    }
+    {
+        Json p = Json::object();
+        Json stats_obj = Json::object();
+        Json item = Json::object();
+        item.set("value", 1);
+        for (size_t i = 0; i <= kMaxAchievementStats; ++i) {
+            stats_obj.set("STAT_" + std::to_string(i), item);
+        }
+        p.set("stats", std::move(stats_obj));
+        check_invalid(p, true);
+    }
+
+    // Store round-trip and legacy corrupt-file behavior.
+    TempDir dir;
+    const std::string path = dir.file("config/achievements.sav");
+    AchievementsStore store(path);
+    auto missing = store.load();
+    CHECK(missing.status == LoadStatus::DefaultsFileMissing);
+    CHECK(missing.save == default_achievements_save());
+    CHECK(store.save(save).ok());
+    auto loaded = store.load();
+    CHECK(loaded.status == LoadStatus::Loaded);
+    CHECK(!loaded.used_defaults);
+    CHECK(loaded.save == save);
+    CHECK(atomic_write_file(path, std::string("corrupt achievements")).ok());
+    auto corrupt = store.load();
+    CHECK(corrupt.status == LoadStatus::DefaultsAfterCorruption);
+    CHECK(corrupt.save == default_achievements_save());
+    CHECK(path_exists(path + ".corrupt"));
+}
+
+TEST_CASE(PathLayoutsAndPs4Selection) {
+    // Legacy d09 layout preserved exactly.
+    SavePaths host_legacy = legacy_save_paths_for(SavePlatform::Host);
+    CHECK_EQ(host_legacy.root, std::string("dg-savedata"));
+    CHECK_EQ(host_legacy.settings_path(), std::string("dg-savedata/settings.json"));
+    CHECK_EQ(host_legacy.slot_path(0), std::string("dg-savedata/saves/slot_0.json"));
+    SavePaths ps4_legacy = legacy_save_paths_for(SavePlatform::PS4);
+    CHECK_EQ(ps4_legacy.root, std::string(kPs4LegacySaveRoot));
+    CHECK_EQ(ps4_legacy.root, std::string("/data/drunken-goddess-reflux"));
+    CHECK_EQ(ps4_legacy.settings_path(),
+             std::string("/data/drunken-goddess-reflux/settings.json"));
+    CHECK_EQ(ps4_legacy.slot_path(7),
+             std::string("/data/drunken-goddess-reflux/saves/slot_7.json"));
+    CHECK_EQ(ps4_legacy.slot_path(-1), std::string(""));
+    SavePaths overridden_legacy =
+        legacy_save_paths_for(SavePlatform::PS4, "C:/tmp/override/");
+    CHECK_EQ(overridden_legacy.root, std::string("C:/tmp/override"));
+
+    // b08-reconciled DGRS layout.
+    SavePaths host_dgrs = dgrs_save_paths_for(SavePlatform::Host);
+    CHECK_EQ(host_dgrs.root, std::string("dg-savedata"));
+    CHECK_EQ(host_dgrs.profile_path(), std::string("dg-savedata/save/profile.sav"));
+    CHECK_EQ(host_dgrs.challenge_path(), std::string("dg-savedata/save/challenge.sav"));
+    CHECK_EQ(host_dgrs.system_path(), std::string("dg-savedata/save/system.sav"));
+    CHECK_EQ(host_dgrs.game_settings_path(),
+             std::string("dg-savedata/config/settings.sav"));
+    CHECK_EQ(host_dgrs.achievements_path(),
+             std::string("dg-savedata/config/achievements.sav"));
+    CHECK_EQ(host_dgrs.benchmark_marker_path(),
+             std::string("dg-savedata/config/benchmark_in_progress.txt"));
+
+    SavePaths ps4_dgrs = dgrs_save_paths_for(SavePlatform::PS4);
+    CHECK_EQ(ps4_dgrs.root, std::string(kPs4DgrsSaveRoot));
+    CHECK_EQ(ps4_dgrs.root, std::string("/data/DGR-PS4"));
+    CHECK_EQ(ps4_dgrs.profile_path(), std::string("/data/DGR-PS4/save/profile.sav"));
+    CHECK_EQ(ps4_dgrs.challenge_path(), std::string("/data/DGR-PS4/save/challenge.sav"));
+    CHECK_EQ(ps4_dgrs.system_path(), std::string("/data/DGR-PS4/save/system.sav"));
+    CHECK_EQ(ps4_dgrs.game_settings_path(),
+             std::string("/data/DGR-PS4/config/settings.sav"));
+    CHECK_EQ(ps4_dgrs.achievements_path(),
+             std::string("/data/DGR-PS4/config/achievements.sav"));
+    CHECK_EQ(ps4_dgrs.benchmark_marker_path(),
+             std::string("/data/DGR-PS4/config/benchmark_in_progress.txt"));
+    SavePaths overridden_dgrs = dgrs_save_paths_for(SavePlatform::PS4, "C:/tmp/dg/");
+    CHECK_EQ(overridden_dgrs.root, std::string("C:/tmp/dg"));
+    CHECK_EQ(overridden_dgrs.profile_path(), std::string("C:/tmp/dg/save/profile.sav"));
+
+    // Compile-time conditional path selection plus DG_SAVE_DIR override.
+    const char* existing = std::getenv("DG_SAVE_DIR");
+    const bool had_env = existing != nullptr;
+    const std::string old_env = had_env ? existing : "";
+    set_env_var("DG_SAVE_DIR", nullptr);
+
+    SavePaths legacy_default = default_save_paths();
+    SavePaths dgrs_default = default_dgrs_save_paths();
+#if defined(__ORBIS__) || defined(DG_PLATFORM_PS4)
+    CHECK_EQ(legacy_default.root, std::string("/data/drunken-goddess-reflux"));
+    CHECK_EQ(dgrs_default.root, std::string("/data/DGR-PS4"));
+    CHECK_EQ(dgrs_default.game_settings_path(),
+             std::string("/data/DGR-PS4/config/settings.sav"));
+#else
+    CHECK_EQ(legacy_default.root, std::string("dg-savedata"));
+    CHECK_EQ(dgrs_default.root, std::string("dg-savedata"));
+    CHECK_EQ(dgrs_default.game_settings_path(),
+             std::string("dg-savedata/config/settings.sav"));
+#endif
+
+    set_env_var("DG_SAVE_DIR", "C:/tmp/dg-save-env/");
+    SavePaths legacy_env = default_save_paths();
+    SavePaths dgrs_env = default_dgrs_save_paths();
+    CHECK_EQ(legacy_env.root, std::string("C:/tmp/dg-save-env"));
+    CHECK_EQ(dgrs_env.root, std::string("C:/tmp/dg-save-env"));
+    CHECK_EQ(dgrs_env.achievements_path(),
+             std::string("C:/tmp/dg-save-env/config/achievements.sav"));
+
+    if (had_env) {
+        set_env_var("DG_SAVE_DIR", old_env.c_str());
+    } else {
+        set_env_var("DG_SAVE_DIR", nullptr);
+    }
+
+    // End-to-end: all five b08 DGRS files fit under one root.
+    TempDir dir;
+    SavePaths paths = dgrs_save_paths_for(SavePlatform::Host, dir.file("root"));
+    GameUserSettingsStore settings_store(paths.game_settings_path());
+    ProfileStore profile_store(paths.profile_path());
+    ChallengeStore challenge_store(paths.challenge_path());
+    SystemStore system_store(paths.system_path());
+    AchievementsStore achievements_store(paths.achievements_path());
+    CHECK(settings_store.save(default_game_user_settings()).ok());
+    CHECK(profile_store.save(default_profile_save()).ok());
+    CHECK(challenge_store.save(default_challenge_save()).ok());
+    CHECK(system_store.save(default_system_save()).ok());
+    CHECK(achievements_store.save(default_achievements_save()).ok());
+    CHECK(settings_store.load().status == LoadStatus::Loaded);
+    CHECK(profile_store.load().status == LoadStatus::Loaded);
+    CHECK(challenge_store.load().status == LoadStatus::Loaded);
+    CHECK(system_store.load().status == LoadStatus::Loaded);
+    CHECK(achievements_store.load().status == LoadStatus::Loaded);
+    CHECK(path_exists(paths.benchmark_marker_path()) == false);
+    CHECK(atomic_write_file(paths.benchmark_marker_path(), std::string("1")).ok());
+    CHECK(path_exists(paths.benchmark_marker_path()));
+}
+
+// R04_MORE_TESTS
 }  // namespace
 
 int main() {

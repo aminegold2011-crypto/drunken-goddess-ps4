@@ -117,6 +117,42 @@ struct TickReport {
 
 enum class TransitionKind : std::uint8_t { Push, Pop, Replace, Clear };
 
+// Optional non-owning observer for deterministic trace/regression tools (r07).
+// Callbacks run synchronously on the state-machine thread after the observed
+// operation; pointers are valid only for the duration of the callback.
+class StateObserver {
+public:
+    virtual ~StateObserver() = default;
+    // Called after an applied transition (Clear reports one callback per popped
+    // state, top -> bottom) and for rejected requests (rejected == true).
+    virtual void on_transition(StateMachine& sm, TransitionKind kind, const State* subject,
+                               const State* replaced, std::size_t depth_before,
+                               std::size_t depth_after, bool rejected) {
+        (void)sm;
+        (void)kind;
+        (void)subject;
+        (void)replaced;
+        (void)depth_before;
+        (void)depth_after;
+        (void)rejected;
+    }
+    // Called after an event has bubbled through the stack, before transitions
+    // requested by the handlers are applied. last_state is nullptr if empty.
+    virtual void on_event(StateMachine& sm, const Event& event, bool consumed,
+                          const State* last_state) {
+        (void)sm;
+        (void)event;
+        (void)consumed;
+        (void)last_state;
+    }
+    // Called after each state's render() call, bottom -> top.
+    virtual void on_render(StateMachine& sm, const State& state, const RenderContext& ctx) {
+        (void)sm;
+        (void)state;
+        (void)ctx;
+    }
+};
+
 // Deterministic state stack + event dispatch core.
 // Not thread-safe; drive it from one thread (the host loop).
 class StateMachine {
@@ -172,6 +208,10 @@ public:
     double elapsed() const { return elapsed_; }
     void set_render_backend(void* backend) { render_backend_ = backend; }
     void* render_backend() const { return render_backend_; }
+    // Optional observer (not owned, nullptr to disable). Used by the r07
+    // replay/trace harness; does not affect state machine behavior.
+    void set_observer(StateObserver* observer) { observer_ = observer; }
+    StateObserver* observer() const { return observer_; }
     const StateMachineConfig& config() const { return config_; }
     const StateMachineStats& stats() const { return stats_; }
 
@@ -194,6 +234,7 @@ private:
     double elapsed_ = 0.0;
     bool quit_requested_ = false;
     void* render_backend_ = nullptr;
+    StateObserver* observer_ = nullptr;
     StateMachineStats stats_;
 };
 
