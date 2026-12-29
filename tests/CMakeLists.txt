@@ -74,6 +74,12 @@ if(NOT DG_TARGET_PS4)
       "-DAPP_EXE=$<TARGET_FILE:drunken_goddess>"
       "-DWORK_DIR=${CMAKE_CURRENT_BINARY_DIR}/telemetry-verify"
       -P "${CMAKE_CURRENT_SOURCE_DIR}/verify_telemetry.cmake")
+
+  # Smoke test for the d08 deterministic headless loop CLI (boot/state runtime).
+  add_test(NAME headless_loop.smoke COMMAND dg_headless_loop --ticks 8)
+  set_tests_properties(headless_loop.smoke PROPERTIES
+    PASS_REGULAR_EXPRESSION "result ticks_run=8 "
+    TIMEOUT 60)
 endif()
 
 add_executable(dg_core_state_tests test_state_machine.cpp)

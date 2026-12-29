@@ -136,16 +136,40 @@
   "manifest": {
     "bytes": 10406847,
     "fields": "path, output_path, container, size, sha256, sha1, blake3, source{kind,indexed,container_file,container_id,toc_index,chunk_id,chunk_type,logical_offset,length,compressed,compression_class,compression_methods,blocks | pak: directory_index,entry_offset,data_offset,header_size,stored_size,compression,compression_method_index,block_count,block_size}, verification{algorithm,expected,actual,ok}",
-    "file": "manifest.jsonl",
+    "file_pattern": "manifest.part-NNN.jsonl",
+    "parts": [
+      {
+        "bytes": 4194251,
+        "file": "manifest.part-000.jsonl",
+        "records": 3645,
+        "sha256": "0be74b2177440b643d159a8b9504125b684bd83f47ec93b5d99e20c7d75444ac"
+      },
+      {
+        "bytes": 4193793,
+        "file": "manifest.part-001.jsonl",
+        "records": 4543,
+        "sha256": "9803edada90463a2082f7dd680e6366155a44605335a093be009adf2ed51f2d1"
+      },
+      {
+        "bytes": 2018803,
+        "file": "manifest.part-002.jsonl",
+        "records": 2416,
+        "sha256": "37e77af76a4402715d38ca14974ac14b20e6d08646c21e31a11d1eca82f3028d"
+      }
+    ],
     "records": 10604,
     "schema": "dgps4-full-extraction-manifest-v1",
-    "sha256": "e81eca7fcc3332decfbd75685e7379c4d8a8a7087845b7689e1f2459a2fa3772"
+    "sha256": "e81eca7fcc3332decfbd75685e7379c4d8a8a7087845b7689e1f2459a2fa3772",
+    "split": {
+      "max_part_bytes": 4194304,
+      "rule": "line-boundary chunks; concatenating parts in numeric order is byte-identical to the canonical manifest JSONL"
+    }
   },
   "output_layout": {
     "iostore/": "5,365 IoStore directory-index files at their relative pak paths",
     "iostore_unindexed/global/": "1 global-container chunk named <toc_index:04d>_<chunk_id>_<chunk_type>.bin",
     "iostore_unindexed/main/": "605 unindexed main-container chunks named <toc_index:04d>_<chunk_id>_<chunk_type>.bin",
-    "manifest.jsonl": "deterministic JSONL manifest, one record per extracted file",
+    "manifest.part-*.jsonl": "deterministic JSONL manifest split at 4 MiB line boundaries, one record per line; concatenating parts in order reproduces the canonical 10,604-record manifest",
     "pak/": "4,633 legacy pak entries at their directory-index relative paths",
     "summary.json": "this summary"
   },
