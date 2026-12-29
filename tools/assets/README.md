@@ -63,6 +63,37 @@ with:
 python3 tests/assets/test_build_manifest.py -v
 ```
 
+## Gameplay data compiler (`compile_gameplay_data.py`, x05)
+
+`tools/assets/compile_gameplay_data.py` compiles the committed `e08` gameplay
+extracts (`analysis/gameplay/extracted/`, 60 files) and the `b02` 406-row asset
+census (`analysis/gameplay/data_assets.json`) into 25 deterministic runtime
+JSON datasets, all under `data/gameplay/`, plus `data/gameplay/index.json`
+(sha256/size/counts metadata, not a fragment entry) and
+`analysis/gameplay/gameplay_fragment.json` (`dg.asset-fragment/1`, 25 `data`
+entries sorted by path). It verifies input hashes/counts before writing and
+writes nothing on failure:
+
+```powershell
+python tools\assets\compile_gameplay_data.py
+python tools\assets\compile_gameplay_data.py --check
+python tools\assets\compile_gameplay_data.py --check --json
+python tests\assets\test_compile_gameplay_data.py -v
+python tools\assets\build_manifest.py `
+  --fragment analysis\gameplay\gameplay_fragment.json `
+  --out $env:TEMP\dg_x05_manifest\manifest.json --verify --no-jsonschema --json
+```
+
+`config` is the only `resident` dataset (priority 4, pack `core`); 24 `preload`
+datasets (priorities 20-60) pack into `data`. The real fragment yields 25
+manifest entries (1 stored + 24 zlib, 742,676 pack bytes) and validates with
+`tools/ps4/validate_asset_manifest.py --verify-payloads`. Dataset schemas,
+envelopes, index/fragment formats, counts, dependency graph and known gaps
+(4 unresolved text refs, 17 unresolved tips keys, 24 census rows not
+extracted, 44 in-scope decode issues, duplicate skill-item IDs 6/7/8, raw-root
+`r03_bundle`) are documented in
+[`docs/formats/gameplay_data.md`](../../docs/formats/gameplay_data.md).
+
 ## Audio converter (`convert_audio.py`)
 
 Task `x02`: converts e03's decoded WAVs into raw PCM s16le runtime payloads
