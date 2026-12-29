@@ -59,6 +59,13 @@ add_library(dg::gameplay::boot ALIAS dg_boot_sequence)
 target_include_directories(dg_boot_sequence PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
 target_link_libraries(dg_boot_sequence PUBLIC dg_core_state PRIVATE dg_warnings)
 
+add_library(dg_bar_rules STATIC
+  gameplay/bar_rules.cpp
+)
+add_library(dg::gameplay::bar ALIAS dg_bar_rules)
+target_include_directories(dg_bar_rules PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
+target_link_libraries(dg_bar_rules PRIVATE dg_warnings)
+
 add_executable(dg_telemetry_demo host/telemetry_demo_main.cpp)
 target_link_libraries(dg_telemetry_demo PRIVATE dg_core)
 if(NOT DG_TARGET_PS4)

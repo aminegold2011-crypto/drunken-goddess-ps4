@@ -89,3 +89,10 @@ target_link_libraries(dg_boot_sequence_tests PRIVATE dg_boot_sequence dg_warning
 if(NOT DG_TARGET_PS4)
   add_test(NAME dg_boot_sequence_tests COMMAND dg_boot_sequence_tests)
 endif()
+
+add_executable(dg_bar_rules_tests test_bar_rules.cpp)
+target_include_directories(dg_bar_rules_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
+target_link_libraries(dg_bar_rules_tests PRIVATE dg_bar_rules dg_warnings)
+if(NOT DG_TARGET_PS4)
+  add_test(NAME dg_bar_rules_tests COMMAND dg_bar_rules_tests)
+endif()
