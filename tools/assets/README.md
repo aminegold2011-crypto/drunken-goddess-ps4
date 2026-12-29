@@ -90,3 +90,39 @@ payloads in `C:\dgps4-cache\analysis\flipbooks\`). See
 [`docs/formats/flipbook_animation.md`](../../docs/formats/flipbook_animation.md)
 and `analysis/flipbooks/README.md`; tests are in
 `tests/assets/test_convert_flipbooks.py` (requires Pillow for WebP cases).
+
+## Texture converter (`convert_textures.py`, `derive_texture_semantics.py`; x01)
+
+`tools/assets/convert_textures.py` converts the e01 extracted PNG cache
+(`C:\dgps4-cache\analysis\textures`) into 1,101 runtime texture payloads
+(1,035 `/Game/` Texture2D/Texture2DArray assets; 8 arrays flattened to 74
+layers) and emits metadata-only `analysis/textures/texture_fragment.json`
+(`dg.asset-fragment/1`, 843,707 B, sorted by path, deterministic). Formats:
+PF_BC7→bc7, PF_DXT5→bc3, PF_DXT1→bc1, PF_BC5→bc5 (R,G), PF_B8G8R8A8→bgra8,
+PF_G8→r8; 256-byte GPU-direct alignment; UI entries single-mip preload
+priority 32 (`ui` pack), other textures ondemand priority 128 (`textures`
+pack). Binary payloads stay in cache under
+`C:\dgps4-cache\analysis\textures\runtime`.
+
+The encoder is the C++17 helper `tools/assets/native/texture_codec.cpp`
+(compiled on demand into temp cache, with vendored `stb_image`, `stb_dxt`,
+`bc7enc`, `bcdec`; see `tools/assets/native/README.md`). sRGB flags come from
+`analysis/textures/texture_semantics.json`, derived from the e09 render-probe
+dump with `tools/assets/derive_texture_semantics.py`.
+
+```sh
+python tools/assets/derive_texture_semantics.py \
+  --render-dump C:\dgps4-cache\tools\render_pipeline\render_dump_all.jsonl \
+  --out analysis/textures/texture_semantics.json
+python tools/assets/convert_textures.py --dry-run --json
+python tools/assets/convert_textures.py --jobs 4
+python tests/assets/test_convert_textures.py -v
+python tools/assets/build_manifest.py \
+  --fragment analysis/textures/texture_fragment.json \
+  --source-root C:\dgps4-cache\analysis\textures\runtime \
+  --out "$env:TEMP\x01_validate\assets\manifest.json" --build-id x01-check --verify --json
+```
+
+Full policy, format/mip/sRGB/path rules, exclusion table, budgets and
+limitations are in
+[`docs/rendering/texture_pipeline.md`](../../docs/rendering/texture_pipeline.md).
