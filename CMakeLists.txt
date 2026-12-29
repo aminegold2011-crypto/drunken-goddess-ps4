@@ -76,6 +76,7 @@ add_subdirectory(src/platform)
 add_subdirectory(src/assets)
 
 add_subdirectory(src)
+add_subdirectory(src/audio)
 add_subdirectory(src/render)
 
 if(DG_BUILD_TESTS)

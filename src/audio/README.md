@@ -20,14 +20,23 @@ src/audio/
     audio_backend.hpp   backend contract shared by host WAV and PS4 AudioOut
     wav_io.hpp          streaming RIFF/WAVE writer + reader (PCM16 / IEEE float32)
     wav_backend.hpp     AudioBackend implementation writing a WAV file offline
+    cue_manifest.hpp    compact cue manifest data model + JSON/file loader
+    cue_controller.hpp  SC/CS cue controller (BGM slots, SE pool, voice queue, ducking)
   src/
     audio_types.cpp, audio_clip.cpp, audio_stream.cpp, mixer.cpp,
-    wav_io.cpp, wav_backend.cpp
-  tests/test_audio.cpp  self-contained host test suite (11 tests, 147,751 checks)
+    wav_io.cpp, wav_backend.cpp, cue_manifest.cpp, cue_controller.cpp
+  tests/test_audio.cpp           mixer/WAV/backend host tests (11 tests, 147,751 checks)
+  tests/test_cue_controller.cpp  cue manifest/controller tests (17 tests, 6,351 checks)
+
+data/audio/audio_cue_manifest.json   compact derived cue manifest (no media)
+../../tools/audio/build_cue_manifest.py  deterministic manifest generator
 ```
 
 CMake targets: static library `dg_audio` (alias `dg::audio`) and, when
-`DG_AUDIO_BUILD_TESTS=ON` (default), executable `dg_audio_tests` registered with CTest.
+`DG_AUDIO_BUILD_TESTS=ON` (default), executables `dg_audio_tests` and
+`dg_audio_cue_tests` registered with CTest. `dg_audio` is also built as part of
+the root project (`add_subdirectory(src/audio)`); `DG_BUILD_TESTS=ON` enables
+`dg_audio_cue_tests` there as well.
 
 ## Build and test
 
@@ -48,9 +57,27 @@ cmake --build build\audio-msvc
 build\audio-msvc\dg_audio_tests.exe --out-dir build\audio-msvc\test_output
 ```
 
-The test executable accepts `--out-dir <dir>` (default `test_output`) and writes
-the generated WAV files there. Build outputs (`build/`) and `.wav` files are
-git-ignored and must never be committed.
+The test executables accept `--out-dir <dir>` (default `test_output`) and write
+generated WAV files there. `dg_audio_cue_tests` locates
+`data/audio/audio_cue_manifest.json` through the CMake-baked
+`DG_AUDIO_CUE_MANIFEST_PATH`, the `DG_AUDIO_CUE_MANIFEST_PATH` environment
+variable, or relative fallbacks (override with `--manifest <path>`; see
+`--help`). Build outputs (`build/`) and `.wav` files are git-ignored and must
+never be committed.
+
+Regenerate the committed cue manifest (byte-identical output, 125,487 bytes,
+SHA-256 `2d0a4858e23551807c5533aa64a36a3396aaf4e8909f71bda5042e98bafc4fa3`):
+
+```powershell
+# from the repo root; b12's raw table is not yet merged into main:
+python tools\audio\build_cue_manifest.py `
+  --source-ref origin/agent-36/b12:analysis/audio/audio_cues.json `
+  --out data\audio\audio_cue_manifest.json --print-summary
+# once b12 lands on main:
+python tools\audio\build_cue_manifest.py `
+  --source analysis\audio\audio_cues.json `
+  --out data\audio\audio_cue_manifest.json
+```
 
 ### Generated reference WAV hashes (build artifacts, not committed)
 
@@ -190,6 +217,109 @@ and block size; `renderOffline()` requires `start()` and updates `callbacks`,
     frames, deterministic repeat file equality, float32 backend, error paths.
 11. `voice_limits_and_lifecycle` — constructor/source validation, max voice limit,
     slot reuse with new handles, stopAll, silence, null/zero-frame renders.
+
+## Cue manifest and controller (task g05)
+
+`CueManifest` (`cue_manifest.hpp`/`.cpp`) loads
+`data/audio/audio_cue_manifest.json` (schema `dgps4.audio_cue_manifest/v1`)
+with a dependency-free strict JSON DOM parser and validates schema, numeric
+ranges, category/bus values and referential integrity (unknown asset IDs,
+non-SC nested cues, duplicate keys, trailing data, malformed JSON are
+rejected with a descriptive error). `CueController`
+(`cue_controller.hpp`/`.cpp`) bridges the manifest to `Mixer` through the
+`CueAssetProvider` interface (`MemoryCueAssetProvider` is provided for host
+tests and integration demos).
+
+### Manifest contents
+
+Generated deterministically by `tools/audio/build_cue_manifest.py` from b12's
+`analysis/audio/audio_cues.json` (1,830,326 bytes, SHA-256
+`33fe93edb902ff91a24e10769ab98b7c3647f544fbba6da206bdd681e9e226aa`, 906
+table entries); the derived manifest contains no media:
+
+- **890 playable wave assets**: 31 BGM, 6 ME, 144 SE, 709 Voice.
+- **100 cues**: 5 SC SoundCues (2 BGM once-wrappers `SC_bgm010_Once` /
+  `SC_bgm210_Once` and 3 SE variant groups: Count_Down 9 variants, Count_Up 9
+  variants, Serach_FootStep 4 variants) and 95 CS EventScript mappings (2 me,
+  18 se, 37 voice, 38 mixed). Six CS entries nest an SC SoundCue
+  (`CS_EVENT_040_01`, `CS_EVENT_070_01`, `CS_EVENT_220_01`,
+  `CS_EVENT_END08_00` -> Count_Up; `CS_EVENT_END02_00` -> bgm010_Once;
+  `CS_EVENT_END10_00` -> bgm210_Once).
+- **Mapping coverage**: 790/890 wave assets are reachable from at least one
+  cue (88.76%): BGM 12/31, ME 6/6, SE 91/144, Voice 681/709. The remaining 100
+  unmapped waves (19 bgm, 53 se, 28 voice) are listed in
+  `unresolved.unmapped_waves`; they include `se/ExpGauge_Loop` and
+  `se/SoulAura_Loop` (the only unmapped looping SE assets).
+- **Unresolved / analysis notes**: 14 unreferenced asset entries
+  (`unresolved.unreferenced_assets`), 4 waves without an embedded SoundClass
+  (`se/Footstep_Bar_L/R`, `se/Footstep_Toilet_L/R` ->
+  `unresolved.unresolved_sound_class`; resolved to SC_SE/SC_SFX by
+  `SC_MainGame_Serach_FootStep`), 4 SE/Voice name collisions
+  (`BATTLE_TRICK_PUKEYKISS_000/010/020/030`; bare names return
+  `AssetAmbiguous`, category-qualified IDs play), 0 unresolved CS path/name
+  refs, and 11 non-wave controls (4 sound_class, 1 sound_mix, 5
+  voice_effect_preset, 1 attenuation; lookup-only, `NotPlayable`).
+- **Mix defaults**: 48 kHz stereo; bus gains 1.0 for Master/BGM/SFX/Voice/UI;
+  BGM fade-in 100 ms, crossfade 400 ms, 64-frame fade quantum; SE pool 16
+  (max 24), 4 per cue; 2 voice slots; automatic `voice_active` rule ducks BGM
+  to 0.398 (-8 dB) with 50 ms attack / 250 ms release, priority 30.
+- `unresolved.pending_conversion`: all 890 waves await e03 conversion. Until
+  the provider supplies PCM the controller reports `AssetUnavailable`
+  (`stats().missingAssets`).
+
+### Controller behavior
+
+- **Lookup**: cue names take precedence over asset names. `SC_*` cues play;
+  `CS_*` script packages and controls are `NotPlayable` (their mapping is
+  available through `resolveCue()`/`findCue()`). Exact asset IDs and unique
+  bare names (`bgm010`, `PutGlass`) play directly; colliding bare names return
+  `AssetAmbiguous`.
+- **BGM**: two streaming slots A/B, chosen explicitly or by `Auto` (first
+  empty slot, otherwise alternating into the older slot). The previous track
+  is faded out as the `outgoing` track of its own slot while the new track
+  fades in on the other (or same, for explicit replacement). `crossfade=false`
+  or `fadeOutMs=0` cuts the previous track immediately. `fadeInMs`/
+  `fadeOutMs < 0` use manifest defaults; `LoopMode::Auto` follows the asset
+  `loop` flag (`SC_*_Once` wrappers force once), `ForceLoop`/`Once` override.
+  Pause/resume and immediate or fade-out stops are supported.
+- **SE/ME**: one-shot pool shared by SE and ME (ME is routed to the SFX bus).
+  Per-cue concurrency limit is keyed by SC cue name (so variants share a limit)
+  or by asset ID for direct plays. When full, the lowest-priority resident is
+  the steal victim (oldest among equal priorities); the incoming voice must
+  have priority >= the victim or the call returns `PoolFull`.
+- **Voice**: one sounding primary line plus one queued line (manifest
+  `voice_slots` clamped to 1..2). A line arriving while both are occupied
+  returns `VoiceBusy` and emits `VoiceRejected`. Natural completion promotes
+  the queued line at the next quantum boundary (`VoiceFinished` then
+  `VoiceStarted`); immediate `stopVoice`/`stopAllVoices` promote synchronously.
+  Timed `stopVoice(id, fadeMs)` fades and promotes when the fade completes.
+- **Ducking**: envelopes step on the 64-frame quantum grid. The manifest
+  `voice_active` rule is automatic and active while the primary voice sounds
+  (including during its timed fade-out stop). `PlayOptions::duckGain > 0`
+  overrides that rule's gain for the primary line (clamped [0, 1]; 1.0 disables
+  the audible duck). `setDuckTrigger` creates or updates manual triggers on any
+  mixer bus; the strongest (minimum) gain wins, ties break by higher priority
+  then lexicographically smaller id; attack time is used when ducking deeper,
+  release time when recovering.
+- **Mixing**: `setBusGain` sets base gains (clamped [0, 4]) and pushes
+  `base * duckFactor` to the mixer bus; Master gain applies once to the summed
+  mix. Mono sources use constant-power pan, stereo sources use balance pan.
+  `renderInt16` is bit-identical to `convertFloatToPcm16` over `renderFloat`.
+- **Rendering/events**: `renderFloat`/`renderInt16` split caller blocks on the
+  quantum grid; fades, ducking, state transitions and `CueEvent`s update at
+  boundaries and depend only on the absolute frame clock. `renderCallback`
+  adapts the controller to `AudioBackend` / `WavFileBackend`.
+
+### Cue tests (`dg_audio_cue_tests`)
+
+17 tests / 6,351 checks using synthetic PCM clips only: manifest
+load/summary/coverage, SC/CS mapping, lookup/resolution, SC variant selection,
+BGM fades/slots/crossfade/loop/once/stops, block-split invariance and int16,
+render callback + WAV backend, SE lifecycle/stops/steal, Voice
+queue/promotion, automatic duck attack/release on fade-out stop, per-cue
+`duckGain` overrides, manual duck triggers and tie-breaks, bus gains/pan/
+clipping/sine exactness, name helpers/provider utilities, and a minimal
+manifest plus JSON/schema/integrity rejection cases.
 
 ## Not included / limitations
 
