@@ -261,10 +261,16 @@ DG_TEST(logo_variant_mapping_and_names) {
     DG_CHECK(logo_variant_for_language("ja") == LogoVariant::JP);
     DG_CHECK(logo_variant_for_language("JA") == LogoVariant::JP);
     DG_CHECK(logo_variant_for_language("zh-Hans") == LogoVariant::SC);
-    DG_CHECK(logo_variant_for_language("zh-Hant") == LogoVariant::SC);
+    DG_CHECK(logo_variant_for_language("ZH-HANS") == LogoVariant::SC);
+    DG_CHECK(logo_variant_for_language("zh-Hant") == LogoVariant::EN);
+    DG_CHECK(logo_variant_for_language("zh") == LogoVariant::EN);
+    DG_CHECK(logo_variant_for_language("jp") == LogoVariant::EN);
+    DG_CHECK(logo_variant_for_language("zh-hans-CN") == LogoVariant::EN);
+    DG_CHECK(logo_variant_for_language("ja-JP") == LogoVariant::EN);
     DG_CHECK(logo_variant_for_language("en") == LogoVariant::EN);
     DG_CHECK(logo_variant_for_language("fr") == LogoVariant::EN);
     DG_CHECK(logo_variant_for_language("unknown") == LogoVariant::EN);
+    DG_CHECK(logo_variant_for_language("") == LogoVariant::EN);
 }
 
 DG_TEST(boot_switch_parsing) {
@@ -297,7 +303,7 @@ DG_TEST(boot_switch_parsing) {
     DG_CHECK(ignored.offline);
 }
 
-DG_TEST(default_config_matches_b15_evidence_and_validates) {
+DG_TEST(default_config_matches_b15_b18_evidence_and_validates) {
     const BootConfig config = BootConfig::game_defaults();
     DG_CHECK_EQ(config.boot_map, std::string("/Game/Bacchus/Maps/Boot.Boot"));
     DG_CHECK_EQ(config.title_map, std::string("/Game/Bacchus/Maps/Boot.Boot"));
@@ -305,7 +311,20 @@ DG_TEST(default_config_matches_b15_evidence_and_validates) {
                 std::string("/Game/Bacchus/Maps/Sandbox/MainGame/"
                             "LV_Sandbox_MainGame.LV_Sandbox_MainGame"));
     DG_CHECK_EQ(config.default_language, std::string("en"));
-    DG_CHECK_EQ(config.notice_text_key, std::string("SYS_STARTUP_000"));
+    DG_CHECK_EQ(config.notice_text_table, std::string("DA_LocalizeTextData_UI"));
+    DG_CHECK_EQ(config.notice_heading_key, std::string("SYS_ATTENTION_010"));
+    DG_CHECK_EQ(config.notice_body_key, std::string("SYS_ATTENTION_020"));
+    DG_CHECK_EQ(config.timing.logo_fallback_duration_seconds, 40.541667);
+    const BootNoticeTimelineEvidence& timeline = config.confirmed_notice_timeline;
+    DG_CHECK_EQ(timeline.fam_clip_seconds, 1.0);
+    DG_CHECK_EQ(timeline.ticks_per_second, 60000);
+    DG_CHECK_EQ(timeline.fade_in_end_ticks, 30000);
+    DG_CHECK_EQ(timeline.hold_end_ticks, 300000);
+    DG_CHECK_EQ(timeline.playback_range_end_exclusive_ticks, 330001);
+    DG_CHECK_EQ(timeline.fade_in_seconds, 0.5);
+    DG_CHECK_EQ(timeline.hold_seconds, 4.5);
+    DG_CHECK_EQ(timeline.fade_out_seconds, 0.5);
+    DG_CHECK_EQ(timeline.total_seconds, 5.5);
     DG_CHECK_EQ(config.logo_movie_en, std::string("Movie/Logo/T_PRERENDER_OP_EN.mp4"));
     DG_CHECK_EQ(config.logo_movie_jp, std::string("Movie/Logo/T_PRERENDER_OP_JP.mp4"));
     DG_CHECK_EQ(config.logo_movie_sc, std::string("Movie/Logo/T_PRERENDER_OP_SC.mp4"));
@@ -407,6 +426,21 @@ DG_TEST(default_config_matches_b15_evidence_and_validates) {
     {
         BootConfig c = config;
         c.timing.logo_fallback_duration_seconds = 0.0;
+        expect_invalid(c);
+    }
+    {
+        BootConfig c = config;
+        c.notice_text_table.clear();
+        expect_invalid(c);
+    }
+    {
+        BootConfig c = config;
+        c.notice_heading_key.clear();
+        expect_invalid(c);
+    }
+    {
+        BootConfig c = config;
+        c.notice_body_key.clear();
         expect_invalid(c);
     }
 }
@@ -630,7 +664,9 @@ DG_TEST(first_run_full_sequence_and_saves) {
     DG_CHECK_EQ(ctx->notice_skips, std::uint64_t{0});
     DG_CHECK_EQ(ctx->logo_skips, std::uint64_t{0});
     DG_CHECK_EQ(ctx->ignored_inputs, std::uint64_t{0});
-    DG_CHECK(has_trace(*ctx, "notice_text", "boot_notice", "key=SYS_STARTUP_000"));
+    DG_CHECK(has_trace(*ctx, "notice_text", "boot_notice",
+                       "table=DA_LocalizeTextData_UI heading=SYS_ATTENTION_010 "
+                       "body=SYS_ATTENTION_020"));
     DG_CHECK(has_trace(*ctx, "advance", "boot_notice", "hold_time"));
     DG_CHECK(has_trace(*ctx, "play_media", "boot_logo", "variant=EN"));
     DG_CHECK(has_trace(*ctx, "logo_finished", "boot_logo"));
@@ -766,7 +802,33 @@ DG_TEST(saved_language_unsupported_shows_picker_with_system_seed) {
     DG_CHECK_EQ(rig.save->stored_data().language_code, std::string("zh-Hans"));
 }
 
-DG_TEST(saved_language_plays_sc_logo_and_skips_picker) {
+DG_TEST(saved_language_zh_hans_plays_sc_logo_and_skips_picker) {
+    BootConfig config = fast_config();
+    BootSystemData stored;
+    stored.has_played_boot_flow = false;
+    stored.has_saved_language = true;
+    stored.language_code = "zh-Hans";
+    auto store = std::make_shared<MemoryBootSaveStore>(stored);
+    Rig rig = make_rig(config, store);
+    BootFlow flow(config, BootOptions{}, std::move(rig.deps));
+    auto ctx = flow.context();
+    StateMachine machine;
+    flow.install(machine);
+
+    run_until(machine, [&ctx]() { return ctx->phase == BootPhase::Title; }, 200);
+    DG_CHECK(ctx->phase == BootPhase::Title);
+    DG_CHECK_EQ(entered_states_joined(*ctx),
+                std::string("boot_checks,loading,boot_notice,boot_logo,title"));
+    DG_CHECK(ctx->needs_language_select == false);
+    DG_CHECK(ctx->logo_variant == LogoVariant::SC);
+    DG_CHECK_EQ(ctx->logo_uri, config.logo_movie_sc);
+    DG_CHECK_EQ(rig.media->current_uri(), config.logo_movie_sc);
+    DG_CHECK_EQ(ctx->active_language_code, std::string("zh-Hans"));
+    DG_CHECK(rig.save->stored_data().has_played_boot_flow);
+    DG_CHECK_EQ(rig.save->stored_data().language_code, std::string("zh-Hans"));
+}
+
+DG_TEST(saved_zh_hant_language_falls_back_to_en_logo) {
     BootConfig config = fast_config();
     BootSystemData stored;
     stored.has_played_boot_flow = false;
@@ -784,9 +846,10 @@ DG_TEST(saved_language_plays_sc_logo_and_skips_picker) {
     DG_CHECK_EQ(entered_states_joined(*ctx),
                 std::string("boot_checks,loading,boot_notice,boot_logo,title"));
     DG_CHECK(ctx->needs_language_select == false);
-    DG_CHECK(ctx->logo_variant == LogoVariant::SC);
-    DG_CHECK_EQ(ctx->logo_uri, config.logo_movie_sc);
-    DG_CHECK_EQ(rig.media->current_uri(), config.logo_movie_sc);
+    DG_CHECK(ctx->logo_variant == LogoVariant::EN);
+    DG_CHECK_EQ(ctx->logo_uri, config.logo_movie_en);
+    DG_CHECK_EQ(rig.media->current_uri(), config.logo_movie_en);
+    DG_CHECK(has_trace(*ctx, "play_media", "boot_logo", "variant=EN"));
     DG_CHECK_EQ(ctx->active_language_code, std::string("zh-Hant"));
     DG_CHECK(rig.save->stored_data().has_played_boot_flow);
     DG_CHECK_EQ(rig.save->stored_data().language_code, std::string("zh-Hant"));
