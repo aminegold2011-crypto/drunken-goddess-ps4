@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "generated": "2026-12-29",
-  "wave": "wave1+wave2+wave3",
-  "description": "Drunken Goddess Reflux fresh PS4 port task board (original UE5 build only; no iOS port artifacts). Wave 1: 60 independent extraction/analysis/PS4/core/assets tasks. Wave 2: 29 integration, runtime, gameplay, PS4 backend and verification tasks. Wave 3: 51 runtime asset conversion, gameplay/UI/audio/video runtime integration, PS4 app/packaging, follow-up evidence analysis and release verification tasks.",
+  "wave": "wave1+wave2+wave3+wave4+wave5 (real reverse-engineered port)",
+  "description": "Drunken Goddess Reflux PS4 port board. Waves 1-4 (a01-rel01) delivered the clean-room analysis/runtime prototype and real asset bundle/fake PKG v1. Wave 5 (p01-p36, see docs/ps4/real_port_plan.md) is the REAL reverse-engineered port: decompile the original UE5.8 shipping exe, recover exact gameplay/UI/EventScript/save/audio/video logic, port it 1:1 into the PS4 runtime with real assets/UI/3D/GNM rendering, wire the PS4 entry, rebuild the fake PKG, audit parity (no placeholders) and validate on hardware.",
   "tasks": [
     {
       "id": "a01",
@@ -1854,6 +1854,488 @@
       "report": "reports/tasks/rel01.md",
       "brief": "POST-RELEASE DELIVERY TASK (wave4, user asked for the real fake PKG): 140/140 tasks are done on main 22387d7, but the only fake PKG so far is fixture mode (6.6 MB, synthetic bundle). The real 2.5 GiB x12 payloads were never persisted and full-mode packaging (PRE-03 / BLK-PKG-05 in docs/RELEASE_GAPS.md, reports/tasks/x12.md + s14.md) never ran. Deliver the real full-asset unsigned fake PKG. All tools/reports are on main. Work on branch agent-<N>/rel01.\n\nSTEPS:\n1) python bin\\ps4-git.py ensure-clone; start task; python bin\\ps4-fetch.py ensure (originals 1.2 GB -> C:\\dgps4-cache\\original).\n2) Deps on fresh windows-2022 runner: .NET 10 SDK (install via dotnet-install.ps1 -Channel 10.0 if missing), LLVM clang/clang++ (C:\\Program Files\\LLVM\\bin; set CC/CXX if convert_textures cannot find a C compiler), FFmpeg 9.1-essentials EXACTLY from https://www.gyan.dev/ffmpeg/builds/packages/ffmpeg-9.1-essentials_build.zip unpacked to C:\\dgps4-cache\\tools\\ffmpeg\\ffmpeg-9.1-essentials_build\\bin (add to PATH; expected ffmpeg.exe sha256 starts ed8f66cb / ffprobe df0199f6, see e10 report), Git Bash, clang-cl or cl for build_binka.ps1.\n3) Regenerate payload caches with the committed tools (defaults write under C:\\dgps4-cache\\analysis; commands + findings in reports/tasks/e01..e10, x01..x11; use logs under $env:TEMP\\dgwork):\n   - e01: python tools\\textures\\extract_textures.py (auto-downloads verified Oodle DLL cba195... to C:\\dgps4-cache\\tools\\oodle\\oodle-data-shared.dll; builds net10 C# extractor; ~380 MB PNGs)\n   - x01: python tools\\assets\\convert_textures.py --jobs 4 --json (runtime 1.06 GB)\n   - e02: python tools\\fonts\\font_inventory.py --clean --oodle-dll C:\\dgps4-cache\\tools\\oodle\\oodle-data-shared.dll ; x03: python tools\\assets\\convert_fonts.py\n   - e03: powershell -NoProfile -ExecutionPolicy Bypass -File tools\\audio\\build_binka.ps1 ; python tools\\audio\\extract_audio.py --oodle-dll C:\\dgps4-cache\\tools\\oodle\\oodle-data-shared.dll --binka-dll tools\\audio\\_build\\binka.dll --out-dir C:\\dgps4-cache\\analysis\\audio\\decoded --manifest $env:TEMP\\dgwork\\extracted_work.json (898 WAVs; do not overwrite committed analysis\\audio\\extracted_manifest.json with volatile timings) ; x02: python tools\\assets\\convert_audio.py --json (runtime 0.99 GB)\n   - e04: python tools\\video\\extract_videos.py (ffmpeg/ffprobe on PATH) ; x10 uniform720: python tools\\ps4\\prepare_movies.py --policy uniform720 --out-dir C:\\dgps4-cache\\analysis\\video_prepared_720 --output-manifest $env:TEMP\\dgwork\\prepared720.json (85 mp4s)\n   - e05: python tools\\e05_models\\run_e05_models.py --mode all (~10 min) ; x08: python tools\\assets\\convert_models.py ; x09: python tools\\assets\\convert_flipbooks.py\n   - x04/x05/x06/x07/x11 payloads are already in the repo.\n   IMPORTANT: these tools may rewrite committed fragments/manifests (analysis\\..., data\\...). They must stay byte-identical to main: after each step run `git diff --stat` / `git checkout -- analysis data` if only volatile fields changed; if a real content diff appears, record it as a finding and do NOT commit changed payload manifests. Never commit payloads/binaries.\n4) Build bundle: python tools\\assets\\build_game_bundle.py --video-variant uniform720 --out build\\assets\\bundle_uniform720 --clean --json. Verify with tools\\ps4\\validate_asset_manifest.py ... --root build\\assets\\bundle_uniform720 --verify-payloads: expect complete=true, 10 packs, 2,548 packed entries, 85 loose videos, total payload 2,543,275,823 B, gaps none, and manifest.json sha256 2e4720f653ec92861d2d9f07afed606812882a5b48cb08c47b95482b79afd4c8 (reference pins in reports/tasks/x12.md). If a hash differs, diagnose using the report (wrong ffmpeg version, wrong fragment, etc.); never fake hashes.\n5) PERSIST IMMEDIATELY before packaging (protect against 350-min job timeout/disk loss): create pre-release `bundle-uniform720-v1` on aminegold2011-crypto/drunken-goddess-ps4 and upload the whole bundle tree (manifest.json, 10 packs/*.dgpack each <1.1 GiB, 85 video/*.mp4, bundle_lock/sha256_index/SHA256SUMS/budget reports; all files <2 GiB) with GH_TOKEN=$env:PROJECT_TOKEN (never print the token; gh release create/upload). Verify asset count/sizes on the release. If GitHub release upload is denied, record the exact error and request-help/leave a blocker.\n6) Full-mode package on Windows Git Bash: obtain OpenOrbis v0.5.4 toolchain (inspect scripts/ps4/ci/install-openorbis-ci.sh + s14 report; s14 verified Windows Git Bash using the v0.5.4 tarball with host tools bin/windows) and prebuilt app ELF from CI artifact ps4-runtime-52607217864-1 (or any latest ps4-runtime artifact), then run with env PS4_PACKAGE_MODE=full PS4_BUNDLE_DIR=<bundle dir> PS4_ELF=<drunken_goddess.elf> PS4_EBOOT=<drunken_goddess.eboot.bin> PS4_OUT_DIR=... bash scripts/ps4/ci/build-ps4-full-package.sh. Expect package-report.json mode full, reference_verified=true (if bundle matches pins), pkg_validate 28 [OK]/0 [FAIL], pkg_extract verifies every staged inner-PFS file hash, PKG ~2.5 GB. Free disk first: delete C:\\dgps4-cache\\original, PNGs, decoded WAVs, runtime caches after the bundle release is complete (runner C: is ~14 GB).\n7) Publish PKG: split the final fake PKG into <2 GiB parts (e.g. split -b 1900m or 7z volumes) and upload the parts + SHA256SUMS.txt + package-report.json to pre-release `ps4-fake-pkg-v1.0` on the canonical repo (CONVENTIONS: parts named IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg.part-aa/.part-ab, join instructions in release body; give full PKG sha256 and part sha256s). Write reports/tasks/rel01.md with exact commands, sizes, sha256s, release tags/URLs, verification and any failures/blockers. Commit only report/small helper scripts; deliver branch, validate, done. If blocked, record exact blocker + next command in the report and request-help; keep whatever payload release was completed.\n\nTIME/DISK: job timeout 350 min; run steps sequentially with logs; monitor disk free. Record milestone progress on the board.",
       "acceptance": "Real uniform720 x12 payload bundle rebuilt from originals and persisted in GitHub release bundle-uniform720-v1 (manifest sha256 2e4720f6... and 2,543,275,823 payload bytes per reference); full-mode fake PKG built by scripts/ps4/ci/build-ps4-full-package.sh with reference_verified=true, pkg_validate 28 OK, pkg_extract hashes verified; PKG split into <2 GiB parts with SHA256SUMS and package-report.json published in release ps4-fake-pkg-v1.0 with join instructions; reports/tasks/rel01.md committed with commands/hashes/evidence; task done on the board."
+    },
+    {
+      "id": "p01",
+      "title": "Exe decompilation pipeline, derived indexes and key-function map",
+      "area": "analysis",
+      "priority": 1,
+      "deps": [],
+      "mode": "build",
+      "report": "reports/tasks/p01.md",
+      "brief": "WAVE 5 (real reverse-engineered PS4 port; user rejected the clean-room prototype: read docs/ps4/real_port_plan.md first). The original game logic must be recovered from the shipping exe: C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe (151,393,064 B, sha256 9c657b78...; run python bin\\ps4-fetch.py ensure to populate C:\\dgps4-cache\\original).\nBuild a reproducible decompilation pipeline under tools/rev/ (pin Ghidra headless + JDK on Windows RDP or a Linux CI runner; REA is configured on RDPs via scripts/windows-rdp/configure-rea.ps1; r2/llvm-objdump may supplement). Run full auto-analysis of the shipping exe and export ONLY derived artifacts (never commit the exe or large binary dumps): function inventory (entry/size/name/namespace), imports/exports, strings+xrefs, vtables/RTTI, UE reflection-name xref call graph, and targeted decompiled pseudo-C for the key functions. Split any JSON > 4 MiB at line boundaries with a deterministic concat manifest (LF, <5 MiB per file).\nCross-reference the CUE4Parse cooked JSON export (a14, 3,672 packages; .usmap d43af4f5...) and existing reports (b01/b05/b09/b14/b15/b18, g01/g02/g03, r*). Locate and document with address + string/xref evidence: WinMain/entry, UE engine init/main loop, ProcessEvent/Blueprint dispatch, EventScript VM and command dispatcher, bar/drink/skill rules, search/scoring/Fam handlers, UMG/UI flow, save/profile code. Deliver tools/rev/ scripts + docs/rev/README.md (exact commands, versions, hashes, runtimes) + analysis/rev/ indexes + analysis/rev/key_functions.json. Report honest limits (stripped symbols, analysis completeness).",
+      "acceptance": "tools/rev/ scripts reproducibly fetch/install tools (pinned versions+sha256) and analyze the exe end-to-end from originals; committed compact derived indexes parse and contain functions/strings/xrefs; analysis/rev/key_functions.json maps >= 15 key functions (entry/main loop/ProcessEvent/EventScript VM/bar/search/scoring/Fam/UI/save) each with address, evidence chain and confidence; report lists exact commands, tool hashes, runtimes and limitations; no original binaries or oversized blobs committed."
+    },
+    {
+      "id": "p02",
+      "title": "Original game reference capture harness (golden traces and screenshots)",
+      "area": "analysis",
+      "priority": 1,
+      "deps": [],
+      "mode": "build",
+      "report": "reports/tasks/p02.md",
+      "brief": "WAVE 5 — read docs/ps4/real_port_plan.md. Build the parity oracle from the ORIGINAL shipping game: C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe (151,393,064 B, sha256 9c657b78...; run python bin\\ps4-fetch.py ensure to populate C:\\dgps4-cache\\original).\nDetermine whether PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe can be launched on a Windows RDP runner (github windows-2022; likely no GPU) or another available runner. Try windowed/low resolution, -dx11/-dx12, WARP/software D3D12 where possible, logging and screen capture; evaluate Linux runner under Wine/vkd3d only if Windows fails. If it runs, build a scripted input+capture harness under tools/rev/capture/ that records deterministic golden evidence for: boot->title, menu->new game, one bar round (drink/skill/deck/fam), search branch, result screen, save/load, pause/settings, a video cutscene. Capture screenshots (PNG <= 1 MiB each; compact derived artifacts under analysis/rev/captures/) plus a trace JSONL schema usable by p14. Document every command and hash.\nIf the exe cannot run, deliver the exact logs/errors from each attempt and the best fallback (e.g. WARP flags, GPU-less alternatives, static-RE-only consequences) — never fabricate traces. Deliver tools/rev/capture/*, docs/rev/capture.md, analysis/rev/captures/.",
+      "acceptance": "A reproducible capture attempt exists with exact commands/results (launch success or documented blocker with logs); if successful: trace schema documented, captures committed for boot/title, bar round, search, result, save/load, settings and >= 1 video/cutscene, each with hash/inputs; if unsuccessful: exact failure logs and a concrete fallback plan for parity evidence in report."
+    },
+    {
+      "id": "p03",
+      "title": "Recover exact boot/title/screen flow from the shipping exe",
+      "area": "gameplay",
+      "priority": 2,
+      "deps": [
+        "p01"
+      ],
+      "mode": "build",
+      "report": "reports/tasks/p03.md",
+      "brief": "WAVE 5. Using p01's decompilation indexes and p02 captures where available, recover the exact boot/title/menu/screen flow from the shipping exe: startup sequence, splash/notices, title gating, screen state machine, transitions/timers/input gating, EventScript/UMG/config involvement. Verify against b15/b18 evidence (data/config/boot_config.json, boot_sequence.json, b18 state probe) and existing runtime analysis. Decompile the relevant functions with address + pseudocode + data fields cited for every state/transition. Deliver docs/gameplay/boot_flow_recovered.md + analysis/gameplay/boot_flow_recovered.json (state table, guards, timers, evidence) + tests/traces. Mark any unproven item explicitly.",
+      "acceptance": "Every boot/title/menu state and transition is documented with exe address/pseudocode and data-file evidence; JSON schema-valid and deterministic; any item without binary evidence is listed as open with next probe; report includes verification commands and matches b15/b18 or documents corrections."
+    },
+    {
+      "id": "p04",
+      "title": "Recover exact bar, drink and skill-item rules from the shipping exe",
+      "area": "gameplay",
+      "priority": 1,
+      "deps": [
+        "p01"
+      ],
+      "mode": "build",
+      "report": "reports/tasks/p04.md",
+      "brief": "WAVE 5. Reverse-engineer the bar/drink/skill rules in the shipping exe and resolve g01 U01–U24 plus rank parameter U15/U22, skill outcome rolls, deck pattern/draw/bust, alcohol/ABV, special bottles, buff cards, Fam gauge/select/blessing. Cross-check every formula against g01 bar_rules_data.inc + DataAssets (drinks, skill_items, fam_skills, main_game_rule, key_items, deck_templates, DT_*). For each resolved mechanic cite exe address + pseudocode and give input/output test vectors; mark anything still unproven as an explicit blocker with next probe (never invent formulas). Deliver docs/gameplay/bar_rules_recovered.md, analysis/gameplay/bar_rules_recovered.json, analysis/gameplay/bar_rule_vectors.json.",
+      "acceptance": "All U01–U24 each have either (a) resolved formula with address/pseudocode + test vectors, or (b) explicit blocker with next probe; recovered JSON + vectors are deterministic and validated by a test/script; report maps each U id to evidence and lists remaining blockers."
+    },
+    {
+      "id": "p05",
+      "title": "Recover exact bar state machine (T01–T29, Q1–Q8, b16 answers)",
+      "area": "gameplay",
+      "priority": 1,
+      "deps": [
+        "p01"
+      ],
+      "mode": "build",
+      "report": "reports/tasks/p05.md",
+      "brief": "WAVE 5. Recover the exact bar-loop state machine from the shipping exe: all transitions T01–T29, session questions Q1–Q8 and the b16 helper answers (Q1-Q4 state machine evidence on main 22387d7), guards, timers, triggers, ordering, unknown/mixed transitions (T06/T08/T19/T29/G09/G13, mixed T10/T23/T24/T25/T27). Decompile guard handlers and prove each transition with address/pseudocode + deterministic trace; validate against b16 state_probe(--scan-refs) and analysis/gameplay/state_machine.json. Deliver analysis/gameplay/bar_state_machine_recovered.json, docs/gameplay/bar_state_machine_recovered.md, trace tests.",
+      "acceptance": "Every T01–T29/Q1–Q8 entry has binary evidence (address+pseudocode) and a deterministic trace test or an explicit open blocker with next probe; recovered state machine JSON validates and matches or corrects b16 with citations; tests run in CI."
+    },
+    {
+      "id": "p06",
+      "title": "Recover exact search/collection rules and missing-event behavior",
+      "area": "gameplay",
+      "priority": 2,
+      "deps": [
+        "p01"
+      ],
+      "mode": "build",
+      "report": "reports/tasks/p06.md",
+      "brief": "WAVE 5. Reverse-engineer search/collection logic in the shipping exe and resolve g03 U01–U21: stool branch, soul scattering/award, collection rules, profile persistence. Find the original behavior for the missing CS_EVENT_060_00 target and T_SRS_G_NoGradient texture (is it handled dynamically/fallback in exe or an asset-name alias?) and document exactly what the original does. Cross-check with b02/b10/r02/r18 reports and decoded scripts. Deliver docs/gameplay/search_rules_recovered.md, analysis/gameplay/search_rules_recovered.json, test vectors.",
+      "acceptance": "U01–U21 each resolved with exe address/pseudocode + vectors or listed as explicit blocker+next probe; CS_EVENT_060_00 and T_SRS_G_NoGradient original semantics proven (or exact blocker); recovered spec validated by deterministic tests."
+    },
+    {
+      "id": "p07",
+      "title": "Recover exact scoring, difficulty, rank and result-screen logic",
+      "area": "gameplay",
+      "priority": 2,
+      "deps": [
+        "p01"
+      ],
+      "mode": "build",
+      "report": "reports/tasks/p07.md",
+      "brief": "WAVE 5. Reverse-engineer scoring/result logic in the shipping exe: g02 H1–H10 and U01–U20, rank thresholds/parameters, deck bonus '+28' resolution, WB_OverkillBonus/WB_Choise/HandCheckButton logic, score calculation order/rounding, result screen composition/flow. Cite address/pseudocode + data fields and provide test vectors; mark unproven items as explicit blockers (no guesses). Deliver docs/gameplay/scoring_recovered.md, analysis/gameplay/scoring_recovered.json, analysis/gameplay/scoring_vectors.json.",
+      "acceptance": "All H1–H10/U01–U20 have resolved formula with binary evidence + test vectors or explicit blocker with next probe; result composition flow documented with evidence; tests/scripts validate vectors deterministically."
+    },
+    {
+      "id": "p08",
+      "title": "Recover exact Fam/skill runtime and cut-in/trick flow",
+      "area": "gameplay",
+      "priority": 2,
+      "deps": [
+        "p01"
+      ],
+      "mode": "build",
+      "report": "reports/tasks/p08.md",
+      "brief": "WAVE 5. Reverse-engineer the Fam/skill runtime in the shipping exe: activation, gauge, select, Femme blessing, rule 0010 (missing localization keys SYS_01RUL_10_00/01 and abilities), legacy disabled skill placeholders, 20 Fam manifest gaps, and cut-in/trick flow mapped to b17 analysis/gameplay/fam_animations.json (3,088,333 B; 604 checks) and fam_runtime_manifest.json. Cite exe address/pseudocode + data fields; provide test vectors. Deliver docs/gameplay/fam_runtime_recovered.md, analysis/gameplay/fam_runtime_recovered.json.",
+      "acceptance": "Every Fam rule/flow gap (incl. rule 0010 and 20 manifest gaps) has binary evidence + behavior or explicit blocker with next probe; b17 manifest triggers mapped to recovered functions; deterministic tests validate."
+    },
+    {
+      "id": "p09",
+      "title": "Recover exact EventScript VM and all command handler semantics",
+      "area": "gameplay",
+      "priority": 1,
+      "deps": [
+        "p01"
+      ],
+      "mode": "build",
+      "report": "reports/tasks/p09.md",
+      "brief": "WAVE 5. Decompile the EventScript VM and command dispatcher in the shipping exe; recover semantics of every command handler in analysis/gameplay/event_command_schema.json/handlers, resolve the 4 generic-unknown command classes (~17 exports), parameter serialization, default/missing-target behavior, and validate against all 126 decoded scripts (analysis/gameplay/event_scripts_decoded.json). Include CS_EVENT_060_00 semantics. Deliver docs/gameplay/eventscript_vm_recovered.md, analysis/gameplay/eventscript_vm_recovered.json, tests/vectors for each opcode.",
+      "acceptance": "VM dispatch and every command handler documented with exe address/pseudocode; 4 unknown command classes resolved (or explicit blocker+probe); all 126 scripts parse/execute with recovered semantics; tests validate handler vectors."
+    },
+    {
+      "id": "p10",
+      "title": "Recover real UI/UMG screen flow, widgets and asset references",
+      "area": "gameplay",
+      "priority": 2,
+      "deps": [
+        "p01"
+      ],
+      "mode": "build",
+      "report": "reports/tasks/p10.md",
+      "brief": "WAVE 5. Recover the real UI system from the shipping exe + cooked UMG/UI exports: screen graph for title/menus/settings/pause/bar HUD/search/result, widget behavior/timers/animations, r13 19 unknown items, missing x07 navigation rules, r17 placeholders (WB_OverkillBonus, WB_Choise/HandCheckButton, deck '+28'), text formatting/localization lookup. Map every widget/node to real extracted textures/fonts/atlases/layout data (which real asset each placeholder must become) and document references. Deliver docs/ui/recovered_ui_flow.md, analysis/ui/recovered_ui_flow.json, analysis/ui/widget_assets_map.json, expected screen tree goldens.",
+      "acceptance": "All screens/widgets incl. r13 19 items and r17 placeholders resolved to real assets/behavior with exe or cooked-data evidence; navigation rules complete; widget_assets_map covers every rendered node; schema validated; remaining unknowns explicit."
+    },
+    {
+      "id": "p11",
+      "title": "Recover exact input mapping, navigation and replay behavior",
+      "area": "gameplay",
+      "priority": 3,
+      "deps": [
+        "p01"
+      ],
+      "mode": "build",
+      "report": "reports/tasks/p11.md",
+      "brief": "WAVE 5. Recover input behavior from the shipping exe + data/config/input_map.json: keyboard/mouse->action mapping, UI focus/navigation/repeat/timers, pause/hotkeys, and the replay format/version semantics. Provide a concrete DS4 mapping preserving original actions. Deliver docs/gameplay/input_recovered.md, analysis/gameplay/input_recovered.json, tests.",
+      "acceptance": "Input action map, navigation/repeat rules and replay format documented with exe/config evidence; tests validate mapping and replay round-trip; no boundary stubs referenced as final."
+    },
+    {
+      "id": "p12",
+      "title": "Recover exact save/profile/settings format and behavior",
+      "area": "gameplay",
+      "priority": 3,
+      "deps": [
+        "p01"
+      ],
+      "mode": "build",
+      "report": "reports/tasks/p12.md",
+      "brief": "WAVE 5. Reverse-engineer save/profile/settings serialization in the shipping exe: binary/JSON layout, magic/versioning, checksum/validation, corrupt/newer-save refusal behavior, default values, file paths/names. Deliver docs/gameplay/save_format_recovered.md, analysis/gameplay/save_format_recovered.json + schema, parser/serializer test vectors.",
+      "acceptance": "Exact layout/validation rules proven with exe address/pseudocode + data evidence; round-trip + corrupt/newer file tests pass; report lists exact paths/names and open items if any."
+    },
+    {
+      "id": "p13",
+      "title": "Recover exact audio/video cue semantics and trigger tables",
+      "area": "gameplay",
+      "priority": 3,
+      "deps": [
+        "p01",
+        "p09"
+      ],
+      "mode": "build",
+      "report": "reports/tasks/p13.md",
+      "brief": "WAVE 5. Recover audio/video cue triggering from the shipping exe + EventScripts: BGM/SFX/voice cue IDs, play/skip/pause/loop rules, transition timing, video control and A/V sync cues. Cross-check b12 audio cues, audio runtime fragment, uniform720 video manifest and prepared manifest; produce complete cue tables mapped to real converted assets. Deliver docs/gameplay/av_cues_recovered.md, analysis/gameplay/av_cues_recovered.json, tests.",
+      "acceptance": "Cue tables for all scripts/scenes with exe/script evidence; each cue mapped to real asset path/hash; video control rules proven; tests validate cue selection deterministically."
+    },
+    {
+      "id": "p14",
+      "title": "Golden trace parity harness (original vs port)",
+      "area": "core",
+      "priority": 2,
+      "deps": [
+        "p02"
+      ],
+      "mode": "build",
+      "report": "reports/tasks/p14.md",
+      "brief": "WAVE 5. Build the deterministic parity harness: a shared JSONL trace schema, input replay runner for the port host runtime, golden loader for p02 original captures, diff tool with documented tolerance rules, and a CI gate. Support boot/title/menu, bar rounds, search, result, save/load and settings. Seed with available p02 goldens and synthetic unit vectors; make it easy for p15–p20 to add goldens. Deliver tools/parity/*, docs/parity.md, tests, CI wiring.",
+      "acceptance": "tools/parity runs on CI host: loads golden traces (real p02 or synthetic vectors clearly labelled), executes port traces, reports deterministic pass/fail diffs; unit tests cover diff/tolerance; docs specify schema and how new goldens are captured/added."
+    },
+    {
+      "id": "p15",
+      "title": "Replace clean-room bar rules/state machine with exact recovered logic",
+      "area": "gameplay",
+      "priority": 2,
+      "deps": [
+        "p04",
+        "p05"
+      ],
+      "mode": "build",
+      "report": "reports/tasks/p15.md",
+      "brief": "WAVE 5. Implement the recovered bar/drink/skill rules and bar state machine (p04/p05) in the runtime, replacing clean-room approximations: remove RuleHooks/hypotheses for resolved mechanics, keep evidence identifiers, regenerate bar_rules_data from committed generators, update session controller (Q1–Q8) to exact behavior. Add unit tests + parity tests using p04/p05 vectors and p14 harness. Deliver code + reports + docs update.",
+      "acceptance": "All resolved U01–U24/T01–T29/Q1–Q8 implemented exactly; RuleHooks removed for resolved items (remaining explicit blockers documented); unit + parity tests pass; generated data drift check passes."
+    },
+    {
+      "id": "p16",
+      "title": "Replace clean-room search/scoring/Fam modules with exact recovered logic",
+      "area": "gameplay",
+      "priority": 2,
+      "deps": [
+        "p06",
+        "p07",
+        "p08"
+      ],
+      "mode": "build",
+      "report": "reports/tasks/p16.md",
+      "brief": "WAVE 5. Implement recovered search, scoring/result and Fam logic (p06/p07/p08) in runtime modules and UI adapters, removing clean-room guesses/placeholders for resolved items; update result screen adapter to real composition; deterministic tests + parity via p14. Deliver code + reports.",
+      "acceptance": "Recovered behavior implemented for search/scoring/Fam incl. edge cases/ties/rounding; resolved placeholders removed; unit + parity tests pass; remaining blockers explicit and listed."
+    },
+    {
+      "id": "p17",
+      "title": "Implement exact EventScript VM handlers and execute all 126 scripts",
+      "area": "gameplay",
+      "priority": 2,
+      "deps": [
+        "p09"
+      ],
+      "mode": "build",
+      "report": "reports/tasks/p17.md",
+      "brief": "WAVE 5. Implement the recovered EventScript VM semantics and all command handlers (p09) incl. the 4 formerly unknown commands and missing-target behavior; remove diagnostic+continue defaults where real behavior is known. Validate all 126 decoded scripts execute with recovered semantics; add handler vector tests + script regression tests. Deliver code + reports.",
+      "acceptance": "VM + all handlers match p09 with tests; all 126 scripts execute deterministically under recovered VM; formerly unknown commands have tested implementations; report lists any remaining unknown with evidence."
+    },
+    {
+      "id": "p18",
+      "title": "Implement real UI screen/widget flow with real layouts, textures and fonts",
+      "area": "gameplay",
+      "priority": 2,
+      "deps": [
+        "p10"
+      ],
+      "mode": "build",
+      "report": "reports/tasks/p18.md",
+      "brief": "WAVE 5. Replace the host UI's placeholder image blocks, 5x7 fallback glyphs, flat Slider/ProgressBar/BackgroundBlur approximations and placeholder/empty widgets with the real UI recovered in p10: real layouts/widget trees, real extracted textures/atlases/fonts, real text/localization layout, navigation/transitions/animations/timers. Render all screens (title, menus, settings, pause, bar HUD, search, result) on host; compare output frames against p02 original screenshots with documented tolerance. Deliver code + docs/ui/* + golden frames + comparison report.",
+      "acceptance": "Every screen renders from real extracted assets/data with no placeholder blocks/glyphs/widgets; host golden frames produced and compared to original captures (or labeled synthetic if p02 unavailable); UI tests + parity pass; report lists any residual differences."
+    },
+    {
+      "id": "p19",
+      "title": "Wire exact save, input, audio and video cue runtime behavior",
+      "area": "core",
+      "priority": 3,
+      "deps": [
+        "p11",
+        "p12",
+        "p13"
+      ],
+      "mode": "build",
+      "report": "reports/tasks/p19.md",
+      "brief": "WAVE 5. Wire the recovered save/profile/settings format (p12), input mapping/replay (p11) and audio/video cue runtime (p13) into the host runtime, replacing boundary stubs/hooks and default approximations where real behavior is recovered. Validate save round-trip/corrupt handling, input mapping, replay determinism and cue execution with tests + p14 parity. Deliver code + reports.",
+      "acceptance": "Host runtime uses recovered save/input/cue logic with tests covering round-trip/corrupt/newer, replay determinism and cue sequences; removed stubs documented; no fake defaults remain in ported paths."
+    },
+    {
+      "id": "p20",
+      "title": "Full host playthrough parity without placeholders",
+      "area": "core",
+      "priority": 2,
+      "deps": [
+        "p15",
+        "p16",
+        "p17",
+        "p18",
+        "p19"
+      ],
+      "mode": "build",
+      "report": "reports/tasks/p20.md",
+      "brief": "WAVE 5. Assemble the full host playthrough: boot -> title -> menu -> bar round(s) -> search -> result -> pause/settings -> save/load, driven by recovered EventScript/gameplay/UI/save/input/audio/video cue logic. Run p14 parity vs original goldens and screenshot comparisons via p18; produce a deterministic end-to-end trace. Fix integration issues; report any remaining gap honestly (must be zero for playable paths or explicit blocker). Deliver docs/parity_playthrough.md + golden outputs + report.",
+      "acceptance": "End-to-end host playthrough runs deterministically to completion with recovered logic, real UI assets, real cues, save/load; parity + screenshot gates run via CI; zero placeholders in ported paths; any open gap explicitly listed with evidence."
+    },
+    {
+      "id": "p21",
+      "title": "Activate real GNM shader pipeline (.sb) and first-light ELF/PKG",
+      "area": "ps4",
+      "priority": 1,
+      "deps": [],
+      "mode": "build",
+      "report": "reports/tasks/p21.md",
+      "brief": "WAVE 5 — critical PS4 spike. docs/ps4/shaders.md pins PS4-OpenGNM/opengnm-psbc + opengnm, glslang 16.7.0 and build_psbc.py; s08 built the pipeline in Linux CI, but q08/RELEASE_GAPS REND-02/PKG-05 state .sb binaries are absent and build-ps4-runtime/build-ps4-full-package default DG_RENDER_PS4_GNM=OFF. Make it real: run the CI job/scripts locally or hosted to build opengnm-psbc, compile the real shader set (src/render/ps4/shaders/*.glsl -> .sb via glslang + opengnm-psbc: UI quad, text atlas, 3D mesh/skinning, flipbook, postprocess as needed), verify .sb outputs (sizes/sha256), switch the real build scripts to DG_RENDER_PS4_GNM=ON, build dg_ps4_firstlight ELF/OELF + fake PKG artifacts, record run/artifact ids + hashes. If PSBC genuinely cannot run, deliver exact logs and a concrete alternative (e.g. sample-derived GNM shaders). Deliver docs/ps4/gnm_activation.md, CI/script changes, artifact evidence.",
+      "acceptance": "Documented opengnm-psbc build + .sb compilation succeeds (or exact blocker with logs+alternative); real build path uses GNM ON and produces ELF/PKG artifacts with recorded IDs/hashes; .sb validation evidence included; report lists exact commands."
+    },
+    {
+      "id": "p22",
+      "title": "GNM 2D renderer with real UI textures, atlases and fonts",
+      "area": "ps4",
+      "priority": 2,
+      "deps": [
+        "p21",
+        "p10"
+      ],
+      "mode": "build",
+      "report": "reports/tasks/p22.md",
+      "brief": "WAVE 5. Implement the real PS4 GNM 2D UI renderer: textured quad pipeline with BCn texture upload, font atlas/sfnt glyph rendering, real screen/widget tree from p10/p18 (no hashed placeholder blocks, no 5x7 fallback glyphs). Render real title/bar/search/result/settings frames; capture evidence (host GNM/firstlight offscreen or PS4/fpPS4 if available); compare to original screenshots from p02. Deliver code + docs + captures + report.",
+      "acceptance": "Real UI assets render through GNM/OpenGNM on PS4 build path; no placeholder drawing in the UI path; frame captures produced and compared to original (or exact PENDING documented if console-only); tests/build artifacts pass."
+    },
+    {
+      "id": "p23",
+      "title": "GNM 3D renderer: models, skeletal animation, materials, flipbooks, cut-ins",
+      "area": "ps4",
+      "priority": 2,
+      "deps": [
+        "p21"
+      ],
+      "mode": "build",
+      "report": "reports/tasks/p23.md",
+      "brief": "WAVE 5. Implement real PS4 GNM 3D rendering from the converted original models (x08: 89 meshes, 74 flipbooks, 305 materials) and metadata: vertex/index upload, skeletal skinning/animation, materials/textures (with p24 path), flipbook cut-ins, bar scene/camera. Produce frame captures for the bar scene/characters/cut-ins; compare composition against original captures where available (else document expected visuals from assets/analysis). Profile draw calls/memory; report exact fidelity limits. Deliver code + captures + report.",
+      "acceptance": "GNM 3D path renders real converted models/animations/materials/flipbooks (no stub hooks); captures produced; report states exact visual parity and remaining differences; builds on PS4 path."
+    },
+    {
+      "id": "p24",
+      "title": "PS4 texture format and GPU upload pipeline",
+      "area": "ps4",
+      "priority": 3,
+      "deps": [
+        "p21"
+      ],
+      "mode": "build",
+      "report": "reports/tasks/p24.md",
+      "brief": "WAVE 5. Implement/verify the PS4 texture path: BCn family formats used by x01 payloads, GNM tiling/swizzle, mip chains, upload sizes and memory budgets; validate against converted payload metadata (1,101 entries) and a sample set covering all formats. Provide host tests + PS4 build; document formats/limits. Deliver code + docs/ps4/textures_upload.md + report.",
+      "acceptance": "Texture upload path handles every converted texture format with tests and memory accounting; no placeholder/unverified format path; docs list exact formats/sizes and evidence."
+    },
+    {
+      "id": "p25",
+      "title": "Real PS4 video playback (decoder + VideoOut + A/V sync)",
+      "area": "ps4",
+      "priority": 2,
+      "deps": [
+        "p21"
+      ],
+      "mode": "build",
+      "report": "reports/tasks/p25.md",
+      "brief": "WAVE 5. Replace the video stub hook with real PS4 playback: evaluate/pin a decoder that builds for Orbis (cross-compiled ffmpeg, openh264, minih264 or similar) or a software YUV path, wire VideoOut presentation (double/triple buffer, color range) and audio-clock sync; validate on host and build a dg_ps4_video_smoke ELF/PKG artifact. Play the 85 uniform720 videos (and verify prepared assets); document skip/pause/loop per p13. Deliver code + docs/ps4/video_backend_v2.md + smoke artifact + logs.",
+      "acceptance": "Real decode+present pipeline builds for PS4 and plays the full video set on host/smoke with A/V sync tests; no default decode stub; smoke ELF/PKG artifact recorded; report exact console-PENDING items."
+    },
+    {
+      "id": "p26",
+      "title": "Real PS4 audio output and mixing",
+      "area": "ps4",
+      "priority": 3,
+      "deps": [
+        "p13"
+      ],
+      "mode": "build",
+      "report": "reports/tasks/p26.md",
+      "brief": "WAVE 5. Implement/wire real PS4 audio output and mixing for BGM/SFX/voice cues (p13): AudioOut 48k stereo buffers/threads, volume/mixing, audio clock for video sync, cue table wiring; emit audio device markers for device_run. Add tests and a smoke artifact; document console-PENDING parts. Deliver code + docs + report.",
+      "acceptance": "Audio runtime plays cue sequences through the real PS4 audio backend path with unit/smoke tests; markers emitted in smoke; report lists any PENDING console checks."
+    },
+    {
+      "id": "p27",
+      "title": "Real PS4 input, save and persistence paths",
+      "area": "ps4",
+      "priority": 3,
+      "deps": [
+        "p11",
+        "p12"
+      ],
+      "mode": "build",
+      "report": "reports/tasks/p27.md",
+      "brief": "WAVE 5. Implement/wire real PS4 input (scePad DS4 mapping from p11, replay on console) and save/persistence (p12 format on a real PS4 save root, round-trip/corrupt/newer refusal). Replace window_ps4.cpp boundary stubs and assumed paths. Add tests + smoke artifact; docs update. Deliver code + report.",
+      "acceptance": "scePad mapping and save root paths implemented with tests; no boundary stub in ported paths; smoke artifact covers input/save; remaining console-PENDING checks listed."
+    },
+    {
+      "id": "p28",
+      "title": "Wire the real runtime into the PS4 entry (replace service shell)",
+      "area": "ps4",
+      "priority": 2,
+      "deps": [
+        "p20",
+        "p22",
+        "p23",
+        "p25",
+        "p26",
+        "p27"
+      ],
+      "mode": "build",
+      "report": "reports/tasks/p28.md",
+      "brief": "WAVE 5. Replace the Ps4RuntimePorts service shell/black-frame loop with the real runtime flow: boot -> title -> menu -> bar -> search -> result -> pause/settings -> save/load driving recovered gameplay, EventScript VM, real UI/GNM 2D/3D, video, audio, input and persistence. Update src/ps4_app/ps4_entry.cpp + runtime ports; remove placeholder/fallback paths; emit real state telemetry. Build the PS4 ELF; verify on host + PS4 build path tests. Deliver code + docs/ps4/runtime_entry_v2.md + report.",
+      "acceptance": "ps4_entry drives the real full game flow (no black-frame shell); all subsystems wired; PS4 ELF builds with GNM ON; host + build tests pass; remaining unresolved/hardware-PENDING items explicit in report."
+    },
+    {
+      "id": "p29",
+      "title": "Device markers, telemetry and 12-gate signoff wiring",
+      "area": "ps4",
+      "priority": 3,
+      "deps": [
+        "p28"
+      ],
+      "mode": "build",
+      "report": "reports/tasks/p29.md",
+      "brief": "WAVE 5. Wire all device harness markers/telemetry needed by docs/ps4/device_testing.md, docs/ps4/release_signoff.md and device_run.py (boot, gnm_firstlight, ui_2d, audio, video, pad, saves, telemetry_fatal, console_commands, cleanup, evidence manifest, evaluation) into the real PS4 ELF; reconcile stale docs with the real entry; ensure selftests/evaluator pass offline. Deliver code + docs updates + report.",
+      "acceptance": "All 12 gate markers emitted by the real ELF paths and documented; device_run selftests pass offline; docs have no stale s12/shell descriptions; remaining console-only run listed PENDING."
+    },
+    {
+      "id": "p30",
+      "title": "Rebuild updated real bundle and full-mode fake PKG v2 release",
+      "area": "ps4",
+      "priority": 2,
+      "deps": [
+        "p28",
+        "p29"
+      ],
+      "mode": "build",
+      "report": "reports/tasks/p30.md",
+      "brief": "WAVE 5. Rebuild the real asset bundle from the wave5 tree (include all real UI/atlas/font/extra payloads needed by the port; update manifests/derived references truthfully with new hashes; never fake or hand-edit reference hashes) and package a full-mode fake PKG v2 with OpenOrbis v0.5.4 + the new real runtime ELF. Run pkg_validate/pkg_extract/join checks, publish split release (<2 GiB parts + SHA256SUMS + package-report + build-info; version tag e.g. ps4-fake-pkg-v2.0 + bundle-uniform720-v2 or documented variant). Record exact sizes/hashes and reproduction steps in report.",
+      "acceptance": "Bundle rebuilt from wave5 tree with complete verified manifest; full-mode PKG v2 validated (0 FAIL, extract 100%) and published split with SHA256SUMS; release assets + hashes match report; join verified."
+    },
+    {
+      "id": "p31",
+      "title": "PS4 hardware validation run (12-gate evidence)",
+      "area": "ps4",
+      "priority": 3,
+      "deps": [
+        "p30"
+      ],
+      "mode": "build",
+      "report": "reports/tasks/p31.md",
+      "brief": "WAVE 5. Execute the hardware acceptance checklist (docs/ps4/device_testing.md, release_signoff.md, device_run_checklist.md) on a jailbroken/GoldHEN PS4 or, if no console is reachable, test via fpPS4 if it can run the fake PKG. Archive logs/captures outside git per runbook; run device_run.py evaluate/signoff --strict; report every gate PASS/PENDING/FAIL honestly. If blocked by no console access, state exact blocker and what the user must run. Deliver report + evidence manifest/hashes.",
+      "acceptance": "Report lists all 12 gates with exact status and evidence hashes/commands; PASS only with real on-console evidence; no fabricated pass; if blocked, exact next command/runbook for user console provided."
+    },
+    {
+      "id": "p32",
+      "title": "Independent parity and no-placeholder audit (q08 successor)",
+      "area": "analysis",
+      "priority": 4,
+      "deps": [
+        "p20",
+        "p28",
+        "p30"
+      ],
+      "mode": "build",
+      "report": "reports/tasks/p32.md",
+      "brief": "WAVE 5. Perform an independent audit of the wave5 port against the original exe/data/captures: verify 15 subsystems for parity, list any remaining placeholders/stubs/fallbacks/unresolved mechanics with file:line, check UI/asset references are real, check trace/screenshot parity evidence, update docs/RELEASE_GAPS.md and analysis/release_gaps_wave5.json (counts, remaining items, hardware status). Reject inflated claims. Deliver audit report + updated register.",
+      "acceptance": "Independent audit covers all 15 subsystems with file:line evidence; every remaining gap/placeholder listed or zero; JSON register valid; report explicitly states what is proven vs PENDING; no unchecked-box reports."
+    },
+    {
+      "id": "p33",
+      "title": "Final truthful docs, release notes and signoff reconciliation",
+      "area": "analysis",
+      "priority": 5,
+      "deps": [
+        "p32"
+      ],
+      "mode": "build",
+      "report": "reports/tasks/p33.md",
+      "brief": "WAVE 5. Final documentation pass: update README.md, docs/project_status.md, docs/ps4/real_port_plan.md status, release notes for the final bundle/PKG, and the signoff table to match real evidence exactly. Remove/correct stale statements from waves 1–4 (e.g. '142/142 done' implying playable). State clearly what works, what is PENDING hardware, and how to reproduce. Deliver docs commit + report.",
+      "acceptance": "Docs/release notes/signoff match the audited evidence with no contradictions; final release artifact paths/hashes and reproduction commands listed; report signs off truthfully or says exactly what blocks final completion."
+    },
+    {
+      "id": "p34",
+      "title": "PS4 performance and memory tuning",
+      "area": "ps4",
+      "priority": 4,
+      "deps": [
+        "p28"
+      ],
+      "mode": "build",
+      "report": "reports/tasks/p34.md",
+      "brief": "WAVE 5. Profile the real PS4 build (or host-simulated budgets): frame pacing target (30/60fps at 720p/1080p), load/streaming times, texture/mesh memory, AudioOut/video buffering; identify bottlenecks and optimize within PS4's 8 GB / base GPU limits; measure with timers/telemetry and record numbers. Deliver profiling report + optimizations + tests.",
+      "acceptance": "Report includes measured frame/memory/load metrics on PS4-valid path (or exact PENDING if console-only), documented optimizations with before/after numbers, and no regressions in parity tests."
+    },
+    {
+      "id": "p35",
+      "title": "Recover and verify localization, text formatting and font stack parity",
+      "area": "gameplay",
+      "priority": 4,
+      "deps": [
+        "p03"
+      ],
+      "mode": "build",
+      "report": "reports/tasks/p35.md",
+      "brief": "WAVE 5. Verify/recover localization + text formatting + font rendering exactly from the original exe/data: all shipped locales/strings, positional placeholder behavior, line-wrap/font selection/fallbacks, font assets/atlases used per UI. Fix host/PS4 text renderer parity; compare rendered text against original captures where available. Deliver docs + code + tests + report.",
+      "acceptance": "Locale/text/font behavior documented with original evidence; text renderer matches recovered rules with tests; any original fallback policy matched (no 5x7 placeholder); report lists any open localization gap."
+    },
+    {
+      "id": "p36",
+      "title": "Hardware validation bugfix follow-ups",
+      "area": "ps4",
+      "priority": 5,
+      "deps": [
+        "p31"
+      ],
+      "mode": "build",
+      "report": "reports/tasks/p36.md",
+      "brief": "WAVE 5. For every failure found in p31 hardware validation (or fpPS4 run), implement fixes, rebuild ELF/PKG as needed, re-run affected gates and record evidence. If many independent failures appear, propose sub-tasks via proposals/<id> instead of one giant change. Deliver fixes + report with gate results.",
+      "acceptance": "Every failure from p31 either fixed with re-test evidence or documented as open blocker with next step; report lists gate-by-gate status after fixes."
     }
   ]
 }
