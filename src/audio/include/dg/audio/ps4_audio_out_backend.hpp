@@ -7,10 +7,13 @@
 #include <cstdint>
 #include <memory>
 #include <string>
+#include <thread>
 #include <vector>
 
-#if defined(__ORBIS__)
-#include <thread>
+#if !defined(__ORBIS__)
+#include <chrono>
+#include <condition_variable>
+#include <mutex>
 #endif
 
 namespace dg::audio {
@@ -91,6 +94,17 @@ struct Ps4AudioOutConfig {
   // Host fake only: device ring capacity in blocks (finite queue model). A normal
   // pump/consume test keeps at most `deviceQueueBlocks` blocks queued.
   size_t deviceQueueBlocks = 4;
+  // Dedicated audio thread (task s11). On PS4 start() always spawns a thread;
+  // on host the s02 default (false) keeps deterministic manual pumping through
+  // pumpBlock(). Ps4AudioRuntime sets this to true and uses the same
+  // renderAndSubmitBlock() loop as the console path.
+  bool useAudioThread = false;
+  // Host only: when useAudioThread is true and blockingOutput is true, the fake
+  // output() call blocks while the device queue is full (modelling the expected
+  // blocking sceAudioOutOutput behaviour) until consumeFrames() frees a slot or
+  // stop() aborts the wait. Ignored on PS4 (real calls always block as the
+  // driver decides).
+  bool blockingOutput = false;
 };
 
 #if !defined(__ORBIS__)
@@ -149,7 +163,7 @@ private:
 //   close()     -> closes the handle, drops queued data, returns 0.
 class FakePs4AudioOutDevice {
 public:
-  explicit FakePs4AudioOutDevice(size_t queueBlocks = 4);
+  explicit FakePs4AudioOutDevice(size_t queueBlocks = 4, bool blockingOutput = false);
 
   FakePs4AudioOutDevice(const FakePs4AudioOutDevice&) = delete;
   FakePs4AudioOutDevice& operator=(const FakePs4AudioOutDevice&) = delete;
@@ -163,40 +177,62 @@ public:
   // Deterministic device playback pump: copies up to `frames` stereo frames from
   // the device ring into `outInterleavedStereo` and fills any missing frames with
   // silence. Returns the number of real frames popped. A shortfall increments
-  // underrunEvents/underrunFrames.
+  // underrunEvents/underrunFrames. In blocking mode it also wakes a writer
+  // blocked in output().
   size_t consumeFrames(int16_t* outInterleavedStereo, size_t frames);
 
-  bool initialized() const noexcept { return initialized_; }
-  bool portOpen() const noexcept { return portOpen_; }
-  int32_t handle() const noexcept { return handle_; }
-  size_t blockFrames() const noexcept { return blockFrames_; }
-  size_t queueCapacityFrames() const noexcept {
-    return ring_ ? ring_->capacityFrames() : 0;
-  }
-  size_t queuedFrames() const noexcept { return ring_ ? ring_->availableFrames() : 0; }
-  size_t queuedBlocks() const noexcept {
-    return (ring_ && blockFrames_ > 0) ? ring_->availableFrames() / blockFrames_ : 0;
-  }
-  int32_t volumeLeft() const noexcept { return volumeLeft_; }
-  int32_t volumeRight() const noexcept { return volumeRight_; }
+  // Threaded mock mode (task s11). When enabled, output(data) waits on a
+  // condition variable while the ring has no room for a whole block instead of
+  // returning BUSY; consumeFrames(), close(), or abortBlockingWait() wake it.
+  // abortBlockingWait() makes a blocked/pending output() return BUSY without
+  // counting an overrun, for orderly stop() of a blocked audio thread.
+  void setBlocking(bool blocking);
+  bool blocking() const noexcept;
+  void abortBlockingWait() noexcept;
+  void clearBlockingAbort() noexcept;
 
-  uint64_t initCalls() const noexcept { return initCalls_; }
-  uint64_t openCalls() const noexcept { return openCalls_; }
-  uint64_t outputCalls() const noexcept { return outputCalls_; }
-  uint64_t setVolumeCalls() const noexcept { return setVolumeCalls_; }
-  uint64_t closeCalls() const noexcept { return closeCalls_; }
-  uint64_t submittedBlocks() const noexcept { return submittedBlocks_; }
-  uint64_t submittedFrames() const noexcept { return submittedFrames_; }
-  uint64_t consumedFrames() const noexcept { return consumedFrames_; }
-  uint64_t underrunEvents() const noexcept { return underrunEvents_; }
-  uint64_t underrunFrames() const noexcept { return underrunFrames_; }
-  uint64_t overrunEvents() const noexcept { return overrunEvents_; }
-  uint64_t overrunFrames() const noexcept { return overrunFrames_; }
-  uint64_t drainCalls() const noexcept { return drainCalls_; }
-  uint64_t drainedFrames() const noexcept { return drainedFrames_; }
+  // Test synchronisation helpers: return true when the condition became true
+  // before the timeout elapsed, false otherwise.
+  bool waitForQueuedBlocks(size_t blocks, uint32_t timeoutMs) const;
+  bool waitForBlockedOutput(uint32_t timeoutMs) const;
+  bool waitForBlockedOutputCount(uint64_t count, uint32_t timeoutMs) const;
+  bool waitForOutputCalls(uint64_t count, uint32_t timeoutMs) const;
+
+  bool initialized() const noexcept;
+  bool portOpen() const noexcept;
+  int32_t handle() const noexcept;
+  size_t blockFrames() const noexcept;
+  size_t queueCapacityFrames() const noexcept;
+  size_t queuedFrames() const noexcept;
+  size_t queuedBlocks() const noexcept;
+  int32_t volumeLeft() const noexcept;
+  int32_t volumeRight() const noexcept;
+
+  uint64_t initCalls() const noexcept;
+  uint64_t openCalls() const noexcept;
+  uint64_t outputCalls() const noexcept;
+  uint64_t setVolumeCalls() const noexcept;
+  uint64_t closeCalls() const noexcept;
+  uint64_t submittedBlocks() const noexcept;
+  uint64_t submittedFrames() const noexcept;
+  uint64_t consumedFrames() const noexcept;
+  uint64_t underrunEvents() const noexcept;
+  uint64_t underrunFrames() const noexcept;
+  uint64_t overrunEvents() const noexcept;
+  uint64_t overrunFrames() const noexcept;
+  uint64_t drainCalls() const noexcept;
+  uint64_t drainedFrames() const noexcept;
+  uint64_t blockedOutputEvents() const noexcept;
+  bool outputBlocked() const noexcept;
 
 private:
+  mutable std::mutex mutex_;
+  mutable std::condition_variable cv_;
+
   size_t queueBlocks_ = 4;
+  bool blocking_ = false;
+  bool abortWait_ = false;
+  bool outputBlocked_ = false;
   bool initialized_ = false;
   bool portOpen_ = false;
   int32_t handle_ = -1;
@@ -220,6 +256,7 @@ private:
   uint64_t overrunFrames_ = 0;
   uint64_t drainCalls_ = 0;
   uint64_t drainedFrames_ = 0;
+  uint64_t blockedOutputEvents_ = 0;
 };
 
 #endif // !defined(__ORBIS__)
@@ -291,6 +328,11 @@ public:
   // Current port handle, or -1 when closed/not opened.
   int32_t deviceHandle() const noexcept { return handle_; }
   size_t blockFrames() const noexcept { return blockFrames_; }
+  // Successful output frames submitted in this open session (atomic; safe to
+  // read from any thread). Advances only after platformOutput() succeeds.
+  uint64_t framesSubmitted() const noexcept {
+    return framesOutput_.load(std::memory_order_acquire);
+  }
 
 #if !defined(__ORBIS__)
   // Deterministic one-block pump for host tests: requires open() + start().
@@ -317,10 +359,9 @@ private:
   // updates atomics. Real-time safe except for the callback itself.
   bool renderAndSubmitBlock();
 
-#if defined(__ORBIS__)
+  // Dedicated audio thread body, shared by the PS4 path and host runtime mode.
   void audioThreadMain();
   std::thread thread_;
-#endif
 
   Ps4AudioOutConfig config_;
   AudioRenderCallback callback_ = nullptr;
