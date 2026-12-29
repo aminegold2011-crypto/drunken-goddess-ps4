@@ -337,7 +337,7 @@ struct BootCallbacks {
     // Optional online init (offline mode never calls it). false is non-fatal.
     std::function<bool()> initialize_online;
     // Optional UI notification when a state is entered.
-    std::function<void(class BootContext&)> on_phase_entered;
+    std::function<void(struct BootContext&)> on_phase_entered;
     // Title handoff: r01 can request a deferred replace/push on the machine.
     std::function<void(dg::core::StateMachine&, TitleAction)> on_title_action;
     std::function<void(const BootError&)> on_error;
