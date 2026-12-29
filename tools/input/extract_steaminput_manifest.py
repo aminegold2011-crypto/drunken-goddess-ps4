@@ -668,10 +668,13 @@ def render_json(manifest: dict) -> str:
 
 
 def cpp_str(value: str) -> str:
-    # Emit UTF-8 bytes escaped as \xNN inside u8 literals for MSVC portability,
-    # avoiding hex-escape swallowing by terminating each byte with "" when the
-    # next character could be a hex digit.
-    out = ['u8"']
+    # Emit ASCII-only ordinary string literals containing UTF-8 bytes escaped
+    # as \xNN for MSVC/Linux portability. Do not use the u8 prefix here: in
+    # C++20 u8 literals have type const char8_t* and cannot initialize the
+    # generated const char* fields, while ordinary literals work in C++17 and
+    # C++20. Hex escapes consume unlimited hex digits, so close and reopen the
+    # literal after each non-ASCII byte run.
+    out = ['"']
     for ch in value:
         if ch == "\\":
             out.append("\\\\")
@@ -687,7 +690,7 @@ def cpp_str(value: str) -> str:
             for b in ch.encode("utf-8"):
                 out.append(f"\\x{b:02x}")
             # \x consumes unlimited hex digits; close and reopen to be safe.
-            out.append('" u8"')
+            out.append('" "')
     out.append('"')
     return "".join(out)
 

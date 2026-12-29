@@ -71,7 +71,8 @@ def main(argv: list[str] | None = None) -> int:
         "files": files,
     }
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(json.dumps(manifest, indent=2, sort_keys=False) + "\n", encoding="utf-8", newline="\n")
+    with out_path.open("w", encoding="utf-8", newline="\n") as handle:
+        handle.write(json.dumps(manifest, indent=2, sort_keys=False) + "\n")
     print(
         f"MANIFEST {out_path} files={len(files)} total_bytes={total_bytes} "
         f"sha256={sha256_file(out_path)}"

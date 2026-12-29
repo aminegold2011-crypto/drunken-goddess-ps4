@@ -69,18 +69,41 @@ endif()
 
 if(DG_BUILD_TESTS)
   enable_testing()
-  set(DG_PLATFORM_BUILD_TESTS ON CACHE BOOL "" FORCE)
-  set(DGPACK_BUILD_TESTS ON CACHE BOOL "" FORCE)
 endif()
+
+# Every subproject's host test targets follow the root DG_BUILD_TESTS switch
+# so tests are wired exactly once and never leak into PS4/no-test builds.
+foreach(_dg_test_option
+    DG_PLATFORM_BUILD_TESTS
+    DGPACK_BUILD_TESTS
+    DG_AUDIO_BUILD_TESTS
+    DG_SAVE_BUILD_TESTS)
+  set(${_dg_test_option} ${DG_BUILD_TESTS} CACHE BOOL "" FORCE)
+endforeach()
+unset(_dg_test_option)
+
 add_subdirectory(src/platform)
 add_subdirectory(src/assets)
+add_subdirectory(src/audio)
+add_subdirectory(src/input)
+add_subdirectory(src/save)
+add_subdirectory(src/video)
 
 add_subdirectory(src)
 add_subdirectory(src/render)
+# d05 2D UI text/glyph atlas; must come after src/render so dg_ui can link dg_render.
+add_subdirectory(src/ui)
+add_subdirectory(src/slice)
+# r03 gameplay data loader + pure deterministic rules.
+add_subdirectory(src/gameplay)
 
 if(DG_BUILD_TESTS)
   add_subdirectory(tests)
+  add_subdirectory(tests/input)
   add_subdirectory(tests/render)
+  add_subdirectory(tests/video)
+  add_subdirectory(tests/slice)
+  add_subdirectory(tests/gameplay)
 endif()
 
 message(STATUS "drunken_goddess ${PROJECT_VERSION}: cxx_std=${DG_CXX_STANDARD} target_ps4=${DG_TARGET_PS4} tests=${DG_BUILD_TESTS}")

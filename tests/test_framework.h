@@ -1,5 +1,6 @@
 #pragma once
 
+#include <chrono>
 #include <sstream>
 #include <string>
 #include <string_view>
@@ -38,6 +39,10 @@ inline std::string to_display(const char* value) {
 }
 inline std::string to_display(bool value) {
   return value ? "true" : "false";
+}
+template <typename Clock, typename Duration>
+std::string to_display(const std::chrono::time_point<Clock, Duration>& value) {
+  return "time_point(" + std::to_string(value.time_since_epoch().count()) + ")";
 }
 template <typename T>
 std::string to_display(const T& value) {

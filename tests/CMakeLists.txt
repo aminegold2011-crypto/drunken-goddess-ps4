@@ -5,6 +5,7 @@ add_executable(dg_tests
   test_log.cpp
   test_cli.cpp
   test_selftest.cpp
+  test_telemetry.cpp
 )
 target_link_libraries(dg_tests PRIVATE dg_core dg_warnings)
 target_include_directories(dg_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
@@ -22,9 +23,20 @@ if(NOT DG_TARGET_PS4)
     cli.defaults
     cli.actions
     cli.log_options
+    cli.telemetry_options
     cli.errors_and_passthrough
     cli.usage_text
     selftest.builtin_checks_pass
+    telemetry.milestone_names_and_budgets
+    telemetry.milestone_clock_and_format
+    telemetry.frame_stats_and_percentiles
+    telemetry.memory_counters_and_peaks
+    telemetry.ring_buffer_rollover
+    telemetry.log_file_crash_safe
+    telemetry.logger_hook_and_echo
+    telemetry.thread_safety
+    telemetry.fatal_handler_and_flush
+    telemetry.default_path_and_summary
   )
   foreach(dg_case IN LISTS DG_TEST_CASES)
     add_test(NAME ${dg_case} COMMAND dg_tests "--filter=${dg_case}")
@@ -46,10 +58,22 @@ if(NOT DG_TARGET_PS4)
 
   add_test(NAME executable.default_run COMMAND drunken_goddess)
   set_tests_properties(executable.default_run PROPERTIES
-    PASS_REGULAR_EXPRESSION "startup complete")
+    PASS_REGULAR_EXPRESSION "startup complete"
+    ENVIRONMENT "DG_CACHE_DIR=${CMAKE_CURRENT_BINARY_DIR}/test-cache-default")
 
   add_test(NAME executable.unknown_option COMMAND drunken_goddess --definitely-not-an-option)
   set_tests_properties(executable.unknown_option PROPERTIES WILL_FAIL TRUE)
+
+  add_test(NAME executable.telemetry_demo COMMAND dg_telemetry_demo)
+  set_tests_properties(executable.telemetry_demo PROPERTIES
+    PASS_REGULAR_EXPRESSION "MILESTONE name=startup_complete")
+
+  add_test(NAME executable.telemetry_verify
+    COMMAND ${CMAKE_COMMAND}
+      "-DDEMO_EXE=$<TARGET_FILE:dg_telemetry_demo>"
+      "-DAPP_EXE=$<TARGET_FILE:drunken_goddess>"
+      "-DWORK_DIR=${CMAKE_CURRENT_BINARY_DIR}/telemetry-verify"
+      -P "${CMAKE_CURRENT_SOURCE_DIR}/verify_telemetry.cmake")
 endif()
 
 add_executable(dg_core_state_tests test_state_machine.cpp)
@@ -57,4 +81,47 @@ target_include_directories(dg_core_state_tests PRIVATE "${CMAKE_CURRENT_SOURCE_D
 target_link_libraries(dg_core_state_tests PRIVATE dg_core_state dg_warnings)
 if(NOT DG_TARGET_PS4)
   add_test(NAME dg_core_state_tests COMMAND dg_core_state_tests)
+endif()
+
+add_executable(dg_boot_sequence_tests test_boot_sequence.cpp)
+target_include_directories(dg_boot_sequence_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
+target_link_libraries(dg_boot_sequence_tests PRIVATE dg_boot_sequence dg_warnings)
+if(NOT DG_TARGET_PS4)
+  add_test(NAME dg_boot_sequence_tests COMMAND dg_boot_sequence_tests)
+endif()
+
+if(NOT DG_TARGET_PS4)
+  add_executable(dg_story_tests
+    test_main.cpp
+    test_framework.cpp
+    test_story.cpp
+  )
+  target_include_directories(dg_story_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
+  target_link_libraries(dg_story_tests PRIVATE dg_story dg_warnings)
+  target_compile_definitions(dg_story_tests PRIVATE DG_STORY_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
+
+  set(DG_STORY_TEST_CASES
+    story.script_library_parses_decoded_library
+    story.control_flow_if_switch
+    story.random_weighted_and_uniform_deterministic
+    story.run_script_nested_and_missing
+    story.jump_and_label
+    story.waits_timer_and_advance
+    story.choice_and_result_index
+    story.wait_event_external
+    story.conditions_core_and_chobi
+    story.command_events_and_generic_dispatch
+    story.all_decoded_classes_dispatch_coverage
+    story.decoded_library_smoke_executes_all_scripts
+    story.determinism_same_seed
+  )
+  foreach(dg_story_case IN LISTS DG_STORY_TEST_CASES)
+    add_test(NAME ${dg_story_case} COMMAND dg_story_tests "--filter=${dg_story_case}")
+  endforeach()
+  add_test(NAME dg_story_tests.all COMMAND dg_story_tests)
+
+  add_executable(dg_bar_rules_tests test_bar_rules.cpp)
+  target_include_directories(dg_bar_rules_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
+  target_link_libraries(dg_bar_rules_tests PRIVATE dg_bar_rules dg_warnings)
+  add_test(NAME dg_bar_rules_tests COMMAND dg_bar_rules_tests)
 endif()

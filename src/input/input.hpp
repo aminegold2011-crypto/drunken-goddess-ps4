@@ -6,6 +6,7 @@
 #include "input/deadzone.hpp"
 #include "input/input_manager.hpp"
 #include "input/mappings.hpp"
+#include "input/ps4_input_core.hpp"
 #include "input/ps4_pad_hook.hpp"
 #include "input/raw_input.hpp"
 #include "input/scripted_backend.hpp"
