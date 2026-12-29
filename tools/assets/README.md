@@ -62,3 +62,49 @@ with:
 ```sh
 python3 tests/assets/test_build_manifest.py -v
 ```
+
+## Audio converter (`convert_audio.py`)
+
+Task `x02`: converts e03's decoded WAVs into raw PCM s16le runtime payloads
+(cache only) and emits metadata-only `analysis/audio/audio_fragment.json`
+(890 game entries, streaming BGM/long Voice, ondemand SE/short Voice/ME):
+
+```sh
+python tools/assets/convert_audio.py
+python tests/assets/test_convert_audio.py -v
+python tools/assets/build_manifest.py \
+  --fragment analysis/audio/audio_fragment.json \
+  --out /tmp/dg_x02_check/manifest.json --verify --json
+```
+
+Conversion rules, path/cue mapping, loop/priority/residency policy, pack
+budgets, exclusions and reproduce commands are documented in
+[`docs/audio/audio_conversion.md`](../../docs/audio/audio_conversion.md).
+
+## Flipbook animation atlases (`convert_flipbooks.py`, x09)
+
+`tools/assets/convert_flipbooks.py` converts the 74 e05 Paper2D flipbook WebPs
+into runtime RGBA8 atlas pages, `dg.anim-flipbook/1` descriptors and a
+`dg.asset-fragment/1` fragment (committed metadata in `analysis/flipbooks/`,
+payloads in `C:\dgps4-cache\analysis\flipbooks\`). See
+[`docs/formats/flipbook_animation.md`](../../docs/formats/flipbook_animation.md)
+and `analysis/flipbooks/README.md`; tests are in
+`tests/assets/test_convert_flipbooks.py` (requires Pillow for WebP cases).
+
+## Model/material converter (`convert_models.py`)
+
+`tools/assets/convert_models.py` (task x08) validates the e05 static-mesh GLBs and material
+params JSON from the derived cache (`C:\dgps4-cache\analysis\models`), emits byte-identical
+GLB copies + normalized material JSON + catalog/index under the cache runtime directory, and
+writes the committed `analysis/models/model_fragment.json`:
+
+```powershell
+python tools\assets\convert_models.py
+python tests\assets\test_convert_models.py -v
+python tools\assets\build_manifest.py --fragment analysis\models\model_fragment.json `
+  --out $env:TEMP\dg_x08_manifest\manifest.json --verify --json
+```
+
+Fragment entries: 89 `raw/glb` (`models/static/<slug>`) and 265 `data/json` (263 materials,
+catalog, index). The current d04/s06 runtime is 2D-only; see `analysis/models/README.md`
+§ "Runtime asset conversion (task x08)" for counts, schema and runtime scope.
