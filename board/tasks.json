@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "generated": "2026-12-29",
-  "wave": "wave1",
-  "description": "Drunken Goddess Reflux fresh PS4 port task board (original UE5 build only; no iOS port artifacts). 60 independent wave-1 tasks: 12 extraction/toolchain, 15 gameplay/data research, 12 PS4 platform, 12 clean-room core scaffold, 9 asset conversion pipelines.",
+  "wave": "wave1+wave2",
+  "description": "Drunken Goddess Reflux fresh PS4 port task board (original UE5 build only; no iOS port artifacts). Wave 1: 60 independent extraction/analysis/PS4/core/assets tasks. Wave 2: 29 integration, runtime, gameplay, PS4 backend and verification tasks with dependencies on wave-1 evidence.",
   "tasks": [
     {
       "id": "a01",
@@ -663,6 +663,443 @@
       "report": "reports/tasks/e09.md",
       "brief": "Analyze materials, shader references, textures, blend modes, particles/VFX and rendering features the game uses (2D/3D mix, UI, flipbook sprites, meshes, lighting, post-processing, render targets, media textures). Use asset names, package references and readable shader/material metadata; do not copy UE compiled shaders. Produce docs/rendering/features.md and analysis/rendering/features.json listing required renderer features, priority for first playable frame, and how each maps to our clean-room renderer/PS4 backend.",
       "acceptance": "rendering feature inventory + report with evidence, priority tiers and concrete renderer backlog items."
+    },
+    {
+      "id": "i01",
+      "title": "Root CMake integration of audio/input/save/video libs and Linux host CI",
+      "area": "core",
+      "priority": 10,
+      "deps": [
+        "d01",
+        "d02",
+        "d03",
+        "d04",
+        "d06",
+        "d07",
+        "d08",
+        "d09",
+        "d11"
+      ],
+      "mode": "build",
+      "report": "reports/tasks/i01.md",
+      "brief": "Integration task. Main already wires dg_core, dg_platform, dgpack, dg_core_state, dg_render into the root CMake project. Add the remaining host-testable libraries from merged branches: dg_audio (src/audio/CMakeLists.txt from d06), dg_input (src/input from d07), dg_save (src/save from d09) and dg_video (src/video from d11), preserving their namespaced aliases and include roots (src/). Make sure their host tests are registered with CTest (enable_testing at top level, test targets wired exactly once, no duplicate target/test names) and that host builds work with DG_CXX_STANDARD=17 and 20. Add a GitHub Actions workflow .github/workflows/build-host.yml for ubuntu-latest that configures CMake, builds all host targets and runs ctest --output-on-failure, plus a Windows MSVC or MinGW job if practical. Verify locally on Windows with MSVC and MinGW and/or clang; report exact configure/build/test commands and pass counts. Do not merge to main yourself; deliver on branch agent-<N>/i01.",
+      "acceptance": "Root CMake configures and builds dg_audio/dg_input/dg_save/dg_video and all existing host tests on Windows (MSVC and one GNU/clang toolchain) with ctest pass counts recorded; .github/workflows/build-host.yml committed; report lists every target/test added and any skipped tests with reasons."
+    },
+    {
+      "id": "i02",
+      "title": "Build the real clean-room runtime ELF and fake PKG in PS4 CI",
+      "area": "ps4",
+      "priority": 10,
+      "deps": [
+        "c11",
+        "d01",
+        "c04"
+      ],
+      "mode": "build",
+      "report": "reports/tasks/i02.md",
+      "brief": "Extend the working Linux PS4 CI (build-ps4.yml + scripts/ps4/ci, OpenOrbis v0.5.4 + clang/lld-18) beyond samples to build our actual runtime object/binary. First prove a minimal clean-room runtime executable (main + dg_core or a small entry) cross-compiled with OpenOrbis as ELF/OELF using the existing toolchain cache, and emit a self-contained fake PKG using the tooling documented in docs/ps4/packaging.md and scripts/ps4/build_pkg.py if feasible. Add a runtime build job/step to .github/workflows/build-ps4.yml that builds and uploads drunken_goddess.elf (and oelf/eboot.bin/pkg when achievable) with SHA256SUMS and readelf headers. Keep the existing sample build working. Because agents cannot push main, validate as far as possible locally (scripts, CMake toolchain logic, clang -fsyntax-only if available) and clearly list what must be verified on the first push to main; provide exact expected artifact paths. Do not merge to main.",
+      "acceptance": "Committed workflow/CMake/toolchain changes build a non-sample clean-room runtime ELF with OpenOrbis on ubuntu-latest and upload it (or document the exact link/runtime-library gap with reproducible log); packaging step produces/validates a fake PKG or has a tested build_pkg.py invocation; report gives commands, expected files, and local verification evidence."
+    },
+    {
+      "id": "a13",
+      "title": "Full original extraction runner with Oodle, BLAKE3/SHA1 verification",
+      "area": "extraction",
+      "priority": 10,
+      "deps": [
+        "a01",
+        "a02",
+        "a03",
+        "a04",
+        "a06"
+      ],
+      "mode": "build",
+      "report": "reports/tasks/a13.md",
+      "brief": "Build tools/ue5/extract_all.py (or extend extract_original.py) to perform a complete, verified extraction of the original Windows build: resolve all 5,365 IoStore directory entries/chunks through analysis/iostore + tools/iostore, and all 4,633 legacy pak entries through tools/ue5/pak_legacy_parser.py, decompressing Oodle blocks with a supplied Oodle runtime DLL (--oodle-dll or DG_OODLE_DLL; never commit the DLL or extracted game files) and verifying every BLAKE3/SHA1 hash available. Extract to C:\\dgps4-cache\\extracted\\full (or --out) with a deterministic manifest (path, size, hashes, source container/chunk/offset) and summary counts. Run it against the original cache on the agent, capture real pass/fail counts and timing, and commit only the script, docs, and small manifest/summary under analysis/ (no raw originals). If any chunks fail to decompress, list exact chunk ids/entries and diagnosis.",
+      "acceptance": "extract_all.py committed and run end-to-end on the real original build: report exact extracted counts for IoStore files/chunks and pak entries, verification mode and mismatch counts, command line, and output layout; extraction output manifest/summary committed small enough for git."
+    },
+    {
+      "id": "a14",
+      "title": "Bulk cooked asset JSON export harness for all Bacchus packages",
+      "area": "extraction",
+      "priority": 15,
+      "deps": [
+        "a07",
+        "b02"
+      ],
+      "mode": "build",
+      "report": "reports/tasks/a14.md",
+      "brief": "Using the verified CUE4Parse probe approach (a07) and DataAsset dumper (b02), build a reproducible exporter that processes every indexed /Game/Bacchus package from C:\\dgps4-cache\\original (or its extracted copy): dump typed properties, DataTables, StringTables, asset references and package metadata to JSON files under C:\\dgps4-cache\\extracted\\cooked_json (not committed), with a summary manifest analysis/gameplay/cooked_export_manifest.json (paths, class, sizes, export counts, errors). Handle mapping generation once per run, avoid re-extracting per asset, and parallelize if safe. Commit only the exporter source/docs and small manifests/summaries. Report exact counts of succeeded/failed packages, top classes, total JSON size, and every failure category with example paths.",
+      "acceptance": "Exporter committed (source + README + run script); real run on original build reported with >=95% of the 3,651 .uasset packages exported or every failure explained; summary manifest committed and parsed by a verifier."
+    },
+    {
+      "id": "e10",
+      "title": "PS4 movie preparation tool: remux/transcode and playback manifest",
+      "area": "assets",
+      "priority": 15,
+      "deps": [
+        "e04",
+        "c09"
+      ],
+      "mode": "build",
+      "report": "reports/tasks/e10.md",
+      "brief": "Implement the host movie preparation pipeline from docs/ps4/video_playback.md and analysis/video/extracted_manifest.json: tools/ps4/prepare_movies.py (plus any documented wrapper) that takes the extracted 85 MP4s and produces a PS4-ready output directory/manifest: remux/transcode only where required (faststart, H.264 Main/High level limits, resolution cap, audio handling) using ffmpeg, preserving original files where compliant. Follow the exact recipe in docs/ps4/video_playback.md section 5.1 (and e04 action fields). Run it on the agent against extracted videos, verify outputs with ffprobe/decode, and commit the script, docs, and a compact prepared_movies_manifest.json (input/output sizes, codecs, sha256, action). Do not commit movie payloads.",
+      "acceptance": "prepare_movies.py committed and run on all 85 extracted clips with real ffprobe/decode verification; committed manifest records every input/output decision and sizes/hashes; report gives pass counts, failures, runtime and commands."
+    },
+    {
+      "id": "e11",
+      "title": "Asset manifest builder and dgpack bundle pipeline",
+      "area": "assets",
+      "priority": 25,
+      "deps": [
+        "c08",
+        "d03"
+      ],
+      "mode": "build",
+      "report": "reports/tasks/e11.md",
+      "brief": "Implement tools/assets/build_manifest.py following docs/ps4/asset_manifest.schema.json, docs/ps4/asset_pipeline.md and the canonical .dgpack v1.0 spec (docs/formats/dgpack.md, tools/assets/dgpack.py). It should merge per-converter fragment files into a validated dg.asset-manifest/1 JSON, sort/deduplicate entries deterministically, assign pack IDs/offsets/alignment per the schema rules, optionally emit dgpack pack manifests and invoke tools/assets/dgpack.py pack to build .dgpack files, and support --verify. Include a synthetic fixture pipeline test under tests/assets/ exercising validation failures and a full build (keep fixture payloads tiny/synthetic). Document the fragment schema converters should emit and the commands for e01/e02/e03/e07/e08 owners. Run tests and verify pack output with tools/assets/dgpack.py verify.",
+      "acceptance": "build_manifest.py + fragment schema docs + synthetic tests committed; tests pass using validator + dgpack.py verify; report shows exact commands, fixture manifest summary and dgpack hashes. No real game payloads committed."
+    },
+    {
+      "id": "e12",
+      "title": "Documentation reconciliation and canonical project status",
+      "area": "analysis",
+      "priority": 35,
+      "deps": [
+        "a07",
+        "b02",
+        "c11",
+        "d03"
+      ],
+      "mode": "build",
+      "report": "reports/tasks/e12.md",
+      "brief": "Reconcile stale assumptions in repo docs after delivered evidence: engine is verified UE 5.8 (not 5.5.6), pak version per a06/a04 evidence, canonical runtime asset format is d03 .dgpack v1.0 (d12 format is superseded provenance), and PS4 CI uses OpenOrbis v0.5.4. Create docs/project_status.md summarizing what is verified, what is integrated on main, canonical tool/format entry points, and open blockers/next tasks, referencing reports by task id. Fix only clearly stale statements in PROJECT_CONTEXT.md/README.md where evidence is decisive; avoid rewriting unrelated docs. Deliver a concise, link-checked status document and list of changed files.",
+      "acceptance": "docs/project_status.md committed with evidence links/task ids and current canonical commands; keyword audit shows no stale UE 5.5.6 claim in top-level project docs unless marked as historical; report lists edits and verifies markdown links resolve."
+    },
+    {
+      "id": "s02",
+      "title": "PS4 audio output backend using sceAudioOut against dg audio API",
+      "area": "ps4",
+      "priority": 20,
+      "deps": [
+        "c10",
+        "d06"
+      ],
+      "mode": "build",
+      "report": "reports/tasks/s02.md",
+      "brief": "Implement the PS4 audio output backend planned in docs/ps4/audio_backend.md and d06's AudioMixer/AudioSink interfaces: create src/audio/ps4_audio_out_backend (e.g. ps4_audio_out.cpp/.hpp) using OpenOrbis sceAudioOut/sceAudioOutOpen semantics (verify exact function names, NIDs, structs and port attributes from OpenOrbis headers or docs/ps4 evidence; cite them). Provide a compile-time selectable PS4 implementation under __ORBIS__ plus a host fake backend used for deterministic tests (ring buffer, 1024-frame S16 stereo blocks, underrun/overrun, drain/close, volume). Add CMake integration in src/audio/CMakeLists.txt guarded so host builds still pass, and host tests. Document exact commands, header references and any uncertain constants.",
+      "acceptance": "Backend source + host fake/tests committed; host tests pass; PS4-only code references real documented sceAudioOut APIs with evidence (no invented symbols); CMake wiring documented and any unverified PS4 compile step called out precisely."
+    },
+    {
+      "id": "s03",
+      "title": "PS4 platform backend implementation for time, threads, files and paths",
+      "area": "ps4",
+      "priority": 25,
+      "deps": [
+        "c05",
+        "d02"
+      ],
+      "mode": "build",
+      "report": "reports/tasks/s03.md",
+      "brief": "Complete the PS4 implementations behind d02's platform abstraction (docs/architecture/platform.md): timing/FrameTimer, threads/mutex/condition variables, dynamic library loading, app paths (/app0 or sandbox paths per c05/docs), file reads, fatal error/log sink, using OpenOrbis/PS4 SDK APIs with evidence from OpenOrbis headers/docs. Keep clean host stubs and add host tests for the platform-independent logic where possible. Ensure the files compile into dg_platform for PS4 target configuration and do not break Windows/Linux host builds. Provide CMake/source-selection updates and a clear list of APIs verified vs assumed, plus exact commands for CI verification.",
+      "acceptance": "PS4 platform source files + CMake selection committed; host build/tests pass; every PS4 API used is cited from OpenOrbis/SDK headers with file/function names; unresolved assumptions listed with next verification step."
+    },
+    {
+      "id": "s05",
+      "title": "PS4 video playback backend and decode hook implementation",
+      "area": "ps4",
+      "priority": 25,
+      "deps": [
+        "c09",
+        "d11"
+      ],
+      "mode": "build",
+      "report": "reports/tasks/s05.md",
+      "brief": "Implement the PS4 video playback path from docs/ps4/video_playback.md and d11's abstraction: the Ps4VideoDecodeHook contract plus sceAvPlayer/sceVideodec-based decoder/uploader backend (or the documented fallback path if hardware decoder availability is unproven). Verify API names/structs against OpenOrbis headers/docs and cite them; keep host-testable logic (timestamps, frame pacing, buffer lifecycle, error handling) covered by tests in src/video. Integrate optional PS4 source selection in src/video/CMakeLists.txt without breaking host builds. Run host tests and document exact CI/on-device verification still needed.",
+      "acceptance": "Backend + host tests committed and passing; PS4 API usage evidence-cited; CMake/source selection committed; report states what is verified on host vs pending PS4 compile/hardware."
+    },
+    {
+      "id": "s04",
+      "title": "PS4 DualShock 4 input backend using scePad",
+      "area": "ps4",
+      "priority": 25,
+      "deps": [
+        "c07",
+        "d07"
+      ],
+      "mode": "build",
+      "report": "reports/tasks/s04.md",
+      "brief": "Implement the PS4 input backend for d07's input abstraction: src/input/ps4_input.cpp (scePadOpen/scePadReadState or scePadRead, controller type/orientation from c07, button/stick mapping to d07 LogicalAction/ActionSet including SearchControls switching). Verify OpenOrbis scePad headers/NIDs and cite them; provide a host-testable mapping core and fake pad source to test all mapped buttons/sticks/action sets. Update src/input/CMakeLists.txt with PS4-guarded source selection. Run host tests and document compile/on-device checks still required.",
+      "acceptance": "PS4 input source + mapping tests committed and passing on host; mappings match c07's verified action/value map; API usage evidence-cited; report lists verified vs pending PS4 compile/hardware checks."
+    },
+    {
+      "id": "s06",
+      "title": "PS4 renderer backend implementation: GNM/Vulkan first-light path",
+      "area": "ps4",
+      "priority": 25,
+      "deps": [
+        "c06",
+        "c01",
+        "d04"
+      ],
+      "mode": "build",
+      "report": "reports/tasks/s06.md",
+      "brief": "Continue docs/ps4/renderer_plan.md M1/M2 and implement the PS4 backend chosen from c01/c06 evidence behind d04's RenderBackend interface: compile-ready backend source (GNM or Vulkan/RADV path as evidence dictates), shader/command setup, triangle/clear first-light frame, and texture upload hooks needed by the software/host API. Use the OpenOrbis/ps4-kit headers and scripts from c01/c03/c11; if full PS4 compilation cannot run on Windows, verify C++ host compilation of shared logic with guarded PS4 sections and provide exact CI build steps/patch. Do not fake a working PS4 frame; report exact host vs pending PS4 verification.",
+      "acceptance": "Backend source + CMake/source selection + shader/compile scripts committed; shared logic builds/tests on host; report lists every PS4 API used with evidence and precisely what remains to produce/verify an ELF first-light frame in CI/hardware."
+    },
+    {
+      "id": "s07",
+      "title": "Runtime telemetry, startup milestones and crash-safe logging hooks",
+      "area": "ps4",
+      "priority": 30,
+      "deps": [
+        "c12",
+        "d02"
+      ],
+      "mode": "build",
+      "report": "reports/tasks/s07.md",
+      "brief": "Implement c12's telemetry/log-capture protocol as runtime code: a small telemetry module (e.g. src/platform/telemetry or src/core/telemetry) with startup milestone marks, frame timing stats, memory counters, structured log lines, ring buffer, and crash-safe flush to log file using d02 paths/threading. Hook it into dg_core logging and provide host tests (deterministic clock, buffer rollover, milestone output format matching docs/ps4/device_testing.md where defined). Add a host CLI/demo or test that emits a sample telemetry report. Document how the existing scripts/ps4/device log capture consumes it.",
+      "acceptance": "Telemetry module + hooks + host tests committed and passing; output format documented against c12 scripts; report shows sample telemetry output and exact test commands."
+    },
+    {
+      "id": "r01",
+      "title": "Vertical slice runtime: deterministic boot-to-title flow with all core libs",
+      "area": "core",
+      "priority": 15,
+      "deps": [
+        "d02",
+        "d04",
+        "d06",
+        "d07",
+        "d08",
+        "d09",
+        "d11",
+        "i01"
+      ],
+      "mode": "build",
+      "report": "reports/tasks/r01.md",
+      "brief": "Build the first integrated runtime vertical slice after i01 wires the libraries: a clean-room executable (host/headless first) that boots through d08 StateMachine (boot -> title placeholder states), uses d02 platform init/paths/timer, consumes d07 input events (scripted/fake device for test), draws via d04 renderer/null or software backend, plays a synthetic or converted .dgpack asset via d03, exercises d06 audio mixer output to WAV/null sink, d09 save/settings load+write, and d11 video sequencer with a synthetic frame sequence. Add an end-to-end deterministic test that runs N fixed frames, records a state/trace hash, saves/reloads settings, and validates outputs (image PPM/WAV/trace) against golden hashes. Wire target into root CMake and add CTest. Keep it genuinely integrated code, not placeholders; document what remains for real game data.",
+      "acceptance": "Vertical-slice target builds and its end-to-end CTest passes on host with deterministic trace/golden checks; report lists components exercised, exact commands/outputs, and integration gaps."
+    },
+    {
+      "id": "r02",
+      "title": "EventScript payload decoder and clean-room VM core",
+      "area": "core",
+      "priority": 20,
+      "deps": [
+        "b01",
+        "b04"
+      ],
+      "mode": "build",
+      "report": "reports/tasks/r02.md",
+      "brief": "Using b04's analysis/gameplay/event_scripts.json and b01's class hierarchy evidence, decode EventScript command payload binary properties and implement a clean-room C++ execution VM under src/story/: script/command data model, loader from JSON/extracted data, dispatch for the control-flow and common command classes (Comment, Dialogue, Wait, RunScript, PlaySE/PlayFamAnim/PlayBGM, FadeIn/Out, If/Switch, etc. as evidence allows), deterministic step/execute with event outputs and condition evaluation. Add unit tests constructing scripts from real decoded command names/payload layouts (synthetic operands, no raw game dump) and an analysis report of which command classes are decoded vs still unknown. Integrate CMake target with tests.",
+      "acceptance": "Decoder + VM + tests committed and passing on host; report gives exact counts of scripts/commands/classes decoded and unknown with reasons; test vectors verify control flow, waits, conditions and emitted events."
+    },
+    {
+      "id": "r03",
+      "title": "Gameplay data loader and rules engine core from extracted data",
+      "area": "core",
+      "priority": 25,
+      "deps": [
+        "b02",
+        "b05",
+        "b09",
+        "e08"
+      ],
+      "mode": "build",
+      "report": "reports/tasks/r03.md",
+      "brief": "Implement the data-driven gameplay core using extracted DataAssets/DataTables and b05/b09 findings: load converted gameplay JSON (schema documented by e08/converters), build typed in-memory tables for drinks, items/skills, stages/parameters and player progression, validate required fields, and implement the documented bar/drink/skill-item resolution rules as pure deterministic C++ with tests covering normal/edge cases. Keep schema versioned and loader tolerant of extra fields; report evidence for every rule and flag unknown rules explicitly instead of inventing values. Integrate CMake target + tests.",
+      "acceptance": "Data loader + rules module + tests committed and passing; uses real extracted data fields/schema (sample fixture derived from extracted JSON, no raw originals); report maps each implemented rule to evidence and lists unresolved logic."
+    },
+    {
+      "id": "r04",
+      "title": "Save/settings schema reconciliation with original save clues",
+      "area": "core",
+      "priority": 25,
+      "deps": [
+        "b08",
+        "d09"
+      ],
+      "mode": "build",
+      "report": "reports/tasks/r04.md",
+      "brief": "Using b08's evidence on original save/settings fields, paths and formats, refine d09's save/settings library: update settings structs/schema/migration, define gameplay save payload structures and validation, handle atomic writes/corruption/backups/versioning and platform save paths. Add tests for migration, corruption recovery, round-trip and PS4-conditional path selection. Document the evidence table mapping each field/behavior to b08 findings and clearly mark guesses. Keep existing d09 tests passing.",
+      "acceptance": "Updated save/settings code + new tests committed and passing; report includes evidence-mapped schema table and any gapped fields marked unresolved; no unverified claim of compatibility with real PS4 save format."
+    },
+    {
+      "id": "r05",
+      "title": "Localization and text formatting runtime integration with extracted tables",
+      "area": "core",
+      "priority": 25,
+      "deps": [
+        "d10",
+        "b13",
+        "e07"
+      ],
+      "mode": "build",
+      "report": "reports/tasks/r05.md",
+      "brief": "Integrate extracted localization data (17 DataAssets x 15 languages, locres entries per e07/b13) into d10's localization runtime: loader/compiler for the committed compact extracted tables, language selection/fallback, missing-key handling, placeholder/format validation, and font glyph coverage check using e02 results if available. Move d10 from placeholder data to real loaded strings with tests that verify sample keys/languages and fallback. Keep committed runtime data compact and legal (derived strings only; no game binary dumps). Coordinate schema names with e07.",
+      "acceptance": "Localization loader + format/fallback logic + tests committed and passing; real extracted table subset loaded in tests; report gives counts of keys/languages, sample verification and compact data sizes."
+    },
+    {
+      "id": "r06",
+      "title": "UI screen/layout runtime and widget data binding",
+      "area": "core",
+      "priority": 25,
+      "deps": [
+        "d05",
+        "b06",
+        "e06"
+      ],
+      "mode": "build",
+      "report": "reports/tasks/r06.md",
+      "brief": "Connect b06's UI screen/widget inventory and e06's extracted layout data to d05's 2D UI renderer: implement a data-driven screen/layout model (rects/anchors, text widgets, images, buttons, visibility/state bindings), a runtime that instantiates screens from JSON, handles layout scaling and input focus/navigation events, and renders through the renderer/UI backend. Add host tests with synthetic-and-extracted screen definitions verifying layout math, hit testing, focus transitions and a rendered golden frame if deterministic. Document supported widget types vs those still needing evidence.",
+      "acceptance": "UI layout runtime + loader + tests committed and passing; at least a representative real screen structure from extracted data loads/renders deterministically; report lists widget coverage and gaps."
+    },
+    {
+      "id": "r07",
+      "title": "Deterministic input replay and regression trace harness",
+      "area": "core",
+      "priority": 25,
+      "deps": [
+        "d07",
+        "d08"
+      ],
+      "mode": "build",
+      "report": "reports/tasks/r07.md",
+      "brief": "Implement a deterministic replay system for the runtime: record timestamped d07 raw/logical input events plus fixed-step deltas into a compact JSON/binary replay file, replay them through d08 GameLoop/StateMachine, and produce a stable trace hash (state stack transitions, events, frame outputs) for regression comparison. Include pause/resume, variable frame real-dt handling mapped to fixed steps, validation of malformed files, and CLI/tests that record-replay round-trip and detect a deliberately changed replay. Keep the API clean for r01 integration and document file format.",
+      "acceptance": "Replay recorder/player + format doc + host tests committed and passing; round-trip trace hash matches and negative corruption/change tests fail as expected; report gives exact commands and test counts."
+    },
+    {
+      "id": "r09",
+      "title": "A/V sync master clock and presentation scheduler",
+      "area": "core",
+      "priority": 25,
+      "deps": [
+        "d06",
+        "d08",
+        "d11"
+      ],
+      "mode": "build",
+      "report": "reports/tasks/r09.md",
+      "brief": "Implement a clean-room audio/video presentation clock tying d06 audio rendering frames, d11 video frame timing, and d08 game loop fixed steps: master clock from audio samples with drift correction against platform timer, video frame selection, staging/upload callbacks, stall/underrun behavior, pause/seek/reset, and deterministic tests with fake clocks/sinks. Provide integration headers for d04 renderer video uploader and r01. Document API and invariants; verify on host with synthetic frame/PCM sequences.",
+      "acceptance": "A/V clock/scheduler + tests committed and passing on host; report documents invariants, drift/underrun handling, exact test commands, and integration notes."
+    },
+    {
+      "id": "g01",
+      "title": "Bar, drink and skill-item gameplay rules implementation",
+      "area": "gameplay",
+      "priority": 25,
+      "deps": [
+        "b05",
+        "b09",
+        "b02"
+      ],
+      "mode": "build",
+      "report": "reports/tasks/g01.md",
+      "brief": "Convert b05/b09's evidence on the main gameplay loop, bar/drink/skill-item rules, parameters and state transitions into an executable clean-room C++ rules module (src/gameplay/) with data structures, event outputs and deterministic tests. Use verified extracted DataAsset/DataTable values (b02/e08) where available; for each rule cite the evidence source and record confidence. Do not invent missing formulas: where evidence is ambiguous/blocked, isolate behind a documented rule interface and list the exact unknown and follow-up. Add CMake target + tests.",
+      "acceptance": "Rules module + tests committed and passing; report maps every implemented rule/state transition to evidence and enumerates unresolved mechanics with exact next investigation."
+    },
+    {
+      "id": "g02",
+      "title": "Scoring, difficulty and result-screen logic implementation",
+      "area": "gameplay",
+      "priority": 25,
+      "deps": [
+        "b14",
+        "b02"
+      ],
+      "mode": "build",
+      "report": "reports/tasks/g02.md",
+      "brief": "Implement the scoring/difficulty/result-screen logic from b14 findings and extracted data (DT_PlayerLevelStatus, difficulty/result assets) as a clean-room C++ module under src/gameplay/ with deterministic tests: score calculation, rank/result thresholds, progression/unlock conditions and difficulty selection. Every formula/table must trace to b14/extracted data; unresolved fields clearly marked and isolated. Add CMake target + tests and a small evidence table in the report.",
+      "acceptance": "Scoring/result module + tests committed and passing; report maps formulas and tables to extracted evidence; unknown rules listed with next steps."
+    },
+    {
+      "id": "g03",
+      "title": "Search mode and collection mechanics implementation",
+      "area": "gameplay",
+      "priority": 30,
+      "deps": [
+        "b10",
+        "b02"
+      ],
+      "mode": "build",
+      "report": "reports/tasks/g03.md",
+      "brief": "Implement the search-mode / collection mechanics documented by b10 and b02 evidence: state model, input/action handling (SearchControls), object/collection discovery rules, inventory/collection updates, completion tracking, and event outputs. Use extracted data where evidenced; deterministic host tests with synthetic scenarios derived from real field/table structures. Clearly mark unknown mechanics and add CMake target + tests.",
+      "acceptance": "Search/collection module + tests committed and passing; report maps mechanics to b10/b02 evidence and lists unresolved behavior."
+    },
+    {
+      "id": "g04",
+      "title": "Fam character animation and trick sequence runtime",
+      "area": "gameplay",
+      "priority": 30,
+      "deps": [
+        "b11",
+        "e05"
+      ],
+      "mode": "build",
+      "report": "reports/tasks/g04.md",
+      "brief": "Implement the runtime side of the Fam characters, animations and trick sequence map from b11/e05: data model for characters/animations/tricks, timeline/sequence player driven by the fixed-step loop with events and state callbacks, compatibility with d11 video/flipbook playback and d04 renderer upload. Build tests using synthetic timelines that mirror extracted sequence structures and verify ordering, looping, interruption and event emission. Where original assets/sequence data are missing or unextractable, document precisely. Add CMake target + tests.",
+      "acceptance": "Fam sequence runtime + tests committed and passing; report documents extracted sequence evidence used, coverage, and gaps."
+    },
+    {
+      "id": "g05",
+      "title": "Audio cue controller mapping SC and CS cues to converted assets",
+      "area": "gameplay",
+      "priority": 25,
+      "deps": [
+        "b12",
+        "d06",
+        "c10"
+      ],
+      "mode": "build",
+      "report": "reports/tasks/g05.md",
+      "brief": "Implement the audio cue controller from b12's cue table and c10/d06 audio design: map SC_* / CS_* cue names to asset IDs/categories (BGM, SE, Voice), manage loop/once behavior, random variants, fade/ducking priorities, streaming BGM slots and SE pool via d06 AudioMixer/AudioSink interfaces, with a JSON cue manifest derived from b12's committed analysis (compact) and host tests using synthetic PCM clips verifying state transitions and mixing output. Integrate CMake target + tests.",
+      "acceptance": "Cue manifest + controller + tests committed and passing on host; report lists cue counts, categories, mapping coverage and unresolved audio assets."
+    },
+    {
+      "id": "g06",
+      "title": "Boot and startup sequence state machine implementation",
+      "area": "gameplay",
+      "priority": 25,
+      "deps": [
+        "b15",
+        "d08"
+      ],
+      "mode": "build",
+      "report": "reports/tasks/g06.md",
+      "brief": "Implement the clean-room boot/startup sequence evidenced by b15: boot checks, initial state transitions, loading/logo flows, title entry and error handling, wired into d08 StateMachine with deterministic tests (fake assets/configs, synthetic timing). Document each transition's evidence from b15 and mark any inferred behavior. Ensure APIs suit r01 integration and add CMake target + tests.",
+      "acceptance": "Boot sequence module + tests committed and passing; report maps each transition to b15 evidence and lists assumptions."
+    },
+    {
+      "id": "q01",
+      "title": "Unified repository verification runner and CI quality gate",
+      "area": "analysis",
+      "priority": 30,
+      "deps": [
+        "a01",
+        "a04",
+        "a07",
+        "c08",
+        "d03",
+        "d12"
+      ],
+      "mode": "build",
+      "report": "reports/tasks/q01.md",
+      "brief": "Build tools/ci/validate_repo.py (plus shell/PowerShell wrappers as useful) that runs every committed checker/test that works without original game files: Python unit tests (tools/assets/test_dgpack.py, dgpack verify fixture, c08 manifest validator, d02/d06/etc. python host tests), Markdown report gate checks (required sections/min length), JSON validity on committed analysis files, and py_compile on tools scripts. Emit a concise pass/fail summary and nonzero exit on failure; skip gracefully with clear messages for checks needing Windows/originals. Optionally wire into a small GitHub Actions job or docs for CI. Run it and report exact pass/fail counts.",
+      "acceptance": "validate_repo.py committed and runs clean (or documents expected skips) with recorded output; checks cover all host-runnable verifiers in repo; report lists each check and result."
+    },
+    {
+      "id": "q02",
+      "title": "Repository hygiene audit: no original files, secrets or oversized artifacts",
+      "area": "analysis",
+      "priority": 30,
+      "deps": [
+        "a01",
+        "d01"
+      ],
+      "mode": "build",
+      "report": "reports/tasks/q02.md",
+      "brief": "Create tools/ci/audit_repo.py to enforce port hygiene on the repo tree/history: forbid original game binaries/archives/assets (.exe/.dll/.pak/.ucas/.utoc/.wav/.wem/.ogg/.mp3/.mp4/.png/.ttf/.otf/.uasset/.uexp/.ubulk etc. unless on an explicit small fixture/golden allowlist with synthetic justification), forbid secret-like patterns/tokens, flag files over a configured size threshold, and validate .gitignore coverage. Run it on main, report current findings and allowlist rationale for synthetic fixtures (e.g. render PPM goldens, dgpack fixture binaries, font fixture if any). Fix only obvious repo-side issues; do not delete legitimate deliverables. Document usage for CI.",
+      "acceptance": "audit_repo.py committed and run on main with recorded output; all flagged files either fixed or explicitly allowlisted with synthetic provenance; report includes command and summary counts."
     }
   ]
 }
