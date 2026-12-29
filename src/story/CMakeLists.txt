@@ -1,4 +1,5 @@
 add_library(dg_story STATIC
+  src/command_table.cpp
   src/script.cpp
   src/vm.cpp
 )
