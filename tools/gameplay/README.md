@@ -413,3 +413,30 @@ committed 3,447,156-byte JSON above. The clean-room C++ loader/VM in
 - All observed payloads decode (0 unknown classes/properties). 132 of the 173
   command classes have no bespoke gameplay handler in the host VM yet; they are
   emitted as generic `command` events with their full decoded property map.
+
+## Search mode research (task b10)
+
+- `extract_search_mode.py` - stdlib-only deterministic extractor for the Search
+  mode inventory and rules. It reads the cooked package JSON export
+  (`cooked_json`, produced by `tools/ue5/cooked_json_export`) and writes
+  `analysis/gameplay/search_mode.json` (schema `dgps4.search_mode.v1`).
+- Covers the 27 Search event scripts (full command trees, 1,897 command
+  nodes), 19 referenced event scripts (18 present; `CS_EVENT_060_00` missing),
+  9 core + 10 related UI widgets, 14 interact-point DataAssets, 30 map interact
+  actors, 9 key-item packages, 5 GameLevel DataAssets, 17 tips, 54 souls, 76
+  audio packages, 11 movie media sources, 10 materials/post-process assets,
+  player/camera/input/targeting metadata, maps, and 17 localization tables
+  (672 referenced tokens, 646 resolved, 26 unresolved Base placeholders).
+- The narrative report (flow, rules, evidence labels, gaps, required-assets
+  checklist) is `docs/gameplay/search_mode.md`.
+
+```powershell
+python tools\gameplay\extract_search_mode.py `
+  --export-root C:\dgps4-cache\extracted\cooked_json `
+  --out analysis\gameplay\search_mode.json
+```
+
+Output is byte-identical across runs: 1,358,834 bytes, SHA256
+`C01D12EA01316188477FBEA66C5810819DA440B4541FCD19596EE76FF21AF7A6`.
+`--quiet` suppresses the summary line; only `cooked_json` is read (no original
+binaries or media are copied into the repo).
