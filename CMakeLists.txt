@@ -116,6 +116,8 @@ add_subdirectory(src/slice)
 add_subdirectory(src/persistence)
 # r23 settings/pause menu bindings over dg_ui + dg_persistence + dg_audio + dg_loc_ui.
 add_subdirectory(src/settings_ui)
+# s12 PS4 runtime entry facade (host-testable) + concrete PS4 runtime ports.
+add_subdirectory(src/ps4_app)
 
 if(DG_BUILD_TESTS)
   add_subdirectory(tests)
@@ -134,6 +136,8 @@ if(DG_BUILD_TESTS)
   add_subdirectory(tests/persistence)
   # r23 settings/pause menu controller + screen definition tests.
   add_subdirectory(tests/settings_ui)
+  # s12 PS4 runtime entry facade state-machine tests (host only).
+  add_subdirectory(tests/ps4_app)
 endif()
 
 # ---------------------------------------------------------------------------
@@ -168,6 +172,7 @@ set(_dg_required_targets
   dg_scoring_ui
   dg_settings_ui
   dg_slice
+  dg_ps4_app
   drunken_goddess
   dg_headless_loop
   dg_telemetry_demo
@@ -214,6 +219,7 @@ if(DG_BUILD_TESTS)
     dg_avsync_tests
     dg_ui_tests
     dg_ui_text_demo
+    dg_ps4_app_tests
   )
 endif()
 foreach(_dg_required_target IN LISTS _dg_required_targets)
