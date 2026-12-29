@@ -38,13 +38,17 @@
 //     loop_source=media_player_setting_unresolved and can be overridden per
 //     play request (FamPlayRequest::loop_override).
 //   * The entry If condition BCS_ChobiCondition_FamTrickCutIn serializes no
-//     Value property; FamTrickCutInRequest::cutin_movie_branch explicitly
-//     selects the serialized ThenCommands branch (true: fullscreen movie
-//     T_FAM_RULE_CUTIN) or ElseCommands branch (false: DA_FamTrickCutIn
-//     flipbook). No polarity default is assumed.
+//     properties. b17 native ctor/evaluator analysis confirmed default
+//     Op=Equal, Value=None -> predicate computed_trick == None, so
+//     ThenCommands (true: fullscreen movie T_FAM_RULE_CUTIN) is the no-trick
+//     branch and ElseCommands (false: DA_FamTrickCutIn flipbook) is the
+//     non-None-trick branch. FamTrickCutInRequest::cutin_movie_branch still
+//     selects the branch explicitly until gameplay callers computing the
+//     trick enum are decoded.
 //   * The trailing root If on BCS_ChobiCondition_FamTableLevel serializes
-//     Value=4 without Op; the default predicate is table_level == 4 and can
-//     be replaced through FamTrickCutInRequest::trailing_level_predicate.
+//     Value=4 without Op; b17 confirmed default Op=Equal, so the predicate is
+//     table_level == 4. It can be replaced through
+//     FamTrickCutInRequest::trailing_level_predicate.
 //   * The trailing idle animation DA_FamAnim_Idle_C_06_Loop is played on the
 //     attached FamCharacterRuntime (wait=false). The trick sequence itself
 //     never renders; it only requests sounds, movies, cut-in frames and the
@@ -319,8 +323,9 @@ struct FamChooser {
 
   const FamPhaseTable* find_phase(std::string_view phase_key) const;
   // Returned DA name for phase_key + row_index, or fallback_animation when
-  // the phase or row is unknown (chooser conditions are not decoded; row
-  // selection is an explicit runtime input).
+  // the phase or row is unknown (b17 documents/evaluates chooser row
+  // conditions in tools/gameplay/fam_chooser_eval.py; the C++ sequence
+  // runtime still takes row selection as an explicit input).
   std::string resolve(std::string_view phase_key, std::uint32_t row_index) const;
 };
 
