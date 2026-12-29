@@ -155,6 +155,7 @@ REQUIRED_MODULE_TESTS: Dict[str, Tuple[str, ...]] = {
         "dg_regression_cli_e2e",
     ),
     "avsync": ("dg_avsync_tests",),
+    "settings_ui": ("dg_settings_ui_tests",),
     "runtime": (
         "dg_vertical_slice_tests",
         "vertical_slice_cli_golden",

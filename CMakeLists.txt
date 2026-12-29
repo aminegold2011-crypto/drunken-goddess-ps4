@@ -112,6 +112,8 @@ add_subdirectory(src/scoring_ui)
 add_subdirectory(src/slice)
 # r28 runtime persistence service over dg_save/dg_platform/dg_boot_sequence.
 add_subdirectory(src/persistence)
+# r23 settings/pause menu bindings over dg_ui + dg_persistence + dg_audio + dg_loc_ui.
+add_subdirectory(src/settings_ui)
 
 if(DG_BUILD_TESTS)
   add_subdirectory(tests)
@@ -127,6 +129,8 @@ if(DG_BUILD_TESTS)
   add_subdirectory(tests/replay)
   add_subdirectory(tests/avsync)
   add_subdirectory(tests/persistence)
+  # r23 settings/pause menu controller + screen definition tests.
+  add_subdirectory(tests/settings_ui)
 endif()
 
 # ---------------------------------------------------------------------------
@@ -157,6 +161,7 @@ set(_dg_required_targets
   dg_fam_runtime
   dg_ui
   dg_scoring_ui
+  dg_settings_ui
   dg_slice
   drunken_goddess
   dg_headless_loop
@@ -174,6 +179,7 @@ if(DG_BUILD_TESTS)
     dg_story_tests
     dg_bar_rules_tests
     dg_fam_runtime_tests
+    dg_settings_ui_tests
     dg_platform_testplugin
     dg_test_platform
     dgpack_tests
