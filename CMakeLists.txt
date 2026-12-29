@@ -163,6 +163,7 @@ set(_dg_required_targets
   dg_gameplay_rules
   dg_scoring
   dg_search_runtime
+  dg_gameplay_session
   dg_fam_runtime
   dg_event_runtime
   dg_ui
@@ -206,6 +207,7 @@ if(DG_BUILD_TESTS)
     dg_gameplay_json_tests
     dg_gameplay_loader_tests
     dg_gameplay_rules_tests
+    dg_gameplay_session_tests
     dg_scoring_tests
     dg_scoring_ui_tests
     dg_event_runtime_tests
