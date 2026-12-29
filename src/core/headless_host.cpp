@@ -5,6 +5,51 @@
 #include <utility>
 
 namespace dg::core {
+namespace {
+
+// Translates placeholder state transitions into first-time lifecycle events.
+class HeadlessLifecycleObserver final : public StateObserver {
+public:
+    explicit HeadlessLifecycleObserver(const HeadlessObserver& callbacks)
+        : callbacks_(callbacks) {}
+
+    void on_transition(StateMachine& sm, TransitionKind kind, const State* subject,
+                       const State* replaced, std::size_t depth_before,
+                       std::size_t depth_after, bool rejected) override {
+        (void)sm;
+        (void)replaced;
+        (void)depth_before;
+        (void)depth_after;
+        if (rejected || subject == nullptr) {
+            return;
+        }
+        if (kind != TransitionKind::Push && kind != TransitionKind::Replace) {
+            return;
+        }
+        if (!callbacks_.on_lifecycle) {
+            return;
+        }
+        const std::string_view name = subject->name();
+        if (name == placeholder::kBootStateName && !boot_seen_) {
+            boot_seen_ = true;
+            callbacks_.on_lifecycle(HeadlessLifecycleEvent::BootEntered);
+        } else if (name == placeholder::kTitleStateName && !title_seen_) {
+            title_seen_ = true;
+            callbacks_.on_lifecycle(HeadlessLifecycleEvent::TitleEntered);
+        } else if (name == placeholder::kGameplayStateName && !gameplay_seen_) {
+            gameplay_seen_ = true;
+            callbacks_.on_lifecycle(HeadlessLifecycleEvent::GameplayEntered);
+        }
+    }
+
+private:
+    const HeadlessObserver& callbacks_;
+    bool boot_seen_ = false;
+    bool title_seen_ = false;
+    bool gameplay_seen_ = false;
+};
+
+} // namespace
 
 std::vector<ScriptedEvent> default_placeholder_script() {
     return {
@@ -29,6 +74,10 @@ HeadlessResult HeadlessHost::run() {
 
     StateMachineConfig machine_config;
     StateMachine machine(machine_config);
+    HeadlessLifecycleObserver lifecycle_observer(options.observer);
+    if (options.observer.on_lifecycle) {
+        machine.set_observer(&lifecycle_observer);
+    }
 
     LoopConfig loop_config;
     loop_config.mode = options.mode;
@@ -69,6 +118,15 @@ HeadlessResult HeadlessHost::run() {
         }
         if (ran == 0) {
             break;
+        }
+        if (options.observer.on_frame) {
+            double tick_dt = options.fixed_dt;
+            if (options.mode == StepMode::Variable) {
+                tick_dt = std::max(0.0, std::min(tick_dt, loop_config.max_frame_dt));
+            }
+            for (std::uint64_t tick = 0; tick < ran; ++tick) {
+                options.observer.on_frame(tick_dt);
+            }
         }
     }
 
