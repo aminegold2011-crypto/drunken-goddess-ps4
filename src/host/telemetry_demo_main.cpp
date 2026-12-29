@@ -86,8 +86,9 @@ int main(int argc, char** argv) {
   config.clock.monotonic_nanos = [&clock_ns]() { return clock_ns; };
   config.clock.wall_time = [&clock_ns]() {
     return std::chrono::system_clock::time_point{
-               std::chrono::seconds{kDemoBaseEpochSeconds}} +
-           std::chrono::nanoseconds{clock_ns};
+        std::chrono::duration_cast<std::chrono::system_clock::duration>(
+            std::chrono::seconds{kDemoBaseEpochSeconds} +
+            std::chrono::nanoseconds{clock_ns})};
   };
   if (!out_path.empty()) {
     config.log_file_path = out_path;

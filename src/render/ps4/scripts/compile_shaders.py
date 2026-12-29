@@ -6,9 +6,12 @@ Stages
 1. GLSL 450 -> SPIR-V for every shader in ``shaders/`` using
    ``glslangValidator -V`` (or ``glslc`` if only that is installed).
 2. SPIR-V -> PS4 GNM ``.sb`` shader binary for the GNM set using
-   ``opengnm-psbc`` (``psbc -s vertex|fragment -f in.spv -o out.sb``).
+   ``opengnm-psbc`` (``psbc -s vertex|fragment -f in.spv -o out.sb -4``).
+   PSBC defaults to PS5 (GFX10.3), so ``-4`` (PS4 base, GFX7) or ``-n``
+   (PS4 Pro, GFX8) is required; select with ``--ps4-target base|neo``.
 
-GNM set (needs PSBC):   clear.frag, tri_static.vert, tri_static.frag
+GNM set (needs PSBC):   clear.frag, dg_2d.vert, dg_2d.frag,
+                        tri_static.vert, tri_static.frag
 Vulkan/RADV set only:   triangle.vert, triangle.frag, ui.vert, ui.frag
 
 Tool lookup order
@@ -36,6 +39,8 @@ SHADERS = [
     ("ui.vert", "vert", "vertex", False),
     ("ui.frag", "frag", "fragment", False),
     ("clear.frag", "frag", "fragment", True),
+    ("dg_2d.vert", "vert", "vertex", True),
+    ("dg_2d.frag", "frag", "fragment", True),
     ("tri_static.vert", "vert", "vertex", True),
     ("tri_static.frag", "frag", "fragment", True),
 ]
@@ -83,6 +88,8 @@ def main():
     parser.add_argument("--psbc", default=None, help="path to opengnm-psbc 'psbc' binary")
     parser.add_argument("--require-psbc", action="store_true",
                         help="fail if psbc is missing instead of skipping .sb generation")
+    parser.add_argument("--ps4-target", choices=("base", "neo"), default="base",
+                        help="PSBC GCN target: base = PS4 GFX7 (-4, default), neo = PS4 Pro GFX8 (-n)")
     parser.add_argument("--print-only", action="store_true",
                         help="print the commands that would run and exit 0")
     args = parser.parse_args()
@@ -138,11 +145,13 @@ def main():
             if not spv:
                 continue
             sb = os.path.join(args.sb_out, stem + ".sb")
-            cmd = [psbc, "-s", psbc_stage, "-f", spv, "-o", sb]
+            target_flag = "-4" if args.ps4_target == "base" else "-n"
+            cmd = [psbc, "-s", psbc_stage, "-f", spv, "-o", sb, target_flag]
             ok = run_command(cmd, args.print_only) and ok
     else:
         print("note: psbc not found; skipping GNM .sb generation "
-              "(the PS4 GNM backend needs clear.frag.sb, tri_static.vert.sb, "
+              "(the PS4 GNM backend needs clear.frag.sb, dg_2d.vert.sb, "
+              "dg_2d.frag.sb; the M1 prototype also uses tri_static.vert.sb, "
               "tri_static.frag.sb; build opengnm-psbc from "
               "https://github.com/PS4-OpenGNM/opengnm-psbc)")
 

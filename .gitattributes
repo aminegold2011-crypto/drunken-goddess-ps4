@@ -1,0 +1,4 @@
+# Byte-for-byte committed test fixtures must never receive CRLF conversion on
+# Windows checkouts (dgpack and asset round-trip tests compare exact bytes).
+tests/fixtures/** -text
+*.dgpack -text

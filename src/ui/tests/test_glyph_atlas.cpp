@@ -254,7 +254,7 @@ TEST_CASE("glyph_atlas: missing codepoint maps to replacement and counts missing
         stack.add_face(face, "primary");
     }
     GlyphAtlas atlas;
-    const GlyphSlot missing = atlas.ensure(stack, 0x1F600, 20.0f);  // emoji not in Latin face
+    const GlyphSlot missing = atlas.ensure(stack, 0x10FFFF, 20.0f);  // noncharacter never in a cmap
     CHECK(missing.valid);
     CHECK(missing.missing);
     if (face && face->has_codepoint(0xFFFD)) {
