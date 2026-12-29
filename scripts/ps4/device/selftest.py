@@ -34,6 +34,8 @@ SCRIPTS = [
     "ps4_log_capture.py",
     "ps4debug_probe.py",
     "evidence_manifest.py",
+    "telemetry_check.py",
+    "device_run.py",
 ]
 RESULTS: list[tuple[str, bool, str]] = []
 
@@ -465,6 +467,25 @@ class MockFtpHandler(socketserver.BaseRequestHandler):
                 data = recv_data()
                 state.add_file(target, data)
                 send("226 Transfer complete")
+            elif verb == "DELE":
+                target = state.resolve(cwd, arg.strip())
+                if target not in state.files:
+                    send("550 No such file")
+                else:
+                    del state.files[target]
+                    send("250 File deleted")
+            elif verb == "RMD":
+                target = state.resolve(cwd, arg.strip())
+                prefix = target.rstrip("/") + "/"
+                if target not in state.dirs or target == "/":
+                    send("550 No such directory")
+                elif any(p.startswith(prefix) for p in state.files) or any(
+                    d.startswith(prefix) for d in state.dirs
+                ):
+                    send("550 Directory not empty")
+                else:
+                    state.dirs.discard(target)
+                    send("250 Directory removed")
             elif verb == "QUIT":
                 send("221 Goodbye")
                 break
@@ -616,6 +637,25 @@ def main() -> int:
             ftp_state.support_mlsd = True
             proc = run("ps4_ftp.py", "mkdir", "127.0.0.1", "/data/newdir", "--anonymous", "--port", ftp_port, "--json")
             check("ftp:mkdir", proc.returncode == 0 and "/data/newdir" in ftp_state.dirs, f"rc={proc.returncode} err={proc.stderr!r}")
+            ftp_state.add_file("/data/pkg/stage.pkg", b"staged-pkg")
+            proc = run("ps4_ftp.py", "rmdir", "127.0.0.1", "/data/pkg", "--anonymous", "--port", ftp_port, "--json")
+            check(
+                "ftp:rmdir_nonempty_fails",
+                proc.returncode == 2 and "/data/pkg" in ftp_state.dirs,
+                f"rc={proc.returncode} out={proc.stdout!r} err={proc.stderr!r}",
+            )
+            proc = run("ps4_ftp.py", "rm", "127.0.0.1", "/data/pkg/stage.pkg", "--anonymous", "--port", ftp_port, "--json")
+            check(
+                "ftp:rm",
+                proc.returncode == 0 and "/data/pkg/stage.pkg" not in ftp_state.files,
+                f"rc={proc.returncode} out={proc.stdout!r} err={proc.stderr!r}",
+            )
+            proc = run("ps4_ftp.py", "rmdir", "127.0.0.1", "/data/pkg", "--anonymous", "--port", ftp_port, "--json")
+            check(
+                "ftp:rmdir_empty",
+                proc.returncode == 0 and "/data/pkg" not in ftp_state.dirs,
+                f"rc={proc.returncode} out={proc.stdout!r} err={proc.stderr!r}",
+            )
 
             # pull-latest: MLSD path
             cap_dir = work / "captures"
@@ -742,6 +782,566 @@ def main() -> int:
                 "evidence_manifest:excludes_self",
                 proc.returncode == 0 and manifest2.get("file_count") == 2,
                 f"rc={proc.returncode} count={manifest2.get('file_count')} stderr={proc.stderr}",
+            )
+
+            # ------------------------------------------------------------------ dry-run modes
+            proc = run("ps4_probe.py", "10.255.255.1", "--dry-run", "--json")
+            try:
+                probe_dry = json.loads(proc.stdout) if proc.returncode == 0 else {}
+            except json.JSONDecodeError:
+                probe_dry = {}
+            check(
+                "dryrun:probe",
+                proc.returncode == 0 and probe_dry.get("dry_run") is True
+                and probe_dry.get("connect_attempted") is False
+                and len(probe_dry.get("ports", [])) == 4
+                and all(p.get("state") == "planned" for p in probe_dry.get("ports", [])),
+                f"rc={proc.returncode} out={proc.stdout!r} err={proc.stderr!r}",
+            )
+            proc = run("ps4_payload.py", "10.255.255.1", payload_path, "--dry-run", "--json")
+            try:
+                payload_dry = json.loads(proc.stdout) if proc.returncode == 0 else {}
+            except json.JSONDecodeError:
+                payload_dry = {}
+            check(
+                "dryrun:payload_file",
+                proc.returncode == 0 and payload_dry.get("dry_run") is True
+                and payload_dry.get("connect_attempted") is False
+                and payload_dry.get("sha256") == payload_sha
+                and payload_dry.get("bytes") == len(payload)
+                and payload_dry.get("wire_bytes") == len(payload),
+                f"rc={proc.returncode} info={payload_dry} err={proc.stderr!r}",
+            )
+            proc = run("ps4_payload.py", "10.255.255.1", payload_path, "--framing", "be32", "--dry-run", "--json")
+            try:
+                payload_dry_be = json.loads(proc.stdout) if proc.returncode == 0 else {}
+            except json.JSONDecodeError:
+                payload_dry_be = {}
+            check(
+                "dryrun:payload_be32",
+                proc.returncode == 0 and payload_dry_be.get("wire_bytes") == len(payload) + 4
+                and payload_dry_be.get("framing") == "be32",
+                f"rc={proc.returncode} info={payload_dry_be}",
+            )
+            proc = run("ps4_payload.py", "10.255.255.1", "--status", "--dry-run", "--json")
+            try:
+                status_dry = json.loads(proc.stdout) if proc.returncode == 0 else {}
+            except json.JSONDecodeError:
+                status_dry = {}
+            check(
+                "dryrun:payload_status",
+                proc.returncode == 0 and status_dry.get("mode") == "status"
+                and status_dry.get("url") == "http://10.255.255.1:9090/status",
+                f"rc={proc.returncode} info={status_dry}",
+            )
+
+            ftp_cmds_before = len(ftp_state.commands)
+            proc = run("ps4_ftp.py", "ls", "10.255.255.1", "/", "--anonymous", "--dry-run", "--json")
+            try:
+                ftp_dry_ls = json.loads(proc.stdout) if proc.returncode == 0 else {}
+            except json.JSONDecodeError:
+                ftp_dry_ls = {}
+            check(
+                "dryrun:ftp_ls",
+                proc.returncode == 0 and ftp_dry_ls.get("dry_run") is True
+                and ftp_dry_ls.get("connect_attempted") is False
+                and ftp_dry_ls.get("auth_plan", {}).get("mode") == "anonymous",
+                f"rc={proc.returncode} info={ftp_dry_ls} err={proc.stderr!r}",
+            )
+            proc = run(
+                "ps4_ftp.py", "put", "10.255.255.1", local_src, "/data/staging/upload.bin",
+                "--anonymous", "--makedirs", "--dry-run", "--json",
+            )
+            try:
+                ftp_dry_put = json.loads(proc.stdout) if proc.returncode == 0 else {}
+            except json.JSONDecodeError:
+                ftp_dry_put = {}
+            check(
+                "dryrun:ftp_put",
+                proc.returncode == 0 and ftp_dry_put.get("sha256") == src_sha
+                and ftp_dry_put.get("bytes") == len(src_bytes)
+                and ftp_dry_put.get("makedirs") is True
+                and ftp_dry_put.get("connect_attempted") is False,
+                f"rc={proc.returncode} info={ftp_dry_put} err={proc.stderr!r}",
+            )
+            proc = run(
+                "ps4_ftp.py", "pull-latest", "10.255.255.1", "--dest", work / "dry-captures",
+                "--kind", "photo", "--anonymous", "--dry-run", "--json",
+            )
+            try:
+                ftp_dry_pull = json.loads(proc.stdout) if proc.returncode == 0 else {}
+            except json.JSONDecodeError:
+                ftp_dry_pull = {}
+            check(
+                "dryrun:ftp_pull_latest",
+                proc.returncode == 0 and ftp_dry_pull.get("command") == "pull-latest"
+                and ftp_dry_pull.get("kind") == "photo"
+                and not (work / "dry-captures").exists(),
+                f"rc={proc.returncode} info={ftp_dry_pull}",
+            )
+            proc = run(
+                "ps4_ftp.py", "put", "10.255.255.1", local_src, "/data/x.bin",
+                "--user", "tester", "--password-env", "DGPS4_TEST_PW", "--dry-run", unset=("DGPS4_TEST_PW",),
+            )
+            check(
+                "dryrun:ftp_missing_password_fails",
+                proc.returncode == 1 and "DGPS4_TEST_PW" in proc.stderr,
+                f"rc={proc.returncode} err={proc.stderr!r}",
+            )
+            check(
+                "dryrun:ftp_no_server_contact",
+                len(ftp_state.commands) == ftp_cmds_before,
+                f"commands {ftp_cmds_before} -> {len(ftp_state.commands)}",
+            )
+
+            dry_log_out = work / "dry-klog.log"
+            proc = run("ps4_log_capture.py", "10.255.255.1", "--port", "3232", "--out", dry_log_out, "--seconds", "5", "--dry-run", "--json")
+            try:
+                log_dry = json.loads(proc.stdout) if proc.returncode == 0 else {}
+            except json.JSONDecodeError:
+                log_dry = {}
+            check(
+                "dryrun:log_capture",
+                proc.returncode == 0 and log_dry.get("dry_run") is True
+                and log_dry.get("connect_attempted") is False
+                and log_dry.get("out") == str(dry_log_out)
+                and not dry_log_out.exists(),
+                f"rc={proc.returncode} info={log_dry} err={proc.stderr!r}",
+            )
+
+            proc = run("ps4debug_probe.py", "10.255.255.1", "--notify", "selftest marker", "--dry-run", "--json")
+            try:
+                dbg_dry = json.loads(proc.stdout) if proc.returncode == 0 else {}
+            except json.JSONDecodeError:
+                dbg_dry = {}
+            check(
+                "dryrun:ps4debug",
+                proc.returncode == 0 and dbg_dry.get("dry_run") is True
+                and dbg_dry.get("connect_attempted") is False
+                and dbg_dry.get("notify") is True
+                and dbg_dry.get("notify_bytes") == len(b"selftest marker"),
+                f"rc={proc.returncode} info={dbg_dry} err={proc.stderr!r}",
+            )
+            proc = run("ps4debug_probe.py", "http://bad-host", "--dry-run")
+            check("dryrun:ps4debug_bad_host", proc.returncode != 0, f"rc={proc.returncode}")
+
+            man_dry_dir = work / "manifest-dry"
+            man_dry_dir.mkdir()
+            (man_dry_dir / "one.txt").write_bytes(b"one\n")
+            (man_dry_dir / "two.bin").write_bytes(b"two\n" * 4)
+            proc = run("evidence_manifest.py", man_dry_dir, "--dry-run", "--json")
+            try:
+                man_dry = json.loads(proc.stdout) if proc.returncode == 0 else {}
+            except json.JSONDecodeError:
+                man_dry = {}
+            check(
+                "dryrun:evidence_manifest",
+                proc.returncode == 0 and man_dry.get("dry_run") is True
+                and man_dry.get("manifest_written") is False
+                and man_dry.get("file_count") == 2
+                and not (man_dry_dir / "evidence_manifest.json").exists(),
+                f"rc={proc.returncode} info={man_dry} err={proc.stderr!r}",
+            )
+
+            # evidence_manifest.py --verify round-trip, extra/mismatch detection
+            verify_dir = work / "manifest-verify"
+            verify_dir.mkdir()
+            (verify_dir / "x.txt").write_bytes(b"alpha\n")
+            (verify_dir / "y.bin").write_bytes(b"beta\n" * 2)
+            run("evidence_manifest.py", verify_dir, "--run-id", "verify-1")
+            proc = run("evidence_manifest.py", verify_dir, "--verify", "--json")
+            try:
+                verify_ok = json.loads(proc.stdout) if proc.returncode == 0 else {}
+            except json.JSONDecodeError:
+                verify_ok = {}
+            check(
+                "manifest:verify_ok",
+                proc.returncode == 0 and verify_ok.get("ok") is True and verify_ok.get("checked") == 2,
+                f"rc={proc.returncode} info={verify_ok} err={proc.stderr!r}",
+            )
+            (verify_dir / "extra.txt").write_bytes(b"extra\n")
+            proc = run("evidence_manifest.py", verify_dir, "--verify", "--json")
+            try:
+                verify_extra = json.loads(proc.stdout) if proc.returncode == 2 else {}
+            except json.JSONDecodeError:
+                verify_extra = {}
+            check(
+                "manifest:verify_extra_detected",
+                proc.returncode == 2 and verify_extra.get("ok") is False and "extra.txt" in verify_extra.get("extra", []),
+                f"rc={proc.returncode} info={verify_extra}",
+            )
+            (verify_dir / "extra.txt").unlink()
+            (verify_dir / "x.txt").write_bytes(b"tampered\n")
+            proc = run("evidence_manifest.py", verify_dir, "--verify", "--json")
+            try:
+                verify_bad = json.loads(proc.stdout) if proc.returncode == 2 else {}
+            except json.JSONDecodeError:
+                verify_bad = {}
+            check(
+                "manifest:verify_mismatch_detected",
+                proc.returncode == 2 and verify_bad.get("ok") is False
+                and any(m.get("path") == "x.txt" for m in verify_bad.get("mismatched", [])),
+                f"rc={proc.returncode} info={verify_bad}",
+            )
+            (verify_dir / "x.txt").write_bytes(b"alpha\n")
+            # control files at root must not break verification
+            (verify_dir / "run_record.json").write_text("{}\n", encoding="utf-8")
+            proc = run("evidence_manifest.py", verify_dir, "--verify", "--json")
+            check("manifest:verify_ignores_control_files", proc.returncode == 0, f"rc={proc.returncode} out={proc.stdout!r}")
+
+            # ------------------------------------------------------------------ telemetry_check.py
+            telemetry_full = "\n".join(
+                [
+                    "2026-12-29T12:00:00Z [INFO ] telemetry: MILESTONE name=process_start seq=1 t_ms=0 delta_ms=0 frames=0 mem_total_bytes=0 over_budget=0",
+                    "2026-12-29T12:00:00Z [INFO ] telemetry: MILESTONE name=platform_ready seq=2 t_ms=42 delta_ms=42 frames=0 mem_total_bytes=56623104 over_budget=0",
+                    "2026-12-29T12:00:00Z [INFO ] telemetry: MILESTONE name=package_ready seq=3 t_ms=103 delta_ms=61 frames=0 mem_total_bytes=58720256 over_budget=0",
+                    "2026-12-29T12:00:00Z [INFO ] telemetry: MILESTONE name=title_ready seq=4 t_ms=615 delta_ms=512 frames=0 mem_total_bytes=192937984 over_budget=0",
+                    "2026-12-29T12:00:00Z [WARN ] telemetry: FRAME_STATS frames=120 window=120 mean_ms=16.678 min_ms=16.000 p50_ms=16.667 p95_ms=16.667 p99_ms=16.667 max_ms=22.000 fps=59.96 over_budget=1 budget_ms=16.667",
+                    "2026-12-29T12:00:00Z [INFO ] telemetry: MILESTONE name=interactive_ready seq=5 t_ms=895 delta_ms=280 frames=120 mem_total_bytes=176160768 over_budget=0",
+                    "2026-12-29T12:00:00Z [INFO ] telemetry: MILESTONE name=startup_complete seq=6 t_ms=955 delta_ms=60 frames=120 mem_total_bytes=176160768 over_budget=0",
+                    "2026-12-29T12:00:00Z [INFO ] telemetry: MEMORY_TOTAL current_bytes=176160768 peak_bytes=192937984",
+                    "2026-12-29T12:00:00Z [INFO ] telemetry: MEMORY category=executable current_bytes=50331648 peak_bytes=50331648",
+                ]
+            ) + "\n"
+            telemetry_full_path = work / "telemetry-full.log"
+            telemetry_full_path.write_text(telemetry_full, encoding="utf-8")
+            proc = run("telemetry_check.py", telemetry_full_path, "--full-startup", "--json")
+            try:
+                tfull = json.loads(proc.stdout) if proc.returncode == 0 else {}
+            except json.JSONDecodeError:
+                tfull = {}
+            check(
+                "telemetry:full_startup_pass",
+                proc.returncode == 0 and tfull.get("ok") is True
+                and tfull.get("missing_milestones") == []
+                and tfull.get("fatal_count") == 0
+                and tfull.get("frame_stats", {}).get("max_over_budget") == 1
+                and tfull.get("memory", {}).get("total_peak_bytes") == 192937984
+                and tfull.get("memory", {}).get("total_cap_bytes") == 2496 * 1024 * 1024,
+                f"rc={proc.returncode} info={tfull} err={proc.stderr!r}",
+            )
+            proc = run("telemetry_check.py", telemetry_full_path, "--full-startup", "--strict-frames", "--json")
+            try:
+                tstrict = json.loads(proc.stdout) if proc.returncode == 2 else {}
+            except json.JSONDecodeError:
+                tstrict = {}
+            check(
+                "telemetry:strict_frames_fail",
+                proc.returncode == 2 and tstrict.get("ok") is False
+                and tstrict.get("frame_stats", {}).get("budget_violation") is True,
+                f"rc={proc.returncode} info={tstrict}",
+            )
+
+            telemetry_skeleton = "\n".join(
+                [
+                    "klog noise line",
+                    "2026-12-29T12:00:00Z [INFO ] telemetry: MILESTONE name=process_start seq=1 t_ms=0 delta_ms=0 frames=0 mem_total_bytes=0 over_budget=0",
+                    "2026-12-29T12:00:00Z [INFO ] telemetry: MILESTONE name=platform_ready seq=2 t_ms=42 delta_ms=42 frames=0 mem_total_bytes=56623104 over_budget=0",
+                    "2026-12-29T12:00:00Z [INFO ] app: drunken_goddess 0.4.0 starting",
+                    "2026-12-29T12:00:00Z [INFO ] app: startup complete",
+                    "2026-12-29T12:00:00Z [INFO ] telemetry: MILESTONE name=startup_complete seq=3 t_ms=95 delta_ms=53 frames=0 mem_total_bytes=56623104 over_budget=0",
+                ]
+            ) + "\n"
+            telemetry_skeleton_path = work / "telemetry-skeleton.log"
+            telemetry_skeleton_path.write_text(telemetry_skeleton, encoding="utf-8")
+            proc = run("telemetry_check.py", telemetry_skeleton_path, "--json")
+            try:
+                tskel = json.loads(proc.stdout) if proc.returncode == 0 else {}
+            except json.JSONDecodeError:
+                tskel = {}
+            check(
+                "telemetry:skeleton_pass",
+                proc.returncode == 0 and tskel.get("ok") is True and tskel.get("profile") == "skeleton"
+                and tskel.get("sessions") == 1 and len(tskel.get("milestones", [])) == 3,
+                f"rc={proc.returncode} info={tskel}",
+            )
+            proc = run("telemetry_check.py", telemetry_skeleton_path, "--full-startup", "--json")
+            try:
+                tskel_full = json.loads(proc.stdout) if proc.returncode == 2 else {}
+            except json.JSONDecodeError:
+                tskel_full = {}
+            check(
+                "telemetry:full_startup_missing_detected",
+                proc.returncode == 2 and set(tskel_full.get("missing_milestones", [])) == {"package_ready", "title_ready", "interactive_ready"},
+                f"rc={proc.returncode} info={tskel_full}",
+            )
+
+            telemetry_multi = "\n".join(
+                [
+                    "2026-12-29T11:00:00Z [INFO ] telemetry: MILESTONE name=process_start seq=1 t_ms=0 delta_ms=0 frames=0 mem_total_bytes=0 over_budget=0",
+                    "2026-12-29T11:00:00Z [FATAL] crash: FATAL message=previous run crash",
+                    telemetry_skeleton.strip(),
+                ]
+            ) + "\n"
+            telemetry_multi_path = work / "telemetry-multi.log"
+            telemetry_multi_path.write_text(telemetry_multi, encoding="utf-8")
+            proc = run("telemetry_check.py", telemetry_multi_path, "--json")
+            try:
+                tmulti = json.loads(proc.stdout) if proc.returncode == 0 else {}
+            except json.JSONDecodeError:
+                tmulti = {}
+            check(
+                "telemetry:last_session_only",
+                proc.returncode == 0 and tmulti.get("ok") is True and tmulti.get("sessions") == 2
+                and tmulti.get("fatal_count") == 0,
+                f"rc={proc.returncode} info={tmulti}",
+            )
+
+            telemetry_fatal = telemetry_skeleton + "2026-12-29T12:00:01Z [FATAL] crash: FATAL message=simulated crash\n"
+            telemetry_fatal_path = work / "telemetry-fatal.log"
+            telemetry_fatal_path.write_text(telemetry_fatal, encoding="utf-8")
+            proc = run("telemetry_check.py", telemetry_fatal_path, "--json")
+            try:
+                tfatal = json.loads(proc.stdout) if proc.returncode == 2 else {}
+            except json.JSONDecodeError:
+                tfatal = {}
+            check(
+                "telemetry:fatal_detected",
+                proc.returncode == 2 and tfatal.get("ok") is False and tfatal.get("fatal_count") == 1,
+                f"rc={proc.returncode} info={tfatal}",
+            )
+
+            telemetry_budget = telemetry_skeleton.replace(
+                "name=platform_ready seq=2 t_ms=42 delta_ms=42 frames=0 mem_total_bytes=56623104 over_budget=0",
+                "name=platform_ready seq=2 t_ms=500 delta_ms=500 frames=0 mem_total_bytes=56623104 over_budget=1",
+            ).replace(
+                "name=startup_complete seq=3 t_ms=95 delta_ms=53",
+                "name=startup_complete seq=3 t_ms=553 delta_ms=53",
+            )
+            telemetry_budget_path = work / "telemetry-budget.log"
+            telemetry_budget_path.write_text(telemetry_budget, encoding="utf-8")
+            proc = run("telemetry_check.py", telemetry_budget_path, "--json")
+            try:
+                tbudget = json.loads(proc.stdout) if proc.returncode == 2 else {}
+            except json.JSONDecodeError:
+                tbudget = {}
+            check(
+                "telemetry:budget_violation_detected",
+                proc.returncode == 2 and tbudget.get("ok") is False
+                and len(tbudget.get("budget_violations", [])) >= 1,
+                f"rc={proc.returncode} info={tbudget}",
+            )
+
+            telemetry_memory = telemetry_skeleton + "2026-12-29T12:00:00Z [INFO ] telemetry: MEMORY_TOTAL current_bytes=3000000000 peak_bytes=3000000000\n"
+            telemetry_memory_path = work / "telemetry-memory.log"
+            telemetry_memory_path.write_text(telemetry_memory, encoding="utf-8")
+            proc = run("telemetry_check.py", telemetry_memory_path, "--json")
+            try:
+                tmemory = json.loads(proc.stdout) if proc.returncode == 2 else {}
+            except json.JSONDecodeError:
+                tmemory = {}
+            check(
+                "telemetry:memory_violation_detected",
+                proc.returncode == 2 and tmemory.get("ok") is False
+                and len(tmemory.get("memory", {}).get("violations", [])) >= 1,
+                f"rc={proc.returncode} info={tmemory}",
+            )
+            proc = run("telemetry_check.py", telemetry_full_path, "--memory-cap-mib", "3000", "--full-startup", "--json")
+            check("telemetry:memory_cap_override", proc.returncode == 0, f"rc={proc.returncode} err={proc.stderr!r}")
+
+            # ------------------------------------------------------------------ device_run.py
+            proc1 = run("device_run.py", "plan", "192.168.1.50", "--run-id", "selftest", "--json")
+            proc2 = run("device_run.py", "plan", "192.168.1.50", "--run-id", "selftest", "--json")
+            try:
+                plan_json = json.loads(proc1.stdout) if proc1.returncode == 0 else {}
+            except json.JSONDecodeError:
+                plan_json = {}
+            check(
+                "device_run:plan_deterministic",
+                proc1.returncode == 0 and proc1.stdout == proc2.stdout
+                and plan_json.get("schema") == "dgps4.device_plan.v1"
+                and plan_json.get("dry_run") is True
+                and plan_json.get("network_attempted") is False
+                and len(plan_json.get("steps", [])) >= 24
+                and any("ps4_probe.py" in " ".join(s["commands"]) for s in plan_json.get("steps", [])),
+                f"rc={proc1.returncode} steps={len(plan_json.get('steps', []))} err={proc1.stderr!r}",
+            )
+            fake_pkg = work / "fake.pkg"
+            fake_pkg.write_bytes(b"\x7fCNT" + b"\x00" * 64)
+            fake_pkg_sha = hashlib.sha256(fake_pkg.read_bytes()).hexdigest()
+            fake_elf = work / "fake.elf"
+            fake_elf.write_bytes(b"\x7fELF" + b"\x00" * 64)
+            plan_out = work / "plan.json"
+            proc = run(
+                "device_run.py", "plan", "192.168.1.50", "--run-id", "selftest", "--pkg", fake_pkg,
+                "--elf", fake_elf, "--full-startup", "--out", plan_out, "--json",
+            )
+            try:
+                plan_art = json.loads(proc.stdout) if proc.returncode == 0 else {}
+            except json.JSONDecodeError:
+                plan_art = {}
+            check(
+                "device_run:plan_artifacts",
+                proc.returncode == 0 and plan_art.get("artifacts", {}).get("pkg", {}).get("sha256") == fake_pkg_sha
+                and plan_art.get("artifacts", {}).get("elf", {}).get("magic_ok") is True
+                and plan_art.get("full_startup") is True
+                and plan_out.is_file() and json.loads(plan_out.read_text(encoding="utf-8")).get("run_id") == "selftest",
+                f"rc={proc.returncode} info={plan_art} err={proc.stderr!r}",
+            )
+            bad_pkg = work / "bad.pkg"
+            bad_pkg.write_bytes(b"not-a-pkg")
+            proc = run("device_run.py", "plan", "192.168.1.50", "--pkg", bad_pkg)
+            check("device_run:plan_bad_pkg_rejected", proc.returncode == 1 and "7f 43 4e 54" in proc.stderr, f"rc={proc.returncode} err={proc.stderr!r}")
+
+            run1 = work / "run-pending"
+            proc = run("device_run.py", "init-run", run1, "--run-id", "selftest-pending", "--host", "127.0.0.1", "--dry-run", "--json")
+            try:
+                init_dry = json.loads(proc.stdout) if proc.returncode == 0 else {}
+            except json.JSONDecodeError:
+                init_dry = {}
+            check(
+                "device_run:init_run_dry",
+                proc.returncode == 0 and init_dry.get("dry_run") is True and init_dry.get("written") is False
+                and not run1.exists(),
+                f"rc={proc.returncode} info={init_dry} err={proc.stderr!r}",
+            )
+            proc = run("device_run.py", "init-run", run1, "--run-id", "selftest-pending", "--host", "127.0.0.1")
+            record1 = json.loads((run1 / "run_record.json").read_text(encoding="utf-8")) if (run1 / "run_record.json").is_file() else {}
+            checklist1 = (run1 / "checklist.md").read_text(encoding="utf-8") if (run1 / "checklist.md").is_file() else ""
+            check(
+                "device_run:init_run",
+                proc.returncode == 0 and record1.get("schema") == "dgps4.device_run.v1"
+                and record1.get("overall") == "pending"
+                and len(record1.get("subsystems", {})) == 10
+                and all(v.get("status") == "pending" for v in record1.get("subsystems", {}).values())
+                and "gnm_firstlight" in checklist1 and "PENDING" in checklist1 and (run1 / "captures").is_dir(),
+                f"rc={proc.returncode} record={record1} err={proc.stderr!r}",
+            )
+            proc = run("device_run.py", "init-run", run1, "--run-id", "dup")
+            check("device_run:init_run_refuses_overwrite", proc.returncode == 1, f"rc={proc.returncode} err={proc.stderr!r}")
+            proc = run("device_run.py", "evaluate", run1, "--json")
+            try:
+                eval_pending = json.loads(proc.stdout) if proc.returncode == 3 else {}
+            except json.JSONDecodeError:
+                eval_pending = {}
+            check(
+                "device_run:evaluate_pending_exit3",
+                proc.returncode == 3 and eval_pending.get("overall") == "pending"
+                and eval_pending.get("summary", {}).get("pending") == 10
+                and eval_pending.get("summary", {}).get("fail") == 0
+                and eval_pending.get("manifest", {}).get("status") == "missing",
+                f"rc={proc.returncode} info={eval_pending} err={proc.stderr!r}",
+            )
+            proc = run("device_run.py", "signoff", run1, "--strict")
+            check(
+                "device_run:signoff_pending_strict_exit3",
+                proc.returncode == 3 and "PENDING" in proc.stdout and "| `boot` | PENDING |" in proc.stdout,
+                f"rc={proc.returncode} out={proc.stdout!r}",
+            )
+
+            # synthetic fully passing run
+            run2 = work / "run-pass"
+            run("device_run.py", "init-run", run2, "--run-id", "selftest-pass", "--host", "127.0.0.1")
+            (run2 / "logs" / "telemetry.log").write_text(telemetry_skeleton, encoding="utf-8")
+            (run2 / "logs" / "firstlight.log").write_text(
+                "\n".join(
+                    [
+                        "first-light: backend=ps4 1920x1080 frames=2",
+                        "first-light: frame 0 presented (frame_index=0 draw_calls=1 triangles=1 rejected=0)",
+                        "first-light: frame 1 presented (frame_index=1 draw_calls=1 triangles=1 rejected=0)",
+                        "first-light: RESULT PASS",
+                    ]
+                )
+                + "\n",
+                encoding="utf-8",
+            )
+            png_magic = b"\x89PNG\r\n\x1a\n" + b"\x00" * 16
+            (run2 / "captures" / "gnm_firstlight.png").write_bytes(png_magic)
+            (run2 / "captures" / "ui_2d.png").write_bytes(png_magic)
+            (run2 / "captures" / "video.png").write_bytes(png_magic)
+            (run2 / "logs" / "ui2d.log").write_text("ui_2d: RESULT PASS\n", encoding="utf-8")
+            (run2 / "logs" / "audio.log").write_text(
+                "2026-12-29T12:00:00Z [INFO ] audio: ps4_audio open=true running=true sampleRate=48000 channels=2 deviceErrors=0\n",
+                encoding="utf-8",
+            )
+            (run2 / "logs" / "video.log").write_text("video: RESULT PASS 720p\n", encoding="utf-8")
+            (run2 / "logs" / "pad.log").write_text("pad: RESULT PASS Cross=Confirm Circle=Cancel\n", encoding="utf-8")
+            (run2 / "logs" / "saves.log").write_text("saves: RESULT PASS roundtrip ok\n", encoding="utf-8")
+            (run2 / "logs" / "fatal_injection.log").write_text(
+                "2026-12-29T12:00:00Z [FATAL] crash: FATAL message=simulated fatal: demo crash path\n",
+                encoding="utf-8",
+            )
+            (run2 / "logs" / "console_commands.log").write_text("console_commands: RESULT PASS\n", encoding="utf-8")
+            (run2 / "logs" / "cleanup.log").write_text("cleanup: RESULT PASS\n", encoding="utf-8")
+            proc = run("evidence_manifest.py", run2, "--run-id", "selftest-pass")
+            check("device_run:pass_manifest_created", proc.returncode == 0, f"rc={proc.returncode} err={proc.stderr!r}")
+            proc = run("device_run.py", "evaluate", run2, "--json")
+            try:
+                eval_pass = json.loads(proc.stdout) if proc.returncode == 0 else {}
+            except json.JSONDecodeError:
+                eval_pass = {}
+            statuses = {k: v.get("status") for k, v in eval_pass.get("subsystems", {}).items()} if eval_pass else {}
+            check(
+                "device_run:evaluate_pass_exit0",
+                proc.returncode == 0 and eval_pass.get("overall") == "pass"
+                and eval_pass.get("summary", {}).get("pass") == 10
+                and eval_pass.get("summary", {}).get("fail") == 0
+                and eval_pass.get("manifest", {}).get("status") == "ok"
+                and all(statuses.get(name) == "pass" for name in statuses),
+                f"rc={proc.returncode} statuses={statuses} err={proc.stderr!r} info={eval_pass}",
+            )
+            proc = run("device_run.py", "signoff", run2, "--out", run2 / "signoff.md", "--strict")
+            sign_text = (run2 / "signoff.md").read_text(encoding="utf-8") if (run2 / "signoff.md").is_file() else ""
+            check(
+                "device_run:signoff_pass_strict_exit0",
+                proc.returncode == 0 and "**PASS**" in sign_text and "| `boot` | PASS |" in sign_text
+                and "| Evidence manifest | OK |" in sign_text,
+                f"rc={proc.returncode} out={proc.stdout!r} err={proc.stderr!r}",
+            )
+            proc = run("evidence_manifest.py", run2, "--verify", "--json")
+            check("device_run:manifest_verify_after_evaluate_signoff", proc.returncode == 0, f"rc={proc.returncode} out={proc.stdout!r}")
+            with (run2 / "logs" / "pad.log").open("a", encoding="utf-8") as handle:
+                handle.write("tampered line\n")
+            proc = run("device_run.py", "evaluate", run2, "--json")
+            try:
+                eval_tamper = json.loads(proc.stdout) if proc.returncode == 2 else {}
+            except json.JSONDecodeError:
+                eval_tamper = {}
+            check(
+                "device_run:evaluate_manifest_tamper_exit2",
+                proc.returncode == 2 and eval_tamper.get("overall") == "fail"
+                and eval_tamper.get("manifest", {}).get("status") == "failed"
+                and eval_tamper.get("manifest", {}).get("mismatched", 0) >= 1,
+                f"rc={proc.returncode} manifest={eval_tamper.get('manifest')}",
+            )
+            run("evidence_manifest.py", run2, "--run-id", "selftest-pass")
+            proc = run("device_run.py", "evaluate", run2, "--full-startup", "--json")
+            try:
+                eval_full_missing = json.loads(proc.stdout) if proc.returncode == 2 else {}
+            except json.JSONDecodeError:
+                eval_full_missing = {}
+            check(
+                "device_run:full_startup_missing_fails_boot",
+                proc.returncode == 2 and eval_full_missing.get("overall") == "fail"
+                and eval_full_missing.get("subsystems", {}).get("boot", {}).get("status") == "fail",
+                f"rc={proc.returncode} boot={eval_full_missing.get('subsystems', {}).get('boot')}",
+            )
+
+            # synthetic failing run: firstlight failure + audio wrong format
+            run3 = work / "run-fail"
+            run("device_run.py", "init-run", run3, "--run-id", "selftest-fail", "--host", "127.0.0.1")
+            (run3 / "logs" / "firstlight.log").write_text(
+                "first-light: Renderer::initialize(Ps4Gcm 1920x1080) failed: missing shader binary\n",
+                encoding="utf-8",
+            )
+            (run3 / "logs" / "audio.log").write_text(
+                "audio: open=true running=true sampleRate=44100 channels=1 deviceErrors=3\n",
+                encoding="utf-8",
+            )
+            proc = run("device_run.py", "evaluate", run3, "--json")
+            try:
+                eval_fail = json.loads(proc.stdout) if proc.returncode == 2 else {}
+            except json.JSONDecodeError:
+                eval_fail = {}
+            check(
+                "device_run:evaluate_failure_exit2",
+                proc.returncode == 2 and eval_fail.get("overall") == "fail"
+                and eval_fail.get("subsystems", {}).get("gnm_firstlight", {}).get("status") == "fail"
+                and eval_fail.get("subsystems", {}).get("audio", {}).get("status") == "fail"
+                and eval_fail.get("subsystems", {}).get("boot", {}).get("status") == "pending"
+                and eval_fail.get("summary", {}).get("fail") == 2
+                and eval_fail.get("summary", {}).get("pending") == 8,
+                f"rc={proc.returncode} summary={eval_fail.get('summary')} info={eval_fail}",
             )
 
             # static policy checks
