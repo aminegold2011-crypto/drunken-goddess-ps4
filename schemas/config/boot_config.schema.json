@@ -1,0 +1,530 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://drunken-goddess.local/schemas/config/boot_config.schema.json",
+  "title": "Compiled runtime boot config (dg.config.boot_config/1)",
+  "description": "Canonical boot-flow config: maps, 15-language table, logo variants, timings, switches, events, required assets, and open questions mirrored from src/gameplay/boot_sequence.{h,cpp} and analysis/gameplay/boot_sequence.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "dataset",
+    "generator",
+    "generator_version",
+    "provenance",
+    "maps",
+    "maps_status",
+    "default_language",
+    "default_language_status",
+    "languages",
+    "languages_status",
+    "logo_variants",
+    "logo_movies",
+    "logo_variant_for_language",
+    "logo_variant_rules",
+    "notice_text_key",
+    "show_splash",
+    "splash_skippable",
+    "notice_auto_advance",
+    "timing_seconds",
+    "timing_status",
+    "required_assets",
+    "switches",
+    "events",
+    "event_namespaces",
+    "states",
+    "phases",
+    "title_actions",
+    "title_menu_items",
+    "error_codes",
+    "boot_system_data",
+    "first_run_vs_subsequent_run",
+    "default_settings_summary",
+    "ps4_clean_room_checklist",
+    "sequence_digest",
+    "open_questions",
+    "cross_references"
+  ],
+  "properties": {
+    "schema": { "const": "dg.config.boot_config/1" },
+    "dataset": { "const": "boot_config" },
+    "generator": { "const": "tools/assets/compile_config_data.py" },
+    "generator_version": { "const": "1.0.0" },
+    "provenance": { "$ref": "#/$defs/provenance" },
+    "maps": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["boot_map", "title_map", "main_game_map"],
+      "properties": {
+        "boot_map": { "const": "/Game/Bacchus/Maps/Boot.Boot" },
+        "title_map": { "const": "/Game/Bacchus/Maps/Boot.Boot" },
+        "main_game_map": { "const": "/Game/Bacchus/Maps/Sandbox/MainGame/LV_Sandbox_MainGame.LV_Sandbox_MainGame" }
+      }
+    },
+    "maps_status": { "type": "string", "minLength": 1 },
+    "default_language": { "const": "en" },
+    "default_language_status": { "type": "string", "minLength": 1 },
+    "languages": {
+      "type": "array",
+      "minItems": 15,
+      "maxItems": 15,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["code", "display_key"],
+        "properties": {
+          "code": { "type": "string", "pattern": "^[A-Za-z]{2,3}(-[A-Za-z0-9]+)*$" },
+          "display_key": { "type": "string", "pattern": "^SYS_05BTN_LNG_[0-9]{3}$" }
+        }
+      }
+    },
+    "languages_status": { "type": "string", "minLength": 1 },
+    "logo_variants": { "const": ["EN", "JP", "SC"] },
+    "logo_movies": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["EN", "JP", "SC"],
+      "properties": {
+        "EN": { "const": "Movie/Logo/T_PRERENDER_OP_EN.mp4" },
+        "JP": { "const": "Movie/Logo/T_PRERENDER_OP_JP.mp4" },
+        "SC": { "const": "Movie/Logo/T_PRERENDER_OP_SC.mp4" }
+      }
+    },
+    "logo_variant_for_language": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "en", "ja", "zh-Hans", "zh-Hant", "ko", "ru", "fr", "de",
+        "es-ES", "es-419", "it", "pt-BR", "pl", "tr", "th"
+      ],
+      "properties": {
+        "en": { "enum": ["EN", "JP", "SC"] },
+        "ja": { "enum": ["EN", "JP", "SC"] },
+        "zh-Hans": { "enum": ["EN", "JP", "SC"] },
+        "zh-Hant": { "enum": ["EN", "JP", "SC"] },
+        "ko": { "enum": ["EN", "JP", "SC"] },
+        "ru": { "enum": ["EN", "JP", "SC"] },
+        "fr": { "enum": ["EN", "JP", "SC"] },
+        "de": { "enum": ["EN", "JP", "SC"] },
+        "es-ES": { "enum": ["EN", "JP", "SC"] },
+        "es-419": { "enum": ["EN", "JP", "SC"] },
+        "it": { "enum": ["EN", "JP", "SC"] },
+        "pt-BR": { "enum": ["EN", "JP", "SC"] },
+        "pl": { "enum": ["EN", "JP", "SC"] },
+        "tr": { "enum": ["EN", "JP", "SC"] },
+        "th": { "enum": ["EN", "JP", "SC"] }
+      }
+    },
+    "logo_variant_rules": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["variant"],
+        "properties": {
+          "variant": { "enum": ["EN", "JP", "SC"] },
+          "codes": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 2 }
+          },
+          "fallback": { "type": "boolean" }
+        }
+      }
+    },
+    "notice_text_key": { "const": "SYS_STARTUP_000" },
+    "show_splash": { "const": false },
+    "splash_skippable": { "const": true },
+    "notice_auto_advance": { "const": true },
+    "timing_seconds": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "splash_seconds",
+        "min_loading_seconds",
+        "load_timeout_seconds",
+        "fade_in_seconds",
+        "hold_seconds",
+        "min_input_seconds",
+        "timeout_seconds",
+        "logo_fallback_duration_seconds"
+      ],
+      "properties": {
+        "splash_seconds": { "type": "number", "exclusiveMinimum": 0, "maximum": 60 },
+        "min_loading_seconds": { "type": "number", "exclusiveMinimum": 0, "maximum": 60 },
+        "load_timeout_seconds": { "type": "number", "exclusiveMinimum": 0, "maximum": 600 },
+        "fade_in_seconds": { "type": "number", "exclusiveMinimum": 0, "maximum": 60 },
+        "hold_seconds": { "type": "number", "exclusiveMinimum": 0, "maximum": 60 },
+        "min_input_seconds": { "type": "number", "exclusiveMinimum": 0, "maximum": 60 },
+        "timeout_seconds": { "type": "number", "exclusiveMinimum": 0, "maximum": 600 },
+        "logo_fallback_duration_seconds": { "type": "number", "exclusiveMinimum": 0, "maximum": 600 }
+      }
+    },
+    "timing_status": { "type": "string", "minLength": 1 },
+    "required_assets": {
+      "type": "array",
+      "minItems": 12,
+      "maxItems": 12,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "switches": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["defaults", "parse_rule", "aliases", "notes"],
+      "properties": {
+        "defaults": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["skip_splash", "replay_boot_flow", "offline"],
+          "properties": {
+            "skip_splash": { "type": "boolean" },
+            "replay_boot_flow": { "type": "boolean" },
+            "offline": { "const": true }
+          }
+        },
+        "parse_rule": { "type": "string", "minLength": 1 },
+        "aliases": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["skip_splash", "replay_boot_flow", "offline"],
+          "properties": {
+            "skip_splash": { "$ref": "#/$defs/switch_aliases" },
+            "replay_boot_flow": { "$ref": "#/$defs/switch_aliases" },
+            "offline": { "$ref": "#/$defs/switch_aliases" }
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "events": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kNavigateUp",
+        "kNavigateDown",
+        "kNavigateLeft",
+        "kNavigateRight",
+        "kConfirm",
+        "kCancel",
+        "kQuit"
+      ],
+      "properties": {
+        "kNavigateUp": { "const": 1100 },
+        "kNavigateDown": { "const": 1101 },
+        "kNavigateLeft": { "const": 1102 },
+        "kNavigateRight": { "const": 1103 },
+        "kConfirm": { "const": 10 },
+        "kCancel": { "const": 11 },
+        "kQuit": { "const": 1 }
+      }
+    },
+    "event_namespaces": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["boot_navigation", "core_menu"],
+      "properties": {
+        "boot_navigation": { "const": [1100, 1101, 1102, 1103] },
+        "core_menu": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kMenuConfirm", "kMenuCancel", "kAppQuit"],
+          "properties": {
+            "kMenuConfirm": { "const": 10 },
+            "kMenuCancel": { "const": 11 },
+            "kAppQuit": { "const": 1 }
+          }
+        }
+      }
+    },
+    "states": {
+      "const": [
+        "boot_checks",
+        "splash",
+        "loading",
+        "boot_notice",
+        "boot_logo",
+        "language_select",
+        "title",
+        "error"
+      ]
+    },
+    "phases": {
+      "const": [
+        "None",
+        "Checks",
+        "Splash",
+        "Loading",
+        "Notice",
+        "Logo",
+        "LanguageSelect",
+        "Title",
+        "Error"
+      ]
+    },
+    "title_actions": { "const": ["NewGame", "Continue", "Settings", "Exit"] },
+    "title_menu_items": { "const": ["NewGame", "Continue", "Settings", "Exit"] },
+    "error_codes": {
+      "const": [
+        "None",
+        "MissingDependency",
+        "InvalidConfig",
+        "AssetMissing",
+        "AssetLoadFailed",
+        "AssetLoadTimeout",
+        "SaveReadFailed",
+        "SaveWriteFailed",
+        "LanguageApplyFailed",
+        "MediaPlaybackFailed"
+      ]
+    },
+    "boot_system_data": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["defaults", "save_mapping"],
+      "properties": {
+        "defaults": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "has_played_boot_flow",
+            "has_saved_language",
+            "language_code",
+            "has_game_save"
+          ],
+          "properties": {
+            "has_played_boot_flow": { "type": "boolean" },
+            "has_saved_language": { "type": "boolean" },
+            "language_code": { "type": "string" },
+            "has_game_save": { "type": "boolean" }
+          }
+        },
+        "save_mapping": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "has_played_boot_flow",
+            "has_saved_language",
+            "language_code",
+            "has_game_save"
+          ],
+          "properties": {
+            "has_played_boot_flow": { "const": "system.bootFlowPlayed" },
+            "has_saved_language": { "const": "inverse of system.noLanguageSelect" },
+            "language_code": { "const": "system.language" },
+            "has_game_save": { "const": "derived from presence of profile.sav; no system field" }
+          }
+        }
+      }
+    },
+    "first_run_vs_subsequent_run": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["first_run", "subsequent_run"],
+      "properties": {
+        "first_run": { "$ref": "#/$defs/run_summary" },
+        "subsequent_run": { "$ref": "#/$defs/run_summary" }
+      }
+    },
+    "default_settings_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "confirmed_from_config",
+        "setting_menu_items_observed",
+        "compiled_defaults_not_in_ini"
+      ],
+      "properties": {
+        "confirmed_from_config": { "type": "object" },
+        "setting_menu_items_observed": { "type": "array" },
+        "compiled_defaults_not_in_ini": { "type": "object" }
+      }
+    },
+    "ps4_clean_room_checklist": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["step", "action", "why"],
+        "properties": {
+          "step": { "type": "integer", "minimum": 1 },
+          "action": { "type": "string", "minLength": 1 },
+          "why": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "sequence_digest": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["order", "id", "phase", "title", "confidence"],
+        "properties": {
+          "order": { "type": "integer", "minimum": 1 },
+          "id": { "type": "string", "minLength": 1 },
+          "phase": { "type": "string", "minLength": 1 },
+          "title": { "type": "string", "minLength": 1 },
+          "confidence": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "open_questions": {
+      "type": "array",
+      "minItems": 7,
+      "maxItems": 7,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "severity", "question", "why_unresolved", "next_step"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^u[1-7]$" },
+          "severity": { "type": "string", "minLength": 1 },
+          "question": { "type": "string", "minLength": 1 },
+          "why_unresolved": { "type": "string", "minLength": 1 },
+          "next_step": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "cross_references": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "save_system_keys",
+        "language_codes",
+        "logo_variant_for_language",
+        "logo_variant_languages",
+        "counts",
+        "checks"
+      ],
+      "properties": {
+        "save_system_keys": {
+          "const": ["language", "noLanguageSelect", "bootFlowPlayed", "lastWindowTitle"]
+        },
+        "language_codes": {
+          "type": "array",
+          "minItems": 15,
+          "maxItems": 15,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 2 }
+        },
+        "logo_variant_for_language": {
+          "type": "object",
+          "additionalProperties": { "enum": ["EN", "JP", "SC"] }
+        },
+        "logo_variant_languages": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["EN", "JP", "SC"],
+          "properties": {
+            "EN": { "type": "array", "items": { "type": "string" } },
+            "JP": { "type": "array", "items": { "type": "string" } },
+            "SC": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "counts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "languages",
+            "required_assets",
+            "logo_variants",
+            "states",
+            "phases",
+            "title_actions",
+            "error_codes",
+            "open_questions"
+          ],
+          "properties": {
+            "languages": { "type": "integer", "minimum": 0 },
+            "required_assets": { "type": "integer", "minimum": 0 },
+            "logo_variants": { "type": "integer", "minimum": 0 },
+            "states": { "type": "integer", "minimum": 0 },
+            "phases": { "type": "integer", "minimum": 0 },
+            "title_actions": { "type": "integer", "minimum": 0 },
+            "error_codes": { "type": "integer", "minimum": 0 },
+            "open_questions": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "checks": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "language_codes_unique",
+            "language_display_keys_unique",
+            "default_language_supported",
+            "required_assets_unique",
+            "timing_values_positive",
+            "open_question_ids_u1_to_u7"
+          ],
+          "properties": {
+            "language_codes_unique": { "const": true },
+            "language_display_keys_unique": { "const": true },
+            "default_language_supported": { "const": true },
+            "required_assets_unique": { "const": true },
+            "timing_values_positive": { "const": true },
+            "open_question_ids_u1_to_u7": { "const": true }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "switch_aliases": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" }
+    },
+    "run_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["confidence", "expected", "unresolved"],
+      "properties": {
+        "confidence": { "type": "string", "minLength": 1 },
+        "expected": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "unresolved": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sources", "notes"],
+      "properties": {
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["path", "bytes", "sha256"],
+            "properties": {
+              "path": { "type": "string", "pattern": "^[A-Za-z0-9._/-]+$" },
+              "bytes": { "type": "integer", "minimum": 1 },
+              "sha256": { "$ref": "#/$defs/sha256" }
+            }
+          }
+        },
+        "notes": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}
