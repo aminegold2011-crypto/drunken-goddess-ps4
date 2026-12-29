@@ -134,6 +134,99 @@ encoding; first full pass 577.8 s):
   `model_inventory.json` (2,250,429 bytes, sha256
   `c549f0673f23f5664e271ac22af7b742b91b4e64792eab1a65339b6e430d6acd`).
 
+## Runtime asset conversion (task x08)
+
+`tools/assets/convert_models.py` turns the e05 cache into validated runtime payloads plus
+one committed fragment (`analysis/models/model_fragment.json`). Payloads stay in the derived
+cache (`C:\dgps4-cache\analysis\models\runtime`, never committed).
+
+```powershell
+# From the repository root, after e05 cache + e01 texture inventory exist:
+python tools\assets\convert_models.py
+# Outputs: analysis\models\model_fragment.json + C:\dgps4-cache\analysis\models\runtime
+# Deterministic tests (synthetic fixtures only):
+python tests\assets\test_convert_models.py -v
+# Validate the fragment end-to-end with the real manifest builder:
+python tools\assets\build_manifest.py `
+  --fragment analysis\models\model_fragment.json `
+  --out $env:TEMP\dg_x08_manifest\manifest.json --verify --json
+python tools\ps4\validate_asset_manifest.py $env:TEMP\dg_x08_manifest\manifest.json `
+  --root $env:TEMP\dg_x08_manifest --verify-payloads
+```
+
+The converter verifies every e05 manifest conversion entry (bytes + sha256) and checks each
+output against `model_inventory.json`; it validates each GLB (framing, bufferViews,
+accessors, POSITION bounds vs actual floats, triangle indices vs POSITION counts, material
+and texture references, embedded PNG chunk CRCs/IHDR/zlib scanline length, no external URIs
+or `data:` URIs) and each material params JSON. Output is deterministic: compact sorted-key
+UTF-8 JSON with one trailing newline, sorted catalog arrays, stale owned payload files pruned;
+re-running produces byte-identical payloads and fragment (`fragment` 128,186 bytes, sha256
+`223a50e048e98b321beb8b54977836227ced9a85036c161e890726253a4afd23`, 354 entries).
+
+Runtime payloads (`C:\dgps4-cache\analysis\models\runtime`, 354 files, 253,219,692 bytes):
+
+| Path | Count / bytes | Content |
+| --- | --- | --- |
+| `models/static/<slug>.glb` | 89 files, 251,159,712 bytes | Byte-identical copies of the e05 GLBs (`raw`, `format: glb`, `meta.category: model_glb`, `codec: none`, pack `misc`), with `deps` pointing at resolved game-material entries |
+| `data/models/materials/<slug>.json` | 263 files, 1,303,365 bytes | Normalized material params (`schema: dgps4.material.v1`), `data/json`, dataset `model_material`, pack `data`, auto zlib |
+| `data/models/materials/index.json` | 434,338 bytes, sha256 `9c23bdc796223e1961a30556ac36bb025d1a50cf485332434a868b17a29a92e6` | Material index (`dgps4.materials_index.v1`): summary, per-material records, `by_name`, `by_asset_path`; `residency: preload`, priority 120 |
+| `data/models/catalog.json` | 322,277 bytes, sha256 `e8bd9947780fc36b6551f089d943f0733a9471fecc0c91838f81dc7dd87a2c90` | Mesh catalog (`dgps4.model_catalog.v1`): per-mesh primitives, bounds, slots, GLB material bindings, embedded image inventory, deps, `runtime_scope`; `residency: preload`, priority 110 |
+
+Fragment `analysis/models/model_fragment.json` (`dg.asset-fragment/1`, `source_root`
+`C:/dgps4-cache/analysis/models/runtime`, overridable with `--source-root`): 354 entries =
+89 `raw/glb` (`models/static/...`, priority 160, ondemand) + 265 `data/json` (263 materials
+priority 180 ondemand + catalog priority 110 and index priority 120 preload). Validated with
+`build_manifest.py --verify`: exit 0, 2 packs — `data` 265 zlib entries / 423,731 bytes and
+`misc` 89 stored entries / 251,166,996 bytes (total 251,590,727 pack bytes), manifest
+134,892 bytes; `validate_asset_manifest.py --root --verify-payloads` reports
+`OK ... payloads=verified`. Note: `build_manifest.py` writes a timestamp unless
+`--generated-utc`/`SOURCE_DATE_EPOCH` is supplied; the fragment and payloads themselves are
+deterministic.
+
+Confirmed counts and verification (full e05 cache):
+
+- Meshes: 89 GLBs, 560,503 triangles (matches inventory exactly), 121 primitives all
+  indexed, 639,322 GLB POSITION vertices (inventory DTO count 644,584; 29 meshes differ
+  because the glTF exporter splits vertices by normals/UVs), 213 embedded PNGs =
+  177,996,290 bytes across 166 unique image names (all resolve by `export_name` to an e01
+  `Texture2D`, 0 dimension mismatches), 93 distinct GLB material names -> 105
+  `game_material` bindings + 14 `engine_default` (`WorldGridMaterial`) + 2 `null_slot`
+  (`lambert1` on `SM_CenterBottle03`, `lambert3` on `SM_SideBottle01`) = 121 bindings.
+  Inventory slots: 125 = 109 game + 14 engine + 2 null; 4 game slots are duplicate/collapsed
+  by the exporter (`SM_GothicKnight01`, `SM_Wall03`, `StaticMesh`), recorded in each mesh's
+  `extra_inventory_slots`. 86/89 bounds match inventory raw-LOD bounds within 1e-4 m; the 3
+  multi-LOD meshes (`SM_Dice_1`, `SM_Dices_DND_D20`, `SM_FruitBowl01`, rawLods 4/4/5) export
+  a lower LOD whose extents differ and are explicitly marked `bounds_match_inventory_raw_lod:
+  false`.
+- Materials: 263 normalized files (104 `Material` + 159 `MaterialInstanceConstant`); 42
+  `MaterialFunction` entries are `not_applicable` and not emitted. Blend modes: 174 opaque,
+  47 masked, 35 translucent, 7 additive; all 263 use `ShadingModel = MSM_Unlit`. Flags:
+  120 `has_top_diffuse`, 86 `has_top_normals`, 10 `has_top_specular_masks`, 0
+  `has_top_emissive`, 35 `is_translucent`, 94 `is_null`.
+- Texture reference resolution (`Textures` slots + `Properties.ReferencedDefaultTextures`):
+  1,461 references = 791 slot refs + 670 default-texture refs; formats: 796
+  `object_ref` (`ObjectName`/`ObjectPath`), 131 `soft_object_path`
+  (`AssetPathName`/`SubPathString`), 534 `null`. All 927 non-null refs resolve exactly in
+  `analysis/textures/texture_inventory.json` by normalized `asset_path`: 898 extracted + 29
+  skipped (0 missing, 0 failed, 0 non-texture), covering 245 unique assets (238 extracted +
+  7 skipped, e.g. `MediaTexture`/`Texture2DArray`). Raw `Properties` is preserved verbatim
+  (it contains 12 `PhysMaterial` refs that are not texture slots and are not counted in
+  `texture_summary`).
+- Material runtime mapping: `d04_blend_equivalent` is `none` for 174 opaque, `alpha` for 35
+  translucent, `null` (unsupported) for 47 masked + 7 additive. `requires_alpha_test = true`
+  on 47, `requires_additive_blend = true` on 7. `d04_shading_supported = true` only because
+  all materials are `MSM_Unlit`.
+
+Runtime scope (`runtime_scope` in `catalog.json`, from `src/render/renderer.h`,
+`src/render/ps4/`, `reports/tasks/d04.md`, `reports/tasks/s06.md`): the current d04 API and
+s06 PS4 GNM backend render only 2D screen-space textured/tinted triangles/quads with 32-byte
+`Vertex{x,y,u,v,r,g,b,a}`, RGBA8/RGB8 textures and `BlendMode` None/Alpha. There is no 3D
+vertex layout, index-buffer draw, depth/transform stack, lighting/PBR shader graph, PNG
+decoder or masked/additive blend mode. **No converted static mesh or material can be drawn
+by the current runtime** (`models_renderable_now: false`, `materials_renderable_now:
+false`): the 89 GLBs and normalized materials are validated, packed and indexed for a future
+3D renderer, and 2D sprite/UI work continues to use the separated texture/flipbook outputs.
+
 ## Inventory schema (`model_inventory.json`)
 
 Top-level keys: `schema`, `generator`, `summary`, `assets`.
