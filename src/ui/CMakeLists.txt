@@ -63,7 +63,7 @@ if(NOT DG_UI_TARGET_PS4)
     list(APPEND DG_UI_SOURCES system_fonts.cpp)
 endif()
 if(DG_UI_D04_AVAILABLE)
-    list(APPEND DG_UI_SOURCES d04_render_sink.cpp)
+    list(APPEND DG_UI_SOURCES d04_render_sink.cpp ui2d_scene.cpp)
 endif()
 
 add_library(dg_ui STATIC ${DG_UI_SOURCES})
@@ -88,6 +88,20 @@ if(DG_UI_D04_AVAILABLE)
     message(STATUS "dg_ui: d04 renderer adapter enabled (${DG_UI_D04_SOURCE_DIR})")
 else()
     message(STATUS "dg_ui: d04 renderer adapter disabled (dg_render target / renderer.h not found)")
+endif()
+
+# PS4 UI 2D smoke test: built only when the PS4 GNM backend executable target
+# exists (src/render was added first and built the real device). It shares the
+# host-tested Ui2dScene with dg_ui and links dg_render through dg_ui.
+if(DG_UI_TARGET_PS4 AND DG_UI_D04_AVAILABLE AND TARGET dg_ps4_firstlight)
+    add_executable(dg_ps4_ui2d ps4/ps4_ui2d_main.cpp)
+    target_link_libraries(dg_ps4_ui2d PRIVATE dg_ui)
+    if(DEFINED PS4_LINKER_SCRIPT AND PS4_LINKER_SCRIPT)
+        target_link_options(dg_ps4_ui2d PRIVATE "-Wl,-T,${PS4_LINKER_SCRIPT}")
+    endif()
+    if(DEFINED PS4_EXTRA_LINK_LIBRARIES AND PS4_EXTRA_LINK_LIBRARIES)
+        target_link_libraries(dg_ps4_ui2d PRIVATE ${PS4_EXTRA_LINK_LIBRARIES})
+    endif()
 endif()
 
 if(DG_UI_STANDALONE_BUILD)

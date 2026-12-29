@@ -37,16 +37,27 @@ WORKFLOW_REL = Path(".github/workflows/build-ps4.yml")
 INSTALLER_REL = Path("scripts/ps4/ci/install-openorbis-ci.sh")
 BUILDER_REL = Path("scripts/ps4/ci/build-ps4-samples.sh")
 RUNTIME_BUILDER_REL = Path("scripts/ps4/ci/build-ps4-runtime.sh")
+GNM_BUILDER_REL = Path("scripts/ps4/ci/build-ps4-gnm.sh")
+GLSLANG_INSTALLER_REL = Path("scripts/ps4/ci/install-glslang-ci.sh")
 PKGTOOL_COMPAT_REL = Path("scripts/ps4/ci/install-pkgtool-compat-ci.sh")
 ICON_SCRIPT_REL = Path("scripts/ps4/ci/make_ps4_icon.py")
-EXPECTED_JOBS = ("ps4-samples", "ps4-runtime")
+EXPECTED_JOBS = ("ps4-samples", "ps4-runtime", "ps4-gnm")
 EXPECTED_EXECUTED_SCRIPTS = (
     "scripts/ps4/ci/install-openorbis-ci.sh",
     "scripts/ps4/ci/build-ps4-samples.sh",
     "scripts/ps4/ci/build-ps4-runtime.sh",
+    "scripts/ps4/ci/install-glslang-ci.sh",
+    "scripts/ps4/ci/build-ps4-gnm.sh",
     "scripts/ps4/ci/install-pkgtool-compat-ci.sh",
 )
-EXPECTED_ARTIFACT_PREFIXES = ("ps4-samples-", "ps4-runtime-")
+EXPECTED_ARTIFACT_PREFIXES = ("ps4-samples-", "ps4-runtime-", "ps4-gnm-")
+GLSLANG_VERSION = "16.7.0"
+GLSLANG_SHA256 = "d0b5b4e5c49555481787cbe609dc1852e5b3c2c077d2ff2c1c1286f2d8697b9c"
+GLSLANG_URL = (
+    "https://github.com/KhronosGroup/glslang/releases/download/"
+    "16.7.0/glslang-16.7.0-linux-x86_64-release.tar.gz"
+)
+GLSLANG_ROOT = "/opt/pacbrew/ps4/glslang-16.7.0"
 LIBSSL11_URL = (
     "https://archive.ubuntu.com/ubuntu/pool/main/o/openssl/"
     "libssl1.1_1.1.0g-2ubuntu4_amd64.deb"
@@ -136,7 +147,7 @@ def validate(root: Path) -> list[str]:
                 errors.append(f"{INSTALLER_REL} default {var} does not match workflow ({val})")
         if root_dir not in inst:
             errors.append(f"{INSTALLER_REL} default OPENORBIS_ROOT does not match workflow")
-    for script_rel in (BUILDER_REL, RUNTIME_BUILDER_REL, ICON_SCRIPT_REL):
+    for script_rel in (BUILDER_REL, RUNTIME_BUILDER_REL, GNM_BUILDER_REL, ICON_SCRIPT_REL):
         if not (root / script_rel).is_file():
             errors.append(f"missing builder script: {script_rel}")
 
@@ -163,6 +174,58 @@ def validate(root: Path) -> list[str]:
         ):
             if f'${{{var}:-{val}}}' not in compat_text:
                 errors.append(f"{PKGTOOL_COMPAT_REL} default {var} does not match workflow ({val})")
+
+    # Pinned Khronos glslang release used by the PS4 GNM job.
+    glslang_version = str(env.get("GLSLANG_VERSION", ""))
+    glslang_sha = str(env.get("GLSLANG_SHA256", ""))
+    glslang_url = str(env.get("GLSLANG_URL", ""))
+    glslang_root = str(env.get("GLSLANG_ROOT", ""))
+    if glslang_version != GLSLANG_VERSION:
+        errors.append(f"GLSLANG_VERSION must be {GLSLANG_VERSION}, got {glslang_version!r}")
+    if glslang_sha != GLSLANG_SHA256:
+        errors.append(f"GLSLANG_SHA256 must be {GLSLANG_SHA256}, got {glslang_sha!r}")
+    if glslang_url != GLSLANG_URL:
+        errors.append(f"GLSLANG_URL must be {GLSLANG_URL}, got {glslang_url!r}")
+    if glslang_root != GLSLANG_ROOT:
+        errors.append(f"GLSLANG_ROOT must be {GLSLANG_ROOT}, got {glslang_root!r}")
+    glslang_installer = root / GLSLANG_INSTALLER_REL
+    if not glslang_installer.is_file():
+        errors.append(f"missing glslang installer script: {GLSLANG_INSTALLER_REL}")
+    else:
+        glslang_text = glslang_installer.read_text(encoding="utf-8")
+        for var, val in (
+            ("GLSLANG_VERSION", glslang_version),
+            ("GLSLANG_SHA256", glslang_sha),
+        ):
+            if f'${{{var}:-{val}}}' not in glslang_text:
+                errors.append(
+                    f"{GLSLANG_INSTALLER_REL} default {var} does not match workflow ({val})"
+                )
+        if "glslang-${GLSLANG_VERSION}-linux-x86_64-release.tar.gz" not in glslang_text:
+            errors.append(
+                f"{GLSLANG_INSTALLER_REL} does not build the pinned Linux release asset URL"
+            )
+        if "GLSLANG_ROOT:-/opt/pacbrew/ps4/glslang-${GLSLANG_VERSION}" not in glslang_text:
+            errors.append(
+                f"{GLSLANG_INSTALLER_REL} default GLSLANG_ROOT does not match workflow"
+            )
+
+    gnm_builder = root / GNM_BUILDER_REL
+    if gnm_builder.is_file():
+        gnm_text = gnm_builder.read_text(encoding="utf-8")
+        for needle in (
+            "scripts/ps4/opengnm/build_psbc.py",
+            "src/render/ps4/scripts/compile_shaders.py",
+            "scripts/ps4/opengnm/validate_sb.py",
+            "scripts/ps4/opengnm/build_opengnm_ps4.py",
+            "scripts/ps4/build_pkg.py",
+            "make_ps4_icon.py",
+            "cmake/toolchains/ps4.cmake",
+            "--require-psbc",
+            "/app0/assets/shaders",
+        ):
+            if needle not in gnm_text:
+                errors.append(f"{GNM_BUILDER_REL} does not reference {needle}")
 
     # Jobs and steps.
     jobs = wf.get("jobs") or {}
