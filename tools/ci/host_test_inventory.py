@@ -149,6 +149,7 @@ REQUIRED_MODULE_TESTS: Dict[str, Tuple[str, ...]] = {
         "dg_bar_rules_tests",
         "dg_bar_runtime_tests",
         "dg_fam_runtime_tests",
+        "dg_fam_integration_tests",
     ),
     "event_runtime": (
         "event_runtime.conditions",
