@@ -80,6 +80,15 @@ enum class ErrorCode : uint8_t {
   SizeMismatch,
   DecompressFailed,
   NotFound,
+  // AssetRegistry / manifest-layer errors (appended for ABI/value stability).
+  ManifestParseFailed,
+  ManifestInvalid,
+  PackCatalogMismatch,
+  PackUnavailable,
+  TypeMismatch,
+  DependencyFailed,
+  StreamEntry,
+  CacheLimitExceeded,
 };
 
 struct Status {
