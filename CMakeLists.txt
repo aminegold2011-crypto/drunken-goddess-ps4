@@ -67,6 +67,11 @@ if(DG_WARNINGS_AS_ERRORS)
   )
 endif()
 
+if(DG_BUILD_TESTS)
+  set(DG_PLATFORM_BUILD_TESTS ON CACHE BOOL "" FORCE)
+endif()
+add_subdirectory(src/platform)
+
 add_subdirectory(src)
 add_subdirectory(src/render)
 
