@@ -1,0 +1,22 @@
+{
+  "audio": {
+    "channels": 2,
+    "master": 0.8,
+    "sample_rate": 48000
+  },
+  "format": "dgfix-config-v1",
+  "game": "synthetic-fixture",
+  "input": {
+    "bindings": [
+      "confirm",
+      "cancel",
+      "pause"
+    ]
+  },
+  "synthetic": true,
+  "window": {
+    "height": 720,
+    "vsync": true,
+    "width": 1280
+  }
+}
