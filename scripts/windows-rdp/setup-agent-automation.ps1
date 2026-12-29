@@ -81,7 +81,7 @@ Copy-Item -LiteralPath $CheckpointFile -Destination $checkpointDest -Force
 $parseErrors = $null
 [void][System.Management.Automation.Language.Parser]::ParseFile($watchdogDest, [ref]$null, [ref]$parseErrors)
 if ($parseErrors -and $parseErrors.Count -gt 0) {
-  throw ("Watchdog script has PowerShell syntax errors: " + (($parseErrors | ForEach-Object { $_.Message }) -join "; "))
+  throw ("Watchdog script has PowerShell syntax errors: " + (($parseErrors | ForEach-Object { "line $($_.Extent.StartLineNumber): $($_.Message)" }) -join "; "))
 }
 
 $pythonExe = ""

@@ -86,21 +86,13 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Validate fleet scripts
+      - name: Validate fleet scripts (PowerShell 7 + Windows PowerShell 5.1)
         shell: pwsh
         run: |
-          $failed = $false
-          Get-ChildItem project/scripts/windows-rdp/*.ps1 | ForEach-Object {{
-            $tokens = $null; $errors = $null
-            [void][System.Management.Automation.Language.Parser]::ParseFile($_.FullName, [ref]$tokens, [ref]$errors)
-            if ($errors -and $errors.Count -gt 0) {{
-              $failed = $true
-              $errors | ForEach-Object {{ Write-Host "::error file=$($_.Extent.File),line=$($_.Extent.StartLineNumber)::$($_.Message)" }}
-            }} else {{ Write-Host "OK: $($_.Name)" }}
-          }}
-          if ($failed) {{ throw "PowerShell syntax errors found in scripts/windows-rdp" }}
-          python -m py_compile project/agent-kit/bin/fleet-board.py project/agent-kit/bin/ps4-git.py project/agent-kit/bin/ps4-fetch.py project/agent-kit/checkpoint.py
-          python -c "import json; d=json.load(open(r'project/board/tasks.json', encoding='utf-8')); assert len(d['tasks']) >= 60; print('board tasks:', len(d['tasks']))"
+          pwsh -NoProfile -File project/scripts/windows-rdp/validate-scripts.ps1 -Root project
+          if ($LASTEXITCODE -ne 0) {{ throw "Fleet script validation failed under PowerShell 7" }}
+          & "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File project/scripts/windows-rdp/validate-scripts.ps1 -Root project -SkipPython
+          if ($LASTEXITCODE -ne 0) {{ throw "Fleet script validation failed under Windows PowerShell 5.1" }}
           python --version
 
       - name: Restore saved OpenCode/REA cache
