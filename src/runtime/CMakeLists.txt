@@ -3,6 +3,8 @@ add_library(dg_runtime STATIC
   video_catalog.cpp
   video_manifest.cpp
   video_service.cpp
+  av_runtime.cpp
+  av_loop_adapter.cpp
 )
 add_library(dg::runtime ALIAS dg_runtime)
 
