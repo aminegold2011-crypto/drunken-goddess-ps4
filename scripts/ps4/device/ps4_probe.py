@@ -3,10 +3,11 @@
 
 Takes the console IP/host and ports on the command line. It only performs TCP
 connects (no login, no payload upload, no credentials) so it is safe to run as
-a pre-flight check before any deployment step.
+a pre-flight check before any deployment step. With --dry-run no socket is
+opened and the planned probe list is printed instead.
 
 Exit codes:
-  0  at least one requested port accepted a TCP connection
+  0  at least one requested port accepted a TCP connection (or --dry-run)
   2  no requested port accepted a connection
   1  usage or argument error
 """
@@ -27,6 +28,19 @@ PORT_LABELS = {
     3232: "GoldHEN Klog (public default)",
     744: "ps4debug server (separate payload)",
 }
+
+
+def validate_host(host: str) -> str:
+    host = host.strip()
+    if (
+        not host
+        or any(ch.isspace() for ch in host)
+        or "://" in host
+        or "/" in host
+        or "\\" in host
+    ):
+        raise ValueError("host must be a bare IP address or hostname (no scheme, spaces, or path)")
+    return host
 
 
 def parse_ports(raw: str) -> list[int]:
@@ -74,6 +88,17 @@ def probe(host: str, port: int, timeout: float) -> dict:
     }
 
 
+def planned(host: str, port: int, timeout: float) -> dict:
+    return {
+        "host": host,
+        "port": port,
+        "state": "planned",
+        "elapsed_ms": 0.0,
+        "service_hint": PORT_LABELS.get(port, "custom/unknown"),
+        "detail": f"dry-run: no TCP connection attempted (timeout would be {timeout}s)",
+    }
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description="TCP connect probe for a PS4 test console (no credentials, no payloads)."
@@ -87,21 +112,51 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--timeout", type=float, default=1.5, help="per-port connect timeout in seconds (default: 1.5)"
     )
+    parser.add_argument("--dry-run", action="store_true", help="validate arguments and print the plan; open no sockets")
     parser.add_argument("--json", action="store_true", help="emit machine-readable JSON")
     args = parser.parse_args(argv)
 
     if args.timeout <= 0:
         parser.error("--timeout must be positive")
     try:
+        host = validate_host(args.host)
+    except ValueError as exc:
+        parser.error(str(exc))
+    try:
         ports = parse_ports(args.ports)
     except argparse.ArgumentTypeError as exc:
         parser.error(str(exc))
 
-    results = [probe(args.host, port, args.timeout) for port in ports]
+    if args.dry_run:
+        results = [planned(host, port, args.timeout) for port in ports]
+        if args.json:
+            print(
+                json.dumps(
+                    {
+                        "dry_run": True,
+                        "connect_attempted": False,
+                        "host": host,
+                        "ports": results,
+                    },
+                    indent=2,
+                )
+            )
+        else:
+            for r in results:
+                print(f"PLANNED {r['host']}:{r['port']} ({r['service_hint']}) - {r['detail']}")
+            print(f"DRY-RUN: would probe {len(results)} port(s); no connection attempted")
+        return 0
+
+    results = [probe(host, port, args.timeout) for port in ports]
     any_open = any(r["state"] == "open" for r in results)
 
     if args.json:
-        print(json.dumps({"host": args.host, "ports": results, "any_open": any_open}, indent=2))
+        print(
+            json.dumps(
+                {"dry_run": False, "host": host, "ports": results, "any_open": any_open},
+                indent=2,
+            )
+        )
     else:
         for r in results:
             line = f"{r['state'].upper():7s} {r['host']}:{r['port']} ({r['service_hint']}) {r['elapsed_ms']} ms"
