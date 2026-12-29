@@ -1,0 +1,48 @@
+add_library(dg_core STATIC
+  core/version.cpp
+  core/log.cpp
+  core/cli.cpp
+  core/selftest.cpp
+)
+add_library(dg::core ALIAS dg_core)
+
+target_include_directories(dg_core PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
+target_compile_definitions(dg_core PUBLIC
+  DG_VERSION_MAJOR=${PROJECT_VERSION_MAJOR}
+  DG_VERSION_MINOR=${PROJECT_VERSION_MINOR}
+  DG_VERSION_PATCH=${PROJECT_VERSION_PATCH}
+  DG_VERSION_STRING="${PROJECT_VERSION}"
+)
+if(DG_TARGET_PS4)
+  target_compile_definitions(dg_core PUBLIC DG_TARGET_PS4=1)
+endif()
+target_link_libraries(dg_core PUBLIC dg_warnings)
+
+add_executable(drunken_goddess main.cpp)
+target_link_libraries(drunken_goddess PRIVATE dg_core)
+
+if(DG_TARGET_PS4)
+  # PS4 integration hooks: an OpenOrbis/ps4-kit linker script and SDK
+  # libraries can be supplied from the toolchain file or the command line.
+  if(DEFINED PS4_LINKER_SCRIPT AND PS4_LINKER_SCRIPT)
+    target_link_options(drunken_goddess PRIVATE "-Wl,-T,${PS4_LINKER_SCRIPT}")
+  endif()
+  if(DEFINED PS4_EXTRA_LINK_LIBRARIES AND PS4_EXTRA_LINK_LIBRARIES)
+    target_link_libraries(drunken_goddess PRIVATE ${PS4_EXTRA_LINK_LIBRARIES})
+  endif()
+else()
+  install(TARGETS drunken_goddess RUNTIME DESTINATION bin)
+endif()
+
+add_library(dg_core_state STATIC
+  core/event_queue.cpp
+  core/state_machine.cpp
+  core/game_loop.cpp
+  core/placeholder_states.cpp
+  core/headless_host.cpp
+)
+target_include_directories(dg_core_state PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
+target_link_libraries(dg_core_state PRIVATE dg_warnings)
+
+add_executable(dg_headless_loop host/headless_main.cpp)
+target_link_libraries(dg_headless_loop PRIVATE dg_core_state)
