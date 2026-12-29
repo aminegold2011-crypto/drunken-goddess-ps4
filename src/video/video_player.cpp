@@ -264,10 +264,28 @@ bool VideoPlayer::presentFrame(uint32_t frameIndex, double mediaTime,
   VideoFrameView view;
   view.width = info_.width;
   view.height = info_.height;
-  view.stride = info_.strideBytes();
   view.format = info_.format;
-  view.data = frameBuffer_.data();
-  view.sizeBytes = frameBuffer_.size();
+  if (isPlanarPixelFormat(info_.format)) {
+    // Contiguous plane layout produced by decoders/sources:
+    //   Yuv420p: Y, U, V; Nv12: Y, UV.
+    const size_t plane0Bytes = info_.planeBytes(0);
+    const size_t plane1Bytes = info_.planeBytes(1);
+    view.stride = info_.planeStrideBytes(0);
+    view.data = frameBuffer_.data();
+    view.sizeBytes = plane0Bytes;
+    view.stride2 = info_.planeStrideBytes(1);
+    view.data2 = frameBuffer_.data() + plane0Bytes;
+    view.sizeBytes2 = plane1Bytes;
+    if (info_.planeCount() > 2) {
+      view.stride3 = info_.planeStrideBytes(2);
+      view.data3 = frameBuffer_.data() + plane0Bytes + plane1Bytes;
+      view.sizeBytes3 = info_.planeBytes(2);
+    }
+  } else {
+    view.stride = info_.strideBytes();
+    view.data = frameBuffer_.data();
+    view.sizeBytes = frameBuffer_.size();
+  }
   view.frameIndex = frameIndex;
   view.frameTimestampSeconds =
       static_cast<double>(frameIndex) / info_.fps;

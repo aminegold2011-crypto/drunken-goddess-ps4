@@ -10,13 +10,35 @@
 namespace dg::video {
 
 enum class PixelFormat : uint32_t {
-  Rgba8 = 0,  // tightly packed R,G,B,A bytes, row-major, top-left origin
+  Rgba8 = 0,    // tightly packed R,G,B,A bytes, row-major, top-left origin
+  Yuv420p = 1,  // planar 8-bit 4:2:0 (I420): Y plane, then U (Cb), then V (Cr);
+                // width and height must be even
+  Nv12 = 2,     // semi-planar 8-bit 4:2:0: Y plane, then interleaved U,V (CbCr)
+                // pairs; width and height must be even
 };
 
 const char* pixelFormatName(PixelFormat format) noexcept;
+// Bytes per pixel for packed formats (Rgba8 = 4); 0 for planar/semi-planar
+// formats, whose size is described by the VideoInfo/VideoFrameView plane
+// helpers.
 size_t bytesPerPixel(PixelFormat format) noexcept;
+bool isSupportedPixelFormat(PixelFormat format) noexcept;
+bool isPlanarPixelFormat(PixelFormat format) noexcept;
+// 1 for Rgba8, 3 for Yuv420p (Y/U/V), 2 for Nv12 (Y/UV); 0 for unknown.
+uint32_t pixelFormatPlaneCount(PixelFormat format) noexcept;
 
 // Immutable metadata describing an opened video stream.
+//
+// Plane layout contract (top-left origin, row-major):
+//   Rgba8:    plane 0 = packed RGBA8, stride = width * 4, height rows.
+//   Yuv420p:  plane 0 = Y  (stride width,     height rows);
+//             plane 1 = U  (stride width / 2, height / 2 rows);
+//             plane 2 = V  (stride width / 2, height / 2 rows).
+//   Nv12:     plane 0 = Y  (stride width,     height rows);
+//             plane 1 = UV (stride width,     height / 2 rows, U,V bytes).
+// Planar formats require even width and height. frameBytes() is the sum of
+// all plane sizes in contiguous plane order (Y then U then V for Yuv420p;
+// Y then UV for Nv12).
 struct VideoInfo {
   uint32_t width = 0;
   uint32_t height = 0;
@@ -26,18 +48,35 @@ struct VideoInfo {
 
   bool valid() const noexcept;
   double durationSeconds() const noexcept;
+  // Row stride (bytes) of plane 0: width * 4 for Rgba8, width for 4:2:0.
   uint32_t strideBytes() const noexcept;
+  // Total bytes for one frame across all planes (0 when the format/planes are
+  // invalid or the size would overflow size_t).
   size_t frameBytes() const noexcept;
+  uint32_t planeCount() const noexcept;
+  uint32_t planeStrideBytes(uint32_t plane) const noexcept;
+  size_t planeBytes(uint32_t plane) const noexcept;
 };
 
-// Non-owning view of one decoded RGBA8 frame handed to a frame uploader.
+// Non-owning view of one decoded frame handed to a frame uploader.
+//
+// Plane 0 always uses data/stride/sizeBytes. Rgba8 frames set only plane 0.
+// Yuv420p/Nv12 frames additionally set plane 1 (data2/stride2/sizeBytes2) and,
+// for Yuv420p, plane 2 (data3/stride3/sizeBytes3). Strides may include row
+// padding (>= the tightly packed row width); sizes must cover stride * rows.
 struct VideoFrameView {
   uint32_t width = 0;
   uint32_t height = 0;
-  uint32_t stride = 0;  // bytes per row, >= width * 4
+  uint32_t stride = 0;  // bytes per row of plane 0 (>= width * 4 or >= width)
   PixelFormat format = PixelFormat::Rgba8;
   const uint8_t* data = nullptr;
   size_t sizeBytes = 0;
+  const uint8_t* data2 = nullptr;  // plane 1: U (Yuv420p) or interleaved UV (Nv12)
+  uint32_t stride2 = 0;
+  size_t sizeBytes2 = 0;
+  const uint8_t* data3 = nullptr;  // plane 2: V (Yuv420p only)
+  uint32_t stride3 = 0;
+  size_t sizeBytes3 = 0;
   uint32_t frameIndex = 0;
   double frameTimestampSeconds = 0.0;  // frameIndex / fps
   double mediaTimeSeconds = 0.0;       // clip-local playback position
@@ -72,7 +111,7 @@ enum class ClockSource {
 };
 
 struct UpdateResult {
-  bool framePresented = false;  // a new RGBA frame was uploaded this update
+  bool framePresented = false;  // a new frame was uploaded this update
   bool uploadFailed = false;    // decode or uploader failure (see player lastError)
   bool looped = false;          // at least one loop boundary crossed this update
   uint32_t loopsCrossed = 0;

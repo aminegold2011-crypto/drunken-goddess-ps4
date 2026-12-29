@@ -100,9 +100,6 @@ add_subdirectory(src/avsync)
 add_subdirectory(src/probe)
 # r07 deterministic input replay + trace harness; needs core_state and input.
 add_subdirectory(src/replay)
-# r21 runtime video service: manifest/catalog + VideoService integration over
-# dg_video, dg_avsync, dg_render and dg_text; must follow src/avsync + src/text.
-add_subdirectory(src/runtime)
 # r03 gameplay data loader + pure deterministic rules; g04 Fam sequence runtime.
 add_subdirectory(src/gameplay)
 # r14 EventScript runtime integration: condition providers, event router, VM adapter.
@@ -122,6 +119,42 @@ add_subdirectory(src/settings_ui)
 add_subdirectory(src/bootslice)
 # s12 PS4 runtime entry facade (host-testable) + concrete PS4 runtime ports.
 add_subdirectory(src/ps4_app)
+# r21/r25 runtime video service + A/V scheduler library (dg_video_runtime) and
+# the r11 unified host runtime app shell (dg_runtime_app / dg_runtime). Added
+# after gameplay/ui/loc_ui/persistence/settings_ui so the app shell can link
+# every merged runtime module.
+add_subdirectory(src/runtime)
+
+# r19 Fam animation integration (catalog joins + render bridge + deterministic
+# headless host) over g04, x08, x09, x10 and x05 metadata. Defined here (after
+# src/runtime) because it links dg_fam_runtime and the dg_video_runtime library;
+# src/runtime is added late so the r11 app shell can link every runtime module.
+if(TARGET dg_fam_runtime AND TARGET dg_video_runtime)
+  add_library(dg_fam_integration STATIC
+    src/gameplay/fam_asset_catalog.cpp
+    src/gameplay/fam_render_bridge.cpp
+    src/gameplay/fam_runtime_host.cpp
+  )
+  add_library(dg::gameplay::fam_integration ALIAS dg_fam_integration)
+
+  target_include_directories(dg_fam_integration PUBLIC "${CMAKE_SOURCE_DIR}/src")
+  target_compile_features(dg_fam_integration PUBLIC cxx_std_17)
+  set_target_properties(dg_fam_integration PROPERTIES CXX_EXTENSIONS OFF)
+
+  target_link_libraries(dg_fam_integration
+    PUBLIC
+      dg_fam_runtime
+      dg_video_runtime
+      dg_video
+      dg_render
+      dg_avsync
+      dg_text
+    PRIVATE
+      dg_warnings
+  )
+else()
+  message(STATUS "dg_fam_integration skipped: dg_fam_runtime/dg_video_runtime not defined")
+endif()
 
 if(DG_BUILD_TESTS)
   add_subdirectory(tests)
@@ -145,6 +178,8 @@ if(DG_BUILD_TESTS)
   add_subdirectory(tests/bootslice)
   # s12 PS4 runtime entry facade state-machine tests (host only).
   add_subdirectory(tests/ps4_app)
+  # r11 unified runtime app shell host tests + CLI e2e.
+  add_subdirectory(tests/runtime_app)
 endif()
 
 # ---------------------------------------------------------------------------
@@ -171,6 +206,7 @@ set(_dg_required_targets
   dg_render
   dg_avsync
   dg_replay
+  dg_video_runtime
   dg_gameplay_data
   dg_gameplay_rules
   dg_scoring
@@ -193,7 +229,13 @@ set(_dg_required_targets
   dg_ps4_probe
 )
 if(NOT DG_TARGET_PS4)
-  list(APPEND _dg_required_targets dg_replay_cli dg_regression_runner dg_story_bundle_cli)
+  list(APPEND _dg_required_targets
+    dg_replay_cli
+    dg_regression_runner
+    dg_story_bundle_cli
+    dg_runtime_app
+    dg_runtime
+  )
 endif()
 if(DG_BUILD_TESTS)
   list(APPEND _dg_required_targets
@@ -220,6 +262,8 @@ if(DG_BUILD_TESTS)
     dg_input_tests
     dg_render_tests
     dg_ps4_gnm_tests
+    dg_ps4_video_presenter_tests
+    dg_ps4_video_presentation_tests
     dg_video_tests
     dg_video_ps4_tests
     dg_vertical_slice_tests
@@ -240,6 +284,7 @@ if(DG_BUILD_TESTS)
     dg_ui_text_demo
     dg_boot_slice_tests
     dg_ps4_app_tests
+    dg_runtime_app_tests
   )
 endif()
 foreach(_dg_required_target IN LISTS _dg_required_targets)

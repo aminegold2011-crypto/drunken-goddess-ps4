@@ -1,7 +1,8 @@
 # Runtime video service (`src/runtime/`, task r21)
 
 Status: implemented and host-tested. Builds standalone (`tests/runtime`) and as
-part of the root CMake project (`dg_runtime` + `dg_runtime_tests`).
+part of the root CMake project (`dg_video_runtime` library + `dg_runtime_tests`;
+the r11 host executable target is `dg_runtime`).
 No original movie payloads are committed: tests generate compact synthetic
 manifest/DGFV clips in temporary directories, and the committed e10 manifest is
 validated directly from `analysis/video/prepared_movies_manifest.json`.
@@ -18,7 +19,7 @@ validated directly from `analysis/video/prepared_movies_manifest.json`.
 | `tests/runtime/service_tests.cpp` | Headless lifecycle, fades, looping, errors, PS4 hook backend, software-renderer uploads. |
 | `tests/runtime/audio_tests.cpp` | All five audio sync modes against synthetic manifests/clips. |
 
-`dg_runtime` links `dg_avsync dg_video dg_render dg_text` (and transitively
+`dg_video_runtime` links `dg_avsync dg_video dg_render dg_text` (and transitively
 `dg::audio`/`dg::platform` through `dg_avsync`). `scripts/build_runtime_host.*`
 builds and runs the standalone `dg_runtime_tests` suite.
 
@@ -296,7 +297,7 @@ For **s10** (PS4 VideoOut presenter integration):
   r09 scheduler feeds samples. Ensure `app0Root` resolves to the packaged
   `/app0`.
 - Still unverified on hardware: real PS4/OpenOrbis compile/link of
-  `dg_runtime` with the GNM/VideoOut/audio libraries, FFmpeg/decoder frame
+  `dg_video_runtime` with the GNM/VideoOut/audio libraries, FFmpeg/decoder frame
   delivery and timing on console, actual 85-movie payload playback from
   `/app0/movies`, GNM texture upload format/performance, VideoOut flip
   synchronization and audio-clock drift under load. None of these can be

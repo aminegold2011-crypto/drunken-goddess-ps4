@@ -3,6 +3,8 @@
 #include <cstring>
 #include <limits>
 
+#include "video/video_convert.h"
+
 namespace dg::avsync {
 namespace {
 
@@ -42,41 +44,48 @@ bool RendererVideoUploader::upload(const dg::video::VideoFrameView& frame,
     setError(error, "video texture upload failed: renderer is null");
     return false;
   }
-  if (frame.data == nullptr) {
-    setError(error, "video texture upload failed: frame data is null");
+  std::string validationError;
+  if (!dg::video::validateVideoFrameView(frame, &validationError)) {
+    setError(error, "video texture upload failed: " + validationError);
     return false;
   }
-  if (frame.width == 0 || frame.height == 0) {
-    setError(error,
-             "video texture upload failed: frame dimensions must be positive");
-    return false;
-  }
-  if (frame.format != dg::video::PixelFormat::Rgba8) {
-    setError(error,
-             "video texture upload failed: unsupported frame pixel format");
-    return false;
-  }
-  const uint64_t rowBytes64 = static_cast<uint64_t>(frame.width) * 4u;
-  if (rowBytes64 > std::numeric_limits<uint32_t>::max() ||
-      frame.stride < rowBytes64) {
-    setError(error,
-             "video texture upload failed: frame stride is smaller than width * 4");
-    return false;
-  }
-  const uint64_t requiredBytes =
-      static_cast<uint64_t>(frame.stride) * static_cast<uint64_t>(frame.height);
-  if (frame.sizeBytes < requiredBytes) {
-    setError(error,
-             "video texture upload failed: frame size is smaller than stride * height");
-    return false;
-  }
-  const uint64_t packedBytes = rowBytes64 * static_cast<uint64_t>(frame.height);
-  if (packedBytes > std::numeric_limits<size_t>::max()) {
+
+  const uint32_t rowBytes = frame.width * 4u;
+  const uint64_t packedBytes64 =
+      static_cast<uint64_t>(rowBytes) * static_cast<uint64_t>(frame.height);
+  if (packedBytes64 > std::numeric_limits<size_t>::max()) {
     setError(error, "video texture upload failed: frame byte size overflow");
     return false;
   }
-  const uint32_t rowBytes = static_cast<uint32_t>(rowBytes64);
-  const size_t packedSize = static_cast<size_t>(packedBytes);
+  const size_t packedSize = static_cast<size_t>(packedBytes64);
+
+  // RGBA8 frames keep their fast check/copy path; YUV420p/NV12 frames are
+  // converted to tightly packed RGBA8 through the shared dg_video converter.
+  const void* pixels = frame.data;
+  const bool planar = dg::video::isPlanarPixelFormat(frame.format);
+  if (planar) {
+    std::string convertError;
+    if (!dg::video::videoFrameToRgba8(frame, &staging_, &convertError)) {
+      setError(error, "video texture upload failed: " +
+                          (convertError.empty() ? std::string("YUV conversion failed")
+                                                : convertError));
+      return false;
+    }
+    if (staging_.size() != packedSize) {
+      setError(error, "video texture upload failed: converted RGBA8 size mismatch");
+      return false;
+    }
+    pixels = staging_.data();
+    ++yuvUploads_;
+  } else if (frame.stride != rowBytes) {
+    staging_.resize(packedSize);
+    for (uint32_t y = 0; y < frame.height; ++y) {
+      std::memcpy(staging_.data() + static_cast<size_t>(y) * rowBytes,
+                  frame.data + static_cast<size_t>(y) * frame.stride,
+                  rowBytes);
+    }
+    pixels = staging_.data();
+  }
 
   // (Re)create the texture on first use or when the frame size changes. A
   // replacement candidate is created and fully updated before the old texture
@@ -106,17 +115,6 @@ bool RendererVideoUploader::upload(const dg::video::VideoFrameView& frame,
     targetId = id;
     createdCandidate = true;
     ++creates_;
-  }
-
-  const void* pixels = frame.data;
-  if (frame.stride != rowBytes) {
-    staging_.resize(packedSize);
-    for (uint32_t y = 0; y < frame.height; ++y) {
-      std::memcpy(staging_.data() + static_cast<size_t>(y) * rowBytes,
-                  frame.data + static_cast<size_t>(y) * frame.stride,
-                  rowBytes);
-    }
-    pixels = staging_.data();
   }
 
   std::string updateError;

@@ -9,7 +9,8 @@ run-name: "ps4-ci ${{ github.ref_name }} run ${{ github.run_number }}"
 # PS4-relevant C++ library/executable through cmake/toolchains/ps4.cmake with
 # per-target logs, symbol/import audits and artifact upload, builds
 # opengnm-psbc + validated GNM .sb shaders + OpenGNM and the PS4 GNM test apps
-# (dg_ps4_firstlight, dg_ps4_ui2d ELF/OELF/fake PKG with /app0/assets/shaders),
+# (dg_ps4_firstlight, dg_ps4_ui2d, dg_ps4_video_smoke ELF/OELF/fake PKG with
+# /app0/assets/shaders),
 # builds and validates the full app + asset-bundle fake PKG (fixture mode by
 # default, full mode with a supplied x12 bundle dir), and uploads all artifact
 # sets. No secrets are used.

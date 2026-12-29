@@ -15,6 +15,11 @@ This directory contains two layers:
    shaders under `assets/shaders` -> `/app0/assets/shaders`. The ELFs have not
    been run on a PS4 console yet (no console attached); see "Verification
    status" below and [`docs/ps4/shaders.md`](../../../docs/ps4/shaders.md).
+   Task `s10` adds the unified `Ps4VideoPresenter` + runtime bridge, switches
+   the GNM device to a three-target asynchronous flip queue
+   (`GnmFlipQueueState`, `max_pending_flips=2`) and wires the
+   `dg_ps4_video_smoke` executable (fake PKG `DGOD00004`); see
+   [`docs/ps4/video_presenter.md`](../../../docs/ps4/video_presenter.md).
 2. **Task `c06` — standalone prototype** (`gnm_backend.cpp`, `sw_renderer.cpp`,
    `host_main.cpp`, `vulkan_backend.cpp`, `shaders/triangle|ui|clear|tri_static.*`).
    Kept intact and still building; see the last section.
@@ -33,10 +38,14 @@ backend is part of the main `dg_render` target in `src/render/CMakeLists.txt`.
 | `ps4_gnm_device_ps4.h/.cpp` | `Ps4GnmDevice` implementation using OpenGNM + OpenOrbis GNM/VideoOut. Returns `nullptr` from `createPs4GnmDevice()` when compiled without `DG_PS4_GNM` (host stub). |
 | `gnm_videoout_ps4.cpp` | VideoOut open / tiled `A8B8G8R8_SRGB` buffer registration / flip-event queue shim (OpenOrbis build only). |
 | `ps4_firstlight_main.cpp` | `dg_ps4_firstlight` executable: drives `dg::render::Renderer` with `BackendKind::Ps4Gcm` for a clear + one textured/tinted RGB triangle per frame. |
+| `ps4_video_presenter.h/.cpp` | s10 unified presenter (`dg::render::ps4::Ps4VideoPresenter`): `VideoFrameUploader` for RGBA8/YUV420p/NV12 via `dg_video::videoFrameToRgba8`, aspect-fit RGBA8 movie draw through `Renderer`, shared `Ps4FramePacer` with audio/explicit/wall clock priority, optional overlay callback, stats/report. Never opens VideoOut. |
+| `ps4_video_smoke_main.cpp` | s10 `dg_ps4_video_smoke` executable (PS4 GNM build): synthetic color-bar movie + software overlay through `Ps4VideoPresenter`, prints `video-smoke: RESULT PASS`. |
 | `shaders/dg_2d.vert.glsl`, `shaders/dg_2d.frag.glsl` | GLSL 450 2D shader pair compiled to `.spv` and then PSBC `.sb`: VS takes NDC position, UV and RGBA colour from 3 vertex buffers; FS samples `sampler2D` and multiplies by vertex colour. No constant buffer. |
 | `scripts/compile_shaders.py` | Updated: includes `dg_2d.*`, passes PS4 target flag `-4` (base GFX7, default) or `-n` (Neo GFX8) to PSBC via `--ps4-target base|neo`. |
-| `../CMakeLists.txt` | `dg_render` now always compiles `ps4_gnm_backend.cpp` + `ps4_gnm_device_ps4.cpp`; PS4 targets replace `ps4_gcm_hooks.cpp` with `gnm_videoout_ps4.cpp`, define `DG_PS4_GNM=1`, link OpenGNM + `SceGnmDriver` + `SceVideoOut`, and add `dg_ps4_firstlight`. |
-| `../../../tests/render/test_ps4_gnm_backend.cpp` | 408-check host test using a fake recording device with failure injection; registered as CTest `ps4_gnm_backend_host`. |
+| `../CMakeLists.txt` | `dg_render` links `dg_video` (PUBLIC) and always compiles `ps4_gnm_backend.cpp` + `ps4_gnm_device_ps4.cpp` + `ps4_video_presenter.cpp`; PS4 targets replace `ps4_gcm_hooks.cpp` with `gnm_videoout_ps4.cpp`, define `DG_PS4_GNM=1`, link OpenGNM + `SceGnmDriver` + `SceVideoOut`, and add `dg_ps4_firstlight` + `dg_ps4_video_smoke`. |
+| `../../../tests/render/test_ps4_gnm_backend.cpp` | Host test using a fake recording device with failure injection and `GnmFlipQueueState` tests (443 checks in s10); registered as CTest `ps4_gnm_backend_host`. |
+| `../../../tests/render/test_ps4_video_presenter.cpp` | s10 707-check presenter host test (software renderer): upload/conversion probes, overlay, pacing/clocks/seek/loops/ended, report; registered as CTest `ps4_video_presenter_host`. |
+| `../../../tests/runtime/ps4_video_presentation_tests.cpp` | s10 683-check `VideoService` <-> presenter bridge host test (audio-clock grains, explicit time, seek, ended/replay, fade/overlay/report); registered as CTest `dg_ps4_video_presentation_tests`. |
 
 ### Backend/device split
 
@@ -78,9 +87,9 @@ with OpenGNM + OpenOrbis:
   (`sceKernelCreateEqueue`, `sceVideoOutAddFlipEvent`,
   `sceKernelWaitEqueue`), `sceVideoOutSubmitFlip` via
   `sceGnmSubmitAndFlipCommandBuffers`.
-* Render targets: two tiled `R8G8B8A8_SRGB` color targets created through
+* Render targets: three tiled `R8G8B8A8_SRGB` color targets created through
   `sceGnmRtCreateColorTarget` + `sceGnmDirectMemoryAllocate`, chosen with
-  `sceGpaFindOptimalSurface`.
+  `sceGpaFindOptimalSurface`, rotating through `GnmFlipQueueState` (s10).
 * Clear: embedded fullscreen VS + `clear.frag.sb` + 16-byte vec4 PS constant
   buffer at PS user data slot 0.
 * 2D draw: `dg_2d.vert.sb` + `dg_2d.frag.sb`, fetch shader built with
@@ -89,8 +98,12 @@ with OpenGNM + OpenOrbis:
   `R32G32_FLOAT`/`R32G32_FLOAT`/`R32G32B32A32_FLOAT`, stride 32), texture T#/S#
   at PS user data slot 0, PS user data slot 1 for the VS user data, blend and
   depth/stencil controls set per pipeline, `sceGnmDrawCmdDrawIndexAuto(3)`.
-* Submission: `sceGnmSubmitAndFlipCommandBuffers`, wait flip done, then
-  `sceGnmSubmitDone`.
+* Submission: `sceGnmSubmitAndFlipCommandBuffers` -> `sceGnmSubmitDone`; flip
+  events are drained non-blockingly each frame and the device waits (500 ms
+  timeout) only when `GnmFlipQueueState::needs_flip_wait()` reports more than
+  `max_pending_flips=2` outstanding flips (i.e. the next buffer may still be
+  scanned out). Teardown drains outstanding flips best-effort before
+  unregistering buffers. See `docs/ps4/video_presenter.md`.
 
 ## Build selection and CMake options
 

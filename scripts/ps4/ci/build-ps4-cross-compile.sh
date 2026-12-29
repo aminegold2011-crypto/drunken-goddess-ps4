@@ -332,10 +332,12 @@ while IFS='|' read -r target module kind output; do
     fi
 done <<< "$MATRIX"
 
-# dg_render's real GNM backend / dg_ps4_firstlight needs external OpenGNM
-# headers + libopengnm.a (not shipped in OpenOrbis v0.5.4). Record the gap as
-# a skipped matrix row so the summary states it explicitly per target.
+# dg_render's real GNM backend, dg_ps4_firstlight and the s10 video smoke
+# driver need external OpenGNM headers + libopengnm.a (not shipped in OpenOrbis
+# v0.5.4). Record the gap as skipped matrix rows so the summary states it
+# explicitly per target; the ps4-gnm job builds them with pinned OpenGNM.
 printf 'dg_ps4_firstlight\trender-gnm\texecutable\tdg_ps4_firstlight.elf\tskipped\t-1\t0\t0\t0\t0\t\n' >> "$RESULTS_TSV"
+printf 'dg_ps4_video_smoke\trender-gnm\texecutable\tdg_ps4_video_smoke.elf\tskipped\t-1\t0\t0\t0\t0\t\n' >> "$RESULTS_TSV"
 
 log "running symbol/import audit and writing summaries"
 set +e
@@ -367,7 +369,7 @@ set -e
 
 log "artifacts in $OUT_DIR:"
 ls -l "$OUT_DIR"
-log "targets built=$built_count failed=${#failed_targets[@]} skipped=1 (see summary.md)"
+log "targets built=$built_count failed=${#failed_targets[@]} skipped=2 (dg_ps4_firstlight, dg_ps4_video_smoke; see summary.md)"
 
 if [[ "$audit_rc" -ne 0 ]]; then
     die "one or more PS4 targets failed build/audit; artifacts, logs and summaries were still written to $OUT_DIR"

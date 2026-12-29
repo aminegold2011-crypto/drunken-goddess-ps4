@@ -147,6 +147,36 @@ bool videoout_wait_flip(VideoOutDisplay* display, int32_t timeout_us, char* err,
         set_err(err, err_size, "sceKernelWaitEqueue failed: 0x%x", static_cast<unsigned>(res));
         return false;
     }
+    if (count <= 0) {
+        set_err(err, err_size, "sceKernelWaitEqueue returned no flip event");
+        return false;
+    }
+    return true;
+}
+
+bool videoout_poll_flip(VideoOutDisplay* display, bool* flipped, char* err,
+                        std::size_t err_size) {
+    if (flipped) {
+        *flipped = false;
+    }
+    if (!display || display->handle < 0 || display->flip_queue == 0) {
+        set_err(err, err_size, "videoout_poll_flip: display not open");
+        return false;
+    }
+    OrbisKernelEvent event;
+    std::memset(&event, 0, sizeof(event));
+    int32_t count = 0;
+    // 1 microsecond wait behaves as a non-blocking poll. A timeout or empty
+    // queue is not an error here: the caller simply keeps the flip pending
+    // (a persistent failure surfaces in the bounded videoout_wait_flip).
+    OrbisKernelUseconds timeout = 1;
+    const int32_t res = sceKernelWaitEqueue(reinterpret_cast<OrbisKernelEqueue>(display->flip_queue),
+                                            &event, 1, &count, &timeout);
+    if (res == 0 && count > 0) {
+        if (flipped) {
+            *flipped = true;
+        }
+    }
     return true;
 }
 

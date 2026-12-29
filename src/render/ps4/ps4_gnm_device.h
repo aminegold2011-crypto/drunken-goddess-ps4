@@ -173,6 +173,58 @@ void build_gnm_rgba8_upload(std::uint32_t width, std::uint32_t height, TextureFo
                             const void* source, std::vector<std::uint8_t>* out);
 
 // ---------------------------------------------------------------------------
+// Triple-buffered flip queue bookkeeping (task s10).
+//
+// Host-testable state machine shared with ps4_gnm_device_ps4.cpp. The GNM
+// device owns `buffer_count` render targets (3 on PS4) and submits each frame
+// with sceGnmSubmitAndFlipCommandBuffers. A flip submitted for buffer B may
+// still be pending scanout when the CPU reaches B again `buffer_count` frames
+// later, so the device waits for a flip completion only when pending flips
+// exceed `max_pending_flips` (2 for 3 buffers), i.e. when the buffer about to
+// be reused could still be in flight. Until then flips stay asynchronous and
+// rendering runs at movie/display fps without blocking on every vsync.
+// ---------------------------------------------------------------------------
+struct GnmFlipQueueState {
+  std::uint32_t buffer_count = 3;
+  std::uint32_t max_pending_flips = 2;
+  std::uint64_t submitted = 0;  // flips submitted (used as flipArg)
+  std::uint64_t completed = 0;  // flip events consumed/completed
+  std::uint32_t current_buffer = 0;  // render target for the next frame
+
+  std::uint32_t pending_flips() const noexcept {
+    return static_cast<std::uint32_t>(submitted - completed);
+  }
+
+  // True once `submitted - completed > max_pending_flips`: the next frame
+  // could target a buffer whose previous flip has not retired yet.
+  bool needs_flip_wait() const noexcept {
+    return pending_flips() > max_pending_flips;
+  }
+
+  // Call after a successful submit; advances to the next render target.
+  void record_submit() noexcept {
+    ++submitted;
+    if (buffer_count > 0) {
+      current_buffer = (current_buffer + 1u) % buffer_count;
+    }
+  }
+
+  // Call once per completed flip event (never beyond `submitted`).
+  void record_flip_completed(std::uint32_t count = 1) noexcept {
+    completed += count;
+    if (completed > submitted) {
+      completed = submitted;
+    }
+  }
+
+  void reset() noexcept {
+    submitted = 0;
+    completed = 0;
+    current_buffer = 0;
+  }
+};
+
+// ---------------------------------------------------------------------------
 // Device boundary.
 // ---------------------------------------------------------------------------
 
@@ -183,7 +235,13 @@ struct GnmDeviceConfig {
   bool vsync = false;
   std::string title;
   std::string shader_dir;  // directory containing clear.frag.sb, dg_2d.*.sb
+  // Maximum number of submitted flips allowed outstanding before the device
+  // waits for one scanout completion before reusing a render target. Must be
+  // in 1..(kGnmMaxPresentationBuffers - 1); 2 pairs with 3 tiled targets.
+  std::uint32_t max_pending_flips = 2;
 };
+
+inline constexpr std::uint32_t kGnmMaxPresentationBuffers = 3;
 
 struct GnmTextureUpload {
   std::uint32_t width = 0;
@@ -232,8 +290,12 @@ class Ps4GnmDevice {
   // draw copies vertices to GPU-visible memory and emits the textured/coloured
   // triangle draw with the given blend/sampler state.
   virtual bool draw(const GnmDrawBatch& batch, std::string* error) = 0;
-  // endFrame submits the command buffer, flips the current buffer, waits for
-  // the flip event and completes the submit. It always consumes the frame.
+  // endFrame submits the command buffer, flips the current buffer and
+  // completes the GPU submit. It always consumes the frame. With three tiled
+  // render targets the PS4 device keeps up to max_pending_flips (2) flips in
+  // flight and only waits for a scanout completion (bounded timeout) when the
+  // next buffer could still be in use, so presentation is asynchronous at
+  // movie fps instead of blocking on every flip.
   virtual bool endFrame(std::string* error) = 0;
 
   // Optional readback hook (tiled render targets need sceGpa detiling; the
