@@ -360,7 +360,6 @@ Telemetry::Telemetry(TelemetryConfig config)
   }
   frame_samples_.assign(config_.frame_window_samples, 0);
   start_nanos_ = clock_.monotonic();
-  last_milestone_nanos_ = start_nanos_;
   if (!config_.log_file_path.empty()) {
     std::string error;
     (void)open_log_file(config_.log_file_path, &error);
@@ -835,11 +834,12 @@ TelemetryEntry Telemetry::milestone_impl(std::string name, bool known_stage,
     const std::uint64_t now = clock_.monotonic();
     const auto wall = clock_.wall();
     const std::uint64_t elapsed = now >= start_nanos_ ? now - start_nanos_ : 0;
-    const std::uint64_t delta =
-        now >= last_milestone_nanos_ ? now - last_milestone_nanos_ : 0;
-    last_milestone_nanos_ = now;
     const std::uint64_t elapsed_ms = elapsed / kMsToNanos;
-    const std::uint64_t delta_ms = delta / kMsToNanos;
+    const std::uint64_t delta_ms =
+        elapsed_ms >= last_milestone_elapsed_ms_
+            ? elapsed_ms - last_milestone_elapsed_ms_
+            : 0;
+    last_milestone_elapsed_ms_ = elapsed_ms;
 
     bool over_budget = false;
     if (known_stage && stage != StartupMilestone::ProcessStart &&

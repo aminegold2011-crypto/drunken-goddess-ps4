@@ -1015,6 +1015,47 @@ DG_TEST(placeholder_custom_boot_duration_shifts_title_entry) {
     DG_CHECK_EQ(trace_string(result.trace), "1:enter:boot; 30:exit:boot; 30:enter:title");
 }
 
+DG_TEST(placeholder_lifecycle_observer_events) {
+    HeadlessOptions options;
+    options.ticks = 40;
+    options.use_default_script = false;
+    options.placeholder.boot_duration_seconds = 0.1; // 6 ticks at 60 Hz
+    options.scripted_events = {
+        ScriptedEvent::at(20, event_type::kMenuConfirm),
+        ScriptedEvent::at(25, event_type::kMenuCancel),
+        ScriptedEvent::at(30, event_type::kMenuConfirm),
+    };
+    std::vector<std::string> events;
+    int frames = 0;
+    double last_dt = 0.0;
+    options.observer.on_lifecycle = [&events](HeadlessLifecycleEvent event) {
+        switch (event) {
+        case HeadlessLifecycleEvent::BootEntered:
+            events.push_back("boot");
+            break;
+        case HeadlessLifecycleEvent::TitleEntered:
+            events.push_back("title");
+            break;
+        case HeadlessLifecycleEvent::GameplayEntered:
+            events.push_back("gameplay");
+            break;
+        }
+    };
+    options.observer.on_frame = [&frames, &last_dt](double dt) {
+        ++frames;
+        last_dt = dt;
+    };
+    const HeadlessResult result = HeadlessHost(options).run();
+
+    DG_CHECK_EQ(result.ticks_run, std::uint64_t{40});
+    DG_CHECK_EQ(events.size(), std::size_t{3});
+    DG_CHECK_EQ(events[0], std::string("boot"));
+    DG_CHECK_EQ(events[1], std::string("title"));
+    DG_CHECK_EQ(events[2], std::string("gameplay")); // re-entering gameplay is not re-reported
+    DG_CHECK_EQ(frames, 40);
+    DG_CHECK_NEAR(last_dt, 1.0 / 60.0, 1e-9);
+}
+
 // ---------------------------------------------------------------------------
 // Runner
 // ---------------------------------------------------------------------------
