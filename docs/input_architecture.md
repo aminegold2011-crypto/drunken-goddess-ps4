@@ -1,7 +1,9 @@
 # Input architecture (`src/input/`)
 
-Status: implemented for task **d07** (owner agent-14). Clean-room C++17 library, no
-external dependencies, no PS4 SDK headers in the shared code.
+Status: implemented for task **d07** (owner agent-14), extended by **s04** (owner agent-7)
+with the PS4 OpenOrbis `scePad` backend (`src/input/ps4_input*`, see
+`docs/input_ps4_hookup.md`). Clean-room C++17 library, no external dependencies, no PS4
+SDK headers in the shared code.
 
 ## 1. Evidence source
 
@@ -143,8 +145,10 @@ host / PS4 / scripted backend        RawInputFrame { KeyboardState, GamepadState
 | `src/input/backend.hpp` | `InputBackend` polling interface. |
 | `src/input/scripted_backend.hpp/.cpp` | `ScriptedInputBackend` deterministic frame script (keys, buttons, sticks, idle, loop, reset). |
 | `src/input/ps4_pad_hook.hpp/.cpp` | `Ps4PadSample` → `GamepadState` conversion and the isolated `Ps4PadLayout` button mask table (see `docs/input_ps4_hookup.md`). |
+| `src/input/ps4_input_core.hpp/.cpp` | Host-testable PS4 backend core: `Ps4PadSource` interface, `Ps4InputBackend` (open/read/close, backoff, reconnect, idle frames), `Ps4InputSession` (backend + `InputManager`, SearchControls switch). No SDK header. |
+| `src/input/ps4_input_sce.hpp`, `src/input/ps4_input.cpp` | PS4-only OpenOrbis `<orbis/Pad.h>` source (`scePadInit/Open/ReadState/Read/Close/GetControllerInformation`); selected by `src/input/CMakeLists.txt` only on PS4 targets (`-lScePad`). Host tests compile it against `tests/input/fake_orbis/orbis/Pad.h` + `fake_sce_pad.cpp`. |
 | `src/input/steaminput_manifest_generated.hpp` | Generated VDF tables (checked by `--check` and unit tests). |
-| `src/input/CMakeLists.txt` | Static library target `dg_input` (C++17). |
+| `src/input/CMakeLists.txt` | Static library target `dg_input` (C++17); `DG_INPUT_BUILD_PS4_SCE_PAD` selects `ps4_input.cpp` on PS4 targets and links `ScePad`. |
 
 ### Semantics
 
@@ -227,6 +231,9 @@ binaries under `out/` (git-ignored).
   the cooked `.pak`/`.ucas` data; an eventual menu glyph/prompt table for PS4; rumble,
   touchpad gestures and gyro (the VDF lists analog actions under the `StickPadGyro`
   action kind, but the shipped bindings only bind sticks to them).
-- **PS4 toolchain**: the default `Ps4PadLayout` constants follow the public OpenOrbis
-  `pad.h` offsets and are isolated so `c01`/`c03`/`c07` can confirm or override them —
-  see `docs/input_ps4_hookup.md`.
+- **PS4 toolchain**: the default `Ps4PadLayout` constants match OpenOrbis v0.5.4
+  `include/orbis/_types/pad.h:17-35` (c07, asserted in `tests/input/test_ps4_input.cpp`).
+  The backend source `src/input/ps4_input.cpp` is host-tested against a fake `<orbis/Pad.h>`
+  and compiled/link-smoked for `x86_64-pc-freebsd12-elf` against the OpenOrbis v0.5.4
+  sysroot with host clang/LLD; full runtime link and on-console hardware checks remain
+  pending — see `docs/input_ps4_hookup.md`.

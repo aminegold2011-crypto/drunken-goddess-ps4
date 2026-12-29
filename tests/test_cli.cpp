@@ -13,6 +13,8 @@ TEST_CASE("cli.defaults") {
   CHECK(result.options.action == CliAction::Run);
   CHECK(result.options.log_level == LogLevel::Info);
   CHECK(result.options.log_file.empty());
+  CHECK(result.options.telemetry_enabled);
+  CHECK(result.options.telemetry_file.empty());
   CHECK(!result.options.verbose);
   CHECK(result.options.passthrough.empty());
 }
@@ -81,6 +83,50 @@ TEST_CASE("cli.log_options") {
   const auto log_file_eq = parse_cli({"--log-file=logs/run.log"});
   REQUIRE(log_file_eq.ok);
   CHECK_EQ(log_file_eq.options.log_file, "logs/run.log");
+}
+
+TEST_CASE("cli.telemetry_options") {
+  const auto default_on = parse_cli({});
+  REQUIRE(default_on.ok);
+  CHECK(default_on.options.telemetry_enabled);
+  CHECK(default_on.options.telemetry_file.empty());
+
+  const auto file_space = parse_cli({"--telemetry-file", "logs/t.log"});
+  REQUIRE(file_space.ok);
+  CHECK(file_space.options.telemetry_enabled);
+  CHECK_EQ(file_space.options.telemetry_file, "logs/t.log");
+
+  const auto file_eq = parse_cli({"--telemetry-file=build/telemetry.log"});
+  REQUIRE(file_eq.ok);
+  CHECK(file_eq.options.telemetry_enabled);
+  CHECK_EQ(file_eq.options.telemetry_file, "build/telemetry.log");
+
+  const auto disabled = parse_cli({"--no-telemetry"});
+  REQUIRE(disabled.ok);
+  CHECK(!disabled.options.telemetry_enabled);
+  CHECK(disabled.options.telemetry_file.empty());
+
+  const auto both_conflict =
+      parse_cli({"--no-telemetry", "--telemetry-file", "x.log"});
+  CHECK(!both_conflict.ok);
+  CHECK(both_conflict.error.find("conflicting") != std::string::npos);
+
+  const auto reverse_conflict =
+      parse_cli({"--telemetry-file=x.log", "--no-telemetry"});
+  CHECK(!reverse_conflict.ok);
+  CHECK(reverse_conflict.error.find("conflicting") != std::string::npos);
+
+  const auto missing_value = parse_cli({"--telemetry-file"});
+  CHECK(!missing_value.ok);
+  CHECK(missing_value.error.find("missing value") != std::string::npos);
+
+  const auto empty_value = parse_cli({"--telemetry-file="});
+  CHECK(!empty_value.ok);
+  CHECK(empty_value.error.find("missing value") != std::string::npos);
+
+  const std::string usage = usage_text("drunken_goddess");
+  CHECK(usage.find("--telemetry-file") != std::string::npos);
+  CHECK(usage.find("--no-telemetry") != std::string::npos);
 }
 
 TEST_CASE("cli.errors_and_passthrough") {

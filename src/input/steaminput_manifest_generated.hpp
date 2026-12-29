@@ -7,9 +7,9 @@
 
 namespace dg::input::generated {
 
-inline constexpr const char* kSchema = u8"dg-steaminput-manifest-v1";
-inline constexpr const char* kManifestFile = u8"game_actions_4150720.vdf";
-inline constexpr const char* kManifestSha256 = u8"008b6a2eb3fdcb00e7524b8034a604c5dd355b1ea40fbb19983433328a1e55b4";
+inline constexpr const char* kSchema = "dg-steaminput-manifest-v1";
+inline constexpr const char* kManifestFile = "game_actions_4150720.vdf";
+inline constexpr const char* kManifestSha256 = "008b6a2eb3fdcb00e7524b8034a604c5dd355b1ea40fbb19983433328a1e55b4";
 inline constexpr std::size_t kManifestBytes = 2961u;
 inline constexpr std::size_t kControllerCount = 9u;
 
@@ -19,19 +19,19 @@ struct LocalizedString {
   const char* japanese;
 };
 inline constexpr LocalizedString kLocalization[] = {
-  {u8"Set_Game", u8"Game", u8"\xe3\x82\xb2" u8"\xe3\x83\xbc" u8"\xe3\x83\xa0" u8""},
-  {u8"Set_Search", u8"Exploration", u8"\xe6\x8e\xa2" u8"\xe7\xb4\xa2" u8""},
-  {u8"Action_Move", u8"Move", u8"\xe7\xa7\xbb" u8"\xe5\x8b\x95" u8""},
-  {u8"Action_Camera", u8"Camera", u8"\xe3\x82\xab" u8"\xe3\x83\xa1" u8"\xe3\x83\xa9" u8"\xe6\x93\x8d" u8"\xe4\xbd\x9c" u8""},
-  {u8"Action_Up", u8"Up", u8"\xe4\xb8\x8a" u8""},
-  {u8"Action_Down", u8"Down", u8"\xe4\xb8\x8b" u8""},
-  {u8"Action_Left", u8"Left", u8"\xe5\xb7\xa6" u8""},
-  {u8"Action_Right", u8"Right", u8"\xe5\x8f\xb3" u8""},
-  {u8"Action_Interact", u8"Interact / Confirm", u8"\xe3\x82\xa4" u8"\xe3\x83\xb3" u8"\xe3\x82\xbf" u8"\xe3\x83\xa9" u8"\xe3\x82\xaf" u8"\xe3\x83\x88" u8" / \xe6\xb1\xba" u8"\xe5\xae\x9a" u8""},
-  {u8"Action_Back", u8"Back", u8"\xe6\x88\xbb" u8"\xe3\x82\x8b" u8""},
-  {u8"Action_Menu", u8"Menu", u8"\xe3\x83\xa1" u8"\xe3\x83\x8b" u8"\xe3\x83\xa5" u8"\xe3\x83\xbc" u8""},
-  {u8"Action_TabLeft", u8"Previous Tab", u8"\xe5\x89\x8d" u8"\xe3\x81\xae" u8"\xe3\x82\xbf" u8"\xe3\x83\x96" u8""},
-  {u8"Action_TabRight", u8"Next Tab", u8"\xe6\xac\xa1" u8"\xe3\x81\xae" u8"\xe3\x82\xbf" u8"\xe3\x83\x96" u8""},
+  {"Set_Game", "Game", "\xe3\x82\xb2" "\xe3\x83\xbc" "\xe3\x83\xa0" ""},
+  {"Set_Search", "Exploration", "\xe6\x8e\xa2" "\xe7\xb4\xa2" ""},
+  {"Action_Move", "Move", "\xe7\xa7\xbb" "\xe5\x8b\x95" ""},
+  {"Action_Camera", "Camera", "\xe3\x82\xab" "\xe3\x83\xa1" "\xe3\x83\xa9" "\xe6\x93\x8d" "\xe4\xbd\x9c" ""},
+  {"Action_Up", "Up", "\xe4\xb8\x8a" ""},
+  {"Action_Down", "Down", "\xe4\xb8\x8b" ""},
+  {"Action_Left", "Left", "\xe5\xb7\xa6" ""},
+  {"Action_Right", "Right", "\xe5\x8f\xb3" ""},
+  {"Action_Interact", "Interact / Confirm", "\xe3\x82\xa4" "\xe3\x83\xb3" "\xe3\x82\xbf" "\xe3\x83\xa9" "\xe3\x82\xaf" "\xe3\x83\x88" " / \xe6\xb1\xba" "\xe5\xae\x9a" ""},
+  {"Action_Back", "Back", "\xe6\x88\xbb" "\xe3\x82\x8b" ""},
+  {"Action_Menu", "Menu", "\xe3\x83\xa1" "\xe3\x83\x8b" "\xe3\x83\xa5" "\xe3\x83\xbc" ""},
+  {"Action_TabLeft", "Previous Tab", "\xe5\x89\x8d" "\xe3\x81\xae" "\xe3\x82\xbf" "\xe3\x83\x96" ""},
+  {"Action_TabRight", "Next Tab", "\xe6\xac\xa1" "\xe3\x81\xae" "\xe3\x82\xbf" "\xe3\x83\x96" ""},
 };
 inline constexpr std::size_t kLocalizationCount =
     sizeof(kLocalization) / sizeof(kLocalization[0]);
@@ -44,8 +44,8 @@ struct ActionSetInfo {
   bool legacy_set;
 };
 inline constexpr ActionSetInfo kActionSets[] = {
-  {u8"GameControls", u8"#Set_Game", u8"Game", u8"\xe3\x82\xb2" u8"\xe3\x83\xbc" u8"\xe3\x83\xa0" u8"", false},
-  {u8"SearchControls", u8"#Set_Search", u8"Exploration", u8"\xe6\x8e\xa2" u8"\xe7\xb4\xa2" u8"", false},
+  {"GameControls", "#Set_Game", "Game", "\xe3\x82\xb2" "\xe3\x83\xbc" "\xe3\x83\xa0" "", false},
+  {"SearchControls", "#Set_Search", "Exploration", "\xe6\x8e\xa2" "\xe7\xb4\xa2" "", false},
 };
 inline constexpr std::size_t kActionSetCount =
     sizeof(kActionSets) / sizeof(kActionSets[0]);
@@ -62,27 +62,27 @@ struct VdfActionInfo {
   const char* input_mode;
 };
 inline constexpr VdfActionInfo kVdfActions[] = {
-  {u8"GameControls", u8"Camera", ActionKind::StickPadGyro, u8"#Action_Camera", u8"Camera", u8"\xe3\x82\xab" u8"\xe3\x83\xa1" u8"\xe3\x83\xa9" u8"\xe6\x93\x8d" u8"\xe4\xbd\x9c" u8"", u8"joystick_move"},
-  {u8"GameControls", u8"Up", ActionKind::Button, u8"#Action_Up", u8"Up", u8"\xe4\xb8\x8a" u8"", u8"button"},
-  {u8"GameControls", u8"Down", ActionKind::Button, u8"#Action_Down", u8"Down", u8"\xe4\xb8\x8b" u8"", u8"button"},
-  {u8"GameControls", u8"Left", ActionKind::Button, u8"#Action_Left", u8"Left", u8"\xe5\xb7\xa6" u8"", u8"button"},
-  {u8"GameControls", u8"Right", ActionKind::Button, u8"#Action_Right", u8"Right", u8"\xe5\x8f\xb3" u8"", u8"button"},
-  {u8"GameControls", u8"Interact", ActionKind::Button, u8"#Action_Interact", u8"Interact / Confirm", u8"\xe3\x82\xa4" u8"\xe3\x83\xb3" u8"\xe3\x82\xbf" u8"\xe3\x83\xa9" u8"\xe3\x82\xaf" u8"\xe3\x83\x88" u8" / \xe6\xb1\xba" u8"\xe5\xae\x9a" u8"", u8"button"},
-  {u8"GameControls", u8"Back", ActionKind::Button, u8"#Action_Back", u8"Back", u8"\xe6\x88\xbb" u8"\xe3\x82\x8b" u8"", u8"button"},
-  {u8"GameControls", u8"Menu", ActionKind::Button, u8"#Action_Menu", u8"Menu", u8"\xe3\x83\xa1" u8"\xe3\x83\x8b" u8"\xe3\x83\xa5" u8"\xe3\x83\xbc" u8"", u8"button"},
-  {u8"GameControls", u8"TabLeft", ActionKind::Button, u8"#Action_TabLeft", u8"Previous Tab", u8"\xe5\x89\x8d" u8"\xe3\x81\xae" u8"\xe3\x82\xbf" u8"\xe3\x83\x96" u8"", u8"button"},
-  {u8"GameControls", u8"TabRight", ActionKind::Button, u8"#Action_TabRight", u8"Next Tab", u8"\xe6\xac\xa1" u8"\xe3\x81\xae" u8"\xe3\x82\xbf" u8"\xe3\x83\x96" u8"", u8"button"},
-  {u8"SearchControls", u8"Move", ActionKind::StickPadGyro, u8"#Action_Move", u8"Move", u8"\xe7\xa7\xbb" u8"\xe5\x8b\x95" u8"", u8"joystick_move"},
-  {u8"SearchControls", u8"Search_Camera", ActionKind::StickPadGyro, u8"#Action_Camera", u8"Camera", u8"\xe3\x82\xab" u8"\xe3\x83\xa1" u8"\xe3\x83\xa9" u8"\xe6\x93\x8d" u8"\xe4\xbd\x9c" u8"", u8"joystick_move"},
-  {u8"SearchControls", u8"Search_Up", ActionKind::Button, u8"#Action_Up", u8"Up", u8"\xe4\xb8\x8a" u8"", u8"button"},
-  {u8"SearchControls", u8"Search_Down", ActionKind::Button, u8"#Action_Down", u8"Down", u8"\xe4\xb8\x8b" u8"", u8"button"},
-  {u8"SearchControls", u8"Search_Left", ActionKind::Button, u8"#Action_Left", u8"Left", u8"\xe5\xb7\xa6" u8"", u8"button"},
-  {u8"SearchControls", u8"Search_Right", ActionKind::Button, u8"#Action_Right", u8"Right", u8"\xe5\x8f\xb3" u8"", u8"button"},
-  {u8"SearchControls", u8"Search_Interact", ActionKind::Button, u8"#Action_Interact", u8"Interact / Confirm", u8"\xe3\x82\xa4" u8"\xe3\x83\xb3" u8"\xe3\x82\xbf" u8"\xe3\x83\xa9" u8"\xe3\x82\xaf" u8"\xe3\x83\x88" u8" / \xe6\xb1\xba" u8"\xe5\xae\x9a" u8"", u8"button"},
-  {u8"SearchControls", u8"Search_Back", ActionKind::Button, u8"#Action_Back", u8"Back", u8"\xe6\x88\xbb" u8"\xe3\x82\x8b" u8"", u8"button"},
-  {u8"SearchControls", u8"Search_Menu", ActionKind::Button, u8"#Action_Menu", u8"Menu", u8"\xe3\x83\xa1" u8"\xe3\x83\x8b" u8"\xe3\x83\xa5" u8"\xe3\x83\xbc" u8"", u8"button"},
-  {u8"SearchControls", u8"Search_TabLeft", ActionKind::Button, u8"#Action_TabLeft", u8"Previous Tab", u8"\xe5\x89\x8d" u8"\xe3\x81\xae" u8"\xe3\x82\xbf" u8"\xe3\x83\x96" u8"", u8"button"},
-  {u8"SearchControls", u8"Search_TabRight", ActionKind::Button, u8"#Action_TabRight", u8"Next Tab", u8"\xe6\xac\xa1" u8"\xe3\x81\xae" u8"\xe3\x82\xbf" u8"\xe3\x83\x96" u8"", u8"button"},
+  {"GameControls", "Camera", ActionKind::StickPadGyro, "#Action_Camera", "Camera", "\xe3\x82\xab" "\xe3\x83\xa1" "\xe3\x83\xa9" "\xe6\x93\x8d" "\xe4\xbd\x9c" "", "joystick_move"},
+  {"GameControls", "Up", ActionKind::Button, "#Action_Up", "Up", "\xe4\xb8\x8a" "", "button"},
+  {"GameControls", "Down", ActionKind::Button, "#Action_Down", "Down", "\xe4\xb8\x8b" "", "button"},
+  {"GameControls", "Left", ActionKind::Button, "#Action_Left", "Left", "\xe5\xb7\xa6" "", "button"},
+  {"GameControls", "Right", ActionKind::Button, "#Action_Right", "Right", "\xe5\x8f\xb3" "", "button"},
+  {"GameControls", "Interact", ActionKind::Button, "#Action_Interact", "Interact / Confirm", "\xe3\x82\xa4" "\xe3\x83\xb3" "\xe3\x82\xbf" "\xe3\x83\xa9" "\xe3\x82\xaf" "\xe3\x83\x88" " / \xe6\xb1\xba" "\xe5\xae\x9a" "", "button"},
+  {"GameControls", "Back", ActionKind::Button, "#Action_Back", "Back", "\xe6\x88\xbb" "\xe3\x82\x8b" "", "button"},
+  {"GameControls", "Menu", ActionKind::Button, "#Action_Menu", "Menu", "\xe3\x83\xa1" "\xe3\x83\x8b" "\xe3\x83\xa5" "\xe3\x83\xbc" "", "button"},
+  {"GameControls", "TabLeft", ActionKind::Button, "#Action_TabLeft", "Previous Tab", "\xe5\x89\x8d" "\xe3\x81\xae" "\xe3\x82\xbf" "\xe3\x83\x96" "", "button"},
+  {"GameControls", "TabRight", ActionKind::Button, "#Action_TabRight", "Next Tab", "\xe6\xac\xa1" "\xe3\x81\xae" "\xe3\x82\xbf" "\xe3\x83\x96" "", "button"},
+  {"SearchControls", "Move", ActionKind::StickPadGyro, "#Action_Move", "Move", "\xe7\xa7\xbb" "\xe5\x8b\x95" "", "joystick_move"},
+  {"SearchControls", "Search_Camera", ActionKind::StickPadGyro, "#Action_Camera", "Camera", "\xe3\x82\xab" "\xe3\x83\xa1" "\xe3\x83\xa9" "\xe6\x93\x8d" "\xe4\xbd\x9c" "", "joystick_move"},
+  {"SearchControls", "Search_Up", ActionKind::Button, "#Action_Up", "Up", "\xe4\xb8\x8a" "", "button"},
+  {"SearchControls", "Search_Down", ActionKind::Button, "#Action_Down", "Down", "\xe4\xb8\x8b" "", "button"},
+  {"SearchControls", "Search_Left", ActionKind::Button, "#Action_Left", "Left", "\xe5\xb7\xa6" "", "button"},
+  {"SearchControls", "Search_Right", ActionKind::Button, "#Action_Right", "Right", "\xe5\x8f\xb3" "", "button"},
+  {"SearchControls", "Search_Interact", ActionKind::Button, "#Action_Interact", "Interact / Confirm", "\xe3\x82\xa4" "\xe3\x83\xb3" "\xe3\x82\xbf" "\xe3\x83\xa9" "\xe3\x82\xaf" "\xe3\x83\x88" " / \xe6\xb1\xba" "\xe5\xae\x9a" "", "button"},
+  {"SearchControls", "Search_Back", ActionKind::Button, "#Action_Back", "Back", "\xe6\x88\xbb" "\xe3\x82\x8b" "", "button"},
+  {"SearchControls", "Search_Menu", ActionKind::Button, "#Action_Menu", "Menu", "\xe3\x83\xa1" "\xe3\x83\x8b" "\xe3\x83\xa5" "\xe3\x83\xbc" "", "button"},
+  {"SearchControls", "Search_TabLeft", ActionKind::Button, "#Action_TabLeft", "Previous Tab", "\xe5\x89\x8d" "\xe3\x81\xae" "\xe3\x82\xbf" "\xe3\x83\x96" "", "button"},
+  {"SearchControls", "Search_TabRight", ActionKind::Button, "#Action_TabRight", "Next Tab", "\xe6\xac\xa1" "\xe3\x81\xae" "\xe3\x82\xbf" "\xe3\x83\x96" "", "button"},
 };
 inline constexpr std::size_t kVdfActionCount =
     sizeof(kVdfActions) / sizeof(kVdfActions[0]);
@@ -114,31 +114,31 @@ struct PadBinding {
   const char* action_name;
 };
 inline constexpr PadBinding kPadBindings[] = {
-  {u8"GameControls", BindingSource::ButtonA, BindingKind::Button, BindingDirection::None, u8"GameControls", u8"Interact"},
-  {u8"GameControls", BindingSource::ButtonB, BindingKind::Button, BindingDirection::None, u8"GameControls", u8"Back"},
-  {u8"GameControls", BindingSource::ButtonEscape, BindingKind::Button, BindingDirection::None, u8"GameControls", u8"Menu"},
-  {u8"GameControls", BindingSource::DpadEast, BindingKind::Button, BindingDirection::None, u8"GameControls", u8"Right"},
-  {u8"GameControls", BindingSource::DpadNorth, BindingKind::Button, BindingDirection::None, u8"GameControls", u8"Up"},
-  {u8"GameControls", BindingSource::DpadSouth, BindingKind::Button, BindingDirection::None, u8"GameControls", u8"Down"},
-  {u8"GameControls", BindingSource::DpadWest, BindingKind::Button, BindingDirection::None, u8"GameControls", u8"Left"},
-  {u8"GameControls", BindingSource::LeftBumper, BindingKind::Button, BindingDirection::None, u8"GameControls", u8"TabLeft"},
-  {u8"GameControls", BindingSource::RightBumper, BindingKind::Button, BindingDirection::None, u8"GameControls", u8"TabRight"},
-  {u8"GameControls", BindingSource::LeftStick, BindingKind::StickDigital, BindingDirection::Down, u8"GameControls", u8"Down"},
-  {u8"GameControls", BindingSource::LeftStick, BindingKind::StickDigital, BindingDirection::Left, u8"GameControls", u8"Left"},
-  {u8"GameControls", BindingSource::LeftStick, BindingKind::StickDigital, BindingDirection::Right, u8"GameControls", u8"Right"},
-  {u8"GameControls", BindingSource::LeftStick, BindingKind::StickDigital, BindingDirection::Up, u8"GameControls", u8"Up"},
-  {u8"GameControls", BindingSource::RightStick, BindingKind::StickAnalog, BindingDirection::None, u8"GameControls", u8"Camera"},
-  {u8"SearchControls", BindingSource::ButtonA, BindingKind::Button, BindingDirection::None, u8"SearchControls", u8"Search_Interact"},
-  {u8"SearchControls", BindingSource::ButtonB, BindingKind::Button, BindingDirection::None, u8"SearchControls", u8"Search_Back"},
-  {u8"SearchControls", BindingSource::ButtonEscape, BindingKind::Button, BindingDirection::None, u8"SearchControls", u8"Search_Menu"},
-  {u8"SearchControls", BindingSource::DpadEast, BindingKind::Button, BindingDirection::None, u8"SearchControls", u8"Search_Right"},
-  {u8"SearchControls", BindingSource::DpadNorth, BindingKind::Button, BindingDirection::None, u8"SearchControls", u8"Search_Up"},
-  {u8"SearchControls", BindingSource::DpadSouth, BindingKind::Button, BindingDirection::None, u8"SearchControls", u8"Search_Down"},
-  {u8"SearchControls", BindingSource::DpadWest, BindingKind::Button, BindingDirection::None, u8"SearchControls", u8"Search_Left"},
-  {u8"SearchControls", BindingSource::LeftBumper, BindingKind::Button, BindingDirection::None, u8"SearchControls", u8"Search_TabLeft"},
-  {u8"SearchControls", BindingSource::RightBumper, BindingKind::Button, BindingDirection::None, u8"SearchControls", u8"Search_TabRight"},
-  {u8"SearchControls", BindingSource::LeftStick, BindingKind::StickAnalog, BindingDirection::None, u8"SearchControls", u8"Move"},
-  {u8"SearchControls", BindingSource::RightStick, BindingKind::StickAnalog, BindingDirection::None, u8"SearchControls", u8"Search_Camera"},
+  {"GameControls", BindingSource::ButtonA, BindingKind::Button, BindingDirection::None, "GameControls", "Interact"},
+  {"GameControls", BindingSource::ButtonB, BindingKind::Button, BindingDirection::None, "GameControls", "Back"},
+  {"GameControls", BindingSource::ButtonEscape, BindingKind::Button, BindingDirection::None, "GameControls", "Menu"},
+  {"GameControls", BindingSource::DpadEast, BindingKind::Button, BindingDirection::None, "GameControls", "Right"},
+  {"GameControls", BindingSource::DpadNorth, BindingKind::Button, BindingDirection::None, "GameControls", "Up"},
+  {"GameControls", BindingSource::DpadSouth, BindingKind::Button, BindingDirection::None, "GameControls", "Down"},
+  {"GameControls", BindingSource::DpadWest, BindingKind::Button, BindingDirection::None, "GameControls", "Left"},
+  {"GameControls", BindingSource::LeftBumper, BindingKind::Button, BindingDirection::None, "GameControls", "TabLeft"},
+  {"GameControls", BindingSource::RightBumper, BindingKind::Button, BindingDirection::None, "GameControls", "TabRight"},
+  {"GameControls", BindingSource::LeftStick, BindingKind::StickDigital, BindingDirection::Down, "GameControls", "Down"},
+  {"GameControls", BindingSource::LeftStick, BindingKind::StickDigital, BindingDirection::Left, "GameControls", "Left"},
+  {"GameControls", BindingSource::LeftStick, BindingKind::StickDigital, BindingDirection::Right, "GameControls", "Right"},
+  {"GameControls", BindingSource::LeftStick, BindingKind::StickDigital, BindingDirection::Up, "GameControls", "Up"},
+  {"GameControls", BindingSource::RightStick, BindingKind::StickAnalog, BindingDirection::None, "GameControls", "Camera"},
+  {"SearchControls", BindingSource::ButtonA, BindingKind::Button, BindingDirection::None, "SearchControls", "Search_Interact"},
+  {"SearchControls", BindingSource::ButtonB, BindingKind::Button, BindingDirection::None, "SearchControls", "Search_Back"},
+  {"SearchControls", BindingSource::ButtonEscape, BindingKind::Button, BindingDirection::None, "SearchControls", "Search_Menu"},
+  {"SearchControls", BindingSource::DpadEast, BindingKind::Button, BindingDirection::None, "SearchControls", "Search_Right"},
+  {"SearchControls", BindingSource::DpadNorth, BindingKind::Button, BindingDirection::None, "SearchControls", "Search_Up"},
+  {"SearchControls", BindingSource::DpadSouth, BindingKind::Button, BindingDirection::None, "SearchControls", "Search_Down"},
+  {"SearchControls", BindingSource::DpadWest, BindingKind::Button, BindingDirection::None, "SearchControls", "Search_Left"},
+  {"SearchControls", BindingSource::LeftBumper, BindingKind::Button, BindingDirection::None, "SearchControls", "Search_TabLeft"},
+  {"SearchControls", BindingSource::RightBumper, BindingKind::Button, BindingDirection::None, "SearchControls", "Search_TabRight"},
+  {"SearchControls", BindingSource::LeftStick, BindingKind::StickAnalog, BindingDirection::None, "SearchControls", "Move"},
+  {"SearchControls", BindingSource::RightStick, BindingKind::StickAnalog, BindingDirection::None, "SearchControls", "Search_Camera"},
 };
 inline constexpr std::size_t kPadBindingCount =
     sizeof(kPadBindings) / sizeof(kPadBindings[0]);
@@ -153,15 +153,15 @@ struct ControllerFileInfo {
   const char* revision;
 };
 inline constexpr ControllerFileInfo kControllerFiles[] = {
-  {u8"xbox_controller.vdf", u8"controller_xboxone", u8"Xbox", u8"300d3e2375c5bf2a514ce8e205debabe51ea940f0087ed919ea5442089c8e903", 7979u, u8"3", u8"3"},
-  {u8"ps4_controller.vdf", u8"controller_ps4", u8"DUALSHOCK 4", u8"5cf4468388333de4d2f38412456e804faac6e7d9b9a11ccc03b4cfaf6cf7af17", 7989u, u8"3", u8"3"},
-  {u8"ps5_controller.vdf", u8"controller_ps5", u8"DualSense", u8"e69dda08803e511d490b07d57373fd92d2f36caa6da8e171e86cb987446f6711", 7985u, u8"3", u8"3"},
-  {u8"ps5_edge_controller.vdf", u8"controller_ps5_edge", u8"DualSense Edge", u8"6575f7d33cb984a7e5fefa5afe090685220b4621380f7e31dbc9d4e163e6355b", 8000u, u8"3", u8"3"},
-  {u8"switch_pro_controller.vdf", u8"controller_switch_pro", u8"Nintendo Switch Pro", u8"829adce8dd4bd35f84afc307d970c2cea9521a92fe580f7d334d66f1db8c3e81", 8012u, u8"3", u8"3"},
-  {u8"switch2_pro_controller.vdf", u8"controller_switch2_pro", u8"Nintendo Switch 2 Pro", u8"a1e926d1ff6a9a1b1c1058895ea72c3d2f5000291bfb3b2b79ebec36a47713e3", 8017u, u8"3", u8"3"},
-  {u8"switch_joycon_pair_controller.vdf", u8"controller_switch_joycon_pair", u8"Joy-Con pair", u8"e698341749b116d2ab0421590963506229e014f12e49e3d557e4ef0be060217d", 8006u, u8"3", u8"3"},
-  {u8"steam_controller_2026.vdf", u8"controller_triton", u8"Steam Controller (2026)", u8"4cae2d80b8d6f1aff0ab6f452eccdefae2b3fb53094e4b6f208495b39eeb1202", 8580u, u8"3", u8"3"},
-  {u8"steam_deck_controller.vdf", u8"controller_neptune", u8"Steam Deck", u8"0dac56d379e543b2d9acd1bd781d0f9c8d0abbbef01b2ba68f7ef65fc3140055", 8555u, u8"3", u8"3"},
+  {"xbox_controller.vdf", "controller_xboxone", "Xbox", "300d3e2375c5bf2a514ce8e205debabe51ea940f0087ed919ea5442089c8e903", 7979u, "3", "3"},
+  {"ps4_controller.vdf", "controller_ps4", "DUALSHOCK 4", "5cf4468388333de4d2f38412456e804faac6e7d9b9a11ccc03b4cfaf6cf7af17", 7989u, "3", "3"},
+  {"ps5_controller.vdf", "controller_ps5", "DualSense", "e69dda08803e511d490b07d57373fd92d2f36caa6da8e171e86cb987446f6711", 7985u, "3", "3"},
+  {"ps5_edge_controller.vdf", "controller_ps5_edge", "DualSense Edge", "6575f7d33cb984a7e5fefa5afe090685220b4621380f7e31dbc9d4e163e6355b", 8000u, "3", "3"},
+  {"switch_pro_controller.vdf", "controller_switch_pro", "Nintendo Switch Pro", "829adce8dd4bd35f84afc307d970c2cea9521a92fe580f7d334d66f1db8c3e81", 8012u, "3", "3"},
+  {"switch2_pro_controller.vdf", "controller_switch2_pro", "Nintendo Switch 2 Pro", "a1e926d1ff6a9a1b1c1058895ea72c3d2f5000291bfb3b2b79ebec36a47713e3", 8017u, "3", "3"},
+  {"switch_joycon_pair_controller.vdf", "controller_switch_joycon_pair", "Joy-Con pair", "e698341749b116d2ab0421590963506229e014f12e49e3d557e4ef0be060217d", 8006u, "3", "3"},
+  {"steam_controller_2026.vdf", "controller_triton", "Steam Controller (2026)", "4cae2d80b8d6f1aff0ab6f452eccdefae2b3fb53094e4b6f208495b39eeb1202", 8580u, "3", "3"},
+  {"steam_deck_controller.vdf", "controller_neptune", "Steam Deck", "0dac56d379e543b2d9acd1bd781d0f9c8d0abbbef01b2ba68f7ef65fc3140055", 8555u, "3", "3"},
 };
 inline constexpr std::size_t kControllerFileCount =
     sizeof(kControllerFiles) / sizeof(kControllerFiles[0]);
