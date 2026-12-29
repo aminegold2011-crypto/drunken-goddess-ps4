@@ -59,9 +59,9 @@ if(NOT TARGET dg_avsync)
   add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/../../src/avsync
                    ${CMAKE_CURRENT_BINARY_DIR}/dg_avsync)
 endif()
-if(NOT TARGET dg_runtime)
+if(NOT TARGET dg_video_runtime)
   add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/../../src/runtime
-                   ${CMAKE_CURRENT_BINARY_DIR}/dg_runtime)
+                   ${CMAKE_CURRENT_BINARY_DIR}/dg_video_runtime)
 endif()
 
 add_executable(dg_runtime_tests
@@ -71,7 +71,7 @@ add_executable(dg_runtime_tests
   av_runtime_tests.cpp
 )
 target_link_libraries(dg_runtime_tests PRIVATE
-  dg_runtime dg_avsync dg_video dg_render dg_text dg::audio dg::platform
+  dg_video_runtime dg_avsync dg_video dg_render dg_text dg::audio dg::platform
   ${_dg_runtime_core_target})
 target_compile_definitions(dg_runtime_tests PRIVATE
   DG_PREPARED_MANIFEST_PATH="${CMAKE_CURRENT_SOURCE_DIR}/../../analysis/video/prepared_movies_manifest.json")

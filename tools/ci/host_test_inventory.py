@@ -178,6 +178,14 @@ REQUIRED_MODULE_TESTS: Dict[str, Tuple[str, ...]] = {
         "dg_boot_slice_tests",
         "boot_slice_cli_golden",
     ),
+    "runtime_app": (
+        "dg_runtime_app_tests",
+        "dg_runtime_cli_help",
+        "dg_runtime_cli_version",
+        "dg_runtime_cli_self_test",
+        "dg_runtime_cli_replay_golden",
+        "dg_runtime_cli_bad_flag",
+    ),
 }
 
 REQUIRED_CTEST_TESTS: Tuple[str, ...] = tuple(
