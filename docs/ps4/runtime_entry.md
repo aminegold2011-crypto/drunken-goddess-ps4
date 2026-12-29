@@ -3,8 +3,9 @@
 Status: implemented and host-tested; the OpenOrbis runtime ELF/OELF/eboot/fake PKG
 pipeline was run locally in full. PS4 hardware install/launch is **Unverified**
 (no console available on this runner). Upstream task **r11** (host runtime
-application shell) had not landed when s12 was delivered; section 6 documents
-the binding seam that keeps this entry point ready for r11.
+application shell) had not landed on `main` when s12 was delivered; it is now
+available on `origin/agent-51/r11` (commit `1d7d115`), and section 6 documents
+the concrete binding seam that keeps this entry point ready for r11.
 
 ## 1. Components and CMake wiring
 
@@ -119,49 +120,51 @@ not reproducible across timestamps per `docs/ps4/packaging.md` section 5):
 
 | Artifact | Bytes | SHA-256 |
 |---|---|---|
-| `drunken_goddess.elf` | 4,033,832 | `34ada541f27275148e7943280b5fdd0bf4d654a0088a0a92bc91db53bb18b944` |
-| `drunken_goddess.oelf` | 4,149,464 | `5eb90c01fa8988d6e3bbe19b235c1b827dea359f2e66633009b8814b4d9860fb` |
-| `drunken_goddess.eboot.bin` | 2,991,728 | `df7fc7600251ec12641f76f8c6dfac6cfc410a1d69cdc0a908b1708d2f446487` |
+| `drunken_goddess.elf` | 4,050,808 | `a3efa13aa4c16b65cc101e89cc52fb5010ced132900fc169540e3d2d373534f4` |
+| `drunken_goddess.oelf` | 4,166,440 | `cee1485b59ce56de649a17a46622c609c431430e01f1c5b86009e8d12f2a43c4` |
+| `drunken_goddess.eboot.bin` | 3,008,144 | `9721d2813fdd68eda03bab53ee7fcc724b354da38a8159f955d5f082ccacc087` |
 | `IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg` | 6,619,136 | time-dependent fake-PKG hash (see note) |
-| `drunken_goddess.imports.txt` | 3,592 | `414ee14606287ca625cc308f88846ec02cdadfb7c51c474e03540394cad1b8cb` |
-| `drunken_goddess.readelf-header.txt` | 1,003 | `9bc9b1c7a71713fe1824527a0733494ee311db2498f80c3bea1088c727429ec2` |
-| `drunken_goddess.readelf-sections.txt` | 45,777 | `4a55ba222c14e6081574963239321d711d728fea998990771cb972d545d7b3b0` |
-| `drunken_goddess.readelf-segments.txt` | 30,737 | `51e63cd7eba7a712b6cc9b0cfbc614629fdc6529c6d3681aa52bc78da0d3bb49` |
-| `drunken_goddess.readelf-dynamic.txt` | 1,617 | `461fdd8cdb2a6e6159538c1539319dca75b6f4c8292c09fa8d1fba0e596023be` |
-| `drunken_goddess.readelf-symbols.txt` | 1,533,547 | `3a9efb1738b8cdecf8421018d3ee7eaa7f00cdec25499b5ef2ddd13810faa991` |
+| `drunken_goddess.imports.txt` | 3,592 | `794755ad6a1dd3d3e5e51a0531e3337e830510ef388bbb29efdbb7eabede025b` |
+| `drunken_goddess.readelf-header.txt` | 1,003 | `854e0860e259183232329216b9e2a8776cfdc64e4bc29c67fc24b8ac50e547fe` |
+| `drunken_goddess.readelf-sections.txt` | 46,178 | `b2231e6e4c43107cf40815427adf6c85fd795d8646c3447bb02829eb47a1d0da` |
+| `drunken_goddess.readelf-segments.txt` | 30,994 | `b2c077c810450439acbd950347e23d97d878a13b72ff00f20895c30bb973ec32` |
+| `drunken_goddess.readelf-dynamic.txt` | 1,617 | `d4c227c3accd1dd8b8bd28ecdbb71df8c147dd147b6891f6914e7d2398d7244a` |
+| `drunken_goddess.readelf-symbols.txt` | 1,533,862 | `d822b17c7a44d99887a1898ca05feb0be9a798887e9c0b504c02d6f98375ff27` |
 
-The ELF, OELF, eboot and readelf/import audit hashes were identical across two
-separate local runs of the script. `build-info.txt` reports
+The ELF, OELF, eboot and readelf/import audit hashes were identical across
+repeated local script runs on the same tree (the hashes above are the final
+post-merge run). `build-info.txt` reports
 `pkg_validate_ok_checks=28`, `packaging=ok`,
 `content_id=IV0000-DGOD00001_00-DRUNKENGODDESS00`, `title_id=DGOD00001`,
-`elf_bytes=4033832`, `elf_text_bytes=2105045`, `elf_text_hex=0x201ed5`,
+`elf_bytes=4050808`, `elf_text_bytes=2106789`, `elf_text_hex=0x2025a5`,
 `elf_needed_libs=libkernel.so,libScePad.so,libSceAudioOut.so,libSceUserService.so,libSceVideoOut.so,libSceGnmDriver.so`,
 `elf_sce_imports=54`, `elf_undefined_symbols=118` and
 `elf_main_symbol=0x0000000000000020 size=6816`; the log records
 `ELF audit: needed=... sce_imports=54 undefined=118 main=0x0000000000000020
-size=6816 .text=0x201ed5 (2105045 bytes)`. The OELF header reports
+size=6816 .text=0x2025a5 (2106789 bytes)`. The OELF header reports
 `Type: SCE Executable (ASLR) - 0xFE10`, `Machine: EM_X86_64`, entry `0xb5e38`,
-9 program headers, 218 section headers; the eboot is an fSELF (`4f 15 3d 1d`)
+9 program headers, 220 section headers; the eboot is an fSELF (`4f 15 3d 1d`)
 and the PKG magic is `7f 43 4e 54`.
 
 ELF header and segments (`readelf -hW` / `-lW`):
 
 * ELF64, little-endian, `ET_DYN` PIE x86-64, entry point `0xb5e38`, 9 program
-  headers, 218 section headers.
-* `.text`: offset `0x004000`, size `0x201ed5` (2,105,045 bytes), `AX`.
-* `.rodata`: offset `0x2228c0`, size `0x221b0` (139,696 bytes), `AMS`.
+  headers, 220 section headers.
+* `.text`: offset `0x004000`, size `0x2025a5` (2,106,789 bytes), `AX`.
+* `.rodata`: offset `0x222f90`, size `0x22200` (139,776 bytes), `AMS`.
 * `.dynsym` `0xba0` bytes, `.dynstr` `0x808` bytes, `.rela.dyn` `0x19fc8` bytes,
   `.init_array` 8 bytes.
 
 | LOAD | Offset | VirtAddr | FileSz | MemSz | Flags | Align |
 |---|---|---|---|---|---|---|
-| 1 | `0x004000` | `0x0` | `0x202640` | `0x202640` | R E | `0x4000` |
-| 2 | `0x206640` | `0x202640` | `0x0a577c` | `0x0a577c` | R | `0x1000` |
-| 3 | `0x2ac000` | `0x2a8000` | `0x00c648` | `0x00c648` | RW | `0x4000` |
-| 4 | `0x2bc000` | `0x2b8000` | `0x004420` | `0x0088d8` | RW | `0x4000` |
+| 1 | `0x004000` | `0x0` | `0x202d10` | `0x202d10` | R E | `0x4000` |
+| 2 | `0x206d10` | `0x202d10` | `0x0a5898` | `0x0a5898` | R | `0x1000` |
+| 3 | `0x2b0000` | `0x2ac000` | `0x00c648` | `0x00c648` | RW | `0x4000` |
+| 4 | `0x2c0000` | `0x2bc000` | `0x004420` | `0x0088d8` | RW | `0x4000` |
 
-Additional headers: `TLS` (`0x2a7dc0`), `DYNAMIC` (`0x2b1628`, `0x1b0` bytes),
-`GNU_RELRO` (`0x2a8000`, `0xc648` bytes), `GNU_STACK` RW (non-executable).
+Additional headers: `TLS` (`0x2a85a8`), `DYNAMIC` (`0x2b5628`, `0x1b0` bytes),
+`GNU_RELRO` (`0x2ac000`, `0xc648` bytes), `GNU_EH_FRAME` (`0x286f50`, `0xfa1c`
+bytes), `GNU_STACK` RW (non-executable).
 `main` is a GLOBAL DEFAULT function at `0x20` in `.text`, size 6816 bytes;
 `ps4_entry.cpp` and the `dg::ps4app::RuntimeFacade` / `Ps4RuntimePorts` symbols
 are present in the symbol table. `.rodata` contains the expected runtime path
@@ -217,45 +220,64 @@ Follow `docs/ps4/packaging.md` sections 4.1-4.2 (hardware steps are
 6. Record console model, firmware, GoldHEN/exploit hash, install route, launch
    result and Klog output in the device test report.
 
-## 6. Binding to r11 when it lands
+## 6. Binding to r11
 
 Upstream r11 (`Host runtime application shell integrating all core libraries`)
-was still `claimed` at delivery time; no r11 target/docs existed to link
-against yet. The intended seam is small and keeps r11 host-buildable:
+was still `claimed` while s12 was implemented; it has since been delivered on
+`origin/agent-51/r11` (commit `1d7d115`, not yet merged into this s12 branch or
+`origin/main`). Its implementation is `dg::app` (`dg_runtime_app` static lib +
+host `dg_runtime` executable, host-only and skipped on `DG_TARGET_PS4`) with
+`AppOptions`/`parse_app_options`, `AppAssets`, `AppAudio`, `AppScene`,
+`AppWindow`, deterministic input scripts, `run_runtime_session()` (returns
+`RuntimeRunResult`), `run_runtime_app()`, 17 unit/integration tests, and
+`docs/architecture/runtime_app.md`. The seam stays small and keeps r11
+host-buildable:
 
 * `ps4_entry.cpp` depends only on `RuntimeFacade` + `RuntimePorts`; it does not
-  need to change when r11 arrives.
+  need to change when r11 is wired in. `dg::app::run_runtime_session()` is a
+  fixed-tick deterministic host session, so either add an incremental
+  step/update entry point to `dg_runtime_app` or wrap it for deterministic
+  tick stepping; do not call the blocking whole-session loop from
+  `stepFrame`.
 * Add an r11-backed `RuntimePorts` implementation (either a new adapter or
-  `Ps4RuntimePorts` delegating phases/steps to r11 services) mapping r11's boot
-  flow onto the four startup phases: platform init -> `initializePlatform`;
-  asset/pack/save stores -> `preparePackage`; renderer/audio/input/video/UI
-  boot -> `prepareTitle`; boot-flow interactive transition ->
-  `enterInteractive`. Keep the existing `StartupMilestone` sink so telemetry
-  output stays compatible.
-* Drive r11's frame/update step from `stepFrame(dt)` while retaining the
-  60 Hz `beginFrame()` pacing and per-frame telemetry observer. The r25
-  `AvLoopAdapter` (`src/runtime/av_loop_adapter.h`) is already documented as an
-  isolated hook for r11's loop; `Ps4RuntimePorts` should delegate A/V ticking to
-  that adapter or the r11 shell once available instead of owning
-  `VideoService` directly.
-* Keep PS4-only code behind `DG_TARGET_PS4`; r11's host executable and its
-  deterministic headless tests must build on host compilers without OpenOrbis.
-  Add an integration test that runs `RuntimeFacade` with the r11-backed ports
-  (host) once r11's service interfaces are frozen, then re-run
-  `scripts/ps4/ci/build-ps4-runtime.sh` to confirm the ELF still links and
-  imports the same six platform stubs plus any new r11-driven services.
+  `Ps4RuntimePorts` delegating phases/steps to r11 services) mapping r11 boot
+  pieces onto the four startup phases: platform/window init ->
+  `initializePlatform`; asset/pack/save stores (`AppAssets`, persistence
+  bootstrap, manifest mount) -> `preparePackage`; renderer/audio/input/video/UI
+  boot (`AppScene`, `AppAudio`, `VideoService` manifest check, input) ->
+  `prepareTitle`; boot-flow interactive transition -> `enterInteractive`. Keep
+  the existing `StartupMilestone` sink so telemetry output stays compatible.
+* Drive r11's per-tick update from `stepFrame(dt)` while retaining the 60 Hz
+  `beginFrame()` pacing and per-frame telemetry observer. The r25
+  `AvLoopAdapter` (`src/runtime/av_loop_adapter.h`) remains the isolated A/V
+  loop seam; once r11 drives video, delegate tick/flip to that adapter instead
+  of owning `VideoService` directly.
+* Keep PS4-only code behind `DG_TARGET_PS4`; r11's host executable and
+  deterministic headless tests build on host compilers without OpenOrbis. When
+  merging r11 into s12, reconcile the shared `CMakeLists.txt`,
+  `tools/ci/host_test_inventory.py` registration lines and the renamed
+  `dg_runtime` (video library -> `dg_video_runtime`, `dg::runtime` alias)
+  references. Add a host integration test that runs `RuntimeFacade` with the
+  r11-backed ports, then re-run `scripts/ps4/ci/build-ps4-runtime.sh` to confirm
+  the ELF still links and imports the same six platform stubs plus any new
+  r11-driven services.
 
 ## 7. Local verification
 
-* Host: `cmake -S repo -B build-host -DCMAKE_BUILD_TYPE=Release
-  -DDG_BUILD_TESTS=ON -DDG_CXX_STANDARD=17`, target `dg_ps4_app_tests` built
-  and passed (`dg_ps4_app_tests: all checks passed`; `ctest -R dg_ps4_app_tests`
-  1/1 passed).
+* Host: `cmake -S repo -B build-host -G Ninja -DCMAKE_BUILD_TYPE=Release
+  -DDG_BUILD_TESTS=ON -DDG_CXX_STANDARD=17` built cleanly; after merges with
+  origin/main the incremental builds ran 35/35 then 8/8 steps and CTest passed
+  131/131 then 132/132 tests including `dg_ps4_app_tests`
+  (`dg_ps4_app_tests: all checks passed`).
 * PS4: `scripts/ps4/ci/build-ps4-runtime.sh` completed the ELF -> OELF/eboot ->
   fake PKG pipeline (28/28 `pkg_validate` checks OK); the second run produced
   byte-identical ELF/OELF/eboot/readelf audit outputs and reported
-  `ELF audit: needed=libkernel.so,libScePad.so,libSceAudioOut.so,libSceUserService.so,libSceVideoOut.so,libSceGnmDriver.so sce_imports=54 undefined=118 main=0x0000000000000020 size=6816 .text=0x201ed5 (2105045 bytes)`.
+  `ELF audit: needed=libkernel.so,libScePad.so,libSceAudioOut.so,libSceUserService.so,libSceVideoOut.so,libSceGnmDriver.so sce_imports=54 undefined=118 main=0x0000000000000020 size=6816 .text=0x2025a5 (2106789 bytes)`.
+* Cross-compile matrix: `scripts/ps4/ci/build-ps4-cross-compile.sh` ->
+  `overall=PASS passed=24 failed=0 skipped=1`, `drunken_goddess` PASS with
+  `undef=118 sce_imports=54 unresolved=0` (only skip is `dg_ps4_firstlight`,
+  which needs OpenGNM).
 * Workflow: `python scripts/ps4/ci/validate-workflow.py` -> OK (51 steps, 4
   pinned actions, 0 errors).
 * See `reports/tasks/s12.md` for the complete command/result log and the
-  upstream host-build caveat encountered on this runner.
+  upstream merge history/verification notes.
