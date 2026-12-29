@@ -1,7 +1,13 @@
 cmake_minimum_required(VERSION 3.16)
-project(dg_audio LANGUAGES CXX)
 
-option(DG_AUDIO_BUILD_TESTS "Build dg_audio host tests" ON)
+if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
+  project(dg_audio LANGUAGES CXX)
+  set(DG_AUDIO_TESTS_DEFAULT ON)
+else()
+  set(DG_AUDIO_TESTS_DEFAULT OFF)
+endif()
+
+option(DG_AUDIO_BUILD_TESTS "Build dg_audio host tests" ${DG_AUDIO_TESTS_DEFAULT})
 
 add_library(dg_audio STATIC
   src/audio_types.cpp

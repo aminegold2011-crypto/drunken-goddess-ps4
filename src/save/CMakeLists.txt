@@ -18,8 +18,12 @@ add_library(dg_save STATIC
   src/settings_store.cpp
   src/paths.cpp
 )
+add_library(dg::save ALIAS dg_save)
 
-target_include_directories(dg_save PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
+target_include_directories(dg_save PUBLIC
+  $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+  $<INSTALL_INTERFACE:include>
+)
 target_compile_features(dg_save PUBLIC cxx_std_17)
 
 set(DG_SAVE_WARNINGS)

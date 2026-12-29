@@ -7,6 +7,7 @@ add_library(dg_input STATIC
   raw_input.cpp
   scripted_backend.cpp
 )
+add_library(dg::input ALIAS dg_input)
 
 target_include_directories(dg_input PUBLIC
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/..>
