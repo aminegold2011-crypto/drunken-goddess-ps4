@@ -9,12 +9,27 @@ game payloads (2,050,992,390 bytes, 10,604 files) live only in the cache at
 
 | File | Bytes | Records | SHA-256 |
 |---|---:|---:|---|
-| `manifest.jsonl` | 10,406,847 | 10,604 lines | `e81eca7fcc3332decfbd75685e7379c4d8a8a7087845b7689e1f2459a2fa3772` |
-| `summary.json` | 7,294 | - | `bb4e637cd11a05bc8541072118087a1ba84fc62bb6bfbec35da128b06f7089ec` |
+| `manifest.part-000.jsonl` | 4,194,251 | 3,645 lines | `0be74b2177440b643d159a8b9504125b684bd83f47ec93b5d99e20c7d75444ac` |
+| `manifest.part-001.jsonl` | 4,193,793 | 4,543 lines | `9803edada90463a2082f7dd680e6366155a44605335a093be009adf2ed51f2d1` |
+| `manifest.part-002.jsonl` | 2,018,803 | 2,416 lines | `37e77af76a4402715d38ca14974ac14b20e6d08646c21e31a11d1eca82f3028d` |
+| `summary.json` | 8,206 | - | `7c71d41e1af9506493b0875199912f924602e5911f6483e9808548c08fa82e5f` |
 
-`manifest.jsonl` is sorted by `output_path` and is byte-identical across
-reruns with the same inputs (`summary.json` too; timings are printed to stdout
-only and are not embedded in either artifact).
+The manifest is split into deterministic line-boundary chunks of at most
+4 MiB (`4,194,304` bytes) so no committed artifact exceeds the 5 MiB
+repository hygiene limit. Concatenating the three parts in numeric order
+reproduces the original 10,406,847-byte, 10,604-line canonical manifest
+byte-for-byte (SHA-256
+`e81eca7fcc3332decfbd75685e7379c4d8a8a7087845b7689e1f2459a2fa3772`). The
+records are sorted by `output_path` and all artifacts are byte-identical
+across reruns with the same inputs (`summary.json` too; timings are printed to
+stdout only and are not embedded in either artifact).
+
+`summary.json` records each part's file name, byte count, record count and
+SHA-256 under `manifest.parts`, plus `manifest.sha256` (the canonical
+concatenation hash), `manifest.bytes` total and `manifest.split` policy. The
+pre-split single `manifest.jsonl` blob remains in git history (immutable under
+the no-force-push policy) and is pinned as an advisory exemption in
+`tools/ci/audit_repo.py`.
 
 ## Regeneration
 
@@ -69,7 +84,9 @@ C:\dgps4-cache\extracted\full\
   iostore\<pak-relative path>                     5,365 directory-index files
   iostore_unindexed\main\<toc:04d>_<chunk_id>_<type>.bin    605 chunks
   iostore_unindexed\global\<toc:04d>_<chunk_id>_<type>.bin    1 chunk
-  manifest.jsonl
+  manifest.part-000.jsonl
+  manifest.part-001.jsonl
+  manifest.part-002.jsonl
   summary.json
 ```
 
@@ -106,5 +123,6 @@ chunk name for unindexed), `output_path` (relative to output root), `container`
 - An independent post-run pass re-read all 10,604 files from disk (2,050,992,390
   bytes) and confirmed size + SHA-256 + SHA-1 + BLAKE3 against the manifest:
   0 bad.
-- Re-running the command above reproduced byte-identical `manifest.jsonl` and
-  `summary.json` hashes shown in the table.
+- Re-running the command above reproduced byte-identical split manifest parts
+  and `summary.json` hashes shown in the table (concatenated manifest SHA-256
+  `e81eca7fcc3332decfbd75685e7379c4d8a8a7087845b7689e1f2459a2fa3772`).

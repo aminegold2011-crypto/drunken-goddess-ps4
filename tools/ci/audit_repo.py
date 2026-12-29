@@ -1,23 +1,35 @@
 #!/usr/bin/env python3
 """Repository hygiene audit for the Drunken Goddess Reflux PS4 port.
 
-The audit enforces four port-hygiene invariants on the committed repository
-tree and on git history:
+The audit enforces port-hygiene invariants on the committed repository tree
+and on git history:
 
 1. No original game binaries, archives, cooked assets or media.  A small,
    explicit allowlist of deterministic synthetic test fixtures / renderer
    goldens (with pinned SHA-256 digests and size caps) is permitted.
-2. No secret-like literals, tokens, private keys or embedded URL credentials.
-3. No file larger than the configured threshold (default 5 MiB).
-4. The root ``.gitignore`` covers the forbidden artifact categories, original
-   dump directories, credential files and build outputs.
+2. No secret-like literals, tokens, private keys or embedded URL credentials;
+   no credential/key paths or tracked logs/build caches.
+3. No iOS-port source files, project files, assets or actionable references
+   (explicit clean-room prohibition statements and engine platform-name
+   metadata are distinguished and allowed).
+4. No file larger than the configured threshold (default 5 MiB).
+5. The root ``.gitignore`` covers the forbidden artifact categories, original
+   dump directories, credential files, generated build/test/compiler outputs
+   and logs.
+6. Board/report invariants: ``board/tasks.json`` is structurally valid (unique
+   IDs, valid dependencies, report path mapping) and all present task/helper
+   reports pass the length/required-headings/no-unchecked-box gate; report
+   attachments must be referenced by a report.
+7. Git text attributes/LF policy: ``.gitattributes`` pins the repository text
+   policy and no tracked text file outside ``-text``/allowlisted areas has CR
+   or CRLF line endings.
 
 History findings for forbidden artifacts and oversized blobs are errors unless
-the historical path is an allowlisted synthetic fixture.  Secret hits in
-historical blobs are reported as advisory warnings by default (force-pushing
-to rewrite history is forbidden by the fleet rules); pass
-``--strict-history-secrets`` to make them fatal.  Secrets in the current tree
-are always fatal.
+the historical path is an allowlisted synthetic fixture or the blob is a
+pinned historical oversize exemption.  Secret hits in historical blobs are
+reported as advisory warnings by default (force-pushing to rewrite history is
+forbidden by the fleet rules); pass ``--strict-history-secrets`` to make them
+fatal.  Secrets in the current tree are always fatal.
 
 Usage:
     python tools/ci/audit_repo.py
@@ -174,6 +186,7 @@ FORBIDDEN_BASENAMES = {
     ".npmrc",
     ".pypirc",
     ".netrc",
+    ".git-credentials",
     "id_rsa",
     "id_dsa",
     "id_ecdsa",
@@ -181,7 +194,124 @@ FORBIDDEN_BASENAMES = {
     "credentials.json",
 }
 
-FORBIDDEN_PATH_SEGMENTS = {"original", "dgps4-cache", ".agent"}
+FORBIDDEN_PATH_SEGMENTS = {
+    "original",
+    "dgps4-cache",
+    ".agent",
+    ".ssh",
+    ".gnupg",
+    ".aws",
+}
+
+# iOS-port artifacts/paths.  The project is a clean-room PS4 port; no iOS-port
+# repository, code, project files or assets may enter the tree.
+IOS_FORBIDDEN_EXTENSIONS = {
+    ".swift",
+    ".m",
+    ".mm",
+    ".xcodeproj",
+    ".xcworkspace",
+    ".storyboard",
+    ".xib",
+    ".xcassets",
+    ".plist",
+    ".ipa",
+    ".mobileprovision",
+    ".entitlements",
+    ".pbxproj",
+}
+IOS_FORBIDDEN_FILENAMES = {
+    "podfile",
+    "podfile.lock",
+    "cartfile",
+    "cartfile.resolved",
+    "package.swift",
+    "info.plist",
+}
+IOS_FORBIDDEN_SEGMENTS = {
+    "ios-port",
+    "ios_port",
+    "iosport",
+    "ios-port-artifacts",
+}
+
+# Text policy / board / report constants.
+REQUIRED_GITATTRIBUTE_RULES = (
+    "* text=auto eol=lf",
+    "tests/fixtures/** -text",
+    "*.dgpack -text",
+    "*.ppm -text",
+)
+BOARD_PATH = "board/tasks.json"
+BOARD_REQUIRED_FIELDS = (
+    "id",
+    "title",
+    "area",
+    "priority",
+    "deps",
+    "mode",
+    "report",
+    "brief",
+    "acceptance",
+)
+BOARD_AREAS = {"analysis", "assets", "core", "extraction", "gameplay", "ps4"}
+TASK_REPORT_MIN_BYTES = 900
+HELPER_REPORT_MIN_BYTES = 400
+TASK_REPORT_HEADINGS = (
+    "## Summary",
+    "## Findings",
+    "## Changes",
+    "## Verification",
+    "## Handoff / Next steps",
+)
+HELPER_REPORT_HEADINGS = ("## Summary", "## Verification")
+_UNCHECKED_RE = re.compile(r"(?m)^\s*-\s*\[ \]\s+")
+_REPORT_HEADING_RE = re.compile(r"(?m)^#{1,3}\s+\S")
+_TASK_ID_RE = re.compile(r"^[a-z][0-9]{2}$")
+
+# Wave3 directories that must be visibly covered by the scanner/tests
+# (including runtime/story/gameplay, asset compilers and analysis metadata).
+WAVE3_COVERAGE_PREFIXES: Sequence[str] = (
+    "src/assets/",
+    "src/audio/",
+    "src/avsync/",
+    "src/core/",
+    "src/gameplay/",
+    "src/host/",
+    "src/input/",
+    "src/platform/",
+    "src/render/",
+    "src/replay/",
+    "src/save/",
+    "src/slice/",
+    "src/story/",
+    "src/text/",
+    "src/ui/",
+    "src/video/",
+    "tools/assets/",
+    "tools/rendering/",
+    "analysis/metadata/",
+    "analysis/gameplay/",
+    "tests/assets/",
+    "tests/gameplay/",
+    "tests/slice/",
+)
+
+# Pinned immutable historical blobs that are accepted without rewriting
+# history.  Only exact blob SHA + path + size match is exempted.
+HISTORICAL_OVERSIZE_EXEMPTIONS: Dict[str, Dict[str, object]] = {
+    "c9ebaa597406bb802859507b53ec7e88be932c0b": {
+        "path": "analysis/extraction/manifest.jsonl",
+        "bytes": 10406847,
+        "reason": (
+            "Pre-q05 monolithic extraction manifest (10,406,847 bytes) was split "
+            "into three deterministic <=4 MiB line-boundary parts "
+            "(manifest.part-000..002.jsonl) whose concatenation is byte-identical "
+            "(sha256 e81eca7fcc3332decfbd75685e7379c4d8a8a7087845b7689e1f2459a2fa3772). "
+            "The old blob remains in immutable history because force-pushing is forbidden."
+        ),
+    }
+}
 
 # ---------------------------------------------------------------------------
 # Explicit synthetic fixture / golden allowlist
@@ -209,6 +339,23 @@ _PPM_REASON = (
     "not an extracted game image."
 )
 _PPM_GEN = "dg_render_tests --emit-golden tests/render/golden"
+_D05_PPM_REASON = (
+    "Procedural UI text-renderer sample frame emitted by `dg_ui_text_demo` from "
+    "host system fonts and synthetic layout strings; committed as the d05 sample "
+    "artifact (960x540 P6, 1,555,215 bytes), not an extracted game image."
+)
+_D05_PPM_GEN = (
+    "dg_ui_text_demo --out docs/artifacts/d05_sample_text.ppm "
+    "(or --backend d04 --out docs/artifacts/d05_sample_text_d04.ppm)"
+)
+_MB_SOURCE_GEN = (
+    "python tools/assets/check_manifest_builder_fixtures.py --check "
+    "(deterministic synthetic bytes defined in that checker, matching e11 fixtures)"
+)
+_MB_SOURCE_REASON = (
+    "Tiny deterministic synthetic manifest-builder fixture (procedure/pattern bytes, "
+    "no original game content) from commit 358a665 / task e11; pinned by SHA-256."
+)
 
 
 def _allow(
@@ -345,6 +492,90 @@ ALLOWED_FIXTURES: Dict[str, Dict[str, object]] = dict(
             16384,
             _PPM_REASON,
             _PPM_GEN,
+        ),
+        _allow(
+            "docs/artifacts/d05_sample_text.ppm",
+            "a261806a57fe3b74091995a1f7d095eb680fe0fd7bf2bf2ea8223338a3067ed0",
+            2000000,
+            _D05_PPM_REASON,
+            _D05_PPM_GEN,
+        ),
+        _allow(
+            "docs/artifacts/d05_sample_text_d04.ppm",
+            "a0c6bf6f6bd2788a83c437b383fa539286107eebdbb3e6cfc87578609517fdf9",
+            2000000,
+            _D05_PPM_REASON,
+            _D05_PPM_GEN,
+        ),
+        _allow(
+            "tests/fixtures/manifest_builder/source/audio/bgm_title_theme.bin",
+            "b39ce6572138c0b7173e7dd0e6837461410dc50b505156e9de731e2f5cf9436c",
+            4096,
+            _MB_SOURCE_REASON + " Arithmetic byte pattern (a=11, d=29, n=2048).",
+            _MB_SOURCE_GEN,
+        ),
+        _allow(
+            "tests/fixtures/manifest_builder/source/audio/se_click.bin",
+            "f75e9fe66ffe91b519d2529200b650e256bcc684b881fba8cdae3489c2ff10e8",
+            4096,
+            _MB_SOURCE_REASON + " Arithmetic byte pattern (a=7, d=23, n=512).",
+            _MB_SOURCE_GEN,
+        ),
+        _allow(
+            "tests/fixtures/manifest_builder/source/audio/voice_tutorial_01.bin",
+            "31abbc590fb06d37e703bb02e48f75c17601697d13e6e476961a97c6451b87f6",
+            4096,
+            _MB_SOURCE_REASON + " Arithmetic byte pattern (a=4, d=31, n=1024).",
+            _MB_SOURCE_GEN,
+        ),
+        _allow(
+            "tests/fixtures/manifest_builder/source/data/raw_probe.bin",
+            "e0e7c059db06939539da5e1e3eb665f003da755749f8ada5e89f9d308283e30f",
+            4096,
+            _MB_SOURCE_REASON + " LCG x=1664525*x+1013904223 seed 0x12345678, high byte.",
+            _MB_SOURCE_GEN,
+        ),
+        _allow(
+            "tests/fixtures/manifest_builder/source/fonts/glyph_atlas.bin",
+            "5763dd37433372e7aa849e278c414d53b73cbff671f774a8c6bb34b3c2fbf809",
+            4096,
+            _MB_SOURCE_REASON + " Repeating ASCII glyph-atlas label (19x33 bytes).",
+            _MB_SOURCE_GEN,
+        ),
+        _allow(
+            "tests/fixtures/manifest_builder/source/fonts/ui_regular.bin",
+            "7183fd1625231eed772405fb968b5c82b1219509c56cddc224839041bb78713e",
+            4096,
+            _MB_SOURCE_REASON + " Arithmetic byte pattern (a=2, d=19, n=256).",
+            _MB_SOURCE_GEN,
+        ),
+        _allow(
+            "tests/fixtures/manifest_builder/source/shaders/gnm_fullscreen.bin",
+            "06ca10023649e2cff1a28c88e62aa6d8d72769c7bdf867716599291f403351ce",
+            4096,
+            _MB_SOURCE_REASON + " Arithmetic byte pattern (a=3, d=11, n=64).",
+            _MB_SOURCE_GEN,
+        ),
+        _allow(
+            "tests/fixtures/manifest_builder/source/textures/chara_fam_albedo.bin",
+            "72308eeeeeeefd2d990b098ff9f38a6089348e64260d804b72b493edfac8f208",
+            4096,
+            _MB_SOURCE_REASON + " Arithmetic byte pattern (a=9, d=13, n=256).",
+            _MB_SOURCE_GEN,
+        ),
+        _allow(
+            "tests/fixtures/manifest_builder/source/textures/ui_title_bg.bin",
+            "2d7f580fd47106545e24f104f1eef10e75818a87473ffe9a43ac698a39dde7f2",
+            4096,
+            _MB_SOURCE_REASON + " Arithmetic byte pattern (a=1, d=7, n=256).",
+            _MB_SOURCE_GEN,
+        ),
+        _allow(
+            "tests/fixtures/manifest_builder/source/video/intro_synthetic.bin",
+            "330975cd0c71f1d040190f459e746a6b7a4338a605138ec6e6dcdbbfba8a819d",
+            4096,
+            _MB_SOURCE_REASON + " Arithmetic byte pattern (a=13, d=37, n=1500).",
+            _MB_SOURCE_GEN,
         ),
         _allow(
             "tests/assets/fixtures/synthetic.dgpack",
@@ -525,7 +756,31 @@ REQUIRED_IGNORE_SAMPLES: Sequence[Tuple[str, str]] = (
     ("ssh/id_ed25519", "id_ed25519"),
     (".npmrc", ".npmrc"),
     (".pypirc", ".pypirc"),
+    (".git-credentials", ".git-credentials"),
+    (".ssh/id_rsa", ".ssh directory"),
     ("objects/mod.pyc", ".pyc"),
+    # Generated build/test/compiler outputs and logs (wave3 coverage).
+    ("src/story/build/generated_story.json", "build output inside source tree"),
+    ("tools/rendering/probe/obj/project.assets.json", ".NET obj output"),
+    ("tools/rendering/probe/bin/Debug/Probe.dll", ".NET Debug bin output"),
+    ("tools/rendering/probe/bin/Release/Probe.dll", ".NET Release bin output"),
+    ("tests/assets/TestResults/results.trx", "test results"),
+    ("tests/assets/CMakeFiles/generated.txt", "CMake internal files"),
+    ("compile_commands.json", "compile commands database"),
+    ("CMakeCache.txt", "CMake cache"),
+    ("coverage/lcov.info", "coverage output"),
+    ("htmlcov/index.html", "HTML coverage report"),
+    (".coverage", "coverage data"),
+    (".pytest_cache/v/cache/lastfailed", "pytest cache"),
+    (".mypy_cache/3.12/state.json", "mypy cache"),
+    (".ruff_cache/state", "ruff cache"),
+    ("node_modules/pkg/index.js", "node modules"),
+    (".venv/bin/python", "virtual environment"),
+    ("tools/gameplay/cue_meta_dump/census.log", "log file"),
+    ("src/gameplay/scratch.tmp", "temp file"),
+    ("src/gameplay/backup.bak", "backup file"),
+    (".DS_Store", "macOS metadata"),
+    ("Thumbs.db", "Windows thumbnail cache"),
 )
 
 # ---------------------------------------------------------------------------
@@ -582,8 +837,15 @@ class AuditResult:
     allowlist_history_matched: List[str] = field(default_factory=list)
     gitignore_required: int = 0
     gitignore_covered: int = 0
+    board_tasks: int = 0
+    task_reports_checked: int = 0
+    helper_reports_checked: int = 0
+    report_attachments_checked: int = 0
+    ios_references_checked: int = 0
+    wave3_coverage: Dict[str, int] = field(default_factory=dict)
     history_paths: int = 0
     history_blobs: int = 0
+    history_oversize_exemptions: List[str] = field(default_factory=list)
     tree_violations: List[Finding] = field(default_factory=list)
     history_violations: List[Finding] = field(default_factory=list)
     history_secret_warnings: List[Finding] = field(default_factory=list)
@@ -718,6 +980,479 @@ def classify_forbidden_path(path: str) -> Optional[str]:
     if suffix in FORBIDDEN_EXTENSIONS:
         return f"{FORBIDDEN_EXTENSIONS[suffix]} ({suffix})"
     return None
+
+
+def classify_ios_port_path(path: str) -> Optional[str]:
+    """Return a reason when a path is an iOS-port artifact/project path."""
+    posix = path.replace("\\", "/")
+    lower = posix.lower()
+    parts = lower.split("/")
+    filename = parts[-1]
+    for seg in parts[:-1]:
+        if seg in IOS_FORBIDDEN_SEGMENTS:
+            return f"iOS-port directory segment '{seg}'"
+        seg_suffix = PurePosixPath(seg).suffix
+        if seg_suffix in IOS_FORBIDDEN_EXTENSIONS:
+            return f"iOS-port bundle directory ({seg_suffix})"
+    if filename in IOS_FORBIDDEN_FILENAMES:
+        return f"iOS-port project filename ({filename})"
+    suffix = PurePosixPath(lower).suffix
+    if suffix in IOS_FORBIDDEN_EXTENSIONS:
+        return f"iOS-port artifact ({suffix})"
+    return None
+
+
+# Strong markers that only occur in real iOS/Swift/Objective-C/Xcode code.
+_IOS_CODE_MARKER_RE = re.compile(
+    r"(?i)(?:"
+    r"\b(?:UIKit|SwiftUI|UIViewController|UIApplication|SKScene|"
+    r"XCUIApplication|CocoaPods|TestFlight|mobileprovision|xcodebuild)\b"
+    r"|\.(?:swift|storyboard|xib|xcassets|xcworkspace|xcodeproj|ipa|pbxproj)\b"
+    r"|\b(?:Podfile(?:\.lock)?|Info\.plist)\b"
+    r")"
+)
+_IOS_PORT_REF_RE = re.compile(r"(?i)\bios[-_ ]port\b|\bobjective-c\b|\bobjc\b")
+_IOS_PLATFORM_RE = re.compile(r"(?i)\b(?:ios|iphone|ipad|ipod)\b")
+_IOS_POLICY_CONTEXT_RE = re.compile(
+    r"(?i)(?:\bnever\b|\bno\b|\bnot\b|\bnone\b|\bwithout\b|"
+    r"\bprohibit(?:ed|ion)?\b|\bforbid(?:den)?\b|\bexclude[ds]?\b|\bavoid\b|"
+    r"clean[- ]room|\bmust\s+not\b|\bdo\s+not\b|\bfree\s+of\b|n't\b|"
+    r"\brefuse[ds]?\b|\bdisallow(?:ed)?\b)"
+)
+_IOS_SAFE_PLATFORM_RE = re.compile(
+    r"(?i)mac\s*/\s*ios|ios\s*/\s*mac|ios_port_used\"\s*:\s*false"
+)
+_STD_IOS_RE = re.compile(r"(?i)std::\s*ios(?:_base)?(?:::\w+)?")
+_IOS_QUICK_TOKENS = (
+    "ios",
+    "iphone",
+    "ipad",
+    "ipod",
+    "uikit",
+    "swiftui",
+    "uiviewcontroller",
+    "uiapplication",
+    "skscene",
+    "xcuiapplication",
+    "cocoapods",
+    "testflight",
+    "mobileprovision",
+    "xcodebuild",
+    "swift",
+    "storyboard",
+    "xib",
+    "xcassets",
+    "xcworkspace",
+    "xcodeproj",
+    ".ipa",
+    "pbxproj",
+    "podfile",
+    "info.plist",
+    "objective-c",
+    "objc",
+)
+# The scanner source and its tests intentionally contain the marker literals.
+_IOS_SELF_SCAN_EXEMPT = {"tools/ci/audit_repo.py", "tools/ci/test_audit_repo.py"}
+_IOS_POLICY_DOC_PREFIXES = (
+    "docs/",
+    "reports/",
+    "board/",
+    "README.md",
+    "AGENTS.md",
+    "agent-kit/AGENTS.md",
+    "tools/ci/README.md",
+)
+
+
+def scan_ios_references(path: str, text: str) -> List[Tuple[str, int]]:
+    """Scan decoded text for iOS-port code/artifact references.
+
+    Explicit clean-room prohibition statements (for example "never use the iOS
+    port"), C++ ``std::ios``, Unreal platform metadata enum values (``"IOS"``)
+    and third-party platform comments (``Mac/iOS``) are allowed.  Returns
+    ``(rule, line_number)`` pairs without echoing the full line.
+    """
+    posix_path = path.replace("\\", "/")
+    if posix_path in _IOS_SELF_SCAN_EXEMPT:
+        return []
+    policy_doc = posix_path.startswith(_IOS_POLICY_DOC_PREFIXES)
+    hits: List[Tuple[str, int]] = []
+    lines = text.splitlines()
+    for idx, line in enumerate(lines):
+        low = line.lower()
+        if not any(tok in low for tok in _IOS_QUICK_TOKENS):
+            continue
+        lineno = idx + 1
+        # C++ iostreams (`std::ios::binary`) are not iOS references.
+        cleaned = _STD_IOS_RE.sub("", line)
+        context = "\n".join(lines[max(0, idx - 2) : min(len(lines), idx + 3)])
+        context = _STD_IOS_RE.sub("", context)
+        policy_context = bool(_IOS_POLICY_CONTEXT_RE.search(context))
+        if _IOS_CODE_MARKER_RE.search(cleaned):
+            # Documentation may mention a forbidden marker only as part of a
+            # clean-room prohibition statement; real code markers stay fatal.
+            if policy_doc and policy_context:
+                continue
+            hits.append(("ios-code-marker", lineno))
+            continue
+        if _IOS_PORT_REF_RE.search(cleaned):
+            if not policy_context:
+                hits.append(("ios-port-reference", lineno))
+            continue
+        if _IOS_PLATFORM_RE.search(cleaned):
+            stripped = line.strip()
+            if posix_path == "analysis/metadata/engine.json" and (
+                stripped in ('"IOS"', '"IOS",', "'IOS'", "'IOS',")
+            ):
+                continue
+            if _IOS_SAFE_PLATFORM_RE.search(line):
+                continue
+            if policy_context:
+                continue
+            hits.append(("ios-platform-reference", lineno))
+    return hits
+
+
+_GENERATED_DIR_SEGMENTS = {
+    "__pycache__",
+    ".pytest_cache",
+    ".mypy_cache",
+    ".ruff_cache",
+    "node_modules",
+    "CMakeFiles",
+    "TestResults",
+    "obj",
+    "build",
+    "dist",
+    "out",
+    "coverage",
+    "htmlcov",
+    ".vs",
+    ".idea",
+    ".venv",
+    "venv",
+    ".cache",
+    ".tox",
+}
+_GENERATED_SUFFIXES = {
+    ".pyc",
+    ".pyo",
+    ".log",
+    ".tmp",
+    ".bak",
+    ".swp",
+    ".orig",
+    ".rej",
+    ".gcda",
+    ".gcno",
+    ".profraw",
+    ".trx",
+    ".ninja_log",
+    ".ninja_deps",
+    ".suo",
+    ".user",
+}
+_GENERATED_BASENAMES = {
+    ".DS_Store",
+    "Thumbs.db",
+    "CMakeCache.txt",
+    "compile_commands.json",
+    ".coverage",
+}
+
+
+def classify_generated_artifact_path(path: str) -> Optional[str]:
+    """Identify tracked generated files/caches/logs that must stay ignored."""
+    posix = path.replace("\\", "/")
+    parts = posix.split("/")
+    filename = parts[-1]
+    for seg in parts[:-1]:
+        if seg in _GENERATED_DIR_SEGMENTS:
+            return f"generated/cache directory '{seg}'"
+    lower = filename.lower()
+    if filename in _GENERATED_BASENAMES or filename.startswith(".coverage."):
+        return f"generated file ({filename})"
+    if lower.endswith("~"):
+        return "editor backup file"
+    suffix = PurePosixPath(lower).suffix
+    if suffix in _GENERATED_SUFFIXES:
+        return f"generated/log file ({suffix})"
+    if "/bin/Debug/" in posix or "/bin/Release/" in posix:
+        return ".NET Debug/Release binary output"
+    return None
+
+
+def is_oversize_exemption(sha: str, size: int, path: str) -> bool:
+    entry = HISTORICAL_OVERSIZE_EXEMPTIONS.get(sha)
+    if not entry:
+        return False
+    return str(entry["path"]) == path and int(entry["bytes"]) == size
+
+
+# ---------------------------------------------------------------------------
+# Git attributes (.gitattributes) simple evaluator for -text/line endings
+# ---------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class GitAttrRule:
+    pattern: str
+    text: bool
+
+
+def parse_gitattributes(text: str) -> List[GitAttrRule]:
+    rules: List[GitAttrRule] = []
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        # Ignore comments after whitespace-hash for these simple policy files.
+        bits = line.split()
+        if len(bits) < 2:
+            continue
+        pattern = bits[0]
+        attrs = bits[1:]
+        if "-text" in attrs:
+            text_flag = False
+        elif any(
+            a == "text" or a.startswith("text=") or a.startswith("eol=")
+            for a in attrs
+        ):
+            text_flag = True
+        else:
+            continue
+        rules.append(GitAttrRule(pattern, text_flag))
+    return rules
+
+
+def _gitattr_pattern_matches(pattern: str, path: str) -> bool:
+    if "/" in pattern:
+        return bool(_glob_to_regex(pattern).match(path))
+    return bool(_glob_to_regex(pattern).match(path.rsplit("/", 1)[-1]))
+
+
+def gitattr_is_text(path: str, rules: Sequence[GitAttrRule]) -> bool:
+    # Default repository policy: text=auto eol=lf.
+    is_text = True
+    for rule in rules:
+        if _gitattr_pattern_matches(rule.pattern, path):
+            is_text = rule.text
+    return is_text
+
+
+# ---------------------------------------------------------------------------
+# Board and report validation
+# ---------------------------------------------------------------------------
+
+
+def _report_gate_errors(
+    rel: str,
+    raw: bytes,
+    *,
+    helper: bool,
+) -> List[str]:
+    errors: List[str] = []
+    try:
+        text = raw.decode("utf-8")
+    except UnicodeDecodeError as exc:
+        return [f"{rel}: not valid UTF-8 ({exc})"]
+    min_bytes = HELPER_REPORT_MIN_BYTES if helper else TASK_REPORT_MIN_BYTES
+    if len(raw) < min_bytes:
+        errors.append(f"{rel}: too short ({len(raw)} bytes, need >= {min_bytes})")
+    if _UNCHECKED_RE.search(text):
+        errors.append(f"{rel}: contains unchecked '- [ ]' checklist items")
+    if len(_REPORT_HEADING_RE.findall(text)) < 2:
+        errors.append(f"{rel}: needs Markdown section headings (at least 2)")
+    required = HELPER_REPORT_HEADINGS if helper else TASK_REPORT_HEADINGS
+    for heading in required:
+        if heading not in text:
+            errors.append(f"{rel}: missing required heading '{heading}'")
+    return errors
+
+
+def validate_board_and_reports(
+    entries: Sequence[TreeEntry],
+    result: AuditResult,
+) -> None:
+    data_by_path = {e.path: (e.data or b"") for e in entries}
+    board_raw = data_by_path.get(BOARD_PATH)
+    board_ids: set = set()
+    if board_raw is None:
+        result.tree_violations.append(
+            Finding("board", BOARD_PATH, "board/tasks.json is missing")
+        )
+    else:
+        try:
+            board = json.loads(board_raw.decode("utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+            result.tree_violations.append(
+                Finding("board", BOARD_PATH, f"invalid JSON: {exc}")
+            )
+            board = None
+        if board is not None:
+            if not isinstance(board, dict):
+                result.tree_violations.append(
+                    Finding("board", BOARD_PATH, "top-level JSON must be an object")
+                )
+            else:
+                for key in ("schema", "generated", "wave", "description", "tasks"):
+                    if key not in board:
+                        result.tree_violations.append(
+                            Finding("board", BOARD_PATH, f"missing top-level key '{key}'")
+                        )
+                tasks = board.get("tasks")
+                if not isinstance(tasks, list) or not tasks:
+                    result.tree_violations.append(
+                        Finding("board", BOARD_PATH, "'tasks' must be a non-empty list")
+                    )
+                    tasks = []
+                seen: set = set()
+                dep_records: List[Tuple[str, List[str]]] = []
+                for idx, task in enumerate(tasks):
+                    prefix = f"tasks[{idx}]"
+                    if not isinstance(task, dict):
+                        result.tree_violations.append(
+                            Finding("board", BOARD_PATH, f"{prefix}: task must be an object")
+                        )
+                        continue
+                    missing = [f for f in BOARD_REQUIRED_FIELDS if f not in task]
+                    for fieldname in missing:
+                        result.tree_violations.append(
+                            Finding(
+                                "board",
+                                BOARD_PATH,
+                                f"{prefix}: missing required field '{fieldname}'",
+                            )
+                        )
+                    tid = task.get("id")
+                    if not isinstance(tid, str) or not _TASK_ID_RE.match(tid):
+                        result.tree_violations.append(
+                            Finding("board", BOARD_PATH, f"{prefix}: invalid task id {tid!r}")
+                        )
+                        tid = f"index-{idx}"
+                    else:
+                        prefix = f"task {tid}"
+                        if tid in seen:
+                            result.tree_violations.append(
+                                Finding("board", BOARD_PATH, f"duplicate task id '{tid}'")
+                            )
+                        seen.add(tid)
+                        board_ids.add(tid)
+                    for name in ("title", "brief", "acceptance", "mode"):
+                        value = task.get(name)
+                        if not isinstance(value, str) or not value.strip():
+                            result.tree_violations.append(
+                                Finding(
+                                    "board",
+                                    BOARD_PATH,
+                                    f"{prefix}: field '{name}' must be a non-empty string",
+                                )
+                            )
+                    area = task.get("area")
+                    if area not in BOARD_AREAS:
+                        result.tree_violations.append(
+                            Finding(
+                                "board",
+                                BOARD_PATH,
+                                f"{prefix}: unknown area {area!r}",
+                            )
+                        )
+                    priority = task.get("priority")
+                    if isinstance(priority, bool) or not isinstance(priority, int):
+                        result.tree_violations.append(
+                            Finding(
+                                "board",
+                                BOARD_PATH,
+                                f"{prefix}: priority must be an integer",
+                            )
+                        )
+                    deps = task.get("deps")
+                    if not isinstance(deps, list) or any(
+                        not isinstance(d, str) for d in deps
+                    ):
+                        result.tree_violations.append(
+                            Finding(
+                                "board",
+                                BOARD_PATH,
+                                f"{prefix}: deps must be a list of task ids",
+                            )
+                        )
+                        deps = []
+                    dep_records.append((str(tid), list(deps)))
+                    report = task.get("report")
+                    expected_report = f"reports/tasks/{tid}.md"
+                    if report != expected_report:
+                        result.tree_violations.append(
+                            Finding(
+                                "board",
+                                BOARD_PATH,
+                                f"{prefix}: report path {report!r} != {expected_report!r}",
+                            )
+                        )
+                result.board_tasks = len(tasks)
+                for tid, deps in dep_records:
+                    for dep in deps:
+                        if dep == tid:
+                            result.tree_violations.append(
+                                Finding(
+                                    "board",
+                                    BOARD_PATH,
+                                    f"task {tid}: self-dependency",
+                                )
+                            )
+                        elif dep not in board_ids:
+                            result.tree_violations.append(
+                                Finding(
+                                    "board",
+                                    BOARD_PATH,
+                                    f"task {tid}: unknown dependency '{dep}'",
+                                )
+                            )
+
+    # Reports and attachments.
+    report_texts: List[str] = [
+        data_by_path[rel].decode("utf-8", "replace")
+        for rel in sorted(data_by_path)
+        if rel.endswith(".md")
+        and (rel.startswith("reports/tasks/") or rel.startswith("reports/helpers/"))
+    ]
+    for rel in sorted(data_by_path):
+        if not rel.startswith("reports/"):
+            continue
+        if rel.endswith(".md") and rel.startswith("reports/tasks/"):
+            raw = data_by_path[rel]
+            stem = PurePosixPath(rel).stem
+            if board_ids and stem not in board_ids:
+                result.tree_violations.append(
+                    Finding(
+                        "report",
+                        rel,
+                        "task report has no matching board task id",
+                    )
+                )
+            for msg in _report_gate_errors(rel, raw, helper=False):
+                result.tree_violations.append(Finding("report", rel, msg))
+            result.task_reports_checked += 1
+        elif rel.endswith(".md") and rel.startswith("reports/helpers/"):
+            raw = data_by_path[rel]
+            for msg in _report_gate_errors(rel, raw, helper=True):
+                result.tree_violations.append(Finding("report", rel, msg))
+            result.helper_reports_checked += 1
+        elif not rel.endswith(".md") and (
+            rel.startswith("reports/tasks/") or rel.startswith("reports/helpers/")
+        ):
+            # Non-Markdown attachments (e.g. timing evidence) must be referenced
+            # by a sibling Markdown report.
+            result.report_attachments_checked += 1
+            fname = rel.rsplit("/", 1)[-1]
+            if not any(fname in text for text in report_texts):
+                result.tree_violations.append(
+                    Finding(
+                        "report",
+                        rel,
+                        "unreferenced non-Markdown report attachment",
+                    )
+                )
 
 
 # ---------------------------------------------------------------------------
@@ -1006,12 +1741,18 @@ def audit_tree(
     result: AuditResult,
 ) -> None:
     ignore_files: Dict[str, str] = {}
+    gitattributes_text: Optional[str] = None
     for entry in entries:
         if entry.path == ".gitignore" or entry.path.endswith("/.gitignore"):
             text = _decode_text(entry.data or b"")
             if text is not None:
                 base = "" if entry.path == ".gitignore" else entry.path.rsplit("/", 1)[0]
                 ignore_files[base] = text
+        if entry.path == ".gitattributes":
+            gitattributes_text = _decode_text(entry.data or b"")
+        for prefix in WAVE3_COVERAGE_PREFIXES:
+            if entry.path.startswith(prefix):
+                result.wave3_coverage[prefix] = result.wave3_coverage.get(prefix, 0) + 1
         result.tree_files += 1
         result.tree_bytes += entry.size
         data = entry.data or b""
@@ -1038,6 +1779,24 @@ def audit_tree(
                         f"forbidden original/binary artifact: {label} ({entry.size} bytes)",
                     )
                 )
+        ios_label = classify_ios_port_path(entry.path)
+        if ios_label is not None:
+            result.tree_violations.append(
+                Finding(
+                    "ios-reference",
+                    entry.path,
+                    f"forbidden iOS-port path/artifact: {ios_label}",
+                )
+            )
+        generated_label = classify_generated_artifact_path(entry.path)
+        if generated_label is not None:
+            result.tree_violations.append(
+                Finding(
+                    "generated-artifact",
+                    entry.path,
+                    f"tracked generated/cache artifact: {generated_label}",
+                )
+            )
         if entry.size > max_file_bytes:
             result.tree_violations.append(
                 Finding(
@@ -1049,6 +1808,7 @@ def audit_tree(
         text = _decode_text(data)
         if text is not None:
             result.tree_text_scanned += 1
+            result.ios_references_checked += 1
             for hit in scan_text_secrets(text):
                 result.tree_violations.append(
                     Finding(
@@ -1059,6 +1819,54 @@ def audit_tree(
                         line=hit.line,
                     )
                 )
+            for rule, lineno in scan_ios_references(entry.path, text):
+                result.tree_violations.append(
+                    Finding(
+                        "ios-reference",
+                        entry.path,
+                        f"forbidden iOS-port code/reference detected ({rule})",
+                        rule=rule,
+                        line=lineno,
+                    )
+                )
+
+    # .gitattributes policy and LF line endings for text files.
+    attr_rules: List[GitAttrRule] = []
+    if gitattributes_text is None:
+        result.tree_violations.append(
+            Finding("gitattributes", ".gitattributes", ".gitattributes is missing")
+        )
+    else:
+        present_rules = {line.strip() for line in gitattributes_text.splitlines()}
+        for rule in REQUIRED_GITATTRIBUTE_RULES:
+            if rule not in present_rules:
+                result.tree_violations.append(
+                    Finding(
+                        "gitattributes",
+                        ".gitattributes",
+                        f"missing required text-attribute rule '{rule}'",
+                    )
+                )
+        attr_rules = parse_gitattributes(gitattributes_text)
+        for entry in entries:
+            if entry.path == ".gitattributes" or entry.path in ALLOWED_FIXTURES:
+                continue
+            data = entry.data or b""
+            text = _decode_text(data)
+            if text is None:
+                continue
+            if not gitattr_is_text(entry.path, attr_rules):
+                continue
+            if "\r" in text:
+                result.tree_violations.append(
+                    Finding(
+                        "line-ending",
+                        entry.path,
+                        "text file contains CR/CRLF line endings; repository policy requires LF",
+                    )
+                )
+
+    validate_board_and_reports(entries, result)
 
     # .gitignore coverage
     if ".gitignore" not in {e.path for e in entries}:
@@ -1172,6 +1980,9 @@ def audit_history(
         if size <= max_file_bytes or sha in seen_large:
             continue
         seen_large.add(sha)
+        if is_oversize_exemption(sha, size, path):
+            result.history_oversize_exemptions.append(f"{sha[:12]} {path} ({size} bytes)")
+            continue
         result.history_violations.append(
             Finding(
                 "history-oversized",
@@ -1245,6 +2056,12 @@ def render_text(result: AuditResult, *, show_allowlist: bool = False) -> str:
         "secret": 0,
         "oversized": 0,
         "gitignore": 0,
+        "ios-reference": 0,
+        "generated-artifact": 0,
+        "board": 0,
+        "report": 0,
+        "line-ending": 0,
+        "gitattributes": 0,
     }
     for finding in result.tree_violations:
         tree_counts[finding.kind] = tree_counts.get(finding.kind, 0) + 1
@@ -1253,8 +2070,36 @@ def render_text(result: AuditResult, *, show_allowlist: bool = False) -> str:
     lines.append(f"  oversized files: {tree_counts.get('oversized', 0)}")
     lines.append(f"  allowlist/hash failures: {tree_counts.get('allowlist', 0)}")
     lines.append(
+        f"  iOS-port references/artifacts: {tree_counts.get('ios-reference', 0)} "
+        f"({result.ios_references_checked} text files checked)"
+    )
+    lines.append(
+        f"  generated/cache artifacts: {tree_counts.get('generated-artifact', 0)}"
+    )
+    lines.append(
+        f"  board tasks: {result.board_tasks}; task reports checked: "
+        f"{result.task_reports_checked}; helper reports checked: "
+        f"{result.helper_reports_checked}; attachments checked: "
+        f"{result.report_attachments_checked}"
+    )
+    lines.append(
+        f"  board violations: {tree_counts.get('board', 0)}; "
+        f"report violations: {tree_counts.get('report', 0)}"
+    )
+    lines.append(
+        f"  line-ending violations: {tree_counts.get('line-ending', 0)}; "
+        f"gitattributes policy violations: {tree_counts.get('gitattributes', 0)}"
+    )
+    lines.append(
         f"  gitignore coverage: {result.gitignore_covered}/{result.gitignore_required} "
         f"required samples covered"
+    )
+    lines.append(
+        "  wave3 coverage: "
+        + ", ".join(
+            f"{prefix}={result.wave3_coverage.get(prefix, 0)}"
+            for prefix in WAVE3_COVERAGE_PREFIXES
+        )
     )
     if show_allowlist:
         lines.append("Allowlist (current tree):")
@@ -1298,6 +2143,13 @@ def render_text(result: AuditResult, *, show_allowlist: bool = False) -> str:
             f"  allowlisted historical synthetic fixtures: "
             f"{len(result.allowlist_history_matched)}"
         )
+        if result.history_oversize_exemptions:
+            lines.append(
+                "  pinned historical oversize exemptions (advisory): "
+                f"{len(result.history_oversize_exemptions)}"
+            )
+            for item in result.history_oversize_exemptions:
+                lines.append(f"    - {item}")
         hist_counts = {
             "history-forbidden-artifact": 0,
             "history-allowlist": 0,
@@ -1358,6 +2210,15 @@ def result_as_dict(result: AuditResult) -> Dict[str, object]:
             "allowlisted_fixtures": sorted(result.allowlist_current_matched),
             "gitignore_covered": result.gitignore_covered,
             "gitignore_required": result.gitignore_required,
+            "ios_references_checked": result.ios_references_checked,
+            "board_tasks": result.board_tasks,
+            "task_reports_checked": result.task_reports_checked,
+            "helper_reports_checked": result.helper_reports_checked,
+            "report_attachments_checked": result.report_attachments_checked,
+            "wave3_coverage": {
+                prefix: result.wave3_coverage.get(prefix, 0)
+                for prefix in WAVE3_COVERAGE_PREFIXES
+            },
         },
         "history": {
             "skipped": result.history_skipped,
@@ -1367,12 +2228,14 @@ def result_as_dict(result: AuditResult) -> Dict[str, object]:
             "paths": result.history_paths,
             "blobs": result.history_blobs,
             "allowlisted_fixtures": sorted(result.allowlist_history_matched),
+            "oversize_exemptions": list(result.history_oversize_exemptions),
             "secret_warnings": [f.as_dict() for f in result.history_secret_warnings],
         },
         "config": {
             "max_file_bytes": result.max_file_bytes,
             "allowlist_entries": len(ALLOWED_FIXTURES),
             "strict_history_secrets": result.strict_history_secrets,
+            "oversize_exemptions": len(HISTORICAL_OVERSIZE_EXEMPTIONS),
         },
         "violations": [f.as_dict() for f in result.errors],
         "tree_violations": [f.as_dict() for f in result.tree_violations],
