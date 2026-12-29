@@ -705,7 +705,7 @@ def find_video_out_dir(root: Path) -> Optional[Path]:
     for base in _original_cache_candidates(root):
         candidates.append(base.parent / "analysis" / "video")
     for candidate in candidates:
-        if candidate.is_dir():
+        if candidate.is_absolute() and candidate.is_dir():
             return candidate
     return None
 
