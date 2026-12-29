@@ -97,6 +97,9 @@ add_subdirectory(src/render)
 add_subdirectory(src/avsync)
 # r07 deterministic input replay + trace harness; needs core_state and input.
 add_subdirectory(src/replay)
+# r21 runtime video service: manifest/catalog + VideoService integration over
+# dg_video, dg_avsync, dg_render and dg_text; must follow src/avsync + src/text.
+add_subdirectory(src/runtime)
 # r03 gameplay data loader + pure deterministic rules; g04 Fam sequence runtime.
 add_subdirectory(src/gameplay)
 # d05 2D UI text/glyph atlas; must come after src/render so dg_ui can link dg_render.
@@ -108,6 +111,7 @@ if(DG_BUILD_TESTS)
   add_subdirectory(tests/input)
   add_subdirectory(tests/render)
   add_subdirectory(tests/video)
+  add_subdirectory(tests/runtime)
   add_subdirectory(tests/slice)
   add_subdirectory(tests/gameplay)
   add_subdirectory(tests/text)
