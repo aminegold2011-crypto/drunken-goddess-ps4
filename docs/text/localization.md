@@ -1,10 +1,13 @@
-# Localization and text formatting runtime (task d10)
+# Localization and text formatting runtime (tasks d10 + r05)
 
 Status: implemented and verified on the Windows host with MinGW GCC 14.2.0 and
 Clang 20.1.8. The runtime is dependency-free C++17 (namespace `dg::text`) plus
-a Python table importer (`tools/text/loc_import.py`). All committed fixtures
-and tests use synthetic keys and strings only; no original game text is
-committed.
+Python table tools (`tools/text/loc_import.py`, `loc_compile.py`,
+`loc_coverage.py`). Synthetic fixtures remain under `tests/text/fixtures/`;
+task r05 additionally commits a small derived subset of the real extracted
+table (`data/text/`, 39 keys x 15 languages) and derived font cmap metadata
+(`data/ui/font_cmap_ranges.json`). No game binaries, fonts, archives or full
+raw dumps are committed.
 
 ## Layout
 
@@ -14,17 +17,25 @@ src/text/unicode.{h,cpp}        width, combining, CJK/kinsoku/hyphen tables
 src/text/json_lite.{h,cpp}      strict JSON parser + json_quote serializer
 src/text/loc_error.{h,cpp}      LocError (message + source/line/column)
 src/text/loc_language.{h,cpp}   BCP 47-like tag normalization + truncation
-src/text/loc_table.{h,cpp}      dg-loc v1 JSON / wide CSV model + canonical I/O
-src/text/loc_formatter.{h,cpp}  single-pass {name} / {0} placeholder formatter
+src/text/loc_table.{h,cpp}      dg-loc v1 / dg-loc-compact v1 JSON / CSV model
+src/text/loc_formatter.{h,cpp}  {name} / {0} formatter + placeholder scanner
+src/text/loc_validation.{h,cpp} whole-table placeholder audit
 src/text/loc_runtime.{h,cpp}    Localizer: multi-table load, fallback lookup,
-                                formatting, missing-key tracking
+                                formatting, missing-key tracking, bare keys
 src/text/line_wrap.{h,cpp}      Latin/CJK line wrapping + ellipsis truncation
 src/text/CMakeLists.txt         dg_text static library (alias dg::text)
-tests/text/test_text.cpp        C++ unit tests (14 suites, 1828 checks)
-tests/text/test_loc_import.py   Python unit tests for the importer (30 tests)
-tests/text/fixtures/            synthetic long-format input + generated tables
+tests/text/test_text.cpp        C++ unit tests (17 suites, 2106 checks)
+tests/text/test_loc_import.py   Python importer tests (30 tests)
+tests/text/test_loc_compile.py  Python compiler/coverage/data tests (12 tests)
+tests/text/fixtures/            synthetic fixture input + canonical/compact tables
 tools/text/loc_import.py        long-format extract -> canonical JSON/CSV
+tools/text/loc_compile.py       canonical/long/CSV -> compact + manifest + audit
+tools/text/loc_coverage.py      font cmap range manifest + glyph coverage report
 tools/text/run_tests.py         builds + runs everything, prints PASS/FAIL
+data/text/localization_extract_subset.compact.json   real subset (dg-loc-compact)
+data/text/localization_extract_subset.manifest.json  dg.loc-manifest/1
+data/text/localization_extract_subset.coverage.json  dg.loc-coverage/1
+data/ui/font_cmap_ranges.json   dg.font-cmaps/1 (17 faces, derived from e07)
 docs/text/localization.md       this document
 ```
 
@@ -34,7 +45,8 @@ The module builds standalone through its test tree (C++17, CTest) and can also
 be added to the top-level project:
 
 ```powershell
-# Whole module check: g++ + clang++ C++ tests, Python tests, fixture parity
+# Whole module check: g++ + clang++ C++ tests, Python unit tests,
+# importer parity, compiler fixture parity, real subset/coverage parity
 python tools\text\run_tests.py
 
 # Manual C++ only
@@ -67,14 +79,20 @@ UTF-8 errors include the source name and 1-based line/column when available.
 - **Table (`loc_table.h`)**: `LocTable` with `default_language`, `languages`,
   `fallbacks`, `entries`, `find_entry`, `has_key`, `find_translation`,
   `set_translation`, `remove_key`, `keys_with_prefix`, `merge`,
-  `parse_json`/`parse_csv`, `load_json_file`/`load_csv_file`/`load_file`,
-  `to_json`/`to_csv`.
+  `parse_json`/`parse_compact_json`/`parse_csv`,
+  `load_json_file`/`load_compact_json_file`/`load_csv_file`/`load_file`,
+  `to_json`/`to_compact_json`/`to_csv`.
 - **Formatter (`loc_formatter.h`)**: `FormatArgs` (`set` named, `add`
-  positional), `FormatOptions{strict}`, `format_text`.
+  positional), `FormatOptions{strict}`, `format_text`, `PlaceholderScan`,
+  `scan_placeholders`. **Validation (`loc_validation.h`)**:
+  `PlaceholderIssue`, `PlaceholderAudit`, `audit_placeholders`.
 - **Runtime (`loc_runtime.h`)**: `LocalizerOptions` (`default_language`,
-  `fallbacks`, `missing_policy`, `record_missing_keys`), `Localizer` with
-  `load_json`/`load_csv`/`load_json_file`/`load_csv_file`/`add_table`,
-  `lookup_chain`, `lookup`, `format_key`, `missing_keys`.
+  `fallbacks`, `missing_policy`, `record_missing_keys`, `resolve_bare_keys`),
+  `Localizer` with `load_json`/`load_compact_json`/`load_csv`/
+  `load_json_file`/`load_compact_json_file`/`load_csv_file`/`add_table`,
+  `lookup_chain`, `lookup`, `format_key`, `missing_keys`; `LookupResult`
+  includes `key`, `resolved_key`, `requested_language`, `resolved_language`,
+  `fallback_index`, `text`.
 - **Wrapping (`line_wrap.h`)**: `measure_text_width`, `wrap_text`,
   `join_lines`, `wrap_text_string`, `WrapOptions`, `WrapResult`.
 
@@ -147,6 +165,71 @@ Example (synthetic):
 
 `metadata`/`description` are not preserved by `to_json()`; canonical output
 contains only schema fields.
+
+## Compact JSON table format (`dg-loc-compact` v1)
+
+Runtime format for committed extracted tables (`tools/text/loc_compile.py`
+emits it, `LocTable::parse_compact_json` / `Localizer::load_compact_json*`
+load it). Required fields:
+
+| Field | Type | Rule |
+| --- | --- | --- |
+| `format` | string | must equal `"dg-loc-compact"` |
+| `version` | number | must be `1` |
+| `default_language` | string | canonical language tag, listed in `languages` |
+| `languages` | array of strings | canonical, no duplicates, includes `default_language`; defines entry index order (loaders preserve it) |
+| `strings` | array of strings | the shared string pool |
+| `entries` | object | key -> array of integer pool indices aligned to `languages`; `-1` means missing |
+
+Optional fields: `fallback` (same rules as canonical), `metadata`,
+`description`. Unknown top-level fields are rejected; keys follow the same
+validation as canonical tables. Each entry array length must equal
+`len(languages)`; every value must be an integer (JSON booleans, floats and
+strings are rejected) that is either `-1` or `0 <= index < len(strings)`.
+Pool entries must be valid UTF-8 strings. A present empty string is stored as
+a valid index pointing at `""`, which still stops fallback; `-1` is missing and
+falls back. Duplicate pool strings are accepted on input.
+
+Deterministic rendering (`LocTable::to_compact_json()` is byte-compatible with
+`tools/text/loc_compile.py`):
+
+- 2-space indent, UTF-8, `\n` line endings, trailing newline.
+- `languages` is the sorted union of declared/entry/fallback/default languages
+  (`LocTable::languages()`), rendered on one line like `["en", "ja"]`.
+- Top-level order: `format`, `version`, `default_language`, `languages`,
+  optional `fallback`, `strings` (one string per line), `entries`.
+- Pool order is deterministic: iterate sorted keys, then sorted translation
+  languages, inserting each distinct translation at first occurrence. Entry
+  index arrays are rendered inline `[0, -1, 3]`.
+- Rendering is lossless for canonical semantics: parse compact -> `to_json()`
+  equals canonical rendering of the same table, and parse canonical ->
+  `to_compact_json()` equals the compact bytes (tested on the fixture and the
+  committed real subset).
+
+Example (synthetic `tests/text/fixtures/sample.loc.compact.json`, 821 bytes):
+
+```json
+{
+  "format": "dg-loc-compact",
+  "version": 1,
+  "default_language": "en",
+  "languages": ["en", "fr", "ja", "ko", "zh-Hans"],
+  "fallback": {
+    "ko": ["en", "ja"],
+    "zh-Hans": ["en"]
+  },
+  "strings": [
+    "Hello, {player}! You have {count} coins.",
+    "Score: {score}",
+    "Score : {score}",
+    "..."
+  ],
+  "entries": {
+    "UI.DIALOG.GREET": [0, -1, -1, -1, -1],
+    "UI.HUD.SCORE": [1, 2, -1, -1, -1]
+  }
+}
+```
 
 ## Wide CSV table format
 
@@ -226,12 +309,25 @@ Example with `default_language=en`, table fallback `{"ko":["en","ja"],
 - `lookup_chain("zh-Hans-CN")` -> `[zh-Hans-CN, zh-Hans, en, zh]`.
 - `lookup_chain("fr")` -> `[fr, en]`.
 
-`LookupResult` records `found`, `key`, `requested_language` (canonical, or raw
-when invalid; effective default when empty), `resolved_language`, `text`,
+`LookupResult` records `found`, `key` (the requested key), `resolved_key` (the
+table key that matched, or empty on a miss), `requested_language` (canonical,
+or raw when invalid; effective default when empty), `resolved_language`, `text`,
 `fallback_index`. On a miss, `text` is the key itself (`MissingKeyPolicy::
 ReturnKey`) or `""` (`EmptyString`), and the key is added to `missing_keys()`
 when `record_missing_keys` is true. `format_key` formats found text and skips
 placeholder expansion on a miss (`format.ok=true`, `format.text=lookup.text`).
+`Localizer::has_key(key)` checks exact table-key presence.
+
+Bare-key resolution (`LocalizerOptions::resolve_bare_keys`, default `false`):
+when a direct lookup of `key` misses and `key` contains no `.`, the localizer
+maps it to the unique qualified key `TABLE.<key>` whose suffix after the last
+`.` equals `key`. A unique suffix match resolves and records the full table key
+in `resolved_key`; zero or multiple matches (`ambiguous`) behave as a normal
+miss and are recorded under the originally requested bare key. Qualified
+requests never use the suffix map. Extracted tables use keys of the form
+`<Namespace>.<raw key>` (for example `SYS_STARTUP.SYS_STARTUP_000`), so both
+`lookup("SYS_STARTUP.SYS_STARTUP_000", lang)` and (with the option enabled)
+`lookup("SYS_STARTUP_000", lang)` work.
 
 Loading and overlays: `Localizer` loaders parse/validate fully before merging.
 `DuplicatePolicy` is `Error`, `KeepExisting`, or `Overwrite` (default for
@@ -267,6 +363,19 @@ Grammar for `format_text(pattern, args)`:
   `errors` empty) and keeps missing/malformed placeholders literal.
 - A named argument `"0"` is not used for `{0}`; positional placeholders only
   read `FormatArgs::positional`.
+
+Placeholder validation: `scan_placeholders(pattern)` (`loc_formatter.h`)
+reports the same syntax errors with byte offsets, the count of valid
+occurrences and the sorted unique placeholder set (escaped `{{`/`}}` are not
+placeholders). `audit_placeholders(table)` (`loc_validation.h`) walks every
+key/translation, reports syntax errors per value, and compares each key's
+placeholder set against a reference language (the table default language when
+that key has a translation there, else the first sorted language with a
+translation), reporting `mismatch` issues when sets differ. `tools/text/
+loc_compile.py` mirrors this audit in Python; compile fails on any issue unless
+`--allow-placeholder-issues` is passed, and the audit (including sorted issue
+list) is embedded in the manifest. The shipped game data currently has only
+`{0}` placeholders in 3 keys / 45 values with zero syntax or mismatch issues.
 
 ## Line wrapping
 
@@ -344,13 +453,12 @@ width is an explicit option rather than locale detection.
 ## Importing extracted original tables
 
 The importer is `tools/text/loc_import.py`. It never reads the game cache
-itself and bundles no original strings; extraction tasks (expected from `e07`,
-with language/catalog context from `a12`/`b13`) produce a long-format file
-that this script normalizes into the runtime formats. As of this task branch
-(base `origin/main` `e9f35bf`) no `a12`, `b13`, or `e07` artifacts exist under
-`analysis/text/` or `tools/text/`, so the input contract below is the agreed
-bridge; when their extracts land, convert/export records to this shape and run
-the command.
+itself and bundles no original strings; extraction tasks produce a long-format
+file that this script normalizes into the runtime formats. The long-format
+contract below was agreed before `e07` landed; task `r05` consumes the `e07`
+canonical extract `localization_dgloc.json` (15 languages x 1,447 keys) and
+the `b13` map `analysis/text/localization_map.json` through
+`tools/text/loc_compile.py`.
 
 Long-format JSON (object with `records`, or a bare array of records):
 
@@ -414,19 +522,96 @@ canonical BCP 47 tags, for example: `english->en`, `french->fr`,
 does not alias tags (`jp_JP` stays `jp-JP`), so map before import. This mapping
 is a clean-room convention, not derived from game text.
 
-Import path once extracts exist: `e07` writes long-format JSON/CSV under
-`analysis/text/` (or a cache path outside git); run `loc_import.py` to produce
-committed canonical tables only if they are small derived manifests without
-original game text (never commit original game dumps); runtime loads them
-with `Localizer::load_json_file`/`load_csv_file` and validates with
-`run_tests.py` plus the C++ test binary.
+### Compiling runtime tables (`loc_compile.py`)
+
+`tools/text/loc_compile.py` accepts canonical `dg-loc` JSON, long-format JSON
+or long-format CSV; validates strict JSON (duplicate keys, `NaN`/`Infinity`
+and invalid UTF-8 rejected), schema, keys, languages and fallback cycles;
+runs the placeholder audit; selects a deterministic subset; and emits:
+
+- `--compact-out`: `dg-loc-compact` v1 table (pooled `strings` + per-key
+  index arrays aligned to `languages`, `-1` for missing). Byte-compatible with
+  `LocTable::to_compact_json()` and `Localizer::load_compact_json_file`.
+- `--canonical-out`: canonical `dg-loc` JSON (optional).
+- `--manifest-out`: `dg.loc-manifest/1` with generator/source hashes, full
+  source and subset stats, placeholder audit, selection rules/keys and output
+  digest.
+
+Subset selection: `--keys-file PATH` (text one key per line with `#` comments,
+or JSON array; unknown/duplicate keys rejected) or `--profile r05-v1`.
+`r05-v1` deterministically selects: 4 anchors
+(`SYS_STARTUP.SYS_STARTUP_000`, `SYS_VERSION.SYS_VERSION_000`,
+`SYS_VERSION.SYS_VERSION_DEMO_000`, `DEMO_LAST.DEMO_LAST_EXPLANATION`), all 15
+`SYS_05BTN_LNG.*` language-name labels, all keys containing `{`/`}`, all keys
+whose any translation has trailing whitespace, the first sorted key per
+feature (`"`, newline, `%`), plus the shortest-total-UTF-8-byte representative
+for each `b13` `key_index[raw].table` group not yet represented (with
+`--table-map analysis/text/localization_map.json`; 17 tables, 12 additional
+representatives). On the shipped extract this yields 39 keys, 15 languages,
+585 values (0 empty), 271 pooled strings, 19,334 bytes
+(`data/text/localization_extract_subset.compact.json`, sha256
+`1addcccc4a48d3c2ca56780a6d245e97d5826d5359e373ca46fba43e35159d7d`); full
+source stats: 1,447 keys, 21,705 values, 863,185 characters, 3,024 codepoints.
+`--verify --compact-out F --manifest-out M` re-parses the compact table,
+re-renders it and checks size, string count and SHA-256 against the manifest
+without needing the original extract.
+
+### Font glyph coverage (`loc_coverage.py`)
+
+`tools/text/loc_coverage.py` consumes `data/ui/font_manifest.json` (x03
+`dg.font-manifest/1`) and an `e07` `fonts_audit.json`:
+
+- `--generate-cmap OUT --fonts-audit A --font-manifest F`: writes
+  `dg.font-cmaps/1` (`data/ui/font_cmap_ranges.json`, 17 faces, 183,865
+  codepoints total, 249,590 bytes): face id/stem/font sha256/codepoint count
+  and compact sorted ranges (`41..5A,61`). Verifies each face matches exactly
+  one audited font by font-data SHA-256 and that its declared codepoint count
+  matches the range set and the manifest.
+- Analysis: `--table T --font-manifest F --cmap-manifest C [--lang L]...
+  [--role R]... [--report-out R] [--allow-missing] [--fonts-audit A]` (you may
+  pass `--cmap-manifest` or `--fonts-audit`). For each language x stack role
+  (`heading`, `main`; per-language overrides resolved via the manifest's
+  `languages[].table_code` and `stack_key`), it collects the glyph codepoints
+  of all translations, skips controls (`< U+0020`, `U+007F..U+009F`), and
+  reports how many are covered by the ordered font stack and which are
+  missing (`U+XXXX` list). Report schema `dg.loc-coverage/1` includes table
+  and cmap provenance hashes. Exit 1 on any missing glyphs or unmapped
+  language unless `--allow-missing`.
+
+Committed result (`data/text/localization_extract_subset.coverage.json`,
+32,343 bytes): 15 languages x 2 roles = 30 checks, 3,590 required
+codepoint-checks, 0 missing, 0 unmapped, `totals.ok=true`. The full 1,447-key
+corpus was also checked locally (all 15 languages) with 0 missing glyphs.
+
+### Extracted data provenance (r05)
+
+| Artifact | Source | Size / sha256 |
+| --- | --- | --- |
+| `data/text/localization_extract_subset.compact.json` | `e07` `localization_dgloc.json` (1,678,460 B, sha256 `6f021642...b4d`) + `analysis/text/localization_map.json` (937,486 B, sha256 `dd8b441c...429`) | 19,334 B, sha256 `1addcccc...d7d` |
+| `data/text/localization_extract_subset.manifest.json` | generated by `loc_compile.py` | 7,058 B |
+| `data/text/localization_extract_subset.coverage.json` | generated by `loc_coverage.py` | 32,343 B |
+| `data/ui/font_cmap_ranges.json` | `e07` `fonts_audit.json` (1,031,877 B, sha256 `360a9cef...325`) + `data/ui/font_manifest.json` | 249,590 B, sha256 `696b0a15...0e5` |
+
+Only the small derived subset (39 of 1,447 keys) is committed; it covers all
+17 source DataAsset table groups, every language label, placeholder, newline,
+percent, double-quote and trailing-whitespace case, and is regenerable from
+the external extract with the commands above. Full localized tables remain
+outside git (never commit raw game dumps).
 
 ## Known limitations and next steps
 
-- No real game string table has been imported yet because `a12`/`b13`/`e07`
-  artifacts are not on `main`. Once they land, align their record schema with
-  `loc_import.py` (or add an adapter under `tools/text/`) and verify counts
-  and fallbacks against the catalog.
+- The committed runtime table is a 39-key subset, not the full 1,447-key
+  corpus (full extraction stays outside git due to size/copyright). The
+  compact loader accepts a full table compiled the same way; when the game
+  pipeline ships the full legal table, compile it with the same command and
+  rerun `loc_coverage.py`.
+- Language fallback chains are driven by table/options data, not by a hardcoded
+  locale map: e.g. `es-MX` truncates to `es`, `pt-PT` falls back to the default
+  language unless a `pt-BR` fallback is configured. Apps that want
+  `pt-PT -> pt-BR` or `es-MX -> es-419` must supply `LocalizerOptions::fallbacks`.
+- `loc_coverage.py` checks cmap codepoint presence only (not glyph outlines,
+  shaping, ligatures, CJK variant selection or font licensing); `e07` fonts
+  audit covered 48 fonts while the x03 UI manifest references 17 faces.
 - Crafted `text` values can contain placeholder tokens that a translator did
   not intend; strict formatting reports them as missing arguments by design.
 - JSON parser is a compact RFC 8259 parser (no comments/trailing commas; number

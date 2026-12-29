@@ -1,19 +1,58 @@
-# Text / localization tools (task b13)
+# Text / localization tools (tasks b13 + r05)
 
 Clean-room inventory and mapping of the shipped text/localization tables,
-language list, font assets and Engine/plugin localization resources for
-Drunken Goddess Reflux. Everything is derived only from the original Windows
-UE5 shipping build (`C:\dgps4-cache\original`, never committed) and public
+language list, font assets and Engine/plugin localization resources, plus the
+runtime table compiler, glyph-coverage checker and test runner for the
+fresh PS4 port. Everything is derived only from the original Windows UE5
+shipping build (`C:\dgps4-cache\original`, never committed) and public
 tooling; no iOS-port artifact is read or referenced.
 
 ## Layout
 
 | Path | Purpose |
 |---|---|
-| `tools/text/localization_inventory.py` | Deterministic Python 3.10+ tool that parses the 17 `/Game/Bacchus/Text/DA_LocalizeTextData_*` packages, configs, `.locres`/`.locmeta` resources and PAK font index, runs the font probe, scans package references and writes `analysis/text/localization_map.json`. |
+| `tools/text/localization_inventory.py` | Deterministic Python 3.10+ tool that parses the 17 `/Game/Bacchus/Text/DA_LocalizeTextData_*` packages, configs, `.locres`/`.locmeta` resources and PAK font index, runs the font probe, scans package references and writes `analysis/text/localization_map.json` (task b13). |
 | `tools/text/font_probe/` | Companion .NET 10 / CUE4Parse `1.2.2.202612` probe (`FontProbe.csproj`, `Program.cs`) that decodes 53 font packages (2 composite `UFont`, 24 simple `UFont` wrappers, 24 `FontFace`, 3 font materials) using a temporary `.usmap` generated from the shipping executable. Build output (`bin/`, `obj/`) is ignored and never committed. |
 | `analysis/text/localization_map.json` | Committed derived map (schema `dgps4.localization_map/1`): identifiers, counts, language/font metadata, config evidence, static reference mappings, anomalies, validation and reproduction plan. No full localized text is stored. |
-| `reports/tasks/b13.md` | Task report: findings, verification and handoff. |
+| `tools/text/loc_import.py` | Long-format extract -> canonical `dg-loc` JSON/CSV (task d10). |
+| `tools/text/loc_compile.py` | Canonical/long-format JSON or CSV -> compact runtime table (`dg-loc-compact` v1), placeholder audit, `r05-v1` / `--keys-file` subset selection and `dg.loc-manifest/1` manifest; `--verify` re-checks a compact table against its manifest (task r05). |
+| `tools/text/loc_coverage.py` | Generates `dg.font-cmaps/1` range manifest from an `e07` `fonts_audit.json` + `data/ui/font_manifest.json`, and runs per-language/per-role font glyph coverage on a localization table, writing `dg.loc-coverage/1` (task r05). |
+| `tools/text/run_tests.py` | Host test runner: C++ tests with g++/clang++ via CMake/CTest, Python unit tests, importer/compiler fixture parity, and real subset manifest + coverage reproducibility checks. |
+| `data/text/localization_extract_subset.compact.json` | Committed 39-key x 15-language derived subset of the shipped localization tables (`dg-loc-compact`, 19,334 bytes; covers all 17 source DataAsset tables). |
+| `data/text/localization_extract_subset.manifest.json` | `dg.loc-manifest/1` provenance, stats, placeholder audit and output digest for the subset (7,058 bytes). |
+| `data/text/localization_extract_subset.coverage.json` | `dg.loc-coverage/1` font glyph coverage report for the subset (30 checks, 0 missing; 32,343 bytes). |
+| `data/ui/font_cmap_ranges.json` | `dg.font-cmaps/1` cmap range data for the 17 UI manifest faces, derived from `e07` `fonts_audit.json` (249,590 bytes). |
+| `tests/text/test_loc_compile.py` | Python tests for the compiler, coverage tool and committed derived data (12 tests). |
+| `tests/text/test_text.cpp` | C++ tests for `dg::text` including compact parsing, placeholder validation and the real extracted subset (17 suites, 2,106 checks). |
+| `reports/tasks/b13.md`, `reports/tasks/r05.md` | Task reports: findings, verification and handoff. |
+
+Documentation for the runtime formats, compiler, coverage checker and
+provenance is in `docs/text/localization.md`.
+
+## r05 runtime data reproduction
+
+The committed subset and coverage artifacts are regenerated from the external
+`e07` extracts (kept outside git) with:
+
+```powershell
+python tools\text\loc_compile.py <e07>\localization_dgloc.json `
+  --profile r05-v1 --table-map analysis\text\localization_map.json `
+  --compact-out data\text\localization_extract_subset.compact.json `
+  --manifest-out data\text\localization_extract_subset.manifest.json
+python tools\text\loc_coverage.py `
+  --font-manifest data\ui\font_manifest.json `
+  --fonts-audit <e07>\fonts_audit.json `
+  --generate-cmap data\ui\font_cmap_ranges.json
+python tools\text\loc_coverage.py `
+  --font-manifest data\ui\font_manifest.json `
+  --cmap-manifest data\ui\font_cmap_ranges.json `
+  --table data\text\localization_extract_subset.compact.json `
+  --report-out data\text\localization_extract_subset.coverage.json
+```
+
+`python tools\text\run_tests.py` verifies these committed artifacts without
+needing the external extracts: manifest digest/`--verify`, byte-identical
+coverage report regeneration and Python/C++ byte parity for the fixtures.
 
 ## Requirements
 

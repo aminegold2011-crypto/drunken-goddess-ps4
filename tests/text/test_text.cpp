@@ -1,5 +1,6 @@
 // Host unit tests for the clean-room localization/text runtime.
-// All strings used here are synthetic (not original game text).
+// Fixture strings are synthetic; test_real_extracted_data additionally loads
+// the small committed real localization extract subset (data/text/).
 #include <algorithm>
 #include <cstddef>
 #include <exception>
@@ -16,6 +17,7 @@
 #include "src/text/loc_language.h"
 #include "src/text/loc_runtime.h"
 #include "src/text/loc_table.h"
+#include "src/text/loc_validation.h"
 #include "src/text/unicode.h"
 #include "src/text/utf8.h"
 
@@ -116,6 +118,7 @@ std::string joined(const std::vector<std::string>& lines,
   } while (0)
 
 const std::string kFixtureDir = DG_TEXT_FIXTURE_DIR;
+const std::string kRepoRoot = DG_TEXT_REPO_ROOT;
 
 // ===========================================================================
 // UTF-8
@@ -1618,6 +1621,539 @@ void test_fixture_integration() {
   }
 }
 
+// ===========================================================================
+// Compact table format (dg-loc-compact v1)
+// ===========================================================================
+void test_loc_table_compact() {
+  const std::string canonical_bytes =
+      read_fixture_bytes(kFixtureDir + "/sample.loc.json");
+  const std::string compact_bytes =
+      read_fixture_bytes(kFixtureDir + "/sample.loc.compact.json");
+  CHECK(!compact_bytes.empty());
+
+  const LocTable from_canonical =
+      LocTable::parse_json(canonical_bytes, "sample.loc.json");
+  CHECK_EQ(from_canonical.to_compact_json(), compact_bytes);
+
+  const LocTable from_compact =
+      LocTable::parse_compact_json(compact_bytes, "sample.loc.compact.json");
+  CHECK_EQ(from_compact.to_json(), canonical_bytes);
+  CHECK_EQ(from_compact.to_compact_json(), compact_bytes);
+  CHECK(from_compact == from_canonical);
+  CHECK_EQ(from_compact.default_language(), std::string("en"));
+  CHECK_EQ(join_lines(from_compact.languages(), ","),
+           std::string("en,fr,ja,ko,zh-Hans"));
+  CHECK_EQ(from_compact.fallbacks().size(), size_t(2));
+  CHECK_EQ(from_compact.fallbacks().at("ko").size(), size_t(2));
+  CHECK_EQ(from_compact.fallbacks().at("zh-Hans")[0], std::string("en"));
+  CHECK_EQ(*from_compact.find_translation("UI.NOTE.EMPTY", "en"),
+           std::string(""));
+  CHECK(from_compact.find_translation("UI.NOTE.NULL", "en") == nullptr);
+  CHECK(from_compact.find_translation("UI.NOTE.NULL", "ja") != nullptr);
+
+  // Localizer compact loaders (inline and file).
+  Localizer inline_loc;
+  inline_loc.load_compact_json(compact_bytes, "sample.compact.json");
+  CHECK_EQ(inline_loc.table().entries().size(), size_t(5));
+  CHECK_EQ(inline_loc.lookup("UI.HUD.SCORE", "fr").text,
+           std::string("Score : {score}"));
+  Localizer file_loc;
+  file_loc.load_compact_json_file(kFixtureDir + "/sample.loc.compact.json");
+  FormatArgs args;
+  args.set("player", "P").set("count", "2");
+  const FormatKeyResult formatted =
+      file_loc.format_key("UI.DIALOG.GREET", args, "en");
+  CHECK(formatted.lookup.found);
+  CHECK(formatted.format.ok);
+  CHECK_EQ(formatted.format.text,
+           std::string("Hello, P! You have 2 coins."));
+
+  LocalizerOptions empty_opts;
+  empty_opts.missing_policy = MissingKeyPolicy::EmptyString;
+  empty_opts.record_missing_keys = false;
+  Localizer missing_loc(empty_opts);
+  missing_loc.load_compact_json(compact_bytes);
+  const LookupResult miss = missing_loc.lookup("UI.NOPE", "en");
+  CHECK(!miss.found);
+  CHECK_EQ(miss.text, std::string(""));
+  CHECK(missing_loc.missing_keys().empty());
+
+  // Semantics of missing translations, present empty strings and fallbacks.
+  const char* kCustom = R"({
+    "format": "dg-loc-compact",
+    "version": 1,
+    "default_language": "en",
+    "languages": ["en", "fr", "ja"],
+    "fallback": {"fr": ["en"]},
+    "strings": ["", "Start", "開始"],
+    "entries": {
+      "UI.ALLMISSING": [-1, -1, -1],
+      "UI.EMPTY": [0, -1, -1],
+      "UI.START": [1, -1, 2]
+    }
+  })";
+  const LocTable custom = LocTable::parse_compact_json(kCustom, "custom");
+  CHECK(custom.has_key("UI.ALLMISSING"));
+  CHECK(custom.find_translation("UI.ALLMISSING", "en") == nullptr);
+  CHECK_EQ(*custom.find_translation("UI.EMPTY", "en"), std::string(""));
+  CHECK_EQ(*custom.find_translation("UI.START", "ja"), std::string("開始"));
+  CHECK(custom.find_translation("UI.START", "fr") == nullptr);
+  CHECK_EQ(custom.fallbacks().at("fr")[0], std::string("en"));
+  CHECK_EQ(join_lines(custom.languages(), ","), std::string("en,fr,ja"));
+  const LocTable custom_reparsed =
+      LocTable::parse_compact_json(custom.to_compact_json(), "recompacted");
+  CHECK(custom_reparsed == custom);
+  CHECK_EQ(custom_reparsed.to_json(), custom.to_json());
+  CHECK_EQ(custom_reparsed.to_compact_json(), custom.to_compact_json());
+
+  const std::string minimal_compact =
+      R"({"format":"dg-loc-compact","version":1,"default_language":"en",)"
+      R"("languages":["en"],"strings":[],"entries":{}})";
+  const LocTable minimal = LocTable::parse_compact_json(minimal_compact);
+  CHECK(minimal.entries().empty());
+  CHECK(minimal.to_compact_json().find("\"strings\": []") !=
+        std::string::npos);
+  CHECK(minimal.to_compact_json().find("\"entries\": {}") !=
+        std::string::npos);
+  CHECK(LocTable::parse_compact_json(minimal.to_compact_json()) == minimal);
+  CHECK_EQ(LocTable::parse_json(minimal.to_json()).to_json(),
+           minimal.to_json());
+
+  auto expect_compact_error = [&](const std::string& text,
+                                  const char* needle) {
+    CHECK_THROWS_CONTAINS(LocTable::parse_compact_json(text, "bad.compact"),
+                          LocError, needle);
+  };
+  expect_compact_error(
+      R"({"format":"dg-loc","version":1,"default_language":"en","languages":["en"],"strings":[],"entries":{}})",
+      "format");
+  expect_compact_error(
+      R"({"format":"dg-loc-compact","version":2,"default_language":"en","languages":["en"],"strings":[],"entries":{}})",
+      "version");
+  expect_compact_error(
+      R"({"format":"dg-loc-compact","version":1,"default_language":"en","languages":["en"],"entries":{}})",
+      "missing required field \"strings\"");
+  expect_compact_error(
+      R"({"format":"dg-loc-compact","version":1,"default_language":"en","languages":["ja"],"strings":[],"entries":{}})",
+      "default_language");
+  expect_compact_error(
+      R"({"format":"dg-loc-compact","version":1,"default_language":"en","languages":["en","ja"],"strings":["x"],"entries":{"K":[0]}})",
+      "indices");
+  expect_compact_error(
+      R"({"format":"dg-loc-compact","version":1,"default_language":"en","languages":["en"],"strings":["x"],"entries":{"K":[1]}})",
+      "out of range");
+  expect_compact_error(
+      R"({"format":"dg-loc-compact","version":1,"default_language":"en","languages":["en"],"strings":["x"],"entries":{"K":[-2]}})",
+      "out of range");
+  expect_compact_error(
+      R"({"format":"dg-loc-compact","version":1,"default_language":"en","languages":["en"],"strings":["x"],"entries":{"K":[0.5]}})",
+      "integer");
+  expect_compact_error(
+      R"({"format":"dg-loc-compact","version":1,"default_language":"en","languages":["en"],"strings":["x"],"entries":{"K":["0"]}})",
+      "integer");
+  expect_compact_error(
+      R"({"format":"dg-loc-compact","version":1,"default_language":"en","languages":["en"],"strings":[],"entries":{},"extra":1})",
+      "unknown top-level field");
+  expect_compact_error(
+      R"({"format":"dg-loc-compact","version":1,"default_language":"en","languages":["en"],"fallback":{"fr":["en"]},"strings":[],"entries":{}})",
+      "not listed in \"languages\"");
+  expect_compact_error(
+      R"({"format":"dg-loc-compact","version":1,"default_language":"en","languages":["en"],"strings":[1],"entries":{}})",
+      "must contain only strings");
+  expect_compact_error(
+      R"({"format":"dg-loc-compact","version":1,"default_language":"en","languages":["en"],"strings":["x"],"entries":{"bad key ":[0]}})",
+      "key");
+  expect_compact_error(
+      R"({"format":"dg-loc-compact","version":1,"default_language":"en","languages":["en"],"strings":["x"],"entries":{"K":[0],"K":[0]}})",
+      "duplicate");
+  expect_compact_error(
+      R"({"format":"dg-loc-compact","version":1,"default_language":"en","languages":["en"],"fallback":{"en":["en"]},"strings":[],"entries":{}})",
+      "itself");
+}
+
+// ===========================================================================
+// Placeholder scanning and whole-table validation
+// ===========================================================================
+void test_placeholder_validation() {
+  const PlaceholderScan ok = scan_placeholders(
+      "Hello {name}, {0}/{1} and {{literal}} { name }");
+  CHECK(ok.ok);
+  CHECK(ok.errors.empty());
+  CHECK_EQ(ok.occurrences, size_t(4));
+  CHECK_EQ(ok.placeholders.size(), size_t(3));
+  CHECK_EQ(ok.placeholders[0], std::string("{0}"));
+  CHECK_EQ(ok.placeholders[1], std::string("{1}"));
+  CHECK_EQ(ok.placeholders[2], std::string("{name}"));
+
+  const PlaceholderScan escaped =
+      scan_placeholders("Literal {{braces}} and }} only");
+  CHECK(escaped.ok);
+  CHECK_EQ(escaped.occurrences, size_t(0));
+  CHECK(escaped.placeholders.empty());
+
+  const PlaceholderScan unclosed = scan_placeholders("open {name");
+  CHECK(!unclosed.ok);
+  CHECK_EQ(unclosed.errors.size(), size_t(1));
+  CHECK(unclosed.errors[0].find("unclosed") != std::string::npos);
+  CHECK(unclosed.errors[0].find("byte offset 5") != std::string::npos);
+
+  const PlaceholderScan empty = scan_placeholders("empty {}");
+  CHECK(!empty.ok);
+  CHECK(empty.errors[0].find("empty placeholder") != std::string::npos);
+  CHECK(empty.errors[0].find("byte offset 6") != std::string::npos);
+
+  const PlaceholderScan leading = scan_placeholders("{01}");
+  CHECK(!leading.ok);
+  CHECK(leading.errors[0].find("invalid positional placeholder") !=
+        std::string::npos);
+
+  const PlaceholderScan bad_name = scan_placeholders("{1bad}");
+  CHECK(!bad_name.ok);
+  CHECK(bad_name.errors[0].find("invalid placeholder name") !=
+        std::string::npos);
+
+  const PlaceholderScan unmatched = scan_placeholders("tail }");
+  CHECK(!unmatched.ok);
+  CHECK(unmatched.errors[0].find("unmatched '}'") != std::string::npos);
+  CHECK(unmatched.errors[0].find("byte offset 5") != std::string::npos);
+
+  // Offsets are byte offsets, matching the C++ scanner.
+  const PlaceholderScan utf8_bad = scan_placeholders("あ{bad!}");
+  CHECK(!utf8_bad.ok);
+  CHECK(utf8_bad.errors[0].find("byte offset 3") != std::string::npos);
+  const PlaceholderScan utf8_ok = scan_placeholders("あ{名前}");
+  CHECK(!utf8_ok.ok);  // placeholder names are ASCII-only
+  const PlaceholderScan nested = scan_placeholders("a {b {c}}");
+  CHECK(!nested.ok);
+  CHECK(nested.errors[0].find("unclosed or nested") != std::string::npos);
+
+  const char* kAuditJson = R"({
+    "format": "dg-loc",
+    "version": 1,
+    "default_language": "en",
+    "languages": ["en", "fr", "ja"],
+    "entries": {
+      "UI.A": {
+        "en": "Hi {name} {1}",
+        "fr": "Salut {name}",
+        "ja": "こんにちは {name} {0}"
+      },
+      "UI.B": {
+        "en": "No placeholders",
+        "fr": "Aucun"
+      },
+      "UI.C": {
+        "en": "Broken {",
+        "fr": "Casse {",
+        "ja": "壊れ {"
+      }
+    }
+  })";
+  const LocTable audit_table = LocTable::parse_json(kAuditJson, "audit");
+  const PlaceholderAudit audit = audit_placeholders(audit_table);
+  CHECK(!audit.ok());
+  CHECK_EQ(audit.keys_checked, size_t(3));
+  CHECK_EQ(audit.values_checked, size_t(8));
+  CHECK_EQ(audit.keys_with_placeholders, size_t(1));
+  CHECK_EQ(audit.placeholder_occurrences, size_t(5));
+  CHECK_EQ(audit.syntax_error_count, size_t(3));
+  CHECK_EQ(audit.mismatch_count, size_t(2));
+  CHECK_EQ(audit.issues.size(), size_t(5));
+  CHECK_EQ(audit.issues[0].key, std::string("UI.A"));
+  CHECK_EQ(audit.issues[0].language, std::string("fr"));
+  CHECK_EQ(audit.issues[0].kind, std::string("mismatch"));
+  CHECK(audit.issues[0].message.find("differs from reference language \"en\"") !=
+        std::string::npos);
+  CHECK(audit.issues[0].message.find("{1}, {name}") != std::string::npos);
+  CHECK_EQ(audit.issues[1].language, std::string("ja"));
+  CHECK_EQ(audit.issues[1].kind, std::string("mismatch"));
+  CHECK(audit.issues[1].message.find("{0}, {name}") != std::string::npos);
+  CHECK_EQ(audit.issues[2].key, std::string("UI.C"));
+  CHECK_EQ(audit.issues[2].language, std::string("en"));
+  CHECK_EQ(audit.issues[2].kind, std::string("syntax"));
+  CHECK(audit.issues[2].message.find("byte offset 7") != std::string::npos);
+  CHECK_EQ(audit.issues[3].language, std::string("fr"));
+  CHECK(audit.issues[3].message.find("byte offset 6") != std::string::npos);
+  CHECK_EQ(audit.issues[4].language, std::string("ja"));
+  CHECK(audit.issues[4].message.find("byte offset 7") != std::string::npos);
+
+  const LocTable sample =
+      LocTable::load_json_file(kFixtureDir + "/sample.loc.json");
+  const PlaceholderAudit sample_audit = audit_placeholders(sample);
+  CHECK(sample_audit.ok());
+  CHECK_EQ(sample_audit.keys_checked, size_t(5));
+  CHECK_EQ(sample_audit.values_checked, size_t(13));
+  CHECK_EQ(sample_audit.keys_with_placeholders, size_t(2));
+  CHECK_EQ(sample_audit.placeholder_occurrences, size_t(9));
+  CHECK_EQ(sample_audit.issues.size(), size_t(0));
+}
+
+// ===========================================================================
+// Real extracted localization subset integration
+// ===========================================================================
+void test_real_extracted_data() {
+  const std::string subset_path =
+      kRepoRoot + "/data/text/localization_extract_subset.compact.json";
+  const std::string subset_bytes = read_fixture_bytes(subset_path);
+  CHECK(!subset_bytes.empty());
+
+  const LocTable table =
+      LocTable::parse_compact_json(subset_bytes, subset_path);
+  CHECK_EQ(table.to_compact_json(), subset_bytes);
+  CHECK_EQ(table.default_language(), std::string("en"));
+  CHECK_EQ(table.entries().size(), size_t(39));
+  CHECK_EQ(table.languages().size(), size_t(15));
+  CHECK_EQ(join_lines(table.languages(), ","),
+           std::string("de,en,es,es-419,fr,it,ja,ko,pl,pt-BR,ru,th,tr,"
+                       "zh-Hans,zh-Hant"));
+  CHECK(table.fallbacks().empty());
+
+  size_t total_values = 0;
+  bool all_have_15 = true;
+  for (const auto& kv : table.entries()) {
+    total_values += kv.second.translations.size();
+    if (kv.second.translations.size() != 15) {
+      all_have_15 = false;
+    }
+  }
+  CHECK_EQ(total_values, size_t(585));
+  CHECK(all_have_15);
+  CHECK(table.to_json().find("\"format\": \"dg-loc\"") != std::string::npos);
+  const LocTable reparsed = LocTable::parse_json(table.to_json(), "reparsed");
+  CHECK(reparsed == table);
+  CHECK_EQ(reparsed.to_compact_json(), subset_bytes);
+
+  auto expect_text = [&](const char* key, const char* lang,
+                         const char* expected) {
+    const std::string* actual = table.find_translation(key, lang);
+    CHECK(actual != nullptr);
+    if (actual != nullptr) {
+      CHECK_EQ(*actual, std::string(expected));
+    }
+  };
+
+  // One real key (boot notice) across all 15 extracted languages.
+  const char* kStartup = "SYS_STARTUP.SYS_STARTUP_000";
+  expect_text(kStartup, "de", "Vertrag geschlossen.");
+  expect_text(kStartup, "en", "Pact sealed.");
+  expect_text(kStartup, "es", "Contrato cerrado.");
+  expect_text(kStartup, "es-419", "Pacto sellado.");
+  expect_text(kStartup, "fr", "Pacte conclu.");
+  expect_text(kStartup, "it", "Contratto stipulato.");
+  expect_text(kStartup, "ja", "契約成立。");
+  expect_text(kStartup, "ko", "계약 성립.");
+  expect_text(kStartup, "pl", "Umowa zawarta.");
+  expect_text(kStartup, "pt-BR", "Contrato firmado.");
+  expect_text(kStartup, "ru", "Контракт заключён.");
+  expect_text(kStartup, "th", "สัญญาเสร็จสมบูรณ์");
+  expect_text(kStartup, "tr", "Anlaşma tamam.");
+  expect_text(kStartup, "zh-Hans", "契约已成。");
+  expect_text(kStartup, "zh-Hant", "契約成立。");
+
+  // Language menu labels.
+  expect_text("SYS_05BTN_LNG.SYS_05BTN_LNG_000", "en", "English");
+  expect_text("SYS_05BTN_LNG.SYS_05BTN_LNG_010", "en", "日本語");
+  expect_text("SYS_05BTN_LNG.SYS_05BTN_LNG_020", "en", "简体中文");
+  expect_text("SYS_05BTN_LNG.SYS_05BTN_LNG_030", "en", "繁體中文");
+  expect_text("SYS_05BTN_LNG.SYS_05BTN_LNG_040", "en", "한국어");
+  expect_text("SYS_05BTN_LNG.SYS_05BTN_LNG_050", "en", "Русский");
+  expect_text("SYS_05BTN_LNG.SYS_05BTN_LNG_060", "en", "Français");
+  expect_text("SYS_05BTN_LNG.SYS_05BTN_LNG_070", "en", "Deutsch");
+  expect_text("SYS_05BTN_LNG.SYS_05BTN_LNG_080", "en",
+              "Español (España)");
+  expect_text("SYS_05BTN_LNG.SYS_05BTN_LNG_090", "en",
+              "Español (Latinoamérica)");
+  expect_text("SYS_05BTN_LNG.SYS_05BTN_LNG_100", "en", "Italiano");
+  expect_text("SYS_05BTN_LNG.SYS_05BTN_LNG_110", "en",
+              "Português (Brasil)");
+  expect_text("SYS_05BTN_LNG.SYS_05BTN_LNG_120", "en", "Polski");
+  expect_text("SYS_05BTN_LNG.SYS_05BTN_LNG_130", "en", "Türkçe");
+  expect_text("SYS_05BTN_LNG.SYS_05BTN_LNG_140", "en", "ไทย");
+
+  // Placeholder keys and trailing-whitespace / newline / quote anomalies.
+  expect_text("SYS_05BTN_MNU.SYS_05BTN_MNU_051", "en",
+              "Required Intoxication: {0}");
+  expect_text("SYS_05BTN_MNU.SYS_05BTN_MNU_051", "ja",
+              "必要酔い度：{0}");
+  expect_text("SYS_05BTN_MNU.SYS_05BTN_MNU_051", "de",
+              "Benötigter Trunkenheitsgrad: {0}");
+  expect_text("SYS_05BTN_TURN.SYS_05BTN_TURN_000", "fr", "Niveau {0}");
+  expect_text("SYS_05BTN_TURN.SYS_05BTN_TURN_010", "de", "Runde {0}");
+  expect_text("SYS_VERSION.SYS_VERSION_000", "en", "Ver.1.0.2");
+  expect_text("SYS_VERSION.SYS_VERSION_DEMO_000", "en", "DEMO");
+  expect_text("SYS_VERSION.SYS_VERSION_DEMO_000", "ja", "DEMO ");
+  expect_text(
+      "DEMO_LAST.DEMO_LAST_EXPLANATION", "en",
+      "Thank you for playing the demo.\nThe story ends here, but you can "
+      "keep toasting with Femme Soule.");
+  expect_text(
+      "DEMO_LAST.DEMO_LAST_EXPLANATION", "ja",
+      "デモ版をプレイいただきありがとうございます。\nストーリーは終わりです"
+      "がファムとの乾杯は続けられます。\n");
+  expect_text(
+      "SYS_00TRK.SYS_00TRK_01_02", "en",
+      "Light a fire to check the contents of a glass.\n30% chance to check "
+      "another random glass.");
+  expect_text(
+      "SYS_00TRK.SYS_00TRK_01_02", "ja",
+      "火をつけて、グラスひとつの中身を確認する\n30%の確率でランダムにもう"
+      "ひとつ確認する");
+  const std::string* select_ja = table.find_translation(
+      "SYS_SELECT.SYS_SELECT_DIFFICULTY_01_TEXT", "ja");
+  CHECK(select_ja != nullptr);
+  if (select_ja != nullptr) {
+    CHECK(!select_ja->empty());
+    CHECK_EQ(select_ja->back(), '\n');
+  }
+  const std::string* quote_ru = table.find_translation(
+      "BAR_F_START.BAR_F_START010_PHASE000_050", "ru");
+  CHECK(quote_ru != nullptr);
+  if (quote_ru != nullptr) {
+    CHECK(quote_ru->find("\"жить\"") != std::string::npos);
+  }
+
+  // Localizer: formatting, fallback selection, region truncation.
+  Localizer loc;
+  loc.load_compact_json_file(subset_path);
+  FormatArgs pos_args;
+  pos_args.add("42");
+  const FormatKeyResult formatted =
+      loc.format_key("SYS_05BTN_MNU.SYS_05BTN_MNU_051", pos_args, "ja");
+  CHECK(formatted.lookup.found);
+  CHECK_EQ(formatted.lookup.resolved_language, std::string("ja"));
+  CHECK(formatted.format.ok);
+  CHECK_EQ(formatted.format.text, std::string("必要酔い度：42"));
+  const FormatKeyResult missing_arg =
+      loc.format_key("SYS_05BTN_MNU.SYS_05BTN_MNU_051", FormatArgs(), "en");
+  CHECK(!missing_arg.format.ok);
+  CHECK(!missing_arg.format.errors.empty());
+  CHECK_EQ(missing_arg.format.text,
+           std::string("Required Intoxication: {0}"));
+
+  const LookupResult es_mx = loc.lookup(kStartup, "es-MX");
+  CHECK(es_mx.found);
+  CHECK_EQ(es_mx.requested_language, std::string("es-MX"));
+  CHECK_EQ(es_mx.resolved_language, std::string("es"));
+  CHECK_EQ(es_mx.fallback_index, size_t(1));
+  CHECK_EQ(es_mx.text, std::string("Contrato cerrado."));
+
+  const LookupResult es_es = loc.lookup(kStartup, "es-ES");
+  CHECK_EQ(es_es.resolved_language, std::string("es"));
+  CHECK_EQ(es_es.fallback_index, size_t(1));
+
+  const LookupResult zh_cn = loc.lookup(kStartup, "zh-Hans-CN");
+  CHECK_EQ(zh_cn.resolved_language, std::string("zh-Hans"));
+  CHECK_EQ(zh_cn.fallback_index, size_t(1));
+  CHECK_EQ(zh_cn.text, std::string("契约已成。"));
+
+  const LookupResult zh_tw = loc.lookup(kStartup, "zh-Hant-TW");
+  CHECK_EQ(zh_tw.resolved_language, std::string("zh-Hant"));
+  CHECK_EQ(zh_tw.fallback_index, size_t(1));
+  CHECK_EQ(zh_tw.text, std::string("契約成立。"));
+
+  const LookupResult pt_pt = loc.lookup(kStartup, "pt-PT");
+  CHECK_EQ(pt_pt.resolved_language, std::string("en"));
+  CHECK_EQ(pt_pt.fallback_index, size_t(2));
+  CHECK_EQ(pt_pt.text, std::string("Pact sealed."));
+
+  LocalizerOptions pt_options;
+  pt_options.fallbacks["pt-PT"] = std::vector<std::string>{"pt-BR"};
+  Localizer pt_loc(pt_options);
+  pt_loc.load_compact_json_file(subset_path);
+  const LookupResult pt_fallback = pt_loc.lookup(kStartup, "pt-PT");
+  CHECK(pt_fallback.found);
+  CHECK_EQ(pt_fallback.resolved_language, std::string("pt-BR"));
+  CHECK_EQ(pt_fallback.fallback_index, size_t(1));
+  CHECK_EQ(pt_fallback.text, std::string("Contrato firmado."));
+
+  // Partial translation patch: a key present only in en/ja falls back to the
+  // default language, while an exact language still resolves directly.
+  LocTable partial = table;
+  CHECK(partial.remove_key("SYS_VERSION.SYS_VERSION_000"));
+  partial.set_translation("SYS_VERSION.SYS_VERSION_000", "en", "Ver.1.0.2");
+  partial.set_translation("SYS_VERSION.SYS_VERSION_000", "ja", "Ver.1.0.2");
+  Localizer partial_loc;
+  partial_loc.add_table(partial);
+  const LookupResult fr_fallback =
+      partial_loc.lookup("SYS_VERSION.SYS_VERSION_000", "fr");
+  CHECK(fr_fallback.found);
+  CHECK_EQ(fr_fallback.resolved_language, std::string("en"));
+  CHECK_EQ(fr_fallback.fallback_index, size_t(1));
+  CHECK_EQ(fr_fallback.text, std::string("Ver.1.0.2"));
+  const LookupResult ja_exact =
+      partial_loc.lookup("SYS_VERSION.SYS_VERSION_000", "ja");
+  CHECK_EQ(ja_exact.resolved_language, std::string("ja"));
+  CHECK_EQ(ja_exact.fallback_index, size_t(0));
+
+  // Missing key handling and policies.
+  const LookupResult miss = loc.lookup("SYS_NOT_A_REAL_KEY", "ja");
+  CHECK(!miss.found);
+  CHECK_EQ(miss.text, std::string("SYS_NOT_A_REAL_KEY"));
+  CHECK_EQ(miss.resolved_language, std::string(""));
+  CHECK_EQ(miss.resolved_key, std::string("SYS_NOT_A_REAL_KEY"));
+  CHECK_EQ(loc.missing_keys().count("SYS_NOT_A_REAL_KEY"), size_t(1));
+  const FormatKeyResult miss_format =
+      loc.format_key("SYS_NOT_A_REAL_KEY", pos_args, "ja");
+  CHECK(!miss_format.lookup.found);
+  CHECK(miss_format.format.ok);
+  CHECK_EQ(miss_format.format.text, std::string("SYS_NOT_A_REAL_KEY"));
+
+  LocalizerOptions empty_options;
+  empty_options.missing_policy = MissingKeyPolicy::EmptyString;
+  empty_options.record_missing_keys = false;
+  Localizer empty_loc(empty_options);
+  empty_loc.load_compact_json_file(subset_path);
+  const LookupResult empty_miss = empty_loc.lookup("SYS_NOT_A_REAL_KEY", "ja");
+  CHECK(!empty_miss.found);
+  CHECK_EQ(empty_miss.text, std::string(""));
+  CHECK(empty_loc.missing_keys().empty());
+
+  // Unqualified keys used by boot/UI metadata resolve uniquely when enabled.
+  CHECK(!loc.has_key("SYS_STARTUP_000"));
+  LocalizerOptions bare_options;
+  bare_options.resolve_bare_keys = true;
+  Localizer bare(bare_options);
+  bare.load_compact_json_file(subset_path);
+  CHECK(bare.has_key("SYS_STARTUP_000"));
+  CHECK(bare.has_key("SYS_05BTN_LNG_020"));
+  CHECK(!bare.has_key("NOPE_NOT_A_KEY"));
+  const LookupResult bare_startup = bare.lookup("SYS_STARTUP_000", "en");
+  CHECK(bare_startup.found);
+  CHECK_EQ(bare_startup.key, std::string("SYS_STARTUP_000"));
+  CHECK_EQ(bare_startup.resolved_key,
+           std::string("SYS_STARTUP.SYS_STARTUP_000"));
+  CHECK_EQ(bare_startup.text, std::string("Pact sealed."));
+  const LookupResult bare_lng = bare.lookup("SYS_05BTN_LNG_020", "en");
+  CHECK_EQ(bare_lng.text, std::string("简体中文"));
+  CHECK_EQ(bare.lookup("SYS_05BTN.LNG_MISSING", "en").resolved_key,
+           std::string("SYS_05BTN.LNG_MISSING"));
+  const char* kAmbiguous = R"({
+    "format": "dg-loc",
+    "version": 1,
+    "default_language": "en",
+    "languages": ["en"],
+    "entries": {"A.DUP": {"en": "A"}, "B.DUP": {"en": "B"}}
+  })";
+  Localizer ambiguous(bare_options);
+  ambiguous.load_json(kAmbiguous, "ambiguous");
+  const LookupResult dup = ambiguous.lookup("DUP", "en");
+  CHECK(!dup.found);
+  CHECK_EQ(dup.resolved_key, std::string("DUP"));
+  CHECK_EQ(ambiguous.lookup("A.DUP", "en").text, std::string("A"));
+  CHECK_EQ(ambiguous.lookup("B.DUP", "en").text, std::string("B"));
+
+  // Real subset placeholder audit.
+  const PlaceholderAudit audit = audit_placeholders(table);
+  CHECK(audit.ok());
+  CHECK(audit.issues.empty());
+  CHECK_EQ(audit.keys_checked, size_t(39));
+  CHECK_EQ(audit.values_checked, size_t(585));
+  CHECK_EQ(audit.keys_with_placeholders, size_t(3));
+  CHECK_EQ(audit.placeholder_occurrences, size_t(45));
+  CHECK_EQ(audit.syntax_error_count, size_t(0));
+  CHECK_EQ(audit.mismatch_count, size_t(0));
+}
+
 void run_test(const char* name, void (*fn)()) {
   const int before_failures = g_failures;
   const int before_checks = g_checks;
@@ -1646,13 +2182,16 @@ int main() {
   run_test("loc_table_json", test_loc_table_json);
   run_test("loc_table_csv", test_loc_table_csv);
   run_test("loc_table_helpers", test_loc_table_helpers);
+  run_test("loc_table_compact", test_loc_table_compact);
   run_test("language_fallback", test_language_fallback);
   run_test("fallback_rules", test_fallback_rules);
   run_test("localizer_loading", test_localizer_loading);
   run_test("placeholder_format", test_placeholder_format);
+  run_test("placeholder_validation", test_placeholder_validation);
   run_test("line_wrap_latin", test_line_wrap_latin);
   run_test("line_wrap_cjk", test_line_wrap_cjk);
   run_test("fixture_integration", test_fixture_integration);
+  run_test("real_extracted_data", test_real_extracted_data);
   std::cout << "TOTAL: " << g_checks << " checks, " << g_failures
             << " failure(s)\n";
   return g_failures == 0 ? 0 : 1;
