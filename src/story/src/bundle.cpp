@@ -1700,7 +1700,7 @@ BundleReport verify_bundle_text_impl(std::string_view bundle_text,
         std::string prop_path;
         std::string history;
         std::string key;
-        std::string source;
+        std::string loc_source;
         std::string table = null_table;
         bool has_table = false;
         if (!read_int_field(ref, "export_index", export_index) ||
@@ -1735,7 +1735,7 @@ BundleReport verify_bundle_text_impl(std::string_view bundle_text,
           err(sid + ": localization_ref missing key");
           continue;
         }
-        if (!read_string_field(ref, "source_string", source)) {
+        if (!read_string_field(ref, "source_string", loc_source)) {
           err(sid + ": localization_ref missing source_string");
           continue;
         }
@@ -1743,7 +1743,7 @@ BundleReport verify_bundle_text_impl(std::string_view bundle_text,
           err(sid + ": StringTableEntry localization_ref missing table_id");
         }
         ++actual_loc[LocKey{static_cast<int>(export_index), prop_path,
-                            history, table, key, source}];
+                            history, table, key, loc_source}];
         ++script_loc_refs;
         const std::pair<bool, std::string> table_pair{
             has_table, has_table ? table : std::string()};
@@ -2002,10 +2002,11 @@ BundleReport verify_bundle_text_impl(std::string_view bundle_text,
         trace_hash_hex(report.forward.trace_hash) + " reverse=" +
         trace_hash_hex(report.reverse.trace_hash));
   }
-  if (kOracleTraceHash != 0 &&
-      report.forward.trace_hash != kOracleTraceHash) {
-    err("VM trace hash " + trace_hash_hex(report.forward.trace_hash) +
-        " != expected " + trace_hash_hex(kOracleTraceHash));
+  if constexpr (kOracleTraceHash != 0) {
+    if (report.forward.trace_hash != kOracleTraceHash) {
+      err("VM trace hash " + trace_hash_hex(report.forward.trace_hash) +
+          " != expected " + trace_hash_hex(kOracleTraceHash));
+    }
   }
 
   // ---- optional story_index.json verification ---------------------------

@@ -10,9 +10,9 @@
       "note": "Runtime input bindings, DS4/OpenOrbis mapping, deadzones and modifiers",
       "path": "data/config/input_map",
       "priority": 12,
-      "raw_size": 241039,
+      "raw_size": 255568,
       "residency": "resident",
-      "sha256": "921df85c01d7d4668b64dd7e9a536cd2a2bf80943e938363af91b0e05769e520",
+      "sha256": "7325183073d51c4aff0d45801d813f870d674fa25d15689745eb897036f18f3b",
       "source": "data/config/input_map.json",
       "type": "data"
     },
@@ -42,9 +42,9 @@
       "note": "Boot flow config: maps, languages, logo variants, timings, switches, events",
       "path": "data/config/boot_config",
       "priority": 0,
-      "raw_size": 25243,
+      "raw_size": 43321,
       "residency": "resident",
-      "sha256": "024c80ae72d6ee0a9e635c255418f9bfc6be3ff97d692f8294008ec2dcbf8f23",
+      "sha256": "79292385cd714a6988385a7e52bc5a276411196f9e15824049511c2e985750c2",
       "source": "data/config/boot_config.json",
       "type": "data"
     },
@@ -58,9 +58,9 @@
       "note": "DGRS envelope, save paths, settings/profile/challenge/system/achievements schemas and defaults",
       "path": "data/config/save_schema",
       "priority": 8,
-      "raw_size": 46310,
+      "raw_size": 49914,
       "residency": "resident",
-      "sha256": "569ae5e2b0a7297cbfa765773616a076e0b379bad3adafe72d356b132e63d7c9",
+      "sha256": "8b48817ed3b462fcf8281f791d86784580ce01d0220c468b50c8778d67a157b7",
       "source": "data/config/save_schema.json",
       "type": "data"
     },
@@ -76,7 +76,7 @@
       "priority": 96,
       "raw_size": 13496,
       "residency": "ondemand",
-      "sha256": "cdc5b9d2d66271606376060c10b17f93948fbc67aaa640feeabaf42084e50d31",
+      "sha256": "68c9660a3aa3d7363501da804d0f2fc787583a5f4fc07c2731d889ad22fcc358",
       "source": "data/config/replay_version.json",
       "type": "data"
     }

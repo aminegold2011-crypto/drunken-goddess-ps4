@@ -17,6 +17,7 @@ target_compile_features(test_text PRIVATE cxx_std_17)
 set_target_properties(test_text PROPERTIES CXX_EXTENSIONS OFF)
 target_compile_definitions(test_text PRIVATE
   DG_TEXT_FIXTURE_DIR="${CMAKE_CURRENT_SOURCE_DIR}/fixtures"
+  DG_TEXT_REPO_ROOT="${CMAKE_CURRENT_SOURCE_DIR}/../.."
 )
 if(TARGET dg_warnings)
   target_link_libraries(test_text PRIVATE dg_warnings)

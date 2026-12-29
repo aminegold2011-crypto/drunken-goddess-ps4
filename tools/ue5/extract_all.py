@@ -2,7 +2,9 @@
 """Full verified extraction runner for the shipped Windows UE5 build (task a13).
 
 Resolves every archive entry from the original Windows game cache and writes a
-deterministic extraction tree plus ``manifest.jsonl`` and ``summary.json``:
+deterministic extraction tree plus a split JSONL manifest
+(``manifest.part-NNN.jsonl``, line-boundary chunks of at most 4 MiB) and
+``summary.json``:
 
 * IoStore main container (TOC v8, ``PUKEY_GODDESS_SHOT_TRICK-Windows.utoc/.ucas``)
   - all 5,365 directory-index file entries (4,201 packages: 4,201
@@ -33,7 +35,10 @@ Verification performed for every extracted item:
 * All source containers are SHA-256 checked against the committed analysis
   artifacts before extraction.
 * Every extracted file gets SHA-256, SHA-1 (plaintext) and BLAKE3-256 hashes in
-  the deterministic manifest.
+  the deterministic manifest.  The manifest is split into deterministic
+  <=4 MiB line-boundary JSONL parts so publishing into the repository never
+  creates a file above the 5 MiB repository hygiene limit; concatenating the
+  parts in numeric order is byte-identical to the canonical manifest.
 
 A compatible Oodle runtime DLL is required; this tool does not redistribute
 Oodle binaries.  Optional native ``blake3`` acceleration is used when the
@@ -85,7 +90,10 @@ except Exception:  # pragma: no cover - depends on environment
 TOOL_NAME = "tools/ue5/extract_all.py"
 SUMMARY_SCHEMA = "dgps4-full-extraction-summary-v1"
 MANIFEST_SCHEMA = "dgps4-full-extraction-manifest-v1"
-MANIFEST_NAME = "manifest.jsonl"
+MANIFEST_NAME = "manifest.jsonl"  # logical/canonical concatenated name (not written)
+MANIFEST_PART_TEMPLATE = "manifest.part-{index:03d}.jsonl"
+MANIFEST_PART_GLOB = "manifest.part-*.jsonl"
+MANIFEST_MAX_PART_BYTES = 4 * 1024 * 1024  # 4 MiB, below the 5 MiB repo limit
 SUMMARY_NAME = "summary.json"
 
 DEFAULT_ORIGINAL = Path(r"C:\dgps4-cache\original")
@@ -158,6 +166,53 @@ def sha256_bytes(data: bytes) -> str:
 
 def json_line(obj: Dict[str, Any]) -> str:
     return json.dumps(obj, ensure_ascii=True, sort_keys=True, separators=(",", ":"))
+
+
+def build_manifest_parts(
+    records: Sequence[Dict[str, Any]],
+    max_part_bytes: int = MANIFEST_MAX_PART_BYTES,
+) -> Tuple[List[Dict[str, Any]], List[bytes]]:
+    """Split sorted manifest records into deterministic <=max_part_bytes chunks.
+
+    Chunks are cut only on line boundaries; a single record longer than the
+    limit is still emitted intact as its own part (with a size warning left to
+    callers).  Concatenating part bytes in numeric order reproduces the
+    canonical manifest JSONL byte-for-byte.
+    """
+    parts: List[Dict[str, Any]] = []
+    chunks: List[bytes] = []
+    current: List[bytes] = []
+    current_bytes = 0
+    current_records = 0
+
+    def flush() -> None:
+        nonlocal current, current_bytes, current_records
+        if not current:
+            return
+        data = b"".join(current)
+        index = len(parts)
+        parts.append(
+            {
+                "file": MANIFEST_PART_TEMPLATE.format(index=index),
+                "bytes": len(data),
+                "records": current_records,
+                "sha256": sha256_bytes(data),
+            }
+        )
+        chunks.append(data)
+        current = []
+        current_bytes = 0
+        current_records = 0
+
+    for rec in records:
+        line = (json_line(rec) + "\n").encode("utf-8")
+        if current and current_bytes + len(line) > max_part_bytes:
+            flush()
+        current.append(line)
+        current_bytes += len(line)
+        current_records += 1
+    flush()
+    return parts, chunks
 
 
 def safe_rel_path(rel_path: str, what: str = "path") -> str:
@@ -1120,9 +1175,19 @@ def run_extraction(args: argparse.Namespace) -> int:
     manifest_bytes = (
         "".join(json_line(rec) + "\n" for rec in manifest_records)
     ).encode("utf-8")
-    (out_dir / MANIFEST_NAME).write_bytes(manifest_bytes)
+    manifest_parts, manifest_chunks = build_manifest_parts(manifest_records)
+    for part, chunk in zip(manifest_parts, manifest_chunks):
+        (out_dir / part["file"]).write_bytes(chunk)
     manifest_info = {
-        "file": MANIFEST_NAME,
+        "file_pattern": MANIFEST_PART_GLOB.replace("*", "NNN"),
+        "parts": manifest_parts,
+        "split": {
+            "max_part_bytes": MANIFEST_MAX_PART_BYTES,
+            "rule": (
+                "line-boundary chunks; concatenating parts in numeric order is "
+                "byte-identical to the canonical manifest JSONL"
+            ),
+        },
         "schema": MANIFEST_SCHEMA,
         "records": len(manifest_records),
         "bytes": len(manifest_bytes),
@@ -1239,7 +1304,11 @@ def run_extraction(args: argparse.Namespace) -> int:
                 "1 global-container chunk named "
                 "<toc_index:04d>_<chunk_id>_<chunk_type>.bin"
             ),
-            MANIFEST_NAME: "deterministic JSONL manifest, one record per extracted file",
+            MANIFEST_PART_GLOB: (
+                "deterministic JSONL manifest split at 4 MiB line boundaries, one "
+                "record per line; concatenating parts in order reproduces the "
+                f"canonical {len(manifest_records):,}-record manifest"
+            ),
             SUMMARY_NAME: "this summary",
         },
         "inputs": {
@@ -1346,7 +1415,15 @@ def run_extraction(args: argparse.Namespace) -> int:
         publish_dir = publish_dir.resolve()
         publish_dir.mkdir(parents=True, exist_ok=True)
         if publish_dir != out_dir.resolve():
-            (publish_dir / MANIFEST_NAME).write_bytes(manifest_bytes)
+            # Remove the pre-q05 single manifest and stale parts before writing
+            # the current deterministic split set.
+            legacy_manifest = publish_dir / MANIFEST_NAME
+            if legacy_manifest.exists():
+                legacy_manifest.unlink()
+            for stale in publish_dir.glob(MANIFEST_PART_GLOB):
+                stale.unlink()
+            for part, chunk in zip(manifest_parts, manifest_chunks):
+                (publish_dir / part["file"]).write_bytes(chunk)
             (publish_dir / SUMMARY_NAME).write_bytes(summary_bytes)
 
     phase_times["manifest_summary_seconds"] = round(time.perf_counter() - t0, 3)
@@ -1357,7 +1434,8 @@ def run_extraction(args: argparse.Namespace) -> int:
     print(f"oodle_dll: {oodle_path.name} sha256={oodle_sha256} bytes={oodle_size}")
     print(f"out: {out_dir}")
     if publish_dir is not None:
-        print(f"published: {publish_dir / MANIFEST_NAME}")
+        for part in manifest_parts:
+            print(f"published: {publish_dir / part['file']}")
         print(f"published: {publish_dir / SUMMARY_NAME}")
     print(
         "pak: resolved={} extracted={} failed={} mismatches={} bytes={}".format(
@@ -1466,7 +1544,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
         default=None,
         help=(
             "optional directory (e.g. analysis/extraction) to receive byte-identical "
-            "manifest.jsonl and summary.json for committing"
+            "split manifest.part-*.jsonl files and summary.json for committing"
         ),
     )
     parser.add_argument(

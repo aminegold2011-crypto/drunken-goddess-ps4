@@ -206,7 +206,7 @@
     "migrations": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["settings_legacy_v1_to_v2", "newer_versions"],
+      "required": ["settings_legacy_v1_to_v2", "profile_v1_to_v2", "newer_versions"],
       "properties": {
         "settings_legacy_v1_to_v2": {
           "type": "object",
@@ -255,6 +255,53 @@
             "post_migration": { "type": "string", "minLength": 1 }
           }
         },
+        "profile_v1_to_v2": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "codec_kind",
+            "from_version",
+            "to_version",
+            "trigger",
+            "added_fields",
+            "preserved_fields",
+            "invalid_payload",
+            "post_migration"
+          ],
+          "properties": {
+            "codec_kind": { "const": "profile" },
+            "from_version": { "const": 1 },
+            "to_version": { "const": 2 },
+            "trigger": { "type": "string", "minLength": 1 },
+            "added_fields": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "gameLevel",
+                "levelWinCount",
+                "skillItemRanks",
+                "seenSkillRanks",
+                "bHasWonAgainstFam",
+                "bBarDrinkBonusPending",
+                "bFamRoomMorningTalkPending",
+                "bFamInRoom"
+              ],
+              "properties": {
+                "gameLevel": { "const": 0 },
+                "levelWinCount": { "const": 0 },
+                "skillItemRanks": { "type": "object", "maxProperties": 0 },
+                "seenSkillRanks": { "type": "object", "maxProperties": 0 },
+                "bHasWonAgainstFam": { "const": false },
+                "bBarDrinkBonusPending": { "const": false },
+                "bFamRoomMorningTalkPending": { "const": false },
+                "bFamInRoom": { "const": false }
+              }
+            },
+            "preserved_fields": { "type": "string", "minLength": 1 },
+            "invalid_payload": { "type": "string", "minLength": 1 },
+            "post_migration": { "type": "string", "minLength": 1 }
+          }
+        },
         "newer_versions": { "type": "string", "minLength": 1 }
       }
     },
@@ -290,8 +337,8 @@
         },
         "profile_fields": {
           "type": "array",
-          "minItems": 28,
-          "maxItems": 28,
+          "minItems": 36,
+          "maxItems": 36,
           "uniqueItems": true,
           "items": { "$ref": "#/$defs/field_key" }
         },
@@ -532,13 +579,13 @@
       ],
       "properties": {
         "kind": { "const": "profile" },
-        "schema_version": { "const": 1 },
+        "schema_version": { "const": 2 },
         "schema_version_field": { "const": "schemaVersion" },
         "schema_version_injected_by": { "type": "string", "minLength": 1 },
         "fields": {
           "type": "array",
-          "minItems": 28,
-          "maxItems": 28,
+          "minItems": 36,
+          "maxItems": 36,
           "items": { "$ref": "#/$defs/field" }
         },
         "search_fields": {
@@ -550,7 +597,7 @@
         "default_payload": {
           "type": "object",
           "required": ["schemaVersion"],
-          "properties": { "schemaVersion": { "const": 1 } }
+          "properties": { "schemaVersion": { "const": 2 } }
         },
         "provenance_note": { "type": "string", "minLength": 1 }
       }
