@@ -9,22 +9,25 @@
 namespace dg::platform::detail {
 namespace {
 
-// PS4 STUB window backend.
+// PS4 window backend (intentionally still a boundary stub after s03).
 //
 // On PS4 there is no desktop window in the Win32/X11 sense: the renderer layer
-// (OpenGNM/GCM or ps4-kit RADV/Vulkan, see c06/d04) owns the video output /
-// swapchain, and the input layer (c07/d07) owns DualShock 4 pad events.  This
-// stub keeps the Window abstraction usable in headless/CI builds and gives the
-// PS4 port a single place to attach those subsystems:
+// (native GNM or ps4-kit RADV/Vulkan, see c06/d04) owns the VideoOut/swapchain,
+// and the input layer (c07/d07) owns DualShock 4 pad events.  s03 implemented
+// the libkernel platform backends (time, threads, files, PRX loading, fatal
+// log) but deliberately left window/video/input wiring to those consumer
+// tasks.  This backend keeps the Window abstraction usable without a display
+// and gives the PS4 port a single place to attach those subsystems:
 //
-// TODO(d02/PS4): register with the video output backend created by c06/d04 and
-//   return its display/swapchain handle from nativeHandle().
-// TODO(d02/PS4): translate sceVideoOutSetFlipRate / vblank events into frame
-//   pacing and expose the current video mode dimensions from width()/height().
-// TODO(d02/PS4): feed pad/system events (PS button / quit request) from the
-//   input backend (c07/d07) into pollEvents().
-// TODO(d02/PS4): confirm how a homebrew application requests termination on the
-//   target firmware (c04/c12) and map it to requestClose()/CloseRequested.
+// TODO(c06/d04): register with the video output backend and return its
+//   display/swapchain handle from nativeHandle() (requires loading VideoOut
+//   through sceSysmoduleLoadModule in the renderer layer).
+// TODO(c06/d04): translate video flip/vblank events into frame pacing and
+//   expose the current video mode dimensions from width()/height().
+// TODO(c07/d07): feed pad/system events (PS button / quit request) from the
+//   input backend into pollEvents().
+// TODO(c04/c12): confirm how a homebrew application requests termination on
+//   the target firmware and map it to requestClose()/CloseRequested.
 class Ps4WindowBackend final : public WindowBackend {
  public:
   explicit Ps4WindowBackend(const WindowDesc& desc)

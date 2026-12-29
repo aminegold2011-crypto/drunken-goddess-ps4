@@ -1,8 +1,8 @@
 // Fatal error reporting hook.
 //
 // The default reporter writes "[FATAL] <message>" to stderr and calls the
-// platform diagnostic hook (OutputDebugStringA on Windows, syslog/stderr on
-// Linux, kernel log TODO on PS4), then aborts the process.  A custom handler
+// platform diagnostic hook (OutputDebugStringA on Windows, syslog on Linux,
+// sceKernelDebugOutText on PS4), then aborts the process.  A custom handler
 // replaces the default reporter; fatalError() still aborts after the handler
 // returns, so handlers must not rely on returning to continue execution.
 #pragma once
