@@ -11,7 +11,10 @@
 namespace dg::gameplay::bar_runtime {
 
 namespace bar = ::dg::gameplay::bar;
-namespace internal = ::dg::gameplay::bar_runtime::internal;
+// `internal` is the nested namespace dg::gameplay::bar_runtime::internal
+// declared by bar_runtime_internal.h / bar_runtime_parse_util.h; no namespace
+// alias is needed here (and MSVC rejects an alias that shadows the namespace
+// member of the same name with C2386).
 
 namespace {
 
