@@ -3,10 +3,14 @@
 //
 // Every field name below traces to task b08's original-build evidence
 // (analysis/gameplay/save_schema.json on branch agent-58/b08, commit
-// 3e8c286). Native UPROPERTY types, containers and numeric defaults were NOT
-// decoded by b08; clean-room JSON types are explicit choices documented (with
-// gaps marked unresolved) in docs/architecture/save_schema_evidence.md.
-// These files are NOT compatible with the original game's save format.
+// 3e8c286). Task b20 resolved the 39 b08 transient/runtime tokens using
+// native usmap reflection (BCS_SaveGame = 46 own UPROPERTYs), Blueprint
+// kismet and event-script consumers; the 8 new profile fields and the
+// v1->v2 migration come from that evidence (analysis/gameplay/
+// b20_token_evidence.json). Native UPROPERTY offsets/runtime defaults are
+// still undecoded; clean-room JSON types are explicit choices documented in
+// docs/architecture/save_schema_evidence.md. These files are NOT compatible
+// with the original game's save format.
 #pragma once
 
 #include <map>
@@ -21,7 +25,7 @@
 namespace dg {
 namespace save {
 
-constexpr int kProfileSchemaVersion = 1;
+constexpr int kProfileSchemaVersion = 2;
 constexpr int kChallengeSchemaVersion = 1;
 constexpr int kSystemSchemaVersion = 1;
 constexpr int kAchievementsSchemaVersion = 1;
@@ -113,6 +117,21 @@ struct ProfileSave {
     int player_level = 0;
     int total_xp = 0;
     double run_alcohol_consumed = 0.0;  // RunAlcoholConsumed (int32/float unresolved)
+
+    // --- b20 native-reflection confirmed BCS_SaveGame fields (schema v2) ---
+    // Native BCS_SaveGame: GameLevel int32, LevelWinCount int32,
+    // SkillItemRanks TMap<int32,int32>, SeenSkillRanks TMap<int32,int32>,
+    // bHasWonAgainstFam/bBarDrinkBonusPending/bFamRoomMorningTalkPending/
+    // bFamInRoom bool. Map keys are int32 IDs stored as canonical decimal
+    // string tokens (matching all other clean-room ID maps).
+    int game_level = 0;                    // GameLevel (mirror: CurrentGameLevel)
+    int level_win_count = 0;               // LevelWinCount (mirror: CurrentLevelWinCount)
+    std::map<std::string, int> skill_item_ranks;  // SkillItemRanks
+    std::map<std::string, int> seen_skill_ranks;  // SeenSkillRanks
+    bool has_won_against_fam = false;              // bHasWonAgainstFam
+    bool bar_drink_bonus_pending = false;          // bBarDrinkBonusPending
+    bool fam_room_morning_talk_pending = false;    // bFamRoomMorningTalkPending
+    bool fam_in_room = false;                      // bFamInRoom
 };
 
 bool operator==(const ProfileSave& a, const ProfileSave& b);

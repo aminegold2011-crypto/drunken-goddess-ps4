@@ -37,16 +37,19 @@ WORKFLOW_REL = Path(".github/workflows/build-ps4.yml")
 INSTALLER_REL = Path("scripts/ps4/ci/install-openorbis-ci.sh")
 BUILDER_REL = Path("scripts/ps4/ci/build-ps4-samples.sh")
 RUNTIME_BUILDER_REL = Path("scripts/ps4/ci/build-ps4-runtime.sh")
+CROSS_BUILDER_REL = Path("scripts/ps4/ci/build-ps4-cross-compile.sh")
+CROSS_AUDIT_REL = Path("scripts/ps4/ci/ps4_cross_compile_audit.py")
 PKGTOOL_COMPAT_REL = Path("scripts/ps4/ci/install-pkgtool-compat-ci.sh")
 ICON_SCRIPT_REL = Path("scripts/ps4/ci/make_ps4_icon.py")
-EXPECTED_JOBS = ("ps4-samples", "ps4-runtime")
+EXPECTED_JOBS = ("ps4-samples", "ps4-runtime", "ps4-cross-compile")
 EXPECTED_EXECUTED_SCRIPTS = (
     "scripts/ps4/ci/install-openorbis-ci.sh",
     "scripts/ps4/ci/build-ps4-samples.sh",
     "scripts/ps4/ci/build-ps4-runtime.sh",
+    "scripts/ps4/ci/build-ps4-cross-compile.sh",
     "scripts/ps4/ci/install-pkgtool-compat-ci.sh",
 )
-EXPECTED_ARTIFACT_PREFIXES = ("ps4-samples-", "ps4-runtime-")
+EXPECTED_ARTIFACT_PREFIXES = ("ps4-samples-", "ps4-runtime-", "ps4-cross-")
 LIBSSL11_URL = (
     "https://archive.ubuntu.com/ubuntu/pool/main/o/openssl/"
     "libssl1.1_1.1.0g-2ubuntu4_amd64.deb"
@@ -136,7 +139,13 @@ def validate(root: Path) -> list[str]:
                 errors.append(f"{INSTALLER_REL} default {var} does not match workflow ({val})")
         if root_dir not in inst:
             errors.append(f"{INSTALLER_REL} default OPENORBIS_ROOT does not match workflow")
-    for script_rel in (BUILDER_REL, RUNTIME_BUILDER_REL, ICON_SCRIPT_REL):
+    for script_rel in (
+        BUILDER_REL,
+        RUNTIME_BUILDER_REL,
+        CROSS_BUILDER_REL,
+        CROSS_AUDIT_REL,
+        ICON_SCRIPT_REL,
+    ):
         if not (root / script_rel).is_file():
             errors.append(f"missing builder script: {script_rel}")
 
@@ -251,6 +260,59 @@ def validate(root: Path) -> list[str]:
         for needle in ("scripts/ps4/build_pkg.py", "make_ps4_icon.py"):
             if needle not in runtime_text:
                 errors.append(f"{RUNTIME_BUILDER_REL} does not reference {needle}")
+
+    # Task s09: the cross-compile job must drive the matrix script through the
+    # PS4 toolchain file and audit every target's symbols/imports.
+    cross_script = root / CROSS_BUILDER_REL
+    if cross_script.is_file():
+        cross_text = cross_script.read_text(encoding="utf-8")
+        for needle in (
+            "cmake/toolchains/ps4.cmake",
+            "ps4_cross_compile_audit.py",
+            "DG_RENDER_PS4_GNM=OFF",
+            "DG_VIDEO_PS4_ORBIS=ON",
+            "summary.md",
+            "SHA256SUMS.txt",
+        ):
+            if needle not in cross_text:
+                errors.append(f"{CROSS_BUILDER_REL} does not reference {needle}")
+        for target in (
+            "dg_platform",
+            "dgpack",
+            "dg_text",
+            "dg_audio",
+            "dg_input",
+            "dg_save",
+            "dg_video",
+            "dg_core",
+            "dg_core_state",
+            "dg_boot_sequence",
+            "dg_story",
+            "dg_render",
+            "dg_avsync",
+            "dg_replay",
+            "dg_ui",
+            "dg_slice",
+            "dg_gameplay_data",
+            "dg_gameplay_rules",
+            "dg_bar_rules",
+            "drunken_goddess",
+            "dg_headless_loop",
+            "dg_replay_cli",
+            "dg_telemetry_demo",
+            "dg_vertical_slice",
+        ):
+            if f"\n{target}|" not in cross_text:
+                errors.append(f"{CROSS_BUILDER_REL} target matrix is missing {target}")
+    cross_job = jobs.get("ps4-cross-compile")
+    if isinstance(cross_job, dict):
+        cross_runs = [
+            str(step.get("run", ""))
+            for step in (cross_job.get("steps") or [])
+            if isinstance(step, dict)
+        ]
+        if not any("build-ps4-cross-compile.sh" in run for run in cross_runs):
+            errors.append("ps4-cross-compile job does not run build-ps4-cross-compile.sh")
 
     print(
         f"validate-workflow: checked {WORKFLOW_REL} "
