@@ -239,6 +239,10 @@ public:
   void setBusGain(BusId bus, float linearGain);
   float busGain(BusId bus) const noexcept;
   float baseBusGain(BusId bus) const noexcept;
+  // Bus mute (task s11 runtime integration): mute overrides gain without
+  // losing it and is preserved across duck-envelope updates.
+  void setBusMuted(BusId bus, bool muted);
+  bool busMuted(BusId bus) const noexcept;
   bool configureSePool(size_t capacity, size_t maxPerCue);
   size_t sePoolCapacity() const noexcept { return sePoolCapacity_; }
   size_t sePoolMaxPerCue() const noexcept { return sePoolMaxPerCue_; }
@@ -439,6 +443,7 @@ private:
   std::optional<VoiceData> voiceQueued_;
 
   std::array<float, kBusCount> busGain_{};
+  std::array<bool, kBusCount> busMuted_{};
   std::vector<DuckTrigger> duckTriggers_;
   std::array<DuckEnvelope, kBusCount> duckEnvelopes_{};
 
