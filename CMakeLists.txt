@@ -107,6 +107,8 @@ add_subdirectory(src/gameplay)
 add_subdirectory(src/ui)
 # r22 localization (<->) font atlas runtime integration; needs dg_text, dg_ui and dg_boot_sequence.
 add_subdirectory(src/loc_ui)
+# r17 scoring/difficulty/result-screen adapter; needs g02 dg_scoring and dg_ui.
+add_subdirectory(src/scoring_ui)
 add_subdirectory(src/slice)
 # r28 runtime persistence service over dg_save/dg_platform/dg_boot_sequence.
 add_subdirectory(src/persistence)
@@ -119,6 +121,7 @@ if(DG_BUILD_TESTS)
   add_subdirectory(tests/runtime)
   add_subdirectory(tests/slice)
   add_subdirectory(tests/gameplay)
+  add_subdirectory(tests/scoring_ui)
   add_subdirectory(tests/text)
   add_subdirectory(tests/loc_ui)
   add_subdirectory(tests/replay)
@@ -153,6 +156,7 @@ set(_dg_required_targets
   dg_scoring
   dg_fam_runtime
   dg_ui
+  dg_scoring_ui
   dg_slice
   drunken_goddess
   dg_headless_loop
@@ -190,6 +194,7 @@ if(DG_BUILD_TESTS)
     dg_gameplay_loader_tests
     dg_gameplay_rules_tests
     dg_scoring_tests
+    dg_scoring_ui_tests
     test_text
     dg_replay_tests
     dg_avsync_tests
