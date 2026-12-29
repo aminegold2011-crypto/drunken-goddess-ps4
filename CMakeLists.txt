@@ -84,6 +84,8 @@ unset(_dg_test_option)
 
 add_subdirectory(src/platform)
 add_subdirectory(src/assets)
+# d10 localization/text runtime (dependency-free C++17).
+add_subdirectory(src/text)
 add_subdirectory(src/audio)
 add_subdirectory(src/input)
 add_subdirectory(src/save)
@@ -91,6 +93,10 @@ add_subdirectory(src/video)
 
 add_subdirectory(src)
 add_subdirectory(src/render)
+# r09 A/V sync clock/scheduler; needs core_state, render, video, audio, platform.
+add_subdirectory(src/avsync)
+# r07 deterministic input replay + trace harness; needs core_state and input.
+add_subdirectory(src/replay)
 # d05 2D UI text/glyph atlas; must come after src/render so dg_ui can link dg_render.
 add_subdirectory(src/ui)
 add_subdirectory(src/slice)
@@ -104,6 +110,9 @@ if(DG_BUILD_TESTS)
   add_subdirectory(tests/video)
   add_subdirectory(tests/slice)
   add_subdirectory(tests/gameplay)
+  add_subdirectory(tests/text)
+  add_subdirectory(tests/replay)
+  add_subdirectory(tests/avsync)
 endif()
 
 message(STATUS "drunken_goddess ${PROJECT_VERSION}: cxx_std=${DG_CXX_STANDARD} target_ps4=${DG_TARGET_PS4} tests=${DG_BUILD_TESTS}")
