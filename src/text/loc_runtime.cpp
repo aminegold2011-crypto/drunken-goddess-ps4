@@ -53,6 +53,50 @@ void Localizer::add_table(const LocTable& table, DuplicatePolicy duplicates,
   // Merge into the localizer table. A table with duplicate default language
   // metadata is not an error: the localizer's default stays authoritative.
   table_.merge(table, duplicates, source);
+  bare_aliases_dirty_ = true;
+}
+
+bool Localizer::has_key(std::string_view key) const {
+  if (table_.has_key(key)) {
+    return true;
+  }
+  if (!options_.resolve_bare_keys) {
+    return false;
+  }
+  return table_.has_key(resolve_key(key));
+}
+
+void Localizer::rebuild_bare_aliases() const {
+  bare_aliases_.clear();
+  for (const auto& kv : table_.entries()) {
+    const std::string& full = kv.first;
+    const size_t dot = full.find('.');
+    if (dot == std::string::npos || dot + 1 >= full.size()) {
+      continue;
+    }
+    const std::string bare = full.substr(dot + 1);
+    auto inserted = bare_aliases_.emplace(bare, full);
+    if (!inserted.second) {
+      // Ambiguous bare suffix: disable resolution for this suffix.
+      inserted.first->second.clear();
+    }
+  }
+  bare_aliases_dirty_ = false;
+}
+
+std::string Localizer::resolve_key(std::string_view key) const {
+  if (!options_.resolve_bare_keys || key.empty() ||
+      key.find('.') != std::string_view::npos || table_.has_key(key)) {
+    return std::string(key);
+  }
+  if (bare_aliases_dirty_) {
+    rebuild_bare_aliases();
+  }
+  auto it = bare_aliases_.find(std::string(key));
+  if (it != bare_aliases_.end() && !it->second.empty()) {
+    return it->second;
+  }
+  return std::string(key);
 }
 
 void Localizer::load_json(std::string_view text, const std::string& source,
@@ -80,6 +124,19 @@ void Localizer::load_csv(std::string_view text, const std::string& source,
 void Localizer::load_json_file(const std::string& path,
                                DuplicatePolicy duplicates) {
   LocTable table = LocTable::load_json_file(path);
+  add_table(table, duplicates, path);
+}
+
+void Localizer::load_compact_json(std::string_view text,
+                                  const std::string& source,
+                                  DuplicatePolicy duplicates) {
+  LocTable table = LocTable::parse_compact_json(text, source);
+  add_table(table, duplicates, source);
+}
+
+void Localizer::load_compact_json_file(const std::string& path,
+                                       DuplicatePolicy duplicates) {
+  LocTable table = LocTable::load_compact_json_file(path);
   add_table(table, duplicates, path);
 }
 
@@ -159,6 +216,7 @@ LookupResult Localizer::lookup(std::string_view key,
                                std::string_view language) const {
   LookupResult result;
   result.key = std::string(key);
+  result.resolved_key = resolve_key(key);
   std::string requested_canonical;
   if (language.empty()) {
     result.requested_language = default_language();
@@ -170,7 +228,8 @@ LookupResult Localizer::lookup(std::string_view key,
 
   const std::vector<std::string> chain = lookup_chain(language);
   for (size_t i = 0; i < chain.size(); ++i) {
-    const std::string* text = table_.find_translation(key, chain[i]);
+    const std::string* text =
+        table_.find_translation(result.resolved_key, chain[i]);
     if (text != nullptr) {
       result.found = true;
       result.resolved_language = chain[i];
