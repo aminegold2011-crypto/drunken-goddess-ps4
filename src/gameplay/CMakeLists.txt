@@ -12,6 +12,21 @@ add_library(dg::gameplay::data ALIAS dg_gameplay_data)
 target_include_directories(dg_gameplay_data PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/..")
 target_link_libraries(dg_gameplay_data PUBLIC dg_warnings)
 
+# r16 bar/drink/skill-item integration adapter over g01 bar rules and the x05
+# runtime JSON datasets (dependency-free host/PS4).
+add_library(dg_bar_runtime STATIC
+  bar_runtime.cpp
+  bar_runtime_compare.cpp
+  bar_runtime_loader.cpp
+  bar_runtime_parse.cpp
+  bar_runtime_parse2.cpp
+  bar_runtime_parse3.cpp
+  bar_runtime_parse_util.cpp
+)
+add_library(dg::gameplay::bar_runtime ALIAS dg_bar_runtime)
+target_include_directories(dg_bar_runtime PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/..")
+target_link_libraries(dg_bar_runtime PUBLIC dg_bar_rules dg_gameplay_data dg_warnings)
+
 add_library(dg_gameplay_rules STATIC
   rules/rules.cpp
 )

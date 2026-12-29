@@ -165,6 +165,13 @@ if(NOT DG_TARGET_PS4)
   target_include_directories(dg_bar_rules_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
   target_link_libraries(dg_bar_rules_tests PRIVATE dg_bar_rules dg_warnings)
   add_test(NAME dg_bar_rules_tests COMMAND dg_bar_rules_tests)
+
+  add_executable(dg_bar_runtime_tests test_bar_runtime.cpp)
+  target_include_directories(dg_bar_runtime_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
+  target_link_libraries(dg_bar_runtime_tests PRIVATE dg_bar_runtime dg_warnings)
+  target_compile_definitions(dg_bar_runtime_tests PRIVATE
+    DG_GAMEPLAY_DATA_DIR="${CMAKE_SOURCE_DIR}/data/gameplay")
+  add_test(NAME dg_bar_runtime_tests COMMAND dg_bar_runtime_tests)
 endif()
 
 # g04 Fam character animation / trick sequence runtime (family + sequence
