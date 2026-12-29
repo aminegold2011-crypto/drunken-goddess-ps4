@@ -142,6 +142,7 @@ REQUIRED_MODULE_TESTS: Dict[str, Tuple[str, ...]] = {
         "gameplay.json",
         "gameplay.loader",
         "gameplay.rules",
+        "gameplay.session_controller",
         "gameplay.scoring",
         "gameplay.scoring_ui",
         "gameplay.search_runtime",
@@ -170,6 +171,10 @@ REQUIRED_MODULE_TESTS: Dict[str, Tuple[str, ...]] = {
         "vertical_slice_cli_golden",
         "vertical_slice_cli_null_backend",
         "vertical_slice_cli_null_audio",
+    ),
+    "bootslice": (
+        "dg_boot_slice_tests",
+        "boot_slice_cli_golden",
     ),
 }
 
