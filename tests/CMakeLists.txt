@@ -129,3 +129,24 @@ if(NOT DG_TARGET_PS4)
   target_link_libraries(dg_bar_rules_tests PRIVATE dg_bar_rules dg_warnings)
   add_test(NAME dg_bar_rules_tests COMMAND dg_bar_rules_tests)
 endif()
+
+# g04 Fam character animation / trick sequence runtime (family + sequence
+# player + trick cut-in reconstruction). Host media fixtures are synthetic
+# DGFV clips written to a temp directory during the test run.
+add_executable(dg_fam_runtime_tests
+  test_fam_runtime.cpp
+  test_fam_media.cpp
+  test_fam_sequence.cpp
+  test_framework.cpp
+)
+target_include_directories(dg_fam_runtime_tests PRIVATE
+  "${CMAKE_CURRENT_SOURCE_DIR}"
+  "${CMAKE_SOURCE_DIR}/src"
+)
+target_link_libraries(dg_fam_runtime_tests PRIVATE dg_fam_runtime dg_warnings)
+target_compile_definitions(dg_fam_runtime_tests PRIVATE
+  DG_FAM_MANIFEST_PATH="${CMAKE_SOURCE_DIR}/analysis/gameplay/fam_runtime_manifest.json"
+)
+if(NOT DG_TARGET_PS4)
+  add_test(NAME dg_fam_runtime_tests COMMAND dg_fam_runtime_tests)
+endif()

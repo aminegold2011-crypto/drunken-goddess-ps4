@@ -91,11 +91,13 @@ add_subdirectory(src/video)
 
 add_subdirectory(src)
 add_subdirectory(src/render)
+add_subdirectory(src/text)
+add_subdirectory(src/avsync)
+# r03 gameplay data loader + pure deterministic rules; g04 Fam sequence runtime.
+add_subdirectory(src/gameplay)
 # d05 2D UI text/glyph atlas; must come after src/render so dg_ui can link dg_render.
 add_subdirectory(src/ui)
 add_subdirectory(src/slice)
-# r03 gameplay data loader + pure deterministic rules.
-add_subdirectory(src/gameplay)
 
 if(DG_BUILD_TESTS)
   add_subdirectory(tests)
