@@ -11,7 +11,7 @@
 namespace dg::gameplay::bar_runtime {
 
 namespace bar = ::dg::gameplay::bar;
-namespace internal = ::dg::gameplay::bar_runtime::internal;
+namespace bar_internal = ::dg::gameplay::bar_runtime::internal;
 
 namespace {
 
@@ -29,17 +29,17 @@ bool fail(std::string* error, const std::string& message) {
 
 bool suffix_id(const std::string& asset, const std::string& what, int& out,
                std::string* error) {
-  if (!internal::asset_suffix_id(asset, out)) {
+  if (!bar_internal::asset_suffix_id(asset, out)) {
     return fail(error, "cross-check: cannot parse id from " + what + " '" +
                            asset + "'");
   }
   return true;
 }
 
-const internal::RawSkillEntry* find_skill_variant(
-    const std::vector<internal::RawSkillEntry>& items, int skill_id,
+const bar_internal::RawSkillEntry* find_skill_variant(
+    const std::vector<bar_internal::RawSkillEntry>& items, int skill_id,
     const std::string& variant) {
-  for (const internal::RawSkillEntry& item : items) {
+  for (const bar_internal::RawSkillEntry& item : items) {
     if (item.skill_id == skill_id && item.variant == variant) {
       return &item;
     }
@@ -47,15 +47,15 @@ const internal::RawSkillEntry* find_skill_variant(
   return nullptr;
 }
 
-bool validate_bar_skill_ref(const internal::RawBarSkillRef& ref,
+bool validate_bar_skill_ref(const bar_internal::RawBarSkillRef& ref,
                             const std::string& context,
-                            const std::vector<internal::RawSkillEntry>& items,
+                            const std::vector<bar_internal::RawSkillEntry>& items,
                             std::string* error) {
   if (ref.variant != "v2" && ref.variant != "legacy") {
     return fail(error, "cross-check: " + context +
                            " has invalid variant '" + ref.variant + "'");
   }
-  const internal::RawSkillEntry* item =
+  const bar_internal::RawSkillEntry* item =
       find_skill_variant(items, ref.skill_item_id, ref.variant);
   if (item == nullptr) {
     return fail(error, "cross-check: " + context +
@@ -74,15 +74,15 @@ bool validate_bar_skill_ref(const internal::RawBarSkillRef& ref,
 }
 
 bool validate_drink_record(
-    const internal::RawDrinkRecord& record, const std::string& context,
-    const std::map<int, const internal::RawDrink*>& drinks_by_id,
+    const bar_internal::RawDrinkRecord& record, const std::string& context,
+    const std::map<int, const bar_internal::RawDrink*>& drinks_by_id,
     std::string* error) {
   auto it = drinks_by_id.find(record.drink_id);
   if (it == drinks_by_id.end()) {
     return fail(error, "cross-check: " + context + " references unknown drink " +
                            std::to_string(record.drink_id));
   }
-  const internal::RawDrink& drink = *it->second;
+  const bar_internal::RawDrink& drink = *it->second;
   if (record.asset != drink.asset || record.id != drink.id ||
       record.drink_id != drink.drink_id ||
       record.alcohol != drink.alcohol ||
@@ -793,16 +793,16 @@ bool rebuild_bundle(const ParsedDatasets& parsed, BarDataBundle& bundle,
 
 bool load_bar_data(const std::string& data_dir, BarDataBundle& out,
                    std::string* error) {
-  internal::ParsedDatasets parsed;
+  bar_internal::ParsedDatasets parsed;
   std::string message;
-  if (!internal::parse_all_datasets(data_dir, parsed, &message)) {
+  if (!bar_internal::parse_all_datasets(data_dir, parsed, &message)) {
     if (error != nullptr) {
       *error = message;
     }
     return false;
   }
   BarDataBundle candidate;
-  if (!internal::rebuild_bundle(parsed, candidate, &message)) {
+  if (!bar_internal::rebuild_bundle(parsed, candidate, &message)) {
     if (error != nullptr) {
       *error = message;
     }
