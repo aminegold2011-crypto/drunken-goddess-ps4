@@ -36,6 +36,23 @@ PINNED_ACTIONS = {
 WORKFLOW_REL = Path(".github/workflows/build-ps4.yml")
 INSTALLER_REL = Path("scripts/ps4/ci/install-openorbis-ci.sh")
 BUILDER_REL = Path("scripts/ps4/ci/build-ps4-samples.sh")
+RUNTIME_BUILDER_REL = Path("scripts/ps4/ci/build-ps4-runtime.sh")
+PKGTOOL_COMPAT_REL = Path("scripts/ps4/ci/install-pkgtool-compat-ci.sh")
+ICON_SCRIPT_REL = Path("scripts/ps4/ci/make_ps4_icon.py")
+EXPECTED_JOBS = ("ps4-samples", "ps4-runtime")
+EXPECTED_EXECUTED_SCRIPTS = (
+    "scripts/ps4/ci/install-openorbis-ci.sh",
+    "scripts/ps4/ci/build-ps4-samples.sh",
+    "scripts/ps4/ci/build-ps4-runtime.sh",
+    "scripts/ps4/ci/install-pkgtool-compat-ci.sh",
+)
+EXPECTED_ARTIFACT_PREFIXES = ("ps4-samples-", "ps4-runtime-")
+LIBSSL11_URL = (
+    "https://archive.ubuntu.com/ubuntu/pool/main/o/openssl/"
+    "libssl1.1_1.1.0g-2ubuntu4_amd64.deb"
+)
+LIBSSL11_SHA256 = "82e424d50e144320319414a1964d3a980abde4bc39fc7d8c2885819328cb5cb4"
+LIBSSL11_ROOT = "/opt/pacbrew/ps4/libssl1.1"
 SHA40_RE = re.compile(r"^[a-f0-9]{40}$")
 
 
@@ -119,17 +136,46 @@ def validate(root: Path) -> list[str]:
                 errors.append(f"{INSTALLER_REL} default {var} does not match workflow ({val})")
         if root_dir not in inst:
             errors.append(f"{INSTALLER_REL} default OPENORBIS_ROOT does not match workflow")
-    if not (root / BUILDER_REL).is_file():
-        errors.append(f"missing builder script: {BUILDER_REL}")
+    for script_rel in (BUILDER_REL, RUNTIME_BUILDER_REL, ICON_SCRIPT_REL):
+        if not (root / script_rel).is_file():
+            errors.append(f"missing builder script: {script_rel}")
+
+    # PkgTool.Core on Ubuntu 22.04+/libssl3 needs a private libssl1.1. The
+    # workflow env and install script defaults must stay pinned together.
+    libssl_url = str(env.get("LIBSSL11_DEB_URL", ""))
+    libssl_sha = str(env.get("LIBSSL11_DEB_SHA256", ""))
+    libssl_root = str(env.get("LIBSSL11_ROOT", ""))
+    if libssl_url != LIBSSL11_URL:
+        errors.append(f"LIBSSL11_DEB_URL must stay pinned to {LIBSSL11_URL}, got {libssl_url!r}")
+    if libssl_sha != LIBSSL11_SHA256:
+        errors.append(f"LIBSSL11_DEB_SHA256 must stay pinned to {LIBSSL11_SHA256}, got {libssl_sha!r}")
+    if libssl_root != LIBSSL11_ROOT:
+        errors.append(f"LIBSSL11_ROOT must stay {LIBSSL11_ROOT}, got {libssl_root!r}")
+    compat = root / PKGTOOL_COMPAT_REL
+    if not compat.is_file():
+        errors.append(f"missing PkgTool.Core compat installer: {PKGTOOL_COMPAT_REL}")
+    else:
+        compat_text = compat.read_text(encoding="utf-8")
+        for var, val in (
+            ("LIBSSL11_DEB_URL", libssl_url),
+            ("LIBSSL11_DEB_SHA256", libssl_sha),
+            ("LIBSSL11_ROOT", libssl_root),
+        ):
+            if f'${{{var}:-{val}}}' not in compat_text:
+                errors.append(f"{PKGTOOL_COMPAT_REL} default {var} does not match workflow ({val})")
 
     # Jobs and steps.
     jobs = wf.get("jobs") or {}
     if not isinstance(jobs, dict) or not jobs:
         errors.append("workflow has no jobs")
         jobs = {}
+    for expected_job in EXPECTED_JOBS:
+        if expected_job not in jobs:
+            errors.append(f"workflow is missing expected job: {expected_job}")
     step_count = 0
     uses_seen: dict[str, int] = {}
     referenced_scripts: set[str] = set()
+    artifact_names: list[str] = []
     for job_id, job in jobs.items():
         if not isinstance(job, dict):
             errors.append(f"job {job_id} is not a mapping")
@@ -176,21 +222,35 @@ def validate(root: Path) -> list[str]:
                 if "\t" in run:
                     errors.append(f"step {step.get('name', idx)} run block contains a tab")
             if action_is_upload(step):
-                if step.get("with", {}).get("if-no-files-found") != "error":
+                upload_with = step.get("with", {})
+                if upload_with.get("if-no-files-found") != "error":
                     errors.append("upload-artifact step must set if-no-files-found: error")
-                retention = step.get("with", {}).get("retention-days")
+                retention = upload_with.get("retention-days")
                 if not isinstance(retention, int) or not (1 <= retention <= 90):
                     errors.append("upload-artifact retention-days must be within 1..90")
+                artifact_name = str(upload_with.get("name", ""))
+                artifact_names.append(artifact_name)
+                if "${{ env.PS4_OUT_DIR }}" not in str(upload_with.get("path", "")):
+                    errors.append(
+                        f"upload-artifact {artifact_name!r} must upload env.PS4_OUT_DIR"
+                    )
 
     for action in PINNED_ACTIONS:
         if action not in uses_seen:
             errors.append(f"workflow does not use expected pinned action: {action}")
-    for expected_script in (
-        "scripts/ps4/ci/install-openorbis-ci.sh",
-        "scripts/ps4/ci/build-ps4-samples.sh",
-    ):
+    for expected_script in EXPECTED_EXECUTED_SCRIPTS:
         if expected_script not in referenced_scripts:
             errors.append(f"workflow does not invoke expected script: {expected_script}")
+    for prefix in EXPECTED_ARTIFACT_PREFIXES:
+        if not any(name.startswith(prefix) for name in artifact_names):
+            errors.append(f"workflow does not upload expected artifact prefix: {prefix}")
+
+    runtime_script = root / RUNTIME_BUILDER_REL
+    if runtime_script.is_file():
+        runtime_text = runtime_script.read_text(encoding="utf-8")
+        for needle in ("scripts/ps4/build_pkg.py", "make_ps4_icon.py"):
+            if needle not in runtime_text:
+                errors.append(f"{RUNTIME_BUILDER_REL} does not reference {needle}")
 
     print(
         f"validate-workflow: checked {WORKFLOW_REL} "
