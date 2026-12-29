@@ -1,0 +1,54 @@
+# Original game dumps and large caches (never commit)
+original/
+dgps4-cache/
+*.rar
+*.zip
+*.7z
+*.tar
+*.gz
+*.ucas
+*.utoc
+*.pak
+*.exe
+*.dll
+*.pdb
+*.wem
+*.bnk
+*.mp4
+*.bk2
+*.usm
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.tga
+*.dds
+*.ttf
+*.otf
+*.ufont
+*.wav
+*.ogg
+*.mp3
+*.flac
+# Raw pre-decoded video frames / uncompressed frame containers (never commit)
+*.rgba
+*.dgfv
+*.yuv
+*.nv12
+*.p010
+
+# Build outputs / Python caches
+__pycache__/
+*.pyc
+.pytest_cache/
+build/
+dist/
+out/
+.vs/
+.idea/
+
+# Agent runtime state
+.agent/
+**/.agent/
+*.part
