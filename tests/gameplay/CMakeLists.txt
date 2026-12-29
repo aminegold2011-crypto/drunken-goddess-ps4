@@ -48,16 +48,50 @@ add_executable(dg_search_collection_tests
 target_include_directories(dg_search_collection_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/..")
 target_link_libraries(dg_search_collection_tests PRIVATE dg_search_collection dg_warnings)
 
+# r18 search-mode/collection runtime adapter tests (requires dg_save from root).
+if(TARGET dg_search_runtime)
+  add_executable(dg_search_runtime_tests test_search_runtime.cpp)
+  target_include_directories(dg_search_runtime_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/..")
+  target_link_libraries(dg_search_runtime_tests PRIVATE dg_search_runtime dg_save dg_warnings)
+  if(TARGET dg_persistence)
+    target_link_libraries(dg_search_runtime_tests PRIVATE dg_persistence)
+    target_compile_definitions(dg_search_runtime_tests PRIVATE DG_R18_HAVE_PERSISTENCE=1)
+  endif()
+endif()
+
 # g02 scoring, difficulty and result-screen logic tests.
 add_executable(dg_scoring_tests
   test_scoring.cpp)
 target_include_directories(dg_scoring_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/..")
 target_link_libraries(dg_scoring_tests PRIVATE dg_scoring dg_warnings)
 
+# r15 main-game session controller tests (b05 evidence tables, state flows,
+# bust/game-over/ending branches, deterministic full-round scenario).
+if(TARGET dg_gameplay_session)
+  add_executable(dg_gameplay_session_tests
+    test_main_game_session_evidence.cpp
+    test_main_game_session_flow.cpp
+    test_main_game_session_results.cpp
+    test_main_game_session_scenario.cpp)
+  target_include_directories(dg_gameplay_session_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/..")
+  target_compile_definitions(dg_gameplay_session_tests PRIVATE
+    "DG_R15_STATE_MACHINE_JSON=\"${CMAKE_CURRENT_SOURCE_DIR}/../../analysis/gameplay/state_machine.json\"")
+  target_link_libraries(dg_gameplay_session_tests PRIVATE
+    dg_gameplay_session
+    dg_gameplay_data
+    dg_warnings)
+endif()
+
 if(NOT DG_TARGET_PS4)
   add_test(NAME gameplay.json COMMAND dg_gameplay_json_tests)
   add_test(NAME gameplay.loader COMMAND dg_gameplay_loader_tests)
   add_test(NAME gameplay.rules COMMAND dg_gameplay_rules_tests)
   add_test(NAME gameplay.search_collection COMMAND dg_search_collection_tests)
+  if(TARGET dg_search_runtime_tests)
+    add_test(NAME gameplay.search_runtime COMMAND dg_search_runtime_tests)
+  endif()
   add_test(NAME gameplay.scoring COMMAND dg_scoring_tests)
+  if(TARGET dg_gameplay_session_tests)
+    add_test(NAME gameplay.session_controller COMMAND dg_gameplay_session_tests)
+  endif()
 endif()

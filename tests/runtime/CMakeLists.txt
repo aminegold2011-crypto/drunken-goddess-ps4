@@ -68,6 +68,7 @@ add_executable(dg_runtime_tests
   runtime_tests.cpp
   service_tests.cpp
   audio_tests.cpp
+  av_runtime_tests.cpp
 )
 target_link_libraries(dg_runtime_tests PRIVATE
   dg_runtime dg_avsync dg_video dg_render dg_text dg::audio dg::platform

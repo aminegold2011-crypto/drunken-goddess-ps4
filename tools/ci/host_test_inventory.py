@@ -142,10 +142,19 @@ REQUIRED_MODULE_TESTS: Dict[str, Tuple[str, ...]] = {
         "gameplay.json",
         "gameplay.loader",
         "gameplay.rules",
+        "gameplay.session_controller",
         "gameplay.scoring",
         "gameplay.scoring_ui",
+        "gameplay.search_runtime",
         "dg_bar_rules_tests",
+        "dg_bar_runtime_tests",
         "dg_fam_runtime_tests",
+    ),
+    "event_runtime": (
+        "event_runtime.conditions",
+        "event_runtime.router",
+        "event_runtime.vm",
+        "dg_event_runtime_tests.all",
     ),
     "replay": (
         "dg_replay_tests",
@@ -156,11 +165,16 @@ REQUIRED_MODULE_TESTS: Dict[str, Tuple[str, ...]] = {
     ),
     "avsync": ("dg_avsync_tests",),
     "settings_ui": ("dg_settings_ui_tests",),
+    "ps4_app": ("dg_ps4_app_tests",),
     "runtime": (
         "dg_vertical_slice_tests",
         "vertical_slice_cli_golden",
         "vertical_slice_cli_null_backend",
         "vertical_slice_cli_null_audio",
+    ),
+    "bootslice": (
+        "dg_boot_slice_tests",
+        "boot_slice_cli_golden",
     ),
 }
 

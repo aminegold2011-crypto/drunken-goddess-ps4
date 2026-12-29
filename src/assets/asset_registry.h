@@ -410,6 +410,13 @@ class AssetRegistry {
   uint32_t stream_chunk_count(std::string_view id) const;
   Status stream_chunk(std::string_view id, uint32_t chunk_index,
                       std::vector<uint8_t>& out);
+  // Allocation-free variant of stream_chunk(): copies the chunk into a caller
+  // buffer. Fails with InvalidArgument when capacity is too small (the required
+  // size is not exposed on error; callers size the buffer from chunk_size /
+  // metadata) and updates the same stream_reads / stream_bytes statistics.
+  Status stream_chunk_into(std::string_view id, uint32_t chunk_index,
+                           uint8_t* dst, size_t capacity,
+                           size_t* out_size = nullptr);
 
   CacheStats stats() const;
   void reset_stats();

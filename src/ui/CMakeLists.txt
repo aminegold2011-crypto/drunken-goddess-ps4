@@ -64,6 +64,9 @@ set(DG_UI_SOURCES
     runtime/ui_layout_engine.cpp
     runtime/ui_screen_runtime.cpp
     runtime/ui_screen_renderer.cpp
+    screens/x07_bundle.cpp
+    screens/ui_bindings.cpp
+    screens/screen_manager.cpp
 )
 if(NOT DG_UI_TARGET_PS4)
     # Host-only system font discovery (uses std::filesystem). PS4 builds load
