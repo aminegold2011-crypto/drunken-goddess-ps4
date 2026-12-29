@@ -32,16 +32,23 @@ CPP_SOURCES = [
     "deadzone.cpp",
     "input_manager.cpp",
     "mappings.cpp",
-    # ps4_input.cpp includes <orbis/Pad.h>; host runs resolve it against
-    # tests/input/fake_orbis and link tests/input/fake_sce_pad.cpp.
+    # ps4_input.cpp, ps4_user_service_sce.cpp and ps4_runtime_input_sce.cpp
+    # include <orbis/Pad.h> / <orbis/UserService.h>; host runs resolve them
+    # against tests/input/fake_orbis and link fake_sce_pad.cpp /
+    # fake_sce_user_service.cpp.
     "ps4_input.cpp",
     "ps4_input_core.cpp",
+    "ps4_input_integration.cpp",
     "ps4_pad_hook.cpp",
+    "ps4_runtime_input_sce.cpp",
+    "ps4_user_service.cpp",
+    "ps4_user_service_sce.cpp",
     "raw_input.cpp",
     "scripted_backend.cpp",
 ]
 TEST_SOURCES = [
     "fake_sce_pad.cpp",
+    "fake_sce_user_service.cpp",
     "test_deadzone.cpp",
     "test_gamepad.cpp",
     "test_keyboard.cpp",
@@ -49,6 +56,7 @@ TEST_SOURCES = [
     "test_manifest.cpp",
     "test_ps4_hook.cpp",
     "test_ps4_input.cpp",
+    "test_ps4_integration.cpp",
     "test_scripted.cpp",
 ]
 
