@@ -1,8 +1,12 @@
 # Drunken Goddess Reflux — PS4 renderer plan
 
-**Task:** `c06` (agent-23) · **Status:** design accepted for bring-up; prototype M0
-verified on host; M1+ scoped and not yet executed on PS4 hardware.
-**Last updated:** 2026-12-29.
+**Task:** `c06` (agent-23), updated by `s06` (agent-16) · **Status:** design
+accepted for bring-up; M0 prototype verified on host; `s06` implemented the PS4
+GNM backend behind `dg::render::RenderBackend` and verified PS4-target
+compilation + ELF linking (OpenGNM `orbis` + OpenOrbis v0.5.4 + clang 20.1.8);
+PSBC `.sb` generation and execution on PS4 hardware are still pending (see
+section 8.4 and 9.4).
+**Last updated:** 2026-12-29 (s06 update).
 
 Status labels used throughout:
 
@@ -540,6 +544,49 @@ clang++ -std=c++17 -fsyntax-only -DDG_PS4_GNM=1 -I <opengnm>/include `
   -I src/render/ps4 src/render/ps4/gnm_backend.cpp
 ```
 
+### 8.4 s06 verified PS4 cross-build (GNM backend + `dg_ps4_firstlight`)
+
+Unlike the c06 research notes above, `s06` executed the full OpenGNM Orbis
+build, PS4-target compilation of the backend and driver, ELF linking and
+`create-fself` packaging on the Windows host using LLVM/clang 20.1.8
+(`--target=x86_64-pc-freebsd12-elf`), OpenOrbis PS4 Toolchain v0.5.4 and
+OpenGNM @ `4b295ca54c82c83acf308d1c646a2dfa9ae57350`. No PS4 console was
+available, so the ELF was not executed.
+
+* OpenGNM Orbis library: 27 C sources from `opengnm/Makefile` compiled with
+  `-DOPENGNM_ORBIS` and archived into `libopengnm.a` (441,330 B, SHA-256
+  `aa10553906212523455af9ba6e71298b171080e96167e995e0d3ee09e4cd51e0`).
+* Backend/driver objects compiled with clang++ (`-std=c++17 -O2 -fPIC
+  -funwind-tables -D_DEFAULT_SOURCE=1 -D__ORBIS__=1 -DDG_PS4_GNM=1`):
+  `ps4_gnm_backend.cpp` (39,696 B), `ps4_gnm_device_ps4.cpp` (47,440 B),
+  `gnm_videoout_ps4.cpp` (5,336 B), `ps4_vulkan_hooks.cpp` (1,000 B),
+  `ps4_firstlight_main.cpp` (7,832 B), plus `renderer.cpp`, `image_io.cpp`,
+  `null_backend.cpp`, `software_backend.cpp`.
+* Link: `ld.lld ... -m elf_x86_64 -pie --script link.x --eh-frame-hdr -lc
+  -lkernel -lSceGnmDriver -lSceVideoOut -lc++ -lopengnm crt1.o` produced
+  `dg_ps4_firstlight.elf` (2,005,616 B, SHA-256
+  `118d24fd65bde2f289ee1deb356a5c25988b6d3eb4b46a496233e05afbcb936b`;
+  `DT_NEEDED`: `libkernel.so`, `libSceGnmDriver.so`, `libSceVideoOut.so`).
+  `create-fself` produced `dg_ps4_firstlight.oelf` (2,085,584 B) and
+  `eboot.bin` (1,429,040 B, SHA-256
+  `800d833586bb053c3e055921a7cc5a0221c1fe19bd9075ae980de9536fffa7ce`,
+  magic `4f 15 3d 1d`).
+* CMake path: `-DDG_TARGET_PS4=ON` with `-DDG_OPENGNM_INCLUDE_DIR`,
+  `-DDG_OPENORBIS_INCLUDE_DIR`, `-DDG_OPENGNM_LIBRARY` selects the real
+  sources in `src/render/CMakeLists.txt` and builds `dg_render` +
+  `dg_ps4_firstlight`. Verified end-to-end with Ninja using
+  `-DCMAKE_SYSTEM_NAME=Generic` + `-nostdlib -fuse-ld=lld` flags (ELF 2,005,920
+  B, SHA-256 `d57d0091b5687c4475f4e783adc2685323e8ad4ddd2710721dd3a5bf70617b24`).
+* Shaders: all 9 GLSL sources compile to SPIR-V with glslang 16.7.0.
+  `compile_shaders.py` now includes `dg_2d.vert/frag` and appends PSBC `-4`
+  (PS4 base, default) or `-n` (Neo) because PSBC defaults to PS5/GFX10.3.
+  `.sb` generation is still pending (no `psbc` binary built locally).
+
+Exact commands, SHA-256 values, the full `sce*` API split (37 resolved inside
+`libopengnm.a`, 14 direct firmware imports from our device objects, 21 more
+pulled in from OpenGNM members) and the pending hardware run checklist are in
+`src/render/ps4/README.md` and `reports/tasks/s06.md`.
+
 ---
 
 ## 9. Prototype plan and status
@@ -574,6 +621,24 @@ clang++ -std=c++17 -fsyntax-only -DDG_PS4_GNM=1 -I <opengnm>/include `
 | `scripts/compile_shaders.py` | GLSL→SPIR-V→PSBC build | tested with glslang (7 `.spv`); PSBC step printed/skipped (no PSBC) |
 | `CMakeLists.txt`, `README.md` | build + instructions | CMake/Ninja host build verified |
 
+The c06 prototype target remains isolated and still builds/runs PASS (10
+checks, hash `0x945eafb44e6ba8ad`). The production PS4 backend delivered by
+`s06` is a separate set of files compiled into `dg_render` (see 9.4).
+
+### 9.4 s06 PS4 GNM backend files and status
+
+| Path | Role | Status (`s06`) |
+| --- | --- | --- |
+| `src/render/ps4/ps4_gnm_device.h` | host-compilable `Ps4GnmDevice` boundary, config/draw/upload structs, pure helpers | compiled + unit-tested on host (GCC 14.2, Clang 20.1); compiled for PS4 target |
+| `src/render/ps4/ps4_gnm_backend.h/.cpp` | `Ps4GnmBackend : RenderBackend` (all 17 methods), `createPs4GnmBackendWithDevice`, PS4 `createPs4GcmBackend` | 408 host checks pass; compiled for PS4 target; linked into ELF |
+| `src/render/ps4/ps4_gnm_device_ps4.h/.cpp` | real OpenGNM/OpenOrbis device (VideoOut, tiled RTs, clear, fetch shader, 2D pipeline, textures, blend/sampler) + nullptr host stub | host stub tested; PS4 target compiled (47,440 B object) + linked; **not run on console** |
+| `src/render/ps4/gnm_videoout_ps4.cpp` | VideoOut open/tiled registration/flip-event wait | PS4 target compiled (5,336 B) + linked |
+| `src/render/ps4/ps4_firstlight_main.cpp` | `dg_ps4_firstlight`: clear + RGB triangle frames via `Renderer(Ps4Gcm)` | PS4 target compiled (7,832 B) + linked; ELF 2,005,616 B; `eboot.bin` packaged; **not run** |
+| `src/render/ps4/shaders/dg_2d.vert.glsl`, `dg_2d.frag.glsl` | GNM 2D shader pair (3 vertex buffers, sampler at PS user data 0) | SPIR-V verified (`dg_2d.vert` 952 B, `dg_2d.frag` 692 B); `.sb` pending PSBC |
+| `src/render/ps4/scripts/compile_shaders.py` | adds `dg_2d.*` + `--ps4-target base\|neo` (`-4`/`-n`) | `--print-only` verified (5 PSBC commands with `-4`); `.sb` pending |
+| `src/render/CMakeLists.txt` | host/PS4 source selection + options + `dg_ps4_firstlight` target | host build + tests verified; PS4 CMake build verified with `CMAKE_SYSTEM_NAME=Generic` |
+| `tests/render/test_ps4_gnm_backend.cpp` | 408-check fake-device test suite, CTest `ps4_gnm_backend_host` | PASS with GCC 14.2 and Clang 20.1 |
+
 ### 9.3 Milestones
 
 | Milestone | Scope | Exit criteria | Blockers |
@@ -584,6 +649,17 @@ clang++ -std=c++17 -fsyntax-only -DDG_PS4_GNM=1 -I <opengnm>/include `
 | **M3** RADV Vulkan backend | Build ps4-kit (clang 21, libc++ 21, Mesa 26.0.8 + 37 patches) on Linux/WSL2; implement `VulkanRenderer` over `ps4_vk_wsi` using the canonical SPIR-V; swapchain min 3 images; clear + textured triangle + UI pipelines | Same scene through `--backend vulkan` on a real PS4, 60 Hz pacing (`PresentStats`), matches golden within tolerance | Linux build host + PS4; disk/time for Mesa build |
 | **M4** Renderer foundations | Depth-stencil, render graph/passes, mesh buffers, BC1/BC3/BC7 textures, mip chains/samplers, sRGB/linear pipeline, triple-buffer overlap and non-blocking `end_frame` | 3D test scene with depth + compressed textures at stable frame rate on RADV; GNM parity for clear/triangle/UI | M3; asset format decisions (IoStore/UE5 extraction owned by other tasks) |
 | **M5** Engine integration | Feed extracted game content through `IRenderer`, GPU profiling, vkd3d only if needed, PS4 optimization (Jaguar SIMD/thread budget) | Real game scene rendered on PS4 | M4 + asset pipeline |
+
+**s06 progress (2026-12-29):** the M1 toolchain/compile/link prerequisites are
+verified on the Windows host (OpenGNM Orbis library, PS4-target compile of the
+backend/device/VideoOut/driver, ELF link + `create-fself`, CMake selection).
+The M2 shared backend logic (texture create/update/destroy, pipeline state
+mapping, CPU NDC transform + 32-byte vertex packing, blend/sampler mapping,
+resize, stats) is implemented and host-tested through a fake device; the real
+device implements clear, texture upload and the 2D textured/tinted triangle
+draw. Remaining for the M1/M2 exit criteria: generate PSBC `.sb` shader
+binaries, stage them under `/app0/assets/shaders`, and run the packaged ELF on
+a PS4 console for visual/hardware confirmation.
 
 ---
 
@@ -616,32 +692,52 @@ the triangle interpolates red/orange/yellow-ish from vertex colours
   emits the PSBC commands.
 * Host stub exercising the factory/init failure path (`--backend gnm`).
 
-**What is explicitly NOT yet proven for M1 (must be resolved on a Linux host
-with PS4 access):**
+**s06 update (RenderBackend + first-light driver):** the production path is
+now `dg::render::Renderer` (`BackendKind::Ps4Gcm`) -> `Ps4GnmBackend` ->
+`Ps4GnmDevice` (OpenGNM + OpenOrbis), exercised by the `dg_ps4_firstlight`
+executable (`src/render/ps4/ps4_firstlight_main.cpp`). It clears to
+`(16,32,64,255)` and draws one RGBA-coloured textured triangle per frame for
+two 1920x1080 frames by default, printing
+`first-light: RESULT PASS`; exit codes 0/1/2/3 are success/usage/init/frame
+failure. `clear.frag.sb`, `dg_2d.vert.sb` and `dg_2d.frag.sb` are expected
+under `$DG_PS4_SHADER_DIR` (default `/app0/assets/shaders`). Both this driver
+and the c06 `gnm_backend.cpp` remain available; the c06 prototype is isolated
+and still runs on the host software backend.
 
-1. Build OpenGNM `orbis` + PSBC and emit `.sb` from the SPIR-V 1.0 outputs;
-   confirm PSBC accepts them and that `sceGnmShaderBinaryGetMetadata` accepts
-   the resulting `.sb`.
-2. Compile `gnm_backend.cpp` + `gnm_videoout_ps4.cpp` against OpenOrbis
-   headers; fix any C++/OpenOrbis header friction (our host syntax check
-   covers OpenGNM headers, not OpenOrbis).
-3. Link with `crt1.o`, `libc++`/`libc++abi` or a C-only launcher; entry point
-   (`main` vs OpenOrbis `_start` conventions), `sceKernel` thread setup.
-4. Runtime API checks: `sceGnmSubmitAndFlipCommandBuffers` flip argument
-   conventions, `sceGnmSubmitDone` after a flip wait, whether `clear.frag.sb`
-   expects the CB at PS user data slot 0 (freegnm precedent), and whether
-   `sceGnmDrawCmdSetRenderTarget` + viewport needs an explicit initial
-   hardware state beyond `sceGnmDrawCmdInitDefaultHardwareState`.
-5. Colour: confirm whether `R8G8B8A8_SRGB` + `A8B8G8R8_SRGB` shifts values;
-   if so evaluate `R8G8B8A8_UNORM` target (6.3).
-6. Package with `create-fself`/`create-gp4`/`PkgTool.Core` (or FTP) including
-   `tri_static.*.sb` and `clear.frag.sb` under `/app0/assets/shaders`, and
-   `InitDesc::shader_dir` pointing there.
+**What is explicitly NOT yet proven for M1 (c06 list, status updated by
+s06):**
 
-**Why it is scoped rather than proven:** this agent has no WSL2 distribution,
-no OpenOrbis/PSBC build, and no PS4 console. Every M1 software-side
-prerequisite that *could* be verified here is verified (section 2.2); the
-rest requires the Linux+PS4 environment described in section 8.
+1. **Partly resolved (s06):** the OpenGNM `orbis` library was built and the
+   backend/device linked against it. Still pending: build PSBC and emit
+   `clear.frag.sb`, `dg_2d.vert.sb`, `dg_2d.frag.sb` (and `tri_static.*.sb`
+   for the c06 path), and confirm `sceGnmShaderBinaryGetMetadata` accepts
+   them.
+2. **Resolved (s06):** `ps4_gnm_backend.cpp`, `ps4_gnm_device_ps4.cpp`,
+   `gnm_videoout_ps4.cpp` and `ps4_firstlight_main.cpp` compile for PS4 with
+   clang 20.1.8 against OpenOrbis v0.5.4 headers and OpenGNM headers. (The
+   c06 `gnm_backend.cpp` was not rebuilt for PS4 in s06.)
+3. **Resolved (s06):** linked with `crt1.o`, `-lc++`, OpenOrbis `link.x` and
+   `libopengnm.a`; `create-fself` produced `eboot.bin`. Runtime entry/thread
+   setup is still unexecuted on hardware.
+4. Runtime API checks (pending hardware): `sceGnmSubmitAndFlipCommandBuffers`
+   flip argument conventions, `sceGnmSubmitDone` after a flip wait, whether
+   `clear.frag.sb` expects the CB at PS user data slot 0 (freegnm precedent),
+   whether the 2D shaders' fetch-shader/user-data layout matches PSBC output,
+   and whether `sceGnmDrawCmdSetRenderTarget` + viewport needs an explicit
+   initial hardware state beyond `sceGnmDrawCmdInitDefaultHardwareState`.
+5. Colour (pending hardware): confirm whether `R8G8B8A8_SRGB` +
+   `A8B8G8R8_SRGB` shifts values; if so evaluate `R8G8B8A8_UNORM` target (6.3).
+6. **Partly resolved (s06):** `create-fself` packaging is verified; staging
+   the `.sb` files under `/app0/assets/shaders` with `create-gp4`/FTP and
+   running `dg_ps4_firstlight` on a PS4 with capture confirmation is pending.
+
+**Why hardware proof is still scoped rather than proven:** this Windows agent
+has no PS4 console/emulator and no built PSBC. Everything that could be
+verified without a console or PSBC is verified: host tests (408 + 468 checks),
+SPIR-V compilation of all 9 shaders, OpenGNM Orbis library build, PS4-target
+compilation, ELF link, `create-fself`, and the CMake PS4 source-selection
+build. The remaining steps need a PSBC build (Linux/CI) and a console-attached
+run.
 
 ---
 
@@ -652,10 +748,10 @@ rest requires the Linux+PS4 environment described in section 8.
 | ps4-kit/Mesa patch churn (37 patches, active repo) | Build breaks or rendering regressions when updating | Pin commit `a591304`; keep per-patch inventory; test `RADV_PS4_RASTER=0` A/B; independent GNM fallback remains |
 | RADV performance on 1.6 GHz Jaguar (draw-call / barrier overhead) | Frame misses 33 ms budget | Benchmark early (M4); use dynamic state, bindless where available, minimize render passes; M1/M2 gives a baseline |
 | OpenGNM host tests not fully green (4 failing suites) | Generic backend less trustworthy for host validation of GNM logic | Use host only for API/type checks and PM4 unit tests; rely on hardware tests for correctness; report upstream |
-| PSBC build/toolchain friction (vendored Mesa, mako, GNU make) | M1/M2 shader pipeline blocked | Build on Linux/WSL2; PSBC CLI is simple; fallback: ask a Linux peer / CI runner |
+| PSBC build/toolchain friction (vendored Mesa, mako, GNU make) | M1/M2 shader pipeline blocked | Build on Linux/WSL2; PSBC CLI is simple; `compile_shaders.py` now passes PS4 target `-4`/`-n` (default PSBC is PS5/GFX10.3); fallback: ask a Linux peer / CI runner |
 | sRGB RT vs pass-through golden mismatch | M1 golden comparison false negative | Judge layout first; compare UNORM vs SRGB targets (6.3) |
 | Viewport Y sign on GNM | Upside-down triangle | Parameterize `scale.y` sign; verify on first hardware run |
-| No PS4 hardware on Windows agents | M1–M3 cannot complete on agent-23 alone | Hand off to a Linux/CI runner or a console-attached agent; this plan + source is the handoff |
+| No PS4 hardware on Windows agents | M1–M3 cannot complete on agent-23 alone | Hand off to a Linux/CI runner or a console-attached agent; `s06` already verified PS4-target compile/link + `create-fself`, leaving PSBC `.sb` generation and a console run |
 | Hand-rolled GNM pipeline breadth | If RADV fails, GNM path needs much more work (textures, depth, meshes) | Keep GNM scope to first-light + simple 2D fallback until RADV is proven; only then decide how far to grow GNM |
 | vkd3d LGPL-2.1 if adopted | Licence obligations / static linking review | Only add on a concrete D3D12 workload; legal review before shipping |
 | UE5 asset formats (IoStore, Oodle, material graphs) | Renderer cannot show game content until assets are decoded | Out of scope for c06; renderer API accepts RGBA8/BCn textures and mesh buffers from the asset pipeline tasks |

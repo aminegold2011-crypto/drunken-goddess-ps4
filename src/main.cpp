@@ -3,12 +3,15 @@
 #include <memory>
 #include <string>
 #include <string_view>
+#include <utility>
 #include <vector>
 
 #include "core/cli.h"
 #include "core/log.h"
 #include "core/selftest.h"
+#include "core/telemetry.h"
 #include "core/version.h"
+#include "platform/platform.h"
 
 namespace {
 
@@ -64,6 +67,7 @@ int main(int argc, char** argv) {
   }
 
   auto logger = std::make_shared<dg::core::Logger>(options.log_level);
+  const dg::core::LogSink stderr_sink = dg::core::make_stderr_sink();
   if (!options.log_file.empty()) {
     auto file = std::make_shared<std::ofstream>(options.log_file, std::ios::out | std::ios::app);
     if (!*file) {
@@ -75,9 +79,38 @@ int main(int argc, char** argv) {
       stream_sink(record);
     });
   } else {
-    logger->add_sink(dg::core::make_stderr_sink());
+    logger->add_sink(stderr_sink);
+  }
+
+  std::unique_ptr<dg::core::Telemetry> telemetry;
+  if (options.telemetry_enabled) {
+    dg::core::TelemetryConfig telemetry_config;
+    telemetry_config.log_file_path = options.telemetry_file.empty()
+                                         ? dg::core::default_telemetry_log_path()
+                                         : options.telemetry_file;
+    telemetry = std::make_unique<dg::core::Telemetry>(std::move(telemetry_config));
+    telemetry->attach_to_logger(*logger);
+    // Echo telemetry milestones/events to stderr; reuse the logger's stderr
+    // sink when possible so both streams share one serialization mutex.
+    telemetry->set_echo_sink(options.log_file.empty() ? stderr_sink : dg::core::make_stderr_sink());
+    telemetry->install_fatal_handler();
   }
   dg::core::set_default_logger(logger);
+
+  if (telemetry) {
+    if (!telemetry->log_file_open()) {
+      dg::core::log_warn("telemetry", "cannot open telemetry log file: " +
+                                           telemetry->last_file_error());
+    }
+    telemetry->milestone(dg::core::StartupMilestone::ProcessStart);
+  }
+
+  std::string platform_error;
+  if (!dg::platform::initialize(&platform_error)) {
+    dg::core::log_warn("platform", "platform initialize failed: " + platform_error);
+  } else if (telemetry) {
+    telemetry->milestone(dg::core::StartupMilestone::PlatformReady);
+  }
 
   dg::core::log_info("app", "drunken_goddess " + dg::core::version_string() + " starting");
   dg::core::log_debug("app", "debug logging enabled");
@@ -87,5 +120,16 @@ int main(int argc, char** argv) {
   }
   dg::core::log_info("app", "runtime skeleton ready (no game content loaded)");
   dg::core::log_info("app", "startup complete");
+  if (telemetry) {
+    telemetry->milestone(dg::core::StartupMilestone::StartupComplete);
+    telemetry->flush();
+  }
+
+  dg::platform::shutdown();
+  if (telemetry) {
+    logger->clear_sinks();
+    telemetry->uninstall_fatal_handler();
+    telemetry.reset();
+  }
   return 0;
 }
