@@ -388,8 +388,10 @@ for name in dg_ps4_firstlight dg_ps4_ui2d; do
     done
     "$READELF_BIN" --dyn-syms -W "$(native "$elf")" > "$OUT_DIR/$name.readelf-dynsyms.txt" \
         || die "readelf --dyn-syms failed on $elf"
+    # Drop the nameless null symbol (index 0, Ndx=UND) so imports.txt only
+    # lists real undefined symbols.
     grep ' UND ' "$OUT_DIR/$name.readelf-dynsyms.txt" \
-        | awk '{print $NF}' | LC_ALL=C sort -u > "$OUT_DIR/$name.imports.txt"
+        | awk '$NF != "UND" {print $NF}' | LC_ALL=C sort -u > "$OUT_DIR/$name.imports.txt"
     sce_count="$(grep -c '^sce' "$OUT_DIR/$name.imports.txt" || true)"
     [[ "$sce_count" -ge 30 ]] || die "$name has only $sce_count sce* imports (expected >= 30)"
     for sym in \
