@@ -62,3 +62,21 @@ with:
 ```sh
 python3 tests/assets/test_build_manifest.py -v
 ```
+
+## Audio converter (`convert_audio.py`)
+
+Task `x02`: converts e03's decoded WAVs into raw PCM s16le runtime payloads
+(cache only) and emits metadata-only `analysis/audio/audio_fragment.json`
+(890 game entries, streaming BGM/long Voice, ondemand SE/short Voice/ME):
+
+```sh
+python tools/assets/convert_audio.py
+python tests/assets/test_convert_audio.py -v
+python tools/assets/build_manifest.py \
+  --fragment analysis/audio/audio_fragment.json \
+  --out /tmp/dg_x02_check/manifest.json --verify --json
+```
+
+Conversion rules, path/cue mapping, loop/priority/residency policy, pack
+budgets, exclusions and reproduce commands are documented in
+[`docs/audio/audio_conversion.md`](../../docs/audio/audio_conversion.md).
