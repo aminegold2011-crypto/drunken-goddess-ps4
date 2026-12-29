@@ -1,5 +1,8 @@
 #include "dg/audio/audio_types.hpp"
 
+// <cstdlib> must precede <cmath> for OpenOrbis's libc++/musl headers: their
+// <cmath> does `using ::abs;` but musl's <math.h> does not declare abs().
+#include <cstdlib>
 #include <cmath>
 
 namespace dg::audio {

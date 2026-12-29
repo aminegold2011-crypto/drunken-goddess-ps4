@@ -1,8 +1,13 @@
-# Renderer API, host backends and PS4 hook plan
+# Renderer API, host backends and PS4 backend
 
 Status: host implementation complete and verified on GCC 14.2 and Clang 20.1
-(Windows). PS4 GCM and PS4 Vulkan backends are **hooks only** in this branch;
-they are not built or run against PS4 SDKs on the Windows host.
+(Windows). Since task `s06`, `BackendKind::Ps4Gcm` is backed by the real
+OpenGNM/OpenOrbis GNM implementation (`Ps4GnmBackend` + `Ps4GnmDevice`); its
+shared logic is host-tested with a fake device, and PS4-target compilation +
+ELF linking were verified with clang 20.1.8 and OpenOrbis v0.5.4. It has not
+been executed on PS4 hardware yet (PSBC `.sb` generation also pending). The
+Vulkan backend (`BackendKind::Ps4Vulkan`) remains a hook stub returning
+`nullptr`.
 
 ## 1. Scope and design goals
 
@@ -35,10 +40,17 @@ later without changing the handle/lifecycle model.
 | `src/render/null_backend.cpp` | Null tracking backend |
 | `src/render/software_backend.cpp` | CPU rasterizer backend |
 | `src/render/image_io.h/.cpp` | PPM P6 and minimal RGBA8 PNG encoders |
-| `src/render/ps4/ps4_gcm_hooks.h/.cpp` | PS4 GNM/GCM hook contract + host stub |
+| `src/render/ps4/ps4_gcm_hooks.h/.cpp` | PS4 GNM/GCM hook contract + host stub (host builds only) |
 | `src/render/ps4/ps4_vulkan_hooks.h/.cpp` | PS4 Vulkan hook contract + host stub |
-| `src/render/CMakeLists.txt` | `dg_render` static library target |
+| `src/render/ps4/ps4_gnm_device.h` | Host-compilable `Ps4GnmDevice` boundary, upload/draw structs, pure mapping/packing helpers |
+| `src/render/ps4/ps4_gnm_backend.h/.cpp` | `Ps4GnmBackend : RenderBackend` (full contract, handles, stats, NDC transform, upload prep); defines PS4 `createPs4GcmBackend()` under `DG_PS4_GNM` |
+| `src/render/ps4/ps4_gnm_device_ps4.h/.cpp` | Real OpenGNM/OpenOrbis GNM device (`DG_PS4_GNM=1`), nullptr stub on host |
+| `src/render/ps4/gnm_videoout_ps4.cpp` | VideoOut open/tiled buffers/flip-event shim (PS4 build only) |
+| `src/render/ps4/ps4_firstlight_main.cpp` | `dg_ps4_firstlight` clear + triangle frame driver (PS4 build only) |
+| `src/render/ps4/shaders/dg_2d.{vert,frag}.glsl` | GNM 2D shader pair (NDC position/UV/colour -> sampled texture * vertex colour) |
+| `src/render/CMakeLists.txt` | `dg_render` static library target, host/PS4 source selection |
 | `tests/render/test_renderer.cpp` | Host unit/integration tests + golden frame tests |
+| `tests/render/test_ps4_gnm_backend.cpp` | Fake-device host tests for the PS4 GNM backend (408 checks) |
 | `tests/render/golden/*.ppm` | Golden reference frames (synthetic P6 screenshots) |
 | `scripts/build_render_host.ps1/.sh` | Configure + build + CTest helpers |
 
@@ -253,6 +265,16 @@ ctest --test-dir build/render-host --output-on-failure
     `saveScreenshot` Auto/explicit formats and error paths, and byte-exact
     comparison against the three committed golden PPM fixtures.
 
+`dg_ps4_gnm_tests` (CTest `ps4_gnm_backend_host`) runs 408 checks against
+`Ps4GnmBackend` using a fake recording `Ps4GnmDevice` with failure injection:
+pure helpers (blend/sampler/pipeline mapping, pixel→NDC, vertex packing, RGBA8
+upload prep), factory/capabilities/init/shutdown/reinit, texture
+create/update/destroy (zero-fill, RGB8 expansion, validation, device failure),
+pipeline validation, frame begin/end/device-failure handling, draw
+validation/NDC packing/fallback texture, capture delegation, and resize
+(same-size, real, failure/teardown). Both GCC 14.2 and Clang 20.1 builds pass
+all 32 CTest tests.
+
 Golden fixtures (synthetic, derived from these tests; regenerate with
 `dg_render_tests --emit-golden tests/render/golden` only when the rasterizer
 contract intentionally changes):
@@ -272,17 +294,30 @@ builds produced byte-identical PPM and PNG outputs.
 
 - `RenderBackend` (`src/render/backend.h`) is the complete backend surface: 17
   virtual methods covering lifecycle, resize, textures, pipelines, frames,
-  draws, capture and stats. Both host backends implement exactly this surface,
-  proving it is sufficient for a real backend.
-- `createPs4GcmBackend()` (`src/render/ps4/ps4_gcm_hooks.cpp`) and
-  `createPs4VulkanBackend()` (`src/render/ps4/ps4_vulkan_hooks.cpp`) are host
-  stubs returning `nullptr`. `Renderer::initialize` with `BackendKind::Ps4Gcm`
-  or `BackendKind::Ps4Vulkan` fails with an error naming the hook file.
-- Each hook header documents the expected API-to-GPU mapping.
-- **Not done here:** no PS4 SDK (OpenOrbis/OpenGNM/ps4-kit) is installed on
-  this Windows host and no PS4 hardware test was run. The choice between GCM
-  and Vulkan depends on tasks `c01`, `c02`, `c06` and the PS4 toolchain CI
-  (`c11`).
+  draws, capture and stats. The null, software and PS4 GNM backends implement
+  exactly this surface.
+- **PS4 GNM (task `s06`):** `Ps4GnmBackend` (`src/render/ps4/ps4_gnm_backend.cpp`)
+  implements the full contract behind `BackendKind::Ps4Gcm` on top of the
+  `Ps4GnmDevice` boundary (`src/render/ps4/ps4_gnm_device.h`). Host builds
+  compile the shared backend + nullptr device stub and keep
+  `createPs4GcmBackend()` in `ps4_gcm_hooks.cpp` returning `nullptr`. PS4 builds
+  (`DG_TARGET_PS4` or `CMAKE_SYSTEM_NAME == Orbis`, with `DG_RENDER_PS4_GNM=ON`
+  by default) omit `ps4_gcm_hooks.cpp`, define `DG_PS4_GNM=1`, compile
+  `ps4_gnm_device_ps4.cpp` + `gnm_videoout_ps4.cpp`, define
+  `createPs4GcmBackend()` in `ps4_gnm_backend.cpp`, link OpenGNM +
+  `SceGnmDriver` + `SceVideoOut`, and add the `dg_ps4_firstlight` executable.
+- `createPs4VulkanBackend()` (`src/render/ps4/ps4_vulkan_hooks.cpp`) remains a
+  stub returning `nullptr` on all builds; `Ps4Vulkan` initialization fails with
+  the hook error naming that file. Each hook header documents the expected
+  API-to-GPU mapping.
+- **Verified vs pending:** shared PS4 GNM logic is host-tested (408 checks);
+  PS4-target compile, ELF link and `create-fself` packaging passed with clang
+  20.1.8 + OpenOrbis v0.5.4 + OpenGNM `orbis`; 9/9 shaders compile to SPIR-V.
+  Not yet done: PSBC `.sb` generation (no `psbc` binary locally), staging
+  shader assets under `/app0/assets/shaders`, and execution/visual confirmation
+  on PS4 hardware. The RADV Vulkan path (M3) stays future work. Exact commands,
+  hashes and the `sce*` API/import list are in `src/render/ps4/README.md` and
+  `reports/tasks/s06.md`.
 
 ### Integration mechanics (compile-time selection)
 
@@ -315,6 +350,40 @@ builds produced byte-identical PPM and PNG outputs.
 | `resize` | Recreate display/render targets between frames; 2D targets need no depth. |
 | `captureFrame` | Debug readback of render target/display buffer into linear RGBA8 (GPU wait + transfer); `supports_capture=true` only if readback is enabled in the backend. |
 | `stats` | Fill `RenderStats` from backend counters; `fragments` may remain 0 (GPU does not report shaded fragments). |
+
+**As implemented in `s06`** (`src/render/ps4/ps4_gnm_backend.cpp` +
+`ps4_gnm_device_ps4.cpp`), notable details relative to the planning table
+above:
+
+* Render targets are two tiled `R8G8B8A8_SRGB` color targets (double-buffered)
+  allocated via `sceGnmRtCreateColorTarget` + `sceGnmDirectMemoryAllocate`
+  (surface chosen by `sceGpaFindOptimalSurface`), scanned out through VideoOut
+  as tiled `A8B8G8R8_SRGB`; the clear is an embedded fullscreen VS +
+  `clear.frag.sb` + 16-byte PS constant buffer at PS user data slot 0.
+* Textures are `GnmTexture` with `GNM_FMT_R8G8B8A8_UNORM` (texels already in
+  the canonical RGBA8 value space; no CPU-side sRGB conversion), created via
+  `sceGnmCreateTexture` + direct memory. `RGB8` is expanded to opaque RGBA8 on
+  the CPU; handle 0 maps to a device 1×1 white fallback texture.
+* Vertex positions are transformed to canonical NDC on the CPU
+  (`x = 2x/w-1`, `y = 2y/h-1`, `y = -1` top, positive viewport `scale.y`);
+  the 2D VS has no constant buffer. Batches are 32-byte `Gnm2DVertex`
+  (`pos.xy, uv.xy, rgba`) uploaded to 3 vertex buffers
+  (`R32G32_FLOAT`@0, `R32G32_FLOAT`@8, `R32G32B32A32_FLOAT`@16), with a
+  fetch shader generated via `sceGnmFetchShaderCalcSize` /
+  `sceGnmCreateFetchShader` from the `.sb` input semantic tables.
+* `createPipeline` maps `BlendMode`/`FilterMode`/`WrapMode` to GNM blend
+  control (`Alpha` = `DST_PLUS_SRC`/`SRC_ALPHA`/`ONE_MINUS_SRC_ALPHA`, separate
+  alpha `ONE`/`ONE_MINUS_SRC_ALPHA`), sampler state (point/bilinear,
+  clamp-last-texel/wrap) and primitive setup; draw submissions use
+  `sceGnmDrawCmdDrawIndexAuto(3)` in one command buffer per frame, submitted
+  with `sceGnmSubmitAndFlipCommandBuffers` + flip-event wait +
+  `sceGnmSubmitDone`.
+* `captureFrame` remains unsupported (`supports_capture=false`, returns false).
+  `resize` recreates targets/display buffers between frames; `initialize`
+  rejects `msaa_samples != 1` (MSAA render targets not implemented); VideoOut
+  flip rate is set to 60 Hz (`sceVideoOutSetFlipRate(handle, 0)`).
+* `endFrame` always closes the active frame even if the device submit fails;
+  `stats().frame_index` advances only on success.
 
 ### Mapping: PS4 Vulkan (ps4-kit / RADV route per `c01`/`c06`)
 
