@@ -24,8 +24,16 @@ endif()
 # Telemetry uses d02 paths/threading/timer primitives.
 target_link_libraries(dg_core PUBLIC dg_warnings dg_platform)
 
-add_executable(drunken_goddess main.cpp)
-target_link_libraries(drunken_goddess PRIVATE dg_core)
+add_executable(drunken_goddess)
+if(DG_TARGET_PS4)
+  # s12: PS4 entry point driving the runtime facade + concrete PS4 ports.
+  # Host builds keep the original main.cpp CLI executable.
+  target_sources(drunken_goddess PRIVATE ps4_app/ps4_entry.cpp)
+  target_link_libraries(drunken_goddess PRIVATE dg_ps4_app dg_core)
+else()
+  target_sources(drunken_goddess PRIVATE main.cpp)
+  target_link_libraries(drunken_goddess PRIVATE dg_core)
+endif()
 
 if(DG_TARGET_PS4)
   # PS4 integration hooks: an OpenOrbis/ps4-kit linker script and SDK

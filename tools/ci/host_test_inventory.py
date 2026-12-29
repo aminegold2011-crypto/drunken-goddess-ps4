@@ -165,6 +165,7 @@ REQUIRED_MODULE_TESTS: Dict[str, Tuple[str, ...]] = {
     ),
     "avsync": ("dg_avsync_tests",),
     "settings_ui": ("dg_settings_ui_tests",),
+    "ps4_app": ("dg_ps4_app_tests",),
     "runtime": (
         "dg_vertical_slice_tests",
         "vertical_slice_cli_golden",

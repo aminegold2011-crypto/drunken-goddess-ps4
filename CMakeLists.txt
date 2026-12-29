@@ -118,6 +118,8 @@ add_subdirectory(src/persistence)
 add_subdirectory(src/settings_ui)
 # r12 real-data boot-to-title runtime slice over converted datasets.
 add_subdirectory(src/bootslice)
+# s12 PS4 runtime entry facade (host-testable) + concrete PS4 runtime ports.
+add_subdirectory(src/ps4_app)
 
 if(DG_BUILD_TESTS)
   add_subdirectory(tests)
@@ -137,6 +139,8 @@ if(DG_BUILD_TESTS)
   # r23 settings/pause menu controller + screen definition tests.
   add_subdirectory(tests/settings_ui)
   add_subdirectory(tests/bootslice)
+  # s12 PS4 runtime entry facade state-machine tests (host only).
+  add_subdirectory(tests/ps4_app)
 endif()
 
 # ---------------------------------------------------------------------------
@@ -176,6 +180,7 @@ set(_dg_required_targets
   dg_slice
   dg_boot_slice
   dg_boot_slice_cli
+  dg_ps4_app
   drunken_goddess
   dg_headless_loop
   dg_telemetry_demo
@@ -226,6 +231,7 @@ if(DG_BUILD_TESTS)
     dg_ui_tests
     dg_ui_text_demo
     dg_boot_slice_tests
+    dg_ps4_app_tests
   )
 endif()
 foreach(_dg_required_target IN LISTS _dg_required_targets)
