@@ -16,7 +16,6 @@ set(_dg_input_sources
   raw_input.cpp
   scripted_backend.cpp
 )
-add_library(dg::input ALIAS dg_input)
 
 # The shared core above is portable and always built. The OpenOrbis scePad
 # implementation (ps4_input.cpp) includes <orbis/Pad.h> and is selected only
@@ -30,6 +29,7 @@ if(DG_INPUT_BUILD_PS4_SCE_PAD)
 endif()
 
 add_library(dg_input STATIC ${_dg_input_sources})
+add_library(dg::input ALIAS dg_input)
 
 target_include_directories(dg_input PUBLIC
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/..>
