@@ -89,3 +89,39 @@ target_link_libraries(dg_boot_sequence_tests PRIVATE dg_boot_sequence dg_warning
 if(NOT DG_TARGET_PS4)
   add_test(NAME dg_boot_sequence_tests COMMAND dg_boot_sequence_tests)
 endif()
+
+if(NOT DG_TARGET_PS4)
+  add_executable(dg_story_tests
+    test_main.cpp
+    test_framework.cpp
+    test_story.cpp
+  )
+  target_include_directories(dg_story_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
+  target_link_libraries(dg_story_tests PRIVATE dg_story dg_warnings)
+  target_compile_definitions(dg_story_tests PRIVATE DG_STORY_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
+
+  set(DG_STORY_TEST_CASES
+    story.script_library_parses_decoded_library
+    story.control_flow_if_switch
+    story.random_weighted_and_uniform_deterministic
+    story.run_script_nested_and_missing
+    story.jump_and_label
+    story.waits_timer_and_advance
+    story.choice_and_result_index
+    story.wait_event_external
+    story.conditions_core_and_chobi
+    story.command_events_and_generic_dispatch
+    story.all_decoded_classes_dispatch_coverage
+    story.decoded_library_smoke_executes_all_scripts
+    story.determinism_same_seed
+  )
+  foreach(dg_story_case IN LISTS DG_STORY_TEST_CASES)
+    add_test(NAME ${dg_story_case} COMMAND dg_story_tests "--filter=${dg_story_case}")
+  endforeach()
+  add_test(NAME dg_story_tests.all COMMAND dg_story_tests)
+
+  add_executable(dg_bar_rules_tests test_bar_rules.cpp)
+  target_include_directories(dg_bar_rules_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
+  target_link_libraries(dg_bar_rules_tests PRIVATE dg_bar_rules dg_warnings)
+  add_test(NAME dg_bar_rules_tests COMMAND dg_bar_rules_tests)
+endif()

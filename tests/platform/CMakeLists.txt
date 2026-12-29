@@ -23,6 +23,7 @@ function(dg_add_platform_test test_name source_file)
 endfunction()
 
 dg_add_platform_test(dg_test_paths test_paths.cpp)
+dg_add_platform_test(dg_test_file test_file.cpp)
 dg_add_platform_test(dg_test_timer test_timer.cpp)
 dg_add_platform_test(dg_test_thread test_thread.cpp)
 dg_add_platform_test(dg_test_library test_library.cpp)
