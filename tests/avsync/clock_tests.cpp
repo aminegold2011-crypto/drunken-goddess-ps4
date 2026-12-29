@@ -320,7 +320,7 @@ void testPauseResumeExcludesPausedSpan() {
   }
   CHECK(clock.stats().pausedUpdates == 3);
   CHECK(clock.stats().updates == 4);
-  CHECK_NEAR(clock.snapshot().totalRenderedFrames, 2400, 0.0);
+  CHECK_NEAR(static_cast<double>(clock.snapshot().totalRenderedFrames), 2400, 0.0);
 
   clock.play();
   clock.play();  // idempotent
