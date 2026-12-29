@@ -8,12 +8,14 @@
 #      scripts/ps4/opengnm/validate_sb.py -> shader-manifest.json.
 #   3. Build the pinned OpenGNM Orbis libopengnm.a
 #      (scripts/ps4/opengnm/build_opengnm_ps4.py).
-#   4. Cross-compile + link dg_ps4_firstlight and dg_ps4_ui2d through the repo
-#      CMake toolchain (cmake/toolchains/ps4.cmake) with the real GNM backend,
-#      then inspect ELF headers / DT_NEEDED / undefined imports with readelf.
-#   5. Wrap both ELFs with create-fself (eboot.bin) and package each app as an
+#   4. Cross-compile + link dg_ps4_firstlight, dg_ps4_ui2d and
+#      dg_ps4_video_smoke through the repo CMake toolchain
+#      (cmake/toolchains/ps4.cmake) with the real GNM backend, then inspect ELF
+#      headers / DT_NEEDED / undefined imports with readelf.
+#   5. Wrap each ELF with create-fself (eboot.bin) and package each app as an
 #      unsigned fake PKG with the 5 validated .sb shaders staged under
-#      assets/shaders -> /app0/assets/shaders on console.
+#      assets/shaders -> /app0/assets/shaders on console. The video smoke app
+#      (s10) drives Ps4VideoPresenter + the GNM async flip queue.
 #   6. Write build-info.txt + SHA256SUMS.txt in $PS4_OUT_DIR for upload.
 #
 # No hardware is executed here: running the ELFs on a PS4 console is a
@@ -354,10 +356,10 @@ if ! run_logged "$OUT_DIR/cmake-configure.log" \
     die "CMake configure failed (log: $OUT_DIR/cmake-configure.log)"
 fi
 
-log "building dg_ps4_firstlight and dg_ps4_ui2d ($JOBS jobs)"
+log "building dg_ps4_firstlight, dg_ps4_ui2d and dg_ps4_video_smoke ($JOBS jobs)"
 if ! run_logged "$OUT_DIR/cmake-build.log" \
     "$CMAKE_BIN" --build "$(native "$CMAKE_BUILD")" \
-    --target dg_ps4_firstlight dg_ps4_ui2d --parallel "$JOBS"; then
+    --target dg_ps4_firstlight dg_ps4_ui2d dg_ps4_video_smoke --parallel "$JOBS"; then
     die "CMake build failed (log: $OUT_DIR/cmake-build.log)"
 fi
 
@@ -369,7 +371,7 @@ CREATE_FSELF="$TOOLCHAIN/bin/$CDIR/create-fself$EXE"
 READOELF="$TOOLCHAIN/bin/$CDIR/readoelf$EXE"
 CHECKSUM_FILES=()
 
-for name in dg_ps4_firstlight dg_ps4_ui2d; do
+for name in dg_ps4_firstlight dg_ps4_ui2d dg_ps4_video_smoke; do
     built="$CMAKE_BUILD/bin/$name"
     [[ -s "$built" ]] || die "expected CMake output missing or empty: $built"
     cp "$built" "$OUT_DIR/$name.elf"
@@ -413,6 +415,8 @@ for name in dg_ps4_firstlight dg_ps4_ui2d; do
     done
     if [[ "$name" == dg_ps4_ui2d ]]; then
         grep -aq 'ui2d: RESULT PASS' "$elf" || die "$name ELF is missing UI2D driver marker"
+    elif [[ "$name" == dg_ps4_video_smoke ]]; then
+        grep -aq 'video-smoke: RESULT PASS' "$elf" || die "$name ELF is missing video smoke driver marker"
     else
         grep -aq 'first-light: RESULT PASS' "$elf" || die "$name ELF is missing firstlight driver marker"
     fi
@@ -462,7 +466,8 @@ if [[ "$SKIP_PKG" != "1" ]]; then
     fi
     for spec in \
         "dg_ps4_firstlight:DGOD00002:Drunken Goddess PS4 Firstlight" \
-        "dg_ps4_ui2d:DGOD00003:Drunken Goddess PS4 UI2D"; do
+        "dg_ps4_ui2d:DGOD00003:Drunken Goddess PS4 UI2D" \
+        "dg_ps4_video_smoke:DGOD00004:Drunken Goddess PS4 Video Smoke"; do
         IFS=':' read -r name title_id title <<<"$spec"
         content_id="IV0000-${title_id}_00-DRUNKENGODDESS00"
         stage="$BUILD_ROOT/stage-$name"
@@ -542,7 +547,7 @@ glslang_line="$("$GLSLANG_BIN" --version 2>&1 | sed -n '1p')"
     printf 'psbc_sha256=%s\n' "$(sha256sum "$PSBC_BIN" | awk '{print $1}')"
     printf 'libopengnm_bytes=%s\n' "$(size_of "$LIBOPENGNM")"
     printf 'libopengnm_sha256=%s\n' "$(sha256sum "$LIBOPENGNM" | awk '{print $1}')"
-    for name in dg_ps4_firstlight dg_ps4_ui2d; do
+    for name in dg_ps4_firstlight dg_ps4_ui2d dg_ps4_video_smoke; do
         printf '%s_elf_bytes=%s\n' "$name" "$(size_of "$OUT_DIR/$name.elf")"
         printf '%s_elf_sha256=%s\n' "$name" "$(sha256sum "$OUT_DIR/$name.elf" | awk '{print $1}')"
         printf '%s_eboot_bytes=%s\n' "$name" "$(size_of "$OUT_DIR/$name.eboot.bin")"
@@ -559,7 +564,8 @@ glslang_line="$("$GLSLANG_BIN" --version 2>&1 | sed -n '1p')"
         printf 'fake_pkg_validate_ok_checks_total=%s\n' "$pkg_ok_checks_total"
         printf 'dg_ps4_firstlight_pkg=IV0000-DGOD00002_00-DRUNKENGODDESS00.pkg\n'
         printf 'dg_ps4_ui2d_pkg=IV0000-DGOD00003_00-DRUNKENGODDESS00.pkg\n'
-        for pkg_name in IV0000-DGOD00002_00-DRUNKENGODDESS00.pkg IV0000-DGOD00003_00-DRUNKENGODDESS00.pkg; do
+        printf 'dg_ps4_video_smoke_pkg=IV0000-DGOD00004_00-DRUNKENGODDESS00.pkg\n'
+        for pkg_name in IV0000-DGOD00002_00-DRUNKENGODDESS00.pkg IV0000-DGOD00003_00-DRUNKENGODDESS00.pkg IV0000-DGOD00004_00-DRUNKENGODDESS00.pkg; do
             printf '%s_bytes=%s\n' "$pkg_name" "$(size_of "$OUT_DIR/$pkg_name")"
         done
     else

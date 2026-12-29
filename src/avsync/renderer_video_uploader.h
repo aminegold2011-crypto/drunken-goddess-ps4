@@ -61,6 +61,9 @@ class RendererVideoUploader final : public dg::video::VideoFrameUploader {
   uint32_t textureWidth() const noexcept { return width_; }
   uint32_t textureHeight() const noexcept { return height_; }
   uint64_t uploads() const noexcept { return uploads_; }
+  // Number of accepted uploads whose source format was Yuv420p or Nv12 (all
+  // converted to RGBA8 before Renderer::updateTexture).
+  uint64_t yuvUploads() const noexcept { return yuvUploads_; }
   uint64_t textureCreates() const noexcept { return creates_; }
   uint64_t textureUpdates() const noexcept { return updates_; }
   uint64_t textureReleases() const noexcept { return releases_; }
@@ -72,6 +75,7 @@ class RendererVideoUploader final : public dg::video::VideoFrameUploader {
   uint32_t height_ = 0;
   std::vector<uint8_t> staging_;
   uint64_t uploads_ = 0;
+  uint64_t yuvUploads_ = 0;
   uint64_t creates_ = 0;
   uint64_t updates_ = 0;
   uint64_t releases_ = 0;

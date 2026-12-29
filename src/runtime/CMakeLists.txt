@@ -3,6 +3,7 @@ add_library(dg_runtime STATIC
   video_catalog.cpp
   video_manifest.cpp
   video_service.cpp
+  ps4_video_presentation.cpp
   av_runtime.cpp
   av_loop_adapter.cpp
 )

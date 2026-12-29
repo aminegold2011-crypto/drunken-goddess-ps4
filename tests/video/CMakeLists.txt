@@ -44,7 +44,8 @@ add_executable(dg_video_ps4_tests
   ps4_test_main.cpp
   ps4_core_tests.cpp
   ps4_videoout_tests.cpp
-  ps4_backend_tests.cpp)
+  ps4_backend_tests.cpp
+  video_convert_tests.cpp)
 target_link_libraries(dg_video_ps4_tests PRIVATE dg_video)
 if (MSVC)
   # C4127: CHECK(offsetof(...)) expands to a constant condition by design.

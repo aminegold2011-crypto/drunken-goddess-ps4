@@ -87,6 +87,11 @@ EXPECTED_ELF_LIBS: dict[str, tuple[str, ...]] = {
         "libSceGnmDriver.so",
         "libSceVideoOut.so",
     ),
+    "dg_ps4_video_smoke.elf": (
+        "libkernel.so",
+        "libSceGnmDriver.so",
+        "libSceVideoOut.so",
+    ),
 }
 
 TARGET_NOTES: dict[str, str] = {
@@ -105,6 +110,10 @@ TARGET_NOTES: dict[str, str] = {
     "dg_telemetry_demo": "telemetry demo",
     "dg_vertical_slice": "full runtime slice (audio/video/input/render/save)",
     "dg_ps4_firstlight": "skipped: requires OpenGNM headers + libopengnm.a",
+    "dg_ps4_video_smoke": (
+        "skipped: requires OpenGNM headers + libopengnm.a "
+        "(built and packaged by the ps4-gnm job)"
+    ),
 }
 
 NEEDED_RE = re.compile(r"\(NEEDED\)\s+Shared library: \[([^\]]+)\]")
@@ -126,6 +135,22 @@ GAPS = [
             "with -DDG_RENDER_PS4_GNM=ON -DDG_OPENGNM_INCLUDE_DIR=<opengnm/include> "
             "-DDG_OPENORBIS_INCLUDE_DIR=<toolchain>/include "
             "-DDG_OPENGNM_LIBRARY=<libopengnm.a>."
+        ),
+    },
+    {
+        "target": "dg_ps4_video_smoke (s10 Ps4VideoPresenter + GNM flip queue)",
+        "related_target": "dg_ps4_video_smoke",
+        "status": "skipped",
+        "reason": (
+            "Same OpenGNM/OpenOrbis dependency as dg_ps4_firstlight; this "
+            "DG_RENDER_PS4_GNM=OFF matrix does not ship OpenGNM. The ps4-gnm "
+            "CI job cross-compiles, ELF-verifies and packages it as "
+            "DGOD00004 (video-smoke: RESULT PASS marker; console run pending)."
+        ),
+        "unblock": (
+            "Run the ps4-gnm workflow job or build locally with pinned "
+            "OpenGNM (scripts/ps4/ci/build-ps4-gnm.sh); then install the "
+            "fake PKG/ELF on hardware for the on-console smoke test."
         ),
     },
     {
