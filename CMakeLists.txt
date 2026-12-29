@@ -68,10 +68,12 @@ if(DG_WARNINGS_AS_ERRORS)
 endif()
 
 add_subdirectory(src)
+add_subdirectory(src/render)
 
 if(DG_BUILD_TESTS)
   enable_testing()
   add_subdirectory(tests)
+  add_subdirectory(tests/render)
 endif()
 
 message(STATUS "drunken_goddess ${PROJECT_VERSION}: cxx_std=${DG_CXX_STANDARD} target_ps4=${DG_TARGET_PS4} tests=${DG_BUILD_TESTS}")
