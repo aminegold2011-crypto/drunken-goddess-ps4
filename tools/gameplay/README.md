@@ -78,3 +78,70 @@ generated from the shipping executable. See its README.
   (`FStructFallback`) and must be unwrapped.
 - The `.usmap` mapping and Oodle DLL are not committed; both are external
   runtime prerequisites (mapping is regenerated from the exact exe).
+
+---
+
+## EventScript payload decoder (task r02)
+
+`event_script_decoder.py` is a standalone, deterministic Python 3.10+ decoder
+(standard library only) for the 126 `CBS_ScriptAsset` EventScript packages. It
+parses the unversioned property byte streams captured by task b04 in
+`analysis/gameplay/event_scripts.json` using only the derived schema metadata
+in `analysis/gameplay/event_command_schema.json` (produced by
+`tools/ue5/event_schema_dump`). It does not read game binaries, packages, or a
+`.usmap` at runtime and embeds no raw game bytes.
+
+### Run
+
+```powershell
+python tools\gameplay\event_script_decoder.py `
+  --inventory analysis\gameplay\event_scripts.json `
+  --schema analysis\gameplay\event_command_schema.json `
+  --out analysis\gameplay\event_scripts_decoded.json `
+  --verify-dump "C:\Users\RDP\AppData\Local\Temp\opencode\r02_dump.json" `
+  --summary
+```
+
+`--verify-dump` and `--summary` are optional; `--asset <substring>` decodes a
+subset for debugging. The oracle dump is produced outside the repo by
+`tools\ue5\event_schema_dump` (see its README) and is not committed.
+
+### Output
+
+Schema `dgps4.event_script_decoded/1`, committed at
+`analysis/gameplay/event_scripts_decoded.json` (3,447,156 bytes, SHA-256
+`4033434e0ee73f341e68dfb9763e86ad9f560c735302889e9608a86a394dd52c`):
+
+- `counts` / `errors` / `verification`: 126 assets, 6,547/6,547 exports,
+  6,541 properties, 0 failed exports, 0 errors. All 6,547 exports end with the
+  expected four zero bytes (`trailing_bytes_stripped` 26,188).
+- `assets[]`: `asset_path`, category/directory metadata, `root_export_index`,
+  `execution_order_export_indices`, `execution_order_names`, and `exports[]`
+  with `export_index`, `name`, `class_name`, `outer_export_index`,
+  `top_level_order`, `is_root`, and ordered `properties[{name, type, value}]`.
+- Values are typed JSON: numbers/bools/strings, `FText` objects
+  (`flags`, `history_type`, `table_id`, `key`, `source_string`,
+  `localized_string`), enum strings (`Enum::Value`), `{package_index, name}`
+  object references (`export_index = package_index - 1`), and
+  `{"instanced_struct": {"properties": {...}}}` payloads.
+- Coverage of the observed 215 classes: 1 root (`CBS_ScriptAsset`), 173 command
+  classes (6,054 exports: 12 `CBS_Command_*`/3,183 + 157
+  `BCS_ChobiCommand_*`/2,854 + 4 `BP_ChobiCommand_*_C`/17), and 41 condition
+  classes (367 exports: 3 `CBS_Condition_*`/130 + 38
+  `BCS_ChobiCondition_*`/237). All 215 classes exist in the schema; 0 unknown.
+
+Observed verification run: `[verify] checked_exports=6547
+checked_properties=6541 mismatches=0`; decoded output SHA-256 matches the
+committed 3,447,156-byte JSON above. The clean-room C++ loader/VM in
+`src/story/` consumes this decoded JSON directly.
+
+### Limitations
+
+- The companion `EventSchemaDump` oracle and the generated `.usmap` are
+  external prerequisites for `--verify-dump`; only the schema catalog and the
+  decoded output are committed.
+- `FText` payloads remain `StringTableEntry` references; localization happens
+  at runtime via the text tables.
+- All observed payloads decode (0 unknown classes/properties). 132 of the 173
+  command classes have no bespoke gameplay handler in the host VM yet; they are
+  emitted as generic `command` events with their full decoded property map.

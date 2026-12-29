@@ -46,3 +46,6 @@ target_link_libraries(dg_core_state PRIVATE dg_warnings)
 
 add_executable(dg_headless_loop host/headless_main.cpp)
 target_link_libraries(dg_headless_loop PRIVATE dg_core_state)
+
+add_subdirectory(save)
+add_subdirectory(story)
