@@ -8,7 +8,9 @@
 #      clang/clang++/ld.lld -> $BUILD_ROOT/cmake-build/bin/drunken_goddess.
 #   2. readelf checks -> drunken_goddess.elf + readelf-header.txt +
 #      drunken_goddess.imports.txt (DT_NEEDED + undefined imports; asserts the
-#      s12 entry `main` and PS4 service imports are present).
+#      s12 entry `main` and PS4 service imports are present) plus the
+#      readelf-{sections,segments,dynamic,symbols}.txt layout/import dumps
+#      (DT_NEEDED allow-list, `main` symbol, .text size).
 #   3. create-fself -> drunken_goddess.oelf + drunken_goddess.eboot.bin
 #      (fSELF magic 4f 15 3d 1d) with readoelf header capture.
 #   4. Stage eboot.bin + sce_sys/param.sfo + clean-room icon0.png +
@@ -252,6 +254,58 @@ grep -q 'ELF64' "$OUT_DIR/drunken_goddess.readelf-header.txt" || die "$elf is no
 grep -q 'X86-64' "$OUT_DIR/drunken_goddess.readelf-header.txt" || die "$elf is not x86-64"
 grep -q 'DYN' "$OUT_DIR/drunken_goddess.readelf-header.txt" || die "$elf is not a PIE/DYN executable"
 
+# Task s12 deterministic ELF layout/import audit. The full readelf dumps are
+# uploaded with the ELF/OELF/eboot/PKG artifacts and covered by SHA256SUMS.txt.
+sections_txt="$OUT_DIR/drunken_goddess.readelf-sections.txt"
+segments_txt="$OUT_DIR/drunken_goddess.readelf-segments.txt"
+dynamic_txt="$OUT_DIR/drunken_goddess.readelf-dynamic.txt"
+symbols_txt="$OUT_DIR/drunken_goddess.readelf-symbols.txt"
+"$READELF_BIN" -SW "$(native "$elf")" | tr -d '\r' > "$sections_txt" \
+    || die "readelf -S failed to parse $elf"
+"$READELF_BIN" -lW "$(native "$elf")" | tr -d '\r' > "$segments_txt" \
+    || die "readelf -l failed to parse $elf"
+"$READELF_BIN" -d "$(native "$elf")" | tr -d '\r' > "$dynamic_txt" \
+    || die "readelf -d failed to parse $elf"
+"$READELF_BIN" -sW "$(native "$elf")" | tr -d '\r' > "$symbols_txt" \
+    || die "readelf -s failed to parse $elf"
+
+# DT_NEEDED must include libkernel.so and may only name the pinned OpenOrbis
+# stub libraries audited in scripts/ps4/ci/ps4_cross_compile_audit.py.
+needed_libs="$(awk '
+    /\(NEEDED\)/ {
+        if (match($0, /\[[^]]+\]/)) {
+            print substr($0, RSTART + 1, RLENGTH - 2)
+        }
+    }
+' "$dynamic_txt")"
+grep -qx 'libkernel.so' <<<"$needed_libs" \
+    || die "$elf is missing the required libkernel.so DT_NEEDED entry"
+while IFS= read -r needed_lib; do
+    [[ -z "$needed_lib" ]] && continue
+    case "$needed_lib" in
+        libkernel.so|libSceAudioOut.so|libSceUserService.so|libScePad.so|libSceGnmDriver.so|libSceVideoOut.so) ;;
+        *) die "$elf depends on non-allow-listed PS4 library: $needed_lib" ;;
+    esac
+done <<<"$needed_libs"
+needed_csv="$(printf '%s\n' "$needed_libs" | awk 'NF { printf "%s%s", sep, $0; sep="," }')"
+# Count named undefined imports from .dynsym only (matches imports.txt and the
+# s09 cross-compile audit; the full -sW dump above also covers .symtab).
+dyn_syms="$("$READELF_BIN" --dyn-syms -W "$(native "$elf")" | tr -d '\r')"
+undefined_syms="$(awk '$7 == "UND" && $8 != "" { count++ } END { print count + 0 }' <<<"$dyn_syms")"
+sce_imports="$(awk '$7 == "UND" && $8 ~ /sce/ { count++ } END { print count + 0 }' <<<"$dyn_syms")"
+main_symbol="$(awk '$4 == "FUNC" && $NF == "main" {
+    printf "0x%s size=%s", $2, $3; found = 1; exit
+} END { if (!found) exit 1 }' "$symbols_txt")" \
+    || die "$elf does not define a global main function symbol"
+text_hex="$(awk '/\] \.text / {
+    for (i = 1; i <= NF; i++) {
+        if ($i == "PROGBITS") { print $(i + 3); exit }
+    }
+}' "$sections_txt")"
+[[ -n "$text_hex" ]] || die "could not read .text size from $sections_txt"
+text_bytes="$((16#$text_hex))"
+log "ELF audit: needed=$needed_csv sce_imports=$sce_imports undefined=$undefined_syms main=$main_symbol .text=0x$text_hex ($text_bytes bytes)"
+
 # s12: record the ELF dependency/import fingerprint and verify the PS4 entry
 # (main + libkernel + the wired PS4 service stubs) actually made it into the
 # linked runtime binary.
@@ -407,6 +461,12 @@ cmake_line="$("$CMAKE_BIN" --version | sed -n '1p')"
     printf 'dotnet_roll_forward=%s\n' "$DOTNET_ROLL_FORWARD"
     printf 'dotnet_globalization_invariant=%s\n' "$DOTNET_SYSTEM_GLOBALIZATION_INVARIANT"
     printf 'elf_bytes=%s\n' "$(size_of "$OUT_DIR/drunken_goddess.elf")"
+    printf 'elf_text_bytes=%s\n' "$text_bytes"
+    printf 'elf_text_hex=0x%s\n' "$text_hex"
+    printf 'elf_needed_libs=%s\n' "$needed_csv"
+    printf 'elf_sce_imports=%s\n' "$sce_imports"
+    printf 'elf_undefined_symbols=%s\n' "$undefined_syms"
+    printf 'elf_main_symbol=%s\n' "$main_symbol"
     printf 'oelf_bytes=%s\n' "$(size_of "$OUT_DIR/drunken_goddess.oelf")"
     printf 'eboot_bytes=%s\n' "$(size_of "$OUT_DIR/drunken_goddess.eboot.bin")"
     printf 'pkg_bytes=%s\n' "$(size_of "$OUT_DIR/$PKG_NAME")"
@@ -419,6 +479,10 @@ checksum_files=(
     drunken_goddess.oelf
     drunken_goddess.eboot.bin
     drunken_goddess.readelf-header.txt
+    drunken_goddess.readelf-sections.txt
+    drunken_goddess.readelf-segments.txt
+    drunken_goddess.readelf-dynamic.txt
+    drunken_goddess.readelf-symbols.txt
     drunken_goddess.oelf-header.txt
     drunken_goddess.imports.txt
     drunken_goddess.pkg-build.txt

@@ -30,8 +30,14 @@ drunken_goddess runtime ELF + fake PKG build"). It runs
 `ps4-runtime-${{ github.run_id }}-${{ github.run_attempt }}` (14-day retention),
 publishing `build-info.txt`, `SHA256SUMS.txt` and the PKG log tail in the job
 summary. The workflow did not need structural changes; the script now also
-records and asserts the ELF's dynamic dependencies, undefined imports and the
-`s12` entry symbol `main`.
+writes deterministic `drunken_goddess.readelf-{header,sections,segments,dynamic,symbols}.txt`
+and `drunken_goddess.imports.txt` dumps (all covered by `SHA256SUMS.txt`) and
+fails unless the ELF is ELF64/x86-64 PIE, its `DT_NEEDED` list contains
+`libkernel.so` and only the six allow-listed OpenOrbis stub libraries, a GLOBAL
+DEFAULT `main` function symbol is defined, and `.text` is readable. The parsed
+values are recorded in `build-info.txt` as `elf_bytes`, `elf_text_bytes`,
+`elf_text_hex`, `elf_needed_libs`, `elf_sce_imports`,
+`elf_undefined_symbols` and `elf_main_symbol`.
 
 ## 2. Entry flow and lifecycle
 
@@ -116,13 +122,27 @@ not reproducible across timestamps per `docs/ps4/packaging.md` section 5):
 | `drunken_goddess.elf` | 4,033,832 | `34ada541f27275148e7943280b5fdd0bf4d654a0088a0a92bc91db53bb18b944` |
 | `drunken_goddess.oelf` | 4,149,464 | `5eb90c01fa8988d6e3bbe19b235c1b827dea359f2e66633009b8814b4d9860fb` |
 | `drunken_goddess.eboot.bin` | 2,991,728 | `df7fc7600251ec12641f76f8c6dfac6cfc410a1d69cdc0a908b1708d2f446487` |
-| `IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg` | 6,619,136 | `1a379536c014909235cc32cb379fd748ae2cc3f4a9d12adec68e4e8aff25b241` |
+| `IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg` | 6,619,136 | time-dependent fake-PKG hash (see note) |
+| `drunken_goddess.imports.txt` | 3,592 | `414ee14606287ca625cc308f88846ec02cdadfb7c51c474e03540394cad1b8cb` |
+| `drunken_goddess.readelf-header.txt` | 1,003 | `9bc9b1c7a71713fe1824527a0733494ee311db2498f80c3bea1088c727429ec2` |
+| `drunken_goddess.readelf-sections.txt` | 45,777 | `4a55ba222c14e6081574963239321d711d728fea998990771cb972d545d7b3b0` |
+| `drunken_goddess.readelf-segments.txt` | 30,737 | `51e63cd7eba7a712b6cc9b0cfbc614629fdc6529c6d3681aa52bc78da0d3bb49` |
+| `drunken_goddess.readelf-dynamic.txt` | 1,617 | `461fdd8cdb2a6e6159538c1539319dca75b6f4c8292c09fa8d1fba0e596023be` |
+| `drunken_goddess.readelf-symbols.txt` | 1,533,547 | `3a9efb1738b8cdecf8421018d3ee7eaa7f00cdec25499b5ef2ddd13810faa991` |
 
-`build-info.txt` reports `pkg_validate_ok_checks=28`, `packaging=ok`,
-`content_id=IV0000-DGOD00001_00-DRUNKENGODDESS00`, `title_id=DGOD00001`. The
-OELF header reports `Type: SCE Executable (ASLR) - 0xFE10`,
-`Machine: EM_X86_64`, entry `0xb5e38`, 9 program headers, 218 section headers;
-the eboot is an fSELF (`4f 15 3d 1d`) and the PKG magic is `7f 43 4e 54`.
+The ELF, OELF, eboot and readelf/import audit hashes were identical across two
+separate local runs of the script. `build-info.txt` reports
+`pkg_validate_ok_checks=28`, `packaging=ok`,
+`content_id=IV0000-DGOD00001_00-DRUNKENGODDESS00`, `title_id=DGOD00001`,
+`elf_bytes=4033832`, `elf_text_bytes=2105045`, `elf_text_hex=0x201ed5`,
+`elf_needed_libs=libkernel.so,libScePad.so,libSceAudioOut.so,libSceUserService.so,libSceVideoOut.so,libSceGnmDriver.so`,
+`elf_sce_imports=54`, `elf_undefined_symbols=118` and
+`elf_main_symbol=0x0000000000000020 size=6816`; the log records
+`ELF audit: needed=... sce_imports=54 undefined=118 main=0x0000000000000020
+size=6816 .text=0x201ed5 (2105045 bytes)`. The OELF header reports
+`Type: SCE Executable (ASLR) - 0xFE10`, `Machine: EM_X86_64`, entry `0xb5e38`,
+9 program headers, 218 section headers; the eboot is an fSELF (`4f 15 3d 1d`)
+and the PKG magic is `7f 43 4e 54`.
 
 ELF header and segments (`readelf -hW` / `-lW`):
 
@@ -150,8 +170,9 @@ and log strings (`/app0/assets`,
 
 Dynamic dependencies (`DT_NEEDED`, 6): `libkernel.so`, `libScePad.so`,
 `libSceAudioOut.so`, `libSceUserService.so`, `libSceVideoOut.so`,
-`libSceGnmDriver.so`. `build-ps4-runtime.sh` fails if any is missing or if
-`main` is not defined.
+`libSceGnmDriver.so`. `build-ps4-runtime.sh` fails if `libkernel.so` or any of
+the five service stubs is missing, if any other library appears in `DT_NEEDED`,
+or if a GLOBAL DEFAULT `main` is not defined.
 
 Named undefined dynamic symbols (118): 54 `sce*` imports and 64
 libc/libc++/pthread symbols (full sorted list in
@@ -231,7 +252,9 @@ against yet. The intended seam is small and keeps r11 host-buildable:
   and passed (`dg_ps4_app_tests: all checks passed`; `ctest -R dg_ps4_app_tests`
   1/1 passed).
 * PS4: `scripts/ps4/ci/build-ps4-runtime.sh` completed the ELF -> OELF/eboot ->
-  fake PKG pipeline (28/28 `pkg_validate` checks OK).
+  fake PKG pipeline (28/28 `pkg_validate` checks OK); the second run produced
+  byte-identical ELF/OELF/eboot/readelf audit outputs and reported
+  `ELF audit: needed=libkernel.so,libScePad.so,libSceAudioOut.so,libSceUserService.so,libSceVideoOut.so,libSceGnmDriver.so sce_imports=54 undefined=118 main=0x0000000000000020 size=6816 .text=0x201ed5 (2105045 bytes)`.
 * Workflow: `python scripts/ps4/ci/validate-workflow.py` -> OK (51 steps, 4
   pinned actions, 0 errors).
 * See `reports/tasks/s12.md` for the complete command/result log and the
