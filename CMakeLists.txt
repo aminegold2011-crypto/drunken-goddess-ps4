@@ -173,6 +173,7 @@ set(_dg_required_targets
   dg_search_runtime
   dg_gameplay_session
   dg_fam_runtime
+  dg_fam_integration
   dg_event_runtime
   dg_ui
   dg_scoring_ui
@@ -198,6 +199,7 @@ if(DG_BUILD_TESTS)
     dg_bar_rules_tests
     dg_bar_runtime_tests
     dg_fam_runtime_tests
+    dg_fam_integration_tests
     dg_settings_ui_tests
     dg_platform_testplugin
     dg_test_platform
