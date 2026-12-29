@@ -125,6 +125,37 @@ add_subdirectory(src/ps4_app)
 # every merged runtime module.
 add_subdirectory(src/runtime)
 
+# r19 Fam animation integration (catalog joins + render bridge + deterministic
+# headless host) over g04, x08, x09, x10 and x05 metadata. Defined here (after
+# src/runtime) because it links dg_fam_runtime and the dg_video_runtime library;
+# src/runtime is added late so the r11 app shell can link every runtime module.
+if(TARGET dg_fam_runtime AND TARGET dg_video_runtime)
+  add_library(dg_fam_integration STATIC
+    src/gameplay/fam_asset_catalog.cpp
+    src/gameplay/fam_render_bridge.cpp
+    src/gameplay/fam_runtime_host.cpp
+  )
+  add_library(dg::gameplay::fam_integration ALIAS dg_fam_integration)
+
+  target_include_directories(dg_fam_integration PUBLIC "${CMAKE_SOURCE_DIR}/src")
+  target_compile_features(dg_fam_integration PUBLIC cxx_std_17)
+  set_target_properties(dg_fam_integration PROPERTIES CXX_EXTENSIONS OFF)
+
+  target_link_libraries(dg_fam_integration
+    PUBLIC
+      dg_fam_runtime
+      dg_video_runtime
+      dg_video
+      dg_render
+      dg_avsync
+      dg_text
+    PRIVATE
+      dg_warnings
+  )
+else()
+  message(STATUS "dg_fam_integration skipped: dg_fam_runtime/dg_video_runtime not defined")
+endif()
+
 if(DG_BUILD_TESTS)
   add_subdirectory(tests)
   add_subdirectory(tests/input)

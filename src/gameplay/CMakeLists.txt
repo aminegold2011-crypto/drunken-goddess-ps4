@@ -120,32 +120,3 @@ if(TARGET dg_core_state AND TARGET dg_bar_rules AND TARGET dg_scoring)
     target_link_libraries(dg_gameplay_session_trace PRIVATE dg_gameplay_session dg_warnings)
   endif()
 endif()
-
-# r19 Fam animation integration (catalog joins + render bridge + deterministic
-# headless host) over g04, x08, x09, x10 and x05 metadata.
-if(TARGET dg_fam_runtime AND TARGET dg_video_runtime)
-  add_library(dg_fam_integration STATIC
-    fam_asset_catalog.cpp
-    fam_render_bridge.cpp
-    fam_runtime_host.cpp
-  )
-  add_library(dg::gameplay::fam_integration ALIAS dg_fam_integration)
-
-  target_include_directories(dg_fam_integration PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/..")
-  target_compile_features(dg_fam_integration PUBLIC cxx_std_17)
-  set_target_properties(dg_fam_integration PROPERTIES CXX_EXTENSIONS OFF)
-
-  target_link_libraries(dg_fam_integration
-    PUBLIC
-      dg_fam_runtime
-      dg_video_runtime
-      dg_video
-      dg_render
-      dg_avsync
-      dg_text
-    PRIVATE
-      dg_warnings
-  )
-else()
-  message(STATUS "dg_fam_integration skipped: dg_fam_runtime/dg_video_runtime not defined")
-endif()
