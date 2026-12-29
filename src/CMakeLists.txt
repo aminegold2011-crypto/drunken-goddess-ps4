@@ -46,3 +46,10 @@ target_link_libraries(dg_core_state PRIVATE dg_warnings)
 
 add_executable(dg_headless_loop host/headless_main.cpp)
 target_link_libraries(dg_headless_loop PRIVATE dg_core_state)
+
+add_library(dg_boot_sequence STATIC
+  gameplay/boot_sequence.cpp
+)
+add_library(dg::gameplay::boot ALIAS dg_boot_sequence)
+target_include_directories(dg_boot_sequence PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
+target_link_libraries(dg_boot_sequence PUBLIC dg_core_state PRIVATE dg_warnings)
