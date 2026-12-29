@@ -1,6 +1,7 @@
 add_library(dg_story STATIC
   src/script.cpp
   src/vm.cpp
+  src/bundle.cpp
 )
 add_library(dg::story ALIAS dg_story)
 
@@ -23,4 +24,14 @@ else()
   else()
     target_compile_options(dg_story PRIVATE -Wall -Wextra -Wpedantic)
   endif()
+endif()
+
+if(NOT DG_TARGET_PS4)
+  # Host CLI: verifies the packaged runtime bundle/index/splits and runs the VM
+  # smoke over all 126 EventScripts. Not part of the PS4 runtime image.
+  add_executable(dg_story_bundle_cli tools/story_bundle_cli.cpp)
+  target_link_libraries(dg_story_bundle_cli PRIVATE dg_story)
+  get_filename_component(_dg_story_repo_root "${CMAKE_CURRENT_SOURCE_DIR}/../.." ABSOLUTE)
+  target_compile_definitions(dg_story_bundle_cli PRIVATE
+    DG_STORY_SOURCE_DIR="${_dg_story_repo_root}")
 endif()

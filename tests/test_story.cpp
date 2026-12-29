@@ -1,9 +1,12 @@
+#include "dg/story/bundle.hpp"
 #include "dg/story/script.hpp"
 #include "dg/story/vm.hpp"
 
 #include <cmath>
 #include <cstdint>
+#include <fstream>
 #include <map>
+#include <sstream>
 #include <optional>
 #include <set>
 #include <string>
@@ -26,6 +29,27 @@ const dg::save::Result<ScriptLibrary>& decoded_library_result() {
           std::string(DG_STORY_SOURCE_DIR) +
           "/analysis/gameplay/event_scripts_decoded.json");
   return result;
+}
+
+std::string story_source_path(const char* relative) {
+  return std::string(DG_STORY_SOURCE_DIR) + "/" + relative;
+}
+
+std::string read_text_file(const std::string& path) {
+  std::ifstream input(path, std::ios::binary);
+  std::ostringstream buffer;
+  buffer << input.rdbuf();
+  return buffer.str();
+}
+
+bool has_error_containing(const BundleReport& report,
+                          std::string_view needle) {
+  for (const std::string& error : report.errors) {
+    if (error.find(needle) != std::string::npos) {
+      return true;
+    }
+  }
+  return false;
 }
 
 Json make_props(std::initializer_list<std::pair<const char*, Json>> items) {
@@ -1516,4 +1540,219 @@ TEST_CASE("story.determinism_same_seed") {
     chosen.insert(payload_field(random_event, "selected_index")->as_int());
   }
   CHECK(chosen.size() >= 2);
+}
+
+TEST_CASE("story.bundle_verifies_packaged_scripts") {
+  const std::string bundle_path =
+      story_source_path("analysis/gameplay/story_bundle.json");
+  const std::string index_path =
+      story_source_path("analysis/gameplay/story_index.json");
+  const BundleReport report =
+      verify_story_bundle_file(bundle_path, index_path);
+  CHECK(report.ok);
+  CHECK(report.errors.empty());
+  CHECK_EQ(report.schema, std::string("dgps4.story_bundle/1"));
+  CHECK(report.bundle_bytes > 0);
+  CHECK_EQ(report.bundle_sha256.size(), std::size_t(64));
+
+  CHECK_EQ(report.scripts, std::size_t(126));
+  CHECK_EQ(report.nodes, std::size_t(6547));
+  CHECK_EQ(report.roots, std::size_t(126));
+  CHECK_EQ(report.commands, std::size_t(6054));
+  CHECK_EQ(report.conditions, std::size_t(367));
+  CHECK_EQ(report.entry_nodes, std::size_t(3057));
+  CHECK_EQ(report.properties, std::size_t(6541));
+  CHECK_EQ(report.command_classes, std::size_t(173));
+  CHECK_EQ(report.specialized_command_classes, std::size_t(41));
+  CHECK_EQ(report.typed_event_command_classes, std::size_t(37));
+  CHECK_EQ(report.silent_command_classes, std::size_t(4));
+  CHECK_EQ(report.generic_command_classes, std::size_t(132));
+  CHECK_EQ(report.generic_command_exports, std::size_t(741));
+  CHECK_EQ(report.condition_classes, std::size_t(41));
+  CHECK_EQ(report.references, std::size_t(6421));
+  CHECK_EQ(report.run_script_targets, std::size_t(153));
+  CHECK_EQ(report.run_script_targets_resolved, std::size_t(152));
+  CHECK_EQ(report.missing_run_script_targets, std::size_t(1));
+  CHECK_EQ(report.jump_targets, std::size_t(65));
+  CHECK_EQ(report.jump_targets_resolved, std::size_t(65));
+  CHECK_EQ(report.localization_refs, std::size_t(1108));
+  CHECK_EQ(report.localization_keys, std::size_t(774));
+  CHECK_EQ(report.localization_tables, std::size_t(9));
+  CHECK_EQ(report.localization_base_refs, std::size_t(1));
+
+  CHECK(report.index_checked);
+  CHECK_EQ(report.index_sha256.size(), std::size_t(64));
+  CHECK(!report.split_dir_checked);
+
+  CHECK_EQ(report.forward.scripts, std::size_t(126));
+  CHECK_EQ(report.forward.finished, 126);
+  CHECK_EQ(report.forward.faulted, 0);
+  CHECK_EQ(report.forward.stuck, 0);
+  CHECK_EQ(report.forward.events, std::size_t(3182));
+  CHECK_EQ(report.forward.commands, std::size_t(4699));
+  CHECK(report.forward.diagnostics > 0);
+  CHECK(report.forward.trace_hash != 0);
+  CHECK_EQ(report.reverse.scripts, std::size_t(126));
+  CHECK_EQ(report.reverse.finished, 126);
+  CHECK_EQ(report.reverse.faulted, 0);
+  CHECK_EQ(report.reverse.stuck, 0);
+  CHECK_EQ(report.reverse.events, std::size_t(3182));
+  CHECK_EQ(report.reverse.commands, std::size_t(4699));
+  CHECK_EQ(report.reverse.trace_hash, report.forward.trace_hash);
+
+  // Text-level API verifies the same bundle with and without the index.
+  const std::string bundle_text = read_text_file(bundle_path);
+  const std::string index_text = read_text_file(index_path);
+  REQUIRE(!bundle_text.empty());
+  REQUIRE(!index_text.empty());
+  const BundleReport from_text =
+      verify_story_bundle_text(bundle_text, index_text);
+  CHECK(from_text.ok);
+  CHECK_EQ(from_text.bundle_sha256, report.bundle_sha256);
+  CHECK_EQ(from_text.index_sha256, report.index_sha256);
+  CHECK_EQ(from_text.forward.trace_hash, report.forward.trace_hash);
+  const BundleReport bundle_only = verify_story_bundle_text(bundle_text);
+  CHECK(bundle_only.ok);
+  CHECK(!bundle_only.index_checked);
+  CHECK(bundle_only.index_sha256.empty());
+  CHECK_EQ(bundle_only.forward.trace_hash, report.forward.trace_hash);
+
+  // Every one of the 126 packaged scripts loads and runs to completion on its
+  // own; per-script trace hashes combine to the library trace hash.
+  dg::save::Result<ScriptLibrary> loaded =
+      ScriptLibrary::load_from_file(bundle_path);
+  REQUIRE(loaded.ok());
+  const ScriptLibrary& library = loaded.value();
+  CHECK_EQ(library.size(), std::size_t(126));
+  std::size_t finished = 0;
+  std::size_t events = 0;
+  std::size_t executed_commands = 0;
+  uint64_t combined_trace = 0;
+  for (const Script& script : library.scripts()) {
+    CHECK(script.asset_path.rfind("/Game/Bacchus/EventScript/", 0) == 0);
+    const ScriptSmoke smoke = run_script_smoke(library, script.asset_path);
+    if (smoke.status == "Finished") {
+      ++finished;
+    }
+    events += smoke.events;
+    executed_commands += smoke.commands;
+    combined_trace ^= smoke.trace_hash;
+  }
+  CHECK_EQ(finished, std::size_t(126));
+  CHECK_EQ(events, std::size_t(3182));
+  CHECK_EQ(executed_commands, std::size_t(4699));
+  CHECK_EQ(combined_trace, report.forward.trace_hash);
+}
+
+TEST_CASE("story.bundle_rejects_missing_and_malformed_scripts") {
+  const std::string bundle_path =
+      story_source_path("analysis/gameplay/story_bundle.json");
+  const std::string index_path =
+      story_source_path("analysis/gameplay/story_index.json");
+  const std::string bundle_text = read_text_file(bundle_path);
+  const std::string index_text = read_text_file(index_path);
+  REQUIRE(!bundle_text.empty());
+  REQUIRE(!index_text.empty());
+
+  dg::save::Result<Json> parsed_bundle = dg::save::parse_json(bundle_text);
+  REQUIRE(parsed_bundle.ok());
+  REQUIRE(parsed_bundle.value().is_object());
+  const Json& root = parsed_bundle.value();
+
+  // Truncated JSON is rejected without throwing.
+  {
+    const BundleReport report = verify_story_bundle_text(
+        std::string_view(bundle_text).substr(0, bundle_text.size() / 2));
+    CHECK(!report.ok);
+    CHECK(has_error_containing(report, "bundle JSON parse error"));
+  }
+
+  // Wrong schema and oracle hash mismatches are rejected.
+  {
+    Json mutated = root;
+    mutated.set("schema", Json("dgps4.story_bundle/999"));
+    const BundleReport report =
+        verify_story_bundle_text(dg::save::dump_json(mutated, false));
+    CHECK(!report.ok);
+    CHECK(has_error_containing(report, "bundle schema must be"));
+  }
+  {
+    Json mutated = root;
+    Json source = *mutated.find("source");
+    source.set("decoded_sha256", Json(std::string(64, '0')));
+    mutated.set("source", std::move(source));
+    const BundleReport report =
+        verify_story_bundle_text(dg::save::dump_json(mutated, false));
+    CHECK(!report.ok);
+    CHECK(has_error_containing(report, "source.decoded_sha256 mismatch"));
+  }
+
+  // Missing script: drop one asset from the package.
+  {
+    Json mutated = root;
+    Json::Array assets = mutated.find("assets")->as_array();
+    REQUIRE(assets.size() == 126);
+    assets.erase(assets.begin());
+    mutated.set("assets", Json(std::move(assets)));
+    const BundleReport report =
+        verify_story_bundle_text(dg::save::dump_json(mutated, false));
+    CHECK(!report.ok);
+    CHECK(has_error_containing(report, "valid asset entries 125 != 126"));
+    CHECK(has_error_containing(report, "library script count 125 != 126"));
+    CHECK(has_error_containing(report, "computed scripts = 125, expected 126"));
+  }
+
+  // Malformed script: empty export list is rejected by the runtime loader.
+  {
+    Json mutated = root;
+    Json::Array assets = mutated.find("assets")->as_array();
+    REQUIRE(assets.size() == 126);
+    Json first = assets.front();
+    first.set("exports", Json::array());
+    assets.front() = std::move(first);
+    mutated.set("assets", Json(std::move(assets)));
+    const BundleReport report =
+        verify_story_bundle_text(dg::save::dump_json(mutated, false));
+    CHECK(!report.ok);
+    CHECK(has_error_containing(report, "ScriptLibrary load failed"));
+  }
+
+  // Malformed identifier: wrong root node id for an otherwise valid script.
+  {
+    Json mutated = root;
+    Json::Array assets = mutated.find("assets")->as_array();
+    REQUIRE(assets.size() == 126);
+    Json first = assets.front();
+    first.set("root_node", Json("cs_missing#999"));
+    assets.front() = std::move(first);
+    mutated.set("assets", Json(std::move(assets)));
+    const BundleReport report =
+        verify_story_bundle_text(dg::save::dump_json(mutated, false));
+    CHECK(!report.ok);
+    CHECK(has_error_containing(report, "root_node mismatch"));
+  }
+
+  // Tampered index (bundle sha256 mismatch) is rejected.
+  {
+    dg::save::Result<Json> parsed_index = dg::save::parse_json(index_text);
+    REQUIRE(parsed_index.ok());
+    REQUIRE(parsed_index.value().is_object());
+    Json mutated_index = parsed_index.value();
+    REQUIRE(mutated_index.find("bundle") != nullptr);
+    Json bundle_ref = *mutated_index.find("bundle");
+    bundle_ref.set("sha256", Json(std::string(64, '0')));
+    mutated_index.set("bundle", std::move(bundle_ref));
+    const BundleReport report = verify_story_bundle_text(
+        bundle_text, dg::save::dump_json(mutated_index, false));
+    CHECK(!report.ok);
+    CHECK(has_error_containing(report, "index.bundle.sha256 mismatch"));
+  }
+
+  // Missing bundle file is reported cleanly.
+  {
+    const BundleReport report = verify_story_bundle_file(
+        story_source_path("analysis/gameplay/does_not_exist.json"));
+    CHECK(!report.ok);
+    CHECK(has_error_containing(report, "cannot read bundle file"));
+  }
 }
