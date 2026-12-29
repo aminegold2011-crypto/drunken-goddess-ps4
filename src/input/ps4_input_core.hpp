@@ -154,6 +154,10 @@ class Ps4InputBackend final : public InputBackend {
   // Runtime switch for the OpenOrbis Pad.md:108 ReadState/Read question.
   void set_read_api(Ps4PadReadApi api) { config_.read_api = api; }
   void set_layout(const Ps4PadLayout& layout) { config_.layout = layout; }
+  // Update the user id used by the next open() attempt (for example after
+  // resolving it through the PS4 user service, task r26). Does not affect an
+  // already-open handle.
+  void set_user_id(std::int32_t user_id) { config_.user_id = user_id; }
 
   const Ps4ControllerInfo& controller_info() const { return controller_info_; }
   bool has_controller_info() const { return has_controller_info_; }

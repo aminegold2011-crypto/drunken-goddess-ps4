@@ -160,7 +160,7 @@ set(_dg_required_targets
   dg_vertical_slice
 )
 if(NOT DG_TARGET_PS4)
-  list(APPEND _dg_required_targets dg_replay_cli dg_story_bundle_cli)
+  list(APPEND _dg_required_targets dg_replay_cli dg_regression_runner dg_story_bundle_cli)
 endif()
 if(DG_BUILD_TESTS)
   list(APPEND _dg_required_targets
@@ -192,6 +192,7 @@ if(DG_BUILD_TESTS)
     dg_scoring_tests
     test_text
     dg_replay_tests
+    dg_regression_tests
     dg_avsync_tests
     dg_ui_tests
     dg_ui_text_demo
