@@ -109,6 +109,33 @@ Fragment entries: 89 `raw/glb` (`models/static/<slug>`) and 265 `data/json` (263
 catalog, index). The current d04/s06 runtime is 2D-only; see `analysis/models/README.md`
 § "Runtime asset conversion (task x08)" for counts, schema and runtime scope.
 
+## Full game bundle orchestrator (`build_game_bundle.py`, x12)
+
+`tools/assets/build_game_bundle.py` orchestrates the x01-x11 converter
+fragments through `build_manifest.py` and emits the manifest, `.dgpack` packs,
+loose video, `sha256_index.json` + `SHA256SUMS`, `budget_report.json` /
+`budget_report.md`, `bundle_lock.json` and `bundle_report.json`. It resolves
+per-fragment payload roots (including `C:/dgps4-cache` remapping under
+`--cache-root` and `--payload-root ID=DIR` overrides), verifies with
+`build_manifest.py --verify`, `validate_asset_manifest.py --verify-payloads`,
+`dgpack.py verify --json` for every pack and the C++ `dgpack_probe` reader
+(`--no-cpp` to skip, `--cpp-spot N` for a deterministic subset), and can
+rebuild into a temp directory to prove determinism (`--check-determinism`):
+
+```powershell
+# With x01/x04/x05 staged in an overlay until their branches merge
+python tools\assets\build_game_bundle.py `
+  --fragment-overlay C:\dgps4-cache\analysis\x12_overlay\repo `
+  --video-variant uniform720 --check-determinism `
+  --out C:\dgps4-cache\x12_bundle\uniform720 --clean --json
+
+python tests\assets\test_build_game_bundle.py -v
+```
+
+Design, registry, budget/variant rules, verification and flags are documented
+in [`docs/ps4/bundle_build.md`](../../docs/ps4/bundle_build.md). The committed
+metadata copy of the reference build is in `analysis/bundle/`.
+
 ## Asset pipeline validation gate (`check_asset_pipeline.py`)
 
 `tools/assets/check_asset_pipeline.py` is the stdlib-only CI gate for the
