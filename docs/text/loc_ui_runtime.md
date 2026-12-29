@@ -277,9 +277,12 @@ so the default tests exercise skip/failure paths only.
   label resolves at fallback index 0, and codes equal
   `supported_language_culture`.
 - `resolve_boot_notice(runtime, key="SYS_STARTUP_000", language="")` resolves
-  the localized boot notice (default key resolves via bare alias to
-  `SYS_STARTUP.SYS_STARTUP_000`; default language is the selected one). English
-  text is `Pact sealed.`; all 15 languages resolve at fallback index 0.
+  any localized text key for the boot bridge (default key resolves via bare
+  alias to `SYS_STARTUP.SYS_STARTUP_000`; default language is the selected
+  one). English text is `Pact sealed.`; all 15 languages resolve at fallback
+  index 0. The b18 `BootConfig` WB_Boot binding uses `notice_heading_key`
+  (`SYS_ATTENTION_010`) and `notice_body_key` (`SYS_ATTENTION_020`), which
+  `configure_boot_runtime` resolves separately and joins with a blank line.
 - `apply_boot_language(runtime, code)` accepts g06/save/font codes and
   canonical ids (`es-ES` -> `es`, `zh-hans` -> `zh-Hans`); unknown codes
   return false without changing selection or diagnostics.
@@ -290,9 +293,12 @@ so the default tests exercise skip/failure paths only.
   whose languages match g06, validates `config` when supplied, selects the
   initial language from `options.system_language_code`, else
   `config.default_language`, else the runtime default, and fills
-  `options.notice_text` from the resolved notice for that language (key from
-  `config.notice_text_key`, default `SYS_STARTUP_000`). Null options, unloaded
-  runtime, invalid config or a missing notice return `ok=false` with `error`.
+  `options.notice_text` from the resolved b18 WB_Boot notice keys for that
+  language (`config.notice_heading_key` / `config.notice_body_key`, defaults
+  `SYS_ATTENTION_010` / `SYS_ATTENTION_020`, joined by a blank line; the
+  heading and body lookups are also exposed as `heading_notice` /
+  `body_notice`). Null options, unloaded runtime, invalid config or a missing
+  notice key return `ok=false` with `error`.
 
 `tests/loc_ui/test_loc_ui.cpp` drives `BootFlow` with fast synthetic timings:
 first-run reaches `LanguageSelect` (phase tick 15) with `es-ES` seeded and the
