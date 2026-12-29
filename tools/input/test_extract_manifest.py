@@ -89,13 +89,15 @@ class KeyValuesParserTests(unittest.TestCase):
         # "ゲーム" UTF-8 bytes: e3 82 b2 e3 83 bc e3 83 a0; each non-ASCII char
         # closes/reopens the literal so no following hex digit is swallowed.
         self.assertIn(
-            '\\xe3\\x82\\xb2" u8"\\xe3\\x83\\xbc" u8"\\xe3\\x83\\xa0" u8"Z"', escaped
+            '\\xe3\\x82\\xb2" "\\xe3\\x83\\xbc" "\\xe3\\x83\\xa0" "Z"', escaped
         )
         # Every non-ASCII byte run is followed by a literal break/reopen so the
         # next ASCII hex digit cannot be swallowed into the \x escape.
-        self.assertIn('" u8"', escaped)
+        self.assertIn('" "', escaped)
+        # Ordinary string literals stay const char* in both C++17 and C++20.
+        self.assertNotIn("u8", escaped)
         self.assertTrue(escaped.endswith('Z"'))
-        self.assertEqual(ex.cpp_str("Game"), 'u8"Game"')
+        self.assertEqual(ex.cpp_str("Game"), '"Game"')
 
 
 class SyntheticControllerTests(unittest.TestCase):
