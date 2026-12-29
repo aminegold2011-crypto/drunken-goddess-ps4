@@ -15,7 +15,7 @@ set(DG_UI_TEST_SOURCES
     test_ui_extracted_screen.cpp
 )
 if(DG_UI_D04_AVAILABLE)
-    list(APPEND DG_UI_TEST_SOURCES test_d04_render_sink.cpp)
+    list(APPEND DG_UI_TEST_SOURCES test_d04_render_sink.cpp test_ui2d_scene.cpp)
 endif()
 
 get_filename_component(DG_UI_REPO_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/../../.." ABSOLUTE)
