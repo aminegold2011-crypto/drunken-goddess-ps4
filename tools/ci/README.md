@@ -1,0 +1,268 @@
+# Unified repository verification (`tools/ci/validate_repo.py`)
+
+`validate_repo.py` is the single host-runnable quality gate for this repository.
+It runs every committed checker/test that works without original game files,
+validates repository-wide invariants (Python syntax, JSON, Markdown reports,
+workflow invariants, fleet PowerShell scripts), and skips checks that need
+originals, Windows, PowerShell or optional third-party packages with an explicit
+`[SKIP]` reason. It exits non-zero only when a check reports `[FAIL]`.
+
+## Usage
+
+From the repository root (or anywhere via the wrappers):
+
+```powershell
+python tools\ci\validate_repo.py                    # full suite (static + Python + native C++)
+python tools\ci\validate_repo.py --quick            # skip native C++ CMake/CTest suites
+python tools\ci\validate_repo.py --list             # list check ids/categories
+python tools\ci\validate_repo.py --json-out build\verify-repo\report.json
+```
+
+```powershell
+pwsh -NoProfile -File tools\ci\validate_repo.ps1
+powershell -ExecutionPolicy Bypass -File tools\ci\validate_repo.ps1 --quick
+```
+
+```sh
+sh tools/ci/validate_repo.sh
+sh tools/ci/validate_repo.sh --quick
+```
+
+Options:
+
+| Option | Effect |
+| --- | --- |
+| `--root DIR` | Repository root override (default: two levels above the script). |
+| `--quick` | Skip the five native C++ suites; static and Python checks still run. |
+| `--build-dir DIR` | Directory for native build trees (default: `<root>/build/verify-repo`). |
+| `--clean` | Delete the build directory before running native suites. |
+| `--json-out FILE` | Write machine-readable results (`dgps4.validate-repo.v1`). |
+| `-v`, `--verbose` | Print captured output (last 20 lines) for passing checks too. |
+| `--list` | List all check ids, categories and descriptions, then exit. |
+
+Exit codes: `0` when no check failed (expected `SKIP`s are allowed), `1` when any
+check failed, `2` for an invalid `--root`.
+
+## Checks
+
+### Static and repository-wide gates
+
+| Check | What it verifies |
+| --- | --- |
+| `py-compile` | `py_compile` (via `py_compile.compile`, temp `.pyc` outside the repo) on every `.py` file in the repository: `tools/`, `scripts/`, `agent-kit/`, `src/render/ps4/scripts/` (build/out/cache dirs excluded). |
+| `json-files` | Every `.json` and `.jsonl` file in the repository (tracked or untracked, excluding `build/`, `out/`, cache and VCS directories) parses as UTF-8 JSON; JSONL record counts are reported. Includes `analysis/**` artifacts, manifests, schemas and `board/tasks.json`. |
+| `markdown-reports` | Report gate on `reports/tasks/*.md` (>= 900 bytes, headings `## Summary`, `## Findings`, `## Changes`, `## Verification`, `## Handoff / Next steps`, no unchecked `- [ ]`) and `reports/helpers/*.md` (>= 400 bytes, `## Summary` + `## Verification`, no unchecked boxes); extends the delivery gate in `agent-kit/bin/fleet-board.py` with the two extra headings required by `AGENTS.md`. |
+| `workflow-validator` | `scripts/ps4/ci/validate-workflow.py` on `.github/workflows/build-ps4.yml`. SKIPs when PyYAML is not installed (`pip install pyyaml`); the CI job installs PyYAML in a venv. |
+| `ps-scripts-pwsh` | `scripts/windows-rdp/validate-scripts.ps1` under PowerShell 7 (`pwsh`): parses all 9 fleet `.ps1` scripts, compiles `agent-kit` helpers and validates `board/tasks.json`. SKIPs when `pwsh` is absent. |
+| `ps-scripts-winps51` | Same script under Windows PowerShell 5.1 with `-SkipPython`. SKIPs on non-Windows hosts. |
+
+### Python checkers and self-tests (no originals required)
+
+| Check | Command / coverage |
+| --- | --- |
+| `dgpack-unittest` | `python tools/assets/test_dgpack.py --fixture-dir tests/fixtures/dgpack` |
+| `dgpack-fixture-check` | `python tools/assets/make_fixture.py --check tests/fixtures/dgpack` |
+| `dgpack-verify-fixture` | `python tools/assets/dgpack.py verify tests/fixtures/dgpack/sample.dgpack` |
+| `asset-manifest-selftest` | `python tools/ps4/selftest_validate_asset_manifest.py` (c08 validator, 20 checks) |
+| `asset-manifest-example` | `python tools/ps4/validate_asset_manifest.py docs/ps4/examples/asset_manifest.example.json` |
+| `audio-nid-verify` | `python tools/audio/verify_ps4_audio_nids.py` |
+| `iostore-utoc-selftest` | `python tools/iostore/utoc_parser.py selftest` (BLAKE3-160 vectors) |
+| `decompress-probe-selftest` | `python tools/ue5/decompress_probe.py self-test` (22 checks) |
+| `input-manifest-unittest` | `python tools/input/test_extract_manifest.py` (real-cache tests self-skip without originals) |
+| `device-helper-selftest` | `python scripts/ps4/device/selftest.py` (31 loopback checks, no PS4 needed) |
+
+### Original-cache-dependent verifiers (skip if the cache is absent)
+
+These run automatically when the files are present (for example on a fleet
+worker with `C:\dgps4-cache\original`); in CI they report `[SKIP]` with the
+missing prerequisite and do not fail the run.
+
+| Check | Command | Prerequisite |
+| --- | --- | --- |
+| `steaminput-manifest-check` | `extract_steaminput_manifest.py --steaminput-dir <dir> --check` | original `Config/SteamInput/game_actions_4150720.vdf` |
+| `iostore-package-index-verify` | `verify_package_index.py --paks-dir <paks>` | original main + global `.utoc/.ucas` |
+| `pak-legacy-parse` | `pak_legacy_parser.py --pak <pak> --no-write` | original `PUKEY_GODDESS_SHOT_TRICK-Windows.pak` |
+| `video-extract-verify` | `extract_videos.py --verify-only --no-decode-check --out-dir <dir>` | extracted video cache (`C:\dgps4-cache\analysis\video` or `$DGPS4_CACHE/analysis/video`) |
+| `video-repak-crosscheck` | `verify_with_repak.py --pak <pak>` | `pip install repak` + original `.pak` |
+| `opengnm-evaluate` | `evaluate_opengnm.py --cache-dir <cache>` | cloned third-party OpenGNM repos (`DG_THIRD_PARTY_DIR`) |
+
+`DG_ORIGINAL_CACHE` overrides the default original-cache root
+(`C:\dgps4-cache\original`).
+
+### Native C++ host suites
+
+All five require `cmake`, `ctest` and a C++ compiler on `PATH`; otherwise they
+report `[SKIP]`. `--quick` skips them. Build trees live in the ignored
+`build/verify-repo/` directory (or `--build-dir`).
+
+| Check | Build / test target | Coverage |
+| --- | --- | --- |
+| `cpp-top-level-tests` | root `CMakeLists.txt`: configure + build + `ctest` | 31 CTest entries: core/state (d01/d08), platform (d02), dgpack (d03), renderer (d04) |
+| `cpp-audio-tests` | `src/audio`: configure + build + `ctest` | d06 mixer/WAV host tests (1 CTest, 11 internal tests) |
+| `cpp-video-tests` | `tests/video`: configure + build + `ctest` | d11 DGFV codec host tests (1 CTest, 1118 checks) |
+| `cpp-save-tests` | `tools/save/run_host_tests.py --build-dir ... --config Release` | d09 persistence tests (1 CTest + direct run, 19 tests / 514 checks) |
+| `cpp-input-tests` | `tools/input/run_tests.py --skip-python` | d07 input library C++ tests (35 tests / 1507 checks) |
+
+`tools/input/test_extract_manifest.py` (Python) is run separately as
+`input-manifest-unittest`; the input runner is invoked with `--skip-python` to
+avoid duplicating it.
+
+## Not run (generators / external tooling)
+
+The following committed tools are generators or require external tools/game
+data and are intentionally not part of the automated gate:
+
+- `tools/assets/dgpack.py pack/extract`, `tools/assets/make_fixture.py` without
+  `--check` (the checked-in fixture and `--check` mode are verified).
+- `tools/gameplay/data_asset_census.py` (needs original containers + an Oodle
+  runtime DLL), `tools/iostore/package_index.py` (writes `analysis/iostore/`),
+  `tools/ps4/collect_runtime_inputs.py`, `tools/ue5/extract_original.py`
+  (downloads repak/retoc and extracts originals), `tools/ue5/event_scripts_inventory.py`,
+  `tools/video/extract_videos.py` without `--verify-only`, `scripts/ps4/build_pkg.py`
+  (needs OpenOrbis tools), `scripts/ps4/opengnm/evaluate_opengnm.py` with
+  `--clone-missing` (network), `scripts/fleet/gen-windows-rdp-workflow.py`
+  (writes workflow files), and `tools/video/dgfv.py` (format tool exercised by
+  the C++ video suite).
+- PS4 hardware/toolchain build (`scripts/ps4/ci/build-ps4-samples.sh` in
+  `.github/workflows/build-ps4.yml`) requires the OpenOrbis Linux toolchain and
+  stays in that workflow.
+
+## CI
+
+`.github/workflows/validate-repo.yml` runs this gate on `ubuntu-latest` for
+pushes to `main`, pull requests and manual dispatches. It checks out the repo
+with the pinned `actions/checkout` commit, creates a temporary venv with PyYAML
+so `workflow-validator` runs, and executes `tools/ci/validate_repo.py`. On Linux
+the Windows PowerShell checks are reported as `[SKIP]`, and checks that need
+`C:\dgps4-cache\original` are reported as `[SKIP]`; all static, Python and native
+C++ checks run.
+
+## Adding a check
+
+Add a `Check(id, category, description, fn)` entry to `build_checks()` in
+`tools/ci/validate_repo.py`. Each function returns a `CheckResult` with status
+`PASS`, `FAIL` or `SKIP`; use `_cmd_check(...)` for subprocess checkers and
+return an explicit `SKIP` reason when a prerequisite is unavailable. Keep new
+checks deterministic, offline (no network/originals unless guarded by the
+original-cache detection) and keep committed outputs small.
+
+## CI repository hygiene audit (`tools/ci/audit_repo.py`)
+
+`audit_repo.py` enforces the clean-room port's repository hygiene policy with
+only the Python standard library. It audits the committed/working tree and git
+history for:
+
+- **Forbidden original game artifacts** — UE/IoStore packages, cooked assets,
+  executables, audio/video/images/fonts, archives, raw frame containers, PS4
+  packages and credential material (`.exe/.dll/.pak/.ucas/.utoc/.wav/.wem/
+  .ogg/.mp3/.mp4/.png/.ttf/.otf/.uasset/.uexp/.ubulk/...`). A small explicit
+  allowlist of deterministic synthetic fixtures/renderer goldens is permitted
+  (pinned by SHA-256 and size cap).
+- **Secret-like literals** — GitHub/AWS/Slack/Google/OpenAI/Anthropic/Tailscale/
+  Stripe/GitLab/npm/PyPI/Docker tokens, private-key blocks, JWTs, URL-embedded
+  credentials, literal bearer tokens, literal credential assignments and
+  non-empty `password:` YAML input defaults. Reported values are always redacted.
+- **Oversized files** — files/blobs larger than the configured threshold
+  (default `5 MiB` = `5,242,880` bytes) are violations.
+- **`.gitignore` coverage** — verifies that the root `.gitignore` actually
+  ignores representative paths for every forbidden extension, original dump
+  directory (`original/`, `dgps4-cache/`), runtime/build directory and
+  credential filename pattern.
+
+## Usage
+
+Run from the repository root:
+
+```sh
+python tools/ci/audit_repo.py
+```
+
+Audit the tree and history of a specific ref without checking it out:
+
+```sh
+python tools/ci/audit_repo.py --ref origin/main --history-ref origin/main
+```
+
+Useful options:
+
+```text
+--root PATH                 repository root (default: parent of tools/ci)
+--ref REF                   audit tree at git ref instead of working tree
+--history-ref REF           history ref to audit (default: HEAD in a git repo)
+--skip-history              audit only the tree
+--max-file-bytes N          size threshold in bytes
+--max-file-mib N            size threshold in MiB (overrides --max-file-bytes)
+--strict-history-secrets    make historical secret warnings fatal
+--show-allowlist            print allowlist paths with synthetic provenance
+--json                      machine-readable output (secret values never included)
+```
+
+Exit codes: `0` = PASS, `1` = hygiene violations, `2` = usage/git error.
+
+## CI usage
+
+The check needs no third-party packages and no original game files. Checkout
+full history so the history audit sees more than the synthetic shallow clone
+(if the clone is shallow the tool prints a note and scans what is available):
+
+```yaml
+jobs:
+  repo-hygiene:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Repository hygiene audit (system python3 3.8+; stdlib only)
+        run: python3 tools/ci/audit_repo.py --ref origin/main --history-ref origin/main
+```
+
+Local pre-push check (fast; skips history):
+
+```sh
+python tools/ci/audit_repo.py --skip-history
+python tools/ci/test_audit_repo.py
+```
+
+## Allowlist policy and current synthetic entries
+
+The allowlist lives in `ALLOWED_FIXTURES` inside `audit_repo.py`. Every entry is
+an explicit repository-relative path with:
+
+- a pinned `sha256` of the exact fixture bytes (tampering/replacement fails),
+- a `max_bytes` sanity cap,
+- `reason` and `generator` fields documenting synthetic provenance.
+
+There are currently **16 allowlisted paths** (15 in the current tree + 1
+historical):
+
+- `tests/fixtures/dgpack/sample.dgpack` — synthetic `.dgpack` v1.0 pack built
+  by `tools/assets/make_fixture.py` from 13 synthetic payloads.
+- `tests/fixtures/dgpack/source/**` (11 `.bin` files: audio `beep_pcm16.bin`,
+  font atlas `synthetic_glyphs.bin`, misc `empty*.bin`, `mixed_8k_*.bin`,
+  `random_2k.bin`, `repetitive_48k.bin`, textures `checker_rgba.bin`,
+  `gradient_r8.bin`, video `intro_rgb24.bin`) — deterministic bytes emitted by
+  `tools/assets/make_fixture.py` (DGFIX headers / SHA-256 counters / patterns).
+- `tests/render/golden/{triangle_32x32,quad_64x48,textured_32x32}.ppm` —
+  procedural CPU-renderer golden frames emitted by
+  `dg_render_tests --emit-golden` from synthetic scenes in
+  `tests/render/test_renderer.cpp`.
+- `tests/assets/fixtures/synthetic.dgpack` (**historical only**, removed from
+  the current tree) — superseded deterministic synthetic prototype fixture
+  added in commit `31c7c56` by `tests/assets/synthetic_fixture.py`; allowlisted
+  so the immutable history audit passes without a force-push.
+
+Adding a new binary fixture/golden requires an explicit entry with its SHA-256,
+size cap and synthetic generator rationale. Original game files are never
+allowlisted.
+
+## History secret warnings
+
+Current-tree secret hits are always fatal. Historical blobs are immutable under
+the fleet's no-force-push rule, so secret-like hits in historical blobs are
+reported as advisory warnings by default (`--strict-history-secrets` makes them
+fatal). Any current-tree occurrence must be removed/rotated immediately; the
+baseline audit found and removed a committed default RDP password from
+`.github/workflows/windows-rdp.yml` and its generator template.
