@@ -4,12 +4,17 @@
 Steps (each failure makes the script exit non-zero):
   1. Configure, build and run the C++ unit tests (tests/text + src/text) with
      each available compiler (g++ / clang++ by default) through CMake + CTest.
-  2. Run the Python unit tests for tools/text/loc_import.py.
+  2. Run the Python unit tests (test_loc_import.py, test_loc_compile.py).
   3. Import tests/text/fixtures/extracted_sample.json with loc_import.py and
      byte-compare the generated tables with the checked-in fixtures.
+  4. Compile the synthetic fixture with loc_compile.py and byte-compare both
+     generated tables/manifests, then run --verify.
+  5. Verify the committed real extracted subset manifest/output and reproduce
+     its committed font glyph coverage report from data/ui/font_cmap_ranges.json.
 
 Everything is written under a temporary build root (or --build-root), so the
-repository working tree is never modified. All test data is synthetic.
+repository working tree is never modified. Fixture data is synthetic; step 5
+checks the small committed derived subset from the original Windows build.
 """
 from __future__ import annotations
 
@@ -112,7 +117,7 @@ def run_python_tests() -> bool:
             "-s",
             str(TESTS_TEXT),
             "-p",
-            "test_loc_import.py",
+            "test_*.py",
             "-v",
         ],
         cwd=str(REPO_ROOT),
@@ -126,9 +131,9 @@ def run_python_tests() -> bool:
     for line in (proc.stdout or "").splitlines():
         log("  " + line)
     if proc.returncode != 0:
-        log("[FAIL] python/loc_import")
+        log("[FAIL] python/unit")
         return False
-    log("[PASS] python/loc_import")
+    log("[PASS] python/unit")
     return True
 
 
@@ -169,6 +174,122 @@ def run_import_fixture_parity(build_root: Path) -> bool:
         else:
             log(f"  {checked_in.name}: byte-identical ({checked_in.stat().st_size} bytes)")
     log("[PASS] import-fixture-parity" if ok else "[FAIL] import-fixture-parity")
+    return ok
+
+
+def run_captured(cmd):
+    proc = subprocess.run(
+        [str(c) for c in cmd],
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+    )
+    for line in (proc.stdout or "").splitlines():
+        log("  " + line)
+    return proc
+
+
+def run_compile_parity(build_root: Path) -> bool:
+    out_dir = build_root / "compile-parity"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    compact_out = out_dir / "sample.loc.compact.json"
+    canonical_out = out_dir / "sample.loc.json"
+    manifest_out = out_dir / "sample.manifest.json"
+    proc = run_captured(
+        [
+            sys.executable,
+            REPO_ROOT / "tools" / "text" / "loc_compile.py",
+            FIXTURES / "extracted_sample.json",
+            "--compact-out",
+            compact_out,
+            "--canonical-out",
+            canonical_out,
+            "--manifest-out",
+            manifest_out,
+        ]
+    )
+    if proc.returncode != 0:
+        log("[FAIL] compile-fixture-parity: compiler failed")
+        return False
+    ok = True
+    for generated, checked_in in [
+        (canonical_out, FIXTURES / "sample.loc.json"),
+        (compact_out, FIXTURES / "sample.loc.compact.json"),
+    ]:
+        if generated.read_bytes() != checked_in.read_bytes():
+            log(f"[FAIL] compile-fixture-parity: {generated.name} differs from {checked_in}")
+            ok = False
+        else:
+            log(f"  {checked_in.name}: byte-identical ({checked_in.stat().st_size} bytes)")
+    verify = run_captured(
+        [
+            sys.executable,
+            REPO_ROOT / "tools" / "text" / "loc_compile.py",
+            "--verify",
+            "--compact-out",
+            compact_out,
+            "--manifest-out",
+            manifest_out,
+        ]
+    )
+    if verify.returncode != 0:
+        log("[FAIL] compile-fixture-parity: --verify failed")
+        ok = False
+    log("[PASS] compile-fixture-parity" if ok else "[FAIL] compile-fixture-parity")
+    return ok
+
+
+def run_real_subset_checks(build_root: Path) -> bool:
+    data_text = REPO_ROOT / "data" / "text"
+    compact_path = data_text / "localization_extract_subset.compact.json"
+    manifest_path = data_text / "localization_extract_subset.manifest.json"
+    coverage_path = data_text / "localization_extract_subset.coverage.json"
+    ok = True
+    verify = run_captured(
+        [
+            sys.executable,
+            REPO_ROOT / "tools" / "text" / "loc_compile.py",
+            "--verify",
+            "--compact-out",
+            compact_path,
+            "--manifest-out",
+            manifest_path,
+        ]
+    )
+    if verify.returncode != 0:
+        log("[FAIL] real-subset: manifest verification failed")
+        ok = False
+    out_dir = build_root / "real-subset"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    regenerated = out_dir / "coverage.json"
+    coverage = run_captured(
+        [
+            sys.executable,
+            REPO_ROOT / "tools" / "text" / "loc_coverage.py",
+            "--font-manifest",
+            REPO_ROOT / "data" / "ui" / "font_manifest.json",
+            "--cmap-manifest",
+            REPO_ROOT / "data" / "ui" / "font_cmap_ranges.json",
+            "--table",
+            compact_path,
+            "--report-out",
+            regenerated,
+        ]
+    )
+    if coverage.returncode != 0:
+        log("[FAIL] real-subset: coverage check reported missing glyphs or errors")
+        ok = False
+    elif regenerated.read_bytes() != coverage_path.read_bytes():
+        log("[FAIL] real-subset: regenerated coverage report differs from committed report")
+        ok = False
+    else:
+        log(
+            f"  {coverage_path.name}: byte-identical "
+            f"({coverage_path.stat().st_size} bytes)"
+        )
+    log("[PASS] real-subset" if ok else "[FAIL] real-subset")
     return ok
 
 
@@ -214,6 +335,8 @@ def main(argv=None) -> int:
         if not args.skip_python:
             results.append(("python", run_python_tests()))
             results.append(("import-parity", run_import_fixture_parity(build_root)))
+            results.append(("compile-parity", run_compile_parity(build_root)))
+            results.append(("real-subset", run_real_subset_checks(build_root)))
     finally:
         if temp_ctx is not None:
             temp_ctx.cleanup()
