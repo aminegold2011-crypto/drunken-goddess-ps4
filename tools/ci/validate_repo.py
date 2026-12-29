@@ -294,6 +294,16 @@ def detail_ctest(output: str) -> str:
     return _clip(_last_line(output)) or "ctest OK"
 
 
+def detail_asset_pipeline_gate(output: str) -> str:
+    m = re.search(
+        r"ASSET-PIPELINE-GATE: (PASS|FAIL) subchecks=(\d+) failed=(\d+) skipped=(\d+)",
+        output,
+    )
+    if m:
+        return f"{m.group(2)} subchecks, {m.group(3)} failed, {m.group(4)} skipped"
+    return _clip(_last_line(output), 160) or "asset pipeline gate checked"
+
+
 def detail_powershell(script_count: Optional[int] = None) -> Callable[[str], str]:
     def _inner(output: str) -> str:
         scripts = len(re.findall(r"(?m)^OK \[", output))
@@ -529,6 +539,37 @@ def check_dgpack_unittest(ctx: Context) -> CheckResult:
             "--fixture-dir",
             "tests/fixtures/dgpack",
         ],
+        detail_fn=detail_unittest,
+    )
+
+
+def check_asset_pipeline_gate(ctx: Context) -> CheckResult:
+    args: List[object] = ["tools/assets/check_asset_pipeline.py"]
+    if ctx.quick:
+        args.append("--no-cpp")
+    else:
+        args += ["--cpp-build-dir", str(ctx.build_root / "asset-gate-cpp")]
+    return _cmd_check(
+        ctx,
+        args,
+        detail_fn=detail_asset_pipeline_gate,
+        timeout=900,
+    )
+
+
+def check_build_manifest_unittest(ctx: Context) -> CheckResult:
+    return _cmd_check(
+        ctx,
+        ["tests/assets/test_build_manifest.py", "-v"],
+        detail_fn=detail_unittest,
+        timeout=900,
+    )
+
+
+def check_asset_pipeline_unittest(ctx: Context) -> CheckResult:
+    return _cmd_check(
+        ctx,
+        ["tests/assets/test_check_asset_pipeline.py", "-v"],
         detail_fn=detail_unittest,
     )
 
@@ -1011,6 +1052,9 @@ def build_checks() -> List[Check]:
         Check("ps-scripts-pwsh", "windows", "Parse fleet PowerShell scripts with pwsh 7 + agent-kit/board checks", check_ps_pwsh),
         Check("ps-scripts-winps51", "windows", "Parse fleet PowerShell scripts with Windows PowerShell 5.1", check_ps_winps51),
         # Python checkers / self-tests
+        Check("asset-pipeline-gate", "python", "tools/assets/check_asset_pipeline.py metadata + determinism + reader gate", check_asset_pipeline_gate),
+        Check("asset-pipeline-unittest", "python", "tests/assets/test_check_asset_pipeline.py gate metadata checks", check_asset_pipeline_unittest),
+        Check("build-manifest-unittest", "python", "tests/assets/test_build_manifest.py synthetic builder tests", check_build_manifest_unittest),
         Check("dgpack-unittest", "python", "tools/assets/test_dgpack.py unit + fixture tests", check_dgpack_unittest),
         Check("dgpack-fixture-check", "python", "tools/assets/make_fixture.py --check", check_dgpack_fixture),
         Check("dgpack-verify-fixture", "python", "tools/assets/dgpack.py verify committed sample", check_dgpack_verify),
