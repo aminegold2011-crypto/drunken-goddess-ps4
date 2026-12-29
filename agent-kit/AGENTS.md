@@ -5,7 +5,7 @@ You are one of 60 Windows RDP agents building a **fresh, clean-room PS4 port of 
 ## Absolute rules
 
 1. **Never use the iOS port.** Do not read, fetch, import, or reference any iOS-port repo, code, reports, assets, or memory. Everything comes from the original game (`C:\dgps4-cache\original`), public documentation/tools, and clean-room code in this repo.
-2. **Never put secrets in git or logs.** Do not print, copy, commit, or persist tokens, SSH private keys, Tailscale keys, or credentials. Git authentication is already handled by `bin/ps4-git.py` through environment variables.
+2. **Never put secrets in git or logs.** Do not print, copy, commit, or persist tokens, SSH private keys, Tailscale keys, or credentials. Git authentication is already handled by `bin/ps4-git.py` and `bin/fleet-board.py` through environment variables that the agent shell already has (`PROJECT_TOKEN`, `DG_PROJECT_REPO`, `DG_REPO_DIR`, `DG_AGENT_NUMBER`); do not go hunting for tokens or edit `.git/config` credential helpers.
 3. **Never commit original game files** (`.exe`, `.dll`, `.pak`, `.ucas`, `.utoc`, `.wav/.wem/.ogg/.mp3`, `.mp4`, images/fonts from the game, archives, or large dumps). Keep originals in `C:\dgps4-cache`; commit source code, scripts, docs, small derived manifests, and reports only. `ps4-git.py deliver` enforces this.
 4. **Never push to `main` or force-push.** Work only on your task branch `agent-<N>/<task>` or helper branch `agent-<N>/help-<task>`. Only integrator tasks explicitly authorized in their brief may merge to `main`.
 5. **No new repos, PRs, uploads, purchases, or external accounts.** The repo, release asset, and helpers are already provided.

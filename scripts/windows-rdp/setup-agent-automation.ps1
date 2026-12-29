@@ -150,6 +150,9 @@ $json = $config | ConvertTo-Json -Depth 5
 [IO.File]::WriteAllText($configPath, $json, (New-Object System.Text.UTF8Encoding -ArgumentList $false))
 try {
   & icacls.exe $configPath /inheritance:r /grant "*S-1-5-18:F" /grant "*S-1-5-32-544:F" /Q | Out-Null
+  # The OpenCode service starter runs as the agent's RDP user and seeds
+  # PROJECT_TOKEN / DG_* into the service environment from this file.
+  if ($rdpSid) { & icacls.exe $configPath /grant "*${rdpSid}:R" /Q | Out-Null }
 } catch {}
 
 function Set-Prop {
@@ -316,6 +319,23 @@ if (-not $exe) {
   } catch {}
 }
 if (-not $exe) { Write-SvcLog "ERROR: opencode executable not found"; exit 1 }
+
+# Seed the environment inherited by the OpenCode server and every agent shell so
+# git pushes / board marker updates authenticate through bin\ps4-git.py and
+# bin\fleet-board.py (which read PROJECT_TOKEN from the environment).
+try {
+  $rcPath = "C:\ProgramData\opencode\runner-config.json"
+  if (Test-Path -LiteralPath $rcPath) {
+    $rc = Get-Content -Raw -LiteralPath $rcPath -ErrorAction Stop | ConvertFrom-Json
+    if ($rc.projectToken) { $env:PROJECT_TOKEN = [string]$rc.projectToken }
+    if ($rc.projectRepo) { $env:DG_PROJECT_REPO = [string]$rc.projectRepo }
+    if ($rc.workDir) { $env:DG_REPO_DIR = (Join-Path ([string]$rc.workDir) "repo") }
+    if ($rc.agent) { $env:DG_AGENT_NUMBER = [string]$rc.agent }
+    Write-SvcLog "agent env seeded: PROJECT_TOKEN set=$([bool]$env:PROJECT_TOKEN), DG_PROJECT_REPO=$env:DG_PROJECT_REPO, DG_AGENT_NUMBER=$env:DG_AGENT_NUMBER"
+  } else {
+    Write-SvcLog "runner-config.json not found; agent env not seeded"
+  }
+} catch { Write-SvcLog "agent env seed error: $($_.Exception.Message)" }
 
 # Refresh profile configs/skills/files from ProgramData (single source of truth).
 try {
