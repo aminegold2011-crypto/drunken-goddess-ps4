@@ -21,6 +21,8 @@
 namespace dg {
 namespace story {
 
+struct CommandHandlerSpec;
+
 struct OutputEvent {
   uint64_t sequence = 0;
   std::string kind;
@@ -171,7 +173,11 @@ class ScriptVm {
   Flow handle_start_main_game(const Export& export_value);
   Flow handle_start_search_mode(const Export& export_value);
   Flow handle_external(const Export& export_value, const char* kind);
-  Flow handle_generic(const Export& export_value);
+  Flow handle_typed_command(const Export& export_value,
+                            const CommandHandlerSpec& handler);
+  Flow apply_wait_if_requested(const Export& export_value);
+  Flow handle_generic(const Export& export_value,
+                      const CommandHandlerSpec* spec = nullptr);
 
   bool evaluate_condition_refs(const std::vector<int>& refs, bool& result);
   void push_commands_frame(const Script* script, std::vector<int> commands,
