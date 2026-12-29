@@ -1,9 +1,17 @@
 # PS4 DualShock 4 hookup for `src/input/`
 
-Status: boundary + conversion code **implemented and host-tested** (`src/input/ps4_pad_hook.*`,
-`tests/input/test_ps4_hook.cpp`). The PS4-side sampler that calls `scePad*` is a
-**documented adapter sketch only** — it has not been compiled against a PS4 toolchain in
-this task. Toolchain/API verification belongs to `c01`/`c03`/`c07`.
+Status: **implemented and host-tested** (s04, building on d07/c07). The conversion boundary
+(`src/input/ps4_pad_hook.*`, `tests/input/test_ps4_hook.cpp`), host-testable backend core
+(`src/input/ps4_input_core.*`), and PS4-only OpenOrbis source (`src/input/ps4_input.cpp`)
+are committed. `ps4_input.cpp` is selected by `src/input/CMakeLists.txt` only for PS4
+targets (`DG_TARGET_PS4`, `CMAKE_SYSTEM_NAME` `Orbis`/`PS4`, `DG_PLATFORM_TARGET=ps4`, or
+explicit `-DDG_INPUT_BUILD_PS4_SCE_PAD=ON`) and links `-lScePad`. Host tests compile the
+same translation unit against `tests/input/fake_orbis/orbis/Pad.h` +
+`tests/input/fake_sce_pad.cpp`. PS4-target compilation of all `src/input/*.cpp` against the
+OpenOrbis v0.5.4 sysroot, an Orbis CMake probe (`ps4_input.cpp` selected, `-DDG_INPUT_PS4_SCE_PAD=1`,
+`ScePad` linked) and a link-only ELF smoke test were verified on this host with clang/LLD
+20.1.8 (details in `reports/tasks/s04.md`). Full game/runtime PS4 linking and on-console
+hardware checks remain pending (no console attached).
 
 ## 1. Design boundary
 
@@ -35,7 +43,7 @@ PS4-specific pieces are the SDK calls and the field copy.
 
 ```cpp
 struct Ps4PadSample {
-  std::uint32_t buttons = 0;   // ScePadData.buttons bitmask
+  std::uint32_t buttons = 0;   // OrbisPadData.buttons bitmask
   std::uint8_t left_x  = 128;  // sticks: 0..255 (0 = left/up, 128 = centre, 255 = right/down)
   std::uint8_t left_y  = 128;
   std::uint8_t right_x = 128;
@@ -58,10 +66,14 @@ Conversion performed by `ps4_pad_sample_to_gamepad()`:
 
 ### Button bitmask (`Ps4PadLayout`)
 
-Defaults follow the public OpenOrbis `pad.h` `ScePadButtonDataOffset` values. **These
-constants were not checked against the CI-pinned SDK header in this task**; the layout is
-a single overrideable struct (`ps4_default_layout()` / custom `Ps4PadLayout`) so a
-mismatch from `c01`/`c03`/`c07` is a one-line fix.
+Defaults follow OpenOrbis v0.5.4 (`b458dfd9d2f5c40aa249b127c9b9b4488afdc686`)
+`include/orbis/_types/pad.h:17-35` (git-tag header SHA-256
+`4b71d30c7f070bd8574c0b9b5d00a876fa7767501aa033fbb67402fa871151fc`; release-tarball sysroot
+header SHA-256 `4e48eeba93631f57bc44e77632915b3c03016df2d19e5355fe693ca995be7839`, same mask
+values), as verified by c07.
+`tests/input/test_ps4_input.cpp` asserts every `Ps4PadLayout` mask against the
+`ORBIS_PAD_BUTTON_*` constants. The layout remains overrideable through
+`Ps4BackendConfig::layout` / `Ps4InputBackend::set_layout()`.
 
 | PS4 button (public OpenOrbis name) | Default mask | Neutral `PadButton` | VDF source | Logical action (both sets) |
 | --- | --- | --- | --- | --- |
@@ -98,90 +110,174 @@ Notes:
   that read triggers). `GamepadMapper` does not bind triggers because the shipped VDFs
   leave them unbound.
 
-## 3. Adapter sketch (to compile once the PS4 toolchain is pinned)
+## 3. Implemented backend (`s04`)
+
+| File | Role |
+| --- | --- |
+| `src/input/ps4_input_core.hpp/.cpp` | Host-testable `Ps4PadSource` interface, `Ps4BackendConfig`/`Ps4BackendStats`, `Ps4InputBackend` (open/read/close, failure backoff, reconnect, idle frames), and `Ps4InputSession` (backend + d07 `InputManager` + SearchControls switch helpers). Includes no SDK header. |
+| `src/input/ps4_input_sce.hpp` | Declares `make_sce_pad_source()` (PS4 OpenOrbis implementation). |
+| `src/input/ps4_input.cpp` | PS4-only `ScePadSource` using `<orbis/Pad.h>`; selected only for PS4 targets by `src/input/CMakeLists.txt` (links `-lScePad`, defines `DG_INPUT_PS4_SCE_PAD=1`). |
+| `tests/input/fake_orbis/orbis/Pad.h` | Host stub mirroring OpenOrbis v0.5.4 declarations/structs used by `ps4_input.cpp`. |
+| `tests/input/fake_sce_pad.hpp/.cpp` | Host fake of the six `scePad*` C entry points with call recording and scriptable return codes/pad state. |
+| `tests/input/test_ps4_input.cpp` | 17 host tests covering constants, field copy, lifecycle/retry/reconnect, every mapped button in both action sets, unbound controls, sticks/deadzones, action-set switching and disconnect release. |
+
+`ps4_input.cpp` field copy (exact OpenOrbis v0.5.4 names):
 
 ```cpp
-// platform/ps4/ps4_input_backend.cpp — PS4-only translation unit.
-// NOT compiled in the host build; API names/signatures below must be checked
-// against the OpenOrbis / ps4-kit headers pinned by the PS4 toolchain tasks.
-#include <pad.h>                 // OpenOrbis / ps4-kit (c03/c07)
-#include "input/input.hpp"
+#include <orbis/Pad.h>
 
-class Ps4InputBackend final : public dg::input::InputBackend {
- public:
-  bool init() {
-    if (scePadInit() != 0) return false;
-    handle_ = scePadOpen(0 /* userId */, SCE_PAD_PORT_TYPE_STANDARD, 0, nullptr);
-    return handle_ >= 0;
-  }
-
-  bool poll(dg::input::RawInputFrame& out) override {
-    out = dg::input::RawInputFrame{};
-    if (handle_ < 0) return false;
-    ScePadData data{};
-    if (scePadReadState(handle_, &data) != 0) return false;
-
-    dg::input::Ps4PadSample sample;
-    sample.buttons   = data.buttons;
-    sample.left_x    = data.leftStick.x;
-    sample.left_y    = data.leftStick.y;
-    sample.right_x   = data.rightStick.x;
-    sample.right_y   = data.rightStick.y;
-    sample.l2        = data.l2;
-    sample.r2        = data.r2;
-    sample.connected = data.connected != 0;
-    out.gamepad = dg::input::ps4_pad_sample_to_gamepad(sample);
-    return true;
-  }
-
-  void shutdown() {
-    if (handle_ >= 0) {
-      scePadClose(handle_);
-      handle_ = -1;
-    }
-  }
-
- private:
-  int handle_ = -1;  // ScePadHandle in the real SDK; type to be confirmed with c03/c07
-};
+OrbisPadData state{};
+const std::int32_t rc = (api == Ps4PadReadApi::Read)
+    ? scePadRead(handle, &state, 1)        // documented fallback, count = 1
+    : scePadReadState(handle, &state);     // default
+if (rc != 0) return rc;
+out.buttons   = state.buttons;             // uint32_t
+out.left_x    = state.leftStick.x;         // stick { uint8_t x, y; }
+out.left_y    = state.leftStick.y;
+out.right_x   = state.rightStick.x;
+out.right_y   = state.rightStick.y;
+out.l2        = state.analogButtons.l2;    // NOT state.l2
+out.r2        = state.analogButtons.r2;    // NOT state.r2
+out.connected = state.connected != 0;
 ```
 
-Frame loop usage (engine side):
+Intentionally not sampled: `state.orientation`, `acceleration`,
+`angularVelocity`, `touch`, `timestamp` — c07 confirmed no shipped VDF binds motion or
+touch; the three `StickPadGyro` actions are driven by sticks only. Vibration and light-bar
+calls are not used (never enabled; no VDF binding). Only one standard DualShock 4
+(`controller_ps4`, title `DUALSHOCK 4`, `ORBIS_PAD_PORT_TYPE_STANDARD == 0`, index 0) is
+opened; the caller supplies `user_id` (from `sceUserServiceGetInitialUser` or the
+foreground-user flow when c03/c09 provides it).
+
+Lifecycle (`Ps4InputBackend`):
+
+- `start()` calls `source.init()` once, then `open(user_id, port_type, index)` and
+  optionally `get_controller_info()` (diagnostic only; never overrides `InputConfig`
+  deadzones). `start()` while started is a no-op returning whether a handle is open.
+- `poll()` always clears `out` to an idle `RawInputFrame` first and returns `true` only on
+  a fresh connected sample converted through `ps4_pad_sample_to_gamepad(sample, layout)`.
+- `read()` error or `connected == 0`: close the handle, schedule a retry after
+  `retry_interval_frames` polled frames (default 60 ≈ 1 s at 60 FPS), return `false` with
+  an idle frame. Retry reuses the successful `scePadInit` and calls `scePadOpen` again.
+- `init`/`open` failure: stay started, feed idle frames, retry after the same backoff.
+- `stop()` closes an open handle (counting close failures) and stops polling; idempotent.
+- `set_read_api(Ps4PadReadApi::Read)` switches from `scePadReadState` to
+  `scePadRead(handle, &state, 1)` at runtime if hardware shows `ReadState` not filling
+  analog fields (see the Pad.md drift below).
+
+Frame loop usage (`Ps4InputSession`):
 
 ```cpp
-Ps4InputBackend pad_backend;
-pad_backend.init();
+#include "input/ps4_input_sce.hpp"
 
-dg::input::InputManager input;              // default GameControls set
-dg::input::RawInputFrame raw;
+auto source = dg::input::make_sce_pad_source();   // keep alive; owned by caller
+dg::input::Ps4BackendConfig backend_config;
+backend_config.user_id = userId;                  // resolved by caller (c03/c09)
+dg::input::Ps4InputSession input(*source, backend_config);  // default GameControls
+input.start();
 while (frame_loop_running()) {
-  raw = dg::input::RawInputFrame{};         // keyboard filled by host layer if any
-  if (pad_backend.poll(raw)) {
-    input.update(raw);                      // deterministic per-frame state
-  } else {
-    input.update(dg::input::RawInputFrame{}); // disconnected/exhausted → idle frame
-  }
-
+  input.poll();                                   // always updates InputManager;
+                                                  // idle frame on disconnect/failure
   if (input.action_just_pressed(dg::input::LogicalAction::Confirm)) { /* accept */ }
   if (input.action_held(dg::input::LogicalAction::CameraStick)) {
     const auto& cam = input.state().action(dg::input::LogicalAction::CameraStick);
-    // cam.x, cam.y already deadzoned and rescaled; apply camera sensitivity/DT here
+    // cam.x, cam.y already deadzoned and rescaled
   }
+  input.set_search_controls(in_search_mode);      // GameControls <-> SearchControls;
+                                                  // switch frame suppresses edges
 }
-pad_backend.shutdown();
+input.stop();                                      // calls scePadClose
 ```
 
-Sketch caveats to verify on real PS4 toolchain/CI (`c01`/`c03`/`c07`):
+Host test loop uses the same code path with `fake_sce_pad.cpp` satisfying the C symbols;
+nothing in `ps4_input_core.*` depends on the SDK.
 
-- `scePadInit`, `scePadOpen`, `scePadReadState`, `scePadClose` signatures, the port-type
-  enum name, `ScePadData` member names/types and `ScePadHandle` type. If only
-  `scePadRead` (batched) is available in the pinned revision, read one record and copy the
-  same fields.
-- `data.connected` may be a flag/bitfield rather than a bool; the copy `!= 0` handles both.
-- OpenOrbis `ScePadData.buttons` is a 32-bit field; confirm width.
-- If `scePadInit()` returns a non-zero error code or `scePadOpen` fails, keep polling idle
-  frames rather than skipping `InputManager::update()`, so releases/edge detection stay
-  correct.
+### OpenOrbis v0.5.4 API evidence
+
+OpenOrbis tag `v0.5.4`, commit `b458dfd9d2f5c40aa249b127c9b9b4488afdc686`:
+
+| Symbol | Prototype / field | Citation |
+| --- | --- | --- |
+| `scePadInit` | `int32_t scePadInit(void);` | `include/orbis/Pad.h:22` |
+| `scePadOpen` | `int32_t scePadOpen(int32_t userID, int32_t type, int32_t index, void *param);` | `Pad.h:23`; `ORBIS_PAD_PORT_TYPE_STANDARD == 0` in `_types/pad.h:5` |
+| `scePadClose` | `int32_t scePadClose(int32_t handle);` | `Pad.h:25` |
+| `scePadRead` | `int32_t scePadRead(int32_t handle, OrbisPadData *data, int32_t count);` | `Pad.h:26` |
+| `scePadReadState` | `int32_t scePadReadState(int32_t handle, OrbisPadData *data);` | `Pad.h:27` |
+| `scePadGetControllerInformation` | `int32_t scePadGetControllerInformation(int32_t handle, OrbisPadInformation *info);` | `Pad.h:30`; `_types/pad.h:121-132` |
+| `OrbisPadData` | `buttons`, `leftStick`, `rightStick`, `analogButtons{l2,r2}`, `orientation` (tarball: `quat`), `acceleration` (tarball: `acell`), `angularVelocity` (tarball: `vel`), `touch`, `connected` | `_types/pad.h:83-98` |
+| Link library | `LIBS := ... -lScePad ...` | `samples/input/Makefile:8` |
+
+File hashes verified for this task (git-tag headers vs release-tarball sysroot headers):
+
+- `include/orbis/Pad.h` — 3,920 bytes, git-tag SHA-256
+  `aba1a03c45155d6a4a926ee78f3cc8261a270e4254b6d0e4ba81b552e9448c0c`; tarball sysroot
+  SHA-256 `b2964a4f42d25fbf77a44ab13a1bb30410847f8491354ce25809d412576f6400`.
+- `include/orbis/_types/pad.h` — 2,891 bytes, git-tag SHA-256
+  `4b71d30c7f070bd8574c0b9b5d00a876fa7767501aa033fbb67402fa871151fc`; tarball sysroot
+  SHA-256 `4e48eeba93631f57bc44e77632915b3c03016df2d19e5355fe693ca995be7839`.
+- `lib/libScePad.so` — 22,000 bytes, SHA-256
+  `7c486a20c8213011eea734173d94c71d3119047fad5e68c2144df3ae8fdd479e`.
+- The only header drift between git tag and tarball is the three motion field names
+  (none are sampled; `ps4_input.cpp` compiled cleanly against both header sets).
+
+NIDs (`tools/input/verify_ps4_pad_nids.py`, unit-tested by
+`tools/input/test_ps4_pad_nids.py`) computed with the standard PS4 SHA-1/salted-base64
+algorithm and cross-checked against shadPS4 commit
+`303e15884a4b01fe61f31b4b56898383d97267ca`
+(`src/core/libraries/pad/pad.cpp`, 29,442 bytes, SHA-256
+`2d7ca49f2f13a98db8613f21a6aa51e5286708d142845245bba4853f3c112e2a`; 89/89 `scePad*`
+`RegisterLib` exports matched) and fpPS4 commit
+`accf9ec255e6d102aef5c1a9cf04a8059cb769b9`
+(`src/ps4_libscepad.pas`, 11,082 bytes, SHA-256
+`f65b210b4a9f4a6a6279af10e4c27647f10050576f96bbf4bc5705e5ebd775e6`; 11/11
+required+optional u64 NIDs matched):
+
+| Function | NID | u64 (little-endian) | Used |
+| --- | --- | --- | --- |
+| `scePadInit` | `hv1luiJrqQM` | `0x86fd65ba226ba903` | yes |
+| `scePadOpen` | `xk0AcarP3V4` | `0xc64d0071aacfdd5e` | yes |
+| `scePadReadState` | `YndgXqQVV7c` | `0x6277605ea41557b7` | yes (default) |
+| `scePadRead` | `q1cHNfGycLI` | `0xab570735f1b270b2` | yes (fallback) |
+| `scePadClose` | `6ncge5+l5Qs` | `0xea77207b9fa5e50b` | yes |
+| `scePadGetControllerInformation` | `gjP9-KQzoUk` | `0x8233fdfca433a149` | yes (optional diagnostic) |
+| `scePadOpenExt` | `WFIiSfXGUq8` | `0x58522249f5c652af` | no (verified optional) |
+| `scePadGetHandle` | `u1GRHp+oWoY` | `0xbb51911e9fa85a86` | no (verified optional) |
+| `scePadSetVibration` | `yFVnOdGxvZY` | `0xc8556739d1b1bd96` | no (verified optional) |
+| `scePadSetLightBar` | `RR4novUEENY` | `0x451e27a2f50410d6` | no (verified optional) |
+| `scePadResetLightBar` | `DscD1i9HX1w` | `0x0ec703d62f475f5c` | no (verified optional) |
+
+Doc drift note (c07): `Pad.md:108` claims `scePadReadState` "only reads the button state,
+not any of the analogue data", while OpenOrbis' `ootk_InputManager.cpp` sample reads sticks
+and `analogButtons` from the struct filled by `scePadReadState`. The backend therefore
+defaults to `scePadReadState` with a one-call/field runtime switch to
+`scePadRead(handle, &state, 1)`; which one is required on hardware is still unverified.
+
+Verified PS4-target build checks (host cross-compile, see `reports/tasks/s04.md`):
+
+- All 9 `src/input/*.cpp` (including `ps4_input.cpp` with the real OpenOrbis v0.5.4 sysroot
+  headers) compiled with clang 20.1.8 for `x86_64-pc-freebsd12-elf`, `-std=c++17
+  -D_GNU_SOURCE -fPIC -funwind-tables -Wall -Wextra -Wpedantic -Werror`, rc=0.
+- Orbis CMake probe produced `libdg_input.a` with `ps4_input.cpp` selected,
+  `DG_INPUT_PS4_SCE_PAD=1`, and `ScePad` linked.
+- Link-only ELF smoke test (outside repo) linked against `libScePad.so` with the six
+  `scePad*` `R_X86_64_JUMP_SLOT` imports present; it was not executed on a PS4.
+- `-D_GNU_SOURCE` is required with the v0.5.4 libc++ headers under strict `-std=c++17`;
+  root toolchain/build wiring must provide it (see `reports/tasks/s04.md` issue 1).
+
+Pending PS4 integration/hardware checks:
+
+- Wire `src/input` into the root PS4 build (`src/CMakeLists.txt` does not yet call
+  `add_subdirectory(input)`), link the full runtime ELF, and run under the PS4 CI workflow.
+- Confirm `OrbisPadData` ABI/layout and `state.connected` semantics on firmware.
+- Verify whether `scePadReadState` fills analog sticks/triggers; if not, set
+  `Ps4BackendConfig::read_api = Ps4PadReadApi::Read` (or `set_read_api`).
+- Verify physical mapping with a DS4 on console (`Cross`→Confirm, `Circle`→Cancel,
+  D-pad, L1/R1 tabs, OPTIONS→Menu, left stick D-pad in `GameControls` / `Move` in
+  `SearchControls`, right stick `Camera` in both) and measure raw drift/range for tuning
+  `InputConfig` deadzones (0.20/0.95), stick-as-D-pad threshold (0.50) and repeat frames
+  (12/4).
+- Resolve device user id via `sceUserServiceGetInitialUser`/foreground-user flow and ensure
+  the Pad system module is loaded before `scePadInit` (c03/c05/c09 integration).
 
 ## 4. Integration checklist
 
@@ -197,15 +293,20 @@ Sketch caveats to verify on real PS4 toolchain/CI (`c01`/`c03`/`c07`):
 - Multiple pads, rumble, light bar, touchpad gestures, gyro and the PS button are outside
   `GamepadState` today. Only the first standard pad (slot 0) is modeled; adding more
   requires extending `RawInputFrame`/`InputManager`, not the PS4 adapter contract.
-- Keep `platform/ps4/` translation units out of the host test build (they need SDK
-  headers); the host build compiles only `src/input/*.cpp`, which has no SDK dependency.
+- `ps4_input.cpp` (which includes `<orbis/Pad.h>`) is compiled on host tests only against
+  `tests/input/fake_orbis/orbis/Pad.h` + `tests/input/fake_sce_pad.cpp`; it is excluded
+  from `dg_input` on host builds and selected only on PS4 targets.
 
 ## 5. Verification status
 
 | Item | Status | Evidence |
 | --- | --- | --- |
-| `Ps4PadSample` → `GamepadState` conversion | Confirmed by host tests | `tests/input/test_ps4_hook.cpp` (5 tests) run in `out/input-tests` |
-| Default button masks | Public OpenOrbis layout, **not** checked against CI SDK header | isolated in `Ps4PadLayout` for `c01`/`c03`/`c07` to confirm or override |
-| `scePad*` adapter sketch | Uncompiled | needs PS4 toolchain + sysroot |
-| VDF preset bindings for DualShock 4 | Confirmed from original `ps4_controller.vdf` | `data/input/steaminput_manifest.json`, 25 canonical bindings |
-| Stick/trigger semantics | Confirmed host behaviour + chosen conventions | `docs/input_architecture.md`, `test_gamepad.cpp`, `test_ps4_hook.cpp` |
+| `Ps4PadSample` → `GamepadState` conversion | Confirmed by host tests | `tests/input/test_ps4_hook.cpp` (5 tests) |
+| Default button masks | Confirmed vs OpenOrbis v0.5.4 header | `_types/pad.h:17-35` hash above; asserted in `tests/input/test_ps4_input.cpp` |
+| `scePad*` source (`ps4_input.cpp`) | Implemented; host-tested against fake `<orbis/Pad.h>` + fake `libScePad`; **PS4-target compile against OpenOrbis v0.5.4 sysroot confirmed**; on-console run pending | `tests/input/test_ps4_input.cpp` (`Ps4Backend.*`, 10 tests), `src/input/CMakeLists.txt` guard, Orbis probe + ELF smoke (`reports/tasks/s04.md`) |
+| `Ps4InputBackend` lifecycle/retry/reconnect | Confirmed by host tests | `Ps4Backend.*` tests with scripted fake return codes |
+| DS4 → VDF/logical mapping in both action sets | Confirmed by host tests vs c07 map (hash `bf5fc7b2…`) | `Ps4Mapping.*` tests (9 buttons × 2 sets, unbound set, sticks, deadzones) |
+| Action-set switching / disconnect release | Confirmed by host tests | `Ps4Session.*` tests |
+| NIDs for `libScePad` | Confirmed vs shadPS4 (89/89) + fpPS4 (11/11) | `tools/input/verify_ps4_pad_nids.py`, `test_ps4_pad_nids.py` |
+| VDF preset bindings for DualShock 4 | Confirmed from original `ps4_controller.vdf` | `data/input/steaminput_manifest.json`, c07 JSON, 25 canonical bindings |
+| Full PS4 runtime link + on-console hardware behavior | **Pending** | compile, Orbis CMake probe and link-only ELF smoke done with host clang/LLD 20.1.8; no console attached and root `src/CMakeLists.txt` wiring not yet done (checklist above) |

@@ -8,7 +8,6 @@ else()
 endif()
 
 option(DG_AUDIO_BUILD_TESTS "Build dg_audio host tests" ${DG_AUDIO_TESTS_DEFAULT})
-option(DG_AUDIO_BUILD_TESTS "Build dg_audio host tests" ON)
 option(DG_AUDIO_ENABLE_PS4 "Force PS4 AudioOut backend source selection (__ORBIS__ path)" OFF)
 set(OPENORBIS_INCLUDE_DIR "" CACHE PATH "OpenOrbis toolchain include/ directory (PS4 target only)")
 set(OPENORBIS_LIB_DIR "" CACHE PATH "OpenOrbis toolchain lib/ directory (PS4 target only)")

@@ -30,17 +30,23 @@ CPP_SOURCES = [
     "deadzone.cpp",
     "input_manager.cpp",
     "mappings.cpp",
+    # ps4_input.cpp includes <orbis/Pad.h>; host runs resolve it against
+    # tests/input/fake_orbis and link tests/input/fake_sce_pad.cpp.
+    "ps4_input.cpp",
+    "ps4_input_core.cpp",
     "ps4_pad_hook.cpp",
     "raw_input.cpp",
     "scripted_backend.cpp",
 ]
 TEST_SOURCES = [
+    "fake_sce_pad.cpp",
     "test_deadzone.cpp",
     "test_gamepad.cpp",
     "test_keyboard.cpp",
     "test_main.cpp",
     "test_manifest.cpp",
     "test_ps4_hook.cpp",
+    "test_ps4_input.cpp",
     "test_scripted.cpp",
 ]
 
@@ -136,6 +142,7 @@ def main(argv=None) -> int:
         "-Wpedantic",
         "-Werror",
         "-Isrc",
+        "-I" + str(TEST_DIR / "fake_orbis"),
     ]
     cmd.extend(str(SRC_DIR / name) for name in CPP_SOURCES)
     cmd.extend(str(TEST_DIR / name) for name in TEST_SOURCES)

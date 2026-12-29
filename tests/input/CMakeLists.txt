@@ -9,19 +9,27 @@ if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
 endif()
 
 if(NOT TARGET dg_input)
+  # Host tests compile src/input/ps4_input.cpp themselves against the fake
+  # <orbis/Pad.h> stub + fake_sce_pad.cpp below, so dg_input must not select the
+  # real PS4 SDK source/Target here (normal variable wins over the option()).
+  set(DG_INPUT_BUILD_PS4_SCE_PAD OFF)
   add_subdirectory(../../src/input dg_input_build)
 endif()
 
 add_executable(dg_input_tests
+  ../../src/input/ps4_input.cpp
+  fake_sce_pad.cpp
   test_deadzone.cpp
   test_gamepad.cpp
   test_keyboard.cpp
   test_main.cpp
   test_manifest.cpp
   test_ps4_hook.cpp
+  test_ps4_input.cpp
   test_scripted.cpp
 )
 
+target_include_directories(dg_input_tests PRIVATE fake_orbis)
 target_link_libraries(dg_input_tests PRIVATE dg_input)
 target_compile_features(dg_input_tests PRIVATE cxx_std_17)
 
