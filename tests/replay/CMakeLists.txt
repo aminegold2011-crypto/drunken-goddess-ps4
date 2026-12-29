@@ -1,13 +1,18 @@
 cmake_minimum_required(VERSION 3.16)
-project(dg_replay_tests LANGUAGES CXX)
 
-set(CMAKE_CXX_STANDARD 17)
-set(CMAKE_CXX_STANDARD_REQUIRED ON)
-set(CMAKE_CXX_EXTENSIONS OFF)
+# Standalone builds create the library/CLI here; the root build already defines
+# dg_replay and dg_replay_cli through add_subdirectory(src/replay).
+if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
+  project(dg_replay_tests LANGUAGES CXX)
 
-enable_testing()
+  set(CMAKE_CXX_STANDARD 17)
+  set(CMAKE_CXX_STANDARD_REQUIRED ON)
+  set(CMAKE_CXX_EXTENSIONS OFF)
 
-add_subdirectory(../../src/replay dg_replay_build)
+  enable_testing()
+
+  add_subdirectory(../../src/replay dg_replay_build)
+endif()
 
 add_executable(dg_replay_tests test_replay.cpp)
 target_link_libraries(dg_replay_tests PRIVATE dg_replay)
