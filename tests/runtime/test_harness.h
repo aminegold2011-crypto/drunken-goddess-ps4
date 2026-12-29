@@ -606,5 +606,8 @@ void runServiceLifecycleTests();
 void runServiceFadeLoopErrorTests();
 void runServiceRendererTests();
 void runAudioModeTests();
+void runAvRuntimeTests();
+
+extern std::string g_av_runtime_session_hash;
 
 }  // namespace dg::runtime::test
