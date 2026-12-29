@@ -116,6 +116,10 @@ add_subdirectory(src/slice)
 add_subdirectory(src/persistence)
 # r23 settings/pause menu bindings over dg_ui + dg_persistence + dg_audio + dg_loc_ui.
 add_subdirectory(src/settings_ui)
+# r12 real-data boot-to-title runtime slice over converted datasets.
+add_subdirectory(src/bootslice)
+# s12 PS4 runtime entry facade (host-testable) + concrete PS4 runtime ports.
+add_subdirectory(src/ps4_app)
 
 if(DG_BUILD_TESTS)
   add_subdirectory(tests)
@@ -134,6 +138,9 @@ if(DG_BUILD_TESTS)
   add_subdirectory(tests/persistence)
   # r23 settings/pause menu controller + screen definition tests.
   add_subdirectory(tests/settings_ui)
+  add_subdirectory(tests/bootslice)
+  # s12 PS4 runtime entry facade state-machine tests (host only).
+  add_subdirectory(tests/ps4_app)
 endif()
 
 # ---------------------------------------------------------------------------
@@ -147,6 +154,7 @@ set(_dg_required_targets
   dgpack
   dg_text
   dg_audio
+  dg_audio_service
   dg_input
   dg_save
   dg_video
@@ -154,6 +162,7 @@ set(_dg_required_targets
   dg_core_state
   dg_boot_sequence
   dg_bar_rules
+  dg_bar_runtime
   dg_story
   dg_render
   dg_avsync
@@ -162,12 +171,16 @@ set(_dg_required_targets
   dg_gameplay_rules
   dg_scoring
   dg_search_runtime
+  dg_gameplay_session
   dg_fam_runtime
   dg_event_runtime
   dg_ui
   dg_scoring_ui
   dg_settings_ui
   dg_slice
+  dg_boot_slice
+  dg_boot_slice_cli
+  dg_ps4_app
   drunken_goddess
   dg_headless_loop
   dg_telemetry_demo
@@ -183,6 +196,7 @@ if(DG_BUILD_TESTS)
     dg_boot_sequence_tests
     dg_story_tests
     dg_bar_rules_tests
+    dg_bar_runtime_tests
     dg_fam_runtime_tests
     dg_settings_ui_tests
     dg_platform_testplugin
@@ -193,6 +207,7 @@ if(DG_BUILD_TESTS)
     dg_ps4_audio_out_tests
     dg_ps4_audio_runtime_tests
     dg_audio_cue_tests
+    dg_audio_service_tests
     dg_save_tests
     dg_save_tests_ps4sim
     dg_input_tests
@@ -204,6 +219,7 @@ if(DG_BUILD_TESTS)
     dg_gameplay_json_tests
     dg_gameplay_loader_tests
     dg_gameplay_rules_tests
+    dg_gameplay_session_tests
     dg_scoring_tests
     dg_scoring_ui_tests
     dg_event_runtime_tests
@@ -214,6 +230,8 @@ if(DG_BUILD_TESTS)
     dg_avsync_tests
     dg_ui_tests
     dg_ui_text_demo
+    dg_boot_slice_tests
+    dg_ps4_app_tests
   )
 endif()
 foreach(_dg_required_target IN LISTS _dg_required_targets)
