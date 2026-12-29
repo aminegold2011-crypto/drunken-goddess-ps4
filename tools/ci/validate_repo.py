@@ -1048,6 +1048,33 @@ def _print_output_block(output: str, max_lines: int = 30, indent: str = "    ") 
         print(f"{indent}| {line[:300]}")
 
 
+def _print_failure_excerpt(output: str, indent: str = "    ", max_lines: int = 80) -> None:
+    """Print failing test/assertion blocks plus the tail of captured output."""
+    lines = [line.rstrip() for line in output.splitlines()]
+    while lines and not lines[-1]:
+        lines.pop()
+    if not lines:
+        print(f"{indent}| (no captured output)")
+        return
+    interesting: set[int] = set()
+    for i, line in enumerate(lines):
+        if "[ FAIL ]" in line or "FAILED:" in line or "error:" in line.lower():
+            interesting.update(range(i, min(len(lines), i + 3)))
+        if "The following tests FAILED" in line:
+            interesting.update(range(i, min(len(lines), i + 8)))
+    tail = range(max(0, len(lines) - 25), len(lines))
+    chosen = sorted(interesting | set(tail))[-max_lines:]
+    omitted = 0
+    prev = -2
+    for idx in chosen:
+        if idx != prev + 1:
+            if omitted:
+                print(f"{indent}...")
+            omitted = 0
+        print(f"{indent}| {lines[idx][:300]}")
+        prev = idx
+
+
 def _validate_build_root(root: Path, build_root: Path, clean: bool) -> None:
     try:
         br = build_root.resolve()
@@ -1174,7 +1201,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         )
         if result.status == "FAIL":
             if result.output.strip():
-                _print_output_block(result.output, max_lines=120)
+                _print_failure_excerpt(result.output)
             else:
                 print("    | (no captured output)")
         elif ctx.verbose and result.output.strip():
