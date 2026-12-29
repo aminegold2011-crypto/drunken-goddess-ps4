@@ -367,6 +367,7 @@ bool CueController::init(const CueManifest& manifest, CueAssetProvider* provider
 
   for (size_t b = 0; b < kBusCount; ++b) {
     busGain_[b] = 1.0f;
+    busMuted_[b] = false;
   }
   for (const auto& entry : mix.busGains) {
     BusId bus = BusId::Master;
@@ -1314,6 +1315,23 @@ void CueController::setBusGain(BusId bus, float linearGain) {
   if (loaded_) {
     applyBusGain(bus);
   }
+}
+
+void CueController::setBusMuted(BusId bus, bool muted) {
+  if (!isValidBus(bus)) {
+    return;
+  }
+  busMuted_[busIndex(bus)] = muted;
+  if (mixer_) {
+    mixer_->setBusMuted(bus, muted);
+  }
+}
+
+bool CueController::busMuted(BusId bus) const noexcept {
+  if (!isValidBus(bus)) {
+    return true;
+  }
+  return busMuted_[busIndex(bus)];
 }
 
 float CueController::baseBusGain(BusId bus) const noexcept {
