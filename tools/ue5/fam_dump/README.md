@@ -72,7 +72,8 @@ Each dump records `requested_assets_matches_assets: true`,
 python tools\ue5\fam_animations_inventory.py --typed-dir "$env:TEMP" --out "$env:TEMP\fam_test.json"
 ```
 
-With the dumps above this produces 3,031,301 bytes, SHA-256
-`6b9ea927331f8ab2d3c76c70967ef892369209ba677a7f75ad459c24ceb7226a` (identical
-to `analysis/gameplay/fam_animations.json`) and `validation: 574/574 passed,
+With the dumps above (generator 1.1.0, task b17) this produces 3,088,333
+bytes, SHA-256
+`08ccdad2772c1af42df1886e4bf0f14226be2003a6ed883b9a8e5c3353ed3e7c` (identical
+to `analysis/gameplay/fam_animations.json`) and `validation: 604/604 passed,
 0 failed`.
