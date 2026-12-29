@@ -31,8 +31,9 @@ struct FakeClock {
     result.monotonic_nanos = [this]() { return monotonic_ns; };
     result.wall_time = [this]() {
       return std::chrono::system_clock::time_point{
-                 std::chrono::seconds{kBaseEpochSeconds}} +
-             std::chrono::nanoseconds{monotonic_ns};
+          std::chrono::duration_cast<std::chrono::system_clock::duration>(
+              std::chrono::seconds{kBaseEpochSeconds} +
+              std::chrono::nanoseconds{monotonic_ns})};
     };
     return result;
   }

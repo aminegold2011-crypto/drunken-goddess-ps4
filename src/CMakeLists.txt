@@ -64,3 +64,6 @@ target_link_libraries(dg_telemetry_demo PRIVATE dg_core)
 if(NOT DG_TARGET_PS4)
   install(TARGETS dg_telemetry_demo RUNTIME DESTINATION bin)
 endif()
+
+# r02 EventScript decoded-JSON loader and clean-room VM.
+add_subdirectory(story)

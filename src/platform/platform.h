@@ -25,9 +25,10 @@ constexpr const char* platformName() noexcept {
 }
 
 // Process-wide platform initialisation.  Idempotent.  On Windows this raises
-// the system timer resolution to 1 ms for accurate sleeps; on Linux it is
-// currently a no-op; on PS4 it is a stub with TODO hooks for module init.
-// Returns false and fills *error (when non-null) if initialisation fails.
+// the system timer resolution to 1 ms for accurate sleeps; on Linux it is a
+// no-op; on PS4 libkernel needs no process-wide setup (renderer/audio/input
+// layers load their own sceSysmodule modules).  Returns false and fills *error
+// (when non-null) if initialisation fails.
 bool initialize(std::string* error = nullptr);
 
 // Releases resources acquired by initialize().  Safe to call multiple times;
@@ -41,6 +42,7 @@ bool isInitialized() noexcept;
 
 #include "platform/timer.h"
 #include "platform/paths.h"
+#include "platform/file.h"
 #include "platform/thread.h"
 #include "platform/library.h"
 #include "platform/window.h"

@@ -6,17 +6,23 @@ namespace dg::platform::detail {
 
 bool platformInitialize(std::string* error) {
   if (error != nullptr) error->clear();
-  // TODO(d02/PS4): PS4-specific process initialisation hook.
-  //   - Display/video output and GPU device creation are owned by the renderer
-  //     backend (see c06/d04) and should be initialised there, not here.
-  //   - Audio output initialisation is owned by the audio backend (c10/d06).
-  //   - Verify C++ runtime / pthread startup under OpenOrbis/ps4-kit (c01/c03)
-  //     and add any required sceSysmodule / sceKernel calls here.
+  // The PS4 backend uses libkernel directly (sceKernel* / scePthread*), which
+  // is always mapped into the process; no global initialisation is required
+  // for timing, files, threads, dynamic modules or debug output.
+  //
+  // System libraries that require their sceSysmodule modules to be loaded
+  // before use (SystemService, UserService, VideoOut, AudioOut, Pad; see
+  // docs/ps4/runtime_constraints.md and ps4-kit ps4_modules) are owned by the
+  // renderer (c06/d04), audio (c10/d06) and input (c07/d07) backends.  Those
+  // layers must call sceSysmoduleLoadModule (or the equivalents) before their
+  // own initialization; keeping that out of dg::platform avoids linking all
+  // system libraries into headless/CI builds.
   return true;
 }
 
 void platformShutdown() noexcept {
-  // TODO(d02/PS4): symmetric teardown once platformInitialize() gains real work.
+  // Nothing is acquired by platformInitialize() yet; keep symmetric with
+  // future process-wide resource acquisition.
 }
 
 }  // namespace dg::platform::detail
