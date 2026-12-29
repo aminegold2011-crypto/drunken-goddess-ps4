@@ -193,7 +193,16 @@ def _backup_state_db(temp_dir):
 
 
 def _normalize_restored_db(path):
-    """Clear stale in-flight flags left by a runner that died/was cancelled mid-turn."""
+    """Clear stale in-flight flags left by a runner that died/was cancelled mid-turn.
+
+    OpenCode's server auto-resumes any session whose last assistant message
+    never reached ``time.completed`` (it injects "The server restarted while
+    you were working. Continue from where you left off").  The watchdog opens a
+    fresh session for the restored board assignment, so an auto-resumed old
+    session would run concurrently with the new one and corrupt the shared
+    workspace.  Close every dangling assistant turn and running tool here
+    before the OpenCode service (re)starts, and drop undelivered inbox items.
+    """
     try:
         con = sqlite3.connect(str(path), timeout=10)
         try:
@@ -205,6 +214,77 @@ def _normalize_restored_db(path):
                 if "time_busy" in cols:
                     cur.execute('UPDATE "session_v2" SET time_busy=NULL '
                                 'WHERE time_busy IS NOT NULL')
+                # SessionRestart resumes every session with time_suspended set;
+                # clear the suspension/lease so restored sessions stay dormant.
+                if "time_suspended" in cols:
+                    cur.execute('UPDATE "session_v2" SET time_suspended=NULL '
+                                'WHERE time_suspended IS NOT NULL')
+                if "resume_attempts" in cols:
+                    cur.execute('UPDATE "session_v2" SET resume_attempts=0 '
+                                'WHERE resume_attempts != 0')
+                if "doorbell" in cols:
+                    cur.execute('UPDATE "session_v2" SET doorbell=0 '
+                                'WHERE doorbell != 0')
+            if "session_message" in tables:
+                now_ms = int(time.time() * 1000)
+                rows = cur.execute(
+                    "SELECT id, data FROM session_message WHERE type='assistant'"
+                ).fetchall()
+                for mid, raw in rows:
+                    try:
+                        d = json.loads(raw)
+                    except Exception:
+                        continue
+                    if not isinstance(d, dict):
+                        continue
+                    t = d.get("time")
+                    if not isinstance(t, dict) or t.get("completed"):
+                        continue
+                    end_ms = t.get("streamed") or t.get("firstToken") or t.get("created") or now_ms
+                    t["completed"] = end_ms
+                    d["finish"] = "error"
+                    d["error"] = {"type": "aborted",
+                                  "message": "Interrupted by checkpoint restore"}
+                    cur.execute("UPDATE session_message SET data=? WHERE id=?",
+                                (json.dumps(d, separators=(",", ":")), mid))
+                    if "session_part" not in tables:
+                        continue
+                    prows = cur.execute(
+                        "SELECT ordinal, type, data FROM session_part WHERE message_id=?",
+                        (mid,)).fetchall()
+                    for ordinal, ptype, praw in prows:
+                        try:
+                            pd = json.loads(praw)
+                        except Exception:
+                            continue
+                        if not isinstance(pd, dict):
+                            continue
+                        changed = False
+                        pt = pd.get("time")
+                        if isinstance(pt, dict) and not pt.get("completed"):
+                            pt["completed"] = pt.get("created") or end_ms
+                            changed = True
+                        if ptype == "tool":
+                            st = pd.get("state")
+                            if isinstance(st, dict) and st.get("status") in ("running", "pending"):
+                                st["status"] = "error"
+                                st.setdefault("input", {})
+                                st["error"] = {"type": "aborted",
+                                               "message": "Tool execution interrupted by checkpoint restore: "
+                                                          + str(pd.get("name", "tool"))}
+                                changed = True
+                        if changed:
+                            cur.execute(
+                                "UPDATE session_part SET data=? WHERE message_id=? AND ordinal=?",
+                                (json.dumps(pd, separators=(",", ":")), mid, ordinal))
+            if "session_inbox" in tables:
+                cur.execute('DELETE FROM "session_inbox"')
+            if "job" in tables:
+                cols = {r[1] for r in cur.execute('PRAGMA table_info("job")')}
+                if "status" in cols:
+                    cur.execute(
+                        'UPDATE "job" SET status=\'error\', error=\'Interrupted by checkpoint restore\' '
+                        "WHERE status IN ('running','pending','queued')")
             con.commit()
         finally:
             con.close()
