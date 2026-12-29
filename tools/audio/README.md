@@ -80,3 +80,9 @@ The PS4 target has no Bink Audio decoder. Ship the decoded **PCM16 WAV** files
 directly (PS4 audio out is natively 48 kHz; only `SE/YourMemoOpen` is 44.1 kHz)
 or transcode offline to OGG Vorbis/Opus/AT9 if the ~990 MB PCM footprint matters
 (BGM accounts for ~567 MB). Do not plan on decoding BINKA at runtime.
+
+Runtime packaging (task `x02`) strips the WAV headers into raw PCM s16le
+payloads under `C:\dgps4-cache\analysis\audio\runtime` and emits
+`analysis/audio/audio_fragment.json`; see
+[`docs/audio/audio_conversion.md`](../../docs/audio/audio_conversion.md) and
+`tools/assets/convert_audio.py`.
