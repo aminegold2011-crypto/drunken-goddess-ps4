@@ -1,6 +1,27 @@
 # r03 gameplay data loader + pure deterministic rules tests.
+cmake_minimum_required(VERSION 3.16)
+
+if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
+  project(dg_gameplay_tests LANGUAGES CXX)
+  set(CMAKE_CXX_STANDARD 17)
+  set(CMAKE_CXX_STANDARD_REQUIRED ON)
+  set(CMAKE_CXX_EXTENSIONS OFF)
+  enable_testing()
+  add_library(dg_warnings INTERFACE)
+  target_compile_options(dg_warnings INTERFACE
+    "$<$<CXX_COMPILER_FRONTEND_VARIANT:MSVC>:/W4>"
+    "$<$<NOT:$<CXX_COMPILER_FRONTEND_VARIANT:MSVC>>:-Wall>"
+    "$<$<NOT:$<CXX_COMPILER_FRONTEND_VARIANT:MSVC>>:-Wextra>"
+    "$<$<NOT:$<CXX_COMPILER_FRONTEND_VARIANT:MSVC>>:-Wpedantic>"
+  )
+  if(NOT TARGET dg_gameplay_data)
+    add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/../../src/gameplay
+                     ${CMAKE_CURRENT_BINARY_DIR}/dg_gameplay_build)
+  endif()
+endif()
+
 set(DG_R03_FIXTURE
-  "${CMAKE_SOURCE_DIR}/tests/fixtures/gameplay/r03_gameplay_bundle.json")
+  "${CMAKE_CURRENT_SOURCE_DIR}/../fixtures/gameplay/r03_gameplay_bundle.json")
 
 add_executable(dg_gameplay_json_tests test_json.cpp)
 target_include_directories(dg_gameplay_json_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/..")

@@ -29,7 +29,7 @@ jobs:
           # hygiene scan) and the historical oversize exemption checks.
           fetch-depth: 0
 
-      - name: Run validate_repo.py (static + Python + native C++)
+      - name: Run validate_repo.py (static + Python + native C++17/C++20)
         run: |
           set -euo pipefail
           python3 --version

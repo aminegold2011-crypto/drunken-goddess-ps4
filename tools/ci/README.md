@@ -33,7 +33,7 @@ Options:
 | Option | Effect |
 | --- | --- |
 | `--root DIR` | Repository root override (default: two levels above the script). |
-| `--quick` | Skip the five native C++ suites; static and Python checks still run. |
+| `--quick` | Skip the six native C++ suites; static and Python checks still run. |
 | `--build-dir DIR` | Directory for native build trees (default: `<root>/build/verify-repo`). |
 | `--clean` | Delete the build directory before running native suites. |
 | `--json-out FILE` | Write machine-readable results (`dgps4.validate-repo.v1`). |
@@ -97,17 +97,32 @@ missing prerequisite and do not fail the run.
 
 ### Native C++ host suites
 
-All five require `cmake`, `ctest` and a C++ compiler on `PATH`; otherwise they
-report `[SKIP]`. `--quick` skips them. Build trees live in the ignored
-`build/verify-repo/` directory (or `--build-dir`).
+All six require `cmake`, `ctest` and a C++ compiler on `PATH`; otherwise they
+report `[SKIP]`. `--quick` skips every check in the `native` category. Build
+trees live in the ignored `build/verify-repo/` directory (or `--build-dir`).
 
 | Check | Build / test target | Coverage |
 | --- | --- | --- |
-| `cpp-top-level-tests` | root `CMakeLists.txt`: configure + build + `ctest` | 88 CTest entries (incl. `dgpack_cpp_probe_fixture`): core/state (d01/d08), platform (d02), dgpack (d03), renderer (d04), audio/video/input/save/ui/slice/gameplay |
-| `cpp-audio-tests` | `src/audio`: configure + build + `ctest` | d06 mixer/WAV host tests (1 CTest, 11 internal tests) |
-| `cpp-video-tests` | `tests/video`: configure + build + `ctest` | d11 DGFV codec host tests (1 CTest, 1118 checks) |
-| `cpp-save-tests` | `tools/save/run_host_tests.py --build-dir ... --config Release` | d09 persistence tests (1 CTest + direct run, 19 tests / 514 checks) |
-| `cpp-input-tests` | `tools/input/run_tests.py --skip-python` | d07 input library C++ tests (35 tests / 1507 checks) |
+| `cpp-top-level-tests` | root `CMakeLists.txt`: configure (`-DDG_CXX_STANDARD=20 -DDG_BUILD_TESTS=ON`) + build + `ctest` | All 16 wave2/wave3 module groups, 99 CTest entries, configured-standard check and CTest inventory verified via `tools/ci/host_test_inventory.py` |
+| `cpp-top-level-tests-cxx17` | root `CMakeLists.txt`: configure (`-DDG_CXX_STANDARD=17 -DDG_BUILD_TESTS=ON`) + build + `ctest` | Same 16 module groups / 99 CTests built and executed under C++17 with the inventory verified |
+| `cpp-audio-tests` | `src/audio`: configure + build + `ctest` | d06 mixer/WAV host tests (4 CTests) |
+| `cpp-video-tests` | `tests/video`: configure + build + `ctest` | d11 DGFV codec host tests (2 CTests) |
+| `cpp-save-tests` | `tools/save/run_host_tests.py --build-dir ... --config Release` | d09 persistence tests (31 tests / 1186 checks) |
+| `cpp-input-tests` | `tools/input/run_tests.py --skip-python` | d07 input library C++ tests (52 tests / 2230 checks) |
+
+The root check covers platform (d02), dgpack/assets (d03), render (d04),
+ui (d05), audio (d06), input (d07), core/boot runtime (d01/d08), save (d09),
+text (d10), video (d11), story, gameplay (r03/g04), replay (r07), avsync (r09)
+and the integrated vertical slice. `tools/ci/host_test_inventory.py` is shared
+with `.github/workflows/build-host.yml`: on both Linux GCC and Windows MSVC it
+checks that `CMakeCache.txt` has the requested `DG_CXX_STANDARD` and that every
+required module test is registered in CTest (16 modules, 99 tests), so a
+missing `add_subdirectory` or dropped CTest fails the job before CTest runs.
+
+Failure output printed by `validate_repo.py` is filtered to failing test /
+compiler / CMake diagnostics (including MSVC `error C####`/`LNK####`, GCC
+`error:`/`undefined reference`, CTest failure summaries and stage markers)
+plus the tail of captured output.
 
 `tools/input/test_extract_manifest.py` (Python) is run separately as
 `input-manifest-unittest`; the input runner is invoked with `--skip-python` to
@@ -146,7 +161,9 @@ the Windows PowerShell checks are reported as `[SKIP]`, and checks that need
 native C++ checks run. `.github/workflows/build-host.yml` also runs
 `tools/assets/check_asset_pipeline.py` directly in both the Linux GCC and
 Windows MSVC jobs, so the asset pipeline gate is exercised even when only
-`build-host` is dispatched.
+`build-host` is dispatched. Each `build-host` job also runs
+`tools/ci/host_test_inventory.py` before CTest to confirm the configured
+`DG_CXX_STANDARD` and that all required module tests are registered.
 
 ## Adding a check
 
