@@ -23,6 +23,7 @@ always a dry-run workflow plan.
 | `telemetry_check.py` | Offline parser/validator for telemetry.log or Klog captures (milestones, budgets, FRAME_STATS, memory, FATAL) | n/a |
 | `evidence_manifest.py` | Deterministic SHA-256 manifest (`dgps4.evidence.v1`) creation, `--verify`, `--dry-run` | n/a |
 | `device_run.py` | Workflow: `plan`, `init-run`, `evaluate` (per-subsystem pass/fail/pending), `signoff` | n/a |
+| `probe_run.py` | `dg_ps4_probe` harness: `offline`, `plan`, `parse`, `ingest`, `selftest` (offline only, no network) | n/a |
 | `selftest.py` | Offline loopback integration test for all helpers (no PS4 needed) | n/a |
 
 Public default ports reference (see the design doc for source links):
@@ -84,7 +85,15 @@ python scripts/ps4/device/evidence_manifest.py runs/run1 --verify --json
 python scripts/ps4/device/device_run.py evaluate runs/run1 --json
 python scripts/ps4/device/device_run.py signoff runs/run1 --out runs/run1/signoff.md --strict
 
-# 9. Offline helper verification (loopback mocks, ~5-15 seconds)
+# 9. Standalone dg_ps4_probe validation (host offline + dry-run hardware plan)
+#    Host offline output is NOT hardware evidence; parse/ingest reject it.
+python scripts/ps4/device/probe_run.py selftest
+python scripts/ps4/device/probe_run.py offline --probe build/host/bin/dg_ps4_probe.exe
+python scripts/ps4/device/probe_run.py plan 192.0.2.10 --run-id run1 --json
+python scripts/ps4/device/probe_run.py parse path/to/klog_probe.log --json
+python scripts/ps4/device/probe_run.py ingest path/to/klog_probe.log --run-dir runs/run1 --json
+
+# 10. Offline helper verification (loopback mocks, ~5-15 seconds)
 python scripts/ps4/device/selftest.py
 ```
 
@@ -112,7 +121,11 @@ Canonical evidence markers (documented in `docs/ps4/device_testing.md`):
 `first-light: RESULT PASS`, `ui_2d: RESULT PASS`, audio telemetry keys
 `open=true running=true sampleRate=48000 channels=2 deviceErrors=0`,
 `video: RESULT PASS`, `pad: RESULT PASS`, `saves: RESULT PASS`,
-`console_commands: RESULT PASS`, `cleanup: RESULT PASS`.
+`console_commands: RESULT PASS`, `cleanup: RESULT PASS`. `dg_ps4_probe` device
+output adds `probe: schema=dgps4.probe.v1`,
+`probe: mode=device platform=ps4-orbis device_backends=1`, a `probe: RESULT PASS|FAIL`
+line, and `probe_run.py ingest` writes the canonical lines to `logs/probe.log`
+(only for real device output; host offline/refusal output is refused).
 
 ## Credential rules
 
@@ -147,6 +160,13 @@ Canonical evidence markers (documented in `docs/ps4/device_testing.md`):
   (including manifest mismatch or `--require-manifest` with no manifest), `1`
   usage/IO error; `signoff` `0` rendered (with `--strict`: `0` pass, `3` pending,
   `2` fail), `1` error.
+* `probe_run.py`: `offline` `0` all host checks passed, `2` probe contract
+  check failed, `1` usage/IO; `plan` `0` plan built (or `--out` written), `1`
+  validation/usage; `parse` `0` hardware-pass, `2` hardware-fail or invalid,
+  `3` non-evidence (host offline/refusal), `1` usage/IO; `ingest` `0` hardware
+  pass evidence written, `2` hardware-fail written, `3` non-evidence refused
+  (nothing written), `1` usage/IO; `selftest` `0` all checks passed, `1` a
+  check failed.
 * `selftest.py`: `0` all checks passed, `1` a check failed.
 
 ## Notes and limits

@@ -29,26 +29,37 @@ src/audio/
     cue_controller.hpp  SC/CS cue controller (BGM slots, SE pool, voice queue, ducking)
     ps4_audio_out_backend.hpp  Ps4AudioOutBackend, config, host S16 ring/fake device
     ps4_audio_runtime.hpp      s11 production runtime: negotiation, command ring, clock, telemetry
+    audio_catalog.hpp          r20 catalog: cue asset ID -> registry path + PCM metadata (pure JSON)
+    asset_registry_audio_provider.hpp  r20 CueAssetProvider over AssetRegistry (LRU clips, chunked streams)
+    audio_service.hpp          r20 runtime AudioService: command/result/event rings, render callback, stats
   ps4_audio_out_backend/
     ps4_audio_out.cpp        backend lifecycle/thread + OpenOrbis sceAudioOut calls under __ORBIS__
     ps4_audio_out_fake.cpp   host-only ring buffer and thread-safe blocking FakePs4AudioOutDevice
     ps4_audio_runtime.cpp    s11 runtime: audio thread integration, commands, gain/mute, clock
   src/
     audio_types.cpp, audio_clip.cpp, audio_stream.cpp, mixer.cpp,
-    wav_io.cpp, wav_backend.cpp, cue_manifest.cpp, cue_controller.cpp
+    wav_io.cpp, wav_backend.cpp, cue_manifest.cpp, cue_controller.cpp,
+    audio_catalog.cpp, asset_registry_audio_provider.cpp, audio_service.cpp
   tests/test_audio.cpp                mixer/WAV/backend host tests (11 tests, 147,751 checks)
   tests/test_ps4_audio_out.cpp        host PS4 AudioOut backend tests (10 tests, 26,867 checks)
   tests/test_ps4_audio_runtime.cpp    host PS4 audio runtime tests (10 suites, 5,730 checks)
   tests/test_cue_controller.cpp       cue manifest/controller tests (17 tests, 6,351 checks)
+  tests/test_audio_service.cpp        r20 offline-render tests (12 suites, 3,265 checks; build-dir fixture)
 
 data/audio/audio_cue_manifest.json   compact derived cue manifest (no media)
+data/audio/audio_catalog.json        r20 derived catalog: 890 x02/g05 assets (metadata only, 73 streams)
 ../../tools/audio/build_cue_manifest.py  deterministic manifest generator
+../../tools/audio/build_audio_catalog.py r20 deterministic catalog generator + --check verifier
+../../tests/audio/make_audio_service_fixture.py  build-dir synthetic fixture for r20 tests
 ```
 
-CMake targets: static library `dg_audio` (alias `dg::audio`) and, when
+CMake targets: static library `dg_audio` (alias `dg::audio`), `dg_audio_service`
+(r20: `dg_audio` + `dgpack` + `dg_text` + catalog/provider/service; built in the
+root project when `dgpack` and `dg_text` targets exist) and, when
 `DG_AUDIO_BUILD_TESTS=ON` (default), executables `dg_audio_tests`,
-`dg_ps4_audio_out_tests` and `dg_ps4_audio_runtime_tests` (host builds only) and
-`dg_audio_cue_tests`, all registered with CTest. `dg_audio` is also built as part
+`dg_ps4_audio_out_tests` and `dg_ps4_audio_runtime_tests` (host builds only),
+`dg_audio_cue_tests` and `dg_audio_service_tests` (host builds only), all
+registered with CTest. `dg_audio` is also built as part
 of the root project (`add_subdirectory(src/audio)`); `DG_BUILD_TESTS=ON` enables
 the tests there as well. On PS4/Orbis builds (`CMAKE_SYSTEM_NAME=Orbis`,
 `DG_TARGET_PS4`, or `DG_AUDIO_ENABLE_PS4=ON`) the target compiles the real
@@ -391,8 +402,47 @@ highlights:
   and suspend/resume remain for console verification.
 - **r20 handoff:** r20 was still open/absent during s11; it should own one
   runtime and use `openWithController` or `openWithCallback` (bus/stop commands
-  ignored in callback mode — r20 owns its state; pause/resume/seek, gain/mute,
-  clock, telemetry and hardware volume still apply).
+  ignored in callback mode - r20 owns its state; pause/resume/seek, gain/mute,
+  clock, telemetry and hardware volume still apply). This is implemented by
+  `dg::audio::AudioService` (task r20, below).
+
+## Runtime audio service (task r20)
+
+`dg::audio::AudioService` (`include/dg/audio/audio_service.hpp`,
+`src/audio_service.cpp`) is the game-facing audio front end. It owns one g05
+`CueController` + d06 `Mixer`, resolves cues/assets through an
+`AssetRegistryCueAssetProvider` backed by `dg::assets::AssetRegistry` and the
+committed `data/audio/audio_catalog.json` (890 entries: 73 chunked streams, 817
+ondemand; schema `dgps4.audio_catalog/v1`, SHA-256
+`847cc4799802ce16db272529de4e3683f1c8ba7503a86c3f9d71032f5dbc4a92`).
+
+- **Catalog:** `AudioCatalog` (`audio_catalog.{hpp,cpp}`) parses/validates the
+  catalog and cross-checks every entry against the g05 manifest in both
+  directions at `init` (`unexplainedMissing == 0`). Regenerate/verify with
+  `python tools\audio\build_audio_catalog.py` / `--check`.
+- **Provider:** `AssetRegistryCueAssetProvider` decodes `pcm_s16le` clips with a
+  bounded LRU cache (128 clips / 64 MiB by default), opens rewindable chunked
+  streams for stream assets, and classifies every failure (`catalogMisses`,
+  `registryMisses`, `metadataMismatches`, `unsupportedFormats`, `decodeErrors`,
+  `streamChunkErrors`; `unexplainedMissing` stays 0). `AssetRegistry` gained
+  `stream_chunk_into()` for allocation-free chunk copies on the stream path.
+- **Threading:** control-thread requests (`playAsset`/`playBgm`/`playSe`/
+  `playVoice`, `stop*`, `setMasterVolume`, `setBusGain`/`setBusMuted`,
+  `setSoundClassGain`/`Muted`, duck-trigger controls) push fixed-size commands
+  into a 256-entry lock-free SPSC ring and return a request ID; the audio thread
+  drains them inside `render(float*, frames)` / `renderInt16` /
+  `renderCallback` (`Ps4AudioRuntime::openWithCallback` adapter), then publishes
+  stats and pushes results (256) and events (512) back to the control thread.
+  Request/result/event drops are counted, never blocking.
+- **Mixing:** BGM stream slots/crossfade/pause, SE pool/priority/steal/per-cue
+  limits, voice queue/promotion, automatic and manual ducking, bus gains/mutes,
+  SoundClass routing, master volume post-mix clamp, 44.1 kHz resampling,
+  sample-accurate clip ends and graceful `AssetUnavailable` behavior.
+- **Tests and docs:** `dg_audio_service_tests` (12 suites, 3,265 checks, 0
+  failures; synthetic fixture generated into the build dir only) plus full API,
+  mixing verification, PS4 thread integration contract, performance budget and
+  limitations in
+  [`docs/audio/audio_service.md`](../../docs/audio/audio_service.md).
 
 ## Not included / limitations
 

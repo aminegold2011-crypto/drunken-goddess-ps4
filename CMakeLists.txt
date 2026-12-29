@@ -96,6 +96,8 @@ add_subdirectory(src)
 add_subdirectory(src/render)
 # d10 text runtime is added once above (before audio/input/save/video).
 add_subdirectory(src/avsync)
+# s15 standalone PS4 device validation probe (links platform/audio/input/video).
+add_subdirectory(src/probe)
 # r07 deterministic input replay + trace harness; needs core_state and input.
 add_subdirectory(src/replay)
 # r21 runtime video service: manifest/catalog + VideoService integration over
@@ -103,13 +105,23 @@ add_subdirectory(src/replay)
 add_subdirectory(src/runtime)
 # r03 gameplay data loader + pure deterministic rules; g04 Fam sequence runtime.
 add_subdirectory(src/gameplay)
+# r14 EventScript runtime integration: condition providers, event router, VM adapter.
+add_subdirectory(src/event_runtime)
 # d05 2D UI text/glyph atlas; must come after src/render so dg_ui can link dg_render.
 add_subdirectory(src/ui)
 # r22 localization (<->) font atlas runtime integration; needs dg_text, dg_ui and dg_boot_sequence.
 add_subdirectory(src/loc_ui)
+# r17 scoring/difficulty/result-screen adapter; needs g02 dg_scoring and dg_ui.
+add_subdirectory(src/scoring_ui)
 add_subdirectory(src/slice)
 # r28 runtime persistence service over dg_save/dg_platform/dg_boot_sequence.
 add_subdirectory(src/persistence)
+# r23 settings/pause menu bindings over dg_ui + dg_persistence + dg_audio + dg_loc_ui.
+add_subdirectory(src/settings_ui)
+# r12 real-data boot-to-title runtime slice over converted datasets.
+add_subdirectory(src/bootslice)
+# s12 PS4 runtime entry facade (host-testable) + concrete PS4 runtime ports.
+add_subdirectory(src/ps4_app)
 
 if(DG_BUILD_TESTS)
   add_subdirectory(tests)
@@ -119,11 +131,20 @@ if(DG_BUILD_TESTS)
   add_subdirectory(tests/runtime)
   add_subdirectory(tests/slice)
   add_subdirectory(tests/gameplay)
+  add_subdirectory(tests/scoring_ui)
+  add_subdirectory(tests/event_runtime)
   add_subdirectory(tests/text)
   add_subdirectory(tests/loc_ui)
   add_subdirectory(tests/replay)
   add_subdirectory(tests/avsync)
+  # s15 standalone PS4 device validation probe host tests.
+  add_subdirectory(tests/probe)
   add_subdirectory(tests/persistence)
+  # r23 settings/pause menu controller + screen definition tests.
+  add_subdirectory(tests/settings_ui)
+  add_subdirectory(tests/bootslice)
+  # s12 PS4 runtime entry facade state-machine tests (host only).
+  add_subdirectory(tests/ps4_app)
 endif()
 
 # ---------------------------------------------------------------------------
@@ -137,6 +158,7 @@ set(_dg_required_targets
   dgpack
   dg_text
   dg_audio
+  dg_audio_service
   dg_input
   dg_save
   dg_video
@@ -144,6 +166,7 @@ set(_dg_required_targets
   dg_core_state
   dg_boot_sequence
   dg_bar_rules
+  dg_bar_runtime
   dg_story
   dg_render
   dg_avsync
@@ -151,13 +174,23 @@ set(_dg_required_targets
   dg_gameplay_data
   dg_gameplay_rules
   dg_scoring
+  dg_search_runtime
+  dg_gameplay_session
   dg_fam_runtime
+  dg_fam_integration
+  dg_event_runtime
   dg_ui
+  dg_scoring_ui
+  dg_settings_ui
   dg_slice
+  dg_boot_slice
+  dg_boot_slice_cli
+  dg_ps4_app
   drunken_goddess
   dg_headless_loop
   dg_telemetry_demo
   dg_vertical_slice
+  dg_ps4_probe
 )
 if(NOT DG_TARGET_PS4)
   list(APPEND _dg_required_targets dg_replay_cli dg_regression_runner dg_story_bundle_cli)
@@ -169,7 +202,10 @@ if(DG_BUILD_TESTS)
     dg_boot_sequence_tests
     dg_story_tests
     dg_bar_rules_tests
+    dg_bar_runtime_tests
     dg_fam_runtime_tests
+    dg_fam_integration_tests
+    dg_settings_ui_tests
     dg_platform_testplugin
     dg_test_platform
     dgpack_tests
@@ -178,6 +214,7 @@ if(DG_BUILD_TESTS)
     dg_ps4_audio_out_tests
     dg_ps4_audio_runtime_tests
     dg_audio_cue_tests
+    dg_audio_service_tests
     dg_save_tests
     dg_save_tests_ps4sim
     dg_input_tests
@@ -189,13 +226,20 @@ if(DG_BUILD_TESTS)
     dg_gameplay_json_tests
     dg_gameplay_loader_tests
     dg_gameplay_rules_tests
+    dg_gameplay_session_tests
     dg_scoring_tests
+    dg_scoring_ui_tests
+    dg_event_runtime_tests
+    dg_search_runtime_tests
     test_text
     dg_replay_tests
     dg_regression_tests
     dg_avsync_tests
+    dg_ps4_probe_tests
     dg_ui_tests
     dg_ui_text_demo
+    dg_boot_slice_tests
+    dg_ps4_app_tests
   )
 endif()
 foreach(_dg_required_target IN LISTS _dg_required_targets)

@@ -36,6 +36,7 @@ SCRIPTS = [
     "evidence_manifest.py",
     "telemetry_check.py",
     "device_run.py",
+    "probe_run.py",
 ]
 RESULTS: list[tuple[str, bool, str]] = []
 
@@ -1342,6 +1343,239 @@ def main() -> int:
                 and eval_fail.get("summary", {}).get("fail") == 2
                 and eval_fail.get("summary", {}).get("pending") == 8,
                 f"rc={proc.returncode} summary={eval_fail.get('summary')} info={eval_fail}",
+            )
+
+            # ------------------------------------------------------------------ probe_run.py
+            proc = run("probe_run.py", "selftest", "--json")
+            try:
+                probe_self = json.loads(proc.stdout) if proc.returncode == 0 else {}
+            except json.JSONDecodeError:
+                probe_self = {}
+            check(
+                "probe_run:selftest_pass",
+                proc.returncode == 0
+                and probe_self.get("ok") is True
+                and probe_self.get("network_attempted") is False
+                and probe_self.get("summary", {}).get("failed") == 0
+                and probe_self.get("summary", {}).get("checks", 0) >= 18,
+                f"rc={proc.returncode} summary={probe_self.get('summary')} err={proc.stderr!r}",
+            )
+
+            probe_elf = work / "dg_ps4_probe.elf"
+            probe_elf.write_bytes(b"\x7fELF" + b"\x00" * 64)
+            probe_elf_sha = hashlib.sha256(probe_elf.read_bytes()).hexdigest()
+            p1 = run(
+                "probe_run.py", "plan", "192.168.1.50", "--run-id", "selftest-probe",
+                "--elf", probe_elf, "--json",
+            )
+            p2 = run(
+                "probe_run.py", "plan", "192.168.1.50", "--run-id", "selftest-probe",
+                "--elf", probe_elf, "--json",
+            )
+            try:
+                probe_plan = json.loads(p1.stdout) if p1.returncode == 0 else {}
+            except json.JSONDecodeError:
+                probe_plan = {}
+            check(
+                "probe_run:plan_deterministic",
+                p1.returncode == 0 and p1.stdout == p2.stdout
+                and probe_plan.get("schema") == "dgps4.probe_plan.v1"
+                and probe_plan.get("dry_run") is True
+                and probe_plan.get("network_attempted") is False
+                and probe_plan.get("hardware_executed") is False
+                and probe_plan.get("status") == "PENDING_HARDWARE"
+                and probe_plan.get("artifact", {}).get("sha256") == probe_elf_sha
+                and probe_plan.get("artifact", {}).get("magic_ok") is True
+                and len(probe_plan.get("steps", [])) >= 10
+                and any("probe_run.py ingest" in " ".join(s["commands"]) for s in probe_plan.get("steps", []))
+                and any("deviceErrors=0" in m for m in probe_plan.get("expected_evidence", {}).get("text_markers", [])),
+                f"rc={p1.returncode} status={probe_plan.get('status')} err={p1.stderr!r}",
+            )
+            bad_probe_elf = work / "bad-probe.elf"
+            bad_probe_elf.write_bytes(b"not-an-elf")
+            proc = run("probe_run.py", "plan", "192.168.1.50", "--elf", bad_probe_elf)
+            check(
+                "probe_run:plan_bad_elf_rejected",
+                proc.returncode == 1 and "ELF" in proc.stderr,
+                f"rc={proc.returncode} err={proc.stderr!r}",
+            )
+
+            device_pass = work / "probe-device-pass.log"
+            device_pass.write_text(
+                "probe: schema=dgps4.probe.v1\n"
+                "probe: mode=device platform=ps4-orbis device_backends=1 skip_video=0\n"
+                "audio: open=true running=true sampleRate=48000 channels=2 deviceErrors=0 "
+                "callbacks=5 blocks_submitted=4 frames_rendered=5120 device_errors=0 media_frames=5120\n"
+                "pad: RESULT PASS mapping=automated physical_mapping=manual polls=3 fresh_frames=3\n"
+                "video: RESULT PASS width=1280 height=720 uploads=4 uploaded_frames=4 upload_failures=0\n"
+                "cleanup: RESULT PASS audio_closed=1 pad_closed=1 video_closed=1\n"
+                "probe: RESULT PASS\n",
+                encoding="utf-8",
+            )
+            proc = run("probe_run.py", "parse", device_pass, "--json")
+            try:
+                parse_pass = json.loads(proc.stdout) if proc.returncode == 0 else {}
+            except json.JSONDecodeError:
+                parse_pass = {}
+            check(
+                "probe_run:parse_device_pass",
+                proc.returncode == 0
+                and parse_pass.get("classification") == "hardware-pass"
+                and parse_pass.get("hardware_evidence") is True
+                and parse_pass.get("mode") == "device"
+                and parse_pass.get("device_backends") is True
+                and parse_pass.get("platform") == "ps4-orbis"
+                and parse_pass.get("checks", {}).get("audio", {}).get("status") == "pass"
+                and parse_pass.get("checks", {}).get("pad", {}).get("status") == "pass"
+                and parse_pass.get("checks", {}).get("video", {}).get("status") == "pass"
+                and parse_pass.get("checks", {}).get("cleanup", {}).get("status") == "pass",
+                f"rc={proc.returncode} class={parse_pass.get('classification')} issues={parse_pass.get('issues')}",
+            )
+
+            device_pass_klog = work / "probe-device-pass-klog.log"
+            device_pass_klog.write_text(
+                "".join(
+                    f"[Klog] 2026-12-29T12:00:00Z [INFO ] {line}\n"
+                    for line in device_pass.read_text(encoding="utf-8").splitlines()
+                ),
+                encoding="utf-8",
+            )
+            proc = run("probe_run.py", "parse", device_pass_klog, "--json")
+            try:
+                parse_klog = json.loads(proc.stdout) if proc.returncode == 0 else {}
+            except json.JSONDecodeError:
+                parse_klog = {}
+            check(
+                "probe_run:parse_klog_prefixed",
+                proc.returncode == 0
+                and parse_klog.get("classification") == "hardware-pass"
+                and len(parse_klog.get("canonical_lines", [])) == 7
+                and all(line.startswith(("probe:", "audio:", "pad:", "video:", "cleanup:"))
+                        for line in parse_klog.get("canonical_lines", [])),
+                f"rc={proc.returncode} class={parse_klog.get('classification')} lines={len(parse_klog.get('canonical_lines', []))}",
+            )
+
+            device_fail = work / "probe-device-fail.log"
+            device_fail.write_text(
+                "probe: schema=dgps4.probe.v1\n"
+                "probe: mode=device platform=ps4-orbis device_backends=1 skip_video=0\n"
+                "audio: RESULT FAIL reason=device-errors callbacks=1\n"
+                "pad: RESULT PASS mapping=automated physical_mapping=manual polls=3 fresh_frames=3\n"
+                "video: RESULT PASS width=1280 height=720 uploads=4 uploaded_frames=4 upload_failures=0\n"
+                "cleanup: RESULT PASS audio_closed=1 pad_closed=1 video_closed=1\n"
+                "probe: RESULT FAIL reason=checks-failed\n",
+                encoding="utf-8",
+            )
+            proc = run("probe_run.py", "parse", device_fail, "--json")
+            try:
+                parse_fail = json.loads(proc.stdout) if proc.returncode == 2 else {}
+            except json.JSONDecodeError:
+                parse_fail = {}
+            check(
+                "probe_run:parse_device_fail",
+                proc.returncode == 2
+                and parse_fail.get("classification") == "hardware-fail"
+                and parse_fail.get("hardware_evidence") is True
+                and parse_fail.get("checks", {}).get("audio", {}).get("status") == "fail",
+                f"rc={proc.returncode} class={parse_fail.get('classification')} issues={parse_fail.get('issues')}",
+            )
+
+            offline_log = work / "probe-host-offline.log"
+            offline_log.write_text(
+                "probe: schema=dgps4.probe.v1\n"
+                "probe: mode=offline platform=windows-host device_backends=0 skip_video=0\n"
+                "probe: offline audio PASS detail=host fake runtime rendered and submitted blocks\n"
+                "probe: offline pad PASS detail=faked DS4 Cross/Circle mapped through integration\n"
+                "probe: offline video PASS detail=faked VideoOut uploaded frames and completed flips\n"
+                "probe: offline cleanup PASS detail=host fake resources released resources_held=0\n"
+                "probe: RESULT PASS\n",
+                encoding="utf-8",
+            )
+            proc = run("probe_run.py", "parse", offline_log, "--json")
+            try:
+                parse_offline = json.loads(proc.stdout) if proc.returncode == 3 else {}
+            except json.JSONDecodeError:
+                parse_offline = {}
+            check(
+                "probe_run:parse_offline_non_evidence",
+                proc.returncode == 3
+                and parse_offline.get("classification") == "offline-non-evidence"
+                and parse_offline.get("hardware_evidence") is False
+                and parse_offline.get("status") == "pending",
+                f"rc={proc.returncode} class={parse_offline.get('classification')} issues={parse_offline.get('issues')}",
+            )
+
+            refusal_log = work / "probe-host-refusal.log"
+            refusal_log.write_text(
+                "probe: schema=dgps4.probe.v1\n"
+                "probe: mode=device platform=windows-host device_backends=0\n"
+                "probe: RESULT FAIL reason=device-backends-unavailable\n",
+                encoding="utf-8",
+            )
+            proc = run("probe_run.py", "parse", refusal_log, "--json")
+            try:
+                parse_refusal = json.loads(proc.stdout) if proc.returncode == 3 else {}
+            except json.JSONDecodeError:
+                parse_refusal = {}
+            check(
+                "probe_run:parse_host_refusal_non_evidence",
+                proc.returncode == 3
+                and parse_refusal.get("classification") == "device-refused-non-evidence"
+                and parse_refusal.get("hardware_evidence") is False,
+                f"rc={proc.returncode} class={parse_refusal.get('classification')}",
+            )
+
+            probe_run_dir = work / "probe-run"
+            run("device_run.py", "init-run", probe_run_dir, "--run-id", "selftest-probe", "--host", "127.0.0.1")
+            proc = run("probe_run.py", "ingest", offline_log, "--run-dir", probe_run_dir, "--json")
+            check(
+                "probe_run:ingest_refuses_host_offline",
+                proc.returncode == 3 and not (probe_run_dir / "logs" / "probe.log").exists(),
+                f"rc={proc.returncode} err={proc.stderr!r}",
+            )
+            proc = run("probe_run.py", "ingest", device_pass, "--run-dir", probe_run_dir, "--json")
+            probe_log = probe_run_dir / "logs" / "probe.log"
+            try:
+                ingest_json = json.loads(proc.stdout) if proc.returncode == 0 else {}
+            except json.JSONDecodeError:
+                ingest_json = {}
+            probe_log_bytes = probe_log.read_bytes() if probe_log.is_file() else b""
+            expected_probe_log = (
+                device_pass.read_text(encoding="utf-8").replace("\r\n", "\n").encode("utf-8")
+            )
+            check(
+                "probe_run:ingest_device_pass",
+                proc.returncode == 0
+                and ingest_json.get("classification") == "hardware-pass"
+                and ingest_json.get("lines_written") == 7
+                and probe_log_bytes == expected_probe_log
+                and ingest_json.get("written_sha256") == hashlib.sha256(probe_log_bytes).hexdigest(),
+                f"rc={proc.returncode} lines={ingest_json.get('lines_written')} err={proc.stderr!r}",
+            )
+            proc = run("probe_run.py", "ingest", device_pass, "--run-dir", probe_run_dir, "--json")
+            check(
+                "probe_run:ingest_refuses_overwrite_without_force",
+                proc.returncode == 1 and "already exists" in proc.stderr,
+                f"rc={proc.returncode} err={proc.stderr!r}",
+            )
+            capture_dir = probe_run_dir / "captures"
+            capture_dir.mkdir(parents=True, exist_ok=True)
+            (capture_dir / "video.png").write_bytes(b"\x89PNG\r\n\x1a\n" + b"\x00" * 32)
+            proc = run("device_run.py", "evaluate", probe_run_dir, "--json")
+            try:
+                probe_eval = json.loads(proc.stdout) if proc.returncode in (0, 3) else {}
+            except json.JSONDecodeError:
+                probe_eval = {}
+            check(
+                "probe_run:ingested_evidence_evaluates",
+                proc.returncode == 3
+                and probe_eval.get("overall") == "pending"
+                and probe_eval.get("summary", {}).get("pass") == 4
+                and probe_eval.get("subsystems", {}).get("audio", {}).get("status") == "pass"
+                and probe_eval.get("subsystems", {}).get("video", {}).get("status") == "pass"
+                and probe_eval.get("subsystems", {}).get("pad", {}).get("status") == "pass"
+                and probe_eval.get("subsystems", {}).get("cleanup", {}).get("status") == "pass",
+                f"rc={proc.returncode} eval={ {k: probe_eval.get('subsystems', {}).get(k, {}).get('status') for k in ('audio', 'video', 'pad', 'cleanup')} }",
             )
 
             # static policy checks
