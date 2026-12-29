@@ -1,20 +1,24 @@
-// Headless UI screen manager for r13.
+// Headless r13 UI screen manager.
 //
-// Drives the evidenced screens registered in ui_bindings.h: a layer stack
-// (root / modal / overlay), focus over resolved x07 controls, guarded action
-// dispatch, clean-room flow state, and deterministic snapshot JSON + trace
-// JSONL output. Optionally attaches r06 ScreenRuntime layouts (--with-layouts)
-// to probe extracted layout instantiation and sync focus.
+// Drives the 18 evidenced screens registered in ui_bindings.h over the r06
+// WidgetCatalog / ScreenRuntime and the committed x07 bundle:
+//   - screen stack (open_screen / replace_root / leave_screen / back)
+//   - typed state with guards + visibility and runtime state/text/switcher
+//     mirroring
+//   - logical focus (declaration-order clean-room policy) mirrored into the
+//     instantiated runtime when an effectively focusable node exists
+//   - flow/event dispatch with structured reject codes in the trace
+//   - deterministic compact JSON snapshot + trace output with FNV-1a 64 hashes
 //
-// All navigation targets and labels come from the x07 bundle bindings; policy
-// decisions (where evidence is missing) are recorded in the trace and listed
-// in known_unknown_items().
+// All layout packages, widget paths, delegates and labels resolve through the
+// x07 bundle; policy decisions where extracted data is missing are listed in
+// known_unknown_items() and noted in docs/architecture/ui_screens.md.
 #pragma once
 
+#include <cstdint>
 #include <map>
 #include <memory>
 #include <string>
-#include <unordered_map>
 #include <vector>
 
 #include "ui/runtime/ui_catalog.h"
@@ -24,179 +28,215 @@
 
 namespace dg::ui::screens {
 
-struct FlowOptions {
-    const LocalizationStore* localization = nullptr;
+struct ScreenManagerOptions {
+    std::string x07_bundle_path;  // empty -> <repo_root>/analysis/ui/runtime/ui_layouts_bundle.json
     std::string language = "en";
-    bool with_layouts = false;
-    WidgetCatalog* catalog = nullptr;
+    bool expand_embedded = true;
+    int max_expand_depth = 8;
+    int max_nodes = 2048;
+    float viewport_width = 1920.0f;
+    float viewport_height = 1080.0f;
 };
 
-struct Layer {
-    std::string screen;
-    std::string focus_action;
-};
-
-struct ActiveControl {
+// One evaluated control of the active screen. Mirrors the fields emitted in
+// snapshot_json().controls[].
+struct ScreenControlView {
     std::string action;
-    std::string binding_prefix;
     std::string package;
-    std::string widget_path;
-    std::string widget_class;
-    std::string delegate_function;
-    std::string label_key;
-    std::string label_table;
+    std::string widget;
     std::string label;
     std::string label_source;
+    std::string label_key;
+    std::string runtime_target;
     std::string note;
-    bool focusable = true;
     bool visible = true;
     bool enabled = true;
-    bool binding_ok = true;
+    bool focusable = true;
+    bool default_focus = false;
     bool focused = false;
-    std::string blocked_reason;
+    bool runtime_target_present = false;
+    bool runtime_focusable = false;
 };
 
-struct TraceEvent {
-    int seq = 0;
-    std::string type;
+struct TraceEntry {
+    int seq = 0;  // 1-based, reset by clear_trace()/start()
+    std::string type;    // init | enter | leave | action | state | focus | event | quit | reject
     std::string screen;
+    std::string action;
     std::string detail;
     std::map<std::string, std::string> fields;
 };
 
-struct LevelTransition {
-    bool valid = false;
-    std::string level;
-    std::string options;
-    std::string mode;
-    std::string difficulty;
-    std::string source;
-};
-
-struct DialogInfo {
-    bool valid = false;
-    std::string request;
-    std::string message_key;
-    std::string message_table;
-    std::string message;
+struct ScreenManagerStats {
+    int trace_entries = 0;
+    int enters = 0;
+    int leaves = 0;
+    int actions = 0;
+    int rejected = 0;
 };
 
 class ScreenManager {
 public:
-    ScreenManager(const X07Bundle& bundle, FlowOptions options = {});
+    ScreenManager();
+    ~ScreenManager();
     ScreenManager(const ScreenManager&) = delete;
     ScreenManager& operator=(const ScreenManager&) = delete;
 
-    // ---- Configuration ----------------------------------------------------
-    void set_language(const std::string& language);
-    void set_localization(const LocalizationStore* localization);
-    void set_layout_probe(WidgetCatalog* catalog, bool enabled);
-    const FlowOptions& options() const { return options_; }
-    const std::string& language() const { return language_; }
+    // ---- Lifecycle ---------------------------------------------------------
+    // Loads the widget catalog, UI/System/Trick localization tables and the x07
+    // bundle, resolves every r13 binding (fails closed when any is unresolved)
+    // and starts on `boot`.
+    bool initialize(const std::string& repo_root, const ScreenManagerOptions& options = {},
+                    std::string* error = nullptr);
+    void reset();
+    void start();
 
-    // ---- Stack navigation -------------------------------------------------
-    bool start(const std::string& screen_id = "boot", std::string* error = nullptr);
-    bool push_screen(const std::string& screen_id, std::string* error = nullptr);
-    bool pop_screen(std::string* error = nullptr);
-    bool replace_root(const std::string& screen_id, std::string* error = nullptr);
+    bool ready() const { return ready_; }
+    const std::string& language() const { return options_.language; }
+    const std::string& repo_root() const { return repo_root_; }
+    const ScreenManagerOptions& options() const { return options_; }
+    const X07Bundle& x07() const { return *x07_; }
+    const BindingReport& bindings() const { return bindings_; }
+    WidgetCatalog& catalog() { return *catalog_; }
+    const WidgetCatalog& catalog() const { return *catalog_; }
 
-    // ---- Focus / input ----------------------------------------------------
-    bool focus_action(const std::string& action);
-    bool focus_widget(const std::string& widget_path_or_name);
+    // ---- Active screen -----------------------------------------------------
+    std::string active_screen_id() const;
+    const ScreenDef* active_screen_def() const;
+    const ScreenRuntime* active_runtime() const;
+    ScreenRuntime* active_runtime();
+    bool layout_loaded() const;
+    const std::string& layout_load_error() const;
+    const std::vector<std::string>& stack() const { return stack_ids_; }
+
+    // ---- State -------------------------------------------------------------
+    void set_state(const std::string& name, const StateValue& value);
+    StateValue state(const std::string& name) const;
+    bool state_bool(const std::string& name, bool fallback = false) const;
+    std::string state_string(const std::string& name, const std::string& fallback = {}) const;
+    int state_number_int(const std::string& name, int fallback = 0) const;
+
+    // ---- Stack navigation --------------------------------------------------
+    bool open_screen(const std::string& id);
+    bool replace_root(const std::string& id, const std::string& reason = "replace_root");
+    bool leave_screen(const std::string& reason = "leave");
+
+    // ---- Focus / input -----------------------------------------------------
     bool focus_next();
     bool focus_prev();
-    bool activate();
-    bool press(const std::string& action);
+    bool focus_up();
+    bool focus_down();
+    bool focus_left();
+    bool focus_right();
+    bool focus_control(const std::string& action);
+    std::string focused_action() const;
+
+    std::vector<ScreenControlView> active_controls() const;
+    bool find_control(const std::string& action, ScreenControlView* out) const;
+
+    // ---- Activation / events ----------------------------------------------
+    bool activate(const std::string& action);
+    bool activate_focused();
     bool back();
+    bool handle_event(const std::string& name);
 
-    // ---- Events / simulation ---------------------------------------------
-    bool event(const std::string& name, std::string* error = nullptr);
-    bool simulate(const std::string& what, std::string* error = nullptr);
-    bool choose_option(int index);
-    bool choose_side(const std::string& side);
+    // ---- Confirm dialog state ---------------------------------------------
+    std::string confirm_message_key() const;
+    std::string confirm_message_text() const;
 
-    // ---- State ------------------------------------------------------------
-    void reset();
-    void set_var(const std::string& key, const std::string& value, bool log_event = true);
-    std::string get_var(const std::string& key, const std::string& fallback = {}) const;
-    bool get_bool(const std::string& key, bool fallback = false) const;
-    int get_int(const std::string& key, int fallback = 0) const;
-    const std::map<std::string, std::string>& vars() const { return vars_; }
+    // ---- Output ------------------------------------------------------------
+    bool quit_requested() const { return quit_requested_; }
+    const ScreenManagerStats& stats() const { return stats_; }
+    const std::vector<TraceEntry>& trace() const { return trace_; }
+    void clear_trace();
 
-    // ---- Introspection ----------------------------------------------------
-    const std::string& status() const { return status_; }
-    std::string active_screen() const;
-    const std::vector<Layer>& stack() const { return stack_; }
-    std::vector<ActiveControl> controls_for(const std::string& screen_id) const;
-    std::vector<ActiveControl> active_controls() const;
-    ActiveControl focused_control() const;
-    bool has_focus() const;
-    const BindingReport& bindings() const { return bindings_; }
-    const ResolvedBinding* binding(const std::string& id) const;
-    const LevelTransition& last_level_transition() const { return last_level_; }
-    DialogInfo dialog_info(const std::string& screen_id) const;
-    const std::vector<TraceEvent>& trace() const { return trace_; }
-    std::string trace_jsonl() const;
     std::string snapshot_json() const;
+    std::string trace_json() const;
+
+    static std::uint64_t fnv1a64(const std::string& bytes);
+    std::uint64_t snapshot_hash() const;
+    std::uint64_t trace_hash() const;
+    std::string snapshot_hash_hex() const;
+    std::string trace_hash_hex() const;
 
 private:
-    struct LayoutProbe {
-        bool enabled = false;
-        std::string asset;
-        bool ok = false;
-        int nodes = 0;
-        std::string focused_widget;
-        bool focused_node_found = false;
-        bool focus_synced = false;
-        std::string error;
+    struct ScreenInstance;
+
+    struct LabelInfo {
+        std::string text;
+        std::string source;
+        std::string key;
     };
 
-    void init_defaults(bool keep_language);
-    void init_setting_rows();
-    std::string row_setting_key(const std::string& action) const;
-    void log(const std::string& type, const std::string& detail,
-             std::map<std::string, std::string> fields = {});
-    std::string lookup_text(const std::string& table, const std::string& key) const;
-    const ResolvedBinding* binding_or_null(const std::string& id) const;
-    ActiveControl build_control(const ScreenDef& def, const ControlDef& cd,
-                                const std::string& action, int option_index) const;
-    std::string choice_option_label(int index, std::string* source, std::string* key) const;
-    void normalize_focus();
-    void refresh_layout_probe();
-    bool dispatch(const std::string& screen, const std::string& action);
-    bool marker_log_blocked(const std::string& reason, const std::string& action,
-                            const std::string& extra_detail = {});
-    void transition_boot_to_title(const std::string& detail);
-    bool boot_to_title_check();
-    void open_confirm(const std::string& request);
-    void open_difficulty();
-    void open_settings(const std::string& caller);
-    void open_challenge_choice();
-    void title_new_game();
-    void start_continue_normal();
-    void start_challenge_new_game();
-    void start_challenge_continue();
-    void record_level(const std::string& level, const std::string& options,
-                      const std::string& mode, const std::string& difficulty,
-                      const std::string& source);
-    bool finish_exit(const std::string& kind, const std::string& detail);
-    bool replace_single(const std::string& screen_id);
-    bool pop_or_fail(std::string* error);
-    std::size_t top_index() const { return stack_.empty() ? 0 : stack_.size() - 1; }
+    struct RuntimeTarget {
+        bool present = false;
+        bool focusable = false;
+        int runtime_index = -1;
+        std::string path;
+    };
 
-    const X07Bundle& bundle_;
-    FlowOptions options_;
-    std::string language_;
+    bool can_use_active() const;
+    ScreenInstance* active_instance();
+    const ScreenInstance* active_instance() const;
+    ScreenInstance* find_instance(const std::string& id);
+    const ScreenInstance* find_instance(const std::string& id) const;
+
+    void set_default_state();
+    void set_state_silent(const std::string& name, const StateValue& value);
+    void set_state_logged(const std::string& name, const StateValue& value);
+
+    std::string resolve_localized_key(const std::string& table, const std::string& key) const;
+    std::string resolve_x07_text_ref(const X07TextRef& ref) const;
+    std::string resolve_x07_text(const std::string& package, const std::string& location) const;
+    std::string resolve_key_anywhere(const std::string& key, const std::string& table_hint) const;
+    LabelInfo resolve_control_label(const ScreenInstance& inst, const ControlDef& def) const;
+
+    bool control_visible(const ControlDef& def) const;
+    bool control_enabled(const ControlDef& def) const;
+    RuntimeTarget runtime_target_for(const ScreenInstance& inst, const std::string& package,
+                                     const std::string& widget) const;
+    std::vector<ScreenControlView> build_controls(const ScreenInstance& inst) const;
+    void sync_runtime_focus(ScreenInstance& inst, const ScreenControlView* focused);
+    void apply_state_mirror(ScreenInstance& inst);
+    void apply_runtime_overrides(ScreenInstance& inst);
+
+    bool enter_internal(const std::string& id, bool replace_stack, const std::string& reason);
+    bool pop_internal(const std::string& reason);
+    void clear_stack_internal(const std::string& reason);
+    void prepare_enter(ScreenInstance& inst);
+    void prepare_leave(ScreenInstance& inst);
+    void refresh_focus(ScreenInstance& inst, bool trace_focus, const std::string& detail = {});
+    bool focus_action_internal(const std::string& action, const std::string& detail,
+                               bool trace_focus);
+    bool move_focus_logical(bool forward, const std::string& detail);
+
+    void push_confirm(const std::string& context, const std::string& message_key);
+    bool finish_title_new_game();
+    bool begin_game_level(const std::string& options, const std::string& entry,
+                          const std::string& detail,
+                          const std::map<std::string, std::string>& extra);
+    bool dispatch_action(ScreenInstance& inst, const ScreenControlView& control);
+
+    void trace_entry(const std::string& type, const std::string& screen,
+                     const std::string& action, const std::string& detail,
+                     const std::map<std::string, std::string>& fields = {});
+    void reject(const std::string& action, const std::string& code, const std::string& detail);
+
+    bool ready_ = false;
+    std::string repo_root_;
+    ScreenManagerOptions options_;
+    std::unique_ptr<WidgetCatalog> catalog_;
+    std::unique_ptr<X07Bundle> x07_;
     BindingReport bindings_;
-    std::unordered_map<std::string, std::size_t> binding_index_;
-    std::string status_ = "not_started";
-    std::vector<Layer> stack_;
-    std::map<std::string, std::string> vars_;
-    std::vector<TraceEvent> trace_;
-    int next_seq_ = 1;
-    LevelTransition last_level_;
-    LayoutProbe probe_;
-    std::unique_ptr<ScreenRuntime> probe_runtime_;
+    std::vector<std::unique_ptr<ScreenInstance>> stack_;
+    std::vector<std::string> stack_ids_;
+    std::map<std::string, StateValue> state_;
+    std::vector<TraceEntry> trace_;
+    ScreenManagerStats stats_;
+    int next_trace_seq_ = 1;
+    bool quit_requested_ = false;
+    std::string confirm_context_;
+    std::string confirm_message_key_;
 };
 
 }  // namespace dg::ui::screens
