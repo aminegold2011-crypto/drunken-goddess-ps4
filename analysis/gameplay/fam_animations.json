@@ -1,7 +1,7 @@
 {
   "schema": "dgps4.fam-animations.v1",
   "generator": "tools/ue5/fam_animations_inventory.py",
-  "generator_version": "1.0.0",
+  "generator_version": "1.1.0",
   "headline": {
     "selected_packages_union": 786,
     "main_assets": 537,
@@ -106,6 +106,19 @@
         "path": "analysis/video/extracted_manifest.json",
         "bytes": 401626,
         "sha256": "5a3c8e2bcfc87cea16d02f59fcb49260259365f12ca03a1c0518b3669f0f7a9b"
+      },
+      "curves": {
+        "path": "analysis/gameplay/extracted/data/curves.json",
+        "bytes": 4081,
+        "sha256": "cd4ecc396caf96f7d9f12014c3b2444ae6b1c113b04068eacd2dac708f0fe885",
+        "category": "curves",
+        "asset_count": 6
+      },
+      "event_command_schema": {
+        "path": "analysis/gameplay/event_command_schema.json",
+        "bytes": 689679,
+        "sha256": "d53eb1efd5288e851e36fd23f90c570bae8dbea51630879dee8689a80b257ed2",
+        "purpose": "ECBS_CompareOp / EBCS_FamTrickCutIn enum values and BCS_ChobiCondition_* property layouts corroborating native condition semantics"
       }
     },
     "mappings": {
@@ -14732,7 +14745,8 @@
       ],
       "notes": [
         "53 of 54 Fam mp4 files are 2560x1440 H.264 Main@L5.0 yuv420p 24 fps with AAC LC 48 kHz stereo; T_FAM_RULE_CUTIN.mp4 is 1920x1080 H.264 Main@L4.2 with no audio and is not faststart.",
-        "All 54 Fam FileMediaSource assets join 1:1 by mp4 basename to extracted_manifest.json entries; the only naming mismatch is media source T_FAM_STANDBY_A_TYPEB_01 whose FilePath/mp4 is T_FAM_STANDBY_A_TYPEB.mp4.",
+        "All 54 Fam FileMediaSource assets join 1:1 by mp4 basename to extracted_manifest.json entries; the only naming mismatch is media source T_FAM_STANDBY_A_TYPEB_01 whose FilePath/mp4 is T_FAM_STANDBY_A_TYPEB.mp4. Resolved (b17): FilePath is authoritative (virtual_path_matches_pak=true, expected_file_path_from_pak matches, UCAS media_source_ref matches, bytes/sha256 match the pak entry) so T_FAM_STANDBY_A_TYPEB_01 resolves to T_FAM_STANDBY_A_TYPEB.mp4 and is referenced by DA_FamAnim_Idle_B_00.",
+        "T_FAM_RULE_CUTIN is the only media source not referenced by a Fam animation DA; it is referenced by CS_Battle_FamRule_CutIn export 2 (PlayFullscreenMovie, chroma_key=true, wait=false) as the trick cut-in movie.",
         "PS4 plan from manifest: 53 files transcode_1080p_h264_l42 (from 1440p Main@L5.0), T_FAM_RULE_CUTIN remux_faststart."
       ],
       "referenced_media_source_count": 53,
@@ -22303,7 +22317,8 @@
       "notes": [
         "All 30 PaperFlipbooks store compiled KeyFrames with FrameRun=1 per display frame; keyframe_count == num_frames.",
         "FramesPerSecond is absent on 6 flipbooks (FP_FAM_RESULT_A_TYPEB_01 FRONT/BACK, FP_FAM_RESULT_A_TYPEC_01 FRONT/BACK, PF_FAM_STANDBY_A_TYPEC_02 FRONT/BACK); each uses the 15 fps fallback. All other 24 flipbooks serialize 24 fps.",
-        "Flipbooks are front/back layered: each DA references a FRONT and BACK PaperFlipbook played on PaperFlipbook_Front/Back components."
+        "Flipbooks are front/back layered: each DA references a FRONT and BACK PaperFlipbook played on PaperFlipbook_Front/Back components.",
+        "Resolved (b17): 10 flipbook-backed Fam animation DAs reference 20 unique FRONT/BACK flipbooks and all 20 resolve; the 9 PF_FAM_TRICK_TYPE-* flipbooks are referenced by DA_FamTrickCutIn (not by DA_FamAnim_* flipbook fields), and PF_FAM_CHEERS_A_TYPEA is not referenced by any dumped Fam DA. b11 correction: DA_FamAnim_Idle_C_06_Loop is media-backed (T_FAM_STANDBY_A_TYPEC_06, 19 frames, 0.791667 s, loop=Enabled); DA_FamAnim_Idle_C_02 is the flipbook DA (PF_FAM_STANDBY_A_TYPEC_02_FRONT/BACK, 6+6 frames, 0.4 s, loop=true, keep_loaded=true)."
       ]
     },
     "flipbooks": [
@@ -44267,8 +44282,19 @@
         "CT_MovieSource_Fam_V3 and CT_MovieSource_Fam_V3_Demo share the same layout; V3 has 17 root rows including three direct Final animation assets (FinalCheers/FinalDrink/FinalResult), while Demo has 14 root rows and omits those three Final rows. Subtable row counts also shrink in Demo (see summary.tables).",
         "Root column matches a GameplayTagContainer against row tags (All/InputInRowValue, exact=false). Subtables match AlcoholCurrent (numeric range), CurrentGameLevel (numeric range), bIsMultipleOfTenRound (bool Any/False/True) and, for Idle only, CurrentPhase (phase float with FallbackValue 0).",
         "Context binding: context 0 = root GameplayTagContainer, context 1 = BCS_DrinkerStatusComponent, context 2 = BCS_PlayerProgressSubsystem, context 3 = BCS_MainGameSubsystem (from ContextData + column bindings).",
-        "Runtime resolution is a two-level cook: root tag chooses phase/Direct asset or a subtable; subtable row chooses A/B/C variant or a fallback Idle asset. All referenced assets resolve to the 72 DA_FamAnim_* assets; unreferenced DAs are only driven directly by scripts/tags or runtime APIs."
-      ]
+        "Runtime resolution is a two-level cook: root tag chooses phase/Direct asset or a subtable; subtable row chooses A/B/C variant or a fallback Idle asset. All referenced assets resolve to the 72 DA_FamAnim_* assets; unreferenced DAs are only driven directly by scripts/tags or runtime APIs.",
+        "Resolved (b17) chooser evaluation semantics are implemented and self-tested by tools/gameplay/fam_chooser_eval.py: rows are evaluated in serialized order (first full match wins); root tags use hierarchical containment (match_exact=false) while Idle tag rows require exact equality (match_exact=true); numeric ranges are inclusive; bool MatchAny/MatchFalse/MatchTrue; no row match returns fallback DA_FamAnim_Idle_A_00 (phase 0.0). The evaluator passes 143/143 self-test vectors (V3 124, Demo 19) with zero exact-only mismatches; semantics are inferred from serialized rows/settings, not executed inside Unreal."
+      ],
+      "semantics": {
+        "evaluator": "tools/gameplay/fam_chooser_eval.py",
+        "row_order": "serialized row order, first row whose filter columns all match wins",
+        "root_fallback": "DA_FamAnim_Idle_A_00 when no root row matches or a subtable has no matching row",
+        "root_tag_column": "All / InputInRowValue / match_exact=false (hierarchical containment)",
+        "idle_tag_column": "Any / RowValueInInput / match_exact=true",
+        "numeric_columns": "inclusive [min,max] with no_min/no_max flags; bWrapInput=false in data",
+        "bool_column": "MatchAny / MatchFalse / MatchTrue",
+        "phase_output": "OutputFloatColumn CurrentPhase writes selected row value; fallback 0.0"
+      }
     },
     "tables": {
       "CT_MovieSource_Fam_V3": {
@@ -58228,12 +58254,35 @@
       "run_script_targets_unresolved": [
         "CS_EVENT_060_00"
       ],
+      "run_script_targets_unresolved_details": {
+        "CS_EVENT_060_00": {
+          "status": "resolved_absent_dead_reference",
+          "iostore_package_matches": 0,
+          "iostore_record_count": 4201,
+          "pak_data_row_matches": 0,
+          "pak_data_row_count": 4633,
+          "decoded_script_asset_matches": 0,
+          "decoded_script_asset_count": 126,
+          "only_dangling_reference": {
+            "asset": "/Game/Bacchus/EventScript/Search/CS_Serach_ConfirmFinishSearch",
+            "export_index": 44,
+            "export_class": "CBS_Command_RunScript",
+            "parent_case_export_index": 20,
+            "script_path": "/Game/Bacchus/EventScript/Event/EVENT_060/CS_EVENT_060_00.CS_EVENT_060_00"
+          },
+          "sibling_exists": "/Game/Bacchus/EventScript/Event/EVENT_060/CS_EVENT_060_01",
+          "sibling_referenced_by": "CS_EVENT_070_00 export 43 (CBS_Command_RunScript)",
+          "evidence": "tools/gameplay/fam_b17_probe.py:probe_cs_event_060_00 over analysis/iostore/packages.jsonl (4,201 records: 4,179 uasset + 22 umap), analysis/pak/pak_entries.tsv (4,633 data rows) and analysis/gameplay/event_scripts_decoded.json (126 assets)."
+        }
+      },
       "cutin_tree_node_count": 36,
       "cutin_script": "CS_Battle_FamRule_CutIn",
       "notes": [
         "PlayFamAnim / PlaySearchFamAnim / PlayFamAnimNoVoice / PlayFamAnimKeepCamera / PreloadFamAnim target either a direct DA path (anim_kind=path) or a GameplayTag (anim_kind=tag) resolved through CT_MovieSource_Fam_V3.",
         "All direct DA path references in the 126 EventScript scripts resolve to the 72 DA_FamAnim_* assets; tag references use the Bacchus.Anim.Fam.MainGame.* namespace.",
-        "CS_FamAnim_Drink_* scripts only RunScript (CS_Battle_Drink_High/Low) and Wait seconds; CS_FamAnim_Win_00 plays CameraShake + PlaySE(FamPunch) and waits; CS_Battle_FamRule_CutIn contains the full FamRule trick cut-in flow."
+        "CS_FamAnim_Drink_* scripts only RunScript (CS_Battle_Drink_High/Low) and Wait seconds; CS_FamAnim_Win_00 plays CameraShake + PlaySE(FamPunch) and waits; CS_Battle_FamRule_CutIn contains the full FamRule trick cut-in flow.",
+        "Resolved (b17): CS_EVENT_060_00 is absent from the full cooked package inventory (0/4,201 IoStore packages, 0/4,633 pak data rows, 0/126 decoded scripts); it is a dead reference from CS_Serach_ConfirmFinishSearch export 44 only. CS_EVENT_060_01 exists and is referenced by CS_EVENT_070_00 export 43.",
+        "Resolved (b17): CS_Battle_FamRule_CutIn condition polarity is confirmed from native constructor defaults: entry FamTrickCutIn (Op=Equal, Value=None) plays the T_FAM_RULE_CUTIN movie when there is no trick and runs the switch/PlayFamTrickCutIn flow for non-None tricks; trailing FamTableLevel (Op=Equal, serialized Value=4) plays DA_FamAnim_Idle_C_06_Loop when current table level == 4."
       ]
     },
     "scripts": {
@@ -59184,7 +59233,52 @@
             ],
             "else_actions": []
           },
-          "condition_semantics_note": "FamTrickCutIn conditions inside the switch serialize explicit enum Values (Bottle/Rule/Card). The first If condition on FamTrickCutIn serializes no Value property, and the trailing root If on FamTableLevel serializes Value=4 without an Op property. Blueprint enum defaults are not decoded, so this manifest records the observed absences rather than asserting semantic defaults."
+          "condition_semantics": {
+            "entry_if": {
+              "class": "BCS_ChobiCondition_FamTrickCutIn",
+              "serialized_properties": {},
+              "decoded_defaults": {
+                "Op": "ECBS_CompareOp::Equal (byte +0x38 = 0)",
+                "Value": "EBCS_FamTrickCutIn::None (byte +0x39 = 0)",
+                "bNegate": false
+              },
+              "predicate": "computed EBCS_FamTrickCutIn == None (0)",
+              "then_branch": "PlayFullscreenMovie T_FAM_RULE_CUTIN (chroma_key=true, wait=false)",
+              "else_branch": "Switch on computed EBCS_FamTrickCutIn (Bottle/Rule/Card SE + combo default) then PlayFamTrickCutIn DA_FamTrickCutIn"
+            },
+            "trailing_if": {
+              "class": "BCS_ChobiCondition_FamTableLevel",
+              "serialized_properties": {
+                "Value": 4
+              },
+              "decoded_defaults": {
+                "Op": "ECBS_CompareOp::Equal (byte +0x38 = 0)",
+                "Value_native_ctor_default": 1
+              },
+              "predicate": "computed current table level == 4",
+              "then_branch": "PlayFamAnim DA_FamAnim_Idle_C_06_Loop (wait=false)"
+            },
+            "combo_if": {
+              "class": "BCS_ChobiCondition_FamTableLevel",
+              "serialized_properties": {
+                "Op": "ECBS_CompareOp::GreaterOrEqual",
+                "Value": 4
+              },
+              "predicate": "computed current table level >= 4",
+              "then_branch": "PlaySE FemmeTrick_Combo2",
+              "else_branch": "PlaySE FemmeTrick_Combo1"
+            },
+            "compare_op_enum": {
+              "Equal": 0,
+              "NotEqual": 1,
+              "Less": 2,
+              "LessOrEqual": 3,
+              "Greater": 4,
+              "GreaterOrEqual": 5
+            },
+            "evidence": "Confirmed against the original Windows Shipping executable by tools/gameplay/fam_b17_probe.py: BCS_ChobiCondition_FamTableLevel ctor 0x144d916e0 writes Op byte +0x38=0 and Value dword +0x3c=1; evaluator 0x144d91720 tail-jumps to 0x14448d300 (32-bit comparator, ECBS_CompareOp Equal=0..GreaterOrEqual=5 mapping to sete/setne/setl/setle/setg/setge). BCS_ChobiCondition_FamTrickCutIn ctor 0x144d91800 writes Op byte +0x38=0 and Value byte +0x39=0; evaluator 0x144d91840 tail-jumps to 0x144d61630 (64-bit comparator). EBCS_FamTrickCutIn None=0..CardCard=9 corroborated by analysis/gameplay/event_command_schema.json."
+          },
+          "condition_semantics_note": "Resolved (b17): switch cases serialize explicit FamTrickCutIn enum Values (Bottle/Rule/Card). The entry If on FamTrickCutIn serializes no properties; the native ctor defaults are Op=Equal (0), Value=EBCS_FamTrickCutIn::None (0), bNegate=false, so its predicate is computed trick == None: ThenCommands plays fullscreen movie T_FAM_RULE_CUTIN and ElseCommands runs the switch/PlayFamTrickCutIn flow for non-None tricks (Bottle=1..CardCard=9). The trailing root If on FamTableLevel serializes Value=4 without Op; its native ctor default Op=Equal (0) makes the predicate current table level == 4, then playing DA_FamAnim_Idle_C_06_Loop. Evidence: native ctor/evaluator/comparator disassembly captured by tools/gameplay/fam_b17_probe.py (see resolutions.items)."
         }
       },
       "CS_Battle_FamRule_Suggest": {
@@ -71315,7 +71409,52 @@
           ],
           "else_actions": []
         },
-        "condition_semantics_note": "FamTrickCutIn conditions inside the switch serialize explicit enum Values (Bottle/Rule/Card). The first If condition on FamTrickCutIn serializes no Value property, and the trailing root If on FamTableLevel serializes Value=4 without an Op property. Blueprint enum defaults are not decoded, so this manifest records the observed absences rather than asserting semantic defaults."
+        "condition_semantics": {
+          "entry_if": {
+            "class": "BCS_ChobiCondition_FamTrickCutIn",
+            "serialized_properties": {},
+            "decoded_defaults": {
+              "Op": "ECBS_CompareOp::Equal (byte +0x38 = 0)",
+              "Value": "EBCS_FamTrickCutIn::None (byte +0x39 = 0)",
+              "bNegate": false
+            },
+            "predicate": "computed EBCS_FamTrickCutIn == None (0)",
+            "then_branch": "PlayFullscreenMovie T_FAM_RULE_CUTIN (chroma_key=true, wait=false)",
+            "else_branch": "Switch on computed EBCS_FamTrickCutIn (Bottle/Rule/Card SE + combo default) then PlayFamTrickCutIn DA_FamTrickCutIn"
+          },
+          "trailing_if": {
+            "class": "BCS_ChobiCondition_FamTableLevel",
+            "serialized_properties": {
+              "Value": 4
+            },
+            "decoded_defaults": {
+              "Op": "ECBS_CompareOp::Equal (byte +0x38 = 0)",
+              "Value_native_ctor_default": 1
+            },
+            "predicate": "computed current table level == 4",
+            "then_branch": "PlayFamAnim DA_FamAnim_Idle_C_06_Loop (wait=false)"
+          },
+          "combo_if": {
+            "class": "BCS_ChobiCondition_FamTableLevel",
+            "serialized_properties": {
+              "Op": "ECBS_CompareOp::GreaterOrEqual",
+              "Value": 4
+            },
+            "predicate": "computed current table level >= 4",
+            "then_branch": "PlaySE FemmeTrick_Combo2",
+            "else_branch": "PlaySE FemmeTrick_Combo1"
+          },
+          "compare_op_enum": {
+            "Equal": 0,
+            "NotEqual": 1,
+            "Less": 2,
+            "LessOrEqual": 3,
+            "Greater": 4,
+            "GreaterOrEqual": 5
+          },
+          "evidence": "Confirmed against the original Windows Shipping executable by tools/gameplay/fam_b17_probe.py: BCS_ChobiCondition_FamTableLevel ctor 0x144d916e0 writes Op byte +0x38=0 and Value dword +0x3c=1; evaluator 0x144d91720 tail-jumps to 0x14448d300 (32-bit comparator, ECBS_CompareOp Equal=0..GreaterOrEqual=5 mapping to sete/setne/setl/setle/setg/setge). BCS_ChobiCondition_FamTrickCutIn ctor 0x144d91800 writes Op byte +0x38=0 and Value byte +0x39=0; evaluator 0x144d91840 tail-jumps to 0x144d61630 (64-bit comparator). EBCS_FamTrickCutIn None=0..CardCard=9 corroborated by analysis/gameplay/event_command_schema.json."
+        },
+        "condition_semantics_note": "Resolved (b17): switch cases serialize explicit FamTrickCutIn enum Values (Bottle/Rule/Card). The entry If on FamTrickCutIn serializes no properties; the native ctor defaults are Op=Equal (0), Value=EBCS_FamTrickCutIn::None (0), bNegate=false, so its predicate is computed trick == None: ThenCommands plays fullscreen movie T_FAM_RULE_CUTIN and ElseCommands runs the switch/PlayFamTrickCutIn flow for non-None tricks (Bottle=1..CardCard=9). The trailing root If on FamTableLevel serializes Value=4 without Op; its native ctor default Op=Equal (0) makes the predicate current table level == 4, then playing DA_FamAnim_Idle_C_06_Loop. Evidence: native ctor/evaluator/comparator disassembly captured by tools/gameplay/fam_b17_probe.py (see resolutions.items)."
       }
     },
     "cutin_semantics": {
@@ -71443,7 +71582,52 @@
         ],
         "else_actions": []
       },
-      "condition_semantics_note": "FamTrickCutIn conditions inside the switch serialize explicit enum Values (Bottle/Rule/Card). The first If condition on FamTrickCutIn serializes no Value property, and the trailing root If on FamTableLevel serializes Value=4 without an Op property. Blueprint enum defaults are not decoded, so this manifest records the observed absences rather than asserting semantic defaults."
+      "condition_semantics": {
+        "entry_if": {
+          "class": "BCS_ChobiCondition_FamTrickCutIn",
+          "serialized_properties": {},
+          "decoded_defaults": {
+            "Op": "ECBS_CompareOp::Equal (byte +0x38 = 0)",
+            "Value": "EBCS_FamTrickCutIn::None (byte +0x39 = 0)",
+            "bNegate": false
+          },
+          "predicate": "computed EBCS_FamTrickCutIn == None (0)",
+          "then_branch": "PlayFullscreenMovie T_FAM_RULE_CUTIN (chroma_key=true, wait=false)",
+          "else_branch": "Switch on computed EBCS_FamTrickCutIn (Bottle/Rule/Card SE + combo default) then PlayFamTrickCutIn DA_FamTrickCutIn"
+        },
+        "trailing_if": {
+          "class": "BCS_ChobiCondition_FamTableLevel",
+          "serialized_properties": {
+            "Value": 4
+          },
+          "decoded_defaults": {
+            "Op": "ECBS_CompareOp::Equal (byte +0x38 = 0)",
+            "Value_native_ctor_default": 1
+          },
+          "predicate": "computed current table level == 4",
+          "then_branch": "PlayFamAnim DA_FamAnim_Idle_C_06_Loop (wait=false)"
+        },
+        "combo_if": {
+          "class": "BCS_ChobiCondition_FamTableLevel",
+          "serialized_properties": {
+            "Op": "ECBS_CompareOp::GreaterOrEqual",
+            "Value": 4
+          },
+          "predicate": "computed current table level >= 4",
+          "then_branch": "PlaySE FemmeTrick_Combo2",
+          "else_branch": "PlaySE FemmeTrick_Combo1"
+        },
+        "compare_op_enum": {
+          "Equal": 0,
+          "NotEqual": 1,
+          "Less": 2,
+          "LessOrEqual": 3,
+          "Greater": 4,
+          "GreaterOrEqual": 5
+        },
+        "evidence": "Confirmed against the original Windows Shipping executable by tools/gameplay/fam_b17_probe.py: BCS_ChobiCondition_FamTableLevel ctor 0x144d916e0 writes Op byte +0x38=0 and Value dword +0x3c=1; evaluator 0x144d91720 tail-jumps to 0x14448d300 (32-bit comparator, ECBS_CompareOp Equal=0..GreaterOrEqual=5 mapping to sete/setne/setl/setle/setg/setge). BCS_ChobiCondition_FamTrickCutIn ctor 0x144d91800 writes Op byte +0x38=0 and Value byte +0x39=0; evaluator 0x144d91840 tail-jumps to 0x144d61630 (64-bit comparator). EBCS_FamTrickCutIn None=0..CardCard=9 corroborated by analysis/gameplay/event_command_schema.json."
+      },
+      "condition_semantics_note": "Resolved (b17): switch cases serialize explicit FamTrickCutIn enum Values (Bottle/Rule/Card). The entry If on FamTrickCutIn serializes no properties; the native ctor defaults are Op=Equal (0), Value=EBCS_FamTrickCutIn::None (0), bNegate=false, so its predicate is computed trick == None: ThenCommands plays fullscreen movie T_FAM_RULE_CUTIN and ElseCommands runs the switch/PlayFamTrickCutIn flow for non-None tricks (Bottle=1..CardCard=9). The trailing root If on FamTableLevel serializes Value=4 without Op; its native ctor default Op=Equal (0) makes the predicate current table level == 4, then playing DA_FamAnim_Idle_C_06_Loop. Evidence: native ctor/evaluator/comparator disassembly captured by tools/gameplay/fam_b17_probe.py (see resolutions.items)."
     },
     "cutin_tree_node_count": 36,
     "run_script_targets_unresolved": [
@@ -71551,7 +71735,7 @@
         ]
       },
       "flow_summary": {
-        "entry": "Wait 0.33 s -> If FamTrickCutIn (no serialized Value; True/False mapping not asserted): ThenCommands branch plays fullscreen movie T_FAM_RULE_CUTIN (chroma key, non-waiting) over the scene; ElseCommands branch plays the in-scene DA_FamTrickCutIn flipbook cut-in.",
+        "entry": "Wait 0.33 s -> If FamTrickCutIn (native defaults Op=Equal, Value=None -> computed_trick == None): ThenCommands plays fullscreen movie T_FAM_RULE_CUTIN (chroma key, non-waiting) over the scene when no trick is active; ElseCommands (non-None trick) runs the Bottle/Rule/Card SE switch then plays the in-scene DA_FamTrickCutIn flipbook cut-in.",
         "single_trick_sounds": {
           "Bottle": "FemmeTrick_Bottle",
           "Rule": "FemmeTrick_Rule",
@@ -71589,14 +71773,15 @@
           ],
           "else_actions": []
         },
-        "post_cutin_condition_note": "Trailing root If serializes BCS_ChobiCondition_FamTableLevel Value=4 with no Op property; comparison operator default is not decoded."
+        "post_cutin_condition_note": "Resolved (b17): trailing root If serializes BCS_ChobiCondition_FamTableLevel Value=4 with no Op; native ctor default Op=ECBS_CompareOp::Equal (byte +0x38=0) makes the predicate current table level == 4, then-playing DA_FamAnim_Idle_C_06_Loop (wait=false). Verified in the shipping executable by tools/gameplay/fam_b17_probe.py (ctor 0x144d916e0, evaluator 0x144d91720 -> comparator 0x14448d300)."
       },
       "notes": [
         "DA_FamTrickCutIn maps 9 EBCS_FamTrickCutIn enum keys to 9 PF_FAM_TRICK_* flipbooks; each flipbook is 42 keyframes at 24 fps (1.75 s).",
         "19 DA_FamSkillItem_* assets carry SkillItemID 1..19, a localisation key, icon, skill type ActiveSkill and one RankDataMap rank with SkillDescriptionMain. 18 items reference Fam ability effects (20 effect records total; only items 1 and 2 have two effects each); item 10 has no SkillEffects, its SYS_01RUL_10_* localisation keys are absent from DA_LocalizeTextData_FamRule (which carries SYS_01RUL_PV_00/PV_01 instead), and its CutInCategory is None.",
         "CutInCategory splits items into Bottle (5), Card (5), Rule (6) and None (3 items do not trigger a trick cut-in category).",
         "The cut-in script selects single SE by FamTrickCutIn enum (Bottle/Rule/Card); the default switch case uses explicit FamTableLevel GreaterOrEqual 4 to choose FemmeTrick_Combo2 vs FemmeTrick_Combo1.",
-        "A trailing root If then plays DA_FamAnim_Idle_C_06_Loop via PlayFamAnim; its FamTableLevel condition serializes Value 4 with no Op property, so the comparison operator is not decoded."
+        "Resolved (b17): entry If FamTrickCutIn serializes no Op/Value and uses native ctor defaults Op=Equal, Value=None -> predicate computed_trick == None; ThenCommands (T_FAM_RULE_CUTIN movie) is the no-trick branch and ElseCommands (switch + PlayFamTrickCutIn) is the non-None trick branch.",
+        "Resolved (b17): trailing root If FamTableLevel serializes Value=4 with no Op; native ctor default Op=Equal gives predicate current table level == 4 and then plays DA_FamAnim_Idle_C_06_Loop. DA_FamSkillItem_Deck runtime composition remains unresolved (asset has 20 empty slots)."
       ]
     },
     "cutin_table": [
@@ -73710,7 +73895,7 @@
       "package_path": "/Game/Bacchus/EventScript/Battle/CS_Battle_FamRule_CutIn",
       "entry_wait_seconds": 0.33,
       "entry_wait_check": "Wait 0.33 s is the only Wait command in the cut-in tree; CS_Battle_FamRule_CutIn top-level command order is validated by the generator.",
-      "branch_condition": "BCS_ChobiCondition_FamTrickCutIn (no serialized Value on entry If; enum default not decoded)",
+      "branch_condition": "BCS_ChobiCondition_FamTrickCutIn (entry If serializes no properties; native ctor defaults Op=ECBS_CompareOp::Equal (0), Value=EBCS_FamTrickCutIn::None (0), bNegate=false -> predicate computed_trick == None)",
       "then_branch_fullscreen_movie": [
         {
           "movie": {
@@ -73729,7 +73914,7 @@
           "path": "/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamTrickCutIn.DA_FamTrickCutIn"
         }
       ],
-      "branch_note": "Branches are labelled from the serialized ThenCommands/ElseCommands properties; because the entry If condition serializes no Value, whether ThenCommands corresponds to the game's 'cut-in movie' semantic truth is a runtime/Blueprint-default question and is not asserted here.",
+      "branch_note": "Resolved (b17): the entry If on BCS_ChobiCondition_FamTrickCutIn serializes no Op/Value properties, so it uses the native constructor defaults Op=Equal (byte +0x38=0), Value=EBCS_FamTrickCutIn::None (byte +0x39=0), bNegate=false (verified in the shipping executable by tools/gameplay/fam_b17_probe.py). Evaluating computed EBCS_FamTrickCutIn == None gives true when there is no trick, so ThenCommands plays the fullscreen movie T_FAM_RULE_CUTIN and ElseCommands runs the switch (Bottle/Rule/Card SE) then PlayFamTrickCutIn DA_FamTrickCutIn for a non-None trick (Bottle=1..CardCard=9).",
       "switch_cases": [
         {
           "case_export": "CBS_Command_Case_0",
@@ -73836,7 +74021,7 @@
         ],
         "else_actions": []
       },
-      "condition_semantics_note": "FamTrickCutIn conditions inside the switch serialize explicit enum Values (Bottle/Rule/Card). The first If condition on FamTrickCutIn serializes no Value property, and the trailing root If on FamTableLevel serializes Value=4 without an Op property. Blueprint enum defaults are not decoded, so this manifest records the observed absences rather than asserting semantic defaults.",
+      "condition_semantics_note": "Resolved (b17): switch cases serialize explicit FamTrickCutIn enum Values (Bottle/Rule/Card). The entry If on FamTrickCutIn serializes no properties; the native ctor defaults are Op=Equal (0), Value=EBCS_FamTrickCutIn::None (0), bNegate=false, so its predicate is computed trick == None: ThenCommands plays fullscreen movie T_FAM_RULE_CUTIN and ElseCommands runs the switch/PlayFamTrickCutIn flow for non-None tricks (Bottle=1..CardCard=9). The trailing root If on FamTableLevel serializes Value=4 without Op; its native ctor default Op=Equal (0) makes the predicate current table level == 4, then playing DA_FamAnim_Idle_C_06_Loop. Evidence: native ctor/evaluator/comparator disassembly captured by tools/gameplay/fam_b17_probe.py (see resolutions.items).",
       "suggest_preload_commands": [
         {
           "export_index": 47,
@@ -73906,7 +74091,8 @@
       "notes": [
         "52 SoundWave metadata assets at 48 kHz: 15 stereo SE under Bacchus/Audio/SE and 37 mono Voice under Bacchus/Audio/Voice.",
         "Sizes shown are metadata durations from the SoundWave assets, not decoded audio payload lengths. Raw .wem/.wav payloads were not extracted or committed (task scope is metadata/inventory).",
-        "Voice clips are named BATTLE_CHEERS_PHASE*/BATTLE_D-HIGH_PHASE*/BATTLE_D-LOW_PHASE* and are triggered through the dialogue/voice system rather than direct BCS_ChobiCommand_PlaySE in EventScript."
+        "Voice clips are named BATTLE_CHEERS_PHASE*/BATTLE_D-HIGH_PHASE*/BATTLE_D-LOW_PHASE* and are triggered through the dialogue/voice system rather than direct BCS_ChobiCommand_PlaySE in EventScript.",
+        "Resolved (b17): 13/15 Fam SE waves are directly referenced by EventScript PlaySE (CloseFamDoor, Drinking, FamPunch, FemmeTrick_Bottle/Card/Combo1/Combo2/Rule, KeyPuke, LEVEL4_OVERKILL_PUKE_SE, OpenFamDoor, PaperPuke, SealFemme); 2 SE waves (CheersReaction, DrinkingReaction) have no direct PlaySE; 0/37 Voice waves are referenced by PlaySE. EventScripts carry 74 distinct PlaySE names; the other 61 names refer to non-Fam sound assets outside this 52-wave set."
       ]
     },
     "waves": [
@@ -75466,32 +75652,196 @@
       ]
     },
     "curve_vectors": {
+      "CurveFloat_GlassMoveToCenter": {
+        "package_path": "/Game/Bacchus/Gameplay/MainGame/State/CurveFloat_GlassMoveToCenter",
+        "class": "CurveFloat",
+        "curve_property": "FloatCurve",
+        "key_count": 2,
+        "keys": [
+          {
+            "InterpMode": "RCIM_Cubic",
+            "TangentMode": "RCTM_User",
+            "TangentWeightMode": "RCTWM_WeightedNone",
+            "Time": 0.0,
+            "Value": 0.0,
+            "ArriveTangent": 9.4250555,
+            "ArriveTangentWeight": 0.0,
+            "LeaveTangent": 9.4250555,
+            "LeaveTangentWeight": 0.0
+          },
+          {
+            "InterpMode": "RCIM_Cubic",
+            "TangentMode": "RCTM_User",
+            "TangentWeightMode": "RCTWM_WeightedNone",
+            "Time": 0.3,
+            "Value": 1.0,
+            "ArriveTangent": 0.2632757,
+            "ArriveTangentWeight": 0.0,
+            "LeaveTangent": 0.2632757,
+            "LeaveTangentWeight": 0.0
+          }
+        ]
+      },
+      "CurveFloat_WaitSelectedGlass_EmissivePlane": {
+        "package_path": "/Game/Bacchus/Art/Shared/CurveFloat_WaitSelectedGlass_EmissivePlane",
+        "class": "CurveFloat",
+        "curve_property": "FloatCurve",
+        "key_count": 3,
+        "keys": [
+          {
+            "InterpMode": "RCIM_Linear",
+            "TangentMode": "RCTM_Auto",
+            "TangentWeightMode": "RCTWM_WeightedNone",
+            "Time": 0.0,
+            "Value": 1.0,
+            "ArriveTangent": 0.0,
+            "ArriveTangentWeight": 0.0,
+            "LeaveTangent": 0.0,
+            "LeaveTangentWeight": 0.0
+          },
+          {
+            "InterpMode": "RCIM_Linear",
+            "TangentMode": "RCTM_Auto",
+            "TangentWeightMode": "RCTWM_WeightedNone",
+            "Time": 0.1,
+            "Value": 0.0,
+            "ArriveTangent": 0.0,
+            "ArriveTangentWeight": 0.0,
+            "LeaveTangent": 0.0,
+            "LeaveTangentWeight": 0.0
+          },
+          {
+            "InterpMode": "RCIM_Linear",
+            "TangentMode": "RCTM_Auto",
+            "TangentWeightMode": "RCTWM_WeightedNone",
+            "Time": 0.5,
+            "Value": 1.0,
+            "ArriveTangent": 0.0,
+            "ArriveTangentWeight": 0.0,
+            "LeaveTangent": 0.0,
+            "LeaveTangentWeight": 0.0
+          }
+        ]
+      },
+      "CurveFloat_WinItemDrop": {
+        "package_path": "/Game/Bacchus/Gameplay/MainGame/State/CurveFloat_WinItemDrop",
+        "class": "CurveFloat",
+        "curve_property": "FloatCurve",
+        "key_count": 2,
+        "keys": [
+          {
+            "InterpMode": "RCIM_Cubic",
+            "TangentMode": "RCTM_User",
+            "TangentWeightMode": "RCTWM_WeightedNone",
+            "Time": 0.0,
+            "Value": 0.0,
+            "ArriveTangent": 9.4250555,
+            "ArriveTangentWeight": 0.0,
+            "LeaveTangent": 9.4250555,
+            "LeaveTangentWeight": 0.0
+          },
+          {
+            "InterpMode": "RCIM_Cubic",
+            "TangentMode": "RCTM_User",
+            "TangentWeightMode": "RCTWM_WeightedNone",
+            "Time": 0.3,
+            "Value": 1.0,
+            "ArriveTangent": 0.2632757,
+            "ArriveTangentWeight": 0.0,
+            "LeaveTangent": 0.2632757,
+            "LeaveTangentWeight": 0.0
+          }
+        ]
+      },
+      "CurveVector_CameraOffset_Drink": {
+        "package_path": "/Game/Bacchus/EventScript/OLD/Event/Test/CurveVector_CameraOffset_Drink",
+        "class": "CurveVector",
+        "curve_property": "FloatCurves",
+        "key_count": 3,
+        "keys": [
+          {
+            "InterpMode": "RCIM_Cubic",
+            "TangentMode": "RCTM_User",
+            "TangentWeightMode": "RCTWM_WeightedNone",
+            "Time": 1.9,
+            "Value": 4.825925e-09,
+            "ArriveTangent": 6.586135,
+            "ArriveTangentWeight": 0.0,
+            "LeaveTangent": 6.586135,
+            "LeaveTangentWeight": 0.0
+          },
+          {
+            "InterpMode": "RCIM_Cubic",
+            "TangentMode": "RCTM_Auto",
+            "TangentWeightMode": "RCTWM_WeightedNone",
+            "Time": 2.7,
+            "Value": 1.0,
+            "ArriveTangent": 0.0,
+            "ArriveTangentWeight": 0.0,
+            "LeaveTangent": 0.0,
+            "LeaveTangentWeight": 0.0
+          },
+          {
+            "InterpMode": "RCIM_Cubic",
+            "TangentMode": "RCTM_Auto",
+            "TangentWeightMode": "RCTWM_WeightedNone",
+            "Time": 2.75,
+            "Value": -2.5708122e-08,
+            "ArriveTangent": 0.0,
+            "ArriveTangentWeight": 0.0,
+            "LeaveTangent": 1.2499999,
+            "LeaveTangentWeight": 0.0
+          }
+        ]
+      },
       "CurveVector_FamAnim_DrinkStrong": {
         "package_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/Objects/CurveVector_FamAnim_DrinkStrong",
-        "properties": {
-          "FloatCurves": {
-            "Keys": {
-              "count": 1,
-              "items": [
-                "CUE4Parse.UE4.Objects.Engine.Curves.FRichCurveKey"
-              ]
-            }
+        "class": "CurveVector",
+        "curve_property": "FloatCurves",
+        "key_count": 1,
+        "keys": [
+          {
+            "InterpMode": "RCIM_Linear",
+            "TangentMode": "RCTM_Auto",
+            "TangentWeightMode": "RCTWM_WeightedNone",
+            "Time": 0.0,
+            "Value": -10.0,
+            "ArriveTangent": 0.0,
+            "ArriveTangentWeight": 0.0,
+            "LeaveTangent": 0.0,
+            "LeaveTangentWeight": 0.0
           }
-        }
+        ]
       },
       "CurveVector_FamAnim_Idle_C_01": {
         "package_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/Objects/CurveVector_FamAnim_Idle_C_01",
-        "properties": {
-          "FloatCurves": {
-            "Keys": {
-              "count": 2,
-              "items": [
-                "CUE4Parse.UE4.Objects.Engine.Curves.FRichCurveKey",
-                "CUE4Parse.UE4.Objects.Engine.Curves.FRichCurveKey"
-              ]
-            }
+        "class": "CurveVector",
+        "curve_property": "FloatCurves",
+        "key_count": 2,
+        "keys": [
+          {
+            "InterpMode": "RCIM_Linear",
+            "TangentMode": "RCTM_Auto",
+            "TangentWeightMode": "RCTWM_WeightedNone",
+            "Time": 0.0,
+            "Value": 200.0,
+            "ArriveTangent": 0.0,
+            "ArriveTangentWeight": 0.0,
+            "LeaveTangent": 0.0,
+            "LeaveTangentWeight": 0.0
+          },
+          {
+            "InterpMode": "RCIM_Linear",
+            "TangentMode": "RCTM_Auto",
+            "TangentWeightMode": "RCTWM_WeightedNone",
+            "Time": 20.0,
+            "Value": -200.0,
+            "ArriveTangent": 0.0,
+            "ArriveTangentWeight": 0.0,
+            "LeaveTangent": 0.0,
+            "LeaveTangentWeight": 0.0
           }
-        }
+        ]
       }
     },
     "animation_object_classes": {
@@ -75707,7 +76057,7 @@
       {
         "step": 6,
         "title": "Trick cut-in",
-        "detail": "On the cut-in trigger run CS_Battle_FamRule_CutIn: after 0.33 s the entry If on FamTrickCutIn (Value not serialized; True/False mapping not asserted) has a ThenCommands branch playing T_FAM_RULE_CUTIN and an ElseCommands branch playing the PF_FAM_TRICK_* flipbook mapped by DA_FamTrickCutIn for the enum key, with FemmeTrick_Bottle/Rule/Card SE. The default switch case picks FemmeTrick_Combo2 when explicit FamTableLevel GreaterOrEqual 4 holds, else FemmeTrick_Combo1. A trailing root If (FamTableLevel Value 4, Op not serialized) then-plays DA_FamAnim_Idle_C_06_Loop. Skill items 1..19 map to Bottle/Card/Rule/None and carry ability effect references."
+        "detail": "On the cut-in trigger run CS_Battle_FamRule_CutIn: after 0.33 s evaluate the entry If on BCS_ChobiCondition_FamTrickCutIn. It serializes no Op/Value, so native ctor defaults apply (Op=Equal, Value=None): computed_trick == None is true when no trick is active and ThenCommands plays the fullscreen T_FAM_RULE_CUTIN movie; for a non-None trick (Bottle=1..CardCard=9) ElseCommands switches on the enum to play FemmeTrick_Bottle/Rule/Card SE and then PlayFamTrickCutIn, which maps the enum key to its PF_FAM_TRICK_* flipbook via DA_FamTrickCutIn. The default switch case picks FemmeTrick_Combo2 when explicit FamTableLevel GreaterOrEqual 4 holds, else FemmeTrick_Combo1. A trailing root If serializes FamTableLevel Value=4 with no Op; native default Op=Equal makes it current table level == 4, then-playing DA_FamAnim_Idle_C_06_Loop (the media-backed loop asset, not a flipbook). Skill items 1..19 map to Bottle/Card/Rule/None and carry ability effect references."
       },
       {
         "step": 7,
@@ -75726,18 +76076,568 @@
       }
     ],
     "limitations": [
-      "Raw CurveVector key data and FRichCurveKey values are not decoded by the typed dumper; only curve asset references and keys counts are recorded.",
-      "Blueprint function bodies/bytecode (BP_BT0000, GA_MainGame_*, animation object BPs, widgets) are not decompiled; only serialized defaults, component graphs, and SCS nodes are reported.",
+      "Blueprint function bodies/bytecode (BP_BT0000, GA_MainGame_*, animation object BPs, widgets) are not decompiled; condition defaults and predicates are confirmed from native C++ constructors/evaluators, but gameplay callers and Blueprint graph logic are inferred from serialized defaults, component graphs and SCS nodes.",
       "MediaPlayer/PaperZD/PaperFlipbook C++ runtime behavior lives in engine/plugin code and is inferred from serialized properties and observed references, not executed on a PS4.",
-      "Chooser enum comparison semantics are taken from EGameplayContainerMatchType/EGameplayTagMatchDirection names and the serialized column settings; no runtime evaluation is performed.",
-      "Condition BCS_ChobiCondition_FamTrickCutIn on the cut-in script's first If serializes no Value property; Blueprint enum defaults are outside the dump, so the manifest records the absence rather than guessing a default.",
-      "Audio files are not included; only SoundWave metadata durations are reported.",
-      "Cooked template DA_FamSkillItem_Deck has 20 empty slots; runtime deck composition is not present in the asset."
+      "Chooser evaluation is implemented from serialized rows/column settings and GameplayTag containment semantics in tools/gameplay/fam_chooser_eval.py; it passes its 143 self-test vectors but is not executed by the Unreal runtime on PS4.",
+      "Raw audio payloads are not included; only SoundWave metadata durations and EventScript PlaySE name references are reported, and Voice clip selection inside the dialogue/voice system is not decoded.",
+      "Cooked template DA_FamSkillItem_Deck has 20 empty slots; runtime deck composition is not present in the asset and remains unresolved.",
+      "Runtime inputs to the cut-in conditions (the computed EBCS_FamTrickCutIn value from up to two item categories and the current FamTableLevel) are identified from native evaluator helpers but not traced through every gameplay caller/save-data path.",
+      "The CS_EVENT_060_00 RunScript target is absent from the full cooked Windows package set and is recorded as a dead reference; any editor-only or removed script content cannot be recovered from the shipping build."
+    ]
+  },
+  "resolutions": {
+    "schema": "dgps4.fam-resolutions.v1",
+    "probe": {
+      "script": "tools/gameplay/fam_b17_probe.py",
+      "chooser_evaluator": "tools/gameplay/fam_chooser_eval.py",
+      "shipping_exe": {
+        "bytes": 151393064,
+        "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+        "role": "original Windows Shipping executable; never committed"
+      }
+    },
+    "items": [
+      {
+        "id": "b11.open.1_cs_event_060_00",
+        "status": "resolved",
+        "question": "Does CS_EVENT_060_00 exist somewhere in the full package set, or is the RunScript target dead?",
+        "answer": "Dead reference in the shipping Windows build: the script package is absent from the complete IoStore catalogue (0/4,201 packages: 4,179 uasset + 22 umap), the pak data entries (0/4,633 rows) and the decoded script set (0/126 assets). The only reference is a dangling Path in CS_Serach_ConfirmFinishSearch export 44 (CBS_Command_RunScript, parent Case export 20, case 0, DemoBuild+HasKey path): /Game/Bacchus/EventScript/Event/EVENT_060/CS_EVENT_060_00. The sibling CS_EVENT_060_01 exists and is referenced by CS_EVENT_070_00 export 43.",
+        "evidence": {
+          "iostore": {
+            "path": "analysis/iostore/packages.jsonl",
+            "record_count": 4201,
+            "package_types": {
+              "uasset": 4179,
+              "umap": 22
+            },
+            "matches_cs_event_060_00": [],
+            "matches_cs_event_060_01": [
+              "/Game/Bacchus/EventScript/Event/EVENT_060/CS_EVENT_060_01"
+            ]
+          },
+          "pak": {
+            "path": "analysis/pak/pak_entries.tsv",
+            "data_row_count": 4633,
+            "matches_cs_event_060_00": [],
+            "matches_cs_event_060_01": []
+          },
+          "decoded_scripts": {
+            "path": "analysis/gameplay/event_scripts_decoded.json",
+            "asset_count": 126,
+            "matches_cs_event_060_00": [],
+            "matches_cs_event_060_01": [
+              "/Game/Bacchus/EventScript/Event/EVENT_060/CS_EVENT_060_01"
+            ]
+          },
+          "dangling_reference": {
+            "asset": "/Game/Bacchus/EventScript/Search/CS_Serach_ConfirmFinishSearch",
+            "export_index": 44,
+            "export_class": "CBS_Command_RunScript",
+            "parent_case_export_index": 20,
+            "script_path": "/Game/Bacchus/EventScript/Event/EVENT_060/CS_EVENT_060_00.CS_EVENT_060_00"
+          },
+          "sibling_reference": {
+            "referencing_asset": "/Game/Bacchus/EventScript/Event/EVENT_070/CS_EVENT_070_00",
+            "export_index": 43,
+            "export_class": "CBS_Command_RunScript",
+            "script_path": "/Game/Bacchus/EventScript/Event/EVENT_060/CS_EVENT_060_01.CS_EVENT_060_01"
+          },
+          "probe": "tools/gameplay/fam_b17_probe.py:probe_cs_event_060_00"
+        },
+        "manifest_refs": [
+          "scripts.summary.run_script_targets_unresolved",
+          "scripts.summary.run_script_targets_unresolved_details.CS_EVENT_060_00",
+          "scripts.summary.notes"
+        ],
+        "remaining_unknowns": [
+          "The referenced script content itself cannot be recovered from the shipping build; editor-only/removed content is not present."
+        ]
+      },
+      {
+        "id": "b11.open.2_cutin_condition_defaults",
+        "status": "resolved",
+        "question": "What are the Blueprint/native defaults for BCS_ChobiCondition_FamTrickCutIn and BCS_ChobiCondition_FamTableLevel, and which branch/operator applies?",
+        "answer": "Confirmed against the original Windows Shipping executable. BCS_ChobiCondition_FamTrickCutIn ctor 0x144d91800 writes Op byte +0x38=0 (ECBS_CompareOp::Equal) and Value byte +0x39=0 (EBCS_FamTrickCutIn::None); base ctor CBS_Condition 0x14447e970 sets bNegate +0x28=0. The entry If serializes no properties and therefore evaluates computed_trick == None: ThenCommands plays the fullscreen movie T_FAM_RULE_CUTIN when no trick is active; ElseCommands runs for a non-None trick (Bottle=1..CardCard=9), switching single SE and then playing DA_FamTrickCutIn. BCS_ChobiCondition_FamTableLevel ctor 0x144d916e0 writes Op byte +0x38=0 (Equal) and native Value dword +0x3c=1; the cooked trailing If serializes Value=4, so it evaluates current_table_level == 4 and then plays DA_FamAnim_Idle_C_06_Loop. The combo If serializes Op=GreaterOrEqual and Value=4, which evaluates current_table_level >= 4 (FemmeTrick_Combo2 vs FemmeTrick_Combo1). Comparator 0x14448d300 (32-bit, table 0x14448d34c) and 0x144d61630 (64-bit, table 0x144d6167c) map op 0..5 to sete/setne/setl/setle/setg/setge and return false out of range.",
+        "evidence": {
+          "shipping_exe": {
+            "bytes": 151393064,
+            "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+            "role": "PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe (original Windows build; never committed)"
+          },
+          "schema": "analysis/gameplay/event_command_schema.json: ECBS_CompareOp Equal=0..GreaterOrEqual=5; EBCS_FamTrickCutIn None=0..CardCard=9",
+          "FamTrickCutIn": {
+            "ctor": "0x144d91800",
+            "ctor_op_byte_0x38": 0,
+            "ctor_value_byte_0x39": 0,
+            "bNegate": false,
+            "base_ctor": "0x14447e970",
+            "evaluator": "0x144d91840",
+            "comparator": "0x144d61630",
+            "jump_table": "0x144d6167c",
+            "predicate": "computed_trick == None (0)",
+            "then": "PlayFullscreenMovie T_FAM_RULE_CUTIN (chroma_key=true, wait=false)",
+            "else": "Switch on computed EBCS_FamTrickCutIn (Bottle/Rule/Card SE + combo default) then PlayFamTrickCutIn DA_FamTrickCutIn"
+          },
+          "FamTableLevel": {
+            "ctor": "0x144d916e0",
+            "ctor_op_byte_0x38": 0,
+            "ctor_value_dword_0x3c": 1,
+            "serialized_value": 4,
+            "evaluator": "0x144d91720",
+            "comparator": "0x14448d300",
+            "jump_table": "0x14448d34c",
+            "predicate": "current_table_level == 4",
+            "then": "PlayFamAnim DA_FamAnim_Idle_C_06_Loop (wait=false)"
+          },
+          "combo_if": {
+            "serialized_properties": {
+              "Op": "ECBS_CompareOp::GreaterOrEqual",
+              "Value": 4
+            },
+            "predicate": "current_table_level >= 4",
+            "then": "PlaySE FemmeTrick_Combo2",
+            "else": "PlaySE FemmeTrick_Combo1"
+          },
+          "trick_pair_combiner": "0x144dce340 maps up to two item category bytes (item +0x154) to EBCS_FamTrickCutIn 0..9",
+          "probe": "tools/gameplay/fam_b17_probe.py:analyze_native_conditions + probe_cutin_conditions"
+        },
+        "manifest_refs": [
+          "scripts.cutin_semantics.condition_semantics",
+          "scripts.cutin_semantics.condition_semantics_note",
+          "trick_sequence.cutin_flow.branch_condition",
+          "trick_sequence.cutin_flow.branch_note",
+          "trick_sequence.summary.flow_summary",
+          "playback.reconstruction_plan[5]"
+        ],
+        "remaining_unknowns": [
+          "Blueprint/gameplay callers that compute the EBCS_FamTrickCutIn and current FamTableLevel inputs are not decompiled; the condition evaluation itself is confirmed."
+        ]
+      },
+      {
+        "id": "b11.open.3_curve_key_data",
+        "status": "resolved",
+        "question": "Dump FRichCurveKey values for the CurveVector assets if exact camera/timeline curves are needed.",
+        "answer": "All 6 extracted curve assets (3 CurveVector + 3 CurveFloat) are captured with all 13 FRichCurveKey records (InterpMode, TangentMode, TangentWeightMode, Time, Value, Arrive/Leave tangent and weights) in playback.curve_vectors, sourced from analysis/gameplay/extracted/data/curves.json.",
+        "evidence": {
+          "source": {
+            "path": "analysis/gameplay/extracted/data/curves.json",
+            "bytes": 4081,
+            "sha256": "cd4ecc396caf96f7d9f12014c3b2444ae6b1c113b04068eacd2dac708f0fe885",
+            "asset_count": 6
+          },
+          "assets": [
+            {
+              "name": "CurveFloat_GlassMoveToCenter",
+              "class": "CurveFloat",
+              "curve_property": "FloatCurve",
+              "key_count": 2
+            },
+            {
+              "name": "CurveFloat_WaitSelectedGlass_EmissivePlane",
+              "class": "CurveFloat",
+              "curve_property": "FloatCurve",
+              "key_count": 3
+            },
+            {
+              "name": "CurveFloat_WinItemDrop",
+              "class": "CurveFloat",
+              "curve_property": "FloatCurve",
+              "key_count": 2
+            },
+            {
+              "name": "CurveVector_CameraOffset_Drink",
+              "class": "CurveVector",
+              "curve_property": "FloatCurves",
+              "key_count": 3
+            },
+            {
+              "name": "CurveVector_FamAnim_DrinkStrong",
+              "class": "CurveVector",
+              "curve_property": "FloatCurves",
+              "key_count": 1
+            },
+            {
+              "name": "CurveVector_FamAnim_Idle_C_01",
+              "class": "CurveVector",
+              "curve_property": "FloatCurves",
+              "key_count": 2
+            }
+          ],
+          "total_keys": 13,
+          "probe": "tools/gameplay/fam_b17_probe.py:probe_curves"
+        },
+        "manifest_refs": [
+          "sources.repo_inputs.curves",
+          "playback.curve_vectors"
+        ],
+        "remaining_unknowns": []
+      },
+      {
+        "id": "b11.chooser_semantics",
+        "status": "resolved_inferred",
+        "question": "What are the chooser table row/filter/fallback semantics for CT_MovieSource_Fam_V3 and _Demo?",
+        "answer": "Documented evaluator tools/gameplay/fam_chooser_eval.py implements serialized row-order first-match evaluation, root hierarchical tag containment (All / InputInRowValue / exact=false), Idle tag equality (Any / RowValueInInput / exact=true), inclusive numeric ranges for AlcoholCurrent and CurrentGameLevel, bIsMultipleOfTenRound MatchAny/MatchFalse/MatchTrue, CurrentPhase output float, and fallback DA_FamAnim_Idle_A_00 (phase 0.0). Self-test passes 143/143 vectors (V3 124, Demo 19) with zero exact-only invariance mismatches.",
+        "evidence_level": "inferred from serialized rows/column settings and validated by self-test; not native disassembly",
+        "evidence": {
+          "evaluator": "tools/gameplay/fam_chooser_eval.py",
+          "semantics": {
+            "evaluator": "tools/gameplay/fam_chooser_eval.py",
+            "row_order": "serialized row order, first row whose filter columns all match wins",
+            "root_fallback": "DA_FamAnim_Idle_A_00 when no root row matches or a subtable has no matching row",
+            "root_tag_column": "All / InputInRowValue / match_exact=false (hierarchical containment)",
+            "idle_tag_column": "Any / RowValueInInput / match_exact=true",
+            "numeric_columns": "inclusive [min,max] with no_min/no_max flags; bWrapInput=false in data",
+            "bool_column": "MatchAny / MatchFalse / MatchTrue",
+            "phase_output": "OutputFloatColumn CurrentPhase writes selected row value; fallback 0.0"
+          },
+          "self_test": {
+            "cases": 143,
+            "passed": 143,
+            "failed": 0,
+            "by_table": {
+              "CT_MovieSource_Fam_V3": 124,
+              "CT_MovieSource_Fam_V3_Demo": 19
+            },
+            "exact_only_invariance_mismatches": []
+          },
+          "samples": [
+            {
+              "label": "v3_drink_strong_l5_false_36",
+              "query": {
+                "tags": [
+                  "Bacchus.Anim.Fam.MainGame.Drink.Strong"
+                ],
+                "level": 5,
+                "alcohol": 36,
+                "multiple_of_ten": false
+              },
+              "result": "DA_FamAnim_Drink_Strong_B_00",
+              "path": [
+                7,
+                7
+              ],
+              "fallback_used": false
+            },
+            {
+              "label": "v3_idle_smile",
+              "query": {
+                "tags": [
+                  "Bacchus.Anim.Fam.MainGame.Idle.Smile"
+                ],
+                "level": 5,
+                "alcohol": 999,
+                "multiple_of_ten": true
+              },
+              "result": "DA_FamAnim_STANDBY_A_TYPEA_02",
+              "path": [
+                3,
+                18
+              ],
+              "fallback_used": false,
+              "outputs": {
+                "CurrentPhase": 0.0
+              }
+            },
+            {
+              "label": "v3_unknown_idle_tag_fallback",
+              "query": {
+                "tags": [
+                  "Bacchus.Anim.Fam.MainGame.Idle.Unknown"
+                ],
+                "level": 5,
+                "alcohol": 0,
+                "multiple_of_ten": false
+              },
+              "result": "DA_FamAnim_Idle_A_00",
+              "path": [],
+              "fallback_used": true,
+              "fallback_reason": "root_unmatched"
+            },
+            {
+              "label": "demo_final_cheers_fallback",
+              "query": {
+                "tags": [
+                  "Bacchus.Anim.Fam.MainGame.FinalCheers"
+                ],
+                "level": 1,
+                "alcohol": 0,
+                "multiple_of_ten": false
+              },
+              "result": "DA_FamAnim_Idle_A_00",
+              "path": [],
+              "fallback_used": true,
+              "fallback_reason": "root_unmatched"
+            }
+          ],
+          "probe": "tools/gameplay/fam_b17_probe.py:probe_chooser"
+        },
+        "manifest_refs": [
+          "choosers.summary.semantics",
+          "choosers.summary.notes",
+          "choosers.tables"
+        ],
+        "remaining_unknowns": [
+          "Evaluator is clean-room Python; not executed inside Unreal Engine/PS4 runtime, and Blueprint wrapper behavior around the chooser is not decompiled."
+        ]
+      },
+      {
+        "id": "b11.binding.movies",
+        "status": "resolved",
+        "question": "Are all movie/media source bindings unambiguous, and what about the media source not referenced by a DA?",
+        "answer": "54 FileMediaSource assets join 54 extracted mp4s (all cross/decode checks pass). 62 media-backed DAs share 53 unique sources; 9 sources are shared by two DAs (Drink Weak A_00 + NoVoice, Drink Final C_00 + Strong C_00, Idle A_00..04 + STANDBY A_TYPEA_01..05, Idle C_06 + C_06_Loop, Idle C_07 + Result Final C_00). T_FAM_RULE_CUTIN is the only source unreferenced by a DA; it is referenced by CS_Battle_FamRule_CutIn export 2 PlayFullscreenMovie (chroma_key=true, wait=false) and is the 1920x1080 Main@L4.2 no-audio, non-faststart movie.",
+        "evidence": {
+          "media_sources": 54,
+          "movies_matched": 54,
+          "media_backed_das": 62,
+          "unique_media_sources": 53,
+          "shared_groups": {
+            "T_FAM_DRINK_A_TYPEA_01": [
+              "DA_FamAnim_Drink_Weak_A_00",
+              "DA_FamAnim_Drink_Weak_A_00_NoVoice"
+            ],
+            "T_FAM_DRINK_A_TYPEC_02": [
+              "DA_FamAnim_Drink_Final_C_00",
+              "DA_FamAnim_Drink_Strong_C_00"
+            ],
+            "T_FAM_STANDBY_A_TYPEA_01": [
+              "DA_FamAnim_Idle_A_00",
+              "DA_FamAnim_STANDBY_A_TYPEA_01"
+            ],
+            "T_FAM_STANDBY_A_TYPEA_02": [
+              "DA_FamAnim_Idle_A_01",
+              "DA_FamAnim_STANDBY_A_TYPEA_02"
+            ],
+            "T_FAM_STANDBY_A_TYPEA_03": [
+              "DA_FamAnim_Idle_A_02",
+              "DA_FamAnim_STANDBY_A_TYPEA_03"
+            ],
+            "T_FAM_STANDBY_A_TYPEA_04": [
+              "DA_FamAnim_Idle_A_03",
+              "DA_FamAnim_STANDBY_A_TYPEA_04"
+            ],
+            "T_FAM_STANDBY_A_TYPEA_05": [
+              "DA_FamAnim_Idle_A_04",
+              "DA_FamAnim_STANDBY_A_TYPEA_05"
+            ],
+            "T_FAM_STANDBY_A_TYPEC_06": [
+              "DA_FamAnim_Idle_C_06",
+              "DA_FamAnim_Idle_C_06_Loop"
+            ],
+            "T_FAM_STANDBY_A_TYPEC_07": [
+              "DA_FamAnim_Idle_C_07",
+              "DA_FamAnim_Result_Final_C_00"
+            ]
+          },
+          "unreferenced_by_da": [
+            "T_FAM_RULE_CUTIN"
+          ],
+          "cutin_movie": {
+            "media_source": "T_FAM_RULE_CUTIN",
+            "script_references": [
+              {
+                "script": "CS_Battle_FamRule_CutIn",
+                "package_path": "/Game/Bacchus/EventScript/Battle/CS_Battle_FamRule_CutIn",
+                "export_index": 2,
+                "is_fam_movie": true,
+                "chroma_key": true,
+                "wait": false,
+                "keep_on_end": null
+              }
+            ],
+            "chroma_key": true,
+            "wait": false,
+            "resolution": "1920x1080",
+            "profile_level": "Main@L4.2",
+            "audio": [],
+            "faststart": false
+          },
+          "probe": "tools/gameplay/fam_b17_probe.py:probe_bindings"
+        },
+        "manifest_refs": [
+          "movies",
+          "animations.summary.backends"
+        ],
+        "remaining_unknowns": []
+      },
+      {
+        "id": "b11.binding.typeb_mapping",
+        "status": "resolved",
+        "question": "How does media source T_FAM_STANDBY_A_TYPEB_01 map to T_FAM_STANDBY_A_TYPEB.mp4?",
+        "answer": "The FileMediaSource asset is named T_FAM_STANDBY_A_TYPEB_01 (package /Game/Bacchus/Movie/Fam/T_FAM_STANDBY_A_TYPEB_01) while its FilePath is ./Bacchus/Movie/Fam/T_FAM_STANDBY_A_TYPEB.mp4. That FilePath equals the pak-relative path (virtual_path_matches_pak=true), the extracted video manifest entry and the UCAS media_source_ref; bytes/sha256 match the pak mp4 (969,718 bytes, sha256 44ea0ca393b451ae0cc982f2d0420a8c4f545d6396858628ebbce03df7acbf39, 24 frames, 1.0 s, 2560x1440 Main@L5.0, AAC stereo). The source is referenced by DA_FamAnim_Idle_B_00. Resolution: map by FilePath virtual path, not by asset-name stem; the _01 suffix is not part of the mp4 name.",
+        "evidence": {
+          "media_source": "T_FAM_STANDBY_A_TYPEB_01",
+          "package_path": "/Game/Bacchus/Movie/Fam/T_FAM_STANDBY_A_TYPEB_01",
+          "file_path": "./Bacchus/Movie/Fam/T_FAM_STANDBY_A_TYPEB.mp4",
+          "expected_file_path_from_pak": "./Bacchus/Movie/Fam/T_FAM_STANDBY_A_TYPEB.mp4",
+          "virtual_path_matches_pak": true,
+          "filename_stem_matches_source_name": false,
+          "filename": "T_FAM_STANDBY_A_TYPEB.mp4",
+          "bytes": 969718,
+          "sha256": "44ea0ca393b451ae0cc982f2d0420a8c4f545d6396858628ebbce03df7acbf39",
+          "duration_seconds": 1.0,
+          "video": {
+            "codec": "h264",
+            "profile": "Main",
+            "level_idc": 50,
+            "profile_level": "Main@L5.0",
+            "codec_tag": "avc1",
+            "width": 2560,
+            "height": 1440,
+            "pix_fmt": "yuv420p",
+            "field_order": "progressive",
+            "avg_frame_rate": "24/1",
+            "r_frame_rate": "24/1",
+            "duration_seconds": 1.0,
+            "nb_frames": 24,
+            "bit_rate": 7342712
+          },
+          "referenced_by_das": [
+            "DA_FamAnim_Idle_B_00"
+          ],
+          "ucas_reference": {
+            "media_source_ref": "./Bacchus/Movie/Fam/T_FAM_STANDBY_A_TYPEB.mp4",
+            "package_guess": "/Game/Bacchus/Movie/Fam/T_FAM_STANDBY_A_TYPEB",
+            "asset_name": "T_FAM_STANDBY_A_TYPEB",
+            "ucas_reference_count": 1,
+            "ucas_offset": 83649526
+          }
+        },
+        "manifest_refs": [
+          "movies.movies[media_source=T_FAM_STANDBY_A_TYPEB_01]",
+          "movies.summary.mismatches"
+        ],
+        "remaining_unknowns": []
+      },
+      {
+        "id": "b11.binding.flipbooks",
+        "status": "resolved",
+        "question": "Are flipbook bindings unambiguous, and what is the correct Idle_C_06/Idle_C_02 backend assignment?",
+        "answer": "30 PaperFlipbooks exist (15 character / 328 frames, 6 event_010 / 58 frames, 9 trick / 42 frames at 24 fps / 1.75 s). The 10 flipbook-backed Fam DAs reference 20 unique FRONT/BACK flipbooks and all 20 resolve. The 9 PF_FAM_TRICK_TYPE-* flipbooks are referenced by DA_FamTrickCutIn, and PF_FAM_CHEERS_A_TYPEA is the only flipbook not referenced by any dumped Fam DA. b11 report line 39 correction: DA_FamAnim_Idle_C_06_Loop is media-backed by T_FAM_STANDBY_A_TYPEC_06 (19 frames, 0.791667 s, MediaPlayerOptions.loop=Enabled); DA_FamAnim_Idle_C_02 is the flipbook DA, with front/back PF_FAM_STANDBY_A_TYPEC_02_FRONT/BACK (6+6 frames, 0.4 s, loop=true, keep_loaded=true).",
+        "evidence": {
+          "flipbook_total": 30,
+          "by_area": {
+            "character": 15,
+            "event_010": 6,
+            "trick": 9
+          },
+          "flipbook_backed_das": 10,
+          "referenced_flipbooks": 20,
+          "all_references_resolve": true,
+          "unused_flipbooks_not_referenced_by_fam_das": [
+            "PF_FAM_CHEERS_A_TYPEA",
+            "PF_FAM_TRICK_TYPE-BOTTLE",
+            "PF_FAM_TRICK_TYPE-BOTTLE-BOTTLE",
+            "PF_FAM_TRICK_TYPE-BOTTLE-CARD",
+            "PF_FAM_TRICK_TYPE-BOTTLE-RULE",
+            "PF_FAM_TRICK_TYPE-CARD",
+            "PF_FAM_TRICK_TYPE-CARD-CARD",
+            "PF_FAM_TRICK_TYPE-RULE",
+            "PF_FAM_TRICK_TYPE-RULE-CARD",
+            "PF_FAM_TRICK_TYPE-RULE-RULE"
+          ],
+          "trick_flipbooks_referenced_by": "DA_FamTrickCutIn (9 EBCS_FamTrickCutIn keys)",
+          "idle_c_06_loop": {
+            "backend": "media",
+            "media_source": "T_FAM_STANDBY_A_TYPEC_06",
+            "mp4_filename": "T_FAM_STANDBY_A_TYPEC_06.mp4",
+            "nb_frames": 19,
+            "duration_seconds": 0.791667,
+            "loop": "Enabled",
+            "flipbook": null
+          },
+          "idle_c_02": {
+            "backend": "flipbook",
+            "front": "PF_FAM_STANDBY_A_TYPEC_02_FRONT",
+            "back": "PF_FAM_STANDBY_A_TYPEC_02_BACK",
+            "front_frames": 6,
+            "back_frames": 6,
+            "front_duration_seconds": 0.4,
+            "loop": true,
+            "keep_loaded": true
+          },
+          "probe": "tools/gameplay/fam_b17_probe.py:probe_bindings"
+        },
+        "manifest_refs": [
+          "flipbooks",
+          "animations.animations[name=DA_FamAnim_Idle_C_06_Loop]",
+          "animations.animations[name=DA_FamAnim_Idle_C_02]"
+        ],
+        "remaining_unknowns": [
+          "PF_FAM_CHEERS_A_TYPEA has no serialized reference from the dumped Fam DAs; its runtime use (if any) is outside the dumped set."
+        ]
+      },
+      {
+        "id": "b11.binding.audio",
+        "status": "resolved",
+        "question": "Which Fam SE/Voice waves bind to EventScript PlaySE, and which have no direct reference?",
+        "answer": "52 SoundWave metadata assets: 15 stereo SE + 37 mono Voice, all 48 kHz. 13/15 SE waves are directly referenced by EventScript PlaySE (CloseFamDoor, Drinking, FamPunch, FemmeTrick_Bottle/Card/Combo1/Combo2/Rule, KeyPuke, LEVEL4_OVERKILL_PUKE_SE, OpenFamDoor, PaperPuke, SealFemme). 2 SE waves (CheersReaction, DrinkingReaction) have no direct PlaySE. 0/37 Voice waves have a direct PlaySE; Voice clips use the dialogue/voice path instead. EventScripts carry 74 distinct PlaySE names, so the other 61 names refer to non-Fam sound assets outside this 52-wave set.",
+        "evidence": {
+          "total_waves": 52,
+          "se_count": 15,
+          "voice_count": 37,
+          "se_referenced_by_playse": [
+            "CloseFamDoor",
+            "Drinking",
+            "FamPunch",
+            "FemmeTrick_Bottle",
+            "FemmeTrick_Card",
+            "FemmeTrick_Combo1",
+            "FemmeTrick_Combo2",
+            "FemmeTrick_Rule",
+            "KeyPuke",
+            "LEVEL4_OVERKILL_PUKE_SE",
+            "OpenFamDoor",
+            "PaperPuke",
+            "SealFemme"
+          ],
+          "se_not_referenced_by_playse": [
+            "CheersReaction",
+            "DrinkingReaction"
+          ],
+          "voice_directly_referenced_by_playse": [],
+          "distinct_playse_names_in_scripts": 74,
+          "playse_names_non_fam_count": 61,
+          "probe": "tools/gameplay/fam_b17_probe.py:probe_bindings"
+        },
+        "manifest_refs": [
+          "audio.summary",
+          "audio.waves",
+          "scripts.se_usage_by_name"
+        ],
+        "remaining_unknowns": [
+          "Dialogue/voice-system selection of the 37 Voice waves is not decoded; raw audio payloads remain out of scope."
+        ]
+      },
+      {
+        "id": "b11.open.4_deck_runtime_composition",
+        "status": "blocked",
+        "question": "Populate DA_FamSkillItem_Deck runtime composition from gameplay code (asset slots are empty).",
+        "answer": "Blocked on cooked data: DA_FamSkillItem_Deck contains 20 slots, all with SkillItemDataAsset=None (need_round_count=0). The deck is a runtime-populated data object; its composition is not serialized in the asset and no gameplay code/save fixture in the dumped set fills it.",
+        "evidence": {
+          "asset": "/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_Deck",
+          "slot_count": 20,
+          "populated_slot_count": 0,
+          "note": "Cooked template deck has 20 empty slots (SkillItemDataAsset=None) at build time; runtime deck contents are populated by gameplay code / save data, not this asset."
+        },
+        "manifest_refs": [
+          "trick_sequence.deck"
+        ],
+        "remaining_unknowns": [
+          "Runtime deck initialization and save-data contents remain unknown; unblock by observing/decoding the gameplay deck-building code or a live save file."
+        ]
+      }
+    ],
+    "b11_corrections": [
+      {
+        "source": "reports/tasks/b11.md line 39: listed DA_FamAnim_Idle_C_06_Loop as the flipbook",
+        "corrected": "DA_FamAnim_Idle_C_06_Loop is media-backed by T_FAM_STANDBY_A_TYPEC_06 (19 frames, 0.791667 s, loop=Enabled); DA_FamAnim_Idle_C_02 is the flipbook-backed Idle C_02 DA with PF_FAM_STANDBY_A_TYPEC_02_FRONT/BACK (6+6 frames, 0.4 s, loop=true, keep_loaded=true).",
+        "evidence": "animations.animations[] media/flipbook fields; tools/gameplay/fam_b17_probe.py:probe_bindings"
+      }
     ]
   },
   "validation": {
-    "total": 574,
-    "passed": 574,
+    "total": 604,
+    "passed": 604,
     "failed": 0,
     "all_ok": true,
     "checks": [
@@ -75872,6 +76772,13 @@
         "ok": true,
         "expected": true,
         "actual": true,
+        "detail": null
+      },
+      {
+        "id": "sources.curves_asset_count",
+        "ok": true,
+        "expected": 6,
+        "actual": 6,
         "detail": null
       },
       {
@@ -79927,6 +80834,44 @@
         "detail": null
       },
       {
+        "id": "scripts.cutin_entry_condition_serialized",
+        "ok": true,
+        "expected": [
+          {
+            "class": "BCS_ChobiCondition_FamTrickCutIn",
+            "properties": {}
+          }
+        ],
+        "actual": [
+          {
+            "class": "BCS_ChobiCondition_FamTrickCutIn",
+            "properties": {}
+          }
+        ],
+        "detail": null
+      },
+      {
+        "id": "scripts.cutin_trailing_condition_serialized",
+        "ok": true,
+        "expected": [
+          {
+            "class": "BCS_ChobiCondition_FamTableLevel",
+            "properties": {
+              "Value": 4
+            }
+          }
+        ],
+        "actual": [
+          {
+            "class": "BCS_ChobiCondition_FamTableLevel",
+            "properties": {
+              "Value": 4
+            }
+          }
+        ],
+        "detail": null
+      },
+      {
         "id": "scripts.total.BCS_ChobiCommand_PlayFamAnim",
         "ok": true,
         "expected": 95,
@@ -80030,6 +80975,17 @@
         "expected": true,
         "actual": true,
         "detail": "45 relevant scripts"
+      },
+      {
+        "id": "scripts.run_script_targets_unresolved",
+        "ok": true,
+        "expected": [
+          "CS_EVENT_060_00"
+        ],
+        "actual": [
+          "CS_EVENT_060_00"
+        ],
+        "detail": null
       },
       {
         "id": "scripts.fam_movie_refs_present",
@@ -80479,11 +81435,287 @@
         "detail": null
       },
       {
-        "id": "playback.curve_vectors_found",
+        "id": "playback.curve_source_assets",
+        "ok": true,
+        "expected": 6,
+        "actual": 6,
+        "detail": null
+      },
+      {
+        "id": "playback.curve_assets_loaded",
+        "ok": true,
+        "expected": 6,
+        "actual": 6,
+        "detail": "['CurveFloat_GlassMoveToCenter', 'CurveFloat_WaitSelectedGlass_EmissivePlane', 'CurveFloat_WinItemDrop', 'CurveVector_CameraOffset_Drink', 'CurveVector_FamAnim_DrinkStrong', 'CurveVector_FamAnim_Idle_C_01']"
+      },
+      {
+        "id": "playback.curve_asset_names",
+        "ok": true,
+        "expected": [
+          "CurveFloat_GlassMoveToCenter",
+          "CurveFloat_WaitSelectedGlass_EmissivePlane",
+          "CurveFloat_WinItemDrop",
+          "CurveVector_CameraOffset_Drink",
+          "CurveVector_FamAnim_DrinkStrong",
+          "CurveVector_FamAnim_Idle_C_01"
+        ],
+        "actual": [
+          "CurveFloat_GlassMoveToCenter",
+          "CurveFloat_WaitSelectedGlass_EmissivePlane",
+          "CurveFloat_WinItemDrop",
+          "CurveVector_CameraOffset_Drink",
+          "CurveVector_FamAnim_DrinkStrong",
+          "CurveVector_FamAnim_Idle_C_01"
+        ],
+        "detail": null
+      },
+      {
+        "id": "playback.curve_key_total",
+        "ok": true,
+        "expected": 13,
+        "actual": 13,
+        "detail": null
+      },
+      {
+        "id": "playback.curve_key_counts",
+        "ok": true,
+        "expected": {
+          "CurveFloat_GlassMoveToCenter": 2,
+          "CurveFloat_WaitSelectedGlass_EmissivePlane": 3,
+          "CurveFloat_WinItemDrop": 2,
+          "CurveVector_CameraOffset_Drink": 3,
+          "CurveVector_FamAnim_DrinkStrong": 1,
+          "CurveVector_FamAnim_Idle_C_01": 2
+        },
+        "actual": {
+          "CurveFloat_GlassMoveToCenter": 2,
+          "CurveFloat_WaitSelectedGlass_EmissivePlane": 3,
+          "CurveFloat_WinItemDrop": 2,
+          "CurveVector_CameraOffset_Drink": 3,
+          "CurveVector_FamAnim_DrinkStrong": 1,
+          "CurveVector_FamAnim_Idle_C_01": 2
+        },
+        "detail": null
+      },
+      {
+        "id": "playback.curve_properties",
+        "ok": true,
+        "expected": {
+          "CurveFloat_GlassMoveToCenter": "FloatCurve",
+          "CurveFloat_WaitSelectedGlass_EmissivePlane": "FloatCurve",
+          "CurveFloat_WinItemDrop": "FloatCurve",
+          "CurveVector_CameraOffset_Drink": "FloatCurves",
+          "CurveVector_FamAnim_DrinkStrong": "FloatCurves",
+          "CurveVector_FamAnim_Idle_C_01": "FloatCurves"
+        },
+        "actual": {
+          "CurveFloat_GlassMoveToCenter": "FloatCurve",
+          "CurveFloat_WaitSelectedGlass_EmissivePlane": "FloatCurve",
+          "CurveFloat_WinItemDrop": "FloatCurve",
+          "CurveVector_CameraOffset_Drink": "FloatCurves",
+          "CurveVector_FamAnim_DrinkStrong": "FloatCurves",
+          "CurveVector_FamAnim_Idle_C_01": "FloatCurves"
+        },
+        "detail": null
+      },
+      {
+        "id": "resolutions.movie_media_groups_unique",
+        "ok": true,
+        "expected": 53,
+        "actual": 53,
+        "detail": null
+      },
+      {
+        "id": "resolutions.movie_media_groups_shared",
+        "ok": true,
+        "expected": 9,
+        "actual": 9,
+        "detail": null
+      },
+      {
+        "id": "resolutions.cutin_movie_script_reference",
+        "ok": true,
+        "expected": [
+          [
+            "CS_Battle_FamRule_CutIn",
+            2
+          ]
+        ],
+        "actual": [
+          [
+            "CS_Battle_FamRule_CutIn",
+            2
+          ]
+        ],
+        "detail": null
+      },
+      {
+        "id": "resolutions.typeb_file_path",
+        "ok": true,
+        "expected": "./Bacchus/Movie/Fam/T_FAM_STANDBY_A_TYPEB.mp4",
+        "actual": "./Bacchus/Movie/Fam/T_FAM_STANDBY_A_TYPEB.mp4",
+        "detail": null
+      },
+      {
+        "id": "resolutions.typeb_virtual_path_matches",
         "ok": true,
         "expected": true,
         "actual": true,
-        "detail": "['CurveVector_FamAnim_DrinkStrong', 'CurveVector_FamAnim_Idle_C_01']"
+        "detail": null
+      },
+      {
+        "id": "resolutions.typeb_stem_mismatch",
+        "ok": true,
+        "expected": false,
+        "actual": false,
+        "detail": null
+      },
+      {
+        "id": "resolutions.typeb_sha256",
+        "ok": true,
+        "expected": "44ea0ca393b451ae0cc982f2d0420a8c4f545d6396858628ebbce03df7acbf39",
+        "actual": "44ea0ca393b451ae0cc982f2d0420a8c4f545d6396858628ebbce03df7acbf39",
+        "detail": null
+      },
+      {
+        "id": "resolutions.typeb_da",
+        "ok": true,
+        "expected": [
+          "DA_FamAnim_Idle_B_00"
+        ],
+        "actual": [
+          "DA_FamAnim_Idle_B_00"
+        ],
+        "detail": null
+      },
+      {
+        "id": "resolutions.typeb_ucas_ref",
+        "ok": true,
+        "expected": "./Bacchus/Movie/Fam/T_FAM_STANDBY_A_TYPEB.mp4",
+        "actual": "./Bacchus/Movie/Fam/T_FAM_STANDBY_A_TYPEB.mp4",
+        "detail": null
+      },
+      {
+        "id": "resolutions.idle_c_06_loop_backend",
+        "ok": true,
+        "expected": "media",
+        "actual": "media",
+        "detail": null
+      },
+      {
+        "id": "resolutions.idle_c_06_loop_source",
+        "ok": true,
+        "expected": "T_FAM_STANDBY_A_TYPEC_06",
+        "actual": "T_FAM_STANDBY_A_TYPEC_06",
+        "detail": null
+      },
+      {
+        "id": "resolutions.idle_c_06_loop_frames",
+        "ok": true,
+        "expected": 19,
+        "actual": 19,
+        "detail": null
+      },
+      {
+        "id": "resolutions.idle_c_06_loop_loop",
+        "ok": true,
+        "expected": "Enabled",
+        "actual": "Enabled",
+        "detail": null
+      },
+      {
+        "id": "resolutions.idle_c_02_backend",
+        "ok": true,
+        "expected": "flipbook",
+        "actual": "flipbook",
+        "detail": null
+      },
+      {
+        "id": "resolutions.idle_c_02_flipbooks",
+        "ok": true,
+        "expected": [
+          "PF_FAM_STANDBY_A_TYPEC_02_FRONT",
+          "PF_FAM_STANDBY_A_TYPEC_02_BACK"
+        ],
+        "actual": [
+          "PF_FAM_STANDBY_A_TYPEC_02_FRONT",
+          "PF_FAM_STANDBY_A_TYPEC_02_BACK"
+        ],
+        "detail": null
+      },
+      {
+        "id": "resolutions.idle_c_02_frames",
+        "ok": true,
+        "expected": [
+          6,
+          6
+        ],
+        "actual": [
+          6,
+          6
+        ],
+        "detail": null
+      },
+      {
+        "id": "resolutions.se_referenced_count",
+        "ok": true,
+        "expected": 13,
+        "actual": 13,
+        "detail": null
+      },
+      {
+        "id": "resolutions.se_unreferenced",
+        "ok": true,
+        "expected": [
+          "CheersReaction",
+          "DrinkingReaction"
+        ],
+        "actual": [
+          "CheersReaction",
+          "DrinkingReaction"
+        ],
+        "detail": null
+      },
+      {
+        "id": "resolutions.voice_direct_playse",
+        "ok": true,
+        "expected": [],
+        "actual": [],
+        "detail": null
+      },
+      {
+        "id": "resolutions.playse_distinct_names",
+        "ok": true,
+        "expected": 74,
+        "actual": 74,
+        "detail": null
+      },
+      {
+        "id": "resolutions.item_ids",
+        "ok": true,
+        "expected": [
+          "b11.open.1_cs_event_060_00",
+          "b11.open.2_cutin_condition_defaults",
+          "b11.open.3_curve_key_data",
+          "b11.chooser_semantics",
+          "b11.binding.movies",
+          "b11.binding.typeb_mapping",
+          "b11.binding.flipbooks",
+          "b11.binding.audio",
+          "b11.open.4_deck_runtime_composition"
+        ],
+        "actual": [
+          "b11.open.1_cs_event_060_00",
+          "b11.open.2_cutin_condition_defaults",
+          "b11.open.3_curve_key_data",
+          "b11.chooser_semantics",
+          "b11.binding.movies",
+          "b11.binding.typeb_mapping",
+          "b11.binding.flipbooks",
+          "b11.binding.audio",
+          "b11.open.4_deck_runtime_composition"
+        ],
+        "detail": null
       }
     ]
   }
