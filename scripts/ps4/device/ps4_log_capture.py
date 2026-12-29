@@ -3,10 +3,12 @@
 
 The output is written raw (byte-for-byte) to the --out file so it can be
 attached as evidence and hashed. Stop conditions: remote EOF, --seconds
-duration, --idle-timeout without data, --max-bytes, or Ctrl+C.
+duration, --idle-timeout without data, --max-bytes, or Ctrl+C. With --dry-run
+the arguments are validated and the capture plan is printed without opening a
+socket or creating the output file.
 
 Exit codes:
-  0  capture finished (EOF, limit, or Ctrl+C)
+  0  capture finished (EOF, limit, or Ctrl+C) or --dry-run
   2  connection or I/O failure
   1  usage error
 """
@@ -22,6 +24,19 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 DEFAULT_PORT = 3232
+
+
+def validate_host(host: str) -> str:
+    host = host.strip()
+    if (
+        not host
+        or any(ch.isspace() for ch in host)
+        or "://" in host
+        or "/" in host
+        or "\\" in host
+    ):
+        raise ValueError("host must be a bare IP address or hostname (no scheme, spaces, or path)")
+    return host
 
 
 def default_output(host: str, port: int) -> Path:
@@ -106,6 +121,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--idle-timeout", type=float, default=0.0, help="stop after N seconds without data (0 = disabled)")
     parser.add_argument("--max-bytes", type=int, default=0, help="stop after N bytes (0 = unlimited)")
     parser.add_argument("--connect-timeout", type=float, default=5.0, help="TCP connect timeout in seconds (default: 5)")
+    parser.add_argument("--dry-run", action="store_true", help="validate arguments and print the plan; open no socket")
     parser.add_argument("--json", action="store_true", help="emit machine-readable JSON summary")
     args = parser.parse_args(argv)
 
@@ -116,11 +132,39 @@ def main(argv: list[str] | None = None) -> int:
             parser.error(f"--{name.replace('_', '-')} has an invalid value")
     if args.max_bytes < 0:
         parser.error("--max-bytes must be >= 0")
+    try:
+        host = validate_host(args.host)
+    except ValueError as exc:
+        parser.error(str(exc))
+
+    if args.dry_run:
+        out_path = args.out if args.out else str(default_output(host, args.port))
+        plan = {
+            "dry_run": True,
+            "connect_attempted": False,
+            "host": host,
+            "port": args.port,
+            "out": out_path,
+            "seconds": args.seconds,
+            "idle_timeout": args.idle_timeout,
+            "max_bytes": args.max_bytes,
+            "connect_timeout": args.connect_timeout,
+        }
+        if args.json:
+            print(json.dumps(plan, indent=2))
+        else:
+            print(
+                f"DRY-RUN: would capture TCP stream {host}:{args.port} -> {out_path} "
+                f"(seconds={args.seconds}, idle_timeout={args.idle_timeout}, max_bytes={args.max_bytes}); "
+                "no connection attempted, no file created"
+            )
+        return 0
 
     try:
+        args.host = host
         summary = capture(args)
     except OSError as exc:
-        print(f"ERROR: log capture failed for {args.host}:{args.port}: {exc}", file=sys.stderr)
+        print(f"ERROR: log capture failed for {host}:{args.port}: {exc}", file=sys.stderr)
         return 2
 
     if args.json:

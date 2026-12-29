@@ -17,6 +17,15 @@ using namespace dg::platform;
 
 namespace {
 
+std::filesystem::path fsPath(const std::string& utf8) {
+#if defined(__cpp_char8_t)
+  return std::filesystem::path(
+      std::u8string(reinterpret_cast<const char8_t*>(utf8.data()), utf8.size()));
+#else
+  return std::filesystem::u8path(utf8);
+#endif
+}
+
 std::string envSnapshot(const char* name) { return environmentVariable(name); }
 
 void setEnv(const char* name, const std::string& value) {
@@ -190,7 +199,7 @@ void testFilesystem() {
       pathJoin(tempDirectory(),
                "dg_platform_paths_test_" + std::to_string(processId()));
   std::error_code ec;
-  std::filesystem::remove_all(std::filesystem::u8path(base), ec);
+  std::filesystem::remove_all(fsPath(base), ec);
   DG_EXPECT(!directoryExists(base));
   DG_EXPECT(!fileExists(base));
 
@@ -216,7 +225,7 @@ void testFilesystem() {
   // Files are distinguishable from directories.
   const std::string filePath = appPaths.logDir + "/hello.txt";
   {
-    std::ofstream out(std::filesystem::u8path(filePath), std::ios::binary);
+    std::ofstream out(fsPath(filePath), std::ios::binary);
     out << "dg";
   }
   DG_EXPECT(fileExists(filePath));
@@ -229,7 +238,7 @@ void testFilesystem() {
   DG_EXPECT(!createDirectories("", &error));
   DG_EXPECT(!error.empty());
 
-  std::filesystem::remove_all(std::filesystem::u8path(base), ec);
+  std::filesystem::remove_all(fsPath(base), ec);
 }
 
 }  // namespace

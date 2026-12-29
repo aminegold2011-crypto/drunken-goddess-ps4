@@ -63,6 +63,37 @@ with:
 python3 tests/assets/test_build_manifest.py -v
 ```
 
+## Gameplay data compiler (`compile_gameplay_data.py`, x05)
+
+`tools/assets/compile_gameplay_data.py` compiles the committed `e08` gameplay
+extracts (`analysis/gameplay/extracted/`, 60 files) and the `b02` 406-row asset
+census (`analysis/gameplay/data_assets.json`) into 25 deterministic runtime
+JSON datasets, all under `data/gameplay/`, plus `data/gameplay/index.json`
+(sha256/size/counts metadata, not a fragment entry) and
+`analysis/gameplay/gameplay_fragment.json` (`dg.asset-fragment/1`, 25 `data`
+entries sorted by path). It verifies input hashes/counts before writing and
+writes nothing on failure:
+
+```powershell
+python tools\assets\compile_gameplay_data.py
+python tools\assets\compile_gameplay_data.py --check
+python tools\assets\compile_gameplay_data.py --check --json
+python tests\assets\test_compile_gameplay_data.py -v
+python tools\assets\build_manifest.py `
+  --fragment analysis\gameplay\gameplay_fragment.json `
+  --out $env:TEMP\dg_x05_manifest\manifest.json --verify --no-jsonschema --json
+```
+
+`config` is the only `resident` dataset (priority 4, pack `core`); 24 `preload`
+datasets (priorities 20-60) pack into `data`. The real fragment yields 25
+manifest entries (1 stored + 24 zlib, 742,676 pack bytes) and validates with
+`tools/ps4/validate_asset_manifest.py --verify-payloads`. Dataset schemas,
+envelopes, index/fragment formats, counts, dependency graph and known gaps
+(4 unresolved text refs, 17 unresolved tips keys, 24 census rows not
+extracted, 44 in-scope decode issues, duplicate skill-item IDs 6/7/8, raw-root
+`r03_bundle`) are documented in
+[`docs/formats/gameplay_data.md`](../../docs/formats/gameplay_data.md).
+
 ## Audio converter (`convert_audio.py`)
 
 Task `x02`: converts e03's decoded WAVs into raw PCM s16le runtime payloads
@@ -109,6 +140,43 @@ Fragment entries: 89 `raw/glb` (`models/static/<slug>`) and 265 `data/json` (263
 catalog, index). The current d04/s06 runtime is 2D-only; see `analysis/models/README.md`
 § "Runtime asset conversion (task x08)" for counts, schema and runtime scope.
 
+## Localization compiler (`compile_localization.py`, x04)
+
+`tools/assets/compile_localization.py` compiles the committed e07 extracts under
+`analysis/text/extracted/` (plus b13's `analysis/text/localization_map.json`)
+into the compact deterministic runtime bundle and asset fragment:
+
+```powershell
+python tools\assets\compile_localization.py             # regenerate outputs
+python tools\assets\compile_localization.py --check     # verify committed bytes
+python tests\assets\test_compile_localization.py -v     # 10 stdlib tests
+```
+
+Outputs (all LF, deterministic, small derived data):
+
+- `data/localization/localization.json` — 1,489,004 B, sha256
+  `ce6fbc26cec84b8ef32354f1510d23ee1ea0721ac9ffd322e95cd1050abfd854`;
+  minified `dg-loc` v1 accepted by d10's `LocTable`/`Localizer`:
+  17 tables, 1,447 canonical `namespace.key` entries x 15 languages
+  (21,705 non-empty values, 0 missing, 0 empty), explicit fallback chains
+  (default `en`; `es-419 -> es -> en`). Cross-checked byte-for-byte against
+  e07's `localization_dgloc.json`, `localization_wide.csv`,
+  `aggregates.json` and `unicode_audit.json`; engine/plugin `.locres` data is
+  excluded (zero key/namespace overlap).
+- `data/localization/index.json` — metrics, per-language/table counts, UI
+  language menu order/labels, exact C++ `lookup_chains`, source hashes and
+  provenance (not packed).
+- `analysis/localization/localization_fragment.json` — one `data/json` entry
+  `data/localization/strings`, `residency: "preload"`, `priority: 60`,
+  `meta: {dataset: "localization", encoding: "utf-8", schema: "dg-loc/1"}`.
+  `build_manifest.py --fragment analysis\localization\localization_fragment.json
+  --out <temp>\manifest.json --verify --json` packs it zlib-compressed into
+  the `data` pack (477,535 B verified).
+
+Schemas: `schemas/localization/dg_loc_runtime.schema.json` and
+`schemas/localization/localization_index.schema.json`. Full specification and
+verification evidence: [`docs/formats/localization_bundle.md`](../../docs/formats/localization_bundle.md).
+
 ## Asset pipeline validation gate (`check_asset_pipeline.py`)
 
 `tools/assets/check_asset_pipeline.py` is the stdlib-only CI gate for the
@@ -146,3 +214,39 @@ The gate is wired into `tools/ci/validate_repo.py` as `asset-pipeline-gate`
 `<build-root>/asset-gate-cpp` for the C++ probe), `asset-pipeline-unittest` and
 `build-manifest-unittest`, and runs in both jobs of
 `.github/workflows/build-host.yml` (Linux GCC and Windows MSVC).
+
+## Texture converter (`convert_textures.py`, `derive_texture_semantics.py`; x01)
+
+`tools/assets/convert_textures.py` converts the e01 extracted PNG cache
+(`C:\dgps4-cache\analysis\textures`) into 1,101 runtime texture payloads
+(1,035 `/Game/` Texture2D/Texture2DArray assets; 8 arrays flattened to 74
+layers) and emits metadata-only `analysis/textures/texture_fragment.json`
+(`dg.asset-fragment/1`, 843,707 B, sorted by path, deterministic). Formats:
+PF_BC7→bc7, PF_DXT5→bc3, PF_DXT1→bc1, PF_BC5→bc5 (R,G), PF_B8G8R8A8→bgra8,
+PF_G8→r8; 256-byte GPU-direct alignment; UI entries single-mip preload
+priority 32 (`ui` pack), other textures ondemand priority 128 (`textures`
+pack). Binary payloads stay in cache under
+`C:\dgps4-cache\analysis\textures\runtime`.
+
+The encoder is the C++17 helper `tools/assets/native/texture_codec.cpp`
+(compiled on demand into temp cache, with vendored `stb_image`, `stb_dxt`,
+`bc7enc`, `bcdec`; see `tools/assets/native/README.md`). sRGB flags come from
+`analysis/textures/texture_semantics.json`, derived from the e09 render-probe
+dump with `tools/assets/derive_texture_semantics.py`.
+
+```sh
+python tools/assets/derive_texture_semantics.py \
+  --render-dump C:\dgps4-cache\tools\render_pipeline\render_dump_all.jsonl \
+  --out analysis/textures/texture_semantics.json
+python tools/assets/convert_textures.py --dry-run --json
+python tools/assets/convert_textures.py --jobs 4
+python tests/assets/test_convert_textures.py -v
+python tools/assets/build_manifest.py \
+  --fragment analysis/textures/texture_fragment.json \
+  --source-root C:\dgps4-cache\analysis\textures\runtime \
+  --out "$env:TEMP\x01_validate\assets\manifest.json" --build-id x01-check --verify --json
+```
+
+Full policy, format/mip/sRGB/path rules, exclusion table, budgets and
+limitations are in
+[`docs/rendering/texture_pipeline.md`](../../docs/rendering/texture_pipeline.md).

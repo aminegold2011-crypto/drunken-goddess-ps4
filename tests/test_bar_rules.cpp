@@ -90,7 +90,7 @@ class SequenceRng final : public RandomSource {
     const std::uint32_t value = index_ < values_.size() ? values_[index_++] : 0u;
     return bound == 0 ? 0u : value % bound;
   }
-  int calls() const { return index_; }
+  int calls() const { return static_cast<int>(index_); }
 
  private:
   std::vector<std::uint32_t> values_;
