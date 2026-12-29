@@ -790,7 +790,7 @@ function Write-TaskMarkdown {
     $finishCmd = "done"
   }
   $template = @'
-# Task {{ID}} — {{TITLE}}
+# Task {{ID}} - {{TITLE}}
 
 **Assignment:** {{ASSIGNMENT}}
 
@@ -813,12 +813,12 @@ function Write-TaskMarkdown {
 2. Run `python bin\ps4-git.py ensure-clone` and create/checkout your branch:
    `{{BRANCH_CMD}}`  (branch `{{BRANCH}}`)
 3. Fetch the original game cache if needed: `python bin\ps4-fetch.py ensure` (populates `C:\dgps4-cache\original`; never commit originals).
-4. Do the work inside `repo\`. Commit only source/scripts/docs/small derived manifests — never game binaries/media, tokens, or iOS-port artifacts.
+4. Do the work inside `repo\`. Commit only source/scripts/docs/small derived manifests - never game binaries/media, tokens, or iOS-port artifacts.
 5. Write the report at `repo\{{REPORT}}`. It MUST contain the headings {{HEADINGS}} {{HEADINGS_NOTE}}, at least {{MIN_BYTES}} bytes, and no unchecked `- [ ]` boxes. Include real commands, counts, hashes and failures.
 6. Push your branch: `python bin\ps4-git.py deliver {{AGENT}} {{ID}} "<short description>"`.
 7. Validate and finish: `python bin\fleet-board.py {{VALIDATE_CMD}}` then `python bin\fleet-board.py {{FINISH_CMD}} {{ID}} --agent {{AGENT}} --note "<outcome>"`.
 8. Update progress at meaningful milestones: `python bin\fleet-board.py progress {{ID}} <pct> --agent {{AGENT}} --note "..."`. To request peer help: `python bin\fleet-board.py request-help {{ID}} --agent {{AGENT}} --note "<specific need>"`.
-9. End your turn after `{{FINISH_CMD}}` succeeds; the watchdog checkpoints and assigns your next board task/HELP request. If delivery validation fails, fix and retry — the watchdog will nudge you with exact errors.
+9. End your turn after `{{FINISH_CMD}}` succeeds; the watchdog checkpoints and assigns your next board task/HELP request. If delivery validation fails, fix and retry - the watchdog will nudge you with exact errors.
 
 ## Team rules
 
@@ -876,9 +876,9 @@ function Start-BoardTaskSession {
   }
   Mark-PreexistingEventsHandled -Svc $Svc -SessionId $sid -State $State
   if ([bool]$Task.helper) {
-    $prompt = "You are agent-$($script:AgentNumber) assigned as HELPER on task $($Task.taskId) — $($Task.title). Read TASK.md in $($script:WorkDir) first, follow AGENTS.md, create branch $($Task.branch) with ps4-git.py start-task $($script:AgentNumber) $($Task.taskId) --helper, do the work in repo\, write $($Task.report), push with ps4-git.py deliver, then run fleet-board.py helper-done $($Task.taskId) --agent $($script:AgentNumber) after validation passes. Do not modify main or other agents' work."
+    $prompt = "You are agent-$($script:AgentNumber) assigned as HELPER on task $($Task.taskId) - $($Task.title). Read TASK.md in $($script:WorkDir) first, follow AGENTS.md, create branch $($Task.branch) with ps4-git.py start-task $($script:AgentNumber) $($Task.taskId) --helper, do the work in repo\, write $($Task.report), push with ps4-git.py deliver, then run fleet-board.py helper-done $($Task.taskId) --agent $($script:AgentNumber) after validation passes. Do not modify main or other agents' work."
   } else {
-    $prompt = "You are agent-$($script:AgentNumber) assigned OWNER of task $($Task.taskId) — $($Task.title). Read TASK.md in $($script:WorkDir) first, follow AGENTS.md, create/checkout branch $($Task.branch) with ps4-git.py start-task $($script:AgentNumber) $($Task.taskId), do the work in repo\, write final report $($Task.report), push with ps4-git.py deliver, then run fleet-board.py done $($Task.taskId) --agent $($script:AgentNumber) after validation passes. Work autonomously, verify with real commands, and do not stop until done is recorded (or report a concrete blocker with request-help)."
+    $prompt = "You are agent-$($script:AgentNumber) assigned OWNER of task $($Task.taskId) - $($Task.title). Read TASK.md in $($script:WorkDir) first, follow AGENTS.md, create/checkout branch $($Task.branch) with ps4-git.py start-task $($script:AgentNumber) $($Task.taskId), do the work in repo\, write final report $($Task.report), push with ps4-git.py deliver, then run fleet-board.py done $($Task.taskId) --agent $($script:AgentNumber) after validation passes. Work autonomously, verify with real commands, and do not stop until done is recorded (or report a concrete blocker with request-help)."
   }
   try {
     $null = Send-OpenCodePrompt -Svc $Svc -SessionId $sid -Text $prompt

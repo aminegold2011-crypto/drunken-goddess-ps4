@@ -20,6 +20,23 @@ if ($scripts.Count -eq 0) {
 }
 
 foreach ($s in $scripts) {
+  # Windows PowerShell 5.1 reads BOM-less scripts with the ANSI code page; UTF-8
+  # em dashes/smart quotes then decode to characters the parser treats as string
+  # delimiters. Keep every fleet PS1 pure ASCII.
+  $raw = [System.IO.File]::ReadAllText($s.FullName, [System.Text.Encoding]::UTF8)
+  $nonAscii = @()
+  for ($i = 0; $i -lt $raw.Length; $i++) {
+    if ([int][char]$raw[$i] -gt 127) {
+      $lineNo = ($raw.Substring(0, $i) -split "`n").Count
+      $nonAscii += "line $lineNo char U+$(([int][char]$raw[$i]).ToString('X4'))"
+      if ($nonAscii.Count -ge 5) { break }
+    }
+  }
+  if ($nonAscii.Count -gt 0) {
+    $failed = $true
+    Write-Host "::error file=$($s.FullName)::[$engine] non-ASCII characters in PowerShell script (must be ASCII): $($nonAscii -join ', ')"
+    continue
+  }
   $tokens = $null
   $errors = $null
   [void][System.Management.Automation.Language.Parser]::ParseFile($s.FullName, [ref]$tokens, [ref]$errors)
