@@ -90,3 +90,59 @@ payloads in `C:\dgps4-cache\analysis\flipbooks\`). See
 [`docs/formats/flipbook_animation.md`](../../docs/formats/flipbook_animation.md)
 and `analysis/flipbooks/README.md`; tests are in
 `tests/assets/test_convert_flipbooks.py` (requires Pillow for WebP cases).
+
+## Model/material converter (`convert_models.py`)
+
+`tools/assets/convert_models.py` (task x08) validates the e05 static-mesh GLBs and material
+params JSON from the derived cache (`C:\dgps4-cache\analysis\models`), emits byte-identical
+GLB copies + normalized material JSON + catalog/index under the cache runtime directory, and
+writes the committed `analysis/models/model_fragment.json`:
+
+```powershell
+python tools\assets\convert_models.py
+python tests\assets\test_convert_models.py -v
+python tools\assets\build_manifest.py --fragment analysis\models\model_fragment.json `
+  --out $env:TEMP\dg_x08_manifest\manifest.json --verify --json
+```
+
+Fragment entries: 89 `raw/glb` (`models/static/<slug>`) and 265 `data/json` (263 materials,
+catalog, index). The current d04/s06 runtime is 2D-only; see `analysis/models/README.md`
+§ "Runtime asset conversion (task x08)" for counts, schema and runtime scope.
+
+## Asset pipeline validation gate (`check_asset_pipeline.py`)
+
+`tools/assets/check_asset_pipeline.py` is the stdlib-only CI gate for the
+wave3 converted-asset pipeline. It is offline, needs no original game files and
+writes all test payloads into a temp directory (nothing large is committed):
+
+```sh
+python3 tools/assets/check_asset_pipeline.py               # full gate (+ C++ probe)
+python3 tools/assets/check_asset_pipeline.py --no-cpp      # skip C++ probe
+python3 tools/assets/check_asset_pipeline.py -v            # also show subcheck logs
+python3 tools/assets/check_asset_pipeline.py --cpp-build-dir build/asset-pipeline-gate/cpp
+python3 tools/assets/check_asset_pipeline.py --cpp-probe /path/to/dgpack_probe
+```
+
+Subchecks (each prints `[PASS]`, `[FAIL]` or `[SKIP]`; final line is
+`ASSET-PIPELINE-GATE: PASS|FAIL subchecks=N failed=N skipped=N ...`; exit 0
+when no subcheck fails, `SKIP` is allowed):
+
+| Subcheck | Coverage |
+| --- | --- |
+| `metadata` | Schema + semantic validation of every committed `dg.asset-fragment/1` fragment and `dg.asset-manifest/1` manifest under `analysis/`, `tests/fixtures/` and `docs/ps4/examples/` (payloads are **not** required to exist; canonical paths, per-type `meta` JSON schema, alignment/codec/storage/stream/deps rules, duplicate conflict policy are checked). |
+| `determinism.generated` | Writes tiny synthetic stand-ins for all 7 asset types (textures, audio, font, data, video, shader, raw), zlib + stored + stream + `gpu_direct` + loose video + cross-fragment deps + exact duplicate entries to a temp tree, builds twice (sorted fragments + `--generated-utc` vs reversed fragments + `SOURCE_DATE_EPOCH=1798502400`), asserts byte-identical manifest/packs/loose files, runs `build_manifest.py --verify`, `validate_asset_manifest.py --root --verify-payloads`, independent path/alignment/budget/pack-index policy checks, and repacks every emitted pack manifest with `dgpack.py pack`. |
+| `determinism.committed` | The same two-build determinism/verification/policy/repack checks over the committed fixtures in `tests/fixtures/manifest_builder/`. |
+| `dgpack-cpp-crosscheck` | Builds `tests/assets/dgpack_probe.cpp` through `src/assets/CMakeLists.txt` (also registered as CTest `dgpack_cpp_probe_fixture`) and compares its JSON header/entry table and decoded sizes against the Python `dgpack.py` parser for every generated/committed fixture pack plus `tests/fixtures/dgpack/sample.dgpack`. Reported `SKIP` when cmake or a C++ toolchain is unavailable or with `--no-cpp`; compile or comparison errors are `FAIL`. |
+| `x-compiler-selftests` | Runs every offline compiler selftest with no arguments (exit 0 = pass): `tools/assets/selftest_*.py` / `*_selftest.py` and wave3 x-task regression suites `tests/assets/test_convert_*.py` (currently `test_convert_audio.py`, `test_convert_flipbooks.py`, `test_convert_fonts.py`, `test_convert_models.py`). Reported `SKIP` when none are present. |
+
+Metadata unit tests for the gate live in `tests/assets/test_check_asset_pipeline.py`:
+
+```sh
+python3 tests/assets/test_check_asset_pipeline.py -v
+```
+
+The gate is wired into `tools/ci/validate_repo.py` as `asset-pipeline-gate`
+(`--no-cpp` in `--quick` mode; full mode reuses the build dir
+`<build-root>/asset-gate-cpp` for the C++ probe), `asset-pipeline-unittest` and
+`build-manifest-unittest`, and runs in both jobs of
+`.github/workflows/build-host.yml` (Linux GCC and Windows MSVC).
