@@ -8,6 +8,10 @@ The wrapper is a single stdlib-only Python 3.10+ script:
 
 - `tools/ue5/extract_original.py` — pinned tool fetcher, checksum/version reporter, package/chunk
   lister, loose-file extractor, raw IoStore chunk extractor, and Zen→legacy cooked-asset converter.
+- `tools/ue5/extract_all.py` — complete verified extraction runner (task `a13`): extracts all 5,365
+  indexed IoStore files + 605 unindexed main chunks + 1 global ScriptObjects chunk (BLAKE3-160
+  verified) and all 4,633 pak entries (SHA-1 raw-stored-bytes verified), with deterministic
+  manifest/summary published under `analysis/extraction/` (see that directory's `README.md`).
 - `tools/ue5/manifests/inventory.json` — committed small summary of packages/chunks (5,962 bytes).
 - `tools/ue5/manifests/tools.json` — committed tool versions/checksums and original file hashes
   (5,587 bytes).
@@ -83,6 +87,31 @@ Global options go **before** the subcommand: `--original DIR`, `--tools-dir DIR`
 Every extraction writes `manifest.tsv` (`path<TAB>size<TAB>sha256`, sorted, UTF-8) in its output
 directory. Extraction commands refuse a non-empty output directory unless `--force` is passed, and
 always refuse output paths inside `repo/`.
+
+## Full verified extraction (`extract_all.py`, task a13)
+
+`tools/ue5/extract_all.py` is the standalone end-to-end runner for the whole original build. It
+requires a compatible Oodle runtime DLL for compressed blocks (`--oodle-dll PATH` or `DG_OODLE_DLL`;
+never committed) and optionally uses the native `blake3` Python package when importable (pure-Python
+BLAKE3 fallback otherwise; native is strongly recommended for 1.3 GB of IoStore data).
+
+```powershell
+$env:PYTHONPATH = "C:\dgps4-cache\tools\pylibs"   # directory holding optional native blake3
+python tools\ue5\extract_all.py `
+  --oodle-dll C:\dgps4-cache\tools\oodle\extracted\bin\oodle-data-shared.dll `
+  --out C:\dgps4-cache\extracted\full `
+  --publish-dir analysis\extraction
+```
+
+Output layout under `--out` (default `C:\dgps4-cache\extracted\full`): `pak/` (4,633 entries at
+their pak-relative paths), `iostore/` (5,365 directory-index files at their pak-relative paths),
+`iostore_unindexed/main/` (605 chunks named `<toc_index:04d>_<chunk_id>_<chunk_type>.bin`),
+`iostore_unindexed/global/` (1 chunk), plus `manifest.jsonl` and `summary.json`. The `--publish-dir`
+copies only the byte-identical small manifest (10,406,847 B) and summary (7,294 B) for committing;
+all extracted game payloads stay in the cache. Observed full run: 10,604 files, 2,050,992,390 bytes,
+5,971/5,971 IoStore BLAKE3-160 matches, 4,633/4,633 pak SHA-1 matches (0 failures/mismatches),
+~28 s with native `blake3`. Additional details and manifest schema are in
+`analysis/extraction/README.md`.
 
 ## Tool evaluation and pinned versions
 
