@@ -77,6 +77,8 @@ add_subdirectory(src/assets)
 
 add_subdirectory(src)
 add_subdirectory(src/render)
+# d05 2D UI text/glyph atlas; must come after src/render so dg_ui can link dg_render.
+add_subdirectory(src/ui)
 
 if(DG_BUILD_TESTS)
   add_subdirectory(tests)
