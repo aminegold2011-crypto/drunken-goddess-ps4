@@ -91,7 +91,7 @@ add_executable(dg_ps4_video_presentation_tests
   ps4_video_presentation_tests.cpp
 )
 target_link_libraries(dg_ps4_video_presentation_tests PRIVATE
-  dg_runtime dg_avsync dg_video dg_render dg_text dg::audio dg::platform
+  dg_video_runtime dg_avsync dg_video dg_render dg_text dg::audio dg::platform
   ${_dg_runtime_core_target})
 if(MSVC)
   target_compile_options(dg_ps4_video_presentation_tests PRIVATE

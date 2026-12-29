@@ -123,7 +123,7 @@ endif()
 
 # r19 Fam animation integration (catalog joins + render bridge + deterministic
 # headless host) over g04, x08, x09, x10 and x05 metadata.
-if(TARGET dg_fam_runtime AND TARGET dg_runtime)
+if(TARGET dg_fam_runtime AND TARGET dg_video_runtime)
   add_library(dg_fam_integration STATIC
     fam_asset_catalog.cpp
     fam_render_bridge.cpp
@@ -138,7 +138,7 @@ if(TARGET dg_fam_runtime AND TARGET dg_runtime)
   target_link_libraries(dg_fam_integration
     PUBLIC
       dg_fam_runtime
-      dg_runtime
+      dg_video_runtime
       dg_video
       dg_render
       dg_avsync
@@ -147,5 +147,5 @@ if(TARGET dg_fam_runtime AND TARGET dg_runtime)
       dg_warnings
   )
 else()
-  message(STATUS "dg_fam_integration skipped: dg_fam_runtime/dg_runtime not defined")
+  message(STATUS "dg_fam_integration skipped: dg_fam_runtime/dg_video_runtime not defined")
 endif()

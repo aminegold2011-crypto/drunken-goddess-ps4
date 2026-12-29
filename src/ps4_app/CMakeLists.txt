@@ -21,7 +21,7 @@ if(DG_TARGET_PS4)
     dg_input
     dg_video
     dg_render
-    dg_runtime
+    dg_video_runtime
     dg_persistence
     dgpack
   )
