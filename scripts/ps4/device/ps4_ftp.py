@@ -17,10 +17,17 @@ Subcommands:
   get HOST REMOTE LOCAL
   put HOST LOCAL REMOTE [--makedirs]
   mkdir HOST REMOTE
+  rm HOST REMOTE
+  rmdir HOST REMOTE
   pull-latest HOST --dest DIR [--kind photo|video|any] [--root /user/av_contents]
 
+Every subcommand supports --dry-run: arguments, local files and auth settings
+are validated, a plan is printed (with --json if requested), and no socket is
+opened. rm/rmdir are explicit single-path cleanup operations; there is no
+recursive delete.
+
 Exit codes:
-  0  success
+  0  success (or --dry-run plan printed)
   2  FTP/network error
   3  no matching capture found (pull-latest)
   1  usage/auth configuration error
@@ -50,6 +57,19 @@ _LIST_RE = re.compile(
 _STAMP_RE = re.compile(r"(\d{8}_\d{6})")
 
 
+def validate_host(host: str) -> str:
+    host = host.strip()
+    if (
+        not host
+        or any(ch.isspace() for ch in host)
+        or "://" in host
+        or "/" in host
+        or "\\" in host
+    ):
+        raise ValueError("host must be a bare IP address or hostname (no scheme, spaces, or path)")
+    return host
+
+
 def build_common_parser() -> argparse.ArgumentParser:
     common = argparse.ArgumentParser(add_help=False)
     common.add_argument("--port", type=int, default=DEFAULT_PORT, help=f"FTP port (default: {DEFAULT_PORT})")
@@ -68,6 +88,9 @@ def build_common_parser() -> argparse.ArgumentParser:
         help="prompt interactively for the named-user password when the env variable is not set",
     )
     common.add_argument("--timeout", type=float, default=10.0, help="socket timeout in seconds (default: 10)")
+    common.add_argument(
+        "--dry-run", action="store_true", help="validate arguments and print the plan; open no FTP connection"
+    )
     common.add_argument("--json", action="store_true", help="emit machine-readable JSON summary")
     return common
 
@@ -103,6 +126,33 @@ def resolve_credentials(args: argparse.Namespace, host: str) -> tuple[str | None
     if any(ch in password for ch in ("\r", "\n")):
         raise ValueError("invalid password characters")
     return user, password
+
+
+def describe_auth_plan(args: argparse.Namespace) -> dict:
+    """Validate auth configuration for --dry-run without reading or printing secrets."""
+    env_user = os.environ.get("PS4_FTP_USER", "")
+    user = args.user if args.user is not None else env_user
+    if args.anonymous:
+        if user:
+            raise ValueError("use either --anonymous or --user/PS4_FTP_USER, not both")
+        return {"mode": "anonymous"}
+    if not user:
+        raise ValueError(
+            "FTP auth not specified: pass --anonymous (common for GoldHEN's built-in FTP) "
+            "or --user USER / set PS4_FTP_USER (password via PS4_FTP_PASS or prompt)."
+        )
+    if any(ch in user for ch in ("\r", "\n")):
+        raise ValueError("invalid username")
+    if args.password_env in os.environ:
+        source = f"env:{args.password_env}"
+    elif args.prompt_password:
+        source = "interactive-prompt"
+    else:
+        raise ValueError(
+            f"FTP password not available: set environment variable {args.password_env}, "
+            "pass --prompt-password, or use --anonymous if the server allows it."
+        )
+    return {"mode": f"user:{user}", "password_source": source}
 
 
 def ftp_login(ftp: ftplib.FTP, user: str | None, password: str | None) -> None:
@@ -232,6 +282,14 @@ def download_remote(ftp: ftplib.FTP, remote: str, local: Path) -> dict:
     return {"remote": remote, "local": str(local), "bytes": total, "sha256": digest.hexdigest()}
 
 
+def sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
 def cmd_ls(args: argparse.Namespace) -> int:
     remote = args.remote or "/"
     ftp, auth = open_ftp(args, args.host)
@@ -265,14 +323,6 @@ def cmd_get(args: argparse.Namespace) -> int:
     else:
         print(f"GET {result['remote']} -> {result['local']} ({result['bytes']} bytes, sha256={result['sha256']})")
     return 0
-
-
-def sha256_file(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as handle:
-        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
 
 
 def cmd_put(args: argparse.Namespace) -> int:
@@ -319,6 +369,42 @@ def cmd_mkdir(args: argparse.Namespace) -> int:
         print(json.dumps({"host": args.host, "port": args.port, "mkdir": args.remote, "ok": True}, indent=2))
     else:
         print(f"MKD {args.remote}")
+    return 0
+
+
+def cmd_rm(args: argparse.Namespace) -> int:
+    ftp, auth = open_ftp(args, args.host)
+    try:
+        ftp.delete(args.remote)
+    finally:
+        close_ftp(ftp)
+    if args.json:
+        print(
+            json.dumps(
+                {"host": args.host, "port": args.port, "auth": auth, "remote": args.remote, "deleted": True},
+                indent=2,
+            )
+        )
+    else:
+        print(f"RM {args.remote}")
+    return 0
+
+
+def cmd_rmdir(args: argparse.Namespace) -> int:
+    ftp, auth = open_ftp(args, args.host)
+    try:
+        ftp.rmd(args.remote)
+    finally:
+        close_ftp(ftp)
+    if args.json:
+        print(
+            json.dumps(
+                {"host": args.host, "port": args.port, "auth": auth, "remote": args.remote, "removed": True},
+                indent=2,
+            )
+        )
+    else:
+        print(f"RMD {args.remote}")
     return 0
 
 
@@ -389,6 +475,74 @@ def cmd_pull_latest(args: argparse.Namespace) -> int:
     return 0
 
 
+def dry_run_command(args: argparse.Namespace) -> int:
+    host = args.host
+    record: dict = {
+        "dry_run": True,
+        "connect_attempted": False,
+        "command": args.command,
+        "host": host,
+        "port": args.port,
+        "auth_plan": describe_auth_plan(args),
+        "timeout": args.timeout,
+    }
+    human = ""
+    if args.command == "ls":
+        remote = args.remote or "/"
+        record["remote"] = remote
+        human = f"DRY-RUN: would list {host}:{args.port}{remote}"
+    elif args.command == "get":
+        record.update({"remote": args.remote, "local": args.local})
+        human = f"DRY-RUN: would GET {args.remote} -> {args.local}"
+    elif args.command == "put":
+        local = Path(args.local)
+        if not local.is_file():
+            return fail(f"local file not found: {local}", 1)
+        size = local.stat().st_size
+        if size == 0:
+            return fail(f"refusing to upload empty file: {local}", 1)
+        record.update(
+            {
+                "local": str(local),
+                "remote": args.remote,
+                "bytes": size,
+                "sha256": sha256_file(local),
+                "makedirs": bool(args.makedirs),
+            }
+        )
+        human = f"DRY-RUN: would PUT {local} ({size} bytes, sha256={record['sha256']}) -> {args.remote}"
+    elif args.command == "mkdir":
+        record["remote"] = args.remote
+        human = f"DRY-RUN: would MKD {args.remote}"
+    elif args.command == "rm":
+        record["remote"] = args.remote
+        human = f"DRY-RUN: would RM {args.remote}"
+    elif args.command == "rmdir":
+        record["remote"] = args.remote
+        human = f"DRY-RUN: would RMD {args.remote}"
+    elif args.command == "pull-latest":
+        record.update(
+            {
+                "dest": args.dest,
+                "kind": args.kind,
+                "root": args.root,
+                "max_depth": args.max_depth,
+                "max_entries": args.max_entries,
+            }
+        )
+        human = (
+            f"DRY-RUN: would pull newest {args.kind} capture under {args.root} -> {args.dest} "
+            f"(max_depth={args.max_depth}, max_entries={args.max_entries})"
+        )
+    else:  # pragma: no cover - argparse restricts subcommands
+        return fail(f"unknown command: {args.command}", 1)
+    if args.json:
+        print(json.dumps(record, indent=2))
+    else:
+        print(f"{human}; no connection attempted")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     common = build_common_parser()
     parser = argparse.ArgumentParser(description="Minimal FTP helper for PS4 device testing (no hardcoded credentials).")
@@ -417,6 +571,16 @@ def build_parser() -> argparse.ArgumentParser:
     p_mkdir.add_argument("remote", help="remote directory path")
     p_mkdir.set_defaults(func=cmd_mkdir)
 
+    p_rm = sub.add_parser("rm", parents=[common], help="delete one remote file (cleanup)")
+    p_rm.add_argument("host", help="console IP address or hostname")
+    p_rm.add_argument("remote", help="remote file path to delete")
+    p_rm.set_defaults(func=cmd_rm)
+
+    p_rmdir = sub.add_parser("rmdir", parents=[common], help="remove one empty remote directory (cleanup)")
+    p_rmdir.add_argument("host", help="console IP address or hostname")
+    p_rmdir.add_argument("remote", help="remote empty directory path")
+    p_rmdir.set_defaults(func=cmd_rmdir)
+
     p_pull = sub.add_parser("pull-latest", parents=[common], help="download the newest photo/video capture")
     p_pull.add_argument("host", help="console IP address or hostname")
     p_pull.add_argument("--dest", required=True, help="local destination directory")
@@ -436,6 +600,17 @@ def main(argv: list[str] | None = None) -> int:
     if args.timeout <= 0:
         parser.error("--timeout must be positive")
     try:
+        args.host = validate_host(args.host)
+    except ValueError as exc:
+        parser.error(str(exc))
+    if args.command == "pull-latest":
+        if args.max_depth < 0:
+            parser.error("--max-depth must be >= 0")
+        if args.max_entries <= 0:
+            parser.error("--max-entries must be > 0")
+    try:
+        if args.dry_run:
+            return dry_run_command(args)
         return args.func(args)
     except ValueError as exc:
         return fail(str(exc), 1)

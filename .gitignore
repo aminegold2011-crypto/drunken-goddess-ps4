@@ -146,17 +146,49 @@ id_ed25519.*
 .npmrc
 .pypirc
 .netrc
+.git-credentials
 credentials.json
 
-# Build outputs / Python caches
+# Build outputs / Python caches / generated tool artifacts
 __pycache__/
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.venv/
+venv/
+.cache/
+node_modules/
 build/
 _build/
 dist/
 out/
+coverage/
+htmlcov/
 .vs/
 .idea/
+CMakeFiles/
+CMakeCache.txt
+compile_commands.json
+*.ninja
+.ninja_deps
+.ninja_log
+Testing/
+TestResults/
+*.trx
+*.log
+*.tmp
+*.bak
+*.swp
+*~
+.coverage
+.coverage.*
+.DS_Store
+Thumbs.db
+# .NET SDK build output (source projects live under tools/)
+**/obj/
+**/bin/Debug/
+**/bin/Release/
 
 # Agent runtime state
 .agent/

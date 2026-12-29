@@ -22,6 +22,15 @@ namespace {
 
 const char* g_argv0 = nullptr;
 
+std::filesystem::path fsPath(const std::string& utf8) {
+#if defined(__cpp_char8_t)
+  return std::filesystem::path(
+      std::u8string(reinterpret_cast<const char8_t*>(utf8.data()), utf8.size()));
+#else
+  return std::filesystem::u8path(utf8);
+#endif
+}
+
 void testPlatformIdentityAndInit() {
 #if DG_PLATFORM_WINDOWS
   DG_EXPECT_EQ(std::string(platformName()), std::string("windows"));
@@ -136,7 +145,7 @@ void testFatalChild() {
 #endif
                    ));
   std::error_code ec;
-  std::filesystem::remove_all(std::filesystem::u8path(dir), ec);
+  std::filesystem::remove_all(fsPath(dir), ec);
   DG_EXPECT(createDirectories(dir));
   const std::string out1 = pathJoin(dir, "out1.txt");
   const std::string out2 = pathJoin(dir, "out2.txt");
@@ -155,7 +164,7 @@ void testFatalChild() {
   } else {
     DG_EXPECT(false);
   }
-  std::filesystem::remove_all(std::filesystem::u8path(dir), ec);
+  std::filesystem::remove_all(fsPath(dir), ec);
 
   // clearFatalHandler resets to default; basic API safety checks.
   setFatalHandler(&fatalChildHandler, nullptr);

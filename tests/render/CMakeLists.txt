@@ -1,3 +1,17 @@
+cmake_minimum_required(VERSION 3.16)
+
+if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
+  project(dg_render_tests LANGUAGES CXX)
+  set(CMAKE_CXX_STANDARD 17)
+  set(CMAKE_CXX_STANDARD_REQUIRED ON)
+  set(CMAKE_CXX_EXTENSIONS OFF)
+  enable_testing()
+  if(NOT TARGET dg_render)
+    add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/../../src/render
+                     ${CMAKE_CURRENT_BINARY_DIR}/dg_render)
+  endif()
+endif()
+
 add_executable(dg_render_tests test_renderer.cpp)
 target_link_libraries(dg_render_tests PRIVATE dg_render)
 target_compile_definitions(dg_render_tests PRIVATE

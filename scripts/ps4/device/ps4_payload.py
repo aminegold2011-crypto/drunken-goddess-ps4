@@ -9,10 +9,12 @@ Public defaults (verify on your console / GoldHEN build):
 
 This helper takes host/port on the command line, never stores credentials, and
 never retries after a TCP connection is established (a retry could deliver a
-second copy of a partially executed payload).
+second copy of a partially executed payload). With --dry-run it validates the
+request and prints what would be sent (including the payload SHA-256) without
+opening any socket.
 
 Exit codes:
-  0  status returned OK / payload bytes sent
+  0  status returned OK / payload bytes sent (or --dry-run)
   2  connection or transfer failure
   3  HTTP status endpoint reported a non-ready state or error status
   1  usage error
@@ -32,6 +34,19 @@ from pathlib import Path
 DEFAULT_PORT = 9090
 USER_AGENT = "dgps4-device-helper/1"
 READY_STATES = {"ready", "ok", "idle", "waiting"}
+
+
+def validate_host(host: str) -> str:
+    host = host.strip()
+    if (
+        not host
+        or any(ch.isspace() for ch in host)
+        or "://" in host
+        or "/" in host
+        or "\\" in host
+    ):
+        raise ValueError("host must be a bare IP address or hostname (no scheme, spaces, or path)")
+    return host
 
 
 def http_base(host: str, port: int) -> str:
@@ -103,6 +118,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--status", action="store_true", help="POST /status and exit without sending a file")
     parser.add_argument("--timeout", type=float, default=8.0, help="connect/HTTP timeout in seconds (default: 8)")
+    parser.add_argument("--dry-run", action="store_true", help="validate the request and print the plan; send nothing")
     parser.add_argument("--json", action="store_true", help="emit machine-readable JSON")
     args = parser.parse_args(argv)
 
@@ -110,22 +126,43 @@ def main(argv: list[str] | None = None) -> int:
         parser.error("--port must be between 1 and 65535")
     if args.timeout <= 0:
         parser.error("--timeout must be positive")
+    try:
+        host = validate_host(args.host)
+    except ValueError as exc:
+        parser.error(str(exc))
     if args.status and args.file:
         parser.error("--status does not take a payload file")
     if not args.status and not args.file:
         parser.error("provide a payload FILE, or use --status")
 
     if args.status:
+        if args.dry_run:
+            info = {
+                "dry_run": True,
+                "connect_attempted": False,
+                "host": host,
+                "port": args.port,
+                "mode": "status",
+                "url": f"{http_base(host, args.port)}/status",
+                "timeout": args.timeout,
+            }
+            if args.json:
+                print(json.dumps(info, indent=2))
+            else:
+                print(
+                    f"DRY-RUN: would POST {info['url']} (timeout {args.timeout}s); no connection attempted"
+                )
+            return 0
         try:
-            status_code, info = query_status(args.host, args.port, args.timeout)
+            status_code, info = query_status(host, args.port, args.timeout)
         except OSError as exc:
             print(f"ERROR: {exc}", file=sys.stderr)
             return 2
         state = str(info.get("status", "")).lower()
         if args.json:
-            print(json.dumps({"host": args.host, "port": args.port, "mode": "status", **info}, indent=2))
+            print(json.dumps({"host": host, "port": args.port, "mode": "status", **info}, indent=2))
         else:
-            print(f"HTTP {status_code} {http_base(args.host, args.port)}/status -> {info.get('raw_body', '')}")
+            print(f"HTTP {status_code} {http_base(host, args.port)}/status -> {info.get('raw_body', '')}")
         if status_code != 200:
             return 3
         if state and state not in READY_STATES:
@@ -142,21 +179,50 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     digest = hashlib.sha256(blob).hexdigest()
 
+    if args.dry_run:
+        record = {
+            "dry_run": True,
+            "connect_attempted": False,
+            "host": host,
+            "port": args.port,
+            "file": str(path),
+            "sha256": digest,
+            "bytes": len(blob),
+            "mode": args.mode,
+        }
+        if args.mode == "tcp":
+            record["framing"] = args.framing
+            record["wire_bytes"] = len(blob) + (4 if args.framing in ("be32", "le32") else 0)
+        else:
+            record["url"] = f"{http_base(host, args.port)}/"
+        if args.json:
+            print(json.dumps(record, indent=2))
+        else:
+            if args.mode == "tcp":
+                where = f"tcp/{args.framing}, {record['wire_bytes']} wire bytes"
+            else:
+                where = f"http POST {record['url']}"
+            print(
+                f"DRY-RUN: would send {len(blob)} bytes ({where}) to {host}:{args.port} "
+                f"sha256={digest}; no connection attempted"
+            )
+        return 0
+
     try:
         if args.mode == "http":
-            result = send_http(args.host, args.port, blob, args.timeout)
+            result = send_http(host, args.port, blob, args.timeout)
         else:
-            result = send_tcp(args.host, args.port, blob, args.framing, args.timeout)
+            result = send_tcp(host, args.port, blob, args.framing, args.timeout)
     except OSError as exc:
         print(
-            f"ERROR: could not deliver payload to {args.host}:{args.port} ({exc}). "
+            f"ERROR: could not deliver payload to {host}:{args.port} ({exc}). "
             "If a connection was already established, reload the loader on the console before retrying.",
             file=sys.stderr,
         )
         return 2
 
     record = {
-        "host": args.host,
+        "host": host,
         "port": args.port,
         "file": str(path),
         "sha256": digest,
@@ -169,7 +235,7 @@ def main(argv: list[str] | None = None) -> int:
         print(
             f"SENT {record['bytes']} bytes ({record['mode']}"
             + (f"/{record.get('framing')}" if record["mode"] == "tcp" else f" HTTP {record.get('http_status')}")
-            + f") to {args.host}:{args.port} sha256={digest}"
+            + f") to {host}:{args.port} sha256={digest}"
         )
         if record.get("http_status") not in (None, 200):
             print(f"WARNING: loader returned HTTP {record['http_status']}", file=sys.stderr)

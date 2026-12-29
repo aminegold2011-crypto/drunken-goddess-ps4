@@ -20,6 +20,9 @@ enum class ErrorCode {
     MigrationMissing,
     MigrationFailed,
     ValidationFailed,
+    AlreadyExists,
+    Busy,
+    Conflict,
 };
 
 inline const char* error_code_name(ErrorCode code) {
@@ -35,6 +38,9 @@ inline const char* error_code_name(ErrorCode code) {
         case ErrorCode::MigrationMissing: return "MigrationMissing";
         case ErrorCode::MigrationFailed: return "MigrationFailed";
         case ErrorCode::ValidationFailed: return "ValidationFailed";
+        case ErrorCode::AlreadyExists: return "AlreadyExists";
+        case ErrorCode::Busy: return "Busy";
+        case ErrorCode::Conflict: return "Conflict";
     }
     return "Unknown";
 }
