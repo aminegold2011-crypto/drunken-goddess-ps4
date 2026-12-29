@@ -115,8 +115,10 @@ branch/report artifact available at compile time).
   external movie path; `logo_variant_for_language` maps all 15 codes
   (`ja`->`JP`, `zh-Hans`/`zh-Hant`->`SC`, all others->`EN`) and
   `logo_variant_rules` records the same rule.
-- `notice_text_key` (`SYS_STARTUP_000`), `show_splash` (`false`),
-  `splash_skippable` (`true`), `notice_auto_advance` (`true`), switches,
+- `notice_text_table` (`DA_LocalizeTextData_UI`), `notice_heading_key`
+  (`SYS_ATTENTION_010`) and `notice_body_key` (`SYS_ATTENTION_020`) from the
+  b18 WB_Boot binding, `show_splash` (`false`), `splash_skippable` (`true`),
+  `notice_auto_advance` (`true`), switches,
   events (`1100..1103` navigation, `10` confirm, `11` cancel, `1` quit),
   states (8), phases (9), title actions/menu items (4), error codes (10), and
   12 required asset IDs.
