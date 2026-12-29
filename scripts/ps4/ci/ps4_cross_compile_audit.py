@@ -51,7 +51,15 @@ STUB_LIBS = (
 TARGET_MARKERS: dict[str, tuple[str, ...]] = {
     "dg_platform": ("sceKernelGetProcessTime", "sceKernelLoadStartModule"),
     "dg_audio": ("sceAudioOutInit", "sceAudioOutOpen", "sceAudioOutOutput"),
-    "dg_input": ("scePadInit", "scePadOpen", "scePadReadState"),
+    "dg_input": (
+        "scePadInit",
+        "scePadOpen",
+        "scePadReadState",
+        "sceUserServiceInitialize",
+        "sceUserServiceGetInitialUser",
+        "sceUserServiceGetForegroundUser",
+        "sceUserServiceTerminate",
+    ),
     "dg_video": (
         "sceVideoOutOpen",
         "sceVideoOutSubmitFlip",
@@ -92,7 +100,7 @@ TARGET_NOTES: dict[str, str] = {
     "dg_slice": "vertical slice integration library",
     "dg_video": "DG_VIDEO_PS4_ORBIS=ON; ps4_videoout_orbis.cpp compiled",
     "dg_audio": "PS4 sceAudioOut + UserService backend",
-    "dg_input": "PS4 scePad backend",
+    "dg_input": "PS4 scePad + sceUserService backend",
     "drunken_goddess": "clean-room runtime entry",
     "dg_telemetry_demo": "telemetry demo",
     "dg_vertical_slice": "full runtime slice (audio/video/input/render/save)",

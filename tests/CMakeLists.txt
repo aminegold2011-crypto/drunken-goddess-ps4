@@ -6,6 +6,7 @@ add_executable(dg_tests
   test_cli.cpp
   test_selftest.cpp
   test_telemetry.cpp
+  test_app_telemetry.cpp
 )
 target_link_libraries(dg_tests PRIVATE dg_core dg_warnings)
 target_include_directories(dg_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
@@ -29,6 +30,7 @@ if(NOT DG_TARGET_PS4)
     selftest.builtin_checks_pass
     telemetry.milestone_names_and_budgets
     telemetry.milestone_clock_and_format
+    telemetry.milestone_delta_matches_t_ms
     telemetry.frame_stats_and_percentiles
     telemetry.memory_counters_and_peaks
     telemetry.ring_buffer_rollover
@@ -37,6 +39,10 @@ if(NOT DG_TARGET_PS4)
     telemetry.thread_safety
     telemetry.fatal_handler_and_flush
     telemetry.default_path_and_summary
+    app_telemetry.initialize_attaches_logger_and_echo
+    app_telemetry.disabled_is_noop
+    app_telemetry.fatal_handler_conflict_and_crash_record
+    app_telemetry.frame_memory_and_log_forwarders
   )
   foreach(dg_case IN LISTS DG_TEST_CASES)
     add_test(NAME ${dg_case} COMMAND dg_tests "--filter=${dg_case}")
@@ -79,7 +85,18 @@ if(NOT DG_TARGET_PS4)
   add_test(NAME headless_loop.smoke COMMAND dg_headless_loop --ticks 8)
   set_tests_properties(headless_loop.smoke PROPERTIES
     PASS_REGULAR_EXPRESSION "result ticks_run=8 "
+    ENVIRONMENT "DG_CACHE_DIR=${CMAKE_CURRENT_BINARY_DIR}/test-cache-headless-smoke"
     TIMEOUT 60)
+
+  # End-to-end s13 telemetry/fatal verification for the headless app run.
+  find_package(Python3 COMPONENTS Interpreter QUIET)
+  add_test(NAME executable.headless_telemetry_verify
+    COMMAND ${CMAKE_COMMAND}
+      "-DHEADLESS_EXE=$<TARGET_FILE:dg_headless_loop>"
+      "-DWORK_DIR=${CMAKE_CURRENT_BINARY_DIR}/headless-telemetry-verify"
+      "-DPYTHON_EXE=${Python3_EXECUTABLE}"
+      "-DTELEMETRY_CHECK=${CMAKE_SOURCE_DIR}/scripts/ps4/device/telemetry_check.py"
+      -P "${CMAKE_CURRENT_SOURCE_DIR}/verify_headless_telemetry.cmake")
 endif()
 
 add_executable(dg_core_state_tests test_state_machine.cpp)
@@ -148,6 +165,13 @@ if(NOT DG_TARGET_PS4)
   target_include_directories(dg_bar_rules_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
   target_link_libraries(dg_bar_rules_tests PRIVATE dg_bar_rules dg_warnings)
   add_test(NAME dg_bar_rules_tests COMMAND dg_bar_rules_tests)
+
+  add_executable(dg_bar_runtime_tests test_bar_runtime.cpp)
+  target_include_directories(dg_bar_runtime_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
+  target_link_libraries(dg_bar_runtime_tests PRIVATE dg_bar_runtime dg_warnings)
+  target_compile_definitions(dg_bar_runtime_tests PRIVATE
+    DG_GAMEPLAY_DATA_DIR="${CMAKE_SOURCE_DIR}/data/gameplay")
+  add_test(NAME dg_bar_runtime_tests COMMAND dg_bar_runtime_tests)
 endif()
 
 # g04 Fam character animation / trick sequence runtime (family + sequence

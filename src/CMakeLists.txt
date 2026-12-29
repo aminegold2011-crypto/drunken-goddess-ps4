@@ -4,6 +4,7 @@ add_library(dg_core STATIC
   core/cli.cpp
   core/selftest.cpp
   core/telemetry.cpp
+  core/app_telemetry.cpp
 )
 add_library(dg::core ALIAS dg_core)
 
@@ -50,7 +51,7 @@ target_include_directories(dg_core_state PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
 target_link_libraries(dg_core_state PRIVATE dg_warnings)
 
 add_executable(dg_headless_loop host/headless_main.cpp)
-target_link_libraries(dg_headless_loop PRIVATE dg_core_state)
+target_link_libraries(dg_headless_loop PRIVATE dg_core_state dg_core)
 
 add_library(dg_boot_sequence STATIC
   gameplay/boot_sequence.cpp

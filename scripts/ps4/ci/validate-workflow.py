@@ -43,7 +43,10 @@ GNM_BUILDER_REL = Path("scripts/ps4/ci/build-ps4-gnm.sh")
 GLSLANG_INSTALLER_REL = Path("scripts/ps4/ci/install-glslang-ci.sh")
 PKGTOOL_COMPAT_REL = Path("scripts/ps4/ci/install-pkgtool-compat-ci.sh")
 ICON_SCRIPT_REL = Path("scripts/ps4/ci/make_ps4_icon.py")
-EXPECTED_JOBS = ("ps4-samples", "ps4-runtime", "ps4-cross-compile", "ps4-gnm")
+FULL_PACKAGE_BUILDER_REL = Path("scripts/ps4/ci/build-ps4-full-package.sh")
+PACKAGE_FULL_SCRIPT_REL = Path("scripts/ps4/package_full.py")
+FIXTURE_BUNDLE_SCRIPT_REL = Path("scripts/ps4/ci/make_fixture_bundle.py")
+EXPECTED_JOBS = ("ps4-samples", "ps4-runtime", "ps4-cross-compile", "ps4-gnm", "ps4-full-package")
 EXPECTED_EXECUTED_SCRIPTS = (
     "scripts/ps4/ci/install-openorbis-ci.sh",
     "scripts/ps4/ci/build-ps4-samples.sh",
@@ -52,8 +55,11 @@ EXPECTED_EXECUTED_SCRIPTS = (
     "scripts/ps4/ci/install-glslang-ci.sh",
     "scripts/ps4/ci/build-ps4-gnm.sh",
     "scripts/ps4/ci/install-pkgtool-compat-ci.sh",
+    "scripts/ps4/ci/build-ps4-full-package.sh",
 )
-EXPECTED_ARTIFACT_PREFIXES = ("ps4-samples-", "ps4-runtime-", "ps4-cross-", "ps4-gnm-")
+EXPECTED_ARTIFACT_PREFIXES = (
+    "ps4-samples-", "ps4-runtime-", "ps4-cross-", "ps4-gnm-", "ps4-full-package-",
+)
 GLSLANG_VERSION = "16.7.0"
 GLSLANG_SHA256 = "d0b5b4e5c49555481787cbe609dc1852e5b3c2c077d2ff2c1c1286f2d8697b9c"
 GLSLANG_URL = (
@@ -157,6 +163,9 @@ def validate(root: Path) -> list[str]:
         CROSS_AUDIT_REL,
         GNM_BUILDER_REL,
         ICON_SCRIPT_REL,
+        FULL_PACKAGE_BUILDER_REL,
+        PACKAGE_FULL_SCRIPT_REL,
+        FIXTURE_BUNDLE_SCRIPT_REL,
     ):
         if not (root / script_rel).is_file():
             errors.append(f"missing builder script: {script_rel}")
@@ -377,6 +386,41 @@ def validate(root: Path) -> list[str]:
         ]
         if not any("build-ps4-cross-compile.sh" in run for run in cross_runs):
             errors.append("ps4-cross-compile job does not run build-ps4-cross-compile.sh")
+
+    # Task s14: full app + asset bundle fake PKG pipeline (fixture default).
+    full_job = jobs.get("ps4-full-package")
+    if isinstance(full_job, dict):
+        full_steps = [step for step in (full_job.get("steps") or []) if isinstance(step, dict)]
+        full_runs = [str(step.get("run", "")) for step in full_steps]
+        if not any("build-ps4-full-package.sh" in run for run in full_runs):
+            errors.append("ps4-full-package job does not run build-ps4-full-package.sh")
+        if not any("PS4_PACKAGE_MODE" in (step.get("env") or {}) for step in full_steps):
+            errors.append("ps4-full-package job does not expose PS4_PACKAGE_MODE (fixture default)")
+    full_builder = root / FULL_PACKAGE_BUILDER_REL
+    if full_builder.is_file():
+        full_text = full_builder.read_text(encoding="utf-8")
+        for needle in (
+            "scripts/ps4/package_full.py",
+            "make_fixture_bundle.py",
+            "build-info.txt",
+            "SHA256SUMS.txt",
+            "create-fself",
+        ):
+            if needle not in full_text:
+                errors.append(f"{FULL_PACKAGE_BUILDER_REL} does not reference {needle}")
+    package_full = root / PACKAGE_FULL_SCRIPT_REL
+    if package_full.is_file():
+        package_text = package_full.read_text(encoding="utf-8")
+        for needle in (
+            "pkg_validate",
+            "pkg_extract",
+            "pkg_listentries",
+            "validate_asset_manifest.py",
+            "package-report.json",
+            "pkg.gp4",
+        ):
+            if needle not in package_text:
+                errors.append(f"{PACKAGE_FULL_SCRIPT_REL} does not reference {needle}")
 
     print(
         f"validate-workflow: checked {WORKFLOW_REL} "

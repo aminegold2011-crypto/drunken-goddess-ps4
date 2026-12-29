@@ -10,10 +10,13 @@ Source layout:
 | Path | Purpose |
 | --- | --- |
 | `src/core/telemetry.h`, `src/core/telemetry.cpp` | Telemetry service in `dg_core`: ring buffer, startup milestones, frame timing stats, memory counters, crash-safe append-only log file, `dg_core::Logger` hook, fatal-handler bridge |
+| `src/core/app_telemetry.h`, `src/core/app_telemetry.cpp` | `AppTelemetry` narrow app-init hook (s13): owns the `Telemetry` instance, lifetime-safe logger sink, stderr echo, fatal-handler ownership, milestone/frame/memory forwarders and idempotent shutdown |
 | `src/host/telemetry_demo_main.cpp` | `dg_telemetry_demo` deterministic host demo/report CLI |
-| `src/main.cpp` | Runtime skeleton wiring: default-on telemetry attached to the app logger, startup milestones, fatal hook, `--telemetry-file` / `--no-telemetry` |
-| `tests/test_telemetry.cpp` | Deterministic unit tests (fake clock, rollover, exact line format, file recovery, logger hook, thread safety, fatal handler) |
-| `tests/verify_telemetry.cmake` | End-to-end CTest check of `dg_telemetry_demo`, the fatal path and `drunken_goddess` telemetry flags |
+| `src/core/headless_host.h`, `src/core/headless_host.cpp` | Placeholder Boot -> Title -> Gameplay run plus `HeadlessObserver` lifecycle/frame callbacks used for milestone emission (s13) |
+| `src/host/headless_main.cpp` | `dg_headless_loop` CLI wired through `AppTelemetry`: emits all six startup milestones, FRAME_STATS and supports `--telemetry-file`, `--no-telemetry`, `--simulate-fatal` |
+| `src/main.cpp` | Runtime skeleton wiring through `AppTelemetry`: default-on telemetry attached to the app logger, startup milestones, fatal hook, `--telemetry-file` / `--no-telemetry` |
+| `tests/test_telemetry.cpp`, `tests/test_app_telemetry.cpp` | Deterministic unit tests (fake clock, rollover, exact line format, file recovery, logger hook, thread safety, fatal handler, AppTelemetry hook) |
+| `tests/verify_telemetry.cmake`, `tests/verify_headless_telemetry.cmake` | End-to-end CTest checks of `dg_telemetry_demo`, `drunken_goddess` flags, headless full-startup milestones and the platform fatal subprocess |
 
 All OS-specific calls go through `dg_platform` (d02): `resolveAppPaths`,
 `pathJoin`, `normalizePath`, `pathDirname`, `fileExists`, `createDirectories`,
@@ -133,13 +136,18 @@ by `over_budget` and can be updated when hardware runs validate them.
 | `InteractiveReady` | `interactive_ready` | 300 | 700 | `delta_ms` |
 | `StartupComplete` | `startup_complete` | 1500 | 3000 | total `t_ms` since `Telemetry` construction |
 
-`s07` ships the runtime skeleton, so the current app emits `process_start`,
-`platform_ready` (after `dg::platform::initialize`) and `startup_complete`.
-`package_ready`, `title_ready` and `interactive_ready` are emitted by
-`dg_telemetry_demo` and are ready for the package/boot/title/game-loop tasks
-to call when those phases exist. `milestone("custom_name")` records a
-sanitized custom mark that is never budget-checked. Every milestone flushes
-the on-disk log immediately.
+`drunken_goddess` still emits `process_start`, `platform_ready` (after
+`dg::platform::initialize`) and `startup_complete` because it loads no game
+content yet. `dg_headless_loop` (s13) emits the full six-stage sequence during
+its placeholder run: `process_start`, `platform_ready`, then `package_ready`
+on Boot entry, `title_ready` on Title entry, `interactive_ready` on Gameplay
+entry and `startup_complete` immediately after; `dg_telemetry_demo` emits all
+six deterministically. Real package/title/game-loop stages (r11/s12) call the
+same hook. `delta_ms` is the difference of the whole-millisecond `t_ms` values
+(`t_ms - previous t_ms`), so `delta_ms` always stays consistent with the
+integer fields checked by `telemetry_check.py`. `milestone("custom_name")`
+records a sanitized custom mark that is never budget-checked. Every milestone
+flushes the on-disk log immediately.
 
 ## 3. Crash-safe file and lifecycle
 
@@ -196,9 +204,12 @@ telemetry-generated records (milestones, frame stats, memory snapshots and
 (the Klog-visible stream) so milestones appear both in the on-disk
 `telemetry.log` and in serial/Klog captures. Do not route the echo sink back
 into a `Logger` that forwards to the same `Telemetry` instance (it would
-duplicate records). The hook sink holds a raw `this`; call
-`Logger::clear_sinks()` before destroying a `Telemetry` instance (the app does
-this during shutdown).
+duplicate records). The raw `Telemetry::attach_to_logger` / `log_sink()` hook
+holds a raw `this`, so direct users must call `Logger::clear_sinks()` before
+destroying a `Telemetry` instance. Applications should use `AppTelemetry`
+(section 5.1) instead: its logger sink shares a weak, mutex-guarded state that
+`AppTelemetry::shutdown()` neutralizes, so the logger may safely outlive the
+hook without `clear_sinks()`.
 
 ## 4. Fatal handler
 
@@ -217,7 +228,12 @@ platform fatal path fires:
    `dg::platform::fatalError` aborts as usual.
 
 Uninstall with `uninstall_fatal_handler()`; the `Telemetry` destructor also
-uninstalls it if still owned.
+uninstalls it if still owned. `AppTelemetry::initialize()` installs the handler
+(and refuses to start telemetry, returning `false`, when another instance
+already owns it); `AppTelemetry::shutdown()` uninstalls it before releasing the
+instance and is also called by the destructor. On the host,
+`dg_headless_loop --simulate-fatal` exercises the installed platform handler
+after a normal run and is verified by `executable.headless_telemetry_verify`.
 
 ## 5. CLI and demo
 
@@ -270,6 +286,61 @@ The demo uses a ring capacity of 8 so its stderr summary shows rollover
 (`ring_overwritten=7`). The memory values are scripted demo inputs, not a real
 allocator/GPU measurement; runtime integration should feed real counters into
 `set_memory_usage`/`add_memory_usage`.
+
+### 5.1 App telemetry hook and headless milestones (s13)
+
+`src/core/app_telemetry.h` is the narrow entry-point hook shared by
+`drunken_goddess`, `dg_headless_loop` and the future runtime shell (r11) / PS4
+entry point (s12). Initialize it as early as possible, before platform
+initialization, and shut it down last:
+
+```cpp
+#include "core/app_telemetry.h"
+
+auto logger = std::make_shared<dg::core::Logger>(dg::core::LogLevel::Info);
+const dg::core::LogSink stderr_sink = dg::core::make_stderr_sink();
+logger->add_sink(stderr_sink);  // normal app logs -> stderr / Klog
+
+dg::core::AppTelemetry telemetry;
+dg::core::AppTelemetryOptions options;
+options.enabled = cli_options.telemetry_enabled;    // --no-telemetry => false
+options.log_file_path = cli_options.telemetry_file; // empty => <logDir>/telemetry.log
+options.echo_sink = stderr_sink;                    // share one stderr mutex/sink
+std::string error;
+if (!telemetry.initialize(options, logger, &error)) {
+  // e.g. another Telemetry already owns the fatal handler; continue disabled
+}
+dg::core::set_default_logger(logger);
+telemetry.milestone(dg::core::StartupMilestone::ProcessStart);
+// ... dg::platform::initialize() ...
+telemetry.milestone(dg::core::StartupMilestone::PlatformReady);
+// ... package / title / gameplay setup ...
+telemetry.record_frame(frame_nanos);   // once per rendered frame
+telemetry.milestone(dg::core::StartupMilestone::StartupComplete);
+telemetry.log_frame_stats();
+telemetry.flush();
+telemetry.shutdown();  // also uninstalls fatal handler; destructor repeats safely
+```
+
+`AppTelemetryOptions` fields: `enabled` (default true), `log_file_path`
+(empty = default), `echo_to_stderr` (default true), `echo_sink` (optional
+explicit sink, overrides stderr echo), `install_fatal_handler` (default true)
+and `attach_logger` (default true). Forwarders mirror the s07 API:
+`milestone(StartupMilestone | name)`, `log(level, category, message)`,
+`record_frame(nanos)`, `log_frame_stats()`, `set_memory_usage()`,
+`add_memory_usage()`, `log_memory_snapshot()`, `flush()`; all are no-ops when
+disabled or after `shutdown()`. If the log file cannot be opened,
+`initialize()` still returns true and the app should log
+`telemetry.last_file_error()`.
+
+`dg_headless_loop` adds `--telemetry-file PATH` / `--telemetry-file=PATH`,
+`--no-telemetry` (conflicts with `--telemetry-file`, exit 2) and
+`--simulate-fatal` (test hook that calls `dg::platform::fatalError` after the
+run). `HeadlessOptions::observer` supplies `on_lifecycle` (first entry into
+Boot/Title/Gameplay) and `on_frame(tick_dt_seconds)`; the headless CLI maps
+them to `package_ready`, `title_ready`, `interactive_ready` +
+`startup_complete` and feeds simulated tick durations into frame stats. The
+same observer is available to r11 for real state transitions.
 
 ## 6. How c12 device log capture consumes it
 
