@@ -7,8 +7,11 @@ Runs every committed checker/test that works without original game files:
     parsing, Markdown report gate (required sections / minimum length / no
     unchecked boxes) and workflow validation;
   * Python checkers and self-tests under tools/ and scripts/;
-  * native C++ host test suites (CMake/CTest) for core, platform, dgpack,
-    renderer, audio, video, save and input when a C++ toolchain is available;
+  * native C++ host test suites (CMake/CTest) for all wave2/wave3 runtime
+    modules (core/boot, platform, dgpack/assets, render, audio, video, save,
+    input, text, story, gameplay, replay, avsync, ui and slice/runtime) under
+    both C++17 and C++20 when a C++ toolchain is available, including a CTest
+    module inventory check, plus the standalone module compatibility suites;
   * original-cache-dependent verifiers when the cache is present, otherwise
     each one is reported as SKIP with the exact missing prerequisite.
 
@@ -72,6 +75,20 @@ TASK_REQUIRED_HEADINGS = (
 HELPER_REQUIRED_HEADINGS = ("## Summary", "## Verification")
 UNCHECKED_RE = re.compile(r"(?m)^\s*-\s*\[ \]\s+")
 HEADING_RE = re.compile(r"(?m)^#{1,3}\s+\S")
+FAILURE_LINE_RE = re.compile(
+    r"\[\s*FAIL\s*\]|"
+    r"^\s*(?:FAIL|FAILED)\b|"
+    r":\s*(?:fatal\s+)?error\b|"
+    r"\bFAILED:|"
+    r"undefined reference|"
+    r"CMake Error|"
+    r"ninja: build stopped|"
+    r"The following tests FAILED|"
+    r"Traceback \(most recent call last\)|"
+    r"AssertionError|"
+    r"missing required",
+    re.IGNORECASE | re.MULTILINE,
+)
 
 
 @dataclass
@@ -906,11 +923,24 @@ def _find_cxx_compiler(include_msvc: bool = True) -> Optional[str]:
     return None
 
 
+def _load_host_test_inventory():
+    path = Path(__file__).resolve().parent / "host_test_inventory.py"
+    spec = importlib.util.spec_from_file_location("dg_host_test_inventory", path)
+    if spec is None or spec.loader is None:
+        raise RuntimeError(f"cannot load host test inventory helper: {path}")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
 def _cmake_suite(
     ctx: Context,
     suite: str,
     source_dir: Path,
     timeout: int = 900,
+    *,
+    cxx_standard: Optional[int] = None,
+    verify_inventory: bool = False,
 ) -> CheckResult:
     cmake, ctest, ninja = _find_cmake()
     if not cmake or not ctest:
@@ -933,13 +963,17 @@ def _cmake_suite(
         str(build_dir),
         "-DCMAKE_BUILD_TYPE=Release",
     ]
+    if cxx_standard is not None:
+        configure_cmd.append(f"-DDG_CXX_STANDARD={cxx_standard}")
+    if verify_inventory:
+        configure_cmd.append("-DDG_BUILD_TESTS=ON")
     if ninja:
         configure_cmd.extend(["-G", "Ninja"])
     start = time.perf_counter()
     outputs: List[str] = []
 
     rc, out, _ = _run_cmd(configure_cmd, ctx.root, timeout=timeout)
-    outputs.append(out)
+    outputs.append("=== configure ===\n" + out)
     if rc != 0:
         return CheckResult(
             "FAIL",
@@ -947,6 +981,23 @@ def _cmake_suite(
             time.perf_counter() - start,
             "\n".join(outputs),
         )
+
+    if verify_inventory and cxx_standard is not None:
+        inventory = _load_host_test_inventory()
+        cache = inventory.read_cmake_cache(build_dir)
+        configured_standard = cache.get("DG_CXX_STANDARD")
+        if configured_standard != str(cxx_standard):
+            outputs.append(
+                "=== inventory ===\n"
+                f"expected DG_CXX_STANDARD={cxx_standard}, "
+                f"CMakeCache has {configured_standard!r}"
+            )
+            return CheckResult(
+                "FAIL",
+                f"configured C++ standard mismatch (got {configured_standard!r})",
+                time.perf_counter() - start,
+                "\n".join(outputs),
+            )
 
     build_cmd = [
         cmake,
@@ -957,7 +1008,7 @@ def _cmake_suite(
         "--parallel",
     ]
     rc, out, _ = _run_cmd(build_cmd, ctx.root, timeout=timeout)
-    outputs.append(out)
+    outputs.append("=== build ===\n" + out)
     if rc != 0:
         return CheckResult(
             "FAIL",
@@ -975,17 +1026,81 @@ def _cmake_suite(
         "--output-on-failure",
     ]
     rc, out, _ = _run_cmd(ctest_cmd, ctx.root, timeout=timeout)
-    outputs.append(out)
-    elapsed = time.perf_counter() - start
+    outputs.append("=== ctest ===\n" + out)
     if rc != 0:
         return CheckResult(
-            "FAIL", f"ctest failed (exit {rc})", elapsed, "\n".join(outputs)
+            "FAIL",
+            f"ctest failed (exit {rc})",
+            time.perf_counter() - start,
+            "\n".join(outputs),
+        )
+    elapsed = time.perf_counter() - start
+    if verify_inventory:
+        if cxx_standard is None:
+            return CheckResult(
+                "FAIL",
+                "inventory check requires cxx_standard",
+                time.perf_counter() - start,
+                "\n".join(outputs),
+            )
+        inventory = _load_host_test_inventory()
+        list_cmd = [
+            ctest,
+            "--test-dir",
+            str(build_dir),
+            "-C",
+            "Release",
+            "-N",
+        ]
+        rc_list, list_out, _ = _run_cmd(list_cmd, ctx.root, timeout=120)
+        outputs.append("=== inventory ===\n" + list_out)
+        if rc_list != 0:
+            return CheckResult(
+                "FAIL",
+                f"ctest -N failed (exit {rc_list})",
+                time.perf_counter() - start,
+                "\n".join(outputs),
+            )
+        names = inventory.parse_ctest_names(list_out)
+        missing = inventory.missing_required_tests(names)
+        if missing:
+            missing_modules = ", ".join(inventory.missing_modules(names)) or "unknown"
+            outputs.append("missing required CTest(s): " + ", ".join(missing))
+            return CheckResult(
+                "FAIL",
+                f"missing {len(missing)} required CTest(s) (modules: {missing_modules})",
+                time.perf_counter() - start,
+                "\n".join(outputs),
+            )
+        detail = (
+            f"{detail_ctest(out)} "
+            f"[C++{cxx_standard}, {len(inventory.REQUIRED_MODULE_TESTS)} modules, "
+            f"{len(names)} registered]"
+        )
+        return CheckResult(
+            "PASS", detail, time.perf_counter() - start, "\n".join(outputs)
         )
     return CheckResult("PASS", detail_ctest(out), elapsed, "\n".join(outputs))
 
 
 def check_cpp_top_level(ctx: Context) -> CheckResult:
-    return _cmake_suite(ctx, "top", ctx.root)
+    return _cmake_suite(
+        ctx,
+        "top",
+        ctx.root,
+        cxx_standard=20,
+        verify_inventory=True,
+    )
+
+
+def check_cpp_top_level_cxx17(ctx: Context) -> CheckResult:
+    return _cmake_suite(
+        ctx,
+        "top-cxx17",
+        ctx.root,
+        cxx_standard=17,
+        verify_inventory=True,
+    )
 
 
 def check_cpp_audio(ctx: Context) -> CheckResult:
@@ -1073,7 +1188,8 @@ def build_checks() -> List[Check]:
         Check("video-repak-crosscheck", "original", "verify_with_repak.py (needs repak + originals)", check_video_repak_crosscheck),
         Check("opengnm-evaluate", "original", "evaluate_opengnm.py static evaluation (needs third-party clones)", check_opengnm_evaluate),
         # Native C++ host suites
-        Check("cpp-top-level-tests", "native", "CMake/CTest top-level: core, platform, dgpack, renderer", check_cpp_top_level),
+        Check("cpp-top-level-tests", "native", "CMake/CTest root all modules (C++20, inventory verified)", check_cpp_top_level),
+        Check("cpp-top-level-tests-cxx17", "native", "CMake/CTest root all modules (C++17, inventory verified)", check_cpp_top_level_cxx17),
         Check("cpp-audio-tests", "native", "CMake/CTest src/audio mixer + WAV tests", check_cpp_audio),
         Check("cpp-video-tests", "native", "CMake/CTest tests/video DGFV codec tests", check_cpp_video),
         Check("cpp-save-tests", "native", "tools/save/run_host_tests.py persistence tests", check_cpp_save),
@@ -1102,10 +1218,13 @@ def _print_failure_excerpt(output: str, indent: str = "    ", max_lines: int = 8
         return
     interesting: set[int] = set()
     for i, line in enumerate(lines):
-        if "[ FAIL ]" in line or "FAILED:" in line or "error:" in line.lower():
-            interesting.update(range(i, min(len(lines), i + 3)))
+        if FAILURE_LINE_RE.search(line):
+            interesting.update(range(max(0, i - 1), min(len(lines), i + 4)))
         if "The following tests FAILED" in line:
-            interesting.update(range(i, min(len(lines), i + 8)))
+            interesting.update(range(i, min(len(lines), i + 10)))
+        if line.startswith("===") and line.endswith("==="):
+            # Keep stage banners visible when a failed check concatenated output.
+            interesting.add(i)
     tail = range(max(0, len(lines) - 25), len(lines))
     chosen = sorted(interesting | set(tail))[-max_lines:]
     omitted = 0

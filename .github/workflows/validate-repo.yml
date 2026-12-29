@@ -26,7 +26,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Run validate_repo.py (static + Python + native C++)
+      - name: Run validate_repo.py (static + Python + native C++17/C++20)
         run: |
           set -euo pipefail
           python3 --version
