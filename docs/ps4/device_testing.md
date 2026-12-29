@@ -1,8 +1,9 @@
 # PS4 hardware bring-up, testing and telemetry runbook
 
-Status: **c12 workflow baseline, hardened by `q06`; offline-verified only (no physical PS4
-executed any step yet).** All scripts/selftests pass on the host; every console action below is
-marked **PENDING** until run on a real test kit.
+Status: **c12 workflow baseline, hardened by `q06` and `s15`; offline-verified only (no physical
+PS4 executed any step yet).** All scripts/selftests pass on the host, including the standalone
+`dg_ps4_probe` payload, offline runner and tests; every console action below is marked
+**PENDING** until run on a real test kit.
 
 Companion files:
 
@@ -156,7 +157,8 @@ requires `process_start`, `platform_ready`, `startup_complete`.
 | DualShock 4 input | Host tests + OpenOrbis compile/link smoke (`docs/input_ps4_hookup.md`); root CMake wiring pending | **PENDING**: wire into PS4 ELF, physical mapping/deadzone test |
 | Saves | Host save store/tests; PS4 roots `/data/DGR-PS4` and legacy `/data/drunken-goddess-reflux`; `sceSaveData` mount details unknown | **PENDING**: PS4 save path round-trip/recovery test |
 | Console CLI commands | Host CTests for `--version`, `--help`, `--self-test`, `--telemetry-file`, `--no-telemetry`, `--log-file` | **PENDING**: run on console |
-| Capture/cleanup helpers | All helpers + dry-run + verify + workflow offline-tested (77/77 selftests) | **PENDING**: execute on console |
+| Standalone device probe (`dg_ps4_probe`) | Host offline mode + fakes + tests; PS4 device backends compiled when targeting Orbis; registered in cross-compile matrix (s15); `probe_run.py` offline/plan/parse/ingest/selftest | **PENDING**: build ELF, deploy, run `--mode device`, capture Klog + screenshot |
+| Capture/cleanup helpers | All helpers + dry-run + verify + workflow offline-tested (90/90 selftests) | **PENDING**: execute on console |
 
 ## 3. Pre-flight checklist (offline workstation + console services)
 
@@ -170,7 +172,7 @@ before touching the console:
 | Firmware version, exploit entry, GoldHEN version/build, PayLoader ELF support recorded | TODO |
 | User agrees unsigned homebrew may crash; recovery/power-cycle procedure confirmed | TODO |
 | Python 3.9+ on LAN workstation (`python --version`) | TODO |
-| `python scripts/ps4/device/selftest.py` passes (77/77 expected; optional sanity check) | TODO |
+| `python scripts/ps4/device/selftest.py` passes (90/90 expected; optional sanity check) | TODO |
 | CI artifact downloaded and SHA-256 matches `SHA256SUMS.txt` / CI log | TODO |
 | Evidence directory outside git (e.g. `C:\dgps4-cache\device-evidence\<run-id>\`) prepared | TODO |
 | GoldHEN loaded at XMB; FTP 2121, PayLoader 9090, Klog 3232 reachable as planned | TODO |
@@ -563,7 +565,8 @@ exit codes: [`scripts/ps4/device/README.md`](../../scripts/ps4/device/README.md)
 | `telemetry_check.py` | `FILE`, `--full-startup`, `--require-milestone NAME`, `--strict-frames`, `--memory-cap-mib N`, `--json` | offline telemetry/Klog validator; last-session scope; exit 0/2 |
 | `evidence_manifest.py` | `DIR`, `--out`, `--run-id`, `--note`, `--verify`, `--dry-run`, `--json` | SHA-256 manifest; verify exits 2 on mismatch/missing/extra; excludes root control files |
 | `device_run.py` | `plan`, `init-run`, `evaluate`, `signoff` | workflow orchestration/evaluation; never touches network; see README |
-| `selftest.py` | none | loopback mock integration + dry-run + workflow tests (77 checks) |
+| `probe_run.py` | `offline`, `plan`, `parse`, `ingest`, `selftest` | `dg_ps4_probe` host offline runner, dry-run hardware plan, strict device-only evidence parse/ingest; no network |
+| `selftest.py` | none | loopback mock integration + dry-run + workflow + probe tests (90 checks) |
 
 Credential handling for named FTP login: pass `--user USER` (or set `PS4_FTP_USER`) and provide
 the password through the env variable named by `--password-env` (default `PS4_FTP_PASS`) or pass
@@ -636,6 +639,10 @@ hardware validation (all **PENDING**, no PS4 was contacted for q06):
 12. Clean up `/data/pkg/<pkg>` / staging, restore XMB, record `cleanup: RESULT PASS`; create
     manifest, verify, evaluate and render strict sign-off; update
     [`docs/ps4/release_signoff.md`](release_signoff.md) with verified run evidence.
+13. Build `dg_ps4_probe.elf` from the PS4 cross-compile matrix (CI/pinned OpenOrbis v0.5.4),
+    deploy it through the confirmed launch route and execute the standalone probe runbook in
+    section 12; capture Klog evidence and a VideoOut screenshot, ingest with
+    `probe_run.py ingest`, then evaluate. **PENDING** on real hardware.
 
 Open questions for the user: exact model/firmware/exploit/recovery; exact GoldHEN build and
 ports/auth; launch format (PKG vs ELF payload); ps4debug/UART availability; where captures/raw
@@ -644,14 +651,19 @@ menu labels.
 
 ## 11. Offline verification (q06)
 
-* `python scripts/ps4/device/selftest.py` passes **77/77** checks on Windows Python 3.12.10
+* `python scripts/ps4/device/selftest.py` passes **90/90** checks on Windows Python 3.12.10
   against loopback mock FTP/TCP/HTTP/Klog/ps4debug servers, covering: existing live protocol
   tests plus FTP `rm`/`rmdir` cleanup (non-empty directory rejected, delete file, remove empty
   directory), `--dry-run` for all five network helpers, manifest `--verify`
   (ok/extra/mismatch/control files), `telemetry_check.py` (full/skeleton/strict-frames/
-  multi-session/fatal/budget/memory), and `device_run.py` (`plan` determinism/artifact validation,
+  multi-session/fatal/budget/memory), `device_run.py` (`plan` determinism/artifact validation,
   `init-run` dry-run/overwrite, `evaluate` pending exit 3/pass exit 0/failure exit 2/tamper
-  exit 2, `signoff` strict exits).
+  exit 2, `signoff` strict exits), and `probe_run.py` (`selftest`, deterministic dry-run plan,
+  strict parse of device pass/fail/Klog-prefixed logs, host offline/refusal rejection,
+  ingest refusal for non-evidence, and ingested evidence evaluated by `device_run.py`).
+* `python scripts/ps4/device/probe_run.py selftest` passes 18/18 synthetic checks with no host
+  binary; `probe_run.py offline --probe <host dg_ps4_probe>` passes 18/18 checks against a
+  host-built binary. Both are offline-only and never open a socket.
 * Dry-run output for every helper plus `device_run.py plan`/`init-run`/`evaluate`/`signoff` is
   captured in `reports/evidence/q06_dryrun.txt` (reproducible offline; no sockets opened).
 * `tools/ci/validate_repo.py` (including its `device-helper-selftest` check) passes on the q06
@@ -659,6 +671,148 @@ menu labels.
 * No physical PS4 was contacted, no payload was sent to hardware, and no console
   firmware/GoldHEN/package behaviour was observed in this task. Public facts were checked via
   the public URLs below and dated 2026-12-29.
+
+## 12. Standalone device validation probe (`dg_ps4_probe`, s15)
+
+Status: **OFFLINE-VERIFIED on host; PS4 on-console execution PENDING.** No PS4 was contacted
+for s15. The payload (`src/probe/`), host tests (`tests/probe/`), offline runner
+(`scripts/ps4/device/probe_run.py`) and CI cross-compile registration are committed; the PS4
+ELF has not been built or run on hardware in this task.
+
+`dg_ps4_probe` is a standalone PS4 payload executable that exercises three device backends and
+then proves teardown, printing only marker-safe `probe:` lines in offline mode and canonical
+device evidence lines in PS4 device mode:
+
+* audio: `Ps4AudioRuntime` opens 48 kHz stereo `sceAudioOut` with a generated tone callback,
+  checks progress/format/errors and closes;
+* pad: `dg_input` session polls a DS4 (scePad + UserService) through the integration layer,
+  checks Cross/Circle mapping and closes without leaking UserService;
+* video: `Ps4OrbisVideoOutDevice` + `Ps4VideoOutUploader` allocates 1280x720 triple-buffered
+  memory, uploads 4 frames, submits/completes flips, verifies scanout pixels and tears down;
+* cleanup: confirms audio/pad/video resources were released.
+
+Host builds compile `ps4_probe_host_fakes.cpp`, print fakes-only `probe: offline ...` lines,
+and refuse `--mode device` with exit `2` (`probe: RESULT FAIL
+reason=device-backends-unavailable`). Neither host offline output nor the host refusal is
+hardware evidence: `probe_run.py parse` exits `3` and `probe_run.py ingest` refuses to write
+anything (`classification` is `offline-non-evidence` or `device-refused-non-evidence`).
+
+### 12.1 Test matrix
+
+| ID | Scope | Check | Expected evidence | Hardware |
+| --- | --- | --- | --- | --- |
+| T0 | host | `dg_ps4_probe --mode offline` (and `--json`) | exit 0; `probe: schema=dgps4.probe.v1`; 4 offline checks PASS; `probe: RESULT PASS`; no `audio:`/`pad:`/`video:`/`cleanup:` device triggers; deterministic bytes | NOT REQUIRED |
+| T1 | host | `dg_ps4_probe --mode offline --skip-video --json` | exit 0; `skip_video=true`; video check `skipped=true,executed=false`; other checks PASS | NOT REQUIRED |
+| T2 | host | `dg_ps4_probe --mode device` | exit 2; `device_backends=0`; `probe: RESULT FAIL reason=device-backends-unavailable`; no device markers, no fabricated pass | NOT REQUIRED |
+| T3 | host | `probe_run.py selftest` and `scripts/ps4/device/selftest.py` | `probe_run.py`: 18/18; device selftest: 90/90; no sockets | NOT REQUIRED |
+| T4 | host/CI | `ctest -R dg_ps4_probe_tests` + `host_test_inventory.py` | CTest pass; probe module registered; CI cross-compile builds `dg_ps4_probe.elf` and audits stub libs | NOT REQUIRED |
+| D1 | PS4 | AudioOut 48 kHz stereo tone + teardown | `audio: open=true running=true sampleRate=48000 channels=2 deviceErrors=0 callbacks=... blocks_submitted=... frames_rendered=... device_errors=0 media_frames=...` | **PENDING** |
+| D2 | PS4 | scePad/UserService session + DS4 mapping | `pad: RESULT PASS mapping=automated physical_mapping=manual polls=3 fresh_frames=3 ...` plus the manual DS4 mapping checklist in section 5.5 | **PENDING** |
+| D3 | PS4 | 720p VideoOut upload/flip/pixel check + capture | `video: RESULT PASS width=1280 height=720 uploads=4 uploaded_frames=4 upload_failures=0 ...` and a valid `captures/video*.png|jpg` screenshot | **PENDING** |
+| D4 | PS4 | Resource teardown | `cleanup: RESULT PASS audio_closed=1 pad_closed=1 video_closed=1` | **PENDING** |
+| D5 | PS4 | Overall device probe result | `probe: mode=device platform=ps4-orbis device_backends=1 skip_video=0` and `probe: RESULT PASS` | **PENDING** |
+
+Device-mode pass markers use `upload_failures=0` (not `failed_uploads`) so the generic
+`video:.*failed` failure pattern in `device_run.py` cannot misclassify a passing video line.
+
+### 12.2 Host verification and dry-run plan (offline, no console)
+
+```powershell
+# Host build (from a configured DG_BUILD_TESTS=ON build directory, e.g. build\host)
+cmake --build build\host --target dg_ps4_probe dg_ps4_probe_tests --parallel
+ctest --test-dir build\host -R dg_ps4_probe_tests --output-on-failure
+python tools\ci\host_test_inventory.py --build-dir build\host --cxx-standard 17
+
+# Host offline contract checks (no sockets; host output is NOT hardware evidence)
+python scripts\ps4\device\probe_run.py selftest
+python scripts\ps4\device\probe_run.py offline --probe build\host\bin\dg_ps4_probe.exe --json
+python scripts\ps4\device\selftest.py
+
+# Deterministic hardware runbook plan (network-free; validates ELF magic + SHA-256 if given)
+$RunId = "probe-" + (Get-Date -Format "yyyyMMdd-HHmmss")
+$RunDir = "C:\dgps4-cache\device-evidence\$RunId"
+python scripts\ps4\device\probe_run.py plan 192.0.2.10 --run-id $RunId --run-dir $RunDir --json
+python scripts\ps4\device\probe_run.py plan 192.0.2.10 --run-id $RunId --run-dir $RunDir `
+  --elf build\ps4-cross\bin\dg_ps4_probe.elf --out "$RunDir\probe_plan.json"
+```
+
+The PS4 `dg_ps4_probe.elf` comes from the pinned OpenOrbis v0.5.4 cross-compile matrix
+(`scripts/ps4/ci/build-ps4-cross-compile.sh`, target `dg_ps4_probe`), which also audits its
+`DT_NEEDED` stub libraries (`libkernel.so`, `libSceAudioOut.so`, `libSceUserService.so`,
+`libScePad.so`, `libSceVideoOut.so`, `libSceGnmDriver.so`). If no local toolchain is installed,
+run the PS4 CI workflow or set `OO_PS4_TOOLCHAIN`/`OPENORBIS_ROOT` and rerun the cross-compile
+script; do not fabricate the ELF.
+
+### 12.3 On-console runbook (PENDING on real hardware)
+
+Complete section 1 CONFIRM items first, then run the generated step list from
+`probe_run.py plan` (it never opens a socket). The equivalent exact commands with the
+documentation IP are:
+
+```powershell
+$PS4 = "192.0.2.10"                 # CONFIRM real console LAN IP
+$RunId = "probe-20261229-120000"    # substitute actual run id
+$RunDir = "C:\dgps4-cache\device-evidence\$RunId"
+$Elf = "build\ps4-cross\bin\dg_ps4_probe.elf"
+
+# 0. Pre-flight: reachability, loader status, artifact check, run directory
+python scripts\ps4\device\ps4_probe.py $PS4 --ports 2121,9090,3232 --json
+python scripts\ps4\device\ps4_payload.py $PS4 --port 9090 --status --mode http --json
+python scripts\ps4\device\device_run.py plan $PS4 --run-id $RunId --elf $Elf --json
+python scripts\ps4\device\device_run.py init-run $RunDir --run-id $RunId --host $PS4
+
+# 1. Deploy the ELF over FTP (confirm the launch route accepts ELF payloads)
+python scripts\ps4\device\ps4_ftp.py put $PS4 $Elf /data/dg_probe/dg_ps4_probe.elf --anonymous --makedirs --json
+
+# 2. Start Klog capture in a second terminal BEFORE launching the probe
+python scripts\ps4\device\ps4_log_capture.py $PS4 --port 3232 `
+  --out "$RunDir\logs\klog_probe.log" --seconds 30 --json
+
+# 3. Launch the probe (`--mode device` is the default on a PS4 payload build).
+#    Raw TCP send is one candidate route; confirm loader framing first and never double-send.
+python scripts\ps4\device\ps4_payload.py $PS4 $Elf --port 9090 --mode tcp --framing raw --json
+
+# 4. Capture a screenshot of the probe's 720p test frame (Share screenshot or capture card),
+#    pull it over FTP and rename it to captures\video.png (or .jpg).
+python scripts\ps4\device\ps4_ftp.py pull-latest $PS4 --dest "$RunDir\captures" --kind photo --anonymous --json
+#    rename the downloaded file to "$RunDir\captures\video.png"
+
+# 5. Parse/classify the captured Klog, then ingest genuine device output as logs\probe.log
+python scripts\ps4\device\probe_run.py parse "$RunDir\logs\klog_probe.log" --json
+python scripts\ps4\device\probe_run.py ingest "$RunDir\logs\klog_probe.log" --run-dir $RunDir --json
+
+# 6. Hash evidence, evaluate, render strict sign-off (other subsystems remain pending,
+#    so strict sign-off is expected to exit 3 until they are separately validated)
+python scripts\ps4\device\evidence_manifest.py $RunDir --run-id $RunId --note "dg_ps4_probe $RunId"
+python scripts\ps4\device\device_run.py evaluate $RunDir --json
+python scripts\ps4\device\device_run.py signoff $RunDir --out "$RunDir\signoff.md" --strict
+
+# 7. Cleanup staging files and leave the console at XMB
+python scripts\ps4\device\ps4_ftp.py rm $PS4 /data/dg_probe/dg_ps4_probe.elf --anonymous --json
+python scripts\ps4\device\ps4_ftp.py rmdir $PS4 /data/dg_probe --anonymous --json
+```
+
+Expected console evidence (all **PENDING** until observed):
+
+```text
+probe: schema=dgps4.probe.v1
+probe: mode=device platform=ps4-orbis device_backends=1 skip_video=0
+audio: open=true running=true sampleRate=48000 channels=2 deviceErrors=0 callbacks=... blocks_submitted=... frames_rendered=... device_errors=0 media_frames=...
+pad: RESULT PASS mapping=automated physical_mapping=manual polls=3 fresh_frames=3 ...
+video: RESULT PASS width=1280 height=720 uploads=4 uploaded_frames=4 upload_failures=0 ...
+cleanup: RESULT PASS audio_closed=1 pad_closed=1 video_closed=1
+probe: RESULT PASS
+```
+
+`probe_run.py parse` exits `0` only for `hardware-pass` (`mode=device`,
+`device_backends=true`, non-host platform, internally consistent pass markers); `2` for
+`hardware-fail` or invalid/tampered reports; `3` for host offline/refusal output. `ingest` only
+writes canonical probe lines to `<run-dir>/logs/probe.log` for genuine hardware evidence and
+returns `0`/`2`/`3` matching pass/fail/non-evidence. Video evidence additionally requires a valid
+`captures/video*.png|jpg`; `pad: RESULT PASS` covers automated mapping only, so complete the
+manual physical DS4 mapping checklist in section 5.5 before treating the pad subsystem as fully
+signed off. Record the probe result and raw evidence hashes in the task report only after a real
+console run; do not mark section 12 hardware rows PASS from host output.
 
 ## Public references
 

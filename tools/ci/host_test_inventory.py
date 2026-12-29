@@ -165,6 +165,7 @@ REQUIRED_MODULE_TESTS: Dict[str, Tuple[str, ...]] = {
         "dg_regression_cli_e2e",
     ),
     "avsync": ("dg_avsync_tests",),
+    "probe": ("dg_ps4_probe_tests",),
     "settings_ui": ("dg_settings_ui_tests",),
     "ps4_app": ("dg_ps4_app_tests",),
     "runtime": (

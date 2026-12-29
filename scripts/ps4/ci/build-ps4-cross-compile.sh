@@ -18,7 +18,8 @@
 #   platform, assets, text, audio, input, save, video, core, core state,
 #   boot sequence, story, render, avsync, replay, ui, slice, gameplay data,
 #   gameplay rules, bar rules, runtime (drunken_goddess / dg_headless_loop /
-#   dg_vertical_slice), replay CLI (dg_replay) and telemetry demo.
+#   dg_vertical_slice), replay CLI (dg_replay), telemetry demo and the
+#   standalone device validation probe (dg_ps4_probe).
 #
 # CMake configuration:
 #   - CMAKE_TOOLCHAIN_FILE=cmake/toolchains/ps4.cmake, CMAKE_BUILD_TYPE=Release
@@ -252,6 +253,7 @@ dg_headless_loop|runtime|executable|dg_headless_loop.elf
 dg_replay_cli|replay|executable|dg_replay.elf
 dg_telemetry_demo|telemetry|executable|dg_telemetry_demo.elf
 dg_vertical_slice|runtime|executable|dg_vertical_slice.elf
+dg_ps4_probe|probe|executable|dg_ps4_probe.elf
 "
 
 printf 'target\tmodule\tkind\toutput\tstatus\trc\twarnings\terrors\tobjects\tbytes\tlog\n' > "$RESULTS_TSV"
