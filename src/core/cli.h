@@ -19,6 +19,11 @@ struct CliOptions {
   CliAction action = CliAction::Run;
   LogLevel log_level = LogLevel::Info;
   std::string log_file;
+  // Runtime telemetry (task s07) is enabled by default and appends to
+  // <logDir>/telemetry.log; --telemetry-file overrides the path and
+  // --no-telemetry disables the on-disk telemetry log.
+  bool telemetry_enabled = true;
+  std::string telemetry_file;
   bool verbose = false;
   std::vector<std::string> passthrough;
 };

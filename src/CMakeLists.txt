@@ -3,6 +3,7 @@ add_library(dg_core STATIC
   core/log.cpp
   core/cli.cpp
   core/selftest.cpp
+  core/telemetry.cpp
 )
 add_library(dg::core ALIAS dg_core)
 
@@ -16,7 +17,11 @@ target_compile_definitions(dg_core PUBLIC
 if(DG_TARGET_PS4)
   target_compile_definitions(dg_core PUBLIC DG_TARGET_PS4=1)
 endif()
-target_link_libraries(dg_core PUBLIC dg_warnings)
+if(WIN32)
+  target_compile_definitions(dg_core PRIVATE _CRT_SECURE_NO_WARNINGS)
+endif()
+# Telemetry uses d02 paths/threading/timer primitives.
+target_link_libraries(dg_core PUBLIC dg_warnings dg_platform)
 
 add_executable(drunken_goddess main.cpp)
 target_link_libraries(drunken_goddess PRIVATE dg_core)
@@ -46,3 +51,9 @@ target_link_libraries(dg_core_state PRIVATE dg_warnings)
 
 add_executable(dg_headless_loop host/headless_main.cpp)
 target_link_libraries(dg_headless_loop PRIVATE dg_core_state)
+
+add_executable(dg_telemetry_demo host/telemetry_demo_main.cpp)
+target_link_libraries(dg_telemetry_demo PRIVATE dg_core)
+if(NOT DG_TARGET_PS4)
+  install(TARGETS dg_telemetry_demo RUNTIME DESTINATION bin)
+endif()
