@@ -8,7 +8,9 @@ The wrapper is a single stdlib-only Python 3.10+ script:
 
 - `tools/ue5/extract_original.py` — pinned tool fetcher, checksum/version reporter, package/chunk
   lister, loose-file extractor, raw IoStore chunk extractor, and Zen→legacy cooked-asset converter.
-- `tools/ue5/manifests/inventory.json` — committed small summary of packages/chunks (5,962 bytes).
+- `tools/ue5/table_probe.py` - stdlib-only DataTable/StringTable/LocalizeTextData probe over the
+  legacy extraction; writes the bounded manifest `analysis/gameplay/tables.json`.
+- `tools/ue5/manifests/inventory.json` - committed small summary of packages/chunks (5,962 bytes).
 - `tools/ue5/manifests/tools.json` — committed tool versions/checksums and original file hashes
   (5,587 bytes).
 
@@ -77,6 +79,27 @@ Global options go **before** the subcommand: `--original DIR`, `--tools-dir DIR`
 Every extraction writes `manifest.tsv` (`path<TAB>size<TAB>sha256`, sorted, UTF-8) in its output
 directory. Extraction commands refuse a non-empty output directory unless `--force` is passed, and
 always refuse output paths inside `repo/`.
+
+## DataTable / StringTable probe (`tools/ue5/table_probe.py`)
+
+`table_probe.py` reads the legacy extraction (`extract-cooked` output, UE5_5 `--version UE5_5`
+or default UE5_7 both supported) directly with the Python standard library and writes a small
+deterministic manifest (no original game files or host absolute paths):
+
+```powershell
+python tools\ue5\table_probe.py `
+  --extracted-dir C:\dgps4-cache\extracted\ue5\legacy `
+  --out analysis\gameplay\tables.json --strict
+```
+
+It decodes every `DataTable` export (row struct, 20/1,181/183 rows, byte-exact payload checks),
+every custom `/Script/LocalizeSystem` `LocalizeTextData` asset (17 assets, 1,447 entries x 15
+languages), searches all 4,201 packages for `StringTable`/`ST_*` evidence (none found), records
+filename lookalikes and package/payload references, optionally scans the legacy `.pak` via
+`pak_legacy_parser.py`, and cross-checks against `analysis/gameplay/asset_probe.json` (a07).
+Use `--dump-dir <dir outside repo>` for full decoded rows/entries; `tables.json` only stores
+bounded samples. Current output: 156,027 bytes, SHA-256
+`296808a0c4ac12653dbfbb6d71563c12d349227921d3ddfb6b61fdd1c493f8af`.
 
 ## Tool evaluation and pinned versions
 
