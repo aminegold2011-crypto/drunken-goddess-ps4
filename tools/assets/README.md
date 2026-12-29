@@ -62,3 +62,13 @@ with:
 ```sh
 python3 tests/assets/test_build_manifest.py -v
 ```
+
+## Flipbook animation atlases (`convert_flipbooks.py`, x09)
+
+`tools/assets/convert_flipbooks.py` converts the 74 e05 Paper2D flipbook WebPs
+into runtime RGBA8 atlas pages, `dg.anim-flipbook/1` descriptors and a
+`dg.asset-fragment/1` fragment (committed metadata in `analysis/flipbooks/`,
+payloads in `C:\dgps4-cache\analysis\flipbooks\`). See
+[`docs/formats/flipbook_animation.md`](../../docs/formats/flipbook_animation.md)
+and `analysis/flipbooks/README.md`; tests are in
+`tests/assets/test_convert_flipbooks.py` (requires Pillow for WebP cases).
