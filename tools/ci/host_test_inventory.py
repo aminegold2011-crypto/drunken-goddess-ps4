@@ -142,6 +142,7 @@ REQUIRED_MODULE_TESTS: Dict[str, Tuple[str, ...]] = {
         "gameplay.json",
         "gameplay.loader",
         "gameplay.rules",
+        "gameplay.session_controller",
         "gameplay.scoring",
         "gameplay.scoring_ui",
         "gameplay.search_runtime",

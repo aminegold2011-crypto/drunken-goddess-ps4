@@ -95,3 +95,28 @@ if(TARGET dg_core_state AND TARGET dg_video AND TARGET dg_render
 else()
   message(STATUS "dg_fam_runtime skipped: root runtime dependencies are not all defined")
 endif()
+
+# r15 main-game session controller (b05 states on the d08 StateMachine; links
+# dg_core_state + dg_bar_rules from src/CMakeLists.txt and dg_scoring above).
+if(TARGET dg_core_state AND TARGET dg_bar_rules AND TARGET dg_scoring)
+  add_library(dg_gameplay_session STATIC
+    main_game_session.cpp
+  )
+  add_library(dg::gameplay::session ALIAS dg_gameplay_session)
+  target_include_directories(dg_gameplay_session PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/..")
+  target_compile_features(dg_gameplay_session PUBLIC cxx_std_17)
+  set_target_properties(dg_gameplay_session PROPERTIES CXX_EXTENSIONS OFF)
+  target_link_libraries(dg_gameplay_session
+    PUBLIC
+      dg_core_state
+      dg_bar_rules
+      dg_scoring
+    PRIVATE
+      dg_warnings
+  )
+
+  if(NOT DG_TARGET_PS4)
+    add_executable(dg_gameplay_session_trace main_game_trace_main.cpp)
+    target_link_libraries(dg_gameplay_session_trace PRIVATE dg_gameplay_session dg_warnings)
+  endif()
+endif()
