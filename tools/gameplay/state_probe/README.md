@@ -44,6 +44,12 @@ dotnet run --project tools\gameplay\state_probe -c Release --no-build -- `
 # Dump native class/enum shapes from the .usmap (regex filter, case-insensitive)
 dotnet run --project tools\gameplay\state_probe -c Release --no-build -- `
   --dump-mappings "BCS_.*(State|MainGame|Phase|Progress|Save)"
+
+# Scan every Bacchus/** .uasset/.umap NameMap for a regex (b16; no Kismet load)
+dotnet run --project tools\gameplay\state_probe -c Release --no-build -- `
+  --mappings "C:\Users\RDP\AppData\Local\Temp\dgps4_b05_state_probe.usmap" `
+  --scan-refs "GA_MainGameState_|WB_CoinFlip|CoinFlip\.Finish|FixResult" `
+  --out "$env:TEMP\scan_refs_states.json"
 ```
 
 Options (`Program.cs` `PrintUsage`):
@@ -58,6 +64,7 @@ Options (`Program.cs` `PrintUsage`):
 | `--assets <spec>` | Package paths relative to `Content/`, `;`/`,`-separated, or `@list.txt` |
 | `--no-kismet` | Skip Kismet bytecode disassembly |
 | `--dump-mappings <regex>` | Print matching `.usmap` structs/enums and exit |
+| `--scan-refs <regex>` | Scan NameMaps of all `Bacchus/**` `.uasset`/`.umap` packages (3672 in b16) for the regex; writes schema `dgps4.scan_refs/1` (`packages_scanned`, `packages_failed`, `matching_packages`, `matches[{file, matched_names, matched_imports, matched_exports}]`) and exits. Matching is against the package NameMap only; `matched_imports`/`matched_exports` are best-effort placeholders (empty) and NameMap hits can include local names, so absence of a class name in all other packages is reliable negative evidence for static Blueprint package references, while a hit outside the definition package still needs package-level confirmation. |
 
 ## Output (`schema: "dgps4.state_probe/1"`)
 
@@ -100,6 +107,10 @@ Per loaded asset (`assets[]`):
   are not available from cooked assets and remain unobserved.
 - Oodle decompression is provided by CUE4Parse/OodleUE from NuGet; the Oodle
   DLL path used by `data_asset_census.py` is not needed here.
+- `--scan-refs` only reads package NameMaps (fast, no Kismet load) and reports
+  `schema: dgps4.scan_refs/1`. It is a negative-reference check, not a call
+  graph: a name present in a package NameMap does not prove a call edge, and
+  native references or dynamically loaded paths may not appear at all.
 
 ## b05 probe runs (evidence provenance)
 
@@ -120,3 +131,23 @@ All runs loaded every requested package with 0 errors: 32/32, 5/5, 34/34,
 run for Kismet analysis). How the
 evidence maps onto states and transitions is documented in
 `docs/gameplay/state_machine.md` and `analysis/gameplay/state_machine.json`.
+
+## b16 probe runs (follow-up evidence)
+
+All outputs written to
+`C:\Users\RDP\AppData\Local\Temp\opencode\b16\` (not committed):
+
+| Output | Scope | Bytes | SHA-256 |
+| --- | --- | --- | --- |
+| `b16_state_probe_k.json` (Kismet) | 12 assets (SelectedGlassBoth, BustPlayer, CoinFlip, SelectGlassBartender, 1stCheers, CustomDeck, ReduceAlcohol, BustBoth, Ending, Ending_01, Ending_02, Start), 12/12 loaded, 0 errors | 588,218 | `a469a611d122b0b3dd256f02389d51668e96e783dec082569032eda5436dbb55` |
+| `probe_bpdrinker.json` (Kismet) | 2 assets (`BP_Drinker_Player`, `DA_LevelLook_L4`), 2/2 loaded, 0 errors | 51,729 | `e4f2663bb50c508429a9a3480fd3efe92a010af387703238e728066179521b29` |
+| `scan_refs_states.json` (`--scan-refs`) | 3672 scanned, 0 failed, 32 matching packages | 17,765 | `5805ee841bb984e7ab228a837a18be1ba944827d0a8e77ee2831d740da059209` |
+| `scan_refs_coinflip.json` (`--scan-refs`) | 3672 scanned, 0 failed, 48 matching packages | 22,375 | `bb0e495d29a4a8942fd49044645d10e72f0602c345f96889d92fb46106836dda` |
+| `scan_refs_b16.json` (`--scan-refs`) | 3672 scanned, 0 failed, 14 matching packages | 6,522 | `92edc1d59d8346e2282559176a6379c0b4df32bfacbbd387a6b11d3cd28ef53e` |
+
+The `--scan-refs` implementation was added for b16 in `Program.cs` (option
+parsing plus `ScanRefs` branch after `relToKey` construction). Native
+disassembly evidence in b16 was taken read-only from the shipping executable
+(`PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe`, 151,393,064 bytes, sha256
+`9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082`) with
+capstone/pefile; no executable bytes or disassembly dumps are committed.
