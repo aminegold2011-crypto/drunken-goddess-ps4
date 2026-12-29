@@ -18,7 +18,10 @@ endif()
 
 add_executable(dg_input_tests
   ../../src/input/ps4_input.cpp
+  ../../src/input/ps4_runtime_input_sce.cpp
+  ../../src/input/ps4_user_service_sce.cpp
   fake_sce_pad.cpp
+  fake_sce_user_service.cpp
   test_deadzone.cpp
   test_gamepad.cpp
   test_keyboard.cpp
@@ -26,6 +29,7 @@ add_executable(dg_input_tests
   test_manifest.cpp
   test_ps4_hook.cpp
   test_ps4_input.cpp
+  test_ps4_integration.cpp
   test_scripted.cpp
 )
 

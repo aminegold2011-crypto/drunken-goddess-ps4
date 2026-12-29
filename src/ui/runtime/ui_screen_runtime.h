@@ -76,12 +76,33 @@ public:
     // ---- Runtime overrides ------------------------------------------------
     bool set_text(const std::string& path, const std::string& text);
     bool clear_text(const std::string& path);
+    bool set_visibility(const std::string& path, Visibility visibility);
+    bool clear_visibility(const std::string& path);
+    bool set_percent(const std::string& path, float percent);
+    bool clear_percent(const std::string& path);
     bool set_switcher_index(const std::string& path, int index);
     void refresh();
+
+    // ---- Dynamic child subtrees ------------------------------------------
+    // Instantiates an extracted widget and appends the whole subtree as a
+    // child of `parent_path`. `child_name` selects the path segment below the
+    // parent (defaults to `asset_name`); collisions get a numeric suffix.
+    // Returns the index of the appended root, or -1 on failure.
+    int append_template_child(const std::string& parent_path, WidgetCatalog& catalog,
+                              const std::string& asset_name,
+                              const std::string& child_name = {},
+                              const InstantiateOptions& options = {},
+                              std::string* error = nullptr);
+    // Removes every subtree previously appended to `parent_path` (most recent
+    // first; appended ranges must reach the end of the node list). Returns the
+    // number of removed nodes, or -1 when `parent_path` does not exist.
+    int clear_appended_children(const std::string& parent_path);
 
     // ---- Queries ----------------------------------------------------------
     int find_node(const std::string& path) const;
     const std::string& node_text(int idx) const;
+    Visibility node_visibility(int idx) const;
+    float node_percent(int idx) const;
     UIRect node_rect(int idx) const;         // design space, empty if unarranged
     UIRect node_screen_rect(int idx) const;  // viewport space
     const std::vector<int>& paint_order() const { return paint_order_; }
@@ -131,6 +152,9 @@ private:
     std::unordered_map<std::string, StateValue> state_;
     std::unordered_map<int, int> switcher_overrides_;
     std::unordered_map<int, std::string> original_text_;
+    std::unordered_map<int, Visibility> original_visibility_;
+    std::unordered_map<int, float> original_percent_;
+    std::unordered_map<int, std::vector<std::pair<int, int>>> appended_ranges_;
     std::vector<int> paint_order_;
     int focused_ = -1;
     int hovered_ = -1;

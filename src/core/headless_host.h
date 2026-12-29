@@ -6,6 +6,7 @@
 #pragma once
 
 #include <cstdint>
+#include <functional>
 #include <string>
 #include <vector>
 
@@ -27,6 +28,22 @@ struct ScriptedEvent {
     }
 };
 
+// First-time placeholder lifecycle transitions reported to HeadlessObserver.
+// BootEntered maps to package_ready, TitleEntered to title_ready and
+// GameplayEntered to interactive_ready in the host app's telemetry hook.
+enum class HeadlessLifecycleEvent : std::uint8_t {
+    BootEntered = 0,
+    TitleEntered,
+    GameplayEntered,
+};
+
+// Optional host-side instrumentation callbacks (task s13 telemetry). Invoked
+// synchronously inside HeadlessHost::run(); each lifecycle event fires once.
+struct HeadlessObserver {
+    std::function<void(HeadlessLifecycleEvent)> on_lifecycle;
+    std::function<void(double tick_dt_seconds)> on_frame; // one call per tick run
+};
+
 struct HeadlessOptions {
     std::uint64_t ticks = 120;         // tick budget (stops earlier on quit/empty stack)
     double fixed_dt = 1.0 / 60.0;      // tick dt (fixed-step size or variable dt)
@@ -34,6 +51,7 @@ struct HeadlessOptions {
     bool use_default_script = true;    // include default_placeholder_script()
     std::vector<ScriptedEvent> scripted_events; // appended, stable-sorted by tick
     placeholder::PlaceholderConfig placeholder;
+    HeadlessObserver observer;
 };
 
 struct HeadlessResult {

@@ -12,20 +12,27 @@ set(_dg_input_sources
   input_manager.cpp
   mappings.cpp
   ps4_input_core.cpp
+  ps4_input_integration.cpp
   ps4_pad_hook.cpp
+  ps4_user_service.cpp
   raw_input.cpp
   scripted_backend.cpp
 )
 
-# The shared core above is portable and always built. The OpenOrbis scePad
-# implementation (ps4_input.cpp) includes <orbis/Pad.h> and is selected only
-# when targeting PS4; host builds/tests compile it separately against
-# tests/input/fake_orbis/orbis/Pad.h.
+# The shared core above is portable and always built. The OpenOrbis PS4 glue
+# (ps4_input.cpp, ps4_user_service_sce.cpp, ps4_runtime_input_sce.cpp) includes
+# <orbis/Pad.h> / <orbis/UserService.h> and is selected only when targeting
+# PS4; host tests compile those translation units separately against
+# tests/input/fake_orbis and the fake libScePad/libSceUserService sources.
 option(DG_INPUT_BUILD_PS4_SCE_PAD
-       "Build the PS4 OpenOrbis scePad backend source (auto on PS4 targets)"
+       "Build the PS4 OpenOrbis scePad/sceUserService backend and runtime glue (auto on PS4 targets)"
        ${DG_INPUT_PS4_TARGET})
 if(DG_INPUT_BUILD_PS4_SCE_PAD)
-  list(APPEND _dg_input_sources ps4_input.cpp)
+  list(APPEND _dg_input_sources
+    ps4_input.cpp
+    ps4_user_service_sce.cpp
+    ps4_runtime_input_sce.cpp
+  )
 endif()
 
 add_library(dg_input STATIC ${_dg_input_sources})
@@ -40,8 +47,8 @@ target_compile_features(dg_input PUBLIC cxx_std_17)
 
 if(DG_INPUT_BUILD_PS4_SCE_PAD)
   target_compile_definitions(dg_input PUBLIC DG_INPUT_PS4_SCE_PAD=1)
-  # OpenOrbis samples/input/Makefile links the pad API with -lScePad.
-  target_link_libraries(dg_input PUBLIC ScePad)
+  # OpenOrbis samples/input/Makefile links -lScePad -lSceUserService.
+  target_link_libraries(dg_input PUBLIC ScePad SceUserService)
 endif()
 
 if(MSVC)
