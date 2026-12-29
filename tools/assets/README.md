@@ -26,3 +26,39 @@ python3 tools/assets/test_dgpack.py --fixture-dir tests/fixtures/dgpack
 
 The previous d12 chunked-format prototype is superseded; its design document is
 retained at `docs/formats/converted_assets.md` for provenance only.
+
+## Manifest builder (`build_manifest.py`)
+
+`tools/assets/build_manifest.py` merges converter fragments
+(`dg.asset-fragment/1`) into a validated `dg.asset-manifest/1` manifest,
+assigns deterministic pack IDs/alignment, calls `tools/assets/dgpack.py pack`
+for every pack, stages loose video files and can re-verify the result:
+
+```sh
+# Build packs + manifest (repeat --fragment for every converter, any order)
+python3 tools/assets/build_manifest.py \
+  --fragment tests/fixtures/manifest_builder/fragments/core.json \
+  --fragment tests/fixtures/manifest_builder/fragments/textures.json \
+  --fragment tests/fixtures/manifest_builder/fragments/fonts.json \
+  --fragment tests/fixtures/manifest_builder/fragments/audio.json \
+  --fragment tests/fixtures/manifest_builder/fragments/video.json \
+  --fragment tests/fixtures/manifest_builder/fragments/localization.json \
+  --fragment tests/fixtures/manifest_builder/fragments/gameplay.json \
+  --out build/assets/manifest.json --build-id fixture-v1 --verify
+
+# Verify an existing tree without rebuilding (validator --root --verify-payloads
+# + dgpack.py verify + manifest/pack index cross-check)
+python3 tools/assets/build_manifest.py --manifest build/assets/manifest.json --verify
+python3 tools/ps4/validate_asset_manifest.py build/assets/manifest.json \
+  --root build/assets --verify-payloads
+```
+
+Fragment schema, alignment/codec/pack rules, CLI options and per-converter
+handoff commands (`e01`-`e08`) are documented in
+[`docs/formats/asset_fragment.md`](../../docs/formats/asset_fragment.md).
+Synthetic fixtures live in `tests/fixtures/manifest_builder/` and tests run
+with:
+
+```sh
+python3 tests/assets/test_build_manifest.py -v
+```

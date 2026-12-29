@@ -7,6 +7,7 @@ namespace {
 
 constexpr std::string_view kLogLevelPrefix = "--log-level=";
 constexpr std::string_view kLogFilePrefix = "--log-file=";
+constexpr std::string_view kTelemetryFilePrefix = "--telemetry-file=";
 
 }  // namespace
 
@@ -30,6 +31,8 @@ CliParseResult parse_cli(const std::vector<std::string>& args) {
   };
 
   bool end_of_options = false;
+  bool saw_telemetry_file = false;
+  bool saw_no_telemetry = false;
   for (std::size_t i = 0; i < args.size(); ++i) {
     const std::string& arg = args[i];
     if (end_of_options) {
@@ -103,6 +106,36 @@ CliParseResult parse_cli(const std::vector<std::string>& args) {
       options.log_file = value;
       continue;
     }
+    if (arg == "--no-telemetry") {
+      if (saw_telemetry_file) {
+        return fail("conflicting options: --telemetry-file and --no-telemetry");
+      }
+      saw_no_telemetry = true;
+      options.telemetry_enabled = false;
+      options.telemetry_file.clear();
+      continue;
+    }
+    if (arg == "--telemetry-file" || arg.rfind(kTelemetryFilePrefix, 0) == 0) {
+      if (saw_no_telemetry) {
+        return fail("conflicting options: --telemetry-file and --no-telemetry");
+      }
+      std::string value;
+      if (arg == "--telemetry-file") {
+        if (i + 1 >= args.size()) {
+          return fail("missing value for --telemetry-file");
+        }
+        value = args[++i];
+      } else {
+        value = arg.substr(kTelemetryFilePrefix.size());
+      }
+      if (value.empty()) {
+        return fail("missing value for --telemetry-file");
+      }
+      saw_telemetry_file = true;
+      options.telemetry_enabled = true;
+      options.telemetry_file = value;
+      continue;
+    }
     if (arg.size() > 1 && arg[0] == '-') {
       return fail("unknown option: " + arg);
     }
@@ -128,6 +161,8 @@ std::string usage_text(std::string_view program_name) {
   out += "  -q, --quiet            Disable logging (same as --log-level off)\n";
   out += "      --log-level LEVEL  Log level: trace, debug, info, warn, error, fatal, off\n";
   out += "      --log-file PATH    Append logs to PATH instead of stderr\n";
+  out += "      --telemetry-file PATH  Append telemetry to PATH (implies telemetry)\n";
+  out += "      --no-telemetry     Disable the runtime telemetry log file\n";
   out += "  --                     Treat all remaining arguments as passthrough\n";
   return out;
 }

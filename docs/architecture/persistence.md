@@ -1,9 +1,15 @@
 # Persistence layer architecture (settings + versioned saves)
 
-Status: implemented for host builds and unit-tested (task **d09**). The gameplay
-save payload schema is intentionally generic until original-game save/settings
-clues from tasks **b08** (save data clues), **b07/d07** (input map),
-**b13/a12** (language list) and **d10** (localization) are confirmed.
+Status: implemented for host builds and unit-tested (task **d09**, extended by
+task **r04**). d09's generic JSON envelope/settings v1 API remains available
+and tested. r04 adds the b08-reconciled clean-room **DGRS** binary envelope,
+typed gameplay save payloads (`ProfileSave`, `ChallengeSave`, `SystemSave`,
+`AchievementsSave`), a b08-reconciled `GameUserSettings` schema v2 with legacy
+v1 migration, and the b08-proposed PS4 path layout. Every field/behavior is
+mapped to b08 evidence (and unresolved gaps marked) in
+[`save_schema_evidence.md`](save_schema_evidence.md). The DGRS/JSON formats are
+clean-room and **not** compatible with original UE save files; PS4 hardware
+execution is still unverified.
 
 Source root: `src/save/` (C++17, no third-party dependencies).
 
@@ -15,14 +21,23 @@ src/save/
     json.hpp                      minimal JSON DOM + strict parser + deterministic writer
     save_io.hpp                   bounded read, atomic write, rename_replace, remove, join_path
     codec.hpp                     versioned/checksummed envelope + SaveCodec + migrations
+    dgrs.hpp                      DGRS binary envelope, DgrsCodec, DgrsStore (r04)
     settings.hpp                  Audio/Display/Input/Language structs + JSON mapping
+    game_user_settings.hpp        b08 GameUserSettings v2 + legacy v1 migration (r04)
+    gameplay.hpp                  Profile/Challenge/System/Achievements schemas + stores (r04)
     store.hpp                     generic SaveStore: backup rotation, quarantine, fallback
     settings_store.hpp            typed SettingsStore on top of SaveStore
-    paths.hpp                     SavePaths, default_save_paths()
+    paths.hpp                     SavePaths, legacy + DGRS layouts, platform selection
   src/                            implementations
-  tests/test_save.cpp             19 host test cases / 514 checks (no external framework)
+  tests/test_save.cpp             30 host test cases / 1106 checks (no external framework)
 tools/save/run_host_tests.py      deterministic configure + build + ctest + direct test run
+docs/architecture/save_schema_evidence.md   b08 evidence-mapped schema + gaps (r04)
 ```
+
+`src/save/CMakeLists.txt` builds two test binaries from the same test source:
+`dg_save_tests` (host) and `dg_save_tests_ps4sim` (library + tests compiled
+with `DG_PLATFORM_PS4=1`) so the PS4-conditional path selection is executed on
+host without the PS4 SDK.
 
 ## 1. Envelope / file format
 
@@ -211,17 +226,131 @@ API:
   - `save(Settings)` -> sanitizes + writes atomically via `SaveStore`.
   - `store()`, `path()` accessors for paths/status detail.
 
+### 2.6 DGRS envelope and `DgrsStore` (`dgrs.hpp`)
+
+r04 adds the b08-proposed clean-room binary envelope framing a UTF-8 JSON
+payload object (kind `"settings"`, `"profile"`, `"challenge"`, `"system"`,
+`"achievements"`):
+
+| Offset | Size | Field |
+|---:|---:|---|
+| 0 | 4 | magic `"DGRS"` |
+| 4 | 2 | `envelope_version` u16 LE = 1 |
+| 6 | 2 | `payload_encoding` u16 LE = 1 (JSON UTF-8) |
+| 8 | 4 | `payload_length` u32 LE (max 64 MiB) |
+| 12 | 4 | `payload_crc32` u32 LE (CRC-32/ISO-HDLC of payload bytes) |
+| 16 | 32 | `payload_sha256` (SHA-256 of payload bytes) |
+| 48 | N | payload bytes |
+
+- `encode_dgrs(Json, pretty)`, `decode_dgrs(bytes)` validate magic, envelope
+  version (0 -> `InvalidEnvelope`, >1 -> `UnsupportedVersion`), encoding,
+  length cap, exact length (`ParseError`), CRC32 and SHA-256
+  (`ChecksumMismatch`), JSON parse and JSON-object payload.
+- `DgrsCodec(name, current_version, validator)` mirrors `SaveCodec` over the
+  JSON payload's top-level integer `schemaVersion`: `encode` injects
+  `schemaVersion` when absent and rejects a mismatching value; `decode`
+  verifies the envelope/hash, rejects `schemaVersion > current_version` with
+  `UnsupportedVersion`, applies registered sequential `N -> N+1` migrations
+  (setting `schemaVersion` after each step), then runs the validator.
+- `DgrsStore(codec, primary_path, StoreOptions)` implements the same load/save
+  status matrix as `SaveStore` in section 2.4, including `<path>.bak`
+  rotation, `.corrupt` / `.bak.corrupt` quarantine, primary rewrite after
+  backup recovery, defaults for missing files, disabled-backup mode, and
+  byte-identical preservation on `UnsupportedNewerVersion`.
+- Newer `DgrsCodec` / `DgrsStore` payload schema versions, envelope version 0
+  and oversize lengths are rejected defensively; crc32/sha256 test vectors
+  (empty, `"123456789"`, `"abc"`) are checked in `test_save.cpp`.
+
+### 2.7 `GameUserSettings` v2 and legacy migration (`game_user_settings.hpp`)
+
+- `GameUserSettings` carries the 21 b08 confirmed-name `BCS_GameUserSettings`
+  fields plus 3 inferred display indices and selected engine
+  `UGameUserSettings` base/benchmark fields and a 15-culture language mirror.
+  JSON keys are camelCase matching the b08 field names (e.g.
+  `textSpeedType`, `soundVolumeMaster`, `bUseVSync`).
+- `make_game_user_settings_codec()` returns kind `"settings"`, current schema
+  version `kGameUserSettingsSchemaVersion = 2`, with validator
+  `validate_game_user_settings_payload` and migration 1 -> 2
+  (`migrate_legacy_settings_payload`). The d09 generic `Settings` /
+  `kSettingsSchemaVersion = 1` codec in `settings.hpp` is unchanged.
+- `game_user_settings_from_legacy_v1(const Settings&)` deterministically maps
+  d09 v1 fields: volumes `[0,1]` -> rounded percent 0..100; `text_speed` ->
+  `TextSpeedType` (`<0.75 Slow`, `<=1.25 Normal`, `<=1.75 Fast`, else
+  `Maximum`, guessed) and `dialogueTextSpeedScale`; sensitivities, invert,
+  resolution, fullscreen (0/2 guessed), vsync; culture lower tag ->
+  canonical 15-name culture (`pt-br -> pt-BR`); unmapped legacy fields
+  (`muted`, `brightness`, `ui_scale`, `vibration`, `layout`, `remaps`,
+  `subtitles`) dropped.
+- `GameUserSettingsStore(path, StoreOptions)`:
+  - `load()` returns `GameUserSettingsLoadOutcome { settings, status, error,
+    detail, used_defaults }`.
+  - If the primary is a legacy d09 FNV JSON envelope (kind `"settings"`,
+    version 1 or 2), it migrates in memory, writes the original bytes to
+    `<path>.bak` when backups are enabled, rewrites the primary as DGRS v2,
+    and reports `Loaded` with a `migrated ...` detail. Legacy version > 2
+    returns `UnsupportedNewerVersion` with the file untouched. Invalid legacy
+    payloads fall through to normal DGRS corruption handling.
+  - DGRS-framed schemaVersion 1 payloads migrate via the codec hook in memory.
+  - Missing files -> `DefaultsFileMissing` with `default_game_user_settings()`;
+    corrupt primary -> backup recovery/quarantine as in section 2.4.
+- `sanitize_game_user_settings` clamps volumes 0..100, FOV [60,120], move
+  speed [10,200], sensitivities [0.1,5.0], text speed scale [0.5,2.0], key
+  mapping arrays (max 256 entries, 64-char printable fields), etc. These range
+  and default values are guesses where b08 evidence is unresolved; see
+  `save_schema_evidence.md` section 2.
+
+### 2.8 Gameplay payloads and typed stores (`gameplay.hpp`)
+
+Schema version 1 for each kind, validated by a `DgrsCodec` and persisted via a
+typed store exposing the same `DgrsStore` policy as above:
+
+| Type / store | Kind / file (`SavePaths`) | b08 evidence mapping |
+|---|---|---|
+| `ProfileSave` / `ProfileStore` | `"profile"` / `save/profile.sav` | 29 non-challenge `BCS_SaveGame` fields + `SearchState` (14 fields) + `RabbitAssignment` (3) + `SoulAssignment` (2 hypothesized) |
+| `ChallengeSave` / `ChallengeStore` | `"challenge"` / `save/challenge.sav` | 4 challenge-target `BCS_SaveGame` fields + `LastSavedTime` |
+| `SystemSave` / `SystemStore` | `"system"` / `save/system.sav` | hypothesized `language` (15 cultures), `NoLanguageSelect`, `bootFlowPlayed`, `LastWindowTitle` |
+| `AchievementsSave` / `AchievementsStore` | `"achievements"` / `config/achievements.sav` | `records{id -> unlocked, unlockedAtUtc, pending}`, `stats{id -> value, pendingDelta}` |
+| `GameUserSettings` / `GameUserSettingsStore` | `"settings"` / `config/settings.sav` | section 2.7 |
+
+- IDs are canonical string tokens (1..64 printable chars) because b08's native
+  ID types (`int32` vs `FName`) are unresolved; JSON integer IDs are accepted
+  on read and normalized to decimal strings. Lists dedupe and drop invalid
+  entries on sanitize; maps cap at 1024 keys, assignment arrays at 256 items,
+  achievements at 256 records / 512 stats, counters 0..1e9.
+- Validators reject wrong JSON types, out-of-range numbers/strings, invalid
+  culture names and over-cap collections (`ValidationFailed`); `from_json` is
+  strict on shape/types and sanitizes/clamps values; `to_json` sanitizes before
+  writing, so `save()` never writes an invalid payload.
+- `profile.sav` does not duplicate the 4 challenge-only fields (stored in
+  `challenge.sav`). Transient/runtime `BCS_SaveGame` candidates from b08 section
+  3.2 are not persisted.
+- All field-by-field evidence rows, evidence offsets and unresolved gaps are in
+  [`save_schema_evidence.md`](save_schema_evidence.md).
+
 ## 3. PS4 path assumptions (explicitly flagged)
 
-`paths.hpp`:
+`paths.hpp` provides two layouts plus explicit platform helpers
+`legacy_save_paths_for(SavePlatform, env_override)` and
+`dgrs_save_paths_for(SavePlatform, env_override)` (`SavePlatform::{Host,PS4}`):
 
-- Host (non-PS4): `$DG_SAVE_DIR` if set and non-empty, else relative
-  `dg-savedata`. Host tests use explicit temp paths and verify the env override.
-- PS4 build (`__ORBIS__` or `DG_PLATFORM_PS4` defined): `$DG_SAVE_DIR` if set,
-  else **assumed** root `/data/drunken-goddess-reflux`, giving
-  `/data/drunken-goddess-reflux/settings.json` and
-  `/data/drunken-goddess-reflux/saves/slot_<n>.json` (slot 0-based; negative
-  slot returns empty path).
+- Legacy d09 layout (`default_save_paths()`, unchanged): Host uses
+  `$DG_SAVE_DIR` if set and non-empty, else relative `dg-savedata`; PS4 build
+  (`__ORBIS__` or `DG_PLATFORM_PS4` defined) uses `$DG_SAVE_DIR` if set, else
+  **assumed** root `/data/drunken-goddess-reflux` (`settings.json`,
+  `saves/slot_<n>.json`; slot 0-based, negative slot returns empty path).
+- b08-reconciled DGRS layout (`default_dgrs_save_paths()`): same
+  `$DG_SAVE_DIR` override, otherwise host `dg-savedata` or PS4 **proposed**
+  root `/data/DGR-PS4` (b08 `ps4_storage_plan.root`; not verified on
+  hardware). Methods: `profile_path()` -> `<root>/save/profile.sav`,
+  `challenge_path()` -> `<root>/save/challenge.sav`, `system_path()` ->
+  `<root>/save/system.sav`, `game_settings_path()` ->
+  `<root>/config/settings.sav`, `achievements_path()` ->
+  `<root>/config/achievements.sav`, `benchmark_marker_path()` ->
+  `<root>/config/benchmark_in_progress.txt`.
+- `Test PathLayoutsAndPs4Selection` checks both explicit platform values and
+  the compile-time `#if defined(__ORBIS__) || defined(DG_PLATFORM_PS4)` branch;
+  CMake builds the same test source a second time as `dg_save_tests_ps4sim`
+  with `DG_PLATFORM_PS4=1`.
 
 **Unconfirmed hypotheses / assumptions to validate on hardware (c12) and wire
 in platform layer d02:**
@@ -324,24 +453,37 @@ target_link_libraries(<your_target> PRIVATE dg_save)
 `add_subdirectory` does not force tests into the main build (override with
 `-DDG_SAVE_BUILD_TESTS=ON` if wanted).
 
-Current host verification (2026-12-29, Windows): GCC 14.2.0 (MinGW) Debug and
-C++20 builds, Clang 20 (MSVC-target) Release build, and an out-of-tree
-`add_subdirectory` consumer all compile cleanly; `dg_save_tests` passes 19/19
-test cases / 514 checks, including full-prefix truncation rejection, checksum
-tamper detection, backup recovery, corrupt file quarantine, disabled-backup
-behavior, newer-version preservation, sequential migrations, generic save slot
-round-trip, and host temp-directory writes. Linux/POSIX compile and PS4
-hardware execution remain unverified here.
+Current host verification (2026-12-29, Windows, r04): GCC 14.2.0 (MinGW)
+Debug build via `python tools\save\run_host_tests.py --clean`; CTest runs 2/2
+binaries (`dg_save_tests` and `dg_save_tests_ps4sim`), each passing 30/30 test
+cases / 1106 checks (the original 19 d09 cases / 514 checks are unchanged and
+still pass, plus 11 r04 cases covering DGRS vectors/truncation/corruption,
+codec migrations/versioning, store recovery/backup/newer-version
+preservation, settings v2 validation/sanitize/migration/legacy import,
+gameplay round-trips/validation/caps, and host/PS4 path selection). The
+earlier d09 verification (GCC 14.2.0 C++20, Clang 20 Release, out-of-tree
+`add_subdirectory`) covered d09 before r04 sources were added; r04 has not
+been rebuilt with Clang/C++20. Linux/POSIX compile and PS4 hardware execution
+remain unverified here.
 
 ## 6. Follow-ups / open items
 
-- **b08**: confirm original save/settings fields, paths, file formats and
-  whether PS4 saves need `sceSaveData` metadata; replace provisional settings
-  field names/defaults and define gameplay payload schemas + migrations.
-- **b07/d07**: replace the open `input.remaps` map with confirmed action names
-  and binding representation (keyboard/controller).
-- **b13/a12/d10**: replace the open language tag with the confirmed language
-  list and text-speed semantics.
+- **b08 (r04 status)**: field names/evidence are now mapped in
+  [`save_schema_evidence.md`](save_schema_evidence.md) and gameplay/settings
+  schemas exist. Still unresolved from b08: native UPROPERTY types/offsets/
+  defaults, numeric enum values, `BCS_SystemSaveGame`/`SystemData` layout,
+  language/boot-flow storage location, `MySaveModule` behavior,
+  `AchievementPending_EOS.sav` format, and exact numeric ranges/defaults
+  (FOV, move speed, sensitivity, quality index, benchmark results). Legacy
+  d09 `Settings` v1 remains the old generic schema; new runtime code should
+  use `GameUserSettingsStore` and typed gameplay stores.
+- **b07/d07**: `GameUserSettings.keyMappings`/`keySwaps` use hypothesized
+  `fromKey/keyA/keyB` strings; replace with confirmed action names and
+  binding representation once b07/d07 lands (keyboard mappings are reserved/
+  ignored on controller-only PS4).
+- **b13/a12/d10**: 15 culture names from `DefaultGame.ini:533-547` are
+  implemented; text-speed enum numeric values and the legacy scale-to-type
+  thresholds remain guesses.
 - **d02**: wire platform data root/chosen PS4 mount into `SavePaths`; confirm
   POSIX branch and `__ORBIS__` macro with the OpenOrbis toolchain.
 - **c12**: on-device test of atomic rename + `fsync`, power-loss behavior,

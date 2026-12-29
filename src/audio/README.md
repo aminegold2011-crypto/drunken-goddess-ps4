@@ -5,7 +5,12 @@ It has **no third-party libraries, no vendored decoders, and no game assets**; a
 audio enters as decoded float PCM (`AudioClip` / `AudioStream`) and can leave as
 48 kHz stereo float32 or int16 PCM, either in memory or through a host WAV file
 backend. The same `AudioBackend` contract is the integration point for the PS4
-AudioOut backend (see [`docs/audio/PS4_AUDIO_BACKEND.md`](../../docs/audio/PS4_AUDIO_BACKEND.md)).
+AudioOut backend: `Ps4AudioOutBackend` (task s02) is implemented in
+`ps4_audio_out_backend/` with a `__ORBIS__` libSceAudioOut path and a deterministic
+host fake device (see [`docs/audio/PS4_AUDIO_BACKEND.md`](../../docs/audio/PS4_AUDIO_BACKEND.md)
+for the original design contract and
+[`docs/audio/ps4_audio_out_backend.md`](../../docs/audio/ps4_audio_out_backend.md)
+for implementation, OpenOrbis evidence and verification).
 
 ## Layout
 
@@ -20,14 +25,26 @@ src/audio/
     audio_backend.hpp   backend contract shared by host WAV and PS4 AudioOut
     wav_io.hpp          streaming RIFF/WAVE writer + reader (PCM16 / IEEE float32)
     wav_backend.hpp     AudioBackend implementation writing a WAV file offline
+    ps4_audio_out_backend.hpp  Ps4AudioOutBackend, config, host S16 ring/fake device
+  ps4_audio_out_backend/
+    ps4_audio_out.cpp        backend lifecycle + OpenOrbis sceAudioOut calls under __ORBIS__
+    ps4_audio_out_fake.cpp   host-only ring buffer and FakePs4AudioOutDevice
   src/
     audio_types.cpp, audio_clip.cpp, audio_stream.cpp, mixer.cpp,
     wav_io.cpp, wav_backend.cpp
-  tests/test_audio.cpp  self-contained host test suite (11 tests, 147,751 checks)
+  tests/test_audio.cpp         self-contained host test suite (11 tests, 147,751 checks)
+  tests/test_ps4_audio_out.cpp host PS4 AudioOut backend tests (10 tests, 26,867 checks)
 ```
 
-CMake targets: static library `dg_audio` (alias `dg::audio`) and, when
-`DG_AUDIO_BUILD_TESTS=ON` (default), executable `dg_audio_tests` registered with CTest.
+CMake targets: static library `dg_audio` (alias `dg::audio`), and when
+`DG_AUDIO_BUILD_TESTS=ON` (default) executables `dg_audio_tests` and (host builds
+only) `dg_ps4_audio_out_tests`, both registered with CTest. On PS4/Orbis builds
+(`CMAKE_SYSTEM_NAME=Orbis`, `DG_TARGET_PS4`, or `DG_AUDIO_ENABLE_PS4=ON`) the
+target compiles the real `__ORBIS__` device path, defines `__ORBIS__=1` and
+`_DEFAULT_SOURCE=1` publicly, skips the host fake/tests, and links
+`SceAudioOut`/`SceUserService` (set `OPENORBIS_INCLUDE_DIR`/`OPENORBIS_LIB_DIR`).
+See [`docs/audio/ps4_audio_out_backend.md`](../../docs/audio/ps4_audio_out_backend.md)
+for exact OpenOrbis header citations, commands and hardware-unknown items.
 
 ## Build and test
 
@@ -49,8 +66,10 @@ build\audio-msvc\dg_audio_tests.exe --out-dir build\audio-msvc\test_output
 ```
 
 The test executable accepts `--out-dir <dir>` (default `test_output`) and writes
-the generated WAV files there. Build outputs (`build/`) and `.wav` files are
-git-ignored and must never be committed.
+the generated WAV files there. `dg_ps4_audio_out_tests` needs no arguments and
+runs the deterministic PS4 fake backend suite (10 tests / 26,867 checks; default
+block 1024 frames S16 stereo, 256..2048 step 256 allowed). Build outputs (`build/`)
+and `.wav` files are git-ignored and must never be committed.
 
 ### Generated reference WAV hashes (build artifacts, not committed)
 
@@ -199,9 +218,11 @@ and block size; `renderOffline()` requires `start()` and updates `callbacks`,
   per-bus pan. Linear interpolation only (no sinc resampler).
 - Mixer control calls are not lock-free; for the PS4 realtime thread, control writes
   must be queued to the audio thread (see PS4 backend doc).
-- PS4 AudioOut backend itself is a design/contract here, not compiled code; no
-  OpenOrbis SDK headers were present in the workspace. Implementation is tracked by
-  `c10` using `include/dg/audio/audio_backend.hpp` and the design doc.
+- `Ps4AudioOutBackend` is compiled and host-tested against the deterministic fake,
+  and its `__ORBIS__` path was cross-compiled/linked against OpenOrbis v0.5.4
+  headers and stub libraries. It has not been run on PS4 hardware; blocking
+  behavior of `sceAudioOutOutput`, drain, volume and 1024-frame block timing remain
+  to be verified on console (see `docs/audio/ps4_audio_out_backend.md`).
 
 ## License / provenance
 

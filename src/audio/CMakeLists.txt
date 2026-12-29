@@ -1,8 +1,25 @@
 cmake_minimum_required(VERSION 3.16)
-project(dg_audio LANGUAGES CXX)
 
-option(DG_AUDIO_BUILD_TESTS "Build dg_audio host tests" ON)
+if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
+  project(dg_audio LANGUAGES CXX)
+  set(DG_AUDIO_TESTS_DEFAULT ON)
+else()
+  set(DG_AUDIO_TESTS_DEFAULT OFF)
+endif()
 
+option(DG_AUDIO_BUILD_TESTS "Build dg_audio host tests" ${DG_AUDIO_TESTS_DEFAULT})
+option(DG_AUDIO_ENABLE_PS4 "Force PS4 AudioOut backend source selection (__ORBIS__ path)" OFF)
+set(OPENORBIS_INCLUDE_DIR "" CACHE PATH "OpenOrbis toolchain include/ directory (PS4 target only)")
+set(OPENORBIS_LIB_DIR "" CACHE PATH "OpenOrbis toolchain lib/ directory (PS4 target only)")
+
+# PS4 target detection (task s02). A PS4/OpenOrbis CMake toolchain sets
+# CMAKE_SYSTEM_NAME=Orbis; the root CMakeLists also exposes DG_TARGET_PS4.
+# DG_AUDIO_ENABLE_PS4 can force the PS4 source selection explicitly.
+if(CMAKE_SYSTEM_NAME STREQUAL "Orbis" OR DG_TARGET_PS4 OR DG_AUDIO_ENABLE_PS4)
+  set(DG_AUDIO_PS4_TARGET ON)
+else()
+  set(DG_AUDIO_PS4_TARGET OFF)
+endif()
 add_library(dg_audio STATIC
   src/audio_types.cpp
   src/audio_clip.cpp
@@ -10,6 +27,7 @@ add_library(dg_audio STATIC
   src/mixer.cpp
   src/wav_io.cpp
   src/wav_backend.cpp
+  ps4_audio_out_backend/ps4_audio_out.cpp
 )
 add_library(dg::audio ALIAS dg_audio)
 target_include_directories(dg_audio PUBLIC
@@ -18,6 +36,37 @@ target_include_directories(dg_audio PUBLIC
 )
 target_compile_features(dg_audio PUBLIC cxx_std_17)
 set_target_properties(dg_audio PROPERTIES CXX_EXTENSIONS OFF)
+
+# PS4 AudioOut backend source selection:
+#   Host build (default): ps4_audio_out.cpp compiles the deterministic fake
+#     implementation and ps4_audio_out_fake.cpp supplies the S16 ring buffer and
+#     FakePs4AudioOutDevice.
+#   PS4 build: ps4_audio_out.cpp compiles the real OpenOrbis sceAudioOut calls
+#     under __ORBIS__, the fake source is skipped, __ORBIS__ is defined (OpenOrbis
+#     clang does not predefine it for x86_64-pc-freebsd12-elf), and the two
+#     OpenOrbis stub libraries are linked as public dependencies.
+if(DG_AUDIO_PS4_TARGET)
+  # OpenOrbis's musl-derived libc headers hide POSIX declarations (nanosleep,
+  # locale_t, ...) when strict `-std=c++17` sets __STRICT_ANSI__; _DEFAULT_SOURCE
+  # keeps them visible with CXX_EXTENSIONS OFF.
+  # __ORBIS__ must be PUBLIC: it changes the Ps4AudioOutBackend header layout
+  # (std::thread member vs host fakeDevice_ member), so all consumers must see
+  # the same branch. It is defined here because OpenOrbis clang does not
+  # predefine it for x86_64-pc-freebsd12-elf.
+  if(NOT CMAKE_CXX_FLAGS MATCHES "(^| )-D__ORBIS__(=| |$)")
+    target_compile_definitions(dg_audio PUBLIC __ORBIS__=1)
+  endif()
+  target_compile_definitions(dg_audio PUBLIC _DEFAULT_SOURCE=1)
+  if(OPENORBIS_INCLUDE_DIR)
+    target_include_directories(dg_audio PRIVATE ${OPENORBIS_INCLUDE_DIR})
+  endif()
+  if(OPENORBIS_LIB_DIR)
+    target_link_directories(dg_audio PUBLIC ${OPENORBIS_LIB_DIR})
+  endif()
+  target_link_libraries(dg_audio PUBLIC SceAudioOut SceUserService)
+else()
+  target_sources(dg_audio PRIVATE ps4_audio_out_backend/ps4_audio_out_fake.cpp)
+endif()
 
 if(MSVC)
   target_compile_options(dg_audio PRIVATE /W4 /permissive-)
@@ -46,4 +95,23 @@ if(DG_AUDIO_BUILD_TESTS)
   endif()
   add_test(NAME dg_audio_tests
     COMMAND dg_audio_tests --out-dir "${CMAKE_CURRENT_BINARY_DIR}/test_output")
+
+  # Host-only deterministic PS4 AudioOut fake backend tests (task s02). On a PS4
+  # target the real sceAudioOut path is cross-compiled and these host tests are
+  # skipped (they #error if __ORBIS__ is defined).
+  if(NOT DG_AUDIO_PS4_TARGET)
+    add_executable(dg_ps4_audio_out_tests tests/test_ps4_audio_out.cpp)
+    target_link_libraries(dg_ps4_audio_out_tests PRIVATE dg_audio)
+    target_compile_features(dg_ps4_audio_out_tests PRIVATE cxx_std_17)
+    set_target_properties(dg_ps4_audio_out_tests PROPERTIES CXX_EXTENSIONS OFF)
+    if(MSVC)
+      target_compile_options(dg_ps4_audio_out_tests PRIVATE /W4 /permissive-)
+    else()
+      target_compile_options(dg_ps4_audio_out_tests PRIVATE -Wall -Wextra -Wpedantic)
+    endif()
+    if(WIN32)
+      target_compile_definitions(dg_ps4_audio_out_tests PRIVATE _CRT_SECURE_NO_WARNINGS)
+    endif()
+    add_test(NAME dg_ps4_audio_out_tests COMMAND dg_ps4_audio_out_tests)
+  endif()
 endif()
