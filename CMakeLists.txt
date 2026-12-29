@@ -103,6 +103,8 @@ add_subdirectory(src/replay)
 add_subdirectory(src/runtime)
 # r03 gameplay data loader + pure deterministic rules; g04 Fam sequence runtime.
 add_subdirectory(src/gameplay)
+# r14 EventScript runtime integration: condition providers, event router, VM adapter.
+add_subdirectory(src/event_runtime)
 # d05 2D UI text/glyph atlas; must come after src/render so dg_ui can link dg_render.
 add_subdirectory(src/ui)
 # r22 localization (<->) font atlas runtime integration; needs dg_text, dg_ui and dg_boot_sequence.
@@ -124,6 +126,7 @@ if(DG_BUILD_TESTS)
   add_subdirectory(tests/slice)
   add_subdirectory(tests/gameplay)
   add_subdirectory(tests/scoring_ui)
+  add_subdirectory(tests/event_runtime)
   add_subdirectory(tests/text)
   add_subdirectory(tests/loc_ui)
   add_subdirectory(tests/replay)
@@ -159,6 +162,7 @@ set(_dg_required_targets
   dg_gameplay_rules
   dg_scoring
   dg_fam_runtime
+  dg_event_runtime
   dg_ui
   dg_scoring_ui
   dg_settings_ui
@@ -201,6 +205,7 @@ if(DG_BUILD_TESTS)
     dg_gameplay_rules_tests
     dg_scoring_tests
     dg_scoring_ui_tests
+    dg_event_runtime_tests
     test_text
     dg_replay_tests
     dg_regression_tests
