@@ -1,0 +1,470 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://drunken-goddess.local/schemas/config/replay_version.schema.json",
+  "title": "Compiled replay and version metadata (dg.config.replay_version/1)",
+  "description": "Replay format/version constants, limits, binary and JSON layout metadata, header defaults and project version mirrored from src/replay/**, src/input/, CMakeLists.txt and docs/replay_format.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "dataset",
+    "generator",
+    "generator_version",
+    "provenance",
+    "project",
+    "replay_format_version",
+    "formats",
+    "limits",
+    "header_defaults",
+    "input_config_defaults",
+    "input_config_defaults_note",
+    "event_kinds",
+    "validation_rules",
+    "trace",
+    "cross_references"
+  ],
+  "properties": {
+    "schema": { "const": "dg.config.replay_version/1" },
+    "dataset": { "const": "replay_version" },
+    "generator": { "const": "tools/assets/compile_config_data.py" },
+    "generator_version": { "const": "1.0.0" },
+    "provenance": { "$ref": "#/$defs/provenance" },
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version", "version_source"],
+      "properties": {
+        "name": { "const": "drunken_goddess" },
+        "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+        "version_source": { "type": "string", "minLength": 1 }
+      }
+    },
+    "replay_format_version": { "const": 1 },
+    "formats": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["binary", "json"],
+      "properties": {
+        "binary": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "extension",
+            "magic_ascii",
+            "magic_hex",
+            "end_magic_ascii_prefix",
+            "end_magic_nul_terminated",
+            "end_magic_hex",
+            "end_magic_bytes",
+            "format_version",
+            "reserved",
+            "endianness",
+            "string_encoding",
+            "float_encoding",
+            "header_fields",
+            "frame_fields",
+            "event_prefix_fields",
+            "trailer_fields",
+            "body_crc32"
+          ],
+          "properties": {
+            "extension": { "const": ".dgrp" },
+            "magic_ascii": { "const": "DGRP" },
+            "magic_hex": { "const": "44475250" },
+            "end_magic_ascii_prefix": { "const": "DGRPEND" },
+            "end_magic_nul_terminated": { "const": true },
+            "end_magic_hex": { "const": "44475250454e4400" },
+            "end_magic_bytes": { "const": 8 },
+            "format_version": { "const": 1 },
+            "reserved": { "const": 0 },
+            "endianness": { "const": "little-endian" },
+            "string_encoding": { "type": "string", "minLength": 1 },
+            "float_encoding": { "type": "string", "minLength": 1 },
+            "header_fields": {
+              "type": "array",
+              "minItems": 18,
+              "maxItems": 18,
+              "items": { "$ref": "#/$defs/layout_field" }
+            },
+            "frame_fields": {
+              "type": "array",
+              "minItems": 5,
+              "maxItems": 5,
+              "items": { "$ref": "#/$defs/layout_field" }
+            },
+            "event_prefix_fields": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": { "$ref": "#/$defs/layout_field" }
+            },
+            "trailer_fields": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": { "$ref": "#/$defs/layout_field" }
+            },
+            "body_crc32": { "type": "string", "minLength": 1 }
+          }
+        },
+        "json": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "format_string",
+            "version",
+            "root_keys",
+            "config_keys",
+            "input_keys",
+            "frame_keys",
+            "event_common_keys",
+            "event_kind_fields",
+            "key_order_fixed",
+            "unknown_or_missing_keys_rejected",
+            "duplicate_keys_rejected",
+            "float_format",
+            "double_format",
+            "core_event_payload"
+          ],
+          "properties": {
+            "format_string": { "const": "dg-replay" },
+            "version": { "const": 1 },
+            "root_keys": {
+              "const": ["format", "version", "scenario", "config", "expected_trace_hash", "frames"]
+            },
+            "config_keys": {
+              "const": ["fixed_dt", "max_fixed_steps_per_frame", "max_frame_dt", "stop_on_empty_stack", "input"]
+            },
+            "input_keys": {
+              "const": [
+                "stick_deadzone",
+                "stick_outer_deadzone",
+                "stick_as_dpad_threshold",
+                "trigger_deadzone",
+                "repeat_delay_frames",
+                "repeat_interval_frames"
+              ]
+            },
+            "frame_keys": { "const": ["t_ns", "real_dt", "paused", "events"] },
+            "event_common_keys": { "const": ["t_ns", "kind"] },
+            "event_kind_fields": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["keyboard", "gamepad", "action_set", "logical", "core_event"],
+              "properties": {
+                "keyboard": { "const": ["bits"] },
+                "gamepad": {
+                  "const": ["buttons", "lx", "ly", "rx", "ry", "lt", "rt", "connected"]
+                },
+                "action_set": { "const": ["set"] },
+                "logical": {
+                  "const": [
+                    "action",
+                    "set",
+                    "held",
+                    "just_pressed",
+                    "just_released",
+                    "repeated",
+                    "held_frames",
+                    "x",
+                    "y",
+                    "magnitude"
+                  ]
+                },
+                "core_event": { "const": ["type", "payload"] }
+              }
+            },
+            "key_order_fixed": { "const": true },
+            "unknown_or_missing_keys_rejected": { "const": true },
+            "duplicate_keys_rejected": { "const": true },
+            "float_format": { "const": "%.9g" },
+            "double_format": { "const": "%.17g" },
+            "core_event_payload": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["max_scenario_length", "max_frames", "max_events_per_frame"],
+      "properties": {
+        "max_scenario_length": { "const": 128 },
+        "max_frames": { "const": 1000000 },
+        "max_events_per_frame": { "const": 4096 }
+      }
+    },
+    "header_defaults": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scenario",
+        "fixed_dt",
+        "max_fixed_steps_per_frame",
+        "max_frame_dt",
+        "stop_on_empty_stack",
+        "expected_trace_hash",
+        "input_config"
+      ],
+      "properties": {
+        "scenario": { "const": "default" },
+        "fixed_dt": { "type": "number", "exclusiveMinimum": 0, "maximum": 10 },
+        "max_fixed_steps_per_frame": { "const": 8 },
+        "max_frame_dt": { "const": 0.25 },
+        "stop_on_empty_stack": { "const": true },
+        "expected_trace_hash": { "const": "" },
+        "input_config": { "$ref": "#/$defs/input_config" }
+      }
+    },
+    "input_config_defaults": { "$ref": "#/$defs/input_config" },
+    "input_config_defaults_note": { "type": "string", "minLength": 1 },
+    "event_kinds": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "enum", "json_kind", "binary_payload_fields", "json_fields"],
+        "properties": {
+          "id": { "type": "integer", "minimum": 1, "maximum": 5 },
+          "enum": { "enum": ["RawKeyboard", "RawGamepad", "ActionSet", "LogicalAction", "CoreEvent"] },
+          "json_kind": { "enum": ["keyboard", "gamepad", "action_set", "logical", "core_event"] },
+          "binary_payload_fields": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["name", "type"],
+              "properties": {
+                "name": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                "type": { "type": "string", "minLength": 1 }
+              }
+            }
+          },
+          "json_fields": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" }
+          }
+        }
+      }
+    },
+    "validation_rules": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scenario",
+        "fixed_dt",
+        "max_fixed_steps_per_frame",
+        "max_frame_dt",
+        "real_dt",
+        "input_config",
+        "expected_trace_hash",
+        "frames",
+        "timestamps",
+        "raw_keyboard",
+        "raw_gamepad",
+        "logical_action",
+        "core_event"
+      ],
+      "properties": {
+        "scenario": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["max_bytes", "charset"],
+          "properties": {
+            "max_bytes": { "const": 128 },
+            "charset": { "type": "string", "minLength": 1 }
+          }
+        },
+        "fixed_dt": { "$ref": "#/$defs/range_rule" },
+        "max_fixed_steps_per_frame": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["minimum", "maximum"],
+          "properties": {
+            "minimum": { "type": "integer", "minimum": 1 },
+            "maximum": { "type": "integer", "minimum": 1 }
+          }
+        },
+        "max_frame_dt": { "$ref": "#/$defs/range_rule" },
+        "real_dt": { "$ref": "#/$defs/range_rule" },
+        "input_config": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["deadzone_minimum", "deadzone_maximum", "repeat_frames_maximum"],
+          "properties": {
+            "deadzone_minimum": { "type": "number", "minimum": 0, "maximum": 1 },
+            "deadzone_maximum": { "type": "number", "minimum": 0, "maximum": 1 },
+            "repeat_frames_maximum": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "expected_trace_hash": { "type": "string", "minLength": 1 },
+        "frames": { "type": "string", "minLength": 1 },
+        "timestamps": { "type": "string", "minLength": 1 },
+        "raw_keyboard": { "type": "string", "minLength": 1 },
+        "raw_gamepad": { "type": "string", "minLength": 1 },
+        "logical_action": { "type": "string", "minLength": 1 },
+        "core_event": { "type": "string", "minLength": 1 }
+      }
+    },
+    "trace": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["hash", "header_line", "line_types", "float_encoding"],
+      "properties": {
+        "hash": { "type": "string", "minLength": 1 },
+        "header_line": { "type": "string", "minLength": 1 },
+        "line_types": {
+          "const": ["HDR", "FB", "IN", "LOG", "EVT", "TXN", "RND", "FE", "END"]
+        },
+        "float_encoding": { "type": "string", "minLength": 1 }
+      }
+    },
+    "cross_references": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "action_set_names",
+        "logical_action_names",
+        "input_payload_file",
+        "counts",
+        "checks"
+      ],
+      "properties": {
+        "action_set_names": { "const": ["GameControls", "SearchControls"] },
+        "logical_action_names": {
+          "const": [
+            "Up",
+            "Down",
+            "Left",
+            "Right",
+            "Confirm",
+            "Cancel",
+            "Menu",
+            "TabLeft",
+            "TabRight",
+            "CameraStick",
+            "MoveStick"
+          ]
+        },
+        "input_payload_file": { "const": "data/config/input_map.json" },
+        "counts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "event_kinds",
+            "action_sets",
+            "logical_actions",
+            "header_fields",
+            "json_root_keys"
+          ],
+          "properties": {
+            "event_kinds": { "type": "integer", "minimum": 0 },
+            "action_sets": { "type": "integer", "minimum": 0 },
+            "logical_actions": { "type": "integer", "minimum": 0 },
+            "header_fields": { "type": "integer", "minimum": 0 },
+            "json_root_keys": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "checks": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "action_sets_match_input_manifest",
+            "event_kind_ids_dense_1_to_5",
+            "event_json_kinds_unique",
+            "binary_magic_matches_hex",
+            "binary_end_magic_matches_hex"
+          ],
+          "properties": {
+            "action_sets_match_input_manifest": { "const": true },
+            "event_kind_ids_dense_1_to_5": { "const": true },
+            "event_json_kinds_unique": { "const": true },
+            "binary_magic_matches_hex": { "const": true },
+            "binary_end_magic_matches_hex": { "const": true }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sources", "notes"],
+      "properties": {
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["path", "bytes", "sha256"],
+            "properties": {
+              "path": { "type": "string", "pattern": "^[A-Za-z0-9._/-]+$" },
+              "bytes": { "type": "integer", "minimum": 1 },
+              "sha256": { "$ref": "#/$defs/sha256" }
+            }
+          }
+        },
+        "notes": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "input_config": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "stick_deadzone",
+        "stick_outer_deadzone",
+        "stick_as_dpad_threshold",
+        "trigger_deadzone",
+        "repeat_delay_frames",
+        "repeat_interval_frames"
+      ],
+      "properties": {
+        "stick_deadzone": { "type": "number", "minimum": 0, "maximum": 1 },
+        "stick_outer_deadzone": { "type": "number", "minimum": 0, "maximum": 1 },
+        "stick_as_dpad_threshold": { "type": "number", "minimum": 0, "maximum": 1 },
+        "trigger_deadzone": { "type": "number", "minimum": 0, "maximum": 1 },
+        "repeat_delay_frames": { "type": "integer", "minimum": 0, "maximum": 1000000 },
+        "repeat_interval_frames": { "type": "integer", "minimum": 0, "maximum": 1000000 }
+      }
+    },
+    "layout_field": {
+      "type": "object",
+      "required": ["name", "type"],
+      "properties": {
+        "name": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+        "type": { "type": "string", "minLength": 1 },
+        "offset": { "type": "integer", "minimum": 0 },
+        "value": { "type": ["string", "integer"] },
+        "values": { "type": "array", "items": { "type": "integer" } },
+        "bits": { "type": "string" },
+        "maximum": { "type": "integer" },
+        "hex": { "type": "string", "pattern": "^[0-9a-f]+$" }
+      }
+    },
+    "range_rule": {
+      "type": "object",
+      "required": ["maximum", "finite"],
+      "properties": {
+        "exclusive_minimum": { "type": "number" },
+        "minimum": { "type": "number" },
+        "maximum": { "type": "number", "minimum": 0 },
+        "finite": { "const": true }
+      }
+    }
+  }
+}
