@@ -54,6 +54,9 @@ jobs:
       - name: Test
         run: ctest --test-dir build/host --output-on-failure
 
+      - name: Asset pipeline gate
+        run: python3 tools/assets/check_asset_pipeline.py
+
   windows-msvc:
     name: Windows MSVC (C++${{ matrix.cxx_standard }})
     runs-on: windows-latest
@@ -91,4 +94,10 @@ jobs:
         shell: pwsh
         run: |
           ctest --test-dir build/host -C Release --output-on-failure
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Asset pipeline gate
+        shell: pwsh
+        run: |
+          python tools/assets/check_asset_pipeline.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
