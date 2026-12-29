@@ -96,6 +96,8 @@ add_subdirectory(src/ui)
 add_subdirectory(src/slice)
 # r03 gameplay data loader + pure deterministic rules.
 add_subdirectory(src/gameplay)
+# r28 runtime persistence service over dg_save/dg_platform/dg_boot_sequence.
+add_subdirectory(src/persistence)
 
 if(DG_BUILD_TESTS)
   add_subdirectory(tests)
@@ -104,6 +106,7 @@ if(DG_BUILD_TESTS)
   add_subdirectory(tests/video)
   add_subdirectory(tests/slice)
   add_subdirectory(tests/gameplay)
+  add_subdirectory(tests/persistence)
 endif()
 
 message(STATUS "drunken_goddess ${PROJECT_VERSION}: cxx_std=${DG_CXX_STANDARD} target_ps4=${DG_TARGET_PS4} tests=${DG_BUILD_TESTS}")

@@ -11,6 +11,14 @@ mapped to b08 evidence (and unresolved gaps marked) in
 clean-room and **not** compatible with original UE save files; PS4 hardware
 execution is still unverified.
 
+> **Runtime layer (task r28):** the runtime save/profile/settings service,
+> save slots, legacy settings migration, language ownership/b18 seam, write
+> locks and BootFlow `BootSaveStore` adapter live in `src/persistence/` on top
+> of this library. See [`persistence_service.md`](persistence_service.md) for
+> its API, per-platform application paths, file layout, schemas and concurrency
+> rules. The r04 material below remains the underlying `dg_save` library
+> reference.
+
 Source root: `src/save/` (C++17, no third-party dependencies).
 
 ```text
@@ -488,6 +496,9 @@ remain unverified here.
   POSIX branch and `__ORBIS__` macro with the OpenOrbis toolchain.
 - **c12**: on-device test of atomic rename + `fsync`, power-loss behavior,
   writable path permissions and backup/quarantine recovery on PS4 hardware.
-- Not implemented deliberately: encryption/anti-tamper, compression, cloud
-  sync, multi-process locking, and UI-level settings application (audio
-  backend d06 / renderer d04 / input d07 consume these structs).
+- Not implemented deliberately in `dg_save`: encryption/anti-tamper,
+  compression, cloud sync, and locking (r28's `PersistenceService` adds
+  advisory `<primary>.lock` files above this library; see
+  [`persistence_service.md`](persistence_service.md)), plus UI-level settings
+  application (audio backend d06 / renderer d04 / input d07 consume these
+  structs).
