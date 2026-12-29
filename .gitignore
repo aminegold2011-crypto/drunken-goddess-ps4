@@ -31,6 +31,12 @@ dgps4-cache/
 *.ogg
 *.mp3
 *.flac
+# Raw pre-decoded video frames / uncompressed frame containers (never commit)
+*.rgba
+*.dgfv
+*.yuv
+*.nv12
+*.p010
 
 # Build outputs / Python caches
 __pycache__/
