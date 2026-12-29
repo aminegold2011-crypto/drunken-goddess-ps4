@@ -557,8 +557,13 @@ struct AssetRegistry::Impl {
     return static_cast<uint32_t>(std::min<uint64_t>(count, cap));
   }
 
-  Status StreamChunk(std::string_view id, uint32_t chunk_index,
-                     std::vector<uint8_t>& out) {
+  // Shared validation/location for stream reads. On success `data` points at
+  // `length` raw bytes inside the in-memory pack (valid while the registry is
+  // mounted) and the stream statistics are updated exactly once.
+  Status LocateStreamChunk(std::string_view id, uint32_t chunk_index,
+                           const uint8_t*& data, size_t& length) {
+    data = nullptr;
+    length = 0;
     uint32_t idx = 0;
     const AssetEntry* e = FindEntry(id, &idx);
     if (e == nullptr) {
@@ -595,21 +600,51 @@ struct AssetRegistry::Impl {
               " out of range (chunk_count=" +
               std::to_string(StreamChunkCount(id)) + ")");
     }
-    const uint64_t length = std::min<uint64_t>(chunk, e->raw_size - start);
+    const uint64_t len = std::min<uint64_t>(chunk, e->raw_size - start);
     const uint64_t file_offset = e->offset + start;
     const std::vector<uint8_t>& pack_bytes = open_packs[pidx].bytes();
     if (file_offset > pack_bytes.size() ||
-        length > static_cast<uint64_t>(pack_bytes.size()) - file_offset) {
+        len > static_cast<uint64_t>(pack_bytes.size()) - file_offset) {
       return Status::Error(
           ErrorCode::PackCatalogMismatch,
           "asset '" + e->path + "': stream range exceeds pack '" + pe.id +
               "' size");
     }
-    out.assign(pack_bytes.begin() + static_cast<size_t>(file_offset),
-               pack_bytes.begin() +
-                   static_cast<size_t>(file_offset + length));
+    data = pack_bytes.data() + static_cast<size_t>(file_offset);
+    length = static_cast<size_t>(len);
     stats.stream_reads += 1;
-    stats.stream_bytes += length;
+    stats.stream_bytes += len;
+    return Status::Ok();
+  }
+
+  Status StreamChunk(std::string_view id, uint32_t chunk_index,
+                     std::vector<uint8_t>& out) {
+    const uint8_t* data = nullptr;
+    size_t length = 0;
+    Status st = LocateStreamChunk(id, chunk_index, data, length);
+    if (!st.ok()) return st;
+    out.assign(data, data + length);
+    return Status::Ok();
+  }
+
+  Status StreamChunkInto(std::string_view id, uint32_t chunk_index,
+                         uint8_t* dst, size_t capacity, size_t* out_size) {
+    if (out_size != nullptr) *out_size = 0;
+    const uint8_t* data = nullptr;
+    size_t length = 0;
+    Status st = LocateStreamChunk(id, chunk_index, data, length);
+    if (!st.ok()) return st;
+    if (length > capacity || (length > 0 && dst == nullptr)) {
+      return Status::Error(
+          ErrorCode::InvalidArgument,
+          "asset stream chunk buffer too small for '" + std::string(id) +
+              "' chunk " + std::to_string(chunk_index) + " (" + std::to_string(length) +
+              " bytes needed, " + std::to_string(capacity) + " available)");
+    }
+    if (length > 0) {
+      std::memcpy(dst, data, length);
+    }
+    if (out_size != nullptr) *out_size = length;
     return Status::Ok();
   }
 };
@@ -1163,11 +1198,18 @@ Status AssetRegistry::stream_chunk(std::string_view id, uint32_t chunk_index,
     return Status::Error(ErrorCode::InvalidArgument,
                          "asset registry is not mounted");
   }
-  std::vector<uint8_t> result;
-  Status st = impl_->StreamChunk(id, chunk_index, result);
-  if (!st.ok()) return st;
-  out = std::move(result);
-  return Status::Ok();
+  return impl_->StreamChunk(id, chunk_index, out);
+}
+
+Status AssetRegistry::stream_chunk_into(std::string_view id, uint32_t chunk_index,
+                                        uint8_t* dst, size_t capacity,
+                                        size_t* out_size) {
+  if (out_size != nullptr) *out_size = 0;
+  if (!mounted()) {
+    return Status::Error(ErrorCode::InvalidArgument,
+                         "asset registry is not mounted");
+  }
+  return impl_->StreamChunkInto(id, chunk_index, dst, capacity, out_size);
 }
 
 CacheStats AssetRegistry::stats() const {

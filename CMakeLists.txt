@@ -147,6 +147,7 @@ set(_dg_required_targets
   dgpack
   dg_text
   dg_audio
+  dg_audio_service
   dg_input
   dg_save
   dg_video
@@ -195,6 +196,7 @@ if(DG_BUILD_TESTS)
     dg_ps4_audio_out_tests
     dg_ps4_audio_runtime_tests
     dg_audio_cue_tests
+    dg_audio_service_tests
     dg_save_tests
     dg_save_tests_ps4sim
     dg_input_tests
