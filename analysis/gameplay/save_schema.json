@@ -1467,7 +1467,16 @@
             "text": "WasTrickAfterCheerScriptPlayedThisTurn",
             "offset": "0x78e0ef0"
           }
-        ]
+        ],
+        "b20_resolution": {
+          "classification": "not required",
+          "category": "runtime_transient_or_getter",
+          "required_for_save_resume": false,
+          "native_savegame_property": false,
+          "schema_change": "none",
+          "migration_impact": "none (token is not persisted)",
+          "evidence_ref": "analysis/gameplay/b20_token_evidence.json#/tokens/0"
+        }
       },
       {
         "_kind": "field",
@@ -1484,7 +1493,16 @@
             "text": "WasTrickUsedThisRound",
             "offset": "0x78e1c58"
           }
-        ]
+        ],
+        "b20_resolution": {
+          "classification": "not required",
+          "category": "runtime_transient_or_getter",
+          "required_for_save_resume": false,
+          "native_savegame_property": false,
+          "schema_change": "none",
+          "migration_impact": "none (token is not persisted)",
+          "evidence_ref": "analysis/gameplay/b20_token_evidence.json#/tokens/1"
+        }
       },
       {
         "_kind": "field",
@@ -1501,7 +1519,18 @@
             "text": "bHasWonAgainstFam",
             "offset": "0x78e18d0"
           }
-        ]
+        ],
+        "b20_resolution": {
+          "classification": "required",
+          "category": "direct_savegame_property",
+          "required_for_save_resume": true,
+          "native_savegame_property": true,
+          "schema_change": "new_profile_field",
+          "migration_impact": "added by profile schema v1->v2 migration with default false; v1 payloads remain loadable",
+          "evidence_ref": "analysis/gameplay/b20_token_evidence.json#/tokens/2",
+          "cpp_field": "has_won_against_fam",
+          "json_key": "bHasWonAgainstFam"
+        }
       },
       {
         "_kind": "field",
@@ -1518,7 +1547,18 @@
             "text": "bBarDrinkBonusPending",
             "offset": "0x78e1de8"
           }
-        ]
+        ],
+        "b20_resolution": {
+          "classification": "required",
+          "category": "direct_savegame_property",
+          "required_for_save_resume": true,
+          "native_savegame_property": true,
+          "schema_change": "new_profile_field",
+          "migration_impact": "added by profile schema v1->v2 migration with default false; v1 payloads remain loadable",
+          "evidence_ref": "analysis/gameplay/b20_token_evidence.json#/tokens/3",
+          "cpp_field": "bar_drink_bonus_pending",
+          "json_key": "bBarDrinkBonusPending"
+        }
       },
       {
         "_kind": "field",
@@ -1535,7 +1575,18 @@
             "text": "bFamRoomMorningTalkPending",
             "offset": "0x78e1768"
           }
-        ]
+        ],
+        "b20_resolution": {
+          "classification": "required",
+          "category": "direct_savegame_property",
+          "required_for_save_resume": true,
+          "native_savegame_property": true,
+          "schema_change": "new_profile_field",
+          "migration_impact": "added by profile schema v1->v2 migration with default false; v1 payloads remain loadable",
+          "evidence_ref": "analysis/gameplay/b20_token_evidence.json#/tokens/4",
+          "cpp_field": "fam_room_morning_talk_pending",
+          "json_key": "bFamRoomMorningTalkPending"
+        }
       },
       {
         "_kind": "field",
@@ -1552,7 +1603,16 @@
             "text": "FirstUsedTrickSkillItemID",
             "offset": "0x78e7ae8"
           }
-        ]
+        ],
+        "b20_resolution": {
+          "classification": "not required",
+          "category": "runtime_transient_or_getter",
+          "required_for_save_resume": false,
+          "native_savegame_property": false,
+          "schema_change": "none",
+          "migration_impact": "none (token is not persisted)",
+          "evidence_ref": "analysis/gameplay/b20_token_evidence.json#/tokens/5"
+        }
       },
       {
         "_kind": "field",
@@ -1569,7 +1629,16 @@
             "text": "OneNightEndingCount",
             "offset": "0x78e7d90"
           }
-        ]
+        ],
+        "b20_resolution": {
+          "classification": "not required",
+          "category": "rule_or_data_asset_config",
+          "required_for_save_resume": false,
+          "native_savegame_property": false,
+          "schema_change": "none",
+          "migration_impact": "none (token is not persisted)",
+          "evidence_ref": "analysis/gameplay/b20_token_evidence.json#/tokens/6"
+        }
       },
       {
         "_kind": "field",
@@ -1586,7 +1655,18 @@
             "text": "LevelWinCount",
             "offset": "0x78e7f98"
           }
-        ]
+        ],
+        "b20_resolution": {
+          "classification": "required",
+          "category": "direct_savegame_property",
+          "required_for_save_resume": true,
+          "native_savegame_property": true,
+          "schema_change": "new_profile_field",
+          "migration_impact": "added by profile schema v1->v2 migration with default 0; v1 payloads remain loadable",
+          "evidence_ref": "analysis/gameplay/b20_token_evidence.json#/tokens/7",
+          "cpp_field": "level_win_count",
+          "json_key": "levelWinCount"
+        }
       },
       {
         "_kind": "field",
@@ -1603,7 +1683,16 @@
             "text": "KeyItems",
             "offset": "0x78e8018"
           }
-        ]
+        ],
+        "b20_resolution": {
+          "classification": "not required",
+          "category": "rule_or_data_asset_config",
+          "required_for_save_resume": false,
+          "native_savegame_property": false,
+          "schema_change": "none",
+          "migration_impact": "none (token is not persisted)",
+          "evidence_ref": "analysis/gameplay/b20_token_evidence.json#/tokens/8"
+        }
       },
       {
         "_kind": "field",
@@ -1625,7 +1714,16 @@
             "text": "KeyItemCache_Key",
             "offset": "0x78f9010"
           }
-        ]
+        ],
+        "b20_resolution": {
+          "classification": "not required",
+          "category": "runtime_cache",
+          "required_for_save_resume": false,
+          "native_savegame_property": false,
+          "schema_change": "none",
+          "migration_impact": "none (token is not persisted)",
+          "evidence_ref": "analysis/gameplay/b20_token_evidence.json#/tokens/9"
+        }
       },
       {
         "_kind": "field",
@@ -1642,7 +1740,18 @@
             "text": "CurrentCoins",
             "offset": "0x78f7f00"
           }
-        ]
+        ],
+        "b20_resolution": {
+          "classification": "required",
+          "category": "runtime_mirror_of_saved_field",
+          "required_for_save_resume": true,
+          "native_savegame_property": false,
+          "schema_change": "none_existing_field",
+          "migration_impact": "none (covered by existing r04 profile field coins)",
+          "evidence_ref": "analysis/gameplay/b20_token_evidence.json#/tokens/10",
+          "json_key": "coins",
+          "existing_profile_field": "coins"
+        }
       },
       {
         "_kind": "field",
@@ -1659,7 +1768,18 @@
             "text": "CurrentPlayerLevel",
             "offset": "0x78f80b8"
           }
-        ]
+        ],
+        "b20_resolution": {
+          "classification": "required",
+          "category": "runtime_mirror_of_saved_field",
+          "required_for_save_resume": true,
+          "native_savegame_property": false,
+          "schema_change": "none_existing_field",
+          "migration_impact": "none (covered by existing r04 profile field playerLevel)",
+          "evidence_ref": "analysis/gameplay/b20_token_evidence.json#/tokens/11",
+          "json_key": "playerLevel",
+          "existing_profile_field": "player_level"
+        }
       },
       {
         "_kind": "field",
@@ -1676,7 +1796,18 @@
             "text": "CurrentTotalXP",
             "offset": "0x78f80f0"
           }
-        ]
+        ],
+        "b20_resolution": {
+          "classification": "required",
+          "category": "runtime_mirror_of_saved_field",
+          "required_for_save_resume": true,
+          "native_savegame_property": false,
+          "schema_change": "none_existing_field",
+          "migration_impact": "none (covered by existing r04 profile field totalXP)",
+          "evidence_ref": "analysis/gameplay/b20_token_evidence.json#/tokens/12",
+          "json_key": "totalXP",
+          "existing_profile_field": "total_xp"
+        }
       },
       {
         "_kind": "field",
@@ -1693,7 +1824,18 @@
             "text": "CurrentLevelWinCount",
             "offset": "0x78f82a8"
           }
-        ]
+        ],
+        "b20_resolution": {
+          "classification": "required",
+          "category": "runtime_mirror_of_saved_field",
+          "required_for_save_resume": true,
+          "native_savegame_property": false,
+          "schema_change": "covered_by_new_profile_field",
+          "migration_impact": "added with LevelWinCount by v1->v2 migration (default 0)",
+          "evidence_ref": "analysis/gameplay/b20_token_evidence.json#/tokens/13",
+          "cpp_field": "level_win_count",
+          "json_key": "levelWinCount"
+        }
       },
       {
         "_kind": "field",
@@ -1710,7 +1852,18 @@
             "text": "CurrentGameLevel",
             "offset": "0x78f7ac0"
           }
-        ]
+        ],
+        "b20_resolution": {
+          "classification": "required",
+          "category": "runtime_mirror_of_saved_field",
+          "required_for_save_resume": true,
+          "native_savegame_property": false,
+          "schema_change": "new_profile_field",
+          "migration_impact": "added by profile schema v1->v2 migration with default 0; v1 payloads remain loadable",
+          "evidence_ref": "analysis/gameplay/b20_token_evidence.json#/tokens/14",
+          "cpp_field": "game_level",
+          "json_key": "gameLevel"
+        }
       },
       {
         "_kind": "field",
@@ -1727,7 +1880,16 @@
             "text": "InternalLevel",
             "offset": "0x78ec180"
           }
-        ]
+        ],
+        "b20_resolution": {
+          "classification": "not required",
+          "category": "rule_or_data_asset_config",
+          "required_for_save_resume": false,
+          "native_savegame_property": false,
+          "schema_change": "none",
+          "migration_impact": "none (token is not persisted)",
+          "evidence_ref": "analysis/gameplay/b20_token_evidence.json#/tokens/15"
+        }
       },
       {
         "_kind": "field",
@@ -1744,7 +1906,16 @@
             "text": "FamTableLevel",
             "offset": "0x78ec190"
           }
-        ]
+        ],
+        "b20_resolution": {
+          "classification": "not required",
+          "category": "rule_or_data_asset_config",
+          "required_for_save_resume": false,
+          "native_savegame_property": false,
+          "schema_change": "none",
+          "migration_impact": "none (token is not persisted)",
+          "evidence_ref": "analysis/gameplay/b20_token_evidence.json#/tokens/16"
+        }
       },
       {
         "_kind": "field",
@@ -1761,7 +1932,16 @@
             "text": "LevelRoundIndex",
             "offset": "0x78ee5a0"
           }
-        ]
+        ],
+        "b20_resolution": {
+          "classification": "not required",
+          "category": "runtime_transient_or_getter",
+          "required_for_save_resume": false,
+          "native_savegame_property": false,
+          "schema_change": "none",
+          "migration_impact": "none (token is not persisted)",
+          "evidence_ref": "analysis/gameplay/b20_token_evidence.json#/tokens/17"
+        }
       },
       {
         "_kind": "field",
@@ -1778,7 +1958,18 @@
             "text": "CurrentRunAlcoholConsumed",
             "offset": "0x78f8150"
           }
-        ]
+        ],
+        "b20_resolution": {
+          "classification": "required",
+          "category": "runtime_mirror_of_saved_field",
+          "required_for_save_resume": true,
+          "native_savegame_property": false,
+          "schema_change": "none_existing_field",
+          "migration_impact": "none (covered by existing r04 profile field runAlcoholConsumed; native type now resolved as IntProperty, clean-room JSON keeps number)",
+          "evidence_ref": "analysis/gameplay/b20_token_evidence.json#/tokens/18",
+          "json_key": "runAlcoholConsumed",
+          "existing_profile_field": "run_alcohol_consumed"
+        }
       },
       {
         "_kind": "field",
@@ -1795,7 +1986,18 @@
             "text": "ClearedRound",
             "offset": "0x78f8270"
           }
-        ]
+        ],
+        "b20_resolution": {
+          "classification": "required",
+          "category": "runtime_mirror_of_saved_field",
+          "required_for_save_resume": true,
+          "native_savegame_property": false,
+          "schema_change": "none_existing_field",
+          "migration_impact": "none (covered by existing r04 profile field clearRoundIndex)",
+          "evidence_ref": "analysis/gameplay/b20_token_evidence.json#/tokens/19",
+          "json_key": "clearRoundIndex",
+          "existing_profile_field": "clear_round_index"
+        }
       },
       {
         "_kind": "field",
@@ -1817,7 +2019,18 @@
             "text": "CurrentEachRoundWinCounts_Key",
             "offset": "0x78f8460"
           }
-        ]
+        ],
+        "b20_resolution": {
+          "classification": "required",
+          "category": "runtime_mirror_of_saved_field",
+          "required_for_save_resume": true,
+          "native_savegame_property": false,
+          "schema_change": "none_existing_field",
+          "migration_impact": "none (covered by existing r04 profile field eachRoundWinCounts)",
+          "evidence_ref": "analysis/gameplay/b20_token_evidence.json#/tokens/20",
+          "json_key": "eachRoundWinCounts",
+          "existing_profile_field": "each_round_win_counts"
+        }
       },
       {
         "_kind": "field",
@@ -1839,7 +2052,18 @@
             "text": "SearchAssignments_Key",
             "offset": "0x78f8de0"
           }
-        ]
+        ],
+        "b20_resolution": {
+          "classification": "required",
+          "category": "runtime_mirror_of_saved_field",
+          "required_for_save_resume": true,
+          "native_savegame_property": false,
+          "schema_change": "none_existing_field",
+          "migration_impact": "none (covered by existing r04 search.soulAssignments; native struct field names are SpotName/SoulID vs clean-room spotID/soulID; see addendum)",
+          "evidence_ref": "analysis/gameplay/b20_token_evidence.json#/tokens/21",
+          "json_key": "search.soulAssignments",
+          "existing_profile_field": "search.soul_assignments"
+        }
       },
       {
         "_kind": "field",
@@ -1861,7 +2085,18 @@
             "text": "SkillItemRanks_Key",
             "offset": "0x78f87f8"
           }
-        ]
+        ],
+        "b20_resolution": {
+          "classification": "required",
+          "category": "direct_savegame_property",
+          "required_for_save_resume": true,
+          "native_savegame_property": true,
+          "schema_change": "new_profile_field",
+          "migration_impact": "added by profile schema v1->v2 migration with default {}; v1 payloads remain loadable",
+          "evidence_ref": "analysis/gameplay/b20_token_evidence.json#/tokens/22",
+          "cpp_field": "skill_item_ranks",
+          "json_key": "skillItemRanks"
+        }
       },
       {
         "_kind": "field",
@@ -1883,7 +2118,18 @@
             "text": "SeenSkillRanks_Key",
             "offset": "0x78f8938"
           }
-        ]
+        ],
+        "b20_resolution": {
+          "classification": "required",
+          "category": "direct_savegame_property",
+          "required_for_save_resume": true,
+          "native_savegame_property": true,
+          "schema_change": "new_profile_field",
+          "migration_impact": "added by profile schema v1->v2 migration with default {}; v1 payloads remain loadable",
+          "evidence_ref": "analysis/gameplay/b20_token_evidence.json#/tokens/23",
+          "cpp_field": "seen_skill_ranks",
+          "json_key": "seenSkillRanks"
+        }
       },
       {
         "_kind": "field",
@@ -1905,7 +2151,16 @@
             "text": "SkillItemCache_Key",
             "offset": "0x78f8b88"
           }
-        ]
+        ],
+        "b20_resolution": {
+          "classification": "not required",
+          "category": "runtime_cache",
+          "required_for_save_resume": false,
+          "native_savegame_property": false,
+          "schema_change": "none",
+          "migration_impact": "none (token is not persisted)",
+          "evidence_ref": "analysis/gameplay/b20_token_evidence.json#/tokens/24"
+        }
       },
       {
         "_kind": "field",
@@ -1927,7 +2182,16 @@
             "text": "DrinkCache_Key",
             "offset": "0x78f8ae0"
           }
-        ]
+        ],
+        "b20_resolution": {
+          "classification": "not required",
+          "category": "runtime_cache",
+          "required_for_save_resume": false,
+          "native_savegame_property": false,
+          "schema_change": "none",
+          "migration_impact": "none (token is not persisted)",
+          "evidence_ref": "analysis/gameplay/b20_token_evidence.json#/tokens/25"
+        }
       },
       {
         "_kind": "field",
@@ -1949,7 +2213,16 @@
             "text": "SoulCache_Key",
             "offset": "0x78f8fa8"
           }
-        ]
+        ],
+        "b20_resolution": {
+          "classification": "not required",
+          "category": "runtime_cache",
+          "required_for_save_resume": false,
+          "native_savegame_property": false,
+          "schema_change": "none",
+          "migration_impact": "none (token is not persisted)",
+          "evidence_ref": "analysis/gameplay/b20_token_evidence.json#/tokens/26"
+        }
       },
       {
         "_kind": "field",
@@ -1966,7 +2239,16 @@
             "text": "KeyItemsReturnedThisWin",
             "offset": "0x78f8bb8"
           }
-        ]
+        ],
+        "b20_resolution": {
+          "classification": "not required",
+          "category": "runtime_transient_or_getter",
+          "required_for_save_resume": false,
+          "native_savegame_property": false,
+          "schema_change": "none",
+          "migration_impact": "none (token is not persisted)",
+          "evidence_ref": "analysis/gameplay/b20_token_evidence.json#/tokens/27"
+        }
       },
       {
         "_kind": "field",
@@ -1983,7 +2265,16 @@
             "text": "KeyItemsSpitThisWin",
             "offset": "0x78f8bd0"
           }
-        ]
+        ],
+        "b20_resolution": {
+          "classification": "not required",
+          "category": "runtime_transient_or_getter",
+          "required_for_save_resume": false,
+          "native_savegame_property": false,
+          "schema_change": "none",
+          "migration_impact": "none (token is not persisted)",
+          "evidence_ref": "analysis/gameplay/b20_token_evidence.json#/tokens/28"
+        }
       },
       {
         "_kind": "field",
@@ -2000,7 +2291,16 @@
             "text": "UnlockedSkillItems",
             "offset": "0x78f8580"
           }
-        ]
+        ],
+        "b20_resolution": {
+          "classification": "not required",
+          "category": "runtime_transient_or_getter",
+          "required_for_save_resume": false,
+          "native_savegame_property": false,
+          "schema_change": "none",
+          "migration_impact": "none (token is not persisted)",
+          "evidence_ref": "analysis/gameplay/b20_token_evidence.json#/tokens/29"
+        }
       },
       {
         "_kind": "field",
@@ -2017,7 +2317,18 @@
             "text": "CurrentSkillItems",
             "offset": "0x78f8618"
           }
-        ]
+        ],
+        "b20_resolution": {
+          "classification": "required",
+          "category": "runtime_mirror_of_saved_field",
+          "required_for_save_resume": true,
+          "native_savegame_property": false,
+          "schema_change": "none_existing_field",
+          "migration_impact": "none (covered by existing r04 profile field currentSkillItemIDs)",
+          "evidence_ref": "analysis/gameplay/b20_token_evidence.json#/tokens/30",
+          "json_key": "currentSkillItemIDs",
+          "existing_profile_field": "current_skill_item_ids"
+        }
       },
       {
         "_kind": "field",
@@ -2034,7 +2345,16 @@
             "text": "RetiredSkillItems",
             "offset": "0x78f8658"
           }
-        ]
+        ],
+        "b20_resolution": {
+          "classification": "not required",
+          "category": "runtime_transient_or_getter",
+          "required_for_save_resume": false,
+          "native_savegame_property": false,
+          "schema_change": "none",
+          "migration_impact": "none (token is not persisted)",
+          "evidence_ref": "analysis/gameplay/b20_token_evidence.json#/tokens/31"
+        }
       },
       {
         "_kind": "field",
@@ -2051,7 +2371,16 @@
             "text": "CurrentSoulCapacity",
             "offset": "0x78f8170"
           }
-        ]
+        ],
+        "b20_resolution": {
+          "classification": "not required",
+          "category": "derived_runtime_value",
+          "required_for_save_resume": false,
+          "native_savegame_property": false,
+          "schema_change": "none",
+          "migration_impact": "none (token is not persisted)",
+          "evidence_ref": "analysis/gameplay/b20_token_evidence.json#/tokens/32"
+        }
       },
       {
         "_kind": "field",
@@ -2068,7 +2397,16 @@
             "text": "CurrentSoulVariety",
             "offset": "0x78f81a0"
           }
-        ]
+        ],
+        "b20_resolution": {
+          "classification": "not required",
+          "category": "derived_runtime_value",
+          "required_for_save_resume": false,
+          "native_savegame_property": false,
+          "schema_change": "none",
+          "migration_impact": "none (token is not persisted)",
+          "evidence_ref": "analysis/gameplay/b20_token_evidence.json#/tokens/33"
+        }
       },
       {
         "_kind": "field",
@@ -2085,7 +2423,16 @@
             "text": "bWonCoinFlip",
             "offset": "0x78e76e8"
           }
-        ]
+        ],
+        "b20_resolution": {
+          "classification": "not required",
+          "category": "runtime_transient_or_getter",
+          "required_for_save_resume": false,
+          "native_savegame_property": false,
+          "schema_change": "none",
+          "migration_impact": "none (token is not persisted)",
+          "evidence_ref": "analysis/gameplay/b20_token_evidence.json#/tokens/34"
+        }
       },
       {
         "_kind": "field",
@@ -2102,7 +2449,16 @@
             "text": "CurrentTurn",
             "offset": "0x78e75e8"
           }
-        ]
+        ],
+        "b20_resolution": {
+          "classification": "not required",
+          "category": "runtime_transient_or_getter",
+          "required_for_save_resume": false,
+          "native_savegame_property": false,
+          "schema_change": "none",
+          "migration_impact": "none (token is not persisted)",
+          "evidence_ref": "analysis/gameplay/b20_token_evidence.json#/tokens/35"
+        }
       },
       {
         "_kind": "field",
@@ -2119,7 +2475,18 @@
             "text": "bFamInRoom",
             "offset": "0x78e1710"
           }
-        ]
+        ],
+        "b20_resolution": {
+          "classification": "required",
+          "category": "direct_savegame_property",
+          "required_for_save_resume": true,
+          "native_savegame_property": true,
+          "schema_change": "new_profile_field",
+          "migration_impact": "added by profile schema v1->v2 migration with default false; v1 payloads remain loadable",
+          "evidence_ref": "analysis/gameplay/b20_token_evidence.json#/tokens/36",
+          "cpp_field": "fam_in_room",
+          "json_key": "bFamInRoom"
+        }
       },
       {
         "_kind": "field",
@@ -2136,7 +2503,16 @@
             "text": "bLevelAdvancedOnThisStart",
             "offset": "0x78e7a38"
           }
-        ]
+        ],
+        "b20_resolution": {
+          "classification": "not required",
+          "category": "runtime_transient_or_getter",
+          "required_for_save_resume": false,
+          "native_savegame_property": false,
+          "schema_change": "none",
+          "migration_impact": "none (token is not persisted)",
+          "evidence_ref": "analysis/gameplay/b20_token_evidence.json#/tokens/37"
+        }
       },
       {
         "_kind": "field",
@@ -2158,7 +2534,16 @@
             "text": "RunQualityBenchmark",
             "offset": "0x78fe4b0"
           }
-        ]
+        ],
+        "b20_resolution": {
+          "classification": "not required",
+          "category": "settings_ui_or_other_system",
+          "required_for_save_resume": false,
+          "native_savegame_property": false,
+          "schema_change": "none",
+          "migration_impact": "none (token is not persisted)",
+          "evidence_ref": "analysis/gameplay/b20_token_evidence.json#/tokens/38"
+        }
       }
     ],
     "search_state": {
@@ -8770,5 +9155,374 @@
     "BCS_AchievementRecord/StatRecord full fields and AchievementPending_EOS.sav format/path are unknown.",
     "Whether save data is saved by MySaveModule vs engine SaveGameSystem was not determined beyond the module name config.",
     "Transient vs persisted membership of runtime-cluster candidates must be validated by playtesting/instrumentation on a legal PC run or reconstructed behavior."
-  ]
+  ],
+  "b20_token_resolution": {
+    "task": "b20",
+    "evidence_file": "analysis/gameplay/b20_token_evidence.json",
+    "docs": [
+      "docs/gameplay/save_schema.md",
+      "docs/architecture/save_schema_evidence.md"
+    ],
+    "summary": {
+      "total_tokens": 39,
+      "required": 17,
+      "not_required": 22,
+      "unknown": 0,
+      "required_direct_savegame_properties": 7,
+      "required_runtime_mirrors": 10,
+      "required_covered_by_existing_r04_fields": 8,
+      "required_needing_new_or_extended_fields": 9,
+      "new_profile_save_fields": 8,
+      "profile_schema_version_before": 1,
+      "profile_schema_version_after": 2
+    },
+    "tokens": [
+      {
+        "token": "WasTrickAfterCheerScriptPlayedThisTurn",
+        "classification": "not required",
+        "category": "runtime_transient_or_getter",
+        "required_for_save_resume": false,
+        "native_savegame_property": false,
+        "schema_change": "none"
+      },
+      {
+        "token": "WasTrickUsedThisRound",
+        "classification": "not required",
+        "category": "runtime_transient_or_getter",
+        "required_for_save_resume": false,
+        "native_savegame_property": false,
+        "schema_change": "none"
+      },
+      {
+        "token": "bHasWonAgainstFam",
+        "classification": "required",
+        "category": "direct_savegame_property",
+        "required_for_save_resume": true,
+        "native_savegame_property": true,
+        "schema_change": "new_profile_field",
+        "cpp_field": "has_won_against_fam",
+        "json_key": "bHasWonAgainstFam"
+      },
+      {
+        "token": "bBarDrinkBonusPending",
+        "classification": "required",
+        "category": "direct_savegame_property",
+        "required_for_save_resume": true,
+        "native_savegame_property": true,
+        "schema_change": "new_profile_field",
+        "cpp_field": "bar_drink_bonus_pending",
+        "json_key": "bBarDrinkBonusPending"
+      },
+      {
+        "token": "bFamRoomMorningTalkPending",
+        "classification": "required",
+        "category": "direct_savegame_property",
+        "required_for_save_resume": true,
+        "native_savegame_property": true,
+        "schema_change": "new_profile_field",
+        "cpp_field": "fam_room_morning_talk_pending",
+        "json_key": "bFamRoomMorningTalkPending"
+      },
+      {
+        "token": "FirstUsedTrickSkillItemID",
+        "classification": "not required",
+        "category": "runtime_transient_or_getter",
+        "required_for_save_resume": false,
+        "native_savegame_property": false,
+        "schema_change": "none"
+      },
+      {
+        "token": "OneNightEndingCount",
+        "classification": "not required",
+        "category": "rule_or_data_asset_config",
+        "required_for_save_resume": false,
+        "native_savegame_property": false,
+        "schema_change": "none"
+      },
+      {
+        "token": "LevelWinCount",
+        "classification": "required",
+        "category": "direct_savegame_property",
+        "required_for_save_resume": true,
+        "native_savegame_property": true,
+        "schema_change": "new_profile_field",
+        "cpp_field": "level_win_count",
+        "json_key": "levelWinCount"
+      },
+      {
+        "token": "KeyItems",
+        "classification": "not required",
+        "category": "rule_or_data_asset_config",
+        "required_for_save_resume": false,
+        "native_savegame_property": false,
+        "schema_change": "none"
+      },
+      {
+        "token": "KeyItemCache",
+        "classification": "not required",
+        "category": "runtime_cache",
+        "required_for_save_resume": false,
+        "native_savegame_property": false,
+        "schema_change": "none"
+      },
+      {
+        "token": "CurrentCoins",
+        "classification": "required",
+        "category": "runtime_mirror_of_saved_field",
+        "required_for_save_resume": true,
+        "native_savegame_property": false,
+        "schema_change": "none_existing_field",
+        "json_key": "coins",
+        "existing_profile_field": "coins"
+      },
+      {
+        "token": "CurrentPlayerLevel",
+        "classification": "required",
+        "category": "runtime_mirror_of_saved_field",
+        "required_for_save_resume": true,
+        "native_savegame_property": false,
+        "schema_change": "none_existing_field",
+        "json_key": "playerLevel",
+        "existing_profile_field": "player_level"
+      },
+      {
+        "token": "CurrentTotalXP",
+        "classification": "required",
+        "category": "runtime_mirror_of_saved_field",
+        "required_for_save_resume": true,
+        "native_savegame_property": false,
+        "schema_change": "none_existing_field",
+        "json_key": "totalXP",
+        "existing_profile_field": "total_xp"
+      },
+      {
+        "token": "CurrentLevelWinCount",
+        "classification": "required",
+        "category": "runtime_mirror_of_saved_field",
+        "required_for_save_resume": true,
+        "native_savegame_property": false,
+        "schema_change": "covered_by_new_profile_field",
+        "cpp_field": "level_win_count",
+        "json_key": "levelWinCount"
+      },
+      {
+        "token": "CurrentGameLevel",
+        "classification": "required",
+        "category": "runtime_mirror_of_saved_field",
+        "required_for_save_resume": true,
+        "native_savegame_property": false,
+        "schema_change": "new_profile_field",
+        "cpp_field": "game_level",
+        "json_key": "gameLevel"
+      },
+      {
+        "token": "InternalLevel",
+        "classification": "not required",
+        "category": "rule_or_data_asset_config",
+        "required_for_save_resume": false,
+        "native_savegame_property": false,
+        "schema_change": "none"
+      },
+      {
+        "token": "FamTableLevel",
+        "classification": "not required",
+        "category": "rule_or_data_asset_config",
+        "required_for_save_resume": false,
+        "native_savegame_property": false,
+        "schema_change": "none"
+      },
+      {
+        "token": "LevelRoundIndex",
+        "classification": "not required",
+        "category": "runtime_transient_or_getter",
+        "required_for_save_resume": false,
+        "native_savegame_property": false,
+        "schema_change": "none"
+      },
+      {
+        "token": "CurrentRunAlcoholConsumed",
+        "classification": "required",
+        "category": "runtime_mirror_of_saved_field",
+        "required_for_save_resume": true,
+        "native_savegame_property": false,
+        "schema_change": "none_existing_field",
+        "json_key": "runAlcoholConsumed",
+        "existing_profile_field": "run_alcohol_consumed"
+      },
+      {
+        "token": "ClearedRound",
+        "classification": "required",
+        "category": "runtime_mirror_of_saved_field",
+        "required_for_save_resume": true,
+        "native_savegame_property": false,
+        "schema_change": "none_existing_field",
+        "json_key": "clearRoundIndex",
+        "existing_profile_field": "clear_round_index"
+      },
+      {
+        "token": "CurrentEachRoundWinCounts",
+        "classification": "required",
+        "category": "runtime_mirror_of_saved_field",
+        "required_for_save_resume": true,
+        "native_savegame_property": false,
+        "schema_change": "none_existing_field",
+        "json_key": "eachRoundWinCounts",
+        "existing_profile_field": "each_round_win_counts"
+      },
+      {
+        "token": "SearchAssignments",
+        "classification": "required",
+        "category": "runtime_mirror_of_saved_field",
+        "required_for_save_resume": true,
+        "native_savegame_property": false,
+        "schema_change": "none_existing_field",
+        "json_key": "search.soulAssignments",
+        "existing_profile_field": "search.soul_assignments"
+      },
+      {
+        "token": "SkillItemRanks",
+        "classification": "required",
+        "category": "direct_savegame_property",
+        "required_for_save_resume": true,
+        "native_savegame_property": true,
+        "schema_change": "new_profile_field",
+        "cpp_field": "skill_item_ranks",
+        "json_key": "skillItemRanks"
+      },
+      {
+        "token": "SeenSkillRanks",
+        "classification": "required",
+        "category": "direct_savegame_property",
+        "required_for_save_resume": true,
+        "native_savegame_property": true,
+        "schema_change": "new_profile_field",
+        "cpp_field": "seen_skill_ranks",
+        "json_key": "seenSkillRanks"
+      },
+      {
+        "token": "SkillItemCache",
+        "classification": "not required",
+        "category": "runtime_cache",
+        "required_for_save_resume": false,
+        "native_savegame_property": false,
+        "schema_change": "none"
+      },
+      {
+        "token": "DrinkCache",
+        "classification": "not required",
+        "category": "runtime_cache",
+        "required_for_save_resume": false,
+        "native_savegame_property": false,
+        "schema_change": "none"
+      },
+      {
+        "token": "SoulCache",
+        "classification": "not required",
+        "category": "runtime_cache",
+        "required_for_save_resume": false,
+        "native_savegame_property": false,
+        "schema_change": "none"
+      },
+      {
+        "token": "KeyItemsReturnedThisWin",
+        "classification": "not required",
+        "category": "runtime_transient_or_getter",
+        "required_for_save_resume": false,
+        "native_savegame_property": false,
+        "schema_change": "none"
+      },
+      {
+        "token": "KeyItemsSpitThisWin",
+        "classification": "not required",
+        "category": "runtime_transient_or_getter",
+        "required_for_save_resume": false,
+        "native_savegame_property": false,
+        "schema_change": "none"
+      },
+      {
+        "token": "UnlockedSkillItems",
+        "classification": "not required",
+        "category": "runtime_transient_or_getter",
+        "required_for_save_resume": false,
+        "native_savegame_property": false,
+        "schema_change": "none"
+      },
+      {
+        "token": "CurrentSkillItems",
+        "classification": "required",
+        "category": "runtime_mirror_of_saved_field",
+        "required_for_save_resume": true,
+        "native_savegame_property": false,
+        "schema_change": "none_existing_field",
+        "json_key": "currentSkillItemIDs",
+        "existing_profile_field": "current_skill_item_ids"
+      },
+      {
+        "token": "RetiredSkillItems",
+        "classification": "not required",
+        "category": "runtime_transient_or_getter",
+        "required_for_save_resume": false,
+        "native_savegame_property": false,
+        "schema_change": "none"
+      },
+      {
+        "token": "CurrentSoulCapacity",
+        "classification": "not required",
+        "category": "derived_runtime_value",
+        "required_for_save_resume": false,
+        "native_savegame_property": false,
+        "schema_change": "none"
+      },
+      {
+        "token": "CurrentSoulVariety",
+        "classification": "not required",
+        "category": "derived_runtime_value",
+        "required_for_save_resume": false,
+        "native_savegame_property": false,
+        "schema_change": "none"
+      },
+      {
+        "token": "bWonCoinFlip",
+        "classification": "not required",
+        "category": "runtime_transient_or_getter",
+        "required_for_save_resume": false,
+        "native_savegame_property": false,
+        "schema_change": "none"
+      },
+      {
+        "token": "CurrentTurn",
+        "classification": "not required",
+        "category": "runtime_transient_or_getter",
+        "required_for_save_resume": false,
+        "native_savegame_property": false,
+        "schema_change": "none"
+      },
+      {
+        "token": "bFamInRoom",
+        "classification": "required",
+        "category": "direct_savegame_property",
+        "required_for_save_resume": true,
+        "native_savegame_property": true,
+        "schema_change": "new_profile_field",
+        "cpp_field": "fam_in_room",
+        "json_key": "bFamInRoom"
+      },
+      {
+        "token": "bLevelAdvancedOnThisStart",
+        "classification": "not required",
+        "category": "runtime_transient_or_getter",
+        "required_for_save_resume": false,
+        "native_savegame_property": false,
+        "schema_change": "none"
+      },
+      {
+        "token": "bChooseBorderlessResolution",
+        "classification": "not required",
+        "category": "settings_ui_or_other_system",
+        "required_for_save_resume": false,
+        "native_savegame_property": false,
+        "schema_change": "none"
+      }
+    ]
+  }
 }

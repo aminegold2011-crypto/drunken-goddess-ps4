@@ -58,6 +58,19 @@ if(DGPACK_BUILD_TESTS)
     target_compile_options(dgpack_tests PRIVATE -Wall -Wextra -Wpedantic)
   endif()
 
+  # Small machine-readable reader probe used by the Python asset pipeline gate
+  # (tools/assets/check_asset_pipeline.py) to cross-check the Python and C++
+  # dgpack implementations, and as a CTest smoke test on the fixture pack.
+  add_executable(dgpack_probe "${DGPACK_REPO_ROOT}/tests/assets/dgpack_probe.cpp")
+  target_link_libraries(dgpack_probe PRIVATE dgpack)
+  target_compile_features(dgpack_probe PRIVATE cxx_std_17)
+  if(MSVC)
+    target_compile_options(dgpack_probe PRIVATE /W4)
+  else()
+    target_compile_options(dgpack_probe PRIVATE -Wall -Wextra -Wpedantic)
+  endif()
+  add_test(NAME dgpack_cpp_probe_fixture COMMAND dgpack_probe "${DGPACK_TEST_FIXTURE_PATH}")
+
   find_package(Python3 COMPONENTS Interpreter QUIET)
   set(DGPACK_TEST_ARGS "${DGPACK_TEST_FIXTURE_PATH}")
   if(Python3_Interpreter_FOUND)
