@@ -229,6 +229,36 @@ class CompileOutputTests(unittest.TestCase):
             errors_for("boot_config", lambda p: p["events"].__setitem__("kNavigateUp", 999))
         )
         self.assertTrue(
+            errors_for(
+                "boot_config",
+                lambda p: p["notice_text"].__setitem__("heading_key", "SYS_STARTUP_000"),
+            )
+        )
+        self.assertTrue(
+            errors_for(
+                "boot_config",
+                lambda p: p["logo_variant_rule"]["switch_cases"].__setitem__("zh-Hant", "SC"),
+            )
+        )
+        self.assertTrue(
+            errors_for(
+                "boot_config",
+                lambda p: p["notice_timeline"].__setitem__("total_seconds", 1.5),
+            )
+        )
+        self.assertTrue(
+            errors_for(
+                "boot_config",
+                lambda p: p["question_resolution"][0].__setitem__("status", "unknown"),
+            )
+        )
+        self.assertTrue(
+            errors_for(
+                "boot_config",
+                lambda p: p["timing_seconds"].__setitem__("logo_fallback_duration_seconds", 1.5),
+            )
+        )
+        self.assertTrue(
             errors_for("boot_config", lambda p: p["languages"][0].__setitem__("display_key", "bad"))
         )
         self.assertTrue(
@@ -619,21 +649,29 @@ class BootConfigTests(unittest.TestCase):
         mapping = self.p["logo_variant_for_language"]
         self.assertEqual(set(mapping), {item["code"] for item in self.p["languages"]})
         for code, variant in mapping.items():
-            if code in ("ja",):
+            if code == "ja":
                 expected = "JP"
-            elif code in ("zh-Hans", "zh-Hant"):
+            elif code == "zh-Hans":
                 expected = "SC"
             else:
                 expected = "EN"
             self.assertEqual(variant, expected, code)
         self.assertEqual(mapping["ja"], "JP")
         self.assertEqual(mapping["zh-Hans"], "SC")
-        self.assertEqual(mapping["zh-Hant"], "SC")
+        self.assertEqual(mapping["zh-Hant"], "EN")
+        self.assertEqual(mapping["en"], "EN")
         rules = {rule["variant"]: rule for rule in self.p["logo_variant_rules"]}
         self.assertEqual(set(rules), {"EN", "JP", "SC"})
-        self.assertEqual(rules["JP"]["codes"], ["ja", "jp"])
-        self.assertEqual(rules["SC"]["codes"], ["zh-Hans", "zh-Hant", "zh"])
-        self.assertTrue(rules["EN"]["fallback"])
+        self.assertEqual(rules["JP"]["codes"], ["ja"])
+        self.assertEqual(rules["SC"]["codes"], ["zh-Hans"])
+        self.assertEqual(rules["EN"], {"variant": "EN", "fallback": True})
+        rule = self.p["logo_variant_rule"]
+        self.assertEqual(rule["switch_cases"], {"en": "EN", "ja": "JP", "zh-Hans": "SC"})
+        self.assertEqual(rule["default"], "EN")
+        self.assertEqual(rule["widget_switcher_index"], {"EN": 0, "JP": 1, "SC": 2})
+        self.assertEqual(
+            rule["non_aliases"], ["zh-Hant", "zh", "jp", "zh-hans-CN", "ja-JP"]
+        )
         x = self.p["cross_references"]
         self.assertEqual(x["logo_variant_for_language"], mapping)
         partition: list[str] = []
@@ -645,7 +683,18 @@ class BootConfigTests(unittest.TestCase):
         self.assertFalse(self.p["show_splash"])
         self.assertTrue(self.p["splash_skippable"])
         self.assertTrue(self.p["notice_auto_advance"])
-        self.assertEqual(self.p["notice_text_key"], "SYS_STARTUP_000")
+        notice = self.p["notice_text"]
+        self.assertEqual(notice["table"], "DA_LocalizeTextData_UI")
+        self.assertEqual(notice["heading_key"], "SYS_ATTENTION_010")
+        self.assertEqual(notice["body_key"], "SYS_ATTENTION_020")
+        self.assertEqual(notice["heading_en"], "A Request from Hell's Bar")
+        self.assertIn("depictions of alcohol and drinking", notice["body_en"])
+        self.assertEqual(len(notice["languages"]), 15)
+        self.assertEqual(
+            notice["unrelated_system_keys"],
+            {"SYS_STARTUP_000": "Pact sealed.", "SYS_STARTUP_010": "Welcome to Hell."},
+        )
+        self.assertEqual(self.p["timing_seconds"]["logo_fallback_duration_seconds"], 40.541667)
         sw = self.p["switches"]
         self.assertEqual(
             sw["defaults"],
@@ -690,6 +739,104 @@ class BootConfigTests(unittest.TestCase):
         self.assertEqual(orders, sorted(orders))
         self.assertEqual(len({item["id"] for item in self.p["sequence_digest"]}), len(orders))
 
+    def test_b18_confirmed_evidence_and_question_resolution(self):
+        ev = read_json("analysis/gameplay/boot_b18_evidence.json")
+        confirmed = ev["confirmed"]
+        for key in (
+            "notice_text",
+            "notice_timeline",
+            "logo_media",
+            "logo_variant_rule",
+            "save_system_class",
+            "window_title",
+            "engine_media_notes",
+        ):
+            self.assertEqual(self.p[key], confirmed[key], key)
+        self.assertEqual(self.p["question_resolution"], ev["questions"])
+        timeline = self.p["notice_timeline"]
+        self.assertEqual(timeline["source"], "WB_Boot Start_INST export 41")
+        self.assertEqual(timeline["fam_clip"], "T_FAM_STANDBY_A_TYPEC_07")
+        self.assertEqual(timeline["ticks_per_second"], 60000)
+        self.assertEqual(timeline["fade_in_end_ticks"], 30000)
+        self.assertEqual(timeline["hold_end_ticks"], 300000)
+        self.assertEqual(timeline["fade_out_start_ticks"], 300000)
+        self.assertEqual(timeline["playback_range_end_exclusive_ticks"], 330001)
+        self.assertEqual(timeline["fade_in_seconds"], 0.5)
+        self.assertEqual(timeline["hold_seconds"], 4.5)
+        self.assertEqual(timeline["fade_out_seconds"], 0.5)
+        self.assertEqual(timeline["total_seconds"], 5.5)
+        self.assertEqual(timeline["display_rate"], "20/1")
+        self.assertEqual(timeline["fam_transform"]["rotation_end_deg"], 90.0)
+        self.assertEqual(timeline["fam_transform"]["scale_end"], 0.0)
+        self.assertEqual(timeline["widgets"]["AA_logo"]["material"], "MP_Logo_Video_Mat")
+        self.assertEqual(timeline["widgets"]["AA_logo"]["initial_visibility"], "Collapsed")
+        self.assertEqual(timeline["widgets"]["Fam"]["material"], "MI_Boot_Fam_ChromaKey")
+        self.assertEqual(timeline["widgets"]["SkipButton"], "WB_Common_SkipButton_C")
+        logo = self.p["logo_media"]
+        self.assertEqual(logo["movie_duration_seconds"], 40.541667)
+        for variant, path in self.p["logo_movies"].items():
+            self.assertEqual(path, "Movie/" + logo["movies"][variant]["relative_path"])
+            self.assertEqual(
+                logo["movies"][variant]["companion_asset"],
+                "Bacchus/Movie/" + logo["movies"][variant]["relative_path"].replace(".mp4", ".uasset"),
+            )
+        self.assertEqual(logo["movies"]["EN"]["bytes"], 83715183)
+        self.assertEqual(logo["movies"]["JP"]["bytes"], 83685215)
+        self.assertEqual(logo["movies"]["SC"]["bytes"], 53918832)
+        self.assertEqual(logo["fam_clip"]["name"], "T_FAM_STANDBY_A_TYPEC_07")
+        self.assertEqual(logo["fam_clip"]["relative_path"], "Fam/T_FAM_STANDBY_A_TYPEC_07.mp4")
+        self.assertEqual(logo["fam_clip"]["bytes"], 445146)
+        self.assertEqual(logo["fam_clip"]["duration_seconds"], 1.0)
+        save_cls = self.p["save_system_class"]
+        self.assertEqual(save_cls["class"], "BCS_SystemSaveGame")
+        self.assertEqual(
+            [p["name"] for p in save_cls["confirmed_reflected_properties"]],
+            ["SaveDataVersion", "CultureName"],
+        )
+        self.assertEqual(save_cls["slot_filenames_observed"], [])
+        self.assertEqual(
+            save_cls["clean_room_projection_fields"],
+            self.p["cross_references"]["save_system_keys"],
+        )
+        self.assertIn("SaveDataVersion", self.p["boot_system_data"]["save_mapping_status"])
+        self.assertIn("u4", self.p["boot_system_data"]["save_mapping_status"])
+        self.assertEqual(self.p["window_title"]["localization_key"], "SYS_WINDOW_TITLE_010")
+        self.assertEqual(
+            self.p["window_title"]["exe_string_offsets"]["LastWindowTitle"],
+            ["0x7554a70", "0x7939c68"],
+        )
+        self.assertEqual(self.p["engine_media_notes"]["plugin"], "ElectraPlayer")
+        self.assertEqual(self.p["engine_media_notes"]["logo_companions_carrying_electra_strings"], 3)
+        self.assertFalse(self.p["engine_media_notes"]["runtime_decode_performed"])
+        statuses = {q["id"]: q["status"] for q in self.p["question_resolution"]}
+        self.assertEqual(
+            statuses,
+            {
+                "u1": "resolved",
+                "u2": "narrowed",
+                "u3": "resolved",
+                "u4": "narrowed",
+                "u5": "narrowed",
+                "u6": "narrowed",
+                "u7": "narrowed",
+            },
+        )
+        for q in self.p["question_resolution"]:
+            self.assertTrue(q["summary"])
+            self.assertTrue(q["remaining"])
+            self.assertTrue(q["confirmed"])
+            self.assertTrue(q["evidence"])
+        checks = self.p["cross_references"]["checks"]
+        for check in (
+            "notice_keys_match_b18",
+            "notice_timeline_consistent",
+            "logo_media_matches_config",
+            "question_resolution_ids_u1_to_u7",
+            "question_resolution_statuses_valid",
+        ):
+            self.assertTrue(checks[check], check)
+        self.assertEqual(len(self.p["timing_seconds"]), 8)
+
     def test_boot_system_data_maps_to_save_system_fields(self):
         system_fields = self.save["cross_references"]["system_fields"]
         x = self.p["cross_references"]
@@ -713,6 +860,7 @@ class BootConfigTests(unittest.TestCase):
         self.assertEqual(counts["title_actions"], len(self.p["title_actions"]))
         self.assertEqual(counts["error_codes"], len(self.p["error_codes"]))
         self.assertEqual(counts["open_questions"], len(self.p["open_questions"]))
+        self.assertEqual(counts["question_resolution"], len(self.p["question_resolution"]))
 
 
 class SaveSchemaTests(unittest.TestCase):
@@ -810,7 +958,7 @@ class SaveSchemaTests(unittest.TestCase):
         schemas = self.p["schemas"]
         self.assertEqual(set(schemas), {"user_settings", "profile", "challenge", "system", "achievements"})
         expected_counts = {
-            "profile": (28, 1),
+            "profile": (36, 2),
             "challenge": (5, 1),
             "system": (4, 1),
             "achievements": (2, 1),
@@ -854,6 +1002,73 @@ class SaveSchemaTests(unittest.TestCase):
         self.assertEqual(system_fields["lastWindowTitle"]["maxLength"], 256)
         challenge_fields = {f["key"]: f for f in schemas["challenge"]["fields"]}
         self.assertEqual(challenge_fields["bgmGameLevel"]["maximum"], 1000000000)
+
+    def test_profile_v2_fields_and_v1_v2_migration(self):
+        profile = self.p["schemas"]["profile"]
+        self.assertEqual(profile["schema_version"], 2)
+        self.assertEqual(profile["default_payload"]["schemaVersion"], 2)
+        fields = {f["key"]: f for f in profile["fields"]}
+        self.assertEqual(len(fields), 36)
+        default = profile["default_payload"]
+        for key in ("gameLevel", "levelWinCount"):
+            self.assertEqual(fields[key]["type"], "integer")
+            self.assertEqual(fields[key]["default"], 0)
+            self.assertEqual(fields[key]["minimum"], 0)
+            self.assertEqual(fields[key]["maximum"], 1000000000)
+            self.assertEqual(default[key], 0)
+            self.assertEqual(fields[key]["clamp"], "integer clamp [0, 1000000000]")
+        for key in ("skillItemRanks", "seenSkillRanks"):
+            self.assertEqual(fields[key]["type"], "object")
+            self.assertEqual(fields[key]["default"], {})
+            self.assertEqual(default[key], {})
+            self.assertEqual(fields[key]["maxProperties"], 1024)
+            self.assertEqual(
+                fields[key]["additionalProperties"],
+                {"type": "integer", "minimum": 0, "maximum": 1000000000},
+            )
+        for key in (
+            "bHasWonAgainstFam",
+            "bBarDrinkBonusPending",
+            "bFamRoomMorningTalkPending",
+            "bFamInRoom",
+        ):
+            self.assertEqual(fields[key]["type"], "boolean")
+            self.assertIs(fields[key]["default"], False)
+            self.assertIs(default[key], False)
+        self.assertEqual(
+            [f["key"] for f in profile["fields"]][-8:],
+            [
+                "gameLevel",
+                "levelWinCount",
+                "skillItemRanks",
+                "seenSkillRanks",
+                "bHasWonAgainstFam",
+                "bBarDrinkBonusPending",
+                "bFamRoomMorningTalkPending",
+                "bFamInRoom",
+            ],
+        )
+        mig = self.p["migrations"]["profile_v1_to_v2"]
+        self.assertEqual(mig["codec_kind"], "profile")
+        self.assertEqual(mig["from_version"], 1)
+        self.assertEqual(mig["to_version"], 2)
+        self.assertEqual(
+            mig["added_fields"],
+            {
+                "gameLevel": 0,
+                "levelWinCount": 0,
+                "skillItemRanks": {},
+                "seenSkillRanks": {},
+                "bHasWonAgainstFam": False,
+                "bBarDrinkBonusPending": False,
+                "bFamRoomMorningTalkPending": False,
+                "bFamInRoom": False,
+            },
+        )
+        self.assertIn("MigrationFailed", mig["invalid_payload"])
+        self.assertIn("migrate_profile_v1_to_v2", mig["trigger"])
+        self.assertEqual(self.p["migrations"]["settings_legacy_v1_to_v2"]["to_version"], 2)
+        self.assertIn("profile_v1_to_v2", self.p["migrations"])
 
     def test_caps_envelope_and_paths(self):
         caps = self.p["caps"]
@@ -929,7 +1144,7 @@ class SaveSchemaTests(unittest.TestCase):
         self.assertEqual(x["resolutions"], self.p["enums"]["resolutions"])
         self.assertEqual(x["text_speed_types"], self.p["enums"]["text_speed_types"])
         self.assertEqual(x["counts"]["user_settings_fields"], 36)
-        self.assertEqual(x["counts"]["profile_fields"], 28)
+        self.assertEqual(x["counts"]["profile_fields"], 36)
         self.assertEqual(x["counts"]["profile_search_fields"], 14)
         self.assertEqual(x["counts"]["challenge_fields"], 5)
         self.assertEqual(x["counts"]["system_fields"], 4)

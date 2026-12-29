@@ -130,11 +130,13 @@ const char* logo_variant_name(LogoVariant variant) {
 }
 
 LogoVariant logo_variant_for_language(std::string_view language_code) {
-    if (iequals(language_code, "ja") || iequals(language_code, "jp")) {
+    // b18 WB_Title_Logo.Update Image uses KismetStringLibrary:NotEqual_StriStri,
+    // an exact case-insensitive switch on "en", "ja" and "zh-Hans"; every
+    // other culture (including zh-Hant, zh, jp) falls through to EN.
+    if (iequals(language_code, "ja")) {
         return LogoVariant::JP;
     }
-    if (iequals(language_code, "zh-Hans") || iequals(language_code, "zh-Hant") ||
-        iequals(language_code, "zh")) {
+    if (iequals(language_code, "zh-Hans")) {
         return LogoVariant::SC;
     }
     return LogoVariant::EN;
@@ -235,8 +237,9 @@ bool validate_boot_config(const BootConfig& config, std::string* error) {
         return false;
     }
     if (config.logo_movie_en.empty() || config.logo_movie_jp.empty() ||
-        config.logo_movie_sc.empty() || config.notice_text_key.empty()) {
-        set_error(error, "logo movie ids and notice_text_key must be non-empty");
+        config.logo_movie_sc.empty() || config.notice_text_table.empty() ||
+        config.notice_heading_key.empty() || config.notice_body_key.empty()) {
+        set_error(error, "logo movie ids and notice text table/keys must be non-empty");
         return false;
     }
     const BootTiming& t = config.timing;
@@ -914,8 +917,11 @@ public:
         BootContext& ctx = *ctx_;
         enter_phase(ctx, BootPhase::Notice, name(), sm);
         ctx.record("notice_text", name(), sm.tick_index(),
-                   ctx.notice_text.empty() ? ("key=" + ctx.config.notice_text_key)
-                                           : ("text=" + ctx.notice_text));
+                   ctx.notice_text.empty()
+                       ? ("table=" + ctx.config.notice_text_table + " heading=" +
+                          ctx.config.notice_heading_key + " body=" +
+                          ctx.config.notice_body_key)
+                       : ("text=" + ctx.notice_text));
         ctx.record("auto_advance", name(), sm.tick_index(),
                    ctx.config.notice_auto_advance ? "on" : "off");
     }

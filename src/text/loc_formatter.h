@@ -55,4 +55,20 @@ struct FormatResult {
 FormatResult format_text(std::string_view pattern, const FormatArgs& args,
                          const FormatOptions& options = {});
 
+struct PlaceholderScan {
+  bool ok = true;  // true iff errors is empty
+  // Sorted unique canonical placeholder tokens (`{0}`, `{name}`); `{{`/`}}`
+  // escapes are not placeholders and whitespace inside braces is trimmed.
+  std::vector<std::string> placeholders;
+  // Total number of placeholder occurrences (including duplicates).
+  size_t occurrences = 0;
+  // Syntax errors (malformed/empty/leading-zero placeholders, unbalanced
+  // braces) with byte offsets. Argument availability is not checked here.
+  std::vector<std::string> errors;
+};
+
+// Validates placeholder syntax in a pattern without requiring arguments.
+// Uses the same grammar as format_text().
+PlaceholderScan scan_placeholders(std::string_view pattern);
+
 }  // namespace dg::text

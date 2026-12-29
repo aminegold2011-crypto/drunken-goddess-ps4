@@ -28,6 +28,7 @@ import re
 import struct
 import subprocess
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 DEFAULT_TITLE_ID = "DGOD00001"
@@ -315,6 +316,85 @@ def collect_files(staging: Path, gp4_path: Path, skip_icon_check: bool) -> list[
     return files
 
 
+def required_gp4_dirs(files: list[str]) -> set[str]:
+    """Return every parent directory path needed to place ``files`` in a GP4."""
+    required: set[str] = set()
+    for rel in files:
+        parts = rel.split("/")[:-1]
+        for index in range(1, len(parts) + 1):
+            required.add("/".join(parts[:index]))
+    return required
+
+
+def rootdir_xml(files: list[str]) -> str:
+    """Render a <rootdir> element covering every staged file's parent dirs."""
+    tree: dict[str, dict] = {}
+    for rel in files:
+        node = tree
+        for part in rel.split("/")[:-1]:
+            node = node.setdefault(part, {})
+    lines = ["\t<rootdir>"]
+
+    def emit(name: str, children: dict[str, dict], depth: int) -> None:
+        indent = "\t" * depth
+        if children:
+            lines.append(f'{indent}<dir targ_name="{name}">')
+            for child in sorted(children):
+                emit(child, children[child], depth + 1)
+            lines.append(f"{indent}</dir>")
+        else:
+            lines.append(f'{indent}<dir targ_name="{name}" />')
+
+    for name in sorted(tree):
+        emit(name, tree[name], 2)
+    lines.append("\t</rootdir>")
+    return "\n".join(lines)
+
+
+def patch_gp4_rootdir(gp4_path: Path, files: list[str]) -> set[str]:
+    """Add directories missing from the <rootdir> tree create-gp4 emitted.
+
+    OpenOrbis v0.5.4 ships create-gp4 v1.0, which hard-codes <rootdir> to
+    sce_sys/about, sce_module and assets/{audio,fonts,images,misc,videos}.
+    PkgTool.Core (LibOrbisPkg PfsProperties.BuildFSTree) resolves each file's
+    parent directory against that tree and throws "Sequence contains no
+    elements" for any other nested directory, e.g. assets/shaders/*.sb.
+    Rewrite <rootdir> from the real file list only when a required directory
+    is absent, leaving GP4s that create-gp4 already got right untouched.
+    """
+    text = gp4_path.read_text(encoding="utf-8")
+    required = required_gp4_dirs(files)
+    try:
+        root = ET.fromstring(text)
+        rootdir = root.find("rootdir")
+    except ET.ParseError as exc:
+        fail(f"create-gp4 wrote unparsable XML to {gp4_path}: {exc}")
+    existing: set[str] = set()
+    if rootdir is not None:
+        def walk(element: ET.Element, prefix: str) -> None:
+            for child in element.findall("dir"):
+                name = child.get("targ_name", "")
+                path = f"{prefix}/{name}" if prefix else name
+                existing.add(path)
+                walk(child, path)
+
+        walk(rootdir, "")
+    missing = sorted(required - existing)
+    if not missing:
+        return set()
+    pattern = re.compile(r"[ \t]*<rootdir>.*?</rootdir>[ \t]*\n?", re.DOTALL)
+    replacement = rootdir_xml(files) + "\n"
+    patched, count = pattern.subn(lambda _match: replacement, text, count=1)
+    if count != 1:
+        fail(f"cannot patch <rootdir> in {gp4_path}: expected one <rootdir> block, found {count}")
+    gp4_path.write_text(patched, encoding="utf-8", newline="\n")
+    print(
+        f"Patched {gp4_path} <rootdir> with missing directory entries: {', '.join(missing)}",
+        flush=True,
+    )
+    return set(missing)
+
+
 def write_gp4(
     staging: Path,
     gp4_path: Path,
@@ -339,6 +419,7 @@ def write_gp4(
     )
     if not gp4_path.is_file():
         fail(f"create-gp4 did not write {gp4_path}")
+    patch_gp4_rootdir(gp4_path, files)
     print(f"Wrote {gp4_path} ({len(files)} files)", flush=True)
     return files
 

@@ -43,3 +43,22 @@ Each `textures[]` entry records `asset_path`, `status`, `width`/`height`/`slices
 (with `filename`, `width`, `height`, `bytes`, `sha256`), `size_category`, `mip_count`,
 `virtual_texture`, and optional `note`/`error`. `converted_filename` is relative to
 `C:\dgps4-cache\analysis\textures`.
+
+## Runtime conversion outputs (task x01)
+
+* `texture_semantics.json` (285,815 B, SHA-256
+  `33cfd61b0b39d3a6965b7167f90d0ad979ceb14b3011fd3b9ede6a7cb65fcf88`) — 1,035
+  `/Game/` Texture2D/Texture2DArray entries derived from the e09 render-probe
+  dump with `python tools\assets\derive_texture_semantics.py --render-dump
+  <dump.jsonl> --out analysis\textures\texture_semantics.json`: exact `srgb`
+  (107 explicit `false`, 928 omitted/default `true`), compression, LOD group,
+  NeverStream, pixel format and mip count.
+* `texture_fragment.json` (843,707 B, SHA-256
+  `13ce8727008d037faf111c517f1781dfa1c56979171cf0431501fe32c4effb80`) —
+  `dg.asset-fragment/1` metadata for 1,101 runtime texture entries from 1,035
+  assets (1,059,831,930 B raw; payloads in
+  `C:\dgps4-cache\analysis\textures\runtime`, never committed). Regenerate with
+  `python tools\assets\convert_textures.py --jobs 4`.
+
+Pipeline documentation, exclusion table, budgets and validation commands:
+[`docs/rendering/texture_pipeline.md`](../../docs/rendering/texture_pipeline.md).

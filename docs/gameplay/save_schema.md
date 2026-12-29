@@ -1,13 +1,18 @@
-# Save data, settings and persistence clues (task b08)
+# Save data, settings and persistence clues (task b08; b20 runtime-token resolution)
 
 Clean-room analysis of the original Windows Steam build of **PUKEY GODDESS SHOT TRICK**
 (project version `1.0.2`, Steam AppID `4150720`). Sources are limited to
 `C:\dgps4-cache\original` and public tooling. No iOS-port artifacts were read, and all EOS
 credential values are redacted.
 
-- Machine-readable schema: [`analysis/gameplay/save_schema.json`](../../analysis/gameplay/save_schema.json)
-- Deterministic scanner/verifier: [`tools/gameplay/scan_save_clues.py`](../../tools/gameplay/scan_save_clues.py)
-- Verification result: `verified evidence entries: exe=560 config=158 utoc_asset=13; invariants=36; errors=0` (`SCHEMA VERIFICATION: OK`)
+- Machine-readable schemas:
+  - [`analysis/gameplay/save_schema.json`](../../analysis/gameplay/save_schema.json) (b08 baseline + `b20_token_resolution` addendum)
+  - [`analysis/gameplay/b20_token_evidence.json`](../../analysis/gameplay/b20_token_evidence.json) (full 39-token b20 evidence)
+- Deterministic verifiers:
+  - [`tools/gameplay/scan_save_clues.py`](../../tools/gameplay/scan_save_clues.py) (b08 scanner/invariants)
+  - [`tools/gameplay/verify_b20_token_evidence.py`](../../tools/gameplay/verify_b20_token_evidence.py) (b20 token/evidence/docs cross-check)
+- Verification result (b08 baseline): `verified evidence entries: exe=560 config=158 utoc_asset=13; invariants=36; errors=0` (`SCHEMA VERIFICATION: OK`, as reported by b08; full rerun requires `repak` config extraction)
+- Verification result (b20, run with `--original C:\dgps4-cache\original --mappings <dump>`): `B20_VERIFICATION: OK tokens=39 required=17 not_required=22 unknown=0 exe_offsets=47 mappings_classes=11 checks=1264 errors=0`
 
 ## 1. Evidence base
 
@@ -113,8 +118,13 @@ found. `SystemData` (wide `0x7939c88`) is the only candidate system-save identif
 Owner evidence: UClass/reflection exe(w) 0x78e4220, exe(w) 0x79196e8;
 redirect DefaultEngine.ini:146; normal/challenge payload
 tokens exe 0x78f8a00, exe 0x78f8a20.
-The redirects are the only property-ownership facts directly confirmed by config. Other field
-names are observed strings in the save cluster; ownership/type/default remain hypotheses.
+The redirects are the only property-ownership facts directly confirmed by config in b08. Task
+b20 additionally decoded `BCS_SaveGame` and related classes from the shipping exe's usmap
+payload: `BCS_SaveGame` has 46 own UPROPERTYs (all 33 b08 fields + 13 more), `BCS_SearchSaveState`
+has 12, and the nested/related owner classes are in `analysis/gameplay/b20_token_evidence.json`.
+Native UPROPERTY offsets, runtime default values and function bodies remain undecoded; clean-room
+JSON types remain explicit choices. Native types now known for existing r04 fields are listed in
+section 3.2.1.
 
 ### 3.1 Confirmed-name progress/unlock fields (33)
 
@@ -154,53 +164,174 @@ names are observed strings in the save cluster; ownership/type/default remain hy
 | `ChallengeBGMGameLevel` | confirmed | exe 0x78e0d08 | int32 (hypothesized) | Challenge mode: BGM game level |
 | `RunAlcoholConsumed` | confirmed | exe 0x78e1d48 | int32/float (hypothesized) | Alcohol consumed in the current run |
 
-### 3.2 Hypothesized transient/runtime candidates (39; not assumed persisted)
+### 3.2 Runtime/transient token resolution (39; task b20)
 
-These tokens sit in the main-game/runtime clusters near save code (`0x78e7xxx..0x78f9xxx`, plus
-five run/transient flags inside the main cluster). Persistence membership is hypothesized;
-the clean-room runtime should recompute them unless playtesting proves a resume need.
+Task **b20** evaluated all 39 b08 hypothesized transient/runtime tokens against: (a) native
+usmap reflection generated from the shipping exe with
+`tools/gameplay/state_probe --dump-mappings` (11,593 types / 2,079 enums), (b) Blueprint kismet
+probe across 267 loaded Bacchus packages, (c) `event_scripts_decoded.json`,
+`state_machine.json` and `data_assets.json`, and (d) shipping exe string/neighbor evidence.
+Full per-token JSON evidence: [`analysis/gameplay/b20_token_evidence.json`](../../analysis/gameplay/b20_token_evidence.json)
+(machine-readable addendum: `b20_token_resolution` in `save_schema.json`).
 
-| Field | Class | Evidence | Type (hypothesis) | Role / notes |
+**Resolution counts: 39 total — 17 required, 22 not required, 0 unknown.**
+
+Breakdown of the 17 required tokens:
+
+- **7 direct `BCS_SaveGame` UPROPERTYs**: `bHasWonAgainstFam`, `bBarDrinkBonusPending`,
+  `bFamRoomMorningTalkPending`, `LevelWinCount`, `SkillItemRanks`, `SeenSkillRanks`, `bFamInRoom`.
+- **10 runtime mirrors of persisted fields**: `CurrentCoins`, `CurrentPlayerLevel`,
+  `CurrentTotalXP`, `CurrentLevelWinCount`, `CurrentGameLevel`, `CurrentRunAlcoholConsumed`,
+  `ClearedRound`, `CurrentEachRoundWinCounts`, `SearchAssignments`, `CurrentSkillItems`.
+  - 8 are covered by existing r04 `ProfileSave` fields: `coins`, `playerLevel`, `totalXP`,
+    `runAlcoholConsumed`, `clearRoundIndex`, `eachRoundWinCounts`, `search.soulAssignments`,
+    `currentSkillItemIDs`.
+  - 9 required tokens need new storage and map to **8 new `ProfileSave` v2 fields** (7 direct
+    properties + `GameLevel` for `CurrentGameLevel`; `LevelWinCount` and `CurrentLevelWinCount`
+    share `levelWinCount`).
+- Breakdown of the 22 not-required tokens: 11 runtime transient/getter (`WasTrickAfterCheerScriptPlayedThisTurn`,
+  `WasTrickUsedThisRound`, `FirstUsedTrickSkillItemID`, `LevelRoundIndex`, `KeyItemsReturnedThisWin`,
+  `KeyItemsSpitThisWin`, `UnlockedSkillItems`, `RetiredSkillItems`, `bWonCoinFlip`, `CurrentTurn`,
+  `bLevelAdvancedOnThisStart`), 4 rule/data-asset config (`OneNightEndingCount`, `KeyItems`,
+  `InternalLevel`, `FamTableLevel`), 4 runtime caches (`KeyItemCache`, `SkillItemCache`,
+  `DrinkCache`, `SoulCache`), 2 derived runtime values (`CurrentSoulCapacity`,
+  `CurrentSoulVariety`), and 1 settings/UI flow flag (`bChooseBorderlessResolution`). None
+  requires persistence; the clean-room runtime recomputes/resets them, with no schema or
+  migration change.
+
+#### Token-by-token evidence (39/39)
+
+| # | Token | b20 classification | Native reflection (usmap) | Consumer evidence | Persistence need / schema & migration impact |
+|---|---|---|---|---|---|
+| 1 | `WasTrickAfterCheerScriptPlayedThisTurn` | not required (runtime transient/getter) | none (no UPROPERTY match in usmap) | BP kismet x14 (GA_MainGameState_Cheer.uasset:14); BP detail: CallFunc_WasTrickAfterCheerScriptPlayedThisTurn called on BCS_MainGameSubsystem in the Cheer state graph; exe neighbors: PlayTrickAfterCheerScript at exe 0x78d2e80; NotifyTrickUsed at exe 0x78cdaa0 | **Not persisted; no schema/migration change**: per-turn cheer/trick guard state; can be recomputed/reset on state entry; not needed to resume a saved profile |
+| 2 | `WasTrickUsedThisRound` | not required (runtime transient/getter) | none (no UPROPERTY match in usmap) | exe neighbors: NotifyTrickUsed at exe 0x78cdaa0; CanUseTrick at exe 0x78e4250; exe string near PlayerLevel/TotalXP/RunAlcoholConsumed cluster and trick-use API names; 0 BP kismet hits | **Not persisted; no schema/migration change**: tracks whether a trick was used in the current round; transient trick-use state, not a SaveGame property |
+| 3 | `bHasWonAgainstFam` | **required** (direct SaveGame property) | `BCS_SaveGame.bHasWonAgainstFam`: `BoolProperty` | none beyond native reflection (no BP/event hits) | **New profile v2 field** `has_won_against_fam` (JSON `bHasWonAgainstFam`, bool, default false); v1->v2 migration fills default, all v1 fields preserved. |
+| 4 | `bBarDrinkBonusPending` | **required** (direct SaveGame property) | `BCS_SaveGame.bBarDrinkBonusPending`: `BoolProperty` | none beyond native reflection (no BP/event hits) | **New profile v2 field** `bar_drink_bonus_pending` (JSON `bBarDrinkBonusPending`, bool, default false); v1->v2 migration fills default, all v1 fields preserved. |
+| 5 | `bFamRoomMorningTalkPending` | **required** (direct SaveGame property) | `BCS_SaveGame.bFamRoomMorningTalkPending`: `BoolProperty` | none beyond native reflection (no BP/event hits) | **New profile v2 field** `fam_room_morning_talk_pending` (JSON `bFamRoomMorningTalkPending`, bool, default false); v1->v2 migration fills default, all v1 fields preserved. |
+| 6 | `FirstUsedTrickSkillItemID` | not required (runtime transient/getter) | `BCS_MainGameSubsystem.FirstUsedTrickSkillItemID`: `IntProperty` | none beyond native reflection (no BP/event hits) | **Not persisted; no schema/migration change**: runtime first-trick bookkeeping; no SaveGame field and no BP consumer; reset with main-game state |
+| 7 | `OneNightEndingCount` | not required (rule/data-asset config) | `BCS_MainGameRuleDataAsset.OneNightEndingCount`: `IntProperty` | state_machine x3: listed in BCS_MainGameRuleDataAsset key properties and ending-logic notes; asset_probe x1 | **Not persisted; no schema/migration change**: rule data asset threshold; derived from data assets at runtime; persisted run counter is OneNightCount |
+| 8 | `LevelWinCount` | **required** (direct SaveGame property) | `BCS_KeyItemReturnOnWin.LevelWinCount`: `IntProperty`<br>`BCS_SaveGame.LevelWinCount`: `IntProperty` | state_machine x2: listed in BCS_SaveGame properties and in level AdvanceCondition {RequiredLevelWinCount} | **New profile v2 field** `level_win_count` (JSON `levelWinCount`, int [0, 1000000000], default 0); v1->v2 migration fills default, all v1 fields preserved. |
+| 9 | `KeyItems` | not required (rule/data-asset config) | `BCS_KeyItemReturnOnWin.KeyItems`: `ArrayProperty inner=SoftObjectProperty` | event scripts x32: BCS_ChobiCondition_KeyItemsReturnOnWin / KeyItemSpitOnWin condition classes and event script exports; data assets x2: BCS_GameLevelDataAsset properties KeyItemsLostOnLevelStart, KeyItemsReturnedOnWin | **Not persisted; no schema/migration change**: event-condition/data-asset key item list; runtime evaluation of this win/loss uses level config; persisted IDs live in OwnedKeyItemIDs/EverAcquiredKeyItemIDs |
+| 10 | `KeyItemCache` | not required (runtime cache) | `BCS_SoulSubsystem.KeyItemCache`: `MapProperty inner=NameProperty value=ObjectProperty` | none beyond native reflection (no BP/event hits) | **Not persisted; no schema/migration change**: asset/object cache; deterministic rebuild from IDs; no serialized payload |
+| 11 | `CurrentCoins` | **required** (runtime mirror) | `BCS_PlayerProgressSubsystem.CurrentCoins`: `IntProperty` | BP kismet accessors: AddCoin x120, GetCoin_substring x104; state_machine: BCS_PlayerProgressSubsystem key properties/methods list SaveData, AddCoin | **Covered by existing r04 profile field** `coins` (JSON `coins`); no schema/migration change. |
+| 12 | `CurrentPlayerLevel` | **required** (runtime mirror) | `BCS_PlayerProgressSubsystem.CurrentPlayerLevel`: `IntProperty` | BP kismet accessors: GetPlayerLevel x31 (WB_GameOver.uasset, WB_GameOver_Gauge.uasset) | **Covered by existing r04 profile field** `player_level` (JSON `playerLevel`); no schema/migration change. |
+| 13 | `CurrentTotalXP` | **required** (runtime mirror) | `BCS_PlayerProgressSubsystem.CurrentTotalXP`: `IntProperty` | BP kismet accessors: GetTotalXP x25 (WB_GameOver_Gauge.uasset, WB_GameOver.uasset) | **Covered by existing r04 profile field** `total_xp` (JSON `totalXP`); no schema/migration change. |
+| 14 | `CurrentLevelWinCount` | **required** (runtime mirror) | `BCS_PlayerProgressSubsystem.CurrentLevelWinCount`: `IntProperty` | exe neighbors: GetCurrentLevelWinCount near exe 0x78f5b98; WriteToSaveData exe 0x78f5be0 | **Covered by new profile v2 field** `level_win_count` (JSON `levelWinCount`); no extra field; v1->v2 migration default. |
+| 15 | `CurrentGameLevel` | **required** (runtime mirror) | `BCS_PlayerProgressSubsystem.CurrentGameLevel`: `IntProperty` | none beyond native reflection (no BP/event hits) | **New profile v2 field** `game_level` (JSON `gameLevel`, int [0, 1000000000], default 0); v1->v2 migration fills default, all v1 fields preserved. |
+| 16 | `InternalLevel` | not required (rule/data-asset config) | `BCS_GameLevelRoundData.InternalLevel`: `IntProperty` | none beyond native reflection (no BP/event hits) | **Not persisted; no schema/migration change**: level/round data asset property; selected from current GameLevel and round config, not serialized directly |
+| 17 | `FamTableLevel` | not required (rule/data-asset config) | `BCS_GameLevelRoundData.FamTableLevel`: `IntProperty` | event scripts x42: BCS_ChobiCondition_FamTableLevel used across Battle event scripts (Start/Win/Draw/FamRule_CutIn/Bottle_Wait_Select); classes x4 | **Not persisted; no schema/migration change**: level/round data asset property consumed by BCS_ChobiCondition_FamTableLevel events; recomputed from current GameLevel/round |
+| 18 | `LevelRoundIndex` | not required (runtime transient/getter) | none (no UPROPERTY match in usmap) | BP note: SetCurrentRoundIndex occurs 2 times in GA_MainGameState_Start.uasset; exe neighbors: SetCurrentRoundIndex exe 0x78ee4d8; GetCurrentLevelRoundIndex exe 0x78f5738 | **Not persisted; no schema/migration change**: round-index token is not a reflected UPROPERTY; current round progress is derivable from ClearRoundIndex/EachRoundWinCounts and level round tables |
+| 19 | `CurrentRunAlcoholConsumed` | **required** (runtime mirror) | `BCS_PlayerProgressSubsystem.CurrentRunAlcoholConsumed`: `IntProperty` | BP kismet accessors: GetRunAlcoholConsumed x9 (WB_GameOver.uasset) | **Covered by existing r04 profile field** `run_alcohol_consumed` (JSON `runAlcoholConsumed`); no schema/migration change. |
+| 20 | `ClearedRound` | **required** (runtime mirror) | `BCS_PlayerProgressSubsystem.ClearedRound`: `IntProperty` | BP kismet x11 (GA_MainGameState_Start.uasset:9, GA_SearchMode_Player_StartFromWin.uasset:2); BP detail: GetClearedRound 9 occurrences in GA_MainGameState_Start; exe neighbors: CoreRedirect ClearRound -> ClearRoundIndex (DefaultEngine.ini:146) | **Covered by existing r04 profile field** `clear_round_index` (JSON `clearRoundIndex`); no schema/migration change. |
+| 21 | `CurrentEachRoundWinCounts` | **required** (runtime mirror) | `BCS_PlayerProgressSubsystem.CurrentEachRoundWinCounts`: `MapProperty inner=IntProperty value=IntProperty` | none beyond native reflection (no BP/event hits) | **Covered by existing r04 profile field** `each_round_win_counts` (JSON `eachRoundWinCounts`); no schema/migration change. |
+| 22 | `SearchAssignments` | **required** (runtime mirror) | `BCS_SoulSubsystem.SearchAssignments`: `MapProperty inner=EnumProperty value=NameProperty` | exe strings: SearchAssignments, SearchAssignments_Key, BuildSearchAssignments, ClearSearchAssignments | **Covered by existing r04 profile field** `search.soul_assignments` (JSON `search.soulAssignments`); no schema/migration change. |
+| 23 | `SkillItemRanks` | **required** (direct SaveGame property) | `BCS_PlayerProgressSubsystem.SkillItemRanks`: `MapProperty inner=IntProperty value=IntProperty`<br>`BCS_SaveGame.SkillItemRanks`: `MapProperty inner=IntProperty value=IntProperty` | none beyond native reflection (no BP/event hits) | **New profile v2 field** `skill_item_ranks` (JSON `skillItemRanks`, object canonical decimal ID token -> int [0, 1000000000], default {}); v1->v2 migration fills default, all v1 fields preserved. |
+| 24 | `SeenSkillRanks` | **required** (direct SaveGame property) | `BCS_PlayerProgressSubsystem.SeenSkillRanks`: `MapProperty inner=IntProperty value=IntProperty`<br>`BCS_SaveGame.SeenSkillRanks`: `MapProperty inner=IntProperty value=IntProperty` | none beyond native reflection (no BP/event hits) | **New profile v2 field** `seen_skill_ranks` (JSON `seenSkillRanks`, object canonical decimal ID token -> int [0, 1000000000], default {}); v1->v2 migration fills default, all v1 fields preserved. |
+| 25 | `SkillItemCache` | not required (runtime cache) | `BCS_PlayerProgressSubsystem.SkillItemCache`: `MapProperty inner=IntProperty value=ObjectProperty` | none beyond native reflection (no BP/event hits) | **Not persisted; no schema/migration change**: asset/object cache; deterministic rebuild from IDs/ranks; no serialized payload |
+| 26 | `DrinkCache` | not required (runtime cache) | `BCS_PlayerProgressSubsystem.DrinkCache`: `MapProperty inner=IntProperty value=ObjectProperty` | none beyond native reflection (no BP/event hits) | **Not persisted; no schema/migration change**: asset/object cache; deterministic rebuild from IDs; no serialized payload |
+| 27 | `SoulCache` | not required (runtime cache) | `BCS_SoulSubsystem.SoulCache`: `MapProperty inner=NameProperty value=ObjectProperty` | none beyond native reflection (no BP/event hits) | **Not persisted; no schema/migration change**: asset/object cache; deterministic rebuild from saved soul collections; no serialized payload |
+| 28 | `KeyItemsReturnedThisWin` | not required (runtime transient/getter) | `BCS_SoulSubsystem.KeyItemsReturnedThisWin`: `ArrayProperty inner=NameProperty` | event scripts: condition class BCS_ChobiCondition_KeyItemsReturnOnWin | **Not persisted; no schema/migration change**: per-win transient list consumed by Battle Win scripts/conditions; persistent key-item ownership lives in OwnedKeyItemIDs/EverAcquiredKeyItemIDs |
+| 29 | `KeyItemsSpitThisWin` | not required (runtime transient/getter) | `BCS_SoulSubsystem.KeyItemsSpitThisWin`: `ArrayProperty inner=NameProperty` | event scripts: condition class BCS_ChobiCondition_KeyItemSpitOnWin | **Not persisted; no schema/migration change**: per-win transient list consumed by Battle Win scripts/conditions; persistent key-item state lies in SaveGame ID lists |
+| 30 | `UnlockedSkillItems` | not required (runtime transient/getter) | `BCS_PlayerProgressSubsystem.UnlockedSkillItems`: `ArrayProperty inner=ObjectProperty` | exe strings: GetUnlockedSkillItems, MarkAllUnlockedSkillItemsSeen | **Not persisted; no schema/migration change**: runtime UObject list; no SaveGame array of unlocked skill items; saved data is CurrentSkillItemIDs plus rank maps (now persisted) |
+| 31 | `CurrentSkillItems` | **required** (runtime mirror) | `BCS_PlayerProgressSubsystem.CurrentSkillItems`: `ArrayProperty inner=ObjectProperty` | BP kismet x59 (GA_MainGameState_SelectTrickCard.uasset:34, BP_SkillItemPlacementHandler.uasset:14, GA_MainGameState_DrawCard.uasset:9); BP detail: GetCurrentSkillItems occurs 57 times across SelectTrickCard/PlacementHandler/DrawCard; exe strings: SaveCurrentSkillItemsToSaveData, RestoreCurrentSkillItemsFromSaveData | **Covered by existing r04 profile field** `current_skill_item_ids` (JSON `currentSkillItemIDs`); no schema/migration change. |
+| 32 | `RetiredSkillItems` | not required (runtime transient/getter) | `BCS_PlayerProgressSubsystem.RetiredSkillItems`: `ArrayProperty inner=ObjectProperty` | none beyond native reflection (no BP/event hits) | **Not persisted; no schema/migration change**: runtime retired/evicted skill item list; no SaveGame array; derived from current skill items/ranks and rules |
+| 33 | `CurrentSoulCapacity` | not required (derived runtime value) | `BCS_PlayerProgressSubsystem.CurrentSoulCapacity`: `IntProperty` | none beyond native reflection (no BP/event hits) | **Not persisted; no schema/migration change**: derived from acquired/owned souls and soul data/config; reconstructed from saved soul collections |
+| 34 | `CurrentSoulVariety` | not required (derived runtime value) | `BCS_PlayerProgressSubsystem.CurrentSoulVariety`: `IntProperty` | none beyond native reflection (no BP/event hits) | **Not persisted; no schema/migration change**: derived from distinct acquired souls/soul counts; reconstructed from saved soul collections |
+| 35 | `bWonCoinFlip` | not required (runtime transient/getter) | `BCS_MainGameSubsystem.bWonCoinFlip`: `BoolProperty` | BP kismet x4 (GA_MainGameState_CoinFlip.uasset:4) | **Not persisted; no schema/migration change**: per-battle coin flip state consumed by GA_MainGameState_CoinFlip; reset each battle and not part of SaveGame |
+| 36 | `CurrentTurn` | not required (runtime transient/getter) | `BCS_MainGameSubsystem.CurrentTurn`: `IntProperty` | BP kismet x8 (WB_MainGame_RountTurnCount.uasset:4, GA_MainGameState_ReduceAlcohol.uasset:2, GA_MainGameState_SuggestChangeRules.uasset:2); state_machine x6: BCS_MainGameSubsystem property and AddCurrentTurn method; event scripts x3: BCS_ChobiCondition_CurrentTurn condition class used by CS_Battle_Glass_Wait_Select | **Not persisted; no schema/migration change**: per-battle turn counter on main-game subsystem; persistent progress is ClearRoundIndex/EachRoundWinCounts, not in-battle turn |
+| 37 | `bFamInRoom` | **required** (direct SaveGame property) | `BCS_SaveGame.bFamInRoom`: `BoolProperty` | event scripts: BCS_ChobiCondition_FamInRoom condition appears in CS_Battle_Start/CS_Battle_Win (condition class name, not raw token count) | **New profile v2 field** `fam_in_room` (JSON `bFamInRoom`, bool, default false); v1->v2 migration fills default, all v1 fields preserved. |
+| 38 | `bLevelAdvancedOnThisStart` | not required (runtime transient/getter) | `BCS_MainGameSubsystem.bLevelAdvancedOnThisStart`: `BoolProperty` | state_machine x2: BCS_MainGameSubsystem property listing and reset note | **Not persisted; no schema/migration change**: per-start flag used while starting a game level (BCS_ChobiCondition_LevelAdvanced); recomputed each start |
+| 39 | `bChooseBorderlessResolution` | not required (settings/UI flow) | none; related `BCS_GameUserSettings.BorderlessRenderResolution`: `StructProperty<IntPoint>` | exe neighbors: near UI method strings GetSkillEffects/OpenTrickList/RequiredSkillItems/GetLevelUpParamDiff (exe 0x78fe0b0..0x78fe258) and RunQualityBenchmark (exe 0x78fe4b0) | **Not persisted; no schema/migration change**: settings UI/flow local flag; no native UPROPERTY; display preference persistence is represented separately by BCS_GameUserSettings.BorderlessRenderResolution (settings schema), not profile save |
+
+#### 3.2.1 Native reflection summary (usmap generated from the shipping exe)
+
+- `BCS_SaveGame` has **46 own UPROPERTYs**: all 33 b08 confirmed-name fields are present, plus 13
+  newly exposed properties. Of the 13: the 7 direct b20 tokens above, `GameLevel`
+  (`IntProperty`, mirrored by `CurrentGameLevel`), and 5 out-of-scope properties (`AlcoholMax`,
+  `PersistentAlcoholMaxBonus`, `LP`, `InitialActiveTrickCount` are `IntProperty`; `Difficulty` is
+  `EnumProperty<EBCS_Difficulty>`).
+- Native types resolved for existing r04 fields:
+  - `LastSavedTime` is `StructProperty<DateTime>` (r04 stores a printable string; format remains a
+    clean-room choice).
+  - `UnlockedDrinkIDs`, `CurrentSkillItemIDs`, `AchievedEndingIDs`, `EndingIDsReachedThisRun` are
+    `ArrayProperty` with `inner=IntProperty`; `AcquiredTipIDs`, `ReadTipIDs`, `SeenPaintingIDs`,
+    `OwnedKeyItemIDs`, `EverAcquiredKeyItemIDs`, `PendingNextRoundSoulIDs`, `RecentAcquiredSoulIDs`
+    are `ArrayProperty` with `inner=NameProperty`. r04 stores all ID lists as canonical string
+    tokens (native `int32` IDs accepted and normalized on read) — unchanged in b20.
+  - `AcquiredSoulCounts` is `MapProperty` `NameProperty -> IntProperty`; `EachRoundWinCounts` is
+    `MapProperty` `IntProperty -> IntProperty`. r04 stores decimal-string keys — unchanged.
+  - `RunAlcoholConsumed` is `IntProperty` (r04 uses JSON number/double for forward flexibility —
+    unchanged in b20).
+  - `SearchState` is `StructProperty<BCS_SearchSaveState>` with 12 own UPROPERTYs:
+    `bInProgress`, `bWin`, `PlayerAlcohol` (`IntProperty`), `FamAlcohol` (`IntProperty`),
+    `RemainingSearchCount`, `MaxSearchCount`, `SoulAssignments` (`ArrayProperty` of
+    `BCS_SearchSavedSoulAssignment`), `RabbitSpotName`, `bRabbitFound`, `RabbitAssignments`
+    (`ArrayProperty` of `BCS_SearchSavedRabbitAssignment`), `bFamRoomDocumentsRead`, `bBarDrinkUsed`.
+  - Nested `BCS_SearchSavedSoulAssignment` = `{SpotName: NameProperty, SoulID: NameProperty}`;
+    `BCS_SearchSavedRabbitAssignment` = `{SpotName: NameProperty, MemoID: NameProperty, bFound: BoolProperty}`.
+- Related owner classes confirmed by usmap: `BCS_PlayerProgressSubsystem` (57 properties),
+  `BCS_SoulSubsystem` (17), `BCS_MainGameSubsystem` (52), `BCS_GameLevelRoundData` (4),
+  `BCS_KeyItemReturnOnWin` (2), `BCS_MainGameRuleDataAsset` (51, including
+  `OneNightEndingCount: IntProperty`), `BCS_GameUserSettings` (18, including
+  `BorderlessRenderResolution: StructProperty<IntPoint>`).
+
+#### 3.2.2 New `ProfileSave` schema v2 fields (8)
+
+| C++ field (`ProfileSave`) | JSON key | Native `BCS_SaveGame` property / usmap type | Source token(s) | Clean-room JSON type / default / rule |
 |---|---|---|---|---|
-| `WasTrickAfterCheerScriptPlayedThisTurn` | hypothesized | exe 0x78e0ef0 | bool | Per-turn trick/cheer script flag (likely transient) |
-| `WasTrickUsedThisRound` | hypothesized | exe 0x78e1c58 | bool | Per-round trick-used flag (likely transient) |
-| `bHasWonAgainstFam` | hypothesized | exe 0x78e18d0 | bool | Run flag: won against fam |
-| `bBarDrinkBonusPending` | hypothesized | exe 0x78e1de8 | bool | Run flag: bar drink bonus pending |
-| `bFamRoomMorningTalkPending` | hypothesized | exe 0x78e1768 | bool | Run flag: fam room morning talk pending |
-| `FirstUsedTrickSkillItemID` | hypothesized | exe 0x78e7ae8 | int32 (hypothesized) | ID of first used trick skill item |
-| `OneNightEndingCount` | hypothesized | exe 0x78e7d90 | int32 (hypothesized) | Ending count for one-night runs |
-| `LevelWinCount` | hypothesized | exe 0x78e7f98 | int32 (hypothesized) | Win count for the current level |
-| `KeyItems` | hypothesized | exe 0x78e8018 | TArray/map (hypothesized) | Runtime key item list/map |
-| `KeyItemCache` | hypothesized | exe 0x78f9000, exe 0x78f9010 | TMap (hypothesized) | Key item cache map |
-| `CurrentCoins` | hypothesized | exe 0x78f7f00 | int32 (hypothesized) | Runtime current coins mirror |
-| `CurrentPlayerLevel` | hypothesized | exe 0x78f80b8 | int32 (hypothesized) | Runtime current player level mirror |
-| `CurrentTotalXP` | hypothesized | exe 0x78f80f0 | int32 (hypothesized) | Runtime current total XP mirror |
-| `CurrentLevelWinCount` | hypothesized | exe 0x78f82a8 | int32 (hypothesized) | Runtime current level win count |
-| `CurrentGameLevel` | hypothesized | exe 0x78f7ac0 | int32 (hypothesized) | Runtime current game level |
-| `InternalLevel` | hypothesized | exe 0x78ec180 | int32 (hypothesized) | Runtime internal level |
-| `FamTableLevel` | hypothesized | exe 0x78ec190 | int32 (hypothesized) | Runtime fam table level |
-| `LevelRoundIndex` | hypothesized | exe 0x78ee5a0 | int32 (hypothesized) | Runtime level round index |
-| `CurrentRunAlcoholConsumed` | hypothesized | exe 0x78f8150 | int32 (hypothesized) | Runtime alcohol consumed this run |
-| `ClearedRound` | hypothesized | exe 0x78f8270 | int32 (hypothesized) | Runtime cleared round mirror (see redirect for subsystem property) |
-| `CurrentEachRoundWinCounts` | hypothesized | exe 0x78f8420, exe 0x78f8460 | TMap (hypothesized) | Runtime per-round win counts map |
-| `SearchAssignments` | hypothesized | exe 0x78f8da8, exe 0x78f8de0 | TMap (hypothesized) | Runtime search assignments map |
-| `SkillItemRanks` | hypothesized | exe 0x78f87c0, exe 0x78f87f8 | TMap (hypothesized) | Runtime skill item ranks map |
-| `SeenSkillRanks` | hypothesized | exe 0x78f88c0, exe 0x78f8938 | TMap (hypothesized) | Runtime seen skill ranks map |
-| `SkillItemCache` | hypothesized | exe 0x78f8b78, exe 0x78f8b88 | TMap (hypothesized) | Runtime skill item cache map |
-| `DrinkCache` | hypothesized | exe 0x78f8a80, exe 0x78f8ae0 | TMap (hypothesized) | Runtime drink cache map |
-| `SoulCache` | hypothesized | exe 0x78f8f28, exe 0x78f8fa8 | TMap (hypothesized) | Runtime soul cache map |
-| `KeyItemsReturnedThisWin` | hypothesized | exe 0x78f8bb8 | int32/array (hypothesized) | Runtime key items returned this win |
-| `KeyItemsSpitThisWin` | hypothesized | exe 0x78f8bd0 | int32/array (hypothesized) | Runtime key items spat this win |
-| `UnlockedSkillItems` | hypothesized | exe 0x78f8580 | TArray/TSet (hypothesized) | Runtime unlocked skill item set |
-| `CurrentSkillItems` | hypothesized | exe 0x78f8618 | TArray (hypothesized) | Runtime current skill items |
-| `RetiredSkillItems` | hypothesized | exe 0x78f8658 | TArray (hypothesized) | Runtime retired skill items |
-| `CurrentSoulCapacity` | hypothesized | exe 0x78f8170 | int32 (hypothesized) | Runtime soul capacity |
-| `CurrentSoulVariety` | hypothesized | exe 0x78f81a0 | int32 (hypothesized) | Runtime soul variety counter |
-| `bWonCoinFlip` | hypothesized | exe 0x78e76e8 | bool | Per-run coin flip outcome flag |
-| `CurrentTurn` | hypothesized | exe 0x78e75e8 | int32 (hypothesized) | Runtime current turn |
-| `bFamInRoom` | hypothesized | exe 0x78e1710 | bool | Per-turn fam-in-room flag |
-| `bLevelAdvancedOnThisStart` | hypothesized | exe 0x78e7a38 | bool | Run flag: level advanced on this start |
-| `bChooseBorderlessResolution` | hypothesized | exe 0x78fe100, exe 0x78fe4b0 | bool | Settings UI flow flag (may be transient) |
+| `game_level` | `gameLevel` | `GameLevel`: `IntProperty` | `CurrentGameLevel` (runtime mirror) | int [0, 1e9], default 0 |
+| `level_win_count` | `levelWinCount` | `LevelWinCount`: `IntProperty` | `LevelWinCount` (direct), `CurrentLevelWinCount` (runtime mirror) | int [0, 1e9], default 0 |
+| `skill_item_ranks` | `skillItemRanks` | `SkillItemRanks`: `MapProperty inner=IntProperty value=IntProperty` | `SkillItemRanks` (direct) | object: canonical decimal int32 ID token -> int [0, 1e9], max 1024 keys, default `{}` |
+| `seen_skill_ranks` | `seenSkillRanks` | `SeenSkillRanks`: `MapProperty inner=IntProperty value=IntProperty` | `SeenSkillRanks` (direct) | same as `skillItemRanks` |
+| `has_won_against_fam` | `bHasWonAgainstFam` | `bHasWonAgainstFam`: `BoolProperty` | `bHasWonAgainstFam` (direct) | bool, default false |
+| `bar_drink_bonus_pending` | `bBarDrinkBonusPending` | `bBarDrinkBonusPending`: `BoolProperty` | `bBarDrinkBonusPending` (direct) | bool, default false |
+| `fam_room_morning_talk_pending` | `bFamRoomMorningTalkPending` | `bFamRoomMorningTalkPending`: `BoolProperty` | `bFamRoomMorningTalkPending` (direct) | bool, default false |
+| `fam_in_room` | `bFamInRoom` | `bFamInRoom`: `BoolProperty` | `bFamInRoom` (direct) | bool, default false |
+
+The other 8 tokens covered by existing r04 fields need no schema change: `CurrentCoins` -> `coins`,
+`CurrentPlayerLevel` -> `playerLevel`, `CurrentTotalXP` -> `totalXP`,
+`CurrentRunAlcoholConsumed` -> `runAlcoholConsumed`, `ClearedRound` -> `clearRoundIndex`,
+`CurrentEachRoundWinCounts` -> `eachRoundWinCounts`, `SearchAssignments` -> `search.soulAssignments`,
+`CurrentSkillItems` -> `currentSkillItemIDs`.
+
+#### 3.2.3 Profile schema v1 -> v2 and migration impact
+
+- `kProfileSchemaVersion` changes from 1 to 2 in `src/save/include/dg/save/gameplay.hpp`.
+- `make_profile_codec()` registers deterministic pure migration `1 -> 2`
+  (`migrate_profile_v1_to_v2` in `src/save/src/gameplay.cpp`): parse the v1 payload with the 8 new
+  fields optional, emit the v2 JSON shape, preserve every existing r04 field. Missing new fields
+  take documented defaults (`0`, `{}`, `false`); invalid v1 payloads fail with `MigrationFailed`
+  rather than silently defaulting. On-disk v1 `profile.sav` files load through `ProfileStore`
+  with status `Loaded` and migrated values.
+- `ChallengeSave`, `SystemSave` and `AchievementsSave` remain at schema v1: no b20 token proves a
+  new challenge/system/achievement field, and their codecs gain no migration.
+- The 22 not-required tokens have **no** schema or migration impact (runtime caches/derived values
+  are rebuilt and transient flags reset).
+- Host tests cover v2 round-trip/validation/clamping in `ProfileSaveRoundTripAndValidation` and a
+  new `ProfileSaveV1Migration` case (codec v1 decode, on-disk `ProfileStore` migration, invalid
+  v1 -> `MigrationFailed`).
+
+#### 3.2.4 r04 schema discrepancies and follow-ups found by b20 reflection
+
+These are documented but intentionally **not** changed by b20 (b20 scope is the 39 runtime tokens;
+r04 schema changes need a separate migration decision):
+
+- `BCS_SearchSaveState` native has 12 UPROPERTYs and does **not** contain `LockDrink` or
+  `bResetGlassLocation`; r04 `SearchState` models both from b08 string-cluster evidence.
+- Native `BCS_SearchSavedSoulAssignment` fields are `SpotName` (`NameProperty`) and `SoulID`
+  (`NameProperty`); r04 uses JSON keys `spotID`/`soulID`. Native `SpotID` is not reflected.
+- Native `BCS_SearchSavedRabbitAssignment` fields are `SpotName` (`NameProperty`), `MemoID`
+  (`NameProperty`), `bFound` (`BoolProperty`); r04 models `spotName`/`memoID`/`bFaceDown`.
+- Native `BCS_SearchSaveState.PlayerAlcohol`/`FamAlcohol` and `BCS_SaveGame.RunAlcoholConsumed`
+  are `IntProperty`; r04 stores them as JSON numbers (double).
+- `BCS_GameUserSettings.BorderlessRenderResolution` is `StructProperty<IntPoint>` and there is no
+  `bChooseBorderlessResolution` UPROPERTY anywhere in the usmap dump. Also b08's second exe offset
+  for `bChooseBorderlessResolution` (`0x78fe4b0`) is actually the neighbor string
+  `RunQualityBenchmark`, not the token; only `0x78fe100` is a real token offset.
+- Five newly exposed `BCS_SaveGame` properties are outside b20 scope: `AlcoholMax`,
+  `PersistentAlcoholMaxBonus`, `LP`, `InitialActiveTrickCount` (`IntProperty`) and `Difficulty`
+  (`EnumProperty<EBCS_Difficulty>`). They remain follow-up candidates for a future profile schema
+  review.
 
 ### 3.3 Embedded search state (`BCS_SearchSaveState`)
 
@@ -647,7 +778,7 @@ Proposed root: `/data/DGR-PS4`. Use the writable per-title homebrew storage area
 - `system.sav`: system_save_schema.fields + inferred_fields
 - `settings.sav`: game_user_settings_schema.fields + selected engine_base_fields + inferred_fields
 - `achievements.sav`: achievements_persistence_schema.record_fields/stat_record_fields + config definitions as compile-time tables
-- `not_persisted`: savegame_schema.hypothesized_transient_or_runtime_fields (recompute at runtime unless playtest proves resume need)
+- `not_persisted` (b08 hypothesis; resolved by b20): of the 39 runtime-cluster tokens, 17 are required (8 new `ProfileSave` v2 fields + 8 existing r04 fields covering 10 runtime mirrors) and 22 are not persisted/recomputed; see section 3.2.
 - `compile_time_only`: developer_defaults_schema.fields + achievement/stat definitions + enum values
 
 ### 8.6 Platform adaptations
@@ -661,23 +792,38 @@ Proposed root: `/data/DGR-PS4`. Use the writable per-title homebrew storage area
 
 ## 9. Unknowns and next steps
 
-- Native UPROPERTY offsets/types/defaults and class ownership were not decoded (no working UE reflection parser).
-- No game-specific save slot name literals were found; SystemData is a candidate, not proven as a slot name.
-- BCS_SystemSaveGame serialized layout and contents are unknown.
+- **Resolved by b20:** class ownership and native reflected types for `BCS_SaveGame` (46 own
+  UPROPERTYs), `BCS_SearchSaveState` (12), its nested assignment structs, related subsystems and
+  `BCS_MainGameRuleDataAsset` were decoded from the shipping exe usmap; transient-vs-persisted
+  membership of all 39 runtime-cluster tokens is resolved (17 required, 22 not required, 0
+  unknown; see section 3.2).
+- **Still unresolved:** native UPROPERTY offsets and runtime default values, numeric enum values,
+  function bodies (e.g. exact recomputation rules), and r04 discrepancies listed in section 3.2.4
+  (`LockDrink`/`bResetGlassLocation`, `SpotID`/`SpotName`, `bFaceDown`/`bFound`, int-vs-double
+  alcohol fields, and 5 out-of-scope native `BCS_SaveGame` properties).
+- No game-specific save slot name literals were found; `SystemData` is a candidate, not proven as a slot name.
+- `BCS_SystemSaveGame` serialized layout and contents are unknown.
 - Storage location of selected language and boot-flow state (SystemSaveGame vs GameUserSettings vs INI) is unresolved.
-- BCS_AchievementRecord/StatRecord full fields and AchievementPending_EOS.sav format/path are unknown.
-- Whether save data is saved by MySaveModule vs engine SaveGameSystem was not determined beyond the module name config.
-- Transient vs persisted membership of runtime-cluster candidates must be validated by playtesting/instrumentation on a legal PC run or reconstructed behavior.
+- `BCS_AchievementRecord`/`StatRecord` full fields and `AchievementPending_EOS.sav` format/path are unknown.
+- Whether save data is saved by `MySaveModule` vs engine `SaveGameSystem` was not determined beyond the module name config.
+- Playtesting on a legal PC run is still useful to confirm that recomputed runtime state (caches,
+  `CurrentTurn`, `bWonCoinFlip`, skill/trick transient flags) behaves identically after resume and
+  to validate clean-room defaults.
 
 Recommended next steps for the PS4 port:
-1. Implement the proposed envelope + `profile.sav`/`challenge.sav`/`system.sav`/`settings.sav`/
-   `achievements.sav` round-trip in host C++ with tests covering corrupt/truncated/older-version files.
+1. Runtime integration should serialize `ProfileSave` schema v2 (8 new b20 fields) and rely on
+   the registered v1->v2 migration for older host files; keep `ChallengeSave`/`SystemSave`/
+   `AchievementsSave` at v1.
 2. Validate the writable PS4 homebrew data path on target hardware and lock the root constant in one module.
 3. Re-run `tools/gameplay/scan_save_clues.py --repak <repak.exe> --verify-schema analysis/gameplay/save_schema.json`
-   in CI to detect drift if the original build or schema changes.
-4. Optional deeper reverse engineering (UE reflection metadata decode or runtime instrumentation of a
-   legal PC run) to confirm class ownership/type/offsets for the hypothesized runtime candidates and
-   the `BCS_SystemSaveGame` payload.
+   (with `repak` available for config extraction) and `python tools/gameplay/verify_b20_token_evidence.py`
+   in CI to detect drift if the original build or evidence files change.
+4. Follow-up schema review: decide whether to align r04 `SearchState` with native
+   `BCS_SearchSaveState`/nested struct fields and add the 5 newly exposed `BCS_SaveGame` properties
+   (requires a profile/challenge schema bump and migration), and consider storing `RunAlcoholConsumed`
+   as integer in a later schema version.
+5. Optional deeper reverse engineering (runtime instrumentation of a legal PC run or function-body
+   decode) to confirm recomputation rules and native UPROPERTY offsets/defaults.
 
 ## 10. Reproducing this analysis
 
@@ -695,6 +841,15 @@ python repo\tools\gameplay\scan_save_clues.py `
 
 # 3. Scan without --repak still checks exe/utoc/Steam metadata and raw pak bytes; config parsing
 #    and config-evidence verification are skipped when repak is unavailable.
+
+# 4. b20 39-token evidence verifier (exe offsets, owner usmap dump, save_schema.json addendum,
+#    docs table):
+python tools\gameplay\verify_b20_token_evidence.py `
+  --original C:\dgps4-cache\original `
+  --mappings $env:TEMP\b20_mappings_all.txt
+# Optional --mappings dump generation:
+# tools\gameplay\state_probe\bin\Release\net10.0\StateProbe.exe --dump-mappings `
+#   "^(BCS_(SaveGame|SearchSaveState|SearchSavedRabbitAssignment|SearchSavedSoulAssignment|PlayerProgressSubsystem|SoulSubsystem|MainGameSubsystem|KeyItemReturnOnWin|GameLevelRoundData|GameUserSettings|MainGameRuleDataAsset))$"
 ```
 
 No original game binaries, media, or EOS credential values are stored in this repository.

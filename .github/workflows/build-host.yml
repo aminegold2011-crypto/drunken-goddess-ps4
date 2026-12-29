@@ -3,8 +3,9 @@ name: build-host
 run-name: "host-ci ${{ github.ref_name }} run ${{ github.run_number }}"
 
 # Host build/test CI: configures the root CMake project, builds every host
-# target (including dg_audio, dg_input, dg_save and dg_video) and runs the full
-# CTest suite on Linux (GCC) and Windows (MSVC) with C++17 and C++20.
+# target (including dg_audio, dg_input, dg_save and dg_video), verifies the
+# required module CTest inventory and runs the full CTest suite on Linux (GCC)
+# and Windows (MSVC) with C++17 and C++20.
 on:
   push:
     branches:
@@ -46,13 +47,24 @@ jobs:
           set -euo pipefail
           cmake -S . -B build/host \
             -DCMAKE_BUILD_TYPE=Release \
-            -DDG_CXX_STANDARD=${{ matrix.cxx_standard }}
+            -DDG_CXX_STANDARD=${{ matrix.cxx_standard }} \
+            -DDG_BUILD_TESTS=ON
 
       - name: Build
         run: cmake --build build/host --parallel
 
+      - name: Verify CTest module inventory
+        run: |
+          set -euo pipefail
+          python3 tools/ci/host_test_inventory.py \
+            --build-dir build/host \
+            --cxx-standard ${{ matrix.cxx_standard }}
+
       - name: Test
-        run: ctest --test-dir build/host --output-on-failure
+        run: ctest --test-dir build/host --output-on-failure --no-tests=error
+
+      - name: Asset pipeline gate
+        run: python3 tools/assets/check_asset_pipeline.py
 
   windows-msvc:
     name: Windows MSVC (C++${{ matrix.cxx_standard }})
@@ -78,7 +90,8 @@ jobs:
         shell: pwsh
         run: |
           cmake -S . -B build/host `
-            -DDG_CXX_STANDARD=${{ matrix.cxx_standard }}
+            -DDG_CXX_STANDARD=${{ matrix.cxx_standard }} `
+            -DDG_BUILD_TESTS=ON
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Build
@@ -87,8 +100,22 @@ jobs:
           cmake --build build/host --config Release --parallel
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
+      - name: Verify CTest module inventory
+        shell: pwsh
+        run: |
+          python tools/ci/host_test_inventory.py `
+            --build-dir build/host `
+            --cxx-standard ${{ matrix.cxx_standard }}
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
       - name: Test
         shell: pwsh
         run: |
-          ctest --test-dir build/host -C Release --output-on-failure
+          ctest --test-dir build/host -C Release --output-on-failure --no-tests=error
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Asset pipeline gate
+        shell: pwsh
+        run: |
+          python tools/assets/check_asset_pipeline.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

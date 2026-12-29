@@ -138,18 +138,20 @@ class HelperTests(unittest.TestCase):
         self.assertEqual(eff, {"curve_exponent": {"x": 2.0, "y": 2.0, "z": 2.0}})
         self.assertEqual(conf, "confirmed")
 
-        eff, _note, conf = ex.modifier_effective("BCS_InputModifier_LookSettings", {})
-        self.assertEqual(eff, {"device": None})
-        self.assertEqual(conf, "hypothesis")
+        eff, note, conf = ex.modifier_effective("BCS_InputModifier_LookSettings", {})
+        self.assertEqual(eff, {"device": "EBCS_LookInputDevice::Mouse"})
+        self.assertEqual(conf, "inferred_default")
+        self.assertIn("Mouse=0, Gamepad=1", note)
         eff, _note, conf = ex.modifier_effective(
             "BCS_InputModifier_LookSettings", {"Device": "EBCS_LookInputDevice::Gamepad"}
         )
         self.assertEqual(eff, {"device": "EBCS_LookInputDevice::Gamepad"})
         self.assertEqual(conf, "confirmed")
 
-        eff, _note, conf = ex.modifier_effective("InputModifierSmooth", {})
+        eff, note, conf = ex.modifier_effective("InputModifierSmooth", {})
         self.assertEqual(eff, {})
-        self.assertEqual(conf, "hypothesis")
+        self.assertEqual(conf, "confirmed_no_serialized_parameters")
+        self.assertIn("zero reflected properties", note)
 
     def test_legacy_relative_for(self):
         self.assertEqual(
@@ -625,8 +627,10 @@ class CommittedInputMapTests(unittest.TestCase):
         self.assertEqual(search_interact, ["E", "Enter", "Gamepad_FaceButton_Bottom", "SpaceBar"])
         mouse_look = rows("IMC_Search", "IA_Look", "Mouse2D")[0]
         self.assertEqual([mod["class"] for mod in mouse_look["modifiers"]], ["BCS_InputModifier_LookSettings"])
-        self.assertEqual(mouse_look["modifiers"][0]["effective"], {"device": None})
-        self.assertEqual(mouse_look["modifiers"][0]["effective_confidence"], "hypothesis")
+        self.assertEqual(
+            mouse_look["modifiers"][0]["effective"], {"device": "EBCS_LookInputDevice::Mouse"}
+        )
+        self.assertEqual(mouse_look["modifiers"][0]["effective_confidence"], "inferred_default")
         pad_look = rows("IMC_Search", "IA_Look", "Gamepad_Right2D")[0]
         self.assertEqual(
             [mod["class"] for mod in pad_look["modifiers"]],
@@ -795,7 +799,14 @@ class CommittedInputMapTests(unittest.TestCase):
             ],
         )
         search_mouse = chain[("IMC_Search", "IA_Look", "Mouse2D")]
-        self.assertEqual(search_mouse["modifiers"][0]["effective_confidence"], "hypothesis")
+        self.assertEqual(search_mouse["modifiers"][0]["effective_confidence"], "inferred_default")
+        trace = cam["camera"]["consumer_trace_b19"]
+        self.assertEqual(trace["status"], "narrowed")
+        self.assertIn("zero consumers", trace["summary"])
+        self.assertIn("AddControllerYawInput", " ".join(trace["details"]))
+        self.assertNotIn("open_question", cam["camera"])
+        self.assertEqual(cam["camera"]["action_asset_modifiers"][0]["modifiers"][0]["effective_confidence"],
+                         "confirmed_no_serialized_parameters")
         axes = {
             "removed": {a["axis_key_name"]: a["properties"] for a in cam["camera"]["legacy_axis_config"]["removed"]},
             "added": {a["axis_key_name"]: a["properties"] for a in cam["camera"]["legacy_axis_config"]["added"]},
@@ -902,23 +913,108 @@ class CommittedInputMapTests(unittest.TestCase):
         self.assertIn("SIB_SlateInputObserver", sc["absent_tokens"])
 
         open_q = self.doc["open_questions_blockers"]
-        self.assertEqual(open_q["counts"]["total"], 11)
-        self.assertEqual(open_q["counts"]["blocker"], 1)
+        self.assertEqual(
+            open_q["counts"],
+            {
+                "total": 11,
+                "resolved": 5,
+                "narrowed": 3,
+                "blocker": 1,
+                "blocker_for_windows_steam_path_only": 1,
+                "limitation": 1,
+                "open_question": 0,
+            },
+        )
         self.assertEqual(len(open_q["items"]), 11)
-        ids = {item["id"] for item in open_q["items"]}
-        for required in (
-            "ps4_sdk_toolchain_hardware_absent",
-            "ue_engine_default_modifier_values",
-            "bcs_looksettings_mouse_device_assumption",
-            "camera_consumer_dual_mappings",
-            "steamworks_runtime_not_tested",
-        ):
-            self.assertIn(required, ids)
+        expected_statuses = {
+            "ps4_sdk_toolchain_hardware_absent": "blocker",
+            "ue_engine_default_modifier_values": "narrowed",
+            "bcs_looksettings_mouse_device_assumption": "resolved",
+            "camera_consumer_dual_mappings": "narrowed",
+            "ic_uinav_vs_imc_menu_runtime": "resolved",
+            "steamworks_runtime_not_tested": "blocker_for_windows_steam_path_only",
+            "menu_action_set_and_layer_semantics": "resolved",
+            "input_config_ability_tag_binding": "resolved",
+            "glyph_assets_and_selection": "narrowed",
+            "docs_stale_input_architecture": "resolved",
+            "substring_reference_scan_limitations": "limitation",
+        }
+        self.assertEqual(
+            {item["id"]: item["status"] for item in open_q["items"]},
+            expected_statuses,
+        )
         for item in open_q["items"]:
-            for field in ("id", "status", "confidence", "summary", "detail", "next_step"):
+            for field in (
+                "id",
+                "status",
+                "confidence",
+                "summary",
+                "detail",
+                "next_step",
+                "resolution",
+            ):
                 self.assertTrue(item[field], (item["id"], field))
+            self.assertIsInstance(item["evidence"], list, item["id"])
+            self.assertTrue(item["evidence"], item["id"])
+            self.assertTrue(all(isinstance(e, str) and e for e in item["evidence"]), item["id"])
         blocker = next(i for i in open_q["items"] if i["status"] == "blocker")
         self.assertEqual(blocker["id"], "ps4_sdk_toolchain_hardware_absent")
+        by_id = {item["id"]: item for item in open_q["items"]}
+        self.assertIn("Mouse", by_id["bcs_looksettings_mouse_device_assumption"]["resolution"])
+        self.assertIn("IA_LookGamepad", by_id["camera_consumer_dual_mappings"]["resolution"])
+        self.assertIn("IMC_Menu", by_id["ic_uinav_vs_imc_menu_runtime"]["resolution"])
+        self.assertIn("zero reflected properties", by_id["camera_consumer_dual_mappings"]["detail"])
+        self.assertNotIn("C:", json.dumps(open_q, ensure_ascii=False))
+
+    def test_b19_reflection_schema_and_glyph_plan(self):
+        native = self.doc["native_enhanced_input"]
+        schema = native["reflection_schema"]
+        classes = schema["classes"]
+        enums = schema["enums"]
+        self.assertEqual(classes["InputModifierSmooth"]["properties"], [])
+        self.assertEqual(
+            classes["BCS_InputModifier_LookSettings"]["properties"],
+            [{"name": "Device", "type": "EnumProperty", "enum": "EBCS_LookInputDevice"}],
+        )
+        self.assertEqual(enums["EBCS_LookInputDevice"], {"Mouse": 0, "Gamepad": 1, "EBCS_MAX": 2})
+        self.assertEqual(enums["EInputAxisSwizzle"]["YXZ"], 0)
+        self.assertEqual(enums["EInputAxisSwizzle"]["ZXY"], 4)
+        self.assertEqual(
+            enums["EDeadZoneType"],
+            {"Axial": 0, "Radial": 1, "UnscaledRadial": 2, "EDeadZoneType_MAX": 3},
+        )
+        self.assertEqual(
+            enums["EInputActionValueType"],
+            {"Boolean": 0, "Axis1D": 1, "Axis2D": 2, "Axis3D": 3, "EInputActionValueType_MAX": 4},
+        )
+        self.assertEqual(len(classes["InputAction"]["properties"]), 11)
+        self.assertEqual(len(classes["InputMappingContext"]["properties"]), 7)
+        self.assertEqual(classes["UINavSettings"]["property_count"], 24)
+        self.assertEqual(
+            [p["name"] for p in classes["UINavSettings"]["relevant_properties"]],
+            ["EnhancedInputContext", "EnhancedInputActions"],
+        )
+        self.assertEqual(classes["SIB_SteamInputActionMappings"]["properties"],
+                         ["ActionSetNames", "DigitalMappings", "AnalogMappings"])
+        self.assertEqual(classes["BCS_ButtonGuideGlyph"]["properties"][0]["enum"], "EBCS_ButtonGuideAction")
+        self.assertEqual(enums["EBCS_ButtonGuideAction"]["Back"], 5)
+        self.assertEqual(enums["EBCS_ButtonGuideDeviceFamily"]["PlayStation"], 2)
+        self.assertTrue(
+            any("InputModifierSmooth" in a for a in native["engine_default_assumptions"])
+        )
+
+        glyph = self.doc["ps4_implementation"]["glyph_plan"]
+        self.assertEqual(glyph["font_asset"]["bytes"], 255836)
+        self.assertEqual(
+            glyph["font_asset"]["sha256"],
+            "c406acfe19d2a4f3cf802b3df1dadf12cf581274b6cd4cc5707e8cfe5bfe7117",
+        )
+        self.assertEqual(glyph["font_asset"]["mapped_codepoints"], 1339)
+        self.assertEqual(glyph["widget_references"]["count"], 13)
+        self.assertEqual(len(glyph["widget_references"]["packages"]), 13)
+        self.assertIn("Narrowed in b19", glyph["runtime_logic_status"])
+        self.assertIn("BCS_DeveloperSettings_ButtonGuide", glyph["script_classes_seen"])
+        self.assertEqual(self.doc["updated_by"].split(":")[0], "b19 (agent-55)")
 
     def test_ps4_implementation_section(self):
         impl = self.doc["ps4_implementation"]
@@ -947,6 +1043,7 @@ class CommittedInputMapTests(unittest.TestCase):
         docs = {d["doc"]: d for d in impl["docs_supersession"]}
         self.assertIn("docs/input_architecture.md", docs)
         self.assertIn("docs/input_ps4_hookup.md", docs)
+        self.assertEqual(docs["docs/input_architecture.md"]["status"], "updated_by_b19")
         self.assertEqual(docs["docs/input_ps4_hookup.md"]["status"], "still_valid_boundary_sketch")
         self.assertEqual(impl["glyph_plan"]["ps4_glyph_labels"]["confirm"], "Cross")
 

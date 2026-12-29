@@ -20,6 +20,10 @@ add_library(dgpack STATIC
   dgpack.cpp
   crc32.cpp
   inflate.cpp
+  sha256.cpp
+  manifest_json.cpp
+  asset_manifest.cpp
+  asset_registry.cpp
 )
 add_library(dg::assets ALIAS dgpack)
 target_include_directories(dgpack PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/..")
@@ -57,6 +61,19 @@ if(DGPACK_BUILD_TESTS)
   else()
     target_compile_options(dgpack_tests PRIVATE -Wall -Wextra -Wpedantic)
   endif()
+
+  # Small machine-readable reader probe used by the Python asset pipeline gate
+  # (tools/assets/check_asset_pipeline.py) to cross-check the Python and C++
+  # dgpack implementations, and as a CTest smoke test on the fixture pack.
+  add_executable(dgpack_probe "${DGPACK_REPO_ROOT}/tests/assets/dgpack_probe.cpp")
+  target_link_libraries(dgpack_probe PRIVATE dgpack)
+  target_compile_features(dgpack_probe PRIVATE cxx_std_17)
+  if(MSVC)
+    target_compile_options(dgpack_probe PRIVATE /W4)
+  else()
+    target_compile_options(dgpack_probe PRIVATE -Wall -Wextra -Wpedantic)
+  endif()
+  add_test(NAME dgpack_cpp_probe_fixture COMMAND dgpack_probe "${DGPACK_TEST_FIXTURE_PATH}")
 
   find_package(Python3 COMPONENTS Interpreter QUIET)
   set(DGPACK_TEST_ARGS "${DGPACK_TEST_FIXTURE_PATH}")
@@ -98,6 +115,60 @@ if(DGPACK_BUILD_TESTS)
     add_test(NAME dgpack_cli_list_fixture
       COMMAND "${Python3_EXECUTABLE}" "${DGPACK_TOOLS_DIR}/dgpack.py"
               list "${DGPACK_TEST_FIXTURE_PATH}"
+    )
+  endif()
+
+  # --- AssetRegistry tests (task r10) -------------------------------------
+  add_executable(asset_registry_tests
+    "${DGPACK_REPO_ROOT}/tests/assets/test_asset_registry.cpp"
+  )
+  target_link_libraries(asset_registry_tests PRIVATE dgpack)
+  target_compile_features(asset_registry_tests PRIVATE cxx_std_17)
+  if(MSVC)
+    target_compile_options(asset_registry_tests PRIVATE /W4)
+  else()
+    target_compile_options(asset_registry_tests PRIVATE -Wall -Wextra -Wpedantic)
+  endif()
+
+  if(Python3_Interpreter_FOUND)
+    set(ASSET_REGISTRY_FIXTURE_DIR
+        "${CMAKE_CURRENT_BINARY_DIR}/asset_registry_fixture")
+    set(ASSET_REGISTRY_FIXTURE_STAMP
+        "${CMAKE_CURRENT_BINARY_DIR}/asset_registry_fixture.stamp")
+    set(ASSET_REGISTRY_FIXTURE_GEN
+        "${DGPACK_REPO_ROOT}/tests/assets/make_asset_registry_fixture.py")
+    file(GLOB ASSET_REGISTRY_FIXTURE_DEPS CONFIGURE_DEPENDS
+      "${DGPACK_REPO_ROOT}/tests/assets/make_asset_registry_fixture.py"
+      "${DGPACK_REPO_ROOT}/tools/assets/build_manifest.py"
+      "${DGPACK_REPO_ROOT}/tools/assets/dgpack.py"
+      "${DGPACK_REPO_ROOT}/tools/ps4/validate_asset_manifest.py"
+      "${DGPACK_REPO_ROOT}/docs/ps4/asset_manifest.schema.json"
+      "${DGPACK_REPO_ROOT}/tests/fixtures/manifest_builder/fragments/*.json"
+      "${DGPACK_REPO_ROOT}/tests/fixtures/manifest_builder/source/*/*"
+      "${DGPACK_REPO_ROOT}/tests/fixtures/asset_registry/fragments/*.json"
+    )
+    add_custom_command(
+      OUTPUT "${ASSET_REGISTRY_FIXTURE_STAMP}"
+      COMMAND "${Python3_EXECUTABLE}" "${ASSET_REGISTRY_FIXTURE_GEN}"
+              --out-dir "${ASSET_REGISTRY_FIXTURE_DIR}" --quiet
+      COMMAND "${CMAKE_COMMAND}" -E touch "${ASSET_REGISTRY_FIXTURE_STAMP}"
+      DEPENDS ${ASSET_REGISTRY_FIXTURE_DEPS}
+      COMMENT "Generating synthetic multi-pack AssetRegistry fixture"
+      VERBATIM
+    )
+    add_custom_target(asset_registry_fixture ALL
+      DEPENDS "${ASSET_REGISTRY_FIXTURE_STAMP}")
+    add_dependencies(asset_registry_tests asset_registry_fixture)
+
+    add_test(NAME asset_registry_cpp_tests
+      COMMAND asset_registry_tests "${ASSET_REGISTRY_FIXTURE_DIR}"
+    )
+    add_test(NAME asset_registry_fixture_validator
+      COMMAND "${Python3_EXECUTABLE}"
+              "${DGPACK_REPO_ROOT}/tools/ps4/validate_asset_manifest.py"
+              "${ASSET_REGISTRY_FIXTURE_DIR}/manifest.json"
+              --root "${ASSET_REGISTRY_FIXTURE_DIR}"
+              --verify-payloads --no-jsonschema
     )
   endif()
 endif()

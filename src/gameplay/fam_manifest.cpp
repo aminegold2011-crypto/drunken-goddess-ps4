@@ -1039,11 +1039,11 @@ const FamPhaseTable* FamChooser::find_phase(std::string_view phase_key) const {
 
 std::string FamChooser::resolve(std::string_view phase_key,
                                 std::uint32_t row_index) const {
-  const FamPhaseTable* table = find_phase(phase_key);
-  if (table == nullptr || row_index >= table->results.size()) {
+  const FamPhaseTable* phase_table = find_phase(phase_key);
+  if (phase_table == nullptr || row_index >= phase_table->results.size()) {
     return fallback_animation;
   }
-  return table->results[row_index];
+  return phase_table->results[row_index];
 }
 
 const FamAnimation* FamManifest::find_animation(std::string_view name) const {

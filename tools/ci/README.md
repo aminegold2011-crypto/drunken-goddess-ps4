@@ -33,7 +33,7 @@ Options:
 | Option | Effect |
 | --- | --- |
 | `--root DIR` | Repository root override (default: two levels above the script). |
-| `--quick` | Skip the five native C++ suites; static and Python checks still run. |
+| `--quick` | Skip the six native C++ suites; static and Python checks still run. |
 | `--build-dir DIR` | Directory for native build trees (default: `<root>/build/verify-repo`). |
 | `--clean` | Delete the build directory before running native suites. |
 | `--json-out FILE` | Write machine-readable results (`dgps4.validate-repo.v1`). |
@@ -60,9 +60,15 @@ check failed, `2` for an invalid `--root`.
 
 | Check | Command / coverage |
 | --- | --- |
+| `asset-pipeline-gate` | `python tools/assets/check_asset_pipeline.py [--no-cpp]`: committed `dg.asset-fragment/1` / `dg.asset-manifest/1` metadata (schema, canonical paths, per-type `meta`, alignment/codec/storage/stream/deps policy), deterministic two-build comparison for runtime-generated all-types stand-ins + committed `tests/fixtures/manifest_builder/` fixtures (byte-identical manifests/packs/loose files, `--verify`, validator, independent budget/pack-index checks, deterministic repack), C++ `dgpack_probe` vs Python reader cross-check (`--no-cpp` / SKIPs without cmake/C++ toolchain), and offline x-task compiler selftests (`tests/assets/test_convert_*.py`, `tools/assets/selftest_*.py` / `*_selftest.py`). |
+| `asset-pipeline-unittest` | `python tests/assets/test_check_asset_pipeline.py -v` (gate metadata/policy unit tests) |
+| `build-manifest-unittest` | `python tests/assets/test_build_manifest.py -v` (18 synthetic builder/validator tests) |
 | `dgpack-unittest` | `python tools/assets/test_dgpack.py --fixture-dir tests/fixtures/dgpack` |
 | `dgpack-fixture-check` | `python tools/assets/make_fixture.py --check tests/fixtures/dgpack` |
 | `dgpack-verify-fixture` | `python tools/assets/dgpack.py verify tests/fixtures/dgpack/sample.dgpack` |
+| `manifest-builder-fixtures` | `python tools/assets/check_manifest_builder_fixtures.py --check` (10 deterministic synthetic `.bin` payloads + 8 fragments + 3 source JSONs, 21 files / 16,250 B) |
+| `repo-hygiene-tests` | `python tools/ci/test_audit_repo.py` (unit tests + injected tree integration incl. new wave3 directories) |
+| `repo-hygiene-audit` | `python tools/ci/audit_repo.py --json` (tree + full git history, requires non-shallow checkout for history) |
 | `asset-manifest-selftest` | `python tools/ps4/selftest_validate_asset_manifest.py` (c08 validator, 20 checks) |
 | `asset-manifest-example` | `python tools/ps4/validate_asset_manifest.py docs/ps4/examples/asset_manifest.example.json` |
 | `audio-nid-verify` | `python tools/audio/verify_ps4_audio_nids.py` |
@@ -91,17 +97,32 @@ missing prerequisite and do not fail the run.
 
 ### Native C++ host suites
 
-All five require `cmake`, `ctest` and a C++ compiler on `PATH`; otherwise they
-report `[SKIP]`. `--quick` skips them. Build trees live in the ignored
-`build/verify-repo/` directory (or `--build-dir`).
+All six require `cmake`, `ctest` and a C++ compiler on `PATH`; otherwise they
+report `[SKIP]`. `--quick` skips every check in the `native` category. Build
+trees live in the ignored `build/verify-repo/` directory (or `--build-dir`).
 
 | Check | Build / test target | Coverage |
 | --- | --- | --- |
-| `cpp-top-level-tests` | root `CMakeLists.txt`: configure + build + `ctest` | 31 CTest entries: core/state (d01/d08), platform (d02), dgpack (d03), renderer (d04) |
-| `cpp-audio-tests` | `src/audio`: configure + build + `ctest` | d06 mixer/WAV host tests (1 CTest, 11 internal tests) |
-| `cpp-video-tests` | `tests/video`: configure + build + `ctest` | d11 DGFV codec host tests (1 CTest, 1118 checks) |
-| `cpp-save-tests` | `tools/save/run_host_tests.py --build-dir ... --config Release` | d09 persistence tests (1 CTest + direct run, 19 tests / 514 checks) |
-| `cpp-input-tests` | `tools/input/run_tests.py --skip-python` | d07 input library C++ tests (35 tests / 1507 checks) |
+| `cpp-top-level-tests` | root `CMakeLists.txt`: configure (`-DDG_CXX_STANDARD=20 -DDG_BUILD_TESTS=ON`) + build + `ctest` | All 16 wave2/wave3 module groups, 99 CTest entries, configured-standard check and CTest inventory verified via `tools/ci/host_test_inventory.py` |
+| `cpp-top-level-tests-cxx17` | root `CMakeLists.txt`: configure (`-DDG_CXX_STANDARD=17 -DDG_BUILD_TESTS=ON`) + build + `ctest` | Same 16 module groups / 99 CTests built and executed under C++17 with the inventory verified |
+| `cpp-audio-tests` | `src/audio`: configure + build + `ctest` | d06 mixer/WAV host tests (4 CTests) |
+| `cpp-video-tests` | `tests/video`: configure + build + `ctest` | d11 DGFV codec host tests (2 CTests) |
+| `cpp-save-tests` | `tools/save/run_host_tests.py --build-dir ... --config Release` | d09 persistence tests (31 tests / 1186 checks) |
+| `cpp-input-tests` | `tools/input/run_tests.py --skip-python` | d07 input library C++ tests (52 tests / 2230 checks) |
+
+The root check covers platform (d02), dgpack/assets (d03), render (d04),
+ui (d05), audio (d06), input (d07), core/boot runtime (d01/d08), save (d09),
+text (d10), video (d11), story, gameplay (r03/g04), replay (r07), avsync (r09)
+and the integrated vertical slice. `tools/ci/host_test_inventory.py` is shared
+with `.github/workflows/build-host.yml`: on both Linux GCC and Windows MSVC it
+checks that `CMakeCache.txt` has the requested `DG_CXX_STANDARD` and that every
+required module test is registered in CTest (16 modules, 99 tests), so a
+missing `add_subdirectory` or dropped CTest fails the job before CTest runs.
+
+Failure output printed by `validate_repo.py` is filtered to failing test /
+compiler / CMake diagnostics (including MSVC `error C####`/`LNK####`, GCC
+`error:`/`undefined reference`, CTest failure summaries and stage markers)
+plus the tail of captured output.
 
 `tools/input/test_extract_manifest.py` (Python) is run separately as
 `input-manifest-unittest`; the input runner is invoked with `--skip-python` to
@@ -131,11 +152,18 @@ data and are intentionally not part of the automated gate:
 
 `.github/workflows/validate-repo.yml` runs this gate on `ubuntu-latest` for
 pushes to `main`, pull requests and manual dispatches. It checks out the repo
-with the pinned `actions/checkout` commit, creates a temporary venv with PyYAML
+with the pinned `actions/checkout` commit and `fetch-depth: 0` (full history is
+required by the repository hygiene audit), creates a temporary venv with PyYAML
 so `workflow-validator` runs, and executes `tools/ci/validate_repo.py`. On Linux
 the Windows PowerShell checks are reported as `[SKIP]`, and checks that need
-`C:\dgps4-cache\original` are reported as `[SKIP]`; all static, Python and native
-C++ checks run.
+`C:\dgps4-cache\original` are reported as `[SKIP]`; all static, Python (including
+`repo-hygiene-tests`, `repo-hygiene-audit` and `manifest-builder-fixtures`) and
+native C++ checks run. `.github/workflows/build-host.yml` also runs
+`tools/assets/check_asset_pipeline.py` directly in both the Linux GCC and
+Windows MSVC jobs, so the asset pipeline gate is exercised even when only
+`build-host` is dispatched. Each `build-host` job also runs
+`tools/ci/host_test_inventory.py` before CTest to confirm the configured
+`DG_CXX_STANDARD` and that all required module tests are registered.
 
 ## Adding a check
 
@@ -163,11 +191,43 @@ history for:
   credentials, literal bearer tokens, literal credential assignments and
   non-empty `password:` YAML input defaults. Reported values are always redacted.
 - **Oversized files** — files/blobs larger than the configured threshold
-  (default `5 MiB` = `5,242,880` bytes) are violations.
+  (default `5 MiB` = `5,242,880` bytes) are violations. The pre-q05 monolithic
+  `analysis/extraction/manifest.jsonl` blob (10,406,847 bytes) is pinned as an
+  immutable historical oversize exemption (`HISTORICAL_OVERSIZE_EXEMPTIONS`,
+  exact blob SHA + path + size); its replacement is the three-part
+  `manifest.part-000..002.jsonl` split whose concatenation is byte-identical.
+- **iOS-port references** — flags iOS/Swift/Objective-C/Xcode project paths,
+  extensions, bundle directories and strong code markers in text; explicit
+  clean-room prohibition statements in docs/reports, `std::ios`, Unreal
+  `engine.json` `"IOS"` metadata and `Mac/iOS` third-party comments are
+  distinguished and allowed. The scanner/test sources themselves are exempt
+  from self-scanning.
+- **Generated/cache artifacts** — tracked `__pycache__`, `.pyc`, logs, temp/backup
+  files, coverage/test results, CMake caches, `.NET` `obj/` and `bin/Debug` /
+  `bin/Release` outputs, IDE/OS metadata, virtualenvs and `node_modules` are
+  violations.
+- **Board/report invariants** — `board/tasks.json` must have the expected
+  top-level keys, unique `[a-z][0-9]{2}` task ids, required non-empty fields,
+  valid area/priority/dependency references and `reports/tasks/<id>.md` report
+  paths. Every present task report (`>= 900 B`, required headings, no unchecked
+  `- [ ]`), helper report (`>= 400 B`, `Summary` + `Verification`) and
+  non-Markdown attachment (must be referenced by a sibling report) is checked.
+- **Line endings / `.gitattributes`** — the root `.gitattributes` must retain
+  `* text=auto eol=lf`, `tests/fixtures/** -text`, `*.dgpack -text` and
+  `*.ppm -text`; tracked text files not marked `-text`/allowlisted must be LF
+  (no CR/CRLF).
 - **`.gitignore` coverage** — verifies that the root `.gitignore` actually
   ignores representative paths for every forbidden extension, original dump
-  directory (`original/`, `dgps4-cache/`), runtime/build directory and
-  credential filename pattern.
+  directory (`original/`, `dgps4-cache/`), runtime/build/generated directory,
+  credential filename pattern and cache/log artifact.
+- **Wave3 directory coverage** — the JSON summary reports per-prefix file
+  counts for `src/assets`, `src/audio`, `src/avsync`, `src/core`, `src/gameplay`,
+  `src/host`, `src/input`, `src/platform`, `src/render`, `src/replay`,
+  `src/save`, `src/slice`, `src/story`, `src/text`, `src/ui`, `src/video`,
+  `tools/assets`, `tools/rendering`, `analysis/metadata`, `analysis/gameplay`,
+  `tests/assets`, `tests/gameplay` and `tests/slice`; tests assert every prefix
+  is non-empty and that injected forbidden artifacts in those directories are
+  detected.
 
 ## Usage
 
@@ -235,7 +295,7 @@ an explicit repository-relative path with:
 - a `max_bytes` sanity cap,
 - `reason` and `generator` fields documenting synthetic provenance.
 
-There are currently **16 allowlisted paths** (15 in the current tree + 1
+There are currently **28 allowlisted paths** (27 in the current tree + 1
 historical):
 
 - `tests/fixtures/dgpack/sample.dgpack` — synthetic `.dgpack` v1.0 pack built
@@ -249,6 +309,17 @@ historical):
   procedural CPU-renderer golden frames emitted by
   `dg_render_tests --emit-golden` from synthetic scenes in
   `tests/render/test_renderer.cpp`.
+- `docs/artifacts/{d05_sample_text,d05_sample_text_d04}.ppm` — two 960x540
+  P6 sample frames rendered by `dg_ui_text_demo` from synthetic UI strings and
+  host/embedded system fonts (not extracted game images), documented in
+  `docs/architecture/ui_text.md` and `reports/tasks/d05.md`.
+- `tests/fixtures/manifest_builder/source/**/*.bin` (10 files) — tiny
+  deterministic synthetic manifest-builder source payloads from task e11:
+  eight arithmetic byte patterns `(a + d*i) & 0xFF` of 64..2048 bytes, a
+  627-byte repeating ASCII glyph-atlas label, and a 300-byte LCG high-byte
+  probe. Reproduced/verified by
+  `tools/assets/check_manifest_builder_fixtures.py --check`; the accompanying
+  3 source JSONs and 8 fragment JSONs contain no binary payloads.
 - `tests/assets/fixtures/synthetic.dgpack` (**historical only**, removed from
   the current tree) — superseded deterministic synthetic prototype fixture
   added in commit `31c7c56` by `tests/assets/synthetic_fixture.py`; allowlisted

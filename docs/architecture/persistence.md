@@ -1,15 +1,27 @@
 # Persistence layer architecture (settings + versioned saves)
 
 Status: implemented for host builds and unit-tested (task **d09**, extended by
-task **r04**). d09's generic JSON envelope/settings v1 API remains available
-and tested. r04 adds the b08-reconciled clean-room **DGRS** binary envelope,
-typed gameplay save payloads (`ProfileSave`, `ChallengeSave`, `SystemSave`,
-`AchievementsSave`), a b08-reconciled `GameUserSettings` schema v2 with legacy
-v1 migration, and the b08-proposed PS4 path layout. Every field/behavior is
-mapped to b08 evidence (and unresolved gaps marked) in
-[`save_schema_evidence.md`](save_schema_evidence.md). The DGRS/JSON formats are
-clean-room and **not** compatible with original UE save files; PS4 hardware
-execution is still unverified.
+tasks **r04** and **b20**). d09's generic JSON envelope/settings v1 API remains
+available and tested. r04 adds the b08-reconciled clean-room **DGRS** binary
+envelope, typed gameplay save payloads (`ProfileSave`, `ChallengeSave`,
+`SystemSave`, `AchievementsSave`), a b08-reconciled `GameUserSettings` schema v2
+with legacy v1 migration, and the b08-proposed PS4 path layout. Task **b20**
+adds native usmap reflection evidence and resolves all 39 b08
+transient/runtime tokens (17 required, 22 not required, 0 unknown), extending
+`ProfileSave` to schema v2 with 8 new fields and a deterministic v1->v2
+migration (`migrate_profile_v1_to_v2`) while keeping the other gameplay
+schemas at v1. Every field/behavior is mapped to b08/b20 evidence (and
+unresolved gaps marked) in [`save_schema_evidence.md`](save_schema_evidence.md).
+The DGRS/JSON formats are clean-room and **not** compatible with original UE
+save files; PS4 hardware execution is still unverified.
+
+> **Runtime layer (task r28):** the runtime save/profile/settings service,
+> save slots, legacy settings migration, language ownership/b18 seam, write
+> locks and BootFlow `BootSaveStore` adapter live in `src/persistence/` on top
+> of this library. See [`persistence_service.md`](persistence_service.md) for
+> its API, per-platform application paths, file layout, schemas and concurrency
+> rules. The r04 material below remains the underlying `dg_save` library
+> reference.
 
 Source root: `src/save/` (C++17, no third-party dependencies).
 
@@ -24,14 +36,14 @@ src/save/
     dgrs.hpp                      DGRS binary envelope, DgrsCodec, DgrsStore (r04)
     settings.hpp                  Audio/Display/Input/Language structs + JSON mapping
     game_user_settings.hpp        b08 GameUserSettings v2 + legacy v1 migration (r04)
-    gameplay.hpp                  Profile/Challenge/System/Achievements schemas + stores (r04)
+    gameplay.hpp                  Profile/Challenge/System/Achievements schemas + stores (r04; ProfileSave v2 + v1->v2 migration in b20)
     store.hpp                     generic SaveStore: backup rotation, quarantine, fallback
     settings_store.hpp            typed SettingsStore on top of SaveStore
     paths.hpp                     SavePaths, legacy + DGRS layouts, platform selection
   src/                            implementations
-  tests/test_save.cpp             30 host test cases / 1106 checks (no external framework)
+  tests/test_save.cpp             31 host test cases / 1186 checks (no external framework)
 tools/save/run_host_tests.py      deterministic configure + build + ctest + direct test run
-docs/architecture/save_schema_evidence.md   b08 evidence-mapped schema + gaps (r04)
+docs/architecture/save_schema_evidence.md   b08/b20 evidence-mapped schema + gaps (r04/b20)
 ```
 
 `src/save/CMakeLists.txt` builds two test binaries from the same test source:
@@ -301,19 +313,23 @@ payload object (kind `"settings"`, `"profile"`, `"challenge"`, `"system"`,
 
 ### 2.8 Gameplay payloads and typed stores (`gameplay.hpp`)
 
-Schema version 1 for each kind, validated by a `DgrsCodec` and persisted via a
-typed store exposing the same `DgrsStore` policy as above:
+`ProfileSave` is at schema version 2 (task b20); `ChallengeSave`, `SystemSave`
+and `AchievementsSave` remain at schema version 1. Each kind is validated by a
+`DgrsCodec` and persisted via a typed store exposing the same `DgrsStore`
+policy as above:
 
-| Type / store | Kind / file (`SavePaths`) | b08 evidence mapping |
+| Type / store | Kind / file (`SavePaths`) | b08/b20 evidence mapping |
 |---|---|---|
-| `ProfileSave` / `ProfileStore` | `"profile"` / `save/profile.sav` | 29 non-challenge `BCS_SaveGame` fields + `SearchState` (14 fields) + `RabbitAssignment` (3) + `SoulAssignment` (2 hypothesized) |
-| `ChallengeSave` / `ChallengeStore` | `"challenge"` / `save/challenge.sav` | 4 challenge-target `BCS_SaveGame` fields + `LastSavedTime` |
-| `SystemSave` / `SystemStore` | `"system"` / `save/system.sav` | hypothesized `language` (15 cultures), `NoLanguageSelect`, `bootFlowPlayed`, `LastWindowTitle` |
-| `AchievementsSave` / `AchievementsStore` | `"achievements"` / `config/achievements.sav` | `records{id -> unlocked, unlockedAtUtc, pending}`, `stats{id -> value, pendingDelta}` |
-| `GameUserSettings` / `GameUserSettingsStore` | `"settings"` / `config/settings.sav` | section 2.7 |
+| `ProfileSave` / `ProfileStore` | `"profile"` / `save/profile.sav`, schema v2 | 29 non-challenge b08 `BCS_SaveGame` fields + `SearchState` (14 r04 fields) + `RabbitAssignment` (3) + `SoulAssignment` (2 hypothesized) + 8 b20 `BCS_SaveGame` fields (`GameLevel`, `LevelWinCount`, `SkillItemRanks`, `SeenSkillRanks`, `bHasWonAgainstFam`, `bBarDrinkBonusPending`, `bFamRoomMorningTalkPending`, `bFamInRoom`) confirmed by native usmap reflection |
+| `ChallengeSave` / `ChallengeStore` | `"challenge"` / `save/challenge.sav`, schema v1 | 4 challenge-target `BCS_SaveGame` fields + `LastSavedTime` |
+| `SystemSave` / `SystemStore` | `"system"` / `save/system.sav`, schema v1 | hypothesized `language` (15 cultures), `NoLanguageSelect`, `bootFlowPlayed`, `LastWindowTitle` |
+| `AchievementsSave` / `AchievementsStore` | `"achievements"` / `config/achievements.sav`, schema v1 | `records{id -> unlocked, unlockedAtUtc, pending}`, `stats{id -> value, pendingDelta}` |
+| `GameUserSettings` / `GameUserSettingsStore` | `"settings"` / `config/settings.sav`, schema v2 | section 2.7 |
 
-- IDs are canonical string tokens (1..64 printable chars) because b08's native
-  ID types (`int32` vs `FName`) are unresolved; JSON integer IDs are accepted
+- IDs are canonical string tokens (1..64 printable chars); b20 usmap reflection
+  resolved the native container types (`ArrayProperty<IntProperty>` /
+  `ArrayProperty<NameProperty>`, `MapProperty<IntProperty,IntProperty>` /
+  `MapProperty<NameProperty,IntProperty>`), while JSON integer IDs are accepted
   on read and normalized to decimal strings. Lists dedupe and drop invalid
   entries on sanitize; maps cap at 1024 keys, assignment arrays at 256 items,
   achievements at 256 records / 512 stats, counters 0..1e9.
@@ -321,11 +337,39 @@ typed store exposing the same `DgrsStore` policy as above:
   culture names and over-cap collections (`ValidationFailed`); `from_json` is
   strict on shape/types and sanitizes/clamps values; `to_json` sanitizes before
   writing, so `save()` never writes an invalid payload.
+- **b20 `ProfileSave` v2 fields** (`kProfileSchemaVersion = 2`):
+  `game_level` (`gameLevel`, int [0,1e9], default 0), `level_win_count`
+  (`levelWinCount`, int [0,1e9], default 0), `skill_item_ranks` /
+  `seen_skill_ranks` (`skillItemRanks` / `seenSkillRanks`, object canonical
+  decimal int32 ID token -> int [0,1e9], max 1024 keys, default `{}`),
+  `has_won_against_fam` (`bHasWonAgainstFam`), `bar_drink_bonus_pending`
+  (`bBarDrinkBonusPending`), `fam_room_morning_talk_pending`
+  (`bFamRoomMorningTalkPending`), `fam_in_room` (`bFamInRoom`) — all bools
+  default false.
+- **`ProfileSave` v1 -> v2 migration:** `make_profile_codec()` registers the
+  deterministic pure hook `migrate_profile_v1_to_v2` for `1 -> 2`. It parses the
+  v1 payload with the 8 new fields optional, fills documented defaults and
+  re-emits the v2 shape with all existing r04 fields preserved; an invalid v1
+  payload fails with `MigrationFailed` (never silently defaulted). On-disk v1
+  `profile.sav` files load through `ProfileStore` as `Loaded` with migrated
+  values. `ChallengeSave`, `SystemSave` and `AchievementsSave` have no
+  migrations.
+- **b20 token resolution:** of the 39 b08 transient/runtime tokens, 17 are
+  required (7 direct `BCS_SaveGame` properties + 10 runtime mirrors; 8 tokens
+  covered by existing r04 fields `coins`, `playerLevel`, `totalXP`,
+  `runAlcoholConsumed`, `clearRoundIndex`, `eachRoundWinCounts`,
+  `search.soulAssignments`, `currentSkillItemIDs`; 9 tokens mapped to the 8 new
+  v2 fields, with `LevelWinCount` and `CurrentLevelWinCount` sharing
+  `levelWinCount`) and 22 are not required (transient/getter state, runtime
+  caches, derived values, rule/data-asset config, settings/UI flow flag), 0
+  unknown. Full evidence: `analysis/gameplay/b20_token_evidence.json`;
+  machine-readable schema addendum: `b20_token_resolution` in
+  `analysis/gameplay/save_schema.json`.
 - `profile.sav` does not duplicate the 4 challenge-only fields (stored in
-  `challenge.sav`). Transient/runtime `BCS_SaveGame` candidates from b08 section
-  3.2 are not persisted.
+  `challenge.sav`).
 - All field-by-field evidence rows, evidence offsets and unresolved gaps are in
-  [`save_schema_evidence.md`](save_schema_evidence.md).
+  [`save_schema_evidence.md`](save_schema_evidence.md); the 39-token table is
+  in `docs/gameplay/save_schema.md` section 3.2.
 
 ## 3. PS4 path assumptions (explicitly flagged)
 
@@ -453,30 +497,47 @@ target_link_libraries(<your_target> PRIVATE dg_save)
 `add_subdirectory` does not force tests into the main build (override with
 `-DDG_SAVE_BUILD_TESTS=ON` if wanted).
 
-Current host verification (2026-12-29, Windows, r04): GCC 14.2.0 (MinGW)
+Current host verification (2026-12-29, Windows, b20): GCC 14.2.0 (MinGW)
 Debug build via `python tools\save\run_host_tests.py --clean`; CTest runs 2/2
-binaries (`dg_save_tests` and `dg_save_tests_ps4sim`), each passing 30/30 test
-cases / 1106 checks (the original 19 d09 cases / 514 checks are unchanged and
-still pass, plus 11 r04 cases covering DGRS vectors/truncation/corruption,
-codec migrations/versioning, store recovery/backup/newer-version
-preservation, settings v2 validation/sanitize/migration/legacy import,
-gameplay round-trips/validation/caps, and host/PS4 path selection). The
-earlier d09 verification (GCC 14.2.0 C++20, Clang 20 Release, out-of-tree
-`add_subdirectory`) covered d09 before r04 sources were added; r04 has not
-been rebuilt with Clang/C++20. Linux/POSIX compile and PS4 hardware execution
-remain unverified here.
+binaries (`dg_save_tests` and `dg_save_tests_ps4sim`), each passing 31/31 test
+cases / 1186 checks (the original 19 d09 cases / 514 checks and 11 r04 cases
+remain and pass; b20 adds `ProfileSaveV1Migration` and extends
+`ProfileSaveRoundTripAndValidation` for the 8 v2 fields — 1 new case / 80 new
+checks vs r04's 30 cases / 1106 checks). b20 coverage includes profile v2
+round-trip/validation/clamping, v1 payload decode, on-disk `ProfileStore`
+migration and invalid-v1 `MigrationFailed`. Earlier r04 verification also
+covered DGRS vectors/truncation/corruption, codec migrations/versioning, store
+recovery/backup/newer-version preservation, settings v2
+validation/sanitize/migration/legacy import, gameplay
+round-trips/validation/caps, and host/PS4 path selection. r04/b20 have not been
+rebuilt with Clang/C++20. Linux/POSIX compile and PS4 hardware execution remain
+unverified here.
 
 ## 6. Follow-ups / open items
 
-- **b08 (r04 status)**: field names/evidence are now mapped in
+- **b08 (r04/b20 status)**: field names/evidence are mapped in
   [`save_schema_evidence.md`](save_schema_evidence.md) and gameplay/settings
-  schemas exist. Still unresolved from b08: native UPROPERTY types/offsets/
-  defaults, numeric enum values, `BCS_SystemSaveGame`/`SystemData` layout,
+  schemas exist. b20 decoded native usmap reflection (property names/types) for
+  `BCS_SaveGame` (46 own UPROPERTYs), `BCS_SearchSaveState` (12), nested
+  assignment structs and related owner classes, and resolved all 39 b08
+  transient/runtime tokens (17 required, 22 not required, 0 unknown). Still
+  unresolved: native UPROPERTY offsets/runtime defaults/function bodies,
+  numeric enum values, `BCS_SystemSaveGame`/`SystemData` layout,
   language/boot-flow storage location, `MySaveModule` behavior,
-  `AchievementPending_EOS.sav` format, and exact numeric ranges/defaults
-  (FOV, move speed, sensitivity, quality index, benchmark results). Legacy
-  d09 `Settings` v1 remains the old generic schema; new runtime code should
-  use `GameUserSettingsStore` and typed gameplay stores.
+  `AchievementPending_EOS.sav` format, and exact settings numeric
+  ranges/defaults (FOV, move speed, sensitivity, quality index, benchmark
+  results). Legacy d09 `Settings` v1 remains the old generic schema; new
+  runtime code should use `GameUserSettingsStore` and typed gameplay stores
+  (`ProfileStore` writes schema v2 and migrates v1 files).
+- **b20 schema follow-ups (out of scope for b20):** decide whether to align r04
+  `SearchState` with reflected native fields (`LockDrink`/`bResetGlassLocation`
+  are not reflected; soul assignment native `SpotName` vs r04 `spotID`; rabbit
+  `bFound` vs r04 `bFaceDown`), whether to store `RunAlcoholConsumed` /
+  `PlayerAlcohol` / `FamAlcohol` as integers, and whether to add the 5
+  out-of-scope `BCS_SaveGame` properties (`AlcoholMax`,
+  `PersistentAlcoholMaxBonus`, `LP`, `InitialActiveTrickCount`, `Difficulty`)
+  in a future profile/challenge schema bump + migration. Evidence:
+  `analysis/gameplay/b20_token_evidence.json`.
 - **b07/d07**: `GameUserSettings.keyMappings`/`keySwaps` use hypothesized
   `fromKey/keyA/keyB` strings; replace with confirmed action names and
   binding representation once b07/d07 lands (keyboard mappings are reserved/
@@ -488,6 +549,9 @@ remain unverified here.
   POSIX branch and `__ORBIS__` macro with the OpenOrbis toolchain.
 - **c12**: on-device test of atomic rename + `fsync`, power-loss behavior,
   writable path permissions and backup/quarantine recovery on PS4 hardware.
-- Not implemented deliberately: encryption/anti-tamper, compression, cloud
-  sync, multi-process locking, and UI-level settings application (audio
-  backend d06 / renderer d04 / input d07 consume these structs).
+- Not implemented deliberately in `dg_save`: encryption/anti-tamper,
+  compression, cloud sync, and locking (r28's `PersistenceService` adds
+  advisory `<primary>.lock` files above this library; see
+  [`persistence_service.md`](persistence_service.md)), plus UI-level settings
+  application (audio backend d06 / renderer d04 / input d07 consume these
+  structs).
