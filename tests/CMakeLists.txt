@@ -112,16 +112,55 @@ if(NOT DG_TARGET_PS4)
     story.conditions_core_and_chobi
     story.command_events_and_generic_dispatch
     story.all_decoded_classes_dispatch_coverage
+    story.typed_command_catalog_and_descriptor_table
+    story.typed_commands_synthetic_per_class
+    story.typed_commands_replay_decoded_exports_per_class
+    story.typed_command_waits_unknown_generic_and_real_wait_export
     story.decoded_library_smoke_executes_all_scripts
     story.determinism_same_seed
+    story.bundle_verifies_packaged_scripts
+    story.bundle_rejects_missing_and_malformed_scripts
   )
   foreach(dg_story_case IN LISTS DG_STORY_TEST_CASES)
     add_test(NAME ${dg_story_case} COMMAND dg_story_tests "--filter=${dg_story_case}")
   endforeach()
+
+  # Host CLI smoke/verifier for the packaged runtime bundle (task x06).
+  if(TARGET dg_story_bundle_cli)
+    add_test(NAME story_bundle_cli.default COMMAND dg_story_bundle_cli)
+    add_test(NAME story_bundle_cli.json COMMAND dg_story_bundle_cli --json)
+    set_tests_properties(story_bundle_cli.json PROPERTIES
+      PASS_REGULAR_EXPRESSION "\"scripts\":126.*\"ok\":true")
+    add_test(NAME story_bundle_cli.script_id
+      COMMAND dg_story_bundle_cli --script cs_battle_start)
+    set_tests_properties(story_bundle_cli.script_id PROPERTIES
+      PASS_REGULAR_EXPRESSION "status=Finished")
+  endif()
   add_test(NAME dg_story_tests.all COMMAND dg_story_tests)
 
   add_executable(dg_bar_rules_tests test_bar_rules.cpp)
   target_include_directories(dg_bar_rules_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
   target_link_libraries(dg_bar_rules_tests PRIVATE dg_bar_rules dg_warnings)
   add_test(NAME dg_bar_rules_tests COMMAND dg_bar_rules_tests)
+endif()
+
+# g04 Fam character animation / trick sequence runtime (family + sequence
+# player + trick cut-in reconstruction). Host media fixtures are synthetic
+# DGFV clips written to a temp directory during the test run.
+add_executable(dg_fam_runtime_tests
+  test_fam_runtime.cpp
+  test_fam_media.cpp
+  test_fam_sequence.cpp
+  test_framework.cpp
+)
+target_include_directories(dg_fam_runtime_tests PRIVATE
+  "${CMAKE_CURRENT_SOURCE_DIR}"
+  "${CMAKE_SOURCE_DIR}/src"
+)
+target_link_libraries(dg_fam_runtime_tests PRIVATE dg_fam_runtime dg_warnings)
+target_compile_definitions(dg_fam_runtime_tests PRIVATE
+  DG_FAM_MANIFEST_PATH="${CMAKE_SOURCE_DIR}/analysis/gameplay/fam_runtime_manifest.json"
+)
+if(NOT DG_TARGET_PS4)
+  add_test(NAME dg_fam_runtime_tests COMMAND dg_fam_runtime_tests)
 endif()
