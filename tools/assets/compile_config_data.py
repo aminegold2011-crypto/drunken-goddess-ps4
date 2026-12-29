@@ -880,6 +880,8 @@ BOOT_SOURCES = [
     "src/gameplay/boot_sequence.h",
     "src/gameplay/boot_sequence.cpp",
     "analysis/gameplay/boot_sequence.json",
+    "analysis/gameplay/boot_b18_evidence.json",
+    "analysis/gameplay/boot_b18_state_probe.json",
 ]
 
 BOOT_LANGUAGES = [
@@ -923,7 +925,8 @@ BOOT_TIMING_DEFAULTS = {
     "hold_seconds": 0.75,
     "min_input_seconds": 0.50,
     "timeout_seconds": 5.0,
-    "logo_fallback_duration_seconds": 1.5,
+    # Confirmed T_PRERENDER_OP_* container duration (b18).
+    "logo_fallback_duration_seconds": 40.541667,
 }
 
 BOOT_EVENTS = {
@@ -982,10 +985,12 @@ LOGO_MOVIES = {
 
 
 def _logo_variant_for_language(code: str) -> str:
+    # b18 WB_Title_Logo.Update Image: exact case-insensitive switch on
+    # en/ja/zh-Hans only; every other culture (zh-Hant, zh, jp, ...) -> EN.
     lowered = code.lower()
-    if lowered in ("ja", "jp"):
+    if lowered == "ja":
         return "JP"
-    if lowered in ("zh-hans", "zh-hant", "zh"):
+    if lowered == "zh-hans":
         return "SC"
     return "EN"
 
@@ -999,12 +1004,23 @@ def build_boot_config(repo_root: Path) -> dict[str, Any]:
         "double hold_seconds = 0.75;",
         "double min_input_seconds = 0.50;",
         "double timeout_seconds = 5.0;",
-        "double logo_fallback_duration_seconds = 1.5;",
+        "double logo_fallback_duration_seconds = 40.541667;",
+        "double fam_clip_seconds = 1.0;",
+        "int ticks_per_second = 60000;",
+        "int fade_in_end_ticks = 30000;",
+        "int hold_end_ticks = 300000;",
+        "int playback_range_end_exclusive_ticks = 330001;",
+        "double fade_in_seconds = 0.5;",
+        "double hold_seconds = 4.5;",
+        "double fade_out_seconds = 0.5;",
+        "double total_seconds = 5.5;",
         "inline constexpr dg::core::EventType kNavigateUp = 1100;",
         "inline constexpr dg::core::EventType kNavigateDown = 1101;",
         "inline constexpr dg::core::EventType kNavigateLeft = 1102;",
         "inline constexpr dg::core::EventType kNavigateRight = 1103;",
-        'std::string notice_text_key = "SYS_STARTUP_000";',
+        'std::string notice_text_table = "DA_LocalizeTextData_UI";',
+        'std::string notice_heading_key = "SYS_ATTENTION_010";',
+        'std::string notice_body_key = "SYS_ATTENTION_020";',
         "bool show_splash = false;",
         "bool splash_skippable = true;",
         "bool notice_auto_advance = true;",
@@ -1015,6 +1031,7 @@ def build_boot_config(repo_root: Path) -> dict[str, Any]:
         'std::string title_map = "/Game/Bacchus/Maps/Boot.Boot";',
         '"/Game/Bacchus/Maps/Sandbox/MainGame/LV_Sandbox_MainGame.LV_Sandbox_MainGame";',
         'std::string default_language = "en";',
+        "BootNoticeTimelineEvidence confirmed_notice_timeline;",
     ]
     cpp_tokens = []
     for code, key in BOOT_LANGUAGES:
@@ -1025,8 +1042,9 @@ def build_boot_config(repo_root: Path) -> dict[str, Any]:
         'option == "nosplash" || option == "no-splash" || option == "skip-splash"',
         'option == "replay-boot-flow" || option == "replaybootflow"',
         'option == "noeos" || option == "no-eos"',
-        'if (iequals(language_code, "ja") || iequals(language_code, "jp"))',
-        'iequals(language_code, "zh-Hans") || iequals(language_code, "zh-Hant")',
+        'if (iequals(language_code, "ja")) {',
+        'if (iequals(language_code, "zh-Hans")) {',
+        'table=" + ctx.config.notice_text_table + " heading=" +',
         'case TitleAction::NewGame:',
         'return "NewGame";',
         'return "Title";',
@@ -1045,6 +1063,16 @@ def build_boot_config(repo_root: Path) -> dict[str, Any]:
     )
 
     analysis = _read_json(repo_root, "analysis/gameplay/boot_sequence.json")
+    evidence = _read_json(repo_root, "analysis/gameplay/boot_b18_evidence.json")
+    confirmed = evidence["confirmed"]
+    notice_text = copy.deepcopy(confirmed["notice_text"])
+    notice_timeline = copy.deepcopy(confirmed["notice_timeline"])
+    logo_media = copy.deepcopy(confirmed["logo_media"])
+    logo_variant_rule = copy.deepcopy(confirmed["logo_variant_rule"])
+    save_system_class = copy.deepcopy(confirmed["save_system_class"])
+    window_title = copy.deepcopy(confirmed["window_title"])
+    engine_media_notes = copy.deepcopy(confirmed["engine_media_notes"])
+    question_resolution = copy.deepcopy(evidence["questions"])
     languages = [{"code": code, "display_key": key} for code, key in BOOT_LANGUAGES]
     codes = [item["code"] for item in languages]
     display_keys = [item["display_key"] for item in languages]
@@ -1065,6 +1093,59 @@ def build_boot_config(repo_root: Path) -> dict[str, Any]:
         for item in analysis["sequence"]
     ]
 
+    timeline = notice_timeline
+    ticks = timeline["ticks_per_second"]
+    timeline_math_ok = (
+        ticks > 0
+        and abs(timeline["fade_in_end_ticks"] / ticks - timeline["fade_in_seconds"]) < 1e-9
+        and abs(
+            (timeline["hold_end_ticks"] - timeline["fade_in_end_ticks"]) / ticks
+            - timeline["hold_seconds"]
+        )
+        < 1e-9
+        and abs(
+            (timeline["playback_range_end_exclusive_ticks"] - 1 - timeline["hold_end_ticks"])
+            / ticks
+            - timeline["fade_out_seconds"]
+        )
+        < 1e-9
+        and abs(
+            (timeline["playback_range_end_exclusive_ticks"] - 1) / ticks
+            - timeline["total_seconds"]
+        )
+        < 1e-9
+        and timeline["fade_out_start_ticks"] == timeline["hold_end_ticks"]
+    )
+    logo_media_matches = (
+        logo_media["movie_duration_seconds"] == BOOT_TIMING_DEFAULTS["logo_fallback_duration_seconds"]
+        and set(logo_media["movies"]) == set(LOGO_MOVIES)
+        and all(
+            LOGO_MOVIES[variant] == "Movie/" + logo_media["movies"][variant]["relative_path"]
+            for variant in LOGO_MOVIES
+        )
+        and logo_media["fam_clip"]["duration_seconds"]
+        == timeline["fam_clip_seconds"]
+        and logo_media["fam_clip"]["name"] == timeline["fam_clip"]
+    )
+    notice_keys_match = (
+        notice_text["table"] == "DA_LocalizeTextData_UI"
+        and notice_text["heading_key"] == "SYS_ATTENTION_010"
+        and notice_text["body_key"] == "SYS_ATTENTION_020"
+        and len(notice_text["languages"]) == 15
+    )
+    resolution_ids = [q.get("id") for q in question_resolution]
+    resolution_statuses = [q.get("status") for q in question_resolution]
+    resolution_statuses_valid = (
+        resolution_ids == ["u%d" % i for i in range(1, 8)]
+        and all(
+            status in ("resolved", "narrowed", "unresolved")
+            and bool(q.get("summary"))
+            and bool(q.get("remaining"))
+            and bool(q.get("evidence"))
+            for status, q in zip(resolution_statuses, question_resolution)
+        )
+    )
+
     cross_references = {
         "save_system_keys": ["language", "noLanguageSelect", "bootFlowPlayed", "lastWindowTitle"],
         "language_codes": codes,
@@ -1079,6 +1160,7 @@ def build_boot_config(repo_root: Path) -> dict[str, Any]:
             "title_actions": len(BOOT_TITLE_ACTIONS),
             "error_codes": len(BOOT_ERROR_CODES),
             "open_questions": len(open_questions),
+            "question_resolution": len(question_resolution),
         },
         "checks": {
             "language_codes_unique": len(set(codes)) == len(codes),
@@ -1088,6 +1170,12 @@ def build_boot_config(repo_root: Path) -> dict[str, Any]:
             "timing_values_positive": all(v > 0 for v in BOOT_TIMING_DEFAULTS.values()),
             "open_question_ids_u1_to_u7": [q.get("id") for q in open_questions]
             == ["u%d" % i for i in range(1, 8)],
+            "notice_keys_match_b18": notice_keys_match,
+            "notice_timeline_consistent": timeline_math_ok,
+            "logo_media_matches_config": logo_media_matches,
+            "question_resolution_ids_u1_to_u7": resolution_ids
+            == ["u%d" % i for i in range(1, 8)],
+            "question_resolution_statuses_valid": resolution_statuses_valid,
         },
     }
     if not all(cross_references["checks"].values()):
@@ -1111,18 +1199,26 @@ def build_boot_config(repo_root: Path) -> dict[str, Any]:
         "logo_movies": copy.deepcopy(LOGO_MOVIES),
         "logo_variant_for_language": logo_variant_for_language,
         "logo_variant_rules": [
-            {"variant": "JP", "codes": ["ja", "jp"]},
-            {"variant": "SC", "codes": ["zh-Hans", "zh-Hant", "zh"]},
+            {"variant": "JP", "codes": ["ja"]},
+            {"variant": "SC", "codes": ["zh-Hans"]},
             {"variant": "EN", "fallback": True},
         ],
-        "notice_text_key": "SYS_STARTUP_000",
+        "notice_text": notice_text,
+        "notice_timeline": notice_timeline,
+        "logo_media": logo_media,
+        "logo_variant_rule": logo_variant_rule,
+        "save_system_class": save_system_class,
+        "window_title": window_title,
+        "engine_media_notes": engine_media_notes,
         "show_splash": False,
         "splash_skippable": True,
         "notice_auto_advance": True,
         "timing_seconds": copy.deepcopy(BOOT_TIMING_DEFAULTS),
         "timing_status": (
-            "synthetic/inferred deterministic defaults from g06 BootTiming; exact cooked "
-            "values are unresolved (b15 u1/u3)"
+            "logo_fallback_duration_seconds=40.541667 confirmed from T_PRERENDER_OP_* "
+            "containers (b18); remaining BootTiming values are synthetic/inferred "
+            "deterministic defaults from g06 and BCS_GameUserSettings/BootNotice CDO "
+            "defaults remain unresolved (b18 u2/u5)"
         ),
         "required_assets": copy.deepcopy(BOOT_REQUIRED_ASSETS),
         "switches": {
@@ -1164,12 +1260,17 @@ def build_boot_config(repo_root: Path) -> dict[str, Any]:
                 "language_code": "system.language",
                 "has_game_save": "derived from presence of profile.sav; no system field",
             },
+            "save_mapping_status": (
+                "clean-room projection; BCS_SystemSaveGame reflects only SaveDataVersion "
+                "and CultureName (b18 u4)"
+            ),
         },
         "first_run_vs_subsequent_run": copy.deepcopy(analysis["first_run_vs_subsequent_run"]),
         "default_settings_summary": copy.deepcopy(analysis["default_settings_summary"]),
         "ps4_clean_room_checklist": copy.deepcopy(analysis["ps4_clean_room_checklist"]),
         "sequence_digest": sequence_digest,
         "open_questions": open_questions,
+        "question_resolution": question_resolution,
         "cross_references": cross_references,
     }
     provenance = _make_provenance(
@@ -1177,8 +1278,9 @@ def build_boot_config(repo_root: Path) -> dict[str, Any]:
         BOOT_SOURCES,
         [
             "Constants, language table, logo mapping, switches, events and asset IDs are mirrored from src/gameplay/boot_sequence.{h,cpp} (g06).",
-            "Timing values are synthetic/inferred defaults and are labelled as such.",
-            "Open questions u1..u7 and evidence summaries are copied from analysis/gameplay/boot_sequence.json (b15).",
+            "logo_fallback_duration_seconds is confirmed from the T_PRERENDER_OP_* containers (b18); other timing values are synthetic/inferred defaults and are labelled as such.",
+            "Confirmed notice text keys/strings, WB_Boot Start_INST timeline, logo media, WB_Title_Logo culture switch, save-system class reflection, window-title strings and engine media notes are copied from analysis/gameplay/boot_b18_evidence.json (b18).",
+            "Open questions u1..u7 and evidence summaries are copied from analysis/gameplay/boot_sequence.json (b15); b18 resolution/narrowing status is recorded in question_resolution.",
         ],
     )
     return _payload("boot_config", provenance, body)
@@ -1447,7 +1549,7 @@ def build_save_schema(repo_root: Path) -> dict[str, Any]:
         repo_root,
         "src/save/include/dg/save/gameplay.hpp",
         [
-            "constexpr int kProfileSchemaVersion = 1;",
+            "constexpr int kProfileSchemaVersion = 2;",
             "constexpr int kChallengeSchemaVersion = 1;",
             "constexpr int kSystemSchemaVersion = 1;",
             "constexpr int kAchievementsSchemaVersion = 1;",
@@ -1502,6 +1604,11 @@ def build_save_schema(repo_root: Path) -> dict[str, Any]:
             "clamp_int(save.bgm_game_level, 0, kMaxGameplayCounter)",
             "clamp_int(stat.value, -kMaxGameplayCounter, kMaxGameplayCounter)",
             "clamp_int(stat.pending_delta, -kMaxGameplayCounter, kMaxGameplayCounter)",
+            "clamp_int(save.game_level, 0, kMaxGameplayCounter)",
+            "clamp_int(save.level_win_count, 0, kMaxGameplayCounter)",
+            "sanitize_count_map(save.skill_item_ranks);",
+            "sanitize_count_map(save.seen_skill_ranks);",
+            "codec.register_migration(1, &migrate_profile_v1_to_v2);",
         ],
     )
     _assert_tokens(
@@ -1560,7 +1667,7 @@ def build_save_schema(repo_root: Path) -> dict[str, Any]:
     if len(user_fields) != 36:
         raise CompileError(f"expected 36 GameUserSettings fields, got {len(user_fields)}")
 
-    # ---- Profile (28 top-level serialized keys, search has 14 nested keys) ----
+    # ---- Profile v2 (36 top-level serialized keys, search has 14 nested keys) ----
     search_fields = _search_fields()
     search_default = {f["key"]: copy.deepcopy(f["default"]) for f in search_fields}
     profile_fields: list[dict[str, Any]] = [
@@ -1599,9 +1706,18 @@ def build_save_schema(repo_root: Path) -> dict[str, Any]:
         _field_int("playerLevel", 0, 0, 1000000000),
         _field_int("totalXP", 0, 0, 1000000000),
         _field_number("runAlcoholConsumed", 0.0, 0.0, 1000000000.0),
+        # b20 native-reflection confirmed BCS_SaveGame fields (schema v2).
+        _field_int("gameLevel", 0, 0, 1000000000),
+        _field_int("levelWinCount", 0, 0, 1000000000),
+        _field_count_map("skillItemRanks"),
+        _field_count_map("seenSkillRanks"),
+        _field_bool("bHasWonAgainstFam", False),
+        _field_bool("bBarDrinkBonusPending", False),
+        _field_bool("bFamRoomMorningTalkPending", False),
+        _field_bool("bFamInRoom", False),
     ]
-    if len(profile_fields) != 28:
-        raise CompileError(f"expected 28 profile fields, got {len(profile_fields)}")
+    if len(profile_fields) != 36:
+        raise CompileError(f"expected 36 profile fields, got {len(profile_fields)}")
 
     challenge_fields = [
         _field_string("lastSavedTime", "", 64),
@@ -1694,16 +1810,20 @@ def build_save_schema(repo_root: Path) -> dict[str, Any]:
         },
         "profile": {
             "kind": "profile",
-            "schema_version": 1,
+            "schema_version": 2,
             "schema_version_field": "schemaVersion",
             "schema_version_injected_by": "DgrsCodec::encode",
             "fields": profile_fields,
             "search_fields": search_fields,
-            "default_payload": _default_payload_from_fields(1, profile_fields),
+            "default_payload": _default_payload_from_fields(2, profile_fields),
             "provenance_note": (
                 "SearchState field tokens confirmed by b08; spotID/soulID/spotName/memoID "
                 "types are hypothesized candidates and stored as canonical id tokens. "
-                "Top-level types/defaults are clean-room."
+                "Schema v2 adds the 8 b20 native-reflection confirmed BCS_SaveGame fields "
+                "(gameLevel, levelWinCount, skillItemRanks, seenSkillRanks, "
+                "bHasWonAgainstFam, bBarDrinkBonusPending, bFamRoomMorningTalkPending, "
+                "bFamInRoom) with a registered v1->v2 migration; top-level types/defaults "
+                "remain clean-room."
             ),
         },
         "challenge": {
@@ -1852,6 +1972,25 @@ def build_save_schema(repo_root: Path) -> dict[str, Any]:
                 ],
                 "post_migration": "legacy bytes rotated to <path>.bak (when backups enabled); primary rewritten as DGRS",
             },
+            "profile_v1_to_v2": {
+                "codec_kind": "profile",
+                "from_version": 1,
+                "to_version": 2,
+                "trigger": "DgrsCodec profile decode sees schemaVersion 1 and invokes registered migrate_profile_v1_to_v2",
+                "added_fields": {
+                    "gameLevel": 0,
+                    "levelWinCount": 0,
+                    "skillItemRanks": {},
+                    "seenSkillRanks": {},
+                    "bHasWonAgainstFam": False,
+                    "bBarDrinkBonusPending": False,
+                    "bFamRoomMorningTalkPending": False,
+                    "bFamInRoom": False,
+                },
+                "preserved_fields": "all 28 existing r04 profile fields including nested search are preserved",
+                "invalid_payload": "MigrationFailed; invalid v1 payloads are not silently defaulted",
+                "post_migration": "v2 JSON shape is re-emitted with defaults for missing added fields and DgrsCodec stamps schemaVersion=2",
+            },
             "newer_versions": "refuse to overwrite; leave files byte-identical and surface UnsupportedNewerVersion",
         },
         "evidence_unknowns": copy.deepcopy(analysis["unknowns"]),
@@ -1864,6 +2003,7 @@ def build_save_schema(repo_root: Path) -> dict[str, Any]:
         SAVE_SOURCES,
         [
             "Schema/defaults are clean-room and mirrored from src/save/**; field names trace to b08 analysis/gameplay/save_schema.json.",
+            "Profile schema v2 mirrors b20's merged 36-field ProfileSave, 8 new BCS_SaveGame fields and registered v1->v2 migration.",
             "Original UE save containers are not decoded or supported; DGRS is a new clean-room format.",
             "Ranges/defaults marked guessed in b08 remain clean-room choices, not extracted values.",
         ],
