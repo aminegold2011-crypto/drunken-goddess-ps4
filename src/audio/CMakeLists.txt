@@ -28,6 +28,7 @@ add_library(dg_audio STATIC
   src/wav_io.cpp
   src/wav_backend.cpp
   ps4_audio_out_backend/ps4_audio_out.cpp
+  ps4_audio_out_backend/ps4_audio_runtime.cpp
   src/cue_manifest.cpp
   src/cue_controller.cpp
 )
@@ -66,6 +67,9 @@ if(DG_AUDIO_PS4_TARGET)
     target_link_directories(dg_audio PUBLIC ${OPENORBIS_LIB_DIR})
   endif()
   target_link_libraries(dg_audio PUBLIC SceAudioOut SceUserService)
+  # The OpenOrbis link.x layout builds a PIE ELF from static archives; objects
+  # must be position-independent or ld.lld rejects R_X86_64_32* relocations.
+  set_target_properties(dg_audio PROPERTIES POSITION_INDEPENDENT_CODE ON)
 else()
   target_sources(dg_audio PRIVATE ps4_audio_out_backend/ps4_audio_out_fake.cpp)
 endif()
@@ -115,6 +119,24 @@ if(DG_AUDIO_BUILD_TESTS AND (CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR 
       target_compile_definitions(dg_ps4_audio_out_tests PRIVATE _CRT_SECURE_NO_WARNINGS)
     endif()
     add_test(NAME dg_ps4_audio_out_tests COMMAND dg_ps4_audio_out_tests)
+
+    # Host runtime tests (task s11): dedicated audio thread against the blocking
+    # mock device, SPSC command queue, Mixer/CueController integration, software
+    # gain/mute, format negotiation, telemetry and media clock. Host-only: the
+    # test source #errors under __ORBIS__.
+    add_executable(dg_ps4_audio_runtime_tests tests/test_ps4_audio_runtime.cpp)
+    target_link_libraries(dg_ps4_audio_runtime_tests PRIVATE dg_audio)
+    target_compile_features(dg_ps4_audio_runtime_tests PRIVATE cxx_std_17)
+    set_target_properties(dg_ps4_audio_runtime_tests PROPERTIES CXX_EXTENSIONS OFF)
+    if(MSVC)
+      target_compile_options(dg_ps4_audio_runtime_tests PRIVATE /W4 /permissive-)
+    else()
+      target_compile_options(dg_ps4_audio_runtime_tests PRIVATE -Wall -Wextra -Wpedantic)
+    endif()
+    if(WIN32)
+      target_compile_definitions(dg_ps4_audio_runtime_tests PRIVATE _CRT_SECURE_NO_WARNINGS)
+    endif()
+    add_test(NAME dg_ps4_audio_runtime_tests COMMAND dg_ps4_audio_runtime_tests)
   endif()
 
   # Audio cue controller tests (task g05). The manifest path is baked in for
