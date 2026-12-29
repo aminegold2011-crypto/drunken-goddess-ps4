@@ -878,8 +878,15 @@ DG_TEST(service_typed_roundtrip_and_atomic_backup) {
             DG_CHECK(version != nullptr && version->is_integer());
             if (version != nullptr) {
                 const int64_t expected =
-                    file == paths.settings_path() ? ds::kGameUserSettingsSchemaVersion
-                                                  : 1;
+                    file == paths.settings_path()
+                        ? ds::kGameUserSettingsSchemaVersion
+                        : file == paths.profile_path()
+                              ? ds::kProfileSchemaVersion
+                              : file == paths.system_path()
+                                    ? ds::kSystemSchemaVersion
+                                    : file == paths.challenge_path()
+                                          ? ds::kChallengeSchemaVersion
+                                          : ds::kAchievementsSchemaVersion;
                 DG_CHECK_EQ(version->as_int(), expected);
             }
         }
