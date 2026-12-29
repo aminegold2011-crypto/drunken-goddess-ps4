@@ -1,6 +1,8 @@
 # PS4 DualShock 4 hookup for `src/input/`
 
-Status: **implemented and host-tested** (s04, building on d07/c07). The conversion boundary
+Status: **implemented and host-tested** (s04, building on d07/c07; extended by r26 with
+`sceUserService` user-id wiring, `Ps4InputIntegration` and the isolated `RuntimeInput`
+hook for r11 — see `docs/input_runtime_hook.md`). The conversion boundary
 (`src/input/ps4_pad_hook.*`, `tests/input/test_ps4_hook.cpp`), host-testable backend core
 (`src/input/ps4_input_core.*`), and PS4-only OpenOrbis source (`src/input/ps4_input.cpp`)
 are committed. `ps4_input.cpp` is selected by `src/input/CMakeLists.txt` only for PS4
@@ -276,8 +278,9 @@ Pending PS4 integration/hardware checks:
   `SearchControls`, right stick `Camera` in both) and measure raw drift/range for tuning
   `InputConfig` deadzones (0.20/0.95), stick-as-D-pad threshold (0.50) and repeat frames
   (12/4).
-- Resolve device user id via `sceUserServiceGetInitialUser`/foreground-user flow and ensure
-  the Pad system module is loaded before `scePadInit` (c03/c05/c09 integration).
+- Verify on console the r26 user-id flow (`Ps4UserResolver` -> `scePadOpen`), Pad system
+  module load before `scePadInit`, and the `sceUserService` double-init case with the
+  AudioOut backend (see `docs/input_runtime_hook.md`).
 
 ## 4. Integration checklist
 

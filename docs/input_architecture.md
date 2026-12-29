@@ -2,7 +2,10 @@
 
 Status: implemented for task **d07** (owner agent-14), extended by **s04** (owner agent-7)
 with the PS4 OpenOrbis `scePad` backend (`src/input/ps4_input*`, see
-`docs/input_ps4_hookup.md`), and evidence-reviewed by **b07** (agent-39) / **b19** (agent-55).
+`docs/input_ps4_hookup.md`), extended by **r26** (agent-14) with `sceUserService` wiring,
+`Ps4InputIntegration` and the isolated `RuntimeInput` hook for r11
+(`docs/input_runtime_hook.md`), and evidence-reviewed by **b07** (agent-39) / **b19**
+(agent-55).
 Clean-room C++17 library, no external dependencies, no PS4 SDK headers in the shared code.
 The normative machine-readable original-input map is `analysis/input/input_map.json`.
 
@@ -162,8 +165,11 @@ host / PS4 / scripted backend        RawInputFrame { KeyboardState, GamepadState
 | `src/input/ps4_pad_hook.hpp/.cpp` | `Ps4PadSample` → `GamepadState` conversion and the isolated `Ps4PadLayout` button mask table (see `docs/input_ps4_hookup.md`). |
 | `src/input/ps4_input_core.hpp/.cpp` | Host-testable PS4 backend core: `Ps4PadSource` interface, `Ps4InputBackend` (open/read/close, backoff, reconnect, idle frames), `Ps4InputSession` (backend + `InputManager`, SearchControls switch). No SDK header. |
 | `src/input/ps4_input_sce.hpp`, `src/input/ps4_input.cpp` | PS4-only OpenOrbis `<orbis/Pad.h>` source (`scePadInit/Open/ReadState/Read/Close/GetControllerInformation`); selected by `src/input/CMakeLists.txt` only on PS4 targets (`-lScePad`). Host tests compile it against `tests/input/fake_orbis/orbis/Pad.h` + `fake_sce_pad.cpp`. |
+| `src/input/ps4_user_service.hpp/.cpp`, `ps4_user_service_sce.hpp/.cpp` | Portable `Ps4UserServiceSource`/`Ps4UserResolver` (initial-user then foreground-user lookup, sentinel rejection, init/terminate ownership) and PS4-only OpenOrbis `<orbis/UserService.h>` source (`-lSceUserService`; host fake in `fake_orbis/orbis/UserService.h` + `fake_sce_user_service.cpp`). |
+| `src/input/ps4_input_integration.hpp/.cpp` | `Ps4InputIntegration`: resolves the user id into `Ps4InputBackend::set_user_id()` before pad open, composes `Ps4InputSession`, retries after backoff and feeds idle frames. |
+| `src/input/runtime_input.hpp`, `src/input/ps4_runtime_input_sce.hpp/.cpp` | SDK-free `RuntimeInput` hook interface for r11 + PS4-owned `Ps4RuntimeInput`/`make_ps4_runtime_input()` factory (see `docs/input_runtime_hook.md`). |
 | `src/input/steaminput_manifest_generated.hpp` | Generated VDF tables (checked by `--check` and unit tests). |
-| `src/input/CMakeLists.txt` | Static library target `dg_input` (C++17); `DG_INPUT_BUILD_PS4_SCE_PAD` selects `ps4_input.cpp` on PS4 targets and links `ScePad`. |
+| `src/input/CMakeLists.txt` | Static library target `dg_input` (C++17); `DG_INPUT_BUILD_PS4_SCE_PAD` selects `ps4_input.cpp`, `ps4_user_service_sce.cpp`, `ps4_runtime_input_sce.cpp` on PS4 targets and links `ScePad` + `SceUserService`. |
 
 ### Semantics
 
@@ -273,8 +279,10 @@ binaries under `out/` (git-ignored).
   `include/orbis/_types/pad.h:17-35` (c07, asserted in `tests/input/test_ps4_input.cpp`).
   The backend source `src/input/ps4_input.cpp` is host-tested against a fake `<orbis/Pad.h>`
   and compiled/link-smoked for `x86_64-pc-freebsd12-elf` against the OpenOrbis v0.5.4
-  sysroot with host clang/LLD; full runtime link and on-console hardware checks remain
-  pending — see `docs/input_ps4_hookup.md`.
+  sysroot with host clang/LLD; r26 adds `sceUserService` user-id resolution + the
+  `RuntimeInput` hook (`docs/input_runtime_hook.md`, `tools/input/check_ps4_input_cross_compile.py`);
+  full runtime link and on-console hardware checks remain pending - see
+  `docs/input_ps4_hookup.md` and `docs/input_runtime_hook.md`.
 
 ## 8. b19 open-question resolution summary
 
