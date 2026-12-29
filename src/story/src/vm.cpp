@@ -4,6 +4,8 @@
 #include <cmath>
 #include <utility>
 
+#include "dg/story/command_handlers.hpp"
+
 namespace dg {
 namespace story {
 
@@ -674,6 +676,13 @@ ScriptVm::Flow ScriptVm::dispatch(const Export& export_value) {
   if (cls == "BCS_ChobiCommand_StartSearchMode") {
     return handle_start_search_mode(export_value);
   }
+  if (const CommandHandlerSpec* handler = find_command_handler(cls);
+      handler != nullptr) {
+    if (handler->typed) {
+      return handle_typed_command(export_value, *handler);
+    }
+    return handle_generic(export_value, handler);
+  }
   return handle_generic(export_value);
 }
 
@@ -1186,26 +1195,74 @@ ScriptVm::Flow ScriptVm::handle_start_search_mode(const Export& export_value) {
   return Flow::Continue;
 }
 
-ScriptVm::Flow ScriptVm::handle_generic(const Export& export_value) {
+ScriptVm::Flow ScriptVm::handle_typed_command(
+    const Export& export_value, const CommandHandlerSpec& handler) {
   Json payload = make_base_payload(export_value);
-  emit_command_event("command", export_value, std::move(payload));
-  if (property_bool(export_value, "Wait", false)) {
-    double duration = 0.0;
-    for (const char* key : {"Duration", "FadeSeconds", "MaxWaitSeconds",
-                            "Seconds"}) {
-      const Json* value = export_value.property(key);
-      if (value != nullptr && value->is_number()) {
-        duration = value->as_double();
-        if (duration > 0.0) {
-          break;
-        }
-      }
+  payload.set("category", Json(handler.category));
+  const CommandFieldSpec* fields = command_fields(handler);
+  for (std::size_t i = 0; i < handler.field_count; ++i) {
+    const CommandFieldSpec& field = fields[i];
+    const Json* value = export_value.property(field.property);
+    if (value == nullptr) {
+      continue;
     }
-    if (duration > 0.0) {
-      return enter_timer_wait(duration);
+    switch (field.normalization) {
+      case FieldNormalization::Raw:
+        payload.set(field.field, *value);
+        break;
+      case FieldNormalization::StructSummary:
+        payload.set(field.field, Json(struct_value_summary(*value)));
+        break;
+      case FieldNormalization::Text:
+        payload.set(field.field, *value);
+        payload.set(std::string(field.field) + "_key",
+                    Json(text_key(*value)));
+        break;
+      case FieldNormalization::EnumSuffix:
+        if (value->is_string()) {
+          const std::string text = value->as_string();
+          const std::size_t colon = text.rfind(':');
+          payload.set(field.field,
+                      Json(colon == std::string::npos
+                               ? text
+                               : text.substr(colon + 1)));
+        } else {
+          payload.set(field.field, *value);
+        }
+        break;
+    }
+  }
+  emit_command_event(handler.event_kind, export_value, std::move(payload));
+  return apply_wait_if_requested(export_value);
+}
+
+ScriptVm::Flow ScriptVm::apply_wait_if_requested(const Export& export_value) {
+  if (!property_bool(export_value, "Wait", false)) {
+    return Flow::Continue;
+  }
+  for (const char* key :
+       {"Duration", "FadeSeconds", "MaxWaitSeconds", "Seconds"}) {
+    const Json* value = export_value.property(key);
+    if (value != nullptr && value->is_number()) {
+      const double duration = value->as_double();
+      if (duration > 0.0) {
+        return enter_timer_wait(duration);
+      }
     }
   }
   return Flow::Continue;
+}
+
+ScriptVm::Flow ScriptVm::handle_generic(const Export& export_value,
+                                        const CommandHandlerSpec* spec) {
+  Json payload = make_base_payload(export_value);
+  if (spec != nullptr) {
+    payload.set("category", Json(spec->category));
+    payload.set("schema_mapped", Json(false));
+    payload.set("unknown_reason", Json(spec->reason));
+  }
+  emit_command_event("command", export_value, std::move(payload));
+  return apply_wait_if_requested(export_value);
 }
 
 }  // namespace story
