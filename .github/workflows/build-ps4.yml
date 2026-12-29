@@ -4,12 +4,14 @@ run-name: "ps4-ci ${{ github.ref_name }} run ${{ github.run_number }}"
 
 # Linux PS4 toolchain CI: verifies a pinned OpenOrbis SDK on ubuntu-latest,
 # builds the upstream hello_world and graphics (first-frame) samples into
-# PS4 ELF/OELF artifacts, and uploads them. No secrets are used.
+# PS4 ELF/OELF artifacts, builds the clean-room Drunken Goddess runtime
+# (drunken_goddess.elf/.oelf/eboot.bin + fake PKG), and uploads both artifact
+# sets. No secrets are used.
 on:
   workflow_dispatch:
     inputs:
       upload_artifacts:
-        description: "Upload built PS4 sample ELF/OELF artifacts"
+        description: "Upload built PS4 sample + runtime ELF/OELF/PKG artifacts"
         required: false
         default: true
         type: boolean
@@ -17,12 +19,18 @@ on:
     paths:
       - ".github/workflows/build-ps4.yml"
       - "scripts/ps4/**"
+      - "CMakeLists.txt"
+      - "cmake/**"
+      - "src/**"
   push:
     branches:
       - main
     paths:
       - ".github/workflows/build-ps4.yml"
       - "scripts/ps4/**"
+      - "CMakeLists.txt"
+      - "cmake/**"
+      - "src/**"
 
 permissions:
   contents: read
@@ -39,6 +47,12 @@ env:
   # Static cache key for the verified extracted toolchain (~283 MB uncompressed).
   # Bump this whenever OPENORBIS_VERSION, OPENORBIS_SHA256 or the archive layout changes.
   OPENORBIS_CACHE_KEY: "ps4-openorbis-Linux-v0.5.4-llvm18-3c7cd5bb593ca74f"
+  # Ubuntu 18.04 libssl1.1 package extracted privately for PkgTool.Core's
+  # .NET Core 3.0 OpenSSL shim (Ubuntu 22.04+ ships only libssl3). Pinned by
+  # SHA-256 and verified in scripts/ps4/ci/install-pkgtool-compat-ci.sh.
+  LIBSSL11_DEB_URL: "https://archive.ubuntu.com/ubuntu/pool/main/o/openssl/libssl1.1_1.1.0g-2ubuntu4_amd64.deb"
+  LIBSSL11_DEB_SHA256: "82e424d50e144320319414a1964d3a980abde4bc39fc7d8c2885819328cb5cb4"
+  LIBSSL11_ROOT: "/opt/pacbrew/ps4/libssl1.1"
   PS4_OUT_DIR: "${{ github.workspace }}/artifacts"
 
 jobs:
@@ -148,5 +162,129 @@ jobs:
             else
               echo ""
               echo "Build did not produce artifacts; see the build log above."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  ps4-runtime:
+    name: OpenOrbis drunken_goddess runtime ELF + fake PKG build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Preflight runner info
+        run: |
+          set -euo pipefail
+          uname -a
+          nproc
+          free -h
+          df -h / /opt
+          printf 'OpenOrbis %s sha256=%s\n' "$OPENORBIS_VERSION" "$OPENORBIS_SHA256"
+          printf 'libssl1.1 compat deb sha256=%s\n' "$LIBSSL11_DEB_SHA256"
+
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Prepare toolchain install directory
+        run: |
+          set -euo pipefail
+          sudo mkdir -p "$(dirname "$OPENORBIS_ROOT")"
+          sudo chown "$(id -u):$(id -g)" "$(dirname "$OPENORBIS_ROOT")"
+          mkdir -p "$OPENORBIS_ROOT"
+          ls -ld "$(dirname "$OPENORBIS_ROOT")"
+
+      - name: Restore OpenOrbis toolchain cache
+        id: toolchain-cache
+        continue-on-error: true
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ${{ env.OPENORBIS_ROOT }}
+          key: ${{ env.OPENORBIS_CACHE_KEY }}
+
+      - name: Install or verify OpenOrbis toolchain
+        id: toolchain
+        run: bash scripts/ps4/ci/install-openorbis-ci.sh
+
+      - name: Save OpenOrbis toolchain cache
+        if: ${{ success() && steps.toolchain.outputs.reused != 'true' }}
+        continue-on-error: true
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ${{ env.OPENORBIS_ROOT }}
+          key: ${{ env.OPENORBIS_CACHE_KEY }}
+
+      - name: Install clang 18, lld 18 and PkgTool.Core libssl1.1 compat
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          clang18_show="$(apt-cache show clang-18 2>/dev/null || true)"
+          lld18_show="$(apt-cache show lld-18 2>/dev/null || true)"
+          if ! grep -q '^Package: clang-18$' <<<"$clang18_show" \
+            || ! grep -q '^Package: lld-18$' <<<"$lld18_show"; then
+            echo "::error::clang-18/lld-18 are unavailable on this ubuntu-latest image; pin ubuntu-24.04 or update the CI toolchain, LLVM version and scripts/ps4/ci/* together." >&2
+            exit 1
+          fi
+          sudo apt-get install -y --no-install-recommends clang-18 lld-18 binutils
+          clang-18 --version | sed -n '1p'
+          clang++-18 --version | sed -n '1p'
+          ld.lld-18 --version | sed -n '1p'
+          readelf --version | sed -n '1p'
+          bash scripts/ps4/ci/install-pkgtool-compat-ci.sh
+
+      - name: Build drunken_goddess runtime ELF/OELF/eboot and fake PKG
+        id: runtime
+        env:
+          PS4_COMPAT_LIBDIR: ${{ env.LIBSSL11_ROOT }}/usr/lib/x86_64-linux-gnu
+        run: bash scripts/ps4/ci/build-ps4-runtime.sh
+
+      - name: Upload PS4 runtime ELF and PKG artifacts
+        if: ${{ (success() || steps.runtime.outcome == 'failure') && (github.event_name != 'workflow_dispatch' || inputs.upload_artifacts) }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: ps4-runtime-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.PS4_OUT_DIR }}
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Publish job summary
+        if: ${{ always() }}
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          RUNNER_OS_NAME: ${{ runner.os }}
+          RUNNER_ARCH_NAME: ${{ runner.arch }}
+        run: |
+          set -euo pipefail
+          {
+            echo "## PS4 runtime build (${EVENT_NAME})"
+            echo ""
+            echo "- Runner: \`${RUNNER_OS_NAME}\` / \`${RUNNER_ARCH_NAME}\`"
+            echo "- OpenOrbis: \`${OPENORBIS_VERSION}\` (sha256 \`${OPENORBIS_SHA256}\`)"
+            echo "- Toolchain cache key: \`${OPENORBIS_CACHE_KEY}\`"
+            echo "- PkgTool.Core libssl1.1 compat deb: \`${LIBSSL11_DEB_SHA256}\`"
+            if [ -f "${PS4_OUT_DIR}/build-info.txt" ]; then
+              echo ""
+              echo '```text'
+              cat "${PS4_OUT_DIR}/build-info.txt"
+              echo '```'
+            fi
+            if [ -f "${PS4_OUT_DIR}/SHA256SUMS.txt" ]; then
+              echo ""
+              echo "### Artifact checksums"
+              echo ""
+              echo '```text'
+              cat "${PS4_OUT_DIR}/SHA256SUMS.txt"
+              echo '```'
+            else
+              echo ""
+              echo "Runtime build did not produce artifacts; see the build log above."
+            fi
+            if [ -f "${PS4_OUT_DIR}/drunken_goddess.pkg-build.txt" ]; then
+              echo ""
+              echo "### PKG build/validate log (tail)"
+              echo ""
+              echo '```text'
+              tail -n 45 "${PS4_OUT_DIR}/drunken_goddess.pkg-build.txt"
+              echo '```'
             fi
           } >> "$GITHUB_STEP_SUMMARY"

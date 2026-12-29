@@ -59,7 +59,9 @@ TEST_CASE("font_stack: add_file error handling and primary priority")
     CHECK_EQ(static_cast<uint32_t>(a.render_codepoint), static_cast<uint32_t>('A'));
 
     // Missing glyph falls back to U+FFFD in the font when present, else '?'.
-    const ResolvedCodepoint emoji = stack.resolve(0x1F600);
+    // U+10FFFF is a noncharacter absent from every cmap (DejaVu Sans does
+    // contain a monochrome U+1F600 glyph, so an emoji is not a safe probe).
+    const ResolvedCodepoint emoji = stack.resolve(0x10FFFF);
     CHECK(emoji.missing);
     if (face->has_codepoint(0xFFFD)) {
         CHECK(!emoji.via_bitmap);
