@@ -14,9 +14,18 @@ OpenOrbis headers. It is selected at compile time:
   OpenOrbis that links against the `pthread_*`/`nanosleep` exports in
   `libkernel.so`.
 - `__ORBIS__` not defined -> deterministic host path using
-  `FakePs4AudioOutDevice` and `S16StereoRingBuffer`. `start()` does not spawn a
-  thread; host tests drive output explicitly through `pumpBlock()` and
-  `fakeDevice().consumeFrames()`.
+  `FakePs4AudioOutDevice` and `S16StereoRingBuffer`. By default (`useAudioThread
+  = false`) `start()` does not spawn a thread; host tests drive output explicitly
+  through `pumpBlock()` and `fakeDevice().consumeFrames()`.
+
+**Task s11 extension:** the production wrapper `dg::audio::Ps4AudioRuntime`
+(header `ps4_audio_runtime.hpp`, source `ps4_audio_runtime.cpp`) forces the
+audio-thread path (`useAudioThread = true`), uses a blocking mode of the host
+fake (`blockingOutput = true`) that models `sceAudioOutOutput` waiting on a full
+device queue, and adds an SPSC command queue, Mixer/CueController integration,
+format negotiation, software gain/mute, telemetry and the A/V media clock. See
+[`ps4_audio_runtime.md`](ps4_audio_runtime.md) for the full API, threading and
+lifetime rules, telemetry, console verification steps and hardware unknowns.
 
 The default block is **1024 frames of interleaved S16 stereo** (4096 bytes),
 matching the s02 brief. Allowed sizes are 256..2048 in steps of 256, validated in

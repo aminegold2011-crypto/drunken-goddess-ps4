@@ -410,6 +410,115 @@ committed 3,447,156-byte JSON above. The clean-room C++ loader/VM in
   decoded output are committed.
 - `FText` payloads remain `StringTableEntry` references; localization happens
   at runtime via the text tables.
-- All observed payloads decode (0 unknown classes/properties). 132 of the 173
-  command classes have no bespoke gameplay handler in the host VM yet; they are
-  emitted as generic `command` events with their full decoded property map.
+- All observed payloads decode (0 unknown classes/properties). At r02 time 132
+  of the 173 command classes had no typed handler yet; task r27 classifies 128
+  of them and leaves 4 explicit unknowns (see below).
+
+## EventScript typed command handlers (task r27)
+
+`classify_event_commands.py` derives the r27 command-handler catalog and C++
+descriptor table deterministically from the committed decoded payloads
+(`analysis/gameplay/event_scripts_decoded.json`) and schema metadata
+(`analysis/gameplay/event_command_schema.json`). It reads no game binaries or
+raw payload bytes.
+
+```powershell
+python tools\gameplay\classify_event_commands.py --summary
+python tools\gameplay\classify_event_commands.py --check
+```
+
+Committed outputs:
+
+- `analysis/gameplay/event_command_handlers.json` (`dgps4.event_command_handlers/1`,
+  159,818 bytes, SHA-256
+  `f34dd55818347adc96f115f1d55eded721f9df3bedc1a5704ffb802368851691`):
+  per-class status/evidence for all 173 command classes, plus summary counts
+  and source SHA-256 hashes.
+- `src/story/include/dg/story/command_handlers.hpp` and
+  `src/story/src/command_table.cpp` (generated C++ descriptor table consumed by
+  `ScriptVm`).
+
+Classification result:
+
+- **Before r27:** 41 typed classes (37 typed-event emitters + 4 silent control
+  classes) and 132 generic classes (741 exports).
+- **After r27:** 169 typed classes (165 typed-event emitters + 4 silent
+  controls) and 4 explicit unknown generic classes (17 exports). 128
+  `BCS_ChobiCommand_*` classes with mapped schema entries became typed events
+  (724 exports, 285 field descriptors). Each event kind is the snake_case class
+  suffix; fields are normalized snake_case schema properties:
+  - `raw`: decoded JSON value copied unchanged (bool `bFoo` -> `foo`);
+  - `struct_summary`: `InstancedStruct`/`GameplayTag` -> path/tag summary
+    string;
+  - `text`: raw `FText` object plus `<field>_key`;
+  - `enum_suffix`: `Enum::Value` -> `Value` (non-string values copied raw).
+- **Explicit unknowns (kept as generic `command` events):**
+  `BP_ChobiCommand_AddCoinBattleWin_C` (4 exports),
+  `BP_ChobiCommand_HideCoinUI_C` (6),
+  `BP_ChobiCommand_HideSelectGlassGuide_C` (4),
+  `BP_ChobiCommand_ShowSelectGlassGuide_C` (3). All four have schema
+  `mapped=false` and zero observed properties in every decoded export, so their
+  events carry the raw `properties` plus `category: "unknown"`,
+  `schema_mapped: false`, and the catalog's `unknown_reason`.
+- Typed and unknown-generic handlers preserve the r02 `Wait` rule: when `Wait`
+  is true, the first positive numeric value among `Duration`, `FadeSeconds`,
+  `MaxWaitSeconds`, `Seconds` enters a timer wait; otherwise they continue.
+  `Wait` is only observed true for 4 `HideComicBlackOut` exports
+  (`CS_EVENT_090_00` #18/#19 and `CS_EVENT_END02_00` #32/#33).
+
+## Search mode research (task b10)
+
+- `extract_search_mode.py` - stdlib-only deterministic extractor for the Search
+  mode inventory and rules. It reads the cooked package JSON export
+  (`cooked_json`, produced by `tools/ue5/cooked_json_export`) and writes
+  `analysis/gameplay/search_mode.json` (schema `dgps4.search_mode.v1`).
+- Covers the 27 Search event scripts (full command trees, 1,897 command
+  nodes), 19 referenced event scripts (18 present; `CS_EVENT_060_00` missing),
+  9 core + 10 related UI widgets, 14 interact-point DataAssets, 30 map interact
+  actors, 9 key-item packages, 5 GameLevel DataAssets, 17 tips, 54 souls, 76
+  audio packages, 11 movie media sources, 10 materials/post-process assets,
+  player/camera/input/targeting metadata, maps, and 17 localization tables
+  (672 referenced tokens, 646 resolved, 26 unresolved Base placeholders).
+- The narrative report (flow, rules, evidence labels, gaps, required-assets
+  checklist) is `docs/gameplay/search_mode.md`.
+
+```powershell
+python tools\gameplay\extract_search_mode.py `
+  --export-root C:\dgps4-cache\extracted\cooked_json `
+  --out analysis\gameplay\search_mode.json
+```
+
+Output is byte-identical across runs: 1,358,834 bytes, SHA256
+`C01D12EA01316188477FBEA66C5810819DA440B4541FCD19596EE76FF21AF7A6`.
+`--quiet` suppresses the summary line; only `cooked_json` is read (no original
+binaries or media are copied into the repo).
+
+## Fam runtime manifest (task g04)
+
+- `build_fam_runtime_manifest.py` - stdlib-only deterministic reducer that
+  compacts b11's `analysis/gameplay/fam_animations.json` (3,031,301 bytes,
+  SHA-256 `6b9ea927331f8ab2d3c76c70967ef892369209ba677a7f75ad459c24ceb7226a`)
+  into `analysis/gameplay/fam_runtime_manifest.json` (schema
+  `dgps4.fam-runtime.v1`, 158,293 bytes, SHA-256
+  `a1c8515cfe046a0271bb4de83d63ae9793ff12520f11c49c01dac0f7cc854a96`).
+- Carries 72 animation DataAssets (62 d11 media-backed + 10 PaperFlipbook),
+  54 media sources, 30 flipbooks (764 frames), the
+  `CS_Battle_FamRule_CutIn` command-tree reconstruction (entry wait 0.33 s,
+  sound switch, fullscreen movie / in-scene cut-in branch, trailing
+  `FamTableLevel` check), 9 trick cut-in flipbooks, 19 skill items with their
+  `CutInCategory`, the `CT_MovieSource_Fam_V3` chooser rows as ordered DA lists,
+  and 20 explicit `gaps` entries for data that is absent or not decoded in the
+  cooked assets (Blueprint bytecode, curve keys, audio/movie payloads, ...).
+- Skill items with no `CutInCategory` property normalize to `"None"` (items
+  0005, 0010, 0018).
+
+```powershell
+python tools\gameplay\build_fam_runtime_manifest.py
+python tools\gameplay\build_fam_runtime_manifest.py --check
+```
+
+`--check` exits non-zero if the committed manifest is stale. The C++17 runtime
+consuming it lives in `src/gameplay/fam_manifest.cpp`,
+`src/gameplay/fam_runtime.{h,cpp}` (target `dg_fam_runtime`, alias
+`dg::gameplay::fam`) with host tests in `tests/test_fam_*.cpp`
+(`dg_fam_runtime_tests`).

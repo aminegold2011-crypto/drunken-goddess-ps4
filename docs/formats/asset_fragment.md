@@ -2,7 +2,8 @@
 
 Status: implemented by `tools/assets/build_manifest.py` (task `e11`). Converters
 (`e01` textures, `e02` fonts, `e03` audio, `e04` video, `e06` shaders, `e07`
-localization, `e08` gameplay data) emit one fragment JSON each; the manifest
+localization, `e08` gameplay data, `x08` models via
+`tools/assets/convert_models.py`) emit one fragment JSON each; the manifest
 builder merges them into a single validated `dg.asset-manifest/1` manifest and
 builds the `.dgpack` bundles.
 
@@ -15,7 +16,7 @@ Related specifications:
 ## 1. Workflow
 
 ```text
-converter (e01/e02/e03/e04/e06/e07/e08)
+converter (e01/e02/e03/e04/e06/e07/e08/x08)
    -> converted payload files on disk (never game originals)
    -> <name>_fragment.json  (dg.asset-fragment/1, one per converter)
 tools/assets/build_manifest.py
@@ -316,6 +317,7 @@ python tools\assets\build_manifest.py `
   --fragment analysis\shaders\shader_fragment.json `
   --fragment analysis\localization\localization_fragment.json `
   --fragment analysis\gameplay\gameplay_fragment.json `
+  --fragment analysis\models\model_fragment.json `
   --out build\assets\manifest.json --build-id local-dev --verify
 
 # 3. Re-verify an existing asset tree without rebuilding
@@ -332,6 +334,7 @@ python tools\ps4\validate_asset_manifest.py build\assets\manifest.json --root bu
 | `e07` localization | `analysis/localization/localization_fragment.json` | `type: "data"`, `format: "json"`, `meta` `{dataset: "loc_ui_strings", encoding: "utf-8", schema: "loc.v1"}` (dataset must match `^[a-z0-9][a-z0-9._-]*$`), path `data/loc/<name>`, `residency: "ondemand"` (or `"preload"`), priority 60-127. Default `codec: "auto"` emits `zlib` automatically when JSON shrinks >=10%, otherwise stored; `resident` is not allowed to use zlib. |
 | `e08` gameplay data | `analysis/gameplay/gameplay_fragment.json` | `type: "data"` for JSON tables (`format: "json"`, `meta` `{dataset, encoding: "utf-8", schema}`): boot config `residency: "resident"`, priority 0-10 (pack `core`, stored); gameplay tables `residency: "preload"`, priority 20-60 (pack `data`, auto zlib when >=10% smaller). Use `type: "raw"` + `meta: {category: ...}` only for opaque binary blobs (pack `misc`). |
 | `e06` shaders (if emitted) | `analysis/shaders/shader_fragment.json` | `type: "shader"`, `format: "gnm_fetch_bin"`, `meta: {stage: "fetch"|"vertex"|"fragment"|"compute", dialect: "gnm-fetch-v1"}`, `residency: "resident"` for boot shaders (pack `core`; non-resident shaders go to `shaders`). |
+| `x08` models/materials | `analysis/models/model_fragment.json` | 89 e05 static-mesh GLBs: `type: "raw"`, `format: "glb"`, `meta: {category: "model_glb"}`, path `models/static/<slug>`, `codec: "none"`, residency `ondemand`, priority 160 (pack `misc`); `deps` list their resolved game-material entries. 263 normalized material JSONs: `type: "data"`, `format: "json"`, `meta: {dataset: "model_material", encoding: "utf-8", schema: "dgps4.material.v1"}`, path `data/models/materials/<slug>`, `codec: "auto"`, residency `ondemand`, priority 180 (pack `data`). Material index (`data/models/materials/index`, dataset `model_materials_index`) and catalog (`data/models/catalog`, dataset `model_catalog`) are `residency: "preload"`, priority 120/110. Current d04/s06 runtime is 2D-only, so models/materials are staged and validated for a future 3D renderer (see `runtime_scope` in the catalog). Payloads live in `C:\dgps4-cache\analysis\models\runtime` (never committed); regenerate with `python tools\assets\convert_models.py`. |
 
 ## 12. Tests and reference fixture
 
