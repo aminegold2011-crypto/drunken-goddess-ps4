@@ -67,11 +67,20 @@ if(DG_WARNINGS_AS_ERRORS)
   )
 endif()
 
-add_subdirectory(src)
-
 if(DG_BUILD_TESTS)
   enable_testing()
+  set(DG_PLATFORM_BUILD_TESTS ON CACHE BOOL "" FORCE)
+  set(DGPACK_BUILD_TESTS ON CACHE BOOL "" FORCE)
+endif()
+add_subdirectory(src/platform)
+add_subdirectory(src/assets)
+
+add_subdirectory(src)
+add_subdirectory(src/render)
+
+if(DG_BUILD_TESTS)
   add_subdirectory(tests)
+  add_subdirectory(tests/render)
 endif()
 
 message(STATUS "drunken_goddess ${PROJECT_VERSION}: cxx_std=${DG_CXX_STANDARD} target_ps4=${DG_TARGET_PS4} tests=${DG_BUILD_TESTS}")
