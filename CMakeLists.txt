@@ -147,6 +147,7 @@ set(_dg_required_targets
   dg_replay
   dg_gameplay_data
   dg_gameplay_rules
+  dg_scoring
   dg_fam_runtime
   dg_ui
   dg_slice
@@ -185,6 +186,7 @@ if(DG_BUILD_TESTS)
     dg_gameplay_json_tests
     dg_gameplay_loader_tests
     dg_gameplay_rules_tests
+    dg_scoring_tests
     test_text
     dg_replay_tests
     dg_avsync_tests
