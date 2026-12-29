@@ -1,0 +1,148 @@
+# Converted asset tooling (`.dgpack` v1.0, canonical d03 format)
+
+Canonical format: [`docs/formats/dgpack.md`](../../docs/formats/dgpack.md)
+(C++ reader in `src/assets/`, unit tests + deterministic fixture in
+`tests/fixtures/dgpack/` and `tests/assets/test_dgpack.cpp`).
+
+## Python tool
+
+`tools/assets/dgpack.py` packs, lists, verifies and extracts `.dgpack` v1.0 bundles:
+
+```sh
+python3 tools/assets/dgpack.py pack tests/fixtures/dgpack/manifest.json -o out.dgpack
+python3 tools/assets/dgpack.py list out.dgpack --json
+python3 tools/assets/dgpack.py verify out.dgpack --json
+python3 tools/assets/dgpack.py extract out.dgpack out_dir
+```
+
+`tools/assets/make_fixture.py` regenerates the deterministic synthetic fixture
+(`tests/fixtures/dgpack/`), and `tools/assets/test_dgpack.py` runs the Python
+fixture/CLI tests:
+
+```sh
+python3 tools/assets/make_fixture.py --check tests/fixtures/dgpack
+python3 tools/assets/test_dgpack.py --fixture-dir tests/fixtures/dgpack
+```
+
+The previous d12 chunked-format prototype is superseded; its design document is
+retained at `docs/formats/converted_assets.md` for provenance only.
+
+## Manifest builder (`build_manifest.py`)
+
+`tools/assets/build_manifest.py` merges converter fragments
+(`dg.asset-fragment/1`) into a validated `dg.asset-manifest/1` manifest,
+assigns deterministic pack IDs/alignment, calls `tools/assets/dgpack.py pack`
+for every pack, stages loose video files and can re-verify the result:
+
+```sh
+# Build packs + manifest (repeat --fragment for every converter, any order)
+python3 tools/assets/build_manifest.py \
+  --fragment tests/fixtures/manifest_builder/fragments/core.json \
+  --fragment tests/fixtures/manifest_builder/fragments/textures.json \
+  --fragment tests/fixtures/manifest_builder/fragments/fonts.json \
+  --fragment tests/fixtures/manifest_builder/fragments/audio.json \
+  --fragment tests/fixtures/manifest_builder/fragments/video.json \
+  --fragment tests/fixtures/manifest_builder/fragments/localization.json \
+  --fragment tests/fixtures/manifest_builder/fragments/gameplay.json \
+  --out build/assets/manifest.json --build-id fixture-v1 --verify
+
+# Verify an existing tree without rebuilding (validator --root --verify-payloads
+# + dgpack.py verify + manifest/pack index cross-check)
+python3 tools/assets/build_manifest.py --manifest build/assets/manifest.json --verify
+python3 tools/ps4/validate_asset_manifest.py build/assets/manifest.json \
+  --root build/assets --verify-payloads
+```
+
+Fragment schema, alignment/codec/pack rules, CLI options and per-converter
+handoff commands (`e01`-`e08`) are documented in
+[`docs/formats/asset_fragment.md`](../../docs/formats/asset_fragment.md).
+Synthetic fixtures live in `tests/fixtures/manifest_builder/` and tests run
+with:
+
+```sh
+python3 tests/assets/test_build_manifest.py -v
+```
+
+## Audio converter (`convert_audio.py`)
+
+Task `x02`: converts e03's decoded WAVs into raw PCM s16le runtime payloads
+(cache only) and emits metadata-only `analysis/audio/audio_fragment.json`
+(890 game entries, streaming BGM/long Voice, ondemand SE/short Voice/ME):
+
+```sh
+python tools/assets/convert_audio.py
+python tests/assets/test_convert_audio.py -v
+python tools/assets/build_manifest.py \
+  --fragment analysis/audio/audio_fragment.json \
+  --out /tmp/dg_x02_check/manifest.json --verify --json
+```
+
+Conversion rules, path/cue mapping, loop/priority/residency policy, pack
+budgets, exclusions and reproduce commands are documented in
+[`docs/audio/audio_conversion.md`](../../docs/audio/audio_conversion.md).
+
+## Flipbook animation atlases (`convert_flipbooks.py`, x09)
+
+`tools/assets/convert_flipbooks.py` converts the 74 e05 Paper2D flipbook WebPs
+into runtime RGBA8 atlas pages, `dg.anim-flipbook/1` descriptors and a
+`dg.asset-fragment/1` fragment (committed metadata in `analysis/flipbooks/`,
+payloads in `C:\dgps4-cache\analysis\flipbooks\`). See
+[`docs/formats/flipbook_animation.md`](../../docs/formats/flipbook_animation.md)
+and `analysis/flipbooks/README.md`; tests are in
+`tests/assets/test_convert_flipbooks.py` (requires Pillow for WebP cases).
+
+## Model/material converter (`convert_models.py`)
+
+`tools/assets/convert_models.py` (task x08) validates the e05 static-mesh GLBs and material
+params JSON from the derived cache (`C:\dgps4-cache\analysis\models`), emits byte-identical
+GLB copies + normalized material JSON + catalog/index under the cache runtime directory, and
+writes the committed `analysis/models/model_fragment.json`:
+
+```powershell
+python tools\assets\convert_models.py
+python tests\assets\test_convert_models.py -v
+python tools\assets\build_manifest.py --fragment analysis\models\model_fragment.json `
+  --out $env:TEMP\dg_x08_manifest\manifest.json --verify --json
+```
+
+Fragment entries: 89 `raw/glb` (`models/static/<slug>`) and 265 `data/json` (263 materials,
+catalog, index). The current d04/s06 runtime is 2D-only; see `analysis/models/README.md`
+§ "Runtime asset conversion (task x08)" for counts, schema and runtime scope.
+
+## Asset pipeline validation gate (`check_asset_pipeline.py`)
+
+`tools/assets/check_asset_pipeline.py` is the stdlib-only CI gate for the
+wave3 converted-asset pipeline. It is offline, needs no original game files and
+writes all test payloads into a temp directory (nothing large is committed):
+
+```sh
+python3 tools/assets/check_asset_pipeline.py               # full gate (+ C++ probe)
+python3 tools/assets/check_asset_pipeline.py --no-cpp      # skip C++ probe
+python3 tools/assets/check_asset_pipeline.py -v            # also show subcheck logs
+python3 tools/assets/check_asset_pipeline.py --cpp-build-dir build/asset-pipeline-gate/cpp
+python3 tools/assets/check_asset_pipeline.py --cpp-probe /path/to/dgpack_probe
+```
+
+Subchecks (each prints `[PASS]`, `[FAIL]` or `[SKIP]`; final line is
+`ASSET-PIPELINE-GATE: PASS|FAIL subchecks=N failed=N skipped=N ...`; exit 0
+when no subcheck fails, `SKIP` is allowed):
+
+| Subcheck | Coverage |
+| --- | --- |
+| `metadata` | Schema + semantic validation of every committed `dg.asset-fragment/1` fragment and `dg.asset-manifest/1` manifest under `analysis/`, `tests/fixtures/` and `docs/ps4/examples/` (payloads are **not** required to exist; canonical paths, per-type `meta` JSON schema, alignment/codec/storage/stream/deps rules, duplicate conflict policy are checked). |
+| `determinism.generated` | Writes tiny synthetic stand-ins for all 7 asset types (textures, audio, font, data, video, shader, raw), zlib + stored + stream + `gpu_direct` + loose video + cross-fragment deps + exact duplicate entries to a temp tree, builds twice (sorted fragments + `--generated-utc` vs reversed fragments + `SOURCE_DATE_EPOCH=1798502400`), asserts byte-identical manifest/packs/loose files, runs `build_manifest.py --verify`, `validate_asset_manifest.py --root --verify-payloads`, independent path/alignment/budget/pack-index policy checks, and repacks every emitted pack manifest with `dgpack.py pack`. |
+| `determinism.committed` | The same two-build determinism/verification/policy/repack checks over the committed fixtures in `tests/fixtures/manifest_builder/`. |
+| `dgpack-cpp-crosscheck` | Builds `tests/assets/dgpack_probe.cpp` through `src/assets/CMakeLists.txt` (also registered as CTest `dgpack_cpp_probe_fixture`) and compares its JSON header/entry table and decoded sizes against the Python `dgpack.py` parser for every generated/committed fixture pack plus `tests/fixtures/dgpack/sample.dgpack`. Reported `SKIP` when cmake or a C++ toolchain is unavailable or with `--no-cpp`; compile or comparison errors are `FAIL`. |
+| `x-compiler-selftests` | Runs every offline compiler selftest with no arguments (exit 0 = pass): `tools/assets/selftest_*.py` / `*_selftest.py` and wave3 x-task regression suites `tests/assets/test_convert_*.py` (currently `test_convert_audio.py`, `test_convert_flipbooks.py`, `test_convert_fonts.py`, `test_convert_models.py`). Reported `SKIP` when none are present. |
+
+Metadata unit tests for the gate live in `tests/assets/test_check_asset_pipeline.py`:
+
+```sh
+python3 tests/assets/test_check_asset_pipeline.py -v
+```
+
+The gate is wired into `tools/ci/validate_repo.py` as `asset-pipeline-gate`
+(`--no-cpp` in `--quick` mode; full mode reuses the build dir
+`<build-root>/asset-gate-cpp` for the C++ probe), `asset-pipeline-unittest` and
+`build-manifest-unittest`, and runs in both jobs of
+`.github/workflows/build-host.yml` (Linux GCC and Windows MSVC).
