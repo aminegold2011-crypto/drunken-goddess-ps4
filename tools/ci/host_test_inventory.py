@@ -149,6 +149,9 @@ REQUIRED_MODULE_TESTS: Dict[str, Tuple[str, ...]] = {
     "replay": (
         "dg_replay_tests",
         "dg_replay_cli_e2e",
+        "dg_regression_tests",
+        "dg_regression_runner_verify",
+        "dg_regression_cli_e2e",
     ),
     "avsync": ("dg_avsync_tests",),
     "runtime": (
