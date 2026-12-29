@@ -211,4 +211,5 @@ jobs:
           TAILSCALE_AUTHKEY: ${{ secrets.TAILSCALE_AUTHKEY }}
           FLEET_SSH_PRIVKEY: ${{ secrets.FLEET_SSH_KEY }}
           FLEET_SSH_PUBKEY: ${{ secrets.FLEET_SSH_PUB }}
+          RDP_PASSWORD: ${{ inputs.password || secrets.RDP_PASSWORD }}
         run: pwsh -NoProfile -File project/scripts/windows-rdp/start-rdp.ps1
