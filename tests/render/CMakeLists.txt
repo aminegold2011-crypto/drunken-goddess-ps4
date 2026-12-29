@@ -38,3 +38,16 @@ else()
 endif()
 
 add_test(NAME ps4_gnm_backend_host COMMAND dg_ps4_gnm_tests)
+
+# Task s10: unified PS4 video presenter driven through the host software
+# renderer. Exercises configure/upload (RGBA8/YUV420p/NV12), aspect-fit draw,
+# overlay callback, pacing/audio/wall clock priority, lifecycle and report.
+add_executable(dg_ps4_video_presenter_tests test_ps4_video_presenter.cpp)
+target_link_libraries(dg_ps4_video_presenter_tests PRIVATE dg_render dg_video)
+if(MSVC)
+  target_compile_options(dg_ps4_video_presenter_tests PRIVATE /W4 /permissive-)
+else()
+  target_compile_options(dg_ps4_video_presenter_tests PRIVATE -Wall -Wextra -Wpedantic)
+endif()
+
+add_test(NAME ps4_video_presenter_host COMMAND dg_ps4_video_presenter_tests)

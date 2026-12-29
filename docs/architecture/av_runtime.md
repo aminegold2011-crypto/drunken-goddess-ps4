@@ -23,9 +23,11 @@ renderer and a real `dg::audio::Mixer` voice.
 | `docs/architecture/avsync.md` | r09 master clock/scheduler contract (unchanged by r25). |
 | `docs/architecture/video_runtime.md` | r21 `VideoService` lifecycle, catalog, manifest and backend contract (unchanged by r25). |
 
-`dg_runtime` lists `av_runtime.cpp` and `av_loop_adapter.cpp` in
-`src/runtime/CMakeLists.txt`; `dg_runtime_tests` adds `av_runtime_tests.cpp` in
-`tests/runtime/CMakeLists.txt`. r25 does not modify r09/r21 core modules.
+`dg_video_runtime` (the r21/r25 library target; renamed from `dg_runtime` when
+r11 took that name for the host executable) lists `av_runtime.cpp` and
+`av_loop_adapter.cpp` in `src/runtime/CMakeLists.txt`; `dg_runtime_tests` adds
+`av_runtime_tests.cpp` in `tests/runtime/CMakeLists.txt`. r25 does not modify
+r09/r21 core modules.
 
 ## 2. Single-clock ownership
 

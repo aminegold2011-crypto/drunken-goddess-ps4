@@ -191,8 +191,9 @@ bool Ps4VideoDecodeSource::open(const std::string& uri, std::string* error) {
   if (isOpen()) {
     hook_->close();
   }
-  if (config_.outputFormat != PixelFormat::Rgba8) {
-    setError(error, "PS4 decode source currently requires RGBA8 output");
+  if (!isSupportedPixelFormat(config_.outputFormat)) {
+    setError(error,
+             "PS4 decode source requires RGBA8, YUV420p or NV12 output");
     return false;
   }
   Ps4DecoderConfig effective = config_;

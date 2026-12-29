@@ -242,6 +242,9 @@ def validate(root: Path) -> list[str]:
             "cmake/toolchains/ps4.cmake",
             "--require-psbc",
             "/app0/assets/shaders",
+            "dg_ps4_video_smoke",
+            "video-smoke: RESULT PASS",
+            "DGOD00004",
         ):
             if needle not in gnm_text:
                 errors.append(f"{GNM_BUILDER_REL} does not reference {needle}")

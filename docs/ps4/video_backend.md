@@ -9,6 +9,16 @@ Scope: Implements the path selected by
 abstraction from [`docs/architecture/video.md`](../architecture/video.md)
 (task d11). No iOS-port artifact was consulted.
 
+> **Task s10 update:** the runtime presentation path is now the unified
+> `Ps4VideoPresenter` in `src/render/ps4/` driving the GNM renderer (the GNM
+> device owns the single `sceVideoOut` handle and a 3-target asynchronous flip
+> queue), bridged from `VideoService` by
+> `src/runtime/ps4_video_presentation.*`; `dg_video` adds RGBA8/YUV420p/NV12
+> conversion (`video_convert.*`). The s05 `Ps4VideoOutUploader` /
+> `ps4_videoout_orbis.cpp` linear scanout bindings documented below remain for
+> standalone tests but are not used by the runtime path. See
+> [`video_presenter.md`](video_presenter.md).
+
 ## 1. Path summary
 
 | Path | Status | Evidence |

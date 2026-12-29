@@ -22,6 +22,15 @@ if((DG_TARGET_PS4 OR CMAKE_SYSTEM_NAME STREQUAL "Orbis") AND DG_RENDER_PS4_GNM)
   set(DG_RENDER_PS4_GNM_BUILD ON)
 endif()
 
+# The unified PS4 video presenter (task s10) lives in dg_render and implements
+# the dg_video uploader contract, so dg_render depends on dg_video. The root
+# build adds src/video before src/render; standalone builds of src/render or
+# src/ui pull src/video in here so the target always exists.
+if(NOT TARGET dg_video)
+  add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/../video
+                   ${CMAKE_CURRENT_BINARY_DIR}/dg_video)
+endif()
+
 add_library(dg_render STATIC
   renderer.cpp
   image_io.cpp
@@ -29,8 +38,10 @@ add_library(dg_render STATIC
   software_backend.cpp
   ps4/ps4_gnm_backend.cpp
   ps4/ps4_gnm_device_ps4.cpp
+  ps4/ps4_video_presenter.cpp
   ps4/ps4_vulkan_hooks.cpp
 )
+target_link_libraries(dg_render PUBLIC dg_video)
 
 if(DG_RENDER_PS4_GNM_BUILD)
   target_sources(dg_render PRIVATE ps4/gnm_videoout_ps4.cpp)
@@ -77,5 +88,18 @@ if(DG_RENDER_PS4_GNM_BUILD)
   endif()
   if(DEFINED PS4_EXTRA_LINK_LIBRARIES AND PS4_EXTRA_LINK_LIBRARIES)
     target_link_libraries(dg_ps4_firstlight PRIVATE ${PS4_EXTRA_LINK_LIBRARIES})
+  endif()
+
+  # Unified video presenter smoke driver (task s10): feeds synthetic YUV420p /
+  # NV12 frames through Ps4VideoPresenter into the GNM device (triple-buffered
+  # async flips) with a software UI overlay drawn on top. Same runtime inputs
+  # as dg_ps4_firstlight.
+  add_executable(dg_ps4_video_smoke ps4/ps4_video_smoke_main.cpp)
+  target_link_libraries(dg_ps4_video_smoke PRIVATE dg_render)
+  if(DEFINED PS4_LINKER_SCRIPT AND PS4_LINKER_SCRIPT)
+    target_link_options(dg_ps4_video_smoke PRIVATE "-Wl,-T,${PS4_LINKER_SCRIPT}")
+  endif()
+  if(DEFINED PS4_EXTRA_LINK_LIBRARIES AND PS4_EXTRA_LINK_LIBRARIES)
+    target_link_libraries(dg_ps4_video_smoke PRIVATE ${PS4_EXTRA_LINK_LIBRARIES})
   endif()
 endif()

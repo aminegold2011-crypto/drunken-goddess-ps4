@@ -32,9 +32,17 @@ bool videoout_register_tiled_rt(VideoOutDisplay* display, uint32_t index, void* 
                                 uint32_t width, uint32_t height, uint32_t pitch, char* err,
                                 std::size_t err_size);
 
-// Blocks on the flip event queue until the most recently submitted flip has
-// been consumed by scanout. timeout_us == 0 waits indefinitely.
+// Blocks on the flip event queue until one flip event has been consumed by
+// scanout. timeout_us == 0 waits indefinitely; timeout_us > 0 bounds the wait.
+// Returns false on timeout or kernel error (err describes the failure).
 bool videoout_wait_flip(VideoOutDisplay* display, int32_t timeout_us, char* err,
+                        std::size_t err_size);
+
+// Non-blocking flip-event poll used to retire completed flips without
+// stalling the render thread. Sets *flipped = true and consumes one queued
+// event when a flip completed; *flipped = false when none is ready yet.
+// Returns false only for an invalid display argument.
+bool videoout_poll_flip(VideoOutDisplay* display, bool* flipped, char* err,
                         std::size_t err_size);
 
 void videoout_close(VideoOutDisplay* display);

@@ -59,9 +59,9 @@ if(NOT TARGET dg_avsync)
   add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/../../src/avsync
                    ${CMAKE_CURRENT_BINARY_DIR}/dg_avsync)
 endif()
-if(NOT TARGET dg_runtime)
+if(NOT TARGET dg_video_runtime)
   add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/../../src/runtime
-                   ${CMAKE_CURRENT_BINARY_DIR}/dg_runtime)
+                   ${CMAKE_CURRENT_BINARY_DIR}/dg_video_runtime)
 endif()
 
 add_executable(dg_runtime_tests
@@ -71,7 +71,7 @@ add_executable(dg_runtime_tests
   av_runtime_tests.cpp
 )
 target_link_libraries(dg_runtime_tests PRIVATE
-  dg_runtime dg_avsync dg_video dg_render dg_text dg::audio dg::platform
+  dg_video_runtime dg_avsync dg_video dg_render dg_text dg::audio dg::platform
   ${_dg_runtime_core_target})
 target_compile_definitions(dg_runtime_tests PRIVATE
   DG_PREPARED_MANIFEST_PATH="${CMAKE_CURRENT_SOURCE_DIR}/../../analysis/video/prepared_movies_manifest.json")
@@ -84,3 +84,22 @@ endif()
 add_test(NAME dg_runtime_tests
   COMMAND dg_runtime_tests
           --timing-report ${CMAKE_CURRENT_BINARY_DIR}/runtime_timing_report.txt)
+
+# Task s10: VideoService <-> Ps4VideoPresenter bridge tests (separate
+# executable so the r25 dg_runtime_tests check count/hash stays pinned).
+add_executable(dg_ps4_video_presentation_tests
+  ps4_video_presentation_tests.cpp
+)
+target_link_libraries(dg_ps4_video_presentation_tests PRIVATE
+  dg_video_runtime dg_avsync dg_video dg_render dg_text dg::audio dg::platform
+  ${_dg_runtime_core_target})
+if(MSVC)
+  target_compile_options(dg_ps4_video_presentation_tests PRIVATE
+    /W4 /permissive- /utf-8 /Zc:__cplusplus)
+else()
+  target_compile_options(dg_ps4_video_presentation_tests PRIVATE
+    -Wall -Wextra -Wpedantic)
+endif()
+
+add_test(NAME dg_ps4_video_presentation_tests
+  COMMAND dg_ps4_video_presentation_tests)

@@ -55,6 +55,7 @@ REQUIRED_MODULE_TESTS: Dict[str, Tuple[str, ...]] = {
     "render": (
         "renderer_host",
         "ps4_gnm_backend_host",
+        "ps4_video_presenter_host",
     ),
     "video": (
         "dg_video_tests",
@@ -173,10 +174,19 @@ REQUIRED_MODULE_TESTS: Dict[str, Tuple[str, ...]] = {
         "vertical_slice_cli_golden",
         "vertical_slice_cli_null_backend",
         "vertical_slice_cli_null_audio",
+        "dg_ps4_video_presentation_tests",
     ),
     "bootslice": (
         "dg_boot_slice_tests",
         "boot_slice_cli_golden",
+    ),
+    "runtime_app": (
+        "dg_runtime_app_tests",
+        "dg_runtime_cli_help",
+        "dg_runtime_cli_version",
+        "dg_runtime_cli_self_test",
+        "dg_runtime_cli_replay_golden",
+        "dg_runtime_cli_bad_flag",
     ),
 }
 

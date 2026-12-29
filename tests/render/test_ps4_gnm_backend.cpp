@@ -435,6 +435,66 @@ void test_gnm_pure_helpers() {
   build_gnm_rgba8_upload(2, 1, TextureFormat::RGBA8, src_rgba, nullptr);
 }
 
+void test_gnm_flip_queue_state() {
+  std::cout << "[test] GnmFlipQueueState triple-buffer flip queue\n";
+  GnmFlipQueueState q;
+  CHECK_EQ(q.buffer_count, 3);
+  CHECK_EQ(q.max_pending_flips, 2);
+  CHECK_EQ(q.submitted, 0);
+  CHECK_EQ(q.completed, 0);
+  CHECK_EQ(q.current_buffer, 0);
+  CHECK_EQ(q.pending_flips(), 0);
+  CHECK(!q.needs_flip_wait());
+  // Two async submits rotate the render target 0 -> 1 -> 2 without waiting.
+  q.record_submit();
+  CHECK_EQ(q.submitted, 1);
+  CHECK_EQ(q.current_buffer, 1);
+  CHECK_EQ(q.pending_flips(), 1);
+  CHECK(!q.needs_flip_wait());
+  q.record_submit();
+  CHECK_EQ(q.submitted, 2);
+  CHECK_EQ(q.current_buffer, 2);
+  CHECK_EQ(q.pending_flips(), 2);
+  CHECK(!q.needs_flip_wait());  // 2 pending flips allowed for 3 buffers
+  // Third submit wraps back to buffer 0 with 3 pending flips; the next frame
+  // must wait for a flip completion before reusing buffer 0.
+  q.record_submit();
+  CHECK_EQ(q.submitted, 3);
+  CHECK_EQ(q.current_buffer, 0);
+  CHECK_EQ(q.pending_flips(), 3);
+  CHECK(q.needs_flip_wait());
+  q.record_flip_completed();
+  CHECK_EQ(q.completed, 1);
+  CHECK_EQ(q.pending_flips(), 2);
+  CHECK(!q.needs_flip_wait());
+  // Completing more events than submitted clamps to submitted.
+  q.record_flip_completed(5);
+  CHECK_EQ(q.completed, 3);
+  CHECK_EQ(q.pending_flips(), 0);
+  CHECK(!q.needs_flip_wait());
+  // Reset returns to the initial triple-buffer state.
+  q.record_submit();
+  q.record_flip_completed(1);
+  q.reset();
+  CHECK_EQ(q.submitted, 0);
+  CHECK_EQ(q.completed, 0);
+  CHECK_EQ(q.current_buffer, 0);
+  CHECK_EQ(q.pending_flips(), 0);
+  // Buffer rotation keeps modulo semantics across many frames.
+  for (int i = 0; i < 7; ++i) {
+    q.record_submit();
+  }
+  CHECK_EQ(q.submitted, 7);
+  CHECK_EQ(q.current_buffer, 1);  // (0 + 7) % 3
+  q.record_flip_completed(7);
+  CHECK_EQ(q.pending_flips(), 0);
+  // Device default config matches the queue invariant.
+  const GnmDeviceConfig defaultConfig;
+  CHECK_EQ(defaultConfig.max_pending_flips, 2);
+  CHECK_EQ(kGnmMaxPresentationBuffers, 3);
+  CHECK(defaultConfig.max_pending_flips + 1 <= kGnmMaxPresentationBuffers);
+}
+
 void test_gnm_shader_dir() {
   std::cout << "[test] default shader dir\n";
 #if defined(_WIN32)
@@ -1041,6 +1101,7 @@ void test_gnm_backend_frames_draws_and_resize() {
 
 int main() {
   test_gnm_pure_helpers();
+  test_gnm_flip_queue_state();
   test_gnm_shader_dir();
   test_gnm_backend_basics_and_init();
   test_gnm_backend_textures_pipelines();

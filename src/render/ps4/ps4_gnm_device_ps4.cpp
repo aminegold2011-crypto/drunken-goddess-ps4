@@ -51,8 +51,13 @@ extern "C" void sceGnmFlushGarlic(void);
 namespace dg::render {
 namespace {
 
-constexpr std::uint32_t kMaxBuffers = 2;
+// Triple-buffered tiled render targets / VideoOut scanout buffers (task s10).
+constexpr std::uint32_t kMaxBuffers = kGnmMaxPresentationBuffers;
 constexpr std::uint32_t kCmdBufferBytes = GNM_INDIRECT_BUFFER_MAX_BYTESIZE;
+// Bounded wait for a scanout flip event when the next render target could
+// still be in flight (and during resize/shutdown teardown).
+constexpr std::int32_t kFlipWaitTimeoutUs = 500000;       // 500 ms
+constexpr std::int32_t kTeardownFlipTimeoutUs = 200000;   // 200 ms
 constexpr std::uint32_t kMaxGnmDimension = 16384;  // GNM texture/RT fields are 14-bit
 constexpr std::uint32_t kMaxChunkVertices = 16384;  // 512 KiB per chunk inside the DCB
 
@@ -335,12 +340,20 @@ class Ps4GnmDeviceImpl final : public Ps4GnmDevice {
       *error = "ps4 gnm device: shader_dir is empty";
       return false;
     }
+    if (config.max_pending_flips == 0 ||
+        config.max_pending_flips >= kMaxBuffers) {
+      *error =
+          "ps4 gnm device: max_pending_flips must be in 1.."
+          "kGnmMaxPresentationBuffers-1";
+      return false;
+    }
 
     config_ = config;
     width_ = config.width;
     height_ = config.height;
-    cur_buffer_ = 0;
-    frame_counter_ = 0;
+    flip_state_ = GnmFlipQueueState{};
+    flip_state_.buffer_count = kMaxBuffers;
+    flip_state_.max_pending_flips = config.max_pending_flips;
     next_handle_ = 1;
     textures_.clear();
     in_frame_ = false;
@@ -408,11 +421,12 @@ class Ps4GnmDeviceImpl final : public Ps4GnmDevice {
     release_direct(&fetch_mem_);
     release_direct(&label_mem_);
     release_direct(&cmd_mem_);
+    wait_all_flips_best_effort();
     destroy_targets();
     initialized_ = false;
     in_frame_ = false;
-    cur_buffer_ = 0;
-    frame_counter_ = 0;
+    flip_state_ = GnmFlipQueueState{};
+    flip_state_.buffer_count = kMaxBuffers;
     next_handle_ = 1;
   }
 
@@ -436,13 +450,14 @@ class Ps4GnmDeviceImpl final : public Ps4GnmDevice {
     }
 
     // Targets and scanout buffers are replaced; shaders, command buffer and
-    // textures stay alive.
+    // textures stay alive. Retire outstanding flips before unregistering.
+    wait_all_flips_best_effort();
     destroy_targets();
     width_ = width;
     height_ = height;
     config_.width = width;
     config_.height = height;
-    cur_buffer_ = 0;
+    flip_state_.reset();
     if (!create_targets_display(error)) {
       shutdown();
       return false;
@@ -514,7 +529,8 @@ class Ps4GnmDeviceImpl final : public Ps4GnmDevice {
 
     sceGnmCmdReset(&cmd_);
     sceGnmDrawCmdInitDefaultHardwareState(&cmd_);
-    sceGnmDrawCmdWaitUntilSafeForRendering(&cmd_, display_.handle, cur_buffer_);
+    sceGnmDrawCmdWaitUntilSafeForRendering(&cmd_, display_.handle,
+                                           flip_state_.current_buffer);
 
     const GnmPrimitiveSetup primsetup = make_primitive_setup();
     sceGnmDrawCmdSetPrimitiveSetup(&cmd_, &primsetup);
@@ -546,7 +562,7 @@ class Ps4GnmDeviceImpl final : public Ps4GnmDevice {
     sceGnmDrawCmdSetPointerUserData(&cmd_, GNM_STAGE_PS, 0, descset);
 
     setup_viewport_canonical(&cmd_, 0, 0, width_, height_);
-    sceGnmDrawCmdSetRenderTarget(&cmd_, 0, &rt_[cur_buffer_]);
+    sceGnmDrawCmdSetRenderTarget(&cmd_, 0, &rt_[flip_state_.current_buffer]);
     sceGnmDrawCmdSetRenderTargetMask(&cmd_, 0xf);
     sceGnmDrawCmdSetPrimitiveType(&cmd_, GNM_PT_RECTLIST);
     sceGnmDrawCmdDrawIndexAuto(&cmd_, 3);
@@ -611,7 +627,7 @@ class Ps4GnmDeviceImpl final : public Ps4GnmDevice {
     sceGnmDrawCmdSetPointerUserData(&cmd_, GNM_STAGE_VS, 0, fetch_mem_.mapped);
 
     setup_viewport_canonical(&cmd_, 0, 0, width_, height_);
-    sceGnmDrawCmdSetRenderTarget(&cmd_, 0, &rt_[cur_buffer_]);
+    sceGnmDrawCmdSetRenderTarget(&cmd_, 0, &rt_[flip_state_.current_buffer]);
     sceGnmDrawCmdSetRenderTargetMask(&cmd_, 0xf);
     sceGnmDrawCmdSetPrimitiveType(&cmd_, GNM_PT_TRILIST);
 
@@ -682,28 +698,38 @@ class Ps4GnmDeviceImpl final : public Ps4GnmDevice {
     }
     const std::int32_t res = sceGnmSubmitAndFlipCommandBuffers(
         1, &dcb_address, &dcb_size, nullptr, nullptr,
-        static_cast<std::uint32_t>(display_.handle), cur_buffer_, 1 /* VSYNC flip */,
-        frame_counter_);
+        static_cast<std::uint32_t>(display_.handle),
+        flip_state_.current_buffer, 1 /* VSYNC flip */,
+        static_cast<std::int64_t>(flip_state_.submitted));
     if (res != 0) {
       *error = "ps4 gnm device: sceGnmSubmitAndFlipCommandBuffers failed (" +
                std::to_string(res) + ")";
       return false;
     }
-    // The flip was queued; advance the scanout index before waiting so a
-    // failed wait cannot lead to reusing the buffer that is being flipped.
-    cur_buffer_ = (cur_buffer_ + 1) % kMaxBuffers;
-    frame_counter_ += 1;
+    // The flip was queued; advance the scanout index immediately so a later
+    // failure cannot reuse the buffer that is being flipped. Up to
+    // max_pending_flips (2 of 3) flips stay in flight asynchronously; the
+    // device only waits for a scanout completion when the next render target
+    // could still be pending.
+    flip_state_.record_submit();
 
-    char wait_err[160];
-    wait_err[0] = '\0';
-    if (!ps4::videoout_wait_flip(&display_, 0, wait_err, sizeof(wait_err))) {
-      *error = std::string("ps4 gnm device: flip wait failed: ") + wait_err;
-      return false;
-    }
     const std::int32_t done = sceGnmSubmitDone();
     if (done != 0) {
       *error = "ps4 gnm device: sceGnmSubmitDone failed (" + std::to_string(done) + ")";
       return false;
+    }
+
+    drain_completed_flips();
+    char wait_err[160];
+    while (flip_state_.needs_flip_wait()) {
+      wait_err[0] = '\0';
+      if (!ps4::videoout_wait_flip(&display_, kFlipWaitTimeoutUs, wait_err,
+                                   sizeof(wait_err))) {
+        *error = std::string("ps4 gnm device: flip wait failed: ") + wait_err;
+        return false;
+      }
+      flip_state_.record_flip_completed(1);
+      drain_completed_flips();
     }
     return true;
   }
@@ -717,6 +743,43 @@ class Ps4GnmDeviceImpl final : public Ps4GnmDevice {
   }
 
  private:
+  // Consumes flip events that are already ready without blocking the render
+  // thread. Only called while display_ has an open flip queue.
+  void drain_completed_flips() {
+    if (display_.handle < 0 || display_.flip_queue == 0) {
+      return;
+    }
+    char poll_err[128];
+    for (std::uint32_t i = 0; i <= kMaxBuffers; ++i) {
+      bool flipped = false;
+      poll_err[0] = '\0';
+      if (!ps4::videoout_poll_flip(&display_, &flipped, poll_err,
+                                   sizeof(poll_err)) ||
+          !flipped) {
+        break;
+      }
+      flip_state_.record_flip_completed(1);
+    }
+  }
+
+  // Bounded best-effort retirement of every submitted flip before scanout
+  // buffers are unregistered/replaced (resize, shutdown).
+  void wait_all_flips_best_effort() {
+    if (display_.handle < 0 || display_.flip_queue == 0) {
+      flip_state_.record_flip_completed(flip_state_.pending_flips());
+      return;
+    }
+    char wait_err[128];
+    while (flip_state_.pending_flips() > 0) {
+      wait_err[0] = '\0';
+      if (!ps4::videoout_wait_flip(&display_, kTeardownFlipTimeoutUs, wait_err,
+                                   sizeof(wait_err))) {
+        break;
+      }
+      flip_state_.record_flip_completed(1);
+    }
+  }
+
   bool create_targets_display(std::string* error) {
     char vo_err[160];
     vo_err[0] = '\0';
@@ -878,6 +941,7 @@ class Ps4GnmDeviceImpl final : public Ps4GnmDevice {
 
   GnmDeviceConfig config_{};
   bool initialized_ = false;
+  GnmFlipQueueState flip_state_{};
   bool in_frame_ = false;
   std::uint32_t width_ = 0;
   std::uint32_t height_ = 0;
