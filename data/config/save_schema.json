@@ -34,7 +34,7 @@
       "achievements_fields": 2,
       "challenge_fields": 5,
       "cultures": 15,
-      "profile_fields": 28,
+      "profile_fields": 36,
       "profile_search_fields": 14,
       "resolutions": 7,
       "system_fields": 4,
@@ -86,7 +86,15 @@
       "coins",
       "playerLevel",
       "totalXP",
-      "runAlcoholConsumed"
+      "runAlcoholConsumed",
+      "gameLevel",
+      "levelWinCount",
+      "skillItemRanks",
+      "seenSkillRanks",
+      "bHasWonAgainstFam",
+      "bBarDrinkBonusPending",
+      "bFamRoomMorningTalkPending",
+      "bFamInRoom"
     ],
     "profile_search_fields": [
       "bInProgress",
@@ -270,6 +278,25 @@
   "generator_version": "1.0.0",
   "migrations": {
     "newer_versions": "refuse to overwrite; leave files byte-identical and surface UnsupportedNewerVersion",
+    "profile_v1_to_v2": {
+      "added_fields": {
+        "bBarDrinkBonusPending": false,
+        "bFamInRoom": false,
+        "bFamRoomMorningTalkPending": false,
+        "bHasWonAgainstFam": false,
+        "gameLevel": 0,
+        "levelWinCount": 0,
+        "seenSkillRanks": {},
+        "skillItemRanks": {}
+      },
+      "codec_kind": "profile",
+      "from_version": 1,
+      "invalid_payload": "MigrationFailed; invalid v1 payloads are not silently defaulted",
+      "post_migration": "v2 JSON shape is re-emitted with defaults for missing added fields and DgrsCodec stamps schemaVersion=2",
+      "preserved_fields": "all 28 existing r04 profile fields including nested search are preserved",
+      "to_version": 2,
+      "trigger": "DgrsCodec profile decode sees schemaVersion 1 and invokes registered migrate_profile_v1_to_v2"
+    },
     "settings_legacy_v1_to_v2": {
       "codec_kind": "settings",
       "dropped_legacy_fields": [
@@ -319,14 +346,15 @@
   "provenance": {
     "notes": [
       "Schema/defaults are clean-room and mirrored from src/save/**; field names trace to b08 analysis/gameplay/save_schema.json.",
+      "Profile schema v2 mirrors b20's merged 36-field ProfileSave, 8 new BCS_SaveGame fields and registered v1->v2 migration.",
       "Original UE save containers are not decoded or supported; DGRS is a new clean-room format.",
       "Ranges/defaults marked guessed in b08 remain clean-room choices, not extracted values."
     ],
     "sources": [
       {
-        "bytes": 299998,
+        "bytes": 322113,
         "path": "analysis/gameplay/save_schema.json",
-        "sha256": "745b1b9751d5086ac15bb71d570089f20fdcc58cffe9225d706b5376fbee7ff0"
+        "sha256": "c1290a611e45746d7d7ff282b86a97dff98400066a211b3bec1f9cc81579cbf7"
       },
       {
         "bytes": 4126,
@@ -344,9 +372,9 @@
         "sha256": "0f92efecb0d1ca9f6c7e82856578f828525bcf084a818a5c8afbe10a2ea368d4"
       },
       {
-        "bytes": 10698,
+        "bytes": 11984,
         "path": "src/save/include/dg/save/gameplay.hpp",
-        "sha256": "f9b76efcd0593b12e1d04eaa5ab18fc9558cfb01ca2adbdbe03d0079cc81695f"
+        "sha256": "6f7dd86e57d16a94f810c27f2813cffb42db187516b2225b35ab7337dc080484"
       },
       {
         "bytes": 22973,
@@ -359,9 +387,9 @@
         "sha256": "44f3a5b8edbe6ee6cc7d47554d14dd7b4b4b31cbc220a94d5ad1e8b374a1b81d"
       },
       {
-        "bytes": 54821,
+        "bytes": 58101,
         "path": "src/save/src/gameplay.cpp",
-        "sha256": "18f52c65498d66563ec146dd84fc64eee68b5dc0dbadd111ea73fac928ba4b90"
+        "sha256": "e1b9957353848561387919d4ebc0350adc4a4c58e6b548c185ad9673c25b3ff3"
       }
     ]
   },
@@ -519,6 +547,9 @@
         "achievedEndingIDs": [],
         "acquiredSoulCounts": {},
         "acquiredTipIDs": [],
+        "bBarDrinkBonusPending": false,
+        "bFamInRoom": false,
+        "bFamRoomMorningTalkPending": false,
         "bHasAcquiredRabbitMemo": false,
         "bHasPressedChallengeButton": false,
         "bHasSeenDrinkDeckHelp": false,
@@ -526,13 +557,16 @@
         "bHasSeenFamTrickHelp": false,
         "bHasSeenFirstPlayHelp": false,
         "bHasSeenLevelHelp": false,
+        "bHasWonAgainstFam": false,
         "clearRoundIndex": 0,
         "coins": 0,
         "currentSkillItemIDs": [],
         "eachRoundWinCounts": {},
         "endingIDsReachedThisRun": [],
         "everAcquiredKeyItemIDs": [],
+        "gameLevel": 0,
         "lastSavedTime": "",
+        "levelWinCount": 0,
         "oneNightCount": 0,
         "ownedKeyItemIDs": [],
         "pendingNextRoundSoulIDs": [],
@@ -540,7 +574,7 @@
         "readTipIDs": [],
         "recentAcquiredSoulIDs": [],
         "runAlcoholConsumed": 0.0,
-        "schemaVersion": 1,
+        "schemaVersion": 2,
         "search": {
           "bBarDrinkUsed": false,
           "bFamRoomDocumentsRead": false,
@@ -558,6 +592,8 @@
           "soulAssignments": []
         },
         "seenPaintingIDs": [],
+        "seenSkillRanks": {},
+        "skillItemRanks": {},
         "totalXP": 0,
         "unlockedDrinkIDs": []
       },
@@ -1004,11 +1040,81 @@
           "maximum": 1000000000.0,
           "minimum": 0.0,
           "type": "number"
+        },
+        {
+          "clamp": "integer clamp [0, 1000000000]",
+          "default": 0,
+          "key": "gameLevel",
+          "maximum": 1000000000,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "clamp": "integer clamp [0, 1000000000]",
+          "default": 0,
+          "key": "levelWinCount",
+          "maximum": 1000000000,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "additionalProperties": {
+            "maximum": 1000000000,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "default": {},
+          "key": "skillItemRanks",
+          "maxProperties": 1024,
+          "on_invalid": "drop invalid keys; clamp counts [0, 1000000000]; cap 1024 entries",
+          "propertyNames": {
+            "maxLength": 64,
+            "minLength": 1,
+            "printable_ascii": true
+          },
+          "type": "object"
+        },
+        {
+          "additionalProperties": {
+            "maximum": 1000000000,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "default": {},
+          "key": "seenSkillRanks",
+          "maxProperties": 1024,
+          "on_invalid": "drop invalid keys; clamp counts [0, 1000000000]; cap 1024 entries",
+          "propertyNames": {
+            "maxLength": 64,
+            "minLength": 1,
+            "printable_ascii": true
+          },
+          "type": "object"
+        },
+        {
+          "default": false,
+          "key": "bHasWonAgainstFam",
+          "type": "boolean"
+        },
+        {
+          "default": false,
+          "key": "bBarDrinkBonusPending",
+          "type": "boolean"
+        },
+        {
+          "default": false,
+          "key": "bFamRoomMorningTalkPending",
+          "type": "boolean"
+        },
+        {
+          "default": false,
+          "key": "bFamInRoom",
+          "type": "boolean"
         }
       ],
       "kind": "profile",
-      "provenance_note": "SearchState field tokens confirmed by b08; spotID/soulID/spotName/memoID types are hypothesized candidates and stored as canonical id tokens. Top-level types/defaults are clean-room.",
-      "schema_version": 1,
+      "provenance_note": "SearchState field tokens confirmed by b08; spotID/soulID/spotName/memoID types are hypothesized candidates and stored as canonical id tokens. Schema v2 adds the 8 b20 native-reflection confirmed BCS_SaveGame fields (gameLevel, levelWinCount, skillItemRanks, seenSkillRanks, bHasWonAgainstFam, bBarDrinkBonusPending, bFamRoomMorningTalkPending, bFamInRoom) with a registered v1->v2 migration; top-level types/defaults remain clean-room.",
+      "schema_version": 2,
       "schema_version_field": "schemaVersion",
       "schema_version_injected_by": "DgrsCodec::encode",
       "search_fields": [

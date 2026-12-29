@@ -842,8 +842,8 @@
             {
               "class": "InputModifierSmooth",
               "effective": {},
-              "effective_confidence": "hypothesis",
-              "effective_note": "InputModifierSmooth has no serialized parameters; smoothing behaviour unknown.",
+              "effective_confidence": "confirmed_no_serialized_parameters",
+              "effective_note": "Native /Script/EnhancedInput.InputModifierSmooth has zero reflected properties in the b19 shipping-exe usmap and the action-level subobject serializes no properties: there are no parameters in cooked data. Smoothing constants live in native C++ and are not recoverable from assets. Distinct class InputModifierSmoothDelta does reflect SmoothingMethod/Speed/EasingExponent but is unused by shipped input assets.",
               "serialized_properties": {},
               "serialized_property_names": [],
               "subobject": "InputModifierSmooth_0"
@@ -853,6 +853,29 @@
       ],
       "bEnableFOVScaling": true,
       "bEnableLegacyInputScales": true,
+      "consumer_trace_b19": {
+        "details": [
+          "Cooked JSON scan (3,672 packages): IA_LookGamepad occurs only in IA_LookGamepad.uasset and IMC_MainGame.uasset (plus its own imports); no Blueprint, ability, controller or camera asset references it. The legacy 8,403-file raw substring scan agrees.",
+          "Cooked JSON scan: IA_Look is referenced by IA_Look.uasset, IA_LookGamepad.uasset, IMC_MainGame, IMC_Search and BP_Player_Search. The legacy raw scan finds the same set.",
+          "BP_Player_Search Kismet: SetupCommon possesses self, adds IMC_Search at priority 1 with bIgnoreAllPressedKeysUntilRelease=true, and EndSearch removes IMC_Search. The IA_Look handler (InpActEvt_IA_Look) converts ActionValue to Axis2D, sets Yaw = X * CameraRotationSpeedRate and Pitch = (-Y) * CameraRotationSpeedRate via AddControllerYawInput/AddControllerPitchInput.",
+          "BP_Drinker_Player Kismet: OnStartGamePhase_Event possesses pawn 0 and adds IMC_MainGame at priority 0 with bIgnoreAllPressedKeysUntilRelease=true, then grants/activates the Start Game ability. BP_Drinker_Player, BP_PlayerController_MainGame, BP_LookPlayerCamera, CA_PlayerCamera and CDE_PlayerCamera contain no EnhancedInputAction handler for IA_Look or IA_LookGamepad.",
+          "BP_PlayerController_MainGame binds IA_Common_Next, IA_ToggleDebugMenu_Trigger, IA_Interact, IA_Select_* and keys One..Four; it does not bind a look action. BP_PlayerController_Boot binds only IA_ToggleDebugMenu_Trigger.",
+          "CDE_PlayerCamera search branch reads GetPlayerPawn(0)->GetControlRotation(); the main-game branch uses CSV_PlayerCamera_MainGame fixed/offset variables and BCS_GameplayCamerasPlayerCameraManager CameraRotationOffset/CameraPositionOffset. No input action references appear in the camera graph.",
+          "InputModifierSmooth is native /Script/EnhancedInput.InputModifierSmooth with zero reflected properties (b19 usmap); IA_LookGamepad's subobject serializes no parameters. There is nothing tunable in cooked data. InputModifierSmoothDelta (SmoothingMethod/Speed/EasingExponent) exists in reflection but is unused by shipped input assets."
+        ],
+        "evidence": [
+          "analysis/input/cooked_input_assets.json#Bacchus/Gameplay/Input/IMC_MainGame.uasset",
+          "analysis/input/cooked_input_assets.json#Bacchus/Gameplay/Input/IMC_Search.uasset",
+          "analysis/input/cooked_input_assets.json#Bacchus/Gameplay/Input/IA_LookGamepad.uasset",
+          "BP_Player_Search.uasset (Kismet via tools/gameplay/state_probe)",
+          "BP_Drinker_Player.uasset (Kismet via tools/gameplay/state_probe)",
+          "CDE_PlayerCamera.uasset / CSV_PlayerCamera_MainGame.uasset (Kismet/variables via tools/gameplay/state_probe)",
+          "native_enhanced_input.reflection_schema"
+        ],
+        "remaining_uncertainty": "The native/engine main-game camera consumer that turns controller/pawn rotation into the camera path was not executed or disassembled, so its exact native binding to IA_Look (if any) is not proven. No PS4 mapping change follows: the clean-room port already drives right-stick camera in both action sets.",
+        "status": "narrowed",
+        "summary": "IA_LookGamepad has zero consumers in cooked game assets; IA_Look is consumed by BP_Player_Search for the search-mode camera. The main-game camera consumer is a native/engine path not present in Blueprint assets."
+      },
       "legacy_axis_config": {
         "added": [
           {
@@ -1020,7 +1043,7 @@
                 "upper_threshold": 1.0
               },
               "effective_confidence": "engine_default",
-              "effective_note": "No properties serialized; public UE defaults (0.2 lower, 1.0 upper, radial) assumed; not verified locally.",
+              "effective_note": "No properties serialized; b19 schema confirms LowerThreshold/UpperThreshold FloatProperty and Type : EDeadZoneType (Axial=0,Radial=1,UnscaledRadial=2). Public UE defaults 0.2 / 1.0 / Radial assumed; CDO not verified locally.",
               "serialized_properties": {},
               "subobject": "InputModifierDeadZone_0"
             },
@@ -1075,7 +1098,7 @@
                 "bZ": false
               },
               "effective_confidence": "engine_default",
-              "effective_note": "Omitted axis flags default to true in public UE UInputModifierNegate; not verified by a local UE build.",
+              "effective_note": "Omitted axis flags default to true in public UE UInputModifierNegate; b19 schema confirms bX/bY/bZ are BoolProperty (serialized false values override), but CDO defaults are not in cooked data and no local UE build was available.",
               "serialized_properties": {
                 "bX": false,
                 "bZ": false
@@ -1090,7 +1113,7 @@
                 "upper_threshold": 1.0
               },
               "effective_confidence": "engine_default",
-              "effective_note": "No properties serialized; public UE defaults (0.2 lower, 1.0 upper, radial) assumed; not verified locally.",
+              "effective_note": "No properties serialized; b19 schema confirms LowerThreshold/UpperThreshold FloatProperty and Type : EDeadZoneType (Axial=0,Radial=1,UnscaledRadial=2). Public UE defaults 0.2 / 1.0 / Radial assumed; CDO not verified locally.",
               "serialized_properties": {},
               "subobject": "InputModifierDeadZone_1"
             }
@@ -1108,10 +1131,10 @@
             {
               "class": "BCS_InputModifier_LookSettings",
               "effective": {
-                "device": null
+                "device": "EBCS_LookInputDevice::Mouse"
               },
-              "effective_confidence": "hypothesis",
-              "effective_note": "Custom class BCS_InputModifier_LookSettings has no serialized Device on this subobject; its default is not in the cooked data (mapping it from Mouse2D suggests a mouse path, hypothesis only).",
+              "effective_confidence": "inferred_default",
+              "effective_note": "Device omitted on this subobject; b19 shipping-exe usmap schema confirms BCS_InputModifier_LookSettings has exactly one property Device : EBCS_LookInputDevice (Mouse=0, Gamepad=1). The sibling subobject on Gamepad_Right2D serializes Gamepad, and delta serialization omits default-valued fields, so this Mouse2D modifier takes the class default Mouse (enum value 0). The native CDO is not stored in cooked packages; inferred from schema + delta serialization.",
               "serialized_properties": {},
               "subobject": "BCS_InputModifier_LookSettings_0"
             }
@@ -1134,7 +1157,7 @@
                 "bZ": false
               },
               "effective_confidence": "engine_default",
-              "effective_note": "Omitted axis flags default to true in public UE UInputModifierNegate; not verified by a local UE build.",
+              "effective_note": "Omitted axis flags default to true in public UE UInputModifierNegate; b19 schema confirms bX/bY/bZ are BoolProperty (serialized false values override), but CDO defaults are not in cooked data and no local UE build was available.",
               "serialized_properties": {
                 "bX": false,
                 "bZ": false
@@ -1149,7 +1172,7 @@
                 "upper_threshold": 1.0
               },
               "effective_confidence": "engine_default",
-              "effective_note": "No properties serialized; public UE defaults (0.2 lower, 1.0 upper, radial) assumed; not verified locally.",
+              "effective_note": "No properties serialized; b19 schema confirms LowerThreshold/UpperThreshold FloatProperty and Type : EDeadZoneType (Axial=0,Radial=1,UnscaledRadial=2). Public UE defaults 0.2 / 1.0 / Radial assumed; CDO not verified locally.",
               "serialized_properties": {},
               "subobject": "InputModifierDeadZone_1"
             },
@@ -1169,7 +1192,6 @@
           "triggers": []
         }
       ],
-      "open_question": "IMC_MainGame contains BOTH Gamepad_Right2D -> IA_LookGamepad (DeadZone + exponential curve ^2 + Scalar X=90,Y=70,Z=1) and Gamepad_Right2D -> IA_Look (Y negated + DeadZone). Which action the player/camera code consumes (or whether both are active through separate consumer components) was not traced in Blueprint/Ability code, so both are recorded as confirmed cooked bindings.",
       "ps4_control": "Right stick analog (DualShock 4 right_x/right_y) in both GameControls and SearchControls.",
       "steam_input_chain": {
         "bridge_emulation": "DA_SteamInputMappings_Player analog mapping: Camera and Search_Camera -> Gamepad_RightX/Gamepad_RightY, DeadZone=0.05, bInvertY=true",
@@ -3039,13 +3061,16 @@
       }
     },
     "engine_default_assumptions": [
-      "InputAction ValueType defaults to Boolean when not serialized (only axis actions serialize Axis2D).",
-      "Negate: omitted axis booleans default true (bX=bY=bZ=true); serialized false values override.",
-      "SwizzleAxis: omitted Order defaults to YXZ (used by IMC_Search WASD/arrow movement).",
-      "DeadZone: omitted thresholds/type default to 0.2 / 1.0 / Radial.",
-      "Scalar: omitted Scalar defaults to (1,1,1).",
+      "InputAction ValueType defaults to Boolean when not serialized (schema: EInputActionValueType Boolean=0,Axis1D=1,Axis2D=2,Axis3D=3; only axis actions serialize ValueType).",
+      "Negate: omitted axis booleans default true (bX=bY=bZ=true); serialized false values override (schema: bX/bY/bZ BoolProperty; CDO not dumped).",
+      "SwizzleAxis: omitted Order defaults to YXZ (schema: EInputAxisSwizzle YXZ=0,ZYX=1,XZY=2,YZX=3,ZXY=4; used by IMC_Search WASD/arrow movement).",
+      "DeadZone: omitted thresholds/type default to 0.2 / 1.0 / Radial (schema: LowerThreshold/UpperThreshold FloatProperty, EDeadZoneType Axial=0,Radial=1,UnscaledRadial=2; CDO not dumped).",
+      "Scalar: omitted Scalar defaults to (1,1,1) (schema: Scalar : Vector).",
+      "BCS_InputModifier_LookSettings: Device omitted on Mouse2D means default EBCS_LookInputDevice::Mouse (enum 0); sibling Gamepad_Right2D serializes Gamepad (enum 1).",
+      "InputModifierSmooth: native /Script/EnhancedInput.InputModifierSmooth with zero reflected properties; no tunable parameters exist in cooked data (InputModifierSmoothDelta has SmoothingMethod/Speed/EasingExponent but is unused).",
       "InputTriggerHold HoldTimeThreshold serialized 0.0 in IMC_Debug.",
-      "Cooked assets use EInputActionValueType / EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction / EBCS_LookInputDevice::Gamepad enum strings."
+      "Cooked assets use EInputActionValueType / EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction / EBCS_LookInputDevice::Gamepad enum strings.",
+      "All schema facts above come from the b19 shipping-exe usmap reflection dump; omitted default values remain engine_default/inferred_default because no local UE engine build/CDO dump exists."
     ],
     "summary": {
       "asset_count": 31,
@@ -3118,6 +3143,17 @@
   "glyph_plan": {
     "default_game_glyph_font": "/Game/Bacchus/Gameplay/Font/promptfont_Font.promptfont_Font",
     "default_game_input_guide_widget": "/Game/Bacchus/Art/UI/SeachMode/WB_InteractInputButton.WB_InteractInputButton_C",
+    "font_asset": {
+      "asset": "/Game/Bacchus/Gameplay/Font/promptfont_Font.promptfont_Font",
+      "bytes": 255836,
+      "font_face": "/Game/Bacchus/Gameplay/Font/promptfont/promptfont",
+      "format": "4-byte length prefix + OpenType/TrueType font; PromptFont Regular, version 1.0",
+      "license": "SIL Open Font License 1.1 (Copyright 2018-2026 Yukari Hafner; 2011-2016 Severin Meyer; shinmera.com/promptfont)",
+      "mapped_codepoints": 1339,
+      "note": "PromptFont covers controller/button icon codepoints. Original font payload is not committed; PS4 glyphs must be generated as new port assets or drawn as vector/text labels.",
+      "payload": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/promptfont/promptfont.ufont",
+      "sha256": "c406acfe19d2a4f3cf802b3df1dadf12cf581274b6cd4cc5707e8cfe5bfe7117"
+    },
     "ps4_glyph_labels": {
       "camera_move": "L/R sticks",
       "cancel": "Circle",
@@ -3128,15 +3164,111 @@
       "note": "Use text/SVG glyphs created for the port; do not commit original font/image assets.",
       "previous_tab": "L1"
     },
-    "runtime_logic_status": "Not extracted: no cooked BCS_ButtonGuide/InputGuide assets among the 31 input assets; only class/method tokens in scriptobjects.bin.",
+    "reflection_schema": {
+      "BCS_ButtonGuideGlyph": {
+        "properties": [
+          {
+            "enum": "EBCS_ButtonGuideAction",
+            "name": "Action",
+            "type": "EnumProperty"
+          },
+          {
+            "enum": "EBCS_ButtonGuideDeviceFamily",
+            "name": "DesignPreviewFamily",
+            "type": "EnumProperty"
+          }
+        ],
+        "super": "TextBlock"
+      },
+      "BCS_ButtonGuideGlyphs": {
+        "properties": [
+          "Keyboard",
+          "Xbox",
+          "PlayStation",
+          "Switch"
+        ],
+        "super": null
+      },
+      "BCS_ButtonGuideLibrary": {
+        "methods_from_scriptobjects": [
+          "GetButtonGuideText",
+          "GetButtonGuideTextForFamily",
+          "GetCurrentDeviceFamily",
+          "MakeMoveKeysGlyphToDeviceFamily"
+        ],
+        "properties": [],
+        "super": "BlueprintFunctionLibrary"
+      },
+      "BCS_DeveloperSettings_ButtonGuide": {
+        "properties": [
+          {
+            "name": "GlyphFont",
+            "type": "StructProperty<SoftObjectPath>"
+          },
+          {
+            "name": "Glyphs",
+            "type": "MapProperty<EnumProperty,StructProperty>"
+          }
+        ],
+        "super": "DeveloperSettings"
+      },
+      "BCS_InputGuideWidget": {
+        "properties": [
+          "KeyGlyph"
+        ],
+        "super": "UserWidget"
+      },
+      "enums": {
+        "EBCS_ButtonGuideAction": {
+          "Back": 5,
+          "Confirm": 1,
+          "Interact": 3,
+          "Menu": 0,
+          "Move": 4,
+          "Select": 2
+        },
+        "EBCS_ButtonGuideDeviceFamily": {
+          "Keyboard": 0,
+          "PlayStation": 2,
+          "Switch": 3,
+          "Xbox": 1
+        }
+      }
+    },
+    "runtime_logic_status": "Narrowed in b19: PromptFont payload, BCS_ButtonGuide* schema and 13 UI widget references are identified, but runtime glyph-selection logic and the default Glyphs map live in native C++/CDO data not present in cooked packages (scriptobjects.bin has only method names; WB_Setting has no captured Kismet). No cooked call sites for GetButtonGuideText/GetCurrentDeviceFamily/MakeMoveKeysGlyphToDeviceFamily were found.",
     "script_classes_seen": [
       "BCS_ButtonGuideLibrary",
       "BCS_ButtonGuideGlyph",
       "BCS_ButtonGuideGlyphs",
       "BCS_ButtonGuideAction",
       "BCS_ButtonGuideDeviceFamily",
+      "BCS_DeveloperSettings_ButtonGuide",
       "BCS_InputGuideWidget"
-    ]
+    ],
+    "widget_references": {
+      "count": 13,
+      "examples": [
+        "WB_Common_OperateGuideItem.GlyphText: BCS_ButtonGuideGlyph Action=Select, Font=promptfont_Font Size=30; SetText copies In Text to TextBlock_54.",
+        "WB_InteractInputButton.KeyGlyph: BCS_ButtonGuideGlyph Action=Interact, Font=promptfont_Font Size=30; Start(Action)/OnShowGuide(Text) only SetText TextBlock_55.",
+        "WB_Setting.BackGuideGlyph: BCS_ButtonGuideGlyph Action=Back; WB_Common_OperateGuide spawns items with Action=Confirm and Action=Menu."
+      ],
+      "note": "12 packages contain BCS_ButtonGuideGlyph subwidgets; WB_Common_OperateGuide references EBCS_ButtonGuideAction enum values via child items.",
+      "packages": [
+        "Bacchus/Art/UI/GameMenu/WB_GameMenu.uasset",
+        "Bacchus/Art/UI/GameMenu/WB_GameMenu_OpenButton.uasset",
+        "Bacchus/Art/UI/GameMenu/WB_TrickList.uasset",
+        "Bacchus/Art/UI/MainGame/StatusCheck/WB_MainGame_HandCheck.uasset",
+        "Bacchus/Art/UI/MainGame/StatusCheck/WB_MainGame_StatusCheck.uasset",
+        "Bacchus/Art/UI/OperateGuide/WB_Common_OperateGuide.uasset",
+        "Bacchus/Art/UI/OperateGuide/WB_Common_OperateGuideItem.uasset",
+        "Bacchus/Art/UI/SeachMode/WB_InteractInputButton.uasset",
+        "Bacchus/Art/UI/SeachMode/WB_SoulTrickResult.uasset",
+        "Bacchus/Art/UI/Setting/WB_Setting.uasset",
+        "Bacchus/Art/UI/Tips/WB_TipsList.uasset",
+        "Bacchus/Art/UI/Title/WB_Credits.uasset",
+        "Bacchus/Art/UI/Title/WB_DifficultySelect.uasset"
+      ]
+    }
   },
   "hold_repeat": {
     "algorithm": "A digital action is held starting on its first frame (held_frames=1, just_pressed=true). InputManager sets repeated=true only when held && !just_pressed && held_frames > delay && ((held_frames - delay - 1) % interval == 0). just_pressed never also sets repeated. Analog actions never set repeated.",
@@ -3245,13 +3377,14 @@
       "title": "Implement GameControls vs SearchControls directly (do not port SteamInputBridge)"
     },
     {
-      "confidence": "confirmed_bindings / engine_default_thresholds",
-      "detail": "Right stick (y up from converter) drives camera: apply Y negation consistent with native Negate_0(bY default true) and bridge bInvertY=true; radial deadzone 0.25 from DefaultInput AxisConfig (IMC DeadZone modifiers omit thresholds; engine default 0.2 assumed); main-game IA_LookGamepad path additionally applies exponential curve exponent 2.0 on X/Y and Scalar (X=90, Y=70, Z=1) with InputModifierSmooth. Exact consumer choice between IA_LookGamepad and IA_Look is an open question; keep both tunable.",
+      "confidence": "confirmed_bindings / engine_default_thresholds / main_game_native_consumer_unresolved",
+      "detail": "Right stick (y up from converter) drives camera: apply Y negation consistent with native Negate_0(bY default true) and bridge bInvertY=true; radial deadzone 0.25 from DefaultInput AxisConfig (IMC DeadZone modifiers omit thresholds; engine default 0.2 assumed). Native IMC_MainGame also carries IA_LookGamepad (exponential curve exponent 2.0 on X/Y, Scalar X=90/Y=70/Z=1, InputModifierSmooth), but b19 traced zero consumers for IA_LookGamepad in cooked assets and confirmed InputModifierSmooth is native with zero reflected properties (no tunable parameters). IA_Look is consumed by BP_Player_Search for the search camera (Axis2D X*CameraRotationSpeedRate -> AddControllerYawInput, -Y*CameraRotationSpeedRate -> AddControllerPitchInput); the main-game camera consumer is native/engine code outside cooked Blueprints. Keep the PS4 right-stick camera behavior as mapped; treat the IA_LookGamepad curve/scale values as reference only, not as an active shipped consumer path.",
       "evidence": [
         "Config/DefaultInput.ini",
         "analysis/input/cooked_input_assets.json#Bacchus/Gameplay/Input/IMC_MainGame.uasset",
         "analysis/input/cooked_input_assets.json#Bacchus/Gameplay/Input/IMC_Search.uasset",
-        "analysis/input/cooked_input_assets.json#Bacchus/Gameplay/Input/IA_LookGamepad.uasset"
+        "analysis/input/cooked_input_assets.json#Bacchus/Gameplay/Input/IA_LookGamepad.uasset",
+        "analysis/input/input_map.json#camera_gyro_touchpad.camera.consumer_trace_b19"
       ],
       "step": 3,
       "title": "Apply camera processing consistent with native mappings"
@@ -3269,7 +3402,7 @@
     },
     {
       "confidence": "confirmed",
-      "detail": "Menu/UI contexts: D-pad Up/Down/Left/Right navigate (IMC_Menu/IC_UINav IA_MenuUp/Down/Left/Right; W/A/S/D also bound); Cross confirms (IA_MenuSelect); Circle returns (IA_MenuReturn); R1 next tab (IA_MenuNext); L1 previous tab (IA_MenuPrevious). Options opens settings (IMC_SettingMenu IA_OpenSettingMenu, priority -10). Advance dialogue/prompts with Cross via IA_Common_Next (IMC_Common; also LMB/Enter/Space).",
+      "detail": "Menu/UI contexts: D-pad Up/Down/Left/Right navigate (configured IMC_Menu IA_MenuUp/Down/Left/Right; W/A/S/D also bound; IC_UINav is a mapping-identical plugin fallback not referenced by game config or assets); Cross confirms (IA_MenuSelect); Circle returns (IA_MenuReturn); R1 next tab (IA_MenuNext); L1 previous tab (IA_MenuPrevious). Options opens settings (IMC_SettingMenu IA_OpenSettingMenu, priority -10). Advance dialogue/prompts with Cross via IA_Common_Next (IMC_Common; also LMB/Enter/Space).",
       "evidence": [
         "analysis/input/cooked_input_assets.json#Plugins/UINavigation/Content/Input/IMC_Menu.uasset",
         "analysis/input/cooked_input_assets.json#Bacchus/Gameplay/Input/IMC_SettingMenu.uasset",
@@ -3301,11 +3434,14 @@
       "title": "Keep unresolved controls unbound (gyro/touchpad/triggers/face X,Y/L3,R3)"
     },
     {
-      "confidence": "confirmed_strings / glyph_assets_open",
-      "detail": "DefaultGame.ini references InputGuideWidgetClass=/Game/Bacchus/Art/UI/SeachMode/WB_InteractInputButton.WB_InteractInputButton_C and GlyphFont=/Game/Bacchus/Gameplay/Font/promptfont_Font.promptfont_Font; scriptobjects.bin contains BCS_ButtonGuideLibrary/Glyph/Glyphs/Action/DeviceFamily and BCS_InputGuideWidget classes. Glyph assets were not extracted into the 31 input assets, so the runtime glyph selection logic remains an open question; PS4 prompt labels should use Cross/Circle/L1/R1/Options until glyph assets are migrated.",
+      "confidence": "confirmed_assets_and_schema / native_selection_unresolved",
+      "detail": "DefaultGame.ini references InputGuideWidgetClass=/Game/Bacchus/Art/UI/SeachMode/WB_InteractInputButton.WB_InteractInputButton_C and GlyphFont=/Game/Bacchus/Gameplay/Font/promptfont_Font.promptfont_Font. b19 located the font payload (promptfont.ufont, 255,836 bytes, sha256 c406acfe19d2a4f3cf802b3df1dadf12cf581274b6cd4cc5707e8cfe5bfe7117; SIL OFL 1.1; 1,339 mapped codepoints), confirmed the BCS_ButtonGuide* reflection schema (BCS_ButtonGuideGlyph TextBlock with Action/Menu..Back and DesignPreviewFamily Keyboard/Xbox/PlayStation/Switch; BCS_ButtonGuideGlyphs strings per family; BCS_DeveloperSettings_ButtonGuide GlyphFont + Glyphs map) and found 13 cooked UI packages referencing BCS_ButtonGuide*. Native glyph-selection logic and the default Glyphs map are not present in cooked packages (WB_Setting has no captured Kismet; operand widgets only SetText). PS4 prompt labels keep Cross/Circle/L1/R1/Options text/SVG glyphs; never commit original fonts.",
       "evidence": [
         "Config/DefaultGame.ini",
-        "scriptobjects.bin (string evidence only)"
+        "Content/Bacchus/Gameplay/Font/promptfont/promptfont.ufont (parsed header/cmap; not committed)",
+        "Content/Bacchus/Art/UI/OperateGuide/WB_Common_OperateGuideItem.uasset (Kismet/props via state_probe)",
+        "Content/Bacchus/Art/UI/SeachMode/WB_InteractInputButton.uasset (Kismet/props via state_probe)",
+        "scriptobjects.bin + shipping-exe usmap reflection (schema only)"
       ],
       "step": 8,
       "title": "Plan button glyph rendering separately"
@@ -5469,7 +5605,7 @@
                 "upper_threshold": 1.0
               },
               "effective_confidence": "engine_default",
-              "effective_note": "No properties serialized; public UE defaults (0.2 lower, 1.0 upper, radial) assumed; not verified locally.",
+              "effective_note": "No properties serialized; b19 schema confirms LowerThreshold/UpperThreshold FloatProperty and Type : EDeadZoneType (Axial=0,Radial=1,UnscaledRadial=2). Public UE defaults 0.2 / 1.0 / Radial assumed; CDO not verified locally.",
               "serialized_properties": {},
               "serialized_property_names": [],
               "subobject": "InputModifierDeadZone_0"
@@ -5531,7 +5667,7 @@
                 "bZ": false
               },
               "effective_confidence": "engine_default",
-              "effective_note": "Omitted axis flags default to true in public UE UInputModifierNegate; not verified by a local UE build.",
+              "effective_note": "Omitted axis flags default to true in public UE UInputModifierNegate; b19 schema confirms bX/bY/bZ are BoolProperty (serialized false values override), but CDO defaults are not in cooked data and no local UE build was available.",
               "serialized_properties": {
                 "bX": false,
                 "bZ": false
@@ -5550,7 +5686,7 @@
                 "upper_threshold": 1.0
               },
               "effective_confidence": "engine_default",
-              "effective_note": "No properties serialized; public UE defaults (0.2 lower, 1.0 upper, radial) assumed; not verified locally.",
+              "effective_note": "No properties serialized; b19 schema confirms LowerThreshold/UpperThreshold FloatProperty and Type : EDeadZoneType (Axial=0,Radial=1,UnscaledRadial=2). Public UE defaults 0.2 / 1.0 / Radial assumed; CDO not verified locally.",
               "serialized_properties": {},
               "serialized_property_names": [],
               "subobject": "InputModifierDeadZone_1"
@@ -5569,10 +5705,10 @@
             {
               "class": "BCS_InputModifier_LookSettings",
               "effective": {
-                "device": null
+                "device": "EBCS_LookInputDevice::Mouse"
               },
-              "effective_confidence": "hypothesis",
-              "effective_note": "Custom class BCS_InputModifier_LookSettings has no serialized Device on this subobject; its default is not in the cooked data (mapping it from Mouse2D suggests a mouse path, hypothesis only).",
+              "effective_confidence": "inferred_default",
+              "effective_note": "Device omitted on this subobject; b19 shipping-exe usmap schema confirms BCS_InputModifier_LookSettings has exactly one property Device : EBCS_LookInputDevice (Mouse=0, Gamepad=1). The sibling subobject on Gamepad_Right2D serializes Gamepad, and delta serialization omits default-valued fields, so this Mouse2D modifier takes the class default Mouse (enum value 0). The native CDO is not stored in cooked packages; inferred from schema + delta serialization.",
               "serialized_properties": {},
               "serialized_property_names": [],
               "subobject": "BCS_InputModifier_LookSettings_0"
@@ -5596,7 +5732,7 @@
                 "bZ": false
               },
               "effective_confidence": "engine_default",
-              "effective_note": "Omitted axis flags default to true in public UE UInputModifierNegate; not verified by a local UE build.",
+              "effective_note": "Omitted axis flags default to true in public UE UInputModifierNegate; b19 schema confirms bX/bY/bZ are BoolProperty (serialized false values override), but CDO defaults are not in cooked data and no local UE build was available.",
               "serialized_properties": {
                 "bX": false,
                 "bZ": false
@@ -5615,7 +5751,7 @@
                 "upper_threshold": 1.0
               },
               "effective_confidence": "engine_default",
-              "effective_note": "No properties serialized; public UE defaults (0.2 lower, 1.0 upper, radial) assumed; not verified locally.",
+              "effective_note": "No properties serialized; b19 schema confirms LowerThreshold/UpperThreshold FloatProperty and Type : EDeadZoneType (Axial=0,Radial=1,UnscaledRadial=2). Public UE defaults 0.2 / 1.0 / Radial assumed; CDO not verified locally.",
               "serialized_properties": {},
               "serialized_property_names": [],
               "subobject": "InputModifierDeadZone_1"
@@ -5843,7 +5979,7 @@
                 "order": "YXZ"
               },
               "effective_confidence": "engine_default",
-              "effective_note": "Order not serialized; public UE default EInputAxisSwizzle::YXZ (swaps X/Y) assumed; not verified locally.",
+              "effective_note": "Order not serialized; b19 schema confirms Order : EInputAxisSwizzle (YXZ=0,ZYX=1,XZY=2,YZX=3,ZXY=4). Public UE default YXZ assumed; CDO not verified locally.",
               "serialized_properties": {},
               "serialized_property_names": [],
               "subobject": "InputModifierSwizzleAxis_0"
@@ -5865,7 +6001,7 @@
                 "order": "YXZ"
               },
               "effective_confidence": "engine_default",
-              "effective_note": "Order not serialized; public UE default EInputAxisSwizzle::YXZ (swaps X/Y) assumed; not verified locally.",
+              "effective_note": "Order not serialized; b19 schema confirms Order : EInputAxisSwizzle (YXZ=0,ZYX=1,XZY=2,YZX=3,ZXY=4). Public UE default YXZ assumed; CDO not verified locally.",
               "serialized_properties": {},
               "serialized_property_names": [],
               "subobject": "InputModifierSwizzleAxis_1"
@@ -5878,7 +6014,7 @@
                 "bZ": true
               },
               "effective_confidence": "engine_default",
-              "effective_note": "Omitted axis flags default to true in public UE UInputModifierNegate; not verified by a local UE build.",
+              "effective_note": "Omitted axis flags default to true in public UE UInputModifierNegate; b19 schema confirms bX/bY/bZ are BoolProperty (serialized false values override), but CDO defaults are not in cooked data and no local UE build was available.",
               "serialized_properties": {},
               "serialized_property_names": [],
               "subobject": "InputModifierNegate_4"
@@ -5902,7 +6038,7 @@
                 "bZ": true
               },
               "effective_confidence": "engine_default",
-              "effective_note": "Omitted axis flags default to true in public UE UInputModifierNegate; not verified by a local UE build.",
+              "effective_note": "Omitted axis flags default to true in public UE UInputModifierNegate; b19 schema confirms bX/bY/bZ are BoolProperty (serialized false values override), but CDO defaults are not in cooked data and no local UE build was available.",
               "serialized_properties": {},
               "serialized_property_names": [],
               "subobject": "InputModifierNegate_1"
@@ -5934,7 +6070,7 @@
                 "order": "YXZ"
               },
               "effective_confidence": "engine_default",
-              "effective_note": "Order not serialized; public UE default EInputAxisSwizzle::YXZ (swaps X/Y) assumed; not verified locally.",
+              "effective_note": "Order not serialized; b19 schema confirms Order : EInputAxisSwizzle (YXZ=0,ZYX=1,XZY=2,YZX=3,ZXY=4). Public UE default YXZ assumed; CDO not verified locally.",
               "serialized_properties": {},
               "serialized_property_names": [],
               "subobject": "InputModifierSwizzleAxis_2"
@@ -5956,7 +6092,7 @@
                 "order": "YXZ"
               },
               "effective_confidence": "engine_default",
-              "effective_note": "Order not serialized; public UE default EInputAxisSwizzle::YXZ (swaps X/Y) assumed; not verified locally.",
+              "effective_note": "Order not serialized; b19 schema confirms Order : EInputAxisSwizzle (YXZ=0,ZYX=1,XZY=2,YZX=3,ZXY=4). Public UE default YXZ assumed; CDO not verified locally.",
               "serialized_properties": {},
               "serialized_property_names": [],
               "subobject": "InputModifierSwizzleAxis_3"
@@ -5969,7 +6105,7 @@
                 "bZ": true
               },
               "effective_confidence": "engine_default",
-              "effective_note": "Omitted axis flags default to true in public UE UInputModifierNegate; not verified by a local UE build.",
+              "effective_note": "Omitted axis flags default to true in public UE UInputModifierNegate; b19 schema confirms bX/bY/bZ are BoolProperty (serialized false values override), but CDO defaults are not in cooked data and no local UE build was available.",
               "serialized_properties": {},
               "serialized_property_names": [],
               "subobject": "InputModifierNegate_2"
@@ -6003,7 +6139,7 @@
                 "bZ": true
               },
               "effective_confidence": "engine_default",
-              "effective_note": "Omitted axis flags default to true in public UE UInputModifierNegate; not verified by a local UE build.",
+              "effective_note": "Omitted axis flags default to true in public UE UInputModifierNegate; b19 schema confirms bX/bY/bZ are BoolProperty (serialized false values override), but CDO defaults are not in cooked data and no local UE build was available.",
               "serialized_properties": {},
               "serialized_property_names": [],
               "subobject": "InputModifierNegate_3"
@@ -6027,7 +6163,7 @@
                 "upper_threshold": 1.0
               },
               "effective_confidence": "engine_default",
-              "effective_note": "No properties serialized; public UE defaults (0.2 lower, 1.0 upper, radial) assumed; not verified locally.",
+              "effective_note": "No properties serialized; b19 schema confirms LowerThreshold/UpperThreshold FloatProperty and Type : EDeadZoneType (Axial=0,Radial=1,UnscaledRadial=2). Public UE defaults 0.2 / 1.0 / Radial assumed; CDO not verified locally.",
               "serialized_properties": {},
               "serialized_property_names": [],
               "subobject": "InputModifierDeadZone_0"
@@ -6042,7 +6178,7 @@
                 }
               },
               "effective_confidence": "engine_default",
-              "effective_note": "No Scalar serialized; public UE default (1,1,1) assumed; intent of this modifier is unverified.",
+              "effective_note": "No Scalar serialized; b19 schema confirms Scalar : Vector; public UE default (1,1,1) assumed; intent of this modifier is unverified.",
               "serialized_properties": {},
               "serialized_property_names": [],
               "subobject": "InputModifierScalar_0"
@@ -6517,29 +6653,29 @@
       "mapping_count": 20
     },
     {
-      "activation_evidence": "Cooked reference scan: IMC_MainGame is referenced by BP_Drinker_Player (and its own package).",
-      "confidence": "confirmed_reference / inferred_role",
+      "activation_evidence": "BP_Drinker_Player OnStartGamePhase_Event (Kismet) adds IMC_MainGame at priority 0 with bIgnoreAllPressedKeysUntilRelease=true; cooked reference scan agrees (BP_Drinker_Player + self). b19: IA_LookGamepad mapping has no consumer in cooked assets.",
+      "confidence": "confirmed_kismet",
       "context": "IMC_MainGame",
       "inferred_role": "Main gameplay camera + interact (IA_LookGamepad/IA_Look/IA_Interact).",
       "mapping_count": 6
     },
     {
-      "activation_evidence": "Cooked reference scan: IMC_Search is referenced by BP_Player_Search (and its own package).",
-      "confidence": "confirmed_reference / inferred_role",
+      "activation_evidence": "BP_Player_Search SetupCommon (Kismet) adds IMC_Search at priority 1 with bIgnoreAllPressedKeysUntilRelease=true; EndSearch removes IMC_Search. Cooked reference scan agrees (BP_Player_Search + self).",
+      "confidence": "confirmed_kismet",
       "context": "IMC_Search",
       "inferred_role": "Search/exploration movement + camera + interact (IA_Move/IA_Look/IA_Interact).",
       "mapping_count": 15
     },
     {
-      "activation_evidence": "DefaultUINavSettings.ini EnhancedInputContext=/Game/Bacchus/Gameplay/Input/IMC_Menu.IMC_Menu.",
-      "confidence": "confirmed_reference / inferred_role",
+      "activation_evidence": "DefaultUINavSettings.ini EnhancedInputContext=/Game/Bacchus/Gameplay/Input/IMC_Menu.IMC_Menu. b19: UINavSettings has a single EnhancedInputContext property and no game asset/config references IC_UINav, so IMC_Menu is the configured UI context.",
+      "confidence": "confirmed_config / inferred_runtime_use",
       "context": "IMC_Menu",
       "inferred_role": "Menu navigation/select/return/next/previous.",
       "mapping_count": 18
     },
     {
-      "activation_evidence": "No config reference found; may be a plugin-provided fallback context. Runtime use not traced.",
-      "confidence": "confirmed_asset / open_question",
+      "activation_evidence": "b19 resolved: not referenced by game config or any of 3,672 cooked game package JSONs. It exists in plugin content (AlwaysCook /UINavigation/Input) and exe reflection retains the plugin default path; DefaultUINavSettings.ini overrides EnhancedInputContext to IMC_Menu. Treated as an unused plugin default/fallback duplicate of IMC_Menu.",
+      "confidence": "confirmed_unused_plugin_default",
       "context": "IC_UINav",
       "inferred_role": "UINavigation copy of IMC_Menu mappings (identical action/key/modifier/trigger signature).",
       "mapping_count": 18
@@ -6571,30 +6707,30 @@
       {
         "confidence": "engine_default",
         "id": "ue_engine_default_modifier_values",
-        "next_step": "Confirm against the matching UE 5.8 Enhanced Input source or runtime probes on the original build; adjust effective values in this JSON if different.",
-        "status": "open_question",
-        "summary": "Several cooked modifier properties are omitted (delta-serialized) and rely on public UE defaults."
+        "next_step": "No change needed for the PS4 clean-room mapping. If exact engine parity is later required, inspect a matching UE 5.8 editor build or run a PIE probe to read the modifier CDO defaults.",
+        "status": "narrowed",
+        "summary": "Modifier/action property schemas and enum values are confirmed from shipping-exe usmap reflection; omitted CDO values remain public-UE default assumptions."
       },
       {
-        "confidence": "hypothesis",
+        "confidence": "confirmed_schema / inferred_default",
         "id": "bcs_looksettings_mouse_device_assumption",
-        "next_step": "Locate the BCS_InputModifier_LookSettings class default (or Blueprint/asset reference) to confirm the default enum value.",
-        "status": "open_question",
-        "summary": "BCS_InputModifier_LookSettings_0 on Mouse2D in IMC_Search has no serialized Device; Mouse is assumed."
+        "next_step": "None for input mapping. The native modifier effect (device-specific look scaling) is native C++ and does not alter the clean-room PS4 mapping.",
+        "status": "resolved",
+        "summary": "BCS_InputModifier_LookSettings.Device defaults to Mouse (enum 0); Mouse2D omits Device while Gamepad_Right2D serializes Gamepad."
       },
       {
-        "confidence": "confirmed_bindings / unclear_runtime",
+        "confidence": "confirmed_bindings / asset_consumer_trace_confirmed / native_main_game_path_unresolved",
         "id": "camera_consumer_dual_mappings",
-        "next_step": "Trace references to IA_LookGamepad / IA_Look in player/camera Blueprints (legacy uasset export graph or runtime injection test) and resolve smoothing parameters.",
-        "status": "open_question",
-        "summary": "IMC_MainGame binds Gamepad_Right2D to both IA_LookGamepad and IA_Look simultaneously."
+        "next_step": "Optional only if exact main-game camera parity is needed: disassemble or runtime-probe the Windows native camera path. No PS4 action: keep right-stick camera in both action sets as mapped.",
+        "status": "narrowed",
+        "summary": "IA_LookGamepad has zero consumers in cooked assets; IA_Look is consumed by BP_Player_Search for the search camera; InputModifierSmooth is native with zero reflected parameters."
       },
       {
-        "confidence": "confirmed_assets / unclear_runtime",
+        "confidence": "confirmed_config_and_assets",
         "id": "ic_uinav_vs_imc_menu_runtime",
-        "next_step": "Check UINavigation plugin runtime/Blueprint assets for IC_UINav references; otherwise treat IC_UINav as redundant and use IMC_Menu.",
-        "status": "open_question",
-        "summary": "IC_UINav duplicates IMC_Menu mappings, while DefaultUINavSettings points at IMC_Menu."
+        "next_step": "None; keep IMC_Menu as the canonical UI mapping context (IC_UINav is mapping-equivalent).",
+        "status": "resolved",
+        "summary": "UINavigation's configured EnhancedInputContext is IMC_Menu; IC_UINav is a mapping-identical plugin asset not referenced by game config or cooked game packages."
       },
       {
         "confidence": "confirmed_strings / untested_runtime",
@@ -6604,32 +6740,32 @@
         "summary": "SteamInputBridge runtime (manifest acceptance, action set activation, menu layers) was not executed."
       },
       {
-        "confidence": "confirmed_settings / unclear_runtime",
+        "confidence": "confirmed_config_and_data / native_layer_api_unused",
         "id": "menu_action_set_and_layer_semantics",
-        "next_step": "If reproducing the Windows Steam layer stack for documentation, instrument the bridge; for PS4, use the native IMC_Menu/IMC_SettingMenu/IMC_Search states instead.",
-        "status": "open_question",
-        "summary": "SIB settings map both InGame and Menu to GameControls; VDFs contain no layers."
+        "next_step": "None for PS4 (native IMC_Menu/IMC_SettingMenu/IMC_Search states are used). Optional Windows runtime instrumentation only if bridge layer call logs are ever needed.",
+        "status": "resolved",
+        "summary": "Steam bridge binds both InGame and Menu to GameControls and Search to SearchControls; shipped VDFs and DA define no layers."
       },
       {
-        "confidence": "confirmed_asset / unclear_runtime",
+        "confidence": "confirmed_asset_and_scan",
         "id": "input_config_ability_tag_binding",
-        "next_step": "Inspect ability/Blueprint assets for FindAbilityInputActionForTag call sites if ability input tags are needed for gameplay.",
-        "status": "open_question",
-        "summary": "Data_InputConfig_Player only serializes one AbilityInputActions entry (TagName 'Bacchus' -> None)."
+        "next_step": "None; the shipped config requires no ability-tag input routing. If future port abilities need input tags, define them in port data rather than relying on the empty original asset.",
+        "status": "resolved",
+        "summary": "Shipped player input config has no active ability-tag bindings: Data_InputConfig_Player serializes only AbilityInputActions {Bacchus: None} and Data_AbilitySet_Player is empty."
       },
       {
-        "confidence": "confirmed_strings / missing_assets",
+        "confidence": "confirmed_assets_and_schema / native_selection_unresolved",
         "id": "glyph_assets_and_selection",
-        "next_step": "Locate and migrate glyph assets through the asset pipeline (never commit original fonts); until then use PS4 text/SVG prompts.",
-        "status": "open_question",
-        "summary": "Glyph runtime selection and glyph assets are not in the 31 extracted input assets."
+        "next_step": "If pixel-identical glyphs are required, generate a small port glyph atlas from PromptFont's OFL codepoints in an external build step (never commit .ufont/.ttf) or draw equivalent vector icons; device-family selection logic is not recoverable from cooked data.",
+        "status": "narrowed",
+        "summary": "PromptFont payload, BCS_ButtonGuide* reflection schema and 13 cooked UI widget references were located; native glyph-selection logic and the default Glyphs map remain unrecovered."
       },
       {
         "confidence": "confirmed",
         "id": "docs_stale_input_architecture",
-        "next_step": "Integrators should cite analysis/input/input_map.json for engine/original mapping and update docs/input_architecture.md when merging b07.",
-        "status": "documentation_note",
-        "summary": "docs/input_architecture.md predates discovery of cooked DefaultInput.ini/DefaultGame.ini and native IMCs."
+        "next_step": "None; keep analysis/input/input_map.json as the normative original-input reference.",
+        "status": "resolved",
+        "summary": "docs/input_architecture.md updated in b19 to fix stale config/analog-action claims and document native Enhanced Input/glyph evidence and b19 outcomes."
       },
       {
         "confidence": "confirmed_method",
@@ -6675,9 +6811,9 @@
     ],
     "sources": [
       {
-        "bytes": 661296,
+        "bytes": 701169,
         "path": "analysis/input/input_map.json",
-        "sha256": "f1a6f7c4b49e877100c8aa6df324a61315691e61b019815c9d0ae11e79b0646a"
+        "sha256": "26189d1c3826cfc3be2b68d73a665d7c35c1a612a118febadc18308883485add"
       },
       {
         "bytes": 114364,
@@ -6822,7 +6958,7 @@
           "trigger_classes": []
         }
       ],
-      "note": "Camera / Search_Camera in VDFs (emulated as Gamepad_RightX/Y with deadzone 0.05, invert Y); native IMC_MainGame Gamepad_Right2D feeds IA_LookGamepad and IA_Look; IMC_Search Gamepad_Right2D feeds IA_Look with LookSettings(Gamepad).",
+      "note": "Camera / Search_Camera in VDFs (emulated as Gamepad_RightX/Y with deadzone 0.05, invert Y); native IMC_MainGame Gamepad_Right2D feeds IA_LookGamepad and IA_Look; IMC_Search Gamepad_Right2D feeds IA_Look with LookSettings(Gamepad). b19: IA_LookGamepad has zero consumer references in cooked assets and its InputModifierSmooth has zero reflected properties; IA_Look is consumed by BP_Player_Search for the search camera, while the main-game camera consumer remains a native/engine path.",
       "physical": "Right Stick (analog)",
       "vdf_analog": [
         {

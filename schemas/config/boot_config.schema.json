@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://drunken-goddess.local/schemas/config/boot_config.schema.json",
   "title": "Compiled runtime boot config (dg.config.boot_config/1)",
-  "description": "Canonical boot-flow config: maps, 15-language table, logo variants, timings, switches, events, required assets, and open questions mirrored from src/gameplay/boot_sequence.{h,cpp} and analysis/gameplay/boot_sequence.json.",
+  "description": "Canonical boot-flow config: maps, 15-language table, logo variants, b18-confirmed notice/timeline/media evidence, timings, switches, events, required assets, open questions and b18 question resolution mirrored from src/gameplay/boot_sequence.{h,cpp}, analysis/gameplay/boot_sequence.json and analysis/gameplay/boot_b18_evidence.json.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -21,7 +21,13 @@
     "logo_movies",
     "logo_variant_for_language",
     "logo_variant_rules",
-    "notice_text_key",
+    "notice_text",
+    "notice_timeline",
+    "logo_media",
+    "logo_variant_rule",
+    "save_system_class",
+    "window_title",
+    "engine_media_notes",
     "show_splash",
     "splash_skippable",
     "notice_auto_advance",
@@ -42,6 +48,7 @@
     "ps4_clean_room_checklist",
     "sequence_digest",
     "open_questions",
+    "question_resolution",
     "cross_references"
   ],
   "properties": {
@@ -120,6 +127,7 @@
       "maxItems": 3,
       "items": {
         "type": "object",
+        "additionalProperties": false,
         "required": ["variant"],
         "properties": {
           "variant": { "enum": ["EN", "JP", "SC"] },
@@ -131,7 +139,13 @@
         }
       }
     },
-    "notice_text_key": { "const": "SYS_STARTUP_000" },
+    "notice_text": { "$ref": "#/$defs/notice_text" },
+    "notice_timeline": { "$ref": "#/$defs/notice_timeline" },
+    "logo_media": { "$ref": "#/$defs/logo_media" },
+    "logo_variant_rule": { "$ref": "#/$defs/logo_variant_rule" },
+    "save_system_class": { "$ref": "#/$defs/save_system_class" },
+    "window_title": { "$ref": "#/$defs/window_title" },
+    "engine_media_notes": { "$ref": "#/$defs/engine_media_notes" },
     "show_splash": { "const": false },
     "splash_skippable": { "const": true },
     "notice_auto_advance": { "const": true },
@@ -156,7 +170,7 @@
         "hold_seconds": { "type": "number", "exclusiveMinimum": 0, "maximum": 60 },
         "min_input_seconds": { "type": "number", "exclusiveMinimum": 0, "maximum": 60 },
         "timeout_seconds": { "type": "number", "exclusiveMinimum": 0, "maximum": 600 },
-        "logo_fallback_duration_seconds": { "type": "number", "exclusiveMinimum": 0, "maximum": 600 }
+        "logo_fallback_duration_seconds": { "const": 40.541667 }
       }
     },
     "timing_status": { "type": "string", "minLength": 1 },
@@ -283,7 +297,7 @@
     "boot_system_data": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["defaults", "save_mapping"],
+      "required": ["defaults", "save_mapping", "save_mapping_status"],
       "properties": {
         "defaults": {
           "type": "object",
@@ -316,7 +330,8 @@
             "language_code": { "const": "system.language" },
             "has_game_save": { "const": "derived from presence of profile.sav; no system field" }
           }
-        }
+        },
+        "save_mapping_status": { "type": "string", "minLength": 1 }
       }
     },
     "first_run_vs_subsequent_run": {
@@ -389,6 +404,12 @@
         }
       }
     },
+    "question_resolution": {
+      "type": "array",
+      "minItems": 7,
+      "maxItems": 7,
+      "items": { "$ref": "#/$defs/question_resolution" }
+    },
     "cross_references": {
       "type": "object",
       "additionalProperties": false,
@@ -436,7 +457,8 @@
             "phases",
             "title_actions",
             "error_codes",
-            "open_questions"
+            "open_questions",
+            "question_resolution"
           ],
           "properties": {
             "languages": { "type": "integer", "minimum": 0 },
@@ -446,7 +468,8 @@
             "phases": { "type": "integer", "minimum": 0 },
             "title_actions": { "type": "integer", "minimum": 0 },
             "error_codes": { "type": "integer", "minimum": 0 },
-            "open_questions": { "type": "integer", "minimum": 0 }
+            "open_questions": { "type": "integer", "minimum": 0 },
+            "question_resolution": { "type": "integer", "minimum": 0 }
           }
         },
         "checks": {
@@ -458,7 +481,12 @@
             "default_language_supported",
             "required_assets_unique",
             "timing_values_positive",
-            "open_question_ids_u1_to_u7"
+            "open_question_ids_u1_to_u7",
+            "notice_keys_match_b18",
+            "notice_timeline_consistent",
+            "logo_media_matches_config",
+            "question_resolution_ids_u1_to_u7",
+            "question_resolution_statuses_valid"
           ],
           "properties": {
             "language_codes_unique": { "const": true },
@@ -466,7 +494,12 @@
             "default_language_supported": { "const": true },
             "required_assets_unique": { "const": true },
             "timing_values_positive": { "const": true },
-            "open_question_ids_u1_to_u7": { "const": true }
+            "open_question_ids_u1_to_u7": { "const": true },
+            "notice_keys_match_b18": { "const": true },
+            "notice_timeline_consistent": { "const": true },
+            "logo_media_matches_config": { "const": true },
+            "question_resolution_ids_u1_to_u7": { "const": true },
+            "question_resolution_statuses_valid": { "const": true }
           }
         }
       }
@@ -499,6 +532,363 @@
           "items": { "type": "string", "minLength": 1 }
         }
       }
+    },
+    "question_resolution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "status", "summary", "confirmed", "remaining", "evidence"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^u[1-7]$" },
+        "status": { "enum": ["resolved", "narrowed", "unresolved"] },
+        "summary": { "type": "string", "minLength": 1 },
+        "confirmed": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "remaining": { "type": "string", "minLength": 1 },
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "notice_text": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "table",
+        "heading_key",
+        "body_key",
+        "heading_en",
+        "body_en",
+        "languages",
+        "unrelated_system_keys"
+      ],
+      "properties": {
+        "table": { "const": "DA_LocalizeTextData_UI" },
+        "heading_key": { "const": "SYS_ATTENTION_010" },
+        "body_key": { "const": "SYS_ATTENTION_020" },
+        "heading_en": { "const": "A Request from Hell's Bar" },
+        "body_en": { "type": "string", "minLength": 1 },
+        "languages": {
+          "type": "array",
+          "minItems": 15,
+          "maxItems": 15,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 2 }
+        },
+        "unrelated_system_keys": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["SYS_STARTUP_000", "SYS_STARTUP_010"],
+          "properties": {
+            "SYS_STARTUP_000": { "const": "Pact sealed." },
+            "SYS_STARTUP_010": { "const": "Welcome to Hell." }
+          }
+        }
+      }
+    },
+    "notice_timeline": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "fam_clip",
+        "fam_clip_seconds",
+        "ticks_per_second",
+        "fade_in_end_ticks",
+        "hold_end_ticks",
+        "fade_out_start_ticks",
+        "playback_range_end_exclusive_ticks",
+        "fade_in_seconds",
+        "hold_seconds",
+        "fade_out_seconds",
+        "total_seconds",
+        "display_rate",
+        "fam_transform",
+        "widgets"
+      ],
+      "properties": {
+        "source": { "type": "string", "minLength": 1 },
+        "fam_clip": { "const": "T_FAM_STANDBY_A_TYPEC_07" },
+        "fam_clip_seconds": { "const": 1.0 },
+        "ticks_per_second": { "const": 60000 },
+        "fade_in_end_ticks": { "const": 30000 },
+        "hold_end_ticks": { "const": 300000 },
+        "fade_out_start_ticks": { "const": 300000 },
+        "playback_range_end_exclusive_ticks": { "const": 330001 },
+        "fade_in_seconds": { "const": 0.5 },
+        "hold_seconds": { "const": 4.5 },
+        "fade_out_seconds": { "const": 0.5 },
+        "total_seconds": { "const": 5.5 },
+        "display_rate": { "const": "20/1" },
+        "fam_transform": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "rotation_start_deg",
+            "rotation_hold_deg",
+            "rotation_end_deg",
+            "scale_start",
+            "scale_hold",
+            "scale_end"
+          ],
+          "properties": {
+            "rotation_start_deg": { "const": 0.0 },
+            "rotation_hold_deg": { "const": 0.0 },
+            "rotation_end_deg": { "const": 90.0 },
+            "scale_start": { "const": 1.0 },
+            "scale_hold": { "const": 1.0 },
+            "scale_end": { "const": 0.0 }
+          }
+        },
+        "widgets": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["AA_logo", "Fam", "Attention", "SkipButton"],
+          "properties": {
+            "AA_logo": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["material", "initial_visibility"],
+              "properties": {
+                "material": { "const": "MP_Logo_Video_Mat" },
+                "initial_visibility": { "const": "Collapsed" }
+              }
+            },
+            "Fam": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["material", "initial_opacity"],
+              "properties": {
+                "material": { "const": "MI_Boot_Fam_ChromaKey" },
+                "initial_opacity": { "const": 0.0 }
+              }
+            },
+            "Attention": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["initial_opacity"],
+              "properties": {
+                "initial_opacity": { "const": 0.0 }
+              }
+            },
+            "SkipButton": { "const": "WB_Common_SkipButton_C" }
+          }
+        }
+      }
+    },
+    "logo_media": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["variant_rule", "movie_duration_seconds", "movies", "fam_clip"],
+      "properties": {
+        "variant_rule": { "type": "string", "minLength": 1 },
+        "movie_duration_seconds": { "const": 40.541667 },
+        "movies": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["EN", "JP", "SC"],
+          "properties": {
+            "EN": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["relative_path", "companion_asset", "bytes", "sha256", "video", "audio"],
+              "properties": {
+                "relative_path": { "const": "Logo/T_PRERENDER_OP_EN.mp4" },
+                "companion_asset": { "const": "Bacchus/Movie/Logo/T_PRERENDER_OP_EN.uasset" },
+                "bytes": { "type": "integer", "minimum": 1 },
+                "sha256": { "$ref": "#/$defs/sha256" },
+                "video": { "const": "1920x1080 H.264 High@L4.2 24fps 973 frames yuv420p" },
+                "audio": { "const": "AAC-LC 48000 Hz stereo" }
+              }
+            },
+            "JP": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["relative_path", "companion_asset", "bytes", "sha256", "video", "audio"],
+              "properties": {
+                "relative_path": { "const": "Logo/T_PRERENDER_OP_JP.mp4" },
+                "companion_asset": { "const": "Bacchus/Movie/Logo/T_PRERENDER_OP_JP.uasset" },
+                "bytes": { "type": "integer", "minimum": 1 },
+                "sha256": { "$ref": "#/$defs/sha256" },
+                "video": { "const": "1920x1080 H.264 High@L4.2 24fps 973 frames yuv420p" },
+                "audio": { "const": "AAC-LC 48000 Hz stereo" }
+              }
+            },
+            "SC": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["relative_path", "companion_asset", "bytes", "sha256", "video", "audio"],
+              "properties": {
+                "relative_path": { "const": "Logo/T_PRERENDER_OP_SC.mp4" },
+                "companion_asset": { "const": "Bacchus/Movie/Logo/T_PRERENDER_OP_SC.uasset" },
+                "bytes": { "type": "integer", "minimum": 1 },
+                "sha256": { "$ref": "#/$defs/sha256" },
+                "video": { "const": "1920x1080 H.264 High@L4.2 24fps 973 frames yuv420p" },
+                "audio": { "const": "AAC-LC 48000 Hz stereo" }
+              }
+            }
+          }
+        },
+        "fam_clip": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "relative_path", "bytes", "sha256", "video", "audio", "duration_seconds"],
+          "properties": {
+            "name": { "const": "T_FAM_STANDBY_A_TYPEC_07" },
+            "relative_path": { "const": "Fam/T_FAM_STANDBY_A_TYPEC_07.mp4" },
+            "bytes": { "const": 445146 },
+            "sha256": { "$ref": "#/$defs/sha256" },
+            "video": { "const": "2560x1440 H.264 Main@L5.0 24fps 24 frames yuv420p" },
+            "audio": { "const": "AAC-LC 48000 Hz stereo" },
+            "duration_seconds": { "const": 1.0 }
+          }
+        }
+      }
+    },
+    "logo_variant_rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bytecode_function",
+        "comparison",
+        "switch_cases",
+        "default",
+        "widget_switcher_index",
+        "textures",
+        "non_aliases"
+      ],
+      "properties": {
+        "bytecode_function": { "const": "WB_Title_Logo.Update Image" },
+        "comparison": { "type": "string", "minLength": 1 },
+        "switch_cases": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["en", "ja", "zh-Hans"],
+          "properties": {
+            "en": { "const": "EN" },
+            "ja": { "const": "JP" },
+            "zh-Hans": { "const": "SC" }
+          }
+        },
+        "default": { "const": "EN" },
+        "widget_switcher_index": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["EN", "JP", "SC"],
+          "properties": {
+            "EN": { "const": 0 },
+            "JP": { "const": 1 },
+            "SC": { "const": 2 }
+          }
+        },
+        "textures": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["EN", "JP", "SC"],
+          "properties": {
+            "EN": { "const": "BACCHUS_logo_mihon_EN" },
+            "JP": { "const": "BACCHUS_logo_mihon_JP_fix" },
+            "SC": { "const": "BACCHUS_logo_A_RGB_SC_20260416" }
+          }
+        },
+        "non_aliases": {
+          "const": ["zh-Hant", "zh", "jp", "zh-hans-CN", "ja-JP"]
+        }
+      }
+    },
+    "save_system_class": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "class",
+        "confirmed_reflected_properties",
+        "candidate_unconfirmed_strings",
+        "api_or_flag_tokens_not_confirmed_persisted_keys",
+        "slot_filenames_observed",
+        "clean_room_projection_fields"
+      ],
+      "properties": {
+        "class": { "const": "BCS_SystemSaveGame" },
+        "confirmed_reflected_properties": {
+          "const": [
+            { "name": "SaveDataVersion", "type": "IntProperty" },
+            { "name": "CultureName", "type": "StrProperty" }
+          ]
+        },
+        "candidate_unconfirmed_strings": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "api_or_flag_tokens_not_confirmed_persisted_keys": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "slot_filenames_observed": {
+          "type": "array",
+          "maxItems": 0
+        },
+        "clean_room_projection_fields": {
+          "const": ["language", "noLanguageSelect", "bootFlowPlayed", "lastWindowTitle"]
+        }
+      }
+    },
+    "window_title": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["localization_key", "exe_string_offsets", "status"],
+      "properties": {
+        "localization_key": { "const": "SYS_WINDOW_TITLE_010" },
+        "exe_string_offsets": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "LastWindowTitle",
+            "NoEOS_switch",
+            "BacchusBootWindowTitle",
+            "BacchusBoot",
+            "SYS_WINDOW_TITLE_010",
+            "SystemData"
+          ],
+          "properties": {
+            "LastWindowTitle": { "$ref": "#/$defs/address_list" },
+            "NoEOS_switch": { "$ref": "#/$defs/address_list" },
+            "BacchusBootWindowTitle": { "$ref": "#/$defs/address_list" },
+            "BacchusBoot": { "$ref": "#/$defs/address_list" },
+            "SYS_WINDOW_TITLE_010": { "$ref": "#/$defs/address_list" },
+            "SystemData": { "$ref": "#/$defs/address_list" }
+          }
+        },
+        "status": { "type": "string", "minLength": 1 }
+      }
+    },
+    "engine_media_notes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "plugin",
+        "default_log_category",
+        "logo_companions_carrying_electra_strings",
+        "runtime_decode_performed",
+        "ps4_recommendation"
+      ],
+      "properties": {
+        "plugin": { "const": "ElectraPlayer" },
+        "default_log_category": { "const": "LogElectraPlayer=warning" },
+        "logo_companions_carrying_electra_strings": { "const": 3 },
+        "runtime_decode_performed": { "const": false },
+        "ps4_recommendation": { "type": "string", "minLength": 1 }
+      }
+    },
+    "address_list": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^0x[0-9a-f]{7}$" }
     },
     "provenance": {
       "type": "object",
