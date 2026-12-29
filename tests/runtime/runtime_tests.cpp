@@ -1030,6 +1030,10 @@ int main(int argc, char** argv) {
   runAudioModeTests();
   const int audioFailures = g_failures - beforeAudio;
 
+  const int beforeAvRuntime = g_failures;
+  runAvRuntimeTests();
+  const int avRuntimeFailures = g_failures - beforeAvRuntime;
+
   std::ostringstream report;
   report << "r21_runtime_tests\n";
   report << "checks=" << g_checks << "\n";
@@ -1039,6 +1043,8 @@ int main(int argc, char** argv) {
   report << "fade_loop_error_failures=" << fadeFailures << "\n";
   report << "renderer_failures=" << rendererFailures << "\n";
   report << "audio_failures=" << audioFailures << "\n";
+  report << "av_runtime_failures=" << avRuntimeFailures << "\n";
+  report << "r25_av_runtime_session_hash=" << g_av_runtime_session_hash << "\n";
   report << "prepared_manifest_sha256="
          << "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
          << "\n";
