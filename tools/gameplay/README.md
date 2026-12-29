@@ -440,3 +440,33 @@ Output is byte-identical across runs: 1,358,834 bytes, SHA256
 `C01D12EA01316188477FBEA66C5810819DA440B4541FCD19596EE76FF21AF7A6`.
 `--quiet` suppresses the summary line; only `cooked_json` is read (no original
 binaries or media are copied into the repo).
+
+## Fam runtime manifest (task g04)
+
+- `build_fam_runtime_manifest.py` - stdlib-only deterministic reducer that
+  compacts b11's `analysis/gameplay/fam_animations.json` (3,031,301 bytes,
+  SHA-256 `6b9ea927331f8ab2d3c76c70967ef892369209ba677a7f75ad459c24ceb7226a`)
+  into `analysis/gameplay/fam_runtime_manifest.json` (schema
+  `dgps4.fam-runtime.v1`, 158,293 bytes, SHA-256
+  `a1c8515cfe046a0271bb4de83d63ae9793ff12520f11c49c01dac0f7cc854a96`).
+- Carries 72 animation DataAssets (62 d11 media-backed + 10 PaperFlipbook),
+  54 media sources, 30 flipbooks (764 frames), the
+  `CS_Battle_FamRule_CutIn` command-tree reconstruction (entry wait 0.33 s,
+  sound switch, fullscreen movie / in-scene cut-in branch, trailing
+  `FamTableLevel` check), 9 trick cut-in flipbooks, 19 skill items with their
+  `CutInCategory`, the `CT_MovieSource_Fam_V3` chooser rows as ordered DA lists,
+  and 20 explicit `gaps` entries for data that is absent or not decoded in the
+  cooked assets (Blueprint bytecode, curve keys, audio/movie payloads, ...).
+- Skill items with no `CutInCategory` property normalize to `"None"` (items
+  0005, 0010, 0018).
+
+```powershell
+python tools\gameplay\build_fam_runtime_manifest.py
+python tools\gameplay\build_fam_runtime_manifest.py --check
+```
+
+`--check` exits non-zero if the committed manifest is stale. The C++17 runtime
+consuming it lives in `src/gameplay/fam_manifest.cpp`,
+`src/gameplay/fam_runtime.{h,cpp}` (target `dg_fam_runtime`, alias
+`dg::gameplay::fam`) with host tests in `tests/test_fam_*.cpp`
+(`dg_fam_runtime_tests`).
