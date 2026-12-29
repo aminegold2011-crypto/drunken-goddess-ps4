@@ -1,8 +1,42 @@
 # Gameplay data tools
 
-## DataAsset census (task b02)
+## e08 — DataAsset / DataTable extraction to portable JSON
 
-## `data_asset_census.py`
+- `GameplayExtractor/` — .NET 10 console app (`net10.0`, `CUE4Parse`
+  `1.2.2.202612`) that scans all 3,651 `/Game/Bacchus` `.uasset` packages in
+  `C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Content\Paks`, generates
+  or reuses a `.usmap` mapping from the original shipping exe, canonicalizes
+  typed properties/DataTable rows/event scripts/audio/UI metadata and writes
+  `analysis/gameplay/extracted/` (required with `--clean`).
+- `run_extract.ps1` — one-shot build + clean extract + validate wrapper.
+  Parameters: `-OriginalDir`, `-OutDir` (default
+  `analysis/gameplay/extracted`), `-UsmapPath` (optional; generated in
+  `%TEMP%` when omitted), `-SkipValidate`.
+- `validate_extracted.py` — Python 3 standard-library validator for
+  `analysis/gameplay/extracted/` (11,778 checks: manifest hashes and sizes,
+  category/record counts, compact-JSON/bytes limits, canonical shapes, local
+  and external reference resolution, localization completeness and order,
+  known gameplay values, script/audio/UI invariants, undecodable report and
+  inventory). Exit code 0 on success.
+
+Full documentation of the extracted files, schemas, counts, canonicalization
+rules and undecodable report is in `analysis/gameplay/README.md`.
+
+```powershell
+# Build + regenerate analysis\gameplay\extracted\ + validate
+powershell -NoProfile -ExecutionPolicy Bypass -File tools\gameplay\run_extract.ps1
+
+# Validate an existing output directory only
+python tools\gameplay\validate_extracted.py --root analysis\gameplay\extracted
+```
+
+Requirements: .NET 10 SDK (verified with 11.0.101 targeting `net10.0`),
+network/NuGet restore for `CUE4Parse 1.2.2.202612`, original cache fetched with
+`python bin\ps4-fetch.py ensure`, and Python 3.10+. The generated `.usmap` and
+original game files stay outside the repo. A benign `MSB3246` warning is
+emitted for a native DLL bundled in CUE4Parse; the build has 0 errors.
+
+## b02 — `data_asset_census.py`
 
 Standalone, deterministic Python 3 census of every DataAsset / DataTable-like
 package under `/Game/Bacchus`, reading the shipped UE 5.8 IoStore containers
