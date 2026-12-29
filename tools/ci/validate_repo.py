@@ -1174,7 +1174,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         )
         if result.status == "FAIL":
             if result.output.strip():
-                _print_output_block(result.output)
+                _print_output_block(result.output, max_lines=120)
             else:
                 print("    | (no captured output)")
         elif ctx.verbose and result.output.strip():
