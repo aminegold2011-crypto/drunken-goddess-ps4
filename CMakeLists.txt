@@ -105,6 +105,8 @@ add_subdirectory(src/gameplay)
 # d05 2D UI text/glyph atlas; must come after src/render so dg_ui can link dg_render.
 add_subdirectory(src/ui)
 add_subdirectory(src/slice)
+# r28 runtime persistence service over dg_save/dg_platform/dg_boot_sequence.
+add_subdirectory(src/persistence)
 
 if(DG_BUILD_TESTS)
   add_subdirectory(tests)
@@ -117,6 +119,7 @@ if(DG_BUILD_TESTS)
   add_subdirectory(tests/text)
   add_subdirectory(tests/replay)
   add_subdirectory(tests/avsync)
+  add_subdirectory(tests/persistence)
 endif()
 
 message(STATUS "drunken_goddess ${PROJECT_VERSION}: cxx_std=${DG_CXX_STANDARD} target_ps4=${DG_TARGET_PS4} tests=${DG_BUILD_TESTS}")
