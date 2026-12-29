@@ -28,15 +28,18 @@ src/audio/
     cue_manifest.hpp    compact cue manifest data model + JSON/file loader
     cue_controller.hpp  SC/CS cue controller (BGM slots, SE pool, voice queue, ducking)
     ps4_audio_out_backend.hpp  Ps4AudioOutBackend, config, host S16 ring/fake device
+    ps4_audio_runtime.hpp      s11 production runtime: negotiation, command ring, clock, telemetry
   ps4_audio_out_backend/
-    ps4_audio_out.cpp        backend lifecycle + OpenOrbis sceAudioOut calls under __ORBIS__
-    ps4_audio_out_fake.cpp   host-only ring buffer and FakePs4AudioOutDevice
+    ps4_audio_out.cpp        backend lifecycle/thread + OpenOrbis sceAudioOut calls under __ORBIS__
+    ps4_audio_out_fake.cpp   host-only ring buffer and thread-safe blocking FakePs4AudioOutDevice
+    ps4_audio_runtime.cpp    s11 runtime: audio thread integration, commands, gain/mute, clock
   src/
     audio_types.cpp, audio_clip.cpp, audio_stream.cpp, mixer.cpp,
     wav_io.cpp, wav_backend.cpp, cue_manifest.cpp, cue_controller.cpp
-  tests/test_audio.cpp            mixer/WAV/backend host tests (11 tests, 147,751 checks)
-  tests/test_ps4_audio_out.cpp    host PS4 AudioOut backend tests (10 tests, 26,867 checks)
-  tests/test_cue_controller.cpp   cue manifest/controller tests (17 tests, 6,351 checks)
+  tests/test_audio.cpp                mixer/WAV/backend host tests (11 tests, 147,751 checks)
+  tests/test_ps4_audio_out.cpp        host PS4 AudioOut backend tests (10 tests, 26,867 checks)
+  tests/test_ps4_audio_runtime.cpp    host PS4 audio runtime tests (10 suites, 5,730 checks)
+  tests/test_cue_controller.cpp       cue manifest/controller tests (17 tests, 6,351 checks)
 
 data/audio/audio_cue_manifest.json   compact derived cue manifest (no media)
 ../../tools/audio/build_cue_manifest.py  deterministic manifest generator
@@ -44,16 +47,19 @@ data/audio/audio_cue_manifest.json   compact derived cue manifest (no media)
 
 CMake targets: static library `dg_audio` (alias `dg::audio`) and, when
 `DG_AUDIO_BUILD_TESTS=ON` (default), executables `dg_audio_tests`,
-`dg_ps4_audio_out_tests` (host builds only) and `dg_audio_cue_tests`, all
-registered with CTest. `dg_audio` is also built as part of the root project
-(`add_subdirectory(src/audio)`); `DG_BUILD_TESTS=ON` enables the tests there as
-well. On PS4/Orbis builds (`CMAKE_SYSTEM_NAME=Orbis`, `DG_TARGET_PS4`, or
-`DG_AUDIO_ENABLE_PS4=ON`) the target compiles the real `__ORBIS__` device path,
-defines `__ORBIS__=1` and `_DEFAULT_SOURCE=1` publicly, skips the host fake/tests,
-and links `SceAudioOut`/`SceUserService` (set
+`dg_ps4_audio_out_tests` and `dg_ps4_audio_runtime_tests` (host builds only) and
+`dg_audio_cue_tests`, all registered with CTest. `dg_audio` is also built as part
+of the root project (`add_subdirectory(src/audio)`); `DG_BUILD_TESTS=ON` enables
+the tests there as well. On PS4/Orbis builds (`CMAKE_SYSTEM_NAME=Orbis`,
+`DG_TARGET_PS4`, or `DG_AUDIO_ENABLE_PS4=ON`) the target compiles the real
+`__ORBIS__` device path with `POSITION_INDEPENDENT_CODE ON`, defines
+`__ORBIS__=1` and `_DEFAULT_SOURCE=1` publicly, skips the host fake/tests, and
+links `SceAudioOut`/`SceUserService` (set
 `OPENORBIS_INCLUDE_DIR`/`OPENORBIS_LIB_DIR`). See
 [`docs/audio/ps4_audio_out_backend.md`](../../docs/audio/ps4_audio_out_backend.md)
-for exact OpenOrbis header citations, commands and hardware-unknown items.
+for exact OpenOrbis header citations, commands and hardware-unknown items, and
+[`docs/audio/ps4_audio_runtime.md`](../../docs/audio/ps4_audio_runtime.md) for
+the s11 runtime, threading/lifetime rules, telemetry, clock and console checks.
 
 ## Build and test
 
@@ -77,7 +83,11 @@ build\audio-msvc\dg_audio_tests.exe --out-dir build\audio-msvc\test_output
 The test executables accept `--out-dir <dir>` (default `test_output`) and write
 generated WAV files there. `dg_ps4_audio_out_tests` needs no arguments and runs
 the deterministic PS4 fake backend suite (10 tests / 26,867 checks; default
-block 1024 frames S16 stereo, 256..2048 step 256 allowed). `dg_audio_cue_tests`
+block 1024 frames S16 stereo, 256..2048 step 256 allowed).
+`dg_ps4_audio_runtime_tests` needs no arguments and runs the threaded runtime
+mock suite (10 suites / 5,730 checks on g++ 14.2.0, Clang 20.1.8 and MSVC
+19.44.35230; `ctest` 4/4 targets pass on all three, 50× repeat runs 0 failures).
+`dg_audio_cue_tests`
 locates `data/audio/audio_cue_manifest.json` through the CMake-baked
 `DG_AUDIO_CUE_MANIFEST_PATH`, the `DG_AUDIO_CUE_MANIFEST_PATH` environment
 variable, or relative fallbacks (override with `--manifest <path>`; see
@@ -336,6 +346,54 @@ queue/promotion, automatic duck attack/release on fade-out stop, per-cue
 clipping/sine exactness, name helpers/provider utilities, and a minimal
 manifest plus JSON/schema/integrity rejection cases.
 
+## PS4 audio runtime (task s11)
+
+`dg::audio::Ps4AudioRuntime` (`include/dg/audio/ps4_audio_runtime.hpp`,
+`ps4_audio_out_backend/ps4_audio_runtime.cpp`) is the production PS4 output path
+built on the s02 backend. Full API, threading/lifetime rules, telemetry and
+console verification steps are in
+[`docs/audio/ps4_audio_runtime.md`](../../docs/audio/ps4_audio_runtime.md);
+highlights:
+
+- **Dedicated audio thread:** forces `useAudioThread=true`; on PS4 the thread
+  blocks in `sceAudioOutOutput(handle, block)` (one `nullptr` drain after join on
+  `stop()`). On host the same loop runs against the blocking `FakePs4AudioOutDevice`
+  (CV wait while the device ring is full, woken by `consumeFrames()` or
+  `stop()`); `hostBlockingOutput=false` exercises the BUSY/overrun path. The s02
+  default `useAudioThread=false` keeps `pumpBlock()` determinism for its tests.
+- **Sources:** `openWithMixer(spec, Mixer*)`, `openWithController(spec,
+  CueController*)`, or `openWithCallback(spec, fn, user)` for a future r20
+  audio-service render callback. All require `negotiatePs4AudioOutput(spec)` to
+  be `Exact` (48000 Hz stereo); mono/other rates report `ConversionRequired`,
+  malformed specs `Unsupported`. Mixer/CueController must be 48 kHz.
+- **Command transfer:** lock-free SPSC `Ps4AudioCommandRing` (256 entries;
+  `SetBusGain`, `SetBusMuted`, `StopAllVoices`, `Pause`, `Resume`, `Seek`),
+  drained at block start on the audio thread; invalid/full enqueues increment
+  `commandsDropped`. `CueController::setBusMuted/busMuted` was added so
+  `SetBusMuted` preserves stored gain/duck envelopes.
+- **Volume/mute:** software output gain (clamped `[0,4]`, finite) and atomic mute
+  applied after rendering (mute emits exact zero while source/clock keep
+  advancing), plus `setVolume(left, right)` delegating to hardware
+  `sceAudioOutSetVolume`. Pause emits silence blocks and freezes source/clock.
+- **Telemetry:** `Ps4AudioTelemetry` snapshots state, volumes, callbacks,
+  paused/rendered/submitted blocks/frames, device errors, drain, host-mock
+  underrun/overrun counters (0 on PS4; not exposed by `AudioOut.h`), command
+  queue counters and clock mirror.
+- **A/V clock:** seqlock snapshot `clockState()` (`mediaFrames`, `baseSeconds`
+  from queued `Seek`, `mediaTimeSeconds`, `submittedFrames`, `playing`), plus
+  `setClockObserver()` invoked once per non-paused block on the audio thread to
+  bridge into `dg::avsync::AudioMasterClock::onSamplesRendered(frames)`.
+- **Verified:** host mock suite `dg_ps4_audio_runtime_tests` (10 suites / 5,730
+  checks, 0 failures; g++ 14.2.0, Clang 20.1.8, MSVC 19.44.35230; CTest 4/4),
+  and PS4 cross-compile via OpenOrbis v0.5.4 CMake `Orbis` toolchain + manual
+  `ld.lld` PIE link importing only the six s02 `sce*` symbols. Not yet run on
+  PS4 hardware; blocking cadence, drain, volume concurrency, underrun visibility
+  and suspend/resume remain for console verification.
+- **r20 handoff:** r20 was still open/absent during s11; it should own one
+  runtime and use `openWithController` or `openWithCallback` (bus/stop commands
+  ignored in callback mode — r20 owns its state; pause/resume/seek, gain/mute,
+  clock, telemetry and hardware volume still apply).
+
 ## Not included / limitations
 
 - No audio decoder (Vorbis/Opus/ADPCM/etc.) is bundled. Streams supply decoded PCM;
@@ -343,12 +401,13 @@ manifest plus JSON/schema/integrity rejection cases.
 - Maximum two source channels; no surround, pitch-shift, filters, reverb, or
   per-bus pan. Linear interpolation only (no sinc resampler).
 - Mixer control calls are not lock-free; for the PS4 realtime thread, control writes
-  must be queued to the audio thread (see PS4 backend doc).
-- `Ps4AudioOutBackend` is compiled and host-tested against the deterministic fake,
-  and its `__ORBIS__` path was cross-compiled/linked against OpenOrbis v0.5.4
-  headers and stub libraries. It has not been run on PS4 hardware; blocking
-  behavior of `sceAudioOutOutput`, drain, volume and 1024-frame block timing remain
-  to be verified on console (see `docs/audio/ps4_audio_out_backend.md`).
+  must be queued to the audio thread (see PS4 runtime/backend docs).
+- `Ps4AudioOutBackend` and `Ps4AudioRuntime` are compiled and host-tested against
+  the deterministic fake, and their `__ORBIS__` paths were cross-compiled/linked
+  against OpenOrbis v0.5.4 headers and stub libraries. Neither has been run on PS4
+  hardware; blocking behavior of `sceAudioOutOutput`, drain, volume, thread
+  scheduling and block timing remain to be verified on console (see
+  `docs/audio/ps4_audio_runtime.md` and `docs/audio/ps4_audio_out_backend.md`).
 
 ## License / provenance
 
