@@ -385,6 +385,13 @@ For a scenario other than the placeholder states, prepare the same initial
 state stack and queue contents in both the recording and replaying machines,
 and keep the `InputBridge` and `InputConfig` identical.
 
+## Golden regression corpus and r11 shell adapter (r24)
+
+The committed golden corpus (`tests/replay/golden/manifest.json`), standalone
+`dg_regression_runner` CLI, verify/update contract and `ShellReplayAdapter`
+r11 hook are specified in
+[`docs/replay_regression_harness.md`](replay_regression_harness.md).
+
 ## Verification
 
 See `reports/tasks/r07.md` for exact build/test commands and counts. The

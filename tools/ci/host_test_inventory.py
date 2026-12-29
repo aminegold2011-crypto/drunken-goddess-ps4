@@ -85,6 +85,7 @@ REQUIRED_MODULE_TESTS: Dict[str, Tuple[str, ...]] = {
         "selftest.builtin_checks_pass",
         "telemetry.milestone_names_and_budgets",
         "telemetry.milestone_clock_and_format",
+        "telemetry.milestone_delta_matches_t_ms",
         "telemetry.frame_stats_and_percentiles",
         "telemetry.memory_counters_and_peaks",
         "telemetry.ring_buffer_rollover",
@@ -93,6 +94,10 @@ REQUIRED_MODULE_TESTS: Dict[str, Tuple[str, ...]] = {
         "telemetry.thread_safety",
         "telemetry.fatal_handler_and_flush",
         "telemetry.default_path_and_summary",
+        "app_telemetry.initialize_attaches_logger_and_echo",
+        "app_telemetry.disabled_is_noop",
+        "app_telemetry.fatal_handler_conflict_and_crash_record",
+        "app_telemetry.frame_memory_and_log_forwarders",
         "dg_tests.all",
         "executable.version",
         "executable.help",
@@ -101,6 +106,7 @@ REQUIRED_MODULE_TESTS: Dict[str, Tuple[str, ...]] = {
         "executable.unknown_option",
         "executable.telemetry_demo",
         "executable.telemetry_verify",
+        "executable.headless_telemetry_verify",
     ),
     "boot": (
         "dg_core_state_tests",
@@ -143,6 +149,9 @@ REQUIRED_MODULE_TESTS: Dict[str, Tuple[str, ...]] = {
     "replay": (
         "dg_replay_tests",
         "dg_replay_cli_e2e",
+        "dg_regression_tests",
+        "dg_regression_runner_verify",
+        "dg_regression_cli_e2e",
     ),
     "avsync": ("dg_avsync_tests",),
     "runtime": (
