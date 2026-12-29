@@ -1,5 +1,6 @@
 #include "src/text/loc_formatter.h"
 
+#include <algorithm>
 #include <cstddef>
 
 namespace dg::text {
@@ -151,6 +152,92 @@ FormatResult format_text(std::string_view pattern, const FormatArgs& args,
     result.text.push_back(c);
     ++pos;
   }
+  result.ok = result.errors.empty();
+  return result;
+}
+
+PlaceholderScan scan_placeholders(std::string_view pattern) {
+  PlaceholderScan result;
+  size_t pos = 0;
+  while (pos < pattern.size()) {
+    const char c = pattern[pos];
+    if (c == '{') {
+      if (pos + 1 < pattern.size() && pattern[pos + 1] == '{') {
+        pos += 2;
+        continue;
+      }
+      size_t close = pos + 1;
+      while (close < pattern.size() && pattern[close] != '}' &&
+             pattern[close] != '{') {
+        ++close;
+      }
+      if (close >= pattern.size() || pattern[close] == '{') {
+        result.errors.push_back(
+            "unclosed or nested placeholder starting at byte offset " +
+            std::to_string(pos));
+        ++pos;
+        continue;
+      }
+      const std::string inner = trim_spaces_tabs(
+          pattern.substr(pos + 1, close - pos - 1));
+      if (inner.empty()) {
+        result.errors.push_back("empty placeholder at byte offset " +
+                                std::to_string(pos));
+        pos = close + 1;
+        continue;
+      }
+      bool all_digits = true;
+      for (char ch : inner) {
+        if (!is_ascii_digit(ch)) {
+          all_digits = false;
+          break;
+        }
+      }
+      if (all_digits) {
+        const bool canonical =
+            inner == "0" || (!inner.empty() && inner[0] != '0');
+        if (!canonical) {
+          result.errors.push_back("invalid positional placeholder {" + inner +
+                                  "} at byte offset " + std::to_string(pos));
+        } else {
+          result.placeholders.push_back("{" + inner + "}");
+          ++result.occurrences;
+        }
+        pos = close + 1;
+        continue;
+      }
+      bool valid_name = is_name_start(inner[0]);
+      for (size_t i = 1; valid_name && i < inner.size(); ++i) {
+        if (!is_name_char(inner[i])) {
+          valid_name = false;
+        }
+      }
+      if (!valid_name) {
+        result.errors.push_back("invalid placeholder name {" + inner +
+                                "} at byte offset " + std::to_string(pos));
+      } else {
+        result.placeholders.push_back("{" + inner + "}");
+        ++result.occurrences;
+      }
+      pos = close + 1;
+      continue;
+    }
+    if (c == '}') {
+      if (pos + 1 < pattern.size() && pattern[pos + 1] == '}') {
+        pos += 2;
+        continue;
+      }
+      result.errors.push_back("unmatched '}' at byte offset " +
+                              std::to_string(pos));
+      ++pos;
+      continue;
+    }
+    ++pos;
+  }
+  std::sort(result.placeholders.begin(), result.placeholders.end());
+  result.placeholders.erase(
+      std::unique(result.placeholders.begin(), result.placeholders.end()),
+      result.placeholders.end());
   result.ok = result.errors.empty();
   return result;
 }

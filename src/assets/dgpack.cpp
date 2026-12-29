@@ -83,6 +83,14 @@ const char* error_code_name(ErrorCode code) noexcept {
     case ErrorCode::SizeMismatch: return "size_mismatch";
     case ErrorCode::DecompressFailed: return "decompress_failed";
     case ErrorCode::NotFound: return "not_found";
+    case ErrorCode::ManifestParseFailed: return "manifest_parse_failed";
+    case ErrorCode::ManifestInvalid: return "manifest_invalid";
+    case ErrorCode::PackCatalogMismatch: return "pack_catalog_mismatch";
+    case ErrorCode::PackUnavailable: return "pack_unavailable";
+    case ErrorCode::TypeMismatch: return "type_mismatch";
+    case ErrorCode::DependencyFailed: return "dependency_failed";
+    case ErrorCode::StreamEntry: return "stream_entry";
+    case ErrorCode::CacheLimitExceeded: return "cache_limit_exceeded";
   }
   return "unknown";
 }

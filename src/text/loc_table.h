@@ -2,6 +2,8 @@
 //
 // See docs/text/localization.md for the full schema. In short:
 //   JSON (format "dg-loc", version 1): metadata + entries{key:{lang:text|null}}
+//   Compact JSON (format "dg-loc-compact", version 1): string pool + entries
+//         aligned to the declared language order (-1 means missing).
 //   CSV : header row "key,<lang>,<lang>..." followed by rows; empty cell means
 //         the translation is absent (use JSON if an empty string is needed).
 #pragma once
@@ -102,15 +104,20 @@ class LocTable {
   // Canonical JSON table ("dg-loc" v1). Throws LocError / JsonParseError.
   static LocTable parse_json(std::string_view text,
                              const std::string& source_name = "<json>");
+  // Compact pooled JSON table ("dg-loc-compact" v1).
+  static LocTable parse_compact_json(
+      std::string_view text, const std::string& source_name = "<json>");
   // Wide CSV table. Throws LocError on malformed input. Empty cells mean the
   // language is absent for that key.
   static LocTable parse_csv(std::string_view text,
                             std::string_view default_language = "en",
                             const std::string& source_name = "<csv>");
   static LocTable load_json_file(const std::string& path);
+  static LocTable load_compact_json_file(const std::string& path);
   static LocTable load_csv_file(const std::string& path,
                                 std::string_view default_language = "en");
-  // Dispatches on ".csv" (case-insensitive) vs everything else as JSON.
+  // Dispatches on ".csv" (case-insensitive) vs everything else as canonical
+  // dg-loc JSON. Use load_compact_json_file for dg-loc-compact tables.
   static LocTable load_file(const std::string& path,
                             std::string_view default_language = "en");
 
@@ -118,6 +125,9 @@ class LocTable {
   // Deterministic canonical JSON (UTF-8, sorted keys/languages, 2-space
   // indent, trailing newline). Preserves present empty strings.
   std::string to_json() const;
+  // Deterministic compact pooled JSON ("dg-loc-compact" v1), byte-compatible
+  // with tools/text/loc_compile.py. Preserves present empty strings.
+  std::string to_compact_json() const;
   // Deterministic wide CSV with default language as the first data column.
   // NOTE: present empty-string translations serialise as empty cells and will
   // reload as missing; use JSON when empty-string values matter.

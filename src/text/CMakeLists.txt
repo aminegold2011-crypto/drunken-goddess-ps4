@@ -11,6 +11,7 @@ add_library(dg_text STATIC
   loc_language.cpp
   loc_table.cpp
   loc_formatter.cpp
+  loc_validation.cpp
   line_wrap.cpp
   loc_runtime.cpp
 )
