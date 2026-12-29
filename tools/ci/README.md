@@ -60,6 +60,9 @@ check failed, `2` for an invalid `--root`.
 
 | Check | Command / coverage |
 | --- | --- |
+| `asset-pipeline-gate` | `python tools/assets/check_asset_pipeline.py [--no-cpp]`: committed `dg.asset-fragment/1` / `dg.asset-manifest/1` metadata (schema, canonical paths, per-type `meta`, alignment/codec/storage/stream/deps policy), deterministic two-build comparison for runtime-generated all-types stand-ins + committed `tests/fixtures/manifest_builder/` fixtures (byte-identical manifests/packs/loose files, `--verify`, validator, independent budget/pack-index checks, deterministic repack), C++ `dgpack_probe` vs Python reader cross-check (`--no-cpp` / SKIPs without cmake/C++ toolchain), and offline x-task compiler selftests (`tests/assets/test_convert_*.py`, `tools/assets/selftest_*.py` / `*_selftest.py`). |
+| `asset-pipeline-unittest` | `python tests/assets/test_check_asset_pipeline.py -v` (gate metadata/policy unit tests) |
+| `build-manifest-unittest` | `python tests/assets/test_build_manifest.py -v` (18 synthetic builder/validator tests) |
 | `dgpack-unittest` | `python tools/assets/test_dgpack.py --fixture-dir tests/fixtures/dgpack` |
 | `dgpack-fixture-check` | `python tools/assets/make_fixture.py --check tests/fixtures/dgpack` |
 | `dgpack-verify-fixture` | `python tools/assets/dgpack.py verify tests/fixtures/dgpack/sample.dgpack` |
@@ -97,7 +100,7 @@ report `[SKIP]`. `--quick` skips them. Build trees live in the ignored
 
 | Check | Build / test target | Coverage |
 | --- | --- | --- |
-| `cpp-top-level-tests` | root `CMakeLists.txt`: configure + build + `ctest` | 31 CTest entries: core/state (d01/d08), platform (d02), dgpack (d03), renderer (d04) |
+| `cpp-top-level-tests` | root `CMakeLists.txt`: configure + build + `ctest` | 88 CTest entries (incl. `dgpack_cpp_probe_fixture`): core/state (d01/d08), platform (d02), dgpack (d03), renderer (d04), audio/video/input/save/ui/slice/gameplay |
 | `cpp-audio-tests` | `src/audio`: configure + build + `ctest` | d06 mixer/WAV host tests (1 CTest, 11 internal tests) |
 | `cpp-video-tests` | `tests/video`: configure + build + `ctest` | d11 DGFV codec host tests (1 CTest, 1118 checks) |
 | `cpp-save-tests` | `tools/save/run_host_tests.py --build-dir ... --config Release` | d09 persistence tests (1 CTest + direct run, 19 tests / 514 checks) |
@@ -135,7 +138,10 @@ with the pinned `actions/checkout` commit, creates a temporary venv with PyYAML
 so `workflow-validator` runs, and executes `tools/ci/validate_repo.py`. On Linux
 the Windows PowerShell checks are reported as `[SKIP]`, and checks that need
 `C:\dgps4-cache\original` are reported as `[SKIP]`; all static, Python and native
-C++ checks run.
+C++ checks run. `.github/workflows/build-host.yml` also runs
+`tools/assets/check_asset_pipeline.py` directly in both the Linux GCC and
+Windows MSVC jobs, so the asset pipeline gate is exercised even when only
+`build-host` is dispatched.
 
 ## Adding a check
 

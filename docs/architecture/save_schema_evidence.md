@@ -1,14 +1,22 @@
-# b08 evidence-mapped save/settings schema (task r04)
+# b08 evidence-mapped save/settings schema (task r04, extended by b20)
 
-Status: implemented in `src/save/` and host-tested (task **r04**). This document
-maps every clean-room save/settings field and persistence behavior added in r04
-to task **b08**'s original-build evidence and marks what remains unresolved.
+Status: implemented in `src/save/` and host-tested (task **r04**; extended by
+task **b20** runtime-token resolution). This document maps every clean-room
+save/settings field and persistence behavior added in r04/b20 to task **b08**'s
+original-build evidence and marks what remains unresolved. Task b20 adds native
+usmap reflection for `BCS_SaveGame` (46 own UPROPERTYs), `BCS_SearchSaveState`
+(12) and related owner classes, resolves all 39 b08 transient/runtime tokens
+(17 required, 22 not required, 0 unknown) and extends `ProfileSave` to schema v2
+with 8 new fields and a deterministic v1->v2 migration.
 
 **Non-compatibility statement:** the DGRS envelope, JSON payloads, field types,
 ranges, defaults, file layout and legacy migration below are clean-room
 choices. They are **not** compatible with the original Windows UE5 save or
 `GameUserSettings.ini` files, and no PS4 hardware execution has been verified.
-b08 itself states it did not decode native UPROPERTY offsets, types or defaults.
+b08 itself did not decode native UPROPERTY offsets, types or defaults; b20's
+shipping-exe usmap reflection resolved reflected property names/types for the
+save classes (and related owners), but not native UPROPERTY offsets, runtime
+defaults or function bodies.
 
 ## 0. Evidence source
 
@@ -29,6 +37,24 @@ b08 itself states it did not decode native UPROPERTY offsets, types or defaults.
 - Offsets below are b08's file-offset evidence tokens (exe = ASCII, exe(w) =
   UTF-16LE wide string) from `save_schema.json`; `DefaultGame.ini:NNN` /
   `DefaultEngine.ini:NNN` are lines in the pak-extracted configs.
+- Task b20 evidence (this task):
+  - `analysis/gameplay/b20_token_evidence.json` — full 39-token evidence:
+    classification, native usmap owners/types, Blueprint kismet / event-script /
+    state-machine / data-asset consumer evidence, shipping-exe offsets and
+    schema/migration impact.
+  - `tools/gameplay/verify_b20_token_evidence.py` — deterministic cross-check
+    of the evidence JSON, `save_schema.json` addendum, docs, exe offsets and an
+    optional StateProbe `--dump-mappings` dump (11 classes, 11,593 types /
+    2,079 enums in the dump header).
+  - b20 resolution counts: **39 total — 17 required, 22 not required, 0
+    unknown**. The 17 required are 7 direct `BCS_SaveGame` properties + 10
+    runtime mirrors; 8 tokens are covered by existing r04 fields and 9 tokens
+    map to 8 new `ProfileSave` v2 fields (the two `LevelWinCount` tokens share
+    `levelWinCount`).
+  - Offset correction found while re-checking b08 exe offsets: b08 listed
+    `0x78fe4b0` as a second offset for `bChooseBorderlessResolution`, but the
+    bytes at `0x78fe4b0` are the neighbor ASCII string `RunQualityBenchmark`;
+    the token occurs once, at `0x78fe100` (47 valid token offsets total).
 
 ---
 
@@ -43,7 +69,7 @@ b08 itself states it did not decode native UPROPERTY offsets, types or defaults.
 | Backup rotation | On save, a valid previous primary is copied to `<path>.bak`; corrupt/newer primary never overwrites good backup | `atomic_write_procedure` step 3 ("rename current file to .bak or rotate one backup") | Implemented as copy-to-`.bak` before atomic replace, matching d09 `SaveStore`. |
 | Recovery / quarantine | primary missing+copied backup -> `RecoveredFromBackup` and primary rewritten; corrupt primary -> `.corrupt`; corrupt backup -> `.bak.corrupt`; both bad -> `DefaultsAfterCorruption` defaults | `atomic_write_procedure` step 5 ("if primary fails, load .bak and report recovery") | Implemented. |
 | Newer version handling | envelope version > 1 or payload `schemaVersion` > supported -> `UnsupportedVersion`/`UnsupportedNewerVersion`, files left byte-identical and never quarantined | `migration_policy`: "Unknown newer version: refuse to overwrite, surface error and keep backup" | Implemented and tested for primary and backup. |
-| Older payload migration | `DgrsCodec::decode` applies registered `N -> N+1` hooks after checksum verification, then validates | `migration_policy`: "Older SaveDataVersion: migrate through deterministic pure functions tested on host" | Implemented for settings v1->v2; gameplay schemas start at v1 with no migrations yet. |
+| Older payload migration | `DgrsCodec::decode` applies registered `N -> N+1` hooks after checksum verification, then validates | `migration_policy`: "Older SaveDataVersion: migrate through deterministic pure functions tested on host" | Implemented for settings v1->v2 and `ProfileSave` v1->v2 (b20, `migrate_profile_v1_to_v2`); `ChallengeSave`, `SystemSave`, `AchievementsSave` remain at v1 with no migrations yet. |
 | Missing fields | Missing keys take documented defaults; unknown keys ignored | `migration_policy`: missing fields take documented defaults | Implemented for all schemas. |
 | Defensive caps | collections/strings/numbers bounded on validate and sanitize; max payload 64 MiB; read cap 4 MiB | `platform_adaptations`: "Cap saved collections ... defensively on load" | Caps are clean-room **guesses**: 1024 ID entries, 256 assignments, 256 key mappings, 256 achievement records, 512 stat records, ID 1..64 chars, text 128, timestamp 64, window title 256, counters 0..1e9. |
 | PS4 root `/data/DGR-PS4` | `kPs4DgrsSaveRoot`; `dgrs_save_paths_for(SavePlatform::PS4)` and compiled PS4 branch of `default_dgrs_save_paths()` | `ps4_storage_plan.root` = `/data/DGR-PS4` and `root_notes` (confirm on hardware; never use Windows Saved/) | **Proposed, not verified on PS4 hardware.** Env `DG_SAVE_DIR` overrides. |
@@ -151,103 +177,139 @@ hook (without rewriting on load, matching d09 migration semantics).
 
 ## 3. Gameplay schemas
 
-All gameplay schemas start at `schemaVersion = 1`; codecs have no migration
-hooks yet. IDs are modeled as canonical string tokens (printable, 1..64 chars)
-because b08's hypothesized native ID types (`int32` vs `FName`) are unresolved;
-on read a JSON integer ID is accepted and normalized to its decimal string.
-Collections are capped and deduplicated on sanitize (lists) where noted. Unknown
-JSON keys are ignored; missing keys take defaults (empty collections, zero
-integers, `false` booleans, empty strings).
+`ProfileSave` is at `schemaVersion = 2` (task b20) with a registered
+deterministic `1 -> 2` migration (`migrate_profile_v1_to_v2` in
+`src/save/src/gameplay.cpp`): parse the v1 payload (8 new fields optional),
+emit the v2 JSON shape with documented defaults (`0`, `{}`, `false`) and
+preserve all existing fields; an invalid v1 payload fails with
+`MigrationFailed`. `ChallengeSave`, `SystemSave` and `AchievementsSave` remain
+at `schemaVersion = 1` with no migration hooks.
+
+Task b20 usmap reflection resolved the native ID/container types used by
+`BCS_SaveGame`: ID lists are `ArrayProperty<IntProperty>` or
+`ArrayProperty<NameProperty>`, maps are `MapProperty<IntProperty,IntProperty>`
+or `MapProperty<NameProperty,IntProperty>`. Clean-room JSON still models IDs as
+canonical string tokens (printable, 1..64 chars) and accepts JSON integer IDs
+on read, normalizing them to decimal strings. Lists dedupe and drop invalid
+entries on sanitize; maps cap at 1024 keys, assignment arrays at 256 items,
+achievements at 256 records / 512 stats, counters 0..1e9. Unknown JSON keys
+are ignored; missing keys take defaults (empty collections, zero integers,
+`false` booleans, empty strings).
 
 ### 3.1 `ProfileSave` (`save/profile.sav`)
 
 Replaces Normal-mode `BCS_SaveGame` (`NormalSaveData`) + embedded
 `BCS_SearchSaveState` per `ps4_storage_plan.field_mapping_summary`. Class
 evidence: UClass wide `0x78e4220`, reflection `0x79196e8`; normal/challenge
-tokens exe `0x78f8a00`, `0x78f8a20`; `ClearRound -> ClearRoundIndex` redirect
-`DefaultEngine.ini:146`. `SaveDataVersion` (exe `0x78e0680`, int32 hypothesized)
-is represented by top-level JSON `schemaVersion = 1`. The 4 challenge-target
-fields are stored only in `ChallengeSave` (not duplicated in profile; b08's plan
-allowed shared/duplicate fields "as needed" — clean-room choice: no duplication).
+tokens exe `0x78f8a00`, exe `0x78f8a20`; `ClearRound -> ClearRoundIndex` redirect
+`DefaultEngine.ini:146`. b20 usmap reflection confirms `BCS_SaveGame` has 46 own
+UPROPERTYs: all 33 b08 field names plus 13 (`GameLevel`, `LevelWinCount`,
+`SkillItemRanks`, `SeenSkillRanks`, `bFamInRoom`, `bFamRoomMorningTalkPending`,
+`bHasWonAgainstFam`, `bBarDrinkBonusPending`, and 5 out-of-scope:
+`AlcoholMax`, `PersistentAlcoholMaxBonus`, `LP`, `InitialActiveTrickCount`,
+`Difficulty`). `SaveDataVersion` (exe `0x78e0680`, native `IntProperty`) is
+represented by top-level JSON `schemaVersion = 2` for profile (v1 files migrate
+through `migrate_profile_v1_to_v2`). The 4 challenge-target fields are stored
+only in `ChallengeSave` (not duplicated in profile; b08's plan allowed
+shared/duplicate fields "as needed" - clean-room choice: no duplication).
 
-| b08 field | Clean-room JSON key | b08 evidence | b08 class | Native type hypothesis | Clean-room JSON type / default / rule | Gap |
+| b08/b20 field | Clean-room JSON key | Evidence | Class | Native type (b20 usmap / b08 hyp.) | Clean-room JSON type / default / rule | Gap |
 |---|---|---|---|---|---|---|
-| `SaveDataVersion` | `schemaVersion` (injected by codec) | exe `0x78e0680` | confirmed | int32 (hyp.) | int = 1 | Version semantics/native value unresolved. |
-| `LastSavedTime` | `lastSavedTime` | exe `0x78e1ec8`, `0x78fd5c0`; `GetLastSavedTime` | confirmed | FDateTime/int64 ticks (hyp.) | string, printable <=64, default `""` | **Format guessed** (string timestamp, e.g. UTC ISO-8601); native representation unresolved. |
-| `ClearRoundIndex` | `clearRoundIndex` | exe `0x78e0748`; `DefaultEngine.ini:146` redirect | confirmed | int32 (hyp.) | int [0, 1e9], default 0 | Native type hypothesized. |
-| `UnlockedDrinkIDs` | `unlockedDrinkIDs` | exe `0x78e0e70` | confirmed | TArray<int32> or TSet<int32> (hyp.) | array of ID tokens, max 1024, deduped; default `[]` | Native container/int IDs unresolved (**guessed** string tokens). |
-| `CurrentSkillItemIDs` | `currentSkillItemIDs` | exe `0x78e0e88` | confirmed | TArray<int32> (hyp.) | array of ID tokens; default `[]` | as above |
-| `AchievedEndingIDs` | `achievedEndingIDs` | exe `0x78e1088` | confirmed | TArray<int32>/TSet<int32> (hyp.) | array of ID tokens; default `[]` | as above |
-| `EndingIDsReachedThisRun` | `endingIDsReachedThisRun` | exe `0x78e10a0` | confirmed | TArray<int32> (hyp.) | array of ID tokens; default `[]` | as above |
-| `AcquiredTipIDs` | `acquiredTipIDs` | exe `0x78e14c0` | confirmed | TArray<int32>/TSet<int32> (hyp.) | array of ID tokens; default `[]` | as above |
-| `ReadTipIDs` | `readTipIDs` | exe `0x78e1518` | confirmed | TArray<int32>/TSet<int32> (hyp.) | array of ID tokens; default `[]` | as above |
-| `SeenPaintingIDs` | `seenPaintingIDs` | exe `0x78e15c0` | confirmed | TArray<int32>/TSet<int32> (hyp.) | array of ID tokens; default `[]` | as above |
-| `OwnedKeyItemIDs` | `ownedKeyItemIDs` | exe `0x78e1fd8` | confirmed | TArray<int32> (hyp.) | array of ID tokens; default `[]` | as above |
-| `EverAcquiredKeyItemIDs` | `everAcquiredKeyItemIDs` | exe `0x78e2090` | confirmed | TArray<int32>/TSet<int32> (hyp.) | array of ID tokens; default `[]` | as above |
-| `PendingNextRoundSoulIDs` | `pendingNextRoundSoulIDs` | exe `0x78e2138` | confirmed | TArray<int32> (hyp.) | array of ID tokens; default `[]` | as above |
-| `RecentAcquiredSoulIDs` | `recentAcquiredSoulIDs` | exe `0x78e21e0` | confirmed | TArray<int32> (hyp.) | array of ID tokens; default `[]` | as above |
-| `AcquiredSoulCounts` | `acquiredSoulCounts` | exe `0x78e1ef0`, `0x78e1f30` | confirmed | TMap<key,int32> (hyp.) | object token -> int [0, 1e9], max 1024 keys; default `{}` | Key type/hypothesized map unresolved. |
-| `EachRoundWinCounts` | `eachRoundWinCounts` | exe `0x78e0de0`, `0x78e0df8` | confirmed | TMap<key,int32> (hyp.) | object token -> int [0, 1e9], max 1024 keys; default `{}` | as above |
-| `SearchState` | `search` | exe `0x78e22d8`, `0x78dda30`; struct wide `0x78ddb30`/`0x78dda30` | confirmed name; embedded struct hypothesized | `BCS_SearchSaveState` struct (hyp.) | object (see 3.2); default all-zero/empty | Field list confirmed by cluster; see 3.2 for unresolved member types. |
-| `bHasSeenFamRuleSuggest` | `bHasSeenFamRuleSuggest` | exe `0x78e11b0` | confirmed | bool | bool, default false | - |
-| `bHasSeenDrinkDeckHelp` | `bHasSeenDrinkDeckHelp` | exe `0x78e1248` | confirmed | bool | bool, default false | - |
-| `bHasSeenFirstPlayHelp` | `bHasSeenFirstPlayHelp` | exe `0x78e12d0` | confirmed | bool | bool, default false | - |
-| `bHasSeenLevelHelp` | `bHasSeenLevelHelp` | exe `0x78e1320` | confirmed | bool | bool, default false | - |
-| `bHasSeenFamTrickHelp` | `bHasSeenFamTrickHelp` | exe `0x78e13b8` | confirmed | bool | bool, default false | - |
-| `bHasAcquiredRabbitMemo` | `bHasAcquiredRabbitMemo` | exe `0x78e1460` | confirmed | bool | bool, default false | - |
-| `bHasPressedChallengeButton` | `bHasPressedChallengeButton` | exe `0x78e16d8` | confirmed | bool | bool, default false | - |
-| `OneNightCount` | `oneNightCount` | exe `0x78e17e8` | confirmed | int32 (hyp.) | int [0, 1e9], default 0 | Native type hypothesized. |
-| `Coins` | `coins` | exe `0x78e19e8` | confirmed | int32 (hyp.) | int [0, 1e9], default 0 | as above |
-| `PlayerLevel` | `playerLevel` | exe `0x78e1ba0` | confirmed | int32 (hyp.) | int [0, 1e9], default 0 | as above |
-| `TotalXP` | `totalXP` | exe `0x78e1c00` | confirmed | int32 (hyp.) | int [0, 1e9], default 0 | as above |
-| `RunAlcoholConsumed` | `runAlcoholConsumed` | exe `0x78e1d48` | confirmed | int32/float (hyp.) | number [0, 1e9], default 0.0 | **Type unresolved** (int vs float); double chosen, range guessed. |
+| `SaveDataVersion` | `schemaVersion` (injected by codec) | exe `0x78e0680` | confirmed | `IntProperty` | int = 2 (profile schema v2) | Native type resolved by b20; version semantics/native value still unresolved. |
+| `LastSavedTime` | `lastSavedTime` | exe `0x78e1ec8`, `0x78fd5c0`; `GetLastSavedTime` | confirmed | `StructProperty<DateTime>` | string, printable <=64, default `""` | Native type resolved by b20; clean-room string format is a guessed choice separate from native DateTime. |
+| `ClearRoundIndex` | `clearRoundIndex` | exe `0x78e0748`; `DefaultEngine.ini:146` redirect | confirmed | `IntProperty` | int [0, 1e9], default 0 | Native type resolved by b20; offset/default unresolved. |
+| `UnlockedDrinkIDs` | `unlockedDrinkIDs` | exe `0x78e0e70` | confirmed | `ArrayProperty inner=IntProperty` | array of ID tokens, max 1024, deduped; default `[]` | Native container/int types resolved by b20; clean-room canonical string ID tokens remain. |
+| `CurrentSkillItemIDs` | `currentSkillItemIDs` | exe `0x78e0e88` | confirmed | `ArrayProperty inner=IntProperty` | array of ID tokens; default `[]` | as above |
+| `AchievedEndingIDs` | `achievedEndingIDs` | exe `0x78e1088` | confirmed | `ArrayProperty inner=IntProperty` | array of ID tokens; default `[]` | as above |
+| `EndingIDsReachedThisRun` | `endingIDsReachedThisRun` | exe `0x78e10a0` | confirmed | `ArrayProperty inner=IntProperty` | array of ID tokens; default `[]` | as above |
+| `AcquiredTipIDs` | `acquiredTipIDs` | exe `0x78e14c0` | confirmed | `ArrayProperty inner=NameProperty` | array of ID tokens; default `[]` | Native type resolved as FName elements by b20; string tokens remain. |
+| `ReadTipIDs` | `readTipIDs` | exe `0x78e1518` | confirmed | `ArrayProperty inner=NameProperty` | array of ID tokens; default `[]` | as above |
+| `SeenPaintingIDs` | `seenPaintingIDs` | exe `0x78e15c0` | confirmed | `ArrayProperty inner=NameProperty` | array of ID tokens; default `[]` | as above |
+| `OwnedKeyItemIDs` | `ownedKeyItemIDs` | exe `0x78e1fd8` | confirmed | `ArrayProperty inner=NameProperty` | array of ID tokens; default `[]` | as above |
+| `EverAcquiredKeyItemIDs` | `everAcquiredKeyItemIDs` | exe `0x78e2090` | confirmed | `ArrayProperty inner=NameProperty` | array of ID tokens; default `[]` | as above |
+| `PendingNextRoundSoulIDs` | `pendingNextRoundSoulIDs` | exe `0x78e2138` | confirmed | `ArrayProperty inner=NameProperty` | array of ID tokens; default `[]` | as above |
+| `RecentAcquiredSoulIDs` | `recentAcquiredSoulIDs` | exe `0x78e21e0` | confirmed | `ArrayProperty inner=NameProperty` | array of ID tokens; default `[]` | as above |
+| `AcquiredSoulCounts` | `acquiredSoulCounts` | exe `0x78e1ef0`, `0x78e1f30` | confirmed | `MapProperty inner=NameProperty value=IntProperty` | object token -> int [0, 1e9], max 1024 keys; default `{}` | Native key/value types resolved by b20; decimal string keys remain. |
+| `EachRoundWinCounts` | `eachRoundWinCounts` | exe `0x78e0de0`, `0x78e0df8` | confirmed | `MapProperty inner=IntProperty value=IntProperty` | object token -> int [0, 1e9], max 1024 keys; default `{}` | as above |
+| `SearchState` | `search` | exe `0x78e22d8`, `0x78dda30`; struct wide `0x78ddb30`/`0x78dda30` | confirmed | `StructProperty<BCS_SearchSaveState>` | object (see 3.2); default all-zero/empty | Native struct resolved by b20; see 3.2 for reflected members and discrepancies. |
+| `bHasSeenFamRuleSuggest` | `bHasSeenFamRuleSuggest` | exe `0x78e11b0` | confirmed | `BoolProperty` | bool, default false | Native type resolved by b20. |
+| `bHasSeenDrinkDeckHelp` | `bHasSeenDrinkDeckHelp` | exe `0x78e1248` | confirmed | `BoolProperty` | bool, default false | as above |
+| `bHasSeenFirstPlayHelp` | `bHasSeenFirstPlayHelp` | exe `0x78e12d0` | confirmed | `BoolProperty` | bool, default false | as above |
+| `bHasSeenLevelHelp` | `bHasSeenLevelHelp` | exe `0x78e1320` | confirmed | `BoolProperty` | bool, default false | as above |
+| `bHasSeenFamTrickHelp` | `bHasSeenFamTrickHelp` | exe `0x78e13b8` | confirmed | `BoolProperty` | bool, default false | as above |
+| `bHasAcquiredRabbitMemo` | `bHasAcquiredRabbitMemo` | exe `0x78e1460` | confirmed | `BoolProperty` | bool, default false | as above |
+| `bHasPressedChallengeButton` | `bHasPressedChallengeButton` | exe `0x78e16d8` | confirmed | `BoolProperty` | bool, default false | as above |
+| `OneNightCount` | `oneNightCount` | exe `0x78e17e8` | confirmed | `IntProperty` | int [0, 1e9], default 0 | Native type resolved by b20; offset/default unresolved. |
+| `Coins` | `coins` | exe `0x78e19e8` | confirmed | `IntProperty` | int [0, 1e9], default 0 | as above |
+| `PlayerLevel` | `playerLevel` | exe `0x78e1ba0` | confirmed | `IntProperty` | int [0, 1e9], default 0 | as above |
+| `TotalXP` | `totalXP` | exe `0x78e1c00` | confirmed | `IntProperty` | int [0, 1e9], default 0 | as above |
+| `RunAlcoholConsumed` | `runAlcoholConsumed` | exe `0x78e1d48` | confirmed | `IntProperty` | number [0, 1e9], default 0.0 | Native type resolved as IntProperty by b20; r04 keeps JSON number/double for flexibility (alignment follow-up); offset/default unresolved. |
+| `GameLevel` (b20) | `gameLevel` | b20 usmap `BCS_SaveGame.GameLevel`; runtime mirror token `CurrentGameLevel` | confirmed (b20 reflection) | `IntProperty` | int [0, 1e9], default 0; v1->v2 default | New in schema v2; native offset/default unresolved. |
+| `LevelWinCount` (b20) | `levelWinCount` | b20 usmap `BCS_SaveGame.LevelWinCount`; tokens `LevelWinCount`, `CurrentLevelWinCount` | confirmed (b20 reflection) | `IntProperty` | int [0, 1e9], default 0; v1->v2 default | New in schema v2; native offset/default unresolved. |
+| `SkillItemRanks` (b20) | `skillItemRanks` | b20 usmap `BCS_SaveGame.SkillItemRanks` | confirmed (b20 reflection) | `MapProperty inner=IntProperty value=IntProperty` | object canonical decimal int32 token -> int [0, 1e9], max 1024 keys, default `{}`; v1->v2 default | New in schema v2; native offset/default unresolved. |
+| `SeenSkillRanks` (b20) | `seenSkillRanks` | b20 usmap `BCS_SaveGame.SeenSkillRanks` | confirmed (b20 reflection) | `MapProperty inner=IntProperty value=IntProperty` | same as `skillItemRanks`; v1->v2 default | New in schema v2; native offset/default unresolved. |
+| `bHasWonAgainstFam` (b20) | `bHasWonAgainstFam` | b20 usmap `BCS_SaveGame.bHasWonAgainstFam` | confirmed (b20 reflection) | `BoolProperty` | bool, default false; v1->v2 default | New in schema v2; native offset/default unresolved. |
+| `bBarDrinkBonusPending` (b20) | `bBarDrinkBonusPending` | b20 usmap `BCS_SaveGame.bBarDrinkBonusPending` | confirmed (b20 reflection) | `BoolProperty` | bool, default false; v1->v2 default | New in schema v2; native offset/default unresolved. |
+| `bFamRoomMorningTalkPending` (b20) | `bFamRoomMorningTalkPending` | b20 usmap `BCS_SaveGame.bFamRoomMorningTalkPending` | confirmed (b20 reflection) | `BoolProperty` | bool, default false; v1->v2 default | New in schema v2; native offset/default unresolved. |
+| `bFamInRoom` (b20) | `bFamInRoom` | b20 usmap `BCS_SaveGame.bFamInRoom` | confirmed (b20 reflection) | `BoolProperty` | bool, default false; v1->v2 default | New in schema v2; native offset/default unresolved. |
 
 #### 3.2 Embedded `SearchState` (`profile.search`)
 
 Struct evidence: exe(w) `0x78ddb30`, exe `0x78dda30`; field cluster
-`0x78dd250..0x78dd640`; types hypothesized (b08 section 3.3).
+`0x78dd250..0x78dd640`; b20 usmap reflection confirms
+`BCS_SearchSaveState` has 12 own UPROPERTYs and nested
+`BCS_SearchSavedSoulAssignment` (2) / `BCS_SearchSavedRabbitAssignment` (3).
+r04's `LockDrink` and `bResetGlassLocation` are b08 cluster-derived clean-room
+extras that are **not** reflected native fields (documented in
+`b20_token_evidence.json` `r04_discrepancies_and_notes`; unchanged in b20).
 
-| b08 field | Clean-room JSON key | b08 evidence | b08 class | Native type hypothesis | Clean-room JSON type / default / rule | Gap |
+| b08/b20 field | Clean-room JSON key | Evidence | Class | Native type (b20 usmap / b08 hyp.) | Clean-room JSON type / default / rule | Gap |
 |---|---|---|---|---|---|---|
-| `bInProgress` | `bInProgress` | exe `0x78dd250` | confirmed | bool | bool, default false | - |
-| `bWin` | `bWin` | exe `0x78dd300` | confirmed | bool | bool, default false | - |
-| `PlayerAlcohol` | `playerAlcohol` | exe `0x78dd308` | confirmed | int32/float (hyp.) | number [0, 1e9], default 0.0 | **Type unresolved**; double chosen. |
-| `FamAlcohol` | `famAlcohol` | exe `0x78dd328` | confirmed | int32/float (hyp.) | number [0, 1e9], default 0.0 | **Type unresolved**; double chosen. |
-| `RemainingSearchCount` | `remainingSearchCount` | exe `0x78dd380` | confirmed | int32 (hyp.) | int [0, 1e9], default 0 | Native type hypothesized. |
-| `MaxSearchCount` | `maxSearchCount` | exe `0x78dd440` | confirmed | int32 (hyp.) | int [0, 1e9], default 0 | as above |
-| `LockDrink` | `lockDrink` | exe `0x78dd318` | confirmed | **unknown** (bool or id, hyp.) | string, printable <=128, default `""` | **Semantic type unresolved**; string chosen as guessed token. |
-| `bResetGlassLocation` | `bResetGlassLocation` | exe `0x78dd450` | confirmed | bool | bool, default false | - |
-| `SoulAssignments` | `soulAssignments` | exe `0x78dd480` | confirmed | TArray<BCS_SearchSavedSoulAssignment> (hyp.) | array of objects (see below), max 256; default `[]` | Element field membership unresolved (below). |
-| `RabbitSpotName` | `rabbitSpotName` | exe `0x78dd4b0` | confirmed | FName/string (hyp.) | string, printable <=64, default `""` | Native type hypothesized. |
-| `bRabbitFound` | `bRabbitFound` | exe `0x78dd500` | confirmed | bool | bool, default false | - |
-| `RabbitAssignments` | `rabbitAssignments` | exe `0x78dd510` | confirmed | TArray<BCS_SearchSavedRabbitAssignment> (hyp.) | array of objects (see below), max 256; default `[]` | Element struct layout hypothesized. |
-| `bFamRoomDocumentsRead` | `bFamRoomDocumentsRead` | exe `0x78dd550` | confirmed | bool | bool, default false | - |
-| `bBarDrinkUsed` | `bBarDrinkUsed` | exe `0x78dd640` | confirmed | bool | bool, default false | - |
+| `bInProgress` | `bInProgress` | exe `0x78dd250` | confirmed | `BoolProperty` | bool, default false | - |
+| `bWin` | `bWin` | exe `0x78dd300` | confirmed | `BoolProperty` | bool, default false | - |
+| `PlayerAlcohol` | `playerAlcohol` | exe `0x78dd308` | confirmed | `IntProperty` | number [0, 1e9], default 0.0 | Native type resolved as IntProperty by b20; r04 stores double for flexibility. |
+| `FamAlcohol` | `famAlcohol` | exe `0x78dd328` | confirmed | `IntProperty` | number [0, 1e9], default 0.0 | as above |
+| `RemainingSearchCount` | `remainingSearchCount` | exe `0x78dd380` | confirmed | `IntProperty` | int [0, 1e9], default 0 | Native type resolved by b20; offset/default unresolved. |
+| `MaxSearchCount` | `maxSearchCount` | exe `0x78dd440` | confirmed | `IntProperty` | int [0, 1e9], default 0 | as above |
+| `LockDrink` | `lockDrink` | exe `0x78dd318` | confirmed (b08 cluster) | **not reflected** | string, printable <=128, default `""` | **Not a native `BCS_SearchSaveState` property** per b20 usmap; clean-room extra with unresolved semantics. |
+| `bResetGlassLocation` | `bResetGlassLocation` | exe `0x78dd450` | confirmed (b08 cluster) | **not reflected** | bool, default false | **Not a native `BCS_SearchSaveState` property** per b20 usmap; clean-room extra. |
+| `SoulAssignments` | `soulAssignments` | exe `0x78dd480` | confirmed | `ArrayProperty inner=StructProperty<BCS_SearchSavedSoulAssignment>` | array of objects (see below), max 256; default `[]` | Native container resolved by b20; nested fields see below. |
+| `RabbitSpotName` | `rabbitSpotName` | exe `0x78dd4b0` | confirmed | `NameProperty` | string, printable <=64, default `""` | Native type resolved as FName by b20; clean-room string token. |
+| `bRabbitFound` | `bRabbitFound` | exe `0x78dd500` | confirmed | `BoolProperty` | bool, default false | - |
+| `RabbitAssignments` | `rabbitAssignments` | exe `0x78dd510` | confirmed | `ArrayProperty inner=StructProperty<BCS_SearchSavedRabbitAssignment>` | array of objects (see below), max 256; default `[]` | Native container resolved by b20; nested fields see below. |
+| `bFamRoomDocumentsRead` | `bFamRoomDocumentsRead` | exe `0x78dd550` | confirmed | `BoolProperty` | bool, default false | - |
+| `bBarDrinkUsed` | `bBarDrinkUsed` | exe `0x78dd640` | confirmed | `BoolProperty` | bool, default false | - |
 
-Nested structs:
+Nested structs (b20 usmap reflected fields vs r04 clean-room names):
 
-| Struct (b08) | b08 field | Clean-room JSON key | b08 evidence | b08 class | Native type hypothesis | Clean-room type / rule | Gap |
+| Struct (b08) | Native reflected field (b20) | r04 JSON key | b08 field/evidence | Class | Native type | Clean-room type / rule | Gap / discrepancy |
 |---|---|---|---|---|---|---|---|
-| `BCS_SearchSavedRabbitAssignment` (exe(w) `0x78db400`) | `SpotName` | `spotName` | exe `0x78db288` | confirmed | FName/string (hyp.) | ID token string (int accepted on read), required non-empty on sanitize else entry dropped | Native type unresolved. |
-| | `MemoID` | `memoID` | exe `0x78db294` | confirmed | int32/FName (hyp.) | ID token string, same rule | Native type unresolved. |
-| | `bFaceDown` | `bFaceDown` | exe `0x78db2e0` | confirmed | bool | bool, default false | - |
-| `BCS_SearchSavedSoulAssignment` (exe(w) `0x78dc4c0`) | `SpotID` | `spotID` | exe `0x78deae8` | **hypothesized** | int32/FName (hyp.) | ID token string (int accepted), required on sanitize else entry dropped | **Container membership hypothesized** (offset outside tight struct cluster, b08 section 3.3); type unresolved. |
-| | `SoulID` | `soulID` | exe `0x78d9458` | **hypothesized** | int32/FName (hyp.) | ID token string (int accepted), same rule | as above. |
+| `BCS_SearchSavedRabbitAssignment` (exe(w) `0x78db400`) | `SpotName` | `spotName` | `SpotName` exe `0x78db288` | confirmed | `NameProperty` | ID token string (int accepted on read), required non-empty on sanitize else entry dropped | Native type resolved as FName by b20; string token kept. |
+| | `MemoID` | `memoID` | `MemoID` exe `0x78db294` | confirmed | `NameProperty` | ID token string, same rule | Native type resolved as FName by b20 (r04 string token). |
+| | `bFound` | `bFaceDown` | `bFaceDown` exe `0x78db2e0` | confirmed (b08) / reflected `bFound` | `BoolProperty` | bool, default false | **Name discrepancy:** native field is `bFound`, r04 models `bFaceDown`; left unchanged by b20. |
+| `BCS_SearchSavedSoulAssignment` (exe(w) `0x78dc4c0`) | `SpotName` | `spotID` | `SpotID` exe `0x78deae8` | **hypothesized** (b08) / reflected `SpotName` | `NameProperty` | ID token string (int accepted), required on sanitize else entry dropped | **Name discrepancy:** native field is `SpotName`; `SpotID` is not reflected. r04 `spotID` unchanged by b20. |
+| | `SoulID` | `soulID` | `SoulID` exe `0x78d9458` | hypothesized (b08) | `NameProperty` | ID token string (int accepted), same rule | Native field/type confirmed (`SoulID`, `NameProperty`) by b20; r04 string token kept. |
 
-**Not persisted:** the 39 hypothesized transient/runtime tokens in b08 section
-3.2 (`WasTrickAfterCheerScriptPlayedThisTurn`, `bHasWonAgainstFam`,
-`FirstUsedTrickSkillItemID`, `KeyItems`, `KeyItemCache`, `CurrentCoins`,
-`CurrentPlayerLevel`, `CurrentTotalXP`, `CurrentGameLevel`, `InternalLevel`,
-`FamTableLevel`, `LevelRoundIndex`, `CurrentRunAlcoholConsumed`,
-`ClearedRound`, `CurrentEachRoundWinCounts`, `SearchAssignments`,
-`SkillItemRanks`, `SeenSkillRanks`, `SkillItemCache`, `DrinkCache`, `SoulCache`,
-`KeyItemsReturnedThisWin`, `KeyItemsSpitThisWin`, `UnlockedSkillItems`,
-`CurrentSkillItems`, `RetiredSkillItems`, `CurrentSoulCapacity`,
-`CurrentSoulVariety`, `bWonCoinFlip`, `CurrentTurn`, `bFamInRoom`,
-`bLevelAdvancedOnThisStart`, `bChooseBorderlessResolution`, etc.). b08 marks
-their persistence membership as hypothesized and recommends recomputing them at
-runtime unless playtesting proves a resume need; the runtime owner must decide
-if any need a future schema migration.
+**b20 token resolution (replaces b08 "not persisted" hypothesis):** all 39
+hypothesized transient/runtime tokens from b08 section 3.2 were classified in
+`analysis/gameplay/b20_token_evidence.json` — **17 required, 22 not required,
+0 unknown**. Of the required tokens, 7 are direct `BCS_SaveGame` UPROPERTYs
+(`bHasWonAgainstFam`, `bBarDrinkBonusPending`, `bFamRoomMorningTalkPending`,
+`LevelWinCount`, `SkillItemRanks`, `SeenSkillRanks`, `bFamInRoom`) and 10 are
+runtime mirrors of persisted fields (`CurrentCoins`, `CurrentPlayerLevel`,
+`CurrentTotalXP`, `CurrentLevelWinCount`, `CurrentGameLevel`,
+`CurrentRunAlcoholConsumed`, `ClearedRound`, `CurrentEachRoundWinCounts`,
+`SearchAssignments`, `CurrentSkillItems`). Eight are covered by existing r04
+fields (`coins`, `playerLevel`, `totalXP`, `runAlcoholConsumed`,
+`clearRoundIndex`, `eachRoundWinCounts`, `search.soulAssignments`,
+`currentSkillItemIDs`); nine map to the 8 new `ProfileSave` v2 fields in
+section 3.1 (`LevelWinCount` and `CurrentLevelWinCount` both map to
+`levelWinCount`). The 22 not-required tokens are transient/getter state, runtime
+caches, derived values, rule/data-asset config or a UI/settings flow flag
+(`bChooseBorderlessResolution`); no schema or migration change is needed for
+them. Host tests cover v2 round-trip/validation/clamping and
+`ProfileSaveV1Migration` (v1 decode, on-disk `ProfileStore` migration, invalid
+v1 -> `MigrationFailed`).
 
 ### 3.3 `ChallengeSave` (`save/challenge.sav`)
 
@@ -258,14 +320,14 @@ Replaces Challenge-mode `BCS_SaveGame` (`ChallengeSaveData`) challenge fields
 `Cleared/ClearRoundIndex` and shared progress "as needed"; clean-room choice:
 those stay only in `profile.sav`.
 
-| b08 field | Clean-room JSON key | b08 evidence | b08 class | Native type hypothesis | Clean-room JSON type / default / rule | Gap |
+| b08 field | Clean-room JSON key | b08 evidence | b08 class | Native type (b20 usmap) | Clean-room JSON type / default / rule | Gap |
 |---|---|---|---|---|---|---|
-| `SaveDataVersion` | `schemaVersion` | exe `0x78e0680` | confirmed | int32 (hyp.) | int = 1 | Version semantics unresolved. |
-| `LastSavedTime` | `lastSavedTime` | exe `0x78e1ec8`, `0x78fd5c0` | confirmed | FDateTime/int64 (hyp.) | string <=64, default `""` | Format guessed. |
-| `ChallengeMaxStartedInternalLevel` | `maxStartedInternalLevel` | exe `0x78e0a08` | confirmed | int32 (hyp.) | int [0, 1e9], default 0 | Native type hypothesized. |
-| `ChallengeBattleRound` | `battleRound` | exe `0x78e0b00` | confirmed | int32 (hyp.) | int [0, 1e9], default 0 | as above |
-| `bChallengeBattleUsesLevel4` | `battleUsesLevel4` | exe `0x78e0ca0` | confirmed | bool | bool, default false | - |
-| `ChallengeBGMGameLevel` | `bgmGameLevel` | exe `0x78e0d08` | confirmed | int32 (hyp.) | int [0, 1e9], default 0 | as above |
+| `SaveDataVersion` | `schemaVersion` | exe `0x78e0680` | confirmed | `IntProperty` | int = 1 (challenge schema stays v1) | Native type resolved by b20; version semantics unresolved. |
+| `LastSavedTime` | `lastSavedTime` | exe `0x78e1ec8`, `0x78fd5c0` | confirmed | `StructProperty<DateTime>` | string <=64, default `""` | Native type resolved by b20; clean-room string format guessed. |
+| `ChallengeMaxStartedInternalLevel` | `maxStartedInternalLevel` | exe `0x78e0a08` | confirmed | `IntProperty` | int [0, 1e9], default 0 | Native type resolved by b20; offset/default unresolved. |
+| `ChallengeBattleRound` | `battleRound` | exe `0x78e0b00` | confirmed | `IntProperty` | int [0, 1e9], default 0 | as above |
+| `bChallengeBattleUsesLevel4` | `battleUsesLevel4` | exe `0x78e0ca0` | confirmed | `BoolProperty` | bool, default false | - |
+| `ChallengeBGMGameLevel` | `bgmGameLevel` | exe `0x78e0d08` | confirmed | `IntProperty` | int [0, 1e9], default 0 | as above |
 
 ### 3.4 `SystemSave` (`save/system.sav`)
 
@@ -314,20 +376,34 @@ calls for local records and keeping pending flag/delta for a future bridge.
 1. **No real-format compatibility:** DGRS, JSON payloads, ranges, defaults and
    migration thresholds are clean-room; none of them is verified against
    original UE save/settings files or PS4 hardware.
-2. **Native reflection not decoded:** UPROPERTY offsets, container types,
-   numeric enum values (`EBCS_TextSpeedType`, `EBCS_ScreenResolutionType`,
-   `PreferredFullscreenMode`, `EBCS_AchievementStatKind`), numeric defaults and
-   class ownership are unresolved in b08.
-3. **`LockDrink`, `PlayerAlcohol`, `FamAlcohol`, `RunAlcoholConsumed` types**
-   are unresolved (`int32` vs `float` vs bool/id); current JSON types are chosen
-   as documented guesses.
-4. **`SpotID`/`SoulID`** membership in `BCS_SearchSavedSoulAssignment` is
-   hypothesized (evidence offsets outside the tight struct cluster); ID/name
-   native types (`int32` vs `FName`) are unresolved for every ID list/map.
+2. **Native reflection partially resolved (b20):** property names and reflected
+   types for `BCS_SaveGame` (46 own UPROPERTYs), `BCS_SearchSaveState` (12),
+   nested assignment structs and related owner classes were decoded from the
+   shipping-exe usmap in b20. Still unresolved: native UPROPERTY offsets,
+   runtime default values, numeric enum values (`EBCS_TextSpeedType`,
+   `EBCS_ScreenResolutionType`, `PreferredFullscreenMode`, `EBCS_Difficulty`,
+   `EBCS_AchievementStatKind`) and function bodies.
+3. **Alcohol fields and SearchState discrepancies:** b20 usmap resolves
+   `RunAlcoholConsumed`, `PlayerAlcohol` and `FamAlcohol` as `IntProperty`, while
+   r04 stores JSON numbers (double) for flexibility — alignment is a follow-up.
+   `LockDrink` and `bResetGlassLocation` are r04 clean-room extras **not**
+   reflected on native `BCS_SearchSaveState`. Native soul assignment fields are
+   `SpotName`/`SoulID` (`NameProperty`), not `SpotID`; native rabbit assignment
+   uses `bFound`, not `bFaceDown`; these r04 schema discrepancies are documented
+   in `b20_token_evidence.json` and left unchanged by b20 (out of scope).
+4. **ID/name native types resolved, JSON representation unchanged:** every ID
+   list/map native type is now known (`ArrayProperty<IntProperty>` /
+   `ArrayProperty<NameProperty>`, `MapProperty<IntProperty,IntProperty>` /
+   `MapProperty<NameProperty,IntProperty>`), but clean-room JSON keeps canonical
+   string ID tokens; integer IDs are accepted and normalized on read.
 5. **Settings numeric bounds/defaults** for FOV, move speed percent, look
    sensitivity, text speed scale, quality/frame/window indices, benchmark
    results and booleans are guesses; only `DefaultVolume=100` is anchored.
-   Developer-default field names are confirmed but their values are not.
+   Developer-default field names are confirmed but their values are not. b20
+   also observed native `BCS_GameUserSettings` property types (e.g. FOV and
+   volumes as `IntProperty`, `BorderlessRenderResolution` as
+   `StructProperty<IntPoint>`, `DialogueTextSpeedScale` as `FloatProperty`);
+   r04's settings schema was not changed by b20.
 6. **`BCS_SystemSaveGame` / `SystemData`** serialized layout and contents are
    unknown; location of language/boot-flow state (SystemSaveGame vs
    GameUserSettings vs INI) is unresolved; `SystemData` role (slot name vs
@@ -336,11 +412,11 @@ calls for local records and keeping pending flag/delta for a future bridge.
    path are unverified (`DefaultEngine.ini:268` only).
 8. **`AchievementPending_EOS.sav`** format/path and full achievement record
    fields are unknown; `unlocked` and `stats.<id>.value` are guessed field names.
-9. **Transient vs persisted membership** of the 39 runtime-cluster tokens is
-   unvalidated; they are omitted from the schema.
-10. **PS4 runtime:** `/data/DGR-PS4` mount/permissions, POSIX `open/fsync/rename`
-    semantics under OpenOrbis, `sceSaveData` metadata, power-loss behavior and
-    all `DG_PLATFORM_PS4` paths are only host-simulated, never run on a PS4.
-11. **Not implemented:** encryption/anti-tamper, compression, cloud sync,
-    cross-process locking, EOS/Steam backend integration, controller mapping
-    UI, UI-level application of the settings (consumers are later tasks).
+9. **Out-of-scope native `BCS_SaveGame` properties:** b20 reflection exposes 5
+   properties beyond b08/b20 scope (`AlcoholMax`, `PersistentAlcoholMaxBonus`,
+   `LP`, `InitialActiveTrickCount`, `Difficulty`); they are not added to
+   `ProfileSave` and need a future schema/migration decision.
+10. **Runtime behavior validation:** the 39 runtime-cluster tokens are resolved
+    (17 required, 22 not required, 0 unknown) and no longer omitted, but
+    playtesting/instrumentation on a legal PC run is still useful to confirm
+    recomputation rules for caches/transient flags and clean-room defaults.
