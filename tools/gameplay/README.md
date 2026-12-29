@@ -410,9 +410,61 @@ committed 3,447,156-byte JSON above. The clean-room C++ loader/VM in
   decoded output are committed.
 - `FText` payloads remain `StringTableEntry` references; localization happens
   at runtime via the text tables.
-- All observed payloads decode (0 unknown classes/properties). 132 of the 173
-  command classes have no bespoke gameplay handler in the host VM yet; they are
-  emitted as generic `command` events with their full decoded property map.
+- All observed payloads decode (0 unknown classes/properties). At r02 time 132
+  of the 173 command classes had no typed handler yet; task r27 classifies 128
+  of them and leaves 4 explicit unknowns (see below).
+
+## EventScript typed command handlers (task r27)
+
+`classify_event_commands.py` derives the r27 command-handler catalog and C++
+descriptor table deterministically from the committed decoded payloads
+(`analysis/gameplay/event_scripts_decoded.json`) and schema metadata
+(`analysis/gameplay/event_command_schema.json`). It reads no game binaries or
+raw payload bytes.
+
+```powershell
+python tools\gameplay\classify_event_commands.py --summary
+python tools\gameplay\classify_event_commands.py --check
+```
+
+Committed outputs:
+
+- `analysis/gameplay/event_command_handlers.json` (`dgps4.event_command_handlers/1`,
+  159,818 bytes, SHA-256
+  `f34dd55818347adc96f115f1d55eded721f9df3bedc1a5704ffb802368851691`):
+  per-class status/evidence for all 173 command classes, plus summary counts
+  and source SHA-256 hashes.
+- `src/story/include/dg/story/command_handlers.hpp` and
+  `src/story/src/command_table.cpp` (generated C++ descriptor table consumed by
+  `ScriptVm`).
+
+Classification result:
+
+- **Before r27:** 41 typed classes (37 typed-event emitters + 4 silent control
+  classes) and 132 generic classes (741 exports).
+- **After r27:** 169 typed classes (165 typed-event emitters + 4 silent
+  controls) and 4 explicit unknown generic classes (17 exports). 128
+  `BCS_ChobiCommand_*` classes with mapped schema entries became typed events
+  (724 exports, 285 field descriptors). Each event kind is the snake_case class
+  suffix; fields are normalized snake_case schema properties:
+  - `raw`: decoded JSON value copied unchanged (bool `bFoo` -> `foo`);
+  - `struct_summary`: `InstancedStruct`/`GameplayTag` -> path/tag summary
+    string;
+  - `text`: raw `FText` object plus `<field>_key`;
+  - `enum_suffix`: `Enum::Value` -> `Value` (non-string values copied raw).
+- **Explicit unknowns (kept as generic `command` events):**
+  `BP_ChobiCommand_AddCoinBattleWin_C` (4 exports),
+  `BP_ChobiCommand_HideCoinUI_C` (6),
+  `BP_ChobiCommand_HideSelectGlassGuide_C` (4),
+  `BP_ChobiCommand_ShowSelectGlassGuide_C` (3). All four have schema
+  `mapped=false` and zero observed properties in every decoded export, so their
+  events carry the raw `properties` plus `category: "unknown"`,
+  `schema_mapped: false`, and the catalog's `unknown_reason`.
+- Typed and unknown-generic handlers preserve the r02 `Wait` rule: when `Wait`
+  is true, the first positive numeric value among `Duration`, `FadeSeconds`,
+  `MaxWaitSeconds`, `Seconds` enters a timer wait; otherwise they continue.
+  `Wait` is only observed true for 4 `HideComicBlackOut` exports
+  (`CS_EVENT_090_00` #18/#19 and `CS_EVENT_END02_00` #32/#33).
 
 ## Search mode research (task b10)
 
