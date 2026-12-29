@@ -12,6 +12,12 @@ The wrapper is a single stdlib-only Python 3.10+ script:
 - `tools/ue5/manifests/tools.json` — committed tool versions/checksums and original file hashes
   (5,587 bytes).
 
+Task-specific inspection tools live beside the wrapper. In particular,
+`tools/ue5/zen_inspect.py` (task `a08`) is a standalone, stdlib-only UE 5.8
+IoStore/Zen header inspector (`--summary`, `--list`, `--package`, `--container-header`,
+`--verify-all`); its verified byte layouts are documented in
+`docs/formats/zen_assets.md`.
+
 No tool binaries, originals, or extracted assets are committed. The wrapper refuses to write
 extraction output inside the git repository; outputs default to `C:\dgps4-cache\extracted\ue5`.
 
