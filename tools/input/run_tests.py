@@ -5,11 +5,13 @@ Steps:
   1. `tools/input/test_extract_manifest.py` via unittest.
   2. If the original cache is present, verify committed manifest outputs are
      current with `extract_steaminput_manifest.py --check` (skips otherwise).
+     If both original and extracted caches are present, also verify
+     `analysis/input/input_map.json` with `extract_input_map.py --check`.
   3. Compile `src/input/*.cpp` + `tests/input/*.cpp` with strict warnings and
      run the C++ test binary.
 
 Usage:
-  python tools/input/run_tests.py [--compiler g++] [--cache PATH]
+  python tools/input/run_tests.py [--compiler g++] [--cache PATH] [--extracted PATH]
 """
 from __future__ import annotations
 
@@ -75,6 +77,25 @@ def find_cache(arg: str | None) -> Path | None:
     return None
 
 
+def find_extracted(arg: str | None) -> Path | None:
+    candidates: list[Path] = []
+    if arg:
+        candidates.append(Path(arg))
+    env = os.environ.get("DG_EXTRACTED_CACHE")
+    if env:
+        candidates.append(Path(env))
+    candidates.extend(
+        [
+            Path(r"C:\dgps4-cache\extracted\ue5"),
+            REPO_ROOT.parent / "dgps4-cache" / "extracted" / "ue5",
+        ]
+    )
+    for root in candidates:
+        if (root / "loose" / "pak").is_dir() and (root / "legacy").is_dir():
+            return root
+    return None
+
+
 def find_compiler(preferred: str | None) -> str | None:
     names = [preferred] if preferred else ["g++", "clang++", "c++"]
     for name in names:
@@ -90,6 +111,7 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--compiler", default=None, help="C++ compiler executable (default: auto g++/clang++/c++)")
     parser.add_argument("--cache", default=None, help="original cache root (default: env DG_ORIGINAL_CACHE or C:\\dgps4-cache\\original)")
+    parser.add_argument("--extracted", default=None, help="extracted UE5 cache root with loose/pak and legacy (default: env DG_EXTRACTED_CACHE or C:\\dgps4-cache\\extracted\\ue5)")
     parser.add_argument("--skip-python", action="store_true", help="skip Python manifest tests/check")
     args = parser.parse_args(argv)
 
@@ -117,6 +139,25 @@ def main(argv=None) -> int:
                 failures += 1
         else:
             print("== Manifest cache check skipped (original cache not found) ==")
+
+        extracted = find_extracted(getattr(args, "extracted", None))
+        if cache is not None and extracted is not None:
+            print("== Input map cache check ==")
+            rc = run(
+                [
+                    sys.executable,
+                    "tools/input/extract_input_map.py",
+                    "--cache",
+                    str(cache),
+                    "--extracted",
+                    str(extracted),
+                    "--check",
+                ]
+            )
+            if rc != 0:
+                failures += 1
+        else:
+            print("== Input map cache check skipped (original/extracted cache not found) ==")
 
     print("== C++ input library tests ==")
     compiler = find_compiler(args.compiler)
