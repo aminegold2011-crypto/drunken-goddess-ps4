@@ -79,7 +79,8 @@ Ps4AudioOutBackend::Ps4AudioOutBackend(Ps4AudioOutConfig config)
     : config_(std::move(config)), blockFrames_(config_.blockFrames)
 #if !defined(__ORBIS__)
       ,
-      fakeDevice_(config_.deviceQueueBlocks == 0 ? 1 : config_.deviceQueueBlocks)
+      fakeDevice_(config_.deviceQueueBlocks == 0 ? 1 : config_.deviceQueueBlocks,
+                  config_.blockingOutput)
 #endif
 {
 }
@@ -303,19 +304,33 @@ bool Ps4AudioOutBackend::start() {
   if (!open_.load(std::memory_order_acquire) || running_.load(std::memory_order_acquire)) {
     return false;
   }
+  if (thread_.joinable()) {
+    // A previous thread exited after a device error; reap it before restarting.
+    thread_.join();
+  }
   stopRequested_.store(false, std::memory_order_release);
   drained_ = false;
   blockIndex_ = 0;
-  running_.store(true, std::memory_order_release);
-#if defined(__ORBIS__)
-  try {
-    thread_ = std::thread(&Ps4AudioOutBackend::audioThreadMain, this);
-  } catch (...) {
-    running_.store(false, std::memory_order_release);
-    drained_ = true;
-    return false;
+#if !defined(__ORBIS__)
+  if (config_.blockingOutput) {
+    fakeDevice_.clearBlockingAbort();
   }
 #endif
+  running_.store(true, std::memory_order_release);
+#if defined(__ORBIS__)
+  constexpr bool kSpawnThread = true;
+#else
+  const bool kSpawnThread = config_.useAudioThread;
+#endif
+  if (kSpawnThread) {
+    try {
+      thread_ = std::thread(&Ps4AudioOutBackend::audioThreadMain, this);
+    } catch (...) {
+      running_.store(false, std::memory_order_release);
+      drained_ = true;
+      return false;
+    }
+  }
   return true;
 }
 
@@ -324,9 +339,20 @@ void Ps4AudioOutBackend::stop() {
     return;
   }
   stopRequested_.store(true, std::memory_order_release);
-#if defined(__ORBIS__)
+#if !defined(__ORBIS__)
+  // Wake a host thread blocked in the blocking mock output so stop() can join
+  // promptly; on PS4 a real sceAudioOutOutput returns once the device consumes
+  // the in-flight block (bounded by ~one block period).
+  if (config_.blockingOutput) {
+    fakeDevice_.abortBlockingWait();
+  }
+#endif
   if (thread_.joinable()) {
     thread_.join();
+  }
+#if !defined(__ORBIS__)
+  if (config_.blockingOutput) {
+    fakeDevice_.clearBlockingAbort();
   }
 #endif
   if (!drained_) {
@@ -347,11 +373,9 @@ void Ps4AudioOutBackend::close() {
     return;
   }
   stop();
-#if defined(__ORBIS__)
   if (thread_.joinable()) {
     thread_.join();
   }
-#endif
   if (handle_ >= 0) {
     const int32_t rc = platformClosePort();
     if (rc < 0) {
@@ -427,17 +451,21 @@ bool Ps4AudioOutBackend::renderAndSubmitBlock() {
 
   const int32_t rc = platformOutput(s16.data());
   if (rc < 0) {
+    if (stopRequested_.load(std::memory_order_acquire)) {
+      // Orderly shutdown aborted a blocking host mock (or raced a device error):
+      // do not count an error for the cancelled block.
+      return false;
+    }
     errors_.fetch_add(1, std::memory_order_relaxed);
     lastDeviceError_.store(rc, std::memory_order_release);
     running_.store(false, std::memory_order_release);
     return false;
   }
-  framesOutput_.fetch_add(blockFrames_, std::memory_order_relaxed);
+  framesOutput_.fetch_add(blockFrames_, std::memory_order_release);
   blockIndex_ ^= 1u;
   return true;
 }
 
-#if defined(__ORBIS__)
 void Ps4AudioOutBackend::audioThreadMain() {
   while (!stopRequested_.load(std::memory_order_acquire)) {
     if (!renderAndSubmitBlock()) {
@@ -445,7 +473,8 @@ void Ps4AudioOutBackend::audioThreadMain() {
     }
   }
 }
-#else
+
+#if !defined(__ORBIS__)
 bool Ps4AudioOutBackend::pumpBlock(std::string* error) {
   setError(error, "");
   if (!open_.load(std::memory_order_acquire)) {

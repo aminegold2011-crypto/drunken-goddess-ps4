@@ -1,11 +1,15 @@
+#include "dg/story/command_handlers.hpp"
 #include "dg/story/script.hpp"
 #include "dg/story/vm.hpp"
 
+#include <algorithm>
 #include <cmath>
 #include <cstdint>
+#include <fstream>
 #include <map>
 #include <optional>
 #include <set>
+#include <sstream>
 #include <string>
 #include <utility>
 #include <vector>
@@ -25,6 +29,29 @@ const dg::save::Result<ScriptLibrary>& decoded_library_result() {
       ScriptLibrary::load_from_file(
           std::string(DG_STORY_SOURCE_DIR) +
           "/analysis/gameplay/event_scripts_decoded.json");
+  return result;
+}
+
+const dg::save::Result<Json>& command_handler_catalog_result() {
+  static const dg::save::Result<Json> result = [] {
+    const std::string path =
+        std::string(DG_STORY_SOURCE_DIR) +
+        "/analysis/gameplay/event_command_handlers.json";
+    std::ifstream input(path, std::ios::binary);
+    if (!input) {
+      return dg::save::Result<Json>::failure(
+          dg::save::ErrorCode::IoError,
+          "cannot open event command catalog: " + path);
+    }
+    std::ostringstream buffer;
+    buffer << input.rdbuf();
+    if (input.bad()) {
+      return dg::save::Result<Json>::failure(
+          dg::save::ErrorCode::IoError,
+          "failed while reading event command catalog: " + path);
+    }
+    return dg::save::parse_json(buffer.str());
+  }();
   return result;
 }
 
@@ -84,6 +111,260 @@ Json instanced_path(const std::string& path) {
 
 Json instanced_tag(const std::string& tag) {
   return instanced_properties("Tag", tag_value(tag));
+}
+
+Json vector3(double x, double y, double z) {
+  Json::Object object;
+  object.emplace("x", Json(x));
+  object.emplace("y", Json(y));
+  object.emplace("z", Json(z));
+  return Json(std::move(object));
+}
+
+Json vector2(double x, double y) {
+  Json::Object object;
+  object.emplace("x", Json(x));
+  object.emplace("y", Json(y));
+  return Json(std::move(object));
+}
+
+Json rotator(double pitch, double yaw, double roll) {
+  Json::Object object;
+  object.emplace("pitch", Json(pitch));
+  object.emplace("yaw", Json(yaw));
+  object.emplace("roll", Json(roll));
+  return Json(std::move(object));
+}
+
+Json color(double r, double g, double b, double a) {
+  Json::Object object;
+  object.emplace("r", Json(r));
+  object.emplace("g", Json(g));
+  object.emplace("b", Json(b));
+  object.emplace("a", Json(a));
+  return Json(std::move(object));
+}
+
+bool json_equal(const Json& lhs, const Json& rhs) {
+  return dg::save::dump_json(lhs, false) == dg::save::dump_json(rhs, false);
+}
+
+std::string independent_struct_summary(const Json& value) {
+  if (value.is_string()) {
+    return value.as_string();
+  }
+  if (!value.is_object()) {
+    return {};
+  }
+  const Json* instanced = value.find("instanced_struct");
+  if (instanced != nullptr && instanced->is_object()) {
+    const Json* properties = instanced->find("properties");
+    if (properties != nullptr && properties->is_object()) {
+      for (const char* key : {"Path", "Tag", "TagName", "Name"}) {
+        const Json* candidate = properties->find(key);
+        if (candidate != nullptr) {
+          const std::string nested = independent_struct_summary(*candidate);
+          if (!nested.empty()) {
+            return nested;
+          }
+        }
+      }
+    }
+  }
+  for (const char* key : {"Path", "TagName", "Tag", "Name"}) {
+    const Json* candidate = value.find(key);
+    if (candidate != nullptr) {
+      const std::string nested = independent_struct_summary(*candidate);
+      if (!nested.empty()) {
+        return nested;
+      }
+    }
+  }
+  return {};
+}
+
+std::string independent_text_key(const Json& value) {
+  if (value.is_string()) {
+    return value.as_string();
+  }
+  if (!value.is_object()) {
+    return {};
+  }
+  const Json* key = value.find("key");
+  if (key != nullptr && key->is_string() && !key->as_string().empty()) {
+    return key->as_string();
+  }
+  const Json* source = value.find("source_string");
+  if (source != nullptr && source->is_string()) {
+    return source->as_string();
+  }
+  return {};
+}
+
+std::string normalized_enum_suffix(const Json& value) {
+  if (!value.is_string()) {
+    return {};
+  }
+  const std::string text = value.as_string();
+  const std::size_t colon = text.rfind(':');
+  return colon == std::string::npos ? text : text.substr(colon + 1);
+}
+
+double independent_wait_duration(const Json& properties) {
+  const Json* wait = properties.find("Wait");
+  if (wait == nullptr || !wait->is_bool() || !wait->as_bool()) {
+    return 0.0;
+  }
+  for (const char* key :
+       {"Duration", "FadeSeconds", "MaxWaitSeconds", "Seconds"}) {
+    const Json* value = properties.find(key);
+    if (value != nullptr && value->is_number() && value->as_double() > 0.0) {
+      return value->as_double();
+    }
+  }
+  return 0.0;
+}
+
+Json synthetic_field_value(const Json& field, std::size_t index) {
+  const Json* source_json = field.find("source");
+  const Json* target_json = field.find("target");
+  const Json* normalization_json = field.find("normalization");
+  const Json* schema_type_json = field.find("schema_type");
+  const Json* struct_type_json = field.find("struct_type");
+  const std::string source =
+      source_json != nullptr ? source_json->as_string() : "";
+  const std::string target =
+      target_json != nullptr ? target_json->as_string() : "";
+  const std::string normalization =
+      normalization_json != nullptr ? normalization_json->as_string() : "raw";
+  const std::string schema_type =
+      schema_type_json != nullptr ? schema_type_json->as_string() : "";
+  const std::string struct_type =
+      struct_type_json != nullptr ? struct_type_json->as_string() : "";
+
+  if (normalization == "text") {
+    return ftext("SYNTH_" + target + "_KEY", "SyntheticTable");
+  }
+  if (normalization == "enum_suffix") {
+    return Json("EBCS_Synthetic::Synthetic_" + target);
+  }
+  if (normalization == "struct_summary") {
+    if (struct_type == "GameplayTag") {
+      return tag_value("Synthetic.Tag." + target);
+    }
+    return instanced_path("/Game/Test/Synthetic_" + target);
+  }
+  if (schema_type == "BoolProperty") {
+    return Json(source == "Wait" || (index % 2 == 0));
+  }
+  if (schema_type == "FloatProperty") {
+    if (source == "Duration") {
+      return Json(1.5);
+    }
+    if (source == "FadeSeconds") {
+      return Json(2.5);
+    }
+    if (source == "MaxWaitSeconds") {
+      return Json(3.5);
+    }
+    if (source == "Seconds") {
+      return Json(4.5);
+    }
+    return Json(0.75 + 0.25 * static_cast<double>(index));
+  }
+  if (schema_type == "IntProperty") {
+    return Json(static_cast<int64_t>(10 + index));
+  }
+  if (schema_type == "ArrayProperty") {
+    return make_array({Json("SyntheticItem"), Json(static_cast<int64_t>(index))});
+  }
+  if (schema_type == "StructProperty") {
+    if (struct_type == "Vector") {
+      return vector3(1.25, -2.5, 3.75);
+    }
+    if (struct_type == "Vector2D") {
+      return vector2(4.5, -5.25);
+    }
+    if (struct_type == "Rotator") {
+      return rotator(10.0, 20.0, 30.0);
+    }
+    if (struct_type == "Color" || struct_type == "LinearColor") {
+      return color(0.1, 0.2, 0.3, 0.4);
+    }
+  }
+  return Json("Synthetic_" + target);
+}
+
+void check_typed_event_payload(dg::test::CheckContext& dg_ctx,
+                               const OutputEvent& event,
+                               const Json& expected_properties,
+                               const Json& fields) {
+  CHECK(fields.is_array());
+  if (!fields.is_array()) {
+    return;
+  }
+  const Json* raw_properties = event.payload.find("properties");
+  CHECK(raw_properties != nullptr);
+  if (raw_properties != nullptr) {
+    CHECK(json_equal(*raw_properties, expected_properties));
+  }
+  for (const Json& field : fields.as_array()) {
+    const Json* source_json = field.find("source");
+    const Json* target_json = field.find("target");
+    const Json* normalization_json = field.find("normalization");
+    CHECK(source_json != nullptr);
+    CHECK(target_json != nullptr);
+    CHECK(normalization_json != nullptr);
+    if (source_json == nullptr || target_json == nullptr ||
+        normalization_json == nullptr) {
+      continue;
+    }
+    const std::string source = source_json->as_string();
+    const std::string target = target_json->as_string();
+    const std::string normalization = normalization_json->as_string();
+    const Json* raw = expected_properties.find(source);
+    const Json* actual = event.payload.find(target);
+    if (raw == nullptr) {
+      CHECK(actual == nullptr);
+      if (normalization == "text") {
+        CHECK(event.payload.find(target + "_key") == nullptr);
+      }
+      continue;
+    }
+    CHECK(actual != nullptr);
+    if (actual == nullptr) {
+      continue;
+    }
+    if (normalization == "raw") {
+      CHECK(json_equal(*actual, *raw));
+    } else if (normalization == "struct_summary") {
+      CHECK(actual->is_string());
+      if (actual->is_string()) {
+        CHECK_EQ(actual->as_string(), independent_struct_summary(*raw));
+      }
+    } else if (normalization == "text") {
+      CHECK(json_equal(*actual, *raw));
+      const Json* key = event.payload.find(target + "_key");
+      CHECK(key != nullptr);
+      if (key != nullptr) {
+        CHECK(key->is_string());
+        if (key->is_string()) {
+          CHECK_EQ(key->as_string(), independent_text_key(*raw));
+        }
+      }
+    } else if (normalization == "enum_suffix") {
+      if (raw->is_string()) {
+        CHECK(actual->is_string());
+        if (actual->is_string()) {
+          CHECK_EQ(actual->as_string(), normalized_enum_suffix(*raw));
+        }
+      } else {
+        CHECK(json_equal(*actual, *raw));
+      }
+    } else {
+      CHECK(false);
+    }
+  }
 }
 
 Export make_export(const std::string& class_name,
@@ -1085,9 +1366,11 @@ TEST_CASE("story.command_events_and_generic_dispatch") {
       make_props({{"Duration", Json(0.2)}, {"Wait", Json(false)}}));
   const int start_main = builder.add(
       "BCS_ChobiCommand_StartMainGame", make_props({{"EventScene", Json(true)}}));
-  const int generic = builder.add(
+  const int change_comic = builder.add(
       "BCS_ChobiCommand_ChangeComicImage",
       make_props({{"Image", instanced_path("/Game/Test/Img.Img")},
+                  {"FullMode", Json(true)},
+                  {"Transition", Json("EBCS_ChobiComicTransition::CrossFade")},
                   {"Duration", Json(0.8)},
                   {"Wait", Json(true)}}));
   const int log = builder.add(
@@ -1098,10 +1381,13 @@ TEST_CASE("story.command_events_and_generic_dispatch") {
   const int start_search = builder.add(
       "BCS_ChobiCommand_StartSearchMode",
       make_props({{"Win", Json(true)}, {"EventScene", Json(false)}}));
+  const int unknown_bp = builder.add(
+      "BP_ChobiCommand_HideCoinUI_C",
+      make_props({{"RequiredContextClass", Json("BCS_ChobiCommand")}}));
   builder.finish("/Game/Test/S_Events",
                  {dialogue, play_se, play_bgm, stop_bgm, set_bgm, play_fam,
-                  fade_in, fade_out, start_main, generic, log, call, comment,
-                  start_search});
+                  fade_in, fade_out, start_main, change_comic, log, call,
+                  comment, start_search, unknown_bp});
   ScriptLibrary library;
   REQUIRE(library.add_script(std::move(builder.script)));
 
@@ -1125,12 +1411,14 @@ TEST_CASE("story.command_events_and_generic_dispatch") {
   CHECK(std::fabs(vm.timer_remaining() - 0.8) < 1e-9);
   CHECK(has_event(vm, "fade_out"));
   CHECK(has_event(vm, "start_main_game"));
-  CHECK(has_event(vm, "command"));
+  CHECK(has_event(vm, "change_comic_image"));
+  CHECK(!has_event(vm, "command"));
   CHECK(!has_event(vm, "log"));
   CHECK(vm.step(0.8) == VmStatus::Finished);
   CHECK(has_event(vm, "log"));
   CHECK(has_event(vm, "call_function"));
   CHECK(has_event(vm, "start_search_mode"));
+  CHECK(has_event(vm, "command"));
   CHECK_EQ(sink_count, vm.events().size());
   CHECK(!vm.events().empty());
   for (std::size_t i = 0; i < vm.events().size(); ++i) {
@@ -1203,16 +1491,42 @@ TEST_CASE("story.command_events_and_generic_dispatch") {
   REQUIRE(start_main_event != nullptr);
   CHECK(payload_field(start_main_event, "event_scene")->as_bool());
 
-  const OutputEvent* generic_event = find_event(vm, "command");
-  REQUIRE(generic_event != nullptr);
-  CHECK_EQ(generic_event->command_class,
+  const OutputEvent* change_comic_event =
+      find_event(vm, "change_comic_image");
+  REQUIRE(change_comic_event != nullptr);
+  CHECK_EQ(change_comic_event->command_class,
            std::string("BCS_ChobiCommand_ChangeComicImage"));
-  CHECK(generic_event->payload.find("properties") != nullptr);
-  CHECK(generic_event->payload.find("properties")->find("Image") != nullptr);
-  CHECK(std::fabs(generic_event->payload.find("properties")
+  CHECK_EQ(payload_field(change_comic_event, "category")->as_string(),
+           std::string("comic"));
+  CHECK_EQ(payload_field(change_comic_event, "image")->as_string(),
+           std::string("/Game/Test/Img.Img"));
+  CHECK(payload_field(change_comic_event, "full_mode")->as_bool());
+  CHECK_EQ(payload_field(change_comic_event, "transition")->as_string(),
+           std::string("CrossFade"));
+  CHECK(std::fabs(payload_field(change_comic_event, "duration")->as_double() -
+                  0.8) < 1e-9);
+  CHECK(payload_field(change_comic_event, "wait")->as_bool());
+  CHECK(change_comic_event->payload.find("properties") != nullptr);
+  CHECK(change_comic_event->payload.find("properties")->find("Image") !=
+        nullptr);
+  CHECK(std::fabs(change_comic_event->payload.find("properties")
                       ->find("Duration")
                       ->as_double() -
                   0.8) < 1e-9);
+
+  const OutputEvent* generic_event = find_event(vm, "command");
+  REQUIRE(generic_event != nullptr);
+  CHECK_EQ(generic_event->command_class,
+           std::string("BP_ChobiCommand_HideCoinUI_C"));
+  CHECK_EQ(payload_field(generic_event, "category")->as_string(),
+           std::string("unknown"));
+  CHECK(payload_field(generic_event, "schema_mapped") != nullptr);
+  CHECK(!payload_field(generic_event, "schema_mapped")->as_bool());
+  CHECK(payload_field(generic_event, "unknown_reason") != nullptr);
+  CHECK(!payload_field(generic_event, "unknown_reason")->as_string().empty());
+  CHECK(generic_event->payload.find("properties") != nullptr);
+  CHECK(generic_event->payload.find("properties")
+            ->find("RequiredContextClass") != nullptr);
 
   const OutputEvent* log_event = find_event(vm, "log");
   REQUIRE(log_event != nullptr);
@@ -1319,9 +1633,16 @@ TEST_CASE("story.all_decoded_classes_dispatch_coverage") {
     typed_all.insert(cls);
     CHECK(command_classes.count(cls) == 1);
   }
-  CHECK_EQ(generic_classes.size(), std::size_t(132));
-  CHECK_EQ(typed_all.size(), std::size_t(41));
+  CHECK_EQ(generic_classes.size(), std::size_t(4));
+  CHECK_EQ(typed_event_classes.size(), std::size_t(165));
+  CHECK_EQ(typed_all.size(), std::size_t(169));
   CHECK_EQ(emitted_classes.size(), std::size_t(169));
+  const std::set<std::string> expected_generic = {
+      "BP_ChobiCommand_AddCoinBattleWin_C",
+      "BP_ChobiCommand_HideCoinUI_C",
+      "BP_ChobiCommand_HideSelectGlassGuide_C",
+      "BP_ChobiCommand_ShowSelectGlassGuide_C"};
+  CHECK(generic_classes == expected_generic);
   for (const std::string& cls : generic_classes) {
     CHECK(typed_all.count(cls) == 0);
   }
@@ -1360,6 +1681,558 @@ TEST_CASE("story.all_decoded_classes_dispatch_coverage") {
     ++evaluated;
   }
   CHECK_EQ(evaluated, 41);
+}
+
+TEST_CASE("story.typed_command_catalog_and_descriptor_table") {
+  const dg::save::Result<Json>& catalog_result =
+      command_handler_catalog_result();
+  REQUIRE(catalog_result.ok());
+  const Json& catalog = catalog_result.value();
+  REQUIRE(catalog.is_object());
+
+  const Json* schema = catalog.find("schema");
+  REQUIRE(schema != nullptr);
+  CHECK_EQ(schema->as_string(),
+           std::string("dgps4.event_command_handlers/1"));
+  const Json* summary = catalog.find("summary");
+  REQUIRE(summary != nullptr);
+  REQUIRE(summary->is_object());
+  const Json* before = summary->find("before_r27");
+  const Json* after = summary->find("after_r27");
+  REQUIRE(before != nullptr && before->is_object());
+  REQUIRE(after != nullptr && after->is_object());
+  auto summary_int = [](const Json& group, const char* key) -> int64_t {
+    const Json* value = group.find(key);
+    return value != nullptr && value->is_integer() ? value->as_int() : -1;
+  };
+  CHECK_EQ(summary_int(*before, "typed_event_classes"), int64_t(37));
+  CHECK_EQ(summary_int(*before, "silent_control_classes"), int64_t(4));
+  CHECK_EQ(summary_int(*before, "typed_classes_total"), int64_t(41));
+  CHECK_EQ(summary_int(*before, "generic_classes"), int64_t(132));
+  CHECK_EQ(summary_int(*before, "generic_exports"), int64_t(741));
+  CHECK_EQ(summary_int(*after, "typed_event_classes"), int64_t(165));
+  CHECK_EQ(summary_int(*after, "silent_control_classes"), int64_t(4));
+  CHECK_EQ(summary_int(*after, "typed_classes_total"), int64_t(169));
+  CHECK_EQ(summary_int(*after, "r27_new_typed_classes"), int64_t(128));
+  CHECK_EQ(summary_int(*after, "r27_new_typed_exports"), int64_t(724));
+  CHECK_EQ(summary_int(*after, "r27_new_typed_fields"), int64_t(285));
+  CHECK_EQ(summary_int(*after, "generic_unknown_classes"), int64_t(4));
+  CHECK_EQ(summary_int(*after, "generic_unknown_exports"), int64_t(17));
+
+  const Json* classes_json = catalog.find("classes");
+  REQUIRE(classes_json != nullptr);
+  REQUIRE(classes_json->is_object());
+  const auto& classes = classes_json->as_object();
+  CHECK_EQ(classes.size(), std::size_t(173));
+
+  int typed_events = 0;
+  int silent_controls = 0;
+  int r27_typed = 0;
+  int generic_unknown = 0;
+  int total_exports = 0;
+  for (const auto& item : classes) {
+    const std::string& cls = item.first;
+    const Json& entry = item.second;
+    const Json* origin = entry.find("origin");
+    const Json* status = entry.find("status");
+    const Json* decoded_exports = entry.find("decoded_exports");
+    REQUIRE(origin != nullptr && origin->is_string());
+    REQUIRE(status != nullptr && status->is_string());
+    REQUIRE(decoded_exports != nullptr && decoded_exports->is_integer());
+    total_exports += static_cast<int>(decoded_exports->as_int());
+    const std::string origin_text = origin->as_string();
+    const std::string status_text = status->as_string();
+    if (status_text == "typed_event") {
+      ++typed_events;
+      if (origin_text == "r27") {
+        ++r27_typed;
+        const Json* mapped = entry.find("schema_mapped");
+        const Json* fields = entry.find("fields");
+        const Json* evidence = entry.find("evidence");
+        const Json* event_kind = entry.find("event_kind");
+        REQUIRE(mapped != nullptr && mapped->is_bool());
+        REQUIRE(fields != nullptr && fields->is_array());
+        REQUIRE(evidence != nullptr && evidence->is_string());
+        REQUIRE(event_kind != nullptr && event_kind->is_string());
+        CHECK(mapped->as_bool());
+        CHECK(event_kind->as_string() != "command");
+        CHECK(!evidence->as_string().empty());
+        std::set<std::string> targets;
+        for (const Json& field : fields->as_array()) {
+          const Json* source = field.find("source");
+          const Json* target = field.find("target");
+          REQUIRE(source != nullptr && target != nullptr);
+          CHECK(!source->as_string().empty());
+          CHECK(!target->as_string().empty());
+          CHECK(targets.insert(target->as_string()).second);
+        }
+      }
+    } else if (status_text == "silent_control") {
+      ++silent_controls;
+    } else if (status_text == "generic_unknown") {
+      ++generic_unknown;
+      CHECK_EQ(origin_text, std::string("r27"));
+      const Json* reason = entry.find("reason");
+      const Json* fields = entry.find("fields");
+      REQUIRE(reason != nullptr && reason->is_string());
+      REQUIRE(fields != nullptr && fields->is_array());
+      CHECK(!reason->as_string().empty());
+      CHECK(fields->empty());
+    } else {
+      CHECK(false);
+    }
+    CHECK(!cls.empty());
+  }
+  CHECK_EQ(typed_events, 165);
+  CHECK_EQ(silent_controls, 4);
+  CHECK_EQ(r27_typed, 128);
+  CHECK_EQ(generic_unknown, 4);
+  CHECK_EQ(total_exports, 6054);
+
+  auto normalization_name = [](FieldNormalization normalization) {
+    switch (normalization) {
+      case FieldNormalization::Raw:
+        return "raw";
+      case FieldNormalization::StructSummary:
+        return "struct_summary";
+      case FieldNormalization::Text:
+        return "text";
+      case FieldNormalization::EnumSuffix:
+        return "enum_suffix";
+    }
+    return "";
+  };
+
+  std::size_t handler_count = 0;
+  const CommandHandlerSpec* handlers = command_handlers(handler_count);
+  REQUIRE(handlers != nullptr);
+  CHECK_EQ(handler_count, std::size_t(132));
+  std::set<std::string> table_classes;
+  int table_typed = 0;
+  int table_generic = 0;
+  for (std::size_t i = 0; i < handler_count; ++i) {
+    const CommandHandlerSpec& handler = handlers[i];
+    REQUIRE(handler.class_name != nullptr);
+    REQUIRE(handler.event_kind != nullptr);
+    REQUIRE(handler.category != nullptr);
+    REQUIRE(handler.reason != nullptr);
+    table_classes.insert(handler.class_name);
+    const auto it = classes.find(handler.class_name);
+    CHECK(it != classes.end());
+    if (it == classes.end()) {
+      continue;
+    }
+    const Json& entry = it->second;
+    const Json* event_kind = entry.find("event_kind");
+    const Json* category = entry.find("category");
+    const Json* status = entry.find("status");
+    REQUIRE(event_kind != nullptr && event_kind->is_string());
+    REQUIRE(category != nullptr && category->is_string());
+    REQUIRE(status != nullptr && status->is_string());
+    CHECK_EQ(std::string(handler.event_kind), event_kind->as_string());
+    CHECK_EQ(std::string(handler.category), category->as_string());
+    const bool manifest_typed = status->as_string() == "typed_event";
+    CHECK_EQ(handler.typed, manifest_typed);
+    const CommandHandlerSpec* found = find_command_handler(handler.class_name);
+    CHECK(found == &handlers[i]);
+    if (handler.typed) {
+      ++table_typed;
+      const Json* fields = entry.find("fields");
+      REQUIRE(fields != nullptr && fields->is_array());
+      CHECK_EQ(handler.field_count, fields->size());
+      const CommandFieldSpec* field_specs = command_fields(handler);
+      REQUIRE(field_specs != nullptr);
+      const std::size_t shared = std::min(handler.field_count, fields->size());
+      for (std::size_t j = 0; j < shared; ++j) {
+        const Json& field = fields->as_array()[j];
+        const Json* source = field.find("source");
+        const Json* target = field.find("target");
+        const Json* normalization = field.find("normalization");
+        REQUIRE(source != nullptr && target != nullptr &&
+                normalization != nullptr);
+        CHECK_EQ(std::string(field_specs[j].property),
+                 source->as_string());
+        CHECK_EQ(std::string(field_specs[j].field), target->as_string());
+        CHECK_EQ(std::string(normalization_name(field_specs[j].normalization)),
+                 normalization->as_string());
+      }
+    } else {
+      ++table_generic;
+      CHECK_EQ(std::string(handler.event_kind), std::string("command"));
+      CHECK_EQ(std::string(handler.category), std::string("unknown"));
+      CHECK_EQ(handler.field_count, std::size_t(0));
+      const Json* reason = entry.find("reason");
+      REQUIRE(reason != nullptr && reason->is_string());
+      CHECK_EQ(std::string(handler.reason), reason->as_string());
+    }
+  }
+  CHECK_EQ(table_typed, 128);
+  CHECK_EQ(table_generic, 4);
+  CHECK_EQ(table_classes.size(), std::size_t(132));
+  for (const auto& item : classes) {
+    const Json* origin = item.second.find("origin");
+    if (origin != nullptr && origin->as_string() == "r27") {
+      CHECK(table_classes.count(item.first) == 1);
+    }
+  }
+  CHECK(find_command_handler("CBS_Command_Log") == nullptr);
+  CHECK(find_command_handler("BCS_ChobiCommand_Dialogue") == nullptr);
+  CHECK(find_command_handler("BP_ChobiCommand_Unlisted_C") == nullptr);
+}
+
+TEST_CASE("story.typed_commands_synthetic_per_class") {
+  const dg::save::Result<Json>& catalog_result =
+      command_handler_catalog_result();
+  REQUIRE(catalog_result.ok());
+  const Json* classes_json = catalog_result.value().find("classes");
+  REQUIRE(classes_json != nullptr && classes_json->is_object());
+
+  int tested = 0;
+  for (const auto& item : classes_json->as_object()) {
+    const std::string& cls = item.first;
+    const Json& entry = item.second;
+    const Json* origin = entry.find("origin");
+    const Json* status = entry.find("status");
+    REQUIRE(origin != nullptr && status != nullptr);
+    if (origin->as_string() != "r27" ||
+        status->as_string() != "typed_event") {
+      continue;
+    }
+    const Json* event_kind_json = entry.find("event_kind");
+    const Json* category_json = entry.find("category");
+    const Json* fields_json = entry.find("fields");
+    REQUIRE(event_kind_json != nullptr && category_json != nullptr &&
+            fields_json != nullptr);
+    REQUIRE(fields_json->is_array());
+    const std::string event_kind = event_kind_json->as_string();
+    const std::string category = category_json->as_string();
+    Json::Object properties_object;
+    std::size_t field_index = 0;
+    for (const Json& field : fields_json->as_array()) {
+      const Json* source = field.find("source");
+      REQUIRE(source != nullptr);
+      CHECK(properties_object
+                .emplace(source->as_string(),
+                         synthetic_field_value(field, field_index))
+                .second);
+      ++field_index;
+    }
+    const Json properties(std::move(properties_object));
+    Builder builder;
+    const int command_id = builder.add(cls, properties);
+    const std::string path = "/Game/Test/Synthetic/" + cls;
+    builder.finish(path, {command_id});
+    ScriptLibrary library;
+    REQUIRE(library.add_script(std::move(builder.script)));
+    ScriptVm vm(library);
+    const double expected_wait = independent_wait_duration(properties);
+    const VmStatus run_status = vm.run(path);
+    CHECK(!has_event(vm, "command"));
+    const OutputEvent* typed_event = find_event(vm, event_kind);
+    CHECK(typed_event != nullptr);
+    if (typed_event != nullptr) {
+      CHECK_EQ(typed_event->command_class, cls);
+      CHECK_EQ(typed_event->kind, event_kind);
+      const Json* category_value = payload_field(typed_event, "category");
+      CHECK(category_value != nullptr && category_value->is_string());
+      if (category_value != nullptr && category_value->is_string()) {
+        CHECK_EQ(category_value->as_string(), category);
+      }
+      const Json* class_name = payload_field(typed_event, "class_name");
+      CHECK(class_name != nullptr && class_name->is_string());
+      if (class_name != nullptr && class_name->is_string()) {
+        CHECK_EQ(class_name->as_string(), cls);
+      }
+      check_typed_event_payload(dg_ctx, *typed_event, properties,
+                                *fields_json);
+    }
+    if (expected_wait > 0.0) {
+      CHECK(run_status == VmStatus::WaitingTimer);
+      CHECK(std::fabs(vm.timer_remaining() - expected_wait) < 1e-9);
+      if (run_status == VmStatus::WaitingTimer) {
+        CHECK(vm.step(expected_wait) == VmStatus::Finished);
+      }
+    } else {
+      CHECK(run_status == VmStatus::Finished);
+    }
+    ++tested;
+  }
+  CHECK_EQ(tested, 128);
+}
+
+TEST_CASE("story.typed_commands_replay_decoded_exports_per_class") {
+  const dg::save::Result<ScriptLibrary>& library_result =
+      decoded_library_result();
+  REQUIRE(library_result.ok());
+  const dg::save::Result<Json>& catalog_result =
+      command_handler_catalog_result();
+  REQUIRE(catalog_result.ok());
+  const Json* classes_json = catalog_result.value().find("classes");
+  REQUIRE(classes_json != nullptr && classes_json->is_object());
+
+  std::map<std::string, const Export*> first_exports;
+  for (const Script& script : library_result.value().scripts()) {
+    for (const Export& export_value : script.exports) {
+      if (first_exports.find(export_value.class_name) ==
+          first_exports.end()) {
+        first_exports.emplace(export_value.class_name, &export_value);
+      }
+    }
+  }
+
+  int replayed = 0;
+  std::set<std::string> replayed_classes;
+  for (const auto& item : classes_json->as_object()) {
+    const std::string& cls = item.first;
+    const Json& entry = item.second;
+    const Json* origin = entry.find("origin");
+    const Json* status = entry.find("status");
+    REQUIRE(origin != nullptr && status != nullptr);
+    if (origin->as_string() != "r27" ||
+        status->as_string() != "typed_event") {
+      continue;
+    }
+    const Json* event_kind_json = entry.find("event_kind");
+    const Json* category_json = entry.find("category");
+    const Json* fields_json = entry.find("fields");
+    REQUIRE(event_kind_json != nullptr && category_json != nullptr &&
+            fields_json != nullptr);
+    REQUIRE(fields_json->is_array());
+    const std::string event_kind = event_kind_json->as_string();
+    const std::string category = category_json->as_string();
+    const auto export_it = first_exports.find(cls);
+    CHECK(export_it != first_exports.end());
+    if (export_it == first_exports.end()) {
+      continue;
+    }
+    const Export& decoded_export = *export_it->second;
+    Builder builder;
+    const int command_id =
+        builder.add(cls, decoded_export.properties);
+    const std::string path = "/Game/Test/Replay/" + cls;
+    builder.finish(path, {command_id});
+    ScriptLibrary library;
+    REQUIRE(library.add_script(std::move(builder.script)));
+    ScriptVm vm(library);
+    VmStatus vm_status = vm.run(path);
+    int timer_steps = 0;
+    while (vm_status == VmStatus::WaitingTimer && timer_steps < 8) {
+      vm_status = vm.step(vm.timer_remaining() > 0.0
+                              ? vm.timer_remaining()
+                              : 1.0);
+      ++timer_steps;
+    }
+    CHECK(vm_status == VmStatus::Finished);
+    const OutputEvent* typed_event = find_event(vm, event_kind);
+    CHECK(typed_event != nullptr);
+    if (typed_event != nullptr) {
+      CHECK_EQ(typed_event->command_class, cls);
+      CHECK_NE(typed_event->kind, std::string("command"));
+      const Json* category_value = payload_field(typed_event, "category");
+      CHECK(category_value != nullptr && category_value->is_string());
+      if (category_value != nullptr && category_value->is_string()) {
+        CHECK_EQ(category_value->as_string(), category);
+      }
+      const Json* class_name = payload_field(typed_event, "class_name");
+      CHECK(class_name != nullptr && class_name->is_string());
+      if (class_name != nullptr && class_name->is_string()) {
+        CHECK_EQ(class_name->as_string(), cls);
+      }
+      check_typed_event_payload(dg_ctx, *typed_event,
+                                decoded_export.properties, *fields_json);
+    }
+    ++replayed;
+    replayed_classes.insert(cls);
+  }
+  CHECK_EQ(replayed, 128);
+  CHECK_EQ(replayed_classes.size(), std::size_t(128));
+}
+
+TEST_CASE("story.typed_command_waits_unknown_generic_and_real_wait_export") {
+  {
+    Builder builder;
+    const int command_id = builder.add(
+        "BCS_ChobiCommand_ChangeComicImage",
+        make_props({{"Image", instanced_path("/Game/Test/Img.Img")},
+                    {"Duration", Json(2.0)},
+                    {"Wait", Json(false)}}));
+    builder.finish("/Game/Test/S_TypedWaitFalse", {command_id});
+    ScriptLibrary library;
+    REQUIRE(library.add_script(std::move(builder.script)));
+    ScriptVm vm(library);
+    CHECK(vm.run("/Game/Test/S_TypedWaitFalse") == VmStatus::Finished);
+    const OutputEvent* event = find_event(vm, "change_comic_image");
+    REQUIRE(event != nullptr);
+    CHECK(std::fabs(payload_field(event, "duration")->as_double() - 2.0) <
+          1e-9);
+    CHECK(!payload_field(event, "wait")->as_bool());
+  }
+  {
+    Builder builder;
+    const int command_id = builder.add(
+        "BCS_ChobiCommand_ShowEnding",
+        make_props({{"Image", instanced_path("/Game/Test/Ending.Img")},
+                    {"Heading", ftext("END_H")},
+                    {"FadeSeconds", Json(0.75)},
+                    {"MaxWaitSeconds", Json(3.0)},
+                    {"Wait", Json(true)}}));
+    builder.finish("/Game/Test/S_TypedWaitPriority", {command_id});
+    ScriptLibrary library;
+    REQUIRE(library.add_script(std::move(builder.script)));
+    ScriptVm vm(library);
+    CHECK(vm.run("/Game/Test/S_TypedWaitPriority") ==
+          VmStatus::WaitingTimer);
+    CHECK(std::fabs(vm.timer_remaining() - 0.75) < 1e-9);
+    REQUIRE(find_event(vm, "show_ending") != nullptr);
+    CHECK(vm.step(0.75) == VmStatus::Finished);
+  }
+  {
+    Builder builder;
+    const int command_id = builder.add(
+        "BCS_ChobiCommand_HideSubLevel",
+        make_props({{"Level", instanced_path("/Game/Test/Map/Sub")},
+                    {"Wait", Json(true)},
+                    {"MaxWaitSeconds", Json(1.25)}}));
+    builder.finish("/Game/Test/S_TypedMaxWait", {command_id});
+    ScriptLibrary library;
+    REQUIRE(library.add_script(std::move(builder.script)));
+    ScriptVm vm(library);
+    CHECK(vm.run("/Game/Test/S_TypedMaxWait") == VmStatus::WaitingTimer);
+    CHECK(std::fabs(vm.timer_remaining() - 1.25) < 1e-9);
+    const OutputEvent* event = find_event(vm, "hide_sub_level");
+    REQUIRE(event != nullptr);
+    CHECK_EQ(payload_field(event, "level")->as_string(),
+             std::string("/Game/Test/Map/Sub"));
+    CHECK(vm.step(1.25) == VmStatus::Finished);
+  }
+  {
+    Builder builder;
+    const int command_id = builder.add(
+        "BCS_ChobiCommand_HideComicBlackOut",
+        make_props({{"Duration", Json(0.0)}, {"Wait", Json(true)}}));
+    builder.finish("/Game/Test/S_TypedZeroDuration", {command_id});
+    ScriptLibrary library;
+    REQUIRE(library.add_script(std::move(builder.script)));
+    ScriptVm vm(library);
+    CHECK(vm.run("/Game/Test/S_TypedZeroDuration") == VmStatus::Finished);
+    CHECK(find_event(vm, "hide_comic_black_out") != nullptr);
+  }
+  {
+    const dg::save::Result<ScriptLibrary>& result =
+        decoded_library_result();
+    REQUIRE(result.ok());
+    const Script* script = result.value().find(
+        "/Game/Bacchus/EventScript/Event/EVENT_090/CS_EVENT_090_00");
+    REQUIRE(script != nullptr);
+    const Export* export18 = script->find_export(18);
+    const Export* export19 = script->find_export(19);
+    REQUIRE(export18 != nullptr);
+    REQUIRE(export19 != nullptr);
+    CHECK_EQ(export18->class_name,
+             std::string("BCS_ChobiCommand_HideComicBlackOut"));
+    CHECK_EQ(export19->class_name,
+             std::string("BCS_ChobiCommand_HideComicBlackOut"));
+
+    Builder builder;
+    const int command_id =
+        builder.add(export18->class_name, export18->properties);
+    builder.finish("/Game/Test/S_RealHideComicWait", {command_id});
+    ScriptLibrary library;
+    REQUIRE(library.add_script(std::move(builder.script)));
+    ScriptVm vm(library);
+    const double expected_duration =
+        property_number(*export18, "Duration", 0.0);
+    CHECK(vm.run("/Game/Test/S_RealHideComicWait") ==
+          VmStatus::WaitingTimer);
+    CHECK(std::fabs(vm.timer_remaining() - expected_duration) < 1e-9);
+    const OutputEvent* event = find_event(vm, "hide_comic_black_out");
+    REQUIRE(event != nullptr);
+    CHECK(std::fabs(payload_field(event, "duration")->as_double() -
+                    expected_duration) < 1e-9);
+    CHECK(payload_field(event, "wait")->as_bool());
+    CHECK(vm.step(vm.timer_remaining()) == VmStatus::Finished);
+
+    Builder builder19;
+    const int command19 =
+        builder19.add(export19->class_name, export19->properties);
+    builder19.finish("/Game/Test/S_RealHideComicWaitNoDuration",
+                     {command19});
+    ScriptLibrary library19;
+    REQUIRE(library19.add_script(std::move(builder19.script)));
+    ScriptVm vm19(library19);
+    CHECK(vm19.run("/Game/Test/S_RealHideComicWaitNoDuration") ==
+          VmStatus::Finished);
+    const OutputEvent* event19 = find_event(vm19, "hide_comic_black_out");
+    REQUIRE(event19 != nullptr);
+    CHECK(payload_field(event19, "wait")->as_bool());
+    CHECK(payload_field(event19, "duration") == nullptr);
+  }
+
+  const dg::save::Result<Json>& catalog_result =
+      command_handler_catalog_result();
+  REQUIRE(catalog_result.ok());
+  const Json* classes_json = catalog_result.value().find("classes");
+  REQUIRE(classes_json != nullptr && classes_json->is_object());
+  int unknown_count = 0;
+  for (const auto& item : classes_json->as_object()) {
+    const Json& entry = item.second;
+    const Json* status = entry.find("status");
+    REQUIRE(status != nullptr);
+    if (status->as_string() != "generic_unknown") {
+      continue;
+    }
+    const Json* reason = entry.find("reason");
+    REQUIRE(reason != nullptr && reason->is_string());
+    const std::string cls = item.first;
+    const Json properties = make_props(
+        {{"RequiredContextClass", Json("SyntheticUnknown")},
+         {"ProbeValue", Json(1.25)}});
+    Builder builder;
+    const int command_id = builder.add(cls, properties);
+    const std::string path = "/Game/Test/Unknown/" + cls;
+    builder.finish(path, {command_id});
+    ScriptLibrary library;
+    REQUIRE(library.add_script(std::move(builder.script)));
+    ScriptVm vm(library);
+    CHECK(vm.run(path) == VmStatus::Finished);
+    const OutputEvent* event = find_event(vm, "command");
+    REQUIRE(event != nullptr);
+    CHECK_EQ(event->command_class, cls);
+    const Json* category = payload_field(event, "category");
+    CHECK(category != nullptr && category->is_string() &&
+          category->as_string() == "unknown");
+    const Json* schema_mapped = payload_field(event, "schema_mapped");
+    CHECK(schema_mapped != nullptr && schema_mapped->is_bool() &&
+          !schema_mapped->as_bool());
+    const Json* actual_reason = payload_field(event, "unknown_reason");
+    CHECK(actual_reason != nullptr && actual_reason->is_string() &&
+          actual_reason->as_string() == reason->as_string());
+    const Json* raw_properties = payload_field(event, "properties");
+    CHECK(raw_properties != nullptr);
+    if (raw_properties != nullptr) {
+      CHECK(json_equal(*raw_properties, properties));
+    }
+    ++unknown_count;
+  }
+  CHECK_EQ(unknown_count, 4);
+  {
+    Builder builder;
+    const int command_id = builder.add(
+        "BP_ChobiCommand_NotInCatalog_C",
+        make_props({{"Duration", Json(0.35)}, {"Wait", Json(true)}}));
+    builder.finish("/Game/Test/S_GenericFallbackWait", {command_id});
+    ScriptLibrary library;
+    REQUIRE(library.add_script(std::move(builder.script)));
+    ScriptVm vm(library);
+    CHECK(vm.run("/Game/Test/S_GenericFallbackWait") ==
+          VmStatus::WaitingTimer);
+    CHECK(std::fabs(vm.timer_remaining() - 0.35) < 1e-9);
+    const OutputEvent* event = find_event(vm, "command");
+    REQUIRE(event != nullptr);
+    CHECK(payload_field(event, "category") == nullptr);
+    CHECK(payload_field(event, "unknown_reason") == nullptr);
+    CHECK(vm.step(0.35) == VmStatus::Finished);
+  }
 }
 
 namespace {

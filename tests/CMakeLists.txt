@@ -112,6 +112,10 @@ if(NOT DG_TARGET_PS4)
     story.conditions_core_and_chobi
     story.command_events_and_generic_dispatch
     story.all_decoded_classes_dispatch_coverage
+    story.typed_command_catalog_and_descriptor_table
+    story.typed_commands_synthetic_per_class
+    story.typed_commands_replay_decoded_exports_per_class
+    story.typed_command_waits_unknown_generic_and_real_wait_export
     story.decoded_library_smoke_executes_all_scripts
     story.determinism_same_seed
   )
