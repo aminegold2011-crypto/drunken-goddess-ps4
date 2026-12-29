@@ -48,9 +48,16 @@ add_executable(dg_search_collection_tests
 target_include_directories(dg_search_collection_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/..")
 target_link_libraries(dg_search_collection_tests PRIVATE dg_search_collection dg_warnings)
 
+# g02 scoring, difficulty and result-screen logic tests.
+add_executable(dg_scoring_tests
+  test_scoring.cpp)
+target_include_directories(dg_scoring_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/..")
+target_link_libraries(dg_scoring_tests PRIVATE dg_scoring dg_warnings)
+
 if(NOT DG_TARGET_PS4)
   add_test(NAME gameplay.json COMMAND dg_gameplay_json_tests)
   add_test(NAME gameplay.loader COMMAND dg_gameplay_loader_tests)
   add_test(NAME gameplay.rules COMMAND dg_gameplay_rules_tests)
   add_test(NAME gameplay.search_collection COMMAND dg_search_collection_tests)
+  add_test(NAME gameplay.scoring COMMAND dg_scoring_tests)
 endif()
