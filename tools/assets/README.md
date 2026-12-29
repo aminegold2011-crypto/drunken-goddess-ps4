@@ -109,6 +109,43 @@ Fragment entries: 89 `raw/glb` (`models/static/<slug>`) and 265 `data/json` (263
 catalog, index). The current d04/s06 runtime is 2D-only; see `analysis/models/README.md`
 § "Runtime asset conversion (task x08)" for counts, schema and runtime scope.
 
+## Localization compiler (`compile_localization.py`, x04)
+
+`tools/assets/compile_localization.py` compiles the committed e07 extracts under
+`analysis/text/extracted/` (plus b13's `analysis/text/localization_map.json`)
+into the compact deterministic runtime bundle and asset fragment:
+
+```powershell
+python tools\assets\compile_localization.py             # regenerate outputs
+python tools\assets\compile_localization.py --check     # verify committed bytes
+python tests\assets\test_compile_localization.py -v     # 10 stdlib tests
+```
+
+Outputs (all LF, deterministic, small derived data):
+
+- `data/localization/localization.json` — 1,489,004 B, sha256
+  `ce6fbc26cec84b8ef32354f1510d23ee1ea0721ac9ffd322e95cd1050abfd854`;
+  minified `dg-loc` v1 accepted by d10's `LocTable`/`Localizer`:
+  17 tables, 1,447 canonical `namespace.key` entries x 15 languages
+  (21,705 non-empty values, 0 missing, 0 empty), explicit fallback chains
+  (default `en`; `es-419 -> es -> en`). Cross-checked byte-for-byte against
+  e07's `localization_dgloc.json`, `localization_wide.csv`,
+  `aggregates.json` and `unicode_audit.json`; engine/plugin `.locres` data is
+  excluded (zero key/namespace overlap).
+- `data/localization/index.json` — metrics, per-language/table counts, UI
+  language menu order/labels, exact C++ `lookup_chains`, source hashes and
+  provenance (not packed).
+- `analysis/localization/localization_fragment.json` — one `data/json` entry
+  `data/localization/strings`, `residency: "preload"`, `priority: 60`,
+  `meta: {dataset: "localization", encoding: "utf-8", schema: "dg-loc/1"}`.
+  `build_manifest.py --fragment analysis\localization\localization_fragment.json
+  --out <temp>\manifest.json --verify --json` packs it zlib-compressed into
+  the `data` pack (477,535 B verified).
+
+Schemas: `schemas/localization/dg_loc_runtime.schema.json` and
+`schemas/localization/localization_index.schema.json`. Full specification and
+verification evidence: [`docs/formats/localization_bundle.md`](../../docs/formats/localization_bundle.md).
+
 ## Asset pipeline validation gate (`check_asset_pipeline.py`)
 
 `tools/assets/check_asset_pipeline.py` is the stdlib-only CI gate for the

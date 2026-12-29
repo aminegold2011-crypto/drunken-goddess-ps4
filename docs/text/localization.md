@@ -421,6 +421,23 @@ original game text (never commit original game dumps); runtime loads them
 with `Localizer::load_json_file`/`load_csv_file` and validates with
 `run_tests.py` plus the C++ test binary.
 
+## Compiled runtime bundle (task x04)
+
+e07's extracts (`analysis/text/extracted/localization_long.json` and canonical
+`localization_dgloc.json` / `localization_wide.csv`) are now compiled into the
+committed runtime dataset `data/localization/localization.json` (17 tables,
+1,447 keys x 15 languages, explicit fallback chains, compact canonical JSON)
+with metadata in `data/localization/index.json` and an asset fragment at
+`analysis/localization/localization_fragment.json`. The C++ runtime loads it
+unchanged with `Localizer::load_json_file` / `LocTable::load_json_file`.
+Rebuild and verify with `python tools/assets/compile_localization.py` and
+`python tools/assets/compile_localization.py --check`; tests live in
+`tests/assets/test_compile_localization.py`. Full format, fallback-chain,
+metrics and exclusion details: `docs/formats/localization_bundle.md`. Schema:
+`schemas/localization/dg_loc_runtime.schema.json`. This does not change the
+`dg-loc` v1 parser/runtime contract or `loc_import.py`; the compiled payload
+adds the explicit fallback map to the same 1,447x15 entry data.
+
 ## Known limitations and next steps
 
 - No real game string table has been imported yet because `a12`/`b13`/`e07`
