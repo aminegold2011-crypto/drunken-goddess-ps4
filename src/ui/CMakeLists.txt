@@ -56,6 +56,14 @@ set(DG_UI_SOURCES
     glyph_atlas.cpp
     text_renderer.cpp
     software_quad_sink.cpp
+    runtime/ui_json.cpp
+    runtime/ui_parse.cpp
+    runtime/ui_model.cpp
+    runtime/ui_catalog.cpp
+    runtime/ui_extracted.cpp
+    runtime/ui_layout_engine.cpp
+    runtime/ui_screen_runtime.cpp
+    runtime/ui_screen_renderer.cpp
 )
 if(NOT DG_UI_TARGET_PS4)
     # Host-only system font discovery (uses std::filesystem). PS4 builds load
