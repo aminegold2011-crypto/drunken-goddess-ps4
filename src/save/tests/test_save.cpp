@@ -2108,6 +2108,14 @@ TEST_CASE(ProfileSaveRoundTripAndValidation) {
     profile.player_level = 4;
     profile.total_xp = 980;
     profile.run_alcohol_consumed = 42.5;
+    profile.game_level = 3;
+    profile.level_win_count = 5;
+    profile.skill_item_ranks = {{"101", 2}, {"205", 1}};
+    profile.seen_skill_ranks = {{"101", 1}};
+    profile.has_won_against_fam = true;
+    profile.bar_drink_bonus_pending = true;
+    profile.fam_room_morning_talk_pending = true;
+    profile.fam_in_room = true;
 
     Json json = profile_to_json(profile);
     for (const char* key : {"lastSavedTime", "clearRoundIndex", "unlockedDrinkIDs",
@@ -2120,8 +2128,17 @@ TEST_CASE(ProfileSaveRoundTripAndValidation) {
                             "bHasSeenFirstPlayHelp", "bHasSeenLevelHelp",
                             "bHasSeenFamTrickHelp", "bHasAcquiredRabbitMemo",
                             "bHasPressedChallengeButton", "oneNightCount", "coins",
-                            "playerLevel", "totalXP", "runAlcoholConsumed"}) {
+                            "playerLevel", "totalXP", "runAlcoholConsumed", "gameLevel",
+                            "levelWinCount", "skillItemRanks", "seenSkillRanks",
+                            "bHasWonAgainstFam", "bBarDrinkBonusPending",
+                            "bFamRoomMorningTalkPending", "bFamInRoom"}) {
         CHECK_MSG(json.find(key) != nullptr, key);
+    }
+    const Json* ranks_json = json.find("skillItemRanks");
+    CHECK(ranks_json != nullptr && ranks_json->is_object());
+    if (ranks_json) {
+        const Json* r101 = ranks_json->find("101");
+        CHECK(r101 != nullptr && r101->is_integer() && r101->as_int() == 2);
     }
     const Json* search = json.find("search");
     CHECK(search != nullptr && search->is_object());
@@ -2207,6 +2224,45 @@ TEST_CASE(ProfileSaveRoundTripAndValidation) {
     }
     {
         Json p = Json::object();
+        p.set("gameLevel", -1);
+        check_invalid(p, false);
+    }
+    {
+        Json p = Json::object();
+        p.set("levelWinCount", std::string("5"));
+        check_invalid(p, true);
+    }
+    {
+        Json p = Json::object();
+        Json ranks = Json::object();
+        ranks.set("101", std::string("two"));
+        p.set("skillItemRanks", std::move(ranks));
+        check_invalid(p, true);
+    }
+    {
+        Json p = Json::object();
+        p.set("seenSkillRanks", Json::array({Json(static_cast<int64_t>(1))}));
+        check_invalid(p, true);
+    }
+    {
+        Json p = Json::object();
+        Json ranks = Json::object();
+        ranks.set("101", -2);
+        p.set("skillItemRanks", std::move(ranks));
+        check_invalid(p, false);
+    }
+    {
+        Json p = Json::object();
+        p.set("bHasWonAgainstFam", std::string("true"));
+        check_invalid(p, true);
+    }
+    {
+        Json p = Json::object();
+        p.set("bFamInRoom", 1);
+        check_invalid(p, true);
+    }
+    {
+        Json p = Json::object();
         Json arr = Json::array();
         for (size_t i = 0; i <= kMaxIdEntries; ++i) arr.push(Json(std::string("id")));
         p.set("unlockedDrinkIDs", std::move(arr));
@@ -2258,6 +2314,10 @@ TEST_CASE(ProfileSaveRoundTripAndValidation) {
     wild.run_alcohol_consumed = std::numeric_limits<double>::infinity();
     wild.unlocked_drink_ids = {"ok", "ok", "", "bad\nid", std::string(kMaxIdLength + 1, 'a')};
     wild.acquired_soul_counts = {{"soul_1", -4}, {"", 2}, {"soul_2", 7}};
+    wild.game_level = -2;
+    wild.level_win_count = kMaxGameplayCounter + 10;
+    wild.skill_item_ranks = {{"101", -3}, {"", 2}, {"205", 7}};
+    wild.seen_skill_ranks = {{"101", kMaxGameplayCounter + 5}};
     wild.search.player_alcohol = -2.0;
     wild.search.max_search_count = -9;
     wild.search.soul_assignments = {SoulAssignment{"spot_1", "soul_1"},
@@ -2278,6 +2338,13 @@ TEST_CASE(ProfileSaveRoundTripAndValidation) {
     CHECK_EQ(wild.acquired_soul_counts.size(), static_cast<size_t>(2));
     CHECK_EQ(wild.acquired_soul_counts["soul_1"], 0);
     CHECK_EQ(wild.acquired_soul_counts["soul_2"], 7);
+    CHECK_EQ(wild.game_level, 0);
+    CHECK_EQ(wild.level_win_count, kMaxGameplayCounter);
+    CHECK_EQ(wild.skill_item_ranks.size(), static_cast<size_t>(2));
+    CHECK_EQ(wild.skill_item_ranks["101"], 0);
+    CHECK_EQ(wild.skill_item_ranks["205"], 7);
+    CHECK_EQ(wild.seen_skill_ranks.size(), static_cast<size_t>(1));
+    CHECK_EQ(wild.seen_skill_ranks["101"], kMaxGameplayCounter);
     CHECK_EQ(wild.search.player_alcohol, 0.0);
     CHECK_EQ(wild.search.max_search_count, 0);
     CHECK_EQ(wild.search.soul_assignments.size(), static_cast<size_t>(1));
@@ -2309,6 +2376,97 @@ TEST_CASE(ProfileSaveRoundTripAndValidation) {
     CHECK(recovered.status == LoadStatus::RecoveredFromBackup);
     CHECK(recovered.save == check_wild);
     CHECK(path_exists(path + ".corrupt"));
+}
+
+TEST_CASE(ProfileSaveV1Migration) {
+    // Schema v1 payload as written before b20: only the r04 fields exist.
+    Json v1 = Json::object();
+    v1.set("schemaVersion", 1);
+    v1.set("lastSavedTime", std::string("2026-12-29T12:00:00Z"));
+    v1.set("clearRoundIndex", 4);
+    v1.set("unlockedDrinkIDs", Json::array({Json(std::string("3")), Json(std::string("9"))}));
+    v1.set("currentSkillItemIDs", Json::array({Json(std::string("101"))}));
+    Json wins = Json::object();
+    wins.set("2", 3);
+    v1.set("eachRoundWinCounts", std::move(wins));
+    v1.set("bHasSeenLevelHelp", true);
+    v1.set("oneNightCount", 2);
+    v1.set("coins", 321);
+    v1.set("playerLevel", 7);
+    v1.set("totalXP", 1234);
+    v1.set("runAlcoholConsumed", 12.5);
+
+    auto encoded = encode_dgrs(v1, false);
+    CHECK(encoded.ok());
+    if (!encoded.ok()) return;
+
+    auto codec = make_profile_codec();
+    CHECK_EQ(codec.current_version(), 2);
+    CHECK(codec.has_migration(1));
+    auto decoded = codec.decode(encoded.value());
+    CHECK(decoded.ok());
+    if (decoded.ok()) {
+        const Json& p = decoded.value();
+        const Json* sv = p.find("schemaVersion");
+        CHECK(sv != nullptr && sv->is_integer() && sv->as_int() == 2);
+        for (const char* key : {"gameLevel", "levelWinCount", "skillItemRanks",
+                                "seenSkillRanks", "bHasWonAgainstFam", "bBarDrinkBonusPending",
+                                "bFamRoomMorningTalkPending", "bFamInRoom"}) {
+            CHECK_MSG(p.find(key) != nullptr, key);
+        }
+        auto parsed = profile_from_json(p);
+        CHECK(parsed.ok());
+        if (parsed.ok()) {
+            const ProfileSave& s = parsed.value();
+            CHECK_EQ(s.clear_round_index, 4);
+            CHECK_EQ(s.coins, 321);
+            CHECK_EQ(s.player_level, 7);
+            CHECK_EQ(s.total_xp, 1234);
+            CHECK_EQ(s.run_alcohol_consumed, 12.5);
+            CHECK_EQ(s.one_night_count, 2);
+            CHECK(s.has_seen_level_help);
+            CHECK_EQ(s.unlocked_drink_ids.size(), static_cast<size_t>(2));
+            CHECK_EQ(s.current_skill_item_ids.size(), static_cast<size_t>(1));
+            CHECK_EQ(s.each_round_win_counts.at("2"), 3);
+            CHECK_EQ(s.game_level, 0);
+            CHECK_EQ(s.level_win_count, 0);
+            CHECK(s.skill_item_ranks.empty());
+            CHECK(s.seen_skill_ranks.empty());
+            CHECK(!s.has_won_against_fam);
+            CHECK(!s.bar_drink_bonus_pending);
+            CHECK(!s.fam_room_morning_talk_pending);
+            CHECK(!s.fam_in_room);
+        }
+    }
+
+    // ProfileStore loads a v1 file on disk and migrates it to v2 fields.
+    TempDir dir;
+    const std::string path = dir.file("save/profile_v1.sav");
+    CHECK(atomic_write_file(path, encoded.value()).ok());
+    ProfileStore store(path);
+    auto loaded = store.load();
+    CHECK(loaded.status == LoadStatus::Loaded);
+    if (loaded.status == LoadStatus::Loaded) {
+        CHECK_EQ(loaded.save.clear_round_index, 4);
+        CHECK_EQ(loaded.save.coins, 321);
+        CHECK_EQ(loaded.save.game_level, 0);
+        CHECK_EQ(loaded.save.level_win_count, 0);
+        CHECK(loaded.save.skill_item_ranks.empty());
+        CHECK(loaded.save.seen_skill_ranks.empty());
+        CHECK(!loaded.save.fam_in_room);
+    }
+
+    // Invalid v1 payload fails migration instead of silently defaulting.
+    Json bad_v1 = Json::object();
+    bad_v1.set("schemaVersion", 1);
+    bad_v1.set("coins", std::string("oops"));
+    auto bad_bytes = encode_dgrs(bad_v1, false);
+    CHECK(bad_bytes.ok());
+    if (bad_bytes.ok()) {
+        auto bad_dec = codec.decode(bad_bytes.value());
+        CHECK(!bad_dec.ok());
+        if (!bad_dec.ok()) CHECK(bad_dec.error().code == ErrorCode::MigrationFailed);
+    }
 }
 
 TEST_CASE(ChallengeSaveRoundTripAndValidation) {

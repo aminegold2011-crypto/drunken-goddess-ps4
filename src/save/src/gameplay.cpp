@@ -55,7 +55,14 @@ bool operator==(const ProfileSave& a, const ProfileSave& b) {
            a.has_pressed_challenge_button == b.has_pressed_challenge_button &&
            a.one_night_count == b.one_night_count && a.coins == b.coins &&
            a.player_level == b.player_level && a.total_xp == b.total_xp &&
-           a.run_alcohol_consumed == b.run_alcohol_consumed;
+           a.run_alcohol_consumed == b.run_alcohol_consumed &&
+           a.game_level == b.game_level && a.level_win_count == b.level_win_count &&
+           a.skill_item_ranks == b.skill_item_ranks &&
+           a.seen_skill_ranks == b.seen_skill_ranks &&
+           a.has_won_against_fam == b.has_won_against_fam &&
+           a.bar_drink_bonus_pending == b.bar_drink_bonus_pending &&
+           a.fam_room_morning_talk_pending == b.fam_room_morning_talk_pending &&
+           a.fam_in_room == b.fam_in_room;
 }
 
 bool operator!=(const ProfileSave& a, const ProfileSave& b) { return !(a == b); }
@@ -669,6 +676,10 @@ void sanitize_profile_save(ProfileSave& save) {
     save.total_xp = clamp_int(save.total_xp, 0, kMaxGameplayCounter);
     save.run_alcohol_consumed =
         clamp_finite(save.run_alcohol_consumed, 0.0, kMaxGameplayCounter, 0.0);
+    save.game_level = clamp_int(save.game_level, 0, kMaxGameplayCounter);
+    save.level_win_count = clamp_int(save.level_win_count, 0, kMaxGameplayCounter);
+    sanitize_count_map(save.skill_item_ranks);
+    sanitize_count_map(save.seen_skill_ranks);
 }
 
 bool validate_profile_payload(const Json& payload, std::string& error) {
@@ -706,7 +717,15 @@ bool validate_profile_payload(const Json& payload, std::string& error) {
         !validate_optional_int(payload, "playerLevel", path, 0, kMaxGameplayCounter, error) ||
         !validate_optional_int(payload, "totalXP", path, 0, kMaxGameplayCounter, error) ||
         !validate_optional_number(payload, "runAlcoholConsumed", path, 0.0,
-                                  kMaxGameplayCounter, error)) {
+                                  kMaxGameplayCounter, error) ||
+        !validate_optional_int(payload, "gameLevel", path, 0, kMaxGameplayCounter, error) ||
+        !validate_optional_int(payload, "levelWinCount", path, 0, kMaxGameplayCounter, error) ||
+        !validate_count_map(payload, "skillItemRanks", path, error) ||
+        !validate_count_map(payload, "seenSkillRanks", path, error) ||
+        !validate_optional_bool(payload, "bHasWonAgainstFam", path, error) ||
+        !validate_optional_bool(payload, "bBarDrinkBonusPending", path, error) ||
+        !validate_optional_bool(payload, "bFamRoomMorningTalkPending", path, error) ||
+        !validate_optional_bool(payload, "bFamInRoom", path, error)) {
         return false;
     }
     if (const Json* search = payload.find("search")) {
@@ -780,6 +799,14 @@ Json profile_to_json(const ProfileSave& save) {
     root.set("playerLevel", s.player_level);
     root.set("totalXP", s.total_xp);
     root.set("runAlcoholConsumed", s.run_alcohol_consumed);
+    root.set("gameLevel", s.game_level);
+    root.set("levelWinCount", s.level_win_count);
+    write_count_map(root, "skillItemRanks", s.skill_item_ranks);
+    write_count_map(root, "seenSkillRanks", s.seen_skill_ranks);
+    root.set("bHasWonAgainstFam", s.has_won_against_fam);
+    root.set("bBarDrinkBonusPending", s.bar_drink_bonus_pending);
+    root.set("bFamRoomMorningTalkPending", s.fam_room_morning_talk_pending);
+    root.set("bFamInRoom", s.fam_in_room);
     return root;
 }
 
@@ -825,15 +852,45 @@ Result<ProfileSave> profile_from_json(const Json& payload) {
         !read_optional_int(o, "coins", s.coins, path, error) ||
         !read_optional_int(o, "playerLevel", s.player_level, path, error) ||
         !read_optional_int(o, "totalXP", s.total_xp, path, error) ||
-        !read_optional_number(o, "runAlcoholConsumed", s.run_alcohol_consumed, path, error)) {
+        !read_optional_number(o, "runAlcoholConsumed", s.run_alcohol_consumed, path, error) ||
+        !read_optional_int(o, "gameLevel", s.game_level, path, error) ||
+        !read_optional_int(o, "levelWinCount", s.level_win_count, path, error) ||
+        !read_count_map(o, "skillItemRanks", s.skill_item_ranks, path, error) ||
+        !read_count_map(o, "seenSkillRanks", s.seen_skill_ranks, path, error) ||
+        !read_optional_bool(o, "bHasWonAgainstFam", s.has_won_against_fam, path, error) ||
+        !read_optional_bool(o, "bBarDrinkBonusPending", s.bar_drink_bonus_pending, path,
+                            error) ||
+        !read_optional_bool(o, "bFamRoomMorningTalkPending", s.fam_room_morning_talk_pending,
+                            path, error) ||
+        !read_optional_bool(o, "bFamInRoom", s.fam_in_room, path, error)) {
         return Result<ProfileSave>::failure(ErrorCode::ValidationFailed, error);
     }
     sanitize_profile_save(s);
     return Result<ProfileSave>::success(std::move(s));
 }
 
+namespace {
+
+// b20 schema v1 -> v2: the 8 newly confirmed native BCS_SaveGame/GameLevel
+// fields are optional on read and take their documented defaults. Parsing the
+// validated v1 payload and re-emitting the v2 shape keeps the migration pure
+// and deterministic (DgrsCodec sets schemaVersion = 2 afterwards).
+bool migrate_profile_v1_to_v2(Json& payload, std::string& error) {
+    auto parsed = profile_from_json(payload);
+    if (!parsed.ok()) {
+        error = "profile v1 payload invalid: " + parsed.error().message;
+        return false;
+    }
+    payload = profile_to_json(parsed.value());
+    return true;
+}
+
+}  // namespace
+
 DgrsCodec make_profile_codec() {
-    return DgrsCodec("profile", kProfileSchemaVersion, &validate_profile_payload);
+    DgrsCodec codec("profile", kProfileSchemaVersion, &validate_profile_payload);
+    codec.register_migration(1, &migrate_profile_v1_to_v2);
+    return codec;
 }
 
 // --- Challenge ------------------------------------------------------------
