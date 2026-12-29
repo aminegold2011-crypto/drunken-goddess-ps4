@@ -68,6 +68,9 @@ void ScreenRuntime::reset_transient_state()
     }
     switcher_overrides_.clear();
     original_text_.clear();
+    original_visibility_.clear();
+    original_percent_.clear();
+    appended_ranges_.clear();
     focused_ = -1;
     hovered_ = -1;
     pressed_ = -1;
@@ -224,6 +227,209 @@ bool ScreenRuntime::clear_text(const std::string& path)
     original_text_.erase(it);
     recompute();
     return true;
+}
+
+Visibility ScreenRuntime::node_visibility(int idx) const
+{
+    if (idx < 0 || static_cast<std::size_t>(idx) >= model_.nodes.size()) {
+        return Visibility::Visible;
+    }
+    return model_.nodes[static_cast<std::size_t>(idx)].visibility;
+}
+
+float ScreenRuntime::node_percent(int idx) const
+{
+    if (idx < 0 || static_cast<std::size_t>(idx) >= model_.nodes.size()) {
+        return 1.0f;
+    }
+    return model_.nodes[static_cast<std::size_t>(idx)].percent;
+}
+
+bool ScreenRuntime::set_visibility(const std::string& path, Visibility visibility)
+{
+    const int idx = find_node(path);
+    if (idx < 0) {
+        return false;
+    }
+    if (original_visibility_.find(idx) == original_visibility_.end()) {
+        original_visibility_[idx] = model_.nodes[static_cast<std::size_t>(idx)].visibility;
+    }
+    model_.nodes[static_cast<std::size_t>(idx)].visibility = visibility;
+    recompute();
+    return true;
+}
+
+bool ScreenRuntime::clear_visibility(const std::string& path)
+{
+    const int idx = find_node(path);
+    if (idx < 0) {
+        return false;
+    }
+    const auto it = original_visibility_.find(idx);
+    if (it == original_visibility_.end()) {
+        return false;
+    }
+    model_.nodes[static_cast<std::size_t>(idx)].visibility = it->second;
+    original_visibility_.erase(it);
+    recompute();
+    return true;
+}
+
+bool ScreenRuntime::set_percent(const std::string& path, float percent)
+{
+    const int idx = find_node(path);
+    if (idx < 0) {
+        return false;
+    }
+    if (original_percent_.find(idx) == original_percent_.end()) {
+        original_percent_[idx] = model_.nodes[static_cast<std::size_t>(idx)].percent;
+    }
+    model_.nodes[static_cast<std::size_t>(idx)].percent = std::clamp(percent, 0.0f, 1.0f);
+    recompute();
+    return true;
+}
+
+bool ScreenRuntime::clear_percent(const std::string& path)
+{
+    const int idx = find_node(path);
+    if (idx < 0) {
+        return false;
+    }
+    const auto it = original_percent_.find(idx);
+    if (it == original_percent_.end()) {
+        return false;
+    }
+    model_.nodes[static_cast<std::size_t>(idx)].percent = it->second;
+    original_percent_.erase(it);
+    recompute();
+    return true;
+}
+
+int ScreenRuntime::append_template_child(const std::string& parent_path, WidgetCatalog& catalog,
+                                         const std::string& asset_name,
+                                         const std::string& child_name,
+                                         const InstantiateOptions& options, std::string* error)
+{
+    const int parent_idx = find_node(parent_path);
+    if (parent_idx < 0) {
+        if (error != nullptr) {
+            *error = "parent node not found: " + parent_path;
+        }
+        return -1;
+    }
+    ScreenModel temp;
+    if (!instantiate_extracted_widget(catalog, asset_name, options, &temp, error)) {
+        return -1;
+    }
+    if (temp.nodes.empty()) {
+        if (error != nullptr) {
+            *error = "template has no widgets: " + asset_name;
+        }
+        return -1;
+    }
+    const std::string base_name = child_name.empty() ? asset_name : child_name;
+    std::string root_path = parent_path + "/" + base_name;
+    int suffix = 1;
+    while (model_.path_index.find(root_path) != model_.path_index.end()) {
+        root_path = parent_path + "/" + base_name + "_" + std::to_string(suffix++);
+    }
+    const int base_index = static_cast<int>(model_.nodes.size());
+    const int count = static_cast<int>(temp.nodes.size());
+    const int parent_depth = model_.nodes[static_cast<std::size_t>(parent_idx)].depth;
+    const int temp_root_depth = temp.nodes[0].depth;
+    const std::string temp_root_prefix = temp.nodes[0].path + "/";
+
+    std::vector<WidgetNode> appended;
+    appended.reserve(temp.nodes.size());
+    for (std::size_t i = 0; i < temp.nodes.size(); ++i) {
+        WidgetNode n = temp.nodes[i];
+        const int old_parent = n.parent;
+        std::string rel;
+        if (i != 0) {
+            if (n.path.compare(0, temp_root_prefix.size(), temp_root_prefix) == 0) {
+                rel = n.path.substr(temp_root_prefix.size());
+            } else {
+                const std::size_t slash = n.path.find_last_of('/');
+                rel = slash == std::string::npos ? n.path : n.path.substr(slash + 1);
+            }
+        }
+        n.path = rel.empty() ? root_path : root_path + "/" + rel;
+        n.depth = parent_depth + 1 + (i == 0 ? 0 : n.depth - temp_root_depth);
+        if (n.depth <= parent_depth) {
+            n.depth = parent_depth + 1;
+        }
+        n.parent = (i == 0)
+                       ? parent_idx
+                       : (old_parent >= 0 && old_parent < count ? base_index + old_parent
+                                                                : parent_idx);
+        for (int& c : n.children) {
+            if (c >= 0 && c < count) {
+                c = base_index + c;
+            }
+        }
+        appended.push_back(std::move(n));
+    }
+    for (WidgetNode& n : appended) {
+        const int idx = static_cast<int>(model_.nodes.size());
+        model_.path_index[n.path] = idx;
+        model_.nodes.push_back(std::move(n));
+    }
+    model_.nodes[static_cast<std::size_t>(parent_idx)].children.push_back(base_index);
+    appended_ranges_[parent_idx].emplace_back(base_index, count);
+    recompute();
+    return base_index;
+}
+
+int ScreenRuntime::clear_appended_children(const std::string& parent_path)
+{
+    const int parent_idx = find_node(parent_path);
+    if (parent_idx < 0) {
+        return -1;
+    }
+    const auto it = appended_ranges_.find(parent_idx);
+    if (it == appended_ranges_.end() || it->second.empty()) {
+        return 0;
+    }
+    int removed = 0;
+    auto& ranges = it->second;
+    while (!ranges.empty()) {
+        const int start = ranges.back().first;
+        const int count = ranges.back().second;
+        if (start < 0 || count <= 0 || start + count != node_count()) {
+            break;
+        }
+        for (int idx = start; idx < start + count; ++idx) {
+            model_.path_index.erase(model_.nodes[static_cast<std::size_t>(idx)].path);
+        }
+        model_.nodes.resize(static_cast<std::size_t>(start));
+        removed += count;
+        ranges.pop_back();
+        const auto trim = [start](auto& map) {
+            for (auto mit = map.begin(); mit != map.end();) {
+                if (mit->first >= start) {
+                    mit = map.erase(mit);
+                } else {
+                    ++mit;
+                }
+            }
+        };
+        trim(original_text_);
+        trim(switcher_overrides_);
+        trim(original_visibility_);
+        trim(original_percent_);
+    }
+    if (ranges.empty()) {
+        appended_ranges_.erase(it);
+    }
+    if (removed > 0) {
+        const int remaining = node_count();
+        auto& children = model_.nodes[static_cast<std::size_t>(parent_idx)].children;
+        children.erase(std::remove_if(children.begin(), children.end(),
+                                      [remaining](int c) { return c >= remaining; }),
+                       children.end());
+        recompute();
+    }
+    return removed;
 }
 
 bool ScreenRuntime::set_switcher_index(const std::string& path, int index)
