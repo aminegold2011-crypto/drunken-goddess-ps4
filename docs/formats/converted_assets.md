@@ -1,3 +1,8 @@
+> **INTEGRATION NOTE (canonical decision):** This document describes the earlier d12 chunked
+> `.dgpack` proposal. The canonical runtime format is the d03 layout specified in
+> `docs/formats/dgpack.md` and implemented by `src/assets/` + `tools/assets/dgpack.py`.
+> This file is retained for design provenance only; do not implement against it.
+
 # Converted runtime assets and `.dgpack` container format (v1.0)
 
 Status: **normative specification** for task `d12` (owner: agent-9, 2026-12-29).
