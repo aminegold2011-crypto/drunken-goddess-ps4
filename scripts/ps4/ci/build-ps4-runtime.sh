@@ -2,10 +2,13 @@
 # Build the clean-room Drunken Goddess Reflux PS4 runtime and fake PKG.
 #
 # Pipeline (matches docs/ps4/packaging.md and cmake/toolchains/ps4.cmake):
-#   1. CMake configure/build of target `drunken_goddess` (main.cpp + dg_core)
+#   1. CMake configure/build of target `drunken_goddess` (s12
+#      src/ps4_app/ps4_entry.cpp + dg_ps4_app + dg_core + PS4 runtime services)
 #      with the verified OpenOrbis v0.5.4 headers/libs/link.x and host LLVM
 #      clang/clang++/ld.lld -> $BUILD_ROOT/cmake-build/bin/drunken_goddess.
-#   2. readelf checks -> drunken_goddess.elf + readelf-header.txt.
+#   2. readelf checks -> drunken_goddess.elf + readelf-header.txt +
+#      drunken_goddess.imports.txt (DT_NEEDED + undefined imports; asserts the
+#      s12 entry `main` and PS4 service imports are present).
 #   3. create-fself -> drunken_goddess.oelf + drunken_goddess.eboot.bin
 #      (fSELF magic 4f 15 3d 1d) with readoelf header capture.
 #   4. Stage eboot.bin + sce_sys/param.sfo + clean-room icon0.png +
@@ -249,6 +252,35 @@ grep -q 'ELF64' "$OUT_DIR/drunken_goddess.readelf-header.txt" || die "$elf is no
 grep -q 'X86-64' "$OUT_DIR/drunken_goddess.readelf-header.txt" || die "$elf is not x86-64"
 grep -q 'DYN' "$OUT_DIR/drunken_goddess.readelf-header.txt" || die "$elf is not a PIE/DYN executable"
 
+# s12: record the ELF dependency/import fingerprint and verify the PS4 entry
+# (main + libkernel + the wired PS4 service stubs) actually made it into the
+# linked runtime binary.
+imports_file="$OUT_DIR/drunken_goddess.imports.txt"
+{
+    printf 'elf_bytes=%s\n' "$(wc -c < "$elf" | tr -d ' \r\n')"
+    printf '\n== dynamic ==\n'
+    "$READELF_BIN" -dW "$(native "$elf")" | tr -d '\r'
+    printf '\n== undefined symbols ==\n'
+    "$READELF_BIN" --dyn-syms -W "$(native "$elf")" | tr -d '\r' \
+        | awk '$7 == "UND" && $8 != "" { print $8 }' | sort -u
+} > "$imports_file"
+grep -q 'Shared library: \[libkernel.so\]' "$imports_file" \
+    || die "$elf does not import libkernel.so"
+for required_import in \
+    libSceAudioOut.so \
+    libScePad.so \
+    libSceUserService.so \
+    libSceVideoOut.so \
+    libSceGnmDriver.so; do
+    grep -q "Shared library: \[$required_import\]" "$imports_file" \
+        || die "$elf does not import $required_import (PS4 runtime service missing)"
+done
+if ! "$READELF_BIN" -sW "$(native "$elf")" | tr -d '\r' \
+    | awk '$5 == "GLOBAL" && $6 == "DEFAULT" && $8 == "main" { found = 1 }
+           END { exit found ? 0 : 1 }'; then
+    die "$elf does not define main (s12 PS4 entry point missing)"
+fi
+
 oelf_tmp="$BUILD_ROOT/drunken_goddess.oelf"
 eboot_tmp="$BUILD_ROOT/eboot.bin"
 create_fself="$TOOLCHAIN/bin/$CDIR/create-fself$EXE"
@@ -388,6 +420,7 @@ checksum_files=(
     drunken_goddess.eboot.bin
     drunken_goddess.readelf-header.txt
     drunken_goddess.oelf-header.txt
+    drunken_goddess.imports.txt
     drunken_goddess.pkg-build.txt
     build-info.txt
 )

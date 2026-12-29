@@ -165,6 +165,13 @@ if(NOT DG_TARGET_PS4)
   target_include_directories(dg_bar_rules_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
   target_link_libraries(dg_bar_rules_tests PRIVATE dg_bar_rules dg_warnings)
   add_test(NAME dg_bar_rules_tests COMMAND dg_bar_rules_tests)
+
+  add_executable(dg_bar_runtime_tests test_bar_runtime.cpp)
+  target_include_directories(dg_bar_runtime_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
+  target_link_libraries(dg_bar_runtime_tests PRIVATE dg_bar_runtime dg_warnings)
+  target_compile_definitions(dg_bar_runtime_tests PRIVATE
+    DG_GAMEPLAY_DATA_DIR="${CMAKE_SOURCE_DIR}/data/gameplay")
+  add_test(NAME dg_bar_runtime_tests COMMAND dg_bar_runtime_tests)
 endif()
 
 # g04 Fam character animation / trick sequence runtime (family + sequence
@@ -186,4 +193,27 @@ target_compile_definitions(dg_fam_runtime_tests PRIVATE
 )
 if(NOT DG_TARGET_PS4)
   add_test(NAME dg_fam_runtime_tests COMMAND dg_fam_runtime_tests)
+endif()
+
+# r19 Fam animation integration: catalog joins, render bridge and deterministic
+# headless host trace. Atlas pages, DGFV clips and prepared-movie payloads are
+# synthetic fixtures generated in temp directories; manifests are committed.
+add_executable(dg_fam_integration_tests
+  test_fam_integration.cpp
+  test_framework.cpp
+)
+target_include_directories(dg_fam_integration_tests PRIVATE
+  "${CMAKE_CURRENT_SOURCE_DIR}"
+  "${CMAKE_SOURCE_DIR}/src"
+)
+target_link_libraries(dg_fam_integration_tests PRIVATE dg_fam_integration dg_warnings)
+target_compile_definitions(dg_fam_integration_tests PRIVATE
+  DG_FAM_MANIFEST_PATH="${CMAKE_SOURCE_DIR}/analysis/gameplay/fam_runtime_manifest.json"
+  DG_FAM_FLIPBOOK_MANIFEST_PATH="${CMAKE_SOURCE_DIR}/analysis/flipbooks/flipbook_manifest.json"
+  DG_FAM_MOVIES_MANIFEST_PATH="${CMAKE_SOURCE_DIR}/analysis/video/prepared_movies_manifest.json"
+  DG_FAM_MODEL_FRAGMENT_PATH="${CMAKE_SOURCE_DIR}/analysis/models/model_fragment.json"
+  DG_FAM_AUDIO_METADATA_PATH="${CMAKE_SOURCE_DIR}/data/gameplay/audio_metadata.json"
+)
+if(NOT DG_TARGET_PS4)
+  add_test(NAME dg_fam_integration_tests COMMAND dg_fam_integration_tests)
 endif()
