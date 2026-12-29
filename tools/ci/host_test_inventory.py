@@ -171,6 +171,10 @@ REQUIRED_MODULE_TESTS: Dict[str, Tuple[str, ...]] = {
         "vertical_slice_cli_null_backend",
         "vertical_slice_cli_null_audio",
     ),
+    "bootslice": (
+        "dg_boot_slice_tests",
+        "boot_slice_cli_golden",
+    ),
 }
 
 REQUIRED_CTEST_TESTS: Tuple[str, ...] = tuple(
