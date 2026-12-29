@@ -5,8 +5,8 @@
   "source_schema": "dgps4.fam-animations.v1",
   "source": {
     "path": "fam_animations.json",
-    "bytes": 3031301,
-    "sha256": "6b9ea927331f8ab2d3c76c70967ef892369209ba677a7f75ad459c24ceb7226a"
+    "bytes": 3088333,
+    "sha256": "08ccdad2772c1af42df1886e4bf0f14226be2003a6ed883b9a8e5c3353ed3e7c"
   },
   "headline": {
     "selected_packages_union": 786,
@@ -4737,8 +4737,8 @@
       "slot_count": 20,
       "populated_slot_count": 0
     },
-    "branch_note": "Branches are labelled from the serialized ThenCommands/ElseCommands properties; because the entry If condition serializes no Value, whether ThenCommands corresponds to the game's 'cut-in movie' semantic truth is a runtime/Blueprint-default question and is not asserted here.",
-    "trailing_condition_note": "Trailing root If serializes BCS_ChobiCondition_FamTableLevel Value=4 with no Op property; comparison operator default is not decoded."
+    "branch_note": "Resolved (b17): the entry If on BCS_ChobiCondition_FamTrickCutIn serializes no Op/Value properties, so it uses the native constructor defaults Op=Equal (byte +0x38=0), Value=EBCS_FamTrickCutIn::None (byte +0x39=0), bNegate=false (verified in the shipping executable by tools/gameplay/fam_b17_probe.py). Evaluating computed EBCS_FamTrickCutIn == None gives true when there is no trick, so ThenCommands plays the fullscreen movie T_FAM_RULE_CUTIN and ElseCommands runs the switch (Bottle/Rule/Card SE) then PlayFamTrickCutIn DA_FamTrickCutIn for a non-None trick (Bottle=1..CardCard=9).",
+    "trailing_condition_note": "Resolved (b17): trailing root If serializes BCS_ChobiCondition_FamTableLevel Value=4 with no Op; native ctor default Op=ECBS_CompareOp::Equal (byte +0x38=0) makes the predicate current table level == 4, then-playing DA_FamAnim_Idle_C_06_Loop (wait=false). Verified in the shipping executable by tools/gameplay/fam_b17_probe.py (ctor 0x144d916e0, evaluator 0x144d91720 -> comparator 0x14448d300)."
   },
   "chooser": {
     "table": "CT_MovieSource_Fam_V3",
@@ -5030,22 +5030,22 @@
     }
   },
   "gaps": [
-    "Raw CurveVector key data and FRichCurveKey values are not decoded by the typed dumper; only curve asset references and keys counts are recorded.",
-    "Blueprint function bodies/bytecode (BP_BT0000, GA_MainGame_*, animation object BPs, widgets) are not decompiled; only serialized defaults, component graphs, and SCS nodes are reported.",
+    "Blueprint function bodies/bytecode (BP_BT0000, GA_MainGame_*, animation object BPs, widgets) are not decompiled; condition defaults and predicates are confirmed from native C++ constructors/evaluators, but gameplay callers and Blueprint graph logic are inferred from serialized defaults, component graphs and SCS nodes.",
     "MediaPlayer/PaperZD/PaperFlipbook C++ runtime behavior lives in engine/plugin code and is inferred from serialized properties and observed references, not executed on a PS4.",
-    "Chooser enum comparison semantics are taken from EGameplayContainerMatchType/EGameplayTagMatchDirection names and the serialized column settings; no runtime evaluation is performed.",
-    "Condition BCS_ChobiCondition_FamTrickCutIn on the cut-in script's first If serializes no Value property; Blueprint enum defaults are outside the dump, so the manifest records the absence rather than guessing a default.",
-    "Audio files are not included; only SoundWave metadata durations are reported.",
-    "Cooked template DA_FamSkillItem_Deck has 20 empty slots; runtime deck composition is not present in the asset.",
+    "Chooser evaluation is implemented from serialized rows/column settings and GameplayTag containment semantics in tools/gameplay/fam_chooser_eval.py; it passes its 143 self-test vectors but is not executed by the Unreal runtime on PS4.",
+    "Raw audio payloads are not included; only SoundWave metadata durations and EventScript PlaySE name references are reported, and Voice clip selection inside the dialogue/voice system is not decoded.",
+    "Cooked template DA_FamSkillItem_Deck has 20 empty slots; runtime deck composition is not present in the asset and remains unresolved.",
+    "Runtime inputs to the cut-in conditions (the computed EBCS_FamTrickCutIn value from up to two item categories and the current FamTableLevel) are identified from native evaluator helpers but not traced through every gameplay caller/save-data path.",
+    "The CS_EVENT_060_00 RunScript target is absent from the full cooked Windows package set and is recorded as a dead reference; any editor-only or removed script content cannot be recovered from the shipping build.",
     "Blueprint function bodies/bytecode are not decompiled; animation playback and cut-in flow are inferred from serialized properties and the CS_Battle_FamRule_CutIn command tree, not executed from cooked Blueprints.",
-    "BCS_ChobiCondition_FamTrickCutIn on the CS_Battle_FamRule_CutIn entry If serializes no Value; the runtime requires FamTrickCutInRequest::cutin_movie_branch (true selects the serialized ThenCommands branch = fullscreen movie, false selects ElseCommands = in-scene flipbook) and does not assert the original condition polarity.",
-    "The trailing CS_Battle_FamRule_CutIn root If stores BCS_ChobiCondition_FamTableLevel Value=4 with no Op; the runtime default predicate is table_level == 4 and is replaceable through FamTrickCutInRequest::trailing_level_predicate.",
+    "BCS_ChobiCondition_FamTrickCutIn on the CS_Battle_FamRule_CutIn entry If serializes no properties; b17 native ctor/evaluator analysis confirmed defaults Op=Equal, Value=None -> predicate computed_trick == None, so ThenCommands (fullscreen movie) is the no-trick branch and ElseCommands (in-scene DA_FamTrickCutIn flipbook) is the non-None-trick branch. The runtime still requires FamTrickCutInRequest::cutin_movie_branch (true = movie/no-trick branch, false = in-scene cut-in branch) because gameplay callers computing the trick enum are not decompiled.",
+    "The trailing CS_Battle_FamRule_CutIn root If stores BCS_ChobiCondition_FamTableLevel Value=4 with no Op; b17 native ctor analysis confirmed the default Op=Equal, so the predicate is current table level == 4. The runtime default matches and remains replaceable through FamTrickCutInRequest::trailing_level_predicate.",
     "23 of 62 media-backed animation DAs use Loop=UseMediaPlayerSetting and MP_MainGame_Fam_00/01 serialize no Loop property; the runtime default for those assets is loop=false with loop_source=media_player_setting_unresolved, overridable per play.",
-    "Raw CurveVector keyframe values and Blueprint timeline evaluation are not decoded; BP_FamAnim_Timeline_C and DisplayTransform values are carried as data modifiers only.",
+    "Curve keyframes are decoded in fam_animations.json playback.curve_vectors (6 curve assets, 13 FRichCurveKey records) but are not yet evaluated by the runtime; BP_FamAnim_Timeline_C and DisplayTransform values are carried as data modifiers only.",
     "PaperFlipbook sprite/texture pixel payloads are not embedded here; flipbook frame timing/run mapping is data-driven and pixels are resolved by texture name through FamFlipbookTimeline::texture_at() (decoded game textures are assembled later).",
     "Fullscreen cut-in movie T_FAM_RULE_CUTIN is emitted as a FullscreenMovie request (chroma_key=true, wait=false); the sequence runtime does not own a separate fullscreen movie layer, though the movie is playable through d11 via FamCharacterRuntime::open_media_player().",
     "Audio payloads are not extracted; trick cut-in sound selection emits SoundCue names only (FemmeTrick_Bottle/Rule/Card/Combo1/Combo2).",
-    "Chooser evaluation of row conditions is not executed; phase row results from CT_MovieSource_Fam_V3 are carried as ordered DA lists for a future chooser evaluator.",
+    "Chooser row evaluation is implemented and self-tested in tools/gameplay/fam_chooser_eval.py (143 vectors), but the PS4 sequence runtime carries ordered phase DA lists from CT_MovieSource_Fam_V3 and does not execute the evaluator itself.",
     "DA_FamSkillItem_Deck has 20 empty slots in the cooked asset; runtime deck composition is absent.",
     "Character rig BP_BT0000 component transforms, mouth-table clip names and DrinkerStatus thresholds (AlcoholMax=15, LevelUpThreshold=5, offset max=2) are carried as serialized defaults; Blueprint construction scripts, lip-sync sampling and DrinkerStatus transitions are not decoded.",
     "PlayFamAnimNoVoice, PlayFamAnimKeepCamera and PreloadFamAnim command parameter semantics are not decoded; requests carry them as metadata flags (`no_voice`, `keep_camera`, `tag`) without inventing behaviour.",

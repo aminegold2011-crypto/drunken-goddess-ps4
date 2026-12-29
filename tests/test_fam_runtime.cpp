@@ -29,8 +29,8 @@ TEST_CASE("fam_manifest.shipped_manifest_loads") {
   CHECK_EQ(m.generator, std::string("tools/gameplay/build_fam_runtime_manifest.py"));
   CHECK_EQ(m.generator_version, std::string("1.0.0"));
   CHECK_EQ(m.source_sha256,
-           std::string("6b9ea927331f8ab2d3c76c70967ef892369209ba677a7f75ad459c24ceb7226a"));
-  CHECK_EQ(m.source_bytes, static_cast<std::int64_t>(3031301));
+           std::string("08ccdad2772c1af42df1886e4bf0f14226be2003a6ed883b9a8e5c3353ed3e7c"));
+  CHECK_EQ(m.source_bytes, static_cast<std::int64_t>(3088333));
   CHECK_EQ(m.validation_issues.size(), 0u);
   CHECK_EQ(m.animations.size(), 72u);
   CHECK_EQ(m.media_sources.size(), 54u);

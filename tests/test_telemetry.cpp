@@ -235,6 +235,36 @@ TEST_CASE("telemetry.milestone_clock_and_format") {
   CHECK_EQ(telemetry.total_records(), 5ULL);
 }
 
+TEST_CASE("telemetry.milestone_delta_matches_t_ms") {
+  // Regression: sub-millisecond timestamps must not make delta_ms disagree
+  // with t_ms - previous_t_ms (telemetry_check.py enforces the invariant).
+  FakeClock clock;
+  TelemetryConfig config;
+  config.clock = clock.clock();
+  Telemetry telemetry(config);
+
+  struct Step {
+    std::uint64_t advance_ns;
+    StartupMilestone stage;
+    std::uint64_t expected_t_ms;
+    std::uint64_t expected_delta_ms;
+  };
+  const Step steps[] = {
+      {0, StartupMilestone::ProcessStart, 0, 0},
+      {900000, StartupMilestone::PackageReady, 0, 0},
+      {1200000, StartupMilestone::TitleReady, 2, 2},
+      {1400000, StartupMilestone::InteractiveReady, 3, 1},
+      {0, StartupMilestone::StartupComplete, 3, 0},
+  };
+  for (const Step& step : steps) {
+    clock.monotonic_ns += step.advance_ns;
+    const TelemetryEntry entry = telemetry.milestone(step.stage);
+    const std::string suffix = "t_ms=" + std::to_string(step.expected_t_ms) +
+                               " delta_ms=" + std::to_string(step.expected_delta_ms) + " ";
+    CHECK(entry.line.find(suffix) != std::string::npos);
+  }
+}
+
 TEST_CASE("telemetry.frame_stats_and_percentiles") {
   FakeClock clock;
   TelemetryConfig config;

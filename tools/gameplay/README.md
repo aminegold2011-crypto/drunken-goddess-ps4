@@ -496,11 +496,16 @@ binaries or media are copied into the repo).
 ## Fam runtime manifest (task g04)
 
 - `build_fam_runtime_manifest.py` - stdlib-only deterministic reducer that
-  compacts b11's `analysis/gameplay/fam_animations.json` (3,031,301 bytes,
-  SHA-256 `6b9ea927331f8ab2d3c76c70967ef892369209ba677a7f75ad459c24ceb7226a`)
+  compacts b11/b17 `analysis/gameplay/fam_animations.json` (3,088,333 bytes,
+  SHA-256 `08ccdad2772c1af42df1886e4bf0f14226be2003a6ed883b9a8e5c3353ed3e7c`)
   into `analysis/gameplay/fam_runtime_manifest.json` (schema
-  `dgps4.fam-runtime.v1`, 158,293 bytes, SHA-256
-  `a1c8515cfe046a0271bb4de83d63ae9793ff12520f11c49c01dac0f7cc854a96`).
+  `dgps4.fam-runtime.v1`, 159,754 bytes, SHA-256
+  `6ee56b2c18e2d5f3edf9428ce651373370785d8013b43f420f96dfa3a2ac673d`).
+- Task b17 also adds `fam_b17_probe.py` (133 manifest/native/evidence checks;
+  disassembles original Shipping constructors/evaluators/comparators in
+  `C:\dgps4-cache\original` without committing it) and `fam_chooser_eval.py`
+  (stdlib evaluator for `CT_MovieSource_Fam_V3`/`_Demo`, 143/143 self-test
+  vectors). Narrative doc: `docs/gameplay/fam_runtime.md`.
 - Carries 72 animation DataAssets (62 d11 media-backed + 10 PaperFlipbook),
   54 media sources, 30 flipbooks (764 frames), the
   `CS_Battle_FamRule_CutIn` command-tree reconstruction (entry wait 0.33 s,
