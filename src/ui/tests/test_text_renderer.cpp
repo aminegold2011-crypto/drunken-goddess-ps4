@@ -101,10 +101,12 @@ TEST_CASE("text: newlines, CRLF and empty paragraphs")
 
     const TextMetrics one = renderer.measure(stack, "A", style);
     CHECK_EQ(one.line_count, 1u);
+    const TextMetrics b_only = renderer.measure(stack, "B", style);
+    const float max_ab = one.width > b_only.width ? one.width : b_only.width;
     const TextMetrics two = renderer.measure(stack, "A\nB", style);
     CHECK_EQ(two.line_count, 2u);
     CHECK_NEAR(two.height, two.line_height * 2.0f, 0.001f);
-    CHECK_NEAR(two.width, one.width, 0.01f);
+    CHECK_NEAR(two.width, max_ab, 0.01f);
 
     const TextMetrics crlf = renderer.measure(stack, "A\r\nB\r\n", style);
     CHECK_EQ(crlf.line_count, 3u);
@@ -115,7 +117,7 @@ TEST_CASE("text: newlines, CRLF and empty paragraphs")
 
     const TextMetrics middle = renderer.measure(stack, "A\n\nB", style);
     CHECK_EQ(middle.line_count, 3u);
-    CHECK_NEAR(middle.width, one.width, 0.01f);
+    CHECK_NEAR(middle.width, max_ab, 0.01f);
 }
 
 TEST_CASE("text: letter spacing, tab expansion and pixel snapping")
