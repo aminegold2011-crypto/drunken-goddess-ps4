@@ -91,12 +91,14 @@ add_subdirectory(src/video)
 
 add_subdirectory(src)
 add_subdirectory(src/render)
+add_subdirectory(src/slice)
 
 if(DG_BUILD_TESTS)
   add_subdirectory(tests)
   add_subdirectory(tests/input)
   add_subdirectory(tests/render)
   add_subdirectory(tests/video)
+  add_subdirectory(tests/slice)
 endif()
 
 message(STATUS "drunken_goddess ${PROJECT_VERSION}: cxx_std=${DG_CXX_STANDARD} target_ps4=${DG_TARGET_PS4} tests=${DG_BUILD_TESTS}")
