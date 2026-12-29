@@ -55,6 +55,7 @@ REQUIRED_MODULE_TESTS: Dict[str, Tuple[str, ...]] = {
     "render": (
         "renderer_host",
         "ps4_gnm_backend_host",
+        "ps4_video_presenter_host",
     ),
     "video": (
         "dg_video_tests",
@@ -173,6 +174,7 @@ REQUIRED_MODULE_TESTS: Dict[str, Tuple[str, ...]] = {
         "vertical_slice_cli_golden",
         "vertical_slice_cli_null_backend",
         "vertical_slice_cli_null_audio",
+        "dg_ps4_video_presentation_tests",
     ),
     "bootslice": (
         "dg_boot_slice_tests",

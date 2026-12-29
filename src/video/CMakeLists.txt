@@ -47,6 +47,7 @@ add_library(dg_video STATIC
   ps4_timing.cpp
   ps4_video_decoder_selection.cpp
   ps4_videoout.cpp
+  video_convert.cpp
   video_player.cpp
   video_types.cpp
   video_uploader.cpp

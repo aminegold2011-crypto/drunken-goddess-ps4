@@ -25,6 +25,8 @@ void testPs4HeapAllocator();
 void testPs4VideoOutOpenOrbisAbiMirror();
 void testPs4VideoOutUploaderLifecycle();
 void testPs4VideoOutUploaderFailClosedAndOptions();
+void testPs4VideoConvertLayoutAndValidation();
+void testPs4VideoConvertColorAndStride();
 
 int main() {
   using dg::video::test::g_checks;
@@ -61,6 +63,10 @@ int main() {
           testPs4VideoOutUploaderLifecycle);
   runTest("ps4_videoout_uploader_fail_closed_options",
           testPs4VideoOutUploaderFailClosedAndOptions);
+  runTest("ps4_video_convert_layout_validation",
+          testPs4VideoConvertLayoutAndValidation);
+  runTest("ps4_video_convert_color_stride",
+          testPs4VideoConvertColorAndStride);
 
   std::cout << (g_failures == 0 ? "PASS " : "FAIL ") << g_checks
             << " checks";

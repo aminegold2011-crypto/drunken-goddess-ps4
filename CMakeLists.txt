@@ -231,6 +231,8 @@ if(DG_BUILD_TESTS)
     dg_input_tests
     dg_render_tests
     dg_ps4_gnm_tests
+    dg_ps4_video_presenter_tests
+    dg_ps4_video_presentation_tests
     dg_video_tests
     dg_video_ps4_tests
     dg_vertical_slice_tests
