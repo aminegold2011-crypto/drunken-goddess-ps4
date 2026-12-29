@@ -99,7 +99,7 @@ struct AppPaths {
 //   Windows: %LOCALAPPDATA%/<app>/save and %LOCALAPPDATA%/<app>/cache
 //   Linux:   $XDG_DATA_HOME/<app>/save (or ~/.local/share/<app>/save)
 //            $XDG_CACHE_HOME/<app>/cache (or ~/.cache/<app>/cache)
-//   PS4:     /data/<app>/save and /temp0/<app>/cache (stub paths, TODO verify)
+//   PS4:     /data/<app>/save and /temp0/<app>/cache
 AppPaths resolveAppPaths(const AppPathOptions& options = {});
 
 // Calls createDirectories for saveDir, cacheDir and logDir.

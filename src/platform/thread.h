@@ -1,9 +1,9 @@
 // Thread, mutex and condition-variable primitives.
 //
 // Windows uses SRWLOCK / CONDITION_VARIABLE / _beginthreadex, Linux uses
-// pthreads, and the PS4 branch is a clearly marked stub (std::mutex etc. with
-// TODO hooks for ScePthread* APIs) so the platform layer builds before the
-// PS4 SDK is wired in.
+// pthreads, and PS4 uses the OpenOrbis libkernel scePthread* API when
+// <orbis/libkernel.h> is available (host compile-check builds without the SDK
+// fall back to the C++ standard library).
 #pragma once
 
 #include <chrono>

@@ -17,6 +17,7 @@
 #include <string>
 #include <vector>
 
+#include "ps4_video_decoder_selection.h"
 #include "video_source.h"
 #include "video_types.h"
 
@@ -64,9 +65,23 @@ class Ps4VideoDecodeHook {
 };
 
 // Returns the platform hook. On a host build this is a stub whose open()
-// fails with an actionable message. On a PS4 build (DGPS4_PLATFORM_PS4) the
-// concrete hardware/software decoder is returned here.
+// fails with an actionable message. On a PS4 build (__ORBIS__ / __PS4__ /
+// DG_TARGET_PS4) this selects the c09 primary path: FFmpeg software decode
+// when DG_VIDEO_ENABLE_FFMPEG=ON, otherwise an explicit unavailable
+// diagnostic hook. sceVideodec2 hardware decode stays off until proven.
 std::unique_ptr<Ps4VideoDecodeHook> createPs4VideoDecodeHook();
+
+// Backends this build can actually offer (FFmpeg compiled in, hardware tiers
+// unavailable/rejected per docs/ps4/video_playback.md).
+Ps4VideoBackendAvailability queryPs4VideoBackendAvailability();
+
+// Creates the hook selected by selectPs4DecodeBackend() (c09 policy). When no
+// backend resolves, returns a non-null diagnostic hook whose open() fails with
+// the selection reason. Allows tests to exercise Auto / SoftwareFfmpeg /
+// HardwareVideodec2 fallback / AvPlayer rejection without touching the default
+// host stub returned by createPs4VideoDecodeHook().
+std::unique_ptr<Ps4VideoDecodeHook> createPs4VideoDecodeHook(
+    Ps4DecodeBackend requested, bool allowSoftwareFallback = true);
 
 // Adapts any Ps4VideoDecodeHook into the generic VideoSource contract so it
 // can be passed to VideoPlayer::open(). open(uri) copies uri into
