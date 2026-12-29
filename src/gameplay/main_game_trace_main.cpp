@@ -13,6 +13,11 @@
 #include <string>
 #include <string_view>
 
+#if defined(_WIN32)
+#include <fcntl.h>
+#include <io.h>
+#endif
+
 #include "gameplay/main_game_session.h"
 
 namespace {
@@ -25,6 +30,12 @@ void print_usage() {
 
 int main(int argc, char** argv) {
     using namespace dg::gameplay::session;
+
+#if defined(_WIN32)
+    // Emit LF line endings on Windows too so stdout matches the committed
+    // LF-normalized reference file byte for byte.
+    _setmode(_fileno(stdout), _O_BINARY);
+#endif
 
     std::string scenario = "full_round";
     std::uint64_t seed = 20261229;
