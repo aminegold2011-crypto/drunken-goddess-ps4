@@ -654,6 +654,65 @@ def check_device_selftest(ctx: Context) -> CheckResult:
     )
 
 
+def detail_manifest_builder_fixtures(output: str) -> str:
+    last = _last_line(output)
+    if last.startswith("MANIFEST BUILDER FIXTURES OK "):
+        return last[len("MANIFEST BUILDER FIXTURES OK ") :]
+    return _clip(last) or "fixtures OK"
+
+
+def check_manifest_builder_fixtures(ctx: Context) -> CheckResult:
+    return _cmd_check(
+        ctx,
+        ["tools/assets/check_manifest_builder_fixtures.py", "--check"],
+        detail_fn=detail_manifest_builder_fixtures,
+    )
+
+
+def check_repo_hygiene_tests(ctx: Context) -> CheckResult:
+    return _cmd_check(
+        ctx,
+        ["tools/ci/test_audit_repo.py"],
+        detail_fn=detail_unittest,
+        timeout=600,
+    )
+
+
+def detail_hygiene_audit(output: str) -> str:
+    try:
+        payload = json.loads(output)
+    except json.JSONDecodeError:
+        return _clip(_last_line(output)) or "hygiene audit passed"
+    tree = payload.get("tree", {})
+    history = payload.get("history", {})
+    parts = [
+        f"tree {tree.get('files', 0)} files/{tree.get('bytes', 0)} B",
+        f"{len(tree.get('allowlisted_fixtures', []))} allowlisted",
+        f"{tree.get('ios_references_checked', 0)} text files porting-policy scanned",
+        f"board {tree.get('board_tasks', 0)} tasks",
+        f"{tree.get('task_reports_checked', 0)} task reports",
+    ]
+    if not history.get("skipped"):
+        parts.append(
+            f"history {history.get('commits', 0)} commits/"
+            f"{history.get('blobs', 0)} blobs"
+        )
+        parts.append(
+            f"{len(history.get('secret_warnings', []))} advisory historical secret warnings"
+        )
+    parts.append("0 violations")
+    return ", ".join(parts)
+
+
+def check_repo_hygiene_audit(ctx: Context) -> CheckResult:
+    return _cmd_check(
+        ctx,
+        ["tools/ci/audit_repo.py", "--json"],
+        detail_fn=detail_hygiene_audit,
+        timeout=600,
+    )
+
+
 # ---------------------------------------------------------------------------
 # Original-cache-dependent verifiers (skip cleanly when prerequisites absent)
 # ---------------------------------------------------------------------------
@@ -1058,6 +1117,9 @@ def build_checks() -> List[Check]:
         Check("dgpack-unittest", "python", "tools/assets/test_dgpack.py unit + fixture tests", check_dgpack_unittest),
         Check("dgpack-fixture-check", "python", "tools/assets/make_fixture.py --check", check_dgpack_fixture),
         Check("dgpack-verify-fixture", "python", "tools/assets/dgpack.py verify committed sample", check_dgpack_verify),
+        Check("manifest-builder-fixtures", "python", "tools/assets/check_manifest_builder_fixtures.py deterministic e11 fixtures", check_manifest_builder_fixtures),
+        Check("repo-hygiene-tests", "python", "tools/ci/test_audit_repo.py audit unit + injected integration tests", check_repo_hygiene_tests),
+        Check("repo-hygiene-audit", "python", "tools/ci/audit_repo.py tree + history hygiene audit", check_repo_hygiene_audit),
         Check("asset-manifest-selftest", "python", "tools/ps4/selftest_validate_asset_manifest.py (20 checks)", check_asset_manifest_selftest),
         Check("asset-manifest-example", "python", "tools/ps4/validate_asset_manifest.py example manifest", check_asset_manifest_example),
         Check("audio-nid-verify", "python", "tools/audio/verify_ps4_audio_nids.py NID vectors", check_audio_nid),

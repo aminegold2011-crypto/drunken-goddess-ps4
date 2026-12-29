@@ -66,6 +66,9 @@ check failed, `2` for an invalid `--root`.
 | `dgpack-unittest` | `python tools/assets/test_dgpack.py --fixture-dir tests/fixtures/dgpack` |
 | `dgpack-fixture-check` | `python tools/assets/make_fixture.py --check tests/fixtures/dgpack` |
 | `dgpack-verify-fixture` | `python tools/assets/dgpack.py verify tests/fixtures/dgpack/sample.dgpack` |
+| `manifest-builder-fixtures` | `python tools/assets/check_manifest_builder_fixtures.py --check` (10 deterministic synthetic `.bin` payloads + 8 fragments + 3 source JSONs, 21 files / 16,250 B) |
+| `repo-hygiene-tests` | `python tools/ci/test_audit_repo.py` (unit tests + injected tree integration incl. new wave3 directories) |
+| `repo-hygiene-audit` | `python tools/ci/audit_repo.py --json` (tree + full git history, requires non-shallow checkout for history) |
 | `asset-manifest-selftest` | `python tools/ps4/selftest_validate_asset_manifest.py` (c08 validator, 20 checks) |
 | `asset-manifest-example` | `python tools/ps4/validate_asset_manifest.py docs/ps4/examples/asset_manifest.example.json` |
 | `audio-nid-verify` | `python tools/audio/verify_ps4_audio_nids.py` |
@@ -134,11 +137,13 @@ data and are intentionally not part of the automated gate:
 
 `.github/workflows/validate-repo.yml` runs this gate on `ubuntu-latest` for
 pushes to `main`, pull requests and manual dispatches. It checks out the repo
-with the pinned `actions/checkout` commit, creates a temporary venv with PyYAML
+with the pinned `actions/checkout` commit and `fetch-depth: 0` (full history is
+required by the repository hygiene audit), creates a temporary venv with PyYAML
 so `workflow-validator` runs, and executes `tools/ci/validate_repo.py`. On Linux
 the Windows PowerShell checks are reported as `[SKIP]`, and checks that need
-`C:\dgps4-cache\original` are reported as `[SKIP]`; all static, Python and native
-C++ checks run. `.github/workflows/build-host.yml` also runs
+`C:\dgps4-cache\original` are reported as `[SKIP]`; all static, Python (including
+`repo-hygiene-tests`, `repo-hygiene-audit` and `manifest-builder-fixtures`) and
+native C++ checks run. `.github/workflows/build-host.yml` also runs
 `tools/assets/check_asset_pipeline.py` directly in both the Linux GCC and
 Windows MSVC jobs, so the asset pipeline gate is exercised even when only
 `build-host` is dispatched.
@@ -169,11 +174,43 @@ history for:
   credentials, literal bearer tokens, literal credential assignments and
   non-empty `password:` YAML input defaults. Reported values are always redacted.
 - **Oversized files** — files/blobs larger than the configured threshold
-  (default `5 MiB` = `5,242,880` bytes) are violations.
+  (default `5 MiB` = `5,242,880` bytes) are violations. The pre-q05 monolithic
+  `analysis/extraction/manifest.jsonl` blob (10,406,847 bytes) is pinned as an
+  immutable historical oversize exemption (`HISTORICAL_OVERSIZE_EXEMPTIONS`,
+  exact blob SHA + path + size); its replacement is the three-part
+  `manifest.part-000..002.jsonl` split whose concatenation is byte-identical.
+- **iOS-port references** — flags iOS/Swift/Objective-C/Xcode project paths,
+  extensions, bundle directories and strong code markers in text; explicit
+  clean-room prohibition statements in docs/reports, `std::ios`, Unreal
+  `engine.json` `"IOS"` metadata and `Mac/iOS` third-party comments are
+  distinguished and allowed. The scanner/test sources themselves are exempt
+  from self-scanning.
+- **Generated/cache artifacts** — tracked `__pycache__`, `.pyc`, logs, temp/backup
+  files, coverage/test results, CMake caches, `.NET` `obj/` and `bin/Debug` /
+  `bin/Release` outputs, IDE/OS metadata, virtualenvs and `node_modules` are
+  violations.
+- **Board/report invariants** — `board/tasks.json` must have the expected
+  top-level keys, unique `[a-z][0-9]{2}` task ids, required non-empty fields,
+  valid area/priority/dependency references and `reports/tasks/<id>.md` report
+  paths. Every present task report (`>= 900 B`, required headings, no unchecked
+  `- [ ]`), helper report (`>= 400 B`, `Summary` + `Verification`) and
+  non-Markdown attachment (must be referenced by a sibling report) is checked.
+- **Line endings / `.gitattributes`** — the root `.gitattributes` must retain
+  `* text=auto eol=lf`, `tests/fixtures/** -text`, `*.dgpack -text` and
+  `*.ppm -text`; tracked text files not marked `-text`/allowlisted must be LF
+  (no CR/CRLF).
 - **`.gitignore` coverage** — verifies that the root `.gitignore` actually
   ignores representative paths for every forbidden extension, original dump
-  directory (`original/`, `dgps4-cache/`), runtime/build directory and
-  credential filename pattern.
+  directory (`original/`, `dgps4-cache/`), runtime/build/generated directory,
+  credential filename pattern and cache/log artifact.
+- **Wave3 directory coverage** — the JSON summary reports per-prefix file
+  counts for `src/assets`, `src/audio`, `src/avsync`, `src/core`, `src/gameplay`,
+  `src/host`, `src/input`, `src/platform`, `src/render`, `src/replay`,
+  `src/save`, `src/slice`, `src/story`, `src/text`, `src/ui`, `src/video`,
+  `tools/assets`, `tools/rendering`, `analysis/metadata`, `analysis/gameplay`,
+  `tests/assets`, `tests/gameplay` and `tests/slice`; tests assert every prefix
+  is non-empty and that injected forbidden artifacts in those directories are
+  detected.
 
 ## Usage
 
@@ -241,7 +278,7 @@ an explicit repository-relative path with:
 - a `max_bytes` sanity cap,
 - `reason` and `generator` fields documenting synthetic provenance.
 
-There are currently **16 allowlisted paths** (15 in the current tree + 1
+There are currently **28 allowlisted paths** (27 in the current tree + 1
 historical):
 
 - `tests/fixtures/dgpack/sample.dgpack` — synthetic `.dgpack` v1.0 pack built
@@ -255,6 +292,17 @@ historical):
   procedural CPU-renderer golden frames emitted by
   `dg_render_tests --emit-golden` from synthetic scenes in
   `tests/render/test_renderer.cpp`.
+- `docs/artifacts/{d05_sample_text,d05_sample_text_d04}.ppm` — two 960x540
+  P6 sample frames rendered by `dg_ui_text_demo` from synthetic UI strings and
+  host/embedded system fonts (not extracted game images), documented in
+  `docs/architecture/ui_text.md` and `reports/tasks/d05.md`.
+- `tests/fixtures/manifest_builder/source/**/*.bin` (10 files) — tiny
+  deterministic synthetic manifest-builder source payloads from task e11:
+  eight arithmetic byte patterns `(a + d*i) & 0xFF` of 64..2048 bytes, a
+  627-byte repeating ASCII glyph-atlas label, and a 300-byte LCG high-byte
+  probe. Reproduced/verified by
+  `tools/assets/check_manifest_builder_fixtures.py --check`; the accompanying
+  3 source JSONs and 8 fragment JSONs contain no binary payloads.
 - `tests/assets/fixtures/synthetic.dgpack` (**historical only**, removed from
   the current tree) — superseded deterministic synthetic prototype fixture
   added in commit `31c7c56` by `tests/assets/synthetic_fixture.py`; allowlisted
