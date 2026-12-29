@@ -90,3 +90,21 @@ payloads in `C:\dgps4-cache\analysis\flipbooks\`). See
 [`docs/formats/flipbook_animation.md`](../../docs/formats/flipbook_animation.md)
 and `analysis/flipbooks/README.md`; tests are in
 `tests/assets/test_convert_flipbooks.py` (requires Pillow for WebP cases).
+
+## Model/material converter (`convert_models.py`)
+
+`tools/assets/convert_models.py` (task x08) validates the e05 static-mesh GLBs and material
+params JSON from the derived cache (`C:\dgps4-cache\analysis\models`), emits byte-identical
+GLB copies + normalized material JSON + catalog/index under the cache runtime directory, and
+writes the committed `analysis/models/model_fragment.json`:
+
+```powershell
+python tools\assets\convert_models.py
+python tests\assets\test_convert_models.py -v
+python tools\assets\build_manifest.py --fragment analysis\models\model_fragment.json `
+  --out $env:TEMP\dg_x08_manifest\manifest.json --verify --json
+```
+
+Fragment entries: 89 `raw/glb` (`models/static/<slug>`) and 265 `data/json` (263 materials,
+catalog, index). The current d04/s06 runtime is 2D-only; see `analysis/models/README.md`
+§ "Runtime asset conversion (task x08)" for counts, schema and runtime scope.
