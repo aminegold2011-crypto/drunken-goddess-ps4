@@ -9,9 +9,12 @@ This directory contains two layers:
    and Clang 20.1); the real device is implemented with OpenGNM + OpenOrbis.
    **PS4-target compilation and ELF linking were executed on this Windows host
    with clang 20.1.8 + OpenOrbis v0.5.4 headers/libs + an OpenGNM `orbis`
-   `libopengnm.a`.** The resulting ELF has not been run on a PS4 console and
-   PSBC `.sb` shader binaries have not been generated yet (no PSBC binary and
-   no console on this agent). See "Verification status" below.
+   `libopengnm.a`, and in Linux CI with clang 18.1.8 (task `s08`).** Task
+   `s08` adds the reproducible `opengnm-psbc` build, the 5 validated GNM `.sb`
+   shaders, the `dg_ps4_ui2d` 2D UI driver and unsigned fake PKGs with the
+   shaders under `assets/shaders` -> `/app0/assets/shaders`. The ELFs have not
+   been run on a PS4 console yet (no console attached); see "Verification
+   status" below and [`docs/ps4/shaders.md`](../../../docs/ps4/shaders.md).
 2. **Task `c06` — standalone prototype** (`gnm_backend.cpp`, `sw_renderer.cpp`,
    `host_main.cpp`, `vulkan_backend.cpp`, `shaders/triangle|ui|clear|tri_static.*`).
    Kept intact and still building; see the last section.
@@ -158,28 +161,39 @@ python3 src/render/ps4/scripts/compile_shaders.py --print-only --ps4-target base
 PSBC defaults to PS5 (GFX10.3), so the script appends `-4` for PS4 base
 (GFX7, default) or `-n` for PS4 Pro (GFX8) to each GNM `.sb` command.
 
-Verified on this host with glslang 16.7.0 (`glslang.exe` Windows release):
+Verified locally (Windows) and in Linux CI (task `s08`):
 
-* all 9 shaders compile to SPIR-V (sizes: `triangle.vert` 1300,
-  `triangle.frag` 560, `ui.vert` 2112, `ui.frag` 664, `clear.frag` 572,
+* all 9 shaders compile to SPIR-V with glslang 16.7.0 (sizes: `triangle.vert`
+  1300, `triangle.frag` 560, `ui.vert` 2112, `ui.frag` 664, `clear.frag` 572,
   `dg_2d.vert` 952, `dg_2d.frag` 692, `tri_static.vert` 1336,
   `tri_static.frag` 416 bytes);
-* `compile_shaders.py --print-only` prints the 5 GNM PSBC commands with `-4`;
-* `.sb` generation is **not** done: no `psbc` binary exists here
-  (`opengnm-psbc` is a full Mesa NIR/ACO compiler, not built locally).
-  Run the script with `--require-psbc` on a Linux/CI host that has built it.
+* `opengnm-psbc` is built from pinned upstream sources by
+  `scripts/ps4/opengnm/build_psbc.py` (Linux CI: clang 18; Windows: MinGW gcc)
+  and `compile_shaders.py --require-psbc --ps4-target base` emits all 5 GNM
+  `.sb` binaries;
+* `scripts/ps4/opengnm/validate_sb.py` checks every `.sb` (PSSL 0.4 container
+  header, GNM shader type, target mode 1, stage, ORB shader hash and PS4
+  CRC32) and writes `shader-manifest.json`; exact sizes/hashes are recorded in
+  [`docs/ps4/shaders.md`](../../../docs/ps4/shaders.md);
+* the Linux CI job `PSBC + GNM shader .sb build + PS4 GNM test ELF/PKG build`
+  (`.github/workflows/build-ps4.yml`) runs the whole pipeline and uploads the
+  shaders, manifest, ELFs, OELFs, `eboot.bin` and fake PKGs.
 
 Runtime layout expected by the s06 backend (`DG_PS4_SHADER_DIR`, default
-`/app0/assets/shaders`):
+`/app0/assets/shaders`); the CI fake PKGs stage the same five files under
+`assets/shaders/`:
 
 ```
 /app0/assets/shaders/clear.frag.sb
 /app0/assets/shaders/dg_2d.vert.sb
 /app0/assets/shaders/dg_2d.frag.sb
+/app0/assets/shaders/tri_static.vert.sb
+/app0/assets/shaders/tri_static.frag.sb
 ```
 
-The c06 prototype (`gnm_backend.cpp`) additionally expects
-`tri_static.vert.sb` and `tri_static.frag.sb`.
+The c06 prototype (`gnm_backend.cpp`) uses `tri_static.vert.sb` and
+`tri_static.frag.sb`; the s06 backend/UI2D drivers load `clear.frag.sb`,
+`dg_2d.vert.sb` and `dg_2d.frag.sb`.
 
 ## PS4 cross-compile and link (verified)
 
@@ -347,6 +361,26 @@ first-light: frame 1 presented (...)
 first-light: RESULT PASS
 ```
 
+## UI 2D driver (`dg_ps4_ui2d`, task `s08`)
+
+Built only for PS4 targets alongside `dg_ps4_firstlight`. Usage:
+
+```
+dg_ps4_ui2d [--width W] [--height H] [--frames N] [--shader-dir DIR]
+```
+
+Defaults: 1920×1080, 2 frames. Drives `dg::ui::Ui2dScene` through
+`dg::render::Renderer` on `BackendKind::Ps4Gcm`: an untextured alpha-blended
+text block backdrop, a textured 32×32 RGBA8 checker panel (updated once to a
+second palette on frame >= 1), a per-corner tinted checker quad, and two lines
+of text (`DRUNKEN GODDESS REFLUX` at 28 px and `PS4 GNM UI2D 0123456789 !?` at
+24 px) rendered through `D04RenderSink` + `TextRenderer` with the embedded 5x7
+bitmap fallback font (two glyph-atlas uploads on frame 0, none afterwards).
+Per frame it issues 45 draw calls / 90 triangles and verifies 2 texture and 2
+pipeline creates/destroys, 0 rejected commands and 0 sink failures. Exit
+codes: 0 success, 1 usage error, 2 renderer init failure, 3 scene/frame/stat
+verification failure. Successful output ends with `ui2d: RESULT PASS`.
+
 ### Verification status
 
 | Check | Status |
@@ -354,28 +388,32 @@ first-light: RESULT PASS
 | Shared backend + helpers + fake-device tests (GCC 14.2, Clang 20.1, `-Werror`) | **PASS** — 408 checks, 0 failures |
 | Existing renderer tests (incl. PS4 hook nullptr behavior) | **PASS** — 468 checks, 0 failures; CTest 32/32 |
 | GLSL → SPIR-V for all 9 shaders (glslang 16.7.0) | **PASS** |
-| PSBC `.sb` generation (`clear.frag.sb`, `dg_2d.*.sb`) | **PENDING** — no `psbc` binary locally; script/args ready |
-| OpenGNM Orbis static library (27 C sources) | **PASS** — `libopengnm.a` built |
-| PS4-target compile of backend, device, VideoOut shim, driver | **PASS** — 9 objects, clang 20.1.8 + OpenOrbis v0.5.4 |
-| PS4 link to ELF + `create-fself` (`eboot.bin`) | **PASS** — see hashes above |
-| CMake PS4 selection build of `dg_render` + `dg_ps4_firstlight` | **PASS** (via `CMAKE_SYSTEM_NAME=Generic`) |
-| Run on PS4 hardware / visual confirmation of frame | **PENDING** — no console/emulator on this Windows agent |
+| `opengnm-psbc` build from pinned upstream (Linux CI + Windows host) | **PASS** (s08) — see `docs/ps4/shaders.md` |
+| PSBC `.sb` generation + validation (5 GNM shaders) | **PASS** (s08) — `compile_shaders.py --require-psbc`, `validate_sb.py` manifest |
+| OpenGNM Orbis static library (27 C sources) | **PASS** — `libopengnm.a` built (Linux CI 443,116 B) |
+| PS4-target compile of backend, device, VideoOut shim, drivers | **PASS** — CMake + clang 18.1.8 (CI) / clang 20.1.8 (host) + OpenOrbis v0.5.4 |
+| PS4 link to ELF + `create-fself` + fake PKG (`dg_ps4_firstlight`, `dg_ps4_ui2d`) | **PASS** (s08) — 28+28 `pkg_validate` checks; s08 hashes in `reports/tasks/s08.md` |
+| Shared UI2D scene host test (`dg_ui_tests`) | **PASS** — 33/33 tests (s08) |
+| Run on PS4 hardware / visual confirmation of frames | **PENDING** — no console attached; expected output and steps in `docs/ps4/shaders.md` |
 
-### What remains to prove a real PS4 first-light frame
+### What remains to prove real PS4 frames
 
-1. Build `opengnm-psbc` on Linux/CI and run
-   `compile_shaders.py --require-psbc --ps4-target base` (or `neo` for PS4
-   Pro) to emit `clear.frag.sb`, `dg_2d.vert.sb`, `dg_2d.frag.sb`; verify
-   `sceGnmShaderBinaryGetMetadata` accepts them (metadata/register tables
-   match the PSBC output).
-2. Package the ELF and shader assets under `/app0/assets/shaders/`
-   (`create-fself` already verified; add `create-gp4`/FTP staging and
-   `sce_sys` as in `freegnm-examples`).
-3. Run on a PS4 (or a console-attached CI runner) with a capture card:
+Steps 1-2 of the s06 handoff are now done in CI: `opengnm-psbc` is built from
+pinned sources, all 5 `.sb` shaders are emitted and validated, and both ELFs
+are packaged as fake PKGs with `/app0/assets/shaders/*.sb` staged.
+
+1. Install `IV0000-DGOD00002_00-DRUNKENGODDESS00.pkg` (`dg_ps4_firstlight`) or
+   `IV0000-DGOD00003_00-DRUNKENGODDESS00.pkg` (`dg_ps4_ui2d`) on a
+   GoldHEN-enabled PS4; the full checklist and exact expected console output
+   are in [`docs/ps4/shaders.md`](../../../docs/ps4/shaders.md).
+2. Run on a PS4 (or a console-attached CI runner) with a capture card:
    confirm clear colour `(16,32,64,255)`, triangle orientation (top vertex at
    `y = 0.2h`, NDC `y = -0.6`, positive viewport `scale.y`), colour/sRGB
    behaviour (`R8G8B8A8_SRGB` target scanned out as `A8B8G8R8_SRGB`),
    flip pacing, and that `dg_ps4_firstlight` prints `RESULT PASS`.
+3. For `dg_ps4_ui2d`, confirm the backdrop, checker panel, tinted quad and two
+   bitmap-font text lines described in `docs/ps4/shaders.md`, and that the
+   driver prints `ui2d: RESULT PASS`.
 4. First suspects if the screen is wrong: PSBC target flag (`-4` vs `-n`),
    fetch-shader/USER_DATA slot offsets, sRGB encode, and viewport Y sign
    (all documented in `docs/ps4/renderer_plan.md` section 11).

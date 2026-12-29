@@ -9,10 +9,11 @@ Wire protocol based on the public jogolden/ps4debug source:
     text, reply is uint32 status (0x80000000 == CMD_SUCCESS)
 
 ps4debug is a separate payload (not part of GoldHEN itself); if port 744 is
-closed, load ps4debug on the console first.
+closed, load ps4debug on the console first. With --dry-run the arguments are
+validated and the planned request is printed without opening any socket.
 
 Exit codes:
-  0  version query (and optional notification) succeeded
+  0  version query (and optional notification) succeeded, or --dry-run
   2  connection/protocol error
   3  console returned a non-success status for --notify
   1  usage error
@@ -31,6 +32,20 @@ CMD_VERSION = 0xBD000001
 CMD_CONSOLE_NOTIFY = 0xBDDD0004
 CMD_SUCCESS = 0x80000000
 MAX_VERSION_BYTES = 4096
+MAX_NOTIFY_BYTES = 1024
+
+
+def validate_host(host: str) -> str:
+    host = host.strip()
+    if (
+        not host
+        or any(ch.isspace() for ch in host)
+        or "://" in host
+        or "/" in host
+        or "\\" in host
+    ):
+        raise ValueError("host must be a bare IP address or hostname (no scheme, spaces, or path)")
+    return host
 
 
 def recv_exact(sock: socket.socket, count: int) -> bytes:
@@ -54,7 +69,7 @@ def probe(host: str, port: int, timeout: float, notify: str | None, notify_type:
         result: dict = {"host": host, "port": port, "version": version}
         if notify is not None:
             text = notify.encode("utf-8")
-            if len(text) > 1024:
+            if len(text) > MAX_NOTIFY_BYTES:
                 raise ValueError("--notify text must be <= 1024 UTF-8 bytes")
             header = struct.pack("<III", PACKET_MAGIC, CMD_CONSOLE_NOTIFY, 8)
             body = struct.pack("<II", notify_type, len(text)) + text
@@ -72,6 +87,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--timeout", type=float, default=5.0, help="connect/read timeout in seconds (default: 5)")
     parser.add_argument("--notify", metavar="TEXT", help="also show a system notification with TEXT (test marker)")
     parser.add_argument("--notify-type", type=int, default=222, help="notification message type (default: 222)")
+    parser.add_argument("--dry-run", action="store_true", help="validate arguments and print the plan; open no socket")
     parser.add_argument("--json", action="store_true", help="emit machine-readable JSON")
     args = parser.parse_args(argv)
 
@@ -80,15 +96,51 @@ def main(argv: list[str] | None = None) -> int:
     if args.timeout <= 0:
         parser.error("--timeout must be positive")
     try:
-        result = probe(args.host, args.port, args.timeout, args.notify, args.notify_type)
+        host = validate_host(args.host)
+    except ValueError as exc:
+        parser.error(str(exc))
+    notify_bytes = 0
+    if args.notify is not None:
+        notify_bytes = len(args.notify.encode("utf-8"))
+        if notify_bytes > MAX_NOTIFY_BYTES:
+            parser.error("--notify text must be <= 1024 UTF-8 bytes")
+
+    if args.dry_run:
+        plan: dict = {
+            "dry_run": True,
+            "connect_attempted": False,
+            "host": host,
+            "port": args.port,
+            "timeout": args.timeout,
+            "query": "CMD_VERSION",
+        }
+        if args.notify is not None:
+            plan.update(
+                {
+                    "notify": True,
+                    "notify_type": args.notify_type,
+                    "notify_bytes": notify_bytes,
+                }
+            )
+        if args.json:
+            print(json.dumps(plan, indent=2))
+        else:
+            line = f"DRY-RUN: would query ps4debug CMD_VERSION at {host}:{args.port} (timeout {args.timeout}s)"
+            if args.notify is not None:
+                line += f" and send CMD_CONSOLE_NOTIFY type={args.notify_type} ({notify_bytes} bytes)"
+            print(f"{line}; no connection attempted")
+        return 0
+
+    try:
+        result = probe(host, args.port, args.timeout, args.notify, args.notify_type)
     except (OSError, ValueError, struct.error) as exc:
-        print(f"ERROR: ps4debug probe failed for {args.host}:{args.port}: {exc}", file=sys.stderr)
+        print(f"ERROR: ps4debug probe failed for {host}:{args.port}: {exc}", file=sys.stderr)
         return 2
 
     if args.json:
         print(json.dumps(result, indent=2))
     else:
-        print(f"PS4DEBUG {args.host}:{args.port} version={result['version']!r}")
+        print(f"PS4DEBUG {host}:{args.port} version={result['version']!r}")
         if "notify_status" in result:
             print(f"NOTIFY status={result['notify_status']} ok={result['notify_ok']}")
     if "notify_ok" in result and not result["notify_ok"]:

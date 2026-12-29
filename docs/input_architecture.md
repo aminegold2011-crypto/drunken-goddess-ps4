@@ -2,8 +2,9 @@
 
 Status: implemented for task **d07** (owner agent-14), extended by **s04** (owner agent-7)
 with the PS4 OpenOrbis `scePad` backend (`src/input/ps4_input*`, see
-`docs/input_ps4_hookup.md`). Clean-room C++17 library, no external dependencies, no PS4
-SDK headers in the shared code.
+`docs/input_ps4_hookup.md`), and evidence-reviewed by **b07** (agent-39) / **b19** (agent-55).
+Clean-room C++17 library, no external dependencies, no PS4 SDK headers in the shared code.
+The normative machine-readable original-input map is `analysis/input/input_map.json`.
 
 ## 1. Evidence source
 
@@ -25,8 +26,19 @@ from the original Windows release cache in
 | `steam_deck_controller.vdf` | 8555 | `0dac56d379e543b2d9acd1bd781d0f9c8d0abbbef01b2ba68f7ef65fc3140055` |
 
 `docs/PROJECT_CONTEXT.md` says "10 files" for `Config/SteamInput/*.vdf`; the cache contains
-exactly those 10 (1 manifest + 9 controller mappings) and no other input configuration
-files (no `DefaultInput.ini` / `DefaultGame.ini` in the loose cache).
+exactly those 10 (1 manifest + 9 controller mappings). Other original input configuration
+and assets live outside that directory and are mapped in `analysis/input/input_map.json`
+(b07, refined by b19):
+
+- Extracted UE5 loose-pak configs under `PUKEY_GODDESS_SHOT_TRICK/Config/`:
+  `DefaultInput.ini` (8,954 B, sets `DefaultPlayerInputClass=/Script/EnhancedInput.EnhancedPlayerInput`,
+  `DefaultInputClass=/Script/EnhancedInput.EnhancedInputComponent` and legacy `AxisConfig`),
+  `DefaultUINavSettings.ini` (194 B, sets `UINavSettings.EnhancedInputContext` to
+  `/Game/Bacchus/Gameplay/Input/IMC_Menu.IMC_Menu`), `DefaultGame.ini` (52,843 B) and
+  `DefaultEngine.ini` (31,594 B).
+- 31 cooked native Enhanced Input assets: 21 `InputAction`s, 7 `InputMappingContext`s
+  (83 mappings), `DA_SteamInputMappings_Player`, `Data_InputConfig_Player` and
+  `UINavEnhancedInputActions`.
 
 The extractor `tools/input/extract_steaminput_manifest.py` parses these Valve KeyValues
 files deterministically and writes:
@@ -41,8 +53,8 @@ Confirmed facts from the files:
 
 - 2 action sets: `GameControls` (title key `#Set_Game`, English "Game", 10 actions) and
   `SearchControls` (title key `#Set_Search`, English "Exploration", 11 actions).
-- 21 VDF actions total (18 `Button` entries + 3 `StickPadGyro` entries: `GameCamera`,
-  `SearchMove`, `SearchCamera`).
+- 21 VDF actions total (18 `Button` entries + 3 `StickPadGyro` entries: `Camera`, `Move`,
+  `Search_Camera`).
 - 25 canonical bindings shared by all 9 controller VDFs. `button_x`, `button_y`,
   `button_back`, L3/R3 clicks and triggers are **not bound** in any shipped VDF.
 - Steam Deck and Steam Controller (2026) additionally bind `right_trackpad click ->
@@ -93,10 +105,13 @@ analog `joystick_move` → `Move`; the right stick is analog `Camera` in both se
 
 ## 3. Keyboard mapping (host testing)
 
-**These host defaults are not extracted from the original game** (the loose cache has no
-keyboard/input ini); they are a clean, documented test layout wired through the same
-virtual-gamepad → VDF-binding path as real gamepads, so any hardware binding change also
-applies to keyboard input.
+**These host defaults are not the original game's keyboard layout.** The original
+keyboard/gamepad bindings live in the native Enhanced Input assets (for example
+`IMC_MainGame`, `IMC_Search`, `IMC_Menu`, `IMC_Common`) and the legacy axis settings in
+`DefaultInput.ini`, mapped in `analysis/input/input_map.json`. The host layout below
+remains a clean, documented test layout wired through the same virtual-gamepad →
+VDF-binding path as real gamepads, so any hardware binding change also applies to
+keyboard input.
 
 | Keys | Virtual pad control | GameControls result | SearchControls result |
 | --- | --- | --- | --- |
@@ -227,13 +242,60 @@ binaries under `out/` (git-ignored).
 - **Assumption**: mapping VDF `button_a` → south/CROSS (`Interact/Confirm`) and
   `button_b` → east/CIRCLE (`Back/Cancel`) follows Steam Input's `controller_ps4` preset
   labels; `ps4_pad_hook.cpp` applies that with the public OpenOrbis bit layout.
-- **Not yet verified**: whether in-engine (non-Steam-Input) input bindings exist inside
-  the cooked `.pak`/`.ucas` data; an eventual menu glyph/prompt table for PS4; rumble,
-  touchpad gestures and gyro (the VDF lists analog actions under the `StickPadGyro`
-  action kind, but the shipped bindings only bind sticks to them).
+- **Confirmed native input evidence (b07, refined by b19)**: the original UE5 build has
+  its own Enhanced Input layer outside Steam Input. 31 cooked native assets (21
+  `InputAction`s, 7 `InputMappingContext`s with 83 mappings, `DA_SteamInputMappings_Player`,
+  `Data_InputConfig_Player`, `UINavEnhancedInputActions`) and the extracted
+  `DefaultInput.ini` / `DefaultUINavSettings.ini` / `DefaultGame.ini` / `DefaultEngine.ini`
+  are mapped in `analysis/input/input_map.json`. `BP_Player_Search` adds `IMC_Search`
+  (priority 1, ignore-held-on-push) and removes it on search exit; `BP_Drinker_Player`
+  adds `IMC_MainGame` (priority 0) on game start. `DefaultUINavSettings.ini` sets
+  `EnhancedInputContext` to `IMC_Menu`; `IC_UINav` is an unreferenced plugin fallback
+  duplicate. `IA_LookGamepad` has no consumer in cooked assets; native
+  `InputModifierSmooth` has zero reflected properties (no tunable parameters).
+- **Narrowed / remaining native unknowns**: the main-game camera consumer for the
+  dual `IMC_MainGame` look mappings is native/engine code not recoverable from cooked
+  Blueprints (no PS4 mapping change: right-stick camera is already mapped). Omitted
+  modifier/action defaults remain public-UE assumptions; shipping-exe usmap reflection
+  confirmed property schemas/enums but not CDO values.
+- **Glyphs (b19)**: `DefaultGame.ini` sets `GlyphFont=promptfont_Font` and
+  `InputGuideWidgetClass=WB_InteractInputButton`; the PromptFont payload
+  (`promptfont.ufont`, 255,836 B, SIL OFL 1.1, 1,339 mapped codepoints) parses as
+  TrueType/OpenType, and 13 cooked UI widgets reference `BCS_ButtonGuide*`
+  (`BCS_ButtonGuideGlyph.Action` `Menu=0..Back=5`, `DesignPreviewFamily`
+  `Keyboard=0, Xbox=1, PlayStation=2, Switch=3`). The default glyph string map and
+  selection logic are native/CDO data absent from cooked packages. PS4 keeps its own
+  text/SVG prompt labels; never commit original fonts or media.
+- **Other unknowns**: rumble, touchpad gestures and gyro (the VDF lists analog actions
+  under the `StickPadGyro` action kind, but the shipped bindings only bind sticks to
+  them).
 - **PS4 toolchain**: the default `Ps4PadLayout` constants match OpenOrbis v0.5.4
   `include/orbis/_types/pad.h:17-35` (c07, asserted in `tests/input/test_ps4_input.cpp`).
   The backend source `src/input/ps4_input.cpp` is host-tested against a fake `<orbis/Pad.h>`
   and compiled/link-smoked for `x86_64-pc-freebsd12-elf` against the OpenOrbis v0.5.4
   sysroot with host clang/LLD; full runtime link and on-console hardware checks remain
   pending — see `docs/input_ps4_hookup.md`.
+
+## 8. b19 open-question resolution summary
+
+Every item from `analysis/input/input_map.json` → `open_questions_blockers`
+(total 11: 5 resolved, 3 narrowed, 1 blocker, 1 Windows-Steam-only blocker, 1 accepted
+limitation; 0 open questions). Evidence details and confidence labels are in that JSON.
+
+| id | status | outcome |
+| --- | --- | --- |
+| `bcs_looksettings_mouse_device_assumption` | resolved | Shipping-exe usmap: `BCS_InputModifier_LookSettings` has one property `Device : EBCS_LookInputDevice` (`Mouse=0`, `Gamepad=1`). `Mouse2D` omits `Device` (delta serialization) → `Mouse`; sibling `Gamepad_Right2D` serializes `Gamepad`. Effective value recorded as `inferred_default`. |
+| `ic_uinav_vs_imc_menu_runtime` | resolved | `DefaultUINavSettings.ini` sets `EnhancedInputContext=IMC_Menu`; `UINavSettings` has one context property. `IC_UINav` is a mapping-identical plugin default with 0 references in 3,672 cooked game packages. Runtime UI context is `IMC_Menu`. |
+| `menu_action_set_and_layer_semantics` | resolved | `DefaultGame.ini` sets `InGameActionSetName=MenuActionSetName=GameControls`, `SearchActionSetName=SearchControls`; `DA_SteamInputMappings_Player` lists both sets and all 21 actions; 0 `layers` blocks in the manifest and 9 controller VDFs. Native `PushMenuLayer`/`PopMenuLayer` exist but are unused by shipped data. |
+| `input_config_ability_tag_binding` | resolved | `Data_InputConfig_Player` serializes only `AbilityInputActions {Bacchus: None}`; `Data_AbilitySet_Player` grants nothing; 0 cooked calls to `FindAbilityInputActionForTag`/`FindNativeInputActionForTag`. Ability-tag input routing is effectively empty/unused in the original build. |
+| `docs_stale_input_architecture` | resolved | Sections 1, 3 and 7 updated (configs exist, analog action names corrected, host layout clarified, native evidence recorded) and this section added. |
+| `ue_engine_default_modifier_values` | narrowed | Usmap confirms modifier/action property names, types and enums (`EInputAxisSwizzle`, `EDeadZoneType`, `EInputActionValueType`, …). Omitted CDO values remain `engine_default` assumptions because no local UE build/CDO dump exists. Serialized values (`ResponseCurveExponential(2,2,2)`, `Scalar(90,70,1)`) confirmed. |
+| `camera_consumer_dual_mappings` | narrowed | 3,672-package cooked JSON scan + 11-asset camera/player Kismet probe: `IA_LookGamepad` has 0 consumers; `InputModifierSmooth` is native with 0 reflected properties/no serialized parameters. `IA_Look` is used by `BP_Player_Search` (`Axis2D` → `AddControllerYawInput`/`AddControllerPitchInput` scaled by `CameraRotationSpeedRate`). `BP_Drinker_Player` adds `IMC_MainGame` at priority 0. Main-game camera consumer is native/engine code outside cooked Blueprints. |
+| `glyph_assets_and_selection` | narrowed | `GlyphFont=promptfont_Font`; payload `promptfont.ufont` (255,836 B, sha256 `c406acfe19d2a4f3cf802b3df1dadf12cf581274b6cd4cc5707e8cfe5bfe7117`) parses as PromptFont 1.0 (SIL OFL 1.1, 1,339 mapped codepoints). `BCS_ButtonGuide*` reflection schema and 13 cooked UI widget references located; default glyph strings and selection algorithm are native/CDO data absent from cooked packages. |
+| `ps4_sdk_toolchain_hardware_absent` | blocker | No PS4 SDK/toolchain or console hardware in this workspace; PS4 mapping unchanged, host tests only. |
+| `steamworks_runtime_not_tested` | blocker (Windows Steam path only) | No Steam runtime execution performed; static config/asset/exe evidence only; does not block PS4. |
+| `substring_reference_scan_limitations` | limitation | Raw substring scans corroborated by typed cooked JSON, Kismet exports and usmap reflection for key absences; native function bodies/CDO defaults remain out of scope. |
+
+No PS4 control mapping changed: `analysis/input/ps4_mapping.json` and
+`docs/input_ps4_hookup.md` remain authoritative for DualShock 4 bindings and the right-stick
+camera policy.

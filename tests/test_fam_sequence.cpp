@@ -441,7 +441,7 @@ TEST_CASE("fam_sequence.loops_extra_loops_and_loop_forever") {
                     FamEventType::StepCompleted, FamEventType::StepStarted);
 
   // Each 2 ticks completes one lap.
-  for (int lap = 1; lap <= 3; ++lap) {
+  for (int lap_index = 1; lap_index <= 3; ++lap_index) {
     player.tick(kDt);
     CHECK_EQ(player.take_events().size(), 0u);
     player.tick(kDt);
@@ -450,9 +450,9 @@ TEST_CASE("fam_sequence.loops_extra_loops_and_loop_forever") {
                       FamEventType::SequenceLooped, FamEventType::StepStarted,
                       FamEventType::SoundRequested,
                       FamEventType::StepCompleted, FamEventType::StepStarted);
-    CHECK_EQ(events[1].loop_index, static_cast<std::uint32_t>(lap));
-    CHECK(near(events[1].time_seconds, lap * 2.0 / 60.0));
-    CHECK_EQ(player.laps_completed(), static_cast<std::uint32_t>(lap));
+    CHECK_EQ(events[1].loop_index, static_cast<std::uint32_t>(lap_index));
+    CHECK(near(events[1].time_seconds, lap_index * 2.0 / 60.0));
+    CHECK_EQ(player.laps_completed(), static_cast<std::uint32_t>(lap_index));
     CHECK(player.state() == FamSequenceState::Running);
     CHECK_EQ(player.current_step_index(), static_cast<std::size_t>(1));
   }
