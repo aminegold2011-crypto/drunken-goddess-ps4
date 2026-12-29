@@ -118,10 +118,24 @@ if(NOT DG_TARGET_PS4)
     story.typed_command_waits_unknown_generic_and_real_wait_export
     story.decoded_library_smoke_executes_all_scripts
     story.determinism_same_seed
+    story.bundle_verifies_packaged_scripts
+    story.bundle_rejects_missing_and_malformed_scripts
   )
   foreach(dg_story_case IN LISTS DG_STORY_TEST_CASES)
     add_test(NAME ${dg_story_case} COMMAND dg_story_tests "--filter=${dg_story_case}")
   endforeach()
+
+  # Host CLI smoke/verifier for the packaged runtime bundle (task x06).
+  if(TARGET dg_story_bundle_cli)
+    add_test(NAME story_bundle_cli.default COMMAND dg_story_bundle_cli)
+    add_test(NAME story_bundle_cli.json COMMAND dg_story_bundle_cli --json)
+    set_tests_properties(story_bundle_cli.json PROPERTIES
+      PASS_REGULAR_EXPRESSION "\"scripts\":126.*\"ok\":true")
+    add_test(NAME story_bundle_cli.script_id
+      COMMAND dg_story_bundle_cli --script cs_battle_start)
+    set_tests_properties(story_bundle_cli.script_id PROPERTIES
+      PASS_REGULAR_EXPRESSION "status=Finished")
+  endif()
   add_test(NAME dg_story_tests.all COMMAND dg_story_tests)
 
   add_executable(dg_bar_rules_tests test_bar_rules.cpp)
