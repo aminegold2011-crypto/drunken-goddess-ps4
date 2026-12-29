@@ -212,16 +212,36 @@ BootRuntimeBinding configure_boot_runtime(
   out.initial_ui_language = runtime.selected_language();
   out.initial_boot_code = boot_language_code_for(runtime, out.initial_ui_language);
 
-  const std::string notice_key =
-      (config != nullptr && !config->notice_text_key.empty())
-          ? config->notice_text_key
-          : std::string("SYS_STARTUP_000");
-  out.notice = resolve_boot_notice(runtime, notice_key, out.initial_ui_language);
-  if (!out.notice.found) {
-    out.error = "configure_boot_runtime: boot notice key \"" + notice_key +
+  // b18 WB_Boot binds TextBlock_Heading/TextBlock_Body to two localized keys
+  // (SYS_ATTENTION_010 / SYS_ATTENTION_020 by default) in BootConfig.
+  const dg::gameplay::boot::BootConfig defaults;
+  const std::string heading_key =
+      (config != nullptr && !config->notice_heading_key.empty())
+          ? config->notice_heading_key
+          : defaults.notice_heading_key;
+  const std::string body_key =
+      (config != nullptr && !config->notice_body_key.empty())
+          ? config->notice_body_key
+          : defaults.notice_body_key;
+  out.heading_notice =
+      resolve_boot_notice(runtime, heading_key, out.initial_ui_language);
+  if (!out.heading_notice.found) {
+    out.error = "configure_boot_runtime: boot notice heading key \"" +
+                heading_key + "\" is missing from the localization table";
+    return out;
+  }
+  out.body_notice =
+      resolve_boot_notice(runtime, body_key, out.initial_ui_language);
+  if (!out.body_notice.found) {
+    out.error = "configure_boot_runtime: boot notice body key \"" + body_key +
                 "\" is missing from the localization table";
     return out;
   }
+  out.notice = out.body_notice;
+  out.notice.requested_key = heading_key + " + " + body_key;
+  out.notice.resolved_key =
+      out.heading_notice.resolved_key + " + " + out.body_notice.resolved_key;
+  out.notice.text = out.heading_notice.text + "\n\n" + out.body_notice.text;
   options->notice_text = out.notice.text;
   out.ok = true;
   return out;
