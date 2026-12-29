@@ -374,6 +374,7 @@ def validate(root: Path) -> list[str]:
             "dg_replay_cli",
             "dg_telemetry_demo",
             "dg_vertical_slice",
+            "dg_ps4_probe",
         ):
             if f"\n{target}|" not in cross_text:
                 errors.append(f"{CROSS_BUILDER_REL} target matrix is missing {target}")

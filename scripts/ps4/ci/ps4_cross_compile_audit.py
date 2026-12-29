@@ -87,6 +87,14 @@ EXPECTED_ELF_LIBS: dict[str, tuple[str, ...]] = {
         "libSceGnmDriver.so",
         "libSceVideoOut.so",
     ),
+    "dg_ps4_probe.elf": (
+        "libkernel.so",
+        "libSceAudioOut.so",
+        "libSceUserService.so",
+        "libScePad.so",
+        "libSceVideoOut.so",
+        "libSceGnmDriver.so",
+    ),
 }
 
 TARGET_NOTES: dict[str, str] = {
@@ -105,6 +113,7 @@ TARGET_NOTES: dict[str, str] = {
     "dg_telemetry_demo": "telemetry demo",
     "dg_vertical_slice": "full runtime slice (audio/video/input/render/save)",
     "dg_ps4_firstlight": "skipped: requires OpenGNM headers + libopengnm.a",
+    "dg_ps4_probe": "standalone PS4 device validation probe (s15)",
 }
 
 NEEDED_RE = re.compile(r"\(NEEDED\)\s+Shared library: \[([^\]]+)\]")

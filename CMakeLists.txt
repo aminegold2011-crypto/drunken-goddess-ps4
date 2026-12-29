@@ -96,6 +96,8 @@ add_subdirectory(src)
 add_subdirectory(src/render)
 # d10 text runtime is added once above (before audio/input/save/video).
 add_subdirectory(src/avsync)
+# s15 standalone PS4 device validation probe (links platform/audio/input/video).
+add_subdirectory(src/probe)
 # r07 deterministic input replay + trace harness; needs core_state and input.
 add_subdirectory(src/replay)
 # r21 runtime video service: manifest/catalog + VideoService integration over
@@ -135,6 +137,8 @@ if(DG_BUILD_TESTS)
   add_subdirectory(tests/loc_ui)
   add_subdirectory(tests/replay)
   add_subdirectory(tests/avsync)
+  # s15 standalone PS4 device validation probe host tests.
+  add_subdirectory(tests/probe)
   add_subdirectory(tests/persistence)
   # r23 settings/pause menu controller + screen definition tests.
   add_subdirectory(tests/settings_ui)
@@ -173,6 +177,7 @@ set(_dg_required_targets
   dg_search_runtime
   dg_gameplay_session
   dg_fam_runtime
+  dg_fam_integration
   dg_event_runtime
   dg_ui
   dg_scoring_ui
@@ -185,6 +190,7 @@ set(_dg_required_targets
   dg_headless_loop
   dg_telemetry_demo
   dg_vertical_slice
+  dg_ps4_probe
 )
 if(NOT DG_TARGET_PS4)
   list(APPEND _dg_required_targets dg_replay_cli dg_regression_runner dg_story_bundle_cli)
@@ -198,6 +204,7 @@ if(DG_BUILD_TESTS)
     dg_bar_rules_tests
     dg_bar_runtime_tests
     dg_fam_runtime_tests
+    dg_fam_integration_tests
     dg_settings_ui_tests
     dg_platform_testplugin
     dg_test_platform
@@ -228,6 +235,7 @@ if(DG_BUILD_TESTS)
     dg_replay_tests
     dg_regression_tests
     dg_avsync_tests
+    dg_ps4_probe_tests
     dg_ui_tests
     dg_ui_text_demo
     dg_boot_slice_tests
