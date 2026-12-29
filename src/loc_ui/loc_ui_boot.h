@@ -4,7 +4,8 @@
 // boot flow a checked path to:
 //   * verify the g06 15-language table (`SYS_05BTN_LNG_000..140`) against the
 //     localization index labels and font language mapping;
-//   * resolve the localized boot notice (`SYS_STARTUP_000`);
+//   * resolve the localized WB_Boot notice heading/body keys from the b18
+//     BootConfig (`SYS_ATTENTION_010` / `SYS_ATTENTION_020` by default);
 //   * apply a boot/save/system language code to the runtime (`es-ES` -> `es`);
 //   * seed a BootOptions/BootConfig pair and build BootCallbacks wired to the
 //     runtime's language switcher.
@@ -59,10 +60,11 @@ struct BootNotice {
   std::size_t fallback_index = 0;
 };
 
-// Resolves the boot notice text. `key` defaults to the g06 BootConfig
-// notice_text_key ("SYS_STARTUP_000", resolved as the bare alias of
-// SYS_STARTUP.SYS_STARTUP_000). `ui_language` defaults to the runtime's
-// selected language.
+// Resolves a localized text key for the boot bridge. `key` defaults to
+// "SYS_STARTUP_000" (resolved via its bare alias, useful for smoke checks);
+// configure_boot_runtime() resolves the b18 BootConfig notice heading/body
+// keys (SYS_ATTENTION_010 / SYS_ATTENTION_020 by default). `ui_language`
+// defaults to the runtime's selected language.
 BootNotice resolve_boot_notice(const LocUiRuntime& runtime,
                                std::string_view key = "SYS_STARTUP_000",
                                std::string_view ui_language = "");
@@ -92,7 +94,9 @@ struct BootRuntimeBinding {
   std::string error;
   std::string initial_ui_language;   // selected runtime UI id
   std::string initial_boot_code;     // g06/save culture tag
-  BootNotice notice;                 // localized boot notice for initial language
+  BootNotice heading_notice;         // localized notice heading for initial language
+  BootNotice body_notice;            // localized notice body for initial language
+  BootNotice notice;                 // heading + blank line + body, localized
   std::size_t language_count = 0;
   bool languages_match = false;
 };
@@ -102,8 +106,9 @@ struct BootRuntimeBinding {
 //   * validates `config` (when supplied) with validate_boot_config();
 //   * selects the initial language from options.system_language_code, else
 //     config.default_language, else the runtime default;
-//   * fills options.notice_text from the localized boot notice for that
-//     language (using config.notice_text_key when supplied).
+//   * fills options.notice_text from the localized b18 WB_Boot notice for
+//     that language (config.notice_heading_key and config.notice_body_key,
+//     defaults SYS_ATTENTION_010 / SYS_ATTENTION_020, joined by a blank line).
 BootRuntimeBinding configure_boot_runtime(
     LocUiRuntime& runtime, dg::gameplay::boot::BootOptions* options,
     dg::gameplay::boot::BootConfig* config = nullptr);
