@@ -93,7 +93,7 @@ add_subdirectory(src/video)
 
 add_subdirectory(src)
 add_subdirectory(src/render)
-add_subdirectory(src/text)
+# d10 text runtime is added once above (before audio/input/save/video).
 add_subdirectory(src/avsync)
 # r07 deterministic input replay + trace harness; needs core_state and input.
 add_subdirectory(src/replay)
