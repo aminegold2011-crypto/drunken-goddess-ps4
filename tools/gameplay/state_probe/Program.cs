@@ -3,6 +3,7 @@ using System.Globalization;
 using System.Reflection;
 using System.Security.Cryptography;
 using System.Text;
+using System.Text.RegularExpressions;
 using CUE4Parse;
 using CUE4Parse.FileProvider;
 using CUE4Parse.MappingsProvider;
@@ -55,6 +56,7 @@ internal static class Program
         string gameName = DefaultGame;
         string assetSpec = "";
         string dumpMappings = null;
+        string scanRefs = null;
         bool includeKismet = true;
 
         for (int i = 0; i < args.Length; i++)
@@ -70,6 +72,7 @@ internal static class Program
                 case "--game": gameName = Next(); break;
                 case "--assets": assetSpec = Next(); break;
                 case "--dump-mappings": dumpMappings = Next(); break;
+                case "--scan-refs": scanRefs = Next(); break;
                 case "--no-kismet": includeKismet = false; break;
                 default:
                     Console.Error.WriteLine($"Unknown argument: {a}");
@@ -145,6 +148,11 @@ internal static class Program
         var relToKey = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         foreach (var key in provider.Files.Keys.OrderBy(k => k, StringComparer.Ordinal))
             relToKey.TryAdd(RelPath(key), key);
+
+        if (!string.IsNullOrEmpty(scanRefs))
+        {
+            return ScanRefs(provider, relToKey, scanRefs, outPath);
+        }
 
         List<string> requested;
         if (!string.IsNullOrWhiteSpace(assetSpec))
@@ -256,6 +264,95 @@ internal static class Program
                 }
             }
         }
+        return 0;
+    }
+
+    /// <summary>
+    /// b16: package-wide reference scan. Loads every Bacchus *.uasset/*.umap package
+    /// and checks its NameMap (plus best-effort import/export names) against a regex;
+    /// emits only matching package paths and symbol names (derived metadata, no raw bytes).
+    /// </summary>
+    private static int ScanRefs(DefaultFileProvider provider, Dictionary<string, string> relToKey, string pattern, string outPath)
+    {
+        Regex rx;
+        try { rx = new Regex(pattern, RegexOptions.IgnoreCase | RegexOptions.Compiled); }
+        catch (Exception ex) { Console.Error.WriteLine($"Invalid --scan-refs regex: {ex.Message}"); return 2; }
+        var keys = relToKey.Keys
+            .Where(k => k.StartsWith("Bacchus/", StringComparison.OrdinalIgnoreCase)
+                        && (k.EndsWith(".uasset", StringComparison.OrdinalIgnoreCase) || k.EndsWith(".umap", StringComparison.OrdinalIgnoreCase)))
+            .OrderBy(k => k, StringComparer.Ordinal).ToList();
+        var results = new List<Dictionary<string, object>>();
+        int scanned = 0, failed = 0;
+        var errors = new List<string>();
+        foreach (var rel in keys)
+        {
+            try
+            {
+                var pkg = provider.LoadPackage(relToKey[rel]);
+                var names = pkg.NameMap.Select(n => Safe(() => n.Name) ?? Safe(() => n.ToString()) ?? "").Where(s => s.Length > 0).ToList();
+                var matchedNames = names.Where(n => rx.IsMatch(n)).Distinct(StringComparer.Ordinal).Take(60).ToList();
+                var matchedImports = new List<string>();
+                var matchedExports = new List<string>();
+                if (matchedNames.Count > 0)
+                {
+                    try
+                    {
+                        var importMapProp = pkg.GetType().GetProperty("ImportMap");
+                        var importMap = importMapProp?.GetValue(pkg) as IEnumerable;
+                        if (importMap != null)
+                        {
+                            foreach (var imp in importMap)
+                            {
+                                if (imp == null) continue;
+                                var it = imp.GetType();
+                                string cn = Safe(() => ((FName)it.GetProperty("ClassName")?.GetValue(imp)).Text);
+                                string cp = Safe(() => ((FName)it.GetProperty("ClassPackage")?.GetValue(imp)).Text);
+                                string on = Safe(() => ((FName)it.GetProperty("Name")?.GetValue(imp)).Text);
+                                string joined = $"{cp}.{cn}:{on}";
+                                if (rx.IsMatch(cn ?? "") || rx.IsMatch(on ?? "") || rx.IsMatch(joined))
+                                    matchedImports.Add(joined);
+                            }
+                        }
+                    }
+                    catch { }
+                    try
+                    {
+                        foreach (var e in pkg.GetExports())
+                        {
+                            string en = e.Name;
+                            if (rx.IsMatch(en ?? "")) matchedExports.Add(en);
+                        }
+                    }
+                    catch { }
+                    results.Add(new Dictionary<string, object>
+                    {
+                        ["file"] = rel,
+                        ["matched_names"] = matchedNames,
+                        ["matched_imports"] = matchedImports.Distinct(StringComparer.Ordinal).Take(40).ToList(),
+                        ["matched_exports"] = matchedExports.Distinct(StringComparer.Ordinal).Take(40).ToList(),
+                    });
+                }
+            }
+            catch (Exception ex)
+            {
+                failed++;
+                if (errors.Count < 40) errors.Add(rel + ": " + ex.GetType().Name + ": " + ex.Message);
+            }
+            scanned++;
+            if (scanned % 200 == 0) Console.WriteLine($"[scan-refs] {scanned}/{keys.Count} scanned, {results.Count} matching packages, {failed} failed");
+        }
+        var outDoc = new Dictionary<string, object>
+        {
+            ["schema"] = "dgps4.scan_refs/1",
+            ["pattern"] = pattern,
+            ["packages_scanned"] = scanned,
+            ["packages_failed"] = failed,
+            ["matching_packages"] = results.Count,
+            ["errors"] = errors,
+            ["matches"] = results,
+        };
+        File.WriteAllText(outPath, JsonConvert.SerializeObject(outDoc, Formatting.Indented));
+        Console.WriteLine($"[scan-refs] done: scanned={scanned} failed={failed} matching={results.Count} -> {outPath}");
         return 0;
     }
 
@@ -743,6 +840,7 @@ internal static class Program
         Console.WriteLine("  --out       output JSON (default analysis/gameplay/state_probe.json)");
         Console.WriteLine("  --assets    semicolon/comma-separated paths relative to Content/, or @list.txt; default = MainGame/State + System + Art/UI");
         Console.WriteLine("  --exe       shipping exe used to generate the mandatory .usmap mapping");
+        Console.WriteLine("  --scan-refs <regex>  scan every Bacchus package NameMap/import/export names for regex; writes matches to --out and exits");
     }
 
     private sealed class CollectSink : ILogEventSink

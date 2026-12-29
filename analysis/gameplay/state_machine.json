@@ -1,7 +1,7 @@
 {
   "schema": "dgps4.gameplay.state_machine/1",
   "task": "b05",
-  "title": "Main gameplay state machine reconstruction (clean room, original Windows UE5 build)",
+  "title": "Main gameplay state machine reconstruction (clean room, original Windows UE5 build) - b16 follow-up (Q1/Q2/Q4 resolved; Q3 SelectedGlassBoth order resolved, other Q3 entries open)",
   "generated_at": "2026-12-29",
   "scope": "Boot -> Title/menus -> LV_Sandbox_MainGame entry -> BCS_MainGameStateAbility turn loop (22 ability classes) -> bust/result -> ending -> WB_GameOver (retry/title) -> repeat. Reconstructed from cooked Blueprint CDOs, Kismet bytecode and native .usmap shapes of the original Windows UE5 shipping build.",
   "clean_room": {
@@ -78,6 +78,71 @@
         "analysis/gameplay/event_scripts.json",
         "analysis/iostore/packages.jsonl"
       ]
+    },
+    {
+      "id": "b16_state_probe_k",
+      "description": "b16 follow-up Kismet probe of 12 assets (SelectedGlassBoth, BustPlayer, CoinFlip, SelectGlassBartender, 1stCheers, CustomDeck, ReduceAlcohol, BustBoth, Ending, Ending_01, Ending_02, Start).",
+      "file": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\b16\\b16_state_probe_k.json",
+      "bytes": 588218,
+      "sha256": "a469a611d122b0b3dd256f02389d51668e96e783dec082569032eda5436dbb55",
+      "requested": 12,
+      "loaded": 12,
+      "errors": 0
+    },
+    {
+      "id": "b16_probe_bpdrinker",
+      "description": "b16 Kismet probe of BP_Drinker_Player (OnStartGamePhase/OnEndGamePhase delegate handlers) and DA_LevelLook_L4 (MosaicOffStates).",
+      "file": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\b16\\probe_bpdrinker.json",
+      "bytes": 51729,
+      "sha256": "e4f2663bb50c508429a9a3480fd3efe92a010af387703238e728066179521b29",
+      "requested": 2,
+      "loaded": 2,
+      "errors": 0
+    },
+    {
+      "id": "b16_scan_refs_states",
+      "description": "state_probe --scan-refs over all 3672 Bacchus/** .uasset/.umap NameMaps for state/coinflip/fix-result references.",
+      "file": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\b16\\scan_refs_states.json",
+      "pattern": "GA_MainGameState_|WB_CoinFlip|CoinFlip\\.Finish|FixResult",
+      "bytes": 17765,
+      "sha256": "5805ee841bb984e7ab228a837a18be1ba944827d0a8e77ee2831d740da059209",
+      "packages_scanned": 3672,
+      "packages_failed": 0,
+      "matching_packages": 32
+    },
+    {
+      "id": "b16_scan_refs_coinflip",
+      "description": "state_probe --scan-refs over 3672 packages for Start CoinFlip/CoinFlip state symbols.",
+      "file": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\b16\\scan_refs_coinflip.json",
+      "pattern": "Start CoinFlip|StartCoinFlip|bWonCoinFlip|CoinFlip",
+      "bytes": 22375,
+      "sha256": "bb0e495d29a4a8942fd49044645d10e72f0602c345f96889d92fb46106836dda",
+      "packages_scanned": 3672,
+      "packages_failed": 0,
+      "matching_packages": 48
+    },
+    {
+      "id": "b16_scan_refs_entry_states",
+      "description": "state_probe --scan-refs over 3672 packages for Start/CoinFlip/CustomDeck/1stCheers/ReduceAlcohol/Ending classes and Start CoinFlip.",
+      "file": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\b16\\scan_refs_b16.json",
+      "pattern": "GA_MainGameState_(Start|CoinFlip|CustomDeck|1stCheers|ReduceAlcohol|Ending)|^Start CoinFlip$",
+      "bytes": 6522,
+      "sha256": "92edc1d59d8346e2282559176a6379c0b4df32bfacbbd387a6b11d3cd28ef53e",
+      "packages_scanned": 3672,
+      "packages_failed": 0,
+      "matching_packages": 14
+    },
+    {
+      "id": "b16_exe_native",
+      "description": "Shipping Win64 executable inspected read-only with capstone/pefile for native subsystem bodies (addresses are RVAs; raw disassembly kept in temp, not committed).",
+      "file": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+      "bytes": 151393064,
+      "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+    },
+    {
+      "id": "b16_event_scripts_decoded",
+      "description": "Existing decoded event-script inventory (analysis/gameplay/event_scripts_decoded.json) used for ending IDs, CS_Battle_Draw/Win/Lose command ordering.",
+      "file": "analysis/gameplay/event_scripts_decoded.json"
     }
   ],
   "native_base": {
@@ -157,7 +222,39 @@
         "role": "Ends the current state ability after launching the successor or completing a terminal flow."
       }
     ],
-    "unobserved_native_entry": "The caller that grants/activates GA_MainGameState_Start from BCS_MainGameSubsystem::StartGamePhase is native C++ and not visible in cooked Blueprint bytecode. Marked hypothesized in flows.main_game."
+    "unobserved_native_entry": "RESOLVED for Start: native StartGamePhase broadcasts OnStartGamePhase; BP_Drinker_Player handler grants/activates GA_MainGameState_Start_C via AbilitySystemComponent:K2_GiveAbilityAndActivateOnce on the MainGameSubsystem ASC (see b16_native_evidence).",
+    "b16_native_evidence": {
+      "confidence": "confirmed (shipping exe disassembly)",
+      "BCS_GamePhaseSubsystem": {
+        "vtable_rva": "0x7905520",
+        "vtable_slots": {
+          "+0x2f0": "0x4dd6b90 StartGamePhase implementation",
+          "+0x2f8": "0x4dd6b60 EndGamePhase implementation",
+          "+0x308": "0x4d1da50 EndGamePhase thunk",
+          "+0x318": "0x4d23a50 IsInGamePhase thunk",
+          "+0x328": "0x4d2a620 StartGamePhase virtual thunk"
+        },
+        "properties": {
+          "+0x38": "OnStartGamePhase (multicast delegate)",
+          "+0x48": "OnEndGamePhase (multicast delegate)",
+          "+0x58": "bIsGamePhase (bool)",
+          "ctor": "0x4d0e3b0"
+        },
+        "StartGamePhase_impl_0x4dd6b90": "Returns false if bIsGamePhase(+0x58)!=0; otherwise sets +0x58=1, calls +0x2f8 on other phase subsystems, tail-calls 0x2302eb0 with &OnStartGamePhase(+0x38) to broadcast the delegate with empty parameters, returns true. It does NOT grant GA_MainGameState_Start itself.",
+        "EndGamePhase_impl_0x4dd6b60": "Returns false if bIsGamePhase==0; otherwise clears +0x58, broadcasts OnEndGamePhase(+0x48), returns true."
+      },
+      "BCS_MainGameSubsystem": {
+        "vtable_rva": "0x790b678",
+        "secondary_vtable_rva": "0x790b978",
+        "ctor": "0x4d10d50",
+        "vtable_slot_+0x2f0": "0x4df8240 StartGamePhase override (bounds 0x4df8240..0x4df8be5)",
+        "override_behavior": "Early-outs if +0x58 set, +0x5d0 set, or 0x1504aa0(+0x5c8) returns an object whose +0x110==4; otherwise resets state and calls base StartGamePhase 0x4dd6b90 at 0x4df8b07; if true resets +0x5d8 and updates MATCH_COUNT/MAX_LEVEL stats via world +0x228.",
+        "delegate_consumer": "BP_Drinker_Player (probe_bpdrinker.json) binds BCS_GamePhaseSubsystem:OnStartGamePhase in ReceiveBeginPlay (entry 1292 -> jump 203 -> GetWorldSubsystem(BCS_MainGameSubsystem) -> AddMulticastDelegate to OnStartGamePhase_Event @63; OnEndGamePhase_Event @157)."
+      },
+      "Start_grant_chain": "OnStartGamePhase_Event (entry 1287 -> jump 743): GetPlayerController(0) @743, Possess(Self) @769, AddMappingContext(IMC_MainGame) @928, LoadClassAsset_Blocking(Start Game Ability Class = GA_MainGameState_Start_C) @988, MetaCast to BCS_MainGameStateAbility @1017 (abort to 1297 @1082 if fail), GetWorldSubsystem(BCS_MainGameSubsystem) @1133 -> GetAbilitySystemComponent @1163 -> AbilitySystemComponent:K2_GiveAbilityAndActivateOnce(ASC, StartGameAbilityClass, Level=Conv_BoolToInt(FinishedOpening) @1096, InputID=-1) @1209. First activation Level=0; after @242 sets FinishedOpening=true. OnEndGamePhase_Event (entry 672): SetVisibility(PaperFlipbook,false,false), ClearAllAbilities, return 1297.",
+      "StartGamePhase_callers": "LV_Sandbox_MainGame K[13]/K[14] @322 (fall-through From branch, G08); BP_PlayerController_MainGame K[3] @45 and K[104] @2409 (K[101] @2344 calls BCS_SearchModeSubsystem:Start(true,false) first).",
+      "unobserved": "Native TransitionToNextState, BCS_MainGameSubsystem Asc getter internals, BCS_SearchModeSubsystem::Start and RestartMainGame bodies were not disassembled in b16."
+    }
   },
   "director_and_subsystems": {
     "BP_MainGameDirector": {
@@ -173,7 +270,26 @@
         "OnEndGamePhase",
         "bIsGamePhase"
       ],
-      "role": "Base phase notification interface for the main-game loop."
+      "role": "Base phase notification interface for the main-game loop.",
+      "b16_native": {
+        "vtable_rva": "0x7905520",
+        "vtable_slots": {
+          "+0x2f0": "0x4dd6b90 StartGamePhase implementation",
+          "+0x2f8": "0x4dd6b60 EndGamePhase implementation",
+          "+0x308": "0x4d1da50 EndGamePhase thunk",
+          "+0x318": "0x4d23a50 IsInGamePhase thunk",
+          "+0x328": "0x4d2a620 StartGamePhase virtual thunk"
+        },
+        "properties": {
+          "+0x38": "OnStartGamePhase (multicast delegate)",
+          "+0x48": "OnEndGamePhase (multicast delegate)",
+          "+0x58": "bIsGamePhase (bool)",
+          "ctor": "0x4d0e3b0"
+        },
+        "StartGamePhase_impl_0x4dd6b90": "Returns false if bIsGamePhase(+0x58)!=0; otherwise sets +0x58=1, calls +0x2f8 on other phase subsystems, tail-calls 0x2302eb0 with &OnStartGamePhase(+0x38) to broadcast the delegate with empty parameters, returns true. It does NOT grant GA_MainGameState_Start itself.",
+        "EndGamePhase_impl_0x4dd6b60": "Returns false if bIsGamePhase==0; otherwise clears +0x58, broadcasts OnEndGamePhase(+0x48), returns true."
+      },
+      "b16_role": "Base phase notification interface; StartGamePhase/EndGamePhase only toggle bIsGamePhase and multicast their delegates. GA_MainGameState_Start is granted by BP_Drinker_Player's OnStartGamePhase handler, not by native code."
     },
     "BCS_MainGameSubsystem": {
       "kind": "native WorldSubsystem extending BCS_GamePhaseSubsystem",
@@ -194,7 +310,9 @@
         "bLevelAdvancedOnThisStart",
         "FamRuleGauge",
         "CurrentFamSkill",
-        "PendingNextFamSkill"
+        "PendingNextFamSkill",
+        "bWonCoinFlip",
+        "bIsRecoverCoinFlip"
       ],
       "key_methods_called_from_blueprints": [
         "StartGamePhase",
@@ -209,7 +327,15 @@
         "OnStartGamePhase",
         "OnEndGamePhase"
       ],
-      "role": "Owns all turn/session state (deck, glass placement, board, rule, turn counter, Fam gauge)."
+      "role": "Owns all turn/session state (deck, glass placement, board, rule, turn counter, Fam gauge).",
+      "b16_native": {
+        "vtable_rva": "0x790b678",
+        "secondary_vtable_rva": "0x790b978",
+        "ctor": "0x4d10d50",
+        "vtable_slot_+0x2f0": "0x4df8240 StartGamePhase override (bounds 0x4df8240..0x4df8be5)",
+        "override_behavior": "Early-outs if +0x58 set, +0x5d0 set, or 0x1504aa0(+0x5c8) returns an object whose +0x110==4; otherwise resets state and calls base StartGamePhase 0x4dd6b90 at 0x4df8b07; if true resets +0x5d8 and updates MATCH_COUNT/MAX_LEVEL stats via world +0x228.",
+        "delegate_consumer": "BP_Drinker_Player (probe_bpdrinker.json) binds BCS_GamePhaseSubsystem:OnStartGamePhase in ReceiveBeginPlay (entry 1292 -> jump 203 -> GetWorldSubsystem(BCS_MainGameSubsystem) -> AddMulticastDelegate to OnStartGamePhase_Event @63; OnEndGamePhase_Event @157)."
+      }
     },
     "BCS_SearchModeSubsystem": {
       "kind": "native WorldSubsystem",
@@ -334,6 +460,11 @@
         "FamSkillItems"
       ],
       "role": "Per-level campaign configuration (round count, advance condition, Fam skill pool)."
+    },
+    "BP_Drinker_Player": {
+      "path": "/Game/Bacchus/Gameplay/Drinker/BP_Drinker_Player",
+      "b16_role": "Binds BCS_GamePhaseSubsystem OnStartGamePhase/OnEndGamePhase; OnStartGamePhase_Event grants/activates GA_MainGameState_Start_C on MainGameSubsystem ASC with Level=FinishedOpening?1:0; OnEndGamePhase_Event hides PaperFlipbook and ClearAllAbilities.",
+      "confidence": "confirmed"
     }
   },
   "states": [
@@ -353,7 +484,7 @@
       "owned_tags": [],
       "status_check_phase": null,
       "blocks_game_menu": false,
-      "behaviour_summary": "Entry ability of the main-game turn loop. Init creates WB_MainGame, unloads Opening streamed levels, sets round index and max alcohol, activates GA_MainGame_UpdateDrunkEffect, and branches between Run and Run By Event (bIsEventScene). RunScript(CS_Battle_Start), then TransitionToNextState to PlayDrinkToBoard.",
+      "behaviour_summary": "Entry ability of the main-game turn loop, granted by BP_Drinker_Player's OnStartGamePhase handler (not directly by native StartGamePhase) on the MainGameSubsystem ASC via K2_GiveAbilityAndActivateOnce with Level=FinishedOpening?1:0. Init creates WB_MainGame, unloads Opening streamed levels, sets round index and max alcohol, activates GA_MainGame_UpdateDrunkEffect, and branches between Run and Run By Event (bIsEventScene). RunScript(CS_Battle_Start), then TransitionToNextState to PlayDrinkToBoard.",
       "key_functions": [
         "Init",
         "Init Drink Deck",
@@ -366,9 +497,11 @@
         "CDO: StateName=ゲーム開始:, NextStateAbilityClass=GA_MainGameState_PlayDrinkToBoard_C (b05_state_probe_k.json)",
         "ExecuteUbergraph K[62] @1752 RunScript(CS_Battle_Start)",
         "ExecuteUbergraph K[64] @1793 BCS_MainGameStateAbility:TransitionToNextState",
-        "Body summaries: Init/Run/Run By Event (b05_state_probe_k.json)"
+        "Body summaries: Init/Run/Run By Event (b05_state_probe_k.json)",
+        "b16: BP_Drinker_Player ReceiveBeginPlay binds OnStartGamePhase; handler @1209 K2_GiveAbilityAndActivateOnce(ASC, GA_MainGameState_Start_C, Level=Conv_BoolToInt(FinishedOpening), InputID=-1) (probe_bpdrinker.json)",
+        "b16: native BCS_GamePhaseSubsystem::StartGamePhase 0x4dd6b90 broadcasts OnStartGamePhase only; MainGameSubsystem override 0x4df8240 calls base at 0x4df8b07"
       ],
-      "confidence": "confirmed"
+      "confidence": "confirmed (CDO, Kismet and activation chain via BP_Drinker_Player; Q1 resolved)"
     },
     {
       "id": "PlayDrinkToBoard",
@@ -541,7 +674,7 @@
         "ExecuteUbergraph K[53] @1722 GiveAbilityAndActivateOnceWithEventData with class from Temp_class_Variable; BlueprintGeneratedClass constants in function: GA_Fam_SelectGlass_C (K[37]), SelectedGlassBoth_C (K[48], K[57]), SelectGlassPlayer_C (K[51])",
         "ExecuteUbergraph K[1] @10 and K[54] @1956 K2_EndAbility"
       ],
-      "confidence": "confirmed (activation of GA_Fam_SelectGlass and SelectedGlassBoth); hypothesized (which condition selects the K[53] dynamic target; likely SelectGlassPlayer)"
+      "confidence": "confirmed (GA_Fam_SelectGlass and SelectedGlassBoth activation); hypothesized (K[53] dynamic target/condition still undecoded in b16)"
     },
     {
       "id": "SelectedGlassBoth",
@@ -561,7 +694,7 @@
       ],
       "status_check_phase": null,
       "blocks_game_menu": false,
-      "behaviour_summary": "Post-selection choreography: glass-to-center timeline, optional Cheer activation (GA_MainGameState_Cheer via K[103], with After Cheer callback), waits for Bacchus.Event.Turn.End, relays Turn.End (K[26]), then TransitionToNextState to DrawCard. Also has ToEnd / Start Return Glass to Center / EventReceived entry points.",
+      "behaviour_summary": "Post-selection choreography, order now confirmed: K2_ActivateAbility (entry 3208) waits 0.2s then (OnFinish_1A2F @3213) builds GameplayEventData and calls K[103] @2961 GiveAbilityAndActivateOnceWithEventData(ASC, GA_MainGameState_Cheer_C) unconditionally, then waits 0.1s. OnFinish_C85D @2335 gets the Cheer ability spec and WaitAbilityEnd; @219 WaitGameplayEvent(Bacchus.Event.Turn.End) bound to OnEnded_F91. OnEnded_F91 @3218 ends the wait and invokes After Cheer @2315: loops GlassPlacementHandler.GlassesOnBoard, and when any glass is displaced (non-near-zero GetGlassLocationOffset) plays the 'Start Return Glass to Center' timeline (BCS_AbilityTask_TimelineFloat + CurveFloat_GlassMoveToCenter); when empty/finished goes to ToEnd @3031: OpenToPlayer(false, NoObject), K[26] SendGameplayEventToAll(Bacchus.Event.Turn.End), K[27] TransitionToNextState (CDO NextStateAbilityClass=GA_MainGameState_DrawCard_C). Cheer is therefore always activated first; DrawCard is entered only after Cheer ends, Turn.End arrives, and glass return completes.",
       "key_functions": [
         "After Cheer",
         "EventReceived_0BF5949347441E5C09A37C8B644C57B0",
@@ -573,9 +706,10 @@
         "CDO: StateName=両グラス選択後:, NextStateAbilityClass=GA_MainGameState_DrawCard_C, tag Camera.Mode.Near",
         "Entry points (function bytecode -> ubergraph index): After Cheer @2315 [], EventReceived_... @177 [9], OnEnded @3218 [117], OnFinish_1A2F @3213 [116], OnFinish_C85D @2335 [80], OnTimelineFinished @1558 [49], OnTimelineUpdate @1975 [62], Start Return Glass to Center @3041 [107], ToEnd @3031 [105]",
         "ExecuteUbergraph K[12] @219 WaitGameplayEvent(Bacchus.Event.Turn.End); K[26] @536 SendGameplayEventToAll(Bacchus.Event.Turn.End); K[27] @729 TransitionToNextState; K[103] @2961 GiveAbilityAndActivateOnceWithEventData(GA_MainGameState_Cheer_C)",
-        "K[10] @204 K2_EndAbility; K[26] @536 is the same Turn.End tag forwarded after the wait"
+        "K[10] @204 K2_EndAbility; K[26] @536 is the same Turn.End tag forwarded after the wait",
+        "b16: K2_ActivateAbility entry 3208 -> Jump 3046; K[103] @2961 GiveAbilityAndActivateOnceWithEventData(GA_MainGameState_Cheer_C); OnFinish_C85D @2335 WaitAbilityEnd + @219 WaitGameplayEvent(Turn.End); After Cheer @2315/ToEnd @3031; K[26] @536/K[27] @729"
       ],
-      "confidence": "confirmed (linear transition to DrawCard and Turn.End wait/send); hypothesized (exact condition under which Cheer is launched from this state vs. later)"
+      "confidence": "confirmed (linear order and call targets; Q3 SelectedGlassBoth part resolved)"
     },
     {
       "id": "DrawCard",
@@ -784,7 +918,7 @@
       ],
       "status_check_phase": null,
       "blocks_game_menu": false,
-      "behaviour_summary": "Coin-flip presentation using WB_CoinFlip / WB_CoinFlipResult (functions Start CoinFlip, Result, Get Last Drinks). Sends Bacchus.Event.CoinFlip.Finish, then activates GA_MainGameState_SelectGlassPlayer (K[76]) and ends. A second activation at K[11] uses a class stored in Temp_class_Variable (object constants nearby include SelectGlassPlayer_C / SelectGlassBartender_C / WB_CoinFlip_C).",
+      "behaviour_summary": "Coin round state. K2_ActivateAbility (entry 2316) immediately grants K2_GiveAbilityAndActivateOnce(ASC, GA_MainGameState_SelectGlassPlayer_C, empty GameplayEventData) @2336 and K2_EndAbility @2526. Start CoinFlip / Result presentation path: Start CoinFlip entry 2251 -> 0.5s -> @924 creates WB_CoinFlip_C (stored, AddToPlayerScreen), creates WB_CoinFlipResult_C, sets IsFront=(RandResult>=4) @610, sets subsystem bWonCoinFlip=(RandResult>=4) @767, randomizes RandResult=(director ASC has Bacchus.SkillEffect.CoinFlip.FixResult.Front ? 6 : RandomIntegerInRange(1,6)) @1049..@1282, broadcasts Bacchus.Event.CoinFlip.Finish @2182, then 0.5s later grants SelectGlassPlayer_C @2336. Result path @77-@422: Temp_class_Variable=SelectGlassBartender_C, Temp_class_Variable_1=SelectGlassPlayer_C, computes GreaterEqual(RandResult,4) @135/@169, K[11] @188 GiveAbilityAndActivateOnce(ASC, SwitchValue(Index=GE, false->SelectGlassBartender_C, true->SelectGlassPlayer_C)), @422 K2_EndAbility. No package outside CoinFlip references GA_MainGameState_CoinFlip_C (scan of 3672 packages): entry into this state remains unresolved.",
       "key_functions": [
         "Get Last Drinks",
         "Result",
@@ -796,9 +930,12 @@
         "ExecuteUbergraph K[69] @2182 SendGameplayEventToAll(Bacchus.Event.CoinFlip.Finish)",
         "ExecuteUbergraph K[76] @2336 GiveAbilityAndActivateOnceWithEventData(GA_MainGameState_SelectGlassPlayer_C); K[77] @2526 K2_EndAbility",
         "ExecuteUbergraph K[11] @188 GiveAbilityAndActivateOnceWithEventData with class from Temp_class_Variable (no direct class const on the line); K[12] @422 K2_EndAbility",
-        "b05_transition_ctx.txt CoinFlip hit 69"
+        "b05_transition_ctx.txt CoinFlip hit 69",
+        "b16: Result path @77 SelectGlassBartender_C, @96 SelectGlassPlayer_C, @135/@169 GreaterEqual(RandResult,4), @188 SwitchValue + GiveAbilityAndActivateOnce, @422 EndAbility",
+        "b16: K2_ActivateAbility @2336 unconditional SelectGlassPlayer_C, @2526 EndAbility",
+        "b16: 3672-package scan found no external reference to GA_MainGameState_CoinFlip"
       ],
-      "confidence": "confirmed (CoinFlip.Finish, then SelectGlassPlayer); hypothesized (K[11] dynamic target is the opposite selector on coin result)"
+      "confidence": "confirmed (CDO, Kismet; dynamic target and condition @188 resolved) / hypothesized (external entry into CoinFlip state)"
     },
     {
       "id": "Cheer",
@@ -859,7 +996,7 @@
       ],
       "status_check_phase": null,
       "blocks_game_menu": false,
-      "behaviour_summary": "Player-bust result. Base near-camera tag, FAM_LOSE achievement stat. Bust/Result/Start CoinFlip functions; runs CS_EVENT_020_00 and CS_Battle_Lose async, restarts glasses, sends Turn.End, then launches ChoiseSkillItem (K[110]) and ends. A LP check (GetLP + EqualEqual_IntInt) branches to GameOver (K[36]/K[9]) when LP is exhausted; another branch calls BCS_SearchModeSubsystem:Start (K[145]) and ends (K[78]).",
+      "behaviour_summary": "Player-bust result. K2_ActivateAbility (863) reads GetLP: LP==0 (K[45] @943 EqualEqual_IntInt(LP,0)) -> RunScriptAsync(CS_EVENT_020_00); OnCompleted_8DE/OnAborted_8DE -> GiveAbilityAndActivateOnce(ASC, GA_MainGameState_GameOver_C) @100 + EndAbility. LP!=0 -> builds CBS_ScriptArgs Ints{RemainLife:LP} @1542/@1579, RunScriptAsync(CS_Battle_Lose) @1615: OnStarted callback presents WB_CoinFlip_C and binds OnPressed -> OnPressed_Event (RemoveFromParent WB_CoinFlip -> Result); Result creates WB_CoinFlipResult_C, sets CoinFlip Result=RandomBool, waits 2s; OnFinish_37D1 (4114 -> 4071): if CoinFlip Result false -> LocalVirtualFunction Bust (3704): LP==0 -> GetASC + GiveAbilityAndActivateOnce(GameOver_C) @633 + EndAbility; LP!=0 -> BCS_SearchModeSubsystem:Start(false,false) @3867 + EndAbility. If CoinFlip Result true -> GlassPlacementHandler:Shuffle(false), restarts all BP_Glass actors, SendGameplayEventToAll(Turn.End) @2857, GiveAbilityAndActivateOnce(ASC, ChoiseSkillItem_C) @3070, EndAbility @3260. Standalone Start CoinFlip (entry 3275) anchors the WB_CoinFlip create/bind block; its external trigger was not found.",
       "key_functions": [
         "Bust",
         "Result",
@@ -872,9 +1009,13 @@
         "ExecuteUbergraph K[48] @1089 RunScriptAsync(CS_EVENT_020_00); K[65] @1615 RunScriptAsync(CS_Battle_Lose); K[76] @1951 vcall Activate",
         "ExecuteUbergraph K[108] @2857 SendGameplayEventToAll(Bacchus.Event.Turn.End); K[110] @3070 GiveAbilityAndActivateOnceWithEventData(GA_MainGameState_ChoiseSkillItem_C); K[111] @3260 K2_EndAbility",
         "Bust entry @3704 -> ubergraph K[139]; K2_ActivateAbility entry @863 -> K[43]; b05_bust_entries.txt; K[145] @3867 BCS_SearchModeSubsystem:Start; K[78] @1988 K2_EndAbility",
-        "b05_transition_ctx.txt BustPlayer hit 108; b05_activations.txt lines 23-44"
+        "b05_transition_ctx.txt BustPlayer hit 108; b05_activations.txt lines 23-44",
+        "b16: K[45] @943 and K[141] @3784 EqualEqual_IntInt(GetLP, 0)",
+        "b16: LP!=0 K2 path @1462..@1951 CS_Battle_Lose with RemainLife=LP; OnStarted/OnPressed_Event/Result/OnFinish_37D1 chain @427..@4114",
+        "b16: OnFinish_37D1 @3921 false -> Bust; true -> @3965 Shuffle(false), glass Restart loop @2429..@2504, @2857 Turn.End, @3070 ChoiseSkillItem_C, @3260 EndAbility",
+        "b16: Bust entry LP!=0 -> BCS_SearchModeSubsystem:Start(false,false) @3867 -> Jump 1988 EndAbility"
       ],
-      "confidence": "confirmed (script calls, Turn.End, GameOver and ChoiseSkillItem activations, SearchMode Start); hypothesized (exact LP==0 predicate and which LP value selects GameOver vs search-mode reward path)"
+      "confidence": "confirmed (LP==0 predicate, both branch orders, coinflip result branches, GameOver/SearchMode/Turn.End/ChoiseSkillItem calls; Q4 resolved)"
     },
     {
       "id": "BustBartender",
@@ -937,15 +1078,16 @@
       ],
       "status_check_phase": null,
       "blocks_game_menu": false,
-      "behaviour_summary": "Both-bust draw result. Runs CS_Battle_Draw asynchronously and ends the ability (K[1] @10 K2_EndAbility). No successor state activation or TransitionToNextState observed in this package's Kismet; the draw script/flow is the terminal point observed so far.",
+      "behaviour_summary": "Both-bust draw result. Runs CS_Battle_Draw asynchronously and ends the ability (K[1] @10 K2_EndAbility). CS_Battle_Draw execution order (48 entries) contains BCS_ChobiCommand_RemoveAllGlasses_1, EnableDrunkEffect, SetDrunkEffectLevel(3), Fam Puke anim, CBS_Command_Switch_1 (Case_0/Case_1), BP_ChobiCommand_AddCoinBattleWin_C_1, HideCoinUI, FadeOut_2 and BCS_ChobiCommand_RestartMainGame_1 (export 18). No successor ability activation is present in BustBoth itself; resume is delegated to native BCS_MainGameSubsystem::RestartMainGame (body unprobed).",
       "key_functions": [],
       "transition_out": null,
       "evidence": [
         "CDO: StateName=嘔吐 両者:, tag Bacchus.MainGame.Camera.Mode.Near",
         "ExecuteUbergraph K[4] @127 RunScriptAsync(CS_Battle_Draw); K[1] @10 K2_EndAbility; K[15] @467 vcall Activate",
-        "No GiveAbilityAndActivate*/TransitionToNextState in package (b05_activations.txt lines 15-22)"
+        "No GiveAbilityAndActivate*/TransitionToNextState in package (b05_activations.txt lines 15-22)",
+        "b16: event_scripts_decoded.json CS_Battle_Draw includes BCS_ChobiCommand_RestartMainGame_1 plus wait/fade-in sequence"
       ],
-      "confidence": "confirmed (CS_Battle_Draw + self end); hypothesized (what resumes the loop after draw; possibly script/game-level handling)"
+      "confidence": "confirmed (observed terminal script call and CS_Battle_Draw contents) / hypothesized (native RestartMainGame resume semantics)"
     },
     {
       "id": "GameOver",
@@ -971,7 +1113,7 @@
         "No GiveAbilityAndActivate*/TransitionToNextState in package (b05_activations.txt lines 61-67)",
         "Activated from BustPlayer K[36] @633 and K[9] @100"
       ],
-      "confidence": "confirmed"
+      "confidence": "confirmed (CS_Battle_GameOver + WB_GameOver; bust LP==0 entry paths confirmed)"
     },
     {
       "id": "Ending",
@@ -988,16 +1130,18 @@
       "owned_tags": [],
       "status_check_phase": null,
       "blocks_game_menu": false,
-      "behaviour_summary": "Base parameterized ending state in State/ED/. CDO Ending ID=-1; function GetDisplayText formats an ending label from Name and ID. No state-transition calls observed in its Kismet; concrete ending defaults live in Ending_01 / Ending_02.",
+      "behaviour_summary": "Base parameterized ending state in State/ED/ (Ending ID=-1, GetDisplayText). b16 3672-package scan found no external Blueprint package reference to GA_MainGameState_Ending/_01/_02, and no GA_MainGameState_ string in the shipping exe; the shipped ending pipeline is event-script driven via AchieveEnding/ShowEnding with DA_LocalizeTextData_EndingCall keys (IDs 1..11). Legacy/unreachable in normal shipped flow (hypothesis supported by zero references).",
       "key_functions": [
         "GetDisplayText"
       ],
       "transition_out": null,
       "evidence": [
         "CDO: Ending ID=-1 (b05_state_probe_k.json; b05_states_tags.txt)",
-        "Function list: ['GetDisplayText']; strings ['ID', 'Name'] (b05_state_table.txt lines 1-2)"
+        "Function list: ['GetDisplayText']; strings ['ID', 'Name'] (b05_state_table.txt lines 1-2)",
+        "b16: scan_refs_states.json / scan_refs_b16.json over 3672 packages: no external Blueprint package references to Ending/Ending_01/Ending_02",
+        "b16: event_scripts_decoded.json ending scripts call ShowEnding/AchieveEnding with IDs 1..11"
       ],
-      "confidence": "confirmed (CDO + GetDisplayText); hypothesized (abstract template activated indirectly rather than directly)"
+      "confidence": "confirmed (CDO + zero external references) / hypothesized (legacy unreachable asset)"
     },
     {
       "id": "Ending_01",
@@ -1015,16 +1159,17 @@
       "owned_tags": [],
       "status_check_phase": null,
       "blocks_game_menu": false,
-      "behaviour_summary": "Defeat ending. K2_ActivateAbility calls the ubergraph (11 expressions): Create(WB_Ending_Kari_C), SetIntPropertyByName('Ending ID'), SetTextPropertyByName('Message'), AddToPlayerScreen, then super K2_ActivateAbility. WB_Ending_Kari creates WB_GameOver, runs CS_Battle_GameOver, formats 'Ending ID {ID}' (KismetTextLibrary:Format, stringtable id A277EB524F4944BE08AEC28EB59328A1), delays, calls BCS_PlayerProgressSubsystem:AchieveEnding, and calls To GameOver.",
+      "behaviour_summary": "Defeat ending asset (Ending ID=1, 敗北). K2_ActivateAbility creates WB_Ending_Kari_C, sets Ending ID/Message, AddToPlayerScreen, then super. WB_Ending_Kari creates WB_GameOver, runs CS_Battle_GameOver, formats message, delays, calls BCS_PlayerProgressSubsystem:AchieveEnding and To GameOver. b16 scans found no external package references to Ending_01_C; shipped CS_Battle_GameOver separately calls AchieveEnding + ShowEnding (ID 1, T_ENDING_000/END_HEADING_BAD), so this Blueprint ending asset appears superseded/legacy.",
       "key_functions": [],
       "transition_out": "WB_GameOver (via WB_Ending_Kari/To GameOver)",
       "evidence": [
         "CDO: Ending ID=1, Ending Name=敗北",
         "K2_ActivateAbility -> ubergraph 11 exprs: WB_Ending_Kari_C Create, SetIntPropertyByName Ending ID, SetTextPropertyByName Message, UserWidget:AddToPlayerScreen, GameplayAbility:K2_ActivateAbility",
         "WB_Ending_Kari (33 exprs, State/ED/WB_Ending_Kari.uasset): Create WB_GameOver_C + AddToPlayerScreen; RunScript(CS_Battle_GameOver); KismetTextLibrary:Format stringtable A277EB524F4944BE08AEC28EB59328A1; BCS_PlayerProgressSubsystem:AchieveEnding; vcall To GameOver",
-        "No external BlueprintGeneratedClass reference to Ending_01 found in the 32 state/system packages nor in the 5 flow-probe packages"
+        "No external BlueprintGeneratedClass reference to Ending_01 found in the 32 state/system packages nor in the 5 flow-probe packages",
+        "b16: CS_Battle_GameOver decoded calls AchieveEnding + ShowEnding ID 1 T_ENDING_000"
       ],
-      "confidence": "confirmed (ending UI flow via WB_Ending_Kari to GameOver); hypothesized (which trigger/Ending ID condition activates Ending_01)"
+      "confidence": "confirmed (CDO + Kismet flow) / hypothesized (unreachable legacy path in shipped event-script ending pipeline)"
     },
     {
       "id": "Ending_02",
@@ -1042,15 +1187,16 @@
       "owned_tags": [],
       "status_check_phase": null,
       "blocks_game_menu": false,
-      "behaviour_summary": "Normal-victory ending. Package is data/CDO-only (2 exports, no functions); inherits behavior from the ending base/Ending_01 family and is selected by Ending ID 2. No direct activation reference found in probed packages.",
+      "behaviour_summary": "Normal-victory ending asset (Ending ID=2, 通常勝利). Package is CDO-only (2 exports, 0 functions) and inherits BCS_MainGameStateAbility behavior (no child override observed). b16 scans found no external references; shipped event-script ending CS_EVENT_100_00 shows ShowEnding ID 2 (T_ENDING_010), and CS_EVENT_END02_00 conditionally calls AchieveEnding 3 with T_ENDING_020/END_HEADING_TRUE_Q. Q2 resolved: Ending_02 is a data-only child with no override; reachable shipped endings are script-driven, not through this asset.",
       "key_functions": [],
       "transition_out": "WB_GameOver (inferred from ending family; unobserved for this variant)",
       "evidence": [
         "CDO: Ending ID=2, Ending Name=通常勝利",
         "Exports: 2, functions: [] (b05_state_table.txt lines 3-4)",
-        "No external BlueprintGeneratedClass reference to Ending_02 found in probed packages"
+        "No external BlueprintGeneratedClass reference to Ending_02 found in probed packages",
+        "b16: 2 exports / 0 functions; no external refs in 3672-package scans; event_scripts_decoded.json ending script table"
       ],
-      "confidence": "confirmed (CDO data); hypothesized (activation trigger and inherited behavior)"
+      "confidence": "confirmed (CDO data + inheritance + zero external references; Q2 resolved)"
     }
   ],
   "transitions": [
@@ -1130,7 +1276,13 @@
       "evidence": [
         "GA_MainGameState_SelectGlassPlayer ExecuteUbergraph K[48] @1773 GiveAbilityAndActivateOnceWithEventData(GA_MainGameState_SelectGlassPlayer_C); K[49] @1963 K2_EndAbility"
       ],
-      "confidence": "hypothesized"
+      "confidence": "hypothesized",
+      "b16_resolution": {
+        "confidence": "hypothesized (unchanged in b16)",
+        "summary": "SelectGlassPlayer self-reentry K[48] @1773 remains undecoded for predicate; carried forward from b05.",
+        "evidence": []
+      },
+      "b16_confidence": "hypothesized (unchanged in b16)"
     },
     {
       "id": "T07",
@@ -1156,7 +1308,13 @@
       "evidence": [
         "GA_MainGameState_SelectGlassBartender ExecuteUbergraph K[53] @1722 GiveAbilityAndActivateOnceWithEventData (no direct class const on line); class constants at K[37] GA_Fam_SelectGlass_C, K[48]/K[57] SelectedGlassBoth_C, K[51] SelectGlassPlayer_C; K[54] @1956 K2_EndAbility"
       ],
-      "confidence": "hypothesized"
+      "confidence": "hypothesized",
+      "b16_resolution": {
+        "confidence": "confirmed (call) / hypothesized (condition and dynamic class target)",
+        "summary": "K[53] @1722 dynamic target still not resolved in b16; SelectGlassBartender only changed documentary context.",
+        "evidence": []
+      },
+      "b16_confidence": "confirmed (call) / hypothesized (condition and dynamic class target)"
     },
     {
       "id": "T09",
@@ -1169,7 +1327,15 @@
       "evidence": [
         "GA_MainGameState_SelectedGlassBoth ExecuteUbergraph K[12] @219 WaitGameplayEvent(Bacchus.Event.Turn.End); K[26] @536 SendGameplayEventToAll(Bacchus.Event.Turn.End); K[27] @729 TransitionToNextState; CDO NextStateAbilityClass"
       ],
-      "confidence": "confirmed"
+      "confidence": "confirmed",
+      "b16_resolution": {
+        "confidence": "confirmed",
+        "summary": "Order fixed by T10 flow: Cheer activated first; after Cheer ends, WaitGameplayEvent(Turn.End) completes, After Cheer returns displaced glasses via CurveFloat_GlassMoveToCenter timeline, ToEnd sends Turn.End and calls TransitionToNextState to CDO NextStateAbilityClass=GA_MainGameState_DrawCard_C.",
+        "evidence": [
+          "K2_ActivateAbility 3208 -> Cheer K[103]@2961; OnFinish_C85D @2335 WaitAbilityEnd -> @219 WaitGameplayEvent(Turn.End); OnEnded_F91 @3218 -> After Cheer @2315 -> ToEnd @3031 -> K[26]@536 Turn.End -> K[27]@729 TransitionToNextState"
+        ]
+      },
+      "b16_confidence": "confirmed"
     },
     {
       "id": "T10",
@@ -1182,7 +1348,15 @@
       "evidence": [
         "GA_MainGameState_SelectedGlassBoth ExecuteUbergraph K[103] @2961 GiveAbilityAndActivateOnceWithEventData(GA_MainGameState_Cheer_C); entry points After Cheer @2315, Start Return Glass to Center @3041, ToEnd @3031, timeline callbacks @1558/@1975"
       ],
-      "confidence": "confirmed (call) / hypothesized (condition)"
+      "confidence": "confirmed (call) / hypothesized (condition)",
+      "b16_resolution": {
+        "confidence": "confirmed",
+        "summary": "Cheer is activated unconditionally 0.2s after SelectedGlassBoth starts (OnFinish_1A2F @3213 -> K[103] @2961 GiveAbilityAndActivateOnceWithEventData(ASC, GA_MainGameState_Cheer_C), followed by 0.1s delay). Not a branch at activation.",
+        "evidence": [
+          "K2_ActivateAbility entry 3208; WaitDelay 0.2s -> OnFinish_1A2F entry 3213; K[103] @2961 GiveAbilityAndActivateOnceWithEventData(GA_MainGameState_Cheer_C); WaitDelay 0.1s -> OnFinish_C85D entry 2335"
+        ]
+      },
+      "b16_confidence": "confirmed"
     },
     {
       "id": "T11",
@@ -1286,7 +1460,15 @@
       "evidence": [
         "GA_MainGameState_CoinFlip ExecuteUbergraph K[69] @2182 SendGameplayEventToAll(Bacchus.Event.CoinFlip.Finish); K[76] @2336 GiveAbilityAndActivateOnceWithEventData(GA_MainGameState_SelectGlassPlayer_C); K[77] @2526 K2_EndAbility"
       ],
-      "confidence": "confirmed"
+      "confidence": "confirmed",
+      "b16_resolution": {
+        "confidence": "confirmed",
+        "summary": "K2_ActivateAbility(entry 2316) unconditionally grants SelectGlassPlayer_C @2336 and ends @2526; Result presentation path also selects SelectGlassPlayer_C when RandResult>=4 (randint 1..6 or forced 6 by FixResult.Front) at @188.",
+        "evidence": [
+          "CoinFlip ExecuteUbergraph @188 SwitchValue true -> SelectGlassPlayer_C; @2336 K2_ActivateAbility direct GiveAbilityAndActivateOnce(SelectGlassPlayer_C)"
+        ]
+      },
+      "b16_confidence": "confirmed"
     },
     {
       "id": "T19",
@@ -1299,7 +1481,15 @@
       "evidence": [
         "GA_MainGameState_CoinFlip ExecuteUbergraph K[11] @188 GiveAbilityAndActivateOnceWithEventData (no direct class const on line); K[12] @422 K2_EndAbility; WB_CoinFlip/WB_CoinFlipResult object constants in package"
       ],
-      "confidence": "hypothesized"
+      "confidence": "hypothesized",
+      "b16_resolution": {
+        "confidence": "confirmed",
+        "summary": "Dynamic branch resolved: Temp_class_Variable=SelectGlassBartender_C (@77), Temp_class_Variable_1=SelectGlassPlayer_C (@96), GreaterEqual(RandResult,4) (@135,@169), @188 SwitchValue Index=GE: false -> SelectGlassBartender_C, true -> SelectGlassPlayer_C; K2_GiveAbilityAndActivateOnce; @422 EndAbility. CoinFlip result uses 1..6 (or 6 when FixResult.Front tag present): RandResult<4 => SelectGlassBartender, >=4 => SelectGlassPlayer.",
+        "evidence": [
+          "CoinFlip ExecuteUbergraph @77/@96 class constants; @135 GreaterEqual_IntInt(RandResult,4); @169 Temp_bool; @188 EX_SwitchValue -> GiveAbilityAndActivateOnce; @422 K2_EndAbility"
+        ]
+      },
+      "b16_confidence": "confirmed"
     },
     {
       "id": "T20",
@@ -1351,7 +1541,16 @@
       "evidence": [
         "GA_MainGameState_BustPlayer ExecuteUbergraph K[139] @3704 GetLP -> K[141] EqualEqual_IntInt -> K[142] JumpIfNot -> K[143] Jump @567; K[36] @633 GiveAbilityAndActivateOnceWithEventData(GA_MainGameState_GameOver_C); K[9] @100 same call in script-callback path; b05_bust_entries.txt"
       ],
-      "confidence": "confirmed (activation) / hypothesized (LP==0 predicate)"
+      "confidence": "confirmed (activation) / hypothesized (LP==0 predicate)",
+      "b16_resolution": {
+        "confidence": "confirmed",
+        "summary": "Predicate is explicitly EqualEqual_IntInt(GetLP, 0). Two paths: (a) K2_ActivateAbility K[45]@943 LP==0 -> RunScriptAsync(CS_EVENT_020_00) @1089, OnCompleted_8DE/OnAborted_8DE -> K[9]@100 GiveAbilityAndActivateOnce(GameOver_C) + EndAbility; (b) Bust entry K[141]@3784 LP==0 -> Jump 567 -> guard -> K[36]@633 GiveAbilityAndActivateOnce(GameOver_C) + EndAbility (also reached when coinflip result false invokes Bust).",
+        "evidence": [
+          "BustPlayer K[45] @943 EqualEqual_IntInt(GetLP,0), JumpIfNot @977 -> 1462; @1089 RunScriptAsync(CS_EVENT_020_00); @100 GameOver_C",
+          "K[141] @3784 EqualEqual_IntInt(GetLP,0), JumpIfNot @3832 -> 3837; Jump @3832 -> 567; @633 GameOver_C"
+        ]
+      },
+      "b16_confidence": "confirmed"
     },
     {
       "id": "T24",
@@ -1364,7 +1563,16 @@
       "evidence": [
         "GA_MainGameState_BustPlayer ExecuteUbergraph K[144] @3837 GetWorldSubsystem; K[145] @3867 BCS_SearchModeSubsystem:Start; K[146] @3901 Jump 1988; K[78] @1988 K2_EndAbility; BP_PlayerController_MainGame K[101] @2344 / K[166] @3253 SearchModeSubsystem:Start"
       ],
-      "confidence": "confirmed (call) / hypothesized (condition)"
+      "confidence": "confirmed (call) / hypothesized (condition)",
+      "b16_resolution": {
+        "confidence": "confirmed",
+        "summary": "Predicate is LP!=0 (JumpIfNot EqualEqual(GetLP,0) at @3832/3837), reached from Bust entry or when OnFinish_37D1 sees CoinFlip Result=false and calls Bust. Calls BCS_SearchModeSubsystem:Start(false,false) @3867 then Jump 1988 -> K2_EndAbility @1988.",
+        "evidence": [
+          "BustPlayer @3784 EqualEqual(GetLP,0); @3832 JumpIfNot -> 3837; @3837 GetWorldSubsystem(BCS_SearchModeSubsystem); @3867 Start(false,false); @3901 Jump 1988 -> K2_EndAbility",
+          "OnFinish_37D1 @3921 JumpIfNot CoinFlip Result -> 3906 Bust"
+        ]
+      },
+      "b16_confidence": "confirmed"
     },
     {
       "id": "T25",
@@ -1377,7 +1585,15 @@
       "evidence": [
         "GA_MainGameState_BustPlayer ExecuteUbergraph K[65] @1615 RunScriptAsync(CS_Battle_Lose); K[108] @2857 SendGameplayEventToAll(Bacchus.Event.Turn.End); K[110] @3070 GiveAbilityAndActivateOnceWithEventData(GA_MainGameState_ChoiseSkillItem_C); K[111] @3260 K2_EndAbility"
       ],
-      "confidence": "confirmed (activation) / hypothesized (entry condition and ordering)"
+      "confidence": "confirmed (activation) / hypothesized (entry condition and ordering)",
+      "b16_resolution": {
+        "confidence": "confirmed",
+        "summary": "After BustPlayer K2 LP!=0 -> CS_Battle_Lose -> OnStarted presents WB_CoinFlip_C, OnPressed -> Result (WB_CoinFlipResult + RandomBool + 2s), OnFinish_37D1 true -> Shuffle(false), restarts all BP_Glass via BP_Glass:Restart loop, SendGameplayEventToAll(Turn.End) @2857, GiveAbilityAndActivateOnce(ASC, ChoiseSkillItem_C) @3070, EndAbility @3260. The false branch goes to Bust -> T23/T24 instead.",
+        "evidence": [
+          "BustPlayer K2 @1615 RunScriptAsync(CS_Battle_Lose); OnStarted @447/@519/@2036; OnPressed_Event @2078 -> Result @3628; Delay 2s -> OnFinish_37D1 @4114; @3921 CoinFlip Result true -> @3965 Shuffle(false), @2504 glass Restart loop, @2857 Turn.End, @3070 ChoiseSkillItem_C, @3260 EndAbility"
+        ]
+      },
+      "b16_confidence": "confirmed"
     },
     {
       "id": "T26",
@@ -1403,7 +1619,15 @@
       "evidence": [
         "GA_MainGameState_BustBoth ExecuteUbergraph K[4] @127 RunScriptAsync(CS_Battle_Draw); K[1] @10 K2_EndAbility"
       ],
-      "confidence": "confirmed (observed terminal behavior) / hypothesized (resume mechanism after draw)"
+      "confidence": "confirmed (observed terminal behavior) / hypothesized (resume mechanism after draw)",
+      "b16_resolution": {
+        "confidence": "confirmed (observed terminal call) / hypothesized (resume mechanism)",
+        "summary": "BustBoth only runs CS_Battle_Draw + EndAbility. CS_Battle_Draw decoded order includes BCS_ChobiCommand_RestartMainGame_1; resume relies on native BCS_MainGameSubsystem::RestartMainGame whose body is not disassembled.",
+        "evidence": [
+          "event_scripts_decoded.json CS_Battle_Draw export 18 BCS_ChobiCommand_RestartMainGame_1; BCS_ChobiCommand_RemoveAllGlasses_1, AddCoinBattleWin, HideCoinUI, FadeOut_2"
+        ]
+      },
+      "b16_confidence": "confirmed (observed terminal call) / hypothesized (resume mechanism)"
     },
     {
       "id": "T28",
@@ -1432,7 +1656,16 @@
         "GA_MainGameState_Ending_02 CDO Ending ID=2 Ending Name=通常勝利 (no functions)",
         "Cross-package class reference scan over b05_state_probe_k.json + b05_flow_probe_k.json"
       ],
-      "confidence": "hypothesized"
+      "confidence": "hypothesized",
+      "b16_resolution": {
+        "confidence": "reclassified: assets confirmed, trigger unobserved and superseded",
+        "summary": "Ending_01/Ending_02 are children of Ending_C (Ending_02 CDO-only, no overrides). No external Blueprint package references any Ending state asset across all 3672 packages; no GA_MainGameState_ string in shipping exe. Shipped endings are event-script driven: CS_Battle_GameOver / CS_EVENT_* call AchieveEnding and ShowEnding with IDs 1..11 (DA_LocalizeTextData_EndingCall keys). Blueprint ending path appears unreachable/legacy in observed flow; ShowEnding native UI handler is not disassembled.",
+        "evidence": [
+          "scan_refs_states.json and scan_refs_b16.json: 3672 scanned, no external refs to Ending/_01/_02",
+          "event_scripts_decoded.json: CS_Battle_GameOver(1), CS_EVENT_100_00(2), CS_EVENT_END02_00(AchieveEnding 3), END03(4), END05(5), END06(6), END07_01(7), END08(8), END09(9), END10(10), CHALLENGE_100(11)"
+        ]
+      },
+      "b16_confidence": "reclassified: assets confirmed, trigger unobserved and superseded"
     },
     {
       "id": "G01",
@@ -1542,7 +1775,15 @@
         "BeginPlay path: ReceiveBeginPlay entry @1396 -> K[52] Jump 1223; K[46] @1223 PushExecutionFlow 1346; K[47] GetPlayerCameraManager; K[48] @1254 StartCameraFade(1,1,0.016667,LinearColor(0,0,0,0),false,true); K[49] Jump 1122; K[43] @1122 Create(WB_SharedDialogue_C); K[44] @1175 AddToPlayerScreen(0); K[45] @1222 Pop -> 1346; K[50] @1346 DelayUntilNextTick (SkipOffset 15); K[51] @1395 Pop -> 1401; K[2] @15 DelayUntilNextTick (SkipOffset 65); K[4] @65 IsAnyScriptRunning; K[5] @86 JumpIfNot -> 101; strings parsed: \"From\", \"NewGame\", \"Continue\"",
         "bStartNewGame=false is K[39] @1068 inside CS_EVENT_000_00's OnCompleted handler (entry @1019), not the fall-through branch (K[14] @322 is the StartGamePhase vcall)"
       ],
-      "confidence": "confirmed"
+      "confidence": "confirmed",
+      "b16_resolution": {
+        "confidence": "confirmed",
+        "summary": "Call path to native StartGamePhase remains confirmed; b16 adds native body evidence: StartGamePhase @0x4dd6b90 broadcasts OnStartGamePhase; MainGameSubsystem override 0x4df8240 calls base at 0x4df8b07.",
+        "evidence": [
+          "native exe disassembly 0x4dd6b90 / 0x4df8240; StartGamePhase callers LV_Sandbox_MainGame @322 and BP_PlayerController_MainGame @45/@2409"
+        ]
+      },
+      "b16_confidence": "confirmed"
     },
     {
       "id": "G09",
@@ -1556,7 +1797,16 @@
         "BP_PlayerController_MainGame ExecuteUbergraph K[3] @45 and K[104] @2409 vcall StartGamePhase; K[101] @2344 SearchModeSubsystem:Start(true,false) before K[104]; LV_Sandbox_MainGame K[13] @292 StartGamePhase",
         "No external BlueprintGeneratedClass reference to GA_MainGameState_Start found in cross-package scan"
       ],
-      "confidence": "hypothesized"
+      "confidence": "hypothesized",
+      "b16_resolution": {
+        "confidence": "confirmed (mechanism corrected)",
+        "summary": "Native StartGamePhase does NOT grant GA_MainGameState_Start. It broadcasts OnStartGamePhase via tail-call 0x2302eb0. BP_Drinker_Player binds that delegate in ReceiveBeginPlay and OnStartGamePhase_Event grants/activates GA_MainGameState_Start_C on the BCS_MainGameSubsystem ASC via AbilitySystemComponent:K2_GiveAbilityAndActivateOnce(ASC, StartGameAbilityClass, Level=FinishedOpening?1:0, InputID=-1). Earlier native-direct-grant hypothesis was wrong.",
+        "evidence": [
+          "native exe: BCS_GamePhaseSubsystem vtable 0x7905520 +0x2f0=0x4dd6b90, +0x2f8=0x4dd6b60; MainGameSubsystem vtable 0x790b678 +0x2f0=0x4df8240",
+          "BP_Drinker_Player probe_bpdrinker.json: ReceiveBeginPlay entry 1292 -> jump 203 -> AddMulticastDelegate OnStartGamePhase @63; handler entry 1287 -> jump 743 -> @1209 K2_GiveAbilityAndActivateOnce(GA_MainGameState_Start_C)"
+        ]
+      },
+      "b16_confidence": "confirmed (mechanism corrected)"
     },
     {
       "id": "G10",
@@ -1957,7 +2207,7 @@
       ]
     },
     "main_game": {
-      "summary": "The main-game loop is built from 22 BCS_MainGameStateAbility-derived Blueprint abilities under /Game/Bacchus/Gameplay/MainGame/State (19) and State/ED (3 endings). Each state has a CDO StateName (Japanese UI/debug label) and usually NextStateAbilityClass; linear transitions call native TransitionToNextState() or explicitly grant/activate the next ability on the director/actor ASC via BCS_AbilitySystemFunctionLibrary. Cross-state signaling uses BCS_GlobalAbilitySystem:SendGameplayEventToAll with Bacchus.Event.* tags. The exact pre-loop entry (Start) is native/hypothesized; all intra-loop links below are extracted from Kismet.",
+      "summary": "The main-game loop is built from 22 BCS_MainGameStateAbility-derived Blueprint abilities under /Game/Bacchus/Gameplay/MainGame/State (19) and State/ED (3 endings). Each state has a CDO StateName (Japanese UI/debug label) and usually NextStateAbilityClass; linear transitions call native TransitionToNextState() or explicitly grant/activate the next ability on the director/actor ASC via BCS_AbilitySystemFunctionLibrary. Cross-state signaling uses BCS_GlobalAbilitySystem:SendGameplayEventToAll with Bacchus.Event.* tags. b16 resolved the pre-loop entry: native StartGamePhase broadcasts OnStartGamePhase and BP_Drinker_Player grants/activates Start on the MainGameSubsystem ASC (Level=FinishedOpening?1:0). SelectedGlassBoth ordering, BustPlayer LP==0 branches, CoinFlip dynamic result selection and event-script endings are resolved/updated in b16 flows.",
       "confirmed_linear_setup_chain": [
         "Start",
         "PlayDrinkToBoard",
@@ -1991,7 +2241,7 @@
         "AchievementStatOnActivate: BustPlayer=FAM_LOSE, BustBartender=FAM_WIN.",
         "Event tags broadcast during the loop: Shuffle.End/Start, Skill.Movie.End, Glass.Selected, Glass.Selected.Fam, Turn.End, Drank, Glass.ReturnToDeck, CoinFlip.Finish, CoolOff.Finish. UI waits: BustBartender waits SkillItem.UnHovered (K[100]), Hovered (K[228]), Selected (K[283]); ChoiseSkillItem waits Hovered (K[27]) and Selected (K[132]) only."
       ],
-      "confidence": "confirmed for extracted Kismet links and CDO flags; hypothesized for pre-loop entry, branch conditions and placement of first-round/cool-off states"
+      "confidence": "confirmed for extracted Kismet links, StartGamePhase->BP_Drinker_Player->Start chain, SelectedGlassBoth/Cheer ordering, BustPlayer LP branches and CoinFlip result mapping; hypothesized for external entry into CoinFlip/CustomDeck/1stCheers/ReduceAlcohol, SelectGlassBartender dynamic target, and BustBoth resume."
     },
     "game_over": {
       "summary": "GameOver is reached from BustPlayer when LP is exhausted (LP==0 branch, hypothesized constant) via GiveAbilityAndActivateOnceWithEventData(GA_MainGameState_GameOver_C). GameOver runs CS_Battle_GameOver and adds WB_GameOver_C. WB_GameOver handles growth/XP display, save, and Retry/Title navigation.",
@@ -2027,7 +2277,7 @@
       ]
     },
     "ending": {
-      "summary": "Ending abilities live in State/ED: GA_MainGameState_Ending (Ending ID=-1, GetDisplayText), Ending_01 (ID=1, Name 敗北/Defeat), Ending_02 (ID=2, Name 通常勝利/Normal victory, data-only). Ending_01 shows WB_Ending_Kari, which eventually creates/opens WB_GameOver after AchieveEnding.",
+      "summary": "Ending Blueprint assets (Ending ID=-1 base, Ending_01 ID=1 敗北, Ending_02 ID=2 通常勝利 CDO-only) exist but have zero external Blueprint package references across 3672 packages and no GA_MainGameState_ string in the shipping exe. Shipped endings are event-script driven: CS_Battle_GameOver and CS_EVENT_* call AchieveEnding/ShowEnding with IDs 1..11 and DA_LocalizeTextData_EndingCall keys. Ending_02 inherits the base Ending_C behavior with no overrides.",
       "steps": [
         {
           "step": 1,
@@ -2057,7 +2307,162 @@
           "evidence": "G10/G11; WB_GameOver ubergraph",
           "confidence": "confirmed"
         }
-      ]
+      ],
+      "b16_resolution": "Q2 resolved: Ending_02 package is CDO-only child of Ending_C (no functions); Blueprint Ending assets appear legacy/unreachable in shipped flow; event scripts drive AchieveEnding/ShowEnding IDs 1..11 (see flows.ending_event_scripts). Native ShowEnding UI implementation not disassembled."
+    },
+    "start_game_phase_native": {
+      "summary": "Q1 resolved: BCS_GamePhaseSubsystem::StartGamePhase only toggles bIsGamePhase and broadcasts OnStartGamePhase. BP_Drinker_Player subscribes and grants/activates GA_MainGameState_Start on the MainGameSubsystem ASC with Level=FinishedOpening?1:0.",
+      "steps": [
+        {
+          "step": 1,
+          "actor": "LV_Sandbox_MainGame / BP_PlayerController_MainGame",
+          "action": "Calls BCS_MainGameSubsystem:StartGamePhase (vtable slot +0x2f0 -> override 0x4df8240).",
+          "evidence": "LV_Sandbox_MainGame K[13]/K[14] @322 (From fall-through); BP_PlayerController_MainGame K[3] @45 and K[104] @2409 (after K[101] SearchModeSubsystem:Start(true,false))",
+          "confidence": "confirmed"
+        },
+        {
+          "step": 2,
+          "actor": "BCS_MainGameSubsystem::StartGamePhase (0x4df8240)",
+          "action": "Early-outs if bIsGamePhase(+0x58), +0x5d0, or 0x1504aa0(+0x5c8) object +0x110==4; resets fields; calls base BCS_GamePhaseSubsystem::StartGamePhase 0x4dd6b90 at 0x4df8b07; if true resets +0x5d8 and updates MATCH_COUNT/MAX_LEVEL via world +0x228.",
+          "evidence": "shipping exe capstone disassembly 0x4df8240..0x4df8be5",
+          "confidence": "confirmed"
+        },
+        {
+          "step": 3,
+          "actor": "BCS_GamePhaseSubsystem::StartGamePhase base (0x4dd6b90)",
+          "action": "If +0x58 set return false; set +0x58=1; call +0x2f8 (EndGamePhase impl 0x4dd6b60) on other phase subsystems; tail-call 0x2302eb0(&OnStartGamePhase at +0x38) to broadcast with empty params; return true. Does not grant any ability.",
+          "evidence": "shipping exe disassembly 0x4dd6b90; vtable 0x7905520 +0x2f0/+0x2f8",
+          "confidence": "confirmed"
+        },
+        {
+          "step": 4,
+          "actor": "BP_Drinker_Player OnStartGamePhase_Event",
+          "action": "ReceiveBeginPlay (entry 1292) -> jump 203 -> GetWorldSubsystem(BCS_MainGameSubsystem) -> AddMulticastDelegate to OnStartGamePhase @63 / OnEndGamePhase @157. Handler (entry 1287 -> jump 743): GetPlayerController(0), Possess(Self), AddMappingContext(IMC_MainGame), LoadClassAsset_Blocking(Start Game Ability Class=GA_MainGameState_Start_C), MetaCast BCS_MainGameStateAbility, GetWorldSubsystem(MainGameSubsystem)->GetAbilitySystemComponent @1163 -> K2_GiveAbilityAndActivateOnce(ASC, StartGameAbilityClass, Level=Conv_BoolToInt(FinishedOpening), InputID=-1) @1209; sets FinishedOpening=true @242; toggles LV_Sandbox_MainGame_Light_MainGame_Backup. OnEndGamePhase_Event (entry 672) hides PaperFlipbook and ClearAllAbilities.",
+          "evidence": "probe_bpdrinker.json",
+          "confidence": "confirmed"
+        },
+        {
+          "step": 5,
+          "actor": "GA_MainGameState_Start",
+          "action": "Runs Start Init/Run, CS_Battle_Start, then TransitionToNextState -> PlayDrinkToBoard (T01).",
+          "evidence": "b16_state_probe_k.json GA_MainGameState_Start; T01",
+          "confidence": "confirmed"
+        }
+      ],
+      "confidence": "confirmed (Q1 resolved)"
+    },
+    "selected_glass_both": {
+      "summary": "Q3 SelectedGlassBoth ordering resolved: activate Cheer unconditionally after 0.2s; wait for Cheer ability end and Turn.End; return displaced glasses via timeline; then ToEnd sends Turn.End and transitions to DrawCard.",
+      "ordered_steps": [
+        "K2_ActivateAbility (entry 3208 -> Jump 3046): WaitDelay(0.2) -> OnFinish_1A2F (entry 3213): builds GameplayEventData, K[103] @2961 GiveAbilityAndActivateOnceWithEventData(ASC, GA_MainGameState_Cheer_C), then WaitDelay(0.1).",
+        "OnFinish_C85D (entry 2335): GetGameplayAbilityFromSpecHandle for Cheer, WaitAbilityEnd, then @219 WaitGameplayEvent(Bacchus.Event.Turn.End) bound to OnEnded_F91.",
+        "OnEnded_F91 (entry 3218 -> Jump 2573): end wait if valid, call After Cheer (entry 2315 -> Jump 1404).",
+        "After Cheer: loop GlassPlacementHandler.GlassesOnBoard; if non-empty compute GetGlassLocationOffset; if not near zero -> Start Return Glass to Center timeline (BCS_AbilityTask_TimelineFloat + CurveFloat_GlassMoveToCenter, entry 3041 -> Jump 2007); when empty/finished -> ToEnd.",
+        "ToEnd (entry 3031 -> Jump 2237): if Remain Glass valid -> OpenToPlayer(false, NoObject); K[25] GetWorldSubsystem(GlobalAbilitySystem); K[26] @536 SendGameplayEventToAll(Bacchus.Event.Turn.End); K[27] @729 BCS_MainGameStateAbility:TransitionToNextState (CDO NextStateAbilityClass=GA_MainGameState_DrawCard_C)."
+      ],
+      "confidence": "confirmed"
+    },
+    "bust_player_lp_branches": {
+      "summary": "Q4 resolved: both BustPlayer LP checks are explicit EqualEqual_IntInt(GetLP,0). LP==0 goes to GameOver (directly from K2_ActivateAbility via CS_EVENT_020_00 callbacks, or from Bust entry after a lost coin flip). LP!=0 from K2_ActivateAbility runs CS_Battle_Lose and presents a coin flip; result true -> Shuffle/restart glasses/Turn.End/ChoiseSkillItem; result false -> Bust -> SearchModeSubsystem.Start(false,false).",
+      "entries": [
+        {
+          "entry": "K2_ActivateAbility (863)",
+          "steps": [
+            "GetGameInstanceSubsystem(BCS_PlayerProgressSubsystem)->GetLP @893; @943 EqualEqual_IntInt(LP,0) -> CallFunc; @977 JumpIfNot -> 1462.",
+            "LP==0: Build CBS_ScriptArgs; RunScriptAsync(CS_EVENT_020_00) @1089; bind OnStarted/OnCompleted/OnAborted/OnFailed (8DE); OnCompleted_8DE (305)/OnAborted_8DE (61) -> @80 GetASC; @100 GiveAbilityAndActivateOnce(ASC, GA_MainGameState_GameOver_C); EndAbility.",
+            "LP!=0 (@1462): GetLP; @1542/@1579 build Ints map {RemainLife:LP}; @1615 RunScriptAsync(CS_Battle_Lose, args); bind OnStarted_6F(427)/OnCompleted_6F(403)/OnAborted_6F(383)/OnFailed_6F(349); @1425 Activate. OnStarted_6F presents WB_CoinFlip_C (@447 Create, @500 store, @519 AddToPlayerScreen(0), @2036 bind OnPressed->OnPressed_Event). OnCompleted_6F -> Jump 368 (EndAbility); OnFailed/OnAborted -> 368.",
+            "OnPressed_Event (2078): RemoveFromParent(WB CoinFlip), WB CoinFlip=NoObject, LocalVirtualFunction Result. Result (3628): RandomBool -> CoinFlip Result; Create WB_CoinFlipResult_C; SetBoolPropertyByName(CoinFlip Result); AddToPlayerScreen(0); WaitDelay(2); bind OnFinish_37D1.",
+            "OnFinish_37D1 (4114 -> 4071): RemoveFromParent(WB_CoinFlipResult); @3921 JumpIfNot CoinFlip Result -> @3906 LocalVirtualFunction Bust. True branch: GetWorldSubsystem(MainGameSubsystem)->GlassPlacementHandler:Shuffle(false) @3965; reset loop counters and loop GlassesOnBoard calling BP_Glass:Restart (@2429..@2504); GetWorldSubsystem(GlobalAbilitySystem)->@2857 SendGameplayEventToAll(Bacchus.Event.Turn.End); GetASC -> @3070 GiveAbilityAndActivateOnce(ASC, GA_MainGameState_ChoiseSkillItem_C); @3260 K2_EndAbility."
+          ]
+        },
+        {
+          "entry": "Bust (3704)",
+          "steps": [
+            "GetLP @3734; @3784 EqualEqual_IntInt(LP,0); @3832 JumpIfNot -> 3837 / Jump -> 567.",
+            "LP==0: guard @567..@602; @613 GetASCFromActorInfo; @633 GiveAbilityAndActivateOnce(ASC, GA_MainGameState_GameOver_C); EndAbility.",
+            "LP!=0: @3837 GetWorldSubsystem(BCS_SearchModeSubsystem); @3867 Start(false,false); @3901 Jump 1988 -> K2_EndAbility @1988."
+          ]
+        }
+      ],
+      "standalone_start_coinflip": "Start CoinFlip function entry 3275 jumps 2003 -> Push 2013 -> Jump 447 (create WB_CoinFlip_C/bind block); no external reference or usmap/exe string for Start CoinFlip. K2 flow enters the presentation through CS_Battle_Lose OnStarted binding.",
+      "confidence": "confirmed (control flow and LP==0 predicate); open (standalone Start CoinFlip caller)"
+    },
+    "coinflip_state": {
+      "summary": "CoinFlip state: K2_ActivateAbility grants SelectGlassPlayer_C directly; Result dynamic path selects SelectGlassBartender_C when RandResult<4 or SelectGlassPlayer_C when RandResult>=4. External state entry not found in 3672-package scan.",
+      "steps": [
+        "K2_ActivateAbility (2316): GetASCFromActorInfo @2316; @2336 K2_GiveAbilityAndActivateOnce(ASC, GA_MainGameState_SelectGlassPlayer_C, empty GameplayEventData); @2526 K2_EndAbility.",
+        "Start CoinFlip (2251 -> Jump 924 after 0.5s delay via 2261): create WB_CoinFlip_C, store, AddToPlayerScreen; create WB_CoinFlipResult_C; IsFront=(RandResult>=4) @610; bWonCoinFlip=(RandResult>=4) @767; RandResult = SwitchValue(director ASC HasMatchingGameplayTag(Bacchus.SkillEffect.CoinFlip.FixResult.Front), false=RandomIntegerInRange(1,6), true=6) @1049..@1282; debug log ダイスの目; SendGameplayEventToAll(Bacchus.Event.CoinFlip.Finish) @2182; 0.5s delay -> grant SelectGlassPlayer_C @2336.",
+        "Result path: @77 Temp_class_Variable=SelectGlassBartender_C; @96 Temp_class_Variable_1=SelectGlassPlayer_C; @135/@169 GreaterEqual(RandResult,4); @188 SwitchValue false->SelectGlassBartender_C, true->SelectGlassPlayer_C, K2_GiveAbilityAndActivateOnce; @422 K2_EndAbility."
+      ],
+      "unresolved": "No package outside CoinFlip references GA_MainGameState_CoinFlip_C; which native/script path activates the CoinFlip state is still open.",
+      "confidence": "confirmed (internals); hypothesized (external entry)"
+    },
+    "ending_event_scripts": {
+      "summary": "Shipped ending flow is driven by event scripts calling AchieveEnding/ShowEnding with DA_LocalizeTextData_EndingCall keys; Ending/Ending_01/Ending_02 Blueprint assets have no external package references.",
+      "scripts": [
+        {
+          "script": "CS_Battle_GameOver",
+          "calls": "AchieveEnding + ShowEnding ID 1",
+          "key": "T_ENDING_000 / END_HEADING_BAD"
+        },
+        {
+          "script": "CS_EVENT_100_00",
+          "calls": "ShowEnding ID 2",
+          "key": "T_ENDING_010"
+        },
+        {
+          "script": "CS_EVENT_END02_00",
+          "calls": "IF -> AchieveEnding 3; ShowEnding",
+          "key": "T_ENDING_020 / END_HEADING_TRUE_Q"
+        },
+        {
+          "script": "CS_EVENT_END03_00",
+          "calls": "ShowEnding ID 4",
+          "key": "T_ENDING_030"
+        },
+        {
+          "script": "CS_EVENT_END05_00",
+          "calls": "ShowDeathCall; ShowEnding ID 5",
+          "key": "T_ENDING_040"
+        },
+        {
+          "script": "CS_EVENT_END06_00",
+          "calls": "ShowEnding ID 6",
+          "key": "T_ENDING_050"
+        },
+        {
+          "script": "CS_EVENT_END07_01",
+          "calls": "ShowEnding ID 7",
+          "key": "T_ENDING_060"
+        },
+        {
+          "script": "CS_EVENT_END08_00",
+          "calls": "ShowEnding ID 8",
+          "key": "T_ENDING_070"
+        },
+        {
+          "script": "CS_EVENT_END09_00",
+          "calls": "ShowEnding ID 9 (TRUE)",
+          "key": "T_ENDING_080"
+        },
+        {
+          "script": "CS_EVENT_END10_00",
+          "calls": "PlayStaffRoll; ShowEnding ID 10",
+          "key": "T_ENDING_090 (HAPPY)"
+        },
+        {
+          "script": "CS_EVENT_CHALLENGE_100_00",
+          "calls": "ShowEnding ID 11",
+          "key": "T_ENDING_100 (HAPPY)"
+        },
+        {
+          "script": "CS_EVENT_090_00 / CS_EVENT_120_00 / CS_Search_*",
+          "calls": "Read EndingReachedThisRun / EndingAchieved predicates (IDs 2,3,4,7,8)",
+          "key": "-"
+        }
+      ],
+      "blueprint_ending_assets": "Ending (ID=-1), Ending_01 (ID=1 敗北, WB_Ending_Kari flow), Ending_02 (ID=2 通常勝利, CDO-only 2 exports/0 funcs inheriting Ending_C). Zero external package refs across 3672 packages; no GA_MainGameState_ string in exe.",
+      "confidence": "confirmed (script call sites and zero refs); hypothesized (Blueprint ending assets unreachable/legacy)"
     }
   },
   "confidence_summary": {
@@ -2089,38 +2494,95 @@
     "probe_assets_loaded": 80,
     "probe_errors": 0,
     "notes": "All 22 state CDOs (StateName, NextStateAbilityClass, tags, flags, achievement stat, Ending IDs), the 115 extracted activation/transition/end call-site lines (b05_activations.txt), every SendGameplayEventToAll/WaitGameplayEvent line in the probed assets, and the boot/title/map/GameOver/GameMenu flows were extracted from cooked packages with 0 load errors. Native C++ bodies (StartGamePhase, TransitionToNextState internals, ending selection) and several branch predicates are not present in cooked Blueprint assets and are labeled hypothesized. G08 is confirmed after decoding the LevelScript switch/JumpIfNot targets; the map-entry BeginPlay path (StartCameraFade, WB_SharedDialogue, DelayUntilNextTick) is separate from the From branches and bStartNewGame=false lives in CS_EVENT_000_00's OnCompleted handler. name_en fields are descriptive glosses, not official localizations (the original stores Japanese StateName/Ending Name texts; UI strings come from DA_LocalizeTextData_*).",
-    "probe_assets_note": "80 primary asset loads = 32 state/system (with Kismet) + 5 flow packages incl. Boot (with Kismet) + 34 UI/audio/map packages (--no-kismet) + 1 Boot-only Kismet pass + 8 data/localization packages; all 0 errors. Excluded from this count: superseded 32-asset no-Kismet state pass and the 2-asset smoke test."
+    "probe_assets_note": "80 primary asset loads = 32 state/system (with Kismet) + 5 flow packages incl. Boot (with Kismet) + 34 UI/audio/map packages (--no-kismet) + 1 Boot-only Kismet pass + 8 data/localization packages; all 0 errors. Excluded from this count: superseded 32-asset no-Kismet state pass and the 2-asset smoke test.",
+    "b05_baseline": {
+      "confirmed": 31,
+      "confirmed_with_hypothesized_condition_or_order": 5,
+      "hypothesized": 6
+    },
+    "b16_updated": {
+      "confirmed": 37,
+      "confirmed_with_hypothesized_condition_or_order": 1,
+      "hypothesized": 4,
+      "confirmed_transition_ids_note": "Added T10,T19,T23,T24,T25,G09 (T27 remains mixed)",
+      "mixed_transition_ids": [
+        "T27"
+      ],
+      "hypothesized_transition_ids": [
+        "T06",
+        "T08",
+        "T29",
+        "G13"
+      ],
+      "note": "b16 resolution is stored in transitions[].b16_resolution and transitions[].b16_confidence; the legacy confidence field/trigger/condition/evidence are kept byte-identical to src/gameplay/main_game_session.cpp transition_specs because tests/gameplay/test_main_game_session_evidence.cpp pins them."
+    },
+    "b16_notes": "Q1, Q2 and Q4 fully resolved; Q3 SelectedGlassBoth ordering resolved while entry callers for CoinFlip/CustomDeck/1stCheers/ReduceAlcohol and BustBoth native resume remain open."
   },
   "open_questions": [
     {
       "id": "Q1",
       "question": "How does native BCS_MainGameSubsystem::StartGamePhase grant/activate GA_MainGameState_Start on the director ASC, and what exact conditions start the first turn?",
       "why_unresolved": "Native C++ body not present in cooked assets; no Blueprint reference to GA_MainGameState_Start_C was found.",
-      "next_step": "Disassemble/string-trace the shipping exe or reference a peer's native subsystem analysis (IoStore native symbols) to confirm the StartGamePhase -> Start ability call and initial CurrentPhase/round setup."
+      "next_step": "Disassemble/string-trace the shipping exe or reference a peer's native subsystem analysis (IoStore native symbols) to confirm the StartGamePhase -> Start ability call and initial CurrentPhase/round setup.",
+      "status": "resolved",
+      "resolution": "Native BCS_GamePhaseSubsystem vtable 0x7905520: +0x2f0=0x4dd6b90 StartGamePhase and +0x2f8=0x4dd6b60 EndGamePhase; base StartGamePhase only toggles +0x58 bIsGamePhase and broadcasts OnStartGamePhase(+0x38) via 0x2302eb0. BCS_MainGameSubsystem override 0x4df8240 (+0x2f0, vtable 0x790b678) calls base at 0x4df8b07. BP_Drinker_Player binds OnStartGamePhase in ReceiveBeginPlay (entry 1292->203->@63) and handler entry 1287->743->@1209 calls K2_GiveAbilityAndActivateOnce(ASC, GA_MainGameState_Start_C, Level=Conv_BoolToInt(FinishedOpening), InputID=-1) on the MainGameSubsystem ASC. Conditions: StartGamePhase early-outs when bIsGamePhase set, +0x5d0 set, or 0x1504aa0(+0x5c8) object +0x110==4; Start Level 0 first run, 1 after FinishedOpening=true (set @242).",
+      "evidence": [
+        "shipping exe capstone/pefile disassembly 0x4dd6b90,0x4dd6b60,0x4df8240; vtable slots 0x7905520+0x2f0/+0x2f8, 0x790b678+0x2f0",
+        "probe_bpdrinker.json BP_Drinker_Player ubergraph",
+        "LV_Sandbox_MainGame K[13]/K[14] @322; BP_PlayerController_MainGame K[3]@45,K[104]@2409"
+      ],
+      "remaining_unknown": "None for Q1; generic AbilitySystemComponent:K2_GiveAbilityAndActivateOnce and TransitionToNextState native internals not disassembled."
     },
     {
       "id": "Q2",
       "question": "What triggers activation of Ending / Ending_01 / Ending_02 (Ending ID selection), and what behavior does Ending_02 inherit (package is CDO-only)?",
       "why_unresolved": "No external BlueprintGeneratedClass reference to Ending_01/02 found in 37 probed packages; ending choice may be in an event script, native code or a package outside the probe set.",
-      "next_step": "Probe event scripts referencing EndingID / AchieveEnding, BCS_MainGameRuleDataAsset consumers, or all packages containing 'Ending' in names; inspect GA_MainGameState_Ending_C parent/child defaults."
+      "next_step": "Probe event scripts referencing EndingID / AchieveEnding, BCS_MainGameRuleDataAsset consumers, or all packages containing 'Ending' in names; inspect GA_MainGameState_Ending_C parent/child defaults.",
+      "status": "resolved",
+      "resolution": "Ending_01_C and Ending_02_C inherit GA_MainGameState_Ending_C; Ending base has Ending ID=-1 and GetDisplayText; Ending_02 is CDO-only (2 exports, 0 functions) with ID=2/通常勝利 and inherits without overrides. 3672-package NameMap reference scan found zero external Blueprint package references to Ending/_01/_02; shipping exe has no GA_MainGameState_ string. Shipped endings are driven by event scripts calling AchieveEnding/ShowEnding with DA_LocalizeTextData_EndingCall keys (IDs 1..11; see flows.ending_event_scripts). Conclusion: Blueprint Ending assets are legacy/unreachable in normal shipped flow (hypothesis supported by zero refs); live ShowEnding native UI handler not disassembled.",
+      "evidence": [
+        "scan_refs_states.json, scan_refs_b16.json (3672 packages scanned, 0 failed)",
+        "event_scripts_decoded.json ending script call table",
+        "b16_state_probe_k.json Ending/Ending_01/Ending_02"
+      ],
+      "remaining_unknown": "Native ShowEnding/AchieveEnding implementation and exact UI presentation mapping beyond script arguments not disassembled."
     },
     {
       "id": "Q3",
       "question": "What is the exact branch/order between SelectedGlassBoth -> Cheer (K[103]) and SelectedGlassBoth -> DrawCard (K[27]), and which state enters CoinFlip, CustomDeck, 1stCheers, ReduceAlcohol; what resumes the loop after BustBoth (CS_Battle_Draw)?",
       "why_unresolved": "No GiveAbilityAndActivate* call targeting CoinFlip/CustomDeck/1stCheers/ReduceAlcohol was found in probed Kismet; SelectedGlassBoth has multiple entry callbacks and both links; BustBoth ends without a successor call.",
-      "next_step": "Trace jump targets/ComputedJump entry points inside SelectedGlassBoth ubergraph, probe CS_Battle_Draw / CS_Battle_Win / CS_Battle_Start script assets and any Blueprint classes outside the 32-asset probe list that reference these ability classes."
+      "next_step": "Trace jump targets/ComputedJump entry points inside SelectedGlassBoth ubergraph, probe CS_Battle_Draw / CS_Battle_Win / CS_Battle_Start script assets and any Blueprint classes outside the 32-asset probe list that reference these ability classes.",
+      "status": "partially resolved (SelectedGlassBoth resolved; other entries open)",
+      "resolution": "SelectedGlassBoth: K2_ActivateAbility 3208 -> 0.2s -> K[103]@2961 GiveAbilityAndActivateOnceWithEventData(Cheer_C) unconditionally -> 0.1s; OnFinish_C85D@2335 WaitAbilityEnd(Cheer) -> @219 WaitGameplayEvent(Turn.End); OnEnded_F91@3218 -> After Cheer@2315 loops GlassesOnBoard and plays CurveFloat_GlassMoveToCenter timeline for displaced glasses; ToEnd@3031 -> OpenToPlayer(false,NoObject) -> K[26]@536 SendGameplayEventToAll(Turn.End) -> K[27]@729 TransitionToNextState(DrawCard). So Cheer always first; DrawCard only after Cheer end + Turn.End + glass return. BustBoth runs CS_Battle_Draw which contains BCS_ChobiCommand_RestartMainGame_1; native RestartMainGame semantics not disassembled. No static references to CoinFlip/CustomDeck/1stCheers/ReduceAlcohol were found, so their external entry callers remain open.",
+      "evidence": [
+        "b16_state_probe_k.json SelectedGlassBoth, CoinFlip, CustomDeck, 1stCheers, ReduceAlcohol, BustBoth",
+        "scan_refs_states.json, scan_refs_b16.json (3672 packages)",
+        "event_scripts_decoded.json CS_Battle_Draw (48 entries; RestartMainGame_1 export 18)"
+      ],
+      "remaining_unknown": "Callers activating CoinFlip, CustomDeck, 1stCheers, ReduceAlcohol; native RestartMainGame resume after BustBoth."
     },
     {
       "id": "Q4",
       "question": "What value is compared with GetLP in BustPlayer (assumed 0) and how do the Bust-entry branch (GameOver vs SearchModeSubsystem:Start), K2_ActivateAbility (CS_EVENT_020_00), and the Turn.End -> ChoiseSkillItem block relate in time?",
       "why_unresolved": "EqualEqual_IntInt proves an LP comparison but the second operand constant and full control-flow merge points were not decoded.",
-      "next_step": "Decode stack operands of EX_LetBool at K[141] @3784 and K[45] @943 in BustPlayer, plus jump targets 567/1462/3837, to recover the exact predicate and path ordering."
+      "next_step": "Decode stack operands of EX_LetBool at K[141] @3784 and K[45] @943 in BustPlayer, plus jump targets 567/1462/3837, to recover the exact predicate and path ordering.",
+      "status": "resolved",
+      "resolution": "Both LP checks are explicitly EqualEqual_IntInt(GetLP, 0): K[45]@943 in K2_ActivateAbility and K[141]@3784 in Bust. K2 LP==0 -> RunScriptAsync(CS_EVENT_020_00) -> OnCompleted_8DE/OnAborted_8DE -> GiveAbilityAndActivateOnce(GameOver_C) + EndAbility. K2 LP!=0 -> RunScriptAsync(CS_Battle_Lose, Ints{RemainLife:LP}); OnStarted presents WB_CoinFlip_C and binds OnPressed->OnPressed_Event(RemoveFromParent, Result); Result creates WB_CoinFlipResult_C, sets CoinFlip Result=RandomBool, waits 2s; OnFinish_37D1 false -> Bust, true -> Shuffle(false)+restart glasses+SendGameplayEventToAll(Turn.End)+GiveAbilityAndActivateOnce(ChoiseSkillItem_C)+EndAbility. Bust LP==0 -> GameOver_C + EndAbility; LP!=0 -> SearchModeSubsystem:Start(false,false)+EndAbility. Standalone Start CoinFlip function entry 3275 has no found external caller; K2 reaches presentation via CS_Battle_Lose OnStarted callbacks.",
+      "evidence": [
+        "b16_state_probe_k.json GA_MainGameState_BustPlayer full ubergraph",
+        "K[45]@943, K[141]@3784 EqualEqual_IntInt with EX_IntConst(0)",
+        "OnStarted_6F@427, OnPressed_Event@2078, Result@3628, OnFinish_37D1@4114"
+      ],
+      "remaining_unknown": "External caller of standalone Start CoinFlip function (if any); native SearchModeSubsystem::Start body."
     },
     {
       "id": "Q5",
       "question": "Which class does SelectGlassBartender activate at K[53] and CoinFlip at K[11] via Temp_class_Variable, and under what conditions?",
       "why_unresolved": "Dynamic class variable has no direct object constant on the call statement; class constants nearby suggest SelectGlassPlayer/SelectGlassBartender.",
-      "next_step": "Trace assignments to Temp_class_Variable and preceding branch conditions in both ubergraphs."
+      "next_step": "Trace assignments to Temp_class_Variable and preceding branch conditions in both ubergraphs.",
+      "status": "partially resolved",
+      "resolution": "CoinFlip K[11] @188 resolved: RandResult>=4 selects SelectGlassPlayer_C (@96 Temp_class_Variable_1, true) else SelectGlassBartender_C (@77 Temp_class_Variable, false). SelectGlassBartender K[53] dynamic class/predicate remains undecoded.",
+      "remaining_unknown": "SelectGlassBartender K[53] @1722 Temp_class_Variable target and condition."
     },
     {
       "id": "Q6",
@@ -2138,7 +2600,10 @@
       "id": "Q8",
       "question": "What are the in-script effects of the CS_* event scripts (CS_Battle_*, CS_EVENT_*, CS_Search_Continue, CS_Title_*) on state properties/UI?",
       "why_unresolved": "b05 lists call sites and roles; script internals (CBS_ScriptAsset bytecode/sequence data) were not decoded in this task.",
-      "next_step": "Delegate to or reuse b04 event-script tooling to dump CS_* script steps and confirm which properties/tags each combat script drives."
+      "next_step": "Delegate to or reuse b04 event-script tooling to dump CS_* script steps and confirm which properties/tags each combat script drives.",
+      "status": "partially resolved (ending and CS_Battle_Draw/Lose/Win decoded)",
+      "resolution": "event_scripts_decoded.json supplies ending IDs 1..11 (AchieveEnding/ShowEnding) and CS_Battle_Draw command ordering (RestartMainGame_1 etc.). Remaining scripts not exhaustively mapped.",
+      "remaining_unknown": "Native handlers/semantics of RestartMainGame, StartSearchMode, StartMainGame and other scripts."
     }
   ],
   "implementation_checklist": [
@@ -2163,8 +2628,8 @@
     {
       "id": "I4",
       "target": "MainGameSession / director orchestration",
-      "item": "Create a session object (owned by the gameplay state) mirroring BCS_MainGameSubsystem fields: MainGameDirector, Player, Bartender, CurrentPhase, DrinkDeck, GlassPlacementHandler, Board, MainGameRule, CurrentTurn, bIsFinished1stCheer, bIsReverseGlassSelect, bIsEventScene, bLevelAdvancedOnThisStart, FamRuleGauge, CurrentFamSkill, PendingNextFamSkill; start the state ability graph from StartGamePhase equivalent.",
-      "basis": "director_and_subsystems; Q1 unresolved for exact Start activation."
+      "item": "Create a session object (owned by the gameplay state) mirroring BCS_MainGameSubsystem fields: MainGameDirector, Player, Bartender, CurrentPhase, DrinkDeck, GlassPlacementHandler, Board, MainGameRule, CurrentTurn, bIsFinished1stCheer, bIsReverseGlassSelect, bIsEventScene, bLevelAdvancedOnThisStart, FamRuleGauge, CurrentFamSkill, PendingNextFamSkill; start the state ability graph from StartGamePhase equivalent. b16: StartGamePhase broadcasts OnStartGamePhase; BP_Drinker_Player handler grants/activates Start on subsystem ASC with Level=FinishedOpening?1:0.",
+      "basis": "director_and_subsystems; flows.start_game_phase_native; Q1 resolved."
     },
     {
       "id": "I5",
@@ -2175,7 +2640,7 @@
     {
       "id": "I6",
       "target": "22 state implementations (or data-driven handlers)",
-      "item": "Implement Start, PlayDrinkToBoard, ShuffleDrinksOnBoard, SelectTrickCard, SelectGlassPlayer, SelectGlassBartender, SelectedGlassBoth, DrawCard, SuggestChangeRules, ChoiseSkillItem, ReduceAlcohol, CustomDeck, 1stCheers, CoinFlip, Cheer, BustPlayer, BustBartender, BustBoth, GameOver, Ending, Ending_01, Ending_02. Keep the confirmed links (T01-T05, T07, T09, T11-T18, T20-T22, T26, T28); gate unconfirmed links behind explicit decision points until Q1-Q5 are resolved.",
+      "item": "Implement Start, PlayDrinkToBoard, ShuffleDrinksOnBoard, SelectTrickCard, SelectGlassPlayer, SelectGlassBartender, SelectedGlassBoth, DrawCard, SuggestChangeRules, ChoiseSkillItem, ReduceAlcohol, CustomDeck, 1stCheers, CoinFlip, Cheer, BustPlayer, BustBartender, BustBoth, GameOver, Ending, Ending_01, Ending_02. Keep the confirmed links (T01-T05, T07, T09, T11-T18, T20-T22, T26, T28); b16 resolved Q1,Q2,Q4 and selected Q3/Q5 items; T06/T08/T29/G13 and external CoinFlip/CustomDeck/1stCheers/ReduceAlcohol entries remain explicit decision points.",
       "basis": "states[], transitions[]; derive handlers from dg::core::State with request_replace/request_push where appropriate."
     },
     {
@@ -2187,14 +2652,14 @@
     {
       "id": "I8",
       "target": "Turn loop / phase sequencing",
-      "item": "Wire the confirmed setup chain Start -> PlayDrinkToBoard -> ShuffleDrinksOnBoard -> SelectTrickCard -> SelectGlassPlayer -> SelectGlassBartender -> SelectedGlassBoth -> DrawCard -> SuggestChangeRules -> PlayDrinkToBoard, and resolution subgraph SelectedGlassBoth -> Cheer -> Busted -> bust states -> ChoiseSkillItem/SuggestChangeRules/GameOver. Resolve Q3 (Cheer vs DrawCard ordering and first-round/cool-off state entry) before finalizing the runtime loop.",
+      "item": "Wire the confirmed setup chain Start -> PlayDrinkToBoard -> ShuffleDrinksOnBoard -> SelectTrickCard -> SelectGlassPlayer -> SelectGlassBartender -> SelectedGlassBoth -> DrawCard -> SuggestChangeRules -> PlayDrinkToBoard, and resolution subgraph SelectedGlassBoth -> Cheer -> Busted -> bust states -> ChoiseSkillItem/SuggestChangeRules/GameOver. b16 resolved SelectedGlassBoth->Cheer->DrawCard ordering (T10/T09); first-round/cool-off state entries remain open.",
       "basis": "T01-T05, T07, T09-T11, T12-T13, T14, T20-T22, T26; Q3."
     },
     {
       "id": "I9",
       "target": "Bust/result decision logic",
-      "item": "Implement Busted selector from player/bartender bust booleans; LP check in BustPlayer (GameOver when LP exhausted else search-mode/loss reward path); BustBartender -> ChoiseSkillItem with coin reward/Fam-won marking; BustBoth -> draw script terminal path (resume TBD).",
-      "basis": "T20-T27; Q4; BCS_DrinkerStatusComponent Drink/WouldBustOnDrink; BCS_SearchModeSubsystem."
+      "item": "Implement Busted selector from player/bartender bust booleans; LP check in BustPlayer (Explicit LP==0: GameOver via CS_EVENT_020_00/OnCompleted_8DE or Bust entry; LP!=0: CS_Battle_Lose->coinflip, result true->ChoiseSkillItem, false->Bust->SearchModeSubsystem.Start(false,false)); BustBartender -> ChoiseSkillItem with coin reward/Fam-won marking; BustBoth -> draw script terminal path (resume TBD).",
+      "basis": "T20-T27; Q4 resolved; flows.bust_player_lp_branches; BCS_DrinkerStatusComponent Drink/WouldBustOnDrink; BCS_SearchModeSubsystem."
     },
     {
       "id": "I10",
@@ -2205,8 +2670,8 @@
     {
       "id": "I11",
       "target": "Ending flow",
-      "item": "Implement Ending IDs 1 (敗北) and 2 (通常勝利): show ending screen via WB_Ending_Kari equivalent, call AchieveEnding, then transition to GameOver; resolve Q2 trigger/selection first.",
-      "basis": "T28-T29, flows.ending; Q2."
+      "item": "Implement shipped event-script ending pipeline: AchieveEnding/ShowEnding with DA_LocalizeTextData_EndingCall keys (IDs 1..11) as decoded in flows.ending_event_scripts; Blueprint Ending/Ending_01/Ending_02 assets have zero external references and appear legacy (Ending_02 is CDO-only child of Ending_C). Native ShowEnding UI handler remains to be mapped.",
+      "basis": "flows.ending, flows.ending_event_scripts; Q2 resolved; scan_refs_states/b16."
     },
     {
       "id": "I12",
