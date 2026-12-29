@@ -1397,7 +1397,6 @@
       "area": "core",
       "priority": 16,
       "deps": [
-        "r11",
         "g06",
         "x01",
         "x03",
@@ -1406,7 +1405,7 @@
       ],
       "mode": "build",
       "report": "reports/tasks/r12.md",
-      "brief": "Replace r01's synthetic DGFIX fixture flow in the runtime app with a real-data boot-to-title path: load converted boot assets (localization tables, fonts/atlases, logo/title textures, notice/title movies, boot config/audio cues), construct BootFlow with real BootConfig/BootSaveStore/BootAssetSource/BootMediaPlayer backed by AssetRegistry/r10 and the save store, drive boot phases to interactive title, and render via the software renderer/text renderer with real localization. Add a deterministic headless run with trace hash and golden manifest; document which real assets are consumed and any missing bindings from b18. Do not commit original or large payloads; tests may use compact converted fixtures or skip cleanly when cache paths are absent.",
+      "brief": "PARALLEL START (lead, 2026-12-29): unblocked early so idle fleet agents can work concurrently. Upstream r11 (host runtime app shell) is still in progress. Start now from origin/main: build the real-data boot-to-title slice as a self-contained module/adapter (you may use src/slice and existing BootFlow/assets modules) without rewriting the future r11 shell; keep a narrow entry adapter the shell can call once r11 lands. Before delivery fetch/rebase onto origin/main; keep shared-file edits (CMakeLists.txt, host_test_inventory.py, docs) to minimal registration lines. Original planned deps: r11, g06, x01, x03, x04, x10.",
       "acceptance": "Real boot-to-title session runs headless with converted assets on agent; deterministic trace/golden; tests cover asset-backed boot flow and fallback; report maps each boot asset to converted source and lists gaps."
     },
     {
@@ -1416,12 +1415,11 @@
       "priority": 17,
       "deps": [
         "r06",
-        "x07",
-        "r11"
+        "x07"
       ],
       "mode": "build",
       "report": "reports/tasks/r13.md",
-      "brief": "Build the runtime screen/menu layer on r06's UI runtime and x07's compiled layouts: screen manager/stack, focus/navigation (d-pad/confirm/cancel mapping from b07), widget data binding (localized text via d10/r05, sprites/textures via r10/x01, fonts/atlases via x03/x13), title/main menu/settings/pause/HUD/result screens reconstructed from the 101 extracted layouts with evidence-based fidelity and explicit unknown placeholders. Render through d04/software backend using d05 text renderer; add headless snapshot/trace tests and docs/ui/runtime_screens.md. Coordinate with g06 boot flow and EventScript for title actions.",
+      "brief": "PARALLEL START (lead, 2026-12-29): unblocked early so idle fleet agents can work concurrently. Upstream r11 is still in progress. Start now from origin/main: build the screen manager/navigation and evidenced screens on the done r06/x07 UI runtime and existing src/ui modules, as a standalone library with headless snapshot/trace tests; avoid editing src/runtime so r11 can merge cleanly. Before delivery fetch/rebase onto origin/main; keep shared-file edits (CMakeLists.txt, host_test_inventory.py, docs) to minimal registration lines. Original planned deps: r06, x07, r11.",
       "acceptance": "Screen manager + evidenced screens implemented and tested headless with snapshot/trace output; layout bindings resolve against x07 data; report lists screens implemented, bindings and unknown items."
     },
     {
@@ -1432,12 +1430,11 @@
       "deps": [
         "r02",
         "r03",
-        "g01",
-        "r11"
+        "g01"
       ],
       "mode": "build",
       "report": "reports/tasks/r14.md",
-      "brief": "Integrate r02's ScriptVm into the runtime: load packaged scripts (x06), run story/cutscene/tutorial flows from gameplay events, populate ConditionContext from gameplay state (g01/r03 state, flags, counters, save values) and implement engine predicates (BCS_ChobiCondition_* etc. as evidence allows), route OutputEvents to host services (play_se/play_bgm/volume -> audio cue controller; dialogue/FText key -> localization/UI; fades -> renderer/UI; animations/Fam -> g04/r19; waits -> scheduler), and implement choice selection with deterministic input mapping. Add deterministic tests replaying real decoded scripts through the VM with mock services and at least one full flow; document unsupported command classes.",
+      "brief": "PARALLEL START (lead, 2026-12-29): unblocked early so idle fleet agents can work concurrently. Upstream r11 is still in progress. Start now from origin/main: integrate r02 ScriptVm with condition providers and event routing behind small service interfaces/mocks using the done r02/r03/g01/g04 modules; keep the runtime hook as an adapter rather than editing src/runtime. Before delivery fetch/rebase onto origin/main; keep shared-file edits (CMakeLists.txt, host_test_inventory.py, docs) to minimal registration lines. Original planned deps: r02, r03, g01, r11.",
       "acceptance": "VM integrated with runtime services and tested with real scripts; condition/event routing tests pass; report gives typed vs generic command handling counts, script coverage and remaining gaps."
     },
     {
@@ -1447,13 +1444,11 @@
       "priority": 19,
       "deps": [
         "b05",
-        "r11",
-        "r14",
         "r03"
       ],
       "mode": "build",
       "report": "reports/tasks/r15.md",
-      "brief": "Implement src/gameplay/ session controller instantiating b05's reconstructed main gameplay loop (analysis/gameplay/state_machine.json): states/phases, transitions, events, round flow, selected-glass/coin flip/bust/result transitions using confirmed edges with explicit strategy hooks for still-unknown decisions (b16). Connect to BootFlow main game map, EventScript VM (r14), gameplay rules modules via adapters, UI/screens, audio/video services, and a deterministic fixed-step loop with trace. Add unit tests for the confirmed transition graph and a full deterministic headless session with synthetic inputs; document evidence/confidence per transition.",
+      "brief": "PARALLEL START (lead, 2026-12-29): unblocked early so idle fleet agents can work concurrently. Upstream r11 and r14 are in progress in parallel. Start now from origin/main: implement the gameplay session controller from b05 evidence using existing gameplay rules modules and mock service interfaces; do not duplicate the r14 VM; expose clean hooks for r14/r11 and document them. Before delivery fetch/rebase onto origin/main; keep shared-file edits (CMakeLists.txt, host_test_inventory.py, docs) to minimal registration lines. Original planned deps: b05, r11, r14, r03.",
       "acceptance": "Session controller + tests committed and passing; confirmed b05 transitions implemented with evidence citations; full headless round trace produced; report maps states/transitions to evidence and unresolved hooks."
     },
     {
@@ -1462,12 +1457,11 @@
       "area": "gameplay",
       "priority": 20,
       "deps": [
-        "g01",
-        "r15"
+        "g01"
       ],
       "mode": "build",
       "report": "reports/tasks/r16.md",
-      "brief": "Integrate g01's bar/drink/skill-item rules module into the gameplay session controller/runtime with real extracted data (x05 gameplay dataset): parameter loading, state updates, event outputs, deterministic RNG, UI/VM-facing queries, and replay-safe save snapshots. Add integration tests covering representative drinks, skill items, buffs/debuffs and rule edge cases from g01's report; verify against g01 evidence and mark ambiguous formulas as documented hooks. Document runtime API and wiring.",
+      "brief": "PARALLEL START (lead, 2026-12-29): unblocked early so idle fleet agents can work concurrently. Upstream r15 (session controller) is in progress in parallel. Start now from origin/main: implement the bar/drink/skill-item integration adapter and deterministic tests against the done g01 rules and x05 data; do not rewrite the session controller or duplicate g01, keep a narrow hook contract for r15 and document it. Before delivery fetch/rebase onto origin/main; keep shared-file edits (CMakeLists.txt, host_test_inventory.py, docs) to minimal registration lines. Original planned deps: g01, r15.",
       "acceptance": "g01 rules wired into session with data-driven parameters; integration tests pass deterministically; report maps integrated rules to evidence and lists unresolved mechanics."
     },
     {
@@ -1476,13 +1470,11 @@
       "area": "gameplay",
       "priority": 21,
       "deps": [
-        "g02",
-        "r15",
-        "r13"
+        "g02"
       ],
       "mode": "build",
       "report": "reports/tasks/r17.md",
-      "brief": "Integrate g02's scoring/difficulty/result logic into the gameplay session and result UI screen: consume real parameters from x05 data, feed round outcomes from session/rules, compute score/rank/unlocks as evidenced by b14/g02, drive result-screen bindings and EventScript transitions, and persist outcomes through the save service. Add deterministic tests for difficulty levels, scoring cases and result flow; document unresolved clues and hooks.",
+      "brief": "PARALLEL START (lead, 2026-12-29): unblocked early so idle fleet agents can work concurrently. Upstream r13 and r15 are in progress in parallel. Start now from origin/main: implement the scoring/difficulty/result integration adapter against the done g02 module and existing UI runtime modules; do not duplicate g02 or build a parallel screen manager; keep hooks narrow and document them. Before delivery fetch/rebase onto origin/main; keep shared-file edits (CMakeLists.txt, host_test_inventory.py, docs) to minimal registration lines. Original planned deps: g02, r15, r13.",
       "acceptance": "Scoring/result logic integrated and tested deterministically; result-screen data binding works headless; report maps formulas to evidence and lists unknowns."
     },
     {
@@ -1491,12 +1483,11 @@
       "area": "gameplay",
       "priority": 21,
       "deps": [
-        "g03",
-        "r15"
+        "g03"
       ],
       "mode": "build",
       "report": "reports/tasks/r18.md",
-      "brief": "Integrate g03's search-mode/collection mechanics into the gameplay session: search state, assignments, collection/coin/XP tracking, persistence of save fields confirmed by b20/r04, UI bindings and EventScript hooks, with deterministic RNG and tests using real extracted parameters (x05) and representative flows. Document runtime API, save migration if needed, and unresolved b10 questions.",
+      "brief": "PARALLEL START (lead, 2026-12-29): unblocked early so idle fleet agents can work concurrently. Upstream r15 is in progress in parallel. Start now from origin/main: implement the search-mode/collection integration adapter and deterministic tests against the done g03 module and existing persistence; do not rewrite the session controller; keep a narrow hook contract for r15 and document it. Before delivery fetch/rebase onto origin/main; keep shared-file edits (CMakeLists.txt, host_test_inventory.py, docs) to minimal registration lines. Original planned deps: g03, r15.",
       "acceptance": "Search mode integrated with tests covering assignments/progress/persistence; save fields verified; report maps behavior to evidence and lists unknowns."
     },
     {
@@ -1507,12 +1498,11 @@
       "deps": [
         "g04",
         "x08",
-        "x09",
-        "r13"
+        "x09"
       ],
       "mode": "build",
       "report": "reports/tasks/r19.md",
-      "brief": "Integrate g04's Fam animation/trick runtime with the session and UI: play flipbook animations (x09 atlases), cut-in videos (x10 movies), SE/voice cues (g05/x02) and static meshes/materials (x08) per the b11/g04 playback plan and chooser tables; handle trick sequence timing, chooser/random fallback determinism, and UI/state bindings. Render frames headless through the software renderer/sprite layer and produce deterministic trace tests; document scene setup and missing assets/animations.",
+      "brief": "PARALLEL START (lead, 2026-12-29): unblocked early so idle fleet agents can work concurrently. Upstream r13 is in progress in parallel. Start now from origin/main: integrate the done g04 fam runtime and x08/x09/x10 assets/renderers behind existing render/UI interfaces with deterministic headless trace tests; do not duplicate the r13 screen manager; keep a narrow UI hook. Before delivery fetch/rebase onto origin/main; keep shared-file edits (CMakeLists.txt, host_test_inventory.py, docs) to minimal registration lines. Original planned deps: g04, x08, x09, r13.",
       "acceptance": "Fam/trick sequence runs deterministically in headless runtime with real/compiled asset references; tests cover representative trick sequences and chooser branches; report lists fixtures, timing, evidence and gaps."
     },
     {
@@ -1569,13 +1559,12 @@
       "area": "core",
       "priority": 22,
       "deps": [
-        "r13",
         "r28",
         "r04"
       ],
       "mode": "build",
       "report": "reports/tasks/r23.md",
-      "brief": "Wire the settings/pause UI screens (r13) to the real save/settings service (r28/r04): localized settings labels/values, audio volume (master/BGM/SE/voice) applied live to the audio service, language selection applied via r22, fixed-display policy on PS4, key/pad hints, save slots/confirm dialogues, and immediate persistence with error handling. Add headless UI interaction tests verifying each setting round-trips through save files and takes effect.",
+      "brief": "PARALLEL START (lead, 2026-12-29): unblocked early so idle fleet agents can work concurrently. Upstream r13 is in progress in parallel. Start now from origin/main: build the settings/pause screen bindings on the existing UI runtime with the done r28/r04 persistence, audio and r22 localization modules; keep screen definitions/registration isolated so r13 can host them, and add headless round-trip tests. Before delivery fetch/rebase onto origin/main; keep shared-file edits (CMakeLists.txt, host_test_inventory.py, docs) to minimal registration lines. Original planned deps: r13, r28, r04.",
       "acceptance": "Settings/pause screens + persistence integration tested headless; each setting round-trips; report lists options, save fields and PS4-specific policy."
     },
     {
@@ -1584,13 +1573,12 @@
       "area": "core",
       "priority": 18,
       "deps": [
-        "r11",
         "r07",
         "r09"
       ],
       "mode": "build",
       "report": "reports/tasks/r24.md",
-      "brief": "Integrate r07's RecordSession/ReplayPlayer into the runtime app and CI: headless session accepts --record/--replay inputs, writes compact .dgrp/json replays with expected trace hashes, adds a small committed golden corpus (boot, title navigation, gameplay sample, settings) from deterministic sessions, exposes ctest targets and a Python runner that records/verifies hashes across Linux GCC and Windows MSVC C++17/20, and documents how to add goldens when behavior changes.",
+      "brief": "PARALLEL START (lead, 2026-12-29): unblocked early so idle fleet agents can work concurrently. Upstream r11 is in progress. Start now from origin/main: build the replay/regression harness around the existing done r07/r09 src/replay modules, a standalone runner and committed golden corpus contract; do not reimplement the r11 runtime shell; keep the shell hook an adapter and document it. Before delivery fetch/rebase onto origin/main; keep shared-file edits (CMakeLists.txt, host_test_inventory.py, docs) to minimal registration lines. Original planned deps: r11, r07, r09.",
       "acceptance": "Replay/golden tests run in host CI on both platforms and tools; deterministic hashes verified; corpus included; report explains usage and limitations."
     },
     {
@@ -1600,13 +1588,11 @@
       "priority": 20,
       "deps": [
         "r09",
-        "r20",
-        "r21",
-        "r11"
+        "r21"
       ],
       "mode": "build",
       "report": "reports/tasks/r25.md",
-      "brief": "Wire r09's scheduler/MixerClockPump/RendererVideoUploader into the runtime main loop: master clock driven by audio output with offline test backend, per-frame scheduler tick, video frame presentation timing, subtitle/audio cue alignment, pause/seek/resync behavior, and telemetry counters for drift/underruns. Add deterministic offline tests with simulated clocks and real video/audio fixtures; document the app loop contract and PS4 AudioOut/VideoOut coordination.",
+      "brief": "PARALLEL START (lead, 2026-12-29): unblocked early so idle fleet agents can work concurrently. Upstream r11 and r20 are in progress in parallel. Start now from origin/main: implement and test A/V scheduler integration at module level using the done r09/r21 avsync/render/audio/video modules with mock clocks and fixtures; keep the runtime main-loop hook isolated as an adapter for r11 and document it. Before delivery fetch/rebase onto origin/main; keep shared-file edits (CMakeLists.txt, host_test_inventory.py, docs) to minimal registration lines. Original planned deps: r09, r20, r21, r11.",
       "acceptance": "A/V scheduler integrated in runtime loop with deterministic offline tests; drift/resync cases pass; report documents loop contract and PS4 handoff points."
     },
     {
@@ -1617,12 +1603,11 @@
       "deps": [
         "s04",
         "d07",
-        "b07",
-        "r11"
+        "b07"
       ],
       "mode": "build",
       "report": "reports/tasks/r26.md",
-      "brief": "Integrate s04's PS4 pad backend with d07 input mapping and the runtime app: resolve the initial user via platform/user service (sceUserServiceGetInitialUser or documented equivalent), configure Ps4BackendConfig user_id/read API, map physical buttons/sticks/triggers to b07 logical actions and UI navigation, handle focus/menu context switching (IC_UINav/IMC_Menu), hotplug/disconnect behavior, and deterministic host tests using mock pad state plus a PS4 cross-compile check. Document the input path and pending on-console checks.",
+      "brief": "PARALLEL START (lead, 2026-12-29): unblocked early so idle fleet agents can work concurrently. Upstream r11 is in progress. Start now from origin/main: implement the PS4 DualShock 4 input integration adapter and user-service wiring on the done s04/d07/b07 input modules plus existing src/input; add mock-tested mapping and a PS4 cross-compile check; isolate the runtime hook for r11. Before delivery fetch/rebase onto origin/main; keep shared-file edits (CMakeLists.txt, host_test_inventory.py, docs) to minimal registration lines. Original planned deps: s04, d07, b07, r11.",
       "acceptance": "PS4 input backend wired to runtime with mock-tested mapping and PS4 compile check; report lists action mapping, user-id wiring and hardware checks pending."
     },
     {
@@ -1718,7 +1703,6 @@
       "priority": 19,
       "deps": [
         "i02",
-        "r11",
         "s03",
         "s04",
         "s08",
@@ -1726,7 +1710,7 @@
       ],
       "mode": "build",
       "report": "reports/tasks/s12.md",
-      "brief": "Provide the real PS4 application entry point (main + platform init, PS4 service init order, mount /app0 data, load packs via AssetRegistry, initialize GNM renderer, AudioOut, pad, VideoOut, saves under /data, telemetry/fatal handler, and the main loop driving the runtime app state machine) and wire it into build-ps4.yml to produce drunken_goddess.elf (fself/eboot) with SHA256SUMS and readelf audit. Verify with the OpenOrbis toolchain in CI; document boot/asset paths (/app0/assets, /data/DrunkenGoddessReflux), service module order and pending hardware items. Keep host build working (PS4 sources guarded).",
+      "brief": "PARALLEL START (lead, 2026-12-29): unblocked early so idle fleet agents can work concurrently. Upstream r11 is in progress. Start now from origin/main: implement the PS4 application entry point and ELF cross-build wiring existing platform/PS4 services and a small runtime-facade adapter (guarded from host builds), and make build-ps4.yml produce the ELF; document how it binds to r11 once available. Before delivery fetch/rebase onto origin/main; keep shared-file edits (CMakeLists.txt, host_test_inventory.py, docs) to minimal registration lines. Original planned deps: i02, r11, s03, s04, s08, s11.",
       "acceptance": "PS4 app entry + CMake/CI target builds real ELF in PS4 CI with artifacts; host CI unaffected; report gives binary layout, imports, asset paths and console run steps."
     },
     {
@@ -1735,13 +1719,11 @@
       "area": "ps4",
       "priority": 22,
       "deps": [
-        "s07",
-        "r11",
-        "s12"
+        "s07"
       ],
       "mode": "build",
       "report": "reports/tasks/s13.md",
-      "brief": "Integrate s07 telemetry into the runtime/PS4 app: initialize telemetry at process start, emit startup milestones (process, platform, package ready, renderer ready, title ready, interactive ready), memory usage/frame records, fatal crash handler flush to telemetry file and stderr/Klog, configurable log dir under /data/DrunkenGoddessReflux/logs or app0 default, and a crash-safe exit path. Add deterministic host tests for line format/milestones/fatal flush and a PS4 compile check; document Klog capture and remaining hardware validation.",
+      "brief": "PARALLEL START (lead, 2026-12-29): unblocked early so idle fleet agents can work concurrently. Upstream r11 and s12 are in progress in parallel. Start now from origin/main: implement telemetry/boot-milestone/fatal integration using the done s07 telemetry module and platform APIs with host tests and a PS4 compile check; keep the app-init hook narrow and document it for s12/r11. Before delivery fetch/rebase onto origin/main; keep shared-file edits (CMakeLists.txt, host_test_inventory.py, docs) to minimal registration lines. Original planned deps: s07, r11, s12.",
       "acceptance": "Telemetry wired in app with host tests + PS4 compile; milestones emitted in headless run; fatal handler verified via test; report documents fields, paths and console capture steps."
     },
     {
@@ -1751,12 +1733,11 @@
       "priority": 23,
       "deps": [
         "c04",
-        "s12",
         "x12"
       ],
       "mode": "build",
       "report": "reports/tasks/s14.md",
-      "brief": "Extend packaging tooling and build-ps4.yml to package the full app + converted asset bundle: build param.sfo (title ID, app type, version, icon), eboot.bin via create-fself from drunken_goddess.elf, GP4 with /app0 assets/packs/movies from the x12 manifest, fake PKG via the c04 pipeline, pkg_validate check, SHA256SUMS and CI artifacts; document size/budget, exact rebuild commands, install path via FTP/BinLoader/GoldHEN, and hardware requirements. Provide a host dry-run with small fixture assets in CI if full assets are unavailable on the runner.",
+      "brief": "PARALLEL START (lead, 2026-12-29): unblocked early so idle fleet agents can work concurrently. Upstream s12 is in progress in parallel. Start now from origin/main: extend packaging tooling and build-ps4.yml for the full app + converted bundle using done c04/x12 assets; support fixture/dry-run mode when the s12 ELF is not yet on main, and document the full path plus validation checksums. Before delivery fetch/rebase onto origin/main; keep shared-file edits (CMakeLists.txt, host_test_inventory.py, docs) to minimal registration lines. Original planned deps: c04, s12, x12.",
       "acceptance": "Packaging script + CI job builds/validates a fake PKG (full or fixture mode documented) with checksums; report gives package layout, sizes, commands and validation results."
     },
     {
@@ -1770,12 +1751,11 @@
         "s05",
         "s07",
         "s08",
-        "s10",
         "s11"
       ],
       "mode": "build",
       "report": "reports/tasks/s15.md",
-      "brief": "Build a standalone PS4 device validation payload (dg_ps4_probe) exercising platform time/sleep/threads/files/PRX, pad input read, AudioOut tone, VideoOut/GNM first-light + textured quad, telemetry/Klog/fatal-safe log, writing a structured result report to /data or stdout; pair it with an offline-validated Python runner (scripts/ps4/device/run_validation.py) deploying via existing device helpers, capturing logs/evidence manifest and evaluating pass/fail. Dry-run all offline selftests/CI cross-compile; document the exact console procedure and expected outputs. No hardware available: mark console execution pending.",
+      "brief": "PARALLEL START (lead, 2026-12-29): unblocked early so idle fleet agents can work concurrently. Upstream s10 is in progress in parallel. Start now from origin/main: build the standalone dg_ps4_probe payload, offline runner and runbook using existing platform/audio/video/input APIs and conventions; dry-run offline selftests and PS4 cross-compile now; mark on-console execution pending (no hardware). Before delivery fetch/rebase onto origin/main; keep shared-file edits (CMakeLists.txt, host_test_inventory.py, docs) to minimal registration lines. Original planned deps: s03, s04, s05, s07, s08, s10, s11.",
       "acceptance": "Payload + runner + offline selftest committed and cross-compiled in CI; report gives test matrix, expected evidence and exact commands; no fabricated hardware results."
     },
     {
