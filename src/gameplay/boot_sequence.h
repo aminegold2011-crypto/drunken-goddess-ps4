@@ -9,13 +9,14 @@
 //   any failure -> error -> retry (boot_checks) or cancel/quit
 //
 // Permanent entry conditions (HasPlayedBootFlow / NeedsFirstLanguageSelect)
-// come from the save service supplied through BootSaveStore.  Notice text,
-// settings values and the exact timing constants are deliberately not invented
-// here: r05 supplies notice_text, d09 supplies SaveStore, d11 supplies a
+// come from the save service supplied through BootSaveStore.  Notice keys,
+// localized logo variants and the confirmed WB_Boot Start_INST timeline come
+// from b18 evidence (analysis/gameplay/boot_b18_evidence.json); r05 resolves
+// the localized notice strings, d09 supplies SaveStore, d11 supplies a
 // BootMediaPlayer adapter and r01 drives the resulting StateMachine.
 //
-// All timing values in BootTiming are synthetic defaults for deterministic
-// host runs; b15 marks the cooked timing constants as unresolved (u1/u3).
+// BootTiming values other than the confirmed T_PRERENDER_OP_* movie duration
+// remain synthetic defaults for deterministic host runs (b18 u2/u5).
 #pragma once
 
 #include <array>
@@ -78,7 +79,8 @@ int language_index(std::string_view code);
 
 enum class LogoVariant : std::uint8_t { EN = 0, JP = 1, SC = 2 };
 const char* logo_variant_name(LogoVariant variant);
-// b15 checklist inference: JP for ja, SC for zh-Hans/zh-Hant, EN otherwise.
+// Confirmed by b18 WB_Title_Logo.Update Image: case-insensitive exact switch
+// en->EN, ja->JP, zh-Hans->SC, default->EN.  zh-Hant/zh/jp are not aliases.
 LogoVariant logo_variant_for_language(std::string_view language_code);
 
 struct BootSwitches {
@@ -96,9 +98,27 @@ BootSwitches parse_boot_switches(const std::vector<std::string>& args);
 // Configuration and timing
 // ---------------------------------------------------------------------------
 
+// Confirmed WB_Boot Start_INST animation timeline (b18).  This records the
+// original widget evidence; BootTiming below remains the deterministic
+// clean-room scheduling policy because the BCS_BootNoticeWidget CDO float
+// defaults (HoldTime/FadeInEndTime/MinInputTime/TimeoutSeconds) are unresolved.
+struct BootNoticeTimelineEvidence {
+    double fam_clip_seconds = 1.0;
+    int ticks_per_second = 60000;
+    int fade_in_end_ticks = 30000;
+    int hold_end_ticks = 300000;
+    int playback_range_end_exclusive_ticks = 330001;
+    double fade_in_seconds = 0.5;
+    double hold_seconds = 4.5;
+    double fade_out_seconds = 0.5;
+    double total_seconds = 5.5;
+};
+
 struct BootTiming {
-    // Synthetic/inferred defaults (seconds); exact b15 cooked constants are
-    // unresolved.  fade_in_seconds is the ramp portion of hold_seconds.
+    // Scheduling defaults (seconds); fade_in_seconds is the ramp portion of
+    // hold_seconds.  Only logo_fallback_duration_seconds is confirmed from the
+    // original containers (T_PRERENDER_OP_* = 40.541667 s, b18); the remaining
+    // values are synthetic host defaults (u2/u5).
     double splash_seconds = 0.10;
     double min_loading_seconds = 0.05;
     double load_timeout_seconds = 10.0;
@@ -106,7 +126,7 @@ struct BootTiming {
     double hold_seconds = 0.75;
     double min_input_seconds = 0.50;
     double timeout_seconds = 5.0;
-    double logo_fallback_duration_seconds = 1.5;
+    double logo_fallback_duration_seconds = 40.541667;
 };
 
 std::vector<std::string> default_required_assets();
@@ -128,7 +148,11 @@ struct BootConfig {
     std::string logo_movie_en = "Movie/Logo/T_PRERENDER_OP_EN.mp4";
     std::string logo_movie_jp = "Movie/Logo/T_PRERENDER_OP_JP.mp4";
     std::string logo_movie_sc = "Movie/Logo/T_PRERENDER_OP_SC.mp4";
-    std::string notice_text_key = "SYS_STARTUP_000";
+    // Confirmed b18 bindings of WB_Boot TextBlock_Heading/TextBlock_Body to
+    // DA_LocalizeTextData_UI (SYS_STARTUP_000/010 are unrelated system lines).
+    std::string notice_text_table = "DA_LocalizeTextData_UI";
+    std::string notice_heading_key = "SYS_ATTENTION_010";
+    std::string notice_body_key = "SYS_ATTENTION_020";
 
     // 15-language table copied from DefaultGame.ini SupportedLanguages.
     std::vector<BootLanguage> languages = default_languages();
@@ -141,6 +165,7 @@ struct BootConfig {
     bool notice_auto_advance = true;
 
     BootTiming timing;
+    BootNoticeTimelineEvidence confirmed_notice_timeline;
 
     static BootConfig game_defaults() { return BootConfig{}; }
 };
@@ -372,7 +397,8 @@ struct BootOptions {
     BootSwitches switches;
     // Optional system language seed (e.g. PS4 UI language); empty -> fallback.
     std::string system_language_code;
-    // Resolved notice text supplied by r05/localization; empty until extracted.
+    // Optional pre-resolved notice text supplied by r05/localization; when
+    // empty NoticeState traces the confirmed table/heading/body keys.
     std::string notice_text;
 };
 
