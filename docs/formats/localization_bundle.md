@@ -287,6 +287,7 @@ python tools\ci\validate_repo.py --quick
   path is an intentional documentation note, not an unresolved blocker:
   `analysis/localization/localization_fragment.json` is the only file x04
   writes under `analysis/localization/`.
-- Branch `agent-42/x04` merged e07's branch (`agent-43/e07`) because e07 was
-  not yet on `origin/main`; until e07 lands on `main`, the branch diff against
-  `main` also contains e07's files.
+- Branch `agent-42/x04` merged e07's branch (`agent-43/e07`) at delivery time
+  because e07 was not yet on `origin/main`; both e07 and x04 are now merged
+  into `origin/main` (e07 via `6bd51e6`, x04 via `723cd22`), so the compiled
+  localization artifacts and fragment below are present on `main`.

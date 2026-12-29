@@ -3,8 +3,10 @@
 Status: implemented and host-tested; the OpenOrbis runtime ELF/OELF/eboot/fake PKG
 pipeline was run locally in full. PS4 hardware install/launch is **Unverified**
 (no console available on this runner). Upstream task **r11** (host runtime
-application shell) had not landed when s12 was delivered; section 6 documents
-the binding seam that keeps this entry point ready for r11.
+application shell) is merged on `main` (commit `a9d0fe5`; report
+`reports/tasks/r11.md`, docs `docs/architecture/runtime_app.md`); it is host-only
+and the PS4 entry still drives `Ps4RuntimePorts` directly. Section 6 documents
+the binding seam that remains future integration work.
 
 ## 1. Components and CMake wiring
 
@@ -191,19 +193,22 @@ Follow `docs/ps4/packaging.md` sections 4.1-4.2 (hardware steps are
    `/temp0/DrunkenGoddessReflux/cache/logs/telemetry.log` if writable, to verify
    the milestones (`PlatformReady` through `StartupComplete`) and frame
    telemetry. Missing `/app0/assets` or movie manifests are expected with the
-   skeleton runtime PKG and appear as warnings; asset-enabled testing requires
-   the full package pipeline with staged clean-room assets.
+   runtime-only fake PKG produced by `ps4-runtime` (it stages no assets) and
+   appear as warnings; asset-enabled testing requires the full package pipeline
+   with staged clean-room assets.
 6. Record console model, firmware, GoldHEN/exploit hash, install route, launch
    result and Klog output in the device test report.
 
-## 6. Binding to r11 when it lands
+## 6. Binding to the r11 host runtime shell
 
-Upstream r11 (`Host runtime application shell integrating all core libraries`)
-was still `claimed` at delivery time; no r11 target/docs existed to link
-against yet. The intended seam is small and keeps r11 host-buildable:
+Upstream `r11` (`Host runtime application shell integrating all core libraries`)
+is merged on `main` (`a9d0fe5`; report `reports/tasks/r11.md`, docs
+`docs/architecture/runtime_app.md`). It delivers the host-only `dg_runtime`
+executable and `dg_runtime_app` library; the PS4 entry has not yet been migrated
+onto it. The intended seam is small and keeps `r11` host-buildable:
 
 * `ps4_entry.cpp` depends only on `RuntimeFacade` + `RuntimePorts`; it does not
-  need to change when r11 arrives.
+  need to change for an r11-backed `RuntimePorts` adapter.
 * Add an r11-backed `RuntimePorts` implementation (either a new adapter or
   `Ps4RuntimePorts` delegating phases/steps to r11 services) mapping r11's boot
   flow onto the four startup phases: platform init -> `initializePlatform`;
@@ -213,16 +218,16 @@ against yet. The intended seam is small and keeps r11 host-buildable:
   output stays compatible.
 * Drive r11's frame/update step from `stepFrame(dt)` while retaining the
   60 Hz `beginFrame()` pacing and per-frame telemetry observer. The r25
-  `AvLoopAdapter` (`src/runtime/av_loop_adapter.h`) is already documented as an
-  isolated hook for r11's loop; `Ps4RuntimePorts` should delegate A/V ticking to
-  that adapter or the r11 shell once available instead of owning
-  `VideoService` directly.
+  `AvLoopAdapter` (`src/runtime/av_loop_adapter.h`) is documented as an isolated
+  hook for r11's loop; `Ps4RuntimePorts` should delegate A/V ticking to that
+  adapter or the r11 shell instead of owning `VideoService` directly.
 * Keep PS4-only code behind `DG_TARGET_PS4`; r11's host executable and its
-  deterministic headless tests must build on host compilers without OpenOrbis.
+  deterministic headless tests build on host compilers without OpenOrbis.
   Add an integration test that runs `RuntimeFacade` with the r11-backed ports
-  (host) once r11's service interfaces are frozen, then re-run
-  `scripts/ps4/ci/build-ps4-runtime.sh` to confirm the ELF still links and
-  imports the same six platform stubs plus any new r11-driven services.
+  (host), then re-run `scripts/ps4/ci/build-ps4-runtime.sh` to confirm the ELF
+  still links and imports the same six platform stubs plus any new r11-driven
+  services. Until then `Ps4RuntimePorts` remains the active concrete port
+  implementation.
 
 ## 7. Local verification
 

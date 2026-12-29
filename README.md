@@ -18,9 +18,11 @@ Clean-room PS4 port of **Drunken Goddess Reflux** (`PUKEY_GODDESS_SHOT_TRICK`, v
 python bin\ps4-git.py ensure-clone
 python bin\ps4-git.py start-task <N> <task-id>
 python bin\ps4-fetch.py ensure
-# ... do the work in repo\ ...
+python bin\fleet-board.py progress <task-id> 10 --agent <N> --note "started"
+# ... do the work in repo\ and run verification (python tools\ci\validate_repo.py --quick) ...
 # write repo\reports\tasks\<task-id>.md (or reports\helpers\<task-id>-agent-<N>.md as helper)
 python bin\ps4-git.py deliver <N> <task-id> "describe the completed work"
+python bin\fleet-board.py validate <task-id> --agent <N>
 python bin\fleet-board.py done <task-id> --agent <N> --note "summary"
 ```
 
@@ -46,13 +48,22 @@ python bin\fleet-board.py stats
 
 ## Layout
 
-- `board/tasks.json` — task definitions (IDs, briefs, acceptance checks, report paths).
-- `agent-kit/bin/` — PS4 fleet helpers (`fleet-board.py`, `ps4-git.py`, `ps4-fetch.py`).
-- `agent-kit/skills/ps4-fleet/` — agent workflow skill.
-- `scripts/windows-rdp/` — Windows runner setup, OpenCode install, watchdog, checkpoint helpers.
-- `.github/workflows/` — PS4 build/verification CI (Linux), plus thin caller docs.
-- `docs/` — project architecture, format notes, PS4 plans; task reports land in `reports/tasks/`.
-- `docs/project_status.md` — canonical status: verified findings, integrated work, canonical tools/formats/commands, open blockers and next tasks.
+- `board/tasks.json` - task definitions (IDs, briefs, acceptance checks, report paths).
+- `agent-kit/bin/` - PS4 fleet helpers (`fleet-board.py`, `ps4-git.py`, `ps4-fetch.py`).
+- `agent-kit/skills/ps4-fleet/` - agent workflow skill.
+- `src/` - clean-room C++ runtime (core, platform, assets/dgpack, render, audio, input, video, UI, text, story, gameplay, persistence/save, replay, A/V sync, PS4 entry `src/ps4_app/` and probe `src/probe/`).
+- `tests/` - host C++ tests, fixtures and synthetic asset fixtures (no game originals).
+- `tools/` - extraction (`ue5/`, `iostore/`, `video/`), conversion (`assets/`), gameplay, input, save, PS4 asset/manifest validation (`ps4/`) and repository verification (`ci/validate_repo.py`, `ci/validate_docs_links.py`).
+- `analysis/` - committed compact derived manifests/fragments and reference bundle metadata (never original binaries or media payloads).
+- `data/` - compiled clean-room runtime datasets (gameplay, config, localization, text, audio cues, input, UI).
+- `scripts/` - host builds, PS4 CI/packaging entry points (`scripts/ps4/`), device helpers (`scripts/ps4/device/`) and Windows fleet runner setup (`scripts/windows-rdp/`).
+- `schemas/` - JSON schemas for runtime data and formats.
+- `cmake/` - CMake modules and PS4/OpenOrbis toolchain files; root `CMakeLists.txt` wires the host and PS4 targets.
+- `third_party/` - vendored header-only support code (`stb`, used for clean-room image paths).
+- `.github/workflows/` - PS4 build/verification CI (Linux: runtime, cross-compile, full package, samples), plus thin caller docs.
+- `docs/` - project architecture, format notes, PS4 plans and runbooks; canonical status in `docs/project_status.md`.
+- `reports/tasks/` - per-task reports (required for delivery); `reports/evidence/` holds committed offline evidence summaries.
+- `docs/project_status.md` - canonical status: verified findings, integrated work/task inventory, canonical tools/formats/commands, open blockers and board snapshot.
 
 ## Ground rules
 

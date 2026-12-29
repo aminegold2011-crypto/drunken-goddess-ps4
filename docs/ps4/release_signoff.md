@@ -9,12 +9,13 @@ evidence manifest; raw logs/captures remain outside git.
 * Workflow: [`scripts/ps4/device/README.md`](../../scripts/ps4/device/README.md)
 * Generated per-run sign-off: `python scripts/ps4/device/device_run.py signoff <run-dir> --out <run-dir>/signoff.md --strict`
 
-## Current status (as of 2026-12-29, task `q06`)
+## Current status (as of 2026-12-29, tasks `q06`/`q07`)
 
 **No physical PS4 hardware run has been executed yet.** The helpers, evaluator and selftests are
 offline-verified only (`scripts/ps4/device/selftest.py`, loopback mocks + synthetic evidence).
-Every row below is therefore **PENDING**; none of these items may be signed off from offline
-tests alone.
+`s12`'s runtime entry ELF and `s15`'s standalone probe payload are committed, but neither has
+been installed/run on a console. Every row below is therefore **PENDING**; none of these items
+may be signed off from offline tests alone.
 
 | # | Gate | Status | Required evidence | Verified run / manifest SHA-256 |
 | --- | --- | --- | --- | --- |
@@ -39,15 +40,18 @@ tests alone.
 * `device_run.py signoff <run-dir> --strict` exits `0` only when overall status is `PASS`,
   `3` when anything is pending, and `2` on any failure or manifest mismatch.
 * Startup profile: the default `skeleton` profile checks `process_start`, `platform_ready`,
-  `startup_complete` (what the current runtime skeleton in `src/main.cpp` emits). The
-  `--full-startup` profile additionally requires `package_ready`, `title_ready` and
-  `interactive_ready`; it is expected to fail until those milestones are implemented by the
-  boot/package/title tasks and measured within the hard caps in `docs/architecture/telemetry.md`.
+  `startup_complete` (what the host skeleton in `src/main.cpp` emits). The `--full-startup`
+  profile additionally requires `package_ready`, `title_ready` and `interactive_ready`; the
+  PS4 entry (`s12`, `src/ps4_app/ps4_entry.cpp`) emits all six via
+  `RuntimeFacade`/`AppTelemetry` (and `dg_headless_loop` does too), so use `--full-startup` for
+  its console run. Console timing against the planning budgets in
+  `docs/architecture/telemetry.md` is still PENDING hardware.
 * Subsystems `ui_2d`, `audio`, `video`, `pad`, `saves`, `console_commands` and `cleanup` require
-  device harnesses/markers that are **not yet wired** in the PS4 ELF (see the status table in
-  `docs/ps4/device_testing.md` section 2.4). Their PASS criteria and marker contract are fixed
-  by `device_run.py` so results can be recorded consistently once wiring lands; until then they
-  remain PENDING. `gnm_firstlight` additionally needs PSBC `.sb` shaders and an on-console run.
+  console execution, device marker lines and valid captures that are **not yet available** (see
+  the status table in `docs/ps4/device_testing.md` section 2.4). `s12` wires audio, input and
+  video services into the PS4 entry, but these gates remain PENDING until device harness markers
+  and on-console evidence exist. Their PASS criteria and marker contract are fixed by
+  `device_run.py`; `gnm_firstlight` additionally needs PSBC `.sb` shaders and an on-console run.
 * Do not sign off a release on offline selftests alone. Offline verification confirms only that
   the helpers, parser, manifest and evaluator behave correctly on mock/synthetic inputs.
 
@@ -73,3 +77,4 @@ tests alone.
 | Date | Task | Change |
 | --- | --- | --- |
 | 2026-12-29 | `q06` | Created release sign-off table; all 12 hardware gates PENDING; workflow/evaluator offline-verified. |
+| 2026-12-29 | `q07` | Re-checked status wording against merged `s12`/`s15`; clarified PS4 full-startup milestone emission and remaining console evidence; all 12 gates remain PENDING. |

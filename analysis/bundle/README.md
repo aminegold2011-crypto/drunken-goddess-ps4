@@ -32,16 +32,25 @@ byte.
 
 ## Reproduce
 
+On the current tree `x01`/`x04`/`x05` are merged, so the canonical command takes
+no overlay (payload roots staged under `C:\dgps4-cache\analysis\`):
+
 ```powershell
 python tools\assets\build_game_bundle.py `
-  --fragment-overlay C:\dgps4-cache\analysis\x12_overlay\repo `
   --video-variant uniform720 `
   --out build\assets\bundle_uniform720 `
   --clean --check-determinism --json
 ```
 
-The overlay holds the x01/x04/x05 fragments (and x04/x05 `data/` payloads)
-from branches `agent-39/x01`, `agent-42/x04` and `agent-26/x05` until those
-branches merge into `main`. Pack sizes, entry counts and per-pack hashes are
-tabulated in `budget_report.md`; convert/reconstruct payloads never belong in
-git.
+The original reference build was produced before those three branches merged
+with `--fragment-overlay C:\dgps4-cache\analysis\x12_overlay\repo` (supplying
+the x01/x04/x05 fragments and x04/x05 `data/` payloads); `--fragment-overlay`
+remains available to reproduce that historical input set. Pack sizes, entry
+counts and per-pack hashes are tabulated in `budget_report.md`;
+convert/reconstruct payloads never belong in git.
+
+**Cross-check (`q07`):** the committed fragments match `bundle_lock.json` for
+`x01`-`x09`; `x10` (CRLF vs LF hash/size: lock 60,170 B `7feb5f94...`, current
+58,122 B `326d39c7...`) and `x11` (lock `b1655f48...` pre-`b18`, current
+`b00a5094...` after `b18` `91a5edb`) differ. See
+[`../../docs/project_status.md`](../../docs/project_status.md) section 2.2.

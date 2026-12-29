@@ -136,14 +136,20 @@ by `over_budget` and can be updated when hardware runs validate them.
 | `InteractiveReady` | `interactive_ready` | 300 | 700 | `delta_ms` |
 | `StartupComplete` | `startup_complete` | 1500 | 3000 | total `t_ms` since `Telemetry` construction |
 
-`drunken_goddess` still emits `process_start`, `platform_ready` (after
-`dg::platform::initialize`) and `startup_complete` because it loads no game
-content yet. `dg_headless_loop` (s13) emits the full six-stage sequence during
-its placeholder run: `process_start`, `platform_ready`, then `package_ready`
-on Boot entry, `title_ready` on Title entry, `interactive_ready` on Gameplay
-entry and `startup_complete` immediately after; `dg_telemetry_demo` emits all
-six deterministically. Real package/title/game-loop stages (r11/s12) call the
-same hook. `delta_ms` is the difference of the whole-millisecond `t_ms` values
+The host `drunken_goddess` skeleton (`src/main.cpp`) still emits
+`process_start`, `platform_ready` (after `dg::platform::initialize`) and
+`startup_complete` because it loads no game content. On PS4, `drunken_goddess`
+is built from `src/ps4_app/ps4_entry.cpp` (`s12`) and emits all six milestones
+through `RuntimeFacade`/`AppTelemetry`. `dg_headless_loop` (s13) emits the full
+six-stage sequence during its placeholder run: `process_start`,
+`platform_ready`, then `package_ready` on Boot entry, `title_ready` on Title
+entry, `interactive_ready` on Gameplay entry and `startup_complete` immediately
+after; `dg_telemetry_demo` emits all six deterministically. The merged host
+runtime shell `dg_runtime` (`r11`, `src/runtime/runtime_app.cpp`) calls
+`AppTelemetry` directly: it emits `process_start` and `platform_ready`, then
+`title_ready` when `boot_title_reached` is true and `interactive_ready` when
+gameplay is entered, followed by `startup_complete` (it does not emit
+`package_ready`). `delta_ms` is the difference of the whole-millisecond `t_ms` values
 (`t_ms - previous t_ms`), so `delta_ms` always stays consistent with the
 integer fields checked by `telemetry_check.py`. `milestone("custom_name")`
 records a sanitized custom mark that is never budget-checked. Every milestone
@@ -290,9 +296,11 @@ allocator/GPU measurement; runtime integration should feed real counters into
 ### 5.1 App telemetry hook and headless milestones (s13)
 
 `src/core/app_telemetry.h` is the narrow entry-point hook shared by
-`drunken_goddess`, `dg_headless_loop` and the future runtime shell (r11) / PS4
-entry point (s12). Initialize it as early as possible, before platform
-initialization, and shut it down last:
+`drunken_goddess`, `dg_headless_loop`, the PS4 entry point (`s12`,
+`src/ps4_app/ps4_entry.cpp`) and the host runtime shell (`r11`,
+`src/runtime/runtime_app.cpp`).
+Initialize it as early as possible, before platform initialization, and shut
+it down last:
 
 ```cpp
 #include "core/app_telemetry.h"
@@ -340,7 +348,9 @@ run). `HeadlessOptions::observer` supplies `on_lifecycle` (first entry into
 Boot/Title/Gameplay) and `on_frame(tick_dt_seconds)`; the headless CLI maps
 them to `package_ready`, `title_ready`, `interactive_ready` +
 `startup_complete` and feeds simulated tick durations into frame stats. The
-same observer is available to r11 for real state transitions.
+observer is specific to `dg_headless_loop`; the merged `r11` host shell
+(`dg_runtime`) calls `AppTelemetry` directly for its lifecycle milestones (see
+the milestone summary above).
 
 ## 6. How c12 device log capture consumes it
 

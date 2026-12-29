@@ -52,6 +52,7 @@ check failed, `2` for an invalid `--root`.
 | `py-compile` | `py_compile` (via `py_compile.compile`, temp `.pyc` outside the repo) on every `.py` file in the repository: `tools/`, `scripts/`, `agent-kit/`, `src/render/ps4/scripts/` (build/out/cache dirs excluded). |
 | `json-files` | Every `.json` and `.jsonl` file in the repository (tracked or untracked, excluding `build/`, `out/`, cache and VCS directories) parses as UTF-8 JSON; JSONL record counts are reported. Includes `analysis/**` artifacts, manifests, schemas and `board/tasks.json`. |
 | `markdown-reports` | Report gate on `reports/tasks/*.md` (>= 900 bytes, headings `## Summary`, `## Findings`, `## Changes`, `## Verification`, `## Handoff / Next steps`, no unchecked `- [ ]`) and `reports/helpers/*.md` (>= 400 bytes, `## Summary` + `## Verification`, no unchecked boxes); extends the delivery gate in `agent-kit/bin/fleet-board.py` with the two extra headings required by `AGENTS.md`. |
+| `docs-links` | `python tools/ci/validate_docs_links.py --root .`: scans every Markdown file in the tree (excluding build/cache/VCS dirs), skips fenced/inline code and external/anchor links, and verifies that each relative link/image target exists inside the repository. Stdlib-only; run standalone with `--json` for a machine-readable report. |
 | `workflow-validator` | `scripts/ps4/ci/validate-workflow.py` on `.github/workflows/build-ps4.yml`. SKIPs when PyYAML is not installed (`pip install pyyaml`); the CI job installs PyYAML in a venv. |
 | `ps-scripts-pwsh` | `scripts/windows-rdp/validate-scripts.ps1` under PowerShell 7 (`pwsh`): parses all 9 fleet `.ps1` scripts, compiles `agent-kit` helpers and validates `board/tasks.json`. SKIPs when `pwsh` is absent. |
 | `ps-scripts-winps51` | Same script under Windows PowerShell 5.1 with `-SkipPython`. SKIPs on non-Windows hosts. |
@@ -75,7 +76,7 @@ check failed, `2` for an invalid `--root`.
 | `iostore-utoc-selftest` | `python tools/iostore/utoc_parser.py selftest` (BLAKE3-160 vectors) |
 | `decompress-probe-selftest` | `python tools/ue5/decompress_probe.py self-test` (22 checks) |
 | `input-manifest-unittest` | `python tools/input/test_extract_manifest.py` (real-cache tests self-skip without originals) |
-| `device-helper-selftest` | `python scripts/ps4/device/selftest.py` (31 loopback checks, no PS4 needed) |
+| `device-helper-selftest` | `python scripts/ps4/device/selftest.py` (90 loopback/offline checks, no PS4 needed) |
 
 ### Original-cache-dependent verifiers (skip if the cache is absent)
 

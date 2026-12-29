@@ -265,9 +265,8 @@ per-fragment payload roots (including `C:/dgps4-cache` remapping under
 rebuild into a temp directory to prove determinism (`--check-determinism`):
 
 ```powershell
-# With x01/x04/x05 staged in an overlay until their branches merge
+# x01/x04/x05 are merged; --fragment-overlay remains optional for old reference inputs
 python tools\assets\build_game_bundle.py `
-  --fragment-overlay C:\dgps4-cache\analysis\x12_overlay\repo `
   --video-variant uniform720 --check-determinism `
   --out C:\dgps4-cache\x12_bundle\uniform720 --clean --json
 
@@ -276,4 +275,6 @@ python tests\assets\test_build_game_bundle.py -v
 
 Design, registry, budget/variant rules, verification and flags are documented
 in [`docs/ps4/bundle_build.md`](../../docs/ps4/bundle_build.md). The committed
-metadata copy of the reference build is in `analysis/bundle/`.
+metadata copy of the reference build is in `analysis/bundle/`; see
+[`docs/project_status.md`](../../docs/project_status.md) section 2.2 for the
+`x10`/`x11` lock-vs-tree hash discrepancies found by `q07`.

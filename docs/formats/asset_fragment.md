@@ -1,25 +1,35 @@
 # Asset fragment schema `dg.asset-fragment/1`
 
-Status: implemented by `tools/assets/build_manifest.py` (task `e11`). Converters
-(`e01` textures, `e02` fonts, `e03` audio, `e04` video, `e06` shaders, `e07`
-localization, `e08` gameplay data, `x08` models via
-`tools/assets/convert_models.py`) emit one fragment JSON each; the manifest
-builder merges them into a single validated `dg.asset-manifest/1` manifest and
-builds the `.dgpack` bundles.
+Status: implemented by `tools/assets/build_manifest.py` (task `e11`). Every
+converter emits one `dg.asset-fragment/1` document; the manifest builder merges
+them into a single validated `dg.asset-manifest/1` manifest and builds the
+`.dgpack` packs. The wave3 fragment registry is `x01`-`x11` (textures, audio,
+fonts, localization, gameplay, story, UI layouts, models/materials, flipbooks,
+video, config); `x13` adds a separate pre-baked font-atlas extra fragment. The
+`x12` orchestrator `tools/assets/build_game_bundle.py` drives the whole
+registry plus verification, budget reporting and determinism checks - see
+`docs/ps4/bundle_build.md` and the committed reference metadata in
+`analysis/bundle/`.
 
 Related specifications:
 
 - `docs/ps4/asset_manifest.schema.json` — final manifest schema and type-specific `meta` shapes.
 - `docs/ps4/asset_pipeline.md` — pack sizing (§3.2), alignment (§8), compression (§6), budgets (§9).
+- `docs/ps4/bundle_build.md` — full wave3 bundle orchestrator (`build_game_bundle.py`, `x12`), fragment registry, budget/video variants and verification.
 - `docs/formats/dgpack.md` — canonical `.dgpack` v1.0 container format.
+- `docs/ui/font_atlas.md` - `x13` pre-baked font atlas and its extra fragment.
+- [`analysis/bundle/README.md`](../../analysis/bundle/README.md) - committed metadata for the reference `game-bundle-v1` build (10 packs, 2,633 entries). [`docs/project_status.md`](../project_status.md) records the `x10`/`x11` lock-vs-tree hash discrepancies found by `q07`.
 
 ## 1. Workflow
 
 ```text
-converter (e01/e02/e03/e04/e06/e07/e08/x08)
+converter (x01 textures, x02 audio, x03 fonts, x04 localization, x05 gameplay,
+           x06 story, x07 UI layouts, x08 models, x09 flipbooks, x10 video,
+           x11 config, x13 font atlas; earlier e01-e08 pipeline)
    -> converted payload files on disk (never game originals)
    -> <name>_fragment.json  (dg.asset-fragment/1, one per converter)
-tools/assets/build_manifest.py
+tools/assets/build_manifest.py            (fragments -> manifest + packs)
+   or tools/assets/build_game_bundle.py   (x12 registry orchestrator)
    -> merges/dedupes, validates, plans packs, runs tools/assets/dgpack.py pack
    -> <assets-root>/packs/<id>.dgpack
    -> <assets-root>/<path>            (loose video only)
@@ -36,7 +46,7 @@ all physical layout so the result is deterministic and validator-clean.
 ```json
 {
   "schema": "dg.asset-fragment/1",
-  "producer": "e03-audio/1.0",
+  "producer": "x02-convert-audio/1.0",
   "source_root": "../converted",
   "generated_utc": "2026-12-29T00:00:00Z",
   "notes": "optional free-form comment",
@@ -308,17 +318,28 @@ python tools\assets\build_manifest.py `
   --fragment <your_fragment.json> `
   --out $env:TEMP\dg_frag_check\manifest.json --verify --json
 
-# 2. Combined build once all fragments exist (order does not matter)
+# 2. Combined wave3 build (order does not matter; canonical orchestrator)
+python tools\assets\build_game_bundle.py --video-variant uniform720 `
+  --out build\assets\bundle_uniform720 --clean --check-determinism --json
+
+# Equivalent direct manifest build over the x01-x11 fragments
 python tools\assets\build_manifest.py `
   --fragment analysis\textures\texture_fragment.json `
-  --fragment analysis\fonts\font_fragment.json `
   --fragment analysis\audio\audio_fragment.json `
-  --fragment analysis\video\video_fragment.json `
-  --fragment analysis\shaders\shader_fragment.json `
+  --fragment analysis\fonts\font_fragment.json `
   --fragment analysis\localization\localization_fragment.json `
   --fragment analysis\gameplay\gameplay_fragment.json `
+  --fragment analysis\gameplay\story_fragment.json `
+  --fragment analysis\ui\ui_fragment.json `
   --fragment analysis\models\model_fragment.json `
+  --fragment analysis\flipbooks\flipbook_fragment.json `
+  --fragment analysis\video\video_fragment_uniform720.json `
+  --fragment analysis\config\config_fragment.json `
   --out build\assets\manifest.json --build-id local-dev --verify
+# Optional extra fragment (not part of the x01-x11 registry):
+#   --fragment analysis\fonts\font_atlas_fragment.json  (x13)
+# Optional show shader fragment (only if emitted):
+#   analysis\shaders\shader_fragment.json
 
 # 3. Re-verify an existing asset tree without rebuilding
 python tools\assets\build_manifest.py --manifest build\assets\manifest.json --verify
@@ -327,13 +348,18 @@ python tools\ps4\validate_asset_manifest.py build\assets\manifest.json --root bu
 
 | Owner | Recommended fragment | Entry guidance |
 | --- | --- | --- |
-| `e01` textures | `analysis/textures/texture_fragment.json` | `type: "texture"`, `format: "bc7"`/`"bc5"`/`"bc4"`/`"bc1"`/`"rgba8"`, `gpu_direct: true`, default `align` 256 (explicit `4096`/`65536` accepted for tiled layouts), `meta` with real `width`/`height`/`pixel_format`/`srgb`/`mip_count`. UI textures under `textures/ui/...` (pack `ui`), gameplay under `textures/...` (pack `textures`). Use `residency: "preload"` for UI/first-screen atlases, `"ondemand"` for gameplay; do not request `codec: "zlib"` unless the payload really shrinks. Reference `shaders/...` via `deps` if needed. |
-| `e02` fonts | `analysis/fonts/font_fragment.json` | `type: "font"`, `format: "ttf"`/`"otf"`/`"atlas_bin"`, `meta` with `family`/`style`/`glyph_count`/`kind` (`truetype`/`opentype`/`atlas`). Primary UI font: `residency: "resident"`, priority <= 10 (lands in `core`, always `codec: "none"`). Optional glyph atlases: `residency: "preload"`, path `fonts/...` (pack `fonts`; `auto` picks zlib when >=10% smaller). |
-| `e03` audio | `analysis/audio/audio_fragment.json` | Short SFX: `type: "audio"`, `format: "pcm_s16le"`, `sample_format: "s16le"`, `residency: "ondemand"`, path under `audio/se/...` (pack `audio_se`, default align 256). Ensure `raw_size` matches the PCM estimate for the declared `duration_ms` (or use `sample_format: "vorbis"`/`"adpcm"`/`"at9"`/`"mp3"` for coded payloads). BGM/voice: `residency: "stream"`, `chunk_size` 4096..16777216 (typical 63488/131072), path under `audio/bgm/...` or `audio/voice/...` (packs `audio_bgm`/`audio_voice`), `codec: "none"`, `format: "ogg_vorbis"` with `sample_format: "vorbis"`, align defaults to 4096. |
-| `e04` video (optional loose fragment) | `analysis/video/video_fragment.json` | `type: "video"`, `format: "mp4"`, `storage: "loose"`, `residency: "ondemand"`, path `video/<name>.mp4` (real extension kept for the system player), `meta` with real `container`/`video_codec`/`width`/`height`/`duration_ms`(+`fps`/`has_audio`/`audio_codec`). Payload `source` points at the converted/faststart MP4; the builder stages it at `<assets-root>/video/<name>.mp4` and records `size`/`sha256`. A fragment containing only loose video is rejected because `packs[]` requires at least one pack, so combine with packed assets. |
+| `x01` textures (supersedes `e01`) | `analysis/textures/texture_fragment.json` | `type: "texture"`, `format: "bc7"`/`"bc5"`/`"bc4"`/`"bc1"`/`"rgba8"`, `gpu_direct: true`, default `align` 256 (explicit `4096`/`65536` accepted for tiled layouts), `meta` with real `width`/`height`/`pixel_format`/`srgb`/`mip_count`. UI textures under `textures/ui/...` (pack `ui`), gameplay under `textures/...` (pack `textures`). Use `residency: "preload"` for UI/first-screen atlases, `"ondemand"` for gameplay; do not request `codec: "zlib"` unless the payload really shrinks. Reference `shaders/...` via `deps` if needed. |
+| `x03` fonts (from `e02` extraction) | `analysis/fonts/font_fragment.json` | `type: "font"`, `format: "ttf"`/`"otf"`/`"atlas_bin"`, `meta` with `family`/`style`/`glyph_count`/`kind` (`truetype`/`opentype`/`atlas`). Primary UI font: `residency: "resident"`, priority <= 10 (lands in `core`, always `codec: "none"`). Optional glyph atlases: `residency: "preload"`, path `fonts/...` (pack `fonts`; `auto` picks zlib when >=10% smaller). |
+| `x02` audio (from `e03` extraction) | `analysis/audio/audio_fragment.json` | Short SFX: `type: "audio"`, `format: "pcm_s16le"`, `sample_format: "s16le"`, `residency: "ondemand"`, path under `audio/se/...` (pack `audio_se`, default align 256). Ensure `raw_size` matches the PCM estimate for the declared `duration_ms` (or use `sample_format: "vorbis"`/`"adpcm"`/`"at9"`/`"mp3"` for coded payloads). BGM/voice: `residency: "stream"`, `chunk_size` 4096..16777216 (typical 63488/131072), path under `audio/bgm/...` or `audio/voice/...` (packs `audio_bgm`/`audio_voice`), `codec: "none"`, `format: "ogg_vorbis"` with `sample_format: "vorbis"`, align defaults to 4096. |
+| `x10` video (optional loose fragment; `analysis/video/video_fragment.json` = action policy, `analysis/video/video_fragment_uniform720.json` = budget-compliant uniform 720p) | `analysis/video/video_fragment_uniform720.json` | `type: "video"`, `format: "mp4"`, `storage: "loose"`, `residency: "ondemand"`, path `video/<name>.mp4` (real extension kept for the system player), `meta` with real `container`/`video_codec`/`width`/`height`/`duration_ms`(+`fps`/`has_audio`/`audio_codec`). Payload `source` points at the converted/faststart MP4; the builder stages it at `<assets-root>/video/<name>.mp4` and records `size`/`sha256`. A fragment containing only loose video is rejected because `packs[]` requires at least one pack, so combine with packed assets. |
 | `e07` extracts + `x04` compiled localization | `analysis/localization/localization_fragment.json` | e07's raw extracts live under `analysis/text/extracted/` (long JSON, canonical dg-loc JSON, wide CSV, aggregates/audit) and the brief's `analysis/localization/` source path referred to that output set. x04 emits the runtime fragment: `type: "data"`, `format: "json"`, `meta` `{dataset: "localization", encoding: "utf-8", schema: "dg-loc/1"}` (dataset must match `^[a-z0-9][a-z0-9._-]*$`), path `data/localization/strings`, source `data/localization/localization.json` (1,489,004 B, sha256 `ce6fbc26cec84b8ef32354f1510d23ee1ea0721ac9ffd322e95cd1050abfd854`), `residency: "preload"`, priority 60. Default `codec: "auto"` emits `zlib` automatically when JSON shrinks >=10% (verified in the `data` pack: 477,535 B, 1 zlib entry); `resident` is not allowed to use zlib. Earlier e07 notes suggested `dataset: "loc_ui_strings"` / `schema: "loc.v1"` at `data/loc/<name>`; x04's brief fixes `dataset: "localization"` for the compiled runtime bundle (see `docs/formats/localization_bundle.md`). |
-| `e08` gameplay data | `analysis/gameplay/gameplay_fragment.json` | `type: "data"` for JSON tables (`format: "json"`, `meta` `{dataset, encoding: "utf-8", schema}`): boot config `residency: "resident"`, priority 0-10 (pack `core`, stored); gameplay tables `residency: "preload"`, priority 20-60 (pack `data`, auto zlib when >=10% smaller). Use `type: "raw"` + `meta: {category: ...}` only for opaque binary blobs (pack `misc`). |
-| `e06` shaders (if emitted) | `analysis/shaders/shader_fragment.json` | `type: "shader"`, `format: "gnm_fetch_bin"`, `meta: {stage: "fetch"|"vertex"|"fragment"|"compute", dialect: "gnm-fetch-v1"}`, `residency: "resident"` for boot shaders (pack `core`; non-resident shaders go to `shaders`). |
+| `x05` gameplay data (from `e08` extraction) | `analysis/gameplay/gameplay_fragment.json` | `type: "data"` for JSON tables (`format: "json"`, `meta` `{dataset, encoding: "utf-8", schema}`): boot config `residency: "resident"`, priority 0-10 (pack `core`, stored); gameplay tables `residency: "preload"`, priority 20-60 (pack `data`, auto zlib when >=10% smaller). Use `type: "raw"` + `meta: {category: ...}` only for opaque binary blobs (pack `misc`). |
+| `x06` story | `analysis/gameplay/story_fragment.json` | 2 `data` entries (`format: "json"`) compiled by `tools/assets/compile_story.py` from the 126 decoded EventScripts: the story bundle (`data/story/scripts`, schema `dgps4.story_bundle/1`) and sidecar index (`data/story/index`, schema `dgps4.story_index/1`), both `residency: "preload"` (pack `data`); see [docs/gameplay/story_bundle.md](../gameplay/story_bundle.md). |
+| `x07` UI layouts | `analysis/ui/ui_fragment.json` | 1 `data` entry (`format: "json"`) compiled by `tools/assets/compile_ui_layouts.py` from the 101 committed layout packages; preload in the `data` pack (see `docs/formats/ui_runtime_bundle.md`). |
+| `x09` flipbooks | `analysis/flipbooks/flipbook_fragment.json` | 152 entries from 74 e05 Paper2D flipbooks: 77 RGBA8 atlas pages as `type: "texture"` plus per-clip `dg.anim-flipbook/1` JSON descriptors and preload index as `data`; payloads stay in cache (see `docs/formats/flipbook_animation.md`). |
+| `x11` config | `analysis/config/config_fragment.json` | 5 `data` JSON entries (`format: "json"`): `input_map`, `audio_cues`, `boot_config`, `save_schema`, `replay_version` under `data/config/...`; 3 resident / 1 preload / 1 ondemand (see `docs/formats/config_data.md`). |
+| `x13` font atlas (extra fragment, not in x01-x11 registry) | `analysis/fonts/font_atlas_fragment.json` | 47 pre-baked R8 glyph atlas pages (`type: "texture"`, 1 MiB each in cache) plus 1 `data` manifest (`dg.font-atlas/1` metrics); built by `tools/assets/bake_font_atlas.py`; pass with `--extra-fragment` or `--fragment` (see `docs/ui/font_atlas.md`). |
+| `e06` shaders (if emitted) | `analysis/shaders/shader_fragment.json` | `type: "shader"`, `format: "gnm_fetch_bin"`, `meta: {stage: "fetch"|"vertex"|"fragment"|"compute", dialect: "gnm-fetch-v1"}`, `residency: "resident"` for boot shaders (pack `core`; non-resident shaders go to `shaders`). No shader fragment was emitted in the wave3 tree (`e09` produced the rendering inventory/analysis only) and none is part of the committed x01-x11 reference bundle. |
 | `x08` models/materials | `analysis/models/model_fragment.json` | 89 e05 static-mesh GLBs: `type: "raw"`, `format: "glb"`, `meta: {category: "model_glb"}`, path `models/static/<slug>`, `codec: "none"`, residency `ondemand`, priority 160 (pack `misc`); `deps` list their resolved game-material entries. 263 normalized material JSONs: `type: "data"`, `format: "json"`, `meta: {dataset: "model_material", encoding: "utf-8", schema: "dgps4.material.v1"}`, path `data/models/materials/<slug>`, `codec: "auto"`, residency `ondemand`, priority 180 (pack `data`). Material index (`data/models/materials/index`, dataset `model_materials_index`) and catalog (`data/models/catalog`, dataset `model_catalog`) are `residency: "preload"`, priority 120/110. Current d04/s06 runtime is 2D-only, so models/materials are staged and validated for a future 3D renderer (see `runtime_scope` in the catalog). Payloads live in `C:\dgps4-cache\analysis\models\runtime` (never committed); regenerate with `python tools\assets\convert_models.py`. |
 
 ## 12. Tests and reference fixture

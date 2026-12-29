@@ -115,7 +115,8 @@ is a verification failure (exit 1).
 
 The committed metadata copy under `analysis/bundle/` is the reference build
 produced with the default `build_id=game-bundle-v1` and
-`generated_utc=2026-01-01T00:00:00Z`:
+`generated_utc=2026-01-01T00:00:00Z`. It was built before `x01`/`x04`/`x05`
+were merged into `main`, using an overlay for those three fragments:
 
 ```powershell
 python tools\assets\build_game_bundle.py `
@@ -155,10 +156,30 @@ python tools\assets\build_game_bundle.py `
 The x01/x04/x05 fragments in the overlay were taken verbatim from the
 completed task branches `agent-39/x01`, `agent-42/x04`, and `agent-26/x05`
 (their committed fragment sha256 values match `bundle_lock.json` exactly).
-`--fragment-overlay` (and the overlay payload copies for x04/x05) can be
-dropped once those branches are merged into `main`; a fresh
-`budget_report.json` will then show `resolution: repo` instead of `overlay`
-for those rows (the lock/manifest hashes are unaffected).
+All three branches are now merged into `main`, so new builds resolve them
+from the repository and a fresh `budget_report.json` records
+`resolution: repo` for those rows instead of `overlay` (the committed
+`budget_report.json` still records `overlay`).
+
+**Lock-vs-tree drift on current `main` (`q07`):** `x01`-`x09` fragment
+hashes match `bundle_lock.json`; two entries do not:
+
+- `x10`: the lock records 60,170 bytes / sha256
+  `7feb5f9410ec2d4902cef6bd00dc90c6f490ec56715912bfe8fc6ad6540f3f32`, which
+  is exactly the CRLF-transcoded form of the current LF
+  `analysis/video/video_fragment_uniform720.json` (58,122 bytes / sha256
+  `326d39c7ac0981c70796d58eaac8172d4ac6044018c3a246dbee39a222308972`; same
+  content, line-ending artifact).
+- `x11`: the lock records sha256
+  `b1655f489a84e6f487a9ac3ec8bd10e785208531e45eeff5046c1542a435d60b`
+  (2,993 bytes, matching the fragment as first committed by `x11`); `b18`
+  (`91a5edb`) later updated `data/config/input_map.json` and
+  `analysis/config/config_fragment.json`, whose current sha256 is
+  `b00a5094386e998c961874311018a3cb2f244a5cb4fd3c5a6eaf1d8ae7dd8dd8`.
+
+Because of those two entries, do not cite the committed lock as a byte-exact
+fingerprint of the current tree until they are reconciled. Full details are in
+[`../project_status.md`](../project_status.md) section 2.2.
 
 ## Verification performed
 
@@ -210,23 +231,23 @@ and `analysis/video/video_fragment_uniform720.json` live in git.
 
 ## Usage
 
-Full compliant reference build on a Windows fleet host (payload roots staged
-under `C:\dgps4-cache\analysis\`, overlay holding the x01/x04/x05 fragments and
-x04/x05 `data/` payloads):
+Full compliant build on a Windows fleet host (payload roots staged under
+`C:\dgps4-cache\analysis\`; `x01`/`x04`/`x05` now resolve from the repo, so no
+overlay is needed):
 
 ```powershell
 python tools\assets\build_game_bundle.py `
-  --fragment-overlay C:\dgps4-cache\analysis\x12_overlay\repo `
   --video-variant uniform720 `
   --out build\assets\bundle_uniform720 `
   --clean --check-determinism --json
 ```
 
-`--fragment-overlay` is only needed while `x01`/`x04`/`x05` fragments are not
-yet on `main`; once merged it can be dropped. Omit `--build-id` /
-`--generated-utc` (as above) to reproduce the committed reference metadata
-hashes (`game-bundle-v1` / `2026-01-01T00:00:00Z`); pass them to label a new
-release candidate. Other useful invocations:
+`--fragment-overlay` remains available for reproducing an older reference
+build from pre-merge fragments. Omit `--build-id` / `--generated-utc` (as
+above) to use the reference IDs (`game-bundle-v1` / `2026-01-01T00:00:00Z`);
+pass them to label a new release candidate. Note the x10/x11 lock-vs-tree drift
+above: a fresh current-tree build will not reproduce the committed lock/manifest
+byte-for-byte until those two fragments are reconciled. Other useful invocations:
 
 ```powershell
 # Action-policy video variant, measuring the budget overage

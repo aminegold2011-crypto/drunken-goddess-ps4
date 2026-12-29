@@ -4,6 +4,14 @@ Status: **stable, implemented** (task `d03`). Canonical specification for the
 runtime asset container consumed by the C++ reader in `src/assets/` and produced
 by the Python packer in `tools/assets/dgpack.py`.
 
+Pipeline cross-references: converters emit `dg.asset-fragment/1` documents
+([asset_fragment.md](asset_fragment.md)), `tools/assets/build_manifest.py`
+turns them into `manifest.json` plus these `.dgpack` packs, and
+`tools/assets/build_game_bundle.py` (`x12`, [docs/ps4/bundle_build.md](../ps4/bundle_build.md))
+orchestrates the full `x01`-`x11` bundle. The committed reference metadata
+(10 packs / 2,548 packed entries / 2,424,889,454 pack bytes) is in
+[`analysis/bundle/README.md`](../../analysis/bundle/README.md).
+
 ## 1. Overview
 
 A `.dgpack` file is a deterministic, little-endian container for **converted**
@@ -534,7 +542,10 @@ to OFF; pass `-DDGPACK_BUILD_TESTS=ON` to enable them. CTest runs:
   rejection without crashes.
 - **Tooling:** `tools/assets/dgpack.py` can be reused by conversion tasks to
   build packs from manifests (with manifest paths aligned to the pipeline
-  naming conventions) and by CI to `verify` packs.
+  naming conventions) and by CI to `verify` packs. Full-bundle assembly and
+  validation use `tools/assets/build_manifest.py`, `tools/assets/build_game_bundle.py`,
+  `tools/assets/check_asset_pipeline.py` and `tools/ps4/validate_asset_manifest.py`
+  (see [docs/ps4/bundle_build.md](../ps4/bundle_build.md)).
 
 ## 10. Versioning
 

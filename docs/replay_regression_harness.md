@@ -239,5 +239,6 @@ tests without the root project.
 * Golden hashes lock deterministic behavior of the host runtime modules, not
   original-game visual/audio parity and not PS4 device execution.
 * The r11 shell hook is covered by host tests with a placeholder machine;
-  end-to-end shell integration is validated when r11 lands and links
-  `dg_replay`.
+  the merged r11 host shell (`dg_runtime`, commit `a9d0fe5`) links `dg_replay`
+  and wires `ShellReplayAdapter` into `--verify-replay-golden` (see
+  `reports/tasks/r11.md`).

@@ -467,6 +467,14 @@ def check_markdown_reports(ctx: Context) -> CheckResult:
     return CheckResult("PASS", detail, elapsed)
 
 
+def check_docs_links(ctx: Context) -> CheckResult:
+    return _cmd_check(
+        ctx,
+        ["tools/ci/validate_docs_links.py", "--root", str(ctx.root)],
+        detail_fn=lambda out: _clip(_last_line(out)) or "docs links valid",
+    )
+
+
 def check_workflow_validator(ctx: Context) -> CheckResult:
     if importlib.util.find_spec("yaml") is None:
         return CheckResult(
@@ -1231,6 +1239,7 @@ def build_checks() -> List[Check]:
         Check("py-compile", "static", "py_compile all repository Python files", check_py_compile),
         Check("json-files", "static", "Parse committed JSON and JSONL files", check_json_files),
         Check("markdown-reports", "static", "Markdown report gate (headings, bytes, unchecked boxes)", check_markdown_reports),
+        Check("docs-links", "static", "Validate relative Markdown links in repository docs/reports", check_docs_links),
         Check("workflow-validator", "static", "Validate build-ps4.yml workflow invariants", check_workflow_validator),
         Check("ps-scripts-pwsh", "windows", "Parse fleet PowerShell scripts with pwsh 7 + agent-kit/board checks", check_ps_pwsh),
         Check("ps-scripts-winps51", "windows", "Parse fleet PowerShell scripts with Windows PowerShell 5.1", check_ps_winps51),

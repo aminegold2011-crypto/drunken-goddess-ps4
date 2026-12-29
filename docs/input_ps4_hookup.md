@@ -12,8 +12,9 @@ same translation unit against `tests/input/fake_orbis/orbis/Pad.h` +
 `tests/input/fake_sce_pad.cpp`. PS4-target compilation of all `src/input/*.cpp` against the
 OpenOrbis v0.5.4 sysroot, an Orbis CMake probe (`ps4_input.cpp` selected, `-DDG_INPUT_PS4_SCE_PAD=1`,
 `ScePad` linked) and a link-only ELF smoke test were verified on this host with clang/LLD
-20.1.8 (details in `reports/tasks/s04.md`). Full game/runtime PS4 linking and on-console
-hardware checks remain pending (no console attached).
+20.1.8 (details in `reports/tasks/s04.md`). Root CMake integration (`i01`) and the PS4
+runtime entry (`s12`, `Ps4RuntimePorts`) now compile and link the input library into the PS4
+ELF; on-console hardware checks remain pending (no console attached).
 
 ## 1. Design boundary
 
@@ -266,10 +267,11 @@ Verified PS4-target build checks (host cross-compile, see `reports/tasks/s04.md`
 - `-D_GNU_SOURCE` is required with the v0.5.4 libc++ headers under strict `-std=c++17`;
   root toolchain/build wiring must provide it (see `reports/tasks/s04.md` issue 1).
 
-Pending PS4 integration/hardware checks:
+PS4 integration status and pending hardware checks:
 
-- Wire `src/input` into the root PS4 build (`src/CMakeLists.txt` does not yet call
-  `add_subdirectory(input)`), link the full runtime ELF, and run under the PS4 CI workflow.
+- Root CMake integration (`i01`) and the `s12` PS4 runtime entry (`Ps4RuntimePorts`)
+  now compile and link `src/input` into `drunken_goddess.elf`. On-console execution
+  and the PS4 CI workflow run remain pending.
 - Confirm `OrbisPadData` ABI/layout and `state.connected` semantics on firmware.
 - Verify whether `scePadReadState` fills analog sticks/triggers; if not, set
   `Ps4BackendConfig::read_api = Ps4PadReadApi::Read` (or `set_read_api`).
@@ -312,4 +314,4 @@ Pending PS4 integration/hardware checks:
 | Action-set switching / disconnect release | Confirmed by host tests | `Ps4Session.*` tests |
 | NIDs for `libScePad` | Confirmed vs shadPS4 (89/89) + fpPS4 (11/11) | `tools/input/verify_ps4_pad_nids.py`, `test_ps4_pad_nids.py` |
 | VDF preset bindings for DualShock 4 | Confirmed from original `ps4_controller.vdf` | `data/input/steaminput_manifest.json`, c07 JSON, 25 canonical bindings |
-| Full PS4 runtime link + on-console hardware behavior | **Pending** | compile, Orbis CMake probe and link-only ELF smoke done with host clang/LLD 20.1.8; no console attached and root `src/CMakeLists.txt` wiring not yet done (checklist above) |
+| Full PS4 runtime link + on-console hardware behavior | **Partly confirmed / hardware PENDING** | compile, Orbis CMake probe and link-only ELF smoke done with host clang/LLD 20.1.8; `i01` root wiring + `s12` PS4 entry link the input backend into `drunken_goddess.elf`; no console attached (physical mapping/deadzone checks PENDING) |

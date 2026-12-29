@@ -1,6 +1,6 @@
 # PS4 runtime constraints and port architecture baselines (task c05)
 
-Target: clean-room PS4 port of **Drunken Goddess Reflux** (original Windows UE 5.5.x build,
+Target: clean-room PS4 port of **Drunken Goddess Reflux** (original Windows UE 5.8 build,
 `PUKEY_GODDESS_SHOT_TRICK`). This document records the platform constraints that shape the
 runtime, the media/memory/CPU/IO budgets we design against, and the rules the clean-room C++
 runtime must follow. It does not choose the final renderer backend by itself; task `c06` owns the

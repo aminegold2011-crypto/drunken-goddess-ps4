@@ -578,7 +578,7 @@ the shared `upload_artifacts`.
 
 | Mode | Input | What it does |
 | --- | --- | --- |
-| `fixture` (default) | App target `drunken_goddess` built with `cmake/toolchains/ps4.cmake` (or `PS4_ELF` / `PS4_EBOOT`), synthetic bundle auto-generated into scratch. | Full validation → staging → GP4 → PKG → `pkg_validate` → `pkg_extract` hash comparison → checksums. Used by CI while the final `s12` ELF and the real ~2.5 GiB bundle payloads are unavailable on `main`. |
+| `fixture` (default) | App target `drunken_goddess` built with `cmake/toolchains/ps4.cmake` (or `PS4_ELF` / `PS4_EBOOT`), synthetic bundle auto-generated into scratch. | Full validation → staging → GP4 → PKG → `pkg_validate` → `pkg_extract` hash comparison → checksums. Used by CI as a deterministic packaging harness; the `s12` ELF is now on `main`, while the real ~2.5 GiB bundle payloads remain uncommitted. |
 | `full` | `PS4_BUNDLE_DIR=<x12 bundle dir>` + app target/ELF/eboot. | Same code path, but validates the real bundle: `validate_asset_manifest.py --verify-payloads`, explicit loose payload SHA-256 checks, `bundle_lock.json` packs/loose/totals consistency, 2.5 GiB budget, and by default exact match against the pinned `analysis/bundle` reference hashes/counts (`--reference-dir` is verified against those pins). `PS4_ALLOW_NONREFERENCE_BUNDLE=1` accepts another valid bundle (used for smoke-testing with the fixture bundle). |
 | dry-run | `PS4_PACKAGE_DRY_RUN=1` (or `package_full.py --dry-run`) with either mode. | Builds/validates app inputs and bundle (schema/payloads/budget/reference), verifies every planned bundle asset source exists and matches its recorded size, and writes `package-report.json` with the planned asset records and app input state (`fself=would-run-create-fself` when only the ELF is supplied); creates no staging tree, PKG, GP4 or extraction. |
 
@@ -607,7 +607,7 @@ Staging tree (`work-dir/stage`, removed or kept only in scratch; `--keep-extract
 
 Fixture staging: 17 files / 1,706,223 bytes (11 asset files = 26,266 bytes, 11 hardlinks, 0 copies). Full mode
 would stage 1 manifest + 10 packs + 85 loose videos + eboot + 3 modules = 100 inner-PFS files plus the two PKG
-header entries (expected from `analysis/bundle/manifest.json`; not executed here because payloads/s12 are absent).
+header entries (expected from `analysis/bundle/manifest.json`; not executed here because the ~2.5 GiB payloads are not committed/staged, though the `s12` ELF is now on `main`).
 
 Checks enforced for a real (non-dry-run) build:
 
@@ -729,10 +729,12 @@ Additional runs:
   input ELF path differs even with identical content (observed with a copied ELF). `create-gp4`/PkgTool also
   embed the current local/UTC timestamps (`volume_ts`, `PUBTOOLINFO c_date`), so the PKG, `pkg.gp4`, logs and
   `SHA256SUMS.txt` are **not** byte-reproducible across builds/days; always record the timestamp and hash together.
-- Not yet executed: real `x12` payload bundle + final `s12` app ELF packaging (payloads ~2.5 GiB and `C:\dgps4-cache`
-  are absent on this agent; `s12` was still in progress). The Linux `ps4-full-package` CI job was added and
-  statically validated (`scripts/ps4/ci/validate-workflow.py`: 0 errors) but has not run on GitHub Actions from
-  this Windows agent. Next full-path command once the bundle directory and ELF exist:
+- Not yet executed: packaging the real `x12` payload bundle with the `s12` app ELF. The `s12` runtime entry
+  ELF is now merged (`docs/ps4/runtime_entry.md`, `reports/tasks/s12.md`), but the ~2.5 GiB bundle payloads and
+  `C:\dgps4-cache` are uncommitted/absent on this agent (and the committed `analysis/bundle` metadata has the
+  x10/x11 lock drift noted in `docs/project_status.md` section 2.2). The Linux `ps4-full-package` CI job was
+  added and statically validated (`scripts/ps4/ci/validate-workflow.py`: 0 errors) but has not run on GitHub
+  Actions from this Windows agent. Next full-path command once the bundle directory and ELF are staged:
   `PS4_PACKAGE_MODE=full PS4_BUNDLE_DIR=<x12-bundle> bash scripts/ps4/ci/build-ps4-full-package.sh`
   (expected inner-PFS count 100 files, 2,633 manifest entries, 10 packs, 85 loose files; default metadata
   `DGOD00001` / `IV0000-DGOD00001_00-DRUNKENGODDESS00`).

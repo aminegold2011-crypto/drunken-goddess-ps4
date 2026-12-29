@@ -8,7 +8,7 @@ artifact is `analysis/input/ps4_mapping.json`, generated and validated by
 `tools/input/ps4_mapping.py` (which reuses the deterministic VDF parser from
 `tools/input/extract_steaminput_manifest.py`).
 
-Target: clean-room PS4 port of **Drunken Goddess Reflux** (original Windows UE 5.5.x build,
+Target: clean-room PS4 port of **Drunken Goddess Reflux** (original Windows UE 5.8 build,
 `PUKEY_GODDESS_SHOT_TRICK`). Nothing here is derived from the iOS port; everything is either
 read from the original PC release in the local cache, read from public OpenOrbis `v0.5.4`
 sources, or labelled as a clean-room design default.

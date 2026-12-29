@@ -1,7 +1,7 @@
 # PS4 audio backend approach and mixer plan (c10)
 
 - **Task:** `c10` — PS4 audio backend approach and mixer plan (owner agent-29)
-- **Status:** research + design complete; no PS4 hardware execution yet (`c12`), runtime implementation owned by `d06`/`c03`
+- **Status:** research + design complete; runtime implemented in `src/audio` (`d06`/`c03`, PS4 runtime `s11`) and wired into the PS4 entry by `s12` (`Ps4RuntimePorts`); on-console execution and tone tests still pending (`c12`)
 - **Target:** 48 kHz stereo mixer with streaming BGM, SFX voice pool, voice lines, and Master/BGM/SE/Voice volume categories
 - **Evidence labels used in this document:**
   - **[CONFIRMED]** observed directly in public headers, samples, release artifacts, or the original game cache (paths/hashes/commands given).

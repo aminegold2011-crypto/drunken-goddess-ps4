@@ -96,8 +96,11 @@ The fake PKG is unsigned homebrew built with LibOrbisPkg's public fake keyset; i
 requires a homebrew enabler (GoldHEN). Golden GNm first-light driver `dg_ps4_firstlight.elf`
 (`src/render/ps4/ps4_firstlight_main.cpp`) is built separately and needs PSBC shader binaries
 (`clear.frag.sb`, `dg_2d.vert.sb`, `dg_2d.frag.sb` under `/app0/assets/shaders/`). PSBC `.sb`
-generation is **PENDING** (no `opengnm-psbc` build yet). The runtime `drunken_goddess` ELF
-currently runs the runtime skeleton (`src/main.cpp`), not a game boot.
+generation is **PENDING** (no `opengnm-psbc` build yet). On PS4 the `drunken_goddess` ELF is built from `src/ps4_app/ps4_entry.cpp` (`s12`):
+it drives `RuntimeFacade`/`Ps4RuntimePorts` (platform, persistence, assets,
+renderer, audio, input, video, telemetry) and emits all six startup milestones.
+The host `drunken_goddess` target (`src/main.cpp`) remains the 3-milestone
+skeleton, not a game boot.
 
 ### 2.3 Telemetry grammar and budgets (PUBLIC / repo contract)
 
@@ -149,12 +152,12 @@ requires `process_start`, `platform_ready`, `startup_complete`.
 
 | Area | Repo status (offline) | On-console status |
 | --- | --- | --- |
-| Boot/telemetry skeleton | `drunken_goddess` emits 3 milestones; `dg_telemetry_demo` emits all 6 + fatal demo; host CTests exist | **PENDING**: install PKG, run on console, capture Klog/telemetry.log |
+| Boot/telemetry skeleton | PS4 `drunken_goddess` entry (`s12`) emits all 6 milestones via `RuntimeFacade`/`AppTelemetry`; host `src/main.cpp` emits 3; `dg_headless_loop` and `dg_telemetry_demo` emit all 6 (demo includes fatal); host CTests exist | **PENDING**: install PKG, run on console, capture Klog/telemetry.log |
 | GNM first-light | `dg_ps4_firstlight` host-built/linked (`reports/tasks/s06.md`); SPIR-V compile passes; PSBC `.sb` binaries not generated; exit 0/2/3; prints `first-light: RESULT PASS` | **PENDING**: build PSBC shaders, run `dg_ps4_firstlight` on console, capture frame |
 | UI 2D render/text | Host implementations/tests (`docs/architecture/ui_text.md`, d04/d05) | **PENDING**: device UI harness/wiring + marker/capture |
-| Audio (PS4 `sceAudioOut`) | `Ps4AudioRuntime`/`Ps4AudioOutBackend` compiled/linked host smoke (`reports/tasks/s11.md`); verification steps in `docs/audio/ps4_audio_runtime.md` | **PENDING**: wire into PS4 ELF, run 48 kHz stereo tone tests |
-| Video (FFmpeg + `sceVideoOut`) | Host backend building blocks (`docs/ps4/video_backend.md`); needs real Orbis FFmpeg build and integration | **PENDING**: section 7 checklist in `video_backend.md` |
-| DualShock 4 input | Host tests + OpenOrbis compile/link smoke (`docs/input_ps4_hookup.md`); root CMake wiring pending | **PENDING**: wire into PS4 ELF, physical mapping/deadzone test |
+| Audio (PS4 `sceAudioOut`) | `Ps4AudioRuntime`/`Ps4AudioOutBackend` host smoke and PS4 cross-build (`reports/tasks/s11.md`); PS4 entry opens/starts `Ps4AudioRuntime` via `Ps4RuntimePorts` (`s12`); verification steps in `docs/audio/ps4_audio_runtime.md` | **PENDING**: run 48 kHz stereo tone tests on console |
+| Video (FFmpeg + `sceVideoOut`) | Host backend building blocks (`docs/ps4/video_backend.md`); `s12` creates `VideoService` and optional `Ps4VideoOutUploader` via `Ps4RuntimePorts` when `DG_VIDEO_PS4_ORBIS=ON`; unified presenter/bridge/GNM flip-queue integration delivered by `s10` (merged in `a9d0fe5`, `docs/ps4/video_presenter.md`, `reports/tasks/s10.md`); needs real Orbis FFmpeg build and PS4 cross-compile/console run | **PENDING**: section 7 checklist in `video_backend.md` |
+| DualShock 4 input | Host tests + OpenOrbis compile/link smoke (`docs/input_ps4_hookup.md`); `src/input` integrated in root CMake (`i01`); PS4 entry creates `make_ps4_runtime_input()` via `Ps4RuntimePorts` (`s12`) | **PENDING**: physical mapping/deadzone test on console |
 | Saves | Host save store/tests; PS4 roots `/data/DGR-PS4` and legacy `/data/drunken-goddess-reflux`; `sceSaveData` mount details unknown | **PENDING**: PS4 save path round-trip/recovery test |
 | Console CLI commands | Host CTests for `--version`, `--help`, `--self-test`, `--telemetry-file`, `--no-telemetry`, `--log-file` | **PENDING**: run on console |
 | Standalone device probe (`dg_ps4_probe`) | Host offline mode + fakes + tests; PS4 device backends compiled when targeting Orbis; registered in cross-compile matrix (s15); `probe_run.py` offline/plan/parse/ingest/selftest | **PENDING**: build ELF, deploy, run `--mode device`, capture Klog + screenshot |
@@ -431,21 +434,22 @@ missing manifest).
 | `telemetry_fatal` | same telemetry file (+ optional `logs/fatal_injection.log`) | Telemetry parses; 0 FATAL records; no milestone or frame budget violations (`--strict-frames` optional); `MEMORY_TOTAL` peak <= 2496 MiB and category caps; if `fatal_injection.log` exists it contains `[FATAL] crash: FATAL message=` | FATAL record, budget/memory violation, parse error, invalid fatal-injection file | PENDING hardware |
 | `gnm_firstlight` | `logs/firstlight.log` (or any log) + `captures/gnm_firstlight.png|jpg` valid image | `first-light: RESULT PASS` and at least one `first-light: frame N presented ... rejected=0`; valid PNG/JPEG capture | `first-light: ... failed` / `stats check failed` / `RESULT FAIL`, missing marker/frame line, missing/invalid capture | PENDING (PSBC + console run) |
 | `ui_2d` | log marker + `captures/ui_2d.png|jpg` valid image | `ui_2d: RESULT PASS` + valid capture | `ui_2d: RESULT FAIL`/`ui_2d: ... failed`, missing marker or capture | PENDING harness wiring |
-| `audio` | logs/telemetry text | `open=true`, `running=true`, `sampleRate=48000`, `channels=2`, `deviceErrors=0`; no non-zero `deviceErrors`; no `audio: RESULT FAIL` | Non-zero `deviceErrors`, failure marker, any missing key | PENDING wiring + tone tests |
+| `audio` | logs/telemetry text | `open=true`, `running=true`, `sampleRate=48000`, `channels=2`, `deviceErrors=0`; no non-zero `deviceErrors`; no `audio: RESULT FAIL` | Non-zero `deviceErrors`, failure marker, any missing key | PENDING console tone tests (`s12` wires `Ps4AudioRuntime`) |
 | `video` | log marker + `captures/video*.png|jpg|mp4|webm|mkv` valid capture | `video: RESULT PASS` + valid capture | `video: RESULT FAIL`/`video: ... failed`, missing marker or valid capture | PENDING FFmpeg/VideoOut integration |
-| `pad` | logs | `pad: RESULT PASS` | `pad: RESULT FAIL`/`pad: ... failed` | PENDING wiring + physical mapping |
+| `pad` | logs | `pad: RESULT PASS` | `pad: RESULT FAIL`/`pad: ... failed` | PENDING console physical mapping (`s12` wires input) |
 | `saves` | logs | `saves: RESULT PASS` or `save: RESULT PASS` | `saves: RESULT FAIL` / `save: ... failed` | PENDING PS4 save path check |
 | `console_commands` | logs | `console_commands: RESULT PASS` | `console_commands: RESULT FAIL`/`... failed` | PENDING console run |
 | `cleanup` | logs | `cleanup: RESULT PASS` | `cleanup: RESULT FAIL`/`... failed` | PENDING after first hardware run |
 
 ### 5.1 Boot and startup criteria detail
 
-* Skeleton runtime (`src/main.cpp`) emits `process_start`, `platform_ready` (after platform init),
+* Host skeleton runtime (`src/main.cpp`) emits `process_start`, `platform_ready` (after platform init),
   app log lines (`drunken_goddess <ver> starting`, `runtime skeleton ready (no game content
-  loaded)`, `startup complete`), then `startup_complete`. Use the default `skeleton` profile.
-* Full boot profile (`--full-startup`) is for when package/boot/title/game-loop tasks call
-  `package_ready`, `title_ready` and `interactive_ready` milestones (as `dg_telemetry_demo`
-  already does); until then a full-profile run is expected to fail boot with missing milestones.
+  loaded)`, `startup complete`), then `startup_complete`. Use the default `skeleton` profile for it.
+* Full boot profile (`--full-startup`) requires all six milestones. The PS4 entry (`s12`) emits
+  all six through `RuntimeFacade`/`AppTelemetry`, and `dg_headless_loop` does the same; use
+  `--full-startup` for those builds. Console telemetry evidence and budget validation remain PENDING
+  (no hardware run yet).
 * Startup times measured against targets/hard caps in section 2.3; any `over_budget=1`/WARN or
   hard-cap exceed is a failure until budgets are re-validated on hardware and docs updated.
 * Correlate capture start/stop UTC with telemetry timestamps and ps4debug notification markers.
@@ -461,7 +465,7 @@ missing manifest).
 
 ### 5.3 Audio criteria detail (`docs/audio/ps4_audio_runtime.md`)
 
-Prerequisites: PS4 target wired to `Ps4AudioRuntime` (integration PENDING), synthetic 48 kHz
+Prerequisites: PS4 target wired to `Ps4AudioRuntime` via `Ps4RuntimePorts` (`s12`), synthetic 48 kHz
 stereo test tone (never original game audio). Console checks (PENDING):
 
 | # | Check | Expected evidence |
@@ -483,17 +487,22 @@ priority/affinity, suspend/resume/route changes, r20 integration (`docs/audio/ps
 
 ### 5.4 Video criteria detail (`docs/ps4/video_backend.md` section 7)
 
-PENDING steps before a hardware pass: real Orbis build with `DG_VIDEO_PS4_ORBIS=ON` (no host
-shim, check imports), cross-built static FFmpeg with `DG_VIDEO_ENABLE_FFMPEG=ON`, integrate
-scanned-out surface with the app render path (VideoOut opened once per user/bus), on-device 720p
-H.264 baseline/high software decode, color range (`0x80000000` word / `A8B8G8R8_SRGB`), triple
-buffer flip timing at 24/30/60 fps, audio clock sync/underrun, pause/seek/end hold, fail-closed
-paths, and wiring `Ps4VideoOutUploader` + `Ps4VideoDecodeSource` into `VideoPlayer`/app entry.
+The `s12` PS4 entry constructs `VideoService` and, when `DG_VIDEO_PS4_ORBIS=ON`, an optional
+`Ps4VideoOutUploader` through `Ps4RuntimePorts`; `s10` delivered the unified presenter/uploader/
+bridge and GNM flip queue (merged in `a9d0fe5`; report `reports/tasks/s10.md`, docs
+`docs/ps4/video_presenter.md`). PENDING steps before a hardware pass: real Orbis build with
+`DG_VIDEO_PS4_ORBIS=ON` (no host shim, check imports), cross-built static FFmpeg with
+`DG_VIDEO_ENABLE_FFMPEG=ON`, integrate the scanned-out surface with the app render path (VideoOut
+opened once per user/bus), on-device 720p H.264 baseline/high software decode, color range
+(`0x80000000` word / `A8B8G8R8_SRGB`), triple buffer flip timing at 24/30/60 fps, audio clock
+sync/underrun, pause/seek/end hold, fail-closed paths, and wiring `Ps4VideoOutUploader` +
+`Ps4VideoDecodeSource` into `VideoPlayer`/app entry as needed.
 
 ### 5.5 Pad criteria detail (`docs/input_ps4_hookup.md`)
 
-PENDING steps before a hardware pass: wire `src/input` into the root PS4 build, confirm
-`OrbisPadData` ABI/layout and `state.connected`, verify whether `scePadReadState` fills analog
+The root CMake build integrates `src/input` (`i01`) and the PS4 entry creates
+`make_ps4_runtime_input()` through `Ps4RuntimePorts` (`s12`). PENDING steps before a hardware
+pass: confirm `OrbisPadData` ABI/layout and `state.connected`, verify whether `scePadReadState` fills analog
 sticks/triggers (fallback `Ps4PadReadApi::Read` → `scePadRead(handle, &state, 1)`), resolve
 `user_id` via `sceUserServiceGetInitialUser`/foreground flow, ensure Pad module loaded before
 `scePadInit`, and verify physical mapping with a DS4: Cross→Confirm, Circle→Cancel, D-pad
@@ -621,16 +630,16 @@ hardware validation (all **PENDING**, no PS4 was contacted for q06):
 3. Install `IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg` via confirmed Package Installer route and
    launch from XMB; confirm title/icon and any loader warnings.
 4. Capture Klog/telemetry before launch, collect screenshot, pull `telemetry.log` if `<logDir>`
-   path is confirmed; run `telemetry_check.py` and `device_run.py evaluate` on the skeleton boot.
+   path is confirmed; run `telemetry_check.py` and `device_run.py evaluate` on the PS4 full-startup boot.
 5. Build PSBC shaders (`opengnm-psbc`) and package `dg_ps4_firstlight` + shaders; run on console;
    capture `first-light: RESULT PASS` and `captures/gnm_firstlight.png`; evaluate.
 6. Wire/run UI 2D device harness; record `ui_2d: RESULT PASS` + `captures/ui_2d.png`.
-7. Wire `Ps4AudioRuntime` into the PS4 ELF and run the 9 console audio checks in section 5.3;
+7. Run the 9 console audio checks in section 5.3 against the `s12`-wired `Ps4AudioRuntime`;
    record telemetry keys (`open=true running=true sampleRate=48000 channels=2 deviceErrors=0`).
 8. Complete `docs/ps4/video_backend.md` section 7 items (real Orbis FFmpeg build, VideoOut
    integration, on-device decode/color/timing/seek/fail-closed) and record `video: RESULT PASS` +
    capture.
-9. Wire `src/input` into root PS4 build, resolve user id/Pad module, verify DS4 mapping/deadzones
+9. Confirm user id/Pad module wiring in the `s12` input path, verify DS4 mapping/deadzones
    and `scePadReadState` vs `scePadRead` analog behavior; record `pad: RESULT PASS`.
 10. Run save/load round-trip + corrupt-save recovery on `/data/DGR-PS4` (and legacy path);
     record `saves: RESULT PASS`.

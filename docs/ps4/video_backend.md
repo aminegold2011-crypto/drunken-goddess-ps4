@@ -2,7 +2,12 @@
 
 Status: implemented in `src/video`, host-verified with MSVC and MinGW, OpenOrbis
 bindings syntax/compile-checked against pinned public headers with a host shim.
-Real PS4 compilation and on-device verification remain pending (section 7).
+The `s12` PS4 entry creates `VideoService` and, when `DG_VIDEO_PS4_ORBIS=ON`, an
+optional `Ps4VideoOutUploader` through `Ps4RuntimePorts`. The unified presenter,
+runtime bridge and GNM flip queue are delivered by `s10` (merged in `a9d0fe5`;
+[`video_presenter.md`](video_presenter.md), `reports/tasks/s10.md`). Real Orbis
+FFmpeg compilation, cross-compile/package and on-device verification remain
+pending (section 7).
 
 Scope: Implements the path selected by
 [`docs/ps4/video_playback.md`](video_playback.md) (task c09) on top of the
