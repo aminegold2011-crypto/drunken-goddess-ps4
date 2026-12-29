@@ -31,9 +31,9 @@ on:
         required: false
         default: RDP
       password:
-        description: Windows RDP password
+        description: Windows RDP password (falls back to the RDP_PASSWORD repository secret)
         required: false
-        default: "Dgps4Fleet!26"
+        default: ""
 
 permissions:
   contents: write
@@ -124,7 +124,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{{{ github.token }}}}
           RDP_USER: ${{{{ inputs.username }}}}
-          RDP_PASSWORD: ${{{{ inputs.password }}}}
+          RDP_PASSWORD: ${{{{ inputs.password || secrets.RDP_PASSWORD }}}}
         run: |
           pwsh -NoProfile -File project/scripts/windows-rdp/setup-rdp-user.ps1
           $user = "$env:RDP_USER".Trim()
@@ -207,7 +207,7 @@ jobs:
           GITHUB_TOKEN: ${{{{ github.token }}}}
           PROJECT_TOKEN: ${{{{ secrets.PROJECT_TOKEN }}}}
           DG_PROJECT_REPO: aminegold2011-crypto/drunken-goddess-ps4
-          RDP_PASSWORD: ${{{{ inputs.password }}}}
+          RDP_PASSWORD: ${{{{ inputs.password || secrets.RDP_PASSWORD }}}}
         run: |
           $n = [int]$env:DG_AGENT_NUMBER
           $workDir = $env:DG_WORK_DIR
@@ -227,6 +227,7 @@ jobs:
           TAILSCALE_AUTHKEY: ${{{{ secrets.TAILSCALE_AUTHKEY }}}}
           FLEET_SSH_PRIVKEY: ${{{{ secrets.FLEET_SSH_KEY }}}}
           FLEET_SSH_PUBKEY: ${{{{ secrets.FLEET_SSH_PUB }}}}
+          RDP_PASSWORD: ${{{{ inputs.password || secrets.RDP_PASSWORD }}}}
         run: pwsh -NoProfile -File project/scripts/windows-rdp/start-rdp.ps1
 '''
 

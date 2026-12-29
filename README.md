@@ -1,6 +1,6 @@
 # Drunken Goddess Reflux — fresh PS4 port
 
-Clean-room PS4 port of **Drunken Goddess Reflux** (`PUKEY_GODDESS_SHOT_TRICK`, original Windows UE 5.5.x build). This repository is built **only from the original PC release and public/open tooling**. The earlier iOS port and all of its code, reports, and artifacts are explicitly out of scope and must never be used as a source.
+Clean-room PS4 port of **Drunken Goddess Reflux** (`PUKEY_GODDESS_SHOT_TRICK`, verified original Windows UE 5.8 build; see [`docs/project_status.md`](docs/project_status.md)). This repository is built **only from the original PC release and public/open tooling**. The earlier iOS port and all of its code, reports, and artifacts are explicitly out of scope and must never be used as a source.
 
 ## Fleet layout
 
@@ -52,6 +52,7 @@ python bin\fleet-board.py stats
 - `scripts/windows-rdp/` — Windows runner setup, OpenCode install, watchdog, checkpoint helpers.
 - `.github/workflows/` — PS4 build/verification CI (Linux), plus thin caller docs.
 - `docs/` — project architecture, format notes, PS4 plans; task reports land in `reports/tasks/`.
+- `docs/project_status.md` — canonical status: verified findings, integrated work, canonical tools/formats/commands, open blockers and next tasks.
 
 ## Ground rules
 

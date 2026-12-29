@@ -4,6 +4,7 @@ $ProgressPreference = "SilentlyContinue"
 $event = Get-Content -Raw $env:GITHUB_EVENT_PATH | ConvertFrom-Json
 $rdpUser = [string]$event.inputs.username
 $rdpPass = [string]$event.inputs.password
+if ([string]::IsNullOrWhiteSpace($rdpPass)) { $rdpPass = [string]$env:RDP_PASSWORD }
 $agentRaw = [string]$event.inputs.agent
 if ([string]::IsNullOrWhiteSpace($rdpUser)) { $rdpUser = "RDP" }
 if ([string]::IsNullOrWhiteSpace($rdpPass)) { throw "RDP password input is empty." }
