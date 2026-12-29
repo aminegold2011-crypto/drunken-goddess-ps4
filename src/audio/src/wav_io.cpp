@@ -4,6 +4,10 @@
 #include <cstring>
 #include <limits>
 
+#if !defined(_WIN32)
+#include <sys/types.h>
+#endif
+
 namespace dg::audio {
 
 namespace {

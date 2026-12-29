@@ -87,10 +87,15 @@ std::vector<std::string> StateMachine::stack_names() const {
 }
 
 void StateMachine::apply_one(Transition&& transition) {
+    const std::size_t depth_before = stack_.size();
     switch (transition.kind) {
     case TransitionKind::Push: {
         if (!transition.state || stack_.size() >= config_.max_depth) {
             ++stats_.rejected_transitions;
+            if (observer_ != nullptr) {
+                observer_->on_transition(*this, TransitionKind::Push, transition.state.get(),
+                                         nullptr, depth_before, stack_.size(), true);
+            }
             return;
         }
         if (!stack_.empty()) {
@@ -98,42 +103,79 @@ void StateMachine::apply_one(Transition&& transition) {
         }
         stack_.push_back(std::move(transition.state));
         stack_.back()->on_enter(*this);
+        if (observer_ != nullptr) {
+            observer_->on_transition(*this, TransitionKind::Push, stack_.back().get(), nullptr,
+                                     depth_before, stack_.size(), false);
+        }
         return;
     }
     case TransitionKind::Pop: {
         if (stack_.empty()) {
             ++stats_.rejected_transitions;
+            if (observer_ != nullptr) {
+                observer_->on_transition(*this, TransitionKind::Pop, nullptr, nullptr,
+                                         depth_before, stack_.size(), true);
+            }
             return;
         }
-        stack_.back()->on_exit(*this);
+        State* popped = stack_.back().get();
+        popped->on_exit(*this);
+        // Keep the removed state alive until the observer has seen it while
+        // exposing the post-pop stack (top() is the resumed state again).
+        std::unique_ptr<State> removed = std::move(stack_.back());
         stack_.pop_back();
         if (!stack_.empty()) {
             stack_.back()->on_resume(*this);
+        }
+        if (observer_ != nullptr) {
+            observer_->on_transition(*this, TransitionKind::Pop, removed.get(), nullptr,
+                                     depth_before, stack_.size(), false);
         }
         return;
     }
     case TransitionKind::Replace: {
         if (!transition.state) {
             ++stats_.rejected_transitions;
+            if (observer_ != nullptr) {
+                observer_->on_transition(*this, TransitionKind::Replace, nullptr, nullptr,
+                                         depth_before, stack_.size(), true);
+            }
             return;
         }
         if (stack_.empty()) {
             // Replace on an empty stack behaves like Push.
             stack_.push_back(std::move(transition.state));
             stack_.back()->on_enter(*this);
+            if (observer_ != nullptr) {
+                observer_->on_transition(*this, TransitionKind::Replace, stack_.back().get(),
+                                         nullptr, depth_before, stack_.size(), false);
+            }
             return;
         }
         // Underlying states stay paused: no on_pause/on_resume across a replace.
-        stack_.back()->on_exit(*this);
+        State* old_top = stack_.back().get();
+        old_top->on_exit(*this);
+        std::unique_ptr<State> replaced = std::move(stack_.back());
         stack_.back() = std::move(transition.state);
         stack_.back()->on_enter(*this);
+        if (observer_ != nullptr) {
+            observer_->on_transition(*this, TransitionKind::Replace, stack_.back().get(),
+                                     replaced.get(), depth_before, stack_.size(), false);
+        }
         return;
     }
     case TransitionKind::Clear: {
         // Exit top -> bottom with no resume callbacks.
         while (!stack_.empty()) {
-            stack_.back()->on_exit(*this);
+            const std::size_t before = stack_.size();
+            State* exiting = stack_.back().get();
+            exiting->on_exit(*this);
+            std::unique_ptr<State> removed = std::move(stack_.back());
             stack_.pop_back();
+            if (observer_ != nullptr) {
+                observer_->on_transition(*this, TransitionKind::Clear, removed.get(), nullptr,
+                                         before, stack_.size(), false);
+            }
         }
         return;
     }
@@ -167,11 +209,18 @@ std::size_t StateMachine::dispatch_events_impl(std::uint32_t max_events,
 
         // Deliver top -> bottom until consumed. The stack cannot change while
         // the event bubbles because all mutation requests are deferred.
+        const State* last_state = nullptr;
+        bool consumed = false;
         for (std::size_t i = stack_.size(); i-- > 0;) {
             State* state = stack_[i].get();
+            last_state = state;
             if (state->handle_event(*this, event) == EventResult::Consumed) {
+                consumed = true;
                 break;
             }
+        }
+        if (observer_ != nullptr) {
+            observer_->on_event(*this, event, consumed, last_state);
         }
 
         // Apply transitions requested by the handler before the next event.
@@ -240,6 +289,9 @@ bool StateMachine::render(double interpolation_alpha) {
     // Bottom -> top so overlays draw on top of paused states.
     for (const auto& state : stack_) {
         state->render(*this, ctx);
+        if (observer_ != nullptr) {
+            observer_->on_render(*this, *state, ctx);
+        }
     }
     ++stats_.renders;
     return true;

@@ -8,9 +8,21 @@ The wrapper is a single stdlib-only Python 3.10+ script:
 
 - `tools/ue5/extract_original.py` — pinned tool fetcher, checksum/version reporter, package/chunk
   lister, loose-file extractor, raw IoStore chunk extractor, and Zen→legacy cooked-asset converter.
-- `tools/ue5/manifests/inventory.json` — committed small summary of packages/chunks (5,962 bytes).
+- `tools/ue5/extract_all.py` — complete verified extraction runner (task `a13`): extracts all 5,365
+  indexed IoStore files + 605 unindexed main chunks + 1 global ScriptObjects chunk (BLAKE3-160
+  verified) and all 4,633 pak entries (SHA-1 raw-stored-bytes verified), with deterministic
+  manifest/summary published under `analysis/extraction/` (see that directory's `README.md`).
+- `tools/ue5/table_probe.py` - stdlib-only DataTable/StringTable/LocalizeTextData probe over the
+  legacy extraction; writes the bounded manifest `analysis/gameplay/tables.json`.
+- `tools/ue5/manifests/inventory.json` - committed small summary of packages/chunks (5,962 bytes).
 - `tools/ue5/manifests/tools.json` — committed tool versions/checksums and original file hashes
   (5,587 bytes).
+
+Task-specific inspection tools live beside the wrapper. In particular,
+`tools/ue5/zen_inspect.py` (task `a08`) is a standalone, stdlib-only UE 5.8
+IoStore/Zen header inspector (`--summary`, `--list`, `--package`, `--container-header`,
+`--verify-all`); its verified byte layouts are documented in
+`docs/formats/zen_assets.md`.
 
 No tool binaries, originals, or extracted assets are committed. The wrapper refuses to write
 extraction output inside the git repository; outputs default to `C:\dgps4-cache\extracted\ue5`.
@@ -77,6 +89,14 @@ Global options go **before** the subcommand: `--original DIR`, `--tools-dir DIR`
 Every extraction writes `manifest.tsv` (`path<TAB>size<TAB>sha256`, sorted, UTF-8) in its output
 directory. Extraction commands refuse a non-empty output directory unless `--force` is passed, and
 always refuse output paths inside `repo/`.
+
+- `tools/ue5/extract_all.py` — complete verified extraction runner (task `a13`): extracts all 5,365
+  indexed IoStore files + 605 unindexed main chunks + 1 global ScriptObjects chunk (BLAKE3-160
+  verified) and all 4,633 pak entries (SHA-1 raw-stored-bytes verified), with deterministic
+  manifest/summary published under `analysis/extraction/` (see that directory's `README.md`).
+- `tools/ue5/table_probe.py` - stdlib-only DataTable/StringTable/LocalizeTextData probe over the
+  legacy extraction; writes the bounded manifest `analysis/gameplay/tables.json`.
+- `tools/ue5/manifests/inventory.json` - committed small summary of packages/chunks (5,962 bytes).
 
 ## Tool evaluation and pinned versions
 
