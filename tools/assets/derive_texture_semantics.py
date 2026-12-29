@@ -128,7 +128,8 @@ def main(argv: list[str] | None = None) -> int:
     doc = build_document(entries)
     payload = json.dumps(doc, ensure_ascii=True, separators=(",", ":"), sort_keys=False) + "\n"
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(payload, encoding="utf-8", newline="\n")
+    with open(args.out, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(payload)
     srgb_false = sum(1 for e in entries.values() if not e["srgb"])
     omitted = sum(1 for e in entries.values() if not e["srgb_explicit"])
     print(

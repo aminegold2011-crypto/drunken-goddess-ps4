@@ -348,6 +348,16 @@ _D05_PPM_GEN = (
     "dg_ui_text_demo --out docs/artifacts/d05_sample_text.ppm "
     "(or --backend d04 --out docs/artifacts/d05_sample_text_d04.ppm)"
 )
+_R06_PPM_REASON = (
+    "Deterministic UI extracted-screen runtime golden frame emitted by dg_ui_tests "
+    "(test r06_extracted_wb_title_renders_deterministic_golden; 960x540 P6, "
+    "1,555,215 bytes) from the committed extracted WB_Title layout dataset; "
+    "not an extracted game image."
+)
+_R06_PPM_GEN = (
+    "dg_ui_tests --out-dir <build>/ui_test_output (writes r06_title_golden.ppm); "
+    "ctest -R dg_ui_title_golden_match compares it to docs/artifacts/r06_title_golden.ppm"
+)
 _MB_SOURCE_GEN = (
     "python tools/assets/check_manifest_builder_fixtures.py --check "
     "(deterministic synthetic bytes defined in that checker, matching e11 fixtures)"
@@ -506,6 +516,13 @@ ALLOWED_FIXTURES: Dict[str, Dict[str, object]] = dict(
             2000000,
             _D05_PPM_REASON,
             _D05_PPM_GEN,
+        ),
+        _allow(
+            "docs/artifacts/r06_title_golden.ppm",
+            "02c3fce4ba0c30d4bd125fae99589c4077916077aa4f47efc2c380b8311e1745",
+            2000000,
+            _R06_PPM_REASON,
+            _R06_PPM_GEN,
         ),
         _allow(
             "tests/fixtures/manifest_builder/source/audio/bgm_title_theme.bin",
@@ -1053,6 +1070,9 @@ _IOS_QUICK_TOKENS = (
 )
 # The scanner source and its tests intentionally contain the marker literals.
 _IOS_SELF_SCAN_EXEMPT = {"tools/ci/audit_repo.py", "tools/ci/test_audit_repo.py"}
+# Vendored third-party decoder (public-domain stb_image.h): upstream comments/API
+# name its "iPhone PNG" (CgBI) handling; unrelated to the clean-room iOS port.
+_IOS_VENDOR_SCAN_EXEMPT = {"tools/assets/native/third_party/stb_image.h"}
 _IOS_POLICY_DOC_PREFIXES = (
     "docs/",
     "reports/",
@@ -1073,7 +1093,7 @@ def scan_ios_references(path: str, text: str) -> List[Tuple[str, int]]:
     ``(rule, line_number)`` pairs without echoing the full line.
     """
     posix_path = path.replace("\\", "/")
-    if posix_path in _IOS_SELF_SCAN_EXEMPT:
+    if posix_path in _IOS_SELF_SCAN_EXEMPT or posix_path in _IOS_VENDOR_SCAN_EXEMPT:
         return []
     policy_doc = posix_path.startswith(_IOS_POLICY_DOC_PREFIXES)
     hits: List[Tuple[str, int]] = []

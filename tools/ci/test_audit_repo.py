@@ -108,7 +108,7 @@ class RepoIntegrationTests(unittest.TestCase):
         current = [
             (p, e) for p, e in ar.ALLOWED_FIXTURES.items() if bool(e["current"])
         ]
-        self.assertEqual(len(current), 27)
+        self.assertEqual(len(current), 28)
         for rel, entry in current:
             full = REPO_ROOT / rel
             self.assertTrue(full.is_file(), msg=rel)
@@ -378,9 +378,8 @@ class InjectedPolicyIntegrationTests(unittest.TestCase):
                 ],
             }
             (root / "board").mkdir()
-            (root / "board/tasks.json").write_text(
-                json.dumps(board), encoding="utf-8", newline="\n"
-            )
+            with (root / "board/tasks.json").open("w", encoding="utf-8", newline="\n") as fh:
+                fh.write(json.dumps(board))
             (root / "reports/tasks").mkdir(parents=True)
             (root / "reports/tasks/x01.md").write_bytes(
                 b"# x01\n\n## Summary\n\nToo short and unchecked:\n\n- [ ] do work\n"

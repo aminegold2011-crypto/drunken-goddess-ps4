@@ -38,6 +38,14 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+
+
+def write_text_lf(path: Path, text: str) -> None:
+    """Write UTF-8 text with LF newlines (works on Python 3.9: no Path.write_text newline=)."""
+    with open(path, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(text)
+
+
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
@@ -515,7 +523,7 @@ def cmd_plan(args: argparse.Namespace) -> int:
         out_path = Path(args.out)
         try:
             out_path.parent.mkdir(parents=True, exist_ok=True)
-            out_path.write_text(json.dumps(plan, indent=2) + "\n", encoding="utf-8", newline="\n")
+            write_text_lf(out_path, json.dumps(plan, indent=2) + "\n")
         except OSError as exc:
             return fail(f"cannot write plan {out_path}: {exc}", 1)
     if args.json:
@@ -644,8 +652,8 @@ def cmd_init_run(args: argparse.Namespace) -> int:
         captures_dir.mkdir(parents=True, exist_ok=True)
         logs_dir.mkdir(parents=True, exist_ok=True)
         record = new_record(run_id, host, args.full_startup)
-        record_path.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8", newline="\n")
-        checklist_path.write_text(render_checklist(record), encoding="utf-8", newline="\n")
+        write_text_lf(record_path, json.dumps(record, indent=2) + "\n")
+        write_text_lf(checklist_path, render_checklist(record))
     except OSError as exc:
         return fail(f"cannot create run directory {run_dir}: {exc}", 1)
     if args.json:
@@ -1051,7 +1059,7 @@ def cmd_evaluate(args: argparse.Namespace) -> int:
     }
     if not args.no_write:
         try:
-            record_path.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8", newline="\n")
+            write_text_lf(record_path, json.dumps(record, indent=2) + "\n")
         except OSError as exc:
             return fail(f"cannot write run record {record_path}: {exc}", 1)
     if args.json:
@@ -1130,7 +1138,7 @@ def cmd_signoff(args: argparse.Namespace) -> int:
         out_path = Path(args.out)
         try:
             out_path.parent.mkdir(parents=True, exist_ok=True)
-            out_path.write_text(text, encoding="utf-8", newline="\n")
+            write_text_lf(out_path, text)
         except OSError as exc:
             return fail(f"cannot write signoff {out_path}: {exc}", 1)
     else:
