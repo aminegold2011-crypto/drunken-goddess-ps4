@@ -14,10 +14,11 @@
 namespace dg::audio {
 
 struct AssetRegistryAudioProviderOptions {
-  // Bounded LRU cache for decoded one-shot clips (shared by loadClip /
-  // ondemand openStream / preloadClip). Set either limit to 0 to disable
-  // caching. Streaming BGM assets are never fully cached; each openStream()
-  // returns a new chunked RegistryPcmStream.
+  // Bounded LRU cache for decoded clips (shared by loadClip / ondemand
+  // openStream / preloadClip). Set either limit to 0 to disable caching.
+  // openStream() never fully caches a stream entry; each call returns a new
+  // chunked RegistryPcmStream. loadClip()/preloadClip() on a stream entry
+  // (needed for stream-resident voice assets) assembles and caches the clip.
   size_t maxCachedClips = 128;
   size_t maxCachedClipBytes = 64ull * 1024ull * 1024ull;
 };

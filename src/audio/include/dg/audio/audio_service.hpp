@@ -23,8 +23,8 @@ namespace dg::audio {
 //     methods are CONTROL-THREAD only (single producer). Request methods are
 //     lock-free: they copy a fixed-size command into an SPSC ring and return a
 //     request ID (0 when not initialized, arguments are invalid, or the ring is
-//     full). Only the SoundClass lookup builds a short control-thread
-//     std::string key (no allocation for the shipped SC_* names).
+//     full). Only the SoundClass lookup constructs a short control-thread
+//     std::string key for manifest map lookup.
 //   * render()/renderInt16()/renderCallback() are AUDIO-THREAD only. They drain
 //     the command ring at the start of the block, render through CueController,
 //     apply master volume, then publish CueController events. Never call them
@@ -167,8 +167,9 @@ class AudioService {
   // Release controller/provider/rings. Call only while no render thread runs.
   void shutdown() noexcept;
 
-  // ---- Game-thread requests (lock-free, allocation-free, return request ID
-  // or 0 on full ring / invalid argument / uninitialized).
+  // ---- Game-thread requests (lock-free; return a request ID or 0 on full
+  // ring / invalid argument / uninitialized). Ring submission does not
+  // allocate; setSoundClass* constructs a short lookup key on the caller.
   AudioRequestId playAsset(std::string_view cueOrAsset, const PlayOptions& options = {});
   AudioRequestId playBgm(std::string_view cueOrAsset, const PlayOptions& options = {});
   AudioRequestId playSe(std::string_view cueOrAsset, const PlayOptions& options = {});

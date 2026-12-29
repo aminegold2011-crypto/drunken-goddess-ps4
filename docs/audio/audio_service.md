@@ -33,7 +33,8 @@ Confirmed in this workspace (Windows host, **not executed on PS4 hardware**):
   `dg_ps4_audio_out_tests`, `dg_ps4_audio_runtime_tests`,
   `dg_audio_cue_tests`, `dg_audio_service_tests`).
 - Real-metadata resolution: 890/890 catalog entries validated against the 890
-  manifest assets and 100 cues in both directions at `AudioService::init`;
+  manifest assets in both directions at `AudioService::init`, and the real
+  100-cue manifest (95 `CS_*`, 5 `SC_*`, 790 mapped assets) loads cleanly.
   `unexplainedMissing == 0` for every missing/unsupported fixture case
   (classified as `catalogMisses`, `registryMisses`, `metadataMismatches` or
   `unsupportedFormats`).
@@ -90,7 +91,11 @@ AudioService::pollResult() / pollEvent()       1. drain command ring
 - **Cache**: decoded clips are kept in an LRU bounded by
   `providerOptions.maxCachedClips` (default 128) and
   `providerOptions.maxCachedClipBytes` (default 64 MiB); either 0 disables
-  caching. BGM streams are never fully cached.
+  caching. `openStream()` on a stream entry (the BGM playback path) never
+  caches the whole clip; each call returns a new chunked stream. In contrast,
+  `loadClip()`/`preloadAsset()`/`preloadCue()` on a non-BGM stream entry
+  (e.g. the 42 stream-resident voice assets) assemble the stream into a decoded
+  clip and cache it, because `CueController` voices call `loadClip()`.
 - **Controller**: `CueController::init(manifest, provider)` constructs the
   internal `Mixer` at the manifest mix rate/channels (48,000 Hz stereo in the
   committed manifest) and configures the SE pool, voice slots and automatic
@@ -145,7 +150,7 @@ the 256-entry command ring is full.
 | `setMasterVolume(gain)` | Post-mix gain, finite, clamped `[0, 4]`; updates `masterVolume()` immediately and reverts if the ring is full |
 | `setBusGain(bus, gain)`, `setBusMuted(bus, muted)` | Per-bus gain (`[0,4]`) / mute preserving gain (`Invalid bus`/non-finite rejected with return 0) |
 | `setSoundClassGain(name, gain)`, `setSoundClassMuted(name, muted)` | Resolve manifest `sound_classes` entry to its bus (unknown name rejected at API boundary) |
-| `setDuckTrigger(id, bus, gain, priority, attackMs, releaseMs)` | Create or update a duck trigger (duration < 0 sanitized to 0) |
+| `setDuckTrigger(id, bus, gain, priority, attackMs, releaseMs)` | Create or update a duck trigger (controller clamps gain to `[0,1]`; negative durations sanitize to 0) |
 | `setDuckTriggerActive(id, bool)` | Toggle a manual trigger; automatic triggers reject the change (`InvalidArgument`) |
 | `clearDuckTrigger(id)`, `clearAllDuckTriggers()` | Remove one trigger or all triggers (including automatic ones) |
 
@@ -162,7 +167,9 @@ Target strings are limited to 63 characters (`kAudioServiceMaxTargetChars - 1`).
 - `pollResult(AudioCommandResult&)` drains up to 256 completed command results.
   Each result carries `requestId`, `kind`, `ok`, `status` (`CueStatus`),
   `playbackId`, `mixerVoice`, `slot`, `variantIndex`, `resolvedAssetId`,
-  `resolvedCueName`. Full ring drops are counted in `resultsDropped`.
+  `resolvedCueName`. If the audio thread fills the 256-entry result ring,
+  additional results are dropped and counted in `resultsDropped`; `pollResult`
+  itself never drops.
 - `pollEvent(AudioServiceEvent&)` drains up to 512 controller events:
   `BgmStarted`, `BgmFinished`, `BgmStopped`, `SeStarted`, `SeFinished`,
   `SeStopped`, `SeStolen`, `VoiceStarted`, `VoiceQueued`, `VoiceFinished`,
@@ -192,7 +199,10 @@ controller boundaries (natural finishes, fade steps, duck envelopes, event
 ### Preload helpers (control thread, rendering quiescent)
 
 - `bool preloadAsset(assetId)` warms the decoded clip cache for an exact asset
-  ID (cache hit still returns true; BGM/stream assets are not preloaded here).
+  ID via `AssetRegistryCueAssetProvider::loadClip` (cache hits still return
+  true; unknown, missing, mismatched or unsupported assets return false and
+  increment `preloadFailures`). Passing a stream asset ID directly decodes the
+  full stream into the cache, so normally use `preloadCue` for cue lists.
 - `size_t preloadCue(cueOrAsset)` resolves a cue name, exact asset ID, or
   unique asset base name; skips BGM-category assets (streamed on demand);
   returns the number of assets successfully preloaded. Use during loading
@@ -247,8 +257,9 @@ Resolution at runtime follows g05 `CueController`:
 3. Missing assets fail gracefully: `play*` returns a result with
    `status == CueStatus::AssetUnavailable` (or `CueNotFound` for unknown
    names), `ok == false`, `resolvedAssetId`/`resolvedCueName` filled when
-   known, stats `assetUnavailable`/`missingAssets` incremented, and no mixer
-   voice is created. No exceptions cross the render boundary.
+   known, `AudioServiceStats::assetUnavailable` and the controller's
+   `missingAssets` counter incremented, and no mixer voice is created. No
+   exceptions cross the render boundary.
 
 Real committed metadata summary: mix `sample_rate=48000`, `channels=2`, buses
 `Master/BGM/SFX/Voice/UI` at 1.0, BGM slots A/B, fade-in 100 ms (4,800 frames),
@@ -261,9 +272,9 @@ sound classes `SC_Master->Master`, `SC_BGM->BGM`, `SC_SE->SFX`,
 ## Playback and mixing behavior
 
 - **BGM streaming/looping**: two streaming slots (`A`, `B`; `Auto` picks the
-  first inactive slot, else the older sequence). `LoopMode::Auto` loops when
-  the cue is not `"once"` and the asset default is loop (or cue mode is not
-  `once`); `ForceLoop`/`Once` override. Crossfade (`crossfade=true`) fades the
+  first inactive slot, else the older sequence). `LoopMode::Auto` loops only
+  when the resolved SoundCue (if any) is not `"once"` and the asset default is
+  loop; `ForceLoop`/`Once` override. Crossfade (`crossfade=true`) fades the
   previous track out over the crossfade duration while fading the new one in on
   the other slot; fade-out tracks emit `BgmStopped` when complete. Natural
   one-shot completion emits `BgmFinished` at the first 64-frame boundary after
@@ -328,10 +339,15 @@ sound classes `SC_Master->Master`, `SC_BGM->BGM`, `SC_SE->SFX`,
 - The request ring is a fixed-capacity SPSC ring (256 entries) of
   trivially-copyable fixed-size commands; push/pop use acquire/release
   atomics and never allocate. Request methods validate arguments and copy
-  strings into 64-byte buffers before pushing.
+  target strings into 64-byte buffers before pushing. Only
+  `setSoundClassGain/Muted` construct a short `std::string` lookup key on the
+  control thread to resolve the manifest's `sound_classes` map.
 - Result ring capacity 256, event ring capacity 512; producers (audio thread)
   never block on a full ring, they drop and increment `resultsDropped` /
-  `eventsDropped`.
+  `eventsDropped`. On the audio thread, `processCommands()` constructs
+  `std::string` IDs for `SetDuckTrigger`/`SetDuckTriggerActive` before calling
+  the single-threaded `CueController`, and controller transitions allocate
+  event strings/vectors.
 - `stats()` reads atomics published at the end of command processing/render;
   safe while the audio thread runs. It is a coherent per-field snapshot, not a
   cross-field transaction.
@@ -412,10 +428,10 @@ harness built against `dg_audio_service` and the synthetic fixture (BGM stream
 2,000 blocks x 1,024 frames = 2,048,000 frames (~42.67 s of 48 kHz audio) per
 scenario, draining events each block. Two benchmark runs were taken (before and
 after a comment-only header edit); totals varied by up to ~20% between runs on
-this shared VM, so the first-run values are shown in parentheses where they
-differ:
+this shared VM, so the later-run values are shown with earlier-run values in
+parentheses where they differ:
 
-| Scenario (Release host) | Active mixer voices | Elapsed (run 1) | ns / frame | Realtime multiple |
+| Scenario (Release host) | Active mixer voices | Elapsed (latest; earlier run) | ns / frame | Realtime multiple |
 | --- | --- | --- | --- | --- |
 | Idle / silence | 0 | 14.98 ms (15.06) | 7.32 | ~2,848x |
 | BGM stream (looping 3,000-frame stream) | 1 | 59.06 ms (48.41) | 28.84 | ~722x |
@@ -441,17 +457,19 @@ differ:
 
 **Caveats (confirmed by code inspection, not measured on PS4):**
 
-- These are host x86-64 numbers on a Debug-built test binary for correctness
-  and a Release build for the benchmark; they are not PS4 timings. PS4 CPU and
+- These are host x86-64 numbers from a Release benchmark build while the
+  correctness suite was a Debug build; they are not PS4 timings. PS4 CPU and
   memory bandwidth are slower, and the audio thread competes with the game
   thread; keep a wide margin and re-measure on hardware.
 - The steady-state render path performs no file I/O, locks or logging, but the
-  existing g05/d06 code is not allocation-free: `Mixer::mixAndMaster` allocates
-  `busScratch_` per render call; `CueController` allocates/copies strings and
-  vector entries on transitions and events; stream FIFOs can grow on first
-  fill; cache-miss clip decodes allocate clips (up to 64 MiB cache budget).
-  Preload the cues needed for a scene, keep blocks at 1024-2048 frames if
-  possible, and avoid flooding events/commands beyond ring capacity.
+  existing g05/d06 code is not allocation-free: `Mixer::mixAndMaster` assigns
+  `busScratch_` on every render call (capacity grows to the largest block);
+  `CueController` allocates/copies strings and vector entries on transitions
+  and events; stream FIFOs can grow on first fill; cache-miss clip decodes
+  allocate clips (up to 64 MiB cache budget); `renderInt16` resizes its float
+  scratch buffer when a larger block is requested. Preload the cues needed for
+  a scene, keep blocks at 1024-2048 frames if possible, and avoid flooding
+  events/commands beyond ring capacity.
 - Streaming chunk reads come from in-memory asset packs (no synchronous disk
   I/O on the audio thread); if the game later streams packs from storage, the
   provider's read path must be revisited.
@@ -540,9 +558,10 @@ Failures encountered and resolved during development (for the record):
   PS4-specific headers directly; run the Orbis toolchain build of
   `dg_audio_service` in Linux CI before hardware testing.
 - **Real-time cleanliness.** See the caveats above: per-call mixer scratch
-  allocation, controller event/string allocations on transitions, cache-miss
-  decode allocation. Follow-up work could pool the mixer scratch buffer, reserve
-  controller event capacity, and make the provider stream FIFO fixed-capacity.
+  assignment, controller event/string allocations on transitions, duck-trigger
+  command string copies, cache-miss decode allocation. Follow-up work could
+  pool the mixer scratch buffer, reserve controller event capacity, and avoid
+  the `std::string` construction in `processCommands()` for duck triggers.
 - **Game-loop integration.** `AudioService` is a library plus tests; the game
   runtime still needs to own one service + `Ps4AudioRuntime` instance, mount
   the real asset packs, call `init`/`preloadCue` on a loading screen, pump
