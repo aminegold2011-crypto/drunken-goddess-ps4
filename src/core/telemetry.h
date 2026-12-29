@@ -326,7 +326,9 @@ class Telemetry {
   TelemetryRingBuffer ring_;
 
   std::uint64_t start_nanos_ = 0;
-  std::uint64_t last_milestone_nanos_ = 0;
+  // Elapsed whole milliseconds of the last milestone so delta_ms always equals
+  // t_ms - previous t_ms (telemetry_check.py checks this invariant).
+  std::uint64_t last_milestone_elapsed_ms_ = 0;
   std::uint64_t record_sequence_ = 0;
   std::uint64_t milestone_sequence_ = 0;
 
