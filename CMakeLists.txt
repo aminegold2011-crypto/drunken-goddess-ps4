@@ -158,6 +158,7 @@ set(_dg_required_targets
   dg_core_state
   dg_boot_sequence
   dg_bar_rules
+  dg_bar_runtime
   dg_story
   dg_render
   dg_avsync
@@ -188,6 +189,7 @@ if(DG_BUILD_TESTS)
     dg_boot_sequence_tests
     dg_story_tests
     dg_bar_rules_tests
+    dg_bar_runtime_tests
     dg_fam_runtime_tests
     dg_settings_ui_tests
     dg_platform_testplugin
