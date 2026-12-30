@@ -1,0 +1,78 @@
+{
+  "task": "tam02",
+  "agent": "agent-24",
+  "role": "helper",
+  "slice": "Reception UI/debug/sequence scripts (10 files, partial delivery 2/10 so far)",
+  "branch": "agent-24/help-tam02",
+  "baseline": {
+    "description": "NEW IL-recovery export (Cpp2IL + ILSpy 11.3) from GitHub Actions run 52768422933; IL evidence taken from recovered Assembly-CSharp.dll and ILSpy -il disassembly of each type",
+    "run_id": 52768422933,
+    "artifacts": {
+      "taming-unity-export": 18249570915,
+      "taming-scripts": 18248389564
+    },
+    "game_assemblies": {
+      "Assembly-CSharp.dll": {
+        "bytes": 3724800,
+        "sha256": "2b28d3016b0c2fdfa91c6be8b4d6a93bd07c0222724f1fc929c0a7995c6c3f8d"
+      }
+    }
+  },
+  "files": [
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Utils/SequenceDemo.cs",
+      "action": "replace",
+      "bytes": 5203,
+      "sha256": "b1541f6c8d177d47b8f8e917fdb927c6a9a20500c629b2fa5af80b71786af43c",
+      "source_basis": "Recovered IL (ilspycmd -il Reception.Utils.SequenceDemo from Assembly-CSharp.dll sha 2b28d301...): reconstructed OnGUI/StartDanaFaceSequence/StartGuestSuspicionSequence lambdas; replaced Cpp2IL pointer-cast artifacts ((Rect)(&obj) -> new Rect(10,10,420,height-20), Coroutine null checks), removed NoteDecompilerIssue/no-op branches and restored Debug.Log completion lambdas.",
+      "raw_baseline": {
+        "errors": 2,
+        "markers": 14
+      },
+      "after": {
+        "errors": 0,
+        "markers": 0
+      }
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Utils/TurnManagerDebugUI.cs",
+      "action": "replace",
+      "bytes": 5518,
+      "sha256": "8ac75a5af6d1840295466ee25ddba56245719cc529d279f09b59a41d43aa2aaa",
+      "source_basis": "Recovered IL (ilspycmd -il Reception.Utils.TurnManagerDebugUI): reconstructed OnGUI debug panel (BeginArea rect, scroll view, sliders, guest slot rows, covering toggles, Reselect Arm) from IL field/method references and string literals.",
+      "raw_baseline": {
+        "errors": 8,
+        "markers": 27
+      },
+      "after": {
+        "errors": 0,
+        "markers": 0
+      }
+    }
+  ],
+  "verification": {
+    "method": "Roslyn csc (net SDK 10.0.405) compile of full 388-file Assembly-CSharp tree with owner overrides + shimmed CreateAssetMenuAttribute shim; slice files overlaid on baseline tree",
+    "baseline_errors": 17286,
+    "baseline_files_with_errors": 266,
+    "after_errors": 17276,
+    "after_files_with_errors": 264,
+    "delta_errors": -10,
+    "no_new_errors_other_files": true,
+    "unity_editor_compile": "PENDING (Unity 6000.0.85f1 editor not available on this VM; CI/owner to run real Unity import)",
+    "evidence": "taming/tam02/agent-24/verification.json"
+  },
+  "resolved": [
+    "Reception/Utils/SequenceDemo.cs",
+    "Reception/Utils/TurnManagerDebugUI.cs"
+  ],
+  "unresolved": [
+    "Reception/Utils/ReceptionSfxManager.cs",
+    "Reception/Controllers/TurnManager.cs",
+    "Reception/UI/TopInfoUI.cs",
+    "Reception/Controllers/ReceptionDebugInitializer.cs",
+    "Reception/UI/GuestInfoRow.cs",
+    "Reception/Data/GameState.cs",
+    "Reception/Controllers/ReceptionInitializer.cs",
+    "PlayerManager.cs"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "agent": "agent-24",
+  "task": "tam02",
+  "compiler": "dotnet SDK 10.0.405 Roslyn csc.dll",
+  "tree": "388 Assembly-CSharp sources (new IL-recovery scripts overlaid with owner overrides+wip_partial and CreateAssetMenuAttribute shim for recovered CoreModule setter-only properties)",
+  "baseline": {
+    "errors": 17286,
+    "files_with_errors": 266,
+    "files_zero_error": 122,
+    "files_zero_error_zero_markers": 94
+  },
+  "after_2_files": {
+    "errors": 17276,
+    "files_with_errors": 264,
+    "files_zero_error": 124,
+    "files_zero_error_zero_markers": 96,
+    "delta_errors": -10,
+    "other_files_new_or_raised_errors": []
+  },
+  "per_file": {
+    "Reception/Utils/SequenceDemo.cs": {
+      "raw_errors": 2,
+      "raw_markers": 14,
+      "new_errors": 0,
+      "new_markers": 0
+    },
+    "Reception/Utils/TurnManagerDebugUI.cs": {
+      "raw_errors": 8,
+      "raw_markers": 27,
+      "new_errors": 0,
+      "new_markers": 0
+    }
+  },
+  "unity_editor_status": "PENDING - no Unity 6000.0.85f1 editor on this VM"
+}
