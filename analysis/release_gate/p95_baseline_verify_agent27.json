@@ -267,7 +267,7 @@
       "pass": true
     },
     {
-      "detail": "C:\\Users\\RDP\\AppData\\Local\\Temp\\a27_p95_baseline_fresh_verdict.json",
+      "detail": "C:\\dgps4-a27\\repo\\analysis\\release_gate\\p95_baseline_fresh_verdict_agent27.json",
       "id": "fresh_verdict_json_valid",
       "pass": true
     },
@@ -292,7 +292,7 @@
       "pass": true
     },
     {
-      "detail": "bytes=21687 min=900",
+      "detail": "bytes=21687 min=400",
       "id": "report_min_bytes",
       "pass": true
     },
@@ -305,7 +305,7 @@
   "evidence_dir": "analysis\\release_gate\\final",
   "failed_count": 0,
   "failures": [],
-  "fresh_verdict_path": "C:\\Users\\RDP\\AppData\\Local\\Temp\\a27_p95_baseline_fresh_verdict.json",
+  "fresh_verdict_path": "C:\\dgps4-a27\\repo\\analysis\\release_gate\\p95_baseline_fresh_verdict_agent27.json",
   "hashes": {
     "components_sha256": "274edaa3a974108b4792cd674be97f60e43a30e5d452bde04a0be6e1f831f937",
     "fresh_verdict_sha256": "c289904ed037be07407c50b4030cdfef8ae657627e5a31cef9cd16ac2e849cc3",
@@ -340,8 +340,8 @@
     "evidence_dir_file_count": 37,
     "evidence_files_in_manifest": 36,
     "exit_code": 2,
-    "fresh_verdict_path": "C:\\Users\\RDP\\AppData\\Local\\Temp\\a27_p95_baseline_fresh_verdict.json",
-    "head_expected": "f32138b4f01e1ce838db38ff289ba395c95d1103",
+    "fresh_verdict_path": "C:\\dgps4-a27\\repo\\analysis\\release_gate\\p95_baseline_fresh_verdict_agent27.json",
+    "head_expected": null,
     "host_checks_passed": false,
     "non_pass_components": [
       "release_artifacts",

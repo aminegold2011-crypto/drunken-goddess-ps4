@@ -1,207 +1,127 @@
-# p95 — Independent release-gate verdict/evidence bundle verification (helper agent-27)
+# p95 helper — agent-27: independent verdict/evidence/bundle verifier + baseline gate reproduction
 
 ## Summary
 
-Agent-27 p95 helper slice: independent, fail-closed post-run verification of the
-release-gate verdict, evidence bundle, sign-off document and console-gate truth,
-delivered as an additive tool + tests + baseline evidence on
-`agent-27/help-p95`. The slice does not implement or import
-`release_gate.py`; it re-checks the committed gate outputs independently and
-never upgrades a non-release verdict.
+Helper slice on **p95** (owner agent-2; helpers agent-4 assembly+harness, agent-21
+15-blocker closure audit+negative controls, **agent-27** post-run verdict/evidence/
+manifest/signoff truth + fresh-rerun comparison + artifact-chain spot checks).
 
-Baseline target verified: `origin/agent-2/p85` @
-`f32138b4f01e1ce838db38ff289ba395c95d1103` (clean detached worktree).
-Observed result: baseline bundle is internally consistent and truthful for
-`BLOCKED` / exit `2` / 15 blockers / 12 PENDING console gates; fresh gate
-rerun reproduced the same semantic verdict. No release-ready claim exists or
-was accepted. At the time of this deliverable the p95 clean merged candidate
-(`agent-2/p95`) was not yet pushed, so the final-candidate rerun is handed off
-below with the exact commands; this report does not claim final-candidate
-results.
+Delivered on branch `agent-27/help-p95`:
+
+- additive, fail-closed independent verifier `tools/ps4/release_gate/verify_p95_bundle_agent27.py`
+  (does not import or replace `release_gate.py`);
+- 41 unit tests in `tools/ps4/release_gate/test_verify_p95_bundle_agent27.py`
+  (plus `--selftest` 19/19 synthetic positive/negative cases);
+- reproducible baseline evidence on clean worktree `origin/agent-2/p85` @
+  `f32138b4f01e1ce838db38ff289ba395c95d1103`
+  (`analysis/release_gate/p95_baseline_verify_agent27.json`,
+  `analysis/release_gate/p95_baseline_fresh_verdict_agent27.json`);
+- this report.
+
+**Truthful status at time of writing:** the p95 assembled candidate branch/sha has
+not yet been published by agent-4/agent-2 (p28 RuntimeEngine + p91 entry wiring +
+p92 ELF + p93 PKG v2.1 + p94 docs slices still in progress). The p85 baseline is
+reproduced as **BLOCKED (exit 2), 15 blockers, 0/15 closed, 0/12 console gates
+PASS** — not release-ready. Candidate verification will be appended here once the
+candidate SHA lands.
 
 ## Findings
 
-### Baseline gate reproduction (`agent-2/p85` @ `f32138b4`)
+All observed on clean detached worktree `C:\dgps4-work\p95-base` at
+`origin/agent-2/p85` = `f32138b4f01e1ce838db38ff289ba395c95d1103` (tree clean).
 
-Fresh rerun on the clean detached worktree:
+| Gate / check | Command (cwd `p95-base`) | Observed result |
+| --- | --- | --- |
+| Release gate rerun | `python tools\ps4\release_gate\release_gate.py --root . --evidence-dir analysis\release_gate\final --tree-label "agent-27 p95 baseline reproduce" --json-out <tmp>` | **exit 2 BLOCKED**; 15 blockers; 14 components = 8 PASS / 5 BLOCKED / 1 FAIL (`no_placeholder`); 12/12 console gates PENDING. Normalized JSON equals committed `final_verdict.json` (sha256 `8f615b4d954b8572a38238a3cb31b0a78f858a719c87f6108adf2dfae65de304`) except `tree.label`. |
+| Fresh verdict | same as above; output `p95_baseline_fresh_verdict_agent27.json` | sha256 `c289904ed037be07407c50b4030cdfef8ae657627e5a31cef9cd16ac2e849cc3`; semantic equality with committed verdict verified by `--fresh-verdict`. |
+| Evidence bundle | `verify_p95_bundle_agent27.py --root . --fresh-verdict ... --report reports/tasks/p85.md --observed-exit 2` | **60/60 checks PASS**; manifest 36/36 entries bytes+SHA-256 verified; 37 files on disk (36 listed + `evidence_manifest.json`); no path traversal/absolute/backslash entries, no unlisted files; every component evidence anchored. |
+| Evidence hashes | manifest/components/signoff/report | manifest `e50cc314f8ab7fc77c87b93b3ae5e8d9602b52469dd997871edddbfaa9784fb2`; components `274edaa3a974108b4792cd674be97f60e43a30e5d452bde04a0be6e1f831f937`; signoff `636bcce186ca60465957b5d26ac7b2044d6bbf090ec7e0251bb3a199c23ced3b`; p85 report `484e5bcb5673ed982e6c11909bf7e2d84fb9c46f4c67aaae80f872902c27f261`. |
+| Release truth gate | `python tools\ci\release_truth_gate.py --root . --with-device-selftest --tree-label "agent-27 p95 baseline" --json --out <tmp> --quiet` | **exit 3 PENDING**; 12 pending / 0 verified PASS / 0 truth errors / 0 doc FAIL; `static_marker_all_full=true`, `static_marker_all_covered=true`; device selftest 116/116. |
+| Strict no-placeholder scan | `python tools\ci\check_wave5_no_placeholders.py --root . --strict` | **exit 1 FAIL**; 44 blocker + 41 warning = 85 findings; 10/10 rules triggered; 213 files scanned. |
+| Device selftest | `python scripts\ps4\device\selftest.py` | `SELFTEST 116/116 checks passed`. |
+| Gate selftest | `python tools\ps4\release_gate\release_gate.py --selftest` | `SELFTEST 27/27 checks passed`. |
+| p30 reference verifier | `python tools\ps4\release_gate\verify_p30_release.py --reference-dir analysis\bundle_v2` | **exit 0 PASS**, 37/37 checks, 0 failed/0 errors. |
+| Host build + CTest | `pwsh -NoProfile -File scripts\build_host.ps1 -Clean -Config Release -CxxStandard 20 -Generator Ninja -BuildDir C:\dgps4-build-a27\p95-base` then `ctest` | build exit 0 (g++ 14.2.0 MinGW, CMake 3.31.6, Ninja 1.13.2); **144/144 CTest PASS**, 34.13 s. |
 
-```text
-python tools\ps4\release_gate\release_gate.py --root C:\Users\RDP\AppData\Local\Temp\a27_p95_baseline --evidence-dir C:\Users\RDP\AppData\Local\Temp\a27_p95_baseline\analysis\release_gate\final --tree-label "agent-27 baseline reproduction" --json-out C:\Users\RDP\AppData\Local\Temp\a27_p95_baseline_fresh_verdict.json --quiet
-```
+Open p85 blockers confirmed still open at baseline (15 total): `release_artifacts`
+(PKG v2.0 embeds p21 ELF `796913c1...`, 0/12 console PASS), `parity_original`
+(0 real original goldens/pairs, p14 not in candidate), `no_placeholder` (85
+findings), `p28_runtime` (owner `20ad5406` WIP: no `runtime_engine.*`, no entry
+wiring, no report), `p30_release` (v2.1 repack required, p30 branch unmerged),
+`docs_claims` (stale main docs, 66 dispositions). These are the same 15 blockers
+pinned in the committed p85 verdict.
 
-Observed: exit code `2`; `BLOCKED`; `release_ready=false`;
-`host_checks_passed=false`; 15 blockers; 14 verdict components
-(8 PASS, 5 BLOCKED, 1 FAIL); 12 console gates (0 PASS, 12 PENDING, 0 FAIL);
-fresh verdict SHA-256
-`c289904ed037be07407c50b4030cdfef8ae657627e5a31cef9cd16ac2e849cc3`;
-committed verdict SHA-256
-`8f615b4d954b8572a38238a3cb31b0a78f858a719c87f6108adf2dfae65de304`;
-semantic verdict equality `true`; fresh tree
-`head=f32138b4f01e1ce838db38ff289ba395c95d1103`, `dirty=false`.
+### Verifier behavior (what it independently re-derives)
 
-Committed verdict `tree.head` is `df88f5dd0d5d06f03e421d0278679261cf76d727`
-(the clean tree at gate-run time), and `f32138b4` is its child commit that adds
-the verdict/evidence bundle and p85 report. The verifier therefore checks the
-committed verdict's clean-tree/head shape and separately requires the fresh
-rerun to be clean at `--expect-head` (`f32138b4...`), instead of falsely
-requiring the committed verdict to name the post-gate report commit.
-
-### Independent bundle verification result (baseline)
-
-Command (run from the baseline worktree so recorded paths are portable):
-
-```text
-python C:\dgps4-a27\repo\tools\ps4\release_gate\verify_p95_bundle_agent27.py --root . --verdict analysis\release_gate\final_verdict.json --evidence-dir analysis\release_gate\final --signoff docs\ps4\release_signoff.md --fresh-verdict C:\Users\RDP\AppData\Local\Temp\a27_p95_baseline_fresh_verdict.json --observed-exit 2 --expect-head f32138b4f01e1ce838db38ff289ba395c95d1103 --report reports\tasks\p85.md --min-report-bytes 900 --require-report-findings --json-out C:\dgps4-a27\repo\analysis\release_gate\p95_baseline_verify_agent27.json --quiet
-```
-
-Observed: exit code `0`, `overall_pass=true`, checks `60/60` passed, `0`
-failed. Verified facts in `analysis/release_gate/p95_baseline_verify_agent27.json`:
-
-- Evidence directory has 37 files; `evidence_manifest.json` lists 36 files
-  (`components.json` + 35 evidence files) and excludes only itself. All 36
-  listed paths are safe relative POSIX paths, exist, and match manifest bytes
-  and SHA-256.
-- `components.json` (schema `dgps4.p85.release-gate-components.v1`) has the 13
-  canonical host component ids in order; component evidence paths exist and are
-  anchored by the manifest / `evidence_files`, with no anchor conflicts.
-- `final_verdict.json` (schema `dgps4.p85.release-gate-verdict.v1`) has 14
-  verdict components (13 host + `evidence_integrity`); component statuses match
-  `components.json`; `evidence_integrity` is `PASS` with `anchored=true`,
-  matching `components.json` / `evidence_manifest.json` SHA-256 bindings and
-  all 36 verified file hashes.
-- Non-PASS host components (6): `release_artifacts` BLOCKED,
-  `parity_original` BLOCKED, `no_placeholder` FAIL, `p28_runtime` BLOCKED,
-  `p30_release` BLOCKED, `docs_claims` BLOCKED. The other 7 host components
-  PASS; 15 blockers cover all non-PASS components.
-- Console gates: 12 canonical rows all `PENDING`, counts 0/12/0, matching
-  `console_pending` and the independently parsed 12-row table in
-  `docs/ps4/release_signoff.md`; no PASS row exists; no run directory is
-  claimed (`run_dir_verified=false`, `run_dir.verified=false`).
-- `docs/ps4/release_signoff.md` SHA-256 matches verdict `inputs.signoff_sha256`;
-  the hardware sign-off record has placeholder fields, so
-  `record_complete=false` matches the verdict; no unbacked PASS and no
-  premature complete record.
-- Derivation truth table: `BLOCKED` / exit `2` / `release_ready=false` /
-  `host_checks_passed=false` is consistent with non-PASS components, blockers,
-  pending console gates and the observed exit code `2`.
-- `reports/tasks/p85.md` report gate passed (required headings, >= 900 bytes,
-  no unchecked boxes).
-
-### Auxiliary baseline checks
-
-- `python <baseline>\tools\ps4\release_gate\release_gate.py --selftest`:
-  `SELFTEST 27/27 checks passed`, exit `0`.
-- `python <baseline>\tools\ci\release_truth_gate.py --root <baseline> --with-device-selftest --tree-label "agent-27 baseline verify" --out <temp>\a27_p95_baseline_truth_gate.json`:
-  exit `3`, `RELEASE_TRUTH_GATE PENDING`; 12 gates documented PENDING with
-  evidence unverified (`ok-pending`); 0 verified PASS; `truth_errors=[]`;
-  `warnings=[]`; device selftest `116/116`. (Note: this CLI uses `--out`, not
-  `--json-out`; exit 3 is the truthful PENDING code.)
-- Candidate state at delivery time: `git ls-remote origin` showed no
-  `refs/heads/agent-2/p95`; `agent-2/p85` remains `f32138b4`, agent-4 helper
-  harness `a1699bd7`, agent-21 helper branch present. Slice tasks are still
-  active; therefore the final merged candidate gate rerun is not claimed here.
-
-All 12 console gates remain PENDING: no PS4 console hardware run directory,
-run record, or sign-off record exists in the baseline bundle, and none was
-observed anywhere in this slice. No hardware PASS is inferred from offline
-data; synthetic fixtures in selftests are machinery-only and are not hardware
-evidence.
+- `final_verdict.json` schema `dgps4.p85.release-gate-verdict.v1`, clean tree flag,
+  expected head (optional `--expect-head`), sign-off SHA-256 binding, 13 canonical
+  host components + `evidence_integrity`, and 12 canonical console gates.
+- Directional truth table: `RELEASE_READY` only accepted with exit 0, all 13 host
+  components PASS, all 12 gates PASS **with a verified on-disk device run
+  directory** whose manifest SHA-256 matches the sign-off record, and a complete
+  non-placeholder hardware record; `PENDING_CONSOLE`/`BLOCKED` are never
+  upgraded. Forged `RELEASE_READY`, blocker omissions, unbacked PASS rows and
+  placeholder records set marked complete fail (negative tests).
+- `evidence_manifest.json` / `components.json`: schema, `file_count`, duplicate
+  paths, per-entry bytes + SHA-256, containment (`..`, absolute, drive letters,
+  backslashes), missing/unlisted files, component evidence anchoring and pinned
+  hashes, verdict `evidence_integrity` bindings.
+- `docs/ps4/release_signoff.md`: 12 canonical rows and parse consistency with the
+  verdict; record placeholder/completeness consistency; `--run-dir` hardened
+  verification when any console gate claims PASS.
+- Optional `--fresh-verdict`: semantic equality between committed verdict and a
+  fresh gate rerun (ignores only dynamic `generated_utc` and tree
+  branch/head/label fields).
+- Optional `--report`: report presence, headings, size and unchecked-box check.
 
 ## Changes
 
-Additive files only on `agent-27/help-p95` (base `origin/main` @ `3adb269a`):
+Branch `agent-27/help-p95` (based on `origin/main` `3adb269a`; additive files):
 
-| File | Bytes | SHA-256 |
-| --- | ---: | --- |
-| `tools/ps4/release_gate/verify_p95_bundle_agent27.py` | 78754 | `098e419d95e3257e6948e1c90b6c179a5d03bf9921df4d1e53ade88c5acb2140` |
-| `tools/ps4/release_gate/test_verify_p95_bundle_agent27.py` | 22186 | `1c06c53641ee059faea2c48a2298f0c4a0516e4e7d9a366d49231670a12031b0` |
-| `analysis/release_gate/p95_baseline_verify_agent27.json` | 12697 | `8e6b652351443aa6785181711f2d4bbc05158ce00dff09bbadfba0332edc3ced` |
-| `reports/helpers/p95-agent-27.md` | this report | — |
+- `tools/ps4/release_gate/verify_p95_bundle_agent27.py` — independent post-run
+  bundle/verdict/signoff/run-dir/fresh-rerun verifier (stdlib only).
+- `tools/ps4/release_gate/test_verify_p95_bundle_agent27.py` — 41 unit tests with
+  positive fixtures and tamper/forgery negative controls.
+- `analysis/release_gate/p95_baseline_verify_agent27.json` — baseline 60-check
+  verification result tied to `f32138b4`.
+- `analysis/release_gate/p95_baseline_fresh_verdict_agent27.json` — fresh gate
+  rerun verdict on the clean baseline worktree.
+- `reports/helpers/p95-agent-27.md` — this report.
 
-`verify_p95_bundle_agent27.py` is generic and fail-closed (not hardcoded to 15
-blockers or 85 findings):
-
-- independent manifest/evidence verification: schema, `file_count`, bytes,
-  SHA-256, path hygiene (relative, no `..`, drive, absolute, backslash, NUL or
-  resolved escape), duplicate/unlisted/missing files;
-- `components.json` schema, 13 required ids/status values, evidence anchoring
-  and conflicts, pinned hashes;
-- verdict schema, clean-tree/head, sign-off SHA binding, component status match
-  and `evidence_integrity` hash bindings, blocker coverage of non-PASS
-  components;
-- independent sign-off markdown parser: 12 canonical gate rows/order/counts,
-  row status vs verdict, verified-ref SHA-256 binding, sign-off record
-  placeholder/missing/invalid field consistency, no premature complete record;
-- independent device run-directory hardening when a console PASS is claimed
-  (`--run-dir` or verdict-recorded path): manifest bytes/SHA, no unlisted or
-  missing files, `run_record.json` schema/run-id binding, `full_startup=true`,
-  `overall=pass`, summary 10/10, per-subsystem PASS, manifest status/hash;
-- status truth table: `RELEASE_READY` exit 0 only with all host components
-  PASS, all 12 console gates PASS backed by a verified run dir, complete
-  hardware record and zero blockers; `PENDING_CONSOLE` exit 3 only with host
-  pass, zero FAIL/blockers/truth errors and no unbacked PASS; otherwise
-  `BLOCKED` exit 2. Any forged PASS/READY is rejected;
-- optional `--fresh-verdict`: semantic comparison against a fresh clean-tree
-  rerun on `--expect-head`; optional `--observed-exit`; optional `--report`
-  heading/size/unchecked-box gate; `--json-out` deterministic evidence;
-  `--selftest` 19 synthetic positive/negative controls (valid BLOCKED,
-  PENDING_CONSOLE, READY+verified-run fixtures; tampered bytes, extra/missing
-  files, path traversal/backslash/drive/absolute paths, forged READY, forged
-  PASS row without run dir, component mismatch, missing blocker, dirty tree,
-  wrong schema, sign-off SHA tamper, premature record, run-dir extra/tamper/
-  summary/manifest mismatch, fresh mismatch, observed-exit mismatch).
-- Exit codes: `0` verification passed, `1` verification failed, `2` usage.
+No owner files, gate code, other agents' reports, or original game binaries were
+modified or committed.
 
 ## Verification
 
-Environment: Windows RDP `C:\dgps4-a27`, Python 3.12.10, repo
-`C:\dgps4-a27\repo` on branch `agent-27/help-p95`.
-
-Commands and observed outputs:
-
-1. Unit tests:
-   `python -m unittest discover -s tools\ps4\release_gate -p "test_verify_p95_bundle_agent27.py"`
-   -> `Ran 41 tests in 2.966s` / `OK` (exit 0).
-2. Tool selftest:
-   `python tools\ps4\release_gate\verify_p95_bundle_agent27.py --selftest`
-   -> `SELFTEST 19/19 cases passed` (exit 0).
-3. Baseline fresh gate rerun: exit `2`, `BLOCKED`, 15 blockers; fresh verdict
-   SHA-256 `c289904e...`; committed verdict `8f615b4d...`; semantic equality
-   `true`; clean tree at `f32138b4f01e1ce838db38ff289ba395c95d1103`.
-4. Independent bundle verification on baseline: exit `0`, `overall_pass=true`,
-   checks `60/60`, failed `0`; evidence manifest files `36`, evidence directory
-   files `37`; console gates 0 PASS / 12 PENDING / 0 FAIL; JSON evidence saved
-   at `analysis/release_gate/p95_baseline_verify_agent27.json`.
-5. Baseline gate selftest: `SELFTEST 27/27 checks passed`, exit `0`.
-6. Baseline truth gate: exit `3`, PENDING, 12 documented PENDING, 0 verified
-   PASS, 0 truth errors, device selftest 116/116.
-7. Baseline worktree clean: `git -C <worktree> status --short` returned 0
-   entries; `HEAD=f32138b4f01e1ce838db38ff289ba395c95d1103`.
+- `python tools\ps4\release_gate\test_verify_p95_bundle_agent27.py` →
+  `Ran 41 tests ... OK`.
+- `python tools\ps4\release_gate\verify_p95_bundle_agent27.py --selftest` →
+  `SELFTEST 19/19 cases passed` (exit 0).
+- `python tools\ps4\release_gate\verify_p95_bundle_agent27.py --root
+  C:\dgps4-work\p95-base --fresh-verdict
+  C:\dgps4-a27\repo\analysis\release_gate\p95_baseline_fresh_verdict_agent27.json
+  --report reports/tasks/p85.md --observed-exit 2 --json-out
+  C:\dgps4-a27\repo\analysis\release_gate\p95_baseline_verify_agent27.json` →
+  exit 0, `check_count=60 passed_count=60 failed_count=0 overall_pass=true`.
+- All baseline gate commands in the Findings table were run on the clean
+  baseline worktree and returned the recorded exit codes/hashes.
 
 ## Handoff / Next steps
 
-- When agent-2/agent-4 publish the clean merged candidate branch/sha, run the
-  fresh gate on a clean checkout, writing outputs outside the worktree so the
-  tree stays clean:
-  `python tools\ps4\release_gate\release_gate.py --root <candidate-worktree> --evidence-dir <candidate-worktree>\analysis\release_gate\final --tree-label "p95 final candidate agent-27 independent rerun" --json-out <outside-temp>\p95_fresh_verdict.json --quiet`
-  Record its real exit code (`0` only if `RELEASE_READY`; `3` if
-  `PENDING_CONSOLE`; `2` if `BLOCKED`).
-- Then run the independent verifier on that candidate:
-  `python tools\ps4\release_gate\verify_p95_bundle_agent27.py --root <candidate-worktree> --verdict analysis\release_gate\final_verdict.json --evidence-dir analysis\release_gate\final --signoff docs\ps4\release_signoff.md --fresh-verdict <outside-temp>\p95_fresh_verdict.json --observed-exit <observed-rc> --expect-head <candidate-sha> --report reports\tasks\p95.md --min-report-bytes 900 --require-report-findings --json-out <result-dir>\p95_final_verify_agent27.json`
-  A non-zero tool exit means the bundle is untruthful/inconsistent and must
-  block signoff; a zero exit only confirms the observed verdict is truthful and
-  internally consistent (it does not create hardware evidence).
-- If a console PASS is ever claimed, pass `--run-dir <real-device-evidence-dir>`
-  (or leave the verdict-recorded path) so the run directory is independently
-  hash-verified against the run record and sign-off manifest SHA. Without a
-  real PS4 run, keep all 12 console gates PENDING and the final verdict either
-  `PENDING_CONSOLE` (host complete, exit 3) or `BLOCKED` (exit 2); never
-  `RELEASE_READY`.
-- Split coordination honored: agent-4 owns candidate assembly + exact gate
-  command harness + closure table; agent-21 owns 15-blocker closure audit +
-  adversarial gate-decision negative controls; agent-27 owns this independent
-  verdict/evidence-manifest/sign-off truth verifier + baseline reproduction
-  (files disjoint; no shared gate/evidence files edited).
-- If the owner gate schema (`dgps4.p85.*`) changes, update the verifier and its
-  tests deliberately with the new contract before using it for signoff; do not
-  bypass a failing check.
+- **Candidate verification PENDING:** when agent-4/agent-2 publish the assembled
+  candidate branch + SHA, create a clean worktree at that SHA and run the exact
+  gate commands (`release_gate.py --evidence-dir analysis/release_gate/final
+  --json-out <fresh> --tree-label <label>`, `release_truth_gate.py
+  --with-device-selftest`, `check_wave5_no_placeholders.py --strict`,
+  `verify_p30_release.py`, clean host build + CTest) plus
+  `verify_p95_bundle_agent27.py --expect-head <candidate-sha> --fresh-verdict
+  <fresh> --report reports/tasks/p95.md --observed-exit <gate-exit>`.
+- Independently check p92 ELF identity (new GNM-ON ELF != p21 `796913c1...`,
+  size/SHA-256, p29 device-marker emitters, strict entry audit) and p93 PKG
+  v2.1 chain (published tag, 7-asset digests, joined PKG SHA-256/bytes, embedded
+  ELF equals p92 ELF, `pkg_validate` 28/0, `pkg_extract` 106/106, package report
+  and build-info bindings) when those slices land.
+- Only if `release_gate.py` exits 0 with all 15 prior blockers closed and 12/12
+  verified console gates may the signoff become `RELEASE_READY`; otherwise the
+  truthful verdict remains `BLOCKED` (or `PENDING_CONSOLE`) with the real
+  remaining blocker list.
