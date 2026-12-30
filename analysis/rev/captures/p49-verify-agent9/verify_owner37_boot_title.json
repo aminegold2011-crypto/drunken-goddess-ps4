@@ -1,0 +1,337 @@
+{
+  "bundle": "C:\\dgps4-a9\\work\\owner37\\captures\\p49\\boot_title",
+  "errors": [
+    "pre_run.json sha256 != manifest.pre_run_sha256"
+  ],
+  "manifest_schema": "dg.original.capture.manifest.v2",
+  "markers": [
+    "language-select-visible",
+    "legal-notice-visible",
+    "boot-video-alliance-splash",
+    "title-visible",
+    "new-game-difficulty-visible"
+  ],
+  "ok": false,
+  "partial": false,
+  "required": {
+    "matched_as_markers": [],
+    "matched_as_screens": [
+      "01_lang_select",
+      "04_title",
+      "05_settings_general",
+      "09_difficulty"
+    ],
+    "missing": [],
+    "requested": [
+      "01_lang_select",
+      "04_title",
+      "05_settings_general",
+      "09_difficulty"
+    ]
+  },
+  "run": "boot_title",
+  "schema": "dg.p49.independent_verify.v1",
+  "screens": [
+    {
+      "bpp": 4,
+      "bytes": 56609,
+      "color_classes": 89,
+      "filter_counts": [
+        576,
+        0,
+        0,
+        0,
+        0
+      ],
+      "height": 576,
+      "lossless_repack": false,
+      "mean_luma_delta": 0.0,
+      "mean_luma_trace": 6.8718,
+      "name": "01_lang_select",
+      "nonblack_pct_delta": 0.0,
+      "nonblack_pct_trace": 6.4019,
+      "ok": true,
+      "pixel_sha256": "cd76bfbce79b47b515e69c8065ab1f0a9f5dff8445e4578e7ed239d94f84aeb3",
+      "png": "01_lang_select.png",
+      "recomputed_pixel_sha256": "cd76bfbce79b47b515e69c8065ab1f0a9f5dff8445e4578e7ed239d94f84aeb3",
+      "recomputed_sha256": "fb393c4d97b88df16f5b35f76ea108966fae372fb85ae5e95d27a461128bba97",
+      "sha256": "fb393c4d97b88df16f5b35f76ea108966fae372fb85ae5e95d27a461128bba97",
+      "stats": {
+        "color_classes": 89,
+        "mean_luma": 6.8718022189670265,
+        "nonblack_pct": 6.401909722222222
+      },
+      "width": 1024
+    },
+    {
+      "bpp": 4,
+      "bytes": 39516,
+      "color_classes": 58,
+      "filter_counts": [
+        576,
+        0,
+        0,
+        0,
+        0
+      ],
+      "height": 576,
+      "lossless_repack": false,
+      "mean_luma_delta": 0.0,
+      "mean_luma_trace": 6.5892,
+      "name": "02_legal_notice",
+      "nonblack_pct_delta": 0.0,
+      "nonblack_pct_trace": 4.126,
+      "ok": true,
+      "pixel_sha256": "d9fddf3eb8795a3ba9c800a1e3cb1d6b9dbf60bd1ebe2bc6140d1ca994f63939",
+      "png": "02_legal_notice.png",
+      "recomputed_pixel_sha256": "d9fddf3eb8795a3ba9c800a1e3cb1d6b9dbf60bd1ebe2bc6140d1ca994f63939",
+      "recomputed_sha256": "9462cf5730945fd264c444ea4c1acfb8241dcc847d4caed6f9006b1ef726e5e2",
+      "sha256": "9462cf5730945fd264c444ea4c1acfb8241dcc847d4caed6f9006b1ef726e5e2",
+      "stats": {
+        "color_classes": 58,
+        "mean_luma": 6.589198187934054,
+        "nonblack_pct": 4.1259765625
+      },
+      "width": 1024
+    },
+    {
+      "bpp": 4,
+      "bytes": 86673,
+      "color_classes": 64,
+      "filter_counts": [
+        576,
+        0,
+        0,
+        0,
+        0
+      ],
+      "height": 576,
+      "lossless_repack": false,
+      "mean_luma_delta": 0.0,
+      "mean_luma_trace": 248.6827,
+      "name": "03_splash_alliance",
+      "nonblack_pct_delta": 0.0,
+      "nonblack_pct_trace": 100,
+      "ok": true,
+      "pixel_sha256": "32953126a3f55d9f95ad0c1a7ade5cf89702a6ff27eead66ee1ef3ebe69e9f64",
+      "png": "03_splash_alliance.png",
+      "recomputed_pixel_sha256": "32953126a3f55d9f95ad0c1a7ade5cf89702a6ff27eead66ee1ef3ebe69e9f64",
+      "recomputed_sha256": "0780cd01cb91aa5ba18e454bcd12d3fbc42634a3b8fde21873536854890331cc",
+      "sha256": "0780cd01cb91aa5ba18e454bcd12d3fbc42634a3b8fde21873536854890331cc",
+      "stats": {
+        "color_classes": 64,
+        "mean_luma": 248.6826568196551,
+        "nonblack_pct": 100.0
+      },
+      "width": 1024
+    },
+    {
+      "bpp": 4,
+      "bytes": 743451,
+      "color_classes": 406,
+      "filter_counts": [
+        576,
+        0,
+        0,
+        0,
+        0
+      ],
+      "height": 576,
+      "lossless_repack": false,
+      "mean_luma_delta": 0.0,
+      "mean_luma_trace": 41.4803,
+      "name": "04_title",
+      "nonblack_pct_delta": 0.0,
+      "nonblack_pct_trace": 92.8114,
+      "ok": true,
+      "pixel_sha256": "19de45212ac9978732f9372c16461c52fd0ba78ad0180882c71c4a4f16416f9e",
+      "png": "04_title.png",
+      "recomputed_pixel_sha256": "19de45212ac9978732f9372c16461c52fd0ba78ad0180882c71c4a4f16416f9e",
+      "recomputed_sha256": "13b649e353d42e966c5406aee0b48c88237898bce3811c715bbca066fda27bb1",
+      "sha256": "13b649e353d42e966c5406aee0b48c88237898bce3811c715bbca066fda27bb1",
+      "stats": {
+        "color_classes": 406,
+        "mean_luma": 41.480313666438825,
+        "nonblack_pct": 92.81141493055556
+      },
+      "width": 1024
+    },
+    {
+      "bpp": 4,
+      "bytes": 460043,
+      "color_classes": 111,
+      "filter_counts": [
+        576,
+        0,
+        0,
+        0,
+        0
+      ],
+      "height": 576,
+      "lossless_repack": false,
+      "mean_luma_delta": 0.0,
+      "mean_luma_trace": 35.7896,
+      "name": "05_settings_general",
+      "nonblack_pct_delta": 0.0,
+      "nonblack_pct_trace": 64.7868,
+      "ok": true,
+      "pixel_sha256": "593be1f83ea4bfdbfcf84e0ab650940fbe4ddd0fca65d0cc64197a64713ffc93",
+      "png": "05_settings_general.png",
+      "recomputed_pixel_sha256": "593be1f83ea4bfdbfcf84e0ab650940fbe4ddd0fca65d0cc64197a64713ffc93",
+      "recomputed_sha256": "8630ad50856b8ef5066386fddd2a4f91949f9a17e1e79e55e3b1832ee1546891",
+      "sha256": "8630ad50856b8ef5066386fddd2a4f91949f9a17e1e79e55e3b1832ee1546891",
+      "stats": {
+        "color_classes": 111,
+        "mean_luma": 35.789620632584466,
+        "nonblack_pct": 64.78678385416667
+      },
+      "width": 1024
+    },
+    {
+      "bpp": 4,
+      "bytes": 490000,
+      "color_classes": 125,
+      "filter_counts": [
+        576,
+        0,
+        0,
+        0,
+        0
+      ],
+      "height": 576,
+      "lossless_repack": false,
+      "mean_luma_delta": 0.0,
+      "mean_luma_trace": 38.3422,
+      "name": "06_settings_sound",
+      "nonblack_pct_delta": 0.0,
+      "nonblack_pct_trace": 77.577,
+      "ok": true,
+      "pixel_sha256": "497c01bc0098639575882a3495b889aa9e42867a50c8bc7c7bb3a2529e088781",
+      "png": "06_settings_sound.png",
+      "recomputed_pixel_sha256": "497c01bc0098639575882a3495b889aa9e42867a50c8bc7c7bb3a2529e088781",
+      "recomputed_sha256": "b22b1f2da101db840503764038b07d25dc0e91dcab06517df2117fb11393a095",
+      "sha256": "b22b1f2da101db840503764038b07d25dc0e91dcab06517df2117fb11393a095",
+      "stats": {
+        "color_classes": 125,
+        "mean_luma": 38.34219851344032,
+        "nonblack_pct": 77.57703993055556
+      },
+      "width": 1024
+    },
+    {
+      "bpp": 4,
+      "bytes": 543838,
+      "color_classes": 116,
+      "filter_counts": [
+        576,
+        0,
+        0,
+        0,
+        0
+      ],
+      "height": 576,
+      "lossless_repack": false,
+      "mean_luma_delta": 0.0,
+      "mean_luma_trace": 41.272,
+      "name": "07_settings_language",
+      "nonblack_pct_delta": 0.0,
+      "nonblack_pct_trace": 83.903,
+      "ok": true,
+      "pixel_sha256": "cf79bd579aa87bd3377d215d2316361664ed41df2170f4e0088782ecdb0f6fd0",
+      "png": "07_settings_language.png",
+      "recomputed_pixel_sha256": "cf79bd579aa87bd3377d215d2316361664ed41df2170f4e0088782ecdb0f6fd0",
+      "recomputed_sha256": "a60424fbfebe50470e8e5aabcdc354a8848ed13b532245e52f67f12f2c13a02b",
+      "sha256": "a60424fbfebe50470e8e5aabcdc354a8848ed13b532245e52f67f12f2c13a02b",
+      "stats": {
+        "color_classes": 116,
+        "mean_luma": 41.27199137368197,
+        "nonblack_pct": 83.90299479166667
+      },
+      "width": 1024
+    },
+    {
+      "bpp": 4,
+      "bytes": 752932,
+      "color_classes": 412,
+      "filter_counts": [
+        576,
+        0,
+        0,
+        0,
+        0
+      ],
+      "height": 576,
+      "lossless_repack": false,
+      "mean_luma_delta": 0.0,
+      "mean_luma_trace": 39.0145,
+      "name": "08_back_to_title",
+      "nonblack_pct_delta": 0.0,
+      "nonblack_pct_trace": 92.7083,
+      "ok": true,
+      "pixel_sha256": "f434a5f184a568ee10e602931f626783df7f8909c6ca0713829573d353f14aae",
+      "png": "08_back_to_title.png",
+      "recomputed_pixel_sha256": "f434a5f184a568ee10e602931f626783df7f8909c6ca0713829573d353f14aae",
+      "recomputed_sha256": "bd3d2a385b0330eb5fd275a7b011d8615f600ec422943ecbcaa2f30c3d0b77f8",
+      "sha256": "bd3d2a385b0330eb5fd275a7b011d8615f600ec422943ecbcaa2f30c3d0b77f8",
+      "stats": {
+        "color_classes": 412,
+        "mean_luma": 39.01447252060406,
+        "nonblack_pct": 92.70833333333333
+      },
+      "width": 1024
+    },
+    {
+      "bpp": 4,
+      "bytes": 543504,
+      "color_classes": 111,
+      "filter_counts": [
+        576,
+        0,
+        0,
+        0,
+        0
+      ],
+      "height": 576,
+      "lossless_repack": false,
+      "mean_luma_delta": 0.0,
+      "mean_luma_trace": 34.558,
+      "name": "09_difficulty",
+      "nonblack_pct_delta": 0.0,
+      "nonblack_pct_trace": 68.2319,
+      "ok": true,
+      "pixel_sha256": "1fecb4dd5ec99cf4bb03b7c1c3217e8283ab89af9a9a2ebf1ef7a4737a624f7c",
+      "png": "09_difficulty.png",
+      "recomputed_pixel_sha256": "1fecb4dd5ec99cf4bb03b7c1c3217e8283ab89af9a9a2ebf1ef7a4737a624f7c",
+      "recomputed_sha256": "7ec57757ef1dcf59a1a99ef2344e3b05028bdb521292c48b6d5e43b0b934e8f4",
+      "sha256": "7ec57757ef1dcf59a1a99ef2344e3b05028bdb521292c48b6d5e43b0b934e8f4",
+      "stats": {
+        "color_classes": 111,
+        "mean_luma": 34.55803591578352,
+        "nonblack_pct": 68.23187934027777
+      },
+      "width": 1024
+    }
+  ],
+  "summary": {
+    "attach_events": 0,
+    "distinct_pixel_digests": 9,
+    "elapsed_ms": 122024,
+    "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "host": "runnervm4wwbs",
+    "input_events": 9,
+    "launch_events": 1,
+    "markers": 5,
+    "max_png_bytes_cap": 1048576,
+    "max_screen_bytes": 752932,
+    "result_status": "ok",
+    "result_steps": 48,
+    "screens": 9,
+    "stats_checked": 9,
+    "stats_mismatch": 0,
+    "sync_events": 8,
+    "total_stored_png_bytes": 3716566,
+    "trace_events": 59,
+    "trace_screenshots": 9
+  },
+  "warnings": []
+}

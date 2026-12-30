@@ -1,0 +1,1346 @@
+{
+  "errors": [
+    "14_first_toast_glass: no expected signature within MAD 8.0: {'toast_pre': 11.5069}",
+    "20_turn1_board: no expected signature within MAD 8.0: {'turn1_board': 36.4236}",
+    "27_round_turn2_board: no expected signature within MAD 8.0: {'turn2_board': 9.5347}",
+    "28_skill_pick_a_shot: no expected signature within MAD 8.0: {'p49_pick_a_shot': 26.1806, 'skill_cutin': 31.5347}",
+    "36_level_result: no expected signature within MAD 8.0: {'level_result': 57.0972}",
+    "45_bar_book_piles: no expected signature within MAD 8.0: {'p49_book_piles': 43.8472}",
+    "46_examine_prompt: no expected signature within MAD 8.0: {'p49_examine_prompt': 53.6458}",
+    "47_search_notes: no expected signature within MAD 8.0: {'p49_notes': 35.0278}",
+    "48_search_notes_closed: no expected signature within MAD 8.0: {'p49_book_piles': 35.3681}"
+  ],
+  "max_mad": 8.0,
+  "ok": false,
+  "schema": "dg.p49.sig_audit.v1",
+  "screens": [
+    {
+      "best_mad": 1.0069,
+      "best_sig": "lang_select",
+      "expect": [
+        "lang_select"
+      ],
+      "expect_mads": {
+        "lang_select": 1.0069
+      },
+      "expect_pass": true,
+      "height": 576,
+      "name": "01_lang_select",
+      "pixel_sha256": "17dd8316c5777ccf5e607e7dda2cdc9b57545e0623702ea0c9de9c2d3c09aa2b",
+      "top3": [
+        {
+          "mad": 1.0069,
+          "sig": "lang_select"
+        },
+        {
+          "mad": 6.7917,
+          "sig": "legal_notice"
+        },
+        {
+          "mad": 7.4653,
+          "sig": "p49_opening_quote"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 0.3403,
+      "best_sig": "splash_alliance",
+      "expect": [
+        "splash_alliance"
+      ],
+      "expect_mads": {
+        "splash_alliance": 0.3403
+      },
+      "expect_pass": true,
+      "height": 576,
+      "name": "02_boot_video_splash",
+      "pixel_sha256": "3cc55e672645bcce29d51fb07238ac7cf60385b82fcda1cfe94b73eb1ce52f5e",
+      "top3": [
+        {
+          "mad": 0.3403,
+          "sig": "splash_alliance"
+        },
+        {
+          "mad": 164.0139,
+          "sig": "double_fist_toast"
+        },
+        {
+          "mad": 178.7292,
+          "sig": "p49_toast_talk"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 3.6736,
+      "best_sig": "title",
+      "expect": [
+        "title"
+      ],
+      "expect_mads": {
+        "title": 3.6736
+      },
+      "expect_pass": true,
+      "height": 576,
+      "name": "03_title",
+      "pixel_sha256": "5991b79b3141abdc8ea16782fbf404239700cc16fd4afd0d57cb7fc9be93333d",
+      "top3": [
+        {
+          "mad": 3.6736,
+          "sig": "title"
+        },
+        {
+          "mad": 15.1181,
+          "sig": "p49_notes"
+        },
+        {
+          "mad": 16.5278,
+          "sig": "p49_settings_sound"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 2.6736,
+      "best_sig": "difficulty",
+      "expect": [
+        "difficulty"
+      ],
+      "expect_mads": {
+        "difficulty": 2.6736
+      },
+      "expect_pass": true,
+      "height": 576,
+      "name": "04_difficulty",
+      "pixel_sha256": "11592cdc67b984c2b7fc6cf7aa43cae4cfb4b3801e1fa4234080bb3734eb5b9f",
+      "top3": [
+        {
+          "mad": 2.6736,
+          "sig": "difficulty"
+        },
+        {
+          "mad": 12.6181,
+          "sig": "p49_settings_general"
+        },
+        {
+          "mad": 12.7361,
+          "sig": "settings"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 0.1806,
+      "best_sig": "p49_opening_quote",
+      "expect": [
+        "p49_opening_quote"
+      ],
+      "expect_mads": {
+        "p49_opening_quote": 0.1806
+      },
+      "expect_pass": true,
+      "height": 576,
+      "name": "05_opening_quote",
+      "pixel_sha256": "c99433f20a214ffe9abb986cc6a33db115d46cef2286b53e0d108641e6b2955f",
+      "top3": [
+        {
+          "mad": 0.1806,
+          "sig": "p49_opening_quote"
+        },
+        {
+          "mad": 7.9931,
+          "sig": "legal_notice"
+        },
+        {
+          "mad": 8.0764,
+          "sig": "p49_opening_cutscene"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 1.6042,
+      "best_sig": "p49_opening_cutscene",
+      "expect": [
+        "p49_opening_cutscene"
+      ],
+      "expect_mads": {
+        "p49_opening_cutscene": 1.6042
+      },
+      "expect_pass": true,
+      "height": 576,
+      "name": "06_opening_cutscene_page",
+      "pixel_sha256": "8d73b540e46ec65197fb10295dc4d7764c82d2396730c6e6e07d2d6f5e28910c",
+      "top3": [
+        {
+          "mad": 1.6042,
+          "sig": "p49_opening_cutscene"
+        },
+        {
+          "mad": 7.2639,
+          "sig": "skip_dialog"
+        },
+        {
+          "mad": 9.6944,
+          "sig": "p49_opening_quote"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 1.375,
+      "best_sig": "skip_dialog",
+      "expect": [
+        "skip_dialog"
+      ],
+      "expect_mads": {
+        "skip_dialog": 1.375
+      },
+      "expect_pass": true,
+      "height": 576,
+      "name": "07_skip_event_scenes_confirm",
+      "pixel_sha256": "ac6238b8cb98ad32d7dcdc31f0eb6667e878a46737dc9541f88698bf309c3e76",
+      "top3": [
+        {
+          "mad": 1.375,
+          "sig": "skip_dialog"
+        },
+        {
+          "mad": 5.9236,
+          "sig": "p49_opening_cutscene"
+        },
+        {
+          "mad": 9.4167,
+          "sig": "p49_opening_quote"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 0.1667,
+      "best_sig": "bar_intro",
+      "expect": [
+        "bar_intro"
+      ],
+      "expect_mads": {
+        "bar_intro": 0.1667
+      },
+      "expect_pass": true,
+      "height": 576,
+      "name": "08_bar_intro",
+      "pixel_sha256": "8c43b9de84d520b1f52794417911883d7838ce3af1698a922eab5ea04aed0596",
+      "top3": [
+        {
+          "mad": 0.1667,
+          "sig": "bar_intro"
+        },
+        {
+          "mad": 11.1042,
+          "sig": "p49_opening_quote"
+        },
+        {
+          "mad": 11.9861,
+          "sig": "legal_notice"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 0.9236,
+      "best_sig": "bar_intro",
+      "expect": [],
+      "expect_mads": {},
+      "expect_pass": null,
+      "height": 576,
+      "name": "09_bar_free_roam",
+      "pixel_sha256": "71ef5604fbb7ced44742e6477a69bae231938f54d595a4bc46a9a87cc7857ef1",
+      "top3": [
+        {
+          "mad": 0.9236,
+          "sig": "bar_intro"
+        },
+        {
+          "mad": 11.5972,
+          "sig": "p49_opening_quote"
+        },
+        {
+          "mad": 12.5486,
+          "sig": "legal_notice"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 1.9722,
+      "best_sig": "fam_talk",
+      "expect": [
+        "fam_talk"
+      ],
+      "expect_mads": {
+        "fam_talk": 1.9722
+      },
+      "expect_pass": true,
+      "height": 576,
+      "name": "10_bar_bartender",
+      "pixel_sha256": "cf704ca10d44baef055fd850f92e18d16ee676c6c68f747de5a02a58a834035f",
+      "top3": [
+        {
+          "mad": 1.9722,
+          "sig": "fam_talk"
+        },
+        {
+          "mad": 28.0278,
+          "sig": "p49_toast_talk"
+        },
+        {
+          "mad": 30.6389,
+          "sig": "toast_pre"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 1.9236,
+      "best_sig": "fam_talk",
+      "expect": [
+        "fam_talk"
+      ],
+      "expect_mads": {
+        "fam_talk": 1.9236
+      },
+      "expect_pass": true,
+      "height": 576,
+      "name": "11_fam_intro_cg",
+      "pixel_sha256": "a7a8db88f4f2cbfda346f397818f3a86de6ec6f7e9c66442cb68c0e5dede168b",
+      "top3": [
+        {
+          "mad": 1.9236,
+          "sig": "fam_talk"
+        },
+        {
+          "mad": 27.8958,
+          "sig": "p49_toast_talk"
+        },
+        {
+          "mad": 30.2708,
+          "sig": "toast_pre"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 0.6181,
+      "best_sig": "choose_tutorial",
+      "expect": [
+        "choose_tutorial"
+      ],
+      "expect_mads": {
+        "choose_tutorial": 0.6181
+      },
+      "expect_pass": true,
+      "height": 576,
+      "name": "12_fam_choose_glasses",
+      "pixel_sha256": "4ffa9952509201a8da2bee2befc7597db2f254e6d79927ccf9ad4e2ffff18c83",
+      "top3": [
+        {
+          "mad": 0.6181,
+          "sig": "choose_tutorial"
+        },
+        {
+          "mad": 14.125,
+          "sig": "p49_glass_choose"
+        },
+        {
+          "mad": 15.9444,
+          "sig": "choose2_phase"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 4.375,
+      "best_sig": "choose_tutorial",
+      "expect": [
+        "choose_tutorial"
+      ],
+      "expect_mads": {
+        "choose_tutorial": 4.375
+      },
+      "expect_pass": true,
+      "height": 576,
+      "name": "13_fam_choose_pressed",
+      "pixel_sha256": "11dbf9e3949fc61f95ade0a4c3b30f4729f095718737086fb17d3c77c0eb93cd",
+      "top3": [
+        {
+          "mad": 4.375,
+          "sig": "choose_tutorial"
+        },
+        {
+          "mad": 13.9653,
+          "sig": "p49_glass_choose"
+        },
+        {
+          "mad": 15.3264,
+          "sig": "puke_face"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 11.5069,
+      "best_sig": "toast_pre",
+      "expect": [
+        "toast_pre"
+      ],
+      "expect_mads": {
+        "toast_pre": 11.5069
+      },
+      "expect_pass": false,
+      "height": 576,
+      "name": "14_first_toast_glass",
+      "pixel_sha256": "3506c1a4d76de91b26092487b2988d486eaf4622ef59b802cf4896a7b04d295c",
+      "top3": [
+        {
+          "mad": 11.5069,
+          "sig": "toast_pre"
+        },
+        {
+          "mad": 15.9583,
+          "sig": "choose_tutorial"
+        },
+        {
+          "mad": 20.375,
+          "sig": "p49_first_drink"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 4.8264,
+      "best_sig": "toast_pre",
+      "expect": [
+        "toast_pre"
+      ],
+      "expect_mads": {
+        "toast_pre": 4.8264
+      },
+      "expect_pass": true,
+      "height": 576,
+      "name": "15_first_toast_tutorial",
+      "pixel_sha256": "1c9aa7dde0cb85f2b49530c676693db1879f71eb7cd643f4a7fd06ee835b0abe",
+      "top3": [
+        {
+          "mad": 4.8264,
+          "sig": "toast_pre"
+        },
+        {
+          "mad": 17.6389,
+          "sig": "drink_cutin"
+        },
+        {
+          "mad": 17.6389,
+          "sig": "p49_board_locked"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 5.2986,
+      "best_sig": "toast_pre",
+      "expect": [
+        "toast_pre"
+      ],
+      "expect_mads": {
+        "toast_pre": 5.2986
+      },
+      "expect_pass": true,
+      "height": 576,
+      "name": "16_tutorial_first_toast_cutin",
+      "pixel_sha256": "8f42644b25275bb1bdcd57a56fede8c1eeac3dbf31a78e8ca06f9f0f0e0325cb",
+      "top3": [
+        {
+          "mad": 5.2986,
+          "sig": "toast_pre"
+        },
+        {
+          "mad": 19.1944,
+          "sig": "drink_cutin"
+        },
+        {
+          "mad": 19.1944,
+          "sig": "p49_board_locked"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 25.8681,
+      "best_sig": "skill_cutin",
+      "expect": [],
+      "expect_mads": {},
+      "expect_pass": null,
+      "height": 576,
+      "name": "17_tutorial_story_line",
+      "pixel_sha256": "a3afca97066ccf73e8a5c41ab9789b241539642e531b8b95d26bd6d5a1b0be39",
+      "top3": [
+        {
+          "mad": 25.8681,
+          "sig": "skill_cutin"
+        },
+        {
+          "mad": 26.8681,
+          "sig": "p49_notes"
+        },
+        {
+          "mad": 27.5417,
+          "sig": "p49_pause_menu"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 25.7917,
+      "best_sig": "skill_cutin",
+      "expect": [],
+      "expect_mads": {},
+      "expect_pass": null,
+      "height": 576,
+      "name": "18_tutorial_hand_hint",
+      "pixel_sha256": "9fcf97b9ab69d30f71794ea59722140c9346880cfe44b8a35d3267c83ea98437",
+      "top3": [
+        {
+          "mad": 25.7917,
+          "sig": "skill_cutin"
+        },
+        {
+          "mad": 26.8194,
+          "sig": "p49_notes"
+        },
+        {
+          "mad": 27.6736,
+          "sig": "p49_pause_menu"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 0.0903,
+      "best_sig": "skip_dialog",
+      "expect": [
+        "skip_dialog"
+      ],
+      "expect_mads": {
+        "skip_dialog": 0.0903
+      },
+      "expect_pass": true,
+      "height": 576,
+      "name": "19_tutorial_skip_cg",
+      "pixel_sha256": "d3d3bea8f8f709dc89c778a4bba4cb4e0e6572e11b42644310b1554740729f12",
+      "top3": [
+        {
+          "mad": 0.0903,
+          "sig": "skip_dialog"
+        },
+        {
+          "mad": 6.7639,
+          "sig": "p49_opening_cutscene"
+        },
+        {
+          "mad": 10.6181,
+          "sig": "p49_opening_quote"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 9.4514,
+      "best_sig": "puke_face",
+      "expect": [
+        "turn1_board"
+      ],
+      "expect_mads": {
+        "turn1_board": 36.4236
+      },
+      "expect_pass": false,
+      "height": 576,
+      "name": "20_turn1_board",
+      "pixel_sha256": "584e099401ab1be3c56429eef2b3aa28441440e70f146083153356784daee6e0",
+      "top3": [
+        {
+          "mad": 9.4514,
+          "sig": "puke_face"
+        },
+        {
+          "mad": 17.625,
+          "sig": "drink_cutin"
+        },
+        {
+          "mad": 17.625,
+          "sig": "p49_board_locked"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 1.2083,
+      "best_sig": "tutorial_popup",
+      "expect": [],
+      "expect_mads": {},
+      "expect_pass": null,
+      "height": 576,
+      "name": "21_round_view_hand",
+      "pixel_sha256": "d0ab2ef92065a23a55bbe17400c3cdceda83678dfb8e2687a2f7ad7052968ed8",
+      "top3": [
+        {
+          "mad": 1.2083,
+          "sig": "tutorial_popup"
+        },
+        {
+          "mad": 14.1944,
+          "sig": "skip_dialog"
+        },
+        {
+          "mad": 15.5347,
+          "sig": "p49_opening_cutscene"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 0.9097,
+      "best_sig": "tutorial_popup",
+      "expect": [],
+      "expect_mads": {},
+      "expect_pass": null,
+      "height": 576,
+      "name": "22_round_bottle_select",
+      "pixel_sha256": "e42b2d7bac1310b37cf0f569bf3cc470facd2aeb570e19968e313ff2c0fcf3a5",
+      "top3": [
+        {
+          "mad": 0.9097,
+          "sig": "tutorial_popup"
+        },
+        {
+          "mad": 14.6319,
+          "sig": "skip_dialog"
+        },
+        {
+          "mad": 15.8611,
+          "sig": "p49_opening_cutscene"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 0.6528,
+      "best_sig": "tutorial_popup",
+      "expect": [],
+      "expect_mads": {},
+      "expect_pass": null,
+      "height": 576,
+      "name": "23_round_glass_pick",
+      "pixel_sha256": "98692f235559c80a5c0c4def55612a3e287c6f4408949082b0c5807f4dec9a12",
+      "top3": [
+        {
+          "mad": 0.6528,
+          "sig": "tutorial_popup"
+        },
+        {
+          "mad": 14.5833,
+          "sig": "skip_dialog"
+        },
+        {
+          "mad": 15.9375,
+          "sig": "p49_opening_cutscene"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 1.3611,
+      "best_sig": "tutorial_popup",
+      "expect": [],
+      "expect_mads": {},
+      "expect_pass": null,
+      "height": 576,
+      "name": "24_round_first_drink",
+      "pixel_sha256": "3f9fcc4fa59d62cbf55f50a5f3ebdb839e472e9d79b21d8c4a78c470f9adb0c1",
+      "top3": [
+        {
+          "mad": 1.3611,
+          "sig": "tutorial_popup"
+        },
+        {
+          "mad": 14.0278,
+          "sig": "skip_dialog"
+        },
+        {
+          "mad": 15.3958,
+          "sig": "p49_opening_cutscene"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 1.1458,
+      "best_sig": "tutorial_popup",
+      "expect": [],
+      "expect_mads": {},
+      "expect_pass": null,
+      "height": 576,
+      "name": "25_round_drink_locked",
+      "pixel_sha256": "6ee39a3d1e37320c2790e0e9697e1c10e637c6d22bfebe7021fa03de2cca0f3c",
+      "top3": [
+        {
+          "mad": 1.1458,
+          "sig": "tutorial_popup"
+        },
+        {
+          "mad": 14.2847,
+          "sig": "skip_dialog"
+        },
+        {
+          "mad": 15.625,
+          "sig": "p49_opening_cutscene"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 1.8819,
+      "best_sig": "glass_selected",
+      "expect": [],
+      "expect_mads": {},
+      "expect_pass": null,
+      "height": 576,
+      "name": "26_round_toast_cg",
+      "pixel_sha256": "715f5c09286538bdd6cec4cb991efeabfcfc13eae6162ad652cd86061acde43d",
+      "top3": [
+        {
+          "mad": 1.8819,
+          "sig": "glass_selected"
+        },
+        {
+          "mad": 5.1458,
+          "sig": "turn2_board"
+        },
+        {
+          "mad": 5.5208,
+          "sig": "turn1_board"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 8.8958,
+      "best_sig": "turn1_board",
+      "expect": [
+        "turn2_board"
+      ],
+      "expect_mads": {
+        "turn2_board": 9.5347
+      },
+      "expect_pass": false,
+      "height": 576,
+      "name": "27_round_turn2_board",
+      "pixel_sha256": "98827712b905d21facf5e2136a4b2957e02a3a8b0c9576acf364736a6b7ea7e2",
+      "top3": [
+        {
+          "mad": 8.8958,
+          "sig": "turn1_board"
+        },
+        {
+          "mad": 9.5347,
+          "sig": "turn2_board"
+        },
+        {
+          "mad": 12.4653,
+          "sig": "glass_selected"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 15.6875,
+      "best_sig": "drink_cutin",
+      "expect": [
+        "p49_pick_a_shot",
+        "skill_cutin"
+      ],
+      "expect_mads": {
+        "p49_pick_a_shot": 26.1806,
+        "skill_cutin": 31.5347
+      },
+      "expect_pass": false,
+      "height": 576,
+      "name": "28_skill_pick_a_shot",
+      "pixel_sha256": "9dd6a5816da84313c3dae3c2c6102063f7fb4bd22ac557815f17a07e1ef39742",
+      "top3": [
+        {
+          "mad": 15.6875,
+          "sig": "drink_cutin"
+        },
+        {
+          "mad": 15.6875,
+          "sig": "p49_board_locked"
+        },
+        {
+          "mad": 16.1319,
+          "sig": "p49_glass_reveal"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 10.8056,
+      "best_sig": "puke_talk",
+      "expect": [],
+      "expect_mads": {},
+      "expect_pass": null,
+      "height": 576,
+      "name": "29_skill_select_glasses",
+      "pixel_sha256": "66dcddbbd23699ad1e50bba4783c4f278b75bc2ea0ba66db9bd811bf870177db",
+      "top3": [
+        {
+          "mad": 10.8056,
+          "sig": "puke_talk"
+        },
+        {
+          "mad": 14.3333,
+          "sig": "p49_glass_reveal"
+        },
+        {
+          "mad": 14.4306,
+          "sig": "drink_cutin"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 9.0347,
+      "best_sig": "p49_toast_talk",
+      "expect": [],
+      "expect_mads": {},
+      "expect_pass": null,
+      "height": 576,
+      "name": "30_skill_glass_pick",
+      "pixel_sha256": "854e7cae75d415b5eecc86d2660243ec1afbe192d7a8e132ccc251c5b010d77d",
+      "top3": [
+        {
+          "mad": 9.0347,
+          "sig": "p49_toast_talk"
+        },
+        {
+          "mad": 16.9514,
+          "sig": "toast_pre"
+        },
+        {
+          "mad": 22.375,
+          "sig": "puke_talk"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 7.5833,
+      "best_sig": "p49_toast_talk",
+      "expect": [],
+      "expect_mads": {},
+      "expect_pass": null,
+      "height": 576,
+      "name": "31_skill_toast",
+      "pixel_sha256": "f0dd7eac20e55a75ba241832649c64ab6d7f8e46a9ca726172c0be6fedfb2973",
+      "top3": [
+        {
+          "mad": 7.5833,
+          "sig": "p49_toast_talk"
+        },
+        {
+          "mad": 17.2431,
+          "sig": "double_fist_toast"
+        },
+        {
+          "mad": 22.7083,
+          "sig": "toast_pre"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 8.0556,
+      "best_sig": "p49_toast_talk",
+      "expect": [],
+      "expect_mads": {},
+      "expect_pass": null,
+      "height": 576,
+      "name": "32_skill_cheers",
+      "pixel_sha256": "ddaa4152ea92a23829d1582a9774210c679974fff950a013e4d17a524265c03a",
+      "top3": [
+        {
+          "mad": 8.0556,
+          "sig": "p49_toast_talk"
+        },
+        {
+          "mad": 16.0069,
+          "sig": "double_fist_toast"
+        },
+        {
+          "mad": 24.3542,
+          "sig": "puke_talk"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 19.3264,
+      "best_sig": "puke_talk",
+      "expect": [],
+      "expect_mads": {},
+      "expect_pass": null,
+      "height": 576,
+      "name": "33_fam_drunk_reaction",
+      "pixel_sha256": "4be16c14585cbfbe161644c02efaa06ae51f4889b05da12382118decfd0cb29e",
+      "top3": [
+        {
+          "mad": 19.3264,
+          "sig": "puke_talk"
+        },
+        {
+          "mad": 23.0486,
+          "sig": "p49_glass_reveal"
+        },
+        {
+          "mad": 23.6042,
+          "sig": "drink_cutin"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 9.4375,
+      "best_sig": "drink_cutin",
+      "expect": [],
+      "expect_mads": {},
+      "expect_pass": null,
+      "height": 576,
+      "name": "34_fam_result_dialogue",
+      "pixel_sha256": "d512c6a2a039aa6450850ed47aeca3a9fa89317e13be46e50d322eda1947df1d",
+      "top3": [
+        {
+          "mad": 9.4375,
+          "sig": "drink_cutin"
+        },
+        {
+          "mad": 9.4375,
+          "sig": "p49_board_locked"
+        },
+        {
+          "mad": 10.7569,
+          "sig": "p49_glass_reveal"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 9.4583,
+      "best_sig": "turn2_board",
+      "expect": [],
+      "expect_mads": {},
+      "expect_pass": null,
+      "height": 576,
+      "name": "35_round_closing_line",
+      "pixel_sha256": "e522e862eaa20c11165a25f349323c3859e72174b4058b4ca0fba7cca3cb70e0",
+      "top3": [
+        {
+          "mad": 9.4583,
+          "sig": "turn2_board"
+        },
+        {
+          "mad": 10.4861,
+          "sig": "turn1_board"
+        },
+        {
+          "mad": 10.8472,
+          "sig": "glass_selected"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 6.0278,
+      "best_sig": "turn2_board",
+      "expect": [
+        "level_result"
+      ],
+      "expect_mads": {
+        "level_result": 57.0972
+      },
+      "expect_pass": false,
+      "height": 576,
+      "name": "36_level_result",
+      "pixel_sha256": "a694e383d98ffa18790bd4ac1dfbff14d6ab5a2ddaeeaa049ccf6039e364f955",
+      "top3": [
+        {
+          "mad": 6.0278,
+          "sig": "turn2_board"
+        },
+        {
+          "mad": 7.5833,
+          "sig": "glass_selected"
+        },
+        {
+          "mad": 7.5833,
+          "sig": "turn1_board"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 11.1528,
+      "best_sig": "turn2_board",
+      "expect": [],
+      "expect_mads": {},
+      "expect_pass": null,
+      "height": 576,
+      "name": "37_postround_bar_scene",
+      "pixel_sha256": "582288e87a2a652e2f3222f44bc519ddb15b323fc6530d5caad2275eef8cdf43",
+      "top3": [
+        {
+          "mad": 11.1528,
+          "sig": "turn2_board"
+        },
+        {
+          "mad": 11.7917,
+          "sig": "turn1_board"
+        },
+        {
+          "mad": 13.1389,
+          "sig": "glass_selected"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 11.4653,
+      "best_sig": "turn2_board",
+      "expect": [],
+      "expect_mads": {},
+      "expect_pass": null,
+      "height": 576,
+      "name": "38_postround_dialogue",
+      "pixel_sha256": "7a9321206177e83873e87a121953be4696ce73a7a9c398ab5490b5065714299f",
+      "top3": [
+        {
+          "mad": 11.4653,
+          "sig": "turn2_board"
+        },
+        {
+          "mad": 12.1597,
+          "sig": "turn1_board"
+        },
+        {
+          "mad": 13.4931,
+          "sig": "glass_selected"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 4.1597,
+      "best_sig": "pause_menu",
+      "expect": [
+        "p49_pause_menu",
+        "pause_menu"
+      ],
+      "expect_mads": {
+        "p49_pause_menu": 4.6875,
+        "pause_menu": 4.1597
+      },
+      "expect_pass": true,
+      "height": 576,
+      "name": "39_pause_menu",
+      "pixel_sha256": "10b23872cfc11b14730a0ae39a24b153e9dcb4b31d899c5977f5995e1e25204a",
+      "top3": [
+        {
+          "mad": 4.1597,
+          "sig": "pause_menu"
+        },
+        {
+          "mad": 4.6875,
+          "sig": "p49_pause_menu"
+        },
+        {
+          "mad": 14.0417,
+          "sig": "p49_notes"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 1.3056,
+      "best_sig": "settings",
+      "expect": [
+        "p49_settings_general",
+        "p49_settings_sound",
+        "p49_settings_language"
+      ],
+      "expect_mads": {
+        "p49_settings_general": 1.8681,
+        "p49_settings_language": 10.3819,
+        "p49_settings_sound": 7.5972
+      },
+      "expect_pass": true,
+      "height": 576,
+      "name": "40_settings_opened",
+      "pixel_sha256": "872d0ee7c3e63451022a32cfa075300cc6a060935967b2e520a654eb654e944d",
+      "top3": [
+        {
+          "mad": 1.3056,
+          "sig": "settings"
+        },
+        {
+          "mad": 1.8681,
+          "sig": "p49_settings_general"
+        },
+        {
+          "mad": 7.5972,
+          "sig": "p49_settings_sound"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 1.3681,
+      "best_sig": "p49_settings_sound",
+      "expect": [
+        "p49_settings_sound"
+      ],
+      "expect_mads": {
+        "p49_settings_sound": 1.3681
+      },
+      "expect_pass": true,
+      "height": 576,
+      "name": "41_settings_sound",
+      "pixel_sha256": "662c32fabf7ae00ff64285245d98c665ea9272f2d7bd8c12f96d8f215e130f05",
+      "top3": [
+        {
+          "mad": 1.3681,
+          "sig": "p49_settings_sound"
+        },
+        {
+          "mad": 6.9444,
+          "sig": "p49_settings_language"
+        },
+        {
+          "mad": 7.4514,
+          "sig": "settings"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 1.4097,
+      "best_sig": "p49_settings_language",
+      "expect": [
+        "p49_settings_language"
+      ],
+      "expect_mads": {
+        "p49_settings_language": 1.4097
+      },
+      "expect_pass": true,
+      "height": 576,
+      "name": "42_settings_language",
+      "pixel_sha256": "962083741efb04bd13ad630cd2af54e1ee280f953f7b6566750e5d7b604a258b",
+      "top3": [
+        {
+          "mad": 1.4097,
+          "sig": "p49_settings_language"
+        },
+        {
+          "mad": 7.0278,
+          "sig": "p49_settings_sound"
+        },
+        {
+          "mad": 10.2361,
+          "sig": "settings"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 3.6667,
+      "best_sig": "p49_pause_menu",
+      "expect": [
+        "p49_pause_menu",
+        "pause_menu"
+      ],
+      "expect_mads": {
+        "p49_pause_menu": 3.6667,
+        "pause_menu": 4.3333
+      },
+      "expect_pass": true,
+      "height": 576,
+      "name": "43_back_to_pause_menu",
+      "pixel_sha256": "d1c61cf071efd64d61d8ef109bef7ca7ef0599f2e058d56cb84fd51421878fab",
+      "top3": [
+        {
+          "mad": 3.6667,
+          "sig": "p49_pause_menu"
+        },
+        {
+          "mad": 4.3333,
+          "sig": "pause_menu"
+        },
+        {
+          "mad": 14.6319,
+          "sig": "p49_notes"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 2.7569,
+      "best_sig": "turn2_board",
+      "expect": [],
+      "expect_mads": {},
+      "expect_pass": null,
+      "height": 576,
+      "name": "44_bar_after_pause",
+      "pixel_sha256": "b483c151b796a6e436a28395e750a2b3d2bde29e1af7b39e37c9ee7ee458cd2b",
+      "top3": [
+        {
+          "mad": 2.7569,
+          "sig": "turn2_board"
+        },
+        {
+          "mad": 4.2431,
+          "sig": "glass_selected"
+        },
+        {
+          "mad": 4.6597,
+          "sig": "turn1_board"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 10.25,
+      "best_sig": "turn2_board",
+      "expect": [
+        "p49_book_piles"
+      ],
+      "expect_mads": {
+        "p49_book_piles": 43.8472
+      },
+      "expect_pass": false,
+      "height": 576,
+      "name": "45_bar_book_piles",
+      "pixel_sha256": "6ccd4db24ae1f1f237bcf37d9e0cd65c618660bb2cbd04e6d370802c526e445a",
+      "top3": [
+        {
+          "mad": 10.25,
+          "sig": "turn2_board"
+        },
+        {
+          "mad": 11.1944,
+          "sig": "turn1_board"
+        },
+        {
+          "mad": 14.0556,
+          "sig": "glass_selected"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 11.0417,
+      "best_sig": "turn2_board",
+      "expect": [
+        "p49_examine_prompt"
+      ],
+      "expect_mads": {
+        "p49_examine_prompt": 53.6458
+      },
+      "expect_pass": false,
+      "height": 576,
+      "name": "46_examine_prompt",
+      "pixel_sha256": "1febcbdfc6680971e58dc28a375fb75b3e89d3fb332ee68f70aa7ef5c7273267",
+      "top3": [
+        {
+          "mad": 11.0417,
+          "sig": "turn2_board"
+        },
+        {
+          "mad": 11.9861,
+          "sig": "turn1_board"
+        },
+        {
+          "mad": 14.8194,
+          "sig": "glass_selected"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 2.4861,
+      "best_sig": "p49_glass_reveal",
+      "expect": [
+        "p49_notes"
+      ],
+      "expect_mads": {
+        "p49_notes": 35.0278
+      },
+      "expect_pass": false,
+      "height": 576,
+      "name": "47_search_notes",
+      "pixel_sha256": "81c84d476b86f5c70e4730e56f86a53dd49f29156caa35996f8929ea66f72e45",
+      "top3": [
+        {
+          "mad": 2.4861,
+          "sig": "p49_glass_reveal"
+        },
+        {
+          "mad": 5.6806,
+          "sig": "drink_cutin"
+        },
+        {
+          "mad": 5.6806,
+          "sig": "p49_board_locked"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 7.6181,
+      "best_sig": "pickshot",
+      "expect": [
+        "p49_book_piles"
+      ],
+      "expect_mads": {
+        "p49_book_piles": 35.3681
+      },
+      "expect_pass": false,
+      "height": 576,
+      "name": "48_search_notes_closed",
+      "pixel_sha256": "56947f776b6c83ae4cead5e26aa5d40c9b24e0a4864ac89c2bf8140888ffab50",
+      "top3": [
+        {
+          "mad": 7.6181,
+          "sig": "pickshot"
+        },
+        {
+          "mad": 9.8819,
+          "sig": "p49_pick_a_shot"
+        },
+        {
+          "mad": 24.125,
+          "sig": "p49_notes"
+        }
+      ],
+      "width": 1024
+    }
+  ],
+  "sigs_dir": "C:\\dgps4-a9\\work\\p49cap\\capture\\scenarios\\sigs",
+  "source": "C:\\dgps4-a9\\work\\p49cap\\published\\full_flow_walkfix_a9"
+}

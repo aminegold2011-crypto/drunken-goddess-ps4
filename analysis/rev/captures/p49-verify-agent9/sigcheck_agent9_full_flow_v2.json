@@ -1,0 +1,997 @@
+{
+  "errors": [
+    "14_first_toast_glass: no expected signature within MAD 8.0: {'toast_pre': 11.4444}",
+    "20_turn1_board: no expected signature within MAD 8.0: {'turn1_board': 48.0764}",
+    "26_round_turn2_board: no expected signature within MAD 8.0: {'turn2_board': 43.0903}",
+    "28_skill_pick_a_shot_cutin: no expected signature within MAD 8.0: {'p49_pick_a_shot': 36.7569, 'skill_cutin': 26.7778}"
+  ],
+  "max_mad": 8.0,
+  "ok": false,
+  "schema": "dg.p49.sig_audit.v1",
+  "screens": [
+    {
+      "best_mad": 1.0069,
+      "best_sig": "lang_select",
+      "expect": [
+        "lang_select"
+      ],
+      "expect_mads": {
+        "lang_select": 1.0069
+      },
+      "expect_pass": true,
+      "height": 576,
+      "name": "01_lang_select",
+      "pixel_sha256": "3f989ad928e2b42f8a958a7b81d8f2617b6b0e3fd114d45ea2e49634690a3ce4",
+      "top3": [
+        {
+          "mad": 1.0069,
+          "sig": "lang_select"
+        },
+        {
+          "mad": 6.7917,
+          "sig": "legal_notice"
+        },
+        {
+          "mad": 7.4653,
+          "sig": "p49_opening_quote"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 0.8333,
+      "best_sig": "splash_alliance",
+      "expect": [
+        "splash_alliance"
+      ],
+      "expect_mads": {
+        "splash_alliance": 0.8333
+      },
+      "expect_pass": true,
+      "height": 576,
+      "name": "02_boot_video_splash",
+      "pixel_sha256": "51e056a15ecb359b605f0bdf99cf80fd48079106ce8046a4f0e30a7bb4075931",
+      "top3": [
+        {
+          "mad": 0.8333,
+          "sig": "splash_alliance"
+        },
+        {
+          "mad": 164.4931,
+          "sig": "double_fist_toast"
+        },
+        {
+          "mad": 179.2083,
+          "sig": "p49_toast_talk"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 3.6736,
+      "best_sig": "title",
+      "expect": [
+        "title"
+      ],
+      "expect_mads": {
+        "title": 3.6736
+      },
+      "expect_pass": true,
+      "height": 576,
+      "name": "03_title",
+      "pixel_sha256": "30b30a65f84666e18533596407d4a711acc1d4e5b5f1dd278235a5f156e635bc",
+      "top3": [
+        {
+          "mad": 3.6736,
+          "sig": "title"
+        },
+        {
+          "mad": 15.1181,
+          "sig": "p49_notes"
+        },
+        {
+          "mad": 16.5278,
+          "sig": "p49_settings_sound"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 2.5069,
+      "best_sig": "difficulty",
+      "expect": [
+        "difficulty"
+      ],
+      "expect_mads": {
+        "difficulty": 2.5069
+      },
+      "expect_pass": true,
+      "height": 576,
+      "name": "04_difficulty",
+      "pixel_sha256": "53188b4f0d68cdcbf88b0cf4a901f3d6d69da0dcda403774fa380c4ac22c5894",
+      "top3": [
+        {
+          "mad": 2.5069,
+          "sig": "difficulty"
+        },
+        {
+          "mad": 12.6319,
+          "sig": "p49_settings_general"
+        },
+        {
+          "mad": 12.7083,
+          "sig": "settings"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 0.1111,
+      "best_sig": "p49_opening_quote",
+      "expect": [
+        "p49_opening_quote"
+      ],
+      "expect_mads": {
+        "p49_opening_quote": 0.1111
+      },
+      "expect_pass": true,
+      "height": 576,
+      "name": "05_opening_quote",
+      "pixel_sha256": "325610a3f1fc2ffc59840633612e74ec65337a967497e1adab46e53443f85efa",
+      "top3": [
+        {
+          "mad": 0.1111,
+          "sig": "p49_opening_quote"
+        },
+        {
+          "mad": 7.9236,
+          "sig": "legal_notice"
+        },
+        {
+          "mad": 8.1597,
+          "sig": "p49_opening_cutscene"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 0.0,
+      "best_sig": "p49_opening_cutscene",
+      "expect": [
+        "p49_opening_cutscene"
+      ],
+      "expect_mads": {
+        "p49_opening_cutscene": 0.0
+      },
+      "expect_pass": true,
+      "height": 576,
+      "name": "06_opening_cutscene_page",
+      "pixel_sha256": "893be1ff957bc11a8c55a31740f1878dc7476fdf7be84c803bdcf2e0d25f86ad",
+      "top3": [
+        {
+          "mad": 0.0,
+          "sig": "p49_opening_cutscene"
+        },
+        {
+          "mad": 6.7569,
+          "sig": "skip_dialog"
+        },
+        {
+          "mad": 8.1042,
+          "sig": "p49_opening_quote"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 1.375,
+      "best_sig": "skip_dialog",
+      "expect": [
+        "skip_dialog"
+      ],
+      "expect_mads": {
+        "skip_dialog": 1.375
+      },
+      "expect_pass": true,
+      "height": 576,
+      "name": "07_skip_event_scenes_confirm",
+      "pixel_sha256": "e67279e33c74f8c1920e9561ac98f572093ff245b0a336bd30779272618e05b9",
+      "top3": [
+        {
+          "mad": 1.375,
+          "sig": "skip_dialog"
+        },
+        {
+          "mad": 5.9236,
+          "sig": "p49_opening_cutscene"
+        },
+        {
+          "mad": 8.1597,
+          "sig": "level_tutorial"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 0.1806,
+      "best_sig": "bar_intro",
+      "expect": [
+        "bar_intro"
+      ],
+      "expect_mads": {
+        "bar_intro": 0.1806
+      },
+      "expect_pass": true,
+      "height": 576,
+      "name": "08_bar_intro",
+      "pixel_sha256": "ef9e779562036e201d3d71d3d27afdbe21cc81814028941073ef9a155209b464",
+      "top3": [
+        {
+          "mad": 0.1806,
+          "sig": "bar_intro"
+        },
+        {
+          "mad": 11.0903,
+          "sig": "p49_opening_quote"
+        },
+        {
+          "mad": 11.9583,
+          "sig": "legal_notice"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 0.9236,
+      "best_sig": "bar_intro",
+      "expect": [],
+      "expect_mads": {},
+      "expect_pass": null,
+      "height": 576,
+      "name": "09_bar_free_roam",
+      "pixel_sha256": "7f6a5664d36dcf77b9857bf7444aa1d07f8b41977fa60fde27d5b3f5777fe2d9",
+      "top3": [
+        {
+          "mad": 0.9236,
+          "sig": "bar_intro"
+        },
+        {
+          "mad": 11.5972,
+          "sig": "p49_opening_quote"
+        },
+        {
+          "mad": 12.5486,
+          "sig": "legal_notice"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 14.25,
+      "best_sig": "bar_intro",
+      "expect": [],
+      "expect_mads": {},
+      "expect_pass": null,
+      "height": 576,
+      "name": "10_bar_bartender",
+      "pixel_sha256": "239c92b99eb28de47352b1c3804bbfb15b66ddd2690c68637778805df2ee5825",
+      "top3": [
+        {
+          "mad": 14.25,
+          "sig": "bar_intro"
+        },
+        {
+          "mad": 14.6736,
+          "sig": "near_counter"
+        },
+        {
+          "mad": 17.8403,
+          "sig": "lang_select"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 4.7847,
+      "best_sig": "fam_talk",
+      "expect": [
+        "fam_talk"
+      ],
+      "expect_mads": {
+        "fam_talk": 4.7847
+      },
+      "expect_pass": true,
+      "height": 576,
+      "name": "11_fam_intro_cg",
+      "pixel_sha256": "dcd6e9822dc8ef8cb9a2e01f736da7c137f8a781016087713ba95a6be9504838",
+      "top3": [
+        {
+          "mad": 4.7847,
+          "sig": "fam_talk"
+        },
+        {
+          "mad": 28.0486,
+          "sig": "p49_toast_talk"
+        },
+        {
+          "mad": 28.9167,
+          "sig": "choose_tutorial"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 0.875,
+      "best_sig": "choose_tutorial",
+      "expect": [
+        "choose_tutorial"
+      ],
+      "expect_mads": {
+        "choose_tutorial": 0.875
+      },
+      "expect_pass": true,
+      "height": 576,
+      "name": "12_fam_choose_glasses",
+      "pixel_sha256": "a0aeea197a7ea1837982263230c96d432835a6b8a69b977d9ac5a63225b01c86",
+      "top3": [
+        {
+          "mad": 0.875,
+          "sig": "choose_tutorial"
+        },
+        {
+          "mad": 14.2292,
+          "sig": "p49_glass_choose"
+        },
+        {
+          "mad": 15.9375,
+          "sig": "choose2_phase"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 4.4583,
+      "best_sig": "choose_tutorial",
+      "expect": [
+        "choose_tutorial"
+      ],
+      "expect_mads": {
+        "choose_tutorial": 4.4583
+      },
+      "expect_pass": true,
+      "height": 576,
+      "name": "13_fam_choose_pressed",
+      "pixel_sha256": "aee371fbeeb6a15255295c687943ac26dfa4dc2de3dc669ebffbc9cd5f03b708",
+      "top3": [
+        {
+          "mad": 4.4583,
+          "sig": "choose_tutorial"
+        },
+        {
+          "mad": 13.9931,
+          "sig": "p49_glass_choose"
+        },
+        {
+          "mad": 15.2708,
+          "sig": "puke_face"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 11.4444,
+      "best_sig": "toast_pre",
+      "expect": [
+        "toast_pre"
+      ],
+      "expect_mads": {
+        "toast_pre": 11.4444
+      },
+      "expect_pass": false,
+      "height": 576,
+      "name": "14_first_toast_glass",
+      "pixel_sha256": "e836a02b03db51514f42e25400eebb28da48140269be2853535d8563132ea918",
+      "top3": [
+        {
+          "mad": 11.4444,
+          "sig": "toast_pre"
+        },
+        {
+          "mad": 16.2569,
+          "sig": "choose_tutorial"
+        },
+        {
+          "mad": 20.5903,
+          "sig": "p49_first_drink"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 3.1736,
+      "best_sig": "toast_pre",
+      "expect": [
+        "toast_pre"
+      ],
+      "expect_mads": {
+        "toast_pre": 3.1736
+      },
+      "expect_pass": true,
+      "height": 576,
+      "name": "15_first_toast_tutorial",
+      "pixel_sha256": "9e3d59b95069efff1be475b78542d38aebee03f1839cef3c18f8c2d7f886e80d",
+      "top3": [
+        {
+          "mad": 3.1736,
+          "sig": "toast_pre"
+        },
+        {
+          "mad": 18.4306,
+          "sig": "drink_cutin"
+        },
+        {
+          "mad": 18.4306,
+          "sig": "p49_board_locked"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 4.9236,
+      "best_sig": "toast_pre",
+      "expect": [
+        "toast_pre"
+      ],
+      "expect_mads": {
+        "toast_pre": 4.9236
+      },
+      "expect_pass": true,
+      "height": 576,
+      "name": "16_tutorial_first_toast_cutin",
+      "pixel_sha256": "fc776854dc12a4fe1642b123ebef072514954924e7e1f85ba6af8a4c23a14dd6",
+      "top3": [
+        {
+          "mad": 4.9236,
+          "sig": "toast_pre"
+        },
+        {
+          "mad": 19.1597,
+          "sig": "p49_toast_talk"
+        },
+        {
+          "mad": 21.625,
+          "sig": "drink_cutin"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 25.8611,
+      "best_sig": "skill_cutin",
+      "expect": [],
+      "expect_mads": {},
+      "expect_pass": null,
+      "height": 576,
+      "name": "17_tutorial_story_line",
+      "pixel_sha256": "fc0dc1dd4f3cc84c6a0f103a833d9e67057597c09509e0ea05fa9fba98e58145",
+      "top3": [
+        {
+          "mad": 25.8611,
+          "sig": "skill_cutin"
+        },
+        {
+          "mad": 26.8611,
+          "sig": "p49_notes"
+        },
+        {
+          "mad": 27.5347,
+          "sig": "p49_pause_menu"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 25.7917,
+      "best_sig": "skill_cutin",
+      "expect": [],
+      "expect_mads": {},
+      "expect_pass": null,
+      "height": 576,
+      "name": "18_tutorial_hand_hint",
+      "pixel_sha256": "5a2eb26367c3f90cb27ee41c6c3cafdac7db4caaeea6a3f31da1cc8cc1b6ba97",
+      "top3": [
+        {
+          "mad": 25.7917,
+          "sig": "skill_cutin"
+        },
+        {
+          "mad": 26.8194,
+          "sig": "p49_notes"
+        },
+        {
+          "mad": 27.6736,
+          "sig": "p49_pause_menu"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 0.0903,
+      "best_sig": "skip_dialog",
+      "expect": [
+        "skip_dialog"
+      ],
+      "expect_mads": {
+        "skip_dialog": 0.0903
+      },
+      "expect_pass": true,
+      "height": 576,
+      "name": "19_tutorial_skip_cg",
+      "pixel_sha256": "1da9506bf506684b86181ec4c24aec7fa7945b3ac05a5731eab309312d47c782",
+      "top3": [
+        {
+          "mad": 0.0903,
+          "sig": "skip_dialog"
+        },
+        {
+          "mad": 6.7639,
+          "sig": "p49_opening_cutscene"
+        },
+        {
+          "mad": 8.625,
+          "sig": "level_tutorial"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 0.5903,
+      "best_sig": "tutorial_popup",
+      "expect": [
+        "turn1_board"
+      ],
+      "expect_mads": {
+        "turn1_board": 48.0764
+      },
+      "expect_pass": false,
+      "height": 576,
+      "name": "20_turn1_board",
+      "pixel_sha256": "0157a9c2e73adc1c4beb99442cca0378804b7f0ec97b829c7e33f81e6f901ee8",
+      "top3": [
+        {
+          "mad": 0.5903,
+          "sig": "tutorial_popup"
+        },
+        {
+          "mad": 9.9722,
+          "sig": "level_tutorial"
+        },
+        {
+          "mad": 14.1736,
+          "sig": "skip_dialog"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 0.2569,
+      "best_sig": "tutorial_popup",
+      "expect": [
+        "tutorial_popup"
+      ],
+      "expect_mads": {
+        "tutorial_popup": 0.2569
+      },
+      "expect_pass": true,
+      "height": 576,
+      "name": "20a_round1_tutorial_popup",
+      "pixel_sha256": "5eb92a1fd29bf10c10e63e3a137ac0f3fb3c1feda66e50ef23910cd4f4745ba9",
+      "top3": [
+        {
+          "mad": 0.2569,
+          "sig": "tutorial_popup"
+        },
+        {
+          "mad": 10.0694,
+          "sig": "level_tutorial"
+        },
+        {
+          "mad": 14.5347,
+          "sig": "skip_dialog"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 5.9028,
+      "best_sig": "turn1_board",
+      "expect": [
+        "turn1_board"
+      ],
+      "expect_mads": {
+        "turn1_board": 5.9028
+      },
+      "expect_pass": true,
+      "height": 576,
+      "name": "20b_turn1_board_bottle_selected",
+      "pixel_sha256": "0f7a9192a49aedc81c0c7eccd06bb4de738b268607da3e9c8d4b9b844d7b56cd",
+      "top3": [
+        {
+          "mad": 5.9028,
+          "sig": "turn1_board"
+        },
+        {
+          "mad": 6.875,
+          "sig": "turn2_board"
+        },
+        {
+          "mad": 9.8611,
+          "sig": "glass_selected"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 7.5625,
+      "best_sig": "turn1_board",
+      "expect": [],
+      "expect_mads": {},
+      "expect_pass": null,
+      "height": 576,
+      "name": "21_round_view_hand",
+      "pixel_sha256": "73666c4b9bb565e9fb53c81e98d20630002de6df96c2a9e28ae11cc403cc26c5",
+      "top3": [
+        {
+          "mad": 7.5625,
+          "sig": "turn1_board"
+        },
+        {
+          "mad": 9.7708,
+          "sig": "turn2_board"
+        },
+        {
+          "mad": 10.3264,
+          "sig": "glass_selected"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 4.1667,
+      "best_sig": "turn2_board",
+      "expect": [],
+      "expect_mads": {},
+      "expect_pass": null,
+      "height": 576,
+      "name": "22_round_bottle_select",
+      "pixel_sha256": "8936bc354bb5af8703d603580526e870647c0c323e6ea982d1b560a57108f192",
+      "top3": [
+        {
+          "mad": 4.1667,
+          "sig": "turn2_board"
+        },
+        {
+          "mad": 4.9861,
+          "sig": "glass_selected"
+        },
+        {
+          "mad": 7.3194,
+          "sig": "turn1_board"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 15.1667,
+      "best_sig": "drink_cutin",
+      "expect": [],
+      "expect_mads": {},
+      "expect_pass": null,
+      "height": 576,
+      "name": "22b_round_lockin_hand",
+      "pixel_sha256": "f4c65e9b98652277d4d4a437e87a65b28db69c919f405ddea76e93456d41a5b5",
+      "top3": [
+        {
+          "mad": 15.1667,
+          "sig": "drink_cutin"
+        },
+        {
+          "mad": 15.1667,
+          "sig": "p49_board_locked"
+        },
+        {
+          "mad": 15.6111,
+          "sig": "p49_glass_reveal"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 1.9792,
+      "best_sig": "p49_glass_reveal",
+      "expect": [],
+      "expect_mads": {},
+      "expect_pass": null,
+      "height": 576,
+      "name": "23_round_glass_pick",
+      "pixel_sha256": "42cf465f58d70fdcfa34c8fdd4a1edecd25eecf2dea4c98bb8e58e259149d6da",
+      "top3": [
+        {
+          "mad": 1.9792,
+          "sig": "p49_glass_reveal"
+        },
+        {
+          "mad": 5.0069,
+          "sig": "drink_cutin"
+        },
+        {
+          "mad": 5.0069,
+          "sig": "p49_board_locked"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 10.5347,
+      "best_sig": "p49_first_drink",
+      "expect": [],
+      "expect_mads": {},
+      "expect_pass": null,
+      "height": 576,
+      "name": "24_round_first_drink",
+      "pixel_sha256": "400b02efb38b3bf3c23c7a21e70f9d790f18ee5f3a37d587077365bc2ed48561",
+      "top3": [
+        {
+          "mad": 10.5347,
+          "sig": "p49_first_drink"
+        },
+        {
+          "mad": 13.3056,
+          "sig": "p49_glass_choose"
+        },
+        {
+          "mad": 15.3333,
+          "sig": "choose2_phase"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 12.9861,
+      "best_sig": "toast_pre",
+      "expect": [],
+      "expect_mads": {},
+      "expect_pass": null,
+      "height": 576,
+      "name": "25_round_drink_locked",
+      "pixel_sha256": "809da2fc4408a08587cb3e7acee12dd54004e9f85c7396817604fabfd744625e",
+      "top3": [
+        {
+          "mad": 12.9861,
+          "sig": "toast_pre"
+        },
+        {
+          "mad": 13.9028,
+          "sig": "p49_toast_talk"
+        },
+        {
+          "mad": 22.3403,
+          "sig": "puke_talk"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 6.7708,
+      "best_sig": "p49_toast_talk",
+      "expect": [
+        "turn2_board"
+      ],
+      "expect_mads": {
+        "turn2_board": 43.0903
+      },
+      "expect_pass": false,
+      "height": 576,
+      "name": "26_round_turn2_board",
+      "pixel_sha256": "b3db871ab1da22d251061bd81889a66f7cd32d560cb77bc113e19d25ac0a0047",
+      "top3": [
+        {
+          "mad": 6.7708,
+          "sig": "p49_toast_talk"
+        },
+        {
+          "mad": 16.6111,
+          "sig": "double_fist_toast"
+        },
+        {
+          "mad": 24.0972,
+          "sig": "puke_talk"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 18.8056,
+      "best_sig": "puke_talk",
+      "expect": [],
+      "expect_mads": {},
+      "expect_pass": null,
+      "height": 576,
+      "name": "27_turn2_glass_select",
+      "pixel_sha256": "d07f9e12d23335ee4ec210b097be6de4f261b9c63bdbbdd8de1f13411f95af3d",
+      "top3": [
+        {
+          "mad": 18.8056,
+          "sig": "puke_talk"
+        },
+        {
+          "mad": 23.8472,
+          "sig": "p49_glass_reveal"
+        },
+        {
+          "mad": 24.5417,
+          "sig": "drink_cutin"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 8.1111,
+      "best_sig": "opening_event",
+      "expect": [
+        "p49_pick_a_shot",
+        "skill_cutin"
+      ],
+      "expect_mads": {
+        "p49_pick_a_shot": 36.7569,
+        "skill_cutin": 26.7778
+      },
+      "expect_pass": false,
+      "height": 576,
+      "name": "28_skill_pick_a_shot_cutin",
+      "pixel_sha256": "d81bb7e9ef5857814e231e05cce9b6b8268f9e84257fa98ca2108fc648967c83",
+      "top3": [
+        {
+          "mad": 8.1111,
+          "sig": "opening_event"
+        },
+        {
+          "mad": 9.9236,
+          "sig": "level_result"
+        },
+        {
+          "mad": 14.8611,
+          "sig": "difficulty"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 5.5556,
+      "best_sig": "drink_cutin",
+      "expect": [],
+      "expect_mads": {},
+      "expect_pass": null,
+      "height": 576,
+      "name": "29_skill_select_glasses",
+      "pixel_sha256": "f5707b47597053cb41815dc46d51b53b1909b17bbbd0f8ba80f6eabaf24c6129",
+      "top3": [
+        {
+          "mad": 5.5556,
+          "sig": "drink_cutin"
+        },
+        {
+          "mad": 5.5556,
+          "sig": "p49_board_locked"
+        },
+        {
+          "mad": 7.4167,
+          "sig": "p49_glass_reveal"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 14.0069,
+      "best_sig": "drink_cutin",
+      "expect": [],
+      "expect_mads": {},
+      "expect_pass": null,
+      "height": 576,
+      "name": "30_skill_glass_pick",
+      "pixel_sha256": "0ba5078e5ba842ac32e58be8ae0c0a4d46ae97c026f7554f1ee0e5529d851919",
+      "top3": [
+        {
+          "mad": 14.0069,
+          "sig": "drink_cutin"
+        },
+        {
+          "mad": 14.0069,
+          "sig": "p49_board_locked"
+        },
+        {
+          "mad": 15.9514,
+          "sig": "p49_glass_reveal"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 14.5694,
+      "best_sig": "pickshot",
+      "expect": [],
+      "expect_mads": {},
+      "expect_pass": null,
+      "height": 576,
+      "name": "31_skill_toast",
+      "pixel_sha256": "18b1e57e2f5e13a041374d26046c393583bc395863721b5c69128880f8d79377",
+      "top3": [
+        {
+          "mad": 14.5694,
+          "sig": "pickshot"
+        },
+        {
+          "mad": 16.5972,
+          "sig": "p49_pick_a_shot"
+        },
+        {
+          "mad": 21.0764,
+          "sig": "skill_cutin"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 11.8889,
+      "best_sig": "pickshot",
+      "expect": [],
+      "expect_mads": {},
+      "expect_pass": null,
+      "height": 576,
+      "name": "32_skill_toast_cheers",
+      "pixel_sha256": "9656cdacb887575eeae8445c28153121e46fa8059b1dfb236c2e9e8294906d2d",
+      "top3": [
+        {
+          "mad": 11.8889,
+          "sig": "pickshot"
+        },
+        {
+          "mad": 14.6667,
+          "sig": "p49_pick_a_shot"
+        },
+        {
+          "mad": 21.7708,
+          "sig": "skill_cutin"
+        }
+      ],
+      "width": 1024
+    },
+    {
+      "best_mad": 12.7708,
+      "best_sig": "pickshot",
+      "expect": [],
+      "expect_mads": {},
+      "expect_pass": null,
+      "height": 576,
+      "name": "33_fam_drunk_reaction",
+      "pixel_sha256": "ef2c5252cbba419a68383e099ae5364be4f3e06dba42cf0a9991fb85d93d5ec0",
+      "top3": [
+        {
+          "mad": 12.7708,
+          "sig": "pickshot"
+        },
+        {
+          "mad": 15.3542,
+          "sig": "p49_pick_a_shot"
+        },
+        {
+          "mad": 21.0972,
+          "sig": "skill_cutin"
+        }
+      ],
+      "width": 1024
+    }
+  ],
+  "sigs_dir": "C:\\dgps4-a9\\work\\p49cap\\runs\\full_flow_v2_a9\\sigs",
+  "source": "C:\\dgps4-a9\\work\\p49cap\\runs\\full_flow_v2_a9"
+}
