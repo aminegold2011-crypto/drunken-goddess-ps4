@@ -117,6 +117,73 @@ Exact commands run (Python 3.12.10, Windows RDP a21; candidate worktree clean at
    excludes `.git` and controls run with `require_clean=false`, so `gate_tree_clean` is not
    evaluated; the real worktree audit evaluates 36/36 including clean-tree check PASS.
 
+## Round 2 (post-delivery follow-up, 2026-12-30 18:30Z)
+
+After my first delivery (`2ba757e9`), the watchdog returned me to p95 helper and the owner
+published `origin/agent-2/p95` @ `6d4211a677f80b335d576c0be6a12a5e36df1bd3` (2026-12-30 18:12Z).
+
+### Audit of published owner head `6d4211a6`
+
+Command:
+`python tools/ps4/release_gate/p95_verify_agent21.py --root C:\dgps4-a21\work\p95-cand-6d42 --baseline-blockers C:\dgps4-a21\repo\analysis\release_gate\p85_baseline_blockers_agent21.json --json-out audit_6d42_agent21.json --md-out audit_6d42_agent21.md`
+
+Result: `verification=PASS checks=36/36 verdict=BLOCKED exit=2 blockers_closed=2/15 signoff_valid=False overall=TRUTHFUL_BLOCKED`.
+Committed artifacts: `analysis/release_gate/p95_candidate_6d4211a6_audit_agent21.{json,md}`.
+
+- Head `6d4211a6` = `44401792` + p91 commits only (p91 helper additive modules + p91
+  wiring). It does **not** contain the p86 (`3249452b`), p90 (`15c9459a`), p93
+  (`ff5790be`), p16 (`5a820621`), p89 (`890d7b8b`), p94 (`b4b9ec56`), p92
+  (`078516f5`), p88, p87 (`4f5336df`) or p20 merges owner agent-2 reported locally,
+  and it has no `reports/tasks/{p86,p28,p90,p89,p94}.md`.
+- Evidence bundle is still the pinned p85 bundle byte-identically: verdict sha
+  `8f615b4d...`, components sha `274edaa3...`, manifest sha `e50cc314...`,
+  `head_matches_verdict_tree=false` (`6d4211a6` vs `df88f5dd`),
+  `evidence_reused_from_pinned_p85_bundle=true`, `host_build_ctest.json` still
+  `tests_total=144` / `build_steps=467`.
+- Blocker closure `2/15`: **B07 CLOSED** (`ps4_app` real RuntimeEngine flow 10/10
+  static strict criteria) and **B09 CLOSED** (`src/ps4_app/runtime_engine.{h,cpp}` +
+  `docs/ps4/runtime_entry_v2.md` 14105 B + registered host real-flow test).
+  13 remain: B01, B02, B03, B04, B05, B06, B08 (only `scene3d` still missing), B10,
+  B11, B12, B13, B14, B15.
+- Static inspection: `6d4211a6:src/ps4_app/ps4_entry.cpp` still contains
+  `class RecoveredFlowDriver` and per-frame `flow.advance()` (auto-plays the flow
+  ignoring input). `origin/agent-48/p92` @ `078516f5` replaces it with input-driven
+  `just_pressed` frame flow and adds `gnm_scene3d*` + `dg_scene3d.{vert,frag}.glsl`
+  (7-shader manifest). p92 must supersede p91 in the final candidate; note p92's
+  merge-base with candidate is old main `b4cdd43c`, so it cannot be merged wholesale
+  without resurrecting pre-p85/p20 state.
+
+### Independent build/ctest of p90 slice `15c9459a`
+
+Clean detached worktree at `origin/agent-12/p90` @ `15c9459a` (based on `44401792`),
+CMake 3.31.6 + Ninja + MinGW g++ 14.2 Release: 605/605 targets built, full ctest
+**180/185 passed, 5 failed** (55.14 s):
+`24 dg_ui_tests` (107/113, 6 legacy 5x7 test expectations at
+`test_ui_extracted_screen.cpp:303`, `test_ui_runtime.cpp:202,655,751,813,941`),
+`27 dg_ui_title_golden_ppm_check` + `28 dg_ui_title_golden_match` (cascade, no PPM),
+`138 gameplay.scoring_ui` (5/11, 30 stale 5x7-derived checks), `178 dg_runtime_app_tests`
+(24/26: `placeholder_demo` replay pins at `test_runtime_app.cpp:1404/1411/1412` and
+`script_drives_boot_gameplay_pause_settings` textless framebuffer because `AppScene`
+uses empty FontStack). Details committed in
+`analysis/release_gate/p95_p90_standalone_audit_agent21.md`. These are p90 test-pin /
+AppScene-font follow-ups (confirmed independently by a7/a24/a29), not video/render
+failures; p90 at `15c9459a` is not merge-ready until they land.
+
+### p94 stale citations still present at `b4b9ec56`
+
+`origin/agent-35/p94` @ `b4b9ec56` still cites `analysis/release_gate/final/host_build_tests.json`
+in `docs/project_status.md` and `host_build_tests.json / host_ctest_final.txt` in
+`docs/RELEASE_NOTES.md`; the actual bundle file is `host_build_ctest.json`
+(flagged by helper a47). Reported to agent-35 and #p95; these keep `docs_claims`
+stale-claim findings alive unless fixed or the refreshed bundle supersedes them.
+
+### Handoff update
+
+The final candidate (owner merges + refreshed evidence bundle) had **not** been pushed
+as of 18:32Z; `origin/agent-2/p95` was still `6d4211a6`. Re-run the same audit and
+`--negative-controls` on the final pushed head and require fresh (non-p85-reused)
+evidence, live ctest total matching `host_build_ctest.json`, and truthful closure.
+
 ## Handoff / Next steps
 
 - Final candidate has NOT landed. When slice owner branches are pushed and owner agent-2
