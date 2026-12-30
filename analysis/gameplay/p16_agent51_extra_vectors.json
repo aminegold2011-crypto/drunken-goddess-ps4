@@ -1,0 +1,6026 @@
+{
+ "agent": 51,
+ "basis": {
+  "native_vectors_sha256": "37ca583c5883b50a3f07b7d7bbbba0c8e1467c49e20e33cd51e366844112a55f",
+  "p06_vectors_sha256": "e5abadb98f273a4c76db14ff39f97098d4cb7145640f2ec7d02a3bdec40d3ea4",
+  "recovered_rules_doc": "docs/gameplay/search_rules_recovered.md"
+ },
+ "counts": {
+  "by_group": {
+   "acquire": 28,
+   "build": 8,
+   "can_resume_from_save": 10,
+   "clear_search_count": 8,
+   "draw": 30,
+   "eligibility": 29,
+   "on_update_alcohol": 18,
+   "reduce_search_count": 10,
+   "required_coin": 19
+  },
+  "total": 160
+ },
+ "description": "Spec-derived edge/tie/rounding vectors for the recovered p06 search/collection native rules (independent of agent-50 native vectors; B01 challenge/RequiredUnlockedSpecialDrinkCount gate and 0x144e0c540 final-level/challenge shortcut updated after agent-46 closed C02/B01/C09).",
+ "generator": "tools/gameplay/p16_agent51_search_conformance.py --emit-extra",
+ "schema": "dgps4.gameplay.p16_agent51_extra_vectors/1",
+ "task": "p16",
+ "vectors": [
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "3 * (1/3) = 0.9999999999999999 floors to 0",
+   "expected": {
+    "required_coin": 1
+   },
+   "group": "required_coin",
+   "id": "a51_required_coin_almost_one_3_third",
+   "inputs": {
+    "multiplier": 0.3333333333333333,
+    "required_coin_field": 3
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "7 * 0.1 = 0.7000000000000001 floors to 0",
+   "expected": {
+    "required_coin": 0
+   },
+   "group": "required_coin",
+   "id": "a51_required_coin_almost_one_7_0p1",
+   "inputs": {
+    "multiplier": 0.1,
+    "required_coin_field": 7
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "1000 * 0.001 -> 1 (double product exactly 1.0)",
+   "expected": {
+    "required_coin": 1
+   },
+   "group": "required_coin",
+   "id": "a51_required_coin_double_1000_0p001",
+   "inputs": {
+    "multiplier": 0.001,
+    "required_coin_field": 1000
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "100 * 2 = 200",
+   "expected": {
+    "required_coin": 200
+   },
+   "group": "required_coin",
+   "id": "a51_required_coin_exact_100_2",
+   "inputs": {
+    "multiplier": 2.0,
+    "required_coin_field": 100
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "100 * 1.25 exact 125",
+   "expected": {
+    "required_coin": 125
+   },
+   "group": "required_coin",
+   "id": "a51_required_coin_exact_125",
+   "inputs": {
+    "multiplier": 1.25,
+    "required_coin_field": 100
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "33 * 1.5 = 49.5 floors to 49",
+   "expected": {
+    "required_coin": 49
+   },
+   "group": "required_coin",
+   "id": "a51_required_coin_floor_49_5",
+   "inputs": {
+    "multiplier": 1.5,
+    "required_coin_field": 33
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "1 * 0.5 = 0.5 floors to 0",
+   "expected": {
+    "required_coin": 0
+   },
+   "group": "required_coin",
+   "id": "a51_required_coin_half_1_0_5",
+   "inputs": {
+    "multiplier": 0.5,
+    "required_coin_field": 1
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "INT_MAX base identity",
+   "expected": {
+    "required_coin": 2147483647
+   },
+   "group": "required_coin",
+   "id": "a51_required_coin_intmax_base_1",
+   "inputs": {
+    "multiplier": 1.0,
+    "required_coin_field": 2147483647
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "product > INT_MAX clamps to INT_MAX",
+   "expected": {
+    "required_coin": 2147483647
+   },
+   "group": "required_coin",
+   "id": "a51_required_coin_intmax_clamp_product",
+   "inputs": {
+    "multiplier": 2.0,
+    "required_coin_field": 2147483647
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "product 49.499999... floors to 49",
+   "expected": {
+    "required_coin": 49
+   },
+   "group": "required_coin",
+   "id": "a51_required_coin_just_below_50",
+   "inputs": {
+    "multiplier": 1.4999999999999998,
+    "required_coin_field": 33
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "identity 7",
+   "expected": {
+    "required_coin": 7
+   },
+   "group": "required_coin",
+   "id": "a51_required_coin_min_multiplier_one",
+   "inputs": {
+    "multiplier": 1.0,
+    "required_coin_field": 7
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "NaN rate falls back to 1.0",
+   "expected": {
+    "required_coin": 100
+   },
+   "group": "required_coin",
+   "id": "a51_required_coin_nan_fallback",
+   "inputs": {
+    "multiplier": "__NaN__",
+    "required_coin_field": 100
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "-inf rate falls back to 1.0",
+   "expected": {
+    "required_coin": 100
+   },
+   "group": "required_coin",
+   "id": "a51_required_coin_neg_inf_fallback",
+   "inputs": {
+    "multiplier": "__NegInfinity__",
+    "required_coin_field": 100
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "negative base clamps to 0 before multiply",
+   "expected": {
+    "required_coin": 0
+   },
+   "group": "required_coin",
+   "id": "a51_required_coin_negative_base_clamps_zero",
+   "inputs": {
+    "multiplier": 1.25,
+    "required_coin_field": -5
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "negative rate falls back to 1.0",
+   "expected": {
+    "required_coin": 100
+   },
+   "group": "required_coin",
+   "id": "a51_required_coin_negative_rate_fallback",
+   "inputs": {
+    "multiplier": -1.0,
+    "required_coin_field": 100
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "+inf rate falls back to 1.0",
+   "expected": {
+    "required_coin": 100
+   },
+   "group": "required_coin",
+   "id": "a51_required_coin_pos_inf_fallback",
+   "inputs": {
+    "multiplier": "__Infinity__",
+    "required_coin_field": 100
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "0 * 1.0 -> 0",
+   "expected": {
+    "required_coin": 0
+   },
+   "group": "required_coin",
+   "id": "a51_required_coin_zero_base",
+   "inputs": {
+    "multiplier": 1.0,
+    "required_coin_field": 0
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "0 * NaN fallback -> 0",
+   "expected": {
+    "required_coin": 0
+   },
+   "group": "required_coin",
+   "id": "a51_required_coin_zero_base_nan",
+   "inputs": {
+    "multiplier": "__NaN__",
+    "required_coin_field": 0
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "0.0 rate -> required 0",
+   "expected": {
+    "required_coin": 0
+   },
+   "group": "required_coin",
+   "id": "a51_required_coin_zero_rate",
+   "inputs": {
+    "multiplier": 0.0,
+    "required_coin_field": 100
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "100*1.25=125; 200 coins -> 75; spawn suppressed by default gate",
+   "expected": {
+    "broadcast_calls": 1,
+    "coins_after": 75,
+    "map_count_after": 1,
+    "ok": true,
+    "recent_ids_after": [
+     5001
+    ],
+    "required_coin": 125,
+    "set_coin_calls": [
+     {
+      "arg": 75,
+      "new": 75,
+      "old": 200
+     }
+    ],
+    "spawn_ids_after": []
+   },
+   "group": "acquire",
+   "id": "a51_acquire_basic_125",
+   "inputs": {
+    "acquired_count_before": 0,
+    "coins_before": 200,
+    "gate_bytes_hex": "0000803f000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "multiplier": 1.25,
+    "recent_before": [],
+    "required_coin_field": 100,
+    "soul_category": 0,
+    "soul_enabled": 1,
+    "soul_id": 5001,
+    "soul_present": true
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "soul_enabled 0 rejects",
+   "expected": {
+    "broadcast_calls": 0,
+    "coins_after": 200,
+    "map_count_after": 0,
+    "ok": false,
+    "recent_ids_after": [],
+    "required_coin": 0,
+    "set_coin_calls": [],
+    "spawn_ids_after": []
+   },
+   "group": "acquire",
+   "id": "a51_acquire_disabled_soul",
+   "inputs": {
+    "acquired_count_before": 0,
+    "coins_before": 200,
+    "gate_bytes_hex": "0000803f000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "multiplier": 1.25,
+    "recent_before": [],
+    "required_coin_field": 100,
+    "soul_category": 0,
+    "soul_enabled": 0,
+    "soul_id": 5001,
+    "soul_present": true
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "coins == required (125) succeeds with 0 left",
+   "expected": {
+    "broadcast_calls": 1,
+    "coins_after": 0,
+    "map_count_after": 1,
+    "ok": true,
+    "recent_ids_after": [
+     5001
+    ],
+    "required_coin": 125,
+    "set_coin_calls": [
+     {
+      "arg": 0,
+      "new": 0,
+      "old": 125
+     }
+    ],
+    "spawn_ids_after": []
+   },
+   "group": "acquire",
+   "id": "a51_acquire_exact_boundary",
+   "inputs": {
+    "acquired_count_before": 0,
+    "coins_before": 125,
+    "gate_bytes_hex": "0000803f000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "multiplier": 1.25,
+    "recent_before": [],
+    "required_coin_field": 100,
+    "soul_category": 0,
+    "soul_enabled": 1,
+    "soul_id": 5001,
+    "soul_present": true
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "d12=1 -> append",
+   "expected": {
+    "broadcast_calls": 1,
+    "coins_after": 0,
+    "map_count_after": 1,
+    "ok": true,
+    "recent_ids_after": [
+     5001
+    ],
+    "required_coin": 0,
+    "set_coin_calls": [],
+    "spawn_ids_after": [
+     5001
+    ]
+   },
+   "group": "acquire",
+   "id": "a51_acquire_gate_d12_nonzero_appends",
+   "inputs": {
+    "acquired_count_before": 0,
+    "coins_before": 0,
+    "gate_bytes_hex": "0000803f000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "multiplier": 1.0,
+    "recent_before": [],
+    "required_coin_field": 0,
+    "soul_category": 0,
+    "soul_enabled": 1,
+    "soul_id": 5001,
+    "soul_present": true
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "d16=-1 satisfies <=0 -> suppress",
+   "expected": {
+    "broadcast_calls": 1,
+    "coins_after": 0,
+    "map_count_after": 1,
+    "ok": true,
+    "recent_ids_after": [
+     5001
+    ],
+    "required_coin": 0,
+    "set_coin_calls": [],
+    "spawn_ids_after": []
+   },
+   "group": "acquire",
+   "id": "a51_acquire_gate_d16_negative_suppresses",
+   "inputs": {
+    "acquired_count_before": 0,
+    "coins_before": 0,
+    "gate_bytes_hex": "0000803f000000000000000000000000ffffffff0000000000000000000000000000000000000000000000000000000000000000",
+    "multiplier": 1.0,
+    "recent_before": [],
+    "required_coin_field": 0,
+    "soul_category": 0,
+    "soul_enabled": 1,
+    "soul_id": 5001,
+    "soul_present": true
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "d16=1 violates <=0 -> append",
+   "expected": {
+    "broadcast_calls": 1,
+    "coins_after": 0,
+    "map_count_after": 1,
+    "ok": true,
+    "recent_ids_after": [
+     5001
+    ],
+    "required_coin": 0,
+    "set_coin_calls": [],
+    "spawn_ids_after": [
+     5001
+    ]
+   },
+   "group": "acquire",
+   "id": "a51_acquire_gate_d16_positive_appends",
+   "inputs": {
+    "acquired_count_before": 0,
+    "coins_before": 0,
+    "gate_bytes_hex": "0000803f000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000",
+    "multiplier": 1.0,
+    "recent_before": [],
+    "required_coin_field": 0,
+    "soul_category": 0,
+    "soul_enabled": 1,
+    "soul_id": 5001,
+    "soul_present": true
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "d48=1 -> append",
+   "expected": {
+    "broadcast_calls": 1,
+    "coins_after": 0,
+    "map_count_after": 1,
+    "ok": true,
+    "recent_ids_after": [
+     5001
+    ],
+    "required_coin": 0,
+    "set_coin_calls": [],
+    "spawn_ids_after": [
+     5001
+    ]
+   },
+   "group": "acquire",
+   "id": "a51_acquire_gate_d48_nonzero_appends",
+   "inputs": {
+    "acquired_count_before": 0,
+    "coins_before": 0,
+    "gate_bytes_hex": "0000803f000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000",
+    "multiplier": 1.0,
+    "recent_before": [],
+    "required_coin_field": 0,
+    "soul_category": 0,
+    "soul_enabled": 1,
+    "soul_id": 5001,
+    "soul_present": true
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "d4=1 -> append",
+   "expected": {
+    "broadcast_calls": 1,
+    "coins_after": 0,
+    "map_count_after": 1,
+    "ok": true,
+    "recent_ids_after": [
+     5001
+    ],
+    "required_coin": 0,
+    "set_coin_calls": [],
+    "spawn_ids_after": [
+     5001
+    ]
+   },
+   "group": "acquire",
+   "id": "a51_acquire_gate_d4_nonzero_appends",
+   "inputs": {
+    "acquired_count_before": 0,
+    "coins_before": 0,
+    "gate_bytes_hex": "0000803f010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "multiplier": 1.0,
+    "recent_before": [],
+    "required_coin_field": 0,
+    "soul_category": 0,
+    "soul_enabled": 1,
+    "soul_id": 5001,
+    "soul_present": true
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "d8=1 -> append",
+   "expected": {
+    "broadcast_calls": 1,
+    "coins_after": 0,
+    "map_count_after": 1,
+    "ok": true,
+    "recent_ids_after": [
+     5001
+    ],
+    "required_coin": 0,
+    "set_coin_calls": [],
+    "spawn_ids_after": [
+     5001
+    ]
+   },
+   "group": "acquire",
+   "id": "a51_acquire_gate_d8_nonzero_appends",
+   "inputs": {
+    "acquired_count_before": 0,
+    "coins_before": 0,
+    "gate_bytes_hex": "0000803f000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "multiplier": 1.0,
+    "recent_before": [],
+    "required_coin_field": 0,
+    "soul_category": 0,
+    "soul_enabled": 1,
+    "soul_id": 5001,
+    "soul_present": true
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "f0=0.5 fails 1.0 tolerance -> spawn appended",
+   "expected": {
+    "broadcast_calls": 1,
+    "coins_after": 0,
+    "map_count_after": 1,
+    "ok": true,
+    "recent_ids_after": [
+     5001
+    ],
+    "required_coin": 0,
+    "set_coin_calls": [],
+    "spawn_ids_after": [
+     5001
+    ]
+   },
+   "group": "acquire",
+   "id": "a51_acquire_gate_f0_half_appends",
+   "inputs": {
+    "acquired_count_before": 0,
+    "coins_before": 0,
+    "gate_bytes_hex": "0000003f000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "multiplier": 1.0,
+    "recent_before": [],
+    "required_coin_field": 0,
+    "soul_category": 0,
+    "soul_enabled": 1,
+    "soul_id": 5001,
+    "soul_present": true
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "f0=-1.0 -> append",
+   "expected": {
+    "broadcast_calls": 1,
+    "coins_after": 0,
+    "map_count_after": 1,
+    "ok": true,
+    "recent_ids_after": [
+     5001
+    ],
+    "required_coin": 0,
+    "set_coin_calls": [],
+    "spawn_ids_after": [
+     5001
+    ]
+   },
+   "group": "acquire",
+   "id": "a51_acquire_gate_f0_negative_appends",
+   "inputs": {
+    "acquired_count_before": 0,
+    "coins_before": 0,
+    "gate_bytes_hex": "000080bf000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "multiplier": 1.0,
+    "recent_before": [],
+    "required_coin_field": 0,
+    "soul_category": 0,
+    "soul_enabled": 1,
+    "soul_id": 5001,
+    "soul_present": true
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "f0=0.0 -> append",
+   "expected": {
+    "broadcast_calls": 1,
+    "coins_after": 0,
+    "map_count_after": 1,
+    "ok": true,
+    "recent_ids_after": [
+     5001
+    ],
+    "required_coin": 0,
+    "set_coin_calls": [],
+    "spawn_ids_after": [
+     5001
+    ]
+   },
+   "group": "acquire",
+   "id": "a51_acquire_gate_f0_zero_appends",
+   "inputs": {
+    "acquired_count_before": 0,
+    "coins_before": 0,
+    "gate_bytes_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "multiplier": 1.0,
+    "recent_before": [],
+    "required_coin_field": 0,
+    "soul_category": 0,
+    "soul_enabled": 1,
+    "soul_id": 5001,
+    "soul_present": true
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "+inf multiplier falls back to 1.0",
+   "expected": {
+    "broadcast_calls": 1,
+    "coins_after": 0,
+    "map_count_after": 1,
+    "ok": true,
+    "recent_ids_after": [
+     5001
+    ],
+    "required_coin": 30,
+    "set_coin_calls": [
+     {
+      "arg": 0,
+      "new": 0,
+      "old": 30
+     }
+    ],
+    "spawn_ids_after": []
+   },
+   "group": "acquire",
+   "id": "a51_acquire_inf_multiplier_fallback",
+   "inputs": {
+    "acquired_count_before": 0,
+    "coins_before": 30,
+    "gate_bytes_hex": "0000803f000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "multiplier": "__Infinity__",
+    "recent_before": [],
+    "required_coin_field": 30,
+    "soul_category": 0,
+    "soul_enabled": 1,
+    "soul_id": 5001,
+    "soul_present": true
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "required clamps to INT_MAX and coins INT_MAX succeeds",
+   "expected": {
+    "broadcast_calls": 1,
+    "coins_after": 0,
+    "map_count_after": 1,
+    "ok": true,
+    "recent_ids_after": [
+     5001
+    ],
+    "required_coin": 2147483647,
+    "set_coin_calls": [
+     {
+      "arg": 0,
+      "new": 0,
+      "old": 2147483647
+     }
+    ],
+    "spawn_ids_after": []
+   },
+   "group": "acquire",
+   "id": "a51_acquire_intmax_required_exact",
+   "inputs": {
+    "acquired_count_before": 0,
+    "coins_before": 2147483647,
+    "gate_bytes_hex": "0000803f000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "multiplier": 2.0,
+    "recent_before": [],
+    "required_coin_field": 2147483647,
+    "soul_category": 0,
+    "soul_enabled": 1,
+    "soul_id": 5001,
+    "soul_present": true
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "required INT_MAX with INT_MAX-1 coins rejects",
+   "expected": {
+    "broadcast_calls": 0,
+    "coins_after": 2147483646,
+    "map_count_after": 0,
+    "ok": false,
+    "recent_ids_after": [],
+    "required_coin": 0,
+    "set_coin_calls": [],
+    "spawn_ids_after": []
+   },
+   "group": "acquire",
+   "id": "a51_acquire_intmax_required_short",
+   "inputs": {
+    "acquired_count_before": 0,
+    "coins_before": 2147483646,
+    "gate_bytes_hex": "0000803f000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "multiplier": 2.0,
+    "recent_before": [],
+    "required_coin_field": 2147483647,
+    "soul_category": 0,
+    "soul_enabled": 1,
+    "soul_id": 5001,
+    "soul_present": true
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "soul_present false rejects before any state change",
+   "expected": {
+    "broadcast_calls": 0,
+    "coins_after": 200,
+    "map_count_after": 0,
+    "ok": false,
+    "recent_ids_after": [],
+    "required_coin": 0,
+    "set_coin_calls": [],
+    "spawn_ids_after": []
+   },
+   "group": "acquire",
+   "id": "a51_acquire_missing_soul",
+   "inputs": {
+    "acquired_count_before": 0,
+    "coins_before": 200,
+    "gate_bytes_hex": "0000803f000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "multiplier": 1.25,
+    "recent_before": [],
+    "required_coin_field": 100,
+    "soul_category": 0,
+    "soul_enabled": 1,
+    "soul_id": 5001,
+    "soul_present": false
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "NaN multiplier falls back to 1.0",
+   "expected": {
+    "broadcast_calls": 1,
+    "coins_after": 0,
+    "map_count_after": 1,
+    "ok": true,
+    "recent_ids_after": [
+     5001
+    ],
+    "required_coin": 30,
+    "set_coin_calls": [
+     {
+      "arg": 0,
+      "new": 0,
+      "old": 30
+     }
+    ],
+    "spawn_ids_after": []
+   },
+   "group": "acquire",
+   "id": "a51_acquire_nan_multiplier_fallback",
+   "inputs": {
+    "acquired_count_before": 0,
+    "coins_before": 30,
+    "gate_bytes_hex": "0000803f000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "multiplier": "__NaN__",
+    "recent_before": [],
+    "required_coin_field": 30,
+    "soul_category": 0,
+    "soul_enabled": 1,
+    "soul_id": 5001,
+    "soul_present": true
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "acquired_count_before=1 rejects",
+   "expected": {
+    "broadcast_calls": 0,
+    "coins_after": 50,
+    "map_count_after": 0,
+    "ok": false,
+    "recent_ids_after": [],
+    "required_coin": 0,
+    "set_coin_calls": [],
+    "spawn_ids_after": []
+   },
+   "group": "acquire",
+   "id": "a51_acquire_nonunique_acquired_positive",
+   "inputs": {
+    "acquired_count_before": 1,
+    "coins_before": 50,
+    "gate_bytes_hex": "0000803f000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "multiplier": 1.0,
+    "recent_before": [],
+    "required_coin_field": 10,
+    "soul_category": 0,
+    "soul_enabled": 1,
+    "soul_id": 5001,
+    "soul_present": true
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "acquired_count_before=-3 is not >0; map count becomes -2",
+   "expected": {
+    "broadcast_calls": 1,
+    "coins_after": 40,
+    "map_count_after": -2,
+    "ok": true,
+    "recent_ids_after": [
+     5001
+    ],
+    "required_coin": 10,
+    "set_coin_calls": [
+     {
+      "arg": 40,
+      "new": 40,
+      "old": 50
+     }
+    ],
+    "spawn_ids_after": []
+   },
+   "group": "acquire",
+   "id": "a51_acquire_nonunique_negative_acquired",
+   "inputs": {
+    "acquired_count_before": -3,
+    "coins_before": 50,
+    "gate_bytes_hex": "0000803f000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "multiplier": 1.0,
+    "recent_before": [],
+    "required_coin_field": 10,
+    "soul_category": 0,
+    "soul_enabled": 1,
+    "soul_id": 5001,
+    "soul_present": true
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "empty recent becomes [id]",
+   "expected": {
+    "broadcast_calls": 1,
+    "coins_after": 0,
+    "map_count_after": 1,
+    "ok": true,
+    "recent_ids_after": [
+     0
+    ],
+    "required_coin": 0,
+    "set_coin_calls": [],
+    "spawn_ids_after": []
+   },
+   "group": "acquire",
+   "id": "a51_acquire_recent_empty",
+   "inputs": {
+    "acquired_count_before": 0,
+    "coins_before": 0,
+    "gate_bytes_hex": "0000803f000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "multiplier": 1.0,
+    "recent_before": [],
+    "required_coin_field": 0,
+    "soul_category": 0,
+    "soul_enabled": 1,
+    "soul_id": 0,
+    "soul_present": true
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "recent_before len 5 drops oldest and appends new id",
+   "expected": {
+    "broadcast_calls": 1,
+    "coins_after": 0,
+    "map_count_after": 1,
+    "ok": true,
+    "recent_ids_after": [
+     2,
+     3,
+     4,
+     5,
+     42
+    ],
+    "required_coin": 0,
+    "set_coin_calls": [],
+    "spawn_ids_after": []
+   },
+   "group": "acquire",
+   "id": "a51_acquire_recent_keeps_tail_cap5",
+   "inputs": {
+    "acquired_count_before": 0,
+    "coins_before": 0,
+    "gate_bytes_hex": "0000803f000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "multiplier": 1.0,
+    "recent_before": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "required_coin_field": 0,
+    "soul_category": 0,
+    "soul_enabled": 1,
+    "soul_id": 42,
+    "soul_present": true
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "recent_before len 7 keeps last 4 + new id",
+   "expected": {
+    "broadcast_calls": 1,
+    "coins_after": 0,
+    "map_count_after": 1,
+    "ok": true,
+    "recent_ids_after": [
+     4,
+     5,
+     6,
+     7,
+     42
+    ],
+    "required_coin": 0,
+    "set_coin_calls": [],
+    "spawn_ids_after": []
+   },
+   "group": "acquire",
+   "id": "a51_acquire_recent_len7_truncates",
+   "inputs": {
+    "acquired_count_before": 0,
+    "coins_before": 0,
+    "gate_bytes_hex": "0000803f000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "multiplier": 1.0,
+    "recent_before": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "required_coin_field": 0,
+    "soul_category": 0,
+    "soul_enabled": 1,
+    "soul_id": 42,
+    "soul_present": true
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "recent_before len 3 becomes len 4",
+   "expected": {
+    "broadcast_calls": 1,
+    "coins_after": 0,
+    "map_count_after": 1,
+    "ok": true,
+    "recent_ids_after": [
+     8,
+     9,
+     10,
+     42
+    ],
+    "required_coin": 0,
+    "set_coin_calls": [],
+    "spawn_ids_after": []
+   },
+   "group": "acquire",
+   "id": "a51_acquire_recent_short_appends",
+   "inputs": {
+    "acquired_count_before": 0,
+    "coins_before": 0,
+    "gate_bytes_hex": "0000803f000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "multiplier": 1.0,
+    "recent_before": [
+     8,
+     9,
+     10
+    ],
+    "required_coin_field": 0,
+    "soul_category": 0,
+    "soul_enabled": 1,
+    "soul_id": 42,
+    "soul_present": true
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "coins 124 < required 125 rejects",
+   "expected": {
+    "broadcast_calls": 0,
+    "coins_after": 124,
+    "map_count_after": 0,
+    "ok": false,
+    "recent_ids_after": [],
+    "required_coin": 0,
+    "set_coin_calls": [],
+    "spawn_ids_after": []
+   },
+   "group": "acquire",
+   "id": "a51_acquire_short_by_one",
+   "inputs": {
+    "acquired_count_before": 0,
+    "coins_before": 124,
+    "gate_bytes_hex": "0000803f000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "multiplier": 1.25,
+    "recent_before": [],
+    "required_coin_field": 100,
+    "soul_category": 0,
+    "soul_enabled": 1,
+    "soul_id": 5001,
+    "soul_present": true
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "category 1 ignores acquired_count_before=7; map count 8",
+   "expected": {
+    "broadcast_calls": 1,
+    "coins_after": 40,
+    "map_count_after": 8,
+    "ok": true,
+    "recent_ids_after": [
+     5001
+    ],
+    "required_coin": 10,
+    "set_coin_calls": [
+     {
+      "arg": 40,
+      "new": 40,
+      "old": 50
+     }
+    ],
+    "spawn_ids_after": []
+   },
+   "group": "acquire",
+   "id": "a51_acquire_unique_ignores_acquired",
+   "inputs": {
+    "acquired_count_before": 7,
+    "coins_before": 50,
+    "gate_bytes_hex": "0000803f000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "multiplier": 1.0,
+    "recent_before": [],
+    "required_coin_field": 10,
+    "soul_category": 1,
+    "soul_enabled": 1,
+    "soul_id": 5001,
+    "soul_present": true
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "negative rate fallback 1.0; unique with acquired count",
+   "expected": {
+    "broadcast_calls": 1,
+    "coins_after": 60,
+    "map_count_after": 3,
+    "ok": true,
+    "recent_ids_after": [
+     5001
+    ],
+    "required_coin": 40,
+    "set_coin_calls": [
+     {
+      "arg": 60,
+      "new": 60,
+      "old": 100
+     }
+    ],
+    "spawn_ids_after": []
+   },
+   "group": "acquire",
+   "id": "a51_acquire_unique_with_negative_multiplier",
+   "inputs": {
+    "acquired_count_before": 2,
+    "coins_before": 100,
+    "gate_bytes_hex": "0000803f000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "multiplier": -2.0,
+    "recent_before": [],
+    "required_coin_field": 40,
+    "soul_category": 1,
+    "soul_enabled": 1,
+    "soul_id": 5001,
+    "soul_present": true
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "required 0 with -1 coins rejects affordability",
+   "expected": {
+    "broadcast_calls": 0,
+    "coins_after": -1,
+    "map_count_after": 0,
+    "ok": false,
+    "recent_ids_after": [],
+    "required_coin": 0,
+    "set_coin_calls": [],
+    "spawn_ids_after": []
+   },
+   "group": "acquire",
+   "id": "a51_acquire_zero_required_negative_coins",
+   "inputs": {
+    "acquired_count_before": 0,
+    "coins_before": -1,
+    "gate_bytes_hex": "0000803f000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "multiplier": 1.0,
+    "recent_before": [],
+    "required_coin_field": 0,
+    "soul_category": 0,
+    "soul_enabled": 1,
+    "soul_id": 5001,
+    "soul_present": true
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "required 0 with 0 coins succeeds; no set-coin call",
+   "expected": {
+    "broadcast_calls": 1,
+    "coins_after": 0,
+    "map_count_after": 1,
+    "ok": true,
+    "recent_ids_after": [
+     5001
+    ],
+    "required_coin": 0,
+    "set_coin_calls": [],
+    "spawn_ids_after": []
+   },
+   "group": "acquire",
+   "id": "a51_acquire_zero_required_zero_coins",
+   "inputs": {
+    "acquired_count_before": 0,
+    "coins_before": 0,
+    "gate_bytes_hex": "0000803f000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "multiplier": 1.0,
+    "recent_before": [],
+    "required_coin_field": 0,
+    "soul_category": 0,
+    "soul_enabled": 1,
+    "soul_id": 5001,
+    "soul_present": true
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "negative acquired count is not >0",
+   "expected": {
+    "challenge_gate_blocked": false,
+    "return_al": 1
+   },
+   "group": "eligibility",
+   "id": "a51_eligibility_acquired_negative_passes",
+   "inputs": {
+    "acquired_value": -2,
+    "final_level_flag": 0,
+    "flag_satisfied": 0,
+    "level": 1,
+    "object": {
+     "category": 0,
+     "challenge_gate": 0,
+     "enabled": 1,
+     "final_gate": 0,
+     "min_level": 1,
+     "min_phase": 0,
+     "required_flag": 0,
+     "required_soul_ids": [],
+     "stage_list": []
+    },
+    "phase": 0,
+    "required_soul_counts": {}
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "zero acquired count passes",
+   "expected": {
+    "challenge_gate_blocked": false,
+    "return_al": 1
+   },
+   "group": "eligibility",
+   "id": "a51_eligibility_acquired_zero_passes",
+   "inputs": {
+    "acquired_value": 0,
+    "final_level_flag": 0,
+    "flag_satisfied": 0,
+    "level": 1,
+    "object": {
+     "category": 0,
+     "challenge_gate": 0,
+     "enabled": 1,
+     "final_gate": 0,
+     "min_level": 1,
+     "min_phase": 0,
+     "required_flag": 0,
+     "required_soul_ids": [],
+     "stage_list": []
+    },
+    "phase": 0,
+    "required_soul_counts": {}
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "all gates pass",
+   "expected": {
+    "challenge_gate_blocked": false,
+    "return_al": 1
+   },
+   "group": "eligibility",
+   "id": "a51_eligibility_base_pass",
+   "inputs": {
+    "acquired_value": 0,
+    "final_level_flag": 0,
+    "flag_satisfied": 0,
+    "level": 1,
+    "object": {
+     "category": 0,
+     "challenge_gate": 0,
+     "enabled": 1,
+     "final_gate": 0,
+     "min_level": 1,
+     "min_phase": 0,
+     "required_flag": 0,
+     "required_soul_ids": [],
+     "stage_list": []
+    },
+    "phase": 0,
+    "required_soul_counts": {}
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "unique category ignores acquired_value=5",
+   "expected": {
+    "challenge_gate_blocked": false,
+    "return_al": 1
+   },
+   "group": "eligibility",
+   "id": "a51_eligibility_category1_acquired_ignored",
+   "inputs": {
+    "acquired_value": 5,
+    "final_level_flag": 0,
+    "flag_satisfied": 0,
+    "level": 1,
+    "object": {
+     "category": 1,
+     "challenge_gate": 0,
+     "enabled": 1,
+     "final_gate": 0,
+     "min_level": 1,
+     "min_phase": 0,
+     "required_flag": 0,
+     "required_soul_ids": [],
+     "stage_list": []
+    },
+    "phase": 0,
+    "required_soul_counts": {}
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "only category 1 is unique; category 2 acquired=5 rejects",
+   "expected": {
+    "challenge_gate_blocked": false,
+    "return_al": 0
+   },
+   "group": "eligibility",
+   "id": "a51_eligibility_category2_acquired_pos",
+   "inputs": {
+    "acquired_value": 5,
+    "final_level_flag": 0,
+    "flag_satisfied": 0,
+    "level": 1,
+    "object": {
+     "category": 2,
+     "challenge_gate": 0,
+     "enabled": 1,
+     "final_gate": 0,
+     "min_level": 1,
+     "min_phase": 0,
+     "required_flag": 0,
+     "required_soul_ids": [],
+     "stage_list": []
+    },
+    "phase": 0,
+    "required_soul_counts": {}
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "B01 closed by agent-46: obj+0x124 (legacy challenge_gate == required 1 unlocked special drink) rejects when zero valid unlocked drinks are present; challenge_gate_blocked is retired false",
+   "expected": {
+    "challenge_gate_blocked": false,
+    "return_al": 0
+   },
+   "group": "eligibility",
+   "id": "a51_eligibility_challenge_gate_b01_recovered_denies",
+   "inputs": {
+    "acquired_value": 0,
+    "final_level_flag": 0,
+    "flag_satisfied": 0,
+    "level": 1,
+    "object": {
+     "category": 0,
+     "challenge_gate": 1,
+     "enabled": 1,
+     "final_gate": 0,
+     "min_level": 1,
+     "min_phase": 0,
+     "required_flag": 0,
+     "required_soul_ids": [],
+     "stage_list": []
+    },
+    "phase": 0,
+    "required_soul_counts": {}
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "enabled=0 rejects even with min_level failure",
+   "expected": {
+    "challenge_gate_blocked": false,
+    "return_al": 0
+   },
+   "group": "eligibility",
+   "id": "a51_eligibility_disabled_beats_other_failures",
+   "inputs": {
+    "acquired_value": 0,
+    "final_level_flag": 0,
+    "flag_satisfied": 0,
+    "level": 0,
+    "object": {
+     "category": 0,
+     "challenge_gate": 0,
+     "enabled": 0,
+     "final_gate": 0,
+     "min_level": 5,
+     "min_phase": 0,
+     "required_flag": 0,
+     "required_soul_ids": [],
+     "stage_list": []
+    },
+    "phase": 0,
+    "required_soul_counts": {}
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "disabled rejects",
+   "expected": {
+    "challenge_gate_blocked": false,
+    "return_al": 0
+   },
+   "group": "eligibility",
+   "id": "a51_eligibility_enabled_zero",
+   "inputs": {
+    "acquired_value": 0,
+    "final_level_flag": 0,
+    "flag_satisfied": 0,
+    "level": 1,
+    "object": {
+     "category": 0,
+     "challenge_gate": 0,
+     "enabled": 0,
+     "final_gate": 0,
+     "min_level": 1,
+     "min_phase": 0,
+     "required_flag": 0,
+     "required_soul_ids": [],
+     "stage_list": []
+    },
+    "phase": 0,
+    "required_soul_counts": {}
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "final_level_flag=1 + final_gate=1 rejects",
+   "expected": {
+    "challenge_gate_blocked": false,
+    "return_al": 0
+   },
+   "group": "eligibility",
+   "id": "a51_eligibility_final_gate_with_final_flag",
+   "inputs": {
+    "acquired_value": 0,
+    "final_level_flag": 1,
+    "flag_satisfied": 0,
+    "level": 1,
+    "object": {
+     "category": 0,
+     "challenge_gate": 0,
+     "enabled": 1,
+     "final_gate": 1,
+     "min_level": 1,
+     "min_phase": 0,
+     "required_flag": 0,
+     "required_soul_ids": [],
+     "stage_list": []
+    },
+    "phase": 0,
+    "required_soul_counts": {}
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "final_level_flag=0 + final_gate=1 passes",
+   "expected": {
+    "challenge_gate_blocked": false,
+    "return_al": 1
+   },
+   "group": "eligibility",
+   "id": "a51_eligibility_final_gate_without_flag",
+   "inputs": {
+    "acquired_value": 0,
+    "final_level_flag": 0,
+    "flag_satisfied": 0,
+    "level": 1,
+    "object": {
+     "category": 0,
+     "challenge_gate": 0,
+     "enabled": 1,
+     "final_gate": 1,
+     "min_level": 1,
+     "min_phase": 0,
+     "required_flag": 0,
+     "required_soul_ids": [],
+     "stage_list": []
+    },
+    "phase": 0,
+    "required_soul_counts": {}
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "level 5 >= min 1 passes",
+   "expected": {
+    "challenge_gate_blocked": false,
+    "return_al": 1
+   },
+   "group": "eligibility",
+   "id": "a51_eligibility_level_above_min",
+   "inputs": {
+    "acquired_value": 0,
+    "final_level_flag": 0,
+    "flag_satisfied": 0,
+    "level": 5,
+    "object": {
+     "category": 0,
+     "challenge_gate": 0,
+     "enabled": 1,
+     "final_gate": 0,
+     "min_level": 1,
+     "min_phase": 0,
+     "required_flag": 0,
+     "required_soul_ids": [],
+     "stage_list": []
+    },
+    "phase": 0,
+    "required_soul_counts": {}
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "level 0 < min 1 rejects",
+   "expected": {
+    "challenge_gate_blocked": false,
+    "return_al": 0
+   },
+   "group": "eligibility",
+   "id": "a51_eligibility_level_below_min",
+   "inputs": {
+    "acquired_value": 0,
+    "final_level_flag": 0,
+    "flag_satisfied": 0,
+    "level": 0,
+    "object": {
+     "category": 0,
+     "challenge_gate": 0,
+     "enabled": 1,
+     "final_gate": 0,
+     "min_level": 1,
+     "min_phase": 0,
+     "required_flag": 0,
+     "required_soul_ids": [],
+     "stage_list": []
+    },
+    "phase": 0,
+    "required_soul_counts": {}
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "level 1 == min 1 passes",
+   "expected": {
+    "challenge_gate_blocked": false,
+    "return_al": 1
+   },
+   "group": "eligibility",
+   "id": "a51_eligibility_level_equal_min",
+   "inputs": {
+    "acquired_value": 0,
+    "final_level_flag": 0,
+    "flag_satisfied": 0,
+    "level": 1,
+    "object": {
+     "category": 0,
+     "challenge_gate": 0,
+     "enabled": 1,
+     "final_gate": 0,
+     "min_level": 1,
+     "min_phase": 0,
+     "required_flag": 0,
+     "required_soul_ids": [],
+     "stage_list": []
+    },
+    "phase": 0,
+    "required_soul_counts": {}
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "final_level_flag=1 + final_gate=0 passes",
+   "expected": {
+    "challenge_gate_blocked": false,
+    "return_al": 1
+   },
+   "group": "eligibility",
+   "id": "a51_eligibility_no_final_gate_with_flag",
+   "inputs": {
+    "acquired_value": 0,
+    "final_level_flag": 1,
+    "flag_satisfied": 0,
+    "level": 1,
+    "object": {
+     "category": 0,
+     "challenge_gate": 0,
+     "enabled": 1,
+     "final_gate": 0,
+     "min_level": 1,
+     "min_phase": 0,
+     "required_flag": 0,
+     "required_soul_ids": [],
+     "stage_list": []
+    },
+    "phase": 0,
+    "required_soul_counts": {}
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "phase 3 > min_phase 2 passes",
+   "expected": {
+    "challenge_gate_blocked": false,
+    "return_al": 1
+   },
+   "group": "eligibility",
+   "id": "a51_eligibility_phase_above_min",
+   "inputs": {
+    "acquired_value": 0,
+    "final_level_flag": 0,
+    "flag_satisfied": 0,
+    "level": 1,
+    "object": {
+     "category": 0,
+     "challenge_gate": 0,
+     "enabled": 1,
+     "final_gate": 0,
+     "min_level": 1,
+     "min_phase": 2,
+     "required_flag": 0,
+     "required_soul_ids": [],
+     "stage_list": []
+    },
+    "phase": 3,
+    "required_soul_counts": {}
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "phase 0 < min_phase 2 rejects",
+   "expected": {
+    "challenge_gate_blocked": false,
+    "return_al": 0
+   },
+   "group": "eligibility",
+   "id": "a51_eligibility_phase_below_min",
+   "inputs": {
+    "acquired_value": 0,
+    "final_level_flag": 0,
+    "flag_satisfied": 0,
+    "level": 1,
+    "object": {
+     "category": 0,
+     "challenge_gate": 0,
+     "enabled": 1,
+     "final_gate": 0,
+     "min_level": 1,
+     "min_phase": 2,
+     "required_flag": 0,
+     "required_soul_ids": [],
+     "stage_list": []
+    },
+    "phase": 0,
+    "required_soul_counts": {}
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "phase 2 == min_phase 2 passes",
+   "expected": {
+    "challenge_gate_blocked": false,
+    "return_al": 1
+   },
+   "group": "eligibility",
+   "id": "a51_eligibility_phase_equal_min",
+   "inputs": {
+    "acquired_value": 0,
+    "final_level_flag": 0,
+    "flag_satisfied": 0,
+    "level": 1,
+    "object": {
+     "category": 0,
+     "challenge_gate": 0,
+     "enabled": 1,
+     "final_gate": 0,
+     "min_level": 1,
+     "min_phase": 2,
+     "required_flag": 0,
+     "required_soul_ids": [],
+     "stage_list": []
+    },
+    "phase": 2,
+    "required_soul_counts": {}
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "required_flag=1, flag_satisfied=1 passes",
+   "expected": {
+    "challenge_gate_blocked": false,
+    "return_al": 1
+   },
+   "group": "eligibility",
+   "id": "a51_eligibility_required_flag_satisfied",
+   "inputs": {
+    "acquired_value": 0,
+    "final_level_flag": 0,
+    "flag_satisfied": 1,
+    "level": 1,
+    "object": {
+     "category": 0,
+     "challenge_gate": 0,
+     "enabled": 1,
+     "final_gate": 0,
+     "min_level": 1,
+     "min_phase": 0,
+     "required_flag": 1,
+     "required_soul_ids": [],
+     "stage_list": []
+    },
+    "phase": 0,
+    "required_soul_counts": {}
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "required_flag=1, flag_satisfied=0 rejects",
+   "expected": {
+    "challenge_gate_blocked": false,
+    "return_al": 0
+   },
+   "group": "eligibility",
+   "id": "a51_eligibility_required_flag_unsatisfied",
+   "inputs": {
+    "acquired_value": 0,
+    "final_level_flag": 0,
+    "flag_satisfied": 0,
+    "level": 1,
+    "object": {
+     "category": 0,
+     "challenge_gate": 0,
+     "enabled": 1,
+     "final_gate": 0,
+     "min_level": 1,
+     "min_phase": 0,
+     "required_flag": 1,
+     "required_soul_ids": [],
+     "stage_list": []
+    },
+    "phase": 0,
+    "required_soul_counts": {}
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "required_flag=0 ignores flag_satisfied",
+   "expected": {
+    "challenge_gate_blocked": false,
+    "return_al": 1
+   },
+   "group": "eligibility",
+   "id": "a51_eligibility_required_flag_zero",
+   "inputs": {
+    "acquired_value": 0,
+    "final_level_flag": 0,
+    "flag_satisfied": 0,
+    "level": 1,
+    "object": {
+     "category": 0,
+     "challenge_gate": 0,
+     "enabled": 1,
+     "final_gate": 0,
+     "min_level": 1,
+     "min_phase": 0,
+     "required_flag": 0,
+     "required_soul_ids": [],
+     "stage_list": []
+    },
+    "phase": 0,
+    "required_soul_counts": {}
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "counts >=1 pass (2 and 1)",
+   "expected": {
+    "challenge_gate_blocked": false,
+    "return_al": 1
+   },
+   "group": "eligibility",
+   "id": "a51_eligibility_required_ids_count2",
+   "inputs": {
+    "acquired_value": 0,
+    "final_level_flag": 0,
+    "flag_satisfied": 0,
+    "level": 1,
+    "object": {
+     "category": 0,
+     "challenge_gate": 0,
+     "enabled": 1,
+     "final_gate": 0,
+     "min_level": 1,
+     "min_phase": 0,
+     "required_flag": 0,
+     "required_soul_ids": [
+      11,
+      12
+     ],
+     "stage_list": []
+    },
+    "phase": 0,
+    "required_soul_counts": {
+     "11": 2,
+     "12": 1
+    }
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "required count -1 rejects",
+   "expected": {
+    "challenge_gate_blocked": false,
+    "return_al": 0
+   },
+   "group": "eligibility",
+   "id": "a51_eligibility_required_ids_negative_count",
+   "inputs": {
+    "acquired_value": 0,
+    "final_level_flag": 0,
+    "flag_satisfied": 0,
+    "level": 1,
+    "object": {
+     "category": 0,
+     "challenge_gate": 0,
+     "enabled": 1,
+     "final_gate": 0,
+     "min_level": 1,
+     "min_phase": 0,
+     "required_flag": 0,
+     "required_soul_ids": [
+      11,
+      12
+     ],
+     "stage_list": []
+    },
+    "phase": 0,
+    "required_soul_counts": {
+     "11": -1,
+     "12": 1
+    }
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "missing key defaults to count 0 -> rejects",
+   "expected": {
+    "challenge_gate_blocked": false,
+    "return_al": 0
+   },
+   "group": "eligibility",
+   "id": "a51_eligibility_required_ids_second_missing",
+   "inputs": {
+    "acquired_value": 0,
+    "final_level_flag": 0,
+    "flag_satisfied": 0,
+    "level": 1,
+    "object": {
+     "category": 0,
+     "challenge_gate": 0,
+     "enabled": 1,
+     "final_gate": 0,
+     "min_level": 1,
+     "min_phase": 0,
+     "required_flag": 0,
+     "required_soul_ids": [
+      11,
+      12
+     ],
+     "stage_list": []
+    },
+    "phase": 0,
+    "required_soul_counts": {
+     "11": 1
+    }
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "second required count 0 rejects",
+   "expected": {
+    "challenge_gate_blocked": false,
+    "return_al": 0
+   },
+   "group": "eligibility",
+   "id": "a51_eligibility_required_ids_second_zero",
+   "inputs": {
+    "acquired_value": 0,
+    "final_level_flag": 0,
+    "flag_satisfied": 0,
+    "level": 1,
+    "object": {
+     "category": 0,
+     "challenge_gate": 0,
+     "enabled": 1,
+     "final_gate": 0,
+     "min_level": 1,
+     "min_phase": 0,
+     "required_flag": 0,
+     "required_soul_ids": [
+      11,
+      12
+     ],
+     "stage_list": []
+    },
+    "phase": 0,
+    "required_soul_counts": {
+     "11": 1,
+     "12": 0
+    }
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "both required counts >=1 pass",
+   "expected": {
+    "challenge_gate_blocked": false,
+    "return_al": 1
+   },
+   "group": "eligibility",
+   "id": "a51_eligibility_required_ids_two_present",
+   "inputs": {
+    "acquired_value": 0,
+    "final_level_flag": 0,
+    "flag_satisfied": 0,
+    "level": 1,
+    "object": {
+     "category": 0,
+     "challenge_gate": 0,
+     "enabled": 1,
+     "final_gate": 0,
+     "min_level": 1,
+     "min_phase": 0,
+     "required_flag": 0,
+     "required_soul_ids": [
+      11,
+      12
+     ],
+     "stage_list": []
+    },
+    "phase": 0,
+    "required_soul_counts": {
+     "11": 1,
+     "12": 1
+    }
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "combined stage/phase/required flag gates all pass",
+   "expected": {
+    "challenge_gate_blocked": false,
+    "return_al": 1
+   },
+   "group": "eligibility",
+   "id": "a51_eligibility_stage_and_phase_all_pass",
+   "inputs": {
+    "acquired_value": 0,
+    "final_level_flag": 0,
+    "flag_satisfied": 1,
+    "level": 3,
+    "object": {
+     "category": 0,
+     "challenge_gate": 0,
+     "enabled": 1,
+     "final_gate": 0,
+     "min_level": 2,
+     "min_phase": 4,
+     "required_flag": 1,
+     "required_soul_ids": [],
+     "stage_list": [
+      2,
+      3
+     ]
+    },
+    "phase": 4,
+    "required_soul_counts": {}
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "empty stage list imposes no level restriction",
+   "expected": {
+    "challenge_gate_blocked": false,
+    "return_al": 1
+   },
+   "group": "eligibility",
+   "id": "a51_eligibility_stage_list_empty_ignored",
+   "inputs": {
+    "acquired_value": 0,
+    "final_level_flag": 0,
+    "flag_satisfied": 0,
+    "level": 99,
+    "object": {
+     "category": 0,
+     "challenge_gate": 0,
+     "enabled": 1,
+     "final_gate": 0,
+     "min_level": 1,
+     "min_phase": 0,
+     "required_flag": 0,
+     "required_soul_ids": [],
+     "stage_list": []
+    },
+    "phase": 0,
+    "required_soul_counts": {}
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "level 2 in [2,4] passes",
+   "expected": {
+    "challenge_gate_blocked": false,
+    "return_al": 1
+   },
+   "group": "eligibility",
+   "id": "a51_eligibility_stage_list_match",
+   "inputs": {
+    "acquired_value": 0,
+    "final_level_flag": 0,
+    "flag_satisfied": 0,
+    "level": 2,
+    "object": {
+     "category": 0,
+     "challenge_gate": 0,
+     "enabled": 1,
+     "final_gate": 0,
+     "min_level": 1,
+     "min_phase": 0,
+     "required_flag": 0,
+     "required_soul_ids": [],
+     "stage_list": [
+      2,
+      4
+     ]
+    },
+    "phase": 0,
+    "required_soul_counts": {}
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "level 3 not in [2,4] rejects",
+   "expected": {
+    "challenge_gate_blocked": false,
+    "return_al": 0
+   },
+   "group": "eligibility",
+   "id": "a51_eligibility_stage_list_miss",
+   "inputs": {
+    "acquired_value": 0,
+    "final_level_flag": 0,
+    "flag_satisfied": 0,
+    "level": 3,
+    "object": {
+     "category": 0,
+     "challenge_gate": 0,
+     "enabled": 1,
+     "final_gate": 0,
+     "min_level": 1,
+     "min_phase": 0,
+     "required_flag": 0,
+     "required_soul_ids": [],
+     "stage_list": [
+      2,
+      4
+     ]
+    },
+    "phase": 0,
+    "required_soul_counts": {}
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "multiple key-0 spots are never merged",
+   "expected": {
+    "final_state": 3720691191,
+    "records": [
+     {
+      "byte": 2,
+      "id": 65
+     },
+     {
+      "byte": 4,
+      "id": 64
+     }
+    ]
+   },
+   "group": "draw",
+   "id": "a51_draw_A_group_key0_each_own_group",
+   "inputs": {
+    "final_level_flag": 0,
+    "flag_satisfied": 0,
+    "level": 5,
+    "level_data": {
+     "bytes": [
+      2,
+      4
+     ],
+     "limit": 2,
+     "weight_cap": 100
+    },
+    "param3_byte": 1,
+    "phase": 2,
+    "seed_state": 1717986918,
+    "spots": [
+     {
+      "acquired_count": 0,
+      "appearon": [],
+      "appearon_flag": 0,
+      "category": 0,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 64,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 0,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 6
+     },
+     {
+      "acquired_count": 0,
+      "appearon": [],
+      "appearon_flag": 0,
+      "category": 0,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 65,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 0,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 9
+     },
+     {
+      "acquired_count": 0,
+      "appearon": [],
+      "appearon_flag": 0,
+      "category": 0,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 66,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 0,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 4
+     }
+    ]
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "A groups by nonzero key (max weight 30) and key 0 each own group; uniformly picks member after group roll",
+   "expected": {
+    "final_state": 558810526,
+    "records": [
+     {
+      "byte": 1,
+      "id": 61
+     },
+     {
+      "byte": 2,
+      "id": 62
+     },
+     {
+      "byte": 3,
+      "id": 63
+     }
+    ]
+   },
+   "group": "draw",
+   "id": "a51_draw_A_grouped_shared_keys",
+   "inputs": {
+    "final_level_flag": 0,
+    "flag_satisfied": 0,
+    "level": 5,
+    "level_data": {
+     "bytes": [
+      1,
+      2,
+      3
+     ],
+     "limit": 3,
+     "weight_cap": 100
+    },
+    "param3_byte": 1,
+    "phase": 2,
+    "seed_state": 1431655765,
+    "spots": [
+     {
+      "acquired_count": 0,
+      "appearon": [],
+      "appearon_flag": 0,
+      "category": 0,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 7,
+      "id": 60,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 0,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 5
+     },
+     {
+      "acquired_count": 0,
+      "appearon": [],
+      "appearon_flag": 0,
+      "category": 0,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 7,
+      "id": 61,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 0,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 30
+     },
+     {
+      "acquired_count": 0,
+      "appearon": [],
+      "appearon_flag": 0,
+      "category": 0,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 9,
+      "id": 62,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 0,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 10
+     },
+     {
+      "acquired_count": 0,
+      "appearon": [],
+      "appearon_flag": 0,
+      "category": 0,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 63,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 0,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 8
+     }
+    ]
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "cap 100 prefers A; after A exhausted B fallback",
+   "expected": {
+    "final_state": 645317540,
+    "records": [
+     {
+      "byte": 31,
+      "id": 120
+     },
+     {
+      "byte": 32,
+      "id": 121
+     }
+    ]
+   },
+   "group": "draw",
+   "id": "a51_draw_A_to_B_fallback_when_A_empty",
+   "inputs": {
+    "final_level_flag": 0,
+    "flag_satisfied": 0,
+    "level": 5,
+    "level_data": {
+     "bytes": [
+      31,
+      32
+     ],
+     "limit": 2,
+     "weight_cap": 100
+    },
+    "param3_byte": 1,
+    "phase": 2,
+    "seed_state": 4008636142,
+    "spots": [
+     {
+      "acquired_count": 0,
+      "appearon": [],
+      "appearon_flag": 0,
+      "category": 0,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 120,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 0,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 10
+     },
+     {
+      "acquired_count": 0,
+      "appearon": [],
+      "appearon_flag": 0,
+      "category": 1,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 121,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 0,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 5
+     }
+    ]
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "capacity 0 selects pool B only; weighted walk over 15/5/20",
+   "expected": {
+    "final_state": 1839996475,
+    "records": [
+     {
+      "byte": 10,
+      "id": 52
+     },
+     {
+      "byte": 30,
+      "id": 51
+     },
+     {
+      "byte": 20,
+      "id": 50
+     }
+    ]
+   },
+   "group": "draw",
+   "id": "a51_draw_B_only_weighted_pick",
+   "inputs": {
+    "final_level_flag": 0,
+    "flag_satisfied": 0,
+    "level": 5,
+    "level_data": {
+     "bytes": [
+      10,
+      20,
+      30
+     ],
+     "limit": 3,
+     "weight_cap": 0
+    },
+    "param3_byte": 1,
+    "phase": 2,
+    "seed_state": 858993459,
+    "spots": [
+     {
+      "acquired_count": 0,
+      "appearon": [],
+      "appearon_flag": 0,
+      "category": 1,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 50,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 0,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 15
+     },
+     {
+      "acquired_count": 0,
+      "appearon": [],
+      "appearon_flag": 0,
+      "category": 1,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 51,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 0,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 5
+     },
+     {
+      "acquired_count": 0,
+      "appearon": [],
+      "appearon_flag": 0,
+      "category": 1,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 52,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 0,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 20
+     }
+    ]
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "weight<=0 spots excluded from pool B",
+   "expected": {
+    "final_state": 2842686314,
+    "records": [
+     {
+      "byte": 7,
+      "id": 54
+     },
+     {
+      "byte": 9,
+      "id": 56
+     }
+    ]
+   },
+   "group": "draw",
+   "id": "a51_draw_B_only_zero_negative_weights_filtered",
+   "inputs": {
+    "final_level_flag": 0,
+    "flag_satisfied": 0,
+    "level": 5,
+    "level_data": {
+     "bytes": [
+      7,
+      8,
+      9
+     ],
+     "limit": 3,
+     "weight_cap": 0
+    },
+    "param3_byte": 1,
+    "phase": 2,
+    "seed_state": 1145324612,
+    "spots": [
+     {
+      "acquired_count": 0,
+      "appearon": [],
+      "appearon_flag": 0,
+      "category": 1,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 53,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 0,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 0
+     },
+     {
+      "acquired_count": 0,
+      "appearon": [],
+      "appearon_flag": 0,
+      "category": 1,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 54,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 0,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 12
+     },
+     {
+      "acquired_count": 0,
+      "appearon": [],
+      "appearon_flag": 0,
+      "category": 1,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 55,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 0,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": -3
+     },
+     {
+      "acquired_count": 0,
+      "appearon": [],
+      "appearon_flag": 0,
+      "category": 1,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 56,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 0,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 6
+     }
+    ]
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "cap 0 prefers B; after B exhausted A fallback",
+   "expected": {
+    "final_state": 1793887053,
+    "records": [
+     {
+      "byte": 33,
+      "id": 123
+     },
+     {
+      "byte": 34,
+      "id": 122
+     }
+    ]
+   },
+   "group": "draw",
+   "id": "a51_draw_B_to_A_fallback_when_B_empty",
+   "inputs": {
+    "final_level_flag": 0,
+    "flag_satisfied": 0,
+    "level": 5,
+    "level_data": {
+     "bytes": [
+      33,
+      34
+     ],
+     "limit": 2,
+     "weight_cap": 0
+    },
+    "param3_byte": 1,
+    "phase": 2,
+    "seed_state": 4008636143,
+    "spots": [
+     {
+      "acquired_count": 0,
+      "appearon": [],
+      "appearon_flag": 0,
+      "category": 0,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 122,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 0,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 10
+     },
+     {
+      "acquired_count": 0,
+      "appearon": [],
+      "appearon_flag": 0,
+      "category": 1,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 123,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 0,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 5
+     }
+    ]
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "normal mode: disabled/already-owned/min_level/min_phase/flag/stage/weight/mode/appearon filters remove every ineligible spot (final_gate is challenge-only under recovered C02)",
+   "expected": {
+    "final_state": 391077866,
+    "records": [
+     {
+      "byte": 1,
+      "id": 91
+     },
+     {
+      "byte": 5,
+      "id": 92
+     }
+    ]
+   },
+   "group": "draw",
+   "id": "a51_draw_eligibility_filters_all_but_one",
+   "inputs": {
+    "final_level_flag": 0,
+    "flag_satisfied": 0,
+    "level": 5,
+    "level_data": {
+     "bytes": [
+      5,
+      6
+     ],
+     "limit": 2,
+     "weight_cap": 50
+    },
+    "param3_byte": 1,
+    "phase": 2,
+    "seed_state": 2576980377,
+    "spots": [
+     {
+      "acquired_count": 0,
+      "appearon": [],
+      "appearon_flag": 0,
+      "category": 0,
+      "challenge_gate": 0,
+      "enabled": 0,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 80,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 0,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 10
+     },
+     {
+      "acquired_count": 0,
+      "appearon": [],
+      "appearon_flag": 0,
+      "category": 0,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 81,
+      "min_level": 9,
+      "min_phase": 0,
+      "mode": 0,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 10
+     },
+     {
+      "acquired_count": 0,
+      "appearon": [],
+      "appearon_flag": 0,
+      "category": 0,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 82,
+      "min_level": 0,
+      "min_phase": 9,
+      "mode": 0,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 10
+     },
+     {
+      "acquired_count": 1,
+      "appearon": [],
+      "appearon_flag": 0,
+      "category": 0,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 83,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 0,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 10
+     },
+     {
+      "acquired_count": 0,
+      "appearon": [],
+      "appearon_flag": 0,
+      "category": 0,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 84,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 0,
+      "required_flag": 1,
+      "stage_list": [],
+      "weight": 10
+     },
+     {
+      "acquired_count": 0,
+      "appearon": [],
+      "appearon_flag": 0,
+      "category": 0,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 85,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 0,
+      "required_flag": 0,
+      "stage_list": [
+       2,
+       3
+      ],
+      "weight": 10
+     },
+     {
+      "acquired_count": 0,
+      "appearon": [],
+      "appearon_flag": 0,
+      "category": 0,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 86,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 0,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 0
+     },
+     {
+      "acquired_count": 0,
+      "appearon": [],
+      "appearon_flag": 0,
+      "category": 0,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 87,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 0,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": -4
+     },
+     {
+      "acquired_count": 0,
+      "appearon": [],
+      "appearon_flag": 0,
+      "category": 0,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 88,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 1,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 10
+     },
+     {
+      "acquired_count": 0,
+      "appearon": [],
+      "appearon_flag": 0,
+      "category": 0,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 89,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 3,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 10
+     },
+     {
+      "acquired_count": 0,
+      "appearon": [],
+      "appearon_flag": 1,
+      "category": 0,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 90,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 0,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 10
+     },
+     {
+      "acquired_count": 0,
+      "appearon": [
+       1
+      ],
+      "appearon_flag": 1,
+      "category": 0,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 91,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 0,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 10
+     },
+     {
+      "acquired_count": 0,
+      "appearon": [],
+      "appearon_flag": 0,
+      "category": 1,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 92,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 0,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 15
+     }
+    ]
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "recovered 0x144e0c540 challenge shortcut: final_level_flag=1 skips min_level/min_phase/stage/required_flag/challenge_gate when GrantKeyItems is empty (spot 111), while final_gate=1 rejects (spot 112)",
+   "expected": {
+    "final_state": 2014320129,
+    "records": [
+     {
+      "byte": 22,
+      "id": 111
+     }
+    ]
+   },
+   "group": "draw",
+   "id": "a51_draw_eligibility_final_gate_off",
+   "inputs": {
+    "final_level_flag": 1,
+    "flag_satisfied": 0,
+    "level": 5,
+    "level_data": {
+     "bytes": [
+      22
+     ],
+     "limit": 1,
+     "weight_cap": 100
+    },
+    "param3_byte": 1,
+    "phase": 2,
+    "seed_state": 3435973836,
+    "spots": [
+     {
+      "acquired_count": 0,
+      "appearon": [],
+      "appearon_flag": 0,
+      "category": 0,
+      "challenge_gate": 1,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 111,
+      "min_level": 99,
+      "min_phase": 99,
+      "mode": 0,
+      "required_flag": 1,
+      "stage_list": [
+       99
+      ],
+      "weight": 10
+     },
+     {
+      "acquired_count": 0,
+      "appearon": [],
+      "appearon_flag": 0,
+      "category": 0,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 1,
+      "group_key": 0,
+      "id": 112,
+      "min_level": 1,
+      "min_phase": 1,
+      "mode": 0,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 10
+     }
+    ]
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "required_flag spot passes when flag_satisfied=1",
+   "expected": {
+    "final_state": 2904895140,
+    "records": [
+     {
+      "byte": 21,
+      "id": 110
+     }
+    ]
+   },
+   "group": "draw",
+   "id": "a51_draw_eligibility_flag_satisfied",
+   "inputs": {
+    "final_level_flag": 0,
+    "flag_satisfied": 1,
+    "level": 5,
+    "level_data": {
+     "bytes": [
+      21
+     ],
+     "limit": 1,
+     "weight_cap": 100
+    },
+    "param3_byte": 1,
+    "phase": 2,
+    "seed_state": 3149642683,
+    "spots": [
+     {
+      "acquired_count": 0,
+      "appearon": [],
+      "appearon_flag": 0,
+      "category": 0,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 110,
+      "min_level": 1,
+      "min_phase": 1,
+      "mode": 0,
+      "required_flag": 1,
+      "stage_list": [],
+      "weight": 10
+     }
+    ]
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "stage_list [5,6] passes at level 5",
+   "expected": {
+    "final_state": 1123745118,
+    "records": [
+     {
+      "byte": 23,
+      "id": 113
+     }
+    ]
+   },
+   "group": "draw",
+   "id": "a51_draw_eligibility_stage_list_match",
+   "inputs": {
+    "final_level_flag": 0,
+    "flag_satisfied": 0,
+    "level": 5,
+    "level_data": {
+     "bytes": [
+      23
+     ],
+     "limit": 1,
+     "weight_cap": 100
+    },
+    "param3_byte": 1,
+    "phase": 2,
+    "seed_state": 3722304989,
+    "spots": [
+     {
+      "acquired_count": 0,
+      "appearon": [],
+      "appearon_flag": 0,
+      "category": 0,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 113,
+      "min_level": 1,
+      "min_phase": 1,
+      "mode": 0,
+      "required_flag": 0,
+      "stage_list": [
+       5,
+       6
+      ],
+      "weight": 10
+     }
+    ]
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "stage_list [6,7] excludes at level 5",
+   "expected": {
+    "final_state": 3722304990,
+    "records": []
+   },
+   "group": "draw",
+   "id": "a51_draw_eligibility_stage_list_miss",
+   "inputs": {
+    "final_level_flag": 0,
+    "flag_satisfied": 0,
+    "level": 5,
+    "level_data": {
+     "bytes": [
+      24
+     ],
+     "limit": 1,
+     "weight_cap": 100
+    },
+    "param3_byte": 1,
+    "phase": 2,
+    "seed_state": 3722304990,
+    "spots": [
+     {
+      "acquired_count": 0,
+      "appearon": [],
+      "appearon_flag": 0,
+      "category": 0,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 114,
+      "min_level": 1,
+      "min_phase": 1,
+      "mode": 0,
+      "required_flag": 0,
+      "stage_list": [
+       6,
+       7
+      ],
+      "weight": 10
+     }
+    ]
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "unique spot with acquired_count>0 kept; nonunique with acquired_count=1 filtered; category 2 behaves nonunique",
+   "expected": {
+    "final_state": 3242251968,
+    "records": [
+     {
+      "byte": 11,
+      "id": 102
+     },
+     {
+      "byte": 12,
+      "id": 100
+     }
+    ]
+   },
+   "group": "draw",
+   "id": "a51_draw_eligibility_unique_acquired_kept",
+   "inputs": {
+    "final_level_flag": 0,
+    "flag_satisfied": 0,
+    "level": 5,
+    "level_data": {
+     "bytes": [
+      11,
+      12,
+      13
+     ],
+     "limit": 3,
+     "weight_cap": 0
+    },
+    "param3_byte": 1,
+    "phase": 2,
+    "seed_state": 2863311530,
+    "spots": [
+     {
+      "acquired_count": 3,
+      "appearon": [],
+      "appearon_flag": 0,
+      "category": 1,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 100,
+      "min_level": 1,
+      "min_phase": 1,
+      "mode": 0,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 10
+     },
+     {
+      "acquired_count": 1,
+      "appearon": [],
+      "appearon_flag": 0,
+      "category": 0,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 101,
+      "min_level": 1,
+      "min_phase": 1,
+      "mode": 0,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 10
+     },
+     {
+      "acquired_count": 0,
+      "appearon": [],
+      "appearon_flag": 0,
+      "category": 2,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 102,
+      "min_level": 1,
+      "min_phase": 1,
+      "mode": 0,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 10
+     }
+    ]
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "limit 99 capped at 2 level bytes",
+   "expected": {
+    "final_state": 462795805,
+    "records": [
+     {
+      "byte": 2,
+      "id": 33
+     },
+     {
+      "byte": 1,
+      "id": 34
+     }
+    ]
+   },
+   "group": "draw",
+   "id": "a51_draw_limit_exceeds_bytes",
+   "inputs": {
+    "final_level_flag": 0,
+    "flag_satisfied": 0,
+    "level": 5,
+    "level_data": {
+     "bytes": [
+      1,
+      2
+     ],
+     "limit": 99,
+     "weight_cap": 100
+    },
+    "param3_byte": 1,
+    "phase": 2,
+    "seed_state": 16909060,
+    "spots": [
+     {
+      "acquired_count": 0,
+      "appearon": [],
+      "appearon_flag": 0,
+      "category": 0,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 31,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 0,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 10
+     },
+     {
+      "acquired_count": 0,
+      "appearon": [],
+      "appearon_flag": 0,
+      "category": 0,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 32,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 0,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 10
+     },
+     {
+      "acquired_count": 0,
+      "appearon": [],
+      "appearon_flag": 0,
+      "category": 0,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 33,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 0,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 10
+     },
+     {
+      "acquired_count": 0,
+      "appearon": [],
+      "appearon_flag": 0,
+      "category": 0,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 34,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 0,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 10
+     }
+    ]
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "negative limit clamps to 0 pass2 slots; shuffle RNG still consumed when bytes nonempty",
+   "expected": {
+    "final_state": 2760640777,
+    "records": []
+   },
+   "group": "draw",
+   "id": "a51_draw_limit_negative_zero_slots",
+   "inputs": {
+    "final_level_flag": 0,
+    "flag_satisfied": 0,
+    "level": 5,
+    "level_data": {
+     "bytes": [
+      1,
+      2,
+      3
+     ],
+     "limit": -5,
+     "weight_cap": 100
+    },
+    "param3_byte": 1,
+    "phase": 2,
+    "seed_state": 3735928559,
+    "spots": [
+     {
+      "acquired_count": 0,
+      "appearon": [],
+      "appearon_flag": 0,
+      "category": 0,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 30,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 0,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 10
+     }
+    ]
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "limit 0 still shuffles level bytes; final_state includes Fisher-Yates draws",
+   "expected": {
+    "final_state": 231319648,
+    "records": []
+   },
+   "group": "draw",
+   "id": "a51_draw_limit_zero_shuffle_consumes_rng",
+   "inputs": {
+    "final_level_flag": 0,
+    "flag_satisfied": 0,
+    "level": 5,
+    "level_data": {
+     "bytes": [
+      3,
+      1,
+      4,
+      1,
+      5
+     ],
+     "limit": 0,
+     "weight_cap": 100
+    },
+    "param3_byte": 1,
+    "phase": 2,
+    "seed_state": 1734829927,
+    "spots": [
+     {
+      "acquired_count": 0,
+      "appearon": [],
+      "appearon_flag": 0,
+      "category": 0,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 136,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 0,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 10
+     }
+    ]
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "group key 5 with 2 members and key 0 spot; repeated slots recompute remaining groups",
+   "expected": {
+    "final_state": 4212768901,
+    "records": [
+     {
+      "byte": 2,
+      "id": 142
+     },
+     {
+      "byte": 3,
+      "id": 140
+     },
+     {
+      "byte": 1,
+      "id": 141
+     }
+    ]
+   },
+   "group": "draw",
+   "id": "a51_draw_nested_group_repeat_removal",
+   "inputs": {
+    "final_level_flag": 0,
+    "flag_satisfied": 0,
+    "level": 5,
+    "level_data": {
+     "bytes": [
+      1,
+      2,
+      3
+     ],
+     "limit": 3,
+     "weight_cap": 100
+    },
+    "param3_byte": 1,
+    "phase": 2,
+    "seed_state": 2021161080,
+    "spots": [
+     {
+      "acquired_count": 0,
+      "appearon": [],
+      "appearon_flag": 0,
+      "category": 0,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 5,
+      "id": 140,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 0,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 5
+     },
+     {
+      "acquired_count": 0,
+      "appearon": [],
+      "appearon_flag": 0,
+      "category": 0,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 5,
+      "id": 141,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 0,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 9
+     },
+     {
+      "acquired_count": 0,
+      "appearon": [],
+      "appearon_flag": 0,
+      "category": 0,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 142,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 0,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 7
+     }
+    ]
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "param3=255 is nonzero for pass1/pass2 decision",
+   "expected": {
+    "final_state": 2888761903,
+    "records": [
+     {
+      "byte": 53,
+      "id": 133
+     }
+    ]
+   },
+   "group": "draw",
+   "id": "a51_draw_param3_255_treated_nonzero",
+   "inputs": {
+    "final_level_flag": 0,
+    "flag_satisfied": 0,
+    "level": 5,
+    "level_data": {
+     "bytes": [
+      51
+     ],
+     "limit": 0,
+     "weight_cap": 100
+    },
+    "param3_byte": 255,
+    "phase": 2,
+    "seed_state": 875836468,
+    "spots": [
+     {
+      "acquired_count": 0,
+      "appearon": [
+       0,
+       52,
+       53
+      ],
+      "appearon_flag": 1,
+      "category": 0,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 133,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 2,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 10
+     }
+    ]
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "param3=2 uses pass1 modes 0/2 and runs pass2",
+   "expected": {
+    "final_state": 1677884422,
+    "records": [
+     {
+      "byte": 42,
+      "id": 130
+     },
+     {
+      "byte": 44,
+      "id": 131
+     },
+     {
+      "byte": 41,
+      "id": 132
+     }
+    ]
+   },
+   "group": "draw",
+   "id": "a51_draw_param3_2_treated_nonzero",
+   "inputs": {
+    "final_level_flag": 0,
+    "flag_satisfied": 0,
+    "level": 5,
+    "level_data": {
+     "bytes": [
+      41
+     ],
+     "limit": 1,
+     "weight_cap": 100
+    },
+    "param3_byte": 2,
+    "phase": 2,
+    "seed_state": 303174162,
+    "spots": [
+     {
+      "acquired_count": 0,
+      "appearon": [
+       42
+      ],
+      "appearon_flag": 1,
+      "category": 0,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 130,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 0,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 10
+     },
+     {
+      "acquired_count": 0,
+      "appearon": [
+       43,
+       44
+      ],
+      "appearon_flag": 1,
+      "category": 0,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 131,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 2,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 10
+     },
+     {
+      "acquired_count": 0,
+      "appearon": [],
+      "appearon_flag": 0,
+      "category": 0,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 132,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 0,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 10
+     }
+    ]
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "appearon all zeros leaves no distinct byte; no RNG consumed",
+   "expected": {
+    "final_state": 1162167621,
+    "records": []
+   },
+   "group": "draw",
+   "id": "a51_draw_pass1_all_zero_bytes_no_record",
+   "inputs": {
+    "final_level_flag": 0,
+    "flag_satisfied": 0,
+    "level": 5,
+    "level_data": {
+     "bytes": [],
+     "limit": 0,
+     "weight_cap": 100
+    },
+    "param3_byte": 1,
+    "phase": 2,
+    "seed_state": 1162167621,
+    "spots": [
+     {
+      "acquired_count": 0,
+      "appearon": [
+       0,
+       0
+      ],
+      "appearon_flag": 1,
+      "category": 0,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 134,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 0,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 10
+     }
+    ]
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "empty appearon list is skipped entirely",
+   "expected": {
+    "final_state": 1448498774,
+    "records": []
+   },
+   "group": "draw",
+   "id": "a51_draw_pass1_empty_list_skipped",
+   "inputs": {
+    "final_level_flag": 0,
+    "flag_satisfied": 0,
+    "level": 5,
+    "level_data": {
+     "bytes": [],
+     "limit": 0,
+     "weight_cap": 100
+    },
+    "param3_byte": 1,
+    "phase": 2,
+    "seed_state": 1448498774,
+    "spots": [
+     {
+      "acquired_count": 0,
+      "appearon": [],
+      "appearon_flag": 1,
+      "category": 0,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 135,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 0,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 10
+     }
+    ]
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "distinct nonzero appearon preserves order; one RNG draw selects byte",
+   "expected": {
+    "final_state": 317565148,
+    "records": [
+     {
+      "byte": 5,
+      "id": 10
+     }
+    ]
+   },
+   "group": "draw",
+   "id": "a51_draw_pass1_multi_distinct_zero_order",
+   "inputs": {
+    "final_level_flag": 0,
+    "flag_satisfied": 0,
+    "level": 5,
+    "level_data": {
+     "bytes": [],
+     "limit": 0,
+     "weight_cap": 100
+    },
+    "param3_byte": 1,
+    "phase": 2,
+    "seed_state": 305441741,
+    "spots": [
+     {
+      "acquired_count": 0,
+      "appearon": [
+       0,
+       5,
+       3,
+       5,
+       0,
+       9
+      ],
+      "appearon_flag": 1,
+      "category": 0,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 10,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 2,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 10
+     }
+    ]
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "param3=0: pass1 accepts modes 1/2, rejects 0/3; returns before pass2 (limit 2 ignored)",
+   "expected": {
+    "final_state": 3550128951,
+    "records": [
+     {
+      "byte": 3,
+      "id": 2
+     },
+     {
+      "byte": 4,
+      "id": 3
+     }
+    ]
+   },
+   "group": "draw",
+   "id": "a51_draw_pass1_param3_zero_mode_matrix",
+   "inputs": {
+    "final_level_flag": 0,
+    "flag_satisfied": 0,
+    "level": 5,
+    "level_data": {
+     "bytes": [
+      1,
+      2
+     ],
+     "limit": 2,
+     "weight_cap": 100
+    },
+    "param3_byte": 0,
+    "phase": 2,
+    "seed_state": 195948557,
+    "spots": [
+     {
+      "acquired_count": 0,
+      "appearon": [
+       5
+      ],
+      "appearon_flag": 1,
+      "category": 0,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 1,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 0,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 10
+     },
+     {
+      "acquired_count": 0,
+      "appearon": [
+       7,
+       3
+      ],
+      "appearon_flag": 1,
+      "category": 0,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 2,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 1,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 10
+     },
+     {
+      "acquired_count": 0,
+      "appearon": [
+       0,
+       9,
+       4,
+       9
+      ],
+      "appearon_flag": 1,
+      "category": 0,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 3,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 2,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 10
+     },
+     {
+      "acquired_count": 0,
+      "appearon": [
+       6
+      ],
+      "appearon_flag": 1,
+      "category": 0,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 4,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 3,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 10
+     }
+    ]
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "single distinct nonzero byte consumes no RNG; zeros/duplicates collapse",
+   "expected": {
+    "final_state": 12345,
+    "records": [
+     {
+      "byte": 7,
+      "id": 10
+     }
+    ]
+   },
+   "group": "draw",
+   "id": "a51_draw_pass1_single_byte_no_rng",
+   "inputs": {
+    "final_level_flag": 0,
+    "flag_satisfied": 0,
+    "level": 5,
+    "level_data": {
+     "bytes": [],
+     "limit": 0,
+     "weight_cap": 100
+    },
+    "param3_byte": 1,
+    "phase": 2,
+    "seed_state": 12345,
+    "spots": [
+     {
+      "acquired_count": 0,
+      "appearon": [
+       0,
+       7,
+       7,
+       0
+      ],
+      "appearon_flag": 1,
+      "category": 0,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 10,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 0,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 10
+     }
+    ]
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "param3=1 accepts mode 0 and 2 in pass1; mode 1 rejected; single byte then multi byte consumes one RNG",
+   "expected": {
+    "final_state": 816020238,
+    "records": [
+     {
+      "byte": 6,
+      "id": 12
+     },
+     {
+      "byte": 8,
+      "id": 13
+     }
+    ]
+   },
+   "group": "draw",
+   "id": "a51_draw_pass1_two_spots_mixed_modes",
+   "inputs": {
+    "final_level_flag": 0,
+    "flag_satisfied": 0,
+    "level": 5,
+    "level_data": {
+     "bytes": [],
+     "limit": 0,
+     "weight_cap": 100
+    },
+    "param3_byte": 1,
+    "phase": 2,
+    "seed_state": 2004318071,
+    "spots": [
+     {
+      "acquired_count": 0,
+      "appearon": [
+       4
+      ],
+      "appearon_flag": 1,
+      "category": 0,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 11,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 1,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 10
+     },
+     {
+      "acquired_count": 0,
+      "appearon": [
+       6
+      ],
+      "appearon_flag": 1,
+      "category": 0,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 12,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 0,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 10
+     },
+     {
+      "acquired_count": 0,
+      "appearon": [
+       0,
+       8,
+       2
+      ],
+      "appearon_flag": 1,
+      "category": 0,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 13,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 2,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 10
+     }
+    ]
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "pass1 assigns byte 2; pass2 drops 0, assigned 2 and duplicates, then forward Fisher-Yates over remaining [4,7]",
+   "expected": {
+    "final_state": 1588299322,
+    "records": [
+     {
+      "byte": 2,
+      "id": 20
+     },
+     {
+      "byte": 7,
+      "id": 21
+     },
+     {
+      "byte": 4,
+      "id": 22
+     }
+    ]
+   },
+   "group": "draw",
+   "id": "a51_draw_pass2_filter_shuffle_full",
+   "inputs": {
+    "final_level_flag": 0,
+    "flag_satisfied": 0,
+    "level": 5,
+    "level_data": {
+     "bytes": [
+      4,
+      0,
+      2,
+      4,
+      7,
+      2
+     ],
+     "limit": 2,
+     "weight_cap": 100
+    },
+    "param3_byte": 1,
+    "phase": 2,
+    "seed_state": 2779096485,
+    "spots": [
+     {
+      "acquired_count": 0,
+      "appearon": [
+       2
+      ],
+      "appearon_flag": 1,
+      "category": 0,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 20,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 0,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 10
+     },
+     {
+      "acquired_count": 0,
+      "appearon": [],
+      "appearon_flag": 0,
+      "category": 0,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 21,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 0,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 10
+     },
+     {
+      "acquired_count": 0,
+      "appearon": [],
+      "appearon_flag": 0,
+      "category": 0,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 22,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 2,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 20
+     }
+    ]
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "one A spot with limit 3 yields one record then breaks",
+   "expected": {
+    "final_state": 34500535,
+    "records": [
+     {
+      "byte": 1,
+      "id": 70
+     }
+    ]
+   },
+   "group": "draw",
+   "id": "a51_draw_slot_exhaustion_breaks",
+   "inputs": {
+    "final_level_flag": 0,
+    "flag_satisfied": 0,
+    "level": 5,
+    "level_data": {
+     "bytes": [
+      1,
+      2,
+      3
+     ],
+     "limit": 3,
+     "weight_cap": 100
+    },
+    "param3_byte": 1,
+    "phase": 2,
+    "seed_state": 2290649224,
+    "spots": [
+     {
+      "acquired_count": 0,
+      "appearon": [],
+      "appearon_flag": 0,
+      "category": 0,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 70,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 0,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 1
+     }
+    ]
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "cap 50 borderline roll path seed A",
+   "expected": {
+    "final_state": 4189006612,
+    "records": [
+     {
+      "byte": 2,
+      "id": 45
+     },
+     {
+      "byte": 3,
+      "id": 44
+     }
+    ]
+   },
+   "group": "draw",
+   "id": "a51_draw_weight_cap_50_mix_seed_a",
+   "inputs": {
+    "final_level_flag": 0,
+    "flag_satisfied": 0,
+    "level": 5,
+    "level_data": {
+     "bytes": [
+      1,
+      2,
+      3
+     ],
+     "limit": 3,
+     "weight_cap": 50
+    },
+    "param3_byte": 1,
+    "phase": 2,
+    "seed_state": 7,
+    "spots": [
+     {
+      "acquired_count": 0,
+      "appearon": [],
+      "appearon_flag": 0,
+      "category": 0,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 44,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 0,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 10
+     },
+     {
+      "acquired_count": 0,
+      "appearon": [],
+      "appearon_flag": 0,
+      "category": 1,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 45,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 0,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 5
+     }
+    ]
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "cap 50 borderline roll path seed B",
+   "expected": {
+    "final_state": 2226134798,
+    "records": [
+     {
+      "byte": 5,
+      "id": 47
+     },
+     {
+      "byte": 6,
+      "id": 46
+     }
+    ]
+   },
+   "group": "draw",
+   "id": "a51_draw_weight_cap_50_mix_seed_b",
+   "inputs": {
+    "final_level_flag": 0,
+    "flag_satisfied": 0,
+    "level": 5,
+    "level_data": {
+     "bytes": [
+      4,
+      5,
+      6
+     ],
+     "limit": 3,
+     "weight_cap": 50
+    },
+    "param3_byte": 1,
+    "phase": 2,
+    "seed_state": 9,
+    "spots": [
+     {
+      "acquired_count": 0,
+      "appearon": [],
+      "appearon_flag": 0,
+      "category": 0,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 46,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 0,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 10
+     },
+     {
+      "acquired_count": 0,
+      "appearon": [],
+      "appearon_flag": 0,
+      "category": 1,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 47,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 0,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 5
+     }
+    ]
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "cap -9 clamps to 0 so B chosen before A fallback",
+   "expected": {
+    "final_state": 4141153528,
+    "records": [
+     {
+      "byte": 1,
+      "id": 43
+     },
+     {
+      "byte": 2,
+      "id": 42
+     }
+    ]
+   },
+   "group": "draw",
+   "id": "a51_draw_weight_cap_negative_clamped",
+   "inputs": {
+    "final_level_flag": 0,
+    "flag_satisfied": 0,
+    "level": 5,
+    "level_data": {
+     "bytes": [
+      1,
+      2
+     ],
+     "limit": 2,
+     "weight_cap": -9
+    },
+    "param3_byte": 1,
+    "phase": 2,
+    "seed_state": 572662306,
+    "spots": [
+     {
+      "acquired_count": 0,
+      "appearon": [],
+      "appearon_flag": 0,
+      "category": 0,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 42,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 0,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 10
+     },
+     {
+      "acquired_count": 0,
+      "appearon": [],
+      "appearon_flag": 0,
+      "category": 1,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 43,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 0,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 10
+     }
+    ]
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "cap 250 clamps to 100 so A chosen before B fallback",
+   "expected": {
+    "final_state": 495419839,
+    "records": [
+     {
+      "byte": 1,
+      "id": 40
+     },
+     {
+      "byte": 2,
+      "id": 41
+     }
+    ]
+   },
+   "group": "draw",
+   "id": "a51_draw_weight_cap_over100_clamped",
+   "inputs": {
+    "final_level_flag": 0,
+    "flag_satisfied": 0,
+    "level": 5,
+    "level_data": {
+     "bytes": [
+      1,
+      2
+     ],
+     "limit": 2,
+     "weight_cap": 250
+    },
+    "param3_byte": 1,
+    "phase": 2,
+    "seed_state": 286331153,
+    "spots": [
+     {
+      "acquired_count": 0,
+      "appearon": [],
+      "appearon_flag": 0,
+      "category": 0,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 40,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 0,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 10
+     },
+     {
+      "acquired_count": 0,
+      "appearon": [],
+      "appearon_flag": 0,
+      "category": 1,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 41,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 0,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 10
+     }
+    ]
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "one draw record per slot; mapped values follow record order",
+   "expected": {
+    "final_state": 160818990,
+    "mapped_values": [
+     2882338945,
+     2882338946
+    ],
+    "rand_calls": 1,
+    "records": [
+     {
+      "byte": 7,
+      "id": 129
+     },
+     {
+      "byte": 8,
+      "id": 130
+     }
+    ],
+    "seed_pair_equal": true
+   },
+   "group": "build",
+   "id": "a51_build_basic_all_mapped",
+   "inputs": {
+    "final_level_flag": 0,
+    "flag_satisfied": 0,
+    "level": 1,
+    "level_data": {
+     "bytes": [
+      7,
+      8
+     ],
+     "limit": 2,
+     "weight_cap": 100
+    },
+    "param3_byte": 1,
+    "phase": 1,
+    "seed_state": 324478056,
+    "slot_values": {
+     "129": "0xabcd0081",
+     "130": "0xabcd0082"
+    },
+    "spots": [
+     {
+      "acquired_count": 0,
+      "appearon": [],
+      "appearon_flag": 0,
+      "category": 0,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 129,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 0,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 10
+     },
+     {
+      "acquired_count": 0,
+      "appearon": [],
+      "appearon_flag": 0,
+      "category": 1,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 130,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 0,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 10
+     }
+    ]
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "no level bytes and no pass1 -> empty records/mapped",
+   "expected": {
+    "final_state": 77,
+    "mapped_values": [],
+    "rand_calls": 1,
+    "records": [],
+    "seed_pair_equal": true
+   },
+   "group": "build",
+   "id": "a51_build_empty_draw_no_records",
+   "inputs": {
+    "final_level_flag": 0,
+    "flag_satisfied": 0,
+    "level": 1,
+    "level_data": {
+     "bytes": [],
+     "limit": 3,
+     "weight_cap": 100
+    },
+    "param3_byte": 1,
+    "phase": 1,
+    "seed_state": 77,
+    "slot_values": {
+     "1": "0x1"
+    },
+    "spots": []
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "slot_values empty -> mapped_values empty",
+   "expected": {
+    "final_state": 1221310721,
+    "mapped_values": [],
+    "rand_calls": 1,
+    "records": [
+     {
+      "byte": 14,
+      "id": 171
+     }
+    ],
+    "seed_pair_equal": true
+   },
+   "group": "build",
+   "id": "a51_build_empty_slot_values",
+   "inputs": {
+    "final_level_flag": 0,
+    "flag_satisfied": 0,
+    "level": 1,
+    "level_data": {
+     "bytes": [
+      14
+     ],
+     "limit": 1,
+     "weight_cap": 100
+    },
+    "param3_byte": 1,
+    "phase": 1,
+    "seed_state": 2578103244,
+    "slot_values": {},
+    "spots": [
+     {
+      "acquired_count": 0,
+      "appearon": [],
+      "appearon_flag": 0,
+      "category": 0,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 171,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 0,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 10
+     }
+    ]
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "missing slot id and zero mapped value are skipped; remaining mapped value kept",
+   "expected": {
+    "final_state": 649751541,
+    "mapped_values": [],
+    "rand_calls": 1,
+    "records": [
+     {
+      "byte": 4,
+      "id": 129
+     },
+     {
+      "byte": 3,
+      "id": 130
+     }
+    ],
+    "seed_pair_equal": true
+   },
+   "group": "build",
+   "id": "a51_build_missing_zero_values_skipped",
+   "inputs": {
+    "final_level_flag": 0,
+    "flag_satisfied": 0,
+    "level": 1,
+    "level_data": {
+     "bytes": [
+      3,
+      4
+     ],
+     "limit": 2,
+     "weight_cap": 100
+    },
+    "param3_byte": 1,
+    "phase": 1,
+    "seed_state": 610800471,
+    "slot_values": {
+     "129": "0x0",
+     "999": "0x1234"
+    },
+    "spots": [
+     {
+      "acquired_count": 0,
+      "appearon": [],
+      "appearon_flag": 0,
+      "category": 0,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 129,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 0,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 10
+     },
+     {
+      "acquired_count": 0,
+      "appearon": [],
+      "appearon_flag": 0,
+      "category": 1,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 130,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 0,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 10
+     }
+    ]
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "prev_present/demo_byte_3c1 do not alter normalized draw",
+   "expected": {
+    "final_state": 4050943513,
+    "mapped_values": [
+     119
+    ],
+    "rand_calls": 1,
+    "records": [
+     {
+      "byte": 12,
+      "id": 160
+     }
+    ],
+    "seed_pair_equal": true
+   },
+   "group": "build",
+   "id": "a51_build_prev_demo_fields_ignored",
+   "inputs": {
+    "demo_byte_3c1": 1,
+    "final_level_flag": 0,
+    "flag_satisfied": 0,
+    "level": 1,
+    "level_data": {
+     "bytes": [
+      12
+     ],
+     "limit": 1,
+     "weight_cap": 100
+    },
+    "param3_byte": 1,
+    "phase": 1,
+    "prev_present": false,
+    "seed_state": 287454020,
+    "slot_values": {
+     "160": "0x77"
+    },
+    "spots": [
+     {
+      "acquired_count": 0,
+      "appearon": [],
+      "appearon_flag": 0,
+      "category": 0,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 160,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 0,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 10
+     }
+    ]
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "build without seed_state uses rand_value as seed",
+   "expected": {
+    "final_state": 160818990,
+    "mapped_values": [
+     16
+    ],
+    "rand_calls": 1,
+    "records": [
+     {
+      "byte": 5,
+      "id": 129
+     },
+     {
+      "byte": 6,
+      "id": 130
+     }
+    ],
+    "seed_pair_equal": true
+   },
+   "group": "build",
+   "id": "a51_build_rand_value_only_seed_source",
+   "inputs": {
+    "final_level_flag": 0,
+    "flag_satisfied": 0,
+    "level": 1,
+    "level_data": {
+     "bytes": [
+      5,
+      6
+     ],
+     "limit": 2,
+     "weight_cap": 100
+    },
+    "param3_byte": 1,
+    "phase": 1,
+    "rand_value": 324478056,
+    "slot_values": {
+     "129": "0x10"
+    },
+    "spots": [
+     {
+      "acquired_count": 0,
+      "appearon": [],
+      "appearon_flag": 0,
+      "category": 0,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 129,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 0,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 10
+     },
+     {
+      "acquired_count": 0,
+      "appearon": [],
+      "appearon_flag": 0,
+      "category": 1,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 130,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 0,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 10
+     }
+    ]
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "parse contract: rand_value overrides seed_state when both present",
+   "expected": {
+    "final_state": 2015113124,
+    "mapped_values": [
+     85
+    ],
+    "rand_calls": 1,
+    "records": [
+     {
+      "byte": 11,
+      "id": 150
+     }
+    ],
+    "seed_pair_equal": true
+   },
+   "group": "build",
+   "id": "a51_build_rand_value_overrides_seed_state",
+   "inputs": {
+    "final_level_flag": 0,
+    "flag_satisfied": 0,
+    "level": 1,
+    "level_data": {
+     "bytes": [
+      9,
+      10,
+      11
+     ],
+     "limit": 1,
+     "weight_cap": 0
+    },
+    "param3_byte": 1,
+    "phase": 1,
+    "rand_value": 1985229328,
+    "seed_state": 1,
+    "slot_values": {
+     "150": "0x55",
+     "151": "0x66"
+    },
+    "spots": [
+     {
+      "acquired_count": 0,
+      "appearon": [],
+      "appearon_flag": 0,
+      "category": 1,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 150,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 0,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 10
+     },
+     {
+      "acquired_count": 0,
+      "appearon": [],
+      "appearon_flag": 0,
+      "category": 1,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 151,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 0,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 10
+     }
+    ]
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "slot value may be an object with numeric value field",
+   "expected": {
+    "final_state": 488643469,
+    "mapped_values": [
+     123
+    ],
+    "rand_calls": 1,
+    "records": [
+     {
+      "byte": 13,
+      "id": 170
+     }
+    ],
+    "seed_pair_equal": true
+   },
+   "group": "build",
+   "id": "a51_build_slot_value_object_value",
+   "inputs": {
+    "final_level_flag": 0,
+    "flag_satisfied": 0,
+    "level": 1,
+    "level_data": {
+     "bytes": [
+      13
+     ],
+     "limit": 1,
+     "weight_cap": 100
+    },
+    "param3_byte": 1,
+    "phase": 1,
+    "seed_state": 1432778632,
+    "slot_values": {
+     "170": {
+      "value": 123
+     }
+    },
+    "spots": [
+     {
+      "acquired_count": 0,
+      "appearon": [],
+      "appearon_flag": 0,
+      "category": 0,
+      "challenge_gate": 0,
+      "enabled": 1,
+      "final_gate": 0,
+      "group_key": 0,
+      "id": 170,
+      "min_level": 0,
+      "min_phase": 0,
+      "mode": 0,
+      "required_flag": 0,
+      "stage_list": [],
+      "weight": 10
+     }
+    ]
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "20/5+1=5 clamps to max 4",
+   "expected": {
+    "changed": true,
+    "current_changed": true,
+    "max_changed": false,
+    "new_current": 4,
+    "new_max": 4,
+    "old_current": 1,
+    "old_max": 4,
+    "skipped": false
+   },
+   "group": "on_update_alcohol",
+   "id": "a51_on_update_alcohol_clamp_max_20_div5",
+   "inputs": {
+    "alcohol_current": 20,
+    "current_search_count": 1,
+    "denominator": 5,
+    "drinker_ready": 1,
+    "flag_1f2": 0,
+    "flag_213": 0,
+    "max_search_count": 4
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "current 0, new max/current 2: both changed",
+   "expected": {
+    "changed": true,
+    "current_changed": true,
+    "max_changed": true,
+    "new_current": 2,
+    "new_max": 2,
+    "old_current": 0,
+    "old_max": 4,
+    "skipped": false
+   },
+   "group": "on_update_alcohol",
+   "id": "a51_on_update_alcohol_current_zero_changes_both",
+   "inputs": {
+    "alcohol_current": 5,
+    "current_search_count": 0,
+    "denominator": 5,
+    "drinker_ready": 1,
+    "flag_1f2": 0,
+    "flag_213": 0,
+    "max_search_count": 4
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "denominator 1: 3/1+1=4",
+   "expected": {
+    "changed": true,
+    "current_changed": true,
+    "max_changed": false,
+    "new_current": 4,
+    "new_max": 4,
+    "old_current": 0,
+    "old_max": 4,
+    "skipped": false
+   },
+   "group": "on_update_alcohol",
+   "id": "a51_on_update_alcohol_denom1",
+   "inputs": {
+    "alcohol_current": 3,
+    "current_search_count": 0,
+    "denominator": 1,
+    "drinker_ready": 1,
+    "flag_1f2": 0,
+    "flag_213": 0,
+    "max_search_count": 4
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "5/5+1=2",
+   "expected": {
+    "changed": true,
+    "current_changed": true,
+    "max_changed": true,
+    "new_current": 2,
+    "new_max": 2,
+    "old_current": 4,
+    "old_max": 4,
+    "skipped": false
+   },
+   "group": "on_update_alcohol",
+   "id": "a51_on_update_alcohol_exact_div_5",
+   "inputs": {
+    "alcohol_current": 5,
+    "current_search_count": 4,
+    "denominator": 5,
+    "drinker_ready": 1,
+    "flag_1f2": 0,
+    "flag_213": 0,
+    "max_search_count": 4
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "large alcohol clamps to max 7",
+   "expected": {
+    "changed": true,
+    "current_changed": true,
+    "max_changed": false,
+    "new_current": 7,
+    "new_max": 7,
+    "old_current": 0,
+    "old_max": 7,
+    "skipped": false
+   },
+   "group": "on_update_alcohol",
+   "id": "a51_on_update_alcohol_large_alcohol_clamp",
+   "inputs": {
+    "alcohol_current": 1000000,
+    "current_search_count": 0,
+    "denominator": 5,
+    "drinker_ready": 1,
+    "flag_1f2": 0,
+    "flag_213": 0,
+    "max_search_count": 7
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "max 10: 15/3=5+1=6",
+   "expected": {
+    "changed": true,
+    "current_changed": true,
+    "max_changed": true,
+    "new_current": 6,
+    "new_max": 6,
+    "old_current": 10,
+    "old_max": 10,
+    "skipped": false
+   },
+   "group": "on_update_alcohol",
+   "id": "a51_on_update_alcohol_max10_mid",
+   "inputs": {
+    "alcohol_current": 15,
+    "current_search_count": 10,
+    "denominator": 3,
+    "drinker_ready": 1,
+    "flag_1f2": 0,
+    "flag_213": 0,
+    "max_search_count": 10
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "max 1 keeps value at 1",
+   "expected": {
+    "changed": false,
+    "current_changed": false,
+    "max_changed": false,
+    "new_current": 1,
+    "new_max": 1,
+    "old_current": 1,
+    "old_max": 1,
+    "skipped": false
+   },
+   "group": "on_update_alcohol",
+   "id": "a51_on_update_alcohol_max1_clamp",
+   "inputs": {
+    "alcohol_current": 25,
+    "current_search_count": 1,
+    "denominator": 5,
+    "drinker_ready": 1,
+    "flag_1f2": 0,
+    "flag_213": 0,
+    "max_search_count": 1
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "-10/5=-2 +1=-1 clamps to 1",
+   "expected": {
+    "changed": true,
+    "current_changed": true,
+    "max_changed": true,
+    "new_current": 1,
+    "new_max": 1,
+    "old_current": 4,
+    "old_max": 4,
+    "skipped": false
+   },
+   "group": "on_update_alcohol",
+   "id": "a51_on_update_alcohol_negative_10_div5_clamp",
+   "inputs": {
+    "alcohol_current": -10,
+    "current_search_count": 4,
+    "denominator": 5,
+    "drinker_ready": 1,
+    "flag_1f2": 0,
+    "flag_213": 0,
+    "max_search_count": 4
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "-9/5 truncates to -1 +1=0 clamps to 1",
+   "expected": {
+    "changed": true,
+    "current_changed": false,
+    "max_changed": true,
+    "new_current": 1,
+    "new_max": 1,
+    "old_current": 1,
+    "old_max": 4,
+    "skipped": false
+   },
+   "group": "on_update_alcohol",
+   "id": "a51_on_update_alcohol_negative_9_div5_trunc",
+   "inputs": {
+    "alcohol_current": -9,
+    "current_search_count": 1,
+    "denominator": 5,
+    "drinker_ready": 1,
+    "flag_1f2": 0,
+    "flag_213": 0,
+    "max_search_count": 4
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "-1/5 truncates to 0 +1=1",
+   "expected": {
+    "changed": true,
+    "current_changed": true,
+    "max_changed": true,
+    "new_current": 1,
+    "new_max": 1,
+    "old_current": 4,
+    "old_max": 4,
+    "skipped": false
+   },
+   "group": "on_update_alcohol",
+   "id": "a51_on_update_alcohol_negative_alcohol_trunc_toward_zero",
+   "inputs": {
+    "alcohol_current": -1,
+    "current_search_count": 4,
+    "denominator": 5,
+    "drinker_ready": 1,
+    "flag_1f2": 0,
+    "flag_213": 0,
+    "max_search_count": 4
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "negative denominator trunc toward zero: 9/-5=-1+1=0->1",
+   "expected": {
+    "changed": true,
+    "current_changed": true,
+    "max_changed": true,
+    "new_current": 1,
+    "new_max": 1,
+    "old_current": 4,
+    "old_max": 4,
+    "skipped": false
+   },
+   "group": "on_update_alcohol",
+   "id": "a51_on_update_alcohol_negative_denominator_trunc",
+   "inputs": {
+    "alcohol_current": 9,
+    "current_search_count": 4,
+    "denominator": -5,
+    "drinker_ready": 1,
+    "flag_1f2": 0,
+    "flag_213": 0,
+    "max_search_count": 4
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "current already 2: no change, no broadcast",
+   "expected": {
+    "changed": true,
+    "current_changed": false,
+    "max_changed": true,
+    "new_current": 2,
+    "new_max": 2,
+    "old_current": 2,
+    "old_max": 4,
+    "skipped": false
+   },
+   "group": "on_update_alcohol",
+   "id": "a51_on_update_alcohol_same_value_unchanged",
+   "inputs": {
+    "alcohol_current": 5,
+    "current_search_count": 2,
+    "denominator": 5,
+    "drinker_ready": 1,
+    "flag_1f2": 0,
+    "flag_213": 0,
+    "max_search_count": 4
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "both guard flags set",
+   "expected": {
+    "changed": false,
+    "current_changed": false,
+    "max_changed": false,
+    "new_current": 2,
+    "new_max": 4,
+    "old_current": 2,
+    "old_max": 4,
+    "skipped": true
+   },
+   "group": "on_update_alcohol",
+   "id": "a51_on_update_alcohol_skip_both_flags",
+   "inputs": {
+    "alcohol_current": 20,
+    "current_search_count": 2,
+    "denominator": 5,
+    "drinker_ready": 1,
+    "flag_1f2": 1,
+    "flag_213": 1,
+    "max_search_count": 4
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "flag_1f2 suppresses update",
+   "expected": {
+    "changed": false,
+    "current_changed": false,
+    "max_changed": false,
+    "new_current": 0,
+    "new_max": 4,
+    "old_current": 0,
+    "old_max": 4,
+    "skipped": true
+   },
+   "group": "on_update_alcohol",
+   "id": "a51_on_update_alcohol_skip_flag_1f2",
+   "inputs": {
+    "alcohol_current": 20,
+    "current_search_count": 0,
+    "denominator": 5,
+    "drinker_ready": 1,
+    "flag_1f2": 1,
+    "flag_213": 0,
+    "max_search_count": 4
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "flag_213 suppresses update",
+   "expected": {
+    "changed": false,
+    "current_changed": false,
+    "max_changed": false,
+    "new_current": 0,
+    "new_max": 4,
+    "old_current": 0,
+    "old_max": 4,
+    "skipped": true
+   },
+   "group": "on_update_alcohol",
+   "id": "a51_on_update_alcohol_skip_flag_213",
+   "inputs": {
+    "alcohol_current": 20,
+    "current_search_count": 0,
+    "denominator": 5,
+    "drinker_ready": 1,
+    "flag_1f2": 0,
+    "flag_213": 1,
+    "max_search_count": 4
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "drinker_ready false suppresses update",
+   "expected": {
+    "changed": false,
+    "current_changed": false,
+    "max_changed": false,
+    "new_current": 0,
+    "new_max": 4,
+    "old_current": 0,
+    "old_max": 4,
+    "skipped": true
+   },
+   "group": "on_update_alcohol",
+   "id": "a51_on_update_alcohol_skip_not_drinker_ready",
+   "inputs": {
+    "alcohol_current": 20,
+    "current_search_count": 0,
+    "denominator": 5,
+    "drinker_ready": 0,
+    "flag_1f2": 0,
+    "flag_213": 0,
+    "max_search_count": 4
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "19/5 trunc 3 +1=4 (no rounding up)",
+   "expected": {
+    "changed": true,
+    "current_changed": true,
+    "max_changed": false,
+    "new_current": 4,
+    "new_max": 4,
+    "old_current": 1,
+    "old_max": 4,
+    "skipped": false
+   },
+   "group": "on_update_alcohol",
+   "id": "a51_on_update_alcohol_trunc_19_div5",
+   "inputs": {
+    "alcohol_current": 19,
+    "current_search_count": 1,
+    "denominator": 5,
+    "drinker_ready": 1,
+    "flag_1f2": 0,
+    "flag_213": 0,
+    "max_search_count": 4
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "0/5+1=1",
+   "expected": {
+    "changed": true,
+    "current_changed": true,
+    "max_changed": true,
+    "new_current": 1,
+    "new_max": 1,
+    "old_current": 4,
+    "old_max": 4,
+    "skipped": false
+   },
+   "group": "on_update_alcohol",
+   "id": "a51_on_update_alcohol_zero_alcohol_clamp1",
+   "inputs": {
+    "alcohol_current": 0,
+    "current_search_count": 4,
+    "denominator": 5,
+    "drinker_ready": 1,
+    "flag_1f2": 0,
+    "flag_213": 0,
+    "max_search_count": 4
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "100 -> 99",
+   "expected": {
+    "changed": true,
+    "new_current": 99,
+    "old_current": 100,
+    "skip_flag_after": false,
+    "skipped": false
+   },
+   "group": "reduce_search_count",
+   "id": "a51_reduce_search_count_large",
+   "inputs": {
+    "current_search_count": 100,
+    "skip_next_cost_reduction": 0
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "-2 -> -3",
+   "expected": {
+    "changed": true,
+    "new_current": -3,
+    "old_current": -2,
+    "skip_flag_after": false,
+    "skipped": false
+   },
+   "group": "reduce_search_count",
+   "id": "a51_reduce_search_count_negative_minus2_to_minus3",
+   "inputs": {
+    "current_search_count": -2,
+    "skip_next_cost_reduction": 0
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "normal decrement",
+   "expected": {
+    "changed": true,
+    "new_current": 2,
+    "old_current": 3,
+    "skip_flag_after": false,
+    "skipped": false
+   },
+   "group": "reduce_search_count",
+   "id": "a51_reduce_search_count_normal_3_to_2",
+   "inputs": {
+    "current_search_count": 3,
+    "skip_next_cost_reduction": 0
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "1 -> 0 again distinct id",
+   "expected": {
+    "changed": true,
+    "new_current": 0,
+    "old_current": 1,
+    "skip_flag_after": false,
+    "skipped": false
+   },
+   "group": "reduce_search_count",
+   "id": "a51_reduce_search_count_normal_count_1",
+   "inputs": {
+    "current_search_count": 1,
+    "skip_next_cost_reduction": 0
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "1 -> 0",
+   "expected": {
+    "changed": true,
+    "new_current": 0,
+    "old_current": 1,
+    "skip_flag_after": false,
+    "skipped": false
+   },
+   "group": "reduce_search_count",
+   "id": "a51_reduce_search_count_one_to_zero",
+   "inputs": {
+    "current_search_count": 1,
+    "skip_next_cost_reduction": 0
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "skip flag true at count 0 keeps 0, clears flag",
+   "expected": {
+    "changed": false,
+    "new_current": 0,
+    "old_current": 0,
+    "skip_flag_after": false,
+    "skipped": true
+   },
+   "group": "reduce_search_count",
+   "id": "a51_reduce_search_count_skip_flag_at_zero",
+   "inputs": {
+    "current_search_count": 0,
+    "skip_next_cost_reduction": 1
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "skip flag true keeps count and clears flag",
+   "expected": {
+    "changed": false,
+    "new_current": 3,
+    "old_current": 3,
+    "skip_flag_after": false,
+    "skipped": true
+   },
+   "group": "reduce_search_count",
+   "id": "a51_reduce_search_count_skip_flag_consumed",
+   "inputs": {
+    "current_search_count": 3,
+    "skip_next_cost_reduction": 1
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "skip flag true at -2 keeps -2, clears flag",
+   "expected": {
+    "changed": false,
+    "new_current": -2,
+    "old_current": -2,
+    "skip_flag_after": false,
+    "skipped": true
+   },
+   "group": "reduce_search_count",
+   "id": "a51_reduce_search_count_skip_flag_negative_count",
+   "inputs": {
+    "current_search_count": -2,
+    "skip_next_cost_reduction": 1
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "non-byte int flag 2 is truthy and clears",
+   "expected": {
+    "changed": false,
+    "new_current": 5,
+    "old_current": 5,
+    "skip_flag_after": false,
+    "skipped": true
+   },
+   "group": "reduce_search_count",
+   "id": "a51_reduce_search_count_skip_flag_value_2_truthy",
+   "inputs": {
+    "current_search_count": 5,
+    "skip_next_cost_reduction": 2
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "0 -> -1 (no lower clamp)",
+   "expected": {
+    "changed": true,
+    "new_current": -1,
+    "old_current": 0,
+    "skip_flag_after": false,
+    "skipped": false
+   },
+   "group": "reduce_search_count",
+   "id": "a51_reduce_search_count_zero_to_minus_one_no_clamp",
+   "inputs": {
+    "current_search_count": 0,
+    "skip_next_cost_reduction": 0
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "0 stays 0 and skipped",
+   "expected": {
+    "changed": false,
+    "exhausted_changed": false,
+    "new_current": 0,
+    "old_current": 0,
+    "skipped": true
+   },
+   "group": "clear_search_count",
+   "id": "a51_clear_search_count_count0_skipped",
+   "inputs": {
+    "current_search_count": 0
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "100 -> 0",
+   "expected": {
+    "changed": true,
+    "exhausted_changed": true,
+    "new_current": 0,
+    "old_current": 100,
+    "skipped": false
+   },
+   "group": "clear_search_count",
+   "id": "a51_clear_search_count_count100_to_zero",
+   "inputs": {
+    "current_search_count": 100
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "1 -> 0",
+   "expected": {
+    "changed": true,
+    "exhausted_changed": true,
+    "new_current": 0,
+    "old_current": 1,
+    "skipped": false
+   },
+   "group": "clear_search_count",
+   "id": "a51_clear_search_count_count1_to_zero",
+   "inputs": {
+    "current_search_count": 1
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "positive count zeroed and broadcast flags set",
+   "expected": {
+    "changed": true,
+    "exhausted_changed": true,
+    "new_current": 0,
+    "old_current": 2,
+    "skipped": false
+   },
+   "group": "clear_search_count",
+   "id": "a51_clear_search_count_count2_to_zero",
+   "inputs": {
+    "current_search_count": 2
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "7 -> 0",
+   "expected": {
+    "changed": true,
+    "exhausted_changed": true,
+    "new_current": 0,
+    "old_current": 7,
+    "skipped": false
+   },
+   "group": "clear_search_count",
+   "id": "a51_clear_search_count_count7",
+   "inputs": {
+    "current_search_count": 7
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "INT_MAX -> 0",
+   "expected": {
+    "changed": true,
+    "exhausted_changed": true,
+    "new_current": 0,
+    "old_current": 2147483647,
+    "skipped": false
+   },
+   "group": "clear_search_count",
+   "id": "a51_clear_search_count_count_intmax",
+   "inputs": {
+    "current_search_count": 2147483647
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "INT_MIN <= 0 skipped",
+   "expected": {
+    "changed": false,
+    "exhausted_changed": false,
+    "new_current": -2147483648,
+    "old_current": -2147483648,
+    "skipped": true
+   },
+   "group": "clear_search_count",
+   "id": "a51_clear_search_count_count_minint",
+   "inputs": {
+    "current_search_count": -2147483648
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "-3 stays -3 and skipped",
+   "expected": {
+    "changed": false,
+    "exhausted_changed": false,
+    "new_current": -3,
+    "old_current": -3,
+    "skipped": true
+   },
+   "group": "clear_search_count",
+   "id": "a51_clear_search_count_count_negative_skipped",
+   "inputs": {
+    "current_search_count": -3
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "present, v7, in progress -> true",
+   "expected": {
+    "can_resume": true
+   },
+   "group": "can_resume_from_save",
+   "id": "a51_can_resume_from_save_all_true_v7",
+   "inputs": {
+    "in_progress": 1,
+    "save_present": 1,
+    "save_version": 7
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "present, v8 -> true",
+   "expected": {
+    "can_resume": true
+   },
+   "group": "can_resume_from_save",
+   "id": "a51_can_resume_from_save_all_true_v8",
+   "inputs": {
+    "in_progress": 1,
+    "save_present": 1,
+    "save_version": 8
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "save absent -> false",
+   "expected": {
+    "can_resume": false
+   },
+   "group": "can_resume_from_save",
+   "id": "a51_can_resume_from_save_no_save",
+   "inputs": {
+    "in_progress": 1,
+    "save_present": 0,
+    "save_version": 9
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "both false -> false",
+   "expected": {
+    "can_resume": false
+   },
+   "group": "can_resume_from_save",
+   "id": "a51_can_resume_from_save_no_save_and_not_in_progress",
+   "inputs": {
+    "in_progress": 0,
+    "save_present": 0,
+    "save_version": 9
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "absent and old version -> false",
+   "expected": {
+    "can_resume": false
+   },
+   "group": "can_resume_from_save",
+   "id": "a51_can_resume_from_save_no_save_low_version",
+   "inputs": {
+    "in_progress": 1,
+    "save_present": 0,
+    "save_version": 1
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "in_progress false -> false",
+   "expected": {
+    "can_resume": false
+   },
+   "group": "can_resume_from_save",
+   "id": "a51_can_resume_from_save_not_in_progress",
+   "inputs": {
+    "in_progress": 0,
+    "save_present": 1,
+    "save_version": 9
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "version 0 -> false",
+   "expected": {
+    "can_resume": false
+   },
+   "group": "can_resume_from_save",
+   "id": "a51_can_resume_from_save_version_0",
+   "inputs": {
+    "in_progress": 1,
+    "save_present": 1,
+    "save_version": 0
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "version 6 < 7 -> false",
+   "expected": {
+    "can_resume": false
+   },
+   "group": "can_resume_from_save",
+   "id": "a51_can_resume_from_save_version_6_boundary",
+   "inputs": {
+    "in_progress": 1,
+    "save_present": 1,
+    "save_version": 6
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "very large version passes threshold",
+   "expected": {
+    "can_resume": true
+   },
+   "group": "can_resume_from_save",
+   "id": "a51_can_resume_from_save_version_intmax",
+   "inputs": {
+    "in_progress": 1,
+    "save_present": 1,
+    "save_version": 2147483647
+   },
+   "source": "agent51_spec_derived"
+  },
+  {
+   "confidence": "confirmed-spec-derived",
+   "description": "version -1 -> false",
+   "expected": {
+    "can_resume": false
+   },
+   "group": "can_resume_from_save",
+   "id": "a51_can_resume_from_save_version_negative",
+   "inputs": {
+    "in_progress": 1,
+    "save_present": 1,
+    "save_version": -1
+   },
+   "source": "agent51_spec_derived"
+  }
+ ]
+}

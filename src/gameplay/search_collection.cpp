@@ -3,8 +3,11 @@
 #include "search_collection.h"
 
 #include <algorithm>
+#include <cmath>
 #include <cstdint>
+#include <cstring>
 #include <limits>
+#include <map>
 #include <set>
 #include <string>
 #include <utility>
@@ -452,20 +455,20 @@ const std::vector<UnresolvedMechanic>& unresolved_mechanics() {
        "SearchState carries search_active/suspended_search/search_resumed; RuleHooks::can_resume_search can override CanResumeSearch.",
        "Disassemble BP_Player_Search and GA_SearchMode_Player* or instrument pause/resume transitions.",
        {kRuleContinue, kRuleStartLose, kRuleStartWin}},
-      {"U02", "Soul draw RNG and weight formula",
-       "DrawSeriesID/DrawWeight/DrawSeries selection and weighted sampling without replacement are not in exported scripts.",
-       "Reference pool uses DrawWeight > 0 with host SplitMix64 RNG; hooks soul_draw_weight/sample_souls replace it.",
-       "Locate the soul-selection consumer in BP_InteractObjectReward or native game mode; capture original rolls for calibration.",
+      {"U02", "Soul draw RNG, pass 1, pass 2 and weighted selection",
+       "Resolved by p06 (U02): DrawSearchAssignments 0x144e2c080 and BuildSearchAssignments 0x144e2a3f0 recovered; process FixedSeed srand source r15d at 0x144468869 remains B03.",
+       "Native LCG (NativeLcg32), pass1 AppearOn mode matrix, forward Fisher-Yates level bytes, category A grouped/B weighted pools implemented by native_draw_search_assignments/native_build_search_assignments; Build uses CRT rand() per call.",
+       "Remaining B03: trace FixedSeed parsing/global read around 0x144468869 and 0x147553c98 for exact process reproducibility only.",
        {kRuleSoulPool, kRuleSoulAvail}},
       {"U03", "Omitted Soul AppearOn default and fixed-spot wiring",
-       "EBCS_SoulSearchResult enum default is not decoded; 51 souls omit AppearOn while Ice01-03 set Lose.",
-       "Omitted AppearOn treated as Win; fixed spots resolved by exact spot short name; hooks soul_eligible can override.",
-       "Decode the EBCS_SoulSearchResult enum default and BP_InteractObjectReward soul mount/wiring.",
+       "Omitted AppearOn serializes no appear restriction (normal pass-2 pool); Ice01-03 are the only explicit Lose entries; fixed spots map Gold/Silver->WallMirror, Ice01-03->ToiletMirror.",
+       "Omitted AppearOn enters the ordinary pass-2 pool (no Win/Lose gate); fixed spots resolved by exact spot short name.",
+       "Residual: fixed-slot enum table 0x144d10460 mapping is only partly vector-covered.",
        {kRuleSoulAvail, kRuleSoulPool, kRuleInteractAvail}},
-      {"U04", "RequiredSoulIDs and special-drink condition semantics",
-       "Scripts show RequiredSoulIDs/RequiredUnlockedSpecialDrinkCount fields but not whether ownership or ever-acquired satisfies chains.",
-       "Reference uses current ownership; RuleHooks::required_soul_satisfied can test ever-acquired instead.",
-       "Disassemble the AppearCondition evaluator in native/Blueprint code; verify chain behavior in a save.",
+      {"U04", "Eligibility 0x144e2f600 and AcquireSoul 0x144e293e0",
+       "Resolved (C02/B01 closed by agent-46): enabled, non-unique acquired count>0 rejects, challenge-mode 0x144e0c540 shortcut (rejects when GrantKeyItems.Num()!=0, otherwise skips level/stage/phase/special-drinks/RequiredTipID), normal min level/stage list/phase/RequiredUnlockedSpecialDrinkCount 0x144dcdac0/RequiredTipID, RequiredSoulIDs on both paths. AcquireSoul never evaluates AppearOn or eligibility; cost is floor/clamp of base*rate.",
+       "Native eligibility and acquire implemented separately (native_soul_eligibility/native_acquire_soul and catalog wrappers); retired challenge_gate_blocked stays false for p06 compatibility (legacy challenge_gate aliases required special-drink count 1).",
+       "No known-open exe vectors: agent-46 C02 suite 89 eligibility + 10 dedup vectors, agent-29 strict conformance 73/73. Residual: host challenge-mode input uses legacy final_level_flag/is_challenge_mode aliases.",
        {kRuleSoulAvail}},
       {"U05", "Rabbit once-per-rabbit reward/memo gating and RabbitHasMemo source",
        "CS_Search_Rabbit has no consumed flag, and RabbitHasMemo() is an opaque Blueprint/native predicate.",
@@ -489,10 +492,9 @@ const std::vector<UnresolvedMechanic>& unresolved_mechanics() {
        "Disassemble targeting filter tasks and compose map world transforms; instrument trace hits in the original.",
        {kRuleTargeting, kRuleInteractAvail}},
       {"U09", "Search availability counter semantics",
-       "DA_MainGameRule MaxSearchAvailableCount=4 and SearchAvailableCountDenominator=5 have no consumer in exported scripts; "
-       "OnChangeSearchableCount is an opaque Blueprint function.",
-       "Catalog exposes both values and SearchState::search_available_count is a callers' counter only; no implicit mutation.",
-       "Disassemble BP_Player_Search.OnChangeSearchableCount and native soul offer code.",
+       "Resolved by p06 (U09): OnUpdateAlcohol 0x144e20da0 computes clamp((alcohol idiv denominator)+1, 1, max); ReduceSearchCount 0x144e1b8d0 decrements with no lower clamp and honours sm+0x159; ForceEndSearch 0x144e1a020 clears only when >0; CanResumeFromSave requires version>=7 and in-progress.",
+       "native_on_update_alcohol/native_reduce_search_count/native_clear_search_count/native_can_resume_from_save implement the recovered formulas; catalog seeds MaxSearchAvailableCount=4 and denominator=5.",
+       "Residual: broadcast listeners (OnSearchCountChanged/OnMaxSearchCountChanged/OnSearchExhausted) are event hooks outside this dependency-free module.",
        {kRuleSoulPool, kRuleSoulAvail}},
       {"U10", "AdvanceChallengeRounds count and coin cost",
        "5-ahead case calls AdvanceChallengeRounds with no serialized count; labels mention 400/800 coins but no coin deduction command exists.",
@@ -515,15 +517,15 @@ const std::vector<UnresolvedMechanic>& unresolved_mechanics() {
        "Catalog marks *_known=false and exposes component defaults (max_walk_speed=105, camera_relative_z=65).",
        "Decode the PropertyBag serialized payload from the cooked asset or read values at runtime.",
        {kRuleTargeting}},
-      {"U14", "Missing CS_EVENT_060_00 and T_SRS_G_NoGradient",
-       "CS_EVENT_060_00 is referenced by the DemoBuild+Gold stool branch but absent; T_SRS_G_NoGradient is absent from the export.",
-       "Stool flow returns missing_asset=true plus EventScriptMissing; texture is a rendering-side fallback not modeled here.",
-       "Recover the missing package from a full original build or confirm demo branch is unused; provide flat gradient fallback for PS4 materials.",
+      {"U14", "CS_EVENT_060_00 dead branch and T_SRS_G_NoGradient texture",
+       "Resolved by p06/agent-50 (P07/D11): DemoBuild 0x144480680 bytes 32 c0 c3 cc return false; stool case 0 targets CS_EVENT_060_00 which is absent from all shipped data, so the branch is unreachable as shipped. T_SRS_G_NoGradient exists: IoStore package ac42cb88106d1c54 holds a 99-byte 512x1 RGBA8 opaque white PNG sha256 11d671d5d086cae69529b514cf18059b3986ce21e9cc0e1b23d977989b2d424e, bound in 16 slots of MI_PP_SRSOutline/_Search.",
+       "resolve_stool_flow never selects Event060DemoGoldMissing and never emits EventScriptMissing; key_acquire_flow treats DemoBuild as false (Gold uses T_PRERENDER_PUNISHMENT); the original texture must be used, no fallback gradient added.",
+       "None for shipped behavior; catalog limitation text updated. If a pre-release demo build is ever obtained, re-check case 0 there.",
        {kRuleStool}},
       {"U15", "Level 3 bRequireScriptApproval gate",
-       "DA_GameLevel_03.AdvanceCondition.bRequireScriptApproval=true, but no search script writes the approval state.",
-       "Reference requires game_level 3 to be listed in SearchState::script_approved_levels; RuleHooks::level_script_approved overrides.",
-       "Locate the approval writer in EVENT_120/EVENT_200/blueprint bytecode and model the exact event sequence.",
+       "Resolved by p06 (U15): LevelAdvanceGate 0x144e2e820 requires approval byte soul+0x31a when level+0x91 is set and skips the win-count threshold; ApproveLevelAdvance 0x144e29b80 sets it; TryAdvanceGameLevelOnRoundStart 0x144e35b20 strips new-level KeyItemsLostOnLevelStart and clears approval.",
+       "approve_level_advance()/check_level_advance()/advance_level() implement approval-skip-threshold, key stripping and approval clearing; RuleHooks::level_script_approved still overrides the approval source.",
+       "Trace the EVENT_120/EVENT_200 call site that invokes ApproveLevelAdvance to confirm script ordering (not needed for gate semantics).",
        {kRuleLevel}},
       {"U16", "Unresolved Base FText placeholders",
        "Bar glass label Base:c4ca4238a0b923820dcc509a6f75849b and BP_InteractObjectReward CDO action text are placeholders without text-table entries.",
@@ -549,9 +551,9 @@ const std::vector<UnresolvedMechanic>& unresolved_mechanics() {
        "Locate the battle reward handler for DA_SkillItemV2_0009 and connect it to grant_key_item.",
        {kRuleKeyGrant}},
       {"U20", "Level-start key loss and win-count key return timing",
-       "KeyItemsLostOnLevelStart/KeyItemsReturnedOnWin exist only as data; exact call sites are native/Blueprint.",
-       "Reference removes keys when advancing into L3 and returns them when record_level_win reaches WinCount=3.",
-       "Disassemble GameMode level transition and confirm whether loss occurs on start vs advance and return is exact vs threshold.",
+       "Resolved by p06 (U20): TryAdvanceGameLevelOnRoundStart strips new level+0x70 keys; GatherReturnKeys 0x144e2b060 target = win_count + (ClearedRound < CurrentRound ? 1 : 0); ReturnKeyItemOnCurrentWin 0x144e35a30 grants and appends transient soul+0xe8 KeyItemsReturnedThisWin.",
+       "advance_level strips KeyItemsLostOnLevelStart; record_level_win uses the recovered target formula, appends key_items_returned_this_win and broadcasts KeyItemReturned.",
+       "None; persistence excludes transient returned keys from saved owned keys.",
        {kRuleKeyLost, kRuleKeyReturned, kRuleLevel}},
       {"U21", "Bar talk dialogue lines and localization breadth",
        "BarDrinkTalk holds 356 Dialogue commands across 200 BAR_TALK_* keys; only en/ja are resolved in the b10 JSON, other 13 languages are source-table only.",
@@ -663,12 +665,40 @@ bool SearchState::ever_had_key_item(std::string_view key_item_id) const {
   return contains_str(ever_acquired_key_items, key_item_id);
 }
 
+int SearchState::acquired_soul_count(std::string_view soul_id) const {
+  for (const auto& entry : acquired_soul_counts) {
+    if (entry.first == soul_id) return entry.second;
+  }
+  // Legacy host snapshots/tests may populate owned_souls directly.
+  return contains_str(owned_souls, soul_id) ? 1 : 0;
+}
+
+void SearchState::set_acquired_soul_count(std::string_view soul_id, int count) {
+  bool found = false;
+  for (auto& entry : acquired_soul_counts) {
+    if (entry.first == soul_id) {
+      entry.second = count;
+      found = true;
+      break;
+    }
+  }
+  if (!found) acquired_soul_counts.emplace_back(soul_id, count);
+  if (count > 0) {
+    add_unique(owned_souls, soul_id);
+    add_unique(ever_acquired_souls, soul_id);
+  } else {
+    owned_souls.erase(std::remove(owned_souls.begin(), owned_souls.end(), soul_id),
+                      owned_souls.end());
+  }
+}
+
 bool SearchState::owns_soul(std::string_view soul_id) const {
+  if (acquired_soul_count(soul_id) > 0) return true;
   return contains_str(owned_souls, soul_id);
 }
 
 bool SearchState::ever_had_soul(std::string_view soul_id) const {
-  return contains_str(ever_acquired_souls, soul_id);
+  return contains_str(ever_acquired_souls, soul_id) || owns_soul(soul_id);
 }
 
 bool SearchState::owns_drink(int drink_id) const {
@@ -687,13 +717,21 @@ int SearchState::skill_rank(int skill_id) const {
 }
 
 int SearchState::count_unlocked_special_drinks(const Catalog& catalog) const {
-  int count = 0;
+  // Mirrors 0x144dcdac0: unlocked drinks are the TArray built from owned
+  // catalog Drinks; element filter + low-32-bit dedupe is shared with the
+  // recovered native counter.
+  std::vector<NativeDrinkElement> elements;
   for (const auto& drink : catalog.drinks) {
-    if (drink.is_special && owns_drink(drink.drink_id)) {
-      ++count;
-    }
+    if (!owns_drink(drink.drink_id)) continue;
+    NativeDrinkElement element;
+    element.present = true;
+    element.drink_id = drink.drink_id;
+    element.enabled = drink.enabled;
+    element.is_special = drink.is_special;
+    element.draw_only_by_transform = drink.draw_only_by_transform;
+    elements.push_back(element);
   }
-  return count;
+  return native_count_unique_special_drinks(elements);
 }
 
 SearchState make_initial_state(const Catalog& catalog) {
@@ -792,20 +830,557 @@ std::uint64_t hash_event_log(const std::vector<SearchEvent>& events) {
   return hash;
 }
 
-DeterministicRng::DeterministicRng(std::uint64_t seed) : state_(seed) {}
+// ---------------------------------------------------------------------------
+// Native RNG (p06 U02 / DrawSearchAssignments 0x144e2c080)
+// ---------------------------------------------------------------------------
+
+std::uint32_t NativeLcg32::index(std::uint32_t bound) {
+  if (bound == 0) return 0;
+  state_ = state_ * 0x0BB38435u + 0x3619636Bu;
+  const std::uint32_t bits = (state_ >> 9) | 0x3F800000u;
+  float unit = 0.0f;
+  std::memcpy(&unit, &bits, sizeof(unit));
+  const float frac = unit - 1.0f;
+  const float scaled = frac * static_cast<float>(bound);
+  if (!(scaled > 0.0f)) return 0;
+  return static_cast<std::uint32_t>(scaled); // trunc toward zero (cvttss2si)
+}
+
+DeterministicRng::DeterministicRng(std::uint64_t seed)
+    : lcg_(static_cast<std::uint32_t>(seed)), split_state_(seed) {}
 
 std::uint64_t DeterministicRng::next_u64() {
-  // SplitMix64 - host-test policy only (original RNG unknown, U02).
-  state_ += 0x9E3779B97F4A7C15ull;
-  std::uint64_t z = state_;
+  // SplitMix64 - host-only test stream retained for legacy callers; no
+  // recovered native rule uses it (assignment/draw use the native LCG).
+  split_state_ += 0x9E3779B97F4A7C15ull;
+  std::uint64_t z = split_state_;
   z = (z ^ (z >> 30)) * 0xBF58476D1CE4E5B9ull;
   z = (z ^ (z >> 27)) * 0x94D049BB133111EBull;
   return z ^ (z >> 31);
 }
 
-std::uint32_t DeterministicRng::uniform(std::uint32_t bound) {
-  if (bound == 0) return 0;
-  return static_cast<std::uint32_t>(next_u64() % bound);
+std::uint32_t DeterministicRng::uniform(std::uint32_t bound) { return lcg_.index(bound); }
+
+// ---------------------------------------------------------------------------
+// Native eligibility / acquire / draw / build / counter rules (p06)
+// ---------------------------------------------------------------------------
+
+bool NativeAcquireGate::suppresses_pending() const {
+  // 0x144e36370: |f32 - 1.0| within epsilon, +4/+8/+0xc zero, +0x10 <= 0,
+  // +0x30 zero. Epsilon exact constant not extracted; vectors separate 1.0f
+  // from zero/nonzero +4, so 1e-6 is vector-compatible.
+  return std::fabs(static_cast<double>(f0) - 1.0) <= 1e-6 && d4 == 0 && d8 == 0 && d12 == 0 &&
+         d16 <= 0 && d48 == 0;
+}
+
+int native_required_coin(int required_coin_field, double multiplier) {
+  double rate = multiplier;
+  if (!std::isfinite(rate) || rate < 0.0) rate = 1.0;
+  const int base = std::max(0, required_coin_field);
+  const double product = static_cast<double>(base) * rate;
+  const double floored = std::floor(product);
+  if (!(floored > 0.0)) return 0;
+  if (floored >= static_cast<double>(kNativeIntMax)) return kNativeIntMax;
+  return static_cast<int>(floored);
+}
+
+NativeAcquireOutput native_acquire_soul(const NativeAcquireInput& input) {
+  NativeAcquireOutput out;
+  out.coins_after = input.coins_before;
+  if (!input.soul_present) return out;
+  if (!input.soul_enabled) return out;
+  if (input.category != 1 && input.acquired_count_before > 0) return out;
+  const int required = native_required_coin(input.required_coin_field, input.multiplier);
+  if (input.coins_before < required) return out;
+
+  out.ok = true;
+  out.required_coin = required;
+  out.coins_after = input.coins_before - required;
+  out.map_count_after = input.acquired_count_before + 1;
+  out.recent_ids_after = input.recent_before;
+  out.recent_ids_after.push_back(input.soul_id);
+  if (static_cast<int>(out.recent_ids_after.size()) > kNativeRecentSoulCap) {
+    out.recent_ids_after.erase(
+        out.recent_ids_after.begin(),
+        out.recent_ids_after.end() - kNativeRecentSoulCap);
+  }
+  if (!input.gate.suppresses_pending()) out.spawn_ids_after.push_back(input.soul_id);
+  out.broadcast_calls = 1;
+  if (required > 0) {
+    out.set_coin_called = true;
+    out.set_coin_old = input.coins_before;
+    out.set_coin_arg = out.coins_after;
+    out.set_coin_new = out.coins_after;
+  }
+  return out;
+}
+
+int native_count_unique_special_drinks(const std::vector<NativeDrinkElement>& drinks) {
+  // 0x144dcdac0: null elements and elements with bIsEnabled==0 (+0x30),
+  // bIsSpecial==0 (+0x48) or bDrawOnlyByTransform!=0 (+0x49) are skipped.
+  // The TSet insert reads a 32-bit key at +0x34 (DrinkID), so keys that only
+  // differ in their upper 32 bits collide.
+  std::set<std::uint32_t> unique_ids;
+  for (const auto& drink : drinks) {
+    if (!drink.present) continue;
+    if (!drink.enabled) continue;
+    if (!drink.is_special) continue;
+    if (drink.draw_only_by_transform) continue;
+    unique_ids.insert(static_cast<std::uint32_t>(drink.drink_id));
+  }
+  return static_cast<int>(unique_ids.size());
+}
+
+NativeEligibilityOutcome native_soul_eligibility(const NativeEligibilityObject* object,
+                                                 const NativeEligibilityInput& input) {
+  NativeEligibilityOutcome out;
+  // 0x144e2f630 test rdx, rdx / 0x144e2f639 cmp byte [obj+0x30], 0.
+  if (object == nullptr) {
+    out.deny = "null_object";
+    return out;
+  }
+  if (!object->enabled) {
+    out.deny = "disabled";
+    return out;
+  }
+  // 0x144e2f643: only exact byte [obj+0x3c] == 1 bypasses the owned-count
+  // lookup; non-null count clamps negative to 0, then > 0 rejects.
+  if (object->category != 1 && input.acquired_value > 0) {
+    out.deny = "already_owned";
+    return out;
+  }
+  // 0x144e2f667..0x144e2f68e + shared jne at 0x144e2f797: when progress is
+  // non-null and IsChallengeMode(progress) is true, reject if
+  // GrantKeyItems.Num() (soul+0x198) != 0; otherwise skip min level, allowed
+  // stages, RequiredLevelWinCount, +0x124 and RequiredTipID and jump to
+  // RequiredSoulIDs (r15b = 1).
+  const bool challenge_mode =
+      input.progress_present && (input.is_challenge_mode || input.final_level_flag);
+  const int grant_key_items_num =
+      object->grant_key_items_num != 0
+          ? object->grant_key_items_num
+          : (object->final_gate ? 1 : 0);
+  bool challenge_shortcut = false;
+  if (challenge_mode) {
+    if (grant_key_items_num != 0) {
+      out.deny = "challenge_grant_key_items";
+      return out;
+    }
+    challenge_shortcut = true;
+    out.challenge_shortcut = true;
+  }
+  if (!challenge_shortcut) {
+    // Normal gates: MinGameLevel, AllowedGameLevels, RequiredLevelWinCount.
+    if (input.level < object->min_level) {
+      out.deny = "min_level";
+      return out;
+    }
+    if (!object->stage_list.empty() &&
+        !contains_value(object->stage_list, input.level)) {
+      out.deny = "stage_list";
+      return out;
+    }
+    if (input.phase < object->min_phase) {
+      out.deny = "min_phase";
+      return out;
+    }
+    // 0x144e2f6e4: if [obj+0x124] <= 0 skip the branch entirely; otherwise
+    // require non-null progress, copy progress UnlockedDrinks (+0x2e0/+0x2e8)
+    // and compare the 0x144dcdac0 unique count against the requirement.
+    int required_special = object->required_unlocked_special_drink_count;
+    if (required_special == 0 && object->challenge_gate) required_special = 1;
+    if (required_special > 0) {
+      if (!input.progress_present) {
+        out.deny = "required_unlocked_special_drink_count";
+        return out;
+      }
+      out.unique_special_drink_count =
+          native_count_unique_special_drinks(input.unlocked_drinks);
+      if (out.unique_special_drink_count < required_special) {
+        out.deny = "required_unlocked_special_drink_count";
+        return out;
+      }
+    }
+  }
+  // RequiredSoulIDs: missing map entry, 0 and negative counts all reject.
+  for (const std::uint64_t required_id : object->required_soul_ids) {
+    auto it = input.required_soul_counts.find(required_id);
+    const int count = it == input.required_soul_counts.end() ? 0 : it->second;
+    if (count <= 0) {
+      out.deny = "required_soul";
+      return out;
+    }
+  }
+  // Flag gate only when not in the challenge shortcut: qword [obj+0x138]
+  // (RequiredTipID) != 0 requires non-null progress and predicate true.
+  if (!challenge_shortcut) {
+    const bool needs_tip = object->required_tip_id != 0 || object->required_flag;
+    if (needs_tip) {
+      if (!input.progress_present || !input.flag_satisfied) {
+        out.deny = "required_tip_id";
+        return out;
+      }
+    }
+  }
+  out.eligible = true;
+  return out;
+}
+
+NativeEligibilityOutcome native_soul_eligibility(const NativeEligibilityObject& object,
+                                                 const NativeEligibilityInput& input) {
+  return native_soul_eligibility(&object, input);
+}
+
+NativeDrawOutput native_draw_search_assignments(const NativeDrawInput& input) {
+  NativeDrawOutput out;
+  NativeLcg32 rng(input.seed_state);
+  const std::uint8_t param3 = input.param3_byte;
+  std::set<std::uint8_t> assigned_bytes;
+
+  // Pass 1: AppearOn objects (runs for any param3; returns for param3 == 0).
+  for (const auto& spot : input.spots) {
+    if (spot.appear_on.empty()) continue;
+    const int mode = spot.mode;
+    const bool accepted = param3 == 0 ? (mode == 1 || mode == 2) : (mode == 0 || mode == 2);
+    if (!accepted) continue;
+    std::vector<std::uint8_t> distinct;
+    for (const std::uint8_t raw : spot.appear_on) {
+      if (raw != 0 && std::find(distinct.begin(), distinct.end(), raw) == distinct.end()) {
+        distinct.push_back(raw);
+      }
+    }
+    if (distinct.empty()) continue;
+    std::uint8_t choice = distinct[0];
+    if (distinct.size() > 1) {
+      choice = distinct[rng.index(static_cast<std::uint32_t>(distinct.size()))];
+    }
+    out.records.push_back(NativeDrawRecord{choice, spot.id});
+    assigned_bytes.insert(choice);
+  }
+  if (param3 == 0) {
+    out.final_state = rng.state();
+    return out;
+  }
+
+  // Pass 2: filter/dedupe level bytes, forward Fisher-Yates, category pools.
+  std::vector<std::uint8_t> level_bytes;
+  for (const std::uint8_t raw : input.level_data.bytes) {
+    if (raw == 0) continue;
+    if (assigned_bytes.count(raw) != 0) continue;
+    if (std::find(level_bytes.begin(), level_bytes.end(), raw) != level_bytes.end()) continue;
+    level_bytes.push_back(raw);
+  }
+  const std::size_t n = level_bytes.size();
+  for (std::size_t i = 0; i + 1 < n; ++i) {
+    const std::uint32_t offset =
+        rng.index(static_cast<std::uint32_t>(n - i));
+    const std::size_t j = i + static_cast<std::size_t>(offset);
+    std::swap(level_bytes[i], level_bytes[j]);
+  }
+  const int limit = std::max(0, std::min(input.level_data.limit, static_cast<int>(n)));
+  int cap = input.level_data.weight_cap;
+  if (cap < 0) cap = 0;
+  if (cap > 100) cap = 100;
+
+  std::vector<std::size_t> pool_a;
+  std::vector<std::size_t> pool_b;
+  for (std::size_t index = 0; index < input.spots.size(); ++index) {
+    const NativeDrawSpot& spot = input.spots[index];
+    if (spot.appearon_flag != 0) continue;
+    if (!spot.appear_on.empty()) continue;
+    if (spot.weight <= 0) continue;
+    if (spot.mode != 0 && spot.mode != 2) continue;
+
+    NativeEligibilityObject object;
+    object.enabled = spot.enabled;
+    object.category = spot.category;
+    object.min_level = spot.min_level;
+    object.stage_list = spot.stage_list;
+    object.min_phase = spot.min_phase;
+    object.required_soul_ids = spot.required_soul_ids;
+    object.required_flag = spot.required_flag;
+    object.required_tip_id = spot.required_tip_id;
+    object.final_gate = spot.final_gate;
+    object.grant_key_items_num = spot.grant_key_items_num;
+    object.challenge_gate = spot.challenge_gate;
+    object.required_unlocked_special_drink_count =
+        spot.required_unlocked_special_drink_count;
+    NativeEligibilityInput elig_input;
+    elig_input.level = input.level;
+    elig_input.phase = input.phase;
+    elig_input.final_level_flag = input.final_level_flag;
+    elig_input.flag_satisfied = input.flag_satisfied;
+    elig_input.acquired_value = spot.acquired_count;
+    elig_input.required_soul_counts = input.acquired_soul_counts;
+    elig_input.progress_present = input.progress_present;
+    elig_input.is_challenge_mode = input.is_challenge_mode;
+    elig_input.unlocked_drinks = input.unlocked_drinks;
+    const NativeEligibilityOutcome eligibility = native_soul_eligibility(object, elig_input);
+    if (!eligibility.eligible) continue;
+    if (spot.category == 0) {
+      pool_a.push_back(index);
+    } else {
+      pool_b.push_back(index);
+    }
+  }
+
+  for (int slot = 0; slot < limit; ++slot) {
+    if (pool_a.empty() && pool_b.empty()) break;
+    const std::uint32_t roll = rng.index(100);
+    const bool want_a = static_cast<int>(roll) < cap;
+    const bool choose_a = pool_a.empty() ? false : (pool_b.empty() ? true : want_a);
+    std::size_t chosen_index = 0;
+    if (choose_a) {
+      struct Group {
+        std::vector<std::size_t> members; // indices into input.spots
+        int weight = 0;
+      };
+      std::vector<Group> groups;
+      std::map<std::uint64_t, std::size_t> group_index;
+      for (const std::size_t spot_index : pool_a) {
+        const std::uint64_t key = input.spots[spot_index].group_key;
+        if (key == 0) {
+          Group group;
+          group.members.push_back(spot_index);
+          groups.push_back(std::move(group));
+        } else {
+          auto it = group_index.find(key);
+          if (it == group_index.end()) {
+            const std::size_t new_index = groups.size();
+            group_index.emplace(key, new_index);
+            Group group;
+            group.members.push_back(spot_index);
+            groups.push_back(std::move(group));
+          } else {
+            groups[it->second].members.push_back(spot_index);
+          }
+        }
+      }
+      int total_weight = 0;
+      for (auto& group : groups) {
+        int max_weight = 0;
+        for (const std::size_t spot_index : group.members) {
+          max_weight = std::max(max_weight, input.spots[spot_index].weight);
+        }
+        group.weight = max_weight;
+        total_weight += max_weight;
+      }
+      const std::uint32_t roll_group =
+          total_weight > 0 ? rng.index(static_cast<std::uint32_t>(total_weight)) : 0;
+      int accum = 0;
+      std::size_t group_idx = groups.size() - 1;
+      for (std::size_t idx = 0; idx < groups.size(); ++idx) {
+        accum += groups[idx].weight;
+        if (static_cast<int>(roll_group) < accum) {
+          group_idx = idx;
+          break;
+        }
+      }
+      const auto& members = groups[group_idx].members;
+      const std::uint32_t member_idx =
+          rng.index(static_cast<std::uint32_t>(members.size()));
+      chosen_index = members[member_idx % members.size()];
+      pool_a.erase(std::find(pool_a.begin(), pool_a.end(), chosen_index));
+    } else {
+      int total_weight = 0;
+      for (const std::size_t spot_index : pool_b) {
+        total_weight += std::max(0, input.spots[spot_index].weight);
+      }
+      const std::uint32_t roll_pick =
+          total_weight > 0 ? rng.index(static_cast<std::uint32_t>(total_weight)) : 0;
+      int accum = 0;
+      std::size_t chosen_pos = pool_b.size() - 1;
+      for (std::size_t pos = 0; pos < pool_b.size(); ++pos) {
+        accum += std::max(0, input.spots[pool_b[pos]].weight);
+        if (static_cast<int>(roll_pick) < accum) {
+          chosen_pos = pos;
+          break;
+        }
+      }
+      chosen_index = pool_b[chosen_pos];
+      pool_b.erase(pool_b.begin() + static_cast<std::ptrdiff_t>(chosen_pos));
+    }
+    out.records.push_back(
+        NativeDrawRecord{static_cast<std::uint32_t>(level_bytes[static_cast<std::size_t>(slot)]),
+                         input.spots[chosen_index].id});
+  }
+  out.final_state = rng.state();
+  return out;
+}
+
+NativeBuildOutput native_build_search_assignments(
+    const NativeDrawInput& input, const std::map<std::uint64_t, std::uint64_t>& slot_values) {
+  NativeBuildOutput out;
+  // 0x144e2a418 calls CRT rand() once; eax seeds both dwords of the seed pair
+  // and Draw consumes the evolving pair. When the caller supplies that rand
+  // result, use it as the draw LCG seed state.
+  NativeDrawInput draw_input = input;
+  if (input.crt_rand_value_valid) {
+    draw_input.seed_state = input.crt_rand_value;
+  }
+  const NativeDrawOutput draw = native_draw_search_assignments(draw_input);
+  out.records = draw.records;
+  out.final_state = draw.final_state;
+  for (const auto& record : draw.records) {
+    auto it = slot_values.find(record.id);
+    if (it == slot_values.end()) continue;
+    if (it->second == 0) continue;
+    out.mapped_values.push_back(it->second);
+  }
+  // 0x144e2a418 calls CRT rand() once; eax is stored to both seed-pair dwords
+  // at [rsp+0x90] and [rsp+0x94].
+  out.seed_pair_equal = true;
+  out.rand_calls = 1;
+  if (input.crt_rand_value_valid) {
+    out.seed_pair_from_crt_rand = true;
+    out.seed_pair_dword0 = input.crt_rand_value;
+    out.seed_pair_dword1 = input.crt_rand_value;
+  }
+  return out;
+}
+
+NativeSeedInitOutput native_seed_init(const NativeSeedInitInput& input) {
+  NativeSeedInitOutput out;
+  // 0x144468824: -Deterministic jumps to fixed branch; 0x144468826 compares
+  // dead byte 0x1488140b9 (stored 0 at 0x14446874a) with dil=0 and never
+  // branches; 0x144468845: -FixedSeed jumps to fixed branch.
+  out.fixed_time_step_config = input.deterministic || input.use_fixed_time_step;
+  out.fixed_branch = input.deterministic || input.fixed_seed;
+  if (out.fixed_branch) {
+    // 0x144468869: mov byte [0x1488140b8], 1; r15d proven 0 -> ebx=edi=0.
+    out.fixed_flag_byte = 1;
+    out.crt_srand_seed = 0;
+    out.float_stream_seed = 0;
+  } else {
+    // 0x14446884b: mov byte [0x1488140b8], al (0); two QPC low dwords seed
+    // CRT srand (ebx) and the float stream (edi).
+    out.fixed_flag_byte = 0;
+    out.crt_srand_seed = input.qpc1_low32;
+    out.float_stream_seed = input.qpc2_low32;
+  }
+  return out;
+}
+
+NativeGuardedRunSeedOutcome native_guarded_run_seed(std::uint8_t fixed_flag_byte,
+                                                    std::uint32_t prior_srand_seed,
+                                                    std::uint32_t qpc_low32) {
+  NativeGuardedRunSeedOutcome out;
+  // 0x14132d516: cmp byte [0x1488140b8], 0; jne skips QPC + srand reseed.
+  if (fixed_flag_byte != 0) {
+    out.qpc_srand_called = false;
+    out.crt_srand_seed = prior_srand_seed;
+  } else {
+    out.qpc_srand_called = true;
+    out.crt_srand_seed = qpc_low32;
+  }
+  return out;
+}
+
+NativeFloatStream::NativeFloatStream(std::uint32_t seed) : state_(seed) {}
+
+std::uint32_t NativeFloatStream::next_state() {
+  // 0x1411a4074..0x1411a4088: state = state * 0x0BB38435 + 0x3619636B.
+  state_ = state_ * 0x0BB38435u + 0x3619636Bu;
+  return state_;
+}
+
+float native_float_stream_fraction(std::uint32_t state) {
+  // 0x1411a408e..0x1411a40ab: (state & 0x7FFFFF) | 0x3F800000, then
+  // v - truncf(v) -> [0, 1).
+  const std::uint32_t bits = (state & 0x7FFFFFu) | 0x3F800000u;
+  float value = 0.0f;
+  std::memcpy(&value, &bits, sizeof(value));
+  return value - std::trunc(value);
+}
+
+float NativeFloatStream::next_float() {
+  return native_float_stream_fraction(next_state());
+}
+
+NativeCrtRand::NativeCrtRand(std::uint32_t seed) : state_(seed) {}
+
+std::uint32_t NativeCrtRand::next() {
+  // Windows UCRT rand(): state = state * 214013 + 2531011; (state >> 16) & 0x7FFF.
+  state_ = state_ * 214013u + 2531011u;
+  return (state_ >> 16) & 0x7FFFu;
+}
+
+NativeCounterOutcome native_on_update_alcohol(const NativeAlcoholRule& rule, int& max_search_count,
+                                              int& current_search_count, bool flag_1f2,
+                                              bool flag_213, bool drinker_ready) {
+  NativeCounterOutcome out;
+  out.old_max = max_search_count;
+  out.old_current = current_search_count;
+  out.new_max = max_search_count;
+  out.new_current = current_search_count;
+  if (flag_1f2 || flag_213 || !drinker_ready || rule.denominator == 0) {
+    out.skipped = true;
+    return out;
+  }
+  int value = rule.alcohol_current / rule.denominator; // signed idiv truncates toward zero
+  value += 1;
+  if (value < 1) value = 1;
+  if (value > rule.max_search_count) value = rule.max_search_count;
+  out.skipped = false;
+  out.new_max = value;
+  out.new_current = value;
+  out.max_changed = value != max_search_count;
+  out.current_changed = value != current_search_count;
+  out.changed = out.max_changed || out.current_changed;
+  max_search_count = value;
+  current_search_count = value;
+  return out;
+}
+
+NativeCounterOutcome native_reduce_search_count(int& current_search_count,
+                                                bool& skip_next_cost_reduction) {
+  NativeCounterOutcome out;
+  out.old_max = current_search_count;
+  out.new_max = current_search_count;
+  out.old_current = current_search_count;
+  out.new_current = current_search_count;
+  if (skip_next_cost_reduction) {
+    skip_next_cost_reduction = false;
+    out.skipped = true;
+    return out;
+  }
+  const int old = current_search_count;
+  const int next = old - 1; // no lower clamp (0 -> -1)
+  current_search_count = next;
+  out.new_current = next;
+  out.current_changed = next != old;
+  out.changed = out.current_changed;
+  return out;
+}
+
+NativeCounterOutcome native_clear_search_count(int& current_search_count) {
+  NativeCounterOutcome out;
+  out.old_max = current_search_count;
+  out.new_max = current_search_count;
+  out.old_current = current_search_count;
+  out.new_current = current_search_count;
+  if (current_search_count <= 0) {
+    out.skipped = true;
+    return out;
+  }
+  const int old = current_search_count;
+  current_search_count = 0;
+  out.new_current = 0;
+  out.current_changed = true;
+  out.exhausted_changed = true; // broadcasts +0x80 then +0xa0
+  out.changed = true;
+  (void)old;
+  return out;
+}
+
+bool native_can_resume_from_save(bool save_present, int save_version, bool in_progress) {
+  return save_present && save_version >= 7 && in_progress;
+}
+
+void approve_level_advance(SearchState& state, int level) {
+  if (!contains_value(state.script_approved_levels, level)) {
+    state.script_approved_levels.push_back(level);
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -1189,31 +1764,83 @@ InteractAvailability evaluate_spot_availability(const Catalog& catalog, const Se
 // Souls: availability, offers, pool, draw, acquire, reject, effects
 // ---------------------------------------------------------------------------
 
+namespace {
+
+double effective_soul_cost_rate(const SearchState& state, const RuleHooks& hooks) {
+  const double reference = 1.0;
+  double rate = hooks.soul_cost_multiplier ? hooks.soul_cost_multiplier(state, reference)
+                                           : reference;
+  if (!std::isfinite(rate) || rate < 0.0) rate = 1.0;
+  return rate;
+}
+
+int effective_required_coin(const SearchState& state, const SoulDef& soul,
+                            const RuleHooks& hooks) {
+  return native_required_coin(soul.has_required_coin ? soul.required_coin : 0,
+                              effective_soul_cost_rate(state, hooks));
+}
+
+}  // namespace
+
 SoulAvailability evaluate_soul_availability(const Catalog& catalog, const SearchState& state,
                                             const SoulDef& soul, const RuleHooks& hooks) {
   SoulAvailability out;
+  const int acquired_count = state.acquired_soul_count(soul.soul_id);
+  const bool unique = soul.category == SoulCategory::Unique;
   out.already_owned = state.owns_soul(soul.soul_id);
-  if (out.already_owned) {
+  // Native eligibility 0x144e2f600: disabled rejects; only category 1
+  // (Unique) ignores the acquired count; other categories with count > 0 are
+  // ineligible (negative counts clamp to 0 and pass).
+  if (!soul.enabled) {
+    out.reasons.push_back("disabled");
+  }
+  if (!unique && acquired_count > 0) {
     out.reasons.push_back("already_owned");
   }
-  const std::string_view appear = soul.appear_on.empty() ? std::string_view("Win") : soul.appear_on;
-  if (appear != active_result_name(state)) {
-    out.reasons.push_back("appear_on");
+  // AppearOn is consumed by Draw pass 1 and interact scripts, not by
+  // 0x144e2f600. In challenge mode (IsChallengeMode(progress), host exposes
+  // state.challenge_mode) the normal gates are skipped; a non-empty
+  // AcquireEffect.GrantKeyItems rejects; RequiredSoulIDs still applies.
+  const bool challenge_shortcut = state.challenge_mode;
+  if (challenge_shortcut && !soul.acquire_effect.grant_key_items.empty()) {
+    out.reasons.push_back("challenge_grant_key_items");
   }
   if (soul.appear_condition.present) {
     const auto& cond = soul.appear_condition;
-    if (cond.min_game_level > 0 && state.game_level < cond.min_game_level) {
-      out.reasons.push_back("min_game_level");
-    }
-    if (!cond.allowed_game_levels.empty() &&
-        !contains_value(cond.allowed_game_levels, state.game_level)) {
-      out.reasons.push_back("allowed_game_levels");
-    }
-    if (cond.required_level_win_count > 0 && state.level_win_count < cond.required_level_win_count) {
-      out.reasons.push_back("required_level_win_count");
+    if (!challenge_shortcut) {
+      if (cond.min_game_level > 0 && state.game_level < cond.min_game_level) {
+        out.reasons.push_back("min_game_level");
+      }
+      if (!cond.allowed_game_levels.empty() &&
+          !contains_value(cond.allowed_game_levels, state.game_level)) {
+        out.reasons.push_back("allowed_game_levels");
+      }
+      // Recovered +0x120 is RequiredLevelWinCount compared to the phase arg
+      // (progress+0x274 CurrentLevelWinCount; host state.level_win_count).
+      if (cond.required_level_win_count > 0 &&
+          state.level_win_count < cond.required_level_win_count) {
+        out.reasons.push_back("required_level_win_count");
+      }
+      if (cond.min_phase > 0 && state.level_win_count < cond.min_phase) {
+        out.reasons.push_back("min_phase");
+      }
+      if (cond.required_unlocked_special_drink_count > 0 &&
+          state.count_unlocked_special_drinks(catalog) <
+              cond.required_unlocked_special_drink_count) {
+        out.reasons.push_back("required_unlocked_special_drink_count");
+      }
+      if (!cond.required_tip_id.empty() && !state.has_tip(cond.required_tip_id)) {
+        out.reasons.push_back("required_tip_id");
+      }
+      if (cond.required_flag && !state.final_flag_satisfied) {
+        out.reasons.push_back("required_flag");
+      }
+      if (state.final_level_flag && cond.final_level_gate) {
+        out.reasons.push_back("final_level_gate");
+      }
     }
     for (const auto required : cond.required_soul_ids) {
-      const bool owned = state.owns_soul(required);
+      const bool owned = state.acquired_soul_count(required) >= 1;
       const bool ever = state.ever_had_soul(required);
       const bool reference = owned;
       const bool satisfied = hooks.required_soul_satisfied
@@ -1222,13 +1849,6 @@ SoulAvailability evaluate_soul_availability(const Catalog& catalog, const Search
       if (!satisfied) {
         out.reasons.push_back("required_soul");
       }
-    }
-    if (cond.required_unlocked_special_drink_count > 0 &&
-        state.count_unlocked_special_drinks(catalog) < cond.required_unlocked_special_drink_count) {
-      out.reasons.push_back("required_unlocked_special_drink_count");
-    }
-    if (!cond.required_tip_id.empty() && !state.has_tip(cond.required_tip_id)) {
-      out.reasons.push_back("required_tip_id");
     }
   }
   const bool reference = out.reasons.empty();
@@ -1240,7 +1860,7 @@ SoulAvailability evaluate_soul_availability(const Catalog& catalog, const Search
     }
   }
   out.eligible = eligible;
-  out.affordable = !soul.has_required_coin || state.coins >= soul.required_coin;
+  out.affordable = state.coins >= effective_required_coin(state, soul, hooks);
   if (!out.affordable) {
     out.reasons.push_back("insufficient_coins");
   }
@@ -1369,28 +1989,45 @@ AcquireSoulResult acquire_soul(const Catalog& catalog, SearchState& state,
     return result;
   }
   const SoulDef& soul = catalog.souls[static_cast<std::size_t>(index)];
-  if (state.owns_soul(soul_id)) {
+  // AcquireSoul 0x144e293e0 checks only: soul found + enabled byte, non-unique
+  // acquired-count > 0, scaled cost <= coins. It never evaluates AppearOn,
+  // level/phase, required souls/flags, drinks or tips.
+  if (!soul.enabled) {
+    result.error = AcquireError::NotAvailable;
+    add_event(result.events, EventType::SoulAcquireDenied, kRuleSoulAvail,
+              static_cast<int>(AcquireError::NotAvailable), index);
+    return result;
+  }
+  const int acquired_before = state.acquired_soul_count(soul_id);
+  if (soul.category != SoulCategory::Unique && acquired_before > 0) {
     result.error = AcquireError::AlreadyOwned;
     add_event(result.events, EventType::SoulAcquireDenied, kRuleSoulAvail,
               static_cast<int>(AcquireError::AlreadyOwned), index);
     return result;
   }
-  const SoulAvailability availability = evaluate_soul_availability(catalog, state, soul, hooks);
-  if (!availability.available) {
-    result.error = (availability.eligible && !availability.affordable)
-                       ? AcquireError::InsufficientCoins
-                       : AcquireError::NotAvailable;
+  const int coin = effective_required_coin(state, soul, hooks);
+  if (state.coins < coin) {
+    result.error = AcquireError::InsufficientCoins;
     add_event(result.events, EventType::SoulAcquireDenied, kRuleSoulAvail,
-              static_cast<int>(result.error), index);
+              static_cast<int>(AcquireError::InsufficientCoins), index);
     return result;
   }
 
   result.ok = true;
-  const int coin = soul.has_required_coin ? std::max(0, soul.required_coin) : 0;
-  state.coins -= coin;
+  if (coin > 0) {
+    state.coins -= coin;
+  }
   result.coin_spent = coin;
-  state.owned_souls.push_back(soul_id);
-  add_unique(state.ever_acquired_souls, soul_id);
+  state.set_acquired_soul_count(soul_id, acquired_before + 1);
+  // Recent soul history (+0x118): append soul id, cap 5 dropping oldest.
+  state.recent_acquired_soul_ids.push_back(soul_id);
+  while (static_cast<int>(state.recent_acquired_soul_ids.size()) > kNativeRecentSoulCap) {
+    state.recent_acquired_soul_ids.erase(state.recent_acquired_soul_ids.begin());
+  }
+  // Pending-next-round spawn list (+0x108): appended when gate 0x144e36370 is false.
+  if (!soul.suppress_pending_next_round) {
+    state.pending_next_round_soul_ids.push_back(soul_id);
+  }
   add_event(result.events, EventType::SoulAcquired, kRuleSoulAcquire, index, coin);
   if (coin > 0) {
     add_event(result.events, EventType::CoinSpent, kRuleSoulAcquire, coin, state.coins);
@@ -1511,13 +2148,14 @@ KeyAcquireFlowResult key_acquire_flow(const Catalog& catalog, const SearchState&
     result.error = "unknown soul";
     return result;
   }
+  (void)state; // DemoBuild() 0x144480680 is constant false (bytes 32 c0 c3 cc)
   if (soul->acquire_script == "CS_Search_GetKey_Gold") {
     result.valid = true;
     result.script = ScriptRef::CS_Search_GetKey_Gold;
-    result.demo_branch = true;
-    result.used_demo_branch = state.demo_build;
-    result.prerender = result.used_demo_branch ? "T_PRERENDER_CRIME" : "T_PRERENDER_PUNISHMENT";
-    result.prerender_se = result.used_demo_branch ? "CRIME" : "T_PRERENDER_PUNISHMENT";
+    result.demo_branch = true; // script contains a DemoBuild branch...
+    result.used_demo_branch = false; // ...but DemoBuild() is always false
+    result.prerender = "T_PRERENDER_PUNISHMENT";
+    result.prerender_se = "T_PRERENDER_PUNISHMENT";
     result.key_texture = "T_KEY_I_01_GoldKey";
     result.follow_event_script = ScriptRef::CS_EVENT_050_00;
     result.key_item_id = "KEY_GOLD";
@@ -1569,6 +2207,8 @@ LevelAdvanceCheck check_level_advance(const Catalog& catalog, const SearchState&
     check.reason = LevelAdvanceDeny::UnknownLevel;
     return check;
   }
+  // LevelAdvanceGate 0x144e2e820: enabled, approval-skips-win-threshold,
+  // otherwise win + add >= required, required keys owned.
   if (!level->advance.enabled) {
     check.reason = LevelAdvanceDeny::ConditionDisabled;
     return check;
@@ -1582,10 +2222,6 @@ LevelAdvanceCheck check_level_advance(const Catalog& catalog, const SearchState&
     check.reason = LevelAdvanceDeny::MissingKeyItem;
     return check;
   }
-  if (state.level_win_count < level->advance.required_level_win_count) {
-    check.reason = LevelAdvanceDeny::InsufficientLevelWins;
-    return check;
-  }
   if (level->advance.require_script_approval) {
     const bool reference = contains_value(state.script_approved_levels, level->level_index);
     const bool approved = hooks.level_script_approved
@@ -1593,6 +2229,13 @@ LevelAdvanceCheck check_level_advance(const Catalog& catalog, const SearchState&
                               : reference;
     if (!approved) {
       check.reason = LevelAdvanceDeny::ScriptApprovalRequired;
+      return check;
+    }
+    // bRequireScriptApproval skips the win-count threshold.
+  } else {
+    const int add = state.cleared_round_index < state.current_round_index ? 1 : 0;
+    if (state.level_win_count + add < level->advance.required_level_win_count) {
+      check.reason = LevelAdvanceDeny::InsufficientLevelWins;
       return check;
     }
   }
@@ -1612,6 +2255,13 @@ LevelAdvanceResult advance_level(const Catalog& catalog, SearchState& state,
   LevelAdvanceResult result;
   result.from_level = state.game_level;
   const LevelAdvanceCheck check = check_level_advance(catalog, state, hooks);
+  // TryAdvanceGameLevelOnRoundStart clears soul+0x31a (approval) on success
+  // and failure.
+  const int attempted_level = state.game_level;
+  state.script_approved_levels.erase(
+      std::remove(state.script_approved_levels.begin(), state.script_approved_levels.end(),
+                  attempted_level),
+      state.script_approved_levels.end());
   if (!check.can_advance) {
     result.ok = false;
     result.deny = check.reason;
@@ -1626,6 +2276,7 @@ LevelAdvanceResult advance_level(const Catalog& catalog, SearchState& state,
   state.game_level = check.next_level;
   state.level_win_count = 0;
   state.current_round_index = 0;
+  state.cleared_round_index = 0;
   state.fam_table_level = 0;
   const GameLevelDef* target = catalog.find_level(check.next_level);
   if (target != nullptr && !target->rounds.empty()) {
@@ -1661,12 +2312,19 @@ LevelWinResult record_level_win(const Catalog& catalog, SearchState& state) {
   result.level_win_count = state.level_win_count;
   add_event(result.events, EventType::LevelWinRecorded, kRuleLevel, state.game_level,
             state.level_win_count, 0);
+  // GatherReturnKeys 0x144e2b060: target = win_count +
+  // (ClearedRound < CurrentRound ? 1 : 0). Returned keys are appended to the
+  // transient KeyItemsReturnedThisWin list (soul+0xe8).
+  const int target = state.level_win_count +
+                     (state.cleared_round_index < state.current_round_index ? 1 : 0);
+  state.key_items_returned_this_win.clear();
   for (const auto& returned : level->key_items_returned_on_win) {
-    if (returned.level_win_count != state.level_win_count) continue;
+    if (returned.level_win_count != target) continue;
     for (const auto key_id : returned.key_items) {
       if (state.owns_key_item(key_id)) continue;
       state.owned_key_items.push_back(key_id);
       add_unique(state.ever_acquired_key_items, key_id);
+      state.key_items_returned_this_win.push_back(key_id);
       result.returned_key_items.push_back(key_id);
       add_event(result.events, EventType::KeyItemReturned, kRuleKeyReturned,
                 key_index(catalog, key_id), state.game_level);
@@ -1758,11 +2416,11 @@ StoolOutcome resolve_stool_flow(const Catalog& catalog, const SearchState& state
                            : std::string_view(script_ref_name(ref));
   };
 
-  // Switch order mirrors CS_Serach_ConfirmFinishSearch §8.5.
-  if (state.demo_build && state.owns_key_item("KEY_GOLD")) {
-    select_script(StoolBranch::Event060DemoGoldMissing, ScriptRef::CS_EVENT_060_00);
-    out.missing_asset = true;
-  } else if (state.owns_key_item("KEY_SILVER") && state.game_level == 1) {
+  // Switch order mirrors CS_Serach_ConfirmFinishSearch §8.5. Case 0 requires
+  // DemoBuild() (0x144480680 = constant false) and targets CS_EVENT_060_00
+  // which is absent from the shipped build; it is dead as shipped and never
+  // emitted here (p06 D11 / U14).
+  if (state.owns_key_item("KEY_SILVER") && state.game_level == 1) {
     select_script(StoolBranch::Event040SilverLevel1, ScriptRef::CS_EVENT_040_00);
   } else if (state.owns_key_item("KEY_GOLD") && state.game_level == 2) {
     select_script(StoolBranch::Event070GoldLevel2, ScriptRef::CS_EVENT_070_00);
@@ -2442,7 +3100,7 @@ DoorToBarResult resolve_door_to_bar(const Catalog& catalog, SearchState& state) 
     result.remain_life_case = 2;
   }
 
-  result.end05_script = !state.demo_build && state.trip_death;
+  result.end05_script = state.trip_death; // DemoBuild() constant false (p06 D11)
   result.end05_script_name = result.end05_script ? "CS_EVENT_END05_00" : "";
   result.camera_offset_x = 90.0;
   result.camera_offset_y = -60.0;

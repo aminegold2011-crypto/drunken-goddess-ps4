@@ -416,18 +416,18 @@ const std::vector<EvidenceRef>& evidence_table() {
       {kRuleGrowthDisplayName, "analysis/gameplay/scoring.json",
        "blueprint_logic.WB_GameOver.get_display_growth_name", Confidence::Confirmed,
        "AddPlayerLimit -> SYS_05BTN_MNU_020; AddInitialActiveTrickCount -> SYS_05BTN_MNU_022; else class display name."},
-      {kRuleGrowthChoice, "analysis/gameplay/scoring.json",
-       "blueprint_logic.WB_GameOver.lifecycle Show Choise UI (@2771)", Confidence::Confirmed,
-       "Left SYS_05BTN_END_000 Title Screen; right ResolveRetryButtonText(SYS_05BTN_TTL_000); UseMoney=true."},
-      {kRuleGrowthRetryText, "analysis/gameplay/scoring.json",
-       "unresolved.native_methods_without_bytecode BCS_GrowthScreenWidget.ResolveRetryButtonText", Confidence::Low,
-       "Native resolver untraced; reference picks override key when supplied (U16)."},
+      {kRuleGrowthChoice, "analysis/gameplay/scoring_recovered.json",
+       "p07 U16 WB_GameOver Construct: WB_Choise UseMoney=false", Confidence::Confirmed,
+       "Left SYS_05BTN_END_000 Title Screen; right ResolveRetryButtonText(SYS_05BTN_TTL_000); UseMoney=false."},
+      {kRuleGrowthRetryText, "analysis/gameplay/scoring_recovered.json",
+       "p07 U16 BCS_GrowthScreenWidget.ResolveRetryButtonText", Confidence::Confirmed,
+       "hide byte +0x340 -> empty; nonempty override +0x330 -> override; else default."},
       {kRuleGrowthLayout, "analysis/gameplay/scoring.json",
        "blueprint_logic.WB_GameOver Construct + On Retry/On Title/Fade-out", Confidence::Confirmed,
        "bChallengeChoiceOnly hides VerticalBox_67 + SkipButton; fade 0.5 s + Delay 0.6 s; retry/title maps."},
-      {kRuleGrowthIsLevelUpOnly, "analysis/gameplay/scoring.json",
-       "blueprint_logic.WB_GameOver.lifecycle If IsLevelUpOnly (@1650)", Confidence::Blocked,
-       "Native IsLevelUpOnly semantics not traced (U16)."},
+      {kRuleGrowthIsLevelUpOnly, "analysis/gameplay/scoring_recovered.json",
+       "p07 U16 IsLevelUpOnly flag byte +0x328", Confidence::Confirmed,
+       "Low byte != 0; SetLevelUpOnly preserves upper bits and writes low byte 0/1."},
       {kRuleGrowthLevelParams, "analysis/gameplay/scoring.json",
        "blueprint_logic.WB_GameOver.lifecycle OnLevelUp (@1836) + H4", Confidence::Low,
        "GetLevelParams/GetLevelUpParamDiff contents and DisplayName mapping are native (U04)."},
@@ -1363,30 +1363,39 @@ std::string display_growth_name(std::string_view reward_class) {
 
 ChoiceDialogModel build_choice_dialog(const ScoringCatalog& catalog,
                                       std::string_view retry_text_override_key,
-                                      const ScoringHooks& hooks) {
+                                      const ScoringHooks& hooks,
+                                      bool hide_retry_button) {
   (void)catalog;
   ChoiceDialogModel out;
   out.left_text_key = "SYS_05BTN_END_000";
   out.left_text_en = std::string(localized_text(out.left_text_key));
-  out.use_money = true;
-  std::string_view right_key = "SYS_05BTN_TTL_000";
+  out.use_money = false; // p07 U16: WB_GameOver UseMoney=false
+  out.hide_retry_button = hide_retry_button;
+  std::string right_key = "SYS_05BTN_TTL_000";
   if (hooks.resolve_retry_text) {
-    right_key = hooks.resolve_retry_text(retry_text_override_key, "SYS_05BTN_TTL_000");
+    right_key = std::string(
+        hooks.resolve_retry_text(retry_text_override_key, "SYS_05BTN_TTL_000"));
+    if (hide_retry_button) {
+      right_key.clear();
+    }
     out.retry_text_resolved = true;
-  } else if (!retry_text_override_key.empty()) {
-    right_key = retry_text_override_key;
-    out.retry_text_resolved = false;
   } else {
-    out.retry_text_resolved = false;
+    // p07 U16 recovered ResolveRetryButtonText: hide -> empty; nonempty
+    // override (+0x330) -> override; otherwise default.
+    std::string override_text(retry_text_override_key);
+    right_key = recovered::resolve_retry_button_text(
+        hide_retry_button, override_text.empty() ? nullptr : &override_text,
+        "SYS_05BTN_TTL_000");
+    out.retry_text_resolved = true;
   }
-  out.right_text_key = std::string(right_key);
-  out.right_text_en = std::string(localized_text(right_key));
+  out.right_text_key = right_key;
+  out.right_text_en = std::string(localized_text(out.right_text_key));
   if (out.right_text_en.empty()) {
     out.right_text_en = out.right_text_key;
   }
   out.events.push_back(event_for(EventType::ChoiceDialogBuilt, kRuleGrowthChoice,
                                  out.use_money ? 1 : 0, out.retry_text_resolved ? 1 : 0, 0));
-  if (hooks.resolve_retry_text || !retry_text_override_key.empty()) {
+  if (hooks.resolve_retry_text || !retry_text_override_key.empty() || hide_retry_button) {
     out.events.push_back(event_for(EventType::ChoiceDialogBuilt, kRuleGrowthRetryText,
                                    static_cast<int>(out.right_text_key.size()),
                                    out.retry_text_resolved ? 1 : 0, 0));
@@ -2141,7 +2150,8 @@ GrowthTransitionResult simulate_growth_transition(const ScoringCatalog& catalog,
   }
   result.gauge_after = gauge.state();
   result.status_items = status_list.items();
-  result.choice = build_choice_dialog(catalog, input.retry_text_override_key, hooks);
+  result.choice = build_choice_dialog(catalog, input.retry_text_override_key, hooks,
+                                      input.hide_retry_button);
   append_events(result.events, result.choice.events);
   result.events.push_back(event_for(EventType::GrowthTransitionFinished, kRuleGrowthFlow, ticks,
                                     finished ? 1 : 0, result.gauge_after.current_level));

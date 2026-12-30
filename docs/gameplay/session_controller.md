@@ -34,9 +34,9 @@ service interface. No hypothesized branch is hard-wired as if confirmed.
 | `tests/gameplay/test_main_game_session_evidence.cpp` | JSON cross-check of all 22 states / 42 transitions, names/enums/factories, map-entry parser, memory services, policies, title helpers, trace format/hash |
 | `tests/gameplay/test_main_game_session_flow.cpp` | Map entry (sync/deferred/continue/direct), install/enter_state, PlayDrinkToBoard, Shuffle/Trick/Glass, Bartender branches, SelectedGlassBoth/Cheer, SuggestChangeRules, DrawCard/ChoiseSkillItem |
 | `tests/gameplay/test_main_game_session_results.cpp` | ReduceAlcohol, CustomDeck/1stCheers, CoinFlip, Cheer bust routing and victory reward, BustPlayer decisions, GameOver growth/Retry/Title, Ending family, pause/menu blocking |
-| `tests/gameplay/test_main_game_session_scenario.cpp` | Deterministic full-round golden (`547` entries, `32` ticks, hash `ae59211c19d6af4e`, seed sensitivity) |
+| `tests/gameplay/test_main_game_session_scenario.cpp` | Deterministic full-round golden (`547` entries, `32` ticks, hash `5e94c23f6c5e4bbf`, seed sensitivity) |
 | `tests/gameplay/session_test_helpers.h` | `Rig`, trace predicates (`trace_has`, `has_transition`, `top_name`) used by the tests |
-| `analysis/gameplay/r15_full_round_trace.txt` | Committed reference trace (31,960 bytes LF, SHA-256 `8baf9e78cb7bc41d37952c941bef18e71cf0486fef365056543ba27476cce5aa`) |
+| `analysis/gameplay/r15_full_round_trace.txt` | Committed reference trace (31,966 bytes LF, SHA-256 `a35f11a6c4eda1093f29caec92ab865bfd34279c0674796f35cc01bec5715adb`) |
 
 Root `CMakeLists.txt` adds only `dg_gameplay_session` and
 `dg_gameplay_session_tests` to `_dg_required_targets`; `tests/gameplay/CMakeLists.txt`
@@ -349,9 +349,9 @@ the committed LF file byte for byte):
 | --- | --- |
 | Trace entries | 547 (file lines 551 incl. header/trailers) |
 | Ticks | 32 |
-| Trace hash (FNV-1a 64) | `ae59211c19d6af4e` |
-| File size / SHA-256 | 31,960 bytes / `8baf9e78cb7bc41d37952c941bef18e71cf0486fef365056543ba27476cce5aa` |
-| Seed 12345 hash | `5748aace2d90c674` (different trace, same 547 entries/32 ticks/states) |
+| Trace hash (FNV-1a 64) | `5e94c23f6c5e4bbf` |
+| File size / SHA-256 | 31,966 bytes / `a35f11a6c4eda1093f29caec92ab865bfd34279c0674796f35cc01bec5715adb` |
+| Seed 12345 hash | `23d5f1879e5234cd` (different trace, same 547 entries/32 ticks/states) |
 | Visited states (first-visit order) | `MapEntry, Start, PlayDrinkToBoard, ShuffleDrinksOnBoard, SelectTrickCard, SelectGlassPlayer, SelectGlassBartender, SelectedGlassBoth, Cheer, DrawCard, SuggestChangeRules, BustBartender, ChoiseSkillItem, BustPlayer, GameOver` |
 | Transition entries | 57 total: T01=1, T02=6, T03=6, T04=6, T05=6, T07=6, T09=3, T10=6, T11=3, T12=4, T13=1, T14=2, T20=2, T21=1, T23=1, T25=1, T26=1, G10=1 |
 | Map-entry markers | `from_option From=NewGame branch=NewGame`, `script CS_EVENT_000_00 async`, `clear_start_new_game`, `start_game_phase G09 -> Start (hypothesized native body)` |

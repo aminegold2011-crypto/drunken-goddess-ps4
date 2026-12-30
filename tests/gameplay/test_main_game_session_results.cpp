@@ -442,7 +442,7 @@ DG_TEST(r15_game_over_growth_and_navigation) {
         DG_CHECK(trace_has(ctx, "add_battle_xp", "GameOver", "xp=10 total_xp=10"));
         DG_CHECK(trace_has(ctx, "choice_dialog", "GameOver",
                            "left=SYS_05BTN_END_000 right=SYS_05BTN_TTL_000 "
-                           "use_money=true retry_text_resolved=false"));
+                           "use_money=false retry_text_resolved=true"));
         DG_CHECK(trace_has(ctx, "growth_layout", "GameOver",
                            "retry_map=/Game/Bacchus/Maps/Sandbox/MainGame/LV_Sandbox_MainGame "
                            "title_map=/Game/Bacchus/Maps/Boot.Boot "
@@ -452,8 +452,8 @@ DG_TEST(r15_game_over_growth_and_navigation) {
         DG_CHECK(rig.presentation->has("show_widget", "WB_GameOver"));
         DG_CHECK(rig.presentation->has(
             "choice_dialog",
-            "left=SYS_05BTN_END_000 right=SYS_05BTN_TTL_000 use_money=true "
-            "retry_text_resolved=false"));
+            "left=SYS_05BTN_END_000 right=SYS_05BTN_TTL_000 use_money=false "
+            "retry_text_resolved=true"));
     }
     {
         // Retry (G10): fade, reset, save, start-new-game flag, navigation, clear.
@@ -481,7 +481,7 @@ DG_TEST(r15_game_over_growth_and_navigation) {
         DG_CHECK(trace_has(ctx, "set_b_start_new_game", "GameOver",
                            "value=true K[44]-K[45] Not_PreBool(bChallengeChoiceOnly)"));
         DG_CHECK(trace_has(ctx, "transition", "GameOver",
-                           "to=LV_Sandbox_MainGame G10 options=<empty>"));
+                           "to=LV_Sandbox_MainGame G10 options=From=NewGame?"));
         DG_CHECK_EQ(rig.navigation->requests().size(), static_cast<std::size_t>(1));
         if (!rig.navigation->requests().empty()) {
             const MemoryMapNavigationService::Request& req =
@@ -490,7 +490,7 @@ DG_TEST(r15_game_over_growth_and_navigation) {
                         std::string("/Game/Bacchus/Maps/Sandbox/MainGame/"
                                     "LV_Sandbox_MainGame"));
             DG_CHECK(req.absolute);
-            DG_CHECK(req.options.empty());
+            DG_CHECK_EQ(req.options, std::string("From=NewGame?"));
         }
         DG_CHECK(rig.presentation->has("camera_fade", "0.60"));
     }
@@ -557,8 +557,8 @@ DG_TEST(r15_game_over_growth_and_navigation) {
         Rig rig(std::move(deps));
         rig.enter(StateIndex::GameOver);
         DG_CHECK(trace_has(rig.ctx(), "choice_dialog", "GameOver",
-                           "right=SYS_05BTN_END_020 use_money=true "
-                           "retry_text_resolved=false"));
+                           "right=SYS_05BTN_END_020 use_money=false "
+                           "retry_text_resolved=true"));
     }
     {
         // Custom dialog resolution hook marks retry_text_resolved=true.
@@ -574,8 +574,26 @@ DG_TEST(r15_game_over_growth_and_navigation) {
         Rig rig(std::move(deps));
         rig.enter(StateIndex::GameOver);
         DG_CHECK(trace_has(rig.ctx(), "choice_dialog", "GameOver",
-                           "right=SYS_05BTN_END_020 use_money=true "
+                           "right=SYS_05BTN_END_020 use_money=false "
                            "retry_text_resolved=true"));
+    }
+    {
+        // p07 U16: hide byte (+0x340) clears the retry label even when an
+        // override key is configured.
+        SessionDependencies deps;
+        deps.policies.retry_text_override_key = [](const SessionContext&) {
+            return std::string("SYS_05BTN_END_020");
+        };
+        deps.policies.retry_text_hidden = [](const SessionContext&) { return true; };
+        Rig rig(std::move(deps));
+        rig.enter(StateIndex::GameOver);
+        DG_CHECK(trace_has(rig.ctx(), "choice_dialog", "GameOver",
+                           "left=SYS_05BTN_END_000 right= use_money=false "
+                           "retry_text_resolved=true"));
+        DG_CHECK(rig.presentation->has(
+            "choice_dialog",
+            "left=SYS_05BTN_END_000 right= use_money=false "
+            "retry_text_resolved=true"));
     }
 }
 

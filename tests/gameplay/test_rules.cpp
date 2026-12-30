@@ -2,6 +2,7 @@
 // Every expectation below is grounded in the derived fixture, which copies
 // fields from analysis/gameplay/extracted without modifying values.
 #include <cstddef>
+#include <cstdint>
 #include <cstdio>
 #include <string>
 #include <string_view>
@@ -430,25 +431,36 @@ DG_TEST(rules_fam_effects_and_combo_weights) {
                       1e-12);
         DG_CHECK_NEAR(fam_combo_weight_multiplier(rule, with6, true), 2.0,
                       1e-12);
-        const auto normal_w = fam_combo_effective_weight(rule, with6, false);
-        const auto hard_w = fam_combo_effective_weight(rule, with6, true);
-        DG_CHECK(normal_w.has_value() && hard_w.has_value());
-        if (normal_w && hard_w) {
-            DG_CHECK_NEAR(*normal_w, 1.0, 1e-12);
-            DG_CHECK_NEAR(*hard_w, 2.0, 1e-12);
-        }
+        const double normal_w =
+            fam_combo_effective_weight(rule, with6, false, 6, 12);
+        const double hard_w =
+            fam_combo_effective_weight(rule, with6, true, 6, 12);
+        DG_CHECK_NEAR(normal_w, 1.0, 1e-12);
+        DG_CHECK_NEAR(hard_w, 2.0, 1e-12);
 
         const FamSkillCombo& without6 = l03->fam_skill_combos[0];
         DG_CHECK_NEAR(fam_combo_weight_multiplier(rule, without6, true), 1.0,
                       1e-12);
-        const auto plain_w = fam_combo_effective_weight(rule, without6, true);
-        DG_CHECK(plain_w.has_value() && *plain_w == 1.0);
+        DG_CHECK_NEAR(fam_combo_effective_weight(rule, without6, true, 6, 12),
+                      1.0, 1e-12);
 
-        // WeightScaling::FamAlcoholHalfDouble is unresolved -> nullopt.
+        // WeightScaling::FamAlcoholHalfDouble (p08 0x144ded240 mode 1) scales
+        // by clamp(f32(fam_alcohol)/f32(fam_alcohol_max), 0, 1).
         const FamSkillCombo& scaled = l03->fam_skill_combos[2];
         DG_CHECK(scaled.weight_scaling == WeightScaling::FamAlcoholHalfDouble);
-        DG_CHECK(!fam_combo_effective_weight(rule, scaled, false).has_value());
-        DG_CHECK(!fam_combo_effective_weight(rule, scaled, true).has_value());
+        const double scaled_static = scaled.weight;
+        DG_CHECK_NEAR(fam_combo_effective_weight(rule, scaled, false, 6, 12),
+                      scaled_static * 0.5, 1e-12);
+        DG_CHECK_NEAR(fam_combo_effective_weight(rule, scaled, true, 6, 12),
+                      scaled_static * 0.5, 1e-12);
+        DG_CHECK_NEAR(fam_combo_effective_weight(rule, scaled, false, 12, 12),
+                      scaled_static, 1e-12);
+        DG_CHECK_NEAR(fam_combo_effective_weight(rule, scaled, false, 18, 12),
+                      scaled_static, 1e-12);
+        DG_CHECK_NEAR(fam_combo_effective_weight(rule, scaled, false, 0, 12),
+                      0.0, 1e-12);
+        DG_CHECK_NEAR(fam_combo_effective_weight(rule, scaled, false, 6, 0),
+                      0.0, 1e-12);
     }
 
     // Synthetic combo where SkillItem (not partner) is 0006.
@@ -457,28 +469,82 @@ DG_TEST(rules_fam_effects_and_combo_weights) {
     synthetic.weight = 3.0;
     DG_CHECK_NEAR(fam_combo_weight_multiplier(rule, synthetic, true), 2.0,
                   1e-12);
-    const auto synthetic_hard =
-        fam_combo_effective_weight(rule, synthetic, true);
-    DG_CHECK(synthetic_hard.has_value());
-    if (synthetic_hard) {
-        DG_CHECK_NEAR(*synthetic_hard, 6.0, 1e-12);
-    }
+    const double synthetic_hard =
+        fam_combo_effective_weight(rule, synthetic, true, 0, 0);
+    DG_CHECK_NEAR(synthetic_hard, 6.0, 1e-12);
     DG_CHECK_NEAR(fam_combo_weight_multiplier(rule, synthetic, false), 1.0,
                   1e-12);
 
-    // FamSkillEntry weight scaling.
+    // FamSkillEntry weight scaling (skill 0014 in levels 03-05).
     DG_CHECK_EQ(static_cast<int>(l03->fam_skill_items.size()), 11);
     int half_double_entries = 0;
     for (const FamSkillEntry& entry : l03->fam_skill_items) {
         if (entry.weight_scaling == WeightScaling::FamAlcoholHalfDouble) {
             ++half_double_entries;
-            DG_CHECK(!fam_skill_entry_effective_weight(entry).has_value());
+            DG_CHECK_NEAR(
+                fam_skill_entry_effective_weight(entry, 6, 12),
+                entry.weight *
+                    fam_weight_scaling_multiplier(
+                        WeightScaling::FamAlcoholHalfDouble, 6, 12),
+                1e-12);
+            DG_CHECK_NEAR(fam_skill_entry_effective_weight(entry, 12, 12),
+                          entry.weight, 1e-12);
+            DG_CHECK_NEAR(fam_skill_entry_effective_weight(entry, 6, 0), 0.0,
+                          1e-12);
         } else {
-            const auto w = fam_skill_entry_effective_weight(entry);
-            DG_CHECK(w.has_value() && *w == entry.weight);
+            DG_CHECK_NEAR(fam_skill_entry_effective_weight(entry, 6, 12),
+                          entry.weight, 1e-12);
         }
     }
     DG_CHECK_EQ(half_double_entries, 1);
+}
+
+DG_TEST(rules_fam_weight_scaling_recovered_p08) {
+    // Exact 10 vectors from tests/vectors/p16_agent15_fam_vectors.json
+    // (group "weight_scaling"), recovered from native 0x144ded240.
+    struct WeightScalingVector {
+        int mode;
+        int alcohol;
+        int max;
+        double expected;
+    };
+    static const WeightScalingVector kP08WeightScalingVectors[] = {
+        {0, 0, 12, 1.0},  {1, 0, 12, 0.0},  {1, 6, 12, 0.5},
+        {1, 12, 12, 1.0}, {1, 15, 12, 1.0}, {1, 6, 0, 0.0},
+        {2, 5, 12, 1.0},  {2, 6, 12, 2.0},  {2, 6, 0, 1.0},
+        {3, 6, 12, 1.0},
+    };
+    for (const WeightScalingVector& v : kP08WeightScalingVectors) {
+        const WeightScaling mode =
+            static_cast<WeightScaling>(static_cast<std::uint8_t>(v.mode));
+        const double got =
+            fam_weight_scaling_multiplier(mode, v.alcohol, v.max);
+        DG_CHECK_NEAR(got, v.expected, 1e-12);
+    }
+    // Mode 1 float32 division order and clamping edges.
+    DG_CHECK_NEAR(
+        fam_weight_scaling_multiplier(WeightScaling::FamAlcoholHalfDouble, -4,
+                                      12),
+        0.0, 1e-12);
+    DG_CHECK_NEAR(
+        fam_weight_scaling_multiplier(WeightScaling::FamAlcoholHalfDouble, 4,
+                                      12),
+        static_cast<double>(static_cast<float>(4) / static_cast<float>(12)),
+        1e-12);
+    DG_CHECK_NEAR(
+        fam_weight_scaling_multiplier(WeightScaling::FamAlcoholHalfDouble, 12,
+                                      -1),
+        0.0, 1e-12);
+    // Mode 2 threshold equality (int64 product, no overflow for large ints).
+    DG_CHECK_NEAR(fam_weight_scaling_multiplier(
+                      static_cast<WeightScaling>(2), 2147483647, 2147483647),
+                  2.0, 1e-12);
+    DG_CHECK_NEAR(fam_weight_scaling_multiplier(
+                      static_cast<WeightScaling>(2), 1073741823, 2147483646),
+                  2.0, 1e-12);
+    DG_CHECK_NEAR(fam_weight_scaling_multiplier(
+                      static_cast<WeightScaling>(2), 1073741822, 2147483646),
+                  1.0, 1e-12);
 }
 
 DG_TEST(rules_level_rounds_bgm_and_advance) {

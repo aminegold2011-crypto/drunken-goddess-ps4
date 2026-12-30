@@ -532,11 +532,15 @@ DG_TEST(door_to_bar_cases_and_end05) {
     DG_CHECK(result.events[2].type == EventType::StartMainGameRequested);
     DG_CHECK(events_have_known_rules(result.events));
 
+    // DemoBuild no longer gates END05: the recovered flow emits END05 whenever
+    // trip_death is set (only non-trip_death suppresses it).
     state.demo_build = true;
     result = resolve_door_to_bar(catalog, state);
-    DG_CHECK(!result.end05_script);
-    DG_CHECK(result.end05_script_name.empty());
-    DG_CHECK_EQ(count_event(result.events, EventType::EventScriptTriggered), 0);
+    DG_CHECK(result.end05_script);
+    DG_CHECK_EQ(result.end05_script_name, "CS_EVENT_END05_00");
+    DG_CHECK_EQ(result.events.size(), static_cast<std::size_t>(3));
+    DG_CHECK(result.events[0].type == EventType::EventScriptTriggered);
+    DG_CHECK_EQ(count_event(result.events, EventType::EventScriptTriggered), 1);
 
     state.demo_build = false;
     state.trip_death = false;

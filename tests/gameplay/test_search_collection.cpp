@@ -236,8 +236,10 @@ DG_TEST(initial_state_and_trace_helpers) {
     DG_CHECK(state.has_tip("Memo000"));
     DG_CHECK(!state.has_tip("Memo010"));
     DG_CHECK(state.owns_soul("SOULS_UNIQUE_ICE01"));
-    DG_CHECK(!state.ever_had_soul("SOULS_UNIQUE_ICE01"));
+    // ever_had_soul includes currently-owned souls (native count > 0).
+    DG_CHECK(state.ever_had_soul("SOULS_UNIQUE_ICE01"));
     DG_CHECK(state.ever_had_soul("SOULS_UNIQUE_ICE02"));
+    DG_CHECK(!state.ever_had_soul("SOULS_UNIQUE_NOPE"));
     DG_CHECK(state.owns_key_item("KEY_SILVER"));
     DG_CHECK(!state.owns_key_item("KEY_GOLD"));
     DG_CHECK(state.ever_had_key_item("KEY_GOLD"));

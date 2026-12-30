@@ -85,7 +85,10 @@ DG_TEST(r15_full_round_scenario_golden) {
     DG_CHECK_EQ(second.trace.size(), static_cast<std::size_t>(547));
     DG_CHECK_EQ(first.ticks, 32ULL);
     DG_CHECK_EQ(second.ticks, 32ULL);
-    DG_CHECK_EQ(first.trace_hash, std::string("ae59211c19d6af4e"));
+    // p16 agent-12: hash refreshed after the default FAM path moved from the
+    // clean-room bar:: selector/activation/describe to the recovered runtime
+    // (previous clean-room hash 5e94c23f6c5e4bbf).
+    DG_CHECK_EQ(first.trace_hash, std::string("5ec7854c0be48da2"));
     DG_CHECK_EQ(second.trace_hash, first.trace_hash);
     DG_CHECK_EQ(first.trace_text, second.trace_text);
     DG_CHECK_EQ(first.visited_states, second.visited_states);
@@ -96,7 +99,7 @@ DG_TEST(r15_full_round_scenario_golden) {
     DG_CHECK(first.trace_text.rfind(
                  "1|1|map_enter|MapEntry|options=From=NewGame?", 0) == 0);
     const std::string last_line =
-        "547|32|transition|GameOver|to=LV_Sandbox_MainGame G10 options=<empty>";
+        "547|32|transition|GameOver|to=LV_Sandbox_MainGame G10 options=From=NewGame?";
     DG_CHECK(first.trace_text.size() > last_line.size());
     DG_CHECK(first.trace_text.compare(first.trace_text.size() - last_line.size(),
                                       last_line.size(), last_line) == 0);
@@ -150,12 +153,14 @@ DG_TEST(r15_full_round_scenario_golden) {
                           "to=PlayDrinkToBoard T12"));
     DG_CHECK(scenario_has(first, "transition", "SuggestChangeRules",
                           "to=PlayDrinkToBoard T13"));
+    // Recovered L1 deck (no unlocked drinks) selects rule 1 (MultiplyCostCoin
+    // x2); the old clean-room selector produced rule 15 here.
     DG_CHECK(scenario_has(first, "fam_rule_activated", "SuggestChangeRules",
-                          "rule=15 fam_intoxication=3"));
+                          "rule=1 fam_intoxication=3"));
     DG_CHECK(scenario_has(first, "transition", "Cheer",
                           "to=BustBartender T21 (K2Node_Select Busted)"));
     DG_CHECK(scenario_has(first, "victory_coin", "BustBartender",
-                          "base=100 coins=100 resolved=true"));
+                          "base=100 coins=200 resolved=true"));
     DG_CHECK(scenario_has(first, "transition", "BustBartender",
                           "to=ChoiseSkillItem T26"));
     DG_CHECK(scenario_has(first, "transition", "BustPlayer",
@@ -176,13 +181,14 @@ DG_TEST(r15_full_round_scenario_golden) {
     DG_CHECK(scenario_has(first, "set_b_start_new_game", "GameOver",
                           "value=true K[44]-K[45] Not_PreBool(bChallengeChoiceOnly)"));
     DG_CHECK(scenario_has(first, "transition", "GameOver",
-                          "to=LV_Sandbox_MainGame G10 options=<empty>"));
+                          "to=LV_Sandbox_MainGame G10 options=From=NewGame?"));
 
     // Seed sensitivity of the deterministic host RNG (deck draws / bucket masks).
     const ScenarioResult other_seed = run_full_round_scenario(12345);
     DG_CHECK_EQ(other_seed.ticks, 32ULL);
     DG_CHECK_EQ(other_seed.trace.size(), static_cast<std::size_t>(547));
-    DG_CHECK_EQ(other_seed.trace_hash, std::string("5748aace2d90c674"));
+    // Previous clean-room seed-12345 hash 23d5f1879e5234cd.
+    DG_CHECK_EQ(other_seed.trace_hash, std::string("7d6438dfb5e33dd7"));
     DG_CHECK(other_seed.trace_hash != first.trace_hash);
     DG_CHECK(other_seed.trace_text != first.trace_text);
     const ScenarioResult other_seed_again = run_full_round_scenario(12345);

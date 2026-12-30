@@ -1,0 +1,2091 @@
+{
+ "schema": "dgps4.p16.agent39_level_data_probe.v1",
+ "task": "p16",
+ "agent": "agent-39",
+ "generator": "tools/rev/p16_agent39_level_data_probe.py",
+ "source_of_truth": "original UE 5.8 shipping executable static bytes + cooked repo asset exports (game_levels.json, search_mode.json)",
+ "exe": {
+  "basename": "PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+  "size": 151393064,
+  "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "image_base": "0x140000000"
+ },
+ "checks": {
+  "all_ok": true,
+  "total": 122,
+  "passed": 122,
+  "errors": [],
+  "entries": [
+   {
+    "name": "exe_size_sha256",
+    "ok": true,
+    "detail": "size=151393064 sha256=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+   },
+   {
+    "name": "exe_image_base",
+    "ok": true,
+    "detail": "image_base=0x140000000"
+   },
+   {
+    "name": "enum_descriptor_array_pointer",
+    "ok": true,
+    "detail": "descriptor+0x20=0x1478d6e30 expected 0x1478d6e30"
+   },
+   {
+    "name": "enum_descriptor_name_pointers",
+    "ok": true,
+    "detail": "descriptor+0x10/0x18=0x1478d7d88/0x1478d7d88 expected 0x1478d7d88"
+   },
+   {
+    "name": "enum_descriptor_count_field",
+    "ok": true,
+    "detail": "descriptor+0x2c raw=0x02000022 low16=34"
+   },
+   {
+    "name": "enum_names",
+    "ok": true,
+    "detail": "cstr='EBCS_SearchModeInteractPointID' utf16='EBCS_SearchModeInteractPointID'"
+   },
+   {
+    "name": "enum_entry_0",
+    "ok": true,
+    "detail": "value=0 full_name='EBCS_SearchModeInteractPointID::None' name_va=0x1478d73b0"
+   },
+   {
+    "name": "enum_entry_1",
+    "ok": true,
+    "detail": "value=1 full_name='EBCS_SearchModeInteractPointID::BarEntrance' name_va=0x1478d7430"
+   },
+   {
+    "name": "enum_entry_2",
+    "ok": true,
+    "detail": "value=2 full_name='EBCS_SearchModeInteractPointID::BackRoomDoor' name_va=0x1478d7488"
+   },
+   {
+    "name": "enum_entry_3",
+    "ok": true,
+    "detail": "value=3 full_name='EBCS_SearchModeInteractPointID::Gramophone' name_va=0x1478d7508"
+   },
+   {
+    "name": "enum_entry_4",
+    "ok": true,
+    "detail": "value=4 full_name='EBCS_SearchModeInteractPointID::GramophoneBox' name_va=0x1478d7538"
+   },
+   {
+    "name": "enum_entry_5",
+    "ok": true,
+    "detail": "value=5 full_name='EBCS_SearchModeInteractPointID::BookPile' name_va=0x1478d75a0"
+   },
+   {
+    "name": "enum_entry_6",
+    "ok": true,
+    "detail": "value=6 full_name='EBCS_SearchModeInteractPointID::WallMirror' name_va=0x1478d75d0"
+   },
+   {
+    "name": "enum_entry_7",
+    "ok": true,
+    "detail": "value=7 full_name='EBCS_SearchModeInteractPointID::PaintingRight' name_va=0x1478d7600"
+   },
+   {
+    "name": "enum_entry_8",
+    "ok": true,
+    "detail": "value=8 full_name='EBCS_SearchModeInteractPointID::PaintingLeft' name_va=0x1478d7630"
+   },
+   {
+    "name": "enum_entry_9",
+    "ok": true,
+    "detail": "value=9 full_name='EBCS_SearchModeInteractPointID::Armor' name_va=0x1478d7660"
+   },
+   {
+    "name": "enum_entry_10",
+    "ok": true,
+    "detail": "value=10 full_name='EBCS_SearchModeInteractPointID::CounterShelf' name_va=0x1478d7688"
+   },
+   {
+    "name": "enum_entry_11",
+    "ok": true,
+    "detail": "value=11 full_name='EBCS_SearchModeInteractPointID::FamWallet' name_va=0x1478d76b8"
+   },
+   {
+    "name": "enum_entry_12",
+    "ok": true,
+    "detail": "value=12 full_name='EBCS_SearchModeInteractPointID::ToiletMirror' name_va=0x1478d76e8"
+   },
+   {
+    "name": "enum_entry_13",
+    "ok": true,
+    "detail": "value=13 full_name='EBCS_SearchModeInteractPointID::Stool' name_va=0x1478d7718"
+   },
+   {
+    "name": "enum_entry_14",
+    "ok": true,
+    "detail": "value=14 full_name='EBCS_SearchModeInteractPointID::DoorToToilet' name_va=0x1478d7740"
+   },
+   {
+    "name": "enum_entry_15",
+    "ok": true,
+    "detail": "value=15 full_name='EBCS_SearchModeInteractPointID::DoorToBar' name_va=0x1478d7770"
+   },
+   {
+    "name": "enum_entry_16",
+    "ok": true,
+    "detail": "value=16 full_name='EBCS_SearchModeInteractPointID::KeyItemSpot00' name_va=0x1478d77e0"
+   },
+   {
+    "name": "enum_entry_17",
+    "ok": true,
+    "detail": "value=17 full_name='EBCS_SearchModeInteractPointID::KeyItemSpot01' name_va=0x1478d7810"
+   },
+   {
+    "name": "enum_entry_18",
+    "ok": true,
+    "detail": "value=18 full_name='EBCS_SearchModeInteractPointID::SpecialPoint00' name_va=0x1478d7848"
+   },
+   {
+    "name": "enum_entry_19",
+    "ok": true,
+    "detail": "value=19 full_name='EBCS_SearchModeInteractPointID::ToiletPainting' name_va=0x1478d7878"
+   },
+   {
+    "name": "enum_entry_20",
+    "ok": true,
+    "detail": "value=20 full_name='EBCS_SearchModeInteractPointID::RabbitBarTable' name_va=0x1478d78a8"
+   },
+   {
+    "name": "enum_entry_21",
+    "ok": true,
+    "detail": "value=21 full_name='EBCS_SearchModeInteractPointID::RabbitBox' name_va=0x1478d78e8"
+   },
+   {
+    "name": "enum_entry_22",
+    "ok": true,
+    "detail": "value=22 full_name='EBCS_SearchModeInteractPointID::RabbitFamRoomSide' name_va=0x1478d7918"
+   },
+   {
+    "name": "enum_entry_23",
+    "ok": true,
+    "detail": "value=23 full_name='EBCS_SearchModeInteractPointID::RabbitUnderFamTable' name_va=0x1478d7950"
+   },
+   {
+    "name": "enum_entry_24",
+    "ok": true,
+    "detail": "value=24 full_name='EBCS_SearchModeInteractPointID::RabbitToilet' name_va=0x1478d79c8"
+   },
+   {
+    "name": "enum_entry_25",
+    "ok": true,
+    "detail": "value=25 full_name='EBCS_SearchModeInteractPointID::RabbitTreasureBox' name_va=0x1478d79f8"
+   },
+   {
+    "name": "enum_entry_26",
+    "ok": true,
+    "detail": "value=26 full_name='EBCS_SearchModeInteractPointID::FamRoomDoorInside' name_va=0x1478d7a70"
+   },
+   {
+    "name": "enum_entry_27",
+    "ok": true,
+    "detail": "value=27 full_name='EBCS_SearchModeInteractPointID::FamRoomDocuments' name_va=0x1478d7aa8"
+   },
+   {
+    "name": "enum_entry_28",
+    "ok": true,
+    "detail": "value=28 full_name='EBCS_SearchModeInteractPointID::RabbitFamRoomChair' name_va=0x1478d7ae0"
+   },
+   {
+    "name": "enum_entry_29",
+    "ok": true,
+    "detail": "value=29 full_name='EBCS_SearchModeInteractPointID::FamRoomMemo' name_va=0x1478d7b50"
+   },
+   {
+    "name": "enum_entry_30",
+    "ok": true,
+    "detail": "value=30 full_name='EBCS_SearchModeInteractPointID::RabbitArmorStool' name_va=0x1478d7b80"
+   },
+   {
+    "name": "enum_entry_31",
+    "ok": true,
+    "detail": "value=31 full_name='EBCS_SearchModeInteractPointID::BarPainting' name_va=0x1478d7bc0"
+   },
+   {
+    "name": "enum_entry_32",
+    "ok": true,
+    "detail": "value=32 full_name='EBCS_SearchModeInteractPointID::FamRoomPainting' name_va=0x1478d7bf0"
+   },
+   {
+    "name": "enum_entry_33",
+    "ok": true,
+    "detail": "value=33 full_name='EBCS_SearchModeInteractPointID::ToiletPaintingDoorSide' name_va=0x1478d7c20"
+   },
+   {
+    "name": "enum_getter_static_entry",
+    "va": "0x144d05340",
+    "expected_hex": "4883ec2880f90175",
+    "actual_hex": "4883ec2880f90175",
+    "ok": true,
+    "note": "EBCS_SearchModeInteractPointID static getter"
+   },
+   {
+    "name": "enum_getter_singleton_entry",
+    "va": "0x144d10460",
+    "expected_hex": "4883ec28488b0585d6de034885c075",
+    "actual_hex": "4883ec28488b0585d6de034885c075",
+    "ok": true,
+    "note": "singleton getter wrapper"
+   },
+   {
+    "name": "enum_getter_singleton_global",
+    "ok": true,
+    "detail": "mov target=0x148afdaf0 expected 0x148afdaf0"
+   },
+   {
+    "name": "reflection_LevelIndex",
+    "ok": true,
+    "detail": "name_ptr@0x1478efc48->0x1471058f0('LevelIndex'); offset_qword@0x1478efc78=0x280001 -> +0x28"
+   },
+   {
+    "name": "reflection_Rounds",
+    "ok": true,
+    "detail": "name_ptr@0x1478efcc0->0x1478f0a88('Rounds'); offset_qword@0x1478efcf0=0x300001 -> +0x30"
+   },
+   {
+    "name": "reflection_ChallengeSkipOptions",
+    "ok": true,
+    "detail": "name_ptr@0x1478efd50->0x1478f0ae0('ChallengeSkipOptions'); offset_qword@0x1478efd80=0x400001 -> +0x40"
+   },
+   {
+    "name": "reflection_RerollCostBase",
+    "ok": true,
+    "detail": "name_ptr@0x1478efd88->0x1478f0b70('RerollCostBase'); offset_qword@0x1478efdb8=0x500001 -> +0x50"
+   },
+   {
+    "name": "reflection_VictoryCoinMultiplier",
+    "ok": true,
+    "detail": "name_ptr@0x1478efdc0->0x1478f0bd8('VictoryCoinMultiplier'); offset_qword@0x1478efdf0=0x540001 -> +0x54"
+   },
+   {
+    "name": "reflection_SoulDropCount",
+    "ok": true,
+    "detail": "name_ptr@0x1478efdf8->0x1478f0c58('SoulDropCount'); offset_qword@0x1478efe28=0x580001 -> +0x58"
+   },
+   {
+    "name": "reflection_UniqueSoulDrawRate",
+    "ok": true,
+    "detail": "name_ptr@0x1478efe50->0x1478f0c68('UniqueSoulDrawRate'); offset_qword@0x1478efe80=0x5c0001 -> +0x5c"
+   },
+   {
+    "name": "reflection_SoulSpotCandidates",
+    "ok": true,
+    "detail": "name_ptr@0x1478eff78->0x1478f0c80('SoulSpotCandidates'); offset_qword@0x1478effa8=0x600001 -> +0x60"
+   },
+   {
+    "name": "cdo_ctor_extent_hash",
+    "ok": true,
+    "detail": "0x144de6870..0x144de6ab0 size=0x240 sha256=656a7c44aa4f66874383a7be18c6f2937c863d18f9c7331d0f5ec60b4e18ddce"
+   },
+   {
+    "name": "cdo_ctor_entry",
+    "va": "0x144de6870",
+    "expected_hex": "48895c241048896c2418488974242057415641574883ec40",
+    "actual_hex": "48895c241048896c2418488974242057415641574883ec40",
+    "ok": true,
+    "note": "BCS_GameLevelDataAsset CDO constructor entry"
+   },
+   {
+    "name": "cdo_ctor_vtable_store",
+    "va": "0x144de68c4",
+    "expected_hex": "488d0525ceb102488903",
+    "actual_hex": "488d0525ceb102488903",
+    "ok": true,
+    "note": "lea rax,[rip+0x2b1ce25] -> 0x1479036f0; mov [rbx],rax"
+   },
+   {
+    "name": "cdo_ctor_vtable_target",
+    "ok": true,
+    "detail": "vtable target=0x1479036f0 expected 0x1479036f0"
+   },
+   {
+    "name": "cdo_class_name",
+    "ok": true,
+    "detail": "UTF-16 at 0x1479039b0='BCS_GameLevelDataAsset'"
+   },
+   {
+    "name": "cdo_level_index_default",
+    "va": "0x144de689d",
+    "expected_hex": "c7432801000000",
+    "actual_hex": "c7432801000000",
+    "ok": true,
+    "note": "mov dword [rbx+0x28],1 (LevelIndex default)",
+    "decoded_disp": "0x28",
+    "decoded_imm_u32": 1
+   },
+   {
+    "name": "cdo_reroll_cost_default",
+    "va": "0x144de68a8",
+    "expected_hex": "c743500a000000",
+    "actual_hex": "c743500a000000",
+    "ok": true,
+    "note": "mov dword [rbx+0x50],10 (RerollCostBase default)",
+    "decoded_disp": "0x50",
+    "decoded_imm_u32": 10
+   },
+   {
+    "name": "cdo_victory_coin_multiplier_default",
+    "va": "0x144de68b6",
+    "expected_hex": "c7435402000000",
+    "actual_hex": "c7435402000000",
+    "ok": true,
+    "note": "mov dword [rbx+0x54],2 (VictoryCoinMultiplier default)",
+    "decoded_disp": "0x54",
+    "decoded_imm_u32": 2
+   },
+   {
+    "name": "cdo_soul_drop_count_default",
+    "va": "0x144de68bd",
+    "expected_hex": "c7435803000000",
+    "actual_hex": "c7435803000000",
+    "ok": true,
+    "note": "mov dword [rbx+0x58],3 (SoulDropCount default)",
+    "decoded_disp": "0x58",
+    "decoded_imm_u32": 3
+   },
+   {
+    "name": "cdo_unique_soul_draw_rate_default",
+    "va": "0x144de693a",
+    "expected_hex": "c7435c50000000",
+    "actual_hex": "c7435c50000000",
+    "ok": true,
+    "note": "mov dword [rbx+0x5c],80 (UniqueSoulDrawRate default)",
+    "decoded_disp": "0x5c",
+    "decoded_imm_u32": 80
+   },
+   {
+    "name": "cdo_soul_spot_candidates_tarray_lea",
+    "va": "0x144de68a4",
+    "expected_hex": "488d7360",
+    "actual_hex": "488d7360",
+    "ok": true,
+    "note": "lea rsi,[rbx+0x60] -> TArray<uint8> SoulSpotCandidates"
+   },
+   {
+    "name": "cdo_soul_spot_candidates_default_bytes",
+    "va": "0x144de6a61",
+    "expected_hex": "c744246008070309",
+    "actual_hex": "c744246008070309",
+    "ok": true,
+    "note": "mov dword [rsp+0x60],0x09030708 -> bytes 08 07 03 09",
+    "decoded_disp": "0x60",
+    "decoded_imm_u32": 151193352
+   },
+   {
+    "name": "cdo_soul_spot_candidates_order",
+    "ok": true,
+    "detail": "little-endian immediate bytes=[8, 7, 3, 9]"
+   },
+   {
+    "name": "cdo_soul_spot_candidates_count_edi",
+    "va": "0x144de6a49",
+    "expected_hex": "bf04000000",
+    "actual_hex": "bf04000000",
+    "ok": true,
+    "note": "mov edi,4 (TArray count written below)"
+   },
+   {
+    "name": "cdo_soul_spot_candidates_count_store",
+    "va": "0x144de6a77",
+    "expected_hex": "897e08",
+    "actual_hex": "897e08",
+    "ok": true,
+    "note": "mov dword [rsi+8],edi -> +0x68 count = 4"
+   },
+   {
+    "name": "cdo_soul_spot_candidates_memcpy_call",
+    "va": "0x144de6a7f",
+    "expected_hex": "e89c6a37fc",
+    "actual_hex": "e89c6a37fc",
+    "ok": true,
+    "note": "call 0x14115d520 (array storage helper)"
+   },
+   {
+    "name": "cdo_soul_spot_candidates_copy_call",
+    "va": "0x144de6a8f",
+    "expected_hex": "e8a1fa9e01",
+    "actual_hex": "e8a1fa9e01",
+    "ok": true,
+    "note": "call 0x1467d6535 (memcpy of 4 bytes)"
+   },
+   {
+    "name": "cdo_soul_spot_candidates_copy_target",
+    "ok": true,
+    "detail": "call target=0x1467d6535 expected 0x1467d6535"
+   },
+   {
+    "name": "get_level_data_extent_hash",
+    "ok": true,
+    "detail": "sha256=3231489b3237979f0d98a74e2f5f387bc7a57a21a79be8d7178f28e9ddbed384"
+   },
+   {
+    "name": "get_level_data_entry",
+    "va": "0x144e0aec0",
+    "expected_hex": "4883ec284c8b81d00200004d85c0",
+    "actual_hex": "4883ec284c8b81d00200004d85c0",
+    "ok": true,
+    "note": "sub rsp,0x28; mov r8,[rcx+0x2d0]; test r8,r8"
+   },
+   {
+    "name": "get_level_data_progress_table_ptr",
+    "va": "0x144e0aec4",
+    "expected_hex": "4c8b81d0020000",
+    "actual_hex": "4c8b81d0020000",
+    "ok": true,
+    "note": "mov r8,[rcx+0x2d0] (progress -> GameLevelDatas)"
+   },
+   {
+    "name": "get_level_data_one_based_index",
+    "va": "0x144e0aed4",
+    "expected_hex": "8d42ff",
+    "actual_hex": "8d42ff",
+    "ok": true,
+    "note": "lea eax,[rdx-1] (1-based level index)"
+   },
+   {
+    "name": "get_level_data_count_check",
+    "va": "0x144e0aedf",
+    "expected_hex": "413b8020010000",
+    "actual_hex": "413b8020010000",
+    "ok": true,
+    "note": "cmp eax,[r8+0x120] (GameLevelDatas count)"
+   },
+   {
+    "name": "get_level_data_index_stride",
+    "va": "0x144e0aef8",
+    "expected_hex": "488d0c80",
+    "actual_hex": "488d0c80",
+    "ok": true,
+    "note": "lea rcx,[rax+rax*4]"
+   },
+   {
+    "name": "get_level_data_data_ptr",
+    "va": "0x144e0aefc",
+    "expected_hex": "498b8018010000",
+    "actual_hex": "498b8018010000",
+    "ok": true,
+    "note": "mov rax,[r8+0x118] (GameLevelDatas data ptr)"
+   },
+   {
+    "name": "get_level_data_element_stride",
+    "va": "0x144e0af03",
+    "expected_hex": "488d3cc8",
+    "actual_hex": "488d3cc8",
+    "ok": true,
+    "note": "lea rdi,[rax+rcx*8] -> stride 0x28 = 5*8"
+   },
+   {
+    "name": "get_level_data_softptr_resolve_call",
+    "va": "0x144e0af0a",
+    "expected_hex": "e8a1366afc",
+    "actual_hex": "e8a1366afc",
+    "ok": true,
+    "note": "call 0x1414ae5b0 (soft object ptr resolve)"
+   },
+   {
+    "name": "get_level_data_class_check_call",
+    "va": "0x144e0af3d",
+    "expected_hex": "e8ae11f0ff",
+    "actual_hex": "e8ae11f0ff",
+    "ok": true,
+    "note": "call 0x144d0c0f0 (class check)"
+   },
+   {
+    "name": "get_level_data_class_check_target",
+    "ok": true,
+    "detail": "call target=0x144d0c0f0 expected 0x144d0c0f0"
+   },
+   {
+    "name": "get_level_data_null_return",
+    "va": "0x144e0af74",
+    "expected_hex": "33c04883c428c3",
+    "actual_hex": "33c04883c428c3",
+    "ok": true,
+    "note": "xor eax,eax; add rsp,0x28; ret (shared failure path)"
+   },
+   {
+    "name": "progress_null_branch",
+    "ok": true,
+    "detail": "jcc at 0x144e0aece -> 0x144e0af74 expected 0x144e0af74"
+   },
+   {
+    "name": "index_below_one_branch",
+    "ok": true,
+    "detail": "jcc at 0x144e0aed9 -> 0x144e0af74 expected 0x144e0af74"
+   },
+   {
+    "name": "index_above_count_branch",
+    "ok": true,
+    "detail": "jcc at 0x144e0aee6 -> 0x144e0af74 expected 0x144e0af74"
+   },
+   {
+    "name": "draw_get_level_data_call",
+    "va": "0x144e2c57b",
+    "expected_hex": "e840e9fdff",
+    "actual_hex": "e840e9fdff",
+    "ok": true,
+    "note": "call 0x144e0aec0 (GetLevelData) with level index from [rsp+0x34]"
+   },
+   {
+    "name": "draw_get_level_data_target",
+    "ok": true,
+    "detail": "call target=0x144e0aec0 expected 0x144e0aec0"
+   },
+   {
+    "name": "draw_soul_spot_candidates_ptr",
+    "va": "0x144e2c5a6",
+    "expected_hex": "488b7860",
+    "actual_hex": "488b7860",
+    "ok": true,
+    "note": "mov rdi,[rax+0x60] -> SoulSpotCandidates TArray data ptr"
+   },
+   {
+    "name": "draw_soul_spot_candidates_count",
+    "va": "0x144e2c5ad",
+    "expected_hex": "4c637868",
+    "actual_hex": "4c637868",
+    "ok": true,
+    "note": "movsxd r15,[rax+0x68] -> SoulSpotCandidates TArray count"
+   },
+   {
+    "name": "draw_soul_drop_count_compare",
+    "va": "0x144e2c717",
+    "expected_hex": "45395558",
+    "actual_hex": "45395558",
+    "ok": true,
+    "note": "cmp [r13+0x58],r10d (SoulDropCount vs filtered candidate count)"
+   },
+   {
+    "name": "draw_soul_drop_count_clamp",
+    "va": "0x144e2c727",
+    "expected_hex": "450f4c5558",
+    "actual_hex": "450f4c5558",
+    "ok": true,
+    "note": "cmovl r10d,[r13+0x58] (limit = min(filtered_count, SoulDropCount))"
+   },
+   {
+    "name": "draw_unique_rate_compare",
+    "va": "0x144e2c74e",
+    "expected_hex": "41394d5c",
+    "actual_hex": "41394d5c",
+    "ok": true,
+    "note": "cmp [r13+0x5c],ecx with ecx=100 (UniqueSoulDrawRate)"
+   },
+   {
+    "name": "draw_unique_rate_clamp",
+    "va": "0x144e2c75b",
+    "expected_hex": "410f4c4d5c",
+    "actual_hex": "410f4c4d5c",
+    "ok": true,
+    "note": "cmovl ecx,[r13+0x5c] (weight_cap = min(100, max(0, rate)))"
+   },
+   {
+    "name": "cooked_game_levels_sha256",
+    "ok": true,
+    "detail": "analysis/gameplay/extracted/data/game_levels.json size=31339 sha256=d832d43a6ab688ceb538ecfe373c031c0de91a09dcf0be8ca9e6f120937bb705"
+   },
+   {
+    "name": "cooked_game_levels_count",
+    "ok": true,
+    "detail": "assetCount=5 len=5"
+   },
+   {
+    "name": "cooked_level_1_identity",
+    "ok": true,
+    "detail": "name='DA_GameLevel_01' class='BCS_GameLevelDataAsset'"
+   },
+   {
+    "name": "cooked_level_1_draw_fields_omitted",
+    "ok": true,
+    "detail": "present=[] missing=['SoulDropCount', 'UniqueSoulDrawRate', 'SoulSpotCandidates']"
+   },
+   {
+    "name": "cooked_level_1_level_index",
+    "ok": true,
+    "detail": "serialized=False effective=1"
+   },
+   {
+    "name": "cooked_level_2_identity",
+    "ok": true,
+    "detail": "name='DA_GameLevel_02' class='BCS_GameLevelDataAsset'"
+   },
+   {
+    "name": "cooked_level_2_draw_fields_omitted",
+    "ok": true,
+    "detail": "present=[] missing=['SoulDropCount', 'UniqueSoulDrawRate', 'SoulSpotCandidates']"
+   },
+   {
+    "name": "cooked_level_2_level_index",
+    "ok": true,
+    "detail": "serialized=True effective=2"
+   },
+   {
+    "name": "cooked_level_3_identity",
+    "ok": true,
+    "detail": "name='DA_GameLevel_03' class='BCS_GameLevelDataAsset'"
+   },
+   {
+    "name": "cooked_level_3_draw_fields_omitted",
+    "ok": true,
+    "detail": "present=[] missing=['SoulDropCount', 'UniqueSoulDrawRate', 'SoulSpotCandidates']"
+   },
+   {
+    "name": "cooked_level_3_level_index",
+    "ok": true,
+    "detail": "serialized=True effective=3"
+   },
+   {
+    "name": "cooked_level_4_identity",
+    "ok": true,
+    "detail": "name='DA_GameLevel_04' class='BCS_GameLevelDataAsset'"
+   },
+   {
+    "name": "cooked_level_4_draw_fields_omitted",
+    "ok": true,
+    "detail": "present=[] missing=['SoulDropCount', 'UniqueSoulDrawRate', 'SoulSpotCandidates']"
+   },
+   {
+    "name": "cooked_level_4_level_index",
+    "ok": true,
+    "detail": "serialized=True effective=4"
+   },
+   {
+    "name": "cooked_level_5_identity",
+    "ok": true,
+    "detail": "name='DA_GameLevel_05' class='BCS_GameLevelDataAsset'"
+   },
+   {
+    "name": "cooked_level_5_draw_fields_omitted",
+    "ok": true,
+    "detail": "present=[] missing=['SoulDropCount', 'UniqueSoulDrawRate', 'SoulSpotCandidates']"
+   },
+   {
+    "name": "cooked_level_5_level_index",
+    "ok": true,
+    "detail": "serialized=True effective=5"
+   },
+   {
+    "name": "cooked_search_mode_sha256",
+    "ok": true,
+    "detail": "analysis/gameplay/search_mode.json size=1358834 sha256=c01d12ea01316188477fbea66c5810819da440b4541fcd19596ee76ff21af7a6"
+   },
+   {
+    "name": "catalog_interact_point_asset_count",
+    "ok": true,
+    "detail": "interact_points=14"
+   },
+   {
+    "name": "catalog_map_actor_count",
+    "ok": true,
+    "detail": "actors=30"
+   },
+   {
+    "name": "catalog_map_actors_with_spot_count",
+    "ok": true,
+    "detail": "actors_with_spot=29"
+   },
+   {
+    "name": "enum_spot_short_mapped_count",
+    "ok": true,
+    "detail": "mapped=29 expected=29"
+   },
+   {
+    "name": "enum_interact_point_asset_count",
+    "ok": true,
+    "detail": "assets=14 expected=14"
+   },
+   {
+    "name": "enum_spot_short_unmapped_nonzero_values",
+    "ok": true,
+    "detail": "no_spot_values=[0, 1, 27, 29, 33] expected=[0, 1, 27, 29, 33]"
+   },
+   {
+    "name": "placement_mapping_8",
+    "ok": true,
+    "detail": "8->PaintingLeft->PaintingLeft"
+   },
+   {
+    "name": "placement_mapping_7",
+    "ok": true,
+    "detail": "7->PaintingRight->PaintingRight"
+   },
+   {
+    "name": "placement_mapping_3",
+    "ok": true,
+    "detail": "3->Gramophone->Gramophone"
+   },
+   {
+    "name": "placement_mapping_9",
+    "ok": true,
+    "detail": "9->Armor->Armor"
+   },
+   {
+    "name": "placement_mapping_12",
+    "ok": true,
+    "detail": "12->ToiletMirror->ToiletMirror"
+   },
+   {
+    "name": "placement_mapping_6",
+    "ok": true,
+    "detail": "6->WallMirror->WallMirror"
+   }
+  ]
+ },
+ "counts": {
+  "enum_values": 34,
+  "enum_with_spot_short": 29,
+  "interact_point_assets": 14,
+  "map_actors_with_spot": 29,
+  "cooked_game_levels": 5,
+  "reflection_properties_checked": 8,
+  "static_anchors": 122
+ },
+ "recovered_level_data": {
+  "asset_class": "BCS_GameLevelDataAsset",
+  "field_offsets": {
+   "LevelIndex": 40,
+   "SoulDropCount": 88,
+   "UniqueSoulDrawRate": 92,
+   "SoulSpotCandidates_ptr": 96,
+   "SoulSpotCandidates_count": 104
+  },
+  "cdo_defaults": {
+   "SoulDropCount": 3,
+   "UniqueSoulDrawRate": 80,
+   "SoulSpotCandidates": [
+    8,
+    7,
+    3,
+    9
+   ]
+  },
+  "effective_per_cooked_level": [
+   {
+    "level_index": 1,
+    "asset_name": "DA_GameLevel_01",
+    "soul_drop_count": 3,
+    "unique_soul_draw_rate": 80,
+    "soul_spot_candidates": [
+     8,
+     7,
+     3,
+     9
+    ]
+   },
+   {
+    "level_index": 2,
+    "asset_name": "DA_GameLevel_02",
+    "soul_drop_count": 3,
+    "unique_soul_draw_rate": 80,
+    "soul_spot_candidates": [
+     8,
+     7,
+     3,
+     9
+    ]
+   },
+   {
+    "level_index": 3,
+    "asset_name": "DA_GameLevel_03",
+    "soul_drop_count": 3,
+    "unique_soul_draw_rate": 80,
+    "soul_spot_candidates": [
+     8,
+     7,
+     3,
+     9
+    ]
+   },
+   {
+    "level_index": 4,
+    "asset_name": "DA_GameLevel_04",
+    "soul_drop_count": 3,
+    "unique_soul_draw_rate": 80,
+    "soul_spot_candidates": [
+     8,
+     7,
+     3,
+     9
+    ]
+   },
+   {
+    "level_index": 5,
+    "asset_name": "DA_GameLevel_05",
+    "soul_drop_count": 3,
+    "unique_soul_draw_rate": 80,
+    "soul_spot_candidates": [
+     8,
+     7,
+     3,
+     9
+    ]
+   }
+  ],
+  "get_level_data": {
+   "va": "0x144e0aec0",
+   "end_va": "0x144e0af7b",
+   "size": 187,
+   "sha256": "3231489b3237979f0d98a74e2f5f387bc7a57a21a79be8d7178f28e9ddbed384",
+   "progress_table_ptr_offset": "0x2d0",
+   "game_level_datas_ptr_offset": "0x118",
+   "game_level_datas_count_offset": "0x120",
+   "entry_stride": "0x28",
+   "index_base": 1,
+   "failure_va": "0x144e0af74",
+   "semantics": "level_index=1..count indexes GameLevelDatas[level_index-1] (stride 0x28), resolves soft object via 0x1414ae5b0, validates class via 0x144d0c0f0; null/out-of-range/unresolved/mismatch all return nullptr (0x144e0af74: xor eax,eax; add rsp,0x28; ret)"
+  }
+ },
+ "cdo_constructor": {
+  "va": "0x144de6870",
+  "end_va": "0x144de6ab0",
+  "size": 576,
+  "sha256": "656a7c44aa4f66874383a7be18c6f2937c863d18f9c7331d0f5ec60b4e18ddce",
+  "vtable_va": "0x1479036f0",
+  "class_name": "BCS_GameLevelDataAsset",
+  "offsets": {
+   "LevelIndex": 40,
+   "RerollCostBase": 80,
+   "VictoryCoinMultiplier": 84,
+   "SoulDropCount": 88,
+   "UniqueSoulDrawRate": 92,
+   "SoulSpotCandidates": 96
+  },
+  "defaults": {
+   "LevelIndex": 1,
+   "RerollCostBase": 10,
+   "VictoryCoinMultiplier": 2,
+   "SoulDropCount": 3,
+   "UniqueSoulDrawRate": 80,
+   "SoulSpotCandidates": [
+    8,
+    7,
+    3,
+    9
+   ]
+  }
+ },
+ "reflection_properties": [
+  {
+   "name": "LevelIndex",
+   "name_ptr_slot_va": "0x1478efc48",
+   "name_string_va": "0x1471058f0",
+   "offset_qword_va": "0x1478efc78",
+   "offset_qword": "0x280001",
+   "offset": "0x28",
+   "offset_int": 40
+  },
+  {
+   "name": "Rounds",
+   "name_ptr_slot_va": "0x1478efcc0",
+   "name_string_va": "0x1478f0a88",
+   "offset_qword_va": "0x1478efcf0",
+   "offset_qword": "0x300001",
+   "offset": "0x30",
+   "offset_int": 48
+  },
+  {
+   "name": "ChallengeSkipOptions",
+   "name_ptr_slot_va": "0x1478efd50",
+   "name_string_va": "0x1478f0ae0",
+   "offset_qword_va": "0x1478efd80",
+   "offset_qword": "0x400001",
+   "offset": "0x40",
+   "offset_int": 64
+  },
+  {
+   "name": "RerollCostBase",
+   "name_ptr_slot_va": "0x1478efd88",
+   "name_string_va": "0x1478f0b70",
+   "offset_qword_va": "0x1478efdb8",
+   "offset_qword": "0x500001",
+   "offset": "0x50",
+   "offset_int": 80
+  },
+  {
+   "name": "VictoryCoinMultiplier",
+   "name_ptr_slot_va": "0x1478efdc0",
+   "name_string_va": "0x1478f0bd8",
+   "offset_qword_va": "0x1478efdf0",
+   "offset_qword": "0x540001",
+   "offset": "0x54",
+   "offset_int": 84
+  },
+  {
+   "name": "SoulDropCount",
+   "name_ptr_slot_va": "0x1478efdf8",
+   "name_string_va": "0x1478f0c58",
+   "offset_qword_va": "0x1478efe28",
+   "offset_qword": "0x580001",
+   "offset": "0x58",
+   "offset_int": 88
+  },
+  {
+   "name": "UniqueSoulDrawRate",
+   "name_ptr_slot_va": "0x1478efe50",
+   "name_string_va": "0x1478f0c68",
+   "offset_qword_va": "0x1478efe80",
+   "offset_qword": "0x5c0001",
+   "offset": "0x5c",
+   "offset_int": 92
+  },
+  {
+   "name": "SoulSpotCandidates",
+   "name_ptr_slot_va": "0x1478eff78",
+   "name_string_va": "0x1478f0c80",
+   "offset_qword_va": "0x1478effa8",
+   "offset_qword": "0x600001",
+   "offset": "0x60",
+   "offset_int": 96
+  }
+ ],
+ "draw_field_reads": [
+  {
+   "name": "draw_get_level_data_call",
+   "va": "0x144e2c57b",
+   "bytes": "e840e9fdff",
+   "field_offset": null,
+   "note": "call 0x144e0aec0 (GetLevelData) with level index from [rsp+0x34]",
+   "call_target_va": "0x144e0aec0"
+  },
+  {
+   "name": "draw_soul_spot_candidates_ptr",
+   "va": "0x144e2c5a6",
+   "bytes": "488b7860",
+   "field_offset": "+0x60",
+   "note": "mov rdi,[rax+0x60] -> SoulSpotCandidates TArray data ptr"
+  },
+  {
+   "name": "draw_soul_spot_candidates_count",
+   "va": "0x144e2c5ad",
+   "bytes": "4c637868",
+   "field_offset": "+0x68",
+   "note": "movsxd r15,[rax+0x68] -> SoulSpotCandidates TArray count"
+  },
+  {
+   "name": "draw_soul_drop_count_compare",
+   "va": "0x144e2c717",
+   "bytes": "45395558",
+   "field_offset": "+0x58",
+   "note": "cmp [r13+0x58],r10d (SoulDropCount vs filtered candidate count)"
+  },
+  {
+   "name": "draw_soul_drop_count_clamp",
+   "va": "0x144e2c727",
+   "bytes": "450f4c5558",
+   "field_offset": "+0x58",
+   "note": "cmovl r10d,[r13+0x58] (limit = min(filtered_count, SoulDropCount))"
+  },
+  {
+   "name": "draw_unique_rate_compare",
+   "va": "0x144e2c74e",
+   "bytes": "41394d5c",
+   "field_offset": "+0x5c",
+   "note": "cmp [r13+0x5c],ecx with ecx=100 (UniqueSoulDrawRate)"
+  },
+  {
+   "name": "draw_unique_rate_clamp",
+   "va": "0x144e2c75b",
+   "bytes": "410f4c4d5c",
+   "field_offset": "+0x5c",
+   "note": "cmovl ecx,[r13+0x5c] (weight_cap = min(100, max(0, rate)))"
+  }
+ ],
+ "enum_table": {
+  "enum_name": "EBCS_SearchModeInteractPointID",
+  "descriptor_base_va": "0x14874b418",
+  "descriptor_registration_func_ptr": "0x144cc25a0",
+  "descriptor_name_cstr_va": "0x1478d7d88",
+  "descriptor_name_utf16_va": "0x1478d7e38",
+  "descriptor_array_field_va": "0x14874b438",
+  "descriptor_name_len_field_raw": 69,
+  "descriptor_count_field_va": "0x14874b444",
+  "descriptor_count_field_raw": "0x02000022",
+  "descriptor_extra_field_raw": 4,
+  "count": 34,
+  "array_va": "0x1478d6e30",
+  "array_record_size": 16,
+  "static_getter_va": "0x144d05340",
+  "singleton_getter_va": "0x144d10460",
+  "singleton_global_va": "0x148afdaf0",
+  "entries": [
+   {
+    "value": 0,
+    "name": "None",
+    "full_name": "EBCS_SearchModeInteractPointID::None",
+    "name_string_va": "0x1478d73b0",
+    "spot_short": null,
+    "spot_short_source": null,
+    "has_map_actor": false,
+    "has_interact_point_asset": false,
+    "interact_point_asset": null
+   },
+   {
+    "value": 1,
+    "name": "BarEntrance",
+    "full_name": "EBCS_SearchModeInteractPointID::BarEntrance",
+    "name_string_va": "0x1478d7430",
+    "spot_short": null,
+    "spot_short_source": null,
+    "has_map_actor": false,
+    "has_interact_point_asset": false,
+    "interact_point_asset": null
+   },
+   {
+    "value": 2,
+    "name": "BackRoomDoor",
+    "full_name": "EBCS_SearchModeInteractPointID::BackRoomDoor",
+    "name_string_va": "0x1478d7488",
+    "spot_short": "BackRoomDoor",
+    "spot_short_source": "map_actor",
+    "has_map_actor": true,
+    "has_interact_point_asset": true,
+    "interact_point_asset": "/Game/Bacchus/Gameplay/MainGame/InteractPoint/DA_InteractPoint_BackRoomDoor"
+   },
+   {
+    "value": 3,
+    "name": "Gramophone",
+    "full_name": "EBCS_SearchModeInteractPointID::Gramophone",
+    "name_string_va": "0x1478d7508",
+    "spot_short": "Gramophone",
+    "spot_short_source": "map_actor",
+    "has_map_actor": true,
+    "has_interact_point_asset": false,
+    "interact_point_asset": null
+   },
+   {
+    "value": 4,
+    "name": "GramophoneBox",
+    "full_name": "EBCS_SearchModeInteractPointID::GramophoneBox",
+    "name_string_va": "0x1478d7538",
+    "spot_short": "GramophoneBox",
+    "spot_short_source": "map_actor",
+    "has_map_actor": true,
+    "has_interact_point_asset": false,
+    "interact_point_asset": null
+   },
+   {
+    "value": 5,
+    "name": "BookPile",
+    "full_name": "EBCS_SearchModeInteractPointID::BookPile",
+    "name_string_va": "0x1478d75a0",
+    "spot_short": "BookPile",
+    "spot_short_source": "map_actor",
+    "has_map_actor": true,
+    "has_interact_point_asset": true,
+    "interact_point_asset": "/Game/Bacchus/Gameplay/MainGame/InteractPoint/DA_InteractPoint_BookPile"
+   },
+   {
+    "value": 6,
+    "name": "WallMirror",
+    "full_name": "EBCS_SearchModeInteractPointID::WallMirror",
+    "name_string_va": "0x1478d75d0",
+    "spot_short": "WallMirror",
+    "spot_short_source": "map_actor",
+    "has_map_actor": true,
+    "has_interact_point_asset": false,
+    "interact_point_asset": null
+   },
+   {
+    "value": 7,
+    "name": "PaintingRight",
+    "full_name": "EBCS_SearchModeInteractPointID::PaintingRight",
+    "name_string_va": "0x1478d7600",
+    "spot_short": "PaintingRight",
+    "spot_short_source": "map_actor",
+    "has_map_actor": true,
+    "has_interact_point_asset": false,
+    "interact_point_asset": null
+   },
+   {
+    "value": 8,
+    "name": "PaintingLeft",
+    "full_name": "EBCS_SearchModeInteractPointID::PaintingLeft",
+    "name_string_va": "0x1478d7630",
+    "spot_short": "PaintingLeft",
+    "spot_short_source": "map_actor",
+    "has_map_actor": true,
+    "has_interact_point_asset": false,
+    "interact_point_asset": null
+   },
+   {
+    "value": 9,
+    "name": "Armor",
+    "full_name": "EBCS_SearchModeInteractPointID::Armor",
+    "name_string_va": "0x1478d7660",
+    "spot_short": "Armor",
+    "spot_short_source": "map_actor",
+    "has_map_actor": true,
+    "has_interact_point_asset": false,
+    "interact_point_asset": null
+   },
+   {
+    "value": 10,
+    "name": "CounterShelf",
+    "full_name": "EBCS_SearchModeInteractPointID::CounterShelf",
+    "name_string_va": "0x1478d7688",
+    "spot_short": "CounterShelf",
+    "spot_short_source": "map_actor",
+    "has_map_actor": true,
+    "has_interact_point_asset": false,
+    "interact_point_asset": null
+   },
+   {
+    "value": 11,
+    "name": "FamWallet",
+    "full_name": "EBCS_SearchModeInteractPointID::FamWallet",
+    "name_string_va": "0x1478d76b8",
+    "spot_short": "FamWallet",
+    "spot_short_source": "map_actor",
+    "has_map_actor": true,
+    "has_interact_point_asset": false,
+    "interact_point_asset": null
+   },
+   {
+    "value": 12,
+    "name": "ToiletMirror",
+    "full_name": "EBCS_SearchModeInteractPointID::ToiletMirror",
+    "name_string_va": "0x1478d76e8",
+    "spot_short": "ToiletMirror",
+    "spot_short_source": "map_actor",
+    "has_map_actor": true,
+    "has_interact_point_asset": false,
+    "interact_point_asset": null
+   },
+   {
+    "value": 13,
+    "name": "Stool",
+    "full_name": "EBCS_SearchModeInteractPointID::Stool",
+    "name_string_va": "0x1478d7718",
+    "spot_short": "Stool",
+    "spot_short_source": "map_actor",
+    "has_map_actor": true,
+    "has_interact_point_asset": true,
+    "interact_point_asset": "/Game/Bacchus/Gameplay/MainGame/InteractPoint/DA_InteractPoint_Stool"
+   },
+   {
+    "value": 14,
+    "name": "DoorToToilet",
+    "full_name": "EBCS_SearchModeInteractPointID::DoorToToilet",
+    "name_string_va": "0x1478d7740",
+    "spot_short": "DoorToToilet",
+    "spot_short_source": "map_actor",
+    "has_map_actor": true,
+    "has_interact_point_asset": true,
+    "interact_point_asset": "/Game/Bacchus/Gameplay/MainGame/InteractPoint/DA_InteractPoint_DoorToToilet"
+   },
+   {
+    "value": 15,
+    "name": "DoorToBar",
+    "full_name": "EBCS_SearchModeInteractPointID::DoorToBar",
+    "name_string_va": "0x1478d7770",
+    "spot_short": "DoorToBar",
+    "spot_short_source": "map_actor",
+    "has_map_actor": true,
+    "has_interact_point_asset": true,
+    "interact_point_asset": "/Game/Bacchus/Gameplay/MainGame/InteractPoint/DA_InteractPoint_DoorToBar"
+   },
+   {
+    "value": 16,
+    "name": "KeyItemSpot00",
+    "full_name": "EBCS_SearchModeInteractPointID::KeyItemSpot00",
+    "name_string_va": "0x1478d77e0",
+    "spot_short": "KeyItemSpot00",
+    "spot_short_source": "map_actor",
+    "has_map_actor": true,
+    "has_interact_point_asset": true,
+    "interact_point_asset": "/Game/Bacchus/Gameplay/MainGame/InteractPoint/DA_InteractPoint_KeySilver"
+   },
+   {
+    "value": 17,
+    "name": "KeyItemSpot01",
+    "full_name": "EBCS_SearchModeInteractPointID::KeyItemSpot01",
+    "name_string_va": "0x1478d7810",
+    "spot_short": "KeyItemSpot01",
+    "spot_short_source": "map_actor",
+    "has_map_actor": true,
+    "has_interact_point_asset": true,
+    "interact_point_asset": "/Game/Bacchus/Gameplay/MainGame/InteractPoint/DA_InteractPoint_KeyGold"
+   },
+   {
+    "value": 18,
+    "name": "SpecialPoint00",
+    "full_name": "EBCS_SearchModeInteractPointID::SpecialPoint00",
+    "name_string_va": "0x1478d7848",
+    "spot_short": "SpecialPoint00",
+    "spot_short_source": "map_actor",
+    "has_map_actor": true,
+    "has_interact_point_asset": true,
+    "interact_point_asset": "/Game/Bacchus/Gameplay/MainGame/InteractPoint/DA_InteractPoint_KeyGoddessFragment"
+   },
+   {
+    "value": 19,
+    "name": "ToiletPainting",
+    "full_name": "EBCS_SearchModeInteractPointID::ToiletPainting",
+    "name_string_va": "0x1478d7878",
+    "spot_short": "ToiletPainting",
+    "spot_short_source": "map_actor",
+    "has_map_actor": true,
+    "has_interact_point_asset": true,
+    "interact_point_asset": "/Game/Bacchus/Gameplay/MainGame/InteractPoint/DA_InteractPoint_ToiletPainting"
+   },
+   {
+    "value": 20,
+    "name": "RabbitBarTable",
+    "full_name": "EBCS_SearchModeInteractPointID::RabbitBarTable",
+    "name_string_va": "0x1478d78a8",
+    "spot_short": "RabbitBarTable",
+    "spot_short_source": "map_actor",
+    "has_map_actor": true,
+    "has_interact_point_asset": false,
+    "interact_point_asset": null
+   },
+   {
+    "value": 21,
+    "name": "RabbitBox",
+    "full_name": "EBCS_SearchModeInteractPointID::RabbitBox",
+    "name_string_va": "0x1478d78e8",
+    "spot_short": "RabbitBox",
+    "spot_short_source": "map_actor",
+    "has_map_actor": true,
+    "has_interact_point_asset": false,
+    "interact_point_asset": null
+   },
+   {
+    "value": 22,
+    "name": "RabbitFamRoomSide",
+    "full_name": "EBCS_SearchModeInteractPointID::RabbitFamRoomSide",
+    "name_string_va": "0x1478d7918",
+    "spot_short": "RabbitFamRoomSide",
+    "spot_short_source": "map_actor",
+    "has_map_actor": true,
+    "has_interact_point_asset": false,
+    "interact_point_asset": null
+   },
+   {
+    "value": 23,
+    "name": "RabbitUnderFamTable",
+    "full_name": "EBCS_SearchModeInteractPointID::RabbitUnderFamTable",
+    "name_string_va": "0x1478d7950",
+    "spot_short": "RabbitUnderFamTable",
+    "spot_short_source": "map_actor",
+    "has_map_actor": true,
+    "has_interact_point_asset": false,
+    "interact_point_asset": null
+   },
+   {
+    "value": 24,
+    "name": "RabbitToilet",
+    "full_name": "EBCS_SearchModeInteractPointID::RabbitToilet",
+    "name_string_va": "0x1478d79c8",
+    "spot_short": "RabbitToilet",
+    "spot_short_source": "map_actor",
+    "has_map_actor": true,
+    "has_interact_point_asset": false,
+    "interact_point_asset": null
+   },
+   {
+    "value": 25,
+    "name": "RabbitTreasureBox",
+    "full_name": "EBCS_SearchModeInteractPointID::RabbitTreasureBox",
+    "name_string_va": "0x1478d79f8",
+    "spot_short": "RabbitTreasureBox",
+    "spot_short_source": "map_actor",
+    "has_map_actor": true,
+    "has_interact_point_asset": false,
+    "interact_point_asset": null
+   },
+   {
+    "value": 26,
+    "name": "FamRoomDoorInside",
+    "full_name": "EBCS_SearchModeInteractPointID::FamRoomDoorInside",
+    "name_string_va": "0x1478d7a70",
+    "spot_short": "FamRoomDoorInside",
+    "spot_short_source": "map_actor",
+    "has_map_actor": true,
+    "has_interact_point_asset": true,
+    "interact_point_asset": "/Game/Bacchus/Gameplay/MainGame/InteractPoint/DA_InteractPoint_FamRoomDoorInside"
+   },
+   {
+    "value": 27,
+    "name": "FamRoomDocuments",
+    "full_name": "EBCS_SearchModeInteractPointID::FamRoomDocuments",
+    "name_string_va": "0x1478d7aa8",
+    "spot_short": null,
+    "spot_short_source": null,
+    "has_map_actor": false,
+    "has_interact_point_asset": true,
+    "interact_point_asset": "/Game/Bacchus/Gameplay/MainGame/InteractPoint/DA_InteractPoint_FamRoomDocuments"
+   },
+   {
+    "value": 28,
+    "name": "RabbitFamRoomChair",
+    "full_name": "EBCS_SearchModeInteractPointID::RabbitFamRoomChair",
+    "name_string_va": "0x1478d7ae0",
+    "spot_short": "RabbitFamRoomChair",
+    "spot_short_source": "map_actor",
+    "has_map_actor": true,
+    "has_interact_point_asset": false,
+    "interact_point_asset": null
+   },
+   {
+    "value": 29,
+    "name": "FamRoomMemo",
+    "full_name": "EBCS_SearchModeInteractPointID::FamRoomMemo",
+    "name_string_va": "0x1478d7b50",
+    "spot_short": null,
+    "spot_short_source": null,
+    "has_map_actor": false,
+    "has_interact_point_asset": true,
+    "interact_point_asset": "/Game/Bacchus/Gameplay/MainGame/InteractPoint/DA_InteractPoint_FamRoomMemo"
+   },
+   {
+    "value": 30,
+    "name": "RabbitArmorStool",
+    "full_name": "EBCS_SearchModeInteractPointID::RabbitArmorStool",
+    "name_string_va": "0x1478d7b80",
+    "spot_short": "RabbitArmorStool",
+    "spot_short_source": "map_actor",
+    "has_map_actor": true,
+    "has_interact_point_asset": false,
+    "interact_point_asset": null
+   },
+   {
+    "value": 31,
+    "name": "BarPainting",
+    "full_name": "EBCS_SearchModeInteractPointID::BarPainting",
+    "name_string_va": "0x1478d7bc0",
+    "spot_short": "BarPainting",
+    "spot_short_source": "map_actor",
+    "has_map_actor": true,
+    "has_interact_point_asset": true,
+    "interact_point_asset": "/Game/Bacchus/Gameplay/MainGame/InteractPoint/DA_InteractPoint_BarPainting"
+   },
+   {
+    "value": 32,
+    "name": "FamRoomPainting",
+    "full_name": "EBCS_SearchModeInteractPointID::FamRoomPainting",
+    "name_string_va": "0x1478d7bf0",
+    "spot_short": "FamRoomPainting",
+    "spot_short_source": "map_actor",
+    "has_map_actor": true,
+    "has_interact_point_asset": true,
+    "interact_point_asset": "/Game/Bacchus/Gameplay/MainGame/InteractPoint/DA_InteractPoint_FamRoomPainting"
+   },
+   {
+    "value": 33,
+    "name": "ToiletPaintingDoorSide",
+    "full_name": "EBCS_SearchModeInteractPointID::ToiletPaintingDoorSide",
+    "name_string_va": "0x1478d7c20",
+    "spot_short": null,
+    "spot_short_source": null,
+    "has_map_actor": false,
+    "has_interact_point_asset": false,
+    "interact_point_asset": null
+   }
+  ]
+ },
+ "cooked_levels": {
+  "source_file": "analysis/gameplay/extracted/data/game_levels.json",
+  "sha256": "d832d43a6ab688ceb538ecfe373c031c0de91a09dcf0be8ca9e6f120937bb705",
+  "asset_count": 5,
+  "tracked_fields": [
+   "SoulDropCount",
+   "UniqueSoulDrawRate",
+   "SoulSpotCandidates"
+  ],
+  "fields_omitted_in_all_levels": true,
+  "levels": [
+   {
+    "asset_name": "DA_GameLevel_01",
+    "class_name": "BCS_GameLevelDataAsset",
+    "serialized_property_count": 5,
+    "serialized_properties": [
+     "AdvanceCondition",
+     "BattleBGMByAlcohol",
+     "FamSkillItems",
+     "Rounds",
+     "SearchBGM"
+    ],
+    "level_index_serialized": false,
+    "level_index": 1,
+    "draw_fields_present": [],
+    "draw_fields_omitted": [
+     "SoulDropCount",
+     "UniqueSoulDrawRate",
+     "SoulSpotCandidates"
+    ],
+    "effective_draw": {
+     "soul_drop_count": 3,
+     "unique_soul_draw_rate": 80,
+     "soul_spot_candidates": [
+      8,
+      7,
+      3,
+      9
+     ]
+    },
+    "effective_source": "CDO ctor 0x144de6870 defaults (all draw fields omitted)"
+   },
+   {
+    "asset_name": "DA_GameLevel_02",
+    "class_name": "BCS_GameLevelDataAsset",
+    "serialized_property_count": 10,
+    "serialized_properties": [
+     "AdvanceCondition",
+     "BattleBGMByAlcohol",
+     "FamSkillComboBaseChance",
+     "FamSkillCombos",
+     "FamSkillItems",
+     "LevelIndex",
+     "LevelLook",
+     "RerollCostBase",
+     "Rounds",
+     "SearchBGM"
+    ],
+    "level_index_serialized": true,
+    "level_index": 2,
+    "draw_fields_present": [],
+    "draw_fields_omitted": [
+     "SoulDropCount",
+     "UniqueSoulDrawRate",
+     "SoulSpotCandidates"
+    ],
+    "effective_draw": {
+     "soul_drop_count": 3,
+     "unique_soul_draw_rate": 80,
+     "soul_spot_candidates": [
+      8,
+      7,
+      3,
+      9
+     ]
+    },
+    "effective_source": "CDO ctor 0x144de6870 defaults (all draw fields omitted)"
+   },
+   {
+    "asset_name": "DA_GameLevel_03",
+    "class_name": "BCS_GameLevelDataAsset",
+    "serialized_property_count": 12,
+    "serialized_properties": [
+     "AdvanceCondition",
+     "BattleBGMByAlcohol",
+     "FamSkillComboBaseChance",
+     "FamSkillCombos",
+     "FamSkillItems",
+     "KeyItemsLostOnLevelStart",
+     "KeyItemsReturnedOnWin",
+     "LevelIndex",
+     "LevelLook",
+     "RerollCostBase",
+     "Rounds",
+     "SearchBGM"
+    ],
+    "level_index_serialized": true,
+    "level_index": 3,
+    "draw_fields_present": [],
+    "draw_fields_omitted": [
+     "SoulDropCount",
+     "UniqueSoulDrawRate",
+     "SoulSpotCandidates"
+    ],
+    "effective_draw": {
+     "soul_drop_count": 3,
+     "unique_soul_draw_rate": 80,
+     "soul_spot_candidates": [
+      8,
+      7,
+      3,
+      9
+     ]
+    },
+    "effective_source": "CDO ctor 0x144de6870 defaults (all draw fields omitted)"
+   },
+   {
+    "asset_name": "DA_GameLevel_04",
+    "class_name": "BCS_GameLevelDataAsset",
+    "serialized_property_count": 11,
+    "serialized_properties": [
+     "AdvanceCondition",
+     "BattleBGMByAlcohol",
+     "FamSkillComboBaseChance",
+     "FamSkillCombos",
+     "FamSkillItems",
+     "LevelIndex",
+     "LevelLook",
+     "RerollCostBase",
+     "Rounds",
+     "SearchBGM",
+     "SearchFamTexture"
+    ],
+    "level_index_serialized": true,
+    "level_index": 4,
+    "draw_fields_present": [],
+    "draw_fields_omitted": [
+     "SoulDropCount",
+     "UniqueSoulDrawRate",
+     "SoulSpotCandidates"
+    ],
+    "effective_draw": {
+     "soul_drop_count": 3,
+     "unique_soul_draw_rate": 80,
+     "soul_spot_candidates": [
+      8,
+      7,
+      3,
+      9
+     ]
+    },
+    "effective_source": "CDO ctor 0x144de6870 defaults (all draw fields omitted)"
+   },
+   {
+    "asset_name": "DA_GameLevel_05",
+    "class_name": "BCS_GameLevelDataAsset",
+    "serialized_property_count": 7,
+    "serialized_properties": [
+     "AdvanceCondition",
+     "BattleBGMByAlcohol",
+     "FamSkillItems",
+     "LevelIndex",
+     "RerollCostBase",
+     "Rounds",
+     "SearchBGM"
+    ],
+    "level_index_serialized": true,
+    "level_index": 5,
+    "draw_fields_present": [],
+    "draw_fields_omitted": [
+     "SoulDropCount",
+     "UniqueSoulDrawRate",
+     "SoulSpotCandidates"
+    ],
+    "effective_draw": {
+     "soul_drop_count": 3,
+     "unique_soul_draw_rate": 80,
+     "soul_spot_candidates": [
+      8,
+      7,
+      3,
+      9
+     ]
+    },
+    "effective_source": "CDO ctor 0x144de6870 defaults (all draw fields omitted)"
+   }
+  ]
+ },
+ "spot_mapping": {
+  "source_file": "analysis/gameplay/search_mode.json",
+  "sha256": "c01d12ea01316188477fbea66c5810819da440b4541fcd19596ee76ff21af7a6",
+  "interact_point_asset_count": 14,
+  "map_actor_total": 30,
+  "map_actor_with_spot_count": 29,
+  "enum_spot_short_count": 29,
+  "enum_with_interact_point_asset_count": 14,
+  "enum_without_spot_nonzero": [
+   1,
+   27,
+   29,
+   33
+  ],
+  "enum_without_spot_including_none": [
+   0,
+   1,
+   27,
+   29,
+   33
+  ],
+  "default_candidates_resolved": [
+   {
+    "byte": 8,
+    "name": "PaintingLeft",
+    "spot_short": "PaintingLeft",
+    "has_map_actor": true,
+    "interact_point_asset": null
+   },
+   {
+    "byte": 7,
+    "name": "PaintingRight",
+    "spot_short": "PaintingRight",
+    "has_map_actor": true,
+    "interact_point_asset": null
+   },
+   {
+    "byte": 3,
+    "name": "Gramophone",
+    "spot_short": "Gramophone",
+    "has_map_actor": true,
+    "interact_point_asset": null
+   },
+   {
+    "byte": 9,
+    "name": "Armor",
+    "spot_short": "Armor",
+    "has_map_actor": true,
+    "interact_point_asset": null
+   }
+  ],
+  "placement_mapping_requested": {
+   "8": {
+    "name": "PaintingLeft",
+    "full_name": "EBCS_SearchModeInteractPointID::PaintingLeft",
+    "spot_short": "PaintingLeft",
+    "has_map_actor": true,
+    "interact_point_asset": null
+   },
+   "7": {
+    "name": "PaintingRight",
+    "full_name": "EBCS_SearchModeInteractPointID::PaintingRight",
+    "spot_short": "PaintingRight",
+    "has_map_actor": true,
+    "interact_point_asset": null
+   },
+   "3": {
+    "name": "Gramophone",
+    "full_name": "EBCS_SearchModeInteractPointID::Gramophone",
+    "spot_short": "Gramophone",
+    "has_map_actor": true,
+    "interact_point_asset": null
+   },
+   "9": {
+    "name": "Armor",
+    "full_name": "EBCS_SearchModeInteractPointID::Armor",
+    "spot_short": "Armor",
+    "has_map_actor": true,
+    "interact_point_asset": null
+   },
+   "12": {
+    "name": "ToiletMirror",
+    "full_name": "EBCS_SearchModeInteractPointID::ToiletMirror",
+    "spot_short": "ToiletMirror",
+    "has_map_actor": true,
+    "interact_point_asset": null
+   },
+   "6": {
+    "name": "WallMirror",
+    "full_name": "EBCS_SearchModeInteractPointID::WallMirror",
+    "spot_short": "WallMirror",
+    "has_map_actor": true,
+    "interact_point_asset": null
+   }
+  },
+  "entries": [
+   {
+    "value": 0,
+    "name": "None",
+    "full_name": "EBCS_SearchModeInteractPointID::None",
+    "spot_short": null,
+    "spot_short_source": null,
+    "has_map_actor": false,
+    "map_actor_name": null,
+    "has_interact_point_asset": false,
+    "interact_point_asset": null,
+    "interact_point_asset_name": null
+   },
+   {
+    "value": 1,
+    "name": "BarEntrance",
+    "full_name": "EBCS_SearchModeInteractPointID::BarEntrance",
+    "spot_short": null,
+    "spot_short_source": null,
+    "has_map_actor": false,
+    "map_actor_name": null,
+    "has_interact_point_asset": false,
+    "interact_point_asset": null,
+    "interact_point_asset_name": null
+   },
+   {
+    "value": 2,
+    "name": "BackRoomDoor",
+    "full_name": "EBCS_SearchModeInteractPointID::BackRoomDoor",
+    "spot_short": "BackRoomDoor",
+    "spot_short_source": "map_actor",
+    "has_map_actor": true,
+    "map_actor_name": "BP_InteractObjectReward_C_16",
+    "has_interact_point_asset": true,
+    "interact_point_asset": "/Game/Bacchus/Gameplay/MainGame/InteractPoint/DA_InteractPoint_BackRoomDoor",
+    "interact_point_asset_name": "DA_InteractPoint_BackRoomDoor"
+   },
+   {
+    "value": 3,
+    "name": "Gramophone",
+    "full_name": "EBCS_SearchModeInteractPointID::Gramophone",
+    "spot_short": "Gramophone",
+    "spot_short_source": "map_actor",
+    "has_map_actor": true,
+    "map_actor_name": "BP_InteractObjectReward_C_2",
+    "has_interact_point_asset": false,
+    "interact_point_asset": null,
+    "interact_point_asset_name": null
+   },
+   {
+    "value": 4,
+    "name": "GramophoneBox",
+    "full_name": "EBCS_SearchModeInteractPointID::GramophoneBox",
+    "spot_short": "GramophoneBox",
+    "spot_short_source": "map_actor",
+    "has_map_actor": true,
+    "map_actor_name": "BP_InteractObjectReward_C_4",
+    "has_interact_point_asset": false,
+    "interact_point_asset": null,
+    "interact_point_asset_name": null
+   },
+   {
+    "value": 5,
+    "name": "BookPile",
+    "full_name": "EBCS_SearchModeInteractPointID::BookPile",
+    "spot_short": "BookPile",
+    "spot_short_source": "map_actor",
+    "has_map_actor": true,
+    "map_actor_name": "BP_InteractObjectReward_C_5",
+    "has_interact_point_asset": true,
+    "interact_point_asset": "/Game/Bacchus/Gameplay/MainGame/InteractPoint/DA_InteractPoint_BookPile",
+    "interact_point_asset_name": "DA_InteractPoint_BookPile"
+   },
+   {
+    "value": 6,
+    "name": "WallMirror",
+    "full_name": "EBCS_SearchModeInteractPointID::WallMirror",
+    "spot_short": "WallMirror",
+    "spot_short_source": "map_actor",
+    "has_map_actor": true,
+    "map_actor_name": "BP_InteractObjectReward_C_6",
+    "has_interact_point_asset": false,
+    "interact_point_asset": null,
+    "interact_point_asset_name": null
+   },
+   {
+    "value": 7,
+    "name": "PaintingRight",
+    "full_name": "EBCS_SearchModeInteractPointID::PaintingRight",
+    "spot_short": "PaintingRight",
+    "spot_short_source": "map_actor",
+    "has_map_actor": true,
+    "map_actor_name": "BP_InteractObjectReward_C_7",
+    "has_interact_point_asset": false,
+    "interact_point_asset": null,
+    "interact_point_asset_name": null
+   },
+   {
+    "value": 8,
+    "name": "PaintingLeft",
+    "full_name": "EBCS_SearchModeInteractPointID::PaintingLeft",
+    "spot_short": "PaintingLeft",
+    "spot_short_source": "map_actor",
+    "has_map_actor": true,
+    "map_actor_name": "BP_InteractObjectReward_C_8",
+    "has_interact_point_asset": false,
+    "interact_point_asset": null,
+    "interact_point_asset_name": null
+   },
+   {
+    "value": 9,
+    "name": "Armor",
+    "full_name": "EBCS_SearchModeInteractPointID::Armor",
+    "spot_short": "Armor",
+    "spot_short_source": "map_actor",
+    "has_map_actor": true,
+    "map_actor_name": "BP_InteractObjectReward_C_9",
+    "has_interact_point_asset": false,
+    "interact_point_asset": null,
+    "interact_point_asset_name": null
+   },
+   {
+    "value": 10,
+    "name": "CounterShelf",
+    "full_name": "EBCS_SearchModeInteractPointID::CounterShelf",
+    "spot_short": "CounterShelf",
+    "spot_short_source": "map_actor",
+    "has_map_actor": true,
+    "map_actor_name": "BP_InteractObjectReward_C_11",
+    "has_interact_point_asset": false,
+    "interact_point_asset": null,
+    "interact_point_asset_name": null
+   },
+   {
+    "value": 11,
+    "name": "FamWallet",
+    "full_name": "EBCS_SearchModeInteractPointID::FamWallet",
+    "spot_short": "FamWallet",
+    "spot_short_source": "map_actor",
+    "has_map_actor": true,
+    "map_actor_name": "BP_InteractObjectReward_C_12",
+    "has_interact_point_asset": false,
+    "interact_point_asset": null,
+    "interact_point_asset_name": null
+   },
+   {
+    "value": 12,
+    "name": "ToiletMirror",
+    "full_name": "EBCS_SearchModeInteractPointID::ToiletMirror",
+    "spot_short": "ToiletMirror",
+    "spot_short_source": "map_actor",
+    "has_map_actor": true,
+    "map_actor_name": "BP_InteractObjectReward_C_14",
+    "has_interact_point_asset": false,
+    "interact_point_asset": null,
+    "interact_point_asset_name": null
+   },
+   {
+    "value": 13,
+    "name": "Stool",
+    "full_name": "EBCS_SearchModeInteractPointID::Stool",
+    "spot_short": "Stool",
+    "spot_short_source": "map_actor",
+    "has_map_actor": true,
+    "map_actor_name": "BP_InteractObjectReward_C_1",
+    "has_interact_point_asset": true,
+    "interact_point_asset": "/Game/Bacchus/Gameplay/MainGame/InteractPoint/DA_InteractPoint_Stool",
+    "interact_point_asset_name": "DA_InteractPoint_Stool"
+   },
+   {
+    "value": 14,
+    "name": "DoorToToilet",
+    "full_name": "EBCS_SearchModeInteractPointID::DoorToToilet",
+    "spot_short": "DoorToToilet",
+    "spot_short_source": "map_actor",
+    "has_map_actor": true,
+    "map_actor_name": "BP_InteractObjectReward_C_0",
+    "has_interact_point_asset": true,
+    "interact_point_asset": "/Game/Bacchus/Gameplay/MainGame/InteractPoint/DA_InteractPoint_DoorToToilet",
+    "interact_point_asset_name": "DA_InteractPoint_DoorToToilet"
+   },
+   {
+    "value": 15,
+    "name": "DoorToBar",
+    "full_name": "EBCS_SearchModeInteractPointID::DoorToBar",
+    "spot_short": "DoorToBar",
+    "spot_short_source": "map_actor",
+    "has_map_actor": true,
+    "map_actor_name": "BP_InteractObjectReward_C_15",
+    "has_interact_point_asset": true,
+    "interact_point_asset": "/Game/Bacchus/Gameplay/MainGame/InteractPoint/DA_InteractPoint_DoorToBar",
+    "interact_point_asset_name": "DA_InteractPoint_DoorToBar"
+   },
+   {
+    "value": 16,
+    "name": "KeyItemSpot00",
+    "full_name": "EBCS_SearchModeInteractPointID::KeyItemSpot00",
+    "spot_short": "KeyItemSpot00",
+    "spot_short_source": "map_actor",
+    "has_map_actor": true,
+    "map_actor_name": "BP_InteractObjectReward_C_3",
+    "has_interact_point_asset": true,
+    "interact_point_asset": "/Game/Bacchus/Gameplay/MainGame/InteractPoint/DA_InteractPoint_KeySilver",
+    "interact_point_asset_name": "DA_InteractPoint_KeySilver"
+   },
+   {
+    "value": 17,
+    "name": "KeyItemSpot01",
+    "full_name": "EBCS_SearchModeInteractPointID::KeyItemSpot01",
+    "spot_short": "KeyItemSpot01",
+    "spot_short_source": "map_actor",
+    "has_map_actor": true,
+    "map_actor_name": "BP_InteractObjectReward_C_10",
+    "has_interact_point_asset": true,
+    "interact_point_asset": "/Game/Bacchus/Gameplay/MainGame/InteractPoint/DA_InteractPoint_KeyGold",
+    "interact_point_asset_name": "DA_InteractPoint_KeyGold"
+   },
+   {
+    "value": 18,
+    "name": "SpecialPoint00",
+    "full_name": "EBCS_SearchModeInteractPointID::SpecialPoint00",
+    "spot_short": "SpecialPoint00",
+    "spot_short_source": "map_actor",
+    "has_map_actor": true,
+    "map_actor_name": "BP_InteractObjectReward_C_13",
+    "has_interact_point_asset": true,
+    "interact_point_asset": "/Game/Bacchus/Gameplay/MainGame/InteractPoint/DA_InteractPoint_KeyGoddessFragment",
+    "interact_point_asset_name": "DA_InteractPoint_KeyGoddessFragment"
+   },
+   {
+    "value": 19,
+    "name": "ToiletPainting",
+    "full_name": "EBCS_SearchModeInteractPointID::ToiletPainting",
+    "spot_short": "ToiletPainting",
+    "spot_short_source": "map_actor",
+    "has_map_actor": true,
+    "map_actor_name": "BP_InteractObjectReward_C_21",
+    "has_interact_point_asset": true,
+    "interact_point_asset": "/Game/Bacchus/Gameplay/MainGame/InteractPoint/DA_InteractPoint_ToiletPainting",
+    "interact_point_asset_name": "DA_InteractPoint_ToiletPainting"
+   },
+   {
+    "value": 20,
+    "name": "RabbitBarTable",
+    "full_name": "EBCS_SearchModeInteractPointID::RabbitBarTable",
+    "spot_short": "RabbitBarTable",
+    "spot_short_source": "map_actor",
+    "has_map_actor": true,
+    "map_actor_name": "BP_InteractObject_Rabbit_C_0",
+    "has_interact_point_asset": false,
+    "interact_point_asset": null,
+    "interact_point_asset_name": null
+   },
+   {
+    "value": 21,
+    "name": "RabbitBox",
+    "full_name": "EBCS_SearchModeInteractPointID::RabbitBox",
+    "spot_short": "RabbitBox",
+    "spot_short_source": "map_actor",
+    "has_map_actor": true,
+    "map_actor_name": "BP_InteractObject_Rabbit_C_1",
+    "has_interact_point_asset": false,
+    "interact_point_asset": null,
+    "interact_point_asset_name": null
+   },
+   {
+    "value": 22,
+    "name": "RabbitFamRoomSide",
+    "full_name": "EBCS_SearchModeInteractPointID::RabbitFamRoomSide",
+    "spot_short": "RabbitFamRoomSide",
+    "spot_short_source": "map_actor",
+    "has_map_actor": true,
+    "map_actor_name": "BP_InteractObject_Rabbit_C_2",
+    "has_interact_point_asset": false,
+    "interact_point_asset": null,
+    "interact_point_asset_name": null
+   },
+   {
+    "value": 23,
+    "name": "RabbitUnderFamTable",
+    "full_name": "EBCS_SearchModeInteractPointID::RabbitUnderFamTable",
+    "spot_short": "RabbitUnderFamTable",
+    "spot_short_source": "map_actor",
+    "has_map_actor": true,
+    "map_actor_name": "BP_InteractObject_Rabbit_C_3",
+    "has_interact_point_asset": false,
+    "interact_point_asset": null,
+    "interact_point_asset_name": null
+   },
+   {
+    "value": 24,
+    "name": "RabbitToilet",
+    "full_name": "EBCS_SearchModeInteractPointID::RabbitToilet",
+    "spot_short": "RabbitToilet",
+    "spot_short_source": "map_actor",
+    "has_map_actor": true,
+    "map_actor_name": "BP_InteractObject_Rabbit_C_5",
+    "has_interact_point_asset": false,
+    "interact_point_asset": null,
+    "interact_point_asset_name": null
+   },
+   {
+    "value": 25,
+    "name": "RabbitTreasureBox",
+    "full_name": "EBCS_SearchModeInteractPointID::RabbitTreasureBox",
+    "spot_short": "RabbitTreasureBox",
+    "spot_short_source": "map_actor",
+    "has_map_actor": true,
+    "map_actor_name": "BP_InteractObject_Rabbit_C_4",
+    "has_interact_point_asset": false,
+    "interact_point_asset": null,
+    "interact_point_asset_name": null
+   },
+   {
+    "value": 26,
+    "name": "FamRoomDoorInside",
+    "full_name": "EBCS_SearchModeInteractPointID::FamRoomDoorInside",
+    "spot_short": "FamRoomDoorInside",
+    "spot_short_source": "map_actor",
+    "has_map_actor": true,
+    "map_actor_name": "BP_InteractObjectReward_C_17",
+    "has_interact_point_asset": true,
+    "interact_point_asset": "/Game/Bacchus/Gameplay/MainGame/InteractPoint/DA_InteractPoint_FamRoomDoorInside",
+    "interact_point_asset_name": "DA_InteractPoint_FamRoomDoorInside"
+   },
+   {
+    "value": 27,
+    "name": "FamRoomDocuments",
+    "full_name": "EBCS_SearchModeInteractPointID::FamRoomDocuments",
+    "spot_short": null,
+    "spot_short_source": null,
+    "has_map_actor": false,
+    "map_actor_name": null,
+    "has_interact_point_asset": true,
+    "interact_point_asset": "/Game/Bacchus/Gameplay/MainGame/InteractPoint/DA_InteractPoint_FamRoomDocuments",
+    "interact_point_asset_name": "DA_InteractPoint_FamRoomDocuments"
+   },
+   {
+    "value": 28,
+    "name": "RabbitFamRoomChair",
+    "full_name": "EBCS_SearchModeInteractPointID::RabbitFamRoomChair",
+    "spot_short": "RabbitFamRoomChair",
+    "spot_short_source": "map_actor",
+    "has_map_actor": true,
+    "map_actor_name": "BP_InteractObject_Rabbit_C_6",
+    "has_interact_point_asset": false,
+    "interact_point_asset": null,
+    "interact_point_asset_name": null
+   },
+   {
+    "value": 29,
+    "name": "FamRoomMemo",
+    "full_name": "EBCS_SearchModeInteractPointID::FamRoomMemo",
+    "spot_short": null,
+    "spot_short_source": null,
+    "has_map_actor": false,
+    "map_actor_name": null,
+    "has_interact_point_asset": true,
+    "interact_point_asset": "/Game/Bacchus/Gameplay/MainGame/InteractPoint/DA_InteractPoint_FamRoomMemo",
+    "interact_point_asset_name": "DA_InteractPoint_FamRoomMemo"
+   },
+   {
+    "value": 30,
+    "name": "RabbitArmorStool",
+    "full_name": "EBCS_SearchModeInteractPointID::RabbitArmorStool",
+    "spot_short": "RabbitArmorStool",
+    "spot_short_source": "map_actor",
+    "has_map_actor": true,
+    "map_actor_name": "BP_InteractObject_Rabbit_C_7",
+    "has_interact_point_asset": false,
+    "interact_point_asset": null,
+    "interact_point_asset_name": null
+   },
+   {
+    "value": 31,
+    "name": "BarPainting",
+    "full_name": "EBCS_SearchModeInteractPointID::BarPainting",
+    "spot_short": "BarPainting",
+    "spot_short_source": "map_actor",
+    "has_map_actor": true,
+    "map_actor_name": "BP_InteractObjectReward_C_20",
+    "has_interact_point_asset": true,
+    "interact_point_asset": "/Game/Bacchus/Gameplay/MainGame/InteractPoint/DA_InteractPoint_BarPainting",
+    "interact_point_asset_name": "DA_InteractPoint_BarPainting"
+   },
+   {
+    "value": 32,
+    "name": "FamRoomPainting",
+    "full_name": "EBCS_SearchModeInteractPointID::FamRoomPainting",
+    "spot_short": "FamRoomPainting",
+    "spot_short_source": "map_actor",
+    "has_map_actor": true,
+    "map_actor_name": "BP_InteractObjectReward_C_22",
+    "has_interact_point_asset": true,
+    "interact_point_asset": "/Game/Bacchus/Gameplay/MainGame/InteractPoint/DA_InteractPoint_FamRoomPainting",
+    "interact_point_asset_name": "DA_InteractPoint_FamRoomPainting"
+   },
+   {
+    "value": 33,
+    "name": "ToiletPaintingDoorSide",
+    "full_name": "EBCS_SearchModeInteractPointID::ToiletPaintingDoorSide",
+    "spot_short": null,
+    "spot_short_source": null,
+    "has_map_actor": false,
+    "map_actor_name": null,
+    "has_interact_point_asset": false,
+    "interact_point_asset": null,
+    "interact_point_asset_name": null
+   }
+  ]
+ },
+ "limitations": [
+  "Static byte/disassembly evidence only; no live UE object instance was executed for this slice.",
+  "Cooked DA_GameLevel_01..05 omit all three draw fields; effective values rely on standard UE archetype/CDO default semantics backed by the CDO ctor initializers and draw disasm reads.",
+  "The 3 enum values without a cooked spot (0 None, 1 BarEntrance, 33 ToiletPaintingDoorSide) remain absent; callers must not invent spot targets."
+ ]
+}

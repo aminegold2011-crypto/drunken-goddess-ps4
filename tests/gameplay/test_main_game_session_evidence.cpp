@@ -717,9 +717,15 @@ DG_TEST(r15_default_policies_and_rig_merge) {
              policies.accept_fam_rule_suggestion(ctx, 1));
     DG_CHECK(policies.accept_fam_rule_suggestion &&
              !policies.accept_fam_rule_suggestion(ctx, 0));
+    // p07 U16 GetRetryOpenLevelOptions: non-challenge default is From=NewGame?;
+    // challenge mode resolves to empty.
     DG_CHECK(policies.retry_open_level_options &&
-             policies.retry_open_level_options(ctx).empty());
+             policies.retry_open_level_options(ctx) == "From=NewGame?");
+    ctx.challenge_choice_only = true;
+    DG_CHECK(policies.retry_open_level_options(ctx).empty());
+    ctx.challenge_choice_only = false;
     DG_CHECK(policies.retry_text_override_key && policies.retry_text_override_key(ctx).empty());
+    DG_CHECK(policies.retry_text_hidden && !policies.retry_text_hidden(ctx));
     DG_CHECK(!policies.start_game_phase);
     DG_CHECK(!policies.on_state_entered);
 
@@ -750,9 +756,10 @@ DG_TEST(r15_default_policies_and_rig_merge) {
     DG_CHECK(merged.accept_fam_rule_suggestion &&
              merged.accept_fam_rule_suggestion(rig.ctx(), 1));
     DG_CHECK(merged.retry_open_level_options &&
-             merged.retry_open_level_options(rig.ctx()).empty());
+             merged.retry_open_level_options(rig.ctx()) == "From=NewGame?");
     DG_CHECK(merged.retry_text_override_key &&
              merged.retry_text_override_key(rig.ctx()).empty());
+    DG_CHECK(merged.retry_text_hidden && !merged.retry_text_hidden(rig.ctx()));
     DG_CHECK_EQ(rig.ctx().rng_seed, 20261229ULL);
     DG_CHECK_EQ(rig.progress->get_lp(), 3);
     DG_CHECK(!rig.ctx().unlocked_drinks.empty());

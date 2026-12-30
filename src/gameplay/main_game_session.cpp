@@ -7,6 +7,9 @@
 // against the evidence table.
 #include "gameplay/main_game_session.h"
 
+#include "gameplay/p16_agent12_fam_session.h"
+#include "gameplay/p16_agent37_fam_session.h"
+
 #include <algorithm>
 #include <iomanip>
 #include <optional>
@@ -14,6 +17,9 @@
 #include <utility>
 
 namespace dg::gameplay::session {
+
+namespace fam_session = p16_agent12;
+namespace fam_session_a37 = p16_agent37;
 
 // ---------------------------------------------------------------------------
 // Names / evidence tables
@@ -493,10 +499,25 @@ SessionPolicies default_session_policies() {
     policies.accept_fam_rule_suggestion = [](const SessionContext&, int suggested_rule_id) {
         return suggested_rule_id > 0;
     };
-    // G10 GetRetryOpenLevelOptions native body is unresolved -> empty options.
-    policies.retry_open_level_options = [](const SessionContext&) { return std::string(); };
+    // G10 GetRetryOpenLevelOptions recovered from p07 U16
+    // (0x144e65a70, vectors U16_018..U16_027):
+    //   no subsystem / GI -> "From=NewGame?"; ChallengeCheck (+0x3f0) -> "";
+    //   continue byte +0x1b7 -> "From=Continue?"; +0x1d4 or +0x1b5 -> "";
+    //   otherwise -> "From=NewGame?".
+    // The session models the challenge path as bChallengeChoiceOnly; the
+    // continue/blocked flags are host policy inputs until save state exposes
+    // them. No-GI/no-flag default therefore resolves to From=NewGame?, not an
+    // invented empty option string.
+    policies.retry_open_level_options = [](const SessionContext& ctx) {
+        if (ctx.challenge_choice_only) {
+            return std::string();
+        }
+        return std::string("From=NewGame?");
+    };
     // U16 ResolveRetryButtonText override: empty -> scoring reference key.
     policies.retry_text_override_key = [](const SessionContext&) { return std::string(); };
+    // U16 ResolveRetryButtonText hide byte (+0x340): default not hidden.
+    policies.retry_text_hidden = [](const SessionContext&) { return false; };
     // G09 policy.start_game_phase intentionally empty: maybe_start_game_phase
     // uses the default deferred replace with GA_MainGameState_Start.
     return policies;
@@ -717,6 +738,24 @@ bar::RuleContext make_rule_context(const SessionContext& ctx) {
     return rc;
 }
 
+// p16 agent-12: build the recovered-selector input from the session mirror.
+// Session RNG is host SplitMix64 (bar::DeterministicRng), not native CRT rand();
+// two draws are mapped to 15-bit selector rolls for the combo gate and the
+// weighted pick. This bridge is isolated here and documented as a host policy
+// (native seedless rand() cannot be replayed).
+fam_session::FamSessionSelectionInput make_fam_selection_input(SessionContext& ctx) {
+    fam_session::FamSessionSelectionInput input;
+    input.game_level_index = ctx.game_level_index;
+    input.difficulty_hard =
+        ctx.progress && ctx.progress->difficulty() == scoring::Difficulty::Hard;
+    input.fam_intoxication = ctx.fam_intoxication;
+    input.fam_alcohol_max = ctx.fam_alcohol_max;
+    input.unlocked_drink_ids = ctx.unlocked_drinks;
+    input.rand15_combo = static_cast<int>(ctx.rng.next_u64() & 0x7FFFu);
+    input.rand15_single = static_cast<int>(ctx.rng.next_u64() & 0x7FFFu);
+    return input;
+}
+
 void setup_drink_deck(SessionContext& ctx, StateMachine& sm, std::string_view state) {
     const bar::RulesCatalog& catalog = ctx.rules_catalog();
     bar::DeckBuildResult res = bar::build_turn_glasses(catalog, make_rule_context(ctx),
@@ -745,8 +784,10 @@ bool is_bust_outcome(bar::BustOutcome outcome) {
 }
 
 bool handle_reroll(SessionContext& ctx, StateMachine& sm, std::string_view state) {
+    // p16 agent-37: recovered MultiplyCostCoin magnitude through the recovered
+    // CostScaler (0x144decd20) replaces bar::adjust_coin_amount.
     const int cost =
-        bar::adjust_coin_amount(ctx.rules_catalog(), ctx.reroll_cost, ctx.active_fam_rule_id);
+        fam_session_a37::fam_session_spend_cost(ctx.reroll_cost, ctx.active_fam_rule_id);
     if (ctx.progress->coin() < cost) {
         ctx.record("reroll_rejected", state, sm.tick_index(),
                    "cost=" + std::to_string(cost) +
@@ -1221,10 +1262,10 @@ public:
             ctx.presentation->play_sequence("Fam_Idle");
         }
         ctx.record("play_sequence", name(), sm.tick_index(), "Fam_Idle (PlayFamAnimaiton)");
-        const bar::RulesCatalog& catalog = ctx.rules_catalog();
-        const bar::RuleContext rc = make_rule_context(ctx);
-        const bar::FamRuleSelection selection =
-            bar::select_fam_rule(catalog, rc, ctx.rng, ctx.rule_hooks);
+        // p16 agent-12: recovered selector 0x144df6270 over cooked per-level
+        // decks; replaces bar::select_fam_rule on the default session path.
+        const fam_session::FamSessionSelectionResult selection =
+            fam_session::select_fam_session_skill(make_fam_selection_input(ctx));
         if (selection.ok) {
             ctx.pending_next_fam_skill = selection.rule_id;
             ctx.record("select_random_fam_skill", name(), sm.tick_index(),
@@ -1247,9 +1288,11 @@ public:
                              ctx.policies.accept_fam_rule_suggestion(ctx, selection.rule_id));
         if (accept) {
             const int rule_id = selection.rule_id;
-            const bar::FamActivationResult activation =
-                bar::apply_fam_rule_activation(catalog, rule_id, ctx.fam_intoxication,
-                                               ctx.rule_hooks);
+            // p16 agent-12: recovered ApplyFamSkill activation (rule 0006
+            // halving; other effect bodies remain gap 1).
+            const fam_session::FamSessionActivationResult activation =
+                fam_session::apply_fam_session_rule_activation(
+                    rule_id, ctx.fam_intoxication, ctx.rule_hooks.divide_round);
             ctx.fam_intoxication = activation.fam_intoxication_after;
             ctx.active_fam_rule_id = rule_id;
             ctx.current_fam_skill = rule_id;
@@ -1510,9 +1553,13 @@ public:
         const bar::GlassResolution fam_res =
             bar::resolve_glass_intoxication(catalog, fin, rc, hooks);
 
-        const bar::FemmeBlessingResult blessing = bar::evaluate_femme_blessing(
-            catalog, ctx.active_fam_rule_id, player_res.abv_after_multipliers,
-            fam_res.abv_after_multipliers, ctx.player_alcohol_max, hooks);
+        // p16 agent-37: recovered 0x144dd55f0 comparator + 0x144deb260 max-down
+        // replace bar::evaluate_femme_blessing (hook preserved).
+        const fam_session_a37::FemmeBlessingOutcome blessing =
+            fam_session_a37::evaluate_fam_session_femme_blessing(
+                ctx.active_fam_rule_id, player_res.abv_after_multipliers,
+                fam_res.abv_after_multipliers, ctx.player_alcohol_max,
+                hooks.femme_blessing_triggers);
         if (blessing.triggered) {
             ctx.player_alcohol_max = blessing.player_alcohol_max_after;
             ctx.record("femme_blessing", name(), sm.tick_index(),
@@ -1546,9 +1593,26 @@ public:
                        " intoxication=" + std::to_string(ctx.fam_intoxication) + "/" +
                        std::to_string(ctx.fam_alcohol_max));
 
-        const bar::FamGaugeResult gauge =
-            bar::advance_fam_rule_gauge(catalog, ctx.fam_rule_gauge, 1,
-                                        ctx.active_fam_rule_id, hooks);
+        // p16 agent-37: recovered FamRuleGauge add/clamp/overflow replaces
+        // bar::advance_fam_rule_gauge; RuleHooks::fam_rule_trigger is preserved.
+        fam_session_a37::FamGaugeHook gauge_hook;
+        if (hooks.fam_rule_trigger) {
+            gauge_hook = [&hooks](int progress_before, int glasses,
+                                  int active_fam_rule_id,
+                                  const fam_session_a37::FamGaugeReference& reference) {
+                bar::FamGaugeOutput reference_output;
+                reference_output.progress_after = reference.progress_after;
+                reference_output.trigger_due = reference.trigger_due;
+                const bar::FamGaugeOutput applied =
+                    hooks.fam_rule_trigger(progress_before, glasses,
+                                           active_fam_rule_id, reference_output);
+                return fam_session_a37::FamGaugeReference{
+                    applied.progress_after, applied.trigger_due};
+            };
+        }
+        const fam_session_a37::FamGaugeStepResult gauge =
+            fam_session_a37::advance_fam_session_gauge(
+                ctx.fam_rule_gauge, 1, ctx.active_fam_rule_id, gauge_hook);
         ctx.fam_rule_gauge = gauge.progress_after;
         ctx.fam_rule_gauge_trigger_due = gauge.trigger_due;
         ctx.forced_next_turn = gauge.forced_next_turn;
@@ -1685,8 +1749,10 @@ public:
         input.player_level = ctx.progress->player_level();
         input.overkill_excess = ctx.overkill_excess;
         input.difficulty = ctx.progress->difficulty();
+        // p16 agent-12: recovered item effect magnitude (MultiplyCostCoin)
+        // replaces bar::describe_fam_rule on the default session path.
         input.fam_rule_coin_multiplier =
-            bar::describe_fam_rule(ctx.rules_catalog(), ctx.active_fam_rule_id).coin_multiplier;
+            fam_session::fam_session_rule_coin_multiplier(ctx.active_fam_rule_id);
         input.has_miser_soul = ctx.has_miser_soul;
         const scoring::VictoryCoinReward reward =
             scoring::evaluate_victory_coin_reward(input, ctx.scoring_hooks);
@@ -1768,6 +1834,8 @@ public:
         if (ctx.policies.retry_text_override_key) {
             input.retry_text_override_key = ctx.policies.retry_text_override_key(ctx);
         }
+        input.hide_retry_button =
+            ctx.policies.retry_text_hidden && ctx.policies.retry_text_hidden(ctx);
         const scoring::GrowthTransitionResult growth =
             scoring::simulate_growth_transition(catalog, input, ctx.scoring_hooks);
         if (growth.ok) {
@@ -2074,6 +2142,7 @@ MainGameSession::MainGameSession(SessionDependencies dependencies) {
     }
     if (!p.retry_open_level_options) p.retry_open_level_options = defaults.retry_open_level_options;
     if (!p.retry_text_override_key) p.retry_text_override_key = defaults.retry_text_override_key;
+    if (!p.retry_text_hidden) p.retry_text_hidden = defaults.retry_text_hidden;
 
     // Services: caller adapters win, deterministic memory adapters otherwise.
     if (dependencies.scripts) {

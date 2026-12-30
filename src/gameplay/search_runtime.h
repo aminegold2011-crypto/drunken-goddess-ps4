@@ -10,11 +10,17 @@
 // Responsibilities:
 //   * deterministic soul/rabbit assignment generation and validation for
 //     BCS_SearchSavedSoulAssignment / BCS_SearchSavedRabbitAssignment. The
-//     native BuildSearchAssignments body is not decompiled (b20/U-evidence), so
-//     generation is an explicitly documented host policy;
+//     RNG is the recovered native 32-bit LCG (NativeLcg32), but placement of
+//     catalog souls/rabbit memos onto catalog spots is still an explicitly
+//     documented host mapping: native BuildSearchAssignments/DrawSearchAssignments
+//     are implemented in search_collection.{h,cpp} and pass 40/40 shipping-exe
+//     vectors, while mapping cooked GameLevelDef +0x58/+0x5c/+0x60/+0x68 fields
+//     to the catalog is blocker B02;
 //   * import_profile()/export_profile()/export_into() mapping every ProfileSave
-//     field g03 tracks, preserving pass-through fields and keeping adapter-owned
-//     save-only fields in sync with g03 flow wrappers;
+//     field g03 tracks. Soul acquired counts, pending-next-round souls and
+//     recent acquired souls are authoritative on SearchState (p06 D06/D10);
+//     pass-through fields are preserved and adapter-owned save-only fields stay
+//     in sync with g03 flow wrappers;
 //   * flow wrappers around g03 that append emitted SearchEvents to a
 //     replay-friendly log and forward them to an optional observer hook;
 //     persist() (or export_into() inside r28 update_profile) invokes the
@@ -33,13 +39,26 @@
 //     analysis/gameplay/b20_token_evidence.json;
 //   * r28 persistence: src/persistence/include/dg/persistence/service.hpp.
 //
-// Native-vs-r04 discrepancies carried explicitly (see r18 report "Unknowns"):
+// Native-vs-r04 discrepancies carried explicitly (p06 D10 / r18 report):
 //   * native BCS_SearchSaveState has 12 direct UPROPERTYs and does not contain
 //     LockDrink / bResetGlassLocation (r04 keeps both as opaque profile fields);
 //   * native soul assignment field is SpotName (r04 JSON key "spotID");
-//   * native rabbit assignment bool is bFound (r04 field is bFaceDown);
-//   * native player/fam alcohol are int32 (r04 stores doubles);
-//   * b20 has no OwnedSouls / EverAcquiredSouls save token.
+//   * native rabbit assignment bool is bFound (discovered=true); r04 stores the
+//     inverse flag bFaceDown. Adapter mapping is face_down = !bFound:
+//     freshly generated assignments have face_down=true (bFound=false) and a
+//     resolved rabbit sets face_down=false (bFound=true);
+//   * native player/fam alcohol are int32; r04 ProfileSave stores doubles. The
+//     double values are preserved in the save payload while native counter
+//     formulas truncate to int32;
+//   * native owned soul keys derive from the acquired-count map (>0) only; no
+//     recent-list fallback and no separate OwnedSouls/EverAcquiredSouls save
+//     token. Pending-next-round and recent-acquired soul lists are persisted
+//     on SearchState (p06 D06);
+//   * native OwnedKeyItemIDs are written as owned keys minus the transient
+//     KeyItemsReturnedThisWin list (+0xe8), which is per-win and not persisted;
+//   * native player/fam alcohol and counter fields are int32; native
+//     ReduceSearchCount has no lower clamp (0 -> -1), while r04 ProfileSave
+//     sanitization clamps negative counters to 0 when loading JSON.
 #pragma once
 
 #include <cstddef>
@@ -57,14 +76,15 @@
 namespace dg::gameplay::search_runtime {
 
 // ---------------------------------------------------------------------------
-// Deterministic assignment policy and validation (host policy; native body
-// BuildSearchAssignments is not decompiled)
+// Deterministic assignment policy and validation (recovered native LCG;
+// catalog-to-spot placement remains a documented host mapping pending B02)
 // ---------------------------------------------------------------------------
 
 struct AssignmentPolicy {
-  // Seeds for the SplitMix64 host RNG (g03 DeterministicRng). The original
-  // game RNG algorithm is unknown, so these seeds define replayable host
-  // assignments only.
+  // Seeds for the recovered native 32-bit LCG (NativeLcg32; only the low 32
+  // bits of each seed are used). The original process seed comes from
+  // QPC/CRT srand (p06 D01; FixedSeed source B03), so these fixed seeds define
+  // replayable host layout sequences, not original save layout reproduction.
   std::uint64_t soul_seed = 0x5245475231380001ULL;
   std::uint64_t rabbit_seed = 0x5242425431380001ULL;
   // Number of non-fixed weighted souls placed on plain reward spots.
@@ -89,14 +109,17 @@ std::vector<std::string> plain_soul_placement_spots(const search::Catalog& catal
 // Deterministic host builder: fixed-spot souls at their fixed spots (catalog
 // order) followed by one weighted non-fixed unique soul per plain placement
 // spot (spots in catalog order, souls drawn without replacement after a
-// deterministic Fisher-Yates shuffle of draw_weight > 0 non-fixed souls).
+// deterministic Fisher-Yates shuffle of draw_weight > 0 non-fixed souls using
+// NativeLcg32). The placement mapping remains host policy (B02); the native
+// DrawSearchAssignments/BuildSearchAssignments entry points are
+// native_draw_search_assignments/native_build_search_assignments.
 std::vector<dg::save::SoulAssignment> build_soul_assignments(
     const search::Catalog& catalog, const AssignmentPolicy& policy = {});
 
 // Deterministic host builder: one assignment per rabbit spot in catalog order
-// with a Memo* tip chosen without replacement after a deterministic shuffle;
-// freshly generated rabbits start face_down = true (host policy: face down =
-// not yet discovered).
+// with a Memo* tip chosen without replacement after a deterministic Fisher-
+// Yates shuffle using NativeLcg32. Freshly generated rabbits have
+// face_down = true, the r04 inverse representation of native bFound = false.
 std::vector<dg::save::RabbitAssignment> build_rabbit_assignments(
     const search::Catalog& catalog, const AssignmentPolicy& policy = {});
 
@@ -121,13 +144,17 @@ std::vector<std::string> validate_rabbit_assignments(
 
 struct RuntimeOptions {
   AssignmentPolicy assignments;
-  // Seed used by the adapter-owned DeterministicRng for draw_souls(). Reset to
-  // this seed on every import_profile() so a loaded save replays
-  // deterministically.
+  // Low 32 bits seed the adapter-owned DeterministicRng (NativeLcg32) used by
+  // draw_souls(). Reset to this seed on every import_profile() so a loaded save
+  // replays deterministically. draw_souls() remains the legacy host weighted
+  // soul-pool sampler; the recovered native spot/byte draw is
+  // native_draw_search_assignments (40/40 vectors; catalog mapping blocked B02).
   std::uint64_t draw_seed = 0x4452415731380001ULL;
-  // Host policy cap for recentAcquiredSoulIDs history maintained by
-  // acquire_soul()/collect_soul_at_spot() (most recent first, unique).
-  int recent_soul_history_limit = 16;
+  // Cap for recentAcquiredSoulIDs. Native AcquireSoul appends the soul id
+  // (duplicates kept, oldest dropped) capped at 5 (p06 D06,
+  // kNativeRecentSoulCap). The host option defaults to 5 and only reduces the
+  // native cap ([0, 5]); 0 clears recent history after an acquisition.
+  int recent_soul_history_limit = 5;
 };
 
 // Narrow r15 hook contract (all fields optional):
@@ -161,6 +188,7 @@ struct ImportReport {
   int invalid_rabbit_spot_name = 0;
   int dropped_soul_assignments = 0;
   int dropped_rabbit_assignments = 0;
+  int recent_soul_ids_truncated = 0;  // entries dropped above native cap 5
   bool soul_assignments_regenerated = false;
   bool rabbit_assignments_regenerated = false;
   int owned_key_items_merged_into_ever = 0;
@@ -177,8 +205,9 @@ struct ProgressSnapshot {
   int endings_achieved = 0;         // distinct achievedEndingIDs entries
   int soul_assignments = 0;
   int rabbit_assignments = 0;
-  int remaining_search_count = 0;
-  int max_search_count = 0;
+  int remaining_search_count = 0;  // native sm+0x78; may be negative after reduce
+  int max_search_count = 0;        // native sm+0x74
+  bool skip_next_search_cost_reduction = false;  // native sm+0x159
   int coins = 0;
   bool search_in_progress = false;
   bool rabbit_found = false;
@@ -246,8 +275,37 @@ class SearchRuntime {
   // Adapter-owned save fields that UI/session layers may update directly.
   void set_alcohol(double player_alcohol, double fam_alcohol);
   void set_search_counts(int remaining, int max_count);
+  void set_skip_next_search_cost_reduction(bool value);
   void set_lock_drink(std::string value);
   void set_reset_glass_location(bool value);
+
+  // ---- recovered native search counter / alcohol rules (p06 U09/P08) -----
+  // OnUpdateAlcohol 0x144e20da0: uses catalog.main.max_search_available_count
+  // (native +0x204, default 4) and search_available_count_denominator
+  // (native +0x208, default 5) with player_alcohol truncated to int32
+  // (s32[drinkerStatus+0x124]). Guards flag_1f2 (sm+0x1f2), flag_213
+  // (sm+0x213) and drinker_ready; writes max (sm+0x74) and current (sm+0x78)
+  // and broadcasts +0x90/+0x80 only on change. Returns the native outcome.
+  search::NativeCounterOutcome update_alcohol_search_count(bool drinker_ready = true,
+                                                           bool flag_1f2 = false,
+                                                           bool flag_213 = false);
+
+  // ReduceSearchCount 0x144e1b8d0: consumes skip_next_search_cost_reduction
+  // (sm+0x159) and returns without decrementing when set; otherwise decrements
+  // with no lower clamp (0 -> -1) and broadcasts +0x80.
+  search::NativeCounterOutcome reduce_search_count();
+
+  // ForceEndSearch / ClearSearchCount 0x144e1a020: no-op when current <= 0;
+  // otherwise sets current to 0 and broadcasts +0x80 then +0xa0.
+  search::NativeCounterOutcome clear_search_count();
+
+  // CanResumeFromSave 0x144e181a0: save != null && saveVersion >= 7 &&
+  // inProgress != 0. The runtime instance supplies the imported in-progress
+  // predicate (search_active || suspended_search) and a present save; callers
+  // validating a raw file before import can call
+  // search::native_can_resume_from_save(save_present, save_version, in_progress)
+  // directly.
+  bool can_resume_from_save(int native_save_version) const;
 
   // ---- persistence mapping ----------------------------------------------
   // Resets state and adapter-owned fields from profile. Validates and
@@ -337,13 +395,13 @@ class SearchRuntime {
   double fam_alcohol_ = 0.0;
   int remaining_search_count_ = 0;
   int max_search_count_ = 0;
+  // state_.skip_next_search_cost_reduction mirrors native sm+0x159 (transient,
+  // not persisted by the native SearchSaveState).
   std::string lock_drink_;
   bool reset_glass_location_ = false;
   std::string rabbit_spot_name_;
   bool rabbit_found_ = false;
   bool fam_room_documents_read_ = false;
-  std::map<std::string, int> acquired_soul_counts_;
-  std::vector<std::string> recent_acquired_soul_ids_;
   std::map<std::string, int> each_round_win_counts_;
   bool has_acquired_rabbit_memo_ = false;
 

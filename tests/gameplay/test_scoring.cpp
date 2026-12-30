@@ -872,8 +872,11 @@ DG_TEST(growth_choice_dialog_layout_and_plan) {
   DG_CHECK_EQ(base.left_text_en, "Title Screen");
   DG_CHECK_EQ(base.right_text_key, "SYS_05BTN_TTL_000");
   DG_CHECK_EQ(base.right_text_en, "New Game");
-  DG_CHECK(base.use_money);
-  DG_CHECK(!base.retry_text_resolved);
+  // p07 U16: WB_GameOver sets WB_Choise UseMoney=false and resolves the retry
+  // label natively (empty override -> default key).
+  DG_CHECK(!base.use_money);
+  DG_CHECK(!base.hide_retry_button);
+  DG_CHECK(base.retry_text_resolved);
   DG_CHECK_EQ(base.events.size(), static_cast<std::size_t>(1));
   DG_CHECK(has_rule(base.events, "g02.growth.choice"));
   check_events_registered(base.events);
@@ -882,9 +885,18 @@ DG_TEST(growth_choice_dialog_layout_and_plan) {
       build_choice_dialog(catalog, "SYS_05BTN_END_020", ScoringHooks{});
   DG_CHECK_EQ(override_model.right_text_key, "SYS_05BTN_END_020");
   DG_CHECK_EQ(override_model.right_text_en, "Continue");
-  DG_CHECK(!override_model.retry_text_resolved);
+  DG_CHECK(override_model.retry_text_resolved);
   DG_CHECK(has_rule(override_model.events, "g02.growth.retry_text"));
   check_events_registered(override_model.events);
+
+  ChoiceDialogModel hidden =
+      build_choice_dialog(catalog, "SYS_05BTN_END_020", ScoringHooks{}, true);
+  DG_CHECK(hidden.hide_retry_button);
+  DG_CHECK(hidden.retry_text_resolved);
+  DG_CHECK(hidden.right_text_key.empty());
+  DG_CHECK(hidden.right_text_en.empty());
+  DG_CHECK(has_rule(hidden.events, "g02.growth.retry_text"));
+  check_events_registered(hidden.events);
 
   ChoiceDialogModel missing = build_choice_dialog(catalog, "SYS_UNKNOWN_KEY");
   DG_CHECK_EQ(missing.right_text_key, "SYS_UNKNOWN_KEY");
@@ -1988,7 +2000,8 @@ DG_TEST(end_to_end_growth_transition_and_event_helpers) {
   }
   DG_CHECK_EQ(up.choice.right_text_key, "SYS_05BTN_END_020");
   DG_CHECK_EQ(up.choice.right_text_en, "Continue");
-  DG_CHECK(!up.choice.retry_text_resolved);
+  DG_CHECK(up.choice.retry_text_resolved);
+  DG_CHECK(!up.choice.use_money);
 
   GrowthTransitionInput skip;
   skip.difficulty = Difficulty::Normal;

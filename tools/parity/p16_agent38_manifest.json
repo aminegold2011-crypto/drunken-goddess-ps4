@@ -1,0 +1,62 @@
+{
+  "description": "p16 agent-38 parity extension (separate from the main p14 corpus): synthetic recovered-model reference traces for search/scoring/Fam logic produced by tools/parity/p16_agent38_emit.py from the committed recovered p06/p07/p08 Python models. These are model-derived reference traces, not original executable captures.",
+  "entries": [
+    {
+      "added_by": "agent-38",
+      "bytes": 11299,
+      "description": "Synthetic p16 recovered-model reference trace for p08 Fam skill runtime rules: eligibility, weight scaling F32 ratios, selector RNG and weighted picks, category combiner, gauge overflow/reset, drink blessing caps, cost scaler/change/reroll costs and single/combo skill selection (model-derived, not an original capture).",
+      "gate": true,
+      "id": "p16_agent38.fam_flow",
+      "path": "p16_agent38_goldens/p16_agent38_fam_flow.jsonl",
+      "provenance": "synthetic-p16-recovered-fam-rules",
+      "records": 77,
+      "replay": "p16_agent38_goldens/replays/p16_agent38_fam_flow.replay.json",
+      "scenario": "p16_agent38_fam_flow",
+      "screens": [
+        "bar_round"
+      ],
+      "sha256": "0a69921fcd303de60f8296402e74e4c8173ea66846a2435e8f3d3e5fb7b00c96",
+      "source": "synthetic",
+      "tolerance_profile": "exact"
+    },
+    {
+      "added_by": "agent-38",
+      "bytes": 19664,
+      "description": "Synthetic p16 recovered-model reference trace for p07 scoring rules: cumulative XP tables, CalcLevelForXP boundaries, AddBattleXP level-ups, victory coin overkill/multiplier floors, deck bonus x1.5/x2 paths, signed number text, overkill margin/plan and WB_Coin count-up (model-derived, not an original capture).",
+      "gate": true,
+      "id": "p16_agent38.scoring_flow",
+      "path": "p16_agent38_goldens/p16_agent38_scoring_flow.jsonl",
+      "provenance": "synthetic-p16-recovered-scoring-rules",
+      "records": 169,
+      "replay": "p16_agent38_goldens/replays/p16_agent38_scoring_flow.replay.json",
+      "scenario": "p16_agent38_scoring_flow",
+      "screens": [
+        "bar_round",
+        "result"
+      ],
+      "sha256": "2db2e45eeb224c1a56d0d40fcacfb6cd28d0d735d8ed1e1eec2df98d337c1652",
+      "source": "synthetic",
+      "tolerance_profile": "exact"
+    },
+    {
+      "added_by": "agent-38",
+      "bytes": 10937,
+      "description": "Synthetic p16 recovered-model reference trace for p06 search rules: RNG draws, grouped/weighted/slot picks, soul acquisition gates, eligibility, search count, confirm-finish branches, key grant, round-start level advance and challenge skip rounds (model-derived, not an original capture).",
+      "gate": true,
+      "id": "p16_agent38.search_flow",
+      "path": "p16_agent38_goldens/p16_agent38_search_flow.jsonl",
+      "provenance": "synthetic-p16-recovered-search-rules",
+      "records": 77,
+      "replay": "p16_agent38_goldens/replays/p16_agent38_search_flow.replay.json",
+      "scenario": "p16_agent38_search_flow",
+      "screens": [
+        "search"
+      ],
+      "sha256": "4e11974a170714ac3c1a6d428a11e9f10771d5348366c34346f7514badeb13ce",
+      "source": "synthetic",
+      "tolerance_profile": "exact"
+    }
+  ],
+  "schema": "dg-parity-golden-index",
+  "version": 1
+}

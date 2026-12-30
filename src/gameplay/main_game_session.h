@@ -496,13 +496,17 @@ struct SessionPolicies {
     // T13: accept/reject the randomly selected Fam rule suggestion (Pay cost /
     // IsFamRuleGaugeFull predicate is unresolved). Default accepts.
     std::function<bool(const SessionContext&, int suggested_rule_id)> accept_fam_rule_suggestion;
-    // G10: GetRetryOpenLevelOptions() string (native body unresolved). Default "".
+    // G10: GetRetryOpenLevelOptions() recovered p07 U16 (0x144e65a70).
+    // Default resolves challenge_choice_only -> "" else "From=NewGame?".
     std::function<std::string(const SessionContext&)> retry_open_level_options;
     // G09: StartGamePhase -> GA_MainGameState_Start. Default queues a replace
     // with the Start state via request_start_state().
     std::function<void(SessionContext&, dg::core::StateMachine&)> start_game_phase;
     // U16: ResolveRetryButtonText override key for WB_GameOver choice dialog.
     std::function<std::string(const SessionContext&)> retry_text_override_key;
+    // U16: ResolveRetryButtonText hide byte (+0x340): when true the retry
+    // button text resolves to empty regardless of override/default.
+    std::function<bool(const SessionContext&)> retry_text_hidden;
     // Optional observer invoked after each gameplay state enter.
     std::function<void(SessionContext&, StateIndex)> on_state_entered;
 };
