@@ -2,8 +2,12 @@
 
 ## Summary
 
-Helper slice on `agent-55/help-p90` (base `15c9459a`, p90 p95-candidate tip) with two
-changes:
+This report covers two helper assignments: the original slice on
+`agent-55/help-p90` (base `15c9459a`) and a later independent verification of the
+owner candidate (`origin/agent-12/p90` @ `ca30da08`, code tree `6fe4e857`); see
+"Independent verification of owner candidate" below.
+
+The original helper slice on `agent-55/help-p90` had two changes:
 
 1. Retarget `tests/runtime_app/test_runtime_app.cpp` replay-golden
    pins from the retired `placeholder_demo` scenario to the recovered `boot_flow`
@@ -192,3 +196,152 @@ All commands run from `C:\dgps4-a55\repo` on `agent-55/help-p90`.
 - If BootFlow/replay semantics change again, update the pause vector + pins and
   rerun `python -X utf8 tools\rev\verify_input_dossier.py --cli <dg_replay.exe>`;
   the verifier now exercises the full live path end to end.
+
+## Independent verification of owner candidate
+
+### Scope and method
+
+Reassigned as a p90 helper after the original slice was merged, I independently
+verified the owner candidate rather than duplicating the PS4/UI audits owned by
+a59/a37.
+
+- Candidate: `origin/agent-12/p90` @ `ca30da08` (final report/baseline commit
+  on top of code/evidence tree `6fe4e857`). `git diff --stat 6fe4e857..ca30da08
+  -- src tests tools` is empty; `9837ec6a` and `ca30da08` add only
+  `analysis/placeholder_scan.json`, `analysis/ps4/p90/*`,
+  `reports/helpers/p90-agent-29.md`, and `reports/tasks/p90.md`. Therefore the
+  build/test results below, run on `6fe4e857`, apply to the identical code tree
+  of `ca30da08`.
+- Fresh detached worktree `C:\dgps4-wt-a55\p90-verify` at `6fe4e857` and
+  `C:\dgps4-wt-a55\p90-final` at `ca30da08`; independent MSVC build in
+  `C:\dgps4-wt-a55\build-p90-verify` using VS2022 Enterprise `vcvars64.bat`
+  (cl 14.44.35207), CMake Ninja, Release. Owner's build was MinGW, so this is a
+  cross-compiler check.
+- I made no source/test changes in this phase; only this report is updated on
+  `agent-55/help-p90`. No original game files, secrets, or other agents'
+  reports were touched or committed.
+
+### Findings
+
+- **Strict gate closed on the final candidate.** On `ca30da08`,
+  `python tools\ci\check_wave5_no_placeholders.py --root . --strict` exits 0:
+  `status=PASS blockers=0 warnings=0 findings=0 rules_triggered=0/10
+  files_scanned=273 strict=True` (`RESULT: PASS`). The checker/scanner and their
+  tests are unchanged from `15c9459a` (`tools/ci/check_wave5_no_placeholders.py`,
+  `tools/qa/placeholder_scan.py`, `tools/qa/test_placeholder_scan.py` are not in
+  `git diff --name-status 15c9459a..ca30da08`).
+- **p77 ratchet refreshed and green.** Fresh scan on `6fe4e857`:
+  554 genuine findings / 136 suppressed benign, config sha256
+  `117014065a6779ae8b27f00a111c41b72c79ed67fdb01d94570413649597320e`.
+  Regenerating the baseline on `6fe4e857` gives sha256
+  `1be35d7ba1379aa25d3f0cfd584769543284e31a8fc970dffb338fb63ff8d12a`, exactly
+  the committed baseline in `ca30da08`. On `ca30da08`,
+  `python tools\qa\placeholder_scan.py --root . --gate --strict-stale` exits 0:
+  baseline 554 / current 554, new=0, stale=0, config matched, 136 suppressed.
+  Ratchet audit vs main baseline 716 -> 554: delta -162, new=74 (56
+  `same_path_rule_changed_line` + 18 `rule_exists_other_path`), stale=236,
+  `audit_ok=True`, `config_match=True`, `unexplained_new_rules=[]`; 0 of the 74
+  new findings are in files changed by the p90 candidate. The 74 new findings
+  are in pre-existing gameplay/story/scoring_ui files (largest: 32 in
+  `src/gameplay/bar_rules.cpp`, 4 in `src/story/src/vm.cpp`, 4 in
+  `src/ui/runtime/ui_extracted.cpp`), i.e. baseline-rule drift outside p90's
+  changed paths, not new placeholders added by this task.
+- **Build and full test suite pass independently under MSVC.** `cmake --build`
+  exits 0 (105 executables in `bin`); serial `ctest --test-dir ...
+  --output-on-failure` prints `100% tests passed, 0 tests failed out of 184`
+  (exit 0, real 79.09 s, saved to `%TEMP%\opencode\p90_candidate_ctest_serial.txt`).
+  Targeted runs: `dg_runtime_app_tests.exe` 26/26, `dg_ui_tests.exe --out-dir
+  ...` 114/114, `dg_scoring_ui_tests.exe` 11/11, all exit 0.
+- **Runtime and replay smoke checks pass.** Built `drunken_goddess.exe` default
+  run exits 0 with real session telemetry:
+  `app: runtime session ticks=120 final_state=boot_logo
+  framebuffer_sha256=6eb8a5a28bfc265cae18371d38f0da40d99625dd6ed813846a555ab74aaa28ba`.
+  Built `dg_replay.exe` (sha256
+  `a6926e0f8192b66582889a199d3a10462f0b1204cc8074b77ea79d8b9c369b50`) replays
+  `tests\replay\golden\boot_flow.replay.json` with `replay ok hash_match=yes`
+  (trace `daa94841...`, 69 frames/94 ticks/19 events/7 transitions) and
+  `analysis\rev\vectors\p46_pause_frames.replay.json` with `replay ok
+  hash_match=yes` (trace `d8ea74e0...`, transitions=2), both rc 0.
+  `tools\rev\verify_input_dossier.py` standalone: `passed=1056 failed=0 skipped=2
+  total=1058` (original cache absent + no `--cli`); with `--cli` pointing at the
+  built `dg_replay.exe`: `passed=1098 failed=0 skipped=1 total=1099` (only
+  original cache skip), both exit 0.
+- **Unit tests for the gates pass.** `python -m unittest
+  tools.ci.test_wave5_no_placeholders` -> 10 tests OK;
+  `python -m unittest tools.qa.test_placeholder_scan` -> 35 tests OK.
+- **scoring_ui test rewrite reviewed against recovered/p86 semantics.** The
+  absolute cross-host FNV hash pins in `tests/scoring_ui/test_scoring_ui.cpp`
+  were removed because the runtime now loads real host sfnt faces; they are
+  replaced by structural text/render stats, state-separation, and same-host
+  independent-runtime determinism checks (all 11 tests pass). The three changed
+  semantic checks are stale-check fixes, not silent regressions:
+  - `status_rows >= 6` -> `> 0`: the retained preceding
+    `DG_CHECK_EQ(res.status_rows, static_cast<int>(expected.status_items.size()))`
+    still asserts the exact recovered p86 status-row count (p86 changed the
+    level-up case from 6 to 4 rows), so the old `>= 6` pin was stale and the
+    `> 0` is redundant rather than a weakening.
+  - `resolve_key(item.category, item.category)` -> `resolve_key(item.category)`
+    plus explicit fallback to `item.category`: `ScoringUiBinder::resolve_key`
+    (`src/scoring_ui/scoring_ui.cpp:223-243`) returns `fallback_en` only after
+    all localized lookups fail, so the new form is behavior-equivalent.
+  - Removed `DG_CHECK(!up.plan.play_rate_resolved)`: at base `15c9459a` (which
+    already contains p86 merge `2e3b7054`) `plan_board_score_count` in
+    `src/gameplay/scoring.cpp` unconditionally sets `play_rate_resolved = true`
+    in both hook and fallback branches, so the old negative check was stale and
+    could not pass on the candidate's scoring implementation.
+    `scoring_ui` itself no longer asserts the flag, but
+    `tests/gameplay/test_p16_agent47_scoring_facade.cpp:596`,
+    `tests/gameplay/test_scoring.cpp:1481`, and `:1509` assert
+    `play_rate_resolved` directly; no coverage loss at suite level.
+- **Pre-existing repository hygiene issues (not p90 regressions).**
+  `python tools\ci\audit_repo.py --root . --skip-history --json` exits 1 with
+  exactly 73 violations on both base `15c9459a` and candidate `ca30da08`:
+  33 `board`, 32 `forbidden-artifact` PNGs under `analysis/rev/captures/shots`,
+  8 `ios-reference`. `python -m unittest tools.ci.test_audit_repo` therefore is
+  18/19 (`test_cli_working_tree_clean` fails on these 73), the same pre-existing
+  result noted by a59. `test_wave5_gates` full profile fails
+  `test_real_repo_full_profile_passes` only on pre-existing `artifact-budget`
+  debt: `analysis/` has 622 files / 158.74 MiB (budget 400 files / 120 MiB),
+  `analysis/rev/av_cue_functions.json` is 4,610,601 B (wave-5 per-file budget
+  2 MiB), and `.b64`/`.sha256` files under `analysis/rev/captures/p49/...` use
+  unsupported suffixes. Base `15c9459a` already had 613 `analysis/` files
+  (> 400) and the same audit violations; the p90 candidate did not introduce
+  these budget failures.
+- **Minor flake observation.** One parallel `ctest -j4` run failed test #4
+  `dg_test_thread`; rerunning it standalone passes (`1/1`, `PASS dg_test_thread
+  (41 checks)`, 0.18 s) and the full serial suite passes 184/184. The test file
+  `tests/platform/test_thread.cpp` is unchanged from `15c9459a`; this appears
+  to be parallel-load timing sensitivity unrelated to p90's changes.
+
+### Verification commands (candidate)
+
+```powershell
+# strict gate + p77 gate on final candidate ca30da08 (worktree p90-final)
+python tools\ci\check_wave5_no_placeholders.py --root . --strict
+python tools\qa\placeholder_scan.py --root . --gate --strict-stale
+# build + tests on code tree 6fe4e857 (worktree p90-verify, MSVC Release Ninja)
+cmake --build C:\dgps4-wt-a55\build-p90-verify
+ctest --test-dir C:\dgps4-wt-a55\build-p90-verify --output-on-failure
+C:\dgps4-wt-a55\build-p90-verify\bin\dg_runtime_app_tests.exe
+C:\dgps4-wt-a55\build-p90-verify\bin\dg_ui_tests.exe --out-dir C:\dgps4-wt-a55\build-p90-verify\ui_test_output
+C:\dgps4-wt-a55\build-p90-verify\bin\dg_scoring_ui_tests.exe
+C:\dgps4-wt-a55\build-p90-verify\bin\drunken_goddess.exe
+python tools\rev\verify_input_dossier.py
+python tools\rev\verify_input_dossier.py --cli C:\dgps4-wt-a55\build-p90-verify\bin\dg_replay.exe
+```
+
+### Handoff / status
+
+- Owner/integrator handoff: final candidate `origin/agent-12/p90` @ `ca30da08`
+  has strict PASS 0/0, p77 gate PASS 0 new/0 stale, refreshed baseline sha
+  `1be35d7b...`, independent MSVC build + 184/184 ctest pass, replay/dossier
+  checks passing, and owner report `reports/tasks/p90.md` present. No p90
+  blocker found in my verification. The remaining audit/test_wave5 failures are
+  pre-existing repository-wide budget/hygiene debt (73 audit violations, 622
+  analysis files) and were identical on the `15c9459a` base; they need a
+  separate cleanup task, not a p90 suppression.
+- PS4 console hardware/cross-link execution remains PENDING as documented by the
+  owner; I did not claim console PASS.
+- Temp worktrees/build directory used for this verification were removed after
+  evidence collection; the report update is the only committed change in this
+  phase.
