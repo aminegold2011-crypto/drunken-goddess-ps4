@@ -239,6 +239,20 @@ const std::array<LanguageSpec, kSupportedLanguageCount>& supported_languages();
 // locale "es"; empty input becomes "en".
 std::string normalize_content_language(const std::string& language);
 
+// Captured original defaults as observed in the committed 960x540 reference
+// frames (analysis/rev/captures/p49/{boot_title,late_flow} settings_general /
+// settings_sound / settings_language and analysis/rev/captures/shots/010 &
+// 012): Graphics Quality LOW, Display Settings BORDERLESS, Resolution 960x720,
+// Frame Rate 30FPS, Special Effects On, Text Speed Normal, Camera Sensitivity
+// 30, Invert Camera Off, Exploration FOV 80, Movement Speed 100%, Keyboard
+// QWERTY, Master/Music/Sound Effects/Voice volume 100/100/100/100 and English
+// selected. The runtime display-mode pair lists are represented by the single
+// captured 960x720 pair at index 0 in both lists (only the borderless list is
+// exercised by the captured BORDERLESS window mode; the live list is supplied
+// by the native display subsystem).
+SettingsContentState recorded_settings_content_state(const std::string& text_language = "en",
+                                                      int active_tab = 0);
+
 // Localized language display name (SYS_05BTN_LNG_*); empty if index invalid or
 // localization is not loaded.
 std::string language_display_name(const LocalizationStore& localization,

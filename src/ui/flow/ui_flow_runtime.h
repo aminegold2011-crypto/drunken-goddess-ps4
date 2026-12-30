@@ -37,6 +37,7 @@
 #include <vector>
 
 #include "ui/flow/ui_animation.h"
+#include "ui/flow/ui_runtime_content.h"
 #include "ui/runtime/ui_catalog.h"
 #include "ui/runtime/ui_json.h"
 #include "ui/runtime/ui_screen_runtime.h"
@@ -114,6 +115,16 @@ public:
     std::size_t rule_count() const { return rules_.size(); }
     const std::vector<std::string>& scenario_ids() const { return scenario_ids_; }
     bool apply_scenario(const std::string& scenario_id, std::string* error = nullptr);
+
+    // Composes recovered runtime content (apply_settings_content /
+    // apply_language_select_content from ui_runtime_content) over every mounted
+    // WB_Setting / WB_LanguageSelect layer using the recorded original defaults
+    // (see recorded_settings_content_state). `settings_tab` selects the active
+    // WB_Setting page (0 Basic, 1 Sound, 2 Language). apply_scenario() calls
+    // this automatically after its initial/steps ops, deriving the tab from
+    // the scenario's own UINavSwitcher op. Returns true when no layer needs
+    // content or all layers compose successfully.
+    bool apply_runtime_content(int settings_tab = 0, std::string* error = nullptr);
 
     // ---- Screen stack -----------------------------------------------------
     // `screen_or_asset` is a bindings screen id (e.g. "title") or a cooked
