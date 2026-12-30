@@ -8,8 +8,11 @@ from ui_recovery_common import (
     GENERATOR,
     LAYOUT_DIR,
     SCHEMA_FLOW,
+    REPO,
     UiData,
     canon_package,
+    canonical_json_sha256,
+    sha256_bytes,
 )
 
 
@@ -463,7 +466,9 @@ def build_datasets(data: UiData):
         rel = rec["dataset_path"]
         idx_key = rel[len("analysis/gameplay/extracted/"):] if rel.startswith("analysis/gameplay/extracted/") else rel
         idx = data._extracted_index.get(idx_key)
-        file_sha = data.prov.entries[rel]["sha256"]
+        raw_bytes = (REPO / rel).read_bytes()
+        file_sha = sha256_bytes(raw_bytes)
+        canon_sha = canonical_json_sha256(raw_bytes)
         out.append({
             "dataset_asset": rec.get("dataset_asset"),
             "name": rec.get("name"),
@@ -472,8 +477,10 @@ def build_datasets(data: UiData):
             "dataset_kind": rec.get("dataset_kind"),
             "dataset_path": rel,
             "dataset_sha256": rec.get("dataset_sha256"),
+            "dataset_canonical_sha256": canon_sha,
             "dataset_file_sha256": file_sha,
-            "dataset_hash_matches": file_sha == rec.get("dataset_sha256"),
+            "dataset_hash_matches": canon_sha == rec.get("dataset_sha256"),
+            "dataset_raw_file_matches_canonical": file_sha == canon_sha,
             "extracted_index": {
                 "category": idx.get("category"),
                 "record_count": idx.get("recordCount"),

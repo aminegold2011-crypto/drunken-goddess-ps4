@@ -80,6 +80,13 @@ def sha256_text(text: str) -> str:
     return sha256_bytes(text.encode("utf-8"))
 
 
+def canonical_json_sha256(raw: bytes) -> str:
+    """x07 dataset digest: sha256 of UTF-8 JSON re-serialized indent=2/sorted + LF."""
+    doc = json.loads(raw.decode("utf-8"))
+    canonical = (json.dumps(doc, ensure_ascii=False, indent=2, sort_keys=True) + "\n").encode("utf-8")
+    return sha256_bytes(canonical)
+
+
 def repair_cp437(text):
     """Repeatedly undo cp437->utf8 mojibake until stable.
 
@@ -731,15 +738,19 @@ class UiData:
             rel = dataset["dataset_path"]
             idx_key = rel[len("analysis/gameplay/extracted/"):] if rel.startswith("analysis/gameplay/extracted/") else rel
             idx = self._extracted_index.get(idx_key)
-            file_sha = sha256_bytes((REPO / rel).read_bytes())
+            raw_bytes = (REPO / rel).read_bytes()
+            file_sha = sha256_bytes(raw_bytes)
+            canon_sha = canonical_json_sha256(raw_bytes)
             artifact = {
                 "kind": "dataset",
                 "dataset_asset": dataset.get("dataset_asset"),
                 "dataset_kind": dataset.get("dataset_kind"),
                 "dataset_path": rel,
                 "dataset_sha256": dataset.get("dataset_sha256"),
+                "dataset_canonical_sha256": canon_sha,
                 "dataset_file_sha256": file_sha,
-                "dataset_hash_matches": file_sha == dataset.get("dataset_sha256"),
+                "dataset_hash_matches": canon_sha == dataset.get("dataset_sha256"),
+                "dataset_raw_file_matches_canonical": file_sha == canon_sha,
                 "extracted_index": {
                     "category": idx.get("category"),
                     "record_count": idx.get("recordCount"),

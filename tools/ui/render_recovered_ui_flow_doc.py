@@ -778,14 +778,18 @@ def build_doc() -> str:
     for d in flow["datasets"]:
         rows.append((code(d["name"]), d.get("class", ""), code(d.get("ue_path", "")),
                      code(d.get("dataset_path", "")), d.get("dataset_hash_matches", ""),
-                     code(d.get("dataset_file_sha256", "")[:16])))
-    lines.extend(table(("Asset", "Class", "UE path", "Committed dataset", "Record hash matches",
-                        "Dataset record sha256[:16]"), rows))
+                     code(d.get("dataset_file_sha256", "")[:16]),
+                     code(d.get("dataset_canonical_sha256", "")[:16])))
+    lines.extend(table(("Asset", "Class", "UE path", "Committed dataset", "Canonical hash matches",
+                        "File sha256[:16]", "Canonical sha256[:16]"), rows))
     add("")
-    add("The dataset `dataset_hash_matches=false` value means the committed dataset file hash and")
-    add("the extracted per-record hash differ (the dataset file is the committed compiled JSON;")
-    add("the record hash is the extracted index entry). Both are recorded so the port can choose")
-    add("the committed dataset as the runtime source.")
+    add("`dataset_sha256` in the UI layout bundle is the SHA-256 of the committed dataset")
+    add("re-serialized canonically (UTF-8, sorted keys, 2-space indent, single LF);")
+    add("`dataset_canonical_sha256` recomputes that digest and `dataset_hash_matches=true`")
+    add("for all 9 datasets. `dataset_file_sha256` is the raw committed file hash recorded in")
+    add("the extracted gameplay index; the raw bytes differ from the canonical re-serialization")
+    add("for all 9 datasets (`dataset_raw_file_matches_canonical=false`). Both digests are")
+    add("recorded so the runtime can use the committed dataset as its source.")
     add("")
 
     add("### Asset gaps (6 map gaps)")

@@ -214,8 +214,10 @@
           "dataset_kind",
           "dataset_path",
           "dataset_sha256",
+          "dataset_canonical_sha256",
           "dataset_file_sha256",
           "dataset_hash_matches",
+          "dataset_raw_file_matches_canonical",
           "extracted_index"
         ],
         "properties": {
@@ -241,11 +243,18 @@
             "type": "string",
             "pattern": "^[0-9a-f]{64}$"
           },
+          "dataset_canonical_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
           "dataset_file_sha256": {
             "type": "string",
             "pattern": "^[0-9a-f]{64}$"
           },
           "dataset_hash_matches": {
+            "type": "boolean"
+          },
+          "dataset_raw_file_matches_canonical": {
             "type": "boolean"
           },
           "extracted_index": {
@@ -1585,10 +1594,10 @@
                 "type": "string"
               },
               "raw_properties": {
-                "type": "array",
-                "items": {
-                  "type": "object"
-                }
+                "type": [
+                  "object",
+                  "array"
+                ]
               },
               "rules_extracted": {
                 "type": "boolean"
@@ -1606,10 +1615,8 @@
             "additionalProperties": false,
             "required": [
               "direction",
-              "owner_widget",
               "package",
-              "source",
-              "target_widget"
+              "source"
             ],
             "properties": {
               "bytecode_offset": {

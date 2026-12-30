@@ -625,10 +625,13 @@ def run_structural_checks(root: Path) -> list[tuple[bool, str, str]]:
     for heading in DOC_REQUIRED_HEADINGS:
         if heading not in doc_text:
             doc_errors.append(f"missing heading {heading!r}")
+    size_needles = tuple(
+        f"{len((root / rel).read_bytes()):,}" for rel in (FLOW_REL, MAP_REL, GOLDEN_REL)
+    )
     for needle in (
         "0x144decde0", "0x144df26b0", "SYS_05BTN_ING_070", "WB_MainGame_HandCheckButton",
-        "279", "583", "1028", "1,037,742", "4,558,326", "731,634",
-    ):
+        "279", "583", "1028",
+    ) + size_needles:
         if needle not in doc_text:
             doc_errors.append(f"missing expected fact {needle!r}")
     if "TODO" in doc_text or "TBD" in doc_text:

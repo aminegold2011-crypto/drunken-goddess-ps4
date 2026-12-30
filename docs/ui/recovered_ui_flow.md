@@ -21,8 +21,8 @@ are marked `partial` with their remaining gap and next probe; nothing is invente
 
 | Deliverable | Bytes | SHA-256 |
 | --- | --- | --- |
-| `analysis/ui/recovered_ui_flow.json` | 1,037,742 | `070898e90a823e4557b26fc5c3fdbf2068e6c7ee9386adf0fb3c0d33c0025c73` |
-| `analysis/ui/widget_assets_map.json` | 4,558,326 | `71e8666eae0dba0179bfe6433f5473531db3d2af6ce9e193d60976b6c94f655d` |
+| `analysis/ui/recovered_ui_flow.json` | 1,039,056 | `ad9441479075dc23849226b34ac0243b330202e4ef3e2f700c16e2178e094e5b` |
+| `analysis/ui/widget_assets_map.json` | 4,559,658 | `d0b11c2dcbc0d80ba806dc42497c4e0788941398add32701143ae5b4674a155c` |
 | `tests/ui/goldens/screen_trees.json` | 731,634 | `abe9336b317e97569414d53ea2c69a02d5866482def18fab60698408ab689dd9` |
 
 This document is the fourth deliverable (`docs/ui/recovered_ui_flow.md`); its SHA-256 changes with every
@@ -1304,22 +1304,25 @@ By scope:
 
 ### Datasets bound (9)
 
-| Asset | Class | UE path | Committed dataset | Record hash matches | Dataset record sha256[:16] |
-| --- | --- | --- | --- | --- | --- |
-| `CS_Menu_Exit` | CBS_ScriptAsset | `/Game/Bacchus/EventScript/Menu/CS_Menu_Exit` | `analysis/gameplay/extracted/event_scripts/menu.json` | false | `74ca08cba18feebc` |
-| `DA_Drink_0010` | BCS_DrinkDataAsset | `/Game/Bacchus/Gameplay/MainGame/Drink/DA_Drink_0010` | `analysis/gameplay/extracted/data/drinks.json` | false | `78c42ba460970092` |
-| `DA_Drink_0020` | BCS_DrinkDataAsset | `/Game/Bacchus/Gameplay/MainGame/Drink/DA_Drink_0020` | `analysis/gameplay/extracted/data/drinks.json` | false | `78c42ba460970092` |
-| `DA_Drink_0040` | BCS_DrinkDataAsset | `/Game/Bacchus/Gameplay/MainGame/Drink/DA_Drink_0040` | `analysis/gameplay/extracted/data/drinks.json` | false | `78c42ba460970092` |
-| `DA_SkillItemV2_0001` | BCS_SkillItemDataAsset | `/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0001` | `analysis/gameplay/extracted/data/skill_items.json` | false | `c5107e1aa0ab4209` |
-| `DA_SkillItemV2_0003` | BCS_SkillItemDataAsset | `/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0003` | `analysis/gameplay/extracted/data/skill_items.json` | false | `c5107e1aa0ab4209` |
-| `DA_StaffRoll` | BCS_StaffRollDataAsset | `/Game/Bacchus/EventScript/StaffRoll/DA_StaffRoll` | `analysis/gameplay/extracted/ui/staff_rolls.json` | false | `4f485ab9e2680c95` |
-| `DA_Tips` | BCS_TipsDataAsset | `/Game/Bacchus/Gameplay/MainGame/Tips/DA_Tips` | `analysis/gameplay/extracted/data/tips.json` | false | `f3e56059e246b74b` |
-| `DT_PlayerLevelStatus` | DataTable | `/Game/Bacchus/Gameplay/MainGame/DT_PlayerLevelStatus` | `analysis/gameplay/extracted/data/tables/DT_PlayerLevelStatus.json` | false | `f8f6cfe566181998` |
+| Asset | Class | UE path | Committed dataset | Canonical hash matches | File sha256[:16] | Canonical sha256[:16] |
+| --- | --- | --- | --- | --- | --- | --- |
+| `CS_Menu_Exit` | CBS_ScriptAsset | `/Game/Bacchus/EventScript/Menu/CS_Menu_Exit` | `analysis/gameplay/extracted/event_scripts/menu.json` | true | `74ca08cba18feebc` | `db3cde63657f6c78` |
+| `DA_Drink_0010` | BCS_DrinkDataAsset | `/Game/Bacchus/Gameplay/MainGame/Drink/DA_Drink_0010` | `analysis/gameplay/extracted/data/drinks.json` | true | `78c42ba460970092` | `47f2c9bbe513c7e0` |
+| `DA_Drink_0020` | BCS_DrinkDataAsset | `/Game/Bacchus/Gameplay/MainGame/Drink/DA_Drink_0020` | `analysis/gameplay/extracted/data/drinks.json` | true | `78c42ba460970092` | `47f2c9bbe513c7e0` |
+| `DA_Drink_0040` | BCS_DrinkDataAsset | `/Game/Bacchus/Gameplay/MainGame/Drink/DA_Drink_0040` | `analysis/gameplay/extracted/data/drinks.json` | true | `78c42ba460970092` | `47f2c9bbe513c7e0` |
+| `DA_SkillItemV2_0001` | BCS_SkillItemDataAsset | `/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0001` | `analysis/gameplay/extracted/data/skill_items.json` | true | `c5107e1aa0ab4209` | `3713c0e65aa9212f` |
+| `DA_SkillItemV2_0003` | BCS_SkillItemDataAsset | `/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0003` | `analysis/gameplay/extracted/data/skill_items.json` | true | `c5107e1aa0ab4209` | `3713c0e65aa9212f` |
+| `DA_StaffRoll` | BCS_StaffRollDataAsset | `/Game/Bacchus/EventScript/StaffRoll/DA_StaffRoll` | `analysis/gameplay/extracted/ui/staff_rolls.json` | true | `4f485ab9e2680c95` | `ad427c61e5ae5613` |
+| `DA_Tips` | BCS_TipsDataAsset | `/Game/Bacchus/Gameplay/MainGame/Tips/DA_Tips` | `analysis/gameplay/extracted/data/tips.json` | true | `f3e56059e246b74b` | `6fa8e591934a416a` |
+| `DT_PlayerLevelStatus` | DataTable | `/Game/Bacchus/Gameplay/MainGame/DT_PlayerLevelStatus` | `analysis/gameplay/extracted/data/tables/DT_PlayerLevelStatus.json` | true | `f8f6cfe566181998` | `0c5ffddc1fc0fa14` |
 
-The dataset `dataset_hash_matches=false` value means the committed dataset file hash and
-the extracted per-record hash differ (the dataset file is the committed compiled JSON;
-the record hash is the extracted index entry). Both are recorded so the port can choose
-the committed dataset as the runtime source.
+`dataset_sha256` in the UI layout bundle is the SHA-256 of the committed dataset
+re-serialized canonically (UTF-8, sorted keys, 2-space indent, single LF);
+`dataset_canonical_sha256` recomputes that digest and `dataset_hash_matches=true`
+for all 9 datasets. `dataset_file_sha256` is the raw committed file hash recorded in
+the extracted gameplay index; the raw bytes differ from the canonical re-serialization
+for all 9 datasets (`dataset_raw_file_matches_canonical=false`). Both digests are
+recorded so the runtime can use the committed dataset as its source.
 
 ### Asset gaps (6 map gaps)
 
