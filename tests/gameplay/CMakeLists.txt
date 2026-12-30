@@ -192,6 +192,25 @@ if(DG_P16_AGENT51_HAVE_NATIVE_SEARCH_API AND TARGET dg_search_collection)
     "${CMAKE_CURRENT_SOURCE_DIR}/..")
   target_link_libraries(dg_p16_agent29_search_exe_conformance PRIVATE
     dg_search_collection dg_gameplay_data dg_warnings)
+
+  # p16 agent-53 standalone test + JSONL adapter for the 15 agent-29
+  # CountUnlockedSpecialDrinks 0x144dcdac0 real-exe vectors via the recovered
+  # native_count_unique_special_drinks API (new p16_agent53_* files only).
+  add_executable(dg_p16_agent53_count_drinks_tests
+    p16_agent53_count_drinks_tests.cpp)
+  target_include_directories(dg_p16_agent53_count_drinks_tests PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}/..")
+  target_compile_definitions(dg_p16_agent53_count_drinks_tests PRIVATE
+    "DG_P16_AGENT53_VECTORS_PATH=\"${CMAKE_CURRENT_SOURCE_DIR}/../../analysis/rev/p16_agent29_search_vectors.json\"")
+  target_link_libraries(dg_p16_agent53_count_drinks_tests PRIVATE
+    dg_search_collection dg_gameplay_data dg_warnings)
+
+  add_executable(dg_p16_agent53_count_drinks_conformance
+    p16_agent53_count_drinks_conformance.cpp)
+  target_include_directories(dg_p16_agent53_count_drinks_conformance PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}/..")
+  target_link_libraries(dg_p16_agent53_count_drinks_conformance PRIVATE
+    dg_search_collection dg_gameplay_data dg_warnings)
 endif()
 
 if(NOT DG_TARGET_PS4)
@@ -201,6 +220,10 @@ if(NOT DG_TARGET_PS4)
   add_test(NAME gameplay.search_collection COMMAND dg_search_collection_tests)
   add_test(NAME gameplay.search_p06_vectors COMMAND dg_search_p06_vectors_tests)
   add_test(NAME gameplay.search_p16_agent46_vectors COMMAND dg_search_p16_agent46_vectors_tests)
+  if(TARGET dg_p16_agent53_count_drinks_tests)
+    add_test(NAME gameplay.p16_agent53_count_drinks_tests
+      COMMAND dg_p16_agent53_count_drinks_tests)
+  endif()
   if(TARGET dg_search_runtime_tests)
     add_test(NAME gameplay.search_runtime COMMAND dg_search_runtime_tests)
   endif()
@@ -228,6 +251,12 @@ if(NOT DG_TARGET_PS4)
           "${CMAKE_CURRENT_SOURCE_DIR}/../../tools/gameplay/p16_agent29_search_conformance.py"
           --harness "$<TARGET_FILE:dg_p16_agent29_search_exe_conformance>"
           --allow-known-open)
+    endif()
+    if(TARGET dg_p16_agent53_count_drinks_conformance)
+      add_test(NAME gameplay.p16_agent53_count_drinks_conformance
+        COMMAND "${Python3_EXECUTABLE}"
+          "${CMAKE_CURRENT_SOURCE_DIR}/../../tools/gameplay/p16_agent53_count_drinks_conformance.py"
+          --harness "$<TARGET_FILE:dg_p16_agent53_count_drinks_conformance>")
     endif()
   endif()
   if(TARGET dg_p16_agent32_fam_conformance)
