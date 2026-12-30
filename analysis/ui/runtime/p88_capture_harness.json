@@ -718,7 +718,7 @@
   "entries_with_port_scenario": 57,
   "evidence": "analysis/ui/runtime/p88_parity.json",
   "evidence_schema": "dgps4.p88_parity/1",
-  "evidence_sha256": "fc1f104ecd57c8538f8af892617685e87633e8560dd8fcbd2ef89d66a860b874",
+  "evidence_sha256": "9ad5c993273db9b525a8222a8e83d445d64f4a7cd7af13e99a9309f65b7c543e",
   "full_frame_fail_count": 57,
   "full_frame_pass_entries": [],
   "manifest_sha_mismatches": [],
@@ -730,9 +730,9 @@
    "clear_color_override": null,
    "exe": {
     "filename": "dg_ui_real_flow_demo.exe",
-    "sha256": "4be3bf6771733ad3da9f984cc1b0854de68f1cbd08c404bcdda1cf34dd4300f5"
+    "sha256": "f949d6c95d5f22fed85b1df6da763616ca15ee40f5651ce80964362361fa45d4"
    },
-   "label": "agent-19-p88-a22+a56-merged"
+   "label": "agent-33/p88-8d3e39a0-srgb-title-a56-content"
   },
   "port_scenarios_referenced": [
    "language_select",
@@ -826,188 +826,188 @@
    "white": "0xFFFFFFFF"
   },
   "demo": {
-   "bytes": 1826429,
+   "bytes": 923648,
    "filename": "dg_ui_real_flow_demo.exe",
-   "sha256": "4be3bf6771733ad3da9f984cc1b0854de68f1cbd08c404bcdda1cf34dd4300f5"
+   "sha256": "f949d6c95d5f22fed85b1df6da763616ca15ee40f5651ce80964362361fa45d4"
   },
   "failures": [],
   "frames_expected": 84,
   "scenarios": [
    {
-    "black_fnv1a64": "0x0A3C3402444A4290",
-    "default_fnv1a64": "0x0A3C3402444A4290",
+    "black_fnv1a64": "0xA8544C3A74BFA44D",
+    "default_fnv1a64": "0xA8544C3A74BFA44D",
     "draw_calls": 306,
     "scenario": "boot",
     "text_missing_glyphs": 0,
-    "white_fnv1a64": "0x0A3C3402444A4290"
+    "white_fnv1a64": "0xA8544C3A74BFA44D"
    },
    {
-    "black_fnv1a64": "0xFD49106CA8BAF339",
-    "default_fnv1a64": "0xFD49106CA8BAF339",
+    "black_fnv1a64": "0xF0ACCA55C75FF84C",
+    "default_fnv1a64": "0xF0ACCA55C75FF84C",
     "draw_calls": 265,
     "scenario": "language_select",
     "text_missing_glyphs": 0,
-    "white_fnv1a64": "0xFD49106CA8BAF339"
+    "white_fnv1a64": "0xF0ACCA55C75FF84C"
    },
    {
-    "black_fnv1a64": "0xEA87B54CBA9C1C31",
-    "default_fnv1a64": "0xCBEC7AA0624A2798",
+    "black_fnv1a64": "0x05C9FEF1D742DA40",
+    "default_fnv1a64": "0xC3521084E0878B53",
     "draw_calls": 131,
     "scenario": "title_default",
     "text_missing_glyphs": 0,
-    "white_fnv1a64": "0x96268DEB6D965204"
+    "white_fnv1a64": "0x31619F3BC391CE5F"
    },
    {
-    "black_fnv1a64": "0xEA87B54CBA9C1C31",
-    "default_fnv1a64": "0xCBEC7AA0624A2798",
+    "black_fnv1a64": "0xD1F319EA2EA3CAAB",
+    "default_fnv1a64": "0x27E00E9446DA95E8",
     "draw_calls": 131,
     "scenario": "title_has_save",
     "text_missing_glyphs": 0,
-    "white_fnv1a64": "0x96268DEB6D965204"
+    "white_fnv1a64": "0x8586CB5415966BEA"
    },
    {
-    "black_fnv1a64": "0x2519A0F5CECD6FC5",
-    "default_fnv1a64": "0xE819BCEBAFFF8C95",
+    "black_fnv1a64": "0x7ABE58D62F1F38B4",
+    "default_fnv1a64": "0x7CA9792D5BC6FC24",
     "draw_calls": 152,
     "scenario": "title_exit_confirm",
     "text_missing_glyphs": 0,
-    "white_fnv1a64": "0xFEEA625F3768F46A"
+    "white_fnv1a64": "0xC0620D700DBE4D33"
    },
    {
-    "black_fnv1a64": "0xDDA293314F8D60C4",
-    "default_fnv1a64": "0xFBC27985F3281614",
+    "black_fnv1a64": "0xE032091345530C3B",
+    "default_fnv1a64": "0x2665C5DF2328EB3A",
     "draw_calls": 159,
     "scenario": "title_delete_confirm",
     "text_missing_glyphs": 0,
-    "white_fnv1a64": "0x6D06884EF7252DC7"
+    "white_fnv1a64": "0x2EB56AEB61A2CCCA"
    },
    {
-    "black_fnv1a64": "0x78507CC00A7C454A",
-    "default_fnv1a64": "0x78507CC00A7C454A",
+    "black_fnv1a64": "0x8B6EF6FF4A303414",
+    "default_fnv1a64": "0x8B6EF6FF4A303414",
     "draw_calls": 150,
     "scenario": "credits",
     "text_missing_glyphs": 0,
-    "white_fnv1a64": "0x78507CC00A7C454A"
+    "white_fnv1a64": "0x8B6EF6FF4A303414"
    },
    {
-    "black_fnv1a64": "0x57FC059E40BD2716",
-    "default_fnv1a64": "0xE6ACC20C2F520FD7",
+    "black_fnv1a64": "0x4D4627DB7FC91283",
+    "default_fnv1a64": "0xEB1E74E2D3DCF0DA",
     "draw_calls": 153,
     "scenario": "difficulty_select",
     "text_missing_glyphs": 0,
-    "white_fnv1a64": "0xFC44EEE44035E15A"
+    "white_fnv1a64": "0x09F28EBCB46FD350"
    },
    {
-    "black_fnv1a64": "0x6F115A464754D46A",
-    "default_fnv1a64": "0xEF1D4AE386A6A538",
+    "black_fnv1a64": "0xCB67ADACEBB7218D",
+    "default_fnv1a64": "0x2120D0E89DFF8E83",
     "draw_calls": 452,
     "scenario": "settings_basic",
     "text_missing_glyphs": 1,
-    "white_fnv1a64": "0x7DC736134C430538"
+    "white_fnv1a64": "0x3F28C47365593814"
    },
    {
-    "black_fnv1a64": "0x81F2F21DEBBB0885",
-    "default_fnv1a64": "0xEE6679A636E51F60",
+    "black_fnv1a64": "0xAA8BC53C604F2AB7",
+    "default_fnv1a64": "0x95294B1E46BA33BA",
     "draw_calls": 299,
     "scenario": "settings_sound",
     "text_missing_glyphs": 0,
-    "white_fnv1a64": "0xBA0E58979C839E2E"
+    "white_fnv1a64": "0x733EC0DB0854F32C"
    },
    {
-    "black_fnv1a64": "0xA1A9EC99EE08D97C",
-    "default_fnv1a64": "0x4851542C66038118",
+    "black_fnv1a64": "0xA2BFCAAE1E42A25E",
+    "default_fnv1a64": "0xCACFBA6FF1F7A371",
     "draw_calls": 492,
     "scenario": "settings_language",
     "text_missing_glyphs": 0,
-    "white_fnv1a64": "0xBA4B61A60B71676B"
+    "white_fnv1a64": "0x366BBDB27CC58799"
    },
    {
-    "black_fnv1a64": "0xBA15251EEDEAA7C8",
-    "default_fnv1a64": "0xD638DF3F3152833A",
+    "black_fnv1a64": "0x4CB0CA4208330191",
+    "default_fnv1a64": "0xC9F0819FD12A6903",
     "draw_calls": 475,
     "scenario": "settings_confirm",
     "text_missing_glyphs": 1,
-    "white_fnv1a64": "0x0575D824F98917F2"
+    "white_fnv1a64": "0x6A33850078D87817"
    },
    {
-    "black_fnv1a64": "0x29A0F4F7D5719792",
-    "default_fnv1a64": "0xF6244F9A7F376A7F",
+    "black_fnv1a64": "0xFAE3BB69B5E993FE",
+    "default_fnv1a64": "0x4D0F9606F56435F6",
     "draw_calls": 57,
     "scenario": "main_hud",
     "text_missing_glyphs": 0,
-    "white_fnv1a64": "0xBD0199BB968D8B9C"
+    "white_fnv1a64": "0x87C1E23442ED9777"
    },
    {
-    "black_fnv1a64": "0x4B197295DEC7500D",
-    "default_fnv1a64": "0xF7B3440E7CF59328",
+    "black_fnv1a64": "0x50742A6129284571",
+    "default_fnv1a64": "0xFEF5B98E6658FE0D",
     "draw_calls": 72,
     "scenario": "bar_hud",
     "text_missing_glyphs": 0,
-    "white_fnv1a64": "0xFE5EAAE004249396"
+    "white_fnv1a64": "0xDD664D3270D30D01"
    },
    {
-    "black_fnv1a64": "0xC1FE001AF9C12AA5",
-    "default_fnv1a64": "0x1C3414C6DC7A1EB9",
+    "black_fnv1a64": "0x3C1013586C102C48",
+    "default_fnv1a64": "0xB669895AAB078784",
     "draw_calls": 468,
     "scenario": "game_menu",
     "text_missing_glyphs": 0,
-    "white_fnv1a64": "0x21B1D91FF1A2DADF"
+    "white_fnv1a64": "0xD2B7929936B8B20E"
    },
    {
-    "black_fnv1a64": "0x1098E07D902AC4A4",
-    "default_fnv1a64": "0xCA7F403E775D94BC",
+    "black_fnv1a64": "0xE7A3086B2446C862",
+    "default_fnv1a64": "0x44A0E8CB8A2467B4",
     "draw_calls": 549,
     "scenario": "game_menu_title_confirm",
     "text_missing_glyphs": 0,
-    "white_fnv1a64": "0xE5165A0E99FC3A4D"
+    "white_fnv1a64": "0x55F6589699CF6443"
    },
    {
-    "black_fnv1a64": "0xEA4E8E00052091DF",
-    "default_fnv1a64": "0xF29D9CD43340DE44",
+    "black_fnv1a64": "0x443F7A5AB62D84CF",
+    "default_fnv1a64": "0xE1D8DE9C73BE2DF4",
     "draw_calls": 487,
     "scenario": "game_menu_quit",
     "text_missing_glyphs": 0,
-    "white_fnv1a64": "0xC30FB3F55769A97E"
+    "white_fnv1a64": "0xA1AE8572DBA529DB"
    },
    {
-    "black_fnv1a64": "0xB39940A0B478B1BC",
-    "default_fnv1a64": "0x16D4BD097CB1999D",
+    "black_fnv1a64": "0x70F99785B996511F",
+    "default_fnv1a64": "0xA7B2FF6804EBFF7D",
     "draw_calls": 84,
     "scenario": "trick_list",
     "text_missing_glyphs": 0,
-    "white_fnv1a64": "0x881D3EAC0EFBFF26"
+    "white_fnv1a64": "0x9F327C4EEC97F2E6"
    },
    {
-    "black_fnv1a64": "0xDF740DAFE2F9E376",
-    "default_fnv1a64": "0xDF740DAFE2F9E376",
+    "black_fnv1a64": "0xF87866AC47BFCE99",
+    "default_fnv1a64": "0xF87866AC47BFCE99",
     "draw_calls": 84,
     "scenario": "game_over",
     "text_missing_glyphs": 0,
-    "white_fnv1a64": "0xDF740DAFE2F9E376"
+    "white_fnv1a64": "0xF87866AC47BFCE99"
    },
    {
-    "black_fnv1a64": "0x1628319E1FC86A22",
-    "default_fnv1a64": "0x0FB33EEA84F1363B",
+    "black_fnv1a64": "0x95FDBD76CE33D21E",
+    "default_fnv1a64": "0x531EFA475FE07192",
     "draw_calls": 85,
     "scenario": "choice",
     "text_missing_glyphs": 0,
-    "white_fnv1a64": "0xC48E045A890BB03F"
+    "white_fnv1a64": "0xDE2450D99A1C2A4C"
    },
    {
-    "black_fnv1a64": "0xF87A35331658F6CF",
-    "default_fnv1a64": "0x5CC7750E9E32DE0C",
+    "black_fnv1a64": "0x37C4149B9B99A681",
+    "default_fnv1a64": "0x0F40842CDB595BD4",
     "draw_calls": 146,
     "scenario": "choice_simple",
     "text_missing_glyphs": 0,
-    "white_fnv1a64": "0x07AC8388A555824C"
+    "white_fnv1a64": "0x6EB8659CE25C0DDE"
    },
    {
-    "black_fnv1a64": "0xB76E2CB6E3850D08",
-    "default_fnv1a64": "0xB76E2CB6E3850D08",
+    "black_fnv1a64": "0x76DF505B29409804",
+    "default_fnv1a64": "0x76DF505B29409804",
     "draw_calls": 18,
     "scenario": "ending",
     "text_missing_glyphs": 0,
-    "white_fnv1a64": "0xB76E2CB6E3850D08"
+    "white_fnv1a64": "0x76DF505B29409804"
    },
    {
     "black_fnv1a64": "0x0F5DA1B8FCE5C255",
@@ -1015,31 +1015,31 @@
     "draw_calls": 9,
     "scenario": "ending_kari",
     "text_missing_glyphs": 0,
-    "white_fnv1a64": "0x838D59759D150F65"
+    "white_fnv1a64": "0xE82424FC8BCBFCA1"
    },
    {
-    "black_fnv1a64": "0xA3AD5B20CD5525C7",
-    "default_fnv1a64": "0x7345FA0D680EFA5D",
+    "black_fnv1a64": "0x58FD0FDF305F0605",
+    "default_fnv1a64": "0x23840C128F974DF7",
     "draw_calls": 79,
     "scenario": "tips",
     "text_missing_glyphs": 0,
-    "white_fnv1a64": "0xD176E817E112124C"
+    "white_fnv1a64": "0xFA21ECD420893200"
    },
    {
-    "black_fnv1a64": "0x30B3C6478ACFC1C1",
-    "default_fnv1a64": "0x30B3C6478ACFC1C1",
+    "black_fnv1a64": "0x20123173C1355AD5",
+    "default_fnv1a64": "0x20123173C1355AD5",
     "draw_calls": 23,
     "scenario": "comic",
     "text_missing_glyphs": 0,
-    "white_fnv1a64": "0x30B3C6478ACFC1C1"
+    "white_fnv1a64": "0x20123173C1355AD5"
    },
    {
-    "black_fnv1a64": "0x0D22F343A55AAF49",
-    "default_fnv1a64": "0x7A9D910705832F5B",
+    "black_fnv1a64": "0xA4173AFF37F4CDB5",
+    "default_fnv1a64": "0x4AC5AFF84FF6F65A",
     "draw_calls": 61,
     "scenario": "search_mode",
     "text_missing_glyphs": 0,
-    "white_fnv1a64": "0x632ABC43AA1E0109"
+    "white_fnv1a64": "0x92F608DC590294DE"
    },
    {
     "black_fnv1a64": "0x0523B271460F0EC4",
@@ -1050,12 +1050,12 @@
     "white_fnv1a64": "0x530D57B9922957A8"
    },
    {
-    "black_fnv1a64": "0x0D4064C7FE8C3229",
-    "default_fnv1a64": "0xEAEBEF272A92B10D",
+    "black_fnv1a64": "0x3A15334CF2654265",
+    "default_fnv1a64": "0xD8022CF4695D7F8C",
     "draw_calls": 58,
     "scenario": "drink_result",
     "text_missing_glyphs": 0,
-    "white_fnv1a64": "0x68B61DF9C5E56979"
+    "white_fnv1a64": "0x629AC860D2BAFBAA"
    }
   ],
   "scenarios_total": 28,
