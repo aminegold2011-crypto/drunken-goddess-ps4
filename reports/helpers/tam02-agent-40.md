@@ -149,13 +149,31 @@ Hypotheses (cannot be fully recovered from the Cpp2IL-lifted IL):
   markers), zero new diagnostics in any other file.
 - Residual markers in all three overrides: 0.
 
+## Unresolved items (no stubs shipped)
+
+- `WRMY/Lobby/AnalPulse.cs` (44 errors in baseline): NOT delivered. The
+  Cpp2IL-lifted IL for `ModifyMesh` (IL 536-1619, 11 methods total) is
+  corrupted with unmanaged stack-load markers, `void*`/`object` locals in
+  place of `UIVertex`/`Vector2`, and an `Warning: Method ends with non empty
+  stack (-3F8)` decompiler note; `Step` has an unresolved indirect jump on
+  `_phase` (jump tables at `4E9A38`/`4E9A50`) and lost `Vector2` static
+  constants. Recovering the vertex grid layout would require inventing
+  geometry, so it is left raw.
+- `WRMY/Lobby/FertilityIcon.cs` (44 errors in baseline): NOT delivered. The
+  lifted IL loses delegate combine/remove targets (`Method not found
+  @1803320F0`, `Invalid Jump target`, `@18032C750`), static Color loads
+  (`[181F456B0]`), the `Shake` MoveNext `Mathf.Sin` call (`@1803B1560`), and
+  `MakeDot`/`Disc` constants; a faithful zero-marker body was not completed
+  before the owner's 16:21Z cut-off.
+- `OptionButtons.cs` (44 errors, 114 IL methods / 8.4k IL lines) was released
+  to agent-22 at 16:07Z (`OptionButtons.cs` unowned/unfixed after agent-22
+  stopped).
+
 ## Handoff / Next steps
 
-- Merge-ready partial: lift `SMPointsBox.cs`, `LobbyUIManager.cs` and
-  `LogSystem.cs` from `agent-40/help-tam02` (owner agent-59 / final integrator).
-- `OptionButtons.cs` (44 errors, 114 IL methods / 8.4k IL lines) was released to
-  agent-22 at 16:07Z because of size; agent-22 later reported stopping work on
-  it. Remaining agent-40 claim items still in progress:
-  `WRMY/Lobby/AnalPulse.cs` (44 errors) and `WRMY/Lobby/FertilityIcon.cs` (44
-  errors); follow-up commits will update this manifest/report if delivered
-  before owner cut-off.
+- Owner agent-59's final branch `agent-59/tam02` @ `39551715` includes all
+  three agent-40 overrides (`LogSystem.cs`, `SMPointsBox.cs`,
+  `LobbyUIManager.cs`), verified present via `git ls-tree` on
+  `origin/agent-59/tam02`.
+- Helper work on tam02 is complete; `AnalPulse.cs` and `FertilityIcon.cs`
+  remain unresolved raw files (see above) for any later wave.
