@@ -1,42 +1,11 @@
 {
   "extra_sections": [],
   "inputs_sha256": "7db13c19cf635c7f587ea08d0ad64a7b5a64d84d75bd56acfd4fdb93d9000ba9",
-  "mismatch_count": 5,
-  "mismatches": [
-    {
-      "actual": true,
-      "expected": false,
-      "path": "u10_can_advance[12].result",
-      "reason": "value_mismatch"
-    },
-    {
-      "actual": true,
-      "expected": false,
-      "path": "u10_can_advance[13].result",
-      "reason": "value_mismatch"
-    },
-    {
-      "actual": true,
-      "expected": false,
-      "path": "u10_can_advance[14].result",
-      "reason": "value_mismatch"
-    },
-    {
-      "actual": true,
-      "expected": false,
-      "path": "u10_can_advance[15].result",
-      "reason": "value_mismatch"
-    },
-    {
-      "actual": true,
-      "expected": false,
-      "path": "u10_can_advance[16].result",
-      "reason": "value_mismatch"
-    }
-  ],
-  "probe_binary_sha256": "a40f249433136aefb40b2062e2b91a29de21e1d357409e6cb8267d98dd4c4285",
-  "probe_output_sha256": "ba3c4cead74942cc483bd4f5083e1320cfb9414ddb65d3432dbf158e317c9135",
-  "result": "FAIL",
+  "mismatch_count": 0,
+  "mismatches": [],
+  "probe_binary_sha256": "d272d4115b4fe7a6f11abe62fed4c8b41f89c52b8c1db41abde091e0a60ba4d9",
+  "probe_output_sha256": "20c3e0b45e672634c29c2384b4a0b8ba62d08054f9f8dc4c4d671abccef64521",
+  "result": "PASS",
   "schema": "p16_agent6_search_parity_evidence_v1",
   "sections": {
     "catalog_challenge": {
@@ -81,8 +50,8 @@
     },
     "u10_can_advance": {
       "item_count": 35,
-      "match": false,
-      "mismatch_count": 5
+      "match": true,
+      "mismatch_count": 0
     },
     "u10_lookup_costs": {
       "item_count": 13,
