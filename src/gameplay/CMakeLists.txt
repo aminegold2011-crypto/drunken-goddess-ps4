@@ -64,6 +64,19 @@ target_compile_features(dg_search_p16_agent39 PUBLIC cxx_std_17)
 set_target_properties(dg_search_p16_agent39 PROPERTIES CXX_EXTENSIONS OFF)
 target_link_libraries(dg_search_p16_agent39 PUBLIC dg_warnings)
 
+# p16 agent-23 recovered native search rule predicates (U11 soul recall/escape,
+# U12/U18 BP reward interaction + native reward effect decision/slots, U19
+# NotifyFamDefeatedBySkillItem/GrantKeyItem return semantics). New files only,
+# dependency-free host/PS4.
+add_library(dg_search_native_rules STATIC
+  search_native_rules.cpp
+)
+add_library(dg::gameplay::search_native_rules ALIAS dg_search_native_rules)
+target_include_directories(dg_search_native_rules PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/..")
+target_compile_features(dg_search_native_rules PUBLIC cxx_std_17)
+set_target_properties(dg_search_native_rules PROPERTIES CXX_EXTENSIONS OFF)
+target_link_libraries(dg_search_native_rules PUBLIC dg_search_collection dg_warnings)
+
 # r18 search-mode/collection runtime adapter over dg_search_collection + dg_save.
 # Guarded by dg_save so the standalone tests/gameplay build still configures.
 if(TARGET dg_save)
