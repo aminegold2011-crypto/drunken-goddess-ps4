@@ -35,6 +35,18 @@ std::int32_t wrap_i32(std::int64_t value) {
       static_cast<std::uint64_t>(value) & 0xFFFFFFFFu));
 }
 
+// x86-64 `cvtsd2si r64, xmm` with the default round-to-nearest-even MXCSR
+// mode: NaN or any value outside [-2^63, 2^63) produces the integer
+// indefinite value 0x8000000000000000 (INT64_MIN).  Used by
+// GetCurrentFamAlcoholMax (0x144df0ea1).
+std::int64_t cvtsd2si_rne_i64(double value) noexcept {
+  constexpr double kTwoPow63 = 9223372036854775808.0;
+  if (!(value >= -kTwoPow63 && value < kTwoPow63)) {
+    return std::numeric_limits<std::int64_t>::min();
+  }
+  return static_cast<std::int64_t>(std::llrint(value));
+}
+
 const std::map<int, int>::const_iterator find_count(
     const std::map<int, int>& counts, int drink_id) {
   return counts.find(drink_id);
@@ -477,20 +489,33 @@ FamBlessDrinkResult fam_bless_drink_by_id(
 
 int fam_cost_scaler(std::int64_t value, double multiplier_b,
                     double multiplier_c) {
-  double b = multiplier_b;
-  double c = multiplier_c;
+  // Native 0x144decd20 ABI: xmm0 = double value, xmm1 = float b
+  // (priceScale), xmm2 = float c (multiplier).  The public C++ API widens
+  // the two float parameters to double, so round them back to float32
+  // exactly as the native prologue's `cvtss2sd` sees them.
+  const float b_f = static_cast<float>(multiplier_b);
+  const float c_f = static_cast<float>(multiplier_c);
+  double b = static_cast<double>(b_f);
+  double c = static_cast<double>(c_f);
+  // Both invalid inputs fall back to the constant at 0x146926338 = 1.0f
+  // (`! _finite((double)x) || x < 0.0f`), not 0.9 for c.
   if (!std::isfinite(b) || b < 0.0) {
     b = 1.0;
   }
   if (!std::isfinite(c) || c < 0.0) {
-    c = 0.9;
+    c = 1.0;
   }
-  double result = std::floor(b * static_cast<double>(value) * c);
-  if (result < 0.0) {
+  // mulsd xmm2, xmm10 (double(b) * double(value)); mulsd xmm2, xmm0 (c)
+  const double product = (b * static_cast<double>(value)) * c;
+  // roundpd floor -> minsd(result, 0x14695a190 = 2147483647.0) ->
+  // maxsd(result, 0.0) -> cvttsd2si eax.  SSE MIN/MAX return the second
+  // operand when either input is NaN, hence the negated comparisons.
+  double result = std::floor(product);
+  if (!(result < 2147483647.0)) {
+    result = 2147483647.0;
+  }
+  if (!(result > 0.0)) {
     result = 0.0;
-  }
-  if (result > 600000000.0) {
-    result = 600000000.0;
   }
   return static_cast<int>(result);
 }
@@ -538,17 +563,33 @@ int fam_current_alcohol_max(std::optional<int> round_fam_alcohol_max,
   if (!round_fam_alcohol_max.has_value()) {
     return kFamAlcoholMaxFallback;
   }
-  const float base = static_cast<float>(*round_fam_alcohol_max);
-  const double product =
-      static_cast<double>(base) * static_cast<double>(difficulty_multiplier);
-  const long long rounded = std::llround(product);
+  // Native 0x144df0df0 arithmetic tail (0x144df0e5c..0x144df0eaf):
+  //   mult = difficulty->[+0x48] (float)
+  //   if (!_finite((double)mult) || mult < 0.0f) mult = 1.0f;
+  //   base = (int)round->[+0x8]                (int32, NOT via float32)
+  //   xmm1 = ((double)mult + (double)mult) * (double)base;  // cvtdq2pd
+  //   xmm1 -= 0.5;
+  //   rax = cvtsd2si(xmm1);  // int64 round-to-nearest-even
+  //   rax >>= 1;             // sar rax,1 (arithmetic)
+  //   if (rax < 1) return 1; // cmp rax,rbp(1); cmovl eax,ebp
+  //   return low32(rax);
+  float mult = difficulty_multiplier;
+  if (!std::isfinite(static_cast<double>(mult)) || mult < 0.0f) {
+    mult = 1.0f;
+  }
+  const double doubled_mult =
+      static_cast<double>(mult) + static_cast<double>(mult);
+  const double base = static_cast<double>(*round_fam_alcohol_max);
+  // Keep mulsd and subsd as two separate double roundings (no FMA).
+  volatile double product = doubled_mult * base;
+  const double shifted = product - 0.5;
+  std::int64_t rounded = cvtsd2si_rne_i64(shifted);
+  rounded >>= 1;
   if (rounded < 1) {
     return 1;
   }
-  if (rounded > std::numeric_limits<int>::max()) {
-    return std::numeric_limits<int>::max();
-  }
-  return static_cast<int>(rounded);
+  return i32_from_bits(
+      static_cast<std::uint32_t>(static_cast<std::uint64_t>(rounded)));
 }
 
 // ---------------------------------------------------------------------------

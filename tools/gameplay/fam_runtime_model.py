@@ -341,18 +341,54 @@ def bless_drink_by_id(
 # Cost scaling 0x144decd20 and cost formulas 0x144df0840/940/1400/0c30
 # ---------------------------------------------------------------------------
 def cost_scaler(value: int, multiplier_b: float, multiplier_c: float) -> int:
-    b = float(multiplier_b)
-    c = float(multiplier_c)
+    """0x144decd20 CostScaler.
+
+    Native ABI: xmm0 = double value, xmm1 = float32 b (priceScale), xmm2 =
+    float32 c (multiplier).  Both invalid-input fallbacks load the float at
+    0x146926338 = 1.0f (not 0.9 for c), and the clamp is the double at
+    0x14695a190 = 2147483647.0 (not 600000000).
+    """
+    b = f32(float(multiplier_b))
+    c = f32(float(multiplier_c))
     if not math.isfinite(b) or b < 0.0:
         b = 1.0
     if not math.isfinite(c) or c < 0.0:
-        c = 0.9
-    result = math.floor(b * float(value) * c)
-    if result < 0:
-        result = 0
-    if result > 600000000:
-        result = 600000000
-    return i32(result)
+        c = 1.0
+    product = (b * float(value)) * c
+    # SSE floor + minsd(2147483647.0) + maxsd(0.0) + cvttsd2si.
+    if math.isnan(product):
+        return INT32_MAX
+    if math.isinf(product):
+        return INT32_MAX if product > 0 else 0
+    result = math.floor(product)
+    if not (result < 2147483647.0):
+        result = 2147483647.0
+    if not (result > 0.0):
+        result = 0.0
+    return int(result)
+
+
+def current_alcohol_max(round_fam_alcohol_max: Optional[int],
+                        difficulty_multiplier: float) -> int:
+    """0x144df0df0 GetCurrentFamAlcoholMax."""
+    if round_fam_alcohol_max is None:
+        return 12
+    mult = f32(float(difficulty_multiplier))
+    if not math.isfinite(mult) or mult < 0.0:
+        mult = 1.0
+    base = int(round_fam_alcohol_max)
+    # xmm1 = (cvtps2pd(mult) + cvtps2pd(mult)) * cvtdq2pd(base) - 0.5
+    shifted = (float(mult) + float(mult)) * float(base) - 0.5
+    # cvtsd2si r64 (round-to-nearest-even); NaN/out-of-range -> INT64_MIN.
+    if (math.isnan(shifted) or shifted < -9223372036854775808.0
+            or shifted >= 9223372036854775808.0):
+        rounded = -9223372036854775808
+    else:
+        rounded = int(round(shifted))
+    rounded >>= 1  # sar rax,1
+    if rounded < 1:
+        return 1
+    return i32(rounded)
 
 
 def fam_rule_change_cost(

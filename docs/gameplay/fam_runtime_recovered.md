@@ -221,18 +221,31 @@ removes matches from `+0x518`.
 
 ### 4.11 Costs — scaler `0x144decd20`, change `0x144df1400/3310/0840/0940`, reroll `0x144df0c30/0f90`, free `0x144df16c0/0x144e2da80`
 
-`CostScaler = clamp(floor(priceScale * value * multiplier), 0, 600000000)`;
-non-finite/negative price scale → 1.0, non-finite/negative multiplier → 0.9.
-`GetFamRuleChangeCost`: if selected item has combo/partner and level has combos,
-use cached combo cost unless `-1`, else combo lookup; value = `max(cost,0)`.
-Otherwise `(max(changeCount+1,0) * max(baseChangeCost,0))`. Both pass through
-`CostScaler(value, priceScale, FamRuleChangeCostMultiplier)`. `GetRerollCost`
-uses epoch-tagged cached max count: when epoch matches and `count >= cachedMax`,
+`CostScaler` (`0x144decd20`) takes `xmm0` = double value and `xmm1`/`xmm2` =
+float32 priceScale/multiplier (`cvtss2sd` widens them): non-finite/negative
+price scale → 1.0f, non-finite/negative multiplier → 1.0f (both fallbacks load
+the constant at `0x146926338`), then
+`clamp(floor((double(priceScale) * value) * double(multiplier)), 0, 2147483647)`
+via `roundpd` floor, `minsd 0x14695a190 = 2147483647.0`, `maxsd 0.0`,
+`cvttsd2si` (no 600000000 cap). `GetFamRuleChangeCost`: if selected item has
+combo/partner and level has combos, use cached combo cost unless `-1`, else
+combo lookup; value = `max(cost,0)`. Otherwise
+`(max(changeCount+1,0) * max(baseChangeCost,0))`. Both pass through
+`CostScaler(value, priceScale, FamRuleChangeCostMultiplier)` (the multiplier is
+the float32 field at difficulty `+0x38`, fallback 1.0f). `GetRerollCost` uses
+epoch-tagged cached max count: when epoch matches and `count >= cachedMax`,
 delta = `count - cachedMax`, new max = `max(cachedMax, count)`; otherwise delta
 = 0 and new max = count; effective = `max(delta - max(freeCount,0), 0)`,
-scaled with `DrinkRerollCostMultiplier`. `GetCurrentFamAlcoholMax` (`0x144df0df0`)
-multiplies the current round's `FamAlcoholMax` by difficulty `+0x48`
-(`FamAlcoholMaxMultiplier`), floors at 1, fallback 12 when missing.
+scaled with `DrinkRerollCostMultiplier` (difficulty `+0x34`, fallback 1.0f).
+`GetCurrentFamAlcoholMax` (`0x144df0df0`) returns 12 when the subsystem
+(`0x144df17e0`) or skill context (`0x144e0a880`) is null; otherwise it multiplies
+the current round's int32 `FamAlcoholMax` by difficulty `+0x48`
+(`FamAlcoholMaxMultiplier`, float32; non-finite/negative → 1.0f) as
+`cvtsd2si_rne((double(mult)+double(mult))*double(base) - 0.5) >> 1` (int64
+round-to-nearest-even, arithmetic shift), clamps to ≥1 and truncates to the low
+32 bits. For normal values this equals `max(1, floor(base * mult))`; int32
+overflow wraps and extreme values differ, verified by the Unicorn vectors in
+`analysis/gameplay/p16_agent32_fam_exe_vectors.json` (see p16 agent-32 report).
 `GetActiveDifficultyModifiers` (`0x144e0ab30`) returns HardModifiers only on the
 last game level (`levelIndex == GameLevelDatas count`) or when flag `+0x254==1`;
 otherwise the default static `0x14874f600`.
