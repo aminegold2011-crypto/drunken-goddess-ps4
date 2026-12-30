@@ -1,0 +1,1111 @@
+{
+  "schema": "dgps4.rev.p41_agent60_findings/1",
+  "task": "p41",
+  "agent": "agent-60 (helper)",
+  "generated_utc": "2026-12-30T10:35:43.277141+00:00",
+  "exe": {
+    "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "size": 151393064,
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "image_base": "0x140000000",
+    "size_of_image": 155049984,
+    "pdata_entries": 458625
+  },
+  "probe": {
+    "script": "tools/rev/p41_agent60_probe.py",
+    "vectors_json": "analysis/rev/p41_agent60_vectors.json",
+    "test_file": "tests/rev/test_p41_agent60_probe.py",
+    "static_checks_total": 18,
+    "static_checks_pass": 18,
+    "vectors_total": 95,
+    "vectors_pass": 95,
+    "assertions_total": 518,
+    "assertions_pass": 518,
+    "tool_versions": {
+      "python": "3.12.10",
+      "capstone": "5.0.7",
+      "unicorn": "2.1.4",
+      "pefile": "2024.8.26"
+    }
+  },
+  "confidence_legend": {
+    "confirmed": "Observed directly in shipping exe bytes and/or executed in Unicorn vectors against original x86 bodies with explicit stub boundaries; vectors pass 95/95 (518/518 assertions).",
+    "hypothesis": "None marked confirmed by guess; field names like 'owned keys' reflect reflected property names or call-site behavior and are labeled in text.",
+    "blocker": "Missing cooked package or unexercised branch, with next probe listed."
+  },
+  "functions": {
+    "u09_OnUpdateAlcohol": {
+      "impl_va": "0x144e20da0",
+      "wrapper_va": "0x144d25a00",
+      "in_text": true,
+      "entry32_sha256": "c34daa30104e82c00a9e10d7f2b26f70f80b8751cb0897abdc2191fb00daaecc",
+      "body_size": 285,
+      "body_end_va": "0x144e20ebd",
+      "body_extent": "pdata_merged",
+      "body_sha256": "26aa5333ca11b3ec75fb48029a6f9afd5282e5bdb4a33395f970ecf0f0b16de2",
+      "pdata_first_chunk_end_va": "0x144e20dc7",
+      "thunk_va": "0x144e1b430",
+      "thunk_target": "0x144e20da0",
+      "thunk_targets_body": true
+    },
+    "u09_ReduceSearchCount": {
+      "impl_va": "0x144e1b8d0",
+      "wrapper_va": "0x144d264f0",
+      "in_text": true,
+      "entry32_sha256": "4d274878c2fe9c308b61fe907f9daaaf4cd15ba94ec66995cb9f7c69bc692ca4",
+      "body_size": 101,
+      "body_end_va": "0x144e1b935",
+      "body_extent": "pdata_merged",
+      "body_sha256": "103ad32bb74c60806bb1df4a10137d7f6196bd58452b0b5fde77792d7e8ffd99",
+      "pdata_first_chunk_end_va": "0x144e1b935"
+    },
+    "u09_ClearSearchCount": {
+      "impl_va": "0x144e1a020",
+      "wrapper_va": null,
+      "in_text": true,
+      "entry32_sha256": "6eec893755849114ff606dd1958290aae1b7e858f3c1daebbfe4d2256cad5522",
+      "body_size": 95,
+      "body_end_va": "0x144e1a07f",
+      "body_extent": "pdata_merged",
+      "body_sha256": "0bfcde46550a43ab112c847ec70fb510e21c4ff6dfb1344f2215b6d8ec2080f2",
+      "pdata_first_chunk_end_va": "0x144e1a07f"
+    },
+    "u10_GetSkipCost": {
+      "impl_va": "0x144e0a690",
+      "wrapper_va": null,
+      "in_text": true,
+      "entry32_sha256": "5b5daa1148ba1bbce5e5aeb800064e22c3952e7586f5e8aeb787604490607517",
+      "body_size": 81,
+      "body_end_va": "0x144e0a6e1",
+      "body_extent": "pdata_merged",
+      "body_sha256": "752527d3622a7c97a3161dd06079a107fe7cc7b47d29aede7704934a8d40f7d6",
+      "pdata_first_chunk_end_va": "0x144e0a6e1"
+    },
+    "u10_CanAdvanceChallenge": {
+      "impl_va": "0x144e08170",
+      "wrapper_va": null,
+      "in_text": true,
+      "entry32_sha256": "8473756cdc5cd22298375260cf6c21aa1757552b3501b6884c8c887d15878946",
+      "body_size": 227,
+      "body_end_va": "0x144e08253",
+      "body_extent": "pdata_merged",
+      "body_sha256": "7e27c371fa68f12c32bf0cdfc698d6e5707825ce4b60c18559e3810aa6e81886",
+      "pdata_first_chunk_end_va": "0x144e08253"
+    },
+    "u10_AdvanceChallengeRounds": {
+      "impl_va": "0x144e13590",
+      "wrapper_va": null,
+      "in_text": true,
+      "entry32_sha256": "b569acd0be2952e87218ba941999378839dc7eec20cf4f061c1ac7150fb9841c",
+      "body_size": 302,
+      "body_end_va": "0x144e136be",
+      "body_extent": "pdata_merged",
+      "body_sha256": "c9047578c32ed44fa4c6c9055d61f95ccf6f68604f2be501a769864fe33cb2ed",
+      "pdata_first_chunk_end_va": "0x144e136be"
+    },
+    "u10_ChallengeCanAdvance5": {
+      "impl_va": "0x144d90be0",
+      "wrapper_va": null,
+      "in_text": true,
+      "entry32_sha256": "533a6e49a5e28105e2d4dba0aef7d222915e8cd1b6394788899fc4355232826e",
+      "body_size": 58,
+      "body_end_va": "0x144d90c1a",
+      "body_extent": "pdata_merged",
+      "body_sha256": "a92ab999f8fed9c97e9726073b9574368dc85dfbcb34ed3ff78a9839e9d2fca9",
+      "pdata_first_chunk_end_va": "0x144d90c1a"
+    },
+    "u10_ChallengeCanAdvance10": {
+      "impl_va": "0x144d90b70",
+      "wrapper_va": null,
+      "in_text": true,
+      "entry32_sha256": "c276e732d9cf794c49604a586a5d26668762bbce85dd5e31a98e80ed24b4b028",
+      "body_size": 58,
+      "body_end_va": "0x144d90baa",
+      "body_extent": "pdata_merged",
+      "body_sha256": "5c5fe4ef5b78bd542647ac572494dc6744fb963cbc5c29eb62757a73ad951a5e",
+      "pdata_first_chunk_end_va": "0x144d90baa"
+    },
+    "u10_ChallengeAdvanceCommand": {
+      "impl_va": "0x144d72570",
+      "wrapper_va": null,
+      "in_text": true,
+      "entry32_sha256": "22e6d364cdc28251091369d1ed6c4aad7b94d0aea4c30ce1edf6eb0b7d323d57",
+      "body_size": 90,
+      "body_end_va": "0x144d725ca",
+      "body_extent": "pdata_merged",
+      "body_sha256": "3e81edaf3c1286100fcccfeaa0bd47d0783e724ee7b4104ff342d65061bcbc94",
+      "pdata_first_chunk_end_va": "0x144d72586"
+    },
+    "u10_ChallengeManagerCtor": {
+      "impl_va": "0x144d72540",
+      "wrapper_va": null,
+      "in_text": true,
+      "entry32_sha256": "d386c6696e917acdd69b68a7da28345b23fd6ab9994a2bbd1c64f29533633bd6",
+      "body_size": 43,
+      "body_end_va": "0x144d7256b",
+      "body_extent": "pdata_merged",
+      "body_sha256": "cd9a897040bd2729e334125434fe1af6da11cecbd0a5871c0897aefc197c7ef6",
+      "pdata_first_chunk_end_va": "0x144d7256b"
+    },
+    "u10_GameLevelDataAssetCtor": {
+      "impl_va": "0x144de6870",
+      "wrapper_va": null,
+      "in_text": true,
+      "entry32_sha256": "dd5a87c4a274c2f102015ebfe7c01f986c17028dd74c94870f72fd247aac4348",
+      "body_size": 576,
+      "body_end_va": "0x144de6ab0",
+      "body_extent": "pdata_merged",
+      "body_sha256": "656a7c44aa4f66874383a7be18c6f2937c863d18f9c7331d0f5ec60b4e18ddce",
+      "pdata_first_chunk_end_va": "0x144de6ab0"
+    },
+    "u10_LevelDataResolve": {
+      "impl_va": "0x144e0aec0",
+      "wrapper_va": null,
+      "in_text": true,
+      "entry32_sha256": "e83be11ace3c14fcb8bbcd4879a5011f01dc01c4bf776e7152298b05d92d19da",
+      "body_size": 187,
+      "body_end_va": "0x144e0af7b",
+      "body_extent": "pdata_merged",
+      "body_sha256": "3231489b3237979f0d98a74e2f5f387bc7a57a21a79be8d7178f28e9ddbed384",
+      "pdata_first_chunk_end_va": "0x144e0aeee"
+    },
+    "u10_GetMaxLevel": {
+      "impl_va": "0x144e0b640",
+      "wrapper_va": null,
+      "in_text": true,
+      "entry32_sha256": "dcc3bc10193cda85983cb0c62d1c0ed7b393c7e0f5840b447dab2af677c8ea9c",
+      "body_size": 29,
+      "body_end_va": "0x144e0b65d",
+      "body_extent": "leaf_to_ret",
+      "body_sha256": "f4be59eb489dde32de402e97a508fa428debb1e9058a79d3064bc753a19179ab",
+      "pdata_first_chunk_end_va": null
+    },
+    "u10_SetLevelWinCount": {
+      "impl_va": "0x144e12a30",
+      "wrapper_va": null,
+      "in_text": true,
+      "entry32_sha256": "c103a967cf48db8209bf8c2e1f6de22391ad6879b4c445b94936a1417fa022d2",
+      "body_size": 110,
+      "body_end_va": "0x144e12a9e",
+      "body_extent": "pdata_merged",
+      "body_sha256": "bfdb1a99da91a7e6d963890b7e7fe9f3177dbc5271909d22f5870e742bb4edc8",
+      "pdata_first_chunk_end_va": "0x144e12a9e"
+    },
+    "u10_TouchProgress": {
+      "impl_va": "0x144e0d290",
+      "wrapper_va": null,
+      "in_text": true,
+      "entry32_sha256": "a5c9dbb12393cc65178a84023755b8a318f6766bcbe71259976560fea426eab4",
+      "body_size": 47,
+      "body_end_va": "0x144e0d2bf",
+      "body_extent": "pdata_merged",
+      "body_sha256": "4cc9ca57dd6bf1766a89ace80364faba2b08323033fd129c068a984d91c33bc1",
+      "pdata_first_chunk_end_va": "0x144e0d2bf"
+    },
+    "u15_LevelAdvanceGate": {
+      "impl_va": "0x144e2e820",
+      "wrapper_va": null,
+      "in_text": true,
+      "entry32_sha256": "e458b92dcf2b3c297a321f647825266b792b1f4823d670cb2377f934dc1b3dbd",
+      "body_size": 395,
+      "body_end_va": "0x144e2e9ab",
+      "body_extent": "pdata_merged",
+      "body_sha256": "35606ba8d4efb3625336dca391ebaf8d1c87716b1a273d29b679c2f374a737a8",
+      "pdata_first_chunk_end_va": "0x144e2e9ab"
+    },
+    "u15_IsFinalLevelCleared": {
+      "impl_va": "0x144e2e9b0",
+      "wrapper_va": null,
+      "in_text": true,
+      "entry32_sha256": "6ea65de78244d7d291e9990a55cd4be8ff8d174af499263cd130532be1aea4b4",
+      "body_size": 110,
+      "body_end_va": "0x144e2ea1e",
+      "body_extent": "pdata_merged",
+      "body_sha256": "c66ca51604193d776483bd44a4090d0de1f97c2c054f42fa20240fb8fc493b92",
+      "pdata_first_chunk_end_va": "0x144e2e9d6"
+    },
+    "u15_ApproveLevelAdvance": {
+      "impl_va": "0x144d72660",
+      "wrapper_va": null,
+      "in_text": true,
+      "entry32_sha256": "4f6c5400a9f4c3a5843ec89347b68c226fde990b20bb6a5c638c052d2f6e4225",
+      "body_size": 171,
+      "body_end_va": "0x144d7270b",
+      "body_extent": "pdata_merged",
+      "body_sha256": "23dd88ff497f5d83fc0ba88d27f481f6105a9dbb768931bbed1a8484bf06d663",
+      "pdata_first_chunk_end_va": "0x144d72686"
+    },
+    "u15_TryAdvanceGameLevelOnRoundStart": {
+      "impl_va": "0x144e35b20",
+      "wrapper_va": null,
+      "in_text": true,
+      "entry32_sha256": "8258e3b6f95bad3771b78becf3ff668bf42e0a32a9916fc5c8847150671f8f17",
+      "body_size": 509,
+      "body_end_va": "0x144e35d1d",
+      "body_extent": "pdata_merged",
+      "body_sha256": "fd989dd18cc163122f586d2e5377b3a8b844004cbf105f9695719b11a53df904",
+      "pdata_first_chunk_end_va": "0x144e35bc9"
+    },
+    "u15_ExtractKeyId": {
+      "impl_va": "0x144e34710",
+      "wrapper_va": null,
+      "in_text": true,
+      "entry32_sha256": "1e99325460f102232c6fcc5578ca7e8586949a63f29ef68d166a36052f289850",
+      "body_size": 170,
+      "body_end_va": "0x144e347ba",
+      "body_extent": "pdata_merged",
+      "body_sha256": "d2ed60dc806009d740532f2b61c65b3e41f221ba720d5f541fbbd81f1705b9c0",
+      "pdata_first_chunk_end_va": "0x144e347ba"
+    },
+    "u15_SetApprovalByte": {
+      "impl_va": "0x144e29b80",
+      "wrapper_va": null,
+      "in_text": true,
+      "entry32_sha256": "3233c0121052965f6a91c912ff7de1d1584647be0ca50e423cb8e9277a2f44b3",
+      "body_size": 8,
+      "body_end_va": "0x144e29b88",
+      "body_extent": "leaf_to_ret",
+      "body_sha256": "1367d6bb5744900e906bcdafaf31a5d687019f1aa459bd146681971ccd2ffc68",
+      "pdata_first_chunk_end_va": null
+    },
+    "u15_CanAdvanceWithRoundDelta": {
+      "impl_va": "0x144e35e40",
+      "wrapper_va": null,
+      "in_text": true,
+      "entry32_sha256": "b84ecd52126bd79f9f5b3882708e64803fd8518e0cb931487c37693840784352",
+      "body_size": 79,
+      "body_end_va": "0x144e35e8f",
+      "body_extent": "pdata_merged",
+      "body_sha256": "a5dc1f4b3054938a6469010ff12a09f09271961fe024813bab8976b84926ad46",
+      "pdata_first_chunk_end_va": "0x144e35e8f"
+    },
+    "u15_GetClearedRound": {
+      "impl_va": "0x144e0a7a0",
+      "wrapper_va": null,
+      "in_text": true,
+      "entry32_sha256": "2bbcc8ef577db394196dd6ff9ba7f79e2c2fb8d5087bc6c1c95c778512466207",
+      "body_size": 7,
+      "body_end_va": "0x144e0a7a7",
+      "body_extent": "leaf_to_ret",
+      "body_sha256": "27daba155afe25aaf4ed54f69e60c24f06aaf8531bd23d3af1d2f212f7b97804",
+      "pdata_first_chunk_end_va": null
+    },
+    "u20_ReturnKeyItemOnCurrentWin": {
+      "impl_va": "0x144e35a30",
+      "wrapper_va": "0x144d27660",
+      "in_text": true,
+      "entry32_sha256": "0438ec187759aff272f80468d137e20c732040025b16c3f3cbb3069e9450e285",
+      "body_size": 226,
+      "body_end_va": "0x144e35b12",
+      "body_extent": "pdata_merged",
+      "body_sha256": "2dc219d9d465df67b5888a1b0f556448bc5fc794e1a7cc6748c2860a57a51abb",
+      "pdata_first_chunk_end_va": "0x144e35b12"
+    },
+    "u20_GatherReturnKeys": {
+      "impl_va": "0x144e2b060",
+      "wrapper_va": null,
+      "in_text": true,
+      "entry32_sha256": "f22dac1fd416518295015f5d96d77f4742a625a35bdaf9124502c854acd6433d",
+      "body_size": 501,
+      "body_end_va": "0x144e2b255",
+      "body_extent": "pdata_merged",
+      "body_sha256": "3aa6fceca79dba27327bd196ce6377881ac9240a99743bad3da52dfd48e95c3a",
+      "pdata_first_chunk_end_va": "0x144e2b08c"
+    },
+    "save_ReadFromSaveData": {
+      "impl_va": "0x144e31ec0",
+      "wrapper_va": "0x144d26460",
+      "in_text": true,
+      "entry32_sha256": "83c82ed513c083ae8565acb740a1f80a7242ff86e0baa6ec7fa67885b6cc55b3",
+      "body_size": 1474,
+      "body_end_va": "0x144e32482",
+      "body_extent": "pdata_merged",
+      "body_sha256": "45ea3415ed2384303102c119879eeb713cfac2edf089953bcec39bbdad2c79a1",
+      "pdata_first_chunk_end_va": "0x144e32482"
+    },
+    "save_WriteToSaveData": {
+      "impl_va": "0x144e35e90",
+      "wrapper_va": "0x144d2ad20",
+      "in_text": true,
+      "entry32_sha256": "f19d2434130a633a5c1e37954847f7112a9e01b50b22aa3363b6982a87257840",
+      "body_size": 677,
+      "body_end_va": "0x144e36135",
+      "body_extent": "pdata_merged",
+      "body_sha256": "af411227caee5b5f321d84054fc00853c6046020beb4be7573a67824e9c0b406",
+      "pdata_first_chunk_end_va": "0x144e35ea7"
+    },
+    "demo_DemoBuildPredicate": {
+      "impl_va": "0x144480680",
+      "wrapper_va": null,
+      "in_text": true,
+      "entry32_sha256": "05f2a80f50509af600a2175b11ee1995e7fae809dd1c34dfcd47abe9246e7847",
+      "body_size": 3,
+      "body_end_va": "0x144480683",
+      "body_extent": "leaf_to_ret",
+      "body_sha256": "01cb47d078b4841b8408ec4fe278efa83115c6f6e101972987507d2b2b57dcf0",
+      "pdata_first_chunk_end_va": null
+    }
+  },
+  "confirmed_findings": [
+    {
+      "id": "C01_stool_branch_missing_060_00",
+      "subsystem": "search/collection event script",
+      "title": "Stool script routes DemoBuild+gold-key case to cooked-missing CS_EVENT_060_00",
+      "addresses": {
+        "exe_string_tokens": {
+          "CS_EVENT_060_00": "0 ascii / 0 utf16",
+          "CS_EVENT_060_01": "0 ascii / 0 utf16",
+          "CS_Serach_ConfirmFinishSearch": "0 ascii / 0 utf16",
+          "SYS_BAR_FAMROOM_STOOL": "0 ascii / 0 utf16",
+          "DemoBuild": "1 ascii / 4 utf16",
+          "ChallengeSkipOptions": "1 ascii / 0 utf16",
+          "KEY_GOLD": "0 ascii / 1 utf16",
+          "KEY_SILVER": "0 ascii / 1 utf16",
+          "KEY_GODDESS_FRAGMENT": "0 ascii / 1 utf16"
+        }
+      },
+      "rule": "Decoded asset CS_Serach_ConfirmFinishSearch is present with one ShowBlackBelt node (@text:DA_LocalizeTextData_UI:SYS_BAR_FAMROOM_STOOL) and a Switch with 5 cases. Case 0 conditions are [DemoBuild, HasKey] (gold key) and its RunScript target is @ref:/Game/Bacchus/EventScript/Event/EVENT_060/CS_EVENT_060_00. The referenced package is absent from decoded event scripts (126 assets: 0 CS_EVENT_060_00, 1 CS_EVENT_060_01), absent from data_assets.json, and absent as ASCII/UTF-16 tokens in the shipping exe. search_mode.json records it as the single missing event script referenced by script:CS_Serach_ConfirmFinishSearch; the only other missing package is T_SRS_G_NoGradient referenced by asset:MI_PP_SRSOutline_Search. DemoBuild predicate 0x144480680 is `32 c0 c3` (xor al,al; ret), so the predicate is always false in the shipping build as well.",
+      "evidence": [
+        "analysis/gameplay/search_mode.json asset_reference_check.missing_packages",
+        "analysis/gameplay/event_scripts_decoded.json (126 assets)",
+        "tools/rev/p41_agent60_probe.py --check static_checks + asset_crosscheck",
+        "exe bytes 0x144480680: 32c0c3cc; 0x144d90f80: e9fbf66eff -> 0x144480680"
+      ],
+      "vectors": []
+    },
+    {
+      "id": "C02_demobuild_predicate",
+      "subsystem": "demo build switch",
+      "title": "DemoBuild predicate always returns false",
+      "addresses": {
+        "impl": "0x144480680",
+        "thunk": "0x144d90f80",
+        "ascii": "0x1478a14da"
+      },
+      "rule": "0x144480680 bytes are 32 c0 c3 (xor al,al; ret; followed by cc padding): 3-byte function, al always 0. 0x144d90f80 is E9 FB F6 6E FF (jmp 0x144480680). Every DemoBuild-gated branch in the search/challenge code is therefore unreachable in the shipping build unless the predicate body were patched.",
+      "evidence": [
+        "raw_checks.demo_build_stub",
+        "raw_checks.demo_thunk",
+        "functions.demo_DemoBuildPredicate"
+      ],
+      "vectors": []
+    },
+    {
+      "id": "C03_challenge_skip_options_descriptor",
+      "subsystem": "U10 reflection descriptor",
+      "title": "ChallengeSkipOptions reflected property lives at level asset +0x40",
+      "addresses": {
+        "descriptor": "0x1478efd50",
+        "name_ptr": "0x1478f0ae0",
+        "meta_qword": "0x400001",
+        "offset": "0x40",
+        "flag": "0x1",
+        "ascii_string": "0x1478f0ae0 (ChallengeSkipOptions)"
+      },
+      "rule": "Descriptor at 0x1478efd50 points to ASCII name ChallengeSkipOptions; qword at +0x30 is 0x400001, i.e. property offset 0x40 (meta >> 16) and flag 1. This matches the level-data skip option TArray read at +0x40/+0x48.",
+      "evidence": [
+        "strings.SYS_DESCRIPTOR_ChallengeSkipOptions",
+        "static_checks.descriptor_challenge_skip_options_offset_40"
+      ],
+      "vectors": []
+    },
+    {
+      "id": "C04_u09_onupdatealcohol",
+      "subsystem": "U09",
+      "title": "Search/alcohol counter OnUpdateAlcohol clamp and broadcasts",
+      "addresses": {
+        "impl": "0x144e20da0",
+        "wrapper": "0x144d25a00",
+        "thunk": "0x144e1b430"
+      },
+      "rule": "OnUpdateAlcohol(sm): if byte[sm+0x1f2]!=0 or byte[sm+0x213]!=0 return; if 0x141505fd0(sm+0x68)==0 return; obj=0x141504aa0(sm+0x68); rdi=[obj+0x340]; if rdi==0 return; cfg=0x144e03a70(); if cfg==0 return; raw = ([rdi+0x124] / [cfg+0x208]) + 1 (signed idiv); new = max(min(raw, [cfg+0x204]), 1); store new into dwords sm+0x74 and sm+0x78. If old sm+0x74!=new broadcast {old,new} on sm+0x90; if old sm+0x78!=new broadcast {old,new} on sm+0x80. Disassembly also contains a weak-ptr branch on BSS byte 0x1489189c0 (0x14141a2a0); the byte is zero in this image, so vectors exercise the non-weak path.",
+      "evidence": [
+        "vectors u09_onupdate_clamp: f74 2->3, f78 9->3, broadcasts [sm+0x90 {2,3}, sm+0x80 {9,3}]",
+        "u09_onupdate_floor_trunc_and_max: integer floor 99/1000+1=1",
+        "u09_onupdate_clamp_low_one: max=0 -> max(min(3,0),1)=1",
+        "u09_onupdate_skip_flag_1f2/_skip_flag_213/_guard_false/_no_holder/_null_config: early-out coverage"
+      ],
+      "vectors": [
+        "u09_onupdate_clamp",
+        "u09_onupdate_floor_trunc_and_max",
+        "u09_onupdate_clamp_low_one",
+        "u09_onupdate_skip_flag_1f2",
+        "u09_onupdate_skip_flag_213",
+        "u09_onupdate_guard_false",
+        "u09_onupdate_no_holder",
+        "u09_onupdate_null_config"
+      ]
+    },
+    {
+      "id": "C05_u09_reduce_and_clear",
+      "subsystem": "U09",
+      "title": "ReduceSearchCount and ClearSearchCount counter/broadcast/tail rules",
+      "addresses": {
+        "reduce": "0x144e1b8d0",
+        "reduce_wrapper": "0x144d264f0",
+        "clear": "0x144e1a020",
+        "subsystem_lookup": "0x144e1a2a0",
+        "tail_jump": "0x144e06500"
+      },
+      "rule": "ReduceSearchCount(sm) 0x144e1b8d0: if byte[sm+0x159]!=0 {byte[sm+0x159]=0; return}; old=[sm+0x78]; new=old-1 (no lower clamp; 0 -> -1); [sm+0x78]=new; broadcast {old,new} on sm+0x80; obj=0x144e1a2a0(sm); if obj!=0 tail-jmp 0x144e06500(obj). ClearSearchCount(sm) 0x144e1a020: old=[sm+0x78]; if old<=0 return; [sm+0x78]=0; broadcast {old,0} on sm+0x80 and on sm+0xa0; obj=0x144e1a2a0(sm); if obj!=0 tail-jmp 0x144e06500(obj).",
+      "evidence": [
+        "u09_reduce_normal: 3->2 broadcast on sm+0x80, lookup once",
+        "u09_reduce_tail_call: 0x144e06500 called with subsystem pointer",
+        "u09_reduce_flag_skip: sm+0x159 1->0, count unchanged, no broadcast/lookup",
+        "u09_reduce_from_zero: 0 -> -1 with {0,-1} broadcast",
+        "u09_clear_positive: 4->0 broadcast on sm+0x80 and sm+0xa0; u09_clear_zero: no calls",
+        "u09_clear_tail_call: tail helper invoked with subsystem"
+      ],
+      "vectors": [
+        "u09_reduce_normal",
+        "u09_reduce_tail_call",
+        "u09_reduce_flag_skip",
+        "u09_reduce_from_zero",
+        "u09_clear_positive",
+        "u09_clear_zero",
+        "u09_clear_tail_call"
+      ]
+    },
+    {
+      "id": "C06_u10_level_data_defaults",
+      "subsystem": "U10",
+      "title": "BCS_GameLevelDataAsset constructor defaults include skip options (5,400),(10,800)",
+      "addresses": {
+        "ctor": "0x144de6870",
+        "vtable": "0x1479036f0",
+        "grow": "0x14113f360",
+        "resize": "0x14115d520",
+        "memcpy_thunk": "0x1467d6535"
+      },
+      "rule": "0x144de6870 builds a BCS_GameLevelDataAsset: vtable set by UObject ctor 0x14278b0f0 to 0x1479036f0 (label at 0x1479039b0 is class name UTF-16). Scalar defaults: +0x28=1, +0x50=10, +0x54=2, +0x58=3, +0x5c=0x50, +0x14c=0x46, +0x90/+0x91=0, +0xa8=0. TArray at +0x40 (count +0x48, cap +0x4c) is grown twice and becomes two 8-byte pairs: qword 0x0000019000000005 ({key=5,cost=400}) and 0x000003200000000A ({key=10,cost=800}). TArray<uint8> at +0x60 (count +0x68, cap +0x6c) is resized to 4 and memcpy'd 4 bytes `08 07 03 09`. Array-field ctors 0x141178c10 are called on +0xd8, +0x100, +0x128.",
+      "evidence": [
+        "u10_leveldata_asset_ctor: array40_pairs == [0x19000000005, 0x3200000000a]",
+        "u10_leveldata_asset_ctor: array60_count_bytes == [4, '08070309']",
+        "u10_leveldata_asset_ctor: grow_calls 2, resize call (elem=1,align=1,count=4, TArray=level+0x60)"
+      ],
+      "vectors": [
+        "u10_leveldata_asset_ctor"
+      ]
+    },
+    {
+      "id": "C07_u10_getskipcost",
+      "subsystem": "U10",
+      "title": "GetSkipCost reads level+0x40 option pairs, returns -1 on missing data/key",
+      "addresses": {
+        "impl": "0x144e0a690",
+        "level_resolve": "0x144e0aec0"
+      },
+      "rule": "0x144e0a690(progress, key): level=0x144e0aec0(progress, [progress+0x19c]); if null return -1; scan dword keys at [level+0x40], stride 8, count [level+0x48]; if key matches return dword at pair+4; else -1 (0xffffffff). 0x144e0aec0(progress, level) requires [progress+0x2d0] data, 0<=level-1<[data+0x120], resolves softref entry at data+0x118+(level-1)*0x28 via 0x1414ae5b0 with weak retry 0x1414d5a90 on +8 and validates class via 0x144d0c0f0 (class token comparison). 0x144e0b640 (GetMaxLevel) returns max([data+0x120],1) else 1.",
+      "evidence": [
+        "u10_skipcost_key5 rax=0x190; u10_skipcost_key10 rax=0x320",
+        "u10_skipcost_miss rax=0xffffffff",
+        "u10_skipcost_null_level_data: 0 calls, -1; u10_skipcost_level_oob: level 2 of 1 -> -1"
+      ],
+      "vectors": [
+        "u10_skipcost_key5",
+        "u10_skipcost_key10",
+        "u10_skipcost_miss",
+        "u10_skipcost_null_level_data",
+        "u10_skipcost_level_oob"
+      ]
+    },
+    {
+      "id": "C08_u10_canadvance",
+      "subsystem": "U10",
+      "title": "CanAdvanceChallenge5/10 predicate gates",
+      "addresses": {
+        "can_advance": "0x144e08170",
+        "wrapper5": "0x144d90be0",
+        "wrapper10": "0x144d90b70",
+        "instance_getter": "0x144d56780",
+        "progress_getter": "0x144d56d30"
+      },
+      "rule": "0x144e08170(progress, optionKey) returns true iff: DemoBuild false; data=[progress+0x2d0] nonnull; [data+0x120] > 1; [progress+0x19c] == [data+0x120] (player on final level); level data resolves; option pair with dword key==optionKey exists and cost>=0 (checks again via 0x144e0aec0+0x144e0aec0); level byte +0x90 != 0; [progress+0x274]+1 >= 1; optionKey > 0; [progress+0x238] (coins) >= cost; level win threshold dword +0xa8 > 0; (winCount+1+optionKey) <= [level+0xa8]. Wrappers 0x144d90be0 (key 5) and 0x144d90b70 (key 10) do: obj=0x144d56780(); progress=0x144d56d30(obj); if progress!=0 return 0x144e08170(progress, 5 or 10) else return 0.",
+      "evidence": [
+        "u10_canadvance5_true al=1; u10_canadvance10_true al=1 (win0, threshold 11)",
+        "fail vectors: coins 399<400, win 5 -> 11>10, flag90=0, level 1 of 2, missing key 7, cost -1, single level",
+        "wrappers: 0x144e08170 called with [progress, 5] / [progress, 10]; null progress -> al=0 no call"
+      ],
+      "vectors": [
+        "u10_canadvance5_true",
+        "u10_canadvance10_true",
+        "u10_canadvance_fail_coins",
+        "u10_canadvance_fail_win_threshold",
+        "u10_canadvance_fail_flag90",
+        "u10_canadvance_fail_not_final_level",
+        "u10_canadvance_fail_key_missing",
+        "u10_canadvance_fail_negative_cost",
+        "u10_canadvance_fail_single_level",
+        "u10_canadvance5_wrapper_true",
+        "u10_canadvance10_wrapper_true",
+        "u10_canadvance5_wrapper_false",
+        "u10_canadvance5_wrapper_null_progress"
+      ]
+    },
+    {
+      "id": "C09_u10_advance_rounds",
+      "subsystem": "U10",
+      "title": "AdvanceChallengeRounds cost deduction, win update, flags and broadcasts",
+      "addresses": {
+        "impl": "0x144e13590",
+        "set_win": "0x144e12a30",
+        "touch": "0x144e0d290",
+        "broadcast": "0x142302eb0"
+      },
+      "rule": "0x144e13590(progress, round=edx, cost=r8d): DemoBuild false; final-level gate ([data+0x120]>1 and current level==numLevels); level flag +0x90!=0; option pair for `round` at level+0x40 with table cost == passed cost; win+1>=1; round>0; cost>=0; coins>=cost; threshold [level+0xa8]>0; (win+1+round)<=threshold. On success: coins -= cost; if changed broadcast progress+0x40 {oldCoins,newCoins}; SetLevelWinCount(progress, win+round) (clamp >=0; writes +0x274; computes +0x1a0 = (CurrentRound[+0x26c] % 10 == 0); touches +0x41a and broadcasts progress+0xb0 byte 1 if was 0); zero dword progress+0x1dc and byte progress+0x1e0; TouchProgress (0x144e0d290) sets +0x41a=1 and broadcasts progress+0xb0 byte 1 if not already touched; returns 1. On failure returns 0 with no writes.",
+      "evidence": [
+        "u10_advance_round5_success: coins 1000->600, win 2->7, +0x1a0=1 (CurrentRound=20), +0x1dc=0,+0x1e0=0, +0x41a=1, broadcasts progress+0x40 {1000,600} and progress+0xb0 byte 1 (2 total)",
+        "u10_advance_round10_success: round10/cost800/win0/threshold12/currentRound21 -> coins 200, win 10, +0x1a0=0",
+        "fail vectors: cost mismatch 399, coins 300, win 5 (11>10), level 1/2, flag90=0"
+      ],
+      "vectors": [
+        "u10_advance_round5_success",
+        "u10_advance_round10_success",
+        "u10_advance_fail_cost_mismatch",
+        "u10_advance_fail_coins",
+        "u10_advance_fail_win_limit",
+        "u10_advance_fail_not_final_level",
+        "u10_advance_fail_flag90"
+      ]
+    },
+    {
+      "id": "C10_u10_manager_command",
+      "subsystem": "U10",
+      "title": "Challenge manager ctor and command (0x144d72570) flow",
+      "addresses": {
+        "ctor": "0x144d72540",
+        "command": "0x144d72570",
+        "base_ctor": "0x144d56330",
+        "instance_getter": "0x144d56740",
+        "vtable": "0x14785f288"
+      },
+      "rule": "0x144d72540(this): calls 0x144d56330(this); writes vtable 0x14785f288; dword [this+0x98]=5; returns this. 0x144d72570(this): obj=0x144d56740() (note: 740, not 780); if obj null return 0; progress=0x144d56d30(obj); if null return 0; cost=GetSkipCost(progress, [this+0x98]); AdvanceChallengeRounds(progress, [this+0x98], cost); always returns 0.",
+      "evidence": [
+        "u10_challenge_manager_ctor: vtable 0x14785f288, field +0x98=5, rax=this",
+        "u10_advance_command_combined: [this+0x98]=5, GetSkipCost=400, coins 1000->600, win 1->6, 2 broadcasts, returns 0; 0x144d56780 not called"
+      ],
+      "vectors": [
+        "u10_advance_command_combined",
+        "u10_challenge_manager_ctor"
+      ]
+    },
+    {
+      "id": "C11_u15_gate",
+      "subsystem": "U15",
+      "title": "LevelAdvanceGate rules incl. approval byte and required key items",
+      "addresses": {
+        "gate": "0x144e2e820",
+        "is_final": "0x144e2e9b0",
+        "round_delta": "0x144e35e40",
+        "get_cleared": "0x144e0a7a0",
+        "get_max_level": "0x144e0b640",
+        "level_resolve": "0x144e0aec0",
+        "class_resolve": "0x144d053b0"
+      },
+      "rule": "0x144e2e820(soul, progress, add): null progress -> false; level = min([progress+0x19c], GetMaxLevel(progress)); level data = 0x144e0aec0(progress, level); null -> false; byte[level+0x90]==0 -> false. If byte[level+0x91]!=0: require byte[soul+0x31a]!=0 (approval), otherwise require ([progress+0x274]+add) >= dword[level+0xa8]. Then for each required-key entry at level+0x98 count +0xa0 stride 0x28: if qword [entry+8]==0 skip; DemoBuild false; resolve entry via 0x1414ae5b0; if null and [entry+8]!=0 retry 0x1414d5a90(entry+8,0,0)+resolve; null -> false; class validate via 0x144d053b0; id=dword[R+0x2c]; id==0 -> false; scan dword array soul+0xc8 count soul+0xd0; missing -> false. All pass -> true. IsFinalLevelCleared 0x144e2e9b0(soul): progress=0x144e2dc40(); null -> 0; max<=0 -> 0; [progress+0x19c] < max -> 0; else gate(soul,progress,0). 0x144e35e40(soul): progress=0x144e2dc40(); null -> 0; add = (ClearedRound[+0x270] < CurrentRound[+0x26c]) ? 1 : 0; tail-calls gate(soul,progress,add). 0x144e0a7a0 returns dword [progress+0x270].",
+      "evidence": [
+        "u15_gate_basic_success / win_add_success / win_add_fail / win_threshold_fail",
+        "u15_gate_approval_byte_missing false vs approval_byte_present true (skips win threshold 99)",
+        "u15_gate_required_keys_present true; required_key_missing false; flag_zero_skips true; class_check_fail false; weak_retry true; flag90_false false; null_progress false",
+        "u15_isfinal_true/level_lt_max/gate_false; rounddelta add1/add0 equal/add0 greater/null",
+        "u15_get_cleared_round eax=7"
+      ],
+      "vectors": [
+        "u15_gate_basic_success",
+        "u15_gate_win_add_success",
+        "u15_gate_win_add_fail",
+        "u15_gate_win_threshold_fail",
+        "u15_gate_approval_byte_missing",
+        "u15_gate_approval_byte_present",
+        "u15_gate_required_keys_present",
+        "u15_gate_required_key_missing",
+        "u15_gate_required_flag_zero_skips",
+        "u15_gate_key_class_check_fail",
+        "u15_gate_key_weak_retry",
+        "u15_gate_flag90_false",
+        "u15_gate_null_progress",
+        "u15_isfinal_true",
+        "u15_isfinal_level_lt_max",
+        "u15_isfinal_gate_false",
+        "u15_rounddelta_add1",
+        "u15_rounddelta_add0_equal",
+        "u15_rounddelta_add0_greater",
+        "u15_rounddelta_null_progress",
+        "u15_get_cleared_round"
+      ]
+    },
+    {
+      "id": "C12_u15_approve",
+      "subsystem": "U15",
+      "title": "ApproveLevelAdvance sets soul+0x31a approval byte via 0x144e29b80",
+      "addresses": {
+        "impl": "0x144d72660",
+        "slot": "vtable[this]+0x170",
+        "class_resolve": "0x144cff6e0",
+        "map_find": "0x142f072e0",
+        "set_approval": "0x144e29b80",
+        "weak_ptr_guard": "0x1489189c0"
+      },
+      "rule": "0x144d72660(this): gi = (*(*this+0x170))(this); if null return false; rdi=[gi+0x228]; if null return false; self class check against C=0x144cff6e0(0) (called twice) also requires BSS byte 0x1489189c0==0 (weak-ptr refcount guard); soul=0x142f072e0(rdi+0x100, C); if soul!=0 calls 0x144e29b80(soul) whose raw bytes c6 81 1a 03 00 00 01 c3 are `mov byte [rcx+0x31a], 1; ret`; function always returns al=0. Vectors show soul+0x31a 0->1 and map-find args [rdi+0x100, class].",
+      "evidence": [
+        "u15_approve_level_advance: soul+0x31a=1, map find [rdi+0x100, class], class_resolver x2, returns 0",
+        "u15_approve_null_gi_field: early false, no class/map calls, byte unchanged",
+        "raw_checks.set_approval_byte bytes c6811a03000001c3"
+      ],
+      "vectors": [
+        "u15_approve_level_advance",
+        "u15_approve_null_gi_field"
+      ]
+    },
+    {
+      "id": "C13_u15_tryadvance",
+      "subsystem": "U15",
+      "title": "TryAdvanceGameLevelOnRoundStart level bump and key strip compaction",
+      "addresses": {
+        "impl": "0x144e35b20",
+        "set_level": "0x144e12940",
+        "level_resolve": "0x144e0aec0",
+        "extract_key": "0x144e34710",
+        "memmove_thunk": "0x1467d653b",
+        "broadcast": "0x142302eb0",
+        "progress_resolver": "0x144e2dc40",
+        "gate": "0x144e2e820",
+        "get_max_level": "0x144e0b640"
+      },
+      "rule": "0x144e35b20(soul): if byte[soul+0x319]!=0: byte[soul+0x31a]=0; return false. progress=0x144e2dc40(); null -> clear +0x31a, false. cur=[progress+0x19c]; if cur>=GetMaxLevel -> clear +0x31a, false; if gate(soul,progress,0)==0 -> clear +0x31a, false; SetGameLevel(progress, cur+1) via 0x144e12940; if [progress+0x19c] unchanged -> clear +0x31a, false. new level data=0x144e0aec0(progress, newLevel); if nonnull, for each entry in [level+0x70] count +0x78 stride 0x28: id=ExtractKeyId(soul, &out, entry); if id!=0 and [soul+0xd0]!=0: remove every qword==id from owned key array [soul+0xc8], compacting runs via memmove 0x1467d653b; store new count in [soul+0xd0]; if removed>0 broadcast soul+0x58. On success al=1 then both paths clear byte[soul+0x31a]=0. Vector [5,7,9,7,11] stripping id 7 -> [5,9,11], count 3, one broadcast soul+0x58.",
+      "evidence": [
+        "u15_tryadvance_success_key_removal owned_keys_after=[5,9,11], count 3, broadcasts 1, memmove",
+        "u15_tryadvance_success_no_strip level 1->2, keys unchanged, level_after 2",
+        "guard_319, at_max_level, gate_false, no_level_change, null_progress all fail and clear +0x31a"
+      ],
+      "vectors": [
+        "u15_tryadvance_success_key_removal",
+        "u15_tryadvance_success_no_strip",
+        "u15_tryadvance_guard_319",
+        "u15_tryadvance_at_max_level",
+        "u15_tryadvance_gate_false",
+        "u15_tryadvance_no_level_change",
+        "u15_tryadvance_null_progress"
+      ]
+    },
+    {
+      "id": "C14_u15_extract_keyid",
+      "subsystem": "U15",
+      "title": "ExtractKeyId resolver/class/id extraction",
+      "addresses": {
+        "impl": "0x144e34710",
+        "resolver": "0x1414ae5b0",
+        "weak": "0x1414d5a90",
+        "class_resolve": "0x144d053b0",
+        "demobuild": "0x144480680"
+      },
+      "rule": "0x144e34710(soul, out, entry): if [entry+8]==0 -> *out=0; DemoBuild false; R=0x1414ae5b0(entry); if null and [entry+8]!=0: 0x1414d5a90(entry+8,0,0), R=0x1414ae5b0(entry); if null -> *out=0; C=0x144d053b0(0); validate class token against S=[R+0x10] ([C+0x38]<=[S+0x38] and table entry == C+0x30); if valid *out=qword[R+0x2c]; returns rax=out pointer on all paths.",
+      "evidence": [
+        "u15_extract_keyid_valid: *out=42, resolve 1, class 1, rax=out",
+        "u15_extract_keyid_flag_zero: *out=0, no resolver/class calls",
+        "u15_extract_keyid_class_fail: *out=0 after class check",
+        "u15_extract_keyid_weak_retry: resolve x2, weak x1, *out=55"
+      ],
+      "vectors": [
+        "u15_extract_keyid_valid",
+        "u15_extract_keyid_flag_zero",
+        "u15_extract_keyid_class_fail",
+        "u15_extract_keyid_weak_retry"
+      ]
+    },
+    {
+      "id": "C15_u20_gather",
+      "subsystem": "U20",
+      "title": "GatherReturnKeys target round and return group iteration",
+      "addresses": {
+        "impl": "0x144e2b060",
+        "progress_resolver": "0x144e2dc40",
+        "current_level_resolve": "0x144e0a880",
+        "level_resolve": "0x144e0aec0",
+        "grow": "0x14113f360",
+        "class_resolve": "0x144d053b0"
+      },
+      "rule": "0x144e2b060(soul, out): zero out header; progress=0x144e2dc40(); null -> return out; level=0x144e0a880(progress) (current level resolve); null -> return out. target = [progress+0x274] + ([progress+0x270] ClearedRound < [progress+0x26c] CurrentRound ? 1 : 0). Iterate groups [level+0x80]/count +0x88 stride 0x18; skip if dword[group]!=target. For entries pointer [group+8]/count +0x10 stride 0x28: skip if qword[entry+8]==0; DemoBuild false; resolve + weak retry; class validate 0x144d053b0; id=dword[R+0x2c]; if id!=0 and not already in out: grow out via 0x14113f360 if count==cap, append id. Always returns rax=out. Vectors confirm target uses win+(cleared<current) and dedup.",
+      "evidence": [
+        "u20_gather_group_match_dedup: target 3 gathers [21,22] (dedup 21 repeated, skips flag0 entry, ignores group 9)",
+        "u20_gather_cleared_lt_round_adds_one: win2,cleared1<round5 -> target 3 -> [21,22]",
+        "u20_gather_target_changes_without_add: win2,cleared==round5 -> target 2 -> [31]",
+        "u20_gather_weak_retry -> [55]; class_check_fail -> []; empty_groups -> []; null_progress/null_level_data -> out zeroed, rax=out"
+      ],
+      "vectors": [
+        "u20_gather_group_match_dedup",
+        "u20_gather_cleared_lt_round_adds_one",
+        "u20_gather_target_changes_without_add",
+        "u20_gather_weak_retry",
+        "u20_gather_class_check_fail",
+        "u20_gather_empty_groups",
+        "u20_gather_null_progress",
+        "u20_gather_null_level_data"
+      ]
+    },
+    {
+      "id": "C16_u20_return",
+      "subsystem": "U20",
+      "title": "ReturnKeyItemOnCurrentWin grants returnable key and records it in soul+0xe8",
+      "addresses": {
+        "impl": "0x144e35a30",
+        "wrapper": "0x144d27660",
+        "gather": "0x144e2b060",
+        "free": "0x1411c4430",
+        "grant": "0x144e2e240",
+        "add": "0x1412bc710"
+      },
+      "rule": "0x144e35a30(soul, itemId): if itemId==0 return 0 with no gather/free/grant. Else GatherReturnKeys(soul,&tmp); scan tmp for itemId. If not found: free tmp if nonnull, return 0. If found: free tmp if nonnull; if itemId is already in owned keys [soul+0xc8]/count +0xd0 -> return 1 without granting; else GrantKeyItem(soul,itemId) via 0x144e2e240, append itemId to TArray soul+0xe8 via 0x1412bc710, return 1.",
+      "evidence": [
+        "u20_return_id_zero: no gather/free/grant, al=0",
+        "u20_return_not_in_gather_list: gather once, free(tmp) once, al=0",
+        "u20_return_grant_new_key: free, GrantKeyItem(soul,12), add(soul+0xe8,12), soul+0xe8=[12], al=1",
+        "u20_return_already_owned: free, no grant/add, al=1"
+      ],
+      "vectors": [
+        "u20_return_id_zero",
+        "u20_return_not_in_gather_list",
+        "u20_return_grant_new_key",
+        "u20_return_already_owned"
+      ]
+    },
+    {
+      "id": "C17_persistence_readfrom",
+      "subsystem": "Soul persistence",
+      "title": "ReadFromSaveData reset sequence, map merge, arrays and recent-5 window",
+      "addresses": {
+        "impl": "0x144e31ec0",
+        "wrapper": "0x144d26460",
+        "map_reset_a": "0x141218d70",
+        "map_reset_b": "0x14120dff0",
+        "reserve": "0x1411400d0",
+        "fstring_resize": "0x141151160",
+        "free": "0x1411c4430",
+        "map_merge_cb": "0x1417f9eb0",
+        "map_iter_advance": "0x141149f80",
+        "add": "0x1412bc710",
+        "grow": "0x14113f360",
+        "shrink": "0x14113fd70",
+        "memmove_thunk": "0x1467d653b",
+        "tail_a": "0x144e2a9c0",
+        "tail_b": "0x144e365b0",
+        "tail_c": "0x144e32490",
+        "broadcast": "0x142302eb0"
+      },
+      "rule": "If dword[soul+0xc0] <= 1: map reset 0x141218d70(soul+0x78) (dil=0); else dil=1. Clear/reserve: soul+0x80=0; if cap +0x84!=0 reserve(0x14,4,0,&soul+0x78,0,&soul+0x84); soul+0xa8=-1; soul+0xac=0; FString block at soul+0x88: [soul+0xa0]=0, if cap [soul+0xa4] <0 or >0x80 set 0x80 and call 0x141151160(soul+0x88,0). If dil: soul+0xc0=1; 0x14120dff0(soul+0x78). Then clear counts and reserve when cap nonzero for arrays: soul+0xc8/+0xd0/+0xd4, soul+0xd8/+0xe0/+0xe4, soul+0x108/+0x110/+0x114, soul+0x118/+0x120/+0x124, soul+0xe8/+0xf0/+0xf4 (cap signed<0), soul+0xf8/+0x100/+0x104 (cap signed<0); byte soul+0x31a=0; qword soul+0x128=0; if qword soul+0x130!=0 free it, then zero +0x130/+0x138. If save!=0: merge sparse map at save+0x1f0 (elements ptr +0, inline bitset +0x10=save+0x200, bitset ptr +0x20=save+0x210, count at save+0x218 = map+0x28; element stride 0x14: qword key, dword value at +8): calls 0x1417f9eb0(soul+0x78, elem, elem+8) and iterator 0x141149f80; then append nonzero qwords from save+0x240/count+0x248 to soul+0xc8 via 0x1412bc710; from save+0x250/count+0x258 to soul+0xd8; from save+0x260/count+0x268 to soul+0x108 via 0x14113f360; from save+0x270/count+0x278 to soul+0x118 via grow with recent-5 truncation after each append: if count>5 memmove 0x1467d653b(dst=[soul+0x118], src=base+(count-5)*8, n=0x28), count=5, shrink 0x14113fd70(8,4,&soul+0x118,5,&soul+0x124). Tail both paths: 0x144e2a9c0(soul), 0x144e365b0(soul+0x2b0), byte[soul+0x318]=0, 0x144e32490(soul,0), broadcast(soul+0x58, &save_local), broadcast(soul+0x68, &save_local).",
+      "evidence": [
+        "persist_readfrom_null_save_reset: 7 reserve calls, FString cap 0x200->0x80 + resize(soul+0x88,0), free(soul+0x130), cleared counts/flags, tail args, 2 broadcasts payload NULL",
+        "persist_readfrom_c0_gt1_path: c0=2 -> no 0x141218d70, c0=1, 0x14120dff0(soul+0x78)",
+        "persist_readfrom_save_merge_and_copies: map_merge_cb(soul+0x78, elem, elem+8) once; soul+0xc8 [101,102]; soul+0xd8 [201]; soul+0x108 [301,302]; soul+0x118 [403,404,405,406,407] count 5; 2 memmove(0x28) + 2 shrink(cap_ptr soul+0x124); broadcasts payload = save ptr 0x20000340"
+      ],
+      "vectors": [
+        "persist_readfrom_null_save_reset",
+        "persist_readfrom_c0_gt1_path",
+        "persist_readfrom_save_merge_and_copies"
+      ]
+    },
+    {
+      "id": "C18_persistence_writeto",
+      "subsystem": "Soul persistence",
+      "title": "WriteToSaveData map copy, excluded-key filter and container copies",
+      "addresses": {
+        "impl": "0x144e35e90",
+        "wrapper": "0x144d2ad20",
+        "map_policy_copy": "0x14117f2d0",
+        "map_clear_reserve": "0x1414734d0",
+        "map_reshape": "0x14113f800",
+        "fstring_copy": "0x14117e9b0",
+        "copy_assign": "0x14122a2e0",
+        "resize": "0x14115d520",
+        "memcpy_thunk": "0x1467d6535",
+        "memmove_thunk": "0x1467d653b"
+      },
+      "rule": "0x144e35e90(soul, save): if save==0 return immediately. If save+0x1f0 != soul+0x78: 0x14117f2d0(save+0x228, save+0x238, soul+0xb0, [soul+0xc0]); n=[soul+0x80]; 0x1414734d0(save+0x1f0, n); 0x14113f800(ecx=0x14, edx=4, r8d=n, r9=save+0x1f0, stack [save+0x1f8]=n, [save+0x1fc]=cap); [save+0x220]=[soul+0xa8]; [save+0x224]= [soul+0xac]; 0x14117e9b0(save+0x200, soul+0x88); if n!=0 memcpy([save+0x1f0], [soul+0x78], n*0x14). Then copy-assign save+0x240 <- soul+0xc8 (0x14122a2e0); filter save+0x240[0..count): remove values found in soul+0xe8[0..+0xf0) with run compaction + memmove 0x1467d653b, write count [save+0x248]. Then soul+0xd8 -> save+0x250: cnt=[soul+0xe0]; if cnt==0 and [save+0x25c]==0 leave cap 0, else resize 0x14115d520(ecx=8,edx=4,r8d=cnt,r9d=oldcap, stack &save+0x250, cnt, &save+0x25c); if cnt!=0 memcpy([save+0x250],[soul+0xd8],cnt*8). Finally copy-assign save+0x260 <- soul+0x108 and save+0x270 <- soul+0x118.",
+      "evidence": [
+        "persist_writeto_null_save: no stub calls",
+        "persist_writeto_map_filter_copies: map policy args, reshape(n=2, count_ptr save+0x1f8, cap_ptr save+0x1fc), save+0x220/[0x224]=0x11111111/[0x22222222], memcpy n=0x28 from soul_map, save+0x240 [10,30] filtered from [10,20,30] excluding soul+0xe8 [20] via one memmove n=8, save+0x250 resize+memcpy -> [77,88], copyassign save+0x260=[901,902], save+0x270=[801,802]",
+        "persist_writeto_empty_containers: map reshape still called count 0, no memcpy/resize/memmove, 3 copy-assign calls, save+0x1f8=0, save+0x25c=0"
+      ],
+      "vectors": [
+        "persist_writeto_null_save",
+        "persist_writeto_map_filter_copies",
+        "persist_writeto_empty_containers"
+      ]
+    }
+  ],
+  "asset_evidence": {
+    "event_scripts_decoded_assets": 126,
+    "event_scripts_decoded_060_00_assets": 0,
+    "event_scripts_decoded_060_01_assets": 1,
+    "search_mode_event_scripts": 27,
+    "search_mode_referenced_event_scripts": 19,
+    "search_mode_missing_scripts": 1,
+    "missing_packages": [
+      "/Game/Bacchus/EventScript/Event/EVENT_060/CS_EVENT_060_00",
+      "/Game/_Fab/StylizedRenderingSystem/Textures/Gradients/T_SRS_G_NoGradient"
+    ],
+    "stool_script_present": true,
+    "stool_script_run_scripts": [
+      "/Game/Bacchus/EventScript/Event/EVENT_040/CS_EVENT_040_00",
+      "/Game/Bacchus/EventScript/Event/EVENT_060/CS_EVENT_060_00",
+      "/Game/Bacchus/EventScript/Event/EVENT_070/CS_EVENT_070_00",
+      "/Game/Bacchus/EventScript/Event/EVENT_120/CS_EVENT_120_00",
+      "/Game/Bacchus/EventScript/Search/CS_Search_FamTalk_Normal"
+    ],
+    "stool_script_has_060_00_ref": true,
+    "stool_blackbelt_text": [
+      "@text:DA_LocalizeTextData_UI:SYS_BAR_FAMROOM_STOOL"
+    ],
+    "stool_switch_cases": [
+      {
+        "conditions": [
+          "DemoBuild",
+          "HasKey"
+        ],
+        "runs": [
+          "@ref:/Game/Bacchus/EventScript/Event/EVENT_060/CS_EVENT_060_00"
+        ]
+      },
+      {
+        "conditions": [
+          "HasKey",
+          "GameLevel"
+        ],
+        "runs": [
+          "@ref:/Game/Bacchus/EventScript/Event/EVENT_040/CS_EVENT_040_00"
+        ]
+      },
+      {
+        "conditions": [
+          "HasKey",
+          "GameLevel"
+        ],
+        "runs": [
+          "@ref:/Game/Bacchus/EventScript/Event/EVENT_070/CS_EVENT_070_00"
+        ]
+      },
+      {
+        "conditions": [
+          "GameLevel",
+          "HasKey",
+          "HasKey"
+        ],
+        "runs": [
+          "@ref:/Game/Bacchus/EventScript/Event/EVENT_120/CS_EVENT_120_00"
+        ]
+      },
+      {
+        "conditions": [],
+        "runs": [
+          "@ref:/Game/Bacchus/EventScript/Search/CS_Search_FamTalk_Normal"
+        ]
+      }
+    ],
+    "ref_060_00_present": false,
+    "ref_060_00_referenced_by": [
+      "script:CS_Serach_ConfirmFinishSearch"
+    ],
+    "ref_060_01_present": true,
+    "data_assets_raw_060_00_count": 0,
+    "game_levels_assets": 5,
+    "game_levels_raw_ChallengeSkipOptions_count": 0
+  },
+  "persistence_layout": {
+    "soul": {
+      "note": "Offsets confirmed by ReadFromSaveData/WriteToSaveData emulation and disassembly. TArray layout is {ptr@+0, count@+8, cap@+0xc} relative to the field base.",
+      "fields": {
+        "+0x58": "delegate broadcast on owned-key-items change / save-loaded (payload=&save local)",
+        "+0x68": "second delegate broadcast on save-loaded (payload=&save local)",
+        "+0x78": "map base (count +0x80, cap +0x84; reset 0x141218d70/0x14120dff0; merge 0x1417f9eb0)",
+        "+0x88": "FString-like buffer (len +0xa0, cap +0xa4; cap clamped to 0x80, resize 0x141151160)",
+        "+0xa8": "dword copied to save+0x220 (set -1 on ReadFrom reset)",
+        "+0xac": "dword copied to save+0x224 (set 0 on ReadFrom reset)",
+        "+0xb0": "qword passed to map policy copy 0x14117f2d0",
+        "+0xc0": "dword: <=1 triggers reset A 0x141218d70; >1 sets to 1 then reset B 0x14120dff0; copied to save map policy",
+        "+0xc8": "owned key item IDs TArray (count +0xd0, cap +0xd4); grants filtered/checked against this",
+        "+0xd8": "TArray copied to save+0x250 (count +0xe0, cap +0xe4)",
+        "+0xe8": "TArray of returned/granted key IDs (count +0xf0, cap +0xf4); excluded IDs filtered out of save+0x240",
+        "+0xf8": "TArray (count +0x100, cap +0x104 signed-clamped reset)",
+        "+0x108": "TArray copied to save+0x260 (count +0x110, cap +0x114)",
+        "+0x118": "TArray recent-5 window copied to save+0x270 (count +0x120, cap +0x124)",
+        "+0x128": "qword zeroed on ReadFrom reset",
+        "+0x130": "qword pointer freed by 0x1411c4430 if nonnull, then +0x130/+0x138 zeroed",
+        "+0x2b0": "passed to tail helper 0x144e365b0",
+        "+0x318": "byte zeroed in ReadFrom tail",
+        "+0x319": "byte guard in TryAdvanceGameLevelOnRoundStart (nonzero -> fail and clear +0x31a)",
+        "+0x31a": "level-advance approval byte (set by 0x144e29b80/ApproveLevelAdvance; cleared by ReadFrom and TryAdvance paths)"
+      }
+    },
+    "save": {
+      "fields": {
+        "+0x1f0": "map base during ReadFrom/WriteTo; elements ptr +0, inline bitset +0x10 (=> save+0x200), bitset ptr +0x20 (=> save+0x210), element count +0x28 (=> save+0x218); element stride 0x14 {qword key@0, dword value@8}",
+        "+0x1f8": "write map count (set by 0x14113f800 stack arg)",
+        "+0x1fc": "write map cap (set by 0x14113f800 stack arg)",
+        "+0x200": "FString copy target from soul+0x88 via 0x14117e9b0",
+        "+0x220": "dword copied from soul+0xa8",
+        "+0x224": "dword copied from soul+0xac",
+        "+0x228/+0x238": "map policy copy source args (0x14117f2d0)",
+        "+0x240/+0x248": "owned-key qword array (filtered vs soul+0xe8 before writing count)",
+        "+0x250/+0x258 (cap +0x25c)": "array copied from soul+0xd8 via resize + memcpy",
+        "+0x260/+0x268": "array copy-assigned from soul+0x108",
+        "+0x270/+0x278": "array copy-assigned from soul+0x118"
+      }
+    }
+  },
+  "peer_corrections": [
+    {
+      "peer": "agent-41 (and any report citing DemoBuild bytes)",
+      "issue": "DemoBuild predicate 0x144480680 was reported as `33 C0 C3`; observed raw bytes are `32 C0 C3 CC` (32 C0 C3 is xor al,al; ret; CC is padding). Function body size is 3 bytes; the entry-32 hash is 05f2a80f50509af600a2175b11ee1995e7fae809dd1c34dfcd47abe9246e7847.",
+      "evidence": "static_facts.raw_checks.demo_build_stub + functions.demo_DemoBuildPredicate"
+    },
+    {
+      "peer": "agent-23",
+      "issue": "Level skip costs 400/800 are not read from cooked game_levels.json (ChallengeSkipOptions absent there); they are hard-coded by the BCS_GameLevelDataAsset constructor 0x144de6870 at level+0x40 as (5,400),(10,800). pdata records for large functions are split into adjacent chunks in this image; single-record body hashes undercount functions like WriteToSaveData (23-byte first chunk vs 677-byte merged body) and OnUpdateAlcohol (39 vs 285).",
+      "evidence": "u10_leveldata_asset_ctor; static_facts.functions body_size/body_extent"
+    },
+    {
+      "peer": "agent-30 (persistence gap)",
+      "issue": "Provided full field-level ReadFrom/WriteTo map with emulated vectors: ReadFrom map merge callback 0x1417f9eb0(soul+0x78, elem, elem+8), array copies to +0xc8/+0xd8/+0x108, recent-5 window on +0x118 via memmove 0x1467d653b + shrink 0x14113fd70, and WriteTo excluded-key filter of save+0x240 against soul+0xe8.",
+      "evidence": "u20/U15/persistence vectors; persistence_layout"
+    }
+  ],
+  "blockers": [
+    {
+      "id": "B01",
+      "severity": "blocker",
+      "title": "CS_EVENT_060_00 cooked event script missing",
+      "detail": "Stool switch case 0 (DemoBuild + HasKey gold) references /Game/Bacchus/EventScript/Event/EVENT_060/CS_EVENT_060_00, but the package is absent from event_scripts_decoded.json (126 assets), data_assets.json, and shipping exe tokens, and asset_reference_check lists it as the single missing event script. Furthermore DemoBuild predicate 0x144480680 always returns false. The recovered branch is therefore non-executable in the original build as shipped; matching original behavior requires treating this case as unreachable/absent unless an external cooked package or packaged-build variant supplies CS_EVENT_060_00.",
+      "next_probe": "Check whether any non-decoded container (e.g. patch pak / optional download / PSN package if ever in scope) contains CS_EVENT_060_00; otherwise keep original unreachable behavior and do not fabricate script contents."
+    },
+    {
+      "id": "B02",
+      "severity": "unresolved minor",
+      "title": "T_SRS_G_NoGradient referenced by MI_PP_SRSOutline_Search is also absent from decoded assets",
+      "detail": "asset_reference_check.missing_packages includes /Game/_Fab/StylizedRenderingSystem/Textures/Gradients/T_SRS_G_NoGradient referenced_by asset:MI_PP_SRSOutline_Search; token scan finds 0 occurrences in exe. Not on the gameplay logic path of this slice; renderer/material fallback must be documented by renderer squad.",
+      "next_probe": "Renderer squad: verify how UE5 handles missing gradient asset for Search outline post-process material in cooked build."
+    },
+    {
+      "id": "B03",
+      "severity": "unresolved minor",
+      "title": "ReadFrom sparse map iterator termination stubbed",
+      "detail": "ReadFromSaveData vector uses a synthetic count=1 inline bitset map and stubs 0x141149f80 to write iterator index +0x14=1 (terminate after element 0), because implementing UE5 TMap sparse iteration in the stub was out of scope. Element stride 0x14, callback args and post-iteration array copies are original-x86 observed.",
+      "next_probe": "If needed, emulate 0x141149f80 to step sparse bitsets for multi-element maps and validate iteration order/skip-deleted semantics."
+    },
+    {
+      "id": "B04",
+      "severity": "unresolved minor",
+      "title": "Weak-pointer branch in OnUpdateAlcohol not dynamically exercised",
+      "detail": "Disassembly contains branch on BSS byte 0x1489189c0 calling 0x14141a2a0 over weak refs when set. The byte is 0 in the mapped image, so all vectors run the non-weak path (normal shipping state).",
+      "next_probe": "Only relevant if a runtime sets BSS 0x1489189c0; can add a vector that sets the byte and stubs 0x14141a2a0/0x141505fd0 to inspect strong-ptr refresh."
+    }
+  ],
+  "vector_groups": {
+    "u09": 15,
+    "u10": 28,
+    "u15": 34,
+    "u20": 12,
+    "persist": 6
+  },
+  "vector_ids": [
+    "u09_onupdate_clamp",
+    "u09_onupdate_floor_trunc_and_max",
+    "u09_onupdate_clamp_low_one",
+    "u09_onupdate_skip_flag_1f2",
+    "u09_onupdate_skip_flag_213",
+    "u09_onupdate_guard_false",
+    "u09_onupdate_no_holder",
+    "u09_onupdate_null_config",
+    "u09_reduce_normal",
+    "u09_reduce_tail_call",
+    "u09_reduce_flag_skip",
+    "u09_reduce_from_zero",
+    "u09_clear_positive",
+    "u09_clear_zero",
+    "u09_clear_tail_call",
+    "u10_skipcost_key5",
+    "u10_skipcost_key10",
+    "u10_skipcost_miss",
+    "u10_skipcost_null_level_data",
+    "u10_skipcost_level_oob",
+    "u10_canadvance5_true",
+    "u10_canadvance10_true",
+    "u10_canadvance_fail_coins",
+    "u10_canadvance_fail_win_threshold",
+    "u10_canadvance_fail_flag90",
+    "u10_canadvance_fail_not_final_level",
+    "u10_canadvance_fail_key_missing",
+    "u10_canadvance_fail_negative_cost",
+    "u10_canadvance_fail_single_level",
+    "u10_advance_round5_success",
+    "u10_advance_round10_success",
+    "u10_advance_fail_cost_mismatch",
+    "u10_advance_fail_coins",
+    "u10_advance_fail_win_limit",
+    "u10_advance_fail_not_final_level",
+    "u10_advance_fail_flag90",
+    "u10_canadvance5_wrapper_true",
+    "u10_canadvance10_wrapper_true",
+    "u10_canadvance5_wrapper_false",
+    "u10_canadvance5_wrapper_null_progress",
+    "u10_advance_command_combined",
+    "u10_challenge_manager_ctor",
+    "u10_leveldata_asset_ctor",
+    "u15_gate_basic_success",
+    "u15_gate_win_add_success",
+    "u15_gate_win_add_fail",
+    "u15_gate_win_threshold_fail",
+    "u15_gate_approval_byte_missing",
+    "u15_gate_approval_byte_present",
+    "u15_gate_required_keys_present",
+    "u15_gate_required_key_missing",
+    "u15_gate_required_flag_zero_skips",
+    "u15_gate_key_class_check_fail",
+    "u15_gate_key_weak_retry",
+    "u15_gate_flag90_false",
+    "u15_gate_null_progress",
+    "u15_isfinal_true",
+    "u15_isfinal_level_lt_max",
+    "u15_isfinal_gate_false",
+    "u15_approve_level_advance",
+    "u15_approve_null_gi_field",
+    "u15_tryadvance_success_key_removal",
+    "u15_tryadvance_success_no_strip",
+    "u15_tryadvance_guard_319",
+    "u15_tryadvance_at_max_level",
+    "u15_tryadvance_gate_false",
+    "u15_tryadvance_no_level_change",
+    "u15_tryadvance_null_progress",
+    "u15_extract_keyid_valid",
+    "u15_extract_keyid_flag_zero",
+    "u15_extract_keyid_class_fail",
+    "u15_extract_keyid_weak_retry",
+    "u15_rounddelta_add1",
+    "u15_rounddelta_add0_equal",
+    "u15_rounddelta_add0_greater",
+    "u15_rounddelta_null_progress",
+    "u15_get_cleared_round",
+    "u20_return_id_zero",
+    "u20_return_not_in_gather_list",
+    "u20_return_grant_new_key",
+    "u20_return_already_owned",
+    "u20_gather_group_match_dedup",
+    "u20_gather_cleared_lt_round_adds_one",
+    "u20_gather_target_changes_without_add",
+    "u20_gather_weak_retry",
+    "u20_gather_class_check_fail",
+    "u20_gather_empty_groups",
+    "u20_gather_null_progress",
+    "u20_gather_null_level_data",
+    "persist_readfrom_null_save_reset",
+    "persist_readfrom_c0_gt1_path",
+    "persist_readfrom_save_merge_and_copies",
+    "persist_writeto_null_save",
+    "persist_writeto_map_filter_copies",
+    "persist_writeto_empty_containers"
+  ],
+  "not_claimed": [
+    "No claim about PS4 hardware runtime here; this is shipping Windows UE 5.8 exe + cooked data evidence only.",
+    "No clean-room replacement values are proposed; all vectors execute original instruction bytes.",
+    "No iOS-port source or artifacts were used."
+  ]
+}
