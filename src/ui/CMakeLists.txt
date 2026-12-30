@@ -68,6 +68,7 @@ set(DG_UI_SOURCES
     flow/ui_animation.cpp
     flow/ui_navigation.cpp
     flow/ui_flow_runtime.cpp
+    flow/ui_title_state_agent12.cpp
     flow/ui_runtime_content.cpp
     screens/x07_bundle.cpp
     screens/ui_bindings.cpp

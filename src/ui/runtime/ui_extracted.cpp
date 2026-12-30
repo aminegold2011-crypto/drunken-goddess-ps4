@@ -193,6 +193,10 @@ void apply_extracted_properties(WidgetNode& node, const JsonValue& props,
         if (const JsonValue* style = props.find("WidgetStyle")) {
             detail::parse_brush_state_map(*style, &node.brush, &node.brush_hovered,
                                           &node.brush_pressed, &node.brush_disabled);
+            if (detail::parse_button_disabled_foreground(*style, &c)) {
+                node.has_text_disabled_color = true;
+                node.text_disabled_color = c;
+            }
         }
     }
     // "Button Style" is emitted on expanded nav button classes and mirrors
@@ -200,6 +204,10 @@ void apply_extracted_properties(WidgetNode& node, const JsonValue& props,
     if (const JsonValue* style = props.find("Button Style")) {
         detail::parse_brush_state_map(*style, &node.brush, &node.brush_hovered,
                                       &node.brush_pressed, &node.brush_disabled);
+        if (detail::parse_button_disabled_foreground(*style, &c)) {
+            node.has_text_disabled_color = true;
+            node.text_disabled_color = c;
+        }
     }
     if (const JsonValue* focusable = props.find("IsFocusable")) {
         if (focusable->is_bool()) {
@@ -545,12 +553,30 @@ struct ClassDefaultButtonBrushes {
     Brush hovered;
     Brush pressed;
     Brush disabled;
+    bool has_disabled_foreground = false;
+    Color disabled_foreground{1.0f, 1.0f, 1.0f, 1.0f};
 };
 
 ClassDefaultButtonBrushes class_default_button_brushes(const JsonValue& child_doc,
                                                        const std::string& base)
 {
     ClassDefaultButtonBrushes out;
+    // Class-default Button Style foreground colors live in the widget
+    // blueprint CDO defaults (widget_blueprint.defaults["Button Style"]).
+    if (const JsonValue* wb = child_doc.find("widget_blueprint")) {
+        if (wb->is_object()) {
+            if (const JsonValue* defaults = wb->find("defaults")) {
+                if (defaults->is_object()) {
+                    if (const JsonValue* style = defaults->find("Button Style")) {
+                        if (detail::parse_button_disabled_foreground(
+                                *style, &out.disabled_foreground)) {
+                            out.has_disabled_foreground = true;
+                        }
+                    }
+                }
+            }
+        }
+    }
     const JsonValue* refs = child_doc.find("asset_refs");
     if (refs == nullptr || !refs->is_array()) {
         return out;
@@ -1123,6 +1149,16 @@ void expand_embedded_widgets(WidgetCatalog& catalog, ScreenModel& model,
             if (outer.has_text_nav_color) {
                 btn.has_text_nav_color = true;
                 btn.text_nav_color = outer.text_nav_color;
+            }
+            // Button Style DisabledForeground: instance override wins over
+            // the embedded template's class default (never the design-time
+            // magenta UseColor_Foreground placeholder, which parsing ignores).
+            if (outer.has_text_disabled_color) {
+                btn.has_text_disabled_color = true;
+                btn.text_disabled_color = outer.text_disabled_color;
+            } else if (class_style.has_disabled_foreground) {
+                btn.has_text_disabled_color = true;
+                btn.text_disabled_color = class_style.disabled_foreground;
             }
         }
         if (text_target < 0) {

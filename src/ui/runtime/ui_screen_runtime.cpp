@@ -69,6 +69,8 @@ void ScreenRuntime::reset_transient_state()
     switcher_overrides_.clear();
     original_text_.clear();
     original_visibility_.clear();
+    original_enabled_.clear();
+    enabled_effective_.clear();
     original_percent_.clear();
     opacity_scale_.clear();
     render_opacity_.clear();
@@ -283,6 +285,47 @@ bool ScreenRuntime::clear_visibility(const std::string& path)
     return true;
 }
 
+bool ScreenRuntime::set_enabled(const std::string& path, bool enabled)
+{
+    const int idx = find_node(path);
+    if (idx < 0) {
+        return false;
+    }
+    if (original_enabled_.find(idx) == original_enabled_.end()) {
+        original_enabled_[idx] = model_.nodes[static_cast<std::size_t>(idx)].enabled;
+    }
+    model_.nodes[static_cast<std::size_t>(idx)].enabled = enabled;
+    request_recompute();
+    return true;
+}
+
+bool ScreenRuntime::clear_enabled(const std::string& path)
+{
+    const int idx = find_node(path);
+    if (idx < 0) {
+        return false;
+    }
+    const auto it = original_enabled_.find(idx);
+    if (it == original_enabled_.end()) {
+        return false;
+    }
+    model_.nodes[static_cast<std::size_t>(idx)].enabled = it->second;
+    original_enabled_.erase(it);
+    request_recompute();
+    return true;
+}
+
+bool ScreenRuntime::node_enabled(int idx) const
+{
+    if (idx < 0 || static_cast<std::size_t>(idx) >= model_.nodes.size()) {
+        return false;
+    }
+    if (static_cast<std::size_t>(idx) >= enabled_effective_.size()) {
+        return model_.nodes[static_cast<std::size_t>(idx)].enabled;
+    }
+    return enabled_effective_[static_cast<std::size_t>(idx)] != 0;
+}
+
 bool ScreenRuntime::set_percent(const std::string& path, float percent)
 {
     const int idx = find_node(path);
@@ -430,6 +473,7 @@ int ScreenRuntime::clear_appended_children(const std::string& parent_path)
         trim(original_text_);
         trim(switcher_overrides_);
         trim(original_visibility_);
+        trim(original_enabled_);
         trim(original_percent_);
         trim(opacity_scale_);
         trim(render_opacity_);
@@ -663,6 +707,7 @@ void ScreenRuntime::recompute()
     const std::size_t n = model_.nodes.size();
     std::vector<uint8_t> flags(n, 0);
     std::vector<float> opacity(n, 1.0f);
+    std::vector<uint8_t> enabled_ok(n, 0);
     if (n > 0) {
         std::vector<uint8_t> arranged(n, 0);
         std::vector<uint8_t> draw_ok(n, 0);
@@ -673,6 +718,10 @@ void ScreenRuntime::recompute()
             const int p = node.parent;
             const bool parent_arranged =
                 p < 0 ? true : (p < static_cast<int>(n) && arranged[static_cast<std::size_t>(p)] != 0);
+            const bool parent_enabled =
+                p < 0 ? true
+                      : (p < static_cast<int>(n) && enabled_ok[static_cast<std::size_t>(p)] != 0);
+            enabled_ok[i] = (parent_enabled && node.enabled) ? 1 : 0;
             bool active_ok = true;
             if (p >= 0 && p < static_cast<int>(n) &&
                 model_.nodes[static_cast<std::size_t>(p)].kind == WidgetKind::WidgetSwitcher) {
@@ -719,7 +768,7 @@ void ScreenRuntime::recompute()
                                            ? true
                                            : (p < static_cast<int>(n) &&
                                               hit_subtree_ok[static_cast<std::size_t>(p)] != 0);
-            const bool hit_ancestor = arr && parent_hit_ok;
+            const bool hit_ancestor = arr && parent_hit_ok && enabled_ok[i] != 0;
             const bool hit = hit_ancestor && node.visibility == Visibility::Visible;
             hit_subtree_ok[i] =
                 (hit_ancestor && (node.visibility == Visibility::Visible ||
@@ -734,6 +783,7 @@ void ScreenRuntime::recompute()
             flags[i] = f;
         }
     }
+    enabled_effective_ = std::move(enabled_ok);
 
     const TextMeasureFn measure = [this](const WidgetNode& node, const std::string& text,
                                          float max_width) {
@@ -750,10 +800,10 @@ void ScreenRuntime::recompute()
     if (focused_ >= 0 && (!can_focus(focused_) || !is_hit_testable(focused_))) {
         focused_ = -1;
     }
-    if (hovered_ >= 0 && !is_hit_testable(hovered_)) {
+    if (hovered_ >= 0 && (!is_hit_testable(hovered_) || !node_enabled(hovered_))) {
         hovered_ = -1;
     }
-    if (pressed_ >= 0 && !is_hit_testable(pressed_)) {
+    if (pressed_ >= 0 && (!is_hit_testable(pressed_) || !node_enabled(pressed_))) {
         pressed_ = -1;
     }
 }
@@ -763,7 +813,8 @@ bool ScreenRuntime::can_focus(int idx) const
     if (idx < 0 || static_cast<std::size_t>(idx) >= model_.nodes.size()) {
         return false;
     }
-    return model_.nodes[static_cast<std::size_t>(idx)].focusable && is_hit_testable(idx);
+    return model_.nodes[static_cast<std::size_t>(idx)].focusable && node_enabled(idx) &&
+           is_hit_testable(idx);
 }
 
 bool ScreenRuntime::focus_node(int idx)
@@ -960,7 +1011,7 @@ bool ScreenRuntime::move_focus(NavDirection dir)
 
 void ScreenRuntime::trigger_click(int idx, PointerButton button)
 {
-    if (idx < 0 || static_cast<std::size_t>(idx) >= model_.nodes.size()) {
+    if (idx < 0 || static_cast<std::size_t>(idx) >= model_.nodes.size() || !node_enabled(idx)) {
         return;
     }
     const WidgetNode& node = model_.nodes[static_cast<std::size_t>(idx)];
@@ -1021,6 +1072,9 @@ int ScreenRuntime::hit_test(float screen_x, float screen_y) const
 
 int ScreenRuntime::resolve_pointer_target(int hit) const
 {
+    if (hit >= 0 && !node_enabled(hit)) {
+        return -1;
+    }
     // Slate-style bubbling: a hit on a child (for example the TextBlock inside
     // a Button) is handled by the nearest interactive ancestor.
     for (int idx = hit; idx >= 0; idx = model_.nodes[static_cast<std::size_t>(idx)].parent) {

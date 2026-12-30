@@ -32,6 +32,10 @@ SlotData parse_slot(const JsonValue& value, SlotData::Kind default_kind);
 Brush parse_brush(const JsonValue& value);
 void parse_brush_state_map(const JsonValue& style, Brush* normal, Brush* hovered,
                            Brush* pressed, Brush* disabled);
+// Parses Button Style DisabledForeground when it carries an explicit color
+// (ESlateColorStylingMode::UseColor_Specified). Template placeholders using
+// UseColor_Foreground (e.g. FF00FF) return false.
+bool parse_button_disabled_foreground(const JsonValue& style, Color* out);
 
 // Reads FText fields (history_type/key/table/source_string/localized_string/
 // text/culture_invariant_string/namespace) into `spec`; sets spec.present when

@@ -83,6 +83,13 @@ public:
     bool clear_text(const std::string& path);
     bool set_visibility(const std::string& path, Visibility visibility);
     bool clear_visibility(const std::string& path);
+    // UWidget::SetIsEnabled equivalent. A disabled node stays arranged and
+    // drawn, but is excluded from focus/hit-testing/activation along with its
+    // descendants; the renderer draws disabled Buttons with their Disabled
+    // brush and DisabledForeground.
+    bool set_enabled(const std::string& path, bool enabled);
+    bool clear_enabled(const std::string& path);
+    bool node_enabled(int idx) const;
     bool set_percent(const std::string& path, float percent);
     bool clear_percent(const std::string& path);
     bool set_switcher_index(const std::string& path, int index);
@@ -203,6 +210,7 @@ private:
     std::unordered_map<int, int> switcher_overrides_;
     std::unordered_map<int, std::string> original_text_;
     std::unordered_map<int, Visibility> original_visibility_;
+    std::unordered_map<int, bool> original_enabled_;
     std::unordered_map<int, float> original_percent_;
     std::unordered_map<int, float> opacity_scale_;
     std::unordered_map<int, float> render_opacity_;
@@ -210,6 +218,7 @@ private:
     std::unordered_map<int, RenderTransformData> original_transform_;
     std::unordered_map<int, std::vector<std::pair<int, int>>> appended_ranges_;
     std::vector<int> paint_order_;
+    std::vector<uint8_t> enabled_effective_;
     int focused_ = -1;
     int hovered_ = -1;
     int pressed_ = -1;
