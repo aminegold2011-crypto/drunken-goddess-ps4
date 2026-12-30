@@ -10,10 +10,10 @@
  ],
  "generated_by": "tools/gameplay/p16_agent4_result_ui_oracle.py --emit-vectors",
  "oracle": "tools/gameplay/p16_agent4_result_ui_oracle.py",
- "oracle_sha256": "e0016b7e803b8752a2fe3f5fcbc1250bd3f74d99f23f274b2b63ca0df00a27fa",
+ "oracle_sha256": "032ac238e11a371536439894a51bbde045fc6aa2d853c18ebf12832c4899c5fd",
  "recovered_source_sha256": {
-  "analysis/gameplay/scoring_recovered.json": "935659d0ddd780cad7907e03053ae4f10e2132d5f15ba2060c87178f951b9f08",
-  "analysis/gameplay/scoring_vectors.json": "28da02cd85d81f4dc7b36abaf70088cc67c6668cf8b09ca7fda5abbe69e34dcb"
+  "analysis/gameplay/scoring_recovered.json": "a06b32c9ac99bd54738936fc1d3b3055efbad08af5fca97ea205782bb99892f5",
+  "analysis/gameplay/scoring_vectors.json": "8fc9cf25778cd5029751585507a7a0756f7bab143dd6d958f4cc76f7ef5ce49b"
  },
  "schema": "dgps4.p16_agent4.result-ui-vectors.v1",
  "summary": {
@@ -96,10 +96,10 @@
      ],
      "BandSize_offset": "0x460",
      "BonusText_offset": "0x480",
-     "FadeOutDuration": 0.2,
+     "FadeOutDuration": 0.20000000298023224,
      "FadeOutDuration_bits": "0x3e4ccccd",
      "FadeOutDuration_offset": "0x478",
-     "SlideInDuration": 0.15,
+     "SlideInDuration": 0.15000000596046448,
      "SlideInDuration_bits": "0x3e19999a",
      "SlideInDuration_offset": "0x470",
      "SlideInOffsetX": -120.0,
@@ -4286,7 +4286,7 @@
       74
      ]
     },
-    "CS_EVENT_END03_END09": {
+    "CS_EVENT_END03_00/END05_00/END06_00/END07_01/END08_00/END09_00": {
      "commands": [
       "ShowGrowthScreen(RetryText=SYS_05BTN_END_020)"
      ]

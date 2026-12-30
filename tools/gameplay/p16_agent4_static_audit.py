@@ -701,7 +701,7 @@ def audit_dossier(audit: Audit) -> None:
     audit.equal("dossier", "dossier.summary.resolved", summary.get("resolved"), 15)
     audit.equal("dossier", "dossier.summary.partial", summary.get("partial"), 15)
     audit.equal("dossier", "dossier.summary.blockers", summary.get("blockers"), 17)
-    audit.equal("dossier", "dossier.summary.vectors", summary.get("vectors"), 408)
+    audit.equal("dossier", "dossier.summary.vectors", summary.get("vectors"), 414)
     items = d.get("items", {})
     audit.equal("dossier", "dossier.items.count", len(items), 30)
     expected_items = {
@@ -761,7 +761,7 @@ def audit_dossier(audit: Audit) -> None:
         audit.check("dossier", "dossier.p07_vectors_present", False, str(P07_VECTORS))
     else:
         vecs = p07.get("vectors", [])
-        audit.equal("dossier", "dossier.p07_vectors_count", len(vecs), 413)
+        audit.equal("dossier", "dossier.p07_vectors_count", len(vecs), 414)
         audit.check(
             "dossier",
             "dossier.p07_vectors_have_ids",

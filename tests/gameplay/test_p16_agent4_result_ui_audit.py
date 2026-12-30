@@ -8,9 +8,9 @@ Runs with stdlib unittest or pytest:
 
 The suite covers three layers:
 1. the committed agent-4 oracle vectors are exactly reproducible and the
-   crosscheck against p07's 408 vectors has only the 9 frozen known deviations
-   (1 float32 ULP in Overkill Tick x order + 8 LP fallback VA copies of p07's
-   0x14793cae0 typo vs the exe's 0x14793caf0);
+   crosscheck against p07's 414 vectors agrees exactly (0 diffs, 0 known
+   deviations; the former Overkill Tick float ULP and LP fallback VA
+   0x14793cae0 typo were fixed in p07 by owner/agent-47);
 2. direct behavioural assertions on H8/U09, H9/U10, U12, U13, U16, U18 and the
    BCS_OverkillBonusWidget state machine, including NaN/zero duration edges;
 3. the static exe/layout/dossier audit (363 checks when the original exe is
@@ -128,10 +128,10 @@ class TestOracleVectors(unittest.TestCase):
     def test_p07_crosscheck_is_exactly_frozen(self) -> None:
         # Owner agent-60 fixed both p07 defects (Overkill Tick SSE order and
         # LP fallback VA).  The oracle and all overlapping p07 vectors must now
-        # agree exactly; p07 gained 5 H9_U10_115..119 overkill vectors.
+        # agree exactly; p07 has 414 vectors (6 H9_U10_115..120 edge vectors).
         report = oracle.crosscheck_p07(REPO_ROOT)
         self.assertEqual(report["errors"], [])
-        self.assertEqual(report["checked"], 106)
+        self.assertEqual(report["checked"], 107)
         self.assertEqual(len(report["diffs"]), 0)
         self.assertEqual(len(report["known"]), 0)
         self.assertEqual(report["unexpected"], [])
@@ -166,13 +166,13 @@ class TestOracleBehaviour(unittest.TestCase):
         self.assertTrue(c["native_tree_built_only_when_root_null"])
         self.assertTrue(c["extracted_widget_tree_empty_by_design"])
         d = c["defaults"]
-        self.assertEqual(d["SlideInDuration"], 0.15)
+        self.assertEqual(d["SlideInDuration"], oracle.f32(0.15))
         self.assertEqual(d["SlideInDuration_bits"], "0x3e19999a")
         self.assertEqual(d["SlideInDuration_offset"], "0x470")
         self.assertEqual(d["SlideInOffsetX"], -120.0)
         self.assertEqual(d["SlideInOffsetX_bits"], "0xc2f00000")
         self.assertEqual(d["SlideInOffsetX_offset"], "0x474")
-        self.assertEqual(d["FadeOutDuration"], 0.2)
+        self.assertEqual(d["FadeOutDuration"], oracle.f32(0.2))
         self.assertEqual(d["FadeOutDuration_bits"], "0x3e4ccccd")
         self.assertEqual(d["FadeOutDuration_offset"], "0x478")
         self.assertEqual(d["BandPosition"], [24.0, 200.0])
