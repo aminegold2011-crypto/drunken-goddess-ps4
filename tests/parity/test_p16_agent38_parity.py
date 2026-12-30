@@ -60,7 +60,7 @@ EXPECTED = {
     "p16_agent38_fam_flow": {
         "entry_id": "p16_agent38.fam_flow",
         "records": 77,
-        "sha256": "1a1c123c7690db3df5513ba070e731a083337cc19c04d8e46a5356ee2e4169c6",
+        "sha256": "0a69921fcd303de60f8296402e74e4c8173ea66846a2435e8f3d3e5fb7b00c96",
         "provenance": "synthetic-p16-recovered-fam-rules",
         "screens": ["bar_round"],
         "last_tick": 9,
@@ -293,7 +293,7 @@ class ManifestAndCorpusTests(unittest.TestCase):
             ).hexdigest()
             self.assertEqual(
                 manifest_sha,
-                "873241e28124472f606346f6d688068902075d832dca7977ee27e07661e15595",
+                "7ef15c8e2d7e8143f716655dab1aa3657de9862c19a4605666c662bf928e24d1",
             )
 
     def test_emitter_rejects_malformed_replay_inputs(self) -> None:
@@ -538,14 +538,16 @@ class RecoveredModelEdgeTests(unittest.TestCase):
         self.assertEqual(blessing["count_cap_16"]["applied"], 0)
         self.assertEqual(blessing["alcohol_clamped_99"]["after"], 99)
         costs = {e["case"]: e["cost"] for e in events(records, "fam.cost_scaler")}
-        self.assertEqual(costs, {"basic": 135, "negative_b_fallback": 90,
-                                 "negative_c_fallback": 90, "clamp_cap": 600000000})
+        # Native-exact CostScaler (0x144decd20): float32 b/c (0.9f = 0.899999976...),
+        # 1.0f invalid-input fallbacks, clamp 2147483647 (agent-32 real-exe vectors).
+        self.assertEqual(costs, {"basic": 134, "negative_b_fallback": 89,
+                                 "negative_c_fallback": 100, "clamp_cap": 700000000})
         changes = {e["case"]: e["cost"] for e in events(records, "fam.rule_change_cost")}
-        self.assertEqual(changes["non_combo_third_change"], 270)
-        self.assertEqual(changes["combo_cached_cost"], 45)
+        self.assertEqual(changes["non_combo_third_change"], 269)
+        self.assertEqual(changes["combo_cached_cost"], 44)
         rerolls = {e["case"]: e["cost"] for e in events(records, "fam.reroll_cost")}
         self.assertEqual(rerolls["epoch_match_count1_free1"], 0)
-        self.assertEqual(rerolls["epoch_match_count2_free1"], 45)
+        self.assertEqual(rerolls["epoch_match_count2_free1"], 44)
         self.assertEqual(rerolls["epoch_mismatch_count5_free1"], 0)
         selects = {e["case"]: e for e in events(records, "fam.select_skill")}
         self.assertEqual(selects["single_rand15_0"]["item_id"], 1)
