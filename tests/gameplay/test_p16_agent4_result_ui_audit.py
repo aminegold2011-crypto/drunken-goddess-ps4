@@ -13,7 +13,7 @@ The suite covers three layers:
    0x14793cae0 typo were fixed in p07 by owner/agent-47);
 2. direct behavioural assertions on H8/U09, H9/U10, U12, U13, U16, U18 and the
    BCS_OverkillBonusWidget state machine, including NaN/zero duration edges;
-3. the static exe/layout/dossier audit (363 checks when the original exe is
+3. the static exe/layout/dossier audit (366 checks when the original exe is
    present). Exe-dependent assertions skip with an explicit reason when the exe
    is absent; layout/dossier checks always run.
 """
@@ -113,7 +113,6 @@ class TestOracleVectors(unittest.TestCase):
             stored["blockers"],
             [
                 "B_OVERKILL_RUNTIME",
-                "B_SIGNED_ASNUMBER",
                 "B_COIN_END_SEMANTIC",
                 "B_BOARD_DURATION",
                 "B_RETRY_OPTION_BYTES",
@@ -396,6 +395,10 @@ class TestOracleBehaviour(unittest.TestCase):
         self.assertEqual(oracle.deck_bonus_display({"sum_alcohol": 0, "special_count": 0, "same_alcohol_count": 0, "bonus": 0})["coin_bonus_text"], "+0")
 
     def test_make_signed_number_text(self) -> None:
+        # Exe-verified grouping (agent-45): default en/invariant culture
+        # FNumberFormattingOptions::Default has UseGrouping=1 and the fallback
+        # group separator is ',' with primary/secondary size 3, so |N| >= 1000
+        # is comma-grouped (999/1000 boundary included).
         cases = [
             ((0, False), "+0"),
             ((0, True), "+ 0"),
@@ -405,10 +408,17 @@ class TestOracleBehaviour(unittest.TestCase):
             ((-1, False), "-1"),
             ((-28, False), "-28"),
             ((-28, True), "- 28"),
-            ((oracle.INT_MIN, False), "-2147483648"),
-            ((oracle.INT_MAX, True), "+ 2147483647"),
-            ((1234, False), "+1234"),
-            ((-1234, True), "- 1234"),
+            ((999, False), "+999"),
+            ((999, True), "+ 999"),
+            ((1000, False), "+1,000"),
+            ((1000, True), "+ 1,000"),
+            ((-999, False), "-999"),
+            ((-1000, False), "-1,000"),
+            ((oracle.INT_MIN, False), "-2,147,483,648"),
+            ((oracle.INT_MAX, True), "+ 2,147,483,647"),
+            ((1234, False), "+1,234"),
+            ((-1234, True), "- 1,234"),
+            ((999999, True), "+ 999,999"),
         ]
         for (value, space), expected in cases:
             with self.subTest(value=value, space=space):
@@ -621,6 +631,11 @@ class TestStaticAudit(unittest.TestCase):
             "dossier.item.U16.blockers",
             "dossier.blocker.B_OVERKILL_RUNTIME",
             "dossier.p07_lp_fallback_va_recovered",
+            "dossier.item.U18.recovered_grouping",
+            "dossier.blocker.B_SIGNED_ASNUMBER_absent",
+            "dossier.p07_U18_007_signed_1234_expected",
+            "dossier.p07_U18_008_signed_intmin_expected",
+            "dossier.p07_U18_009_signed_intmax_space_expected",
         ):
             self.assertIn(cid, by_id, cid)
             self.assertTrue(by_id[cid]["ok"], f"{cid}: {by_id[cid]['detail']}")
@@ -645,7 +660,7 @@ class TestStaticAudit(unittest.TestCase):
             self.assertIn(group, groups)
             self.assertEqual(groups[group]["ok"], count, group)
             self.assertEqual(groups[group]["failed"], 0, group)
-        self.assertEqual(sum(c["ok"] for c in report["checks"]), 363)
+        self.assertEqual(sum(c["ok"] for c in report["checks"]), 366)
         by_id = {c["id"]: c for c in report["checks"]}
         for cid in (
             "exe.sha256",

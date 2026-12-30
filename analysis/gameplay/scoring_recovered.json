@@ -63,10 +63,6 @@
   "B_SHOW_GROWTH_LEFT": {
    "next_probe": "Resolve the command class via its slot-84 exec thunk (p06 command table) and decompile the exec body; compare with ShowGrowthScreen 0x144d86f30 (sets +0x328=0).",
    "title": "ShowGrowthScreenLeftOnly command (exec 74/105) body not decoded"
-  },
-  "B_SIGNED_ASNUMBER": {
-   "next_probe": "Call MakeSignedNumberText(1234, false) in a live session (or hook 0x1411f23c0) and read the resulting FText string.",
-   "title": "MakeSignedNumberText FText::AsNumber culture/grouping for |N| >= 1000 unverified"
   }
  },
  "global_blockers": [
@@ -85,8 +81,7 @@
   "B_RETRY_OPTION_BYTES",
   "B_RULE_UNSERIALIZED",
   "B_RUNTIME_CAPTURE",
-  "B_SHOW_GROWTH_LEFT",
-  "B_SIGNED_ASNUMBER"
+  "B_SHOW_GROWTH_LEFT"
  ],
  "helper_evidence": {
   "agent-14": {
@@ -100,6 +95,11 @@
    "commit": "f05b704",
    "report": "reports/helpers/p07-agent-36.md",
    "summary": "AdvanceCondition/TryAdvance/SetCurrentGameLevel/challenge skip/key item chains; 35 rules, 15 vectors/124 checks."
+  },
+  "agent-45": {
+   "branch": "agent-45/help-p16",
+   "report": "reports/helpers/p16-agent-45.md",
+   "summary": "Resolved B_SIGNED_ASNUMBER: traced MakeSignedNumberText -> FText::AsNumber -> default culture formatter -> NumberBuilder chain; Unicorn real-body emulation + static probe show UseGrouping=1, comma group separator, size-3 grouping for |N|>=1000. Updated p07 model/validator/C++ runtime/oracle/vectors (414) and dossier."
   },
   "agent-47": {
    "branch": "agent-47/help-p16",
@@ -1403,26 +1403,32 @@
    ]
   },
   "U18": {
-   "blockers": [
-    "B_SIGNED_ASNUMBER"
-   ],
+   "blockers": [],
    "confidence": "high",
    "evidence": [
     "MakeSignedNumberText 0x144e57270",
     "format string 0x147120488",
+    "FText::AsNumber 0x1411f23c0 (r8d=0 Options=nullptr, empty TargetCulture)",
+    "FNumberFormattingOptions::Default 0x1411e52f0 (UseGrouping=1, MinIntegralDigits=1, MaxIntegralDigits=324, MaxFractionalDigits=3)",
+    "NumberFormatterCtor 0x1411b7960 (embedded options at +0x8c)",
+    "CultureFormatterInit 0x1411c10f0 (fallback group separator ',' 0x2c at 0x1411c14ad; primary/secondary group 3)",
+    "NumberFormatter 0x1411cc9f0 -> NumberBuilder 0x1411ccb50 (inserts group separator every 3 digits for |N|>=1000)",
     "WB_MainGame_DrinkDeckBonus CDO '+28'",
-    "analysis/gameplay/scoring_vectors.json U18"
+    "analysis/gameplay/scoring_vectors.json U18",
+    "tools/rev/p16_agent45_signed_number_exe_probe.py (static + Unicorn real-body emulation)",
+    "analysis/gameplay/p16_agent45_signed_number_probe.json"
    ],
    "functions": [
     "make_signed_number_text"
    ],
    "helper_refs": [
-    "agent-56"
+    "agent-56",
+    "agent-45"
    ],
    "id": "U18",
    "native_functions": {},
-   "recovered": "MakeSignedNumberText 0x144e57270 builds FText::Format with format string '{0}{1}{2}' at 0x147120488 (18 bytes UTF-16): arg0 sign '+' (0x1471204a8) when value>=0 else '-' (0x1471204b0); arg1 prefix ' ' (0x1471204b8) when leadingSpace else empty; arg2 FText::AsNumber(abs(value)). Register order at 0x144e572da..0x144e57330 is r8=sign, r9=prefix, stack=digits. Verified vectors: +28, + 28, -28, - 28, +0, -2147483648, 1234, + 2147483647. FText::AsNumber culture/grouping for |N|>=1000 (e.g. whether 1234 renders '1,234') is not verified without a live call to 0x1411f23c0. WB_MainGame_DrinkDeckBonus coin label CDO '+28' is overwritten by this function.",
-   "status": "partial",
+   "recovered": "MakeSignedNumberText 0x144e57270 builds FText::Format with format string '{0}{1}{2}' at 0x147120488 (18 bytes UTF-16 + NUL): arg0 sign '+' (0x1471204a8) when value>=0 else '-' (0x1471204b0); arg1 prefix ' ' (0x1471204b8) when leadingSpace else empty; arg2 = FText::AsNumber(abs(int32(value))). Register order at 0x144e572da..0x144e57330 is r8=sign, r9=prefix, stack=digits. FText::AsNumber 0x1411f23c0 is called with Options=nullptr (r8d=0 at 0x144e572ae) and empty TargetCulture; it copies the default FNumberFormattingOptions from the culture formatter +0x8c (FNumberFormattingOptions::Default 0x1411e52f0: UseGrouping=1, MinIntegralDigits=1, MaxIntegralDigits=324, MaxFractionalDigits=3; formatter ctor 0x1411b7960). Under the default en/invariant culture formatter init 0x1411c10f0, the group separator falls back to ',' (0x2c at 0x1411c14ad) and primary/secondary group sizes are 3 (0x1411c1554/0x1411c1571); NumberFormatter 0x1411cc9f0 forwards UseGrouping to NumberBuilder 0x1411ccb50, which inserts ',' every 3 digits for |N|>=1000. Verified by Unicorn emulation of the real options/formatter/builder bodies and deterministic vectors (+28, + 28, -28, - 28, +0, +1,234 from 1234, -1,234 from -1234, -2,147,483,648 from -2147483648, + 2,147,483,647 from + 2147483647). Evidence tool: tools/rev/p16_agent45_signed_number_exe_probe.py. WB_MainGame_DrinkDeckBonus coin label CDO '+28' is overwritten by this function.",
+   "status": "resolved",
    "title": "MakeSignedNumberText and zero/negative coin labels",
    "vectors": [
     "U18_001_signed_zero",
@@ -1574,7 +1580,7 @@
    ]
   }
  },
- "methodology": "Owner reverse-engineered the UE 5.8 shipping exe with capstone/Ghidra 12.2 plus independent helper probes (agent-14, agent-36, agent-56) and cooked data diffs. Every formula is encoded in tools/gameplay/p07_scoring_model.py (pure stdlib reference model), exercised by 407 deterministic vectors in analysis/gameplay/scoring_vectors.json, and revalidated by tools/gameplay/p07_validate.py (data SHA-256, vector recomputation, independent constants, dossier coverage, optional PE byte/fingerprint checks). Runtime/console confirmation items are listed as explicit blockers with next probes.",
+ "methodology": "Owner reverse-engineered the UE 5.8 shipping exe with capstone/Ghidra 12.2 plus independent helper probes (agent-14, agent-36, agent-47, agent-56, agent-45) and cooked data diffs. Every formula is encoded in tools/gameplay/p07_scoring_model.py (pure stdlib reference model), exercised by 414 deterministic vectors in analysis/gameplay/scoring_vectors.json, and revalidated by tools/gameplay/p07_validate.py (data SHA-256, vector recomputation, independent constants, dossier coverage, optional PE byte/fingerprint checks). Runtime/console confirmation items are listed as explicit blockers with next probes.",
  "schema": "dgps4.p07.scoring-recovered.v1",
  "source_of_truth": {
   "cooked_data": "analysis/gameplay/extracted/data (extracted from original C:\\dgps4-cache\\original)",
@@ -1592,10 +1598,10 @@
  },
  "summary": {
   "blocked": 0,
-  "blockers": 17,
+  "blockers": 16,
   "items": 30,
-  "partial": 15,
-  "resolved": 15,
+  "partial": 14,
+  "resolved": 16,
   "vectors": 414,
   "vectors_referenced": 414
  },

@@ -698,9 +698,9 @@ def audit_dossier(audit: Audit) -> None:
         audit.equal("dossier", f"dossier.data_sha256.{rel}", actual, expected)
     summary = d.get("summary", {})
     audit.equal("dossier", "dossier.summary.items", summary.get("items"), 30)
-    audit.equal("dossier", "dossier.summary.resolved", summary.get("resolved"), 15)
-    audit.equal("dossier", "dossier.summary.partial", summary.get("partial"), 15)
-    audit.equal("dossier", "dossier.summary.blockers", summary.get("blockers"), 17)
+    audit.equal("dossier", "dossier.summary.resolved", summary.get("resolved"), 16)
+    audit.equal("dossier", "dossier.summary.partial", summary.get("partial"), 14)
+    audit.equal("dossier", "dossier.summary.blockers", summary.get("blockers"), 16)
     audit.equal("dossier", "dossier.summary.vectors", summary.get("vectors"), 414)
     items = d.get("items", {})
     audit.equal("dossier", "dossier.items.count", len(items), 30)
@@ -712,7 +712,7 @@ def audit_dossier(audit: Audit) -> None:
         "U12": ("partial", "medium-high", ["B_COIN_END_SEMANTIC"]),
         "U13": ("partial", "medium", ["B_BOARD_DURATION"]),
         "U16": ("partial", "high", ["B_RETRY_OPTION_BYTES", "B_SHOW_GROWTH_LEFT"]),
-        "U18": ("partial", "high", ["B_SIGNED_ASNUMBER"]),
+        "U18": ("resolved", "high", []),
     }
     for item_id, (status, confidence, blockers) in expected_items.items():
         it = items.get(item_id)
@@ -740,10 +740,34 @@ def audit_dossier(audit: Audit) -> None:
             bool(it.get("vectors")),
             f"vectors={it.get('vectors')!r}",
         )
+    # U18 grouping resolution evidence (agent-45 / B_SIGNED_ASNUMBER removal).
+    u18 = items.get("U18") or {}
+    u18_text = u18.get("recovered") or ""
+    audit.check(
+        "dossier",
+        "dossier.item.U18.recovered_grouping",
+        all(
+            token in u18_text
+            for token in (
+                "UseGrouping=1",
+                "NumberBuilder 0x1411ccb50",
+                "+1,234",
+                "-2,147,483,648",
+                "p16_agent45_signed_number_exe_probe.py",
+            )
+        ),
+        "U18 recovered text cites UseGrouping=1, NumberBuilder 0x1411ccb50, grouped vectors and probe tool",
+    )
     catalog = d.get("blocker_catalog", {})
+    global_blockers = d.get("global_blockers") or []
+    audit.check(
+        "dossier",
+        "dossier.blocker.B_SIGNED_ASNUMBER_absent",
+        "B_SIGNED_ASNUMBER" not in catalog and "B_SIGNED_ASNUMBER" not in global_blockers,
+        "B_SIGNED_ASNUMBER removed from blocker_catalog and global_blockers",
+    )
     required_blockers = [
         "B_OVERKILL_RUNTIME",
-        "B_SIGNED_ASNUMBER",
         "B_COIN_END_SEMANTIC",
         "B_BOARD_DURATION",
         "B_RETRY_OPTION_BYTES",
@@ -778,6 +802,21 @@ def audit_dossier(audit: Audit) -> None:
                 f"dossier.p07_known_deviation_vector_present.{known['vector']}",
                 known["vector"] in present,
                 f"vector={known['vector']}",
+            )
+        # U18 grouped-number vectors (B_SIGNED_ASNUMBER resolution).
+        by_vec_id = {v.get("id"): v for v in vecs if isinstance(v, dict)}
+        expected_u18 = {
+            "U18_007_signed_1234": "+1,234",
+            "U18_008_signed_intmin": "-2,147,483,648",
+            "U18_009_signed_intmax_space": "+ 2,147,483,647",
+        }
+        for vid, expected_text in expected_u18.items():
+            vec = by_vec_id.get(vid) or {}
+            audit.equal(
+                "dossier",
+                f"dossier.p07_{vid}_expected",
+                vec.get("expected"),
+                expected_text,
             )
         # Confirmed fixed: p07 committed LP fallback VA now matches the exe
         # descriptor table entry 4 q0 value 0x14793CAF0 (not 0x14793CAE0).

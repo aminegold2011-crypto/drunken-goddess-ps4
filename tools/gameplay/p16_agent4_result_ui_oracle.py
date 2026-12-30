@@ -580,16 +580,25 @@ def calc_drink_deck_bonus(
 
 
 def make_signed_number_text(value: int, leading_space: bool) -> str:
-    """Sign + optional space + decimal abs64 identity (culture grouping unverified).
+    """Sign + optional space + FText::AsNumber(abs64(value)) with grouping.
 
-    FText::AsNumber default-culture grouping for |value| >= 1000 is blocked by
-    B_SIGNED_ASNUMBER; this oracle returns the ungrouped decimal identity only.
+    Agent-45 resolved B_SIGNED_ASNUMBER from the shipping exe: the null
+    Options path at 0x1411f23c0 uses FNumberFormattingOptions::Default
+    (UseGrouping=1, initialised by 0x1411b7960 -> 0x1411e52f0), and
+    0x1411cc9f0/0x1411ccb50 insert the en/invariant group separator ',' every
+    3 digits (e.g. 1234 -> "+1,234", INT_MIN -> "-2,147,483,648").
     """
     value = int(value)
     sign = "-" if value < 0 else "+"
     prefix = " " if leading_space else ""
     abs64 = -value if value < 0 else value
-    return f"{sign}{prefix}{abs64}"
+    raw = str(abs64)
+    grouped = []
+    for index, ch in enumerate(raw):
+        if index and (len(raw) - index) % 3 == 0:
+            grouped.append(",")
+        grouped.append(ch)
+    return f"{sign}{prefix}{''.join(grouped)}"
 
 
 def deck_bonus_display(result: Dict[str, int]) -> Dict[str, Any]:
@@ -1270,7 +1279,6 @@ def build_vectors_doc(repo_root: Path = REPO_ROOT) -> Dict[str, Any]:
         },
         "blockers": [
             "B_OVERKILL_RUNTIME",
-            "B_SIGNED_ASNUMBER",
             "B_COIN_END_SEMANTIC",
             "B_BOARD_DURATION",
             "B_RETRY_OPTION_BYTES",

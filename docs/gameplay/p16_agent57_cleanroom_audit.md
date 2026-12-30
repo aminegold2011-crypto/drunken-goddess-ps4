@@ -11,7 +11,7 @@ and maps each finding to the recovered dossier (p06 search U01-U21, p07 scoring
 H1-H10/U01-U20, p08 Fam runtime/rule-0010/manifest-gaps/open-blockers).
 
 Baseline inventory: `analysis/gameplay/p16_agent57_cleanroom_inventory.json`
-(sha256 `73d15648c655d67acf71ecc3aea9526324c65b5f35e553241a13aede8f003b0a`),
+(sha256 `6ebb4b2aedbe7961433683ec0c2a4c6321aae53df595c359be97b4c253cff354`),
 generated deterministically by `tools/gameplay/p16_agent57_cleanroom_audit.py`
 at baseline commit `0b1f53703fc81e9db1e57f6b3ee78656155089d7`
 (`origin/agent-60/p16`, 2026-12-30T11:02:01Z).
@@ -22,7 +22,7 @@ at baseline commit `0b1f53703fc81e9db1e57f6b3ee78656155089d7`
 | Findings | 231 (180 curated, 41 `unresolved_mechanics` entries, 10 generated hypotheses) |
 | Mapped to a recovered rule | 169 |
 | Missing anchors / moved lines | 0 / 0 |
-| High severity | 73 |
+| High severity | 74 |
 | Generic marker lines | 192 (167 claimed by findings, 25 allowlisted, **0 unclassified**) |
 | Migration gaps | 4 open (Fam runtime, search rules, scoring rules, result UI) |
 
@@ -58,13 +58,16 @@ committed source files and the three committed recovered JSON dossiers.
   - `analysis/gameplay/search_rules_recovered.json`
     `00c27d5b6a7bb44ac7fb0a3acb575313924e042fb6a78c9d1bb71878550e2d03` (71,379 B)
   - `analysis/gameplay/scoring_recovered.json`
-    `a06b32c9ac99bd54738936fc1d3b3055efbad08af5fca97ea205782bb99892f5` (79,583 B)
-    (refreshed after agent-47 native p07 merge added H9_U10_120 -> 414 vectors)
+    `9306add63b7ed35570fcc47fd7434b8928e5ed9cd2cd8301ea0024d84fce1cf4` (81,192 B)
+    (refreshed after agent-45 resolved p07 U18 `MakeSignedNumberText` comma
+    grouping, clearing `B_SIGNED_ASNUMBER`; 414 vectors, 16 open blockers)
   - `analysis/gameplay/fam_runtime_recovered.json`
     `eeeb9a50d289a86eb28467c1acb44d281eb4408c0d12c4510178395845afe8da` (136,636 B)
     (refreshed after agent-32 native p08 CostScaler/GetCurrentFamAlcoholMax merge)
-  - Note: the target-file snapshot/findings remain the `0b1f537` baseline; only
-    these three recovered-dossier pins track the current merged recovered JSON.
+  - Note: the target-file snapshot and anchors remain the `0b1f537` baseline;
+    these three recovered-dossier pins track the current merged recovered JSON,
+    and recovered statuses/titles are re-joined from the dossier (agent-45:
+    p07 U18 findings now resolve as `resolved`).
 - Every target file's full sha256, byte size and line count is recorded under
   `targets` in the inventory JSON.
 
@@ -130,22 +133,22 @@ python -m pytest tests/gameplay/test_p16_agent57_cleanroom_audit.py -q
 | Module | Findings | `replace_with_recovered` | `update_stale_fact` | `keep_explicit_blocker` | `verify_against_recovered` | `remove_clean_room` |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | `search` | 70 | 28 | 30 | 1 | 9 | 2 |
-| `scoring` | 74 | 20 | 37 | 12 | 3 | 2 |
+| `scoring` | 74 | 21 | 36 | 12 | 3 | 2 |
 | `result_ui` | 8 | 3 | 1 | 0 | 4 | 0 |
 | `session` | 49 | 1 | 5 | 27 | 14 | 2 |
 | `fam` | 26 | 1 | 6 | 9 | 6 | 4 |
 | `data_model` | 4 | 1 | 0 | 0 | 3 | 0 |
-| **Total** | **231** | **54** | **79** | **49** | **39** | **10** |
+| **Total** | **231** | **55** | **78** | **49** | **39** | **10** |
 
-Severity: high 73, medium 126, low 27, info 5.
+Severity: high 74, medium 125, low 27, info 5.
 
 Categories: unresolved_marker 54, hypothesis 47, unresolved_table 41, host_policy
 26, clean_room_header 23, stale_fact 12, placeholder 9, reference_policy 7,
 fallback_behavior 7, disabled_asset 3, manifest_gap 2, hook_boundary 1.
 
-Mapped rule families: p06 search 70 findings, p07 scoring 75, p08 Fam 25,
+Mapped rule families: p06 search 69 findings, p07 scoring 75, p08 Fam 25,
 unmapped (session/Fam headers/result UI) 62. Recovered status distribution:
-recovered 41, resolved 42, recovered_with_caveats 24, partial 37, blocker 13,
+recovered 41, resolved 44, recovered_with_caveats 24, partial 35, blocker 13,
 recovered_missing_asset_resolved 3, manifest-gap summary 5, blocked loop default
 2, disabled placeholder 2, unmapped 62.
 
@@ -156,8 +159,9 @@ All recovered dossier items have at least one mapped finding:
 - **p06 search U01-U21** — 21/21. Statuses: recovered U01, U02, U03, U06, U09,
   U10, U13, U15, U16, U20; recovered_missing_asset_resolved U14;
   recovered_with_caveats U04, U05, U08, U11, U12, U17, U18, U19, U21; blocker U07.
-- **p07 scoring** — 30/30 (H1-H10 and U01-U20). Resolved H1-H4, H7, H8 and
-  U01-U04, U06-U09, U15; partial H5, H6, H9, H10 and U05, U10-U14, U16-U20.
+- **p07 scoring** - 30/30 (H1-H10 and U01-U20). Resolved H1-H4, H7, H8 and
+  U01-U04, U06-U09, U15, U18; partial H5, H6, H9, H10 and U05, U10-U14, U16,
+  U17, U19, U20.
 - **p08 Fam** — `rule_0010` (resolved disabled placeholder),
   `legacy_placeholders` (0005/0016 disabled; 0018 enabled no-cutin; 0010 omitted
   from rule list and Suggest switch, must not alias 0018), `runtime_model`
@@ -229,7 +233,7 @@ High-severity findings (all mapped to p06):
 - **Clean-room framing/hooks**: `scoring.h:1,37,371,606,665-666`,
   `scoring.cpp:1,12,345,1371,1378`; `HypothesisRef::hypothesis` field
   (`scoring.h:54`) and blanket `ScoringHooks` comment. p07 resolved H1-H4, H7, H8
-  and U01-U04, U06-U09, U15; agent-36 helper branch `agent-36/help-p16` @
+  and U01-U04, U06-U09, U15, U18; agent-36 helper branch `agent-36/help-p16` @
   `c09d52a` already provides recovered `src/gameplay/scoring_recovered.{h,cpp}`
   (408/408 vectors) with `use_money=false`, `hide_retry_button`,
   `retry_text_resolved=true`.
@@ -244,11 +248,14 @@ High-severity findings (all mapped to p06):
   (U15) and `UseMoney=true` (H10/`scoring.cpp:421`, contradicting recovered
   result-UI contract `UseMoney=false`).
 - **`unresolved_mechanics` table** (`scoring.cpp:548-660`, 20 entries): U01-U04,
-  U06-U09, U15 resolved -> remove/replace; U05, U10-U14, U16-U20 partial ->
-  keep only explicit blockers (B_LP_START, B_OVERKILL_RUNTIME,
+  U06-U09, U15, U18 resolved -> remove/replace; U05, U10-U14, U16, U17, U19,
+  U20 partial -> keep only explicit blockers (B_LP_START, B_OVERKILL_RUNTIME,
   B_RULE_UNSERIALIZED, B_COIN_END_SEMANTIC, B_BOARD_DURATION, B_BP_BYTECODE,
   B_BUST_BRANCH, B_RUNTIME_CAPTURE, B_RETRY_OPTION_BYTES, B_SHOW_GROWTH_LEFT,
-  B_SIGNED_ASNUMBER, etc.).
+  etc.). Agent-45 resolved U18 grouping (`B_SIGNED_ASNUMBER`): default
+  `FNumberFormattingOptions::Default` `UseGrouping=1` comma-groups every 3 digits
+  (`+1,234`, `-2,147,483,648`), so `SCOR-UNRES-U18` is now `resolved` /
+  `replace_with_recovered` and `SCOR-EV-NUMBER` is `resolved`.
 - **Generated hypotheses H1-H10** (`scoring_data.inc:588-687`): H1-H4, H7, H8
   resolved (7 entries to delete); H5, H6, H9, H10 partial (keep explicit facts
   only). `scoring_data.inc:1185` `g.level_index_inferred = true` (U15).
@@ -274,7 +281,8 @@ High-severity findings (all mapped to p06):
   cleared and coin row left Collapsed until U09 hook: p07 H8/U09 resolved.
   Recovered contract (agent-4): show `HorizontalBox_59` +
   `TextBlock_CoinBonus=MakeSignedNumberText(bonus)` (`+N` / `-N`, `+0`/`+ 0`,
-  INT_MIN `-2147483648`, grouping `B_SIGNED_ASNUMBER` >= 1000); open SE always,
+  INT_MIN `-2,147,483,648`, comma grouping via `UseGrouping=1` for `|N| >= 1000`);
+  open SE always,
   challenge SE only same-alcohol count == 3; Overkill widget
   SlideIn=0.15/OffsetX=-120/Fade=0.2, BandPosition [24,200]/[300,40], CDO
   [36,290]/[430,34], BandBrush `Bacchus_GUI_01_DaialogueBASE-02_Fam_Obi`,
@@ -371,11 +379,16 @@ Commands run at baseline `0b1f537`:
 
 - `python tools\gameplay\p16_agent57_cleanroom_audit.py --write-inventory` ->
   `wrote analysis/gameplay/p16_agent57_cleanroom_inventory.json (findings=231, sha256=73d15648c655d67acf71ecc3aea9526324c65b5f35e553241a13aede8f003b0a)`.
-- `python tools\gameplay\p16_agent57_cleanroom_audit.py --check` ->
+- Agent-45 refresh (`--root <baseline 0b1f537 target snapshot + current dossiers>
+  --write-inventory`) after resolving p07 U18 `B_SIGNED_ASNUMBER` ->
+  `wrote analysis/gameplay/p16_agent57_cleanroom_inventory.json (findings=231, sha256=6ebb4b2aedbe7961433683ec0c2a4c6321aae53df595c359be97b4c253cff354)`;
+  `SCOR-UNRES-U18` is now `resolved` / high / `replace_with_recovered` and
+  `SCOR-EV-NUMBER` is `resolved`; summary counts updated above.
+- `--check` at the baseline target snapshot with current dossiers ->
   `OK: analysis/gameplay/p16_agent57_cleanroom_inventory.json matches current scan (findings=231, unclassified=0)`.
-- `python tools\gameplay\p16_agent57_cleanroom_audit.py --diff` ->
-  `findings baseline=231 current=231; anchors removed/resolved=0; moved=0; new=0`,
-  `new unclassified generic markers: 0`, `drift items: 0`.
+  In the merged tree, `--diff` reports drifted target files from other helper
+  merges and `--check` reports drift by design (the unit test skips the
+  byte-exact current-scan check when target hashes differ from baseline).
 - `python -m unittest tests.gameplay.test_p16_agent57_cleanroom_audit -v` ->
   all tests pass (17 tests; inventory schema/counts, full p06/p07/p08 coverage,
   generic sweep 0 unclassified, synthetic fixture detection and

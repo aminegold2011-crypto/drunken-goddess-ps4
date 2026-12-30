@@ -31,8 +31,8 @@
     {
       "path": "analysis/gameplay/scoring_recovered.json",
       "kind": "scoring_recovered",
-      "sha256": "a06b32c9ac99bd54738936fc1d3b3055efbad08af5fca97ea205782bb99892f5",
-      "bytes": 79583
+      "sha256": "9306add63b7ed35570fcc47fd7434b8928e5ed9cd2cd8301ea0024d84fce1cf4",
+      "bytes": 81192
     },
     {
       "path": "analysis/gameplay/fam_runtime_recovered.json",
@@ -227,27 +227,27 @@
       "unresolved_table": 41
     },
     "by_severity": {
-      "high": 73,
+      "high": 74,
       "info": 5,
       "low": 27,
-      "medium": 126
+      "medium": 125
     },
     "by_action": {
       "keep_explicit_blocker": 49,
       "remove_clean_room": 10,
-      "replace_with_recovered": 54,
-      "update_stale_fact": 79,
+      "replace_with_recovered": 55,
+      "update_stale_fact": 78,
       "verify_against_recovered": 39
     },
     "by_recovered_status": {
       "20 gaps surveyed (7 resolved, 5 partial, 8 blocked)": 5,
       "blocked_engine_loop_default": 2,
       "blocker": 13,
-      "partial": 37,
+      "partial": 35,
       "recovered": 41,
       "recovered_missing_asset_resolved": 3,
       "recovered_with_caveats": 24,
-      "resolved": 42,
+      "resolved": 44,
       "resolved_disabled_placeholder": 2,
       "unmapped": 62
     },
@@ -2345,11 +2345,11 @@
       "symbol": "evidence_table kRuleNumberFormat",
       "summary": "Evidence table marks signed-number formatting native/unresolved.",
       "recovered_rule": "p07:U18",
-      "recovered_status": "partial",
+      "recovered_status": "resolved",
       "recovered_title": "MakeSignedNumberText and zero/negative coin labels",
       "severity": "medium",
       "action": "update_stale_fact",
-      "resolution": "p07 U18 partial: agent-4 contract recovered MakeSignedNumberText sign+space+int64(abs) (+0/+ 0/-28/- 28/INT_MIN=-2147483648), B_SIGNED_ASNUMBER grouping >=1000, coin step=max(1,(abs(goal-current)+24)/25), gain label '+{value}'; update evidence per p07 status.",
+      "resolution": "p07 U18 resolved: MakeSignedNumberText sign+space+int64(abs) with default FNumberFormattingOptions::Default UseGrouping=1 comma grouping every 3 digits for |N| >= 1000 (+1,234, -2,147,483,648; B_SIGNED_ASNUMBER cleared by agent-45), coin step=max(1,(abs(goal-current)+24)/25), gain label '+{value}'; update evidence row to resolved semantics.",
       "next_probe": ""
     },
     {
@@ -2920,11 +2920,11 @@
       "symbol": "unresolved_mechanics U18",
       "summary": "U18: Signed number and coin change label formatting",
       "recovered_rule": "p07:U18",
-      "recovered_status": "partial",
+      "recovered_status": "resolved",
       "recovered_title": "MakeSignedNumberText and zero/negative coin labels",
-      "severity": "medium",
-      "action": "update_stale_fact",
-      "resolution": "p0: U18 is partial: update unresolved text to recovered semantics and keep only the documented caveat (MakeSignedNumberText and zero/negative coin labels).",
+      "severity": "high",
+      "action": "replace_with_recovered",
+      "resolution": "p0: U18 is resolved: remove entry from clean-room unresolved table and implement recovered behavior (MakeSignedNumberText and zero/negative coin labels).",
       "next_probe": "See recovered dossier blocker catalog and next_probe."
     },
     {
@@ -3062,7 +3062,7 @@
       "recovered_title": "",
       "severity": "medium",
       "action": "update_stale_fact",
-      "resolution": "p07 resolved H1-H4,H7,H8,U01-U09,U15,U16(partial API),U18(partial),U19(partial),U20(partial); keep hooks only for genuinely partial items (H5,H6,H9,H10,U05,U10-U14,U16-U20) and mark recovered items as implemented.",
+      "resolution": "p07 resolved H1-H4,H7,H8,U01-U09,U15,U18; keep hooks only for genuinely partial items (H5,H6,H9,H10,U05,U10-U14,U16,U17,U19,U20) and mark recovered items as implemented.",
       "next_probe": ""
     },
     {
@@ -5756,8 +5756,8 @@
       "recovered_rule": "p07:H1",
       "required_rules": [
         "p07:H1-H4,H7,H8 resolved",
-        "p07:U01-U09,U15 resolved",
-        "p07 partial items H5,H6,H9,H10,U10-U14,U16-U20"
+        "p07:U01-U09,U15,U18 resolved",
+        "p07 partial items H5,H6,H9,H10,U10-U14,U16,U17,U19,U20"
       ],
       "action": "Owner agent-60 to merge agent-36 branch c09d52a recovered scoring API; replace clean-room scoring functions and defaults with scoring_recovered; update main_game_session/scoring_ui expectations (use_money=false, retry_text_resolved=true).",
       "handoff": "agent-36 + agent-60 integration"

@@ -24,8 +24,6 @@
 //   * Result-screen EventScript composition              (H10 / U14 / U16)
 //
 // Open blockers are kept explicit:
-//   B_SIGNED_ASNUMBER  - FText::AsNumber culture grouping for |N| >= 1000
-//                        is unverified; digits are emitted ungrouped.
 //   B_BOARD_DURATION   - source/CDO value of AlcoholUpdateEffectDuration is
 //                        unresolved; only the algebra and 1.0 fallback are
 //                        modelled.
@@ -82,8 +80,10 @@ DeckBonusTotals calc_drink_deck_bonus_aggregate(
 // ---- U18: MakeSignedNumberText 0x144e57270 --------------------------------
 //
 // sign = '+' when value >= 0 else '-'; optional prefix ' '; digits are the
-// decimal FText::AsNumber(abs(value)) (INT_MIN -> 2147483648). Grouping for
-// |N| >= 1000 is blocked by B_SIGNED_ASNUMBER (no separators emitted).
+// decimal FText::AsNumber(abs(value)) (INT_MIN -> 2147483648). Exe-verified
+// grouping (agent-45): Options=null selects FNumberFormattingOptions::Default
+// (UseGrouping=1) for the en/invariant default culture, so ',' is inserted
+// every 3 digits (1234 -> "+1,234", INT_MIN -> "-2,147,483,648").
 std::string make_signed_number_text(std::int32_t value, bool leading_space = false);
 
 // ---- H9 / U10: overkill predicate -----------------------------------------

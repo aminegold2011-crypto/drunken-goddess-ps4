@@ -1088,9 +1088,24 @@ std::string make_signed_number_text(long long value, bool leading_space) {
     magnitude = static_cast<unsigned long long>(value);
   }
   const std::string digits = std::to_string(magnitude);
+  // FText::AsNumber(abs(value), Options=nullptr, TargetCulture=empty) at
+  // 0x1411f23c0 copies the default culture formatter's
+  // FNumberFormattingOptions at +0x8c, installed by 0x1411b7960 ->
+  // 0x1411e52f0 with UseGrouping=1. NumberBuilder 0x1411ccb50 then inserts
+  // the en/invariant group separator ',' every 3 digits for |N| >= 1000
+  // (probe: tools/rev/p16_agent45_signed_number_exe_probe.py).
+  std::string grouped;
+  grouped.reserve(digits.size() + digits.size() / 3);
+  const std::size_t n = digits.size();
+  for (std::size_t i = 0; i < n; ++i) {
+    if (i != 0 && (n - i) % 3 == 0) {
+      grouped.push_back(',');
+    }
+    grouped.push_back(digits[i]);
+  }
   const char* sign = value >= 0 ? "+" : "-";
   const char* prefix = leading_space ? " " : "";
-  return std::string(sign) + prefix + digits;
+  return std::string(sign) + prefix + grouped;
 }
 
 // ---------------------------------------------------------------------------
