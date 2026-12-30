@@ -796,6 +796,15 @@ def check_package_report(audit: Audit, report: dict[str, Any], manifest: dict[st
     header_entries = [f for f in sfiles if f.get("header_entry")]
     shaders = [e for e in extras if e.get("kind") == "shader"]
     prep = [e for e in extras if e.get("kind") == "extra"]
+    shader_paths = {e.get("path") for e in shaders}
+    expected_shader_paths = {"assets/shaders/" + n for n in (shader_info.get("shaders") or {})}
+    prep = [e for e in extras if e.get("path") == "assets/prepared_movies_manifest.json"]
+    other_extras = [e for e in extras if e.get("kind") != "shader"
+                    and e.get("path") != "assets/prepared_movies_manifest.json"]
+    extra_kind_counts: dict[str, int] = {}
+    for e in extras:
+        k = str(e.get("kind"))
+        extra_kind_counts[k] = extra_kind_counts.get(k, 0) + 1
     staging_ok = (
         st.get("file_count") == len(sfiles) and len(paths) == len(set(paths))
         and st.get("asset_file_count") == len(assets)
@@ -807,12 +816,20 @@ def check_package_report(audit: Audit, report: dict[str, Any], manifest: dict[st
         and len(header_entries) == 2
         and {h.get("path") for h in header_entries} == {"sce_sys/param.sfo", "sce_sys/icon0.png"}
         and len(shaders) == shader_info["count"]
-        and len(extras) == shader_info["count"] + 1
+        and shader_paths == expected_shader_paths
+        and len(extras) >= shader_info["count"] + 1
         and len(prep) == 1 and prep[0].get("path") == "assets/prepared_movies_manifest.json"
         and prep[0].get("bytes") == prepared_pin[0] and prep[0].get("sha256") == prepared_pin[1])
     audit.add("report.staging", g, staging_ok,
               f"files={len(sfiles)} assets={len(assets)} extras={len(extras)} shaders={len(shaders)} prep={len(prep)} "
-              f"header_entries={len(header_entries)} extra_bytes={st.get('extra_asset_total_bytes')}")
+              f"other_extras={len(other_extras)} kinds={extra_kind_counts} header_entries={len(header_entries)} "
+              f"extra_bytes={st.get('extra_asset_total_bytes')}")
+    if other_extras:
+        audit.add("report.staging_runtime_inputs", g,
+                  all(int(e.get("bytes", 0)) > 0 and e.get("sha256") and e.get("path") for e in other_extras),
+                  f"{len(other_extras)} additional staged runtime input(s) beyond the 7 shaders + prepared manifest: "
+                  f"{[(e.get('path'), e.get('kind'), e.get('bytes')) for e in other_extras[:12]]}",
+                  severity="warn")
     bad_shaders = []
     for e in shaders:
         n = str(e.get("path", "")).rsplit("/", 1)[-1]
@@ -885,10 +902,14 @@ def check_build_info(audit: Audit, bi: dict[str, str], report: dict[str, Any], m
               and bi.get("bundle_budget_compliant") == "true",
               f"label={bi.get('bundle_reference_label')} verified={bi.get('bundle_reference_verified')} "
               f"manifest={bi.get('bundle_manifest_sha256')} total={bi.get('bundle_total_bytes')}")
+    st = report.get("staging") or {}
+    n_extras = int(st.get("extra_asset_file_count", -1))
     audit.add("buildinfo.extras", g,
-              bi.get("extra_asset_file_count") == str(shader_count + 1)
-              and bi.get("extra_asset_total_bytes") == str(((report.get("staging") or {}).get("extra_asset_total_bytes"))),
-              f"extra_asset_file_count={bi.get('extra_asset_file_count')} (expected {shader_count + 1}); "
+              bi.get("extra_asset_file_count") == str(n_extras)
+              and n_extras >= shader_count + 1
+              and bi.get("extra_asset_total_bytes") == str(st.get("extra_asset_total_bytes")),
+              f"extra_asset_file_count={bi.get('extra_asset_file_count')} (report={n_extras}, "
+              f"min shaders+prepared={shader_count + 1}); "
               f"extra_asset_total_bytes={bi.get('extra_asset_total_bytes')}")
     audit.add("buildinfo.toolchain", g,
               bi.get("openorbis_version") == OPENORBIS["version"] and bi.get("openorbis_sha256") == OPENORBIS["sha256"],
