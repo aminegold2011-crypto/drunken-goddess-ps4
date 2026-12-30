@@ -192,7 +192,9 @@ def rank_table(rank_list, mode: str, required_alcohol, is_percent: bool, mx: int
         idx = min(n - 1, i)
         v = rank_list[idx]
         if mode == "OffsetFromAlcoholMax":
-            v = (v + mx) if mx > 0 else 0
+            # 0x144dcfd10: lea eax,[r8+r10] (32-bit wrapping add) then
+            # test eax,eax / cmovs r8d,r9d(0) sign-clamp before running max.
+            v = _s32(v + mx) if mx > 0 else 0
         if v < 0:
             v = 0
         if prev is not None and v < prev:
@@ -236,6 +238,79 @@ def effective_required(eff: int, req4, w: float, base: int, offset: int) -> int:
     # 0x144dce860: idx=clamp(eff,0,3); need(base,w,req4[idx],offset).
     idx = max(0, min(eff, 3))
     return _rank_need(base, w, req4[idx], offset)
+
+
+# ---------------------------------------------------------------------------
+# U02 - RequiredFamAlcoholPercent gate (0x144dcda50) + EventScript condition
+# ---------------------------------------------------------------------------
+def fam_skill_percent_condition(current: int, maximum: int, required_percent: int) -> bool:
+    """0x144dcda50 Fam-skill eligibility gate percent predicate.
+
+    pct = int32 RequiredFamAlcoholPercent(+0x150): pct <= 0 passes; maximum <= 0
+    fails; otherwise signed 64-bit cross-multiply (int64)cur * 100 >= pct * max
+    with cur = int32[Fam+0x124], max = int32[Fam+0x12c].
+    """
+    pct = _s32(required_percent)
+    if pct <= 0:
+        return True
+    mx = _s32(maximum)
+    if mx <= 0:
+        return False
+    return _s32(current) * 100 >= pct * mx
+
+
+def _compare_op(op: int, lhs: int, rhs: int) -> bool:
+    """0x144d61630 ECBS_CompareOp: 0=EQ,1=NE,2=LT,3=LE,4=GT,5=GE; >5 false."""
+    op &= 0xFF
+    if op == 0:
+        return lhs == rhs
+    if op == 1:
+        return lhs != rhs
+    if op == 2:
+        return lhs < rhs
+    if op == 3:
+        return lhs <= rhs
+    if op == 4:
+        return lhs > rhs
+    if op == 5:
+        return lhs >= rhs
+    return False
+
+
+def fam_alcohol_percent_event_eval(op: int, value: int, current: int,
+                                   maximum: int) -> bool:
+    """BCS_ChobiCondition_FamAlcoholPercent::Evaluate 0x144d91310.
+
+    denom = int32[fam+0x12c]; percent = 0 if denom <= 0 else
+    trunc(int64(max(int32[fam+0x124],0)) * 100 / denom); then CompareOp(op,
+    percent, int32(value + 0x3c)). Ctor defaults op=5 (GE), value=50.
+    """
+    denom = _s32(maximum)
+    if denom <= 0:
+        percent = 0
+    else:
+        cur = _s32(current)
+        cur = cur if cur > 0 else 0
+        numerator = cur * 100
+        q = abs(numerator) // abs(denom)
+        if (numerator < 0) != (denom < 0):
+            q = -q
+        percent = _s32(q)
+    return _compare_op(op, percent, _s32(value))
+
+
+# ---------------------------------------------------------------------------
+# U10 - bAlcoholFollowsBartender consumer (0x144deb320)
+# ---------------------------------------------------------------------------
+def follows_bartender_alcohol(base: int, applied_blessing_count: int) -> int:
+    """0x144deb320 runtime drink copy Alcohol(+0x4c) recomputation.
+
+    base = valid Halve ability snapshot (post-halve) else live Fam current;
+    alcohol = clamp[-99,99]((1 << clamp(AppliedBlessingCount(+0xac),0,16)) * base).
+    """
+    shift = max(0, min(_s32(applied_blessing_count), 16))
+    product = (1 << shift) * _s32(base)
+    return max(-99, min(99, product))
 
 
 # ---------------------------------------------------------------------------

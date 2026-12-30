@@ -415,6 +415,13 @@ JsonValue eval(const std::string& fn, const std::vector<JsonValue>& a) {
   if (fn == "check_bonus_chance_percent") {
     return jnum(check_bonus_chance_percent(to_int(a.at(0))));
   }
+  if (fn == "fam_skill_percent_condition") {
+    return jbool(fam_skill_percent_condition(to_int(a.at(0)), to_int(a.at(1)),
+                                             to_int(a.at(2))));
+  }
+  if (fn == "follows_bartender_alcohol") {
+    return jnum(follows_bartender_alcohol(to_int(a.at(0)), to_int(a.at(1))));
+  }
 
   // ---- existing proven/p71 functions mapped to their model names ----
   if (fn == "can_drink") {
@@ -540,7 +547,7 @@ DG_TEST(bar_rules_p04_vector_parity) {
   const JsonValue* cases = root.find("cases");
   DG_REQUIRE(cases != nullptr);
   DG_REQUIRE(cases->is_array());
-  DG_CHECK_EQ(cases->as_array().size(), 442u);
+  DG_CHECK_EQ(cases->as_array().size(), 472u);
 
   // Track the distinct function names exercised so a missing dispatcher branch
   // or a shrunk vector set fails loudly.
@@ -574,7 +581,7 @@ DG_TEST(bar_rules_p04_vector_parity) {
               json_text(actual));
     }
   }
-  DG_CHECK_EQ(checked, 442u);
-  DG_CHECK_EQ(functions.size(), 64u);
+  DG_CHECK_EQ(checked, 472u);
+  DG_CHECK_EQ(functions.size(), 66u);
   DG_CHECK_EQ(dg::test::failure_count(), 0);
 }

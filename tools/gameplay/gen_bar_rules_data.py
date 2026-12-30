@@ -1,15 +1,20 @@
 #!/usr/bin/env python3
 """Generate src/gameplay/bar_rules_data.inc from the extracted gameplay JSON.
 
-Task g01 (bar, drink and skill-item rules). The generated file contains the
-verified data tables compiled into the clean-room rules module. It is a pure
-projection of:
+Task g01 (bar, drink and skill-item rules) + p15 typed rank-map source fix.
+The generated file contains the verified data tables compiled into the rules
+module. It is a pure projection of:
 
   * analysis/gameplay/extracted/data/*.json (e08 typed extraction)
   * analysis/gameplay/extracted/data/tables/DT_PlayerLevelStatus.json
   * analysis/gameplay/extracted/text/DA_LocalizeTextData_FamRule.json
     (used only to flag missing localization keys)
-  * analysis/gameplay/skill_items.json (b09 raw effect payload candidate values)
+  * analysis/gameplay/bar_rules_blueprints.json (p04 typed DA_SkillItemV2
+    rank-map instances and BP_SkillEffect_* CDO defaults for the 9 skills with
+    typed maps: DA_SkillItemV2_0001..0009)
+  * analysis/gameplay/skill_items.json (b09 raw effect payload candidate
+    values, used only for skills outside da_rank_maps and for GiveDeltaAlcohol
+    whose typed instances carry no property override; see p04 U05)
 
 Run from anywhere:
   python tools/gameplay/gen_bar_rules_data.py          # rewrite the .inc
@@ -31,6 +36,7 @@ ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "analysis" / "gameplay" / "extracted" / "data"
 TEXT = ROOT / "analysis" / "gameplay" / "extracted" / "text"
 RAW_SKILL = ROOT / "analysis" / "gameplay" / "skill_items.json"
+BLUEPRINTS = ROOT / "analysis" / "gameplay" / "bar_rules_blueprints.json"
 OUT = ROOT / "src" / "gameplay" / "bar_rules_data.inc"
 
 EFFECT_CLASSES = {
@@ -117,14 +123,167 @@ def int_le(raw_hex: str, offset: int) -> int:
     return struct.unpack("<i", raw[offset : offset + 4])[0]
 
 
-def extract_skill_effects(skill_item: dict, raw_item: dict | None) -> list[dict]:
-    """Return rank effects with class, param (int32@0), param2 (int32@4)."""
+def typed_cdo_int(blueprints: dict, blueprint_name: str, prop: str) -> int:
+    """Return a BP_SkillEffect_* CDO int property used when a rank instance omits it."""
+    bp = (blueprints.get("blueprints") or {}).get(blueprint_name)
+    if not bp:
+        raise SystemExit(
+            f"typed CDO source missing: blueprint {blueprint_name!r} for property {prop!r}"
+        )
+    props = bp.get("cdo_properties") or {}
+    if prop not in props:
+        raise SystemExit(f"typed CDO source missing: {blueprint_name}.{prop} not in cdo_properties")
+    return int(props[prop])
+
+
+def typed_effect_param(
+    effect_name: str,
+    class_name: str,
+    props: dict,
+    blueprints: dict,
+    asset_name: str,
+    rank: int,
+    instance: str,
+):
+    """Resolve (param, param2) from a typed DA_SkillItemV2 rank-map instance.
+
+    Sources are the typed per-rank instance properties in
+    analysis/gameplay/bar_rules_blueprints.json da_rank_maps plus the recorded
+    BP_SkillEffect_* CDO defaults when the instance omits an override. Returns
+    None only for effect classes whose typed exports carry no scalar property
+    (GiveDeltaAlcohol; the caller keeps the committed b09 raw scalar recorded
+    by p04 U05: schema prop 1 value 1 for every rank).
+    """
+    where = f"{asset_name} rank {rank} {instance} ({class_name})"
+    if effect_name == "CheckGlassAlcohol":
+        # IntProperty RandomAdditionlalChance; rank0 omits it -> 0.
+        return int(props.get("RandomAdditionlalChance", 0)), 0
+    if effect_name == "SelectGlassTwice":
+        return 0, 0
+    if effect_name == "ReduceAlcoholResultRandom":
+        if "RandomPercent" not in props:
+            raise SystemExit(f"typed property RandomPercent missing in {where}")
+        return int(props["RandomPercent"]), 0
+    if effect_name in ("AddAlcoholToPlayer", "AddAlcoholMax"):
+        if "Value" not in props:
+            raise SystemExit(f"typed property Value missing in {where}")
+        return int(props["Value"]), 0
+    if effect_name == "MultiplyAlcohol":
+        # U22: rank0 omits Multiply -> BP CDO default 2; ranks 1..3 carry 3/4/5.
+        cdo = typed_cdo_int(blueprints, "BP_SkillEffect_SelectGlass_MultiplyAlcohol", "Multiply")
+        return int(props.get("Multiply", cdo)), 0
+    if effect_name == "SelectGlassTwiceFam":
+        if "RandomPercent" not in props:
+            raise SystemExit(f"typed property RandomPercent missing in {where}")
+        return int(props["RandomPercent"]), 0
+    if effect_name == "RemoveGlass":
+        return 0, 0
+    if effect_name == "AddDrawCard":
+        if "RandomPercent" not in props:
+            raise SystemExit(f"typed property RandomPercent missing in {where}")
+        extra = props.get("Additional Skill Item Data Assets") or {}
+        count = int(extra.get("count", 0))
+        items = list(extra.get("items") or [])
+        if count != len(items):
+            raise SystemExit(
+                f"typed array count mismatch in {where}: count={count} items={len(items)}"
+            )
+        for item in items:
+            if not str(item).startswith("DA_SkillItemV2_0001."):
+                raise SystemExit(f"unexpected Check item ref {item!r} in {where}")
+        return int(props["RandomPercent"]), count
+    if effect_name == "AddDrawCardByAlcohol":
+        ref = props.get("Additional Skill Item Data Asset")
+        if not ref:
+            raise SystemExit(f"typed property Additional Skill Item Data Asset missing in {where}")
+        asset = str(ref).split(".", 1)[0].rsplit("/", 1)[-1]
+        if not asset.startswith("DA_SkillItemV2_"):
+            raise SystemExit(f"unexpected DA ref {ref!r} in {where}")
+        target_id = int(asset.rsplit("_", 1)[-1])
+        tier = target_id - 100
+        if tier < 1 or tier > 4:
+            raise SystemExit(
+                f"AddDrawCardByAlcohol typed asset id {target_id} outside tiers 1..4 in {where}"
+            )
+        # SkillEffectRef::param keeps the rank_parameters() encoding:
+        #   tier = clamp(-param, 1, 4); liver_card_id = 100 + tier
+        # (src/gameplay/bar_rules.cpp case 7), i.e. typed refs
+        # DA_SkillItemV2_0101..0104 map to param -1..-4. The per-rank typed
+        # asset resolution is verified here instead of trusting raw payload.
+        return -tier, 0
+    if effect_name == "ChangeDrinkCoinFlip":
+        # U22: rank0 omits RotateSpeedPercent -> BP CDO default 100.
+        cdo = typed_cdo_int(
+            blueprints,
+            "BP_SkillEffect_SelectGlass_ChangeDrink_CoinFlip",
+            "RotateSpeedPercent",
+        )
+        return int(props.get("RotateSpeedPercent", cdo)), 0
+    if effect_name == "GiveDeltaAlcohol":
+        # Typed rank instances carry no property override; p04 U05 records the
+        # serialized schema prop 1 value 1 for all four exports (raw int32@0=1).
+        return None
+    if effect_name == "ClearCards":
+        # U15: ReplacementSkillItems absent on rank0 -> count 0; ranks 1..3
+        # hold 1/2/3 copies of DA_SkillItemV2_0001 (Check).
+        repl = props.get("ReplacementSkillItems") or {}
+        count = int(repl.get("count", 0))
+        items = list(repl.get("items") or [])
+        if count != len(items):
+            raise SystemExit(
+                f"typed array count mismatch in {where}: count={count} items={len(items)}"
+            )
+        for item in items:
+            if not str(item).startswith("DA_SkillItemV2_0001."):
+                raise SystemExit(f"unexpected replacement item ref {item!r} in {where}")
+        return count, 0
+    raise SystemExit(f"no typed param mapping for {where}")
+
+
+def extract_skill_effects(
+    skill_item: dict, raw_item: dict | None, blueprints: dict | None = None
+) -> list[dict]:
+    """Return rank effects with class, param (int32@0), param2 (int32@4).
+
+    For assets present in bar_rules_blueprints.json da_rank_maps (the 9 p04
+    typed DA_SkillItemV2 rank maps) parameters come from the typed rank-map
+    instance properties (and BP CDO defaults), cross-checked against the
+    extracted RankDataMap objects. Other assets keep the b09 raw payload
+    decode. GiveDeltaAlcohol (no typed property override) keeps the raw scalar
+    recorded by p04 U05.
+    """
+    asset_name = skill_item.get("name", "")
+    typed_entry = None
+    if blueprints:
+        typed_entry = (blueprints.get("da_rank_maps") or {}).get(asset_name)
+    typed_ranks: dict[int, dict[str, dict]] = {}
+    if typed_entry is not None:
+        for tr in typed_entry.get("ranks") or []:
+            rank_key = int(tr["rank"])
+            if rank_key in typed_ranks:
+                raise SystemExit(f"duplicate typed rank {rank_key} in {asset_name}")
+            effects = {}
+            for te in tr.get("effects") or []:
+                inst = te.get("instance")
+                if not inst:
+                    raise SystemExit(
+                        f"typed rank map {asset_name} rank {rank_key} effect without instance"
+                    )
+                if inst in effects:
+                    raise SystemExit(
+                        f"duplicate typed effect instance {inst} in {asset_name} rank {rank_key}"
+                    )
+                effects[inst] = te
+            typed_ranks[rank_key] = effects
+
     raw_by_index = {}
     if raw_item:
         for ex in raw_item.get("effect_exports", []):
             raw_by_index[ex.get("index")] = ex
     sdm = skill_item["properties"].get("SkillDataMap") or []
     if not sdm:
+        if typed_entry is not None:
+            raise SystemExit(f"typed rank map {asset_name} has no extracted SkillDataMap")
         return []
     rank_map = sdm[0]["Value"].get("RankDataMap") or []
     objects = skill_item.get("objects") or {}
@@ -132,24 +291,63 @@ def extract_skill_effects(skill_item: dict, raw_item: dict | None) -> list[dict]
     for entry in sorted(rank_map, key=lambda e: int(e["Key"])):
         rank = int(entry["Key"])
         rank_effects = []
+        seen_instances = []
         for ref in entry["Value"].get("SkillEffects") or []:
             index = int(ref["$ref"].rsplit("/", 1)[-1])
             obj = objects.get(str(index)) or {}
             class_name = obj.get("className", "")
+            instance_name = obj.get("name", "")
             enum_name = EFFECT_CLASSES.get(class_name)
             if enum_name is None:
-                raise SystemExit(f"unknown skill effect class {class_name!r} in {skill_item['name']}")
+                raise SystemExit(f"unknown skill effect class {class_name!r} in {asset_name}")
             raw_ex = raw_by_index.get(index) or {}
             candidate = raw_ex.get("candidate_values") or {}
-            has_param = "int32_at_0" in candidate
-            param = int(candidate.get("int32_at_0", 0))
+            raw_has_param = "int32_at_0" in candidate
+            raw_param = int(candidate.get("int32_at_0", 0))
             raw_hex = raw_ex.get("raw_hex", "")
             if enum_name == "AddDrawCard":
                 # The second int32 in the unversioned payload is the Check count
                 # (localization confirms 1 for Lv.2/Lv.3 and 2 for Lv.MAX).
-                param2 = int_le(raw_hex, 4)
+                raw_param2 = int_le(raw_hex, 4)
             else:
-                param2 = int(candidate.get("int32_at_4", 0))
+                raw_param2 = int(candidate.get("int32_at_4", 0))
+            if typed_entry is not None:
+                typed_rank = typed_ranks.get(rank)
+                if typed_rank is None:
+                    raise SystemExit(f"typed rank map {asset_name} missing rank {rank}")
+                te = typed_rank.get(instance_name)
+                if te is None:
+                    raise SystemExit(
+                        f"typed rank map {asset_name} rank {rank} missing effect instance "
+                        f"{instance_name!r} (class {class_name})"
+                    )
+                if te.get("class") != class_name:
+                    raise SystemExit(
+                        f"typed class mismatch {asset_name} rank {rank} {instance_name}: "
+                        f"extracted={class_name} typed={te.get('class')}"
+                    )
+                seen_instances.append(instance_name)
+                typed_vals = typed_effect_param(
+                    enum_name,
+                    class_name,
+                    te.get("properties") or {},
+                    blueprints or {},
+                    asset_name,
+                    rank,
+                    instance_name,
+                )
+                if typed_vals is None:
+                    if not raw_has_param:
+                        raise SystemExit(
+                            f"no typed property and no raw scalar for {asset_name} rank "
+                            f"{rank} {instance_name} ({class_name})"
+                        )
+                    param, param2, has_param = raw_param, raw_param2, raw_has_param
+                else:
+                    param, param2 = typed_vals
+                    has_param = True
+            else:
+                param, param2, has_param = raw_param, raw_param2, raw_has_param
             rank_effects.append(
                 {
                     "effect": enum_name,
@@ -159,6 +357,13 @@ def extract_skill_effects(skill_item: dict, raw_item: dict | None) -> list[dict]
                     "has_param": has_param,
                 }
             )
+        if typed_entry is not None:
+            expected = set(typed_ranks.get(rank, {}))
+            if set(seen_instances) != expected:
+                raise SystemExit(
+                    f"typed rank map {asset_name} rank {rank} instance set mismatch: "
+                    f"extracted={sorted(seen_instances)} typed={sorted(expected)}"
+                )
         out.append(
             {
                 "rank": rank,
@@ -166,6 +371,13 @@ def extract_skill_effects(skill_item: dict, raw_item: dict | None) -> list[dict]
                 "effects": rank_effects,
             }
         )
+    if typed_entry is not None:
+        extracted_ranks = {int(e["Key"]) for e in rank_map}
+        if extracted_ranks != set(typed_ranks):
+            raise SystemExit(
+                f"typed rank map {asset_name} ranks mismatch: "
+                f"extracted={sorted(extracted_ranks)} typed={sorted(typed_ranks)}"
+            )
     return out
 
 
@@ -179,6 +391,7 @@ def build() -> str:
     levels = load("analysis/gameplay/extracted/data/tables/DT_PlayerLevelStatus.json")
     fam_text = load("analysis/gameplay/extracted/text/DA_LocalizeTextData_FamRule.json")
     raw_skills = load("analysis/gameplay/skill_items.json")
+    blueprints = load("analysis/gameplay/bar_rules_blueprints.json")
 
     fam_text_keys = {e.get("key") for e in fam_text.get("entries", [])}
     raw_skill_by_name = {
@@ -201,6 +414,7 @@ def build() -> str:
         "analysis/gameplay/extracted/data/tables/DT_PlayerLevelStatus.json",
         "analysis/gameplay/extracted/text/DA_LocalizeTextData_FamRule.json",
         "analysis/gameplay/skill_items.json",
+        "analysis/gameplay/bar_rules_blueprints.json",
     ]
     add("// Generated by tools/gameplay/gen_bar_rules_data.py - DO NOT EDIT.")
     add("//")
@@ -306,6 +520,13 @@ def build() -> str:
     add("")
 
     # ---- Skill items ----
+    typed_assets = set((blueprints.get("da_rank_maps") or {}).keys())
+    extracted_skill_assets = {a["name"] for a in skills["assets"]}
+    missing_typed_assets = sorted(typed_assets - extracted_skill_assets)
+    if missing_typed_assets:
+        raise SystemExit(
+            f"typed DA rank maps missing from extracted skill_items.json: {missing_typed_assets}"
+        )
     add(f"  // ---- Skill items ({len(skills['assets'])}) ----")
     add("  catalog.skill_items.clear();")
     for asset in skills["assets"]:
@@ -321,7 +542,7 @@ def build() -> str:
         else:
             kind = "SkillKind::Active"
         raw_item = raw_skill_by_name.get(name)
-        ranks = extract_skill_effects(asset, raw_item)
+        ranks = extract_skill_effects(asset, raw_item, blueprints)
         add("  {")
         add("    SkillItemDef s;")
         add(f"    s.skill_id = {int(p['SkillItemID'])};")

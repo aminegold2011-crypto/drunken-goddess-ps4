@@ -305,6 +305,12 @@ struct RuleContext {
   // True when this pick is a "combo" pick (two rules offered together); only the
   // hard-mode FamSkillComboWeightMultipliers path uses it (U09).
   bool combo_pick = false;
+  // U10 recovered runtime inputs (0x144deb320 / 0x144dd2790): the ability
+  // snapshot stored at Halve activation (valid while that ability lives; absent
+  // = read live Fam intoxication), and the per-drink runtime copy applied
+  // blessing count (+0xac) used for the blessing shift and [-99,99] clamp.
+  std::optional<int> bartender_ability_snapshot;
+  int drink_applied_blessing_count = 0;
 };
 
 enum class EventType : std::uint16_t {
@@ -496,6 +502,11 @@ DrinkApplyResult drink_apply(int current_alcohol, int alcohol_max, int delta, bo
 // BCS_DrinkDataAsset::GetBlessingMultiplier 0x144cf78f0:
 //   1 << clamp(applied_blessing_count[+0xac], 0, 16).
 int blessing_multiplier(int applied_blessing_count);
+
+// U10 recovered bAlcoholFollowsBartender consumer 0x144deb320:
+//   base = valid Halve ability snapshot (ctx.bartender_ability_snapshot) else
+//          live Fam current; alcohol = clamp[-99,99]((1 << clamp(applied,0,16)) * base).
+int follows_bartender_alcohol(int base, int applied_blessing_count);
 
 // BCS_MainGameSubsystem::GetBlessedAlcohol 0x144df0bb0:
 //   shift = clamp(min(blessing_count,16) - applied[+0xac], 0, 16);
@@ -742,12 +753,6 @@ int cool_off_max_delta(int rank);
 int check_bonus_chance_percent(int rank);
 
 struct RuleHooks {
-  // U02: RequiredFamAlcoholPercent semantics (rule 0006 = 50). Receives the
-  // reference answer (hypothesis: fam_intoxication >= required% of fam_max).
-  std::function<bool(const FamRuleDef& rule, int fam_intoxication, int fam_alcohol_max,
-                     bool reference)>
-      fam_alcohol_percent_condition;
-
   // U03: transform decision. When set, it replaces the reference resolver and
   // must return the final drink id (same id = no transform).
   std::function<int(int drink_id, const std::vector<int>& unlocked_drinks,
@@ -788,12 +793,6 @@ struct RuleHooks {
   // hard-mode combo multiplier for 0006) and must return the weight to use.
   std::function<double(const FamRuleDef& rule, const RuleContext& ctx, double reference)>
       fam_rule_weight;
-
-  // U10: base ABV resolution for a glass (Astaquila 0120 bAlcoholFollowsBartender
-  // makes the reference base ABV equal ctx.fam_intoxication). Receives the
-  // reference base ABV and returns the base ABV to use before multipliers.
-  std::function<int(const DrinkDef& drink, Actor actor, const RuleContext& ctx, int reference)>
-      resolve_base_abv;
 
   // U12: Fam rule gauge policy. Receives the reference result and returns the
   // gauge result to apply.
@@ -839,6 +838,11 @@ struct FamRuleBehavior {
 };
 
 FamRuleBehavior describe_fam_rule(const RulesCatalog& catalog, int rule_id);
+
+// U02 recovered Fam-skill eligibility gate 0x144dcda50: required percent <= 0
+// always passes; maximum <= 0 fails; otherwise exact signed 64-bit
+// cross-multiply current * 100 >= required_percent * maximum.
+bool fam_skill_percent_condition(int current, int maximum, int required_percent);
 
 bool fam_rule_eligible(const RulesCatalog& catalog, const FamRuleDef& rule,
                        const RuleContext& ctx, const RuleHooks& hooks,
@@ -1041,6 +1045,7 @@ struct SkillRankParameters {
   int liver_card_id = 0; // 101..104
   // 0008 Heaven or Hell
   int coin_spin_speed_percent = 100; // 100/50/25/10 (rank0 CDO default 100; U22 resolved)
+  int coin_spin_animation_enum = 1;  // 1/2/3/4 from speed (U22 coinflip_animation_enum)
   // 0009 Pukey Kiss
   bool shifts_gain_to_fam = false;
   int forced_check_cards = 0; // 0/1/2/3 replacement Checks (U15 resolved)
@@ -1093,6 +1098,7 @@ struct SkillUseOutcome {
   std::vector<int> buff_cards_to_add;       // 0007
   bool coin_flip_transform = false;         // 0008
   int coin_spin_speed_percent = 100;        // 0008
+  int coin_spin_animation_enum = 1;         // 0008 (U22 recovered enum)
   bool shifts_gain_to_fam = false;          // 0009
   int forced_check_cards_after_next_draw = 0; // 0009
   bool rerolls_hand_cards = false;          // 0010

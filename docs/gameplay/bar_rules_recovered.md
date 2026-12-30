@@ -14,8 +14,8 @@ and answers g01 questions **U01-U24** (including the rank-parameter questions U1
   explicit unresolved items and a next probe. Partial units are **not** presented as complete.
 - **blocked** - no formula claimed; only confirmed data facts and a concrete next probe.
 
-Current result: **24 units = 6 resolved, 14 partial, 4 blocked**;
-**442 replayable vectors** (159 p39 native base + 283 p04 extension);
+Current result: **24 units = 8 resolved, 14 partial, 2 blocked** (p15 promoted U02/U10 to resolved via agent-10 exe evidence);
+**472 replayable vectors** (159 p39 native base + 313 p04/p15 extension);
 **66 raw 16-byte shipping-exe signatures** (66/66 byte-matched);
 **38 Blueprints + 9 `DA_SkillItemV2` rank maps** reduced from 5 typed `state_probe` runs.
 
@@ -23,8 +23,8 @@ Companion machine-readable files:
 
 | File | Bytes | sha256 |
 |---|---:|---|
-| `analysis/gameplay/bar_rules_recovered.json` | 112216 | `8019f1124a2e1c5cb1165f2bad913bdc174a11a91af0f3a8c08d647e3b1beb39` |
-| `analysis/gameplay/bar_rule_vectors.json` | 119659 | `35c0c9b18b29d355dc94f8d65fa897aa6f91c22598fd3a09b342ade4995673f8` |
+| `analysis/gameplay/bar_rules_recovered.json` | 116624 | `6d2782cc3c84235d1e8f570eebbee3538dae0d78c66a5587a04abcc94eb40ae7` |
+| `analysis/gameplay/bar_rule_vectors.json` | 125634 | `4d1992b6652c3dbcd4f9be5d7e3e63b5fd8ae520c11d507b4c26458030a0f0a7` |
 | `analysis/gameplay/bar_rules_blueprints.json` | 286204 | `36a7d44326b37f25bee0f54087a6e9d8f1e45cc23fbfd20d3a05c85c83b5b320` |
 
 ## Source and method
@@ -62,7 +62,7 @@ Typed probe inputs (sha256 recorded in `bar_rules_blueprints.json`):
 | Unit | Status | Confidence | Title | Model fns | Vectors | Key result / blocker |
 |---|---|---|---|---:|---:|---|
 | U01 | **resolved** | high | Strong/weak drink classification and deck-option split | 1 | 14 | strong(drink) = (int32[drink + 0x4c] >= 4) // BCS_DrinkDataAsset::Alcohol >= 4; otherwise weak |
-| U02 | **blocked** | data-only | RequiredFamAlcoholPercent=50 comparison (Fam rule 0006 / Astakila) | 0 | 0 | BLOCKED: Comparison/rounding code not located in native exe; Whether percentage uses fam current alcohol, current max, … |
+| U02 | **resolved** | high (native bytes + EventScript condition + cooked data) | RequiredFamAlcoholPercent=50 comparison (Fam rule 0006 / Astakila) | 1 | 14 | Gate 0x144dcda50: pct<=0 passes, max<=0 fails, else signed 64-bit cur*100 >= pct*max; EventScript 0x144d91310 trunc percent + CompareOp GE 50. |
 | U03 | **partial** | partial: static transform rules and Fam ability modifiers decoded from cooked data/CDO | DrinkTransformRules roll protocol, order and unlock of 0030/0040 | 0 | 0 | PARTIAL (no formula yet): Roll site/RNG, ordering, chaining and min-rate/base-rate interaction; When 0030/0040 become p… |
 | U04 | **partial** | high for ReduceAlcoholResultRandom trigger and MultiplyAlco rounding | Halving rounding semantics (Double-Fist gain, 0006 Fam intox, negatives) | 2 | 23 | Double-Fist ReduceAlcoholResultRandom: success iff RandomPercent >= roll, roll=RandomIntegerInRange(1,100) uniform; Ran… |
 | U05 | **partial** | high for native delta math | Drink delta pipeline (multiplier truncation and clamp, preview GiveDelta hooks) | 2 | 9 | delta = clamp(trunc_to_zero(f32(f32(Alcohol) * f32(mult))), -99, 99); default mult = 1.0f when no index preview_total =… |
@@ -70,7 +70,7 @@ Typed probe inputs (sha256 recorded in `bar_rules_blueprints.json`):
 | U07 | **partial** | high for the three native formulas | RankRequiredAlcohol tables and effective rank thresholds | 6 | 45 | FillRankRequiredAlcohol(list,count,mode,required,isPercent,mx): count==0: v = isPercent ? (mx<=0 ? 0 : sdiv2(f32(f32(mx… |
 | U08 | **partial** | partial: Doping counter and rank mapping decoded from BP/DA | Draw decay formula, draw pool weighting and Doping glass counter scope | 2 | 11 | Doping (DA_SkillItemV2_0007) rank r in 0..3 -> Demon's Liver item DA_SkillItemV2_0101+ r; on the first OnUpdatedAlcohol… |
 | U09 | **partial** | high for native scaling/chance | Fam skill item selection: weight scaling, chance gate, weighted vs uniform pick | 4 | 29 | weight_scale(mode, cur, max): mode 1: max<=0?0:clamp(cur/max,0,1); mode 2: (max>0 && 2*cur>=max)?2.0:1.0; else 1.0 effe… |
-| U10 | **blocked** | no native formula recovered | Astaquila base ABV snapshot timing and Fam intoxication interaction (rule 0006 / drink 0120) | 0 | 0 | BLOCKED: Sampling site/timing of Fam intoxication; Interaction with Fam intox halving (U04) and per-glass multipliers |
+| U10 | **resolved** | high (0x144deb320 + 0x144dd2790 + cooked data) | Astaquila base ABV snapshot timing and Fam intoxication interaction (rule 0006 / drink 0120) | 1 | 16 | base = valid Halve snapshot post-halve else live Fam current; alcohol = clamp[-99,99]((1 << clamp(applied_blessing_count,0,16)) * base). |
 | U11 | **resolved** | high | Femme's Blessing trigger, mode split and Fam bust | 2 | 13 | mode 0 = Fam update (accumulates +0x504), mode 1 = player update (accumulates +0x500) if both update flags (+0x508/+0x5… |
 | U12 | **partial** | high for native helpers | Fam rule gauge, blessings, rounding and Fam skill combo helpers | 8 | 59 | blessing_multiplier(applied) = 1 << clamp(applied,0,16) blessed_alcohol(alcohol,count,applied) = s32(alcohol << clamp(m… |
 | U13 | **resolved** | high | Alcohol current/max floor clamps and derived percent/state | 5 | 12 | current := max(0, cur + delta) (no upper clamp) max := max(0, newMax) percent := max<=0 ? 0 : min(f32(cur)/f32(max), 1.… |
@@ -142,29 +142,37 @@ SetupDrinkDeck(MS):                                      // 0x144df7710
 
 ### U02 - RequiredFamAlcoholPercent=50 comparison (Fam rule 0006 / Astakila)
 
-- **Status:** blocked  
-- **Confidence:** data-only; no native formula recovered  
+- **Status:** resolved (promoted by p15 owner from agent-10 helper evidence)  
+- **Confidence:** high (native gate bytes + EventScript condition + cooked data; no live breakpoint)  
 - **Question:** How is RequiredFamAlcoholPercent compared (integer vs float, denominator current max or initial max) and where is the rule evaluated?  
-- **Model functions:** none (no formula claimed)  
-- **Vectors:** 0  
+- **Model functions:** `fam_skill_percent_condition`  
+- **Vectors:** 14 (W284-W297)  
+
+**Formula**
+
+Gate `0x144dcda50`: `pct = int32[item+0x150]`; if `arg5 != 0` -> true; `pct <= 0` -> true; `max <= 0` -> false; else `(int64)cur*100 >= (int64)pct*max` with `cur = int32[Fam+0x124]`, `max = int32[Fam+0x12c]`.
+EventScript condition `0x144d91310`: `denom = int32[Fam+0x12c]`; `percent = denom <= 0 ? 0 : trunc(int64(max(int32[Fam+0x124],0))*100/denom)`; `CompareOp(byte[cond+0x38], percent, int32[cond+0x3c])` with `0=EQ,1=NE,2=LT,3=LE,4=GT,5=GE`, `>5` false; defaults `op=5(GE)`, `value=50`.
 
 **Evidence**
 
-- Cooked DA_FamSkillItem_0006 has RequiredFamAlcoholPercent=50 and RequiredUnlockedDrinks=[DA_Drink_0120]; the comparison code is not in any located shipping-exe function.
-- Drink 0120 carries bAlcoholFollowsBartender and bDrawOnlyByTransform, so the condition is tied to the cooked GA_FamSkillEffect_Astakila Blueprint graph.
-- Cooked BP GA_FamSkillEffect_Astakila_C CDO Modifier.AdditionalTransformRules has one rule: SourceType=SpecificDrink, SourceDrink=DA_Drink_0020, SourceAlcoholType=Weak, TargetDrink=DA_Drink_0120, Rate=100, bRequireTargetUnlocked=false.
-- The Astakila GA has no Kismet functions; the 50% condition must be evaluated before the ability applies this modifier. Comparison site still unlocated.
+- `0x144dcda50`: loads pct from `[rcx+0x150]`, tests `<=0 -> true`, `max<=0 -> false`, then signed 64-bit multiply `cur*100` and `pct*max`.
+- Callers `0x144df37d2/0x144df384c/0x144df64ba/0x144df6765` pass `arg5` from `0x144de6360(ctx,item)`.
+- `0x144d91310` EventScript condition uses truncating percent and `CompareOp` `0x144d61630` (ctor `0x144d912d0` defaults GE 50).
+- Cooked `DA_FamSkillItem_0006`: `RequiredFamAlcoholPercent=50`, `RequiredUnlockedDrinks=[DA_Drink_0120]`.
+- Agent-10 probe `p15_agent10_probe.py --check` 86/86 exe anchors, 110/110 self-test vectors; evidence JSON sha256 `93e26970724a694e8ce4f108128c28783b39bc2103da9741bb829b96285673fb`.
 
 **Resolved points**
 
-- Data field and value 50 confirmed in cooked asset
+- Gate `0x144dcda50` predicate and EventScript `0x144d91310` condition
+- `RuleHooks::fam_alcohol_percent_condition` removed; `fam_rule_eligible()` calls `fam_skill_percent_condition()` directly
 
 **Unresolved items / caveats**
 
-- Comparison/rounding code not located in native exe
-- Whether percentage uses fam current alcohol, current max, or initial max
+- Semantic label of the `ctx[+0x10]/[+0x18]` array queried by `0x144de6360` (arg5 bypass) and hard-mode ignore mapping
+- Where the base condition wrapper applies `bNegate`
+- No live runtime breakpoint executed for 0006 eligibility
 
-**Next probe:** Find the RequiredFamAlcoholPercent consumer (likely fam-skill selection/activation in MainGameSubsystem, e.g. SelectRandomFamSkillItem 0x144df6270 / ApplyFamSkill chain 0x144deb9f0 -> 0x144dcefc0 or BCS_FamSkillItemDataAsset getter); compare against fam current/max/initial alcohol and confirm GA_FamSkillEffect_Astakila applies only when the rule fires.
+**Next probe:** Live-verify rule 0006 eligibility at `0x144dcda50` when the original exe cache is available; map `0x144de6360` ctx array property metadata.
 
 ### U03 - DrinkTransformRules roll protocol, order and unlock of 0030/0040
 
@@ -564,25 +572,35 @@ SelectRandomFamSkillItem 0x144df6270:
 
 ### U10 - Astaquila base ABV snapshot timing and Fam intoxication interaction (rule 0006 / drink 0120)
 
-- **Status:** blocked  
-- **Confidence:** no native formula recovered  
+- **Status:** resolved (promoted by p15 owner from agent-10 helper evidence)  
+- **Confidence:** high (native consumer 0x144deb320 + Halve activate 0x144dd2790 + cooked data; no live breakpoint)  
 - **Question:** When does bAlcoholFollowsBartender drink 0120 sample Fam intoxication, and how do halving and multipliers interact?  
-- **Model functions:** none (no formula claimed)  
-- **Vectors:** 0  
+- **Model functions:** `follows_bartender_alcohol`  
+- **Vectors:** 16 (W298-W313)  
+
+**Formula**
+
+`base = valid Halve ability snapshot (ctx+0x3e8 key valid -> int32[ctx+0x3f0]) else live Fam alcohol current int32[Fam+0x124]`; `alcohol = clamp[-99,99]((1 << clamp(int32[drink+0xac],0,16)) * base)`.
+Halve activate `0x144dd2790`: `halved = trunc_toward_zero(Fam.current / 2)`; `SetCurrentAlcoholInternal 0x144dab010(fam, halved, keepPrev=1)`; snapshot = post-halve clamped Fam.current stored keyed to ability at `ctx+0x3e8/+0x3f0`.
 
 **Evidence**
 
-- Drink 0120 data has bAlcoholFollowsBartender, bDrawOnlyByTransform and Alcohol=1.
-- Fam skill 0006 has RequiredUnlockedDrinks=[DA_Drink_0120], RequiredFamAlcoholPercent=50; evaluation logic is in cooked Blueprint bytecode not yet decoded.
-- GA_FamSkillEffect_Astakila_C CDO (no Kismet): Modifier.AdditionalTransformRules = [SpecificDrink DA_Drink_0020 -> DA_Drink_0120, SourceAlcoholType Weak, Rate 100, bRequireTargetUnlocked false]; DA_FamSkillItem_0006 has RequiredFamAlcoholPercent=50 and RequiredUnlockedDrinks=[DA_Drink_0120].
-- Drink 0120 data: bIsSpecial=true, bAlcoholFollowsBartender=true, bDrawOnlyByTransform=true; the snapshot site of bAlcoholFollowsBartender is still unlocated.
+- `0x144deb320` checks `drink+0x60` flag and `+0x20 Outer==ctx`, selects valid snapshot else `ctx[+0xb8][+0x340]+0x124`, shifts `1<<clamp(+0xac,0,16)` and clamps `[-99,99]` into `+0x4c`.
+- `0x144dd2790` Halve activate halves current, calls `0x144dab010`, stores post-halve snapshot via `0x144df6d40`; `0x144dd2910` -> `0x144dedad0` clears it.
+- Cooked `DA_Drink_0120`: `bAlcoholFollowsBartender=true`, `bDrawOnlyByTransform=true`, `Alcohol=1`.
+- Agent-10 probe `p15_agent10_probe.py --check` 86/86 exe anchors, 110/110 self-test vectors including `follows_bartender_alcohol`, `halve_activate`, `combined_runtime_copy`.
+
+**Resolved points**
+
+- Consumer `0x144deb320` formula and Halve snapshot writers/clearing
+- `RuleHooks::resolve_base_abv` removed; `base_abv_reference()` uses `follows_bartender_alcohol()` with `RuleContext.bartender_ability_snapshot`
 
 **Unresolved items / caveats**
 
-- Sampling site/timing of Fam intoxication
-- Interaction with Fam intox halving (U04) and per-glass multipliers
+- No live runtime breakpoint for Halve snapshot under a full game tick
+- Per-glass multiplier/buff ordering beyond `base_abv_reference()` remains U05 partial
 
-**Next probe:** Find the native consumer of BCS_DrinkDataAsset::bAlcoholFollowsBartender (drink property flag) and RequiredFamAlcoholPercent; verify when 0120 copies Fam current alcohol (at transform/draw vs at drink) and whether Fam intoxication halving occurs before/after that snapshot.
+**Next probe:** Live-verify Halve activation snapshot `0x144df6d40` and drink 0120 recompute `0x144deb320` when the original exe cache is available.
 
 ### U11 - Femme's Blessing trigger, mode split and Fam bust
 
@@ -1413,7 +1431,10 @@ typed rank map (not export index order) is used. Localization keys `SYS_00TRK_*`
   cumulative hard `[0, 33, 71, 115, 165, 222, 286, 357, 436, 523, 619, 724, 838, 962, 1096, 1241, 1397, 1564, 1743, 1934]`. All recomputed by the model and asserted by the verifier.
 - **Typed rank maps cross-checked against model functions:** `DA_SkillItemV2_0001`, `DA_SkillItemV2_0003`, `DA_SkillItemV2_0004`, `DA_SkillItemV2_0005`, `DA_SkillItemV2_0006`, `DA_SkillItemV2_0007`, `DA_SkillItemV2_0008`, `DA_SkillItemV2_0009`.
 - **g01 generated include:** `python tools/gameplay/gen_bar_rules_data.py --check` reports
-  `up to date: src/gameplay/bar_rules_data.inc (64626 bytes, sha256 054251fc1f1d2df4ec3eee3e40a347849acfc50a64bc34b17e99d3a43a4c7917)`.
+  `up to date: src/gameplay/bar_rules_data.inc (64743 bytes, sha256 4877412047b17cd6436b841904e8d31162724515c527caf60d4f36885c3d0463)`
+  after the agent-21 typed rank-map source fix (10 header sources, including
+  `analysis/gameplay/bar_rules_blueprints.json`, sha256
+  `36a7d44326b37f25bee0f54087a6e9d8f1e45cc23fbfd20d3a05c85c83b5b320`).
   The generated include projects the same cooked data tables (`drinks`, `skill_items`, `fam_skills`,
   `main_game_rule`, `key_items`, `deck_templates`, `DT_PlayerLevelStatus`).
 
@@ -1421,7 +1442,6 @@ typed rank map (not export index order) is used. Localization keys `SYS_00TRK_*`
 
 | Unit | Status | Unresolved | Next probe |
 |---|---|---|---|
-| U02 | blocked | Comparison/rounding code not located in native exe; Whether percentage uses fam current alcohol, current max, or initial max | Find the RequiredFamAlcoholPercent consumer (likely fam-skill selection/activation in MainGameSubsystem, e.g. SelectRandomFamSkillItem 0x144df6270 / ApplyFamSkill chain 0x144deb9f0 -> 0x144dcefc0 or BCS_FamSkillItemDataAsset getter); compare against fam current/max/initial alcohol and confirm GA_FamSkillEffect_Astakila applies only when the rule fires. |
 | U03 | partial | Roll site/RNG, ordering, chaining and min-rate/base-rate interaction; When 0030/0040 become permanently unlocked (base rules require unlocked target; GA rules set bRequireTargetUnlocked=false); How TemporarilyDrawableDrinks and AllowedAlcohols affect the draw pool | Disassemble MainGameSubsystem drink-draw transform helpers: locate the consumer of DrinkTransformRules / Modifier (search the native exe for the struct layout: Rate int, SourceType enum, TargetDrink object pointer) and the UnlockDrink writer for the unlocked-drink list; verify whether GA modifiers replace or append to base rules. |
 | U04 | partial | Native caller/order applying DrinkerStatus.DrinkResultEffects (per glass vs final summed delta, and interaction with the clamp [-99,99]); Whether Fam rule 0006 intoxication halving reuses this same effect/path | Find xrefs/callers of BCS_DrinkResultEffect::GetApplyResultToAlcohol in the shipping exe (vtable/function table) to pin where DrinkResultEffects are iterated relative to the delta pipeline; inspect whether GA_FamSkillEffect_Astakila applies a MultiplyAlco effect during Fam drinks. |
 | U05 | partial | BluePrint payload definitions for status+0x50/+0x58 hooks (which effect classes mutate delta) | Enumerate cooked BCS_DrinkResultEffect subclasses and match their payload offsets to the +0x50/+0x58 hook dispatch; verify with CDO dumps. |
@@ -1429,7 +1449,6 @@ typed rank map (not export index order) is used. Localization keys `SYS_00TRK_*`
 | U07 | partial | Caller source of weight w, base value and offset for every skill item type (0x144deed80 / 0x144dce9d0 paths); Non-percent count==0 copy is unclamped (kept raw in model) | Trace callers of 0x144dcfc10 (e.g. 0x144ded680 and skill item getters) in Ghidra and map base/weight/offset fields to DataAsset properties; add vectors for weighted non-zero offsets. |
 | U08 | partial | Draw-weight decay formula for HandCountDrawDecay and per-hand weighting/rounding; Whether GetLastDrink().Drinks accumulates only one glass group or all glasses drunk in the turn (native DrinkerStatus::GetLastDrink/Drink scope); Strong/weak slot composition and hover/default weights beyond pool builder default 100 | Disassemble native DrinkerStatusComponent::GetLastDrink/Drink to see when LastDrink.Drinks resets, and locate the draw-weight consumer of HandCountDrawDecay/RandomDrawRate (search callers of pool builder 0x144dee180 and BCS_DrawCardEffect_Random properties). |
 | U09 | partial | Exact predicate of entry eligibility (+0x30) and builder of selector entries; Semantics of fallback rule+0x1c0/+0x1c8 entries (stride 0x28) and how UniformPicker handles zero-weight candidates; Cooked enum mapping for all WeightScaling modes | Disassemble selector construction (progress +0x138) and 0x144df35a0/0x144df3e30 bodies; enumerate EBCS_FamSkillWeightScaling values from cooked metadata and add vectors for selector chance edges. |
-| U10 | blocked | Sampling site/timing of Fam intoxication; Interaction with Fam intox halving (U04) and per-glass multipliers | Find the native consumer of BCS_DrinkDataAsset::bAlcoholFollowsBartender (drink property flag) and RequiredFamAlcoholPercent; verify when 0120 copies Fam current alcohol (at transform/draw vs at drink) and whether Fam intoxication halving occurs before/after that snapshot. |
 | U12 | partial | Which Blueprint effects call AddFamRuleGauge/Reset and their payload scalars; Random deck insertion after blessing apply not modelled (needs deck order); OnBartenderDrinkedForFamRuleGauge factor source (MS+0x638) caller wiring | Decode cooked BP effects referencing FamRuleGauge and the bartender-drink callback; add vectors against live deck ordering for blessing insertion. |
 | U14 | partial | PoolBuilder internal weighting/eligibility beyond defaults and bypass/count fields; Duplicate/TMap ordering of pool entries (TMap iteration order not guaranteed); Whether setup is skipped when MS+0xe0 equals MS+0x10c (0x144df7774 early return) | Disassemble 0x144dee180 fully and determine TMap bucket ordering for deterministic pool sequences; decode 0x144dea9a0 (options key builder) to understand MS+0xe0/+0x10c guard. |
 | U16 | blocked | Runtime behaviour if 0005/0016 are enabled in another patch; Search modes 4/5 and rule 0003 SelfDestruct payload semantics | Search cooked Blueprint assets and exe FNames for 'SearchMode', 'SelfDestruct', 'TrickCancel'; enumerate cooked classes under ability/main_game and inspect rule 0003 effect objects as in U15. |
@@ -1468,11 +1487,11 @@ Observed outputs (2026-12-30):
 
 ~~~~text
 exe check PASS: sha256=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 signatures=66/66
-up to date: analysis/gameplay/bar_rule_vectors.json (119659 bytes, sha256 35c0c9b18b29d355dc94f8d65fa897aa6f91c22598fd3a09b342ade4995673f8)
-up to date: analysis/gameplay/bar_rules_recovered.json (112216 bytes, sha256 8019f1124a2e1c5cb1165f2bad913bdc174a11a91af0f3a8c08d647e3b1beb39)
-PASS: units=24 resolved=6 partial=14 blocked=4 vectors=442 fns=64 signatures=66 blueprints=38 da_rank_maps=9 bp_sha256=36a7d44326b37f25
-unit vector counts: SKILL=32 U01=14 U04=23 U05=9 U06=43 U07=45 U08=11 U09=29 U11=13 U12=59 U13=12 U14=32 U15=6 U18=4 U19=26 U20=15 U21=19 U22=18 U23=26 U24=6
-up to date: src/gameplay/bar_rules_data.inc (64626 bytes, sha256 054251fc1f1d2df4ec3eee3e40a347849acfc50a64bc34b17e99d3a43a4c7917)
+up to date: analysis/gameplay/bar_rule_vectors.json (125634 bytes, sha256 4d1992b6652c3dbcd4f9be5d7e3e63b5fd8ae520c11d507b4c26458030a0f0a7)
+up to date: analysis/gameplay/bar_rules_recovered.json (116624 bytes, sha256 6d2782cc3c84235d1e8f570eebbee3538dae0d78c66a5587a04abcc94eb40ae7)
+PASS: units=24 resolved=8 partial=14 blocked=2 vectors=472 fns=66 signatures=66 blueprints=38 da_rank_maps=9 bp_sha256=36a7d44326b37f25
+unit vector counts: SKILL=32 U01=14 U02=14 U04=23 U05=9 U06=43 U07=45 U08=11 U09=29 U10=16 U11=13 U12=59 U13=12 U14=32 U15=6 U18=4 U19=26 U20=15 U21=19 U22=18 U23=26 U24=6
+up to date: src/gameplay/bar_rules_data.inc (64743 bytes, sha256 4877412047b17cd6436b841904e8d31162724515c527caf60d4f36885c3d0463)
 ~~~~
 
 `verify_bar_rules_recovered.py --check` also passes without `--exe` (structural/vector/data checks and

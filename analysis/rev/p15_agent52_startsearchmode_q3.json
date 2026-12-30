@@ -1,0 +1,1605 @@
+{
+  "schema": "dgps4.p15_agent52_re/1",
+  "task": "p15",
+  "agent": 52,
+  "role": "helper",
+  "scope": [
+    "B-UFS-STARTSEARCHMODE-COMMAND",
+    "B-Q3-EXTERNAL-CALLERS",
+    "p05 anchor/citation verification"
+  ],
+  "provenance": {
+    "ios_port_used": false,
+    "original_game_files_committed": false,
+    "derived_metadata_only": true,
+    "exe": {
+      "size": 151393064,
+      "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+      "image_base": "0x140000000",
+      "sections": [
+        {
+          "name": ".text",
+          "va": "0x1000",
+          "vsize": 110033836,
+          "raw": 1536,
+          "raw_size": 110033920
+        },
+        {
+          "name": ".rdata",
+          "va": "0x68f1000",
+          "vsize": 30649836,
+          "raw": 110035456,
+          "raw_size": 30649856
+        },
+        {
+          "name": ".data",
+          "va": "0x862c000",
+          "vsize": 5535976,
+          "raw": 140685312,
+          "raw_size": 1881600
+        },
+        {
+          "name": ".pdata",
+          "va": "0x8b74000",
+          "vsize": 5503500,
+          "raw": 142566912,
+          "raw_size": 5504000
+        },
+        {
+          "name": ".msvcjmc",
+          "va": "0x90b4000",
+          "vsize": 8,
+          "raw": 148070912,
+          "raw_size": 512
+        },
+        {
+          "name": "_RDATA",
+          "va": "0x90b5000",
+          "vsize": 381968,
+          "raw": 148071424,
+          "raw_size": 382464
+        },
+        {
+          "name": ".rsrc",
+          "va": "0x9113000",
+          "vsize": 575212,
+          "raw": 148453888,
+          "raw_size": 575488
+        },
+        {
+          "name": ".reloc",
+          "va": "0x91a0000",
+          "vsize": 2347544,
+          "raw": 149029376,
+          "raw_size": 2348032
+        }
+      ]
+    },
+    "extra_artifacts": [
+      "analysis/rev/p15_agent52_q3_scan.json",
+      "analysis/rev/p15_agent52_cdo_evidence.json"
+    ]
+  },
+  "blockers": {
+    "B-UFS-STARTSEARCHMODE-COMMAND": {
+      "status": "resolved",
+      "confidence": "high",
+      "summary": "BCS_ChobiCommand_StartSearchMode (impl 0x144d74b00, vtable slot +0x2a0 of 0x14788efc0) resolves the world via 0x144d56740(world getter jmp 0x144d616a0), fetches the BCS_SearchModeSubsystem weak pointer via 0x144d56dc0 (weak-ptr at world+0x1e8), then calls BCS_SearchModeSubsystem::Start (0x144e200f0) with edx=byte[cmd+0x98] (Win) and r8d=byte[cmd+0x99] (EventScene). No argument swap.",
+      "command_class": {
+        "name": "BCS_ChobiCommand_StartSearchMode",
+        "name_string_va": "0x14788f2b0",
+        "name_encoding": "utf-16le",
+        "super_type_from_schema": "BCS_ChobiCommand",
+        "properties_from_schema": [
+          {
+            "index": 0,
+            "name": "Win",
+            "type": "BoolProperty",
+            "offset": "0x98"
+          },
+          {
+            "index": 1,
+            "name": "EventScene",
+            "type": "BoolProperty",
+            "offset": "0x99"
+          }
+        ],
+        "vtable_va": "0x14788efc0",
+        "vtable_slot": "0x2a0",
+        "vtable_slot_va": "0x14788f260",
+        "vtable_slot_value": "0x144d74b00",
+        "impl": {
+          "va": "0x144d74b00",
+          "pdata_begin": "0x144d74b00",
+          "pdata_end": "0x144d74b47",
+          "size_bytes": 71,
+          "pdata_chunks": [
+            {
+              "begin": "0x144d74b00",
+              "end": "0x144d74b47"
+            }
+          ],
+          "instruction_count": 20,
+          "first16_hex": "40534883ec20488bd9e8321cfeff4885",
+          "prefix32_sha256": "1b6c4e2584fff12c794d6bfd3ba9ccef8eb5e7c8a08a708d164c4999c4796232",
+          "instructions": [
+            "0x144d74b00 push rbx",
+            "0x144d74b02 sub rsp, 0x20",
+            "0x144d74b06 mov rbx, rcx",
+            "0x144d74b09 call 0x144d56740 ; ->0x144d56740",
+            "0x144d74b0e test rax, rax",
+            "0x144d74b11 je 0x144d74b3f",
+            "0x144d74b13 mov rcx, rbx",
+            "0x144d74b16 call 0x144d56740 ; ->0x144d56740",
+            "0x144d74b1b mov rcx, rax",
+            "0x144d74b1e call 0x144d56dc0 ; ->0x144d56dc0",
+            "0x144d74b23 test rax, rax",
+            "0x144d74b26 je 0x144d74b3f",
+            "0x144d74b28 movzx r8d, byte ptr [rbx + 0x99]",
+            "0x144d74b30 mov rcx, rax",
+            "0x144d74b33 movzx edx, byte ptr [rbx + 0x98]",
+            "0x144d74b3a call 0x144e200f0 ; ->0x144e200f0",
+            "0x144d74b3f xor al, al",
+            "0x144d74b41 add rsp, 0x20",
+            "0x144d74b45 pop rbx",
+            "0x144d74b46 ret"
+          ]
+        },
+        "constructor": {
+          "va": "0x144d74ad0",
+          "pdata_begin": "0x144d74ad0",
+          "pdata_end": "0x144d74afa",
+          "size_bytes": 42,
+          "pdata_chunks": [
+            {
+              "begin": "0x144d74ad0",
+              "end": "0x144d74afa"
+            }
+          ],
+          "instruction_count": 11,
+          "first16_hex": "40534883ec20488bd9e85218feff488d",
+          "prefix32_sha256": "f1e46ff3ff148690ec42e7b0cf8914ae2c358490144103d1a16600347524ddf7",
+          "instructions": [
+            "0x144d74ad0 push rbx",
+            "0x144d74ad2 sub rsp, 0x20",
+            "0x144d74ad6 mov rbx, rcx",
+            "0x144d74ad9 call 0x144d56330 ; ->0x144d56330",
+            "0x144d74ade lea rax, [rip + 0x2b1a4db] ; ->0x14788efc0",
+            "0x144d74ae5 mov word ptr [rbx + 0x98], 1",
+            "0x144d74aee mov qword ptr [rbx], rax",
+            "0x144d74af1 mov rax, rbx",
+            "0x144d74af4 add rsp, 0x20",
+            "0x144d74af8 pop rbx",
+            "0x144d74af9 ret"
+          ],
+          "default_word_at_0x98": "0x0001",
+          "defaults": {
+            "Win": true,
+            "EventScene": false
+          },
+          "note": "mov word ptr [rbx+0x98], 1 writes byte 0x98=0x01 (Win=true) and byte 0x99=0x00 (EventScene=false). The UFunction Execute thunk 0x144d2a550 confirms two bool parameters (edx, r8d)."
+        },
+        "registration": {
+          "function": {
+            "va": "0x144cde530",
+            "pdata_begin": "0x144cde530",
+            "pdata_end": "0x144cde60d",
+            "size_bytes": 221,
+            "pdata_chunks": [
+              {
+                "begin": "0x144cde530",
+                "end": "0x144cde60d"
+              }
+            ],
+            "instruction_count": 42,
+            "first16_hex": "4c8bdc4883ec7884c90f85a300000048",
+            "prefix32_sha256": "27a23699ed398221553844983700d297899e8838273582cfd56e7864464a15ea",
+            "instructions": [
+              "0x144cde530 mov r11, rsp",
+              "0x144cde533 sub rsp, 0x78",
+              "0x144cde537 test cl, cl",
+              "0x144cde539 jne 0x144cde5e2",
+              "0x144cde53f mov rax, qword ptr [rip + 0x3e1d81a] ; ->0x148afbd60",
+              "0x144cde546 test rax, rax",
+              "0x144cde549 jne 0x144cde608",
+              "0x144cde54f lea rax, [rip - 0x3b95726] ; ->0x141148e30",
+              "0x144cde556 xor r9d, r9d",
+              "0x144cde559 mov qword ptr [r11 + 0x10], rax",
+              "0x144cde55d lea r8, [rip + 0x3e1d7fc] ; ->0x148afbd60",
+              "0x144cde564 lea rax, [rip - 0x393dd0b] ; ->0x1413a0860",
+              "0x144cde56b mov qword ptr [r11 - 0x10], rax",
+              "0x144cde56f lea rdx, [rip + 0x2bb0d3a] ; ->0x14788f2b0",
+              "0x144cde576 lea rax, [rip - 0x11ecd] ; ->0x144ccc6b0",
+              "0x144cde57d mov qword ptr [r11 - 0x18], rax",
+              "0x144cde581 lea rcx, [rip + 0x2b67338] ; ->0x1478458c0",
+              "0x144cde588 lea rax, [r11 + 0x10]",
+              "0x144cde58c mov qword ptr [r11 - 0x20], rax",
+              "0x144cde590 lea rax, [rip - 0x85fd47] ; ->0x14447e850",
+              "0x144cde597 mov qword ptr [r11 - 0x28], rax",
+              "0x144cde59b lea rax, [rip + 0x348e] ; ->0x144ce1a30",
+              "0x144cde5a2 mov qword ptr [r11 - 0x30], rax",
+              "0x144cde5a6 lea rax, [rip + 0x1c76b1b] ; ->0x1469550c8",
+              "0x144cde5ad mov qword ptr [r11 - 0x38], rax",
+              "0x144cde5b1 mov qword ptr [r11 - 0x40], 0",
+              "0x144cde5b9 mov dword ptr [rsp + 0x30], 0x10000000",
+              "0x144cde5c1 mov dword ptr [rsp + 0x28], 8",
+              "0x144cde5c9 mov dword ptr [rsp + 0x20], 0xa0",
+              "0x144cde5d1 call 0x1413ec640 ; ->0x1413ec640",
+              "0x144cde5d6 mov rax, qword ptr [rip + 0x3e1d783] ; ->0x148afbd60",
+              "0x144cde5dd add rsp, 0x78",
+              "0x144cde5e1 ret",
+              "0x144cde5e2 mov rax, qword ptr [rip + 0x3e1d77f] ; ->0x148afbd68",
+              "0x144cde5e9 test rax, rax",
+              "0x144cde5ec jne 0x144cde608",
+              "0x144cde5ee lea rdx, [rip + 0x2ba6e5b] ; ->0x147885450",
+              "0x144cde5f5 lea rcx, [rip + 0x3e1d76c] ; ->0x148afbd68",
+              "0x144cde5fc call 0x1414edc40 ; ->0x1414edc40",
+              "0x144cde601 mov rax, qword ptr [rip + 0x3e1d760] ; ->0x148afbd68",
+              "0x144cde608 add rsp, 0x78",
+              "0x144cde60c ret"
+            ]
+          },
+          "name_lea_at": "0x144cde56f",
+          "ctor_thunk": "0x144ce1a30",
+          "register_call": "0x1413ec640",
+          "package_string": "/Script/Bacchus",
+          "module_string": "Engine"
+        },
+        "ctor_thunk_instructions": [
+          "0x144ce1a30 mov rcx, qword ptr [rcx]",
+          "0x144ce1a33 test rcx, rcx",
+          "0x144ce1a36 jne 0x144d74ad0",
+          "0x144ce1a3c ret"
+        ],
+        "helpers": {
+          "world_getter": {
+            "va": "0x144d56740",
+            "instructions": [
+              "0x144d56740 jmp 0x144d616a0 ; ->0x144d616a0"
+            ]
+          },
+          "subsystem_weakptr_getter": {
+            "va": "0x144d56dc0",
+            "instructions": [
+              "0x144d56dc0 add rcx, 0x1e8",
+              "0x144d56dc7 jmp 0x141504aa0 ; ->0x141504aa0"
+            ]
+          }
+        },
+        "mapping": {
+          "arg1_edx": {
+            "property": "Win",
+            "source": "cmd+0x98",
+            "load_va": "0x144d74b33",
+            "instruction": "movzx edx, byte ptr [rbx + 0x98]"
+          },
+          "arg2_r8d": {
+            "property": "EventScene",
+            "source": "cmd+0x99",
+            "load_va": "0x144d74b28",
+            "instruction": "movzx r8d, byte ptr [rbx + 0x99]"
+          },
+          "this_rcx": {
+            "source": "0x144d56dc0(0x144d56740(cmd))",
+            "description": "BCS_SearchModeSubsystem weak-pointer getter at world+0x1e8"
+          },
+          "target": {
+            "va": "0x144e200f0",
+            "symbol": "BCS_SearchModeSubsystem::Start",
+            "call_va": "0x144d74b3a"
+          }
+        }
+      },
+      "searchmode_subsystem_start": {
+        "va": "0x144e200f0",
+        "pdata_begin": "0x144e200f0",
+        "pdata_end": "0x144e20403",
+        "size_bytes": 787,
+        "pdata_chunks": [
+          {
+            "begin": "0x144e200f0",
+            "end": "0x144e20307"
+          },
+          {
+            "begin": "0x144e20307",
+            "end": "0x144e203b7"
+          },
+          {
+            "begin": "0x144e203b7",
+            "end": "0x144e20403"
+          }
+        ],
+        "instruction_count": 200,
+        "first16_hex": "4053565741574883ec3880b9f1010000",
+        "prefix32_sha256": "09b2e9e13178f1584e619ee4e7a45de36921ba85e6237993a9aa0e3082b57677",
+        "instructions": [
+          "0x144e200f0 push rbx",
+          "0x144e200f2 push rsi",
+          "0x144e200f3 push rdi",
+          "0x144e200f4 push r15",
+          "0x144e200f6 sub rsp, 0x38",
+          "0x144e200fa cmp byte ptr [rcx + 0x1f1], 0",
+          "0x144e20101 movzx ebx, r8b",
+          "0x144e20105 movzx esi, dl",
+          "0x144e20108 mov rdi, rcx",
+          "0x144e2010b jne 0x144e203ec",
+          "0x144e20111 mov byte ptr [rcx + 0x1f0], 0",
+          "0x144e20118 test bl, bl",
+          "0x144e2011a jne 0x144e203ec",
+          "0x144e20120 call 0x144e1a2a0 ; ->0x144e1a2a0",
+          "0x144e20125 test rax, rax",
+          "0x144e20128 je 0x144e203ec",
+          "0x144e2012e mov byte ptr [rax + 0x41c], bl",
+          "0x144e20134 mov byte ptr [rdi + 0xc8], bl",
+          "0x144e2013a cmp byte ptr [rdi + 0x1f1], 0",
+          "0x144e20141 mov r15d, 1",
+          "0x144e20147 mov byte ptr [rdi + 0x70], sil",
+          "0x144e2014b jne 0x144e201be",
+          "0x144e2014d mov rcx, rdi",
+          "0x144e20150 call 0x142f07690 ; ->0x142f07690",
+          "0x144e20155 test rax, rax",
+          "0x144e20158 je 0x144e201be",
+          "0x144e2015a mov rcx, rdi",
+          "0x144e2015d call 0x142f07690 ; ->0x142f07690",
+          "0x144e20162 mov rcx, qword ptr [rax + 0x228]",
+          "0x144e20169 test rcx, rcx",
+          "0x144e2016c je 0x144e201be",
+          "0x144e2016e call 0x144de9ec0 ; ->0x144de9ec0",
+          "0x144e20173 mov rbx, rax",
+          "0x144e20176 test rax, rax",
+          "0x144e20179 je 0x144e201be",
+          "0x144e2017b lea rdx, [rip + 0x2b1cd46] ; ->0x14793cec8",
+          "0x144e20182 lea rcx, [rsp + 0x60]",
+          "0x144e20187 call 0x141304720 ; ->0x141304720",
+          "0x144e2018c mov r8d, r15d",
+          "0x144e2018f mov rcx, rbx",
+          "0x144e20192 mov rdx, qword ptr [rax]",
+          "0x144e20195 call 0x144dd9de0 ; ->0x144dd9de0",
+          "0x144e2019a test sil, sil",
+          "0x144e2019d jne 0x144e201be",
+          "0x144e2019f lea rdx, [rip + 0x2b1cd42] ; ->0x14793cee8",
+          "0x144e201a6 lea rcx, [rsp + 0x60]",
+          "0x144e201ab call 0x141304720 ; ->0x141304720",
+          "0x144e201b0 mov r8d, r15d",
+          "0x144e201b3 mov rcx, rbx",
+          "0x144e201b6 mov rdx, qword ptr [rax]",
+          "0x144e201b9 call 0x144dd9de0 ; ->0x144dd9de0",
+          "0x144e201be mov rcx, rdi",
+          "0x144e201c1 call 0x142f07690 ; ->0x142f07690",
+          "0x144e201c6 mov rcx, rax",
+          "0x144e201c9 call 0x144d49b10 ; ->0x144d49b10",
+          "0x144e201ce test rax, rax",
+          "0x144e201d1 je 0x144e203d6",
+          "0x144e201d7 mov rbx, qword ptr [rax + 0xb0]",
+          "0x144e201de movzx eax, byte ptr [rip + 0x3af87db] ; ->0x1489189c0",
+          "0x144e201e5 test al, al",
+          "0x144e201e7 je 0x144e20215",
+          "0x144e201e9 test rbx, rbx",
+          "0x144e201ec je 0x144e201fd",
+          "0x144e201ee mov rcx, rbx",
+          "0x144e201f1 call 0x14141a2a0 ; ->0x14141a2a0",
+          "0x144e201f6 movzx eax, byte ptr [rip + 0x3af87c3] ; ->0x1489189c0",
+          "0x144e201fd test al, al",
+          "0x144e201ff je 0x144e20215",
+          "0x144e20201 test rbx, rbx",
+          "0x144e20204 je 0x144e20215",
+          "0x144e20206 mov rcx, rbx",
+          "0x144e20209 call 0x14141a2a0 ; ->0x14141a2a0",
+          "0x144e2020e movzx eax, byte ptr [rip + 0x3af87ab] ; ->0x1489189c0",
+          "0x144e20215 xor ecx, ecx",
+          "0x144e20217 mov qword ptr [rsp + 0x78], rbx",
+          "0x144e2021c mov qword ptr [rsp + 0x60], rcx",
+          "0x144e20221 test al, al",
+          "0x144e20223 je 0x144e20232",
+          "0x144e20225 test rbx, rbx",
+          "0x144e20228 je 0x144e20232",
+          "0x144e2022a mov rcx, rbx",
+          "0x144e2022d call 0x14141a2a0 ; ->0x14141a2a0",
+          "0x144e20232 lea rdx, [rsp + 0x78]",
+          "0x144e20237 lea rcx, [rsp + 0x60]",
+          "0x144e2023c call 0x141502df0 ; ->0x141502df0",
+          "0x144e20241 cmp byte ptr [rdi + 0x70], 0",
+          "0x144e20245 mov rax, qword ptr [rsp + 0x60]",
+          "0x144e2024a mov qword ptr [rdi + 0x68], rax",
+          "0x144e2024e jne 0x144e20293",
+          "0x144e20250 cmp byte ptr [rdi + 0x1f0], 0",
+          "0x144e20257 jne 0x144e20293",
+          "0x144e20259 lea rcx, [rdi + 0x68]",
+          "0x144e2025d call 0x141505fd0 ; ->0x141505fd0",
+          "0x144e20262 test al, al",
+          "0x144e20264 je 0x144e20293",
+          "0x144e20266 lea rcx, [rdi + 0x68]",
+          "0x144e2026a call 0x141504aa0 ; ->0x141504aa0",
+          "0x144e2026f cmp qword ptr [rax + 0x340], 0",
+          "0x144e20277 je 0x144e20293",
+          "0x144e20279 lea rcx, [rdi + 0x68]",
+          "0x144e2027d call 0x141504aa0 ; ->0x141504aa0",
+          "0x144e20282 xor r8d, r8d",
+          "0x144e20285 xor edx, edx",
+          "0x144e20287 mov rcx, qword ptr [rax + 0x340]",
+          "0x144e2028e call 0x144dab010 ; ->0x144dab010",
+          "0x144e20293 mov rcx, rdi",
+          "0x144e20296 call 0x144e20da0 ; ->0x144e20da0",
+          "0x144e2029b lea rcx, [rdi + 0x68]",
+          "0x144e2029f call 0x141505fd0 ; ->0x141505fd0",
+          "0x144e202a4 test al, al",
+          "0x144e202a6 je 0x144e203d6",
+          "0x144e202ac lea rcx, [rdi + 0x68]",
+          "0x144e202b0 call 0x141504aa0 ; ->0x141504aa0",
+          "0x144e202b5 mov rbx, qword ptr [rax + 0x340]",
+          "0x144e202bc movzx eax, byte ptr [rip + 0x3af86fd] ; ->0x1489189c0",
+          "0x144e202c3 test al, al",
+          "0x144e202c5 je 0x144e202df",
+          "0x144e202c7 test rbx, rbx",
+          "0x144e202ca je 0x144e203d6",
+          "0x144e202d0 mov rcx, rbx",
+          "0x144e202d3 call 0x14141a2a0 ; ->0x14141a2a0",
+          "0x144e202d8 movzx eax, byte ptr [rip + 0x3af86e1] ; ->0x1489189c0",
+          "0x144e202df test rbx, rbx",
+          "0x144e202e2 je 0x144e203d6",
+          "0x144e202e8 test al, al",
+          "0x144e202ea je 0x144e202f4",
+          "0x144e202ec mov rcx, rbx",
+          "0x144e202ef call 0x14141a2a0 ; ->0x14141a2a0",
+          "0x144e202f4 add rbx, 0xd0",
+          "0x144e202fb mov esi, dword ptr [rbx + 8]",
+          "0x144e202fe sub esi, r15d",
+          "0x144e20301 js 0x144e203b7",
+          "0x144e20307 mov qword ptr [rsp + 0x68], rbp",
+          "0x144e2030c mov qword ptr [rsp + 0x30], r14",
+          "0x144e20311 movsxd r14, esi",
+          "0x144e20314 shl r14, 4",
+          "0x144e20318 nop dword ptr [rax + rax]",
+          "0x144e20320 mov rbp, qword ptr [rbx]",
+          "0x144e20323 add rbp, r14",
+          "0x144e20326 mov rcx, rbp",
+          "0x144e20329 call 0x141504aa0 ; ->0x141504aa0",
+          "0x144e2032e cmp rdi, rax",
+          "0x144e20331 je 0x144e2034b",
+          "0x144e20333 cmp qword ptr [rbp + 8], 0",
+          "0x144e20338 je 0x144e2034b",
+          "0x144e2033a movzx edx, r15b",
+          "0x144e2033e mov rcx, rbp",
+          "0x144e20341 call 0x141504b00 ; ->0x141504b00",
+          "0x144e20346 test rax, rax",
+          "0x144e20349 jne 0x144e203a0",
+          "0x144e2034b mov edx, dword ptr [rbx + 8]",
+          "0x144e2034e mov ecx, esi",
+          "0x144e20350 mov r9, qword ptr [rbx]",
+          "0x144e20353 not ecx",
+          "0x144e20355 add ecx, edx",
+          "0x144e20357 cmp ecx, r15d",
+          "0x144e2035a cmovg ecx, r15d",
+          "0x144e2035e test ecx, ecx",
+          "0x144e20360 je 0x144e2037e",
+          "0x144e20362 sub edx, ecx",
+          "0x144e20364 movsxd r8, ecx",
+          "0x144e20367 movsxd rdx, edx",
+          "0x144e2036a lea rcx, [r14 + r9]",
+          "0x144e2036e shl rdx, 4",
+          "0x144e20372 add rdx, r9",
+          "0x144e20375 shl r8, 4",
+          "0x144e20379 call 0x1467d653b ; ->0x1467d653b",
+          "0x144e2037e dec dword ptr [rbx + 8]",
+          "0x144e20381 lea rax, [rbx + 0xc]",
+          "0x144e20385 mov r9d, dword ptr [rbx + 8]",
+          "0x144e20389 mov r8, rbx",
+          "0x144e2038c mov edx, 4",
+          "0x144e20391 mov qword ptr [rsp + 0x20], rax",
+          "0x144e20396 mov ecx, 0x10",
+          "0x144e2039b call 0x14113fd70 ; ->0x14113fd70",
+          "0x144e203a0 sub r14, 0x10",
+          "0x144e203a4 sub esi, r15d",
+          "0x144e203a7 jns 0x144e20320",
+          "0x144e203ad mov r14, qword ptr [rsp + 0x30]",
+          "0x144e203b2 mov rbp, qword ptr [rsp + 0x68]",
+          "0x144e203b7 lea rdx, [rip + 0x2b1ca42] ; ->0x14793ce00",
+          "0x144e203be lea rcx, [rsp + 0x60]",
+          "0x144e203c3 call 0x141304350 ; ->0x141304350",
+          "0x144e203c8 mov rdx, rdi",
+          "0x144e203cb mov rcx, rbx",
+          "0x144e203ce mov r8, qword ptr [rax]",
+          "0x144e203d1 call 0x144c9b3c0 ; ->0x144c9b3c0",
+          "0x144e203d6 mov rax, qword ptr [rdi]",
+          "0x144e203d9 mov rcx, rdi",
+          "0x144e203dc add rsp, 0x38",
+          "0x144e203e0 pop r15",
+          "0x144e203e2 pop rdi",
+          "0x144e203e3 pop rsi",
+          "0x144e203e4 pop rbx",
+          "0x144e203e5 jmp qword ptr [rax + 0x2f0]",
+          "0x144e203ec mov byte ptr [rdi + 0xc8], bl",
+          "0x144e203f2 test bl, bl",
+          "0x144e203f4 je 0x144e2013a",
+          "0x144e203fa mov dword ptr [rdi + 0x78], 1",
+          "0x144e20401 jmp 0x144e203d6 ; ->0x144e203d6"
+        ],
+        "parameter_writes": {
+          "arg2_to_0x41c": "0x144e2012e mov byte ptr [rax + 0x41c], bl",
+          "arg2_to_0xc8": "0x144e20134 mov byte ptr [rdi + 0xc8], bl",
+          "arg1_to_0x70": "0x144e20147 mov byte ptr [rdi + 0x70], sil"
+        },
+        "guard": {
+          "already_active_0x1f1": "0x144e200fa cmp byte ptr [rcx + 0x1f1], 0",
+          "arg2_nonzero_branch": "0x144e20118 test bl, bl ; 0x144e2011a jne 0x144e203ec"
+        },
+        "tags": {
+          "SEARCH_COUNT": {
+            "va": "0x14793cec8",
+            "encoding": "utf-16le",
+            "lea_va": "0x144e2017b",
+            "consumer_call": "0x144dd9de0"
+          },
+          "TOILET_SEARCH": {
+            "va": "0x14793cee8",
+            "encoding": "utf-16le",
+            "lea_va": "0x144e2019f",
+            "consumer_call": "0x144dd9de0"
+          },
+          "OnUpdateAlcohol": {
+            "va": "0x14793ce00",
+            "encoding": "ascii",
+            "lea_va": "0x144e203b7",
+            "consumer_call": "0x144c9b3c0"
+          }
+        },
+        "tail": {
+          "call_0x144e20da0": "0x144e20296",
+          "virtual_tail_jmp": "0x144e203e5 jmp qword ptr [rax + 0x2f0]",
+          "early_exit_va": "0x144e203ec"
+        },
+        "direct_call_xrefs": [
+          {
+            "call_site": "0x144d2a60a",
+            "container_function_va": "0x144d2a550"
+          },
+          {
+            "call_site": "0x144d74b3a",
+            "container_function_va": "0x144d74b00"
+          },
+          {
+            "call_site": "0x144e1e302",
+            "container_function_va": "0x144e1e040"
+          }
+        ],
+        "ufunction_thunk_0x144d2a550": {
+          "va": "0x144d2a550",
+          "pdata_begin": "0x144d2a550",
+          "pdata_end": "0x144d2a61c",
+          "size_bytes": 204,
+          "pdata_chunks": [
+            {
+              "begin": "0x144d2a550",
+              "end": "0x144d2a61c"
+            }
+          ],
+          "instruction_count": 54,
+          "first16_hex": "48895c24085556574883ec2033ff488b",
+          "prefix32_sha256": "002e54a1059433d7ac1aa0c030fd9f5dd95eae104abb387793efd1cfc7dd6967",
+          "instructions": [
+            "0x144d2a550 mov qword ptr [rsp + 8], rbx",
+            "0x144d2a555 push rbp",
+            "0x144d2a556 push rsi",
+            "0x144d2a557 push rdi",
+            "0x144d2a558 sub rsp, 0x20",
+            "0x144d2a55c xor edi, edi",
+            "0x144d2a55e mov rbx, rdx",
+            "0x144d2a561 mov dword ptr [rsp + 0x48], edi",
+            "0x144d2a565 mov rbp, rcx",
+            "0x144d2a568 call 0x14149d6d0 ; ->0x14149d6d0",
+            "0x144d2a56d mov rcx, rbx",
+            "0x144d2a570 cmp qword ptr [rbx + 0x20], rdi",
+            "0x144d2a574 je 0x144d2a586",
+            "0x144d2a576 mov rdx, qword ptr [rbx + 0x18]",
+            "0x144d2a57a lea r8, [rsp + 0x48]",
+            "0x144d2a57f call 0x1414d5550 ; ->0x1414d5550",
+            "0x144d2a584 jmp 0x144d2a5a2 ; ->0x144d2a5a2",
+            "0x144d2a586 mov r8, qword ptr [rbx + 0x88]",
+            "0x144d2a58d lea rdx, [rsp + 0x48]",
+            "0x144d2a592 mov rax, qword ptr [r8 + 0x18]",
+            "0x144d2a596 mov qword ptr [rbx + 0x88], rax",
+            "0x144d2a59d call 0x1414d5580 ; ->0x1414d5580",
+            "0x144d2a5a2 cmp dword ptr [rsp + 0x48], edi",
+            "0x144d2a5a6 mov dword ptr [rsp + 0x58], edi",
+            "0x144d2a5aa setne sil",
+            "0x144d2a5ae call 0x14149d6d0 ; ->0x14149d6d0",
+            "0x144d2a5b3 mov rcx, rbx",
+            "0x144d2a5b6 cmp qword ptr [rbx + 0x20], rdi",
+            "0x144d2a5ba je 0x144d2a5cc",
+            "0x144d2a5bc mov rdx, qword ptr [rbx + 0x18]",
+            "0x144d2a5c0 lea r8, [rsp + 0x58]",
+            "0x144d2a5c5 call 0x1414d5550 ; ->0x1414d5550",
+            "0x144d2a5ca jmp 0x144d2a5e8 ; ->0x144d2a5e8",
+            "0x144d2a5cc mov r8, qword ptr [rbx + 0x88]",
+            "0x144d2a5d3 lea rdx, [rsp + 0x58]",
+            "0x144d2a5d8 mov rax, qword ptr [r8 + 0x18]",
+            "0x144d2a5dc mov qword ptr [rbx + 0x88], rax",
+            "0x144d2a5e3 call 0x1414d5580 ; ->0x1414d5580",
+            "0x144d2a5e8 mov rax, qword ptr [rbx + 0x20]",
+            "0x144d2a5ec movzx edx, sil",
+            "0x144d2a5f0 test rax, rax",
+            "0x144d2a5f3 mov rcx, rbp",
+            "0x144d2a5f6 setne dil",
+            "0x144d2a5fa add rdi, rax",
+            "0x144d2a5fd cmp dword ptr [rsp + 0x58], 0",
+            "0x144d2a602 mov qword ptr [rbx + 0x20], rdi",
+            "0x144d2a606 setne r8b",
+            "0x144d2a60a call 0x144e200f0 ; ->0x144e200f0",
+            "0x144d2a60f mov rbx, qword ptr [rsp + 0x40]",
+            "0x144d2a614 add rsp, 0x20",
+            "0x144d2a618 pop rdi",
+            "0x144d2a619 pop rsi",
+            "0x144d2a61a pop rbp",
+            "0x144d2a61b ret"
+          ],
+          "key_instructions": [
+            "0x144d2a5ec movzx edx, sil",
+            "0x144d2a606 setne r8b",
+            "0x144d2a60a call 0x144e200f0"
+          ]
+        }
+      },
+      "decoded_event_script_instances": [
+        {
+          "asset": "Battle/CS_Battle_Lose",
+          "export_index": 24,
+          "name": "BCS_ChobiCommand_StartSearchMode_1",
+          "properties": {
+            "Win": false
+          }
+        },
+        {
+          "asset": "Battle/CS_Battle_Win",
+          "export_index": 70,
+          "name": "BCS_ChobiCommand_StartSearchMode_1",
+          "properties": {}
+        },
+        {
+          "asset": "Battle/CS_Battle_Win",
+          "export_index": 71,
+          "name": "BCS_ChobiCommand_StartSearchMode_4",
+          "properties": {}
+        },
+        {
+          "asset": "Battle/CS_Battle_Win",
+          "export_index": 72,
+          "name": "BCS_ChobiCommand_StartSearchMode_5",
+          "properties": {}
+        },
+        {
+          "asset": "Event/EVENT_000/CS_EVENT_000_00",
+          "export_index": 29,
+          "name": "BCS_ChobiCommand_StartSearchMode_3",
+          "properties": {
+            "EventScene": true
+          }
+        },
+        {
+          "asset": "Event/EVENT_010/CS_EVENT_010_00",
+          "export_index": 28,
+          "name": "BCS_ChobiCommand_StartSearchMode_1",
+          "properties": {}
+        }
+      ],
+      "interpretation": [
+        "Win -> Start arg1 (SECOND bool parameter is EventScene -> arg2).",
+        "Default command object: Win=true, EventScene=false; script instances override as needed.",
+        "Observed uses: CS_Battle_Lose Win=false; CS_EVENT_000_00 EventScene=true; CS_Battle_Win 3x and CS_EVENT_010_00 with defaults (Win=true, EventScene=false)."
+      ]
+    },
+    "B-Q3-EXTERNAL-CALLERS": {
+      "status": "resolved",
+      "confidence": "high",
+      "answer": "NextStateAbilityClass is a BCS_MainGameStateAbility ClassProperty at byte offset 0x490 (reflection record 0x1478d2dd0 -> name 'NextStateAbilityClass' at 0x1478d3960, offset field at record+0x32 = 0x490; neighbours StateName=0x480, TransitionInputLockSeconds=0x498). TransitionToNextState (0x144e03940) loads [rbx+0x490] directly from the current ability instance, stores the class pointer in the constructed context at struct+0xc8 ([rbp+0x6f]) and passes a pointer to it (r8) into shared helper 0x144d38f20. There is no central runtime transition table: per-state CDOs carry the ClassProperty value (e.g. CustomDeck CDO -> GA_MainGameState_1stCheers_C), and the full 3672-package IoStore scan finds zero external imports of CoinFlip/CustomDeck/ReduceAlcohol; the only external link to 1stCheers is CustomDeck's CDO class import (2 raw PackageImport entries) plus DA_LevelLook_L4 MosaicOffStates soft-path NameMap strings.",
+      "property_layout": {
+        "class": "BCS_MainGameStateAbility",
+        "lookup_mapping": "tools/gameplay/state_probe --dump-mappings BCS_MainGameStateAbility",
+        "table_va": "0x1478d3300",
+        "records": [
+          {
+            "slot_va": "0x1478d3300",
+            "record_va": "0x1478d2d70",
+            "name_va": "0x146c2b148",
+            "name": "StateName",
+            "field_0x32_u16": "0x480",
+            "field_0x34_u32": "0x0",
+            "offset": "0x480",
+            "kind": "reflected-property"
+          },
+          {
+            "slot_va": "0x1478d3308",
+            "record_va": "0x1478d2dd0",
+            "name_va": "0x1478d3960",
+            "name": "NextStateAbilityClass",
+            "field_0x32_u16": "0x490",
+            "field_0x34_u32": "0x0",
+            "offset": "0x490",
+            "kind": "reflected-property"
+          },
+          {
+            "slot_va": "0x1478d3310",
+            "record_va": "0x1478d2e60",
+            "name_va": "0x1478d3a00",
+            "name": "TransitionInputLockSeconds",
+            "field_0x32_u16": "0x498",
+            "field_0x34_u32": "0x0",
+            "offset": "0x498",
+            "kind": "reflected-property"
+          },
+          {
+            "slot_va": "0x1478d3318",
+            "record_va": "0x1478d2ee0",
+            "name_va": "0x1478d3aa8",
+            "name": "bBlocksGameMenu",
+            "field_0x32_u16": "0x1",
+            "field_0x34_u32": "0x4c8",
+            "offset": "0x4c8",
+            "kind": "BoolProperty"
+          },
+          {
+            "slot_va": "0x1478d3320",
+            "record_va": "0x1478d2f70",
+            "name_va": "0x146983d90",
+            "name": "UnderlyingType",
+            "field_0x32_u16": "0x0",
+            "field_0x34_u32": "0x0",
+            "offset": "0x0",
+            "kind": "reflected-property"
+          },
+          {
+            "slot_va": "0x1478d3328",
+            "record_va": "0x1478d2ff0",
+            "name_va": "0x1478d3b38",
+            "name": "StatusCheckPhase",
+            "field_0x32_u16": "0x49d",
+            "field_0x34_u32": "0x0",
+            "offset": "0x49d",
+            "kind": "reflected-property"
+          },
+          {
+            "slot_va": "0x1478d3330",
+            "record_va": "0x1478d3068",
+            "name_va": "0x1478d3ba8",
+            "name": "AchievementStatOnActivate",
+            "field_0x32_u16": "0x4a0",
+            "field_0x34_u32": "0x0",
+            "offset": "0x4a0",
+            "kind": "reflected-property"
+          },
+          {
+            "slot_va": "0x1478d3338",
+            "record_va": "0x1478d3200",
+            "name_va": "0x1478d3bd0",
+            "name": "bEndsFamSkillOnBegin",
+            "field_0x32_u16": "0x1",
+            "field_0x34_u32": "0x4c8",
+            "offset": "0x4c8",
+            "kind": "BoolProperty"
+          }
+        ],
+        "next_state_ability_class": {
+          "property": "NextStateAbilityClass",
+          "type": "ClassProperty",
+          "record_va": "0x1478d2dd0",
+          "name_va": "0x1478d3960",
+          "offset": "0x490",
+          "offset_field_va": "0x1478d2e02",
+          "offset_field_u16": "0x490"
+        }
+      },
+      "transition_to_next_state": {
+        "va": "0x144e03940",
+        "pdata_begin": "0x144e03940",
+        "pdata_end": "0x144e03a6b",
+        "size_bytes": 299,
+        "pdata_chunks": [
+          {
+            "begin": "0x144e03940",
+            "end": "0x144e03a6b"
+          }
+        ],
+        "instruction_count": 70,
+        "first16_hex": "48895c241848897c242055488d6c24a9",
+        "prefix32_sha256": "cb2ad41c91a64b86bdf7efa323a8c0a7682d02cdb15bfaa2e655de5ca86be254",
+        "instructions": [
+          "0x144e03940 mov qword ptr [rsp + 0x18], rbx",
+          "0x144e03945 mov qword ptr [rsp + 0x20], rdi",
+          "0x144e0394a push rbp",
+          "0x144e0394b lea rbp, [rsp - 0x57]",
+          "0x144e03950 sub rsp, 0xe0",
+          "0x144e03957 mov rbx, rcx",
+          "0x144e0395a call 0x14487bef0 ; ->0x14487bef0",
+          "0x144e0395f mov rdi, rax",
+          "0x144e03962 test rax, rax",
+          "0x144e03965 je 0x144e03a4a",
+          "0x144e0396b lea rcx, [rax + 0x10]",
+          "0x144e0396f call 0x141504aa0 ; ->0x141504aa0",
+          "0x144e03974 test rax, rax",
+          "0x144e03977 jne 0x144e0398b",
+          "0x144e03979 lea rcx, [rdi + 8]",
+          "0x144e0397d call 0x141504aa0 ; ->0x141504aa0",
+          "0x144e03982 test rax, rax",
+          "0x144e03985 je 0x144e03a4a",
+          "0x144e0398b mov rcx, rax",
+          "0x144e0398e call 0x1424009c0 ; ->0x1424009c0",
+          "0x144e03993 test rax, rax",
+          "0x144e03996 je 0x144e03a4a",
+          "0x144e0399c test byte ptr [rax + 0x18d], 8",
+          "0x144e039a3 jne 0x144e03a4a",
+          "0x144e039a9 mov rcx, qword ptr [rbx + 0x490]",
+          "0x144e039b0 lea rax, [rip + 0x28a15f9] ; ->0x1476a4fb0",
+          "0x144e039b7 xor edi, edi",
+          "0x144e039b9 mov qword ptr [rbp - 0x31], rax",
+          "0x144e039bd cmp byte ptr [rip + 0x3b14ffc], dil ; ->0x1489189c0",
+          "0x144e039c4 xorps xmm0, xmm0",
+          "0x144e039c7 xorps xmm1, xmm1",
+          "0x144e039ca mov qword ptr [rbp - 0x59], rdi",
+          "0x144e039ce movdqu xmmword ptr [rbp - 0x51], xmm0",
+          "0x144e039d3 mov qword ptr [rbp - 0x19], rdi",
+          "0x144e039d7 movdqu xmmword ptr [rbp - 0x41], xmm1",
+          "0x144e039dc mov qword ptr [rbp - 0x11], rdi",
+          "0x144e039e0 movdqu xmmword ptr [rbp - 0x29], xmm0",
+          "0x144e039e5 mov qword ptr [rbp - 9], rdi",
+          "0x144e039e9 mov qword ptr [rbp - 1], rdi",
+          "0x144e039ed mov qword ptr [rbp + 7], rdi",
+          "0x144e039f1 mov qword ptr [rbp + 0xf], rdi",
+          "0x144e039f5 mov qword ptr [rbp + 0x17], rdi",
+          "0x144e039f9 mov qword ptr [rbp + 0x1f], rdi",
+          "0x144e039fd mov dword ptr [rbp + 0x27], edi",
+          "0x144e03a00 mov byte ptr [rbp + 0x2f], dil",
+          "0x144e03a04 mov qword ptr [rbp + 0x47], rdi",
+          "0x144e03a08 mov dword ptr [rbp + 0x4f], edi",
+          "0x144e03a0b mov dword ptr [rbp + 0x53], 1",
+          "0x144e03a12 mov qword ptr [rbp + 0x6f], rcx",
+          "0x144e03a16 je 0x144e03a22",
+          "0x144e03a18 test rcx, rcx",
+          "0x144e03a1b je 0x144e03a22",
+          "0x144e03a1d call 0x14141a2a0 ; ->0x14141a2a0",
+          "0x144e03a22 mov rcx, rbx",
+          "0x144e03a25 call 0x14487b540 ; ->0x14487b540",
+          "0x144e03a2a lea r9, [rbp - 0x59]",
+          "0x144e03a2e mov dword ptr [rsp + 0x28], 0xffffffff",
+          "0x144e03a36 lea r8, [rbp + 0x6f]",
+          "0x144e03a3a mov dword ptr [rsp + 0x20], edi",
+          "0x144e03a3e mov rdx, rax",
+          "0x144e03a41 lea rcx, [rbp + 0x67]",
+          "0x144e03a45 call 0x144d38f20 ; ->0x144d38f20",
+          "0x144e03a4a mov rax, qword ptr [rbx]",
+          "0x144e03a4d mov rcx, rbx",
+          "0x144e03a50 lea r11, [rsp + 0xe0]",
+          "0x144e03a58 mov rbx, qword ptr [r11 + 0x20]",
+          "0x144e03a5c mov rdi, qword ptr [r11 + 0x28]",
+          "0x144e03a60 mov rsp, r11",
+          "0x144e03a63 pop rbp",
+          "0x144e03a64 jmp qword ptr [rax + 0x430]"
+        ],
+        "property_load": {
+          "va": "0x144e039a9",
+          "instruction": "mov rcx, qword ptr [rbx + 0x490]",
+          "meaning": "load BCS_MainGameStateAbility::NextStateAbilityClass from current ability instance"
+        },
+        "constructed_context": {
+          "struct_base": "rbp-0x59",
+          "vtable_offset_0x28": {
+            "va": "0x144e039b0",
+            "value": "0x1476a4fb0"
+          },
+          "dword_offset_0xac": {
+            "va": "0x144e03a0b",
+            "value": 1
+          },
+          "qword_offset_0xc8": {
+            "va": "0x144e03a12",
+            "meaning": "stores loaded [rbx+0x490] class pointer"
+          }
+        },
+        "resolver_call": {
+          "va": "0x144e03a45",
+          "target": "0x144d38f20",
+          "args": {
+            "rcx": "&out_int32 at [rbp+0x67]",
+            "rdx": "result of 0x14487b540(rbx)",
+            "r8": "&[rbx+0x490] at [rbp+0x6f]",
+            "r9": "&context at [rbp-0x59]",
+            "stack_0x20": "edi (0)",
+            "stack_0x28": "-1 (0xffffffff)"
+          }
+        },
+        "epilogue": "0x144e03a64 jmp qword ptr [rax + 0x430]"
+      },
+      "resolver_0x144d38f20": {
+        "va": "0x144d38f20",
+        "pdata_begin": "0x144d38f20",
+        "pdata_end": "0x144d39048",
+        "size_bytes": 296,
+        "pdata_chunks": [
+          {
+            "begin": "0x144d38f20",
+            "end": "0x144d38f77"
+          },
+          {
+            "begin": "0x144d38f77",
+            "end": "0x144d38fc0"
+          },
+          {
+            "begin": "0x144d38fc0",
+            "end": "0x144d39048"
+          }
+        ],
+        "instruction_count": 76,
+        "first16_hex": "40535657415641574881ec6001000048",
+        "prefix32_sha256": "781f39cae5a3e44c36ee334e06c7f2866431edd47cba08c4097b6ee8ab1dfd98",
+        "instructions": [
+          "0x144d38f20 push rbx",
+          "0x144d38f22 push rsi",
+          "0x144d38f23 push rdi",
+          "0x144d38f24 push r14",
+          "0x144d38f26 push r15",
+          "0x144d38f28 sub rsp, 0x160",
+          "0x144d38f2f mov rax, qword ptr [rip + 0x3ab5eca] ; ->0x1487eee00",
+          "0x144d38f36 xor rax, rsp",
+          "0x144d38f39 mov qword ptr [rsp + 0x150], rax",
+          "0x144d38f41 mov r14d, dword ptr [rsp + 0x1b0]",
+          "0x144d38f49 mov rdi, r9",
+          "0x144d38f4c mov r15d, dword ptr [rsp + 0x1b8]",
+          "0x144d38f54 mov rsi, rdx",
+          "0x144d38f57 mov rbx, rcx",
+          "0x144d38f5a test rdx, rdx",
+          "0x144d38f5d jne 0x144d38f6a",
+          "0x144d38f5f mov dword ptr [rcx], 0xffffffff",
+          "0x144d38f65 jmp 0x144d3901e ; ->0x144d3901e",
+          "0x144d38f6a cmp byte ptr [rip + 0x3bdfa4f], 0 ; ->0x1489189c0",
+          "0x144d38f71 mov rax, qword ptr [rdx]",
+          "0x144d38f74 mov rcx, qword ptr [r8]",
+          "0x144d38f77 mov qword ptr [rsp + 0x1a0], rbp",
+          "0x144d38f7f mov qword ptr [rsp + 0x30], rcx",
+          "0x144d38f84 mov rbp, qword ptr [rax + 0x790]",
+          "0x144d38f8b je 0x144d38f97",
+          "0x144d38f8d test rcx, rcx",
+          "0x144d38f90 je 0x144d38f97",
+          "0x144d38f92 call 0x14141a2a0 ; ->0x14141a2a0",
+          "0x144d38f97 mov r9d, r14d",
+          "0x144d38f9a mov dword ptr [rsp + 0x20], r15d",
+          "0x144d38f9f lea r8, [rsp + 0x30]",
+          "0x144d38fa4 mov rcx, rsi",
+          "0x144d38fa7 lea rdx, [rsp + 0x40]",
+          "0x144d38fac call rbp",
+          "0x144d38fae mov rax, qword ptr [rsp + 0x50]",
+          "0x144d38fb3 mov rbp, qword ptr [rsp + 0x1a0]",
+          "0x144d38fbb test rax, rax",
+          "0x144d38fbe je 0x144d3900e",
+          "0x144d38fc0 mov eax, dword ptr [rax + 0xc]",
+          "0x144d38fc3 cmp eax, dword ptr [rip + 0x3be2b3f] ; ->0x14891bb08",
+          "0x144d38fc9 jge 0x144d38fe9",
+          "0x144d38fcb mov ecx, eax",
+          "0x144d38fcd movzx eax, ax",
+          "0x144d38fd0 shr rcx, 0x10",
+          "0x144d38fd4 lea rdx, [rax + rax*2]",
+          "0x144d38fd8 mov rax, qword ptr [rip + 0x3be2b21] ; ->0x14891bb00",
+          "0x144d38fdf mov rcx, qword ptr [rax + rcx*8]",
+          "0x144d38fe3 lea rax, [rcx + rdx*8]",
+          "0x144d38fe7 jmp 0x144d38feb ; ->0x144d38feb",
+          "0x144d38fe9 xor eax, eax",
+          "0x144d38feb mov rax, qword ptr [rax]",
+          "0x144d38fee sar rax, 0x20",
+          "0x144d38ff2 test eax, 0x10200000",
+          "0x144d38ff7 jne 0x144d3900e",
+          "0x144d38ff9 mov r9, rdi",
+          "0x144d38ffc lea r8, [rsp + 0x40]",
+          "0x144d39001 mov rdx, rbx",
+          "0x144d39004 mov rcx, rsi",
+          "0x144d39007 call 0x1448dee70 ; ->0x1448dee70",
+          "0x144d3900c jmp 0x144d39014 ; ->0x144d39014",
+          "0x144d3900e mov dword ptr [rbx], 0xffffffff",
+          "0x144d39014 lea rcx, [rsp + 0x40]",
+          "0x144d39019 call 0x144863ab0 ; ->0x144863ab0",
+          "0x144d3901e mov rcx, rdi",
+          "0x144d39021 call 0x144863fd0 ; ->0x144863fd0",
+          "0x144d39026 mov rax, rbx",
+          "0x144d39029 mov rcx, qword ptr [rsp + 0x150]",
+          "0x144d39031 xor rcx, rsp",
+          "0x144d39034 call 0x1467ca450 ; ->0x1467ca450",
+          "0x144d39039 add rsp, 0x160",
+          "0x144d39040 pop r15",
+          "0x144d39042 pop r14",
+          "0x144d39044 pop rdi",
+          "0x144d39045 pop rsi",
+          "0x144d39046 pop rbx",
+          "0x144d39047 ret"
+        ],
+        "calling_convention": {
+          "rcx": "out_int32*",
+          "rdx": "object (ability/ASC-like target; null -> *out=-1)",
+          "r8": "pointer to a qword class/ability pointer (read via mov rcx,[r8] at 0x144d38f74)",
+          "r9": "constructed context struct pointer",
+          "stack_0x20": "int r14d (0 from TransitionToNextState)",
+          "stack_0x28": "int r15d (-1 from TransitionToNextState)"
+        },
+        "key_instructions": {
+          "guard_gc": "0x144d38f6a cmp byte ptr [rip + 0x3bdfa4f], 0 ; ->0x1489189c0",
+          "virtual_slot": "0x144d38f84 mov rbp, qword ptr [rax + 0x790] ; 0x144d38fac call rbp",
+          "result_validate": "0x144d38fc0 mov eax, dword ptr [rax + 0xc] ; 0x144d38ff2 test eax, 0x10200000",
+          "dispatch": "0x144d39007 call 0x1448dee70",
+          "cleanup": [
+            "0x144d39019 call 0x144863ab0",
+            "0x144d39021 call 0x144863fd0"
+          ],
+          "null_error": "0x144d38f5f mov dword ptr [rcx], 0xffffffff ; 0x144d3900e mov dword ptr [rbx], 0xffffffff"
+        },
+        "direct_call_xrefs": [
+          {
+            "call_site": "0x144ccec85",
+            "container_function_va": "0x144ccea50"
+          },
+          {
+            "call_site": "0x144e03a45",
+            "container_function_va": "0x144e03940"
+          }
+        ],
+        "vtable_note": {
+          "vtable_va": "0x1476a4fb0",
+          "slot_0x790": "0x14113caa0",
+          "identity": "unproven (slot target 0x14113caa0 is a stub `xor al,al; ret`; exact class identity of the context/vtable not required for the NextStateAbilityClass conclusion)"
+        }
+      },
+      "give_ability_name_table": {
+        "table_va": "0x1478521f0",
+        "entries": [
+          {
+            "slot_va": "0x1478521f0",
+            "name_va": "0x14783eaf0",
+            "name": "CancelFamSkillAbilities",
+            "func_va": "0x144ccd810"
+          },
+          {
+            "slot_va": "0x147852200",
+            "name_va": "0x14783f0b8",
+            "name": "GetMainGameDirectorAbilitySystem",
+            "func_va": "0x144cce4d0"
+          },
+          {
+            "slot_va": "0x147852210",
+            "name_va": "0x14783f748",
+            "name": "GiveAbilityAndActivateOnceOnDirector",
+            "func_va": "0x144cce810"
+          },
+          {
+            "slot_va": "0x147852220",
+            "name_va": "0x14783fbe0",
+            "name": "GiveAbilityAndActivateOnceWithEventData",
+            "func_va": "0x144ccea50"
+          }
+        ],
+        "selected": {
+          "name": "GiveAbilityAndActivateOnceWithEventData",
+          "func_va": "0x144ccea50"
+        }
+      },
+      "caller_0x144ccea50": {
+        "va": "0x144ccea50",
+        "pdata_begin": "0x144ccea50",
+        "pdata_end": "0x144cced28",
+        "size_bytes": 728,
+        "pdata_chunks": [
+          {
+            "begin": "0x144ccea50",
+            "end": "0x144cced28"
+          }
+        ],
+        "instruction_count": 169,
+        "first16_hex": "48895c2408488974242055574156488d",
+        "prefix32_sha256": "d45057e4673277ab0318dd3286a7dba305c93bf20df6b45d2cf7b7f22a1decbc",
+        "instructions": [
+          "0x144ccea50 mov qword ptr [rsp + 8], rbx",
+          "0x144ccea55 mov qword ptr [rsp + 0x20], rsi",
+          "0x144ccea5a push rbp",
+          "0x144ccea5b push rdi",
+          "0x144ccea5c push r14",
+          "0x144ccea5e lea rbp, [rsp - 0xc0]",
+          "0x144ccea66 sub rsp, 0x1c0",
+          "0x144ccea6d mov rax, qword ptr [rip + 0x3b2038c] ; ->0x1487eee00",
+          "0x144ccea74 xor rax, rsp",
+          "0x144ccea77 mov qword ptr [rbp + 0xb8], rax",
+          "0x144ccea7e xor edi, edi",
+          "0x144ccea80 mov r14, r8",
+          "0x144ccea83 mov qword ptr [rsp + 0x40], rdi",
+          "0x144ccea88 mov rbx, rdx",
+          "0x144ccea8b call 0x14149e3e0 ; ->0x14149e3e0",
+          "0x144ccea90 mov rcx, rbx",
+          "0x144ccea93 cmp qword ptr [rbx + 0x20], rdi",
+          "0x144ccea97 je 0x144cceaa9",
+          "0x144ccea99 mov rdx, qword ptr [rbx + 0x18]",
+          "0x144ccea9d lea r8, [rsp + 0x40]",
+          "0x144cceaa2 call 0x1414d5550 ; ->0x1414d5550",
+          "0x144cceaa7 jmp 0x144cceac5 ; ->0x144cceac5",
+          "0x144cceaa9 mov r8, qword ptr [rbx + 0x88]",
+          "0x144cceab0 lea rdx, [rsp + 0x40]",
+          "0x144cceab5 mov rax, qword ptr [r8 + 0x18]",
+          "0x144cceab9 mov qword ptr [rbx + 0x88], rax",
+          "0x144cceac0 call 0x1414d5580 ; ->0x1414d5580",
+          "0x144cceac5 mov qword ptr [rsp + 0x38], rdi",
+          "0x144cceaca call 0x14149e3e0 ; ->0x14149e3e0",
+          "0x144cceacf mov rcx, rbx",
+          "0x144ccead2 cmp qword ptr [rbx + 0x20], rdi",
+          "0x144ccead6 je 0x144cceae8",
+          "0x144ccead8 mov rdx, qword ptr [rbx + 0x18]",
+          "0x144cceadc lea r8, [rsp + 0x38]",
+          "0x144cceae1 call 0x1414d5550 ; ->0x1414d5550",
+          "0x144cceae6 jmp 0x144cceb04 ; ->0x144cceb04",
+          "0x144cceae8 mov r8, qword ptr [rbx + 0x88]",
+          "0x144cceaef lea rdx, [rsp + 0x38]",
+          "0x144cceaf4 mov rax, qword ptr [r8 + 0x18]",
+          "0x144cceaf8 mov qword ptr [rbx + 0x88], rax",
+          "0x144cceaff call 0x1414d5580 ; ->0x1414d5580",
+          "0x144cceb04 xorps xmm0, xmm0",
+          "0x144cceb07 mov qword ptr [rbp + 8], rdi",
+          "0x144cceb0b xorps xmm1, xmm1",
+          "0x144cceb0e mov qword ptr [rbp + 0x48], rdi",
+          "0x144cceb12 lea rax, [rip + 0x29d6497] ; ->0x1476a4fb0",
+          "0x144cceb19 mov qword ptr [rbp + 0x50], rdi",
+          "0x144cceb1d movdqu xmmword ptr [rbp + 0x10], xmm0",
+          "0x144cceb22 mov qword ptr [rbp + 0x30], rax",
+          "0x144cceb26 movdqu xmmword ptr [rbp + 0x20], xmm1",
+          "0x144cceb2b mov qword ptr [rbp + 0x58], rdi",
+          "0x144cceb2f movdqu xmmword ptr [rbp + 0x38], xmm0",
+          "0x144cceb34 mov qword ptr [rbp + 0x60], rdi",
+          "0x144cceb38 mov qword ptr [rbp + 0x68], rdi",
+          "0x144cceb3c mov qword ptr [rbp + 0x70], rdi",
+          "0x144cceb40 mov qword ptr [rbp + 0x78], rdi",
+          "0x144cceb44 mov qword ptr [rbp + 0x80], rdi",
+          "0x144cceb4b mov dword ptr [rbp + 0x88], edi",
+          "0x144cceb51 mov byte ptr [rbp + 0x90], dil",
+          "0x144cceb58 mov qword ptr [rbp + 0xa8], rdi",
+          "0x144cceb5f mov dword ptr [rbp + 0xb0], edi",
+          "0x144cceb65 mov dword ptr [rbp + 0xb4], 1",
+          "0x144cceb6f call 0x1414bb700 ; ->0x1414bb700",
+          "0x144cceb74 mov rcx, rbx",
+          "0x144cceb77 cmp qword ptr [rbx + 0x20], rdi",
+          "0x144cceb7b je 0x144cceb8c",
+          "0x144cceb7d mov rdx, qword ptr [rbx + 0x18]",
+          "0x144cceb81 lea r8, [rbp + 8]",
+          "0x144cceb85 call 0x1414d5550 ; ->0x1414d5550",
+          "0x144cceb8a jmp 0x144cceba7 ; ->0x144cceba7",
+          "0x144cceb8c mov r8, qword ptr [rbx + 0x88]",
+          "0x144cceb93 lea rdx, [rbp + 8]",
+          "0x144cceb97 mov rax, qword ptr [r8 + 0x18]",
+          "0x144cceb9b mov qword ptr [rbx + 0x88], rax",
+          "0x144cceba2 call 0x1414d5580 ; ->0x1414d5580",
+          "0x144cceba7 mov dword ptr [rsp + 0x34], edi",
+          "0x144ccebab call 0x14149dd00 ; ->0x14149dd00",
+          "0x144ccebb0 mov rcx, rbx",
+          "0x144ccebb3 cmp qword ptr [rbx + 0x20], rdi",
+          "0x144ccebb7 je 0x144ccebc9",
+          "0x144ccebb9 mov rdx, qword ptr [rbx + 0x18]",
+          "0x144ccebbd lea r8, [rsp + 0x34]",
+          "0x144ccebc2 call 0x1414d5550 ; ->0x1414d5550",
+          "0x144ccebc7 jmp 0x144ccebe5 ; ->0x144ccebe5",
+          "0x144ccebc9 mov r8, qword ptr [rbx + 0x88]",
+          "0x144ccebd0 lea rdx, [rsp + 0x34]",
+          "0x144ccebd5 mov rax, qword ptr [r8 + 0x18]",
+          "0x144ccebd9 mov qword ptr [rbx + 0x88], rax",
+          "0x144ccebe0 call 0x1414d5580 ; ->0x1414d5580",
+          "0x144ccebe5 mov dword ptr [rsp + 0x30], edi",
+          "0x144ccebe9 call 0x14149dd00 ; ->0x14149dd00",
+          "0x144ccebee mov rcx, rbx",
+          "0x144ccebf1 cmp qword ptr [rbx + 0x20], rdi",
+          "0x144ccebf5 je 0x144ccec07",
+          "0x144ccebf7 mov rdx, qword ptr [rbx + 0x18]",
+          "0x144ccebfb lea r8, [rsp + 0x30]",
+          "0x144ccec00 call 0x1414d5550 ; ->0x1414d5550",
+          "0x144ccec05 jmp 0x144ccec23 ; ->0x144ccec23",
+          "0x144ccec07 mov r8, qword ptr [rbx + 0x88]",
+          "0x144ccec0e lea rdx, [rsp + 0x30]",
+          "0x144ccec13 mov rax, qword ptr [r8 + 0x18]",
+          "0x144ccec17 mov qword ptr [rbx + 0x88], rax",
+          "0x144ccec1e call 0x1414d5580 ; ->0x1414d5580",
+          "0x144ccec23 mov rax, qword ptr [rbx + 0x20]",
+          "0x144ccec27 lea rdx, [rbp + 8]",
+          "0x144ccec2b test rax, rax",
+          "0x144ccec2e lea rcx, [rsp + 0x58]",
+          "0x144ccec33 setne dil",
+          "0x144ccec37 add rdi, rax",
+          "0x144ccec3a mov qword ptr [rbx + 0x20], rdi",
+          "0x144ccec3e mov ebx, dword ptr [rsp + 0x30]",
+          "0x144ccec42 mov edi, dword ptr [rsp + 0x34]",
+          "0x144ccec46 call 0x144862630 ; ->0x144862630",
+          "0x144ccec4b cmp byte ptr [rip + 0x3c49d6e], 0 ; ->0x1489189c0",
+          "0x144ccec52 mov rsi, rax",
+          "0x144ccec55 mov rcx, qword ptr [rsp + 0x38]",
+          "0x144ccec5a mov qword ptr [rsp + 0x50], rcx",
+          "0x144ccec5f je 0x144ccec6b",
+          "0x144ccec61 test rcx, rcx",
+          "0x144ccec64 je 0x144ccec6b",
+          "0x144ccec66 call 0x14141a2a0 ; ->0x14141a2a0",
+          "0x144ccec6b mov rdx, qword ptr [rsp + 0x40]",
+          "0x144ccec70 lea r8, [rsp + 0x50]",
+          "0x144ccec75 mov dword ptr [rsp + 0x28], ebx",
+          "0x144ccec79 lea rcx, [rsp + 0x48]",
+          "0x144ccec7e mov r9, rsi",
+          "0x144ccec81 mov dword ptr [rsp + 0x20], edi",
+          "0x144ccec85 call 0x144d38f20 ; ->0x144d38f20",
+          "0x144ccec8a mov edx, dword ptr [rbp + 0xb0]",
+          "0x144ccec90 mov ecx, dword ptr [rax]",
+          "0x144ccec92 mov rax, qword ptr [rbp + 0xa8]",
+          "0x144ccec99 mov dword ptr [r14], ecx",
+          "0x144ccec9c test rax, rax",
+          "0x144ccec9f lea rcx, [rbp + 0x98]",
+          "0x144cceca6 cmovne rcx, rax",
+          "0x144ccecaa call 0x1411599c0 ; ->0x1411599c0",
+          "0x144ccecaf mov rcx, qword ptr [rbp + 0xa8]",
+          "0x144ccecb6 test rcx, rcx",
+          "0x144ccecb9 je 0x144ccecc0",
+          "0x144ccecbb call 0x1411c4430 ; ->0x1411c4430",
+          "0x144ccecc0 mov rcx, qword ptr [rbp + 0x78]",
+          "0x144ccecc4 test rcx, rcx",
+          "0x144ccecc7 je 0x144ccecce",
+          "0x144ccecc9 call 0x1411c4430 ; ->0x1411c4430",
+          "0x144ccecce mov rcx, qword ptr [rbp + 0x68]",
+          "0x144ccecd2 test rcx, rcx",
+          "0x144ccecd5 je 0x144ccecdc",
+          "0x144ccecd7 call 0x1411c4430 ; ->0x1411c4430",
+          "0x144ccecdc mov rcx, qword ptr [rbp + 0x58]",
+          "0x144ccece0 test rcx, rcx",
+          "0x144ccece3 je 0x144ccecea",
+          "0x144ccece5 call 0x1411c4430 ; ->0x1411c4430",
+          "0x144ccecea mov rcx, qword ptr [rbp + 0x48]",
+          "0x144ccecee test rcx, rcx",
+          "0x144ccecf1 je 0x144ccecf8",
+          "0x144ccecf3 call 0x1411c4430 ; ->0x1411c4430",
+          "0x144ccecf8 mov rcx, qword ptr [rbp + 0x40]",
+          "0x144ccecfc call 0x141151540 ; ->0x141151540",
+          "0x144cced01 mov rcx, qword ptr [rbp + 0xb8]",
+          "0x144cced08 xor rcx, rsp",
+          "0x144cced0b call 0x1467ca450 ; ->0x1467ca450",
+          "0x144cced10 lea r11, [rsp + 0x1c0]",
+          "0x144cced18 mov rbx, qword ptr [r11 + 0x20]",
+          "0x144cced1c mov rsi, qword ptr [r11 + 0x38]",
+          "0x144cced20 mov rsp, r11",
+          "0x144cced23 pop r14",
+          "0x144cced25 pop rdi",
+          "0x144cced26 pop rbp",
+          "0x144cced27 ret"
+        ],
+        "name": "GiveAbilityAndActivateOnceWithEventData",
+        "resolver_call_site": "0x144ccec85",
+        "key_instructions": [
+          "0x144ccec6b mov rdx, qword ptr [rsp + 0x40]",
+          "0x144ccec70 lea r8, [rsp + 0x50]",
+          "0x144ccec75 mov dword ptr [rsp + 0x28], ebx",
+          "0x144ccec79 lea rcx, [rsp + 0x48]",
+          "0x144ccec7e mov r9, rsi",
+          "0x144ccec81 mov dword ptr [rsp + 0x20], edi",
+          "0x144ccec85 call 0x144d38f20"
+        ]
+      },
+      "scan": {
+        "artifact": "analysis/rev/p15_agent52_q3_scan.json",
+        "sha256": "4ba717889ef253cf5aeaf7ae8d2c31fd1289098b08093004f714cfbefc79b170",
+        "schema": "dgps4.p15_agent52_scan/1",
+        "targets": [
+          "GA_MainGameState_CoinFlip",
+          "GA_MainGameState_CustomDeck",
+          "GA_MainGameState_1stCheers",
+          "GA_MainGameState_ReduceAlcohol"
+        ],
+        "mapping_sha256": "d43af4f51953947968efc9240a9eb132e35e58495910d6eb671f879fc08ad0de",
+        "packages_scanned": 3672,
+        "packages_failed": 0,
+        "matching_packages": 5,
+        "totals": {
+          "name_entries": 33536,
+          "import_entries": 37984,
+          "resolved_import_paths": 32899,
+          "unresolved_nonnull_imports": 0,
+          "null_import_slots": 5085,
+          "export_entries": 17575,
+          "resolved_export_class_paths": 17575
+        },
+        "target_stats": {
+          "GA_MainGameState_CoinFlip": {
+            "name_hits": 4,
+            "name_hit_packages": [
+              "Bacchus/Gameplay/MainGame/State/GA_MainGameState_CoinFlip.uasset"
+            ],
+            "import_hits": 0,
+            "import_hit_packages": [],
+            "export_hits": 3,
+            "export_hit_packages": [
+              "Bacchus/Gameplay/MainGame/State/GA_MainGameState_CoinFlip.uasset"
+            ]
+          },
+          "GA_MainGameState_CustomDeck": {
+            "name_hits": 4,
+            "name_hit_packages": [
+              "Bacchus/Gameplay/MainGame/State/GA_MainGameState_CustomDeck.uasset"
+            ],
+            "import_hits": 0,
+            "import_hit_packages": [],
+            "export_hits": 3,
+            "export_hit_packages": [
+              "Bacchus/Gameplay/MainGame/State/GA_MainGameState_CustomDeck.uasset"
+            ]
+          },
+          "GA_MainGameState_1stCheers": {
+            "name_hits": 6,
+            "name_hit_packages": [
+              "Bacchus/Art/PostProcess/LevelLook/DA_LevelLook_L4.uasset",
+              "Bacchus/Gameplay/MainGame/State/GA_MainGameState_1stCheers.uasset"
+            ],
+            "import_hits": 2,
+            "import_hit_packages": [
+              "Bacchus/Gameplay/MainGame/State/GA_MainGameState_CustomDeck.uasset"
+            ],
+            "export_hits": 3,
+            "export_hit_packages": [
+              "Bacchus/Gameplay/MainGame/State/GA_MainGameState_1stCheers.uasset"
+            ]
+          },
+          "GA_MainGameState_ReduceAlcohol": {
+            "name_hits": 4,
+            "name_hit_packages": [
+              "Bacchus/Gameplay/MainGame/State/GA_MainGameState_ReduceAlcohol.uasset"
+            ],
+            "import_hits": 0,
+            "import_hit_packages": [],
+            "export_hits": 3,
+            "export_hit_packages": [
+              "Bacchus/Gameplay/MainGame/State/GA_MainGameState_ReduceAlcohol.uasset"
+            ]
+          }
+        },
+        "external_import_edges": [
+          {
+            "from_package": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_CustomDeck.uasset",
+            "to_package": "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_1stCheers",
+            "imports": [
+              {
+                "import_index": 1,
+                "raw_type": "PackageImport",
+                "resolved": "GA_MainGameState_1stCheers_C",
+                "outer_chain": [
+                  "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_1stCheers"
+                ]
+              },
+              {
+                "import_index": 15,
+                "raw_type": "PackageImport",
+                "resolved": "Default__GA_MainGameState_1stCheers_C",
+                "outer_chain": [
+                  "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_1stCheers"
+                ]
+              }
+            ]
+          }
+        ],
+        "soft_path_name_matches": [
+          {
+            "file": "Bacchus/Art/PostProcess/LevelLook/DA_LevelLook_L4.uasset",
+            "target": "GA_MainGameState_1stCheers",
+            "matched_names": [
+              "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_1stCheers",
+              "GA_MainGameState_1stCheers_C"
+            ],
+            "note": "MosaicOffStates ArrayProperty soft class paths (probe-verified separately)"
+          }
+        ],
+        "matches": [
+          {
+            "file": "Bacchus/Art/PostProcess/LevelLook/DA_LevelLook_L4.uasset",
+            "targets": [
+              "GA_MainGameState_1stCheers"
+            ],
+            "matched_names": [
+              "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_1stCheers",
+              "GA_MainGameState_1stCheers_C"
+            ],
+            "matched_imports": [],
+            "matched_exports": []
+          },
+          {
+            "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_1stCheers.uasset",
+            "targets": [
+              "GA_MainGameState_1stCheers"
+            ],
+            "matched_names": [
+              "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_1stCheers",
+              "Default__GA_MainGameState_1stCheers_C",
+              "ExecuteUbergraph_GA_MainGameState_1stCheers",
+              "GA_MainGameState_1stCheers_C"
+            ],
+            "matched_imports": [],
+            "matched_exports": [
+              {
+                "export_index": 0,
+                "class_name": "BlueprintGeneratedClass",
+                "object_name": "GA_MainGameState_1stCheers_C"
+              },
+              {
+                "export_index": 1,
+                "class_name": "Function",
+                "object_name": "ExecuteUbergraph_GA_MainGameState_1stCheers"
+              },
+              {
+                "export_index": 8,
+                "class_name": "GA_MainGameState_1stCheers_C",
+                "object_name": "Default__GA_MainGameState_1stCheers_C"
+              }
+            ]
+          },
+          {
+            "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_CoinFlip.uasset",
+            "targets": [
+              "GA_MainGameState_CoinFlip"
+            ],
+            "matched_names": [
+              "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_CoinFlip",
+              "Default__GA_MainGameState_CoinFlip_C",
+              "ExecuteUbergraph_GA_MainGameState_CoinFlip",
+              "GA_MainGameState_CoinFlip_C"
+            ],
+            "matched_imports": [],
+            "matched_exports": [
+              {
+                "export_index": 0,
+                "class_name": "BlueprintGeneratedClass",
+                "object_name": "GA_MainGameState_CoinFlip_C"
+              },
+              {
+                "export_index": 1,
+                "class_name": "Function",
+                "object_name": "ExecuteUbergraph_GA_MainGameState_CoinFlip"
+              },
+              {
+                "export_index": 6,
+                "class_name": "GA_MainGameState_CoinFlip_C",
+                "object_name": "Default__GA_MainGameState_CoinFlip_C"
+              }
+            ]
+          },
+          {
+            "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_CustomDeck.uasset",
+            "targets": [
+              "GA_MainGameState_1stCheers",
+              "GA_MainGameState_CustomDeck"
+            ],
+            "matched_names": [
+              "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_CustomDeck",
+              "Default__GA_MainGameState_CustomDeck_C",
+              "ExecuteUbergraph_GA_MainGameState_CustomDeck",
+              "GA_MainGameState_CustomDeck_C"
+            ],
+            "matched_imports": [
+              {
+                "import_index": 1,
+                "raw_type": "PackageImport",
+                "resolved": "GA_MainGameState_1stCheers_C",
+                "outer_chain": [
+                  "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_1stCheers"
+                ]
+              },
+              {
+                "import_index": 15,
+                "raw_type": "PackageImport",
+                "resolved": "Default__GA_MainGameState_1stCheers_C",
+                "outer_chain": [
+                  "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_1stCheers"
+                ]
+              }
+            ],
+            "matched_exports": [
+              {
+                "export_index": 0,
+                "class_name": "BlueprintGeneratedClass",
+                "object_name": "GA_MainGameState_CustomDeck_C"
+              },
+              {
+                "export_index": 1,
+                "class_name": "Function",
+                "object_name": "ExecuteUbergraph_GA_MainGameState_CustomDeck"
+              },
+              {
+                "export_index": 3,
+                "class_name": "GA_MainGameState_CustomDeck_C",
+                "object_name": "Default__GA_MainGameState_CustomDeck_C"
+              }
+            ]
+          },
+          {
+            "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_ReduceAlcohol.uasset",
+            "targets": [
+              "GA_MainGameState_ReduceAlcohol"
+            ],
+            "matched_names": [
+              "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_ReduceAlcohol",
+              "Default__GA_MainGameState_ReduceAlcohol_C",
+              "ExecuteUbergraph_GA_MainGameState_ReduceAlcohol",
+              "GA_MainGameState_ReduceAlcohol_C"
+            ],
+            "matched_imports": [],
+            "matched_exports": [
+              {
+                "export_index": 0,
+                "class_name": "BlueprintGeneratedClass",
+                "object_name": "GA_MainGameState_ReduceAlcohol_C"
+              },
+              {
+                "export_index": 1,
+                "class_name": "Function",
+                "object_name": "ExecuteUbergraph_GA_MainGameState_ReduceAlcohol"
+              },
+              {
+                "export_index": 5,
+                "class_name": "GA_MainGameState_ReduceAlcohol_C",
+                "object_name": "Default__GA_MainGameState_ReduceAlcohol_C"
+              }
+            ]
+          }
+        ]
+      },
+      "cdo_evidence_artifact": "analysis/rev/p15_agent52_cdo_evidence.json"
+    }
+  },
+  "p05_verification": {
+    "recovered_artifact": {
+      "path": "analysis/gameplay/bar_state_machine_recovered.json",
+      "sha256": "1608043810dbb0e3f57109af3b8605732d6ca0bdf855444eea49287619e34649",
+      "transitions": 42,
+      "native_functions": 30,
+      "kismet_citations": 153,
+      "unique_cited_assets": 27,
+      "event_scripts": 29,
+      "event_commands": 774
+    },
+    "exe_anchor_recheck": {
+      "source": "p15_agent52_re.py direct re-hash of first 32 bytes per native anchor",
+      "checked": 30,
+      "ok": 30,
+      "failures": []
+    },
+    "observed_validator_run": {
+      "validator": "tools/gameplay/bar_state_machine/validate_bar_state_machine.py",
+      "command": "python tools/gameplay/bar_state_machine/validate_bar_state_machine.py --exe <shipping.exe> --probe <probe_p05_cited.json>",
+      "probe": {
+        "tool": "tools/gameplay/state_probe",
+        "requested_assets": 27,
+        "loaded_count": 27,
+        "failed_count": 0,
+        "bytes": 3504878,
+        "sha256": "b8f6d88d3e4af2235c2260a83f779f94682b68eda5efa0ecd0276aaaad0ca605",
+        "committed": false,
+        "note": "Fresh StateProbe run over the 27 unique assets cited by the 153 Kismet citations; the 3.5 MB raw Kismet dump is kept temp-only."
+      },
+      "result": {
+        "checks": 870,
+        "failures": 0,
+        "transitions": 42,
+        "vectors": 46,
+        "vectors_ok": 46,
+        "citations": 153,
+        "native_anchors": 30,
+        "event_scripts": 29,
+        "event_commands": 774,
+        "external_probe_checked": 153,
+        "external_probe_ok": 153,
+        "external_exe_checked": 30,
+        "external_exe_ok": 30,
+        "verdict": "PASS"
+      }
+    }
+  },
+  "confidence": {
+    "B-UFS-STARTSEARCHMODE-COMMAND": "high (exact 20-instruction disassembly + ctor defaults + vtable slot + registration string + xrefs)",
+    "B-Q3-EXTERNAL-CALLERS": "high for property offset, CDO usage and external-caller enumeration; medium for semantic naming of helper 0x144d38f20 and context struct identity",
+    "p05_anchors_and_citations": "high (validator PASS + direct exe re-hash of 30 anchors)"
+  },
+  "unresolved_details": [
+    "Exact C++ identity/role of the 0x1476a4fb0 context vtable and helper 0x144d38f20/0x1448dee70 (slot +0x790 target 0x14113caa0 is a stub returning false). Not required for the NextStateAbilityClass offset/CDO/no-central-table conclusion.",
+    "All 6 decoded StartSearchMode script instances are known; runtime call-site ordering within each script execution is out of scope for this helper slice."
+  ],
+  "reproduce": {
+    "re_script": "python tools/gameplay/p15_agent52_re.py --exe <shipping.exe>",
+    "scan_tool": "dotnet run --project tools/gameplay/p15_agent52_scan -c Release -- --out <json>",
+    "p05_validator": "python tools/gameplay/bar_state_machine/validate_bar_state_machine.py --exe <shipping.exe> --probe <fresh 27-asset probe.json>"
+  },
+  "assertions_checked": 245
+}

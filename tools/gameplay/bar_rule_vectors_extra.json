@@ -2,10 +2,10 @@
  "schema": "dgps4.rev.bar_rules_vectors/1",
  "task": "p04",
  "agent": "agent-3",
- "description": "Extension input->output vectors for p04 recovered native bar rules and cooked Blueprint/DA rank payloads (U01,U04,U06,U07,U08,U09,U12,U13,U14,U15,U18,U19,U20,U21,U22,U23,U24 plus SKILL extra skill-item findings). Expectations are hand-selected boundary cases checked against the reference model transcribed from the cited exe instructions/Kismet ops; base p39 vectors remain unchanged in bar_rule_vectors_base.json.",
+ "description": "Extension input->output vectors for p04 recovered native bar rules and cooked Blueprint/DA rank payloads (U01,U02,U04,U06,U07,U08,U09,U10,U12,U13,U14,U15,U18,U19,U20,U21,U22,U23,U24 plus SKILL extra skill-item findings). Expectations are hand-selected boundary cases checked against the reference model transcribed from the cited exe instructions/Kismet ops; base p39 vectors remain unchanged in bar_rule_vectors_base.json.",
  "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
  "float32_notes": "Float outputs are rounded to 7 decimal places; verification compares floats within 1e-6. f32() emulates SSE binary32 rounding, rne() ties-to-even cvtss2si.",
- "case_count": 283,
+ "case_count": 313,
  "cases": [
   {
    "id": "W001",
@@ -4472,6 +4472,350 @@
    ],
    "expect": true,
    "note": "BP_SkillEffect_* @20 RandomIntegerInRange(1,100); @58 GreaterEqual_IntInt(RandomPercent=100, roll=1) -> True"
+  },
+  {
+   "id": "W284",
+   "unit": "U02",
+   "fn": "fam_skill_percent_condition",
+   "args": [
+    60,
+    120,
+    50
+   ],
+   "expect": true,
+   "note": "0x144dcda50: cooked rule 0006: 60/120=50% passes"
+  },
+  {
+   "id": "W285",
+   "unit": "U02",
+   "fn": "fam_skill_percent_condition",
+   "args": [
+    59,
+    120,
+    50
+   ],
+   "expect": false,
+   "note": "0x144dcda50: 59/120 < 50% fails"
+  },
+  {
+   "id": "W286",
+   "unit": "U02",
+   "fn": "fam_skill_percent_condition",
+   "args": [
+    0,
+    0,
+    0
+   ],
+   "expect": true,
+   "note": "0x144dcda50: pct<=0 passes even with max=0"
+  },
+  {
+   "id": "W287",
+   "unit": "U02",
+   "fn": "fam_skill_percent_condition",
+   "args": [
+    0,
+    -5,
+    0
+   ],
+   "expect": true,
+   "note": "0x144dcda50: pct<=0 passes even with negative max"
+  },
+  {
+   "id": "W288",
+   "unit": "U02",
+   "fn": "fam_skill_percent_condition",
+   "args": [
+    10,
+    0,
+    50
+   ],
+   "expect": false,
+   "note": "0x144dcda50: max<=0 fails when pct>0"
+  },
+  {
+   "id": "W289",
+   "unit": "U02",
+   "fn": "fam_skill_percent_condition",
+   "args": [
+    10,
+    -1,
+    50
+   ],
+   "expect": false,
+   "note": "0x144dcda50: negative max fails when pct>0"
+  },
+  {
+   "id": "W290",
+   "unit": "U02",
+   "fn": "fam_skill_percent_condition",
+   "args": [
+    7,
+    14,
+    50
+   ],
+   "expect": true,
+   "note": "0x144dcda50: exact equality 7*100 >= 50*14"
+  },
+  {
+   "id": "W291",
+   "unit": "U02",
+   "fn": "fam_skill_percent_condition",
+   "args": [
+    6,
+    14,
+    50
+   ],
+   "expect": false,
+   "note": "0x144dcda50: one below equality fails"
+  },
+  {
+   "id": "W292",
+   "unit": "U02",
+   "fn": "fam_skill_percent_condition",
+   "args": [
+    0,
+    100,
+    1
+   ],
+   "expect": false,
+   "note": "0x144dcda50: cur=0 fails pct=1"
+  },
+  {
+   "id": "W293",
+   "unit": "U02",
+   "fn": "fam_skill_percent_condition",
+   "args": [
+    1,
+    100,
+    1
+   ],
+   "expect": true,
+   "note": "0x144dcda50: cur=1 equals pct=1 at max=100"
+  },
+  {
+   "id": "W294",
+   "unit": "U02",
+   "fn": "fam_skill_percent_condition",
+   "args": [
+    2147483647,
+    100,
+    50
+   ],
+   "expect": true,
+   "note": "0x144dcda50: INT_MAX*100 uses signed 64-bit, no 32-bit overflow"
+  },
+  {
+   "id": "W295",
+   "unit": "U02",
+   "fn": "fam_skill_percent_condition",
+   "args": [
+    100,
+    2147483647,
+    2147483647
+   ],
+   "expect": false,
+   "note": "0x144dcda50: large pct*max exceeds cur*100 in 64-bit"
+  },
+  {
+   "id": "W296",
+   "unit": "U02",
+   "fn": "fam_skill_percent_condition",
+   "args": [
+    2147483647,
+    100,
+    2147483647
+   ],
+   "expect": true,
+   "note": "0x144dcda50: INT_MAX*100 == INT_MAX*100 in 64-bit"
+  },
+  {
+   "id": "W297",
+   "unit": "U02",
+   "fn": "fam_skill_percent_condition",
+   "args": [
+    0,
+    0,
+    50
+   ],
+   "expect": false,
+   "note": "0x144dcda50: max=0 fails when pct>0 even if cur=0"
+  },
+  {
+   "id": "W298",
+   "unit": "U10",
+   "fn": "follows_bartender_alcohol",
+   "args": [
+    1,
+    0
+   ],
+   "expect": 1,
+   "note": "0x144deb320: no blessing: base 1 stays 1 (drink 0120 Alcohol=1)"
+  },
+  {
+   "id": "W299",
+   "unit": "U10",
+   "fn": "follows_bartender_alcohol",
+   "args": [
+    1,
+    1
+   ],
+   "expect": 2,
+   "note": "0x144deb320: one applied blessing doubles 1->2"
+  },
+  {
+   "id": "W300",
+   "unit": "U10",
+   "fn": "follows_bartender_alcohol",
+   "args": [
+    1,
+    2
+   ],
+   "expect": 4,
+   "note": "0x144deb320: two applied blessings 1->4"
+  },
+  {
+   "id": "W301",
+   "unit": "U10",
+   "fn": "follows_bartender_alcohol",
+   "args": [
+    1,
+    5
+   ],
+   "expect": 32,
+   "note": "0x144deb320: five applied blessings 1->32"
+  },
+  {
+   "id": "W302",
+   "unit": "U10",
+   "fn": "follows_bartender_alcohol",
+   "args": [
+    0,
+    3
+   ],
+   "expect": 0,
+   "note": "0x144deb320: zero base stays 0 under blessing shift"
+  },
+  {
+   "id": "W303",
+   "unit": "U10",
+   "fn": "follows_bartender_alcohol",
+   "args": [
+    7,
+    0
+   ],
+   "expect": 7,
+   "note": "0x144deb320: nonzero base without blessing"
+  },
+  {
+   "id": "W304",
+   "unit": "U10",
+   "fn": "follows_bartender_alcohol",
+   "args": [
+    7,
+    3
+   ],
+   "expect": 56,
+   "note": "0x144deb320: 7 << 3 = 56"
+  },
+  {
+   "id": "W305",
+   "unit": "U10",
+   "fn": "follows_bartender_alcohol",
+   "args": [
+    50,
+    2
+   ],
+   "expect": 99,
+   "note": "0x144deb320: 50*4=200 clamps high to 99"
+  },
+  {
+   "id": "W306",
+   "unit": "U10",
+   "fn": "follows_bartender_alcohol",
+   "args": [
+    -50,
+    2
+   ],
+   "expect": -99,
+   "note": "0x144deb320: -50*4=-200 clamps low to -99"
+  },
+  {
+   "id": "W307",
+   "unit": "U10",
+   "fn": "follows_bartender_alcohol",
+   "args": [
+    1,
+    -3
+   ],
+   "expect": 1,
+   "note": "0x144deb320: negative applied count clamps shift to 0"
+  },
+  {
+   "id": "W308",
+   "unit": "U10",
+   "fn": "follows_bartender_alcohol",
+   "args": [
+    10,
+    20
+   ],
+   "expect": 99,
+   "note": "0x144deb320: applied count clamps shift to 16, product clamps 99"
+  },
+  {
+   "id": "W309",
+   "unit": "U10",
+   "fn": "follows_bartender_alcohol",
+   "args": [
+    100,
+    0
+   ],
+   "expect": 99,
+   "note": "0x144deb320: base above 99 clamps to 99"
+  },
+  {
+   "id": "W310",
+   "unit": "U10",
+   "fn": "follows_bartender_alcohol",
+   "args": [
+    -100,
+    0
+   ],
+   "expect": -99,
+   "note": "0x144deb320: base below -99 clamps to -99"
+  },
+  {
+   "id": "W311",
+   "unit": "U10",
+   "fn": "follows_bartender_alcohol",
+   "args": [
+    -1,
+    6
+   ],
+   "expect": -64,
+   "note": "0x144deb320: -1 doubled 6 times = -64"
+  },
+  {
+   "id": "W312",
+   "unit": "U10",
+   "fn": "follows_bartender_alcohol",
+   "args": [
+    3,
+    4
+   ],
+   "expect": 48,
+   "note": "0x144deb320: 3 << 4 = 48"
+  },
+  {
+   "id": "W313",
+   "unit": "U10",
+   "fn": "follows_bartender_alcohol",
+   "args": [
+    2,
+    16
+   ],
+   "expect": 99,
+   "note": "0x144deb320: shift=16 boundary, 2<<16 clamps 99"
   }
  ]
 }

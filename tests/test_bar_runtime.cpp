@@ -657,9 +657,6 @@ DG_TEST(bar_runtime_hooks_rng_and_event_log) {
   int weight_copies = -1;
   int weight_hand = -1;
   double weight_reference = -1.0;
-  int base_drink = -1;
-  bar::Actor base_actor = bar::Actor::Player;
-  int base_reference = -1;
 
   bar::RuleHooks hooks;
   hooks.fam_activation_halve = [&](int fam_intoxication) {
@@ -673,13 +670,6 @@ DG_TEST(bar_runtime_hooks_rng_and_event_log) {
     weight_hand = hand_size;
     weight_reference = reference;
     return reference * 2.0;
-  };
-  hooks.resolve_base_abv = [&](const bar::DrinkDef& drink, bar::Actor actor,
-                               const bar::RuleContext&, int reference) {
-    base_drink = drink.drink_id;
-    base_actor = actor;
-    base_reference = reference;
-    return reference + 2;
   };
 
   BarRuntime rt(bundle, hooks);
@@ -707,11 +697,10 @@ DG_TEST(bar_runtime_hooks_rng_and_event_log) {
   input.actor = bar::Actor::Fam;
   before = rt.state().event_log.size();
   const bar::GlassResolution resolution = rt.resolve_glass(input);
-  DG_CHECK_EQ(base_drink, 120);
-  DG_CHECK(base_actor == bar::Actor::Fam);
-  DG_CHECK_EQ(base_reference, 7);
-  DG_CHECK_EQ(resolution.base_abv, 9);
-  DG_CHECK_EQ(resolution.delta, 9);
+  // U10 hook removed: follows-bartender drink 0120 uses the recovered
+  // bartender ABV consumer (live Fam current 7, no blessing) for any actor.
+  DG_CHECK_EQ(resolution.base_abv, 7);
+  DG_CHECK_EQ(resolution.delta, 7);
   expect_logged_exactly(rt, before, resolution.events);
 
   // Deck construction uses the proven classification and matches direct g01.

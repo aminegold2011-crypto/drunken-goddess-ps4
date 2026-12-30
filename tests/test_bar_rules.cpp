@@ -410,7 +410,7 @@ DG_TEST(bar_rules_evidence_and_transitions) {
   DG_CHECK(find_evidence("NOT-A-RULE") == nullptr);
 
   const auto& unresolved = unresolved_mechanics();
-  DG_CHECK_EQ(unresolved.size(), 18u);
+  DG_CHECK_EQ(unresolved.size(), 16u);
   for (std::size_t i = 0; i < unresolved.size(); ++i) {
     const UnresolvedMechanic& item = unresolved[i];
     DG_CHECK(!item.id.empty());
@@ -429,6 +429,8 @@ DG_TEST(bar_rules_evidence_and_transitions) {
   }
   DG_CHECK(find_unresolved("U24") != nullptr);
   DG_CHECK(find_unresolved("U01") == nullptr);  // resolved: DRINK-CLASSIFY
+  DG_CHECK(find_unresolved("U02") == nullptr);  // resolved: FAM-PERCENT
+  DG_CHECK(find_unresolved("U10") == nullptr);  // resolved: BARTENDER-ABV
   DG_CHECK(find_unresolved("U15") == nullptr);  // resolved: Pukey Kiss ClearCards
   DG_CHECK(find_unresolved("U22") == nullptr);  // resolved: rank payload defaults
   DG_CHECK(find_unresolved("U23") == nullptr);  // resolved: LEVEL
@@ -436,7 +438,7 @@ DG_TEST(bar_rules_evidence_and_transitions) {
   DG_CHECK(find_unresolved("U13") == nullptr);  // resolved: DRINKER-SET-CURRENT
   DG_CHECK(find_unresolved("U99") == nullptr);
 
-  // Hook/proof register: 11 active blocked hooks + 4 removed proven hooks.
+  // Hook/proof register: 9 active blocked hooks + 6 removed proven hooks.
   const auto& hooks = hook_registry();
   DG_CHECK_EQ(hooks.size(), 15u);
   for (std::size_t i = 0; i < hooks.size(); ++i) {
@@ -484,6 +486,14 @@ DG_TEST(bar_rules_evidence_and_transitions) {
   DG_REQUIRE(removed_femme != nullptr);
   DG_CHECK(removed_femme->status == HookStatus::RemovedProven);
   DG_CHECK_EQ(S(removed_femme->evidence_key), std::string("FEMME-TRIGGER"));
+  const HookBinding* removed_fam_percent = find_hook_binding("fam_alcohol_percent_condition");
+  DG_REQUIRE(removed_fam_percent != nullptr);
+  DG_CHECK(removed_fam_percent->status == HookStatus::RemovedProven);
+  DG_CHECK_EQ(S(removed_fam_percent->evidence_key), std::string("FAM-PERCENT"));
+  const HookBinding* removed_base_abv = find_hook_binding("resolve_base_abv");
+  DG_REQUIRE(removed_base_abv != nullptr);
+  DG_CHECK(removed_base_abv->status == HookStatus::RemovedProven);
+  DG_CHECK_EQ(S(removed_base_abv->evidence_key), std::string("BARTENDER-ABV"));
   std::size_t active_hooks = 0;
   std::size_t removed_hooks = 0;
   for (const HookBinding& b : hook_registry()) {
@@ -493,8 +503,8 @@ DG_TEST(bar_rules_evidence_and_transitions) {
       ++removed_hooks;
     }
   }
-  DG_CHECK_EQ(active_hooks, 11u);
-  DG_CHECK_EQ(removed_hooks, 4u);
+  DG_CHECK_EQ(active_hooks, 9u);
+  DG_CHECK_EQ(removed_hooks, 6u);
   const HookBinding* fam_halve = find_hook_binding("fam_activation_halve");
   DG_REQUIRE(fam_halve != nullptr);
   DG_CHECK(fam_halve->status == HookStatus::ActiveBlocked);
@@ -836,28 +846,25 @@ DG_TEST(bar_rules_fam_eligibility_and_selection) {
   ctx.fam_intoxication = 10;
   DG_CHECK(!fam_rule_eligible(catalog, *f6, ctx, hooks, &reason));
 
-  // Hook replaces the reference predicate and receives it.
+  // U02 recovered gate 0x144dcda50: signed 64-bit cross-multiply, pct<=0 passes,
+  // max<=0 fails. INT_MAX*100 must not overflow 32-bit.
+  DG_CHECK(fam_skill_percent_condition(7, 14, 50));
+  DG_CHECK(!fam_skill_percent_condition(6, 14, 50));
+  DG_CHECK(fam_skill_percent_condition(0, 0, 0));
+  DG_CHECK(fam_skill_percent_condition(0, -5, 0));
+  DG_CHECK(!fam_skill_percent_condition(10, 0, 50));
+  DG_CHECK(fam_skill_percent_condition(std::numeric_limits<int>::max(), 100, 50));
+  DG_CHECK(fam_skill_percent_condition(std::numeric_limits<int>::max(), 100,
+                                       std::numeric_limits<int>::max()));
+
+  // U02 hook removed: eligibility uses fam_skill_percent_condition() directly.
   ctx.fam_alcohol_max = 20;
   ctx.fam_intoxication = 2;
-  bool hook_called = false;
-  bool got_reference = true;
-  int got_into = -1;
-  int got_max = -1;
-  RuleHooks pct_hooks;
-  pct_hooks.fam_alcohol_percent_condition =
-      [&](const FamRuleDef& rule, int fam_intoxication, int fam_alcohol_max, bool reference) {
-        hook_called = true;
-        got_reference = reference;
-        got_into = fam_intoxication;
-        got_max = fam_alcohol_max;
-        DG_CHECK_EQ(rule.rule_id, 6);
-        return true;
-      };
-  DG_CHECK(fam_rule_eligible(catalog, *f6, ctx, pct_hooks, &reason));
-  DG_CHECK(hook_called);
-  DG_CHECK(!got_reference);
-  DG_CHECK_EQ(got_into, 2);
-  DG_CHECK_EQ(got_max, 20);
+  DG_CHECK(!fam_rule_eligible(catalog, *f6, ctx, hooks, &reason));
+  DG_CHECK_EQ(reason, std::string("fam alcohol percent condition not met"));
+  ctx.fam_intoxication = 10;  // 10/20 == 50%
+  DG_CHECK(fam_rule_eligible(catalog, *f6, ctx, hooks, &reason));
+  DG_CHECK_EQ(reason, std::string("eligible"));
 
   // Hard mode ignores the alcohol condition for 0006.
   ctx.hard_mode = true;
@@ -1632,31 +1639,30 @@ DG_TEST(bar_rules_glass_intoxication) {
   DG_CHECK_EQ(r.abv_after_multipliers, 14);
   DG_CHECK_EQ(r.delta, 14);
 
-  // U10 hook override.
-  RuleHooks base_hooks;
-  int hook_drink = -1;
-  Actor hook_actor = Actor::Player;
-  int hook_fam_into = -1;
-  int hook_reference = -1;
-  base_hooks.resolve_base_abv = [&](const DrinkDef& drink, Actor actor, const RuleContext& c,
-                                    int reference) {
-    hook_drink = drink.drink_id;
-    hook_actor = actor;
-    hook_fam_into = c.fam_intoxication;
-    hook_reference = reference;
-    return reference + 2;
-  };
+  // U10 recovered snapshot + applied blessing shift and [-99,99] clamp
+  // (0x144deb320): snapshot wins over live Fam current while the ability lives.
+  ctx.bartender_ability_snapshot = 5;
+  input.active_fam_rule_id = 0;
+  r = resolve_glass_intoxication(catalog, input, ctx, no_hooks);
+  DG_CHECK_EQ(r.base_abv, 5);
+  ctx.drink_applied_blessing_count = 1;  // 5 << 1 = 10
+  r = resolve_glass_intoxication(catalog, input, ctx, no_hooks);
+  DG_CHECK_EQ(r.base_abv, 10);
+  ctx.drink_applied_blessing_count = 16;  // 5 << 16 clamped to 99
+  r = resolve_glass_intoxication(catalog, input, ctx, no_hooks);
+  DG_CHECK_EQ(r.base_abv, 99);
+  ctx.drink_applied_blessing_count = 0;
+  ctx.bartender_ability_snapshot = std::nullopt;
+
+  // U10 hook removed: base_abv_reference() applies to every caller (actor does
+  // not change the bartender-ABV consumer result).
   input = GlassResolutionInput{};
   input.drink_id = 120;
   input.actor = Actor::Fam;
-  r = resolve_glass_intoxication(catalog, input, ctx, base_hooks);
-  DG_CHECK_EQ(hook_drink, 120);
-  DG_CHECK(hook_actor == Actor::Fam);
-  DG_CHECK_EQ(hook_fam_into, 7);
-  DG_CHECK_EQ(hook_reference, 7);
-  DG_CHECK_EQ(r.base_abv, 9);
-  DG_CHECK_EQ(r.delta, 9);
-  DG_CHECK_EQ(r.events[0].c, 9);
+  r = resolve_glass_intoxication(catalog, input, ctx, no_hooks);
+  DG_CHECK_EQ(r.base_abv, 7);
+  DG_CHECK_EQ(r.delta, 7);
+  DG_CHECK_EQ(r.events[0].c, 7);
   ctx.fam_intoxication = 0;
 
   // Rule 0013 Demon's Decree reverses Fam glass ABV.
@@ -2318,9 +2324,12 @@ DG_TEST(bar_rules_rank_parameters) {
     DG_CHECK(unresolved.empty());
     p = rank_parameters(catalog, 8, 1, &unresolved);
     DG_CHECK_EQ(p.coin_spin_speed_percent, 50);
+    DG_CHECK_EQ(p.coin_spin_animation_enum, 2);
     DG_CHECK(unresolved.empty());
     DG_CHECK_EQ(rank_parameters(catalog, 8, 2, nullptr).coin_spin_speed_percent, 25);
+    DG_CHECK_EQ(rank_parameters(catalog, 8, 2, nullptr).coin_spin_animation_enum, 3);
     DG_CHECK_EQ(rank_parameters(catalog, 8, 3, nullptr).coin_spin_speed_percent, 10);
+    DG_CHECK_EQ(rank_parameters(catalog, 8, 3, nullptr).coin_spin_animation_enum, 4);
   }
 
   // 0009 Pukey Kiss: shifts gain; ClearCards queue 0/1/2/3 Check replacements
@@ -2335,7 +2344,7 @@ DG_TEST(bar_rules_rank_parameters) {
     for (const SkillEffectRef& e : p.effects) {
       if (e.effect == EffectClass::ClearCards) {
         has_clear = true;
-        DG_CHECK_EQ(e.param, rank == 0 ? 1 : rank);  // raw payload
+        DG_CHECK_EQ(e.param, rank);
       }
     }
     DG_CHECK(has_clear);
@@ -2636,9 +2645,11 @@ DG_TEST(bar_rules_skill_use_resolution) {
     DG_CHECK(out.ok);
     DG_CHECK(out.coin_flip_transform);
     DG_CHECK_EQ(out.coin_spin_speed_percent, 100);
+    DG_CHECK_EQ(out.coin_spin_animation_enum, 1);
     ctx.rank = 2;
     out = resolve_skill_use(catalog, 8, ctx, rng, no_hooks);
     DG_CHECK_EQ(out.coin_spin_speed_percent, 25);
+    DG_CHECK_EQ(out.coin_spin_animation_enum, 3);
     DG_CHECK_EQ(rng.calls(), 0);
   }
   // 0009 Pukey Kiss: shifts gain to Fam; forced checks = rank; proceeds to select.

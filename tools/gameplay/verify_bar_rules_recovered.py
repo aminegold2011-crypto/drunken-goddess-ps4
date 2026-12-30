@@ -5,7 +5,7 @@ Inputs (all committed, deterministic):
   tools/gameplay/bar_rules_units.json        U01-U24 evidence/formulas/blockers
   tools/gameplay/bar_rules_signatures.py     66 raw 16-byte exe signatures
   tools/gameplay/bar_rule_vectors_base.json  p39 native vectors (V001..V159)
-  tools/gameplay/bar_rule_vectors_extra.json p04 extension vectors (W001..W283)
+  tools/gameplay/bar_rule_vectors_extra.json p04 extension vectors (W001..W313)
   analysis/gameplay/bar_rules_blueprints.json compact cooked Blueprint/DA evidence
   analysis/gameplay/extracted/data/drinks.json
   analysis/gameplay/extracted/data/tables/DT_PlayerLevelStatus.json
@@ -351,7 +351,7 @@ def build_merged_vectors(base_doc: dict, extra_doc: dict, cases, unit_counts: Co
     merged["agent"] = "agent-3"
     merged["description"] = (
         "Merged p04 deterministic test vectors: p39 base native vectors (V001..V159) plus p04 extension vectors "
-        "(W001..W283) covering recovered native and cooked Blueprint/DA rank rules. "
+        "(W001..W313) covering recovered native and cooked Blueprint/DA rank rules. "
         "Regenerate with tools/gameplay/verify_bar_rules_recovered.py; replay via bar_rule_model.py."
     )
     merged["exe_sha256"] = model.EXE_SHA256

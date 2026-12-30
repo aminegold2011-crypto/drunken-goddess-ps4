@@ -505,11 +505,11 @@
  },
  "vectors": {
   "file": "analysis/gameplay/bar_rule_vectors.json",
-  "sha256": "35c0c9b18b29d355dc94f8d65fa897aa6f91c22598fd3a09b342ade4995673f8",
-  "bytes": 119659,
-  "total": 442,
+  "sha256": "4d1992b6652c3dbcd4f9be5d7e3e63b5fd8ae520c11d507b4c26458030a0f0a7",
+  "bytes": 125634,
+  "total": 472,
   "base_count": 159,
-  "extra_count": 283
+  "extra_count": 313
  },
  "units": [
   {
@@ -571,27 +571,55 @@
   {
    "id": "U02",
    "title": "RequiredFamAlcoholPercent=50 comparison (Fam rule 0006 / Astakila)",
-   "status": "blocked",
-   "confidence": "data-only; no native formula recovered",
+   "status": "resolved",
+   "confidence": "high (native gate bytes + EventScript condition + cooked data; no live breakpoint)",
    "question": "How is RequiredFamAlcoholPercent compared (integer vs float, denominator current max or initial max) and where is the rule evaluated?",
-   "formula": null,
-   "pseudocode": null,
-   "functions": [],
-   "evidence": [
-    "Cooked DA_FamSkillItem_0006 has RequiredFamAlcoholPercent=50 and RequiredUnlockedDrinks=[DA_Drink_0120]; the comparison code is not in any located shipping-exe function.",
-    "Drink 0120 carries bAlcoholFollowsBartender and bDrawOnlyByTransform, so the condition is tied to the cooked GA_FamSkillEffect_Astakila Blueprint graph.",
-    "Cooked BP GA_FamSkillEffect_Astakila_C CDO Modifier.AdditionalTransformRules has one rule: SourceType=SpecificDrink, SourceDrink=DA_Drink_0020, SourceAlcoholType=Weak, TargetDrink=DA_Drink_0120, Rate=100, bRequireTargetUnlocked=false.",
-    "The Astakila GA has no Kismet functions; the 50% condition must be evaluated before the ability applies this modifier. Comparison site still unlocated."
+   "formula": "gate 0x144dcda50: pct=int32[item+0x150]; if arg5!=0 -> true; pct<=0 -> true; max<=0 -> false; else (int64)cur*100 >= (int64)pct*max with cur=int32[Fam+0x124], max=int32[Fam+0x12c].\nEventScript condition 0x144d91310: denom=int32[Fam+0x12c]; percent = denom<=0 ? 0 : trunc(int64(max(int32[Fam+0x124],0))*100/denom); CompareOp(byte[cond+0x38], percent, int32[cond+0x3c]) with 0=EQ,1=NE,2=LT,3=LE,4=GT,5=GE, >5 false; defaults op=5(GE), value=50.",
+   "pseudocode": "FamSkillGate 0x144dcda50(item, unlocked[], cur, max, arg5):\n  if !unlocked_gate(item, unlocked[]) 0x144dce0f0: return false  // special count >= +0x138, all RequiredUnlockedDrinks present\n  if arg5 != 0: return true                                        // arg5 = 0x144de6360(ctx,item) membership result\n  pct = int32[item+0x150]\n  if pct <= 0: return true\n  if max <= 0: return false\n  return (int64)cur * 100 >= (int64)pct * (int64)max\nFamAlcoholPercent::Evaluate 0x144d91310(cond, holder):\n  fam = holder[+0x340]\n  denom = int32[fam+0x12c]\n  percent = denom <= 0 ? 0 : int32((int64(max(int32[fam+0x124],0)) * 100) / denom)  // trunc toward zero\n  return CompareOp(cond[+0x38], percent, int32[cond+0x3c])          // 0x144d61630\nCooked rule DA_FamSkillItem_0006: RequiredFamAlcoholPercent=50, RequiredUnlockedDrinks=[DA_Drink_0120]. fam_rule_eligible() hard mode still ignores the 0006 alcohol condition per DATA-MAIN HardModifiers (bypass mapping to native arg5 unproven).",
+   "functions": [
+    {
+     "name": "FamSkillGate",
+     "va": "0x144dcda50",
+     "role": "eligibility gate: unlocked check then bypass/pct/max/64-bit cross-multiply"
+    },
+    {
+     "name": "FAMUnlockedGate",
+     "va": "0x144dce0f0",
+     "role": "required special-drink count and RequiredUnlockedDrinks membership"
+    },
+    {
+     "name": "FCS_FamAlcoholPercent_Evaluate",
+     "va": "0x144d91310",
+     "role": "EventScript condition: truncating percent vs CompareOp (default GE 50)"
+    },
+    {
+     "name": "ECBS_CompareOp",
+     "va": "0x144d61630",
+     "role": "compare op dispatch 0=EQ..5=GE, >5 false"
+    }
    ],
-   "model": [],
+   "evidence": [
+    "0x144dcda50: loads pct from [rcx+0x150], tests <=0 -> true, max<=0 -> false, then signed 64-bit multiply cur*100 and pct*max and compares; confirms exact cross-multiply, no float/truncation.",
+    "Ctor 0x144dcda50 callers 0x144df37d2/0x144df384c/0x144df64ba/0x144df6765 pass arg5 from 0x144de6360(ctx,item).",
+    "0x144d91310 EventScript condition: denom [fam+0x12c], trunc int64(max(cur,0)*100/denom), CompareOp 0x144d61630 with op default 5 (GE) and value default 50 (ctor 0x144d912d0).",
+    "Cooked data: DA_FamSkillItem_0006 RequiredFamAlcoholPercent=50 and RequiredUnlockedDrinks=[DA_Drink_0120]; drinks 0120 strong/weak split checked by U01.",
+    "Agent-10 probe p15_agent10_probe.py --check 86/86 exe anchors and 110/110 self-test vectors; evidence JSON sha256 93e26970724a694e8ce4f108128c28783b39bc2103da9741bb829b96285673fb."
+   ],
+   "model": [
+    "fam_skill_percent_condition"
+   ],
    "resolved": [
-    "Data field and value 50 confirmed in cooked asset"
+    "Gate 0x144dcda50 exact predicate: pct<=0 passes, max<=0 fails, signed 64-bit cur*100 >= pct*max",
+    "EventScript condition 0x144d91310 truncating percent with CompareOp default GE 50",
+    "Cooked rule 0006 requires DA_Drink_0120 unlocked and 50% Fam alcohol current/max",
+    "RuleHooks::fam_alcohol_percent_condition removed; fam_rule_eligible() calls fam_skill_percent_condition() directly"
    ],
    "unresolved": [
-    "Comparison/rounding code not located in native exe",
-    "Whether percentage uses fam current alcohol, current max, or initial max"
+    "Semantic label of the ctx[+0x10]/[+0x18] array queried by 0x144de6360 (the arg5 bypass flag); hard-mode ignore mapping to arg5 remains a documented inference",
+    "Where the base condition wrapper applies bNegate (not read inside 0x144d91310)",
+    "No live runtime breakpoint executed for the 0006 eligibility evaluation"
    ],
-   "next_probe": "Find the RequiredFamAlcoholPercent consumer (likely fam-skill selection/activation in MainGameSubsystem, e.g. SelectRandomFamSkillItem 0x144df6270 / ApplyFamSkill chain 0x144deb9f0 -> 0x144dcefc0 or BCS_FamSkillItemDataAsset getter); compare against fam current/max/initial alcohol and confirm GA_FamSkillEffect_Astakila applies only when the rule fires."
+   "next_probe": "Live-verify rule 0006 eligibility at 0x144dcda50 when the original exe cache is available; map 0x144de6360 ctx array property metadata."
   },
   {
    "id": "U03",
@@ -924,25 +952,70 @@
   {
    "id": "U10",
    "title": "Astaquila base ABV snapshot timing and Fam intoxication interaction (rule 0006 / drink 0120)",
-   "status": "blocked",
-   "confidence": "no native formula recovered",
+   "status": "resolved",
+   "confidence": "high (native consumer 0x144deb320 + Halve activate 0x144dd2790 + cooked data; no live breakpoint)",
    "question": "When does bAlcoholFollowsBartender drink 0120 sample Fam intoxication, and how do halving and multipliers interact?",
-   "formula": null,
-   "pseudocode": null,
-   "functions": [],
+   "formula": "base = valid Halve ability snapshot (ctx+0x3e8 key valid -> int32[ctx+0x3f0]) else live Fam alcohol current int32[Fam+0x124]; alcohol = clamp[-99,99]((1 << clamp(int32[drink+0xac],0,16)) * base).\nHalve activate 0x144dd2790: halved = trunc_toward_zero(Fam.current / 2); SetCurrentAlcoholInternal 0x144dab010(fam, halved, keepPrev=1); snapshot = post-halve clamped Fam.current; store keyed to ability at ctx+0x3e8/+0x3f0.",
+   "pseudocode": "ApplyBartenderABV 0x144deb320(ctx, drink):\n  if !drink || !drink.bAlcoholFollowsBartender(+0x60) || drink.Outer(+0x20)!=ctx: return false\n  if !ctx[+0xb8] || !ctx[+0xb8][+0x340]: return false\n  base = IsValid(ctx[+0x3e8]) ? int32[ctx+0x3f0] : int32[ctx[+0xb8][+0x340][+0x124]]\n  shift = clamp(int32[drink+0xac], 0, 16)               // AppliedBlessingCount\n  alcohol = clamp_i64((int64)(1 << shift) * (int64)base, -99, 99)\n  int32[drink+0x4c] = alcohol                            // runtime drink copy\n  return true\nHalveActivate 0x144dd2790(ability, ctx):\n  halved = trunc_i32(fam[+0x124] / 2)\n  SetCurrentAlcoholInternal 0x144dab010(fam, halved, keepPrev=1)\n  snapshot = clamped fam[+0x124]\n  SnapshotSet 0x144df6d40(ctx, key=this, value=snapshot)\nHalveDeactivate 0x144dd2910 -> SnapshotClear 0x144dedad0(ctx, key): clears only if weak key invalid or Get()==key.\nRuntimeCopy 0x144df2a60 tpl->copy: copy[+0xa8]=ctx[+0x1d8]++, copy[+0xac]=tpl[+0xac]; while count<min(GetDrinkBlessingCount(ctx,id),16): copy[+0x4c]=clamp(copy[+0x4c]*2,-99,99).",
+   "functions": [
+    {
+     "name": "ApplyBartenderABV",
+     "va": "0x144deb320",
+     "role": "bAlcoholFollowsBartender consumer writes runtime alcohol +0x4c"
+    },
+    {
+     "name": "SnapshotSet",
+     "va": "0x144df6d40",
+     "role": "store weak ability key + int32 snapshot at ctx+0x3e8/+0x3f0"
+    },
+    {
+     "name": "SnapshotClear",
+     "va": "0x144dedad0",
+     "role": "clear snapshot if key invalid or matches"
+    },
+    {
+     "name": "HalveActivate",
+     "va": "0x144dd2790",
+     "role": "trunc half current, SetCurrentAlcoholInternal keepPrev=1, store post-halve snapshot"
+    },
+    {
+     "name": "HalveDeactivate",
+     "va": "0x144dd2910",
+     "role": "clears snapshot on ability end"
+    },
+    {
+     "name": "DuplicateRuntimeDrink",
+     "va": "0x144df2a60",
+     "role": "runtime copy +0xa8/+0xac and blessing doubling pre-step"
+    },
+    {
+     "name": "SetCurrentAlcoholInternal",
+     "va": "0x144dab010",
+     "role": "clamp current >= 0, recompute percent/state (U13)"
+    }
+   ],
    "evidence": [
-    "Drink 0120 data has bAlcoholFollowsBartender, bDrawOnlyByTransform and Alcohol=1.",
-    "Fam skill 0006 has RequiredUnlockedDrinks=[DA_Drink_0120], RequiredFamAlcoholPercent=50; evaluation logic is in cooked Blueprint bytecode not yet decoded.",
-    "GA_FamSkillEffect_Astakila_C CDO (no Kismet): Modifier.AdditionalTransformRules = [SpecificDrink DA_Drink_0020 -> DA_Drink_0120, SourceAlcoholType Weak, Rate 100, bRequireTargetUnlocked false]; DA_FamSkillItem_0006 has RequiredFamAlcoholPercent=50 and RequiredUnlockedDrinks=[DA_Drink_0120].",
-    "Drink 0120 data: bIsSpecial=true, bAlcoholFollowsBartender=true, bDrawOnlyByTransform=true; the snapshot site of bAlcoholFollowsBartender is still unlocated."
+    "0x144deb320 checks drink+0x60 flag and +0x20 Outer==ctx, selects ctx snapshot if weak key valid else ctx[+0xb8][+0x340]+0x124, shifts by 1<<clamp(+0xac,0,16) and clamps [-99,99], writes +0x4c.",
+    "0x144dd2790 Halve activate: trunc_i32(cur/2), 0x144dab010 keepPrev=1, snapshot post-halve and call 0x144df6d40; 0x144dd2910 -> 0x144dedad0 clears snapshot.",
+    "0x144df6d40 has one direct caller inside Halve activate; weak snapshot validity gates base selection in 0x144deb320.",
+    "Cooked data: DA_Drink_0120 has bAlcoholFollowsBartender=true, bDrawOnlyByTransform=true, Alcohol=1.",
+    "Agent-10 probe p15_agent10_probe.py --check 86/86 exe anchors, 110/110 self-test vectors including follows_bartender_alcohol, duplicate_runtime_drink, halve_activate, halve_snapshot_consumer."
    ],
-   "model": [],
-   "resolved": [],
+   "model": [
+    "follows_bartender_alcohol"
+   ],
+   "resolved": [
+    "Consumer 0x144deb320 formula: snapshot if valid else live Fam current; blessing shift 1<<clamp(applied,0,16); clamp [-99,99]",
+    "Snapshot written at Halve activation post-halve and cleared at deactivate",
+    "RuleHooks::resolve_base_abv removed; base_abv_reference() uses follows_bartender_alcohol() with RuleContext.bartender_ability_snapshot",
+    "Cooked drink 0120 bAlcoholFollowsBartender=true Alcohol=1"
+   ],
    "unresolved": [
-    "Sampling site/timing of Fam intoxication",
-    "Interaction with Fam intox halving (U04) and per-glass multipliers"
+    "Exact stuck-false semantics of 0x144de6360 bypass arg for U02 (not U10); snapshot pointer validity relies on UObject weakptr semantics",
+    "No live runtime breakpoint executed for Halve snapshot under a full game tick",
+    "Per-glass multiplier/buff ordering beyond base_abv_reference remains U05 partial"
    ],
-   "next_probe": "Find the native consumer of BCS_DrinkDataAsset::bAlcoholFollowsBartender (drink property flag) and RequiredFamAlcoholPercent; verify when 0120 copies Fam current alcohol (at transform/draw vs at drink) and whether Fam intoxication halving occurs before/after that snapshot."
+   "next_probe": "Live-verify Halve activation snapshot 0x144df6d40 and drink 0120 recompute 0x144deb320 when original exe cache is available."
   },
   {
    "id": "U11",
@@ -2008,16 +2081,6 @@
  ],
  "blockers": [
   {
-   "id": "U02",
-   "status": "blocked",
-   "title": "RequiredFamAlcoholPercent=50 comparison (Fam rule 0006 / Astakila)",
-   "unresolved": [
-    "Comparison/rounding code not located in native exe",
-    "Whether percentage uses fam current alcohol, current max, or initial max"
-   ],
-   "next_probe": "Find the RequiredFamAlcoholPercent consumer (likely fam-skill selection/activation in MainGameSubsystem, e.g. SelectRandomFamSkillItem 0x144df6270 / ApplyFamSkill chain 0x144deb9f0 -> 0x144dcefc0 or BCS_FamSkillItemDataAsset getter); compare against fam current/max/initial alcohol and confirm GA_FamSkillEffect_Astakila applies only when the rule fires."
-  },
-  {
    "id": "U03",
    "status": "partial",
    "title": "DrinkTransformRules roll protocol, order and unlock of 0030/0040",
@@ -2088,16 +2151,6 @@
     "Cooked enum mapping for all WeightScaling modes"
    ],
    "next_probe": "Disassemble selector construction (progress +0x138) and 0x144df35a0/0x144df3e30 bodies; enumerate EBCS_FamSkillWeightScaling values from cooked metadata and add vectors for selector chance edges."
-  },
-  {
-   "id": "U10",
-   "status": "blocked",
-   "title": "Astaquila base ABV snapshot timing and Fam intoxication interaction (rule 0006 / drink 0120)",
-   "unresolved": [
-    "Sampling site/timing of Fam intoxication",
-    "Interaction with Fam intox halving (U04) and per-glass multipliers"
-   ],
-   "next_probe": "Find the native consumer of BCS_DrinkDataAsset::bAlcoholFollowsBartender (drink property flag) and RequiredFamAlcoholPercent; verify when 0120 copies Fam current alcohol (at transform/draw vs at drink) and whether Fam intoxication halving occurs before/after that snapshot."
   },
   {
    "id": "U12",
@@ -2324,15 +2377,17 @@
  },
  "summary": {
   "units_total": 24,
-  "resolved": 6,
+  "resolved": 8,
   "partial": 14,
-  "blocked": 4,
-  "vector_count": 442,
+  "blocked": 2,
+  "vector_count": 472,
   "signature_count": 66,
   "blueprint_count": 38,
   "da_rank_map_count": 9,
   "resolved_units": [
    "U01",
+   "U02",
+   "U10",
    "U11",
    "U13",
    "U15",
@@ -2356,8 +2411,6 @@
    "U24"
   ],
   "blocked_units": [
-   "U02",
-   "U10",
    "U16",
    "U17"
   ]
