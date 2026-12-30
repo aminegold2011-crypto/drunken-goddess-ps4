@@ -1,0 +1,64 @@
+{
+  "agent": 55,
+  "task": "tam02",
+  "role": "helper",
+  "branch": "agent-55/help-tam02",
+  "status": "final",
+  "baseline": {
+    "export_run": "52768422933 (taming-scripts 18248389564, taming-unity-export 18249570915)",
+    "recovered_dll": "Assembly-CSharp.dll",
+    "recovered_dll_bytes": 3724800,
+    "recovered_dll_sha256": "2B28D3016B0C2FDFA91C6BE8B4D6A93BD07C0222724F1FC929C0A7995C6C3F8D",
+    "working_baseline": "C:\\taming\\newpass7 (388 .cs files; raw newpass7 sha f440464f169ee275d6b000f632b1b85d56ae969c3b8741d45140760390486769)",
+    "compile_harness": "C:\\taming\\tools\\compile_acs.py (Roslyn csc 10.0.405.0, -langversion:9.0, Unity 6000.0.85f1 refs, --plugins C:\\taming\\scripts\\inner\\Assets\\Plugins --aux C:\\taming\\export\\extracted\\taming\\AuxiliaryFiles\\GameAssemblies)",
+    "file_count": 388,
+    "ref_count": 168,
+    "errors": 17031,
+    "files_with_errors": 282
+  },
+  "override_root": "taming/overrides/Assets/Scripts/Assembly-CSharp",
+  "overrides": [
+    {
+      "file": "LockerMiniGame/LockerEntryDoor.cs",
+      "baseline_errors": 13,
+      "after_errors": 0,
+      "confidence": "high for control flow, field usage and string defaults (IL-pinned); medium for public-API substitutions (cutscene.IsOpen/cutscene.Open/shopState getter are IL-equivalent to the direct private accesses in the recovered IL)",
+      "methods": [
+        "Awake",
+        "Enter",
+        "EnterRoutine (+ nested _003CEnterRoutine_003Ed__14.MoveNext)",
+        "Talk",
+        "OpenLocker",
+        ".ctor"
+      ],
+      "summary": "Reconstructed LockerEntryDoor from recovered Assembly-CSharp.dll IL 2B28D301. Awake binds Button.onClick to Enter. Enter ignores clicks while _busy or while LockerCutscene.IsOpen; otherwise starts EnterRoutine. EnterRoutine sets _busy, waits for PlayerManager.WaitUntilArrived() when a PlayerManager exists, then either clears _busy and calls OpenLocker() (when dialogueManager or DataManager.instance is missing) or selects the dialogue file: lockerFoundDay < 0 -> dialogueFound; lockerFoundDay >= daysSinceArinArrived -> dialogueSameDay; shopState == 1 -> dialogueLateGuests; lockerPlayedDay == daysSinceArinArrived -> dialogueDoneToday; shopState != 0 -> dialogueDoneToday; receptionPlayedToday -> dialogueDoneToday; ArinLobbyFlow.IsCalledToday -> dialogueStart (lockerPlayCount != 0) or dialogueStartFirst, with after=OpenLocker, except on alone days (currentDay % 4 == 1) where after is a lambda that sets _busy and calls Talk(dialogueAloneToday, OpenLocker); otherwise dialogueLobbyWait. Talk clears OnDialogueLineStart, installs OnDialogueEnd that clears _busy and invokes after, then calls ShowDialogue(file). OpenLocker either loads lockerScene via FadeInOut when cutscene is null or calls cutscene.Open(). Constructor assigns the nine serialized dialogue/scene string defaults.",
+      "evidence_notes": [
+        "Recovered IL RVA/IL evidence from LockerEntryDoor.il (ilspycmd -il -t LockerMiniGame.LockerEntryDoor): Enter RVA 0x13817c checks cutscene != null and _state > 0 (State.Hidden); OpenLocker RVA 0x138344 returns early when LockerCutscene._state != 0 and otherwise SetActive(true)+StopAllCoroutines()+StartCoroutine(new OpenRoutine d__36) - identical to public LockerCutscene.Open() (RVA 0x137130), and LockerCutscene.IsOpen (RVA 0x136fd4) computes (_state > Hidden).",
+        "Cpp2IL unmanaged-load placeholders decoded by PlayerData declaration-order layout (base 0x10): DataManager.nowPlayer at UnityEngine.Object+0x28; PlayerData currentDay +0x20, daysSinceArinArrived +0x24, _shopState +0x54, receptionPlayedToday +0x110, lockerFoundDay +0x150, lockerPlayCount +0x154, lockerPlayedDay +0x158. Semantic cross-checks: LockerOutOfOrderSign override/IL uses lockerFoundDay >= daysSinceArinArrived; LockerCutscene writes lockerPlayCount/lockerPlayedDay; LobbyLockerDoors/LockerFlow.IsAloneDay use (currentDay % 4) == 1; tooltips match dialogueLateGuests for shopState 1 and dialogueAloneToday for alone days.",
+        "Replaced direct access to private PlayerData._shopState with public getter shopState (getter returns _shopState with no side effects); compiles identically on raw newpass7 (private field) and owner cp3 tree (public field).",
+        "Removed all Cpp2IL artifacts: NoteDecompilerIssue comments/calls, unmanaged-memory placeholder guards, synthetic NullReferenceException return path, Delegate invoke_impl/method/method_code placeholder (restored lost delegate call as after()), EnterRoutine.Reset Method-not-found stub (now standard NotSupportedException), and ctor field-initializer guard. File contains 0 NoteDecompilerIssue///IL_/Unmanaged memory/Method not found/Cpp2ILHelpers markers.",
+        "No numeric literals were invented: all 9 default strings and condition constants are present in recovered IL; alone-day modulo 4 arithmetic matches the real IL sequence (currentDay & 0x80000003 plus sign fixup and == 1)."
+      ],
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerEntryDoor.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerEntryDoor.cs",
+      "baseline_sha256": "f440464f169ee275d6b000f632b1b85d56ae969c3b8741d45140760390486769",
+      "sha256": "63541369465dc224033a2023bca190e4f9ea8b00d305770f162bf829caa5aa33",
+      "bytes": 5573,
+      "markers": 0
+    }
+  ],
+  "totals": {
+    "resolved_overrides": 1,
+    "baseline_errors_removed": 13,
+    "baseline_errors": 17031,
+    "baseline_files_with_errors": 282,
+    "after_errors": 17018,
+    "after_files_with_errors": 281,
+    "integrated_owner_cp3_baseline_errors": 16858,
+    "integrated_owner_cp3_baseline_files_with_errors": 271,
+    "integrated_owner_cp3_after_errors": 16845,
+    "integrated_owner_cp3_after_files_with_errors": 270,
+    "other_file_deltas": 0
+  },
+  "unresolved": []
+}

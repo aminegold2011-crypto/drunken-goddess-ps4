@@ -1,0 +1,60 @@
+{
+  "agent": 55,
+  "task": "tam02",
+  "timestamp_utc": "2026-12-30T16:24:58Z",
+  "harness": {
+    "tool": "C:\\taming\\tools\\compile_acs.py",
+    "command_template": "python C:\\taming\\tools\\compile_acs.py --src <tree> --out <json> --log <log> --plugins C:\\taming\\scripts\\inner\\Assets\\Plugins --aux C:\\taming\\export\\extracted\\taming\\AuxiliaryFiles\\GameAssemblies",
+    "file_count": 388,
+    "ref_count": 168,
+    "roslyn": "csc 10.0.405.0"
+  },
+  "recovered_dll_sha256": "2B28D3016B0C2FDFA91C6BE8B4D6A93BD07C0222724F1FC929C0A7995C6C3F8D",
+  "runs": {
+    "newpass7_baseline": {
+      "tree": "C:\\taming\\newpass7",
+      "errors": 17031,
+      "files_with_errors": 282,
+      "target_file_errors": 13
+    },
+    "newpass7_plus_override": {
+      "tree": "C:\\taming\\work\\test55b",
+      "errors": 17018,
+      "files_with_errors": 281,
+      "target_file_errors": 0,
+      "changed_files": [
+        {
+          "file": "LockerMiniGame/LockerEntryDoor.cs",
+          "before": 13,
+          "after": 0
+        }
+      ]
+    },
+    "owner_cp3_integ_baseline": {
+      "tree": "C:\\taming\\work\\integ",
+      "errors": 16858,
+      "files_with_errors": 271,
+      "target_file_errors": 13
+    },
+    "owner_cp3_integ_plus_override": {
+      "tree": "C:\\taming\\work\\test55",
+      "errors": 16845,
+      "files_with_errors": 270,
+      "target_file_errors": 0,
+      "changed_files": [
+        {
+          "file": "LockerMiniGame/LockerEntryDoor.cs",
+          "before": 13,
+          "after": 0
+        }
+      ]
+    }
+  },
+  "override": {
+    "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerEntryDoor.cs",
+    "bytes": 5573,
+    "sha256": "63541369465dc224033a2023bca190e4f9ea8b00d305770f162bf829caa5aa33",
+    "markers": 0,
+    "diagnostics_for_target": 0
+  }
+}
