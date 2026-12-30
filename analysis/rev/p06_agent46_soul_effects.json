@@ -1,0 +1,6367 @@
+{
+ "anchors": [
+  {
+   "expected_sha256": "550eb1c1bc7dbc53aad8f3a99f4e9d34fb704e14c858b30a6c37e955242f3bef",
+   "id": "gfc_entry",
+   "length": 10,
+   "note": "GetFreeChangeCount wrapper entry (frame bump)",
+   "va": "0x144d1f830"
+  },
+  {
+   "expected_sha256": "f394c29ad132d825ea17edbbc14857616d0d61b9680faf814bced369615bc973",
+   "id": "gfc_impl",
+   "length": 13,
+   "note": "impl: eax=[rcx+0x2b4]; add eax,[rcx+0x24c]; ret",
+   "va": "0x144e2da80"
+  },
+  {
+   "expected_sha256": "561944fed37004731ea8e81aacb8041039d25cfa7b542d052417c2fceaab6f49",
+   "id": "handlimit_body",
+   "length": 31,
+   "note": "GetHandLimitBonus inline body reads [rcx+0x250]",
+   "va": "0x144d1faa0"
+  },
+  {
+   "expected_sha256": "3ace5483c8ce4cb4358a81e555279b07e380a771c7f4aa8456302a96742834dd",
+   "id": "passive_alc_body",
+   "length": 31,
+   "note": "GetPassiveAlcoholMaxBonus inline body reads [rcx+0x248]",
+   "va": "0x144d20130"
+  },
+  {
+   "expected_sha256": "550eb1c1bc7dbc53aad8f3a99f4e9d34fb704e14c858b30a6c37e955242f3bef",
+   "id": "pending_alc_entry",
+   "length": 10,
+   "note": "GetPendingNextRoundAlcoholMaxBonus wrapper entry",
+   "va": "0x144d20480"
+  },
+  {
+   "expected_sha256": "cad75260611bc5ef33d898c5c6102808c65db97bc473abc4570f1d506c21fa91",
+   "id": "round_alc_body",
+   "length": 31,
+   "note": "GetRoundAlcoholMaxBonus inline body reads [rcx+0x2b0]",
+   "va": "0x144d20960"
+  },
+  {
+   "expected_sha256": "6f9049d9488643e09cd8fe51103cb7234c907664ab0b06f4c615b6201e43202e",
+   "id": "round_coin_body",
+   "length": 31,
+   "note": "GetRoundCoinGainedMultiplier inline body reads [rcx+0x2c0]",
+   "va": "0x144d20980"
+  },
+  {
+   "expected_sha256": "c2ee15760a835704b975425c3240270d7e9af76659e05feff72dae748a8e7ad6",
+   "id": "round_active_body",
+   "length": 32,
+   "note": "IsRoundEffectsActive inline body reads byte [rcx+0x318]",
+   "va": "0x144d23d30"
+  },
+  {
+   "expected_sha256": "ba8d600842b45244d8d77814d08660eebccd534a14011b1a8fd8e11a219e8e3c",
+   "id": "passive_totals_map_lea",
+   "length": 7,
+   "note": "GetPassiveTotals: lea TMap source at +0x260",
+   "va": "0x144d20386"
+  },
+  {
+   "expected_sha256": "6c46cdca4620e984bfaeb712ee2f94ba12216f74c4b2c07de026735a001c2fc6",
+   "id": "passive_totals_p0",
+   "length": 6,
+   "note": "GetPassiveTotals loads AlcoholMaxBonus +0x248",
+   "va": "0x144d2038d"
+  },
+  {
+   "expected_sha256": "c793c0fd3ca4feba723a9a28065d4e2b3140ac0d56bb57424096eb4729961ced",
+   "id": "passive_totals_coin",
+   "length": 8,
+   "note": "GetPassiveTotals loads float CoinGainedMultiplier +0x258",
+   "va": "0x144d20393"
+  },
+  {
+   "expected_sha256": "9acde584510cd1074251d06071ff915f8b4ffcdcc95ad61940fe2d55723e2f8a",
+   "id": "passive_totals_p1",
+   "length": 6,
+   "note": "GetPassiveTotals loads FreeChangeCountBonus +0x24c",
+   "va": "0x144d2039e"
+  },
+  {
+   "expected_sha256": "7ba7f9ba91bd008a39c51d387ba4e5434b113ed41658dd4ba6d4d6f8c33942c7",
+   "id": "passive_totals_p2",
+   "length": 6,
+   "note": "GetPassiveTotals loads HandLimitBonus +0x250",
+   "va": "0x144d203a7"
+  },
+  {
+   "expected_sha256": "5ec0bf09500d71200c1b0db8cff283e268704ac4e76adb898321758a73797ae5",
+   "id": "passive_totals_p3",
+   "length": 6,
+   "note": "GetPassiveTotals loads RequiredAlcoholOffset +0x254",
+   "va": "0x144d203b0"
+  },
+  {
+   "expected_sha256": "608eed984dd20e07e0deee6b08eebb6a87771f43e90c9e7adf54f68e3abd6a10",
+   "id": "round_totals_map_lea",
+   "length": 7,
+   "note": "GetRoundTotals: lea TMap source at +0x2c8",
+   "va": "0x144d209e6"
+  },
+  {
+   "expected_sha256": "6820f114c77c7e47a22416f8f4a761042c0e740035abbee331fd43044f496c7f",
+   "id": "round_totals_alc",
+   "length": 6,
+   "note": "GetRoundTotals loads AlcoholMaxBonus +0x2b0",
+   "va": "0x144d209ed"
+  },
+  {
+   "expected_sha256": "6c975257621cfdae1197cb482cc11aeb440522bb98dd8f018a5e6ba5fd39abe9",
+   "id": "round_totals_coin",
+   "length": 8,
+   "note": "GetRoundTotals loads float CoinGainedMultiplier +0x2c0",
+   "va": "0x144d209f3"
+  },
+  {
+   "expected_sha256": "35cf351dc4c6584b2fe847ff74daf869586c67f26882565f60b5fb06d4bf22ec",
+   "id": "round_totals_free",
+   "length": 6,
+   "note": "GetRoundTotals loads FreeChangeCountBonus +0x2b4",
+   "va": "0x144d209fe"
+  },
+  {
+   "expected_sha256": "b5e715eecb935660ce9afd297e6f795d5e196d9e6b369f95b506b7444b0da9df",
+   "id": "round_totals_hand",
+   "length": 6,
+   "note": "GetRoundTotals loads HandLimitBonus +0x2b8",
+   "va": "0x144d20a07"
+  },
+  {
+   "expected_sha256": "880c862261ecd05fcb6461d13795499f61f73e50f9fadc287fe14e304c948926",
+   "id": "round_totals_offset",
+   "length": 6,
+   "note": "GetRoundTotals loads RequiredAlcoholOffset +0x2bc",
+   "va": "0x144d20a10"
+  },
+  {
+   "expected_sha256": "0ab644e0351ba950abb9af729e9f3508a6b325cc79059f1651f24bbb96a67463",
+   "id": "pending_impl_entry",
+   "length": 10,
+   "note": "GetPendingNextRoundAlcoholMaxBonus impl entry",
+   "va": "0x144e2db80"
+  },
+  {
+   "expected_sha256": "df90d39e0f337ea33d5c86d07b5dfdfb3241695facf30bc695ffd07edd6a7fad",
+   "id": "pending_impl_array108",
+   "length": 7,
+   "note": "impl reads PendingNextRoundSoulIDs +0x108",
+   "va": "0x144e2db8e"
+  },
+  {
+   "expected_sha256": "829e44c169faded7ddafe3a07892788e87fda54c828b964b43d29c07e35dea53",
+   "id": "pending_impl_map320",
+   "length": 7,
+   "note": "impl lea SoulCache +0x320",
+   "va": "0x144e2dbe8"
+  },
+  {
+   "expected_sha256": "571e3979bbdebf8fc64c9186d0a43f90ff5431a7be0740835246c23f0c31d11c",
+   "id": "pending_impl_add1e0",
+   "length": 7,
+   "note": "impl adds NextRoundEffect.AlcoholMaxBonus [soul+0x1e0]",
+   "va": "0x144e2dc01"
+  },
+  {
+   "expected_sha256": "1a35e57d02ab15ff871ba3c1af4e93b312377c05789ae3d57386bd5e8fd3a19b",
+   "id": "apply_entry",
+   "length": 14,
+   "note": "ApplyPendingNextRoundEffects (inferred) entry",
+   "va": "0x144e29b90"
+  },
+  {
+   "expected_sha256": "1b2107cadc0e4efc8b8d5e78e086edcc9f16df408cba676c9f239752aff708d5",
+   "id": "apply_call_reset_round",
+   "length": 5,
+   "note": "call rel32 to DefaultTotals 0x144e365b0",
+   "va": "0x144e29bc9"
+  },
+  {
+   "expected_sha256": "a5968ced6a2e5f47fcc9e26c1ae7500bf27146f177a4f54b74db7c88a472feff",
+   "id": "apply_lea_pending",
+   "length": 7,
+   "note": "lea PendingNextRoundSoulIDs +0x108",
+   "va": "0x144e29bce"
+  },
+  {
+   "expected_sha256": "6d980be389a8e1ce41e5a69a2c8454f8009a3d4088a855c778d5d7de394d5939",
+   "id": "apply_lea_effect1d8",
+   "length": 7,
+   "note": "lea NextRoundEffect +0x1d8",
+   "va": "0x144e29c49"
+  },
+  {
+   "expected_sha256": "dcef927143a78fd3529bcd1878b863a70d448cf10d0012e30fb9ecbcda31d78c",
+   "id": "apply_cmp_drawcount",
+   "length": 4,
+   "note": "cmp DrawSkillItemCount [rdi+0x10],0 (>0 gate)",
+   "va": "0x144e29c5b"
+  },
+  {
+   "expected_sha256": "93f89fe4dae3cb1e9069729d56ecbe8202ea92a0542ddcc252daffba904e2cf7",
+   "id": "apply_lea_delegate68",
+   "length": 4,
+   "note": "lea OnSoulModifiersChanged +0x68",
+   "va": "0x144e29d7b"
+  },
+  {
+   "expected_sha256": "71447d92ba07e88388a211f828ea6a221cf102988a5725918948ab46d295e964",
+   "id": "apply_set_active",
+   "length": 7,
+   "note": "mov byte [rsi+0x318],1 (unconditional)",
+   "va": "0x144e29d7f"
+  },
+  {
+   "expected_sha256": "0b21755eaae3b1761e9af38cc64a11fec9c0f7fb1a79f43a348bb257983bf5d9",
+   "id": "clear_round_entry",
+   "length": 16,
+   "note": "ClearRoundEffects (inferred) entry",
+   "va": "0x144e2cd30"
+  },
+  {
+   "expected_sha256": "4415342972d5b551370b0eabe8dddb170577129c7cc065bd231c3039e9410497",
+   "id": "clear_round_add2b0",
+   "length": 7,
+   "note": "lea ActiveRoundTotals +0x2b0",
+   "va": "0x144e2cd39"
+  },
+  {
+   "expected_sha256": "ed5e895faea8480e4832271977498c3b1e6253b268d51fbe43b45f23a79f0686",
+   "id": "clear_round_lea68",
+   "length": 4,
+   "note": "lea OnSoulModifiersChanged +0x68",
+   "va": "0x144e2cd45"
+  },
+  {
+   "expected_sha256": "7afe3a4ec59a935492a9a01ef408a92848fca020c39e1afcb2954f7c83358cc4",
+   "id": "clear_round_active0",
+   "length": 7,
+   "note": "mov byte [rbx+0x318],0",
+   "va": "0x144e2cd49"
+  },
+  {
+   "expected_sha256": "8dfba5598b52fef5f3b93950fb9c09bd35997e0b2c17eab95593f7593044aa94",
+   "id": "acc_round_entry",
+   "length": 12,
+   "note": "AccumulateNextRoundEffect (inferred) entry",
+   "va": "0x144e36190"
+  },
+  {
+   "expected_sha256": "fce397c354270f37876f608039b16edd9dce0b54ca158b1cbe9a67794dba33c6",
+   "id": "acc_round_alc",
+   "length": 3,
+   "note": "mov eax,[rdx+8] NextRoundEffect.AlcoholMaxBonus",
+   "va": "0x144e36199"
+  },
+  {
+   "expected_sha256": "9dcf97a184f32623d11a73124ceb99a5709b083721e878a16d78f596718ba7b2",
+   "id": "acc_round_add_alc",
+   "length": 2,
+   "note": "add [rcx],eax",
+   "va": "0x144e3619f"
+  },
+  {
+   "expected_sha256": "e9e95709a4031d7935ed111c7c4afeda2628d5570861bcef10442a5fcb48827e",
+   "id": "acc_round_offset",
+   "length": 3,
+   "note": "mov eax,[rdx+0xc] RequiredAlcoholOffset",
+   "va": "0x144e361a1"
+  },
+  {
+   "expected_sha256": "067d93ed1fe3f5434bb323607c973e8fb2a9ee0d9dc9f2990915a5f493f9ab6d",
+   "id": "acc_round_free",
+   "length": 3,
+   "note": "mov eax,[rdx+4] FreeChangeCountBonus",
+   "va": "0x144e361a7"
+  },
+  {
+   "expected_sha256": "22c26469c7241fdc8111f90d6d091ecb7217a38a6079c6022b8113adf14bab5b",
+   "id": "acc_round_coin_mul",
+   "length": 9,
+   "note": "movss xmm0,[rdx]; mulss xmm0,[rcx+0x10]",
+   "va": "0x144e361ad"
+  },
+  {
+   "expected_sha256": "ea0e3a1d7f7e9a0ebd021d1e358e3ca4ee54e40d5c4c78043a4e41113ca0f7f9",
+   "id": "acc_round_boosts_ptr",
+   "length": 4,
+   "note": "mov rbx,[rdx+0x28] SpecialDrinkRateBoosts ptr",
+   "va": "0x144e361bb"
+  },
+  {
+   "expected_sha256": "f205079d19ba6791ca7171a44a849b6cf9e830f30cac124d464f411e2bfe0b49",
+   "id": "acc_round_boosts_count",
+   "length": 4,
+   "note": "movsxd rax,[rdx+0x30] boost count",
+   "va": "0x144e361bf"
+  },
+  {
+   "expected_sha256": "f57086d862e0cda170b051231d58a06d6d61f24f977e37308af60cbe3dfcc073",
+   "id": "acc_round_boosts_stride",
+   "length": 8,
+   "note": "lea rbp,[rax+rax*2]; shl rbp,4 (stride 0x30)",
+   "va": "0x144e361c3"
+  },
+  {
+   "expected_sha256": "9e525e3158dc6496e21e0bc55fd9eb3744dd10ee39f3e0d999c553892cbbbd4a",
+   "id": "acc_round_drink_key",
+   "length": 4,
+   "note": "mov r10d,[rdi+0x34] DrinkID",
+   "va": "0x144e36262"
+  },
+  {
+   "expected_sha256": "01a575c3a1bd6d89c7d6646ccd5e3f5f7e79f92db3d3494d882e1928fa8843d4",
+   "id": "acc_round_mult_load",
+   "length": 5,
+   "note": "movss xmm0,[rbx+0x20]; rbx=elem+8 so RateMultiplier=elem+0x28",
+   "va": "0x144e36312"
+  },
+  {
+   "expected_sha256": "d93e054a831e86adfadb89c8d3543da945a28f2c25bc3dc80d52fb7adaf89b0e",
+   "id": "acc_round_mult_apply",
+   "length": 5,
+   "note": "mulss xmm0,[rax+4] and store entry value [rax+4]",
+   "va": "0x144e36317"
+  },
+  {
+   "expected_sha256": "4e2078bb74638ba9f16def0811a38ba619033056ad8cbd4e8a2a9e56cf968e76",
+   "id": "acc_passive_3ints",
+   "length": 17,
+   "note": "adds eff +0/+4/+8 into acc; ret",
+   "va": "0x144e36350"
+  },
+  {
+   "expected_sha256": "633ff85ae3445bbf98802d17f7f8d49299d731440a7ab869cd572d3306a017bd",
+   "id": "eq_entry",
+   "length": 6,
+   "note": "ModifierTotals equality entry",
+   "va": "0x144e36140"
+  },
+  {
+   "expected_sha256": "ad3ae1be19115df58643bef031c6cc988540b5c457aed1dc85f06d62a3b45adc",
+   "id": "eq_first_cmp",
+   "length": 4,
+   "note": "compares first dword",
+   "va": "0x144e36144"
+  },
+  {
+   "expected_sha256": "f721bf240f02bbd722284966be5f6f1fea5211ee7c87ae0011864fbe63acda91",
+   "id": "eq_coin_load",
+   "length": 5,
+   "note": "movss xmm0,[rdx+0x10]",
+   "va": "0x144e36162"
+  },
+  {
+   "expected_sha256": "be8e7b0cc20392f5022ff734dcdb7376928669b230057e64b951f79910aabb8d",
+   "id": "eq_map_call",
+   "length": 5,
+   "note": "call rel32 TMap equality 0x144e363b0",
+   "va": "0x144e36175"
+  },
+  {
+   "expected_sha256": "910387d611f5f9c79f433b80b3e779542995d6b5cc399da69b3b45f860bce871",
+   "id": "recalc_entry",
+   "length": 16,
+   "note": "RecalcPassiveTotals (inferred) entry",
+   "va": "0x144e32490"
+  },
+  {
+   "expected_sha256": "84b3658bc3dbca1bbe2003f2173f6867a246437c76f374822d48c403dd2e2a79",
+   "id": "recalc_map78",
+   "length": 4,
+   "note": "lea AcquiredSoulCounts +0x78",
+   "va": "0x144e324f3"
+  },
+  {
+   "expected_sha256": "f39cf72039e29179c309b55d162816b4b31557c5b33ff057d421f35c1e8f0078",
+   "id": "recalc_supersedes_ptr",
+   "length": 7,
+   "note": "mov rbx,[rax+0x158] SupersedesSoulIDs ptr",
+   "va": "0x144e326f3"
+  },
+  {
+   "expected_sha256": "b4597727edcbb86301d1dbfa33504c9f474380df00e9bc27a220293128507aa5",
+   "id": "recalc_supersedes_count",
+   "length": 7,
+   "note": "movsxd rax,[rax+0x160] SupersedesSoulIDs count",
+   "va": "0x144e326fa"
+  },
+  {
+   "expected_sha256": "430024983d787d98c5752822e63890692b824a8fb65c35d763d08a2fede2268e",
+   "id": "recalc_self_cmp",
+   "length": 3,
+   "note": "cmp [rbx],rax skips self-supersede",
+   "va": "0x144e32714"
+  },
+  {
+   "expected_sha256": "a5a17554d494ff2f4b00f06907ebe39e83611bc82d9ae14151e3b0df842bcd11",
+   "id": "recalc_local_coin1",
+   "length": 7,
+   "note": "mov dword [rbp],0x3f800000 local coin=1.0f",
+   "va": "0x144e3275a"
+  },
+  {
+   "expected_sha256": "a3efdd8009146ea000c7ea9ccb419b0ef0484cad04574c44beb54d37d344111b",
+   "id": "recalc_entry_stride",
+   "length": 4,
+   "note": "lea rsi,[rax+rax*4] map entry stride 0x14",
+   "va": "0x144e32888"
+  },
+  {
+   "expected_sha256": "f759c9dc6744bc02548a4effc965eba7c483976c8573d48ba77040b2d0949f00",
+   "id": "recalc_count_gt0",
+   "length": 6,
+   "note": "cmp dword [r14+rsi*4+8],0 count gate",
+   "va": "0x144e3288c"
+  },
+  {
+   "expected_sha256": "9fc2c8b5f5b89e9cc9220c6657d4525f2a551439ead97486c425c4435b904724",
+   "id": "recalc_hash_const",
+   "length": 7,
+   "note": "add r9d,0x9e3779b9 TSet hash mix constant",
+   "va": "0x144e328b2"
+  },
+  {
+   "expected_sha256": "d9a7c74ef89f863ed0f0449f4d6be0c4b6107029d8f693126c4c9534fe11a971",
+   "id": "recalc_map320",
+   "length": 7,
+   "note": "lea SoulCache +0x320",
+   "va": "0x144e3292b"
+  },
+  {
+   "expected_sha256": "de7a2db5716a4fa8092c4359e0793c24d69887c72417f31c5faf7e0979f0acca",
+   "id": "recalc_passive_1c8",
+   "length": 7,
+   "note": "lea PassiveEffect +0x1c8",
+   "va": "0x144e32950"
+  },
+  {
+   "expected_sha256": "db578f7c8b7196e6f0d86de473790490d06ae48bdb0de9306e71fe859d63ce3b",
+   "id": "recalc_stack_loop",
+   "length": 5,
+   "note": "cmp ebx,[r14+rsi*4+8]; jl stack loop",
+   "va": "0x144e32962"
+  },
+  {
+   "expected_sha256": "592c31ac79abf3d5863101aa72476d4d2185b0ebc9a0121053161d2bfacc4841",
+   "id": "recalc_notify68",
+   "length": 4,
+   "note": "lea OnSoulModifiersChanged +0x68",
+   "va": "0x144e329d7"
+  },
+  {
+   "expected_sha256": "836ffb7a29dcd5608463531d854b31ed2ae558dd92756f27af8e5cc7074b7ef3",
+   "id": "recalc_notify_call",
+   "length": 5,
+   "note": "call rel32 broadcast 0x142302eb0",
+   "va": "0x144e329e0"
+  },
+  {
+   "expected_sha256": "e83d15388f5f71ff5c0995d50c753902e03e272b3240210e2708dff37d120657",
+   "id": "reset_entry",
+   "length": 16,
+   "note": "ResetRunState (inferred) entry",
+   "va": "0x144e344b0"
+  },
+  {
+   "expected_sha256": "034912dffdb204d17f998208c496d07bd1afac892df5fc7e11809c95de09c33a",
+   "id": "reset_clear78",
+   "length": 4,
+   "note": "clear AcquiredSoulCounts map +0x78",
+   "va": "0x144e344d3"
+  },
+  {
+   "expected_sha256": "1561d2fb58243a727355ee5540efb2b6b093680424b91379b8369cab7b363a41",
+   "id": "reset_c8",
+   "length": 7,
+   "note": "clear OwnedKeyItemIDs +0xc8",
+   "va": "0x144e34561"
+  },
+  {
+   "expected_sha256": "425a162cae13a1006a05016c887ad802a48c04c893818cbb4727accb0b31edaf",
+   "id": "reset_d8",
+   "length": 7,
+   "note": "clear EverAcquiredKeyItemIDs +0xd8",
+   "va": "0x144e3458f"
+  },
+  {
+   "expected_sha256": "b92df819e9e9fb467fb7ba11701b2c6130caf688007fa9930aba3aa67d636af1",
+   "id": "reset_flag31a",
+   "length": 7,
+   "note": "mov byte [rbx+0x31a],0",
+   "va": "0x144e34596"
+  },
+  {
+   "expected_sha256": "2ed77a108f1f3c0956c2d0f5e5f4ebfbaa99b487c781d396a0addb18d1e77af0",
+   "id": "reset_108",
+   "length": 7,
+   "note": "clear PendingNextRoundSoulIDs +0x108",
+   "va": "0x144e345c4"
+  },
+  {
+   "expected_sha256": "5a5e3bfc6cd78fef1bc3030e92bd47666d57f80e3a0c0cef2fdc8b71da0cae29",
+   "id": "reset_118",
+   "length": 7,
+   "note": "clear RecentAcquiredSoulIDs +0x118",
+   "va": "0x144e345f2"
+  },
+  {
+   "expected_sha256": "70a5273692f683489fa2cc47fe049b1648184a5973bcdf26c5c7e39885f4f2b9",
+   "id": "reset_e8",
+   "length": 7,
+   "note": "clear KeyItemsReturnedThisWin +0xe8",
+   "va": "0x144e34654"
+  },
+  {
+   "expected_sha256": "6f03af9e8ee8dabcdfc85ca3a60ca61f7ab18043cecf9ede7641d14859145df3",
+   "id": "reset_f8",
+   "length": 7,
+   "note": "clear KeyItemsSpitThisWin +0xf8",
+   "va": "0x144e34686"
+  },
+  {
+   "expected_sha256": "8fbe9ee300c171a3ca180b7b0319b2f1ec8085c92257b784ef4779e96ed28797",
+   "id": "reset_call_assign",
+   "length": 5,
+   "note": "call SearchAssignments reset 0x144e2a9c0",
+   "va": "0x144e346bb"
+  },
+  {
+   "expected_sha256": "d59ef1fc88041ec2c8a645651bb02f0fd4f04540d004362fc09c83771a732071",
+   "id": "reset_call_round",
+   "length": 5,
+   "note": "call DefaultTotals 0x144e365b0",
+   "va": "0x144e346c7"
+  },
+  {
+   "expected_sha256": "e856bf07759cc10587ac9c19763b9847976c0ed88731be7bbab844c47a1d4626",
+   "id": "reset_active0",
+   "length": 7,
+   "note": "mov byte [rbx+0x318],0",
+   "va": "0x144e346ce"
+  },
+  {
+   "expected_sha256": "757d9f17eb6a7bd708787123e100c234645a8e68335d38e981b64db16002f342",
+   "id": "reset_call_recalc",
+   "length": 5,
+   "note": "call RecalcPassiveTotals 0x144e32490",
+   "va": "0x144e346d8"
+  },
+  {
+   "expected_sha256": "7c35f9b7a17dc82a566b4bb7ad69e749980c66a74a734ffa2bd6400cb5b48402",
+   "id": "reset_delegate58",
+   "length": 4,
+   "note": "lea OnKeyItemsChanged +0x58",
+   "va": "0x144e346dd"
+  },
+  {
+   "expected_sha256": "ed5e895faea8480e4832271977498c3b1e6253b268d51fbe43b45f23a79f0686",
+   "id": "reset_delegate68",
+   "length": 4,
+   "note": "lea OnSoulModifiersChanged +0x68",
+   "va": "0x144e346eb"
+  },
+  {
+   "expected_sha256": "aa5d9d74ddbfadacad1ba5f69d9bd9203254dcba6926e79b04ca2fea014c1019",
+   "id": "restore_entry",
+   "length": 13,
+   "note": "RestoreFromSave soul-state routine (inferred) entry",
+   "va": "0x144e31ec0"
+  },
+  {
+   "expected_sha256": "91429b9a0e15ef256ff73f94e0f90364fee8e5aa48399976b0f8de0c700aeac6",
+   "id": "restore_cmp_c0",
+   "length": 7,
+   "note": "cmp dword [rcx+0xc0],1 registry guard before map clear",
+   "va": "0x144e31ee1"
+  },
+  {
+   "expected_sha256": "f75b5004655969223c9e774859438c9f1c01a70f4996f94d3fe0f846be6018e6",
+   "id": "restore_save1f0",
+   "length": 7,
+   "note": "lea SaveGame AcquiredSoulCounts +0x1f0",
+   "va": "0x144e320f7"
+  },
+  {
+   "expected_sha256": "fa3ffe04ead2e8e4d1a5b878815c1f7e24181ba2e0ef2d15b7477db7c3dc2ca4",
+   "id": "restore_save240",
+   "length": 7,
+   "note": "load SaveGame OwnedKeyItemIDs +0x240",
+   "va": "0x144e322bf"
+  },
+  {
+   "expected_sha256": "8bf88f0cbec1c6fbbed8a84d54f56b57f84cc929009018d2d47ce3a82c62ec91",
+   "id": "restore_save250",
+   "length": 7,
+   "note": "load SaveGame EverAcquiredKeyItemIDs +0x250",
+   "va": "0x144e322f8"
+  },
+  {
+   "expected_sha256": "90cfd54b2a63dea91fb21a93fa51a858d39328b8635d77b75e9ed9f48d88a8c6",
+   "id": "restore_save260",
+   "length": 7,
+   "note": "load SaveGame PendingNextRoundSoulIDs +0x260",
+   "va": "0x144e32332"
+  },
+  {
+   "expected_sha256": "6500a2eec71daf2a6776560d3ab38eaef16eb25274aadc5c715054a0cdd63f75",
+   "id": "restore_save270",
+   "length": 7,
+   "note": "load SaveGame RecentAcquiredSoulIDs +0x270",
+   "va": "0x144e32392"
+  },
+  {
+   "expected_sha256": "f0de4bd66c7ad63fdcd3449b9f0f1567eca70231dd7b0acf09b8531811352193",
+   "id": "restore_trim5",
+   "length": 3,
+   "note": "add esi,-5; keeps last 5 recent soul IDs",
+   "va": "0x144e323e4"
+  },
+  {
+   "expected_sha256": "d48917de234daef2598cf23788c3c0ffca3e86dfec95a7b9d3c64f97e8e1e52b",
+   "id": "restore_call_assign",
+   "length": 5,
+   "note": "call SearchAssignments reset 0x144e2a9c0",
+   "va": "0x144e3242a"
+  },
+  {
+   "expected_sha256": "0d81298b5fbaca364517697d89497e483c95046d205ac0f4be5d64f3ca6ce14f",
+   "id": "restore_call_round",
+   "length": 5,
+   "note": "call DefaultTotals 0x144e365b0",
+   "va": "0x144e32436"
+  },
+  {
+   "expected_sha256": "fe767ffcb99576df397ebcecce7492ce75fd1db8696d67755b952c397c0a3d5d",
+   "id": "restore_active0",
+   "length": 8,
+   "note": "mov byte [r13+0x318],0",
+   "va": "0x144e3243d"
+  },
+  {
+   "expected_sha256": "6339395e696c7538150766c953c623e01acda5036754d44d9be71c54e7a50436",
+   "id": "restore_call_recalc",
+   "length": 5,
+   "note": "call RecalcPassiveTotals 0x144e32490 (notify=0)",
+   "va": "0x144e32448"
+  },
+  {
+   "expected_sha256": "f47e33aa623df5be8fbb55cd5912f8eefc5af118841cc4dd4450bbaa09807cd3",
+   "id": "restore_delegate58",
+   "length": 4,
+   "note": "lea OnKeyItemsChanged +0x58",
+   "va": "0x144e3244d"
+  },
+  {
+   "expected_sha256": "078d20e52795b7bcc8b712a142457d44eae424da3b61c9a0985ba5829c3ec94f",
+   "id": "restore_delegate68",
+   "length": 4,
+   "note": "lea OnSoulModifiersChanged +0x68",
+   "va": "0x144e3245a"
+  },
+  {
+   "expected_sha256": "fcfc67d12a06558d92183fac8b787a1f805d64c55f8fa403b981928cd7bd81c3",
+   "id": "write_entry",
+   "length": 16,
+   "note": "WriteToSave soul-state routine (inferred) entry; null SaveGame returns",
+   "va": "0x144e35e90"
+  },
+  {
+   "expected_sha256": "945bddcc8ab8adcce93db844c9a2fcd9f59bcd6e03aeb9d9e53e9880cdde08b3",
+   "id": "write_save1f0",
+   "length": 7,
+   "note": "lea SaveGame AcquiredSoulCounts +0x1f0",
+   "va": "0x144e35eb2"
+  },
+  {
+   "expected_sha256": "08f4113ebac9e7408027d9f573c940a5a01e062424785b91512324b209529095",
+   "id": "write_src78",
+   "length": 4,
+   "note": "lea subsystem AcquiredSoulCounts +0x78",
+   "va": "0x144e35eb9"
+  },
+  {
+   "expected_sha256": "4f62bd72c74e9838d74c826fa23f7f99396ea4256821b56ee07b3e0a54f4f9a1",
+   "id": "write_save240",
+   "length": 7,
+   "note": "lea SaveGame OwnedKeyItemIDs +0x240",
+   "va": "0x144e35f48"
+  },
+  {
+   "expected_sha256": "dae578447b460ac8677973cbc708d0cce16e884da13d3808cdc9b0f334e8bd0f",
+   "id": "write_src_c8",
+   "length": 7,
+   "note": "lea subsystem OwnedKeyItemIDs +0xc8",
+   "va": "0x144e35f5a"
+  },
+  {
+   "expected_sha256": "af3721f4f8f489308bde99a22e8cc2e41fdfaa14aba8fa9663b97159a197f76e",
+   "id": "write_src_d8",
+   "length": 7,
+   "note": "lea subsystem EverAcquiredKeyItemIDs +0xd8",
+   "va": "0x144e3607f"
+  },
+  {
+   "expected_sha256": "8ba5b0636e08b51e7d47f1f54f1d99410ff24b05bd5d5bd3261461f08b7681d1",
+   "id": "write_save250",
+   "length": 7,
+   "note": "lea SaveGame EverAcquiredKeyItemIDs +0x250",
+   "va": "0x144e36086"
+  },
+  {
+   "expected_sha256": "9b2ac043ee66bb9716b8070980e35ed8ac4b941d46c9c7cc4c5eb3b7b8d7d1c3",
+   "id": "write_src108",
+   "length": 7,
+   "note": "lea subsystem PendingNextRoundSoulIDs +0x108",
+   "va": "0x144e360f5"
+  },
+  {
+   "expected_sha256": "d12275d2fb096ff6b9aa3064cfea44daddfb403007a67c546d0149704717bd42",
+   "id": "write_save260",
+   "length": 7,
+   "note": "lea SaveGame PendingNextRoundSoulIDs +0x260",
+   "va": "0x144e360fc"
+  },
+  {
+   "expected_sha256": "6dd7071fae5facc3c54fb77fb23112275dc8a43f080f7fae29d8c32199c814c1",
+   "id": "write_src118",
+   "length": 7,
+   "note": "lea subsystem RecentAcquiredSoulIDs +0x118",
+   "va": "0x144e36108"
+  },
+  {
+   "expected_sha256": "a8f55c60d66bc66f5d1fb801d390ac47a606616e88d0cf3eb172ddd8f5747ef9",
+   "id": "write_save270",
+   "length": 7,
+   "note": "lea SaveGame RecentAcquiredSoulIDs +0x270",
+   "va": "0x144e3610f"
+  },
+  {
+   "expected_sha256": "a1cd4971c87c5e9de35393ffb742322a627c462ff28a42fb8cde0a6ac94fe860",
+   "id": "registry_entry",
+   "length": 15,
+   "note": "RebuildAssetMaps (inferred) entry",
+   "va": "0x144e29da0"
+  },
+  {
+   "expected_sha256": "61f86b0c19883d35478e98732c8e74b6d65b8d57859b6f7de431ec4f80c96a5b",
+   "id": "registry_set_c0",
+   "length": 7,
+   "note": "mov byte [rcx+0x3c0],1",
+   "va": "0x144e29dca"
+  },
+  {
+   "expected_sha256": "1cb2e177088b512f1d9ac5bd41bbb23f43da83940f91ac3d176eb81dcb702b32",
+   "id": "registry_map320",
+   "length": 7,
+   "note": "lea SoulCache +0x320",
+   "va": "0x144e29dd6"
+  },
+  {
+   "expected_sha256": "ca74cf0aa445b0d66c8e0865b8788d3cec01427facdc5de143068164bf3462bf",
+   "id": "registry_set_c1",
+   "length": 6,
+   "note": "store DemoBuild() result to +0x3c1",
+   "va": "0x144e29ddd"
+  },
+  {
+   "expected_sha256": "26de96321e796eba2b9428befb93d271649fb43b076772f717d79cd03e65cc77",
+   "id": "registry_add370",
+   "length": 7,
+   "note": "lea KeyItemCache +0x370",
+   "va": "0x144e29e68"
+  },
+  {
+   "expected_sha256": "803307f17380e1e81fc706a940cbb8877c7f7b99442b3be1b9d2b5de6d9ca9aa",
+   "id": "drink_mult_entry",
+   "length": 18,
+   "note": "GetSpecialDrinkRateMultiplier (inferred) entry",
+   "va": "0x144e2e120"
+  },
+  {
+   "expected_sha256": "621ac8338243bb5c9d06a57c95f533ba42ff2377bc4f2f6a270e8e4aa576461b",
+   "id": "drink_mult_map2c8",
+   "length": 7,
+   "note": "mov rdx,[rdx+0x2c8] ActiveRoundTotals.SpecialDrinkRates",
+   "va": "0x144e2e15d"
+  },
+  {
+   "expected_sha256": "64aebf18561230e084b2eb6fbdb5736afa72df6229daa3447d6c30cb9076a913",
+   "id": "drink_mult_default",
+   "length": 8,
+   "note": "movss xmm0,[rip+...] default 1.0f constant",
+   "va": "0x144e2e187"
+  },
+  {
+   "expected_sha256": "149b18cb33e877e776f05c98821e649edc2e0933a9af7c6a2a528d7bd3c760f2",
+   "id": "demo_gate",
+   "length": 4,
+   "note": "DemoBuild returns false: xor al,al; ret",
+   "va": "0x144480680"
+  },
+  {
+   "expected_sha256": "e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c",
+   "id": "float_one",
+   "length": 4,
+   "note": "1.0f constant 0x3f800000",
+   "va": "0x146926338"
+  },
+  {
+   "expected_sha256": "b2c6a8c83803ff33154c42757d93d1a39e827f2745b79e92eb09bd4db3aa8e7a",
+   "id": "float_epsilon_1e8",
+   "length": 4,
+   "note": "1e-8f epsilon constant used by NextRoundEffect default predicate",
+   "va": "0x14693de04"
+  }
+ ],
+ "caveats": [
+  {
+   "id": "C05",
+   "note": "Owner caveat C05 is the U11 SelfDestructTrick/EscapeSpecialSouls battle/drink combination math. This slice recovers the SoulSubsystem passive/round aggregation and query arithmetic that such consumers would read, but does not decode those battle/drink consumer bodies; C05 consumption math remains open for its owner.",
+   "status": "outside_this_slice_but_aggregation_recovered"
+  },
+  {
+   "id": "C06",
+   "note": "Owner caveat C06 is the U17 ResultIndex constructor 0x144479600 (default Value=1 inferred from propertyless serialization). This slice is limited to BCS_SoulSubsystem effect totals/queries and does not address ResultIndex.",
+   "status": "outside_this_slice"
+  },
+  {
+   "id": "C07",
+   "note": "Owner caveat C07 is U18 native reward-effect bodies and the reward-reject chain. This slice recovers SoulSubsystem passive/round aggregation and its save/restore lifecycle, not reward-effect slot execution; agent-35/54 helper deliverables cover that area separately.",
+   "status": "outside_this_slice"
+  },
+  {
+   "id": "H01",
+   "note": "Cooked souls.json omits bIsEnabled for all 54 assets; RebuildAssetMaps requires byte[asset+0x30]!=0. The assumption that omission decodes the native default true is a hypothesis (UE default-value omission); this slice verifies the runtime filter byte, not the CDO default.",
+   "status": "hypothesis_cooked_default"
+  },
+  {
+   "id": "H02",
+   "note": "Recovery is from raw exe byte anchors, 23 full function SHA-256 digests, rel32 call targets, name-table pairs, disassembly, and deterministic model vectors. No Unicorn emulation or live game process trace was run in this slice; console/host runtime integration remains pending.",
+   "status": "static_recovery_no_unicorn"
+  },
+  {
+   "id": "H03",
+   "note": "The sole direct rel32 call site to ApplyPendingNextRoundEffects found by scanning .text is 0x144debbcb (verified by rel32 check; outside the helper bodies hashed here); the enclosing caller's phase/naming was not decoded in this slice. Active flag and round totals are the native contract for that caller.",
+   "status": "consumer_xref_undecoded"
+  }
+ ],
+ "checks": [
+  {
+   "actual": 151393064,
+   "expected": 151393064,
+   "id": "meta:exe_size",
+   "kind": "exe_meta",
+   "ok": true
+  },
+  {
+   "actual": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+   "expected": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+   "id": "meta:exe_sha256",
+   "kind": "exe_meta",
+   "ok": true
+  },
+  {
+   "actual": "0x140000000",
+   "expected": "0x140000000",
+   "id": "meta:image_base",
+   "kind": "exe_meta",
+   "ok": true
+  },
+  {
+   "actual_hex": "40534883ec20488b4220",
+   "expected_hex": "40534883ec20488b4220",
+   "id": "gfc_entry",
+   "kind": "bytes",
+   "length": 10,
+   "note": "GetFreeChangeCount wrapper entry (frame bump)",
+   "ok": true,
+   "va": "0x144d1f830"
+  },
+  {
+   "actual_hex": "8b81b402000003814c020000c3",
+   "expected_hex": "8b81b402000003814c020000c3",
+   "id": "gfc_impl",
+   "kind": "bytes",
+   "length": 13,
+   "note": "impl: eax=[rcx+0x2b4]; add eax,[rcx+0x24c]; ret",
+   "ok": true,
+   "va": "0x144e2da80"
+  },
+  {
+   "actual_hex": "488b42204533c94885c0410f95c14c03c84c894a208b8150020000418900c3",
+   "expected_hex": "488b42204533c94885c0410f95c14c03c84c894a208b8150020000418900c3",
+   "id": "handlimit_body",
+   "kind": "bytes",
+   "length": 31,
+   "note": "GetHandLimitBonus inline body reads [rcx+0x250]",
+   "ok": true,
+   "va": "0x144d1faa0"
+  },
+  {
+   "actual_hex": "488b42204533c94885c0410f95c14c03c84c894a208b8148020000418900c3",
+   "expected_hex": "488b42204533c94885c0410f95c14c03c84c894a208b8148020000418900c3",
+   "id": "passive_alc_body",
+   "kind": "bytes",
+   "length": 31,
+   "note": "GetPassiveAlcoholMaxBonus inline body reads [rcx+0x248]",
+   "ok": true,
+   "va": "0x144d20130"
+  },
+  {
+   "actual_hex": "40534883ec20488b4220",
+   "expected_hex": "40534883ec20488b4220",
+   "id": "pending_alc_entry",
+   "kind": "bytes",
+   "length": 10,
+   "note": "GetPendingNextRoundAlcoholMaxBonus wrapper entry",
+   "ok": true,
+   "va": "0x144d20480"
+  },
+  {
+   "actual_hex": "488b42204533c94885c0410f95c14c03c84c894a208b81b0020000418900c3",
+   "expected_hex": "488b42204533c94885c0410f95c14c03c84c894a208b81b0020000418900c3",
+   "id": "round_alc_body",
+   "kind": "bytes",
+   "length": 31,
+   "note": "GetRoundAlcoholMaxBonus inline body reads [rcx+0x2b0]",
+   "ok": true,
+   "va": "0x144d20960"
+  },
+  {
+   "actual_hex": "488b42204533c94885c0410f95c14c03c84c894a208b81c0020000418900c3",
+   "expected_hex": "488b42204533c94885c0410f95c14c03c84c894a208b81c0020000418900c3",
+   "id": "round_coin_body",
+   "kind": "bytes",
+   "length": 31,
+   "note": "GetRoundCoinGainedMultiplier inline body reads [rcx+0x2c0]",
+   "ok": true,
+   "va": "0x144d20980"
+  },
+  {
+   "actual_hex": "488b42204533c94885c0410f95c14c03c84c894a200fb68118030000418800c3",
+   "expected_hex": "488b42204533c94885c0410f95c14c03c84c894a200fb68118030000418800c3",
+   "id": "round_active_body",
+   "kind": "bytes",
+   "length": 32,
+   "note": "IsRoundEffectsActive inline body reads byte [rcx+0x318]",
+   "ok": true,
+   "va": "0x144d23d30"
+  },
+  {
+   "actual_hex": "488d9160020000",
+   "expected_hex": "488d9160020000",
+   "id": "passive_totals_map_lea",
+   "kind": "bytes",
+   "length": 7,
+   "note": "GetPassiveTotals: lea TMap source at +0x260",
+   "ok": true,
+   "va": "0x144d20386"
+  },
+  {
+   "actual_hex": "8b8148020000",
+   "expected_hex": "8b8148020000",
+   "id": "passive_totals_p0",
+   "kind": "bytes",
+   "length": 6,
+   "note": "GetPassiveTotals loads AlcoholMaxBonus +0x248",
+   "ok": true,
+   "va": "0x144d2038d"
+  },
+  {
+   "actual_hex": "f30f108158020000",
+   "expected_hex": "f30f108158020000",
+   "id": "passive_totals_coin",
+   "kind": "bytes",
+   "length": 8,
+   "note": "GetPassiveTotals loads float CoinGainedMultiplier +0x258",
+   "ok": true,
+   "va": "0x144d20393"
+  },
+  {
+   "actual_hex": "8b814c020000",
+   "expected_hex": "8b814c020000",
+   "id": "passive_totals_p1",
+   "kind": "bytes",
+   "length": 6,
+   "note": "GetPassiveTotals loads FreeChangeCountBonus +0x24c",
+   "ok": true,
+   "va": "0x144d2039e"
+  },
+  {
+   "actual_hex": "8b8150020000",
+   "expected_hex": "8b8150020000",
+   "id": "passive_totals_p2",
+   "kind": "bytes",
+   "length": 6,
+   "note": "GetPassiveTotals loads HandLimitBonus +0x250",
+   "ok": true,
+   "va": "0x144d203a7"
+  },
+  {
+   "actual_hex": "8b8154020000",
+   "expected_hex": "8b8154020000",
+   "id": "passive_totals_p3",
+   "kind": "bytes",
+   "length": 6,
+   "note": "GetPassiveTotals loads RequiredAlcoholOffset +0x254",
+   "ok": true,
+   "va": "0x144d203b0"
+  },
+  {
+   "actual_hex": "488d91c8020000",
+   "expected_hex": "488d91c8020000",
+   "id": "round_totals_map_lea",
+   "kind": "bytes",
+   "length": 7,
+   "note": "GetRoundTotals: lea TMap source at +0x2c8",
+   "ok": true,
+   "va": "0x144d209e6"
+  },
+  {
+   "actual_hex": "8b81b0020000",
+   "expected_hex": "8b81b0020000",
+   "id": "round_totals_alc",
+   "kind": "bytes",
+   "length": 6,
+   "note": "GetRoundTotals loads AlcoholMaxBonus +0x2b0",
+   "ok": true,
+   "va": "0x144d209ed"
+  },
+  {
+   "actual_hex": "f30f1081c0020000",
+   "expected_hex": "f30f1081c0020000",
+   "id": "round_totals_coin",
+   "kind": "bytes",
+   "length": 8,
+   "note": "GetRoundTotals loads float CoinGainedMultiplier +0x2c0",
+   "ok": true,
+   "va": "0x144d209f3"
+  },
+  {
+   "actual_hex": "8b81b4020000",
+   "expected_hex": "8b81b4020000",
+   "id": "round_totals_free",
+   "kind": "bytes",
+   "length": 6,
+   "note": "GetRoundTotals loads FreeChangeCountBonus +0x2b4",
+   "ok": true,
+   "va": "0x144d209fe"
+  },
+  {
+   "actual_hex": "8b81b8020000",
+   "expected_hex": "8b81b8020000",
+   "id": "round_totals_hand",
+   "kind": "bytes",
+   "length": 6,
+   "note": "GetRoundTotals loads HandLimitBonus +0x2b8",
+   "ok": true,
+   "va": "0x144d20a07"
+  },
+  {
+   "actual_hex": "8b81bc020000",
+   "expected_hex": "8b81bc020000",
+   "id": "round_totals_offset",
+   "kind": "bytes",
+   "length": 6,
+   "note": "GetRoundTotals loads RequiredAlcoholOffset +0x2bc",
+   "ok": true,
+   "va": "0x144d20a10"
+  },
+  {
+   "actual_hex": "48896c24205741564157",
+   "expected_hex": "48896c24205741564157",
+   "id": "pending_impl_entry",
+   "kind": "bytes",
+   "length": 10,
+   "note": "GetPendingNextRoundAlcoholMaxBonus impl entry",
+   "ok": true,
+   "va": "0x144e2db80"
+  },
+  {
+   "actual_hex": "488bb908010000",
+   "expected_hex": "488bb908010000",
+   "id": "pending_impl_array108",
+   "kind": "bytes",
+   "length": 7,
+   "note": "impl reads PendingNextRoundSoulIDs +0x108",
+   "ok": true,
+   "va": "0x144e2db8e"
+  },
+  {
+   "actual_hex": "488d8d20030000",
+   "expected_hex": "488d8d20030000",
+   "id": "pending_impl_map320",
+   "kind": "bytes",
+   "length": 7,
+   "note": "impl lea SoulCache +0x320",
+   "ok": true,
+   "va": "0x144e2dbe8"
+  },
+  {
+   "actual_hex": "4403b1e0010000",
+   "expected_hex": "4403b1e0010000",
+   "id": "pending_impl_add1e0",
+   "kind": "bytes",
+   "length": 7,
+   "note": "impl adds NextRoundEffect.AlcoholMaxBonus [soul+0x1e0]",
+   "ok": true,
+   "va": "0x144e2dc01"
+  },
+  {
+   "actual_hex": "488bc45641574883ec5848896818",
+   "expected_hex": "488bc45641574883ec5848896818",
+   "id": "apply_entry",
+   "kind": "bytes",
+   "length": 14,
+   "note": "ApplyPendingNextRoundEffects (inferred) entry",
+   "ok": true,
+   "va": "0x144e29b90"
+  },
+  {
+   "actual_hex": "e8e2c90000",
+   "expected_hex": "e8e2c90000",
+   "id": "apply_call_reset_round",
+   "kind": "bytes",
+   "length": 5,
+   "note": "call rel32 to DefaultTotals 0x144e365b0",
+   "ok": true,
+   "va": "0x144e29bc9"
+  },
+  {
+   "actual_hex": "4c8d8e08010000",
+   "expected_hex": "4c8d8e08010000",
+   "id": "apply_lea_pending",
+   "kind": "bytes",
+   "length": 7,
+   "note": "lea PendingNextRoundSoulIDs +0x108",
+   "ok": true,
+   "va": "0x144e29bce"
+  },
+  {
+   "actual_hex": "488db8d8010000",
+   "expected_hex": "488db8d8010000",
+   "id": "apply_lea_effect1d8",
+   "kind": "bytes",
+   "length": 7,
+   "note": "lea NextRoundEffect +0x1d8",
+   "ok": true,
+   "va": "0x144e29c49"
+  },
+  {
+   "actual_hex": "837f1000",
+   "expected_hex": "837f1000",
+   "id": "apply_cmp_drawcount",
+   "kind": "bytes",
+   "length": 4,
+   "note": "cmp DrawSkillItemCount [rdi+0x10],0 (>0 gate)",
+   "ok": true,
+   "va": "0x144e29c5b"
+  },
+  {
+   "actual_hex": "488d4e68",
+   "expected_hex": "488d4e68",
+   "id": "apply_lea_delegate68",
+   "kind": "bytes",
+   "length": 4,
+   "note": "lea OnSoulModifiersChanged +0x68",
+   "ok": true,
+   "va": "0x144e29d7b"
+  },
+  {
+   "actual_hex": "c6861803000001",
+   "expected_hex": "c6861803000001",
+   "id": "apply_set_active",
+   "kind": "bytes",
+   "length": 7,
+   "note": "mov byte [rsi+0x318],1 (unconditional)",
+   "ok": true,
+   "va": "0x144e29d7f"
+  },
+  {
+   "actual_hex": "40534883ec20488bd94881c1b0020000",
+   "expected_hex": "40534883ec20488bd94881c1b0020000",
+   "id": "clear_round_entry",
+   "kind": "bytes",
+   "length": 16,
+   "note": "ClearRoundEffects (inferred) entry",
+   "ok": true,
+   "va": "0x144e2cd30"
+  },
+  {
+   "actual_hex": "4881c1b0020000",
+   "expected_hex": "4881c1b0020000",
+   "id": "clear_round_add2b0",
+   "kind": "bytes",
+   "length": 7,
+   "note": "lea ActiveRoundTotals +0x2b0",
+   "ok": true,
+   "va": "0x144e2cd39"
+  },
+  {
+   "actual_hex": "488d4b68",
+   "expected_hex": "488d4b68",
+   "id": "clear_round_lea68",
+   "kind": "bytes",
+   "length": 4,
+   "note": "lea OnSoulModifiersChanged +0x68",
+   "ok": true,
+   "va": "0x144e2cd45"
+  },
+  {
+   "actual_hex": "c6831803000000",
+   "expected_hex": "c6831803000000",
+   "id": "clear_round_active0",
+   "kind": "bytes",
+   "length": 7,
+   "note": "mov byte [rbx+0x318],0",
+   "ok": true,
+   "va": "0x144e2cd49"
+  },
+  {
+   "actual_hex": "40535541564883ec508b4208",
+   "expected_hex": "40535541564883ec508b4208",
+   "id": "acc_round_entry",
+   "kind": "bytes",
+   "length": 12,
+   "note": "AccumulateNextRoundEffect (inferred) entry",
+   "ok": true,
+   "va": "0x144e36190"
+  },
+  {
+   "actual_hex": "8b4208",
+   "expected_hex": "8b4208",
+   "id": "acc_round_alc",
+   "kind": "bytes",
+   "length": 3,
+   "note": "mov eax,[rdx+8] NextRoundEffect.AlcoholMaxBonus",
+   "ok": true,
+   "va": "0x144e36199"
+  },
+  {
+   "actual_hex": "0101",
+   "expected_hex": "0101",
+   "id": "acc_round_add_alc",
+   "kind": "bytes",
+   "length": 2,
+   "note": "add [rcx],eax",
+   "ok": true,
+   "va": "0x144e3619f"
+  },
+  {
+   "actual_hex": "8b420c",
+   "expected_hex": "8b420c",
+   "id": "acc_round_offset",
+   "kind": "bytes",
+   "length": 3,
+   "note": "mov eax,[rdx+0xc] RequiredAlcoholOffset",
+   "ok": true,
+   "va": "0x144e361a1"
+  },
+  {
+   "actual_hex": "8b4204",
+   "expected_hex": "8b4204",
+   "id": "acc_round_free",
+   "kind": "bytes",
+   "length": 3,
+   "note": "mov eax,[rdx+4] FreeChangeCountBonus",
+   "ok": true,
+   "va": "0x144e361a7"
+  },
+  {
+   "actual_hex": "f30f1002f30f594110",
+   "expected_hex": "f30f1002f30f594110",
+   "id": "acc_round_coin_mul",
+   "kind": "bytes",
+   "length": 9,
+   "note": "movss xmm0,[rdx]; mulss xmm0,[rcx+0x10]",
+   "ok": true,
+   "va": "0x144e361ad"
+  },
+  {
+   "actual_hex": "488b5a28",
+   "expected_hex": "488b5a28",
+   "id": "acc_round_boosts_ptr",
+   "kind": "bytes",
+   "length": 4,
+   "note": "mov rbx,[rdx+0x28] SpecialDrinkRateBoosts ptr",
+   "ok": true,
+   "va": "0x144e361bb"
+  },
+  {
+   "actual_hex": "48634230",
+   "expected_hex": "48634230",
+   "id": "acc_round_boosts_count",
+   "kind": "bytes",
+   "length": 4,
+   "note": "movsxd rax,[rdx+0x30] boost count",
+   "ok": true,
+   "va": "0x144e361bf"
+  },
+  {
+   "actual_hex": "488d2c4048c1e504",
+   "expected_hex": "488d2c4048c1e504",
+   "id": "acc_round_boosts_stride",
+   "kind": "bytes",
+   "length": 8,
+   "note": "lea rbp,[rax+rax*2]; shl rbp,4 (stride 0x30)",
+   "ok": true,
+   "va": "0x144e361c3"
+  },
+  {
+   "actual_hex": "448b5734",
+   "expected_hex": "448b5734",
+   "id": "acc_round_drink_key",
+   "kind": "bytes",
+   "length": 4,
+   "note": "mov r10d,[rdi+0x34] DrinkID",
+   "ok": true,
+   "va": "0x144e36262"
+  },
+  {
+   "actual_hex": "f30f104320",
+   "expected_hex": "f30f104320",
+   "id": "acc_round_mult_load",
+   "kind": "bytes",
+   "length": 5,
+   "note": "movss xmm0,[rbx+0x20]; rbx=elem+8 so RateMultiplier=elem+0x28",
+   "ok": true,
+   "va": "0x144e36312"
+  },
+  {
+   "actual_hex": "f30f594004",
+   "expected_hex": "f30f594004",
+   "id": "acc_round_mult_apply",
+   "kind": "bytes",
+   "length": 5,
+   "note": "mulss xmm0,[rax+4] and store entry value [rax+4]",
+   "ok": true,
+   "va": "0x144e36317"
+  },
+  {
+   "actual_hex": "8b0201018b42040141048b4208014108c3",
+   "expected_hex": "8b0201018b42040141048b4208014108c3",
+   "id": "acc_passive_3ints",
+   "kind": "bytes",
+   "length": 17,
+   "note": "adds eff +0/+4/+8 into acc; ret",
+   "ok": true,
+   "va": "0x144e36350"
+  },
+  {
+   "actual_hex": "4883ec288b02",
+   "expected_hex": "4883ec288b02",
+   "id": "eq_entry",
+   "kind": "bytes",
+   "length": 6,
+   "note": "ModifierTotals equality entry",
+   "ok": true,
+   "va": "0x144e36140"
+  },
+  {
+   "actual_hex": "8b023901",
+   "expected_hex": "8b023901",
+   "id": "eq_first_cmp",
+   "kind": "bytes",
+   "length": 4,
+   "note": "compares first dword",
+   "ok": true,
+   "va": "0x144e36144"
+  },
+  {
+   "actual_hex": "f30f104210",
+   "expected_hex": "f30f104210",
+   "id": "eq_coin_load",
+   "kind": "bytes",
+   "length": 5,
+   "note": "movss xmm0,[rdx+0x10]",
+   "ok": true,
+   "va": "0x144e36162"
+  },
+  {
+   "actual_hex": "e836020000",
+   "expected_hex": "e836020000",
+   "id": "eq_map_call",
+   "kind": "bytes",
+   "length": 5,
+   "note": "call rel32 TMap equality 0x144e363b0",
+   "ok": true,
+   "va": "0x144e36175"
+  },
+  {
+   "actual_hex": "48895c2410488974241848897c242055",
+   "expected_hex": "48895c2410488974241848897c242055",
+   "id": "recalc_entry",
+   "kind": "bytes",
+   "length": 16,
+   "note": "RecalcPassiveTotals (inferred) entry",
+   "ok": true,
+   "va": "0x144e32490"
+  },
+  {
+   "actual_hex": "498d5f78",
+   "expected_hex": "498d5f78",
+   "id": "recalc_map78",
+   "kind": "bytes",
+   "length": 4,
+   "note": "lea AcquiredSoulCounts +0x78",
+   "ok": true,
+   "va": "0x144e324f3"
+  },
+  {
+   "actual_hex": "488b9858010000",
+   "expected_hex": "488b9858010000",
+   "id": "recalc_supersedes_ptr",
+   "kind": "bytes",
+   "length": 7,
+   "note": "mov rbx,[rax+0x158] SupersedesSoulIDs ptr",
+   "ok": true,
+   "va": "0x144e326f3"
+  },
+  {
+   "actual_hex": "48638060010000",
+   "expected_hex": "48638060010000",
+   "id": "recalc_supersedes_count",
+   "kind": "bytes",
+   "length": 7,
+   "note": "movsxd rax,[rax+0x160] SupersedesSoulIDs count",
+   "ok": true,
+   "va": "0x144e326fa"
+  },
+  {
+   "actual_hex": "483903",
+   "expected_hex": "483903",
+   "id": "recalc_self_cmp",
+   "kind": "bytes",
+   "length": 3,
+   "note": "cmp [rbx],rax skips self-supersede",
+   "ok": true,
+   "va": "0x144e32714"
+  },
+  {
+   "actual_hex": "c745000000803f",
+   "expected_hex": "c745000000803f",
+   "id": "recalc_local_coin1",
+   "kind": "bytes",
+   "length": 7,
+   "note": "mov dword [rbp],0x3f800000 local coin=1.0f",
+   "ok": true,
+   "va": "0x144e3275a"
+  },
+  {
+   "actual_hex": "488d3480",
+   "expected_hex": "488d3480",
+   "id": "recalc_entry_stride",
+   "kind": "bytes",
+   "length": 4,
+   "note": "lea rsi,[rax+rax*4] map entry stride 0x14",
+   "ok": true,
+   "va": "0x144e32888"
+  },
+  {
+   "actual_hex": "41837cb60800",
+   "expected_hex": "41837cb60800",
+   "id": "recalc_count_gt0",
+   "kind": "bytes",
+   "length": 6,
+   "note": "cmp dword [r14+rsi*4+8],0 count gate",
+   "ok": true,
+   "va": "0x144e3288c"
+  },
+  {
+   "actual_hex": "4181c1b979379e",
+   "expected_hex": "4181c1b979379e",
+   "id": "recalc_hash_const",
+   "kind": "bytes",
+   "length": 7,
+   "note": "add r9d,0x9e3779b9 TSet hash mix constant",
+   "ok": true,
+   "va": "0x144e328b2"
+  },
+  {
+   "actual_hex": "498d8f20030000",
+   "expected_hex": "498d8f20030000",
+   "id": "recalc_map320",
+   "kind": "bytes",
+   "length": 7,
+   "note": "lea SoulCache +0x320",
+   "ok": true,
+   "va": "0x144e3292b"
+  },
+  {
+   "actual_hex": "488d97c8010000",
+   "expected_hex": "488d97c8010000",
+   "id": "recalc_passive_1c8",
+   "kind": "bytes",
+   "length": 7,
+   "note": "lea PassiveEffect +0x1c8",
+   "ok": true,
+   "va": "0x144e32950"
+  },
+  {
+   "actual_hex": "413b5cb608",
+   "expected_hex": "413b5cb608",
+   "id": "recalc_stack_loop",
+   "kind": "bytes",
+   "length": 5,
+   "note": "cmp ebx,[r14+rsi*4+8]; jl stack loop",
+   "ok": true,
+   "va": "0x144e32962"
+  },
+  {
+   "actual_hex": "498d4f68",
+   "expected_hex": "498d4f68",
+   "id": "recalc_notify68",
+   "kind": "bytes",
+   "length": 4,
+   "note": "lea OnSoulModifiersChanged +0x68",
+   "ok": true,
+   "va": "0x144e329d7"
+  },
+  {
+   "actual_hex": "e8cb044dfd",
+   "expected_hex": "e8cb044dfd",
+   "id": "recalc_notify_call",
+   "kind": "bytes",
+   "length": 5,
+   "note": "call rel32 broadcast 0x142302eb0",
+   "ok": true,
+   "va": "0x144e329e0"
+  },
+  {
+   "actual_hex": "48895c241048896c2418488974242057",
+   "expected_hex": "48895c241048896c2418488974242057",
+   "id": "reset_entry",
+   "kind": "bytes",
+   "length": 16,
+   "note": "ResetRunState (inferred) entry",
+   "ok": true,
+   "va": "0x144e344b0"
+  },
+  {
+   "actual_hex": "4883c178",
+   "expected_hex": "4883c178",
+   "id": "reset_clear78",
+   "kind": "bytes",
+   "length": 4,
+   "note": "clear AcquiredSoulCounts map +0x78",
+   "ok": true,
+   "va": "0x144e344d3"
+  },
+  {
+   "actual_hex": "4c8d8bc8000000",
+   "expected_hex": "4c8d8bc8000000",
+   "id": "reset_c8",
+   "kind": "bytes",
+   "length": 7,
+   "note": "clear OwnedKeyItemIDs +0xc8",
+   "ok": true,
+   "va": "0x144e34561"
+  },
+  {
+   "actual_hex": "4c8d8bd8000000",
+   "expected_hex": "4c8d8bd8000000",
+   "id": "reset_d8",
+   "kind": "bytes",
+   "length": 7,
+   "note": "clear EverAcquiredKeyItemIDs +0xd8",
+   "ok": true,
+   "va": "0x144e3458f"
+  },
+  {
+   "actual_hex": "4088ab1a030000",
+   "expected_hex": "4088ab1a030000",
+   "id": "reset_flag31a",
+   "kind": "bytes",
+   "length": 7,
+   "note": "mov byte [rbx+0x31a],0",
+   "ok": true,
+   "va": "0x144e34596"
+  },
+  {
+   "actual_hex": "4c8d8b08010000",
+   "expected_hex": "4c8d8b08010000",
+   "id": "reset_108",
+   "kind": "bytes",
+   "length": 7,
+   "note": "clear PendingNextRoundSoulIDs +0x108",
+   "ok": true,
+   "va": "0x144e345c4"
+  },
+  {
+   "actual_hex": "4c8d8b18010000",
+   "expected_hex": "4c8d8b18010000",
+   "id": "reset_118",
+   "kind": "bytes",
+   "length": 7,
+   "note": "clear RecentAcquiredSoulIDs +0x118",
+   "ok": true,
+   "va": "0x144e345f2"
+  },
+  {
+   "actual_hex": "4c8d8be8000000",
+   "expected_hex": "4c8d8be8000000",
+   "id": "reset_e8",
+   "kind": "bytes",
+   "length": 7,
+   "note": "clear KeyItemsReturnedThisWin +0xe8",
+   "ok": true,
+   "va": "0x144e34654"
+  },
+  {
+   "actual_hex": "4c8d8bf8000000",
+   "expected_hex": "4c8d8bf8000000",
+   "id": "reset_f8",
+   "kind": "bytes",
+   "length": 7,
+   "note": "clear KeyItemsSpitThisWin +0xf8",
+   "ok": true,
+   "va": "0x144e34686"
+  },
+  {
+   "actual_hex": "e80063ffff",
+   "expected_hex": "e80063ffff",
+   "id": "reset_call_assign",
+   "kind": "bytes",
+   "length": 5,
+   "note": "call SearchAssignments reset 0x144e2a9c0",
+   "ok": true,
+   "va": "0x144e346bb"
+  },
+  {
+   "actual_hex": "e8e41e0000",
+   "expected_hex": "e8e41e0000",
+   "id": "reset_call_round",
+   "kind": "bytes",
+   "length": 5,
+   "note": "call DefaultTotals 0x144e365b0",
+   "ok": true,
+   "va": "0x144e346c7"
+  },
+  {
+   "actual_hex": "4088ab18030000",
+   "expected_hex": "4088ab18030000",
+   "id": "reset_active0",
+   "kind": "bytes",
+   "length": 7,
+   "note": "mov byte [rbx+0x318],0",
+   "ok": true,
+   "va": "0x144e346ce"
+  },
+  {
+   "actual_hex": "e8b3ddffff",
+   "expected_hex": "e8b3ddffff",
+   "id": "reset_call_recalc",
+   "kind": "bytes",
+   "length": 5,
+   "note": "call RecalcPassiveTotals 0x144e32490",
+   "ok": true,
+   "va": "0x144e346d8"
+  },
+  {
+   "actual_hex": "488d4b58",
+   "expected_hex": "488d4b58",
+   "id": "reset_delegate58",
+   "kind": "bytes",
+   "length": 4,
+   "note": "lea OnKeyItemsChanged +0x58",
+   "ok": true,
+   "va": "0x144e346dd"
+  },
+  {
+   "actual_hex": "488d4b68",
+   "expected_hex": "488d4b68",
+   "id": "reset_delegate68",
+   "kind": "bytes",
+   "length": 4,
+   "note": "lea OnSoulModifiersChanged +0x68",
+   "ok": true,
+   "va": "0x144e346eb"
+  },
+  {
+   "actual_hex": "48895c24184889542410555657",
+   "expected_hex": "48895c24184889542410555657",
+   "id": "restore_entry",
+   "kind": "bytes",
+   "length": 13,
+   "note": "RestoreFromSave soul-state routine (inferred) entry",
+   "ok": true,
+   "va": "0x144e31ec0"
+  },
+  {
+   "actual_hex": "83b9c000000001",
+   "expected_hex": "83b9c000000001",
+   "id": "restore_cmp_c0",
+   "kind": "bytes",
+   "length": 7,
+   "note": "cmp dword [rcx+0xc0],1 registry guard before map clear",
+   "ok": true,
+   "va": "0x144e31ee1"
+  },
+  {
+   "actual_hex": "4c8d98f0010000",
+   "expected_hex": "4c8d98f0010000",
+   "id": "restore_save1f0",
+   "kind": "bytes",
+   "length": 7,
+   "note": "lea SaveGame AcquiredSoulCounts +0x1f0",
+   "ok": true,
+   "va": "0x144e320f7"
+  },
+  {
+   "actual_hex": "498b9f40020000",
+   "expected_hex": "498b9f40020000",
+   "id": "restore_save240",
+   "kind": "bytes",
+   "length": 7,
+   "note": "load SaveGame OwnedKeyItemIDs +0x240",
+   "ok": true,
+   "va": "0x144e322bf"
+  },
+  {
+   "actual_hex": "498b9f50020000",
+   "expected_hex": "498b9f50020000",
+   "id": "restore_save250",
+   "kind": "bytes",
+   "length": 7,
+   "note": "load SaveGame EverAcquiredKeyItemIDs +0x250",
+   "ok": true,
+   "va": "0x144e322f8"
+  },
+  {
+   "actual_hex": "498b9f60020000",
+   "expected_hex": "498b9f60020000",
+   "id": "restore_save260",
+   "kind": "bytes",
+   "length": 7,
+   "note": "load SaveGame PendingNextRoundSoulIDs +0x260",
+   "ok": true,
+   "va": "0x144e32332"
+  },
+  {
+   "actual_hex": "498b9f70020000",
+   "expected_hex": "498b9f70020000",
+   "id": "restore_save270",
+   "kind": "bytes",
+   "length": 7,
+   "note": "load SaveGame RecentAcquiredSoulIDs +0x270",
+   "ok": true,
+   "va": "0x144e32392"
+  },
+  {
+   "actual_hex": "83c6fb",
+   "expected_hex": "83c6fb",
+   "id": "restore_trim5",
+   "kind": "bytes",
+   "length": 3,
+   "note": "add esi,-5; keeps last 5 recent soul IDs",
+   "ok": true,
+   "va": "0x144e323e4"
+  },
+  {
+   "actual_hex": "e89185ffff",
+   "expected_hex": "e89185ffff",
+   "id": "restore_call_assign",
+   "kind": "bytes",
+   "length": 5,
+   "note": "call SearchAssignments reset 0x144e2a9c0",
+   "ok": true,
+   "va": "0x144e3242a"
+  },
+  {
+   "actual_hex": "e875410000",
+   "expected_hex": "e875410000",
+   "id": "restore_call_round",
+   "kind": "bytes",
+   "length": 5,
+   "note": "call DefaultTotals 0x144e365b0",
+   "ok": true,
+   "va": "0x144e32436"
+  },
+  {
+   "actual_hex": "41c6851803000000",
+   "expected_hex": "41c6851803000000",
+   "id": "restore_active0",
+   "kind": "bytes",
+   "length": 8,
+   "note": "mov byte [r13+0x318],0",
+   "ok": true,
+   "va": "0x144e3243d"
+  },
+  {
+   "actual_hex": "e843000000",
+   "expected_hex": "e843000000",
+   "id": "restore_call_recalc",
+   "kind": "bytes",
+   "length": 5,
+   "note": "call RecalcPassiveTotals 0x144e32490 (notify=0)",
+   "ok": true,
+   "va": "0x144e32448"
+  },
+  {
+   "actual_hex": "498d4d58",
+   "expected_hex": "498d4d58",
+   "id": "restore_delegate58",
+   "kind": "bytes",
+   "length": 4,
+   "note": "lea OnKeyItemsChanged +0x58",
+   "ok": true,
+   "va": "0x144e3244d"
+  },
+  {
+   "actual_hex": "498d4d68",
+   "expected_hex": "498d4d68",
+   "id": "restore_delegate68",
+   "kind": "bytes",
+   "length": 4,
+   "note": "lea OnSoulModifiersChanged +0x68",
+   "ok": true,
+   "va": "0x144e3245a"
+  },
+  {
+   "actual_hex": "4885d20f849b020000488bc448895010",
+   "expected_hex": "4885d20f849b020000488bc448895010",
+   "id": "write_entry",
+   "kind": "bytes",
+   "length": 16,
+   "note": "WriteToSave soul-state routine (inferred) entry; null SaveGame returns",
+   "ok": true,
+   "va": "0x144e35e90"
+  },
+  {
+   "actual_hex": "488d9af0010000",
+   "expected_hex": "488d9af0010000",
+   "id": "write_save1f0",
+   "kind": "bytes",
+   "length": 7,
+   "note": "lea SaveGame AcquiredSoulCounts +0x1f0",
+   "ok": true,
+   "va": "0x144e35eb2"
+  },
+  {
+   "actual_hex": "488d7978",
+   "expected_hex": "488d7978",
+   "id": "write_src78",
+   "kind": "bytes",
+   "length": 4,
+   "note": "lea subsystem AcquiredSoulCounts +0x78",
+   "ok": true,
+   "va": "0x144e35eb9"
+  },
+  {
+   "actual_hex": "488d9d40020000",
+   "expected_hex": "488d9d40020000",
+   "id": "write_save240",
+   "kind": "bytes",
+   "length": 7,
+   "note": "lea SaveGame OwnedKeyItemIDs +0x240",
+   "ok": true,
+   "va": "0x144e35f48"
+  },
+  {
+   "actual_hex": "498d95c8000000",
+   "expected_hex": "498d95c8000000",
+   "id": "write_src_c8",
+   "kind": "bytes",
+   "length": 7,
+   "note": "lea subsystem OwnedKeyItemIDs +0xc8",
+   "ok": true,
+   "va": "0x144e35f5a"
+  },
+  {
+   "actual_hex": "498d85d8000000",
+   "expected_hex": "498d85d8000000",
+   "id": "write_src_d8",
+   "kind": "bytes",
+   "length": 7,
+   "note": "lea subsystem EverAcquiredKeyItemIDs +0xd8",
+   "ok": true,
+   "va": "0x144e3607f"
+  },
+  {
+   "actual_hex": "488dbd50020000",
+   "expected_hex": "488dbd50020000",
+   "id": "write_save250",
+   "kind": "bytes",
+   "length": 7,
+   "note": "lea SaveGame EverAcquiredKeyItemIDs +0x250",
+   "ok": true,
+   "va": "0x144e36086"
+  },
+  {
+   "actual_hex": "498d9508010000",
+   "expected_hex": "498d9508010000",
+   "id": "write_src108",
+   "kind": "bytes",
+   "length": 7,
+   "note": "lea subsystem PendingNextRoundSoulIDs +0x108",
+   "ok": true,
+   "va": "0x144e360f5"
+  },
+  {
+   "actual_hex": "488d8d60020000",
+   "expected_hex": "488d8d60020000",
+   "id": "write_save260",
+   "kind": "bytes",
+   "length": 7,
+   "note": "lea SaveGame PendingNextRoundSoulIDs +0x260",
+   "ok": true,
+   "va": "0x144e360fc"
+  },
+  {
+   "actual_hex": "498d9518010000",
+   "expected_hex": "498d9518010000",
+   "id": "write_src118",
+   "kind": "bytes",
+   "length": 7,
+   "note": "lea subsystem RecentAcquiredSoulIDs +0x118",
+   "ok": true,
+   "va": "0x144e36108"
+  },
+  {
+   "actual_hex": "488d8d70020000",
+   "expected_hex": "488d8d70020000",
+   "id": "write_save270",
+   "kind": "bytes",
+   "length": 7,
+   "note": "lea SaveGame RecentAcquiredSoulIDs +0x270",
+   "ok": true,
+   "va": "0x144e3610f"
+  },
+  {
+   "actual_hex": "488bc4488958104889701848897820",
+   "expected_hex": "488bc4488958104889701848897820",
+   "id": "registry_entry",
+   "kind": "bytes",
+   "length": 15,
+   "note": "RebuildAssetMaps (inferred) entry",
+   "ok": true,
+   "va": "0x144e29da0"
+  },
+  {
+   "actual_hex": "c681c003000001",
+   "expected_hex": "c681c003000001",
+   "id": "registry_set_c0",
+   "kind": "bytes",
+   "length": 7,
+   "note": "mov byte [rcx+0x3c0],1",
+   "ok": true,
+   "va": "0x144e29dca"
+  },
+  {
+   "actual_hex": "488dbe20030000",
+   "expected_hex": "488dbe20030000",
+   "id": "registry_map320",
+   "kind": "bytes",
+   "length": 7,
+   "note": "lea SoulCache +0x320",
+   "ok": true,
+   "va": "0x144e29dd6"
+  },
+  {
+   "actual_hex": "8886c1030000",
+   "expected_hex": "8886c1030000",
+   "id": "registry_set_c1",
+   "kind": "bytes",
+   "length": 6,
+   "note": "store DemoBuild() result to +0x3c1",
+   "ok": true,
+   "va": "0x144e29ddd"
+  },
+  {
+   "actual_hex": "4881c670030000",
+   "expected_hex": "4881c670030000",
+   "id": "registry_add370",
+   "kind": "bytes",
+   "length": 7,
+   "note": "lea KeyItemCache +0x370",
+   "ok": true,
+   "va": "0x144e29e68"
+  },
+  {
+   "actual_hex": "8b81d0020000448bca488bd13b81fc020000",
+   "expected_hex": "8b81d0020000448bca488bd13b81fc020000",
+   "id": "drink_mult_entry",
+   "kind": "bytes",
+   "length": 18,
+   "note": "GetSpecialDrinkRateMultiplier (inferred) entry",
+   "ok": true,
+   "va": "0x144e2e120"
+  },
+  {
+   "actual_hex": "488b92c8020000",
+   "expected_hex": "488b92c8020000",
+   "id": "drink_mult_map2c8",
+   "kind": "bytes",
+   "length": 7,
+   "note": "mov rdx,[rdx+0x2c8] ActiveRoundTotals.SpecialDrinkRates",
+   "ok": true,
+   "va": "0x144e2e15d"
+  },
+  {
+   "actual_hex": "f30f1005a981af01",
+   "expected_hex": "f30f1005a981af01",
+   "id": "drink_mult_default",
+   "kind": "bytes",
+   "length": 8,
+   "note": "movss xmm0,[rip+...] default 1.0f constant",
+   "ok": true,
+   "va": "0x144e2e187"
+  },
+  {
+   "actual_hex": "32c0c3cc",
+   "expected_hex": "32c0c3cc",
+   "id": "demo_gate",
+   "kind": "bytes",
+   "length": 4,
+   "note": "DemoBuild returns false: xor al,al; ret",
+   "ok": true,
+   "va": "0x144480680"
+  },
+  {
+   "actual_hex": "0000803f",
+   "expected_hex": "0000803f",
+   "id": "float_one",
+   "kind": "bytes",
+   "length": 4,
+   "note": "1.0f constant 0x3f800000",
+   "ok": true,
+   "va": "0x146926338"
+  },
+  {
+   "actual_hex": "77cc2b32",
+   "expected_hex": "77cc2b32",
+   "id": "float_epsilon_1e8",
+   "kind": "bytes",
+   "length": 4,
+   "note": "1e-8f epsilon constant used by NextRoundEffect default predicate",
+   "ok": true,
+   "va": "0x14693de04"
+  },
+  {
+   "actual_sha256": "b22251b0b464dd527c06d01aa3d4be7ccd44da41869e03e5168adcfabf2255f9",
+   "expected_sha256": "b22251b0b464dd527c06d01aa3d4be7ccd44da41869e03e5168adcfabf2255f9",
+   "id": "fn:GetFreeChangeCount",
+   "kind": "function_sha256",
+   "label": "GetFreeChangeCount",
+   "label_kind": "public_reflection_name",
+   "ok": true,
+   "size": 43,
+   "va": "0x144d1f830"
+  },
+  {
+   "actual_sha256": "561944fed37004731ea8e81aacb8041039d25cfa7b542d052417c2fceaab6f49",
+   "expected_sha256": "561944fed37004731ea8e81aacb8041039d25cfa7b542d052417c2fceaab6f49",
+   "id": "fn:GetHandLimitBonus",
+   "kind": "function_sha256",
+   "label": "GetHandLimitBonus",
+   "label_kind": "public_reflection_name",
+   "ok": true,
+   "size": 31,
+   "va": "0x144d1faa0"
+  },
+  {
+   "actual_sha256": "3ace5483c8ce4cb4358a81e555279b07e380a771c7f4aa8456302a96742834dd",
+   "expected_sha256": "3ace5483c8ce4cb4358a81e555279b07e380a771c7f4aa8456302a96742834dd",
+   "id": "fn:GetPassiveAlcoholMaxBonus",
+   "kind": "function_sha256",
+   "label": "GetPassiveAlcoholMaxBonus",
+   "label_kind": "public_reflection_name",
+   "ok": true,
+   "size": 31,
+   "va": "0x144d20130"
+  },
+  {
+   "actual_sha256": "00f703784a40c884184f22ec6cbd0c020429fb8e8029d6dd838acd40eadd9a7b",
+   "expected_sha256": "00f703784a40c884184f22ec6cbd0c020429fb8e8029d6dd838acd40eadd9a7b",
+   "id": "fn:GetPassiveTotals",
+   "kind": "function_sha256",
+   "label": "GetPassiveTotals",
+   "label_kind": "public_reflection_name",
+   "ok": true,
+   "size": 314,
+   "va": "0x144d20340"
+  },
+  {
+   "actual_sha256": "c08f8524f5affe7d4c0814b36b9aa33ff28da6ed5acc3d0639e6c146cc6deccd",
+   "expected_sha256": "c08f8524f5affe7d4c0814b36b9aa33ff28da6ed5acc3d0639e6c146cc6deccd",
+   "id": "fn:GetPendingNextRoundAlcoholMaxBonus",
+   "kind": "function_sha256",
+   "label": "GetPendingNextRoundAlcoholMaxBonus",
+   "label_kind": "public_reflection_name",
+   "ok": true,
+   "size": 43,
+   "va": "0x144d20480"
+  },
+  {
+   "actual_sha256": "cad75260611bc5ef33d898c5c6102808c65db97bc473abc4570f1d506c21fa91",
+   "expected_sha256": "cad75260611bc5ef33d898c5c6102808c65db97bc473abc4570f1d506c21fa91",
+   "id": "fn:GetRoundAlcoholMaxBonus",
+   "kind": "function_sha256",
+   "label": "GetRoundAlcoholMaxBonus",
+   "label_kind": "public_reflection_name",
+   "ok": true,
+   "size": 31,
+   "va": "0x144d20960"
+  },
+  {
+   "actual_sha256": "6f9049d9488643e09cd8fe51103cb7234c907664ab0b06f4c615b6201e43202e",
+   "expected_sha256": "6f9049d9488643e09cd8fe51103cb7234c907664ab0b06f4c615b6201e43202e",
+   "id": "fn:GetRoundCoinGainedMultiplier",
+   "kind": "function_sha256",
+   "label": "GetRoundCoinGainedMultiplier",
+   "label_kind": "public_reflection_name",
+   "ok": true,
+   "size": 31,
+   "va": "0x144d20980"
+  },
+  {
+   "actual_sha256": "eb4198b4958fed599f1a484cd4355c518109ff442afee634e0b74106859a747d",
+   "expected_sha256": "eb4198b4958fed599f1a484cd4355c518109ff442afee634e0b74106859a747d",
+   "id": "fn:GetRoundTotals",
+   "kind": "function_sha256",
+   "label": "GetRoundTotals",
+   "label_kind": "public_reflection_name",
+   "ok": true,
+   "size": 314,
+   "va": "0x144d209a0"
+  },
+  {
+   "actual_sha256": "c2ee15760a835704b975425c3240270d7e9af76659e05feff72dae748a8e7ad6",
+   "expected_sha256": "c2ee15760a835704b975425c3240270d7e9af76659e05feff72dae748a8e7ad6",
+   "id": "fn:IsRoundEffectsActive",
+   "kind": "function_sha256",
+   "label": "IsRoundEffectsActive",
+   "label_kind": "public_reflection_name",
+   "ok": true,
+   "size": 32,
+   "va": "0x144d23d30"
+  },
+  {
+   "actual_sha256": "f394c29ad132d825ea17edbbc14857616d0d61b9680faf814bced369615bc973",
+   "expected_sha256": "f394c29ad132d825ea17edbbc14857616d0d61b9680faf814bced369615bc973",
+   "id": "fn:impl_GetFreeChangeCount",
+   "kind": "function_sha256",
+   "label": "GetFreeChangeCount implementation (0x144e2da80)",
+   "label_kind": "inferred_descriptive_name",
+   "ok": true,
+   "size": 13,
+   "va": "0x144e2da80"
+  },
+  {
+   "actual_sha256": "eb13a2c7d1b7b70df41c6f0f6308b217c5912fd4df010346f8d4b0ec1158c0a4",
+   "expected_sha256": "eb13a2c7d1b7b70df41c6f0f6308b217c5912fd4df010346f8d4b0ec1158c0a4",
+   "id": "fn:impl_GetPendingNextRoundAlcoholMaxBonus",
+   "kind": "function_sha256",
+   "label": "GetPendingNextRoundAlcoholMaxBonus implementation (0x144e2db80)",
+   "label_kind": "inferred_descriptive_name",
+   "ok": true,
+   "size": 178,
+   "va": "0x144e2db80"
+  },
+  {
+   "actual_sha256": "99f3ad1fff665e6ec0955cd51cfc29c15011f85e5f2c857db7dfdd94b1a65b8e",
+   "expected_sha256": "99f3ad1fff665e6ec0955cd51cfc29c15011f85e5f2c857db7dfdd94b1a65b8e",
+   "id": "fn:impl_ApplyPendingNextRoundEffects",
+   "kind": "function_sha256",
+   "label": "ApplyPendingNextRoundEffects (inferred descriptive name; 0x144e29b90)",
+   "label_kind": "inferred_descriptive_name",
+   "ok": true,
+   "size": 523,
+   "va": "0x144e29b90"
+  },
+  {
+   "actual_sha256": "7d76d7fbd69042d157537a7ac1f899ebf11d230afdd4d209207b8808fc72f1e1",
+   "expected_sha256": "7d76d7fbd69042d157537a7ac1f899ebf11d230afdd4d209207b8808fc72f1e1",
+   "id": "fn:impl_ClearRoundEffects",
+   "kind": "function_sha256",
+   "label": "ClearRoundEffects (inferred descriptive name; 0x144e2cd30)",
+   "label_kind": "inferred_descriptive_name",
+   "ok": true,
+   "size": 164,
+   "va": "0x144e2cd30"
+  },
+  {
+   "actual_sha256": "fae5ebe4df1563f689abddeecda6a4af5b7c99a7327581c4e1c409a61d3615c8",
+   "expected_sha256": "fae5ebe4df1563f689abddeecda6a4af5b7c99a7327581c4e1c409a61d3615c8",
+   "id": "fn:impl_RecalcPassiveTotals",
+   "kind": "function_sha256",
+   "label": "RecalcPassiveTotals (inferred descriptive name; 0x144e32490)",
+   "label_kind": "inferred_descriptive_name",
+   "ok": true,
+   "size": 1469,
+   "va": "0x144e32490"
+  },
+  {
+   "actual_sha256": "45ea3415ed2384303102c119879eeb713cfac2edf089953bcec39bbdad2c79a1",
+   "expected_sha256": "45ea3415ed2384303102c119879eeb713cfac2edf089953bcec39bbdad2c79a1",
+   "id": "fn:impl_RestoreFromSave",
+   "kind": "function_sha256",
+   "label": "RestoreFromSave soul-state routine (inferred descriptive name; 0x144e31ec0)",
+   "label_kind": "inferred_descriptive_name",
+   "ok": true,
+   "size": 1474,
+   "va": "0x144e31ec0"
+  },
+  {
+   "actual_sha256": "519e71586e0525975a56463166a6bb666b1249418938ac8180360c9b0352ec5a",
+   "expected_sha256": "519e71586e0525975a56463166a6bb666b1249418938ac8180360c9b0352ec5a",
+   "id": "fn:impl_ResetRunState",
+   "kind": "function_sha256",
+   "label": "ResetRunState soul-state routine (inferred descriptive name; 0x144e344b0)",
+   "label_kind": "inferred_descriptive_name",
+   "ok": true,
+   "size": 606,
+   "va": "0x144e344b0"
+  },
+  {
+   "actual_sha256": "af411227caee5b5f321d84054fc00853c6046020beb4be7573a67824e9c0b406",
+   "expected_sha256": "af411227caee5b5f321d84054fc00853c6046020beb4be7573a67824e9c0b406",
+   "id": "fn:impl_WriteToSave",
+   "kind": "function_sha256",
+   "label": "WriteToSave soul-state routine (inferred descriptive name; 0x144e35e90)",
+   "label_kind": "inferred_descriptive_name",
+   "ok": true,
+   "size": 677,
+   "va": "0x144e35e90"
+  },
+  {
+   "actual_sha256": "e8609f0480cc8d60408bafc40e8337a910c370173338c4669bc19635aa2cf021",
+   "expected_sha256": "e8609f0480cc8d60408bafc40e8337a910c370173338c4669bc19635aa2cf021",
+   "id": "fn:impl_RoundTotalsEqual",
+   "kind": "function_sha256",
+   "label": "SoulModifierTotals equality routine (inferred descriptive name; 0x144e36140)",
+   "label_kind": "inferred_descriptive_name",
+   "ok": true,
+   "size": 76,
+   "va": "0x144e36140"
+  },
+  {
+   "actual_sha256": "4f36c55f590b049a1a409a5390718ee26ff65a6205597c032f7c1fcd6ba9f1c7",
+   "expected_sha256": "4f36c55f590b049a1a409a5390718ee26ff65a6205597c032f7c1fcd6ba9f1c7",
+   "id": "fn:impl_AccumulateRoundEffect",
+   "kind": "function_sha256",
+   "label": "AccumulateNextRoundEffect (inferred descriptive name; 0x144e36190)",
+   "label_kind": "inferred_descriptive_name",
+   "ok": true,
+   "size": 445,
+   "va": "0x144e36190"
+  },
+  {
+   "actual_sha256": "4e2078bb74638ba9f16def0811a38ba619033056ad8cbd4e8a2a9e56cf968e76",
+   "expected_sha256": "4e2078bb74638ba9f16def0811a38ba619033056ad8cbd4e8a2a9e56cf968e76",
+   "id": "fn:impl_AccumulatePassiveEffect",
+   "kind": "function_sha256",
+   "label": "AccumulatePassiveEffect (inferred descriptive name; 0x144e36350)",
+   "label_kind": "inferred_descriptive_name",
+   "ok": true,
+   "size": 17,
+   "va": "0x144e36350"
+  },
+  {
+   "actual_sha256": "c148c90c3584a59ef3dfd6edaafe0445f3612474aceb0a7a4671fa40397eda73",
+   "expected_sha256": "c148c90c3584a59ef3dfd6edaafe0445f3612474aceb0a7a4671fa40397eda73",
+   "id": "fn:impl_DefaultTotals",
+   "kind": "function_sha256",
+   "label": "DefaultSoulModifierTotals (inferred descriptive name; 0x144e365b0)",
+   "label_kind": "inferred_descriptive_name",
+   "ok": true,
+   "size": 473,
+   "va": "0x144e365b0"
+  },
+  {
+   "actual_sha256": "ef3eabfcdf537b7eef8d5d9e81513b7bb139593244f2620d90e9c0652132a974",
+   "expected_sha256": "ef3eabfcdf537b7eef8d5d9e81513b7bb139593244f2620d90e9c0652132a974",
+   "id": "fn:impl_RebuildAssetMaps",
+   "kind": "function_sha256",
+   "label": "RebuildSoulAndKeyItemAssetMaps (inferred descriptive name; 0x144e29da0)",
+   "label_kind": "inferred_descriptive_name",
+   "ok": true,
+   "size": 1611,
+   "va": "0x144e29da0"
+  },
+  {
+   "actual_sha256": "8fbf2df8cfb8a9c5c3e48ee8cf5b4cf09ee8434570aa0f5ad07510aa0097c459",
+   "expected_sha256": "8fbf2df8cfb8a9c5c3e48ee8cf5b4cf09ee8434570aa0f5ad07510aa0097c459",
+   "id": "fn:impl_GetSpecialDrinkRateMultiplier",
+   "kind": "function_sha256",
+   "label": "GetSpecialDrinkRateMultiplier (inferred descriptive name; 0x144e2e120)",
+   "label_kind": "inferred_descriptive_name",
+   "ok": true,
+   "size": 135,
+   "va": "0x144e2e120"
+  },
+  {
+   "actual_func_va": "0x144d1f830",
+   "actual_name": "GetFreeChangeCount",
+   "actual_pair_hex": "38d68d470100000030f8d14401000000",
+   "expected_name": "GetFreeChangeCount",
+   "expected_pair_hex": "38d68d470100000030f8d14401000000",
+   "func_va": "0x144d1f830",
+   "id": "name_pair:GetFreeChangeCount",
+   "kind": "name_table_pair",
+   "name_va": "0x1478dd638",
+   "ok": true,
+   "pair_va": "0x147921310",
+   "wrapper_hash_key": "GetFreeChangeCount",
+   "wrapper_hash_ok": true
+  },
+  {
+   "actual_func_va": "0x144d1faa0",
+   "actual_name": "GetHandLimitBonus",
+   "actual_pair_hex": "e8db8d4701000000a0fad14401000000",
+   "expected_name": "GetHandLimitBonus",
+   "expected_pair_hex": "e8db8d4701000000a0fad14401000000",
+   "func_va": "0x144d1faa0",
+   "id": "name_pair:GetHandLimitBonus",
+   "kind": "name_table_pair",
+   "name_va": "0x1478ddbe8",
+   "ok": true,
+   "pair_va": "0x147921320",
+   "wrapper_hash_key": "GetHandLimitBonus",
+   "wrapper_hash_ok": true
+  },
+  {
+   "actual_func_va": "0x144d20130",
+   "actual_name": "GetPassiveAlcoholMaxBonus",
+   "actual_pair_hex": "58e98d47010000003001d24401000000",
+   "expected_name": "GetPassiveAlcoholMaxBonus",
+   "expected_pair_hex": "58e98d47010000003001d24401000000",
+   "func_va": "0x144d20130",
+   "id": "name_pair:GetPassiveAlcoholMaxBonus",
+   "kind": "name_table_pair",
+   "name_va": "0x1478de958",
+   "ok": true,
+   "pair_va": "0x147921340",
+   "wrapper_hash_key": "GetPassiveAlcoholMaxBonus",
+   "wrapper_hash_ok": true
+  },
+  {
+   "actual_func_va": "0x144d20340",
+   "actual_name": "GetPassiveTotals",
+   "actual_pair_hex": "28f98d47010000004003d24401000000",
+   "expected_name": "GetPassiveTotals",
+   "expected_pair_hex": "28f98d47010000004003d24401000000",
+   "func_va": "0x144d20340",
+   "id": "name_pair:GetPassiveTotals",
+   "kind": "name_table_pair",
+   "name_va": "0x1478df928",
+   "ok": true,
+   "pair_va": "0x147921350",
+   "wrapper_hash_key": "GetPassiveTotals",
+   "wrapper_hash_ok": true
+  },
+  {
+   "actual_func_va": "0x144d20480",
+   "actual_name": "GetPendingNextRoundAlcoholMaxBonus",
+   "actual_pair_hex": "001e8e47010000008004d24401000000",
+   "expected_name": "GetPendingNextRoundAlcoholMaxBonus",
+   "expected_pair_hex": "001e8e47010000008004d24401000000",
+   "func_va": "0x144d20480",
+   "id": "name_pair:GetPendingNextRoundAlcoholMaxBonus",
+   "kind": "name_table_pair",
+   "name_va": "0x1478e1e00",
+   "ok": true,
+   "pair_va": "0x147921360",
+   "wrapper_hash_key": "GetPendingNextRoundAlcoholMaxBonus",
+   "wrapper_hash_ok": true
+  },
+  {
+   "actual_func_va": "0x144d20960",
+   "actual_name": "GetRoundAlcoholMaxBonus",
+   "actual_pair_hex": "30388e47010000006009d24401000000",
+   "expected_name": "GetRoundAlcoholMaxBonus",
+   "expected_pair_hex": "30388e47010000006009d24401000000",
+   "func_va": "0x144d20960",
+   "id": "name_pair:GetRoundAlcoholMaxBonus",
+   "kind": "name_table_pair",
+   "name_va": "0x1478e3830",
+   "ok": true,
+   "pair_va": "0x147921380",
+   "wrapper_hash_key": "GetRoundAlcoholMaxBonus",
+   "wrapper_hash_ok": true
+  },
+  {
+   "actual_func_va": "0x144d20980",
+   "actual_name": "GetRoundCoinGainedMultiplier",
+   "actual_pair_hex": "d84a8e47010000008009d24401000000",
+   "expected_name": "GetRoundCoinGainedMultiplier",
+   "expected_pair_hex": "d84a8e47010000008009d24401000000",
+   "func_va": "0x144d20980",
+   "id": "name_pair:GetRoundCoinGainedMultiplier",
+   "kind": "name_table_pair",
+   "name_va": "0x1478e4ad8",
+   "ok": true,
+   "pair_va": "0x147921390",
+   "wrapper_hash_key": "GetRoundCoinGainedMultiplier",
+   "wrapper_hash_ok": true
+  },
+  {
+   "actual_func_va": "0x144d209a0",
+   "actual_name": "GetRoundTotals",
+   "actual_pair_hex": "d0538e4701000000a009d24401000000",
+   "expected_name": "GetRoundTotals",
+   "expected_pair_hex": "d0538e4701000000a009d24401000000",
+   "func_va": "0x144d209a0",
+   "id": "name_pair:GetRoundTotals",
+   "kind": "name_table_pair",
+   "name_va": "0x1478e53d0",
+   "ok": true,
+   "pair_va": "0x1479213a0",
+   "wrapper_hash_key": "GetRoundTotals",
+   "wrapper_hash_ok": true
+  },
+  {
+   "actual_func_va": "0x144d23d30",
+   "actual_name": "IsRoundEffectsActive",
+   "actual_pair_hex": "e0ae8e4701000000303dd24401000000",
+   "expected_name": "IsRoundEffectsActive",
+   "expected_pair_hex": "e0ae8e4701000000303dd24401000000",
+   "func_va": "0x144d23d30",
+   "id": "name_pair:IsRoundEffectsActive",
+   "kind": "name_table_pair",
+   "name_va": "0x1478eaee0",
+   "ok": true,
+   "pair_va": "0x147921440",
+   "wrapper_hash_key": "IsRoundEffectsActive",
+   "wrapper_hash_ok": true
+  },
+  {
+   "actual_opcode": "0xe8",
+   "actual_target": "0x144e2da80",
+   "expected_opcode": "e8",
+   "expected_target": "0x144e2da80",
+   "id": "gfc_wrapper_calls_impl",
+   "kind": "rel32",
+   "note": "GetFreeChangeCount wrapper calls sum impl",
+   "ok": true,
+   "site": "0x144d1f84e"
+  },
+  {
+   "actual_opcode": "0xe8",
+   "actual_target": "0x144e2db80",
+   "expected_opcode": "e8",
+   "expected_target": "0x144e2db80",
+   "id": "pending_wrapper_calls_impl",
+   "kind": "rel32",
+   "note": "GetPendingNextRoundAlcoholMaxBonus wrapper calls impl",
+   "ok": true,
+   "site": "0x144d2049e"
+  },
+  {
+   "actual_opcode": "0xe8",
+   "actual_target": "0x141189300",
+   "expected_opcode": "e8",
+   "expected_target": "0x141189300",
+   "id": "passive_totals_copy_map",
+   "kind": "rel32",
+   "note": "GetPassiveTotals deep-copies +0x260 TMap",
+   "ok": true,
+   "site": "0x144d203d2"
+  },
+  {
+   "actual_opcode": "0xe8",
+   "actual_target": "0x144d14460",
+   "expected_opcode": "e8",
+   "expected_target": "0x144d14460",
+   "id": "passive_totals_assign_out",
+   "kind": "rel32",
+   "note": "GetPassiveTotals assigns staged totals to out",
+   "ok": true,
+   "site": "0x144d203de"
+  },
+  {
+   "actual_opcode": "0xe8",
+   "actual_target": "0x141189300",
+   "expected_opcode": "e8",
+   "expected_target": "0x141189300",
+   "id": "round_totals_copy_map",
+   "kind": "rel32",
+   "note": "GetRoundTotals deep-copies +0x2c8 TMap",
+   "ok": true,
+   "site": "0x144d20a32"
+  },
+  {
+   "actual_opcode": "0xe8",
+   "actual_target": "0x144d14460",
+   "expected_opcode": "e8",
+   "expected_target": "0x144d14460",
+   "id": "round_totals_assign_out",
+   "kind": "rel32",
+   "note": "GetRoundTotals assigns staged totals to out",
+   "ok": true,
+   "site": "0x144d20a3e"
+  },
+  {
+   "actual_opcode": "0xe8",
+   "actual_target": "0x144e29da0",
+   "expected_opcode": "e8",
+   "expected_target": "0x144e29da0",
+   "id": "pending_refresh_maps",
+   "kind": "rel32",
+   "note": "stale registry gate calls RebuildAssetMaps",
+   "ok": true,
+   "site": "0x144e2dbe0"
+  },
+  {
+   "actual_opcode": "0xe8",
+   "actual_target": "0x144c67fe0",
+   "expected_opcode": "e8",
+   "expected_target": "0x144c67fe0",
+   "id": "pending_lookup_soul",
+   "kind": "rel32",
+   "note": "pending query looks up SoulCache +0x320",
+   "ok": true,
+   "site": "0x144e2dbef"
+  },
+  {
+   "actual_opcode": "0xe8",
+   "actual_target": "0x144e365b0",
+   "expected_opcode": "e8",
+   "expected_target": "0x144e365b0",
+   "id": "apply_reset_round_totals",
+   "kind": "rel32",
+   "note": "ApplyPending resets ActiveRoundTotals",
+   "ok": true,
+   "site": "0x144e29bc9"
+  },
+  {
+   "actual_opcode": "0xe8",
+   "actual_target": "0x144e29da0",
+   "expected_opcode": "e8",
+   "expected_target": "0x144e29da0",
+   "id": "apply_refresh_maps",
+   "kind": "rel32",
+   "note": "ApplyPending stale gate calls RebuildAssetMaps",
+   "ok": true,
+   "site": "0x144e29c20"
+  },
+  {
+   "actual_opcode": "0xe8",
+   "actual_target": "0x144c67fe0",
+   "expected_opcode": "e8",
+   "expected_target": "0x144c67fe0",
+   "id": "apply_lookup_soul",
+   "kind": "rel32",
+   "note": "ApplyPending looks up SoulCache +0x320",
+   "ok": true,
+   "site": "0x144e29c2f"
+  },
+  {
+   "actual_opcode": "0xe8",
+   "actual_target": "0x144e36190",
+   "expected_opcode": "e8",
+   "expected_target": "0x144e36190",
+   "id": "apply_accumulate_round",
+   "kind": "rel32",
+   "note": "ApplyPending accumulates NextRoundEffect",
+   "ok": true,
+   "site": "0x144e29c56"
+  },
+  {
+   "actual_opcode": "0xe8",
+   "actual_target": "0x144e27570",
+   "expected_opcode": "e8",
+   "expected_target": "0x144e27570",
+   "id": "apply_init_output_elem",
+   "kind": "rel32",
+   "note": "ApplyPending initializes 0x18-byte output element",
+   "ok": true,
+   "site": "0x144e29c9c"
+  },
+  {
+   "actual_opcode": "0xe8",
+   "actual_target": "0x144cee780",
+   "expected_opcode": "e8",
+   "expected_target": "0x144cee780",
+   "id": "apply_copy_candidates",
+   "kind": "rel32",
+   "note": "ApplyPending copies draw candidates TArray",
+   "ok": true,
+   "site": "0x144e29cb9"
+  },
+  {
+   "actual_opcode": "0xe8",
+   "actual_target": "0x142302eb0",
+   "expected_opcode": "e8",
+   "expected_target": "0x142302eb0",
+   "id": "apply_broadcast_modifiers",
+   "kind": "rel32",
+   "note": "ApplyPending broadcasts OnSoulModifiersChanged +0x68",
+   "ok": true,
+   "site": "0x144e29d8b"
+  },
+  {
+   "actual_opcode": "0xe8",
+   "actual_target": "0x144e365b0",
+   "expected_opcode": "e8",
+   "expected_target": "0x144e365b0",
+   "id": "clear_reset_round_totals",
+   "kind": "rel32",
+   "note": "ClearRoundEffects resets ActiveRoundTotals",
+   "ok": true,
+   "site": "0x144e2cd40"
+  },
+  {
+   "actual_opcode": "0xe8",
+   "actual_target": "0x142302eb0",
+   "expected_opcode": "e8",
+   "expected_target": "0x142302eb0",
+   "id": "clear_broadcast_modifiers",
+   "kind": "rel32",
+   "note": "ClearRoundEffects broadcasts OnSoulModifiersChanged",
+   "ok": true,
+   "site": "0x144e2cd55"
+  },
+  {
+   "actual_opcode": "0xe8",
+   "actual_target": "0x1414ae5b0",
+   "expected_opcode": "e8",
+   "expected_target": "0x1414ae5b0",
+   "id": "round_resolve_soft_object",
+   "kind": "rel32",
+   "note": "AccumulateRoundEffect resolves boost soft object",
+   "ok": true,
+   "site": "0x144e361fd"
+  },
+  {
+   "actual_opcode": "0xe8",
+   "actual_target": "0x1414d5a90",
+   "expected_opcode": "e8",
+   "expected_target": "0x1414d5a90",
+   "id": "round_load_soft_object",
+   "kind": "rel32",
+   "note": "AccumulateRoundEffect loads unresolved soft object",
+   "ok": true,
+   "site": "0x144e3621b"
+  },
+  {
+   "actual_opcode": "0xe8",
+   "actual_target": "0x1414ae5b0",
+   "expected_opcode": "e8",
+   "expected_target": "0x1414ae5b0",
+   "id": "round_re_resolve_soft",
+   "kind": "rel32",
+   "note": "AccumulateRoundEffect re-resolves soft object",
+   "ok": true,
+   "site": "0x144e36224"
+  },
+  {
+   "actual_opcode": "0xe8",
+   "actual_target": "0x144cecea0",
+   "expected_opcode": "e8",
+   "expected_target": "0x144cecea0",
+   "id": "round_drink_class",
+   "kind": "rel32",
+   "note": "AccumulateRoundEffect checks BCS_DrinkDataAsset class",
+   "ok": true,
+   "site": "0x144e36237"
+  },
+  {
+   "actual_opcode": "0xe8",
+   "actual_target": "0x141d97970",
+   "expected_opcode": "e8",
+   "expected_target": "0x141d97970",
+   "id": "round_map_find_or_add",
+   "kind": "rel32",
+   "note": "AccumulateRoundEffect TMap find-or-add default 1.0f",
+   "ok": true,
+   "site": "0x144e36300"
+  },
+  {
+   "actual_opcode": "0xe8",
+   "actual_target": "0x144e363b0",
+   "expected_opcode": "e8",
+   "expected_target": "0x144e363b0",
+   "id": "round_totals_map_equality",
+   "kind": "rel32",
+   "note": "RoundTotalsEqual compares embedded TMap",
+   "ok": true,
+   "site": "0x144e36175"
+  },
+  {
+   "actual_opcode": "0xe8",
+   "actual_target": "0x144e29da0",
+   "expected_opcode": "e8",
+   "expected_target": "0x144e29da0",
+   "id": "recalc_refresh_maps",
+   "kind": "rel32",
+   "note": "RecalcPassiveTotals stale gate calls RebuildAssetMaps",
+   "ok": true,
+   "site": "0x144e324e5"
+  },
+  {
+   "actual_opcode": "0xe8",
+   "actual_target": "0x144c67fe0",
+   "expected_opcode": "e8",
+   "expected_target": "0x144c67fe0",
+   "id": "recalc_pass1_lookup",
+   "kind": "rel32",
+   "note": "RecalcPassiveTotals pass 1 soul lookup",
+   "ok": true,
+   "site": "0x144e326e1"
+  },
+  {
+   "actual_opcode": "0xe8",
+   "actual_target": "0x1411dc8a0",
+   "expected_opcode": "e8",
+   "expected_target": "0x1411dc8a0",
+   "id": "recalc_pass1_tset_add",
+   "kind": "rel32",
+   "note": "RecalcPassiveTotals pass 1 inserts superseded FName",
+   "ok": true,
+   "site": "0x144e32727"
+  },
+  {
+   "actual_opcode": "0xe8",
+   "actual_target": "0x144c67fe0",
+   "expected_opcode": "e8",
+   "expected_target": "0x144c67fe0",
+   "id": "recalc_pass2_lookup",
+   "kind": "rel32",
+   "note": "RecalcPassiveTotals pass 2 soul lookup",
+   "ok": true,
+   "site": "0x144e32935"
+  },
+  {
+   "actual_opcode": "0xe8",
+   "actual_target": "0x144e36350",
+   "expected_opcode": "e8",
+   "expected_target": "0x144e36350",
+   "id": "recalc_accumulate_passive",
+   "kind": "rel32",
+   "note": "RecalcPassiveTotals pass 2 accumulates PassiveEffect",
+   "ok": true,
+   "site": "0x144e3295b"
+  },
+  {
+   "actual_opcode": "0xe8",
+   "actual_target": "0x144e36140",
+   "expected_opcode": "e8",
+   "expected_target": "0x144e36140",
+   "id": "recalc_compare_cached",
+   "kind": "rel32",
+   "note": "RecalcPassiveTotals compares computed vs cached totals",
+   "ok": true,
+   "site": "0x144e32995"
+  },
+  {
+   "actual_opcode": "0xe8",
+   "actual_target": "0x141189300",
+   "expected_opcode": "e8",
+   "expected_target": "0x141189300",
+   "id": "recalc_copy_map_cached",
+   "kind": "rel32",
+   "note": "RecalcPassiveTotals copies computed TMap into cache",
+   "ok": true,
+   "site": "0x144e329cb"
+  },
+  {
+   "actual_opcode": "0xe8",
+   "actual_target": "0x142302eb0",
+   "expected_opcode": "e8",
+   "expected_target": "0x142302eb0",
+   "id": "recalc_broadcast_modifiers",
+   "kind": "rel32",
+   "note": "RecalcPassiveTotals broadcasts OnSoulModifiersChanged when changed+notify",
+   "ok": true,
+   "site": "0x144e329e0"
+  },
+  {
+   "actual_opcode": "0xe8",
+   "actual_target": "0x144e2a9c0",
+   "expected_opcode": "e8",
+   "expected_target": "0x144e2a9c0",
+   "id": "reset_clear_search_assignments",
+   "kind": "rel32",
+   "note": "ResetRunStateImpl resets SearchAssignments +0x140",
+   "ok": true,
+   "site": "0x144e346bb"
+  },
+  {
+   "actual_opcode": "0xe8",
+   "actual_target": "0x144e365b0",
+   "expected_opcode": "e8",
+   "expected_target": "0x144e365b0",
+   "id": "reset_reset_round_totals",
+   "kind": "rel32",
+   "note": "ResetRunStateImpl resets ActiveRoundTotals",
+   "ok": true,
+   "site": "0x144e346c7"
+  },
+  {
+   "actual_opcode": "0xe8",
+   "actual_target": "0x144e32490",
+   "expected_opcode": "e8",
+   "expected_target": "0x144e32490",
+   "id": "reset_recalc_passive",
+   "kind": "rel32",
+   "note": "ResetRunStateImpl recalcs passive totals with notify=0",
+   "ok": true,
+   "site": "0x144e346d8"
+  },
+  {
+   "actual_opcode": "0xe8",
+   "actual_target": "0x1467d653b",
+   "expected_opcode": "e8",
+   "expected_target": "0x1467d653b",
+   "id": "restore_trim_last5_memmove",
+   "kind": "rel32",
+   "note": "RestoreFromSave keeps last 5 RecentAcquiredSoulIDs",
+   "ok": true,
+   "site": "0x144e323fb"
+  },
+  {
+   "actual_opcode": "0xe8",
+   "actual_target": "0x144e2a9c0",
+   "expected_opcode": "e8",
+   "expected_target": "0x144e2a9c0",
+   "id": "restore_clear_search_assignments",
+   "kind": "rel32",
+   "note": "RestoreFromSave resets SearchAssignments +0x140",
+   "ok": true,
+   "site": "0x144e3242a"
+  },
+  {
+   "actual_opcode": "0xe8",
+   "actual_target": "0x144e365b0",
+   "expected_opcode": "e8",
+   "expected_target": "0x144e365b0",
+   "id": "restore_reset_round_totals",
+   "kind": "rel32",
+   "note": "RestoreFromSave resets ActiveRoundTotals",
+   "ok": true,
+   "site": "0x144e32436"
+  },
+  {
+   "actual_opcode": "0xe8",
+   "actual_target": "0x144e32490",
+   "expected_opcode": "e8",
+   "expected_target": "0x144e32490",
+   "id": "restore_recalc_passive",
+   "kind": "rel32",
+   "note": "RestoreFromSave recalcs passive totals with notify=0",
+   "ok": true,
+   "site": "0x144e32448"
+  },
+  {
+   "actual_opcode": "0xe8",
+   "actual_target": "0x142302eb0",
+   "expected_opcode": "e8",
+   "expected_target": "0x142302eb0",
+   "id": "restore_broadcast_key_items",
+   "kind": "rel32",
+   "note": "RestoreFromSave broadcasts OnKeyItemsChanged +0x58",
+   "ok": true,
+   "site": "0x144e32455"
+  },
+  {
+   "actual_opcode": "0xe8",
+   "actual_target": "0x142302eb0",
+   "expected_opcode": "e8",
+   "expected_target": "0x142302eb0",
+   "id": "restore_broadcast_modifiers",
+   "kind": "rel32",
+   "note": "RestoreFromSave broadcasts OnSoulModifiersChanged +0x68",
+   "ok": true,
+   "site": "0x144e32462"
+  },
+  {
+   "actual_opcode": "0xe8",
+   "actual_target": "0x144d063e0",
+   "expected_opcode": "e8",
+   "expected_target": "0x144d063e0",
+   "id": "registry_soul_class",
+   "kind": "rel32",
+   "note": "RebuildAssetMaps filters SoulCache entries by BCS_SoulDataAsset",
+   "ok": true,
+   "site": "0x144e2a014"
+  },
+  {
+   "actual_opcode": "0xe8",
+   "actual_target": "0x144d053b0",
+   "expected_opcode": "e8",
+   "expected_target": "0x144d053b0",
+   "id": "registry_keyitem_class",
+   "kind": "rel32",
+   "note": "RebuildAssetMaps filters KeyItemCache entries by BCS_KeyItemDataAsset",
+   "ok": true,
+   "site": "0x144e2a192"
+  },
+  {
+   "actual_opcode": "0xe8",
+   "actual_target": "0x144e29b90",
+   "expected_opcode": "e8",
+   "expected_target": "0x144e29b90",
+   "id": "external_apply_caller",
+   "kind": "rel32",
+   "note": "sole direct rel32 caller of ApplyPendingNextRoundEffects found in .text; enclosing phase not decoded",
+   "ok": true,
+   "site": "0x144debbcb"
+  },
+  {
+   "id": "vec:defaults_zero_and_coin_one",
+   "kind": "vector",
+   "ok": true,
+   "vector_kind": "defaults"
+  },
+  {
+   "id": "vec:direct_getters_and_free_change_sum",
+   "kind": "vector",
+   "ok": true,
+   "vector_kind": "getters"
+  },
+  {
+   "id": "vec:get_free_change_count_int32_wrap",
+   "kind": "vector",
+   "ok": true,
+   "vector_kind": "getters"
+  },
+  {
+   "id": "vec:passive_accumulate_three_ints_ignores_extra",
+   "kind": "vector",
+   "ok": true,
+   "vector_kind": "passive_accumulate"
+  },
+  {
+   "id": "vec:passive_recalc_counts_multiply",
+   "kind": "vector",
+   "ok": true,
+   "vector_kind": "passive_recalc"
+  },
+  {
+   "id": "vec:passive_recalc_supersedes_suppression",
+   "kind": "vector",
+   "ok": true,
+   "vector_kind": "passive_recalc"
+  },
+  {
+   "id": "vec:passive_recalc_supersedes_zero_passive",
+   "kind": "vector",
+   "ok": true,
+   "vector_kind": "passive_recalc"
+  },
+  {
+   "id": "vec:passive_recalc_self_supersede_ignored",
+   "kind": "vector",
+   "ok": true,
+   "vector_kind": "passive_recalc"
+  },
+  {
+   "id": "vec:passive_recalc_zero_or_negative_count_ignored",
+   "kind": "vector",
+   "ok": true,
+   "vector_kind": "passive_recalc"
+  },
+  {
+   "id": "vec:passive_recalc_noop_unchanged_no_broadcast",
+   "kind": "vector",
+   "ok": true,
+   "vector_kind": "passive_recalc"
+  },
+  {
+   "id": "vec:passive_recalc_changed_notify_zero_no_broadcast",
+   "kind": "vector",
+   "ok": true,
+   "vector_kind": "passive_recalc"
+  },
+  {
+   "id": "vec:round_accumulate_coin_f32_rounding",
+   "kind": "vector",
+   "ok": true,
+   "vector_kind": "round_accumulate"
+  },
+  {
+   "id": "vec:round_accumulate_ints_coin_and_ignores_hand_limit",
+   "kind": "vector",
+   "ok": true,
+   "vector_kind": "round_accumulate"
+  },
+  {
+   "id": "vec:round_accumulate_boosts_multiplicative",
+   "kind": "vector",
+   "ok": true,
+   "vector_kind": "round_accumulate"
+  },
+  {
+   "id": "vec:special_drink_lookup_defaults",
+   "kind": "vector",
+   "ok": true,
+   "vector_kind": "special_lookup"
+  },
+  {
+   "id": "vec:pending_alcohol_query_duplicates_and_missing",
+   "kind": "vector",
+   "ok": true,
+   "vector_kind": "pending_alcohol_query"
+  },
+  {
+   "id": "vec:apply_pending_populates_totals_output_and_clears",
+   "kind": "vector",
+   "ok": true,
+   "vector_kind": "apply_pending"
+  },
+  {
+   "id": "vec:apply_pending_empty_list_sets_active",
+   "kind": "vector",
+   "ok": true,
+   "vector_kind": "apply_pending"
+  },
+  {
+   "id": "vec:applied_pending_duplicate_entry_accumulates_twice",
+   "kind": "vector",
+   "ok": true,
+   "vector_kind": "apply_pending"
+  },
+  {
+   "id": "vec:apply_pending_draw_gate_positive_only",
+   "kind": "vector",
+   "ok": true,
+   "vector_kind": "apply_pending"
+  },
+  {
+   "id": "vec:clear_round_resets_and_keeps_pending",
+   "kind": "vector",
+   "ok": true,
+   "vector_kind": "clear_round"
+  },
+  {
+   "id": "vec:write_to_save_effect_fields",
+   "kind": "vector",
+   "ok": true,
+   "vector_kind": "write_to_save"
+  },
+  {
+   "id": "vec:restore_from_save_effect_lifecycle",
+   "kind": "vector",
+   "ok": true,
+   "vector_kind": "restore_from_save"
+  },
+  {
+   "id": "vec:restore_null_save_clears_state",
+   "kind": "vector",
+   "ok": true,
+   "vector_kind": "restore_from_save"
+  },
+  {
+   "id": "vec:registry_gate_cases",
+   "kind": "vector",
+   "ok": true,
+   "vector_kind": "registry_gate"
+  },
+  {
+   "actual_sha256": "2def7b5edf0fa03bafd4a7f20f8527a10cc2db496df7e483d0405d596d79ab25",
+   "bytes": 56694,
+   "expected_sha256": "2def7b5edf0fa03bafd4a7f20f8527a10cc2db496df7e483d0405d596d79ab25",
+   "id": "cooked:souls.json",
+   "kind": "cooked_pin",
+   "ok": true,
+   "source": "analysis/gameplay/extracted/data/souls.json"
+  },
+  {
+   "actual_sha256": "78c42ba460970092e323acad9ccd6416222fe85465aa26d0d3f6b61d26562c4e",
+   "bytes": 8848,
+   "expected_sha256": "78c42ba460970092e323acad9ccd6416222fe85465aa26d0d3f6b61d26562c4e",
+   "id": "cooked:drinks.json",
+   "kind": "cooked_pin",
+   "ok": true,
+   "source": "analysis/gameplay/extracted/data/drinks.json"
+  },
+  {
+   "actual_sha256": "c5107e1aa0ab4209206c42e9517da2bd078b87597988dbb89df54f6c33e1f215",
+   "bytes": 68653,
+   "expected_sha256": "c5107e1aa0ab4209206c42e9517da2bd078b87597988dbb89df54f6c33e1f215",
+   "id": "cooked:skill_items.json",
+   "kind": "cooked_pin",
+   "ok": true,
+   "source": "analysis/gameplay/extracted/data/skill_items.json"
+  },
+  {
+   "actual": {
+    "draw_skill_item_candidate_links": 3,
+    "drink_asset_count": 12,
+    "skill_item_asset_count": 21,
+    "soul_asset_count": 54,
+    "souls_properties_with_bIsEnabled_present": 0,
+    "souls_with_next_round_effect": 11,
+    "souls_with_passive_effect": 12,
+    "souls_with_supersedes_soul_ids": 0,
+    "special_drink_boost_links": 7
+   },
+   "expected": {
+    "draw_skill_item_candidate_links": 3,
+    "drink_asset_count": 12,
+    "skill_item_asset_count": 21,
+    "soul_asset_count": 54,
+    "souls_properties_with_bIsEnabled_present": 0,
+    "souls_with_next_round_effect": 11,
+    "souls_with_passive_effect": 12,
+    "souls_with_supersedes_soul_ids": 0,
+    "special_drink_boost_links": 7
+   },
+   "id": "cooked:effect_summary_counts",
+   "kind": "cooked_summary",
+   "ok": true
+  },
+  {
+   "actual": [
+    "DA_Soul_Common_Envy05:100:2.0",
+    "DA_Soul_Common_Gluttony05:110:2.0",
+    "DA_Soul_Common_Greed05:90:2.0",
+    "DA_Soul_Common_Lust05:70:2.0",
+    "DA_Soul_Common_Pride05:50:2.0",
+    "DA_Soul_Common_Sloth05:60:2.0",
+    "DA_Soul_Common_Wrath05:80:2.0"
+   ],
+   "expected": [
+    "DA_Soul_Common_Envy05:100",
+    "DA_Soul_Common_Gluttony05:110",
+    "DA_Soul_Common_Greed05:90",
+    "DA_Soul_Common_Lust05:70",
+    "DA_Soul_Common_Pride05:50",
+    "DA_Soul_Common_Sloth05:60",
+    "DA_Soul_Common_Wrath05:80"
+   ],
+   "id": "cooked:boost_link_resolution",
+   "kind": "cooked_links",
+   "ok": true
+  },
+  {
+   "actual": [
+    "DA_Soul_Common_Blessed01:1:1",
+    "DA_Soul_Common_Blessed01:2:1",
+    "DA_Soul_Common_Blessed01:3:1"
+   ],
+   "expected": [
+    "DA_Soul_Common_Blessed01:1",
+    "DA_Soul_Common_Blessed01:2",
+    "DA_Soul_Common_Blessed01:3"
+   ],
+   "id": "cooked:draw_candidate_resolution",
+   "kind": "cooked_links",
+   "ok": true
+  }
+ ],
+ "cooked_data": {
+  "boost_links": [
+   {
+    "drink_asset": "DA_Drink_0100",
+    "drink_asset_ref": "/Game/Bacchus/Gameplay/MainGame/Drink/DA_Drink_0100",
+    "drink_class": "BCS_DrinkDataAsset",
+    "drink_id": 100,
+    "rate_multiplier": 2.0,
+    "soul_asset": "DA_Soul_Common_Envy05",
+    "soul_id": "SOULS_COMMON_ENVY05"
+   },
+   {
+    "drink_asset": "DA_Drink_0110",
+    "drink_asset_ref": "/Game/Bacchus/Gameplay/MainGame/Drink/DA_Drink_0110",
+    "drink_class": "BCS_DrinkDataAsset",
+    "drink_id": 110,
+    "rate_multiplier": 2.0,
+    "soul_asset": "DA_Soul_Common_Gluttony05",
+    "soul_id": "SOULS_COMMON_GLUTTONY05"
+   },
+   {
+    "drink_asset": "DA_Drink_0090",
+    "drink_asset_ref": "/Game/Bacchus/Gameplay/MainGame/Drink/DA_Drink_0090",
+    "drink_class": "BCS_DrinkDataAsset",
+    "drink_id": 90,
+    "rate_multiplier": 2.0,
+    "soul_asset": "DA_Soul_Common_Greed05",
+    "soul_id": "SOULS_COMMON_GREED05"
+   },
+   {
+    "drink_asset": "DA_Drink_0070",
+    "drink_asset_ref": "/Game/Bacchus/Gameplay/MainGame/Drink/DA_Drink_0070",
+    "drink_class": "BCS_DrinkDataAsset",
+    "drink_id": 70,
+    "rate_multiplier": 2.0,
+    "soul_asset": "DA_Soul_Common_Lust05",
+    "soul_id": "SOULS_COMMON_LUST05"
+   },
+   {
+    "drink_asset": "DA_Drink_0050",
+    "drink_asset_ref": "/Game/Bacchus/Gameplay/MainGame/Drink/DA_Drink_0050",
+    "drink_class": "BCS_DrinkDataAsset",
+    "drink_id": 50,
+    "rate_multiplier": 2.0,
+    "soul_asset": "DA_Soul_Common_Pride05",
+    "soul_id": "SOULS_COMMON_PRIDE05"
+   },
+   {
+    "drink_asset": "DA_Drink_0060",
+    "drink_asset_ref": "/Game/Bacchus/Gameplay/MainGame/Drink/DA_Drink_0060",
+    "drink_class": "BCS_DrinkDataAsset",
+    "drink_id": 60,
+    "rate_multiplier": 2.0,
+    "soul_asset": "DA_Soul_Common_Sloth05",
+    "soul_id": "SOULS_COMMON_SLOTH05"
+   },
+   {
+    "drink_asset": "DA_Drink_0080",
+    "drink_asset_ref": "/Game/Bacchus/Gameplay/MainGame/Drink/DA_Drink_0080",
+    "drink_class": "BCS_DrinkDataAsset",
+    "drink_id": 80,
+    "rate_multiplier": 2.0,
+    "soul_asset": "DA_Soul_Common_Wrath05",
+    "soul_id": "SOULS_COMMON_WRATH05"
+   }
+  ],
+  "default_note": "NextRoundEffect.CoinGainedMultiplier defaults to 1.0f when omitted from cooked JSON; native predicate 0x144e36370 compares +0x00 against 1.0f (0x146926338) with epsilon 1e-8f (0x14693de04).",
+  "draw_candidate_links": [
+   {
+    "skill_item_asset": "DA_SkillItemV2_0001",
+    "skill_item_asset_ref": "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0001",
+    "skill_item_class": "BCS_SkillItemDataAsset",
+    "skill_item_id": 1,
+    "soul_asset": "DA_Soul_Common_Blessed01",
+    "weight": 1
+   },
+   {
+    "skill_item_asset": "DA_SkillItemV2_0002",
+    "skill_item_asset_ref": "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0002",
+    "skill_item_class": "BCS_SkillItemDataAsset",
+    "skill_item_id": 2,
+    "soul_asset": "DA_Soul_Common_Blessed01",
+    "weight": 1
+   },
+   {
+    "skill_item_asset": "DA_SkillItemV2_0003",
+    "skill_item_asset_ref": "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0003",
+    "skill_item_class": "BCS_SkillItemDataAsset",
+    "skill_item_id": 3,
+    "soul_asset": "DA_Soul_Common_Blessed01",
+    "weight": 1
+   }
+  ],
+  "next_round_assets": [
+   {
+    "asset": "DA_Soul_Common_Blessed01",
+    "normalized": {
+     "alcohol_max_bonus": 0,
+     "coin_gained_multiplier": 1.0,
+     "coin_gained_multiplier_defaulted": true,
+     "draw_candidate_count": 3,
+     "draw_skill_item_count": 1,
+     "free_change_count_bonus": 0,
+     "required_alcohol_offset": -3,
+     "special_drink_boost_count": 0
+    },
+    "raw_keys": [
+     "DrawSkillItemCandidates",
+     "DrawSkillItemCount",
+     "RequiredAlcoholOffset"
+    ],
+    "soul_id": "SOULS_COMMON_BLESSED01"
+   },
+   {
+    "asset": "DA_Soul_Common_Drunkard01",
+    "normalized": {
+     "alcohol_max_bonus": 6,
+     "coin_gained_multiplier": 1.0,
+     "coin_gained_multiplier_defaulted": true,
+     "draw_candidate_count": 0,
+     "draw_skill_item_count": 0,
+     "free_change_count_bonus": 0,
+     "required_alcohol_offset": 0,
+     "special_drink_boost_count": 0
+    },
+    "raw_keys": [
+     "AlcoholMaxBonus"
+    ],
+    "soul_id": "SOULS_COMMON_DRUNKARD01"
+   },
+   {
+    "asset": "DA_Soul_Common_Envy05",
+    "normalized": {
+     "alcohol_max_bonus": 0,
+     "coin_gained_multiplier": 1.0,
+     "coin_gained_multiplier_defaulted": true,
+     "draw_candidate_count": 0,
+     "draw_skill_item_count": 0,
+     "free_change_count_bonus": 0,
+     "required_alcohol_offset": 0,
+     "special_drink_boost_count": 1
+    },
+    "raw_keys": [
+     "SpecialDrinkRateBoosts"
+    ],
+    "soul_id": "SOULS_COMMON_ENVY05"
+   },
+   {
+    "asset": "DA_Soul_Common_Gluttony05",
+    "normalized": {
+     "alcohol_max_bonus": 0,
+     "coin_gained_multiplier": 1.0,
+     "coin_gained_multiplier_defaulted": true,
+     "draw_candidate_count": 0,
+     "draw_skill_item_count": 0,
+     "free_change_count_bonus": 0,
+     "required_alcohol_offset": 0,
+     "special_drink_boost_count": 1
+    },
+    "raw_keys": [
+     "SpecialDrinkRateBoosts"
+    ],
+    "soul_id": "SOULS_COMMON_GLUTTONY05"
+   },
+   {
+    "asset": "DA_Soul_Common_Greed05",
+    "normalized": {
+     "alcohol_max_bonus": 0,
+     "coin_gained_multiplier": 1.0,
+     "coin_gained_multiplier_defaulted": true,
+     "draw_candidate_count": 0,
+     "draw_skill_item_count": 0,
+     "free_change_count_bonus": 0,
+     "required_alcohol_offset": 0,
+     "special_drink_boost_count": 1
+    },
+    "raw_keys": [
+     "SpecialDrinkRateBoosts"
+    ],
+    "soul_id": "SOULS_COMMON_GREED05"
+   },
+   {
+    "asset": "DA_Soul_Common_Lust05",
+    "normalized": {
+     "alcohol_max_bonus": 0,
+     "coin_gained_multiplier": 1.0,
+     "coin_gained_multiplier_defaulted": true,
+     "draw_candidate_count": 0,
+     "draw_skill_item_count": 0,
+     "free_change_count_bonus": 0,
+     "required_alcohol_offset": 0,
+     "special_drink_boost_count": 1
+    },
+    "raw_keys": [
+     "SpecialDrinkRateBoosts"
+    ],
+    "soul_id": "SOULS_COMMON_LUST05"
+   },
+   {
+    "asset": "DA_Soul_Common_Miser01",
+    "normalized": {
+     "alcohol_max_bonus": 0,
+     "coin_gained_multiplier": 2.0,
+     "coin_gained_multiplier_defaulted": false,
+     "draw_candidate_count": 0,
+     "draw_skill_item_count": 0,
+     "free_change_count_bonus": 0,
+     "required_alcohol_offset": 0,
+     "special_drink_boost_count": 0
+    },
+    "raw_keys": [
+     "CoinGainedMultiplier"
+    ],
+    "soul_id": "SOULS_COMMON_MISER01"
+   },
+   {
+    "asset": "DA_Soul_Common_Pride05",
+    "normalized": {
+     "alcohol_max_bonus": 0,
+     "coin_gained_multiplier": 1.0,
+     "coin_gained_multiplier_defaulted": true,
+     "draw_candidate_count": 0,
+     "draw_skill_item_count": 0,
+     "free_change_count_bonus": 0,
+     "required_alcohol_offset": 0,
+     "special_drink_boost_count": 1
+    },
+    "raw_keys": [
+     "SpecialDrinkRateBoosts"
+    ],
+    "soul_id": "SOULS_COMMON_PRIDE05"
+   },
+   {
+    "asset": "DA_Soul_Common_Rejection01",
+    "normalized": {
+     "alcohol_max_bonus": 0,
+     "coin_gained_multiplier": 1.0,
+     "coin_gained_multiplier_defaulted": true,
+     "draw_candidate_count": 0,
+     "draw_skill_item_count": 0,
+     "free_change_count_bonus": 1,
+     "required_alcohol_offset": 0,
+     "special_drink_boost_count": 0
+    },
+    "raw_keys": [
+     "FreeChangeCountBonus"
+    ],
+    "soul_id": "SOULS_COMMON_REJECTION01"
+   },
+   {
+    "asset": "DA_Soul_Common_Sloth05",
+    "normalized": {
+     "alcohol_max_bonus": 0,
+     "coin_gained_multiplier": 1.0,
+     "coin_gained_multiplier_defaulted": true,
+     "draw_candidate_count": 0,
+     "draw_skill_item_count": 0,
+     "free_change_count_bonus": 0,
+     "required_alcohol_offset": 0,
+     "special_drink_boost_count": 1
+    },
+    "raw_keys": [
+     "SpecialDrinkRateBoosts"
+    ],
+    "soul_id": "SOULS_COMMON_SLOTH05"
+   },
+   {
+    "asset": "DA_Soul_Common_Wrath05",
+    "normalized": {
+     "alcohol_max_bonus": 0,
+     "coin_gained_multiplier": 1.0,
+     "coin_gained_multiplier_defaulted": true,
+     "draw_candidate_count": 0,
+     "draw_skill_item_count": 0,
+     "free_change_count_bonus": 0,
+     "required_alcohol_offset": 0,
+     "special_drink_boost_count": 1
+    },
+    "raw_keys": [
+     "SpecialDrinkRateBoosts"
+    ],
+    "soul_id": "SOULS_COMMON_WRATH05"
+   }
+  ],
+  "passive_assets": [
+   {
+    "asset": "DA_Soul_Special_Gold01",
+    "normalized": {
+     "alcohol_max_bonus": 0,
+     "free_change_count_bonus": 0,
+     "hand_limit_bonus": 1
+    },
+    "raw_keys": [
+     "HandLimitBonus"
+    ],
+    "soul_id": "SOULS_SPECIAL_GOLD01"
+   },
+   {
+    "asset": "DA_Soul_Special_Silver01",
+    "normalized": {
+     "alcohol_max_bonus": 0,
+     "free_change_count_bonus": 0,
+     "hand_limit_bonus": 1
+    },
+    "raw_keys": [
+     "HandLimitBonus"
+    ],
+    "soul_id": "SOULS_SPECIAL_SILVER01"
+   },
+   {
+    "asset": "DA_Soul_Unique_Charity01",
+    "normalized": {
+     "alcohol_max_bonus": 5,
+     "free_change_count_bonus": 0,
+     "hand_limit_bonus": 0
+    },
+    "raw_keys": [
+     "AlcoholMaxBonus"
+    ],
+    "soul_id": "SOULS_UNIQUE_CHARITY01"
+   },
+   {
+    "asset": "DA_Soul_Unique_Courage01",
+    "normalized": {
+     "alcohol_max_bonus": 5,
+     "free_change_count_bonus": 0,
+     "hand_limit_bonus": 0
+    },
+    "raw_keys": [
+     "AlcoholMaxBonus"
+    ],
+    "soul_id": "SOULS_UNIQUE_COURAGE01"
+   },
+   {
+    "asset": "DA_Soul_Unique_Faith01",
+    "normalized": {
+     "alcohol_max_bonus": 5,
+     "free_change_count_bonus": 0,
+     "hand_limit_bonus": 0
+    },
+    "raw_keys": [
+     "AlcoholMaxBonus"
+    ],
+    "soul_id": "SOULS_UNIQUE_FAITH01"
+   },
+   {
+    "asset": "DA_Soul_Unique_Hope01",
+    "normalized": {
+     "alcohol_max_bonus": 5,
+     "free_change_count_bonus": 0,
+     "hand_limit_bonus": 0
+    },
+    "raw_keys": [
+     "AlcoholMaxBonus"
+    ],
+    "soul_id": "SOULS_UNIQUE_HOPE01"
+   },
+   {
+    "asset": "DA_Soul_Unique_Ice01",
+    "normalized": {
+     "alcohol_max_bonus": 5,
+     "free_change_count_bonus": 1,
+     "hand_limit_bonus": 0
+    },
+    "raw_keys": [
+     "AlcoholMaxBonus",
+     "FreeChangeCountBonus"
+    ],
+    "soul_id": "SOULS_UNIQUE_ICE01"
+   },
+   {
+    "asset": "DA_Soul_Unique_Ice02",
+    "normalized": {
+     "alcohol_max_bonus": 8,
+     "free_change_count_bonus": 1,
+     "hand_limit_bonus": 0
+    },
+    "raw_keys": [
+     "AlcoholMaxBonus",
+     "FreeChangeCountBonus"
+    ],
+    "soul_id": "SOULS_UNIQUE_ICE02"
+   },
+   {
+    "asset": "DA_Soul_Unique_Ice03",
+    "normalized": {
+     "alcohol_max_bonus": 12,
+     "free_change_count_bonus": 1,
+     "hand_limit_bonus": 0
+    },
+    "raw_keys": [
+     "AlcoholMaxBonus",
+     "FreeChangeCountBonus"
+    ],
+    "soul_id": "SOULS_UNIQUE_ICE03"
+   },
+   {
+    "asset": "DA_Soul_Unique_Justice01",
+    "normalized": {
+     "alcohol_max_bonus": 5,
+     "free_change_count_bonus": 0,
+     "hand_limit_bonus": 0
+    },
+    "raw_keys": [
+     "AlcoholMaxBonus"
+    ],
+    "soul_id": "SOULS_UNIQUE_JUSTICE01"
+   },
+   {
+    "asset": "DA_Soul_Unique_Order01",
+    "normalized": {
+     "alcohol_max_bonus": 5,
+     "free_change_count_bonus": 0,
+     "hand_limit_bonus": 0
+    },
+    "raw_keys": [
+     "AlcoholMaxBonus"
+    ],
+    "soul_id": "SOULS_UNIQUE_ORDER01"
+   },
+   {
+    "asset": "DA_Soul_Unique_Prudence01",
+    "normalized": {
+     "alcohol_max_bonus": 5,
+     "free_change_count_bonus": 0,
+     "hand_limit_bonus": 0
+    },
+    "raw_keys": [
+     "AlcoholMaxBonus"
+    ],
+    "soul_id": "SOULS_UNIQUE_PRUDENCE01"
+   }
+  ],
+  "sources": {
+   "analysis/gameplay/extracted/data/drinks.json": {
+    "bytes": 8848,
+    "expected_sha256": "78c42ba460970092e323acad9ccd6416222fe85465aa26d0d3f6b61d26562c4e",
+    "present": true,
+    "sha256": "78c42ba460970092e323acad9ccd6416222fe85465aa26d0d3f6b61d26562c4e",
+    "sha256_ok": true
+   },
+   "analysis/gameplay/extracted/data/skill_items.json": {
+    "bytes": 68653,
+    "expected_sha256": "c5107e1aa0ab4209206c42e9517da2bd078b87597988dbb89df54f6c33e1f215",
+    "present": true,
+    "sha256": "c5107e1aa0ab4209206c42e9517da2bd078b87597988dbb89df54f6c33e1f215",
+    "sha256_ok": true
+   },
+   "analysis/gameplay/extracted/data/souls.json": {
+    "bytes": 56694,
+    "expected_sha256": "2def7b5edf0fa03bafd4a7f20f8527a10cc2db496df7e483d0405d596d79ab25",
+    "present": true,
+    "sha256": "2def7b5edf0fa03bafd4a7f20f8527a10cc2db496df7e483d0405d596d79ab25",
+    "sha256_ok": true
+   }
+  },
+  "summary": {
+   "draw_skill_item_candidate_links": 3,
+   "drink_asset_count": 12,
+   "skill_item_asset_count": 21,
+   "soul_asset_count": 54,
+   "souls_properties_with_bIsEnabled_present": 0,
+   "souls_with_next_round_effect": 11,
+   "souls_with_passive_effect": 12,
+   "souls_with_supersedes_soul_ids": 0,
+   "special_drink_boost_links": 7
+  },
+  "supersedes_assets": []
+ },
+ "divergences": [
+  {
+   "clean_room": "src/gameplay/search_collection.cpp:1471-1480 sum_passive_bonuses",
+   "difference": "Clean-room uses a boolean owns_soul check (always one contribution) and has no SupersedesSoulIDs suppression. It also has no cached totals compare/no-op/delegate semantics.",
+   "evidence_vectors": [
+    "passive_recalc_counts_multiply",
+    "passive_recalc_supersedes_suppression",
+    "passive_recalc_supersedes_zero_passive",
+    "passive_recalc_self_supersede_ignored"
+   ],
+   "id": "D01",
+   "native": "RecalcPassiveTotals 0x144e32490 applies PassiveEffect once per AcquiredSoulCounts count (count multiplier), and suppresses souls named in SupersedesSoulIDs of any acquired count>0 soul."
+  },
+  {
+   "clean_room": "src/gameplay/search_collection.cpp:1482-1502 sum_next_round_effects",
+   "difference": "Clean-room iterates currently owned souls directly with no pending queue, no activation/reset lifecycle, no active flag/cached state, and no broadcast; duplicates and pending order are not represented.",
+   "evidence_vectors": [
+    "apply_pending_populates_totals_output_and_clears",
+    "apply_pending_empty_list_sets_active",
+    "applied_pending_duplicate_entry_accumulates_twice"
+   ],
+   "id": "D02",
+   "native": "ApplyPendingNextRoundEffects 0x144e29b90 iterates PendingNextRoundSoulIDs (+0x108) in list order, resets ActiveRoundTotals, accumulates each entry into active totals, clears pending, sets active flag +0x318=1, broadcasts OnSoulModifiersChanged, and returns per-entry draw output."
+  },
+  {
+   "clean_room": "src/gameplay/search_collection.h:132-142 SoulNextRoundEffectDef / 846-854 NextRoundTotals",
+   "difference": "Clean-room has a scalar draw_skill_item_count plus one flattened candidate vector, and does not preserve per-soul draw request grouping or the >0 gate.",
+   "evidence_vectors": [
+    "apply_pending_populates_totals_output_and_clears",
+    "applied_pending_duplicate_entry_accumulates_twice"
+   ],
+   "id": "D03",
+   "native": "DrawSkillItemCount (+0x10) gates a 0x18-byte output record per pending soul: {DrawSkillItemCount, TArray candidates}; count<=0 emits no record. ActiveRoundTotals has no draw-count/candidate fields."
+  },
+  {
+   "clean_room": "src/gameplay/search_collection.cpp:1497-1499 special_drink_rate_boosts append",
+   "difference": "Clean-room appends raw SpecialDrinkRateBoost entries instead of collapsing to effective per-DrinkID products, and does not skip unresolved/wrong-class/zero-ID boosts.",
+   "evidence_vectors": [
+    "round_accumulate_boosts_multiplicative",
+    "special_drink_lookup_defaults"
+   ],
+   "id": "D04",
+   "native": "AccumulateRoundEffect 0x144e36190 resolves each boost's Drink soft object, requires BCS_DrinkDataAsset and DrinkID!=0, and multiplies into TMap<DrinkID,float> default 1.0f; lookup 0x144e2e120 returns stored float or 1.0f."
+  },
+  {
+   "clean_room": "src/gameplay/search_collection.cpp:1482-1502 (double coin_gained_multiplier in search_collection.h:137,849)",
+   "difference": "Clean-room computes in double precision; exact f32 rounding differs on chained multipliers (vector round_accumulate_coin_f32_rounding pins 1.1f^3).",
+   "evidence_vectors": [
+    "round_accumulate_coin_f32_rounding"
+   ],
+   "id": "D05",
+   "native": "CoinGainedMultiplier is float32 at totals+0x10 and effect+0x00, multiplied with SSE mulss (f32 rounding each step)."
+  },
+  {
+   "clean_room": "src/gameplay/search_collection.cpp (no GetFreeChangeCount query helper located)",
+   "difference": "Clean-room keeps passive/next-round totals separate without this combined query; any consumer must add round and passive free-change itself.",
+   "evidence_vectors": [
+    "direct_getters_and_free_change_sum"
+   ],
+   "id": "D06",
+   "native": "GetFreeChangeCount wrapper 0x144d1f830 -> 0x144e2da80 returns i32[this+0x2b4] + i32[this+0x24c] (active round free-change + cached passive free-change)."
+  },
+  {
+   "clean_room": "src/gameplay/search_collection.cpp / search_collection.h (no save/restore effect lifecycle in these functions)",
+   "difference": "Clean-room sum functions are stateless views with no save/restore recalculation, rounding of recent list, or delegate sequence.",
+   "evidence_vectors": [
+    "write_to_save_effect_fields",
+    "restore_from_save_effect_lifecycle",
+    "restore_null_save_clears_state"
+   ],
+   "id": "D07",
+   "native": "WriteToSave 0x144e35e90 persists acquired counts + pending/recent arrays but not cached/active totals or active flag; RestoreFromSave 0x144e31ec0 resets round totals+active flag, trims Recent to last 5, recalcs passives silently, then broadcasts +0x58 and +0x68."
+  }
+ ],
+ "exe": {
+  "expected_image_base": "0x140000000",
+  "expected_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "expected_size": 151393064,
+  "image_base": "0x140000000",
+  "image_base_ok": true,
+  "label": "original/PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+  "section_count": 8,
+  "sections": [
+   ".text",
+   ".rdata",
+   ".data",
+   ".pdata",
+   ".msvcjmc",
+   "_RDATA",
+   ".rsrc",
+   ".reloc"
+  ],
+  "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "sha256_ok": true,
+  "size": 151393064,
+  "size_ok": true
+ },
+ "functions": [
+  {
+   "key": "GetFreeChangeCount",
+   "label": "GetFreeChangeCount",
+   "label_kind": "public_reflection_name",
+   "sha256": "b22251b0b464dd527c06d01aa3d4be7ccd44da41869e03e5168adcfabf2255f9",
+   "size": 43,
+   "va": "0x144d1f830",
+   "verified": true
+  },
+  {
+   "key": "GetHandLimitBonus",
+   "label": "GetHandLimitBonus",
+   "label_kind": "public_reflection_name",
+   "sha256": "561944fed37004731ea8e81aacb8041039d25cfa7b542d052417c2fceaab6f49",
+   "size": 31,
+   "va": "0x144d1faa0",
+   "verified": true
+  },
+  {
+   "key": "GetPassiveAlcoholMaxBonus",
+   "label": "GetPassiveAlcoholMaxBonus",
+   "label_kind": "public_reflection_name",
+   "sha256": "3ace5483c8ce4cb4358a81e555279b07e380a771c7f4aa8456302a96742834dd",
+   "size": 31,
+   "va": "0x144d20130",
+   "verified": true
+  },
+  {
+   "key": "GetPassiveTotals",
+   "label": "GetPassiveTotals",
+   "label_kind": "public_reflection_name",
+   "sha256": "00f703784a40c884184f22ec6cbd0c020429fb8e8029d6dd838acd40eadd9a7b",
+   "size": 314,
+   "va": "0x144d20340",
+   "verified": true
+  },
+  {
+   "key": "GetPendingNextRoundAlcoholMaxBonus",
+   "label": "GetPendingNextRoundAlcoholMaxBonus",
+   "label_kind": "public_reflection_name",
+   "sha256": "c08f8524f5affe7d4c0814b36b9aa33ff28da6ed5acc3d0639e6c146cc6deccd",
+   "size": 43,
+   "va": "0x144d20480",
+   "verified": true
+  },
+  {
+   "key": "GetRoundAlcoholMaxBonus",
+   "label": "GetRoundAlcoholMaxBonus",
+   "label_kind": "public_reflection_name",
+   "sha256": "cad75260611bc5ef33d898c5c6102808c65db97bc473abc4570f1d506c21fa91",
+   "size": 31,
+   "va": "0x144d20960",
+   "verified": true
+  },
+  {
+   "key": "GetRoundCoinGainedMultiplier",
+   "label": "GetRoundCoinGainedMultiplier",
+   "label_kind": "public_reflection_name",
+   "sha256": "6f9049d9488643e09cd8fe51103cb7234c907664ab0b06f4c615b6201e43202e",
+   "size": 31,
+   "va": "0x144d20980",
+   "verified": true
+  },
+  {
+   "key": "GetRoundTotals",
+   "label": "GetRoundTotals",
+   "label_kind": "public_reflection_name",
+   "sha256": "eb4198b4958fed599f1a484cd4355c518109ff442afee634e0b74106859a747d",
+   "size": 314,
+   "va": "0x144d209a0",
+   "verified": true
+  },
+  {
+   "key": "IsRoundEffectsActive",
+   "label": "IsRoundEffectsActive",
+   "label_kind": "public_reflection_name",
+   "sha256": "c2ee15760a835704b975425c3240270d7e9af76659e05feff72dae748a8e7ad6",
+   "size": 32,
+   "va": "0x144d23d30",
+   "verified": true
+  },
+  {
+   "key": "impl_GetFreeChangeCount",
+   "label": "GetFreeChangeCount implementation (0x144e2da80)",
+   "label_kind": "inferred_descriptive_name",
+   "sha256": "f394c29ad132d825ea17edbbc14857616d0d61b9680faf814bced369615bc973",
+   "size": 13,
+   "va": "0x144e2da80",
+   "verified": true
+  },
+  {
+   "key": "impl_GetPendingNextRoundAlcoholMaxBonus",
+   "label": "GetPendingNextRoundAlcoholMaxBonus implementation (0x144e2db80)",
+   "label_kind": "inferred_descriptive_name",
+   "sha256": "eb13a2c7d1b7b70df41c6f0f6308b217c5912fd4df010346f8d4b0ec1158c0a4",
+   "size": 178,
+   "va": "0x144e2db80",
+   "verified": true
+  },
+  {
+   "key": "impl_ApplyPendingNextRoundEffects",
+   "label": "ApplyPendingNextRoundEffects (inferred descriptive name; 0x144e29b90)",
+   "label_kind": "inferred_descriptive_name",
+   "sha256": "99f3ad1fff665e6ec0955cd51cfc29c15011f85e5f2c857db7dfdd94b1a65b8e",
+   "size": 523,
+   "va": "0x144e29b90",
+   "verified": true
+  },
+  {
+   "key": "impl_ClearRoundEffects",
+   "label": "ClearRoundEffects (inferred descriptive name; 0x144e2cd30)",
+   "label_kind": "inferred_descriptive_name",
+   "sha256": "7d76d7fbd69042d157537a7ac1f899ebf11d230afdd4d209207b8808fc72f1e1",
+   "size": 164,
+   "va": "0x144e2cd30",
+   "verified": true
+  },
+  {
+   "key": "impl_RecalcPassiveTotals",
+   "label": "RecalcPassiveTotals (inferred descriptive name; 0x144e32490)",
+   "label_kind": "inferred_descriptive_name",
+   "sha256": "fae5ebe4df1563f689abddeecda6a4af5b7c99a7327581c4e1c409a61d3615c8",
+   "size": 1469,
+   "va": "0x144e32490",
+   "verified": true
+  },
+  {
+   "key": "impl_RestoreFromSave",
+   "label": "RestoreFromSave soul-state routine (inferred descriptive name; 0x144e31ec0)",
+   "label_kind": "inferred_descriptive_name",
+   "sha256": "45ea3415ed2384303102c119879eeb713cfac2edf089953bcec39bbdad2c79a1",
+   "size": 1474,
+   "va": "0x144e31ec0",
+   "verified": true
+  },
+  {
+   "key": "impl_ResetRunState",
+   "label": "ResetRunState soul-state routine (inferred descriptive name; 0x144e344b0)",
+   "label_kind": "inferred_descriptive_name",
+   "sha256": "519e71586e0525975a56463166a6bb666b1249418938ac8180360c9b0352ec5a",
+   "size": 606,
+   "va": "0x144e344b0",
+   "verified": true
+  },
+  {
+   "key": "impl_WriteToSave",
+   "label": "WriteToSave soul-state routine (inferred descriptive name; 0x144e35e90)",
+   "label_kind": "inferred_descriptive_name",
+   "sha256": "af411227caee5b5f321d84054fc00853c6046020beb4be7573a67824e9c0b406",
+   "size": 677,
+   "va": "0x144e35e90",
+   "verified": true
+  },
+  {
+   "key": "impl_RoundTotalsEqual",
+   "label": "SoulModifierTotals equality routine (inferred descriptive name; 0x144e36140)",
+   "label_kind": "inferred_descriptive_name",
+   "sha256": "e8609f0480cc8d60408bafc40e8337a910c370173338c4669bc19635aa2cf021",
+   "size": 76,
+   "va": "0x144e36140",
+   "verified": true
+  },
+  {
+   "key": "impl_AccumulateRoundEffect",
+   "label": "AccumulateNextRoundEffect (inferred descriptive name; 0x144e36190)",
+   "label_kind": "inferred_descriptive_name",
+   "sha256": "4f36c55f590b049a1a409a5390718ee26ff65a6205597c032f7c1fcd6ba9f1c7",
+   "size": 445,
+   "va": "0x144e36190",
+   "verified": true
+  },
+  {
+   "key": "impl_AccumulatePassiveEffect",
+   "label": "AccumulatePassiveEffect (inferred descriptive name; 0x144e36350)",
+   "label_kind": "inferred_descriptive_name",
+   "sha256": "4e2078bb74638ba9f16def0811a38ba619033056ad8cbd4e8a2a9e56cf968e76",
+   "size": 17,
+   "va": "0x144e36350",
+   "verified": true
+  },
+  {
+   "key": "impl_DefaultTotals",
+   "label": "DefaultSoulModifierTotals (inferred descriptive name; 0x144e365b0)",
+   "label_kind": "inferred_descriptive_name",
+   "sha256": "c148c90c3584a59ef3dfd6edaafe0445f3612474aceb0a7a4671fa40397eda73",
+   "size": 473,
+   "va": "0x144e365b0",
+   "verified": true
+  },
+  {
+   "key": "impl_RebuildAssetMaps",
+   "label": "RebuildSoulAndKeyItemAssetMaps (inferred descriptive name; 0x144e29da0)",
+   "label_kind": "inferred_descriptive_name",
+   "sha256": "ef3eabfcdf537b7eef8d5d9e81513b7bb139593244f2620d90e9c0652132a974",
+   "size": 1611,
+   "va": "0x144e29da0",
+   "verified": true
+  },
+  {
+   "key": "impl_GetSpecialDrinkRateMultiplier",
+   "label": "GetSpecialDrinkRateMultiplier (inferred descriptive name; 0x144e2e120)",
+   "label_kind": "inferred_descriptive_name",
+   "sha256": "8fbf2df8cfb8a9c5c3e48ee8cf5b4cf09ee8434570aa0f5ad07510aa0097c459",
+   "size": 135,
+   "va": "0x144e2e120",
+   "verified": true
+  }
+ ],
+ "generator": "tools/rev/p06_agent46_soul_effects_probe.py",
+ "layout": {
+  "ApplyPendingNextRoundEffects_output_element": {
+   "fields": [
+    {
+     "gate": "emitted only when effect.DrawSkillItemCount > 0",
+     "name": "DrawSkillItemCount",
+     "offset": "0x00",
+     "type": "int32"
+    },
+    {
+     "name": "DrawSkillItemCandidates",
+     "note": "copied from NextRoundEffect+0x18 via helpers 0x144e27570 / 0x144cee780",
+     "offset": "0x08",
+     "type": "TArray<BCS_SoulSkillItemCandidate (stride 0x30)>"
+    }
+   ],
+   "size": "0x18"
+  },
+  "BCS_SaveGame_effect_subset": {
+   "fields": [
+    {
+     "name": "AcquiredSoulCounts",
+     "offset": "0x1f0",
+     "type": "TMap<FName,int32>"
+    },
+    {
+     "name": "OwnedKeyItemIDs (WriteToSave compacts out KeyItemsReturnedThisWin)",
+     "offset": "0x240",
+     "type": "TArray<FName>"
+    },
+    {
+     "name": "EverAcquiredKeyItemIDs",
+     "offset": "0x250",
+     "type": "TArray<FName>"
+    },
+    {
+     "name": "PendingNextRoundSoulIDs",
+     "offset": "0x260",
+     "type": "TArray<FName>"
+    },
+    {
+     "name": "RecentAcquiredSoulIDs",
+     "offset": "0x270",
+     "type": "TArray<FName>"
+    }
+   ],
+   "not_persisted_by_WriteToSave": [
+    "CachedPassiveTotals",
+    "ActiveRoundTotals",
+    "active_round_effects_flag +0x318"
+   ]
+  },
+  "BCS_SoulDataAsset": {
+   "fields": [
+    {
+     "evidence": "RebuildAssetMaps checks byte [asset+0x30] != 0",
+     "name": "bIsEnabled",
+     "offset": "0x30",
+     "type": "bool/byte"
+    },
+    {
+     "evidence": "SoulCache key; skipped if packed FName==0",
+     "name": "SoulID",
+     "offset": "0x34",
+     "type": "FName(8 bytes)"
+    },
+    {
+     "name": "SupersedesSoulIDs",
+     "offset": "0x158",
+     "type": "TArray<FName> ptr"
+    },
+    {
+     "name": "SupersedesSoulIDs.Num",
+     "offset": "0x160",
+     "type": "int32 count"
+    },
+    {
+     "name": "PassiveEffect",
+     "offset": "0x1c8",
+     "type": "BCS_SoulPassiveEffect"
+    },
+    {
+     "name": "NextRoundEffect",
+     "offset": "0x1d8",
+     "type": "BCS_SoulNextRoundEffect"
+    }
+   ]
+  },
+  "BCS_SoulModifierTotals": {
+   "fields": [
+    {
+     "name": "AlcoholMaxBonus",
+     "offset": "0x00",
+     "type": "int32"
+    },
+    {
+     "name": "FreeChangeCountBonus",
+     "offset": "0x04",
+     "type": "int32"
+    },
+    {
+     "name": "HandLimitBonus",
+     "offset": "0x08",
+     "type": "int32"
+    },
+    {
+     "name": "RequiredAlcoholOffset",
+     "offset": "0x0c",
+     "type": "int32"
+    },
+    {
+     "default": 1.0,
+     "name": "CoinGainedMultiplier",
+     "offset": "0x10",
+     "type": "float32"
+    },
+    {
+     "default_entry": 1.0,
+     "name": "SpecialDrinkRates",
+     "offset": "0x18",
+     "type": "TMap<int32,float32>"
+    }
+   ],
+   "map_entry_fields": {
+    "key_int32": "0x00",
+    "value_float32": "0x04"
+   },
+   "map_entry_stride": 16,
+   "size": "0x68"
+  },
+  "BCS_SoulNextRoundEffect": {
+   "boost_element_fields": [
+    {
+     "name": "Drink",
+     "note": "resolved via 0x1414ae5b0; if null and +0x08 nonzero loaded via 0x1414d5a90 then resolved again",
+     "offset": "0x00",
+     "type": "FSoftObjectPtr/weak+load"
+    },
+    {
+     "name": "RateMultiplier",
+     "offset": "0x28",
+     "type": "float32"
+    }
+   ],
+   "fields": [
+    {
+     "default": 1.0,
+     "evidence": "0x144e361ad-0x144e361b6 multiplies acc+0x10; 0x144e36370 compares effect+0 to 1.0f (0x146926338) with 1e-8f epsilon (0x14693de04)",
+     "name": "CoinGainedMultiplier",
+     "offset": "0x00",
+     "type": "float32"
+    },
+    {
+     "name": "FreeChangeCountBonus",
+     "offset": "0x04",
+     "type": "int32"
+    },
+    {
+     "name": "AlcoholMaxBonus",
+     "offset": "0x08",
+     "type": "int32"
+    },
+    {
+     "name": "RequiredAlcoholOffset",
+     "offset": "0x0c",
+     "type": "int32"
+    },
+    {
+     "name": "DrawSkillItemCount",
+     "offset": "0x10",
+     "type": "int32"
+    },
+    {
+     "element_stride": "0x30",
+     "name": "DrawSkillItemCandidates",
+     "offset": "0x18",
+     "type": "TArray<BCS_SoulSkillItemCandidate>"
+    },
+    {
+     "element_stride": "0x30",
+     "name": "SpecialDrinkRateBoosts",
+     "offset": "0x28",
+     "type": "TArray<BCS_SoulDrinkRateBoost>"
+    }
+   ],
+   "size": "0x38"
+  },
+  "BCS_SoulPassiveEffect": {
+   "note": "Accumulator 0x144e36350 reads only the three int32 fields at +0/+4/+8.",
+   "observed_fields_used": [
+    {
+     "name": "AlcoholMaxBonus",
+     "offset": "0x00",
+     "type": "int32"
+    },
+    {
+     "name": "FreeChangeCountBonus",
+     "offset": "0x04",
+     "type": "int32"
+    },
+    {
+     "name": "HandLimitBonus",
+     "offset": "0x08",
+     "type": "int32"
+    }
+   ]
+  },
+  "BCS_SoulSubsystem": {
+   "fields": [
+    {
+     "evidence": "reflection property order + broadcast sites",
+     "name": "OnKeyItemsChanged",
+     "offset": "0x58",
+     "type": "multicast delegate"
+    },
+    {
+     "evidence": "reflection property order + broadcast sites",
+     "name": "OnSoulModifiersChanged",
+     "offset": "0x68",
+     "type": "multicast delegate"
+    },
+    {
+     "count_offset": "0x08",
+     "entry_stride": "0x14",
+     "key_offset": "0x00",
+     "name": "AcquiredSoulCounts",
+     "offset": "0x78",
+     "type": "TMap<FName,int32>"
+    },
+    {
+     "name": "OwnedKeyItemIDs",
+     "offset": "0xc8",
+     "type": "TArray<FName>"
+    },
+    {
+     "name": "EverAcquiredKeyItemIDs",
+     "offset": "0xd8",
+     "type": "TArray<FName>"
+    },
+    {
+     "name": "KeyItemsReturnedThisWin",
+     "offset": "0xe8",
+     "type": "TArray<FName>"
+    },
+    {
+     "name": "KeyItemsSpitThisWin",
+     "offset": "0xf8",
+     "type": "TArray<FName>"
+    },
+    {
+     "name": "PendingNextRoundSoulIDs",
+     "offset": "0x108",
+     "type": "TArray<FName>"
+    },
+    {
+     "name": "RecentAcquiredSoulIDs",
+     "offset": "0x118",
+     "type": "TArray<FName>"
+    },
+    {
+     "name": "LastAcquireTrickChanges",
+     "offset": "0x128/0x130",
+     "type": "int32+ptr"
+    },
+    {
+     "name": "SearchAssignments",
+     "offset": "0x140",
+     "type": "TMap<enum,FName>"
+    },
+    {
+     "name": "CachedPassiveTotals",
+     "offset": "0x248",
+     "type": "BCS_SoulModifierTotals"
+    },
+    {
+     "name": "ActiveRoundTotals",
+     "offset": "0x2b0",
+     "type": "BCS_SoulModifierTotals"
+    },
+    {
+     "evidence": "written by ApplyPending/ClearRound/Restore/Reset, read by IsRoundEffectsActive",
+     "name": "active_round_effects_flag (native, unnamed in reflection list)",
+     "offset": "0x318",
+     "type": "bool/byte"
+    },
+    {
+     "evidence": "cleared by Restore/Reset; set by 0x144e29b80 per owner U15",
+     "name": "advance_approval_flag (native)",
+     "offset": "0x31a",
+     "type": "bool/byte"
+    },
+    {
+     "name": "SoulCache",
+     "offset": "0x320",
+     "type": "TMap<FName,UObject*>"
+    },
+    {
+     "name": "KeyItemCache",
+     "offset": "0x370",
+     "type": "TMap<FName,UObject*>"
+    },
+    {
+     "evidence": "set to 1 by RebuildAssetMaps",
+     "name": "asset_maps_built_flag",
+     "offset": "0x3c0",
+     "type": "bool/byte"
+    },
+    {
+     "evidence": "set to 0x144480680() (false) by RebuildAssetMaps",
+     "name": "cached_demobuild_result",
+     "offset": "0x3c1",
+     "type": "bool/byte"
+    }
+   ]
+  }
+ },
+ "name_table_pairs": [
+  {
+   "func_va": "0x144d1f830",
+   "method": "GetFreeChangeCount",
+   "name_va": "0x1478dd638",
+   "pair_va": "0x147921310"
+  },
+  {
+   "func_va": "0x144d1faa0",
+   "method": "GetHandLimitBonus",
+   "name_va": "0x1478ddbe8",
+   "pair_va": "0x147921320"
+  },
+  {
+   "func_va": "0x144d20130",
+   "method": "GetPassiveAlcoholMaxBonus",
+   "name_va": "0x1478de958",
+   "pair_va": "0x147921340"
+  },
+  {
+   "func_va": "0x144d20340",
+   "method": "GetPassiveTotals",
+   "name_va": "0x1478df928",
+   "pair_va": "0x147921350"
+  },
+  {
+   "func_va": "0x144d20480",
+   "method": "GetPendingNextRoundAlcoholMaxBonus",
+   "name_va": "0x1478e1e00",
+   "pair_va": "0x147921360"
+  },
+  {
+   "func_va": "0x144d20960",
+   "method": "GetRoundAlcoholMaxBonus",
+   "name_va": "0x1478e3830",
+   "pair_va": "0x147921380"
+  },
+  {
+   "func_va": "0x144d20980",
+   "method": "GetRoundCoinGainedMultiplier",
+   "name_va": "0x1478e4ad8",
+   "pair_va": "0x147921390"
+  },
+  {
+   "func_va": "0x144d209a0",
+   "method": "GetRoundTotals",
+   "name_va": "0x1478e53d0",
+   "pair_va": "0x1479213a0"
+  },
+  {
+   "func_va": "0x144d23d30",
+   "method": "IsRoundEffectsActive",
+   "name_va": "0x1478eaee0",
+   "pair_va": "0x147921440"
+  }
+ ],
+ "public_api": [
+  {
+   "expression": "i32[this+0x2b4] + i32[this+0x24c] (ActiveRoundTotals.FreeChangeCountBonus + CachedPassiveTotals.FreeChangeCountBonus)",
+   "implementation": {
+    "label": "GetFreeChangeCount implementation (0x144e2da80)",
+    "sha256": "f394c29ad132d825ea17edbbc14857616d0d61b9680faf814bced369615bc973",
+    "size": 13,
+    "va": "0x144e2da80"
+   },
+   "name": "GetFreeChangeCount",
+   "name_table": {
+    "func_va": "0x144d1f830",
+    "name": "GetFreeChangeCount",
+    "name_va": "0x1478dd638",
+    "ok": true,
+    "pair_va": "0x147921310"
+   },
+   "return_kind": "int32",
+   "summary": "Wrapper calls 0x144e2da80; returns the sum of active-round and cached-passive free-change bonuses.",
+   "wrapper": {
+    "label": "GetFreeChangeCount",
+    "sha256": "b22251b0b464dd527c06d01aa3d4be7ccd44da41869e03e5168adcfabf2255f9",
+    "size": 43,
+    "va": "0x144d1f830"
+   }
+  },
+  {
+   "expression": "i32[this+0x250] (CachedPassiveTotals.HandLimitBonus)",
+   "implementation": null,
+   "name": "GetHandLimitBonus",
+   "name_table": {
+    "func_va": "0x144d1faa0",
+    "name": "GetHandLimitBonus",
+    "name_va": "0x1478ddbe8",
+    "ok": true,
+    "pair_va": "0x147921320"
+   },
+   "return_kind": "int32",
+   "summary": "Inline wrapper; reads cached passive hand-limit bonus directly (no recompute or registry refresh).",
+   "wrapper": {
+    "label": "GetHandLimitBonus",
+    "sha256": "561944fed37004731ea8e81aacb8041039d25cfa7b542d052417c2fceaab6f49",
+    "size": 31,
+    "va": "0x144d1faa0"
+   }
+  },
+  {
+   "expression": "i32[this+0x248] (CachedPassiveTotals.AlcoholMaxBonus)",
+   "implementation": null,
+   "name": "GetPassiveAlcoholMaxBonus",
+   "name_table": {
+    "func_va": "0x144d20130",
+    "name": "GetPassiveAlcoholMaxBonus",
+    "name_va": "0x1478de958",
+    "ok": true,
+    "pair_va": "0x147921340"
+   },
+   "return_kind": "int32",
+   "summary": "Inline wrapper; reads cached passive alcohol-max bonus directly.",
+   "wrapper": {
+    "label": "GetPassiveAlcoholMaxBonus",
+    "sha256": "3ace5483c8ce4cb4358a81e555279b07e380a771c7f4aa8456302a96742834dd",
+    "size": 31,
+    "va": "0x144d20130"
+   }
+  },
+  {
+   "expression": "snapshot(copy) of CachedPassiveTotals at this+0x248 (size 0x68)",
+   "implementation": null,
+   "name": "GetPassiveTotals",
+   "name_table": {
+    "func_va": "0x144d20340",
+    "name": "GetPassiveTotals",
+    "name_va": "0x1478df928",
+    "ok": true,
+    "pair_va": "0x147921350"
+   },
+   "return_kind": "BCS_SoulModifierTotals",
+   "summary": "Stages fields +0x248..+0x258 and deep-copies TMap +0x260, then assigns the struct to the output return slot.",
+   "wrapper": {
+    "label": "GetPassiveTotals",
+    "sha256": "00f703784a40c884184f22ec6cbd0c020429fb8e8029d6dd838acd40eadd9a7b",
+    "size": 314,
+    "va": "0x144d20340"
+   }
+  },
+  {
+   "expression": "sum over PendingNextRoundSoulIDs[this+0x108] of resolved soul.NextRoundEffect.AlcoholMaxBonus ([soul+0x1e0])",
+   "implementation": {
+    "label": "GetPendingNextRoundAlcoholMaxBonus implementation (0x144e2db80)",
+    "sha256": "eb13a2c7d1b7b70df41c6f0f6308b217c5912fd4df010346f8d4b0ec1158c0a4",
+    "size": 178,
+    "va": "0x144e2db80"
+   },
+   "name": "GetPendingNextRoundAlcoholMaxBonus",
+   "name_table": {
+    "func_va": "0x144d20480",
+    "name": "GetPendingNextRoundAlcoholMaxBonus",
+    "name_va": "0x1478e1e00",
+    "ok": true,
+    "pair_va": "0x147921360"
+   },
+   "return_kind": "int32",
+   "summary": "Wrapper calls 0x144e2db80; refreshes SoulCache if the registry gate is stale, resolves each pending FName, skips missing/null entries, and sums NextRoundEffect.AlcoholMaxBonus per list entry (duplicates counted).",
+   "wrapper": {
+    "label": "GetPendingNextRoundAlcoholMaxBonus",
+    "sha256": "c08f8524f5affe7d4c0814b36b9aa33ff28da6ed5acc3d0639e6c146cc6deccd",
+    "size": 43,
+    "va": "0x144d20480"
+   }
+  },
+  {
+   "expression": "i32[this+0x2b0] (ActiveRoundTotals.AlcoholMaxBonus)",
+   "implementation": null,
+   "name": "GetRoundAlcoholMaxBonus",
+   "name_table": {
+    "func_va": "0x144d20960",
+    "name": "GetRoundAlcoholMaxBonus",
+    "name_va": "0x1478e3830",
+    "ok": true,
+    "pair_va": "0x147921380"
+   },
+   "return_kind": "int32",
+   "summary": "Inline wrapper; reads active-round alcohol-max bonus directly.",
+   "wrapper": {
+    "label": "GetRoundAlcoholMaxBonus",
+    "sha256": "cad75260611bc5ef33d898c5c6102808c65db97bc473abc4570f1d506c21fa91",
+    "size": 31,
+    "va": "0x144d20960"
+   }
+  },
+  {
+   "expression": "f32[this+0x2c0] (ActiveRoundTotals.CoinGainedMultiplier)",
+   "implementation": null,
+   "name": "GetRoundCoinGainedMultiplier",
+   "name_table": {
+    "func_va": "0x144d20980",
+    "name": "GetRoundCoinGainedMultiplier",
+    "name_va": "0x1478e4ad8",
+    "ok": true,
+    "pair_va": "0x147921390"
+   },
+   "return_kind": "float32",
+   "summary": "Inline wrapper; reads active-round coin multiplier directly.",
+   "wrapper": {
+    "label": "GetRoundCoinGainedMultiplier",
+    "sha256": "6f9049d9488643e09cd8fe51103cb7234c907664ab0b06f4c615b6201e43202e",
+    "size": 31,
+    "va": "0x144d20980"
+   }
+  },
+  {
+   "expression": "snapshot(copy) of ActiveRoundTotals at this+0x2b0 (size 0x68)",
+   "implementation": null,
+   "name": "GetRoundTotals",
+   "name_table": {
+    "func_va": "0x144d209a0",
+    "name": "GetRoundTotals",
+    "name_va": "0x1478e53d0",
+    "ok": true,
+    "pair_va": "0x1479213a0"
+   },
+   "return_kind": "BCS_SoulModifierTotals",
+   "summary": "Stages fields +0x2b0..+0x2c0 and deep-copies TMap +0x2c8, then assigns the struct to the output return slot.",
+   "wrapper": {
+    "label": "GetRoundTotals",
+    "sha256": "eb4198b4958fed599f1a484cd4355c518109ff442afee634e0b74106859a747d",
+    "size": 314,
+    "va": "0x144d209a0"
+   }
+  },
+  {
+   "expression": "byte[this+0x318] != 0",
+   "implementation": null,
+   "name": "IsRoundEffectsActive",
+   "name_table": {
+    "func_va": "0x144d23d30",
+    "name": "IsRoundEffectsActive",
+    "name_va": "0x1478eaee0",
+    "ok": true,
+    "pair_va": "0x147921440"
+   },
+   "return_kind": "bool",
+   "summary": "Inline wrapper; returns native active-round-effects flag at +0x318.",
+   "wrapper": {
+    "label": "IsRoundEffectsActive",
+    "sha256": "c2ee15760a835704b975425c3240270d7e9af76659e05feff72dae748a8e7ad6",
+    "size": 32,
+    "va": "0x144d23d30"
+   }
+  }
+ ],
+ "rel32_checks": [
+  {
+   "id": "gfc_wrapper_calls_impl",
+   "note": "GetFreeChangeCount wrapper calls sum impl",
+   "site_va": "0x144d1f84e",
+   "target_va": "0x144e2da80"
+  },
+  {
+   "id": "pending_wrapper_calls_impl",
+   "note": "GetPendingNextRoundAlcoholMaxBonus wrapper calls impl",
+   "site_va": "0x144d2049e",
+   "target_va": "0x144e2db80"
+  },
+  {
+   "id": "passive_totals_copy_map",
+   "note": "GetPassiveTotals deep-copies +0x260 TMap",
+   "site_va": "0x144d203d2",
+   "target_va": "0x141189300"
+  },
+  {
+   "id": "passive_totals_assign_out",
+   "note": "GetPassiveTotals assigns staged totals to out",
+   "site_va": "0x144d203de",
+   "target_va": "0x144d14460"
+  },
+  {
+   "id": "round_totals_copy_map",
+   "note": "GetRoundTotals deep-copies +0x2c8 TMap",
+   "site_va": "0x144d20a32",
+   "target_va": "0x141189300"
+  },
+  {
+   "id": "round_totals_assign_out",
+   "note": "GetRoundTotals assigns staged totals to out",
+   "site_va": "0x144d20a3e",
+   "target_va": "0x144d14460"
+  },
+  {
+   "id": "pending_refresh_maps",
+   "note": "stale registry gate calls RebuildAssetMaps",
+   "site_va": "0x144e2dbe0",
+   "target_va": "0x144e29da0"
+  },
+  {
+   "id": "pending_lookup_soul",
+   "note": "pending query looks up SoulCache +0x320",
+   "site_va": "0x144e2dbef",
+   "target_va": "0x144c67fe0"
+  },
+  {
+   "id": "apply_reset_round_totals",
+   "note": "ApplyPending resets ActiveRoundTotals",
+   "site_va": "0x144e29bc9",
+   "target_va": "0x144e365b0"
+  },
+  {
+   "id": "apply_refresh_maps",
+   "note": "ApplyPending stale gate calls RebuildAssetMaps",
+   "site_va": "0x144e29c20",
+   "target_va": "0x144e29da0"
+  },
+  {
+   "id": "apply_lookup_soul",
+   "note": "ApplyPending looks up SoulCache +0x320",
+   "site_va": "0x144e29c2f",
+   "target_va": "0x144c67fe0"
+  },
+  {
+   "id": "apply_accumulate_round",
+   "note": "ApplyPending accumulates NextRoundEffect",
+   "site_va": "0x144e29c56",
+   "target_va": "0x144e36190"
+  },
+  {
+   "id": "apply_init_output_elem",
+   "note": "ApplyPending initializes 0x18-byte output element",
+   "site_va": "0x144e29c9c",
+   "target_va": "0x144e27570"
+  },
+  {
+   "id": "apply_copy_candidates",
+   "note": "ApplyPending copies draw candidates TArray",
+   "site_va": "0x144e29cb9",
+   "target_va": "0x144cee780"
+  },
+  {
+   "id": "apply_broadcast_modifiers",
+   "note": "ApplyPending broadcasts OnSoulModifiersChanged +0x68",
+   "site_va": "0x144e29d8b",
+   "target_va": "0x142302eb0"
+  },
+  {
+   "id": "clear_reset_round_totals",
+   "note": "ClearRoundEffects resets ActiveRoundTotals",
+   "site_va": "0x144e2cd40",
+   "target_va": "0x144e365b0"
+  },
+  {
+   "id": "clear_broadcast_modifiers",
+   "note": "ClearRoundEffects broadcasts OnSoulModifiersChanged",
+   "site_va": "0x144e2cd55",
+   "target_va": "0x142302eb0"
+  },
+  {
+   "id": "round_resolve_soft_object",
+   "note": "AccumulateRoundEffect resolves boost soft object",
+   "site_va": "0x144e361fd",
+   "target_va": "0x1414ae5b0"
+  },
+  {
+   "id": "round_load_soft_object",
+   "note": "AccumulateRoundEffect loads unresolved soft object",
+   "site_va": "0x144e3621b",
+   "target_va": "0x1414d5a90"
+  },
+  {
+   "id": "round_re_resolve_soft",
+   "note": "AccumulateRoundEffect re-resolves soft object",
+   "site_va": "0x144e36224",
+   "target_va": "0x1414ae5b0"
+  },
+  {
+   "id": "round_drink_class",
+   "note": "AccumulateRoundEffect checks BCS_DrinkDataAsset class",
+   "site_va": "0x144e36237",
+   "target_va": "0x144cecea0"
+  },
+  {
+   "id": "round_map_find_or_add",
+   "note": "AccumulateRoundEffect TMap find-or-add default 1.0f",
+   "site_va": "0x144e36300",
+   "target_va": "0x141d97970"
+  },
+  {
+   "id": "round_totals_map_equality",
+   "note": "RoundTotalsEqual compares embedded TMap",
+   "site_va": "0x144e36175",
+   "target_va": "0x144e363b0"
+  },
+  {
+   "id": "recalc_refresh_maps",
+   "note": "RecalcPassiveTotals stale gate calls RebuildAssetMaps",
+   "site_va": "0x144e324e5",
+   "target_va": "0x144e29da0"
+  },
+  {
+   "id": "recalc_pass1_lookup",
+   "note": "RecalcPassiveTotals pass 1 soul lookup",
+   "site_va": "0x144e326e1",
+   "target_va": "0x144c67fe0"
+  },
+  {
+   "id": "recalc_pass1_tset_add",
+   "note": "RecalcPassiveTotals pass 1 inserts superseded FName",
+   "site_va": "0x144e32727",
+   "target_va": "0x1411dc8a0"
+  },
+  {
+   "id": "recalc_pass2_lookup",
+   "note": "RecalcPassiveTotals pass 2 soul lookup",
+   "site_va": "0x144e32935",
+   "target_va": "0x144c67fe0"
+  },
+  {
+   "id": "recalc_accumulate_passive",
+   "note": "RecalcPassiveTotals pass 2 accumulates PassiveEffect",
+   "site_va": "0x144e3295b",
+   "target_va": "0x144e36350"
+  },
+  {
+   "id": "recalc_compare_cached",
+   "note": "RecalcPassiveTotals compares computed vs cached totals",
+   "site_va": "0x144e32995",
+   "target_va": "0x144e36140"
+  },
+  {
+   "id": "recalc_copy_map_cached",
+   "note": "RecalcPassiveTotals copies computed TMap into cache",
+   "site_va": "0x144e329cb",
+   "target_va": "0x141189300"
+  },
+  {
+   "id": "recalc_broadcast_modifiers",
+   "note": "RecalcPassiveTotals broadcasts OnSoulModifiersChanged when changed+notify",
+   "site_va": "0x144e329e0",
+   "target_va": "0x142302eb0"
+  },
+  {
+   "id": "reset_clear_search_assignments",
+   "note": "ResetRunStateImpl resets SearchAssignments +0x140",
+   "site_va": "0x144e346bb",
+   "target_va": "0x144e2a9c0"
+  },
+  {
+   "id": "reset_reset_round_totals",
+   "note": "ResetRunStateImpl resets ActiveRoundTotals",
+   "site_va": "0x144e346c7",
+   "target_va": "0x144e365b0"
+  },
+  {
+   "id": "reset_recalc_passive",
+   "note": "ResetRunStateImpl recalcs passive totals with notify=0",
+   "site_va": "0x144e346d8",
+   "target_va": "0x144e32490"
+  },
+  {
+   "id": "restore_trim_last5_memmove",
+   "note": "RestoreFromSave keeps last 5 RecentAcquiredSoulIDs",
+   "site_va": "0x144e323fb",
+   "target_va": "0x1467d653b"
+  },
+  {
+   "id": "restore_clear_search_assignments",
+   "note": "RestoreFromSave resets SearchAssignments +0x140",
+   "site_va": "0x144e3242a",
+   "target_va": "0x144e2a9c0"
+  },
+  {
+   "id": "restore_reset_round_totals",
+   "note": "RestoreFromSave resets ActiveRoundTotals",
+   "site_va": "0x144e32436",
+   "target_va": "0x144e365b0"
+  },
+  {
+   "id": "restore_recalc_passive",
+   "note": "RestoreFromSave recalcs passive totals with notify=0",
+   "site_va": "0x144e32448",
+   "target_va": "0x144e32490"
+  },
+  {
+   "id": "restore_broadcast_key_items",
+   "note": "RestoreFromSave broadcasts OnKeyItemsChanged +0x58",
+   "site_va": "0x144e32455",
+   "target_va": "0x142302eb0"
+  },
+  {
+   "id": "restore_broadcast_modifiers",
+   "note": "RestoreFromSave broadcasts OnSoulModifiersChanged +0x68",
+   "site_va": "0x144e32462",
+   "target_va": "0x142302eb0"
+  },
+  {
+   "id": "registry_soul_class",
+   "note": "RebuildAssetMaps filters SoulCache entries by BCS_SoulDataAsset",
+   "site_va": "0x144e2a014",
+   "target_va": "0x144d063e0"
+  },
+  {
+   "id": "registry_keyitem_class",
+   "note": "RebuildAssetMaps filters KeyItemCache entries by BCS_KeyItemDataAsset",
+   "site_va": "0x144e2a192",
+   "target_va": "0x144d053b0"
+  },
+  {
+   "id": "external_apply_caller",
+   "note": "sole direct rel32 caller of ApplyPendingNextRoundEffects found in .text; enclosing phase not decoded",
+   "site_va": "0x144debbcb",
+   "target_va": "0x144e29b90"
+  }
+ ],
+ "reproduce": [
+  "python tools/rev/p06_agent46_soul_effects_probe.py --check",
+  "python tools/rev/p06_agent46_soul_effects_probe.py --emit analysis/rev/p06_agent46_soul_effects.json",
+  "python tools/rev/p06_agent46_soul_effects_probe.py --check --expect-json analysis/rev/p06_agent46_soul_effects.json",
+  "python -m unittest tests.rev.test_p06_agent46_soul_effects -v"
+ ],
+ "result": {
+  "anchor_checks": 117,
+  "checks_failed": 0,
+  "checks_passed": 226,
+  "checks_total": 226,
+  "cooked_checks": 6,
+  "failed": [],
+  "function_hash_checks": 23,
+  "name_pair_checks": 9,
+  "pass": true,
+  "rel32_checks": 43,
+  "vector_checks": 25
+ },
+ "rules": {
+  "active_flag": {
+   "offset": "0x318",
+   "rule": "IsRoundEffectsActive reads byte != 0. ApplyPendingNextRoundEffects sets it to 1 unconditionally; ClearRoundEffects, RestoreFromSave and ResetRunStateImpl set it to 0."
+  },
+  "apply_pending_0x144e29b90": {
+   "notes": "Iteration is per pending list entry, so duplicates accumulate and emit duplicate draw records. Draw counts/candidates are not merged into ActiveRoundTotals.",
+   "steps": [
+    "Zero caller-provided output TArray (ptr/count/capacity).",
+    "Reset ActiveRoundTotals at this+0x2b0 via 0x144e365b0 (zeros, coin=1.0f, empty map).",
+    "For each FName in PendingNextRoundSoulIDs +0x108 in order: refresh asset maps if stale; lookup soul in SoulCache; skip missing/null; effect=&soul+0x1d8; accumulate into ActiveRoundTotals via 0x144e36190.",
+    "If effect.DrawSkillItemCount (+0x10) > 0: append a 0x18-byte output element {+0x00 int32 DrawSkillItemCount; +0x08 TArray<0x30-byte candidate> copied from effect+0x18}. If DrawSkillItemCount <= 0, no output element is appended even when candidates exist.",
+    "Clear PendingNextRoundSoulIDs (count=0 and free backing when capacity != 0).",
+    "Set byte this+0x318 = 1 unconditionally (even for an empty pending list).",
+    "Broadcast OnSoulModifiersChanged at this+0x68 via 0x142302eb0.",
+    "Return output TArray pointer in rax."
+   ]
+  },
+  "clear_round_0x144e2cd30": {
+   "notes": "PendingNextRoundSoulIDs and CachedPassiveTotals are untouched.",
+   "steps": [
+    "Reset ActiveRoundTotals +0x2b0 via 0x144e365b0.",
+    "Set byte this+0x318 = 0.",
+    "Broadcast OnSoulModifiersChanged at this+0x68 via 0x142302eb0."
+   ]
+  },
+  "defaults": {
+   "all_ints": 0,
+   "coin_gained_multiplier": 1.0,
+   "evidence": "DefaultTotals 0x144e365b0 zeroes +0x0/+0x8 qwords, writes 1.0f at +0x10, and resets TMap +0x18.",
+   "special_drink_rates": {}
+  },
+  "field_equality": {
+   "routine": "0x144e36140",
+   "rule": "Compares dword +0x00,+0x04,+0x08,+0x0c, float +0x10 (ucomiss), then TMap equality 0x144e363b0 over (key int32, value float32) entries."
+  },
+  "getters": {
+   "GetFreeChangeCount": "i32(CachedPassiveTotals.FreeChangeCountBonus + ActiveRoundTotals.FreeChangeCountBonus), via 0x144e2da80",
+   "GetHandLimitBonus": "i32[this+0x250]",
+   "GetPassiveAlcoholMaxBonus": "i32[this+0x248]",
+   "GetPassiveTotals": "deep snapshot copy of CachedPassiveTotals (fields +0x248..+0x258, TMap +0x260)",
+   "GetPendingNextRoundAlcoholMaxBonus": "For each FName in PendingNextRoundSoulIDs (+0x108): refresh SoulCache via 0x144e29da0 if (byte[+0x3c0]==0 || cached +0x3c1 != DemoBuild()), lookup key in SoulCache (+0x320) via 0x144c67fe0, skip if missing/null, add i32[slot_value+0x1e0] (NextRoundEffect.AlcoholMaxBonus). Duplicate names are summed per list entry. The query does not require round effects active and reads no round totals.",
+   "GetRoundAlcoholMaxBonus": "i32[this+0x2b0]",
+   "GetRoundCoinGainedMultiplier": "f32[this+0x2c0]",
+   "GetRoundTotals": "deep snapshot copy of ActiveRoundTotals (fields +0x2b0..+0x2c0, TMap +0x2c8)",
+   "IsRoundEffectsActive": "bool(byte[this+0x318])"
+  },
+  "passive_accumulator_0x144e36350": {
+   "rule": "acc+0 += eff+0; acc+4 += eff+4; acc+8 += eff+8 (32-bit adds). Ignores RequiredAlcoholOffset, CoinGainedMultiplier and SpecialDrinkRates; accumulator initialized with zeros and coin=1.0f and empty map."
+  },
+  "recalc_passive_0x144e32490": {
+   "gate": "At entry, refresh asset maps when stale (same gate).",
+   "notes": "A zero-count or negative-count entry is ignored in both passes, so it cannot supersede other souls. Acquired count multiplies passive contribution (applied count times). Suppression happens even if the suppressing soul has a zero passive effect.",
+   "pass1": "Iterate AcquiredSoulCounts map (+0x78, stride 0x14). For each entry with count [entry+0x08] > 0, resolve SoulID via SoulCache. For each FName in soul.SupersedesSoulIDs (soul+0x158 ptr, +0x160 count), if target != own key insert it into a temporary TSet<FName>.",
+   "pass2": "Iterate AcquiredSoulCounts entries with count > 0. Skip entries whose key is in the superseded TSet. Resolve soul; if missing/null skip. Loop exactly count times, calling passive accumulator with soul+0x1c8.",
+   "publish": "Compare computed totals (ints zero, coin 1.0f, map default/empty) against CachedPassiveTotals +0x248 via 0x144e36140. If equal: return false with no mutation and no broadcast. If different: copy four ints, float +0x10 and deep-copy TMap into +0x248; broadcast OnSoulModifiersChanged +0x68 only if notify byte (dl) != 0; return true."
+  },
+  "registry_gate": {
+   "DemoBuild": "0x144480680 returns false (32 c0 c3 cc).",
+   "gate_sites": [
+    "0x144e2dbc0 (pending query loop)",
+    "0x144e29c00 (ApplyPending loop)",
+    "0x144e326af (Recalc pass 1)",
+    "0x144e32904 (Recalc pass 2)"
+   ],
+   "rule": "Stale when byte[this+0x3c0]==0 OR byte[this+0x3c1] != DemoBuild(). RebuildAssetMaps 0x144e29da0 sets +0x3c0=1 and +0x3c1=DemoBuild() (0), clears/rebuilds SoulCache +0x320 from BCS_SoulDataAsset assets (class 0x144d063e0, requires byte[asset+0x30]!=0 and nonzero SoulID FName at asset+0x34) and KeyItemCache +0x370 from BCS_KeyItemDataAsset assets."
+  },
+  "round_accumulator_0x144e36190": {
+   "rule": "acc+0 (AlcoholMaxBonus) += effect+8; acc+0xc (RequiredAlcoholOffset) += effect+0xc; acc+4 (FreeChangeCountBonus) += effect+4; acc+0x10 (CoinGainedMultiplier) = f32(acc+0x10 * effect+0). acc+8 HandLimitBonus is not touched.",
+   "special_drink_boosts": "Iterate effect.SpecialDrinkRateBoosts (effect+0x28 ptr, +0x30 count, stride 0x30). Skip element when [elem+0x08]==0. Resolve soft object at elem+0 via 0x1414ae5b0; if null and [elem+0x08]!=0, load via 0x1414d5a90 and resolve again; skip if still null. Require object IsA BCS_DrinkDataAsset (class 0x144cecea0 via obj+0x10). Key = i32[obj+0x34] (DrinkID); skip if key == 0. Find-or-add acc.SpecialDrinkRates (TMap at acc+0x18) with default 1.0f, then multiply entry's float value at entry+0x04 by f32[elem+0x28] (RateMultiplier). Duplicate DrinkIDs multiply sequentially; map starts empty (missing lookup default 1.0f)."
+  },
+  "save_restore_effect_lifecycle": {
+   "reset_0x144e344b0": "Clears the same state (map, key arrays, pending/recent, +0x31a=0, LastAcquireTrickChanges), resets SearchAssignments +0x140 via 0x144e2a9c0, resets ActiveRoundTotals, sets +0x318=0, recalcs passive totals with notify=0, and broadcasts +0x58 then +0x68.",
+   "restore_0x144e31ec0": "Reset AcquiredSoulCounts, key-item arrays, pending/recent arrays, LastAcquireTrickChanges, approval byte +0x31a=0. If SaveGame!=null load save+0x1f0 -> +0x78, append non-null save+0x240 -> +0xc8, save+0x250 -> +0xd8, save+0x260 -> +0x108, save+0x270 -> +0x118 while trimming Recent to its last 5 entries after each append. Then reset SearchAssignments via 0x144e2a9c0, reset ActiveRoundTotals, set +0x318=0, call RecalcPassiveTotals(this, notify=0), and broadcast OnKeyItemsChanged +0x58 then OnSoulModifiersChanged +0x68. A null SaveGame joins the same tail reset/recalc/broadcast path.",
+   "write_0x144e35e90": "Return immediately if SaveGame==null. Copy AcquiredSoulCounts +0x78 -> save+0x1f0; OwnedKeyItemIDs +0xc8 -> save+0x240 then compact out keys present in KeyItemsReturnedThisWin +0xe8; EverAcquiredKeyItemIDs +0xd8 -> save+0x250; PendingNextRoundSoulIDs +0x108 -> save+0x260; RecentAcquiredSoulIDs +0x118 -> save+0x270. CachedPassiveTotals, ActiveRoundTotals and +0x318 are not written."
+  },
+  "special_drink_lookup_0x144e2e120": {
+   "rule": "Reads TMap at subsystem+0x2c8 (ActiveRoundTotals.SpecialDrinkRates), key edx int32; returns stored float if found, otherwise 1.0f constant 0x146926338."
+  },
+  "wrapper_abi": {
+   "internal_helpers": "Internal implementations receive rcx=this; ApplyPendingNextRoundEffects(this, out_array) returns out_array in rax; RecalcPassiveTotals(this, notify_byte) returns changed bool in al; Restore/Write take rcx=this, rdx=SaveGame.",
+   "public_ufunctions": "rcx=this, rdx=blueprint frame, r8=out. The wrapper bumps qword [rdx+0x20] by (old!=0)+old, then either reads a direct field into [r8] or calls the internal implementation and stores eax/al to [r8]."
+  }
+ },
+ "schema": "dgps4.p06.agent46.soul_effects.v1",
+ "scope": "BCS_SoulSubsystem passive/next-round effect aggregation, queries and effect-cache lifecycle (p06 helper agent-46)",
+ "vectors": [
+  {
+   "actual": {
+    "alcohol_max_bonus": 0,
+    "coin_gained_multiplier": 1.0,
+    "free_change_count_bonus": 0,
+    "hand_limit_bonus": 0,
+    "required_alcohol_offset": 0,
+    "special_drink_rates": {}
+   },
+   "expected": {
+    "alcohol_max_bonus": 0,
+    "coin_gained_multiplier": 1.0,
+    "free_change_count_bonus": 0,
+    "hand_limit_bonus": 0,
+    "required_alcohol_offset": 0,
+    "special_drink_rates": {}
+   },
+   "id": "defaults_zero_and_coin_one",
+   "input": {},
+   "kind": "defaults",
+   "note": "DefaultTotals 0x144e365b0 zeroes ints, sets coin=1.0f at +0x10, empty SpecialDrinkRates TMap.",
+   "ok": true
+  },
+  {
+   "actual": {
+    "get_free_change_count": 3,
+    "get_hand_limit_bonus": 1,
+    "get_passive_alcohol_max_bonus": 5,
+    "get_passive_totals": {
+     "alcohol_max_bonus": 5,
+     "coin_gained_multiplier": 1.0,
+     "free_change_count_bonus": 2,
+     "hand_limit_bonus": 1,
+     "required_alcohol_offset": -3,
+     "special_drink_rates": {
+      "50": 1.5
+     }
+    },
+    "get_round_alcohol_max_bonus": 6,
+    "get_round_coin_gained_multiplier": 2.0,
+    "get_round_totals": {
+     "alcohol_max_bonus": 6,
+     "coin_gained_multiplier": 2.0,
+     "free_change_count_bonus": 1,
+     "hand_limit_bonus": 0,
+     "required_alcohol_offset": -3,
+     "special_drink_rates": {
+      "100": 2.0
+     }
+    },
+    "is_round_effects_active": true
+   },
+   "expected": {
+    "get_free_change_count": 3,
+    "get_hand_limit_bonus": 1,
+    "get_passive_alcohol_max_bonus": 5,
+    "get_passive_totals": {
+     "alcohol_max_bonus": 5,
+     "coin_gained_multiplier": 1.0,
+     "free_change_count_bonus": 2,
+     "hand_limit_bonus": 1,
+     "required_alcohol_offset": -3,
+     "special_drink_rates": {
+      "50": 1.5
+     }
+    },
+    "get_round_alcohol_max_bonus": 6,
+    "get_round_coin_gained_multiplier": 2.0,
+    "get_round_totals": {
+     "alcohol_max_bonus": 6,
+     "coin_gained_multiplier": 2.0,
+     "free_change_count_bonus": 1,
+     "hand_limit_bonus": 0,
+     "required_alcohol_offset": -3,
+     "special_drink_rates": {
+      "100": 2.0
+     }
+    },
+    "is_round_effects_active": true
+   },
+   "id": "direct_getters_and_free_change_sum",
+   "input": {
+    "active_flag": true,
+    "active_round": {
+     "alcohol_max_bonus": 6,
+     "coin_gained_multiplier": 2.0,
+     "free_change_count_bonus": 1,
+     "hand_limit_bonus": 0,
+     "required_alcohol_offset": -3,
+     "special_drink_rates": {
+      "100": 2.0
+     }
+    },
+    "cached_passive": {
+     "alcohol_max_bonus": 5,
+     "coin_gained_multiplier": 1.0,
+     "free_change_count_bonus": 2,
+     "hand_limit_bonus": 1,
+     "required_alcohol_offset": -3,
+     "special_drink_rates": {
+      "50": 1.5
+     }
+    }
+   },
+   "kind": "getters",
+   "note": "GetFreeChangeCount sums ActiveRoundTotals.FreeChangeCount (+0x2b4) and CachedPassiveTotals.FreeChangeCount (+0x24c); inline getters read their direct fields; totals getters deep-snapshot.",
+   "ok": true
+  },
+  {
+   "actual": {
+    "get_free_change_count": -2147483648,
+    "get_hand_limit_bonus": 0,
+    "get_passive_alcohol_max_bonus": 0,
+    "get_passive_totals": {
+     "alcohol_max_bonus": 0,
+     "coin_gained_multiplier": 1.0,
+     "free_change_count_bonus": 2147483647,
+     "hand_limit_bonus": 0,
+     "required_alcohol_offset": 0,
+     "special_drink_rates": {}
+    },
+    "get_round_alcohol_max_bonus": 0,
+    "get_round_coin_gained_multiplier": 1.0,
+    "get_round_totals": {
+     "alcohol_max_bonus": 0,
+     "coin_gained_multiplier": 1.0,
+     "free_change_count_bonus": 1,
+     "hand_limit_bonus": 0,
+     "required_alcohol_offset": 0,
+     "special_drink_rates": {}
+    },
+    "is_round_effects_active": false
+   },
+   "expected": {
+    "get_free_change_count": -2147483648,
+    "get_hand_limit_bonus": 0,
+    "get_passive_alcohol_max_bonus": 0,
+    "get_passive_totals": {
+     "alcohol_max_bonus": 0,
+     "coin_gained_multiplier": 1.0,
+     "free_change_count_bonus": 2147483647,
+     "hand_limit_bonus": 0,
+     "required_alcohol_offset": 0,
+     "special_drink_rates": {}
+    },
+    "get_round_alcohol_max_bonus": 0,
+    "get_round_coin_gained_multiplier": 1.0,
+    "get_round_totals": {
+     "alcohol_max_bonus": 0,
+     "coin_gained_multiplier": 1.0,
+     "free_change_count_bonus": 1,
+     "hand_limit_bonus": 0,
+     "required_alcohol_offset": 0,
+     "special_drink_rates": {}
+    },
+    "is_round_effects_active": false
+   },
+   "id": "get_free_change_count_int32_wrap",
+   "input": {
+    "active_flag": false,
+    "active_round": {
+     "free_change_count_bonus": 1
+    },
+    "cached_passive": {
+     "free_change_count_bonus": 2147483647
+    }
+   },
+   "kind": "getters",
+   "note": "GetFreeChangeCount impl uses 32-bit add eax,[rcx+0x24c]; 0x7fffffff + 1 wraps to 0x80000000 (-2147483648) in int32 output.",
+   "ok": true
+  },
+  {
+   "actual": {
+    "alcohol_max_bonus": 15,
+    "coin_gained_multiplier": 2.0,
+    "free_change_count_bonus": 4,
+    "hand_limit_bonus": 1,
+    "required_alcohol_offset": -3,
+    "special_drink_rates": {
+     "50": 2.0
+    }
+   },
+   "expected": {
+    "alcohol_max_bonus": 15,
+    "coin_gained_multiplier": 2.0,
+    "free_change_count_bonus": 4,
+    "hand_limit_bonus": 1,
+    "required_alcohol_offset": -3,
+    "special_drink_rates": {
+     "50": 2.0
+    }
+   },
+   "id": "passive_accumulate_three_ints_ignores_extra",
+   "input": {
+    "effect": {
+     "alcohol_max_bonus": 5,
+     "coin_gained_multiplier": 2.0,
+     "free_change_count_bonus": 1,
+     "hand_limit_bonus": 0,
+     "required_alcohol_offset": 99,
+     "special_drink_rates": {
+      "100": 9.0
+     }
+    },
+    "initial": {
+     "alcohol_max_bonus": 5,
+     "coin_gained_multiplier": 2.0,
+     "free_change_count_bonus": 2,
+     "hand_limit_bonus": 1,
+     "required_alcohol_offset": -3,
+     "special_drink_rates": {
+      "50": 2.0
+     }
+    },
+    "repeat": 2
+   },
+   "kind": "passive_accumulate",
+   "note": "AccumulatePassiveEffect 0x144e36350 adds only +0/+4/+8; RequiredAlcoholOffset, coin multiplier and drink-rate map are untouched. Applied twice (repeat).",
+   "ok": true
+  },
+  {
+   "actual": {
+    "broadcast": true,
+    "changed": true,
+    "totals": {
+     "alcohol_max_bonus": 15,
+     "coin_gained_multiplier": 1.0,
+     "free_change_count_bonus": 3,
+     "hand_limit_bonus": 0,
+     "required_alcohol_offset": 0,
+     "special_drink_rates": {}
+    }
+   },
+   "expected": {
+    "broadcast": true,
+    "changed": true,
+    "totals": {
+     "alcohol_max_bonus": 15,
+     "coin_gained_multiplier": 1.0,
+     "free_change_count_bonus": 3,
+     "hand_limit_bonus": 0,
+     "required_alcohol_offset": 0,
+     "special_drink_rates": {}
+    }
+   },
+   "id": "passive_recalc_counts_multiply",
+   "input": {
+    "acquired_soul_counts": {
+     "A": 3
+    },
+    "cached_passive": {},
+    "catalog": {
+     "A": {
+      "passive": {
+       "alcohol_max_bonus": 5,
+       "free_change_count_bonus": 1,
+       "hand_limit_bonus": 0
+      }
+     }
+    },
+    "notify": 1
+   },
+   "kind": "passive_recalc",
+   "note": "RecalcPassiveTotals 0x144e32490 applies PassiveEffect once per AcquiredSoulCounts count (3x here), publishes differing totals and broadcasts only when notify!=0.",
+   "ok": true
+  },
+  {
+   "actual": {
+    "broadcast": false,
+    "changed": true,
+    "totals": {
+     "alcohol_max_bonus": 5,
+     "coin_gained_multiplier": 1.0,
+     "free_change_count_bonus": 0,
+     "hand_limit_bonus": 0,
+     "required_alcohol_offset": 0,
+     "special_drink_rates": {}
+    }
+   },
+   "expected": {
+    "broadcast": false,
+    "changed": true,
+    "totals": {
+     "alcohol_max_bonus": 5,
+     "coin_gained_multiplier": 1.0,
+     "free_change_count_bonus": 0,
+     "hand_limit_bonus": 0,
+     "required_alcohol_offset": 0,
+     "special_drink_rates": {}
+    }
+   },
+   "id": "passive_recalc_supersedes_suppression",
+   "input": {
+    "acquired_soul_counts": {
+     "A": 1,
+     "B": 2
+    },
+    "cached_passive": {},
+    "catalog": {
+     "A": {
+      "passive": {
+       "alcohol_max_bonus": 5
+      },
+      "supersedes": [
+       "B"
+      ]
+     },
+     "B": {
+      "passive": {
+       "alcohol_max_bonus": 8
+      }
+     }
+    },
+    "notify": 0
+   },
+   "kind": "passive_recalc",
+   "note": "Pass 1 collects SupersedesSoulIDs of count>0 acquired souls into a TSet; pass 2 skips suppressed keys, so B is excluded and only A contributes.",
+   "ok": true
+  },
+  {
+   "actual": {
+    "broadcast": false,
+    "changed": false,
+    "totals": {
+     "alcohol_max_bonus": 0,
+     "coin_gained_multiplier": 1.0,
+     "free_change_count_bonus": 0,
+     "hand_limit_bonus": 0,
+     "required_alcohol_offset": 0,
+     "special_drink_rates": {}
+    }
+   },
+   "expected": {
+    "broadcast": false,
+    "changed": false,
+    "totals": {
+     "alcohol_max_bonus": 0,
+     "coin_gained_multiplier": 1.0,
+     "free_change_count_bonus": 0,
+     "hand_limit_bonus": 0,
+     "required_alcohol_offset": 0,
+     "special_drink_rates": {}
+    }
+   },
+   "id": "passive_recalc_supersedes_zero_passive",
+   "input": {
+    "acquired_soul_counts": {
+     "A": 2,
+     "B": 1
+    },
+    "cached_passive": {},
+    "catalog": {
+     "A": {
+      "passive": {},
+      "supersedes": [
+       "B"
+      ]
+     },
+     "B": {
+      "passive": {
+       "alcohol_max_bonus": 4,
+       "hand_limit_bonus": 1
+      }
+     }
+    },
+    "notify": 1
+   },
+   "kind": "passive_recalc",
+   "note": "A soul with count>0 suppresses listed IDs even when its PassiveEffect is all zero; re-scanning A twice contributes nothing and default-equal totals are not rewritten.",
+   "ok": true
+  },
+  {
+   "actual": {
+    "broadcast": true,
+    "changed": true,
+    "totals": {
+     "alcohol_max_bonus": 2,
+     "coin_gained_multiplier": 1.0,
+     "free_change_count_bonus": 0,
+     "hand_limit_bonus": 0,
+     "required_alcohol_offset": 0,
+     "special_drink_rates": {}
+    }
+   },
+   "expected": {
+    "broadcast": true,
+    "changed": true,
+    "totals": {
+     "alcohol_max_bonus": 2,
+     "coin_gained_multiplier": 1.0,
+     "free_change_count_bonus": 0,
+     "hand_limit_bonus": 0,
+     "required_alcohol_offset": 0,
+     "special_drink_rates": {}
+    }
+   },
+   "id": "passive_recalc_self_supersede_ignored",
+   "input": {
+    "acquired_soul_counts": {
+     "A": 1,
+     "B": 1
+    },
+    "cached_passive": {},
+    "catalog": {
+     "A": {
+      "passive": {
+       "alcohol_max_bonus": 2
+      },
+      "supersedes": [
+       "A",
+       "B"
+      ]
+     },
+     "B": {
+      "passive": {
+       "alcohol_max_bonus": 5
+      }
+     }
+    },
+    "notify": 1
+   },
+   "kind": "passive_recalc",
+   "note": "Pass 1 compares each SupersedesSoulIDs FName against the soul's own map key (cmp [rbx],rax) and skips self; B is still suppressed.",
+   "ok": true
+  },
+  {
+   "actual": {
+    "broadcast": true,
+    "changed": true,
+    "totals": {
+     "alcohol_max_bonus": 0,
+     "coin_gained_multiplier": 1.0,
+     "free_change_count_bonus": 3,
+     "hand_limit_bonus": 0,
+     "required_alcohol_offset": 0,
+     "special_drink_rates": {}
+    }
+   },
+   "expected": {
+    "broadcast": true,
+    "changed": true,
+    "totals": {
+     "alcohol_max_bonus": 0,
+     "coin_gained_multiplier": 1.0,
+     "free_change_count_bonus": 3,
+     "hand_limit_bonus": 0,
+     "required_alcohol_offset": 0,
+     "special_drink_rates": {}
+    }
+   },
+   "id": "passive_recalc_zero_or_negative_count_ignored",
+   "input": {
+    "acquired_soul_counts": {
+     "A": 0,
+     "B": -2,
+     "C": 3
+    },
+    "cached_passive": {},
+    "catalog": {
+     "A": {
+      "passive": {
+       "alcohol_max_bonus": 5
+      },
+      "supersedes": [
+       "B"
+      ]
+     },
+     "B": {
+      "passive": {
+       "hand_limit_bonus": 2
+      }
+     },
+     "C": {
+      "passive": {
+       "free_change_count_bonus": 1
+      }
+     }
+    },
+    "notify": 1
+   },
+   "kind": "passive_recalc",
+   "note": "Both passes require AcquiredSoulCounts entry count > 0 (jle skip); count 0 A does not suppress B, negative B is ignored, C contributes count 3.",
+   "ok": true
+  },
+  {
+   "actual": {
+    "broadcast": false,
+    "changed": false,
+    "totals": {
+     "alcohol_max_bonus": 5,
+     "coin_gained_multiplier": 1.0,
+     "free_change_count_bonus": 0,
+     "hand_limit_bonus": 0,
+     "required_alcohol_offset": 0,
+     "special_drink_rates": {}
+    }
+   },
+   "expected": {
+    "broadcast": false,
+    "changed": false,
+    "totals": {
+     "alcohol_max_bonus": 5,
+     "coin_gained_multiplier": 1.0,
+     "free_change_count_bonus": 0,
+     "hand_limit_bonus": 0,
+     "required_alcohol_offset": 0,
+     "special_drink_rates": {}
+    }
+   },
+   "id": "passive_recalc_noop_unchanged_no_broadcast",
+   "input": {
+    "acquired_soul_counts": {
+     "A": 1
+    },
+    "cached_passive": {
+     "alcohol_max_bonus": 5,
+     "coin_gained_multiplier": 1.0
+    },
+    "catalog": {
+     "A": {
+      "passive": {
+       "alcohol_max_bonus": 5
+      }
+     }
+    },
+    "notify": 1
+   },
+   "kind": "passive_recalc",
+   "note": "When computed totals equal CachedPassiveTotals (0x144e36140), RecalcPassiveTotals returns false without mutating cache or broadcasting even with notify=1.",
+   "ok": true
+  },
+  {
+   "actual": {
+    "broadcast": false,
+    "changed": true,
+    "totals": {
+     "alcohol_max_bonus": 10,
+     "coin_gained_multiplier": 1.0,
+     "free_change_count_bonus": 0,
+     "hand_limit_bonus": 0,
+     "required_alcohol_offset": 0,
+     "special_drink_rates": {}
+    }
+   },
+   "expected": {
+    "broadcast": false,
+    "changed": true,
+    "totals": {
+     "alcohol_max_bonus": 10,
+     "coin_gained_multiplier": 1.0,
+     "free_change_count_bonus": 0,
+     "hand_limit_bonus": 0,
+     "required_alcohol_offset": 0,
+     "special_drink_rates": {}
+    }
+   },
+   "id": "passive_recalc_changed_notify_zero_no_broadcast",
+   "input": {
+    "acquired_soul_counts": {
+     "A": 2
+    },
+    "cached_passive": {},
+    "catalog": {
+     "A": {
+      "passive": {
+       "alcohol_max_bonus": 5
+      }
+     }
+    },
+    "notify": 0
+   },
+   "kind": "passive_recalc",
+   "note": "Restore/Reset call RecalcPassiveTotals with notify=0 (dl=0): changed totals publish to +0x248 but OnSoulModifiersChanged is not broadcast by this routine.",
+   "ok": true
+  },
+  {
+   "actual": {
+    "alcohol_max_bonus": 0,
+    "coin_gained_multiplier": 1.3310000896453857,
+    "free_change_count_bonus": 0,
+    "hand_limit_bonus": 0,
+    "required_alcohol_offset": 0,
+    "special_drink_rates": {}
+   },
+   "expected": {
+    "alcohol_max_bonus": 0,
+    "coin_gained_multiplier": 1.3310000896453857,
+    "free_change_count_bonus": 0,
+    "hand_limit_bonus": 0,
+    "required_alcohol_offset": 0,
+    "special_drink_rates": {}
+   },
+   "id": "round_accumulate_coin_f32_rounding",
+   "input": {
+    "effects": [
+     {
+      "coin_gained_multiplier": 1.1
+     },
+     {
+      "coin_gained_multiplier": 1.1
+     },
+     {
+      "coin_gained_multiplier": 1.1
+     }
+    ],
+    "initial": {}
+   },
+   "kind": "round_accumulate",
+   "note": "CoinGainedMultiplier is float32 (movss/mulss at 0x144e361ad): (1.1f)^3 rounds each step to 0x3faa5e36 = 1.3310000896453857, not double 1.331.",
+   "ok": true
+  },
+  {
+   "actual": {
+    "alcohol_max_bonus": 11,
+    "coin_gained_multiplier": 3.0,
+    "free_change_count_bonus": 2,
+    "hand_limit_bonus": 0,
+    "required_alcohol_offset": -1,
+    "special_drink_rates": {}
+   },
+   "expected": {
+    "alcohol_max_bonus": 11,
+    "coin_gained_multiplier": 3.0,
+    "free_change_count_bonus": 2,
+    "hand_limit_bonus": 0,
+    "required_alcohol_offset": -1,
+    "special_drink_rates": {}
+   },
+   "id": "round_accumulate_ints_coin_and_ignores_hand_limit",
+   "input": {
+    "effects": [
+     {
+      "alcohol_max_bonus": 6,
+      "coin_gained_multiplier": 1.5,
+      "free_change_count_bonus": 1,
+      "hand_limit_bonus": 99,
+      "required_alcohol_offset": -3
+     },
+     {
+      "alcohol_max_bonus": 5,
+      "coin_gained_multiplier": 2.0,
+      "free_change_count_bonus": 1,
+      "required_alcohol_offset": 2
+     }
+    ],
+    "initial": {}
+   },
+   "kind": "round_accumulate",
+   "note": "AccumulateNextRoundEffect adds AlcoholMaxBonus(+8), RequiredAlcoholOffset(+0xc), FreeChangeCountBonus(+4), multiplies float +0, and leaves HandLimitBonus (+8 of totals) untouched.",
+   "ok": true
+  },
+  {
+   "actual": {
+    "alcohol_max_bonus": 0,
+    "coin_gained_multiplier": 1.0,
+    "free_change_count_bonus": 0,
+    "hand_limit_bonus": 0,
+    "required_alcohol_offset": 0,
+    "special_drink_rates": {
+     "100": 3.0,
+     "50": 1.5
+    }
+   },
+   "expected": {
+    "alcohol_max_bonus": 0,
+    "coin_gained_multiplier": 1.0,
+    "free_change_count_bonus": 0,
+    "hand_limit_bonus": 0,
+    "required_alcohol_offset": 0,
+    "special_drink_rates": {
+     "100": 3.0,
+     "50": 1.5
+    }
+   },
+   "id": "round_accumulate_boosts_multiplicative",
+   "input": {
+    "effects": [
+     {
+      "special_drink_rate_boosts": [
+       {
+        "drink_id": 100,
+        "rate_multiplier": 2.0
+       },
+       {
+        "drink_id": 50,
+        "rate_multiplier": 1.5
+       }
+      ]
+     },
+     {
+      "special_drink_rate_boosts": [
+       {
+        "drink_id": 100,
+        "rate_multiplier": 1.5
+       },
+       {
+        "drink_id": 100,
+        "rate_multiplier": 2.0,
+        "resolved": false
+       },
+       {
+        "drink_id": 0,
+        "rate_multiplier": 9.0
+       },
+       {
+        "drink_id": null,
+        "rate_multiplier": 9.0
+       }
+      ]
+     }
+    ],
+    "initial": {}
+   },
+   "kind": "round_accumulate",
+   "note": "Each resolved boost DrinkID!=0 multiplies into TMap<DrinkID,float> starting from default 1.0: Drink 100 gets 2.0 then 1.5 => 3.0; Drink 50 gets 1.5. Unresolved, DrinkID 0 and null-ID boosts are skipped.",
+   "ok": true
+  },
+  {
+   "actual": {
+    "0": 1.0,
+    "10": 1.0,
+    "100": 3.0,
+    "50": 1.5
+   },
+   "expected": {
+    "0": 1.0,
+    "10": 1.0,
+    "100": 3.0,
+    "50": 1.5
+   },
+   "id": "special_drink_lookup_defaults",
+   "input": {
+    "lookup_keys": [
+     50,
+     100,
+     10,
+     0
+    ],
+    "special_drink_rates": {
+     "100": 3.0,
+     "50": 1.5
+    }
+   },
+   "kind": "special_lookup",
+   "note": "GetSpecialDrinkRateMultiplier 0x144e2e120 reads TMap +0x2c8 and returns stored float or 1.0f default (0x146926338) for absent keys including 0.",
+   "ok": true
+  },
+  {
+   "actual": 12,
+   "expected": 12,
+   "id": "pending_alcohol_query_duplicates_and_missing",
+   "input": {
+    "catalog": {
+     "Drunkard01": {
+      "next_round": {
+       "alcohol_max_bonus": 6
+      }
+     },
+     "Envy05": {
+      "next_round": {
+       "alcohol_max_bonus": 0,
+       "free_change_count_bonus": 1,
+       "required_alcohol_offset": -3
+      }
+     }
+    },
+    "pending_next_round_soul_ids": [
+     "Drunkard01",
+     "Missing",
+     "Drunkard01",
+     "Envy05"
+    ]
+   },
+   "kind": "pending_alcohol_query",
+   "note": "GetPendingNextRoundAlcoholMaxBonus impl iterates PendingNextRoundSoulIDs entries: each resolved soul adds [soul+0x1e0], duplicates add again, unknown IDs skipped.",
+   "ok": true
+  },
+  {
+   "actual": {
+    "active": true,
+    "broadcast": true,
+    "output": [
+     {
+      "candidates": [
+       {
+        "skill_item_id": 1,
+        "weight": 1
+       },
+       {
+        "skill_item_id": 2,
+        "weight": 1
+       },
+       {
+        "skill_item_id": 3,
+        "weight": 1
+       }
+      ],
+      "draw_skill_item_count": 1
+     }
+    ],
+    "pending": [],
+    "round": {
+     "alcohol_max_bonus": 6,
+     "coin_gained_multiplier": 2.0,
+     "free_change_count_bonus": 1,
+     "hand_limit_bonus": 0,
+     "required_alcohol_offset": -3,
+     "special_drink_rates": {
+      "100": 2.0
+     }
+    }
+   },
+   "expected": {
+    "active": true,
+    "broadcast": true,
+    "output": [
+     {
+      "candidates": [
+       {
+        "skill_item_id": 1,
+        "weight": 1
+       },
+       {
+        "skill_item_id": 2,
+        "weight": 1
+       },
+       {
+        "skill_item_id": 3,
+        "weight": 1
+       }
+      ],
+      "draw_skill_item_count": 1
+     }
+    ],
+    "pending": [],
+    "round": {
+     "alcohol_max_bonus": 6,
+     "coin_gained_multiplier": 2.0,
+     "free_change_count_bonus": 1,
+     "hand_limit_bonus": 0,
+     "required_alcohol_offset": -3,
+     "special_drink_rates": {
+      "100": 2.0
+     }
+    }
+   },
+   "id": "apply_pending_populates_totals_output_and_clears",
+   "input": {
+    "catalog": {
+     "Blessed01": {
+      "next_round": {
+       "draw_skill_item_candidates": [
+        {
+         "skill_item_id": 1,
+         "weight": 1
+        },
+        {
+         "skill_item_id": 2,
+         "weight": 1
+        },
+        {
+         "skill_item_id": 3,
+         "weight": 1
+        }
+       ],
+       "draw_skill_item_count": 1,
+       "required_alcohol_offset": -3
+      }
+     },
+     "Drunkard01": {
+      "next_round": {
+       "alcohol_max_bonus": 6
+      }
+     },
+     "Envy05": {
+      "next_round": {
+       "free_change_count_bonus": 1,
+       "special_drink_rate_boosts": [
+        {
+         "drink_id": 100,
+         "rate_multiplier": 2.0
+        }
+       ]
+      }
+     },
+     "Miser01": {
+      "next_round": {
+       "coin_gained_multiplier": 2.0
+      }
+     }
+    },
+    "pending_next_round_soul_ids": [
+     "Drunkard01",
+     "Blessed01",
+     "Envy05",
+     "Miser01"
+    ]
+   },
+   "kind": "apply_pending",
+   "note": "ApplyPendingNextRoundEffects resets ActiveRoundTotals, accumulates each pending soul, emits one 0x18-byte draw record when DrawSkillItemCount>0, clears pending, sets +0x318=1, broadcasts +0x68.",
+   "ok": true
+  },
+  {
+   "actual": {
+    "active": true,
+    "broadcast": true,
+    "output": [],
+    "pending": [],
+    "round": {
+     "alcohol_max_bonus": 0,
+     "coin_gained_multiplier": 1.0,
+     "free_change_count_bonus": 0,
+     "hand_limit_bonus": 0,
+     "required_alcohol_offset": 0,
+     "special_drink_rates": {}
+    }
+   },
+   "expected": {
+    "active": true,
+    "broadcast": true,
+    "output": [],
+    "pending": [],
+    "round": {
+     "alcohol_max_bonus": 0,
+     "coin_gained_multiplier": 1.0,
+     "free_change_count_bonus": 0,
+     "hand_limit_bonus": 0,
+     "required_alcohol_offset": 0,
+     "special_drink_rates": {}
+    }
+   },
+   "id": "apply_pending_empty_list_sets_active",
+   "input": {
+    "catalog": {},
+    "pending_next_round_soul_ids": []
+   },
+   "kind": "apply_pending",
+   "note": "Even with an empty pending list, ApplyPending resets round totals, sets +0x318=1 unconditionally and broadcasts OnSoulModifiersChanged; output TArray is empty.",
+   "ok": true
+  },
+  {
+   "actual": {
+    "active": true,
+    "broadcast": true,
+    "output": [
+     {
+      "candidates": [
+       {
+        "skill_item_id": 1,
+        "weight": 1
+       }
+      ],
+      "draw_skill_item_count": 1
+     },
+     {
+      "candidates": [
+       {
+        "skill_item_id": 1,
+        "weight": 1
+       }
+      ],
+      "draw_skill_item_count": 1
+     }
+    ],
+    "pending": [],
+    "round": {
+     "alcohol_max_bonus": 12,
+     "coin_gained_multiplier": 1.0,
+     "free_change_count_bonus": 2,
+     "hand_limit_bonus": 0,
+     "required_alcohol_offset": -6,
+     "special_drink_rates": {}
+    }
+   },
+   "expected": {
+    "active": true,
+    "broadcast": true,
+    "output": [
+     {
+      "candidates": [
+       {
+        "skill_item_id": 1,
+        "weight": 1
+       }
+      ],
+      "draw_skill_item_count": 1
+     },
+     {
+      "candidates": [
+       {
+        "skill_item_id": 1,
+        "weight": 1
+       }
+      ],
+      "draw_skill_item_count": 1
+     }
+    ],
+    "pending": [],
+    "round": {
+     "alcohol_max_bonus": 12,
+     "coin_gained_multiplier": 1.0,
+     "free_change_count_bonus": 2,
+     "hand_limit_bonus": 0,
+     "required_alcohol_offset": -6,
+     "special_drink_rates": {}
+    }
+   },
+   "id": "applied_pending_duplicate_entry_accumulates_twice",
+   "input": {
+    "catalog": {
+     "Blessed01": {
+      "next_round": {
+       "draw_skill_item_candidates": [
+        {
+         "skill_item_id": 1,
+         "weight": 1
+        }
+       ],
+       "draw_skill_item_count": 1,
+       "required_alcohol_offset": -3
+      }
+     },
+     "Drunkard01": {
+      "next_round": {
+       "alcohol_max_bonus": 6,
+       "free_change_count_bonus": 1
+      }
+     }
+    },
+    "pending_next_round_soul_ids": [
+     "Drunkard01",
+     "Drunkard01",
+     "Blessed01",
+     "Blessed01"
+    ]
+   },
+   "kind": "apply_pending",
+   "note": "Pending list is iterated per FName entry: duplicate souls accumulate totals and draw records once per occurrence (two Drunkard01 and two Blessed01 entries).",
+   "ok": true
+  },
+  {
+   "actual": {
+    "active": true,
+    "broadcast": true,
+    "output": [
+     {
+      "candidates": [],
+      "draw_skill_item_count": 2
+     }
+    ],
+    "pending": [],
+    "round": {
+     "alcohol_max_bonus": 0,
+     "coin_gained_multiplier": 1.0,
+     "free_change_count_bonus": 0,
+     "hand_limit_bonus": 0,
+     "required_alcohol_offset": 0,
+     "special_drink_rates": {}
+    }
+   },
+   "expected": {
+    "active": true,
+    "broadcast": true,
+    "output": [
+     {
+      "candidates": [],
+      "draw_skill_item_count": 2
+     }
+    ],
+    "pending": [],
+    "round": {
+     "alcohol_max_bonus": 0,
+     "coin_gained_multiplier": 1.0,
+     "free_change_count_bonus": 0,
+     "hand_limit_bonus": 0,
+     "required_alcohol_offset": 0,
+     "special_drink_rates": {}
+    }
+   },
+   "id": "apply_pending_draw_gate_positive_only",
+   "input": {
+    "catalog": {
+     "NegativeDraw": {
+      "next_round": {
+       "draw_skill_item_candidates": [
+        {
+         "skill_item_id": 2,
+         "weight": 1
+        }
+       ],
+       "draw_skill_item_count": -1
+      }
+     },
+     "NoDrawCount": {
+      "next_round": {
+       "draw_skill_item_candidates": [
+        {
+         "skill_item_id": 1,
+         "weight": 1
+        }
+       ]
+      }
+     },
+     "PositiveDraw": {
+      "next_round": {
+       "draw_skill_item_candidates": [],
+       "draw_skill_item_count": 2
+      }
+     }
+    },
+    "pending_next_round_soul_ids": [
+     "NoDrawCount",
+     "NegativeDraw",
+     "PositiveDraw"
+    ]
+   },
+   "kind": "apply_pending",
+   "note": "Draw output is gated by DrawSkillItemCount>0 (cmp [rdi+0x10],0; jle skip): count 0 and negative emit nothing even with candidates; count 2 emits a record even with empty candidates.",
+   "ok": true
+  },
+  {
+   "actual": {
+    "active": false,
+    "broadcast": true,
+    "initial_round_was_nondefault": true,
+    "pending": [
+     "Drunkard01",
+     "Envy05"
+    ],
+    "round": {
+     "alcohol_max_bonus": 0,
+     "coin_gained_multiplier": 1.0,
+     "free_change_count_bonus": 0,
+     "hand_limit_bonus": 0,
+     "required_alcohol_offset": 0,
+     "special_drink_rates": {}
+    }
+   },
+   "expected": {
+    "active": false,
+    "broadcast": true,
+    "initial_round_was_nondefault": true,
+    "pending": [
+     "Drunkard01",
+     "Envy05"
+    ],
+    "round": {
+     "alcohol_max_bonus": 0,
+     "coin_gained_multiplier": 1.0,
+     "free_change_count_bonus": 0,
+     "hand_limit_bonus": 0,
+     "required_alcohol_offset": 0,
+     "special_drink_rates": {}
+    }
+   },
+   "id": "clear_round_resets_and_keeps_pending",
+   "input": {
+    "initial_active_round": {
+     "alcohol_max_bonus": 6,
+     "coin_gained_multiplier": 2.0,
+     "free_change_count_bonus": 1,
+     "hand_limit_bonus": 0,
+     "required_alcohol_offset": 0,
+     "special_drink_rates": {
+      "100": 2.0
+     }
+    },
+    "pending_next_round_soul_ids": [
+     "Drunkard01",
+     "Envy05"
+    ]
+   },
+   "kind": "clear_round",
+   "note": "ClearRoundEffects resets ActiveRoundTotals, sets +0x318=0 and broadcasts +0x68, leaving PendingNextRoundSoulIDs untouched.",
+   "ok": true
+  },
+  {
+   "actual": {
+    "persists_active_flag": false,
+    "persists_active_round_totals": false,
+    "persists_cached_passive_totals": false,
+    "save_acquired_soul_counts": {
+     "Drunkard01": 2,
+     "Envy05": 1
+    },
+    "save_ever_acquired_key_item_ids": [
+     "KeyA",
+     "KeyB"
+    ],
+    "save_owned_key_item_ids": [
+     "KeyA",
+     "KeyC"
+    ],
+    "save_pending_next_round_soul_ids": [
+     "Blessed01",
+     "Drunkard01"
+    ],
+    "save_recent_acquired_soul_ids": [
+     "S1",
+     "S2",
+     "S3",
+     "S4",
+     "S5",
+     "S6"
+    ]
+   },
+   "expected": {
+    "persists_active_flag": false,
+    "persists_active_round_totals": false,
+    "persists_cached_passive_totals": false,
+    "save_acquired_soul_counts": {
+     "Drunkard01": 2,
+     "Envy05": 1
+    },
+    "save_ever_acquired_key_item_ids": [
+     "KeyA",
+     "KeyB"
+    ],
+    "save_owned_key_item_ids": [
+     "KeyA",
+     "KeyC"
+    ],
+    "save_pending_next_round_soul_ids": [
+     "Blessed01",
+     "Drunkard01"
+    ],
+    "save_recent_acquired_soul_ids": [
+     "S1",
+     "S2",
+     "S3",
+     "S4",
+     "S5",
+     "S6"
+    ]
+   },
+   "id": "write_to_save_effect_fields",
+   "input": {
+    "acquired_soul_counts": {
+     "Drunkard01": 2,
+     "Envy05": 1
+    },
+    "ever_acquired_key_item_ids": [
+     "KeyA",
+     "KeyB"
+    ],
+    "key_items_returned_this_win": [
+     "KeyB"
+    ],
+    "owned_key_item_ids": [
+     "KeyA",
+     "KeyB",
+     "KeyC"
+    ],
+    "pending_next_round_soul_ids": [
+     "Blessed01",
+     "Drunkard01"
+    ],
+    "recent_acquired_soul_ids": [
+     "S1",
+     "S2",
+     "S3",
+     "S4",
+     "S5",
+     "S6"
+    ]
+   },
+   "kind": "write_to_save",
+   "note": "WriteToSave copies acquired counts, compacts OwnedKeyItemIDs against KeyItemsReturnedThisWin, copies ever-acquired/pending/recent arrays, and does not persist cached/active totals or +0x318.",
+   "ok": true
+  },
+  {
+   "actual": {
+    "active": false,
+    "broadcasts": [
+     "OnKeyItemsChanged",
+     "OnSoulModifiersChanged"
+    ],
+    "cached_passive": {
+     "alcohol_max_bonus": 10,
+     "coin_gained_multiplier": 1.0,
+     "free_change_count_bonus": 1,
+     "hand_limit_bonus": 0,
+     "required_alcohol_offset": 0,
+     "special_drink_rates": {}
+    },
+    "pending": [
+     "Drunkard01",
+     "Envy05"
+    ],
+    "recalc_broadcast": false,
+    "recalc_changed": true,
+    "recent": [
+     "R3",
+     "R4",
+     "R5",
+     "R6",
+     "R7"
+    ],
+    "round": {
+     "alcohol_max_bonus": 0,
+     "coin_gained_multiplier": 1.0,
+     "free_change_count_bonus": 0,
+     "hand_limit_bonus": 0,
+     "required_alcohol_offset": 0,
+     "special_drink_rates": {}
+    },
+    "search_assignments_cleared": true
+   },
+   "expected": {
+    "active": false,
+    "broadcasts": [
+     "OnKeyItemsChanged",
+     "OnSoulModifiersChanged"
+    ],
+    "cached_passive": {
+     "alcohol_max_bonus": 10,
+     "coin_gained_multiplier": 1.0,
+     "free_change_count_bonus": 1,
+     "hand_limit_bonus": 0,
+     "required_alcohol_offset": 0,
+     "special_drink_rates": {}
+    },
+    "pending": [
+     "Drunkard01",
+     "Envy05"
+    ],
+    "recalc_broadcast": false,
+    "recalc_changed": true,
+    "recent": [
+     "R3",
+     "R4",
+     "R5",
+     "R6",
+     "R7"
+    ],
+    "round": {
+     "alcohol_max_bonus": 0,
+     "coin_gained_multiplier": 1.0,
+     "free_change_count_bonus": 0,
+     "hand_limit_bonus": 0,
+     "required_alcohol_offset": 0,
+     "special_drink_rates": {}
+    },
+    "search_assignments_cleared": true
+   },
+   "id": "restore_from_save_effect_lifecycle",
+   "input": {
+    "catalog": {
+     "A": {
+      "passive": {
+       "alcohol_max_bonus": 5
+      }
+     },
+     "B": {
+      "passive": {
+       "free_change_count_bonus": 1
+      }
+     }
+    },
+    "previous_cached_passive": {},
+    "saved": {
+     "acquired_soul_counts": {
+      "A": 2,
+      "B": 1
+     },
+     "pending_next_round_soul_ids": [
+      "Drunkard01",
+      "Envy05"
+     ],
+     "recent_acquired_soul_ids": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6",
+      "R7"
+     ]
+    }
+   },
+   "kind": "restore_from_save",
+   "note": "RestoreFromSave clears then loads saved arrays, trims RecentAcquiredSoulIDs to its last 5 entries, resets SearchAssignments + ActiveRoundTotals + flag, recalcs passives with notify=0, then broadcasts +0x58 then +0x68.",
+   "ok": true
+  },
+  {
+   "actual": {
+    "active": false,
+    "broadcasts": [
+     "OnKeyItemsChanged",
+     "OnSoulModifiersChanged"
+    ],
+    "cached_passive": {
+     "alcohol_max_bonus": 0,
+     "coin_gained_multiplier": 1.0,
+     "free_change_count_bonus": 0,
+     "hand_limit_bonus": 0,
+     "required_alcohol_offset": 0,
+     "special_drink_rates": {}
+    },
+    "pending": [],
+    "recalc_broadcast": false,
+    "recalc_changed": true,
+    "recent": [],
+    "round": {
+     "alcohol_max_bonus": 0,
+     "coin_gained_multiplier": 1.0,
+     "free_change_count_bonus": 0,
+     "hand_limit_bonus": 0,
+     "required_alcohol_offset": 0,
+     "special_drink_rates": {}
+    },
+    "search_assignments_cleared": true
+   },
+   "expected": {
+    "active": false,
+    "broadcasts": [
+     "OnKeyItemsChanged",
+     "OnSoulModifiersChanged"
+    ],
+    "cached_passive": {
+     "alcohol_max_bonus": 0,
+     "coin_gained_multiplier": 1.0,
+     "free_change_count_bonus": 0,
+     "hand_limit_bonus": 0,
+     "required_alcohol_offset": 0,
+     "special_drink_rates": {}
+    },
+    "pending": [],
+    "recalc_broadcast": false,
+    "recalc_changed": true,
+    "recent": [],
+    "round": {
+     "alcohol_max_bonus": 0,
+     "coin_gained_multiplier": 1.0,
+     "free_change_count_bonus": 0,
+     "hand_limit_bonus": 0,
+     "required_alcohol_offset": 0,
+     "special_drink_rates": {}
+    },
+    "search_assignments_cleared": true
+   },
+   "id": "restore_null_save_clears_state",
+   "input": {
+    "catalog": {
+     "A": {
+      "passive": {
+       "alcohol_max_bonus": 5
+      }
+     }
+    },
+    "previous_cached_passive": {
+     "alcohol_max_bonus": 5,
+     "coin_gained_multiplier": 1.0
+    },
+    "saved": null
+   },
+   "kind": "restore_from_save",
+   "note": "A null SaveGame still runs the reset tail: state arrays cleared, SearchAssignments reset, ActiveRoundTotals default, +0x318=0, passive recalc with notify=0, then both broadcasts.",
+   "ok": true
+  },
+  {
+   "actual": [
+    true,
+    false,
+    true,
+    true,
+    true
+   ],
+   "expected": [
+    true,
+    false,
+    true,
+    true,
+    true
+   ],
+   "id": "registry_gate_cases",
+   "input": {
+    "cases": [
+     {
+      "cached_demobuild": 0,
+      "current_demobuild": 0,
+      "maps_built_flag": false
+     },
+     {
+      "cached_demobuild": 0,
+      "current_demobuild": 0,
+      "maps_built_flag": true
+     },
+     {
+      "cached_demobuild": 1,
+      "current_demobuild": 0,
+      "maps_built_flag": true
+     },
+     {
+      "cached_demobuild": 0,
+      "current_demobuild": 1,
+      "maps_built_flag": true
+     },
+     {
+      "cached_demobuild": 1,
+      "current_demobuild": 0,
+      "maps_built_flag": false
+     }
+    ]
+   },
+   "kind": "registry_gate",
+   "note": "Asset maps refresh when byte[+0x3c0]==0 OR byte[+0x3c1] != DemoBuild() (DemoBuild 0x144480680 returns false).",
+   "ok": true
+  }
+ ]
+}
