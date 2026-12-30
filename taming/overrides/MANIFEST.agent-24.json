@@ -20,6 +20,21 @@
   },
   "files": [
     {
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/ReceptionDebugInitializer.cs",
+      "action": "replace",
+      "bytes": 1967,
+      "sha256": "e2810eb13c10489997eced20720c2c5183d0f68b59942eadde31c48a76500502",
+      "source_basis": "Recovered IL Reception.Controllers.ReceptionDebugInitializer.BuildDebugGuestInfos: reconstructed 4-slot guest build (forcedGuests gender with None fallback; random gender picks 0..3 -> F/M/None; if random and all genders None, pick random slot and assign M when Random.value >= 0.5f else F).",
+      "raw_baseline": {
+        "errors": 15,
+        "markers": 31
+      },
+      "after": {
+        "errors": 0,
+        "markers": 0
+      }
+    },
+    {
       "path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/TurnManager.cs",
       "action": "replace",
       "bytes": 4651,
@@ -84,14 +99,15 @@
     "method": "Roslyn csc (.NET SDK 10.0.405) compile of full 388-file Assembly-CSharp tree with owner overrides + CreateAssetMenuAttribute shim; slice files overlaid on baseline tree; 0 new/raised diagnostics in other files",
     "baseline_errors": 17286,
     "baseline_files_with_errors": 266,
-    "after_errors": 17255,
-    "after_files_with_errors": 262,
-    "delta_errors": -31,
+    "after_errors": 17240,
+    "after_files_with_errors": 261,
+    "delta_errors": -46,
     "no_new_errors_other_files": true,
     "unity_editor_compile": "PENDING (Unity 6000.0.85f1 editor not available on this VM; owner/CI to run Unity import)",
     "evidence": "taming/tam02/agent-24/verification.json"
   },
   "resolved": [
+    "Reception/Controllers/ReceptionDebugInitializer.cs",
     "Reception/Controllers/TurnManager.cs",
     "Reception/Utils/ReceptionSfxManager.cs",
     "Reception/Utils/SequenceDemo.cs",
@@ -99,7 +115,6 @@
   ],
   "unresolved": [
     "Reception/UI/TopInfoUI.cs",
-    "Reception/Controllers/ReceptionDebugInitializer.cs",
     "Reception/UI/GuestInfoRow.cs",
     "Reception/Data/GameState.cs",
     "Reception/Controllers/ReceptionInitializer.cs",
