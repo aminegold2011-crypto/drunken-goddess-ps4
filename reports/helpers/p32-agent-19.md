@@ -13,8 +13,9 @@ Independent helper slice for `p32` on branch `agent-19/help-p32` from `origin/ma
 is internally coherent and source-accurate, and its overall verdict holds, but its
 release-claim text is **stale after p30 delivery**: `ps4-fake-pkg-v2.0` and
 `bundle-uniform720-v2` do exist, published at 2026-12-30T14:24:03Z and
-2026-12-30T14:44:14Z, after the register snapshot (14:28:00Z) / before its
-generation (14:53:08Z). Those releases are branch-only, prerelease, unsigned fake
+2026-12-30T14:44:14Z (the PKG was even published before the register snapshot at
+14:28:00Z; both were published before its generation at 14:53:08Z). Those releases
+are branch-only, prerelease, unsigned fake
 PKG/bundle artifacts, not merged to main and not console-validated, so the
 verdict is unchanged.
 
@@ -189,7 +190,7 @@ list with `path:line` is in `analysis/release/p32_agent19_subsystem_gap_index.js
 
 All changes are on helper branch `agent-19/help-p32` (new files only):
 
-- `tools/ci/p32_agent19_subsystem_audit.py` (stdlib-only, 1,337 lines, sha256
+- `tools/ci/p32_agent19_subsystem_audit.py` (stdlib-only, 1,408 lines, sha256
   `de345f6c40143592b5d4c361ffaffc10cb89f1f266dfd137ad78ed1d480a3534`):
   - Re-parses p77/gate/unresolved source artifacts and verifies owner register
     equivalence, all 927 item `path:line` entries, 511 citations, and 55 branch
