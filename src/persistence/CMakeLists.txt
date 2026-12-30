@@ -9,6 +9,7 @@ set(DG_PERSISTENCE_SOURCES
   src/slot.cpp
   src/service.cpp
   src/boot_adapter.cpp
+  src/bcs_slots.cpp
 )
 
 add_library(dg_persistence STATIC ${DG_PERSISTENCE_SOURCES})

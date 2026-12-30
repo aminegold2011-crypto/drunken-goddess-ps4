@@ -19,13 +19,18 @@
 //   has_played_boot_flow = a valid SystemData.sav exists
 //   has_saved_language   = !CultureName.empty()
 //   language_code        = CultureName
-//   has_game_save        = GameData.sav exists
+//   has_game_save        = GameData.sav decodes as a supported BCS_SaveGame
+//                          (SaveDataVersion <= 3); corrupt/foreign/newer files
+//                          are reported by game_save_probe() and never enable
+//                          Title Continue. ChallengeData.sav presence is
+//                          reported only (save class unresolved, p12-open-7).
 #pragma once
 
 #include <cstdint>
 #include <string>
 #include <vector>
 
+#include "dg/persistence/bcs_slots.hpp"
 #include "dg/save/bcs_paths.hpp"
 #include "dg/save/bcs_save.hpp"
 #include "dg/save/bcs_settings_ini.hpp"
@@ -63,16 +68,29 @@ class BcsBootSaveStore final : public dg::gameplay::boot::BootSaveStore {
   int save_calls() const { return save_calls_; }
   bool refuse_overwrite_newer() const { return refuse_overwrite_newer_; }
   bool system_file_present() const { return system_file_present_; }
+  // Raw GameData.sav file presence (true even for corrupt/newer files).
   bool game_data_present() const { return game_data_present_; }
+  // Recovered profile decoding (BCS_SaveGame): only a decoded, supported
+  // profile counts as a game save (has_game_save / Title Continue).
+  bool game_save_valid() const { return game_save_valid_; }
+  const dg::persistence::BcsSlotProbe& game_save_probe() const {
+    return game_save_probe_;
+  }
+  dg::persistence::BcsSlotProbe challenge_slot_probe() const {
+    return slots_.probe_challenge();
+  }
   bool challenge_data_present() const { return challenge_data_present_; }
   int loaded_version() const { return loaded_version_; }
   std::size_t unknown_property_count() const {
     return loaded_file_.unknown_properties.size();
   }
   const std::string& last_load_error() const { return last_load_error_; }
+  dg::persistence::BcsSlotStore& slots() { return slots_; }
+  const dg::persistence::BcsSlotStore& slots() const { return slots_; }
 
  private:
   dg::save::BcsPaths paths_;
+  dg::persistence::BcsSlotStore slots_;
   dg::gameplay::boot::BootSaveLoadResult last_load_;
   std::string last_save_detail_;
   std::string last_load_error_;
@@ -81,6 +99,8 @@ class BcsBootSaveStore final : public dg::gameplay::boot::BootSaveStore {
   bool refuse_overwrite_newer_ = false;
   bool system_file_present_ = false;
   bool game_data_present_ = false;
+  bool game_save_valid_ = false;
+  dg::persistence::BcsSlotProbe game_save_probe_;
   bool challenge_data_present_ = false;
   int loaded_version_ = 0;
   bool has_loaded_file_ = false;
