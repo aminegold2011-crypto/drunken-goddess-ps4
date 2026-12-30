@@ -232,3 +232,41 @@ dropping unmapped native records without invention.
   `not in progress && win == false -> last_result = None` are adapter
   mappings/policies documented in the r18 handoff (the save schema has no
   `None` state encoding).
+
+## Original capture evidence (p89)
+
+`tools/gameplay/p16_agent20_p89_search_trace.py` pins and extracts the
+search-mode windows of the two original-build capture transcriptions delivered
+on `origin/agent-34/p89` (curated WARP screenshots + `SendInput` trace):
+
+| Capture | Source golden (p89) | SHA-256 / bytes / records | Search window |
+| --- | --- | --- | --- |
+| `p02.full_flow` | `tools/parity/goldens/originals/p02/p02.full_flow.jsonl` | `703e81912ecdd89f0ec3b40d59951b27e9955c4edac665a859d1e91dc40cf1a5` / 27,434 / 178 | state 162 (`menu -> search`, raw `explore_w3`, tick 3350537) through `search_bar_choose5` (tick 3532767), 15 records (4 screenshots, 1 key input, 9 mouse events) |
+| `p49.late_flow` | `tools/parity/goldens/originals/p49/p49.late_flow.jsonl` | `48f97e1d5fc74409dcec77f585befcf23394ae3d072e70a4501e83822e18b745` / 17,896 / 106 | state 16 (`bar_round -> search`, raw `talk_dialogue_bottom`, tick 433476) through state 22 (`search -> bar_round`, raw `challenge_intro_table`, tick 575528), 8 records (4 screenshots, 2 mouse events) |
+
+The committed fixture `analysis/gameplay/p16_agent20_p89_search_trace.json`
+(SHA-256 `bd776dbeab1d4fe978495a2ff87744200ea091db5c6175d47f7b816b339f674f`)
+stores the pinned source metadata, normalized windows, pre-entry/exit
+follow-through records, and two derived `dg-parity-trace-v1` slices validated
+with `tools/parity/schema.py` (`p02_full_flow_search_window` SHA-256
+`8e305a5706f5278bb786bab0b7a34ebb23ad383495908bf82271aabd175f85f9`;
+`p49_late_flow_search_window` SHA-256
+`271249250c49a37b68a383a8fcc65402de1fb900dc327a4dad487e0fa36b5e1a`).
+It also cross-checks the visible capture text against pinned cooked
+localization tables: `BAR_F_NEXTBATTLE_PHASE000_030` = `Bottoms up.`
+(partial `Bottom` on `search_talk_menu`), the three-option normal-mode menu
+`SYS_05BTN_CHO_000/_010/_020` = `Challenge Femme` / `Continue Exploring` /
+`One Drink, One Chat` (matching `build_fam_talk_choices` order),
+`BAR_F_NEXTBATTLE_PHASE000_080` (`Hurry, let's do it. Hearts racing, ...`), and
+`BATTLE_D-HIGH_PHASE000_030` = `That's the stuff!`.
+
+These goldens are UI-transition transcriptions: they carry no search-rule
+event log, RNG draw, soul assignment or memory state, and the p89 port replay
+on that branch reached only boot/title with a null renderer, so this is
+original UI-flow and visible-text evidence only, not rule-level or
+port-vs-original parity. Rule behavior remains backed by the recovered
+p06/p16 exe evidence and host tests. Verify with
+`python tools/gameplay/p16_agent20_p89_search_trace.py --check` and
+`python -m unittest tests.gameplay.test_p16_agent20_p89_search_trace` (the
+optional re-extraction test runs when the p89 originals are present via
+`--goldens` / `P16_P89_GOLDENS`).
