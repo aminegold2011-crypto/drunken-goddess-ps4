@@ -1,0 +1,286 @@
+{
+ "schema": "dgps4.pseudocode-excerpts.v1",
+ "note": "Small curated excerpts derived from Ghidra 12.2 decompilation of the original shipping exe. Full .c dumps are temporary and not committed.",
+ "generator": "tools/rev/p37_extract_pseudocode_excerpts.py",
+ "excerpts": [
+  {
+   "id": "crt_main_winmain_call",
+   "anchor_id": "pe_entry_winmain_guardedmain",
+   "target_key": "crt_main",
+   "function": "0x1467cb4b4",
+   "description": "CRT main prepares command-line arguments and calls WinMain at 0x14446c5c0.",
+   "origin": "Ghidra 12.2 decompile target crt_main (0x1467cb4b4); regenerate with tools/rev/ghidra_targets.tsv",
+   "code": "      uVar5 = FUN_1467cb86c();\n      uVar9 = func_0x0001467d67b7();\n      uVar7 = FUN_14446c5c0(&IMAGE_DOS_HEADER_140000000,0,uVar9,uVar5);\n      unaff_RBX = (ulonglong)uVar7;\n      cVar3 = FUN_1467cb8b0();"
+  },
+  {
+   "id": "winmain_guardedmain_call",
+   "anchor_id": "pe_entry_winmain_guardedmain",
+   "target_key": "winmain",
+   "function": "0x14446c5c0",
+   "description": "WinMain wrapper calls GuardedMain (0x144464d10).",
+   "origin": "Ghidra 12.2 decompile target winmain (0x14446c5c0); regenerate with tools/rev/ghidra_targets.tsv",
+   "code": "  uVar1 = FUN_144464d10();\n  if (cRam0000000148ad184c == '\\0') {\n    cRam0000000148ad184c = '\\x01';"
+  },
+  {
+   "id": "guardedmain_engine_dispatch",
+   "anchor_id": "pe_entry_winmain_guardedmain",
+   "target_key": "guardedmain",
+   "function": "0x144464d10",
+   "description": "GuardedMain selects the guarded startup path (0x1444639e0) or engine loop (0x1444636c0).",
+   "origin": "Ghidra 12.2 decompile target guardedmain (0x144464d10); regenerate with tools/rev/ghidra_targets.tsv",
+   "code": "  if ((cRam0000000148842dd8 == '\\0') && (cVar2 == '\\0')) {\n    uRam0000000148842e09 = 1;\n    uVar4 = FUN_1444639e0(in_stack_00000028);\n    uRam0000000148842e09 = 0;\n  }\n  else {\n    uVar4 = FUN_1444636c0(in_stack_00000028);\n  }\n  return uVar4;"
+  },
+  {
+   "id": "engine_loop_preinit_init",
+   "anchor_id": "engine_loop_lifecycle",
+   "target_key": "engine_loop",
+   "function": "0x1444636c0",
+   "description": "Loop body calls PreInitPre (0x1444679b0), PreInitPost (0x144465c70), and FEngineLoop::Init (0x144463a20).",
+   "origin": "Ghidra 12.2 decompile target engine_loop (0x1444636c0); regenerate with tools/rev/ghidra_targets.tsv",
+   "code": "  iVar2 = FUN_1444679b0(0x148707830,param_1);\n  if (iVar2 == 0) {\n    iVar2 = FUN_144465c70(0x148707830,param_1);\n    uVar3 = uRam0000000148838dc0;\n    if (iVar2 == 0) {\n      iVar2 = 0;\n      if (cRam0000000148842e0a == '\\0') {\n        uVar5 = FUN_1411f0880(aplStack_98,&UNK_147553540,&UNK_147553518,&UNK_147553500);\n        FUN_1412c1de0(aplStack_68,_UNK_1469263f0,uVar5,1,uVar3);\n        FUN_1412d0400(aplStack_68);\n        if (aplStack_98[0] != (longlong *)0x0) {\n          (**(code **)(*aplStack_98[0] + 0x10))(aplStack_98[0],auStackX_10);\n        }\n        uVar3 = FUN_1411e5940(aplStack_98);\n        FUN_1412c9800(aplStack_68,_UNK_146a0f4ec,uVar3);\n        if (aplStack_98[0] != (longlong *)0x0) {\n          (**(code **)(*aplStack_98[0] + 0x10))(aplStack_98[0],auStackX_10);\n        }\n        uVar3 = FUN_1411e5940(aplStack_98);\n        FUN_1412c9800(aplStack_68,_UNK_146952f08,uVar3);\n        if (aplStack_98[0] != (longlong *)0x0) {\n          (**(code **)(*aplStack_98[0] + 0x10))(aplStack_98[0],auStackX_10);\n        }\n        iVar2 = FUN_144463a20(0x148707830);\n        FUN_1412c87b0(aplStack_68);"
+  },
+  {
+   "id": "engine_loop_tick_loop",
+   "anchor_id": "engine_loop_lifecycle",
+   "target_key": "engine_loop",
+   "function": "0x1444636c0",
+   "description": "The main loop repeatedly calls FEngineLoop::Tick (0x14446b0a0) until exit flag is set.",
+   "origin": "Ghidra 12.2 decompile target engine_loop (0x1444636c0); regenerate with tools/rev/ghidra_targets.tsv",
+   "code": "        if (cRam0000000148842dd8 != '\\0') goto code_r0x0001444639b6;\n        while (cRam0000000148842e0a == '\\0') {\n          FUN_14446b0a0(0x148707830);\n        }\n      }"
+  },
+  {
+   "id": "engine_loop_exit_call",
+   "anchor_id": "engine_loop_lifecycle",
+   "target_key": "engine_loop",
+   "function": "0x1444636c0",
+   "description": "After the tick loop ends, LaunchEngineLoop calls the exit routine (0x144462f70).",
+   "origin": "Ghidra 12.2 decompile target engine_loop (0x1444636c0); regenerate with tools/rev/ghidra_targets.tsv",
+   "code": "  if (cRam0000000148842dd8 == '\\0') {\n    FUN_1412b7560(&UNK_147553480);\n    FUN_144462f70(0x148707830);\n  }"
+  },
+  {
+   "id": "engine_init_gengine_creation",
+   "anchor_id": "engine_loop_lifecycle",
+   "target_key": "engine_init",
+   "function": "0x144463a20",
+   "description": "FEngineLoop::Init finds the Engine class, constructs GEngine via 0x14138b180, and stores it in 0x1489a1348.",
+   "origin": "Ghidra 12.2 decompile target engine_init (0x144463a20); regenerate with tools/rev/ghidra_targets.tsv",
+   "code": "  lVar8 = FUN_141500b40(uVar6,0,&plStack_178,&uStack_128,uVar14 & 0xffffffff00000000,0);\n  if (lVar8 == 0) {\n    plVar9 = (longlong *)&UNK_146922a20;\n    if ((int)uStack_138 != 0) {\n      plVar9 = plStack_140;\n    }\n    FUN_14125b430(&UNK_1475536c0,0x12a9,&UNK_147554e10,plVar9);\n  }\n  puStackX_8 = (undefined8 *)0x0;\n  uVar6 = func_0x000141456240();\n  plRam00000001489a1348 =\n       (longlong *)FUN_14138b180(uVar6,lVar8,0,0,0,uVar15 & 0xffffffffffffff00,0,0);\n  if (plStack_140 != (longlong *)0x0) {"
+  },
+  {
+   "id": "engine_init_parse_commandline",
+   "anchor_id": "engine_loop_lifecycle",
+   "target_key": "engine_init",
+   "function": "0x144463a20",
+   "description": "GEngine virtual call at +0x2c0 follows the 'GEngine->Init' string checkpoint.",
+   "origin": "Ghidra 12.2 decompile target engine_init (0x144463a20); regenerate with tools/rev/ghidra_targets.tsv",
+   "code": "  func_0x00014115eda0(auStack_158,&UNK_147554e68);\n  (**(code **)(*plRam00000001489a1348 + 0x2c0))(plRam00000001489a1348,param_1);\n  func_0x000141142e20(auStack_158);"
+  },
+  {
+   "id": "engine_init_start",
+   "anchor_id": "engine_loop_lifecycle",
+   "target_key": "engine_init",
+   "function": "0x144463a20",
+   "description": "GEngine virtual call at +0x2c8 follows the 'GEngine->Start()' string checkpoint.",
+   "origin": "Ghidra 12.2 decompile target engine_init (0x144463a20); regenerate with tools/rev/ghidra_targets.tsv",
+   "code": "      func_0x00014115eda0(auStack_158,&UNK_147554f78);\n      (**(code **)(*plRam00000001489a1348 + 0x2c8))();\n      func_0x000141142e20(auStack_158);"
+  },
+  {
+   "id": "process_event_object_flag_lookup",
+   "anchor_id": "uobject_process_event",
+   "target_key": "process_event",
+   "function": "0x1414cf160",
+   "description": "ProcessEvent reads the UObject index at +0xc and checks GUObjectArray flags (0x10200000) and UFunction native flag (0x400).",
+   "origin": "Ghidra 12.2 decompile target process_event (0x1414cf160); regenerate with tools/rev/ghidra_targets.tsv",
+   "code": "  uVar4 = *(uint *)((longlong)param_1 + 0xc);\n  lVar15 = 0;\n  if ((int)uVar4 < iRam000000014891bb08) {\n    plVar14 = (longlong *)\n              (*(longlong *)(lRam000000014891bb00 + (ulonglong)(uVar4 >> 0x10) * 8) +\n              (ulonglong)(uVar4 & 0xffff) * 0x18);\n  }\n  else {\n    plVar14 = (longlong *)0x0;\n  }\n  if ((*plVar14 >> 0x20 & 0x10200000U) == 0) {\n    if ((*(uint *)(param_2 + 0xb0) & 0x400) == 0) {\n      uVar4 = *(uint *)(param_2 + 0x68);\n    }\n    else {\n      uVar4 = (**(code **)(*param_1 + 600))(param_1,param_2,0);\n      if ((uVar4 & 1) != 0) {\n        uStack_118 = 0;\n        (**(code **)(*param_1 + 0x260))(param_1,param_2,param_3,0);\n      }\n      uVar4 = uVar4 & 2;\n    }\n    puVar13 = auStack_138;"
+  },
+  {
+   "id": "process_event_default_object",
+   "anchor_id": "uobject_process_event",
+   "target_key": "process_event",
+   "function": "0x1414cf160",
+   "description": "For flagged functions ProcessEvent obtains the default object through UClass vtable +0x390.",
+   "origin": "Ghidra 12.2 decompile target process_event (0x1414cf160); regenerate with tools/rev/ghidra_targets.tsv",
+   "code": "        uVar9 = (**(code **)(**(longlong **)(param_2 + 0x20) + 0x390))\n                          (*(longlong **)(param_2 + 0x20),param_1,param_2);\n      }\n      uStack_100 = *(longlong *)(*(longlong *)(unaff_GS_OFFSET + 0x58) + (ulonglong)__tls_index * 8)"
+  },
+  {
+   "id": "process_event_fframe_and_invoke",
+   "anchor_id": "uobject_process_event",
+   "target_key": "process_event",
+   "function": "0x1414cf160",
+   "description": "ProcessEvent constructs an FFrame via 0x1414c3280 and calls UFunction::Invoke at 0x1413ee620.",
+   "origin": "Ghidra 12.2 decompile target process_event (0x1414cf160); regenerate with tools/rev/ghidra_targets.tsv",
+   "code": "      FUN_1414c3280(apuStack_f8,param_1,param_2,uVar10);\n      if ((*(uint *)(param_2 + 0xb0) & 0x400000) != 0) {\n        plVar14 = alStack_78;"
+  },
+  {
+   "id": "process_event_invoke_call",
+   "anchor_id": "uobject_process_event",
+   "target_key": "process_event",
+   "function": "0x1414cf160",
+   "description": "The script/reflection path calls the UFunction::Invoke function at 0x1413ee620.",
+   "origin": "Ghidra 12.2 decompile target process_event (0x1414cf160); regenerate with tools/rev/ghidra_targets.tsv",
+   "code": "      }\n      *(undefined **)(puVar13 + -8) = &UNK_1414cf49b;\n      FUN_1413ee620(param_2,param_1,apuStack_f8,lVar15);\n      if (uVar9 == 0) {\n        for (plVar14 = *(longlong **)(param_2 + 0x80); plVar14 != (longlong *)0x0;"
+  },
+  {
+   "id": "ufunction_invoke_body",
+   "anchor_id": "ufunction_invoke",
+   "target_key": "ufunction_invoke",
+   "function": "0x1413ee620",
+   "description": "UFunction::Invoke stores the UFunction at FFrame+0x90, calls [UFunction+0xd8], then restores the old value.",
+   "origin": "Ghidra 12.2 decompile target ufunction_invoke (0x1413ee620); regenerate with tools/rev/ghidra_targets.tsv",
+   "code": "void FUN_1413ee620(longlong param_1,undefined8 param_2,longlong param_3,undefined8 param_4)\n\n{\n  longlong lVar1;\n  undefined8 uVar2;\n  bool bVar3;\n  longlong lVar4;\n  \n  lVar1 = *(longlong *)(param_1 + 0x20);\n  lVar4 = FUN_1414331e0(0);\n  if (lVar4 != 0) {\n    if ((*(int *)(lVar1 + 0x38) < *(int *)(lVar4 + 0x38)) ||\n       (*(longlong *)(*(longlong *)(lVar1 + 0x30) + (longlong)*(int *)(lVar4 + 0x38) * 8) !=\n        lVar4 + 0x30)) {\n      bVar3 = false;\n    }\n    else {\n      bVar3 = true;\n    }\n    if (bVar3) {\n      param_2 = FUN_1414f3530(param_2,lVar1);\n    }\n  }\n  uVar2 = *(undefined8 *)(param_3 + 0x90);\n  *(longlong *)(param_3 + 0x90) = param_1;\n  (**(code **)(param_1 + 0xd8))(param_2,param_3,param_4);\n  *(undefined8 *)(param_3 + 0x90) = uVar2;\n  return;\n}"
+  },
+  {
+   "id": "gnatives_vm_dispatch",
+   "anchor_id": "gnatives_script_vm",
+   "target_key": "vm_func_a",
+   "function": "0x1414c0670",
+   "description": "VM loop reads opcode byte from FFrame+0x20 and dispatches through GNatives table 0x148650550 (with a special opcode 0x71 path).",
+   "origin": "Ghidra 12.2 decompile target vm_func_a (0x1414c0670); regenerate with tools/rev/ghidra_targets.tsv",
+   "code": "        lVar5 = *param_1;\n        bVar2 = **(byte **)(lVar5 + 0x20);\n        pbVar1 = *(byte **)(lVar5 + 0x20) + 1;\n        if (bVar2 == 0x71) break;\n        uVar8 = *(undefined8 *)param_1[3];\n        *(byte **)(lVar5 + 0x20) = pbVar1;\n        (**(code **)((ulonglong)bVar2 * 8 + 0x148650550))(*(undefined8 *)(lVar5 + 0x18),lVar5,uVar8)\n        ;\n      }\n      *(byte **)(lVar5 + 0x20) = pbVar1;\n      piVar6 = *(int **)(*param_1 + 0x20);\n      iVar4 = *piVar6;\n      *(int **)(*param_1 + 0x20) = piVar6 + 1;\n      pcVar7 = *(char **)(*param_1 + 0x20);\n      cVar3 = *pcVar7;\n      *(char **)(*param_1 + 0x20) = pcVar7 + 1;\n    } while (*(int *)param_1[1] != iVar4);\n    if (cVar3 == '\\0') break;\n    if ((cVar3 != '\\x01') && (cVar3 == '\\x02')) {"
+  },
+  {
+   "id": "fframe_ctor_vtable_fields",
+   "anchor_id": "fframe_construction",
+   "target_key": "fframe_ctor",
+   "function": "0x1414c3280",
+   "description": "FFrame constructor installs vtable 0x1469c2578 and initializes its UFunction/bytecode/outer fields.",
+   "origin": "Ghidra 12.2 decompile target fframe_ctor (0x1414c3280); regenerate with tools/rev/ghidra_targets.tsv",
+   "code": "  *param_1 = &UNK_1469c2578;\n  param_1[2] = param_3;\n  param_1[3] = param_2;\n  uVar1 = *(undefined8 *)(param_3 + 0x60);\n  param_1[0xd] = 0;\n  param_1[4] = uVar1;\n  param_1[6] = 0;\n  param_1[7] = 0;\n  param_1[8] = 0;\n  param_1[5] = param_4;\n  *(undefined4 *)(param_1 + 0xe) = 0;\n  *(undefined4 *)((longlong)param_1 + 0x74) = 8;\n  param_1[0x11] = param_6;\n  lVar2 = *(longlong *)(unaff_GS_OFFSET + 0x58);\n  param_1[0x10] = 0;\n  param_1[0x12] = 0;\n  *(undefined2 *)(param_1 + 0x14) = 0;"
+  },
+  {
+   "id": "fname_ascii_ctor_tail",
+   "anchor_id": "fname_construction_pool",
+   "target_key": "fn_anon_unrealnames_a",
+   "function": "0x1413027a0",
+   "description": "FName ANSI/c-string constructor lowercases ASCII letters and calls hash helper 0x1411bd530.",
+   "origin": "Ghidra 12.2 decompile target fn_anon_unrealnames_a (0x1413027a0); regenerate with tools/rev/ghidra_targets.tsv",
+   "code": "  puVar4 = auStack_428;\n  uVar7 = uVar6;\n  do {\n    cVar1 = *(char *)((longlong)puVar4 + (param_2 - (longlong)auStack_428));\n    *(byte *)puVar4 = (-((int)cVar1 - 0x41U < 0x1a) & 0x20U) + cVar1;\n    uVar7 = uVar7 - 1;\n    puVar4 = (uint *)((longlong)puVar4 + 1);\n  } while (uVar7 != 0);\ncode_r0x0001413028ad:\n  if (param_3 == 4) {\n    uVar5 = (uint)((auStack_428[0] & 0xdfdfdfdf) == 0x454e4f4e);\n  }\n  uVar3 = FUN_1411bd530(auStack_428,uVar6);\n  param_1[1] = (uint)uVar3;\n  uVar2 = (uint)((ulonglong)uVar3 >> 0x20);\n  *param_1 = uVar2 & 0xff;\n  param_1[2] = uVar5 << 0x1d | uVar2 & 0xe0000000;\n  *(ushort *)(param_1 + 3) = ((ushort)((ulonglong)uVar3 >> 0x28) & 0x1f | (short)param_3 << 5) * 2;\n  FUN_1467ca450(uStack_28 ^ (ulonglong)auStack_588);\n  return;\n}"
+  },
+  {
+   "id": "fname_wide_ctor_tail",
+   "anchor_id": "fname_construction_pool",
+   "target_key": "fn_anon_unrealnames_b",
+   "function": "0x141302940",
+   "description": "FName wide-string constructor (composite 0x141302940-0x141302b4a across three chained .pdata fragments) lowercases UTF-16 letters, calls 0x1411bd530(buf,len*2), and packs the result.",
+   "origin": "Ghidra 12.2 decompile target fn_anon_unrealnames_b (0x141302940); regenerate with tools/rev/ghidra_targets.tsv",
+   "code": "  uVar6 = (ulonglong)(param_3 - (int)uVar5);\n  psVar1 = asStack_828 + uVar5;\n  do {\n    uVar3 = *(ushort *)((longlong)psVar1 + (param_2 - (longlong)asStack_828));\n    *psVar1 = (-(ushort)(uVar3 - 0x41 < 0x1a) & 0x20) + uVar3;\n    uVar6 = uVar6 - 1;\n    psVar1 = psVar1 + 1;\n  } while (uVar6 != 0);\ncode_r0x000141302ad2:\n  uVar2 = FUN_1411bd530(asStack_828,param_3 * 2);\n  param_1[1] = (uint)uVar2;\n  uVar4 = (uint)((ulonglong)uVar2 >> 0x20);\n  *param_1 = uVar4 & 0xff;"
+  },
+  {
+   "id": "fnamepool_lookup_insert",
+   "anchor_id": "fname_construction_pool",
+   "target_key": "fnpool_lookup_insert",
+   "function": "0x141312450",
+   "description": "FNamePool lookup chooses ASCII/wide constructor, locks the pool block, probes hash buckets, inserts or returns an index.",
+   "origin": "Ghidra 12.2 decompile target fnpool_lookup_insert (0x141312450); regenerate with tools/rev/ghidra_targets.tsv",
+   "code": "  uStack_20 = puVar4[2];\n  uStack_1c = puVar4[3];\n  param_1 = ((ulonglong)uStack_28 + 0x401) * 0x40 + param_1;\n  AcquireSRWLockExclusive(param_1);\n  uVar1 = *(uint *)(param_1 + 0xc);\n  uVar6 = (ulonglong)(uStack_24 & uVar1);\n  puVar4 = (uint *)(*(longlong *)(param_1 + 0x10) + uVar6 * 4);\n  uVar2 = *(uint *)(*(longlong *)(param_1 + 0x10) + uVar6 * 4);\n  while (uVar2 != 0) {\n    if ((uVar2 & 0xe0000000) == uStack_20) {\n      psVar5 = (short *)((ulonglong)((uVar2 & 0xffff) * 2) +\n                        *(longlong *)\n                         (*(longlong *)(param_1 + 0x18) + 0x10 +\n                         (ulonglong)((uVar2 & 0x1fffffff) >> 0x10) * 8));\n      if (*psVar5 == (short)uStack_1c) {\n        uStack_38._4_4_ = (undefined4)((ulonglong)uStack_38 >> 0x20);\n        uStack_30._4_4_ = (undefined4)((ulonglong)uStack_30 >> 0x20);\n        uStack_58 = (undefined4)uStack_38;\n        uStack_54 = uStack_38._4_4_;\n        uStack_50 = (undefined4)uStack_30;\n        uStack_4c = uStack_30._4_4_;\n        cVar3 = FUN_141301b50(psVar5,&uStack_58);\n        if (cVar3 != '\\0') break;\n      }\n    }\n    uVar6 = (ulonglong)((int)uVar6 + 1U & uVar1);\n    puVar4 = (uint *)(*(longlong *)(param_1 + 0x10) + uVar6 * 4);\n    uVar2 = *(uint *)(*(longlong *)(param_1 + 0x10) + uVar6 * 4);\n  }\n  if (*puVar4 == 0) {\n    FUN_141301620(param_1,param_2,puVar4,&uStack_38);\n  }\n  else {\n    *param_2 = *puVar4 & 0x1fffffff;\n  }\n  ReleaseSRWLockExclusive(param_1);\n  return param_2;\n}\n"
+  },
+  {
+   "id": "unrealnames_execute_ubergraph",
+   "anchor_id": "unrealnames_hardcoded_init",
+   "target_key": "fn_anon_namepool_init",
+   "function": "0x141304920",
+   "description": "Hardcoded FName initialization passes the string at 0x146963e80 ('ExecuteUbergraph') through FNamePool lookup 0x141312450.",
+   "origin": "Ghidra 12.2 decompile target fn_anon_namepool_init (0x141304920); regenerate with tools/rev/ghidra_targets.tsv",
+   "code": "  uStack_30 = (uint *)CONCAT35(uStack_30._5_3_,0x10);\n  *(undefined4 *)((longlong)param_1 + 0x143bc) = *puVar4;\n  plStack_38 = (longlong *)&UNK_146963e80;\n  uStack_30._0_4_ = 0x10;\n  puVar4 = (undefined4 *)FUN_141312450(param_1,auStackX_8,&plStack_38);\n  uStack_30 = (uint *)CONCAT35(uStack_30._5_3_,8);\n  *(undefined4 *)(param_1 + 0x2878) = *puVar4;\n  plStack_38 = (longlong *)&UNK_146963e98;\n  uStack_30._0_4_ = 8;\n  puVar4 = (undefined4 *)FUN_141312450(param_1,auStackX_8,&plStack_38);\n  uStack_30 = (uint *)CONCAT35(uStack_30._5_3_,8);\n  *(undefined4 *)((longlong)param_1 + 0x143c4) = *puVar4;\n  plStack_38 = (longlong *)&UNK_146963ea8;"
+  },
+  {
+   "id": "unrealnames_duplicate_hardcoded_tail",
+   "anchor_id": "unrealnames_hardcoded_init",
+   "target_key": "fn_anon_namepool_init",
+   "function": "0x141304920",
+   "description": "End of 0x141304920 references the wide diagnostic string at 0x1469643f0 ('FNamePool.DuplicateHardcodedName').",
+   "origin": "Ghidra 12.2 decompile target fn_anon_namepool_init (0x141304920); regenerate with tools/rev/ghidra_targets.tsv",
+   "code": "    if (plStack_38 != (longlong *)0x0) {\n      (**(code **)(*plStack_38 + 0x10))(plStack_38,auStackX_8);\n    }\n    FUN_141328630(0,&UNK_1469643f0);\n  }\n  return param_1;\n}"
+  },
+  {
+   "id": "uobject_dtor_body",
+   "anchor_id": "uobject_lifetime_allocation",
+   "target_key": "uobject_dtor",
+   "function": "0x1413912e0",
+   "description": "UObject deleting destructor installs vtable 0x146978150, runs destructor body 0x1414c4f90, and conditionally deallocates (flag bit 4, size 0x28).",
+   "origin": "Ghidra 12.2 decompile target uobject_dtor (0x1413912e0); regenerate with tools/rev/ghidra_targets.tsv",
+   "code": "undefined8 * FUN_1413912e0(undefined8 *param_1,ulonglong param_2)\n\n{\n  *param_1 = &UNK_146978150;\n  func_0x0001414c4f90();\n  if ((param_2 & 1) != 0) {\n    if ((param_2 & 4) == 0) {\n      func_0x000144d37880();\n      return param_1;\n    }\n    func_0x000141148e30(param_1,0x28);\n  }\n  return param_1;\n}"
+  },
+  {
+   "id": "newobject_wrapper_call",
+   "anchor_id": "uobject_lifetime_allocation",
+   "target_key": "allocate_object",
+   "function": "0x14138b180",
+   "description": "NewObject wrapper 0x14138b180 validates the name, builds a construction parameter block, and calls 0x1414fdda0.",
+   "origin": "Ghidra 12.2 decompile target allocate_object (0x14138b180); regenerate with tools/rev/ghidra_targets.tsv",
+   "code": "  uStack_a0 = param_5;\n  uStack_98 = param_7;\n  uStack_90 = param_8;\n  uStack_c0 = param_1;\n  lStack_b8 = param_3;\n  uStack_b0 = param_4;\n  FUN_1414fdda0(auStack_c8);\n  if (lStack_88 != 0) {\n    plVar1 = alStack_78;\n    if (plStack_60 != (longlong *)0x0) {\n      plVar1 = plStack_60;\n    }\n    (**(code **)(*plVar1 + 0x10))();\n  }\n  FUN_1467ca450(uStack_48 ^ (ulonglong)auStack_e8);\n  return;"
+  },
+  {
+   "id": "static_construct_lookup_callback",
+   "anchor_id": "uobject_lifetime_allocation",
+   "target_key": "static_construct_object",
+   "function": "0x1414fdda0",
+   "description": "Construction helper 0x1414fdda0 calls lookup 0x1414fd450 and invokes class callback at +0xb0.",
+   "origin": "Ghidra 12.2 decompile target static_construct_object (0x1414fdda0); regenerate with tools/rev/ghidra_targets.tsv",
+   "code": "  acStack_2b8[0] = '\\0';\n  uStack_2d8 = (int)lVar4;\n  uVar6 = FUN_1414fd450(lVar8,lVar2,param_1[2],uVar1);\n  if (acStack_2b8[0] == '\\0') {\n    pcVar3 = *(code **)(lVar8 + 0xb0);\n    uVar6 = FUN_1414e9420(auStack_298,uVar6,param_1);\n    (*pcVar3)(uVar6);\n    FUN_1414e9ed0(auStack_298);\n  }\n  if (iStack_2b4 == 1) {\n    lVar8 = func_0x0001414137e0();\n    (**(code **)(**(longlong **)(lVar8 + 0x10) + 0x10))();\n    LOCK();\n    *(int *)(lVar8 + 4) = *(int *)(lVar8 + 4) + -1;\n    UNLOCK();"
+  },
+  {
+   "id": "staticfind_wrapper_body",
+   "anchor_id": "static_find_object",
+   "target_key": "fn_anon_staticfind",
+   "function": "0x141500380",
+   "description": "StaticFindObjectFast wrapper checks serializing/GC guards, obtains context via 0x141474ff0 and 0x1414f2380, then calls 0x1415004e0.",
+   "origin": "Ghidra 12.2 decompile target fn_anon_staticfind (0x141500380); regenerate with tools/rev/ghidra_targets.tsv",
+   "code": "void FUN_141500380(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined4 param_4,\n                  undefined4 param_5,uint param_6)\n\n{\n  undefined8 uVar1;\n  char cVar2;\n  uint uVar3;\n  \n  cVar2 = FUN_1414cd5b0(0);\n  if (cVar2 != '\\0') {\n    FUN_14125b430(&UNK_1469c6180,0x217,&UNK_1469c6130);\n  }\n  cVar2 = func_0x000141419860();\n  if (cVar2 != '\\0') {\n    FUN_14125b430(&UNK_1469c6180,0x218,&UNK_1469c61e0);\n  }\n  uVar3 = FUN_141474ff0();\n  uVar1 = FUN_1414f2380();\n  FUN_1415004e0(uVar1,param_1,param_2,param_3,param_4,param_5,uVar3 | param_6);\n  return;\n}\n"
+  },
+  {
+   "id": "staticfind_impl_bucket_probe",
+   "anchor_id": "static_find_object",
+   "target_key": "staticfind_impl",
+   "function": "0x1415004e0",
+   "description": "StaticFindObjectFastInternal walks hash buckets (entries stride 0x20), then resolves objects through GUObjectArray.",
+   "origin": "Ghidra 12.2 decompile target staticfind_impl (0x1415004e0); regenerate with tools/rev/ghidra_targets.tsv",
+   "code": "      lVar9 = 0;\n    }\n    if (*(int *)(param_1 + 0x30) != *(int *)(param_1 + 0x5c)) {\n      lVar7 = *(longlong *)(param_1 + 0x68);\n      if (*(longlong *)(param_1 + 0x68) == 0) {\n        lVar7 = param_1 + 0x60;\n      }\n      iVar10 = *(int *)(lVar7 + (ulonglong)(*(int *)(param_1 + 0x70) - 1U & uVar6) * 4);\n      if (iVar10 != -1) {\n        lVar7 = *(longlong *)(param_1 + 0x28);\n        do {\n          if (*(uint *)((longlong)iVar10 * 0x20 + lVar7) == uVar6) {\n            if (((iVar10 != -1) && (lVar7 = (longlong)iVar10 * 0x20 + lVar7, lVar7 != 0)) &&\n               (plVar1 = (longlong *)(lVar7 + 8), plVar1 != (longlong *)0x0)) {\n              lVar2 = *(longlong *)(lVar7 + 0x10);\n              bStack_c8 = param_5 & 1;\n              lVar8 = *plVar1;\n              if ((lVar2 == 0) || (lVar8 != 0)) {\n                uStack_c0 = 0x14891bda8;\n                uStack_b8 = 0x4891bda8;\n                uStack_b4 = 1;\n                if (lVar2 != 0) goto code_r0x000141500830;\ncode_r0x00014150085f:\n                bVar16 = false;\n                bVar4 = false;\n                if ((lVar8 != 0) || (lVar2 != 0)) goto code_r0x00014150083b;\n                bVar4 = true;\n              }\n              else {"
+  },
+  {
+   "id": "class_reg_wrapper_call",
+   "anchor_id": "class_registration_umg",
+   "target_key": "class_coreuobject_reg",
+   "function": "0x1413ec640",
+   "description": "0x1413ec640 is a direct wrapper around class registration implementation 0x1413e1240.",
+   "origin": "Ghidra 12.2 decompile target class_coreuobject_reg (0x1413ec640); regenerate with tools/rev/ghidra_targets.tsv",
+   "code": "void FUN_1413ec640(void)\n\n{\n  FUN_1413e1240();\n  return;\n}\n"
+  },
+  {
+   "id": "class_reg_impl_alloc",
+   "anchor_id": "class_registration_umg",
+   "target_key": "class_reg_impl",
+   "function": "0x1413e1240",
+   "description": "Class registration allocates 0x210 bytes, installs UClass vtable 0x14698e8f8, initializes fields, and invokes callbacks.",
+   "origin": "Ghidra 12.2 decompile target class_reg_impl (0x1413e1240); regenerate with tools/rev/ghidra_targets.tsv",
+   "code": "  \n  plVar1 = (longlong *)FUN_1414c6910(0x14891b624,0x210,8,1,0);\n  FUN_141304720(auStackX_18,param_2);\n  FUN_1413e4a30(plVar1,0,param_5,param_6,199);\n  *plVar1 = (longlong)&UNK_14698e8f8;\n  plVar1[0x16] = param_10;\n  plVar1[0x17] = param_11;\n  plVar1[0x18] = *param_12;\n  *(uint *)(plVar1 + 0x1b) = param_7 | 0x80;\n  plVar1[0x1c] = param_8;\n  plVar1[0x19] = 0;\n  plVar1[0x1a] = 0;\n  plVar1[0x1d] = 0;\n  FUN_141304720(plVar1 + 0x1e,param_9);\n  plVar1[0x1f] = 0;\n  plVar1[0x20] = 0;\n  plVar1[0x21] = 0;\n  plVar1[0x22] = 0;\n  plVar1[0x23] = 0;\n  plVar1[0x25] = 0;\n  plVar1[0x26] = 0;\n  plVar1[0x27] = 0;\n  plVar1[0x2a] = 0;\n  plVar1[0x24] = 0;\n  *(undefined4 *)(plVar1 + 0x2b) = 0;\n  *(undefined4 *)((longlong)plVar1 + 0x15c) = 0x80;\n  *(undefined4 *)(plVar1 + 0x2c) = 0xffffffff;\n  *(undefined4 *)((longlong)plVar1 + 0x164) = 0;\n  plVar1[0x2e] = 0;\n  *(undefined4 *)(plVar1 + 0x2f) = 0;\n  plVar1[0x30] = 0;\n  plVar1[0x31] = 0;\n  plVar1[0x32] = 0;\n  plVar1[0x33] = 0;\n  plVar1[0x36] = 0;\n  *(undefined4 *)(plVar1 + 0x37) = 0;\n  *(undefined4 *)((longlong)plVar1 + 0x1bc) = 0x80;"
+  },
+  {
+   "id": "native_fn_register_body",
+   "anchor_id": "native_function_binding",
+   "target_key": "native_fn_register",
+   "function": "0x1413efeb0",
+   "description": "Native function registration converts an FName via 0x141304350 and appends {FName, fn} to UClass+0x1f8 (+0x200 count, +0x204 capacity).",
+   "origin": "Ghidra 12.2 decompile target native_fn_register (0x1413efeb0); regenerate with tools/rev/ghidra_targets.tsv",
+   "code": "void FUN_1413efeb0(longlong param_1,undefined8 param_2,undefined8 param_3)\n\n{\n  int iVar1;\n  undefined8 *puVar2;\n  undefined8 uStackX_8;\n  \n  FUN_141304350(&uStackX_8);\n  iVar1 = *(int *)(param_1 + 0x200);\n  if (iVar1 == *(int *)(param_1 + 0x204)) {\n    iVar1 = FUN_14113f360(0x810,param_1 + 0x1f8);\n  }\n  *(int *)(param_1 + 0x200) = iVar1 + 1;\n  puVar2 = (undefined8 *)((longlong)iVar1 * 0x10 + *(longlong *)(param_1 + 0x1f8));\n  *puVar2 = uStackX_8;\n  puVar2[1] = param_3;\n  return;\n}"
+  },
+  {
+   "id": "native_fn_binder_body",
+   "anchor_id": "native_function_binding",
+   "target_key": "fn_anon_nativefn_bind",
+   "function": "0x1413eff20",
+   "description": "Table binder 0x1413eff20 iterates 16-byte {ptr,count} lookup rows and appends each {FName,fn} to UClass+0x1f8.",
+   "origin": "Ghidra 12.2 decompile target fn_anon_nativefn_bind (0x1413eff20); regenerate with tools/rev/ghidra_targets.tsv",
+   "code": "  uStack_48 = _DAT_1487eee00 ^ (ulonglong)auStack_1a8;\n  plVar5 = (longlong *)*param_2;\n  plVar6 = plVar5 + (longlong)(int)param_2[1] * 2;\n  if (plVar5 != plVar6) {\n    do {\n      lVar1 = *plVar5;\n      lVar2 = plVar5[1];\n      puStack_68 = (undefined1 *)0x0;\n      if (lVar1 == 0) {\n        puStack_60 = (undefined1 *)0x0;\n        iStack_58 = 0;\n      }\n      else {\n        iVar3 = func_0x0001467d6619(lVar1);\n        iStack_58 = FUN_141196110(0,lVar1,iVar3);\n        uVar8 = iStack_58 + 1;\n        if (uVar8 < 0x81) {\n          if (puStack_68 != (undefined1 *)0x0) {\n            uVar7 = 0;\n            goto code_r0x0001413effd9;\n          }\n        }\n        else {\n          uVar7 = uVar8;\ncode_r0x0001413effd9:"
+  },
+  {
+   "id": "userwidget_init_callback",
+   "anchor_id": "umg_widget_base_classes",
+   "target_key": "userwidget_init_cb",
+   "function": "0x143ddf410",
+   "description": "UUserWidget init callback calls registration stub 0x143dbe0a0 then binds 0x43 native functions from table 0x1473ca430.",
+   "origin": "Ghidra 12.2 decompile target userwidget_init_cb (0x143ddf410); regenerate with tools/rev/ghidra_targets.tsv",
+   "code": "void FUN_143ddf410(void)\n\n{\n  undefined8 uVar1;\n  undefined *puStack_18;\n  undefined4 uStack_10;\n  \n  uVar1 = FUN_143dbe0a0(0);\n  puStack_18 = &UNK_1473ca430;\n  uStack_10 = 0x43;\n  FUN_1413eff20(uVar1,&puStack_18);\n  return;\n}"
+  }
+ ]
+}

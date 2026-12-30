@@ -1,0 +1,58 @@
+entry	PE entry point (stub)	0x1467cb628
+crt_main	CRT main (calls WinMain)	0x1467cb4b4
+winmain	WinMain wrapper	0x14446c5c0
+guardedmain	GuardedMain candidate	0x144464d10
+engine_preinit_pre	FEngineLoop::PreInitPreStartupScreen candidate	0x1444679b0
+engine_preinit_post	FEngineLoop::PreInitPostStartupScreen candidate	0x144465c70
+engine_init	FEngineLoop::Init	0x144463a20
+engine_tick_a	FEngineLoop::Tick chunk A	0x14446b0a0
+engine_tick_b	FEngineLoop::Tick chunk B	0x14446b0d1
+engine_exit	Engine exit candidate	0x144462f70
+fn_anon_staticfind	StaticFindObjectFast candidate	0x141500380
+fn_anon_unrealnames_a	FName ctor candidate A (UnrealNames.cpp)	0x1413027a0
+fn_anon_unrealnames_b	FName ctor candidate B (UnrealNames.cpp)	0x141302940
+fn_anon_namepool_init	Hardcoded names init (UnrealNames.cpp)	0x141304920
+fn_anon_fnpool_add	FNamePool add/find candidate	0x1411bd530
+class_coreuobject_reg	UClass registration helper	0x1413ec640
+fn_anon_nativefn_bind	FNativeFunctionLookup binder	0x1413eff20
+class_userwidget_reg	UUserWidget class registration stub	0x143dbe0a0
+class_widget_reg	UWidget class registration stub	0x143d5b4c0
+class_panelwidget_reg	UPanelWidget class registration stub	0x143d62ad0
+class_widgettree_reg	UWidgetTree class registration stub	0x143dba210
+class_wbgenclass_reg	UWidgetBlueprintGeneratedClass class registration stub	0x143dbb8f0
+class_canvaspanelslot_reg	UCanvasPanelSlot class registration stub	0x143ce0180
+userwidget_init_cb	UUserWidget class init callback	0x143ddf410
+widgetbp_lib_reg	UWidgetBlueprintLibrary class registration stub	0x143dbb0a0
+fn_anon_uobject_wstr	Function referencing wide UObject string	0x1414ac0d5
+process_event	UObject::ProcessEvent candidate	0x1414cf160
+fframe_ctor	FFrame constructor (vtable 0x1414c5e50)	0x1414c3280
+vm_func_a	GNatives VM function 0x1414c0670	0x1414c0670
+vm_func_b	GNatives VM function 0x1414c2510	0x1414c2510
+vm_handler_0x70	GNatives opcode 0x70 handler	0x1414d7dd0
+vm_handler_c7010	GNatives handler 0x1414c7010	0x1414c7010
+vm_func_c7a80	VM function calling GNatives	0x1414c7a80
+vm_context_handler	Accessed None context handler	0x1414cead0
+vm_cf680	GNatives handler 0x1414cf680	0x1414cf680
+vm_d4450	GNatives handler 0x1414d4450	0x1414d4450
+staticfind_impl	StaticFindObjectFastInternal call from StaticFindObjectFast	0x1415004e0
+class_reg_impl	Class registration impl (0x1413e1240)	0x1413e1240
+gc_check_a	Check called by StaticFindObjectFast (serializing?)	0x1414cd5b0
+gc_check_b	Check called by StaticFindObjectFast (GC?)	0x141419860
+engine_loop	Engine loop driver (calls FEngineLoop::Tick)	0x1444636c0
+guarded_main_impl	GuardedMain impl candidate	0x1444639e0
+static_find_obj	StaticFindObject candidate caller of impl	0x1414f7700
+garbage_collect	Function referencing GarbageCollect string	0x1414ad455
+uobject_string_fn	Function referencing wide UObject string	0x1414ac0d5
+static_find_object_impl2	StaticFindObject caller 0x1414f0a90	0x1414f0a90
+ufunction_invoke	UFunction::Invoke candidate (called by ProcessEvent @0x1414cf49b)	0x1413ee620
+uobject_dtor	UObject vtable slot 0 (deleting destructor)	0x1413912e0
+native_fn_register	Native function registration helper called by exec thunks	0x1413efeb0
+allocate_object	Allocation helper called by FEngineLoop::Init (0x144463b7d?)	0x14138b180
+natives_default_handler	GNatives default handler (all uninitialized slots)	0x1414bfa10
+uobject_array_getter	Helper returning object array? called by StaticFindObjectFast @0x1415003f4	0x1414f2380
+exec_context	GNatives EX_Context / EX_Context_FailSilent shared handler	0x1414cead0
+uobject_vtable_dtor_check	UObject vtable setter? 0x1413897c0	0x1413897c0
+static_construct_object	StaticConstructObject_Internal candidate (called by NewObject 0x14138b180)	0x1414fdda0
+fnpool_lookup_insert	FNamePool find/insert (called for hardcoded names incl ExecuteUbergraph)	0x141312450
+newobject_assert	NewObject empty-name assert helper	0x1414ec840
+find_object_for_engine	Helper called before NewObject GEngine in FEngineLoop::Init	0x141500b40

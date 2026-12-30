@@ -1,0 +1,31 @@
+{
+  "schema": "dgps4.p37-tool-pins.v1",
+  "note": "Pinned reverse-engineering toolchain for task p37 (UE5.8 runtime/reflection anchors). Tools live outside git in the fleet cache; original binaries are never committed.",
+  "python": {
+    "version": "3.12.10"
+  },
+  "pip_packages": {
+    "capstone": "5.0.7",
+    "pefile": "2024.8.26"
+  },
+  "downloads": [
+    {
+      "name": "Eclipse Temurin JDK 25.0.5.1+2 (x64 Windows)",
+      "file": "OpenJDK25U-jdk_x64_windows_hotspot_25.0.5.1_2.zip",
+      "version": "25.0.5.1+2",
+      "size": 141295462,
+      "sha256": "849d380ab0a64d9098e7d3a2de28beb73841c3b255c8284f019ccd8748c5eb5b",
+      "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_x64_windows_hotspot_25.0.5.1_2.zip",
+      "extract_dir": "jdk-25.0.5.1+2"
+    },
+    {
+      "name": "Ghidra 12.2 PUBLIC 20261016",
+      "file": "ghidra_12.2_PUBLIC_20261016.zip",
+      "version": "12.2 PUBLIC 20261016",
+      "size": 569712708,
+      "sha256": "2c2cd776db3c1f6a097ba418922378ac3649cadd5e844a6f5f088ae628a7be67",
+      "url": "https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_12.2_build/ghidra_12.2_PUBLIC_20261016.zip",
+      "extract_dir": "ghidra_12.2_PUBLIC"
+    }
+  ]
+}
