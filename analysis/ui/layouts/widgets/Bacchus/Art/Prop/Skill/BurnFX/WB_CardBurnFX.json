@@ -1,0 +1,208 @@
+{
+  "schema": "dgps4.ui_widget_layout/1",
+  "package": "/Game/Bacchus/Art/Prop/Skill/BurnFX/WB_CardBurnFX",
+  "file": "Bacchus/Art/Prop/Skill/BurnFX/WB_CardBurnFX.uasset",
+  "asset_name": "WB_CardBurnFX",
+  "counts": {
+    "exports": 8,
+    "widgets": 3,
+    "widgets_reachable": 3,
+    "slot_exports": 2,
+    "widget_slots": 2,
+    "texts": 0,
+    "animations": 0,
+    "asset_refs": 2,
+    "unresolved_refs": 0,
+    "issues": 0
+  },
+  "class_hierarchy": [
+    "WB_CardBurnFX_C",
+    "UserWidget",
+    "Widget",
+    "Visual",
+    "Object"
+  ],
+  "widget_blueprint": {
+    "class_export": "WB_CardBurnFX_C",
+    "class_export_index": 6,
+    "parent_class": "UserWidget",
+    "class_hierarchy": [
+      "WB_CardBurnFX_C",
+      "UserWidget",
+      "Widget",
+      "Visual",
+      "Object"
+    ],
+    "widget_tree_export": "WidgetTree",
+    "widget_tree_export_index": 7,
+    "root_widget_export": "Overlay_0",
+    "animation_names": [],
+    "dynamic_binding_objects": [],
+    "cooked_property_guids": {},
+    "default_class_object_export": "Default__WB_CardBurnFX_C",
+    "default_class_object_export_index": 5,
+    "defaults": {
+      "bHasScriptImplementedTick": false,
+      "bHasScriptImplementedPaint": false,
+      "Visibility": "ESlateVisibility::HitTestInvisible"
+    },
+    "extra_properties": {
+      "bCanCallInitializedWithoutPlayerContext": true
+    }
+  },
+  "root_widget": "Overlay_0",
+  "widgets": [
+    {
+      "path": "Overlay_0",
+      "name": "Overlay_0",
+      "export_index": 2,
+      "class": "Overlay",
+      "class_hierarchy": [
+        "Overlay",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": null,
+      "depth": 0,
+      "reachable_from_root": true,
+      "slot": null,
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::HitTestInvisible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [
+        "Overlay_0/FireField",
+        "Overlay_0/BurnFX"
+      ],
+      "children_count": 2
+    },
+    {
+      "path": "Overlay_0/FireField",
+      "name": "FireField",
+      "export_index": 0,
+      "class": "Image",
+      "class_hierarchy": [
+        "Image",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Overlay_0",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "OverlaySlot_1",
+        "export_index": 4,
+        "class": "OverlaySlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::HitTestInvisible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Brush": {
+          "ImageSize": {
+            "x": 337.5,
+            "y": 560.0
+          },
+          "ResourceObject": {
+            "name": "M_UI_BurnFireField",
+            "class": "Material",
+            "path": "/Game/Bacchus/Art/Prop/Skill/BurnFX/M_UI_BurnFireField.M_UI_BurnFireField",
+            "kind": "import"
+          }
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Overlay_0/BurnFX",
+      "name": "BurnFX",
+      "export_index": 1,
+      "class": "NiagaraUIWidget",
+      "class_hierarchy": [
+        "NiagaraUIWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Overlay_0",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "OverlaySlot_0",
+        "export_index": 3,
+        "class": "OverlaySlot",
+        "order": 1,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::HitTestInvisible",
+      "render_opacity": 1.0,
+      "properties": {
+        "DesiredWidgetSize": {
+          "x": 300.0,
+          "y": 520.0
+        },
+        "WorldToScreenPlane": "ENiagaraUIScreenPlane::XZ",
+        "NiagaraSystem": {
+          "name": "NS_CardBurnFX",
+          "class": "NiagaraSystem",
+          "path": "/Game/Bacchus/Art/Prop/Skill/BurnFX/NS_CardBurnFX.NS_CardBurnFX",
+          "kind": "import"
+        }
+      },
+      "children": [],
+      "children_count": 0
+    }
+  ],
+  "orphan_widget_paths": [],
+  "texts": [],
+  "animations": [],
+  "asset_refs": [
+    {
+      "name": "M_UI_BurnFireField",
+      "class": "Material",
+      "path": "/Game/Bacchus/Art/Prop/Skill/BurnFX/M_UI_BurnFireField.M_UI_BurnFireField",
+      "kind": "object_ref",
+      "referenced_by": [
+        "widget:Overlay_0/FireField.Brush.ResourceObject"
+      ]
+    },
+    {
+      "name": "NS_CardBurnFX",
+      "class": "NiagaraSystem",
+      "path": "/Game/Bacchus/Art/Prop/Skill/BurnFX/NS_CardBurnFX.NS_CardBurnFX",
+      "kind": "object_ref",
+      "referenced_by": [
+        "widget:Overlay_0/BurnFX.NiagaraSystem"
+      ]
+    }
+  ],
+  "unresolved_refs": [],
+  "issues": [],
+  "screens": {
+    "primary": "fx_misc",
+    "groups": [
+      "fx_misc"
+    ]
+  }
+}
