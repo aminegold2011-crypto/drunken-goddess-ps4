@@ -1,0 +1,439 @@
+{
+  "schema": "tam02-slice-manifest-v1",
+  "task": "tam02",
+  "agent": 25,
+  "role": "helper",
+  "helper_branch": "agent-25/help-tam02",
+  "slice_scope": {
+    "delivered": [
+      "StartManager.cs",
+      "SensitivesManager.cs",
+      "SMBarController.cs",
+      "PCPowerToggle.cs",
+      "UISlideController.cs",
+      "ButtonLabelDim.cs",
+      "SMChoiceIcon.cs",
+      "UIText.cs",
+      "MassageProgress.cs"
+    ],
+    "note": "Agent-25 helper slice: 9 Assembly-CSharp scripts disjoint from agent-37 dropped set (LanguageSettings, ProfileManager, MassageStateManager, PointerOver, PointerOver2, MSGInfoController, VibrationAnimation, TargetGroupFader, GambleRoulette) and from owner/other helper claims. All 9 verified 0 Roslyn errors and 0 recovery markers.",
+    "unresolved_in_my_slice": []
+  },
+  "baseline": {
+    "description": "NEW IL-recovery export from GitHub Actions run 52768422933 (Cpp2IL 1.0.11 + ILSpy 11.3), superseding old run 52746669712.",
+    "run_id": 52768422933,
+    "artifacts": {
+      "taming-unity-export": 18249570915,
+      "taming-scripts": 18248389564
+    },
+    "inner_export_zip": {
+      "bytes": 268010617,
+      "sha256": "b9872116f046af6109ef0050efe868809b188ffdb80b52baeef04c53f0797a02"
+    },
+    "scripts_root": "Assets/Scripts/Assembly-CSharp",
+    "raw_source_count": 388,
+    "recovered_assembly": {
+      "path": "AuxiliaryFiles/GameAssemblies/Assembly-CSharp.dll",
+      "bytes": 3724800,
+      "sha256": "2b28d3016b0c2fdfa91c6be8b4d6a93bd07c0222724f1fc929c0a7995c6c3f8d"
+    },
+    "il_dump_tool": "C:\\taming-tools\\ilspycmd\\ilspycmd.cmd 11.3.0.10298 -il -t <Type> (outputs local under C:\\taming-work\\il, not committed)",
+    "baseline_tree": "C:\\taming-work\\base = 388 raw scripts + 4 pre-existing temp declaration fixes in unrelated files; sha256 of all 9 slice files equals raw new-export scripts (matches_new_export_raw=true).",
+    "baseline_compile_total": {
+      "errors": 18376,
+      "files_with_errors": 299,
+      "sources": 388
+    }
+  },
+  "harness": {
+    "compiler": "dotnet SDK csc.dll (Roslyn) driven by C:\\taming-tools\\compile_real.py",
+    "csc_flags": "-langversion:9.0 -unsafe+ -nostdlib+ -target:library -nowarn:1701,1702 -warn:0 -nologo",
+    "refs": "C:\\taming-tools\\unity-data (198 Unity 6000.0.85f1 managed reference DLLs) + C:\\taming\\scripts-new\\inner\\Assets\\Plugins\\*.dll (25) + compiled C:\\taming-tools\\firstpass\\Assembly-CSharp-firstpass.dll",
+    "commands": [
+      "python C:\\taming-tools\\compile_real.py C:\\taming-work\\base --out C:\\taming-work\\out\\base --quiet",
+      "python C:\\taming-tools\\compile_real.py C:\\taming-work\\fixed --out C:\\taming-work\\out\\fixed --quiet",
+      "python C:\\taming-tools\\file_errors.py <file>..."
+    ],
+    "note": "Library emit is blocked by pre-existing errors in other files outside this slice; the meaningful signal is per-file diagnostics in out/fixed/errors.json."
+  },
+  "files": [
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/StartManager.cs",
+      "override_path_in_slice": "taming/overrides/Assets/Scripts/Assembly-CSharp/StartManager.cs",
+      "action": "replace",
+      "status": "repaired_verified",
+      "errors_before": 3,
+      "error_codes_before": {
+        "CS0104": 3
+      },
+      "errors_after": 0,
+      "raw_baseline": {
+        "bytes": 3802,
+        "sha256": "70ee8d010dd58d75b3d01f4f0916f7e299bfea2f3e02e21836e4a05c2925656c",
+        "matches_new_export_raw": true,
+        "markers": {
+          "il_markers": 12,
+          "note_decompiler_issue": 1,
+          "unmanaged_memory_load": 1
+        }
+      },
+      "override": {
+        "bytes": 2292,
+        "sha256": "6f665ae715b4f34b4dca3513cb1236647d65dfe48a29884993846e60d16682bb",
+        "markers": {},
+        "lines": 95
+      },
+      "methods_reconstructed": [
+        "Start",
+        "SetActiveByLanguage"
+      ],
+      "source_basis": "IL (StartManager.il): PlayerPrefs.GetInt(\"Language\", 0); logo/menu SetActive for ids 0..4 (jp=0,en=1,kr=2,tw=3,cn=4); sliders from PlayerPrefs.GetFloat(\"BGM\"/\"SE\"/\"Voice\", 0.5f); bgAnimation.AnimationState SetAnimation(0,\"start\",false), AddAnimation(0,\"start2\",false,0f), AddAnimation(0,\"start3\",true,0f). SetActiveByLanguage signature (language,jp,en,kr,tw,cn) with 5 SetActive calls.",
+      "hypotheses_or_uncertainty": "Language constant names and exact param mapping of SetActiveByLanguage inferred from method signature + 5 SetActive calls (no call site found in Start IL; Start sets the 10 objects inline). Cpp2IL NoteDecompilerIssue \"Method ends with non empty stack\" in Start only affects the final branch merge. No behavioral hypothesis beyond naming.",
+      "confidence": "high"
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/SensitivesManager.cs",
+      "override_path_in_slice": "taming/overrides/Assets/Scripts/Assembly-CSharp/SensitivesManager.cs",
+      "action": "replace",
+      "status": "repaired_verified",
+      "errors_before": 7,
+      "error_codes_before": {
+        "CS0030": 7
+      },
+      "errors_after": 0,
+      "raw_baseline": {
+        "bytes": 3847,
+        "sha256": "13d17ba38183bab080fcba74ee230c49c6e6ce65615c77158795bf460917cd6e",
+        "matches_new_export_raw": true,
+        "markers": {
+          "il_markers": 11,
+          "note_decompiler_issue": 8
+        }
+      },
+      "override": {
+        "bytes": 1390,
+        "sha256": "993f7fa339e80c0e5cfa5f4d1edd468be8d82b4c2fe112db06532fd60cfb5f3d",
+        "markers": {},
+        "lines": 61
+      },
+      "methods_reconstructed": [
+        "UpdateSensitive"
+      ],
+      "source_basis": "IL: language objects active by PlayerPrefs.GetInt(\"Language\",1) ids 0..4; 8 Text updates use format string \"{0}%\" (ldstr \"{0}%\" x8) reading PlayerData boobsS, nipplesS, pussyS, clitorisS, buttS, analS, s and m = 100f - s (ldc.r4 100, sub).",
+      "hypotheses_or_uncertainty": "Numeric formatting uses default float ToString via string interpolation; Cpp2IL lost the boxed value calls (\"Unknown call target operand: il2cpp_value_box\"), so culture/provider details are not observable.",
+      "confidence": "high"
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/SMBarController.cs",
+      "override_path_in_slice": "taming/overrides/Assets/Scripts/Assembly-CSharp/SMBarController.cs",
+      "action": "replace",
+      "status": "repaired_verified",
+      "errors_before": 4,
+      "error_codes_before": {
+        "CS0019": 1,
+        "CS0030": 3
+      },
+      "errors_after": 0,
+      "raw_baseline": {
+        "bytes": 8961,
+        "sha256": "0cba5badf262e619806c69810b988ef2d5baf43d0e0b47c61c600977530cd476",
+        "matches_new_export_raw": true,
+        "markers": {
+          "il_markers": 14,
+          "note_decompiler_issue": 9
+        }
+      },
+      "override": {
+        "bytes": 5174,
+        "sha256": "26a839607b2a3457080d103745a8913cd1adebc6fbdeae280f3d8f83f04dbdc9",
+        "markers": {},
+        "lines": 232
+      },
+      "methods_reconstructed": [
+        "Start",
+        "ShowOnly",
+        "SetGroup",
+        "RefreshGauges",
+        "SelectPath"
+      ],
+      "source_basis": "IL: Start selects sBarGroup if smChoice==1, mBarGroup if ==2 else smBarGroup -> ShowOnly + RefreshGauges; ShowOnly/SetGroup set alpha/SetActive/interactable/blocksRaycasts; RefreshGauges clamps s/20,m/20 and s/100,m/100 to 0..1, sets fillAmounts, TMP texts \"{0:0.#}/{1}\" with 20 and 100, SetClickable(smChoice==0 && s>=20), tutorial ShowIfNotSeen when smChoice==0; SelectPath returns if smChoice!=0, sets smChoice=isS?1:2 and currentChapter=2, disables icons, reveals chosen bar, DOTween fade of smBarGroup + chapterTitle.Group, DemoShowcase branch Play(isS, showChapter:true) after demoShowcaseDelay else pauseBeforeFadeIn then fade in chosen bar/chapter title and enable interaction.",
+      "hypotheses_or_uncertainty": "SelectPath body contains Cpp2IL \"Not implemented instruction: sbb eax,eax\" and value-box placeholders, so exact tween sequence joins/callbacks and easing are inferred from call order/branch structure (fadeDuration=0.6, pauseBeforeFadeIn=0.5, demoShowcaseDelay=1.2 from raw fields). RefreshGauges formatting/clamp reconstruction matches observed ldc.r4 0/1/20/100 and format string. No DOTween easing calls are present in IL, so default ease is used.",
+      "confidence": "medium-high"
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/PCPowerToggle.cs",
+      "override_path_in_slice": "taming/overrides/Assets/Scripts/Assembly-CSharp/PCPowerToggle.cs",
+      "action": "replace",
+      "status": "repaired_verified",
+      "errors_before": 6,
+      "error_codes_before": {
+        "CS0030": 4,
+        "CS0122": 2
+      },
+      "errors_after": 0,
+      "raw_baseline": {
+        "bytes": 5400,
+        "sha256": "f3038a31ff0accff98ff4c55d63b892a3239c7dec6e07071facb7144077d5a83",
+        "matches_new_export_raw": true,
+        "markers": {
+          "il_markers": 8,
+          "note_decompiler_issue": 4,
+          "unmanaged_memory_load": 2,
+          "method_not_found": 2
+        }
+      },
+      "override": {
+        "bytes": 1507,
+        "sha256": "b8b96dfb281a35cb6ce0cfc724dbc9d8f247adfa237391f27f8b52560591f3d3",
+        "markers": {},
+        "lines": 56
+      },
+      "methods_reconstructed": [
+        "PowerOn",
+        "PlayPowerOnNextFrame",
+        "PowerOff"
+      ],
+      "source_basis": "IL: PowerOn -> transform.DOKill(false), StopAllCoroutines, SetActive(true), localScale=(MinScale=0.05,0.05,1), StartCoroutine(PlayPowerOnNextFrame); coroutine yields null then DOTween.Sequence DOScaleX(1,lineDuration).SetEase(OutQuad), DOScaleY(1,expandDuration).SetEase(OutBack), SetTarget(transform); PowerOff branches on activeInHierarchy: DOKill, StopAllCoroutines, Sequence DOScaleY(0.05,expandDuration).SetEase(InCubic), DOScaleX(0.05,lineDuration).SetEase(InQuad), OnComplete reset scale + SetActive(false); else DOKill, reset scale, SetActive(false). Ease enum names confirmed against DOTween.dll (ilspycmd -il -t DG.Tweening.Ease).",
+      "hypotheses_or_uncertainty": "Cpp2IL \"Unmanaged memory load\"/\"Method not found\" notes replaced vector constants with uninitialized locals; reconstructed transform targets and MinScale vector from MinScale const and surrounding calls. OnComplete lambda body reconstructed from call order (SetActive(false) + scale reset).",
+      "confidence": "medium-high"
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/UISlideController.cs",
+      "override_path_in_slice": "taming/overrides/Assets/Scripts/Assembly-CSharp/UISlideController.cs",
+      "action": "replace",
+      "status": "repaired_verified",
+      "errors_before": 7,
+      "error_codes_before": {
+        "CS0030": 4,
+        "CS0122": 3
+      },
+      "errors_after": 0,
+      "raw_baseline": {
+        "bytes": 6538,
+        "sha256": "39673c23bcacab9379af6276a35f0b722db27bd572ee02988d21bd28d27a1469",
+        "matches_new_export_raw": true,
+        "markers": {
+          "il_markers": 7,
+          "note_decompiler_issue": 9,
+          "unmanaged_memory_load": 7,
+          "method_not_found": 2
+        }
+      },
+      "override": {
+        "bytes": 1232,
+        "sha256": "051d98d458d03f884b9145bd7869016eae9d92c93fab5bbd0d26805e6951c2f0",
+        "markers": {},
+        "lines": 54
+      },
+      "methods_reconstructed": [
+        "MoveLeft",
+        "MoveRight",
+        "MoveUIObjects"
+      ],
+      "source_basis": "IL: MoveLeft/MoveRight guard !isMoving, create MoveUIObjects state machine with direction = Vector3 * moveDistance; MoveNext sets isMoving=true, reads uiObject1/2.anchoredPosition into Vector3 starts/targets, loop while elapsed < moveDuration accumulating Time.deltaTime and writing anchoredPosition each frame, snaps targets after loop, clears isMoving.",
+      "hypotheses_or_uncertainty": "Direction axis/sign is LOST in Cpp2IL IL: both methods emit NoteDecompilerIssue \"Unmanaged memory load: Il2CppStaticFields<UnityEngine.Vector3>+44/+38\" then ldc.i4.0 conv.r4, so the actual Vector3 operator is unrecoverable from IL. Reconstructed literally as MoveLeft -> Vector3.left*moveDistance and MoveRight -> Vector3.right*moveDistance. Interpolation reconstructed as Vector3.Lerp(start, start+direction, elapsed/moveDuration) with implicit Vector2<->Vector3 conversions; IL confirms 2 anchoredPosition setters in loop + 2 after loop and a single float t division, but the vector add/lerp opcodes were mangled.",
+      "confidence": "medium"
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/ButtonLabelDim.cs",
+      "override_path_in_slice": "taming/overrides/Assets/Scripts/Assembly-CSharp/ButtonLabelDim.cs",
+      "action": "replace",
+      "status": "repaired_verified",
+      "errors_before": 12,
+      "error_codes_before": {
+        "CS0019": 1,
+        "CS0023": 1,
+        "CS0030": 5,
+        "CS0037": 1,
+        "CS0117": 1,
+        "CS0266": 1,
+        "CS0716": 2
+      },
+      "errors_after": 0,
+      "raw_baseline": {
+        "bytes": 4062,
+        "sha256": "751de0571f2c8f1a52472a760ba895e2924d5703faf6227d368d9bc2c8ed9ef4",
+        "matches_new_export_raw": true,
+        "markers": {
+          "il_markers": 16,
+          "note_decompiler_issue": 3,
+          "method_not_found": 1
+        }
+      },
+      "override": {
+        "bytes": 1381,
+        "sha256": "fa47e40bea7df4bcbb76262df636fb35656d87741b25e839ecec107c9b385615",
+        "markers": {},
+        "lines": 61
+      },
+      "methods_reconstructed": [
+        "Awake",
+        "LateUpdate",
+        "AddTo"
+      ],
+      "source_basis": "IL: Awake button=GetComponent<Button>(); LateUpdate flag=button.IsInteractable(), early return when Nullable<bool> shownInteractable == flag, GetComponentsInChildren<Text>(true), for each text if !labels.Exists(l => l.Item1 == text) labels.Add((text, text.color.a)); AddTo(Button) checks button!=null && button.GetComponent<ButtonLabelDim>()==null then AddComponent<ButtonLabelDim>(). disabledAlpha default 0.4f + Tooltip/Range from raw.",
+      "hypotheses_or_uncertainty": "Apply loop after building labels is gutted in IL (IL_0239..0247 replaced by NoteDecompilerIssue \"Indirect call\" with lost body). Reconstructed from Tooltip (\"Text alpha multiplier while the button is locked\"), IL null check and flag branch as: skip null text; color = text.color; color.a = flag ? alpha : alpha * disabledAlpha; text.color = color. Exact fixed-alpha vs multiply formula and whether editability also gates color are hypotheses.",
+      "confidence": "medium"
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/SMChoiceIcon.cs",
+      "override_path_in_slice": "taming/overrides/Assets/Scripts/Assembly-CSharp/SMChoiceIcon.cs",
+      "action": "replace",
+      "status": "repaired_verified",
+      "errors_before": 12,
+      "error_codes_before": {
+        "CS0019": 1,
+        "CS0030": 10,
+        "CS0117": 1
+      },
+      "errors_after": 0,
+      "raw_baseline": {
+        "bytes": 4083,
+        "sha256": "07aaceb830616456c456cf4569665aa3a0d657926a524963151fd015e1bf7b71",
+        "matches_new_export_raw": true,
+        "markers": {
+          "il_markers": 12,
+          "note_decompiler_issue": 5,
+          "unmanaged_memory_load": 2,
+          "method_not_found": 3
+        }
+      },
+      "override": {
+        "bytes": 1865,
+        "sha256": "413541b460c2a3e46098cbb84d17395d2dab5ca7ed8b654e8bbdfd0dcc01ff36",
+        "markers": {},
+        "lines": 95
+      },
+      "methods_reconstructed": [
+        "Awake",
+        "SetClickable",
+        "Update",
+        "OnPointerEnter",
+        "OnPointerExit",
+        "OnPointerClick"
+      ],
+      "source_basis": "Fields/defaults confirmed from serialized Lobby.unity instances: dimColor (1,1,1,0.4), pulseDimColor (0.7,0.7,0.7,1), pulseSpeed 3, pulseScaleMax 1.08, two instances isSIcon 0/1. IL: Awake GetComponent<Image>/<Button>, rectTransform=(RectTransform)transform, originalScale=localScale, controller=GetComponentInParent<SMBarController>(); SetClickable sets button.interactable and clickable, dims/reset when false; Update returns if !clickable, pulse branch computes Time.unscaledTime*pulseSpeed -> missing call @1803B1560 -> (x+1)*0.5 clamped 0..1 and writes Image.color and RectTransform.localScale; hover branch sets Image.color; OnPointerEnter/Exit toggle isHovering; OnPointerClick calls controller.SelectPath(isSIcon) if clickable.",
+      "hypotheses_or_uncertainty": "Pulse call @1803B1560 reconstructed as Mathf.Sin (sinusoid in [0,1] after (x+1)*0.5; alternative could be another oscillating function, cannot be distinguished from IL). Color.Lerp(dimColor,pulseDimColor,t), hover color=pulseDimColor, scale = originalScale * Mathf.Lerp(1,pulseScaleMax,t), and SetClickable scale reset to originalScale are reconstructed from Cpp2IL-mangled Color*/Vector3* operations (IL shows Color/Vector3 loads+stores at the right sites but lost the operators).",
+      "confidence": "medium"
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/UIText.cs",
+      "override_path_in_slice": "taming/overrides/Assets/Scripts/Assembly-CSharp/UIText.cs",
+      "action": "replace",
+      "status": "repaired_verified",
+      "errors_before": 16,
+      "error_codes_before": {
+        "CS0030": 13,
+        "CS1061": 3
+      },
+      "errors_after": 0,
+      "raw_baseline": {
+        "bytes": 7800,
+        "sha256": "f23f04aa6e7d8aa9e2f06b2b07a138d150652da1e0e2a4231954e8f4b86a2879",
+        "matches_new_export_raw": true,
+        "markers": {
+          "il_markers": 13,
+          "note_decompiler_issue": 18,
+          "unmanaged_memory_load": 18
+        }
+      },
+      "override": {
+        "bytes": 2401,
+        "sha256": "3a5e1ea74dd32c28fee6a3ef1bb99b5b0add6ab89466f4945ce79e8cceacb664",
+        "markers": {},
+        "lines": 124
+      },
+      "methods_reconstructed": [
+        "EnsureLoaded",
+        "Resolve",
+        "Get",
+        "Get",
+        "Has",
+        "Format",
+        "Reload"
+      ],
+      "source_basis": "IL: Resources.Load<TextAsset>(\"Localization/UITexts\"); LanguageManager.ParseCsv; rows from index 1; rows >=6 columns; key=col0.Trim(); 5-language array cols1..5; exact error string \"[UIText] Missing text table: Resources/Localization/UITexts.csv\"; fallback order language (bounds-checked) -> English(1) -> Korean(2) (IL offsets +0x28/+0x30); Replace(\"\\\\n\",\"\\n\"); PlayerPrefs.GetInt(\"Language\",1); empty/null key returns \"\" before table load; Has returns table.ContainsKey; Reload sets table=null.",
+      "hypotheses_or_uncertainty": "Shared lookup factored into private Resolve(key,language) helper (IL duplicates the same body in Get/Get(key,int)/Format; behavior equivalent). Dictionary indexer assignment for duplicate CSV keys keeps the last row. string.Format(format,args) called with exact format string/key fallback. All \"return new NullReferenceException()\" / throw blocks in IL are Cpp2IL null-guard artifacts, not original behavior.",
+      "confidence": "high"
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/MassageProgress.cs",
+      "override_path_in_slice": "taming/overrides/Assets/Scripts/Assembly-CSharp/MassageProgress.cs",
+      "action": "replace",
+      "status": "repaired_verified",
+      "errors_before": 16,
+      "error_codes_before": {
+        "CS0019": 1,
+        "CS0030": 3,
+        "CS0266": 4,
+        "CS1061": 8
+      },
+      "errors_after": 0,
+      "raw_baseline": {
+        "bytes": 5029,
+        "sha256": "4c24ac3f6839e2bd4a969f709c28d7c27fafff8ee7821bba359bdb609d82762f",
+        "matches_new_export_raw": true,
+        "markers": {
+          "il_markers": 10,
+          "note_decompiler_issue": 2,
+          "unmanaged_memory_load": 1,
+          "method_not_found": 1
+        }
+      },
+      "override": {
+        "bytes": 2706,
+        "sha256": "5e33ec8878e6716ec3ae5c92fb3966592e9c4ab00656715e0c58d8fe81918687",
+        "markers": {},
+        "lines": 117
+      },
+      "methods_reconstructed": [
+        "GetLevel",
+        "GetExp",
+        "IsMaxLevel",
+        "GetExpToNext",
+        "AddExp",
+        "SetLevel",
+        "Find",
+        "GetOrCreate"
+      ],
+      "source_basis": "IL: Find scans DataManager.instance.nowPlayer.massageParts for part==part; GetLevel/GetExp null fallbacks 1/0; IsMaxLevel level>=MassageActionTable.GetMaxLevel(part); GetExpToNext returns LevelUpExp[level-1] if level<maxLevel else 0; AddExp clamps actionNumber to 1..ActionExp.Length, adds ActionExp[n-1], loops while level<maxLevel subtracting LevelUpExp[level-1] when exp>=threshold, sets exp=0 when maxLevel reached (incl. already max); SetLevel clamps 1..maxLevel and resets exp=0; GetOrCreate creates MassagePartProgress, assigns part, adds to nowPlayer.massageParts. ActionExp/LevelUpExp arrays carried over verbatim from raw baseline.",
+      "hypotheses_or_uncertainty": "Cpp2IL-inlined List<T> internals (_items/_size/_version/AddWithResize, enumerator pointers) replaced with standard List<T>.Add/foreach; behavior matches the inlined checks seen in IL. MassagePartProgress default level=1/exp=0 from its own raw class initializer.",
+      "confidence": "high"
+    }
+  ],
+  "unresolved": [],
+  "verification": {
+    "baseline_errors": 18376,
+    "baseline_files_with_errors": 299,
+    "baseline_sources": 388,
+    "after_slice_errors": 18293,
+    "after_slice_files_with_errors": 290,
+    "after_slice_sources": 388,
+    "delta_errors": 83,
+    "delta_files": 9,
+    "slice_files_errors_after": {
+      "StartManager.cs": 0,
+      "SensitivesManager.cs": 0,
+      "SMBarController.cs": 0,
+      "PCPowerToggle.cs": 0,
+      "UISlideController.cs": 0,
+      "ButtonLabelDim.cs": 0,
+      "SMChoiceIcon.cs": 0,
+      "UIText.cs": 0,
+      "MassageProgress.cs": 0
+    },
+    "slice_files_markers_after": {
+      "StartManager.cs": 0,
+      "SensitivesManager.cs": 0,
+      "SMBarController.cs": 0,
+      "PCPowerToggle.cs": 0,
+      "UISlideController.cs": 0,
+      "ButtonLabelDim.cs": 0,
+      "SMChoiceIcon.cs": 0,
+      "UIText.cs": 0,
+      "MassageProgress.cs": 0
+    },
+    "compile_returncode": 1,
+    "compile_returncode_reason": "Non-zero exit is caused by 18,293 pre-existing errors in 290 other files outside this slice; every delivered override file contributes 0 errors."
+  }
+}
