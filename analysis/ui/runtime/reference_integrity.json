@@ -1,0 +1,3845 @@
+{
+  "bundle_artifact": {
+    "bytes": 3329236,
+    "path": "analysis/ui/runtime/ui_layouts_bundle.json",
+    "schema": "dgps4.ui_runtime_bundle/1",
+    "sha256": "8b4fbe7166f4af1d19d0bb972434decd900ebac0e60d33c4d125eaa958e5bf0f"
+  },
+  "by_declared_class": {
+    "BCS_DrinkDataAsset": 3,
+    "BCS_SkillItemDataAsset": 2,
+    "BCS_StaffRollDataAsset": 1,
+    "BCS_TipsDataAsset": 1,
+    "CBS_ScriptAsset": 1,
+    "Class": 1,
+    "DataTable": 1,
+    "FileMediaSource": 4,
+    "Font": 5,
+    "Material": 9,
+    "MaterialInstanceConstant": 3,
+    "MediaPlayer": 4,
+    "NiagaraSystem": 1,
+    "None": 3,
+    "PaperSprite": 1,
+    "SoundWave": 10,
+    "Texture2D": 81,
+    "Texture2DArray": 2,
+    "WidgetBlueprintGeneratedClass": 21
+  },
+  "by_reason_code": {
+    "engine_script_enum": 1,
+    "material_instance_not_converted": 3,
+    "material_not_converted": 9,
+    "media_player_runtime_object": 4,
+    "niagara_not_converted": 1,
+    "paper_sprite_not_converted": 1,
+    "texture_array_not_converted": 2
+  },
+  "by_status": {
+    "engine_internal": 1,
+    "external_dataset": 9,
+    "not_converted": 16,
+    "resolved": 124,
+    "runtime_owned": 4
+  },
+  "generator": {
+    "producer": "x07-ui-layouts/1.0",
+    "tool": "tools/assets/compile_ui_layouts.py",
+    "version": "1.0.0"
+  },
+  "missing": {
+    "localization_keys": [],
+    "runtime_assets": [],
+    "sounds_without_extracted_wav": [],
+    "text_bindings": []
+  },
+  "refs": [
+    {
+      "asset_ref_entries": 2,
+      "class": "Texture2D",
+      "declared_class": null,
+      "height": 800,
+      "inferred_class": true,
+      "kind": "soft_object",
+      "name": "T_CARD_I_99_Background",
+      "occurrences": 2,
+      "packages": [
+        "WB_SoulTrickResult",
+        "WB_TrickList"
+      ],
+      "referenced_by": [
+        "default:Default__WB_SoulTrickResult_C.CardBackTexture",
+        "default:Default__WB_TrickList_C.CardBackTexture"
+      ],
+      "resolution": "inferred_texture2d_from_package_path",
+      "runtime_path": "textures/ui/art/prop/card/t_card_i_99_background",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/Prop/Card/T_CARD_I_99_Background.T_CARD_I_99_Background",
+      "width": 452
+    },
+    {
+      "asset_ref_entries": 1,
+      "bundle_package": "WB_MainGame_BeforeStart_V2",
+      "class": "WidgetBlueprintGeneratedClass",
+      "declared_class": null,
+      "inferred_class": true,
+      "kind": "soft_object",
+      "name": "WB_MainGame_BeforeStart_V2",
+      "occurrences": 1,
+      "packages": [
+        "WB_MainGame_HandCheck"
+      ],
+      "referenced_by": [
+        "default:Default__WB_MainGame_HandCheck_C.BattleHandClass"
+      ],
+      "resolution": "inferred_widget_class_from_package_index",
+      "runtime_path": "ui/widgets/wb_maingame_beforestart_v2",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/MainGame/BeforeStart/WB_MainGame_BeforeStart_V2.WB_MainGame_BeforeStart_V2_C"
+    },
+    {
+      "asset_ref_entries": 1,
+      "bundle_package": "WB_MainGame_DialogueText",
+      "class": "WidgetBlueprintGeneratedClass",
+      "declared_class": null,
+      "inferred_class": true,
+      "kind": "soft_object",
+      "name": "WB_MainGame_DialogueText",
+      "occurrences": 1,
+      "packages": [
+        "WB_MainGame"
+      ],
+      "referenced_by": [
+        "default:Default__WB_MainGame_C.Dialogue Class"
+      ],
+      "resolution": "inferred_widget_class_from_package_index",
+      "runtime_path": "ui/widgets/wb_maingame_dialoguetext",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/MainGame/WB_MainGame_DialogueText.WB_MainGame_DialogueText_C"
+    },
+    {
+      "asset_ref_entries": 2,
+      "class": "BCS_DrinkDataAsset",
+      "dataset_asset": "DA_Drink_0010",
+      "dataset_kind": "assets",
+      "dataset_path": "analysis/gameplay/extracted/data/drinks.json",
+      "dataset_sha256": "47f2c9bbe513c7e019c6e9a416a2bb7693840e1fcf64b3178f8edebf081d897d",
+      "declared_class": "BCS_DrinkDataAsset",
+      "kind": "object_ref",
+      "name": "DA_Drink_0010",
+      "occurrences": 3,
+      "packages": [
+        "WB_MainGame_DrinkResult",
+        "WB_MainGame_SkillCard_Draw"
+      ],
+      "referenced_by": [
+        "default:Default__WB_MainGame_DrinkResult_C.Drinked Fam[0]",
+        "default:Default__WB_MainGame_DrinkResult_C.Drinked Player[0]",
+        "default:Default__WB_MainGame_SkillCard_Draw_C.Drink Data"
+      ],
+      "status": "external_dataset",
+      "ue_path": "/Game/Bacchus/Gameplay/MainGame/Drink/DA_Drink_0010.DA_Drink_0010"
+    },
+    {
+      "asset_ref_entries": 1,
+      "class": "BCS_DrinkDataAsset",
+      "dataset_asset": "DA_Drink_0020",
+      "dataset_kind": "assets",
+      "dataset_path": "analysis/gameplay/extracted/data/drinks.json",
+      "dataset_sha256": "47f2c9bbe513c7e019c6e9a416a2bb7693840e1fcf64b3178f8edebf081d897d",
+      "declared_class": "BCS_DrinkDataAsset",
+      "kind": "object_ref",
+      "name": "DA_Drink_0020",
+      "occurrences": 2,
+      "packages": [
+        "WB_MainGame_DrinkResult"
+      ],
+      "referenced_by": [
+        "default:Default__WB_MainGame_DrinkResult_C.Drinked Fam[1]",
+        "default:Default__WB_MainGame_DrinkResult_C.Drinked Player[1]"
+      ],
+      "status": "external_dataset",
+      "ue_path": "/Game/Bacchus/Gameplay/MainGame/Drink/DA_Drink_0020.DA_Drink_0020"
+    },
+    {
+      "asset_ref_entries": 1,
+      "class": "BCS_DrinkDataAsset",
+      "dataset_asset": "DA_Drink_0040",
+      "dataset_kind": "assets",
+      "dataset_path": "analysis/gameplay/extracted/data/drinks.json",
+      "dataset_sha256": "47f2c9bbe513c7e019c6e9a416a2bb7693840e1fcf64b3178f8edebf081d897d",
+      "declared_class": "BCS_DrinkDataAsset",
+      "kind": "object_ref",
+      "name": "DA_Drink_0040",
+      "occurrences": 1,
+      "packages": [
+        "WB_MainGame_Board_Drink"
+      ],
+      "referenced_by": [
+        "default:Default__WB_MainGame_Board_Drink_C.Current DrinkData"
+      ],
+      "status": "external_dataset",
+      "ue_path": "/Game/Bacchus/Gameplay/MainGame/Drink/DA_Drink_0040.DA_Drink_0040"
+    },
+    {
+      "asset_ref_entries": 2,
+      "class": "BCS_SkillItemDataAsset",
+      "dataset_asset": "DA_SkillItemV2_0001",
+      "dataset_kind": "assets",
+      "dataset_path": "analysis/gameplay/extracted/data/skill_items.json",
+      "dataset_sha256": "3713c0e65aa9212f7dec08ba9742ed7b4d22d32fd6f3e8e6a3057305b97a4eb5",
+      "declared_class": "BCS_SkillItemDataAsset",
+      "kind": "object_ref",
+      "name": "DA_SkillItemV2_0001",
+      "occurrences": 2,
+      "packages": [
+        "WB_MainGame_SelectSkillItem",
+        "WB_MainGame_SkillCard"
+      ],
+      "referenced_by": [
+        "default:Default__WB_MainGame_SelectSkillItem_C.Skill Item Data",
+        "default:Default__WB_MainGame_SkillCard_C.SkillData"
+      ],
+      "status": "external_dataset",
+      "ue_path": "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0001.DA_SkillItemV2_0001"
+    },
+    {
+      "asset_ref_entries": 1,
+      "class": "BCS_SkillItemDataAsset",
+      "dataset_asset": "DA_SkillItemV2_0003",
+      "dataset_kind": "assets",
+      "dataset_path": "analysis/gameplay/extracted/data/skill_items.json",
+      "dataset_sha256": "3713c0e65aa9212f7dec08ba9742ed7b4d22d32fd6f3e8e6a3057305b97a4eb5",
+      "declared_class": "BCS_SkillItemDataAsset",
+      "kind": "object_ref",
+      "name": "DA_SkillItemV2_0003",
+      "occurrences": 1,
+      "packages": [
+        "WB_MainGame_SkillCard_Draw"
+      ],
+      "referenced_by": [
+        "default:Default__WB_MainGame_SkillCard_Draw_C.Skill Data"
+      ],
+      "status": "external_dataset",
+      "ue_path": "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0003.DA_SkillItemV2_0003"
+    },
+    {
+      "asset_ref_entries": 1,
+      "class": "BCS_StaffRollDataAsset",
+      "dataset_asset": "DA_StaffRoll",
+      "dataset_kind": "assets",
+      "dataset_path": "analysis/gameplay/extracted/ui/staff_rolls.json",
+      "dataset_sha256": "ad427c61e5ae5613754b41c3264c60cb2f6fb60c099ad0dc7e2378ac90988b11",
+      "declared_class": "BCS_StaffRollDataAsset",
+      "kind": "object_ref",
+      "name": "DA_StaffRoll",
+      "occurrences": 1,
+      "packages": [
+        "WB_Credits"
+      ],
+      "referenced_by": [
+        "default:Default__WB_Credits_C.RollData"
+      ],
+      "status": "external_dataset",
+      "ue_path": "/Game/Bacchus/EventScript/StaffRoll/DA_StaffRoll.DA_StaffRoll"
+    },
+    {
+      "asset_ref_entries": 1,
+      "class": "BCS_TipsDataAsset",
+      "dataset_asset": "DA_Tips",
+      "dataset_kind": "assets",
+      "dataset_path": "analysis/gameplay/extracted/data/tips.json",
+      "dataset_sha256": "6fa8e591934a416a4c90f5c6d72465df383d305e0cee90cd90d1c3ffa425b88a",
+      "declared_class": "BCS_TipsDataAsset",
+      "kind": "object_ref",
+      "name": "DA_Tips",
+      "occurrences": 1,
+      "packages": [
+        "WB_TipsList"
+      ],
+      "referenced_by": [
+        "default:Default__WB_TipsList_C.TipsData"
+      ],
+      "status": "external_dataset",
+      "ue_path": "/Game/Bacchus/Gameplay/MainGame/Tips/DA_Tips.DA_Tips"
+    },
+    {
+      "asset_ref_entries": 1,
+      "class": "CBS_ScriptAsset",
+      "dataset_asset": "CS_Menu_Exit",
+      "dataset_kind": "assets",
+      "dataset_path": "analysis/gameplay/extracted/event_scripts/menu.json",
+      "dataset_sha256": "db3cde63657f6c786737e792a1a9bdce970ec901c6dd37402885e2fd4fc29e59",
+      "declared_class": "CBS_ScriptAsset",
+      "kind": "object_ref",
+      "name": "CS_Menu_Exit",
+      "occurrences": 1,
+      "packages": [
+        "WB_GameMenu"
+      ],
+      "referenced_by": [
+        "default:Default__WB_GameMenu_C.QuitScript"
+      ],
+      "status": "external_dataset",
+      "ue_path": "/Game/Bacchus/EventScript/Menu/CS_Menu_Exit.CS_Menu_Exit"
+    },
+    {
+      "asset_ref_entries": 2,
+      "class": "Class",
+      "declared_class": "Class",
+      "kind": "object_ref",
+      "name": "ESlateVisibility",
+      "occurrences": 5,
+      "packages": [
+        "WB_Coin",
+        "WB_InteractInputButton"
+      ],
+      "reason": "Reference targets an engine script enum (ESlateVisibility), not a game data asset.",
+      "reason_code": "engine_script_enum",
+      "referenced_by": [
+        "anim:FadeIn_INST.bindings[0].tracks[1].Enum",
+        "anim:FadeOut_INST.bindings[0].tracks[1].Enum",
+        "anim:ShowChangeValue_INST.bindings[1].tracks[0].Enum",
+        "channel.Enum",
+        "channel.Enum"
+      ],
+      "status": "engine_internal",
+      "ue_path": "/Script/UMG.ESlateVisibility"
+    },
+    {
+      "asset_ref_entries": 1,
+      "class": "DataTable",
+      "dataset_asset": "DT_PlayerLevelStatus",
+      "dataset_kind": "single_table",
+      "dataset_path": "analysis/gameplay/extracted/data/tables/DT_PlayerLevelStatus.json",
+      "dataset_sha256": "0c5ffddc1fc0fa14910f1ef192d9f33a275dea45b46d94f5bc3e11ceaac3dce7",
+      "declared_class": "DataTable",
+      "kind": "object_ref",
+      "name": "DT_PlayerLevelStatus",
+      "occurrences": 1,
+      "packages": [
+        "WB_GameOver_Gauge"
+      ],
+      "referenced_by": [
+        "default:Default__WB_GameOver_Gauge_C.LevelUp Satus Data"
+      ],
+      "status": "external_dataset",
+      "ue_path": "/Game/Bacchus/Gameplay/MainGame/DT_PlayerLevelStatus.DT_PlayerLevelStatus"
+    },
+    {
+      "asset_ref_entries": 1,
+      "class": "FileMediaSource",
+      "declared_class": "FileMediaSource",
+      "kind": "object_ref",
+      "movie_rel": "Fam/T_FAM_STANDBY_A_TYPEC_07.mp4",
+      "name": "T_FAM_STANDBY_A_TYPEC_07",
+      "occurrences": 1,
+      "packages": [
+        "WB_LanguageSelect"
+      ],
+      "referenced_by": [
+        "default:Default__WB_LanguageSelect_C.FamMediaSource"
+      ],
+      "runtime_path": "video/fam/t_fam_standby_a_typec_07.mp4",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Movie/Fam/T_FAM_STANDBY_A_TYPEC_07.T_FAM_STANDBY_A_TYPEC_07"
+    },
+    {
+      "asset_ref_entries": 1,
+      "class": "FileMediaSource",
+      "declared_class": "FileMediaSource",
+      "kind": "object_ref",
+      "movie_rel": "Logo/T_PRERENDER_OP_EN.mp4",
+      "name": "T_PRERENDER_OP_EN",
+      "occurrences": 1,
+      "packages": [
+        "WB_Boot"
+      ],
+      "referenced_by": [
+        "default:Default__WB_Boot_C.LogoMovieEN"
+      ],
+      "runtime_path": "video/logo/t_prerender_op_en.mp4",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Movie/Logo/T_PRERENDER_OP_EN.T_PRERENDER_OP_EN"
+    },
+    {
+      "asset_ref_entries": 1,
+      "class": "FileMediaSource",
+      "declared_class": "FileMediaSource",
+      "kind": "object_ref",
+      "movie_rel": "Logo/T_PRERENDER_OP_JP.mp4",
+      "name": "T_PRERENDER_OP_JP",
+      "occurrences": 1,
+      "packages": [
+        "WB_Boot"
+      ],
+      "referenced_by": [
+        "default:Default__WB_Boot_C.LogoMovieJP"
+      ],
+      "runtime_path": "video/logo/t_prerender_op_jp.mp4",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Movie/Logo/T_PRERENDER_OP_JP.T_PRERENDER_OP_JP"
+    },
+    {
+      "asset_ref_entries": 1,
+      "class": "FileMediaSource",
+      "declared_class": "FileMediaSource",
+      "kind": "object_ref",
+      "movie_rel": "Logo/T_PRERENDER_OP_SC.mp4",
+      "name": "T_PRERENDER_OP_SC",
+      "occurrences": 1,
+      "packages": [
+        "WB_Boot"
+      ],
+      "referenced_by": [
+        "default:Default__WB_Boot_C.LogoMovieSC"
+      ],
+      "runtime_path": "video/logo/t_prerender_op_sc.mp4",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Movie/Logo/T_PRERENDER_OP_SC.T_PRERENDER_OP_SC"
+    },
+    {
+      "asset_ref_entries": 5,
+      "class": "Font",
+      "declared_class": "Font",
+      "face_count": 1,
+      "font_kind": "face_wrapper",
+      "kind": "object_ref",
+      "name": "Amarante-Regular_Font",
+      "occurrences": 11,
+      "packages": [
+        "WB_Coin",
+        "WB_Ending_Kari",
+        "WB_GameMenu",
+        "WB_GameOver_Gauge",
+        "WB_MainGame_Board_Score"
+      ],
+      "referenced_by": [
+        "widget:CanvasPanel_0/VerticalBox_92/TextBlock_EndingID.Font.FontObject",
+        "widget:Overlay_24/Money_text.Font.FontObject",
+        "widget:Overlay_24/Overlay_0/Money_text_ChangeValue.Font.FontObject",
+        "widget:Overlay_3/HorizontalBox_50/TextBlock_1.Font.FontObject",
+        "widget:Overlay_3/HorizontalBox_50/Text_CurrentLevel.Font.FontObject",
+        "widget:Overlay_3/HorizontalBox_50/Text_MaxLevel.Font.FontObject",
+        "widget:Overlay_Score/VerticalBox/TextBlock_MAX.Font.FontObject",
+        "widget:Overlay_Score/VerticalBox/TextBlock_Score.Font.FontObject",
+        "widget:Root/PanelOverlay/Content/CoinBox/CoinText.Font.FontObject",
+        "widget:Root/PanelOverlay/Content/LevelRow/PlayerLevelMaxText.Font.FontObject",
+        "widget:Root/PanelOverlay/Content/LevelRow/PlayerLevelText.Font.FontObject"
+      ],
+      "runtime_path": "fonts/faces/amarante_regular",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Gameplay/Font/Amarante-Regular_Font.Amarante-Regular_Font"
+    },
+    {
+      "asset_ref_entries": 14,
+      "class": "Font",
+      "declared_class": "Font",
+      "face_count": 6,
+      "font_kind": "composite_stack",
+      "kind": "object_ref",
+      "name": "Font_Heading",
+      "occurrences": 20,
+      "packages": [
+        "WB_AutoSaveToast",
+        "WB_CommonDialogue",
+        "WB_CommonDialogue_ForSearch",
+        "WB_Common_Frame",
+        "WB_Ending",
+        "WB_GameOver_Gauge",
+        "WB_MainGame_Board_Score",
+        "WB_MainGame_CurrentFamRule",
+        "WB_MainGame_DrinkDeckBonus",
+        "WB_MainGame_RountTurnCount",
+        "WB_OverkillBonus",
+        "WB_RewardAcceptDialogue",
+        "WB_SearchLevelRoundBanner",
+        "WB_TrickList_RankPanel"
+      ],
+      "referenced_by": [
+        "default:Default__WB_OverkillBonus_C.TextFont.FontObject",
+        "widget:CanvasPanel_54/Overlay_85/VerticalBox_26/Overlay_0/Text_Heading.Font.FontObject",
+        "widget:Overlay_0/HeadingRoot/HeadingTextBlock.Font.FontObject",
+        "widget:Overlay_1/Overlay_16/VerticalBox_110/Overlay_0/Text_Heading.Font.FontObject",
+        "widget:Overlay_16/VerticalBox_0/Overlay_Name/TextBlock_SkillName.Font.FontObject",
+        "widget:Overlay_16/VerticalBox_0/Overlay_Name2/TextBlock_SkillName2.Font.FontObject",
+        "widget:Overlay_16/VerticalBox_0/TextBlock_Round_1.Font.FontObject",
+        "widget:Overlay_18/Overlay_Round/HorizontalBox_LevelRound/TextBlock_Level.Font.FontObject",
+        "widget:Overlay_18/Overlay_Round/HorizontalBox_LevelRound/TextBlock_Round.Font.FontObject",
+        "widget:Overlay_18/Overlay_Turn/TextBlock_Turn.Font.FontObject",
+        "widget:Overlay_18/Overlay_Turn/TextBlock_Turn_Count.Font.FontObject",
+        "widget:Overlay_3/HorizontalBox_50/TextBlock_55.Font.FontObject",
+        "widget:Overlay_Score/VerticalBox/TextBlock_Name.Font.FontObject",
+        "widget:Root/Overlay_Round/HorizontalBox_LevelRound/TextBlock_Level.Font.FontObject",
+        "widget:Root/Overlay_Round/HorizontalBox_LevelRound/TextBlock_Round.Font.FontObject",
+        "widget:Root/Overlay_Toast/TextBlock_AutoSave.Font.FontObject",
+        "widget:Root/SizeBox_DialogueFrame/Overlay_16/VerticalBox_110/Overlay_0/Text_Heading.Font.FontObject",
+        "widget:Root/Text_Heading.Font.FontObject",
+        "widget:RootCanvas/NameText.Font.FontObject",
+        "widget:SizeBox_Root/Overlay_Root/Content/NameBand/NameText.Font.FontObject"
+      ],
+      "runtime_path": "fonts/stacks/font_heading",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Gameplay/Font/Composite/Font_Heading.Font_Heading"
+    },
+    {
+      "asset_ref_entries": 53,
+      "class": "Font",
+      "declared_class": "Font",
+      "face_count": 10,
+      "font_kind": "composite_stack",
+      "kind": "object_ref",
+      "name": "Font_Main",
+      "occurrences": 134,
+      "packages": [
+        "WB_ApproachMessage",
+        "WB_Boot",
+        "WB_Choise",
+        "WB_ChoiseHandItem_Right",
+        "WB_ChoiseSimpleButton",
+        "WB_CommonButton",
+        "WB_CommonDialogue",
+        "WB_CommonDialogue_ForSearch",
+        "WB_Common_Frame",
+        "WB_Common_OperateGuideItem",
+        "WB_Common_SkipButton",
+        "WB_Common_TrickCancelButton",
+        "WB_Credits",
+        "WB_DifficultyCard",
+        "WB_DifficultySelect",
+        "WB_Ending",
+        "WB_Ending_Kari",
+        "WB_GameMenu",
+        "WB_GameOver_StatusUp",
+        "WB_GlassLabel",
+        "WB_InteractInputButton",
+        "WB_ItemGet",
+        "WB_MainGame_BeforeStart_V2",
+        "WB_MainGame_Board_Drink",
+        "WB_MainGame_DialogueText",
+        "WB_MainGame_DrinkDeckBonus",
+        "WB_MainGame_HandCheck",
+        "WB_MainGame_HandCheckButton",
+        "WB_MainGame_SelectGlassGuide",
+        "WB_MainGame_StatusCheck",
+        "WB_MainGame_StatusCheckButton",
+        "WB_MessageBlackBelt",
+        "WB_RewardAcceptDialogue",
+        "WB_Setting",
+        "WB_Setting_ChoiceButton",
+        "WB_Setting_ChoiceButtonLang",
+        "WB_Setting_Confirm",
+        "WB_Setting_OptionRow",
+        "WB_Setting_TabButton",
+        "WB_Setting_VolumeRow",
+        "WB_SoulResult",
+        "WB_SoulTrickHelpDialog",
+        "WB_SoulTrickResult",
+        "WB_TipsList",
+        "WB_TipsList_Entry",
+        "WB_Title",
+        "WB_TrickList",
+        "WB_TrickList_Card",
+        "WB_TrickList_RankPanel",
+        "WB_TutorialDialog",
+        "WB_TutorialDialogButton",
+        "WB_UINavButton_Text",
+        "WB_UINavButton_UseImage"
+      ],
+      "referenced_by": [
+        "default:Default__WB_ChoiseSimpleButton_C.FontOverride.FontObject",
+        "default:Default__WB_TutorialDialogButton_C.FontOverride.FontObject",
+        "widget:CanvasPanel_0/VerticalBox_92/TextBlock_EndingMessage.Font.FontObject",
+        "widget:CanvasPanel_12/DialogBox/MessageBorder/SizeBox_0/MessageText.Font.FontObject",
+        "widget:CanvasPanel_12/Root_Hand_Left/Root_Hand_Left_text/WidgetSwitcher_Text_Left/Overlay_165/SizeBox_0/VerticalBox_0/FitScale_UseCoin_Left/TextBox_UseCoin_Left_00.Font.FontObject",
+        "widget:CanvasPanel_12/Root_Hand_Left/Root_Hand_Left_text/WidgetSwitcher_Text_Left/Overlay_165/SizeBox_0/VerticalBox_0/HorizontalBox_0/TextBox_UseCoin_Left_01.Font.FontObject",
+        "widget:CanvasPanel_12/Root_Hand_Left/Root_Hand_Left_text/WidgetSwitcher_Text_Left/TextBox_Left.Font.FontObject",
+        "widget:CanvasPanel_12/Root_Hand_Right/Root_Hand_text_Right/WidgetSwitcher_Text_Right/FitSize_Right/FitScale_Right/TextBox_Right.Font.FontObject",
+        "widget:CanvasPanel_12/Root_Hand_Right/Root_Hand_text_Right/WidgetSwitcher_Text_Right/Overlay_UseCoin_Right/SizeBox_UseCoin_Right/VerticalBox_UseCoin_Right/HorizontalBox_UseCoin_Right/TextBox_UseCoin_Right_01.Font.FontObject",
+        "widget:CanvasPanel_12/Root_Hand_Right/Root_Hand_text_Right/WidgetSwitcher_Text_Right/Overlay_UseCoin_Right/SizeBox_UseCoin_Right/VerticalBox_UseCoin_Right/TextBox_UseCoin_Right_00.Font.FontObject",
+        "widget:CanvasPanel_24/Overlay_31/HorizontalBox_0/TextBlock_55.Font.FontObject",
+        "widget:CanvasPanel_32/DiscardMessageBox/DiscardMessageText.Font.FontObject",
+        "widget:CanvasPanel_54/Overlay_85/VerticalBox_26/HorizontalBox_57/HorizontalBox_59/TextBlock_CoinBonus.Font.FontObject",
+        "widget:CanvasPanel_54/Overlay_85/VerticalBox_26/HorizontalBox_57/VerticalBox/TextBlock_SameAlcohol.Font.FontObject",
+        "widget:CanvasPanel_54/Overlay_85/VerticalBox_26/HorizontalBox_57/VerticalBox_74/TextBlock_Basic.Font.FontObject",
+        "widget:CanvasPanel_54/Overlay_85/VerticalBox_26/HorizontalBox_57/VerticalBox_74/TextBlock_Special.Font.FontObject",
+        "widget:HorizontalBox_22/TextBlock_54.Font.FontObject",
+        "widget:Overlay_0/HeadingRoot/HeadingSerifTextBlock.Font.FontObject",
+        "widget:Overlay_0/HorizontalBox_0/WidgetSwitcher_0/Overlay_54/TextBlock_1Line.Font.FontObject",
+        "widget:Overlay_0/HorizontalBox_0/WidgetSwitcher_0/Overlay_54/TextBlock_1Line_Size.Font.FontObject",
+        "widget:Overlay_0/HorizontalBox_0/WidgetSwitcher_0/VerticalBox_33/Overlay/TextBlock_2Line_0.Font.FontObject",
+        "widget:Overlay_0/HorizontalBox_0/WidgetSwitcher_0/VerticalBox_33/Overlay/TextBlock_2Line_Size_0.Font.FontObject",
+        "widget:Overlay_0/HorizontalBox_0/WidgetSwitcher_0/VerticalBox_33/Overlay_1/TextBlock_2Line_1.Font.FontObject",
+        "widget:Overlay_0/HorizontalBox_0/WidgetSwitcher_0/VerticalBox_33/Overlay_1/TextBlock_2Line_Size_1.Font.FontObject",
+        "widget:Overlay_0/SizeBox_0/Base/TextBlock.Font.FontObject",
+        "widget:Overlay_1/HorizontalBox_TrickCost/Text_TrickCost.Font.FontObject",
+        "widget:Overlay_1/Overlay_16/VerticalBox_110/SizeBox_0/00_Text_Main.Font.FontObject",
+        "widget:Overlay_1/Overlay_16/VerticalBox_110/Text_Type.Font.FontObject",
+        "widget:Overlay_1/Overlay_16/VerticalBox_110/WidgetSwitcher_Bottom/00_Text_NeedValue.Font.FontObject",
+        "widget:Overlay_1/Overlay_16/VerticalBox_110/WidgetSwitcher_Bottom/HorizontalBox_NeedAlcohol/00_Text_NeedValue_00.Font.FontObject",
+        "widget:Overlay_1/Overlay_16/VerticalBox_110/WidgetSwitcher_Bottom/HorizontalBox_NeedAlcohol/00_Text_NeedValue_01.Font.FontObject",
+        "widget:Overlay_18/TextBlock_38.Font.FontObject",
+        "widget:Overlay_19/Root_Hand_Right/Root_Hand_text_Right/TextBox_Right.Font.FontObject",
+        "widget:Overlay_Root/TextBlock_Guide.Font.FontObject",
+        "widget:Overlay_Score/SizeBox_0/VerticalBox_28/HorizontalBox_20/TextBlock_Name.Font.FontObject",
+        "widget:Overlay_Score/SizeBox_0/VerticalBox_28/HorizontalBox_20/TextBlock_Plus.Font.FontObject",
+        "widget:Root/Attention/TextBlock_Body.Font.FontObject",
+        "widget:Root/Attention/TextBlock_Heading.Font.FontObject",
+        "widget:Root/BackButton.FontOverride.FontObject",
+        "widget:Root/BackButton.FontOverride.FontObject",
+        "widget:Root/Box_StreamGuide/Overlay_StreamGuide/Text_StreamGuide.Font.FontObject",
+        "widget:Root/Button_DeleteSaveGame.FontOverride.FontObject",
+        "widget:Root/DialogBox/Frame/SizeBox_0/ContentBox/Text_Body.Font.FontObject",
+        "widget:Root/DialogBox/Frame/SizeBox_0/ContentBox/Text_SubTitle.Font.FontObject",
+        "widget:Root/DialogBox/Frame/SizeBox_0/ContentBox/TitlePanel/Text_Title.Font.FontObject",
+        "widget:Root/DialogBox/OkButton.FontOverride.FontObject",
+        "widget:Root/LabelText.Font.FontObject",
+        "widget:Root/OkButton.FontOverride.FontObject",
+        "widget:Root/PanelOverlay/Content/BackButton.FontOverride.FontObject",
+        "widget:Root/PanelOverlay/Content/BackButton.FontOverride.FontObject",
+        "widget:Root/PanelOverlay/Content/BackButton.FontOverride.FontObject",
+        "widget:Root/PanelOverlay/Content/BackButton.FontOverride.FontObject",
+        "widget:Root/PanelOverlay/Content/Body/LeftPanel/Row_AlcoholMax/Row_AlcoholMax_Size/Row_AlcoholMax_Box/Label_AlcoholMax.Font.FontObject",
+        "widget:Root/PanelOverlay/Content/Body/LeftPanel/Row_HandLimit/Row_HandLimit_Size/Row_HandLimit_Box/Label_HandLimit.Font.FontObject",
+        "widget:Root/PanelOverlay/Content/Body/LeftPanel/Row_InitialHandCount/Row_InitialHandCount_Size/Row_InitialHandCount_Box/Label_InitialHandCount.Font.FontObject",
+        "widget:Root/PanelOverlay/Content/Body/LeftPanel/Row_LP/Row_LP_Size/Row_LP_Box/Label_LP.Font.FontObject",
+        "widget:Root/PanelOverlay/Content/Body/ScrollColumn/ScrollDownButton/ScrollDownText.Font.FontObject",
+        "widget:Root/PanelOverlay/Content/Body/ScrollColumn/ScrollUpButton/ScrollUpText.Font.FontObject",
+        "widget:Root/PanelOverlay/Content/FooterOverlay/BackButton.FontOverride.FontObject",
+        "widget:Root/PanelOverlay/Content/FooterOverlay/BackButton.FontOverride.FontObject",
+        "widget:Root/PanelOverlay/Content/HeaderOverlay/DescriptionText.Font.FontObject",
+        "widget:Root/PanelOverlay/Content/LevelRow/LevelLabel.Font.FontObject",
+        "widget:Root/PanelOverlay/Content/OkButton.FontOverride.FontObject",
+        "widget:Root/PanelOverlay/Content/OkButton.FontOverride.FontObject",
+        "widget:Root/PanelOverlay/Content/Overlay_0/RoundBox/GameLevelRoundText.Font.FontObject",
+        "widget:Root/PanelOverlay/Content/Overlay_0/TurnText.Font.FontObject",
+        "widget:Root/PanelOverlay/Content/PageText.Font.FontObject",
+        "widget:Root/PanelOverlay/Content/SoulLabel.Font.FontObject",
+        "widget:Root/PanelOverlay/Content/SoulPopup/SoulPopupContent/ScaleBox_0/SoulPopupDescriptionText.Font.FontObject",
+        "widget:Root/PanelOverlay/Content/SoulPopup/SoulPopupContent/SoulPopupNameBand/SoulPopupNameText.Font.FontObject",
+        "widget:Root/PanelOverlay/Content/StatusList/Row_Alcohol/RowSize_Alcohol/RowLine_Alcohol/BonusBox_Alcohol/AlcoholMaxBonusText.Font.FontObject",
+        "widget:Root/PanelOverlay/Content/StatusList/Row_Alcohol/RowSize_Alcohol/RowLine_Alcohol/Label_Alcohol.Font.FontObject",
+        "widget:Root/PanelOverlay/Content/StatusList/Row_Alcohol/RowSize_Alcohol/RowLine_Alcohol/ValueBox_Alcohol/AlcoholMaxValueText.Font.FontObject",
+        "widget:Root/PanelOverlay/Content/StatusList/Row_HandLimit/RowSize_HandLimit/RowLine_HandLimit/BonusBox_HandLimit/HandLimitBonusText.Font.FontObject",
+        "widget:Root/PanelOverlay/Content/StatusList/Row_HandLimit/RowSize_HandLimit/RowLine_HandLimit/Label_HandLimit.Font.FontObject",
+        "widget:Root/PanelOverlay/Content/StatusList/Row_HandLimit/RowSize_HandLimit/RowLine_HandLimit/ValueBox_HandLimit/HandLimitValueText.Font.FontObject",
+        "widget:Root/PanelOverlay/Content/StatusList/Row_InitialHand/RowSize_InitialHand/RowLine_InitialHand/BonusBox_InitialHand/InitialHandBonusText.Font.FontObject",
+        "widget:Root/PanelOverlay/Content/StatusList/Row_InitialHand/RowSize_InitialHand/RowLine_InitialHand/Label_InitialHand.Font.FontObject",
+        "widget:Root/PanelOverlay/Content/StatusList/Row_InitialHand/RowSize_InitialHand/RowLine_InitialHand/ValueBox_InitialHand/InitialHandValueText.Font.FontObject",
+        "widget:Root/PanelOverlay/Content/StatusList/Row_LP/RowSize_LP/RowLine_LP/BonusBox_LP/LPBonusText.Font.FontObject",
+        "widget:Root/PanelOverlay/Content/StatusList/Row_LP/RowSize_LP/RowLine_LP/FitScale_LP/Label_LP.Font.FontObject",
+        "widget:Root/PanelOverlay/Content/StatusList/Row_LP/RowSize_LP/RowLine_LP/ValueBox_LP/LPValueText.Font.FontObject",
+        "widget:Root/PanelOverlay/Content/StatusSize/StatusList/Row_Alcohol/RowSize_Alcohol/RowLine_Alcohol/BonusBox_Alcohol/AlcoholMaxBonusText.Font.FontObject",
+        "widget:Root/PanelOverlay/Content/StatusSize/StatusList/Row_Alcohol/RowSize_Alcohol/RowLine_Alcohol/Label_Alcohol.Font.FontObject",
+        "widget:Root/PanelOverlay/Content/StatusSize/StatusList/Row_Alcohol/RowSize_Alcohol/RowLine_Alcohol/ValueBox_Alcohol/AlcoholMaxValueText.Font.FontObject",
+        "widget:Root/PanelOverlay/Content/StatusSize/StatusList/Row_HandLimit/RowSize_HandLimit/RowLine_HandLimit/BonusBox_HandLimit/HandLimitBonusText.Font.FontObject",
+        "widget:Root/PanelOverlay/Content/StatusSize/StatusList/Row_HandLimit/RowSize_HandLimit/RowLine_HandLimit/Label_HandLimit.Font.FontObject",
+        "widget:Root/PanelOverlay/Content/StatusSize/StatusList/Row_HandLimit/RowSize_HandLimit/RowLine_HandLimit/ValueBox_HandLimit/HandLimitValueText.Font.FontObject",
+        "widget:Root/PanelOverlay/Content/StatusSize/StatusList/Row_InitialHand/RowSize_InitialHand/RowLine_InitialHand/BonusBox_InitialHand/InitialHandBonusText.Font.FontObject",
+        "widget:Root/PanelOverlay/Content/StatusSize/StatusList/Row_InitialHand/RowSize_InitialHand/RowLine_InitialHand/Label_InitialHand.Font.FontObject",
+        "widget:Root/PanelOverlay/Content/StatusSize/StatusList/Row_InitialHand/RowSize_InitialHand/RowLine_InitialHand/ValueBox_InitialHand/InitialHandValueText.Font.FontObject",
+        "widget:Root/PanelOverlay/Content/StatusSize/StatusList/Row_LP/RowSize_LP/RowLine_LP/BonusBox_LP/LPBonusText.Font.FontObject",
+        "widget:Root/PanelOverlay/Content/StatusSize/StatusList/Row_LP/RowSize_LP/RowLine_LP/FitScale_LP/Label_LP.Font.FontObject",
+        "widget:Root/PanelOverlay/Content/StatusSize/StatusList/Row_LP/RowSize_LP/RowLine_LP/ValueBox_LP/LPValueText.Font.FontObject",
+        "widget:Root/PanelOverlay/Content/TrickNewBadge.Font.FontObject",
+        "widget:Root/SizeBox_DialogueFrame/Overlay_16/VerticalBox_110/SizeBox_1/ScaleBox_0/Text_Sub.Font.FontObject",
+        "widget:Root/SoulPopup/SoulPopupContent/ScaleBox_0/SoulPopupDescriptionText.Font.FontObject",
+        "widget:Root/SoulPopup/SoulPopupContent/SoulPopupNameBand/SoulPopupNameText.Font.FontObject",
+        "widget:Root/Text_DescMain.Font.FontObject",
+        "widget:Root/Text_DescSub.Font.FontObject",
+        "widget:Root/Version.Font.FontObject",
+        "widget:Root/VerticalBox_0/Overlay_Challenge/ChallengeNewBadge.Font.FontObject",
+        "widget:Root/VerticalBox_1/Overlay_Issue/Text_Issue.Font.FontObject",
+        "widget:Root/©Alliance Arts Inc..Font.FontObject",
+        "widget:RootCanvas/FullVoiceText.Font.FontObject",
+        "widget:RootSize/SkipButton/LabelText.Font.FontObject",
+        "widget:RootSize/SkipButton/LabelText.Font.FontObject",
+        "widget:SizeBox_0/NavButton/NavText.Font.FontObject",
+        "widget:SizeBox_0/NavButton/NavText.Font.FontObject",
+        "widget:SizeBox_0/NavButton/NavText.Font.FontObject",
+        "widget:SizeBox_0/NavButton/NavText.Font.FontObject",
+        "widget:SizeBox_Root/NavButton/HBox/ArrowText.Font.FontObject",
+        "widget:SizeBox_Root/NavButton/HBox/NavText.Font.FontObject",
+        "widget:SizeBox_Root/NavButton/HBox/ValueText.Font.FontObject",
+        "widget:SizeBox_Root/Overlay_Entry/NavButton/EntryText.Font.FontObject",
+        "widget:SizeBox_Root/Overlay_Entry/NewBadge.Font.FontObject",
+        "widget:SizeBox_Root/Overlay_Root/CardContent/CardBody/Header/BandRoot/Text_Title.Font.FontObject",
+        "widget:SizeBox_Root/Overlay_Root/CardContent/CardBody/Text_Description.Font.FontObject",
+        "widget:SizeBox_Root/Overlay_Root/Content/DescriptionText.Font.FontObject",
+        "widget:SizeBox_Root/Overlay_Root/Content/HeaderLabel.Font.FontObject",
+        "widget:SizeBox_Root/Overlay_Root/Content/RequiredAlcoholText.Font.FontObject",
+        "widget:SizeBox_Root/Overlay_Root/HBox/Label.Font.FontObject",
+        "widget:SizeBox_Root/Overlay_Root/HBox/LeftArrowButton/LeftArrowText.Font.FontObject",
+        "widget:SizeBox_Root/Overlay_Root/HBox/NavText.Font.FontObject",
+        "widget:SizeBox_Root/Overlay_Root/HBox/RightArrowButton/RightArrowText.Font.FontObject",
+        "widget:SizeBox_Root/Overlay_Root/Label.Font.FontObject",
+        "widget:SizeBox_Root/Overlay_Root/NavButton/NavText.Font.FontObject",
+        "widget:SizeBox_Root/Overlay_Root/NavButton/NavText.Font.FontObject",
+        "widget:SizeBox_Root/Overlay_Root/NewBadge.Font.FontObject",
+        "widget:SizeBox_Root/Overlay_Root/NewBadge.Font.FontObject",
+        "widget:SizeBox_Root/Overlay_Root/OpenButton/Label.Font.FontObject",
+        "widget:SizeBox_Root/Overlay_Root/OpenButton/Label.Font.FontObject",
+        "widget:TextBlock_Message.Font.FontObject",
+        "widget:VerticalBox_0/HorizontalBox_22/Text_Category.Font.FontObject"
+      ],
+      "runtime_path": "fonts/stacks/font_main",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Gameplay/Font/Composite/Font_Main.Font_Main"
+    },
+    {
+      "asset_ref_entries": 4,
+      "class": "Font",
+      "declared_class": "Font",
+      "face_count": 1,
+      "font_kind": "face_wrapper",
+      "kind": "object_ref",
+      "name": "MiSans-Demibold_Font",
+      "occurrences": 10,
+      "packages": [
+        "WB_DifficultySelect",
+        "WB_GameMenu",
+        "WB_GameOver_Gauge",
+        "WB_GameOver_StatusUp"
+      ],
+      "referenced_by": [
+        "widget:Overlay_3/SizeBox_0/Overlay_Gauge/HorizontalBox_0/TextBlock.Font.FontObject",
+        "widget:Overlay_3/SizeBox_0/Overlay_Gauge/HorizontalBox_0/Text_CurrentXP.Font.FontObject",
+        "widget:Overlay_3/SizeBox_0/Overlay_Gauge/HorizontalBox_0/Text_NextXP.Font.FontObject",
+        "widget:Root/PanelOverlay/Content/Body/LeftPanel/Row_AlcoholMax/Row_AlcoholMax_Size/Row_AlcoholMax_Box/Text_AlcoholMax.Font.FontObject",
+        "widget:Root/PanelOverlay/Content/Body/LeftPanel/Row_HandLimit/Row_HandLimit_Size/Row_HandLimit_Box/Text_HandLimit.Font.FontObject",
+        "widget:Root/PanelOverlay/Content/Body/LeftPanel/Row_InitialHandCount/Row_InitialHandCount_Size/Row_InitialHandCount_Box/Text_InitialHandCount.Font.FontObject",
+        "widget:Root/PanelOverlay/Content/Body/LeftPanel/Row_LP/Row_LP_Size/Row_LP_Box/Text_LP.Font.FontObject",
+        "widget:Root/PanelOverlay/Content/XPBarBox/XPBarOverlay/XPText.Font.FontObject",
+        "widget:VerticalBox_0/HorizontalBox_22/SizeBox_1/Overlay_0/Text_New.Font.FontObject",
+        "widget:VerticalBox_0/HorizontalBox_22/SizeBox_1/Overlay_0/Text_Old.Font.FontObject"
+      ],
+      "runtime_path": "fonts/faces/mi_sans_demibold",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Gameplay/Font/MiSans-Demibold_Font.MiSans-Demibold_Font"
+    },
+    {
+      "asset_ref_entries": 11,
+      "class": "Font",
+      "declared_class": "Font",
+      "face_count": 1,
+      "font_kind": "face_wrapper",
+      "kind": "object_ref",
+      "name": "promptfont_Font",
+      "occurrences": 11,
+      "packages": [
+        "WB_Common_OperateGuideItem",
+        "WB_Credits",
+        "WB_GameMenu",
+        "WB_GameMenu_OpenButton",
+        "WB_InteractInputButton",
+        "WB_MainGame_HandCheck",
+        "WB_MainGame_StatusCheck",
+        "WB_Setting",
+        "WB_SoulTrickResult",
+        "WB_TipsList",
+        "WB_TrickList"
+      ],
+      "referenced_by": [
+        "widget:CanvasPanel_24/Overlay_31/HorizontalBox_0/KeyGlyph.Font.FontObject",
+        "widget:HorizontalBox_22/GlyphText.Font.FontObject",
+        "widget:Root/BackGuideGlyph.Font.FontObject",
+        "widget:Root/BackGuideGlyph.Font.FontObject",
+        "widget:Root/PanelOverlay/Content/BackGuideGlyph.Font.FontObject",
+        "widget:Root/PanelOverlay/Content/BackGuideGlyph.Font.FontObject",
+        "widget:Root/PanelOverlay/Content/BackGuideGlyph.Font.FontObject",
+        "widget:Root/PanelOverlay/Content/BackGuideGlyph.Font.FontObject",
+        "widget:Root/PanelOverlay/Content/FooterOverlay/BackGuideGlyph.Font.FontObject",
+        "widget:Root/PanelOverlay/Content/FooterOverlay/BackGuideGlyph.Font.FontObject",
+        "widget:RootSize/OpenButton/ContentRow/KeyGlyph.Font.FontObject"
+      ],
+      "runtime_path": "fonts/faces/promptfont",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Gameplay/Font/promptfont_Font.promptfont_Font"
+    },
+    {
+      "asset_ref_entries": 1,
+      "class": "Material",
+      "declared_class": "Material",
+      "kind": "object_ref",
+      "name": "M_UI_HoldProgress",
+      "occurrences": 1,
+      "packages": [
+        "WBP_VirtualPointer"
+      ],
+      "reason": "Material assets are not converted by the UI layout compiler; no committed runtime material payload exists for this reference.",
+      "reason_code": "material_not_converted",
+      "referenced_by": [
+        "widget:GridPanel_56/Image_HoldProgress.Brush.ResourceObject"
+      ],
+      "status": "not_converted",
+      "ue_path": "/CommonUI/M_UI_HoldProgress.M_UI_HoldProgress"
+    },
+    {
+      "asset_ref_entries": 1,
+      "class": "Material",
+      "declared_class": "Material",
+      "kind": "object_ref",
+      "name": "M_UI_VirtualPointer",
+      "occurrences": 1,
+      "packages": [
+        "WBP_VirtualPointer"
+      ],
+      "reason": "Material assets are not converted by the UI layout compiler; no committed runtime material payload exists for this reference.",
+      "reason_code": "material_not_converted",
+      "referenced_by": [
+        "widget:GridPanel_56/Image_Pointer.Brush.ResourceObject"
+      ],
+      "status": "not_converted",
+      "ue_path": "/CommonUI/M_UI_VirtualPointer.M_UI_VirtualPointer"
+    },
+    {
+      "asset_ref_entries": 1,
+      "class": "Material",
+      "declared_class": "Material",
+      "kind": "object_ref",
+      "name": "M_BurnPBake",
+      "occurrences": 1,
+      "packages": [
+        "WB_MainGame_BeforeStart_V2"
+      ],
+      "reason": "Material assets are not converted by the UI layout compiler; no committed runtime material payload exists for this reference.",
+      "reason_code": "material_not_converted",
+      "referenced_by": [
+        "default:Default__WB_MainGame_BeforeStart_V2_C.DiscardBurnBakeMaterial"
+      ],
+      "status": "not_converted",
+      "ue_path": "/Game/Bacchus/Art/Prop/Skill/BurnFX/M_BurnPBake.M_BurnPBake"
+    },
+    {
+      "asset_ref_entries": 1,
+      "class": "Material",
+      "declared_class": "Material",
+      "kind": "object_ref",
+      "name": "M_UI_BurnFireField",
+      "occurrences": 1,
+      "packages": [
+        "WB_CardBurnFX"
+      ],
+      "reason": "Material assets are not converted by the UI layout compiler; no committed runtime material payload exists for this reference.",
+      "reason_code": "material_not_converted",
+      "referenced_by": [
+        "widget:Overlay_0/FireField.Brush.ResourceObject"
+      ],
+      "status": "not_converted",
+      "ue_path": "/Game/Bacchus/Art/Prop/Skill/BurnFX/M_UI_BurnFireField.M_UI_BurnFireField"
+    },
+    {
+      "asset_ref_entries": 1,
+      "class": "Material",
+      "declared_class": "Material",
+      "kind": "object_ref",
+      "name": "M_SkillCardBurn",
+      "occurrences": 1,
+      "packages": [
+        "WB_MainGame_BeforeStart_V2"
+      ],
+      "reason": "Material assets are not converted by the UI layout compiler; no committed runtime material payload exists for this reference.",
+      "reason_code": "material_not_converted",
+      "referenced_by": [
+        "default:Default__WB_MainGame_BeforeStart_V2_C.DiscardBurnMaterial"
+      ],
+      "status": "not_converted",
+      "ue_path": "/Game/Bacchus/Art/Prop/Skill/Material/M_SkillCardBurn.M_SkillCardBurn"
+    },
+    {
+      "asset_ref_entries": 1,
+      "class": "Material",
+      "declared_class": "Material",
+      "kind": "object_ref",
+      "name": "BaseM_ChromaKeySimple",
+      "occurrences": 1,
+      "packages": [
+        "WB_MainGame_RunSkill"
+      ],
+      "reason": "Material assets are not converted by the UI layout compiler; no committed runtime material payload exists for this reference.",
+      "reason_code": "material_not_converted",
+      "referenced_by": [
+        "widget:Overlay_18/Image.Brush.ResourceObject"
+      ],
+      "status": "not_converted",
+      "ue_path": "/Game/Bacchus/Art/Shared/BaseMaterial/BaseM_ChromaKeySimple.BaseM_ChromaKeySimple"
+    },
+    {
+      "asset_ref_entries": 1,
+      "class": "Material",
+      "declared_class": "Material",
+      "kind": "object_ref",
+      "name": "BaseM_T2DArrayAnimation",
+      "occurrences": 2,
+      "packages": [
+        "WB_PlayerAnimation"
+      ],
+      "reason": "Material assets are not converted by the UI layout compiler; no committed runtime material payload exists for this reference.",
+      "reason_code": "material_not_converted",
+      "referenced_by": [
+        "widget:Overlay_26/CanvasPanel_10/Image.Brush.ResourceObject",
+        "widget:Overlay_26/CanvasPanel_10/Image_Reverse.Brush.ResourceObject"
+      ],
+      "status": "not_converted",
+      "ue_path": "/Game/Bacchus/Art/Shared/BaseMaterial/BaseM_T2DArrayAnimation.BaseM_T2DArrayAnimation"
+    },
+    {
+      "asset_ref_entries": 1,
+      "class": "Material",
+      "declared_class": "Material",
+      "kind": "object_ref",
+      "name": "M_EventScript",
+      "occurrences": 1,
+      "packages": [
+        "WB_Title"
+      ],
+      "reason": "Material assets are not converted by the UI layout compiler; no committed runtime material payload exists for this reference.",
+      "reason_code": "material_not_converted",
+      "referenced_by": [
+        "widget:Root/Movie.Brush.ResourceObject"
+      ],
+      "status": "not_converted",
+      "ue_path": "/Game/Bacchus/Movie/Event/M_EventScript.M_EventScript"
+    },
+    {
+      "asset_ref_entries": 1,
+      "class": "Material",
+      "declared_class": "Material",
+      "kind": "object_ref",
+      "name": "MP_Logo_Video_Mat",
+      "occurrences": 1,
+      "packages": [
+        "WB_Boot"
+      ],
+      "reason": "Material assets are not converted by the UI layout compiler; no committed runtime material payload exists for this reference.",
+      "reason_code": "material_not_converted",
+      "referenced_by": [
+        "widget:Root/AA_logo.Brush.ResourceObject"
+      ],
+      "status": "not_converted",
+      "ue_path": "/Game/Bacchus/Movie/Logo/MP_Logo_Video_Mat.MP_Logo_Video_Mat"
+    },
+    {
+      "asset_ref_entries": 2,
+      "class": "MaterialInstanceConstant",
+      "declared_class": "MaterialInstanceConstant",
+      "kind": "object_ref",
+      "name": "MI_Boot_Fam_ChromaKey",
+      "occurrences": 2,
+      "packages": [
+        "WB_Boot",
+        "WB_LanguageSelect"
+      ],
+      "reason": "MaterialInstanceConstant assets are not converted by the UI layout compiler; no committed runtime material payload exists.",
+      "reason_code": "material_instance_not_converted",
+      "referenced_by": [
+        "widget:Root/Fam.Brush.ResourceObject",
+        "widget:Root/Fam.Brush.ResourceObject"
+      ],
+      "status": "not_converted",
+      "ue_path": "/Game/Bacchus/Art/UI/Boot/MI_Boot_Fam_ChromaKey.MI_Boot_Fam_ChromaKey"
+    },
+    {
+      "asset_ref_entries": 2,
+      "class": "MaterialInstanceConstant",
+      "declared_class": "MaterialInstanceConstant",
+      "kind": "object_ref",
+      "name": "MI_FontGlow_Outline",
+      "occurrences": 7,
+      "packages": [
+        "WB_ApproachMessage",
+        "WB_MainGame_DialogueText"
+      ],
+      "reason": "MaterialInstanceConstant assets are not converted by the UI layout compiler; no committed runtime material payload exists.",
+      "reason_code": "material_instance_not_converted",
+      "referenced_by": [
+        "widget:Overlay_0/HorizontalBox_0/WidgetSwitcher_0/Overlay_54/TextBlock_1Line.Font.FontMaterial",
+        "widget:Overlay_0/HorizontalBox_0/WidgetSwitcher_0/Overlay_54/TextBlock_1Line_Size.Font.FontMaterial",
+        "widget:Overlay_0/HorizontalBox_0/WidgetSwitcher_0/VerticalBox_33/Overlay/TextBlock_2Line_0.Font.FontMaterial",
+        "widget:Overlay_0/HorizontalBox_0/WidgetSwitcher_0/VerticalBox_33/Overlay/TextBlock_2Line_Size_0.Font.FontMaterial",
+        "widget:Overlay_0/HorizontalBox_0/WidgetSwitcher_0/VerticalBox_33/Overlay_1/TextBlock_2Line_1.Font.FontMaterial",
+        "widget:Overlay_0/HorizontalBox_0/WidgetSwitcher_0/VerticalBox_33/Overlay_1/TextBlock_2Line_Size_1.Font.FontMaterial",
+        "widget:TextBlock_Message.Font.FontMaterial"
+      ],
+      "status": "not_converted",
+      "ue_path": "/Game/Bacchus/Art/UI/Font/MI_FontGlow_Outline.MI_FontGlow_Outline"
+    },
+    {
+      "asset_ref_entries": 1,
+      "class": "MaterialInstanceConstant",
+      "declared_class": "MaterialInstanceConstant",
+      "kind": "object_ref",
+      "name": "MI_FontGlow_Outline_BlackBelt",
+      "occurrences": 1,
+      "packages": [
+        "WB_MessageBlackBelt"
+      ],
+      "reason": "MaterialInstanceConstant assets are not converted by the UI layout compiler; no committed runtime material payload exists.",
+      "reason_code": "material_instance_not_converted",
+      "referenced_by": [
+        "widget:Overlay_18/TextBlock_38.Font.FontMaterial"
+      ],
+      "status": "not_converted",
+      "ue_path": "/Game/Bacchus/Art/UI/Font/MI_FontGlow_Outline_BlackBelt.MI_FontGlow_Outline_BlackBelt"
+    },
+    {
+      "asset_ref_entries": 2,
+      "class": "MediaPlayer",
+      "declared_class": "MediaPlayer",
+      "kind": "object_ref",
+      "name": "MP_Boot_Fam",
+      "occurrences": 2,
+      "packages": [
+        "WB_Boot",
+        "WB_LanguageSelect"
+      ],
+      "reason": "MediaPlayer is a runtime-owned media object with no standalone payload; the bundle records its identity for runtime media setup.",
+      "reason_code": "media_player_runtime_object",
+      "referenced_by": [
+        "default:Default__WB_Boot_C.FamMediaPlayer",
+        "default:Default__WB_LanguageSelect_C.FamMediaPlayer"
+      ],
+      "source_package_path": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Art/UI/Boot/MP_Boot_Fam.uasset",
+      "status": "runtime_owned",
+      "ue_path": "/Game/Bacchus/Art/UI/Boot/MP_Boot_Fam.MP_Boot_Fam"
+    },
+    {
+      "asset_ref_entries": 1,
+      "class": "MediaPlayer",
+      "declared_class": "MediaPlayer",
+      "kind": "object_ref",
+      "name": "MP_MainGame_Runskill",
+      "occurrences": 1,
+      "packages": [
+        "WB_MainGame_RunSkill"
+      ],
+      "reason": "MediaPlayer is a runtime-owned media object with no standalone payload; the bundle records its identity for runtime media setup.",
+      "reason_code": "media_player_runtime_object",
+      "referenced_by": [
+        "default:Default__WB_MainGame_RunSkill_C.MediaPlayer"
+      ],
+      "source_package_path": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Art/UI/MainGame/RunSkill/MP_MainGame_Runskill.uasset",
+      "status": "runtime_owned",
+      "ue_path": "/Game/Bacchus/Art/UI/MainGame/RunSkill/MP_MainGame_Runskill.MP_MainGame_Runskill"
+    },
+    {
+      "asset_ref_entries": 1,
+      "class": "MediaPlayer",
+      "declared_class": "MediaPlayer",
+      "kind": "object_ref",
+      "name": "MP_EventScript",
+      "occurrences": 1,
+      "packages": [
+        "WB_Title"
+      ],
+      "reason": "MediaPlayer is a runtime-owned media object with no standalone payload; the bundle records its identity for runtime media setup.",
+      "reason_code": "media_player_runtime_object",
+      "referenced_by": [
+        "default:Default__WB_Title_C.MediaPlayer"
+      ],
+      "source_package_path": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Event/MP_EventScript.uasset",
+      "status": "runtime_owned",
+      "ue_path": "/Game/Bacchus/Movie/Event/MP_EventScript.MP_EventScript"
+    },
+    {
+      "asset_ref_entries": 1,
+      "class": "MediaPlayer",
+      "declared_class": "MediaPlayer",
+      "kind": "object_ref",
+      "name": "MP_Logo",
+      "occurrences": 1,
+      "packages": [
+        "WB_Boot"
+      ],
+      "reason": "MediaPlayer is a runtime-owned media object with no standalone payload; the bundle records its identity for runtime media setup.",
+      "reason_code": "media_player_runtime_object",
+      "referenced_by": [
+        "default:Default__WB_Boot_C.MediaPlayer"
+      ],
+      "source_package_path": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Logo/MP_Logo.uasset",
+      "status": "runtime_owned",
+      "ue_path": "/Game/Bacchus/Movie/Logo/MP_Logo.MP_Logo"
+    },
+    {
+      "asset_ref_entries": 1,
+      "class": "NiagaraSystem",
+      "declared_class": "NiagaraSystem",
+      "kind": "object_ref",
+      "name": "NS_CardBurnFX",
+      "occurrences": 1,
+      "packages": [
+        "WB_CardBurnFX"
+      ],
+      "reason": "Niagara systems are not converted; FX runtime is outside the UI layout bundle.",
+      "reason_code": "niagara_not_converted",
+      "referenced_by": [
+        "widget:Overlay_0/BurnFX.NiagaraSystem"
+      ],
+      "status": "not_converted",
+      "ue_path": "/Game/Bacchus/Art/Prop/Skill/BurnFX/NS_CardBurnFX.NS_CardBurnFX"
+    },
+    {
+      "asset_ref_entries": 2,
+      "class": "PaperSprite",
+      "declared_class": "PaperSprite",
+      "kind": "object_ref",
+      "name": "T_GLASS_A_TYPEA_LOOP_0001_Sprite",
+      "occurrences": 3,
+      "packages": [
+        "WB_GameMenu",
+        "WB_GameOver_Gauge"
+      ],
+      "reason": "PaperSprite assets are not converted; the underlying Texture2D is resolved separately as related_texture_runtime_path.",
+      "reason_code": "paper_sprite_not_converted",
+      "referenced_by": [
+        "widget:Overlay_3/Overlay_Icon/Icon.Brush.ResourceObject",
+        "widget:Overlay_3/Overlay_Icon/Icon_Outline.Brush.ResourceObject",
+        "widget:Root/PanelOverlay/Content/GlassIcon.Brush.ResourceObject"
+      ],
+      "related_texture_asset_path": "/Game/Bacchus/Art/Prop/Glass/Texture/T_GLASS_A_TYPEA_LOOP/T_GLASS_A_TYPEA_LOOP_0001",
+      "related_texture_runtime_path": "textures/ui/art/prop/glass/texture/t_glass_a_typea_loop/t_glass_a_typea_loop_0001",
+      "status": "not_converted",
+      "ue_path": "/Game/Bacchus/Art/Prop/Glass/Texture/T_GLASS_A_TYPEA_LOOP/T_GLASS_A_TYPEA_LOOP_0001_Sprite.T_GLASS_A_TYPEA_LOOP_0001_Sprite"
+    },
+    {
+      "asset_ref_entries": 4,
+      "class": "SoundWave",
+      "declared_class": "SoundWave",
+      "duration_s": 0.644687,
+      "extracted_wav_path": "SE/CancelSelected.wav",
+      "kind": "object_ref",
+      "name": "CancelSelected",
+      "occurrences": 4,
+      "packages": [
+        "WB_Setting",
+        "WB_SoulTrickResult",
+        "WB_TipsList",
+        "WB_TrickList"
+      ],
+      "referenced_by": [
+        "default:Default__WB_SoulTrickResult_C.ReturnSound",
+        "default:Default__WB_TipsList_C.ReturnSound",
+        "default:Default__WB_TrickList_C.ReturnSound",
+        "widget:Root/PanelOverlay/Content/FooterOverlay/BackButton.Button Style.ClickedSlateSound.ResourceObject"
+      ],
+      "runtime_path": "audio/se/cancelselected",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Audio/SE/CancelSelected.CancelSelected"
+    },
+    {
+      "asset_ref_entries": 19,
+      "class": "SoundWave",
+      "declared_class": "SoundWave",
+      "duration_s": 0.24,
+      "extracted_wav_path": "SE/ClickButton.wav",
+      "kind": "object_ref",
+      "name": "ClickButton",
+      "occurrences": 35,
+      "packages": [
+        "WB_ChoiseSimpleButton",
+        "WB_Common_SkipButton",
+        "WB_Common_TrickCancelButton",
+        "WB_DifficultyCard",
+        "WB_GameMenu_OpenButton",
+        "WB_Guide_Button",
+        "WB_LevelUpOk",
+        "WB_MainGame_FamTrickHelpDialog",
+        "WB_MainGame_HandCheckButton",
+        "WB_MainGame_StatusCheckButton",
+        "WB_Setting_ChoiceButton",
+        "WB_Setting_ChoiceButtonLang",
+        "WB_Setting_OptionRow",
+        "WB_TipsList_Entry",
+        "WB_Title",
+        "WB_TrickList_Card",
+        "WB_TutorialDialog",
+        "WB_UINavButton_Text",
+        "WB_UINavButton_UseImage"
+      ],
+      "referenced_by": [
+        "default:Default__WB_ChoiseSimpleButton_C.Button Style.ClickedSlateSound.ResourceObject",
+        "default:Default__WB_ChoiseSimpleButton_C.StyleOverride.ClickedSlateSound.ResourceObject",
+        "default:Default__WB_Setting_ChoiceButtonLang_C.StyleOverride.PressedSlateSound.ResourceObject",
+        "default:Default__WB_Setting_ChoiceButton_C.StyleOverride.ClickedSlateSound.ResourceObject",
+        "default:Default__WB_Setting_OptionRow_C.StyleOverride.ClickedSlateSound.ResourceObject",
+        "default:Default__WB_Setting_OptionRow_C.StyleOverride.PressedSlateSound.ResourceObject",
+        "default:Default__WB_UINavButton_Text_C.Button Style.ClickedSlateSound.ResourceObject",
+        "default:Default__WB_UINavButton_UseImage_C.Button Style.PressedSlateSound.ResourceObject",
+        "widget:Overlay_0/SizeBox_0/OpenButton.WidgetStyle.ClickedSlateSound.ResourceObject",
+        "widget:Root/Box_StreamGuide/Overlay_StreamGuide/Button_StreamGuide.StyleOverride.PressedSlateSound.ResourceObject",
+        "widget:Root/Button_DeleteSaveGame.StyleOverride.PressedSlateSound.ResourceObject",
+        "widget:Root/DialogBox/OkButton.Button Style.ClickedSlateSound.ResourceObject",
+        "widget:Root/DialogBox/OkButton.StyleOverride.ClickedSlateSound.ResourceObject",
+        "widget:Root/OkButton.Button Style.ClickedSlateSound.ResourceObject",
+        "widget:Root/OkButton.Button Style.ClickedSlateSound.ResourceObject",
+        "widget:Root/OkButton.StyleOverride.ClickedSlateSound.ResourceObject",
+        "widget:Root/VerticalBox_0/Button_Continue.StyleOverride.PressedSlateSound.ResourceObject",
+        "widget:Root/VerticalBox_0/Button_Exit.StyleOverride.PressedSlateSound.ResourceObject",
+        "widget:Root/VerticalBox_0/Button_NewGame.StyleOverride.PressedSlateSound.ResourceObject",
+        "widget:Root/VerticalBox_0/Button_Setting.StyleOverride.PressedSlateSound.ResourceObject",
+        "widget:Root/VerticalBox_0/Overlay_Challenge/Button_Challenge.StyleOverride.PressedSlateSound.ResourceObject",
+        "widget:Root/VerticalBox_1/Button_Credits.StyleOverride.PressedSlateSound.ResourceObject",
+        "widget:Root/VerticalBox_1/Button_Discord.StyleOverride.PressedSlateSound.ResourceObject",
+        "widget:Root/VerticalBox_1/Button_Twitter.StyleOverride.PressedSlateSound.ResourceObject",
+        "widget:Root/VerticalBox_1/Overlay_Issue/Button_Issue.StyleOverride.PressedSlateSound.ResourceObject",
+        "widget:RootSize/OpenButton.WidgetStyle.ClickedSlateSound.ResourceObject",
+        "widget:RootSize/SkipButton.WidgetStyle.ClickedSlateSound.ResourceObject",
+        "widget:RootSize/SkipButton.WidgetStyle.ClickedSlateSound.ResourceObject",
+        "widget:SizeBox_0/NavButton.WidgetStyle.ClickedSlateSound.ResourceObject",
+        "widget:SizeBox_Root/Overlay_Entry/NavButton.WidgetStyle.ClickedSlateSound.ResourceObject",
+        "widget:SizeBox_Root/Overlay_Root/NavButton.WidgetStyle.ClickedSlateSound.ResourceObject",
+        "widget:SizeBox_Root/Overlay_Root/NavButton.WidgetStyle.ClickedSlateSound.ResourceObject",
+        "widget:SizeBox_Root/Overlay_Root/NavButton.WidgetStyle.PressedSlateSound.ResourceObject",
+        "widget:SizeBox_Root/Overlay_Root/OpenButton.WidgetStyle.PressedSlateSound.ResourceObject",
+        "widget:SizeBox_Root/Overlay_Root/OpenButton.WidgetStyle.PressedSlateSound.ResourceObject"
+      ],
+      "runtime_path": "audio/se/clickbutton",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Audio/SE/ClickButton.ClickButton"
+    },
+    {
+      "asset_ref_entries": 1,
+      "class": "SoundWave",
+      "declared_class": "SoundWave",
+      "duration_s": 2.717625,
+      "extracted_wav_path": "SE/DoorBell.wav",
+      "kind": "object_ref",
+      "name": "DoorBell",
+      "occurrences": 1,
+      "packages": [
+        "WB_Title"
+      ],
+      "referenced_by": [
+        "widget:Root/VerticalBox_0/Button_Continue.Button Style.PressedSlateSound.ResourceObject"
+      ],
+      "runtime_path": "audio/se/doorbell",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Audio/SE/DoorBell.DoorBell"
+    },
+    {
+      "asset_ref_entries": 1,
+      "class": "SoundWave",
+      "declared_class": "SoundWave",
+      "duration_s": 0.636271,
+      "extracted_wav_path": "SE/Error.wav",
+      "kind": "object_ref",
+      "name": "Error",
+      "occurrences": 1,
+      "packages": [
+        "WB_TipsList"
+      ],
+      "referenced_by": [
+        "default:Default__WB_TipsList_C.LockedSound"
+      ],
+      "runtime_path": "audio/se/error",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Audio/SE/Error.Error"
+    },
+    {
+      "asset_ref_entries": 18,
+      "class": "SoundWave",
+      "declared_class": "SoundWave",
+      "duration_s": 0.2415,
+      "extracted_wav_path": "SE/FocusButton.wav",
+      "kind": "object_ref",
+      "name": "FocusButton",
+      "occurrences": 23,
+      "packages": [
+        "WB_ChoiseSimpleButton",
+        "WB_Common_SkipButton",
+        "WB_Common_TrickCancelButton",
+        "WB_DifficultyCard",
+        "WB_GameMenu_OpenButton",
+        "WB_Guide_Button",
+        "WB_LevelUpOk",
+        "WB_MainGame_FamTrickHelpDialog",
+        "WB_Setting_ChoiceButton",
+        "WB_Setting_ChoiceButtonLang",
+        "WB_Setting_OptionRow",
+        "WB_Setting_TabButton",
+        "WB_Setting_VolumeRow",
+        "WB_TipsList_Entry",
+        "WB_TrickList_Card",
+        "WB_TutorialDialog",
+        "WB_UINavButton_Text",
+        "WB_UINavButton_UseImage"
+      ],
+      "referenced_by": [
+        "default:Default__WB_ChoiseSimpleButton_C.Button Style.HoveredSlateSound.ResourceObject",
+        "default:Default__WB_ChoiseSimpleButton_C.NavigatedSlateSound.ResourceObject",
+        "default:Default__WB_DifficultyCard_C.NavigatedSlateSound.ResourceObject",
+        "default:Default__WB_Setting_ChoiceButtonLang_C.NavigatedSlateSound.ResourceObject",
+        "default:Default__WB_Setting_ChoiceButton_C.NavigatedSlateSound.ResourceObject",
+        "default:Default__WB_Setting_OptionRow_C.NavigatedSlateSound.ResourceObject",
+        "default:Default__WB_Setting_VolumeRow_C.NavigatedSlateSound.ResourceObject",
+        "default:Default__WB_TipsList_Entry_C.NavigatedSlateSound.ResourceObject",
+        "default:Default__WB_TrickList_Card_C.NavigatedSlateSound.ResourceObject",
+        "default:Default__WB_UINavButton_Text_C.NavigatedSlateSound.ResourceObject",
+        "default:Default__WB_UINavButton_UseImage_C.NavigatedSlateSound.ResourceObject",
+        "widget:Overlay_0/SizeBox_0/OpenButton.WidgetStyle.HoveredSlateSound.ResourceObject",
+        "widget:Root/DialogBox/OkButton.Button Style.HoveredSlateSound.ResourceObject",
+        "widget:Root/DialogBox/OkButton.NavigatedSlateSound.ResourceObject",
+        "widget:Root/OkButton.Button Style.HoveredSlateSound.ResourceObject",
+        "widget:Root/OkButton.Button Style.HoveredSlateSound.ResourceObject",
+        "widget:Root/OkButton.NavigatedSlateSound.ResourceObject",
+        "widget:Root/OkButton.NavigatedSlateSound.ResourceObject",
+        "widget:RootSize/OpenButton.WidgetStyle.HoveredSlateSound.ResourceObject",
+        "widget:RootSize/SkipButton.WidgetStyle.HoveredSlateSound.ResourceObject",
+        "widget:RootSize/SkipButton.WidgetStyle.HoveredSlateSound.ResourceObject",
+        "widget:SizeBox_0/NavButton.WidgetStyle.HoveredSlateSound.ResourceObject",
+        "widget:SizeBox_Root/Overlay_Root/SectionButton.WidgetStyle.HoveredSlateSound.ResourceObject"
+      ],
+      "runtime_path": "audio/se/focusbutton",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Audio/SE/FocusButton.FocusButton"
+    },
+    {
+      "asset_ref_entries": 1,
+      "class": "SoundWave",
+      "declared_class": "SoundWave",
+      "duration_s": 0.357333,
+      "extracted_wav_path": "SE/Memo_Open.wav",
+      "kind": "object_ref",
+      "name": "Memo_Open",
+      "occurrences": 1,
+      "packages": [
+        "WB_TipsList"
+      ],
+      "referenced_by": [
+        "default:Default__WB_TipsList_C.OpenEntrySound"
+      ],
+      "runtime_path": "audio/se/memo_open",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Audio/SE/Memo_Open.Memo_Open"
+    },
+    {
+      "asset_ref_entries": 1,
+      "class": "SoundWave",
+      "declared_class": "SoundWave",
+      "duration_s": 0.047813,
+      "extracted_wav_path": "SE/MoveSlider.wav",
+      "kind": "object_ref",
+      "name": "MoveSlider",
+      "occurrences": 1,
+      "packages": [
+        "WB_Setting_VolumeRow"
+      ],
+      "referenced_by": [
+        "default:Default__WB_Setting_VolumeRow_C.ValueChangedSound"
+      ],
+      "runtime_path": "audio/se/moveslider",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Audio/SE/MoveSlider.MoveSlider"
+    },
+    {
+      "asset_ref_entries": 3,
+      "class": "SoundWave",
+      "declared_class": "SoundWave",
+      "duration_s": 0.1675,
+      "extracted_wav_path": "SE/Opendialog.wav",
+      "kind": "object_ref",
+      "name": "Opendialog",
+      "occurrences": 3,
+      "packages": [
+        "WB_Credits",
+        "WB_DifficultySelect",
+        "WB_Setting_Confirm"
+      ],
+      "referenced_by": [
+        "default:Default__WB_Credits_C.OpenSound",
+        "default:Default__WB_DifficultySelect_C.OpenSound",
+        "default:Default__WB_Setting_Confirm_C.OpenSound"
+      ],
+      "runtime_path": "audio/se/opendialog",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Audio/SE/Opendialog.Opendialog"
+    },
+    {
+      "asset_ref_entries": 1,
+      "class": "SoundWave",
+      "declared_class": "SoundWave",
+      "duration_s": 0.8125,
+      "extracted_wav_path": "SE/SwitchTab.wav",
+      "kind": "object_ref",
+      "name": "SwitchTab",
+      "occurrences": 1,
+      "packages": [
+        "WB_Setting_TabButton"
+      ],
+      "referenced_by": [
+        "widget:SizeBox_Root/Overlay_Root/SectionButton.WidgetStyle.PressedSlateSound.ResourceObject"
+      ],
+      "runtime_path": "audio/se/switchtab",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Audio/SE/SwitchTab.SwitchTab"
+    },
+    {
+      "asset_ref_entries": 1,
+      "class": "SoundWave",
+      "declared_class": "SoundWave",
+      "duration_s": 1.352708,
+      "extracted_wav_path": "SE/TrickCard_Lost.wav",
+      "kind": "object_ref",
+      "name": "TrickCard_Lost",
+      "occurrences": 1,
+      "packages": [
+        "WB_MainGame_BeforeStart_V2"
+      ],
+      "referenced_by": [
+        "default:Default__WB_MainGame_BeforeStart_V2_C.DiscardBurnSound"
+      ],
+      "runtime_path": "audio/se/trickcard_lost",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Audio/SE/TrickCard_Lost.TrickCard_Lost"
+    },
+    {
+      "asset_ref_entries": 2,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 256,
+      "kind": "object_ref",
+      "name": "T_GHOST_A_Menu_0001",
+      "occurrences": 2,
+      "packages": [
+        "WB_GameMenu_SoulButton",
+        "WB_SoulResult_SoulIcon"
+      ],
+      "referenced_by": [
+        "widget:SizeBox_Root/NavButton/SoulIcon.Brush.ResourceObject",
+        "widget:SizeBox_Root/SoulIcon.Brush.ResourceObject"
+      ],
+      "runtime_path": "textures/ui/art/character/ghost/texture_menu/t_ghost_a_menu/t_ghost_a_menu_0001",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/Character/Ghost/Texture_Menu/T_GHOST_A_Menu/T_GHOST_A_Menu_0001.T_GHOST_A_Menu_0001",
+      "width": 256
+    },
+    {
+      "asset_ref_entries": 1,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 800,
+      "kind": "object_ref",
+      "name": "T_CARD_I_99_Background",
+      "occurrences": 1,
+      "packages": [
+        "WB_TrickList_Card"
+      ],
+      "referenced_by": [
+        "widget:SizeBox_Root/Overlay_Root/NavButton/CardImage.Brush.ResourceObject"
+      ],
+      "runtime_path": "textures/ui/art/prop/card/t_card_i_99_background",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/Prop/Card/T_CARD_I_99_Background.T_CARD_I_99_Background",
+      "width": 452
+    },
+    {
+      "asset_ref_entries": 1,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 1500,
+      "kind": "object_ref",
+      "name": "T_BOTTLE_I_00_Hellmouth_010",
+      "occurrences": 1,
+      "packages": [
+        "WB_MainGame_Board_Drink"
+      ],
+      "referenced_by": [
+        "widget:Overlay_Score/SizeBox_0/VerticalBox_28/SizeBox_1/Image_67.Brush.ResourceObject"
+      ],
+      "runtime_path": "textures/ui/art/prop/drink/texture/t_bottle_i_00_hellmouth_010",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/Prop/Drink/Texture/T_BOTTLE_I_00_Hellmouth_010.T_BOTTLE_I_00_Hellmouth_010",
+      "width": 1500
+    },
+    {
+      "asset_ref_entries": 3,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 320,
+      "kind": "object_ref",
+      "name": "Bacchus_GUI_03_FamLINE_fam_serif_shadow",
+      "occurrences": 3,
+      "packages": [
+        "WB_ComicEvent",
+        "WB_MainGame_RunSkill",
+        "WB_SharedDialogue"
+      ],
+      "referenced_by": [
+        "widget:CanvasPanel_0/DialogueShadow.Brush.ResourceObject",
+        "widget:CanvasPanel_33/BK.Brush.ResourceObject",
+        "widget:Overlay_18/MovieDialogue/DialogueShadow.Brush.ResourceObject"
+      ],
+      "runtime_path": "textures/ui/common/bacchus_gui_03_famline_fam_serif_shadow",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/Common/Bacchus_GUI_03_FamLINE_fam_serif_shadow.Bacchus_GUI_03_FamLINE_fam_serif_shadow",
+      "width": 1920
+    },
+    {
+      "asset_ref_entries": 1,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 1080,
+      "kind": "object_ref",
+      "name": "Bacchus_GUI_28_MessageObi",
+      "occurrences": 1,
+      "packages": [
+        "WB_MessageBlackBelt"
+      ],
+      "referenced_by": [
+        "widget:Overlay_18/Image_23.Brush.ResourceObject"
+      ],
+      "runtime_path": "textures/ui/common/bacchus_gui_28_messageobi",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/Common/Bacchus_GUI_28_MessageObi.Bacchus_GUI_28_MessageObi",
+      "width": 1920
+    },
+    {
+      "asset_ref_entries": 1,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 332,
+      "kind": "object_ref",
+      "name": "N2_-_Number_blackborder",
+      "occurrences": 1,
+      "packages": [
+        "WB_MainGame_DrinkResult_Number"
+      ],
+      "referenced_by": [
+        "widget:Overlay_0/WidgetSwitcher_0/HorizontalBox_11/ImageLead.Brush.ResourceObject"
+      ],
+      "runtime_path": "textures/ui/common/number/n2_-_number_blackborder",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/Common/Number/N2_-_Number_blackborder.N2_-_Number_blackborder",
+      "width": 232
+    },
+    {
+      "asset_ref_entries": 2,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 332,
+      "kind": "object_ref",
+      "name": "N2_0_Number_blackborder",
+      "occurrences": 3,
+      "packages": [
+        "WB_GlassLabel",
+        "WB_MainGame_DrinkResult_Number"
+      ],
+      "referenced_by": [
+        "default:Default__WB_GlassLabel_C.DigitTextures{0}.value",
+        "default:Default__WB_MainGame_DrinkResult_Number_C.NumberTextures[0]",
+        "widget:Overlay_0/WidgetSwitcher_0/Image00.Brush.ResourceObject"
+      ],
+      "runtime_path": "textures/ui/common/number/n2_0_number_blackborder",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/Common/Number/N2_0_Number_blackborder.N2_0_Number_blackborder",
+      "width": 232
+    },
+    {
+      "asset_ref_entries": 2,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 328,
+      "kind": "object_ref",
+      "name": "N2_1_Number_blackborder",
+      "occurrences": 2,
+      "packages": [
+        "WB_GlassLabel",
+        "WB_MainGame_DrinkResult_Number"
+      ],
+      "referenced_by": [
+        "default:Default__WB_GlassLabel_C.DigitTextures{1}.value",
+        "default:Default__WB_MainGame_DrinkResult_Number_C.NumberTextures[1]"
+      ],
+      "runtime_path": "textures/ui/common/number/n2_1_number_blackborder",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/Common/Number/N2_1_Number_blackborder.N2_1_Number_blackborder",
+      "width": 136
+    },
+    {
+      "asset_ref_entries": 2,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 344,
+      "kind": "object_ref",
+      "name": "N2_2_Number_blackborder",
+      "occurrences": 2,
+      "packages": [
+        "WB_GlassLabel",
+        "WB_MainGame_DrinkResult_Number"
+      ],
+      "referenced_by": [
+        "default:Default__WB_GlassLabel_C.DigitTextures{2}.value",
+        "default:Default__WB_MainGame_DrinkResult_Number_C.NumberTextures[2]"
+      ],
+      "runtime_path": "textures/ui/common/number/n2_2_number_blackborder",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/Common/Number/N2_2_Number_blackborder.N2_2_Number_blackborder",
+      "width": 208
+    },
+    {
+      "asset_ref_entries": 2,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 348,
+      "kind": "object_ref",
+      "name": "N2_3_Number_blackborder",
+      "occurrences": 2,
+      "packages": [
+        "WB_GlassLabel",
+        "WB_MainGame_DrinkResult_Number"
+      ],
+      "referenced_by": [
+        "default:Default__WB_GlassLabel_C.DigitTextures{3}.value",
+        "default:Default__WB_MainGame_DrinkResult_Number_C.NumberTextures[3]"
+      ],
+      "runtime_path": "textures/ui/common/number/n2_3_number_blackborder",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/Common/Number/N2_3_Number_blackborder.N2_3_Number_blackborder",
+      "width": 192
+    },
+    {
+      "asset_ref_entries": 2,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 324,
+      "kind": "object_ref",
+      "name": "N2_4_Number_blackborder",
+      "occurrences": 2,
+      "packages": [
+        "WB_GlassLabel",
+        "WB_MainGame_DrinkResult_Number"
+      ],
+      "referenced_by": [
+        "default:Default__WB_GlassLabel_C.DigitTextures{4}.value",
+        "default:Default__WB_MainGame_DrinkResult_Number_C.NumberTextures[4]"
+      ],
+      "runtime_path": "textures/ui/common/number/n2_4_number_blackborder",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/Common/Number/N2_4_Number_blackborder.N2_4_Number_blackborder",
+      "width": 216
+    },
+    {
+      "asset_ref_entries": 2,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 336,
+      "kind": "object_ref",
+      "name": "N2_5_Number_blackborder",
+      "occurrences": 4,
+      "packages": [
+        "WB_GlassLabel",
+        "WB_MainGame_DrinkResult_Number"
+      ],
+      "referenced_by": [
+        "default:Default__WB_GlassLabel_C.DigitTextures{5}.value",
+        "default:Default__WB_MainGame_DrinkResult_Number_C.NumberTextures[5]",
+        "widget:Overlay_0/WidgetSwitcher_0/HorizontalBox_11/Image10.Brush.ResourceObject",
+        "widget:Overlay_0/WidgetSwitcher_0/HorizontalBox_11/Image11.Brush.ResourceObject"
+      ],
+      "runtime_path": "textures/ui/common/number/n2_5_number_blackborder",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/Common/Number/N2_5_Number_blackborder.N2_5_Number_blackborder",
+      "width": 188
+    },
+    {
+      "asset_ref_entries": 2,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 332,
+      "kind": "object_ref",
+      "name": "N2_6_Number_blackborder",
+      "occurrences": 2,
+      "packages": [
+        "WB_GlassLabel",
+        "WB_MainGame_DrinkResult_Number"
+      ],
+      "referenced_by": [
+        "default:Default__WB_GlassLabel_C.DigitTextures{6}.value",
+        "default:Default__WB_MainGame_DrinkResult_Number_C.NumberTextures[6]"
+      ],
+      "runtime_path": "textures/ui/common/number/n2_6_number_blackborder",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/Common/Number/N2_6_Number_blackborder.N2_6_Number_blackborder",
+      "width": 200
+    },
+    {
+      "asset_ref_entries": 2,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 344,
+      "kind": "object_ref",
+      "name": "N2_7_Number_blackborder",
+      "occurrences": 2,
+      "packages": [
+        "WB_GlassLabel",
+        "WB_MainGame_DrinkResult_Number"
+      ],
+      "referenced_by": [
+        "default:Default__WB_GlassLabel_C.DigitTextures{7}.value",
+        "default:Default__WB_MainGame_DrinkResult_Number_C.NumberTextures[7]"
+      ],
+      "runtime_path": "textures/ui/common/number/n2_7_number_blackborder",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/Common/Number/N2_7_Number_blackborder.N2_7_Number_blackborder",
+      "width": 200
+    },
+    {
+      "asset_ref_entries": 2,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 332,
+      "kind": "object_ref",
+      "name": "N2_8_Number_blackborder",
+      "occurrences": 2,
+      "packages": [
+        "WB_GlassLabel",
+        "WB_MainGame_DrinkResult_Number"
+      ],
+      "referenced_by": [
+        "default:Default__WB_GlassLabel_C.DigitTextures{8}.value",
+        "default:Default__WB_MainGame_DrinkResult_Number_C.NumberTextures[8]"
+      ],
+      "runtime_path": "textures/ui/common/number/n2_8_number_blackborder",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/Common/Number/N2_8_Number_blackborder.N2_8_Number_blackborder",
+      "width": 208
+    },
+    {
+      "asset_ref_entries": 2,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 332,
+      "kind": "object_ref",
+      "name": "N2_9_Number_blackborder",
+      "occurrences": 2,
+      "packages": [
+        "WB_GlassLabel",
+        "WB_MainGame_DrinkResult_Number"
+      ],
+      "referenced_by": [
+        "default:Default__WB_GlassLabel_C.DigitTextures{9}.value",
+        "default:Default__WB_MainGame_DrinkResult_Number_C.NumberTextures[9]"
+      ],
+      "runtime_path": "textures/ui/common/number/n2_9_number_blackborder",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/Common/Number/N2_9_Number_blackborder.N2_9_Number_blackborder",
+      "width": 196
+    },
+    {
+      "asset_ref_entries": 1,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 418,
+      "kind": "object_ref",
+      "name": "N3_0_Number_focus",
+      "occurrences": 1,
+      "packages": [
+        "WB_GlassLabel"
+      ],
+      "referenced_by": [
+        "default:Default__WB_GlassLabel_C.DigitFocusTextures{0}.value"
+      ],
+      "runtime_path": "textures/ui/common/number/n3_0_number_focus",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/Common/Number/N3_0_Number_focus.N3_0_Number_focus",
+      "width": 317
+    },
+    {
+      "asset_ref_entries": 1,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 414,
+      "kind": "object_ref",
+      "name": "N3_1_Number_focus",
+      "occurrences": 1,
+      "packages": [
+        "WB_GlassLabel"
+      ],
+      "referenced_by": [
+        "default:Default__WB_GlassLabel_C.DigitFocusTextures{1}.value"
+      ],
+      "runtime_path": "textures/ui/common/number/n3_1_number_focus",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/Common/Number/N3_1_Number_focus.N3_1_Number_focus",
+      "width": 224
+    },
+    {
+      "asset_ref_entries": 1,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 431,
+      "kind": "object_ref",
+      "name": "N3_2_Number_focus",
+      "occurrences": 1,
+      "packages": [
+        "WB_GlassLabel"
+      ],
+      "referenced_by": [
+        "default:Default__WB_GlassLabel_C.DigitFocusTextures{2}.value"
+      ],
+      "runtime_path": "textures/ui/common/number/n3_2_number_focus",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/Common/Number/N3_2_Number_focus.N3_2_Number_focus",
+      "width": 292
+    },
+    {
+      "asset_ref_entries": 1,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 433,
+      "kind": "object_ref",
+      "name": "N3_3_Number_focus",
+      "occurrences": 1,
+      "packages": [
+        "WB_GlassLabel"
+      ],
+      "referenced_by": [
+        "default:Default__WB_GlassLabel_C.DigitFocusTextures{3}.value"
+      ],
+      "runtime_path": "textures/ui/common/number/n3_3_number_focus",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/Common/Number/N3_3_Number_focus.N3_3_Number_focus",
+      "width": 280
+    },
+    {
+      "asset_ref_entries": 1,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 412,
+      "kind": "object_ref",
+      "name": "N3_4_Number_focus",
+      "occurrences": 1,
+      "packages": [
+        "WB_GlassLabel"
+      ],
+      "referenced_by": [
+        "default:Default__WB_GlassLabel_C.DigitFocusTextures{4}.value"
+      ],
+      "runtime_path": "textures/ui/common/number/n3_4_number_focus",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/Common/Number/N3_4_Number_focus.N3_4_Number_focus",
+      "width": 303
+    },
+    {
+      "asset_ref_entries": 1,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 422,
+      "kind": "object_ref",
+      "name": "N3_5_Number_focus",
+      "occurrences": 1,
+      "packages": [
+        "WB_GlassLabel"
+      ],
+      "referenced_by": [
+        "default:Default__WB_GlassLabel_C.DigitFocusTextures{5}.value"
+      ],
+      "runtime_path": "textures/ui/common/number/n3_5_number_focus",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/Common/Number/N3_5_Number_focus.N3_5_Number_focus",
+      "width": 276
+    },
+    {
+      "asset_ref_entries": 1,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 417,
+      "kind": "object_ref",
+      "name": "N3_6_Number_focus",
+      "occurrences": 1,
+      "packages": [
+        "WB_GlassLabel"
+      ],
+      "referenced_by": [
+        "default:Default__WB_GlassLabel_C.DigitFocusTextures{6}.value"
+      ],
+      "runtime_path": "textures/ui/common/number/n3_6_number_focus",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/Common/Number/N3_6_Number_focus.N3_6_Number_focus",
+      "width": 287
+    },
+    {
+      "asset_ref_entries": 1,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 431,
+      "kind": "object_ref",
+      "name": "N3_7_Number_focus",
+      "occurrences": 1,
+      "packages": [
+        "WB_GlassLabel"
+      ],
+      "referenced_by": [
+        "default:Default__WB_GlassLabel_C.DigitFocusTextures{7}.value"
+      ],
+      "runtime_path": "textures/ui/common/number/n3_7_number_focus",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/Common/Number/N3_7_Number_focus.N3_7_Number_focus",
+      "width": 286
+    },
+    {
+      "asset_ref_entries": 1,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 418,
+      "kind": "object_ref",
+      "name": "N3_8_Number_focus",
+      "occurrences": 1,
+      "packages": [
+        "WB_GlassLabel"
+      ],
+      "referenced_by": [
+        "default:Default__WB_GlassLabel_C.DigitFocusTextures{8}.value"
+      ],
+      "runtime_path": "textures/ui/common/number/n3_8_number_focus",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/Common/Number/N3_8_Number_focus.N3_8_Number_focus",
+      "width": 293
+    },
+    {
+      "asset_ref_entries": 1,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 418,
+      "kind": "object_ref",
+      "name": "N3_9_Number_focus",
+      "occurrences": 1,
+      "packages": [
+        "WB_GlassLabel"
+      ],
+      "referenced_by": [
+        "default:Default__WB_GlassLabel_C.DigitFocusTextures{9}.value"
+      ],
+      "runtime_path": "textures/ui/common/number/n3_9_number_focus",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/Common/Number/N3_9_Number_focus.N3_9_Number_focus",
+      "width": 282
+    },
+    {
+      "asset_ref_entries": 7,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 164,
+      "kind": "object_ref",
+      "name": "Base_Button_Hovered_",
+      "occurrences": 12,
+      "packages": [
+        "WB_Setting_ChoiceButton",
+        "WB_Setting_ChoiceButtonLang",
+        "WB_Setting_TabButton",
+        "WB_TipsList_Entry",
+        "WB_Title",
+        "WB_TutorialDialogButton",
+        "WB_UINavButton_Text"
+      ],
+      "referenced_by": [
+        "default:Default__WB_UINavButton_Text_C.Button Style.Hovered.ResourceObject",
+        "widget:Root/VerticalBox_0/Button_Continue.Button Style.Hovered.ResourceObject",
+        "widget:Root/VerticalBox_0/Button_Exit.Button Style.Hovered.ResourceObject",
+        "widget:Root/VerticalBox_0/Button_NewGame.Button Style.Hovered.ResourceObject",
+        "widget:Root/VerticalBox_0/Button_Setting.Button Style.Hovered.ResourceObject",
+        "widget:Root/VerticalBox_0/Overlay_Challenge/Button_Challenge.Button Style.Hovered.ResourceObject",
+        "widget:SizeBox_0/NavButton.WidgetStyle.Hovered.ResourceObject",
+        "widget:SizeBox_Root/Overlay_Entry/NavButton.WidgetStyle.Hovered.ResourceObject",
+        "widget:SizeBox_Root/Overlay_Root/SectionButton.WidgetStyle.Hovered.ResourceObject",
+        "widget:SizeBox_Root/Overlay_Root/SelectedImage.Brush.ResourceObject",
+        "widget:SizeBox_Root/Overlay_Root/SelectedImage.Brush.ResourceObject",
+        "widget:SizeBox_Root/Overlay_Root/SelectedImage.Brush.ResourceObject"
+      ],
+      "runtime_path": "textures/ui/common/texture/base_button_hovered",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/Common/Texture/Base_Button_Hovered_.Base_Button_Hovered_",
+      "width": 940
+    },
+    {
+      "asset_ref_entries": 5,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 164,
+      "kind": "object_ref",
+      "name": "Base_Button_Normal_",
+      "occurrences": 17,
+      "packages": [
+        "WB_Setting_TabButton",
+        "WB_TipsList_Entry",
+        "WB_Title",
+        "WB_TutorialDialogButton",
+        "WB_UINavButton_Text"
+      ],
+      "referenced_by": [
+        "default:Default__WB_UINavButton_Text_C.Button Style.Disabled.ResourceObject",
+        "default:Default__WB_UINavButton_Text_C.Button Style.Normal.ResourceObject",
+        "widget:Root/VerticalBox_0/Button_Continue.Button Style.Disabled.ResourceObject",
+        "widget:Root/VerticalBox_0/Button_Continue.Button Style.Normal.ResourceObject",
+        "widget:Root/VerticalBox_0/Button_Exit.Button Style.Disabled.ResourceObject",
+        "widget:Root/VerticalBox_0/Button_Exit.Button Style.Normal.ResourceObject",
+        "widget:Root/VerticalBox_0/Button_NewGame.Button Style.Disabled.ResourceObject",
+        "widget:Root/VerticalBox_0/Button_NewGame.Button Style.Normal.ResourceObject",
+        "widget:Root/VerticalBox_0/Button_Setting.Button Style.Disabled.ResourceObject",
+        "widget:Root/VerticalBox_0/Button_Setting.Button Style.Normal.ResourceObject",
+        "widget:Root/VerticalBox_0/Overlay_Challenge/Button_Challenge.Button Style.Disabled.ResourceObject",
+        "widget:Root/VerticalBox_0/Overlay_Challenge/Button_Challenge.Button Style.Normal.ResourceObject",
+        "widget:SizeBox_0/NavButton.WidgetStyle.Normal.ResourceObject",
+        "widget:SizeBox_Root/Overlay_Entry/NavButton.WidgetStyle.Disabled.ResourceObject",
+        "widget:SizeBox_Root/Overlay_Entry/NavButton.WidgetStyle.Normal.ResourceObject",
+        "widget:SizeBox_Root/Overlay_Root/SectionButton.WidgetStyle.Disabled.ResourceObject",
+        "widget:SizeBox_Root/Overlay_Root/SectionButton.WidgetStyle.Normal.ResourceObject"
+      ],
+      "runtime_path": "textures/ui/common/texture/base_button_normal",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/Common/Texture/Base_Button_Normal_.Base_Button_Normal_",
+      "width": 940
+    },
+    {
+      "asset_ref_entries": 5,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 148,
+      "kind": "object_ref",
+      "name": "Base_Button_Pressed_",
+      "occurrences": 9,
+      "packages": [
+        "WB_Setting_TabButton",
+        "WB_TipsList_Entry",
+        "WB_Title",
+        "WB_TutorialDialogButton",
+        "WB_UINavButton_Text"
+      ],
+      "referenced_by": [
+        "default:Default__WB_UINavButton_Text_C.Button Style.Pressed.ResourceObject",
+        "widget:Root/VerticalBox_0/Button_Continue.Button Style.Pressed.ResourceObject",
+        "widget:Root/VerticalBox_0/Button_Exit.Button Style.Pressed.ResourceObject",
+        "widget:Root/VerticalBox_0/Button_NewGame.Button Style.Pressed.ResourceObject",
+        "widget:Root/VerticalBox_0/Button_Setting.Button Style.Pressed.ResourceObject",
+        "widget:Root/VerticalBox_0/Overlay_Challenge/Button_Challenge.Button Style.Pressed.ResourceObject",
+        "widget:SizeBox_0/NavButton.WidgetStyle.Pressed.ResourceObject",
+        "widget:SizeBox_Root/Overlay_Entry/NavButton.WidgetStyle.Pressed.ResourceObject",
+        "widget:SizeBox_Root/Overlay_Root/SectionButton.WidgetStyle.Pressed.ResourceObject"
+      ],
+      "runtime_path": "textures/ui/common/texture/base_button_pressed",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/Common/Texture/Base_Button_Pressed_.Base_Button_Pressed_",
+      "width": 940
+    },
+    {
+      "asset_ref_entries": 1,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 472,
+      "kind": "object_ref",
+      "name": "FRAME_HEADING_NORMAL",
+      "occurrences": 2,
+      "packages": [
+        "WB_Common_Frame"
+      ],
+      "referenced_by": [
+        "default:Default__WB_Common_Frame_C.HeadingFrameTexture",
+        "widget:Overlay_0/HeadingRoot/HeadingFrameImage.Brush.ResourceObject"
+      ],
+      "runtime_path": "textures/ui/common/texture/frame_heading_normal",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/Common/Texture/FRAME_HEADING_NORMAL.FRAME_HEADING_NORMAL",
+      "width": 1844
+    },
+    {
+      "asset_ref_entries": 1,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 472,
+      "kind": "object_ref",
+      "name": "FRAME_HEADING_SERIF",
+      "occurrences": 1,
+      "packages": [
+        "WB_Common_Frame"
+      ],
+      "referenced_by": [
+        "default:Default__WB_Common_Frame_C.HeadingFrameSerifTexture"
+      ],
+      "runtime_path": "textures/ui/common/texture/frame_heading_serif",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/Common/Texture/FRAME_HEADING_SERIF.FRAME_HEADING_SERIF",
+      "width": 1844
+    },
+    {
+      "asset_ref_entries": 1,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 500,
+      "kind": "object_ref",
+      "name": "HELP_ICON",
+      "occurrences": 3,
+      "packages": [
+        "WB_Guide_Button"
+      ],
+      "referenced_by": [
+        "widget:Overlay_0/SizeBox_0/OpenButton.WidgetStyle.Hovered.ResourceObject",
+        "widget:Overlay_0/SizeBox_0/OpenButton.WidgetStyle.Normal.ResourceObject",
+        "widget:Overlay_0/SizeBox_0/OpenButton.WidgetStyle.Pressed.ResourceObject"
+      ],
+      "runtime_path": "textures/ui/common/texture/help_icon",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/Common/Texture/HELP_ICON.HELP_ICON",
+      "width": 500
+    },
+    {
+      "asset_ref_entries": 1,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 36,
+      "kind": "object_ref",
+      "name": "fam_serif_Wait_icon",
+      "occurrences": 1,
+      "packages": [
+        "WB_MainGame_DialogueText"
+      ],
+      "referenced_by": [
+        "widget:Overlay_0/HorizontalBox_0/Image_WaitNext.Brush.ResourceObject"
+      ],
+      "runtime_path": "textures/ui/common/texture/fam_serif_wait_icon",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/Common/Texture/fam_serif_Wait_icon.fam_serif_Wait_icon",
+      "width": 76
+    },
+    {
+      "asset_ref_entries": 5,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 108,
+      "kind": "object_ref",
+      "name": "title03_Button_Hovered_",
+      "occurrences": 11,
+      "packages": [
+        "WB_MainGame_HandCheckButton",
+        "WB_MainGame_StatusCheckButton",
+        "WB_Setting",
+        "WB_Setting_ChoiceButtonLang",
+        "WB_Title"
+      ],
+      "referenced_by": [
+        "default:Default__WB_Setting_ChoiceButtonLang_C.StyleOverride.Hovered.ResourceObject",
+        "widget:Root/Box_StreamGuide/Overlay_StreamGuide/Button_StreamGuide.Button Style.Hovered.ResourceObject",
+        "widget:Root/Button_DeleteSaveGame.Button Style.Hovered.ResourceObject",
+        "widget:Root/PanelOverlay/Content/HeaderOverlay/DefaultButton.Button Style.Hovered.ResourceObject",
+        "widget:Root/VerticalBox_1/Button_Credits.Button Style.Hovered.ResourceObject",
+        "widget:Root/VerticalBox_1/Button_Discord.Button Style.Hovered.ResourceObject",
+        "widget:Root/VerticalBox_1/Button_Twitter.Button Style.Hovered.ResourceObject",
+        "widget:Root/VerticalBox_1/Overlay_Issue/Button_Issue.Button Style.Hovered.ResourceObject",
+        "widget:SizeBox_Root/Overlay_Root/NavButton.WidgetStyle.Hovered.ResourceObject",
+        "widget:SizeBox_Root/Overlay_Root/OpenButton.WidgetStyle.Hovered.ResourceObject",
+        "widget:SizeBox_Root/Overlay_Root/OpenButton.WidgetStyle.Hovered.ResourceObject"
+      ],
+      "runtime_path": "textures/ui/common/texture/title03_button_hovered",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/Common/Texture/title03_Button_Hovered_.title03_Button_Hovered_",
+      "width": 532
+    },
+    {
+      "asset_ref_entries": 5,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 112,
+      "kind": "object_ref",
+      "name": "title03_Button_Normal_",
+      "occurrences": 11,
+      "packages": [
+        "WB_MainGame_HandCheckButton",
+        "WB_MainGame_StatusCheckButton",
+        "WB_Setting",
+        "WB_Setting_ChoiceButtonLang",
+        "WB_Title"
+      ],
+      "referenced_by": [
+        "default:Default__WB_Setting_ChoiceButtonLang_C.StyleOverride.Normal.ResourceObject",
+        "widget:Root/Box_StreamGuide/Overlay_StreamGuide/Button_StreamGuide.Button Style.Normal.ResourceObject",
+        "widget:Root/Button_DeleteSaveGame.Button Style.Normal.ResourceObject",
+        "widget:Root/PanelOverlay/Content/HeaderOverlay/DefaultButton.Button Style.Normal.ResourceObject",
+        "widget:Root/VerticalBox_1/Button_Credits.Button Style.Normal.ResourceObject",
+        "widget:Root/VerticalBox_1/Button_Discord.Button Style.Normal.ResourceObject",
+        "widget:Root/VerticalBox_1/Button_Twitter.Button Style.Normal.ResourceObject",
+        "widget:Root/VerticalBox_1/Overlay_Issue/Button_Issue.Button Style.Normal.ResourceObject",
+        "widget:SizeBox_Root/Overlay_Root/NavButton.WidgetStyle.Normal.ResourceObject",
+        "widget:SizeBox_Root/Overlay_Root/OpenButton.WidgetStyle.Normal.ResourceObject",
+        "widget:SizeBox_Root/Overlay_Root/OpenButton.WidgetStyle.Normal.ResourceObject"
+      ],
+      "runtime_path": "textures/ui/common/texture/title03_button_normal",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/Common/Texture/title03_Button_Normal_.title03_Button_Normal_",
+      "width": 532
+    },
+    {
+      "asset_ref_entries": 5,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 108,
+      "kind": "object_ref",
+      "name": "title03_Button_Pressed_",
+      "occurrences": 11,
+      "packages": [
+        "WB_MainGame_HandCheckButton",
+        "WB_MainGame_StatusCheckButton",
+        "WB_Setting",
+        "WB_Setting_ChoiceButtonLang",
+        "WB_Title"
+      ],
+      "referenced_by": [
+        "default:Default__WB_Setting_ChoiceButtonLang_C.StyleOverride.Pressed.ResourceObject",
+        "widget:Root/Box_StreamGuide/Overlay_StreamGuide/Button_StreamGuide.Button Style.Pressed.ResourceObject",
+        "widget:Root/Button_DeleteSaveGame.Button Style.Pressed.ResourceObject",
+        "widget:Root/PanelOverlay/Content/HeaderOverlay/DefaultButton.Button Style.Pressed.ResourceObject",
+        "widget:Root/VerticalBox_1/Button_Credits.Button Style.Pressed.ResourceObject",
+        "widget:Root/VerticalBox_1/Button_Discord.Button Style.Pressed.ResourceObject",
+        "widget:Root/VerticalBox_1/Button_Twitter.Button Style.Pressed.ResourceObject",
+        "widget:Root/VerticalBox_1/Overlay_Issue/Button_Issue.Button Style.Pressed.ResourceObject",
+        "widget:SizeBox_Root/Overlay_Root/NavButton.WidgetStyle.Pressed.ResourceObject",
+        "widget:SizeBox_Root/Overlay_Root/OpenButton.WidgetStyle.Pressed.ResourceObject",
+        "widget:SizeBox_Root/Overlay_Root/OpenButton.WidgetStyle.Pressed.ResourceObject"
+      ],
+      "runtime_path": "textures/ui/common/texture/title03_button_pressed",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/Common/Texture/title03_Button_Pressed_.title03_Button_Pressed_",
+      "width": 532
+    },
+    {
+      "asset_ref_entries": 2,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 8,
+      "kind": "object_ref",
+      "name": "line_0316",
+      "occurrences": 2,
+      "packages": [
+        "WB_CommonDialogue",
+        "WB_CommonDialogue_ForSearch"
+      ],
+      "referenced_by": [
+        "widget:Overlay_1/Overlay_16/VerticalBox_110/Image_Line.Brush.ResourceObject",
+        "widget:Root/SizeBox_DialogueFrame/Overlay_16/VerticalBox_110/Image_44.Brush.ResourceObject"
+      ],
+      "runtime_path": "textures/ui/common/line_0316",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/Common/line_0316.line_0316",
+      "width": 1812
+    },
+    {
+      "asset_ref_entries": 1,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 660,
+      "kind": "object_ref",
+      "name": "Bacchus_GUI_01_DaialogueBASE-01_DialogueBox",
+      "occurrences": 1,
+      "packages": [
+        "WB_MainGame_SelectGlassGuide"
+      ],
+      "referenced_by": [
+        "widget:Overlay_Root/Image_Plate.Brush.ResourceObject"
+      ],
+      "runtime_path": "textures/ui/daialogue/bacchus_gui_01_daialoguebase-01_psd/bacchus_gui_01_daialoguebase-01_dialoguebox",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/Daialogue/Bacchus_GUI_01_DaialogueBASE-01_psd/Bacchus_GUI_01_DaialogueBASE-01_DialogueBox.Bacchus_GUI_01_DaialogueBASE-01_DialogueBox",
+      "width": 1970
+    },
+    {
+      "asset_ref_entries": 3,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 72,
+      "kind": "object_ref",
+      "name": "Bacchus_GUI_01_DaialogueBASE-02_Fam_Obi",
+      "occurrences": 3,
+      "packages": [
+        "WB_MainGame_DrinkDeckBonus",
+        "WB_OverkillBonus",
+        "WB_TutorialDialog"
+      ],
+      "referenced_by": [
+        "default:Default__WB_OverkillBonus_C.BandBrush.ResourceObject",
+        "default:Default__WB_TutorialDialog_C.FamTrickTitleBrush.ResourceObject",
+        "widget:CanvasPanel_54/Overlay_85/VerticalBox_26/Overlay_0/DialogueBox_Obi.Brush.ResourceObject"
+      ],
+      "runtime_path": "textures/ui/daialogue/bacchus_gui_01_daialoguebase-02_psd/bacchus_gui_01_daialoguebase-02_fam_obi",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/Daialogue/Bacchus_GUI_01_DaialogueBASE-02_psd/Bacchus_GUI_01_DaialogueBASE-02_Fam_Obi.Bacchus_GUI_01_DaialogueBASE-02_Fam_Obi",
+      "width": 872
+    },
+    {
+      "asset_ref_entries": 1,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 1128,
+      "kind": "object_ref",
+      "name": "Bacchus_GUI_02_DaialogueSUB_DialogueBox_sub",
+      "occurrences": 1,
+      "packages": [
+        "WB_RewardAcceptDialogue"
+      ],
+      "referenced_by": [
+        "widget:Root/DialogueBox_sub.Brush.ResourceObject"
+      ],
+      "runtime_path": "textures/ui/daialogue/bacchus_gui_02_daialoguesub_psd/bacchus_gui_02_daialoguesub_dialoguebox_sub",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/Daialogue/Bacchus_GUI_02_DaialogueSUB_psd/Bacchus_GUI_02_DaialogueSUB_DialogueBox_sub.Bacchus_GUI_02_DaialogueSUB_DialogueBox_sub",
+      "width": 1968
+    },
+    {
+      "asset_ref_entries": 3,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 164,
+      "kind": "object_ref",
+      "name": "Bacchus_GUI_05_AcceptBUTTON_Base_Button_Hovered",
+      "occurrences": 5,
+      "packages": [
+        "WB_ChoiseSimpleButton",
+        "WB_CommonButton",
+        "WB_TutorialDialogButton"
+      ],
+      "referenced_by": [
+        "default:Default__WB_ChoiseSimpleButton_C.Button Style.Hovered.ResourceObject",
+        "default:Default__WB_ChoiseSimpleButton_C.StyleOverride.Hovered.ResourceObject",
+        "default:Default__WB_TutorialDialogButton_C.Button Style.Hovered.ResourceObject",
+        "default:Default__WB_TutorialDialogButton_C.StyleOverride.Hovered.ResourceObject",
+        "widget:Overlay_0/SizeBox_0/Base.WidgetStyle.Hovered.ResourceObject"
+      ],
+      "runtime_path": "textures/ui/daialogue/bacchus_gui_05_acceptbutton_psd/bacchus_gui_05_acceptbutton_base_button_hovered",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/Daialogue/Bacchus_GUI_05_AcceptBUTTON_psd/Bacchus_GUI_05_AcceptBUTTON_Base_Button_Hovered.Bacchus_GUI_05_AcceptBUTTON_Base_Button_Hovered",
+      "width": 940
+    },
+    {
+      "asset_ref_entries": 3,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 164,
+      "kind": "object_ref",
+      "name": "Bacchus_GUI_05_AcceptBUTTON_Base_Button_Normal",
+      "occurrences": 5,
+      "packages": [
+        "WB_ChoiseSimpleButton",
+        "WB_CommonButton",
+        "WB_TutorialDialogButton"
+      ],
+      "referenced_by": [
+        "default:Default__WB_ChoiseSimpleButton_C.Button Style.Normal.ResourceObject",
+        "default:Default__WB_ChoiseSimpleButton_C.StyleOverride.Normal.ResourceObject",
+        "default:Default__WB_TutorialDialogButton_C.Button Style.Normal.ResourceObject",
+        "default:Default__WB_TutorialDialogButton_C.StyleOverride.Normal.ResourceObject",
+        "widget:Overlay_0/SizeBox_0/Base.WidgetStyle.Normal.ResourceObject"
+      ],
+      "runtime_path": "textures/ui/daialogue/bacchus_gui_05_acceptbutton_psd/bacchus_gui_05_acceptbutton_base_button_normal",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/Daialogue/Bacchus_GUI_05_AcceptBUTTON_psd/Bacchus_GUI_05_AcceptBUTTON_Base_Button_Normal.Bacchus_GUI_05_AcceptBUTTON_Base_Button_Normal",
+      "width": 940
+    },
+    {
+      "asset_ref_entries": 3,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 164,
+      "kind": "object_ref",
+      "name": "Bacchus_GUI_05_AcceptBUTTON_Base_Button_Pressed",
+      "occurrences": 5,
+      "packages": [
+        "WB_ChoiseSimpleButton",
+        "WB_CommonButton",
+        "WB_TutorialDialogButton"
+      ],
+      "referenced_by": [
+        "default:Default__WB_ChoiseSimpleButton_C.Button Style.Pressed.ResourceObject",
+        "default:Default__WB_ChoiseSimpleButton_C.StyleOverride.Pressed.ResourceObject",
+        "default:Default__WB_TutorialDialogButton_C.Button Style.Pressed.ResourceObject",
+        "default:Default__WB_TutorialDialogButton_C.StyleOverride.Pressed.ResourceObject",
+        "widget:Overlay_0/SizeBox_0/Base.WidgetStyle.Pressed.ResourceObject"
+      ],
+      "runtime_path": "textures/ui/daialogue/bacchus_gui_05_acceptbutton_psd/bacchus_gui_05_acceptbutton_base_button_pressed",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/Daialogue/Bacchus_GUI_05_AcceptBUTTON_psd/Bacchus_GUI_05_AcceptBUTTON_Base_Button_Pressed.Bacchus_GUI_05_AcceptBUTTON_Base_Button_Pressed",
+      "width": 940
+    },
+    {
+      "asset_ref_entries": 2,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 104,
+      "kind": "object_ref",
+      "name": "Bacchus_GUI_06_HandUI_OK-Cancel-01_normal_Hand_money_coin",
+      "occurrences": 3,
+      "packages": [
+        "WB_Choise",
+        "WB_CommonDialogue"
+      ],
+      "referenced_by": [
+        "widget:CanvasPanel_12/Root_Hand_Left/Root_Hand_Left_text/WidgetSwitcher_Text_Left/Overlay_165/SizeBox_0/VerticalBox_0/HorizontalBox_0/Hand_money_coin.Brush.ResourceObject",
+        "widget:CanvasPanel_12/Root_Hand_Right/Root_Hand_text_Right/WidgetSwitcher_Text_Right/Overlay_UseCoin_Right/SizeBox_UseCoin_Right/VerticalBox_UseCoin_Right/HorizontalBox_UseCoin_Right/Hand_money_coin_Right.Brush.ResourceObject",
+        "widget:Overlay_1/HorizontalBox_TrickCost/Image_TrickCostCoin.Brush.ResourceObject"
+      ],
+      "runtime_path": "textures/ui/bacchus_gui_06_handui_ok-cancel-01_normal_hand_money_co_5c437e21",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/Daialogue/Bacchus_GUI_06_HandUI_OK-Cancel-01_normal_psd/Bacchus_GUI_06_HandUI_OK-Cancel-01_normal_Hand_money_coin.Bacchus_GUI_06_HandUI_OK-Cancel-01_normal_Hand_money_coin",
+      "width": 104
+    },
+    {
+      "asset_ref_entries": 2,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 228,
+      "kind": "object_ref",
+      "name": "Bacchus_GUI_06_HandUI_OK-Cancel-01_normal_Hand_normal_obi_1W_Dup_0",
+      "occurrences": 2,
+      "packages": [
+        "WB_Choise",
+        "WB_ChoiseHandItem_Right"
+      ],
+      "referenced_by": [
+        "widget:CanvasPanel_12/Root_Hand_Right/Root_Hand_text_Right/WidgetSwitcher_Image_Right/Root_1W_Right/Obi_Right_1W.Brush.ResourceObject",
+        "widget:Overlay_19/Root_Hand_Right/Root_Hand_text_Right/WidgetSwitcher_Image_Right/Root_1W_Right/Obi_Right_1W.Brush.ResourceObject"
+      ],
+      "runtime_path": "textures/ui/bacchus_gui_06_handui_ok-cancel-01_normal_hand_normal_o_3f3198ef",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/Daialogue/Bacchus_GUI_06_HandUI_OK-Cancel-01_normal_psd/Bacchus_GUI_06_HandUI_OK-Cancel-01_normal_Hand_normal_obi_1W_Dup_0.Bacchus_GUI_06_HandUI_OK-Cancel-01_normal_Hand_normal_obi_1W_Dup_0",
+      "width": 992
+    },
+    {
+      "asset_ref_entries": 1,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 228,
+      "kind": "object_ref",
+      "name": "Bacchus_GUI_06_HandUI_OK-Cancel-01_normal_Hand_normal_obi_1W_Dup_1",
+      "occurrences": 1,
+      "packages": [
+        "WB_Choise"
+      ],
+      "referenced_by": [
+        "widget:CanvasPanel_12/Root_Hand_Left/Root_Hand_Left_text/WidgetSwitcher_Image_Left/Root_1W/Obi_Left_1W.Brush.ResourceObject"
+      ],
+      "runtime_path": "textures/ui/bacchus_gui_06_handui_ok-cancel-01_normal_hand_normal_o_35348728",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/Daialogue/Bacchus_GUI_06_HandUI_OK-Cancel-01_normal_psd/Bacchus_GUI_06_HandUI_OK-Cancel-01_normal_Hand_normal_obi_1W_Dup_1.Bacchus_GUI_06_HandUI_OK-Cancel-01_normal_Hand_normal_obi_1W_Dup_1",
+      "width": 996
+    },
+    {
+      "asset_ref_entries": 1,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 352,
+      "kind": "object_ref",
+      "name": "Bacchus_GUI_06_HandUI_OK-Cancel-01_normal_Hand_normal_obi_2W_Dup_0",
+      "occurrences": 1,
+      "packages": [
+        "WB_Choise"
+      ],
+      "referenced_by": [
+        "widget:CanvasPanel_12/Root_Hand_Left/Root_Hand_Left_text/WidgetSwitcher_Image_Left/Root_2W/Obi_Left_2W.Brush.ResourceObject"
+      ],
+      "runtime_path": "textures/ui/bacchus_gui_06_handui_ok-cancel-01_normal_hand_normal_o_c67a92b5",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/Daialogue/Bacchus_GUI_06_HandUI_OK-Cancel-01_normal_psd/Bacchus_GUI_06_HandUI_OK-Cancel-01_normal_Hand_normal_obi_2W_Dup_0.Bacchus_GUI_06_HandUI_OK-Cancel-01_normal_Hand_normal_obi_2W_Dup_0",
+      "width": 1008
+    },
+    {
+      "asset_ref_entries": 2,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 352,
+      "kind": "object_ref",
+      "name": "Bacchus_GUI_06_HandUI_OK-Cancel-01_normal_Hand_normal_obi_2W_Dup_1",
+      "occurrences": 2,
+      "packages": [
+        "WB_Choise",
+        "WB_ChoiseHandItem_Right"
+      ],
+      "referenced_by": [
+        "widget:CanvasPanel_12/Root_Hand_Right/Root_Hand_text_Right/WidgetSwitcher_Image_Right/Root_2W_Right/Obi_Right_2W.Brush.ResourceObject",
+        "widget:Overlay_19/Root_Hand_Right/Root_Hand_text_Right/WidgetSwitcher_Image_Right/Root_2W_Right/Obi_Right_2W.Brush.ResourceObject"
+      ],
+      "runtime_path": "textures/ui/bacchus_gui_06_handui_ok-cancel-01_normal_hand_normal_o_d8d4c40e",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/Daialogue/Bacchus_GUI_06_HandUI_OK-Cancel-01_normal_psd/Bacchus_GUI_06_HandUI_OK-Cancel-01_normal_Hand_normal_obi_2W_Dup_1.Bacchus_GUI_06_HandUI_OK-Cancel-01_normal_Hand_normal_obi_2W_Dup_1",
+      "width": 1008
+    },
+    {
+      "asset_ref_entries": 1,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 468,
+      "kind": "object_ref",
+      "name": "Bacchus_GUI_06_HandUI_OK-Cancel-01_normal_Hand_normal_obi_3W_Dup_0",
+      "occurrences": 1,
+      "packages": [
+        "WB_Choise"
+      ],
+      "referenced_by": [
+        "widget:CanvasPanel_12/Root_Hand_Right/Root_Hand_text_Right/WidgetSwitcher_Image_Right/Root_3W_Right/Obi_Right_3W.Brush.ResourceObject"
+      ],
+      "runtime_path": "textures/ui/bacchus_gui_06_handui_ok-cancel-01_normal_hand_normal_o_24e99c7a",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/Daialogue/Bacchus_GUI_06_HandUI_OK-Cancel-01_normal_psd/Bacchus_GUI_06_HandUI_OK-Cancel-01_normal_Hand_normal_obi_3W_Dup_0.Bacchus_GUI_06_HandUI_OK-Cancel-01_normal_Hand_normal_obi_3W_Dup_0",
+      "width": 1052
+    },
+    {
+      "asset_ref_entries": 1,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 468,
+      "kind": "object_ref",
+      "name": "Bacchus_GUI_06_HandUI_OK-Cancel-01_normal_Hand_normal_obi_3W_Dup_1",
+      "occurrences": 1,
+      "packages": [
+        "WB_Choise"
+      ],
+      "referenced_by": [
+        "widget:CanvasPanel_12/Root_Hand_Left/Root_Hand_Left_text/WidgetSwitcher_Image_Left/Root_3W/Obi_Left_3W.Brush.ResourceObject"
+      ],
+      "runtime_path": "textures/ui/bacchus_gui_06_handui_ok-cancel-01_normal_hand_normal_o_f2aedf9e",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/Daialogue/Bacchus_GUI_06_HandUI_OK-Cancel-01_normal_psd/Bacchus_GUI_06_HandUI_OK-Cancel-01_normal_Hand_normal_obi_3W_Dup_1.Bacchus_GUI_06_HandUI_OK-Cancel-01_normal_Hand_normal_obi_3W_Dup_1",
+      "width": 1052
+    },
+    {
+      "asset_ref_entries": 2,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 216,
+      "kind": "object_ref",
+      "name": "Bacchus_GUI_08_Money_Money_obi",
+      "occurrences": 2,
+      "packages": [
+        "WB_Coin",
+        "WB_GameMenu"
+      ],
+      "referenced_by": [
+        "widget:Overlay_24/Money_obi.Brush.ResourceObject",
+        "widget:Root/PanelOverlay/Content/CoinBox/CoinBand.Brush.ResourceObject"
+      ],
+      "runtime_path": "textures/ui/daialogue/bacchus_gui_08_money_psd/bacchus_gui_08_money_money_obi",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/Daialogue/Bacchus_GUI_08_Money_psd/Bacchus_GUI_08_Money_Money_obi.Bacchus_GUI_08_Money_Money_obi",
+      "width": 912
+    },
+    {
+      "asset_ref_entries": 1,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 36,
+      "kind": "object_ref",
+      "name": "Bacchus_GUI_09_BOARDlayout_02_line_Dup_0",
+      "occurrences": 1,
+      "packages": [
+        "WB_MainGame_Board_Score"
+      ],
+      "referenced_by": [
+        "widget:Overlay_Score/VerticalBox/Image_135.Brush.ResourceObject"
+      ],
+      "runtime_path": "textures/ui/daialogue/bacchus_gui_09_boardlayout_02_psd/bacchus_gui_09_boardlayout_02_line_dup_0",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/Daialogue/Bacchus_GUI_09_BOARDlayout_02_psd/Bacchus_GUI_09_BOARDlayout_02_line_Dup_0.Bacchus_GUI_09_BOARDlayout_02_line_Dup_0",
+      "width": 288
+    },
+    {
+      "asset_ref_entries": 1,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 608,
+      "kind": "object_ref",
+      "name": "Bacchus_GUI_09_BOARDlayout_02_shikiri",
+      "occurrences": 1,
+      "packages": [
+        "WB_MainGame_Board"
+      ],
+      "referenced_by": [
+        "widget:CanvasPanel_24/WidgetSwitcher_117/Overlay_Score/HorizontalBox_65/Image_55.Brush.ResourceObject"
+      ],
+      "runtime_path": "textures/ui/daialogue/bacchus_gui_09_boardlayout_02_psd/bacchus_gui_09_boardlayout_02_shikiri",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/Daialogue/Bacchus_GUI_09_BOARDlayout_02_psd/Bacchus_GUI_09_BOARDlayout_02_shikiri.Bacchus_GUI_09_BOARDlayout_02_shikiri",
+      "width": 20
+    },
+    {
+      "asset_ref_entries": 1,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 532,
+      "kind": "object_ref",
+      "name": "Bacchus_GUI_10_CoinFlip_coin_back",
+      "occurrences": 1,
+      "packages": [
+        "WB_MainGame_DrinkDeckBonus"
+      ],
+      "referenced_by": [
+        "widget:CanvasPanel_54/Overlay_85/VerticalBox_26/HorizontalBox_57/HorizontalBox_59/Image_37.Brush.ResourceObject"
+      ],
+      "runtime_path": "textures/ui/daialogue/bacchus_gui_10_coinflip_psd/bacchus_gui_10_coinflip_coin_back",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/Daialogue/Bacchus_GUI_10_CoinFlip_psd/Bacchus_GUI_10_CoinFlip_coin_back.Bacchus_GUI_10_CoinFlip_coin_back",
+      "width": 532
+    },
+    {
+      "asset_ref_entries": 1,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 1092,
+      "kind": "object_ref",
+      "name": "Bacchus_GUI_11_Item_layout_ひも__1__psd",
+      "occurrences": 1,
+      "packages": [
+        "WB_MainGame_Rope"
+      ],
+      "referenced_by": [
+        "widget:CanvasPanel_16/Overlay_28/Rope.Brush.ResourceObject"
+      ],
+      "runtime_path": "textures/ui/daialogue/bacchus_gui_11_item_layout_psd/bacchus_gui_11_item_layout_1_psd",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/Daialogue/Bacchus_GUI_11_Item_layout_psd/Bacchus_GUI_11_Item_layout_ひも__1__psd.Bacchus_GUI_11_Item_layout_ひも__1__psd",
+      "width": 336
+    },
+    {
+      "asset_ref_entries": 2,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 172,
+      "kind": "object_ref",
+      "name": "Bacchus_GUI_16_Title_NEWGAME_Button_Hovered",
+      "occurrences": 2,
+      "packages": [
+        "WB_ChoiseSimpleButton",
+        "WB_UINavButton_Text"
+      ],
+      "referenced_by": [
+        "widget:SizeBox_0/NavButton.WidgetStyle.Hovered.ResourceObject",
+        "widget:SizeBox_0/NavButton.WidgetStyle.Hovered.ResourceObject"
+      ],
+      "runtime_path": "textures/ui/daialogue/bacchus_gui_16_title_psd/bacchus_gui_16_title_newgame_button_hovered",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/Daialogue/Bacchus_GUI_16_Title_psd/Bacchus_GUI_16_Title_NEWGAME_Button_Hovered.Bacchus_GUI_16_Title_NEWGAME_Button_Hovered",
+      "width": 748
+    },
+    {
+      "asset_ref_entries": 2,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 172,
+      "kind": "object_ref",
+      "name": "Bacchus_GUI_16_Title_NEWGAME_Button_Normal",
+      "occurrences": 2,
+      "packages": [
+        "WB_ChoiseSimpleButton",
+        "WB_UINavButton_Text"
+      ],
+      "referenced_by": [
+        "widget:SizeBox_0/NavButton.WidgetStyle.Normal.ResourceObject",
+        "widget:SizeBox_0/NavButton.WidgetStyle.Normal.ResourceObject"
+      ],
+      "runtime_path": "textures/ui/daialogue/bacchus_gui_16_title_psd/bacchus_gui_16_title_newgame_button_normal",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/Daialogue/Bacchus_GUI_16_Title_psd/Bacchus_GUI_16_Title_NEWGAME_Button_Normal.Bacchus_GUI_16_Title_NEWGAME_Button_Normal",
+      "width": 748
+    },
+    {
+      "asset_ref_entries": 2,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 172,
+      "kind": "object_ref",
+      "name": "Bacchus_GUI_16_Title_NEWGAME_Button_Pressed",
+      "occurrences": 2,
+      "packages": [
+        "WB_ChoiseSimpleButton",
+        "WB_UINavButton_Text"
+      ],
+      "referenced_by": [
+        "widget:SizeBox_0/NavButton.WidgetStyle.Pressed.ResourceObject",
+        "widget:SizeBox_0/NavButton.WidgetStyle.Pressed.ResourceObject"
+      ],
+      "runtime_path": "textures/ui/daialogue/bacchus_gui_16_title_psd/bacchus_gui_16_title_newgame_button_pressed",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/Daialogue/Bacchus_GUI_16_Title_psd/Bacchus_GUI_16_Title_NEWGAME_Button_Pressed.Bacchus_GUI_16_Title_NEWGAME_Button_Pressed",
+      "width": 748
+    },
+    {
+      "asset_ref_entries": 7,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 72,
+      "kind": "object_ref",
+      "name": "DialogueBox_Obi_White",
+      "occurrences": 8,
+      "packages": [
+        "WB_AutoSaveToast",
+        "WB_DifficultyCard",
+        "WB_GameMenu",
+        "WB_MainGame_CurrentFamRule",
+        "WB_MainGame_RountTurnCount",
+        "WB_SearchLevelRoundBanner",
+        "WB_TutorialDialog"
+      ],
+      "referenced_by": [
+        "widget:Overlay_16/VerticalBox_0/Overlay_Name/ImageBar.Brush.ResourceObject",
+        "widget:Overlay_16/VerticalBox_0/Overlay_Name2/ImageBar2.Brush.ResourceObject",
+        "widget:Overlay_18/Overlay_Round/Image_29.Brush.ResourceObject",
+        "widget:Root/DialogBox/Frame/SizeBox_0/ContentBox/TitlePanel/Image_TitleObi.Brush.ResourceObject",
+        "widget:Root/Overlay_Round/Image_Obi.Brush.ResourceObject",
+        "widget:Root/Overlay_Toast/Image_Obi.Brush.ResourceObject",
+        "widget:Root/PanelOverlay/Content/Overlay_0/RoundBox/RoundBand.Brush.ResourceObject",
+        "widget:SizeBox_Root/Overlay_Root/CardContent/CardBody/Header/BandRoot/Image_Band.Brush.ResourceObject"
+      ],
+      "runtime_path": "textures/ui/daialogue/dialoguebox_obi_white",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/Daialogue/DialogueBox_Obi_White.DialogueBox_Obi_White",
+      "width": 872
+    },
+    {
+      "asset_ref_entries": 1,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 236,
+      "kind": "object_ref",
+      "name": "POSEMENU",
+      "occurrences": 1,
+      "packages": [
+        "WB_GameMenu_OpenButton"
+      ],
+      "referenced_by": [
+        "widget:RootSize/OpenButton/ContentRow/Image_91.Brush.ResourceObject"
+      ],
+      "runtime_path": "textures/ui/gamemenu/posemenu",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/GameMenu/POSEMENU.POSEMENU",
+      "width": 392
+    },
+    {
+      "asset_ref_entries": 2,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 60,
+      "kind": "object_ref",
+      "name": "EXPbar_Negative",
+      "occurrences": 2,
+      "packages": [
+        "WB_GameMenu",
+        "WB_GameOver_Gauge"
+      ],
+      "referenced_by": [
+        "widget:Overlay_3/SizeBox_0/Overlay_Gauge/ProgressBar.WidgetStyle.BackgroundImage.ResourceObject",
+        "widget:Root/PanelOverlay/Content/XPBarBox/XPBarOverlay/XPBar.WidgetStyle.BackgroundImage.ResourceObject"
+      ],
+      "runtime_path": "textures/ui/gameover/expbar_negative",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/GameOver/EXPbar_Negative.EXPbar_Negative",
+      "width": 1280
+    },
+    {
+      "asset_ref_entries": 2,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 60,
+      "kind": "object_ref",
+      "name": "EXPbar_Positive",
+      "occurrences": 2,
+      "packages": [
+        "WB_GameMenu",
+        "WB_GameOver_Gauge"
+      ],
+      "referenced_by": [
+        "widget:Overlay_3/SizeBox_0/Overlay_Gauge/ProgressBar.WidgetStyle.FillImage.ResourceObject",
+        "widget:Root/PanelOverlay/Content/XPBarBox/XPBarOverlay/XPBar.WidgetStyle.FillImage.ResourceObject"
+      ],
+      "runtime_path": "textures/ui/gameover/expbar_positive",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/GameOver/EXPbar_Positive.EXPbar_Positive",
+      "width": 1280
+    },
+    {
+      "asset_ref_entries": 1,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 28,
+      "kind": "object_ref",
+      "name": "Triangle_arrow",
+      "occurrences": 1,
+      "packages": [
+        "WB_GameOver_StatusUp"
+      ],
+      "referenced_by": [
+        "widget:VerticalBox_0/HorizontalBox_22/SizeBox_1/Overlay_0/Image_Arrow.Brush.ResourceObject"
+      ],
+      "runtime_path": "textures/ui/gameover/triangle_arrow",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/GameOver/Triangle_arrow.Triangle_arrow",
+      "width": 20
+    },
+    {
+      "asset_ref_entries": 4,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 468,
+      "kind": "object_ref",
+      "name": "daialgue_0316",
+      "occurrences": 4,
+      "packages": [
+        "WB_DifficultyCard",
+        "WB_GameMenu",
+        "WB_SoulResult",
+        "WB_TrickList_RankPanel"
+      ],
+      "referenced_by": [
+        "widget:Root/PanelOverlay/Content/SoulPopup/SoulPopupBg.Brush.ResourceObject",
+        "widget:Root/SoulPopup/SoulPopupBg.Brush.ResourceObject",
+        "widget:SizeBox_Root/Overlay_Root/Background.Brush.ResourceObject",
+        "widget:SizeBox_Root/Overlay_Root/CardContent/Image_BG.Brush.ResourceObject"
+      ],
+      "runtime_path": "textures/ui/gameover/daialgue_0316",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/GameOver/daialgue_0316.daialgue_0316",
+      "width": 1968
+    },
+    {
+      "asset_ref_entries": 5,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 8,
+      "kind": "object_ref",
+      "name": "line_0316",
+      "occurrences": 14,
+      "packages": [
+        "WB_DifficultySelect",
+        "WB_GameMenu",
+        "WB_GameOver_StatusUp",
+        "WB_SoulResult",
+        "WB_TrickList_RankPanel"
+      ],
+      "referenced_by": [
+        "widget:Root/PanelOverlay/Content/Body/LeftPanel/Row_AlcoholMax/Row_AlcoholMax_Line.Brush.ResourceObject",
+        "widget:Root/PanelOverlay/Content/Body/LeftPanel/Row_HandLimit/Row_HandLimit_Line.Brush.ResourceObject",
+        "widget:Root/PanelOverlay/Content/Body/LeftPanel/Row_InitialHandCount/Row_InitialHandCount_Line.Brush.ResourceObject",
+        "widget:Root/PanelOverlay/Content/Body/LeftPanel/Row_LP/Row_LP_Line.Brush.ResourceObject",
+        "widget:Root/PanelOverlay/Content/StatusList/Row_Alcohol/Divider_Alcohol.Brush.ResourceObject",
+        "widget:Root/PanelOverlay/Content/StatusList/Row_HandLimit/Divider_HandLimit.Brush.ResourceObject",
+        "widget:Root/PanelOverlay/Content/StatusList/Row_InitialHand/Divider_InitialHand.Brush.ResourceObject",
+        "widget:Root/PanelOverlay/Content/StatusList/Row_LP/Divider_LP.Brush.ResourceObject",
+        "widget:Root/PanelOverlay/Content/StatusSize/StatusList/Row_Alcohol/Divider_Alcohol.Brush.ResourceObject",
+        "widget:Root/PanelOverlay/Content/StatusSize/StatusList/Row_HandLimit/Divider_HandLimit.Brush.ResourceObject",
+        "widget:Root/PanelOverlay/Content/StatusSize/StatusList/Row_InitialHand/Divider_InitialHand.Brush.ResourceObject",
+        "widget:Root/PanelOverlay/Content/StatusSize/StatusList/Row_LP/Divider_LP.Brush.ResourceObject",
+        "widget:SizeBox_Root/Overlay_Root/Content/Divider.Brush.ResourceObject",
+        "widget:VerticalBox_0/Image_94.Brush.ResourceObject"
+      ],
+      "runtime_path": "textures/ui/gameover/line_0316",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/GameOver/line_0316.line_0316",
+      "width": 1812
+    },
+    {
+      "asset_ref_entries": 3,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 76,
+      "kind": "object_ref",
+      "name": "obi_0316",
+      "occurrences": 3,
+      "packages": [
+        "WB_GameMenu",
+        "WB_SoulResult",
+        "WB_TrickList_RankPanel"
+      ],
+      "referenced_by": [
+        "widget:Root/PanelOverlay/Content/SoulPopup/SoulPopupContent/SoulPopupNameBand/SoulPopupNameBandImage.Brush.ResourceObject",
+        "widget:Root/SoulPopup/SoulPopupContent/SoulPopupNameBand/SoulPopupNameBandImage.Brush.ResourceObject",
+        "widget:SizeBox_Root/Overlay_Root/Content/NameBand/NameBandImage.Brush.ResourceObject"
+      ],
+      "runtime_path": "textures/ui/gameover/obi_0316",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/GameOver/obi_0316.obi_0316",
+      "width": 1140
+    },
+    {
+      "asset_ref_entries": 1,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 1080,
+      "kind": "object_ref",
+      "name": "BACCHUS_logo_A_RGB_SC_20260416",
+      "occurrences": 1,
+      "packages": [
+        "WB_Title_Logo"
+      ],
+      "referenced_by": [
+        "widget:WidgetSwitcher_20/Logozn.Brush.ResourceObject"
+      ],
+      "runtime_path": "textures/ui/logo/bacchus_logo_a_rgb_sc_20260416",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/Logo/BACCHUS_logo_A_RGB_SC_20260416.BACCHUS_logo_A_RGB_SC_20260416",
+      "width": 1920
+    },
+    {
+      "asset_ref_entries": 1,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 1056,
+      "kind": "object_ref",
+      "name": "BACCHUS_logo_mihon_EN",
+      "occurrences": 1,
+      "packages": [
+        "WB_Title_Logo"
+      ],
+      "referenced_by": [
+        "widget:WidgetSwitcher_20/LogoEn.Brush.ResourceObject"
+      ],
+      "runtime_path": "textures/ui/logo/bacchus_logo_mihon_en",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/Logo/BACCHUS_logo_mihon_EN.BACCHUS_logo_mihon_EN",
+      "width": 1876
+    },
+    {
+      "asset_ref_entries": 1,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 1056,
+      "kind": "object_ref",
+      "name": "BACCHUS_logo_mihon_JP_fix",
+      "occurrences": 1,
+      "packages": [
+        "WB_Title_Logo"
+      ],
+      "referenced_by": [
+        "widget:WidgetSwitcher_20/LogoJp.Brush.ResourceObject"
+      ],
+      "runtime_path": "textures/ui/logo/bacchus_logo_mihon_jp_fix",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/Logo/BACCHUS_logo_mihon_JP_fix.BACCHUS_logo_mihon_JP_fix",
+      "width": 1876
+    },
+    {
+      "asset_ref_entries": 2,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 60,
+      "kind": "object_ref",
+      "name": "T_CardCheck",
+      "occurrences": 2,
+      "packages": [
+        "WB_DifficultyCard",
+        "WB_MainGame_SkillCard"
+      ],
+      "referenced_by": [
+        "widget:Overlay_13/DiscardCheck.Brush.ResourceObject",
+        "widget:SizeBox_Root/Overlay_Root/CardContent/CardBody/Header/CheckRoot/CheckOverlay/Image_Check.Brush.ResourceObject"
+      ],
+      "runtime_path": "textures/ui/maingame/beforestart/t_cardcheck",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/MainGame/BeforeStart/T_CardCheck.T_CardCheck",
+      "width": 80
+    },
+    {
+      "asset_ref_entries": 2,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 76,
+      "kind": "object_ref",
+      "name": "T_MainGame_BeforeStart_V2_Obi",
+      "occurrences": 2,
+      "packages": [
+        "WB_CommonDialogue",
+        "WB_CommonDialogue_ForSearch"
+      ],
+      "referenced_by": [
+        "widget:Overlay_1/Overlay_16/VerticalBox_110/Overlay_0/DialogueBox_Obi.Brush.ResourceObject",
+        "widget:Root/SizeBox_DialogueFrame/Overlay_16/VerticalBox_110/Overlay_0/DialogueBox_Obi.Brush.ResourceObject"
+      ],
+      "runtime_path": "textures/ui/maingame/beforestart/t_maingame_beforestart_v2_obi",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/MainGame/BeforeStart/T_MainGame_BeforeStart_V2_Obi.T_MainGame_BeforeStart_V2_Obi",
+      "width": 1140
+    },
+    {
+      "asset_ref_entries": 5,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 468,
+      "kind": "object_ref",
+      "name": "daialgue_0316",
+      "occurrences": 5,
+      "packages": [
+        "WB_CommonDialogue",
+        "WB_CommonDialogue_ForSearch",
+        "WB_InteractInputButton",
+        "WB_MainGame_BeforeStart_V2",
+        "WB_MainGame_DrinkDeckBonus"
+      ],
+      "referenced_by": [
+        "widget:CanvasPanel_24/Overlay_31/DialogueBox.Brush.ResourceObject",
+        "widget:CanvasPanel_32/DiscardMessageBox/DiscardMessageBg.Brush.ResourceObject",
+        "widget:CanvasPanel_54/Overlay_85/DialogueBox.Brush.ResourceObject",
+        "widget:Overlay_1/DialogueBox.Brush.ResourceObject",
+        "widget:Root/SizeBox_DialogueFrame/Overlay_16/DialogueBox.Brush.ResourceObject"
+      ],
+      "runtime_path": "textures/ui/maingame/beforestart/daialgue_0316",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/MainGame/BeforeStart/daialgue_0316.daialgue_0316",
+      "width": 1968
+    },
+    {
+      "asset_ref_entries": 1,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 36,
+      "kind": "object_ref",
+      "name": "line_alcohol",
+      "occurrences": 1,
+      "packages": [
+        "WB_MainGame_Board_Drink"
+      ],
+      "referenced_by": [
+        "widget:Overlay_Score/SizeBox_0/VerticalBox_28/Image_Line0.Brush.ResourceObject"
+      ],
+      "runtime_path": "textures/ui/maingame/board/line_alcohol",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/MainGame/Board/line_alcohol.line_alcohol",
+      "width": 620
+    },
+    {
+      "asset_ref_entries": 2,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 1080,
+      "kind": "object_ref",
+      "name": "T_MainGame_RunSkillFrame",
+      "occurrences": 2,
+      "packages": [
+        "WB_Common_Frame",
+        "WB_GameOver"
+      ],
+      "referenced_by": [
+        "widget:CanvasPanel_19/Frame.Brush.ResourceObject",
+        "widget:Overlay_0/Frame.Brush.ResourceObject"
+      ],
+      "runtime_path": "textures/ui/maingame/runskill/t_maingame_runskillframe",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/MainGame/RunSkill/T_MainGame_RunSkillFrame.T_MainGame_RunSkillFrame",
+      "width": 1920
+    },
+    {
+      "asset_ref_entries": 2,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 112,
+      "kind": "object_ref",
+      "name": "T_StatusCheckButton_Fill",
+      "occurrences": 2,
+      "packages": [
+        "WB_MainGame_HandCheckButton",
+        "WB_MainGame_StatusCheckButton"
+      ],
+      "referenced_by": [
+        "widget:SizeBox_Root/Overlay_Root/Image_Backplate.Brush.ResourceObject",
+        "widget:SizeBox_Root/Overlay_Root/Image_Backplate.Brush.ResourceObject"
+      ],
+      "runtime_path": "textures/ui/maingame/statuscheck/t_statuscheckbutton_fill",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/MainGame/StatusCheck/T_StatusCheckButton_Fill.T_StatusCheckButton_Fill",
+      "width": 532
+    },
+    {
+      "asset_ref_entries": 7,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 1128,
+      "kind": "object_ref",
+      "name": "DialogueBox_sub",
+      "occurrences": 7,
+      "packages": [
+        "WB_GameMenu",
+        "WB_Setting",
+        "WB_Setting_Confirm",
+        "WB_SoulTrickResult",
+        "WB_TipsList",
+        "WB_TrickList",
+        "WB_TutorialDialog"
+      ],
+      "referenced_by": [
+        "widget:CanvasPanel_12/DialogBox/MessageBorder.Background.ResourceObject",
+        "widget:Root/DialogBox/Frame.Background.ResourceObject",
+        "widget:Root/PanelOverlay/BackgroundImage.Brush.ResourceObject",
+        "widget:Root/PanelOverlay/BackgroundImage.Brush.ResourceObject",
+        "widget:Root/PanelOverlay/BackgroundImage.Brush.ResourceObject",
+        "widget:Root/PanelOverlay/BackgroundImage.Brush.ResourceObject",
+        "widget:Root/PanelOverlay/BackgroundImage.Brush.ResourceObject"
+      ],
+      "runtime_path": "textures/ui/setting/texture/dialoguebox_sub",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/Setting/Texture/DialogueBox_sub.DialogueBox_sub",
+      "width": 1968
+    },
+    {
+      "asset_ref_entries": 1,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 69,
+      "kind": "object_ref",
+      "name": "checkbox_box",
+      "occurrences": 1,
+      "packages": [
+        "WB_DifficultyCard"
+      ],
+      "referenced_by": [
+        "widget:SizeBox_Root/Overlay_Root/CardContent/CardBody/Header/CheckRoot/CheckOverlay/Image_Box.Brush.ResourceObject"
+      ],
+      "runtime_path": "textures/ui/setting/texture/checkbox_box",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/Setting/Texture/checkbox_box.checkbox_box",
+      "width": 69
+    },
+    {
+      "asset_ref_entries": 2,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 148,
+      "kind": "object_ref",
+      "name": "zabuton_Hover",
+      "occurrences": 6,
+      "packages": [
+        "WB_Setting_OptionRow",
+        "WB_Setting_VolumeRow"
+      ],
+      "referenced_by": [
+        "default:Default__WB_Setting_OptionRow_C.StyleOverride.Hovered.ResourceObject",
+        "default:Default__WB_Setting_OptionRow_C.StyleOverride.Pressed.ResourceObject",
+        "widget:SizeBox_Root/NavButton.WidgetStyle.Hovered.ResourceObject",
+        "widget:SizeBox_Root/NavButton.WidgetStyle.Pressed.ResourceObject",
+        "widget:SizeBox_Root/Overlay_Root/NavButton.WidgetStyle.Hovered.ResourceObject",
+        "widget:SizeBox_Root/Overlay_Root/NavButton.WidgetStyle.Pressed.ResourceObject"
+      ],
+      "runtime_path": "textures/ui/setting/texture/zabuton_hover",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/Setting/Texture/zabuton_Hover.zabuton_Hover",
+      "width": 1512
+    },
+    {
+      "asset_ref_entries": 2,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 140,
+      "kind": "object_ref",
+      "name": "zabuton_Normal",
+      "occurrences": 3,
+      "packages": [
+        "WB_Setting_OptionRow",
+        "WB_Setting_VolumeRow"
+      ],
+      "referenced_by": [
+        "default:Default__WB_Setting_OptionRow_C.StyleOverride.Normal.ResourceObject",
+        "widget:SizeBox_Root/NavButton.WidgetStyle.Normal.ResourceObject",
+        "widget:SizeBox_Root/Overlay_Root/NavButton.WidgetStyle.Normal.ResourceObject"
+      ],
+      "runtime_path": "textures/ui/setting/texture/zabuton_normal",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/Setting/Texture/zabuton_Normal.zabuton_Normal",
+      "width": 1504
+    },
+    {
+      "asset_ref_entries": 1,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 1080,
+      "kind": "object_ref",
+      "name": "T_EVENT_000_095",
+      "occurrences": 2,
+      "packages": [
+        "WB_ComicEvent"
+      ],
+      "referenced_by": [
+        "default:Default__WB_ComicEvent_C.Texture",
+        "widget:CanvasPanel_0/ScaleBox_34/ScaleBox_35/Image.Brush.ResourceObject"
+      ],
+      "runtime_path": "textures/ui/eventscript/event/event_000/t_event_000_095",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/EventScript/Event/EVENT_000/T_EVENT_000_095.T_EVENT_000_095",
+      "width": 1920
+    },
+    {
+      "asset_ref_entries": 1,
+      "class": "Texture2D",
+      "declared_class": "Texture2D",
+      "height": 1080,
+      "kind": "object_ref",
+      "name": "T_EVENT_000_120",
+      "occurrences": 1,
+      "packages": [
+        "WB_ComicEvent"
+      ],
+      "referenced_by": [
+        "widget:CanvasPanel_0/ScaleBox_0/ImageFull.Brush.ResourceObject"
+      ],
+      "runtime_path": "textures/ui/eventscript/event/event_000/t_event_000_120",
+      "source_status": "extracted",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/EventScript/Event/EVENT_000/T_EVENT_000_120.T_EVENT_000_120",
+      "width": 1920
+    },
+    {
+      "asset_ref_entries": 2,
+      "class": "Texture2DArray",
+      "declared_class": "Texture2DArray",
+      "kind": "object_ref",
+      "layer_count": 4,
+      "layer_texture_paths": [
+        "textures/ui/art/character/player/media/t2darray_choise_wait/layer_000",
+        "textures/ui/art/character/player/media/t2darray_choise_wait/layer_001",
+        "textures/ui/art/character/player/media/t2darray_choise_wait/layer_002",
+        "textures/ui/art/character/player/media/t2darray_choise_wait/layer_003"
+      ],
+      "name": "T2DArray_Choise_Wait",
+      "occurrences": 3,
+      "packages": [
+        "WB_Choise",
+        "WB_ChoiseHandItem_Right"
+      ],
+      "reason": "Texture2DArray assets are not converted as GPU texture arrays; the extracted layer PNGs are listed as related layer_texture_paths.",
+      "reason_code": "texture_array_not_converted",
+      "referenced_by": [
+        "widget:CanvasPanel_12/Hand_L.Texture2DArray",
+        "widget:CanvasPanel_12/Hand_R.Texture2DArray",
+        "widget:Overlay_19/SizeBox_0/Hand_R.Texture2DArray"
+      ],
+      "source_status": "extracted",
+      "status": "not_converted",
+      "ue_path": "/Game/Bacchus/Art/Character/Player/Media/T2DArray_Choise_Wait.T2DArray_Choise_Wait"
+    },
+    {
+      "asset_ref_entries": 1,
+      "class": "Texture2DArray",
+      "declared_class": "Texture2DArray",
+      "kind": "object_ref",
+      "layer_count": 7,
+      "layer_texture_paths": [
+        "textures/ui/art/character/player/media/t2darray_player_cheer/layer_000",
+        "textures/ui/art/character/player/media/t2darray_player_cheer/layer_001",
+        "textures/ui/art/character/player/media/t2darray_player_cheer/layer_002",
+        "textures/ui/art/character/player/media/t2darray_player_cheer/layer_003",
+        "textures/ui/art/character/player/media/t2darray_player_cheer/layer_004",
+        "textures/ui/art/character/player/media/t2darray_player_cheer/layer_005",
+        "textures/ui/art/character/player/media/t2darray_player_cheer/layer_006"
+      ],
+      "name": "T2DArray_Player_Cheer",
+      "occurrences": 1,
+      "packages": [
+        "WB_PlayerAnimation"
+      ],
+      "reason": "Texture2DArray assets are not converted as GPU texture arrays; the extracted layer PNGs are listed as related layer_texture_paths.",
+      "reason_code": "texture_array_not_converted",
+      "referenced_by": [
+        "default:Default__WB_PlayerAnimation_C.Texture2DArray"
+      ],
+      "source_status": "extracted",
+      "status": "not_converted",
+      "ue_path": "/Game/Bacchus/Art/Character/Player/Media/T2DArray_Player_Cheer.T2DArray_Player_Cheer"
+    },
+    {
+      "asset_ref_entries": 1,
+      "bundle_package": "WB_CardBurnFX",
+      "class": "WidgetBlueprintGeneratedClass",
+      "declared_class": "WidgetBlueprintGeneratedClass",
+      "kind": "object_ref",
+      "name": "WB_CardBurnFX_C",
+      "occurrences": 1,
+      "packages": [
+        "WB_MainGame_BeforeStart_V2"
+      ],
+      "referenced_by": [
+        "default:Default__WB_MainGame_BeforeStart_V2_C.DiscardBurnFXClass"
+      ],
+      "runtime_path": "ui/widgets/wb_cardburnfx",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/Prop/Skill/BurnFX/WB_CardBurnFX.WB_CardBurnFX_C"
+    },
+    {
+      "asset_ref_entries": 1,
+      "bundle_package": "WB_ChoiseSimpleButton",
+      "class": "WidgetBlueprintGeneratedClass",
+      "declared_class": "WidgetBlueprintGeneratedClass",
+      "kind": "object_ref",
+      "name": "WB_ChoiseSimpleButton_C",
+      "occurrences": 1,
+      "packages": [
+        "WB_ChoiseSimple"
+      ],
+      "referenced_by": [
+        "default:Default__WB_ChoiseSimple_C.ChoiceButtonClass"
+      ],
+      "runtime_path": "ui/widgets/wb_choisesimplebutton",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/Choice/WB_ChoiseSimpleButton.WB_ChoiseSimpleButton_C"
+    },
+    {
+      "asset_ref_entries": 1,
+      "bundle_package": "WB_CommonDialogue",
+      "class": "WidgetBlueprintGeneratedClass",
+      "declared_class": "WidgetBlueprintGeneratedClass",
+      "kind": "object_ref",
+      "name": "WB_CommonDialogue_C",
+      "occurrences": 1,
+      "packages": [
+        "WB_MainGame_HandCheck"
+      ],
+      "referenced_by": [
+        "default:Default__WB_MainGame_HandCheck_C.DialogueClass"
+      ],
+      "runtime_path": "ui/widgets/wb_commondialogue",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/Common/WB_CommonDialogue.WB_CommonDialogue_C"
+    },
+    {
+      "asset_ref_entries": 1,
+      "bundle_package": "WB_Guide_Button",
+      "class": "WidgetBlueprintGeneratedClass",
+      "declared_class": "WidgetBlueprintGeneratedClass",
+      "kind": "object_ref",
+      "name": "WB_Guide_Button_C",
+      "occurrences": 1,
+      "packages": [
+        "WB_ChoiseSimple"
+      ],
+      "referenced_by": [
+        "default:Default__WB_ChoiseSimple_C.HelpButtonClass"
+      ],
+      "runtime_path": "ui/widgets/wb_guide_button",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/Common/WB_Guide_Button.WB_Guide_Button_C"
+    },
+    {
+      "asset_ref_entries": 1,
+      "bundle_package": "WB_GameMenu_QuitDialogue",
+      "class": "WidgetBlueprintGeneratedClass",
+      "declared_class": "WidgetBlueprintGeneratedClass",
+      "kind": "object_ref",
+      "name": "WB_GameMenu_QuitDialogue_C",
+      "occurrences": 1,
+      "packages": [
+        "WB_GameMenu"
+      ],
+      "referenced_by": [
+        "default:Default__WB_GameMenu_C.QuitDialogueWidgetClass"
+      ],
+      "runtime_path": "ui/widgets/wb_gamemenu_quitdialogue",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/GameMenu/WB_GameMenu_QuitDialogue.WB_GameMenu_QuitDialogue_C"
+    },
+    {
+      "asset_ref_entries": 2,
+      "bundle_package": "WB_GameMenu_SoulButton",
+      "class": "WidgetBlueprintGeneratedClass",
+      "declared_class": "WidgetBlueprintGeneratedClass",
+      "kind": "object_ref",
+      "name": "WB_GameMenu_SoulButton_C",
+      "occurrences": 2,
+      "packages": [
+        "WB_GameMenu",
+        "WB_SoulResult"
+      ],
+      "referenced_by": [
+        "default:Default__WB_GameMenu_C.SoulButtonClass",
+        "default:Default__WB_SoulResult_C.SoulButtonClass"
+      ],
+      "runtime_path": "ui/widgets/wb_gamemenu_soulbutton",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/GameMenu/WB_GameMenu_SoulButton.WB_GameMenu_SoulButton_C"
+    },
+    {
+      "asset_ref_entries": 1,
+      "bundle_package": "WB_TrickList",
+      "class": "WidgetBlueprintGeneratedClass",
+      "declared_class": "WidgetBlueprintGeneratedClass",
+      "kind": "object_ref",
+      "name": "WB_TrickList_C",
+      "occurrences": 1,
+      "packages": [
+        "WB_GameMenu"
+      ],
+      "referenced_by": [
+        "default:Default__WB_GameMenu_C.TrickListWidgetClass"
+      ],
+      "runtime_path": "ui/widgets/wb_tricklist",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/GameMenu/WB_TrickList.WB_TrickList_C"
+    },
+    {
+      "asset_ref_entries": 2,
+      "bundle_package": "WB_TrickList_Card",
+      "class": "WidgetBlueprintGeneratedClass",
+      "declared_class": "WidgetBlueprintGeneratedClass",
+      "kind": "object_ref",
+      "name": "WB_TrickList_Card_C",
+      "occurrences": 2,
+      "packages": [
+        "WB_SoulTrickResult",
+        "WB_TrickList"
+      ],
+      "referenced_by": [
+        "default:Default__WB_SoulTrickResult_C.CardClass",
+        "default:Default__WB_TrickList_C.CardClass"
+      ],
+      "runtime_path": "ui/widgets/wb_tricklist_card",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/GameMenu/WB_TrickList_Card.WB_TrickList_Card_C"
+    },
+    {
+      "asset_ref_entries": 3,
+      "bundle_package": "WB_TrickList_RankPanel",
+      "class": "WidgetBlueprintGeneratedClass",
+      "declared_class": "WidgetBlueprintGeneratedClass",
+      "kind": "object_ref",
+      "name": "WB_TrickList_RankPanel_C",
+      "occurrences": 3,
+      "packages": [
+        "WB_SoulTrickHelpDialog",
+        "WB_SoulTrickResult",
+        "WB_TrickList"
+      ],
+      "referenced_by": [
+        "default:Default__WB_SoulTrickHelpDialog_C.RankPanelClass",
+        "default:Default__WB_SoulTrickResult_C.RankPanelClass",
+        "default:Default__WB_TrickList_C.RankPanelClass"
+      ],
+      "runtime_path": "ui/widgets/wb_tricklist_rankpanel",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/GameMenu/WB_TrickList_RankPanel.WB_TrickList_RankPanel_C"
+    },
+    {
+      "asset_ref_entries": 1,
+      "bundle_package": "WB_LevelUpOk",
+      "class": "WidgetBlueprintGeneratedClass",
+      "declared_class": "WidgetBlueprintGeneratedClass",
+      "kind": "object_ref",
+      "name": "WB_LevelUpOk_C",
+      "occurrences": 1,
+      "packages": [
+        "WB_GameOver"
+      ],
+      "referenced_by": [
+        "default:Default__WB_GameOver_C.LevelUpOkWidgetClass"
+      ],
+      "runtime_path": "ui/widgets/wb_levelupok",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/GameOver/WB_LevelUpOk.WB_LevelUpOk_C"
+    },
+    {
+      "asset_ref_entries": 1,
+      "bundle_package": "WB_MainGame_SkillCard",
+      "class": "WidgetBlueprintGeneratedClass",
+      "declared_class": "WidgetBlueprintGeneratedClass",
+      "kind": "object_ref",
+      "name": "WB_MainGame_SkillCard_C",
+      "occurrences": 1,
+      "packages": [
+        "WB_MainGame_HandCheck"
+      ],
+      "referenced_by": [
+        "default:Default__WB_MainGame_HandCheck_C.CardClass"
+      ],
+      "runtime_path": "ui/widgets/wb_maingame_skillcard",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/MainGame/BeforeStart/WB_MainGame_SkillCard.WB_MainGame_SkillCard_C"
+    },
+    {
+      "asset_ref_entries": 1,
+      "bundle_package": "WB_MainGame_FamTrickHelpDialog",
+      "class": "WidgetBlueprintGeneratedClass",
+      "declared_class": "WidgetBlueprintGeneratedClass",
+      "kind": "object_ref",
+      "name": "WB_MainGame_FamTrickHelpDialog_C",
+      "occurrences": 2,
+      "packages": [
+        "WB_MainGame_CurrentFamRule"
+      ],
+      "referenced_by": [
+        "widget:Overlay_16/VerticalBox_0/Overlay_Name/WB_Guide_Button.FamTrickDialogClass",
+        "widget:Overlay_16/VerticalBox_0/Overlay_Name2/HelpButton_ActiveFamTrick2.FamTrickDialogClass"
+      ],
+      "runtime_path": "ui/widgets/wb_maingame_famtrickhelpdialog",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/MainGame/FamRule/WB_MainGame_FamTrickHelpDialog.WB_MainGame_FamTrickHelpDialog_C"
+    },
+    {
+      "asset_ref_entries": 1,
+      "bundle_package": "WB_MainGame_HandCheck",
+      "class": "WidgetBlueprintGeneratedClass",
+      "declared_class": "WidgetBlueprintGeneratedClass",
+      "kind": "object_ref",
+      "name": "WB_MainGame_HandCheck_C",
+      "occurrences": 1,
+      "packages": [
+        "WB_MainGame_HandCheckButton"
+      ],
+      "referenced_by": [
+        "default:Default__WB_MainGame_HandCheckButton_C.ScreenClass"
+      ],
+      "runtime_path": "ui/widgets/wb_maingame_handcheck",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/MainGame/StatusCheck/WB_MainGame_HandCheck.WB_MainGame_HandCheck_C"
+    },
+    {
+      "asset_ref_entries": 2,
+      "bundle_package": "WB_MainGame_StatusCheck",
+      "class": "WidgetBlueprintGeneratedClass",
+      "declared_class": "WidgetBlueprintGeneratedClass",
+      "kind": "object_ref",
+      "name": "WB_MainGame_StatusCheck_C",
+      "occurrences": 2,
+      "packages": [
+        "WB_MainGame",
+        "WB_MainGame_BeforeStart_V2"
+      ],
+      "referenced_by": [
+        "widget:CanvasPanel_0/StatusCheckButton.ScreenClass",
+        "widget:CanvasPanel_32/StatusCheckButton.ScreenClass"
+      ],
+      "runtime_path": "ui/widgets/wb_maingame_statuscheck",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/MainGame/StatusCheck/WB_MainGame_StatusCheck.WB_MainGame_StatusCheck_C"
+    },
+    {
+      "asset_ref_entries": 1,
+      "bundle_package": "WB_SoulResult_SoulIcon",
+      "class": "WidgetBlueprintGeneratedClass",
+      "declared_class": "WidgetBlueprintGeneratedClass",
+      "kind": "object_ref",
+      "name": "WB_SoulResult_SoulIcon_C",
+      "occurrences": 1,
+      "packages": [
+        "WB_SoulResult"
+      ],
+      "referenced_by": [
+        "default:Default__WB_SoulResult_C.SoulIconClass"
+      ],
+      "runtime_path": "ui/widgets/wb_soulresult_soulicon",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/SeachMode/WB_SoulResult_SoulIcon.WB_SoulResult_SoulIcon_C"
+    },
+    {
+      "asset_ref_entries": 1,
+      "bundle_package": "WB_SoulTrickHelpDialog",
+      "class": "WidgetBlueprintGeneratedClass",
+      "declared_class": "WidgetBlueprintGeneratedClass",
+      "kind": "object_ref",
+      "name": "WB_SoulTrickHelpDialog_C",
+      "occurrences": 1,
+      "packages": [
+        "WB_CommonDialogue_ForSearch"
+      ],
+      "referenced_by": [
+        "widget:Root/SizeBox_DialogueFrame/Overlay_16/SoulTrickHelpButton.SoulTrickDialogClass"
+      ],
+      "runtime_path": "ui/widgets/wb_soultrickhelpdialog",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/SeachMode/WB_SoulTrickHelpDialog.WB_SoulTrickHelpDialog_C"
+    },
+    {
+      "asset_ref_entries": 1,
+      "bundle_package": "WB_Setting_ChoiceButton",
+      "class": "WidgetBlueprintGeneratedClass",
+      "declared_class": "WidgetBlueprintGeneratedClass",
+      "kind": "object_ref",
+      "name": "WB_Setting_ChoiceButton_C",
+      "occurrences": 1,
+      "packages": [
+        "WB_Setting_OptionList"
+      ],
+      "referenced_by": [
+        "default:Default__WB_Setting_OptionList_C.ItemClass"
+      ],
+      "runtime_path": "ui/widgets/wb_setting_choicebutton",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/Setting/WB_Setting_ChoiceButton.WB_Setting_ChoiceButton_C"
+    },
+    {
+      "asset_ref_entries": 2,
+      "bundle_package": "WB_Setting_ChoiceButtonLang",
+      "class": "WidgetBlueprintGeneratedClass",
+      "declared_class": "WidgetBlueprintGeneratedClass",
+      "kind": "object_ref",
+      "name": "WB_Setting_ChoiceButtonLang_C",
+      "occurrences": 2,
+      "packages": [
+        "WB_LanguageSelect",
+        "WB_Setting"
+      ],
+      "referenced_by": [
+        "default:Default__WB_LanguageSelect_C.LanguageButtonClass",
+        "default:Default__WB_Setting_C.LanguageButtonClass"
+      ],
+      "runtime_path": "ui/widgets/wb_setting_choicebuttonlang",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/Setting/WB_Setting_ChoiceButtonLang.WB_Setting_ChoiceButtonLang_C"
+    },
+    {
+      "asset_ref_entries": 3,
+      "bundle_package": "WB_Setting_Confirm",
+      "class": "WidgetBlueprintGeneratedClass",
+      "declared_class": "WidgetBlueprintGeneratedClass",
+      "kind": "object_ref",
+      "name": "WB_Setting_Confirm_C",
+      "occurrences": 3,
+      "packages": [
+        "WB_ComicEvent",
+        "WB_GameMenu",
+        "WB_Setting"
+      ],
+      "referenced_by": [
+        "default:Default__WB_ComicEvent_C.SkipConfirmDialogClass",
+        "default:Default__WB_GameMenu_C.ConfirmDialogClass",
+        "default:Default__WB_Setting_C.ConfirmDialogClass"
+      ],
+      "runtime_path": "ui/widgets/wb_setting_confirm",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/Setting/WB_Setting_Confirm.WB_Setting_Confirm_C"
+    },
+    {
+      "asset_ref_entries": 1,
+      "bundle_package": "WB_Setting_OptionList",
+      "class": "WidgetBlueprintGeneratedClass",
+      "declared_class": "WidgetBlueprintGeneratedClass",
+      "kind": "object_ref",
+      "name": "WB_Setting_OptionList_C",
+      "occurrences": 1,
+      "packages": [
+        "WB_Setting"
+      ],
+      "referenced_by": [
+        "default:Default__WB_Setting_C.OptionListClass"
+      ],
+      "runtime_path": "ui/widgets/wb_setting_optionlist",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/Setting/WB_Setting_OptionList.WB_Setting_OptionList_C"
+    },
+    {
+      "asset_ref_entries": 1,
+      "bundle_package": "WB_TipsList_Entry",
+      "class": "WidgetBlueprintGeneratedClass",
+      "declared_class": "WidgetBlueprintGeneratedClass",
+      "kind": "object_ref",
+      "name": "WB_TipsList_Entry_C",
+      "occurrences": 1,
+      "packages": [
+        "WB_TipsList"
+      ],
+      "referenced_by": [
+        "default:Default__WB_TipsList_C.EntryClass"
+      ],
+      "runtime_path": "ui/widgets/wb_tipslist_entry",
+      "status": "resolved",
+      "ue_path": "/Game/Bacchus/Art/UI/Tips/WB_TipsList_Entry.WB_TipsList_Entry_C"
+    }
+  ],
+  "related_runtime_assets": {
+    "font_face_paths": [
+      "fonts/faces/amarante_regular",
+      "fonts/faces/mi_sans_demibold",
+      "fonts/faces/mi_sans_tc_demibold",
+      "fonts/faces/mi_sans_thai_demibold",
+      "fonts/faces/min_sans_semi_bold",
+      "fonts/faces/noto_emoji",
+      "fonts/faces/noto_sans_symbols",
+      "fonts/faces/noto_serif_black",
+      "fonts/faces/noto_serif_jp_black",
+      "fonts/faces/noto_serif_kr_black",
+      "fonts/faces/noto_serif_sc_black",
+      "fonts/faces/noto_serif_tc_black",
+      "fonts/faces/noto_serif_thai_black",
+      "fonts/faces/noto_serif_tibetan",
+      "fonts/faces/oswald_medium",
+      "fonts/faces/promptfont",
+      "fonts/faces/shippori_antique_b1_regular"
+    ],
+    "paper_sprite_texture_paths": [
+      "textures/ui/art/prop/glass/texture/t_glass_a_typea_loop/t_glass_a_typea_loop_0001"
+    ],
+    "texture_array_layer_paths": [
+      "textures/ui/art/character/player/media/t2darray_choise_wait/layer_000",
+      "textures/ui/art/character/player/media/t2darray_choise_wait/layer_001",
+      "textures/ui/art/character/player/media/t2darray_choise_wait/layer_002",
+      "textures/ui/art/character/player/media/t2darray_choise_wait/layer_003",
+      "textures/ui/art/character/player/media/t2darray_player_cheer/layer_000",
+      "textures/ui/art/character/player/media/t2darray_player_cheer/layer_001",
+      "textures/ui/art/character/player/media/t2darray_player_cheer/layer_002",
+      "textures/ui/art/character/player/media/t2darray_player_cheer/layer_003",
+      "textures/ui/art/character/player/media/t2darray_player_cheer/layer_004",
+      "textures/ui/art/character/player/media/t2darray_player_cheer/layer_005",
+      "textures/ui/art/character/player/media/t2darray_player_cheer/layer_006"
+    ]
+  },
+  "schema": "dgps4.ui_reference_integrity/1",
+  "summary": {
+    "asset_ref_entries": 381,
+    "declared_class_counts": {
+      "BCS_DrinkDataAsset": 3,
+      "BCS_SkillItemDataAsset": 2,
+      "BCS_StaffRollDataAsset": 1,
+      "BCS_TipsDataAsset": 1,
+      "CBS_ScriptAsset": 1,
+      "Class": 1,
+      "DataTable": 1,
+      "FileMediaSource": 4,
+      "Font": 5,
+      "Material": 9,
+      "MaterialInstanceConstant": 3,
+      "MediaPlayer": 4,
+      "NiagaraSystem": 1,
+      "None": 3,
+      "PaperSprite": 1,
+      "SoundWave": 10,
+      "Texture2D": 81,
+      "Texture2DArray": 2,
+      "WidgetBlueprintGeneratedClass": 21
+    },
+    "default_cdo_mismatches": 0,
+    "effective_class_counts": {
+      "BCS_DrinkDataAsset": 3,
+      "BCS_SkillItemDataAsset": 2,
+      "BCS_StaffRollDataAsset": 1,
+      "BCS_TipsDataAsset": 1,
+      "CBS_ScriptAsset": 1,
+      "Class": 1,
+      "DataTable": 1,
+      "FileMediaSource": 4,
+      "Font": 5,
+      "Material": 9,
+      "MaterialInstanceConstant": 3,
+      "MediaPlayer": 4,
+      "NiagaraSystem": 1,
+      "PaperSprite": 1,
+      "SoundWave": 10,
+      "Texture2D": 82,
+      "Texture2DArray": 2,
+      "WidgetBlueprintGeneratedClass": 23
+    },
+    "engine_internal_refs": 1,
+    "explained_unresolved_refs": 21,
+    "external_dataset_refs": 9,
+    "localization_key_occurrences": 142,
+    "localization_keys_missing": 0,
+    "localization_keys_referenced": 91,
+    "localization_keys_resolved": 91,
+    "missing_runtime_assets": 0,
+    "not_converted_refs": 16,
+    "reason_code_counts": {
+      "engine_script_enum": 1,
+      "material_instance_not_converted": 3,
+      "material_not_converted": 9,
+      "media_player_runtime_object": 4,
+      "niagara_not_converted": 1,
+      "paper_sprite_not_converted": 1,
+      "texture_array_not_converted": 2
+    },
+    "reference_occurrences": 583,
+    "related_runtime_assets": {
+      "paper_sprite_texture_paths": 1,
+      "texture_array_layer_paths": 11
+    },
+    "resolved_or_external_refs": 133,
+    "resolved_refs": 124,
+    "runtime_owned_refs": 4,
+    "sounds_without_extracted_wav": 0,
+    "status_counts": {
+      "engine_internal": 1,
+      "external_dataset": 9,
+      "not_converted": 16,
+      "resolved": 124,
+      "runtime_owned": 4
+    },
+    "status_occurrence_counts": {
+      "engine_internal": 5,
+      "external_dataset": 13,
+      "not_converted": 28,
+      "resolved": 532,
+      "runtime_owned": 5
+    },
+    "text_bindings_bad": 0,
+    "text_bindings_default": 55,
+    "text_bindings_total": 279,
+    "text_bindings_widget": 224,
+    "unexplained_unresolved_refs": 0,
+    "unique_refs": 154
+  },
+  "unexplained": []
+}
