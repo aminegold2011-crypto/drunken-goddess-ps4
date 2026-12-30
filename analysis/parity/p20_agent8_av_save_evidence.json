@@ -1,0 +1,1074 @@
+{
+  "audio": {
+    "actual_sequence": [
+      {
+        "action": "play",
+        "channel": "bgm",
+        "cue": "bgm/bgm010",
+        "loop": true,
+        "tick": 2571,
+        "type": "audio"
+      },
+      {
+        "action": "one_shot",
+        "channel": "se",
+        "cue": "se/ArtNext",
+        "loop": false,
+        "tick": 2571,
+        "type": "audio",
+        "volume": 1
+      },
+      {
+        "action": "play",
+        "channel": "bgm",
+        "cue": "bgm/bgm070",
+        "loop": true,
+        "tick": 2571,
+        "type": "audio"
+      },
+      {
+        "action": "one_shot",
+        "channel": "se",
+        "cue": "se/CloseBarDoor",
+        "loop": false,
+        "tick": 2571,
+        "type": "audio",
+        "volume": 1
+      },
+      {
+        "action": "one_shot",
+        "channel": "se",
+        "cue": "se/ArtNext",
+        "loop": false,
+        "tick": 2571,
+        "type": "audio",
+        "volume": 1
+      },
+      {
+        "action": "one_shot",
+        "channel": "se",
+        "cue": "se/JustLocked",
+        "loop": false,
+        "tick": 2571,
+        "type": "audio",
+        "volume": 1
+      },
+      {
+        "action": "one_shot",
+        "channel": "me",
+        "cue": "me/me002",
+        "loop": false,
+        "tick": 2590,
+        "type": "audio",
+        "volume": 1
+      },
+      {
+        "action": "play",
+        "channel": "bgm",
+        "cue": "bgm/bgm130",
+        "loop": true,
+        "tick": 2590,
+        "type": "audio"
+      },
+      {
+        "action": "play",
+        "channel": "bgm",
+        "cue": "bgm/bgm130",
+        "loop": true,
+        "tick": 2590,
+        "type": "audio"
+      },
+      {
+        "action": "one_shot",
+        "channel": "me",
+        "cue": "me/me004",
+        "loop": false,
+        "tick": 2596,
+        "type": "audio",
+        "volume": 1
+      },
+      {
+        "action": "one_shot",
+        "channel": "se",
+        "cue": "se/Blackout",
+        "loop": false,
+        "tick": 2596,
+        "type": "audio",
+        "volume": 1
+      },
+      {
+        "action": "one_shot",
+        "channel": "me",
+        "cue": "me/me004",
+        "loop": false,
+        "tick": 2601,
+        "type": "audio",
+        "volume": 1
+      },
+      {
+        "action": "one_shot",
+        "channel": "se",
+        "cue": "se/Playerlimit",
+        "loop": false,
+        "tick": 2601,
+        "type": "audio",
+        "volume": 1
+      },
+      {
+        "action": "play",
+        "channel": "bgm",
+        "cue": "bgm/bgm200",
+        "loop": true,
+        "tick": 2601,
+        "type": "audio"
+      }
+    ],
+    "derived_counts": {
+      "assets_checked": 126,
+      "direct_entries": 109,
+      "play_bgm": 27,
+      "play_se": 82,
+      "root_order_match": 126,
+      "root_order_mismatch": [],
+      "scripts_with_direct_cues": 50,
+      "unknown_assets": []
+    },
+    "derived_entries_total": 109,
+    "derived_scripts_total": 50,
+    "dispatch_windows": [
+      {
+        "count": 6,
+        "cues": [
+          "bgm/bgm010",
+          "se/ArtNext",
+          "bgm/bgm070",
+          "se/CloseBarDoor",
+          "se/ArtNext",
+          "se/JustLocked"
+        ],
+        "dispatch_index": 127,
+        "expected_cues": [
+          "bgm/bgm010",
+          "se/ArtNext",
+          "bgm/bgm070",
+          "se/CloseBarDoor",
+          "se/ArtNext",
+          "se/JustLocked"
+        ],
+        "match": true,
+        "script": "CS_EVENT_000_00",
+        "tick": 2571
+      },
+      {
+        "count": 2,
+        "cues": [
+          "me/me002",
+          "bgm/bgm130"
+        ],
+        "dispatch_index": 484,
+        "expected_cues": [
+          "me/me002",
+          "bgm/bgm130"
+        ],
+        "match": true,
+        "script": "CS_EVENT_010_00",
+        "tick": 2590
+      },
+      {
+        "count": 1,
+        "cues": [
+          "bgm/bgm130"
+        ],
+        "dispatch_index": 488,
+        "expected_cues": [
+          "bgm/bgm130"
+        ],
+        "match": true,
+        "script": "CS_Battle_Win",
+        "tick": 2590
+      },
+      {
+        "count": 2,
+        "cues": [
+          "me/me004",
+          "se/Blackout"
+        ],
+        "dispatch_index": 585,
+        "expected_cues": [
+          "me/me004",
+          "se/Blackout"
+        ],
+        "match": true,
+        "script": "CS_Battle_Lose",
+        "tick": 2596
+      },
+      {
+        "count": 3,
+        "cues": [
+          "me/me004",
+          "se/Playerlimit",
+          "bgm/bgm200"
+        ],
+        "dispatch_index": 679,
+        "expected_cues": [
+          "me/me004",
+          "se/Playerlimit",
+          "bgm/bgm200"
+        ],
+        "match": true,
+        "script": "CS_EVENT_020_00",
+        "tick": 2601
+      }
+    ],
+    "dispatched_scripts": [
+      "CS_Battle_Bottle_Confirm",
+      "CS_Battle_Bottle_Wait_Select",
+      "CS_Battle_Cheers",
+      "CS_Battle_FamRule_CutIn",
+      "CS_Battle_FamRule_Suggest",
+      "CS_Battle_GameOver",
+      "CS_Battle_Glass_Selected",
+      "CS_Battle_Glass_Wait_Select",
+      "CS_Battle_Judge_Start",
+      "CS_Battle_Lose",
+      "CS_Battle_Start",
+      "CS_Battle_Trick_Select_End",
+      "CS_Battle_Trick_Wait_Select",
+      "CS_Battle_Win",
+      "CS_EVENT_000_00",
+      "CS_EVENT_010_00",
+      "CS_EVENT_020_00"
+    ],
+    "dispatched_scripts_with_cues": [
+      "CS_EVENT_000_00",
+      "CS_EVENT_010_00",
+      "CS_Battle_Win",
+      "CS_Battle_Lose",
+      "CS_EVENT_020_00"
+    ],
+    "expected_count": 14,
+    "expected_sequence": [
+      {
+        "action": "play",
+        "channel": "bgm",
+        "cue": "bgm/bgm010",
+        "loop": true,
+        "script": "CS_EVENT_000_00",
+        "tick": 2571
+      },
+      {
+        "action": "one_shot",
+        "channel": "se",
+        "cue": "se/ArtNext",
+        "loop": false,
+        "script": "CS_EVENT_000_00",
+        "tick": 2571,
+        "volume": 1.0
+      },
+      {
+        "action": "play",
+        "channel": "bgm",
+        "cue": "bgm/bgm070",
+        "loop": true,
+        "script": "CS_EVENT_000_00",
+        "tick": 2571
+      },
+      {
+        "action": "one_shot",
+        "channel": "se",
+        "cue": "se/CloseBarDoor",
+        "loop": false,
+        "script": "CS_EVENT_000_00",
+        "tick": 2571,
+        "volume": 1.0
+      },
+      {
+        "action": "one_shot",
+        "channel": "se",
+        "cue": "se/ArtNext",
+        "loop": false,
+        "script": "CS_EVENT_000_00",
+        "tick": 2571,
+        "volume": 1.0
+      },
+      {
+        "action": "one_shot",
+        "channel": "se",
+        "cue": "se/JustLocked",
+        "loop": false,
+        "script": "CS_EVENT_000_00",
+        "tick": 2571,
+        "volume": 1.0
+      },
+      {
+        "action": "one_shot",
+        "channel": "me",
+        "cue": "me/me002",
+        "loop": false,
+        "script": "CS_EVENT_010_00",
+        "tick": 2590,
+        "volume": 1.0
+      },
+      {
+        "action": "play",
+        "channel": "bgm",
+        "cue": "bgm/bgm130",
+        "loop": true,
+        "script": "CS_EVENT_010_00",
+        "tick": 2590
+      },
+      {
+        "action": "play",
+        "channel": "bgm",
+        "cue": "bgm/bgm130",
+        "loop": true,
+        "script": "CS_Battle_Win",
+        "tick": 2590
+      },
+      {
+        "action": "one_shot",
+        "channel": "me",
+        "cue": "me/me004",
+        "loop": false,
+        "script": "CS_Battle_Lose",
+        "tick": 2596,
+        "volume": 1.0
+      },
+      {
+        "action": "one_shot",
+        "channel": "se",
+        "cue": "se/Blackout",
+        "loop": false,
+        "script": "CS_Battle_Lose",
+        "tick": 2596,
+        "volume": 1.0
+      },
+      {
+        "action": "one_shot",
+        "channel": "me",
+        "cue": "me/me004",
+        "loop": false,
+        "script": "CS_EVENT_020_00",
+        "tick": 2601,
+        "volume": 1.0
+      },
+      {
+        "action": "one_shot",
+        "channel": "se",
+        "cue": "se/Playerlimit",
+        "loop": false,
+        "script": "CS_EVENT_020_00",
+        "tick": 2601,
+        "volume": 1.0
+      },
+      {
+        "action": "play",
+        "channel": "bgm",
+        "cue": "bgm/bgm200",
+        "loop": true,
+        "script": "CS_EVENT_020_00",
+        "tick": 2601
+      }
+    ],
+    "traces_records": 14
+  },
+  "av_table": {
+    "counts": {
+      "entries": 109,
+      "play_bgm": 27,
+      "play_se": 82,
+      "scripts": 50
+    },
+    "derived_entries": 109,
+    "divergences": [
+      {
+        "cue": "bgm/SC_bgm210_Once",
+        "diff": {
+          "cue": {
+            "derived": "bgm/SC_bgm210_Once",
+            "table": "SC_bgm210_Once"
+          }
+        },
+        "order": 60,
+        "script": "CS_EVENT_END10_00"
+      }
+    ],
+    "matched_entries": 108,
+    "path": "analysis/parity/p20_av_cue_table.json",
+    "present": true,
+    "schema": "dgps4.p20-av-cue-table/1",
+    "sha256": "5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052",
+    "table_entries": 109
+  },
+  "checks": [
+    {
+      "category": "trace",
+      "detail": "header type='header' schema='dg-parity-trace-v1' source='port'",
+      "id": "trace.header",
+      "status": "pass"
+    },
+    {
+      "category": "trace",
+      "detail": "source='port' tick_rate=60",
+      "id": "trace.header_source",
+      "status": "pass"
+    },
+    {
+      "category": "trace",
+      "detail": "header screens=['boot', 'title', 'menu', 'bar_round', 'gameplay', 'search', 'result', 'save', 'load', 'settings', 'pause', 'video']",
+      "id": "trace.header_screens",
+      "status": "pass"
+    },
+    {
+      "category": "trace",
+      "detail": "summary type='summary' result='ok'",
+      "id": "trace.summary",
+      "status": "pass"
+    },
+    {
+      "category": "trace",
+      "detail": "observed screens (12): ['bar_round', 'boot', 'gameplay', 'load', 'menu', 'pause', 'result', 'save', 'search', 'settings', 'title', 'video']",
+      "id": "screens.observed_coverage",
+      "status": "pass"
+    },
+    {
+      "category": "trace",
+      "detail": "header=['bar_round', 'boot', 'gameplay', 'load', 'menu', 'pause', 'result', 'save', 'search', 'settings', 'title', 'video'] observed=['bar_round', 'boot', 'gameplay', 'load', 'menu', 'pause', 'result', 'save', 'search', 'settings', 'title', 'video']",
+      "id": "screens.header_matches_observed",
+      "status": "pass"
+    },
+    {
+      "category": "trace",
+      "detail": "body ticks monotonic non-decreasing (730 records, 0..2674)",
+      "id": "trace.ticks_monotonic",
+      "status": "pass"
+    },
+    {
+      "category": "trace",
+      "detail": "summary.final_screen='load' last state screen='load' tick=2670",
+      "id": "trace.final_screen",
+      "status": "pass"
+    },
+    {
+      "category": "determinism",
+      "detail": "trace sha256=ad0fbdb60108df44f8007cd4fbf0897b456c4de32bd10bf009a93b110bdfb1c4 second sha256=ad0fbdb60108df44f8007cd4fbf0897b456c4de32bd10bf009a93b110bdfb1c4 bytes=99117/99117 byte_identical=True",
+      "id": "determinism.byte_identical",
+      "status": "pass"
+    },
+    {
+      "category": "audio",
+      "detail": "126/126 script root Commands == execution_order",
+      "id": "av.story_bundle_root_order",
+      "status": "pass"
+    },
+    {
+      "category": "audio",
+      "detail": "derived from story_bundle.json: 50 scripts / 109 direct top-level commands (PlayBGM=27, PlaySE=82)",
+      "id": "av.direct_command_counts",
+      "status": "pass"
+    },
+    {
+      "category": "trace",
+      "detail": "script dispatches=57 script_completed=57 paired name+tick equal",
+      "id": "trace.script_dispatch_pairs",
+      "status": "pass"
+    },
+    {
+      "category": "audio",
+      "detail": "trace audio records=14 expected from dispatched scripts=14 (scripts with cues=5)",
+      "id": "audio.record_count",
+      "status": "pass"
+    },
+    {
+      "category": "audio",
+      "detail": "bgm play=5 one_shot=9 cue scripts=['CS_Battle_Lose', 'CS_Battle_Win', 'CS_EVENT_000_00', 'CS_EVENT_010_00', 'CS_EVENT_020_00']",
+      "id": "audio.classification_counts",
+      "status": "pass"
+    },
+    {
+      "category": "audio",
+      "detail": "14 audio records match the independent p13 projection in order (cue/channel/action/loop/volume/tick)",
+      "id": "audio.sequence_matches_p13_derivation",
+      "status": "pass"
+    },
+    {
+      "category": "audio",
+      "detail": "audio records attributed to dispatch windows: CS_EVENT_000_00@2571x6, CS_EVENT_010_00@2590x2, CS_Battle_Win@2590x1, CS_Battle_Lose@2596x2, CS_EVENT_020_00@2601x3",
+      "id": "audio.dispatch_windows",
+      "status": "pass"
+    },
+    {
+      "category": "audio",
+      "detail": "cue scripts in dispatch order: CS_EVENT_000_00@2571, CS_EVENT_010_00@2590, CS_Battle_Win@2590, CS_Battle_Lose@2596, CS_EVENT_020_00@2601",
+      "id": "audio.required_script_attribution",
+      "status": "pass"
+    },
+    {
+      "category": "audio",
+      "detail": "all 14 audio cues exist in data/audio/audio_cue_manifest.json with matching category",
+      "id": "audio.manifest_cues",
+      "status": "pass"
+    },
+    {
+      "category": "audio",
+      "detail": "all bgm PlayBGM cues are manifest assets flagged loop and emitted as action=play/channel=bgm/loop=true without volume",
+      "id": "audio.bgm_loop_semantics",
+      "status": "pass"
+    },
+    {
+      "category": "audio",
+      "detail": "trace summary av_cue_table_sha256=5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052 == table file sha256=5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052",
+      "id": "av.table_sha256",
+      "status": "pass"
+    },
+    {
+      "category": "audio",
+      "detail": "runtime table entries for the 5 dispatched cue scripts match the independent story_bundle derivation (14 cues)",
+      "id": "av.table_dispatched_scripts",
+      "status": "pass"
+    },
+    {
+      "category": "audio",
+      "detail": "full table cross-check: 108/109 entries identical to independent derivation",
+      "fail_detail": "1 non-dispatched divergence(s): [{\"script\": \"CS_EVENT_END10_00\", \"order\": 60, \"cue\": \"bgm/SC_bgm210_Once\", \"diff\": {\"cue\": {\"derived\": \"bgm/SC_bgm210_Once\", \"table\": \"SC_bgm210_Once\"}}}]",
+      "id": "av.table_full_crosscheck",
+      "status": "warn"
+    },
+    {
+      "category": "save",
+      "detail": "save records=8 lifecycle=[('load', 'system'), ('save', 'system'), ('save', 'GameData'), ('save', 'SystemData'), ('save', 'settings'), ('load', 'GameData'), ('load', 'SystemData'), ('load', 'settings')] all result=ok",
+      "id": "save.lifecycle",
+      "status": "pass"
+    },
+    {
+      "category": "save",
+      "detail": "GameData save sha256=7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7 size=5752; load sha256=7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7 size=5752",
+      "id": "save.roundtrip_GameData",
+      "status": "pass"
+    },
+    {
+      "category": "save",
+      "detail": "SystemData save sha256=d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071 size=1869; load sha256=d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071 size=1869",
+      "id": "save.roundtrip_SystemData",
+      "status": "pass"
+    },
+    {
+      "category": "save",
+      "detail": "settings save sha256=e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83 size=464; load sha256=e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83 size=464",
+      "id": "save.roundtrip_settings",
+      "status": "pass"
+    },
+    {
+      "category": "save",
+      "detail": "system load tick=0 system save tick=2489",
+      "id": "save.system_save_load",
+      "status": "pass"
+    },
+    {
+      "category": "save",
+      "detail": "save_load_verified event tick=2674: {'acquired_souls': 1, 'coins': 50, 'culture_name': 'en-US', 'format': 'GVAS+INI', 'game_level': 1, 'has_acquired_rabbit_memo': False, 'player_level': 1, 'profile_equal': True, 'save_data_version': 3, 'settings_equal': True, 'sound_volume_master': 100, 'system_equal': True, 'unlocked_drinks': 2}",
+      "id": "save.verified_event",
+      "status": "pass"
+    },
+    {
+      "category": "save",
+      "detail": "GameData file GameData.sav: sha256=7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7 size=5752; matches save/load trace records and summary save_profile_bytes=5752 save_profile_sha256=7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7",
+      "id": "save.file_GameData",
+      "status": "pass"
+    },
+    {
+      "category": "save",
+      "detail": "GameData GameData.sav header=b'GVAS/x03/x00/x00/x00/n/x02/x00/x00/xfa/x03/x00/x00' magic=GVAS (recovered UE 5.8 GVAS save container)",
+      "id": "save.container_GameData",
+      "status": "pass"
+    },
+    {
+      "category": "save",
+      "detail": "SystemData file SystemData.sav: sha256=d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071 size=1869; matches save/load trace records and summary save_system_bytes=1869 save_system_sha256=d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071",
+      "id": "save.file_SystemData",
+      "status": "pass"
+    },
+    {
+      "category": "save",
+      "detail": "SystemData SystemData.sav header=b'GVAS/x03/x00/x00/x00/n/x02/x00/x00/xfa/x03/x00/x00' magic=GVAS (recovered UE 5.8 GVAS save container)",
+      "id": "save.container_SystemData",
+      "status": "pass"
+    },
+    {
+      "category": "save",
+      "detail": "settings file GameUserSettings.ini: sha256=e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83 size=464; matches save/load trace records and summary save_settings_bytes=464 save_settings_sha256=e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83",
+      "id": "save.file_settings",
+      "status": "pass"
+    },
+    {
+      "category": "save",
+      "detail": "settings GameUserSettings.ini first line='[/Script/Bacchus.BCS_GameUserSettings]', CRLF=True, UTF-8 text with SoundVolumeMaster key (recovered BCS_GameUserSettings INI)",
+      "id": "save.container_settings",
+      "status": "pass"
+    },
+    {
+      "category": "summary",
+      "detail": "boot prefix ticks < boot_harness_ticks=2550: records=108, max tick=2549",
+      "id": "summary.boot_prefix_boundary",
+      "status": "pass"
+    },
+    {
+      "category": "summary",
+      "detail": "rabbit_reward score=[{'delta': 50, 'reason': 'rabbit_reward', 'target': 'coins', 'tick': 2611, 'type': 'score', 'value': 50}] search rabbit_coin_awarded=50",
+      "id": "summary.rabbit_reward_score",
+      "status": "pass"
+    },
+    {
+      "category": "summary",
+      "detail": "counters.audio_cue_bgm=5 (recomputed 5)",
+      "id": "summary.counter_audio_cue_bgm",
+      "status": "pass"
+    },
+    {
+      "category": "summary",
+      "detail": "counters.audio_cue_one_shot=9 (recomputed 9)",
+      "id": "summary.counter_audio_cue_one_shot",
+      "status": "pass"
+    },
+    {
+      "category": "summary",
+      "detail": "counters.audio_cue_records=14 (recomputed 14)",
+      "id": "summary.counter_audio_cue_records",
+      "status": "pass"
+    },
+    {
+      "category": "summary",
+      "detail": "counters.audio_cue_scripts=5 (recomputed 5)",
+      "id": "summary.counter_audio_cue_scripts",
+      "status": "pass"
+    },
+    {
+      "category": "summary",
+      "detail": "counters.body_records=730 (recomputed 730)",
+      "id": "summary.counter_body_records",
+      "status": "pass"
+    },
+    {
+      "category": "summary",
+      "detail": "counters.boot_harness_records=108 (recomputed 108)",
+      "id": "summary.counter_boot_harness_records",
+      "status": "pass"
+    },
+    {
+      "category": "summary",
+      "detail": "counters.final_tick=2674 (recomputed 2674)",
+      "id": "summary.counter_final_tick",
+      "status": "pass"
+    },
+    {
+      "category": "summary",
+      "detail": "counters.records=732 (recomputed 732)",
+      "id": "summary.counter_records",
+      "status": "pass"
+    },
+    {
+      "category": "summary",
+      "detail": "counters.save_profile_bytes=5752 (recomputed 5752)",
+      "id": "summary.counter_save_profile_bytes",
+      "status": "pass"
+    },
+    {
+      "category": "summary",
+      "detail": "counters.save_settings_bytes=464 (recomputed 464)",
+      "id": "summary.counter_save_settings_bytes",
+      "status": "pass"
+    },
+    {
+      "category": "summary",
+      "detail": "counters.save_system_bytes=1869 (recomputed 1869)",
+      "id": "summary.counter_save_system_bytes",
+      "status": "pass"
+    },
+    {
+      "category": "summary",
+      "detail": "counters.script_dispatches=57 (recomputed 57)",
+      "id": "summary.counter_script_dispatches",
+      "status": "pass"
+    },
+    {
+      "category": "summary",
+      "detail": "counters.search_coins=50 (recomputed 50)",
+      "id": "summary.counter_search_coins",
+      "status": "pass"
+    },
+    {
+      "category": "summary",
+      "detail": "counters.search_events=8 (recomputed 8)",
+      "id": "summary.counter_search_events",
+      "status": "pass"
+    },
+    {
+      "category": "summary",
+      "detail": "counters.search_log_hash_low32=240265576 (recomputed 240265576)",
+      "id": "summary.counter_search_log_hash_low32",
+      "status": "pass"
+    },
+    {
+      "category": "summary",
+      "detail": "counters.search_rabbit_coin=50 (recomputed 50)",
+      "id": "summary.counter_search_rabbit_coin",
+      "status": "pass"
+    },
+    {
+      "category": "summary",
+      "detail": "counters.session_entries=559 (recomputed 559)",
+      "id": "summary.counter_session_entries",
+      "status": "pass"
+    },
+    {
+      "category": "summary",
+      "detail": "counters.session_score_records=1 (recomputed 1)",
+      "id": "summary.counter_session_score_records",
+      "status": "pass"
+    },
+    {
+      "category": "summary",
+      "detail": "counters.session_states=15 (recomputed 15)",
+      "id": "summary.counter_session_states",
+      "status": "pass"
+    },
+    {
+      "category": "summary",
+      "detail": "counters.session_ticks=32 (recomputed 32)",
+      "id": "summary.counter_session_ticks",
+      "status": "pass"
+    },
+    {
+      "category": "summary",
+      "detail": "summary.tick=2674 counters.final_tick=2674 max body tick=2674",
+      "id": "summary.tick_matches_final",
+      "status": "pass"
+    },
+    {
+      "category": "summary",
+      "detail": "counters.save_profile_sha256='7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7' == GameData save record sha256='7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7'",
+      "id": "summary.counter_save_profile_sha256",
+      "status": "pass"
+    },
+    {
+      "category": "summary",
+      "detail": "counters.save_system_sha256='d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071' == SystemData save record sha256='d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071'",
+      "id": "summary.counter_save_system_sha256",
+      "status": "pass"
+    },
+    {
+      "category": "summary",
+      "detail": "counters.save_settings_sha256='e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83' == settings save record sha256='e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83'",
+      "id": "summary.counter_save_settings_sha256",
+      "status": "pass"
+    },
+    {
+      "category": "summary",
+      "detail": "counters.session_trace_hash='18ab32864d7c9869' == repository scenario test expectation '18ab32864d7c9869'",
+      "id": "summary.session_trace_hash",
+      "status": "pass"
+    },
+    {
+      "category": "summary",
+      "detail": "counters.search_log_hash='6851bd110e522968' == search_log_summary.data.hash='6851bd110e522968'",
+      "id": "summary.search_log_hash",
+      "status": "pass"
+    },
+    {
+      "category": "summary",
+      "detail": "pre-p86 baseline session hash 18ab32864d7c9869; result_status_rows=6 (pre-p86 expects 6; p86 scoring merge not present in this trace)",
+      "id": "summary.scoring_profile",
+      "status": "pass"
+    },
+    {
+      "category": "summary",
+      "detail": "trace uses the pre-p86 r15 session hash 18ab32864d7c9869; agent-47 audit reports p86 expects session hash 9b591e95711a7b4e, result_status_rows=4 and victory_coin base=0/coins=0 (no synthetic U08 victory coin). Owner should merge p86 and regenerate if not already merged.",
+      "id": "summary.p86_merge_status",
+      "status": "warn"
+    },
+    {
+      "category": "summary",
+      "detail": "counters.menu_bound=27 is an owner-reported scoring_ui binding count not recomputable from trace records alone (covered by UI/scoring helper audits)",
+      "id": "summary.counter_menu_bound",
+      "status": "info"
+    },
+    {
+      "category": "summary",
+      "detail": "counters.result_bound=47 is an owner-reported scoring_ui binding count not recomputable from trace records alone (covered by UI/scoring helper audits)",
+      "id": "summary.counter_result_bound",
+      "status": "info"
+    },
+    {
+      "category": "summary",
+      "detail": "standalone summary.json consistent with trace: records/body_records/final_tick/final_screen/sha256/ok/screens + 24 common counters match; omitted string counters=['av_cue_table_sha256', 'save_profile_sha256', 'save_settings_sha256', 'save_system_sha256', 'search_log_hash', 'session_trace_hash']",
+      "id": "summary.standalone_consistency",
+      "status": "pass"
+    },
+    {
+      "category": "summary",
+      "detail": "standalone summary.json omits string counters ['av_cue_table_sha256', 'save_profile_sha256', 'save_settings_sha256', 'save_system_sha256', 'search_log_hash', 'session_trace_hash'] that are present in the trace summary record",
+      "id": "summary.standalone_string_counters",
+      "status": "warn"
+    }
+  ],
+  "counters_recomputed": {
+    "audio_cue_bgm": 5,
+    "audio_cue_one_shot": 9,
+    "audio_cue_records": 14,
+    "audio_cue_scripts": 5,
+    "body_records": 730,
+    "boot_harness_records": 108,
+    "final_tick": 2674,
+    "records": 732,
+    "save_profile_bytes": 5752,
+    "save_settings_bytes": 464,
+    "save_system_bytes": 1869,
+    "script_dispatches": 57,
+    "search_coins": 50,
+    "search_events": 8,
+    "search_log_hash_low32": 240265576,
+    "search_rabbit_coin": 50,
+    "session_entries": 559,
+    "session_score_records": 1,
+    "session_states": 15,
+    "session_ticks": 32
+  },
+  "counters_trace_summary": {
+    "audio_cue_bgm": 5,
+    "audio_cue_one_shot": 9,
+    "audio_cue_records": 14,
+    "audio_cue_scripts": 5,
+    "av_cue_table_sha256": "5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052",
+    "body_records": 730,
+    "boot_harness_records": 108,
+    "boot_harness_ticks": 2550,
+    "final_tick": 2674,
+    "menu_bound": 27,
+    "records": 732,
+    "result_bound": 47,
+    "result_status_rows": 6,
+    "save_profile_bytes": 5752,
+    "save_profile_sha256": "7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7",
+    "save_settings_bytes": 464,
+    "save_settings_sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83",
+    "save_system_bytes": 1869,
+    "save_system_sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071",
+    "script_dispatches": 57,
+    "search_coins": 50,
+    "search_events": 8,
+    "search_log_hash": "6851bd110e522968",
+    "search_log_hash_low32": 240265576,
+    "search_rabbit_coin": 50,
+    "session_entries": 559,
+    "session_score_records": 1,
+    "session_states": 15,
+    "session_ticks": 32,
+    "session_trace_hash": "18ab32864d7c9869"
+  },
+  "counts": {
+    "failed": 0,
+    "info": 2,
+    "passed": 63,
+    "warnings": 3
+  },
+  "determinism": {
+    "byte_identical": true,
+    "checked": true,
+    "second_bytes": 99117,
+    "second_sha256": "ad0fbdb60108df44f8007cd4fbf0897b456c4de32bd10bf009a93b110bdfb1c4",
+    "second_trace": "<run2>/trace.jsonl"
+  },
+  "failures": [],
+  "honest_gaps": [
+    {
+      "detail": "dg_playthrough links the recovered host modules but not the EventScript VM / BCS_ChobiCommand handlers; audio cue records are a static projection of the p13 cue table emitted at each script's dispatch tick. Intra-script Wait offsets are not modelled and no PCM audio is decoded or played.",
+      "id": "eventscript_vm_not_linked"
+    },
+    {
+      "detail": "Save/load round-trips one host-constructed profile/system/settings state through the recovered p73 GVAS (GameData.sav, SystemData.sav) and INI (GameUserSettings.ini) serializers and re-parses the written bytes; it does not cross-load a save produced by the original Windows shipping game and pins LastSavedTime=0 for determinism.",
+      "id": "save_load_single_fixture_state"
+    },
+    {
+      "detail": "The trace header claims dg-parity-trace-v1 and lists 12 screens, but body records use the legacy flat host layout (no per-record schema/seq fields); this is the format accepted by tools/parity/run_parity.py validate and the host parser.",
+      "id": "legacy_flat_record_layout"
+    },
+    {
+      "detail": "After the boot/title prefix, menu/bar_round/search/result/save/load stages are driven by host scenario inputs on fixed tick bases rather than a complete input replay.",
+      "id": "post_title_fixed_tick_bases"
+    },
+    {
+      "detail": "Result growth values (xp=0, level=1, alcohol=0) are the r15 GameOver transition inputs for this scenario, not a full player-progression state.",
+      "id": "result_growth_fixed_inputs"
+    },
+    {
+      "detail": "The trace is a port host composition; it was not compared byte-for-byte against a live original Windows UE 5.8 capture in this validator.",
+      "id": "no_original_runtime_capture"
+    }
+  ],
+  "result": "PASS",
+  "save_load": {
+    "files": {
+      "GameData": {
+        "magic": "GVAS",
+        "path": "<run1>/save_state/GameData.sav",
+        "sha256": "7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7",
+        "size": 5752
+      },
+      "SystemData": {
+        "magic": "GVAS",
+        "path": "<run1>/save_state/SystemData.sav",
+        "sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071",
+        "size": 1869
+      },
+      "checked": true,
+      "dir": "<run1>/save_state",
+      "settings": {
+        "magic": "[/Sc",
+        "path": "<run1>/save_state/GameUserSettings.ini",
+        "sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83",
+        "size": 464
+      }
+    },
+    "records": [
+      {
+        "action": "load",
+        "index": 2,
+        "result": "ok",
+        "slot": "system",
+        "tick": 0,
+        "type": "save"
+      },
+      {
+        "action": "save",
+        "index": 16,
+        "result": "ok",
+        "slot": "system",
+        "tick": 2489,
+        "type": "save"
+      },
+      {
+        "action": "save",
+        "index": 723,
+        "result": "ok",
+        "sha256": "7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7",
+        "size": 5752,
+        "slot": "GameData",
+        "tick": 2651,
+        "type": "save"
+      },
+      {
+        "action": "save",
+        "index": 724,
+        "result": "ok",
+        "sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071",
+        "size": 1869,
+        "slot": "SystemData",
+        "tick": 2652,
+        "type": "save"
+      },
+      {
+        "action": "save",
+        "index": 725,
+        "result": "ok",
+        "sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83",
+        "size": 464,
+        "slot": "settings",
+        "tick": 2653,
+        "type": "save"
+      },
+      {
+        "action": "load",
+        "index": 727,
+        "result": "ok",
+        "sha256": "7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7",
+        "size": 5752,
+        "slot": "GameData",
+        "tick": 2671,
+        "type": "save"
+      },
+      {
+        "action": "load",
+        "index": 728,
+        "result": "ok",
+        "sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071",
+        "size": 1869,
+        "slot": "SystemData",
+        "tick": 2672,
+        "type": "save"
+      },
+      {
+        "action": "load",
+        "index": 729,
+        "result": "ok",
+        "sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83",
+        "size": 464,
+        "slot": "settings",
+        "tick": 2673,
+        "type": "save"
+      }
+    ],
+    "verified_event": {
+      "data": {
+        "acquired_souls": 1,
+        "coins": 50,
+        "culture_name": "en-US",
+        "format": "GVAS+INI",
+        "game_level": 1,
+        "has_acquired_rabbit_memo": false,
+        "player_level": 1,
+        "profile_equal": true,
+        "save_data_version": 3,
+        "settings_equal": true,
+        "sound_volume_master": 100,
+        "system_equal": true,
+        "unlocked_drinks": 2
+      },
+      "detail": "p73 recovered GVAS BCS_SaveGame (GameData.sav), BCS_SystemSaveGame (SystemData.sav) and GameUserSettings.ini save then re-read/parsed load; decoded values and file digests match",
+      "name": "save_load_verified",
+      "tick": 2674,
+      "type": "event"
+    }
+  },
+  "schema": "dgps4.p20-agent8-validation/1",
+  "standalone_summary": {
+    "common_counters": 24,
+    "missing_counters": [
+      "av_cue_table_sha256",
+      "save_profile_sha256",
+      "save_settings_sha256",
+      "save_system_sha256",
+      "search_log_hash",
+      "session_trace_hash"
+    ],
+    "path": "<run1>/summary.json",
+    "sha256": "f7b7a8d7fdbe4528d4df983c2684ba0fbf3773cfe333c148628bd7797b681b1d"
+  },
+  "tool": "tools/parity/p20_agent8_validate.py",
+  "trace": {
+    "bytes": 99117,
+    "path": "analysis/parity/p20_full_playthrough.trace.jsonl",
+    "records": 732,
+    "sha256": "ad0fbdb60108df44f8007cd4fbf0897b456c4de32bd10bf009a93b110bdfb1c4"
+  },
+  "warnings": [
+    {
+      "category": "audio",
+      "detail": "full table cross-check: 108/109 entries identical to independent derivation",
+      "fail_detail": "1 non-dispatched divergence(s): [{\"script\": \"CS_EVENT_END10_00\", \"order\": 60, \"cue\": \"bgm/SC_bgm210_Once\", \"diff\": {\"cue\": {\"derived\": \"bgm/SC_bgm210_Once\", \"table\": \"SC_bgm210_Once\"}}}]",
+      "id": "av.table_full_crosscheck",
+      "status": "warn"
+    },
+    {
+      "category": "summary",
+      "detail": "trace uses the pre-p86 r15 session hash 18ab32864d7c9869; agent-47 audit reports p86 expects session hash 9b591e95711a7b4e, result_status_rows=4 and victory_coin base=0/coins=0 (no synthetic U08 victory coin). Owner should merge p86 and regenerate if not already merged.",
+      "id": "summary.p86_merge_status",
+      "status": "warn"
+    },
+    {
+      "category": "summary",
+      "detail": "standalone summary.json omits string counters ['av_cue_table_sha256', 'save_profile_sha256', 'save_settings_sha256', 'save_system_sha256', 'search_log_hash', 'session_trace_hash'] that are present in the trace summary record",
+      "id": "summary.standalone_string_counters",
+      "status": "warn"
+    }
+  ]
+}
