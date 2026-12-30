@@ -1,0 +1,411 @@
+{
+  "schema": "dgps4.ui_widget_layout/1",
+  "package": "/Game/Bacchus/Art/UI/Common/WB_MessageBlackBelt",
+  "file": "Bacchus/Art/UI/Common/WB_MessageBlackBelt.uasset",
+  "asset_name": "WB_MessageBlackBelt",
+  "counts": {
+    "exports": 19,
+    "widgets": 3,
+    "widgets_reachable": 3,
+    "slot_exports": 2,
+    "widget_slots": 2,
+    "texts": 1,
+    "animations": 1,
+    "asset_refs": 3,
+    "unresolved_refs": 0,
+    "issues": 0
+  },
+  "class_hierarchy": [
+    "WB_MessageBlackBelt_C",
+    "BCS_MessageBlackBeltWidget",
+    "UserWidget",
+    "Widget",
+    "Visual",
+    "Object"
+  ],
+  "widget_blueprint": {
+    "class_export": "WB_MessageBlackBelt_C",
+    "class_export_index": 17,
+    "parent_class": "BCS_MessageBlackBeltWidget",
+    "class_hierarchy": [
+      "WB_MessageBlackBelt_C",
+      "BCS_MessageBlackBeltWidget",
+      "UserWidget",
+      "Widget",
+      "Visual",
+      "Object"
+    ],
+    "widget_tree_export": "WidgetTree",
+    "widget_tree_export_index": 18,
+    "root_widget_export": "Overlay_18",
+    "animation_names": [
+      "Start_INST"
+    ],
+    "dynamic_binding_objects": [],
+    "cooked_property_guids": {
+      "In Text": "032754B7495EE79418CB908E1744397F",
+      "Start": "ADC22D3242C80DF3738595BAE546CD29",
+      "TextBlock_38": "3B5B0726476F0637C8D1249BB2AE8D1E"
+    },
+    "default_class_object_export": "Default__WB_MessageBlackBelt_C",
+    "default_class_object_export_index": 15,
+    "defaults": {
+      "UberGraphFrame": {},
+      "bHasScriptImplementedTick": false,
+      "bHasScriptImplementedPaint": false
+    },
+    "b_class_requires_native_tick": true,
+    "uber_graph_function": {
+      "name": "ExecuteUbergraph_WB_MessageBlackBelt",
+      "class": "Function",
+      "path": "/Game/Bacchus/Art/UI/Common/WB_MessageBlackBelt.WB_MessageBlackBelt_C:ExecuteUbergraph_WB_MessageBlackBelt",
+      "kind": "export",
+      "export_index": 2
+    }
+  },
+  "root_widget": "Overlay_18",
+  "widgets": [
+    {
+      "path": "Overlay_18",
+      "name": "Overlay_18",
+      "export_index": 11,
+      "class": "Overlay",
+      "class_hierarchy": [
+        "Overlay",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": null,
+      "depth": 0,
+      "reachable_from_root": true,
+      "slot": null,
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [
+        "Overlay_18/Image_23",
+        "Overlay_18/TextBlock_38"
+      ],
+      "children_count": 2
+    },
+    {
+      "path": "Overlay_18/Image_23",
+      "name": "Image_23",
+      "export_index": 4,
+      "class": "Image",
+      "class_hierarchy": [
+        "Image",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Overlay_18",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "OverlaySlot_0",
+        "export_index": 12,
+        "class": "OverlaySlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Brush": {
+          "ImageType": "ESlateBrushImageType::FullColor",
+          "ImageSize": {
+            "x": 1920.0,
+            "y": 1080.0
+          },
+          "ResourceObject": {
+            "name": "Bacchus_GUI_28_MessageObi",
+            "class": "Texture2D",
+            "path": "/Game/Bacchus/Art/UI/Common/Bacchus_GUI_28_MessageObi.Bacchus_GUI_28_MessageObi",
+            "kind": "import"
+          }
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Overlay_18/TextBlock_38",
+      "name": "TextBlock_38",
+      "export_index": 14,
+      "class": "TextBlock",
+      "class_hierarchy": [
+        "TextBlock",
+        "TextLayoutWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Overlay_18",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "OverlaySlot_1",
+        "export_index": 13,
+        "class": "OverlaySlot",
+        "order": 1,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center"
+      },
+      "b_is_variable": true,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "text": {
+        "history_type": "Base",
+        "flags": "0",
+        "text": "XXXXXXXX",
+        "key": "FC263AE846DD12418F3CEDBC3E2CBDDD",
+        "namespace": "",
+        "source_string": "XXXXXXXX",
+        "localized_string": "XXXXXXXX"
+      },
+      "font": {
+        "FontObject": {
+          "name": "Font_Main",
+          "class": "Font",
+          "path": "/Game/Bacchus/Gameplay/Font/Composite/Font_Main.Font_Main",
+          "kind": "import"
+        },
+        "FontMaterial": {
+          "name": "MI_FontGlow_Outline_BlackBelt",
+          "class": "MaterialInstanceConstant",
+          "path": "/Game/Bacchus/Art/UI/Font/MI_FontGlow_Outline_BlackBelt.MI_FontGlow_Outline_BlackBelt",
+          "kind": "import"
+        },
+        "OutlineSettings": {
+          "OutlineSize": 6,
+          "OutlineColor": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 0.0,
+            "hex": "000000"
+          }
+        },
+        "TypefaceFontName": "Main",
+        "Size": 36.0,
+        "bMaterialIsStencil": true
+      },
+      "properties": {
+        "Justification": "ETextJustify::Center"
+      },
+      "children": [],
+      "children_count": 0
+    }
+  ],
+  "orphan_widget_paths": [],
+  "texts": [
+    {
+      "location": "widget:Overlay_18/TextBlock_38.Text",
+      "history_type": "Base",
+      "flags": "0",
+      "text": "XXXXXXXX",
+      "key": "FC263AE846DD12418F3CEDBC3E2CBDDD",
+      "namespace": "",
+      "source_string": "XXXXXXXX",
+      "localized_string": "XXXXXXXX"
+    }
+  ],
+  "animations": [
+    {
+      "name": "Start_INST",
+      "export_index": 16,
+      "display_label": "Start",
+      "signature": "3B3EBDC8487676B30580A7B5F371BA7A",
+      "movie_scene": {
+        "export": "Start",
+        "export_index": 5
+      },
+      "animation_bindings": [
+        {
+          "widget_name": "Overlay_18",
+          "slot_widget_name": null,
+          "animation_guid": "776384784C3582E9AAF7668EA0D91498",
+          "is_root_widget": false,
+          "dynamic_binding": {
+            "function": null,
+            "resolve_params_property": {
+              "path": [],
+              "resolved_owner": null
+            }
+          }
+        }
+      ],
+      "playback_range": {
+        "start_frame": 0,
+        "end_frame": 138001,
+        "start_bound": "Inclusive",
+        "end_bound": "Exclusive"
+      },
+      "display_rate": {
+        "numerator": 20,
+        "denominator": 1
+      },
+      "possessables": [
+        {
+          "name": "Overlay_18",
+          "guid": "776384784C3582E9AAF7668EA0D91498",
+          "parent_guid": "00000000000000000000000000000000",
+          "tags": []
+        }
+      ],
+      "bindings": [
+        {
+          "object_guid": "776384784C3582E9AAF7668EA0D91498",
+          "widget_name": "Overlay_18",
+          "track_count": 1,
+          "tracks": [
+            {
+              "export": "MovieSceneFloatTrack_0",
+              "export_index": 10,
+              "class": "MovieSceneFloatTrack",
+              "property_binding": {
+                "property_name": "RenderOpacity",
+                "property_path": "RenderOpacity",
+                "use_class_lookup": true
+              },
+              "section_count": 1,
+              "sections": [
+                {
+                  "export": "MovieSceneFloatSection_0",
+                  "export_index": 9,
+                  "class": "MovieSceneFloatSection",
+                  "range": {
+                    "start_frame": 0,
+                    "end_frame": 138000,
+                    "start_bound": "Inclusive",
+                    "end_bound": "Inclusive"
+                  },
+                  "easing": {
+                    "ease_in": {
+                      "name": "EaseInFunction",
+                      "class": "MovieSceneBuiltInEasingFunction",
+                      "path": "/Game/Bacchus/Art/UI/Common/WB_MessageBlackBelt.WB_MessageBlackBelt_C:Start_INST.Start.MovieSceneFloatTrack_0.MovieSceneFloatSection_0.EaseInFunction",
+                      "kind": "export",
+                      "export_index": 6
+                    },
+                    "ease_out": {
+                      "name": "EaseOutFunction",
+                      "class": "MovieSceneBuiltInEasingFunction",
+                      "path": "/Game/Bacchus/Art/UI/Common/WB_MessageBlackBelt.WB_MessageBlackBelt_C:Start_INST.Start.MovieSceneFloatTrack_0.MovieSceneFloatSection_0.EaseOutFunction",
+                      "kind": "export",
+                      "export_index": 7
+                    }
+                  },
+                  "channels": {
+                    "FloatCurve": [
+                      {
+                        "pre_infinity_extrap": "RCCE_Constant",
+                        "post_infinity_extrap": "RCCE_Constant",
+                        "keys": [
+                          {
+                            "frame": 0,
+                            "value": 0.0,
+                            "interp_mode": "RCIM_Cubic",
+                            "tangent_mode": "RCTM_Auto"
+                          },
+                          {
+                            "frame": 15000,
+                            "value": 1.0,
+                            "interp_mode": "RCIM_Cubic",
+                            "tangent_mode": "RCTM_Auto"
+                          },
+                          {
+                            "frame": 120000,
+                            "value": 1.0,
+                            "interp_mode": "RCIM_Cubic",
+                            "tangent_mode": "RCTM_Auto"
+                          },
+                          {
+                            "frame": 135000,
+                            "value": 0.0,
+                            "interp_mode": "RCIM_Cubic",
+                            "tangent_mode": "RCTM_Auto"
+                          }
+                        ],
+                        "default_value": 0.0,
+                        "has_default_value": false,
+                        "tick_resolution": {
+                          "numerator": 60000,
+                          "denominator": 1
+                        }
+                      }
+                    ]
+                  },
+                  "properties": {},
+                  "signature": "5D3B817D46A7F11E5E7E8593E24FEBAE"
+                }
+              ],
+              "signature": "70E9902D4068DC95AE02619B4541848D"
+            }
+          ]
+        }
+      ],
+      "counts": {
+        "animation_bindings": 1,
+        "possessables": 1,
+        "bindings": 1,
+        "tracks": 1
+      }
+    }
+  ],
+  "asset_refs": [
+    {
+      "name": "Bacchus_GUI_28_MessageObi",
+      "class": "Texture2D",
+      "path": "/Game/Bacchus/Art/UI/Common/Bacchus_GUI_28_MessageObi.Bacchus_GUI_28_MessageObi",
+      "kind": "object_ref",
+      "referenced_by": [
+        "widget:Overlay_18/Image_23.Brush.ResourceObject"
+      ]
+    },
+    {
+      "name": "MI_FontGlow_Outline_BlackBelt",
+      "class": "MaterialInstanceConstant",
+      "path": "/Game/Bacchus/Art/UI/Font/MI_FontGlow_Outline_BlackBelt.MI_FontGlow_Outline_BlackBelt",
+      "kind": "object_ref",
+      "referenced_by": [
+        "widget:Overlay_18/TextBlock_38.Font.FontMaterial"
+      ]
+    },
+    {
+      "name": "Font_Main",
+      "class": "Font",
+      "path": "/Game/Bacchus/Gameplay/Font/Composite/Font_Main.Font_Main",
+      "kind": "object_ref",
+      "referenced_by": [
+        "widget:Overlay_18/TextBlock_38.Font.FontObject"
+      ]
+    }
+  ],
+  "unresolved_refs": [],
+  "issues": [],
+  "screens": {
+    "primary": "common_ui",
+    "groups": [
+      "common_ui"
+    ]
+  }
+}
