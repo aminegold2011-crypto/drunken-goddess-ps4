@@ -1,0 +1,425 @@
+{
+ "generated_at_utc": "2026-12-30T16:14Z",
+ "owner_tip": "720b2fe90b788571517da0139b859fdc80a5e6fa",
+ "owner_tip_subject": "tam02 checkpoint 3: 124 zero-error overrides (95 clean); owner repairs ChapterTitle, LobbyLanguageManager, PointerInput, SystemLogEntry, LockerHotspot; integrated compile 16,424 errors/265 files",
+ "branches": [
+  {
+   "ref": "origin/agent-1/help-tam02",
+   "sha": "1d4580bfe1810c7139f5a5dc47186656ba26623c",
+   "date": "2026-12-30 15:51:26 +0000"
+  },
+  {
+   "ref": "origin/agent-10/help-tam02",
+   "sha": "99915d61f270059b40e47f0bfd8bbf360ba18dfc",
+   "date": "2026-12-30 15:56:20 +0000"
+  },
+  {
+   "ref": "origin/agent-11/help-tam02",
+   "sha": "97f9f7ef10206967ae76db6230f8dbf5eb781744",
+   "date": "2026-12-30 16:05:22 +0000"
+  },
+  {
+   "ref": "origin/agent-12/help-tam02",
+   "sha": "9dac633f906b64c4b97cc371cb2612a2bae58afd",
+   "date": "2026-12-30 15:55:29 +0000"
+  },
+  {
+   "ref": "origin/agent-16/help-tam02",
+   "sha": "b1b93640989481f9b6daaaaf20005bba0c59fc79",
+   "date": "2026-12-30 15:39:26 +0000"
+  },
+  {
+   "ref": "origin/agent-19/help-tam02",
+   "sha": "7991f0f4cff49268f8f7e04dddb968971d3e8a1d",
+   "date": "2026-12-30 16:04:31 +0000"
+  },
+  {
+   "ref": "origin/agent-21/help-tam02",
+   "sha": "65054cc295347a321bf6c1a2491e0e436688206a",
+   "date": "2026-12-30 15:53:24 +0000"
+  },
+  {
+   "ref": "origin/agent-22/help-tam02",
+   "sha": "9fee1ee851473a42b7f6652c4b6737dc8374231d",
+   "date": "2026-12-30 16:00:59 +0000"
+  },
+  {
+   "ref": "origin/agent-24/help-tam02",
+   "sha": "62ba1863940745510830d58fd311af3460fcd46b",
+   "date": "2026-12-30 16:03:12 +0000"
+  },
+  {
+   "ref": "origin/agent-25/help-tam02",
+   "sha": "a14fb8f771f2e87907fa0172daa196c430f80635",
+   "date": "2026-12-30 15:35:31 +0000"
+  },
+  {
+   "ref": "origin/agent-26/help-tam02",
+   "sha": "c734cfa28f56c87dc0c2c66fdbd9bcf1a4ee32e3",
+   "date": "2026-12-30 15:39:29 +0000"
+  },
+  {
+   "ref": "origin/agent-27/help-tam02",
+   "sha": "ae368785ca07df1d24c7403aff544a8a8ec969ff",
+   "date": "2026-12-30 15:57:58 +0000"
+  },
+  {
+   "ref": "origin/agent-28/help-tam02",
+   "sha": "e094aefa4148b8c74319f1829725e93c4d92785f",
+   "date": "2026-12-30 16:04:14 +0000"
+  },
+  {
+   "ref": "origin/agent-29/help-tam02",
+   "sha": "5af80af555b14f79306fe370853df8b759c593dd",
+   "date": "2026-12-30 15:59:47 +0000"
+  },
+  {
+   "ref": "origin/agent-3/help-tam02",
+   "sha": "eb4b0af7716c41f42f58cc97632e889843af97e0",
+   "date": "2026-12-30 16:04:47 +0000"
+  },
+  {
+   "ref": "origin/agent-33/help-tam02",
+   "sha": "4671bd2f81fdae1ac390c123a02e0c3b3de89ecf",
+   "date": "2026-12-30 15:00:46 +0000"
+  },
+  {
+   "ref": "origin/agent-34/help-tam02",
+   "sha": "ce25d6cd6b074fa8515ac5fe6281e67aa201cbee",
+   "date": "2026-12-30 15:32:10 +0000"
+  },
+  {
+   "ref": "origin/agent-36/help-tam02",
+   "sha": "4d35f64eb05ff5641e4c92a6b36c78d3d27cbecb",
+   "date": "2026-12-30 14:53:12 +0000"
+  },
+  {
+   "ref": "origin/agent-37/help-tam02",
+   "sha": "37ab9df2a1894b6f9743ca6e6f8a98e647405527",
+   "date": "2026-12-30 15:45:49 +0000"
+  },
+  {
+   "ref": "origin/agent-38/help-tam02",
+   "sha": "9214e94a53e109f6d8ba634da7d0843e0647a785",
+   "date": "2026-12-30 15:57:40 +0000"
+  },
+  {
+   "ref": "origin/agent-4/help-tam02",
+   "sha": "1ebbe2d112e1b5f0228446873f43d01fabb1a800",
+   "date": "2026-12-30 15:53:56 +0000"
+  },
+  {
+   "ref": "origin/agent-43/help-tam02",
+   "sha": "c4e599c41bc37adb7e7c223488a92179c982f100",
+   "date": "2026-12-30 15:54:48 +0000"
+  },
+  {
+   "ref": "origin/agent-45/help-tam02",
+   "sha": "c90b98eb10d69e37a6ff2e43849a79eec8d46340",
+   "date": "2026-12-30 15:48:01 +0000"
+  },
+  {
+   "ref": "origin/agent-46/help-tam02",
+   "sha": "ba9186ae3e96740cc6c44a051116ef97edbd542d",
+   "date": "2026-12-30 16:04:33 +0000"
+  },
+  {
+   "ref": "origin/agent-47/help-tam02",
+   "sha": "660ea8ff7b1bd2ecd32f1669d81ffea55edaf3e9",
+   "date": "2026-12-30 15:59:21 +0000"
+  },
+  {
+   "ref": "origin/agent-52/help-tam02",
+   "sha": "8d7701e1e920b908ca8249b9b70c2d465dcb40bc",
+   "date": "2026-12-30 15:54:11 +0000"
+  },
+  {
+   "ref": "origin/agent-56/help-tam02",
+   "sha": "0d15f37a42dbbe8394ce55867c5970ac2b2cb9c7",
+   "date": "2026-12-30 15:57:32 +0000"
+  },
+  {
+   "ref": "origin/agent-59/tam02",
+   "sha": "720b2fe90b788571517da0139b859fdc80a5e6fa",
+   "date": "2026-12-30 15:28:34 +0000"
+  },
+  {
+   "ref": "origin/agent-6/help-tam02",
+   "sha": "5ec03b6266694ded86dcfb523191d62a1d1d8957",
+   "date": "2026-12-30 16:02:21 +0000"
+  },
+  {
+   "ref": "origin/agent-7/help-tam02",
+   "sha": "947c044450d26dbf18341e989e269c8f98a3e408",
+   "date": "2026-12-30 16:04:17 +0000"
+  }
+ ],
+ "merged_tree": {
+  "provenance_counts": {
+   "origin/agent-1/help-tam02": 4,
+   "origin/agent-10/help-tam02": 1,
+   "origin/agent-12/help-tam02": 7,
+   "origin/agent-16/help-tam02": 3,
+   "origin/agent-19/help-tam02": 2,
+   "origin/agent-21/help-tam02": 12,
+   "origin/agent-22/help-tam02": 1,
+   "origin/agent-25/help-tam02": 9,
+   "origin/agent-26/help-tam02": 8,
+   "origin/agent-27/help-tam02": 1,
+   "origin/agent-28/help-tam02": 10,
+   "origin/agent-29/help-tam02": 1,
+   "origin/agent-3/help-tam02": 2,
+   "origin/agent-33/help-tam02": 1,
+   "origin/agent-34/help-tam02": 4,
+   "origin/agent-36/help-tam02": 1,
+   "origin/agent-37/help-tam02": 23,
+   "origin/agent-38/help-tam02": 1,
+   "origin/agent-4/help-tam02": 11,
+   "origin/agent-43/help-tam02": 1,
+   "origin/agent-45/help-tam02": 3,
+   "origin/agent-46/help-tam02": 9,
+   "origin/agent-47/help-tam02": 1,
+   "origin/agent-52/help-tam02": 1,
+   "origin/agent-56/help-tam02": 2,
+   "origin/agent-59/tam02": 114,
+   "origin/agent-6/help-tam02": 3
+  },
+  "override_files": 236,
+  "conflicts_total": 22,
+  "conflicts_different": [
+   {
+    "path": "LocalizedText.cs",
+    "earlier": "origin/agent-59/tam02",
+    "later": "origin/agent-12/help-tam02",
+    "different": true
+   },
+   {
+    "path": "LockerMiniGame/LockerFlow.cs",
+    "earlier": "origin/agent-11/help-tam02",
+    "later": "origin/agent-12/help-tam02",
+    "different": true
+   },
+   {
+    "path": "Reception/UI/LocalizedImage.cs",
+    "earlier": "origin/agent-11/help-tam02",
+    "later": "origin/agent-12/help-tam02",
+    "different": true
+   },
+   {
+    "path": "Reception/Utils/ReceptionSfxManager.cs",
+    "earlier": "origin/agent-11/help-tam02",
+    "later": "origin/agent-24/help-tam02",
+    "different": true
+   },
+   {
+    "path": "StartManager.cs",
+    "earlier": "origin/agent-59/tam02",
+    "later": "origin/agent-25/help-tam02",
+    "different": true
+   },
+   {
+    "path": "ArinBlinkController.cs",
+    "earlier": "origin/agent-59/tam02",
+    "later": "origin/agent-26/help-tam02",
+    "different": true
+   },
+   {
+    "path": "ArinBlinkControllerSC.cs",
+    "earlier": "origin/agent-59/tam02",
+    "later": "origin/agent-26/help-tam02",
+    "different": true
+   },
+   {
+    "path": "ChapterTitle.cs",
+    "earlier": "origin/agent-59/tam02",
+    "later": "origin/agent-26/help-tam02",
+    "different": true
+   },
+   {
+    "path": "LobbyMenuButton.cs",
+    "earlier": "origin/agent-59/tam02",
+    "later": "origin/agent-26/help-tam02",
+    "different": true
+   },
+   {
+    "path": "PlayerData.cs",
+    "earlier": "origin/agent-59/tam02",
+    "later": "origin/agent-26/help-tam02",
+    "different": true
+   },
+   {
+    "path": "Reception/Controllers/ReceptionDebugInitializer.cs",
+    "earlier": "origin/agent-24/help-tam02",
+    "later": "origin/agent-27/help-tam02",
+    "different": true
+   },
+   {
+    "path": "Reception/Controllers/OngoingCommandRunner.cs",
+    "earlier": "origin/agent-11/help-tam02",
+    "later": "origin/agent-37/help-tam02",
+    "different": true
+   },
+   {
+    "path": "Reception/Controllers/ReceptionDebugInitializer.cs",
+    "earlier": "origin/agent-27/help-tam02",
+    "later": "origin/agent-38/help-tam02",
+    "different": true
+   },
+   {
+    "path": "Reception/Controllers/TurnManager.cs",
+    "earlier": "origin/agent-24/help-tam02",
+    "later": "origin/agent-46/help-tam02",
+    "different": true
+   },
+   {
+    "path": "Reception/Utils/ReceptionSfxManager.cs",
+    "earlier": "origin/agent-24/help-tam02",
+    "later": "origin/agent-46/help-tam02",
+    "different": true
+   },
+   {
+    "path": "Reception/Utils/SequenceDemo.cs",
+    "earlier": "origin/agent-24/help-tam02",
+    "later": "origin/agent-46/help-tam02",
+    "different": true
+   },
+   {
+    "path": "Reception/Utils/TurnManagerDebugUI.cs",
+    "earlier": "origin/agent-24/help-tam02",
+    "later": "origin/agent-46/help-tam02",
+    "different": true
+   },
+   {
+    "path": "WRMY/Lobby/LockedHint.cs",
+    "earlier": "origin/agent-3/help-tam02",
+    "later": "origin/agent-46/help-tam02",
+    "different": true
+   },
+   {
+    "path": "Reception/Controllers/ReceptionDebugInitializer.cs",
+    "earlier": "origin/agent-38/help-tam02",
+    "later": "origin/agent-56/help-tam02",
+    "different": true
+   },
+   {
+    "path": "Reception/Utils/BlinkLoop.cs",
+    "earlier": "origin/agent-43/help-tam02",
+    "later": "origin/agent-56/help-tam02",
+    "different": true
+   }
+  ],
+  "marker_override_files": 35
+ },
+ "merged_compile_168ref": {
+  "errors": 14229,
+  "files_with_errors": 153,
+  "files_zero_error": 235,
+  "ref_count": 168,
+  "error_codes": {
+   "CS0030": 8413,
+   "CS1061": 1620,
+   "CS0019": 1415,
+   "CS0266": 888,
+   "CS0037": 804,
+   "CS0029": 367,
+   "CS0023": 235,
+   "CS1510": 84,
+   "CS1503": 77,
+   "CS1950": 43,
+   "CS0122": 35,
+   "CS1678": 33,
+   "CS1661": 30,
+   "CS0165": 30,
+   "CS0234": 29,
+   "CS0177": 17,
+   "CS0079": 16,
+   "CS0123": 15,
+   "CS0272": 13,
+   "CS0269": 13,
+   "CS0103": 12,
+   "CS0716": 9,
+   "CS0191": 9,
+   "CS0426": 6,
+   "CS8172": 2,
+   "CS0200": 2,
+   "CS0020": 2,
+   "CS0149": 2,
+   "CS0246": 2,
+   "CS0117": 2,
+   "CS0128": 2,
+   "CS0161": 1,
+   "CS1686": 1
+  },
+  "override_files_with_errors": {
+   "TMPro/Examples/TMP_TextEventCheck.cs": {
+    "total": 10,
+    "codes": {
+     "CS0122": 10
+    }
+   }
+  },
+  "zero_error_overrides": 235
+ },
+ "audit20": {
+  "files": 236,
+  "flagged": 45,
+  "parse_error_files": 0,
+  "gutted_files": [
+   "ArinBlinkControllerSC.cs",
+   "LockerMiniGame/LockerFlow.cs",
+   "LockerMiniGame/MazePath.cs",
+   "MassageState.cs",
+   "Reception/Controllers/OutfitCoverRules.cs",
+   "Reception/Data/ExpressionTokens.cs",
+   "Reception/Utils/PoseGroupParser.cs",
+   "StatusText.cs",
+   "WRMY/Lobby/LobbyPhaseDisplay.cs"
+  ],
+  "missing_member_files": [
+   "ButtonLabelDim.cs",
+   "DataManager.cs",
+   "IntensityBadge.cs",
+   "InteractionOptionButton.cs",
+   "LockerMiniGame/FitOneLine.cs",
+   "LockerMiniGame/HintBubble.cs",
+   "MSGInfoController.cs",
+   "Reception/UI/ChoiceButton.cs",
+   "Reception/UI/HoverHintIcon.cs",
+   "SMChoiceIcon.cs",
+   "SMPointsBox.cs",
+   "TMPro/Examples/CameraController.cs",
+   "TMPro/Examples/SkewTextExample.cs",
+   "TMPro/Examples/TMP_TextSelector_B.cs",
+   "TMPro/Examples/TextMeshProFloatingText.cs",
+   "TMPro/Examples/WarpTextExample.cs",
+   "WRMY/Achievements.cs",
+   "WRMY/Lobby/BlockedSpot.cs",
+   "WRMY/Lobby/LockedHint.cs",
+   "WRMY/Lobby/XwitterIconBadge.cs"
+  ],
+  "missing_type_files": [
+   "ArinBlinkController.cs",
+   "ArinBlinkControllerSC.cs",
+   "ArinSlapManager.cs",
+   "GaugeBar.cs",
+   "PCPowerToggle.cs",
+   "Reception/Utils/BlinkLoop.cs",
+   "Reception/Utils/Sequence.cs",
+   "TMPro/Examples/Benchmark01.cs",
+   "TMPro/Examples/ShaderPropAnimator.cs",
+   "TMPro/Examples/SkewTextExample.cs",
+   "TMPro/Examples/TeleType.cs",
+   "TMPro/Examples/TextConsoleSimulator.cs",
+   "TMPro/Examples/TextMeshProFloatingText.cs",
+   "TMPro/Examples/VertexJitter.cs",
+   "TMPro/Examples/VertexShakeA.cs",
+   "TMPro/Examples/VertexShakeB.cs",
+   "TMPro/Examples/VertexZoom.cs",
+   "TMPro/Examples/WarpTextExample.cs",
+   "TimeGaugeUI.cs",
+   "UISlideController.cs",
+   "WRMY/Lobby/BlockedSpot.cs"
+  ],
+  "dummy_class_or_notimplemented_in_markers": 0
+ }
+}
