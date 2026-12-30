@@ -1,0 +1,591 @@
+{
+  "budget_profile": {
+    "budget_log_check": {
+      "categories_found": 11,
+      "mismatches": [],
+      "path": "C:\\dgps4-a60\\repo\\analysis\\perf\\runs\\render_2d_batch_software_run1.log",
+      "sha256": "3eb3361c5dd15a5ce609b7f8a8d0dc6f23164d5a2abcb66c38f4c5bb47298bae",
+      "totals": {
+        "0": {
+          "cap_bytes": 2483027968,
+          "profile": "base_ps4_8gb",
+          "target_bytes": 1753219072,
+          "video_active": "0"
+        }
+      }
+    },
+    "categories": {
+      "audio": {
+        "cap_bytes": 67108864,
+        "target_bytes": 50331648
+      },
+      "executable": {
+        "cap_bytes": 167772160,
+        "target_bytes": 100663296
+      },
+      "file_cache": {
+        "cap_bytes": 67108864,
+        "target_bytes": 33554432
+      },
+      "gameplay": {
+        "cap_bytes": 268435456,
+        "target_bytes": 201326592
+      },
+      "geometry": {
+        "cap_bytes": 268435456,
+        "target_bytes": 201326592
+      },
+      "gpu_driver": {
+        "cap_bytes": 268435456,
+        "target_bytes": 167772160
+      },
+      "render_targets": {
+        "cap_bytes": 67108864,
+        "target_bytes": 41943040
+      },
+      "runtime": {
+        "cap_bytes": 100663296,
+        "target_bytes": 50331648
+      },
+      "streaming": {
+        "cap_bytes": 134217728,
+        "target_bytes": 100663296
+      },
+      "textures": {
+        "cap_bytes": 1073741824,
+        "target_bytes": 805306368
+      },
+      "video": {
+        "cap_bytes": 134217728,
+        "target_bytes": 100663296
+      }
+    },
+    "console_memory_total_bytes": 8589934592,
+    "game_pool_bytes": 5368709120,
+    "name": "base_ps4_8gb",
+    "source": "docs/ps4/runtime_constraints.md section 3; mirrored by dg::perf::base_ps4_budget_profile (src/perf/perf_harness.cpp)",
+    "totals": {
+      "video_active": {
+        "cap_bytes": 2617245696,
+        "target_bytes": 1853882368
+      },
+      "video_inactive": {
+        "cap_bytes": 2483027968,
+        "target_bytes": 1753219072
+      }
+    }
+  },
+  "category_model": {
+    "audio": {
+      "all_resident_status": "over_cap",
+      "cap_bytes": 67108864,
+      "forced_preload_bytes": 0,
+      "forced_preload_mib": 0.0,
+      "headroom_to_target_bytes": 50331648,
+      "largest_single_audio": {
+        "bytes": 27229092,
+        "format": "pcm_s16le",
+        "path": "audio/bgm/bgm160",
+        "residency": "stream"
+      },
+      "needs_streaming": true,
+      "notes": "0 forced-preload bytes: all 890 game audio assets are ondemand (817) or stream (73). Total 943 MiB PCM is 14.7x the 64 MiB hard cap, so BGM/voice must stream in rings (section 4.2: 16 MiB target / 24 MiB cap rings); the largest single asset fits alone inside the 48 MiB audio target.",
+      "ondemand_residency_bytes": 369301386,
+      "status": "within_target",
+      "stream_residency_bytes": 619518850,
+      "target_bytes": 50331648,
+      "total_audio_bytes": 988820236,
+      "total_audio_mib": 943.012
+    },
+    "executable": {
+      "cap_bytes": 167772160,
+      "forced_preload_bytes": 0,
+      "forced_preload_mib": 0.0,
+      "headroom_to_target_bytes": 100663296,
+      "needs_streaming": false,
+      "notes": "binary/code/static data; measured by host RSS / PS4 ELF loader (PENDING console)",
+      "status": "runtime_owned",
+      "target_bytes": 100663296
+    },
+    "file_cache": {
+      "cap_bytes": 67108864,
+      "forced_preload_bytes": 0,
+      "forced_preload_mib": 0.0,
+      "headroom_to_target_bytes": 33554432,
+      "needs_streaming": false,
+      "notes": "block cache + archive index; runtime-owned (not an asset set)",
+      "status": "runtime_owned",
+      "target_bytes": 33554432
+    },
+    "gameplay": {
+      "all_resident_status": "within_target",
+      "cap_bytes": 268435456,
+      "forced_preload_bytes": 17434619,
+      "forced_preload_components": {
+        "bundle_data_resident_preload_raw_bytes": 14084555,
+        "bundle_font_resident_preload_raw_bytes": 3350064
+      },
+      "forced_preload_mib": 16.627,
+      "headroom_to_target_bytes": 183891973,
+      "largest_data_entry": {
+        "bytes": 3475630,
+        "format": "json",
+        "path": "data/story/scripts",
+        "residency": "preload"
+      },
+      "needs_streaming": false,
+      "notes": "Forced set = resident+preload data/raw (36 entries) + resident+preload TTF fonts (6 entries) raw bytes. Even loading all data+font entries (90.95 MiB) stays under the 192 MiB target.",
+      "status": "within_target",
+      "target_bytes": 201326592,
+      "total_data_plus_font_bytes": 95364380,
+      "total_data_plus_font_mib": 90.947
+    },
+    "geometry": {
+      "all_resident_status": "over_target",
+      "cap_bytes": 268435456,
+      "forced_preload_bytes": 0,
+      "forced_preload_mib": 0.0,
+      "headroom_to_target_bytes": 201326592,
+      "largest_mesh": {
+        "bytes": 14443012,
+        "format": "glb",
+        "path": "models/static/sm_ovalmirrorframe01",
+        "residency": "ondemand"
+      },
+      "needs_streaming": false,
+      "notes": "All 89 converted static meshes are ondemand (no forced preload). If all meshes were resident at once the 251,159,712 B set exceeds the 192 MiB target but stays under the 256 MiB cap; per-scene streaming keeps it under target.",
+      "status": "within_target",
+      "target_bytes": 201326592,
+      "total_mesh_bytes": 251159712,
+      "total_mesh_mib": 239.525
+    },
+    "gpu_driver": {
+      "cap_bytes": 268435456,
+      "forced_preload_bytes": 0,
+      "forced_preload_mib": 0.0,
+      "headroom_to_target_bytes": 167772160,
+      "needs_streaming": false,
+      "notes": "GPU driver + command buffers + pipeline cache; console-only (PENDING)",
+      "status": "runtime_owned",
+      "target_bytes": 167772160
+    },
+    "render_targets": {
+      "cap_bytes": 67108864,
+      "forced_preload_bytes": 0,
+      "forced_preload_mib": 0.0,
+      "headroom_to_target_bytes": 41943040,
+      "needs_streaming": false,
+      "notes": "GPU render targets; derived 3x RGBA8 1080p = 23.73 MiB + depth/UI per docs section 3",
+      "status": "runtime_owned",
+      "target_bytes": 41943040
+    },
+    "runtime": {
+      "cap_bytes": 100663296,
+      "forced_preload_bytes": 0,
+      "forced_preload_mib": 0.0,
+      "headroom_to_target_bytes": 50331648,
+      "needs_streaming": false,
+      "notes": "allocator/stacks/libc++; measured on host via process RSS",
+      "status": "runtime_owned",
+      "target_bytes": 50331648
+    },
+    "streaming": {
+      "cap_bytes": 134217728,
+      "forced_preload_bytes": 0,
+      "forced_preload_mib": 0.0,
+      "headroom_to_target_bytes": 100663296,
+      "needs_streaming": false,
+      "notes": "staging/decompression scratch ring; runtime-owned (not an asset set)",
+      "status": "runtime_owned",
+      "target_bytes": 100663296
+    },
+    "textures": {
+      "all_resident_status": "over_cap",
+      "all_textures_packed_bytes": 1138178129,
+      "cap_bytes": 1073741824,
+      "derived_sprite_atlases_not_in_bundle_manifest_bytes": 138630354,
+      "forced_preload_bytes": 120628544,
+      "forced_preload_components": {
+        "bundle_textures_resident_preload_raw_bytes": 71345472,
+        "font_atlas_pages_bytes": 49283072
+      },
+      "forced_preload_mib": 115.04,
+      "headroom_to_target_bytes": 684677824,
+      "largest_single_texture": {
+        "bytes": 66355200,
+        "format": "rgba8",
+        "path": "textures/anim/pf_fam_win_a_typea_back/p0",
+        "residency": "ondemand"
+      },
+      "needs_streaming": true,
+      "notes": "Forced set = bundle texture resident+preload raw bytes (68.04 MiB) + 47.00 MiB R8 font atlas pages (from analysis/fonts/font_atlas_manifest.json, not listed in bundle manifest). All 1178 bundle textures total 2437.40 MiB (2.38 GiB) raw and 1085.45 MiB packed on disk, both above the 1,024 MiB cap, so LRU streaming is mandatory. Flipbook atlases (74 flipbooks, 77 pages) are a derived sprite set not classified in the bundle manifest.",
+      "ondemand_plus_stream_total_mib": 2437.399,
+      "ondemand_plus_stream_total_raw_bytes": 2555798550,
+      "status": "within_target",
+      "target_bytes": 805306368
+    },
+    "video": {
+      "bundle_video_on_disk_bytes": 118386369,
+      "cap_bytes": 134217728,
+      "decode_surfaces": {
+        "decode_ring_1080p_bytes": 37324800,
+        "decode_ring_720p_bytes": 16588800,
+        "decode_ring_frames": 12,
+        "note": "derived arithmetic from docs/ps4/runtime_constraints.md section 4.3 (8-12 NV12 frames); not a console allocation measurement",
+        "nv12_1080p_frame_bytes": 3110400,
+        "nv12_720p_frame_bytes": 1382400
+      },
+      "forced_preload_bytes": 0,
+      "forced_preload_mib": 0.0,
+      "headroom_to_target_bytes": 100663296,
+      "needs_streaming": true,
+      "notes": "Decode surfaces only count while a movie plays. Derived 12-frame 1080p NV12 ring = 35.60 MiB, inside the 96 MiB target / 128 MiB cap. Movie files are streamed from disk; bundle manifest video sizes (112.90 MiB) disagree with prepared movie outputs (359.31 MiB) - open finding.",
+      "prepared_movies_output_bytes": 376766973,
+      "prepared_movies_output_mib": 359.313,
+      "status": "within_target",
+      "target_bytes": 100663296
+    }
+  },
+  "checks": [
+    {
+      "detail": "all 11 category target/cap pairs match",
+      "name": "budget_profile_matches_compiled_harness",
+      "ok": true,
+      "severity": "error"
+    },
+    {
+      "detail": "pages=47 sum=49283072 total=49283072",
+      "name": "font_atlas_pages_match_total",
+      "ok": true,
+      "severity": "error"
+    },
+    {
+      "detail": "bundle manifest video total=118386369 B vs prepared movies output=376766973 B (delta=258380604 B); bundle manifest needs regenerating or an explicit source decision (owner: p34/bundle pipeline)",
+      "name": "video_bundle_matches_prepared_movies",
+      "ok": false,
+      "severity": "warning"
+    },
+    {
+      "detail": "model_inventory meshes totalOutputBytes=251159712 vs manifest raw total=251159712",
+      "name": "model_inventory_matches_manifest_raw_type",
+      "ok": true,
+      "severity": "error"
+    }
+  ],
+  "derived_assets": {
+    "font_atlas": {
+      "page_bytes_sum": 49283072,
+      "page_height": 1024,
+      "page_width": 1024,
+      "pages": 47,
+      "pixel_format": "r8",
+      "summary": {
+        "atlas_mib": 47.0,
+        "faces_baked": 15,
+        "faces_selected": 17,
+        "faces_unbaked": 2,
+        "glyph_records": 92157,
+        "kerning_pairs": 11595,
+        "nonempty_glyphs": 92011,
+        "pages": 47,
+        "size_records": 145,
+        "total_page_bytes": 49283072
+      },
+      "total_page_bytes": 49283072
+    },
+    "models_and_flipbooks": {
+      "flipbook_atlas_pages": 77,
+      "flipbook_manifest_entries": 74,
+      "flipbook_output_bytes": 138630354,
+      "flipbook_playback_frames": 1762,
+      "flipbooks": 74,
+      "largest_mesh": {
+        "bytes": 14443012,
+        "format": "glb",
+        "path": "models/static/sm_ovalmirrorframe01",
+        "residency": "ondemand"
+      },
+      "mesh_lod0_triangles": 560503,
+      "mesh_lod0_vertices": 644584,
+      "mesh_manifest_raw_bytes": 251159712,
+      "mesh_output_bytes": 251159712,
+      "static_meshes": 89
+    },
+    "prepared_movies": {
+      "actions": {
+        "copy": 18,
+        "remux_faststart": 1,
+        "transcode": 66
+      },
+      "bundle_manifest_video_bytes": 118386369,
+      "bundle_manifest_video_raw_bytes": 118386369,
+      "bundle_vs_prepared_consistent": false,
+      "bundle_vs_prepared_delta_bytes": 258380604,
+      "input_bytes": 484012981,
+      "output_bytes": 376766973,
+      "pack_digest_sha256": "0ad3fad8a731d331870ed1767a65951b3fc2c88a9c6440ac1854c9df4f1b918d",
+      "resolutions": {
+        "1280x720": 66,
+        "1320x600": 1,
+        "1920x1080": 18
+      },
+      "summary_input_bytes": 484012981,
+      "summary_output_bytes": 376766973,
+      "videos": 85
+    }
+  },
+  "errors": [],
+  "generated_utc": "2026-12-30T02:03:07Z",
+  "manifest_inventory": {
+    "build_id": "game-bundle-v1",
+    "by_residency": {
+      "ondemand": {
+        "by_type": {
+          "audio": {
+            "entries": 817,
+            "packed_bytes": 369301386,
+            "raw_bytes": 369301386
+          },
+          "data": {
+            "entries": 338,
+            "packed_bytes": 451934,
+            "raw_bytes": 1764553
+          },
+          "font": {
+            "entries": 11,
+            "packed_bytes": 40183028,
+            "raw_bytes": 76165208
+          },
+          "raw": {
+            "entries": 89,
+            "packed_bytes": 251159712,
+            "raw_bytes": 251159712
+          },
+          "texture": {
+            "entries": 1060,
+            "packed_bytes": 1066832657,
+            "raw_bytes": 2484453078
+          },
+          "video": {
+            "entries": 85,
+            "packed_bytes": 118386369,
+            "raw_bytes": 118386369
+          }
+        },
+        "entries": 2400,
+        "packed_bytes": 1846315086,
+        "raw_bytes": 3301230306
+      },
+      "preload": {
+        "by_type": {
+          "data": {
+            "entries": 32,
+            "packed_bytes": 1835374,
+            "raw_bytes": 13763288
+          },
+          "font": {
+            "entries": 4,
+            "packed_bytes": 1605163,
+            "raw_bytes": 2755896
+          },
+          "texture": {
+            "entries": 118,
+            "packed_bytes": 71345472,
+            "raw_bytes": 71345472
+          }
+        },
+        "entries": 154,
+        "packed_bytes": 74786009,
+        "raw_bytes": 87864656
+      },
+      "resident": {
+        "by_type": {
+          "data": {
+            "entries": 4,
+            "packed_bytes": 321267,
+            "raw_bytes": 321267
+          },
+          "font": {
+            "entries": 2,
+            "packed_bytes": 594168,
+            "raw_bytes": 594168
+          }
+        },
+        "entries": 6,
+        "packed_bytes": 915435,
+        "raw_bytes": 915435
+      },
+      "stream": {
+        "by_type": {
+          "audio": {
+            "entries": 73,
+            "packed_bytes": 619518850,
+            "raw_bytes": 619518850
+          }
+        },
+        "entries": 73,
+        "packed_bytes": 619518850,
+        "raw_bytes": 619518850
+      }
+    },
+    "by_type": {
+      "audio": {
+        "by_residency": {
+          "ondemand": {
+            "entries": 817,
+            "packed_bytes": 369301386,
+            "raw_bytes": 369301386
+          },
+          "stream": {
+            "entries": 73,
+            "packed_bytes": 619518850,
+            "raw_bytes": 619518850
+          }
+        },
+        "entries": 890,
+        "packed_bytes": 988820236,
+        "raw_bytes": 988820236
+      },
+      "data": {
+        "by_residency": {
+          "ondemand": {
+            "entries": 338,
+            "packed_bytes": 451934,
+            "raw_bytes": 1764553
+          },
+          "preload": {
+            "entries": 32,
+            "packed_bytes": 1835374,
+            "raw_bytes": 13763288
+          },
+          "resident": {
+            "entries": 4,
+            "packed_bytes": 321267,
+            "raw_bytes": 321267
+          }
+        },
+        "entries": 374,
+        "packed_bytes": 2608575,
+        "raw_bytes": 15849108
+      },
+      "font": {
+        "by_residency": {
+          "ondemand": {
+            "entries": 11,
+            "packed_bytes": 40183028,
+            "raw_bytes": 76165208
+          },
+          "preload": {
+            "entries": 4,
+            "packed_bytes": 1605163,
+            "raw_bytes": 2755896
+          },
+          "resident": {
+            "entries": 2,
+            "packed_bytes": 594168,
+            "raw_bytes": 594168
+          }
+        },
+        "entries": 17,
+        "packed_bytes": 42382359,
+        "raw_bytes": 79515272
+      },
+      "raw": {
+        "by_residency": {
+          "ondemand": {
+            "entries": 89,
+            "packed_bytes": 251159712,
+            "raw_bytes": 251159712
+          }
+        },
+        "entries": 89,
+        "packed_bytes": 251159712,
+        "raw_bytes": 251159712
+      },
+      "texture": {
+        "by_residency": {
+          "ondemand": {
+            "entries": 1060,
+            "packed_bytes": 1066832657,
+            "raw_bytes": 2484453078
+          },
+          "preload": {
+            "entries": 118,
+            "packed_bytes": 71345472,
+            "raw_bytes": 71345472
+          }
+        },
+        "entries": 1178,
+        "packed_bytes": 1138178129,
+        "raw_bytes": 2555798550
+      },
+      "video": {
+        "by_residency": {
+          "ondemand": {
+            "entries": 85,
+            "packed_bytes": 118386369,
+            "raw_bytes": 118386369
+          }
+        },
+        "entries": 85,
+        "packed_bytes": 118386369,
+        "raw_bytes": 118386369
+      }
+    },
+    "entries": 2633,
+    "game_id": "drunken-goddess-reflux",
+    "manifest_version": 1
+  },
+  "ok": true,
+  "schema": "dg.perf.memory_model/1",
+  "scope": "manifest-derived asset memory footprint model; NOT a runtime/console measurement (host RSS and console memory are tracked separately by the p81 perf harness and remain PENDING on PS4 hardware)",
+  "sources": [
+    {
+      "bytes": 1111625,
+      "path": "analysis/bundle/manifest.json",
+      "sha256": "2e4720f653ec92861d2d9f07afed606812882a5b48cb08c47b95482b79afd4c8"
+    },
+    {
+      "bytes": 4096679,
+      "path": "analysis/fonts/font_atlas_manifest.json",
+      "sha256": "85f200d7a74f738e80521fa01b5c737e90313b645600d1e8cbf8f94a0a818a7f"
+    },
+    {
+      "bytes": 165744,
+      "path": "analysis/video/prepared_movies_manifest.json",
+      "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+    },
+    {
+      "bytes": 2180785,
+      "path": "analysis/models/model_inventory.json",
+      "sha256": "4a3829c93b5d3ab3f539ffd1b59225562aa5824f76b9dea24747ba86c124adb4"
+    },
+    {
+      "bytes": 449221,
+      "path": "analysis/flipbooks/flipbook_manifest.json",
+      "sha256": "1de77a3d2be7b824ca9566c40a08dc41fc94ce1c4f2af926c177ad84c298e243"
+    }
+  ],
+  "summary": {
+    "all_resident_over_target_categories": {
+      "audio": "over_cap",
+      "geometry": "over_target",
+      "textures": "over_cap"
+    },
+    "budget_total_cap_no_video_bytes": 2483027968,
+    "budget_total_cap_with_video_bytes": 2617245696,
+    "budget_total_target_no_video_bytes": 1753219072,
+    "budget_total_target_with_video_bytes": 1853882368,
+    "forced_preload_bytes": 138063163,
+    "forced_preload_mib": 131.667,
+    "forced_preload_share_of_game_pool": 2.572,
+    "forced_preload_share_of_no_video_target": 7.875,
+    "game_pool_bytes": 5368709120,
+    "headroom_under_game_pool_at_cap_bytes": 2885681152,
+    "headroom_under_game_pool_at_target_bytes": 3615490048,
+    "manifest_entries": 2633
+  },
+  "warnings": [
+    "video_bundle_matches_prepared_movies: bundle manifest video total=118386369 B vs prepared movies output=376766973 B (delta=258380604 B); bundle manifest needs regenerating or an explicit source decision (owner: p34/bundle pipeline)"
+  ]
+}

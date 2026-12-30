@@ -157,15 +157,23 @@ void pack_gnm_2d_vertices(const Vertex* vertices, std::size_t count, std::uint32
 // Pure texture upload helpers.
 // ---------------------------------------------------------------------------
 
-// width * height * bytes_per_pixel(format), as 64-bit (callers range-check dims).
+// Tightly packed storage size of width x height texels in `format` (see
+// render/texture_decode.h): width*height*{1,3,4} for linear formats and
+// ceil(w/4)*ceil(h/4)*{8,16} for BC1/BC3/BC7. Returns 0 for invalid dimensions
+// or unknown formats.
 std::uint64_t gnm_required_texture_bytes(std::uint32_t width, std::uint32_t height,
                                          TextureFormat format);
+
+// True when the GNM device consumes the payload directly (BGRA8, R8, BC1, BC3,
+// BC7: native GNM formats, no CPU conversion). RGBA8/RGB8 are normalized to
+// opaque straight-alpha RGBA8 by the backend before reaching the device.
+bool gnm_texture_gpu_direct(TextureFormat format);
 
 // Expands `texel_count` RGB8 texels to RGBA8 with opaque alpha (255).
 void expand_rgb8_to_rgba8(const std::uint8_t* rgb, std::size_t texel_count, std::uint8_t* rgba);
 
-// Produces the RGBA8 upload buffer the GNM device consumes: copies RGBA8 data
-// directly or expands RGB8. `source` must provide
+// Produces the RGBA8 upload buffer the GNM device consumes for the legacy CPU
+// formats: copies RGBA8 data directly or expands RGB8. `source` must provide
 // gnm_required_texture_bytes(width, height, format) bytes. When `source` is
 // null the destination is filled with zeroes (transparent black RGBA8).
 // `out` is resized to width*height*4.
@@ -246,8 +254,16 @@ inline constexpr std::uint32_t kGnmMaxPresentationBuffers = 3;
 struct GnmTextureUpload {
   std::uint32_t width = 0;
   std::uint32_t height = 0;
-  // Tightly packed top-row-first RGBA8, width*height*4 bytes. Only valid for
-  // the duration of the createTexture/updateTexture call.
+  // Tightly packed top-row-first payload in `format`:
+  //   RGBA8 / BGRA8  width*height*4 bytes
+  //   R8             width*height bytes
+  //   BC1            ceil(w/4)*ceil(h/4)*8 bytes
+  //   BC3 / BC7      ceil(w/4)*ceil(h/4)*16 bytes
+  // RGB8 never reaches the device (the backend expands it to RGBA8). Only valid
+  // for the duration of the createTexture/updateTexture call. `rgba8` is kept
+  // as the field name for source compatibility with the original RGBA8-only
+  // boundary; it points at the packed payload described above.
+  TextureFormat format = TextureFormat::RGBA8;
   const std::uint8_t* rgba8 = nullptr;
   std::size_t size = 0;
 };
@@ -276,7 +292,8 @@ class Ps4GnmDevice {
   // called between frames. Existing textures stay valid.
   virtual bool resize(std::uint32_t width, std::uint32_t height, std::string* error) = 0;
 
-  // Creates/updates a linear RGBA8 2D texture in GPU-visible memory. On success
+  // Creates/updates a linear 2D texture in GPU-visible memory in the upload's
+  // format (RGBA8/BGRA8/R8 linear texels or BC1/BC3/BC7 block rows). On success
   // createTexture writes a non-zero device handle (>= 1).
   virtual bool createTexture(const GnmTextureUpload& upload, std::uint64_t* out_handle,
                              std::string* error) = 0;

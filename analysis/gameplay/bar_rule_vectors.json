@@ -1,0 +1,7194 @@
+{
+ "schema": "dgps4.rev.bar_rules_vectors.merged/1",
+ "task": "p04",
+ "agent": "agent-3",
+ "description": "Merged p04 deterministic test vectors: p39 base native vectors (V001..V159) plus p04 extension vectors (W001..W313) covering recovered native and cooked Blueprint/DA rank rules. Regenerate with tools/gameplay/verify_bar_rules_recovered.py; replay via bar_rule_model.py.",
+ "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+ "float32_notes": "Float outputs are compared within 1e-6 absolute tolerance; f32() emulates SSE binary32 rounding and rne() ties-to-even cvtss2si (used by the -0.5 rank bias idiom).",
+ "sources": {
+  "base": {
+   "file": "tools/gameplay/bar_rule_vectors_base.json",
+   "sha256": "53adebbf2191e89b00824ef510fb768b946dcf4839f1315b450f20fee86c5431",
+   "count": 159
+  },
+  "extra": {
+   "file": "tools/gameplay/bar_rule_vectors_extra.json",
+   "sha256": "854848fc461f9d871926acb87f63c92f8932356a691af1fa4628c04c637c872e",
+   "count": 313
+  }
+ },
+ "counts": {
+  "total": 472,
+  "by_unit": {
+   "U01": 14,
+   "U02": 14,
+   "U03": 0,
+   "U04": 23,
+   "U05": 9,
+   "U06": 43,
+   "U07": 45,
+   "U08": 11,
+   "U09": 29,
+   "U10": 16,
+   "U11": 13,
+   "U12": 59,
+   "U13": 12,
+   "U14": 32,
+   "U15": 6,
+   "U16": 0,
+   "U17": 0,
+   "U18": 4,
+   "U19": 26,
+   "U20": 15,
+   "U21": 19,
+   "U22": 18,
+   "U23": 26,
+   "U24": 6,
+   "SKILL": 32
+  },
+  "by_function": {
+   "_percent_value": 5,
+   "_rank_need": 4,
+   "alcohol_percent": 7,
+   "base_alcohol_max": 8,
+   "blessed_alcohol": 9,
+   "blessing_apply_step": 7,
+   "blessing_multiplier": 6,
+   "breakthrough_chance_percent": 4,
+   "breakthrough_check_count": 4,
+   "calc_level_for_xp": 16,
+   "can_drink": 4,
+   "check_bonus_chance_percent": 4,
+   "clear_cards_replacement_count": 6,
+   "coin_cost": 7,
+   "coinflip_animation_enum": 6,
+   "coinflip_rotate_speed_percent": 6,
+   "confusion_success_percent": 4,
+   "cool_off_max_delta": 4,
+   "cool_off_player_delta": 4,
+   "cumulative_xp_table": 4,
+   "doping_draw_count": 5,
+   "doping_liver_item_id": 6,
+   "drink_apply": 7,
+   "drink_strength": 14,
+   "effective_rank": 8,
+   "effective_required": 8,
+   "effective_weight": 5,
+   "fallback_pattern": 4,
+   "fallback_slot_strong": 5,
+   "fam_combo_partner": 4,
+   "fam_skill_percent_condition": 14,
+   "fam_weight_scale": 9,
+   "femme_bust": 7,
+   "femme_max_down": 7,
+   "femme_trigger": 6,
+   "follows_bartender_alcohol": 16,
+   "gauge_add": 9,
+   "gauge_max": 5,
+   "gauge_reset": 7,
+   "hydrate_current": 4,
+   "init_deck_templates": 4,
+   "is_bustable": 4,
+   "is_busted": 2,
+   "is_fam_overkill": 11,
+   "lock_random_trick_filter": 6,
+   "max_floor_clamp": 4,
+   "max_player_level": 6,
+   "multiply_alco_apply": 14,
+   "multiply_alcohol_rank_multiplier": 6,
+   "overflow": 5,
+   "overkill_cost": 8,
+   "pattern_pick": 10,
+   "pattern_slots": 4,
+   "percent_roll_success": 8,
+   "pre_drink_delta": 9,
+   "preview_give_delta_add": 4,
+   "rand_range_inclusive": 9,
+   "rank_table": 15,
+   "reduce_alcohol_result_success": 9,
+   "scale_round": 12,
+   "sdiv2": 5,
+   "selector_chance": 7,
+   "selector_uses_weighted": 8,
+   "state_from_percent": 8,
+   "trick_gate_reason": 19,
+   "would_bust": 6
+  }
+ },
+ "cases": [
+  {
+   "id": "V001",
+   "unit": "U06",
+   "fn": "can_drink",
+   "args": [
+    0,
+    14
+   ],
+   "expect": true,
+   "note": "0x144cf6d45/51 cmp current(+0x124) < max(+0x12c) setl"
+  },
+  {
+   "id": "V002",
+   "unit": "U06",
+   "fn": "can_drink",
+   "args": [
+    13,
+    14
+   ],
+   "expect": true,
+   "note": "0x144cf6d45/51 cmp current(+0x124) < max(+0x12c) setl"
+  },
+  {
+   "id": "V003",
+   "unit": "U06",
+   "fn": "can_drink",
+   "args": [
+    14,
+    14
+   ],
+   "expect": false,
+   "note": "0x144cf6d45/51 cmp current(+0x124) < max(+0x12c) setl"
+  },
+  {
+   "id": "V004",
+   "unit": "U06",
+   "fn": "can_drink",
+   "args": [
+    15,
+    14
+   ],
+   "expect": false,
+   "note": "0x144cf6d45/51 cmp current(+0x124) < max(+0x12c) setl"
+  },
+  {
+   "id": "V005",
+   "unit": "U06",
+   "fn": "is_bustable",
+   "args": [
+    14,
+    14
+   ],
+   "expect": false,
+   "note": "0x144cf8d15/21 cmp current > max setg"
+  },
+  {
+   "id": "V006",
+   "unit": "U06",
+   "fn": "is_bustable",
+   "args": [
+    15,
+    14
+   ],
+   "expect": true,
+   "note": "0x144cf8d15/21 cmp current > max setg"
+  },
+  {
+   "id": "V007",
+   "unit": "U06",
+   "fn": "is_bustable",
+   "args": [
+    0,
+    14
+   ],
+   "expect": false,
+   "note": "0x144cf8d15/21 cmp current > max setg"
+  },
+  {
+   "id": "V008",
+   "unit": "U06",
+   "fn": "is_bustable",
+   "args": [
+    13,
+    14
+   ],
+   "expect": false,
+   "note": "0x144cf8d15/21 cmp current > max setg"
+  },
+  {
+   "id": "V009",
+   "unit": "U06",
+   "fn": "is_busted",
+   "args": [
+    0
+   ],
+   "expect": false,
+   "note": "0x144cf8d45 movzx byte[this+0x120]"
+  },
+  {
+   "id": "V010",
+   "unit": "U06",
+   "fn": "is_busted",
+   "args": [
+    1
+   ],
+   "expect": true,
+   "note": "0x144cf8d45 movzx byte[this+0x120]"
+  },
+  {
+   "id": "V011",
+   "unit": "U06",
+   "fn": "overflow",
+   "args": [
+    20,
+    14
+   ],
+   "expect": 6,
+   "note": "0x144daa4d0 max(0,current-max)"
+  },
+  {
+   "id": "V012",
+   "unit": "U06",
+   "fn": "overflow",
+   "args": [
+    14,
+    14
+   ],
+   "expect": 0,
+   "note": "0x144daa4d0 max(0,current-max)"
+  },
+  {
+   "id": "V013",
+   "unit": "U06",
+   "fn": "overflow",
+   "args": [
+    10,
+    14
+   ],
+   "expect": 0,
+   "note": "0x144daa4d0 max(0,current-max)"
+  },
+  {
+   "id": "V014",
+   "unit": "U06",
+   "fn": "overflow",
+   "args": [
+    0,
+    14
+   ],
+   "expect": 0,
+   "note": "0x144daa4d0 max(0,current-max)"
+  },
+  {
+   "id": "V015",
+   "unit": "U06",
+   "fn": "overflow",
+   "args": [
+    999,
+    0
+   ],
+   "expect": 999,
+   "note": "0x144daa4d0 max(0,current-max)"
+  },
+  {
+   "id": "V016",
+   "unit": "U06",
+   "fn": "alcohol_percent",
+   "args": [
+    7,
+    14
+   ],
+   "expect": 0.5,
+   "note": "0x144daa4f0 max<=0 -> 0 else min((float)cur/(float)max,1.0)"
+  },
+  {
+   "id": "V017",
+   "unit": "U06",
+   "fn": "alcohol_percent",
+   "args": [
+    20,
+    14
+   ],
+   "expect": 1.0,
+   "note": "0x144daa4f0 max<=0 -> 0 else min((float)cur/(float)max,1.0)"
+  },
+  {
+   "id": "V018",
+   "unit": "U06",
+   "fn": "alcohol_percent",
+   "args": [
+    0,
+    14
+   ],
+   "expect": 0.0,
+   "note": "0x144daa4f0 max<=0 -> 0 else min((float)cur/(float)max,1.0)"
+  },
+  {
+   "id": "V019",
+   "unit": "U06",
+   "fn": "alcohol_percent",
+   "args": [
+    5,
+    0
+   ],
+   "expect": 0.0,
+   "note": "0x144daa4f0 max<=0 -> 0 else min((float)cur/(float)max,1.0)"
+  },
+  {
+   "id": "V020",
+   "unit": "U06",
+   "fn": "alcohol_percent",
+   "args": [
+    5,
+    -1
+   ],
+   "expect": 0.0,
+   "note": "0x144daa4f0 max<=0 -> 0 else min((float)cur/(float)max,1.0)"
+  },
+  {
+   "id": "V021",
+   "unit": "U06",
+   "fn": "alcohol_percent",
+   "args": [
+    1,
+    4
+   ],
+   "expect": 0.25,
+   "note": "0x144daa4f0 max<=0 -> 0 else min((float)cur/(float)max,1.0)"
+  },
+  {
+   "id": "V022",
+   "unit": "U06",
+   "fn": "alcohol_percent",
+   "args": [
+    12,
+    14
+   ],
+   "expect": 0.8571429,
+   "note": "0x144daa4f0 max<=0 -> 0 else min((float)cur/(float)max,1.0)"
+  },
+  {
+   "id": "V023",
+   "unit": "U06",
+   "fn": "would_bust",
+   "args": [
+    10,
+    14,
+    4
+   ],
+   "expect": true,
+   "note": "0x144dab4dd add current+delta; cmovs 0; cmp edx,max; setge"
+  },
+  {
+   "id": "V024",
+   "unit": "U06",
+   "fn": "would_bust",
+   "args": [
+    10,
+    14,
+    3
+   ],
+   "expect": false,
+   "note": "0x144dab4dd add current+delta; cmovs 0; cmp edx,max; setge"
+  },
+  {
+   "id": "V025",
+   "unit": "U06",
+   "fn": "would_bust",
+   "args": [
+    13,
+    14,
+    5
+   ],
+   "expect": true,
+   "note": "0x144dab4dd add current+delta; cmovs 0; cmp edx,max; setge"
+  },
+  {
+   "id": "V026",
+   "unit": "U06",
+   "fn": "would_bust",
+   "args": [
+    0,
+    14,
+    -10
+   ],
+   "expect": false,
+   "note": "0x144dab4dd add current+delta; cmovs 0; cmp edx,max; setge"
+  },
+  {
+   "id": "V027",
+   "unit": "U06",
+   "fn": "would_bust",
+   "args": [
+    14,
+    14,
+    0
+   ],
+   "expect": true,
+   "note": "0x144dab4dd add current+delta; cmovs 0; cmp edx,max; setge"
+  },
+  {
+   "id": "V028",
+   "unit": "U06",
+   "fn": "would_bust",
+   "args": [
+    2,
+    14,
+    -10
+   ],
+   "expect": false,
+   "note": "0x144dab4dd add current+delta; cmovs 0; cmp edx,max; setge"
+  },
+  {
+   "id": "V029",
+   "unit": "U05",
+   "fn": "pre_drink_delta",
+   "args": [
+    10,
+    1.0
+   ],
+   "expect": 10,
+   "note": "cvtdq2ps; mulss by mult (1.0f if index absent); cvttss2si; clamp[-99,99]"
+  },
+  {
+   "id": "V030",
+   "unit": "U05",
+   "fn": "pre_drink_delta",
+   "args": [
+    10,
+    1.5
+   ],
+   "expect": 15,
+   "note": "cvtdq2ps; mulss by mult (1.0f if index absent); cvttss2si; clamp[-99,99]"
+  },
+  {
+   "id": "V031",
+   "unit": "U05",
+   "fn": "pre_drink_delta",
+   "args": [
+    12,
+    1.1
+   ],
+   "expect": 13,
+   "note": "cvtdq2ps; mulss by mult (1.0f if index absent); cvttss2si; clamp[-99,99]"
+  },
+  {
+   "id": "V032",
+   "unit": "U05",
+   "fn": "pre_drink_delta",
+   "args": [
+    7,
+    0.5
+   ],
+   "expect": 3,
+   "note": "cvtdq2ps; mulss by mult (1.0f if index absent); cvttss2si; clamp[-99,99]"
+  },
+  {
+   "id": "V033",
+   "unit": "U05",
+   "fn": "pre_drink_delta",
+   "args": [
+    -7,
+    0.5
+   ],
+   "expect": -3,
+   "note": "cvtdq2ps; mulss by mult (1.0f if index absent); cvttss2si; clamp[-99,99]"
+  },
+  {
+   "id": "V034",
+   "unit": "U05",
+   "fn": "pre_drink_delta",
+   "args": [
+    -4,
+    1.0
+   ],
+   "expect": -4,
+   "note": "cvtdq2ps; mulss by mult (1.0f if index absent); cvttss2si; clamp[-99,99]"
+  },
+  {
+   "id": "V035",
+   "unit": "U05",
+   "fn": "pre_drink_delta",
+   "args": [
+    -99,
+    2.0
+   ],
+   "expect": -99,
+   "note": "cvtdq2ps; mulss by mult (1.0f if index absent); cvttss2si; clamp[-99,99]"
+  },
+  {
+   "id": "V036",
+   "unit": "U05",
+   "fn": "pre_drink_delta",
+   "args": [
+    60,
+    2.0
+   ],
+   "expect": 99,
+   "note": "cvtdq2ps; mulss by mult (1.0f if index absent); cvttss2si; clamp[-99,99]"
+  },
+  {
+   "id": "V037",
+   "unit": "U05",
+   "fn": "pre_drink_delta",
+   "args": [
+    100,
+    null
+   ],
+   "expect": 99,
+   "note": "cvtdq2ps; mulss by mult (1.0f if index absent); cvttss2si; clamp[-99,99]"
+  },
+  {
+   "id": "V038",
+   "unit": "U06",
+   "fn": "drink_apply",
+   "args": [
+    10,
+    14,
+    4,
+    0
+   ],
+   "expect": {
+    "new_current": 14,
+    "ok": false,
+    "busted": true,
+    "percent": 1.0,
+    "state": 2
+   },
+   "note": "0x144da9b50: +0x124=max(0,cur+total); if bustSkip||cur<max return true else byte[+0x120]=1 return false"
+  },
+  {
+   "id": "V039",
+   "unit": "U06",
+   "fn": "drink_apply",
+   "args": [
+    10,
+    14,
+    3,
+    0
+   ],
+   "expect": {
+    "new_current": 13,
+    "ok": true,
+    "busted": false,
+    "percent": 0.9285714,
+    "state": 2
+   },
+   "note": "0x144da9b50: +0x124=max(0,cur+total); if bustSkip||cur<max return true else byte[+0x120]=1 return false"
+  },
+  {
+   "id": "V040",
+   "unit": "U06",
+   "fn": "drink_apply",
+   "args": [
+    10,
+    14,
+    4,
+    1
+   ],
+   "expect": {
+    "new_current": 14,
+    "ok": true,
+    "busted": false,
+    "percent": 1.0,
+    "state": 2
+   },
+   "note": "0x144da9b50: +0x124=max(0,cur+total); if bustSkip||cur<max return true else byte[+0x120]=1 return false"
+  },
+  {
+   "id": "V041",
+   "unit": "U06",
+   "fn": "drink_apply",
+   "args": [
+    12,
+    14,
+    -2,
+    0
+   ],
+   "expect": {
+    "new_current": 10,
+    "ok": true,
+    "busted": false,
+    "percent": 0.7142857,
+    "state": 2
+   },
+   "note": "0x144da9b50: +0x124=max(0,cur+total); if bustSkip||cur<max return true else byte[+0x120]=1 return false"
+  },
+  {
+   "id": "V042",
+   "unit": "U06",
+   "fn": "drink_apply",
+   "args": [
+    12,
+    14,
+    -3,
+    0
+   ],
+   "expect": {
+    "new_current": 9,
+    "ok": true,
+    "busted": false,
+    "percent": 0.6428571,
+    "state": 2
+   },
+   "note": "0x144da9b50: +0x124=max(0,cur+total); if bustSkip||cur<max return true else byte[+0x120]=1 return false"
+  },
+  {
+   "id": "V043",
+   "unit": "U06",
+   "fn": "drink_apply",
+   "args": [
+    14,
+    14,
+    0,
+    0
+   ],
+   "expect": {
+    "new_current": 14,
+    "ok": false,
+    "busted": true,
+    "percent": 1.0,
+    "state": 2
+   },
+   "note": "0x144da9b50: +0x124=max(0,cur+total); if bustSkip||cur<max return true else byte[+0x120]=1 return false"
+  },
+  {
+   "id": "V044",
+   "unit": "U06",
+   "fn": "drink_apply",
+   "args": [
+    13,
+    14,
+    1,
+    0
+   ],
+   "expect": {
+    "new_current": 14,
+    "ok": false,
+    "busted": true,
+    "percent": 1.0,
+    "state": 2
+   },
+   "note": "0x144da9b50: +0x124=max(0,cur+total); if bustSkip||cur<max return true else byte[+0x120]=1 return false"
+  },
+  {
+   "id": "V045",
+   "unit": "U13",
+   "fn": "hydrate_current",
+   "args": [
+    10,
+    -3
+   ],
+   "expect": 7,
+   "note": "0x144dab010/0x144da9b50 clamps current>=0"
+  },
+  {
+   "id": "V046",
+   "unit": "U13",
+   "fn": "hydrate_current",
+   "args": [
+    2,
+    -5
+   ],
+   "expect": 0,
+   "note": "0x144dab010/0x144da9b50 clamps current>=0"
+  },
+  {
+   "id": "V047",
+   "unit": "U13",
+   "fn": "hydrate_current",
+   "args": [
+    14,
+    0
+   ],
+   "expect": 14,
+   "note": "0x144dab010/0x144da9b50 clamps current>=0"
+  },
+  {
+   "id": "V048",
+   "unit": "U13",
+   "fn": "hydrate_current",
+   "args": [
+    0,
+    -100
+   ],
+   "expect": 0,
+   "note": "0x144dab010/0x144da9b50 clamps current>=0"
+  },
+  {
+   "id": "V049",
+   "unit": "U13",
+   "fn": "preview_give_delta_add",
+   "args": [
+    10,
+    []
+   ],
+   "expect": 10,
+   "note": "0x144daa870: outInt += [effect+0x70] for BCS_DrinkResultEffect_GiveDeltaAlcohol(0x144ce4a30)"
+  },
+  {
+   "id": "V050",
+   "unit": "U13",
+   "fn": "preview_give_delta_add",
+   "args": [
+    10,
+    [
+     2
+    ]
+   ],
+   "expect": 12,
+   "note": "0x144daa870: outInt += [effect+0x70] for BCS_DrinkResultEffect_GiveDeltaAlcohol(0x144ce4a30)"
+  },
+  {
+   "id": "V051",
+   "unit": "U13",
+   "fn": "preview_give_delta_add",
+   "args": [
+    10,
+    [
+     2,
+     3
+    ]
+   ],
+   "expect": 15,
+   "note": "0x144daa870: outInt += [effect+0x70] for BCS_DrinkResultEffect_GiveDeltaAlcohol(0x144ce4a30)"
+  },
+  {
+   "id": "V052",
+   "unit": "U13",
+   "fn": "preview_give_delta_add",
+   "args": [
+    -5,
+    [
+     7
+    ]
+   ],
+   "expect": 2,
+   "note": "0x144daa870: outInt += [effect+0x70] for BCS_DrinkResultEffect_GiveDeltaAlcohol(0x144ce4a30)"
+  },
+  {
+   "id": "V053",
+   "unit": "U12",
+   "fn": "blessing_multiplier",
+   "args": [
+    -1
+   ],
+   "expect": 1,
+   "note": "0x144cf78f0: 1 << clamp([drink+0xac],0,16)"
+  },
+  {
+   "id": "V054",
+   "unit": "U12",
+   "fn": "blessing_multiplier",
+   "args": [
+    0
+   ],
+   "expect": 1,
+   "note": "0x144cf78f0: 1 << clamp([drink+0xac],0,16)"
+  },
+  {
+   "id": "V055",
+   "unit": "U12",
+   "fn": "blessing_multiplier",
+   "args": [
+    3
+   ],
+   "expect": 8,
+   "note": "0x144cf78f0: 1 << clamp([drink+0xac],0,16)"
+  },
+  {
+   "id": "V056",
+   "unit": "U12",
+   "fn": "blessing_multiplier",
+   "args": [
+    16
+   ],
+   "expect": 65536,
+   "note": "0x144cf78f0: 1 << clamp([drink+0xac],0,16)"
+  },
+  {
+   "id": "V057",
+   "unit": "U12",
+   "fn": "blessing_multiplier",
+   "args": [
+    17
+   ],
+   "expect": 65536,
+   "note": "0x144cf78f0: 1 << clamp([drink+0xac],0,16)"
+  },
+  {
+   "id": "V058",
+   "unit": "U12",
+   "fn": "blessing_multiplier",
+   "args": [
+    100
+   ],
+   "expect": 65536,
+   "note": "0x144cf78f0: 1 << clamp([drink+0xac],0,16)"
+  },
+  {
+   "id": "V059",
+   "unit": "U12",
+   "fn": "blessed_alcohol",
+   "args": [
+    10,
+    0,
+    0
+   ],
+   "expect": 10,
+   "note": "0x144df0bb0: alc << clamp(min(count,16)-applied,0,16); 32-bit add eax,eax loop"
+  },
+  {
+   "id": "V060",
+   "unit": "U12",
+   "fn": "blessed_alcohol",
+   "args": [
+    10,
+    1,
+    0
+   ],
+   "expect": 20,
+   "note": "0x144df0bb0: alc << clamp(min(count,16)-applied,0,16); 32-bit add eax,eax loop"
+  },
+  {
+   "id": "V061",
+   "unit": "U12",
+   "fn": "blessed_alcohol",
+   "args": [
+    10,
+    2,
+    1
+   ],
+   "expect": 20,
+   "note": "0x144df0bb0: alc << clamp(min(count,16)-applied,0,16); 32-bit add eax,eax loop"
+  },
+  {
+   "id": "V062",
+   "unit": "U12",
+   "fn": "blessed_alcohol",
+   "args": [
+    10,
+    3,
+    1
+   ],
+   "expect": 40,
+   "note": "0x144df0bb0: alc << clamp(min(count,16)-applied,0,16); 32-bit add eax,eax loop"
+  },
+  {
+   "id": "V063",
+   "unit": "U12",
+   "fn": "blessed_alcohol",
+   "args": [
+    10,
+    2,
+    2
+   ],
+   "expect": 10,
+   "note": "0x144df0bb0: alc << clamp(min(count,16)-applied,0,16); 32-bit add eax,eax loop"
+  },
+  {
+   "id": "V064",
+   "unit": "U12",
+   "fn": "blessed_alcohol",
+   "args": [
+    10,
+    5,
+    -1
+   ],
+   "expect": 640,
+   "note": "0x144df0bb0: alc << clamp(min(count,16)-applied,0,16); 32-bit add eax,eax loop"
+  },
+  {
+   "id": "V065",
+   "unit": "U12",
+   "fn": "blessed_alcohol",
+   "args": [
+    3,
+    20,
+    0
+   ],
+   "expect": 196608,
+   "note": "0x144df0bb0: alc << clamp(min(count,16)-applied,0,16); 32-bit add eax,eax loop"
+  },
+  {
+   "id": "V066",
+   "unit": "U12",
+   "fn": "blessed_alcohol",
+   "args": [
+    5,
+    0,
+    3
+   ],
+   "expect": 5,
+   "note": "0x144df0bb0: alc << clamp(min(count,16)-applied,0,16); 32-bit add eax,eax loop"
+  },
+  {
+   "id": "V067",
+   "unit": "U12",
+   "fn": "blessed_alcohol",
+   "args": [
+    7,
+    20,
+    4
+   ],
+   "expect": 28672,
+   "note": "0x144df0bb0: alc << clamp(min(count,16)-applied,0,16); 32-bit add eax,eax loop"
+  },
+  {
+   "id": "V068",
+   "unit": "U07",
+   "fn": "rank_table",
+   "args": [
+    [
+     1,
+     13,
+     25,
+     37
+    ],
+    "Fixed",
+    null,
+    false,
+    14
+   ],
+   "expect": [
+    1,
+    13,
+    25,
+    37
+   ],
+   "note": "0x144dcfc10: count=RankRequiredAlcohol len; Fixed raw; Offset adds alcoholMax; percent RequiredAlcohol via 0.02f*max*val bias; cumulative max"
+  },
+  {
+   "id": "V069",
+   "unit": "U07",
+   "fn": "rank_table",
+   "args": [
+    [
+     2,
+     14,
+     26,
+     38
+    ],
+    "Fixed",
+    null,
+    false,
+    14
+   ],
+   "expect": [
+    2,
+    14,
+    26,
+    38
+   ],
+   "note": "0x144dcfc10: count=RankRequiredAlcohol len; Fixed raw; Offset adds alcoholMax; percent RequiredAlcohol via 0.02f*max*val bias; cumulative max"
+  },
+  {
+   "id": "V070",
+   "unit": "U07",
+   "fn": "rank_table",
+   "args": [
+    [
+     10,
+     22,
+     34,
+     46
+    ],
+    "Fixed",
+    null,
+    false,
+    14
+   ],
+   "expect": [
+    10,
+    22,
+    34,
+    46
+   ],
+   "note": "0x144dcfc10: count=RankRequiredAlcohol len; Fixed raw; Offset adds alcoholMax; percent RequiredAlcohol via 0.02f*max*val bias; cumulative max"
+  },
+  {
+   "id": "V071",
+   "unit": "U07",
+   "fn": "rank_table",
+   "args": [
+    [
+     -4,
+     -3,
+     -2,
+     -1
+    ],
+    "OffsetFromAlcoholMax",
+    null,
+    false,
+    14
+   ],
+   "expect": [
+    10,
+    11,
+    12,
+    13
+   ],
+   "note": "0x144dcfc10: count=RankRequiredAlcohol len; Fixed raw; Offset adds alcoholMax; percent RequiredAlcohol via 0.02f*max*val bias; cumulative max"
+  },
+  {
+   "id": "V072",
+   "unit": "U07",
+   "fn": "rank_table",
+   "args": [
+    [
+     -4,
+     -3,
+     -2,
+     -1
+    ],
+    "OffsetFromAlcoholMax",
+    null,
+    false,
+    10
+   ],
+   "expect": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "note": "0x144dcfc10: count=RankRequiredAlcohol len; Fixed raw; Offset adds alcoholMax; percent RequiredAlcohol via 0.02f*max*val bias; cumulative max"
+  },
+  {
+   "id": "V073",
+   "unit": "U07",
+   "fn": "rank_table",
+   "args": [
+    [
+     -4,
+     -3,
+     -2,
+     -1
+    ],
+    "OffsetFromAlcoholMax",
+    null,
+    false,
+    0
+   ],
+   "expect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "note": "0x144dcfc10: count=RankRequiredAlcohol len; Fixed raw; Offset adds alcoholMax; percent RequiredAlcohol via 0.02f*max*val bias; cumulative max"
+  },
+  {
+   "id": "V074",
+   "unit": "U07",
+   "fn": "rank_table",
+   "args": [
+    [
+     10,
+     22,
+     99,
+     99
+    ],
+    "Fixed",
+    null,
+    false,
+    14
+   ],
+   "expect": [
+    10,
+    22,
+    99,
+    99
+   ],
+   "note": "0x144dcfc10: count=RankRequiredAlcohol len; Fixed raw; Offset adds alcoholMax; percent RequiredAlcohol via 0.02f*max*val bias; cumulative max"
+  },
+  {
+   "id": "V075",
+   "unit": "U07",
+   "fn": "rank_table",
+   "args": [
+    [
+     7
+    ],
+    "Fixed",
+    null,
+    false,
+    14
+   ],
+   "expect": [
+    7,
+    7,
+    7,
+    7
+   ],
+   "note": "0x144dcfc10: count=RankRequiredAlcohol len; Fixed raw; Offset adds alcoholMax; percent RequiredAlcohol via 0.02f*max*val bias; cumulative max"
+  },
+  {
+   "id": "V076",
+   "unit": "U07",
+   "fn": "rank_table",
+   "args": [
+    [
+     -5,
+     3,
+     3,
+     3
+    ],
+    "Fixed",
+    null,
+    false,
+    14
+   ],
+   "expect": [
+    0,
+    3,
+    3,
+    3
+   ],
+   "note": "0x144dcfc10: count=RankRequiredAlcohol len; Fixed raw; Offset adds alcoholMax; percent RequiredAlcohol via 0.02f*max*val bias; cumulative max"
+  },
+  {
+   "id": "V077",
+   "unit": "U07",
+   "fn": "rank_table",
+   "args": [
+    [],
+    "Fixed",
+    50,
+    true,
+    14
+   ],
+   "expect": [
+    7,
+    7,
+    7,
+    7
+   ],
+   "note": "0x144dcfc10: count=RankRequiredAlcohol len; Fixed raw; Offset adds alcoholMax; percent RequiredAlcohol via 0.02f*max*val bias; cumulative max"
+  },
+  {
+   "id": "V078",
+   "unit": "U07",
+   "fn": "rank_table",
+   "args": [
+    [],
+    "Fixed",
+    33,
+    true,
+    14
+   ],
+   "expect": [
+    5,
+    5,
+    5,
+    5
+   ],
+   "note": "0x144dcfc10: count=RankRequiredAlcohol len; Fixed raw; Offset adds alcoholMax; percent RequiredAlcohol via 0.02f*max*val bias; cumulative max"
+  },
+  {
+   "id": "V079",
+   "unit": "U07",
+   "fn": "rank_table",
+   "args": [
+    [],
+    "Fixed",
+    25,
+    true,
+    14
+   ],
+   "expect": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "note": "0x144dcfc10: count=RankRequiredAlcohol len; Fixed raw; Offset adds alcoholMax; percent RequiredAlcohol via 0.02f*max*val bias; cumulative max"
+  },
+  {
+   "id": "V080",
+   "unit": "U07",
+   "fn": "rank_table",
+   "args": [
+    [],
+    "Fixed",
+    50,
+    true,
+    10
+   ],
+   "expect": [
+    5,
+    5,
+    5,
+    5
+   ],
+   "note": "0x144dcfc10: count=RankRequiredAlcohol len; Fixed raw; Offset adds alcoholMax; percent RequiredAlcohol via 0.02f*max*val bias; cumulative max"
+  },
+  {
+   "id": "V081",
+   "unit": "U07",
+   "fn": "rank_table",
+   "args": [
+    [],
+    "Fixed",
+    50,
+    true,
+    0
+   ],
+   "expect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "note": "0x144dcfc10: count=RankRequiredAlcohol len; Fixed raw; Offset adds alcoholMax; percent RequiredAlcohol via 0.02f*max*val bias; cumulative max"
+  },
+  {
+   "id": "V082",
+   "unit": "U07",
+   "fn": "rank_table",
+   "args": [
+    [],
+    "Fixed",
+    50,
+    false,
+    14
+   ],
+   "expect": [
+    50,
+    50,
+    50,
+    50
+   ],
+   "note": "0x144dcfc10: count=RankRequiredAlcohol len; Fixed raw; Offset adds alcoholMax; percent RequiredAlcohol via 0.02f*max*val bias; cumulative max"
+  },
+  {
+   "id": "V083",
+   "unit": "U07",
+   "fn": "effective_rank",
+   "args": [
+    3,
+    20,
+    [
+     1,
+     13,
+     25,
+     37
+    ],
+    1.0,
+    0,
+    0
+   ],
+   "expect": 1,
+   "note": "loop k=3..1, need(k)=base-(rne(-0.5-(2w*req[k]))>>1); cur>=need -> k"
+  },
+  {
+   "id": "V084",
+   "unit": "U07",
+   "fn": "effective_rank",
+   "args": [
+    3,
+    20,
+    [
+     1,
+     13,
+     25,
+     37
+    ],
+    1.5,
+    0,
+    0
+   ],
+   "expect": 1,
+   "note": "w=1.5 => need(1)=20 (ceil(1.5*13))"
+  },
+  {
+   "id": "V085",
+   "unit": "U07",
+   "fn": "effective_rank",
+   "args": [
+    3,
+    20,
+    [
+     1,
+     13,
+     25,
+     37
+    ],
+    1.0,
+    5,
+    0
+   ],
+   "expect": 1,
+   "note": "base=5 adds to all needs"
+  },
+  {
+   "id": "V086",
+   "unit": "U07",
+   "fn": "effective_rank",
+   "args": [
+    3,
+    15,
+    [
+     1,
+     13,
+     25,
+     37
+    ],
+    1.0,
+    0,
+    2
+   ],
+   "expect": 1,
+   "note": "offset=+2 => need(1)=15; cur15 -> rank1"
+  },
+  {
+   "id": "V087",
+   "unit": "U07",
+   "fn": "effective_rank",
+   "args": [
+    3,
+    14,
+    [
+     1,
+     13,
+     25,
+     37
+    ],
+    1.0,
+    0,
+    2
+   ],
+   "expect": 0,
+   "note": "offset=+2; cur14 < need(1)=15 -> rank0"
+  },
+  {
+   "id": "V088",
+   "unit": "U07",
+   "fn": "effective_rank",
+   "args": [
+    3,
+    13,
+    [
+     1,
+     13,
+     25,
+     37
+    ],
+    1.0,
+    0,
+    0
+   ],
+   "expect": 1,
+   "note": "cur13 -> rank1 (req[1]=13)"
+  },
+  {
+   "id": "V089",
+   "unit": "U07",
+   "fn": "effective_rank",
+   "args": [
+    3,
+    12,
+    [
+     1,
+     13,
+     25,
+     37
+    ],
+    1.0,
+    0,
+    0
+   ],
+   "expect": 0,
+   "note": "cur12 -> rank0"
+  },
+  {
+   "id": "V090",
+   "unit": "U07",
+   "fn": "effective_rank",
+   "args": [
+    0,
+    99,
+    [
+     1,
+     13,
+     25,
+     37
+    ],
+    1.0,
+    0,
+    0
+   ],
+   "expect": 0,
+   "note": "baseRank=0 -> no loop -> rank0"
+  },
+  {
+   "id": "V091",
+   "unit": "U07",
+   "fn": "effective_required",
+   "args": [
+    1,
+    [
+     1,
+     13,
+     25,
+     37
+    ],
+    1.0,
+    0,
+    0
+   ],
+   "expect": 13,
+   "note": "0x144dce860: idx=clamp(eff,0,3); base-(rne(-0.5-2w*req[idx])>>1); +offset clamp>=0 if offset!=0"
+  },
+  {
+   "id": "V092",
+   "unit": "U07",
+   "fn": "effective_required",
+   "args": [
+    1,
+    [
+     1,
+     13,
+     25,
+     37
+    ],
+    1.0,
+    5,
+    0
+   ],
+   "expect": 18,
+   "note": "0x144dce860: idx=clamp(eff,0,3); base-(rne(-0.5-2w*req[idx])>>1); +offset clamp>=0 if offset!=0"
+  },
+  {
+   "id": "V093",
+   "unit": "U07",
+   "fn": "effective_required",
+   "args": [
+    1,
+    [
+     1,
+     13,
+     25,
+     37
+    ],
+    1.5,
+    0,
+    0
+   ],
+   "expect": 20,
+   "note": "0x144dce860: idx=clamp(eff,0,3); base-(rne(-0.5-2w*req[idx])>>1); +offset clamp>=0 if offset!=0"
+  },
+  {
+   "id": "V094",
+   "unit": "U07",
+   "fn": "effective_required",
+   "args": [
+    1,
+    [
+     1,
+     13,
+     25,
+     37
+    ],
+    1.0,
+    0,
+    2
+   ],
+   "expect": 15,
+   "note": "0x144dce860: idx=clamp(eff,0,3); base-(rne(-0.5-2w*req[idx])>>1); +offset clamp>=0 if offset!=0"
+  },
+  {
+   "id": "V095",
+   "unit": "U07",
+   "fn": "effective_required",
+   "args": [
+    0,
+    [
+     1,
+     13,
+     25,
+     37
+    ],
+    1.0,
+    0,
+    0
+   ],
+   "expect": 1,
+   "note": "0x144dce860: idx=clamp(eff,0,3); base-(rne(-0.5-2w*req[idx])>>1); +offset clamp>=0 if offset!=0"
+  },
+  {
+   "id": "V096",
+   "unit": "U07",
+   "fn": "effective_required",
+   "args": [
+    3,
+    [
+     1,
+     13,
+     25,
+     37
+    ],
+    1.5,
+    5,
+    2
+   ],
+   "expect": 63,
+   "note": "0x144dce860: idx=clamp(eff,0,3); base-(rne(-0.5-2w*req[idx])>>1); +offset clamp>=0 if offset!=0"
+  },
+  {
+   "id": "V097",
+   "unit": "U07",
+   "fn": "effective_required",
+   "args": [
+    9,
+    [
+     1,
+     13,
+     25,
+     37
+    ],
+    1.0,
+    0,
+    0
+   ],
+   "expect": 37,
+   "note": "0x144dce860: idx=clamp(eff,0,3); base-(rne(-0.5-2w*req[idx])>>1); +offset clamp>=0 if offset!=0"
+  },
+  {
+   "id": "V098",
+   "unit": "U07",
+   "fn": "effective_required",
+   "args": [
+    -3,
+    [
+     1,
+     13,
+     25,
+     37
+    ],
+    1.0,
+    0,
+    0
+   ],
+   "expect": 1,
+   "note": "0x144dce860: idx=clamp(eff,0,3); base-(rne(-0.5-2w*req[idx])>>1); +offset clamp>=0 if offset!=0"
+  },
+  {
+   "id": "V099",
+   "unit": "U12",
+   "fn": "scale_round",
+   "args": [
+    100,
+    1.0,
+    1.0
+   ],
+   "expect": 100,
+   "note": "0x144decd20: a,b default 1.0 if non-finite or <0; roundpd nearest-even(value*a*b); clamp[0,2147483647]"
+  },
+  {
+   "id": "V100",
+   "unit": "U12",
+   "fn": "scale_round",
+   "args": [
+    100,
+    0.5,
+    1.0
+   ],
+   "expect": 50,
+   "note": "0x144decd20: a,b default 1.0 if non-finite or <0; roundpd nearest-even(value*a*b); clamp[0,2147483647]"
+  },
+  {
+   "id": "V101",
+   "unit": "U12",
+   "fn": "scale_round",
+   "args": [
+    5,
+    1.5,
+    1.0
+   ],
+   "expect": 8,
+   "note": "0x144decd20: a,b default 1.0 if non-finite or <0; roundpd nearest-even(value*a*b); clamp[0,2147483647]"
+  },
+  {
+   "id": "V102",
+   "unit": "U12",
+   "fn": "scale_round",
+   "args": [
+    3,
+    0.5,
+    1.0
+   ],
+   "expect": 2,
+   "note": "0x144decd20: a,b default 1.0 if non-finite or <0; roundpd nearest-even(value*a*b); clamp[0,2147483647]"
+  },
+  {
+   "id": "V103",
+   "unit": "U12",
+   "fn": "scale_round",
+   "args": [
+    2,
+    0.5,
+    1.0
+   ],
+   "expect": 1,
+   "note": "0x144decd20: a,b default 1.0 if non-finite or <0; roundpd nearest-even(value*a*b); clamp[0,2147483647]"
+  },
+  {
+   "id": "V104",
+   "unit": "U12",
+   "fn": "scale_round",
+   "args": [
+    7,
+    -1.0,
+    1.0
+   ],
+   "expect": 7,
+   "note": "0x144decd20: a,b default 1.0 if non-finite or <0; roundpd nearest-even(value*a*b); clamp[0,2147483647]"
+  },
+  {
+   "id": "V105",
+   "unit": "U12",
+   "fn": "scale_round",
+   "args": [
+    7,
+    null,
+    1.0
+   ],
+   "expect": 7,
+   "note": "0x144decd20: a,b default 1.0 if non-finite or <0; roundpd nearest-even(value*a*b); clamp[0,2147483647]"
+  },
+  {
+   "id": "V106",
+   "unit": "U12",
+   "fn": "scale_round",
+   "args": [
+    4,
+    0.5,
+    0.5
+   ],
+   "expect": 1,
+   "note": "0x144decd20: a,b default 1.0 if non-finite or <0; roundpd nearest-even(value*a*b); clamp[0,2147483647]"
+  },
+  {
+   "id": "V107",
+   "unit": "U12",
+   "fn": "scale_round",
+   "args": [
+    1,
+    0.5,
+    1.0
+   ],
+   "expect": 0,
+   "note": "0x144decd20: a,b default 1.0 if non-finite or <0; roundpd nearest-even(value*a*b); clamp[0,2147483647]"
+  },
+  {
+   "id": "V108",
+   "unit": "U12",
+   "fn": "scale_round",
+   "args": [
+    -5,
+    1.0,
+    1.0
+   ],
+   "expect": 0,
+   "note": "0x144decd20: a,b default 1.0 if non-finite or <0; roundpd nearest-even(value*a*b); clamp[0,2147483647]"
+  },
+  {
+   "id": "V109",
+   "unit": "U12",
+   "fn": "scale_round",
+   "args": [
+    1000000000000.0,
+    1.0,
+    1.0
+   ],
+   "expect": 2147483647,
+   "note": "0x144decd20: a,b default 1.0 if non-finite or <0; roundpd nearest-even(value*a*b); clamp[0,2147483647]"
+  },
+  {
+   "id": "V110",
+   "unit": "U12",
+   "fn": "scale_round",
+   "args": [
+    7,
+    2.0,
+    0.5
+   ],
+   "expect": 7,
+   "note": "0x144decd20: a,b default 1.0 if non-finite or <0; roundpd nearest-even(value*a*b); clamp[0,2147483647]"
+  },
+  {
+   "id": "V111",
+   "unit": "U12",
+   "fn": "gauge_max",
+   "args": [
+    false,
+    0
+   ],
+   "expect": 3,
+   "note": "[subsys+0x2d0] ? max([item+0x1f8],1) : 3 (0x144deb1xx)"
+  },
+  {
+   "id": "V112",
+   "unit": "U12",
+   "fn": "gauge_max",
+   "args": [
+    true,
+    0
+   ],
+   "expect": 1,
+   "note": "[subsys+0x2d0] ? max([item+0x1f8],1) : 3 (0x144deb1xx)"
+  },
+  {
+   "id": "V113",
+   "unit": "U12",
+   "fn": "gauge_max",
+   "args": [
+    true,
+    1
+   ],
+   "expect": 1,
+   "note": "[subsys+0x2d0] ? max([item+0x1f8],1) : 3 (0x144deb1xx)"
+  },
+  {
+   "id": "V114",
+   "unit": "U12",
+   "fn": "gauge_max",
+   "args": [
+    true,
+    5
+   ],
+   "expect": 5,
+   "note": "[subsys+0x2d0] ? max([item+0x1f8],1) : 3 (0x144deb1xx)"
+  },
+  {
+   "id": "V115",
+   "unit": "U12",
+   "fn": "gauge_max",
+   "args": [
+    true,
+    -3
+   ],
+   "expect": 1,
+   "note": "[subsys+0x2d0] ? max([item+0x1f8],1) : 3 (0x144deb1xx)"
+  },
+  {
+   "id": "V116",
+   "unit": "U12",
+   "fn": "gauge_add",
+   "args": [
+    0,
+    0,
+    1,
+    3
+   ],
+   "expect": [
+    1,
+    0
+   ],
+   "note": "0x144deb110: delta<=0 unchanged; total=cur+ov+delta; ov'=clamp(total-max,0,INT_MAX); cur'=clamp(min(total,max),0,max)"
+  },
+  {
+   "id": "V117",
+   "unit": "U12",
+   "fn": "gauge_add",
+   "args": [
+    2,
+    0,
+    1,
+    3
+   ],
+   "expect": [
+    3,
+    0
+   ],
+   "note": "0x144deb110: delta<=0 unchanged; total=cur+ov+delta; ov'=clamp(total-max,0,INT_MAX); cur'=clamp(min(total,max),0,max)"
+  },
+  {
+   "id": "V118",
+   "unit": "U12",
+   "fn": "gauge_add",
+   "args": [
+    2,
+    0,
+    2,
+    3
+   ],
+   "expect": [
+    3,
+    1
+   ],
+   "note": "0x144deb110: delta<=0 unchanged; total=cur+ov+delta; ov'=clamp(total-max,0,INT_MAX); cur'=clamp(min(total,max),0,max)"
+  },
+  {
+   "id": "V119",
+   "unit": "U12",
+   "fn": "gauge_add",
+   "args": [
+    3,
+    1,
+    1,
+    3
+   ],
+   "expect": [
+    3,
+    2
+   ],
+   "note": "0x144deb110: delta<=0 unchanged; total=cur+ov+delta; ov'=clamp(total-max,0,INT_MAX); cur'=clamp(min(total,max),0,max)"
+  },
+  {
+   "id": "V120",
+   "unit": "U12",
+   "fn": "gauge_add",
+   "args": [
+    0,
+    0,
+    5,
+    3
+   ],
+   "expect": [
+    3,
+    2
+   ],
+   "note": "0x144deb110: delta<=0 unchanged; total=cur+ov+delta; ov'=clamp(total-max,0,INT_MAX); cur'=clamp(min(total,max),0,max)"
+  },
+  {
+   "id": "V121",
+   "unit": "U12",
+   "fn": "gauge_add",
+   "args": [
+    0,
+    0,
+    7,
+    3
+   ],
+   "expect": [
+    3,
+    4
+   ],
+   "note": "0x144deb110: delta<=0 unchanged; total=cur+ov+delta; ov'=clamp(total-max,0,INT_MAX); cur'=clamp(min(total,max),0,max)"
+  },
+  {
+   "id": "V122",
+   "unit": "U12",
+   "fn": "gauge_add",
+   "args": [
+    1,
+    2,
+    0,
+    3
+   ],
+   "expect": [
+    1,
+    2
+   ],
+   "note": "0x144deb110: delta<=0 unchanged; total=cur+ov+delta; ov'=clamp(total-max,0,INT_MAX); cur'=clamp(min(total,max),0,max)"
+  },
+  {
+   "id": "V123",
+   "unit": "U12",
+   "fn": "gauge_add",
+   "args": [
+    1,
+    2,
+    -3,
+    3
+   ],
+   "expect": [
+    1,
+    2
+   ],
+   "note": "0x144deb110: delta<=0 unchanged; total=cur+ov+delta; ov'=clamp(total-max,0,INT_MAX); cur'=clamp(min(total,max),0,max)"
+  },
+  {
+   "id": "V124",
+   "unit": "U12",
+   "fn": "gauge_add",
+   "args": [
+    0,
+    0,
+    1,
+    5
+   ],
+   "expect": [
+    1,
+    0
+   ],
+   "note": "0x144deb110: delta<=0 unchanged; total=cur+ov+delta; ov'=clamp(total-max,0,INT_MAX); cur'=clamp(min(total,max),0,max)"
+  },
+  {
+   "id": "V125",
+   "unit": "U21",
+   "fn": "is_fam_overkill",
+   "args": [
+    10,
+    true,
+    true,
+    true,
+    false,
+    false,
+    0
+   ],
+   "expect": true,
+   "note": "0x144df26b0: overflow(famStatus)>= (item?max([item+0xec],1):10) && famStatus && [subsys+0xb0] && [subsys+0xb0]->+0x340 && !busted"
+  },
+  {
+   "id": "V126",
+   "unit": "U21",
+   "fn": "is_fam_overkill",
+   "args": [
+    9,
+    true,
+    true,
+    true,
+    false,
+    false,
+    0
+   ],
+   "expect": false,
+   "note": "0x144df26b0: overflow(famStatus)>= (item?max([item+0xec],1):10) && famStatus && [subsys+0xb0] && [subsys+0xb0]->+0x340 && !busted"
+  },
+  {
+   "id": "V127",
+   "unit": "U21",
+   "fn": "is_fam_overkill",
+   "args": [
+    11,
+    true,
+    true,
+    true,
+    false,
+    false,
+    0
+   ],
+   "expect": true,
+   "note": "0x144df26b0: overflow(famStatus)>= (item?max([item+0xec],1):10) && famStatus && [subsys+0xb0] && [subsys+0xb0]->+0x340 && !busted"
+  },
+  {
+   "id": "V128",
+   "unit": "U21",
+   "fn": "is_fam_overkill",
+   "args": [
+    10,
+    true,
+    true,
+    true,
+    true,
+    false,
+    0
+   ],
+   "expect": false,
+   "note": "0x144df26b0: overflow(famStatus)>= (item?max([item+0xec],1):10) && famStatus && [subsys+0xb0] && [subsys+0xb0]->+0x340 && !busted"
+  },
+  {
+   "id": "V129",
+   "unit": "U21",
+   "fn": "is_fam_overkill",
+   "args": [
+    10,
+    false,
+    true,
+    true,
+    false,
+    false,
+    0
+   ],
+   "expect": false,
+   "note": "0x144df26b0: overflow(famStatus)>= (item?max([item+0xec],1):10) && famStatus && [subsys+0xb0] && [subsys+0xb0]->+0x340 && !busted"
+  },
+  {
+   "id": "V130",
+   "unit": "U21",
+   "fn": "is_fam_overkill",
+   "args": [
+    10,
+    true,
+    true,
+    false,
+    false,
+    false,
+    0
+   ],
+   "expect": false,
+   "note": "0x144df26b0: overflow(famStatus)>= (item?max([item+0xec],1):10) && famStatus && [subsys+0xb0] && [subsys+0xb0]->+0x340 && !busted"
+  },
+  {
+   "id": "V131",
+   "unit": "U21",
+   "fn": "is_fam_overkill",
+   "args": [
+    6,
+    true,
+    true,
+    true,
+    false,
+    true,
+    6
+   ],
+   "expect": true,
+   "note": "0x144df26b0: overflow(famStatus)>= (item?max([item+0xec],1):10) && famStatus && [subsys+0xb0] && [subsys+0xb0]->+0x340 && !busted"
+  },
+  {
+   "id": "V132",
+   "unit": "U21",
+   "fn": "is_fam_overkill",
+   "args": [
+    5,
+    true,
+    true,
+    true,
+    false,
+    true,
+    6
+   ],
+   "expect": false,
+   "note": "0x144df26b0: overflow(famStatus)>= (item?max([item+0xec],1):10) && famStatus && [subsys+0xb0] && [subsys+0xb0]->+0x340 && !busted"
+  },
+  {
+   "id": "V133",
+   "unit": "U21",
+   "fn": "is_fam_overkill",
+   "args": [
+    1,
+    true,
+    true,
+    true,
+    false,
+    true,
+    0
+   ],
+   "expect": true,
+   "note": "0x144df26b0: overflow(famStatus)>= (item?max([item+0xec],1):10) && famStatus && [subsys+0xb0] && [subsys+0xb0]->+0x340 && !busted"
+  },
+  {
+   "id": "V134",
+   "unit": "U21",
+   "fn": "is_fam_overkill",
+   "args": [
+    0,
+    true,
+    true,
+    true,
+    false,
+    true,
+    -5
+   ],
+   "expect": false,
+   "note": "0x144df26b0: overflow(famStatus)>= (item?max([item+0xec],1):10) && famStatus && [subsys+0xb0] && [subsys+0xb0]->+0x340 && !busted"
+  },
+  {
+   "id": "V135",
+   "unit": "U21",
+   "fn": "is_fam_overkill",
+   "args": [
+    1,
+    true,
+    true,
+    true,
+    false,
+    true,
+    -5
+   ],
+   "expect": true,
+   "note": "0x144df26b0: overflow(famStatus)>= (item?max([item+0xec],1):10) && famStatus && [subsys+0xb0] && [subsys+0xb0]->+0x340 && !busted"
+  },
+  {
+   "id": "V136",
+   "unit": "U12",
+   "fn": "fam_combo_partner",
+   "args": [
+    5,
+    7
+   ],
+   "expect": 7,
+   "note": "0x144deb9f0: partner=(itemB!=itemA)?itemB:0; itemA null -> early return"
+  },
+  {
+   "id": "V137",
+   "unit": "U12",
+   "fn": "fam_combo_partner",
+   "args": [
+    5,
+    5
+   ],
+   "expect": 0,
+   "note": "0x144deb9f0: partner=(itemB!=itemA)?itemB:0; itemA null -> early return"
+  },
+  {
+   "id": "V138",
+   "unit": "U12",
+   "fn": "fam_combo_partner",
+   "args": [
+    5,
+    0
+   ],
+   "expect": 0,
+   "note": "0x144deb9f0: partner=(itemB!=itemA)?itemB:0; itemA null -> early return"
+  },
+  {
+   "id": "V139",
+   "unit": "U12",
+   "fn": "fam_combo_partner",
+   "args": [
+    0,
+    7
+   ],
+   "expect": 0,
+   "note": "0x144deb9f0: partner=(itemB!=itemA)?itemB:0; itemA null -> early return"
+  },
+  {
+   "id": "V140",
+   "unit": "U11",
+   "fn": "femme_trigger",
+   "args": [
+    10,
+    10
+   ],
+   "expect": true,
+   "note": "0x144dd55f0: mode1(player)->[this+0x500], mode0(fam)->[this+0x504]; 0x144dd579e cmp [0x500],[0x504]; jg skip => triggers if playerAcc <= famAcc"
+  },
+  {
+   "id": "V141",
+   "unit": "U11",
+   "fn": "femme_trigger",
+   "args": [
+    10,
+    11
+   ],
+   "expect": true,
+   "note": "0x144dd55f0: mode1(player)->[this+0x500], mode0(fam)->[this+0x504]; 0x144dd579e cmp [0x500],[0x504]; jg skip => triggers if playerAcc <= famAcc"
+  },
+  {
+   "id": "V142",
+   "unit": "U11",
+   "fn": "femme_trigger",
+   "args": [
+    11,
+    10
+   ],
+   "expect": false,
+   "note": "0x144dd55f0: mode1(player)->[this+0x500], mode0(fam)->[this+0x504]; 0x144dd579e cmp [0x500],[0x504]; jg skip => triggers if playerAcc <= famAcc"
+  },
+  {
+   "id": "V143",
+   "unit": "U11",
+   "fn": "femme_trigger",
+   "args": [
+    0,
+    0
+   ],
+   "expect": true,
+   "note": "0x144dd55f0: mode1(player)->[this+0x500], mode0(fam)->[this+0x504]; 0x144dd579e cmp [0x500],[0x504]; jg skip => triggers if playerAcc <= famAcc"
+  },
+  {
+   "id": "V144",
+   "unit": "U11",
+   "fn": "femme_trigger",
+   "args": [
+    -5,
+    3
+   ],
+   "expect": true,
+   "note": "0x144dd55f0: mode1(player)->[this+0x500], mode0(fam)->[this+0x504]; 0x144dd579e cmp [0x500],[0x504]; jg skip => triggers if playerAcc <= famAcc"
+  },
+  {
+   "id": "V145",
+   "unit": "U11",
+   "fn": "femme_trigger",
+   "args": [
+    5,
+    -1
+   ],
+   "expect": false,
+   "note": "0x144dd55f0: mode1(player)->[this+0x500], mode0(fam)->[this+0x504]; 0x144dd579e cmp [0x500],[0x504]; jg skip => triggers if playerAcc <= famAcc"
+  },
+  {
+   "id": "V146",
+   "unit": "U11",
+   "fn": "femme_bust",
+   "args": [
+    0,
+    true,
+    true,
+    false,
+    14,
+    14
+   ],
+   "expect": true,
+   "note": "0x144dd57b4..: only OnFamAlcoholUpdatedByDrink(mode=0); outer status+0x120==0; current>=max -> Bust 0x144da9860"
+  },
+  {
+   "id": "V147",
+   "unit": "U11",
+   "fn": "femme_bust",
+   "args": [
+    0,
+    true,
+    true,
+    false,
+    13,
+    14
+   ],
+   "expect": false,
+   "note": "0x144dd57b4..: only OnFamAlcoholUpdatedByDrink(mode=0); outer status+0x120==0; current>=max -> Bust 0x144da9860"
+  },
+  {
+   "id": "V148",
+   "unit": "U11",
+   "fn": "femme_bust",
+   "args": [
+    1,
+    true,
+    true,
+    false,
+    14,
+    14
+   ],
+   "expect": false,
+   "note": "0x144dd57b4..: only OnFamAlcoholUpdatedByDrink(mode=0); outer status+0x120==0; current>=max -> Bust 0x144da9860"
+  },
+  {
+   "id": "V149",
+   "unit": "U11",
+   "fn": "femme_bust",
+   "args": [
+    0,
+    false,
+    true,
+    false,
+    14,
+    14
+   ],
+   "expect": false,
+   "note": "0x144dd57b4..: only OnFamAlcoholUpdatedByDrink(mode=0); outer status+0x120==0; current>=max -> Bust 0x144da9860"
+  },
+  {
+   "id": "V150",
+   "unit": "U11",
+   "fn": "femme_bust",
+   "args": [
+    0,
+    true,
+    false,
+    false,
+    14,
+    14
+   ],
+   "expect": false,
+   "note": "0x144dd57b4..: only OnFamAlcoholUpdatedByDrink(mode=0); outer status+0x120==0; current>=max -> Bust 0x144da9860"
+  },
+  {
+   "id": "V151",
+   "unit": "U11",
+   "fn": "femme_bust",
+   "args": [
+    0,
+    true,
+    true,
+    true,
+    14,
+    14
+   ],
+   "expect": false,
+   "note": "0x144dd57b4..: only OnFamAlcoholUpdatedByDrink(mode=0); outer status+0x120==0; current>=max -> Bust 0x144da9860"
+  },
+  {
+   "id": "V152",
+   "unit": "U11",
+   "fn": "femme_bust",
+   "args": [
+    0,
+    true,
+    true,
+    false,
+    15,
+    14
+   ],
+   "expect": true,
+   "note": "0x144dd57b4..: only OnFamAlcoholUpdatedByDrink(mode=0); outer status+0x120==0; current>=max -> Bust 0x144da9860"
+  },
+  {
+   "id": "V153",
+   "unit": "U20",
+   "fn": "femme_max_down",
+   "args": [
+    14,
+    0,
+    10
+   ],
+   "expect": 4,
+   "note": "0x144deb260: edx<=0 return; [subsys+0x644]=sat_add32(cum,amt); SetAlcoholMax(playerStatus, max(0, baseMaxFrom0x144e0a180 - [0x644]))"
+  },
+  {
+   "id": "V154",
+   "unit": "U20",
+   "fn": "femme_max_down",
+   "args": [
+    14,
+    10,
+    10
+   ],
+   "expect": 0,
+   "note": "0x144deb260: edx<=0 return; [subsys+0x644]=sat_add32(cum,amt); SetAlcoholMax(playerStatus, max(0, baseMaxFrom0x144e0a180 - [0x644]))"
+  },
+  {
+   "id": "V155",
+   "unit": "U20",
+   "fn": "femme_max_down",
+   "args": [
+    8,
+    0,
+    10
+   ],
+   "expect": 0,
+   "note": "0x144deb260: edx<=0 return; [subsys+0x644]=sat_add32(cum,amt); SetAlcoholMax(playerStatus, max(0, baseMaxFrom0x144e0a180 - [0x644]))"
+  },
+  {
+   "id": "V156",
+   "unit": "U20",
+   "fn": "femme_max_down",
+   "args": [
+    5,
+    0,
+    0
+   ],
+   "expect": 5,
+   "note": "0x144deb260: edx<=0 return; [subsys+0x644]=sat_add32(cum,amt); SetAlcoholMax(playerStatus, max(0, baseMaxFrom0x144e0a180 - [0x644]))"
+  },
+  {
+   "id": "V157",
+   "unit": "U20",
+   "fn": "femme_max_down",
+   "args": [
+    14,
+    0,
+    -5
+   ],
+   "expect": 14,
+   "note": "0x144deb260: edx<=0 return; [subsys+0x644]=sat_add32(cum,amt); SetAlcoholMax(playerStatus, max(0, baseMaxFrom0x144e0a180 - [0x644]))"
+  },
+  {
+   "id": "V158",
+   "unit": "U20",
+   "fn": "femme_max_down",
+   "args": [
+    14,
+    2147483640,
+    100
+   ],
+   "expect": 0,
+   "note": "0x144deb260: edx<=0 return; [subsys+0x644]=sat_add32(cum,amt); SetAlcoholMax(playerStatus, max(0, baseMaxFrom0x144e0a180 - [0x644]))"
+  },
+  {
+   "id": "V159",
+   "unit": "U20",
+   "fn": "femme_max_down",
+   "args": [
+    14,
+    3,
+    7
+   ],
+   "expect": 4,
+   "note": "0x144deb260: edx<=0 return; [subsys+0x644]=sat_add32(cum,amt); SetAlcoholMax(playerStatus, max(0, baseMaxFrom0x144e0a180 - [0x644]))"
+  },
+  {
+   "id": "W001",
+   "unit": "U01",
+   "fn": "drink_strength",
+   "args": [
+    1
+   ],
+   "expect": "weak",
+   "note": "0x144df2217 cmp [drink+0x4c],4 setge; data DA_Drink_0010 Alcohol=1"
+  },
+  {
+   "id": "W002",
+   "unit": "U01",
+   "fn": "drink_strength",
+   "args": [
+    5
+   ],
+   "expect": "strong",
+   "note": "0x144df2217 cmp [drink+0x4c],4 setge; data DA_Drink_0020 Alcohol=5"
+  },
+  {
+   "id": "W003",
+   "unit": "U01",
+   "fn": "drink_strength",
+   "args": [
+    -3
+   ],
+   "expect": "weak",
+   "note": "0x144df2217 cmp [drink+0x4c],4 setge; data DA_Drink_0030 Alcohol=-3"
+  },
+  {
+   "id": "W004",
+   "unit": "U01",
+   "fn": "drink_strength",
+   "args": [
+    9
+   ],
+   "expect": "strong",
+   "note": "0x144df2217 cmp [drink+0x4c],4 setge; data DA_Drink_0040 Alcohol=9"
+  },
+  {
+   "id": "W005",
+   "unit": "U01",
+   "fn": "drink_strength",
+   "args": [
+    1
+   ],
+   "expect": "weak",
+   "note": "0x144df2217 cmp [drink+0x4c],4 setge; data DA_Drink_0050 Alcohol=1"
+  },
+  {
+   "id": "W006",
+   "unit": "U01",
+   "fn": "drink_strength",
+   "args": [
+    1
+   ],
+   "expect": "weak",
+   "note": "0x144df2217 cmp [drink+0x4c],4 setge; data DA_Drink_0060 Alcohol=1"
+  },
+  {
+   "id": "W007",
+   "unit": "U01",
+   "fn": "drink_strength",
+   "args": [
+    1
+   ],
+   "expect": "weak",
+   "note": "0x144df2217 cmp [drink+0x4c],4 setge; data DA_Drink_0070 Alcohol=1"
+  },
+  {
+   "id": "W008",
+   "unit": "U01",
+   "fn": "drink_strength",
+   "args": [
+    5
+   ],
+   "expect": "strong",
+   "note": "0x144df2217 cmp [drink+0x4c],4 setge; data DA_Drink_0080 Alcohol=5"
+  },
+  {
+   "id": "W009",
+   "unit": "U01",
+   "fn": "drink_strength",
+   "args": [
+    5
+   ],
+   "expect": "strong",
+   "note": "0x144df2217 cmp [drink+0x4c],4 setge; data DA_Drink_0090 Alcohol=5"
+  },
+  {
+   "id": "W010",
+   "unit": "U01",
+   "fn": "drink_strength",
+   "args": [
+    5
+   ],
+   "expect": "strong",
+   "note": "0x144df2217 cmp [drink+0x4c],4 setge; data DA_Drink_0100 Alcohol=5"
+  },
+  {
+   "id": "W011",
+   "unit": "U01",
+   "fn": "drink_strength",
+   "args": [
+    5
+   ],
+   "expect": "strong",
+   "note": "0x144df2217 cmp [drink+0x4c],4 setge; data DA_Drink_0110 Alcohol=5"
+  },
+  {
+   "id": "W012",
+   "unit": "U01",
+   "fn": "drink_strength",
+   "args": [
+    1
+   ],
+   "expect": "weak",
+   "note": "0x144df2217 cmp [drink+0x4c],4 setge; data DA_Drink_0120 Alcohol=1"
+  },
+  {
+   "id": "W013",
+   "unit": "U01",
+   "fn": "drink_strength",
+   "args": [
+    3
+   ],
+   "expect": "weak",
+   "note": "boundary: 3 < 4 -> weak"
+  },
+  {
+   "id": "W014",
+   "unit": "U01",
+   "fn": "drink_strength",
+   "args": [
+    4
+   ],
+   "expect": "strong",
+   "note": "boundary: 4 >= 4 -> strong"
+  },
+  {
+   "id": "W015",
+   "unit": "U06",
+   "fn": "state_from_percent",
+   "args": [
+    0.0
+   ],
+   "expect": 0,
+   "note": "0x144dab010 thresholds >0.6000000238f ->2, >0.2000000029f ->1, else 0"
+  },
+  {
+   "id": "W016",
+   "unit": "U06",
+   "fn": "state_from_percent",
+   "args": [
+    0.2
+   ],
+   "expect": 0,
+   "note": "0x144dab010 thresholds >0.6000000238f ->2, >0.2000000029f ->1, else 0"
+  },
+  {
+   "id": "W017",
+   "unit": "U06",
+   "fn": "state_from_percent",
+   "args": [
+    0.2000001
+   ],
+   "expect": 1,
+   "note": "0x144dab010 thresholds >0.6000000238f ->2, >0.2000000029f ->1, else 0"
+  },
+  {
+   "id": "W018",
+   "unit": "U06",
+   "fn": "state_from_percent",
+   "args": [
+    0.25
+   ],
+   "expect": 1,
+   "note": "0x144dab010 thresholds >0.6000000238f ->2, >0.2000000029f ->1, else 0"
+  },
+  {
+   "id": "W019",
+   "unit": "U06",
+   "fn": "state_from_percent",
+   "args": [
+    0.6
+   ],
+   "expect": 1,
+   "note": "0x144dab010 thresholds >0.6000000238f ->2, >0.2000000029f ->1, else 0"
+  },
+  {
+   "id": "W020",
+   "unit": "U06",
+   "fn": "state_from_percent",
+   "args": [
+    0.6000001
+   ],
+   "expect": 2,
+   "note": "0x144dab010 thresholds >0.6000000238f ->2, >0.2000000029f ->1, else 0"
+  },
+  {
+   "id": "W021",
+   "unit": "U06",
+   "fn": "state_from_percent",
+   "args": [
+    1.0
+   ],
+   "expect": 2,
+   "note": "0x144dab010 thresholds >0.6000000238f ->2, >0.2000000029f ->1, else 0"
+  },
+  {
+   "id": "W022",
+   "unit": "U06",
+   "fn": "state_from_percent",
+   "args": [
+    -1.0
+   ],
+   "expect": 0,
+   "note": "0x144dab010 thresholds >0.6000000238f ->2, >0.2000000029f ->1, else 0"
+  },
+  {
+   "id": "W023",
+   "unit": "U13",
+   "fn": "max_floor_clamp",
+   "args": [
+    5,
+    10
+   ],
+   "expect": 10,
+   "note": "0x144daafa0 max = max(0,newMax)"
+  },
+  {
+   "id": "W024",
+   "unit": "U13",
+   "fn": "max_floor_clamp",
+   "args": [
+    5,
+    0
+   ],
+   "expect": 0,
+   "note": "0x144daafa0 max = max(0,newMax)"
+  },
+  {
+   "id": "W025",
+   "unit": "U13",
+   "fn": "max_floor_clamp",
+   "args": [
+    5,
+    -7
+   ],
+   "expect": 0,
+   "note": "0x144daafa0 max = max(0,newMax)"
+  },
+  {
+   "id": "W026",
+   "unit": "U13",
+   "fn": "max_floor_clamp",
+   "args": [
+    0,
+    3
+   ],
+   "expect": 3,
+   "note": "0x144daafa0 max = max(0,newMax)"
+  },
+  {
+   "id": "W027",
+   "unit": "U07",
+   "fn": "sdiv2",
+   "args": [
+    0.0
+   ],
+   "expect": 0,
+   "note": "0x144df1890 bias ceil(x/2): -((cvtss2si(-0.5f-x))>>1)"
+  },
+  {
+   "id": "W028",
+   "unit": "U07",
+   "fn": "sdiv2",
+   "args": [
+    1.0
+   ],
+   "expect": 1,
+   "note": "0x144df1890 bias ceil(x/2): -((cvtss2si(-0.5f-x))>>1)"
+  },
+  {
+   "id": "W029",
+   "unit": "U07",
+   "fn": "sdiv2",
+   "args": [
+    2.0
+   ],
+   "expect": 1,
+   "note": "0x144df1890 bias ceil(x/2): -((cvtss2si(-0.5f-x))>>1)"
+  },
+  {
+   "id": "W030",
+   "unit": "U07",
+   "fn": "sdiv2",
+   "args": [
+    3.0
+   ],
+   "expect": 2,
+   "note": "0x144df1890 bias ceil(x/2): -((cvtss2si(-0.5f-x))>>1)"
+  },
+  {
+   "id": "W031",
+   "unit": "U07",
+   "fn": "sdiv2",
+   "args": [
+    4.1
+   ],
+   "expect": 3,
+   "note": "0x144df1890 bias ceil(x/2): -((cvtss2si(-0.5f-x))>>1)"
+  },
+  {
+   "id": "W032",
+   "unit": "U07",
+   "fn": "_percent_value",
+   "args": [
+    14,
+    70
+   ],
+   "expect": 10,
+   "note": "0x144dcfc10 count==0 percent branch: sdiv2(f32(f32(mx)*0.02f)*f32(val)); mx<=0 -> 0"
+  },
+  {
+   "id": "W033",
+   "unit": "U07",
+   "fn": "_percent_value",
+   "args": [
+    10,
+    50
+   ],
+   "expect": 5,
+   "note": "0x144dcfc10 count==0 percent branch: sdiv2(f32(f32(mx)*0.02f)*f32(val)); mx<=0 -> 0"
+  },
+  {
+   "id": "W034",
+   "unit": "U07",
+   "fn": "_percent_value",
+   "args": [
+    0,
+    50
+   ],
+   "expect": 0,
+   "note": "0x144dcfc10 count==0 percent branch: sdiv2(f32(f32(mx)*0.02f)*f32(val)); mx<=0 -> 0"
+  },
+  {
+   "id": "W035",
+   "unit": "U07",
+   "fn": "_percent_value",
+   "args": [
+    14,
+    0
+   ],
+   "expect": 0,
+   "note": "0x144dcfc10 count==0 percent branch: sdiv2(f32(f32(mx)*0.02f)*f32(val)); mx<=0 -> 0"
+  },
+  {
+   "id": "W036",
+   "unit": "U07",
+   "fn": "_percent_value",
+   "args": [
+    7,
+    33
+   ],
+   "expect": 3,
+   "note": "0x144dcfc10 count==0 percent branch: sdiv2(f32(f32(mx)*0.02f)*f32(val)); mx<=0 -> 0"
+  },
+  {
+   "id": "W037",
+   "unit": "U07",
+   "fn": "_rank_need",
+   "args": [
+    12,
+    1.0,
+    10,
+    0
+   ],
+   "expect": 22,
+   "note": "0x144df1890: addss w,w; mulss req; e=cvtss2si(-0.5f-x)>>1; base-e (+offset clamped >=0 if offset!=0)"
+  },
+  {
+   "id": "W038",
+   "unit": "U07",
+   "fn": "_rank_need",
+   "args": [
+    12,
+    0.5,
+    10,
+    0
+   ],
+   "expect": 17,
+   "note": "0x144df1890: addss w,w; mulss req; e=cvtss2si(-0.5f-x)>>1; base-e (+offset clamped >=0 if offset!=0)"
+  },
+  {
+   "id": "W039",
+   "unit": "U07",
+   "fn": "_rank_need",
+   "args": [
+    12,
+    0.5,
+    10,
+    3
+   ],
+   "expect": 20,
+   "note": "0x144df1890: addss w,w; mulss req; e=cvtss2si(-0.5f-x)>>1; base-e (+offset clamped >=0 if offset!=0)"
+  },
+  {
+   "id": "W040",
+   "unit": "U07",
+   "fn": "_rank_need",
+   "args": [
+    2,
+    1.0,
+    10,
+    -5
+   ],
+   "expect": 7,
+   "note": "0x144df1890: addss w,w; mulss req; e=cvtss2si(-0.5f-x)>>1; base-e (+offset clamped >=0 if offset!=0)"
+  },
+  {
+   "id": "W041",
+   "unit": "U09",
+   "fn": "fam_weight_scale",
+   "args": [
+    0,
+    7,
+    14
+   ],
+   "expect": 1.0,
+   "note": "0x144ded240 mode 1 ratio clamp 0..1 (max<=0 ->0); mode 2 2*cur>=max ->2.0 else 1.0; other ->1.0"
+  },
+  {
+   "id": "W042",
+   "unit": "U09",
+   "fn": "fam_weight_scale",
+   "args": [
+    1,
+    7,
+    14
+   ],
+   "expect": 0.5,
+   "note": "0x144ded240 mode 1 ratio clamp 0..1 (max<=0 ->0); mode 2 2*cur>=max ->2.0 else 1.0; other ->1.0"
+  },
+  {
+   "id": "W043",
+   "unit": "U09",
+   "fn": "fam_weight_scale",
+   "args": [
+    1,
+    20,
+    14
+   ],
+   "expect": 1.0,
+   "note": "0x144ded240 mode 1 ratio clamp 0..1 (max<=0 ->0); mode 2 2*cur>=max ->2.0 else 1.0; other ->1.0"
+  },
+  {
+   "id": "W044",
+   "unit": "U09",
+   "fn": "fam_weight_scale",
+   "args": [
+    1,
+    -2,
+    14
+   ],
+   "expect": 0.0,
+   "note": "0x144ded240 mode 1 ratio clamp 0..1 (max<=0 ->0); mode 2 2*cur>=max ->2.0 else 1.0; other ->1.0"
+  },
+  {
+   "id": "W045",
+   "unit": "U09",
+   "fn": "fam_weight_scale",
+   "args": [
+    1,
+    5,
+    0
+   ],
+   "expect": 0.0,
+   "note": "0x144ded240 mode 1 ratio clamp 0..1 (max<=0 ->0); mode 2 2*cur>=max ->2.0 else 1.0; other ->1.0"
+  },
+  {
+   "id": "W046",
+   "unit": "U09",
+   "fn": "fam_weight_scale",
+   "args": [
+    2,
+    7,
+    14
+   ],
+   "expect": 2.0,
+   "note": "0x144ded240 mode 1 ratio clamp 0..1 (max<=0 ->0); mode 2 2*cur>=max ->2.0 else 1.0; other ->1.0"
+  },
+  {
+   "id": "W047",
+   "unit": "U09",
+   "fn": "fam_weight_scale",
+   "args": [
+    2,
+    6,
+    14
+   ],
+   "expect": 1.0,
+   "note": "0x144ded240 mode 1 ratio clamp 0..1 (max<=0 ->0); mode 2 2*cur>=max ->2.0 else 1.0; other ->1.0"
+  },
+  {
+   "id": "W048",
+   "unit": "U09",
+   "fn": "fam_weight_scale",
+   "args": [
+    2,
+    5,
+    0
+   ],
+   "expect": 1.0,
+   "note": "0x144ded240 mode 1 ratio clamp 0..1 (max<=0 ->0); mode 2 2*cur>=max ->2.0 else 1.0; other ->1.0"
+  },
+  {
+   "id": "W049",
+   "unit": "U09",
+   "fn": "fam_weight_scale",
+   "args": [
+    9,
+    7,
+    14
+   ],
+   "expect": 1.0,
+   "note": "0x144ded240 mode 1 ratio clamp 0..1 (max<=0 ->0); mode 2 2*cur>=max ->2.0 else 1.0; other ->1.0"
+  },
+  {
+   "id": "W050",
+   "unit": "U09",
+   "fn": "effective_weight",
+   "args": [
+    0,
+    7,
+    14,
+    3.5
+   ],
+   "expect": 3.5,
+   "note": "0x144df64c3: weight=f32(scale*weight); NaN/negative -> 0"
+  },
+  {
+   "id": "W051",
+   "unit": "U09",
+   "fn": "effective_weight",
+   "args": [
+    1,
+    7,
+    14,
+    3.5
+   ],
+   "expect": 1.75,
+   "note": "0x144df64c3: weight=f32(scale*weight); NaN/negative -> 0"
+  },
+  {
+   "id": "W052",
+   "unit": "U09",
+   "fn": "effective_weight",
+   "args": [
+    2,
+    7,
+    14,
+    3.5
+   ],
+   "expect": 7.0,
+   "note": "0x144df64c3: weight=f32(scale*weight); NaN/negative -> 0"
+  },
+  {
+   "id": "W053",
+   "unit": "U09",
+   "fn": "effective_weight",
+   "args": [
+    1,
+    7,
+    14,
+    -2.0
+   ],
+   "expect": 0.0,
+   "note": "0x144df64c3: weight=f32(scale*weight); NaN/negative -> 0"
+  },
+  {
+   "id": "W054",
+   "unit": "U09",
+   "fn": "effective_weight",
+   "args": [
+    1,
+    7,
+    14,
+    0.0
+   ],
+   "expect": 0.0,
+   "note": "0x144df64c3: weight=f32(scale*weight); NaN/negative -> 0"
+  },
+  {
+   "id": "W055",
+   "unit": "U09",
+   "fn": "selector_chance",
+   "args": [
+    0,
+    0.5,
+    7,
+    14
+   ],
+   "expect": 0.0,
+   "note": "0x144df6558: gate +0x158; chance=clamp(+0x148,0,1)*clamp(famCur/famMax,0,1)"
+  },
+  {
+   "id": "W056",
+   "unit": "U09",
+   "fn": "selector_chance",
+   "args": [
+    1,
+    0.5,
+    7,
+    14
+   ],
+   "expect": 0.25,
+   "note": "0x144df6558: gate +0x158; chance=clamp(+0x148,0,1)*clamp(famCur/famMax,0,1)"
+  },
+  {
+   "id": "W057",
+   "unit": "U09",
+   "fn": "selector_chance",
+   "args": [
+    1,
+    1.5,
+    7,
+    14
+   ],
+   "expect": 0.5,
+   "note": "0x144df6558: gate +0x158; chance=clamp(+0x148,0,1)*clamp(famCur/famMax,0,1)"
+  },
+  {
+   "id": "W058",
+   "unit": "U09",
+   "fn": "selector_chance",
+   "args": [
+    1,
+    -0.2,
+    7,
+    14
+   ],
+   "expect": 0.0,
+   "note": "0x144df6558: gate +0x158; chance=clamp(+0x148,0,1)*clamp(famCur/famMax,0,1)"
+  },
+  {
+   "id": "W059",
+   "unit": "U09",
+   "fn": "selector_chance",
+   "args": [
+    1,
+    0.5,
+    28,
+    14
+   ],
+   "expect": 0.5,
+   "note": "0x144df6558: gate +0x158; chance=clamp(+0x148,0,1)*clamp(famCur/famMax,0,1)"
+  },
+  {
+   "id": "W060",
+   "unit": "U09",
+   "fn": "selector_chance",
+   "args": [
+    1,
+    0.5,
+    7,
+    0
+   ],
+   "expect": 0.0,
+   "note": "0x144df6558: gate +0x158; chance=clamp(+0x148,0,1)*clamp(famCur/famMax,0,1)"
+  },
+  {
+   "id": "W061",
+   "unit": "U09",
+   "fn": "selector_chance",
+   "args": [
+    1,
+    0.4,
+    21,
+    28
+   ],
+   "expect": 0.3,
+   "note": "0x144df6558: gate +0x158; chance=clamp(+0x148,0,1)*clamp(famCur/famMax,0,1)"
+  },
+  {
+   "id": "W062",
+   "unit": "U09",
+   "fn": "selector_uses_weighted",
+   "args": [
+    0,
+    0.5,
+    7,
+    14,
+    0
+   ],
+   "expect": false,
+   "note": "0x144df65cb: weighted iff chance>0 && chance > f32(rand&0x7fff)*0x38000100f"
+  },
+  {
+   "id": "W063",
+   "unit": "U09",
+   "fn": "selector_uses_weighted",
+   "args": [
+    1,
+    0.0,
+    7,
+    14,
+    0
+   ],
+   "expect": false,
+   "note": "0x144df65cb: weighted iff chance>0 && chance > f32(rand&0x7fff)*0x38000100f"
+  },
+  {
+   "id": "W064",
+   "unit": "U09",
+   "fn": "selector_uses_weighted",
+   "args": [
+    1,
+    0.5,
+    7,
+    14,
+    8191
+   ],
+   "expect": true,
+   "note": "0x144df65cb: weighted iff chance>0 && chance > f32(rand&0x7fff)*0x38000100f"
+  },
+  {
+   "id": "W065",
+   "unit": "U09",
+   "fn": "selector_uses_weighted",
+   "args": [
+    1,
+    0.5,
+    7,
+    14,
+    8192
+   ],
+   "expect": false,
+   "note": "0x144df65cb: weighted iff chance>0 && chance > f32(rand&0x7fff)*0x38000100f"
+  },
+  {
+   "id": "W066",
+   "unit": "U09",
+   "fn": "selector_uses_weighted",
+   "args": [
+    1,
+    1.0,
+    14,
+    14,
+    32767
+   ],
+   "expect": false,
+   "note": "0x144df65cb: weighted iff chance>0 && chance > f32(rand&0x7fff)*0x38000100f"
+  },
+  {
+   "id": "W067",
+   "unit": "U09",
+   "fn": "selector_uses_weighted",
+   "args": [
+    1,
+    0.0,
+    14,
+    14,
+    0
+   ],
+   "expect": false,
+   "note": "0x144df65cb: weighted iff chance>0 && chance > f32(rand&0x7fff)*0x38000100f"
+  },
+  {
+   "id": "W068",
+   "unit": "U09",
+   "fn": "selector_uses_weighted",
+   "args": [
+    1,
+    0.5,
+    14,
+    14,
+    16383
+   ],
+   "expect": true,
+   "note": "0x144df65cb: weighted iff chance>0 && chance > f32(rand&0x7fff)*0x38000100f"
+  },
+  {
+   "id": "W069",
+   "unit": "U09",
+   "fn": "selector_uses_weighted",
+   "args": [
+    1,
+    0.5,
+    14,
+    14,
+    16384
+   ],
+   "expect": false,
+   "note": "0x144df65cb: weighted iff chance>0 && chance > f32(rand&0x7fff)*0x38000100f"
+  },
+  {
+   "id": "W070",
+   "unit": "U12",
+   "fn": "blessing_apply_step",
+   "args": [
+    1,
+    0,
+    3
+   ],
+   "expect": [
+    3,
+    8
+   ],
+   "note": "0x144deae90: double +0x4c clamp [-99,99] per step until applied reaches min(count,16)"
+  },
+  {
+   "id": "W071",
+   "unit": "U12",
+   "fn": "blessing_apply_step",
+   "args": [
+    -3,
+    0,
+    1
+   ],
+   "expect": [
+    1,
+    -6
+   ],
+   "note": "0x144deae90: double +0x4c clamp [-99,99] per step until applied reaches min(count,16)"
+  },
+  {
+   "id": "W072",
+   "unit": "U12",
+   "fn": "blessing_apply_step",
+   "args": [
+    10,
+    2,
+    1
+   ],
+   "expect": [
+    2,
+    10
+   ],
+   "note": "0x144deae90: double +0x4c clamp [-99,99] per step until applied reaches min(count,16)"
+  },
+  {
+   "id": "W073",
+   "unit": "U12",
+   "fn": "blessing_apply_step",
+   "args": [
+    -60,
+    0,
+    3
+   ],
+   "expect": [
+    3,
+    -99
+   ],
+   "note": "0x144deae90: double +0x4c clamp [-99,99] per step until applied reaches min(count,16)"
+  },
+  {
+   "id": "W074",
+   "unit": "U12",
+   "fn": "blessing_apply_step",
+   "args": [
+    30,
+    0,
+    2
+   ],
+   "expect": [
+    2,
+    99
+   ],
+   "note": "0x144deae90: double +0x4c clamp [-99,99] per step until applied reaches min(count,16)"
+  },
+  {
+   "id": "W075",
+   "unit": "U12",
+   "fn": "blessing_apply_step",
+   "args": [
+    1,
+    16,
+    20
+   ],
+   "expect": [
+    16,
+    1
+   ],
+   "note": "0x144deae90: double +0x4c clamp [-99,99] per step until applied reaches min(count,16)"
+  },
+  {
+   "id": "W076",
+   "unit": "U12",
+   "fn": "blessing_apply_step",
+   "args": [
+    1,
+    15,
+    20
+   ],
+   "expect": [
+    16,
+    2
+   ],
+   "note": "0x144deae90: double +0x4c clamp [-99,99] per step until applied reaches min(count,16)"
+  },
+  {
+   "id": "W077",
+   "unit": "U12",
+   "fn": "gauge_reset",
+   "args": [
+    3,
+    5,
+    3
+   ],
+   "expect": [
+    3,
+    2
+   ],
+   "note": "0x144df5cd0: gauge>=max && ov>0 -> [min(max,ov), ov-min]; else [0,0]"
+  },
+  {
+   "id": "W078",
+   "unit": "U12",
+   "fn": "gauge_reset",
+   "args": [
+    2,
+    5,
+    3
+   ],
+   "expect": [
+    0,
+    0
+   ],
+   "note": "0x144df5cd0: gauge>=max && ov>0 -> [min(max,ov), ov-min]; else [0,0]"
+  },
+  {
+   "id": "W079",
+   "unit": "U12",
+   "fn": "gauge_reset",
+   "args": [
+    5,
+    0,
+    3
+   ],
+   "expect": [
+    0,
+    0
+   ],
+   "note": "0x144df5cd0: gauge>=max && ov>0 -> [min(max,ov), ov-min]; else [0,0]"
+  },
+  {
+   "id": "W080",
+   "unit": "U12",
+   "fn": "gauge_reset",
+   "args": [
+    3,
+    2,
+    3
+   ],
+   "expect": [
+    2,
+    0
+   ],
+   "note": "0x144df5cd0: gauge>=max && ov>0 -> [min(max,ov), ov-min]; else [0,0]"
+  },
+  {
+   "id": "W081",
+   "unit": "U12",
+   "fn": "gauge_reset",
+   "args": [
+    0,
+    0,
+    0
+   ],
+   "expect": [
+    0,
+    0
+   ],
+   "note": "0x144df5cd0: gauge>=max && ov>0 -> [min(max,ov), ov-min]; else [0,0]"
+  },
+  {
+   "id": "W082",
+   "unit": "U12",
+   "fn": "gauge_reset",
+   "args": [
+    1,
+    1,
+    0
+   ],
+   "expect": [
+    1,
+    0
+   ],
+   "note": "0x144df5cd0: gauge>=max && ov>0 -> [min(max,ov), ov-min]; else [0,0]"
+  },
+  {
+   "id": "W083",
+   "unit": "U12",
+   "fn": "gauge_reset",
+   "args": [
+    4,
+    10,
+    5
+   ],
+   "expect": [
+    0,
+    0
+   ],
+   "note": "0x144df5cd0: gauge>=max && ov>0 -> [min(max,ov), ov-min]; else [0,0]"
+  },
+  {
+   "id": "W084",
+   "unit": "U14",
+   "fn": "rand_range_inclusive",
+   "args": [
+    0,
+    1,
+    0
+   ],
+   "expect": 0,
+   "note": "0x141ea8830: min + min(trunc(f32(f32(rand&0x7fff)*count)*0x38000100f), count-1)"
+  },
+  {
+   "id": "W085",
+   "unit": "U14",
+   "fn": "rand_range_inclusive",
+   "args": [
+    0,
+    1,
+    16383
+   ],
+   "expect": 0,
+   "note": "0x141ea8830: min + min(trunc(f32(f32(rand&0x7fff)*count)*0x38000100f), count-1)"
+  },
+  {
+   "id": "W086",
+   "unit": "U14",
+   "fn": "rand_range_inclusive",
+   "args": [
+    0,
+    1,
+    16384
+   ],
+   "expect": 1,
+   "note": "0x141ea8830: min + min(trunc(f32(f32(rand&0x7fff)*count)*0x38000100f), count-1)"
+  },
+  {
+   "id": "W087",
+   "unit": "U14",
+   "fn": "rand_range_inclusive",
+   "args": [
+    0,
+    1,
+    32767
+   ],
+   "expect": 1,
+   "note": "0x141ea8830: min + min(trunc(f32(f32(rand&0x7fff)*count)*0x38000100f), count-1)"
+  },
+  {
+   "id": "W088",
+   "unit": "U14",
+   "fn": "rand_range_inclusive",
+   "args": [
+    1,
+    100,
+    16383
+   ],
+   "expect": 50,
+   "note": "0x141ea8830: min + min(trunc(f32(f32(rand&0x7fff)*count)*0x38000100f), count-1)"
+  },
+  {
+   "id": "W089",
+   "unit": "U14",
+   "fn": "rand_range_inclusive",
+   "args": [
+    1,
+    100,
+    16384
+   ],
+   "expect": 51,
+   "note": "0x141ea8830: min + min(trunc(f32(f32(rand&0x7fff)*count)*0x38000100f), count-1)"
+  },
+  {
+   "id": "W090",
+   "unit": "U14",
+   "fn": "rand_range_inclusive",
+   "args": [
+    1,
+    100,
+    32767
+   ],
+   "expect": 100,
+   "note": "0x141ea8830: min + min(trunc(f32(f32(rand&0x7fff)*count)*0x38000100f), count-1)"
+  },
+  {
+   "id": "W091",
+   "unit": "U14",
+   "fn": "rand_range_inclusive",
+   "args": [
+    5,
+    5,
+    12345
+   ],
+   "expect": 5,
+   "note": "0x141ea8830: min + min(trunc(f32(f32(rand&0x7fff)*count)*0x38000100f), count-1)"
+  },
+  {
+   "id": "W092",
+   "unit": "U14",
+   "fn": "rand_range_inclusive",
+   "args": [
+    -3,
+    3,
+    32767
+   ],
+   "expect": 3,
+   "note": "0x141ea8830: min + min(trunc(f32(f32(rand&0x7fff)*count)*0x38000100f), count-1)"
+  },
+  {
+   "id": "W093",
+   "unit": "U14",
+   "fn": "pattern_pick",
+   "args": [
+    [
+     [
+      1,
+      2,
+      45
+     ],
+     [
+      2,
+      1,
+      45
+     ],
+     [
+      0,
+      3,
+      5
+     ],
+     [
+      3,
+      0,
+      5
+     ]
+    ],
+    0
+   ],
+   "expect": [
+    1,
+    2,
+    1
+   ],
+   "note": "0x144df7895..78db main rule patterns [1S2W 45,2S1W 45,0S3W 5,3S0W 5]"
+  },
+  {
+   "id": "W094",
+   "unit": "U14",
+   "fn": "pattern_pick",
+   "args": [
+    [
+     [
+      1,
+      2,
+      45
+     ],
+     [
+      2,
+      1,
+      45
+     ],
+     [
+      0,
+      3,
+      5
+     ],
+     [
+      3,
+      0,
+      5
+     ]
+    ],
+    14000
+   ],
+   "expect": [
+    1,
+    2,
+    43
+   ],
+   "note": "0x144df7895..78db main rule patterns [1S2W 45,2S1W 45,0S3W 5,3S0W 5]"
+  },
+  {
+   "id": "W095",
+   "unit": "U14",
+   "fn": "pattern_pick",
+   "args": [
+    [
+     [
+      1,
+      2,
+      45
+     ],
+     [
+      2,
+      1,
+      45
+     ],
+     [
+      0,
+      3,
+      5
+     ],
+     [
+      3,
+      0,
+      5
+     ]
+    ],
+    15000
+   ],
+   "expect": [
+    2,
+    1,
+    46
+   ],
+   "note": "0x144df7895..78db main rule patterns [1S2W 45,2S1W 45,0S3W 5,3S0W 5]"
+  },
+  {
+   "id": "W096",
+   "unit": "U14",
+   "fn": "pattern_pick",
+   "args": [
+    [
+     [
+      1,
+      2,
+      45
+     ],
+     [
+      2,
+      1,
+      45
+     ],
+     [
+      0,
+      3,
+      5
+     ],
+     [
+      3,
+      0,
+      5
+     ]
+    ],
+    29000
+   ],
+   "expect": [
+    2,
+    1,
+    89
+   ],
+   "note": "0x144df7895..78db main rule patterns [1S2W 45,2S1W 45,0S3W 5,3S0W 5]"
+  },
+  {
+   "id": "W097",
+   "unit": "U14",
+   "fn": "pattern_pick",
+   "args": [
+    [
+     [
+      1,
+      2,
+      45
+     ],
+     [
+      2,
+      1,
+      45
+     ],
+     [
+      0,
+      3,
+      5
+     ],
+     [
+      3,
+      0,
+      5
+     ]
+    ],
+    29490
+   ],
+   "expect": [
+    2,
+    1,
+    90
+   ],
+   "note": "0x144df7895..78db main rule patterns [1S2W 45,2S1W 45,0S3W 5,3S0W 5]"
+  },
+  {
+   "id": "W098",
+   "unit": "U14",
+   "fn": "pattern_pick",
+   "args": [
+    [
+     [
+      1,
+      2,
+      45
+     ],
+     [
+      2,
+      1,
+      45
+     ],
+     [
+      0,
+      3,
+      5
+     ],
+     [
+      3,
+      0,
+      5
+     ]
+    ],
+    30000
+   ],
+   "expect": [
+    0,
+    3,
+    92
+   ],
+   "note": "0x144df7895..78db main rule patterns [1S2W 45,2S1W 45,0S3W 5,3S0W 5]"
+  },
+  {
+   "id": "W099",
+   "unit": "U14",
+   "fn": "pattern_pick",
+   "args": [
+    [
+     [
+      1,
+      2,
+      45
+     ],
+     [
+      2,
+      1,
+      45
+     ],
+     [
+      0,
+      3,
+      5
+     ],
+     [
+      3,
+      0,
+      5
+     ]
+    ],
+    32767
+   ],
+   "expect": [
+    3,
+    0,
+    100
+   ],
+   "note": "0x144df7895..78db main rule patterns [1S2W 45,2S1W 45,0S3W 5,3S0W 5]"
+  },
+  {
+   "id": "W100",
+   "unit": "U14",
+   "fn": "pattern_pick",
+   "args": [
+    [
+     [
+      0,
+      0,
+      10
+     ],
+     [
+      1,
+      1,
+      0
+     ],
+     [
+      2,
+      2,
+      5
+     ]
+    ],
+    0
+   ],
+   "expect": [
+    2,
+    2,
+    1
+   ],
+   "note": "filters strong+weak>0 && weight>0 (0x144df7830)"
+  },
+  {
+   "id": "W101",
+   "unit": "U14",
+   "fn": "pattern_pick",
+   "args": [
+    [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      0
+     ]
+    ],
+    0
+   ],
+   "expect": null,
+   "note": "no valid pattern -> None -> fallback"
+  },
+  {
+   "id": "W102",
+   "unit": "U14",
+   "fn": "pattern_pick",
+   "args": [
+    [],
+    0
+   ],
+   "expect": null,
+   "note": "empty patterns -> None"
+  },
+  {
+   "id": "W103",
+   "unit": "U14",
+   "fn": "pattern_slots",
+   "args": [
+    3,
+    0
+   ],
+   "expect": [
+    "strong",
+    "strong",
+    "strong"
+   ],
+   "note": "0x144df78f9 strong loop then 0x144df799e weak loop"
+  },
+  {
+   "id": "W104",
+   "unit": "U14",
+   "fn": "pattern_slots",
+   "args": [
+    0,
+    3
+   ],
+   "expect": [
+    "weak",
+    "weak",
+    "weak"
+   ],
+   "note": "0x144df78f9 strong loop then 0x144df799e weak loop"
+  },
+  {
+   "id": "W105",
+   "unit": "U14",
+   "fn": "pattern_slots",
+   "args": [
+    1,
+    2
+   ],
+   "expect": [
+    "strong",
+    "weak",
+    "weak"
+   ],
+   "note": "0x144df78f9 strong loop then 0x144df799e weak loop"
+  },
+  {
+   "id": "W106",
+   "unit": "U14",
+   "fn": "pattern_slots",
+   "args": [
+    0,
+    0
+   ],
+   "expect": [],
+   "note": "0x144df78f9 strong loop then 0x144df799e weak loop"
+  },
+  {
+   "id": "W107",
+   "unit": "U14",
+   "fn": "fallback_slot_strong",
+   "args": [
+    0
+   ],
+   "expect": true,
+   "note": "0x144df7a44: trunc(f32(rand&0x7fff)*0x38800100f) capped 1 ==0 -> strong"
+  },
+  {
+   "id": "W108",
+   "unit": "U14",
+   "fn": "fallback_slot_strong",
+   "args": [
+    16383
+   ],
+   "expect": true,
+   "note": "0x144df7a44: trunc(f32(rand&0x7fff)*0x38800100f) capped 1 ==0 -> strong"
+  },
+  {
+   "id": "W109",
+   "unit": "U14",
+   "fn": "fallback_slot_strong",
+   "args": [
+    16384
+   ],
+   "expect": false,
+   "note": "0x144df7a44: trunc(f32(rand&0x7fff)*0x38800100f) capped 1 ==0 -> strong"
+  },
+  {
+   "id": "W110",
+   "unit": "U14",
+   "fn": "fallback_slot_strong",
+   "args": [
+    20000
+   ],
+   "expect": false,
+   "note": "0x144df7a44: trunc(f32(rand&0x7fff)*0x38800100f) capped 1 ==0 -> strong"
+  },
+  {
+   "id": "W111",
+   "unit": "U14",
+   "fn": "fallback_slot_strong",
+   "args": [
+    32767
+   ],
+   "expect": false,
+   "note": "0x144df7a44: trunc(f32(rand&0x7fff)*0x38800100f) capped 1 ==0 -> strong"
+  },
+  {
+   "id": "W112",
+   "unit": "U14",
+   "fn": "fallback_pattern",
+   "args": [
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "expect": [
+    "strong",
+    "strong",
+    "strong",
+    "strong"
+   ],
+   "note": "four independent fallback slots at 0x144df7a44.."
+  },
+  {
+   "id": "W113",
+   "unit": "U14",
+   "fn": "fallback_pattern",
+   "args": [
+    [
+     16383,
+     16384,
+     0,
+     32767
+    ]
+   ],
+   "expect": [
+    "strong",
+    "weak",
+    "strong",
+    "weak"
+   ],
+   "note": "four independent fallback slots at 0x144df7a44.."
+  },
+  {
+   "id": "W114",
+   "unit": "U14",
+   "fn": "fallback_pattern",
+   "args": [
+    [
+     16384,
+     16384,
+     16384,
+     16384
+    ]
+   ],
+   "expect": [
+    "weak",
+    "weak",
+    "weak",
+    "weak"
+   ],
+   "note": "four independent fallback slots at 0x144df7a44.."
+  },
+  {
+   "id": "W115",
+   "unit": "U14",
+   "fn": "fallback_pattern",
+   "args": [
+    [
+     1,
+     16384,
+     16383,
+     16385
+    ]
+   ],
+   "expect": [
+    "strong",
+    "weak",
+    "strong",
+    "weak"
+   ],
+   "note": "four independent fallback slots at 0x144df7a44.."
+  },
+  {
+   "id": "W116",
+   "unit": "U18",
+   "fn": "init_deck_templates",
+   "args": [
+    [
+     "T00",
+     "T02",
+     "T01"
+    ]
+   ],
+   "expect": [
+    "T00",
+    "T02",
+    "T01"
+   ],
+   "note": "0x144df22f0 clears MS+0x1c8 and copies incoming ptrs in order"
+  },
+  {
+   "id": "W117",
+   "unit": "U18",
+   "fn": "init_deck_templates",
+   "args": [
+    []
+   ],
+   "expect": [],
+   "note": "0x144df22f0 clears MS+0x1c8 and copies incoming ptrs in order"
+  },
+  {
+   "id": "W118",
+   "unit": "U18",
+   "fn": "init_deck_templates",
+   "args": [
+    [
+     "T03"
+    ]
+   ],
+   "expect": [
+    "T03"
+   ],
+   "note": "0x144df22f0 clears MS+0x1c8 and copies incoming ptrs in order"
+  },
+  {
+   "id": "W119",
+   "unit": "U18",
+   "fn": "init_deck_templates",
+   "args": [
+    [
+     "T00",
+     "T00"
+    ]
+   ],
+   "expect": [
+    "T00",
+    "T00"
+   ],
+   "note": "0x144df22f0 clears MS+0x1c8 and copies incoming ptrs in order"
+  },
+  {
+   "id": "W120",
+   "unit": "U19",
+   "fn": "coin_cost",
+   "args": [
+    0,
+    1.0,
+    1.0
+   ],
+   "expect": 0,
+   "note": "0x144df1b70 count<=0 ->0 else RoundScaledCost(count, mult MS+0x39c, levelRow[+0x3c])"
+  },
+  {
+   "id": "W121",
+   "unit": "U19",
+   "fn": "coin_cost",
+   "args": [
+    -3,
+    1.0,
+    1.0
+   ],
+   "expect": 0,
+   "note": "0x144df1b70 count<=0 ->0 else RoundScaledCost(count, mult MS+0x39c, levelRow[+0x3c])"
+  },
+  {
+   "id": "W122",
+   "unit": "U19",
+   "fn": "coin_cost",
+   "args": [
+    10,
+    0.33,
+    1.5
+   ],
+   "expect": 5,
+   "note": "0x144df1b70 count<=0 ->0 else RoundScaledCost(count, mult MS+0x39c, levelRow[+0x3c])"
+  },
+  {
+   "id": "W123",
+   "unit": "U19",
+   "fn": "coin_cost",
+   "args": [
+    7,
+    0.5,
+    1.0
+   ],
+   "expect": 4,
+   "note": "0x144df1b70 count<=0 ->0 else RoundScaledCost(count, mult MS+0x39c, levelRow[+0x3c])"
+  },
+  {
+   "id": "W124",
+   "unit": "U19",
+   "fn": "coin_cost",
+   "args": [
+    5,
+    0.5,
+    1.0
+   ],
+   "expect": 2,
+   "note": "0x144df1b70 count<=0 ->0 else RoundScaledCost(count, mult MS+0x39c, levelRow[+0x3c])"
+  },
+  {
+   "id": "W125",
+   "unit": "U19",
+   "fn": "coin_cost",
+   "args": [
+    3,
+    1.0,
+    0.0
+   ],
+   "expect": 0,
+   "note": "0x144df1b70 count<=0 ->0 else RoundScaledCost(count, mult MS+0x39c, levelRow[+0x3c])"
+  },
+  {
+   "id": "W126",
+   "unit": "U19",
+   "fn": "coin_cost",
+   "args": [
+    2,
+    "bad",
+    1.0
+   ],
+   "expect": 2,
+   "note": "0x144df1b70 count<=0 ->0 else RoundScaledCost(count, mult MS+0x39c, levelRow[+0x3c])"
+  },
+  {
+   "id": "W127",
+   "unit": "U19",
+   "fn": "trick_gate_reason",
+   "args": [
+    {
+     "skill_present": true,
+     "a1_enabled": true
+    }
+   ],
+   "expect": [
+    true,
+    0
+   ],
+   "note": "allowed baseline"
+  },
+  {
+   "id": "W128",
+   "unit": "U19",
+   "fn": "trick_gate_reason",
+   "args": [
+    {
+     "skill_present": false
+    }
+   ],
+   "expect": [
+    false,
+    1
+   ],
+   "note": "reason 1 null skill"
+  },
+  {
+   "id": "W129",
+   "unit": "U19",
+   "fn": "trick_gate_reason",
+   "args": [
+    {
+     "a1_enabled": false
+    }
+   ],
+   "expect": [
+    false,
+    2
+   ],
+   "note": "reason 2 a1==0"
+  },
+  {
+   "id": "W130",
+   "unit": "U19",
+   "fn": "trick_gate_reason",
+   "args": [
+    {
+     "sealed": true
+    }
+   ],
+   "expect": [
+    false,
+    7
+   ],
+   "note": "reason 7 sealed byte+0x130"
+  },
+  {
+   "id": "W131",
+   "unit": "U19",
+   "fn": "trick_gate_reason",
+   "args": [
+    {
+     "sealed": false
+    }
+   ],
+   "expect": [
+    true,
+    0
+   ],
+   "note": "faceDown (+0x131) is not tested -> allowed"
+  },
+  {
+   "id": "W132",
+   "unit": "U19",
+   "fn": "trick_gate_reason",
+   "args": [
+    {
+     "other_blocked": true
+    }
+   ],
+   "expect": [
+    false,
+    8
+   ],
+   "note": "reason 8 a2 && helper 0x144deed80"
+  },
+  {
+   "id": "W133",
+   "unit": "U19",
+   "fn": "trick_gate_reason",
+   "args": [
+    {
+     "player_current": 5,
+     "rank_required": 6
+    }
+   ],
+   "expect": [
+    false,
+    3
+   ],
+   "note": "reason 3 cur < rank_required"
+  },
+  {
+   "id": "W134",
+   "unit": "U19",
+   "fn": "trick_gate_reason",
+   "args": [
+    {
+     "player_current": 6,
+     "rank_required": 6
+    }
+   ],
+   "expect": [
+    true,
+    0
+   ],
+   "note": "reason 3 boundary equal -> allowed"
+  },
+  {
+   "id": "W135",
+   "unit": "U19",
+   "fn": "trick_gate_reason",
+   "args": [
+    {
+     "fam_restriction": true,
+     "player_current": 5,
+     "fam_current": 6,
+     "has_fam_status": true
+    }
+   ],
+   "expect": [
+    false,
+    4
+   ],
+   "note": "reason 4 MS+0x478 && player.cur<fam.cur"
+  },
+  {
+   "id": "W136",
+   "unit": "U19",
+   "fn": "trick_gate_reason",
+   "args": [
+    {
+     "fam_restriction": true,
+     "player_current": 6,
+     "fam_current": 6,
+     "has_fam_status": true
+    }
+   ],
+   "expect": [
+    true,
+    0
+   ],
+   "note": "reason 4 boundary equal -> allowed"
+  },
+  {
+   "id": "W137",
+   "unit": "U19",
+   "fn": "trick_gate_reason",
+   "args": [
+    {
+     "single_restriction": true,
+     "restricted_id": 5,
+     "skill_id": 4
+    }
+   ],
+   "expect": [
+    false,
+    5
+   ],
+   "note": "reason 5 MS+0x480 && id mismatch"
+  },
+  {
+   "id": "W138",
+   "unit": "U19",
+   "fn": "trick_gate_reason",
+   "args": [
+    {
+     "single_restriction": true,
+     "restricted_id": 5,
+     "skill_id": 5
+    }
+   ],
+   "expect": [
+    true,
+    0
+   ],
+   "note": "reason 5 matching id -> allowed"
+  },
+  {
+   "id": "W139",
+   "unit": "U19",
+   "fn": "trick_gate_reason",
+   "args": [
+    {
+     "single_restriction": true,
+     "restricted_id": -1,
+     "skill_id": 4
+    }
+   ],
+   "expect": [
+    true,
+    0
+   ],
+   "note": "reason 5 sentinel -1 disables"
+  },
+  {
+   "id": "W140",
+   "unit": "U19",
+   "fn": "trick_gate_reason",
+   "args": [
+    {
+     "coin_lock_count": 2,
+     "coin_balance": 10,
+     "coins_spent": 6,
+     "coin_cost": 5
+    }
+   ],
+   "expect": [
+    false,
+    6
+   ],
+   "note": "reason 6 balance 4 < cost 5"
+  },
+  {
+   "id": "W141",
+   "unit": "U19",
+   "fn": "trick_gate_reason",
+   "args": [
+    {
+     "coin_lock_count": 2,
+     "coin_balance": 10,
+     "coins_spent": 5,
+     "coin_cost": 5
+    }
+   ],
+   "expect": [
+    true,
+    0
+   ],
+   "note": "reason 6 balance 5 == cost 5 -> allowed"
+  },
+  {
+   "id": "W142",
+   "unit": "U19",
+   "fn": "trick_gate_reason",
+   "args": [
+    {
+     "sealed": true,
+     "other_blocked": true,
+     "player_current": 0,
+     "rank_required": 99
+    }
+   ],
+   "expect": [
+    false,
+    7
+   ],
+   "note": "precedence 7 before 8/3"
+  },
+  {
+   "id": "W143",
+   "unit": "U19",
+   "fn": "trick_gate_reason",
+   "args": [
+    {
+     "a1_enabled": false,
+     "sealed": true
+    }
+   ],
+   "expect": [
+    false,
+    2
+   ],
+   "note": "precedence 2 before 7"
+  },
+  {
+   "id": "W144",
+   "unit": "U19",
+   "fn": "trick_gate_reason",
+   "args": [
+    {
+     "coin_lock_count": 0,
+     "coin_balance": 0,
+     "coins_spent": 0,
+     "coin_cost": 10
+    }
+   ],
+   "expect": [
+    true,
+    0
+   ],
+   "note": "count 0 disables reason 6"
+  },
+  {
+   "id": "W145",
+   "unit": "U19",
+   "fn": "trick_gate_reason",
+   "args": [
+    {
+     "coin_lock_count": 1,
+     "has_progress": false,
+     "coin_balance": 0,
+     "coins_spent": 0,
+     "coin_cost": 10
+    }
+   ],
+   "expect": [
+    true,
+    0
+   ],
+   "note": "no progress disables reason 6"
+  },
+  {
+   "id": "W146",
+   "unit": "U20",
+   "fn": "base_alcohol_max",
+   "args": [
+    1,
+    2
+   ],
+   "expect": 3,
+   "note": "0x144e07e80: sum player+0x240/+0x23c + progress+0x2b0/+0x248; cap rule+0xf8 (<0 ->0); max(0,min)"
+  },
+  {
+   "id": "W147",
+   "unit": "U20",
+   "fn": "base_alcohol_max",
+   "args": [
+    10,
+    20,
+    3,
+    4
+   ],
+   "expect": 37,
+   "note": "0x144e07e80: sum player+0x240/+0x23c + progress+0x2b0/+0x248; cap rule+0xf8 (<0 ->0); max(0,min)"
+  },
+  {
+   "id": "W148",
+   "unit": "U20",
+   "fn": "base_alcohol_max",
+   "args": [
+    10,
+    20,
+    3,
+    4,
+    30
+   ],
+   "expect": 30,
+   "note": "0x144e07e80: sum player+0x240/+0x23c + progress+0x2b0/+0x248; cap rule+0xf8 (<0 ->0); max(0,min)"
+  },
+  {
+   "id": "W149",
+   "unit": "U20",
+   "fn": "base_alcohol_max",
+   "args": [
+    10,
+    20,
+    3,
+    4,
+    0
+   ],
+   "expect": 0,
+   "note": "0x144e07e80: sum player+0x240/+0x23c + progress+0x2b0/+0x248; cap rule+0xf8 (<0 ->0); max(0,min)"
+  },
+  {
+   "id": "W150",
+   "unit": "U20",
+   "fn": "base_alcohol_max",
+   "args": [
+    10,
+    20,
+    0,
+    0,
+    -5
+   ],
+   "expect": 0,
+   "note": "0x144e07e80: sum player+0x240/+0x23c + progress+0x2b0/+0x248; cap rule+0xf8 (<0 ->0); max(0,min)"
+  },
+  {
+   "id": "W151",
+   "unit": "U20",
+   "fn": "base_alcohol_max",
+   "args": [
+    -5,
+    -10
+   ],
+   "expect": 0,
+   "note": "0x144e07e80: sum player+0x240/+0x23c + progress+0x2b0/+0x248; cap rule+0xf8 (<0 ->0); max(0,min)"
+  },
+  {
+   "id": "W152",
+   "unit": "U20",
+   "fn": "base_alcohol_max",
+   "args": [
+    1000000000,
+    1000000000,
+    0,
+    0,
+    2147483647
+   ],
+   "expect": 2000000000,
+   "note": "0x144e07e80: sum player+0x240/+0x23c + progress+0x2b0/+0x248; cap rule+0xf8 (<0 ->0); max(0,min)"
+  },
+  {
+   "id": "W153",
+   "unit": "U20",
+   "fn": "base_alcohol_max",
+   "args": [
+    0,
+    0,
+    2147483647,
+    1,
+    2147483647
+   ],
+   "expect": 2147483647,
+   "note": "0x144e07e80: sum player+0x240/+0x23c + progress+0x2b0/+0x248; cap rule+0xf8 (<0 ->0); max(0,min)"
+  },
+  {
+   "id": "W154",
+   "unit": "U21",
+   "fn": "overkill_cost",
+   "args": [
+    10,
+    4,
+    2,
+    true,
+    true,
+    6,
+    true,
+    5
+   ],
+   "expect": 58,
+   "note": "0x144ded2b0: lv=max(row[+0x54],0) or 2 if absent; lv*int32(fam+player) + overkill rate(rule+0xf0 or 5)*famOverflow; round-half-even clamp INT32_MAX"
+  },
+  {
+   "id": "W155",
+   "unit": "U21",
+   "fn": "overkill_cost",
+   "args": [
+    10,
+    4,
+    0,
+    true,
+    false,
+    6,
+    true,
+    5
+   ],
+   "expect": 0,
+   "note": "0x144ded2b0: lv=max(row[+0x54],0) or 2 if absent; lv*int32(fam+player) + overkill rate(rule+0xf0 or 5)*famOverflow; round-half-even clamp INT32_MAX"
+  },
+  {
+   "id": "W156",
+   "unit": "U21",
+   "fn": "overkill_cost",
+   "args": [
+    10,
+    4,
+    -3,
+    true,
+    false,
+    0,
+    false,
+    5
+   ],
+   "expect": 0,
+   "note": "0x144ded2b0: lv=max(row[+0x54],0) or 2 if absent; lv*int32(fam+player) + overkill rate(rule+0xf0 or 5)*famOverflow; round-half-even clamp INT32_MAX"
+  },
+  {
+   "id": "W157",
+   "unit": "U21",
+   "fn": "overkill_cost",
+   "args": [
+    10,
+    4,
+    5,
+    false,
+    false,
+    0,
+    false,
+    5
+   ],
+   "expect": 28,
+   "note": "0x144ded2b0: lv=max(row[+0x54],0) or 2 if absent; lv*int32(fam+player) + overkill rate(rule+0xf0 or 5)*famOverflow; round-half-even clamp INT32_MAX"
+  },
+  {
+   "id": "W158",
+   "unit": "U21",
+   "fn": "overkill_cost",
+   "args": [
+    20,
+    10,
+    -1,
+    false,
+    true,
+    3,
+    true,
+    7
+   ],
+   "expect": 81,
+   "note": "0x144ded2b0: lv=max(row[+0x54],0) or 2 if absent; lv*int32(fam+player) + overkill rate(rule+0xf0 or 5)*famOverflow; round-half-even clamp INT32_MAX"
+  },
+  {
+   "id": "W159",
+   "unit": "U21",
+   "fn": "overkill_cost",
+   "args": [
+    20,
+    10,
+    -1,
+    false,
+    true,
+    3,
+    false,
+    7
+   ],
+   "expect": 75,
+   "note": "0x144ded2b0: lv=max(row[+0x54],0) or 2 if absent; lv*int32(fam+player) + overkill rate(rule+0xf0 or 5)*famOverflow; round-half-even clamp INT32_MAX"
+  },
+  {
+   "id": "W160",
+   "unit": "U21",
+   "fn": "overkill_cost",
+   "args": [
+    0,
+    0,
+    10,
+    true,
+    true,
+    5,
+    true,
+    0
+   ],
+   "expect": 0,
+   "note": "0x144ded2b0: lv=max(row[+0x54],0) or 2 if absent; lv*int32(fam+player) + overkill rate(rule+0xf0 or 5)*famOverflow; round-half-even clamp INT32_MAX"
+  },
+  {
+   "id": "W161",
+   "unit": "U21",
+   "fn": "overkill_cost",
+   "args": [
+    100000,
+    100000,
+    50,
+    true,
+    true,
+    100,
+    true,
+    100
+   ],
+   "expect": 10010000,
+   "note": "0x144ded2b0: lv=max(row[+0x54],0) or 2 if absent; lv*int32(fam+player) + overkill rate(rule+0xf0 or 5)*famOverflow; round-half-even clamp INT32_MAX"
+  },
+  {
+   "id": "W162",
+   "unit": "U23",
+   "fn": "max_player_level",
+   "args": [
+    20,
+    true,
+    0
+   ],
+   "expect": 20,
+   "note": "0x144e0b670: table?row_count:20; max(...,1); rule+0x180 if >=1 -> min"
+  },
+  {
+   "id": "W163",
+   "unit": "U23",
+   "fn": "max_player_level",
+   "args": [
+    20,
+    true,
+    10
+   ],
+   "expect": 10,
+   "note": "0x144e0b670: table?row_count:20; max(...,1); rule+0x180 if >=1 -> min"
+  },
+  {
+   "id": "W164",
+   "unit": "U23",
+   "fn": "max_player_level",
+   "args": [
+    20,
+    true,
+    25
+   ],
+   "expect": 20,
+   "note": "0x144e0b670: table?row_count:20; max(...,1); rule+0x180 if >=1 -> min"
+  },
+  {
+   "id": "W165",
+   "unit": "U23",
+   "fn": "max_player_level",
+   "args": [
+    0,
+    true,
+    0
+   ],
+   "expect": 1,
+   "note": "0x144e0b670: table?row_count:20; max(...,1); rule+0x180 if >=1 -> min"
+  },
+  {
+   "id": "W166",
+   "unit": "U23",
+   "fn": "max_player_level",
+   "args": [
+    5,
+    false,
+    0
+   ],
+   "expect": 20,
+   "note": "0x144e0b670: table?row_count:20; max(...,1); rule+0x180 if >=1 -> min"
+  },
+  {
+   "id": "W167",
+   "unit": "U23",
+   "fn": "max_player_level",
+   "args": [
+    5,
+    false,
+    3
+   ],
+   "expect": 3,
+   "note": "0x144e0b670: table?row_count:20; max(...,1); rule+0x180 if >=1 -> min"
+  },
+  {
+   "id": "W168",
+   "unit": "U23",
+   "fn": "cumulative_xp_table",
+   "args": [
+    [
+     0,
+     30,
+     33,
+     37,
+     41,
+     45,
+     50,
+     54,
+     59,
+     64,
+     69,
+     75,
+     80,
+     86,
+     92,
+     98,
+     105,
+     111,
+     118,
+     125
+    ],
+    [
+     0,
+     33,
+     38,
+     44,
+     50,
+     57,
+     64,
+     71,
+     79,
+     87,
+     96,
+     105,
+     114,
+     124,
+     134,
+     145,
+     156,
+     167,
+     179,
+     191
+    ],
+    false
+   ],
+   "expect": [
+    0,
+    30,
+    63,
+    100,
+    141,
+    186,
+    236,
+    290,
+    349,
+    413,
+    482,
+    557,
+    637,
+    723,
+    815,
+    913,
+    1018,
+    1129,
+    1247,
+    1372
+   ],
+   "note": "0x144e0a7b0: threshold=hard[i] if use_hard&&hard>=0 else normal[i]; cumulative sum"
+  },
+  {
+   "id": "W169",
+   "unit": "U23",
+   "fn": "cumulative_xp_table",
+   "args": [
+    [
+     0,
+     30,
+     33,
+     37,
+     41,
+     45,
+     50,
+     54,
+     59,
+     64,
+     69,
+     75,
+     80,
+     86,
+     92,
+     98,
+     105,
+     111,
+     118,
+     125
+    ],
+    [
+     0,
+     33,
+     38,
+     44,
+     50,
+     57,
+     64,
+     71,
+     79,
+     87,
+     96,
+     105,
+     114,
+     124,
+     134,
+     145,
+     156,
+     167,
+     179,
+     191
+    ],
+    true
+   ],
+   "expect": [
+    0,
+    33,
+    71,
+    115,
+    165,
+    222,
+    286,
+    357,
+    436,
+    523,
+    619,
+    724,
+    838,
+    962,
+    1096,
+    1241,
+    1397,
+    1564,
+    1743,
+    1934
+   ],
+   "note": "0x144e0a7b0: threshold=hard[i] if use_hard&&hard>=0 else normal[i]; cumulative sum"
+  },
+  {
+   "id": "W170",
+   "unit": "U23",
+   "fn": "cumulative_xp_table",
+   "args": [
+    [
+     10,
+     20
+    ],
+    [
+     -1,
+     5
+    ],
+    true
+   ],
+   "expect": [
+    10,
+    15
+   ],
+   "note": "0x144e0a7b0: threshold=hard[i] if use_hard&&hard>=0 else normal[i]; cumulative sum"
+  },
+  {
+   "id": "W171",
+   "unit": "U23",
+   "fn": "cumulative_xp_table",
+   "args": [
+    [],
+    [],
+    false
+   ],
+   "expect": [],
+   "note": "0x144e0a7b0: threshold=hard[i] if use_hard&&hard>=0 else normal[i]; cumulative sum"
+  },
+  {
+   "id": "W172",
+   "unit": "U23",
+   "fn": "calc_level_for_xp",
+   "args": [
+    0,
+    [
+     0,
+     30,
+     33,
+     37,
+     41,
+     45,
+     50,
+     54,
+     59,
+     64,
+     69,
+     75,
+     80,
+     86,
+     92,
+     98,
+     105,
+     111,
+     118,
+     125
+    ],
+    [
+     0,
+     33,
+     38,
+     44,
+     50,
+     57,
+     64,
+     71,
+     79,
+     87,
+     96,
+     105,
+     114,
+     124,
+     134,
+     145,
+     156,
+     167,
+     179,
+     191
+    ],
+    false,
+    20
+   ],
+   "expect": 1,
+   "note": "0x144e07fb0: loop level 1..max_level; xp<cum -> max(level-1,1); else max_level"
+  },
+  {
+   "id": "W173",
+   "unit": "U23",
+   "fn": "calc_level_for_xp",
+   "args": [
+    29,
+    [
+     0,
+     30,
+     33,
+     37,
+     41,
+     45,
+     50,
+     54,
+     59,
+     64,
+     69,
+     75,
+     80,
+     86,
+     92,
+     98,
+     105,
+     111,
+     118,
+     125
+    ],
+    [
+     0,
+     33,
+     38,
+     44,
+     50,
+     57,
+     64,
+     71,
+     79,
+     87,
+     96,
+     105,
+     114,
+     124,
+     134,
+     145,
+     156,
+     167,
+     179,
+     191
+    ],
+    false,
+    20
+   ],
+   "expect": 1,
+   "note": "0x144e07fb0: loop level 1..max_level; xp<cum -> max(level-1,1); else max_level"
+  },
+  {
+   "id": "W174",
+   "unit": "U23",
+   "fn": "calc_level_for_xp",
+   "args": [
+    30,
+    [
+     0,
+     30,
+     33,
+     37,
+     41,
+     45,
+     50,
+     54,
+     59,
+     64,
+     69,
+     75,
+     80,
+     86,
+     92,
+     98,
+     105,
+     111,
+     118,
+     125
+    ],
+    [
+     0,
+     33,
+     38,
+     44,
+     50,
+     57,
+     64,
+     71,
+     79,
+     87,
+     96,
+     105,
+     114,
+     124,
+     134,
+     145,
+     156,
+     167,
+     179,
+     191
+    ],
+    false,
+    20
+   ],
+   "expect": 2,
+   "note": "0x144e07fb0: loop level 1..max_level; xp<cum -> max(level-1,1); else max_level"
+  },
+  {
+   "id": "W175",
+   "unit": "U23",
+   "fn": "calc_level_for_xp",
+   "args": [
+    62,
+    [
+     0,
+     30,
+     33,
+     37,
+     41,
+     45,
+     50,
+     54,
+     59,
+     64,
+     69,
+     75,
+     80,
+     86,
+     92,
+     98,
+     105,
+     111,
+     118,
+     125
+    ],
+    [
+     0,
+     33,
+     38,
+     44,
+     50,
+     57,
+     64,
+     71,
+     79,
+     87,
+     96,
+     105,
+     114,
+     124,
+     134,
+     145,
+     156,
+     167,
+     179,
+     191
+    ],
+    false,
+    20
+   ],
+   "expect": 2,
+   "note": "0x144e07fb0: loop level 1..max_level; xp<cum -> max(level-1,1); else max_level"
+  },
+  {
+   "id": "W176",
+   "unit": "U23",
+   "fn": "calc_level_for_xp",
+   "args": [
+    63,
+    [
+     0,
+     30,
+     33,
+     37,
+     41,
+     45,
+     50,
+     54,
+     59,
+     64,
+     69,
+     75,
+     80,
+     86,
+     92,
+     98,
+     105,
+     111,
+     118,
+     125
+    ],
+    [
+     0,
+     33,
+     38,
+     44,
+     50,
+     57,
+     64,
+     71,
+     79,
+     87,
+     96,
+     105,
+     114,
+     124,
+     134,
+     145,
+     156,
+     167,
+     179,
+     191
+    ],
+    false,
+    20
+   ],
+   "expect": 3,
+   "note": "0x144e07fb0: loop level 1..max_level; xp<cum -> max(level-1,1); else max_level"
+  },
+  {
+   "id": "W177",
+   "unit": "U23",
+   "fn": "calc_level_for_xp",
+   "args": [
+    1371,
+    [
+     0,
+     30,
+     33,
+     37,
+     41,
+     45,
+     50,
+     54,
+     59,
+     64,
+     69,
+     75,
+     80,
+     86,
+     92,
+     98,
+     105,
+     111,
+     118,
+     125
+    ],
+    [
+     0,
+     33,
+     38,
+     44,
+     50,
+     57,
+     64,
+     71,
+     79,
+     87,
+     96,
+     105,
+     114,
+     124,
+     134,
+     145,
+     156,
+     167,
+     179,
+     191
+    ],
+    false,
+    20
+   ],
+   "expect": 19,
+   "note": "0x144e07fb0: loop level 1..max_level; xp<cum -> max(level-1,1); else max_level"
+  },
+  {
+   "id": "W178",
+   "unit": "U23",
+   "fn": "calc_level_for_xp",
+   "args": [
+    1372,
+    [
+     0,
+     30,
+     33,
+     37,
+     41,
+     45,
+     50,
+     54,
+     59,
+     64,
+     69,
+     75,
+     80,
+     86,
+     92,
+     98,
+     105,
+     111,
+     118,
+     125
+    ],
+    [
+     0,
+     33,
+     38,
+     44,
+     50,
+     57,
+     64,
+     71,
+     79,
+     87,
+     96,
+     105,
+     114,
+     124,
+     134,
+     145,
+     156,
+     167,
+     179,
+     191
+    ],
+    false,
+    20
+   ],
+   "expect": 20,
+   "note": "0x144e07fb0: loop level 1..max_level; xp<cum -> max(level-1,1); else max_level"
+  },
+  {
+   "id": "W179",
+   "unit": "U23",
+   "fn": "calc_level_for_xp",
+   "args": [
+    99999,
+    [
+     0,
+     30,
+     33,
+     37,
+     41,
+     45,
+     50,
+     54,
+     59,
+     64,
+     69,
+     75,
+     80,
+     86,
+     92,
+     98,
+     105,
+     111,
+     118,
+     125
+    ],
+    [
+     0,
+     33,
+     38,
+     44,
+     50,
+     57,
+     64,
+     71,
+     79,
+     87,
+     96,
+     105,
+     114,
+     124,
+     134,
+     145,
+     156,
+     167,
+     179,
+     191
+    ],
+    false,
+    20
+   ],
+   "expect": 20,
+   "note": "0x144e07fb0: loop level 1..max_level; xp<cum -> max(level-1,1); else max_level"
+  },
+  {
+   "id": "W180",
+   "unit": "U23",
+   "fn": "calc_level_for_xp",
+   "args": [
+    99,
+    [
+     0,
+     30,
+     33,
+     37,
+     41,
+     45,
+     50,
+     54,
+     59,
+     64,
+     69,
+     75,
+     80,
+     86,
+     92,
+     98,
+     105,
+     111,
+     118,
+     125
+    ],
+    [
+     0,
+     33,
+     38,
+     44,
+     50,
+     57,
+     64,
+     71,
+     79,
+     87,
+     96,
+     105,
+     114,
+     124,
+     134,
+     145,
+     156,
+     167,
+     179,
+     191
+    ],
+    false,
+    5
+   ],
+   "expect": 3,
+   "note": "0x144e07fb0: loop level 1..max_level; xp<cum -> max(level-1,1); else max_level"
+  },
+  {
+   "id": "W181",
+   "unit": "U23",
+   "fn": "calc_level_for_xp",
+   "args": [
+    100,
+    [
+     0,
+     30,
+     33,
+     37,
+     41,
+     45,
+     50,
+     54,
+     59,
+     64,
+     69,
+     75,
+     80,
+     86,
+     92,
+     98,
+     105,
+     111,
+     118,
+     125
+    ],
+    [
+     0,
+     33,
+     38,
+     44,
+     50,
+     57,
+     64,
+     71,
+     79,
+     87,
+     96,
+     105,
+     114,
+     124,
+     134,
+     145,
+     156,
+     167,
+     179,
+     191
+    ],
+    false,
+    5
+   ],
+   "expect": 4,
+   "note": "0x144e07fb0: loop level 1..max_level; xp<cum -> max(level-1,1); else max_level"
+  },
+  {
+   "id": "W182",
+   "unit": "U23",
+   "fn": "calc_level_for_xp",
+   "args": [
+    141,
+    [
+     0,
+     30,
+     33,
+     37,
+     41,
+     45,
+     50,
+     54,
+     59,
+     64,
+     69,
+     75,
+     80,
+     86,
+     92,
+     98,
+     105,
+     111,
+     118,
+     125
+    ],
+    [
+     0,
+     33,
+     38,
+     44,
+     50,
+     57,
+     64,
+     71,
+     79,
+     87,
+     96,
+     105,
+     114,
+     124,
+     134,
+     145,
+     156,
+     167,
+     179,
+     191
+    ],
+    false,
+    5
+   ],
+   "expect": 5,
+   "note": "0x144e07fb0: loop level 1..max_level; xp<cum -> max(level-1,1); else max_level"
+  },
+  {
+   "id": "W183",
+   "unit": "U23",
+   "fn": "calc_level_for_xp",
+   "args": [
+    70,
+    [
+     0,
+     30,
+     33,
+     37,
+     41,
+     45,
+     50,
+     54,
+     59,
+     64,
+     69,
+     75,
+     80,
+     86,
+     92,
+     98,
+     105,
+     111,
+     118,
+     125
+    ],
+    [
+     0,
+     33,
+     38,
+     44,
+     50,
+     57,
+     64,
+     71,
+     79,
+     87,
+     96,
+     105,
+     114,
+     124,
+     134,
+     145,
+     156,
+     167,
+     179,
+     191
+    ],
+    true,
+    20
+   ],
+   "expect": 2,
+   "note": "0x144e07fb0: loop level 1..max_level; xp<cum -> max(level-1,1); else max_level"
+  },
+  {
+   "id": "W184",
+   "unit": "U23",
+   "fn": "calc_level_for_xp",
+   "args": [
+    71,
+    [
+     0,
+     30,
+     33,
+     37,
+     41,
+     45,
+     50,
+     54,
+     59,
+     64,
+     69,
+     75,
+     80,
+     86,
+     92,
+     98,
+     105,
+     111,
+     118,
+     125
+    ],
+    [
+     0,
+     33,
+     38,
+     44,
+     50,
+     57,
+     64,
+     71,
+     79,
+     87,
+     96,
+     105,
+     114,
+     124,
+     134,
+     145,
+     156,
+     167,
+     179,
+     191
+    ],
+    true,
+    20
+   ],
+   "expect": 3,
+   "note": "0x144e07fb0: loop level 1..max_level; xp<cum -> max(level-1,1); else max_level"
+  },
+  {
+   "id": "W185",
+   "unit": "U23",
+   "fn": "calc_level_for_xp",
+   "args": [
+    31,
+    [
+     0,
+     30,
+     33,
+     37,
+     41,
+     45,
+     50,
+     54,
+     59,
+     64,
+     69,
+     75,
+     80,
+     86,
+     92,
+     98,
+     105,
+     111,
+     118,
+     125
+    ],
+    [
+     0,
+     33,
+     38,
+     44,
+     50,
+     57,
+     64,
+     71,
+     79,
+     87,
+     96,
+     105,
+     114,
+     124,
+     134,
+     145,
+     156,
+     167,
+     179,
+     191
+    ],
+    true,
+    20
+   ],
+   "expect": 1,
+   "note": "hard column row3 threshold 38 -> level stays 2 at xp31"
+  },
+  {
+   "id": "W186",
+   "unit": "U23",
+   "fn": "calc_level_for_xp",
+   "args": [
+    31,
+    [
+     0,
+     30
+    ],
+    [
+     0,
+     -5
+    ],
+    true,
+    2
+   ],
+   "expect": 2,
+   "note": "negative hard threshold falls back to normal column"
+  },
+  {
+   "id": "W187",
+   "unit": "U23",
+   "fn": "calc_level_for_xp",
+   "args": [
+    500,
+    [],
+    [],
+    false,
+    20
+   ],
+   "expect": 1,
+   "note": "empty level arrays -> 1"
+  },
+  {
+   "id": "W188",
+   "unit": "U24",
+   "fn": "lock_random_trick_filter",
+   "args": [
+    [],
+    5,
+    true
+   ],
+   "expect": {
+    "seal_indices": [],
+    "match_indices": []
+   },
+   "note": "0x144dd2a20: skip null/sealed(+0x130)/invalid(0x144dd00d0); match id(+0x34)==MS+0x528 kept, others sealed; gate 0x1448810c0 and sentinel -1"
+  },
+  {
+   "id": "W189",
+   "unit": "U24",
+   "fn": "lock_random_trick_filter",
+   "args": [
+    [
+     {
+      "skill_id": 5
+     },
+     {
+      "skill_id": 4
+     },
+     {
+      "skill_id": 5,
+      "sealed": true
+     },
+     {
+      "skill_id": 4,
+      "valid": false
+     },
+     {
+      "skill_id": 6,
+      "present": false
+     },
+     {
+      "skill_id": 6
+     }
+    ],
+    5,
+    true
+   ],
+   "expect": {
+    "seal_indices": [
+     1,
+     5
+    ],
+    "match_indices": [
+     0
+    ]
+   },
+   "note": "0x144dd2a20: skip null/sealed(+0x130)/invalid(0x144dd00d0); match id(+0x34)==MS+0x528 kept, others sealed; gate 0x1448810c0 and sentinel -1"
+  },
+  {
+   "id": "W190",
+   "unit": "U24",
+   "fn": "lock_random_trick_filter",
+   "args": [
+    [
+     {
+      "skill_id": 5
+     },
+     {
+      "skill_id": 5
+     }
+    ],
+    5,
+    true
+   ],
+   "expect": {
+    "seal_indices": [],
+    "match_indices": [
+     0,
+     1
+    ]
+   },
+   "note": "0x144dd2a20: skip null/sealed(+0x130)/invalid(0x144dd00d0); match id(+0x34)==MS+0x528 kept, others sealed; gate 0x1448810c0 and sentinel -1"
+  },
+  {
+   "id": "W191",
+   "unit": "U24",
+   "fn": "lock_random_trick_filter",
+   "args": [
+    [
+     {
+      "skill_id": 1
+     },
+     {
+      "skill_id": 2
+     }
+    ],
+    5,
+    true
+   ],
+   "expect": {
+    "seal_indices": [
+     0,
+     1
+    ],
+    "match_indices": []
+   },
+   "note": "0x144dd2a20: skip null/sealed(+0x130)/invalid(0x144dd00d0); match id(+0x34)==MS+0x528 kept, others sealed; gate 0x1448810c0 and sentinel -1"
+  },
+  {
+   "id": "W192",
+   "unit": "U24",
+   "fn": "lock_random_trick_filter",
+   "args": [
+    [
+     {
+      "skill_id": 5
+     }
+    ],
+    5,
+    false
+   ],
+   "expect": {
+    "seal_indices": [],
+    "match_indices": []
+   },
+   "note": "0x144dd2a20: skip null/sealed(+0x130)/invalid(0x144dd00d0); match id(+0x34)==MS+0x528 kept, others sealed; gate 0x1448810c0 and sentinel -1"
+  },
+  {
+   "id": "W193",
+   "unit": "U24",
+   "fn": "lock_random_trick_filter",
+   "args": [
+    [
+     {
+      "skill_id": 5
+     }
+    ],
+    -1,
+    true
+   ],
+   "expect": {
+    "seal_indices": [],
+    "match_indices": []
+   },
+   "note": "0x144dd2a20: skip null/sealed(+0x130)/invalid(0x144dd00d0); match id(+0x34)==MS+0x528 kept, others sealed; gate 0x1448810c0 and sentinel -1"
+  },
+  {
+   "id": "W194",
+   "unit": "U04",
+   "fn": "reduce_alcohol_result_success",
+   "args": [
+    10,
+    1
+   ],
+   "expect": true,
+   "note": "BP_SkillEffect_ReduceAlcoholResultRandom_C: GreaterEqual_IntInt(RandomPercent, RandomIntegerInRange(1,100))"
+  },
+  {
+   "id": "W195",
+   "unit": "U04",
+   "fn": "reduce_alcohol_result_success",
+   "args": [
+    10,
+    10
+   ],
+   "expect": true,
+   "note": "BP_SkillEffect_ReduceAlcoholResultRandom_C: GreaterEqual_IntInt(RandomPercent, RandomIntegerInRange(1,100))"
+  },
+  {
+   "id": "W196",
+   "unit": "U04",
+   "fn": "reduce_alcohol_result_success",
+   "args": [
+    10,
+    11
+   ],
+   "expect": false,
+   "note": "BP_SkillEffect_ReduceAlcoholResultRandom_C: GreaterEqual_IntInt(RandomPercent, RandomIntegerInRange(1,100))"
+  },
+  {
+   "id": "W197",
+   "unit": "U04",
+   "fn": "reduce_alcohol_result_success",
+   "args": [
+    25,
+    25
+   ],
+   "expect": true,
+   "note": "BP_SkillEffect_ReduceAlcoholResultRandom_C: GreaterEqual_IntInt(RandomPercent, RandomIntegerInRange(1,100))"
+  },
+  {
+   "id": "W198",
+   "unit": "U04",
+   "fn": "reduce_alcohol_result_success",
+   "args": [
+    25,
+    26
+   ],
+   "expect": false,
+   "note": "BP_SkillEffect_ReduceAlcoholResultRandom_C: GreaterEqual_IntInt(RandomPercent, RandomIntegerInRange(1,100))"
+  },
+  {
+   "id": "W199",
+   "unit": "U04",
+   "fn": "reduce_alcohol_result_success",
+   "args": [
+    50,
+    50
+   ],
+   "expect": true,
+   "note": "BP_SkillEffect_ReduceAlcoholResultRandom_C: GreaterEqual_IntInt(RandomPercent, RandomIntegerInRange(1,100))"
+  },
+  {
+   "id": "W200",
+   "unit": "U04",
+   "fn": "reduce_alcohol_result_success",
+   "args": [
+    50,
+    51
+   ],
+   "expect": false,
+   "note": "BP_SkillEffect_ReduceAlcoholResultRandom_C: GreaterEqual_IntInt(RandomPercent, RandomIntegerInRange(1,100))"
+  },
+  {
+   "id": "W201",
+   "unit": "U04",
+   "fn": "reduce_alcohol_result_success",
+   "args": [
+    100,
+    100
+   ],
+   "expect": true,
+   "note": "BP_SkillEffect_ReduceAlcoholResultRandom_C: GreaterEqual_IntInt(RandomPercent, RandomIntegerInRange(1,100))"
+  },
+  {
+   "id": "W202",
+   "unit": "U04",
+   "fn": "reduce_alcohol_result_success",
+   "args": [
+    0,
+    1
+   ],
+   "expect": false,
+   "note": "BP_SkillEffect_ReduceAlcoholResultRandom_C: GreaterEqual_IntInt(RandomPercent, RandomIntegerInRange(1,100))"
+  },
+  {
+   "id": "W203",
+   "unit": "U04",
+   "fn": "multiply_alco_apply",
+   "args": [
+    1,
+    0.5
+   ],
+   "expect": 0,
+   "note": "BP_DrinkResultEffect_MultiplyAlco_C::GetApplyResultToAlcohol: Alcohol>0 -> trunc(double(Alcohol)*Multiplier), else Alcohol"
+  },
+  {
+   "id": "W204",
+   "unit": "U04",
+   "fn": "multiply_alco_apply",
+   "args": [
+    2,
+    0.5
+   ],
+   "expect": 1,
+   "note": "BP_DrinkResultEffect_MultiplyAlco_C::GetApplyResultToAlcohol: Alcohol>0 -> trunc(double(Alcohol)*Multiplier), else Alcohol"
+  },
+  {
+   "id": "W205",
+   "unit": "U04",
+   "fn": "multiply_alco_apply",
+   "args": [
+    3,
+    0.5
+   ],
+   "expect": 1,
+   "note": "BP_DrinkResultEffect_MultiplyAlco_C::GetApplyResultToAlcohol: Alcohol>0 -> trunc(double(Alcohol)*Multiplier), else Alcohol"
+  },
+  {
+   "id": "W206",
+   "unit": "U04",
+   "fn": "multiply_alco_apply",
+   "args": [
+    4,
+    0.5
+   ],
+   "expect": 2,
+   "note": "BP_DrinkResultEffect_MultiplyAlco_C::GetApplyResultToAlcohol: Alcohol>0 -> trunc(double(Alcohol)*Multiplier), else Alcohol"
+  },
+  {
+   "id": "W207",
+   "unit": "U04",
+   "fn": "multiply_alco_apply",
+   "args": [
+    5,
+    0.5
+   ],
+   "expect": 2,
+   "note": "BP_DrinkResultEffect_MultiplyAlco_C::GetApplyResultToAlcohol: Alcohol>0 -> trunc(double(Alcohol)*Multiplier), else Alcohol"
+  },
+  {
+   "id": "W208",
+   "unit": "U04",
+   "fn": "multiply_alco_apply",
+   "args": [
+    7,
+    0.5
+   ],
+   "expect": 3,
+   "note": "BP_DrinkResultEffect_MultiplyAlco_C::GetApplyResultToAlcohol: Alcohol>0 -> trunc(double(Alcohol)*Multiplier), else Alcohol"
+  },
+  {
+   "id": "W209",
+   "unit": "U04",
+   "fn": "multiply_alco_apply",
+   "args": [
+    9,
+    0.5
+   ],
+   "expect": 4,
+   "note": "BP_DrinkResultEffect_MultiplyAlco_C::GetApplyResultToAlcohol: Alcohol>0 -> trunc(double(Alcohol)*Multiplier), else Alcohol"
+  },
+  {
+   "id": "W210",
+   "unit": "U04",
+   "fn": "multiply_alco_apply",
+   "args": [
+    11,
+    0.5
+   ],
+   "expect": 5,
+   "note": "BP_DrinkResultEffect_MultiplyAlco_C::GetApplyResultToAlcohol: Alcohol>0 -> trunc(double(Alcohol)*Multiplier), else Alcohol"
+  },
+  {
+   "id": "W211",
+   "unit": "U04",
+   "fn": "multiply_alco_apply",
+   "args": [
+    0,
+    0.5
+   ],
+   "expect": 0,
+   "note": "BP_DrinkResultEffect_MultiplyAlco_C::GetApplyResultToAlcohol: Alcohol>0 -> trunc(double(Alcohol)*Multiplier), else Alcohol"
+  },
+  {
+   "id": "W212",
+   "unit": "U04",
+   "fn": "multiply_alco_apply",
+   "args": [
+    -3,
+    0.5
+   ],
+   "expect": -3,
+   "note": "BP_DrinkResultEffect_MultiplyAlco_C::GetApplyResultToAlcohol: Alcohol>0 -> trunc(double(Alcohol)*Multiplier), else Alcohol"
+  },
+  {
+   "id": "W213",
+   "unit": "U04",
+   "fn": "multiply_alco_apply",
+   "args": [
+    3,
+    2.0
+   ],
+   "expect": 6,
+   "note": "BP_DrinkResultEffect_MultiplyAlco_C::GetApplyResultToAlcohol: Alcohol>0 -> trunc(double(Alcohol)*Multiplier), else Alcohol"
+  },
+  {
+   "id": "W214",
+   "unit": "U04",
+   "fn": "multiply_alco_apply",
+   "args": [
+    5,
+    3.0
+   ],
+   "expect": 15,
+   "note": "BP_DrinkResultEffect_MultiplyAlco_C::GetApplyResultToAlcohol: Alcohol>0 -> trunc(double(Alcohol)*Multiplier), else Alcohol"
+  },
+  {
+   "id": "W215",
+   "unit": "U04",
+   "fn": "multiply_alco_apply",
+   "args": [
+    4,
+    4.0
+   ],
+   "expect": 16,
+   "note": "BP_DrinkResultEffect_MultiplyAlco_C::GetApplyResultToAlcohol: Alcohol>0 -> trunc(double(Alcohol)*Multiplier), else Alcohol"
+  },
+  {
+   "id": "W216",
+   "unit": "U04",
+   "fn": "multiply_alco_apply",
+   "args": [
+    2,
+    5.0
+   ],
+   "expect": 10,
+   "note": "BP_DrinkResultEffect_MultiplyAlco_C::GetApplyResultToAlcohol: Alcohol>0 -> trunc(double(Alcohol)*Multiplier), else Alcohol"
+  },
+  {
+   "id": "W217",
+   "unit": "U22",
+   "fn": "multiply_alcohol_rank_multiplier",
+   "args": [
+    0
+   ],
+   "expect": 2,
+   "note": "DA_SkillItemV2_0004 RankDataMap rank0..3: CDO default 2 (no Multiply payload) / 3 / 4 / 5"
+  },
+  {
+   "id": "W218",
+   "unit": "U22",
+   "fn": "multiply_alcohol_rank_multiplier",
+   "args": [
+    1
+   ],
+   "expect": 3,
+   "note": "DA_SkillItemV2_0004 RankDataMap rank0..3: CDO default 2 (no Multiply payload) / 3 / 4 / 5"
+  },
+  {
+   "id": "W219",
+   "unit": "U22",
+   "fn": "multiply_alcohol_rank_multiplier",
+   "args": [
+    2
+   ],
+   "expect": 4,
+   "note": "DA_SkillItemV2_0004 RankDataMap rank0..3: CDO default 2 (no Multiply payload) / 3 / 4 / 5"
+  },
+  {
+   "id": "W220",
+   "unit": "U22",
+   "fn": "multiply_alcohol_rank_multiplier",
+   "args": [
+    3
+   ],
+   "expect": 5,
+   "note": "DA_SkillItemV2_0004 RankDataMap rank0..3: CDO default 2 (no Multiply payload) / 3 / 4 / 5"
+  },
+  {
+   "id": "W221",
+   "unit": "U22",
+   "fn": "multiply_alcohol_rank_multiplier",
+   "args": [
+    -1
+   ],
+   "expect": 2,
+   "note": "DA_SkillItemV2_0004 RankDataMap rank0..3: CDO default 2 (no Multiply payload) / 3 / 4 / 5"
+  },
+  {
+   "id": "W222",
+   "unit": "U22",
+   "fn": "multiply_alcohol_rank_multiplier",
+   "args": [
+    7
+   ],
+   "expect": 5,
+   "note": "DA_SkillItemV2_0004 RankDataMap rank0..3: CDO default 2 (no Multiply payload) / 3 / 4 / 5"
+  },
+  {
+   "id": "W223",
+   "unit": "U22",
+   "fn": "coinflip_rotate_speed_percent",
+   "args": [
+    0
+   ],
+   "expect": 100,
+   "note": "DA_SkillItemV2_0008 RankDataMap rank0..3: CDO default RotateSpeedPercent 100 / 50 / 25 / 10"
+  },
+  {
+   "id": "W224",
+   "unit": "U22",
+   "fn": "coinflip_rotate_speed_percent",
+   "args": [
+    1
+   ],
+   "expect": 50,
+   "note": "DA_SkillItemV2_0008 RankDataMap rank0..3: CDO default RotateSpeedPercent 100 / 50 / 25 / 10"
+  },
+  {
+   "id": "W225",
+   "unit": "U22",
+   "fn": "coinflip_rotate_speed_percent",
+   "args": [
+    2
+   ],
+   "expect": 25,
+   "note": "DA_SkillItemV2_0008 RankDataMap rank0..3: CDO default RotateSpeedPercent 100 / 50 / 25 / 10"
+  },
+  {
+   "id": "W226",
+   "unit": "U22",
+   "fn": "coinflip_rotate_speed_percent",
+   "args": [
+    3
+   ],
+   "expect": 10,
+   "note": "DA_SkillItemV2_0008 RankDataMap rank0..3: CDO default RotateSpeedPercent 100 / 50 / 25 / 10"
+  },
+  {
+   "id": "W227",
+   "unit": "U22",
+   "fn": "coinflip_rotate_speed_percent",
+   "args": [
+    -1
+   ],
+   "expect": 100,
+   "note": "DA_SkillItemV2_0008 RankDataMap rank0..3: CDO default RotateSpeedPercent 100 / 50 / 25 / 10"
+  },
+  {
+   "id": "W228",
+   "unit": "U22",
+   "fn": "coinflip_rotate_speed_percent",
+   "args": [
+    9
+   ],
+   "expect": 10,
+   "note": "DA_SkillItemV2_0008 RankDataMap rank0..3: CDO default RotateSpeedPercent 100 / 50 / 25 / 10"
+  },
+  {
+   "id": "W229",
+   "unit": "U22",
+   "fn": "coinflip_animation_enum",
+   "args": [
+    100
+   ],
+   "expect": 1,
+   "note": "GA_SkillEffect_SelectGlass_ChangeDrinkByCoinflip_C::GetCoinFlipAnimation GetAbilityLevel compare 100/50/25 else 4"
+  },
+  {
+   "id": "W230",
+   "unit": "U22",
+   "fn": "coinflip_animation_enum",
+   "args": [
+    50
+   ],
+   "expect": 2,
+   "note": "GA_SkillEffect_SelectGlass_ChangeDrinkByCoinflip_C::GetCoinFlipAnimation GetAbilityLevel compare 100/50/25 else 4"
+  },
+  {
+   "id": "W231",
+   "unit": "U22",
+   "fn": "coinflip_animation_enum",
+   "args": [
+    25
+   ],
+   "expect": 3,
+   "note": "GA_SkillEffect_SelectGlass_ChangeDrinkByCoinflip_C::GetCoinFlipAnimation GetAbilityLevel compare 100/50/25 else 4"
+  },
+  {
+   "id": "W232",
+   "unit": "U22",
+   "fn": "coinflip_animation_enum",
+   "args": [
+    10
+   ],
+   "expect": 4,
+   "note": "GA_SkillEffect_SelectGlass_ChangeDrinkByCoinflip_C::GetCoinFlipAnimation GetAbilityLevel compare 100/50/25 else 4"
+  },
+  {
+   "id": "W233",
+   "unit": "U22",
+   "fn": "coinflip_animation_enum",
+   "args": [
+    0
+   ],
+   "expect": 4,
+   "note": "GA_SkillEffect_SelectGlass_ChangeDrinkByCoinflip_C::GetCoinFlipAnimation GetAbilityLevel compare 100/50/25 else 4"
+  },
+  {
+   "id": "W234",
+   "unit": "U22",
+   "fn": "coinflip_animation_enum",
+   "args": [
+    75
+   ],
+   "expect": 4,
+   "note": "GA_SkillEffect_SelectGlass_ChangeDrinkByCoinflip_C::GetCoinFlipAnimation GetAbilityLevel compare 100/50/25 else 4"
+  },
+  {
+   "id": "W235",
+   "unit": "U15",
+   "fn": "clear_cards_replacement_count",
+   "args": [
+    0
+   ],
+   "expect": 0,
+   "note": "DA_SkillItemV2_0009 RankDataMap ClearCards ReplacementSkillItems counts 0/1/2/3 copies of DA_SkillItemV2_0001"
+  },
+  {
+   "id": "W236",
+   "unit": "U15",
+   "fn": "clear_cards_replacement_count",
+   "args": [
+    1
+   ],
+   "expect": 1,
+   "note": "DA_SkillItemV2_0009 RankDataMap ClearCards ReplacementSkillItems counts 0/1/2/3 copies of DA_SkillItemV2_0001"
+  },
+  {
+   "id": "W237",
+   "unit": "U15",
+   "fn": "clear_cards_replacement_count",
+   "args": [
+    2
+   ],
+   "expect": 2,
+   "note": "DA_SkillItemV2_0009 RankDataMap ClearCards ReplacementSkillItems counts 0/1/2/3 copies of DA_SkillItemV2_0001"
+  },
+  {
+   "id": "W238",
+   "unit": "U15",
+   "fn": "clear_cards_replacement_count",
+   "args": [
+    3
+   ],
+   "expect": 3,
+   "note": "DA_SkillItemV2_0009 RankDataMap ClearCards ReplacementSkillItems counts 0/1/2/3 copies of DA_SkillItemV2_0001"
+  },
+  {
+   "id": "W239",
+   "unit": "U15",
+   "fn": "clear_cards_replacement_count",
+   "args": [
+    -1
+   ],
+   "expect": 0,
+   "note": "DA_SkillItemV2_0009 RankDataMap ClearCards ReplacementSkillItems counts 0/1/2/3 copies of DA_SkillItemV2_0001"
+  },
+  {
+   "id": "W240",
+   "unit": "U15",
+   "fn": "clear_cards_replacement_count",
+   "args": [
+    9
+   ],
+   "expect": 3,
+   "note": "DA_SkillItemV2_0009 RankDataMap ClearCards ReplacementSkillItems counts 0/1/2/3 copies of DA_SkillItemV2_0001"
+  },
+  {
+   "id": "W241",
+   "unit": "U08",
+   "fn": "doping_liver_item_id",
+   "args": [
+    0
+   ],
+   "expect": 101,
+   "note": "DA_SkillItemV2_0007 RankDataMap AdditionalSkillItemDataAsset: 0101/0102/0103/0104"
+  },
+  {
+   "id": "W242",
+   "unit": "U08",
+   "fn": "doping_liver_item_id",
+   "args": [
+    1
+   ],
+   "expect": 102,
+   "note": "DA_SkillItemV2_0007 RankDataMap AdditionalSkillItemDataAsset: 0101/0102/0103/0104"
+  },
+  {
+   "id": "W243",
+   "unit": "U08",
+   "fn": "doping_liver_item_id",
+   "args": [
+    2
+   ],
+   "expect": 103,
+   "note": "DA_SkillItemV2_0007 RankDataMap AdditionalSkillItemDataAsset: 0101/0102/0103/0104"
+  },
+  {
+   "id": "W244",
+   "unit": "U08",
+   "fn": "doping_liver_item_id",
+   "args": [
+    3
+   ],
+   "expect": 104,
+   "note": "DA_SkillItemV2_0007 RankDataMap AdditionalSkillItemDataAsset: 0101/0102/0103/0104"
+  },
+  {
+   "id": "W245",
+   "unit": "U08",
+   "fn": "doping_liver_item_id",
+   "args": [
+    -2
+   ],
+   "expect": 101,
+   "note": "DA_SkillItemV2_0007 RankDataMap AdditionalSkillItemDataAsset: 0101/0102/0103/0104"
+  },
+  {
+   "id": "W246",
+   "unit": "U08",
+   "fn": "doping_liver_item_id",
+   "args": [
+    9
+   ],
+   "expect": 104,
+   "note": "DA_SkillItemV2_0007 RankDataMap AdditionalSkillItemDataAsset: 0101/0102/0103/0104"
+  },
+  {
+   "id": "W247",
+   "unit": "U08",
+   "fn": "doping_draw_count",
+   "args": [
+    0
+   ],
+   "expect": 0,
+   "note": "BP_SkillEffect_AddDrawCardByAlcoh_C: GetLastDrink().Drinks.Length>=1 -> copies count, else 0"
+  },
+  {
+   "id": "W248",
+   "unit": "U08",
+   "fn": "doping_draw_count",
+   "args": [
+    1
+   ],
+   "expect": 1,
+   "note": "BP_SkillEffect_AddDrawCardByAlcoh_C: GetLastDrink().Drinks.Length>=1 -> copies count, else 0"
+  },
+  {
+   "id": "W249",
+   "unit": "U08",
+   "fn": "doping_draw_count",
+   "args": [
+    2
+   ],
+   "expect": 2,
+   "note": "BP_SkillEffect_AddDrawCardByAlcoh_C: GetLastDrink().Drinks.Length>=1 -> copies count, else 0"
+  },
+  {
+   "id": "W250",
+   "unit": "U08",
+   "fn": "doping_draw_count",
+   "args": [
+    4
+   ],
+   "expect": 4,
+   "note": "BP_SkillEffect_AddDrawCardByAlcoh_C: GetLastDrink().Drinks.Length>=1 -> copies count, else 0"
+  },
+  {
+   "id": "W251",
+   "unit": "U08",
+   "fn": "doping_draw_count",
+   "args": [
+    -3
+   ],
+   "expect": 0,
+   "note": "BP_SkillEffect_AddDrawCardByAlcoh_C: GetLastDrink().Drinks.Length>=1 -> copies count, else 0"
+  },
+  {
+   "id": "W252",
+   "unit": "SKILL",
+   "fn": "confusion_success_percent",
+   "args": [
+    0
+   ],
+   "expect": 50,
+   "note": "DA_SkillItemV2_0005 RankDataMap rank 0 -> BP_SkillEffect_SelectGlassTwice_Fam_C RandomPercent (localized fail (50, 30, 10, 0)[r]%)"
+  },
+  {
+   "id": "W253",
+   "unit": "SKILL",
+   "fn": "confusion_success_percent",
+   "args": [
+    1
+   ],
+   "expect": 70,
+   "note": "DA_SkillItemV2_0005 RankDataMap rank 1 -> BP_SkillEffect_SelectGlassTwice_Fam_C RandomPercent (localized fail (50, 30, 10, 0)[r]%)"
+  },
+  {
+   "id": "W254",
+   "unit": "SKILL",
+   "fn": "confusion_success_percent",
+   "args": [
+    2
+   ],
+   "expect": 90,
+   "note": "DA_SkillItemV2_0005 RankDataMap rank 2 -> BP_SkillEffect_SelectGlassTwice_Fam_C RandomPercent (localized fail (50, 30, 10, 0)[r]%)"
+  },
+  {
+   "id": "W255",
+   "unit": "SKILL",
+   "fn": "confusion_success_percent",
+   "args": [
+    3
+   ],
+   "expect": 100,
+   "note": "DA_SkillItemV2_0005 RankDataMap rank 3 -> BP_SkillEffect_SelectGlassTwice_Fam_C RandomPercent (localized fail (50, 30, 10, 0)[r]%)"
+  },
+  {
+   "id": "W256",
+   "unit": "SKILL",
+   "fn": "breakthrough_check_count",
+   "args": [
+    0
+   ],
+   "expect": 0,
+   "note": "DA_SkillItemV2_0006 rank 0 AddDrawCard AdditionalSkillItemDataAssets array length of DA_SkillItemV2_0001 (localized 0/1/1/2 Checks)"
+  },
+  {
+   "id": "W257",
+   "unit": "SKILL",
+   "fn": "breakthrough_check_count",
+   "args": [
+    1
+   ],
+   "expect": 1,
+   "note": "DA_SkillItemV2_0006 rank 1 AddDrawCard AdditionalSkillItemDataAssets array length of DA_SkillItemV2_0001 (localized 0/1/1/2 Checks)"
+  },
+  {
+   "id": "W258",
+   "unit": "SKILL",
+   "fn": "breakthrough_check_count",
+   "args": [
+    2
+   ],
+   "expect": 1,
+   "note": "DA_SkillItemV2_0006 rank 2 AddDrawCard AdditionalSkillItemDataAssets array length of DA_SkillItemV2_0001 (localized 0/1/1/2 Checks)"
+  },
+  {
+   "id": "W259",
+   "unit": "SKILL",
+   "fn": "breakthrough_check_count",
+   "args": [
+    3
+   ],
+   "expect": 2,
+   "note": "DA_SkillItemV2_0006 rank 3 AddDrawCard AdditionalSkillItemDataAssets array length of DA_SkillItemV2_0001 (localized 0/1/1/2 Checks)"
+  },
+  {
+   "id": "W260",
+   "unit": "SKILL",
+   "fn": "breakthrough_chance_percent",
+   "args": [
+    0
+   ],
+   "expect": 0,
+   "note": "DA_SkillItemV2_0006 rank 0 AddDrawCard RandomPercent (rank0: no AddDrawCard; rank1 50; rank2/3 100)"
+  },
+  {
+   "id": "W261",
+   "unit": "SKILL",
+   "fn": "breakthrough_chance_percent",
+   "args": [
+    1
+   ],
+   "expect": 50,
+   "note": "DA_SkillItemV2_0006 rank 1 AddDrawCard RandomPercent (rank0: no AddDrawCard; rank1 50; rank2/3 100)"
+  },
+  {
+   "id": "W262",
+   "unit": "SKILL",
+   "fn": "breakthrough_chance_percent",
+   "args": [
+    2
+   ],
+   "expect": 100,
+   "note": "DA_SkillItemV2_0006 rank 2 AddDrawCard RandomPercent (rank0: no AddDrawCard; rank1 50; rank2/3 100)"
+  },
+  {
+   "id": "W263",
+   "unit": "SKILL",
+   "fn": "breakthrough_chance_percent",
+   "args": [
+    3
+   ],
+   "expect": 100,
+   "note": "DA_SkillItemV2_0006 rank 3 AddDrawCard RandomPercent (rank0: no AddDrawCard; rank1 50; rank2/3 100)"
+  },
+  {
+   "id": "W264",
+   "unit": "SKILL",
+   "fn": "cool_off_player_delta",
+   "args": [
+    0
+   ],
+   "expect": -8,
+   "note": "DA_SkillItemV2_0003 rank 0 BP_SkillEffect_AddAlcoholToPlayer_C Value (localized reduce intoxication 8/8/8/10)"
+  },
+  {
+   "id": "W265",
+   "unit": "SKILL",
+   "fn": "cool_off_player_delta",
+   "args": [
+    1
+   ],
+   "expect": -8,
+   "note": "DA_SkillItemV2_0003 rank 1 BP_SkillEffect_AddAlcoholToPlayer_C Value (localized reduce intoxication 8/8/8/10)"
+  },
+  {
+   "id": "W266",
+   "unit": "SKILL",
+   "fn": "cool_off_player_delta",
+   "args": [
+    2
+   ],
+   "expect": -8,
+   "note": "DA_SkillItemV2_0003 rank 2 BP_SkillEffect_AddAlcoholToPlayer_C Value (localized reduce intoxication 8/8/8/10)"
+  },
+  {
+   "id": "W267",
+   "unit": "SKILL",
+   "fn": "cool_off_player_delta",
+   "args": [
+    3
+   ],
+   "expect": -10,
+   "note": "DA_SkillItemV2_0003 rank 3 BP_SkillEffect_AddAlcoholToPlayer_C Value (localized reduce intoxication 8/8/8/10)"
+  },
+  {
+   "id": "W268",
+   "unit": "SKILL",
+   "fn": "cool_off_max_delta",
+   "args": [
+    0
+   ],
+   "expect": -3,
+   "note": "DA_SkillItemV2_0003 rank 0 BP_SkillEffect_AddAlcoholMax_C Value (localized reduce max 3/2/1/1)"
+  },
+  {
+   "id": "W269",
+   "unit": "SKILL",
+   "fn": "cool_off_max_delta",
+   "args": [
+    1
+   ],
+   "expect": -2,
+   "note": "DA_SkillItemV2_0003 rank 1 BP_SkillEffect_AddAlcoholMax_C Value (localized reduce max 3/2/1/1)"
+  },
+  {
+   "id": "W270",
+   "unit": "SKILL",
+   "fn": "cool_off_max_delta",
+   "args": [
+    2
+   ],
+   "expect": -1,
+   "note": "DA_SkillItemV2_0003 rank 2 BP_SkillEffect_AddAlcoholMax_C Value (localized reduce max 3/2/1/1)"
+  },
+  {
+   "id": "W271",
+   "unit": "SKILL",
+   "fn": "cool_off_max_delta",
+   "args": [
+    3
+   ],
+   "expect": -1,
+   "note": "DA_SkillItemV2_0003 rank 3 BP_SkillEffect_AddAlcoholMax_C Value (localized reduce max 3/2/1/1)"
+  },
+  {
+   "id": "W272",
+   "unit": "SKILL",
+   "fn": "check_bonus_chance_percent",
+   "args": [
+    0
+   ],
+   "expect": 0,
+   "note": "DA_SkillItemV2_0001 rank 0 BP_SkillEffect_SelectGlass_CheckGlassAlcohol_C RandomAdditionlalChance (rank0 no override ->0%; localized 30/60/90%)"
+  },
+  {
+   "id": "W273",
+   "unit": "SKILL",
+   "fn": "check_bonus_chance_percent",
+   "args": [
+    1
+   ],
+   "expect": 30,
+   "note": "DA_SkillItemV2_0001 rank 1 BP_SkillEffect_SelectGlass_CheckGlassAlcohol_C RandomAdditionlalChance (rank0 no override ->0%; localized 30/60/90%)"
+  },
+  {
+   "id": "W274",
+   "unit": "SKILL",
+   "fn": "check_bonus_chance_percent",
+   "args": [
+    2
+   ],
+   "expect": 60,
+   "note": "DA_SkillItemV2_0001 rank 2 BP_SkillEffect_SelectGlass_CheckGlassAlcohol_C RandomAdditionlalChance (rank0 no override ->0%; localized 30/60/90%)"
+  },
+  {
+   "id": "W275",
+   "unit": "SKILL",
+   "fn": "check_bonus_chance_percent",
+   "args": [
+    3
+   ],
+   "expect": 90,
+   "note": "DA_SkillItemV2_0001 rank 3 BP_SkillEffect_SelectGlass_CheckGlassAlcohol_C RandomAdditionlalChance (rank0 no override ->0%; localized 30/60/90%)"
+  },
+  {
+   "id": "W276",
+   "unit": "SKILL",
+   "fn": "percent_roll_success",
+   "args": [
+    10,
+    10
+   ],
+   "expect": true,
+   "note": "BP_SkillEffect_* @20 RandomIntegerInRange(1,100); @58 GreaterEqual_IntInt(RandomPercent=10, roll=10) -> True"
+  },
+  {
+   "id": "W277",
+   "unit": "SKILL",
+   "fn": "percent_roll_success",
+   "args": [
+    10,
+    11
+   ],
+   "expect": false,
+   "note": "BP_SkillEffect_* @20 RandomIntegerInRange(1,100); @58 GreaterEqual_IntInt(RandomPercent=10, roll=11) -> False"
+  },
+  {
+   "id": "W278",
+   "unit": "SKILL",
+   "fn": "percent_roll_success",
+   "args": [
+    0,
+    1
+   ],
+   "expect": false,
+   "note": "BP_SkillEffect_* @20 RandomIntegerInRange(1,100); @58 GreaterEqual_IntInt(RandomPercent=0, roll=1) -> False"
+  },
+  {
+   "id": "W279",
+   "unit": "SKILL",
+   "fn": "percent_roll_success",
+   "args": [
+    100,
+    100
+   ],
+   "expect": true,
+   "note": "BP_SkillEffect_* @20 RandomIntegerInRange(1,100); @58 GreaterEqual_IntInt(RandomPercent=100, roll=100) -> True"
+  },
+  {
+   "id": "W280",
+   "unit": "SKILL",
+   "fn": "percent_roll_success",
+   "args": [
+    50,
+    50
+   ],
+   "expect": true,
+   "note": "BP_SkillEffect_* @20 RandomIntegerInRange(1,100); @58 GreaterEqual_IntInt(RandomPercent=50, roll=50) -> True"
+  },
+  {
+   "id": "W281",
+   "unit": "SKILL",
+   "fn": "percent_roll_success",
+   "args": [
+    50,
+    51
+   ],
+   "expect": false,
+   "note": "BP_SkillEffect_* @20 RandomIntegerInRange(1,100); @58 GreaterEqual_IntInt(RandomPercent=50, roll=51) -> False"
+  },
+  {
+   "id": "W282",
+   "unit": "SKILL",
+   "fn": "percent_roll_success",
+   "args": [
+    1,
+    100
+   ],
+   "expect": false,
+   "note": "BP_SkillEffect_* @20 RandomIntegerInRange(1,100); @58 GreaterEqual_IntInt(RandomPercent=1, roll=100) -> False"
+  },
+  {
+   "id": "W283",
+   "unit": "SKILL",
+   "fn": "percent_roll_success",
+   "args": [
+    100,
+    1
+   ],
+   "expect": true,
+   "note": "BP_SkillEffect_* @20 RandomIntegerInRange(1,100); @58 GreaterEqual_IntInt(RandomPercent=100, roll=1) -> True"
+  },
+  {
+   "id": "W284",
+   "unit": "U02",
+   "fn": "fam_skill_percent_condition",
+   "args": [
+    60,
+    120,
+    50
+   ],
+   "expect": true,
+   "note": "0x144dcda50: cooked rule 0006: 60/120=50% passes"
+  },
+  {
+   "id": "W285",
+   "unit": "U02",
+   "fn": "fam_skill_percent_condition",
+   "args": [
+    59,
+    120,
+    50
+   ],
+   "expect": false,
+   "note": "0x144dcda50: 59/120 < 50% fails"
+  },
+  {
+   "id": "W286",
+   "unit": "U02",
+   "fn": "fam_skill_percent_condition",
+   "args": [
+    0,
+    0,
+    0
+   ],
+   "expect": true,
+   "note": "0x144dcda50: pct<=0 passes even with max=0"
+  },
+  {
+   "id": "W287",
+   "unit": "U02",
+   "fn": "fam_skill_percent_condition",
+   "args": [
+    0,
+    -5,
+    0
+   ],
+   "expect": true,
+   "note": "0x144dcda50: pct<=0 passes even with negative max"
+  },
+  {
+   "id": "W288",
+   "unit": "U02",
+   "fn": "fam_skill_percent_condition",
+   "args": [
+    10,
+    0,
+    50
+   ],
+   "expect": false,
+   "note": "0x144dcda50: max<=0 fails when pct>0"
+  },
+  {
+   "id": "W289",
+   "unit": "U02",
+   "fn": "fam_skill_percent_condition",
+   "args": [
+    10,
+    -1,
+    50
+   ],
+   "expect": false,
+   "note": "0x144dcda50: negative max fails when pct>0"
+  },
+  {
+   "id": "W290",
+   "unit": "U02",
+   "fn": "fam_skill_percent_condition",
+   "args": [
+    7,
+    14,
+    50
+   ],
+   "expect": true,
+   "note": "0x144dcda50: exact equality 7*100 >= 50*14"
+  },
+  {
+   "id": "W291",
+   "unit": "U02",
+   "fn": "fam_skill_percent_condition",
+   "args": [
+    6,
+    14,
+    50
+   ],
+   "expect": false,
+   "note": "0x144dcda50: one below equality fails"
+  },
+  {
+   "id": "W292",
+   "unit": "U02",
+   "fn": "fam_skill_percent_condition",
+   "args": [
+    0,
+    100,
+    1
+   ],
+   "expect": false,
+   "note": "0x144dcda50: cur=0 fails pct=1"
+  },
+  {
+   "id": "W293",
+   "unit": "U02",
+   "fn": "fam_skill_percent_condition",
+   "args": [
+    1,
+    100,
+    1
+   ],
+   "expect": true,
+   "note": "0x144dcda50: cur=1 equals pct=1 at max=100"
+  },
+  {
+   "id": "W294",
+   "unit": "U02",
+   "fn": "fam_skill_percent_condition",
+   "args": [
+    2147483647,
+    100,
+    50
+   ],
+   "expect": true,
+   "note": "0x144dcda50: INT_MAX*100 uses signed 64-bit, no 32-bit overflow"
+  },
+  {
+   "id": "W295",
+   "unit": "U02",
+   "fn": "fam_skill_percent_condition",
+   "args": [
+    100,
+    2147483647,
+    2147483647
+   ],
+   "expect": false,
+   "note": "0x144dcda50: large pct*max exceeds cur*100 in 64-bit"
+  },
+  {
+   "id": "W296",
+   "unit": "U02",
+   "fn": "fam_skill_percent_condition",
+   "args": [
+    2147483647,
+    100,
+    2147483647
+   ],
+   "expect": true,
+   "note": "0x144dcda50: INT_MAX*100 == INT_MAX*100 in 64-bit"
+  },
+  {
+   "id": "W297",
+   "unit": "U02",
+   "fn": "fam_skill_percent_condition",
+   "args": [
+    0,
+    0,
+    50
+   ],
+   "expect": false,
+   "note": "0x144dcda50: max=0 fails when pct>0 even if cur=0"
+  },
+  {
+   "id": "W298",
+   "unit": "U10",
+   "fn": "follows_bartender_alcohol",
+   "args": [
+    1,
+    0
+   ],
+   "expect": 1,
+   "note": "0x144deb320: no blessing: base 1 stays 1 (drink 0120 Alcohol=1)"
+  },
+  {
+   "id": "W299",
+   "unit": "U10",
+   "fn": "follows_bartender_alcohol",
+   "args": [
+    1,
+    1
+   ],
+   "expect": 2,
+   "note": "0x144deb320: one applied blessing doubles 1->2"
+  },
+  {
+   "id": "W300",
+   "unit": "U10",
+   "fn": "follows_bartender_alcohol",
+   "args": [
+    1,
+    2
+   ],
+   "expect": 4,
+   "note": "0x144deb320: two applied blessings 1->4"
+  },
+  {
+   "id": "W301",
+   "unit": "U10",
+   "fn": "follows_bartender_alcohol",
+   "args": [
+    1,
+    5
+   ],
+   "expect": 32,
+   "note": "0x144deb320: five applied blessings 1->32"
+  },
+  {
+   "id": "W302",
+   "unit": "U10",
+   "fn": "follows_bartender_alcohol",
+   "args": [
+    0,
+    3
+   ],
+   "expect": 0,
+   "note": "0x144deb320: zero base stays 0 under blessing shift"
+  },
+  {
+   "id": "W303",
+   "unit": "U10",
+   "fn": "follows_bartender_alcohol",
+   "args": [
+    7,
+    0
+   ],
+   "expect": 7,
+   "note": "0x144deb320: nonzero base without blessing"
+  },
+  {
+   "id": "W304",
+   "unit": "U10",
+   "fn": "follows_bartender_alcohol",
+   "args": [
+    7,
+    3
+   ],
+   "expect": 56,
+   "note": "0x144deb320: 7 << 3 = 56"
+  },
+  {
+   "id": "W305",
+   "unit": "U10",
+   "fn": "follows_bartender_alcohol",
+   "args": [
+    50,
+    2
+   ],
+   "expect": 99,
+   "note": "0x144deb320: 50*4=200 clamps high to 99"
+  },
+  {
+   "id": "W306",
+   "unit": "U10",
+   "fn": "follows_bartender_alcohol",
+   "args": [
+    -50,
+    2
+   ],
+   "expect": -99,
+   "note": "0x144deb320: -50*4=-200 clamps low to -99"
+  },
+  {
+   "id": "W307",
+   "unit": "U10",
+   "fn": "follows_bartender_alcohol",
+   "args": [
+    1,
+    -3
+   ],
+   "expect": 1,
+   "note": "0x144deb320: negative applied count clamps shift to 0"
+  },
+  {
+   "id": "W308",
+   "unit": "U10",
+   "fn": "follows_bartender_alcohol",
+   "args": [
+    10,
+    20
+   ],
+   "expect": 99,
+   "note": "0x144deb320: applied count clamps shift to 16, product clamps 99"
+  },
+  {
+   "id": "W309",
+   "unit": "U10",
+   "fn": "follows_bartender_alcohol",
+   "args": [
+    100,
+    0
+   ],
+   "expect": 99,
+   "note": "0x144deb320: base above 99 clamps to 99"
+  },
+  {
+   "id": "W310",
+   "unit": "U10",
+   "fn": "follows_bartender_alcohol",
+   "args": [
+    -100,
+    0
+   ],
+   "expect": -99,
+   "note": "0x144deb320: base below -99 clamps to -99"
+  },
+  {
+   "id": "W311",
+   "unit": "U10",
+   "fn": "follows_bartender_alcohol",
+   "args": [
+    -1,
+    6
+   ],
+   "expect": -64,
+   "note": "0x144deb320: -1 doubled 6 times = -64"
+  },
+  {
+   "id": "W312",
+   "unit": "U10",
+   "fn": "follows_bartender_alcohol",
+   "args": [
+    3,
+    4
+   ],
+   "expect": 48,
+   "note": "0x144deb320: 3 << 4 = 48"
+  },
+  {
+   "id": "W313",
+   "unit": "U10",
+   "fn": "follows_bartender_alcohol",
+   "args": [
+    2,
+    16
+   ],
+   "expect": 99,
+   "note": "0x144deb320: shift=16 boundary, 2<<16 clamps 99"
+  }
+ ]
+}

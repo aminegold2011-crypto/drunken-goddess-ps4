@@ -293,6 +293,13 @@ def detail_input_tests(output: str) -> str:
     return _clip(_last_line(output)) or "input tests OK"
 
 
+def detail_ui_recovery(output: str) -> str:
+    m = re.search(r"SELFTEST (\d+)/(\d+) checks passed", output)
+    if m:
+        return f"{m.group(1)}/{m.group(2)} checks passed"
+    return _clip(_last_line(output)) or "ui recovery OK"
+
+
 def detail_pak_parser(output: str) -> str:
     m = re.search(r"validation: ok=(\w+).*?local_headers=(\d+)/(\d+)", output)
     if m:
@@ -319,6 +326,21 @@ def detail_asset_pipeline_gate(output: str) -> str:
     if m:
         return f"{m.group(2)} subchecks, {m.group(3)} failed, {m.group(4)} skipped"
     return _clip(_last_line(output), 160) or "asset pipeline gate checked"
+
+
+def detail_bar_state_machine_validate(output: str) -> str:
+    m = re.search(
+        r"bar-state-machine validate: checks=(\d+) failures=(\d+) transitions=(\d+) "
+        r"vectors=(\d+)/(\d+) cites=(\d+) anchors=(\d+) scripts=(\S+) commands=(\S+)",
+        output,
+    )
+    if m:
+        return (
+            f"checks={m.group(1)} failures={m.group(2)} "
+            f"vectors={m.group(4)}/{m.group(5)} cites={m.group(6)} "
+            f"anchors={m.group(7)} scripts={m.group(8)} commands={m.group(9)}"
+        )
+    return _clip(_last_line(output), 160) or "bar state machine validated"
 
 
 def detail_powershell(script_count: Optional[int] = None) -> Callable[[str], str]:
@@ -600,6 +622,40 @@ def check_asset_pipeline_unittest(ctx: Context) -> CheckResult:
     )
 
 
+def check_release_split_unittest(ctx: Context) -> CheckResult:
+    return _cmd_check(
+        ctx,
+        ["tests/ps4/test_release_split.py", "-v"],
+        detail_fn=detail_unittest,
+        timeout=600,
+    )
+
+
+def check_bundle_reference_unittest(ctx: Context) -> CheckResult:
+    return _cmd_check(
+        ctx,
+        ["tests/ps4/test_bundle_reference.py", "-v"],
+        detail_fn=detail_unittest,
+        timeout=600,
+    )
+
+
+def check_bar_state_machine_validate(ctx: Context) -> CheckResult:
+    return _cmd_check(
+        ctx,
+        ["tools/gameplay/bar_state_machine/validate_bar_state_machine.py"],
+        detail_fn=detail_bar_state_machine_validate,
+    )
+
+
+def check_bar_state_machine_unittest(ctx: Context) -> CheckResult:
+    return _cmd_check(
+        ctx,
+        ["tests/gameplay/test_bar_state_machine.py", "-v"],
+        detail_fn=detail_unittest,
+    )
+
+
 def check_dgpack_fixture(ctx: Context) -> CheckResult:
     return _cmd_check(
         ctx,
@@ -671,11 +727,113 @@ def check_input_manifest_unittest(ctx: Context) -> CheckResult:
     )
 
 
+def check_parity_trace_unittest(ctx: Context) -> CheckResult:
+    return _cmd_check(
+        ctx,
+        ["tests/parity/test_trace_contract.py", "-v"],
+        detail_fn=detail_unittest,
+    )
+
+
 def check_device_selftest(ctx: Context) -> CheckResult:
     return _cmd_check(
         ctx,
         ["scripts/ps4/device/selftest.py"],
         detail_fn=detail_device_selftest,
+        timeout=300,
+    )
+
+
+def detail_parity_gate(output: str) -> str:
+    status = "FAIL"
+    entries = None
+    coverage = None
+    for line in output.splitlines():
+        stripped = line.strip()
+        if stripped.startswith("PARITY GATE "):
+            status = stripped[len("PARITY GATE ") :].strip() or "FAIL"
+        elif stripped.startswith("entries: "):
+            entries = stripped[len("entries: ") :]
+        elif stripped.startswith("coverage_ok="):
+            coverage = stripped
+    if status == "PASS" and entries:
+        detail = f"PASS {_clip(entries)}"
+        if coverage and "coverage_ok=True" in coverage:
+            detail += ", coverage_ok=True"
+        return detail
+    return _clip(_last_line(output)) or f"parity gate {status}"
+
+
+def check_parity_harness_tests(ctx: Context) -> CheckResult:
+    return _cmd_check(
+        ctx,
+        [
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests/parity",
+            "-p",
+            "test_*.py",
+            "-v",
+        ],
+        detail_fn=detail_unittest,
+        timeout=600,
+    )
+
+
+def check_parity_gate(ctx: Context) -> CheckResult:
+    return _cmd_check(
+        ctx,
+        [
+            "tools/parity/run_parity.py",
+            "gate",
+            "--manifest",
+            "tools/parity/goldens/manifest.json",
+        ],
+        detail_fn=detail_parity_gate,
+        timeout=300,
+    )
+
+
+def detail_placeholder_gate(output: str) -> str:
+    current = re.search(
+        r"(?m)^\s*current:\s+(\d+) findings across (\d+) files", output
+    )
+    new_count = re.search(r"(?m)^\s*new:\s+(\d+)", output)
+    stale_count = re.search(r"(?m)^\s*stale:\s+(\d+)", output)
+    parts: List[str] = []
+    if current:
+        parts.append(f"{current.group(1)} baselined findings")
+    if new_count:
+        parts.append(f"{new_count.group(1)} new")
+    if stale_count:
+        parts.append(f"{stale_count.group(1)} stale")
+    if "config:   matched" in output:
+        parts.append("config matched")
+    return ", ".join(parts) or _clip(_last_line(output)) or "gate passed"
+
+
+def check_placeholder_scan_tests(ctx: Context) -> CheckResult:
+    return _cmd_check(
+        ctx,
+        ["tools/qa/test_placeholder_scan.py"],
+        detail_fn=detail_unittest,
+        timeout=300,
+    )
+
+
+def check_placeholder_gate(ctx: Context) -> CheckResult:
+    return _cmd_check(
+        ctx,
+        [
+            "tools/qa/placeholder_scan.py",
+            "--gate",
+            "--strict-stale",
+            "--baseline",
+            "analysis/placeholder_scan.json",
+        ],
+        detail_fn=detail_placeholder_gate,
         timeout=300,
     )
 
@@ -1220,6 +1378,15 @@ def check_cpp_input(ctx: Context) -> CheckResult:
     )
 
 
+def check_ui_recovery(ctx: Context) -> CheckResult:
+    return _cmd_check(
+        ctx,
+        ["tools/ui/validate_ui_recovery.py"],
+        detail_fn=detail_ui_recovery,
+        timeout=300,
+    )
+
+
 # ---------------------------------------------------------------------------
 # Registry / CLI
 # ---------------------------------------------------------------------------
@@ -1237,8 +1404,12 @@ def build_checks() -> List[Check]:
         # Python checkers / self-tests
         Check("asset-pipeline-gate", "python", "tools/assets/check_asset_pipeline.py metadata + determinism + reader gate", check_asset_pipeline_gate),
         Check("asset-pipeline-unittest", "python", "tests/assets/test_check_asset_pipeline.py gate metadata checks", check_asset_pipeline_unittest),
+        Check("bar-state-machine-validate", "python", "tools/gameplay/bar_state_machine/validate_bar_state_machine.py recovered JSON + 46 trace vectors", check_bar_state_machine_validate),
+        Check("bar-state-machine-unittest", "python", "tests/gameplay/test_bar_state_machine.py deterministic simulator trace tests", check_bar_state_machine_unittest),
         Check("build-manifest-unittest", "python", "tests/assets/test_build_manifest.py synthetic builder tests", check_build_manifest_unittest),
         Check("build-game-bundle-unittest", "python", "tests/assets/test_build_game_bundle.py orchestrator tests", check_build_game_bundle_unittest),
+        Check("release-split-unittest", "python", "tests/ps4/test_release_split.py <2 GiB split/verify/join tests", check_release_split_unittest),
+        Check("bundle-reference-unittest", "python", "tests/ps4/test_bundle_reference.py reference + extra staging + reproduce tests", check_bundle_reference_unittest),
         Check("dgpack-unittest", "python", "tools/assets/test_dgpack.py unit + fixture tests", check_dgpack_unittest),
         Check("dgpack-fixture-check", "python", "tools/assets/make_fixture.py --check", check_dgpack_fixture),
         Check("dgpack-verify-fixture", "python", "tools/assets/dgpack.py verify committed sample", check_dgpack_verify),
@@ -1251,7 +1422,13 @@ def build_checks() -> List[Check]:
         Check("iostore-utoc-selftest", "python", "tools/iostore/utoc_parser.py selftest (BLAKE3)", check_iostore_utoc_selftest),
         Check("decompress-probe-selftest", "python", "tools/ue5/decompress_probe.py self-test", check_decompress_probe_selftest),
         Check("input-manifest-unittest", "python", "tools/input/test_extract_manifest.py unittest", check_input_manifest_unittest),
+        Check("ui-recovery-validate", "python", "tools/ui/validate_ui_recovery.py schema + coverage + determinism gate", check_ui_recovery),
+        Check("parity-trace-unittest", "python", "tests/parity/test_trace_contract.py contract/samples/schema tests", check_parity_trace_unittest),
         Check("device-helper-selftest", "python", "scripts/ps4/device/selftest.py loopback integration", check_device_selftest),
+        Check("parity-harness-tests", "python", "tests/parity p14 schema/diff/golden/runner unit tests", check_parity_harness_tests),
+        Check("parity-gate", "python", "tools/parity/run_parity.py gate synthetic seed corpus + manifest", check_parity_gate),
+        Check("placeholder-scan-tests", "python", "tools/qa/test_placeholder_scan.py rule/allowlist/gate tests", check_placeholder_scan_tests),
+        Check("placeholder-gate", "python", "tools/qa/placeholder_scan.py --gate --strict-stale against analysis/placeholder_scan.json", check_placeholder_gate),
         # Original-cache-dependent verifiers
         Check("steaminput-manifest-check", "original", "extract_steaminput_manifest.py --check (needs originals)", check_steaminput_manifest),
         Check("iostore-package-index-verify", "original", "verify_package_index.py against source TOCs (needs originals)", check_iostore_verify_package_index),

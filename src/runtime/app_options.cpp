@@ -121,8 +121,12 @@ std::string app_usage_text(const std::string& program_name) {
      << "simulation / artifacts:\n"
      << "  --ticks <n>                fixed ticks to run (default 120; alias --frames)\n"
      << "  --fixed-dt <seconds>       fixed timestep in (0, 1] (default 1/60)\n"
-     << "  --script <file>            input script (idle/keys/hold/press lines)\n"
+     << "  --script <file>            input script (idle/keys/hold/press/pad/stick/trigger)\n"
      << "  --trace <file>             write deterministic trace text (dg_runtime_trace_v1)\n"
+     << "  --jsonl-trace <file>       write parity JSONL trace (dg-parity-trace-v1)\n"
+     << "  --scenario <id>            parity trace scenario label (default adhoc)\n"
+     << "  --seed <u64>               parity RNG probe seed (default 0)\n"
+     << "  --rng-probe <n>            emit n seeded probe RNG draws (plumbing test only)\n"
      << "  --golden <file>            write canonical golden key=value manifest\n"
      << "  --verify-golden <file>     verify the run against a golden manifest (exit 3 on mismatch)\n"
      << "  --framebuffer <file>       save final framebuffer (.ppm/.png; software backend only)\n"
@@ -133,8 +137,14 @@ std::string app_usage_text(const std::string& program_name) {
      << "  --manifest <name>          manifest file name under --assets (default manifest.json)\n"
      << "  --strict-assets            boot assets must exist in AssetRegistry (no synthetic fallback)\n"
      << "  --asset-probe <id>         load one AssetRegistry entry and report size/sha256\n"
-     << "  --save-dir <dir>           persist boot/save state on disk via PersistenceService\n"
-     << "  --cache-dir <dir>          cache root override for --save-dir\n"
+     << "  --save-dir <dir>           BCS save root on disk (SystemData.sav; recovered p12/p73)\n"
+     << "  --config-dir <dir>         directory holding GameUserSettings.ini (recovered BCS settings)\n"
+     << "  --local-app-data <dir>     recovered host LOCALAPPDATA root for BCS save/INI paths\n"
+     << "  --cache-dir <dir>          legacy option accepted with --save-dir (unused by BCS store)\n"
+     << "  --audio-manifest <file>    audio cue manifest (default <data-root>/data/audio/audio_cue_manifest.json)\n"
+     << "  --audio-assets <dir>       converted PCM root (<asset_id>.wav); missing assets stay silent\n"
+     << "  --record-replay <file>     record raw input frames to a DGRP v1 replay (.dgrp binary / .json)\n"
+     << "  --replay <file>            replay a DGRP v1 replay with recovered input timing and verify\n"
      << "  --video-manifest <file>    validate an r21 prepared movies manifest via VideoService\n"
      << "  --video-root <dir>         /app0 payload root for --video-manifest\n"
      << "  --skip-boot-flow           seed in-memory save as already booted + language saved\n"
@@ -153,6 +163,7 @@ std::string app_usage_text(const std::string& program_name) {
      << "  --log-file <file>          append log records to a file\n"
      << "  --telemetry-file <file>    telemetry log path (default platform log dir)\n"
      << "  --no-telemetry             disable AppTelemetry (no fatal handler/log)\n"
+     << "  --perf                     emit PERF_* frame/memory harness records (requires telemetry)\n"
      << "  -v, --verbose              verbose logging + telemetry echo to stderr\n"
      << "  -q, --quiet                only error logs\n"
      << "  --self-test                run core + runtime app smoke checks and exit\n"
@@ -160,7 +171,8 @@ std::string app_usage_text(const std::string& program_name) {
      << "  -V, --version              show version/build banner\n"
      << "\n"
      << "exit codes: 0 ok, 1 runtime error, 2 usage error, 3 golden mismatch,\n"
-     << "            4 replay golden verification failed, 5 self-test failed.\n";
+     << "            4 replay golden verification failed, 5 self-test failed,\n"
+     << "            6 replay verification failed.\n";
   return os.str();
 }
 
@@ -268,6 +280,36 @@ AppParseResult parse_app_options(const std::vector<std::string>& args) {
       if (!take_value(opt.script_path)) return result;
     } else if (arg == "--trace") {
       if (!take_value(opt.trace_path)) return result;
+    } else if (arg == "--jsonl-trace") {
+      if (!take_value(opt.jsonl_trace_path)) return result;
+    } else if (arg == "--scenario") {
+      if (!take_value(opt.scenario)) return result;
+      if (opt.scenario.empty() || opt.scenario.size() > 64) {
+        return fail("--scenario must be 1..64 characters");
+      }
+      for (char c : opt.scenario) {
+        const bool valid = (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') ||
+                           (c >= '0' && c <= '9') || c == '_' || c == '-' || c == '.';
+        if (!valid) {
+          return fail("--scenario may only contain [A-Za-z0-9._-]");
+        }
+      }
+    } else if (arg == "--seed") {
+      std::string value;
+      if (!take_value(value)) return result;
+      std::uint64_t parsed = 0;
+      if (!parse_u64(value, parsed)) {
+        return fail("invalid --seed value '" + value + "' (expected unsigned 64-bit integer)");
+      }
+      opt.seed = parsed;
+    } else if (arg == "--rng-probe") {
+      std::string value;
+      if (!take_value(value)) return result;
+      std::uint64_t parsed = 0;
+      if (!parse_u64(value, parsed) || parsed > 100000ull) {
+        return fail("invalid --rng-probe value '" + value + "' (expected 0..100000)");
+      }
+      opt.rng_probe = parsed;
     } else if (arg == "--golden") {
       if (!take_value(opt.golden_path)) return result;
     } else if (arg == "--verify-golden") {
@@ -287,6 +329,18 @@ AppParseResult parse_app_options(const std::vector<std::string>& args) {
       if (!take_value(opt.save_dir)) return result;
     } else if (arg == "--cache-dir") {
       if (!take_value(opt.cache_dir)) return result;
+    } else if (arg == "--config-dir") {
+      if (!take_value(opt.config_dir)) return result;
+    } else if (arg == "--local-app-data") {
+      if (!take_value(opt.local_app_data)) return result;
+    } else if (arg == "--audio-manifest") {
+      if (!take_value(opt.audio_manifest)) return result;
+    } else if (arg == "--audio-assets") {
+      if (!take_value(opt.audio_assets)) return result;
+    } else if (arg == "--record-replay") {
+      if (!take_value(opt.record_replay_path)) return result;
+    } else if (arg == "--replay") {
+      if (!take_value(opt.replay_path)) return result;
     } else if (arg == "--video-manifest") {
       if (!take_value(opt.video_manifest)) return result;
     } else if (arg == "--video-root") {
@@ -348,6 +402,9 @@ AppParseResult parse_app_options(const std::vector<std::string>& args) {
       opt.telemetry_enabled = false;
     } else if (arg == "--telemetry-file") {
       if (!take_value(opt.telemetry_file)) return result;
+    } else if (arg == "--perf") {
+      if (reject_inline()) return result;
+      opt.perf_enabled = true;
     } else if (arg == "-v" || arg == "--verbose") {
       if (reject_inline()) return result;
       opt.verbose = true;
@@ -367,14 +424,30 @@ AppParseResult parse_app_options(const std::vector<std::string>& args) {
   }
 
   // Cross-option validation.
-  if (opt.skip_boot_flow && !opt.save_dir.empty()) {
-    return fail("--skip-boot-flow seeds an in-memory save and cannot be combined with --save-dir");
+  if (opt.skip_boot_flow &&
+      (!opt.save_dir.empty() || !opt.local_app_data.empty())) {
+    return fail("--skip-boot-flow seeds an in-memory save and cannot be combined with --save-dir or --local-app-data");
+  }
+  if (!opt.record_replay_path.empty() && !opt.replay_path.empty()) {
+    return fail("--record-replay and --replay cannot be combined");
+  }
+  if (!opt.replay_path.empty() && !opt.script_path.empty()) {
+    return fail("--replay supplies recorded input and cannot be combined with --script");
+  }
+  if (!opt.record_replay_path.empty() && trim_copy(opt.record_replay_path).empty()) {
+    return fail("--record-replay path must not be empty");
+  }
+  if (!opt.replay_path.empty() && trim_copy(opt.replay_path).empty()) {
+    return fail("--replay path must not be empty");
   }
   if (!opt.framebuffer_path.empty() && opt.backend != AppBackend::Software) {
     return fail("--framebuffer requires --backend software");
   }
   if (opt.action == AppAction::VerifyReplayGolden && !opt.trace_path.empty()) {
     return fail("--verify-replay-golden cannot be combined with --trace");
+  }
+  if (opt.action == AppAction::VerifyReplayGolden && !opt.jsonl_trace_path.empty()) {
+    return fail("--verify-replay-golden cannot be combined with --jsonl-trace");
   }
   if (!opt.asset_probe.empty() && opt.assets_dir.empty()) {
     return fail("--asset-probe requires --assets");

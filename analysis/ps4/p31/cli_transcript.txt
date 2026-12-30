@@ -1,0 +1,131 @@
+p31 blocked-attempt CLI transcript (agent-7, 2026-12-30 UTC)
+Repo base: origin/main 1a767a9, branch agent-7/p31
+Run dir (outside git): C:\dgps4-cache\device-evidence\run-p31-20261230
+--------------------------------------------------------------------------------
+
+[1] Host device harness selftest
+$ python scripts/ps4/device/selftest.py
+... (last lines)
+PASS static:ascii_and_syntax
+PASS static:no_secret_literals
+SELFTEST 90/90 checks passed
+exit=0
+
+[2] Reachability tool unit tests
+$ python -m unittest tools.ps4.test_p31_console_reachability -v
+test_derive_cidrs_skips_host_routes_specials_and_wide_networks ... ok
+test_invalid_port_returns_usage_error ... ok
+test_scan_closed_localhost_port_reports_no_endpoint ... ok
+test_scan_finds_listening_localhost_port ... ok
+Ran 4 tests in 0.331s
+OK
+exit=0
+
+[3] Console reachability scan (recorded in run dir)
+$ python tools/ps4/p31_console_reachability.py --out C:\dgps4-cache\p31\console_scan.json --json
+{
+  "schema": "dgps4.p31_console_reachability.v1",
+  "started_at": "2026-12-30T13:41:22Z",
+  "finished_at": "2026-12-30T13:41:45Z",
+  "duration_s": 23.49,
+  "cidrs": ["10.1.0.0/20", "172.20.0.0/20"],
+  "ports": [2121, 9090, 3232, 744],
+  "local_ips": ["10.1.0.34", "100.85.213.44", "172.20.0.1"],
+  "skipped_interfaces": ["100.85.213.44/32 (host route)"],
+  "hosts_scanned": 8186,
+  "connect_attempts": 32744,
+  "timeout_s": 0.35,
+  "concurrency": 512,
+  "method": "TCP connect-only; no bytes sent; no authentication attempted",
+  "open_endpoints": [],
+  "console_reachable": false
+}
+exit=0
+
+Repeat with final committed tool:
+$ python tools/ps4/p31_console_reachability.py --out C:\dgps4-cache\p31\console_scan_v2.json
+SCAN cidrs=10.1.0.0/20,172.20.0.0/20 ports=2121,9090,3232,744 hosts=8186 attempts=32744 open=0 duration=23.86s
+exit=0
+(fields cidrs/ports/hosts_scanned/connect_attempts/open_endpoints/console_reachable/skipped_interfaces/local_ips identical to first scan)
+
+[4] Run dir init + dry-run console plan (no socket opened)
+$ python scripts/ps4/device/device_run.py init-run C:\dgps4-cache\device-evidence\run-p31-20261230 --run-id p31-20261230 --full-startup --json
+exit=0 (run_record.json + checklist.md + empty logs/ captures/ created)
+$ python scripts/ps4/device/device_run.py plan '<CONSOLE_IP>' --run-id p31-20261230 \
+    --pkg C:\dgps4-cache\p31\artifacts\ps4-runtime-52607217864-1\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg \
+    --elf C:\dgps4-cache\p31\artifacts\ps4-runtime-52607217864-1\drunken_goddess.elf \
+    --full-startup --out C:\dgps4-cache\device-evidence\run-p31-20261230\console_plan.json --json
+exit=0; dry_run=true, network_attempted=false
+pkg: 6619136 bytes sha256=0446fb1afe7c90780eea779f462004971e9dac8882f7ebabe8c9de27cfa2ec0a magic_ok=true
+elf: 4033008 bytes sha256=9dcf76946daee925efc0b4ef94ecacc87b617d42ab53e34970b0d19351774bfa magic_ok=true
+
+[5] Evidence manifest create + verify
+$ python scripts/ps4/device/evidence_manifest.py C:\dgps4-cache\device-evidence\run-p31-20261230 \
+    --run-id p31-20261230 --note "p31 2026-12-30 blocked attempt: no console reachable; console_reachability/plan/host_attempts_summary only; no on-console logs or captures"
+MANIFEST C:\dgps4-cache\device-evidence\run-p31-20261230\evidence_manifest.json files=3 total_bytes=23845 sha256=8dc8e561a61d7d87c1ccfa9709f1d0fcc7f388d08e2c8cc8929d9af535b10776
+exit=0
+$ python scripts/ps4/device/evidence_manifest.py C:\dgps4-cache\device-evidence\run-p31-20261230 --verify --json
+{
+  "schema": "dgps4.evidence.v1",
+  "manifest": "C:\\dgps4-cache\\device-evidence\\run-p31-20261230\\evidence_manifest.json",
+  "ok": true,
+  "checked": 3,
+  "missing": [],
+  "mismatched": [],
+  "extra": [],
+  "errors": []
+}
+exit=0
+
+[6] Evaluator (writes run_record.json)
+$ python scripts/ps4/device/device_run.py evaluate C:\dgps4-cache\device-evidence\run-p31-20261230 --full-startup --strict-frames --require-manifest --json
+exit=3
+overall=pending summary={pass:0, fail:0, pending:10, total:10} manifest=ok checked=3 sha256=8dc8e561a61d7d87c1ccfa9709f1d0fcc7f388d08e2c8cc8929d9af535b10776
+$ python scripts/ps4/device/device_run.py evaluate C:\dgps4-cache\device-evidence\run-p31-20261230 --full-startup --strict-frames --require-manifest --no-write
+EVALUATE C:\dgps4-cache\device-evidence\run-p31-20261230 run_id=p31-20261230 overall=PENDING pass=0 fail=0 pending=10 manifest=ok
+  boot               PENDING no telemetry.log or klog.log evidence yet
+  gnm_firstlight     PENDING no first-light log marker or capture yet (PSBC shaders + on-console run pending)
+  ui_2d              PENDING no UI 2D device evidence yet (harness wiring pending)
+  audio              PENDING no audio telemetry keys yet (device audio harness pending)
+  video              PENDING no video device evidence yet (on-device decoder/VideoOut check pending)
+  pad                PENDING no DS4 mapping evidence yet (input wiring/on-console check pending)
+  saves              PENDING no save/load evidence yet (PS4 save path check pending)
+  telemetry_fatal    PENDING no telemetry.log or klog.log evidence yet
+  console_commands   PENDING no on-console CLI evidence yet (console run pending)
+  cleanup            PENDING no cleanup record yet (run not executed on hardware)
+exit=3
+
+[7] Signoff --strict
+$ python scripts/ps4/device/device_run.py signoff C:\dgps4-cache\device-evidence\run-p31-20261230 --out C:\dgps4-cache\device-evidence\run-p31-20261230\signoff.md --strict
+SIGNOFF C:\dgps4-cache\device-evidence\run-p31-20261230\signoff.md overall=PENDING
+exit=3
+(signoff.md: overall PENDING, pass=0 fail=0 pending=10 total=10, Evidence manifest OK checked=3 sha256=8dc8e561...)
+
+[8] Manifest re-verify after evaluate/signoff rewrites
+$ python scripts/ps4/device/evidence_manifest.py C:\dgps4-cache\device-evidence\run-p31-20261230 --verify --json
+ok=true checked=3 missing=[] mismatched=[] extra=[]
+exit=0
+
+[9] fpPS4 host-only attempts (logs kept outside run dir in C:\dgps4-cache\device-evidence\p31-emulator\)
+$ python C:\dgps4-cache\p31\run_attempt.py <exe> <cwd> <timeout> <outbase> <args...>
+runtime_v001    (-f apps/runtime, no -e)     exit=0           0.03s stdout=671  sha256=12de5ec1... stderr=0
+runtime_v001b   (-e apps/runtime/eboot.bin)  exit=3762704451  0.09s stdout=3486 sha256=2de57971... stderr=2133 sha256=16f63192...
+runtime_retry1  (-e apps/runtime/eboot.bin)  exit=3762704451  0.03s stdout=3213 sha256=8772eaea... stderr=0
+runtime_retry2  (-e apps/runtime/eboot.bin)  exit=3762704451  0.03s stdout=3486 sha256=2de57971... stderr=1872 sha256=9485ce67...
+firstlight_v001 (-e apps/firstlight/eboot.bin) exit=3762704451 0.03s stdout=2574 sha256=40562ced... stderr=0
+ui2d_v001       (-e apps/ui2d/eboot.bin)    exit=3221225477  0.30s stdout=2905 sha256=17a9fbc7... stderr=83 sha256=38ab505a...
+video_smoke_v001(-e apps/video_smoke/eboot.bin) exit=3221225477 0.07s stdout=2919 sha256=9040aac4... stderr=83 sha256=38ab505a...
+pkg_direct      (-e .../IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg) exit=217 0.02s stdout=243 sha256=95d7d1f4... stderr=126 sha256=c188a7a8...
+exit codes: 3762704451=0xE0465043 (fpPS4 FPC_EXCEPTION_CODE, rtl/seh64.pas L409); 3221225477=0xC0000005; 217=0xD9
+runtime_v001b app stderr highlights: MILESTONE process_start/platform_ready/package_ready/title_ready, renderer backend=software 1280x720,
+  Pa_GetErrorText:paDeviceUnavailable, /temp0 + /data mkdir EACCES 0x8002000D, /app0/assets/manifest.json missing, 'interactive ready';
+  then exit 0xE0465043. No RESULT markers, no frames. host_only=true, hardware_evidence=false.
+
+[10] Run dir file hashes (after evaluate/signoff)
+evidence_manifest.json   8dc8e561a61d7d87c1ccfa9709f1d0fcc7f388d08e2c8cc8929d9af535b10776
+run_record.json          175af4c3a8a57d250d743d919647e23c633caa3d8f6e10201123a37cf0e295c1
+signoff.md               0f6e480c92887e447559537cbf8bbba2db76df69c7efd874c4f1afd9e8ae643b
+checklist.md             9b70a94de6fe39a150d6db6641d2cc59fe8cba62714e97672f4e1fab1083ab47
+console_plan.json        06c1f4f961716bfbc766d08b184864d77e08d80dd50582a386c51d7c090ed202
+console_reachability.json 9a46eaae7473620b324db9cfa39fa09020ab0b87d909b6bf1d4b64cdc8eda4e2
+host_attempts_summary.json 8d3168ce9c64da18ad3f76407bc653636a2defe58fd52dd6da79317dff1ca8c6

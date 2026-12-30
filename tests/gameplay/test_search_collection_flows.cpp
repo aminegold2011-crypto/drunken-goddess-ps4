@@ -144,19 +144,28 @@ DG_TEST(stool_branch_order_and_missing_asset) {
     DG_CHECK_EQ(count_event(out.events, EventType::EventScriptTriggered), 1);
     DG_CHECK(events_have_known_rules(out.events));
 
-    // Branch 1 wins even when the silver-L1 branch would also match.
+    // DemoBuild() is a constant false in the shipped exe, so the historical
+    // Event060DemoGoldMissing branch is unreachable even when demo_build is set:
+    // gold+silver at level 1 falls through to the silver-L1 event.
     state = active_state(catalog);
     state.demo_build = true;
     state.game_level = 1;
     state.owned_key_items = {"KEY_GOLD", "KEY_SILVER"};
     out = resolve_stool_flow(catalog, state);
-    DG_CHECK(out.branch == StoolBranch::Event060DemoGoldMissing);
-    DG_CHECK(out.missing_asset);
-    DG_CHECK_EQ(out.event_script, "CS_EVENT_060_00");
-    DG_CHECK(out.script_ref == ScriptRef::CS_EVENT_060_00);
-    DG_CHECK_EQ(count_event(out.events, EventType::EventScriptMissing), 1);
-    DG_CHECK_EQ(count_event(out.events, EventType::EventScriptTriggered), 0);
-    DG_CHECK(events_have_known_rules(out.events));
+    DG_CHECK(out.branch == StoolBranch::Event040SilverLevel1);
+    DG_CHECK(!out.missing_asset);
+    DG_CHECK_EQ(out.event_script, "CS_EVENT_040_00");
+    DG_CHECK(out.script_ref == ScriptRef::CS_EVENT_040_00);
+    DG_CHECK_EQ(count_event(out.events, EventType::EventScriptMissing), 0);
+    DG_CHECK_EQ(count_event(out.events, EventType::EventScriptTriggered), 1);
+
+    // DemoBuild + gold only at level 1 is also normal fam talk (dead branch).
+    state.owned_key_items = {"KEY_GOLD"};
+    out = resolve_stool_flow(catalog, state);
+    DG_CHECK(out.branch == StoolBranch::FamTalkNormal);
+    DG_CHECK(!out.missing_asset);
+    DG_CHECK(out.event_script.empty());
+    DG_CHECK_EQ(count_event(out.events, EventType::EventScriptMissing), 0);
 
     // Demo build without gold falls through to silver-L1.
     state.owned_key_items = {"KEY_SILVER"};

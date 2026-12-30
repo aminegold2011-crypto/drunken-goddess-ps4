@@ -1,0 +1,462 @@
+{
+  "schema": "dgps4.boot_harness_scenarios/1",
+  "scenarios": [
+    {
+      "name": "first_run",
+      "description": "Fresh profile (no save): first-run 15-language selection (ja) -> notice skipped at the min-input gate -> JP logo skipped -> Title in ja -> Settings (Text Speed Normal -> Fast, Apply YES, settings save) -> Title -> Quit Game. Memory boot save store; real r28 settings store.",
+      "seed": {
+        "has_played_boot_flow": false,
+        "has_saved_language": false,
+        "language_code": "",
+        "has_game_save": false
+      },
+      "options": {
+        "skip_splash": false,
+        "replay_boot_flow": false,
+        "memory_save": true,
+        "system_language": "",
+        "no_language_select": false
+      },
+      "steps": [
+        {
+          "wait": "language_select",
+          "note": "fresh profile: NeedsFirstLanguageSelect opens WB_LanguageSelect"
+        },
+        {
+          "wait": "language_select",
+          "wait_focus": "Root/Content/LanguageSizeBox/LanguageButtonBox/Lang_0/Overlay_Root/NavButton",
+          "keys": [
+            "Right",
+            "Enter",
+            "Down",
+            "Down",
+            "Down",
+            "Down",
+            "Enter"
+          ],
+          "note": "Right to Lang_1 (ja), Confirm highlights, 4x Down to DecideButton, Confirm applies ja"
+        },
+        {
+          "wait": "boot_notice",
+          "min_ticks": 30,
+          "keys": [
+            "Enter"
+          ],
+          "note": "Confirm at the 0.5 s (30 tick) min-input gate skips the WB_Boot notice"
+        },
+        {
+          "wait": "boot_logo",
+          "min_ticks": 30,
+          "keys": [
+            "Enter"
+          ],
+          "note": "Confirm at the 0.5 s gate skips the JA logo movie T_PRERENDER_OP_JP"
+        },
+        {
+          "wait": "title",
+          "wait_focus": "Root/VerticalBox_0/Button_NewGame/NavButton",
+          "note": "Title in ja; Continue disabled without a game save"
+        },
+        {
+          "wait": "title",
+          "wait_focus": "Root/VerticalBox_0/Button_NewGame/NavButton",
+          "keys": [
+            "Down"
+          ],
+          "note": "New Game -> Settings (Continue is not in the enabled list)"
+        },
+        {
+          "wait": "title",
+          "wait_focus": "Root/VerticalBox_0/Button_Setting/NavButton",
+          "keys": [
+            "Enter"
+          ],
+          "note": "open Settings from Title (push)"
+        },
+        {
+          "wait": "settings",
+          "wait_focus": "SettingsRoot/MainContent/TabGeneralButton",
+          "note": "Settings opens on the General tab with focus on TabGeneralButton"
+        },
+        {
+          "wait": "settings",
+          "wait_focus": "SettingsRoot/MainContent/TabGeneralButton",
+          "keys": [
+            "Down",
+            "Right",
+            "Enter"
+          ],
+          "note": "General: Down to Text Speed Prev, Right to Next, Enter steps Normal -> Fast in the draft"
+        },
+        {
+          "wait": "settings",
+          "min_ticks": 4,
+          "keys": [
+            "Down",
+            "Down",
+            "Down",
+            "Down",
+            "Down",
+            "Down",
+            "Down",
+            "Down",
+            "Down",
+            "Down",
+            "Right",
+            "Enter"
+          ],
+          "note": "10x Down reaches Default, Right -> Confirm, Enter opens 'Apply settings?' (default NO)"
+        },
+        {
+          "wait": "settings",
+          "wait_focus": "SettingsRoot/ConfirmOverlay/ConfirmNoButton",
+          "keys": [
+            "Left",
+            "Enter"
+          ],
+          "note": "Left -> YES, Enter applies: outcome ok, settings save written"
+        },
+        {
+          "wait": "settings",
+          "wait_focus": "SettingsRoot/MainContent/ConfirmButton",
+          "keys": [
+            "Backspace"
+          ],
+          "note": "Cancel closes settings and pops back to Title (focus preserved on Settings)"
+        },
+        {
+          "wait": "title",
+          "wait_focus": "Root/VerticalBox_0/Button_Setting/NavButton",
+          "note": "Back on Title with focus preserved on the Settings button"
+        },
+        {
+          "wait": "title",
+          "wait_focus": "Root/VerticalBox_0/Button_Setting/NavButton",
+          "keys": [
+            "Down"
+          ],
+          "note": "Settings -> Quit Game"
+        },
+        {
+          "wait": "title",
+          "wait_focus": "Root/VerticalBox_0/Button_Exit/NavButton",
+          "keys": [
+            "Enter"
+          ],
+          "note": "Quit Game -> quit"
+        }
+      ]
+    },
+    {
+      "name": "replay_boot_flow",
+      "description": "Returning profile with game save, ShouldPlayBootFlow forced true: no language select -> notice auto-advances (0.75 s gate) -> EN logo media_end (40.541667 s, 2433 updates) -> Title -> Continue -> gameplay boundary -> Pause (Trick List, embedded Settings then cancel/resync, ReturnToTitle confirm Cancel, Back resume, reopen Pause, ReturnToTitle OK) -> Title -> Quit Game.",
+      "seed": {
+        "has_played_boot_flow": true,
+        "has_saved_language": true,
+        "language_code": "en",
+        "has_game_save": true
+      },
+      "options": {
+        "skip_splash": false,
+        "replay_boot_flow": true,
+        "memory_save": true,
+        "system_language": "",
+        "no_language_select": false
+      },
+      "steps": [
+        {
+          "wait": "boot_notice",
+          "note": "replay_boot_flow forces ShouldPlayBootFlow=true; saved en skips language select"
+        },
+        {
+          "wait": "boot_logo",
+          "note": "notice auto-advances after the 0.75 s (45 tick) auto gate"
+        },
+        {
+          "wait": "title",
+          "timeout_ticks": 3500,
+          "note": "EN logo movie runs to media_end (2433 updates = 40.541667 s)"
+        },
+        {
+          "wait": "title",
+          "wait_focus": "Root/VerticalBox_0/Button_NewGame/NavButton",
+          "keys": [
+            "Down"
+          ],
+          "note": "New Game -> Continue (enabled by the seeded game save)"
+        },
+        {
+          "wait": "title",
+          "wait_focus": "Root/VerticalBox_0/Button_Continue/NavButton",
+          "keys": [
+            "Enter"
+          ],
+          "note": "Continue -> gameplay boundary (host-owned; WB_Gameplay out of scope)"
+        },
+        {
+          "wait": "gameplay",
+          "keys": [
+            "Escape"
+          ],
+          "note": "Menu (Escape) crosses the gameplay boundary into Pause (push)"
+        },
+        {
+          "wait": "pause",
+          "wait_focus": "PauseRoot/MainContent/MenuButtons/TrickListButton",
+          "keys": [
+            "Enter"
+          ],
+          "note": "Trick List raises a pause.trick_list host request (WB_TrickList out of scope)"
+        },
+        {
+          "wait": "pause",
+          "wait_focus": "PauseRoot/MainContent/MenuButtons/TrickListButton",
+          "keys": [
+            "Down"
+          ],
+          "note": "Trick List -> Settings button"
+        },
+        {
+          "wait": "pause",
+          "wait_focus": "PauseRoot/MainContent/MenuButtons/SettingsButton",
+          "keys": [
+            "Enter"
+          ],
+          "note": "Settings opens the embedded r23 settings screen (push, return=Pause)"
+        },
+        {
+          "wait": "settings",
+          "wait_focus": "SettingsRoot/MainContent/TabGeneralButton",
+          "keys": [
+            "R"
+          ],
+          "note": "TabRight host convenience (R): General -> Sound tab"
+        },
+        {
+          "wait": "settings",
+          "wait_focus": "SettingsRoot/MainContent/TabSoundButton",
+          "keys": [
+            "Down"
+          ],
+          "note": "Sound page: Down to Master Volume Prev"
+        },
+        {
+          "wait": "settings",
+          "wait_focus": "SettingsRoot/MainContent/SoundPage/Row_volume_master/Prev",
+          "keys": [
+            "Enter"
+          ],
+          "note": "step Master Volume draft 100 -> 95 (not committed)"
+        },
+        {
+          "wait": "settings",
+          "wait_focus": "SettingsRoot/MainContent/SoundPage/Row_volume_master/Prev",
+          "keys": [
+            "Backspace"
+          ],
+          "note": "Cancel closes embedded settings; draft discarded, pause resynchronizes"
+        },
+        {
+          "wait": "pause",
+          "wait_focus": "PauseRoot/MainContent/MenuButtons/SettingsButton",
+          "note": "pause_resumed_from_settings: pause relocalized, focus restored on SettingsButton"
+        },
+        {
+          "wait": "pause",
+          "wait_focus": "PauseRoot/MainContent/MenuButtons/SettingsButton",
+          "keys": [
+            "Down"
+          ],
+          "note": "Settings -> Title button"
+        },
+        {
+          "wait": "pause",
+          "wait_focus": "PauseRoot/MainContent/MenuButtons/TitleButton",
+          "keys": [
+            "Enter"
+          ],
+          "note": "Return to Title opens the confirm overlay (default focus Cancel)"
+        },
+        {
+          "wait": "pause",
+          "wait_focus": "PauseRoot/ConfirmOverlay/ConfirmCancelButton",
+          "keys": [
+            "Enter"
+          ],
+          "note": "Cancel keeps pause open and restores focus to the Title button"
+        },
+        {
+          "wait": "pause",
+          "wait_focus": "PauseRoot/MainContent/MenuButtons/TitleButton",
+          "keys": [
+            "Escape"
+          ],
+          "note": "pause Back/Cancel (Escape=Menu maps to Back) resumes gameplay (pop)"
+        },
+        {
+          "wait": "gameplay",
+          "keys": [
+            "Escape"
+          ],
+          "note": "re-open pause from the gameplay boundary"
+        },
+        {
+          "wait": "pause",
+          "wait_focus": "PauseRoot/MainContent/MenuButtons/TrickListButton",
+          "keys": [
+            "Down",
+            "Down",
+            "Enter"
+          ],
+          "note": "Settings -> Title -> Enter asks Return to Title"
+        },
+        {
+          "wait": "pause",
+          "wait_focus": "PauseRoot/ConfirmOverlay/ConfirmCancelButton",
+          "keys": [
+            "Left",
+            "Enter"
+          ],
+          "note": "Left to OK, Enter confirms Return to Title (replace, depth 1)"
+        },
+        {
+          "wait": "title",
+          "wait_focus": "Root/VerticalBox_0/Button_NewGame/NavButton",
+          "keys": [
+            "Up"
+          ],
+          "note": "WB_Title reloaded after ReturnToTitle; Up wraps New Game -> Quit Game"
+        },
+        {
+          "wait": "title",
+          "wait_focus": "Root/VerticalBox_0/Button_Exit/NavButton",
+          "keys": [
+            "Enter"
+          ],
+          "note": "Quit Game -> quit"
+        }
+      ]
+    },
+    {
+      "name": "returning_player",
+      "description": "Returning profile on the real PersistenceBootSaveStore (system save seeded, game save slot 0): Title directly with Continue -> Settings -> Language tab -> LangButton_ja -> Apply YES (system language + settings saves, UI relocalizes to ja) -> Title in ja -> Quit Game.",
+      "seed": {
+        "has_played_boot_flow": true,
+        "has_saved_language": true,
+        "language_code": "en",
+        "has_game_save": true
+      },
+      "options": {
+        "skip_splash": false,
+        "replay_boot_flow": false,
+        "memory_save": false,
+        "system_language": "",
+        "no_language_select": false
+      },
+      "steps": [
+        {
+          "wait": "title",
+          "wait_focus": "Root/VerticalBox_0/Button_NewGame/NavButton",
+          "note": "persistence profile with game save: ShouldPlayBootFlow=false -> Title directly"
+        },
+        {
+          "wait": "title",
+          "wait_focus": "Root/VerticalBox_0/Button_NewGame/NavButton",
+          "keys": [
+            "Down",
+            "Down"
+          ],
+          "note": "New Game -> Continue -> Settings"
+        },
+        {
+          "wait": "title",
+          "wait_focus": "Root/VerticalBox_0/Button_Setting/NavButton",
+          "keys": [
+            "Enter"
+          ],
+          "note": "open Settings (push)"
+        },
+        {
+          "wait": "settings",
+          "wait_focus": "SettingsRoot/MainContent/TabGeneralButton",
+          "keys": [
+            "R",
+            "R"
+          ],
+          "note": "TabRight host convenience x2: General -> Sound -> Language tab"
+        },
+        {
+          "wait": "settings",
+          "wait_focus": "SettingsRoot/MainContent/TabLanguageButton",
+          "keys": [
+            "Down",
+            "Down",
+            "Enter"
+          ],
+          "note": "Down to LangButton_en, Down to LangButton_ja, Enter selects ja in the draft"
+        },
+        {
+          "wait": "settings",
+          "wait_focus": "SettingsRoot/MainContent/LanguagePage/LangButton_ja",
+          "keys": [
+            "Down",
+            "Down",
+            "Down",
+            "Down",
+            "Down",
+            "Down",
+            "Down",
+            "Down",
+            "Down",
+            "Down",
+            "Down",
+            "Down",
+            "Down",
+            "Down",
+            "Right",
+            "Enter"
+          ],
+          "note": "14x Down -> Default, Right -> Confirm, Enter opens 'Apply settings?' (default NO)"
+        },
+        {
+          "wait": "settings",
+          "wait_focus": "SettingsRoot/ConfirmOverlay/ConfirmNoButton",
+          "keys": [
+            "Left",
+            "Enter"
+          ],
+          "note": "Left -> YES, Enter applies: system language ja + settings saves, UI relocalizes to ja"
+        },
+        {
+          "wait": "settings",
+          "wait_focus": "SettingsRoot/MainContent/ConfirmButton",
+          "keys": [
+            "Backspace"
+          ],
+          "note": "Cancel closes settings and pops back to Title (WB_Title re-instantiated in ja)"
+        },
+        {
+          "wait": "title",
+          "wait_focus": "Root/VerticalBox_0/Button_Setting/NavButton",
+          "note": "Title in ja with focus preserved on the Settings button"
+        },
+        {
+          "wait": "title",
+          "wait_focus": "Root/VerticalBox_0/Button_Setting/NavButton",
+          "keys": [
+            "Down"
+          ],
+          "note": "Settings -> Quit Game"
+        },
+        {
+          "wait": "title",
+          "wait_focus": "Root/VerticalBox_0/Button_Exit/NavButton",
+          "keys": [
+            "Enter"
+          ],
+          "note": "Quit Game -> quit"
+        }
+      ]
+    }
+  ]
+}

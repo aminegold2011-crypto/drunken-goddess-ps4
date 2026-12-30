@@ -1,0 +1,214 @@
+{
+ "schema": "dgps4.p06_agent50_owner_patch_payload/1",
+ "task": "p06",
+ "from_agent": "agent-50 (helper)",
+ "purpose": "Proposed fold-in payload for the p06 owner (agent-1): recovered native rules that the current g03/r18 host rules (src/gameplay/search_collection.*, search_runtime.*, search_collection_data.inc) do not implement or implement differently. Agent-50 did not edit any owner/host file.",
+ "owner_files": [
+  "docs/gameplay/search_rules_recovered.md",
+  "analysis/gameplay/search_rules_recovered.json",
+  "src/gameplay/search_collection.h",
+  "src/gameplay/search_collection.cpp",
+  "src/gameplay/search_collection_data.inc",
+  "src/gameplay/search_runtime.h",
+  "src/gameplay/search_runtime.cpp",
+  "docs/gameplay/search_runtime.md",
+  "tools/gameplay/gen_search_collection_data.py"
+ ],
+ "reference_artifacts": {
+  "conformance_vectors": "analysis/gameplay/p06_agent50_conformance_vectors.json",
+  "host_observations": "analysis/gameplay/p06_agent50_host_observations.json",
+  "conformance_harness": "tools/gameplay/p06_agent50_conformance.py",
+  "host_probe_source": "tools/gameplay/p06_agent50_host_probe.cpp",
+  "tests": "tests/rev/test_p06_agent50_conformance.py",
+  "source_vectors_attribution": "agent-13/help-p06 analysis/rev/p06_agent13_emu_vectors.json @2153566 (Unicorn execution of shipping exe bodies)"
+ },
+ "patches": [
+  {
+   "id": "P01_owner_oracle_fold",
+   "priority": "critical",
+   "divergence_ids": ["D01", "D02", "D03", "D07", "D08"],
+   "confidence": "confirmed",
+   "status": "ready_to_fold",
+   "proposal": [
+    "Fold the 40 normalized native vectors from analysis/gameplay/p06_agent50_conformance_vectors.json (acquire 17, eligibility 14, draw 7, build 2) into the owner oracle/vectors set, keeping the agent-13 source attribution and the eligibility required-soul map normalization note.",
+    "Use tools/gameplay/p06_agent50_conformance.py as an independent reference implementation of AcquireSoul 0x144e293e0, eligibility 0x144e2f600 and DrawSearchAssignments 0x144e2c080; all 40/40 vectors pass today.",
+    "Keep the 12 divergence cases (D01-D12) as owner acceptance criteria until the host rules/tests are updated."
+   ],
+   "acceptance": [
+    "python tools/gameplay/p06_agent50_conformance.py --check -> native_vectors=40/40 failures=0",
+    "python tests/rev/test_p06_agent50_conformance.py -> 8 tests OK"
+   ]
+  },
+  {
+   "id": "P02_native_rng_and_draw",
+   "priority": "critical",
+   "divergence_ids": ["D01", "D07"],
+   "confidence": "confirmed",
+   "status": "recovered_needs_host_rewrite",
+   "native_facts": [
+    "BuildSearchAssignments 0x144e2a3f0 calls CRT rand() IAT 0x1468f2e28 once, writes eax into both dwords of seed_pair at [rsp+0x90]/[rsp+0x94], and passes &seed_pair to DrawSearchAssignments 0x144e2c080; only seed_pair+4 evolves.",
+    "Process srand seed: game init path at 0x144468878 tests UTF-16 FixedSeed at 0x147553c98; otherwise two QueryPerformanceCounter calls, srand(low32(qpc1)), and low32(qpc2) stored via 0x1411a40c0; FixedSeed branch 0x144468869 passes r15d to srand (source unresolved).",
+    "Draw RNG: new=(old*0x0bb38435+0x3619636b) mod 2^32; frac=float((new>>9)|0x3f800000)-1.0f (mulss by float(n)); index=trunc(frac*n).",
+    "Draw algorithm: pass1 AppearOn objects (mode matrix: param3==0 accepts 1/2, param3!=0 accepts 0/2; dedupe nonzero bytes preserving order; single byte no RNG else one index draw) runs for any param3 and returns immediately when param3==0; pass2 filters/dedupes level bytes excluding pass1 bytes and zero, forward Fisher-Yates j=i+rng(n-i), limit=clamp(min(level_field,n),0), cap=clamp(weight_cap_field,0,100), pools from spot map this+0x320 (category0 vs category1, appear flag 0, empty AppearOn, weight>0, mode 0/2, eligibility 0x144e2f600); per slot roll=rng(100); roll<cap prefers A if nonempty else B, else prefers B if nonempty else A; A pick 0x144e2f820 groups by nonzero u64 group_key obj+0xf8 (key 0 separate group; group weight=max member weight; roll rng(sum group weights) over first-seen groups then rng(member_count) always consumed); B weighted by max(0,weight); record is 12 bytes {u32 byte, u64 spot id}; stop when both pools empty.",
+    "Build wrapper post-processing: save prev this+0x190 (AddRef 0x141402360), construct new assignment via 0x144e291f0(this,0,0x40,0), reset container this+0x140, insert records via 0x144e27e50 stride 12, map each record id via 0x144c67fe0 on soul+0x320 and append nonzero qwords, finalize 0x144e30f80, reapply prev via 0x144e33a40 when present, free mapped/prev."
+   ],
+   "proposed_host_changes": [
+    "Replace g03 DeterministicRng SplitMix64 use for assignment/draw with a 32-bit LCG class matching the exact uint32/float32 index semantics above; keep SplitMix64 only where a clearly-labelled host-only policy is still required.",
+    "Replace search_runtime::build_soul_assignments random shuffle with DrawSearchAssignments semantics (needs catalog level fields for limit/weight_cap/level bytes and spot metadata: category, weight, group_key, mode, appearon list/flag, enabled/min_level/phase, final fields).",
+    "Replace draw_souls weighted soul-pool sampling with the native spot/byte draw or move it behind an explicit host-policy flag; update docs/gameplay/search_runtime.md which still says BuildSearchAssignments is not decompiled (b20)."
+   ],
+   "open_items": [
+    "Catalog schema gap: GameLevelDef in src/gameplay/search_collection.h has no fields for native level+0x58 limit, +0x5c weight cap, +0x60/+0x68 level byte list. Their cooked JSON source field names still need mapping by p41/p06 asset work (values are exercised directly in draw vectors).",
+    "FixedSeed branch srand argument source r15d is unresolved (process determinism only if FixedSeed configured)."
+   ],
+   "acceptance": [
+    "Host draw/build vectors reproduce draw_01..draw_07 and build_01/build_02 including final LCG state 0x956d2a43, 0x0c8fced5, 0x1a62fff4, 0xc0c97251, 0xefba202a, 0x9c2545bd, 0x734b2f29."
+   ]
+  },
+  {
+   "id": "P03_acquire_soul_rules",
+   "priority": "critical",
+   "divergence_ids": ["D02", "D03", "D04", "D05", "D06"],
+   "confidence": "confirmed",
+   "status": "recovered_needs_host_rewrite",
+   "native_facts": [
+    "AcquireSoul 0x144e293e0: find soul via 0x144e2d440, require soul!=0 and byte soul+0x30 enabled.",
+    "Owned check: if category != 1 and acquired count map this+0x78 value > 0 reject; negative counts do not reject; category 1 (unique) skips the owned check and still increments the map.",
+    "Cost: base=max(0, soul+0xf0); multiplier=f32[0x144e0ab30(progress)+0x40]; non-finite or negative multiplier -> 1.0f (0x146926338); required=clamp(floor(double(base)*double(multiplier)),0,2147483647) (0x14695a190 INT_MAX); coins at progress+0x238; coins<required reject; success requires required>0 to call SetCoin 0x144e12810(progress, coins-required).",
+    "Success bookkeeping: snapshot take/diff around grant, increment acquired count, append to recent list +0x118 via 0x144e31de0 keeping at most 5 (oldest dropped), append to pending-next-round spawn list +0x108 iff gate 0x144e36370(soul+0x1d8) is false, broadcast SOUL_GET 0x14793d270 via 0x142302eb0, state update 0x144e32490, progress hook 0x144e06500, key-item grant loop 0x144e2e240 from soul+0x190/+0x198.",
+    "Gate 0x144e36370 is true when |f32-1.0|<=eps, dwords +4/+8/+0xc are 0, +0x10<=0 and +0x30==0; nonzero +4 forces false (append)."
+   ],
+   "proposed_host_changes": [
+    "search_collection.cpp acquire_soul: compute required with the rate multiplier and floor/clamp formula instead of charging soul.required_coin directly.",
+    "Do not call evaluate_soul_availability inside acquire_soul: native AcquireSoul checks only enabled, non-unique owned count, and coins>=scaled required; AppearOn/level/phase/tips/drinks/required-souls gating belongs to eligibility 0x144e2f600 or caller flows.",
+    "Allow category Unique re-acquisition and increment the count map (host SearchState needs an acquired-count map, not just owned_souls/ever_acquired_souls).",
+    "Track recent acquired list with append/cap 5 semantics (oldest dropped, order old->new) and pending-next-round list; remove the 16-cap unique front-insert host policy or mark it explicitly host-only."
+   ],
+   "acceptance": [
+    "Host acquire tests match acquire_01..acquire_17 expected fields: required 125/49/40/10/2147483647/60, coins after 75/51/60/..., unique second acquire ok, spawn append only when gate false, recent cap 5."
+   ]
+  },
+  {
+   "id": "P04_eligibility_predicates",
+   "priority": "high",
+   "divergence_ids": ["D03", "D08"],
+   "confidence": "confirmed",
+   "status": "recovered_needs_host_rewrite",
+   "native_facts": [
+    "0x144e2f600 returns 1 iff: byte obj+0x30 enabled; if category != 1 then acquired-count-map(this+0x78, obj id) <= 0; level >= obj+0x108; if obj+0x110/+0x118 list nonempty, level in list; phase >= obj+0x120; every RequiredSoulIDs (obj+0x128/+0x130) has acquired count >=1; obj+0x138 required flag (FinalFlagSatisfied 0x144e0bdb0); if HasFinalLevelFlag(progress) 0x144e0c540 then obj+0x198 must be 0; obj+0x124 challenge branch exists calling 0x144dcdac0/0x14115d520 (stubs, not vector-covered).",
+    "Eligibility does not read coins or AppearOn; coins are checked in AcquireSoul."
+   ],
+   "proposed_host_changes": [
+    "Model soul eligibility separately from acquisition and from coins; use acquired-count map >=1 for RequiredSoulIDs, add phase gate and final-level-flag gate, treat category Unique as ignoring acquired count for eligibility too.",
+    "Replace appear_on vs last_result default-Win behavior in the eligibility path with native level/phase/flag gates (AppearOn is used by Draw pass1 and interact-point scripts, not by 0x144e2f600).",
+    "Keep host-owned-souls derived lists only as adapter views; the authoritative native state is the sparse map soul+0x78 with int32 counts."
+   ],
+   "open_items": [
+    "obj+0x124 challenge gate branch is not covered by vectors (stub calls 0x144dcdac0/0x14115d520); owner should list as explicit blocker with next probe (emulate non-stub callees or decode field semantics from descriptors)."
+   ],
+   "acceptance": [
+    "Host eligibility tests match elig_01..elig_14 including unique ignore (elig_08), required souls all>=1 (elig_09/10), required flag (elig_11/12), final flag gate (elig_13/14)."
+   ]
+  },
+  {
+   "id": "P05_level_advance_and_key_return",
+   "priority": "high",
+   "divergence_ids": ["D09"],
+   "confidence": "confirmed",
+   "status": "recovered_needs_host_rewrite",
+   "native_facts": [
+    "LevelAdvanceGate 0x144e2e820: requires level+0x90 != 0; if level+0x91 != 0 requires approval byte soul+0x31a and skips the win-count threshold, otherwise win+add >= level+0xa8; required key ids at level+0x98 must be in owned soul+0xc8.",
+    "ApproveLevelAdvance 0x144d72660 -> 0x144e29b80 sets byte soul+0x31a=1 and always returns 0.",
+    "TryAdvanceGameLevelOnRoundStart 0x144e35b20 bumps level, strips keys listed at new level+0x70, broadcasts soul+0x58.",
+    "GatherReturnKeys 0x144e2b060 target = win + (ClearedRound < CurrentRound); ReturnKeyItemOnCurrentWin 0x144e35a30 grants via 0x144e2e240 and appends soul+0xe8 (KeyItemsReturnedThisWin transient list)."
+   ],
+   "proposed_host_changes": [
+    "Replace check_level_advance / advance_level / record_level_win formulas with native gate fields + approval-skip-threshold + target=win+(cleared<current) return formula.",
+    "Track transient KeyItemsReturnedThisWin (+0xe8) and strip keys on new level+0x70 when advancing."
+   ],
+   "acceptance": [
+    "Add host vectors from agent-23/agent-60 U10/U15/U20 values and check approval skips threshold, key strip, and win+add target formula."
+   ]
+  },
+  {
+   "id": "P06_persistence_and_rabbit_fields",
+   "priority": "high",
+   "divergence_ids": ["D10"],
+   "confidence": "confirmed",
+   "status": "recovered_needs_host_rewrite",
+   "native_facts": [
+    "BCS_SearchSaveState descriptor 0x1478dd960 has 12 fields: bInProgress, bWin, PlayerAlcohol(int32), FamAlcohol(int32), RemainingSearchCount, MaxSearchCount, SoulAssignments (stride 0x10 {SpotName@0,SoulID@8}), RabbitSpotName, bRabbitFound, RabbitAssignments (stride 0x14 {SpotName@0,MemoID@8,bFound@0x10}), bFamRoomDocumentsRead, bBarDrinkUsed.",
+    "WriteToSave 0x144e20ec0 early-returns if byte[sm+0x1f1]!=0; sets bInProgress=1; maps runtime spot byte through enum table 0x144d10460 and soul records via 0x144e2cc20 skipping slot 0 or zero soul id.",
+    "BCS_SoulSubsystem WriteToSaveData 0x144e35e90 / ReadFromSaveData 0x144e31ec0: AcquiredSoulCounts map at save+0x1f0 (stride 0x14 {FName SoulID@0,int32 Count@8}); OwnedKeyItemIDs save+0x240 written from soul+0xc8 minus soul+0xe8; EverAcquiredKeyItemIDs +0x250; PendingNextRoundSoulIDs +0x260; RecentAcquiredSoulIDs +0x270 restored with cap 5; +0xe8/+0xf8 are per-win transient and not persisted; SaveDataVersion 0x13."
+   ],
+   "proposed_host_changes": [
+    "Align host rabbit assignment persistence with native bFound (discovered true) rather than inverted face_down semantics; rename/adapt fields and import/export mapping.",
+    "Use int32 alcohol in the search save payload; remove lock_drink/reset_glass_location from search-save parity claims unless separately proven in another subsystem.",
+    "Represent soul acquired counts as a map and persist pending/recent lists; enforce recent cap 5 on import."
+   ],
+   "acceptance": [
+    "Round-trip vectors from agent-48/agent-58 persistence JSON match native field offsets/semantics; host profile round-trip tests updated."
+   ]
+  },
+  {
+   "id": "P07_missing_event_and_texture_u14",
+   "priority": "medium",
+   "divergence_ids": ["D11"],
+   "confidence": "confirmed",
+   "status": "resolved_update_docs_and_host_branch",
+   "native_facts": [
+    "DemoBuild 0x144480680 bytes 32 c0 c3 cc = xor al,al; ret; int3, always false; wrapper 0x144d90f80 jumps to it.",
+    "CS_Serach_ConfirmFinishSearch case0 requires DemoBuild()+KEY_GOLD and targets CS_EVENT_060_00, which is absent from exe ASCII/UTF-16 strings, decoded 126 scripts and cooked assets -> dead branch as shipped, no runtime behavior to port.",
+    "T_SRS_G_NoGradient is NOT missing: IoStore package ac42cb88106d1c54 contains a 99-byte 512x1 RGBA8 opaque white PNG, sha256 11d671d5d086cae69529b514cf18059b3986ce21e9cc0e1b23d977989b2d424e, bound in all 16 texture slots of MI_PP_SRSOutline and MI_PP_SRSOutline_Search; hypothesis: neutral no-gradient lookup, use original PNG."
+   ],
+   "proposed_host_changes": [
+    "Update unresolved_mechanics U14/catalog limitations: T_SRS_G_NoGradient resolved (use original PNG asset); CS_EVENT_060_00 branch unreachable as shipped (DemoBuild constant false, script absent).",
+    "Host resolve_stool_flow should not expose the DemoBuild+KEY_GOLD branch as reachable in normal state; remove/gate it as unreachable or label as debug-only, and do not emit EventScriptMissing for CS_EVENT_060_00 in shipped configuration.",
+    "Update docs/gameplay/search_mode.md and search_collection_data limitations accordingly."
+   ],
+   "acceptance": [
+    "Host stool flow on live state selects FamTalkNormal as today; unit test asserts demo_build+gold does not represent shipped original behaviour; U14 limitation text updated."
+   ]
+  },
+  {
+   "id": "P08_counter_and_alcohol_rules",
+   "priority": "medium",
+   "divergence_ids": ["D12"],
+   "confidence": "confirmed",
+   "status": "recovered_needs_host_rewrite",
+   "native_facts": [
+    "OnUpdateAlcohol 0x144e20da0: skip if byte sm+0x1f2 or byte sm+0x213; requires 0x141505fd0(sm+0x68) true and cfg=[owner+0x340] nonnull; new=clamp((s32[cfg+0x124] idiv s32[G+0x208])+1, 1, s32[G+0x204]) with G=0x144e03a70; writes sm+0x74 (max) and sm+0x78 (remaining), broadcasts +0x90 {old74,new} then +0x80 {old78,new} only on change.",
+    "ReduceSearchCount 0x144e1b8d0: if byte sm+0x159 set, clear it and return; else old=sm+0x78, new=old-1 with no lower clamp, broadcast +0x80 {old,new}, tail 0x144e06500.",
+    "ClearSearchCount 0x144e1a020: broadcasts sm+0x80 and sm+0xa0, tail 0x144e06500.",
+    "CanResumeFromSave 0x144e181a0: save != null && s32[save+0x28] >= 7 && byte[save+0x280] != 0."
+   ],
+   "proposed_host_changes": [
+    "Add native counter/alcohol update methods to the rules layer: formula-derived max/remaining, reduce without lower clamp, clear broadcasts; keep adapter clamp only as an explicit host guard outside parity paths.",
+    "Seed initial MaxSearchCount from DA_MainGameRule MaxSearchAvailableCount=4 (already in catalog data) and denominator=5 in the formula configuration."
+   ],
+   "acceptance": [
+    "Vectors from analysis/rev/p41_agent30_emu_vectors.json and p41_agent60_vectors.json (U09 groups) reproduced by host rules."
+   ]
+  }
+ ],
+ "blockers": [
+  {
+   "id": "B01_challenge_gate_0x124",
+   "scope": "eligibility 0x144e2f600 obj+0x124 branch",
+   "status": "blocker",
+   "next_probe": "Decode/emulate non-stub callees 0x144dcdac0 and 0x14115d520 or locate reflected property descriptors for obj+0x124 to identify challenge-mode gate field semantics."
+  },
+  {
+   "id": "B02_level_data_fields",
+   "scope": "Draw pass2 GetLevelData 0x144e0aec0 +0x58/+0x5c/+0x60/+0x68 source fields",
+   "status": "blocker_for_cooked_mapping",
+   "next_probe": "Map BCS_GameLevelDataAsset offsets +0x58..+0x68 to cooked game_levels.json property names via descriptor table and values; vectors currently supply explicit limit/weight_cap/bytes."
+  },
+  {
+   "id": "B03_fixed_seed_source",
+   "scope": "FixedSeed srand argument r15d at 0x144468869",
+   "status": "blocker_for_exact_process_reproducibility",
+   "next_probe": "Trace FixedSeed parsing/global read around 0x144468869 and 0x147553c98 to determine how fixed seed value is supplied."
+  }
+ ]
+}
