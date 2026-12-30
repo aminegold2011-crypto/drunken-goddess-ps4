@@ -50,6 +50,47 @@
       "path": "Assets/Scripts/Assembly-CSharp/DialogueMarkup.cs",
       "raw_export_sha256": "225f866adf033685b22b422e1eb6aeec153d5c95d22e6cd01f746af39e8ba900",
       "status": "repaired_verified"
+    },
+    {
+      "baseline_newpass7_bytes": 5316,
+      "baseline_newpass7_sha256": "f8b8a3ce99106c30254fa3f84c46389ada6bfb348de099592007f2ef98ccbc23",
+      "compile_evidence_path": "taming/tam02/agent-36/compile_evidence.json",
+      "errors_after": 0,
+      "errors_after_owner_pass5_tree": 0,
+      "errors_before": 11,
+      "errors_before_owner_pass5_tree": 4,
+      "hypotheses": [
+        "ShowGoHomeConfirm: IL has NoteDecompilerIssue(\"Unknown call target operand: il2cpp_value_box\") followed by ldloc 9; Debug.Log(object) with local 9 never assigned. The boxed argument value is lost in Cpp2IL ISIL; reconstructed as Debug.Log(nowPlayer.shopState) (int boxed to object), matching the shopState read immediately after. Only affects a diagnostic log line, not confirm flow."
+      ],
+      "il_evidence": {
+        "CloseShopForToday": "RVA 0x130d4 size 0x41: unchanged",
+        "ConfirmText": "RVA 0x12dc4 size 0x84: UIText.Get(key) + UIText.Get(key+\".note\") + String.Concat 4 args with literal \\n<size=22><color=#9b4409> and </color></size>; dead NoteDecompilerIssue(1829A67E0) and unreachable branch removed",
+        "GoHome": "RVA 0x1302c size 0x9c: unchanged",
+        "GoToTitle": "RVA 0x131a8 size 0x44: fadeInOut.FadeOutAndLoadScene(\"Scenes/StartMenu\"); dead NoteDecompilerIssue(1829A67E6) and unreachable branch removed",
+        "SetButtons": "RVA 0x12cc8 size 0xee: unchanged; listener remove/add sequence matches baseline",
+        "ShowGoHomeConfirm": "RVA 0x12e54 size 0x14c: key = (shopState != 0) ? ui.confirm.go_home : ui.confirm.close_shop; SetActive(true); confirmText.text = ConfirmText(key); onO=b__11_2 (hide, if !nextVisitScheduledByMassage ScheduleNextArinVisit(10), clear flag, fadeInOut.FadeOutAndLoadScene(\"Scenes/DateSkip\")); onX = (shopState == 0) ? b__11_0 (shopState=1, hide) : b__11_1/3 (hide); replaced invalid newobj/__ldftn decompiler output with real delegates",
+        "ShowGoTitleConfirm": "RVA 0x13124 size 0x77 + b__15_0/b__15_1: onO = fadeInOut.FadeOutAndLoadScene(\"Scenes/StartMenu\"), onX = hide; dead marker removed",
+        "ShowMaintainConfirm": "RVA 0x12fac size 0x72 + b__12_0 RVA 0x13344 size 0x55: onO hides window and calls mapManager.EnterNightMode(); Cpp2IL had inlined MapManager.EnterNightMode (RVA 0x1dfe0, size 0x2b) and its MapManager::<EnterNightMode>b__81_0 lambda (RVA 0x1ed08) into b__12_0 with a lost FadeInOut receiver ((FadeInOut)0); calling the public mapManager.EnterNightMode() is the pre-inline source shape. onX hides window.",
+        "ctor": "RVA 0x131f8 size 0x7: default MonoBehaviour ctor"
+      },
+      "markers_after": 0,
+      "markers_in_baseline": {
+        "IL_markers": 1,
+        "NoteDecompilerIssue": 5
+      },
+      "override_bytes": 3632,
+      "override_path_in_slice": "taming/overrides/Assets/Scripts/Assembly-CSharp/ConfirmWindowManager.cs",
+      "override_sha256": "e1240d6189047d9888347f96876e52d3af3cab804b3eed3e95e7ca56c029224d",
+      "path": "Assets/Scripts/Assembly-CSharp/ConfirmWindowManager.cs",
+      "source_evidence": {
+        "baseline": "newpass7 (388 scripts, scripts artifact)",
+        "dll": "Assembly-CSharp.dll",
+        "dll_bytes": 3724800,
+        "dll_sha256": "2B28D3016B0C2FDFA91C6BE8B4D6A93BD07C0222724F1FC929C0A7995C6C3F8D",
+        "il_dump": "full_acs.il (27,212,913 bytes, class ConfirmWindowManager at line 39902-40757)"
+      },
+      "status": "repaired_zero_error_clean",
+      "unresolved": []
     }
   ],
   "harness": {
@@ -62,6 +103,20 @@
     "target": "library"
   },
   "helper_branch": "agent-36/help-tam02",
+  "late_delivery_confirm_window_manager": {
+    "hypotheses": [
+      "ShowGoHomeConfirm: IL has NoteDecompilerIssue(\"Unknown call target operand: il2cpp_value_box\") followed by ldloc 9; Debug.Log(object) with local 9 never assigned. The boxed argument value is lost in Cpp2IL ISIL; reconstructed as Debug.Log(nowPlayer.shopState) (int boxed to object), matching the shopState read immediately after. Only affects a diagnostic log line, not confirm flow."
+    ],
+    "note": "Second delivery on same helper branch after owner pass5 final (2026-12-30): ConfirmWindowManager.cs reconstructed from recovered IL; see compile_evidence.json and report late-addition section.",
+    "source_of_truth": {
+      "baseline": "newpass7 (388 scripts, scripts artifact)",
+      "dll": "Assembly-CSharp.dll",
+      "dll_bytes": 3724800,
+      "dll_sha256": "2B28D3016B0C2FDFA91C6BE8B4D6A93BD07C0222724F1FC929C0A7995C6C3F8D",
+      "il_dump": "full_acs.il (27,212,913 bytes, class ConfirmWindowManager at line 39902-40757)"
+    },
+    "unresolved": []
+  },
   "schema": "tam02-slice-manifest-v1",
   "slice_scope": {
     "claimed_files_at_new_baseline": [

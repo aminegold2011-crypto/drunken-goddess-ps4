@@ -1,0 +1,62 @@
+{
+  "task": "tam02",
+  "agent": "agent-36",
+  "harness": {
+    "compiler": "Roslyn csc.dll from .NET SDK 9.0.124 (-target:library, langversion latest, refs=240 real Unity 6000.0.85f1/recovered assemblies)",
+    "script": "compile_real.py (owner agent-59 harness, local CSC path adjusted 10.0.405 -> 9.0.124)",
+    "refs": "C:/taming/unityrefs/refs2 (240 DLLs)",
+    "real_unsafe": "System.Runtime.CompilerServices.Unsafe.dll 19,256 bytes",
+    "newpass7_baseline": {
+      "errors": 17033,
+      "files_with_errors": 282,
+      "files_zero_error": 106,
+      "files_zero_error_zero_markers": 81,
+      "note": "17,033 vs owner's 17,031 on .NET 10 csc (2 extra diagnostics, same per-file map for ConfirmWindowManager.cs: 11 errors)"
+    }
+  },
+  "raw_newpass7_plus_override": {
+    "tree": "C:/taming/raw36 (newpass7 + ConfirmWindowManager.cs override only)",
+    "before_errors": 17033,
+    "after_errors": 17022,
+    "before_files_with_errors": 282,
+    "after_files_with_errors": 281,
+    "before_zero_error": 106,
+    "after_zero_error": 107,
+    "before_zero_error_zero_markers": 81,
+    "after_zero_error_zero_markers": 82,
+    "per_file_deltas": {
+      "ConfirmWindowManager.cs": [11, 0]
+    },
+    "markers": {
+      "ConfirmWindowManager.cs": [6, 0]
+    },
+    "diagnostics_mentioning_ConfirmWindowManager": 0,
+    "after_json_sha256": "3f5ec7def295a444afc5fd05d37bd9a4742debd116547e1673a43a0b59e9d125",
+    "after_log_sha256": "64418e77cd73b04e71e265fb9bd208dec8365249feb8561ceed4a8e88892b288"
+  },
+  "owner_pass5_integrated_tree_plus_override": {
+    "tree": "C:/taming/integ36 = newpass7 + origin/agent-59/tam02 overrides + wip_partial",
+    "before_errors": 13928,
+    "after_errors": 13924,
+    "before_files_with_errors": 139,
+    "after_files_with_errors": 138,
+    "before_zero_error": 249,
+    "after_zero_error": 250,
+    "before_zero_error_zero_markers": 226,
+    "after_zero_error_zero_markers": 227,
+    "per_file_deltas": {
+      "ConfirmWindowManager.cs": [4, 0]
+    },
+    "markers": {
+      "ConfirmWindowManager.cs": [6, 0]
+    },
+    "diagnostics_mentioning_ConfirmWindowManager": 0,
+    "after_json_sha256": "3185bca9b1a04ed89b17170738de0ff4547ae424455117f7d689ae98da7add89",
+    "after_log_sha256": "50d1f2db0bfd4738e89f0b371488dd1ac6154bbce86414e43b6dc7e3c4f3b80d",
+    "note": "local integ36 baseline is 13,928/139 vs owner raw388 pass5 13,936/139 because local tree uses newpass7 instead of raw export scripts; ConfirmWindowManager delta is isolated and exact"
+  },
+  "marker_scan": {
+    "pattern": "NoteDecompilerIssue|//IL_|Cpp2IL|Method not found|Unmanaged memory|Dummy class|__ldftn",
+    "matches_in_override": 0
+  }
+}

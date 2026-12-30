@@ -227,3 +227,145 @@ No binaries, IL dumps, game assets, or secrets were committed.
   missing data is a handful of constants/branches.
 - Unresolved file/method inventory is machine-readable in the manifest `unresolved` array
   and `taming/overrides/analysis/agent-36-tam02-analysis.json`.
+
+---
+
+# Late addition (same helper branch, agent-36): ConfirmWindowManager.cs IL reconstruction
+
+## Summary
+
+HELPER on `tam02` (agent-36, branch `agent-36/help-tam02`). Delivered a full,
+marker-clean reconstruction of `ConfirmWindowManager.cs` under
+`taming/overrides/Assets/Scripts/Assembly-CSharp/ConfirmWindowManager.cs`,
+rebuilt from the recovered `Assembly-CSharp.dll` IL (sha256
+`2B28D3016B0C2FDFA91C6BE8B4D6A93BD07C0222724F1FC929C0A7995C6C3F8D`, 3,724,800 bytes;
+class IL at lines 39902-40757 of the 27,212,913-byte `full_acs.il` dump).
+
+The file was one of the owner's remaining unresolved files (`unresolved.json`
+pass5: 8 errors / 6 markers on the raw export). On the raw `newpass7` 388-script
+tree the override removes **11 -> 0** Roslyn errors and **6 -> 0** decompiler
+markers; on a locally reconstructed owner pass5 integrated tree (newpass7 +
+`origin/agent-59/tam02` overrides + `wip_partial`) it removes **4 -> 0** errors
+and **6 -> 0** markers, with **no other file changed** and **zero diagnostics**
+mentioning the file. Unity Editor batch compile remains PENDING (not run on this
+RDP); all compile evidence is Roslyn against 240 real Unity 6000.0.85f1 /
+recovered assemblies.
+
+## Findings
+
+- **Baseline corruption:** the recovered file contained invalid decompiler
+  output: `_shopState` private-field access (CS0122), `new UnityAction(this, method)`
+  with `method = 0` (CS0149), `__ldftn(...)` / `UnityAction._002Ector`
+  (CS0103/CS1061), `((FadeInOut)0).FadeThrough(onBlack)` (CS0030), an inlined
+  `MapManager` private-member block (CS0122 x5), and 6
+  `Cpp2ILHelpers.NoteDecompilerIssue` / `//IL_` markers.
+- **IL-confirmed behavior (all methods, RVAs from `full_acs.il`):**
+  - `SetButtons` (0x12cc8, 0xee): remove `currentOAction`/`currentXAction` listeners,
+    store new actions, add listeners to `oButton`/`xButton`; unchanged from baseline.
+  - `ConfirmText` (0x12dc4, 0x84): `UIText.Get(key)` + `UIText.Get(key + ".note")`
+    concatenated with literal `"\n<size=22><color=#9b4409>"` and `"</color></size>"`
+    via 4-argument `String.Concat`; dead `NoteDecompilerIssue(1829A67E0)` and
+    unreachable branch removed.
+  - `ShowGoHomeConfirm` (0x12e54, 0x14c): reads `nowPlayer.shopState`; key is
+    `"ui.confirm.go_home"` when `shopState != 0` else `"ui.confirm.close_shop"`;
+    shows window and text; O action (`b__11_2`) hides window, schedules next Arin
+    visit (10) when `!nextVisitScheduledByMassage`, clears the flag and calls
+    `fadeInOut.FadeOutAndLoadScene("Scenes/DateSkip")`; X action is
+    `b__11_0` (sets `shopState = 1`, hides) when `shopState == 0`, otherwise a
+    hide-only action (`b__11_1`/`b__11_3`); passed to `SetButtons(onO, onX)`.
+    Invalid delegate construction replaced with real anonymous methods.
+  - `ShowMaintainConfirm` (0x12fac, 0x72): shows window, text
+    `"ui.confirm.maintain"`; O action hides window and calls
+    `mapManager.EnterNightMode()`; X action hides window. Cpp2IL had **inlined**
+    `MapManager.EnterNightMode` (RVA 0x1dfe0, size 0x2b) and its
+    `MapManager::<EnterNightMode>b__81_0` lambda (RVA 0x1ed08, 0xed) into
+    `b__12_0` (RVA 0x13344, 0x55), leaving a null `FadeInOut` receiver
+    `((FadeInOut)0).FadeThrough(onBlack)`. Reconstructing the pre-inline source
+    as `mapManager.EnterNightMode()` uses the public MapManager method and matches
+    the IL exactly (the inlined body is identical to the MapManager lambda body).
+  - `GoHome` (0x1302c, 0x9c), `CloseShopForToday` (0x130d4, 0x41): unchanged.
+  - `ShowGoTitleConfirm` (0x13124, 0x77): text `"ui.confirm.go_title"`; O action
+    `fadeInOut.FadeOutAndLoadScene("Scenes/StartMenu")`; X action hides window.
+  - `GoToTitle` (0x131a8, 0x44): `fadeInOut.FadeOutAndLoadScene("Scenes/StartMenu")`;
+    dead `NoteDecompilerIssue(1829A67E6)` and unreachable branch removed.
+  - `.ctor` (0x131f8, 0x7): default `MonoBehaviour` constructor.
+- **Use of `shopState` property instead of `_shopState`:** original C# could not
+  read private `PlayerData._shopState` from `ConfirmWindowManager`; Cpp2IL had
+  inlined the trivial getter to `ldfld _shopState`. The override uses the public
+  `shopState` property, so it compiles cleanly even against raw `PlayerData`.
+- **Hypothesis (disclosed, log-only):** in `ShowGoHomeConfirm`, Cpp2IL emitted
+  `NoteDecompilerIssue("Unknown call target operand: \"il2cpp_value_box\"")`
+  followed by `ldloc 9; Debug.Log(object)` where local 9 is never assigned. The
+  boxed argument was lost; reconstructed as `Debug.Log(nowPlayer.shopState)`
+  (int boxed to object), matching the `shopState` read immediately after. This
+  affects only a diagnostic log call, not confirm flow.
+
+## Changes
+
+Added (no existing files modified):
+
+- `taming/overrides/Assets/Scripts/Assembly-CSharp/ConfirmWindowManager.cs` —
+  3,632 bytes, sha256 `e1240d6189047d9888347f96876e52d3af3cab804b3eed3e95e7ca56c029224d`
+  (baseline `newpass7` 5,316 bytes, sha256
+  `f8b8a3ce99106c30254fa3f84c46389ada6bfb348de099592007f2ef98ccbc23`).
+- `taming/overrides/MANIFEST.agent-36.json` — target path, hashes, per-method IL
+  evidence, raw + integrated error deltas, disclosed hypothesis.
+- `taming/tam02/agent-36/compile_evidence.json` — baseline/after compile numbers,
+  per-file deltas, log/JSON hashes.
+- `reports/helpers/tam02-agent-36.md` — this report.
+
+## Verification
+
+Environment: Windows RDP `C:\dgps4-a36`, Python 3.12.10, .NET SDK 9.0.124 (Roslyn
+`csc.dll`), `compile_real.py` from `origin/agent-59/tam02` with CSC path adjusted
+to `C:\Program Files\dotnet\sdk\9.0.124\Roslyn\bincore\csc.dll`, 240 refs from
+`C:\taming\unityrefs\refs2`, real `System.Runtime.CompilerServices.Unsafe.dll`
+(19,256 B), recovered DLL sha256 verified `2B28D301...C6C3F8D`.
+
+Commands actually run:
+
+```powershell
+# local harness prep (peer copies: agent-7 newpass7/refs/tools/dotnet-tools/DLL, agent-37 refs2/full_acs.il)
+python C:\taming\compile_real.py --src C:\taming\newpass7 --log C:\taming\base.log --json C:\taming\base.json --refs C:\taming\unityrefs\refs2 --real-unsafe C:\taming\System.Runtime.CompilerServices.Unsafe.dll
+# {"rc":1,"sources":388,"refs":240,"errors":17033,"files_with_errors":282,"files_zero_error":106,"files_zero_error_zero_markers":81}
+# ConfirmWindowManager.cs = 11 errors, 6 markers
+
+# raw newpass7 + this override only
+python C:\taming\compile_real.py --src C:\taming\raw36 --log C:\taming\raw36.log --json C:\taming\raw36.json --refs C:\taming\unityrefs\refs2 --real-unsafe C:\taming\System.Runtime.CompilerServices.Unsafe.dll
+# {"rc":1,"sources":388,"refs":240,"errors":17022,"files_with_errors":281,"files_zero_error":107,"files_zero_error_zero_markers":82}
+# per-file delta: ConfirmWindowManager.cs 11 -> 0 (only file changed); markers 6 -> 0; 0 diagnostics mention it
+
+# owner pass5 tree rebuilt locally: newpass7 + origin/agent-59/tam02 overrides + wip_partial
+git -C repo archive origin/agent-59/tam02 taming/overrides/Assets/Scripts/Assembly-CSharp taming/tam02/wip_partial/Assets/Scripts/Assembly-CSharp | tar -x -C C:\taming\owner59
+python C:\taming\compile_real.py --src C:\taming\integ36 --log C:\taming\integ36_before.log --json C:\taming\integ36_before.json --refs C:\taming\unityrefs\refs2 --real-unsafe C:\taming\System.Runtime.CompilerServices.Unsafe.dll
+# {"rc":1,"sources":388,"refs":240,"errors":13928,"files_with_errors":139,"files_zero_error":249,"files_zero_error_zero_markers":226}
+# after copying override into integ36:
+python C:\taming\compile_real.py --src C:\taming\integ36 --log C:\taming\integ36_after2.log --json C:\taming\integ36_after2.json --refs C:\taming\unityrefs\refs2 --real-unsafe C:\taming\System.Runtime.CompilerServices.Unsafe.dll
+# {"rc":1,"sources":388,"refs":240,"errors":13924,"files_with_errors":138,"files_zero_error":250,"files_zero_error_zero_markers":227}
+# per-file delta: ConfirmWindowManager.cs 4 -> 0 (only file changed); markers 6 -> 0; 0 diagnostics mention it
+```
+
+- Raw baseline delta: **-11 errors, -1 error file, +1 zero-error, +1 zero-marker**
+  (17,033/282/106/81 -> 17,022/281/107/82).
+- Owner pass5 integrated delta: **-4 errors, -1 error file, +1 zero-error,
+  +1 zero-marker** (13,928/139/249/226 -> 13,924/138/250/227). The local
+  integrated baseline is 13,928 vs owner's 13,936 because this tree uses
+  `newpass7` instead of the raw export scripts; the delta is isolated to
+  `ConfirmWindowManager.cs` and exact.
+- Marker scan on override for
+  `NoteDecompilerIssue|//IL_|Cpp2IL|Method not found|Unmanaged memory|Dummy class|__ldftn`:
+  **0 matches**.
+- Note: `.NET 9.0.124` csc reports 17,033 baseline errors vs owner's 17,031 on
+  .NET 10.0.405 (2 extra diagnostics overall, same per-file counts for this file).
+
+## Handoff / Next steps
+
+- Owner/integrator can lift
+  `taming/overrides/Assets/Scripts/Assembly-CSharp/ConfirmWindowManager.cs`,
+  `taming/overrides/MANIFEST.agent-36.json` and
+  `taming/tam02/agent-36/compile_evidence.json`. No dependency on other pending
+  overrides; compiles cleanly on raw `newpass7` and on the owner pass5 tree.
+- Behavior is IL-confirmed except the single disclosed log-only hypothesis
+  (`Debug.Log(nowPlayer.shopState)` boxed argument lost by Cpp2IL). Runtime
+  validation in Unity Editor / device remains PENDING with the rest of tam02.
+
