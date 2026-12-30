@@ -1,0 +1,541 @@
+{
+  "schema": "p06.agent12.u08.v1",
+  "task": "p06",
+  "helper": "agent-12",
+  "slice": "U08",
+  "title": "Shipping-exe semantics for the search/interact targeting pipeline (DT_TargetPreset_Interact) and result conversion",
+  "generated_utc": "2026-12-30",
+  "source": {
+    "exe": "PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "exe_path_original": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "size_bytes": 151393064,
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "image_base": "0x140000000",
+    "method": "capstone 5.0.7 disassembly over PE section VA mapping (no Ghidra); constants and strings read directly from the exe image; data preset values from pre-existing repo analysis/gameplay/search_mode.json (decoded cooked asset)",
+    "not_committed_binary": true
+  },
+  "confidence_legend": {
+    "CONFIRMED": "Directly observed in exe instructions/bytes or decoded asset data; reproducible with tools/rev/p06_agent12_u08_probe.py --verify --exe <path>.",
+    "STRONG_INFERENCE": "Behavior is confirmed from instruction uses and asset values, but the UPROPERTY display name mapping to a raw bit/field is inferred (serialized asset properties not yet mapped to native offsets).",
+    "HYPOTHESIS": "Plausible public-UE/API naming or unverified detail; listed in hypotheses[] and unresolved_and_next_probes[]."
+  },
+  "addresses": {
+    "classes": {
+      "TargetingSelectionTask_Trace": {
+        "vtable_va": "0x14781fc88",
+        "static_class_va": "0x144c71d50",
+        "ctor_va": "0x144c74d90",
+        "wide_name_va": "0x14781ac62",
+        "native_size_hint": "0x178 (per class registration region)",
+        "slots": {
+          "84": "0x144c7ba90 (request prep, sets state+4=1 when task matches)",
+          "85": "0x144c77b30 (Execute: active-request -> complex path 0x144c78390, else legacy 0x144c79480)",
+          "86": "0x141148e30 (returns 0)",
+          "87": "0x141148e30 (returns 0; additional-ignore-actors getter slot shim)",
+          "88": "0x144c7b6c0 (trace rotation getter)",
+          "89": "0x144c7b330 (box half extents getter)",
+          "90": "0x144c7b440 (capsule half height getter)",
+          "91": "0x144c7b6b0 (radius getter)",
+          "92": "0x144c7b950 (trace length getter)",
+          "93": "0x144c7b7b0 (trace direction getter)",
+          "94": "0x144c7b030 (source offset getter)",
+          "95": "0x144c7ac70 (source location getter)"
+        },
+        "confidence": "CONFIRMED (vtable slots and getters; see complex/legacy notes)"
+      },
+      "TargetingFilterTask_ActorClass": {
+        "vtable_va": "0x14781efa0",
+        "static_class_va": "0x144c73ac0",
+        "ctor_va": "0x144c74b70",
+        "slot87_filter_va": "0x144c7d870",
+        "wide_name_va": "0x1478186b2",
+        "confidence": "CONFIRMED"
+      },
+      "TargetingFilterTask_SortByDistance": {
+        "vtable_va": "0x14781f2f0",
+        "static_class_va": "0x144c71c70",
+        "ctor_va": "0x144c74be0",
+        "slot85_exec_va": "0x144c77be0",
+        "slot87_get_score_va": "0x144c7a990",
+        "wide_name_va": "0x147818a62",
+        "confidence": "CONFIRMED"
+      },
+      "BCS_TargetingFilterTask_InteractSide": {
+        "vtable_va": "0x147931d68",
+        "ctor_va": "0x144d31740",
+        "slot87_filter_va": "0x144dcd460",
+        "wide_name_va": "0x14792b022",
+        "confidence": "CONFIRMED (vtable/ctor also match agent-50 p41 partial findings)"
+      },
+      "BCS_TargetingFilterTask_Occluded": {
+        "vtable_va": "0x147932080",
+        "ctor_va": "0x144d31770",
+        "slot87_filter_va": "0x144dcd600",
+        "wide_name_va": "0x14792b942",
+        "confidence": "CONFIRMED (vtable/ctor also match agent-50 p41 partial findings)"
+      },
+      "TargetingFilterTask_BasicFilterTemplate": {
+        "wide_name_va": "0x1478187c2",
+        "slot84_prep_va": "0x144c7ba90",
+        "slot85_exec_va": "0x144c776c0",
+        "notes": "Base filter Execute walks results TArray backwards, calls virtual slot87 filter(this, requestHandlePtr, candidate); true removes candidate via memmove (0x1467d653b) and decrements count. Therefore slot87 convention: TRUE = FILTER OUT / REMOVE, FALSE = KEEP."
+      },
+      "BCS_InteractObject": {
+        "static_class_thunk": "0x144d042a0",
+        "fields": {
+          "root_component": "0x1b8",
+          "root_loc": "comp+0x210 (FVector doubles, X/Y/Z at +0x210/+0x218/+0x220)",
+          "root_quat": "comp+0x1f0..+0x210 (quaternion doubles)",
+          "lazy_rotator_cache": "comp+0x1d8",
+          "front_restricted": "byte +0x2e0",
+          "front_yaw_offset_deg": "float +0x2e4",
+          "subsystem_tag": "byte +0x2e8"
+        }
+      }
+    },
+    "functions": {
+      "0x144dc94a0": {"name": "BCS front-yaw helper", "size": 132, "role": "returns bool: is point in front of interact object (with yaw offset and dead zone)"},
+      "0x144dcd460": {"name": "BCS_TargetingFilterTask_InteractSide::slot87", "role": "filter out if subsystem tag mismatch or source position not in candidate front cone"},
+      "0x144dcd600": {"name": "BCS_TargetingFilterTask_Occluded::slot87", "role": "filter out if candidate is occluded along trace; ignores ShapeComponent hits while re-tracing (32 max)"},
+      "0x144c7d870": {"name": "TargetingFilterTask_ActorClass::slot87", "role": "filter by ignored/required class arrays"},
+      "0x144c77be0": {"name": "TargetingFilterTask_SortByDistance::slot85", "role": "score candidates, normalize by max, add signed score, sort ascending"},
+      "0x144c7a990": {"name": "SortByDistance GetScore", "role": "squared distance (or custom metric 0x1423f3670) float score"},
+      "0x144c75040": {"name": "sort helper (introsort-style, score ascending)", "role": "used when task byte+0x28 bit1 == 0 (DT default)"},
+      "0x144c75cf0": {"name": "sort helper (heap-sift style, score ascending)", "role": "used when task byte+0x28 bit1 == 1"},
+      "0x14297a570": {"name": "division guard / normalize", "role": "double a/b; if b==0 return 0.0 (confirmed bytes: 0f57d2660f2eca7405f20f5ec1c30f57c0c3)"},
+      "0x144c77b30": {"name": "TargetingSelectionTask_Trace::slot85", "role": "requests state active (state+5 bit0) -> complex 0x144c78390; else legacy 0x144c79480"},
+      "0x144c78390": {"name": "Trace complex path", "role": "shape/line sweep via channel/profile, ignore list, async callback dispatch"},
+      "0x144c79480": {"name": "Trace legacy path", "role": "partially decoded; not used while request state active"},
+      "0x144c7b7b0": {"name": "trace direction getter (slot93)", "role": "ExplicitTraceDirection if non-zero else source actor forward"},
+      "0x144c7ac70": {"name": "source location getter (slot95)", "role": "rec.actor -> 0x142400550(actor,out); else rec+0x10 vector; rec null -> 0"},
+      "0x144c7b9f0": {"name": "complex trace async callback", "role": "converts hits to results via 0x144c7c910, sets state+4=3 on matching active task"},
+      "0x144c7c910": {"name": "hit -> result converter", "role": "dedupe by resolved weak object at +0xb8, append 0x108-byte result entries, defaults, copy 0x100 hit bytes"},
+      "0x144c7bbb0": {"name": "complex query ignore helper", "role": "adds rec.actor if task+0x170&4, rec.actor2 if &8, plus slot87/legacy additional ignore actors"},
+      "0x144c7a260": {"name": "source/request record getter", "role": "map 0x148af8b18/0x148af8b20, stride 0x40; fields actor +0, actor2 +8, source vector +0x10..+0x28, state +4, flags +5"},
+      "0x144c7a0e0": {"name": "request state record getter", "role": "map 0x148af8a58/0x148af8a60, stride 0x0c; [rec]=task-slot index dword, +4 state byte, +5 flags byte"},
+      "0x144c7a360": {"name": "request state record getter-or-add", "role": "same map; inserts via 0x144c740c0 if missing"},
+      "0x144c7a2e0": {"name": "task-slot map getter", "role": "map 0x148af8a40/0x148af8a48, stride 0x10, returns pointer; dereferenced as TArray* of task pointers"},
+      "0x144c7a3f0": {"name": "results TArray getter", "role": "map 0x148af8a28/0x148af8a30, entry stride 0x18, creates via 0x144c73ff0; element stride 0x108"},
+      "0x144c7daa0": {"name": "request start/register", "role": "initializes tick-map entry 0x144c7bd90 (stride 0x38, table 0x148af8a70), gets state record, sets state+5|=1, [state]=0, state+4=0, appends request id to subsystem TArray +0x40"},
+      "0x144c7dbd0": {"name": "request tick/update routine", "role": "partially analyzed; walks tick map table 0x148af8a70 stride 0x38 and state map stride 0x0c"},
+      "0x1423f3670": {"name": "SortByDistance custom metric helper", "role": "called only if task byte+0x30 != 0; returns float distance (not exercised by DT defaults); body not fully decoded"},
+      "0x142cca750": {"name": "closest point on actor helper", "role": "copies input point to out; resolves actor+0x268 virtual +0xa0; tail-calls 0x142bae3e0(component,point,out), returns -1.0 if no component"},
+      "0x142612f60": {"name": "collision query params ctor", "role": "used by Occluded and complex trace; complex passes task+0x170 bit0 as 4th arg"},
+      "0x142619590": {"name": "query ignore add", "role": "adds actor/object pointer to query ignore list (used by Occluded for source actor and candidate object)"},
+      "0x142619690": {"name": "query ignore add (hit actor)", "role": "adds hit ShapeComponent actor to ignore list for next Occluded trace iteration"},
+      "0x1426195f0": {"name": "query ignore add array", "role": "adds TArray of actors; used for extra ignore actors from slot87 getter in complex path"},
+      "0x14262b360": {"name": "line trace single by channel (Occluded)", "role": "signature observed: (world, outHit, start, end, channel, queryParams, responseParams)"},
+      "0x14283de60": {"name": "trace type query -> collision channel wrapper", "role": "0x142625700 then 0x142621e60(engine, 1, enum)"},
+      "0x14261be80": {"name": "complex shape sweep by channel (sphere/capsule/box)"},
+      "0x14261b370": {"name": "complex line trace by channel"},
+      "0x14261c000": {"name": "complex shape sweep by profile"},
+      "0x14261b620": {"name": "complex line trace by profile"}
+    },
+    "globals": {
+      "results_map_data": "0x148af8a28",
+      "results_map_count": "0x148af8a30",
+      "task_slot_map_data": "0x148af8a40",
+      "task_slot_map_count": "0x148af8a48",
+      "state_map_data": "0x148af8a58",
+      "state_map_count": "0x148af8a60",
+      "tick_map_data": "0x148af8a70",
+      "tick_map_count": "0x148af8a78",
+      "source_record_map_data": "0x148af8b18",
+      "source_record_map_count": "0x148af8b20",
+      "occluded_global_subsystem_data_class": "0x148af8ae0",
+      "occluded_weak_globals": "0x148b00c60 (candidate/interact obj) and 0x148b00c68 (occluder obj); .bss runtime-initialized",
+      "occluded_filter_name": "BCS_InteractOcclusion (ascii 0x14793af98)"
+    },
+    "constants": {
+      "0x146926398": {"kind": "double", "value": 1.0, "use": "front helper / trace direction norm equality; SortByDistance ascending factor"},
+      "0x14693f1e8": {"kind": "double", "value": -1.0, "use": "SortByDistance descending factor"},
+      "0x1469262f0": {"kind": "double", "value": 9.99999993922529e-09, "use": "direction/XY length-squared zero threshold (~1e-8)"},
+      "0x14694ed48": {"kind": "double", "value": 9.999999747378752e-05, "use": "front helper 2D dead zone (both |dx| and |dy| <= this -> true)"},
+      "0x146952eb8": {"kind": "double", "value": 360.0, "use": "rotator->forward deg/rad helpers"},
+      "0x146952d88": {"kind": "double", "value": 0.017453292519943295, "use": "pi/180"},
+      "0x14693de90": {"kind": "float", "value": -1.0, "use": "0x142cca750 failure return; 0x1423f3670 initial"},
+      "0x14862d270": {"kind": "24-byte zero vector", "use": "default (0,0,0)"},
+      "0x14862d398": {"kind": "double", "value": 1.0, "use": "default rotator component (at +0x10 of default rotation triple)"}
+    },
+    "strings": {
+      "wide_utf16le": {
+        "TargetingSelectionTask_Trace": "0x14781ac62",
+        "TargetingFilterTask_ActorClass": "0x1478186b2",
+        "TargetingFilterTask_SortByDistance": "0x147818a62",
+        "TargetingFilterTask_BasicFilterTemplate": "0x1478187c2",
+        "ETargetingTraceType": "0x147819d18",
+        "TargetingSelectionTask_AOE": "0x14781c092",
+        "TargetingSelectionTask_SourceActor": "0x147818712",
+        "BCS_TargetingFilterTask_InteractSide": "0x14792b022",
+        "BCS_TargetingFilterTask_Occluded": "0x14792b942",
+        "NoCollision": "0x14781f970"
+      },
+      "ascii": {
+        "BCS_InteractOcclusion": "0x14793af98",
+        "bAscending": "0x14781b910",
+        "bComplexTrace": "0x14781abd0",
+        "bMultiTrace": "0x14781abe0",
+        "bIgnoreSourceActor": "0x146d263d0",
+        "bIgnoreInstigatorActor": "0x14781bdf0",
+        "ExplicitTraceDirection": "0x14781abb8",
+        "Trace property names (at 0x14781aad0..0x14781abe0)": "TraceType, DefaultSweptTraceRadius, DefaultSweptTraceCapsuleHalfHeight, DefaultSweptTraceBoxHalfExtentX/Y/Z, DefaultSweptTraceRotation, DefaultTraceLength, ExplicitTraceDirection, bComplexTrace, bMultiTrace",
+        "ENUM strings": "ETargetingTraceType::Line 0x147818e80, ::Sphere 0x147818ea0, ::Capsule 0x147818ec0, ::Box 0x147818ee0"
+      }
+    }
+  },
+  "struct_layouts": {
+    "candidate_result_element_0x108": {
+      "stride": "0x108",
+      "fields": {
+        "+0x28..+0x40": "FVector hit location (doubles); used as Occluded target when +0xad bit0 set",
+        "+0x4": "float written 1.0f on new results (default)",
+        "+0xa4": "dword written -1 on new results (default)",
+        "+0xad": "byte flags: bit0 = use hit location as occluded trace target; bit1 = skip Occluded filter",
+        "+0xb8": "weak object pointer (BCS_InteractObject); resolved by 0x142843b30",
+        "+0xc8": "weak ptr struct {qword 0, dword -1, byte 0} on new results",
+        "+0xd8": "weak actor pointer; resolved by 0x141504aa0",
+        "+0x100": "float score; initialized 0.0f by hit conversion; added to by SortByDistance"
+      }
+    },
+    "request_source_record_0x40": {
+      "getter": "0x144c7a260(handle dword)",
+      "stride": "0x40",
+      "fields": {
+        "+0x0": "AActor* actor",
+        "+0x8": "AActor* actor2 (second/instigator actor)",
+        "+0x10..+0x28": "FVector source vector (used when actor is null)",
+        "+0x4": "byte state (set 2/3 by slot84/85 bookkeeping)",
+        "+0x5": "byte flags (bit0 request active, bit1/bit2 set by async helpers)"
+      }
+    },
+    "request_state_record_0x0c": {
+      "getter": "0x144c7a0e0 / 0x144c7a360",
+      "stride": "0x0c map entry (4-byte id + payload)",
+      "fields": {
+        "+0x0": "dword task-slot index (used with 0x144c7a2e0 task pointer array)",
+        "+0x4": "byte state (0 idle, 1/2/3 stages)",
+        "+0x5": "byte flags (bit0 active: set by 0x144c7daa0, cleared/checked by trace slot85; bit1/2 async)"
+      }
+    },
+    "trace_task_fields": {
+      "+0x28": "byte ETargetingTraceType (ctor default 0=Line; Line=0 Sphere=1 Capsule=2 Box=3)",
+      "+0x29": "byte ETraceTypeQuery channel",
+      "+0x2c": "qword FName CollisionProfileName; compared with L\"NoCollision\" at 0x14781f970 via 0x14130a6e0",
+      "+0x38": "float DefaultSweptTraceRadius (default 10.0)",
+      "+0x60": "float DefaultSweptTraceCapsuleHalfHeight (default 10.0)",
+      "+0x88/+0xb0/+0xd8": "float DefaultSweptTraceBoxHalfExtent X/Y/Z (default 10.0)",
+      "+0x100..+0x118": "FRotator DefaultSweptTraceRotation (default 0,0,0)",
+      "+0x118": "float DefaultTraceLength (default 10.0)",
+      "+0x140..+0x158": "FVector DefaultSourceOffset (default 0,0,0)",
+      "+0x158..+0x170": "FVector ExplicitTraceDirection (default 0,0,0)",
+      "+0x170": "byte flags; ctor sets (old & 0xf2) | 2 (bit1=1, bit0/2/3=0). Complex: bit0 -> query ctx ctor arg4; bits2/3 gate rec.actor / rec.actor2 ignore additions; legacy: bit1 selects variant"
+    },
+    "filter_actor_class_fields": {
+      "+0x28/+0x30": "RequiredActorClassFilters TArray data/count",
+      "+0x38/+0x40": "IgnoredActorClassFilters TArray data/count"
+    },
+    "filter_sort_by_distance_fields": {
+      "+0x28": "byte flags; ctor: (old & 0xfd) | 1 => bit0=1 (ascending/factor+1), bit1=0 (introsort helper)",
+      "+0x30": "byte use_custom_metric (ctor 0); if !=0 calls 0x1423f3670(obj,&sourcePos,byte+0x31,&out,0)",
+      "+0x31": "byte custom metric bool (ctor 1)"
+    },
+    "filter_occluded_fields": {
+      "+0x28": "byte trace channel (ctor word +0x28 = 0x0103 -> byte+0x28 = 0x03)",
+      "+0x29": "byte ignore_shape_components (ctor = 1); when 0 any hit occludes; when 1 ShapeComponent hits are added to ignore and trace repeats",
+      "+0x30/+0x38/+0x40": "FVector SourceOffset (ctor default 0,0,0; DT preset sets 0,0,80)"
+    }
+  },
+  "algorithms": {
+    "front_yaw_helper_0x144dc94a0": {
+      "confidence": "CONFIRMED",
+      "pseudocode": [
+        "if byte[obj+0x2e0] == 0: return True",
+        "ownerComp = [obj+0x1b8]",
+        "loc = ownerComp ? compLoc(ownerComp [+0x210,+0x218,+0x220]) : (0,0,0)",
+        "dx = point.x - loc.x; dy = point.y - loc.y",
+        "eps = double 0x14694ed48 (~1e-4)",
+        "if abs(dx) <= eps and abs(dy) <= eps: return True",
+        "quat = ownerComp ? [comp+0x1f0..+0x210] : identity; rotate = 0x142398d10(comp+0x1d8, quat) cache; rotator = 0x14125cb50(quat) (3 doubles pitch,yaw,roll at cache+0x20..+0x38)",
+        "rotator.Yaw += float[obj+0x2e4]",
+        "fwd = 0x141260e10(rotator) via deg->rad 0x146952d88, 360 at 0x146952eb8, sincos 0x1467caf70",
+        "fx,fy = fwd.X,fwd.Y; l2 = fx*fx + fy*fy",
+        "if l2 == 1.0: keep; elif l2 < 1e-8: fx=fy=0; else fx/=sqrt(l2), fy/=sqrt(l2)",
+        "return (fx*dx + fy*dy) > 0.0"
+      ]
+    },
+    "interact_side_0x144dcd460": {
+      "confidence": "CONFIRMED",
+      "pseudocode": [
+        "obj = resolve_weak_object(&candidate+0xb8); if !obj: return False (keep)",
+        "if !obj->IsA(BCS_InteractObject 0x144d042a0): return False",
+        "worldLike = 0x1424009c0(obj)",
+        "if worldLike: sub = 0x142f072e0(worldLike+0x9e8, BCS_SearchModeSubsystem class 0x144d061c0)",
+        "  if sub && byte[sub+0x210] != byte[obj+0x2e8]: return True (filter out)",
+        "rec = 0x144c7a260(handle); if !rec: return False",
+        "if rec->actor:",
+        "  if rec->actor->rootComp: source = rootComp loc",
+        "  else: source = (0,0,0)",
+        "else:",
+        "  if rec->sourceVec == (0,0,0): return False",
+        "  source = rec->sourceVec",
+        "return !front_yaw_helper(obj, &source)   # true = filter out"
+      ]
+    },
+    "actor_class_0x144c7d870": {
+      "confidence": "CONFIRMED",
+      "pseudocode": [
+        "obj = resolve_weak_object(&candidate+0xb8); if !obj: return True (filter out)",
+        "cls = obj->class; if class_hierarchy_contains(cls, any filter in ignored[+0x38]): return True",
+        "if class_hierarchy_contains(cls, any filter in required[+0x28]): return False",
+        "return required_count > 0   # empty required list keeps candidate"
+      ],
+      "dt_preset": "Required = [BP_InteractObjectReward, BP_InteractObject_Rabbit]; Ignored empty. Only candidates whose class chain contains one of those two classes are kept."
+    },
+    "occluded_0x144dcd600": {
+      "confidence": "CONFIRMED",
+      "pseudocode": [
+        "if candidate[+0xad] & 2: return False (keep, not filtered)",
+        "obj = resolve_weak_object(candidate+0xb8); rec = requestRecord(*(u32*)handle); src = rec ? rec->actor : null",
+        "if !obj || !src: return False; world = world(src); if !world: return False",
+        "TraceStart = (rootComp(src) ? rootComp loc : 0) + task.SourceOffset(task+0x30/38/40)",
+        "TargetPoint = rootComp(obj) ? rootComp loc : 0",
+        "if candidate[+0xad] & 1: TargetPoint = candidate[+0x28..+0x40] hit location",
+        "else if weakActor(actor resolve candidate+0xd8):",
+        "  ret = 0x142cca750(actor, &TraceStart, &outPoint, 0)",
+        "  if ret > 0.0: TargetPoint = outPoint",
+        "ctx = queryParamsCtor(0x142612f60, category BCS_InteractOcclusion +0x148b00c50/58, ..., 0, 0)",
+        "add_ignore(ctx, src); add_ignore(ctx, obj)",
+        "for i in 0..31:",
+        "  zero 0x100 hit struct",
+        "  hit = 0x14262b360(world, &hitStruct, &TraceStart, &TargetPoint, byte[task+0x28], &ctx, 0x148965790)",
+        "  if !hit: return False (keep)",
+        "  hitActor = resolve_weak_actor(hit+0xd8)",
+        "  if byte[task+0x29] == 0 || !hitActor || !hitActor->IsA(ShapeComponent 0x1426da430):",
+        "    update weak globals 0x148b00c60/68; return True (occluded/filter out)",
+        "  add_ignore(ctx, hitActor); continue",
+        "return False (keep after 32 ShapeComponent hits)"
+      ],
+      "dt_preset_defaults": "SourceOffset=(0,0,80); channel=3, ignore_shape_components=1 from ctor (not serialized); string category at 0x14793af98"
+    },
+    "sort_by_distance_0x144c77be0": {
+      "confidence": "CONFIRMED",
+      "get_score_pseudocode": [
+        "source = rec ? (rec->actor ? (rootComp(actor)? loc : 0) : (rec->sourceVec == 0 ? 0 : rec->sourceVec)) : 0",
+        "obj = resolve_weak_object(candidate+0xb8); if !obj: return 0.0f",
+        "if byte[task+0x30] != 0:",
+        "  d = 0x1423f3670(obj, &source, byte[task+0x31], &out, 0)   # float",
+        "  if d >= 0.0f (comiss; unordered falls back): return float(d*d)   # mulss single precision",
+        "loc = rootComp(obj) ? loc : 0",
+        "return float32( (loc.x-source.x)^2 + (loc.y-source.y)^2 + (loc.z-source.z)^2 )  # double math then cvtsd2ss"
+      ],
+      "exec_pseudocode": [
+        "stateRec = 0x144c7a0e0(handle); if active(bit0) && task matches stateRec: stateRec+4 = 2",
+        "results = 0x144c7a160(handle) TArray of 0x108 elements",
+        "compute float score for each candidate via GetScore, store in temp TArray<float>, maxScore starts 0.0f and takes max",
+        "if all candidates scored and count > 0:",
+        "  factor = (byte[task+0x28] & 1) ? +1.0d : -1.0d",
+        "  for each candidate: norm = div_guard(double(score), double(maxScore)); candidate.score += float32(double(norm) * factor)",
+        "if byte[task+0x28] & 2: sort 0x144c75cf0 (heap-sift ascending) else sort 0x144c75040 (introsort ascending)",
+        "if task matches active state: stateRec+4 = 3"
+      ],
+      "sort_order_proof": "0x144c75040 scans left while score<=pivot (0x144c7528f..a0) and right while pivot<=score (0x144c752a7..bf); 0x144c75cf0 sifts when parent>child (0x144c75d3e..d4c) and 2-element case swaps [2,1]->[1,2]; both ascending.",
+      "dt_effective": "ctor defaults flags=1 => ascending factor +1, normalized score ascending => NEAREST candidate first; bit1=0 => introsort helper; byte+0x30=0 => squared 3D root-component distance (no custom metric); byte+0x31=1."
+    },
+    "trace_slot85_0x144c77b30_and_complex_0x144c78390": {
+      "confidence": "CONFIRMED (geometry/query/ignore/callback), legacy path partial",
+      "slot85": [
+        "state = 0x144c7a0e0(handle); if state && state+5&1 && 0x144c7a2e0(handle) task matches: state+4=2; state re-fetch",
+        "if state && state+5&1: 0x144c78390 (complex) else 0x144c79480 (legacy)"
+      ],
+      "complex_path": [
+        "world = world(rec->actor) || world(rec->actor2) || task virtual world (+0x170)",
+        "dir = dispatch(0x144c7b700) -> slot93 0x144c7b7b0: if ExplicitTraceDirection != 0 return it; else rec&&rec->actor ? forward(actor rotation via 0x142bae230 + 0x141260e10, fallback 0x144c7a6d0) : 0",
+        "normalize dir: len2==1 keep; len2<1e-8 -> 0; else /sqrt(len2)",
+        "startLoc = dispatch(0x144c7abc0) -> slot95 0x144c7ac70: rec null -> 0; rec->actor -> 0x142400550(actor,out); else rec->sourceVec(+0x10)",
+        "start = startLoc + dispatch offset(0x144c7ad90 -> slot94 0x144c7b030 = task+0x140); length = dispatch length(0x144c7b8c0 -> slot92 0x144c7b950 = task+0x118); end = start + dir*length",
+        "rotation: for trace types 2/3 dispatch 0x144c7b450 (slot88 0x144c7b6c0) else default zero constants 0x14862d470/480",
+        "ctx = 0x142612f60(&ctx, qword[0x148af8e38], &world?, byte[task+0x170]&1, 0)",
+        "0x144c7bbb0(task, handle, &ctx): if task+0x170&4 add rec->actor; if &8 add rec->actor2; plus slot87/extra ignore actors via 0x1426195f0",
+        "async callback object (0x28 bytes; vtable 0x146922b70->0x1478202b0; handle, thread id 0x141168230, weak task 0x141502df0, callback 0x144c7b9f0) stored in TArray",
+        "profile = FName[task+0x2c]; cmp 'NoCollision' (0x14130a6e0):",
+        "  equal -> channel = 0x14283de60(byte[task+0x29]); shape types 1/2/3 -> 0x14261be80 (sphere/capsule/box), type 0 -> 0x14261b370 (line)",
+        "  not equal -> shape -> 0x14261c000, line -> 0x14261b620",
+        "shape encodings: Sphere {dword 2, radius}; Capsule {dword 3, radius, halfHeight}; Box {dword 1, x, y, z}"
+      ],
+      "callback_0x144c7b9f0": "if requestId != 0 call 0x144c7c910(task, &requestId, datum+0x150); then state=0x144c7a0e0(id); if active+task match: state+4=3"
+    },
+    "hit_to_result_0x144c7c910": {
+      "confidence": "CONFIRMED",
+      "pseudocode": [
+        "if requestId == 0 or hitCount <= 0: return",
+        "results = 0x144c7a3f0(requestId) TArray<0x108>",
+        "for each 0x100-byte hit:",
+        "  obj = resolve_weak_object(hit+0xb8); if !obj: skip",
+        "  for existing result in results: if resolve_weak_object(result+0xb8) == obj: skip hit",
+        "  grow results (0x108 stride); zero 0x100 bytes; init defaults: dword+4=1.0f, dword+0xa4=-1, weak struct +0xc8={qword 0,dword -1,byte 0}, float+0x100=0.0f",
+        "  copy 0x100 hit bytes to result"
+      ]
+    },
+    "legacy_trace_0x144c79480": {
+      "confidence": "PARTIAL (not exercised by DT while request active)",
+      "observed": "Same start sequence as complex (world, direction normalize, start, length, rotation, flags). Reads byte[task+0x170]&2 to switch trace variants (allocates hit array via 0x14113f800/0x1425e8750 when bit1==0; otherwise single vs multi dispatch). Branches on FName == NoCollision to channel conversion 0x14283de60(byte[task+0x29]) vs profile. Calls 0x14262b460/0x1426389b0 (NoCollision branch) or 0x14262b2b0/0x1426381a0 / 0x14262b360/0x14262b220 / 0x14262c? variant depending on flags. Ignore helper 0x144c7bb00 reads separate object [ext+0x78] bits 2/4/8 (not task+0x170)."
+    }
+  },
+  "dt_target_preset_interact": {
+    "asset": "/Game/Bacchus/Gameplay/Search/Player/Ability/DT_TargetPreset_Interact",
+    "source": "analysis/gameplay/search_mode.json lines 24040-24118 and docs/gameplay/search_mode.md",
+    "task_order": [
+      {"index": 0, "task": "TargetingSelectionTask_Trace_0", "class": "TargetingSelectionTask_Trace", "runtime_class": "0x14781fc88"},
+      {"index": 1, "task": "TargetingFilterTask_ActorClass_0", "class": "TargetingFilterTask_ActorClass", "runtime_class": "0x14781efa0"},
+      {"index": 2, "task": "BCS_TargetingFilterTask_InteractSide_0", "class": "BCS_TargetingFilterTask_InteractSide", "runtime_class": "0x147931d68"},
+      {"index": 3, "task": "BCS_TargetingFilterTask_Occluded_0", "class": "BCS_TargetingFilterTask_Occluded", "runtime_class": "0x147932080"},
+      {"index": 4, "task": "TargetingFilterTask_SortByDistance_0", "class": "TargetingFilterTask_SortByDistance", "runtime_class": "0x14781f2f0"}
+    ],
+    "trace": {
+      "serialized": {
+        "TraceType": "ETargetingTraceType::Sphere",
+        "TraceChannel": "ETraceTypeQuery::TraceTypeQuery3",
+        "CollisionProfileName": "NoCollision",
+        "DefaultSweptTraceRadius": 5.0,
+        "DefaultTraceLength": 100.0,
+        "DefaultSourceOffset": {"X": 0.0, "Y": 0.0, "Z": 80.0},
+        "bComplexTrace": true,
+        "bIgnoreSourceActor": true
+      },
+      "runtime_mapping": {
+        "trace_type_byte_0x28": 1,
+        "sphere_radius_0x38": 5.0,
+        "length_0x118": 100.0,
+        "source_offset_0x140": [0.0, 0.0, 80.0],
+        "explicit_direction_0x158": [0.0, 0.0, 0.0],
+        "collision_profile_0x2c": "NoCollision (=> channel branch via 0x14283de60(byte+0x29))",
+        "flags_0x170": "ctor base 0x02; inferred effective 0x07 = bit0(bComplexTrace)+bit1(default)+bit2(bIgnoreSourceActor); see hypotheses H1/H2"
+      }
+    },
+    "actor_class": {
+      "RequiredActorClassFilters": ["BP_InteractObjectReward", "BP_InteractObject_Rabbit"],
+      "IgnoredActorClassFilters": []
+    },
+    "interact_side": {"serialized": {}},
+    "occluded": {
+      "serialized": {"SourceOffset": [0.0, 0.0, 80.0]},
+      "ctor_defaults": {"trace_channel": 3, "ignore_shape_components": 1}
+    },
+    "sort_by_distance": {
+      "serialized": {},
+      "ctor_defaults": {"flags": 1, "ascending": true, "heap_sort_variant": false, "use_custom_metric": false, "custom_metric_bool": true}
+    },
+    "effective_result_order": "Results are filtered by ActorClass (only reward/rabbit BP classes), InteractSide (same subsystem tag and source within candidate's front cone), Occluded (visible line trace from source root + (0,0,80) toward candidate root or hit point), then sorted by normalized squared distance ascending => result[0] is nearest valid interactable. K2 GA_SearchMode_Player_SearchInteractObject takes Array_Get(Targets,0) -> cast BCS_InteractObject -> StartFocus (agent-2 listing)."
+  },
+  "k2_flow_reference": {
+    "source": "agent-2 p06 K2 listing (analysis/gameplay/p06_agent2_search_bp_k2_listing.md, p06_agent2_search_bp_summary.json)",
+    "nodes": [
+      "S0072 AbilityTask_PerformTargeting.PerformTargetingRequest(self, DT_TargetPreset_Interact, true)",
+      "S0073 IsValid; S0076 bind OnTargetReady; S0077 ReadyForActivation; S0078 store async task",
+      "S0084-S0092 on ready: GetGameInstanceSubsystem(TargetingSubsystem) -> GetTargetingResultsActors -> Array_Get(0) -> dynamic cast BCS_InteractObject -> set Current Intractable Object -> StartFocus",
+      "S0094 Interacted(); S0096 IsValid; S0095-S0097 clears BCS_SearchModeSubsystem.CurrentInteractingObject on reward-rejected path",
+      "S0058-S0066 earlier check calls GetTargetingResultsActors and Array_IsNotEmpty; S0113/S0000 custom event receives TargetingRequestHandle"
+    ]
+  },
+  "hypotheses": [
+    {
+      "id": "H1",
+      "confidence": "STRONG_INFERENCE",
+      "claim": "Trace task byte+0x170 bit0 corresponds to UPROPERTY bComplexTrace (or the engine bTraceComplex flag it feeds).",
+      "evidence": "Complex path reads byte[task+0x170]&1 and passes it as arg4 to query params ctor 0x142612f60 (0x144c785b6..c2). DT serializes bComplexTrace=true. Ctor default bit0=0 matches default false. Raw field-to-UPROPERTY offset mapping not parsed from reflection."
+    },
+    {
+      "id": "H2",
+      "confidence": "STRONG_INFERENCE",
+      "claim": "byte+0x170 bit2 = bIgnoreSourceActor (adds rec->actor to ignore list), bit3 = bIgnoreInstigatorActor (adds rec->actor2), bit1 default=1 = bMultiTrace (legacy variant selector). DT bIgnoreSourceActor=true => effective flags 0x02|0x01|0x04=0x07.",
+      "evidence": "0x144c7bbb0 tests &4 then adds [rec] actor and &8 then adds [rec+8] actor. DT serializes bIgnoreSourceActor=true and no bMultiTrace (default true would explain ctor setting bit1). Property strings bComplexTrace 0x14781abd0, bMultiTrace 0x14781abe0, bIgnoreSourceActor 0x146d263d0, bIgnoreInstigatorActor 0x14781bdf0 exist. Exact reflection offsets not parsed."
+    },
+    {
+      "id": "H3",
+      "confidence": "HYPOTHESIS",
+      "claim": "Raw byte value for ETraceTypeQuery::TraceTypeQuery3 in task+0x29 is 2 under standard UE enum order; model uses 2 for the channel branch.",
+      "evidence": "Serialized asset display name is ETraceTypeQuery::TraceTypeQuery3; exe converts via 0x14283de60 -> 0x142625700 + 0x142621e60(engine,1,enum). Exact returned ECC channel not decoded."
+    },
+    {
+      "id": "H4",
+      "confidence": "STRONG_INFERENCE",
+      "claim": "Candidate/result +0xad bit0 means 'use stored hit location (+0x28..+0x40) as Occluded target point'; bit1 means 'skip Occluded filter'.",
+      "evidence": "Direct branches in 0x144dcd600: test [r8+0xad],2 -> early keep; test [rbx+0xad],1 -> copy [rbx+0x28..] to target. Names in source data unknown."
+    },
+    {
+      "id": "H5",
+      "confidence": "STRONG_INFERENCE",
+      "claim": "Occluded task byte+0x29 is a bool (name unknown) that when true (ctor default 1) ignores ShapeComponent hits and retries; when false any blocking hit occludes.",
+      "evidence": "0x144dcd87a cmp byte[rsi+0x29],0 -> treat hit as occluded if 0; otherwise check hitActor IsA ShapeComponent and add to ignore list/retry. DT leaves it at ctor default 1."
+    },
+    {
+      "id": "H6",
+      "confidence": "STRONG_INFERENCE",
+      "claim": "SortByDistance byte+0x28 bit0 is bAscending (property string 0x14781b910); bit1 selects heap-sift vs introsort sort helper; byte+0x30/+0x31 are a custom metric toggle/bool whose property names were not located.",
+      "evidence": "Ctor sets bit0=1 word+0x30=0x0100; factor +1 if bit0 else -1; two ascending sort helpers selected by bit1; 0x1423f3670 called with byte+0x31 when byte+0x30 != 0. DT serializes no properties so defaults apply."
+    },
+    {
+      "id": "H7",
+      "confidence": "HYPOTHESIS",
+      "claim": "0x142612f60 query params ctor arg4 (fed by byte+0x170&1) is the engine trace-complex flag; 0x142cca750 return value >0 means closest point on actor was found outside source point.",
+      "evidence": "Call signatures only; helper bodies partially decoded (0x142cca750 copies point, resolves actor+0x268 virtual +0xa0, tail-calls 0x142bae3e0 returning float; -1.0 if no component)."
+    }
+  ],
+  "cross_check_agent50": {
+    "reference": "agent-50 p41 helper docs/rev/p41_agent50_findings.md and analysis/rev/p41_agent50_bytefacts.json",
+    "agreements": [
+      "InteractSide slot 0x144dcd460 and Occluded slot 0x144dcd600 addresses, vtables 0x147931d68 / 0x147932080, ctors 0x144d31740 / 0x144d31770.",
+      "Occluded early out [candidate+0xad]&2, object/source/world checks, SourceOffset, line trace 0x14262b360, ShapeComponent class 0x1426da430, 32-iteration loop.",
+      "Front helper 0x144dc94a0 used by InteractSide."
+    ],
+    "extensions_and_corrections": [
+      "Agent-50 left Occluded predicate/return semantics partly unresolved; now fully labelled: return true = filter out; loop exhausted -> keep; +0x29==0 -> any hit occludes; +0x29==1 -> ShapeComponent hits added to ignore and retried.",
+      "Agent-50 did not decode 0x14297a570 branch: bytes show denominator==0 returns 0.0 (not numerator).",
+      "Added full ActorClass, SortByDistance (GetScore + sort helpers), complex trace geometry/query/ignore, hit->result conversion, request table/state layout, DT preset runtime mapping."
+    ]
+  },
+  "unresolved_and_next_probes": [
+    {
+      "item": "Exact UPROPERTY->native offset/bit mapping for Trace task byte+0x170 bits (bComplexTrace/bMultiTrace/bIgnoreSourceActor/bIgnoreInstigatorActor), SortByDistance bit names (+0x28 bit1, +0x30/+0x31), and Occluded +0x29 bool name.",
+      "next_probe": "Parse the cooked DT_TargetPreset_Interact.uasset tag stream (or live preset object memory) and dump property values at the native offsets; or set a debugger read breakpoint on 0x144c785b6 (movzx ebx,[rdi+0x170]) during GA_SearchMode_Player_SearchInteractObject and log the byte for the loaded preset."
+    },
+    {
+      "item": "Raw TraceTypeQuery3 -> ECollisionChannel numeric mapping (0x14283de60 -> 0x142625700/0x142621e60) and complex sweep dispatch details inside 0x14261be80 / 0x14261c000 (async vs sync behavior, callback data).",
+      "next_probe": "Disassemble 0x142625700 and 0x142621e60 or breakpoint at 0x14283de60 with ecx=2; capture return value. For runtime confirmation, breakpoint 0x14261be80 during search targeting."
+    },
+    {
+      "item": "SortByDistance custom metric helper 0x1423f3670 full body (not exercised by DT defaults byte+0x30=0).",
+      "next_probe": "Continue disassembly of 0x1423f3670 and helper 0x1423f0c40/0x1423e7490 to identify bounds/closest-point metric; only needed for presets that enable it."
+    },
+    {
+      "item": "Legacy trace path 0x144c79480 and helper 0x144c7bb00 (separate [ext+0x78] bits 2/4/8); request async state machine 0x144c7dbd0 and flags bit1/bit2 lifecycle.",
+      "next_probe": "Not on DT path once 0x144c7daa0 marks state+5 bit0 active; decode only if other targeting presets or async OnTargetReady timing need exact replication."
+    },
+    {
+      "item": "Closest-point helper 0x142cca750 virtual component chain (actor+0x268 vtable+0xa0 -> 0x142bae3e0) return semantics (distance >0 vs hit/penetration).",
+      "next_probe": "Inspect 0x142bae3e0 and the virtual target; or log returns in-game when tracing toward interact objects around collision shapes."
+    },
+    {
+      "item": "In-game verification vector: multiple interactables (reward/rabbit/non-matching BP), behind vs front, occluded by wall vs by ShapeComponent trigger, equal distances.",
+      "next_probe": "Prepare save with known interact object transforms and run the Windows shipping build under debugger/WARP capture; log candidates before/after each filter slot 87 and final results array order. Compare with tools/rev/p06_agent12_u08_probe.py model."
+    }
+  ],
+  "verification": {
+    "tools": {
+      "probe": "tools/rev/p06_agent12_u08_probe.py",
+      "tests": "tests/rev/test_p06_agent12_u08.py"
+    },
+    "commands": [
+      "python tools/rev/p06_agent12_u08_probe.py --verify --exe <shipping exe>",
+      "python -m pytest -q tests/rev/test_p06_agent12_u08.py"
+    ],
+    "environment": {"python": "3.12.10", "pytest": "9.2.0", "capstone_used_during_analysis": "5.0.7", "pefile_used_during_analysis": "2024.8.26"},
+    "results": {
+      "self_test": "ALL PASS",
+      "exe_signatures_constants_strings": "36 checked, 0 failed, ALL PASS",
+      "pytest": "25 passed",
+      "exe_sha256_rechecked": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+      "exe_size_rechecked": 151393064
+    }
+  }
+}
