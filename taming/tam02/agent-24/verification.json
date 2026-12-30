@@ -9,10 +9,10 @@
     "files_zero_error_zero_markers": 94
   },
   "after": {
-    "errors": 17240,
-    "files_with_errors": 261,
-    "files_zero_error": 127,
-    "files_zero_error_zero_markers": 99
+    "errors": 17213,
+    "files_with_errors": 259,
+    "files_zero_error": 129,
+    "files_zero_error_zero_markers": 101
   },
   "per_file": {
     "Reception/Controllers/ReceptionDebugInitializer.cs": {
@@ -24,6 +24,18 @@
     "Reception/Controllers/TurnManager.cs": {
       "raw_errors": 10,
       "raw_markers": 101,
+      "new_errors": 0,
+      "new_markers": 0
+    },
+    "Reception/UI/GuestInfoRow.cs": {
+      "raw_errors": 14,
+      "raw_markers": 53,
+      "new_errors": 0,
+      "new_markers": 0
+    },
+    "Reception/UI/TopInfoUI.cs": {
+      "raw_errors": 13,
+      "raw_markers": 40,
       "new_errors": 0,
       "new_markers": 0
     },
