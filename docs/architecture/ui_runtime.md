@@ -14,11 +14,11 @@ is available to the host `SoftwareQuadSink`/text demos today and to a future PS4
 | `ui_model.h/.cpp` | Flat pre-order `ScreenModel` of `WidgetNode`s with stable paths, plus the synthetic `dgps4.ui_screen/1` JSON loader. |
 | `ui_layout_engine.h/.cpp` | Deterministic design-space layout engine and `ViewTransform` (`Fit` letterbox / `Stretch`). |
 | `ui_screen_runtime.h/.cpp` | Stateful runtime: visibility/state bindings, layout refresh, paint order, focus/hover/press, geometric + override navigation, hit testing, pointer click bubbling, runtime text/switcher overrides. |
-| `ui_screen_renderer.h/.cpp` | Draws a runtime through `RenderSink::draw_textured_quad`; text via d05 `TextRenderer`; solid/placeholder brush quads; focus outline; `RenderStats`. |
+| `ui_screen_renderer.h/.cpp` | Draws a runtime through `RenderSink::draw_textured_quad`; text via d05 `TextRenderer`; tint-only solid quads and decoded resource-brush textures via `BrushTextureSource`; focus outline; `RenderStats`. |
 | `ui_catalog.h/.cpp` | `WidgetCatalog` over committed e06 data (`analysis/ui/layouts/index.json`, `screens.json`, `widgets/**`) and b06 inventory (`analysis/ui/widget_inventory.json`), plus `LocalizationStore` over `analysis/gameplay/extracted/text/DA_LocalizeTextData_{UI,System}.json`. |
 | `ui_extracted.cpp` | Instantiates an extracted layout as a `ScreenModel`, expands embedded `UserWidget` classes from their own extracted documents, merges inherited properties and resolves FText. |
 | `src/ui/demo/screen_demo.cpp` | `dg_ui_screen_demo` CLI: loads any extracted screen/asset, prints node tree/stats, writes a PPM. |
-| `src/ui/tests/test_ui_runtime.cpp` | 10 synthetic screen tests (JSON, schema errors, layout, bindings, focus, pointer, text measure/wrap, renderer pixels/placeholders). |
+| `src/ui/tests/test_ui_runtime.cpp` | 11 synthetic screen tests (JSON, schema errors, layout, bindings, focus, pointer, text measure/wrap, renderer pixels/unresolved resource brushes/decoded brush textures). |
 | `src/ui/tests/test_ui_extracted_screen.cpp` | 4 catalog/extracted-screen tests including WB_Title structure, localization, focus/pointer and deterministic golden render. |
 
 No original game binaries, textures, fonts or audio are read or committed; the
@@ -144,8 +144,9 @@ unexpanded.
   - `ScrollBox`: stacks children vertically and clips to the scroll rect
     (no scrolling offset yet).
   - Desired text size comes from `TextRenderer::measure` using the runtime
-    `FontStack`; an empty `FontStack` uses the embedded deterministic 5x7
-    bitmap font. Font sizes from UMG points are converted with `px = pt * 4/3`.
+    `FontStack`; an empty `FontStack` has zero metrics and draws no glyph quads
+    (no embedded fallback font; the runtime must load real font faces). Font
+    sizes from UMG points are converted with `px = pt * 4/3`.
 
 `ViewTransform` maps design space to the viewport: `Fit` uses uniform
 `scale = min(vw/dw, vh/dh)` centered with letterbox offsets; `Stretch` uses
@@ -181,15 +182,18 @@ in its destructor. The caller clears the target before `render()` (RenderSink
 has no clear command; `SoftwareQuadSink::clear` is host-only). It walks the
 runtime paint order, respects per-node opacity and inherited clips, and draws:
 
-- solid brush quads for Image/Border/Button backgrounds (Button uses
+- solid brush quads for tint-only Image/Border/Button backgrounds (Button uses
   Pressed/Hovered/Focused or Normal state);
-- deterministic placeholder blocks for brushes with an image resource but no
-  decoded texture: FNV-1a 64 of the resource path/name maps RGB into
-  `[placeholder_min=0.25, placeholder_max=0.80]`, multiplied by brush tint,
-  with alpha multiplied by `placeholder_alpha=0.35`;
-- `ProgressBar` (dark background + fill by `percent`), `Slider` (bar + handle
-  by `value`), `BackgroundBlur` (translucent black scrim of
-  `clamp(strength/40, 0, 0.5)`);
+- resource-backed brushes only when a `BrushTextureSource` supplied to the
+  renderer resolves them to a decoded texture already uploaded to the same
+  `RenderSink`, emitted as a textured quad with the brush tint and node
+  opacity; without a resolved texture the brush is left undrawn and counted
+  in `RenderStats::unresolved_brushes`. Colors are never derived from resource
+  names;
+- `ProgressBar` background and fill through the same brush path (opaque
+  default background/fill when no brush is defined; fill clipped by `percent`),
+  `Slider` (bar + handle by `value`), `BackgroundBlur` (translucent black scrim
+  of `clamp(strength/40, 0, 0.5)`);
 - text through `TextRenderer::draw` with optional shadow, horizontal
   justification, wrapping (`wrap_at` or widget width for auto-wrap), line
   height, and Button default/navigated colors;
@@ -197,12 +201,14 @@ runtime paint order, respects per-node opacity and inherited clips, and draws:
   `max(1, 2 * max(scale_x, scale_y))`;
 - `Unknown` nodes draw nothing.
 
-`RenderStats` reports `nodes_visited`, `solid_quads`, `text_blocks`,
-`text_quads`, `placeholder_quads` and `focus_outlines`.
+`RenderStats` reports `nodes_visited`, `solid_quads`, `texture_quads`,
+`text_blocks`, `text_quads`, `unresolved_brushes` and `focus_outlines`.
 
-Host font note: `ScreenRuntime::fonts()` starts empty, selecting the
-deterministic 5x7 bitmap fallback (used for the golden frame). The demo's
-`--font-system` option loads a system Latin font for visual inspection only.
+Host font note: `ScreenRuntime::fonts()` starts empty, which now means zero
+text metrics and zero text quads (no fallback font). `dg_ui_screen_demo` loads
+discovered host system fonts (Latin + CJK/symbol fallback) by default, or the
+real font files passed with `--font FILE[#FACE_INDEX]`, and fails explicitly
+when no real font can be loaded.
 
 ## Widget coverage vs gaps
 
@@ -221,7 +227,7 @@ Implemented kinds (18) and the extracted classes they cover:
 | GridPanel | `GridPanel` | row/column spans | no | complete basic rules |
 | UniformGridPanel | `UniformGridPanel` | cols/rows + padding | no | complete |
 | ScrollBox | `ScrollBox` | stacks children + clip | no | no scroll offset/drag/wheel input |
-| Image | `Image` | slot | brush/placeholder | textures are placeholders, not decoded images |
+| Image | `Image` | slot | tint-only solid / decoded texture via `BrushTextureSource` | unresolved resource brushes counted and skipped; decoded textures come from the real-asset bundle path |
 | TextBlock | `TextBlock`, `BCS_FitTextBlock`, `BCS_ButtonGuideGlyph` | measure/wrap | d05 text renderer | FitTextBlock treated as plain TextBlock; system fonts on host, no shipped fonts loaded yet |
 | Spacer | `Spacer` | explicit size or Fill | no | complete |
 | ProgressBar | `ProgressBar` | slot | flat bar | percent parsed, extracted style percent not animated |
@@ -235,9 +241,12 @@ Other known gaps / evidence needed:
   ignored until an animation/transform pass exists).
 - **Animations**: e06 extracted 77 WidgetAnimations across 33 packages; they
   are not evaluated (state is explicit via `set_state`/API calls).
-- **Textures/fonts**: no uasset/PNG decoding in this runtime; `Image` uses
-  hash-colored placeholders and text uses `FontStack` (host system font or 5x7
-  fallback). Shipped font faces are a separate asset-pipeline task.
+- **Textures/fonts**: no uasset/PNG decoding in this runtime; `Image` draws
+  tint-only brushes or decoded textures supplied through `BrushTextureSource`
+  and counts/omits unresolved resources (the wave-5 `RealScreenRenderer` draws
+  real dgpack textures and prebaked font atlases), and text uses `FontStack`
+  (host system font or explicit real font files; no fallback font). Shipped
+  font faces are a separate asset-pipeline task.
 - **Button events/data binding**: e06 layout JSON omits bound function names;
   extracted buttons emit click events with empty `action` unless the game layer
   maps paths/state itself. `visible_when` bindings are runtime state, not UMG
@@ -270,14 +279,7 @@ Screen demo:
 .\build\ui-host\bin\dg_ui_screen_demo.exe --screen WB_Setting --lang ja
 ```
 
-Golden artifact: `docs/artifacts/r06_title_golden.ppm` is the focused
-`WB_Title` render at 960x540 with the deterministic 5x7 fallback font.
-
-- File: 1,555,215 bytes, P6 `960 540 255`
-- Pixel buffer FNV-1a 64: `0xB217D8D40F2EF8C2` (updated by p88 when
-  `parse_color_value` switched to decoding authored sRGB `hex` colours;
-  previously `0x03101A30719504E2`)
-- File bytes FNV-1a 64: `0xA8845B812892D25A`
-- SHA-256: `995cfefb89cb61425880f03413062b89b025ab8371b5e7358c46f3ea55a35228`
-- Render stats: visited 54, solid_quads 17, text_blocks 12, text_quads 119,
-  placeholders 14, focus_outlines 1, draw_calls 136
+The synthetic r06 golden frame depended on the removed 5x7 fallback font. In
+p90 the owner (agent-12) replaces it with the real-asset path
+(`dg_ui_real_demo` / `RealScreenRenderer` + `FontAtlasRuntime`) as the r06
+rendering evidence; this helper branch does not touch that golden or its tests.

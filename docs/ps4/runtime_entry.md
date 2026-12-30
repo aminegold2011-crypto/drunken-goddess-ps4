@@ -92,21 +92,24 @@ records and asserts the ELF's dynamic dependencies, undefined imports and the
 |---|---|---|
 | `initializePlatform` | `dg::platform::initialize()`, `resolveAppPaths({appName="DrunkenGoddessReflux"})`, `ensureAppDirectories()`, logs save/cache/log paths (directory failure is a warning). Failure aborts startup. | `PlatformReady` |
 | `preparePackage` | Creates `PersistenceService::for_platform({app_name})`, calls `ensure_directories()` and `bootstrap()` (warnings on failure); creates `AssetRegistry` and `mount({asset_root="/app0/assets"})` (warning and continue if manifest missing/rejected). | `PackageReady` |
-| `prepareTitle` | Initializes `Renderer`: the s12 baseline selects `Software` 1280x720 by default (`Null` when `software_renderer=false`; failure aborts) - the wave-5 real GNM renderer flow is **PENDING (p28)**. Opens PS4 audio (`Ps4AudioRuntime::openWithMixer`, 48000 Hz stereo, `Mixer` 48000/64 voices) and starts it (warning on failure), then emits the gate-4 `audio:` key line (or `audio: RESULT FAIL reason=...`) from real `isOpen()/isRunning()/deviceSpec()/telemetry()` state. Creates `make_ps4_runtime_input()` and starts it (warning/null tolerated; null emits `pad: RESULT FAIL reason=input-unavailable`, otherwise the gate-6 `pad:` marker is emitted in `stepFrame`/`shutdownTitle`). Creates `VideoService` (`app0Root=/app0`, `app0Mount=/app0`, backend `Auto`, audio sync `AudioMaster`, optional `Ps4VideoOutUploader` + renderer when `DG_VIDEO_PS4_ORBIS`) and probes movie manifests (warning/idle if none; diagnostics log under `video_service`, not `video:`). | `TitleReady` |
+| `prepareTitle` | Initializes `Renderer` on the real PS4 GNM backend: `Ps4RendererPreference::Auto`/`Gnm` select `BackendKind::Ps4Gcm` only when the build has `DG_PS4_GNM=1` (`DG_RENDER_PS4_GNM=ON`); explicit `Software`/`Null` preferences and GNM-OFF builds fail fast (no CPU/Null fallback). Creates the unified `Ps4VideoPresenter` (sole presenter/uploader; the GNM device owns the single VideoOut handle). Opens PS4 audio (`Ps4AudioRuntime::openWithMixer`, 48000 Hz stereo, `Mixer` 48000/64 voices) and starts it (warning on failure), then emits the gate-4 `audio:` key line (or `audio: RESULT FAIL reason=...`) from real `isOpen()/isRunning()/deviceSpec()/telemetry()` state. Creates `make_ps4_runtime_input()` and starts it (warning/null tolerated; null emits `pad: RESULT FAIL reason=input-unavailable`, otherwise the gate-6 `pad:` marker is emitted in `stepFrame`/`shutdownTitle`). Creates `VideoService` through `makePs4VideoServiceConfig` (`Ps4Decode`, presenter uploader, `Ps4AudioOutClock`, `app0Root=/app0`, `app0Mount=/app0`), the `Ps4VideoPresentation` bridge, and probes movie manifests (warning/idle if none; diagnostics log under `video_service`, not `video:`). | `TitleReady` |
 | `enterInteractive` | Logs `has_game_save` from persistence; runs `run_saves_self_check()` (real `PersistenceService` slot 0 round-trip + `.bak` rotation + corrupt-primary backup recovery in isolated scratch root `<tempDirectory>/DrunkenGoddessReflux/p29_saves_check`, user `/data` slots untouched) and emits the gate-7 `saves:` marker; logs `interactive ready`. | `InteractiveReady`, `StartupComplete` |
 
 Frame loop (`RuntimeFacade::pump`):
 
 * `beginFrame()` records `monotonicNanos()` and returns `FrameTimer{60, 0.25}.tick()`.
 * `stepFrame(dt)` polls input (`Ps4InputIntegration::stats()` counters; emits
-  gate-6 `pad: RESULT PASS` on the first real fresh hardware sample), calls
-  `VideoService::update(dt)` and emits gate-5 `video: RESULT PASS` / `RESULT
-  FAIL reason=...` once real playback/upload state (or a real error) is
-  observed, submits one renderer `beginFrame(black)`/`endFrame()` pair (errors
-  logged once), invokes the frame observer, then sleeps the remaining time
+  gate-6 `pad: RESULT PASS` on the first real fresh hardware sample), presents
+  one frame through the unified `Ps4VideoPresentation::tick` /
+  `Ps4VideoPresenter::present` path (clear -> optional movie quad -> overlay
+  callback -> `endFrame`, with `VideoService::update` driven by the bridge) and
+  emits gate-5 `video: RESULT PASS` / `RESULT FAIL reason=...` once real
+  playback/upload state (or a real error) is observed, notifies the
+  `present_observer` and `frame_observer`, then sleeps the remaining time
   toward a 60 Hz period (`1e9 / 60` ns) when `pace_frames` is enabled.
-* `exitRequested()` currently always returns `false`: on a console the shell is
-  expected to run until the system terminates the process. A bounded run is
+* `exitRequested()` returns `true` after a fatal frame/presentation error or
+  when the optional `exit_requested` callback reports exit; otherwise a console
+  run continues until the system terminates the process. A bounded run is
   available through `RuntimeFacadeOptions::maxFrames` (host tests) and the PS4
   ELF `--max-frames N` flag (0/unset = run forever).
 * Shutdown always runs for every attempted phase in reverse order

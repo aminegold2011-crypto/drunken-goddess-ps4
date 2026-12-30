@@ -67,42 +67,42 @@
   "body_crc32": "standard CRC-32 (zlib.crc32, poly 0xEDB88320) over body bytes only"
  },
  "golden": {
-  "id": "p46_golden_placeholder_demo",
-  "json_path": "tests/replay/golden/placeholder_demo.replay.json",
-  "json_bytes": 10403,
-  "json_sha256": "b593f2fb79657a225bcc97bdaa403087f1f88730645ed54bfd4e946d64c75870",
-  "binary_bytes": 2114,
-  "binary_sha256": "c91fa4070610b75b6edc635a732c5094eb8c00f1de1ba9d8e05b9da0f49d11ad",
-  "scenario": "placeholder_demo",
-  "expected_trace_hash": "9effc228382729f0a78446cf5cb8a55446559b3adfad7df335afb91e5db4dc93",
-  "frames": 33,
-  "events": 54,
+  "id": "p46_golden_boot_flow",
+  "json_path": "tests/replay/golden/boot_flow.replay.json",
+  "json_bytes": 19977,
+  "json_sha256": "4399196aca675ccba7655f4341e7abd6c8731cb0932cd9503c181f5b0e5025d1",
+  "binary_bytes": 4067,
+  "binary_sha256": "ff9a1543507a17983b0d760d0498d586b835e07e82b97335cb12b03193e4c463",
+  "scenario": "boot_flow",
+  "expected_trace_hash": "daa948415a89410a5d9a5ca1af13f590fa7d80f85fa2da6bb19cd73e772fac6a",
+  "frames": 69,
+  "events": 109,
   "event_counts": {
-   "keyboard": 16,
+   "keyboard": 40,
    "gamepad": 3,
    "action_set": 2,
-   "logical": 33,
+   "logical": 64,
    "core_event": 0
   },
   "paused_frames": 2,
   "manifest_path": "tests/replay/golden/manifest.json",
-  "manifest_sha256": "8850dafd01dcabcc16a609c3ac4ff6f1534a53d4864dedec637b11140c0b3060",
+  "manifest_sha256": "d7f1fa2481970c616abd958dbb9fbd02cf1b41238b841f716b224255a7f817e1",
   "manifest_expected_metrics": {
-   "frames": 33,
-   "events": 54,
-   "ticks": 45,
-   "events_dispatched": 5,
+   "frames": 69,
+   "events": 109,
+   "ticks": 94,
+   "events_dispatched": 19,
    "transitions": 7,
-   "renders": 27,
+   "renders": 62,
    "quit": 1,
    "stack_empty": 1
   },
   "cli_replay_expected": {
    "exit_code": 0,
    "stdout_lines": [
-    "actual_trace_hash=9effc228382729f0a78446cf5cb8a55446559b3adfad7df335afb91e5db4dc93",
-    "expected_trace_hash=9effc228382729f0a78446cf5cb8a55446559b3adfad7df335afb91e5db4dc93",
-    "scenario=placeholder_demo frames=33 ticks=45 events=5 transitions=7 renders=27 quit=1 stack_empty=1",
+    "actual_trace_hash=daa948415a89410a5d9a5ca1af13f590fa7d80f85fa2da6bb19cd73e772fac6a",
+    "expected_trace_hash=daa948415a89410a5d9a5ca1af13f590fa7d80f85fa2da6bb19cd73e772fac6a",
+    "scenario=boot_flow frames=69 ticks=94 events=19 transitions=7 renders=62 quit=1 stack_empty=1",
     "replay ok hash_match=yes"
    ]
   }
@@ -111,11 +111,11 @@
   "id": "p46_pause_frames",
   "json_path": "analysis/rev/vectors/p46_pause_frames.replay.json",
   "json_bytes": 706,
-  "json_sha256": "8ef02f3f991be8a3856038070e3babca42275cbd2002e234e32683a23a34b7f6",
+  "json_sha256": "618269ff0046dc128c161057168b0ec1cb7e27e78c20af68cdb6463c0969b87d",
   "binary_bytes": 233,
-  "binary_sha256": "8db53bfb48c89055d7dbf41eeca61691ca56fd85045cdde8932468af048869d1",
+  "binary_sha256": "ecfc3cd0a913f0e7a24264cf6f7bd070c4150f5c57dbf59ce6f228a8502b2bf8",
   "scenario": "p46_pause_frames",
-  "expected_trace_hash": "a3479e9f770d3dbfe8415c8a538deafe85261a139446f0bfc256e7db85dad54c",
+  "expected_trace_hash": "d8ea74e016583c11829baf227a356e8673ec974e5630c3537bf86e2b1f77cd33",
   "frames": [
    {
     "index": 0,
@@ -150,7 +150,7 @@
    "frames": 4,
    "ticks": 2,
    "events": 0,
-   "transitions": 1,
+   "transitions": 2,
    "renders": 1,
    "quit": 0,
    "stack_empty": 0,
@@ -159,9 +159,9 @@
   "cli_replay_expected": {
    "exit_code": 0,
    "stdout_lines": [
-    "actual_trace_hash=a3479e9f770d3dbfe8415c8a538deafe85261a139446f0bfc256e7db85dad54c",
-    "expected_trace_hash=a3479e9f770d3dbfe8415c8a538deafe85261a139446f0bfc256e7db85dad54c",
-    "scenario=p46_pause_frames frames=4 ticks=2 events=0 transitions=1 renders=1 quit=0 stack_empty=0",
+    "actual_trace_hash=d8ea74e016583c11829baf227a356e8673ec974e5630c3537bf86e2b1f77cd33",
+    "expected_trace_hash=d8ea74e016583c11829baf227a356e8673ec974e5630c3537bf86e2b1f77cd33",
+    "scenario=p46_pause_frames frames=4 ticks=2 events=0 transitions=2 renders=1 quit=0 stack_empty=0",
     "replay ok hash_match=yes"
    ]
   }
@@ -1005,8 +1005,8 @@
  },
  "validation_checks": [
   "Golden JSON exact root keys, version 1, scenario, config and frame limits",
-  "Golden encoder produces exact 2114-byte binary with sha256 c91fa4070610b75b6edc635a732c5094eb8c00f1de1ba9d8e05b9da0f49d11ad",
-  "Pause vector encoder produces exact 233-byte binary with sha256 8db53bfb48c89055d7dbf41eeca61691ca56fd85045cdde8932468af048869d1",
+  "Golden encoder produces exact 4067-byte binary with sha256 ff9a1543507a17983b0d760d0498d586b835e07e82b97335cb12b03193e4c463",
+  "Pause vector encoder produces exact 233-byte binary with sha256 ecfc3cd0a913f0e7a24264cf6f7bd070c4150f5c57dbf59ce6f228a8502b2bf8",
   "Decoder round-trips both binaries byte-for-byte; CRC-32 over body only",
   "Negative binary/JSON mutations rejected with stated diagnostics",
   "Repeat fixtures independently recomputed with Python struct float32 and compared tick-by-tick and by fires_sha256",

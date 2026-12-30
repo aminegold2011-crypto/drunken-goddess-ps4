@@ -8,8 +8,8 @@
 // GPU path samples natively); a PS4 build uses the same RealScreenRenderer +
 // FontAtlasRuntime + DgTextureLibrary on D04RenderSink over GNM.
 //
-// Never falls back to placeholder blocks or the 5x7 bitmap font: unresolved
-// resources are counted and reported explicitly.
+// Never falls back to synthetic colour blocks or legacy bitmap fonts:
+// unresolved resources are counted and reported explicitly.
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -309,7 +309,7 @@ int main(int argc, char** argv)
         "screen=%s asset=%s viewport=%dx%d nodes=%d drawn=%u focus=%d\n"
         "render visited=%u texture_quads=%u solid_quads=%u glyph_quads=%u "
         "shadow_glyph_quads=%u text_blocks=%u focus_outlines=%u text_quads=%u\n"
-        "resources placeholders=%u unresolved=%u video_brushes=%u material_brushes=%u "
+        "resources unresolved=%u video_brushes=%u material_brushes=%u "
         "sprite_brushes=%u sprite_quads=%u unresolved_sprite_brushes=%u upload_failures=%u "
         "glyph_page_failures=%u glyph_quads_skipped=%u "
         "text_missing_glyphs=%u "
@@ -322,7 +322,7 @@ int main(int argc, char** argv)
         screen.c_str(), asset.c_str(), width, height, runtime.node_count(), drawn,
         runtime.focused(), st.nodes_visited, st.texture_quads, st.solid_quads,
         st.glyph_quads, st.shadow_glyph_quads, st.text_blocks, st.focus_outlines,
-        st.glyph_quads + st.shadow_glyph_quads, st.placeholder_quads, st.unresolved_brushes,
+        st.glyph_quads + st.shadow_glyph_quads, st.unresolved_brushes,
         st.video_brushes, st.material_brushes, st.sprite_brushes, st.sprite_quads,
         st.unresolved_sprite_brushes, st.texture_upload_failures,
         st.glyph_page_failures, st.glyph_quads_skipped,
@@ -366,7 +366,7 @@ int main(int argc, char** argv)
                      runtime.node_count(), drawn, runtime.focused(), focus_path.c_str());
         std::fprintf(f, "  \"stats\": {\"visited\": %u, \"texture_quads\": %u, \"solid_quads\": %u, "
                         "\"glyph_quads\": %u, \"shadow_glyph_quads\": %u, \"text_blocks\": %u, "
-                        "\"focus_outlines\": %u, \"placeholders\": %u, \"unresolved\": %u, "
+                        "\"focus_outlines\": %u, \"unresolved\": %u, "
                         "\"video_brushes\": %u, \"material_brushes\": %u, \"sprite_brushes\": %u, "
                         "\"sprite_quads\": %u, \"unresolved_sprite_brushes\": %u, "
                         "\"upload_failures\": %u, \"glyph_page_failures\": %u, "
@@ -378,7 +378,7 @@ int main(int argc, char** argv)
                         "\"texture_paths\": %zu, \"font_stacks\": %zu},\n",
                      st.nodes_visited, st.texture_quads, st.solid_quads, st.glyph_quads,
                      st.shadow_glyph_quads, st.text_blocks, st.focus_outlines,
-                     st.placeholder_quads, st.unresolved_brushes, st.video_brushes,
+                     st.unresolved_brushes, st.video_brushes,
                      st.material_brushes, st.sprite_brushes, st.sprite_quads,
                      st.unresolved_sprite_brushes, st.texture_upload_failures,
                      st.glyph_page_failures, st.glyph_quads_skipped, st.text_missing_glyphs,

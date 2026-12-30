@@ -7,11 +7,12 @@
 //     between frames (different deterministic palette);
 //   * drawRect() textured quad, drawQuad() with per-corner tints and
 //     drawRect() untextured alpha-blended backdrop;
-//   * dg_ui text rendering through D04RenderSink + TextRenderer using the
-//     embedded 5x7 bitmap fallback font (no system/TrueType font files needed,
-//     so it works on a console with only /app0/assets/shaders). The second
-//     string introduces new glyphs, forcing an alpha-texture update through
-//     the sink on the first frame (create + update uploads).
+//   * dg_ui text rendering through D04RenderSink + TextRenderer using real
+//     TrueType/OpenType faces supplied in Ui2dSceneConfig::fonts (TTF/OTF/TTC).
+//     There is no embedded fallback font: initialize() fails explicitly when no
+//     loadable real font is supplied. The second string introduces new glyphs,
+//     forcing an alpha-texture update through the sink on the first frame
+//     (create + update uploads).
 #pragma once
 
 #include <cstdint>
@@ -26,9 +27,17 @@
 
 namespace dg::ui {
 
+struct Ui2dFontFile {
+    std::string path;  // TTF/OTF/TTC file path (staged real font payload)
+    int face_index = 0;
+};
+
 struct Ui2dSceneConfig {
     std::uint32_t width = 1920;
     std::uint32_t height = 1080;
+    // Ordered real-font fallback list used by both text lines. Must contain at
+    // least one loadable sfnt face; empty/invalid lists make initialize() fail.
+    std::vector<Ui2dFontFile> fonts;
 };
 
 struct Ui2dFrameMetrics {
@@ -70,6 +79,10 @@ public:
     std::uint32_t checker_updates() const { return checker_updates_; }
     std::uint64_t sink_failures() const { return sink_ ? sink_->failure_count() : 0; }
 
+    // Ordered real-font faces loaded by initialize() (empty before init).
+    const FontStack& font_stack() const { return font_stack_; }
+    std::size_t font_count() const { return font_stack_.size(); }
+
     // Fixed scene content/copy (exposed for diagnostics/tests).
     static const char* line1_text();
     static const char* line2_text();
@@ -82,13 +95,15 @@ private:
     dg::render::PipelineId quad_pipeline_ = dg::render::kInvalidPipeline;
     dg::render::TextureId checker_texture_ = dg::render::kInvalidTexture;
     TextRenderer text_;
-    FontStack font_stack_;  // empty -> embedded bitmap fallback only
+    FontStack font_stack_;  // real TrueType/OpenType faces loaded from config
     TextStyle line1_style_;
     TextStyle line2_style_;
     std::vector<std::uint8_t> checker_a_;
     std::vector<std::uint8_t> checker_b_;
     std::uint32_t width_ = 0;
     std::uint32_t height_ = 0;
+    float line1_y_ = 0.0f;
+    float line2_y_ = 0.0f;
     bool initialized_ = false;
     bool checker_using_b_ = false;
     std::uint32_t checker_updates_ = 0;

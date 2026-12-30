@@ -119,7 +119,7 @@ set(DG_PS4_SHADER_DIR "/app0/assets/shaders" CACHE PATH "...")
 ```
 
 * **Host build** (`DG_TARGET_PS4` off and `CMAKE_SYSTEM_NAME != Orbis`):
-  compiles `ps4_gnm_backend.cpp`, the nullptr stub `ps4_gnm_device_ps4.cpp`,
+  compiles `ps4_gnm_backend.cpp`, the nullptr-returning `ps4_gnm_device_ps4.cpp`,
   `ps4_gcm_hooks.cpp` and `ps4_vulkan_hooks.cpp`. `createPs4GcmBackend()` /
   `createPs4VulkanBackend()` still return `nullptr` on host, so existing
   `dg_render_tests` hook-failure checks remain green.
@@ -380,6 +380,7 @@ Built only for PS4 targets alongside `dg_ps4_firstlight`. Usage:
 
 ```
 dg_ps4_ui2d [--width W] [--height H] [--frames N] [--shader-dir DIR]
+             [--font FILE[#FACE_INDEX]]...
 ```
 
 Defaults: 1920×1080, 2 frames. Drives `dg::ui::Ui2dScene` through
@@ -387,12 +388,18 @@ Defaults: 1920×1080, 2 frames. Drives `dg::ui::Ui2dScene` through
 text block backdrop, a textured 32×32 RGBA8 checker panel (updated once to a
 second palette on frame >= 1), a per-corner tinted checker quad, and two lines
 of text (`DRUNKEN GODDESS REFLUX` at 28 px and `PS4 GNM UI2D 0123456789 !?` at
-24 px) rendered through `D04RenderSink` + `TextRenderer` with the embedded 5x7
-bitmap fallback font (two glyph-atlas uploads on frame 0, none afterwards).
-Per frame it issues 45 draw calls / 90 triangles and verifies 2 texture and 2
+24 px) rendered through `D04RenderSink` + `TextRenderer` with real
+TrueType/OpenType faces supplied with `--font FILE[#FACE_INDEX]` (repeatable;
+defaults to converted faces staged under `/app0/assets/fonts/`). There is no
+embedded fallback font: no real font -> exit 3 with an explicit message. Line 2
+is placed below the measured line-1 height; expected text quads are measured on
+the loaded stack (20+22 for a Latin face covering both strings, giving 45 draw
+calls / 90 triangles for that case) and the driver rejects frames with missing
+or overflow glyphs. Glyph-atlas uploads are two on frame 0 (create + update for
+line 2's new glyphs), none afterwards. Per frame it verifies 2 texture and 2
 pipeline creates/destroys, 0 rejected commands and 0 sink failures. Exit
-codes: 0 success, 1 usage error, 2 renderer init failure, 3 scene/frame/stat
-verification failure. Successful output ends with `ui_2d: RESULT PASS`.
+codes: 0 success, 1 usage error, 2 renderer init failure, 3 scene/font/frame/
+stat verification failure. Successful output ends with `ui_2d: RESULT PASS`.
 
 ### Verification status
 
@@ -438,7 +445,8 @@ are packaged as fake PKGs with `/app0/assets/shaders/*.sb` staged.
 Clean-room prototype for task `c06`: one backend-agnostic renderer interface
 (`renderer.h`) with a host-compilable software reference backend that renders
 the first-frame target scene (full-screen clear + textured triangle +
-alpha-blended UI quad) and deterministic host stubs for the two PS4 backends.
+alpha-blended UI quad) and host builds where the two PS4 backend factories
+return `nullptr` until compiled for PS4.
 The PS4 direct GNM backend source (`gnm_backend.cpp` + `gnm_videoout_ps4.cpp`)
 is isolated from the s06 `dg_render` backend; it is kept for reference and
 compile-checked only.
@@ -448,9 +456,9 @@ compile-checked only.
 | `renderer.h` | `dg::render::IRenderer` abstraction, formats, canonical conventions | compiled, host |
 | `sw_renderer.cpp` | host software rasterizer: clear, perspective-correct textured triangle, alpha UI quad | compiled + tested on host |
 | `host_main.cpp` | driver: renders scene, asserts pixel probes, writes PPM, prints FNV-1a 64 hash | compiled + tested on host |
-| `gnm_backend.cpp` | prototype PS4 GNM backend (OpenGNM + PSBC `.sb`): M1 clear + static vertex-pull triangle; host stub otherwise | host stub tested; `DG_PS4_GNM` path syntax-checked against OpenGNM headers, **not run** |
+| `gnm_backend.cpp` | prototype PS4 GNM backend (OpenGNM + PSBC `.sb`): M1 clear + static vertex-pull triangle; host build returns `nullptr` from `create_ps4_gnm_renderer()` | host build verified; `DG_PS4_GNM` path syntax-checked against OpenGNM headers, **not run** |
 | `gnm_videoout_ps4.h/.cpp` | VideoOut tiled scanout / flip-event shim (OpenOrbis headers); also compiled by s06 PS4 target | compiled for PS4 target (s06); c06 target not linked |
-| `vulkan_backend.cpp` | ps4-kit RADV Vulkan backend placeholder (milestone M3) | init fails with explicit message |
+| `vulkan_backend.cpp` | ps4-kit RADV Vulkan backend (milestone M3); factory returns `nullptr` until M3 | host driver prints the M3 build requirement |
 | `shaders/*.glsl` | GLSL 450 sources (c06 set plus shared `clear.frag`) | SPIR-V compile verified with glslang 16.7.0 |
 | `scripts/compile_shaders.py` | GLSL -> SPIR-V -> PSBC `.sb` build script | tested with glslang on host; PSBC step printed only |
 | `CMakeLists.txt` | c06 standalone prototype build | builds and runs PASS |

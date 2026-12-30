@@ -55,8 +55,9 @@ public:
     void set_scale_mode(ScaleMode mode);
     ScaleMode scale_mode() const { return scale_mode_; }
 
-    // Font stack used for measurement/rendering. Empty by default, which makes
-    // TextRenderer use its deterministic embedded 5x7 bitmap fallback.
+    // Font stack used for measurement/rendering. Empty by default: with no
+    // TrueType face loaded, glyph resolution reports missing codepoints and
+    // no bitmap fallback font is substituted; callers load real faces here.
     FontStack& fonts() { return fonts_; }
     const FontStack& fonts() const { return fonts_; }
     TextRenderer& text_renderer() { return text_renderer_; }

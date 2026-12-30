@@ -196,8 +196,8 @@ GLYPH_FORBIDDEN_TOKENS = (
     "TextRenderer",
 )
 LEGACY_GLYPH_MODULES = (
-    "src/ui/bitmap_fallback_font.cpp",
-    "src/ui/bitmap_fallback_font.h",
+    # bitmap_fallback_font.{cpp,h} were removed in p90 (W5-UI-5X7-FALLBACK);
+    # the legacy text renderer stack now renders strictly from real sfnt faces.
     "src/ui/text_renderer.cpp",
     "src/ui/text_renderer.h",
     "src/ui/system_fonts.cpp",

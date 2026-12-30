@@ -50,7 +50,6 @@ endif()
 
 set(DG_UI_SOURCES
     utf8.cpp
-    bitmap_fallback_font.cpp
     font_face.cpp
     font_stack.cpp
     glyph_atlas.cpp

@@ -352,14 +352,18 @@ _D05_PPM_GEN = (
     "(or --backend d04 --out docs/artifacts/d05_sample_text_d04.ppm)"
 )
 _R06_PPM_REASON = (
-    "Deterministic UI extracted-screen runtime golden frame emitted by dg_ui_tests "
+    "Historical UI extracted-screen runtime golden frame emitted by dg_ui_tests "
     "(test r06_extracted_wb_title_renders_deterministic_golden; 960x540 P6, "
     "1,555,215 bytes) from the committed extracted WB_Title layout dataset; "
-    "not an extracted game image."
+    "not an extracted game image. It is the pre-p90 frame rendered with the "
+    "embedded 5x7 bitmap fallback; exact byte comparison was retired because "
+    "current frames use host sfnt fonts whose pixels differ across hosts."
 )
 _R06_PPM_GEN = (
-    "dg_ui_tests --out-dir <build>/ui_test_output (writes r06_title_golden.ppm); "
-    "ctest -R dg_ui_title_golden_match compares it to docs/artifacts/r06_title_golden.ppm"
+    "Historical artifact only (pre-p90 5x7-font frame). dg_ui_tests --out-dir "
+    "<build>/ui_test_output writes a fresh host-font r06_title_golden.ppm whose "
+    "dimensions are checked by ctest -R dg_ui_title_golden_ppm_check; in-process "
+    "repeatability and independent-runtime parity are asserted by the test."
 )
 _MB_SOURCE_GEN = (
     "python tools/assets/check_manifest_builder_fixtures.py --check "
@@ -379,9 +383,11 @@ def _allow(
     generator: str,
     *,
     current: bool = True,
+    history_sha256: Optional[str] = None,
 ) -> Tuple[str, Dict[str, object]]:
     return path, {
         "sha256": sha256,
+        "history_sha256": history_sha256 or sha256,
         "max_bytes": max_bytes,
         "reason": reason,
         "generator": generator,
@@ -508,17 +514,23 @@ ALLOWED_FIXTURES: Dict[str, Dict[str, object]] = dict(
         ),
         _allow(
             "docs/artifacts/d05_sample_text.ppm",
-            "a261806a57fe3b74091995a1f7d095eb680fe0fd7bf2bf2ea8223338a3067ed0",
+            "b2f37d8f4989f2f7caa773cbeee5bffb536b60152d388b900bff8849bc4f1aad",
             2000000,
-            _D05_PPM_REASON,
+            _D05_PPM_REASON
+            + " Regenerated in p90 after the embedded 5x7 bitmap fallback was removed;"
+            " the historical blob (pre-p90) is pinned separately for the history scan.",
             _D05_PPM_GEN,
+            history_sha256="a261806a57fe3b74091995a1f7d095eb680fe0fd7bf2bf2ea8223338a3067ed0",
         ),
         _allow(
             "docs/artifacts/d05_sample_text_d04.ppm",
-            "a0c6bf6f6bd2788a83c437b383fa539286107eebdbb3e6cfc87578609517fdf9",
+            "17cf16205ea2728319b5d4c909ad06a2aaee579e2f363fd61ee2382e83ec6534",
             2000000,
-            _D05_PPM_REASON,
+            _D05_PPM_REASON
+            + " Regenerated in p90 after the embedded 5x7 bitmap fallback was removed;"
+            " the historical blob (pre-p90) is pinned separately for the history scan.",
             _D05_PPM_GEN,
+            history_sha256="a0c6bf6f6bd2788a83c437b383fa539286107eebdbb3e6cfc87578609517fdf9",
         ),
         _allow(
             "docs/artifacts/r06_title_golden.ppm",
@@ -1793,14 +1805,17 @@ def load_history_blobs(root: Path, ref: str) -> List[Tuple[str, int, str]]:
 # ---------------------------------------------------------------------------
 
 
-def _validate_allowance(path: str, data: bytes, size: int) -> List[str]:
+def _validate_allowance(
+    path: str, data: bytes, size: int, *, history: bool = False
+) -> List[str]:
     entry = ALLOWED_FIXTURES[path]
     problems: List[str] = []
     max_bytes = int(entry["max_bytes"])
     if size > max_bytes:
         problems.append(f"size {size} exceeds allowlist cap {max_bytes}")
     digest = hashlib.sha256(data).hexdigest()
-    expected = str(entry["sha256"])
+    key = "history_sha256" if history else "sha256"
+    expected = str(entry.get(key) or entry["sha256"])
     if digest != expected:
         problems.append(f"sha256 {digest} != pinned {expected}")
     return problems
@@ -2020,7 +2035,7 @@ def audit_history(
                 continue
             sha, size = loc
             data = blob_data.get(sha, b"")
-            problems = _validate_allowance(path, data, size)
+            problems = _validate_allowance(path, data, size, history=True)
             if problems:
                 result.history_violations.append(
                     Finding(

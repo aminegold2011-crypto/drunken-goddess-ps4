@@ -473,7 +473,7 @@ DG_TEST(options_full_parse_contract) {
   }
 
   const AppParseResult replay = parse_app_options(std::vector<std::string>{
-      "--verify-replay-golden=placeholder_demo",
+      "--verify-replay-golden=boot_flow",
       "--replay-golden-manifest",
       "custom.json",
   });
@@ -481,7 +481,7 @@ DG_TEST(options_full_parse_contract) {
   if (replay.ok) {
     DG_CHECK(replay.options.action == AppAction::VerifyReplayGolden);
     DG_CHECK_EQ(replay.options.replay_golden_entry,
-                std::string("placeholder_demo"));
+                std::string("boot_flow"));
     DG_CHECK_EQ(replay.options.replay_golden_manifest,
                 std::string("custom.json"));
   }
@@ -1401,12 +1401,12 @@ DG_TEST(replay_golden_verification) {
   DG_CHECK_EQ(full.code, 0);
   DG_CHECK(full.out.find("replay-golden: total=2 checked=2 passed=2 failed=0 ok=1") !=
            std::string::npos);
-  DG_CHECK(full.out.find("entry=placeholder_demo passed=1") != std::string::npos);
+  DG_CHECK(full.out.find("entry=boot_flow passed=1") != std::string::npos);
   DG_CHECK(full.out.find("entry=avsync_manual_scheduler passed=1") !=
            std::string::npos);
 
   std::vector<std::string> one = base;
-  one.push_back("--verify-replay-golden=placeholder_demo");
+  one.push_back("--verify-replay-golden=boot_flow");
   const AppRun single = run_app(one);
   DG_CHECK_EQ(single.code, 0);
   DG_CHECK(single.out.find(

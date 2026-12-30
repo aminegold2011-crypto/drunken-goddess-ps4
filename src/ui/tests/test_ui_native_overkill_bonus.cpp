@@ -10,6 +10,7 @@
 #include <fstream>
 #include <string>
 
+#include "test_helpers.h"
 #include "ui/runtime/ui_catalog.h"
 #include "ui/runtime/ui_native_overkill_bonus.h"
 #include "ui/runtime/ui_screen_runtime.h"
@@ -286,6 +287,12 @@ TEST_CASE("p18_native_overkill_bonus_runtime_load_and_layout")
     std::string err;
     CHECK_MSG(load_repo_catalog(catalog, &err), err);
     ScreenRuntime rt;
+    // Text metrics require a real font face; without system fonts the empty
+    // stack yields zero metrics and draws no glyphs (no 5x7 fallback).
+    const std::shared_ptr<FontFace> face = testhelpers::load_primary();
+    if (face) {
+        rt.fonts().add_face(face, "primary");
+    }
     InstantiateOptions opts;
     opts.language = "en";
     CHECK_MSG(rt.load_extracted(catalog, "WB_OverkillBonus", opts, &err), err);
@@ -333,9 +340,13 @@ TEST_CASE("p18_native_overkill_bonus_runtime_load_and_layout")
     const UIRect tr = rt.node_rect(text);
     CHECK_NEAR(tr.x, 36.0f, 0.01f);
     CHECK_NEAR(tr.w, 430.0f, 0.01f);
-    CHECK_GT(tr.h, 0.0f);
-    CHECK_LE(tr.h, 34.0f);
-    CHECK_NEAR(tr.y + tr.h * 0.5f, 307.0f, 0.05f);
+    if (face) {
+        CHECK_GT(tr.h, 0.0f);
+        CHECK_LE(tr.h, 34.0f);
+        CHECK_NEAR(tr.y + tr.h * 0.5f, 307.0f, 0.05f);
+    } else {
+        CHECK_NEAR(tr.h, 0.0f, 0.01f);
+    }
 }
 
 TEST_CASE("p18_native_overkill_bonus_controller_show_tick_hide")
@@ -643,7 +654,6 @@ TEST_CASE("p18_native_overkill_bonus_real_renderer_uses_band_texture_and_heading
         CHECK_EQ(st.nodes_visited, 0u);
         CHECK_EQ(st.texture_quads, 0u);
         CHECK_EQ(st.solid_quads, 0u);
-        CHECK_EQ(st.placeholder_quads, 0u);
     }
 
     OverkillBonusController ctrl(rt);
@@ -660,7 +670,6 @@ TEST_CASE("p18_native_overkill_bonus_real_renderer_uses_band_texture_and_heading
         CHECK_GT(st.glyph_quads, 0u);
         CHECK_GE(st.transformed_nodes, 1u);
         CHECK_GT(st.transformed_quads, 0u);
-        CHECK_EQ(st.placeholder_quads, 0u);
         CHECK_EQ(st.unresolved_brushes, 0u);
         CHECK_EQ(st.texture_upload_failures, 0u);
         CHECK_EQ(st.glyph_page_failures, 0u);
@@ -685,7 +694,6 @@ TEST_CASE("p18_native_overkill_bonus_real_renderer_uses_band_texture_and_heading
         CHECK_EQ(st.text_blocks, 1u);
         CHECK_GT(st.glyph_quads, 0u);
         CHECK_EQ(st.transformed_nodes, 0u);
-        CHECK_EQ(st.placeholder_quads, 0u);
         CHECK_EQ(st.unresolved_brushes, 0u);
         CHECK_EQ(st.texture_upload_failures, 0u);
         CHECK_EQ(st.glyph_page_failures, 0u);
@@ -704,7 +712,6 @@ TEST_CASE("p18_native_overkill_bonus_real_renderer_uses_band_texture_and_heading
         CHECK_EQ(st.texture_quads, 1u);
         CHECK_EQ(st.text_blocks, 1u);
         CHECK_GE(st.transformed_nodes, 1u);
-        CHECK_EQ(st.placeholder_quads, 0u);
         CHECK_EQ(st.unresolved_brushes, 0u);
         CHECK_EQ(st.texture_upload_failures, 0u);
         CHECK_EQ(st.glyph_page_failures, 0u);
