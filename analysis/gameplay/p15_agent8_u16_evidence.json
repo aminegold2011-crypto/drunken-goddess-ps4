@@ -1,0 +1,3779 @@
+{
+  "schema": "p15_agent8_u16_evidence_v1",
+  "task": "p15",
+  "helper": "agent-8",
+  "base_branch": "agent-20/p15",
+  "source_exe": {
+    "name": "PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "size": 151393064,
+    "image_base": "0x140000000"
+  },
+  "summary": {
+    "U16": "Native + cooked evidence for search modes 4/5, SelfDestruct trick 0003 and disabled Fam rules 0005/0016: Start flow and search count formula recovered from 0x144e200f0/0x144e20da0; mode 4/5 are StartSearchMode command instance names with Win/EventScene bools (no mode enum); TrickOveruse SelfDestruct predicate recovered at 0x144df2830/0x144df0120 (SelfDestructTrick configured && AlcoholMax<=0); random Fam candidate gate skips byte[item+0x30]==0 (bIsEnabled false on 0005/0016).",
+    "scope_note": "Helper-only additive slice using new p15_agent8_* files; owner files (src/gameplay/*, docs, generator) were not modified."
+  },
+  "units": {
+    "U16": {
+      "old_status": "blocked",
+      "new_status": "resolved_native_with_explicit_gaps",
+      "confidence": "high for native code/data gates (exact shipping-exe bytes + reflection records + cooked data); medium for semantic labels of helper functions/vtable slot; no runtime breakpoint executed",
+      "search_modes_4_5": {
+        "answer": "There is no native search-mode enum. 'Search modes 4/5' are BCS_ChobiCommand_StartSearchMode event-script instances _4/_5 (plus _1) in CS_Battle_Win with empty properties, i.e. constructor defaults Win=true (+0x98), EventScene=false (+0x99). The command impl 0x144d74b00 reads cmd+0x98 -> edx (Start arg1) and cmd+0x99 -> r8b (Start arg2) and calls 0x144e200f0. Mapping was independently resolved by agent-52 (reports/helpers/p15-agent-52.md, analysis/rev/p15_agent52_startsearchmode_q3.json).",
+        "command_impl": "0x144d74b00",
+        "start_impl": "0x144e200f0",
+        "script_instances": [
+          {
+            "script": "Battle/CS_Battle_Lose",
+            "export": 24,
+            "win": false,
+            "event_scene": false
+          },
+          {
+            "script": "Battle/CS_Battle_Win",
+            "exports": [
+              70,
+              71,
+              72
+            ],
+            "names": [
+              "_1",
+              "_4",
+              "_5"
+            ],
+            "win": true,
+            "event_scene": false
+          },
+          {
+            "script": "Event/EVENT_000/CS_EVENT_000_00",
+            "export": 29,
+            "win": true,
+            "event_scene": true
+          },
+          {
+            "script": "Event/EVENT_010/CS_EVENT_010_00",
+            "export": 28,
+            "win": true,
+            "event_scene": false
+          }
+        ],
+        "start_flow_pseudocode": [
+          "Start(this=rcx, arg1=dl Win, arg2=r8b EventScene):",
+          "  if byte[this+0x1f1]!=0 or EventScene!=0: goto early",
+          "  byte[this+0x1f0]=0",
+          "  a = 0x144e1a2a0(); if a==0: goto early",
+          "  byte[a+0x41c]=EventScene; byte[this+0xc8]=EventScene; byte[this+0x70]=Win",
+          "  if byte[this+0x1f1]!=0: goto after_notify",
+          "  obj = 0x144de9ec0([0x142f07690(this)+0x228]); if obj: notify 0x144dd9de0(obj, FName 'SEARCH_COUNT', 1); if Win==0: notify(..., FName 'TOILET_SEARCH', 1)",
+          "after_notify:",
+          "  ctx = 0x144d49b10(0x142f07690(this)); if !ctx: goto tail",
+          "  weak[this+0x68] = 0x141502df0(&ctx[+0xb0]); world = ctx[+0xb0]",
+          "  if Win==0 && byte[this+0x1f0]==0 && IsValid(weak[this+0x68]) && Get(weak)[+0x340]: 0x144dab010(Get(weak)[+0x340], 0, keepPrev=0)",
+          "  0x144e20da0(this)",
+          "  if IsValid(weak[this+0x68]) && status=Get(weak)[+0x340]:",
+          "    TArray at status+0xd0 (16-byte entries): remove entry if Get(entry)==this OR [entry+8]==0 OR 0x141504b00(entry,1)==0; memmove + shrink",
+          "    0x144c9b3c0(status, this, FName 'OnUpdateAlcohol')",
+          "tail: jmp vtable[+0x2f0]",
+          "early: byte[this+0xc8]=EventScene; if EventScene!=0 { dword[this+0x78]=1; goto tail } else goto after_2013a"
+        ]
+      },
+      "search_count_formula": {
+        "va": "0x144e20da0",
+        "fields": {
+          "this+0x1f2": "byte guard (return early if nonzero)",
+          "this+0x213": "byte guard (return early if nonzero)",
+          "this+0x68": "TWeakObjectPtr world (validated 0x141505fd0, Get 0x141504aa0)",
+          "world+0x340": "status object (DrinkerStatus; +0x124 AlcoholCurrent, +0x12c AlcoholMax, +0xd0 weak-entry TArray)",
+          "this+0x74": "MaxSearchAvailableCount UI copy (old value read at entry)",
+          "this+0x78": "current search count (old value read at entry)",
+          "this+0x90 / this+0x80": "notify targets passed to 0x142302eb0(old, new)",
+          "rule+0x204": "MaxSearchAvailableCount (cooked 4)",
+          "rule+0x208": "SearchAvailableCountDenominator (cooked 5)"
+        },
+        "pseudocode": [
+          "if byte[this+0x1f2]!=0 or byte[this+0x213]!=0: return",
+          "if !IsValid(weak[this+0x68]): return",
+          "status = Get(weak[this+0x68])[+0x340]; if !status: return",
+          "old_max = dword[this+0x74]; old_cur = dword[this+0x78]",
+          "rule = GetMainGameRule(); if !rule: return",
+          "eax = idiv(dword[status+0x124], dword[rule+0x208])   // cdq; idiv; trunc toward zero; #DE if denom 0",
+          "eax = eax + 1                                        // inc eax (int32 wrap)",
+          "ecx = dword[rule+0x204]",
+          "if eax < ecx: ecx = eax                              // cmovl signed",
+          "eax = 1; if ecx > 1: eax = ecx                       // cmovg signed",
+          "dword[this+0x74] = eax; dword[this+0x78] = eax",
+          "if old_max != eax: 0x142302eb0(this+0x90, old_max, eax)",
+          "if old_cur != eax: 0x142302eb0(this+0x80, old_cur, eax)"
+        ],
+        "formula": "count = max_s32(1, min_s32(rule[+0x204], trunc_i32(status[+0x124] / rule[+0x208]) + 1)) written to both +0x74 and +0x78; no denominator<=0 guard (signed idiv #DE on 0)",
+        "cooked_eval_alcohol_14": 3
+      },
+      "self_destruct_0003": {
+        "rule_offsets": {
+          "SelfDestructTrick": "0x258 (FSoftObjectPtr; AssetPathName first qword at +0x260, non-zero = configured)",
+          "SelfDestructUseCount": "0x280 (int32, cooked 3; NO native reader found among 24 GetMainGameRule callers)"
+        },
+        "get_main_game_rule": "0x144e03a70: 0x144cea210(0)->[+0x118] (lazy init 0x1413ee610); dead guard 0x144480680; resolve holder[+0x38] via 0x144e03b00 with class check BCS_MainGameRuleDataAsset (0x144d040b0)",
+        "predicate_0x144df2830": {
+          "va": "0x144df2830",
+          "pseudocode": [
+            "subsystem = 0x14304a500([global class], arg, 0)",
+            "validated = static-class validation via 0x144d01be0(0)/0x14141a2a0; entry = 0x142f072e0(subsystem+0x9e8, key); if !entry: return false",
+            "rule = GetMainGameRule(); holder = entry[+0xb0]; max = (holder && holder[+0x340]) ? dword[holder[+0x340]+0x12c] : 0",
+            "if 0x144480680()!=0: return false  // constant-false stub",
+            "if !holder || !holder[+0x340] || !rule || qword[rule+0x260]==0 || max > 0: return false",
+            "return true"
+          ],
+          "formula": "pending = rule[+0x260]!=0 && AlcoholMax(+0x12c) <= 0 (given valid subsystem entry/status and constant-false guard)"
+        },
+        "condition_0x144df0120": {
+          "va": "0x144df0120",
+          "caller": "0x144d92ae0 (sole call xref 0x144d92b1b; vtable slot 0x14789c8e0 of BCS_ChobiCondition_TrickOveruse; used once in CS_Battle_Glass_Wait_Select as instance BCS_ChobiCondition_TrickOveruse_0)",
+          "pseudocode": [
+            "0x144d92ae0: if !0x144d56780() or !0x144d56ca0(): return false; pass 3 zeroed stack ints r8/r9/rdx to 0x144df0120; return result",
+            "0x144df0120: *r8=0; *r9=0; rule=GetMainGameRule(); *rdx = (holder && holder[+0x340]) ? dword[holder[+0x340]+0x12c] : 0",
+            "if 0x144480680()!=0: return false; if !holder || !holder[+0x340]: return false",
+            "if *r9==1: return true; if *r9==2: return false;  // dead: *r9 zeroed at entry and caller cells distinct",
+            "return rule && qword[rule+0x260]!=0 && *rdx <= 0"
+          ],
+          "dead_flag_branches": "*r9==1 (true) and *r9==2 (false) cannot be taken by the sole caller 0x144d92ae0, which zeroes three distinct stack ints and the helper itself zeroes *r9 at entry; do not model an override input."
+        },
+        "self_destruct_use_count_scan": {
+          "method": "static capstone scan of all .pdata function chunks reachable from the 24 direct call xrefs of GetMainGameRule 0x144e03a70 (list below); checked displacement reads of rule+0x280/+0x284",
+          "callers": [
+            "0x144d8876a",
+            "0x144d91b23",
+            "0x144d9255f",
+            "0x144d92599",
+            "0x144d92bb7",
+            "0x144d92bdb",
+            "0x144da066f",
+            "0x144dd304a",
+            "0x144dd6195",
+            "0x144df0149",
+            "0x144df28d9",
+            "0x144df7f0d",
+            "0x144df8175",
+            "0x144df844d",
+            "0x144dfbf76",
+            "0x144dfc532",
+            "0x144dfc69b",
+            "0x144dfce2a",
+            "0x144e00e68",
+            "0x144e0c146",
+            "0x144e16bae",
+            "0x144e20e31",
+            "0x144e62108",
+            "0x144e69ce1"
+          ],
+          "result": "No access to rule+0x280 (SelfDestructUseCount) found; fields read by these callers: +0x204/+0x208, +0x260, +0x288/+0x290/+0x2b0, +0x2b4, and non-U16 fields. SelfDestructUseCount consumption is unresolved (likely Blueprint/UI bytecode, not extracted)."
+        },
+        "cooked_target": {
+          "SelfDestructTrick": "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0003",
+          "name_en": "Cool Off",
+          "SkillItemID": 3,
+          "SkillScript": "/Game/Bacchus/EventScript/Trick/CS_Trick_CoolDown",
+          "ReactionScript": "/Game/Bacchus/EventScript/Trick/CS_Trick_CoolDown_Reaction",
+          "SkillVideo": "/Game/Bacchus/Movie/Player/T_PLAYER_ICEPICK_A"
+        }
+      },
+      "disabled_rules_0005_0016": {
+        "gate_va": "0x144df6270 (SelectRandomFamSkillItem) at 0x144df6494: cmp byte ptr [rax+0x30], 0; je skip",
+        "resolver_va": "0x144df2960 resolves FSoftObjectPtr via 0x1414ae5b0/0x1414d5a90 and class-validates against BCS_FamSkillItemDataAsset (static class 0x144cfc2d0)",
+        "pseudocode": [
+          "for candidate in item.Data[+0x138](count[+0x140], stride 0x38):",
+          "  if weight[+0x28] <= 0: continue",
+          "  item = 0x144df2960(candidate.soft_ref); if !item: continue",
+          "  if byte[item+0x30]==0: continue          // bIsEnabled gate",
+          "  bypass = 0x144de6360(ctx, item)",
+          "  if !0x144dcda50(item, unlocked, fam_cur, fam_max, bypass): continue",
+          "  chance = 0x144ded240(item, fam_cur, fam_max); entry = item; weight = chance * candidate[+0x28]"
+        ],
+        "field_note": "byte[+0x30] is identified as inherited BCS_SkillItemDataAsset.bIsEnabled (schema index 0 BoolProperty; cooked data explicitly serializes bIsEnabled=false only on 0005/0010/0016, and the loop rejects the item before the U02 fam-eligibility gate).",
+        "cooked_flags": {
+          "DA_FamSkillItem_0005": {
+            "bIsEnabled": false,
+            "RequiredUnlockedSpecialDrinkCount": 1,
+            "en": "Inferno Seven",
+            "effect": "BCS_SkillEffect_ActivateDirectorAbility_Fam -> GA_FamSkillEffect_InfernoSeven_C"
+          },
+          "DA_FamSkillItem_0016": {
+            "bIsEnabled": false,
+            "CutInCategory": "EBCS_FamTrickCategory::Card",
+            "en": "Blind Shuffle",
+            "effect": "BCS_SkillEffect_ActivateDirectorAbility_Fam -> native BCS_FamSkillAbility_BlindShuffleTricks (/Script/Bacchus)"
+          },
+          "DA_FamSkillItem_0010": {
+            "bIsEnabled": false,
+            "note": "not present in FamSkillItemDataAssets list (18 ids exclude 0010)"
+          }
+        },
+        "answer": "In shipping cooked data 0005 and 0016 can never be selected as random Fam-skill candidates because the bIsEnabled byte gate fails before any eligibility/chance roll. If a patch set bIsEnabled=true, 0005 would additionally need RequiredUnlockedSpecialDrinkCount=1 (0x144dce0f0 unlocked gate) and 0016 would run BlindShuffleTricks; their Blueprint/native body effects were not needed to prove the shipping gate."
+      },
+      "unresolved": [
+        "SelfDestructUseCount (+0x280=3): no native reader found among 24 GetMainGameRule callers; consumer likely Blueprint/UI bytecode (not extracted). Exact gameplay use count (how many times Cool Off/slot may trigger) is not claimed.",
+        "GA_FamSkillEffect_InfernoSeven_C / GA_FamSkillEffect_Chaser_C Blueprint graphs: only CDO modifier fields were extracted (InfernoSeven Modifier {SpecialDrinkRateMultiplier=2.0, bIgnoreBaseDrinkMinRate=true}); Blueprint event logic for 0005/0003 not disassembled.",
+        "Native class body of BCS_FamSkillAbility_BlindShuffleTricks (0016) was not disassembled; only class registration metadata and cooked ability reference are recorded.",
+        "BP_SkillEffect_AddAlcoholToPlayer_C / BP_SkillEffect_AddAlcoholMax_C instances in DA_SkillItemV2_0003 have empty own properties (template CDOs); effect amounts live in Blueprint graphs (localized text says rank 0/1/2 reduce intoxication by 8 and max by 3/2/1; rank 3 by 10 and 1).",
+        "No runtime breakpoint/live-game trace was executed by agent-8; all findings are static exe bytes + property records + extracted cooked metadata."
+      ],
+      "handoff_to_owner": [
+        "bar_rules: encode search count formula max(1, min(MaxSearchAvailableCount, trunc(AlcoholCurrent/SearchAvailableCountDenominator)+1)) written to both max and current counters; treat denominator<=0 as fault/never expected.",
+        "search runtime: Start(win,event_scene) semantics: event_scene=true short-circuits to +0xc8=1/+0x78=1; win=false (Lose) resets status AlcoholCurrent/Prev/ratio/state via 0x144dab010 BEFORE count refresh; refresh filters status+0xd0 weak entries and broadcasts OnUpdateAlcohol.",
+        "TrickOveruse SelfDestruct predicate: rule.SelfDestructTrick configured (path qword[+0x260]!=0) AND player's status AlcoholMax(+0x12c) <= 0; *r9 override flags are dead.",
+        "Fam candidate gating: bIsEnabled byte check precedes U02 gate; disabled 0005/0016 rejected in shipping data; bIsEnabled absent in cooked JSON means class default (enabled), only explicit false on 0005/0010/0016.",
+        "Search mode 4/5: do not add a mode enum; use StartSearchMode command instances Win/EventScene per agent-52 mapping."
+      ]
+    }
+  },
+  "cooked_data": {
+    "sources": [
+      "analysis/gameplay/extracted/data/main_game_rule.json",
+      "analysis/gameplay/extracted/data/fam_skills.json",
+      "analysis/gameplay/extracted/data/skill_items.json",
+      "analysis/gameplay/extracted/text/DA_LocalizeTextData_FamRule.json",
+      "analysis/gameplay/extracted/text/DA_LocalizeTextData_Trick.json",
+      "analysis/gameplay/extracted/event_scripts_decoded.json"
+    ],
+    "declared": {
+      "main_game_rule": {
+        "asset": "/Game/Bacchus/Gameplay/MainGame/DA_MainGameRule",
+        "class": "BCS_MainGameRuleDataAsset",
+        "MaxSearchAvailableCount": 4,
+        "SearchAvailableCountDenominator": 5,
+        "SelfDestructTrick": "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0003",
+        "SelfDestructUseCount": 3,
+        "FamRoomRetreatTrick": null,
+        "FamRoomRetreatMinGameLevel": null,
+        "CheckSkillItem": "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0001",
+        "FamSkillItemDataAssets_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ]
+      },
+      "fam_skills": {
+        "asset_count": 19,
+        "bIsEnabled_false_ids": [
+          5,
+          10,
+          16
+        ],
+        "DA_FamSkillItem_0005": {
+          "bIsEnabled": false,
+          "RequiredUnlockedSpecialDrinkCount": 1,
+          "ItemName": {
+            "table": "DA_LocalizeTextData_FamRule",
+            "key": "SYS_01RUL_05_00"
+          },
+          "effect_class": "BCS_SkillEffect_ActivateDirectorAbility_Fam",
+          "ability_asset": "/Game/Bacchus/Gameplay/MainGame/SkillItem/Skill/Ability/FamSkilllAbility/GA_FamSkillEffect_InfernoSeven",
+          "ability_class": "GA_FamSkillEffect_InfernoSeven_C",
+          "cdo_modifier": {
+            "SpecialDrinkRateMultiplier": 2.0,
+            "bIgnoreBaseDrinkMinRate": true
+          }
+        },
+        "DA_FamSkillItem_0016": {
+          "bIsEnabled": false,
+          "CutInCategory": "EBCS_FamTrickCategory::Card",
+          "ItemName": {
+            "table": "DA_LocalizeTextData_FamRule",
+            "key": "SYS_01RUL_16_00"
+          },
+          "effect_class": "BCS_SkillEffect_ActivateDirectorAbility_Fam",
+          "ability_class": "BCS_FamSkillAbility_BlindShuffleTricks",
+          "ability_native_module": "/Script/Bacchus"
+        }
+      },
+      "self_destruct_trick": {
+        "asset": "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0003",
+        "class": "BCS_SkillItemDataAsset",
+        "SkillItemID": 3,
+        "ItemName": {
+          "table": "DA_LocalizeTextData_Trick",
+          "key": "SYS_00TRK_03_00"
+        },
+        "Icon": "/Game/Bacchus/Art/Prop/Card/T_CARD_I_01_Cooldown_030_LEVEL1",
+        "RandomDrawRate": 10,
+        "HandCountDrawDecay": 0.7,
+        "RequiredAlcohol": 2,
+        "RankRequiredAlcohol": [
+          2,
+          14,
+          26,
+          38
+        ],
+        "SkillScript": "/Game/Bacchus/EventScript/Trick/CS_Trick_CoolDown",
+        "ReactionScript": "/Game/Bacchus/EventScript/Trick/CS_Trick_CoolDown_Reaction",
+        "SkillVideo": "/Game/Bacchus/Movie/Player/T_PLAYER_ICEPICK_A",
+        "rank_effect_class_pairs": [
+          [
+            "BP_SkillEffect_AddAlcoholToPlayer_C",
+            "BP_SkillEffect_AddAlcoholMax_C"
+          ],
+          [
+            "BP_SkillEffect_AddAlcoholToPlayer_C",
+            "BP_SkillEffect_AddAlcoholMax_C"
+          ],
+          [
+            "BP_SkillEffect_AddAlcoholToPlayer_C",
+            "BP_SkillEffect_AddAlcoholMax_C"
+          ],
+          [
+            "BP_SkillEffect_AddAlcoholToPlayer_C",
+            "BP_SkillEffect_AddAlcoholMax_C"
+          ]
+        ],
+        "object_count": 8
+      },
+      "localized_en": {
+        "SYS_01RUL_05_00": "Inferno Seven",
+        "SYS_01RUL_05_01": "House Special drinks are twice as likely to show up.",
+        "SYS_01RUL_16_00": "Blind Shuffle",
+        "SYS_01RUL_16_01": "Your usable Drunken Deception cards are turned face down and shuffled.",
+        "SYS_00TRK_03_00": "Cool Off",
+        "SYS_00TRK_03_01": "Use an ice pick to cool off.\nReduce your intoxication by 8. Reduce your max intoxication by 3"
+      },
+      "event_script_usage": {
+        "condition_class": "BCS_ChobiCondition_TrickOveruse",
+        "instance_name": "BCS_ChobiCondition_TrickOveruse_0",
+        "references_in_decoded_scripts": 3,
+        "script": "CS_Battle_Glass_Wait_Select"
+      }
+    },
+    "note": "Derived metadata only; original game files are not committed. Run --check-data to verify against the repo extracted JSON."
+  },
+  "model": {
+    "note": "Integer/boolean/control-flow semantics mirrored in tools/gameplay/p15_agent8_u16_probe.py; vectors are replayable offline via --self-test, --check-evidence and tests/gameplay/test_p15_agent8_u16.py",
+    "vectors_total": 96,
+    "vectors_passed": 96,
+    "vectors_failed": 0,
+    "vectors": [
+      {
+        "id": "sc_zero_cooked",
+        "unit": "search_count_update",
+        "inputs": {
+          "alcohol_current": 0,
+          "max_available": 4,
+          "denominator": 5,
+          "old_max": 0,
+          "old_current": 0
+        },
+        "expected": [
+          true,
+          null,
+          1,
+          1,
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "actual": [
+          true,
+          null,
+          1,
+          1,
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "id": "sc_4_cooked",
+        "unit": "search_count_update",
+        "inputs": {
+          "alcohol_current": 4,
+          "max_available": 4,
+          "denominator": 5,
+          "old_max": 0,
+          "old_current": 0
+        },
+        "expected": [
+          true,
+          null,
+          1,
+          1,
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "actual": [
+          true,
+          null,
+          1,
+          1,
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "id": "sc_5_cooked",
+        "unit": "search_count_update",
+        "inputs": {
+          "alcohol_current": 5,
+          "max_available": 4,
+          "denominator": 5,
+          "old_max": 0,
+          "old_current": 0
+        },
+        "expected": [
+          true,
+          null,
+          2,
+          2,
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "actual": [
+          true,
+          null,
+          2,
+          2,
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "id": "sc_14_cooked",
+        "unit": "search_count_update",
+        "inputs": {
+          "alcohol_current": 14,
+          "max_available": 4,
+          "denominator": 5,
+          "old_max": 0,
+          "old_current": 0
+        },
+        "expected": [
+          true,
+          null,
+          3,
+          3,
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "actual": [
+          true,
+          null,
+          3,
+          3,
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "id": "sc_15_cooked",
+        "unit": "search_count_update",
+        "inputs": {
+          "alcohol_current": 15,
+          "max_available": 4,
+          "denominator": 5,
+          "old_max": 0,
+          "old_current": 0
+        },
+        "expected": [
+          true,
+          null,
+          4,
+          4,
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "actual": [
+          true,
+          null,
+          4,
+          4,
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "id": "sc_19_cooked",
+        "unit": "search_count_update",
+        "inputs": {
+          "alcohol_current": 19,
+          "max_available": 4,
+          "denominator": 5,
+          "old_max": 0,
+          "old_current": 0
+        },
+        "expected": [
+          true,
+          null,
+          4,
+          4,
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "actual": [
+          true,
+          null,
+          4,
+          4,
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "id": "sc_20_cooked_clamp_max",
+        "unit": "search_count_update",
+        "inputs": {
+          "alcohol_current": 20,
+          "max_available": 4,
+          "denominator": 5,
+          "old_max": 0,
+          "old_current": 0
+        },
+        "expected": [
+          true,
+          null,
+          4,
+          4,
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "actual": [
+          true,
+          null,
+          4,
+          4,
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "id": "sc_100_cooked_clamp_max",
+        "unit": "search_count_update",
+        "inputs": {
+          "alcohol_current": 100,
+          "max_available": 4,
+          "denominator": 5,
+          "old_max": 0,
+          "old_current": 0
+        },
+        "expected": [
+          true,
+          null,
+          4,
+          4,
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "actual": [
+          true,
+          null,
+          4,
+          4,
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "id": "sc_neg1_trunc",
+        "unit": "search_count_update",
+        "inputs": {
+          "alcohol_current": -1,
+          "max_available": 4,
+          "denominator": 5,
+          "old_max": 0,
+          "old_current": 0
+        },
+        "expected": [
+          true,
+          null,
+          1,
+          1,
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "actual": [
+          true,
+          null,
+          1,
+          1,
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "id": "sc_neg5_trunc",
+        "unit": "search_count_update",
+        "inputs": {
+          "alcohol_current": -5,
+          "max_available": 4,
+          "denominator": 5,
+          "old_max": 0,
+          "old_current": 0
+        },
+        "expected": [
+          true,
+          null,
+          1,
+          1,
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "actual": [
+          true,
+          null,
+          1,
+          1,
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "id": "sc_neg25_trunc",
+        "unit": "search_count_update",
+        "inputs": {
+          "alcohol_current": -25,
+          "max_available": 4,
+          "denominator": 5,
+          "old_max": 0,
+          "old_current": 0
+        },
+        "expected": [
+          true,
+          null,
+          1,
+          1,
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "actual": [
+          true,
+          null,
+          1,
+          1,
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "id": "sc_max_zero_floor1",
+        "unit": "search_count_update",
+        "inputs": {
+          "alcohol_current": 14,
+          "max_available": 0,
+          "denominator": 5,
+          "old_max": 0,
+          "old_current": 0
+        },
+        "expected": [
+          true,
+          null,
+          1,
+          1,
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "actual": [
+          true,
+          null,
+          1,
+          1,
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "id": "sc_max_neg_floor1",
+        "unit": "search_count_update",
+        "inputs": {
+          "alcohol_current": 14,
+          "max_available": -3,
+          "denominator": 5,
+          "old_max": 0,
+          "old_current": 0
+        },
+        "expected": [
+          true,
+          null,
+          1,
+          1,
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "actual": [
+          true,
+          null,
+          1,
+          1,
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "id": "sc_max_one",
+        "unit": "search_count_update",
+        "inputs": {
+          "alcohol_current": 100,
+          "max_available": 1,
+          "denominator": 5,
+          "old_max": 0,
+          "old_current": 0
+        },
+        "expected": [
+          true,
+          null,
+          1,
+          1,
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "actual": [
+          true,
+          null,
+          1,
+          1,
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "id": "sc_neg_denom_trunc",
+        "unit": "search_count_update",
+        "inputs": {
+          "alcohol_current": 14,
+          "max_available": 4,
+          "denominator": -5,
+          "old_max": 0,
+          "old_current": 0
+        },
+        "expected": [
+          true,
+          null,
+          1,
+          1,
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "actual": [
+          true,
+          null,
+          1,
+          1,
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "id": "sc_neg_denom_neg_result",
+        "unit": "search_count_update",
+        "inputs": {
+          "alcohol_current": 6,
+          "max_available": 4,
+          "denominator": -2,
+          "old_max": 0,
+          "old_current": 0
+        },
+        "expected": [
+          true,
+          null,
+          1,
+          1,
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "actual": [
+          true,
+          null,
+          1,
+          1,
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "id": "sc_denom_zero_fault",
+        "unit": "search_count_update",
+        "inputs": {
+          "alcohol_current": 14,
+          "max_available": 4,
+          "denominator": 0,
+          "old_max": 0,
+          "old_current": 0
+        },
+        "expected": [
+          false,
+          "DE",
+          0,
+          0,
+          null,
+          null
+        ],
+        "actual": [
+          false,
+          "DE",
+          0,
+          0,
+          null,
+          null
+        ],
+        "ok": true
+      },
+      {
+        "id": "sc_idiv_overflow_fault",
+        "unit": "search_count_update",
+        "inputs": {
+          "alcohol_current": -2147483648,
+          "max_available": 4,
+          "denominator": -1,
+          "old_max": 0,
+          "old_current": 0
+        },
+        "expected": [
+          false,
+          "DE",
+          0,
+          0,
+          null,
+          null
+        ],
+        "actual": [
+          false,
+          "DE",
+          0,
+          0,
+          null,
+          null
+        ],
+        "ok": true
+      },
+      {
+        "id": "sc_inc_wrap_intmax",
+        "unit": "search_count_update",
+        "inputs": {
+          "alcohol_current": 2147483647,
+          "max_available": 4,
+          "denominator": 1,
+          "old_max": 0,
+          "old_current": 0
+        },
+        "expected": [
+          true,
+          null,
+          1,
+          1,
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "actual": [
+          true,
+          null,
+          1,
+          1,
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "id": "sc_flag_1f2_early",
+        "unit": "search_count_update",
+        "inputs": {
+          "alcohol_current": 14,
+          "max_available": 4,
+          "denominator": 0,
+          "old_max": 0,
+          "old_current": 0,
+          "flag_1f2": true
+        },
+        "expected": [
+          false,
+          null,
+          0,
+          0,
+          null,
+          null
+        ],
+        "actual": [
+          false,
+          null,
+          0,
+          0,
+          null,
+          null
+        ],
+        "ok": true
+      },
+      {
+        "id": "sc_flag_213_early",
+        "unit": "search_count_update",
+        "inputs": {
+          "alcohol_current": 14,
+          "max_available": 4,
+          "denominator": 0,
+          "old_max": 0,
+          "old_current": 0,
+          "flag_213": true
+        },
+        "expected": [
+          false,
+          null,
+          0,
+          0,
+          null,
+          null
+        ],
+        "actual": [
+          false,
+          null,
+          0,
+          0,
+          null,
+          null
+        ],
+        "ok": true
+      },
+      {
+        "id": "sc_weak_invalid_early",
+        "unit": "search_count_update",
+        "inputs": {
+          "alcohol_current": 14,
+          "max_available": 4,
+          "denominator": 0,
+          "old_max": 0,
+          "old_current": 0,
+          "weak_world_valid": false
+        },
+        "expected": [
+          false,
+          null,
+          0,
+          0,
+          null,
+          null
+        ],
+        "actual": [
+          false,
+          null,
+          0,
+          0,
+          null,
+          null
+        ],
+        "ok": true
+      },
+      {
+        "id": "sc_status_missing_early",
+        "unit": "search_count_update",
+        "inputs": {
+          "alcohol_current": 14,
+          "max_available": 4,
+          "denominator": 0,
+          "old_max": 0,
+          "old_current": 0,
+          "status_present": false
+        },
+        "expected": [
+          false,
+          null,
+          0,
+          0,
+          null,
+          null
+        ],
+        "actual": [
+          false,
+          null,
+          0,
+          0,
+          null,
+          null
+        ],
+        "ok": true
+      },
+      {
+        "id": "sc_rule_null_no_fault",
+        "unit": "search_count_update",
+        "inputs": {
+          "alcohol_current": 14,
+          "max_available": 4,
+          "denominator": 0,
+          "old_max": 0,
+          "old_current": 0,
+          "rule_present": false
+        },
+        "expected": [
+          false,
+          null,
+          0,
+          0,
+          null,
+          null
+        ],
+        "actual": [
+          false,
+          null,
+          0,
+          0,
+          null,
+          null
+        ],
+        "ok": true
+      },
+      {
+        "id": "sc_old_max_same_cur_diff",
+        "unit": "search_count_update",
+        "inputs": {
+          "alcohol_current": 14,
+          "max_available": 4,
+          "denominator": 5,
+          "old_max": 3,
+          "old_current": 0
+        },
+        "expected": [
+          true,
+          null,
+          3,
+          3,
+          null,
+          [
+            0,
+            3
+          ]
+        ],
+        "actual": [
+          true,
+          null,
+          3,
+          3,
+          null,
+          [
+            0,
+            3
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "id": "sc_old_both_same_no_notify",
+        "unit": "search_count_update",
+        "inputs": {
+          "alcohol_current": 14,
+          "max_available": 4,
+          "denominator": 5,
+          "old_max": 3,
+          "old_current": 3
+        },
+        "expected": [
+          true,
+          null,
+          3,
+          3,
+          null,
+          null
+        ],
+        "actual": [
+          true,
+          null,
+          3,
+          3,
+          null,
+          null
+        ],
+        "ok": true
+      },
+      {
+        "id": "sc_cooked_sweep_00",
+        "unit": "search_count_update",
+        "inputs": {
+          "alcohol_current": 0,
+          "max_available": 4,
+          "denominator": 5,
+          "old_max": 0,
+          "old_current": 0
+        },
+        "expected": [
+          true,
+          null,
+          1,
+          1,
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "actual": [
+          true,
+          null,
+          1,
+          1,
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "id": "sc_cooked_sweep_01",
+        "unit": "search_count_update",
+        "inputs": {
+          "alcohol_current": 1,
+          "max_available": 4,
+          "denominator": 5,
+          "old_max": 0,
+          "old_current": 0
+        },
+        "expected": [
+          true,
+          null,
+          1,
+          1,
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "actual": [
+          true,
+          null,
+          1,
+          1,
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "id": "sc_cooked_sweep_02",
+        "unit": "search_count_update",
+        "inputs": {
+          "alcohol_current": 2,
+          "max_available": 4,
+          "denominator": 5,
+          "old_max": 0,
+          "old_current": 0
+        },
+        "expected": [
+          true,
+          null,
+          1,
+          1,
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "actual": [
+          true,
+          null,
+          1,
+          1,
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "id": "sc_cooked_sweep_03",
+        "unit": "search_count_update",
+        "inputs": {
+          "alcohol_current": 3,
+          "max_available": 4,
+          "denominator": 5,
+          "old_max": 0,
+          "old_current": 0
+        },
+        "expected": [
+          true,
+          null,
+          1,
+          1,
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "actual": [
+          true,
+          null,
+          1,
+          1,
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "id": "sc_cooked_sweep_04",
+        "unit": "search_count_update",
+        "inputs": {
+          "alcohol_current": 4,
+          "max_available": 4,
+          "denominator": 5,
+          "old_max": 0,
+          "old_current": 0
+        },
+        "expected": [
+          true,
+          null,
+          1,
+          1,
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "actual": [
+          true,
+          null,
+          1,
+          1,
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "id": "sc_cooked_sweep_05",
+        "unit": "search_count_update",
+        "inputs": {
+          "alcohol_current": 5,
+          "max_available": 4,
+          "denominator": 5,
+          "old_max": 0,
+          "old_current": 0
+        },
+        "expected": [
+          true,
+          null,
+          2,
+          2,
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "actual": [
+          true,
+          null,
+          2,
+          2,
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "id": "sc_cooked_sweep_06",
+        "unit": "search_count_update",
+        "inputs": {
+          "alcohol_current": 6,
+          "max_available": 4,
+          "denominator": 5,
+          "old_max": 0,
+          "old_current": 0
+        },
+        "expected": [
+          true,
+          null,
+          2,
+          2,
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "actual": [
+          true,
+          null,
+          2,
+          2,
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "id": "sc_cooked_sweep_07",
+        "unit": "search_count_update",
+        "inputs": {
+          "alcohol_current": 7,
+          "max_available": 4,
+          "denominator": 5,
+          "old_max": 0,
+          "old_current": 0
+        },
+        "expected": [
+          true,
+          null,
+          2,
+          2,
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "actual": [
+          true,
+          null,
+          2,
+          2,
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "id": "sc_cooked_sweep_08",
+        "unit": "search_count_update",
+        "inputs": {
+          "alcohol_current": 8,
+          "max_available": 4,
+          "denominator": 5,
+          "old_max": 0,
+          "old_current": 0
+        },
+        "expected": [
+          true,
+          null,
+          2,
+          2,
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "actual": [
+          true,
+          null,
+          2,
+          2,
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "id": "sc_cooked_sweep_09",
+        "unit": "search_count_update",
+        "inputs": {
+          "alcohol_current": 9,
+          "max_available": 4,
+          "denominator": 5,
+          "old_max": 0,
+          "old_current": 0
+        },
+        "expected": [
+          true,
+          null,
+          2,
+          2,
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "actual": [
+          true,
+          null,
+          2,
+          2,
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "id": "sc_cooked_sweep_10",
+        "unit": "search_count_update",
+        "inputs": {
+          "alcohol_current": 10,
+          "max_available": 4,
+          "denominator": 5,
+          "old_max": 0,
+          "old_current": 0
+        },
+        "expected": [
+          true,
+          null,
+          3,
+          3,
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "actual": [
+          true,
+          null,
+          3,
+          3,
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "id": "sc_cooked_sweep_11",
+        "unit": "search_count_update",
+        "inputs": {
+          "alcohol_current": 11,
+          "max_available": 4,
+          "denominator": 5,
+          "old_max": 0,
+          "old_current": 0
+        },
+        "expected": [
+          true,
+          null,
+          3,
+          3,
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "actual": [
+          true,
+          null,
+          3,
+          3,
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "id": "sc_cooked_sweep_12",
+        "unit": "search_count_update",
+        "inputs": {
+          "alcohol_current": 12,
+          "max_available": 4,
+          "denominator": 5,
+          "old_max": 0,
+          "old_current": 0
+        },
+        "expected": [
+          true,
+          null,
+          3,
+          3,
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "actual": [
+          true,
+          null,
+          3,
+          3,
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "id": "sc_cooked_sweep_13",
+        "unit": "search_count_update",
+        "inputs": {
+          "alcohol_current": 13,
+          "max_available": 4,
+          "denominator": 5,
+          "old_max": 0,
+          "old_current": 0
+        },
+        "expected": [
+          true,
+          null,
+          3,
+          3,
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "actual": [
+          true,
+          null,
+          3,
+          3,
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "id": "sc_cooked_sweep_14",
+        "unit": "search_count_update",
+        "inputs": {
+          "alcohol_current": 14,
+          "max_available": 4,
+          "denominator": 5,
+          "old_max": 0,
+          "old_current": 0
+        },
+        "expected": [
+          true,
+          null,
+          3,
+          3,
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "actual": [
+          true,
+          null,
+          3,
+          3,
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "id": "sc_cooked_sweep_15",
+        "unit": "search_count_update",
+        "inputs": {
+          "alcohol_current": 15,
+          "max_available": 4,
+          "denominator": 5,
+          "old_max": 0,
+          "old_current": 0
+        },
+        "expected": [
+          true,
+          null,
+          4,
+          4,
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "actual": [
+          true,
+          null,
+          4,
+          4,
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "id": "sc_cooked_sweep_16",
+        "unit": "search_count_update",
+        "inputs": {
+          "alcohol_current": 16,
+          "max_available": 4,
+          "denominator": 5,
+          "old_max": 0,
+          "old_current": 0
+        },
+        "expected": [
+          true,
+          null,
+          4,
+          4,
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "actual": [
+          true,
+          null,
+          4,
+          4,
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "id": "sc_cooked_sweep_17",
+        "unit": "search_count_update",
+        "inputs": {
+          "alcohol_current": 17,
+          "max_available": 4,
+          "denominator": 5,
+          "old_max": 0,
+          "old_current": 0
+        },
+        "expected": [
+          true,
+          null,
+          4,
+          4,
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "actual": [
+          true,
+          null,
+          4,
+          4,
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "id": "sc_cooked_sweep_18",
+        "unit": "search_count_update",
+        "inputs": {
+          "alcohol_current": 18,
+          "max_available": 4,
+          "denominator": 5,
+          "old_max": 0,
+          "old_current": 0
+        },
+        "expected": [
+          true,
+          null,
+          4,
+          4,
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "actual": [
+          true,
+          null,
+          4,
+          4,
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "id": "sc_cooked_sweep_19",
+        "unit": "search_count_update",
+        "inputs": {
+          "alcohol_current": 19,
+          "max_available": 4,
+          "denominator": 5,
+          "old_max": 0,
+          "old_current": 0
+        },
+        "expected": [
+          true,
+          null,
+          4,
+          4,
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "actual": [
+          true,
+          null,
+          4,
+          4,
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "id": "sc_cooked_sweep_20",
+        "unit": "search_count_update",
+        "inputs": {
+          "alcohol_current": 20,
+          "max_available": 4,
+          "denominator": 5,
+          "old_max": 0,
+          "old_current": 0
+        },
+        "expected": [
+          true,
+          null,
+          4,
+          4,
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "actual": [
+          true,
+          null,
+          4,
+          4,
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "id": "sc_cooked_sweep_21",
+        "unit": "search_count_update",
+        "inputs": {
+          "alcohol_current": 21,
+          "max_available": 4,
+          "denominator": 5,
+          "old_max": 0,
+          "old_current": 0
+        },
+        "expected": [
+          true,
+          null,
+          4,
+          4,
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "actual": [
+          true,
+          null,
+          4,
+          4,
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "id": "sc_cooked_sweep_22",
+        "unit": "search_count_update",
+        "inputs": {
+          "alcohol_current": 22,
+          "max_available": 4,
+          "denominator": 5,
+          "old_max": 0,
+          "old_current": 0
+        },
+        "expected": [
+          true,
+          null,
+          4,
+          4,
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "actual": [
+          true,
+          null,
+          4,
+          4,
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "id": "sc_cooked_sweep_23",
+        "unit": "search_count_update",
+        "inputs": {
+          "alcohol_current": 23,
+          "max_available": 4,
+          "denominator": 5,
+          "old_max": 0,
+          "old_current": 0
+        },
+        "expected": [
+          true,
+          null,
+          4,
+          4,
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "actual": [
+          true,
+          null,
+          4,
+          4,
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "id": "sc_cooked_sweep_24",
+        "unit": "search_count_update",
+        "inputs": {
+          "alcohol_current": 24,
+          "max_available": 4,
+          "denominator": 5,
+          "old_max": 0,
+          "old_current": 0
+        },
+        "expected": [
+          true,
+          null,
+          4,
+          4,
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "actual": [
+          true,
+          null,
+          4,
+          4,
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "id": "pend_max_zero_true",
+        "unit": "trick_overuse_pending",
+        "inputs": {
+          "alcohol_max": 0
+        },
+        "expected": true,
+        "actual": true,
+        "ok": true
+      },
+      {
+        "id": "pend_max_neg_true",
+        "unit": "trick_overuse_pending",
+        "inputs": {
+          "alcohol_max": -5
+        },
+        "expected": true,
+        "actual": true,
+        "ok": true
+      },
+      {
+        "id": "pend_max_intmin_true",
+        "unit": "trick_overuse_pending",
+        "inputs": {
+          "alcohol_max": -2147483648
+        },
+        "expected": true,
+        "actual": true,
+        "ok": true
+      },
+      {
+        "id": "pend_max_one_false",
+        "unit": "trick_overuse_pending",
+        "inputs": {
+          "alcohol_max": 1
+        },
+        "expected": false,
+        "actual": false,
+        "ok": true
+      },
+      {
+        "id": "pend_max_14_false",
+        "unit": "trick_overuse_pending",
+        "inputs": {
+          "alcohol_max": 14
+        },
+        "expected": false,
+        "actual": false,
+        "ok": true
+      },
+      {
+        "id": "pend_config_missing_false",
+        "unit": "trick_overuse_pending",
+        "inputs": {
+          "alcohol_max": 0,
+          "self_destruct_trick_configured": false
+        },
+        "expected": false,
+        "actual": false,
+        "ok": true
+      },
+      {
+        "id": "pend_rule_missing_false",
+        "unit": "trick_overuse_pending",
+        "inputs": {
+          "alcohol_max": 0,
+          "rule_present": false
+        },
+        "expected": false,
+        "actual": false,
+        "ok": true
+      },
+      {
+        "id": "pend_holder_missing_false",
+        "unit": "trick_overuse_pending",
+        "inputs": {
+          "alcohol_max": 0,
+          "holder_present": false
+        },
+        "expected": false,
+        "actual": false,
+        "ok": true
+      },
+      {
+        "id": "pend_status_missing_false",
+        "unit": "trick_overuse_pending",
+        "inputs": {
+          "alcohol_max": 0,
+          "status_present": false
+        },
+        "expected": false,
+        "actual": false,
+        "ok": true
+      },
+      {
+        "id": "pend_subsystem_missing_false",
+        "unit": "trick_overuse_pending",
+        "inputs": {
+          "alcohol_max": 0,
+          "subsystem_found": false
+        },
+        "expected": false,
+        "actual": false,
+        "ok": true
+      },
+      {
+        "id": "pend_map_entry_missing_false",
+        "unit": "trick_overuse_pending",
+        "inputs": {
+          "alcohol_max": 0,
+          "map_entry_found": false
+        },
+        "expected": false,
+        "actual": false,
+        "ok": true
+      },
+      {
+        "id": "pend_guard_stub_true_forces_false",
+        "unit": "trick_overuse_pending",
+        "inputs": {
+          "alcohol_max": 0,
+          "guard_stub_returns": true
+        },
+        "expected": false,
+        "actual": false,
+        "ok": true
+      },
+      {
+        "id": "cond_max_zero_true",
+        "unit": "trick_overuse_condition_evaluate",
+        "inputs": {
+          "alcohol_max": 0
+        },
+        "expected": {
+          "attached": true,
+          "out_max": 0,
+          "out_aux": 0,
+          "out_flag": 0,
+          "result": true
+        },
+        "actual": {
+          "attached": true,
+          "out_max": 0,
+          "out_aux": 0,
+          "out_flag": 0,
+          "result": true
+        },
+        "ok": true
+      },
+      {
+        "id": "cond_max_neg_true",
+        "unit": "trick_overuse_condition_evaluate",
+        "inputs": {
+          "alcohol_max": -7
+        },
+        "expected": {
+          "attached": true,
+          "out_max": -7,
+          "out_aux": 0,
+          "out_flag": 0,
+          "result": true
+        },
+        "actual": {
+          "attached": true,
+          "out_max": -7,
+          "out_aux": 0,
+          "out_flag": 0,
+          "result": true
+        },
+        "ok": true
+      },
+      {
+        "id": "cond_max_one_false",
+        "unit": "trick_overuse_condition_evaluate",
+        "inputs": {
+          "alcohol_max": 1
+        },
+        "expected": {
+          "attached": true,
+          "out_max": 1,
+          "out_aux": 0,
+          "out_flag": 0,
+          "result": false
+        },
+        "actual": {
+          "attached": true,
+          "out_max": 1,
+          "out_aux": 0,
+          "out_flag": 0,
+          "result": false
+        },
+        "ok": true
+      },
+      {
+        "id": "cond_max_14_false",
+        "unit": "trick_overuse_condition_evaluate",
+        "inputs": {
+          "alcohol_max": 14
+        },
+        "expected": {
+          "attached": true,
+          "out_max": 14,
+          "out_aux": 0,
+          "out_flag": 0,
+          "result": false
+        },
+        "actual": {
+          "attached": true,
+          "out_max": 14,
+          "out_aux": 0,
+          "out_flag": 0,
+          "result": false
+        },
+        "ok": true
+      },
+      {
+        "id": "cond_holder_missing_false",
+        "unit": "trick_overuse_condition_evaluate",
+        "inputs": {
+          "holder_present": false,
+          "alcohol_max": 0
+        },
+        "expected": {
+          "attached": true,
+          "out_max": 0,
+          "out_aux": 0,
+          "out_flag": 0,
+          "result": false
+        },
+        "actual": {
+          "attached": true,
+          "out_max": 0,
+          "out_aux": 0,
+          "out_flag": 0,
+          "result": false
+        },
+        "ok": true
+      },
+      {
+        "id": "cond_status_missing_false",
+        "unit": "trick_overuse_condition_evaluate",
+        "inputs": {
+          "status_present": false,
+          "alcohol_max": 0
+        },
+        "expected": {
+          "attached": true,
+          "out_max": 0,
+          "out_aux": 0,
+          "out_flag": 0,
+          "result": false
+        },
+        "actual": {
+          "attached": true,
+          "out_max": 0,
+          "out_aux": 0,
+          "out_flag": 0,
+          "result": false
+        },
+        "ok": true
+      },
+      {
+        "id": "cond_not_attached_false",
+        "unit": "trick_overuse_condition_evaluate",
+        "inputs": {
+          "condition_attached": false,
+          "alcohol_max": 0
+        },
+        "expected": {
+          "attached": false,
+          "out_max": 0,
+          "out_aux": 0,
+          "out_flag": 0,
+          "result": false
+        },
+        "actual": {
+          "attached": false,
+          "out_max": 0,
+          "out_aux": 0,
+          "out_flag": 0,
+          "result": false
+        },
+        "ok": true
+      },
+      {
+        "id": "cond_config_missing_false",
+        "unit": "trick_overuse_condition_evaluate",
+        "inputs": {
+          "alcohol_max": 0,
+          "self_destruct_trick_configured": false
+        },
+        "expected": {
+          "attached": true,
+          "out_max": 0,
+          "out_aux": 0,
+          "out_flag": 0,
+          "result": false
+        },
+        "actual": {
+          "attached": true,
+          "out_max": 0,
+          "out_aux": 0,
+          "out_flag": 0,
+          "result": false
+        },
+        "ok": true
+      },
+      {
+        "id": "cond_guard_stub_false",
+        "unit": "trick_overuse_condition_evaluate",
+        "inputs": {
+          "alcohol_max": 0,
+          "guard_stub_returns": true
+        },
+        "expected": {
+          "attached": true,
+          "out_max": 0,
+          "out_aux": 0,
+          "out_flag": 0,
+          "result": false
+        },
+        "actual": {
+          "attached": true,
+          "out_max": 0,
+          "out_aux": 0,
+          "out_flag": 0,
+          "result": false
+        },
+        "ok": true
+      },
+      {
+        "id": "fam_0005_disabled_bypass_true",
+        "unit": "fam_item_random_eligible",
+        "inputs": {
+          "enabled": false,
+          "weight": 1.0,
+          "unlocked_ok": true,
+          "required_fam_alcohol_percent": 0,
+          "fam_cur": 100,
+          "fam_max": 100,
+          "bypass_percent": true
+        },
+        "expected": false,
+        "actual": false,
+        "ok": true
+      },
+      {
+        "id": "fam_0005_disabled_unlocked_false",
+        "unit": "fam_item_random_eligible",
+        "inputs": {
+          "enabled": false,
+          "weight": 1.0,
+          "unlocked_ok": false,
+          "required_fam_alcohol_percent": 0,
+          "fam_cur": 0,
+          "fam_max": 100,
+          "bypass_percent": false
+        },
+        "expected": false,
+        "actual": false,
+        "ok": true
+      },
+      {
+        "id": "fam_0016_disabled_bypass_true",
+        "unit": "fam_item_random_eligible",
+        "inputs": {
+          "enabled": false,
+          "weight": 2.0,
+          "unlocked_ok": true,
+          "required_fam_alcohol_percent": 0,
+          "fam_cur": 50,
+          "fam_max": 100,
+          "bypass_percent": true
+        },
+        "expected": false,
+        "actual": false,
+        "ok": true
+      },
+      {
+        "id": "fam_0005_hypothetical_enabled_unlock_blocked",
+        "unit": "fam_item_random_eligible",
+        "inputs": {
+          "enabled": true,
+          "weight": 1.0,
+          "unlocked_ok": false,
+          "required_fam_alcohol_percent": 0,
+          "fam_cur": 100,
+          "fam_max": 100,
+          "bypass_percent": true
+        },
+        "expected": false,
+        "actual": false,
+        "ok": true
+      },
+      {
+        "id": "fam_0005_hypothetical_enabled_unlocked",
+        "unit": "fam_item_random_eligible",
+        "inputs": {
+          "enabled": true,
+          "weight": 1.0,
+          "unlocked_ok": true,
+          "required_fam_alcohol_percent": 0,
+          "fam_cur": 0,
+          "fam_max": 100,
+          "bypass_percent": false
+        },
+        "expected": true,
+        "actual": true,
+        "ok": true
+      },
+      {
+        "id": "fam_0016_hypothetical_enabled",
+        "unit": "fam_item_random_eligible",
+        "inputs": {
+          "enabled": true,
+          "weight": 0.5,
+          "unlocked_ok": true,
+          "required_fam_alcohol_percent": 0,
+          "fam_cur": 0,
+          "fam_max": 100,
+          "bypass_percent": false
+        },
+        "expected": true,
+        "actual": true,
+        "ok": true
+      },
+      {
+        "id": "fam_0006_cooked_60_of_120",
+        "unit": "fam_item_random_eligible",
+        "inputs": {
+          "enabled": true,
+          "weight": 1.0,
+          "unlocked_ok": true,
+          "required_fam_alcohol_percent": 50,
+          "fam_cur": 60,
+          "fam_max": 120,
+          "bypass_percent": false
+        },
+        "expected": true,
+        "actual": true,
+        "ok": true
+      },
+      {
+        "id": "fam_0006_cooked_59_of_120",
+        "unit": "fam_item_random_eligible",
+        "inputs": {
+          "enabled": true,
+          "weight": 1.0,
+          "unlocked_ok": true,
+          "required_fam_alcohol_percent": 50,
+          "fam_cur": 59,
+          "fam_max": 120,
+          "bypass_percent": false
+        },
+        "expected": false,
+        "actual": false,
+        "ok": true
+      },
+      {
+        "id": "fam_0006_bypass_skips_pct",
+        "unit": "fam_item_random_eligible",
+        "inputs": {
+          "enabled": true,
+          "weight": 1.0,
+          "unlocked_ok": true,
+          "required_fam_alcohol_percent": 50,
+          "fam_cur": 0,
+          "fam_max": 120,
+          "bypass_percent": true
+        },
+        "expected": true,
+        "actual": true,
+        "ok": true
+      },
+      {
+        "id": "fam_0006_unlocked_false_bypass_true",
+        "unit": "fam_item_random_eligible",
+        "inputs": {
+          "enabled": true,
+          "weight": 1.0,
+          "unlocked_ok": false,
+          "required_fam_alcohol_percent": 50,
+          "fam_cur": 0,
+          "fam_max": 120,
+          "bypass_percent": true
+        },
+        "expected": false,
+        "actual": false,
+        "ok": true
+      },
+      {
+        "id": "fam_weight_zero_skip",
+        "unit": "fam_item_random_eligible",
+        "inputs": {
+          "enabled": true,
+          "weight": 0.0,
+          "unlocked_ok": true,
+          "required_fam_alcohol_percent": 0,
+          "fam_cur": 100,
+          "fam_max": 100,
+          "bypass_percent": true
+        },
+        "expected": false,
+        "actual": false,
+        "ok": true
+      },
+      {
+        "id": "fam_weight_neg_skip",
+        "unit": "fam_item_random_eligible",
+        "inputs": {
+          "enabled": true,
+          "weight": -1.0,
+          "unlocked_ok": true,
+          "required_fam_alcohol_percent": 0,
+          "fam_cur": 100,
+          "fam_max": 100,
+          "bypass_percent": true
+        },
+        "expected": false,
+        "actual": false,
+        "ok": true
+      },
+      {
+        "id": "fam_item_missing_skip",
+        "unit": "fam_item_random_eligible",
+        "inputs": {
+          "item_present": false,
+          "enabled": true,
+          "weight": 1.0,
+          "unlocked_ok": true,
+          "required_fam_alcohol_percent": 0,
+          "fam_cur": 100,
+          "fam_max": 100,
+          "bypass_percent": true
+        },
+        "expected": false,
+        "actual": false,
+        "ok": true
+      },
+      {
+        "id": "fam_pct_max_zero_false",
+        "unit": "fam_item_random_eligible",
+        "inputs": {
+          "enabled": true,
+          "weight": 1.0,
+          "unlocked_ok": true,
+          "required_fam_alcohol_percent": 50,
+          "fam_cur": 0,
+          "fam_max": 0,
+          "bypass_percent": false
+        },
+        "expected": false,
+        "actual": false,
+        "ok": true
+      },
+      {
+        "id": "start_win_default",
+        "unit": "start_search_mode",
+        "inputs": {
+          "win": true,
+          "event_scene": false,
+          "alcohol_current": 14,
+          "old_counts": [
+            0,
+            0
+          ]
+        },
+        "expected": {
+          "events": [
+            "clear:+0x1f0=0",
+            "normal:+0x41c=0",
+            "at_2013a:+0x70=1",
+            "notify:SEARCH_COUNT",
+            "store_weak_world(valid=1)",
+            "refresh_search_counts",
+            "filter_entries",
+            "broadcast:OnUpdateAlcohol",
+            "tail:vtable+0x2f0"
+          ],
+          "win_flag": true,
+          "event_scene_flag": false,
+          "flag_41c": false,
+          "max_search": 3,
+          "current_search": 3,
+          "alcohol_current": 14,
+          "alcohol_prev": 14,
+          "entries": [
+            "other_alive"
+          ],
+          "removed": [
+            {
+              "name": "self",
+              "reason": "Get(entry)==this"
+            },
+            {
+              "name": "zero_extra",
+              "reason": "[entry+8]==0"
+            },
+            {
+              "name": "dead_weak",
+              "reason": "0x141504b00(entry,1)==0"
+            }
+          ],
+          "count_notify_max": [
+            0,
+            3
+          ],
+          "count_notify_current": [
+            0,
+            3
+          ]
+        },
+        "actual": {
+          "events": [
+            "clear:+0x1f0=0",
+            "normal:+0x41c=0",
+            "at_2013a:+0x70=1",
+            "notify:SEARCH_COUNT",
+            "store_weak_world(valid=1)",
+            "refresh_search_counts",
+            "filter_entries",
+            "broadcast:OnUpdateAlcohol",
+            "tail:vtable+0x2f0"
+          ],
+          "win_flag": true,
+          "event_scene_flag": false,
+          "flag_41c": false,
+          "max_search": 3,
+          "current_search": 3,
+          "alcohol_current": 14,
+          "alcohol_prev": 14,
+          "entries": [
+            "other_alive"
+          ],
+          "removed": [
+            {
+              "name": "self",
+              "reason": "Get(entry)==this"
+            },
+            {
+              "name": "zero_extra",
+              "reason": "[entry+8]==0"
+            },
+            {
+              "name": "dead_weak",
+              "reason": "0x141504b00(entry,1)==0"
+            }
+          ],
+          "count_notify_max": [
+            0,
+            3
+          ],
+          "count_notify_current": [
+            0,
+            3
+          ]
+        },
+        "ok": true
+      },
+      {
+        "id": "start_lose_resets_alcohol_then_counts",
+        "unit": "start_search_mode",
+        "inputs": {
+          "win": false,
+          "event_scene": false,
+          "alcohol_current": 14,
+          "old_counts": [
+            0,
+            0
+          ]
+        },
+        "expected": {
+          "events": [
+            "clear:+0x1f0=0",
+            "normal:+0x41c=0",
+            "at_2013a:+0x70=0",
+            "notify:SEARCH_COUNT",
+            "notify:TOILET_SEARCH",
+            "store_weak_world(valid=1)",
+            "set_current_alcohol(0,keepPrev=False)",
+            "refresh_search_counts",
+            "filter_entries",
+            "broadcast:OnUpdateAlcohol",
+            "tail:vtable+0x2f0"
+          ],
+          "win_flag": false,
+          "event_scene_flag": false,
+          "max_search": 1,
+          "current_search": 1,
+          "alcohol_current": 0,
+          "alcohol_prev": 0,
+          "state": 0,
+          "ratio": 0.0,
+          "entries": [
+            "other_alive"
+          ],
+          "count_notify_max": [
+            0,
+            1
+          ],
+          "count_notify_current": [
+            0,
+            1
+          ]
+        },
+        "actual": {
+          "events": [
+            "clear:+0x1f0=0",
+            "normal:+0x41c=0",
+            "at_2013a:+0x70=0",
+            "notify:SEARCH_COUNT",
+            "notify:TOILET_SEARCH",
+            "store_weak_world(valid=1)",
+            "set_current_alcohol(0,keepPrev=False)",
+            "refresh_search_counts",
+            "filter_entries",
+            "broadcast:OnUpdateAlcohol",
+            "tail:vtable+0x2f0"
+          ],
+          "win_flag": false,
+          "event_scene_flag": false,
+          "max_search": 1,
+          "current_search": 1,
+          "alcohol_current": 0,
+          "alcohol_prev": 0,
+          "state": 0,
+          "ratio": 0.0,
+          "entries": [
+            "other_alive"
+          ],
+          "count_notify_max": [
+            0,
+            1
+          ],
+          "count_notify_current": [
+            0,
+            1
+          ]
+        },
+        "ok": true
+      },
+      {
+        "id": "start_event_scene_early_tail",
+        "unit": "start_search_mode",
+        "inputs": {
+          "win": true,
+          "event_scene": true,
+          "alcohol_current": 14,
+          "old_counts": [
+            0,
+            0
+          ]
+        },
+        "expected": {
+          "events": [
+            "early:+0xc8=1",
+            "early:+0x78=1",
+            "tail:vtable+0x2f0"
+          ],
+          "win_flag": false,
+          "event_scene_flag": true,
+          "max_search": 0,
+          "current_search": 1,
+          "alcohol_current": 14,
+          "entries": [
+            "self",
+            "zero_extra",
+            "dead_weak",
+            "other_alive"
+          ],
+          "count_update": null
+        },
+        "actual": {
+          "events": [
+            "early:+0xc8=1",
+            "early:+0x78=1",
+            "tail:vtable+0x2f0"
+          ],
+          "win_flag": false,
+          "event_scene_flag": true,
+          "max_search": 0,
+          "current_search": 1,
+          "alcohol_current": 14,
+          "entries": [
+            "self",
+            "zero_extra",
+            "dead_weak",
+            "other_alive"
+          ],
+          "count_update": null
+        },
+        "ok": true
+      },
+      {
+        "id": "start_1f1_fallthrough_no_reset_no_notify",
+        "unit": "start_search_mode",
+        "inputs": {
+          "win": false,
+          "event_scene": false,
+          "flag_1f1": true,
+          "flag_1f0": true,
+          "alcohol_current": 14
+        },
+        "expected": {
+          "events": [
+            "early:+0xc8=0",
+            "at_2013a:+0x70=0",
+            "skip_notifications",
+            "store_weak_world(valid=1)",
+            "refresh_search_counts",
+            "filter_entries",
+            "broadcast:OnUpdateAlcohol",
+            "tail:vtable+0x2f0"
+          ],
+          "win_flag": false,
+          "event_scene_flag": false,
+          "max_search": 3,
+          "current_search": 3,
+          "alcohol_current": 14,
+          "entries": [
+            "other_alive"
+          ]
+        },
+        "actual": {
+          "events": [
+            "early:+0xc8=0",
+            "at_2013a:+0x70=0",
+            "skip_notifications",
+            "store_weak_world(valid=1)",
+            "refresh_search_counts",
+            "filter_entries",
+            "broadcast:OnUpdateAlcohol",
+            "tail:vtable+0x2f0"
+          ],
+          "win_flag": false,
+          "event_scene_flag": false,
+          "max_search": 3,
+          "current_search": 3,
+          "alcohol_current": 14,
+          "entries": [
+            "other_alive"
+          ]
+        },
+        "ok": true
+      },
+      {
+        "id": "start_a2a0_null_fallthrough",
+        "unit": "start_search_mode",
+        "inputs": {
+          "win": true,
+          "event_scene": false,
+          "a2a0_object": false,
+          "old_counts": [
+            10,
+            10
+          ]
+        },
+        "expected": {
+          "events": [
+            "clear:+0x1f0=0",
+            "a2a0_null",
+            "early:+0xc8=0",
+            "at_2013a:+0x70=1",
+            "notify:SEARCH_COUNT",
+            "store_weak_world(valid=1)",
+            "refresh_search_counts",
+            "filter_entries",
+            "broadcast:OnUpdateAlcohol",
+            "tail:vtable+0x2f0"
+          ],
+          "flag_1f0": false,
+          "flag_41c": false,
+          "max_search": 3,
+          "current_search": 3,
+          "count_notify_max": [
+            10,
+            3
+          ],
+          "count_notify_current": [
+            10,
+            3
+          ]
+        },
+        "actual": {
+          "events": [
+            "clear:+0x1f0=0",
+            "a2a0_null",
+            "early:+0xc8=0",
+            "at_2013a:+0x70=1",
+            "notify:SEARCH_COUNT",
+            "store_weak_world(valid=1)",
+            "refresh_search_counts",
+            "filter_entries",
+            "broadcast:OnUpdateAlcohol",
+            "tail:vtable+0x2f0"
+          ],
+          "flag_1f0": false,
+          "flag_41c": false,
+          "max_search": 3,
+          "current_search": 3,
+          "count_notify_max": [
+            10,
+            3
+          ],
+          "count_notify_current": [
+            10,
+            3
+          ]
+        },
+        "ok": true
+      },
+      {
+        "id": "start_ctx_null_skips_update_and_filter",
+        "unit": "start_search_mode",
+        "inputs": {
+          "win": true,
+          "event_scene": false,
+          "ctx_present": false,
+          "old_counts": [
+            0,
+            0
+          ]
+        },
+        "expected": {
+          "events": [
+            "clear:+0x1f0=0",
+            "normal:+0x41c=0",
+            "at_2013a:+0x70=1",
+            "notify:SEARCH_COUNT",
+            "ctx_null",
+            "tail:vtable+0x2f0"
+          ],
+          "count_update": null,
+          "max_search": 0,
+          "current_search": 0,
+          "alcohol_current": 14,
+          "entries": [
+            "self",
+            "zero_extra",
+            "dead_weak",
+            "other_alive"
+          ]
+        },
+        "actual": {
+          "events": [
+            "clear:+0x1f0=0",
+            "normal:+0x41c=0",
+            "at_2013a:+0x70=1",
+            "notify:SEARCH_COUNT",
+            "ctx_null",
+            "tail:vtable+0x2f0"
+          ],
+          "count_update": null,
+          "max_search": 0,
+          "current_search": 0,
+          "alcohol_current": 14,
+          "entries": [
+            "self",
+            "zero_extra",
+            "dead_weak",
+            "other_alive"
+          ]
+        },
+        "ok": true
+      },
+      {
+        "id": "start_lose_world_null_no_reset",
+        "unit": "start_search_mode",
+        "inputs": {
+          "win": false,
+          "event_scene": false,
+          "world_present": false,
+          "alcohol_current": 14
+        },
+        "expected": {
+          "events": [
+            "clear:+0x1f0=0",
+            "normal:+0x41c=0",
+            "at_2013a:+0x70=0",
+            "notify:SEARCH_COUNT",
+            "notify:TOILET_SEARCH",
+            "store_weak_world(valid=0)",
+            "refresh_search_counts",
+            "skip_filter_broadcast",
+            "tail:vtable+0x2f0"
+          ],
+          "max_search": 0,
+          "current_search": 0,
+          "alcohol_current": 14,
+          "entries": [
+            "self",
+            "zero_extra",
+            "dead_weak",
+            "other_alive"
+          ]
+        },
+        "actual": {
+          "events": [
+            "clear:+0x1f0=0",
+            "normal:+0x41c=0",
+            "at_2013a:+0x70=0",
+            "notify:SEARCH_COUNT",
+            "notify:TOILET_SEARCH",
+            "store_weak_world(valid=0)",
+            "refresh_search_counts",
+            "skip_filter_broadcast",
+            "tail:vtable+0x2f0"
+          ],
+          "max_search": 0,
+          "current_search": 0,
+          "alcohol_current": 14,
+          "entries": [
+            "self",
+            "zero_extra",
+            "dead_weak",
+            "other_alive"
+          ]
+        },
+        "ok": true
+      },
+      {
+        "id": "start_status_null_skips_all_status_paths",
+        "unit": "start_search_mode",
+        "inputs": {
+          "win": false,
+          "event_scene": false,
+          "status_present": false
+        },
+        "expected": {
+          "events": [
+            "clear:+0x1f0=0",
+            "normal:+0x41c=0",
+            "at_2013a:+0x70=0",
+            "notify:SEARCH_COUNT",
+            "notify:TOILET_SEARCH",
+            "store_weak_world(valid=1)",
+            "refresh_search_counts",
+            "skip_filter_broadcast",
+            "tail:vtable+0x2f0"
+          ],
+          "max_search": 0,
+          "current_search": 0,
+          "entries": []
+        },
+        "actual": {
+          "events": [
+            "clear:+0x1f0=0",
+            "normal:+0x41c=0",
+            "at_2013a:+0x70=0",
+            "notify:SEARCH_COUNT",
+            "notify:TOILET_SEARCH",
+            "store_weak_world(valid=1)",
+            "refresh_search_counts",
+            "skip_filter_broadcast",
+            "tail:vtable+0x2f0"
+          ],
+          "max_search": 0,
+          "current_search": 0,
+          "entries": []
+        },
+        "ok": true
+      },
+      {
+        "id": "start_count_flag_skips_refresh_but_filters",
+        "unit": "start_search_mode",
+        "inputs": {
+          "win": true,
+          "event_scene": false,
+          "counts_flag_1f2": true,
+          "old_counts": [
+            9,
+            9
+          ]
+        },
+        "expected": {
+          "events": [
+            "clear:+0x1f0=0",
+            "normal:+0x41c=0",
+            "at_2013a:+0x70=1",
+            "notify:SEARCH_COUNT",
+            "store_weak_world(valid=1)",
+            "refresh_search_counts",
+            "filter_entries",
+            "broadcast:OnUpdateAlcohol",
+            "tail:vtable+0x2f0"
+          ],
+          "max_search": 9,
+          "current_search": 9,
+          "entries": [
+            "other_alive"
+          ],
+          "count_updated": false,
+          "count_notify_max": null
+        },
+        "actual": {
+          "events": [
+            "clear:+0x1f0=0",
+            "normal:+0x41c=0",
+            "at_2013a:+0x70=1",
+            "notify:SEARCH_COUNT",
+            "store_weak_world(valid=1)",
+            "refresh_search_counts",
+            "filter_entries",
+            "broadcast:OnUpdateAlcohol",
+            "tail:vtable+0x2f0"
+          ],
+          "max_search": 9,
+          "current_search": 9,
+          "entries": [
+            "other_alive"
+          ],
+          "count_updated": false,
+          "count_notify_max": null
+        },
+        "ok": true
+      },
+      {
+        "id": "start_old_counts_equal_new_no_notify",
+        "unit": "start_search_mode",
+        "inputs": {
+          "win": true,
+          "alcohol_current": 3,
+          "old_counts": [
+            1,
+            1
+          ]
+        },
+        "expected": {
+          "max_search": 1,
+          "current_search": 1,
+          "count_notify_max": null,
+          "count_notify_current": null
+        },
+        "actual": {
+          "max_search": 1,
+          "current_search": 1,
+          "count_notify_max": null,
+          "count_notify_current": null
+        },
+        "ok": true
+      }
+    ]
+  },
+  "verification": {
+    "exe_checks_total": 42,
+    "exe_checks_passed": 42,
+    "exe_checks_failed": 0,
+    "groups": {
+      "anchor": 15,
+      "exe": 3,
+      "property_record": 24
+    },
+    "checks": [
+      {
+        "group": "exe",
+        "name": "sha256",
+        "expected": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+        "actual": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+        "ok": true
+      },
+      {
+        "group": "exe",
+        "name": "size",
+        "expected": 151393064,
+        "actual": 151393064,
+        "ok": true
+      },
+      {
+        "group": "exe",
+        "name": "image_base",
+        "expected": "0x140000000",
+        "actual": "0x140000000",
+        "ok": true
+      },
+      {
+        "group": "anchor",
+        "name": "search_start_0x144e200f0",
+        "expected": "4053565741574883ec3880b9f101000000410fb6d80fb6f2488bf90f85db020000c681f00100000084db0f85cc020000e87ba1ffff4885c00f84be02000088981c040000889fc800000080bff10100000041bf01000000408877707571488bcfe83b750efe4885c07464488bcfe82e750efe488b88280200004885c97450e84d9dfcff488bd84885c07443488d1546cdb102488d4c2460e894454efc458bc7488bcb488b10e8469cfbff4084f6751f488d1542cdb102488d4c2460e870454efc458bc7488bcb488b10e8229cfbff488bcfe8ca740efe488bc8e84299f2ff4885c00f84ff010000488b98b00000000fb605db87af0384c0742c4885db740f488bcbe8aaa05ffc0fb605c387af0384c074144885db740f488bcbe892a05ffc0fb605ab87af0333c948895c247848894c246084c0740d4885db7408488bcbe86ea05ffc488d542478488d4c2460e8af2b6efc807f7000488b44246048894768754380bff001000000753a488d4f68e86e5d6efc84c0742d488d4f68e831486efc4883b84003000000741a488d4f68e81e486efc4533c033d2488b8840030000e87dadf8ff488bcfe8050b0000488d4f68e82c5d6efc84c00f842a010000488d4f68e8eb476efc488b98400300000fb605fd86af0384c074184885db0f8406010000488bcbe8c89f5ffc0fb605e186af034885db0f84ee00000084c07408488bcbe8ac9f5ffc4881c3d00000008b7308412bf70f88b000000048896c24684c897424304c63f649c1e6040f1f840000000000488b2b4903ee488bcde872476efc483bf8741848837d08007411410fb6d7488bcde8ba476efc4885c075558b53088bce4c8b0bf7d103ca413bcf410f4fcf85c9741c2bd14c63c14863d24b8d0c0e48c1e2044903d149c1e004e8bd619b01ff4b08488d430c448b4b084c8bc3ba040000004889442420b910000000e8d0f931fc4983ee10412bf70f8973ffffff4c8b742430488b6c2468488d1542cab102488d4c2460e8883f4efc488bd7488bcb4c8b00e8eaafe7ff488b07488bcf4883c438415f5f5e5b48ffa0f0020000889fc800000084db0f8440fdffffc7477801000000ebd3cccccccccccccccccccccccccc48895c24104889742418574883ec20488b01488bf9ff90e802000084c0750f66c787100200000000888712020000488bcfe84a67fbff488d153bcab102488bcf0fb6f0e8b8a6ffff33c9e8b156e4ff488bd84883b818010000007508488bc8e89ce15cfc488b83180100004885c07409488d9888000000eb14488d1508709f02488d4c2430e886424efc488bd8488b1b488bcfe8e8710efe488bd3488bc8e8ad61ffff488b5c2438400fb6c6488b7424404883c4205fc3",
+        "actual": "4053565741574883ec3880b9f101000000410fb6d80fb6f2488bf90f85db020000c681f00100000084db0f85cc020000e87ba1ffff4885c00f84be02000088981c040000889fc800000080bff10100000041bf01000000408877707571488bcfe83b750efe4885c07464488bcfe82e750efe488b88280200004885c97450e84d9dfcff488bd84885c07443488d1546cdb102488d4c2460e894454efc458bc7488bcb488b10e8469cfbff4084f6751f488d1542cdb102488d4c2460e870454efc458bc7488bcb488b10e8229cfbff488bcfe8ca740efe488bc8e84299f2ff4885c00f84ff010000488b98b00000000fb605db87af0384c0742c4885db740f488bcbe8aaa05ffc0fb605c387af0384c074144885db740f488bcbe892a05ffc0fb605ab87af0333c948895c247848894c246084c0740d4885db7408488bcbe86ea05ffc488d542478488d4c2460e8af2b6efc807f7000488b44246048894768754380bff001000000753a488d4f68e86e5d6efc84c0742d488d4f68e831486efc4883b84003000000741a488d4f68e81e486efc4533c033d2488b8840030000e87dadf8ff488bcfe8050b0000488d4f68e82c5d6efc84c00f842a010000488d4f68e8eb476efc488b98400300000fb605fd86af0384c074184885db0f8406010000488bcbe8c89f5ffc0fb605e186af034885db0f84ee00000084c07408488bcbe8ac9f5ffc4881c3d00000008b7308412bf70f88b000000048896c24684c897424304c63f649c1e6040f1f840000000000488b2b4903ee488bcde872476efc483bf8741848837d08007411410fb6d7488bcde8ba476efc4885c075558b53088bce4c8b0bf7d103ca413bcf410f4fcf85c9741c2bd14c63c14863d24b8d0c0e48c1e2044903d149c1e004e8bd619b01ff4b08488d430c448b4b084c8bc3ba040000004889442420b910000000e8d0f931fc4983ee10412bf70f8973ffffff4c8b742430488b6c2468488d1542cab102488d4c2460e8883f4efc488bd7488bcb4c8b00e8eaafe7ff488b07488bcf4883c438415f5f5e5b48ffa0f0020000889fc800000084db0f8440fdffffc7477801000000ebd3cccccccccccccccccccccccccc48895c24104889742418574883ec20488b01488bf9ff90e802000084c0750f66c787100200000000888712020000488bcfe84a67fbff488d153bcab102488bcf0fb6f0e8b8a6ffff33c9e8b156e4ff488bd84883b818010000007508488bc8e89ce15cfc488b83180100004885c07409488d9888000000eb14488d1508709f02488d4c2430e886424efc488bd8488b1b488bcfe8e8710efe488bd3488bc8e8ad61ffff488b5c2438400fb6c6488b7424404883c4205fc3",
+        "ok": true
+      },
+      {
+        "group": "anchor",
+        "name": "search_count_updater_0x144e20da0",
+        "expected": "40534883ec2080b9f201000000488bd90f850101000080b913020000000f85f40000004883c16848897c2448e8ff516efc84c00f84d9000000488d4b68e8be3c6efc488bb8400300000fb605d07baf0384c074184885ff0f84b5000000488bcfe89b945ffc0fb605b47baf034885ff0f849d00000048896c2438488974244084c07408488bcfe875945ffc8b6b748b7378e83a2cfeff488bc84885c0746a8b872401000099f7b908020000ffc08943748b89040200003bc10f4cc8b8010000003bc80f4fc18943748943783be87419488d8b90000000896c2430488d54243089442434e828204efd8b43783bf07419488d8b8000000089742430488d54243089442434e808204efd488b742440488b6c2438488b7c24484883c4205bc3",
+        "actual": "40534883ec2080b9f201000000488bd90f850101000080b913020000000f85f40000004883c16848897c2448e8ff516efc84c00f84d9000000488d4b68e8be3c6efc488bb8400300000fb605d07baf0384c074184885ff0f84b5000000488bcfe89b945ffc0fb605b47baf034885ff0f849d00000048896c2438488974244084c07408488bcfe875945ffc8b6b748b7378e83a2cfeff488bc84885c0746a8b872401000099f7b908020000ffc08943748b89040200003bc10f4cc8b8010000003bc80f4fc18943748943783be87419488d8b90000000896c2430488d54243089442434e828204efd8b43783bf07419488d8b8000000089742430488d54243089442434e808204efd488b742440488b6c2438488b7c24484883c4205bc3",
+        "ok": true
+      },
+      {
+        "group": "anchor",
+        "name": "get_main_game_rule_0x144e03a70",
+        "expected": "40534883ec2033c9e89367eeff488bd84883b818010000007508488bc8e87eab5efc488b9b18010000e8e2cb67ff84c0743648837b6800488d4b60741be84e0000004885c07540380513d4cf037519c6050ad4cf0301eb10803d02d4cf03007507c605f9d3cf0301488d4b38e81f0000004885c075113805e6d3cf037507c605ddd3cf030133c04883c4205bc3",
+        "actual": "40534883ec2033c9e89367eeff488bd84883b818010000007508488bc8e87eab5efc488b9b18010000e8e2cb67ff84c0743648837b6800488d4b60741be84e0000004885c07540380513d4cf037519c6050ad4cf0301eb10803d02d4cf03007507c605f9d3cf0301488d4b38e81f0000004885c075113805e6d3cf037507c605ddd3cf030133c04883c4205bc3",
+        "ok": true
+      },
+      {
+        "group": "anchor",
+        "name": "main_game_rule_resolve_0x144e03b00",
+        "expected": "48895c2408574883ec20488bf9e89eaa6afc488bd84885c0751f48394708488d4f08744a4533c033d2e8621f6dfc488bcfe87aaa6afc488bd84885db743033c9e86b05f0ff488b4b104883c030486350083b51387f18488b4930483904d1750e488bc3488b5c24304883c4205fc3488b5c243033c04883c4205fc3",
+        "actual": "48895c2408574883ec20488bf9e89eaa6afc488bd84885c0751f48394708488d4f08744a4533c033d2e8621f6dfc488bcfe87aaa6afc488bd84885db743033c9e86b05f0ff488b4b104883c030486350083b51387f18488b4930483904d1750e488bc3488b5c24304883c4205fc3488b5c243033c04883c4205fc3",
+        "ok": true
+      },
+      {
+        "group": "anchor",
+        "name": "trick_overuse_self_destruct_0x144df2830",
+        "expected": "48895c24084889742410574883ec20488bd1488b0dffeaba034885c90f84f10000004533c0e8a67c25fe488bf04885c00f84dd00000033c9e873f3f0ff33ff488bd840383d4761b203740f4885c0743f488bc8e8187a62fceb054885db743033c9e84af3f0ff4885c07424488d5030486340383b43387f11488bc8488b4330483914c87504b001eb0232c084c07503488bdf488d8ee8090000488bd3e80f4a11fe488bf04885c0746ae892110100488b8eb0000000488bd84885c97412488b89400300004885c974068bb92c010000e87cdd68ff84c0753b488b86b00000004885c0742f4883b8400300000074254885db74204883bb6002000000741685ff7f12b001488b5c2430488b7424384883c4205fc3488b5c243032c0488b7424384883c4205fc3",
+        "actual": "48895c24084889742410574883ec20488bd1488b0dffeaba034885c90f84f10000004533c0e8a67c25fe488bf04885c00f84dd00000033c9e873f3f0ff33ff488bd840383d4761b203740f4885c0743f488bc8e8187a62fceb054885db743033c9e84af3f0ff4885c07424488d5030486340383b43387f11488bc8488b4330483914c87504b001eb0232c084c07503488bdf488d8ee8090000488bd3e80f4a11fe488bf04885c0746ae892110100488b8eb0000000488bd84885c97412488b89400300004885c974068bb92c010000e87cdd68ff84c0753b488b86b00000004885c0742f4883b8400300000074254885db74204883bb6002000000741685ff7f12b001488b5c2430488b7424384883c4205fc3488b5c243032c0488b7424384883c4205fc3",
+        "ok": true
+      },
+      {
+        "group": "anchor",
+        "name": "trick_overuse_condition_0x144df0120",
+        "expected": "48895c240848896c2410488974241857415641574883ec2033ff4d8bf9418939498bd84c8bf2488be9e822390100893b488bf0488b95b00000004885d27412488b92400300004885d274068bba2c01000041893ee8070569ff84c0753c488b85b00000004885c074304883b840030000007426418b0783f8017504b001eb1c83f80274154885f674104883be6002000000740641833e007ee232c0488b5c2440488b6c2448488b7424504883c420415f415e5fc3",
+        "actual": "48895c240848896c2410488974241857415641574883ec2033ff4d8bf9418939498bd84c8bf2488be9e822390100893b488bf0488b95b00000004885d27412488b92400300004885d274068bba2c01000041893ee8070569ff84c0753c488b85b00000004885c074304883b840030000007426418b0783f8017504b001eb1c83f80274154885f674104883be6002000000740641833e007ee232c0488b5c2440488b6c2448488b7424504883c420415f415e5fc3",
+        "ok": true
+      },
+      {
+        "group": "anchor",
+        "name": "trick_overuse_condition_caller_0x144d92ae0",
+        "expected": "4883ec28e8973cfcff4885c0743d488bc8e8aa41fcff33c9894c2438894c2440894c24484885c074224c8d4c2448488bc84c8d442440488d542438e800d6050084c07407b0014883c428c332c04883c428c3",
+        "actual": "4883ec28e8973cfcff4885c0743d488bc8e8aa41fcff33c9894c2438894c2440894c24484885c074224c8d4c2448488bc84c8d442440488d542438e800d6050084c07407b0014883c428c332c04883c428c3",
+        "ok": true
+      },
+      {
+        "group": "anchor",
+        "name": "is_valid_trick_overuse_0x144e8d500",
+        "expected": "40534883ec20488bd9e8d2e6ffff4885c0742380b89d04000002751a807b6700750c488bcbe80653f6ff84c07408b0014883c4205bc332c04883c4205bc3",
+        "actual": "40534883ec20488bd9e8d2e6ffff4885c0742380b89d04000002751a807b6700750c488bcbe80653f6ff84c07408b0014883c4205bc332c04883c4205bc3",
+        "ok": true
+      },
+      {
+        "group": "anchor",
+        "name": "select_random_fam_skill_0x144df6270",
+        "expected": "488bc44c8948204c8940184889501048894808554157488d68d84881ec180100004533ff488958e84c893a488978d8488bf945883841c701ffffffff4c8968c84c897d884c897d90e823b5ffff488bd84885c00f8496000000488bc8e85f4801004863bbe80200004c8be8488b9be00200004c897c2468897c247085ff750744897c2474eb3e488d442474ba0800000048894424304533c9488d442468897c2428448bc748894424208bcae8007236fc488b4c24684c8bc749c1e003488bd3e801029e01488b4d884885c97405e8eee03cfc488b442468488b7d30488945888b4424708945908b442474894594eb08e85cfefeff4c8be8488b8fb80000004c89a424f80000004885c9742b4c8ba1400300004d85e4741f488b8940030000458ba424240100008bb92c010000897c2460488b7d30eb29458be74885c9741c488b89400300004885c974108bb92c010000897c2460488b7d30eb0544897c24604889b42408010000488bcf4c89b424e80000000f29b424d00000000f29bc24c0000000e8e9b3ffff488bd84885c00f848b020000488bc8e8c54901008bd0488bcbe8ab4a01004c8bf04885c00f846d020000488b9838010000498bcf486380400100000f57ff486bf03848894c24684803f34c897c2470483bde0f84fd000000448b7c24600f1f40000f1f840000000000f30f1043280f5ac0ff15a2c4af0185c00f84bd0000000f2f7b280f83b3000000488bcbe8d8c4ffff488bf84885c00f849f000000807830000f8495000000488bd0498bcde8b7fefeff458bcf88442420458bc4488d5588488bcfe89175fdff84c074700fb64b2c458bc7418bd4e86e6dffff0f28f00f57c0f30f597328f30f5ac6ff1529c4af0185c074050f2ff773030f28f78b442470f30f1175a048897d983b4424747514b9100800004c8d442474488d542468e8468e34fc0f1045988d4801489848c1e0044803442468894c24700f11004883c338483bde0f8520ffffff488b4c24684533ff488b7d300fb65d5084db0f85a00000004183be58010000000f84f1000000440f298424b0000000f3450f108648010000410f5ac0ff158ec3af0185c07410f3440f5d05a9fdb201f3440f5fc7eb04440f28c78b44246085c07e2166410f6ef40f5bf6660f6ec00f5bc0f30f5ef0f30f5d357bfdb201f30f5ff7eb030f28f7f3410f59f0440f288424b00000000f2ff77679ff1549c8af0125ff7f0000660f6ec00f5bc0f30f5905c1c6b5010f2ff0765a488b45484c8d45884c897c2450488d5424684889442448458bcc488b4538498bce4889442440488d453048894424388b442460885c24304c896c2428894424204c897d30e85fcfffff84c0740d488b45404c8b7d30c60001eb1f488b4c2468837c24700074264533c0488d4c2468498bd5e8c2d7ffff4c8bf8488b4c24684885c90f846c010000e9620100004885c97405e8a2dd3cfc488b87d00200004885c00f844d01000083b8c8010000000f844001000048c7458000000000498bd74889542478488bb8c0010000486380c8010000488d0c80488d04cf483bf80f84040100004c8bf80f1f00488bcfe8c87e6bfc488bd84885c0752348394708488d4f080f84af0000004533c033d2e888f36dfc488bcfe8a07e6bfc488bd84885db0f849100000033c9e8ad5bf0ff488b53104c8d4030486340383b42387f79488bc8488b42304c3904c8756c807b30007466488bd3498bcde80efcfeff448b4c2460488d5588458bc488442420488bcbe8e672fdff84c0743f8b458048895d98c745a00000803f3b45847513b9100800004c8d4584488d542478e8cc8b34fc0f1045988d4801894d804863c8488b4424784803c90f1104c84883c728493bff0f8526ffffff837d800041bf0000000074134533c0488d4c2478498bd5e85ad6ffff4c8bf8488b5424784885d27408488bcae845dc3cfc488b4d880f28bc24c00000000f28b424d00000004c8bb424e80000004c8bac24f00000004c8ba424f8000000488bbc2400010000488bb42408010000488b9c24100100004885c97405e8f7db3cfc498bc74881c418010000415f5dc3",
+        "actual": "488bc44c8948204c8940184889501048894808554157488d68d84881ec180100004533ff488958e84c893a488978d8488bf945883841c701ffffffff4c8968c84c897d884c897d90e823b5ffff488bd84885c00f8496000000488bc8e85f4801004863bbe80200004c8be8488b9be00200004c897c2468897c247085ff750744897c2474eb3e488d442474ba0800000048894424304533c9488d442468897c2428448bc748894424208bcae8007236fc488b4c24684c8bc749c1e003488bd3e801029e01488b4d884885c97405e8eee03cfc488b442468488b7d30488945888b4424708945908b442474894594eb08e85cfefeff4c8be8488b8fb80000004c89a424f80000004885c9742b4c8ba1400300004d85e4741f488b8940030000458ba424240100008bb92c010000897c2460488b7d30eb29458be74885c9741c488b89400300004885c974108bb92c010000897c2460488b7d30eb0544897c24604889b42408010000488bcf4c89b424e80000000f29b424d00000000f29bc24c0000000e8e9b3ffff488bd84885c00f848b020000488bc8e8c54901008bd0488bcbe8ab4a01004c8bf04885c00f846d020000488b9838010000498bcf486380400100000f57ff486bf03848894c24684803f34c897c2470483bde0f84fd000000448b7c24600f1f40000f1f840000000000f30f1043280f5ac0ff15a2c4af0185c00f84bd0000000f2f7b280f83b3000000488bcbe8d8c4ffff488bf84885c00f849f000000807830000f8495000000488bd0498bcde8b7fefeff458bcf88442420458bc4488d5588488bcfe89175fdff84c074700fb64b2c458bc7418bd4e86e6dffff0f28f00f57c0f30f597328f30f5ac6ff1529c4af0185c074050f2ff773030f28f78b442470f30f1175a048897d983b4424747514b9100800004c8d442474488d542468e8468e34fc0f1045988d4801489848c1e0044803442468894c24700f11004883c338483bde0f8520ffffff488b4c24684533ff488b7d300fb65d5084db0f85a00000004183be58010000000f84f1000000440f298424b0000000f3450f108648010000410f5ac0ff158ec3af0185c07410f3440f5d05a9fdb201f3440f5fc7eb04440f28c78b44246085c07e2166410f6ef40f5bf6660f6ec00f5bc0f30f5ef0f30f5d357bfdb201f30f5ff7eb030f28f7f3410f59f0440f288424b00000000f2ff77679ff1549c8af0125ff7f0000660f6ec00f5bc0f30f5905c1c6b5010f2ff0765a488b45484c8d45884c897c2450488d5424684889442448458bcc488b4538498bce4889442440488d453048894424388b442460885c24304c896c2428894424204c897d30e85fcfffff84c0740d488b45404c8b7d30c60001eb1f488b4c2468837c24700074264533c0488d4c2468498bd5e8c2d7ffff4c8bf8488b4c24684885c90f846c010000e9620100004885c97405e8a2dd3cfc488b87d00200004885c00f844d01000083b8c8010000000f844001000048c7458000000000498bd74889542478488bb8c0010000486380c8010000488d0c80488d04cf483bf80f84040100004c8bf80f1f00488bcfe8c87e6bfc488bd84885c0752348394708488d4f080f84af0000004533c033d2e888f36dfc488bcfe8a07e6bfc488bd84885db0f849100000033c9e8ad5bf0ff488b53104c8d4030486340383b42387f79488bc8488b42304c3904c8756c807b30007466488bd3498bcde80efcfeff448b4c2460488d5588458bc488442420488bcbe8e672fdff84c0743f8b458048895d98c745a00000803f3b45847513b9100800004c8d4584488d542478e8cc8b34fc0f1045988d4801894d804863c8488b4424784803c90f1104c84883c728493bff0f8526ffffff837d800041bf0000000074134533c0488d4c2478498bd5e85ad6ffff4c8bf8488b5424784885d27408488bcae845dc3cfc488b4d880f28bc24c00000000f28b424d00000004c8bb424e80000004c8bac24f00000004c8ba424f8000000488bbc2400010000488bb42408010000488b9c24100100004885c97405e8f7db3cfc498bc74881c418010000415f5dc3",
+        "ok": true
+      },
+      {
+        "group": "anchor",
+        "name": "resolve_fam_skill_item_0x144df2960",
+        "expected": "48895c2408574883ec20488bf9e83ebc6bfc488bd84885c0751f48394708488d4f08744a4533c033d2e802316efc488bcfe81abc6bfc488bd84885db743033c9e82b99f0ff488b4b104883c030486350083b51387f18488b4930483904d1750e488bc3488b5c24304883c4205fc3488b5c243033c04883c4205fc3",
+        "actual": "48895c2408574883ec20488bf9e83ebc6bfc488bd84885c0751f48394708488d4f08744a4533c033d2e802316efc488bcfe81abc6bfc488bd84885db743033c9e82b99f0ff488b4b104883c030486350083b51387f18488b4930483904d1750e488bc3488b5c24304883c4205fc3488b5c243033c04883c4205fc3",
+        "ok": true
+      },
+      {
+        "group": "anchor",
+        "name": "chobi_start_search_mode_0x144d74b00",
+        "expected": "40534883ec20488bd9e8321cfeff4885c0742c488bcbe8251cfeff488bc8e89d22feff4885c07417440fb68399000000488bc80fb69398000000e8b1b50a0032c04883c4205bc3",
+        "actual": "40534883ec20488bd9e8321cfeff4885c0742c488bcbe8251cfeff488bc8e89d22feff4885c07417440fb68399000000488bc80fb69398000000e8b1b50a0032c04883c4205bc3",
+        "ok": true
+      },
+      {
+        "group": "anchor",
+        "name": "guard_constant_false_0x144480680",
+        "expected": "32c0c3",
+        "actual": "32c0c3",
+        "ok": true
+      },
+      {
+        "group": "anchor",
+        "name": "fname_on_update_alcohol_0x14793ce00",
+        "expected": "4f6e557064617465416c636f686f6c00",
+        "actual": "4f6e557064617465416c636f686f6c00",
+        "ok": true
+      },
+      {
+        "group": "anchor",
+        "name": "fname_search_count_0x14793cec8",
+        "expected": "5300450041005200430048005f0043004f0055004e0054000000",
+        "actual": "5300450041005200430048005f0043004f0055004e0054000000",
+        "ok": true
+      },
+      {
+        "group": "anchor",
+        "name": "fname_toilet_search_0x14793cee8",
+        "expected": "54004f0049004c00450054005f005300450041005200430048000000",
+        "actual": "54004f0049004c00450054005f005300450041005200430048000000",
+        "ok": true
+      },
+      {
+        "group": "property_record",
+        "name": "MaxSearchAvailableCount.raw",
+        "expected": "e0858e47010000000000000000000000050000000000100003000000000000000000000000000000000000000000000001000402000000000000000000000000e0728e4701000000",
+        "actual": "e0858e47010000000000000000000000050000000000100003000000000000000000000000000000000000000000000001000402000000000000000000000000e0728e4701000000",
+        "ok": true
+      },
+      {
+        "group": "property_record",
+        "name": "MaxSearchAvailableCount.nameptr",
+        "expected": "0x1478e85e0",
+        "actual": "0x1478e85e0",
+        "ok": true
+      },
+      {
+        "group": "property_record",
+        "name": "MaxSearchAvailableCount.packed",
+        "expected": "0x2040001",
+        "actual": "0x2040001",
+        "ok": true
+      },
+      {
+        "group": "property_record",
+        "name": "MaxSearchAvailableCount.offset",
+        "expected": 516,
+        "actual": 516,
+        "ok": true
+      },
+      {
+        "group": "property_record",
+        "name": "SearchAvailableCountDenominator.raw",
+        "expected": "e0868e47010000000000000000000000050000000000100003000000000000000000000000000000000000000000000001000802000000000000000000000000903d984601000000",
+        "actual": "e0868e47010000000000000000000000050000000000100003000000000000000000000000000000000000000000000001000802000000000000000000000000903d984601000000",
+        "ok": true
+      },
+      {
+        "group": "property_record",
+        "name": "SearchAvailableCountDenominator.nameptr",
+        "expected": "0x1478e86e0",
+        "actual": "0x1478e86e0",
+        "ok": true
+      },
+      {
+        "group": "property_record",
+        "name": "SearchAvailableCountDenominator.packed",
+        "expected": "0x2080001",
+        "actual": "0x2080001",
+        "ok": true
+      },
+      {
+        "group": "property_record",
+        "name": "SearchAvailableCountDenominator.offset",
+        "expected": 520,
+        "actual": 520,
+        "ok": true
+      },
+      {
+        "group": "property_record",
+        "name": "SelfDestructTrick.raw",
+        "expected": "488a8e470100000000000000000000001500000000001400100000000000000000000000000000000000000000000000010058020000000020f4cf4401000000c08a8e4701000000",
+        "actual": "488a8e470100000000000000000000001500000000001400100000000000000000000000000000000000000000000000010058020000000020f4cf4401000000c08a8e4701000000",
+        "ok": true
+      },
+      {
+        "group": "property_record",
+        "name": "SelfDestructTrick.nameptr",
+        "expected": "0x1478e8a48",
+        "actual": "0x1478e8a48",
+        "ok": true
+      },
+      {
+        "group": "property_record",
+        "name": "SelfDestructTrick.packed",
+        "expected": "0x2580001",
+        "actual": "0x2580001",
+        "ok": true
+      },
+      {
+        "group": "property_record",
+        "name": "SelfDestructTrick.offset",
+        "expected": 600,
+        "actual": 600,
+        "ok": true
+      },
+      {
+        "group": "property_record",
+        "name": "SelfDestructUseCount.raw",
+        "expected": "c08a8e4701000000000000000000000015000000000010000300000000000000000000000000000000000000000000000100800200000000f021d0440100000090ce8d4701000000",
+        "actual": "c08a8e4701000000000000000000000015000000000010000300000000000000000000000000000000000000000000000100800200000000f021d0440100000090ce8d4701000000",
+        "ok": true
+      },
+      {
+        "group": "property_record",
+        "name": "SelfDestructUseCount.nameptr",
+        "expected": "0x1478e8ac0",
+        "actual": "0x1478e8ac0",
+        "ok": true
+      },
+      {
+        "group": "property_record",
+        "name": "SelfDestructUseCount.packed",
+        "expected": "0x2800001",
+        "actual": "0x2800001",
+        "ok": true
+      },
+      {
+        "group": "property_record",
+        "name": "SelfDestructUseCount.offset",
+        "expected": 640,
+        "actual": 640,
+        "ok": true
+      },
+      {
+        "group": "property_record",
+        "name": "FamRoomRetreatTrick.raw",
+        "expected": "e88a8e470100000000000000000000001500000000001400100000000000000000000000000000000000000000000000010088020000000020f4cf44010000006243616e55736500",
+        "actual": "e88a8e470100000000000000000000001500000000001400100000000000000000000000000000000000000000000000010088020000000020f4cf44010000006243616e55736500",
+        "ok": true
+      },
+      {
+        "group": "property_record",
+        "name": "FamRoomRetreatTrick.nameptr",
+        "expected": "0x1478e8ae8",
+        "actual": "0x1478e8ae8",
+        "ok": true
+      },
+      {
+        "group": "property_record",
+        "name": "FamRoomRetreatTrick.packed",
+        "expected": "0x2880001",
+        "actual": "0x2880001",
+        "ok": true
+      },
+      {
+        "group": "property_record",
+        "name": "FamRoomRetreatTrick.offset",
+        "expected": 648,
+        "actual": 648,
+        "ok": true
+      },
+      {
+        "group": "property_record",
+        "name": "FamRoomRetreatMinGameLevel.raw",
+        "expected": "108b8e4701000000000000000000000015000000000010000300000000000000000000000000000000000000000000000100b00200000000501ad044010000002025d04401000000",
+        "actual": "108b8e4701000000000000000000000015000000000010000300000000000000000000000000000000000000000000000100b00200000000501ad044010000002025d04401000000",
+        "ok": true
+      },
+      {
+        "group": "property_record",
+        "name": "FamRoomRetreatMinGameLevel.nameptr",
+        "expected": "0x1478e8b10",
+        "actual": "0x1478e8b10",
+        "ok": true
+      },
+      {
+        "group": "property_record",
+        "name": "FamRoomRetreatMinGameLevel.packed",
+        "expected": "0x2b00001",
+        "actual": "0x2b00001",
+        "ok": true
+      },
+      {
+        "group": "property_record",
+        "name": "FamRoomRetreatMinGameLevel.offset",
+        "expected": 688,
+        "actual": 688,
+        "ok": true
+      }
+    ]
+  },
+  "commands": {
+    "check": "python tools/gameplay/p15_agent8_u16_probe.py --check",
+    "emit": "python tools/gameplay/p15_agent8_u16_probe.py --emit",
+    "self_test": "python tools/gameplay/p15_agent8_u16_probe.py --self-test",
+    "check_evidence": "python tools/gameplay/p15_agent8_u16_probe.py --check-evidence",
+    "check_data": "python tools/gameplay/p15_agent8_u16_probe.py --check-data",
+    "tests": "python -m unittest tests.gameplay.test_p15_agent8_u16 -v  (or: python tests/gameplay/test_p15_agent8_u16.py -v)"
+  },
+  "hypotheses": [
+    "Semantic labels 'Status/DrinkerStatus' for object at +0x340 and 'world' for ctx[+0xb0] follow the p04 metadata naming; code only proves offsets +0x124 (current), +0x12c (max) and +0xd0 TArray.",
+    "bIsEnabled offset +0x30 for BCS_FamSkillItemDataAsset is inferred from schema index 0 BoolProperty + explicit false serialization on 0005/0010/0016 + pre-gate rejection; no setter thunk was anchored.",
+    "TrickOveruse condition role for 0x144df2830 is inferred from its call chain (0x144e8d500/0x144e8e6e0 and CS_Battle_Glass_Wait_Select BCS_ChobiCondition_TrickOveruse instance); the native function name is stripped."
+  ],
+  "non_claims": [
+    "No claim of exhaustive scan outside the 24 GetMainGameRule callers for SelfDestructUseCount (+0x280); e.g. reflection/Blueprint bytecode readers are not covered.",
+    "No claim that Blueprint graphs GA_FamSkillEffect_InfernoSeven / GA_FamSkillEffect_Chaser / BlindShuffleTricks are fully recovered; only cooked CDO/reference data recorded.",
+    "No runtime breakpoint/live-game trace was executed by agent-8.",
+    "No owner files (src/gameplay/*, docs, generator) were modified by this helper slice."
+  ]
+}
