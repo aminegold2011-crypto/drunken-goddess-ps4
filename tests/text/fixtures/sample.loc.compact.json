@@ -1,0 +1,32 @@
+{
+  "format": "dg-loc-compact",
+  "version": 1,
+  "default_language": "en",
+  "languages": ["en", "fr", "ja", "ko", "zh-Hans"],
+  "fallback": {
+    "ko": ["en", "ja"],
+    "zh-Hans": ["en"]
+  },
+  "strings": [
+    "Hello, {player}! You have {count} coins.",
+    "{player}さん、こんにちは！コインは{count}枚です。",
+    "Score: {score}",
+    "Score : {score}",
+    "スコア: {score}",
+    "점수: {score}",
+    "分数：{score}",
+    "Start Synthetic Game",
+    "合成ゲームを開始",
+    "합성 게임 시작",
+    "开始合成游戏",
+    "",
+    "合成メモ"
+  ],
+  "entries": {
+    "UI.DIALOG.GREET": [0, -1, 1, -1, -1],
+    "UI.HUD.SCORE": [2, 3, 4, 5, 6],
+    "UI.MENU.START": [7, -1, 8, 9, 10],
+    "UI.NOTE.EMPTY": [11, -1, -1, -1, -1],
+    "UI.NOTE.NULL": [-1, -1, 12, -1, -1]
+  }
+}
