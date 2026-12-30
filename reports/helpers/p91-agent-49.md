@@ -166,6 +166,21 @@ Verified candidates on detached worktrees + clean host MSVC/Ninja builds:
   (`runtime_engine` tests missing); `44401792` p95 base: `p95 6/8`,
   `wiring 1/12`.
 
+### One-shot candidate runner
+
+Added `tools/ps4/p91/verify_candidate.ps1` (Windows): for a checked-out
+candidate worktree it runs `verify_p91_entry.py verify --p95` (optional
+`--log`/`--elf`), the agent-16 strict audit, clang++ syntax-only for the p91
+files (host where legal, `DG_TARGET_PS4=1 DG_PS4_GNM=1` for entry/ports/engine),
+and optionally a Release CMake/Ninja build + `ctest` accepting only the known
+p95 pre-existing failure (`-ExpectedCtestFailure gameplay.scoring_ui`,
+otherwise the stage fails). Tested on f964d46c with `-SkipBuild` and with the
+existing `build-a15` tree: clang stage `PASS 6 checks`; build/ctest stage
+`PASS rc=8 total=188 failed=gameplay.scoring_ui expected=gameplay.scoring_ui`;
+verify 24/30 and strict 7/10 reported FAIL as expected for the unwired entry.
+Outputs: `reports/evidence/p91-agent49/scripttest_a15_f964d46_*` and
+`scripttest_build_*`.
+
 ### Evidence added
 
 `reports/evidence/p91-agent49/`: `baseline_p95_44401792_p95.json`,

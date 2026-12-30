@@ -1,0 +1,27 @@
+﻿{
+    "worktree":  "C:\\dgps4-a49-work\\a15-p91",
+    "label":  "scripttest_build",
+    "stages":  {
+                   "verify_p91_entry":  {
+                                            "ok":  false,
+                                            "detail":  "24/30 checks (rc=2)"
+                                        },
+                   "agent16_strict":  {
+                                          "ok":  false,
+                                          "detail":  "7/10 checks (rc=2)"
+                                      },
+                   "clang_syntax":  {
+                                        "ok":  true,
+                                        "detail":  "6 translation-unit checks (see scripttest_build_clang_syntax.txt)"
+                                    },
+                   "host_build_ctest":  {
+                                            "ok":  true,
+                                            "detail":  "rc=8 total=188 failed=gameplay.scoring_ui expected=gameplay.scoring_ui"
+                                        }
+               },
+    "failed":  [
+                   "verify_p91_entry",
+                   "agent16_strict"
+               ],
+    "head":  "f964d46c79"
+}

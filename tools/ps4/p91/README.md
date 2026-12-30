@@ -34,6 +34,29 @@ python tools/ps4/p91/verify_p91_entry.py verify --repo-root . \
 Exit codes: `0` all checks pass, `2` at least one check failed (JSON/evidence
 still written), `1` usage/IO/parse error.
 
+## One-shot candidate runner (Windows)
+
+`verify_candidate.ps1` runs every check against a checked-out worktree without
+modifying it: verifier (`verify --p95`, optional `--log`/`--elf`), agent-16
+strict audit, clang++ syntax-only (host + `DG_TARGET_PS4=1 DG_PS4_GNM=1`), and
+optionally a Release CMake/Ninja build + `ctest` (the known pre-existing p95
+`gameplay.scoring_ui` failure is accepted via `-ExpectedCtestFailure` and
+recorded, any other failure fails the stage).
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File tools/ps4/p91/verify_candidate.ps1 `
+  -Worktree C:\dgps4-a49-work\candidate -OutDir reports/evidence/p91-agent49 `
+  -Label candidate_final -Log C:\dgps4-a49-work\telemetry.log `
+  -Elf C:\dgps4-a49-work\drunken_goddess.elf `
+  -StrictScript C:\dgps4-a49-work\tools\entry_audit.py `
+  -BuildDir C:\dgps4-a49-work\build-candidate
+```
+
+Writes `<label>_verify.json`, `<label>_agent16.json`, `<label>_clang_syntax.txt`,
+`<label>_build_ctest.txt` and `<label>_summary.json`; exit 0 only if all stages
+pass. Output from the script test on f964d46c is in
+`reports/evidence/p91-agent49/scripttest_a15_f964d46_*`.
+
 ## Wiring checks (12)
 
 | check | contract |
