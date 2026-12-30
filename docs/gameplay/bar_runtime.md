@@ -1,4 +1,4 @@
-# Bar runtime adapter and session hook contract (legacy r15/r16 labels)
+# Bar runtime adapter and session hook contract
 
 `dg::gameplay::bar_runtime` (`src/gameplay/bar_runtime.h`, static library
 `dg_bar_runtime`, alias `dg::gameplay::bar_runtime`) is the integration layer
@@ -131,6 +131,7 @@ Related rule/parity checks:
   `tests/test_bar_rule_vectors.cpp` 1 `DG_TEST`, 19 test cases): 159 p39
   vectors + 472 p04 vectors across 66 functions, blocker register and
   removed-hook assertions.
-- p14 parity corpus (agent-26 helper branch `agent-26/help-p15`, merge
-  pending): `python tools\gameplay\p15_bar_parity.py check` pins 472
-  bar-rule + 46 state-machine vectors under `tools/parity/goldens/p15/`.
+- p14 parity corpus (merged on `agent-20/p15` from agent-26 helper work):
+  `python tools\gameplay\p15_bar_parity.py check` pins 472 bar-rule + 46
+  state-machine vectors under `tools/parity/goldens/p15/`; observed result
+  `PASS ... entries=2 passed=2 compared=520 mismatches=0`.

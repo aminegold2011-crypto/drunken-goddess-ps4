@@ -5,6 +5,23 @@ main-game transition `T01`–`T29`, global flow `G01`–`G13`, open question
 `Q1`–`Q8`, blocker, native anchor and deterministic trace vector captured in
 `analysis/gameplay/bar_state_machine_recovered.json`.
 
+> **Implementation status (p15):** `analysis/gameplay/bar_state_machine_recovered.json`
+> is the frozen p05 contract (sha256
+> `1608043810dbb0e3f57109af3b8605732d6ca0bdf855444eea49287619e34649`, 328,429
+> bytes) and is not modified. The runtime implementation lives in
+> `src/gameplay/main_game_session.{h,cpp}` (22 states, 42 transitions; see
+> `docs/gameplay/session_controller.md`). The tables below record the p05
+> artifact status; post-p05 work by agent-52 resolved the static external-caller
+> scan (`B-Q3-EXTERNAL-CALLERS`) and decoded
+> `BCS_ChobiCommand_StartSearchMode 0x144d74b00` (`cmd+0x98 Win -> arg1`,
+> `cmd+0x99 EventScene -> arg2`, defaults `Win=true, EventScene=false`),
+> implemented in `src/gameplay/native_script_effects.*`. The locked JSON
+> intentionally retains the original blocker slots; remaining open items are
+> runtime activation of the four orphan state abilities, the inbound Blueprint
+> ending trigger (`B-T29-BLUEPRINT-ENDING-TRIGGER`), and helper symbol names
+> (`B-HELPER-SYMBOLS`), plus four documented advisory policy seams in the session
+> controller.
+
 ## Result at a glance
 
 | Item | Value |

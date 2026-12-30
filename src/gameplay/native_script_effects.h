@@ -29,7 +29,9 @@
 // Start(arg1, arg2) from the decoded command properties with the recovered
 // defaults (Win=true, EventScene=false).  The explicit
 // execute_command_with_search_args()/execute_script_with_search_args() overloads
-// remain available for callers that override the decoded values.
+// remain available for callers that override the decoded values.  Before
+// agent-52 decoded wrapper 0x144d74b00 this path reported the provisional
+// UnresolvedSearchModeMapping outcome; that outcome is no longer produced.
 //
 // Remaining summarized scope:
 //   * B-HELPER-SYMBOLS: internal UI effects of ShowEnding/HideEnding
