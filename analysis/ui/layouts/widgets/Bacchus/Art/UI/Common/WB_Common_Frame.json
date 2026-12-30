@@ -1,0 +1,865 @@
+{
+  "schema": "dgps4.ui_widget_layout/1",
+  "package": "/Game/Bacchus/Art/UI/Common/WB_Common_Frame",
+  "file": "Bacchus/Art/UI/Common/WB_Common_Frame.uasset",
+  "asset_name": "WB_Common_Frame",
+  "counts": {
+    "exports": 42,
+    "widgets": 6,
+    "widgets_reachable": 6,
+    "slot_exports": 5,
+    "widget_slots": 5,
+    "texts": 0,
+    "animations": 2,
+    "asset_refs": 5,
+    "unresolved_refs": 0,
+    "issues": 0
+  },
+  "class_hierarchy": [
+    "WB_Common_Frame_C",
+    "BCS_CommonFrameWidget",
+    "UserWidget",
+    "Widget",
+    "Visual",
+    "Object"
+  ],
+  "widget_blueprint": {
+    "class_export": "WB_Common_Frame_C",
+    "class_export_index": 40,
+    "parent_class": "BCS_CommonFrameWidget",
+    "class_hierarchy": [
+      "WB_Common_Frame_C",
+      "BCS_CommonFrameWidget",
+      "UserWidget",
+      "Widget",
+      "Visual",
+      "Object"
+    ],
+    "widget_tree_export": "WidgetTree",
+    "widget_tree_export_index": 41,
+    "root_widget_export": "Overlay_0",
+    "animation_names": [
+      "FadeIn_INST",
+      "FadeOut_INST"
+    ],
+    "dynamic_binding_objects": [],
+    "cooked_property_guids": {
+      "FadeIn": "992E102C48EA8BC87C1C34822D5F72FD",
+      "FadeOut": "A815DA904A393CAD0B2568B4C8551A58",
+      "bAutoPlayFadeIn": "A03199A442E674F798F17D9ED490FCE3",
+      "bMuteFadeInSE": "4093171E40551637638E50BA5A7A91F0"
+    },
+    "default_class_object_export": "Default__WB_Common_Frame_C",
+    "default_class_object_export_index": 37,
+    "defaults": {
+      "UberGraphFrame": {},
+      "bAutoPlayFadeIn": true,
+      "HeadingFrameTexture": {
+        "name": "FRAME_HEADING_NORMAL",
+        "class": "Texture2D",
+        "path": "/Game/Bacchus/Art/UI/Common/Texture/FRAME_HEADING_NORMAL.FRAME_HEADING_NORMAL",
+        "kind": "import"
+      },
+      "HeadingFrameSerifTexture": {
+        "name": "FRAME_HEADING_SERIF",
+        "class": "Texture2D",
+        "path": "/Game/Bacchus/Art/UI/Common/Texture/FRAME_HEADING_SERIF.FRAME_HEADING_SERIF",
+        "kind": "import"
+      },
+      "bHasScriptImplementedTick": false,
+      "bHasScriptImplementedPaint": false
+    },
+    "b_class_requires_native_tick": true,
+    "uber_graph_function": {
+      "name": "ExecuteUbergraph_WB_Common_Frame",
+      "class": "Function",
+      "path": "/Game/Bacchus/Art/UI/Common/WB_Common_Frame.WB_Common_Frame_C:ExecuteUbergraph_WB_Common_Frame",
+      "kind": "export",
+      "export_index": 1
+    }
+  },
+  "root_widget": "Overlay_0",
+  "widgets": [
+    {
+      "path": "Overlay_0",
+      "name": "Overlay_0",
+      "export_index": 29,
+      "class": "Overlay",
+      "class_hierarchy": [
+        "Overlay",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": null,
+      "depth": 0,
+      "reachable_from_root": true,
+      "slot": null,
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [
+        "Overlay_0/Frame",
+        "Overlay_0/HeadingRoot"
+      ],
+      "children_count": 2
+    },
+    {
+      "path": "Overlay_0/Frame",
+      "name": "Frame",
+      "export_index": 6,
+      "class": "Image",
+      "class_hierarchy": [
+        "Image",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Overlay_0",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "OverlaySlot_0",
+        "export_index": 33,
+        "class": "OverlaySlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::HitTestInvisible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Brush": {
+          "ImageSize": {
+            "x": 1920.0,
+            "y": 1080.0
+          },
+          "ResourceObject": {
+            "name": "T_MainGame_RunSkillFrame",
+            "class": "Texture2D",
+            "path": "/Game/Bacchus/Art/UI/MainGame/RunSkill/T_MainGame_RunSkillFrame.T_MainGame_RunSkillFrame",
+            "kind": "import"
+          }
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Overlay_0/HeadingRoot",
+      "name": "HeadingRoot",
+      "export_index": 28,
+      "class": "Overlay",
+      "class_hierarchy": [
+        "Overlay",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Overlay_0",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "OverlaySlot_1",
+        "export_index": 34,
+        "class": "OverlaySlot",
+        "order": 1,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Collapsed",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [
+        "Overlay_0/HeadingRoot/HeadingFrameImage",
+        "Overlay_0/HeadingRoot/HeadingTextBlock",
+        "Overlay_0/HeadingRoot/HeadingSerifTextBlock"
+      ],
+      "children_count": 3
+    },
+    {
+      "path": "Overlay_0/HeadingRoot/HeadingFrameImage",
+      "name": "HeadingFrameImage",
+      "export_index": 7,
+      "class": "Image",
+      "class_hierarchy": [
+        "Image",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Overlay_0/HeadingRoot",
+      "depth": 2,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "OverlaySlot_0",
+        "export_index": 30,
+        "class": "OverlaySlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Brush": {
+          "ImageSize": {
+            "x": 883.0,
+            "y": 226.0
+          },
+          "ResourceObject": {
+            "name": "FRAME_HEADING_NORMAL",
+            "class": "Texture2D",
+            "path": "/Game/Bacchus/Art/UI/Common/Texture/FRAME_HEADING_NORMAL.FRAME_HEADING_NORMAL",
+            "kind": "import"
+          }
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Overlay_0/HeadingRoot/HeadingTextBlock",
+      "name": "HeadingTextBlock",
+      "export_index": 36,
+      "class": "TextBlock",
+      "class_hierarchy": [
+        "TextBlock",
+        "TextLayoutWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Overlay_0/HeadingRoot",
+      "depth": 2,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "OverlaySlot_1",
+        "export_index": 31,
+        "class": "OverlaySlot",
+        "order": 1,
+        "padding": {
+          "left": 0.0,
+          "top": 38.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::HitTestInvisible",
+      "render_opacity": 1.0,
+      "render_transform": {
+        "Translation": {
+          "x": 0.0,
+          "y": -10.0
+        }
+      },
+      "font": {
+        "FontObject": {
+          "name": "Font_Heading",
+          "class": "Font",
+          "path": "/Game/Bacchus/Gameplay/Font/Composite/Font_Heading.Font_Heading",
+          "kind": "import"
+        },
+        "TypefaceFontName": "Main",
+        "Size": 38.0,
+        "LetterSpacing": 60
+      },
+      "properties": {
+        "ColorAndOpacity": {
+          "SpecifiedColor": {
+            "r": 0.0252,
+            "g": 0.6105,
+            "b": 0.2307,
+            "a": 1.0,
+            "hex": "2CCD84"
+          }
+        },
+        "Justification": "ETextJustify::Center"
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Overlay_0/HeadingRoot/HeadingSerifTextBlock",
+      "name": "HeadingSerifTextBlock",
+      "export_index": 35,
+      "class": "TextBlock",
+      "class_hierarchy": [
+        "TextBlock",
+        "TextLayoutWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Overlay_0/HeadingRoot",
+      "depth": 2,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "OverlaySlot_2",
+        "export_index": 32,
+        "class": "OverlaySlot",
+        "order": 2,
+        "padding": {
+          "left": 0.0,
+          "top": 143.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "font": {
+        "FontObject": {
+          "name": "Font_Main",
+          "class": "Font",
+          "path": "/Game/Bacchus/Gameplay/Font/Composite/Font_Main.Font_Main",
+          "kind": "import"
+        },
+        "TypefaceFontName": "Main"
+      },
+      "properties": {
+        "Justification": "ETextJustify::Center"
+      },
+      "children": [],
+      "children_count": 0
+    }
+  ],
+  "orphan_widget_paths": [],
+  "texts": [],
+  "animations": [
+    {
+      "name": "FadeIn_INST",
+      "export_index": 38,
+      "display_label": "FadeIn",
+      "signature": "AE2A81AE431AFA50B892D09567B3782D",
+      "movie_scene": {
+        "export": "FadeIn",
+        "export_index": 8
+      },
+      "animation_bindings": [
+        {
+          "widget_name": "Frame",
+          "slot_widget_name": null,
+          "animation_guid": "9DA2EA42426916ED18A955A4350FE800",
+          "is_root_widget": false,
+          "dynamic_binding": {
+            "function": null,
+            "resolve_params_property": {
+              "path": [],
+              "resolved_owner": null
+            }
+          }
+        }
+      ],
+      "playback_range": {
+        "start_frame": 0,
+        "end_frame": 30000,
+        "start_bound": "Inclusive",
+        "end_bound": "Exclusive"
+      },
+      "display_rate": {
+        "numerator": 20,
+        "denominator": 1
+      },
+      "possessables": [
+        {
+          "name": "Frame",
+          "guid": "9DA2EA42426916ED18A955A4350FE800",
+          "parent_guid": "00000000000000000000000000000000",
+          "tags": []
+        }
+      ],
+      "bindings": [
+        {
+          "object_guid": "9DA2EA42426916ED18A955A4350FE800",
+          "widget_name": "Frame",
+          "track_count": 2,
+          "tracks": [
+            {
+              "export": "MovieSceneFloatTrack_0",
+              "export_index": 26,
+              "class": "MovieSceneFloatTrack",
+              "property_binding": {
+                "property_name": "RenderOpacity",
+                "property_path": "RenderOpacity",
+                "use_class_lookup": true
+              },
+              "section_count": 1,
+              "sections": [
+                {
+                  "export": "MovieSceneFloatSection_0",
+                  "export_index": 24,
+                  "class": "MovieSceneFloatSection",
+                  "range": {
+                    "start_frame": 0,
+                    "end_frame": 30000,
+                    "start_bound": "Inclusive",
+                    "end_bound": "Exclusive"
+                  },
+                  "easing": {
+                    "ease_in": {
+                      "name": "EaseInFunction",
+                      "class": "MovieSceneBuiltInEasingFunction",
+                      "path": "/Game/Bacchus/Art/UI/Common/WB_Common_Frame.WB_Common_Frame_C:FadeIn_INST.FadeIn.MovieSceneFloatTrack_0.MovieSceneFloatSection_0.EaseInFunction",
+                      "kind": "export",
+                      "export_index": 16
+                    },
+                    "ease_out": {
+                      "name": "EaseOutFunction",
+                      "class": "MovieSceneBuiltInEasingFunction",
+                      "path": "/Game/Bacchus/Art/UI/Common/WB_Common_Frame.WB_Common_Frame_C:FadeIn_INST.FadeIn.MovieSceneFloatTrack_0.MovieSceneFloatSection_0.EaseOutFunction",
+                      "kind": "export",
+                      "export_index": 17
+                    }
+                  },
+                  "channels": {
+                    "FloatCurve": [
+                      {
+                        "pre_infinity_extrap": "RCCE_Constant",
+                        "post_infinity_extrap": "RCCE_Constant",
+                        "keys": [
+                          {
+                            "frame": 0,
+                            "value": 0.0,
+                            "interp_mode": "RCIM_Cubic",
+                            "tangent_mode": "RCTM_Auto"
+                          },
+                          {
+                            "frame": 30000,
+                            "value": 1.0,
+                            "interp_mode": "RCIM_Cubic",
+                            "tangent_mode": "RCTM_Auto"
+                          }
+                        ],
+                        "default_value": 0.0,
+                        "has_default_value": false,
+                        "tick_resolution": {
+                          "numerator": 60000,
+                          "denominator": 1
+                        }
+                      }
+                    ]
+                  },
+                  "properties": {},
+                  "signature": "FBDB09BF4A608945EB66A6BAAE771D9B"
+                }
+              ],
+              "signature": "16D45CEC435C6B079E1580BE6FEC11EA"
+            },
+            {
+              "export": "MovieScene2DTransformTrack_0",
+              "export_index": 12,
+              "class": "MovieScene2DTransformTrack",
+              "property_binding": {
+                "property_name": "RenderTransform",
+                "property_path": "RenderTransform",
+                "use_class_lookup": true
+              },
+              "section_count": 1,
+              "sections": [
+                {
+                  "export": "MovieScene2DTransformSection_0",
+                  "export_index": 10,
+                  "class": "MovieScene2DTransformSection",
+                  "range": {
+                    "start_frame": 0,
+                    "end_frame": 30000,
+                    "start_bound": "Inclusive",
+                    "end_bound": "Exclusive"
+                  },
+                  "easing": {
+                    "ease_in": {
+                      "name": "EaseInFunction",
+                      "class": "MovieSceneBuiltInEasingFunction",
+                      "path": "/Game/Bacchus/Art/UI/Common/WB_Common_Frame.WB_Common_Frame_C:FadeIn_INST.FadeIn.MovieScene2DTransformTrack_0.MovieScene2DTransformSection_0.EaseInFunction",
+                      "kind": "export",
+                      "export_index": 14
+                    },
+                    "ease_out": {
+                      "name": "EaseOutFunction",
+                      "class": "MovieSceneBuiltInEasingFunction",
+                      "path": "/Game/Bacchus/Art/UI/Common/WB_Common_Frame.WB_Common_Frame_C:FadeIn_INST.FadeIn.MovieScene2DTransformTrack_0.MovieScene2DTransformSection_0.EaseOutFunction",
+                      "kind": "export",
+                      "export_index": 15
+                    }
+                  },
+                  "channels": {
+                    "Scale": [
+                      {
+                        "pre_infinity_extrap": "RCCE_Constant",
+                        "post_infinity_extrap": "RCCE_Constant",
+                        "keys": [
+                          {
+                            "frame": 0,
+                            "value": 1.06,
+                            "interp_mode": "RCIM_Cubic",
+                            "tangent_mode": "RCTM_Auto"
+                          },
+                          {
+                            "frame": 30000,
+                            "value": 1.0,
+                            "interp_mode": "RCIM_Cubic",
+                            "tangent_mode": "RCTM_Auto"
+                          }
+                        ],
+                        "default_value": 0.0,
+                        "has_default_value": false,
+                        "tick_resolution": {
+                          "numerator": 60000,
+                          "denominator": 1
+                        }
+                      },
+                      {
+                        "pre_infinity_extrap": "RCCE_Constant",
+                        "post_infinity_extrap": "RCCE_Constant",
+                        "keys": [
+                          {
+                            "frame": 0,
+                            "value": 1.06,
+                            "interp_mode": "RCIM_Cubic",
+                            "tangent_mode": "RCTM_Auto"
+                          },
+                          {
+                            "frame": 30000,
+                            "value": 1.0,
+                            "interp_mode": "RCIM_Cubic",
+                            "tangent_mode": "RCTM_Auto"
+                          }
+                        ],
+                        "default_value": 0.0,
+                        "has_default_value": false,
+                        "tick_resolution": {
+                          "numerator": 60000,
+                          "denominator": 1
+                        }
+                      }
+                    ]
+                  },
+                  "properties": {},
+                  "signature": "E8FF70D84BCEE3DE0F1C149476A7A384"
+                }
+              ],
+              "signature": "850280B24C7F67868A44AB9EA82A6411"
+            }
+          ]
+        }
+      ],
+      "counts": {
+        "animation_bindings": 1,
+        "possessables": 1,
+        "bindings": 1,
+        "tracks": 2
+      }
+    },
+    {
+      "name": "FadeOut_INST",
+      "export_index": 39,
+      "display_label": "FadeOut",
+      "signature": "C232A2FF49C7CAD17B71D9A3ED8A690B",
+      "movie_scene": {
+        "export": "FadeOut",
+        "export_index": 9
+      },
+      "animation_bindings": [
+        {
+          "widget_name": "Frame",
+          "slot_widget_name": null,
+          "animation_guid": "0BE0D6CA40EC271EB67DA7909A2F0966",
+          "is_root_widget": false,
+          "dynamic_binding": {
+            "function": null,
+            "resolve_params_property": {
+              "path": [],
+              "resolved_owner": null
+            }
+          }
+        }
+      ],
+      "playback_range": {
+        "start_frame": 0,
+        "end_frame": 30001,
+        "start_bound": "Inclusive",
+        "end_bound": "Exclusive"
+      },
+      "display_rate": {
+        "numerator": 20,
+        "denominator": 1
+      },
+      "possessables": [
+        {
+          "name": "Frame",
+          "guid": "0BE0D6CA40EC271EB67DA7909A2F0966",
+          "parent_guid": "00000000000000000000000000000000",
+          "tags": []
+        }
+      ],
+      "bindings": [
+        {
+          "object_guid": "0BE0D6CA40EC271EB67DA7909A2F0966",
+          "widget_name": "Frame",
+          "track_count": 2,
+          "tracks": [
+            {
+              "export": "MovieSceneFloatTrack_1",
+              "export_index": 27,
+              "class": "MovieSceneFloatTrack",
+              "property_binding": {
+                "property_name": "RenderOpacity",
+                "property_path": "RenderOpacity",
+                "use_class_lookup": true
+              },
+              "section_count": 1,
+              "sections": [
+                {
+                  "export": "MovieSceneFloatSection_0",
+                  "export_index": 25,
+                  "class": "MovieSceneFloatSection",
+                  "range": {
+                    "start_frame": 0,
+                    "end_frame": 30000,
+                    "start_bound": "Inclusive",
+                    "end_bound": "Inclusive"
+                  },
+                  "easing": {
+                    "ease_in": {
+                      "name": "EaseInFunction",
+                      "class": "MovieSceneBuiltInEasingFunction",
+                      "path": "/Game/Bacchus/Art/UI/Common/WB_Common_Frame.WB_Common_Frame_C:FadeOut_INST.FadeOut.MovieSceneFloatTrack_1.MovieSceneFloatSection_0.EaseInFunction",
+                      "kind": "export",
+                      "export_index": 20
+                    },
+                    "ease_out": {
+                      "name": "EaseOutFunction",
+                      "class": "MovieSceneBuiltInEasingFunction",
+                      "path": "/Game/Bacchus/Art/UI/Common/WB_Common_Frame.WB_Common_Frame_C:FadeOut_INST.FadeOut.MovieSceneFloatTrack_1.MovieSceneFloatSection_0.EaseOutFunction",
+                      "kind": "export",
+                      "export_index": 21
+                    }
+                  },
+                  "channels": {
+                    "FloatCurve": [
+                      {
+                        "pre_infinity_extrap": "RCCE_Constant",
+                        "post_infinity_extrap": "RCCE_Constant",
+                        "keys": [
+                          {
+                            "frame": 0,
+                            "value": 1.0,
+                            "interp_mode": "RCIM_Cubic",
+                            "tangent_mode": "RCTM_Auto"
+                          },
+                          {
+                            "frame": 30000,
+                            "value": 0.0,
+                            "interp_mode": "RCIM_Cubic",
+                            "tangent_mode": "RCTM_Auto"
+                          }
+                        ],
+                        "default_value": 0.0,
+                        "has_default_value": false,
+                        "tick_resolution": {
+                          "numerator": 60000,
+                          "denominator": 1
+                        }
+                      }
+                    ]
+                  },
+                  "properties": {},
+                  "signature": "90E6D7314ADFDBD5AAB8DB88E3B59311"
+                }
+              ],
+              "signature": "7134AF344B7C814E8FD409812F274372"
+            },
+            {
+              "export": "MovieScene2DTransformTrack_1",
+              "export_index": 13,
+              "class": "MovieScene2DTransformTrack",
+              "property_binding": {
+                "property_name": "RenderTransform",
+                "property_path": "RenderTransform",
+                "use_class_lookup": true
+              },
+              "section_count": 1,
+              "sections": [
+                {
+                  "export": "MovieScene2DTransformSection_0",
+                  "export_index": 11,
+                  "class": "MovieScene2DTransformSection",
+                  "range": {
+                    "start_frame": 0,
+                    "end_frame": 30000,
+                    "start_bound": "Inclusive",
+                    "end_bound": "Inclusive"
+                  },
+                  "easing": {
+                    "ease_in": {
+                      "name": "EaseInFunction",
+                      "class": "MovieSceneBuiltInEasingFunction",
+                      "path": "/Game/Bacchus/Art/UI/Common/WB_Common_Frame.WB_Common_Frame_C:FadeOut_INST.FadeOut.MovieScene2DTransformTrack_1.MovieScene2DTransformSection_0.EaseInFunction",
+                      "kind": "export",
+                      "export_index": 18
+                    },
+                    "ease_out": {
+                      "name": "EaseOutFunction",
+                      "class": "MovieSceneBuiltInEasingFunction",
+                      "path": "/Game/Bacchus/Art/UI/Common/WB_Common_Frame.WB_Common_Frame_C:FadeOut_INST.FadeOut.MovieScene2DTransformTrack_1.MovieScene2DTransformSection_0.EaseOutFunction",
+                      "kind": "export",
+                      "export_index": 19
+                    }
+                  },
+                  "channels": {
+                    "Scale": [
+                      {
+                        "pre_infinity_extrap": "RCCE_Constant",
+                        "post_infinity_extrap": "RCCE_Constant",
+                        "keys": [
+                          {
+                            "frame": 0,
+                            "value": 1.0,
+                            "interp_mode": "RCIM_Cubic",
+                            "tangent_mode": "RCTM_Auto"
+                          },
+                          {
+                            "frame": 30000,
+                            "value": 1.06,
+                            "interp_mode": "RCIM_Cubic",
+                            "tangent_mode": "RCTM_Auto"
+                          }
+                        ],
+                        "default_value": 0.0,
+                        "has_default_value": false,
+                        "tick_resolution": {
+                          "numerator": 60000,
+                          "denominator": 1
+                        }
+                      },
+                      {
+                        "pre_infinity_extrap": "RCCE_Constant",
+                        "post_infinity_extrap": "RCCE_Constant",
+                        "keys": [
+                          {
+                            "frame": 0,
+                            "value": 1.0,
+                            "interp_mode": "RCIM_Cubic",
+                            "tangent_mode": "RCTM_Auto"
+                          },
+                          {
+                            "frame": 30000,
+                            "value": 1.06,
+                            "interp_mode": "RCIM_Cubic",
+                            "tangent_mode": "RCTM_Auto"
+                          }
+                        ],
+                        "default_value": 0.0,
+                        "has_default_value": false,
+                        "tick_resolution": {
+                          "numerator": 60000,
+                          "denominator": 1
+                        }
+                      }
+                    ]
+                  },
+                  "properties": {},
+                  "signature": "D3103E1C4B31978E1C883E9111FB191C"
+                }
+              ],
+              "signature": "D9DEDE684696B75BBA207F9A72CB6C60"
+            }
+          ]
+        }
+      ],
+      "counts": {
+        "animation_bindings": 1,
+        "possessables": 1,
+        "bindings": 1,
+        "tracks": 2
+      }
+    }
+  ],
+  "asset_refs": [
+    {
+      "name": "FRAME_HEADING_NORMAL",
+      "class": "Texture2D",
+      "path": "/Game/Bacchus/Art/UI/Common/Texture/FRAME_HEADING_NORMAL.FRAME_HEADING_NORMAL",
+      "kind": "object_ref",
+      "referenced_by": [
+        "default:Default__WB_Common_Frame_C.HeadingFrameTexture",
+        "widget:Overlay_0/HeadingRoot/HeadingFrameImage.Brush.ResourceObject"
+      ]
+    },
+    {
+      "name": "FRAME_HEADING_SERIF",
+      "class": "Texture2D",
+      "path": "/Game/Bacchus/Art/UI/Common/Texture/FRAME_HEADING_SERIF.FRAME_HEADING_SERIF",
+      "kind": "object_ref",
+      "referenced_by": [
+        "default:Default__WB_Common_Frame_C.HeadingFrameSerifTexture"
+      ]
+    },
+    {
+      "name": "T_MainGame_RunSkillFrame",
+      "class": "Texture2D",
+      "path": "/Game/Bacchus/Art/UI/MainGame/RunSkill/T_MainGame_RunSkillFrame.T_MainGame_RunSkillFrame",
+      "kind": "object_ref",
+      "referenced_by": [
+        "widget:Overlay_0/Frame.Brush.ResourceObject"
+      ]
+    },
+    {
+      "name": "Font_Heading",
+      "class": "Font",
+      "path": "/Game/Bacchus/Gameplay/Font/Composite/Font_Heading.Font_Heading",
+      "kind": "object_ref",
+      "referenced_by": [
+        "widget:Overlay_0/HeadingRoot/HeadingTextBlock.Font.FontObject"
+      ]
+    },
+    {
+      "name": "Font_Main",
+      "class": "Font",
+      "path": "/Game/Bacchus/Gameplay/Font/Composite/Font_Main.Font_Main",
+      "kind": "object_ref",
+      "referenced_by": [
+        "widget:Overlay_0/HeadingRoot/HeadingSerifTextBlock.Font.FontObject"
+      ]
+    }
+  ],
+  "unresolved_refs": [],
+  "issues": [],
+  "screens": {
+    "primary": "common_ui",
+    "groups": [
+      "common_ui"
+    ]
+  }
+}
