@@ -1,0 +1,189 @@
+{
+  "command": "wiring",
+  "passed": false,
+  "checks_passed": 2,
+  "checks_total": 12,
+  "checks": [
+    {
+      "name": "runtime_engine_module",
+      "ok": false,
+      "detail": "header=False source=False type=none advance_decl=False cmake=False placeholder_hits=0"
+    },
+    {
+      "name": "entry_wires_runtime_engine",
+      "ok": false,
+      "detail": "hooks=none includes_engine=False constructs_engine=False"
+    },
+    {
+      "name": "engine_frame_advance",
+      "ok": false,
+      "detail": "calls=0 engine_advance_calls=0"
+    },
+    {
+      "name": "flow_states_entered_in_flow_code",
+      "ok": false,
+      "detail": "states=0/9 missing=Boot,Title,Menu,Bar,Search,Result,Pause,Settings,SaveLoad enter_calls=0"
+    },
+    {
+      "name": "all_subsystems_wired",
+      "ok": false,
+      "detail": "6/10 groups: assets,audio,input,persistence,render,video missing=gameplay,runtime_boot,story_event,ui"
+    },
+    {
+      "name": "telemetry_bound_and_finished_in_entry",
+      "ok": false,
+      "detail": "app_telemetry=True state_bind=False finish=False state_symbol=False"
+    },
+    {
+      "name": "overlay_ui_rendered",
+      "ok": false,
+      "detail": "overlay_assigned=False ui_renderer=none"
+    },
+    {
+      "name": "ports_no_black_frame_shell",
+      "ok": true,
+      "detail": "real_present_path=True black_clear_only=False engine_driven=True"
+    },
+    {
+      "name": "fallback_paths_removed",
+      "ok": false,
+      "detail": "hits=3 first=ps4_runtime_ports.cpp:190:continuing without"
+    },
+    {
+      "name": "no_placeholder_markers",
+      "ok": true,
+      "detail": "hits=0"
+    },
+    {
+      "name": "runtime_entry_v2_doc",
+      "ok": false,
+      "detail": "exists=False bytes=0 missing_states=Boot,Title,Menu,Bar,Search,Result,Pause,Settings,SaveLoad keywords={'ps4_entry': False, 'gnm': False, 'build': False, 'tests': False, 'hardware_pending': False}"
+    },
+    {
+      "name": "host_flow_test_registered",
+      "ok": false,
+      "detail": "real_test_sources=none registered=none"
+    }
+  ],
+  "details": {
+    "repo_root": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\a49-p28-wt",
+    "ps4_app_files": [
+      "ps4_entry.cpp",
+      "ps4_runtime_ports.cpp",
+      "ps4_runtime_ports.h",
+      "replay_runtime_input.cpp",
+      "replay_runtime_input.hpp",
+      "runtime_facade.cpp",
+      "runtime_facade.h",
+      "runtime_state_telemetry.cpp",
+      "runtime_state_telemetry.h"
+    ],
+    "flow_files": [
+      "ps4_entry.cpp",
+      "ps4_runtime_ports.cpp",
+      "ps4_runtime_ports.h",
+      "replay_runtime_input.cpp",
+      "replay_runtime_input.hpp",
+      "runtime_facade.cpp",
+      "runtime_facade.h"
+    ],
+    "runtime_engine": {
+      "header_exists": false,
+      "source_exists": false,
+      "type_declared": null,
+      "advance_declared": false,
+      "compiled_in_cmake": false,
+      "placeholder_hits": []
+    },
+    "entry": {
+      "hooks": [],
+      "includes_engine": false,
+      "constructs_engine": false
+    },
+    "frame_advance": {
+      "calls": 0,
+      "engine_advance_calls": 0
+    },
+    "flow_states": {
+      "entered": {},
+      "missing": [
+        "Boot",
+        "Title",
+        "Menu",
+        "Bar",
+        "Search",
+        "Result",
+        "Pause",
+        "Settings",
+        "SaveLoad"
+      ],
+      "enter_calls": 0
+    },
+    "subsystems": {
+      "groups": [
+        "assets",
+        "audio",
+        "input",
+        "persistence",
+        "render",
+        "video"
+      ],
+      "missing": [
+        "gameplay",
+        "runtime_boot",
+        "story_event",
+        "ui"
+      ]
+    },
+    "entry_telemetry": {
+      "app_telemetry": true,
+      "bind": false,
+      "state_bind": false,
+      "finish": false,
+      "state_symbol": false
+    },
+    "overlay": {
+      "assigned": false,
+      "ui_renderer_tokens": []
+    },
+    "ports": {
+      "real_present_path": true,
+      "black_clear_only": false,
+      "engine_driven": true,
+      "has_overlay_callback": true
+    },
+    "fallback_hits": [
+      "ps4_runtime_ports.cpp:190:continuing without",
+      "ps4_runtime_ports.cpp:282:continuing without",
+      "ps4_runtime_ports.cpp:290:continuing without"
+    ],
+    "placeholder_hits": [],
+    "doc": {
+      "path": "docs/ps4/runtime_entry_v2.md",
+      "exists": false,
+      "bytes": 0,
+      "missing_states": [
+        "Boot",
+        "Title",
+        "Menu",
+        "Bar",
+        "Search",
+        "Result",
+        "Pause",
+        "Settings",
+        "SaveLoad"
+      ],
+      "keywords": {
+        "ps4_entry": false,
+        "gnm": false,
+        "build": false,
+        "tests": false,
+        "hardware_pending": false
+      }
+    },
+    "host_flow_tests": {
+      "real_test_sources": [],
+      "registered": []
+    }
+  }
+}

@@ -1172,11 +1172,15 @@ def run_strict_agent16(
     """Delegate to the strict agent-16 entry audit and normalize its JSON."""
     if not script.is_file():
         raise AuditError(f"strict audit script not found: {script}")
-    cmd = [sys.executable, str(script), "verify", "--repo-root", str(repo_root)]
-    if elf:
-        cmd += ["--elf", elf]
-    if log:
-        cmd += ["--log", log]
+    if elf and log:
+        cmd = [sys.executable, str(script), "verify", "--repo-root", str(repo_root)]
+        cmd += ["--elf", elf, "--log", log]
+    elif elf:
+        cmd = [sys.executable, str(script), "elf", "--elf", elf]
+    elif log:
+        cmd = [sys.executable, str(script), "state", "--log", log]
+    else:
+        cmd = [sys.executable, str(script), "source", "--repo-root", str(repo_root)]
     if out is not None:
         out.parent.mkdir(parents=True, exist_ok=True)
         cmd += ["--out", str(out)]
@@ -1197,7 +1201,7 @@ def run_strict_agent16(
         raise AuditError("strict audit JSON missing 'passed' field")
     checks = [
         {
-            "name": f"agent16:{c.get('name', '?')}",
+            "name": str(c.get("name", "?")),
             "ok": bool(c.get("ok")),
             "detail": str(c.get("detail", "")),
         }
@@ -1206,7 +1210,7 @@ def run_strict_agent16(
     if not checks:
         checks.append(
             {
-                "name": "agent16:result",
+                "name": "result",
                 "ok": bool(data.get("passed")),
                 "detail": f"checks_total={data.get('checks_total', 0)}",
             }
