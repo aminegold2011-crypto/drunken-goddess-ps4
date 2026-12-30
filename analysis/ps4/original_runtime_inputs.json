@@ -1,0 +1,196 @@
+{
+ "container_spot_scan": {
+  "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.pak": {
+   "bytes": 592471391,
+   "extension_mention_counts": {
+    "gif": 1,
+    "ini": 143,
+    "locres": 102,
+    "mp4": 89,
+    "otf": 1,
+    "png": 430,
+    "ttf": 15,
+    "ufont": 32,
+    "uplugin": 266
+   },
+   "magic_counts": {
+    "bkhd": 0,
+    "fsb5": 0,
+    "id3": 29,
+    "mp4_ftyp": 86,
+    "ogg": 0,
+    "png": 429,
+    "riff": 1
+   }
+  },
+  "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.ucas": {
+   "bytes": 390163568,
+   "extension_mention_counts": {
+    "csv": 1,
+    "mp4": 85,
+    "otf": 7,
+    "ttf": 25,
+    "xml": 1
+   },
+   "magic_counts": {
+    "bkhd": 0,
+    "fsb5": 1,
+    "id3": 27,
+    "mp4_ftyp": 0,
+    "ogg": 0,
+    "png": 0,
+    "riff": 0
+   }
+  },
+  "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/global.ucas": {
+   "bytes": 3485872,
+   "extension_mention_counts": {},
+   "magic_counts": {
+    "bkhd": 0,
+    "fsb5": 0,
+    "id3": 1,
+    "mp4_ftyp": 0,
+    "ogg": 0,
+    "png": 0,
+    "riff": 0
+   }
+  }
+ },
+ "key_files": [
+  {
+   "bytes": 736048,
+   "path": "PUKEY_GODDESS_SHOT_TRICK.exe",
+   "sha256": "dfbaba080d024d80800c4b28fb36b13369e474a72083ab16439cbe0223a7c41a"
+  },
+  {
+   "bytes": 151393064,
+   "path": "PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+   "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+  },
+  {
+   "bytes": 592471391,
+   "path": "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.pak",
+   "sha256": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb"
+  },
+  {
+   "bytes": 390163568,
+   "path": "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.ucas",
+   "sha256": "03a5b87ed0fb7629b01eb1ec83505112cb2949485d56c89b75fd157a1b198d4b"
+  },
+  {
+   "bytes": 849459,
+   "path": "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.utoc",
+   "sha256": "6a4290fe24af158daa1630ae76bb4a34b855ae01df088b4e911c7aec40ba89e0"
+  },
+  {
+   "bytes": 3485872,
+   "path": "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/global.ucas",
+   "sha256": "40c9c3bb050cf4eaf2c863e80603dae1b67347465b276fccf5de6bcacef17412"
+  },
+  {
+   "bytes": 842,
+   "path": "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/global.utoc",
+   "sha256": "df13f8e852adcf1deefc024e1507c7e576e9f81c246750a4428d9696ff2d6ada"
+  },
+  {
+   "bytes": 22777768,
+   "path": "Engine/Binaries/ThirdParty/Steamworks/Steamv164/Win64/steam_api64.dll",
+   "sha256": "36aacb0ebfaa2e2e585a16d26a43e56b71c31afdc7d0e06477b6e75665fdb163"
+  }
+ ],
+ "notes": [
+  "Counts are byte-pattern spot checks over container bytes, not a package census.",
+  "Authoritative package/chunk inventories are produced by tasks a02-a04/a10/a11."
+ ],
+ "original_root_bytes": 1195382651,
+ "original_root_files": 107,
+ "schema": 1,
+ "source": "original-ue5-core extracted cache (not committed)",
+ "steam_input": {
+  "action_names": [
+   "Back",
+   "Camera",
+   "Down",
+   "Interact",
+   "Left",
+   "Menu",
+   "Move",
+   "Right",
+   "TabLeft",
+   "TabRight",
+   "Up"
+  ],
+  "action_set_count": 2,
+  "config_dir": "PUKEY_GODDESS_SHOT_TRICK/Config/SteamInput",
+  "files": [
+   {
+    "bytes": 2961,
+    "name": "game_actions_4150720.vdf"
+   },
+   {
+    "bytes": 7989,
+    "name": "ps4_controller.vdf"
+   },
+   {
+    "bytes": 7985,
+    "name": "ps5_controller.vdf"
+   },
+   {
+    "bytes": 8000,
+    "name": "ps5_edge_controller.vdf"
+   },
+   {
+    "bytes": 8580,
+    "name": "steam_controller_2026.vdf"
+   },
+   {
+    "bytes": 8555,
+    "name": "steam_deck_controller.vdf"
+   },
+   {
+    "bytes": 8017,
+    "name": "switch2_pro_controller.vdf"
+   },
+   {
+    "bytes": 8006,
+    "name": "switch_joycon_pair_controller.vdf"
+   },
+   {
+    "bytes": 8012,
+    "name": "switch_pro_controller.vdf"
+   },
+   {
+    "bytes": 7979,
+    "name": "xbox_controller.vdf"
+   }
+  ],
+  "ps4_controller_bindings": [
+   "game_action GameControls Back",
+   "game_action GameControls Down",
+   "game_action GameControls Interact",
+   "game_action GameControls Left",
+   "game_action GameControls Menu",
+   "game_action GameControls Right",
+   "game_action GameControls TabLeft",
+   "game_action GameControls TabRight",
+   "game_action GameControls Up",
+   "game_action SearchControls Search_Back",
+   "game_action SearchControls Search_Down",
+   "game_action SearchControls Search_Interact",
+   "game_action SearchControls Search_Left",
+   "game_action SearchControls Search_Menu",
+   "game_action SearchControls Search_Right",
+   "game_action SearchControls Search_TabLeft",
+   "game_action SearchControls Search_TabRight",
+   "game_action SearchControls Search_Up"
+  ],
+  "ps4_controller_group_modes": [
+   "dpad",
+   "four_buttons",
+   "joystick_move",
+   "switches"
+  ],
+  "ps4_controller_has_touch_gyro_group": false
+ },
+ "task": "c05"
+}
