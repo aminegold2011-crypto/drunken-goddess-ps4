@@ -77,3 +77,18 @@ if(TARGET dg_eventscript_harness)
                    --out "${CMAKE_CURRENT_BINARY_DIR}/eventscript_trace.jsonl")
 endif()
 add_test(NAME dg_event_runtime_tests.all COMMAND dg_event_runtime_tests)
+
+# p17 (agent-36) recovered BCS_ChobiCommand_* state-handler vectors + catalog.
+add_executable(dg_event_bcs_state_tests
+  ../test_main.cpp
+  ../test_framework.cpp
+  test_p17_agent36_bcs_state_handlers.cpp
+)
+target_include_directories(dg_event_bcs_state_tests PRIVATE
+  "${CMAKE_CURRENT_SOURCE_DIR}/..")
+target_link_libraries(dg_event_bcs_state_tests PRIVATE dg_story dg_warnings)
+target_compile_definitions(dg_event_bcs_state_tests PRIVATE
+  "DG_EVENT_RUNTIME_SOURCE_DIR=\"${DG_EVENT_RUNTIME_REPO_ROOT}\"")
+add_test(NAME event_bcs_state.recovered
+         COMMAND dg_event_bcs_state_tests "--filter=p17_agent36")
+add_test(NAME event_bcs_state.all COMMAND dg_event_bcs_state_tests)
