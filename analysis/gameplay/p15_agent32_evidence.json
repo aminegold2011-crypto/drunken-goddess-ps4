@@ -1,0 +1,2019 @@
+{
+  "schema": "p15_agent32_evidence_v1",
+  "task": "p15",
+  "unit_scope": [
+    "U04",
+    "U05",
+    "U06"
+  ],
+  "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "exe_size": 151393064,
+  "image_base": "0x140000000",
+  "signatures": [
+    {
+      "va": "0x144cefe00",
+      "unit": "U05",
+      "role": "BCS_DrinkResultEffect base ctor -> vtable 0x1478c2a20",
+      "bytes": "40534883ec20488b194885db7415488b"
+    },
+    {
+      "va": "0x144cefe30",
+      "unit": "U05",
+      "role": "BCS_DrinkResultEffect_AddAlcohol ctor -> vtable 0x1478c2ce8",
+      "bytes": "40534883ec20488b194885db7415488b"
+    },
+    {
+      "va": "0x144dab950",
+      "unit": "U05",
+      "role": "GiveDeltaAlcohol ctor -> vtable 0x1478c2fb0, bDoOnce(+0x60)=1",
+      "bytes": "40534883ec20488bd9e8a26974fc488b"
+    },
+    {
+      "va": "0x144dabdd0",
+      "unit": "U05",
+      "role": "InvertAlcohol ctor -> vtable 0x1478c3370",
+      "bytes": "40534883ec20488bd9e8226574fc488b"
+    },
+    {
+      "va": "0x144dd6840",
+      "unit": "U05",
+      "role": "OverkillOnly ctor -> vtable 0x1478c3688, dword[+0x78]=6",
+      "bytes": "40534883ec20488bd9e8b2ba71fc488b"
+    },
+    {
+      "va": "0x144cf5720",
+      "unit": "U05",
+      "role": "GetApplyResultToAlcohol dispatch (native -> vtable+0x2b8; BP -> UFunction)",
+      "bytes": "48895c24084889742410574883ec208b"
+    },
+    {
+      "va": "0x144cf5990",
+      "unit": "U05",
+      "role": "PostApply dispatch (native -> vtable+0x2c0; BP -> UFunction)",
+      "bytes": "48895c2408574883ec20488b152777e0"
+    },
+    {
+      "va": "0x144cf57b0",
+      "unit": "U05",
+      "role": "BCS_DrinkResultEffect native apply = identity (mov eax,edx; ret)",
+      "bytes": "8bc2c3cccccccccccccccccccccccccc"
+    },
+    {
+      "va": "0x144479830",
+      "unit": "U05",
+      "role": "BCS_DrinkResultEffect native PostApply = ret (c2 00 00)",
+      "bytes": "c20000cccccccccccccccccccccccccc"
+    },
+    {
+      "va": "0x144dabbe0",
+      "unit": "U05",
+      "role": "AddAlcohol native apply: eax = [rcx+0x70] + edx",
+      "bytes": "8b417003c2c3cccccccccccccccccccc"
+    },
+    {
+      "va": "0x144dabbf0",
+      "unit": "U05",
+      "role": "GiveDeltaAlcohol native apply: [rcx+0x70]=max(edx,0); return 0",
+      "bytes": "660f6eca0f57c00f5bc9f30f5fc8f30f"
+    },
+    {
+      "va": "0x144dabe10",
+      "unit": "U05",
+      "role": "InvertAlcohol native apply",
+      "bytes": "40534883ec204863da85d2750833c048"
+    },
+    {
+      "va": "0x144dd6880",
+      "unit": "U05",
+      "role": "OverkillOnly native apply",
+      "bytes": "48896c241856574154415541564883ec"
+    },
+    {
+      "va": "0x144da9910",
+      "unit": "U05",
+      "role": "per-drink effect list application (two bIgnorePerGlass branches)",
+      "bytes": "4883ec384885c9750733c04883c438c3"
+    },
+    {
+      "va": "0x144daa870",
+      "unit": "U05",
+      "role": "PreviewAlcoholDelta pipeline",
+      "bytes": "48894c24085553565741554156415748"
+    },
+    {
+      "va": "0x144da9b50",
+      "unit": "U05",
+      "role": "Drink core pipeline",
+      "bytes": "44884c24204c89442418488954241048"
+    },
+    {
+      "va": "0x144da9a40",
+      "unit": "U05",
+      "role": "Drink wrapper: resolves other status, 0x144dab130 flag, calls 0x144da9b50",
+      "bytes": "48895c240848896c2410488974241848"
+    },
+    {
+      "va": "0x144dd6a00",
+      "unit": "U04",
+      "role": "move first OverkillOnly to end of TArray",
+      "bytes": "48895c241048896c2418488974242041"
+    },
+    {
+      "va": "0x144da90a0",
+      "unit": "U04",
+      "role": "stable filter removing all OverkillOnly from TArray",
+      "bytes": "48894c2408574883ec5048637908897c"
+    },
+    {
+      "va": "0x144dab980",
+      "unit": "U05",
+      "role": "GiveDeltaAlcohol post helper (Invert -> Overkill -> 0x144da9700 -> would-bust)",
+      "bytes": "4c894c24204c89442418554155415748"
+    },
+    {
+      "va": "0x144dab010",
+      "unit": "U06",
+      "role": "SetCurrentAlcoholInternal",
+      "bytes": "40534883ec208b8124010000488bd989"
+    },
+    {
+      "va": "0x144da9700",
+      "unit": "U06",
+      "role": "apply delta helper (total consumed; tail 0x144dab010)",
+      "bytes": "48895c2408574883ec208bfa488bd985"
+    },
+    {
+      "va": "0x144da9860",
+      "unit": "U06",
+      "role": "Bust(status)",
+      "bytes": "48895c24104889742418574883ec2048"
+    },
+    {
+      "va": "0x144da93b0",
+      "unit": "U05",
+      "role": "effect-list predicate helper (GiveDelta owner/valid filter)",
+      "bytes": "48895c24084889742410574883ec2048"
+    },
+    {
+      "va": "0x144dab130",
+      "unit": "U05",
+      "role": "effect list relation check used for core effect flag",
+      "bytes": "48896c2420574883ec60488bfa4c8bc1"
+    },
+    {
+      "va": "0x144da8ea0",
+      "unit": "U05",
+      "role": "merge TArray<Effect*> lists (player merge; exact semantics unresolved)",
+      "bytes": "48894c240841554883ec504c6349084c"
+    },
+    {
+      "va": "0x144dabce0",
+      "unit": "U05",
+      "role": "GiveDeltaAlcohol PostApply -> resolves status/actor, calls 0x144dab980",
+      "bytes": "48895c24084889742410574883ec2048"
+    },
+    {
+      "va": "0x144dabc10",
+      "unit": "U05",
+      "role": "AddAlcohol PostApply: dec OwnerSkillItem[+0xa4]",
+      "bytes": "40574883ec20488b4168488bf94885c0"
+    },
+    {
+      "va": "0x144daa850",
+      "unit": "U05",
+      "role": "preview wrapper flag=0",
+      "bytes": "4883ec384c8d4c2458c7442458000000"
+    },
+    {
+      "va": "0x144daacc0",
+      "unit": "U05",
+      "role": "preview wrapper flag=0",
+      "bytes": "4883ec38c644242000e8a2fbffff4883"
+    },
+    {
+      "va": "0x144daace0",
+      "unit": "U05",
+      "role": "preview wrapper flags=1 (removes OverkillOnly from L)",
+      "bytes": "4883ec384c8d4c2458c7442458000000"
+    },
+    {
+      "va": "0x144cf70e0",
+      "unit": "U06",
+      "role": "Drink UFunction thunk -> 0x144da9a40",
+      "bytes": "48895c2408488974241048897c241855"
+    }
+  ],
+  "vtable_slots": [
+    {
+      "vtable": "0x1478c2a20",
+      "class": "BCS_DrinkResultEffect",
+      "apply_0x2b8": "0x144cf57b0",
+      "post_0x2c0": "0x144479830"
+    },
+    {
+      "vtable": "0x1478c2ce8",
+      "class": "BCS_DrinkResultEffect_AddAlcohol",
+      "apply_0x2b8": "0x144dabbe0",
+      "post_0x2c0": "0x144dabc10"
+    },
+    {
+      "vtable": "0x1478c2fb0",
+      "class": "BCS_DrinkResultEffect_GiveDeltaAlcohol",
+      "apply_0x2b8": "0x144dabbf0",
+      "post_0x2c0": "0x144dabce0"
+    },
+    {
+      "vtable": "0x1478c3370",
+      "class": "BCS_DrinkResultEffect_InvertAlcohol",
+      "apply_0x2b8": "0x144dabe10",
+      "post_0x2c0": "0x144479830"
+    },
+    {
+      "vtable": "0x1478c3688",
+      "class": "BCS_DrinkResultEffect_OverkillOnly",
+      "apply_0x2b8": "0x144dd6880",
+      "post_0x2c0": "0x144479830"
+    }
+  ],
+  "instruction_checks": [
+    {
+      "va": "0x144da9c02",
+      "mnemonic": "mov",
+      "op_str_fragment": "edx, 0x63"
+    },
+    {
+      "va": "0x144da9c07",
+      "mnemonic": "movd",
+      "op_str_fragment": "xmm0, dword ptr [r11 + 0x4c]"
+    },
+    {
+      "va": "0x144da9c12",
+      "mnemonic": "cvtdq2ps",
+      "op_str_fragment": "xmm0, xmm0"
+    },
+    {
+      "va": "0x144da9c15",
+      "mnemonic": "mulss",
+      "op_str_fragment": "xmm0, dword ptr [r9 + rax]"
+    },
+    {
+      "va": "0x144da9c1b",
+      "mnemonic": "cvttss2si",
+      "op_str_fragment": "rax, xmm0"
+    },
+    {
+      "va": "0x144da9c20",
+      "mnemonic": "cmp",
+      "op_str_fragment": "rax, rdx"
+    },
+    {
+      "va": "0x144da9c32",
+      "mnemonic": "mov",
+      "op_str_fragment": "dword ptr [r9 + rax], ecx"
+    },
+    {
+      "va": "0x144da9c36",
+      "mnemonic": "add",
+      "op_str_fragment": "edi, dword ptr [r11 + 0x5c]"
+    },
+    {
+      "va": "0x144da9c3a",
+      "mnemonic": "mov",
+      "op_str_fragment": "dword ptr [r11 + 0x50], ecx"
+    },
+    {
+      "va": "0x144da9c52",
+      "mnemonic": "mov",
+      "op_str_fragment": "rax, qword ptr [r15 + 0xb0]"
+    },
+    {
+      "va": "0x144da9c69",
+      "mnemonic": "call",
+      "op_str_fragment": "0x144d49b10"
+    },
+    {
+      "va": "0x144da9dbf",
+      "mnemonic": "call",
+      "op_str_fragment": "0x144da8ea0"
+    },
+    {
+      "va": "0x144da9e58",
+      "mnemonic": "mov",
+      "op_str_fragment": "rdi, qword ptr [r12]"
+    },
+    {
+      "va": "0x144da9f34",
+      "mnemonic": "xor",
+      "op_str_fragment": "ecx, ecx"
+    },
+    {
+      "va": "0x144da9fb4",
+      "mnemonic": "xor",
+      "op_str_fragment": "r14d, r14d"
+    },
+    {
+      "va": "0x144da9fe1",
+      "mnemonic": "call",
+      "op_str_fragment": "0x144ce4950"
+    },
+    {
+      "va": "0x144daa038",
+      "mnemonic": "mov",
+      "op_str_fragment": "r12, qword ptr [rbp + 0x6f]"
+    },
+    {
+      "va": "0x144daa06c",
+      "mnemonic": "call",
+      "op_str_fragment": "0x144da9910"
+    },
+    {
+      "va": "0x144daa071",
+      "mnemonic": "mov",
+      "op_str_fragment": "dword ptr [rsi + 0x58], eax"
+    },
+    {
+      "va": "0x144daa092",
+      "mnemonic": "call",
+      "op_str_fragment": "0x144dd6a00"
+    },
+    {
+      "va": "0x144daa0b5",
+      "mnemonic": "call",
+      "op_str_fragment": "0x144ce4950"
+    },
+    {
+      "va": "0x144daa0df",
+      "mnemonic": "call",
+      "op_str_fragment": "0x144cf5720"
+    },
+    {
+      "va": "0x144daa123",
+      "mnemonic": "call",
+      "op_str_fragment": "0x144cf5990"
+    },
+    {
+      "va": "0x144daa151",
+      "mnemonic": "cmp",
+      "op_str_fragment": "byte ptr [rax + 0x60], 0"
+    },
+    {
+      "va": "0x144daa1d8",
+      "mnemonic": "movsxd",
+      "op_str_fragment": "rax, r13d"
+    },
+    {
+      "va": "0x144daa203",
+      "mnemonic": "mov",
+      "op_str_fragment": "dword ptr [rsi + 0x1b0], r13d"
+    },
+    {
+      "va": "0x144daa20e",
+      "mnemonic": "cmp",
+      "op_str_fragment": "r13d, 5"
+    },
+    {
+      "va": "0x144daa219",
+      "mnemonic": "setge",
+      "op_str_fragment": "al"
+    },
+    {
+      "va": "0x144daa227",
+      "mnemonic": "mov",
+      "op_str_fragment": "rcx, rax"
+    },
+    {
+      "va": "0x144daa22a",
+      "mnemonic": "call",
+      "op_str_fragment": "0x144d9c800"
+    },
+    {
+      "va": "0x144daa302",
+      "mnemonic": "call",
+      "op_str_fragment": "0x144d9c820"
+    },
+    {
+      "va": "0x144daa31a",
+      "mnemonic": "mov",
+      "op_str_fragment": "eax, 3"
+    },
+    {
+      "va": "0x144daa321",
+      "mnemonic": "cmovl",
+      "op_str_fragment": "eax, ecx"
+    },
+    {
+      "va": "0x144daa32d",
+      "mnemonic": "cmovg",
+      "op_str_fragment": "r14d, eax"
+    },
+    {
+      "va": "0x144daa331",
+      "mnemonic": "mov",
+      "op_str_fragment": "dword ptr [rsi + 0x198], r14d"
+    },
+    {
+      "va": "0x144daa345",
+      "mnemonic": "lea",
+      "op_str_fragment": "rcx, [rsi + 0xf0]"
+    },
+    {
+      "va": "0x144daa37a",
+      "mnemonic": "call",
+      "op_str_fragment": "0x142302eb0"
+    },
+    {
+      "va": "0x144daa389",
+      "mnemonic": "mov",
+      "op_str_fragment": "eax, dword ptr [rsi + 0x12c]"
+    },
+    {
+      "va": "0x144daa3a2",
+      "mnemonic": "mov",
+      "op_str_fragment": "byte ptr [rsi + 0x120], 1"
+    },
+    {
+      "va": "0x144daa3ff",
+      "mnemonic": "call",
+      "op_str_fragment": "0x144df4960"
+    },
+    {
+      "va": "0x144daa41f",
+      "mnemonic": "call",
+      "op_str_fragment": "0x142302eb0"
+    },
+    {
+      "va": "0x144daa428",
+      "mnemonic": "mov",
+      "op_str_fragment": "byte ptr [rsi + 0x121], 0"
+    },
+    {
+      "va": "0x144daa466",
+      "mnemonic": "xor",
+      "op_str_fragment": "al, al"
+    },
+    {
+      "va": "0x144daa4ac",
+      "mnemonic": "mov",
+      "op_str_fragment": "al, 1"
+    },
+    {
+      "va": "0x144da9914",
+      "mnemonic": "test",
+      "op_str_fragment": "rcx, rcx"
+    },
+    {
+      "va": "0x144da9938",
+      "mnemonic": "movsxd",
+      "op_str_fragment": "rsi, edx"
+    },
+    {
+      "va": "0x144da993d",
+      "mnemonic": "jne",
+      "op_str_fragment": "0x144da9966"
+    },
+    {
+      "va": "0x144da9966",
+      "mnemonic": "cmp",
+      "op_str_fragment": "byte ptr [rcx + 0x54], 0"
+    },
+    {
+      "va": "0x144da9990",
+      "mnemonic": "mov",
+      "op_str_fragment": "rcx, qword ptr [rbx]"
+    },
+    {
+      "va": "0x144da9998",
+      "mnemonic": "mov",
+      "op_str_fragment": "rax, rbp"
+    },
+    {
+      "va": "0x144da99ac",
+      "mnemonic": "mov",
+      "op_str_fragment": "edx, edi"
+    },
+    {
+      "va": "0x144da99b3",
+      "mnemonic": "cmp",
+      "op_str_fragment": "eax, edi"
+    },
+    {
+      "va": "0x144da99b7",
+      "mnemonic": "movsxd",
+      "op_str_fragment": "rsi, eax"
+    },
+    {
+      "va": "0x144da99ec",
+      "mnemonic": "call",
+      "op_str_fragment": "0x144cf5720"
+    },
+    {
+      "va": "0x144da99f1",
+      "mnemonic": "movsxd",
+      "op_str_fragment": "rsi, eax"
+    },
+    {
+      "va": "0x144da99fd",
+      "mnemonic": "xor",
+      "op_str_fragment": "eax, eax"
+    },
+    {
+      "va": "0x144da9a02",
+      "mnemonic": "cmovs",
+      "op_str_fragment": "rsi, rax"
+    },
+    {
+      "va": "0x144da9a06",
+      "mnemonic": "mov",
+      "op_str_fragment": "r14, qword ptr [rsp + 0x28]"
+    },
+    {
+      "va": "0x144da9a0b",
+      "mnemonic": "cmp",
+      "op_str_fragment": "rsi, rbp"
+    },
+    {
+      "va": "0x144da9a13",
+      "mnemonic": "cmovl",
+      "op_str_fragment": "rbp, rsi"
+    },
+    {
+      "va": "0x144da9a1c",
+      "mnemonic": "cmp",
+      "op_str_fragment": "rbp, -0x63"
+    },
+    {
+      "va": "0x144da9a20",
+      "mnemonic": "cmovg",
+      "op_str_fragment": "r15d, ebp"
+    },
+    {
+      "va": "0x144dabbe0",
+      "mnemonic": "mov",
+      "op_str_fragment": "eax, dword ptr [rcx + 0x70]"
+    },
+    {
+      "va": "0x144dabbe3",
+      "mnemonic": "add",
+      "op_str_fragment": "eax, edx"
+    },
+    {
+      "va": "0x144dabbf0",
+      "mnemonic": "movd",
+      "op_str_fragment": "xmm1, edx"
+    },
+    {
+      "va": "0x144dabbfe",
+      "mnemonic": "cvttss2si",
+      "op_str_fragment": "eax, xmm1"
+    },
+    {
+      "va": "0x144dabc02",
+      "mnemonic": "mov",
+      "op_str_fragment": "dword ptr [rcx + 0x70], eax"
+    },
+    {
+      "va": "0x144dabc05",
+      "mnemonic": "xor",
+      "op_str_fragment": "eax, eax"
+    },
+    {
+      "va": "0x144dabc07",
+      "mnemonic": "ret",
+      "op_str_fragment": ""
+    },
+    {
+      "va": "0x144dabe19",
+      "mnemonic": "test",
+      "op_str_fragment": "edx, edx"
+    },
+    {
+      "va": "0x144dabe1d",
+      "mnemonic": "xor",
+      "op_str_fragment": "eax, eax"
+    },
+    {
+      "va": "0x144dabe78",
+      "mnemonic": "mov",
+      "op_str_fragment": "eax, dword ptr [r10 + 0x124]"
+    },
+    {
+      "va": "0x144dabe81",
+      "mnemonic": "jle",
+      "op_str_fragment": "0x144dabe9c"
+    },
+    {
+      "va": "0x144dabe85",
+      "mnemonic": "cmovg",
+      "op_str_fragment": "r9d, eax"
+    },
+    {
+      "va": "0x144dabe90",
+      "mnemonic": "neg",
+      "op_str_fragment": "r9d"
+    },
+    {
+      "va": "0x144dabe9c",
+      "mnemonic": "mov",
+      "op_str_fragment": "ecx, 0x63"
+    },
+    {
+      "va": "0x144dabea4",
+      "mnemonic": "neg",
+      "op_str_fragment": "rax"
+    },
+    {
+      "va": "0x144dabebc",
+      "mnemonic": "mov",
+      "op_str_fragment": "eax, r9d"
+    },
+    {
+      "va": "0x144dabec5",
+      "mnemonic": "mov",
+      "op_str_fragment": "eax, ebx"
+    },
+    {
+      "va": "0x144dd68ee",
+      "mnemonic": "movsxd",
+      "op_str_fragment": "r12, dword ptr [rdi + 0x124]"
+    },
+    {
+      "va": "0x144dd68fb",
+      "mnemonic": "movsxd",
+      "op_str_fragment": "rdi, dword ptr [rdi + 0x12c]"
+    },
+    {
+      "va": "0x144dd690b",
+      "mnemonic": "call",
+      "op_str_fragment": "qword ptr [rax + 0x170]"
+    },
+    {
+      "va": "0x144dd69a1",
+      "mnemonic": "mov",
+      "op_str_fragment": "eax, dword ptr [rax + 0xec]"
+    },
+    {
+      "va": "0x144dd69a7",
+      "mnemonic": "mov",
+      "op_str_fragment": "ecx, 1"
+    },
+    {
+      "va": "0x144dd69bd",
+      "mnemonic": "movsxd",
+      "op_str_fragment": "rcx, eax"
+    },
+    {
+      "va": "0x144dd69c3",
+      "mnemonic": "cmp",
+      "op_str_fragment": "rbp, rcx"
+    },
+    {
+      "va": "0x144dd69c8",
+      "mnemonic": "cmp",
+      "op_str_fragment": "rbp, rdi"
+    },
+    {
+      "va": "0x144dd69cd",
+      "mnemonic": "sub",
+      "op_str_fragment": "edi, dword ptr [rsi + 0x78]"
+    },
+    {
+      "va": "0x144dd69d0",
+      "mnemonic": "cmovs",
+      "op_str_fragment": "edi, r13d"
+    },
+    {
+      "va": "0x144dd69d4",
+      "mnemonic": "sub",
+      "op_str_fragment": "edi, r12d"
+    },
+    {
+      "va": "0x144dd69d7",
+      "mnemonic": "mov",
+      "op_str_fragment": "eax, edi"
+    },
+    {
+      "va": "0x144dab950",
+      "mnemonic": "push",
+      "op_str_fragment": "rbx"
+    },
+    {
+      "va": "0x144dab970",
+      "mnemonic": "mov",
+      "op_str_fragment": "byte ptr [rbx + 0x60], 1"
+    },
+    {
+      "va": "0x144dabdd0",
+      "mnemonic": "push",
+      "op_str_fragment": "rbx"
+    },
+    {
+      "va": "0x144dd6840",
+      "mnemonic": "push",
+      "op_str_fragment": "rbx"
+    },
+    {
+      "va": "0x144dd6860",
+      "mnemonic": "mov",
+      "op_str_fragment": "dword ptr [rbx + 0x78], 6"
+    },
+    {
+      "va": "0x144cefe00",
+      "mnemonic": "push",
+      "op_str_fragment": "rbx"
+    },
+    {
+      "va": "0x144cefe19",
+      "mnemonic": "lea",
+      "op_str_fragment": "rax, [rip + 0x2bd2c00]"
+    },
+    {
+      "va": "0x144cefe30",
+      "mnemonic": "push",
+      "op_str_fragment": "rbx"
+    },
+    {
+      "va": "0x144cefe49",
+      "mnemonic": "lea",
+      "op_str_fragment": "rax, [rip + 0x2bd2e98]"
+    },
+    {
+      "va": "0x144dab010",
+      "mnemonic": "push",
+      "op_str_fragment": "rbx"
+    },
+    {
+      "va": "0x144dab027",
+      "mnemonic": "test",
+      "op_str_fragment": "edx, edx"
+    },
+    {
+      "va": "0x144dab032",
+      "mnemonic": "test",
+      "op_str_fragment": "r8b, r8b"
+    },
+    {
+      "va": "0x144dab037",
+      "mnemonic": "mov",
+      "op_str_fragment": "dword ptr [rcx + 0x128], eax"
+    },
+    {
+      "va": "0x144dab055",
+      "mnemonic": "divss",
+      "op_str_fragment": "xmm1, xmm0"
+    },
+    {
+      "va": "0x144dab059",
+      "mnemonic": "minss",
+      "op_str_fragment": "xmm1, dword ptr [rip + 0x1b7b2d7]"
+    },
+    {
+      "va": "0x144dab061",
+      "mnemonic": "comiss",
+      "op_str_fragment": "xmm1, dword ptr [rip + 0x1c67964]"
+    },
+    {
+      "va": "0x144dab072",
+      "mnemonic": "mov",
+      "op_str_fragment": "byte ptr [rbx + 0x1a0], 2"
+    },
+    {
+      "va": "0x144dab084",
+      "mnemonic": "mov",
+      "op_str_fragment": "byte ptr [rbx + 0x1a0], 1"
+    },
+    {
+      "va": "0x144dab098",
+      "mnemonic": "mov",
+      "op_str_fragment": "byte ptr [rbx + 0x1a0], 0"
+    },
+    {
+      "va": "0x144dab0ab",
+      "mnemonic": "lea",
+      "op_str_fragment": "rcx, [rbx + 0xd0]"
+    },
+    {
+      "va": "0x144dab0bc",
+      "mnemonic": "call",
+      "op_str_fragment": "0x142302eb0"
+    },
+    {
+      "va": "0x144da970f",
+      "mnemonic": "test",
+      "op_str_fragment": "edx, edx"
+    },
+    {
+      "va": "0x144da9713",
+      "mnemonic": "add",
+      "op_str_fragment": "dword ptr [rcx + 0x19c], edx"
+    },
+    {
+      "va": "0x144da9728",
+      "mnemonic": "mov",
+      "op_str_fragment": "edx, dword ptr [rbx + 0x124]"
+    },
+    {
+      "va": "0x144da9731",
+      "mnemonic": "add",
+      "op_str_fragment": "edx, edi"
+    },
+    {
+      "va": "0x144da9740",
+      "mnemonic": "jmp",
+      "op_str_fragment": "0x144dab010"
+    },
+    {
+      "va": "0x144dab9e3",
+      "mnemonic": "movzx",
+      "op_str_fragment": "eax, byte ptr [r15 + 0x120]"
+    },
+    {
+      "va": "0x144dab9fd",
+      "mnemonic": "mov",
+      "op_str_fragment": "rdi, qword ptr [r15 + 0x1a8]"
+    },
+    {
+      "va": "0x144daba08",
+      "mnemonic": "mov",
+      "op_str_fragment": "eax, dword ptr [r15 + 0x124]"
+    },
+    {
+      "va": "0x144dabaf3",
+      "mnemonic": "mov",
+      "op_str_fragment": "r13d, eax"
+    },
+    {
+      "va": "0x144dabb10",
+      "mnemonic": "call",
+      "op_str_fragment": "0x144cf5720"
+    },
+    {
+      "va": "0x144dabb21",
+      "mnemonic": "call",
+      "op_str_fragment": "0x144da9700"
+    },
+    {
+      "va": "0x144dabb2d",
+      "mnemonic": "cmp",
+      "op_str_fragment": "dword ptr [r15 + 0x124], ecx"
+    },
+    {
+      "va": "0x144dabb66",
+      "mnemonic": "test",
+      "op_str_fragment": "r13d, r13d"
+    },
+    {
+      "va": "0x144dabb6b",
+      "mnemonic": "test",
+      "op_str_fragment": "rsi, rsi"
+    },
+    {
+      "va": "0x144dabb71",
+      "mnemonic": "add",
+      "op_str_fragment": "ebp, ecx"
+    },
+    {
+      "va": "0x144dabb77",
+      "mnemonic": "jge",
+      "op_str_fragment": "0x144dabb7d"
+    },
+    {
+      "va": "0x144dabb7f",
+      "mnemonic": "cmp",
+      "op_str_fragment": "byte ptr [rsp + 0x70], 0"
+    },
+    {
+      "va": "0x144dabb84",
+      "mnemonic": "jne",
+      "op_str_fragment": "0x144dabba7"
+    },
+    {
+      "va": "0x144dabba2",
+      "mnemonic": "call",
+      "op_str_fragment": "0x144df2b70"
+    },
+    {
+      "va": "0x144dabbaa",
+      "mnemonic": "call",
+      "op_str_fragment": "0x144da9860"
+    },
+    {
+      "va": "0x144dabbb4",
+      "mnemonic": "mov",
+      "op_str_fragment": "eax, ebx"
+    },
+    {
+      "va": "0x144dabbc5",
+      "mnemonic": "xor",
+      "op_str_fragment": "eax, eax"
+    },
+    {
+      "va": "0x144da9dea",
+      "mnemonic": "test",
+      "op_str_fragment": "r13b, r13b"
+    },
+    {
+      "va": "0x144da9fbb",
+      "mnemonic": "mov",
+      "op_str_fragment": "rbx, qword ptr [r15]"
+    },
+    {
+      "va": "0x144dab130",
+      "mnemonic": "mov",
+      "op_str_fragment": "qword ptr [rsp + 0x20], rbp"
+    },
+    {
+      "va": "0x144dab1d0",
+      "mnemonic": "cmp",
+      "op_str_fragment": "r8, rdi"
+    },
+    {
+      "va": "0x144dab1e5",
+      "mnemonic": "call",
+      "op_str_fragment": "0x144d9c910"
+    },
+    {
+      "va": "0x144dab207",
+      "mnemonic": "call",
+      "op_str_fragment": "0x144daa770"
+    },
+    {
+      "va": "0x144dab2e8",
+      "mnemonic": "call",
+      "op_str_fragment": "0x144da93b0"
+    }
+  ],
+  "model_vectors": [
+    {
+      "id": "MV01",
+      "unit": "U04",
+      "description": "MultiplyAlco 0.5 positive truncation: 1->0,3->1,5->2,9->4",
+      "expected": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "actual": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "ok": true
+    },
+    {
+      "id": "MV02",
+      "unit": "U04",
+      "description": "MultiplyAlco zero/negative returned unchanged",
+      "expected": [
+        0,
+        -1,
+        -3,
+        -99
+      ],
+      "actual": [
+        0,
+        -1,
+        -3,
+        -99
+      ],
+      "ok": true
+    },
+    {
+      "id": "MV03",
+      "unit": "U05",
+      "description": "AddAlcohol native apply = alcohol + value",
+      "expected": [
+        11,
+        104,
+        -2
+      ],
+      "actual": [
+        11,
+        104,
+        -2
+      ],
+      "ok": true
+    },
+    {
+      "id": "MV04",
+      "unit": "U05",
+      "description": "GiveDeltaAlcohol apply stores max(alcohol,0) at +0x70 and returns 0",
+      "expected": [
+        [
+          0,
+          0
+        ],
+        0
+      ],
+      "actual": [
+        [
+          0,
+          0
+        ],
+        0
+      ],
+      "ok": true
+    },
+    {
+      "id": "MV05",
+      "unit": "U05",
+      "description": "GiveDeltaAlcohol payload overwritten each transform call",
+      "expected": [
+        0,
+        7,
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        7,
+        0,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "id": "MV06",
+      "unit": "U05",
+      "description": "InvertAlcohol positive: charge cur, delta>cur -> -min(delta,cur)",
+      "expected": [
+        -3,
+        -5,
+        0,
+        0
+      ],
+      "actual": [
+        -3,
+        -5,
+        0,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "id": "MV07",
+      "unit": "U05",
+      "description": "InvertAlcohol negative delta -> clamp(-delta,-99,99)",
+      "expected": [
+        1,
+        50,
+        99
+      ],
+      "actual": [
+        1,
+        50,
+        99
+      ],
+      "ok": true
+    },
+    {
+      "id": "MV08",
+      "unit": "U05",
+      "description": "InvertAlcohol 0 -> 0; missing weak status returns delta unchanged",
+      "expected": [
+        0,
+        37,
+        -37
+      ],
+      "actual": [
+        0,
+        37,
+        -37
+      ],
+      "ok": true
+    },
+    {
+      "id": "MV09",
+      "unit": "U05",
+      "description": "OverkillOnly requires max <= start+cur < max+bonus; return max(max-6,0)-cur (may be negative)",
+      "expected": [
+        -1,
+        -1,
+        0,
+        4,
+        0
+      ],
+      "actual": [
+        -1,
+        -1,
+        0,
+        4,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "id": "MV10",
+      "unit": "U05",
+      "description": "OverkillOnly max-6 clamped >=0 before subtracting current (unclamped); missing status -> 0",
+      "expected": [
+        -3,
+        -4,
+        0
+      ],
+      "actual": [
+        -3,
+        -4,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "id": "MV11",
+      "unit": "U05",
+      "description": "0x144da9910 null drink -> 0; empty F -> clamp(delta,-99,99)",
+      "expected": [
+        0,
+        99,
+        -99
+      ],
+      "actual": [
+        0,
+        99,
+        -99
+      ],
+      "ok": true
+    },
+    {
+      "id": "MV12",
+      "unit": "U05",
+      "description": "0x144da9910 +0x54==0 overwrites and floors final at 0",
+      "expected": [
+        17,
+        4,
+        0
+      ],
+      "actual": [
+        17,
+        4,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "id": "MV13",
+      "unit": "U05",
+      "description": "0x144da9910 +0x54!=0 max-only: negative/non-improving results ignored",
+      "expected": [
+        17,
+        -2,
+        5
+      ],
+      "actual": [
+        17,
+        -2,
+        5
+      ],
+      "ok": true
+    },
+    {
+      "id": "MV14",
+      "unit": "U05",
+      "description": "0x144da9910 clamps argument per effect and return to [-99,99]",
+      "expected": [
+        99,
+        99,
+        -96
+      ],
+      "actual": [
+        99,
+        99,
+        -96
+      ],
+      "ok": true
+    },
+    {
+      "id": "MV15",
+      "unit": "U05",
+      "description": "Preview per-drink deltas use f32 mult trunc+clamp and skip null; no drink writes",
+      "expected": [
+        [
+          30,
+          null,
+          4
+        ],
+        null,
+        null,
+        null
+      ],
+      "actual": [
+        [
+          30,
+          null,
+          4
+        ],
+        null,
+        null,
+        null
+      ],
+      "ok": true
+    },
+    {
+      "id": "MV16",
+      "unit": "U05",
+      "description": "Preview applies AddAlcohol per drink then non-Add global effects on running sum",
+      "expected": 19,
+      "actual": 19,
+      "ok": true
+    },
+    {
+      "id": "MV17",
+      "unit": "U05",
+      "description": "Preview flag=1 removes all OverkillOnly from L; GiveDelta zeroes running and fills out_total",
+      "expected": [
+        0,
+        11,
+        [
+          "MultiplyAlco",
+          "AddAlcohol",
+          "GiveDeltaAlcohol"
+        ]
+      ],
+      "actual": [
+        0,
+        11,
+        [
+          "MultiplyAlco",
+          "AddAlcohol",
+          "GiveDeltaAlcohol"
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "id": "MV18",
+      "unit": "U04",
+      "description": "Preview flag=0 keeps OverkillOnly and moves first OverkillOnly to end of L",
+      "expected": [
+        [
+          "AddAlcohol",
+          "OverkillOnly"
+        ],
+        0
+      ],
+      "actual": [
+        [
+          "AddAlcohol",
+          "OverkillOnly"
+        ],
+        0
+      ],
+      "ok": true
+    },
+    {
+      "id": "MV19",
+      "unit": "U05",
+      "description": "Preview owner IsA BCS_Drinker && gate 0x144d9c800 true -> return 0 (still computes out_total)",
+      "expected": [
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "id": "MV20",
+      "unit": "U05",
+      "description": "per_drink_delta f32 truncation and clamp boundaries",
+      "expected": [
+        2,
+        -1,
+        99,
+        10
+      ],
+      "actual": [
+        2,
+        -1,
+        99,
+        10
+      ],
+      "ok": true
+    },
+    {
+      "id": "MV21",
+      "unit": "U05",
+      "description": "Core writes FinalAlcohol(+0x50), ResultAlcohol(+0x58), sums running; AddAlcohol excluded from global loop",
+      "expected": [
+        [
+          12,
+          15
+        ],
+        12,
+        14,
+        15,
+        17,
+        31,
+        51
+      ],
+      "actual": [
+        [
+          12,
+          15
+        ],
+        12,
+        14,
+        15,
+        17,
+        31,
+        51
+      ],
+      "ok": true
+    },
+    {
+      "id": "MV22",
+      "unit": "U06",
+      "description": "Core TP reads drink+0x5c in pass 1 and clamps TotalTP(+0x198) to 0..3",
+      "expected": 3,
+      "actual": 3,
+      "ok": true
+    },
+    {
+      "id": "MV23",
+      "unit": "U06",
+      "description": "Core percent/state/previous/last_power/consumed updates",
+      "expected": [
+        20,
+        true,
+        1,
+        true,
+        31
+      ],
+      "actual": [
+        20,
+        true,
+        1,
+        true,
+        31
+      ],
+      "ok": true
+    },
+    {
+      "id": "MV24",
+      "unit": "U06",
+      "description": "Core broadcasts OnUpdatedAlcohol, OnUpdatedTotalTP, OnDrinked, OnUpdatedAlcoholByDrink",
+      "expected": [
+        "OnUpdatedAlcohol",
+        "StatTags",
+        "OnUpdatedTotalTP",
+        "OnDrinked",
+        "OnUpdatedAlcoholByDrink"
+      ],
+      "actual": [
+        "OnUpdatedAlcohol",
+        "StatTags",
+        "OnUpdatedTotalTP",
+        "OnDrinked",
+        "OnUpdatedAlcoholByDrink"
+      ],
+      "ok": true
+    },
+    {
+      "id": "MV25",
+      "unit": "U05",
+      "description": "Core flag=0 aliases status.DrinkResultEffects: Add+50 applied per drink (10+50=60) -> current 120 >= max -> bust",
+      "expected": [
+        60,
+        120,
+        [
+          {
+            "kind": "AddAlcohol",
+            "value": 50
+          }
+        ],
+        false,
+        true
+      ],
+      "actual": [
+        60,
+        120,
+        [
+          {
+            "kind": "AddAlcohol",
+            "value": 50
+          }
+        ],
+        false,
+        true
+      ],
+      "ok": true
+    },
+    {
+      "id": "MV26",
+      "unit": "U06",
+      "description": "Core flag=0 and current>=max -> bBusted=1, OnBusted, returns 0",
+      "expected": [
+        false,
+        true,
+        {
+          "event": "OnBusted",
+          "source": "core"
+        },
+        false
+      ],
+      "actual": [
+        false,
+        true,
+        {
+          "event": "OnBusted",
+          "source": "core"
+        },
+        false
+      ],
+      "ok": true
+    },
+    {
+      "id": "MV27",
+      "unit": "U06",
+      "description": "Core flag!=0 skips bust even when current>=max; returns 1",
+      "expected": [
+        true,
+        155,
+        false
+      ],
+      "actual": [
+        true,
+        155,
+        false
+      ],
+      "ok": true
+    },
+    {
+      "id": "MV28",
+      "unit": "U04",
+      "description": "Core flag!=0 removes OverkillOnly from L copy (inline 0x144da90a0): only MultiplyAlco runs -> 20*0.5=10",
+      "expected": [
+        10,
+        10
+      ],
+      "actual": [
+        10,
+        10
+      ],
+      "ok": true
+    },
+    {
+      "id": "MV29",
+      "unit": "U04",
+      "description": "Core flag!=0 filters OverkillOnly only from L copy; actual status effect order untouched; Add+0 per-drink -> 20",
+      "expected": [
+        20,
+        20,
+        [
+          "OverkillOnly",
+          "AddAlcohol"
+        ]
+      ],
+      "actual": [
+        20,
+        20,
+        [
+          "OverkillOnly",
+          "AddAlcohol"
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "id": "MV30",
+      "unit": "U05",
+      "description": "Core post-apply GiveDeltaAlcohol invokes 0x144dab980 and effect (bDoOnce=1) is removed by cleanup",
+      "expected": [
+        0,
+        20,
+        [],
+        2
+      ],
+      "actual": [
+        0,
+        20,
+        [],
+        2
+      ],
+      "ok": true
+    },
+    {
+      "id": "MV31",
+      "unit": "U05",
+      "description": "Core cleanup keeps !bDoOnce && (owner null || owner.a3==0 || owner.a4>0), stable order",
+      "expected": [
+        7,
+        9
+      ],
+      "actual": [
+        7,
+        9
+      ],
+      "ok": true
+    },
+    {
+      "id": "MV32",
+      "unit": "U05",
+      "description": "AddAlcohol PostApply decrements owner+0xa4 so effect is cleaned up when it hits <=0",
+      "expected": [
+        [],
+        15
+      ],
+      "actual": [
+        [],
+        15
+      ],
+      "ok": true
+    },
+    {
+      "id": "MV33",
+      "unit": "U05",
+      "description": "Core hard clamp delta at 99 and zero floor on new current",
+      "expected": [
+        [
+          99
+        ],
+        109,
+        true
+      ],
+      "actual": [
+        [
+          99
+        ],
+        109,
+        true
+      ],
+      "ok": true
+    },
+    {
+      "id": "MV34",
+      "unit": "U05",
+      "description": "Core per-drink negative result floored to 0 after effect loop",
+      "expected": [
+        [
+          0
+        ],
+        0,
+        10
+      ],
+      "actual": [
+        [
+          0
+        ],
+        0,
+        10
+      ],
+      "ok": true
+    },
+    {
+      "id": "MV35",
+      "unit": "U06",
+      "description": "Core TP: old=3 + tp=1 raw differs -> clamps to 3 and still broadcasts",
+      "expected": [
+        3,
+        1
+      ],
+      "actual": [
+        3,
+        1
+      ],
+      "ok": true
+    },
+    {
+      "id": "MV36",
+      "unit": "U06",
+      "description": "Core TP: tp_total=0 -> raw == old -> no TotalTP broadcast",
+      "expected": [
+        2,
+        0
+      ],
+      "actual": [
+        2,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "id": "MV37",
+      "unit": "U05",
+      "description": "Core alcohol gate 0x144d9c800 true skips AlcoholCurrent/consumed/OnUpdatedAlcohol, still OnDrinked",
+      "expected": [
+        10,
+        0,
+        0,
+        1
+      ],
+      "actual": [
+        10,
+        0,
+        0,
+        1
+      ],
+      "ok": true
+    },
+    {
+      "id": "MV38",
+      "unit": "U06",
+      "description": "Core TP gate 0x144d9c820 true skips TotalTP update/broadcast",
+      "expected": [
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "id": "MV39",
+      "unit": "U06",
+      "description": "Core flag=0 bust (5+99>=100) with Owner player triggers PlayerBustWorldNotify",
+      "expected": [
+        false,
+        true,
+        [
+          "OnBusted",
+          "PlayerBustWorldNotify"
+        ]
+      ],
+      "actual": [
+        false,
+        true,
+        [
+          "OnBusted",
+          "PlayerBustWorldNotify"
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "id": "MV40",
+      "unit": "U05",
+      "description": "0x144dab980: Invert then Overkill then apply; returns post-transform delta",
+      "expected": [
+        0,
+        80,
+        false
+      ],
+      "actual": [
+        0,
+        80,
+        false
+      ],
+      "ok": true
+    },
+    {
+      "id": "MV41",
+      "unit": "U05",
+      "description": "0x144dab980 with Invert only: pos delta becomes negative capped by current",
+      "expected": [
+        -10,
+        70,
+        0
+      ],
+      "actual": [
+        -10,
+        70,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "id": "MV42",
+      "unit": "U05",
+      "description": "0x144dab980 Overkill transforms delta to 34; new current 94 <100 no bust",
+      "expected": [
+        34,
+        94,
+        false,
+        34
+      ],
+      "actual": [
+        34,
+        94,
+        false,
+        34
+      ],
+      "ok": true
+    },
+    {
+      "id": "MV43",
+      "unit": "U05",
+      "description": "0x144dab980 without Overkill: new>=max -> wouldBust calls 0x144df2b70 then always Bust",
+      "expected": [
+        15,
+        105,
+        true,
+        [
+          "Call_0x144df2b70",
+          "OnBusted"
+        ]
+      ],
+      "actual": [
+        15,
+        105,
+        true,
+        [
+          "Call_0x144df2b70",
+          "OnBusted"
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "id": "MV44",
+      "unit": "U05",
+      "description": "0x144dab980 old bBusted=1 skips 0x144df2b70 but still calls Bust",
+      "expected": [
+        [],
+        true
+      ],
+      "actual": [
+        [],
+        true
+      ],
+      "ok": true
+    },
+    {
+      "id": "MV45",
+      "unit": "U05",
+      "description": "0x144dab980 wouldBust boundary oldAlcohol < max (99<100 true)",
+      "expected": [
+        {
+          "event": "Call_0x144df2b70",
+          "actor_present": true
+        }
+      ],
+      "actual": [
+        {
+          "event": "Call_0x144df2b70",
+          "actor_present": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "id": "MV46",
+      "unit": "U05",
+      "description": "0x144dab980 wouldBust false when oldAlcohol == max (100<100 false) but Bust still runs",
+      "expected": [
+        [],
+        true
+      ],
+      "actual": [
+        [],
+        true
+      ],
+      "ok": true
+    },
+    {
+      "id": "MV47",
+      "unit": "U05",
+      "description": "0x144dab980 large delta bust + total consumed increments by delta; return delta",
+      "expected": [
+        100,
+        150,
+        100,
+        true
+      ],
+      "actual": [
+        100,
+        150,
+        100,
+        true
+      ],
+      "ok": true
+    },
+    {
+      "id": "MV48",
+      "unit": "U05",
+      "description": "0x144dab980 Overkill returns 0 above bonus window (start+cur >= max+bonus)",
+      "expected": [
+        0,
+        50,
+        false
+      ],
+      "actual": [
+        0,
+        50,
+        false
+      ],
+      "ok": true
+    },
+    {
+      "id": "MV49",
+      "unit": "U06",
+      "description": "0x144dab010 flag=1: previous=old current, current=max(new,0), floor 0",
+      "expected": [
+        10,
+        25,
+        true,
+        1
+      ],
+      "actual": [
+        10,
+        25,
+        true,
+        1
+      ],
+      "ok": true
+    },
+    {
+      "id": "MV50",
+      "unit": "U06",
+      "description": "0x144dab010 flag=0: previous also overwritten with clamped new value",
+      "expected": [
+        0,
+        0,
+        0.0,
+        0
+      ],
+      "actual": [
+        0,
+        0,
+        0.0,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "id": "MV51",
+      "unit": "U06",
+      "description": "state thresholds strict >0.6f -> 2, >0.2f -> 1, else 0; percent capped at 1.0f",
+      "expected": [
+        0,
+        0,
+        1,
+        1,
+        2,
+        2
+      ],
+      "actual": [
+        0,
+        0,
+        1,
+        1,
+        2,
+        2
+      ],
+      "ok": true
+    },
+    {
+      "id": "MV52",
+      "unit": "U06",
+      "description": "percent_for max<=0 -> 0; cur>max capped 1.0f",
+      "expected": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "actual": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "ok": true
+    },
+    {
+      "id": "MV53",
+      "unit": "U06",
+      "description": "0x144da9700: total consumed += only positive delta; tail SetCurrentAlcohol(cur+delta, prev=current)",
+      "expected": [
+        15,
+        20,
+        25
+      ],
+      "actual": [
+        15,
+        20,
+        25
+      ],
+      "ok": true
+    },
+    {
+      "id": "MV54",
+      "unit": "U04",
+      "description": "0x144dd6a00 moves only the FIRST OverkillOnly to the end",
+      "expected": [
+        "Base",
+        "AddAlcohol",
+        "OverkillOnly:2",
+        "OverkillOnly:1"
+      ],
+      "actual": [
+        "Base",
+        "AddAlcohol",
+        "OverkillOnly:2",
+        "OverkillOnly:1"
+      ],
+      "ok": true
+    },
+    {
+      "id": "MV55",
+      "unit": "U04",
+      "description": "0x144da90a0 removes ALL OverkillOnly preserving order of the rest",
+      "expected": [
+        "Base",
+        "AddAlcohol"
+      ],
+      "actual": [
+        "Base",
+        "AddAlcohol"
+      ],
+      "ok": true
+    },
+    {
+      "id": "MV56",
+      "unit": "U05",
+      "description": "cleanup predicate exact truth table",
+      "expected": [
+        true,
+        false,
+        true,
+        false,
+        true,
+        true
+      ],
+      "actual": [
+        true,
+        false,
+        true,
+        false,
+        true,
+        true
+      ],
+      "ok": true
+    },
+    {
+      "id": "MV57",
+      "unit": "U05",
+      "description": "unknown BP effect kind raises instead of inventing a transform",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    }
+  ],
+  "field_offsets": {
+    "BCS_DrinkResultEffect": {
+      "bDoOnce": "0x60",
+      "OwnerSkillItem": "0x68"
+    },
+    "BCS_DrinkResultEffect_AddAlcohol": {
+      "Value": "0x70"
+    },
+    "BCS_DrinkResultEffect_GiveDeltaAlcohol": {
+      "DeltaAlcohol": "0x70"
+    },
+    "BCS_DrinkResultEffect_InvertAlcohol": {
+      "DrinkerStatus_weak": "0x70"
+    },
+    "BCS_DrinkResultEffect_OverkillOnly": {
+      "DrinkerStatus_weak": "0x70",
+      "Value": "0x78"
+    },
+    "BCS_DrinkDataAsset": {
+      "Alcohol": "0x4c",
+      "FinalAlcohol": "0x50",
+      "bIgnorePerGlassAlcoholEffects": "0x54",
+      "ResultAlcohol": "0x58",
+      "TP": "0x5c",
+      "bAlcoholFollowsBartender": "0x60"
+    },
+    "BCS_DrinkerStatusComponent": {
+      "OwnerPrivate": "0xa8",
+      "WorldPrivate": "0xb0",
+      "OnBusted": "0xc0",
+      "OnUpdatedAlcohol": "0xd0",
+      "OnUpdatedTotalTP": "0xf0",
+      "OnDrinked": "0x100",
+      "OnUpdatedAlcoholByDrink": "0x110",
+      "bBusted": "0x120",
+      "bFamDefeatSealedOnCheer": "0x121",
+      "AlcoholCurrent": "0x124",
+      "AlcoholPrevious": "0x128",
+      "AlcoholMax": "0x12c",
+      "AlcoholCurrentPercent": "0x130",
+      "DrinkHistory": "0x138",
+      "TotalTP": "0x198",
+      "TotalAlcoholConsumed": "0x19c",
+      "AlcoholState": "0x1a0",
+      "LastDrinkAlcoholPower": "0x1a1",
+      "DrinkResultEffects": "0x1a8/count 0x1b0",
+      "OwnerDrinker_weak": "0x1c8"
+    }
+  },
+  "unresolved": [
+    "0x144d9c800 / 0x144d9c820 owner-drinker gate semantics (FName globals 0x148b00888 / 0x148b00890)",
+    "0x144da8ea0 extras pre-filter producer: what populates world+0x228 -> +0x300/+0x308 owner list is unresolved; filter predicate is modelled via extras_owners",
+    "0x144dab130 / 0x144da9a40 determine the core effect flag (r9b of 0x144da9b50: nonzero filters OverkillOnly from L copy and skips bust); exact relation predicate is unresolved and passed explicitly as apply_effects_flag",
+    "Fam rule 0006 / GA_FamSkillEffect_Astakila halving link to MultiplyAlco has no static link",
+    "No live runtime breakpoint performed; all findings static exe/cooked data"
+  ],
+  "summary": {
+    "signatures": 32,
+    "vtable_slots": 5,
+    "instruction_checks": 141,
+    "model_vectors": 57,
+    "model_vectors_passed": 57,
+    "static_ok": true
+  }
+}
