@@ -4,18 +4,22 @@
 //   * Data tables are generated from the extracted JSON evidence by
 //     tools/gameplay/gen_bar_rules_data.py (see bar_rules_data.inc header for
 //     per-source SHA-256 hashes).
-//   * Every ambiguous or untraced formula is isolated behind RuleHooks and/or
-//     listed in unresolved_mechanics() (U01..U24). Reference behaviour is
-//     always documented next to the code that implements it.
+//   * Proven formulas (shipping-exe disassembly / Kismet bytecode) are free
+//     functions with evidence_table() keys; their former hooks are recorded
+//     as removed in hook_registry(). Every remaining ambiguous/untraced formula
+//     is isolated behind RuleHooks and listed in unresolved_mechanics().
+//     Reference behaviour is always documented next to the code.
 //   * BarEvent::rule_id values are all keys in evidence_table(); unit tests
 //     enforce that invariant on every trace produced by the rules.
 
 #include "gameplay/bar_rules.h"
 
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
+#include <limits>
 #include <string>
 #include <utility>
 
@@ -465,6 +469,434 @@ std::uint32_t DeterministicRng::uniform(std::uint32_t bound) {
 }
 
 // ---------------------------------------------------------------------------
+// Proven original formulas (shipping exe / Kismet bytecode evidence)
+// ---------------------------------------------------------------------------
+
+bool can_drink(int current_alcohol, int alcohol_max) {
+  // 0x144cf6d30 BCS_DrinkerStatusComponent::CanDrink:
+  //   mov eax,[rcx+0x12c]; cmp [rcx+0x124],eax; setl al
+  return current_alcohol < alcohol_max;
+}
+
+bool would_bust_on_drink(int current_alcohol, int delta, int alcohol_max) {
+  // 0x144cfb360 WouldBustOnDrink -> 0x144dab4b0:
+  //   call 0x144daa870 (preview delta); edx=current+delta; cmovs edx,0;
+  //   cmp edx,max; setge al.
+  const std::int64_t sum = static_cast<std::int64_t>(current_alcohol) + delta;
+  const int clamped = sum < 0 ? 0 : static_cast<int>(sum);
+  return clamped >= alcohol_max;
+}
+
+bool is_bustable(int current_alcohol, int alcohol_max) {
+  // 0x144cf8d00 IsBustable: mov eax,[rcx+0x12c]; cmp [rcx+0x124],eax; setg al
+  return current_alcohol > alcohol_max;
+}
+
+int alcohol_overflow(int current_alcohol, int alcohol_max) {
+  // 0x144cf7770 GetAlcoholOverflow -> 0x144daa4d0:
+  //   edx=current-max; test edx,edx; cmovg eax(0),edx
+  const int diff = current_alcohol - alcohol_max;
+  return diff > 0 ? diff : 0;
+}
+
+float alcohol_percent(int current_alcohol, int alcohol_max) {
+  // 0x144cf77a0 GetAlcoholPercent -> 0x144daa4f0:
+  //   if max <= 0 return 0.0f; xmm0 = (float)current / (float)max;
+  //   minss xmm0, [0x146926338] (1.0f).
+  if (alcohol_max <= 0) {
+    return 0.0f;
+  }
+  const float ratio = static_cast<float>(current_alcohol) /
+                      static_cast<float>(alcohol_max);
+  constexpr float kOne = 1.0f; // .rdata float at 0x146926338
+  return ratio < kOne ? ratio : kOne;
+}
+
+int clamp_intoxication(int value) {
+  // 0x144dab010 SetCurrentAlcohol tail: edx = raw value; result = edx > 0 ? edx : 0.
+  return value < 0 ? 0 : value;
+}
+
+int multiply_alcohol_result(int alcohol, double multiplier) {
+  // BP_DrinkResultEffect_MultiplyAlco::GetApplyResultToAlcohol:
+  //   if (Alcohol > 0) return (int)FTrunc((double)Alcohol * Multiplier);
+  //   return Alcohol;
+  if (alcohol <= 0) {
+    return alcohol;
+  }
+  return static_cast<int>(std::trunc(static_cast<double>(alcohol) * multiplier));
+}
+
+bool random_percent_succeeds(int percent, RandomSource& rng, int* roll_out) {
+  // BP_SkillEffect_ReduceAlcoholResultRandom::ExecuteUbergraph:
+  //   RandomIntegerInRange(1, 100); GreaterEqual_IntInt(RandomPercent, roll).
+  const int roll = 1 + static_cast<int>(rng.uniform(100));
+  if (roll_out != nullptr) {
+    *roll_out = roll;
+  }
+  return percent >= roll;
+}
+
+namespace {
+
+// x86 `sar reg, 1` (arithmetic shift right) without relying on the
+// implementation-defined shift of negative signed values.
+int arithmetic_shift_right_1(int value) {
+  if (value >= 0) {
+    return value / 2;
+  }
+  return -(((-value) + 1) / 2);
+}
+
+// cvtss2si with the default MXCSR round-to-nearest-even: std::nearbyintf uses
+// the current rounding mode (FE_TONEAREST by default).
+int cvtss2si_rne(float value) {
+  return static_cast<int>(std::nearbyintf(value));
+}
+
+// Recurring exe rounding idiom: -((cvtss2si(-0.5f - x) >> 1)).
+int scale_bias_half(float x) {
+  const float biased = -0.5f - x;
+  return -arithmetic_shift_right_1(cvtss2si_rne(biased));
+}
+
+int sat_add_i32(int lhs, int rhs) {
+  const std::int64_t sum = static_cast<std::int64_t>(lhs) + static_cast<std::int64_t>(rhs);
+  if (sum > std::numeric_limits<int>::max()) {
+    return std::numeric_limits<int>::max();
+  }
+  if (sum < std::numeric_limits<int>::min()) {
+    return std::numeric_limits<int>::min();
+  }
+  return static_cast<int>(sum);
+}
+
+} // namespace
+
+// ---- U05/U06/U13: Drink core / preview / bust outcome ----
+
+int pre_drink_delta(int alcohol, std::optional<float> multiplier) {
+  // 0x144da9b50 / 0x144daa870: cvtdq2ps(int[drink+0x4c]); mulss (mult_i or
+  // 1.0f at 0x146926338); cvttss2si (truncate toward zero); clamp [-99, 99].
+  const float mult = multiplier.value_or(1.0f);
+  const float scaled = static_cast<float>(alcohol) * mult;
+  const double truncated = std::trunc(static_cast<double>(scaled));
+  if (truncated > 99.0) {
+    return 99;
+  }
+  if (truncated < -99.0) {
+    return -99;
+  }
+  return static_cast<int>(truncated);
+}
+
+bool is_busted(int busted_flag) {
+  // 0x144cf8d30 IsBusted: movzx eax, byte[rcx+0x120]; returned as bool.
+  return busted_flag != 0;
+}
+
+int hydrate_current(int current_alcohol, int delta) {
+  // 0x144dab010 / AddCurrentAlcohol 0x144da9700 / SetCurrentAlcohol
+  // 0x144cfa750: new current = max(0, current + delta), no upper clamp.
+  return clamp_intoxication(current_alcohol + delta);
+}
+
+int preview_give_delta_add(int base_total, const std::vector<int>& bonus_values) {
+  // 0x144daa870 tail: for BCS_DrinkResultEffect_GiveDeltaAlcohol (class
+  // getter 0x144ce4a30) effects, outInt += *(int*)(effect+0x70) (32-bit add).
+  std::uint32_t total = static_cast<std::uint32_t>(base_total);
+  for (int bonus : bonus_values) {
+    total += static_cast<std::uint32_t>(bonus);
+  }
+  return static_cast<int>(total);
+}
+
+DrinkApplyResult drink_apply(int current_alcohol, int alcohol_max, int delta, bool bust_skip) {
+  // 0x144da9b50 core:
+  //   if !IsGodModeAlcohol: cur = max(0, cur + delta); recompute percent/state
+  //   (state byte +0x1a0: >0.6f -> 2, >0.2f -> 1, else 0).
+  //   if bustSkip || cur < max: return true.
+  //   else byte[+0x120] = 1; return false.
+  DrinkApplyResult out;
+  out.new_current = hydrate_current(current_alcohol, delta);
+  out.percent = alcohol_percent(out.new_current, alcohol_max);
+  if (out.percent > 0.6f) {
+    out.state = 2;
+  } else if (out.percent > 0.2f) {
+    out.state = 1;
+  } else {
+    out.state = 0;
+  }
+  out.busted = !(bust_skip || out.new_current < alcohol_max);
+  out.ok = !out.busted;
+  return out;
+}
+
+// ---- U12: drink blessing, Fam gauge, combo partner, cost rounding ----
+
+int blessing_multiplier(int applied_blessing_count) {
+  // 0x144cf78f0 GetBlessingMultiplier: 1 << clamp(drink[+0xac], 0, 16).
+  const int shift = std::max(0, std::min(applied_blessing_count, 16));
+  return 1 << shift;
+}
+
+int blessed_alcohol(int alcohol, int blessing_count, int applied_blessing_count) {
+  // 0x144df0bb0 GetBlessedAlcohol:
+  //   shift = clamp(min(count, 16) - applied[+0xac], 0, 16);
+  //   loop shift times add eax,eax (32-bit) => base[+0x4c] << shift.
+  const int shift = std::max(0, std::min(std::min(blessing_count, 16) - applied_blessing_count, 16));
+  return static_cast<int>(static_cast<std::uint32_t>(alcohol) << shift);
+}
+
+int round_scaled_cost(double value, std::optional<double> factor_a,
+                      std::optional<double> factor_b) {
+  // 0x144decd20: validate a,b (finite && >=0 else 1.0); round-to-nearest-even
+  // of (a * value) * b; clamp [0, 2147483647.0]; cvttsd2si.
+  const auto valid = [](std::optional<double> factor) -> double {
+    if (!factor.has_value()) {
+      return 1.0;
+    }
+    const double v = *factor;
+    if (!std::isfinite(v) || v < 0.0) {
+      return 1.0;
+    }
+    return v;
+  };
+  const double a = valid(factor_a);
+  const double b = valid(factor_b);
+  const double rounded = std::nearbyint((a * value) * b);
+  if (!(rounded > 0.0)) {
+    return 0;
+  }
+  if (rounded >= 2147483647.0) {
+    return std::numeric_limits<int>::max();
+  }
+  return static_cast<int>(rounded);
+}
+
+int fam_gauge_max(bool rule_item_present, int rule_item_gauge_max) {
+  // 0x144deb110 / 0x144df1660: [subsys+0x2d0] ? max(item[+0x1f8], 1) : 3.
+  return rule_item_present ? std::max(rule_item_gauge_max, 1) : 3;
+}
+
+FamGaugeAddResult fam_gauge_add(int gauge, int overflow, int delta, int max_gauge) {
+  // 0x144deb110 AddFamRuleGauge:
+  //   delta <= 0 -> unchanged;
+  //   total = gauge[+0x630] + overflow[+0x634] + delta;
+  //   overflow' = clamp(total - max, 0, 0x7fffffff);
+  //   gauge' = clamp(min(total, max), 0, max) (SetFamRuleGaugeClamped 0x144df71f0).
+  if (delta <= 0) {
+    return FamGaugeAddResult{gauge, overflow};
+  }
+  const std::int64_t total =
+      static_cast<std::int64_t>(gauge) + static_cast<std::int64_t>(overflow) + delta;
+  std::int64_t new_overflow = total - static_cast<std::int64_t>(max_gauge);
+  if (new_overflow < 0) {
+    new_overflow = 0;
+  }
+  if (new_overflow > std::numeric_limits<int>::max()) {
+    new_overflow = std::numeric_limits<int>::max();
+  }
+  const int min_total_max = static_cast<int>(
+      std::min<std::int64_t>(total, static_cast<std::int64_t>(max_gauge)));
+  const int new_gauge = std::max(0, std::min(min_total_max, max_gauge));
+  return FamGaugeAddResult{new_gauge, static_cast<int>(new_overflow)};
+}
+
+int fam_combo_partner(int item_a, int item_b) {
+  // 0x144deb9f0 ApplyFamSkillCombo: itemA null -> no partner; else
+  // partner = (itemB != 0 && itemB != itemA) ? itemB : 0.
+  if (item_a == 0) {
+    return 0;
+  }
+  return (item_b != 0 && item_b != item_a) ? item_b : 0;
+}
+
+// ---- U21: IsFamOverkill ----
+
+bool is_fam_overkill(int fam_overflow, bool fam_status_present, bool target_actor_present,
+                     bool target_status_present, bool target_busted, bool rule_item_present,
+                     int rule_overkill_threshold) {
+  // 0x144df26b0 IsFamOverkill (wrapper 0x144d23970):
+  //   overflow = GetAlcoholOverflow(famStatus);
+  //   threshold = [subsys+0x2d0] ? max(item[+0xec], 1) : 10;
+  //   true iff famStatus && target && target.status && overflow >= threshold &&
+  //            !target.status.busted(+0x120).
+  const int threshold =
+      rule_item_present ? std::max(rule_overkill_threshold, 1) : 10;
+  return fam_status_present && target_actor_present && target_status_present &&
+         fam_overflow >= threshold && !target_busted;
+}
+
+// ---- U07: Skill rank requirement math ----
+
+std::array<int, 4> fill_rank_required_alcohol(const std::vector<int>& rank_required_alcohol,
+                                              RankAlcoholMode mode,
+                                              std::optional<int> required_alcohol,
+                                              bool required_is_percentage, int alcohol_max) {
+  // 0x144dcfc10 FillRankRequiredAlcohol.
+  std::array<int, 4> out{};
+  const int count = static_cast<int>(rank_required_alcohol.size());
+  if (count == 0) {
+    int value = required_alcohol.value_or(0);
+    if (required_is_percentage) {
+      if (alcohol_max <= 0) {
+        value = 0;
+      } else {
+        // 0x146a81350 holds 0.02f: float32(max) * 0.02f * float32(value),
+        // then -((cvtss2si(-0.5f - x) >> 1)).
+        const float x = (static_cast<float>(alcohol_max) * 0.02f) * static_cast<float>(value);
+        value = scale_bias_half(x);
+      }
+    }
+    out = {value, value, value, value};
+    return out;
+  }
+  int previous = 0;
+  for (int i = 0; i < 4; ++i) {
+    const int index = std::min(count - 1, i);
+    int value = rank_required_alcohol[static_cast<std::size_t>(index)];
+    if (mode == RankAlcoholMode::OffsetFromAlcoholMax) {
+      value = alcohol_max > 0 ? value + alcohol_max : 0;
+    }
+    if (value < 0) {
+      value = 0;
+    }
+    if (i > 0 && value < previous) {
+      value = previous;
+    }
+    out[static_cast<std::size_t>(i)] = value;
+    previous = value;
+  }
+  return out;
+}
+
+int rank_requirement_need(int rank_base, float rank_scale, int rank_required_value,
+                          int requirement_offset) {
+  // x = float32(req) * float32(w + w);
+  // need = base - (cvtss2si_rne(-0.5f - x) >> 1);
+  // if offset != 0: need = max(0, need + offset).
+  const float x = static_cast<float>(rank_required_value) * (rank_scale + rank_scale);
+  int need = rank_base + scale_bias_half(x);
+  if (requirement_offset != 0) {
+    need += requirement_offset;
+    if (need < 0) {
+      need = 0;
+    }
+  }
+  return need;
+}
+
+int effective_trick_rank(int base_rank, int current_alcohol, const std::array<int, 4>& required,
+                         float rank_scale, int rank_base, int requirement_offset) {
+  // 0x144dce5f0 GetEffectiveTrickRank loop:
+  // edx = clamp(baseRank,0,3); k = edx..1: if cur >= need(k) return k; return 0.
+  int k = std::min(base_rank, 3);
+  if (k < 0) {
+    k = 0;
+  }
+  while (k > 0) {
+    const int index = std::max(0, std::min(k, 3));
+    const int need = rank_requirement_need(rank_base, rank_scale,
+                                           required[static_cast<std::size_t>(index)],
+                                           requirement_offset);
+    if (current_alcohol >= need) {
+      return k;
+    }
+    --k;
+  }
+  return 0;
+}
+
+int effective_trick_required(int effective_rank, const std::array<int, 4>& required,
+                             float rank_scale, int rank_base, int requirement_offset) {
+  // 0x144dce860 GetEffectiveTrickRequiredAlcohol: idx = clamp(eff,0,3) -> need.
+  const int index = std::max(0, std::min(effective_rank, 3));
+  return rank_requirement_need(rank_base, rank_scale, required[static_cast<std::size_t>(index)],
+                               requirement_offset);
+}
+
+// ---- U11/U20: Femme's Blessing native ability ----
+
+bool femme_trigger(int player_accumulated, int fam_accumulated) {
+  // 0x144dd55f0: cmp playerAcc[+0x500], famAcc[+0x504]; jg skip -> trigger iff
+  // playerAcc <= famAcc (tie inclusive; zero-zero triggers).
+  return player_accumulated <= fam_accumulated;
+}
+
+bool femme_bust(int mode, bool triggered, bool outer_status_present, bool already_busted,
+                int outer_current, int outer_max) {
+  // 0x144dd57b4..: mode 0 (OnFamAlcoholUpdatedByDrink), outer status present,
+  // byte[outer+0x120]==0 and current >= max -> call Bust 0x144da9860.
+  return mode == 0 && triggered && outer_status_present && !already_busted &&
+         outer_current >= outer_max;
+}
+
+int femme_max_down(int base_max, int cumulative_max_down, int amount) {
+  // 0x144deb260 AddMaxDownAndSetPlayerMax / SetPlayerMaxToLevelBaseMinusDown:
+  //   amount <= 0 -> return (base unchanged);
+  //   cumulative[+0x644] = min(INT32_MAX, cumulative + amount);
+  //   SetAlcoholMax(status, max(0, base - cumulative)).
+  if (amount <= 0) {
+    return base_max;
+  }
+  const std::int64_t sum =
+      static_cast<std::int64_t>(cumulative_max_down) + static_cast<std::int64_t>(amount);
+  const std::int64_t cumulative =
+      std::min<std::int64_t>(sum, std::numeric_limits<int>::max());
+  const std::int64_t new_max = static_cast<std::int64_t>(base_max) - cumulative;
+  if (new_max <= 0) {
+    return 0;
+  }
+  if (new_max > std::numeric_limits<int>::max()) {
+    return std::numeric_limits<int>::max();
+  }
+  return static_cast<int>(new_max);
+}
+
+FemmeBlessingUpdate femme_blessing_record_update(FemmeBlessingState& state, int epoch, int mode,
+                                                 int amount) {
+  // 0x144dd55f0 mode handler:
+  //   if cachedEpoch[+0x4fc] != epoch: reset accumulators/flags/latch;
+  //   if fired[+0x50a]: return;
+  //   mode 1 (player) -> playerAcc = sat_add32(playerAcc, amount), hasPlayer=1;
+  //   mode 0 (fam)    -> famAcc    = sat_add32(famAcc, amount),    hasFam=1;
+  //   if !hasPlayer || !hasFam: return;
+  //   fired = 1; trigger iff playerAcc <= famAcc.
+  FemmeBlessingUpdate out;
+  if (!state.has_epoch || state.cached_epoch != epoch) {
+    state.cached_epoch = epoch;
+    state.has_epoch = true;
+    state.player_accumulated = 0;
+    state.fam_accumulated = 0;
+    state.has_player_update = false;
+    state.has_fam_update = false;
+    state.fired = false;
+  }
+  if (state.fired) {
+    out.player_accumulated = state.player_accumulated;
+    out.fam_accumulated = state.fam_accumulated;
+    return out;
+  }
+  if (mode == 1) {
+    state.player_accumulated = sat_add_i32(state.player_accumulated, amount);
+    state.has_player_update = true;
+  } else {
+    state.fam_accumulated = sat_add_i32(state.fam_accumulated, amount);
+    state.has_fam_update = true;
+  }
+  out.player_accumulated = state.player_accumulated;
+  out.fam_accumulated = state.fam_accumulated;
+  if (!state.has_player_update || !state.has_fam_update) {
+    return out;
+  }
+  state.fired = true;
+  out.consumed = true;
+  out.triggered = femme_trigger(state.player_accumulated, state.fam_accumulated);
+  return out;
+}
+
+// ---------------------------------------------------------------------------
 // Evidence table and unresolved mechanics
 // ---------------------------------------------------------------------------
 
@@ -571,7 +1003,93 @@ const std::vector<EvidenceRef>& evidence_table() {
        "SplitMix64 + modulo uniform + 1e-6 weighted roll",
        Confidence::Low,
        "Deterministic host policy for tests/replays; NOT claimed to match the original game's "
-       "random number generator, its seed, or roll ordering."},
+       "random number generator, its seed, or roll ordering. Double-Fist's roll domain/compare "
+       "(1..100, RandomPercent >= roll) is separately proven in MULTIPLY-ALCO-EFFECT."},
+      {"DRINKER-CANDRINK",
+       "shipping exe BCS_DrinkerStatusComponent::CanDrink thunk 0x144cf6d30",
+       "mov eax,[rcx+0x12c]; cmp [rcx+0x124],eax; setl al",
+       Confidence::Confirmed,
+       "Exact formula: current_alcohol(+0x124) < alcohol_max(+0x12c). Implemented as "
+       "can_drink(); no hook."},
+      {"DRINKER-WOULD-BUST",
+       "shipping exe BCS_DrinkerStatusComponent::WouldBustOnDrink thunk 0x144cfb360 -> impl "
+       "0x144dab4b0",
+       "call 0x144daa870; edx=current(+0x124)+delta; cmovs edx,0; cmp edx,max(+0x12c); setge al",
+       Confidence::Confirmed,
+       "Preview delta from 0x144daa870; negative sum clamped to 0 (cmovs with esi=0); returns "
+       "clamped_sum >= alcohol_max. Implemented as would_bust_on_drink()."},
+      {"DRINKER-IS-BUSTABLE",
+       "shipping exe BCS_DrinkerStatusComponent::IsBustable thunk 0x144cf8d00",
+       "mov eax,[rcx+0x12c]; cmp [rcx+0x124],eax; setg al",
+       Confidence::Confirmed,
+       "Exact getter: current > max (strict). Distinct from WouldBustOnDrink and the Drink() "
+       "bust flag, which use >=. Implemented as is_bustable()."},
+      {"DRINKER-OVERFLOW",
+       "shipping exe BCS_DrinkerStatusComponent::GetAlcoholOverflow thunk 0x144cf7770 -> impl "
+       "0x144daa4d0",
+       "edx=current(+0x124)-max(+0x12c); test edx,edx; cmovg eax(0),edx",
+       Confidence::Confirmed,
+       "Exact formula: max(0, current - max). Implemented as alcohol_overflow()."},
+      {"DRINKER-PERCENT",
+       "shipping exe BCS_DrinkerStatusComponent::GetAlcoholPercent thunk 0x144cf77a0 -> impl "
+       "0x144daa4f0",
+       "max<=0 -> xorps xmm0,xmm0; else cvtdq2ps, divss, minss xmm0,[0x146926338]=1.0f",
+       Confidence::Confirmed,
+       "Exact formula: max <= 0 ? 0.0f : min(float(current)/float(max), 1.0f). Negative "
+       "current is not clamped below. Implemented as alcohol_percent()."},
+      {"DRINKER-SET-CURRENT",
+       "shipping exe BCS_DrinkerStatusComponent::SetCurrentAlcohol thunk 0x144cfa750 -> tail "
+       "0x144dab010; AddCurrentAlcohol 0x144cf6960 -> 0x144da9700; effect apply 0x144da9910",
+       "0x144dab010: old current saved +0x128; eax = edx>0 ? edx : 0 (cmovg); store +0x124; "
+       "if r8b==0 store +0x128; ratio +0x130 = alcohol_percent; state byte +0x1a0 from float "
+       "thresholds [0x146a129cc,0x1469698a0]; delegate +0x1c8 / +0xd0. 0x144da9910: negative "
+       "accumulated result floored to 0 (cmovs) and clamped [-99,99].",
+       Confidence::Confirmed,
+       "U13 floor clamp resolved: new current = max(0, raw). RuleHooks::clamp_intoxication "
+       "removed; clamp_intoxication() implements the proven floor. AddCurrentAlcohol adds "
+       "delta, updates stats/listeners only when delta>0, then tail-jumps SetCurrentAlcohol's "
+       "0x144dab010 with flag r8b=1."},
+      {"DRINKER-BUST-FLAG",
+       "shipping exe BCS_DrinkerStatusComponent::Bust thunk 0x144cf6d10 -> 0x144da9860; "
+       "Drink 0x144da9b50 tail 0x144daa37f..0x144daa4ac; IsBusted thunk 0x144cf8d30",
+       "Bust: byte [rcx+0x120]=1, multicast +0x1c8, event +0xc0. IsBusted: movzx eax,[rcx+0x120]. "
+       "Drink: if [rbp+0x7f]==0 and current(+0x124) >= max(+0x12c) (jl skips) set +0x120=1, "
+       "same delegate/event, return al=0; else al=1. GA_MainGameState_Cheer sets "
+       "IsBustedPlayer/IsBustedBartender = !DrinkReturnValue.",
+       Confidence::Confirmed,
+       "Proven: the drink bust threshold is current >= max (not >). Implemented as "
+       "is_busted(), drink_apply() (U06). Remaining U06/U21: where Last Call reset (max-6) and "
+       "Overkill (>= max+10) are applied and how that maps to the bBusted flag/Drink return."},
+      {"DRINKER-DRINK-CORE",
+       "shipping exe BCS_DrinkerStatusComponent::Drink 0x144da9b50 (wrapper 0x144cf70e0, via "
+       "0x144da9a40), PreviewAlcoholDelta 0x144daa870 (wrapper 0x144cf9bc0, via 0x144daa850), "
+       "GiveDeltaAlcohol getter 0x144ce4a30, SetCurrentAlcohol tail 0x144dab010",
+       "per-drink: cvtdq2ps(int[drink+0x4c]) * mulss(mult_i or 1.0f@0x146926338); cvttss2si "
+       "trunc; clamp [-99,99]. Preview: for GiveDeltaAlcohol effects total += [effect+0x70]. "
+       "Drink: cur = max(0, cur + total); percent/state byte (+0x1a0: >0.6f->2, >0.2f->1, "
+       "else 0); bustSkip==0 && cur >= max sets +0x120 and returns false.",
+       Confidence::Confirmed,
+       "U05/U06/U13 native core implemented as pre_drink_delta(), hydrate_current(), "
+       "preview_give_delta_add(), drink_apply(), is_busted(). Remaining U05: 0x144da9910 "
+       "per-drink effect adjustment and 0x144cf5720 non-AddAlcohol total transform (BP effects "
+       "such as buffs/Fam rule multipliers/reversal/halving) remain isolated via "
+       "RuleHooks::resolve_alcohol_delta. GodMode helpers 0x144d9c800/0x144d9c820 are documented "
+       "but not modeled (host has no GodMode flag)."},
+      {"MULTIPLY-ALCO-EFFECT",
+       "cooked BP_DrinkResultEffect_MultiplyAlco + BP_SkillEffect_ReduceAlcoholResultRandom "
+       "Kismet; CDO AlcoholMultiplier=0.5; skill_items.json DA_SkillItemV2_0002 effect_exports "
+       "int32_at_0 = 10/25/50; exe 0x144da9910/0x144cf5720 effect apply",
+       "MultiplyAlco::GetApplyResultToAlcohol: if Alcohol > 0 -> FTrunc(double(Alcohol) * "
+       "Multiplier) else Alcohol unchanged. ReduceAlcoholResultRandom::ExecuteUbergraph: "
+       "RandomIntegerInRange(1,100); GreaterEqual_IntInt(RandomPercent, roll); if true spawn "
+       "MultiplyAlco, SetDoublePropertyByName(Multiplier=AlcoholMultiplier 0.5), set "
+       "OwnerSkillItem, append to Player DrinkerStatus DrinkResultEffects.",
+       Confidence::Confirmed,
+       "U04 Double-Fist resolved: roll 1..100 inclusive, success when RandomPercent >= roll; "
+       "effect result = trunc(alcohol*0.5) for alcohol>0, unchanged for alcohol<=0. Rank 0 has "
+       "only SelectGlassTwice (no roll); ranks 1..3 payloads 10/25/50. RuleHooks::divide_round "
+       "removed from this path. Full multi-effect ordering on 0x144da9910 (drink byte +0x54 "
+       "branch, [-99,99] clamp) remains U05."},
       {"FAM-BEHAVIOR",
        "LOC-FAMRULE + DATA-FAM",
        "describe_fam_rule() id->flag table",
@@ -595,14 +1113,74 @@ const std::vector<EvidenceRef>& evidence_table() {
        "LOC-FAMRULE SYS_01RUL_06_01 + DATA-FAM 0006",
        "apply_fam_rule_activation(): 0006 halves current Fam intoxication",
        Confidence::Medium,
-       "Halving rounding isolated in U04; activation emits FamRuleActivated with coin/ABV "
-       "multipliers from typed EventMagnitude."},
+       "Activation emits FamRuleActivated with coin/ABV multipliers from typed "
+       "EventMagnitude. Double-Fist MultiplyAlco rounding is proven (MULTIPLY-ALCO-EFFECT) but "
+       "the 0006 Fam-intoxication halving implementation/rounding is not traced; isolated in "
+       "U04 via RuleHooks::fam_activation_halve (default before/2)."},
       {"FAM-GAUGE",
-       "LOC-HELP HELP_040 + LOC-FAMRULE SYS_01RUL_01_01/02_01",
-       "advance_fam_rule_gauge(): threshold 3 glasses, 0001 doubles progress, 0002 next turn",
+       "LOC-HELP HELP_040 + LOC-FAMRULE SYS_01RUL_01_01/02_01 + FAM-GAUGE-NATIVE",
+       "advance_fam_rule_gauge(): threshold 3 glasses, 0001 doubles progress, 0002 next turn; "
+       "proven gauge max/carry helpers in FAM-GAUGE-NATIVE",
        Confidence::Medium,
-       "Threshold 3 comes from HELP_040 ('every 3 glasses she drinks'); step/remainder/trigger "
-       "boundaries are isolated in U12."},
+       "Threshold 3 comes from HELP_040 ('every 3 glasses she drinks') and matches default "
+       "gauge_max=3 (0x144deb110); step/remainder/trigger boundaries and rule 0001 caller are "
+       "isolated in U12. Proven gauge carry/max/combo helpers are exported separately."},
+      {"FAM-GAUGE-NATIVE",
+       "shipping exe BCS_MainGameSubsystem::AddFamRuleGauge 0x144deb110 (wrapper 0x144d1b7f0), "
+       "SetFamRuleGaugeClamped 0x144df71f0, GetFamRuleGaugeMax 0x144df1660 (wrapper "
+       "0x144d1f7a0), ApplyFamSkillCombo 0x144deb9f0 (wrapper 0x144d1bfe0)",
+       "gauge max = [subsys+0x2d0] ? max(item[+0x1f8],1) : 3; AddFamRuleGauge: delta<=0 no-op; "
+       "total = [subsys+0x630] + [subsys+0x634] + delta; overflow' = min(max(total-max,0), "
+       "0x7fffffff); gauge' = clamp(min(total,max),0,max)(0x144df71f0). Combo: itemA null -> 0; "
+       "partner = itemB if itemB != 0 && itemB != itemA else 0.",
+       Confidence::Confirmed,
+       "Implemented as fam_gauge_max(), fam_gauge_add(), fam_combo_partner(). Remaining U12: "
+       "per-glass gauge step call sites, rule 0001 doubling, ResetFamRuleGauge 0x144e106f0, "
+       "effect activation 0x144dcefc0 and cost helper lookups."},
+      {"BLESSING-FORMULA",
+       "shipping exe BCS_MainGameSubsystem::GetBlessedAlcohol 0x144df0bb0 (wrapper 0x144d1e5a0), "
+       "GetDrinkBlessingCount 0x144df1060 (wrapper 0x144d1f240), BCS_DrinkDataAsset::"
+       "GetBlessingMultiplier 0x144cf78f0",
+       "GetBlessingMultiplier: 1 << clamp(drink[+0xac],0,16). GetBlessedAlcohol: count = "
+       "TMap(+0x178)[drink+0x34]; shift = clamp(min(count,16) - drink[+0xac],0,16); 32-bit "
+       "add eax,eax loop => base[+0x4c] << shift.",
+       Confidence::Confirmed,
+       "Implemented as blessing_multiplier() and blessed_alcohol(). Blessing count writer/epoch "
+       "scope and rule 0006 SetFamDrinkBlessing 0x144df71b0 callers remain outside bar_rules "
+       "(U12)."},
+      {"COST-ROUND",
+       "shipping exe RoundScaledCost helper 0x144decd20 used by GetCoinChangeFamRuleCost "
+       "0x144df0c30 and GetFamRuleChangeCost 0x144df1400",
+       "validate a,b: non-finite or <0 -> 1.0 (0x146926338); double a*value*b; roundpd "
+       "nearest-even; min 2147483647.0 (0x41dfffffffc00000); max 0; cvttsd2si.",
+       Confidence::Confirmed,
+       "Implemented as round_scaled_cost(). The cost helper inputs (round data 0x144df17e0, "
+       "discount 0x144e2da80, subsystem scalars +0x39c/+0x17e0) remain U12."},
+      {"SKILL-RANK-MATH",
+       "shipping exe BCS_SkillDataFunctionLibrary: FillRankRequiredAlcohol helper 0x144dcfc10, "
+       "GetEffectiveTrickRank 0x144dce5f0 (wrapper 0x144d1f580), "
+       "GetEffectiveTrickRequiredAlcohol 0x144dce860 (wrapper 0x144d1f650), "
+       "GetRankRequirementOffset 0x144dce9d0, IsOffsetOrPercentMode 0x144dd0190",
+       "count==0 -> RequiredAlcohol(+0x84), percentage: max>0 ? -((cvtss2si(-0.5f - "
+       "(float32(max)*0.02f)*float32(v))>>1)) : 0. count>0 -> arr[min(count-1,i)] (+max when "
+       "OffsetFromAlcoholMax, or 0 when max<=0), clamp >=0, prefix max. need = base - "
+       "(cvtss2si_rne(-0.5f - float32(req)*float32(w+w))>>1); +offset (clamped >=0) when "
+       "offset!=0. eff rank: k=clamp(baseRank,0,3)..1 first cur>=need(k) else 0.",
+       Confidence::Confirmed,
+       "Implemented as fill_rank_required_alcohol(), rank_requirement_need(), "
+       "effective_trick_rank(), effective_trick_required(); evaluate_card_requirement() now "
+       "fills thresholds through fill_rank_required_alcohol. Remaining U07: writer of "
+       "SoulSubsystem+0x2bc (rule 0009 +20 is a hypothesis), [subsys+0x47c]/[0x488] values, "
+       "PlayerProgress rank lookup 0x144e0b7f0; isolated via RuleHooks::effective_rank_thresholds."},
+      {"FAM-OVERKILL",
+       "shipping exe BCS_MainGameSubsystem::IsFamOverkill 0x144df26b0 (wrapper 0x144d23970)",
+       "famStatus = [subsys+0xb8] ? [subsys+0xb8]->[0x340] : null; other = [subsys+0xb0] ? "
+       "[subsys+0xb0]->[0x340] : null; overflow = famStatus ? max(0, fam.cur-fam.max) : 0; "
+       "threshold = [subsys+0x2d0] ? max(item[+0xec],1) : 10; true iff famStatus && other && "
+       "overflow >= threshold && other.byte[+0x120]==0.",
+       Confidence::Confirmed,
+       "Implemented as is_fam_overkill(). OverkillOnly BP effect (class getter 0x144ce6f00), "
+       "Last Call comparator and FamAlcoholMaxMultiplier application remain U21."},
       {"FAM-COINS",
        "LOC-FAMRULE SYS_01RUL_01_00/02_00 + DATA-FAM magnitudes",
        "adjust_coin_amount(): 0001 x2, 0002 x3, others x1",
@@ -640,17 +1218,26 @@ const std::vector<EvidenceRef>& evidence_table() {
        "Typed rules: 0010->0030 rate 30, 0010->0040 rate 100, both require target unlocked. "
        "Unlocked-target source and roll order isolated in U03."},
       {"GLASS-ABV",
-       "DATA-DRINKS + DATA-FAM + LOC-TRICK + LOC-FAMRULE + LOC-BUFF",
-       "resolve_glass_intoxication(): base * glass multiplier * Fam ABV multiplier + buff offset",
+       "DATA-DRINKS + DATA-FAM + LOC-TRICK + LOC-FAMRULE + LOC-BUFF + DRINKER-DRINK-CORE",
+       "resolve_glass_intoxication(): pre_drink_delta(base, glass_multiplier) * Fam ABV "
+       "multiplier + buff offset",
        Confidence::Medium,
-       "Astaquila 0120 base ABV follows Fam intoxication (U10); Demon's Blessing x2..x5; Fam "
-       "0001 x2 / 0002 x3; buffs +/-1..4 held by player; Water 0030 ignores per-glass alcohol "
-       "effects (buffs ignored); 0013 Demon's Decree reverses Fam glass ABV."},
+       "Base ABV * glass multiplier uses the proven pre_drink_delta() native step (trunc, "
+       "[-99,99]); Fam ABV multiplier/buffs remain reference ordering (U05). Astaquila 0120 "
+       "base ABV follows Fam intoxication (U10); Demon's Blessing x2..x5; Fam 0001 x2 / 0002 "
+       "x3; buffs +/-1..4 held by player; Water 0030 ignores per-glass alcohol effects (buffs "
+       "ignored); 0013 Demon's Decree reverses Fam glass ABV."},
       {"GLASS-DELTA",
-       "LOC-TRICK 0002 + LOC-BUFF + clean-room pipeline policy",
-       "resolve_glass_intoxication(): halve_result and resolve_alcohol_delta hook",
+       "LOC-TRICK 0002 + LOC-BUFF + MULTIPLY-ALCO-EFFECT + DRINKER-DRINK-CORE + clean-room "
+       "pipeline policy",
+       "resolve_glass_intoxication(): multiply_alcohol_result(final_abv, 0.5) when "
+       "halve_result; remaining order/effect pipeline exposed to U05 hook",
        Confidence::Medium,
-       "Double-Fist halving uses U04 rounding; full breakdown exposed to U05 override hook."},
+       "Double-Fist halving uses the proven MultiplyAlco formula (positive final ABV -> "
+       "trunc(abv*0.5); non-positive unchanged); divide_round hook removed from this path. "
+       "pre_drink_delta() implements the proven per-drink base*float-multiplier step; "
+       "ordering of Fam rule multipliers, buffs, Water ignore flag, 0013 reversal and multiple "
+       "effect objects (0x144da9910 / 0x144cf5720) remains U05."},
       {"BUFF-CARDS",
        "DATA-SKILLS 0101-0204 + LOC-BUFF",
        "buff_alcohol_offset(), make_buff_card(), tick_buff_cards()",
@@ -658,23 +1245,46 @@ const std::vector<EvidenceRef>& evidence_table() {
        "Offset from typed OffsetAlcoholResult param (-1..-4 Demon's Liver, +1..+4 Bad Buzz); "
        "AutoRemoveRemainTurn=2; tick timing relative to turns isolated in U17."},
       {"BUST",
-       "LOC-FAMRULE 0014 + LOC-HELP + clean-room boundary policy",
-       "apply_intoxication_delta(): clamp, bust, Last Call reset/Overkill",
-       Confidence::Medium,
-       "Reference: new>max busts; Fam under 0014 resets to max-6 on non-Overkill, Overkill only "
-       "when new-max >= 10; Last Call/Overkill boundary and floor clamp isolated in U06/U13/U21."},
-      {"FEMME-BLESSING",
-       "LOC-FAMRULE SYS_01RUL_17_01 + DATA-FAM 0017",
-       "evaluate_femme_blessing(): -10 max unless player ABV > Fam ABV",
-       Confidence::Medium,
-       "Trigger comparison (<=) isolated in U11; clamp to 0 and repeated triggers isolated in "
-       "U20."},
-      {"SKILL-REQUIREMENT",
-       "DATA-SKILLS + LOC-HELP HELP_020 + LOC-FAMRULE 0009",
-       "evaluate_card_requirement(): per-rank thresholds, Brain Fog +20, OffsetFromAlcoholMax",
+       "LOC-FAMRULE 0014 + LOC-HELP + DRINKER-SET-CURRENT + DRINKER-BUST-FLAG + FAM-OVERKILL",
+       "apply_intoxication_delta(): clamp_intoxication, bust when new >= max, Last Call "
+       "reset/Overkill; is_fam_overkill() proven helper",
        Confidence::High,
-       "Thresholds from RankRequiredAlcohol/RequiredAlcohol; 0009 mode OffsetFromAlcoholMax = "
-       "alcohol_max + {-4,-3,-2,-1}; active Fam rule 0009 adds +20 to active skills."},
+       "Proven: floor clamp at 0 (DRINKER-SET-CURRENT), bust threshold new >= max "
+       "(DRINKER-BUST-FLAG / DRINKER-WOULD-BUST), and IsFamOverkill threshold/comparator "
+       "(FAM-OVERKILL). Remaining reference policy: Fam under 0014 resets to max-6 on "
+       "non-Overkill and Overkill at new-max >= 10, isolated in U06/U21 via "
+       "RuleHooks::evaluate_bust (invoked only when the proven bust threshold fires)."},
+      {"FEMME-BLESSING",
+       "LOC-FAMRULE SYS_01RUL_17_01 + DATA-FAM 0017 + FEMME-TRIGGER",
+       "evaluate_femme_blessing(): femme_trigger(player_abv, fam_abv) + "
+       "femme_max_down(max, 0, 10)",
+       Confidence::High,
+       "Trigger comparator/latch/bust path proven in FEMME-TRIGGER and now used directly; "
+       "RuleHooks::femme_blessing_triggers removed (U11 resolved). Rule 0017 amount 10 comes "
+       "from localized text (ability +0x4e8 value not yet read from BP defaults) and the base "
+       "max source 0x144e0a180/cumulative +0x644 wiring/restore remains U20."},
+      {"FEMME-TRIGGER",
+       "shipping exe BCS_FamSkillAbility_PlayerMaxDownUnlessStronger 0x144dd55f0 (wrappers "
+       "0x144cf92b0 / 0x144cf96d0 -> 0x144dd5090 / 0x144dd50a0) and AddMaxDownAndSetPlayerMax "
+       "0x144deb260 (SetPlayerMaxToLevelBaseMinusDown 0x144e0a180/0x144daafa0)",
+       "epoch [subsys+0x37c]; mode 1 (player) accumulates sat_add32 at +0x500, mode 0 (fam) at "
+       "+0x504; flags +0x508/+0x509; once both seen latch +0x50a=1; cmp [0x500],[0x504] -> "
+       "trigger iff playerAcc <= famAcc. Max-down: amount<=0 no-op; [subsys+0x644]=min(INT_MAX, "
+       "+amount); new max = max(0, base-[0x644]). Mode 0 + outer status !busted(+0x120) && "
+       "current>=max -> Bust 0x144da9860.",
+       Confidence::Confirmed,
+       "Implemented as femme_trigger(), femme_bust(), femme_max_down(), "
+       "femme_blessing_record_update(). Tie and zero-zero trigger; latch is consumed even when "
+       "playerAcc > famAcc. U11 resolved; RuleHooks::femme_blessing_triggers removed. Remaining "
+       "U20: base max 0x144e0a180, rule 0017 amount +0x4e8 value, max restore."},
+      {"SKILL-REQUIREMENT",
+       "DATA-SKILLS + LOC-HELP HELP_020 + LOC-FAMRULE 0009 + SKILL-RANK-MATH",
+       "evaluate_card_requirement(): fill_rank_required_alcohol() + Brain Fog +20 + hook",
+       Confidence::High,
+       "Thresholds filled through the proven FillRankRequiredAlcohol table semantics "
+       "(Fixed/OffsetFromAlcoholMax/percentage/prefix max; SKILL-RANK-MATH). 0009 offset mode "
+       "maps to alcohol_max + {-4,-3,-2,-1} with clamp >=0; active Fam rule 0009 adds +20 to "
+       "active skills (writer of SoulSubsystem+0x2bc still U07 hypothesis in hook override)."},
       {"SKILL-BLOCKERS",
        "LOC-FAMRULE 0012/0018/0019 + clean-room HandBlockState",
        "apply_hand_blockers(): prohibition, limit, trick tax",
@@ -689,12 +1299,14 @@ const std::vector<EvidenceRef>& evidence_table() {
        "payload defaults for 0004 Lv.1 (x2) and 0008 Lv.1 (100%) isolated in U22; 0009 raw "
        "ClearCards mismatch in U15."},
       {"SKILL-USE",
-       "DATA-SKILLS + LOC-TRICK + LOC-BUFF + PARAM-B09",
+       "DATA-SKILLS + LOC-TRICK + LOC-BUFF + PARAM-B09 + MULTIPLY-ALCO-EFFECT",
        "resolve_skill_use(): validation, CardUsed, SkillEffectRolled chance rolls",
        Confidence::Medium,
-       "Reference use resolution for active skills 0001..0010; roll thresholds are percent "
-       "uniform [0,100) from RNG-POLICY; Doping count uses ctx.glasses_drunk (U08); state "
-       "changes beyond the outcome are caller-applied."},
+       "Reference use resolution for active skills 0001..0010. Proven for 0002 Double-Fist: "
+       "roll RandomIntegerInRange(1,100), success when RandomPercent >= roll, only when the "
+       "ReduceAlcoholResultRandom effect exists (rank 0 has none). Other skills' roll protocol "
+       "remains reference percent uniform [0,100) from RNG-POLICY; Doping count uses "
+       "ctx.glasses_drunk (U08); state changes beyond the outcome are caller-applied."},
       {"SKILL-DRAW",
        "DATA-SKILLS RandomDrawRate/HandCountDrawDecay + clean-room draw policy",
        "skill_draw_weight(), draw_random_skill()",
@@ -765,42 +1377,57 @@ const std::vector<UnresolvedMechanic>& unresolved_mechanics() {
        "BCS_MainGameSubsystem for DrinkTransformRules/bRequireTargetUnlocked) and where "
        "UnlockedDrinks is mutated for 0030/0040.",
        {"TRANSFORM", "BOTTLE-OPTIONS"}},
-      {"U04", "Integer division rounding for halving",
-       "C++ integer division truncates toward zero; the original formula for halving Double-Fist "
-       "gain and 0006 Fam intoxication (floor/round/ceil, negatives) is unknown.",
-       "Default reference uses integer division (numerator / denominator). Override through "
-       "RuleHooks::divide_round.",
-       "Inspect BP_SkillEffect_ReduceAlcoholResultRandom_C and the 0006 halving implementation "
-       "for int32 / int64 division or FMath::FloorToInt/RoundToInt.",
+      {"U04", "Fam 0006 activation halving (Double-Fist halving resolved)",
+       "Double-Fist is proven (MULTIPLY-ALCO-EFFECT): roll 1..100, success when RandomPercent "
+       ">= roll, positive alcohol -> trunc(alcohol*0.5), non-positive unchanged. Remaining "
+       "unknown: how activating Fam rule 0006 halves current Fam intoxication (rounding, "
+       "negatives, whether it uses MultiplyAlco/SetCurrentAlcohol).",
+       "Double-Fist hook removed (multiply_alcohol_result + random_percent_succeeds). For 0006 "
+       "activation, apply_fam_rule_activation uses before/2 as reference and isolates it in "
+       "RuleHooks::fam_activation_halve.",
+       "Disassemble the 0006 ability implementation (GA_FamSkillEffect_Astakila / native Fam "
+       "skill ability) to find the halving call and whether it duplicates MultiplyAlco.",
        {"GLASS-DELTA", "FAM-ACTIVATE", "SKILL-USE"}},
       {"U05", "Per-glass intoxication delta pipeline order",
-       "The exact ordering of base ABV, glass multiplier, Fam rule ABV multiplier, buff offsets, "
-       "Water bIgnorePerGlassAlcoholEffects, 0013 sign reversal and halving is inferred from "
-       "field/text names, not traced.",
-       "Reference pipeline computes base*glass_multiplier*fam_multiplier, adds player buff "
-       "offsets (unless ignored), applies 0013 reversal, emits breakdown, then halves; the full "
-       "GlassDeltaInput is passed to RuleHooks::resolve_alcohol_delta for replacement.",
-       "Disassemble the drink-intake function in BCS_MainGameSubsystem/GA_MainGameState_Reduce"
-       "Alcohol and compare intermediate order with this pipeline.",
+       "Proven: per-drink base delta = trunc(float32(alcohol) * multiplier) clamped [-99,99] "
+       "(Drink core 0x144da9b50 / Preview 0x144daa870), plus GiveDeltaAlcohol effect +0x70 and "
+       "MultiplyAlco 0.5 for Double-Fist. Remaining: ordering of the Fam rule ABV multiplier, "
+       "buff offsets, Water bIgnorePerGlassAlcoholEffects, 0013 sign reversal, and the effect "
+       "pipeline 0x144da9910 / 0x144cf5720 per-drink classification.",
+       "resolve_glass_intoxication() computes pre_drink_delta(base, glass_multiplier) * "
+       "fam_multiplier, adds player buff offsets (unless ignored), applies 0013 reversal, emits "
+       "breakdown, then halves; full GlassDeltaInput passed to RuleHooks::resolve_alcohol_delta.",
+       "Transcribe 0x144da9910 and 0x144cf5720 effect dispatch and compare intermediate order "
+       "with resolve_glass_intoxication(), especially bIgnorePerGlassAlcoholEffects and rule "
+       "0001/0002 ABV multipliers.",
        {"GLASS-ABV", "GLASS-DELTA", "BUFF-CARDS"}},
-      {"U06", "Bust / Last Call boundary policy",
-       "apply_intoxication_delta reference threshold is new > alcohol_max, but the exact trigger "
-       "point, Last Call reset clamp, and interaction with 0017 max reduction are not fully "
-       "traced.",
-       "Reference decision is computed then passed to RuleHooks::evaluate_bust, which returns "
-       "the policy result to apply.",
-       "Trace GA_MainGameState_Cheer / BustPlayer / BustBartender conditions (IsBustedPlayer, "
-       "IsBustedBartender) and the native 0014 OverkillOnlyFinish check.",
+      {"U06", "Last Call / Overkill policy and outcome mapping (bust threshold resolved)",
+       "Proven: Drink() sets bBusted(+0x120) and returns false when current >= max "
+       "(DRINKER-BUST-FLAG); WouldBustOnDrink uses clamped(current+delta) >= max "
+       "(DRINKER-WOULD-BUST); source is clamped at 0 (DRINKER-SET-CURRENT). Remaining: where "
+       "Last Call resets to max-6, the Overkill threshold, interaction with 0017 max reduction, "
+       "and how the reset maps back to the bBusted flag/Drink return and actor outcome.",
+       "Threshold new >= max is fixed in apply_intoxication_delta. RuleHooks::evaluate_bust is "
+       "invoked only when that threshold fires and can override the reference Last Call / "
+       "Overkill outcome.",
+       "Trace GA_MainGameState_Cheer / BustPlayer / BustBartender and the native 0014 "
+       "OverkillOnlyFinish check, including where max-6 reset writes current intoxication.",
        {"BUST"}},
-      {"U07", "Effective per-rank alcohol thresholds",
-       "Thresholds use typed RankRequiredAlcohol / RequiredAlcohol, mode OffsetFromAlcoholMax "
-       "(alcohol_max + [-4,-3,-2,-1]) and Brain Fog +20 for active skills; rounding/clamping "
-       "and whether Brain Fog also affects non-active cards are unverified.",
-       "Reference thresholds are built from typed data, +20 applied to active skills when rule "
-       "0009 is active, then passed to RuleHooks::effective_rank_thresholds for replacement.",
-       "Disassemble the card requirement check that reads RankRequiredAlcoholMode / "
-       "RankRequiredAlcohol and the brain-fog ability GA_FamSkillEffect_BrainFog_C.",
-       {"SKILL-REQUIREMENT"}},
+      {"U07", "Effective per-rank alcohol thresholds (rank math resolved)",
+       "Proven: FillRankRequiredAlcohol 0x144dcfc10 (Fixed/OffsetFromAlcoholMax/percentage, "
+       "clamp>=0, prefix max), GetEffectiveTrickRank 0x144dce5f0, "
+       "GetEffectiveTrickRequiredAlcohol 0x144dce860, GetRankRequirementOffset 0x144dce9d0. "
+       "Remaining: who writes SoulSubsystem+0x2bc (rule 0009 +20 hypothesis), runtime values "
+       "of MainGameSubsystem+0x47c/+0x488, and PlayerProgress rank lookup 0x144e0b7f0.",
+       "evaluate_card_requirement() fills thresholds via fill_rank_required_alcohol() with "
+       "bRequiredAlcoholIsPercentage absent=false from the extracted data; +20 still applied "
+       "to Active skills when rule 0009 is active, then RuleHooks::effective_rank_thresholds "
+       "may replace. Exported effective_trick_rank()/effective_trick_required() implement the "
+       "proven scaling loop for callers.",
+       "Trace writers of SoulSubsystem+0x2bc / MainGameSubsystem+0x47c/+0x488 and disassemble "
+       "PlayerProgress rank lookup 0x144e0b7f0; locate the rule 0009 / Brain Fog effect "
+       "activation 0x144dcefc0 path and confirm whether the +20 applies to non-active cards.",
+       {"SKILL-REQUIREMENT", "SKILL-RANK-MATH"}},
       {"U08", "Random card draw weight decay and Doping count scope",
        "HandCountDrawDecay=0.7 on 0002/0003 is typed, but the exact formula (per copy, per hand "
        "size, rounding), pool weighting, and Doping's 'for each glass you have drunk' scope "
@@ -829,31 +1456,23 @@ const std::vector<UnresolvedMechanic>& unresolved_mechanics() {
        "Inspect GA_FamSkillEffect_Astakila_C and the glass resolution path for when "
        "bAlcoholFollowsBartender samples Fam intoxication.",
        {"GLASS-ABV", "FAM-ACTIVATE"}},
-      {"U11", "Femme's Blessing trigger predicate",
-       "Rule 0017 text says 'Unless you drink alcohol stronger than Femme's, your Max "
-       "Intoxication decreases by 10'; comparison uses final glass ABV (including multipliers "
-       "and buffs) but exact tie/zero handling is inferred.",
-       "Reference predicate: player_glass_abv <= fam_glass_abv; replaceable via "
-       "RuleHooks::femme_blessing_triggers.",
-       "Disassemble BCS_FamSkillAbility_PlayerMaxDownUnlessStronger to confirm <= vs < and "
-       "which ABV values are compared.",
-       {"FEMME-BLESSING"}},
       {"U12", "Fam rule gauge policy",
-       "HELP_040 says Femme changes rules every 3 glasses she drinks; typed 0001 doubles gauge "
-       "progress and 0002 triggers next turn, but step application per glass vs per turn, "
-       "remainder carry, and reset values are not traced.",
+       "Proven: AddFamRuleGauge 0x144deb110 (delta<=0 no-op; total=gauge+overflow+delta; "
+       "overflow'=clamp(total-max,0,INT_MAX); gauge'=clamp(min(total,max),0,max)), "
+       "GetFamRuleGaugeMax 0x144df1660 (rule item ? max(item+0x1f8,1) : 3), combo partner "
+       "0x144deb9f0, blessing formulas 0x144df0bb0/0x144cf78f0 and RoundScaledCost 0x144decd20. "
+       "Remaining: per-glass gauge step call sites/turn boundary, rule 0001 x2 caller, reset "
+       "behavior (ResetFamRuleGauge 0x144e106f0), blessing-count writer and cost helper inputs.",
        "Reference adds (0001 ? 2 : 1) * glasses to progress, triggers at >= 3 with remainder "
-       "carry (progress -= 3); result is passed to RuleHooks::fam_rule_trigger.",
-       "Trace GA_MainGameState_* gauge updates (FamGauge / FemmeRuleCount) and the Double/Triple "
-       "rule ability hooks.",
-       {"FAM-GAUGE"}},
-      {"U13", "Intoxication floor clamp",
-       "Whether intoxication is clamped at 0 immediately after each delta (Water -3, Cool Off "
-       "-8, Demon's Decree) or only after bust checks is not traced.",
-       "Reference clamps new intoxication to >= 0 before bust evaluation; replaceable via "
-       "RuleHooks::clamp_intoxication.",
-       "Disassemble the intoxication add function in BCS_MainGameSubsystem for Clamp/Min calls.",
-       {"BUST", "GLASS-DELTA"}},
+       "carry (progress -= 3); result is passed to RuleHooks::fam_rule_trigger. Proven helpers "
+       "are exported as fam_gauge_max(), fam_gauge_add(), fam_combo_partner(), "
+       "blessing_multiplier(), blessed_alcohol(), round_scaled_cost().",
+       "Trace GA_MainGameState_* gauge updates (FamGauge / FemmeRuleCount), callers of "
+       "AddFamRuleGauge 0x144deb110 / ApplyFamSkillCombo 0x144deb9f0 / SetFamDrinkBlessing "
+       "0x144df71b0 and the Double/Triple rule ability hooks. Provisional p08 chat leads to "
+       "verify: OnBartenderDrinkedForFamRuleGauge 0x144df2fa0, "
+       "OnBartenderDrinkedForBlessing 0x144df2f20, IsFamRuleGaugeFull 0x144df2790.",
+       {"FAM-GAUGE", "FAM-GAUGE-NATIVE", "BLESSING-FORMULA", "COST-ROUND"}},
       {"U14", "Glass sampling from the filtered option pool",
        "The pattern counts (StrongDrinkCount/WeakDrinkCount) are typed, but sampling with vs "
        "without replacement, weighting by BottleOption weight, and slot ordering in the "
@@ -911,24 +1530,33 @@ const std::vector<UnresolvedMechanic>& unresolved_mechanics() {
        "Trace the card lock flags in the hand widget/player state (SealRandomTricks/"
        "LockRandomTrickType/TrickTax) and Trick Tax coin cost.",
        {"SKILL-BLOCKERS"}},
-      {"U20", "Femme's Blessing repeated triggers and max clamp",
-       "Rule 0017 decreases player max intoxication by 10, but whether the trigger can occur "
-       "more than once per turn, whether it can fire on Fam's glass too, and whether the new "
-       "max is clamped at 0 or minimum 1 are untraced.",
-       "Reference applies -10 per evaluation, clamps at 0, and only when the rule is active and "
-       "the U11 predicate holds; caller decides evaluation frequency.",
-       "Disassemble BCS_FamSkillAbility_PlayerMaxDownUnlessStronger for call count and clamp.",
-       {"FEMME-BLESSING"}},
-      {"U21", "Hard-mode FamAlcoholMaxMultiplier and Last Call Overkill boundary",
-       "HardModifiers.FamAlcoholMaxMultiplier=1.5 is typed, but where it applies (fam max start "
-       "of round, max display, rounding) is unobserved; Last Call text 'exceeding Max "
-       "Intoxication by +10' is ambiguous between new >= max+10 and new > max+10.",
-       "Reference Last Call Overkill uses new - max >= 10 and reset = max - 6 (clamped >=0); "
-       "FamAlcoholMaxMultiplier is exposed in catalog.main_rule.hard_modifiers for the battle "
-       "setup caller because apply_intoxication_delta has no RuleContext/hard_mode input.",
+      {"U20", "Femme's Blessing base max, rule 0017 amount and restore",
+       "Proven: 0x144dd55f0 fires once per epoch when both callbacks are seen and playerAcc <= "
+       "famAcc; AddMaxDownAndSetPlayerMax 0x144deb260 adds amount to cumulative +0x644 (sat32) "
+       "and sets max = max(0, base - cumulative); mode 0 bust path (outer status not busted and "
+       "current >= max -> Bust 0x144da9860) is proven. Remaining: base max function 0x144e0a180 "
+       "semantics, the rule 0017 ability +0x4e8 amount default (10 taken from localization), "
+       "and max restore/reset callers.",
+       "evaluate_femme_blessing() uses femme_trigger() and femme_max_down(max, 0, 10) per call; "
+       "stateful caller can use femme_blessing_record_update() with epoch/latch and pass the "
+       "accumulated max-down into femme_max_down(); RuleHooks::femme_blessing_triggers removed.",
+       "Decode 0x144e0a180 (base max) and 0x144e0a880/0x144e0ab30; read rule 0017 ability CDO "
+       "+0x4e8 via cooked asset tooling; locate writers/restore of Subsystem+0x644.",
+       {"FEMME-BLESSING", "FEMME-TRIGGER"}},
+      {"U21", "Hard-mode FamAlcoholMaxMultiplier and Last Call Overkill boundary (IsFamOverkill resolved)",
+       "Proven: IsFamOverkill 0x144df26b0 uses threshold = rule item ? max(item[+0xec],1) : 10 "
+       "against fam overflow = max(0, cur-max), requiring fam/target status present and target "
+       "not busted. Remaining: where HardModifiers.FamAlcoholMaxMultiplier=1.5 is applied "
+       "(fam max start of round, display, rounding), Last Call text 'exceeding Max Intoxication "
+       "by +10' boundary (>= max+10 vs > max+10) and the max-6 reset source.",
+       "is_fam_overkill() implements the proven predicate. apply_intoxication_delta() still "
+       "uses reference Last Call Overkill at new - max >= 10 and reset = max - 6 (clamped >=0), "
+       "isolated through RuleHooks::evaluate_bust; FamAlcoholMaxMultiplier is exposed in "
+       "catalog.main_rule.hard_modifiers for the battle setup caller.",
        "Trace where BCS_MainGameRuleDataAsset HardModifiers.FamAlcoholMaxMultiplier is read "
-       "(round init) and inspect BCS_FamSkillAbility_OverkillOnlyFinish comparison.",
-       {"BUST", "DATA-MAIN"}},
+       "(round init), callers of IsFamOverkill 0x144df26b0 / OverkillOnly effect 0x144ce6f00, "
+       "and inspect BCS_FamSkillAbility_OverkillOnlyFinish comparison/reset.",
+       {"BUST", "DATA-MAIN", "FAM-OVERKILL"}},
       {"U22", "Zero-valued payload defaults for Demon's Blessing 0004 Lv.1 and Heaven or Hell 0008 Lv.1",
        "b09 candidate int32@0 is 0 for 0004 Lv.1 and 0008 Lv.1 while localization says x2 and a "
        "100% spin speed; zero could mean 'unset/default' or a literal value in the unversioned "
@@ -966,6 +1594,70 @@ const UnresolvedMechanic* find_unresolved(std::string_view id) {
   for (const UnresolvedMechanic& item : unresolved_mechanics()) {
     if (item.id == id) {
       return &item;
+    }
+  }
+  return nullptr;
+}
+
+const char* hook_status_name(HookStatus value) {
+  switch (value) {
+    case HookStatus::RemovedProven:
+      return "RemovedProven";
+    case HookStatus::ActiveBlocked:
+      return "ActiveBlocked";
+  }
+  return "Unknown";
+}
+
+const std::vector<HookBinding>& hook_registry() {
+  static const std::vector<HookBinding> table = {
+      {"classify_drink", "DECK-DRAW", "U01", HookStatus::ActiveBlocked,
+       "Strong/weak id map absent from typed data; deck build refuses without this hook."},
+      {"fam_alcohol_percent_condition", "FAM-ELIGIBILITY", "U02", HookStatus::ActiveBlocked,
+       "RequiredFamAlcoholPercent=50 predicate not traced to native/BP code."},
+      {"resolve_transform", "TRANSFORM", "U03", HookStatus::ActiveBlocked,
+       "Typed transform rules exist; RNG protocol/chaining/unlock source unproven."},
+      {"fam_activation_halve", "FAM-ACTIVATE", "U04", HookStatus::ActiveBlocked,
+       "Only the 0006 Fam activation halving remains; Double-Fist halving is proven and "
+       "unhooked."},
+      {"resolve_alcohol_delta", "GLASS-DELTA", "U05", HookStatus::ActiveBlocked,
+       "Per-glass ordering/multiple effect pipeline on 0x144da9910/0x144daa870 unproven."},
+      {"evaluate_bust", "BUST", "U06", HookStatus::ActiveBlocked,
+       "Invoked only after proven new >= max bust threshold; Last Call/Overkill policy U06/U21."},
+      {"effective_rank_thresholds", "SKILL-REQUIREMENT", "U07", HookStatus::ActiveBlocked,
+       "FillRankRequiredAlcohol math proven; SoulSubsystem+0x2bc rule 0009 +20 writer and "
+       "MainGameSubsystem+0x47c/+0x488 scaling values unproven."},
+      {"draw_weight", "SKILL-DRAW", "U08", HookStatus::ActiveBlocked,
+       "Draw decay formula and Doping glass counter scope unproven."},
+      {"fam_rule_weight", "FAM-SELECT", "U09", HookStatus::ActiveBlocked,
+       "Hard-mode combo weight semantics unproven."},
+      {"resolve_base_abv", "GLASS-ABV", "U10", HookStatus::ActiveBlocked,
+       "Astaquila bAlcoholFollowsBartender sampling point unproven."},
+      {"fam_rule_trigger", "FAM-GAUGE", "U12", HookStatus::ActiveBlocked,
+       "Gauge max/carry/combo formulas proven; per-glass step call sites, rule 0001 x2 caller "
+       "and reset policy unproven."},
+      {"sample_drinks", "DECK-DRAW", "U14", HookStatus::ActiveBlocked,
+       "Glass sampling replacement/order/weights unproven."},
+      {"divide_round", "MULTIPLY-ALCO-EFFECT", "", HookStatus::RemovedProven,
+       "Removed: Double-Fist rounding proven at BP_DrinkResultEffect_MultiplyAlco "
+       "(trunc(alcohol*multiplier) for alcohol>0, unchanged otherwise). The unproven 0006 Fam "
+       "activation part moved to fam_activation_halve (U04)."},
+      {"clamp_intoxication", "DRINKER-SET-CURRENT", "", HookStatus::RemovedProven,
+       "Removed: floor 0 proven at 0x144dab010 (cmovg) and 0x144da9910 (cmovs); free function "
+       "clamp_intoxication() implements it."},
+      {"femme_blessing_triggers", "FEMME-TRIGGER", "", HookStatus::RemovedProven,
+       "Removed: comparator/epoch/latch/bust/max-down proven at 0x144dd55f0 and 0x144deb260 "
+       "(playerAcc <= famAcc triggers; tie/zero inclusive; once per epoch). Free functions "
+       "femme_trigger(), femme_blessing_record_update(), femme_bust() and femme_max_down() "
+       "implement them; base max/amount/restore remain U20."},
+  };
+  return table;
+}
+
+const HookBinding* find_hook_binding(std::string_view hook) {
+  for (const HookBinding& binding : hook_registry()) {
+    if (binding.hook == hook) {
+      return &binding;
     }
   }
   return nullptr;
@@ -1237,7 +1929,12 @@ FamRuleSelection select_fam_rule(const RulesCatalog& catalog, const RuleContext&
 FamGaugeResult advance_fam_rule_gauge(const RulesCatalog& catalog, int progress_before,
                                       int glasses_drunk_by_fam, int active_fam_rule_id,
                                       const RuleHooks& hooks) {
-  constexpr int kFamGaugeThreshold = 3;
+  // Proven default gauge max when no Fam rule item override is present
+  // (GetFamRuleGaugeMax 0x144df1660 -> 3). Per-glass step, rule 0001 x2 caller
+  // and turn-level remainder carry are still reference policy (U12), isolated
+  // by RuleHooks::fam_rule_trigger; native clamp+overflow math is exported as
+  // fam_gauge_add().
+  const int kFamGaugeThreshold = fam_gauge_max(false, 0);
   FamGaugeResult result;
   const int clamped_before = std::max(0, progress_before);
   const int glasses = std::max(0, glasses_drunk_by_fam);
@@ -1289,7 +1986,11 @@ FamActivationResult apply_fam_rule_activation(const RulesCatalog& catalog, int r
                                     behavior.coin_multiplier, behavior.abv_multiplier));
   if (behavior.halve_fam_intoxication) {
     const int before = fam_intoxication;
-    const int after = hooks.divide_round ? hooks.divide_round(before, 2) : before / 2;
+    // Remaining U04 blocker: the original 0006 activation halving implementation
+    // is not traced. Default floor division is a reference only, isolated by
+    // RuleHooks::fam_activation_halve (Double-Fist halving is proven below).
+    const int after =
+        hooks.fam_activation_halve ? hooks.fam_activation_halve(before) : before / 2;
     result.fam_intoxication_after = after;
     result.events.push_back(
         event_for(EventType::FamIntoxicationHalved, "FAM-ACTIVATE", rule_id, before, after));
@@ -1598,7 +2299,12 @@ GlassResolution resolve_glass_intoxication(const RulesCatalog& catalog,
 
   const int glass_multiplier = std::max(1, input.glass_multiplier);
   const int fam_multiplier = behavior_active ? behavior.abv_multiplier : 1;
-  const int multiplied = base * glass_multiplier * fam_multiplier;
+  // Proven per-drink step (DRINKER-DRINK-CORE / pre_drink_delta at 0x144da9b50 /
+  // 0x144daa870): trunc(float32(alcohol) * float(multiplier)), clamped [-99,99].
+  // Applying the Fam ABV multiplier afterwards is reference ordering (U05).
+  const int scaled_by_glass =
+      pre_drink_delta(base, std::optional<float>(static_cast<float>(glass_multiplier)));
+  const int multiplied = scaled_by_glass * fam_multiplier;
   out.abv_after_multipliers = multiplied;
 
   int signed_abv = multiplied;
@@ -1630,9 +2336,10 @@ GlassResolution resolve_glass_intoxication(const RulesCatalog& catalog,
 
   int reference_delta = final_abv;
   if (input.halve_result) {
-    reference_delta = hooks.divide_round
-                          ? hooks.divide_round(reference_delta, 2)
-                          : reference_delta / 2;
+    // Proven Double-Fist effect (MULTIPLY-ALCO-EFFECT): MultiplyAlco with
+    // Multiplier=0.5 truncates positive alcohol and leaves <= 0 unchanged.
+    // Pipeline position/ordering against other effect objects remains U05.
+    reference_delta = multiply_alcohol_result(reference_delta, 0.5);
   }
 
   GlassDeltaInput delta_input;
@@ -1667,9 +2374,8 @@ DrinkApplication apply_intoxication_delta(const RulesCatalog& catalog,
   const int alcohol_max =
       actor == Actor::Player ? state.player_alcohol_max : state.fam_alcohol_max;
   const int raw_new = current + delta;
-  const int clamped = hooks.clamp_intoxication
-                          ? hooks.clamp_intoxication(raw_new)
-                          : (raw_new < 0 ? 0 : raw_new);
+  // Proven floor clamp (DRINKER-SET-CURRENT: 0x144dab010 and 0x144da9910): max(0, raw).
+  const int clamped = clamp_intoxication(raw_new);
   app.new_intoxication = clamped;
   app.events.push_back(event_for(EventType::IntoxicationChanged, "BUST",
                                  static_cast<int>(actor), delta, clamped));
@@ -1681,7 +2387,11 @@ DrinkApplication apply_intoxication_delta(const RulesCatalog& catalog,
   BustPolicyResult reference;
   reference.outcome = BustOutcome::Safe;
   reference.adjusted_intoxication = clamped;
-  if (clamped > alcohol_max) {
+  // Proven bust threshold (DRINKER-BUST-FLAG / DRINKER-WOULD-BUST):
+  // clamped(current + delta) >= alcohol_max. The Last Call reset and Overkill
+  // boundary below are reference policy isolated in U06/U21.
+  const bool bust_threshold = would_bust_on_drink(current, delta, alcohol_max);
+  if (bust_threshold) {
     if (last_call) {
       // Last Call: only an Overkill (exceeding Max by +10) finishes Fam;
       // otherwise reset to Max - 6 (clamped at 0). Boundary policy U06/U21.
@@ -1700,7 +2410,9 @@ DrinkApplication apply_intoxication_delta(const RulesCatalog& catalog,
   }
 
   BustPolicyResult applied = reference;
-  if (hooks.evaluate_bust) {
+  // U06/U21 hook only covers the unproven Last Call / Overkill policy; it is
+  // never consulted for the proven Safe (below-threshold) outcome.
+  if (bust_threshold && hooks.evaluate_bust) {
     applied = hooks.evaluate_bust(clamped, alcohol_max, is_fam, active_fam_rule_id, reference);
   }
   app.outcome = applied.outcome;
@@ -1725,18 +2437,17 @@ FemmeBlessingResult evaluate_femme_blessing(const RulesCatalog& catalog, int act
   if (!behavior.valid || behavior.blocked || !behavior.femme_blessing) {
     return result;
   }
+  (void)hooks;
   // "Unless you drink alcohol stronger than Femme's, your Max Intoxication
-  // decreases by 10": reference predicate player_abv <= fam_abv (U11).
-  const bool reference = player_glass_abv <= fam_glass_abv;
-  const bool triggered = hooks.femme_blessing_triggers
-                             ? hooks.femme_blessing_triggers(player_glass_abv, fam_glass_abv,
-                                                             reference)
-                             : reference;
+  // decreases by 10": proven comparator 0x144dd55f0 (playerAcc <= famAcc,
+  // tie/zero inclusive) and max-down 0x144deb260 (amount 10 from rule text;
+  // base-max source and restore remain U20).
+  const bool triggered = femme_trigger(player_glass_abv, fam_glass_abv);
   result.triggered = triggered;
   if (!triggered) {
     return result;
   }
-  const int new_max = std::max(0, player_alcohol_max - 10); // clamp policy U20
+  const int new_max = femme_max_down(player_alcohol_max, 0, 10);
   result.player_alcohol_max_after = new_max;
   result.events.push_back(event_for(EventType::FemmeBlessingApplied, "FEMME-BLESSING", 1,
                                     new_max, player_alcohol_max));
@@ -1762,20 +2473,16 @@ CardRequirement evaluate_card_requirement(const RulesCatalog& catalog, int skill
 
   std::vector<int> thresholds;
   const int rank_count = static_cast<int>(skill->ranks.size());
-  thresholds.reserve(static_cast<std::size_t>(rank_count));
-  for (int rank = 0; rank < rank_count; ++rank) {
-    int threshold = 0;
-    if (!skill->rank_required_alcohol.empty()) {
-      const int index =
-          std::min(rank, static_cast<int>(skill->rank_required_alcohol.size()) - 1);
-      const int base = skill->rank_required_alcohol[static_cast<std::size_t>(index)];
-      threshold = skill->rank_mode == RankAlcoholMode::OffsetFromAlcoholMax ? alcohol_max + base
-                                                                             : base;
-    } else if (skill->has_required_alcohol) {
-      threshold = skill->required_alcohol;
-    }
-    thresholds.push_back(threshold);
-  }
+  // Proven FillRankRequiredAlcohol semantics (0x144dcfc10; SKILL-RANK-MATH).
+  // bRequiredAlcoholIsPercentage is absent in the extracted skill assets
+  // (p39 U07 data facts), so its default false is used here.
+  const std::optional<int> required_alcohol =
+      skill->has_required_alcohol ? std::optional<int>(skill->required_alcohol) : std::nullopt;
+  const std::array<int, 4> filled = fill_rank_required_alcohol(
+      skill->rank_required_alcohol, skill->rank_mode, required_alcohol,
+      /*required_is_percentage=*/false, alcohol_max);
+  const int threshold_count = std::max(0, std::min(rank_count, 4));
+  thresholds.assign(filled.begin(), filled.begin() + threshold_count);
 
   const FamRuleBehavior behavior = describe_fam_rule(catalog, active_fam_rule_id);
   if (behavior.valid && !behavior.blocked && behavior.card_requirement_bonus != 0 &&
@@ -2008,7 +2715,18 @@ SkillUseOutcome resolve_skill_use(const RulesCatalog& catalog, int skill_id,
     case 2:
       out.glasses_to_drink = 2;
       out.halve_gain_chance = params.halve_gain_chance;
-      out.halve_gain_proc = roll_percent(params.halve_gain_chance, false);
+      // Proven Double-Fist protocol (MULTIPLY-ALCO-EFFECT): effect is absent at
+      // rank 0 (no roll); otherwise roll = RandomIntegerInRange(1,100) and the
+      // MultiplyAlco effect activates when RandomPercent >= roll.
+      if (params.halve_gain_chance > 0) {
+        int roll = 0;
+        out.halve_gain_proc =
+            random_percent_succeeds(params.halve_gain_chance, rng, &roll);
+        out.events.push_back(event_for(EventType::SkillEffectRolled, "SKILL-USE",
+                                       skill_id, roll, out.halve_gain_proc ? 1 : 0));
+      } else {
+        out.halve_gain_proc = false;
+      }
       break;
     case 3:
       out.intoxication_delta = params.intoxication_delta;
@@ -2238,7 +2956,7 @@ const std::vector<LoopTransitionRef>& bar_loop_transitions() {
        "Glass return/cheer choreography point (After Cheer / Start Return Glass to Center / "
        "timeline callbacks)",
        "apply_intoxication_delta() BustEvaluated (BUST); evaluate_femme_blessing() "
-       "(FEMME-BLESSING); U06/U11"},
+       "(FEMME-TRIGGER); U06/U20"},
       {"T11", "DrawCard", "SuggestChangeRules", Confidence::Confirmed, "confirmed",
        "Card draw/discard finished and skill-item loop drained",
        "advance_fam_rule_gauge() (FAM-GAUGE); tick_buff_cards() (BUFF-CARDS); U12/U17"},
@@ -2253,7 +2971,7 @@ const std::vector<LoopTransitionRef>& bar_loop_transitions() {
        "key_item_for_fam_defeat_skill() / grant_key_item() (KEY-ITEM); U16 rewards"},
       {"T15", "ReduceAlcohol", "PlayDrinkToBoard", Confidence::Confirmed, "confirmed",
        "State entry",
-       "apply_intoxication_delta() floor clamp (BUST); U13"},
+       "apply_intoxication_delta() floor clamp (BUST); DRINKER-SET-CURRENT resolved"},
       {"T16", "CustomDeck", "1stCheers", Confidence::Confirmed, "confirmed",
        "State entry / deck setup",
        "build_turn_glasses() / catalog.deck_templates lookup (DECK-TEMPLATE, DECK-PATTERN); U18"},
