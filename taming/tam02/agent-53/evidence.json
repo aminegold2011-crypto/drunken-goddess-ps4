@@ -1,0 +1,46 @@
+{
+  "agent": 53,
+  "task": "tam02",
+  "branch": "agent-53/help-tam02",
+  "harness": "C:\\taming\\tools\\compile_acs.py",
+  "command": "python tools\\compile_acs.py --src work\\slice53 --out work\\slice53_1.json --log work\\slice53_1.log",
+  "tree": "C:\\taming\\newpass7 (388 .cs) + 5 overrides from this branch",
+  "references": 168,
+  "baseline": {
+    "exit": 1,
+    "errors": 17031,
+    "files_with_errors": 282,
+    "error_codes_top": {"CS0030": 9238, "CS0019": 2276, "CS1061": 1904, "CS0266": 1049, "CS0037": 826, "CS0122": 555}
+  },
+  "after_overrides": {
+    "exit": 1,
+    "errors": 16981,
+    "files_with_errors": 277,
+    "seconds": 4.8,
+    "error_codes_top": {"CS0030": 9231, "CS0019": 2273, "CS1061": 1877, "CS0266": 1046, "CS0037": 826, "CS0122": 546}
+  },
+  "delta": {
+    "errors": -50,
+    "files_with_errors": -5,
+    "regressions_or_other_file_changes": 0,
+    "per_file": [
+      {"file": "TutorialPopup.cs", "before": 17, "after": 0},
+      {"file": "Reception/Utils/GameObjectUtils.cs", "before": 14, "after": 0},
+      {"file": "MenuButton.cs", "before": 11, "after": 0},
+      {"file": "Reception/Data/LanguageData.cs", "before": 4, "after": 0},
+      {"file": "SleepCutActionTable.cs", "before": 4, "after": 0}
+    ]
+  },
+  "override_hashes": [
+    {"file": "TutorialPopup.cs", "sha256": "08641947a7e5d83e920a281c974334438afecfe86c724623712161e7a7af01be", "bytes": 2226, "markers": 0},
+    {"file": "Reception/Utils/GameObjectUtils.cs", "sha256": "d2ca964f171a4f1e025c472d7ad3fdce61882d53a4eccbdfef1624221a6a240d", "bytes": 3115, "markers": 0},
+    {"file": "MenuButton.cs", "sha256": "e519e3836080a5791033be33155c58988c60a80139291192388c93b4edbb4b32", "bytes": 1971, "markers": 0},
+    {"file": "Reception/Data/LanguageData.cs", "sha256": "50f8fae602d30045c82fb54a755afdf3393b69d3e91c5ba795b9a37fd32bde8c", "bytes": 1321, "markers": 0},
+    {"file": "SleepCutActionTable.cs", "sha256": "7a1bc69f4c33101d1a6b20bb2505e182a81ebb84b6c3407d9840292e4cac1a19", "bytes": 2263, "markers": 0}
+  ],
+  "markers_regex": "Cpp2IL|NoteDecompilerIssue|//IL_|Unmanaged memory|Method not found",
+  "limitations": [
+    "No Unity Editor/iOS build was run; verification is Roslyn compile only against Unity 6000.0.85f1 reference assemblies.",
+    "Recovered Assembly-CSharp.dll itself is a managed AssetRipper/Cpp2IL reconstruction; behavior beyond the lifted IL is documented as hypotheses in MANIFEST.agent-53.json."
+  ]
+}
