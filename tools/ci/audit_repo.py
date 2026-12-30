@@ -1072,7 +1072,12 @@ _IOS_QUICK_TOKENS = (
 _IOS_SELF_SCAN_EXEMPT = {"tools/ci/audit_repo.py", "tools/ci/test_audit_repo.py"}
 # Vendored third-party decoder (public-domain stb_image.h): upstream comments/API
 # name its "iPhone PNG" (CgBI) handling; unrelated to the clean-room iOS port.
-_IOS_VENDOR_SCAN_EXEMPT = {"tools/assets/native/third_party/stb_image.h"}
+_IOS_VENDOR_SCAN_EXEMPT = {
+    "tools/assets/native/third_party/stb_image.h",
+    # Upstream unmodified stb_image.h vendored for render PNG decode (p23);
+    # its public-domain header comments mention Apple/iPhone PNG support.
+    "third_party/stb/stb_image.h",
+}
 _IOS_POLICY_DOC_PREFIXES = (
     "docs/",
     "reports/",

@@ -3,6 +3,9 @@
 # into an unsigned fake PKG and verify every staging/extraction layer.
 #
 # Pipeline (task s14; see docs/ps4/packaging.md section 8):
+#   0. When building the app with DG_RENDER_PS4_GNM=ON (default): build
+#      opengnm-psbc, compile + validate the seven GNM .sb shaders and build
+#      OpenGNM's Orbis libopengnm.a (scripts/ps4/ci/gnm_prepare.sh).
 #   1. Obtain the app binary: prebuilt PS4_EBOOT, prebuilt PS4_ELF, or build
 #      the CMake target (default drunken_goddess) with the verified OpenOrbis
 #      v0.5.4 headers/libs/link.x and host LLVM clang/clang++/ld.lld.
@@ -14,10 +17,12 @@
 #        - full mode: use --bundle-dir (validated with
 #          tools/ps4/validate_asset_manifest.py --verify-payloads, lock/index
 #          consistency, 2.5 GiB budget and x12 reference hashes).
-#      The script stages eboot/sce_sys/sce_module/assets, runs build_pkg.py
-#      (sfo -> create-gp4 -> pkg_build -> pkg_validate 28/28 [OK]), verifies
-#      the fake PKG magic, extracts it with pkg_extract and compares every
-#      inner-PFS staged file by size + SHA-256, then writes package-report.json.
+#      The script stages eboot/sce_sys/sce_module/assets (+ assets/shaders/*.sb
+#      when GNM is ON so the console path /app0/assets/shaders resolves), runs
+#      build_pkg.py (sfo -> create-gp4 -> pkg_build -> pkg_validate 28/28 [OK]),
+#      verifies the fake PKG magic, extracts it with pkg_extract and compares
+#      every inner-PFS staged file by size + SHA-256, then writes
+#      package-report.json.
 #   4. Write build-info.txt and SHA256SUMS.txt covering every artifact/log.
 #
 # Works on ubuntu-latest CI (Linux bin/ tools + clang-18/lld-18) and under Git
@@ -34,7 +39,12 @@
 #   PS4_EBOOT                          optional prebuilt fSELF eboot.bin
 #   PS4_PACKAGE_DRY_RUN                1 = validate/plan only (no PKG/extract)
 #   PS4_CMAKE_TARGET                   CMake target to build (default drunken_goddess)
-#   PS4_RENDER_PS4_GNM                 DG_RENDER_PS4_GNM value (default OFF)
+#   PS4_RENDER_PS4_GNM                 DG_RENDER_PS4_GNM value (default ON)
+#   PS4_SHADER_DIR                     optional prebuilt .sb shader dir to stage
+#                                      (default: the validated build output when
+#                                      GNM is ON and the app is built here)
+#   GLSLANG_VALIDATOR / GLSLANG_ROOT   glslang CLI or install prefix (GNM ON)
+#   PS4_PSBC_WORK / PS4_PSBC_DIST      optional persistent opengnm-psbc caches
 #   PS4_CLANG / PS4_CXX / PS4_LD / PS4_AR / PS4_RANLIB
 #                                      host LLVM tools (default clang-18/..., ld.lld-18/...)
 #   PS4_CMAKE_GENERATOR                optional CMake generator override
@@ -51,8 +61,6 @@
 #                                      (default 0)
 #   PS4_SPLIT_CHUNK_BYTES              max bytes per split part (default 1992294400
 #                                      = 1,900 MiB; must be < 2 GiB)
-#   PS4_SHADER_DIR                     optional host dir of compiled GNM *.sb shaders
-#                                      staged at assets/shaders/<name>
 #   PS4_PREPARED_MOVIES_MANIFEST       optional host path of prepared_movies_manifest.json
 #                                      staged at assets/prepared_movies_manifest.json
 #   PS4_EXTRA_FILES                    optional newline-separated HOST<TAB>STAGE_REL
@@ -85,10 +93,10 @@ BUNDLE_DIR="${PS4_BUNDLE_DIR:-}"
 ELF_INPUT="${PS4_ELF:-}"
 EBOOT_INPUT="${PS4_EBOOT:-}"
 CMAKE_TARGET="${PS4_CMAKE_TARGET:-drunken_goddess}"
-RENDER_GNM="${PS4_RENDER_PS4_GNM:-OFF}"
+RENDER_GNM="${PS4_RENDER_PS4_GNM:-ON}"
 SPLIT_RELEASE="${PS4_SPLIT_RELEASE:-0}"
 SPLIT_CHUNK_BYTES="${PS4_SPLIT_CHUNK_BYTES:-1992294400}"
-SHADER_DIR="${PS4_SHADER_DIR:-}"
+SHADER_DIR_INPUT="${PS4_SHADER_DIR:-}"
 PREPARED_MANIFEST="${PS4_PREPARED_MOVIES_MANIFEST:-}"
 EXTRA_FILES="${PS4_EXTRA_FILES:-}"
 REFERENCE_DIR="${PS4_REFERENCE_DIR:-}"
@@ -109,9 +117,13 @@ case "$SPLIT_RELEASE" in
     0 | 1) ;;
     *) die "PS4_SPLIT_RELEASE must be 0 or 1 (got '$SPLIT_RELEASE')" ;;
 esac
+case "$RENDER_GNM" in
+    ON | OFF) ;;
+    *) die "PS4_RENDER_PS4_GNM must be 'ON' or 'OFF' (got '$RENDER_GNM')" ;;
+esac
 [[ "$SPLIT_CHUNK_BYTES" =~ ^[0-9]+$ ]] || die "PS4_SPLIT_CHUNK_BYTES must be a positive integer (got '$SPLIT_CHUNK_BYTES')"
-if [[ -n "$SHADER_DIR" && ! -d "$SHADER_DIR" ]]; then
-    die "PS4_SHADER_DIR='$SHADER_DIR' is not a directory"
+if [[ -n "$SHADER_DIR_INPUT" && ! -d "$SHADER_DIR_INPUT" ]]; then
+    die "PS4_SHADER_DIR='$SHADER_DIR_INPUT' is not a directory"
 fi
 if [[ -n "$PREPARED_MANIFEST" && ! -f "$PREPARED_MANIFEST" ]]; then
     die "PS4_PREPARED_MOVIES_MANIFEST='$PREPARED_MANIFEST' not found"
@@ -199,6 +211,9 @@ choose_tool() {
 PYTHON_BIN="$(choose_tool "${PYTHON:-}" python3 python)"
 pick_tool sha256sum >/dev/null || die "required host tool not found on PATH: sha256sum"
 pick_tool od >/dev/null || die "required host tool not found on PATH: od"
+
+# shellcheck source=gnm_prepare.sh
+source "$SCRIPT_DIR/gnm_prepare.sh"
 
 [[ -d "$TOOLCHAIN" ]] \
     || die "OpenOrbis toolchain not found at '$TOOLCHAIN'. Run scripts/ps4/ci/install-openorbis-ci.sh first or set OO_PS4_TOOLCHAIN/OPENORBIS_ROOT."
@@ -304,10 +319,23 @@ if [[ -n "$EBOOT_INPUT" ]]; then
     log "using supplied fSELF eboot.bin: $EBOOT_INPUT"
 fi
 
+GNM_CMAKE_ARGS=()
+GNM_LOCAL_BUILD=0
+SHADER_STAGE_DIR="$SHADER_DIR_INPUT"
 if [[ -n "$ELF_INPUT" ]]; then
     cp "$ELF_INPUT" "$APP_ELF"
     HAVE_ELF=1
 elif [[ "$NEED_BUILD" == 1 ]]; then
+    if [[ "$RENDER_GNM" == ON ]]; then
+        log "GNM renderer enabled (DG_RENDER_PS4_GNM=ON): preparing opengnm-psbc, .sb shaders and libopengnm.a"
+        prepare_gnm_toolchain
+        GNM_LOCAL_BUILD=1
+        if [[ -z "$SHADER_STAGE_DIR" ]]; then
+            SHADER_STAGE_DIR="$OUT_DIR/app0/assets/shaders"
+        fi
+    else
+        log "GNM renderer disabled (DG_RENDER_PS4_GNM=OFF): using nullptr GCM hook stub"
+    fi
     GEN_ARGS=()
     if [[ -n "${PS4_CMAKE_GENERATOR:-}" ]]; then
         GEN_ARGS=(-G "$PS4_CMAKE_GENERATOR")
@@ -334,6 +362,7 @@ elif [[ "$NEED_BUILD" == 1 ]]; then
         "-DCMAKE_BUILD_TYPE=Release" \
         "-DDG_BUILD_TESTS=OFF" \
         "-DDG_RENDER_PS4_GNM=$RENDER_GNM" \
+        "${GNM_CMAKE_ARGS[@]}" \
         "-DPS4_CLANG=$(native "$CLANG_BIN")" \
         "-DPS4_CLANGXX=$(native "$CXX_BIN")" \
         "-DPS4_LD=$(native "$LD_BIN")" \
@@ -437,8 +466,8 @@ fi
 if [[ "${PS4_PACKAGE_NO_HARDLINK:-0}" == 1 ]]; then
     PKG_ARGS+=(--no-hardlink)
 fi
-if [[ -n "$SHADER_DIR" ]]; then
-    PKG_ARGS+=(--shader-dir "$(native "$SHADER_DIR")")
+if [[ -n "$SHADER_STAGE_DIR" ]]; then
+    PKG_ARGS+=(--shader-dir "$(native "$SHADER_STAGE_DIR")")
 fi
 if [[ -n "$PREPARED_MANIFEST" ]]; then
     PKG_ARGS+=(--extra-file "$(native "$PREPARED_MANIFEST")" "assets/prepared_movies_manifest.json")
@@ -559,8 +588,8 @@ if [[ "$MODE" == full ]]; then
 elif [[ -n "$REFERENCE_DIR" ]]; then
     REPRO_ARGS+=(--reference-dir "$REFERENCE_DIR")
 fi
-if [[ -n "$SHADER_DIR" ]]; then
-    REPRO_ARGS+=(--shader-dir "$SHADER_DIR")
+if [[ -n "$SHADER_STAGE_DIR" ]]; then
+    REPRO_ARGS+=(--shader-dir "$SHADER_STAGE_DIR")
 fi
 if [[ -n "$PREPARED_MANIFEST" ]]; then
     REPRO_ARGS+=(--prepared-movies-manifest "$PREPARED_MANIFEST")
@@ -593,6 +622,18 @@ log "writing reproduce.sh"
     printf 'cmake_generator=%s\n' "$GENERATOR_LABEL"
     printf 'cmake_target=%s\n' "$CMAKE_TARGET"
     printf 'render_ps4_gnm=%s\n' "$RENDER_GNM"
+    printf 'gnm_backend=%s\n' "$([[ "$RENDER_GNM" == ON ]] && printf 'opengnm' || printf 'nullptr-hook')"
+    if [[ "$GNM_LOCAL_BUILD" == 1 ]]; then
+        printf 'psbc_bytes=%s\n' "$(size_of "$GNM_PSBC_BIN")"
+        printf 'psbc_sha256=%s\n' "$(sha256_of "$GNM_PSBC_BIN")"
+        printf 'libopengnm_bytes=%s\n' "$(size_of "$GNM_LIBOPENGNM")"
+        printf 'libopengnm_sha256=%s\n' "$(sha256_of "$GNM_LIBOPENGNM")"
+        printf 'shader_manifest_sha256=%s\n' "$(sha256_of "$OUT_DIR/shader-manifest.json")"
+    fi
+    if [[ "$RENDER_GNM" == ON && -n "$SHADER_STAGE_DIR" ]]; then
+        printf 'shader_sb_count=%s\n' "$(find "$SHADER_STAGE_DIR" -maxdepth 1 -name '*.sb' -type f | wc -l | tr -d ' \r\n')"
+        printf 'shaders_console_path=/app0/assets/shaders\n'
+    fi
     printf 'package_mode=%s\n' "$MODE"
     printf 'package_dry_run=%s\n' "$DRY_RUN"
     printf 'content_id=%s\n' "$CONTENT_ID"
@@ -616,7 +657,7 @@ log "writing reproduce.sh"
     printf 'split_release=%s\n' "$SPLIT_RELEASE"
     printf 'split_chunk_bytes=%s\n' "$SPLIT_CHUNK_BYTES"
     printf 'reproduce_script=reproduce.sh\n'
-    printf 'shader_dir=%s\n' "${SHADER_DIR:-none}"
+    printf 'shader_dir=%s\n' "${SHADER_STAGE_DIR:-none}"
     printf 'prepared_movies_manifest=%s\n' "${PREPARED_MANIFEST:-none}"
     printf 'extra_file_count=%s\n' "${#EXTRA_HOSTS[@]}"
     if [[ ${#EXTRA_HOSTS[@]} -gt 0 ]]; then

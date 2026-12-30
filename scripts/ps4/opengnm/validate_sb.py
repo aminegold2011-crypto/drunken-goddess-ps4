@@ -58,6 +58,8 @@ REQUIRED_SHADERS = {
     "dg_2d.frag.sb": GNM_SHADER_PIXEL,
     "tri_static.vert.sb": GNM_SHADER_VERTEX,
     "tri_static.frag.sb": GNM_SHADER_PIXEL,
+    "dg_scene3d.vert.sb": GNM_SHADER_VERTEX,
+    "dg_scene3d.frag.sb": GNM_SHADER_PIXEL,
 }
 
 STAGE_BY_SUFFIX = {
@@ -224,7 +226,7 @@ def main(argv=None) -> int:
     parser.add_argument(
         "--allow-missing-required",
         action="store_true",
-        help="Only validate .sb files present (do not require the 5 renderer shaders)",
+        help="Only validate .sb files present (do not require the 7 renderer shaders)",
     )
     args = parser.parse_args(argv)
 

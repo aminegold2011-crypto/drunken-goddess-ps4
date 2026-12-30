@@ -13,7 +13,7 @@
 #      (cmake/toolchains/ps4.cmake) with the real GNM backend, then inspect ELF
 #      headers / DT_NEEDED / undefined imports with readelf.
 #   5. Wrap each ELF with create-fself (eboot.bin) and package each app as an
-#      unsigned fake PKG with the 5 validated .sb shaders staged under
+#      unsigned fake PKG with the 7 validated .sb shaders staged under
 #      assets/shaders -> /app0/assets/shaders on console. The video smoke app
 #      (s10) drives Ps4VideoPresenter + the GNM async flip queue.
 #   6. Write build-info.txt + SHA256SUMS.txt in $PS4_OUT_DIR for upload.
@@ -37,6 +37,9 @@
 #                                      ld.lld-18, llvm-ar-18, llvm-ranlib-18)
 #   PS4_COMPAT_LIBDIR                  optional libssl1.1 compat dir for
 #                                      PkgTool.Core (same as build-ps4-runtime.sh)
+#   PS4_PSBC_WORK / PS4_PSBC_DIST      optional persistent opengnm-psbc build
+#                                      cache dirs (default $PS4_BUILD_ROOT/...)
+#                                      so local/CI reruns reuse compiled objects
 #   PS4_GNM_SKIP_PKG=1                 skip fake-PKG packaging (debug only)
 set -euo pipefail
 
@@ -134,10 +137,10 @@ pick_tool tee >/dev/null || die "required host tool not found on PATH: tee"
 if [[ -n "${GLSLANG_VALIDATOR:-}" ]]; then
     GLSLANG_BIN="$(resolve_tool "$GLSLANG_VALIDATOR")" \
         || die "GLSLANG_VALIDATOR not found: $GLSLANG_VALIDATOR"
-elif [[ -n "${GLSLANG_ROOT:-}" && -x "${GLSLANG_ROOT%/}/bin/glslang" ]]; then
-    GLSLANG_BIN="${GLSLANG_ROOT%/}/bin/glslang"
-elif [[ -x "/opt/pacbrew/ps4/glslang-16.7.0/bin/glslang" ]]; then
-    GLSLANG_BIN="/opt/pacbrew/ps4/glslang-16.7.0/bin/glslang"
+elif [[ -n "${GLSLANG_ROOT:-}" && -f "${GLSLANG_ROOT%/}/bin/glslang${EXE}" ]]; then
+    GLSLANG_BIN="${GLSLANG_ROOT%/}/bin/glslang${EXE}"
+elif [[ -f "/opt/pacbrew/ps4/glslang-16.7.0/bin/glslang${EXE}" ]]; then
+    GLSLANG_BIN="/opt/pacbrew/ps4/glslang-16.7.0/bin/glslang${EXE}"
 elif GLSLANG_BIN="$(pick_tool glslang glslangValidator glslang.exe glslangValidator.exe)"; then
     :
 else
@@ -243,9 +246,9 @@ log "shader target: $SHADER_TARGET"
 # ---------------------------------------------------------------------------
 # 1. Build opengnm-psbc (pinned upstream repositories)
 # ---------------------------------------------------------------------------
-PSBC_WORK="$BUILD_ROOT/psbc-work"
-PSBC_DIST="$BUILD_ROOT/psbc-dist"
-mkdir -p "$PSBC_DIST"
+PSBC_WORK="${PS4_PSBC_WORK:-$BUILD_ROOT/psbc-work}"
+PSBC_DIST="${PS4_PSBC_DIST:-$BUILD_ROOT/psbc-dist}"
+mkdir -p "$PSBC_WORK" "$PSBC_DIST"
 log "building opengnm-psbc from pinned upstream sources (scripts/ps4/opengnm/build_psbc.py)"
 PSBC_ARGS=(
     "$REPO_ROOT/scripts/ps4/opengnm/build_psbc.py"
@@ -284,7 +287,7 @@ if ! run_logged "$OUT_DIR/shader-compile.log" \
     die "shader compilation failed (log: $OUT_DIR/shader-compile.log)"
 fi
 
-for sb in clear.frag.sb dg_2d.vert.sb dg_2d.frag.sb tri_static.vert.sb tri_static.frag.sb; do
+for sb in clear.frag.sb dg_2d.vert.sb dg_2d.frag.sb tri_static.vert.sb tri_static.frag.sb dg_scene3d.vert.sb dg_scene3d.frag.sb; do
     [[ -s "$SHADER_SB/$sb" ]] || die "expected shader output missing or empty: $SHADER_SB/$sb"
 done
 
@@ -554,7 +557,7 @@ glslang_line="$("$GLSLANG_BIN" --version 2>&1 | sed -n '1p')"
         printf '%s_imports=%s\n' "$name" "$(wc -l < "$OUT_DIR/$name.imports.txt" | tr -d ' \r\n')"
         printf '%s_sce_imports=%s\n' "$name" "$(grep -c '^sce' "$OUT_DIR/$name.imports.txt" || true)"
     done
-    for sb in clear.frag.sb dg_2d.frag.sb dg_2d.vert.sb tri_static.frag.sb tri_static.vert.sb; do
+    for sb in clear.frag.sb dg_2d.frag.sb dg_2d.vert.sb tri_static.frag.sb tri_static.vert.sb dg_scene3d.frag.sb dg_scene3d.vert.sb; do
         printf 'shader_%s_bytes=%s\n' "${sb%.sb}" "$(size_of "$OUT_DIR/app0/assets/shaders/$sb")"
     done
     printf 'shader_manifest=shader-manifest.json (%s shaders)\n' \

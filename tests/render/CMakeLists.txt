@@ -63,3 +63,15 @@ else()
 endif()
 
 add_test(NAME software_backend_parity_host COMMAND dg_software_backend_parity_tests)
+
+# Task p23: GNM 3D scene plan + sink emission layer (host-testable part of the
+# PS4 GNM 3D renderer in src/render/ps4/gnm_scene3d.cpp).
+add_executable(dg_gnm_scene3d_tests test_gnm_scene3d.cpp)
+target_link_libraries(dg_gnm_scene3d_tests PRIVATE dg_scene3d)
+if(MSVC)
+  target_compile_options(dg_gnm_scene3d_tests PRIVATE /W4 /permissive-)
+else()
+  target_compile_options(dg_gnm_scene3d_tests PRIVATE -Wall -Wextra -Wpedantic)
+endif()
+
+add_test(NAME gnm_scene3d_host COMMAND dg_gnm_scene3d_tests)
