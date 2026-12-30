@@ -48,6 +48,15 @@ add_executable(dg_search_collection_tests
 target_include_directories(dg_search_collection_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/..")
 target_link_libraries(dg_search_collection_tests PRIVATE dg_search_collection dg_warnings)
 
+# p06/agent-50 folded native vectors: 17 acquire + 14 eligibility + 7 draw +
+# 2 build = 40 vectors from shipping-exe Unicorn execution.
+add_executable(dg_search_p06_vectors_tests test_p06_native_vectors.cpp)
+target_include_directories(dg_search_p06_vectors_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/..")
+target_compile_definitions(dg_search_p06_vectors_tests PRIVATE
+  "DG_P06_AGENT50_VECTORS_PATH=\"${CMAKE_CURRENT_SOURCE_DIR}/../../analysis/gameplay/p06_agent50_conformance_vectors.json\"")
+target_link_libraries(dg_search_p06_vectors_tests PRIVATE
+  dg_search_collection dg_gameplay_data dg_warnings)
+
 # r18 search-mode/collection runtime adapter tests (requires dg_save from root).
 if(TARGET dg_search_runtime)
   add_executable(dg_search_runtime_tests test_search_runtime.cpp)
@@ -109,6 +118,7 @@ if(NOT DG_TARGET_PS4)
   add_test(NAME gameplay.loader COMMAND dg_gameplay_loader_tests)
   add_test(NAME gameplay.rules COMMAND dg_gameplay_rules_tests)
   add_test(NAME gameplay.search_collection COMMAND dg_search_collection_tests)
+  add_test(NAME gameplay.search_p06_vectors COMMAND dg_search_p06_vectors_tests)
   if(TARGET dg_search_runtime_tests)
     add_test(NAME gameplay.search_runtime COMMAND dg_search_runtime_tests)
   endif()
