@@ -85,9 +85,11 @@ namespace dg::gameplay::search_runtime {
 struct AssignmentPolicy {
   // Native DrawSearchAssignments seed_pair[1] LCG state (only the low 32 bits
   // are used; NativeLcg32). Native BuildSearchAssignments 0x144e2a3f0 seeds
-  // the pair from one CRT rand() result; the process srand source and exact
-  // CRT call order remain C09/B03 open items. This explicit deterministic
-  // seed drives replayable host placement.
+  // the pair from one CRT rand() result. C09 FixedSeed branch source is
+  // statically resolved (r15d must-zero -> srand(0) and global state 0 at
+  // 0x144468878/0x144468880); default path seeds CRT/state from two QPC low
+  // dwords. Exact process-wide CRT call order remains residual, so this
+  // explicit deterministic seed drives replayable host placement.
   std::uint64_t soul_seed = 0x5245475231380001ULL;
   // Rabbit memo generation is outside p06 U05 (reward/memo gating only);
   // this seed drives the explicit host builder below.
@@ -106,7 +108,10 @@ struct AssignmentPolicy {
 //   state.final_flag_satisfied; seed_state = low32(policy.soul_seed);
 //   param3_byte = 0 when state.last_result == Lose else 1 (recovered mode
 //   matrix: 0 accepts AppearOn=Lose pass 1 only, nonzero accepts Win pass
-//   1+2; idle/None uses the normal pool); spot_by_enum + level_data from
+//   1+2; fresh-result native provenance is bIsWon via ByWin/ByLose ->
+//   0x144e175b0 -> 0x144e2e4e0 -> 0x144e2a3f0 -> 0x144e2c080, resumed save
+//   restores via 0x144e357c0 instead; idle/None uses the normal pool);
+//   spot_by_enum + level_data from
 //   apply_recovered_catalog_defaults() (agent-39 enum table + cooked level
 //   CDO defaults 3 / 80 / {8,7,3,9}).
 search_placement::CatalogDrawContext make_recovered_draw_context(
