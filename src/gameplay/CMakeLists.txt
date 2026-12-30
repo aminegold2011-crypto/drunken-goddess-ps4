@@ -120,6 +120,7 @@ if(TARGET dg_core_state AND TARGET dg_bar_rules AND TARGET dg_scoring
   add_library(dg_gameplay_session STATIC
     main_game_session.cpp
     p16_agent12_fam_session.cpp
+    p16_agent37_fam_session.cpp
   )
   add_library(dg::gameplay::session ALIAS dg_gameplay_session)
   target_include_directories(dg_gameplay_session PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/..")
