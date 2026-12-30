@@ -12,8 +12,9 @@ run-name: "ps4-ci ${{ github.ref_name }} run ${{ github.run_number }}"
 # (dg_ps4_firstlight, dg_ps4_ui2d, dg_ps4_video_smoke ELF/OELF/fake PKG with
 # /app0/assets/shaders),
 # builds and validates the full app + asset-bundle fake PKG (fixture mode by
-# default, full mode with a supplied x12 bundle dir), and uploads all artifact
-# sets. No secrets are used.
+# default, full mode with a supplied x12 bundle dir), builds the p65 PS4
+# input/save smoke ELF/OELF/eboot + fake PKG (TPAD/scePad + save-root checks;
+# console run PENDING), and uploads all artifact sets. No secrets are used.
 on:
   workflow_dispatch:
     inputs:
@@ -701,6 +702,132 @@ jobs:
               echo ""
               echo '```text'
               tail -n 45 "${PS4_OUT_DIR}/full-package.pkg-build.txt"
+              echo '```'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  ps4-input-save:
+    name: p65 PS4 input/save smoke ELF + fake PKG build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Preflight runner info
+        run: |
+          set -euo pipefail
+          uname -a
+          nproc
+          free -h
+          df -h / /opt
+          printf 'OpenOrbis %s sha256=%s\n' "$OPENORBIS_VERSION" "$OPENORBIS_SHA256"
+          printf 'libssl1.1 compat deb sha256=%s\n' "$LIBSSL11_DEB_SHA256"
+
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Prepare toolchain install directory
+        run: |
+          set -euo pipefail
+          sudo mkdir -p "$(dirname "$OPENORBIS_ROOT")"
+          sudo chown "$(id -u):$(id -g)" "$(dirname "$OPENORBIS_ROOT")"
+          mkdir -p "$OPENORBIS_ROOT"
+          ls -ld "$(dirname "$OPENORBIS_ROOT")"
+
+      - name: Restore OpenOrbis toolchain cache
+        id: toolchain-cache
+        continue-on-error: true
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ${{ env.OPENORBIS_ROOT }}
+          key: ${{ env.OPENORBIS_CACHE_KEY }}
+
+      - name: Install or verify OpenOrbis toolchain
+        id: toolchain
+        run: bash scripts/ps4/ci/install-openorbis-ci.sh
+
+      - name: Save OpenOrbis toolchain cache
+        if: ${{ success() && steps.toolchain.outputs.reused != 'true' }}
+        continue-on-error: true
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ${{ env.OPENORBIS_ROOT }}
+          key: ${{ env.OPENORBIS_CACHE_KEY }}
+
+      - name: Install clang 18, lld 18, binutils, ninja and PkgTool.Core libssl1.1 compat
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          clang18_show="$(apt-cache show clang-18 2>/dev/null || true)"
+          lld18_show="$(apt-cache show lld-18 2>/dev/null || true)"
+          if ! grep -q '^Package: clang-18$' <<<"$clang18_show" \
+            || ! grep -q '^Package: lld-18$' <<<"$lld18_show"; then
+            echo "::error::clang-18/lld-18 are unavailable on this ubuntu-latest image; pin ubuntu-24.04 or update the CI toolchain, LLVM version and scripts/ps4/ci/* together." >&2
+            exit 1
+          fi
+          sudo apt-get install -y --no-install-recommends clang-18 lld-18 binutils ninja-build
+          clang-18 --version | sed -n '1p'
+          clang++-18 --version | sed -n '1p'
+          ld.lld-18 --version | sed -n '1p'
+          readelf --version | sed -n '1p'
+          ninja --version
+          bash scripts/ps4/ci/install-pkgtool-compat-ci.sh
+
+      - name: Build p65 input/save smoke ELF/OELF/eboot and fake PKG
+        id: smoke
+        env:
+          PS4_COMPAT_LIBDIR: ${{ env.LIBSSL11_ROOT }}/usr/lib/x86_64-linux-gnu
+        run: bash scripts/ps4/ci/build-ps4-input-save-smoke.sh
+
+      - name: Upload p65 input/save smoke ELF and PKG artifacts
+        if: ${{ (success() || steps.smoke.outcome == 'failure') && (github.event_name != 'workflow_dispatch' || inputs.upload_artifacts) }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: ps4-input-save-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.PS4_OUT_DIR }}
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Publish job summary
+        if: ${{ always() }}
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          RUNNER_OS_NAME: ${{ runner.os }}
+          RUNNER_ARCH_NAME: ${{ runner.arch }}
+        run: |
+          set -euo pipefail
+          {
+            echo "## PS4 input/save smoke build (${EVENT_NAME})"
+            echo ""
+            echo "- Runner: \`${RUNNER_OS_NAME}\` / \`${RUNNER_ARCH_NAME}\`"
+            echo "- OpenOrbis: \`${OPENORBIS_VERSION}\` (sha256 \`${OPENORBIS_SHA256}\`)"
+            echo "- Toolchain cache key: \`${OPENORBIS_CACHE_KEY}\`"
+            echo "- PkgTool.Core libssl1.1 compat deb: \`${LIBSSL11_DEB_SHA256}\`"
+            echo "- Console execution: PENDING (no PS4 hardware in CI); this job builds and validates the artifact only."
+            if [ -f "${PS4_OUT_DIR}/build-info.txt" ]; then
+              echo ""
+              echo '```text'
+              cat "${PS4_OUT_DIR}/build-info.txt"
+              echo '```'
+            fi
+            if [ -f "${PS4_OUT_DIR}/SHA256SUMS.txt" ]; then
+              echo ""
+              echo "### Artifact checksums"
+              echo ""
+              echo '```text'
+              cat "${PS4_OUT_DIR}/SHA256SUMS.txt"
+              echo '```'
+            else
+              echo ""
+              echo "p65 input/save smoke build did not produce checksums; see the build log above."
+            fi
+            if [ -f "${PS4_OUT_DIR}/dg_ps4_input_save_smoke.pkg-build.txt" ]; then
+              echo ""
+              echo "### PKG build/validate log (tail)"
+              echo ""
+              echo '```text'
+              tail -n 45 "${PS4_OUT_DIR}/dg_ps4_input_save_smoke.pkg-build.txt"
               echo '```'
             fi
           } >> "$GITHUB_STEP_SUMMARY"

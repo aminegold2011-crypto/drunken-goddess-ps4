@@ -113,6 +113,9 @@ add_subdirectory(src/scoring_ui)
 add_subdirectory(src/slice)
 # r28 runtime persistence service over dg_save/dg_platform/dg_boot_sequence.
 add_subdirectory(src/persistence)
+# p65 PS4 input/save smoke payload (PS4-only executable; host tests in
+# tests/ps4_smoke compile the same core against fake SCE glue).
+add_subdirectory(src/ps4_smoke)
 # r23 settings/pause menu bindings over dg_ui + dg_persistence + dg_audio + dg_loc_ui.
 add_subdirectory(src/settings_ui)
 # r12 real-data boot-to-title runtime slice over converted datasets.
@@ -178,6 +181,8 @@ if(DG_BUILD_TESTS)
   add_subdirectory(tests/bootslice)
   # s12 PS4 runtime entry facade state-machine tests (host only).
   add_subdirectory(tests/ps4_app)
+  # p65 PS4 input/save smoke core host tests (fake OpenOrbis scePad glue).
+  add_subdirectory(tests/ps4_smoke)
   # r11 unified runtime app shell host tests + CLI e2e.
   add_subdirectory(tests/runtime_app)
 endif()
@@ -236,6 +241,10 @@ if(NOT DG_TARGET_PS4)
     dg_runtime_app
     dg_runtime
   )
+else()
+  list(APPEND _dg_required_targets
+    dg_ps4_input_save_smoke
+  )
 endif()
 if(DG_BUILD_TESTS)
   list(APPEND _dg_required_targets
@@ -285,6 +294,7 @@ if(DG_BUILD_TESTS)
     dg_boot_slice_tests
     dg_ps4_app_tests
     dg_runtime_app_tests
+    dg_ps4_smoke_tests
   )
 endif()
 foreach(_dg_required_target IN LISTS _dg_required_targets)

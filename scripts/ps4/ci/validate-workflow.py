@@ -46,7 +46,15 @@ ICON_SCRIPT_REL = Path("scripts/ps4/ci/make_ps4_icon.py")
 FULL_PACKAGE_BUILDER_REL = Path("scripts/ps4/ci/build-ps4-full-package.sh")
 PACKAGE_FULL_SCRIPT_REL = Path("scripts/ps4/package_full.py")
 FIXTURE_BUNDLE_SCRIPT_REL = Path("scripts/ps4/ci/make_fixture_bundle.py")
-EXPECTED_JOBS = ("ps4-samples", "ps4-runtime", "ps4-cross-compile", "ps4-gnm", "ps4-full-package")
+INPUT_SAVE_BUILDER_REL = Path("scripts/ps4/ci/build-ps4-input-save-smoke.sh")
+EXPECTED_JOBS = (
+    "ps4-samples",
+    "ps4-runtime",
+    "ps4-cross-compile",
+    "ps4-gnm",
+    "ps4-full-package",
+    "ps4-input-save",
+)
 EXPECTED_EXECUTED_SCRIPTS = (
     "scripts/ps4/ci/install-openorbis-ci.sh",
     "scripts/ps4/ci/build-ps4-samples.sh",
@@ -56,9 +64,11 @@ EXPECTED_EXECUTED_SCRIPTS = (
     "scripts/ps4/ci/build-ps4-gnm.sh",
     "scripts/ps4/ci/install-pkgtool-compat-ci.sh",
     "scripts/ps4/ci/build-ps4-full-package.sh",
+    "scripts/ps4/ci/build-ps4-input-save-smoke.sh",
 )
 EXPECTED_ARTIFACT_PREFIXES = (
     "ps4-samples-", "ps4-runtime-", "ps4-cross-", "ps4-gnm-", "ps4-full-package-",
+    "ps4-input-save-",
 )
 GLSLANG_VERSION = "16.7.0"
 GLSLANG_SHA256 = "d0b5b4e5c49555481787cbe609dc1852e5b3c2c077d2ff2c1c1286f2d8697b9c"
@@ -166,6 +176,7 @@ def validate(root: Path) -> list[str]:
         FULL_PACKAGE_BUILDER_REL,
         PACKAGE_FULL_SCRIPT_REL,
         FIXTURE_BUNDLE_SCRIPT_REL,
+        INPUT_SAVE_BUILDER_REL,
     ):
         if not (root / script_rel).is_file():
             errors.append(f"missing builder script: {script_rel}")
@@ -425,6 +436,36 @@ def validate(root: Path) -> list[str]:
         ):
             if needle not in package_text:
                 errors.append(f"{PACKAGE_FULL_SCRIPT_REL} does not reference {needle}")
+
+    # Task p65: PS4 input/save smoke payload (real ScePad + sceUserService glue,
+    # DGRS persistence smoke, ELF/OELF/eboot + fake PKG).
+    input_save_job = jobs.get("ps4-input-save")
+    if isinstance(input_save_job, dict):
+        input_save_runs = [
+            str(step.get("run", ""))
+            for step in (input_save_job.get("steps") or [])
+            if isinstance(step, dict)
+        ]
+        if not any("build-ps4-input-save-smoke.sh" in run for run in input_save_runs):
+            errors.append("ps4-input-save job does not run build-ps4-input-save-smoke.sh")
+    input_save_builder = root / INPUT_SAVE_BUILDER_REL
+    if input_save_builder.is_file():
+        input_save_text = input_save_builder.read_text(encoding="utf-8")
+        for needle in (
+            "cmake/toolchains/ps4.cmake",
+            "dg_ps4_input_save_smoke",
+            "libScePad.so",
+            "libSceUserService.so",
+            "DG-PS4-INPUT-SAVE-SMOKE-v1",
+            "scripts/ps4/build_pkg.py",
+            "make_ps4_icon.py",
+            "create-fself",
+            "DGOD00005",
+            "build-info.txt",
+            "SHA256SUMS.txt",
+        ):
+            if needle not in input_save_text:
+                errors.append(f"{INPUT_SAVE_BUILDER_REL} does not reference {needle}")
 
     print(
         f"validate-workflow: checked {WORKFLOW_REL} "
