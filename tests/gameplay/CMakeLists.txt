@@ -244,6 +244,17 @@ target_include_directories(dg_search_p16_agent2_placement_tests PRIVATE "${CMAKE
 target_link_libraries(dg_search_p16_agent2_placement_tests PRIVATE
   dg_search_native_placement dg_search_collection dg_warnings)
 
+# p16 agent-39 recovered level-data defaults + interact enum spot mapping
+# (new files only; links the additive dg_search_p16_agent39 library).
+if(TARGET dg_search_p16_agent39)
+  add_executable(dg_p16_agent39_level_data_tests
+    p16_agent39_level_data_tests.cpp)
+  target_include_directories(dg_p16_agent39_level_data_tests PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}/..")
+  target_link_libraries(dg_p16_agent39_level_data_tests PRIVATE
+    dg_search_p16_agent39 dg_search_collection dg_warnings)
+endif()
+
 if(NOT DG_TARGET_PS4)
   add_test(NAME gameplay.json COMMAND dg_gameplay_json_tests)
   add_test(NAME gameplay.loader COMMAND dg_gameplay_loader_tests)
@@ -257,6 +268,10 @@ if(NOT DG_TARGET_PS4)
   endif()
   if(TARGET dg_search_p16_agent2_placement_tests)
     add_test(NAME gameplay.search_p16_agent2_placement COMMAND dg_search_p16_agent2_placement_tests)
+  endif()
+  if(TARGET dg_p16_agent39_level_data_tests)
+    add_test(NAME gameplay.p16_agent39_level_data_tests
+      COMMAND dg_p16_agent39_level_data_tests)
   endif()
   if(TARGET dg_search_runtime_tests)
     add_test(NAME gameplay.search_runtime COMMAND dg_search_runtime_tests)
