@@ -1,0 +1,75 @@
+{
+  "agent": 58,
+  "task": "tam02",
+  "role": "helper",
+  "branch": "agent-58/help-tam02",
+  "baseline_artifacts": {
+    "taming-unity-export": 18249570915,
+    "taming-scripts": 18248389564
+  },
+  "reference_dll": {
+    "path": "C:/taming/new-export/extracted_tmp/taming/AuxiliaryFiles/GameAssemblies/Assembly-CSharp.dll",
+    "sha256": "2b28d3016b0c2fdfa91c6be8b4d6a93bd07c0222724f1fc929c0a7995c6c3f8d"
+  },
+  "tree": "C:/taming/work/slice58 = C:/taming/newpass7 (388 sources) + 2 overrides",
+  "compiler": "Roslyn csc 10.0.405 via C:/taming/tools/compile_real.py, 168 references",
+  "baseline": {
+    "sources": 388,
+    "refs": 168,
+    "errors": 17031,
+    "files_with_errors": 282,
+    "files_zero_error_zero_markers": 81,
+    "total_markers": 33287
+  },
+  "with_overrides": {
+    "sources": 388,
+    "refs": 168,
+    "errors": 17010,
+    "files_with_errors": 280,
+    "files_zero_error_zero_markers": 83,
+    "total_markers": 33236
+  },
+  "delta": {
+    "errors": -21,
+    "files_with_errors": -2,
+    "files_zero_error_zero_markers": 2,
+    "markers": -51,
+    "other_files_changed": 0
+  },
+  "files": [
+    {
+      "path": "TMPro/Examples/ObjectSpin.cs",
+      "baseline_errors": 11,
+      "after_errors": 0,
+      "baseline_markers": 20,
+      "after_markers": 0,
+      "baseline_sha256": "21b72cf4af08c2acb69abb8d494b31cb7273ef339b2b2bd6da54e86d86fd1b3a",
+      "override_sha256": "0648820dcff73a2d45114b09a75816dcf8c27dd2baa08d9b4f8d797c8640e3bc",
+      "stock_reference": "ObjectSpin.cs; stock package com.unity.textmeshpro 3.2.0-pre.15; identical in 4.0.0-pre.2",
+      "stock_sha256": "8232ee2ec26ad598481e65b616722fcf126aa394fea35cfb5fb2d6574c7f3586",
+      "stock_match": "text-identical after UTF-8 BOM / CRLF / trailing-newline normalization"
+    },
+    {
+      "path": "TMPro/Examples/VertexColorCycler.cs",
+      "baseline_errors": 10,
+      "after_errors": 0,
+      "baseline_markers": 31,
+      "after_markers": 0,
+      "baseline_sha256": "51b0c13e659f16d67f8546b3a8013aedcc3360dbe3ebc5f78b1f6063c863e9ec",
+      "override_sha256": "898a6e7137c59985edca321ab1b5c85d7ef0894fcba674f245c88ea63d191529",
+      "stock_reference": "VertexColorCycler.cs; stock package com.unity.textmeshpro 3.2.0-pre.15; identical in 3.0.6 and 4.0.0-pre.2",
+      "stock_sha256": "b7ab939290ed6e64ef779d91925fa44edea787a5fd73bfd784466f22f53ceb6c",
+      "stock_match": "text-identical after UTF-8 BOM / CRLF / trailing-newline normalization"
+    }
+  ],
+  "verification": {
+    "changed_files_vs_baseline": [
+      "TMPro/Examples/ObjectSpin.cs",
+      "TMPro/Examples/VertexColorCycler.cs"
+    ],
+    "no_new_diagnostics": true,
+    "override_marker_occurrences": 0,
+    "compile_log": "C:/taming/work/slice58.log",
+    "compile_json": "C:/taming/work/slice58.json"
+  }
+}

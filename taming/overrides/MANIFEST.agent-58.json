@@ -1,0 +1,63 @@
+{
+  "agent": 58,
+  "task": "tam02",
+  "role": "helper",
+  "branch": "agent-58/help-tam02",
+  "status": "partial-1",
+  "baseline": {
+    "artifacts": {
+      "taming-unity-export": 18249570915,
+      "taming-scripts": 18248389564
+    },
+    "reference_dll_sha256": "2b28d3016b0c2fdfa91c6be8b4d6a93bd07c0222724f1fc929c0a7995c6c3f8d",
+    "tree": "C:/taming/newpass7 (388 .cs files copied from owner checkpoint-3 state)",
+    "roslyn": "files=388 refs=168 exit=1 errors=17031 files_with_errors=282 zero_error_zero_markers=81 markers=33287",
+    "with_overrides": "files=388 refs=168 exit=1 errors=17010 files_with_errors=280 zero_error_zero_markers=83 markers=33236",
+    "per_file_delta": "2 files dropped to 0 errors (TMPro/Examples/ObjectSpin 11->0, TMPro/Examples/VertexColorCycler 10->0); no other file changed; 0 new diagnostics."
+  },
+  "overrides_root": "taming/overrides/Assets/Scripts/Assembly-CSharp",
+  "files": [
+    {
+      "path": "TMPro/Examples/ObjectSpin.cs",
+      "status": "repaired_zero_error_clean",
+      "changed": true,
+      "errors": 0,
+      "baseline_errors": 11,
+      "after_errors": 0,
+      "baseline_markers": 20,
+      "after_markers": 0,
+      "baseline_sha256": "21b72cf4af08c2acb69abb8d494b31cb7273ef339b2b2bd6da54e86d86fd1b3a",
+      "override_sha256": "0648820dcff73a2d45114b09a75816dcf8c27dd2baa08d9b4f8d797c8640e3bc",
+      "sha256_repaired": "0648820dcff73a2d45114b09a75816dcf8c27dd2baa08d9b4f8d797c8640e3bc",
+      "evidence": "Assembly-CSharp.il TMPro.Examples.ObjectSpin (DLL sha256 2B28D301...): nested enum MotionType { Rotation=0, SearchLight=1, Translation=2 }; fields Motion, TranslationDistance (Vector3), TranslationSpeed (float), SpinSpeed (float), RotationRange (int), m_transform, m_time, m_prevPOS, m_initial_Rotation, m_initial_Position, m_lightColor (Color32), no 'frames' field. Awake RVA 0xbeb98 size 254: m_transform=transform; m_initial_Rotation=m_transform.rotation.eulerAngles; m_initial_Position=m_transform.position; Light light=GetComponent<Light>(); m_lightColor = light!=null ? light.color : Color.black. Update RVA 0xbeca4 size 460: switch on Motion - Rotation calls m_transform.Rotate(0, SpinSpeed*Time.deltaTime, 0); SearchLight adds SpinSpeed*Time.deltaTime to m_time then rotates via Quaternion.Internal_FromEulerRad (Mathf.Sin call at 0x1803B1560 lost in IL) ; Translation adds TranslationSpeed*Time.deltaTime to m_time, computes 4 lost Mathf trig calls (0x1803B2F30 x2, 0x1803B1560 x2), sets m_transform.position and m_prevPOS. Ctor RVA 0xbee7c size 56: TranslationDistance vector initializer (literal lost to default-vector artifact), TranslationSpeed=1, SpinSpeed=5, RotationRange=15. All fields/enum/constants/method structure match stock Unity TextMeshPro 3.2.0-pre.15 'TMP Examples & Extras.unitypackage' ObjectSpin.cs (2342 B source, byte-identical modulo BOM/CRLF/trailing newline); 4.0.0-pre.2 copy is identical.",
+      "source_reference": "com.unity.textmeshpro 3.2.0-pre.15 (Unity package registry) -> package/Package Resources/TMP Examples & Extras.unitypackage -> Assets/TextMesh Pro/Examples & Extras/Scripts/ObjectSpin.cs (sha256 8232ee2e...c7f3586)",
+      "hypotheses": [
+        "IL loss: Mathf.Sin/Cos calls and Vector3 x/y/z constructor inputs in SearchLight/Translation are represented only by 'Method not found @1803B1560' / '@1803B2F30' markers, and the ctor's TranslationDistance literal is reduced to a default Vector3. Reconstructed using the exact stock TMP 3.2.0-pre.15 source that matches every recovered field, enum value, method name/RVA shape and numeric constant (TranslationSpeed=1, SpinSpeed=5, RotationRange=15); TranslationDistance=(5,0,0) and the trig expression follow that stock source and are not independently byte-verified from IL.",
+        "0x1803B1560 and 0x1803B2F30 are inferred to be Mathf.Sin/Mathf.Cos (exact mapping between the two addresses is not needed for the stock expression)."
+      ]
+    },
+    {
+      "path": "TMPro/Examples/VertexColorCycler.cs",
+      "status": "repaired_zero_error_clean",
+      "changed": true,
+      "errors": 0,
+      "baseline_errors": 10,
+      "after_errors": 0,
+      "baseline_markers": 31,
+      "after_markers": 0,
+      "baseline_sha256": "51b0c13e659f16d67f8546b3a8013aedcc3360dbe3ebc5f78b1f6063c863e9ec",
+      "override_sha256": "898a6e7137c59985edca321ab1b5c85d7ef0894fcba674f245c88ea63d191529",
+      "sha256_repaired": "898a6e7137c59985edca321ab1b5c85d7ef0894fcba674f245c88ea63d191529",
+      "evidence": "Assembly-CSharp.il TMPro.Examples.VertexColorCycler (DLL sha256 2B28D301...): field m_TextComponent (TMP_Text); Awake RVA 0xc5148 size 26 -> GetComponent<TMP_Text>(); Start RVA 0xc5170 size 64 -> StartCoroutine(AnimateVertexColors()); AnimateVertexColors RVA 0xc51bc size 54 returns '<AnimateVertexColors>d__3' state machine; MoveNext RVA 0x1e6168 size 1220: on state 0 -> -1, m_TextComponent.ForceMeshUpdate(false,false), textInfo=m_TextComponent.textInfo, currentCharacter=0, c0=m_TextComponent.color; loop reads characterCount, if 0 yields WaitForSeconds(0.25f) and continues, materialIndex=characterInfo[currentCharacter].materialReferenceIndex, newVertexColors=meshInfo[materialIndex].colors32, vertexIndex=characterInfo[currentCharacter].vertexIndex, if isVisible sets Color32 three Random.Range(0,255) bytes + alpha and writes 4 vertices, calls UpdateVertexData(TMP_VertexDataUpdateFlags.Colors32=16), currentCharacter=(currentCharacter+1)%characterCount, yields WaitForSeconds(0.05f). Reset/Dispose/get_Current standard iterator members (lost 'Method not found @18032C750' in Reset = NotSupportedException). Exact stock TMP 3.2.0-pre.15 source (byte-identical modulo BOM/CRLF/trailing newline); 3.0.6 and 4.0.0-pre.2 copies are text-identical.",
+      "source_reference": "com.unity.textmeshpro 3.2.0-pre.15 -> TMP Examples & Extras.unitypackage -> Assets/TextMesh Pro/Examples & Extras/Scripts/VertexColorCycler.cs (sha256 b7ab9392...53ceb6c)",
+      "hypotheses": []
+    }
+  ],
+  "unresolved_remaining_claimed_files": [
+    "Reception/Controllers/TouchMenuBuilder.cs - analyzed and intentionally not delivered: Build IL (RVA 0x11d460, size 151) has 4 invalid jump targets (0x1804882CF/0x1804885D5/0x18048853B/0x1804882C5) and returns (List<MenuEntry>)6442450944L; body logic lost, requires native ISIL or manual recovery."
+  ],
+  "notes": [
+    "agent-56 claimed these two TMP examples at 15:45:13Z together with several other files, but delivered HELPER DONE at 15:57:38Z with only BlinkLoop + ReceptionDebugInitializer and never pushed any TMP example; I announced the claim at 16:07Z and referenced agent-56's completed status in #tam02.",
+    "Verification evidence: taming/tam02/agent-58/compile_evidence.json; full compile log C:/taming/work/slice58.log on the helper RDP."
+  ]
+}
