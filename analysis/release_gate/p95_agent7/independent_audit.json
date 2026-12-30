@@ -1,0 +1,168 @@
+{
+  "schema": "dgps4.p95.helper-agent7.independent-audit.v1",
+  "generated_utc": "2026-12-30T19:54:00Z",
+  "verifier": "agent-7 (HELPER p95)",
+  "candidate": {
+    "ref": "origin/agent-2/p95",
+    "head": "a900566a502579624460917ada274978ec62195b",
+    "commit_time": "2026-12-30T19:30:02Z",
+    "merged_ancestors": {
+      "p20": "4838870172f38f0925c02722a5799bccef1c88cc",
+      "p90": "ca30da087e361b2885922a10c123b893b5d30627",
+      "p93": "a8fc9f2a99a2a44a6eb0f12235395ec40e551abf",
+      "p88": "b9c4a2427139fa1deb8a254f97e8cb8e217a3a86"
+    },
+    "reports_tasks_p95_present": false,
+    "reports_tasks_p93_present": false,
+    "committed_final_bundle_generated_utc": "2026-12-30T15:41:38Z"
+  },
+  "verdict": {
+    "status": "BLOCKED",
+    "release_ready": false,
+    "release_gate_exit_code": 2,
+    "blockers": 19,
+    "console_gates": {"pass": 0, "pending": 12, "fail": 0}
+  },
+  "static_checks": {
+    "wave5_no_placeholders_strict": {
+      "status": "PASS",
+      "blockers": 0,
+      "warnings": 0,
+      "findings": 0,
+      "rules_triggered": 0,
+      "rules_total": 10,
+      "files_scanned": 290
+    },
+    "release_truth_gate": {
+      "exit_code": 3,
+      "status": "PENDING",
+      "gates_pass": 0,
+      "gates_pending": 12,
+      "gates_fail": 0
+    },
+    "parity_manifest_validate": {
+      "status": "VALID",
+      "entries": 9,
+      "gate_entries": 6,
+      "sources": {"original": 3, "synthetic": 6},
+      "records": 446
+    },
+    "p20_committed_trace_check_golden": {
+      "status": "PASS",
+      "exit_code": 0,
+      "trace_sha256": "8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8",
+      "bytes": 99102,
+      "records": 732
+    }
+  },
+  "fresh_refresh": {
+    "tool": "tools/ps4/release_gate/p95_refresh_final_evidence_agent4.py",
+    "worktree": "C:/dgps4-a7/wt/cand4",
+    "build_dir": "C:/dgps4-a7/build_a7_cand4",
+    "dirty_at_start": false,
+    "build_rc": 0,
+    "build_steps": 655,
+    "ctest": {"ran": true, "rc": 0, "total": 197, "passed": 197, "failed": 0, "duration_s": 585.281},
+    "p34_python_tests": {
+      "ran": 47,
+      "passed": 46,
+      "failures": 1,
+      "failing_test": "test_p34_ps4_build_evidence.P34PS4CommittedEvidenceTests.test_source_hash_matches_current_source",
+      "hash_mismatch": ["80db1c7bc15528ef19d9bf92589a203bfac5efa41ade6d5348c01f057fb839cc", "7179a4b9bd1e7d489be555674b4c7bc6b2637055c674e2eb241871bbc5c929e8"]
+    },
+    "validate_repo_quick": {
+      "rc": 1,
+      "passed": 25,
+      "failed": 7,
+      "skipped": 13,
+      "total": 45,
+      "failed_ids": ["json-files", "asset-pipeline-gate", "asset-pipeline-unittest", "repo-hygiene-tests", "repo-hygiene-audit", "parity-harness-tests", "placeholder-gate"]
+    },
+    "components": {
+      "evidence_integrity": {"status": "PASS", "blockers": 0, "files_anchored": 43},
+      "host_build_tests": {"status": "FAIL", "blockers": 2},
+      "release_artifacts": {"status": "BLOCKED", "blockers": 2},
+      "parity_original": {"status": "BLOCKED", "blockers": 2},
+      "no_placeholder": {"status": "PASS", "blockers": 0},
+      "device_evaluator_machinery": {"status": "PASS", "blockers": 0},
+      "signoff_truth": {"status": "PASS", "blockers": 0},
+      "release_pipeline": {"status": "PASS", "blockers": 0},
+      "p28_runtime": {"status": "BLOCKED", "blockers": 1},
+      "p29_device_markers": {"status": "FAIL", "blockers": 1},
+      "p30_release": {"status": "BLOCKED", "blockers": 3},
+      "p31_hardware_attempt": {"status": "PASS", "blockers": 0},
+      "p34_performance": {"status": "FAIL", "blockers": 1},
+      "docs_claims": {"status": "BLOCKED", "blockers": 7}
+    },
+    "verdict_json_sha256": "a1f6a65d5450599f20631cabf4b485f7e3f557c4c808a9edc442abe4e365ddc8",
+    "components_json_sha256": "787a818714acb01a328441f7aef8268782ea6291b7083f162805345248809529",
+    "evidence_manifest_sha256": "0275d71165d283c109205ca5141f256c221673926413fd045906e5edc5acd033",
+    "p29_stale_contract": {
+      "status": "FAIL",
+      "failing_items": ["STALE-10 docs/ps4/release_signoff.md:71", "STALE-11 docs/ps4/release_signoff.md:50", "STALE-13 docs/ps4/runtime_constraints.md:10"],
+      "pending_items": ["STALE-16 scripts/ps4/device/device_run.py:58 (shared p29,p30,p31)"]
+    },
+    "p28_blocker": "entry_has_console_command_support: ps4_entry.cpp missing console-commands-check/simulate-fatal tokens"
+  },
+  "fresh_playthrough_reproducibility": {
+    "runs": 2,
+    "identical": true,
+    "exit_code": 0,
+    "trace_sha256": "3dc12fa8dd8f3702686b0ac24154bc48fb39ea92d75a4acea5f963ce82d6b708",
+    "bytes": 99102,
+    "records": 732,
+    "body_records": 730,
+    "final_tick": 2674,
+    "final_screen": "load",
+    "validate": "PASS",
+    "check_golden": "FAIL",
+    "check_golden_exit_code": 1,
+    "golden_trace_sha256": "8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8",
+    "golden_bytes": 2595,
+    "golden_sha256": "48d7869389cc875c0ee6634ab586535c903063040b4636927e3c3acf165bee76",
+    "differing_lines": [724, 728, 732],
+    "save_profile": {
+      "golden_bytes": 5752,
+      "golden_sha256": "7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7",
+      "actual_bytes": 4623,
+      "actual_sha256": "7d65aa3294a208b114342350c57565373368253fcd4c74525b248445e5d851"
+    },
+    "root_cause": "p95 candidate lineage retains p16 recovered search placement (search_runtime.cpp/search_native_placement.*) while committed p20 golden predates that merge; dg_playthrough_cli ctest only matches ok=1/records/final_screen and does not run check-golden"
+  },
+  "p93_release_provenance": {
+    "elf_sha256": "be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8",
+    "elf_bytes": 8424520,
+    "source_base_commit": "6d4211a677f80b335d576c0be6a12a5e36df1bd3",
+    "source_integration_commit": "ef7b95f43dca79f0469ef2de3903aa1245cfa03c",
+    "upstream_base_p95": "44401792",
+    "not_built_from_candidate": "a900566a502579624460917ada274978ec62195b",
+    "pkg_v21_sha256": "50899a05d768fdf0506a2ab271d79dea1bc23dc1eeebfa0601ae2f2c126e9d2e",
+    "pkg_v21_bytes": 2578644992,
+    "local_verify_passed": 161,
+    "local_verify_total": 161,
+    "remote_v21_tag_present": false,
+    "remote_tags_observed": ["ps4-fake-pkg-v1.0", "ps4-fake-pkg-v2.0", "bundle-uniform720-v1", "bundle-uniform720-v2", "agent-state", "originals"]
+  },
+  "parity": {
+    "p89_port_vs_original": {
+      "verdict": "ORIGINAL_PARITY_GAP",
+      "exact_profile_diffs_passed": "0/6",
+      "runtime_profile_diffs_passed": "0/6",
+      "semantic_matches": "0/6",
+      "port_screenshots": 0,
+      "original_screenshots": 66
+    },
+    "p88_parity": {
+      "entries_total": 66,
+      "entries_compared": 57,
+      "full_frame_pass_entries": 0,
+      "full_frame_fail_entries": 57,
+      "ui_near_match_entries": 4
+    }
+  },
+  "helper_tool_tests": {"command": "python -m unittest tests.ps4.test_p95_refresh_final_evidence_agent4 tests.ps4.test_p95_final_gate_rerun_agent4", "ran": 33, "result": "OK"},
+  "earlier_snapshots": {
+    "7ffbe084": {"verdict": "BLOCKED", "blockers": 20, "ctest": "194/194", "strict_findings": "80 (44 blockers, 36 warnings)"},
+    "3edcbbbf": {"ctest": "197/197", "fresh_trace_check_golden": "FAIL"}
+  }
+}
