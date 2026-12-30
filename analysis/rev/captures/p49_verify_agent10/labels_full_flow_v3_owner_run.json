@@ -1,0 +1,1445 @@
+{
+ "schema": "p49.agent10.label_audit.v1",
+ "target": "C:\\dgps4-cache\\owner_v3_run",
+ "meta": {
+  "input": "C:\\dgps4-cache\\owner_v3_run",
+  "kind": "raw_run"
+ },
+ "sigs_count": 48,
+ "max_mad": 8.0,
+ "scenario_parse_errors": [],
+ "screens_total": 36,
+ "passed": 15,
+ "failed": 21,
+ "no_expected_sig": 0,
+ "nearest_conflict_count": 21,
+ "verdict_counts": {
+  "PASS": 13,
+  "FAIL": 21,
+  "PASS_NEAREST_CONFLICT": 2
+ },
+ "scenario_status_counts": {
+  "VERIFIED": 11,
+  "STALE": 25
+ },
+ "failure_nearest_sig_counts": {
+  "p49_opening_quote": 2,
+  "bar_intro": 1,
+  "toast_pre": 4,
+  "level_result": 1,
+  "skip_dialog": 1,
+  "drink_cutin": 2,
+  "p49_first_drink": 1,
+  "p49_toast_talk": 2,
+  "puke_talk": 1,
+  "opening_event": 1,
+  "turn1_board": 1,
+  "pickshot": 4
+ },
+ "duplicate_mad": 3.0,
+ "duplicate_screen_pair_count": 7,
+ "duplicate_screen_pairs": [
+  {
+   "a": "05_opening_quote",
+   "b": "06_opening_cutscene_page",
+   "mad": 0.521
+  },
+  {
+   "a": "12_fam_choose_glasses",
+   "b": "13_fam_choose_pressed",
+   "mad": 0.583
+  },
+  {
+   "a": "08_bar_intro",
+   "b": "09_bar_free_roam",
+   "mad": 0.833
+  },
+  {
+   "a": "07_skip_event_scenes_confirm",
+   "b": "19_tutorial_skip_cg",
+   "mad": 1.368
+  },
+  {
+   "a": "31_skill_toast",
+   "b": "32_skill_toast_cheers",
+   "mad": 1.597
+  },
+  {
+   "a": "31_skill_toast",
+   "b": "33_fam_drunk_reaction",
+   "mad": 2.368
+  },
+  {
+   "a": "20_turn1_board",
+   "b": "22_round_bottle_select",
+   "mad": 2.826
+  }
+ ],
+ "scenario_shots_missing_images": [
+  "36_level_result",
+  "37_postround_bar_scene",
+  "39_pause_menu",
+  "40_settings_opened",
+  "41_settings_sound",
+  "42_settings_language",
+  "43_back_to_pause_menu",
+  "44_bar_after_pause",
+  "45_bar_book_piles",
+  "46_examine_prompt",
+  "47_search_notes",
+  "48_search_notes_closed"
+ ],
+ "failures": [
+  {
+   "name": "05_opening_quote",
+   "reason": "label_mismatch",
+   "expected_sigs": [
+    "difficulty"
+   ],
+   "expected_mads": {
+    "difficulty": 32.354
+   },
+   "nearest_sig": "p49_opening_quote",
+   "nearest_mad": 0.083,
+   "scenario_status": "STALE"
+  },
+  {
+   "name": "06_opening_cutscene_page",
+   "reason": "label_mismatch",
+   "expected_sigs": [
+    "difficulty"
+   ],
+   "expected_mads": {
+    "difficulty": 32.375
+   },
+   "nearest_sig": "p49_opening_quote",
+   "nearest_mad": 0.438,
+   "scenario_status": "STALE"
+  },
+  {
+   "name": "10_bar_bartender",
+   "reason": "label_mismatch",
+   "expected_sigs": [
+    "bar_intro"
+   ],
+   "expected_mads": {
+    "bar_intro": 14.25
+   },
+   "nearest_sig": "bar_intro",
+   "nearest_mad": 14.25,
+   "scenario_status": "STALE"
+  },
+  {
+   "name": "14_first_toast_glass",
+   "reason": "label_mismatch",
+   "expected_sigs": [
+    "choose_tutorial"
+   ],
+   "expected_mads": {
+    "choose_tutorial": 16.667
+   },
+   "nearest_sig": "toast_pre",
+   "nearest_mad": 11.479,
+   "scenario_status": "STALE"
+  },
+  {
+   "name": "15_first_toast_tutorial",
+   "reason": "label_mismatch",
+   "expected_sigs": [
+    "choose_tutorial"
+   ],
+   "expected_mads": {
+    "choose_tutorial": 25.0
+   },
+   "nearest_sig": "toast_pre",
+   "nearest_mad": 3.271,
+   "scenario_status": "STALE"
+  },
+  {
+   "name": "16_tutorial_first_toast_cutin",
+   "reason": "label_mismatch",
+   "expected_sigs": [
+    "choose_tutorial"
+   ],
+   "expected_mads": {
+    "choose_tutorial": 25.868
+   },
+   "nearest_sig": "toast_pre",
+   "nearest_mad": 1.639,
+   "scenario_status": "STALE"
+  },
+  {
+   "name": "17_tutorial_story_line",
+   "reason": "label_mismatch",
+   "expected_sigs": [
+    "choose_tutorial"
+   ],
+   "expected_mads": {
+    "choose_tutorial": 26.792
+   },
+   "nearest_sig": "toast_pre",
+   "nearest_mad": 4.729,
+   "scenario_status": "STALE"
+  },
+  {
+   "name": "18_tutorial_hand_hint",
+   "reason": "label_mismatch",
+   "expected_sigs": [
+    "choose_tutorial"
+   ],
+   "expected_mads": {
+    "choose_tutorial": 47.806
+   },
+   "nearest_sig": "level_result",
+   "nearest_mad": 5.312,
+   "scenario_status": "STALE"
+  },
+  {
+   "name": "19_tutorial_skip_cg",
+   "reason": "label_mismatch",
+   "expected_sigs": [
+    "choose_tutorial"
+   ],
+   "expected_mads": {
+    "choose_tutorial": 39.264
+   },
+   "nearest_sig": "skip_dialog",
+   "nearest_mad": 0.118,
+   "scenario_status": "STALE"
+  },
+  {
+   "name": "22b_round_lockin_hand",
+   "reason": "label_mismatch",
+   "expected_sigs": [
+    "turn1_board"
+   ],
+   "expected_mads": {
+    "turn1_board": 16.535
+   },
+   "nearest_sig": "drink_cutin",
+   "nearest_mad": 14.806,
+   "scenario_status": "STALE"
+  },
+  {
+   "name": "23_round_glass_pick",
+   "reason": "label_mismatch",
+   "expected_sigs": [
+    "turn1_board"
+   ],
+   "expected_mads": {
+    "turn1_board": 26.556
+   },
+   "nearest_sig": "drink_cutin",
+   "nearest_mad": 5.035,
+   "scenario_status": "STALE"
+  },
+  {
+   "name": "24_round_first_drink",
+   "reason": "label_mismatch",
+   "expected_sigs": [
+    "turn1_board"
+   ],
+   "expected_mads": {
+    "turn1_board": 34.903
+   },
+   "nearest_sig": "p49_first_drink",
+   "nearest_mad": 1.771,
+   "scenario_status": "STALE"
+  },
+  {
+   "name": "25_round_drink_locked",
+   "reason": "label_mismatch",
+   "expected_sigs": [
+    "turn1_board"
+   ],
+   "expected_mads": {
+    "turn1_board": 34.319
+   },
+   "nearest_sig": "p49_toast_talk",
+   "nearest_mad": 14.306,
+   "scenario_status": "STALE"
+  },
+  {
+   "name": "26_round_turn2_board",
+   "reason": "label_mismatch",
+   "expected_sigs": [
+    "turn1_board"
+   ],
+   "expected_mads": {
+    "turn1_board": 41.014
+   },
+   "nearest_sig": "p49_toast_talk",
+   "nearest_mad": 8.194,
+   "scenario_status": "STALE"
+  },
+  {
+   "name": "27_turn2_glass_select",
+   "reason": "label_mismatch",
+   "expected_sigs": [
+    "turn1_board"
+   ],
+   "expected_mads": {
+    "turn1_board": 34.674
+   },
+   "nearest_sig": "puke_talk",
+   "nearest_mad": 11.139,
+   "scenario_status": "STALE"
+  },
+  {
+   "name": "28_skill_pick_a_shot_cutin",
+   "reason": "label_mismatch",
+   "expected_sigs": [
+    "turn1_board"
+   ],
+   "expected_mads": {
+    "turn1_board": 55.118
+   },
+   "nearest_sig": "opening_event",
+   "nearest_mad": 9.708,
+   "scenario_status": "STALE"
+  },
+  {
+   "name": "29_skill_select_glasses",
+   "reason": "label_mismatch",
+   "expected_sigs": [
+    "turn1_board"
+   ],
+   "expected_mads": {
+    "turn1_board": 9.354
+   },
+   "nearest_sig": "turn1_board",
+   "nearest_mad": 9.354,
+   "scenario_status": "STALE"
+  },
+  {
+   "name": "30_skill_glass_pick",
+   "reason": "label_mismatch",
+   "expected_sigs": [
+    "turn1_board"
+   ],
+   "expected_mads": {
+    "turn1_board": 29.889
+   },
+   "nearest_sig": "pickshot",
+   "nearest_mad": 3.806,
+   "scenario_status": "STALE"
+  },
+  {
+   "name": "31_skill_toast",
+   "reason": "label_mismatch",
+   "expected_sigs": [
+    "turn1_board"
+   ],
+   "expected_mads": {
+    "turn1_board": 36.417
+   },
+   "nearest_sig": "pickshot",
+   "nearest_mad": 13.528,
+   "scenario_status": "STALE"
+  },
+  {
+   "name": "32_skill_toast_cheers",
+   "reason": "label_mismatch",
+   "expected_sigs": [
+    "turn1_board"
+   ],
+   "expected_mads": {
+    "turn1_board": 35.806
+   },
+   "nearest_sig": "pickshot",
+   "nearest_mad": 12.167,
+   "scenario_status": "STALE"
+  },
+  {
+   "name": "33_fam_drunk_reaction",
+   "reason": "label_mismatch",
+   "expected_sigs": [
+    "turn1_board"
+   ],
+   "expected_mads": {
+    "turn1_board": 35.396
+   },
+   "nearest_sig": "pickshot",
+   "nearest_mad": 13.201,
+   "scenario_status": "STALE"
+  }
+ ],
+ "screens": [
+  {
+   "name": "01_lang_select",
+   "width": 1024,
+   "height": 576,
+   "nearest_sig": "lang_select",
+   "nearest_mad": 0.583,
+   "second_sig": "legal_notice",
+   "second_mad": 6.715,
+   "nearest_margin": 6.132,
+   "expected_sigs": [
+    "lang_select"
+   ],
+   "gate": {
+    "line": 22,
+    "op": "wait-screen",
+    "max_mad": 6.0,
+    "optional": false
+   },
+   "scenario_status": "VERIFIED",
+   "expected_mads": {
+    "lang_select": 0.583
+   },
+   "expected_mad": 0.583,
+   "expected_pass": true,
+   "missing_sigs": [],
+   "expected_matched": [
+    "lang_select"
+   ],
+   "nearest_conflict": false,
+   "verdict": "PASS"
+  },
+  {
+   "name": "02_boot_video_splash",
+   "width": 1024,
+   "height": 576,
+   "nearest_sig": "splash_alliance",
+   "nearest_mad": 0.194,
+   "second_sig": "double_fist_toast",
+   "second_mad": 163.826,
+   "nearest_margin": 163.632,
+   "expected_sigs": [
+    "splash_alliance"
+   ],
+   "gate": {
+    "line": 33,
+    "op": "wait-screen",
+    "max_mad": 10.0,
+    "optional": false
+   },
+   "scenario_status": "VERIFIED",
+   "expected_mads": {
+    "splash_alliance": 0.194
+   },
+   "expected_mad": 0.194,
+   "expected_pass": true,
+   "missing_sigs": [],
+   "expected_matched": [
+    "splash_alliance"
+   ],
+   "nearest_conflict": false,
+   "verdict": "PASS"
+  },
+  {
+   "name": "03_title",
+   "width": 1024,
+   "height": 576,
+   "nearest_sig": "title",
+   "nearest_mad": 4.042,
+   "second_sig": "p49_notes",
+   "second_mad": 15.444,
+   "nearest_margin": 11.403,
+   "expected_sigs": [
+    "title"
+   ],
+   "gate": {
+    "line": 38,
+    "op": "wait-screen",
+    "max_mad": 6.0,
+    "optional": false
+   },
+   "scenario_status": "VERIFIED",
+   "expected_mads": {
+    "title": 4.042
+   },
+   "expected_mad": 4.042,
+   "expected_pass": true,
+   "missing_sigs": [],
+   "expected_matched": [
+    "title"
+   ],
+   "nearest_conflict": false,
+   "verdict": "PASS"
+  },
+  {
+   "name": "04_difficulty",
+   "width": 1024,
+   "height": 576,
+   "nearest_sig": "difficulty",
+   "nearest_mad": 2.611,
+   "second_sig": "p49_settings_general",
+   "second_mad": 12.611,
+   "nearest_margin": 10.0,
+   "expected_sigs": [
+    "difficulty"
+   ],
+   "gate": {
+    "line": 45,
+    "op": "wait-screen",
+    "max_mad": 6.0,
+    "optional": false
+   },
+   "scenario_status": "VERIFIED",
+   "expected_mads": {
+    "difficulty": 2.611
+   },
+   "expected_mad": 2.611,
+   "expected_pass": true,
+   "missing_sigs": [],
+   "expected_matched": [
+    "difficulty"
+   ],
+   "nearest_conflict": false,
+   "verdict": "PASS"
+  },
+  {
+   "name": "05_opening_quote",
+   "width": 1024,
+   "height": 576,
+   "nearest_sig": "p49_opening_quote",
+   "nearest_mad": 0.083,
+   "second_sig": "legal_notice",
+   "second_mad": 7.896,
+   "nearest_margin": 7.812,
+   "expected_sigs": [
+    "difficulty"
+   ],
+   "gate": {
+    "line": 45,
+    "op": "wait-screen",
+    "max_mad": 6.0,
+    "optional": false
+   },
+   "scenario_status": "STALE",
+   "expected_mads": {
+    "difficulty": 32.354
+   },
+   "expected_mad": 32.354,
+   "expected_pass": false,
+   "missing_sigs": [],
+   "expected_matched": [],
+   "nearest_conflict": true,
+   "verdict": "FAIL"
+  },
+  {
+   "name": "06_opening_cutscene_page",
+   "width": 1024,
+   "height": 576,
+   "nearest_sig": "p49_opening_quote",
+   "nearest_mad": 0.438,
+   "second_sig": "legal_notice",
+   "second_mad": 7.417,
+   "nearest_margin": 6.979,
+   "expected_sigs": [
+    "difficulty"
+   ],
+   "gate": {
+    "line": 45,
+    "op": "wait-screen",
+    "max_mad": 6.0,
+    "optional": false
+   },
+   "scenario_status": "STALE",
+   "expected_mads": {
+    "difficulty": 32.375
+   },
+   "expected_mad": 32.375,
+   "expected_pass": false,
+   "missing_sigs": [],
+   "expected_matched": [],
+   "nearest_conflict": true,
+   "verdict": "FAIL"
+  },
+  {
+   "name": "07_skip_event_scenes_confirm",
+   "width": 1024,
+   "height": 576,
+   "nearest_sig": "skip_dialog",
+   "nearest_mad": 1.375,
+   "second_sig": "p49_opening_cutscene",
+   "second_mad": 5.924,
+   "nearest_margin": 4.549,
+   "expected_sigs": [
+    "skip_dialog"
+   ],
+   "gate": {
+    "line": 59,
+    "op": "click-until-screen",
+    "max_mad": 6.0,
+    "optional": false
+   },
+   "scenario_status": "VERIFIED",
+   "expected_mads": {
+    "skip_dialog": 1.375
+   },
+   "expected_mad": 1.375,
+   "expected_pass": true,
+   "missing_sigs": [],
+   "expected_matched": [
+    "skip_dialog"
+   ],
+   "nearest_conflict": false,
+   "verdict": "PASS"
+  },
+  {
+   "name": "08_bar_intro",
+   "width": 1024,
+   "height": 576,
+   "nearest_sig": "bar_intro",
+   "nearest_mad": 0.181,
+   "second_sig": "p49_opening_quote",
+   "second_mad": 11.09,
+   "nearest_margin": 10.91,
+   "expected_sigs": [
+    "bar_intro"
+   ],
+   "gate": {
+    "line": 64,
+    "op": "wait-screen",
+    "max_mad": 8.0,
+    "optional": false
+   },
+   "scenario_status": "VERIFIED",
+   "expected_mads": {
+    "bar_intro": 0.181
+   },
+   "expected_mad": 0.181,
+   "expected_pass": true,
+   "missing_sigs": [],
+   "expected_matched": [
+    "bar_intro"
+   ],
+   "nearest_conflict": false,
+   "verdict": "PASS"
+  },
+  {
+   "name": "09_bar_free_roam",
+   "width": 1024,
+   "height": 576,
+   "nearest_sig": "bar_intro",
+   "nearest_mad": 0.931,
+   "second_sig": "p49_opening_quote",
+   "second_mad": 11.59,
+   "nearest_margin": 10.66,
+   "expected_sigs": [
+    "bar_intro"
+   ],
+   "gate": {
+    "line": 64,
+    "op": "wait-screen",
+    "max_mad": 8.0,
+    "optional": false
+   },
+   "scenario_status": "VERIFIED",
+   "expected_mads": {
+    "bar_intro": 0.931
+   },
+   "expected_mad": 0.931,
+   "expected_pass": true,
+   "missing_sigs": [],
+   "expected_matched": [
+    "bar_intro"
+   ],
+   "nearest_conflict": false,
+   "verdict": "PASS"
+  },
+  {
+   "name": "10_bar_bartender",
+   "width": 1024,
+   "height": 576,
+   "nearest_sig": "bar_intro",
+   "nearest_mad": 14.25,
+   "second_sig": "near_counter",
+   "second_mad": 14.674,
+   "nearest_margin": 0.424,
+   "expected_sigs": [
+    "bar_intro"
+   ],
+   "gate": {
+    "line": 64,
+    "op": "wait-screen",
+    "max_mad": 8.0,
+    "optional": false
+   },
+   "scenario_status": "STALE",
+   "expected_mads": {
+    "bar_intro": 14.25
+   },
+   "expected_mad": 14.25,
+   "expected_pass": false,
+   "missing_sigs": [],
+   "expected_matched": [],
+   "nearest_conflict": false,
+   "verdict": "FAIL"
+  },
+  {
+   "name": "11_fam_intro_cg",
+   "width": 1024,
+   "height": 576,
+   "nearest_sig": "fam_talk",
+   "nearest_mad": 2.938,
+   "second_sig": "p49_toast_talk",
+   "second_mad": 28.035,
+   "nearest_margin": 25.097,
+   "expected_sigs": [
+    "fam_talk"
+   ],
+   "gate": {
+    "line": 92,
+    "op": "wait-screen",
+    "max_mad": 8.0,
+    "optional": false
+   },
+   "scenario_status": "VERIFIED",
+   "expected_mads": {
+    "fam_talk": 2.938
+   },
+   "expected_mad": 2.938,
+   "expected_pass": true,
+   "missing_sigs": [],
+   "expected_matched": [
+    "fam_talk"
+   ],
+   "nearest_conflict": false,
+   "verdict": "PASS"
+  },
+  {
+   "name": "12_fam_choose_glasses",
+   "width": 1024,
+   "height": 576,
+   "nearest_sig": "choose_tutorial",
+   "nearest_mad": 4.312,
+   "second_sig": "p49_glass_choose",
+   "second_mad": 13.861,
+   "nearest_margin": 9.549,
+   "expected_sigs": [
+    "choose_tutorial"
+   ],
+   "gate": {
+    "line": 104,
+    "op": "wait-screen",
+    "max_mad": 6.0,
+    "optional": false
+   },
+   "scenario_status": "VERIFIED",
+   "expected_mads": {
+    "choose_tutorial": 4.312
+   },
+   "expected_mad": 4.312,
+   "expected_pass": true,
+   "missing_sigs": [],
+   "expected_matched": [
+    "choose_tutorial"
+   ],
+   "nearest_conflict": false,
+   "verdict": "PASS"
+  },
+  {
+   "name": "13_fam_choose_pressed",
+   "width": 1024,
+   "height": 576,
+   "nearest_sig": "choose_tutorial",
+   "nearest_mad": 4.479,
+   "second_sig": "p49_glass_choose",
+   "second_mad": 13.986,
+   "nearest_margin": 9.507,
+   "expected_sigs": [
+    "choose_tutorial"
+   ],
+   "gate": {
+    "line": 104,
+    "op": "wait-screen",
+    "max_mad": 6.0,
+    "optional": false
+   },
+   "scenario_status": "STALE",
+   "expected_mads": {
+    "choose_tutorial": 4.479
+   },
+   "expected_mad": 4.479,
+   "expected_pass": true,
+   "missing_sigs": [],
+   "expected_matched": [
+    "choose_tutorial"
+   ],
+   "nearest_conflict": false,
+   "verdict": "PASS"
+  },
+  {
+   "name": "14_first_toast_glass",
+   "width": 1024,
+   "height": 576,
+   "nearest_sig": "toast_pre",
+   "nearest_mad": 11.479,
+   "second_sig": "choose_tutorial",
+   "second_mad": 16.667,
+   "nearest_margin": 5.188,
+   "expected_sigs": [
+    "choose_tutorial"
+   ],
+   "gate": {
+    "line": 104,
+    "op": "wait-screen",
+    "max_mad": 6.0,
+    "optional": false
+   },
+   "scenario_status": "STALE",
+   "expected_mads": {
+    "choose_tutorial": 16.667
+   },
+   "expected_mad": 16.667,
+   "expected_pass": false,
+   "missing_sigs": [],
+   "expected_matched": [],
+   "nearest_conflict": true,
+   "verdict": "FAIL"
+  },
+  {
+   "name": "15_first_toast_tutorial",
+   "width": 1024,
+   "height": 576,
+   "nearest_sig": "toast_pre",
+   "nearest_mad": 3.271,
+   "second_sig": "drink_cutin",
+   "second_mad": 18.389,
+   "nearest_margin": 15.118,
+   "expected_sigs": [
+    "choose_tutorial"
+   ],
+   "gate": {
+    "line": 104,
+    "op": "wait-screen",
+    "max_mad": 6.0,
+    "optional": false
+   },
+   "scenario_status": "STALE",
+   "expected_mads": {
+    "choose_tutorial": 25.0
+   },
+   "expected_mad": 25.0,
+   "expected_pass": false,
+   "missing_sigs": [],
+   "expected_matched": [],
+   "nearest_conflict": true,
+   "verdict": "FAIL"
+  },
+  {
+   "name": "16_tutorial_first_toast_cutin",
+   "width": 1024,
+   "height": 576,
+   "nearest_sig": "toast_pre",
+   "nearest_mad": 1.639,
+   "second_sig": "drink_cutin",
+   "second_mad": 20.785,
+   "nearest_margin": 19.146,
+   "expected_sigs": [
+    "choose_tutorial"
+   ],
+   "gate": {
+    "line": 104,
+    "op": "wait-screen",
+    "max_mad": 6.0,
+    "optional": false
+   },
+   "scenario_status": "STALE",
+   "expected_mads": {
+    "choose_tutorial": 25.868
+   },
+   "expected_mad": 25.868,
+   "expected_pass": false,
+   "missing_sigs": [],
+   "expected_matched": [],
+   "nearest_conflict": true,
+   "verdict": "FAIL"
+  },
+  {
+   "name": "17_tutorial_story_line",
+   "width": 1024,
+   "height": 576,
+   "nearest_sig": "toast_pre",
+   "nearest_mad": 4.729,
+   "second_sig": "p49_toast_talk",
+   "second_mad": 18.576,
+   "nearest_margin": 13.847,
+   "expected_sigs": [
+    "choose_tutorial"
+   ],
+   "gate": {
+    "line": 104,
+    "op": "wait-screen",
+    "max_mad": 6.0,
+    "optional": false
+   },
+   "scenario_status": "STALE",
+   "expected_mads": {
+    "choose_tutorial": 26.792
+   },
+   "expected_mad": 26.792,
+   "expected_pass": false,
+   "missing_sigs": [],
+   "expected_matched": [],
+   "nearest_conflict": true,
+   "verdict": "FAIL"
+  },
+  {
+   "name": "18_tutorial_hand_hint",
+   "width": 1024,
+   "height": 576,
+   "nearest_sig": "level_result",
+   "nearest_mad": 5.312,
+   "second_sig": "opening_event",
+   "second_mad": 8.889,
+   "nearest_margin": 3.576,
+   "expected_sigs": [
+    "choose_tutorial"
+   ],
+   "gate": {
+    "line": 104,
+    "op": "wait-screen",
+    "max_mad": 6.0,
+    "optional": false
+   },
+   "scenario_status": "STALE",
+   "expected_mads": {
+    "choose_tutorial": 47.806
+   },
+   "expected_mad": 47.806,
+   "expected_pass": false,
+   "missing_sigs": [],
+   "expected_matched": [],
+   "nearest_conflict": true,
+   "verdict": "FAIL"
+  },
+  {
+   "name": "19_tutorial_skip_cg",
+   "width": 1024,
+   "height": 576,
+   "nearest_sig": "skip_dialog",
+   "nearest_mad": 0.118,
+   "second_sig": "p49_opening_cutscene",
+   "second_mad": 6.778,
+   "nearest_margin": 6.66,
+   "expected_sigs": [
+    "choose_tutorial"
+   ],
+   "gate": {
+    "line": 104,
+    "op": "wait-screen",
+    "max_mad": 6.0,
+    "optional": false
+   },
+   "scenario_status": "STALE",
+   "expected_mads": {
+    "choose_tutorial": 39.264
+   },
+   "expected_mad": 39.264,
+   "expected_pass": false,
+   "missing_sigs": [],
+   "expected_matched": [],
+   "nearest_conflict": true,
+   "verdict": "FAIL"
+  },
+  {
+   "name": "20_turn1_board",
+   "width": 1024,
+   "height": 576,
+   "nearest_sig": "glass_selected",
+   "nearest_mad": 3.625,
+   "second_sig": "turn2_board",
+   "second_mad": 3.722,
+   "nearest_margin": 0.097,
+   "expected_sigs": [
+    "turn1_board"
+   ],
+   "gate": {
+    "line": 193,
+    "op": "wait-screen",
+    "max_mad": 12.0,
+    "optional": false
+   },
+   "scenario_status": "VERIFIED",
+   "expected_mads": {
+    "turn1_board": 5.944
+   },
+   "expected_mad": 5.944,
+   "expected_pass": true,
+   "missing_sigs": [],
+   "expected_matched": [
+    "turn1_board"
+   ],
+   "nearest_conflict": true,
+   "verdict": "PASS_NEAREST_CONFLICT"
+  },
+  {
+   "name": "20a_round1_tutorial_popup",
+   "width": 1024,
+   "height": 576,
+   "nearest_sig": "tutorial_popup",
+   "nearest_mad": 1.007,
+   "second_sig": "level_tutorial",
+   "second_mad": 9.722,
+   "nearest_margin": 8.715,
+   "expected_sigs": [
+    "tutorial_popup"
+   ],
+   "gate": {
+    "line": 187,
+    "op": "wait-screen",
+    "max_mad": 8.0,
+    "optional": false
+   },
+   "scenario_status": "VERIFIED",
+   "expected_mads": {
+    "tutorial_popup": 1.007
+   },
+   "expected_mad": 1.007,
+   "expected_pass": true,
+   "missing_sigs": [],
+   "expected_matched": [
+    "tutorial_popup"
+   ],
+   "nearest_conflict": false,
+   "verdict": "PASS"
+  },
+  {
+   "name": "20b_turn1_board_bottle_selected",
+   "width": 1024,
+   "height": 576,
+   "nearest_sig": "turn2_board",
+   "nearest_mad": 6.486,
+   "second_sig": "turn1_board",
+   "second_mad": 6.736,
+   "nearest_margin": 0.25,
+   "expected_sigs": [
+    "turn1_board"
+   ],
+   "gate": {
+    "line": 193,
+    "op": "wait-screen",
+    "max_mad": 12.0,
+    "optional": false
+   },
+   "scenario_status": "STALE",
+   "expected_mads": {
+    "turn1_board": 6.736
+   },
+   "expected_mad": 6.736,
+   "expected_pass": true,
+   "missing_sigs": [],
+   "expected_matched": [
+    "turn1_board"
+   ],
+   "nearest_conflict": false,
+   "verdict": "PASS"
+  },
+  {
+   "name": "21_round_view_hand",
+   "width": 1024,
+   "height": 576,
+   "nearest_sig": "turn1_board",
+   "nearest_mad": 5.715,
+   "second_sig": "turn2_board",
+   "second_mad": 10.16,
+   "nearest_margin": 4.444,
+   "expected_sigs": [
+    "turn1_board"
+   ],
+   "gate": {
+    "line": 193,
+    "op": "wait-screen",
+    "max_mad": 12.0,
+    "optional": false
+   },
+   "scenario_status": "STALE",
+   "expected_mads": {
+    "turn1_board": 5.715
+   },
+   "expected_mad": 5.715,
+   "expected_pass": true,
+   "missing_sigs": [],
+   "expected_matched": [
+    "turn1_board"
+   ],
+   "nearest_conflict": false,
+   "verdict": "PASS"
+  },
+  {
+   "name": "22_round_bottle_select",
+   "width": 1024,
+   "height": 576,
+   "nearest_sig": "glass_selected",
+   "nearest_mad": 2.09,
+   "second_sig": "turn2_board",
+   "second_mad": 5.688,
+   "nearest_margin": 3.597,
+   "expected_sigs": [
+    "turn1_board"
+   ],
+   "gate": {
+    "line": 193,
+    "op": "wait-screen",
+    "max_mad": 12.0,
+    "optional": false
+   },
+   "scenario_status": "STALE",
+   "expected_mads": {
+    "turn1_board": 7.368
+   },
+   "expected_mad": 7.368,
+   "expected_pass": true,
+   "missing_sigs": [],
+   "expected_matched": [
+    "turn1_board"
+   ],
+   "nearest_conflict": true,
+   "verdict": "PASS_NEAREST_CONFLICT"
+  },
+  {
+   "name": "22b_round_lockin_hand",
+   "width": 1024,
+   "height": 576,
+   "nearest_sig": "drink_cutin",
+   "nearest_mad": 14.806,
+   "second_sig": "p49_board_locked",
+   "second_mad": 14.806,
+   "nearest_margin": 0.0,
+   "expected_sigs": [
+    "turn1_board"
+   ],
+   "gate": {
+    "line": 193,
+    "op": "wait-screen",
+    "max_mad": 12.0,
+    "optional": false
+   },
+   "scenario_status": "STALE",
+   "expected_mads": {
+    "turn1_board": 16.535
+   },
+   "expected_mad": 16.535,
+   "expected_pass": false,
+   "missing_sigs": [],
+   "expected_matched": [],
+   "nearest_conflict": true,
+   "verdict": "FAIL"
+  },
+  {
+   "name": "23_round_glass_pick",
+   "width": 1024,
+   "height": 576,
+   "nearest_sig": "drink_cutin",
+   "nearest_mad": 5.035,
+   "second_sig": "p49_board_locked",
+   "second_mad": 5.035,
+   "nearest_margin": 0.0,
+   "expected_sigs": [
+    "turn1_board"
+   ],
+   "gate": {
+    "line": 193,
+    "op": "wait-screen",
+    "max_mad": 12.0,
+    "optional": false
+   },
+   "scenario_status": "STALE",
+   "expected_mads": {
+    "turn1_board": 26.556
+   },
+   "expected_mad": 26.556,
+   "expected_pass": false,
+   "missing_sigs": [],
+   "expected_matched": [],
+   "nearest_conflict": true,
+   "verdict": "FAIL"
+  },
+  {
+   "name": "24_round_first_drink",
+   "width": 1024,
+   "height": 576,
+   "nearest_sig": "p49_first_drink",
+   "nearest_mad": 1.771,
+   "second_sig": "p49_glass_choose",
+   "second_mad": 14.736,
+   "nearest_margin": 12.965,
+   "expected_sigs": [
+    "turn1_board"
+   ],
+   "gate": {
+    "line": 193,
+    "op": "wait-screen",
+    "max_mad": 12.0,
+    "optional": false
+   },
+   "scenario_status": "STALE",
+   "expected_mads": {
+    "turn1_board": 34.903
+   },
+   "expected_mad": 34.903,
+   "expected_pass": false,
+   "missing_sigs": [],
+   "expected_matched": [],
+   "nearest_conflict": true,
+   "verdict": "FAIL"
+  },
+  {
+   "name": "25_round_drink_locked",
+   "width": 1024,
+   "height": 576,
+   "nearest_sig": "p49_toast_talk",
+   "nearest_mad": 14.306,
+   "second_sig": "toast_pre",
+   "second_mad": 14.486,
+   "nearest_margin": 0.181,
+   "expected_sigs": [
+    "turn1_board"
+   ],
+   "gate": {
+    "line": 193,
+    "op": "wait-screen",
+    "max_mad": 12.0,
+    "optional": false
+   },
+   "scenario_status": "STALE",
+   "expected_mads": {
+    "turn1_board": 34.319
+   },
+   "expected_mad": 34.319,
+   "expected_pass": false,
+   "missing_sigs": [],
+   "expected_matched": [],
+   "nearest_conflict": true,
+   "verdict": "FAIL"
+  },
+  {
+   "name": "26_round_turn2_board",
+   "width": 1024,
+   "height": 576,
+   "nearest_sig": "p49_toast_talk",
+   "nearest_mad": 8.194,
+   "second_sig": "double_fist_toast",
+   "second_mad": 15.729,
+   "nearest_margin": 7.535,
+   "expected_sigs": [
+    "turn1_board"
+   ],
+   "gate": {
+    "line": 193,
+    "op": "wait-screen",
+    "max_mad": 12.0,
+    "optional": false
+   },
+   "scenario_status": "STALE",
+   "expected_mads": {
+    "turn1_board": 41.014
+   },
+   "expected_mad": 41.014,
+   "expected_pass": false,
+   "missing_sigs": [],
+   "expected_matched": [],
+   "nearest_conflict": true,
+   "verdict": "FAIL"
+  },
+  {
+   "name": "27_turn2_glass_select",
+   "width": 1024,
+   "height": 576,
+   "nearest_sig": "puke_talk",
+   "nearest_mad": 11.139,
+   "second_sig": "p49_glass_reveal",
+   "second_mad": 18.319,
+   "nearest_margin": 7.181,
+   "expected_sigs": [
+    "turn1_board"
+   ],
+   "gate": {
+    "line": 193,
+    "op": "wait-screen",
+    "max_mad": 12.0,
+    "optional": false
+   },
+   "scenario_status": "STALE",
+   "expected_mads": {
+    "turn1_board": 34.674
+   },
+   "expected_mad": 34.674,
+   "expected_pass": false,
+   "missing_sigs": [],
+   "expected_matched": [],
+   "nearest_conflict": true,
+   "verdict": "FAIL"
+  },
+  {
+   "name": "28_skill_pick_a_shot_cutin",
+   "width": 1024,
+   "height": 576,
+   "nearest_sig": "opening_event",
+   "nearest_mad": 9.708,
+   "second_sig": "level_result",
+   "second_mad": 9.743,
+   "nearest_margin": 0.035,
+   "expected_sigs": [
+    "turn1_board"
+   ],
+   "gate": {
+    "line": 193,
+    "op": "wait-screen",
+    "max_mad": 12.0,
+    "optional": false
+   },
+   "scenario_status": "STALE",
+   "expected_mads": {
+    "turn1_board": 55.118
+   },
+   "expected_mad": 55.118,
+   "expected_pass": false,
+   "missing_sigs": [],
+   "expected_matched": [],
+   "nearest_conflict": true,
+   "verdict": "FAIL"
+  },
+  {
+   "name": "29_skill_select_glasses",
+   "width": 1024,
+   "height": 576,
+   "nearest_sig": "turn1_board",
+   "nearest_mad": 9.354,
+   "second_sig": "turn2_board",
+   "second_mad": 10.424,
+   "nearest_margin": 1.069,
+   "expected_sigs": [
+    "turn1_board"
+   ],
+   "gate": {
+    "line": 193,
+    "op": "wait-screen",
+    "max_mad": 12.0,
+    "optional": false
+   },
+   "scenario_status": "STALE",
+   "expected_mads": {
+    "turn1_board": 9.354
+   },
+   "expected_mad": 9.354,
+   "expected_pass": false,
+   "missing_sigs": [],
+   "expected_matched": [],
+   "nearest_conflict": false,
+   "verdict": "FAIL"
+  },
+  {
+   "name": "30_skill_glass_pick",
+   "width": 1024,
+   "height": 576,
+   "nearest_sig": "pickshot",
+   "nearest_mad": 3.806,
+   "second_sig": "p49_pick_a_shot",
+   "second_mad": 5.556,
+   "nearest_margin": 1.75,
+   "expected_sigs": [
+    "turn1_board"
+   ],
+   "gate": {
+    "line": 193,
+    "op": "wait-screen",
+    "max_mad": 12.0,
+    "optional": false
+   },
+   "scenario_status": "STALE",
+   "expected_mads": {
+    "turn1_board": 29.889
+   },
+   "expected_mad": 29.889,
+   "expected_pass": false,
+   "missing_sigs": [],
+   "expected_matched": [],
+   "nearest_conflict": true,
+   "verdict": "FAIL"
+  },
+  {
+   "name": "31_skill_toast",
+   "width": 1024,
+   "height": 576,
+   "nearest_sig": "pickshot",
+   "nearest_mad": 13.528,
+   "second_sig": "p49_pick_a_shot",
+   "second_mad": 15.583,
+   "nearest_margin": 2.056,
+   "expected_sigs": [
+    "turn1_board"
+   ],
+   "gate": {
+    "line": 193,
+    "op": "wait-screen",
+    "max_mad": 12.0,
+    "optional": false
+   },
+   "scenario_status": "STALE",
+   "expected_mads": {
+    "turn1_board": 36.417
+   },
+   "expected_mad": 36.417,
+   "expected_pass": false,
+   "missing_sigs": [],
+   "expected_matched": [],
+   "nearest_conflict": true,
+   "verdict": "FAIL"
+  },
+  {
+   "name": "32_skill_toast_cheers",
+   "width": 1024,
+   "height": 576,
+   "nearest_sig": "pickshot",
+   "nearest_mad": 12.167,
+   "second_sig": "p49_pick_a_shot",
+   "second_mad": 14.833,
+   "nearest_margin": 2.667,
+   "expected_sigs": [
+    "turn1_board"
+   ],
+   "gate": {
+    "line": 193,
+    "op": "wait-screen",
+    "max_mad": 12.0,
+    "optional": false
+   },
+   "scenario_status": "STALE",
+   "expected_mads": {
+    "turn1_board": 35.806
+   },
+   "expected_mad": 35.806,
+   "expected_pass": false,
+   "missing_sigs": [],
+   "expected_matched": [],
+   "nearest_conflict": true,
+   "verdict": "FAIL"
+  },
+  {
+   "name": "33_fam_drunk_reaction",
+   "width": 1024,
+   "height": 576,
+   "nearest_sig": "pickshot",
+   "nearest_mad": 13.201,
+   "second_sig": "p49_pick_a_shot",
+   "second_mad": 15.076,
+   "nearest_margin": 1.875,
+   "expected_sigs": [
+    "turn1_board"
+   ],
+   "gate": {
+    "line": 193,
+    "op": "wait-screen",
+    "max_mad": 12.0,
+    "optional": false
+   },
+   "scenario_status": "STALE",
+   "expected_mads": {
+    "turn1_board": 35.396
+   },
+   "expected_mad": 35.396,
+   "expected_pass": false,
+   "missing_sigs": [],
+   "expected_matched": [],
+   "nearest_conflict": true,
+   "verdict": "FAIL"
+  }
+ ],
+ "scenario": "C:\\dgps4-cache\\owner_v3_run\\scenario.dsl",
+ "scenario_sha256": "8055d3bbfeaed3c658121ea88a239d44ead2aa0b9745f724cd1f5e8aa2b7c9bd"
+}

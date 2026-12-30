@@ -1,0 +1,617 @@
+{
+ "schema": "p49.agent10.sig_match.v1",
+ "png_dir": "C:\\dgps4-cache\\p02_ref\\analysis\\rev\\captures\\shots",
+ "sigs_count": 48,
+ "png_count": 32,
+ "decoded": 32,
+ "results": [
+  {
+   "file": "001_probe_01.png",
+   "width": 960,
+   "height": 540,
+   "top3": [
+    {
+     "sig": "p49_opening_quote",
+     "mad": 0.438
+    },
+    {
+     "sig": "legal_notice",
+     "mad": 7.417
+    },
+    {
+     "sig": "lang_select",
+     "mad": 8.035
+    }
+   ]
+  },
+  {
+   "file": "002_probe_02.png",
+   "width": 960,
+   "height": 540,
+   "top3": [
+    {
+     "sig": "lang_select",
+     "mad": 1.604
+    },
+    {
+     "sig": "legal_notice",
+     "mad": 5.403
+    },
+    {
+     "sig": "p49_opening_quote",
+     "mad": 8.118
+    }
+   ]
+  },
+  {
+   "file": "003_after_lang_confirm.png",
+   "width": 960,
+   "height": 540,
+   "top3": [
+    {
+     "sig": "splash_alliance",
+     "mad": 0.806
+    },
+    {
+     "sig": "double_fist_toast",
+     "mad": 164.451
+    },
+    {
+     "sig": "p49_toast_talk",
+     "mad": 179.167
+    }
+   ]
+  },
+  {
+   "file": "004_after_splash_wait.png",
+   "width": 960,
+   "height": 540,
+   "top3": [
+    {
+     "sig": "p49_notes",
+     "mad": 34.208
+    },
+    {
+     "sig": "talk_more",
+     "mad": 35.125
+    },
+    {
+     "sig": "bar_roam",
+     "mad": 35.514
+    }
+   ]
+  },
+  {
+   "file": "005_after_splash_wait2.png",
+   "width": 960,
+   "height": 540,
+   "top3": [
+    {
+     "sig": "tutorial_popup",
+     "mad": 13.326
+    },
+    {
+     "sig": "level_tutorial",
+     "mad": 17.097
+    },
+    {
+     "sig": "skip_dialog",
+     "mad": 18.632
+    }
+   ]
+  },
+  {
+   "file": "006_video_05.png",
+   "width": 960,
+   "height": 540,
+   "top3": [
+    {
+     "sig": "title",
+     "mad": 0.778
+    },
+    {
+     "sig": "difficulty",
+     "mad": 15.778
+    },
+    {
+     "sig": "p49_notes",
+     "mad": 15.806
+    }
+   ]
+  },
+  {
+   "file": "010_settings_from_title.png",
+   "width": 960,
+   "height": 540,
+   "top3": [
+    {
+     "sig": "p49_settings_general",
+     "mad": 0.653
+    },
+    {
+     "sig": "settings",
+     "mad": 1.84
+    },
+    {
+     "sig": "p49_settings_sound",
+     "mad": 7.271
+    }
+   ]
+  },
+  {
+   "file": "012_settings_language.png",
+   "width": 960,
+   "height": 540,
+   "top3": [
+    {
+     "sig": "p49_settings_language",
+     "mad": 1.465
+    },
+    {
+     "sig": "p49_settings_sound",
+     "mad": 6.625
+    },
+    {
+     "sig": "p49_settings_general",
+     "mad": 9.757
+    }
+   ]
+  },
+  {
+   "file": "014_after_newgame_click.png",
+   "width": 960,
+   "height": 540,
+   "top3": [
+    {
+     "sig": "difficulty",
+     "mad": 3.444
+    },
+    {
+     "sig": "p49_settings_general",
+     "mad": 12.472
+    },
+    {
+     "sig": "settings",
+     "mad": 12.618
+    }
+   ]
+  },
+  {
+   "file": "018_story_a1.png",
+   "width": 960,
+   "height": 540,
+   "top3": [
+    {
+     "sig": "opening_event",
+     "mad": 0.174
+    },
+    {
+     "sig": "level_result",
+     "mad": 9.917
+    },
+    {
+     "sig": "p49_opening_cutscene",
+     "mad": 13.84
+    }
+   ]
+  },
+  {
+   "file": "021_after_skip_story.png",
+   "width": 960,
+   "height": 540,
+   "top3": [
+    {
+     "sig": "skip_dialog",
+     "mad": 1.5
+    },
+    {
+     "sig": "p49_opening_cutscene",
+     "mad": 5.896
+    },
+    {
+     "sig": "level_tutorial",
+     "mad": 8.16
+    }
+   ]
+  },
+  {
+   "file": "030_walk_03.png",
+   "width": 960,
+   "height": 540,
+   "top3": [
+    {
+     "sig": "fam_talk",
+     "mad": 6.854
+    },
+    {
+     "sig": "choose_tutorial",
+     "mad": 27.736
+    },
+    {
+     "sig": "p49_glass_choose",
+     "mad": 27.951
+    }
+   ]
+  },
+  {
+   "file": "043_event_drink_a.png",
+   "width": 960,
+   "height": 540,
+   "top3": [
+    {
+     "sig": "skill_cutin",
+     "mad": 26.062
+    },
+    {
+     "sig": "p49_notes",
+     "mad": 26.799
+    },
+    {
+     "sig": "p49_pause_menu",
+     "mad": 27.528
+    }
+   ]
+  },
+  {
+   "file": "057_bar_idle_1.png",
+   "width": 960,
+   "height": 540,
+   "top3": [
+    {
+     "sig": "glass_selected",
+     "mad": 3.049
+    },
+    {
+     "sig": "turn2_board",
+     "mad": 4.84
+    },
+    {
+     "sig": "turn1_board",
+     "mad": 6.215
+    }
+   ]
+  },
+  {
+   "file": "058_bar_viewhand.png",
+   "width": 960,
+   "height": 540,
+   "top3": [
+    {
+     "sig": "turn2_board",
+     "mad": 3.632
+    },
+    {
+     "sig": "glass_selected",
+     "mad": 4.174
+    },
+    {
+     "sig": "turn1_board",
+     "mad": 5.618
+    }
+   ]
+  },
+  {
+   "file": "082_drink_viewstatus.png",
+   "width": 960,
+   "height": 540,
+   "top3": [
+    {
+     "sig": "choose_tutorial",
+     "mad": 8.694
+    },
+    {
+     "sig": "p49_glass_choose",
+     "mad": 14.576
+    },
+    {
+     "sig": "choose2_phase",
+     "mad": 16.354
+    }
+   ]
+  },
+  {
+   "file": "086_drink_choose_mid.png",
+   "width": 960,
+   "height": 540,
+   "top3": [
+    {
+     "sig": "p49_glass_choose",
+     "mad": 2.931
+    },
+    {
+     "sig": "choose2_phase",
+     "mad": 3.042
+    },
+    {
+     "sig": "p49_first_drink",
+     "mad": 13.535
+    }
+   ]
+  },
+  {
+   "file": "094_turn2_viewhand.png",
+   "width": 960,
+   "height": 540,
+   "top3": [
+    {
+     "sig": "drink_cutin",
+     "mad": 8.799
+    },
+    {
+     "sig": "p49_board_locked",
+     "mad": 8.799
+    },
+    {
+     "sig": "p49_glass_reveal",
+     "mad": 10.049
+    }
+   ]
+  },
+  {
+   "file": "107_puke_wait1.png",
+   "width": 960,
+   "height": 540,
+   "top3": [
+    {
+     "sig": "puke_talk",
+     "mad": 4.125
+    },
+    {
+     "sig": "p49_glass_reveal",
+     "mad": 15.444
+    },
+    {
+     "sig": "drink_cutin",
+     "mad": 15.514
+    }
+   ]
+  },
+  {
+   "file": "118_after_fade.png",
+   "width": 960,
+   "height": 540,
+   "top3": [
+    {
+     "sig": "level_tutorial",
+     "mad": 0.826
+    },
+    {
+     "sig": "skip_dialog",
+     "mad": 8.194
+    },
+    {
+     "sig": "tutorial_popup",
+     "mad": 9.931
+    }
+   ]
+  },
+  {
+   "file": "121_after_level_ok2.png",
+   "width": 960,
+   "height": 540,
+   "top3": [
+    {
+     "sig": "level_result",
+     "mad": 2.667
+    },
+    {
+     "sig": "opening_event",
+     "mad": 7.771
+    },
+    {
+     "sig": "level_tutorial",
+     "mad": 17.007
+    }
+   ]
+  },
+  {
+   "file": "127_ingame_pause4.png",
+   "width": 960,
+   "height": 540,
+   "top3": [
+    {
+     "sig": "pause_menu",
+     "mad": 2.854
+    },
+    {
+     "sig": "p49_pause_menu",
+     "mad": 3.479
+    },
+    {
+     "sig": "p49_notes",
+     "mad": 14.431
+    }
+   ]
+  },
+  {
+   "file": "129_ingame_settings2.png",
+   "width": 960,
+   "height": 540,
+   "top3": [
+    {
+     "sig": "settings",
+     "mad": 0.5
+    },
+    {
+     "sig": "p49_settings_general",
+     "mad": 1.924
+    },
+    {
+     "sig": "p49_settings_sound",
+     "mad": 6.569
+    }
+   ]
+  },
+  {
+   "file": "137_to_title_dlg_b.png",
+   "width": 960,
+   "height": 540,
+   "top3": [
+    {
+     "sig": "skip_dialog",
+     "mad": 2.729
+    },
+    {
+     "sig": "p49_opening_cutscene",
+     "mad": 7.736
+    },
+    {
+     "sig": "level_tutorial",
+     "mad": 8.278
+    }
+   ]
+  },
+  {
+   "file": "139_title_after_save_b.png",
+   "width": 960,
+   "height": 540,
+   "top3": [
+    {
+     "sig": "title",
+     "mad": 1.632
+    },
+    {
+     "sig": "p49_notes",
+     "mad": 16.299
+    },
+    {
+     "sig": "difficulty",
+     "mad": 16.66
+    }
+   ]
+  },
+  {
+   "file": "141_continue_load2.png",
+   "width": 960,
+   "height": 540,
+   "top3": [
+    {
+     "sig": "p49_opening_quote",
+     "mad": 2.278
+    },
+    {
+     "sig": "legal_notice",
+     "mad": 9.257
+    },
+    {
+     "sig": "lang_select",
+     "mad": 9.875
+    }
+   ]
+  },
+  {
+   "file": "142_continue_load3.png",
+   "width": 960,
+   "height": 540,
+   "top3": [
+    {
+     "sig": "bar_roam",
+     "mad": 8.688
+    },
+    {
+     "sig": "talk_more",
+     "mad": 8.715
+    },
+    {
+     "sig": "postround_bar",
+     "mad": 9.396
+    }
+   ]
+  },
+  {
+   "file": "144_deception_click_b.png",
+   "width": 960,
+   "height": 540,
+   "top3": [
+    {
+     "sig": "p49_notes",
+     "mad": 10.681
+    },
+    {
+     "sig": "p49_settings_language",
+     "mad": 11.319
+    },
+    {
+     "sig": "p49_settings_sound",
+     "mad": 11.618
+    }
+   ]
+  },
+  {
+   "file": "149_explore_w3.png",
+   "width": 960,
+   "height": 540,
+   "top3": [
+    {
+     "sig": "bar_roam",
+     "mad": 19.528
+    },
+    {
+     "sig": "talk_more",
+     "mad": 20.278
+    },
+    {
+     "sig": "postround_bar",
+     "mad": 21.111
+    }
+   ]
+  },
+  {
+   "file": "152_search_talk_d1.png",
+   "width": 960,
+   "height": 540,
+   "top3": [
+    {
+     "sig": "fam_talk",
+     "mad": 28.069
+    },
+    {
+     "sig": "toast_pre",
+     "mad": 38.667
+    },
+    {
+     "sig": "p49_toast_talk",
+     "mad": 40.153
+    }
+   ]
+  },
+  {
+   "file": "157_search_talk_c4.png",
+   "width": 960,
+   "height": 540,
+   "top3": [
+    {
+     "sig": "choose_tutorial",
+     "mad": 14.889
+    },
+    {
+     "sig": "view_hand",
+     "mad": 20.618
+    },
+    {
+     "sig": "talk_more",
+     "mad": 20.736
+    }
+   ]
+  },
+  {
+   "file": "162_search_bar_choose5.png",
+   "width": 960,
+   "height": 540,
+   "top3": [
+    {
+     "sig": "p49_examine_prompt",
+     "mad": 40.701
+    },
+    {
+     "sig": "p49_book_piles",
+     "mad": 44.125
+    },
+    {
+     "sig": "p49_notes",
+     "mad": 44.479
+    }
+   ]
+  }
+ ]
+}

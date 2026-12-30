@@ -1,0 +1,5154 @@
+{
+ "schema": "p49.agent10.scenario_preflight.v1",
+ "scenario": {
+  "steps": 302,
+  "comment_or_blank_lines": 101,
+  "total_lines": 403,
+  "launch_args": "-d3d11 -AllowSoftwareRendering -windowed -ResX=1024 -ResY=576 -WinX=0 -WinY=0",
+  "coords": [
+   1024,
+   576
+  ],
+  "fresh_launch": true
+ },
+ "issue_count": 0,
+ "issues": [],
+ "issue_kinds": {},
+ "shots_total": 48,
+ "verdict_counts": {
+  "VERIFIED": 13,
+  "STALE": 25,
+  "SOFT": 8,
+  "UNGATED": 2
+ },
+ "blind_shot_count": 27,
+ "blind_shots": [
+  {
+   "name": "05_opening_quote",
+   "line": 51,
+   "verdict": "STALE",
+   "gate": {
+    "line": 45,
+    "op": "wait-screen",
+    "sigs": [
+     "difficulty"
+    ],
+    "max_mad": 6.0,
+    "optional": false
+   },
+   "inputs_after_gate": [
+    {
+     "line": 49,
+     "op": "sclick",
+     "desc": "sclick 492 453"
+    }
+   ]
+  },
+  {
+   "name": "06_opening_cutscene_page",
+   "line": 53,
+   "verdict": "STALE",
+   "gate": {
+    "line": 45,
+    "op": "wait-screen",
+    "sigs": [
+     "difficulty"
+    ],
+    "max_mad": 6.0,
+    "optional": false
+   },
+   "inputs_after_gate": [
+    {
+     "line": 49,
+     "op": "sclick",
+     "desc": "sclick 492 453"
+    }
+   ]
+  },
+  {
+   "name": "10_bar_bartender",
+   "line": 90,
+   "verdict": "STALE",
+   "gate": {
+    "line": 64,
+    "op": "wait-screen",
+    "sigs": [
+     "bar_intro"
+    ],
+    "max_mad": 8.0,
+    "optional": false
+   },
+   "inputs_after_gate": [
+    {
+     "line": 86,
+     "op": "skey",
+     "desc": "skey W 1500"
+    },
+    {
+     "line": 88,
+     "op": "skey",
+     "desc": "skey W 1500"
+    }
+   ]
+  },
+  {
+   "name": "13_fam_choose_pressed",
+   "line": 111,
+   "verdict": "STALE",
+   "gate": {
+    "line": 104,
+    "op": "wait-screen",
+    "sigs": [
+     "choose_tutorial"
+    ],
+    "max_mad": 6.0,
+    "optional": false
+   },
+   "inputs_after_gate": [
+    {
+     "line": 109,
+     "op": "sclick",
+     "desc": "sclick 512 505"
+    }
+   ]
+  },
+  {
+   "name": "14_first_toast_glass",
+   "line": 114,
+   "verdict": "STALE",
+   "gate": {
+    "line": 104,
+    "op": "wait-screen",
+    "sigs": [
+     "choose_tutorial"
+    ],
+    "max_mad": 6.0,
+    "optional": false
+   },
+   "inputs_after_gate": [
+    {
+     "line": 109,
+     "op": "sclick",
+     "desc": "sclick 512 505"
+    },
+    {
+     "line": 112,
+     "op": "sclick",
+     "desc": "sclick 512 385"
+    }
+   ]
+  },
+  {
+   "name": "15_first_toast_tutorial",
+   "line": 117,
+   "verdict": "STALE",
+   "gate": {
+    "line": 104,
+    "op": "wait-screen",
+    "sigs": [
+     "choose_tutorial"
+    ],
+    "max_mad": 6.0,
+    "optional": false
+   },
+   "inputs_after_gate": [
+    {
+     "line": 109,
+     "op": "sclick",
+     "desc": "sclick 512 505"
+    },
+    {
+     "line": 112,
+     "op": "sclick",
+     "desc": "sclick 512 385"
+    },
+    {
+     "line": 115,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    }
+   ]
+  },
+  {
+   "name": "16_tutorial_first_toast_cutin",
+   "line": 122,
+   "verdict": "STALE",
+   "gate": {
+    "line": 104,
+    "op": "wait-screen",
+    "sigs": [
+     "choose_tutorial"
+    ],
+    "max_mad": 6.0,
+    "optional": false
+   },
+   "inputs_after_gate": [
+    {
+     "line": 109,
+     "op": "sclick",
+     "desc": "sclick 512 505"
+    },
+    {
+     "line": 112,
+     "op": "sclick",
+     "desc": "sclick 512 385"
+    },
+    {
+     "line": 115,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 120,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    }
+   ]
+  },
+  {
+   "name": "17_tutorial_story_line",
+   "line": 143,
+   "verdict": "STALE",
+   "gate": {
+    "line": 104,
+    "op": "wait-screen",
+    "sigs": [
+     "choose_tutorial"
+    ],
+    "max_mad": 6.0,
+    "optional": false
+   },
+   "inputs_after_gate": [
+    {
+     "line": 109,
+     "op": "sclick",
+     "desc": "sclick 512 505"
+    },
+    {
+     "line": 112,
+     "op": "sclick",
+     "desc": "sclick 512 385"
+    },
+    {
+     "line": 115,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 120,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 124,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 126,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 128,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 130,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 132,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 134,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 136,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 138,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 140,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    }
+   ]
+  },
+  {
+   "name": "18_tutorial_hand_hint",
+   "line": 160,
+   "verdict": "STALE",
+   "gate": {
+    "line": 104,
+    "op": "wait-screen",
+    "sigs": [
+     "choose_tutorial"
+    ],
+    "max_mad": 6.0,
+    "optional": false
+   },
+   "inputs_after_gate": [
+    {
+     "line": 109,
+     "op": "sclick",
+     "desc": "sclick 512 505"
+    },
+    {
+     "line": 112,
+     "op": "sclick",
+     "desc": "sclick 512 385"
+    },
+    {
+     "line": 115,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 120,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 124,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 126,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 128,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 130,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 132,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 134,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 136,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 138,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 140,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 144,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 146,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 148,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 150,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 152,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 154,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 156,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 158,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    }
+   ]
+  },
+  {
+   "name": "19_tutorial_skip_cg",
+   "line": 166,
+   "verdict": "STALE",
+   "gate": {
+    "line": 104,
+    "op": "wait-screen",
+    "sigs": [
+     "choose_tutorial"
+    ],
+    "max_mad": 6.0,
+    "optional": false
+   },
+   "inputs_after_gate": [
+    {
+     "line": 109,
+     "op": "sclick",
+     "desc": "sclick 512 505"
+    },
+    {
+     "line": 112,
+     "op": "sclick",
+     "desc": "sclick 512 385"
+    },
+    {
+     "line": 115,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 120,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 124,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 126,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 128,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 130,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 132,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 134,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 136,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 138,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 140,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 144,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 146,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 148,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 150,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 152,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 154,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 156,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 158,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 164,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    }
+   ]
+  },
+  {
+   "name": "20b_turn1_board_bottle_selected",
+   "line": 208,
+   "verdict": "STALE",
+   "gate": {
+    "line": 193,
+    "op": "wait-screen",
+    "sigs": [
+     "turn1_board"
+    ],
+    "max_mad": 12.0,
+    "optional": false
+   },
+   "inputs_after_gate": [
+    {
+     "line": 200,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 202,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 204,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 206,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    }
+   ]
+  },
+  {
+   "name": "21_round_view_hand",
+   "line": 219,
+   "verdict": "STALE",
+   "gate": {
+    "line": 193,
+    "op": "wait-screen",
+    "sigs": [
+     "turn1_board"
+    ],
+    "max_mad": 12.0,
+    "optional": false
+   },
+   "inputs_after_gate": [
+    {
+     "line": 200,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 202,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 204,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 206,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 217,
+     "op": "sclick",
+     "desc": "sclick 920 278"
+    }
+   ]
+  },
+  {
+   "name": "22_round_bottle_select",
+   "line": 224,
+   "verdict": "STALE",
+   "gate": {
+    "line": 193,
+    "op": "wait-screen",
+    "sigs": [
+     "turn1_board"
+    ],
+    "max_mad": 12.0,
+    "optional": false
+   },
+   "inputs_after_gate": [
+    {
+     "line": 200,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 202,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 204,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 206,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 217,
+     "op": "sclick",
+     "desc": "sclick 920 278"
+    },
+    {
+     "line": 222,
+     "op": "sclick",
+     "desc": "sclick 512 270"
+    }
+   ]
+  },
+  {
+   "name": "22b_round_lockin_hand",
+   "line": 231,
+   "verdict": "STALE",
+   "gate": {
+    "line": 193,
+    "op": "wait-screen",
+    "sigs": [
+     "turn1_board"
+    ],
+    "max_mad": 12.0,
+    "optional": false
+   },
+   "inputs_after_gate": [
+    {
+     "line": 200,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 202,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 204,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 206,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 217,
+     "op": "sclick",
+     "desc": "sclick 920 278"
+    },
+    {
+     "line": 222,
+     "op": "sclick",
+     "desc": "sclick 512 270"
+    },
+    {
+     "line": 227,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 229,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    }
+   ]
+  },
+  {
+   "name": "23_round_glass_pick",
+   "line": 236,
+   "verdict": "STALE",
+   "gate": {
+    "line": 193,
+    "op": "wait-screen",
+    "sigs": [
+     "turn1_board"
+    ],
+    "max_mad": 12.0,
+    "optional": false
+   },
+   "inputs_after_gate": [
+    {
+     "line": 200,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 202,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 204,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 206,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 217,
+     "op": "sclick",
+     "desc": "sclick 920 278"
+    },
+    {
+     "line": 222,
+     "op": "sclick",
+     "desc": "sclick 512 270"
+    },
+    {
+     "line": 227,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 229,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 234,
+     "op": "sclick",
+     "desc": "sclick 580 270"
+    }
+   ]
+  },
+  {
+   "name": "24_round_first_drink",
+   "line": 241,
+   "verdict": "STALE",
+   "gate": {
+    "line": 193,
+    "op": "wait-screen",
+    "sigs": [
+     "turn1_board"
+    ],
+    "max_mad": 12.0,
+    "optional": false
+   },
+   "inputs_after_gate": [
+    {
+     "line": 200,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 202,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 204,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 206,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 217,
+     "op": "sclick",
+     "desc": "sclick 920 278"
+    },
+    {
+     "line": 222,
+     "op": "sclick",
+     "desc": "sclick 512 270"
+    },
+    {
+     "line": 227,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 229,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 234,
+     "op": "sclick",
+     "desc": "sclick 580 270"
+    },
+    {
+     "line": 239,
+     "op": "sclick",
+     "desc": "sclick 512 430"
+    }
+   ]
+  },
+  {
+   "name": "25_round_drink_locked",
+   "line": 246,
+   "verdict": "STALE",
+   "gate": {
+    "line": 193,
+    "op": "wait-screen",
+    "sigs": [
+     "turn1_board"
+    ],
+    "max_mad": 12.0,
+    "optional": false
+   },
+   "inputs_after_gate": [
+    {
+     "line": 200,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 202,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 204,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 206,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 217,
+     "op": "sclick",
+     "desc": "sclick 920 278"
+    },
+    {
+     "line": 222,
+     "op": "sclick",
+     "desc": "sclick 512 270"
+    },
+    {
+     "line": 227,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 229,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 234,
+     "op": "sclick",
+     "desc": "sclick 580 270"
+    },
+    {
+     "line": 239,
+     "op": "sclick",
+     "desc": "sclick 512 430"
+    },
+    {
+     "line": 244,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    }
+   ]
+  },
+  {
+   "name": "26_round_turn2_board",
+   "line": 251,
+   "verdict": "STALE",
+   "gate": {
+    "line": 193,
+    "op": "wait-screen",
+    "sigs": [
+     "turn1_board"
+    ],
+    "max_mad": 12.0,
+    "optional": false
+   },
+   "inputs_after_gate": [
+    {
+     "line": 200,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 202,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 204,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 206,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 217,
+     "op": "sclick",
+     "desc": "sclick 920 278"
+    },
+    {
+     "line": 222,
+     "op": "sclick",
+     "desc": "sclick 512 270"
+    },
+    {
+     "line": 227,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 229,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 234,
+     "op": "sclick",
+     "desc": "sclick 580 270"
+    },
+    {
+     "line": 239,
+     "op": "sclick",
+     "desc": "sclick 512 430"
+    },
+    {
+     "line": 244,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 247,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    }
+   ]
+  },
+  {
+   "name": "27_turn2_glass_select",
+   "line": 262,
+   "verdict": "STALE",
+   "gate": {
+    "line": 193,
+    "op": "wait-screen",
+    "sigs": [
+     "turn1_board"
+    ],
+    "max_mad": 12.0,
+    "optional": false
+   },
+   "inputs_after_gate": [
+    {
+     "line": 200,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 202,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 204,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 206,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 217,
+     "op": "sclick",
+     "desc": "sclick 920 278"
+    },
+    {
+     "line": 222,
+     "op": "sclick",
+     "desc": "sclick 512 270"
+    },
+    {
+     "line": 227,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 229,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 234,
+     "op": "sclick",
+     "desc": "sclick 580 270"
+    },
+    {
+     "line": 239,
+     "op": "sclick",
+     "desc": "sclick 512 430"
+    },
+    {
+     "line": 244,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 247,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 254,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 256,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 258,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 260,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    }
+   ]
+  },
+  {
+   "name": "28_skill_pick_a_shot_cutin",
+   "line": 277,
+   "verdict": "STALE",
+   "gate": {
+    "line": 193,
+    "op": "wait-screen",
+    "sigs": [
+     "turn1_board"
+    ],
+    "max_mad": 12.0,
+    "optional": false
+   },
+   "inputs_after_gate": [
+    {
+     "line": 200,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 202,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 204,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 206,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 217,
+     "op": "sclick",
+     "desc": "sclick 920 278"
+    },
+    {
+     "line": 222,
+     "op": "sclick",
+     "desc": "sclick 512 270"
+    },
+    {
+     "line": 227,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 229,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 234,
+     "op": "sclick",
+     "desc": "sclick 580 270"
+    },
+    {
+     "line": 239,
+     "op": "sclick",
+     "desc": "sclick 512 430"
+    },
+    {
+     "line": 244,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 247,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 254,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 256,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 258,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 260,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 267,
+     "op": "sclick",
+     "desc": "sclick 512 270"
+    },
+    {
+     "line": 270,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 272,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 275,
+     "op": "sclick",
+     "desc": "sclick 512 430"
+    }
+   ]
+  },
+  {
+   "name": "29_skill_select_glasses",
+   "line": 281,
+   "verdict": "STALE",
+   "gate": {
+    "line": 193,
+    "op": "wait-screen",
+    "sigs": [
+     "turn1_board"
+    ],
+    "max_mad": 12.0,
+    "optional": false
+   },
+   "inputs_after_gate": [
+    {
+     "line": 200,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 202,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 204,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 206,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 217,
+     "op": "sclick",
+     "desc": "sclick 920 278"
+    },
+    {
+     "line": 222,
+     "op": "sclick",
+     "desc": "sclick 512 270"
+    },
+    {
+     "line": 227,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 229,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 234,
+     "op": "sclick",
+     "desc": "sclick 580 270"
+    },
+    {
+     "line": 239,
+     "op": "sclick",
+     "desc": "sclick 512 430"
+    },
+    {
+     "line": 244,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 247,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 254,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 256,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 258,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 260,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 267,
+     "op": "sclick",
+     "desc": "sclick 512 270"
+    },
+    {
+     "line": 270,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 272,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 275,
+     "op": "sclick",
+     "desc": "sclick 512 430"
+    },
+    {
+     "line": 279,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    }
+   ]
+  },
+  {
+   "name": "30_skill_glass_pick",
+   "line": 294,
+   "verdict": "STALE",
+   "gate": {
+    "line": 193,
+    "op": "wait-screen",
+    "sigs": [
+     "turn1_board"
+    ],
+    "max_mad": 12.0,
+    "optional": false
+   },
+   "inputs_after_gate": [
+    {
+     "line": 200,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 202,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 204,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 206,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 217,
+     "op": "sclick",
+     "desc": "sclick 920 278"
+    },
+    {
+     "line": 222,
+     "op": "sclick",
+     "desc": "sclick 512 270"
+    },
+    {
+     "line": 227,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 229,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 234,
+     "op": "sclick",
+     "desc": "sclick 580 270"
+    },
+    {
+     "line": 239,
+     "op": "sclick",
+     "desc": "sclick 512 430"
+    },
+    {
+     "line": 244,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 247,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 254,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 256,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 258,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 260,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 267,
+     "op": "sclick",
+     "desc": "sclick 512 270"
+    },
+    {
+     "line": 270,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 272,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 275,
+     "op": "sclick",
+     "desc": "sclick 512 430"
+    },
+    {
+     "line": 279,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 282,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 284,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 286,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 288,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 292,
+     "op": "sclick",
+     "desc": "sclick 512 380"
+    }
+   ]
+  },
+  {
+   "name": "31_skill_toast",
+   "line": 298,
+   "verdict": "STALE",
+   "gate": {
+    "line": 193,
+    "op": "wait-screen",
+    "sigs": [
+     "turn1_board"
+    ],
+    "max_mad": 12.0,
+    "optional": false
+   },
+   "inputs_after_gate": [
+    {
+     "line": 200,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 202,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 204,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 206,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 217,
+     "op": "sclick",
+     "desc": "sclick 920 278"
+    },
+    {
+     "line": 222,
+     "op": "sclick",
+     "desc": "sclick 512 270"
+    },
+    {
+     "line": 227,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 229,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 234,
+     "op": "sclick",
+     "desc": "sclick 580 270"
+    },
+    {
+     "line": 239,
+     "op": "sclick",
+     "desc": "sclick 512 430"
+    },
+    {
+     "line": 244,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 247,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 254,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 256,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 258,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 260,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 267,
+     "op": "sclick",
+     "desc": "sclick 512 270"
+    },
+    {
+     "line": 270,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 272,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 275,
+     "op": "sclick",
+     "desc": "sclick 512 430"
+    },
+    {
+     "line": 279,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 282,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 284,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 286,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 288,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 292,
+     "op": "sclick",
+     "desc": "sclick 512 380"
+    },
+    {
+     "line": 296,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    }
+   ]
+  },
+  {
+   "name": "32_skill_toast_cheers",
+   "line": 302,
+   "verdict": "STALE",
+   "gate": {
+    "line": 193,
+    "op": "wait-screen",
+    "sigs": [
+     "turn1_board"
+    ],
+    "max_mad": 12.0,
+    "optional": false
+   },
+   "inputs_after_gate": [
+    {
+     "line": 200,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 202,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 204,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 206,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 217,
+     "op": "sclick",
+     "desc": "sclick 920 278"
+    },
+    {
+     "line": 222,
+     "op": "sclick",
+     "desc": "sclick 512 270"
+    },
+    {
+     "line": 227,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 229,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 234,
+     "op": "sclick",
+     "desc": "sclick 580 270"
+    },
+    {
+     "line": 239,
+     "op": "sclick",
+     "desc": "sclick 512 430"
+    },
+    {
+     "line": 244,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 247,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 254,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 256,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 258,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 260,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 267,
+     "op": "sclick",
+     "desc": "sclick 512 270"
+    },
+    {
+     "line": 270,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 272,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 275,
+     "op": "sclick",
+     "desc": "sclick 512 430"
+    },
+    {
+     "line": 279,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 282,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 284,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 286,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 288,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 292,
+     "op": "sclick",
+     "desc": "sclick 512 380"
+    },
+    {
+     "line": 296,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 300,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    }
+   ]
+  },
+  {
+   "name": "33_fam_drunk_reaction",
+   "line": 310,
+   "verdict": "STALE",
+   "gate": {
+    "line": 193,
+    "op": "wait-screen",
+    "sigs": [
+     "turn1_board"
+    ],
+    "max_mad": 12.0,
+    "optional": false
+   },
+   "inputs_after_gate": [
+    {
+     "line": 200,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 202,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 204,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 206,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 217,
+     "op": "sclick",
+     "desc": "sclick 920 278"
+    },
+    {
+     "line": 222,
+     "op": "sclick",
+     "desc": "sclick 512 270"
+    },
+    {
+     "line": 227,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 229,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 234,
+     "op": "sclick",
+     "desc": "sclick 580 270"
+    },
+    {
+     "line": 239,
+     "op": "sclick",
+     "desc": "sclick 512 430"
+    },
+    {
+     "line": 244,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 247,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 254,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 256,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 258,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 260,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 267,
+     "op": "sclick",
+     "desc": "sclick 512 270"
+    },
+    {
+     "line": 270,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 272,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 275,
+     "op": "sclick",
+     "desc": "sclick 512 430"
+    },
+    {
+     "line": 279,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 282,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 284,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 286,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 288,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 292,
+     "op": "sclick",
+     "desc": "sclick 512 380"
+    },
+    {
+     "line": 296,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 300,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 304,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 306,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 308,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    }
+   ]
+  },
+  {
+   "name": "44_bar_after_pause",
+   "line": 379,
+   "verdict": "UNGATED",
+   "gate": null,
+   "inputs_after_gate": []
+  },
+  {
+   "name": "48_search_notes_closed",
+   "line": 401,
+   "verdict": "UNGATED",
+   "gate": null,
+   "inputs_after_gate": []
+  }
+ ],
+ "soft_shots": [
+  {
+   "name": "39_pause_menu",
+   "line": 350,
+   "gate": {
+    "line": 346,
+    "op": "wait-screen",
+    "sigs": [
+     "p49_pause_menu"
+    ],
+    "max_mad": 8.0,
+    "optional": true
+   }
+  },
+  {
+   "name": "40_settings_opened",
+   "line": 357,
+   "gate": {
+    "line": 355,
+    "op": "wait-screen-any",
+    "sigs": [
+     "p49_settings_general",
+     "p49_settings_sound",
+     "p49_settings_language"
+    ],
+    "max_mad": 10.0,
+    "optional": true
+   }
+  },
+  {
+   "name": "41_settings_sound",
+   "line": 362,
+   "gate": {
+    "line": 360,
+    "op": "wait-screen",
+    "sigs": [
+     "p49_settings_sound"
+    ],
+    "max_mad": 5.0,
+    "optional": true
+   }
+  },
+  {
+   "name": "42_settings_language",
+   "line": 367,
+   "gate": {
+    "line": 365,
+    "op": "wait-screen",
+    "sigs": [
+     "p49_settings_language"
+    ],
+    "max_mad": 5.0,
+    "optional": true
+   }
+  },
+  {
+   "name": "43_back_to_pause_menu",
+   "line": 374,
+   "gate": {
+    "line": 370,
+    "op": "wait-screen",
+    "sigs": [
+     "p49_pause_menu"
+    ],
+    "max_mad": 8.0,
+    "optional": true
+   }
+  },
+  {
+   "name": "45_bar_book_piles",
+   "line": 385,
+   "gate": {
+    "line": 384,
+    "op": "wait-screen",
+    "sigs": [
+     "p49_book_piles"
+    ],
+    "max_mad": 8.0,
+    "optional": true
+   }
+  },
+  {
+   "name": "46_examine_prompt",
+   "line": 389,
+   "gate": {
+    "line": 388,
+    "op": "wait-screen",
+    "sigs": [
+     "p49_examine_prompt"
+    ],
+    "max_mad": 6.0,
+    "optional": true
+   }
+  },
+  {
+   "name": "47_search_notes",
+   "line": 394,
+   "gate": {
+    "line": 392,
+    "op": "wait-screen",
+    "sigs": [
+     "p49_notes"
+    ],
+    "max_mad": 2.0,
+    "optional": true
+   }
+  }
+ ],
+ "open_loop_runs_total": 3,
+ "open_loop_high_risk_count": 2,
+ "open_loop_runs": [
+  {
+   "start_line": 86,
+   "end_line": 91,
+   "n_inputs": 3,
+   "ops": [
+    "skey W 1500",
+    "skey W 1500",
+    "skey W 2500"
+   ],
+   "next_gate": {
+    "line": 92,
+    "op": "wait-screen",
+    "sigs": [
+     "fam_talk"
+    ],
+    "optional": false
+   },
+   "risk": "medium_bounded"
+  },
+  {
+   "start_line": 109,
+   "end_line": 167,
+   "n_inputs": 23,
+   "ops": [
+    "sclick 512 505",
+    "sclick 512 385",
+    "skey ENTER 80",
+    "skey ENTER 80",
+    "skey ENTER 80",
+    "skey ENTER 80",
+    "skey ENTER 80",
+    "skey ENTER 80",
+    "skey ENTER 80",
+    "skey ENTER 80",
+    "skey ENTER 80",
+    "skey ENTER 80",
+    "skey ENTER 80",
+    "skey ENTER 80",
+    "skey ENTER 80",
+    "skey ENTER 80",
+    "skey ENTER 80",
+    "skey ENTER 80",
+    "skey ENTER 80",
+    "skey ENTER 80",
+    "skey ENTER 80",
+    "sclick 920 462",
+    "skey ENTER 80"
+   ],
+   "next_gate": {
+    "line": 179,
+    "op": "advance-until-screen",
+    "sigs": [
+     "turn1_board"
+    ],
+    "optional": true
+   },
+   "risk": "high_unbounded"
+  },
+  {
+   "start_line": 200,
+   "end_line": 313,
+   "n_inputs": 33,
+   "ops": [
+    "skey ENTER 70",
+    "skey ENTER 70",
+    "skey ENTER 70",
+    "skey ENTER 70",
+    "sclick 920 278",
+    "sclick 512 270",
+    "sclick 920 462",
+    "sclick 920 462",
+    "sclick 580 270",
+    "sclick 512 430",
+    "sclick 920 462",
+    "skey ENTER 80",
+    "skey ENTER 70",
+    "skey ENTER 70",
+    "skey ENTER 70",
+    "skey ENTER 70",
+    "sclick 512 270",
+    "sclick 920 462",
+    "sclick 920 462",
+    "sclick 512 430",
+    "sclick 920 462",
+    "skey ENTER 70",
+    "skey ENTER 70",
+    "skey ENTER 70",
+    "skey ENTER 70",
+    "sclick 512 380",
+    "sclick 920 462",
+    "skey ENTER 70",
+    "skey ENTER 70",
+    "skey ENTER 70",
+    "skey ENTER 70",
+    "skey ENTER 70",
+    "skey ENTER 70"
+   ],
+   "next_gate": {
+    "line": 326,
+    "op": "advance-until-screen",
+    "sigs": [
+     "level_result"
+    ],
+    "optional": true
+   },
+   "risk": "high_unbounded"
+  }
+ ],
+ "gates_checked_for_discrimination": 27,
+ "nondiscriminating_gate_count": 6,
+ "nondiscriminating_gates": [
+  {
+   "line": 179,
+   "op": "advance-until-screen",
+   "sigs": [
+    "turn1_board"
+   ],
+   "max_mad": 12.0,
+   "optional": true,
+   "threshold": 12.0,
+   "confusable_sig": "glass_selected",
+   "confusable_mad": 7.236,
+   "nondiscriminating": true,
+   "note": "gate threshold >= MAD to a different sig"
+  },
+  {
+   "line": 193,
+   "op": "wait-screen",
+   "sigs": [
+    "turn1_board"
+   ],
+   "max_mad": 12.0,
+   "optional": false,
+   "threshold": 12.0,
+   "confusable_sig": "glass_selected",
+   "confusable_mad": 7.236,
+   "nondiscriminating": true,
+   "note": "gate threshold >= MAD to a different sig"
+  },
+  {
+   "line": 338,
+   "op": "wait-screen",
+   "sigs": [
+    "postround_bar"
+   ],
+   "max_mad": 8.0,
+   "optional": false,
+   "threshold": 8.0,
+   "confusable_sig": "bar_roam",
+   "confusable_mad": 3.083,
+   "nondiscriminating": true,
+   "note": "gate threshold >= MAD to a different sig"
+  },
+  {
+   "line": 346,
+   "op": "wait-screen",
+   "sigs": [
+    "p49_pause_menu"
+   ],
+   "max_mad": 8.0,
+   "optional": true,
+   "threshold": 8.0,
+   "confusable_sig": "pause_menu",
+   "confusable_mad": 0.764,
+   "nondiscriminating": true,
+   "note": "gate threshold >= MAD to a different sig"
+  },
+  {
+   "line": 355,
+   "op": "wait-screen-any",
+   "sigs": [
+    "p49_settings_general",
+    "p49_settings_sound",
+    "p49_settings_language"
+   ],
+   "max_mad": 10.0,
+   "optional": true,
+   "threshold": 10.0,
+   "confusable_sig": "settings",
+   "confusable_mad": 1.729,
+   "nondiscriminating": true,
+   "note": "gate threshold >= MAD to a different sig"
+  },
+  {
+   "line": 370,
+   "op": "wait-screen",
+   "sigs": [
+    "p49_pause_menu"
+   ],
+   "max_mad": 8.0,
+   "optional": true,
+   "threshold": 8.0,
+   "confusable_sig": "pause_menu",
+   "confusable_mad": 0.764,
+   "nondiscriminating": true,
+   "note": "gate threshold >= MAD to a different sig"
+  }
+ ],
+ "gate_discrimination": [
+  {
+   "line": 22,
+   "op": "wait-screen",
+   "sigs": [
+    "lang_select"
+   ],
+   "max_mad": 6.0,
+   "optional": false,
+   "threshold": 6.0,
+   "confusable_sig": "legal_notice",
+   "confusable_mad": 6.868,
+   "nondiscriminating": false,
+   "note": null
+  },
+  {
+   "line": 30,
+   "op": "wait-screen",
+   "sigs": [
+    "legal_notice"
+   ],
+   "max_mad": 6.0,
+   "optional": false,
+   "threshold": 6.0,
+   "confusable_sig": "lang_select",
+   "confusable_mad": 6.868,
+   "nondiscriminating": false,
+   "note": null
+  },
+  {
+   "line": 33,
+   "op": "wait-screen",
+   "sigs": [
+    "splash_alliance"
+   ],
+   "max_mad": 10.0,
+   "optional": false,
+   "threshold": 10.0,
+   "confusable_sig": "double_fist_toast",
+   "confusable_mad": 163.688,
+   "nondiscriminating": false,
+   "note": null
+  },
+  {
+   "line": 38,
+   "op": "wait-screen",
+   "sigs": [
+    "title"
+   ],
+   "max_mad": 6.0,
+   "optional": false,
+   "threshold": 6.0,
+   "confusable_sig": "p49_notes",
+   "confusable_mad": 15.792,
+   "nondiscriminating": false,
+   "note": null
+  },
+  {
+   "line": 45,
+   "op": "wait-screen",
+   "sigs": [
+    "difficulty"
+   ],
+   "max_mad": 6.0,
+   "optional": false,
+   "threshold": 6.0,
+   "confusable_sig": "p49_settings_general",
+   "confusable_mad": 13.167,
+   "nondiscriminating": false,
+   "note": null
+  },
+  {
+   "line": 59,
+   "op": "click-until-screen",
+   "sigs": [
+    "skip_dialog"
+   ],
+   "max_mad": 6.0,
+   "optional": false,
+   "threshold": 6.0,
+   "confusable_sig": "p49_opening_cutscene",
+   "confusable_mad": 6.757,
+   "nondiscriminating": false,
+   "note": null
+  },
+  {
+   "line": 64,
+   "op": "wait-screen",
+   "sigs": [
+    "bar_intro"
+   ],
+   "max_mad": 8.0,
+   "optional": false,
+   "threshold": 8.0,
+   "confusable_sig": "p49_opening_quote",
+   "confusable_mad": 11.188,
+   "nondiscriminating": false,
+   "note": null
+  },
+  {
+   "line": 92,
+   "op": "wait-screen",
+   "sigs": [
+    "fam_talk"
+   ],
+   "max_mad": 8.0,
+   "optional": false,
+   "threshold": 8.0,
+   "confusable_sig": "p49_toast_talk",
+   "confusable_mad": 28.306,
+   "nondiscriminating": false,
+   "note": null
+  },
+  {
+   "line": 100,
+   "op": "advance-until-screen",
+   "sigs": [
+    "choose_tutorial"
+   ],
+   "max_mad": 10.0,
+   "optional": false,
+   "threshold": 10.0,
+   "confusable_sig": "p49_glass_choose",
+   "confusable_mad": 14.132,
+   "nondiscriminating": false,
+   "note": null
+  },
+  {
+   "line": 104,
+   "op": "wait-screen",
+   "sigs": [
+    "choose_tutorial"
+   ],
+   "max_mad": 6.0,
+   "optional": false,
+   "threshold": 6.0,
+   "confusable_sig": "p49_glass_choose",
+   "confusable_mad": 14.132,
+   "nondiscriminating": false,
+   "note": null
+  },
+  {
+   "line": 179,
+   "op": "advance-until-screen",
+   "sigs": [
+    "turn1_board"
+   ],
+   "max_mad": 12.0,
+   "optional": true,
+   "threshold": 12.0,
+   "confusable_sig": "glass_selected",
+   "confusable_mad": 7.236,
+   "nondiscriminating": true,
+   "note": "gate threshold >= MAD to a different sig"
+  },
+  {
+   "line": 187,
+   "op": "wait-screen",
+   "sigs": [
+    "tutorial_popup"
+   ],
+   "max_mad": 8.0,
+   "optional": false,
+   "threshold": 8.0,
+   "confusable_sig": "level_tutorial",
+   "confusable_mad": 10.076,
+   "nondiscriminating": false,
+   "note": null
+  },
+  {
+   "line": 193,
+   "op": "wait-screen",
+   "sigs": [
+    "turn1_board"
+   ],
+   "max_mad": 12.0,
+   "optional": false,
+   "threshold": 12.0,
+   "confusable_sig": "glass_selected",
+   "confusable_mad": 7.236,
+   "nondiscriminating": true,
+   "note": "gate threshold >= MAD to a different sig"
+  },
+  {
+   "line": 326,
+   "op": "advance-until-screen",
+   "sigs": [
+    "level_result"
+   ],
+   "max_mad": 8.0,
+   "optional": true,
+   "threshold": 8.0,
+   "confusable_sig": "opening_event",
+   "confusable_mad": 9.84,
+   "nondiscriminating": false,
+   "note": null
+  },
+  {
+   "line": 328,
+   "op": "advance-until-screen",
+   "sigs": [
+    "level_result"
+   ],
+   "max_mad": 8.0,
+   "optional": true,
+   "threshold": 8.0,
+   "confusable_sig": "opening_event",
+   "confusable_mad": 9.84,
+   "nondiscriminating": false,
+   "note": null
+  },
+  {
+   "line": 329,
+   "op": "wait-screen",
+   "sigs": [
+    "level_result"
+   ],
+   "max_mad": 8.0,
+   "optional": false,
+   "threshold": 8.0,
+   "confusable_sig": "opening_event",
+   "confusable_mad": 9.84,
+   "nondiscriminating": false,
+   "note": null
+  },
+  {
+   "line": 338,
+   "op": "wait-screen",
+   "sigs": [
+    "postround_bar"
+   ],
+   "max_mad": 8.0,
+   "optional": false,
+   "threshold": 8.0,
+   "confusable_sig": "bar_roam",
+   "confusable_mad": 3.083,
+   "nondiscriminating": true,
+   "note": "gate threshold >= MAD to a different sig"
+  },
+  {
+   "line": 346,
+   "op": "wait-screen",
+   "sigs": [
+    "p49_pause_menu"
+   ],
+   "max_mad": 8.0,
+   "optional": true,
+   "threshold": 8.0,
+   "confusable_sig": "pause_menu",
+   "confusable_mad": 0.764,
+   "nondiscriminating": true,
+   "note": "gate threshold >= MAD to a different sig"
+  },
+  {
+   "line": 355,
+   "op": "wait-screen-any",
+   "sigs": [
+    "p49_settings_general",
+    "p49_settings_sound",
+    "p49_settings_language"
+   ],
+   "max_mad": 10.0,
+   "optional": true,
+   "threshold": 10.0,
+   "confusable_sig": "settings",
+   "confusable_mad": 1.729,
+   "nondiscriminating": true,
+   "note": "gate threshold >= MAD to a different sig"
+  },
+  {
+   "line": 359,
+   "op": "click-until-screen",
+   "sigs": [
+    "p49_settings_sound"
+   ],
+   "max_mad": 5.0,
+   "optional": true,
+   "threshold": 5.0,
+   "confusable_sig": "p49_settings_language",
+   "confusable_mad": 5.896,
+   "nondiscriminating": false,
+   "note": null
+  },
+  {
+   "line": 360,
+   "op": "wait-screen",
+   "sigs": [
+    "p49_settings_sound"
+   ],
+   "max_mad": 5.0,
+   "optional": true,
+   "threshold": 5.0,
+   "confusable_sig": "p49_settings_language",
+   "confusable_mad": 5.896,
+   "nondiscriminating": false,
+   "note": null
+  },
+  {
+   "line": 364,
+   "op": "click-until-screen",
+   "sigs": [
+    "p49_settings_language"
+   ],
+   "max_mad": 5.0,
+   "optional": true,
+   "threshold": 5.0,
+   "confusable_sig": "p49_settings_sound",
+   "confusable_mad": 5.896,
+   "nondiscriminating": false,
+   "note": null
+  },
+  {
+   "line": 365,
+   "op": "wait-screen",
+   "sigs": [
+    "p49_settings_language"
+   ],
+   "max_mad": 5.0,
+   "optional": true,
+   "threshold": 5.0,
+   "confusable_sig": "p49_settings_sound",
+   "confusable_mad": 5.896,
+   "nondiscriminating": false,
+   "note": null
+  },
+  {
+   "line": 370,
+   "op": "wait-screen",
+   "sigs": [
+    "p49_pause_menu"
+   ],
+   "max_mad": 8.0,
+   "optional": true,
+   "threshold": 8.0,
+   "confusable_sig": "pause_menu",
+   "confusable_mad": 0.764,
+   "nondiscriminating": true,
+   "note": "gate threshold >= MAD to a different sig"
+  },
+  {
+   "line": 384,
+   "op": "wait-screen",
+   "sigs": [
+    "p49_book_piles"
+   ],
+   "max_mad": 8.0,
+   "optional": true,
+   "threshold": 8.0,
+   "confusable_sig": "p49_notes",
+   "confusable_mad": 24.299,
+   "nondiscriminating": false,
+   "note": null
+  },
+  {
+   "line": 388,
+   "op": "wait-screen",
+   "sigs": [
+    "p49_examine_prompt"
+   ],
+   "max_mad": 6.0,
+   "optional": true,
+   "threshold": 6.0,
+   "confusable_sig": "postround_bar",
+   "confusable_mad": 26.208,
+   "nondiscriminating": false,
+   "note": null
+  },
+  {
+   "line": 392,
+   "op": "wait-screen",
+   "sigs": [
+    "p49_notes"
+   ],
+   "max_mad": 2.0,
+   "optional": true,
+   "threshold": 2.0,
+   "confusable_sig": "p49_settings_language",
+   "confusable_mad": 12.764,
+   "nondiscriminating": false,
+   "note": null
+  }
+ ],
+ "shots": [
+  {
+   "index": 1,
+   "name": "01_lang_select",
+   "line": 27,
+   "gate": {
+    "line": 22,
+    "op": "wait-screen",
+    "sigs": [
+     "lang_select"
+    ],
+    "max_mad": 6.0,
+    "optional": false
+   },
+   "expected_sigs": [
+    "lang_select"
+   ],
+   "state_changers_since_gate": 0,
+   "verdict": "VERIFIED",
+   "weak_gate": {
+    "line": 25,
+    "op": "wait-color",
+    "kind": "color",
+    "optional": false
+   }
+  },
+  {
+   "index": 2,
+   "name": "02_boot_video_splash",
+   "line": 35,
+   "gate": {
+    "line": 33,
+    "op": "wait-screen",
+    "sigs": [
+     "splash_alliance"
+    ],
+    "max_mad": 10.0,
+    "optional": false
+   },
+   "expected_sigs": [
+    "splash_alliance"
+   ],
+   "state_changers_since_gate": 0,
+   "verdict": "VERIFIED"
+  },
+  {
+   "index": 3,
+   "name": "03_title",
+   "line": 40,
+   "gate": {
+    "line": 38,
+    "op": "wait-screen",
+    "sigs": [
+     "title"
+    ],
+    "max_mad": 6.0,
+    "optional": false
+   },
+   "expected_sigs": [
+    "title"
+   ],
+   "state_changers_since_gate": 0,
+   "verdict": "VERIFIED"
+  },
+  {
+   "index": 4,
+   "name": "04_difficulty",
+   "line": 47,
+   "gate": {
+    "line": 45,
+    "op": "wait-screen",
+    "sigs": [
+     "difficulty"
+    ],
+    "max_mad": 6.0,
+    "optional": false
+   },
+   "expected_sigs": [
+    "difficulty"
+   ],
+   "state_changers_since_gate": 0,
+   "verdict": "VERIFIED"
+  },
+  {
+   "index": 5,
+   "name": "05_opening_quote",
+   "line": 51,
+   "gate": {
+    "line": 45,
+    "op": "wait-screen",
+    "sigs": [
+     "difficulty"
+    ],
+    "max_mad": 6.0,
+    "optional": false
+   },
+   "expected_sigs": [
+    "difficulty"
+   ],
+   "state_changers_since_gate": 1,
+   "verdict": "STALE",
+   "inputs_after_gate": [
+    {
+     "line": 49,
+     "op": "sclick",
+     "desc": "sclick 492 453"
+    }
+   ]
+  },
+  {
+   "index": 6,
+   "name": "06_opening_cutscene_page",
+   "line": 53,
+   "gate": {
+    "line": 45,
+    "op": "wait-screen",
+    "sigs": [
+     "difficulty"
+    ],
+    "max_mad": 6.0,
+    "optional": false
+   },
+   "expected_sigs": [
+    "difficulty"
+   ],
+   "state_changers_since_gate": 1,
+   "verdict": "STALE",
+   "inputs_after_gate": [
+    {
+     "line": 49,
+     "op": "sclick",
+     "desc": "sclick 492 453"
+    }
+   ]
+  },
+  {
+   "index": 7,
+   "name": "07_skip_event_scenes_confirm",
+   "line": 61,
+   "gate": {
+    "line": 59,
+    "op": "click-until-screen",
+    "sigs": [
+     "skip_dialog"
+    ],
+    "max_mad": 6.0,
+    "optional": false
+   },
+   "expected_sigs": [
+    "skip_dialog"
+   ],
+   "state_changers_since_gate": 0,
+   "verdict": "VERIFIED"
+  },
+  {
+   "index": 8,
+   "name": "08_bar_intro",
+   "line": 66,
+   "gate": {
+    "line": 64,
+    "op": "wait-screen",
+    "sigs": [
+     "bar_intro"
+    ],
+    "max_mad": 8.0,
+    "optional": false
+   },
+   "expected_sigs": [
+    "bar_intro"
+   ],
+   "state_changers_since_gate": 0,
+   "verdict": "VERIFIED"
+  },
+  {
+   "index": 9,
+   "name": "09_bar_free_roam",
+   "line": 75,
+   "gate": {
+    "line": 64,
+    "op": "wait-screen",
+    "sigs": [
+     "bar_intro"
+    ],
+    "max_mad": 8.0,
+    "optional": false
+   },
+   "expected_sigs": [
+    "bar_intro"
+   ],
+   "state_changers_since_gate": 0,
+   "verdict": "VERIFIED",
+   "weak_gate": {
+    "line": 73,
+    "op": "wait-color",
+    "kind": "color",
+    "optional": false
+   }
+  },
+  {
+   "index": 10,
+   "name": "10_bar_bartender",
+   "line": 90,
+   "gate": {
+    "line": 64,
+    "op": "wait-screen",
+    "sigs": [
+     "bar_intro"
+    ],
+    "max_mad": 8.0,
+    "optional": false
+   },
+   "expected_sigs": [
+    "bar_intro"
+   ],
+   "state_changers_since_gate": 2,
+   "verdict": "STALE",
+   "inputs_after_gate": [
+    {
+     "line": 86,
+     "op": "skey",
+     "desc": "skey W 1500"
+    },
+    {
+     "line": 88,
+     "op": "skey",
+     "desc": "skey W 1500"
+    }
+   ],
+   "weak_gate": {
+    "line": 73,
+    "op": "wait-color",
+    "kind": "color",
+    "optional": false
+   }
+  },
+  {
+   "index": 11,
+   "name": "11_fam_intro_cg",
+   "line": 94,
+   "gate": {
+    "line": 92,
+    "op": "wait-screen",
+    "sigs": [
+     "fam_talk"
+    ],
+    "max_mad": 8.0,
+    "optional": false
+   },
+   "expected_sigs": [
+    "fam_talk"
+   ],
+   "state_changers_since_gate": 0,
+   "verdict": "VERIFIED"
+  },
+  {
+   "index": 12,
+   "name": "12_fam_choose_glasses",
+   "line": 106,
+   "gate": {
+    "line": 104,
+    "op": "wait-screen",
+    "sigs": [
+     "choose_tutorial"
+    ],
+    "max_mad": 6.0,
+    "optional": false
+   },
+   "expected_sigs": [
+    "choose_tutorial"
+   ],
+   "state_changers_since_gate": 0,
+   "verdict": "VERIFIED"
+  },
+  {
+   "index": 13,
+   "name": "13_fam_choose_pressed",
+   "line": 111,
+   "gate": {
+    "line": 104,
+    "op": "wait-screen",
+    "sigs": [
+     "choose_tutorial"
+    ],
+    "max_mad": 6.0,
+    "optional": false
+   },
+   "expected_sigs": [
+    "choose_tutorial"
+   ],
+   "state_changers_since_gate": 1,
+   "verdict": "STALE",
+   "inputs_after_gate": [
+    {
+     "line": 109,
+     "op": "sclick",
+     "desc": "sclick 512 505"
+    }
+   ]
+  },
+  {
+   "index": 14,
+   "name": "14_first_toast_glass",
+   "line": 114,
+   "gate": {
+    "line": 104,
+    "op": "wait-screen",
+    "sigs": [
+     "choose_tutorial"
+    ],
+    "max_mad": 6.0,
+    "optional": false
+   },
+   "expected_sigs": [
+    "choose_tutorial"
+   ],
+   "state_changers_since_gate": 2,
+   "verdict": "STALE",
+   "inputs_after_gate": [
+    {
+     "line": 109,
+     "op": "sclick",
+     "desc": "sclick 512 505"
+    },
+    {
+     "line": 112,
+     "op": "sclick",
+     "desc": "sclick 512 385"
+    }
+   ]
+  },
+  {
+   "index": 15,
+   "name": "15_first_toast_tutorial",
+   "line": 117,
+   "gate": {
+    "line": 104,
+    "op": "wait-screen",
+    "sigs": [
+     "choose_tutorial"
+    ],
+    "max_mad": 6.0,
+    "optional": false
+   },
+   "expected_sigs": [
+    "choose_tutorial"
+   ],
+   "state_changers_since_gate": 3,
+   "verdict": "STALE",
+   "inputs_after_gate": [
+    {
+     "line": 109,
+     "op": "sclick",
+     "desc": "sclick 512 505"
+    },
+    {
+     "line": 112,
+     "op": "sclick",
+     "desc": "sclick 512 385"
+    },
+    {
+     "line": 115,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    }
+   ]
+  },
+  {
+   "index": 16,
+   "name": "16_tutorial_first_toast_cutin",
+   "line": 122,
+   "gate": {
+    "line": 104,
+    "op": "wait-screen",
+    "sigs": [
+     "choose_tutorial"
+    ],
+    "max_mad": 6.0,
+    "optional": false
+   },
+   "expected_sigs": [
+    "choose_tutorial"
+   ],
+   "state_changers_since_gate": 4,
+   "verdict": "STALE",
+   "inputs_after_gate": [
+    {
+     "line": 109,
+     "op": "sclick",
+     "desc": "sclick 512 505"
+    },
+    {
+     "line": 112,
+     "op": "sclick",
+     "desc": "sclick 512 385"
+    },
+    {
+     "line": 115,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 120,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    }
+   ]
+  },
+  {
+   "index": 17,
+   "name": "17_tutorial_story_line",
+   "line": 143,
+   "gate": {
+    "line": 104,
+    "op": "wait-screen",
+    "sigs": [
+     "choose_tutorial"
+    ],
+    "max_mad": 6.0,
+    "optional": false
+   },
+   "expected_sigs": [
+    "choose_tutorial"
+   ],
+   "state_changers_since_gate": 13,
+   "verdict": "STALE",
+   "inputs_after_gate": [
+    {
+     "line": 109,
+     "op": "sclick",
+     "desc": "sclick 512 505"
+    },
+    {
+     "line": 112,
+     "op": "sclick",
+     "desc": "sclick 512 385"
+    },
+    {
+     "line": 115,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 120,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 124,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 126,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 128,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 130,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 132,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 134,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 136,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 138,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 140,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    }
+   ]
+  },
+  {
+   "index": 18,
+   "name": "18_tutorial_hand_hint",
+   "line": 160,
+   "gate": {
+    "line": 104,
+    "op": "wait-screen",
+    "sigs": [
+     "choose_tutorial"
+    ],
+    "max_mad": 6.0,
+    "optional": false
+   },
+   "expected_sigs": [
+    "choose_tutorial"
+   ],
+   "state_changers_since_gate": 21,
+   "verdict": "STALE",
+   "inputs_after_gate": [
+    {
+     "line": 109,
+     "op": "sclick",
+     "desc": "sclick 512 505"
+    },
+    {
+     "line": 112,
+     "op": "sclick",
+     "desc": "sclick 512 385"
+    },
+    {
+     "line": 115,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 120,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 124,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 126,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 128,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 130,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 132,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 134,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 136,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 138,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 140,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 144,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 146,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 148,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 150,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 152,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 154,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 156,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 158,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    }
+   ]
+  },
+  {
+   "index": 19,
+   "name": "19_tutorial_skip_cg",
+   "line": 166,
+   "gate": {
+    "line": 104,
+    "op": "wait-screen",
+    "sigs": [
+     "choose_tutorial"
+    ],
+    "max_mad": 6.0,
+    "optional": false
+   },
+   "expected_sigs": [
+    "choose_tutorial"
+   ],
+   "state_changers_since_gate": 22,
+   "verdict": "STALE",
+   "inputs_after_gate": [
+    {
+     "line": 109,
+     "op": "sclick",
+     "desc": "sclick 512 505"
+    },
+    {
+     "line": 112,
+     "op": "sclick",
+     "desc": "sclick 512 385"
+    },
+    {
+     "line": 115,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 120,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 124,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 126,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 128,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 130,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 132,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 134,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 136,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 138,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 140,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 144,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 146,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 148,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 150,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 152,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 154,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 156,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 158,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 164,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    }
+   ]
+  },
+  {
+   "index": 20,
+   "name": "20a_round1_tutorial_popup",
+   "line": 189,
+   "gate": {
+    "line": 187,
+    "op": "wait-screen",
+    "sigs": [
+     "tutorial_popup"
+    ],
+    "max_mad": 8.0,
+    "optional": false
+   },
+   "expected_sigs": [
+    "tutorial_popup"
+   ],
+   "state_changers_since_gate": 0,
+   "verdict": "VERIFIED"
+  },
+  {
+   "index": 21,
+   "name": "20_turn1_board",
+   "line": 195,
+   "gate": {
+    "line": 193,
+    "op": "wait-screen",
+    "sigs": [
+     "turn1_board"
+    ],
+    "max_mad": 12.0,
+    "optional": false
+   },
+   "expected_sigs": [
+    "turn1_board"
+   ],
+   "state_changers_since_gate": 0,
+   "verdict": "VERIFIED"
+  },
+  {
+   "index": 22,
+   "name": "20b_turn1_board_bottle_selected",
+   "line": 208,
+   "gate": {
+    "line": 193,
+    "op": "wait-screen",
+    "sigs": [
+     "turn1_board"
+    ],
+    "max_mad": 12.0,
+    "optional": false
+   },
+   "expected_sigs": [
+    "turn1_board"
+   ],
+   "state_changers_since_gate": 4,
+   "verdict": "STALE",
+   "inputs_after_gate": [
+    {
+     "line": 200,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 202,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 204,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 206,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    }
+   ]
+  },
+  {
+   "index": 23,
+   "name": "21_round_view_hand",
+   "line": 219,
+   "gate": {
+    "line": 193,
+    "op": "wait-screen",
+    "sigs": [
+     "turn1_board"
+    ],
+    "max_mad": 12.0,
+    "optional": false
+   },
+   "expected_sigs": [
+    "turn1_board"
+   ],
+   "state_changers_since_gate": 5,
+   "verdict": "STALE",
+   "inputs_after_gate": [
+    {
+     "line": 200,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 202,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 204,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 206,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 217,
+     "op": "sclick",
+     "desc": "sclick 920 278"
+    }
+   ]
+  },
+  {
+   "index": 24,
+   "name": "22_round_bottle_select",
+   "line": 224,
+   "gate": {
+    "line": 193,
+    "op": "wait-screen",
+    "sigs": [
+     "turn1_board"
+    ],
+    "max_mad": 12.0,
+    "optional": false
+   },
+   "expected_sigs": [
+    "turn1_board"
+   ],
+   "state_changers_since_gate": 6,
+   "verdict": "STALE",
+   "inputs_after_gate": [
+    {
+     "line": 200,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 202,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 204,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 206,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 217,
+     "op": "sclick",
+     "desc": "sclick 920 278"
+    },
+    {
+     "line": 222,
+     "op": "sclick",
+     "desc": "sclick 512 270"
+    }
+   ]
+  },
+  {
+   "index": 25,
+   "name": "22b_round_lockin_hand",
+   "line": 231,
+   "gate": {
+    "line": 193,
+    "op": "wait-screen",
+    "sigs": [
+     "turn1_board"
+    ],
+    "max_mad": 12.0,
+    "optional": false
+   },
+   "expected_sigs": [
+    "turn1_board"
+   ],
+   "state_changers_since_gate": 8,
+   "verdict": "STALE",
+   "inputs_after_gate": [
+    {
+     "line": 200,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 202,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 204,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 206,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 217,
+     "op": "sclick",
+     "desc": "sclick 920 278"
+    },
+    {
+     "line": 222,
+     "op": "sclick",
+     "desc": "sclick 512 270"
+    },
+    {
+     "line": 227,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 229,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    }
+   ]
+  },
+  {
+   "index": 26,
+   "name": "23_round_glass_pick",
+   "line": 236,
+   "gate": {
+    "line": 193,
+    "op": "wait-screen",
+    "sigs": [
+     "turn1_board"
+    ],
+    "max_mad": 12.0,
+    "optional": false
+   },
+   "expected_sigs": [
+    "turn1_board"
+   ],
+   "state_changers_since_gate": 9,
+   "verdict": "STALE",
+   "inputs_after_gate": [
+    {
+     "line": 200,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 202,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 204,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 206,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 217,
+     "op": "sclick",
+     "desc": "sclick 920 278"
+    },
+    {
+     "line": 222,
+     "op": "sclick",
+     "desc": "sclick 512 270"
+    },
+    {
+     "line": 227,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 229,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 234,
+     "op": "sclick",
+     "desc": "sclick 580 270"
+    }
+   ]
+  },
+  {
+   "index": 27,
+   "name": "24_round_first_drink",
+   "line": 241,
+   "gate": {
+    "line": 193,
+    "op": "wait-screen",
+    "sigs": [
+     "turn1_board"
+    ],
+    "max_mad": 12.0,
+    "optional": false
+   },
+   "expected_sigs": [
+    "turn1_board"
+   ],
+   "state_changers_since_gate": 10,
+   "verdict": "STALE",
+   "inputs_after_gate": [
+    {
+     "line": 200,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 202,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 204,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 206,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 217,
+     "op": "sclick",
+     "desc": "sclick 920 278"
+    },
+    {
+     "line": 222,
+     "op": "sclick",
+     "desc": "sclick 512 270"
+    },
+    {
+     "line": 227,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 229,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 234,
+     "op": "sclick",
+     "desc": "sclick 580 270"
+    },
+    {
+     "line": 239,
+     "op": "sclick",
+     "desc": "sclick 512 430"
+    }
+   ]
+  },
+  {
+   "index": 28,
+   "name": "25_round_drink_locked",
+   "line": 246,
+   "gate": {
+    "line": 193,
+    "op": "wait-screen",
+    "sigs": [
+     "turn1_board"
+    ],
+    "max_mad": 12.0,
+    "optional": false
+   },
+   "expected_sigs": [
+    "turn1_board"
+   ],
+   "state_changers_since_gate": 11,
+   "verdict": "STALE",
+   "inputs_after_gate": [
+    {
+     "line": 200,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 202,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 204,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 206,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 217,
+     "op": "sclick",
+     "desc": "sclick 920 278"
+    },
+    {
+     "line": 222,
+     "op": "sclick",
+     "desc": "sclick 512 270"
+    },
+    {
+     "line": 227,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 229,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 234,
+     "op": "sclick",
+     "desc": "sclick 580 270"
+    },
+    {
+     "line": 239,
+     "op": "sclick",
+     "desc": "sclick 512 430"
+    },
+    {
+     "line": 244,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    }
+   ]
+  },
+  {
+   "index": 29,
+   "name": "26_round_turn2_board",
+   "line": 251,
+   "gate": {
+    "line": 193,
+    "op": "wait-screen",
+    "sigs": [
+     "turn1_board"
+    ],
+    "max_mad": 12.0,
+    "optional": false
+   },
+   "expected_sigs": [
+    "turn1_board"
+   ],
+   "state_changers_since_gate": 12,
+   "verdict": "STALE",
+   "inputs_after_gate": [
+    {
+     "line": 200,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 202,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 204,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 206,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 217,
+     "op": "sclick",
+     "desc": "sclick 920 278"
+    },
+    {
+     "line": 222,
+     "op": "sclick",
+     "desc": "sclick 512 270"
+    },
+    {
+     "line": 227,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 229,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 234,
+     "op": "sclick",
+     "desc": "sclick 580 270"
+    },
+    {
+     "line": 239,
+     "op": "sclick",
+     "desc": "sclick 512 430"
+    },
+    {
+     "line": 244,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 247,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    }
+   ]
+  },
+  {
+   "index": 30,
+   "name": "27_turn2_glass_select",
+   "line": 262,
+   "gate": {
+    "line": 193,
+    "op": "wait-screen",
+    "sigs": [
+     "turn1_board"
+    ],
+    "max_mad": 12.0,
+    "optional": false
+   },
+   "expected_sigs": [
+    "turn1_board"
+   ],
+   "state_changers_since_gate": 16,
+   "verdict": "STALE",
+   "inputs_after_gate": [
+    {
+     "line": 200,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 202,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 204,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 206,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 217,
+     "op": "sclick",
+     "desc": "sclick 920 278"
+    },
+    {
+     "line": 222,
+     "op": "sclick",
+     "desc": "sclick 512 270"
+    },
+    {
+     "line": 227,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 229,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 234,
+     "op": "sclick",
+     "desc": "sclick 580 270"
+    },
+    {
+     "line": 239,
+     "op": "sclick",
+     "desc": "sclick 512 430"
+    },
+    {
+     "line": 244,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 247,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 254,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 256,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 258,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 260,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    }
+   ]
+  },
+  {
+   "index": 31,
+   "name": "28_skill_pick_a_shot_cutin",
+   "line": 277,
+   "gate": {
+    "line": 193,
+    "op": "wait-screen",
+    "sigs": [
+     "turn1_board"
+    ],
+    "max_mad": 12.0,
+    "optional": false
+   },
+   "expected_sigs": [
+    "turn1_board"
+   ],
+   "state_changers_since_gate": 20,
+   "verdict": "STALE",
+   "inputs_after_gate": [
+    {
+     "line": 200,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 202,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 204,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 206,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 217,
+     "op": "sclick",
+     "desc": "sclick 920 278"
+    },
+    {
+     "line": 222,
+     "op": "sclick",
+     "desc": "sclick 512 270"
+    },
+    {
+     "line": 227,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 229,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 234,
+     "op": "sclick",
+     "desc": "sclick 580 270"
+    },
+    {
+     "line": 239,
+     "op": "sclick",
+     "desc": "sclick 512 430"
+    },
+    {
+     "line": 244,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 247,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 254,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 256,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 258,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 260,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 267,
+     "op": "sclick",
+     "desc": "sclick 512 270"
+    },
+    {
+     "line": 270,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 272,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 275,
+     "op": "sclick",
+     "desc": "sclick 512 430"
+    }
+   ]
+  },
+  {
+   "index": 32,
+   "name": "29_skill_select_glasses",
+   "line": 281,
+   "gate": {
+    "line": 193,
+    "op": "wait-screen",
+    "sigs": [
+     "turn1_board"
+    ],
+    "max_mad": 12.0,
+    "optional": false
+   },
+   "expected_sigs": [
+    "turn1_board"
+   ],
+   "state_changers_since_gate": 21,
+   "verdict": "STALE",
+   "inputs_after_gate": [
+    {
+     "line": 200,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 202,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 204,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 206,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 217,
+     "op": "sclick",
+     "desc": "sclick 920 278"
+    },
+    {
+     "line": 222,
+     "op": "sclick",
+     "desc": "sclick 512 270"
+    },
+    {
+     "line": 227,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 229,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 234,
+     "op": "sclick",
+     "desc": "sclick 580 270"
+    },
+    {
+     "line": 239,
+     "op": "sclick",
+     "desc": "sclick 512 430"
+    },
+    {
+     "line": 244,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 247,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 254,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 256,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 258,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 260,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 267,
+     "op": "sclick",
+     "desc": "sclick 512 270"
+    },
+    {
+     "line": 270,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 272,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 275,
+     "op": "sclick",
+     "desc": "sclick 512 430"
+    },
+    {
+     "line": 279,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    }
+   ]
+  },
+  {
+   "index": 33,
+   "name": "30_skill_glass_pick",
+   "line": 294,
+   "gate": {
+    "line": 193,
+    "op": "wait-screen",
+    "sigs": [
+     "turn1_board"
+    ],
+    "max_mad": 12.0,
+    "optional": false
+   },
+   "expected_sigs": [
+    "turn1_board"
+   ],
+   "state_changers_since_gate": 26,
+   "verdict": "STALE",
+   "inputs_after_gate": [
+    {
+     "line": 200,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 202,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 204,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 206,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 217,
+     "op": "sclick",
+     "desc": "sclick 920 278"
+    },
+    {
+     "line": 222,
+     "op": "sclick",
+     "desc": "sclick 512 270"
+    },
+    {
+     "line": 227,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 229,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 234,
+     "op": "sclick",
+     "desc": "sclick 580 270"
+    },
+    {
+     "line": 239,
+     "op": "sclick",
+     "desc": "sclick 512 430"
+    },
+    {
+     "line": 244,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 247,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 254,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 256,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 258,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 260,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 267,
+     "op": "sclick",
+     "desc": "sclick 512 270"
+    },
+    {
+     "line": 270,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 272,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 275,
+     "op": "sclick",
+     "desc": "sclick 512 430"
+    },
+    {
+     "line": 279,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 282,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 284,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 286,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 288,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 292,
+     "op": "sclick",
+     "desc": "sclick 512 380"
+    }
+   ]
+  },
+  {
+   "index": 34,
+   "name": "31_skill_toast",
+   "line": 298,
+   "gate": {
+    "line": 193,
+    "op": "wait-screen",
+    "sigs": [
+     "turn1_board"
+    ],
+    "max_mad": 12.0,
+    "optional": false
+   },
+   "expected_sigs": [
+    "turn1_board"
+   ],
+   "state_changers_since_gate": 27,
+   "verdict": "STALE",
+   "inputs_after_gate": [
+    {
+     "line": 200,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 202,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 204,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 206,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 217,
+     "op": "sclick",
+     "desc": "sclick 920 278"
+    },
+    {
+     "line": 222,
+     "op": "sclick",
+     "desc": "sclick 512 270"
+    },
+    {
+     "line": 227,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 229,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 234,
+     "op": "sclick",
+     "desc": "sclick 580 270"
+    },
+    {
+     "line": 239,
+     "op": "sclick",
+     "desc": "sclick 512 430"
+    },
+    {
+     "line": 244,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 247,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 254,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 256,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 258,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 260,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 267,
+     "op": "sclick",
+     "desc": "sclick 512 270"
+    },
+    {
+     "line": 270,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 272,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 275,
+     "op": "sclick",
+     "desc": "sclick 512 430"
+    },
+    {
+     "line": 279,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 282,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 284,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 286,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 288,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 292,
+     "op": "sclick",
+     "desc": "sclick 512 380"
+    },
+    {
+     "line": 296,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    }
+   ]
+  },
+  {
+   "index": 35,
+   "name": "32_skill_toast_cheers",
+   "line": 302,
+   "gate": {
+    "line": 193,
+    "op": "wait-screen",
+    "sigs": [
+     "turn1_board"
+    ],
+    "max_mad": 12.0,
+    "optional": false
+   },
+   "expected_sigs": [
+    "turn1_board"
+   ],
+   "state_changers_since_gate": 28,
+   "verdict": "STALE",
+   "inputs_after_gate": [
+    {
+     "line": 200,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 202,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 204,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 206,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 217,
+     "op": "sclick",
+     "desc": "sclick 920 278"
+    },
+    {
+     "line": 222,
+     "op": "sclick",
+     "desc": "sclick 512 270"
+    },
+    {
+     "line": 227,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 229,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 234,
+     "op": "sclick",
+     "desc": "sclick 580 270"
+    },
+    {
+     "line": 239,
+     "op": "sclick",
+     "desc": "sclick 512 430"
+    },
+    {
+     "line": 244,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 247,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 254,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 256,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 258,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 260,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 267,
+     "op": "sclick",
+     "desc": "sclick 512 270"
+    },
+    {
+     "line": 270,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 272,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 275,
+     "op": "sclick",
+     "desc": "sclick 512 430"
+    },
+    {
+     "line": 279,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 282,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 284,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 286,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 288,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 292,
+     "op": "sclick",
+     "desc": "sclick 512 380"
+    },
+    {
+     "line": 296,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 300,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    }
+   ]
+  },
+  {
+   "index": 36,
+   "name": "33_fam_drunk_reaction",
+   "line": 310,
+   "gate": {
+    "line": 193,
+    "op": "wait-screen",
+    "sigs": [
+     "turn1_board"
+    ],
+    "max_mad": 12.0,
+    "optional": false
+   },
+   "expected_sigs": [
+    "turn1_board"
+   ],
+   "state_changers_since_gate": 31,
+   "verdict": "STALE",
+   "inputs_after_gate": [
+    {
+     "line": 200,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 202,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 204,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 206,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 217,
+     "op": "sclick",
+     "desc": "sclick 920 278"
+    },
+    {
+     "line": 222,
+     "op": "sclick",
+     "desc": "sclick 512 270"
+    },
+    {
+     "line": 227,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 229,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 234,
+     "op": "sclick",
+     "desc": "sclick 580 270"
+    },
+    {
+     "line": 239,
+     "op": "sclick",
+     "desc": "sclick 512 430"
+    },
+    {
+     "line": 244,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 247,
+     "op": "skey",
+     "desc": "skey ENTER 80"
+    },
+    {
+     "line": 254,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 256,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 258,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 260,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 267,
+     "op": "sclick",
+     "desc": "sclick 512 270"
+    },
+    {
+     "line": 270,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 272,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 275,
+     "op": "sclick",
+     "desc": "sclick 512 430"
+    },
+    {
+     "line": 279,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 282,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 284,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 286,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 288,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 292,
+     "op": "sclick",
+     "desc": "sclick 512 380"
+    },
+    {
+     "line": 296,
+     "op": "sclick",
+     "desc": "sclick 920 462"
+    },
+    {
+     "line": 300,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 304,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 306,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    },
+    {
+     "line": 308,
+     "op": "skey",
+     "desc": "skey ENTER 70"
+    }
+   ]
+  },
+  {
+   "index": 37,
+   "name": "36_level_result",
+   "line": 331,
+   "gate": {
+    "line": 329,
+    "op": "wait-screen",
+    "sigs": [
+     "level_result"
+    ],
+    "max_mad": 8.0,
+    "optional": false
+   },
+   "expected_sigs": [
+    "level_result"
+   ],
+   "state_changers_since_gate": 0,
+   "verdict": "VERIFIED"
+  },
+  {
+   "index": 38,
+   "name": "37_postround_bar_scene",
+   "line": 340,
+   "gate": {
+    "line": 338,
+    "op": "wait-screen",
+    "sigs": [
+     "postround_bar"
+    ],
+    "max_mad": 8.0,
+    "optional": false
+   },
+   "expected_sigs": [
+    "postround_bar"
+   ],
+   "state_changers_since_gate": 0,
+   "verdict": "VERIFIED"
+  },
+  {
+   "index": 39,
+   "name": "39_pause_menu",
+   "line": 350,
+   "gate": {
+    "line": 346,
+    "op": "wait-screen",
+    "sigs": [
+     "p49_pause_menu"
+    ],
+    "max_mad": 8.0,
+    "optional": true
+   },
+   "expected_sigs": [
+    "p49_pause_menu"
+   ],
+   "state_changers_since_gate": 0,
+   "verdict": "SOFT"
+  },
+  {
+   "index": 40,
+   "name": "40_settings_opened",
+   "line": 357,
+   "gate": {
+    "line": 355,
+    "op": "wait-screen-any",
+    "sigs": [
+     "p49_settings_general",
+     "p49_settings_sound",
+     "p49_settings_language"
+    ],
+    "max_mad": 10.0,
+    "optional": true
+   },
+   "expected_sigs": [
+    "p49_settings_general",
+    "p49_settings_sound",
+    "p49_settings_language"
+   ],
+   "state_changers_since_gate": 0,
+   "verdict": "SOFT"
+  },
+  {
+   "index": 41,
+   "name": "41_settings_sound",
+   "line": 362,
+   "gate": {
+    "line": 360,
+    "op": "wait-screen",
+    "sigs": [
+     "p49_settings_sound"
+    ],
+    "max_mad": 5.0,
+    "optional": true
+   },
+   "expected_sigs": [
+    "p49_settings_sound"
+   ],
+   "state_changers_since_gate": 0,
+   "verdict": "SOFT"
+  },
+  {
+   "index": 42,
+   "name": "42_settings_language",
+   "line": 367,
+   "gate": {
+    "line": 365,
+    "op": "wait-screen",
+    "sigs": [
+     "p49_settings_language"
+    ],
+    "max_mad": 5.0,
+    "optional": true
+   },
+   "expected_sigs": [
+    "p49_settings_language"
+   ],
+   "state_changers_since_gate": 0,
+   "verdict": "SOFT"
+  },
+  {
+   "index": 43,
+   "name": "43_back_to_pause_menu",
+   "line": 374,
+   "gate": {
+    "line": 370,
+    "op": "wait-screen",
+    "sigs": [
+     "p49_pause_menu"
+    ],
+    "max_mad": 8.0,
+    "optional": true
+   },
+   "expected_sigs": [
+    "p49_pause_menu"
+   ],
+   "state_changers_since_gate": 0,
+   "verdict": "SOFT"
+  },
+  {
+   "index": 44,
+   "name": "44_bar_after_pause",
+   "line": 379,
+   "verdict": "UNGATED",
+   "gate": null,
+   "expected_sigs": [],
+   "state_changers_since_gate": null,
+   "weak_gate": {
+    "line": 377,
+    "op": "wait-not-screen",
+    "kind": "not_screen",
+    "optional": true
+   }
+  },
+  {
+   "index": 45,
+   "name": "45_bar_book_piles",
+   "line": 385,
+   "gate": {
+    "line": 384,
+    "op": "wait-screen",
+    "sigs": [
+     "p49_book_piles"
+    ],
+    "max_mad": 8.0,
+    "optional": true
+   },
+   "expected_sigs": [
+    "p49_book_piles"
+   ],
+   "state_changers_since_gate": 0,
+   "verdict": "SOFT"
+  },
+  {
+   "index": 46,
+   "name": "46_examine_prompt",
+   "line": 389,
+   "gate": {
+    "line": 388,
+    "op": "wait-screen",
+    "sigs": [
+     "p49_examine_prompt"
+    ],
+    "max_mad": 6.0,
+    "optional": true
+   },
+   "expected_sigs": [
+    "p49_examine_prompt"
+   ],
+   "state_changers_since_gate": 0,
+   "verdict": "SOFT"
+  },
+  {
+   "index": 47,
+   "name": "47_search_notes",
+   "line": 394,
+   "gate": {
+    "line": 392,
+    "op": "wait-screen",
+    "sigs": [
+     "p49_notes"
+    ],
+    "max_mad": 2.0,
+    "optional": true
+   },
+   "expected_sigs": [
+    "p49_notes"
+   ],
+   "state_changers_since_gate": 0,
+   "verdict": "SOFT"
+  },
+  {
+   "index": 48,
+   "name": "48_search_notes_closed",
+   "line": 401,
+   "verdict": "UNGATED",
+   "gate": null,
+   "expected_sigs": [],
+   "state_changers_since_gate": null,
+   "weak_gate": {
+    "line": 399,
+    "op": "wait-not-screen",
+    "kind": "not_screen",
+    "optional": true
+   }
+  }
+ ],
+ "dsl": "C:\\dgps4-cache\\owner_latest\\scenarios\\full_flow.dsl",
+ "dsl_bytes": 12379,
+ "dsl_sha256": "8055d3bbfeaed3c658121ea88a239d44ead2aa0b9745f724cd1f5e8aa2b7c9bd",
+ "sigs_used": 48
+}

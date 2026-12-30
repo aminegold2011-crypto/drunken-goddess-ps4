@@ -1,0 +1,332 @@
+{
+ "schema": "p49.agent10.label_audit.v1",
+ "target": "C:\\dgps4-cache\\owner_boot_title",
+ "meta": {
+  "input": "C:\\dgps4-cache\\owner_boot_title",
+  "kind": "published_bundle",
+  "manifest_schema": "dg.original.capture.manifest.v2",
+  "run": "boot_title",
+  "partial": false,
+  "omitted_screens": []
+ },
+ "sigs_count": 48,
+ "max_mad": 8.0,
+ "scenario_parse_errors": [],
+ "screens_total": 9,
+ "passed": 8,
+ "failed": 1,
+ "no_expected_sig": 0,
+ "nearest_conflict_count": 3,
+ "verdict_counts": {
+  "PASS": 6,
+  "PASS_NEAREST_CONFLICT": 2,
+  "FAIL": 1
+ },
+ "scenario_status_counts": {
+  "VERIFIED": 7,
+  "STALE": 2
+ },
+ "failure_nearest_sig_counts": {
+  "p49_settings_language": 1
+ },
+ "duplicate_mad": 3.0,
+ "duplicate_screen_pair_count": 0,
+ "duplicate_screen_pairs": [],
+ "scenario_shots_missing_images": [],
+ "failures": [
+  {
+   "name": "07_settings_language",
+   "reason": "label_mismatch",
+   "expected_sigs": [
+    "settings"
+   ],
+   "expected_mads": {
+    "settings": 9.861
+   },
+   "nearest_sig": "p49_settings_language",
+   "nearest_mad": 1.326,
+   "scenario_status": "STALE"
+  }
+ ],
+ "screens": [
+  {
+   "name": "01_lang_select",
+   "width": 1024,
+   "height": 576,
+   "nearest_sig": "lang_select",
+   "nearest_mad": 0.583,
+   "second_sig": "legal_notice",
+   "second_mad": 6.715,
+   "nearest_margin": 6.132,
+   "expected_sigs": [
+    "lang_select"
+   ],
+   "gate": {
+    "line": 13,
+    "op": "wait-screen",
+    "max_mad": 6.0,
+    "optional": false
+   },
+   "scenario_status": "VERIFIED",
+   "expected_mads": {
+    "lang_select": 0.583
+   },
+   "expected_mad": 0.583,
+   "expected_pass": true,
+   "missing_sigs": [],
+   "expected_matched": [
+    "lang_select"
+   ],
+   "nearest_conflict": false,
+   "verdict": "PASS"
+  },
+  {
+   "name": "02_legal_notice",
+   "width": 1024,
+   "height": 576,
+   "nearest_sig": "legal_notice",
+   "nearest_mad": 0.91,
+   "second_sig": "lang_select",
+   "second_mad": 6.528,
+   "nearest_margin": 5.618,
+   "expected_sigs": [
+    "legal_notice"
+   ],
+   "gate": {
+    "line": 21,
+    "op": "wait-screen",
+    "max_mad": 6.0,
+    "optional": false
+   },
+   "scenario_status": "VERIFIED",
+   "expected_mads": {
+    "legal_notice": 0.91
+   },
+   "expected_mad": 0.91,
+   "expected_pass": true,
+   "missing_sigs": [],
+   "expected_matched": [
+    "legal_notice"
+   ],
+   "nearest_conflict": false,
+   "verdict": "PASS"
+  },
+  {
+   "name": "03_splash_alliance",
+   "width": 1024,
+   "height": 576,
+   "nearest_sig": "splash_alliance",
+   "nearest_mad": 0.146,
+   "second_sig": "double_fist_toast",
+   "second_mad": 163.833,
+   "nearest_margin": 163.688,
+   "expected_sigs": [
+    "splash_alliance"
+   ],
+   "gate": {
+    "line": 27,
+    "op": "wait-screen",
+    "max_mad": 10.0,
+    "optional": false
+   },
+   "scenario_status": "VERIFIED",
+   "expected_mads": {
+    "splash_alliance": 0.146
+   },
+   "expected_mad": 0.146,
+   "expected_pass": true,
+   "missing_sigs": [],
+   "expected_matched": [
+    "splash_alliance"
+   ],
+   "nearest_conflict": false,
+   "verdict": "PASS"
+  },
+  {
+   "name": "04_title",
+   "width": 1024,
+   "height": 576,
+   "nearest_sig": "title",
+   "nearest_mad": 4.062,
+   "second_sig": "p49_notes",
+   "second_mad": 15.257,
+   "nearest_margin": 11.194,
+   "expected_sigs": [
+    "title"
+   ],
+   "gate": {
+    "line": 31,
+    "op": "wait-screen",
+    "max_mad": 6.0,
+    "optional": false
+   },
+   "scenario_status": "VERIFIED",
+   "expected_mads": {
+    "title": 4.062
+   },
+   "expected_mad": 4.062,
+   "expected_pass": true,
+   "missing_sigs": [],
+   "expected_matched": [
+    "title"
+   ],
+   "nearest_conflict": false,
+   "verdict": "PASS"
+  },
+  {
+   "name": "05_settings_general",
+   "width": 1024,
+   "height": 576,
+   "nearest_sig": "p49_settings_general",
+   "nearest_mad": 0.424,
+   "second_sig": "settings",
+   "second_mad": 1.486,
+   "nearest_margin": 1.062,
+   "expected_sigs": [
+    "settings"
+   ],
+   "gate": {
+    "line": 37,
+    "op": "wait-screen",
+    "max_mad": 8.0,
+    "optional": false
+   },
+   "scenario_status": "VERIFIED",
+   "expected_mads": {
+    "settings": 1.486
+   },
+   "expected_mad": 1.486,
+   "expected_pass": true,
+   "missing_sigs": [],
+   "expected_matched": [
+    "settings"
+   ],
+   "nearest_conflict": true,
+   "verdict": "PASS_NEAREST_CONFLICT"
+  },
+  {
+   "name": "06_settings_sound",
+   "width": 1024,
+   "height": 576,
+   "nearest_sig": "p49_settings_sound",
+   "nearest_mad": 1.361,
+   "second_sig": "p49_settings_general",
+   "second_mad": 6.688,
+   "nearest_margin": 5.326,
+   "expected_sigs": [
+    "settings"
+   ],
+   "gate": {
+    "line": 37,
+    "op": "wait-screen",
+    "max_mad": 8.0,
+    "optional": false
+   },
+   "scenario_status": "STALE",
+   "expected_mads": {
+    "settings": 7.486
+   },
+   "expected_mad": 7.486,
+   "expected_pass": true,
+   "missing_sigs": [],
+   "expected_matched": [
+    "settings"
+   ],
+   "nearest_conflict": true,
+   "verdict": "PASS_NEAREST_CONFLICT"
+  },
+  {
+   "name": "07_settings_language",
+   "width": 1024,
+   "height": 576,
+   "nearest_sig": "p49_settings_language",
+   "nearest_mad": 1.326,
+   "second_sig": "p49_settings_sound",
+   "second_mad": 6.5,
+   "nearest_margin": 5.174,
+   "expected_sigs": [
+    "settings"
+   ],
+   "gate": {
+    "line": 37,
+    "op": "wait-screen",
+    "max_mad": 8.0,
+    "optional": false
+   },
+   "scenario_status": "STALE",
+   "expected_mads": {
+    "settings": 9.861
+   },
+   "expected_mad": 9.861,
+   "expected_pass": false,
+   "missing_sigs": [],
+   "expected_matched": [],
+   "nearest_conflict": true,
+   "verdict": "FAIL"
+  },
+  {
+   "name": "08_back_to_title",
+   "width": 1024,
+   "height": 576,
+   "nearest_sig": "title",
+   "nearest_mad": 3.722,
+   "second_sig": "p49_notes",
+   "second_mad": 14.542,
+   "nearest_margin": 10.819,
+   "expected_sigs": [
+    "title"
+   ],
+   "gate": {
+    "line": 47,
+    "op": "wait-screen",
+    "max_mad": 6.0,
+    "optional": false
+   },
+   "scenario_status": "VERIFIED",
+   "expected_mads": {
+    "title": 3.722
+   },
+   "expected_mad": 3.722,
+   "expected_pass": true,
+   "missing_sigs": [],
+   "expected_matched": [
+    "title"
+   ],
+   "nearest_conflict": false,
+   "verdict": "PASS"
+  },
+  {
+   "name": "09_difficulty",
+   "width": 1024,
+   "height": 576,
+   "nearest_sig": "difficulty",
+   "nearest_mad": 2.514,
+   "second_sig": "p49_settings_general",
+   "second_mad": 12.625,
+   "nearest_margin": 10.111,
+   "expected_sigs": [
+    "difficulty"
+   ],
+   "gate": {
+    "line": 52,
+    "op": "wait-screen",
+    "max_mad": 6.0,
+    "optional": false
+   },
+   "scenario_status": "VERIFIED",
+   "expected_mads": {
+    "difficulty": 2.514
+   },
+   "expected_mad": 2.514,
+   "expected_pass": true,
+   "missing_sigs": [],
+   "expected_matched": [
+    "difficulty"
+   ],
+   "nearest_conflict": false,
+   "verdict": "PASS"
+  }
+ ],
+ "scenario": "C:\\dgps4-cache\\owner_latest\\scenarios\\boot_title.dsl",
+ "scenario_sha256": "b6fbe8b3c562f2f4dcf065fcad6a510deb0445d2b8c0fc84e1693f9e2b017b3a"
+}

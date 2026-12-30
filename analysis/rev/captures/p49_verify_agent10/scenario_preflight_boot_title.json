@@ -1,0 +1,416 @@
+{
+ "schema": "p49.agent10.scenario_preflight.v1",
+ "scenario": {
+  "steps": 48,
+  "comment_or_blank_lines": 8,
+  "total_lines": 56,
+  "launch_args": "-d3d11 -AllowSoftwareRendering -windowed -ResX=1024 -ResY=576 -WinX=0 -WinY=0",
+  "coords": [
+   1024,
+   576
+  ],
+  "fresh_launch": true
+ },
+ "issue_count": 0,
+ "issues": [],
+ "issue_kinds": {},
+ "shots_total": 9,
+ "verdict_counts": {
+  "VERIFIED": 7,
+  "STALE": 2
+ },
+ "blind_shot_count": 2,
+ "blind_shots": [
+  {
+   "name": "06_settings_sound",
+   "line": 42,
+   "verdict": "STALE",
+   "gate": {
+    "line": 37,
+    "op": "wait-screen",
+    "sigs": [
+     "settings"
+    ],
+    "max_mad": 8.0,
+    "optional": false
+   },
+   "inputs_after_gate": [
+    {
+     "line": 40,
+     "op": "sclick",
+     "desc": "sclick 512 165"
+    }
+   ]
+  },
+  {
+   "name": "07_settings_language",
+   "line": 45,
+   "verdict": "STALE",
+   "gate": {
+    "line": 37,
+    "op": "wait-screen",
+    "sigs": [
+     "settings"
+    ],
+    "max_mad": 8.0,
+    "optional": false
+   },
+   "inputs_after_gate": [
+    {
+     "line": 40,
+     "op": "sclick",
+     "desc": "sclick 512 165"
+    },
+    {
+     "line": 43,
+     "op": "sclick",
+     "desc": "sclick 800 165"
+    }
+   ]
+  }
+ ],
+ "soft_shots": [],
+ "open_loop_runs_total": 1,
+ "open_loop_high_risk_count": 0,
+ "open_loop_runs": [
+  {
+   "start_line": 40,
+   "end_line": 46,
+   "n_inputs": 3,
+   "ops": [
+    "sclick 512 165",
+    "sclick 800 165",
+    "sclick 864 480"
+   ],
+   "next_gate": {
+    "line": 47,
+    "op": "wait-screen",
+    "sigs": [
+     "title"
+    ],
+    "optional": false
+   },
+   "risk": "medium_bounded"
+  }
+ ],
+ "gates_checked_for_discrimination": 7,
+ "nondiscriminating_gate_count": 1,
+ "nondiscriminating_gates": [
+  {
+   "line": 37,
+   "op": "wait-screen",
+   "sigs": [
+    "settings"
+   ],
+   "max_mad": 8.0,
+   "optional": false,
+   "threshold": 8.0,
+   "confusable_sig": "p49_settings_general",
+   "confusable_mad": 1.729,
+   "nondiscriminating": true,
+   "note": "gate threshold >= MAD to a different sig"
+  }
+ ],
+ "gate_discrimination": [
+  {
+   "line": 13,
+   "op": "wait-screen",
+   "sigs": [
+    "lang_select"
+   ],
+   "max_mad": 6.0,
+   "optional": false,
+   "threshold": 6.0,
+   "confusable_sig": "legal_notice",
+   "confusable_mad": 6.868,
+   "nondiscriminating": false,
+   "note": null
+  },
+  {
+   "line": 21,
+   "op": "wait-screen",
+   "sigs": [
+    "legal_notice"
+   ],
+   "max_mad": 6.0,
+   "optional": false,
+   "threshold": 6.0,
+   "confusable_sig": "lang_select",
+   "confusable_mad": 6.868,
+   "nondiscriminating": false,
+   "note": null
+  },
+  {
+   "line": 27,
+   "op": "wait-screen",
+   "sigs": [
+    "splash_alliance"
+   ],
+   "max_mad": 10.0,
+   "optional": false,
+   "threshold": 10.0,
+   "confusable_sig": "double_fist_toast",
+   "confusable_mad": 163.688,
+   "nondiscriminating": false,
+   "note": null
+  },
+  {
+   "line": 31,
+   "op": "wait-screen",
+   "sigs": [
+    "title"
+   ],
+   "max_mad": 6.0,
+   "optional": false,
+   "threshold": 6.0,
+   "confusable_sig": "p49_notes",
+   "confusable_mad": 15.792,
+   "nondiscriminating": false,
+   "note": null
+  },
+  {
+   "line": 37,
+   "op": "wait-screen",
+   "sigs": [
+    "settings"
+   ],
+   "max_mad": 8.0,
+   "optional": false,
+   "threshold": 8.0,
+   "confusable_sig": "p49_settings_general",
+   "confusable_mad": 1.729,
+   "nondiscriminating": true,
+   "note": "gate threshold >= MAD to a different sig"
+  },
+  {
+   "line": 47,
+   "op": "wait-screen",
+   "sigs": [
+    "title"
+   ],
+   "max_mad": 6.0,
+   "optional": false,
+   "threshold": 6.0,
+   "confusable_sig": "p49_notes",
+   "confusable_mad": 15.792,
+   "nondiscriminating": false,
+   "note": null
+  },
+  {
+   "line": 52,
+   "op": "wait-screen",
+   "sigs": [
+    "difficulty"
+   ],
+   "max_mad": 6.0,
+   "optional": false,
+   "threshold": 6.0,
+   "confusable_sig": "p49_settings_general",
+   "confusable_mad": 13.167,
+   "nondiscriminating": false,
+   "note": null
+  }
+ ],
+ "shots": [
+  {
+   "index": 1,
+   "name": "01_lang_select",
+   "line": 18,
+   "gate": {
+    "line": 13,
+    "op": "wait-screen",
+    "sigs": [
+     "lang_select"
+    ],
+    "max_mad": 6.0,
+    "optional": false
+   },
+   "expected_sigs": [
+    "lang_select"
+   ],
+   "state_changers_since_gate": 0,
+   "verdict": "VERIFIED",
+   "weak_gate": {
+    "line": 16,
+    "op": "wait-color",
+    "kind": "color",
+    "optional": false
+   }
+  },
+  {
+   "index": 2,
+   "name": "02_legal_notice",
+   "line": 23,
+   "gate": {
+    "line": 21,
+    "op": "wait-screen",
+    "sigs": [
+     "legal_notice"
+    ],
+    "max_mad": 6.0,
+    "optional": false
+   },
+   "expected_sigs": [
+    "legal_notice"
+   ],
+   "state_changers_since_gate": 0,
+   "verdict": "VERIFIED"
+  },
+  {
+   "index": 3,
+   "name": "03_splash_alliance",
+   "line": 28,
+   "gate": {
+    "line": 27,
+    "op": "wait-screen",
+    "sigs": [
+     "splash_alliance"
+    ],
+    "max_mad": 10.0,
+    "optional": false
+   },
+   "expected_sigs": [
+    "splash_alliance"
+   ],
+   "state_changers_since_gate": 0,
+   "verdict": "VERIFIED"
+  },
+  {
+   "index": 4,
+   "name": "04_title",
+   "line": 33,
+   "gate": {
+    "line": 31,
+    "op": "wait-screen",
+    "sigs": [
+     "title"
+    ],
+    "max_mad": 6.0,
+    "optional": false
+   },
+   "expected_sigs": [
+    "title"
+   ],
+   "state_changers_since_gate": 0,
+   "verdict": "VERIFIED"
+  },
+  {
+   "index": 5,
+   "name": "05_settings_general",
+   "line": 39,
+   "gate": {
+    "line": 37,
+    "op": "wait-screen",
+    "sigs": [
+     "settings"
+    ],
+    "max_mad": 8.0,
+    "optional": false
+   },
+   "expected_sigs": [
+    "settings"
+   ],
+   "state_changers_since_gate": 0,
+   "verdict": "VERIFIED"
+  },
+  {
+   "index": 6,
+   "name": "06_settings_sound",
+   "line": 42,
+   "gate": {
+    "line": 37,
+    "op": "wait-screen",
+    "sigs": [
+     "settings"
+    ],
+    "max_mad": 8.0,
+    "optional": false
+   },
+   "expected_sigs": [
+    "settings"
+   ],
+   "state_changers_since_gate": 1,
+   "verdict": "STALE",
+   "inputs_after_gate": [
+    {
+     "line": 40,
+     "op": "sclick",
+     "desc": "sclick 512 165"
+    }
+   ]
+  },
+  {
+   "index": 7,
+   "name": "07_settings_language",
+   "line": 45,
+   "gate": {
+    "line": 37,
+    "op": "wait-screen",
+    "sigs": [
+     "settings"
+    ],
+    "max_mad": 8.0,
+    "optional": false
+   },
+   "expected_sigs": [
+    "settings"
+   ],
+   "state_changers_since_gate": 2,
+   "verdict": "STALE",
+   "inputs_after_gate": [
+    {
+     "line": 40,
+     "op": "sclick",
+     "desc": "sclick 512 165"
+    },
+    {
+     "line": 43,
+     "op": "sclick",
+     "desc": "sclick 800 165"
+    }
+   ]
+  },
+  {
+   "index": 8,
+   "name": "08_back_to_title",
+   "line": 49,
+   "gate": {
+    "line": 47,
+    "op": "wait-screen",
+    "sigs": [
+     "title"
+    ],
+    "max_mad": 6.0,
+    "optional": false
+   },
+   "expected_sigs": [
+    "title"
+   ],
+   "state_changers_since_gate": 0,
+   "verdict": "VERIFIED"
+  },
+  {
+   "index": 9,
+   "name": "09_difficulty",
+   "line": 54,
+   "gate": {
+    "line": 52,
+    "op": "wait-screen",
+    "sigs": [
+     "difficulty"
+    ],
+    "max_mad": 6.0,
+    "optional": false
+   },
+   "expected_sigs": [
+    "difficulty"
+   ],
+   "state_changers_since_gate": 0,
+   "verdict": "VERIFIED"
+  }
+ ],
+ "dsl": "C:\\dgps4-cache\\owner_latest\\scenarios\\boot_title.dsl",
+ "dsl_bytes": 1569,
+ "dsl_sha256": "b6fbe8b3c562f2f4dcf065fcad6a510deb0445d2b8c0fc84e1693f9e2b017b3a",
+ "sigs_used": 48
+}
