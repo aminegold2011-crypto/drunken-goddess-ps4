@@ -3,9 +3,10 @@
 
 Checks an independent Python implementation of the recovered native
 search/collection rules against the Unicorn-observed shipping-exe vectors
-(captured by agent-13) and checks the empirically observed host behaviour
-(tools/gameplay/p06_agent50_host_probe.cpp) against the documented
-native-vs-host divergences.
+(captured by agent-13) and checks the recovered host behaviour
+(tools/gameplay/p06_agent50_host_probe.cpp, observations schema /2) for
+conformance with the native model. The 12 historical divergence_cases in the
+vectors file document what the clean-room host did before p16.
 
 Usage:
   python tools/gameplay/p06_agent50_conformance.py --check
@@ -386,22 +387,31 @@ def check_native_vectors(vectors: dict, verbose: bool) -> tuple[int, int, list[s
 def check_rng(vectors: dict, host: dict) -> tuple[bool, str]:
     cfg = vectors["rng_comparison"]
     native_seq, native_final = native_rng_uniform_sequence(cfg["seed"], cfg["bound"], cfg["count"])
-    host_seq = host.get("rng_splitmix64_uniform100_seed_0x12345678")
+    host_seq = host.get("rng_native_lcg_uniform100_seed_0x12345678")
+    base_seq = cfg["host_splitmix_sequence"]
     ok = (
         native_seq == cfg["native_lcg_sequence"]
         and native_final == cfg["native_lcg_final_state"]
-        and host_seq == cfg["host_splitmix_sequence"]
-        and native_seq != host_seq
+        and host_seq == native_seq
+        and base_seq != native_seq
     )
     detail = (
         f"seed=0x{cfg['seed']:08x} bound={cfg['bound']} count={cfg['count']} "
-        f"native_lcg={native_seq} (state=0x{native_final:08x}) host_splitmix={host_seq}"
+        f"native_lcg={native_seq} (state=0x{native_final:08x}) host_native_lcg={host_seq} "
+        f"base_splitmix={base_seq}"
     )
     return ok, detail
 
 
-def check_host_divergences(vectors: dict, host: dict) -> tuple[bool, list[str], int]:
-    """Cross-check the empirically probed host observations against native model."""
+def check_host_conformance(vectors: dict, host: dict) -> tuple[bool, list[str], int]:
+    """Cross-check empirically probed recovered-host observations against the native model.
+
+    The 12 historical divergence_cases in the vectors file document what the
+    clean-room host (base 6ed57ab) did differently. The recovered host now
+    matches the native rules, so the probe observations (schema /2) are checked
+    for conformance; only the legacy weighted draw_souls sampler remains
+    host-only and is explicitly flagged in the observations.
+    """
     messages: list[str] = []
     checks = 0
     ok_all = True
@@ -415,7 +425,22 @@ def check_host_divergences(vectors: dict, host: dict) -> tuple[bool, list[str], 
             ok_all = False
             messages.append(f"FAIL {label}")
 
-    # D02: base 33, native rate 1.5 => floor 49; host charges 33.
+    expect(
+        host.get("schema") == "dgps4.p06_agent50_host_observations/2"
+        and host.get("host_checks_ok") is True,
+        "host observations schema /2 (recovered host) and host_checks_ok=true",
+    )
+
+    # D01: host DeterministicRng::uniform now uses NativeLcg32.
+    rng_cfg = vectors["rng_comparison"]
+    native_seq, _ = native_rng_uniform_sequence(rng_cfg["seed"], rng_cfg["bound"], rng_cfg["count"])
+    host_rng = host["rng_native_lcg_uniform100_seed_0x12345678"]
+    expect(
+        host_rng == native_seq and host_rng != rng_cfg["host_splitmix_sequence"],
+        f"D01 host uniform100 {host_rng} == native LCG {native_seq} (base SplitMix {rng_cfg['host_splitmix_sequence']})",
+    )
+
+    # D02: base 33, native rate 1.5 => floor 49; recovered host charges 49.
     rate_case = host["acquire_rate_case"]
     native_rate_result = native_acquire_soul(
         {
@@ -436,13 +461,13 @@ def check_host_divergences(vectors: dict, host: dict) -> tuple[bool, list[str], 
         and native_rate_result["required_coin"] == 49
         and native_rate_result["coins_after"] == 51
         and rate_case["host_ok"] is True
-        and rate_case["host_coin_spent"] == 33
-        and rate_case["host_coins_after"] == 67
-        and rate_case["host_coin_spent"] != native_rate_result["required_coin"],
-        "D02 native_required=49 vs host_spent=33 (base 33, rate 1.5)",
+        and rate_case["host_coin_spent"] == native_rate_result["required_coin"]
+        and rate_case["host_coins_after"] == native_rate_result["coins_after"]
+        and rate_case["host_error"] == "None",
+        "D02 host scaled required=49 == native (base 33, rate 1.5), coins 100->51",
     )
 
-    # D03: unique category repeatable natively, host rejects second acquire.
+    # D03: unique category repeatable natively and recovered host.
     unique_case = host["unique_reacquire_case"]
     native_unique_second = native_acquire_soul(
         {
@@ -462,13 +487,14 @@ def check_host_divergences(vectors: dict, host: dict) -> tuple[bool, list[str], 
         native_unique_second["ok"] is True
         and native_unique_second["coins_after"] == 40
         and unique_case["first_ok"] is True
-        and unique_case["second_ok"] is False
-        and unique_case["second_error"] == "AlreadyOwned"
-        and unique_case["host_coins_after"] == 45,
-        "D03 native unique re-acquire ok=true vs host second_ok=false AlreadyOwned",
+        and unique_case["second_ok"] is True
+        and unique_case["second_error"] == "None"
+        and unique_case["host_coins_after"] == native_unique_second["coins_after"]
+        and unique_case["second_acquired_count"] == 2,
+        "D03 unique re-acquire ok=true twice, coins 45->40, acquired count 2",
     )
 
-    # D05: base 100 * rate 1.25 => 125 rejects at coins 120; host accepts at 100.
+    # D05: base 100 * rate 1.25 => 125 rejects at coins 120 in native and host.
     afford = host["affordability_case"]
     native_afford = native_acquire_soul(
         {
@@ -487,13 +513,14 @@ def check_host_divergences(vectors: dict, host: dict) -> tuple[bool, list[str], 
     expect(
         native_afford["ok"] is False
         and native_afford["coins_after"] == 120
-        and afford["host_ok"] is True
-        and afford["host_coin_spent"] == 100
-        and afford["host_coins_after"] == 20,
-        "D05 native required=125 rejects coins=120 vs host accepts spends 100",
+        and afford["host_ok"] is False
+        and afford["host_coin_spent"] == 0
+        and afford["host_coins_after"] == 120
+        and afford["host_error"] == "InsufficientCoins",
+        "D05 host required=125 rejects coins=120 (InsufficientCoins, spent 0)",
     )
 
-    # D04: Win-only soul on Lose; host rejects NotAvailable, native AcquireSoul ignores AppearOn.
+    # D04: Win-only soul on Lose: native AcquireSoul/eligibility ignore AppearOn.
     appear = host["appear_gate_case"]
     native_appear = native_acquire_soul(
         {
@@ -511,68 +538,79 @@ def check_host_divergences(vectors: dict, host: dict) -> tuple[bool, list[str], 
     )
     expect(
         native_appear["ok"] is True
-        and appear["host_ok"] is False
-        and appear["host_error"] == "NotAvailable"
-        and appear["host_available"] is False
+        and appear["host_ok"] is True
+        and appear["host_error"] == "None"
+        and appear["host_available"] is True
         and appear["host_affordable"] is True
-        and appear["host_reasons"] == ["appear_on"],
-        "D04 native AcquireSoul ignores AppearOn (ok=true) vs host NotAvailable/reasons=[appear_on]",
+        and appear["host_reasons"] == [],
+        "D04 host AcquireSoul/eligibility ignore AppearOn (ok=true, available=true, reasons=[])",
     )
 
-    # D06: recent history cap 16 default vs native 5 (vectors acquire_09/10 verify cap 5).
+    # D06: recent history cap 5 matches native (vectors acquire_09/10 verify cap 5).
     options = host["runtime_options"]
     expect(
-        options["recent_soul_history_limit"] == 16
-        and NATIVE_RECENT_CAP == 5
-        and options["recent_soul_history_limit"] != NATIVE_RECENT_CAP,
-        "D06 host recent_soul_history_limit=16 vs native cap=5",
+        options["recent_soul_history_limit"] == NATIVE_RECENT_CAP
+        and options["native_recent_soul_cap"] == NATIVE_RECENT_CAP
+        and NATIVE_RECENT_CAP == 5,
+        "D06 host recent_soul_history_limit=5 == native cap 5",
     )
 
-    # D07: host draw_souls weighted soul pool vs native spot/byte draw (different RNG path).
+    # D07: legacy weighted draw_souls sampler stays host-only and is flagged;
+    # the native Draw/BuildSearchAssignments are covered by the 7+2 native vectors.
     draw_case = host["draw_souls_case"]
     expect(
-        draw_case["host_picked"] == ["ProbeA"]
+        draw_case.get("legacy_host_only") is True
         and draw_case["weights"] == [15, 5]
-        and draw_case["seed"] == 0x12345678,
-        "D07 host draw_souls weighted pick ProbeA (different algorithm from native DrawSearchAssignments)",
+        and draw_case["seed"] == 0x12345678
+        and draw_case["host_picked"] in (["ProbeA"], ["ProbeB"])
+        and len(vectors["native_vectors"]["draw"]) == 7
+        and len(vectors["native_vectors"]["build"]) == 2,
+        "D07 legacy draw_souls sampler flagged host-only; native draw/build covered by 9 vectors",
     )
 
-    # D11: host stool dead branch reachable; native DemoBuild constant false.
+    # D11: DemoBuild+KEY_GOLD CS_EVENT_060_00 dead branch removed.
     stool = host["stool_flow"]
     expect(
-        stool["demo_gold_missing_asset"] is True
-        and stool["demo_gold_event_script"] == "CS_EVENT_060_00"
-        and stool["demo_gold_branch"] == "Event060DemoGoldMissing"
-        and stool["live_state_branch"] == "FamTalkNormal",
-        "D11 host keeps DemoBuild+KEY_GOLD CS_EVENT_060_00 branch reachable (native DemoBuild()=false)",
+        stool["demo_gold_missing_asset"] is False
+        and stool["demo_gold_event_script"] == ""
+        and stool["demo_gold_branch"] == "FamTalkNormal"
+        and stool["live_state_branch"] == "FamTalkNormal"
+        and stool["demo_branch_removed"] is True,
+        "D11 DemoBuild+KEY_GOLD CS_EVENT_060_00 dead branch removed; resolves FamTalkNormal",
     )
 
-    # D01: host RNG differs from native LCG (also covered by check_rng).
+    # P08 native search counters recovered in host.
+    p08 = host["p08_native_counters"]
     expect(
-        host["rng_splitmix64_uniform100_seed_0x12345678"] != vectors["rng_comparison"]["native_lcg_sequence"],
-        "D01 SplitMix64 host sequence != native LCG sequence for seed 0x12345678",
+        p08["alcohol_12_denom_5_max_4"] == [3, 3]
+        and p08["reduce_from_1"] == 0
+        and p08["clear_from_2"] == 0
+        and p08["can_resume_v7_inprogress"] is True
+        and p08["can_resume_v6"] is False,
+        "P08 native counters: alcohol 12/5 -> 3, reduce 1->0, clear 2->0, resume v7=true v6=false",
     )
 
     return ok_all, messages, checks
 
 
-# These anchors guard the RECOVERED host implementation folded in by the p06
-# owner (agent-1). The original base-6ed57ab divergence observations remain
-# archived in analysis/gameplay/p06_agent50_host_observations.json and are
-# still asserted by check_host_divergences() as historical evidence.
 HOST_SOURCE_ANCHORS = [
-    ("src/gameplay/search_collection.cpp", "state_ = state_ * 0x0BB38435u + 0x3619636Bu;"),
-    ("src/gameplay/search_collection.cpp", "std::uint32_t NativeLcg32::index(std::uint32_t bound) {"),
-    ("src/gameplay/search_collection.cpp", "native_required_coin(soul.has_required_coin ? soul.required_coin : 0,"),
-    ("src/gameplay/search_collection.cpp", "soul.category != SoulCategory::Unique && acquired_before > 0"),
-    ("src/gameplay/search_collection.cpp", "out.affordable = state.coins >= effective_required_coin(state, soul, hooks);"),
-    ("src/gameplay/search_collection.cpp", "while (static_cast<int>(state.recent_acquired_soul_ids.size()) > kNativeRecentSoulCap)"),
-    ("src/gameplay/search_collection.cpp", "(void)state; // DemoBuild() 0x144480680 is constant false (bytes 32 c0 c3 cc)"),
-    ("src/gameplay/search_collection.cpp", "// TryAdvanceGameLevelOnRoundStart clears soul+0x31a (approval) on success"),
-    ("src/gameplay/search_collection.cpp", "NativeDrawOutput native_draw_search_assignments(const NativeDrawInput& input) {"),
+    ("src/gameplay/search_collection.cpp",
+     "std::uint32_t DeterministicRng::uniform(std::uint32_t bound) { return lcg_.index(bound); }"),
+    ("src/gameplay/search_collection.cpp",
+     "return native_required_coin(soul.has_required_coin ? soul.required_coin : 0,"),
+    ("src/gameplay/search_collection.cpp", "if (!unique && acquired_count > 0) {"),
+    ("src/gameplay/search_collection.cpp",
+     "const int coin = effective_required_coin(state, soul, hooks);"),
+    ("src/gameplay/search_collection.cpp", "if (level->advance.require_script_approval) {"),
+    ("src/gameplay/search_collection.cpp", "state.key_items_returned_this_win.clear();"),
+    ("src/gameplay/search_collection.cpp",
+     "if (state.owns_key_item(\"KEY_SILVER\") && state.game_level == 1) {"),
+    ("src/gameplay/search_collection.h", "int alcohol_current = 0; // drinker status +0x124"),
     ("src/gameplay/search_runtime.h", "int recent_soul_history_limit = 5;"),
-    ("src/gameplay/search_runtime.cpp", "clamp_int(options_.recent_soul_history_limit, 0, search::kNativeRecentSoulCap);"),
-    ("docs/gameplay/search_runtime.md", "NativeLcg32"),
+    ("src/gameplay/search_runtime.cpp", "state_.owned_souls.clear();"),
+    ("src/gameplay/search_runtime.cpp", "assignment.face_down = false;"),
+    ("src/gameplay/search_runtime.cpp",
+     "// owned_souls/ever_acquired_souls are catalog-derived views of count > 0."),
 ]
 
 
@@ -629,13 +667,13 @@ def main() -> int:
     if not rng_ok:
         failures.append("RNG comparison failed")
 
-    div_ok, div_messages, div_checks = check_host_divergences(vectors, host)
+    div_ok, div_messages, div_checks = check_host_conformance(vectors, host)
     for message in div_messages:
         if args.verbose or message.startswith("FAIL"):
-            print(f"[divergence] {message}")
-    print(f"[divergence] {'PASS' if div_ok else 'FAIL'} {div_checks} host-vs-native divergence checks")
+            print(f"[conformance] {message}")
+    print(f"[conformance] {'PASS' if div_ok else 'FAIL'} {div_checks} recovered-host conformance checks")
     if not div_ok:
-        failures.append("host divergence checks failed")
+        failures.append("host conformance checks failed")
 
     anchors_ok, anchor_count, anchor_failures = check_host_source_anchors(args.verbose)
     print(f"[source-anchors] {'PASS' if anchors_ok else 'FAIL'} {anchor_count} host-source anchors")
@@ -644,7 +682,7 @@ def main() -> int:
 
     print(f"[native-vectors] {'PASS' if passed == total else 'FAIL'} {passed}/{total}")
     print(f"[summary] native_vectors={passed}/{total} divergence_cases={len(vectors['divergence_cases'])} "
-          f"host_divergence_checks={div_checks} source_anchors={anchor_count} failures={len(failures)}")
+          f"host_conformance_checks={div_checks} source_anchors={anchor_count} failures={len(failures)}")
     if failures:
         for failure in failures:
             print(f"ERROR: {failure}")
