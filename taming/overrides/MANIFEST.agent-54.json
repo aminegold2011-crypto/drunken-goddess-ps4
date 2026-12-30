@@ -1,0 +1,135 @@
+{
+  "task": "tam02",
+  "agent": "agent-54",
+  "role": "helper",
+  "slice": "StrainResolver.cs + ArinFaceScript.cs full-file IL-recovery repairs (2 overrides, 37 -> 0 Roslyn errors)",
+  "branch": "agent-54/help-tam02",
+  "baseline": {
+    "description": "Owner agent-59 final pass5 integrated tree (newpass7 raw388 + 228 overrides + 110 wip_partial; 388 ACS .cs) from origin/agent-59/tam02 @ 39551715; local Roslyn harness reproduces owner published 13936 errors/139 files/249 zero-error/226 zero-error-zero-marker exactly.",
+    "recovered_assembly": {
+      "Assembly-CSharp.dll": 3724800,
+      "sha256": "2b28d3016b0c2fdfa91c6be8b4d6a93bd07c0222724f1fc929c0a7995c6c3f8d",
+      "cpp2il_version": "1.0.11"
+    },
+    "compile": {
+      "harness": "Roslyn csc.dll 10.0.405 via C:/taming/compile_real.py, 240 refs (C:/taming/unityrefs/refs2 + real System.Runtime.CompilerServices.Unsafe.dll)",
+      "baseline_errors": 13936,
+      "baseline_files_with_errors": 139,
+      "baseline_files_zero_error": 249,
+      "baseline_files_zero_error_zero_markers": 226,
+      "after_errors": 13899,
+      "after_files_with_errors": 137,
+      "after_files_zero_error": 251,
+      "after_files_zero_error_zero_markers": 228,
+      "delta": {
+        "errors": -37,
+        "files": -2,
+        "zero_error": 2,
+        "zero_error_zero_markers": 2,
+        "other_files_changed": 0,
+        "new_diagnostics": 0
+      }
+    }
+  },
+  "files": [
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/StrainResolver.cs",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Controllers/StrainResolver.cs",
+      "action": "replace",
+      "bytes": 1274,
+      "sha256": "1b0c0e7dfd03c513da8aceb15c089bbd71ae837b5e7f1fd9f62be056aec23926",
+      "raw_baseline": {
+        "path": "ExportedProject/Assets/Scripts/Assembly-CSharp/Reception/Controllers/StrainResolver.cs",
+        "bytes": 4953,
+        "sha256": "487aea0c5670ad6c4f2a50343a9364e54643e3b9b81cd3ca6626b048b3af13a6",
+        "recovery_markers": {
+          "il_warn": 14,
+          "note_decompiler_issue": 16,
+          "method_not_found": 8,
+          "total": 38
+        },
+        "roslyn_errors": 11,
+        "roslyn_codes": {
+          "CS0019": 2,
+          "CS0030": 5,
+          "CS0266": 4
+        },
+        "roslyn_warnings": 0,
+        "roslyn_warning_codes": {},
+        "owner_final_equals_newpass7_raw": true,
+        "newpass7_raw388_bytes": 4953,
+        "newpass7_raw388_sha256": "487aea0c5670ad6c4f2a50343a9364e54643e3b9b81cd3ca6626b048b3af13a6"
+      },
+      "override_recovery_markers": {
+        "il_warn": 0,
+        "note_decompiler_issue": 0,
+        "method_not_found": 0,
+        "total": 0
+      },
+      "compile": {
+        "errors_before": 11,
+        "errors_after": 0,
+        "warnings_after": 0
+      },
+      "il_methods": "TryStrain RVA 0x11bd38 code 0x4b0; GetSuccessProbability RVA 0x11c1f4 code 0x71",
+      "source_basis": "Recovered IL (ilspycmd 11.3.0.10298 -il on recovered Assembly-CSharp.dll sha256 2b28d3016b0c2fdfa91c6be8b4d6a93bd07c0222724f1fc929c0a7995c6c3f8d) + raw C#. IL pins: GetSuccessProbability ldfld ReactionThreshold::strainTier then sub currentTier; TryStrain ldfld strainTier (raw C# artifact refuseTier >> 32 rejected); chance ladder 0.5 / 0.25 / 0.1 / 0.05; roll = UnityEngine.Random.value; success = chance > roll (raw flag6 = !(chance<roll) && chance!=roll); on success and ReceptionSfxManager.Instance != null call Instance.MarkStrainSuccess(); Debug.Log string.Format(\"[Strain] distance={0}, chance={1:F2}, roll={2:F2}, success={3}\", distance, chance, roll, success).",
+      "hypotheses": [
+        "Probability ladder mapping (distance<=0 -> 0.5, distance==1 -> 0.25, distance==2 -> 0.1, else 0.05): Cpp2IL mangled the branch predicates (object/default locals) and dropped the <=0 comparison, but both methods contain the same four constants and the distance-1/==1 predicates are visible; mapping is high-confidence (not runtime-probed)."
+      ],
+      "notes": "Override keeps exact public API: static bool TryStrain(ReactionThreshold, int) and static float GetSuccessProbability(ReactionThreshold, int)."
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/ArinFaceScript.cs",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/LockerMiniGame/ArinFaceScript.cs",
+      "action": "replace",
+      "bytes": 5096,
+      "sha256": "51f47a3f1695b7338fc52bc34b01e5fae253d593e5af36bd4f4e69450b5b279b",
+      "raw_baseline": {
+        "path": "ExportedProject/Assets/Scripts/Assembly-CSharp/LockerMiniGame/ArinFaceScript.cs",
+        "bytes": 9698,
+        "sha256": "302046aabceb776d8b57d6a596ad6fe956ead181d5870afb8720536b0b3ae467",
+        "recovery_markers": {
+          "il_warn": 27,
+          "note_decompiler_issue": 3,
+          "method_not_found": 0,
+          "total": 30
+        },
+        "roslyn_errors": 26,
+        "roslyn_codes": {
+          "CS1061": 12,
+          "CS0266": 4,
+          "CS0023": 5,
+          "CS0019": 4,
+          "CS0030": 1
+        },
+        "roslyn_warnings": 2,
+        "roslyn_warning_codes": {
+          "CS8500": 2
+        },
+        "owner_final_equals_newpass7_raw": false,
+        "newpass7_raw388_bytes": 9744,
+        "newpass7_raw388_sha256": "b4b4e94a3fbe240ee1d3f977a00575a19a35aedb91b3623c20da9115fa2dea46"
+      },
+      "override_recovery_markers": {
+        "il_warn": 0,
+        "note_decompiler_issue": 0,
+        "method_not_found": 0,
+        "total": 0
+      },
+      "compile": {
+        "errors_before": 26,
+        "errors_after": 0,
+        "warnings_after": 0
+      },
+      "il_methods": "Events RVA 0x13105c code 0xce; Apply RVA 0x131138 code 0x47f; Num RVA 0x1315c4 code 0x82; Load RVA 0x131654 code 0x3bb; ParseLine RVA 0x131a1c code 0x3b2",
+      "source_basis": "Recovered IL (ilspycmd 11.3.0.10298 -il on recovered Assembly-CSharp.dll sha256 2b28d301...) + raw C#. IL pins: Events checks UnityEngine.Object look != null then Load(dialogueFile) != null; Load uses Resources.Load<TextAsset>(\"Dialogue/\"+file), Split('\\n'), ParseLine header, last trimmed \"Face\" column, skips empty rows, item = row[col].Trim() or \"\"; ParseLine is CSV-style parser with quote toggling, doubled-quote escape, comma split, \\r skip, final field append; Apply splits '/', returns if <3 parts, parses int eyebrow/mouth and eye \"close\"->7 (ToLowerInvariant) else int, scans tokens from index 3 for blush/contempt/contempt2/question (Trim().ToLowerInvariant()), calls expressions.SetExpression(eyebrow, eye, mouth, blush, contempt) when non-null, then shows Contempt2/Question overlays.",
+      "hypotheses": [
+        "blush/contempt flags: token string comparisons for \"blush\", \"contempt\", \"contempt2\", \"question\" are visible in IL, and contempt2/question flag stores are visible, but Cpp2IL dropped the stores for blush/contempt (IL locals 38/39 are referenced by SetExpression call but never assigned and undeclared). Reconstructed as bool flags true when the corresponding token appears, passed as SetExpression(..., blush, contempt); high confidence from ArinController.SetExpression(int,int,int,bool isBlushing,bool isContempt).",
+        "Lazy overlay child lookup: IL calls ArinStandingLook::Child(ref field, name) with field offsets +104 (contempt2) and +112 (question) and Show(img, flag), but Child/Show are private in recovered DLL and Cpp2IL lost the byref field store in Child. Override implements equivalent private static Child(look, ref field, name) (transform.Find(name).GetComponent<Image>() when field is null, assigns field) and Show(img, on) (SetActive when activeSelf != on) using only public ArinStandingLook fields/transform so it compiles without changing ArinStandingLook."
+      ],
+      "notes": "Keeps public constants Column=\"Face\", ClosedEye=7; public static Events/Apply; nested display class name _003C_003Ec__DisplayClass2_0 and Load() kept public matching owner wip_partial (required by ArinLobbyFlow inlined artifact; no CS0122 regression). Raw owner baseline had 9698 B sha256 302046aabceb776d8b57d6a596ad6fe956ead181d5870afb8720536b0b3ae467; newpass7 raw388 had 9744 B sha256 b4b4e94a3fbe240ee1d3f977a00575a19a35aedb91b3623c20da9115fa2dea46 with same 26 errors/30 markers."
+    }
+  ],
+  "unresolved": [],
+  "integration_notes": "Disjoint late follow-up for pass6/tam07 integration: no pushed helper branch or owner final override had these two paths at claim time (checked all 49 fetched tam branches + chat at 2026-12-30T16:51Z; agent-41 mentioned only ArinStandingLook/TouchRefuseCoverRules as possible). Owner tam02 already DONE @39551715, so lift only these two overrides + MANIFEST.agent-54.json + taming/tam02/agent-54/verification.json + reports/helpers/tam02-agent-54.md. ArinFaceScript override expects owner-wip public _003C_003Ec__DisplayClass2_0/Load signatures (kept). Unity Editor import/build remains CI PENDING; host Roslyn compile verified zero errors/zero markers for both files with zero other-file changes."
+}

@@ -1,0 +1,96 @@
+{
+  "task": "tam02",
+  "agent": "agent-54",
+  "role": "helper",
+  "branch": "agent-54/help-tam02",
+  "harness": {
+    "compiler": "C:/Program Files/dotnet/sdk/10.0.405/Roslyn/bincore/csc.dll via dotnet SDK 10.0.405 (dotnet --version 11.0.101)",
+    "compile_script": "C:/taming/compile_real.py",
+    "refs": 240,
+    "refs_note": "C:/taming/unityrefs/refs2 (240 DLLs incl Unity 6000.0.85f1, firstpass, netstandard, DOTween, __Generated) + real System.Runtime.CompilerServices.Unsafe.dll",
+    "flags": "-langversion:latest -unsafe+ -target:library -deterministic+ -optimize- (standard suppression list in compile_real.py)",
+    "il_tool": "ilspycmd 11.3.0.10298 (ICSharpCode.Decompiler 11.3.0.10298)",
+    "recovered_dll": "C:/taming/dll/Assembly-CSharp.dll 3,724,800 B sha256 2b28d3016b0c2fdfa91c6be8b4d6a93bd07c0222724f1fc929c0a7995c6c3f8d"
+  },
+  "baseline_tree": "C:/taming/tree_owner = owner agent-59 final pass5 tree (raw388 newpass7 + 228 overrides + 110 wip_partial, 388 Assembly-CSharp .cs)",
+  "compile_before": {
+    "rc": 1,
+    "sources": 388,
+    "refs": 240,
+    "errors": 13936,
+    "files_with_errors": 139,
+    "files_zero_error": 249,
+    "files_zero_error_zero_markers": 226
+  },
+  "compile_after": {
+    "rc": 1,
+    "sources": 388,
+    "refs": 240,
+    "errors": 13899,
+    "files_with_errors": 137,
+    "files_zero_error": 251,
+    "files_zero_error_zero_markers": 228
+  },
+  "delta": {
+    "errors": -37,
+    "files_with_errors": -2,
+    "files_zero_error": 2,
+    "files_zero_error_zero_markers": 2,
+    "changed_files": [
+      {
+        "file": "LockerMiniGame/ArinFaceScript.cs",
+        "before": 26,
+        "after": 0
+      },
+      {
+        "file": "Reception/Controllers/StrainResolver.cs",
+        "before": 11,
+        "after": 0
+      }
+    ],
+    "other_files_changed": []
+  },
+  "reproduce": [
+    "Copy tree_owner to work54; overlay repo/taming/overrides/Assets/Scripts/Assembly-CSharp/* into work54",
+    "python C:/taming/compile_real.py --src C:/taming/work54 --log C:/taming/work54.log --json C:/taming/work54.json",
+    "Read per_file_errors/per_file_markers for the two files (0 / 0) and confirm only these two files differ from C:/taming/tree_owner.json"
+  ],
+  "limitations": [
+    "Roslyn compile verification only; Unity Editor import/compile and runtime behavior are PENDING (no Unity editor/license on this RDP).",
+    "Original IL contains Cpp2IL artifacts; reconstructed semantics and hypotheses are disclosed per file in MANIFEST.agent-54.json."
+  ],
+  "files": [
+    {
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Controllers/StrainResolver.cs",
+      "bytes": 1274,
+      "sha256": "1b0c0e7dfd03c513da8aceb15c089bbd71ae837b5e7f1fd9f62be056aec23926",
+      "compile": {
+        "errors_before": 11,
+        "errors_after": 0,
+        "warnings_after": 0
+      },
+      "override_recovery_markers": {
+        "il_warn": 0,
+        "note_decompiler_issue": 0,
+        "method_not_found": 0,
+        "total": 0
+      }
+    },
+    {
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/LockerMiniGame/ArinFaceScript.cs",
+      "bytes": 5096,
+      "sha256": "51f47a3f1695b7338fc52bc34b01e5fae253d593e5af36bd4f4e69450b5b279b",
+      "compile": {
+        "errors_before": 26,
+        "errors_after": 0,
+        "warnings_after": 0
+      },
+      "override_recovery_markers": {
+        "il_warn": 0,
+        "note_decompiler_issue": 0,
+        "method_not_found": 0,
+        "total": 0
+      }
+    }
+  ]
+}
