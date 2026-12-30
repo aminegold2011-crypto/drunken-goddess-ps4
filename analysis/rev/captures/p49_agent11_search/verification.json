@@ -1,0 +1,24 @@
+{
+  "schema": "dgps4.p49_agent11_verify/1",
+  "verified_utc": "2026-12-30T13:36:30.172Z",
+  "bundle": "C:\\dgps4-a11\\repo\\analysis\\rev\\captures\\p49_agent11_search",
+  "ok": true,
+  "checks": 289,
+  "errors": [],
+  "curated_shots": 10,
+  "aux_shots": 3,
+  "distinct_golden_refs": 8,
+  "max_png_bytes": 763449,
+  "best_scores": {
+    "title_continue": 0.0639,
+    "continue_load": 0.018,
+    "explore_pause": 0.0043,
+    "explore_deception": 0.0056,
+    "explore_deception_back": 0.0289,
+    "explore_walk": 0.0121,
+    "search_talk": 0.0057,
+    "search_talk_bar": 0.006,
+    "search_bar_result": 0.0076,
+    "final_explore": 0.0664
+  }
+}

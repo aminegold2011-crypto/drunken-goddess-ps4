@@ -1,0 +1,977 @@
+{
+  "_driver_sha256": "f789074970979d8919fb4f6c795a7af2589bb8c24da717ee6ffcf3f6b8d8dfb9",
+  "_seeds": {
+    "GameData.sav": {
+      "sha256": "7dd9ed04d5e52ee05418696e34b30eaf6b0ef8d02f5b48d2319f3da3481e4853",
+      "size": 3983,
+      "source": "C:\\dgps4-a11\\work\\p49\\GameData_postround_a51.sav"
+    },
+    "SystemData.sav": {
+      "sha256": "7f28e2308ec9b68e2b4735bce0e1529629639698708b70d2e517e0a81c67bcb0",
+      "size": 1866,
+      "source": "C:\\dgps4-a11\\work\\p49\\SystemData_postround_a51.sav"
+    }
+  },
+  "created_utc": "2026-12-30T13:06:57.318Z",
+  "curated": [
+    "title_continue",
+    "continue_load",
+    "continue_load_settled",
+    "explore_pause",
+    "explore_deception",
+    "explore_deception_back",
+    "explore_pause_w_ignored",
+    "explore_resumed_after_esc",
+    "explore_walk",
+    "search_talk",
+    "search_talk_bar",
+    "search_bar_result",
+    "search_bar_result_b",
+    "final_explore"
+  ],
+  "golden_manifest_sha256": "83376820c78163e21629d0cc1ca2f01eb91c244b9dbf2211b32901c494e5841f",
+  "saves_final": {
+    "GameData.sav": {
+      "mtime_ns": 1798636484524747200,
+      "sha256": "e86414c1be7eefabf76fb9e344934560d26f93b58abfa7ca3e634edb0fbd9403",
+      "size": 4079
+    },
+    "SystemData.sav": {
+      "mtime_ns": 1798636017318236100,
+      "sha256": "7f28e2308ec9b68e2b4735bce0e1529629639698708b70d2e517e0a81c67bcb0",
+      "size": 1866
+    }
+  },
+  "schema": "dgps4.agent11.p49_search_state/1",
+  "stages": {
+    "_search_bar_observed": {
+      "frames": [
+        {
+          "click": [
+            479,
+            476
+          ],
+          "file": "shots/039_search_bar_c1.png",
+          "luma": 46.509,
+          "nearest": "157_search_talk_c4.png",
+          "score": 0.004,
+          "tag": "search_bar_c1",
+          "top5": [
+            [
+              "157_search_talk_c4.png",
+              0.004
+            ],
+            [
+              "082_drink_viewstatus.png",
+              0.562
+            ],
+            [
+              "142_continue_load3.png",
+              0.5748
+            ],
+            [
+              "149_explore_w3.png",
+              0.5773
+            ],
+            [
+              "006_video_05.png",
+              0.6298
+            ]
+          ],
+          "trace_seq": 39,
+          "wait_ms": 2200
+        },
+        {
+          "click": [
+            479,
+            380
+          ],
+          "file": "shots/040_search_bar_c2.png",
+          "luma": 62.725,
+          "nearest": "157_search_talk_c4.png",
+          "score": 0.5631,
+          "tag": "search_bar_c2",
+          "top5": [
+            [
+              "157_search_talk_c4.png",
+              0.5631
+            ],
+            [
+              "149_explore_w3.png",
+              0.6003
+            ],
+            [
+              "005_after_splash_wait2.png",
+              0.644
+            ],
+            [
+              "107_puke_wait1.png",
+              0.6623
+            ],
+            [
+              "142_continue_load3.png",
+              0.6629
+            ]
+          ],
+          "trace_seq": 40,
+          "wait_ms": 2000
+        },
+        {
+          "click": [
+            479,
+            380
+          ],
+          "file": "shots/059_search_bar_c2_dense_19.png",
+          "luma": 74.477,
+          "nearest": "162_search_bar_choose5.png",
+          "score": 0.2972,
+          "tag": "search_bar_c2_dense_19",
+          "top5": [
+            [
+              "162_search_bar_choose5.png",
+              0.2972
+            ],
+            [
+              "142_continue_load3.png",
+              0.7166
+            ],
+            [
+              "157_search_talk_c4.png",
+              0.7509
+            ],
+            [
+              "005_after_splash_wait2.png",
+              0.7526
+            ],
+            [
+              "149_explore_w3.png",
+              0.7606
+            ]
+          ],
+          "trace_seq": 59,
+          "wait_ms": 2000
+        },
+        {
+          "click": [
+            479,
+            380
+          ],
+          "file": "shots/060_search_bar_c2_dense_20.png",
+          "luma": 72.27,
+          "nearest": "162_search_bar_choose5.png",
+          "score": 0.0076,
+          "tag": "search_bar_c2_dense_20",
+          "top5": [
+            [
+              "162_search_bar_choose5.png",
+              0.0076
+            ],
+            [
+              "142_continue_load3.png",
+              0.7244
+            ],
+            [
+              "157_search_talk_c4.png",
+              0.747
+            ],
+            [
+              "005_after_splash_wait2.png",
+              0.7479
+            ],
+            [
+              "149_explore_w3.png",
+              0.7596
+            ]
+          ],
+          "trace_seq": 60,
+          "wait_ms": 2000
+        }
+      ]
+    },
+    "continue_load": {
+      "bytes": 710978,
+      "file": "shots/020_continue_wait_03.png",
+      "golden_ref": "142_continue_load3.png",
+      "height": 540,
+      "luma": 38.236,
+      "match": true,
+      "nearest": "142_continue_load3.png",
+      "nonblack_pct": 89.182,
+      "note": "Continue from the real post-round autosave -> loaded post-round frame",
+      "save_state_at_load": {
+        "GameData.sav": {
+          "mtime_ns": 1798636313137419900,
+          "sha256": "2e4b676b05b7a92ac101c99fe6a62dd5b7da73773a8d8aa1c7f07737269e3ac9",
+          "size": 3983
+        },
+        "SystemData.sav": {
+          "mtime_ns": 1798636017318236100,
+          "sha256": "7f28e2308ec9b68e2b4735bce0e1529629639698708b70d2e517e0a81c67bcb0",
+          "size": 1866
+        }
+      },
+      "score": 0.018,
+      "segment": "search",
+      "sha256": "cb655eb5fd928ae006734f1e66849a2836f8771fb1ff41c474b7f89bb178cf19",
+      "stage": "continue_load",
+      "state": "continue_post_round_loaded",
+      "tag": "continue_wait_03",
+      "threshold": 0.2,
+      "top5": [
+        [
+          "142_continue_load3.png",
+          0.018
+        ],
+        [
+          "005_after_splash_wait2.png",
+          0.5071
+        ],
+        [
+          "149_explore_w3.png",
+          0.5547
+        ],
+        [
+          "157_search_talk_c4.png",
+          0.5708
+        ],
+        [
+          "006_video_05.png",
+          0.6164
+        ]
+      ],
+      "trace_seq": 20,
+      "ts_utc": "2026-12-30T13:12:06.602Z",
+      "width": 960
+    },
+    "continue_load_settled": {
+      "bytes": 769771,
+      "file": "shots/021_continue_load_settled.png",
+      "golden_ref": "142_continue_load3.png",
+      "height": 540,
+      "luma": 38.344,
+      "match": null,
+      "nearest": "142_continue_load3.png",
+      "nonblack_pct": 88.999,
+      "note": "post-round load frame settled (live probe; nearest ref kept when <=0.25)",
+      "score": 0.0165,
+      "segment": "search",
+      "sha256": "31498b009e67fa7d1f822ca9243c7c85d5d0c46871598643eb5b87d81de0bdfd",
+      "stage": "continue_load_settled",
+      "state": "continue_post_round_loaded_settled",
+      "tag": "continue_load_settled",
+      "threshold": 0.25,
+      "top5": [
+        [
+          "142_continue_load3.png",
+          0.0165
+        ],
+        [
+          "005_after_splash_wait2.png",
+          0.5085
+        ],
+        [
+          "149_explore_w3.png",
+          0.5557
+        ],
+        [
+          "157_search_talk_c4.png",
+          0.5716
+        ],
+        [
+          "006_video_05.png",
+          0.6178
+        ]
+      ],
+      "trace_seq": 21,
+      "ts_utc": "2026-12-30T13:12:13.549Z",
+      "width": 960
+    },
+    "explore_deception": {
+      "bytes": 490672,
+      "file": "shots/025_deception_wait_01.png",
+      "golden_ref": "144_deception_click_b.png",
+      "height": 540,
+      "luma": 36.576,
+      "match": true,
+      "nearest": "144_deception_click_b.png",
+      "nonblack_pct": 94.349,
+      "note": "Drunken Deception collection card grid opened from the exploration pause menu (144_deception_click_b)",
+      "score": 0.0056,
+      "segment": "pause_settings",
+      "sha256": "697b9209e6f808df0240a29305d69c450a6fc7e22a9988a2b1e614af463ed9a3",
+      "stage": "explore_deception",
+      "state": "deception_cards",
+      "tag": "deception_wait_01",
+      "threshold": 0.06,
+      "top5": [
+        [
+          "144_deception_click_b.png",
+          0.0056
+        ],
+        [
+          "127_ingame_pause4.png",
+          0.2999
+        ],
+        [
+          "012_settings_language.png",
+          0.3203
+        ],
+        [
+          "129_ingame_settings2.png",
+          0.4069
+        ],
+        [
+          "010_settings_from_title.png",
+          0.4238
+        ]
+      ],
+      "trace_seq": 25,
+      "ts_utc": "2026-12-30T13:12:47.424Z",
+      "width": 960
+    },
+    "explore_deception_back": {
+      "bytes": 419512,
+      "file": "shots/027_explore_after_deception_back.png",
+      "golden_ref": "127_ingame_pause4.png",
+      "height": 540,
+      "luma": 40.454,
+      "match": true,
+      "nearest": "127_ingame_pause4.png",
+      "nonblack_pct": 85.786,
+      "note": "Back from Drunken Deception grid -> pause menu again (p02 golden frame 145)",
+      "score": 0.0289,
+      "segment": "pause_settings",
+      "sha256": "b7804b357fe6e1bd1d6f4ec36d460fb499f187417aa272f90f4c79d601d5558a",
+      "stage": "explore_deception_back",
+      "state": "back_to_pause",
+      "tag": "explore_after_deception_back",
+      "threshold": 0.12,
+      "top5": [
+        [
+          "127_ingame_pause4.png",
+          0.0289
+        ],
+        [
+          "012_settings_language.png",
+          0.2914
+        ],
+        [
+          "144_deception_click_b.png",
+          0.3152
+        ],
+        [
+          "129_ingame_settings2.png",
+          0.3899
+        ],
+        [
+          "010_settings_from_title.png",
+          0.4043
+        ]
+      ],
+      "trace_seq": 27,
+      "ts_utc": "2026-12-30T13:13:04.793Z",
+      "width": 960
+    },
+    "explore_pause": {
+      "bytes": 418533,
+      "file": "shots/024_pause_wait_02.png",
+      "golden_ref": "127_ingame_pause4.png",
+      "height": 540,
+      "luma": 40.307,
+      "match": true,
+      "nearest": "127_ingame_pause4.png",
+      "nonblack_pct": 85.787,
+      "note": "ESC -> in-game pause menu overlay after Continue (127_ingame_pause4)",
+      "score": 0.0043,
+      "segment": "pause_settings",
+      "sha256": "59b0fabf5286565e909390e88294bcb43898937887422454700ddc5a8dcd222b",
+      "stage": "explore_pause",
+      "state": "exploration_pause_menu",
+      "tag": "pause_wait_02",
+      "threshold": 0.12,
+      "top5": [
+        [
+          "127_ingame_pause4.png",
+          0.0043
+        ],
+        [
+          "012_settings_language.png",
+          0.281
+        ],
+        [
+          "144_deception_click_b.png",
+          0.3051
+        ],
+        [
+          "129_ingame_settings2.png",
+          0.3792
+        ],
+        [
+          "010_settings_from_title.png",
+          0.3938
+        ]
+      ],
+      "trace_seq": 24,
+      "ts_utc": "2026-12-30T13:12:37.237Z",
+      "width": 960
+    },
+    "explore_pause_w_ignored": {
+      "bytes": 418708,
+      "file": "shots/028_explore_pause_w_ignored.png",
+      "golden_ref": null,
+      "height": 540,
+      "luma": 40.111,
+      "match": null,
+      "nearest": "127_ingame_pause4.png",
+      "nonblack_pct": 85.785,
+      "note": "W hold 1500 ms in pause menu: player does not move (p02 golden frame 146)",
+      "score": 0.0369,
+      "segment": "pause_settings",
+      "sha256": "c4213dbffdd1ce36ecb76fd12e5d80b97e6cb5965c36958bcd7004ccff4c1e0f",
+      "stage": "explore_pause_w_ignored",
+      "state": "back_to_pause",
+      "tag": "explore_pause_w_ignored",
+      "threshold": null,
+      "top5": [
+        [
+          "127_ingame_pause4.png",
+          0.0369
+        ],
+        [
+          "012_settings_language.png",
+          0.2796
+        ],
+        [
+          "144_deception_click_b.png",
+          0.3024
+        ],
+        [
+          "129_ingame_settings2.png",
+          0.3811
+        ],
+        [
+          "010_settings_from_title.png",
+          0.3957
+        ]
+      ],
+      "trace_seq": 28,
+      "ts_utc": "2026-12-30T13:13:14.274Z",
+      "width": 960
+    },
+    "explore_resumed_after_esc": {
+      "bytes": 757929,
+      "file": "shots/029_explore_resumed_after_esc.png",
+      "golden_ref": null,
+      "height": 540,
+      "luma": 35.131,
+      "match": null,
+      "nearest": "142_continue_load3.png",
+      "nonblack_pct": 82.76,
+      "note": "ESC closes pause menu -> player back in the bar (p02 golden frame 147)",
+      "score": 0.0543,
+      "segment": "search",
+      "sha256": "e249237f3e3856111fe9677ae8092f55e659623728b1e092c32190a53c0d9dbe",
+      "stage": "explore_resumed_after_esc",
+      "state": "resumed_exploration",
+      "tag": "explore_resumed_after_esc",
+      "threshold": null,
+      "top5": [
+        [
+          "142_continue_load3.png",
+          0.0543
+        ],
+        [
+          "005_after_splash_wait2.png",
+          0.4885
+        ],
+        [
+          "149_explore_w3.png",
+          0.5244
+        ],
+        [
+          "157_search_talk_c4.png",
+          0.5518
+        ],
+        [
+          "144_deception_click_b.png",
+          0.6327
+        ]
+      ],
+      "trace_seq": 29,
+      "ts_utc": "2026-12-30T13:13:24.452Z",
+      "width": 960
+    },
+    "explore_walk": {
+      "bytes": 756666,
+      "file": "shots/030_explore_w2.png",
+      "golden_ref": "149_explore_w3.png",
+      "height": 540,
+      "luma": 44.572,
+      "match": true,
+      "nearest": "149_explore_w3.png",
+      "nonblack_pct": 87.055,
+      "note": "Exploration walk (W holds, p02 golden 147->148->149) to the Fam Soule [E] Talk spot (149_explore_w3)",
+      "score": 0.0121,
+      "segment": "search",
+      "sha256": "fffcefb1dcac521850345090122de229242d2620406fc966834ddfb3959f84f3",
+      "stage": "explore_walk",
+      "state": "explore_walk_149",
+      "tag": "explore_w2",
+      "threshold": 0.15,
+      "top5": [
+        [
+          "149_explore_w3.png",
+          0.0121
+        ],
+        [
+          "005_after_splash_wait2.png",
+          0.5231
+        ],
+        [
+          "142_continue_load3.png",
+          0.5577
+        ],
+        [
+          "157_search_talk_c4.png",
+          0.5772
+        ],
+        [
+          "006_video_05.png",
+          0.6481
+        ]
+      ],
+      "trace_seq": 30,
+      "ts_utc": "2026-12-30T13:13:35.006Z",
+      "walk_step": "explore_w2",
+      "width": 960
+    },
+    "final_explore": {
+      "advance_clicks": 4,
+      "bytes": 763449,
+      "file": "shots/142_final_explore_wait_05.png",
+      "golden_ref": "142_continue_load3.png",
+      "height": 540,
+      "luma": 35.126,
+      "match": true,
+      "nearest": "142_continue_load3.png",
+      "nonblack_pct": 82.765,
+      "note": "Exploration resumed after the search bar choose sequence and post-drink dialogue (4 advance clicks; nearest 142_continue_load3.png)",
+      "save_state_end": {
+        "GameData.sav": {
+          "mtime_ns": 1798636484524747200,
+          "sha256": "e86414c1be7eefabf76fb9e344934560d26f93b58abfa7ca3e634edb0fbd9403",
+          "size": 4079
+        },
+        "SystemData.sav": {
+          "mtime_ns": 1798636017318236100,
+          "sha256": "7f28e2308ec9b68e2b4735bce0e1529629639698708b70d2e517e0a81c67bcb0",
+          "size": 1866
+        }
+      },
+      "score": 0.0664,
+      "segment": "search",
+      "sha256": "899a3e6537a7eabd686a986222a492e2279d892dc89caa05bbbbad7468b82bb0",
+      "stage": "final_explore",
+      "state": "final_explore",
+      "tag": "final_explore_wait_05",
+      "threshold": 0.18,
+      "top5": [
+        [
+          "142_continue_load3.png",
+          0.0664
+        ],
+        [
+          "005_after_splash_wait2.png",
+          0.4878
+        ],
+        [
+          "149_explore_w3.png",
+          0.5232
+        ],
+        [
+          "157_search_talk_c4.png",
+          0.5513
+        ],
+        [
+          "144_deception_click_b.png",
+          0.6331
+        ]
+      ],
+      "trace_seq": 142,
+      "ts_utc": "2026-12-30T13:22:39.083Z",
+      "width": 960
+    },
+    "search_bar_result": {
+      "bytes": 696832,
+      "file": "shots/060_search_bar_c2_dense_20.png",
+      "golden_ref": "162_search_bar_choose5.png",
+      "height": 540,
+      "luma": 72.27,
+      "match": true,
+      "nearest": "162_search_bar_choose5.png",
+      "nonblack_pct": 91.505,
+      "note": "Search mode bar drink result: \"That's the stuff!\" + scoreboard FEMME 0 vs YOU 0 with crossed-out drink icon (162_search_bar_choose5)",
+      "observed_frames": [
+        {
+          "click": [
+            479,
+            476
+          ],
+          "file": "shots/039_search_bar_c1.png",
+          "luma": 46.509,
+          "nearest": "157_search_talk_c4.png",
+          "score": 0.004,
+          "tag": "search_bar_c1",
+          "top5": [
+            [
+              "157_search_talk_c4.png",
+              0.004
+            ],
+            [
+              "082_drink_viewstatus.png",
+              0.562
+            ],
+            [
+              "142_continue_load3.png",
+              0.5748
+            ],
+            [
+              "149_explore_w3.png",
+              0.5773
+            ],
+            [
+              "006_video_05.png",
+              0.6298
+            ]
+          ],
+          "trace_seq": 39,
+          "wait_ms": 2200
+        },
+        {
+          "click": [
+            479,
+            380
+          ],
+          "file": "shots/040_search_bar_c2.png",
+          "luma": 62.725,
+          "nearest": "157_search_talk_c4.png",
+          "score": 0.5631,
+          "tag": "search_bar_c2",
+          "top5": [
+            [
+              "157_search_talk_c4.png",
+              0.5631
+            ],
+            [
+              "149_explore_w3.png",
+              0.6003
+            ],
+            [
+              "005_after_splash_wait2.png",
+              0.644
+            ],
+            [
+              "107_puke_wait1.png",
+              0.6623
+            ],
+            [
+              "142_continue_load3.png",
+              0.6629
+            ]
+          ],
+          "trace_seq": 40,
+          "wait_ms": 2000
+        },
+        {
+          "click": [
+            479,
+            380
+          ],
+          "file": "shots/059_search_bar_c2_dense_19.png",
+          "luma": 74.477,
+          "nearest": "162_search_bar_choose5.png",
+          "score": 0.2972,
+          "tag": "search_bar_c2_dense_19",
+          "top5": [
+            [
+              "162_search_bar_choose5.png",
+              0.2972
+            ],
+            [
+              "142_continue_load3.png",
+              0.7166
+            ],
+            [
+              "157_search_talk_c4.png",
+              0.7509
+            ],
+            [
+              "005_after_splash_wait2.png",
+              0.7526
+            ],
+            [
+              "149_explore_w3.png",
+              0.7606
+            ]
+          ],
+          "trace_seq": 59,
+          "wait_ms": 2000
+        },
+        {
+          "click": [
+            479,
+            380
+          ],
+          "file": "shots/060_search_bar_c2_dense_20.png",
+          "luma": 72.27,
+          "nearest": "162_search_bar_choose5.png",
+          "score": 0.0076,
+          "tag": "search_bar_c2_dense_20",
+          "top5": [
+            [
+              "162_search_bar_choose5.png",
+              0.0076
+            ],
+            [
+              "142_continue_load3.png",
+              0.7244
+            ],
+            [
+              "157_search_talk_c4.png",
+              0.747
+            ],
+            [
+              "005_after_splash_wait2.png",
+              0.7479
+            ],
+            [
+              "149_explore_w3.png",
+              0.7596
+            ]
+          ],
+          "trace_seq": 60,
+          "wait_ms": 2000
+        }
+      ],
+      "score": 0.0076,
+      "segment": "search",
+      "sha256": "15df6f91ad465044dcf86963452917a68a5927e350576d175bb882d1866ae71b",
+      "stage": "search_bar_result",
+      "state": "search_bar_drink_result_162",
+      "tag": "search_bar_c2_dense_20",
+      "threshold": 0.15,
+      "top5": [
+        [
+          "162_search_bar_choose5.png",
+          0.0076
+        ],
+        [
+          "142_continue_load3.png",
+          0.7244
+        ],
+        [
+          "157_search_talk_c4.png",
+          0.747
+        ],
+        [
+          "005_after_splash_wait2.png",
+          0.7479
+        ],
+        [
+          "149_explore_w3.png",
+          0.7596
+        ]
+      ],
+      "trace_seq": 60,
+      "ts_utc": "2026-12-30T13:21:35.711Z",
+      "width": 960
+    },
+    "search_bar_result_b": {
+      "bytes": 736279,
+      "file": "shots/137_search_bar_result_b.png",
+      "golden_ref": "152_search_talk_d1.png",
+      "height": 540,
+      "luma": 72.189,
+      "match": null,
+      "nearest": "152_search_talk_d1.png",
+      "nonblack_pct": 91.72,
+      "note": "bar drink result frame settled",
+      "score": 0.0106,
+      "segment": "search",
+      "sha256": "b7c77f0847e31c82ed93ed75f95b51b6eafe86956e54d14240f855d3fb8b9fb0",
+      "stage": "search_bar_result_b",
+      "state": "search_bar_drink_result_162_settled",
+      "tag": "search_bar_result_b",
+      "threshold": 0.15,
+      "top5": [
+        [
+          "152_search_talk_d1.png",
+          0.0106
+        ],
+        [
+          "005_after_splash_wait2.png",
+          0.6457
+        ],
+        [
+          "142_continue_load3.png",
+          0.6797
+        ],
+        [
+          "149_explore_w3.png",
+          0.6948
+        ],
+        [
+          "157_search_talk_c4.png",
+          0.7138
+        ]
+      ],
+      "trace_seq": 137,
+      "ts_utc": "2026-12-30T13:21:46.139Z",
+      "width": 960
+    },
+    "search_talk": {
+      "bytes": 739604,
+      "file": "shots/033_search_talk_wait_01.png",
+      "golden_ref": "152_search_talk_d1.png",
+      "height": 540,
+      "luma": 71.872,
+      "match": true,
+      "nearest": "152_search_talk_d1.png",
+      "nonblack_pct": 91.698,
+      "note": "Search branch: E at the exploration [E] Talk spot -> Fam Soule search talk dialogue (152_search_talk_d1)",
+      "score": 0.0057,
+      "segment": "search",
+      "sha256": "61ff8e5910e0342469b1ea9e7ee2ef3c3b23c6008229d5dc0099d3f9eaa791a7",
+      "stage": "search_talk",
+      "state": "search_talk_dialogue",
+      "tag": "search_talk_wait_01",
+      "threshold": 0.15,
+      "top5": [
+        [
+          "152_search_talk_d1.png",
+          0.0057
+        ],
+        [
+          "005_after_splash_wait2.png",
+          0.6431
+        ],
+        [
+          "142_continue_load3.png",
+          0.677
+        ],
+        [
+          "149_explore_w3.png",
+          0.6922
+        ],
+        [
+          "157_search_talk_c4.png",
+          0.7126
+        ]
+      ],
+      "trace_seq": 33,
+      "ts_utc": "2026-12-30T13:14:04.695Z",
+      "width": 960
+    },
+    "search_talk_bar": {
+      "bytes": 698351,
+      "file": "shots/038_search_talk_adv_4.png",
+      "golden_ref": "157_search_talk_c4.png",
+      "height": 540,
+      "luma": 46.528,
+      "match": true,
+      "nearest": "157_search_talk_c4.png",
+      "nonblack_pct": 89.963,
+      "note": "Search mode bar drink (One Drink, One Chat): Fam holds a glass, second glass on bar marked ?, Choose button, FEMME 0/6 vs YOU 0/15 (157_search_talk_c4)",
+      "score": 0.006,
+      "segment": "search",
+      "sha256": "c42b03dcf465c0ca6377da59022e3d1ca66c67d542d9763b3663f2d18c25868a",
+      "stage": "search_talk_bar",
+      "state": "search_bar_choose_157",
+      "tag": "search_talk_adv_4",
+      "threshold": 0.1,
+      "top5": [
+        [
+          "157_search_talk_c4.png",
+          0.006
+        ],
+        [
+          "082_drink_viewstatus.png",
+          0.5622
+        ],
+        [
+          "142_continue_load3.png",
+          0.5751
+        ],
+        [
+          "149_explore_w3.png",
+          0.5768
+        ],
+        [
+          "006_video_05.png",
+          0.6295
+        ]
+      ],
+      "trace_seq": 38,
+      "ts_utc": "2026-12-30T13:15:02.087Z",
+      "width": 960
+    },
+    "title_continue": {
+      "boot_wait_s": 279.4,
+      "bytes": 554148,
+      "file": "shots/017_title_wait_17.png",
+      "golden_ref": "139_title_after_save_b.png",
+      "health_notice_dismissals": 1,
+      "height": 540,
+      "luma": 39.919,
+      "match": true,
+      "nearest": "139_title_after_save_b.png",
+      "nonblack_pct": 94.358,
+      "note": "Title screen after seeding the real post-round SystemData.sav/GameData.sav: Continue enabled (139_title_after_save_b)",
+      "score": 0.0639,
+      "seed_state": {
+        "GameData.sav": {
+          "mtime_ns": 1798636017318236100,
+          "sha256": "7dd9ed04d5e52ee05418696e34b30eaf6b0ef8d02f5b48d2319f3da3481e4853",
+          "size": 3983
+        },
+        "SystemData.sav": {
+          "mtime_ns": 1798636017318236100,
+          "sha256": "7f28e2308ec9b68e2b4735bce0e1529629639698708b70d2e517e0a81c67bcb0",
+          "size": 1866
+        }
+      },
+      "segment": "boot_title",
+      "sha256": "d1bedd95ed00c1bbe5eb3e944922eec16ede012f1d6f239a81bcf9e3c4ac02ca",
+      "stage": "title_continue",
+      "state": "title_main_menu_continue_enabled",
+      "tag": "title_wait_17",
+      "threshold": 0.15,
+      "top5": [
+        [
+          "139_title_after_save_b.png",
+          0.0639
+        ],
+        [
+          "006_video_05.png",
+          0.0773
+        ],
+        [
+          "144_deception_click_b.png",
+          0.4626
+        ],
+        [
+          "127_ingame_pause4.png",
+          0.4801
+        ],
+        [
+          "012_settings_language.png",
+          0.4833
+        ]
+      ],
+      "trace_seq": 17,
+      "ts_utc": "2026-12-30T13:11:42.383Z",
+      "width": 960
+    }
+  },
+  "updated_utc": "2026-12-30T13:22:39.122Z"
+}

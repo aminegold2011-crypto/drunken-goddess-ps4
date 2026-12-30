@@ -1,0 +1,813 @@
+{
+  "schema": "dgps4.p49_agent11_manifest/1",
+  "generated_utc": "2026-12-30T13:23:19.146Z",
+  "task": "p49",
+  "agent": "agent-11",
+  "role": "helper",
+  "slice": "search_branch",
+  "exe": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+  "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "game_args": "-windowed -ResX=960 -ResY=540 -d3d11 -AllowSoftwareRendering -nosplash",
+  "resultion": [
+    960,
+    540
+  ],
+  "golden_manifest_sha256": "83376820c78163e21629d0cc1ca2f01eb91c244b9dbf2211b32901c494e5841f",
+  "refs_table": {
+    "file": "refs_p02_sig4.json",
+    "ref_count": 32,
+    "sha256": "0eeebafc54efd0f64b356d43b1ca9d8c58d52c635b7481852eb7d1f5ea5342c8"
+  },
+  "seeds": {
+    "GameData.sav": {
+      "source": "C:\\dgps4-a11\\work\\p49\\GameData_postround_a51.sav",
+      "size": 3983,
+      "sha256": "7dd9ed04d5e52ee05418696e34b30eaf6b0ef8d02f5b48d2319f3da3481e4853"
+    },
+    "SystemData.sav": {
+      "source": "C:\\dgps4-a11\\work\\p49\\SystemData_postround_a51.sav",
+      "size": 1866,
+      "sha256": "7f28e2308ec9b68e2b4735bce0e1529629639698708b70d2e517e0a81c67bcb0"
+    }
+  },
+  "seed_provenance": {
+    "GameData.sav": {
+      "bytes": 3983,
+      "sha256": "7dd9ed04d5e52ee05418696e34b30eaf6b0ef8d02f5b48d2319f3da3481e4853",
+      "note": "real in-game autosave written by the original exe after Level 1 Round 1 result (post-round exploration)"
+    },
+    "SystemData.sav": {
+      "bytes": 1866,
+      "sha256": "7f28e2308ec9b68e2b4735bce0e1529629639698708b70d2e517e0a81c67bcb0",
+      "note": "real in-game system save (language/legal state) from the same original-exe run"
+    }
+  },
+  "trace": {
+    "file": "trace.jsonl",
+    "sha256": "d8a59321119ca4b4105805d5f67402d3afc60afa8e2c8bedb9c3099b4346effe",
+    "bytes": 249043,
+    "records": 731,
+    "screenshot_records": 142,
+    "input_records": 32
+  },
+  "driver": {
+    "file": "tools/rev/capture/p49_agent11_search.py",
+    "sha256": "f789074970979d8919fb4f6c795a7af2589bb8c24da717ee6ffcf3f6b8d8dfb9"
+  },
+  "curated_stage_count": 10,
+  "curated_stages": [
+    "title_continue",
+    "continue_load",
+    "explore_pause",
+    "explore_deception",
+    "explore_deception_back",
+    "explore_walk",
+    "search_talk",
+    "search_talk_bar",
+    "search_bar_result",
+    "final_explore"
+  ],
+  "shots": [
+    {
+      "stage": "title_continue",
+      "segment": "boot_title",
+      "state": "title_main_menu_continue_enabled",
+      "note": "Title screen after seeding the real post-round SystemData.sav/GameData.sav: Continue enabled (139_title_after_save_b)",
+      "golden_ref": "139_title_after_save_b.png",
+      "threshold": 0.15,
+      "nearest": "139_title_after_save_b.png",
+      "score": 0.0639,
+      "shot_seq": 17,
+      "trace_seq": 80,
+      "file": "shots/017_title_wait_17.png",
+      "b64": "shots/017_title_wait_17.png.b64",
+      "sha256": "d1bedd95ed00c1bbe5eb3e944922eec16ede012f1d6f239a81bcf9e3c4ac02ca",
+      "png_bytes": 554148,
+      "width": 960,
+      "height": 540,
+      "luma": 39.919,
+      "nonblack_pct": 94.358,
+      "top5": [
+        [
+          "139_title_after_save_b.png",
+          0.0639
+        ],
+        [
+          "006_video_05.png",
+          0.0773
+        ],
+        [
+          "144_deception_click_b.png",
+          0.4626
+        ],
+        [
+          "127_ingame_pause4.png",
+          0.4801
+        ],
+        [
+          "012_settings_language.png",
+          0.4833
+        ]
+      ]
+    },
+    {
+      "stage": "continue_load",
+      "segment": "search",
+      "state": "continue_post_round_loaded",
+      "note": "Continue from the real post-round autosave -> loaded post-round frame",
+      "golden_ref": "142_continue_load3.png",
+      "threshold": 0.2,
+      "nearest": "142_continue_load3.png",
+      "score": 0.018,
+      "shot_seq": 20,
+      "trace_seq": 104,
+      "file": "shots/020_continue_wait_03.png",
+      "b64": "shots/020_continue_wait_03.png.b64",
+      "sha256": "cb655eb5fd928ae006734f1e66849a2836f8771fb1ff41c474b7f89bb178cf19",
+      "png_bytes": 710978,
+      "width": 960,
+      "height": 540,
+      "luma": 38.236,
+      "nonblack_pct": 89.182,
+      "top5": [
+        [
+          "142_continue_load3.png",
+          0.018
+        ],
+        [
+          "005_after_splash_wait2.png",
+          0.5071
+        ],
+        [
+          "149_explore_w3.png",
+          0.5547
+        ],
+        [
+          "157_search_talk_c4.png",
+          0.5708
+        ],
+        [
+          "006_video_05.png",
+          0.6164
+        ]
+      ]
+    },
+    {
+      "stage": "explore_pause",
+      "segment": "pause_settings",
+      "state": "exploration_pause_menu",
+      "note": "ESC -> in-game pause menu overlay after Continue (127_ingame_pause4)",
+      "golden_ref": "127_ingame_pause4.png",
+      "threshold": 0.12,
+      "nearest": "127_ingame_pause4.png",
+      "score": 0.0043,
+      "shot_seq": 24,
+      "trace_seq": 128,
+      "file": "shots/024_pause_wait_02.png",
+      "b64": "shots/024_pause_wait_02.png.b64",
+      "sha256": "59b0fabf5286565e909390e88294bcb43898937887422454700ddc5a8dcd222b",
+      "png_bytes": 418533,
+      "width": 960,
+      "height": 540,
+      "luma": 40.307,
+      "nonblack_pct": 85.787,
+      "top5": [
+        [
+          "127_ingame_pause4.png",
+          0.0043
+        ],
+        [
+          "012_settings_language.png",
+          0.281
+        ],
+        [
+          "144_deception_click_b.png",
+          0.3051
+        ],
+        [
+          "129_ingame_settings2.png",
+          0.3792
+        ],
+        [
+          "010_settings_from_title.png",
+          0.3938
+        ]
+      ]
+    },
+    {
+      "stage": "explore_deception",
+      "segment": "pause_settings",
+      "state": "deception_cards",
+      "note": "Drunken Deception collection card grid opened from the exploration pause menu (144_deception_click_b)",
+      "golden_ref": "144_deception_click_b.png",
+      "threshold": 0.06,
+      "nearest": "144_deception_click_b.png",
+      "score": 0.0056,
+      "shot_seq": 25,
+      "trace_seq": 140,
+      "file": "shots/025_deception_wait_01.png",
+      "b64": "shots/025_deception_wait_01.png.b64",
+      "sha256": "697b9209e6f808df0240a29305d69c450a6fc7e22a9988a2b1e614af463ed9a3",
+      "png_bytes": 490672,
+      "width": 960,
+      "height": 540,
+      "luma": 36.576,
+      "nonblack_pct": 94.349,
+      "top5": [
+        [
+          "144_deception_click_b.png",
+          0.0056
+        ],
+        [
+          "127_ingame_pause4.png",
+          0.2999
+        ],
+        [
+          "012_settings_language.png",
+          0.3203
+        ],
+        [
+          "129_ingame_settings2.png",
+          0.4069
+        ],
+        [
+          "010_settings_from_title.png",
+          0.4238
+        ]
+      ]
+    },
+    {
+      "stage": "explore_deception_back",
+      "segment": "pause_settings",
+      "state": "back_to_pause",
+      "note": "Back from Drunken Deception grid -> pause menu again (p02 golden frame 145)",
+      "golden_ref": "127_ingame_pause4.png",
+      "threshold": 0.12,
+      "nearest": "127_ingame_pause4.png",
+      "score": 0.0289,
+      "shot_seq": 27,
+      "trace_seq": 156,
+      "file": "shots/027_explore_after_deception_back.png",
+      "b64": "shots/027_explore_after_deception_back.png.b64",
+      "sha256": "b7804b357fe6e1bd1d6f4ec36d460fb499f187417aa272f90f4c79d601d5558a",
+      "png_bytes": 419512,
+      "width": 960,
+      "height": 540,
+      "luma": 40.454,
+      "nonblack_pct": 85.786,
+      "top5": [
+        [
+          "127_ingame_pause4.png",
+          0.0289
+        ],
+        [
+          "012_settings_language.png",
+          0.2914
+        ],
+        [
+          "144_deception_click_b.png",
+          0.3152
+        ],
+        [
+          "129_ingame_settings2.png",
+          0.3899
+        ],
+        [
+          "010_settings_from_title.png",
+          0.4043
+        ]
+      ]
+    },
+    {
+      "stage": "explore_walk",
+      "segment": "search",
+      "state": "explore_walk_149",
+      "note": "Exploration walk (W holds, p02 golden 147->148->149) to the Fam Soule [E] Talk spot (149_explore_w3)",
+      "golden_ref": "149_explore_w3.png",
+      "threshold": 0.15,
+      "nearest": "149_explore_w3.png",
+      "score": 0.0121,
+      "shot_seq": 30,
+      "trace_seq": 180,
+      "file": "shots/030_explore_w2.png",
+      "b64": "shots/030_explore_w2.png.b64",
+      "sha256": "fffcefb1dcac521850345090122de229242d2620406fc966834ddfb3959f84f3",
+      "png_bytes": 756666,
+      "width": 960,
+      "height": 540,
+      "luma": 44.572,
+      "nonblack_pct": 87.055,
+      "top5": [
+        [
+          "149_explore_w3.png",
+          0.0121
+        ],
+        [
+          "005_after_splash_wait2.png",
+          0.5231
+        ],
+        [
+          "142_continue_load3.png",
+          0.5577
+        ],
+        [
+          "157_search_talk_c4.png",
+          0.5772
+        ],
+        [
+          "006_video_05.png",
+          0.6481
+        ]
+      ]
+    },
+    {
+      "stage": "search_talk",
+      "segment": "search",
+      "state": "search_talk_dialogue",
+      "note": "Search branch: E at the exploration [E] Talk spot -> Fam Soule search talk dialogue (152_search_talk_d1)",
+      "golden_ref": "152_search_talk_d1.png",
+      "threshold": 0.15,
+      "nearest": "152_search_talk_d1.png",
+      "score": 0.0057,
+      "shot_seq": 33,
+      "trace_seq": 200,
+      "file": "shots/033_search_talk_wait_01.png",
+      "b64": "shots/033_search_talk_wait_01.png.b64",
+      "sha256": "61ff8e5910e0342469b1ea9e7ee2ef3c3b23c6008229d5dc0099d3f9eaa791a7",
+      "png_bytes": 739604,
+      "width": 960,
+      "height": 540,
+      "luma": 71.872,
+      "nonblack_pct": 91.698,
+      "top5": [
+        [
+          "152_search_talk_d1.png",
+          0.0057
+        ],
+        [
+          "005_after_splash_wait2.png",
+          0.6431
+        ],
+        [
+          "142_continue_load3.png",
+          0.677
+        ],
+        [
+          "149_explore_w3.png",
+          0.6922
+        ],
+        [
+          "157_search_talk_c4.png",
+          0.7126
+        ]
+      ]
+    },
+    {
+      "stage": "search_talk_bar",
+      "segment": "search",
+      "state": "search_bar_choose_157",
+      "note": "Search mode bar drink (One Drink, One Chat): Fam holds a glass, second glass on bar marked ?, Choose button, FEMME 0/6 vs YOU 0/15 (157_search_talk_c4)",
+      "golden_ref": "157_search_talk_c4.png",
+      "threshold": 0.1,
+      "nearest": "157_search_talk_c4.png",
+      "score": 0.006,
+      "shot_seq": 38,
+      "trace_seq": 256,
+      "file": "shots/038_search_talk_adv_4.png",
+      "b64": "shots/038_search_talk_adv_4.png.b64",
+      "sha256": "c42b03dcf465c0ca6377da59022e3d1ca66c67d542d9763b3663f2d18c25868a",
+      "png_bytes": 698351,
+      "width": 960,
+      "height": 540,
+      "luma": 46.528,
+      "nonblack_pct": 89.963,
+      "top5": [
+        [
+          "157_search_talk_c4.png",
+          0.006
+        ],
+        [
+          "082_drink_viewstatus.png",
+          0.5622
+        ],
+        [
+          "142_continue_load3.png",
+          0.5751
+        ],
+        [
+          "149_explore_w3.png",
+          0.5768
+        ],
+        [
+          "006_video_05.png",
+          0.6295
+        ]
+      ]
+    },
+    {
+      "stage": "search_bar_result",
+      "segment": "search",
+      "state": "search_bar_drink_result_162",
+      "note": "Search mode bar drink result: \"That's the stuff!\" + scoreboard FEMME 0 vs YOU 0 with crossed-out drink icon (162_search_bar_choose5)",
+      "golden_ref": "162_search_bar_choose5.png",
+      "threshold": 0.15,
+      "nearest": "162_search_bar_choose5.png",
+      "score": 0.0076,
+      "shot_seq": 60,
+      "trace_seq": 364,
+      "file": "shots/060_search_bar_c2_dense_20.png",
+      "b64": "shots/060_search_bar_c2_dense_20.png.b64",
+      "sha256": "15df6f91ad465044dcf86963452917a68a5927e350576d175bb882d1866ae71b",
+      "png_bytes": 696832,
+      "width": 960,
+      "height": 540,
+      "luma": 72.27,
+      "nonblack_pct": 91.505,
+      "top5": [
+        [
+          "162_search_bar_choose5.png",
+          0.0076
+        ],
+        [
+          "142_continue_load3.png",
+          0.7244
+        ],
+        [
+          "157_search_talk_c4.png",
+          0.747
+        ],
+        [
+          "005_after_splash_wait2.png",
+          0.7479
+        ],
+        [
+          "149_explore_w3.png",
+          0.7596
+        ]
+      ]
+    },
+    {
+      "stage": "final_explore",
+      "segment": "search",
+      "state": "final_explore",
+      "note": "Exploration resumed after the search bar choose sequence and post-drink dialogue (4 advance clicks; nearest 142_continue_load3.png)",
+      "golden_ref": "142_continue_load3.png",
+      "threshold": 0.18,
+      "nearest": "142_continue_load3.png",
+      "score": 0.0664,
+      "shot_seq": 142,
+      "trace_seq": 728,
+      "file": "shots/142_final_explore_wait_05.png",
+      "b64": "shots/142_final_explore_wait_05.png.b64",
+      "sha256": "899a3e6537a7eabd686a986222a492e2279d892dc89caa05bbbbad7468b82bb0",
+      "png_bytes": 763449,
+      "width": 960,
+      "height": 540,
+      "luma": 35.126,
+      "nonblack_pct": 82.765,
+      "top5": [
+        [
+          "142_continue_load3.png",
+          0.0664
+        ],
+        [
+          "005_after_splash_wait2.png",
+          0.4878
+        ],
+        [
+          "149_explore_w3.png",
+          0.5232
+        ],
+        [
+          "157_search_talk_c4.png",
+          0.5513
+        ],
+        [
+          "144_deception_click_b.png",
+          0.6331
+        ]
+      ]
+    }
+  ],
+  "aux_shot_count": 3,
+  "aux_shots": [
+    {
+      "role": "drink_cutin",
+      "note": "bar drink cut-in after Choose (\"To you and me,\" hand + glass)",
+      "state": "search_bar_observed",
+      "nearest": "157_search_talk_c4.png",
+      "score": 0.5631,
+      "shot_seq": 40,
+      "trace_seq": 284,
+      "file": "shots/040_search_bar_c2.png",
+      "tag": "search_bar_c2",
+      "b64": "shots/040_search_bar_c2.png.b64",
+      "sha256": "743b381309767cb5e3d5c33910f43d7f703d8c10300a8e246e8be2c5a16ef40e",
+      "png_bytes": 705249,
+      "width": 960,
+      "height": 540,
+      "luma": 62.725,
+      "nonblack_pct": 87.558
+    },
+    {
+      "role": "result_transition",
+      "note": "transition frame on the way to the bar drink result 162",
+      "state": "search_bar_observed",
+      "nearest": "162_search_bar_choose5.png",
+      "score": 0.2972,
+      "shot_seq": 59,
+      "trace_seq": 360,
+      "file": "shots/059_search_bar_c2_dense_19.png",
+      "tag": "search_bar_c2_dense_19",
+      "b64": "shots/059_search_bar_c2_dense_19.png.b64",
+      "sha256": "631852a06a1c000bb5fca80b6dbba8fd90a492bcdff9c7a20cbc655c8f15c996",
+      "png_bytes": 708386,
+      "width": 960,
+      "height": 540,
+      "luma": 74.477,
+      "nonblack_pct": 91.752
+    },
+    {
+      "role": "post_drink_dialogue",
+      "note": "post-drink close-up dialogue after the bar drink result",
+      "state": "search_bar_observed",
+      "nearest": "152_search_talk_d1.png",
+      "score": 0.0106,
+      "shot_seq": 137,
+      "trace_seq": 672,
+      "file": "shots/137_search_bar_result_b.png",
+      "tag": "search_bar_result_b",
+      "b64": "shots/137_search_bar_result_b.png.b64",
+      "sha256": "b7c77f0847e31c82ed93ed75f95b51b6eafe86956e54d14240f855d3fb8b9fb0",
+      "png_bytes": 736279,
+      "width": 960,
+      "height": 540,
+      "luma": 72.189,
+      "nonblack_pct": 91.72
+    }
+  ],
+  "all_stage_states": {
+    "title_continue": {
+      "match": true,
+      "nearest": "139_title_after_save_b.png",
+      "score": 0.0639,
+      "golden_ref": "139_title_after_save_b.png",
+      "trace_seq": 17,
+      "note": "Title screen after seeding the real post-round SystemData.sav/GameData.sav: Continue enabled (139_title_after_save_b)"
+    },
+    "continue_load": {
+      "match": true,
+      "nearest": "142_continue_load3.png",
+      "score": 0.018,
+      "golden_ref": "142_continue_load3.png",
+      "trace_seq": 20,
+      "note": "Continue from the real post-round autosave -> loaded post-round frame"
+    },
+    "continue_load_settled": {
+      "match": null,
+      "nearest": "142_continue_load3.png",
+      "score": 0.0165,
+      "golden_ref": "142_continue_load3.png",
+      "trace_seq": 21,
+      "note": "post-round load frame settled (live probe; nearest ref kept when <=0.25)"
+    },
+    "explore_pause": {
+      "match": true,
+      "nearest": "127_ingame_pause4.png",
+      "score": 0.0043,
+      "golden_ref": "127_ingame_pause4.png",
+      "trace_seq": 24,
+      "note": "ESC -> in-game pause menu overlay after Continue (127_ingame_pause4)"
+    },
+    "explore_deception": {
+      "match": true,
+      "nearest": "144_deception_click_b.png",
+      "score": 0.0056,
+      "golden_ref": "144_deception_click_b.png",
+      "trace_seq": 25,
+      "note": "Drunken Deception collection card grid opened from the exploration pause menu (144_deception_click_b)"
+    },
+    "explore_deception_back": {
+      "match": true,
+      "nearest": "127_ingame_pause4.png",
+      "score": 0.0289,
+      "golden_ref": "127_ingame_pause4.png",
+      "trace_seq": 27,
+      "note": "Back from Drunken Deception grid -> pause menu again (p02 golden frame 145)"
+    },
+    "explore_pause_w_ignored": {
+      "match": null,
+      "nearest": "127_ingame_pause4.png",
+      "score": 0.0369,
+      "golden_ref": null,
+      "trace_seq": 28,
+      "note": "W hold 1500 ms in pause menu: player does not move (p02 golden frame 146)"
+    },
+    "explore_resumed_after_esc": {
+      "match": null,
+      "nearest": "142_continue_load3.png",
+      "score": 0.0543,
+      "golden_ref": null,
+      "trace_seq": 29,
+      "note": "ESC closes pause menu -> player back in the bar (p02 golden frame 147)"
+    },
+    "explore_walk": {
+      "match": true,
+      "nearest": "149_explore_w3.png",
+      "score": 0.0121,
+      "golden_ref": "149_explore_w3.png",
+      "trace_seq": 30,
+      "note": "Exploration walk (W holds, p02 golden 147->148->149) to the Fam Soule [E] Talk spot (149_explore_w3)"
+    },
+    "search_talk": {
+      "match": true,
+      "nearest": "152_search_talk_d1.png",
+      "score": 0.0057,
+      "golden_ref": "152_search_talk_d1.png",
+      "trace_seq": 33,
+      "note": "Search branch: E at the exploration [E] Talk spot -> Fam Soule search talk dialogue (152_search_talk_d1)"
+    },
+    "search_talk_bar": {
+      "match": true,
+      "nearest": "157_search_talk_c4.png",
+      "score": 0.006,
+      "golden_ref": "157_search_talk_c4.png",
+      "trace_seq": 38,
+      "note": "Search mode bar drink (One Drink, One Chat): Fam holds a glass, second glass on bar marked ?, Choose button, FEMME 0/6 vs YOU 0/15 (157_search_talk_c4)"
+    },
+    "search_bar_result": {
+      "match": true,
+      "nearest": "162_search_bar_choose5.png",
+      "score": 0.0076,
+      "golden_ref": "162_search_bar_choose5.png",
+      "trace_seq": 60,
+      "note": "Search mode bar drink result: \"That's the stuff!\" + scoreboard FEMME 0 vs YOU 0 with crossed-out drink icon (162_search_bar_choose5)"
+    },
+    "search_bar_result_b": {
+      "match": null,
+      "nearest": "152_search_talk_d1.png",
+      "score": 0.0106,
+      "golden_ref": "152_search_talk_d1.png",
+      "trace_seq": 137,
+      "note": "bar drink result frame settled"
+    },
+    "final_explore": {
+      "match": true,
+      "nearest": "142_continue_load3.png",
+      "score": 0.0664,
+      "golden_ref": "142_continue_load3.png",
+      "trace_seq": 142,
+      "note": "Exploration resumed after the search bar choose sequence and post-drink dialogue (4 advance clicks; nearest 142_continue_load3.png)"
+    }
+  },
+  "search_bar_observed": {
+    "frames": [
+      {
+        "tag": "search_bar_c1",
+        "click": [
+          479,
+          476
+        ],
+        "wait_ms": 2200,
+        "file": "shots/039_search_bar_c1.png",
+        "trace_seq": 39,
+        "nearest": "157_search_talk_c4.png",
+        "score": 0.004,
+        "top5": [
+          [
+            "157_search_talk_c4.png",
+            0.004
+          ],
+          [
+            "082_drink_viewstatus.png",
+            0.562
+          ],
+          [
+            "142_continue_load3.png",
+            0.5748
+          ],
+          [
+            "149_explore_w3.png",
+            0.5773
+          ],
+          [
+            "006_video_05.png",
+            0.6298
+          ]
+        ],
+        "luma": 46.509
+      },
+      {
+        "tag": "search_bar_c2",
+        "click": [
+          479,
+          380
+        ],
+        "wait_ms": 2000,
+        "file": "shots/040_search_bar_c2.png",
+        "trace_seq": 40,
+        "nearest": "157_search_talk_c4.png",
+        "score": 0.5631,
+        "top5": [
+          [
+            "157_search_talk_c4.png",
+            0.5631
+          ],
+          [
+            "149_explore_w3.png",
+            0.6003
+          ],
+          [
+            "005_after_splash_wait2.png",
+            0.644
+          ],
+          [
+            "107_puke_wait1.png",
+            0.6623
+          ],
+          [
+            "142_continue_load3.png",
+            0.6629
+          ]
+        ],
+        "luma": 62.725
+      },
+      {
+        "tag": "search_bar_c2_dense_19",
+        "click": [
+          479,
+          380
+        ],
+        "wait_ms": 2000,
+        "file": "shots/059_search_bar_c2_dense_19.png",
+        "trace_seq": 59,
+        "nearest": "162_search_bar_choose5.png",
+        "score": 0.2972,
+        "top5": [
+          [
+            "162_search_bar_choose5.png",
+            0.2972
+          ],
+          [
+            "142_continue_load3.png",
+            0.7166
+          ],
+          [
+            "157_search_talk_c4.png",
+            0.7509
+          ],
+          [
+            "005_after_splash_wait2.png",
+            0.7526
+          ],
+          [
+            "149_explore_w3.png",
+            0.7606
+          ]
+        ],
+        "luma": 74.477
+      },
+      {
+        "tag": "search_bar_c2_dense_20",
+        "click": [
+          479,
+          380
+        ],
+        "wait_ms": 2000,
+        "file": "shots/060_search_bar_c2_dense_20.png",
+        "trace_seq": 60,
+        "nearest": "162_search_bar_choose5.png",
+        "score": 0.0076,
+        "top5": [
+          [
+            "162_search_bar_choose5.png",
+            0.0076
+          ],
+          [
+            "142_continue_load3.png",
+            0.7244
+          ],
+          [
+            "157_search_talk_c4.png",
+            0.747
+          ],
+          [
+            "005_after_splash_wait2.png",
+            0.7479
+          ],
+          [
+            "149_explore_w3.png",
+            0.7596
+          ]
+        ],
+        "luma": 72.27
+      }
+    ]
+  },
+  "not_committed": [
+    "golden reference PNGs (p02 branch)",
+    "seed .sav files",
+    "original exe",
+    "raw run directory"
+  ]
+}
