@@ -126,6 +126,10 @@ add_subdirectory(src/ps4_app)
 # after gameplay/ui/loc_ui/persistence/settings_ui so the app shell can link
 # every merged runtime module.
 add_subdirectory(src/runtime)
+# p74 host real audio/video playback path (FFmpeg CLI MP4 source + AudioService
+# cue mix + deterministic pump/CLI). Host-only; PS4 builds reuse the underlying
+# VideoSource/VideoFrameUploader/AudioService/AvRuntime interfaces.
+add_subdirectory(src/host_av)
 
 # r19 Fam animation integration (catalog joins + render bridge + deterministic
 # headless host) over g04, x08, x09, x10 and x05 metadata. Defined here (after
@@ -172,6 +176,11 @@ if(DG_BUILD_TESTS)
   add_subdirectory(tests/loc_ui)
   add_subdirectory(tests/replay)
   add_subdirectory(tests/avsync)
+  # p74 host real A/V playback tests (synthetic + real converted assets when
+  # the host_av cache is staged).
+  if(NOT DG_TARGET_PS4)
+    add_subdirectory(tests/host_av)
+  endif()
   # s15 standalone PS4 device validation probe host tests.
   add_subdirectory(tests/probe)
   add_subdirectory(tests/persistence)
@@ -241,6 +250,8 @@ if(NOT DG_TARGET_PS4)
     dg_story_bundle_cli
     dg_runtime_app
     dg_runtime
+    dg_host_av
+    dg_host_av_cli
   )
 endif()
 if(DG_BUILD_TESTS)
@@ -292,6 +303,7 @@ if(DG_BUILD_TESTS)
     dg_boot_harness_tests
     dg_ps4_app_tests
     dg_runtime_app_tests
+    dg_host_av_tests
   )
 endif()
 foreach(_dg_required_target IN LISTS _dg_required_targets)
