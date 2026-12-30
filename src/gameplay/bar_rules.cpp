@@ -19,7 +19,9 @@
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 #include <limits>
+#include <stdexcept>
 #include <string>
 #include <utility>
 
@@ -419,14 +421,23 @@ const LevelRowDef* RulesCatalog::find_level(int level) const {
 }
 
 const LevelRowDef* RulesCatalog::find_level_for_xp(int total_xp, bool hard_mode) const {
-  const LevelRowDef* best = nullptr;
-  for (const LevelRowDef& row : level_table) {
-    const int threshold = hard_mode ? row.xp_to_this_level_hard : row.xp_to_this_level;
-    if (threshold <= total_xp && (best == nullptr || row.level > best->level)) {
-      best = &row;
-    }
+  // U23: CalcLevelForXP 0x144e07fb0 accumulates per-level thresholds; row
+  // XPToThisLevel(Hard) values are per-level deltas (cumulative 0,30,63,...).
+  if (level_table.empty()) {
+    return nullptr;
   }
-  return best;
+  std::vector<int> normal_xp;
+  std::vector<int> hard_xp;
+  normal_xp.reserve(level_table.size());
+  hard_xp.reserve(level_table.size());
+  for (const LevelRowDef& row : level_table) {
+    normal_xp.push_back(row.xp_to_this_level);
+    hard_xp.push_back(row.xp_to_this_level_hard);
+  }
+  const int cap = max_player_level(static_cast<int>(level_table.size()), true,
+                                   main_rule.max_player_level);
+  const int level = calc_level_for_xp(total_xp, normal_xp, hard_xp, hard_mode, cap);
+  return find_level(level);
 }
 
 const KeyItemDef* RulesCatalog::find_key_item(std::string_view key_item_id) const {
@@ -571,6 +582,30 @@ int sat_add_i32(int lhs, int rhs) {
   return static_cast<int>(sum);
 }
 
+float f32(double value) { return static_cast<float>(value); }
+
+float f32_from_bits(std::uint32_t bits) {
+  float out = 0.0f;
+  std::memcpy(&out, &bits, sizeof(out));
+  return out;
+}
+
+float f32_mul(float lhs, float rhs) { return lhs * rhs; }
+
+// cvtss2si/cvtpd2si round-to-nearest-even; std::nearbyint uses FE_TONEAREST.
+double rne_double(double value) { return std::nearbyint(value); }
+
+int wrap_s32(std::int64_t value) {
+  const std::uint32_t bits = static_cast<std::uint32_t>(static_cast<std::uint64_t>(value));
+  if (bits < 0x80000000u) {
+    return static_cast<int>(bits);
+  }
+  return static_cast<int>(static_cast<std::int64_t>(bits) - 0x100000000LL);
+}
+
+const std::uint32_t kBiasFractionBits = 0x38000100u;     // [0x146952cb4]
+const std::uint32_t kTwoBiasFractionBits = 0x38800100u;  // [0x146952cb8]
+
 } // namespace
 
 // ---- U05/U06/U13: Drink core / preview / bust outcome ----
@@ -650,28 +685,8 @@ int blessed_alcohol(int alcohol, int blessing_count, int applied_blessing_count)
 
 int round_scaled_cost(double value, std::optional<double> factor_a,
                       std::optional<double> factor_b) {
-  // 0x144decd20: validate a,b (finite && >=0 else 1.0); round-to-nearest-even
-  // of (a * value) * b; clamp [0, 2147483647.0]; cvttsd2si.
-  const auto valid = [](std::optional<double> factor) -> double {
-    if (!factor.has_value()) {
-      return 1.0;
-    }
-    const double v = *factor;
-    if (!std::isfinite(v) || v < 0.0) {
-      return 1.0;
-    }
-    return v;
-  };
-  const double a = valid(factor_a);
-  const double b = valid(factor_b);
-  const double rounded = std::nearbyint((a * value) * b);
-  if (!(rounded > 0.0)) {
-    return 0;
-  }
-  if (rounded >= 2147483647.0) {
-    return std::numeric_limits<int>::max();
-  }
-  return static_cast<int>(rounded);
+  // 0x144decd20; shared implementation with the p04 model scale_round().
+  return scale_round(value, factor_a, factor_b);
 }
 
 int fam_gauge_max(bool rule_item_present, int rule_item_gauge_max) {
@@ -894,6 +909,479 @@ FemmeBlessingUpdate femme_blessing_record_update(FemmeBlessingState& state, int 
   out.consumed = true;
   out.triggered = femme_trigger(state.player_accumulated, state.fam_accumulated);
   return out;
+}
+
+// ---------------------------------------------------------------------------
+// p04 recovered reference-model functions (tools/gameplay/bar_rule_model.py)
+// ---------------------------------------------------------------------------
+
+DrinkStrength drink_strength(int alcohol) {
+  // 0x144df2217: cmp dword [drink+0x4c], 4; setge.
+  return alcohol >= 4 ? DrinkStrength::Strong : DrinkStrength::Weak;
+}
+
+int state_from_percent(float percent) {
+  // 0x144dab010 / 0x144daafa0: >0.6f -> 2, >0.2f -> 1, else 0.
+  if (percent > 0.6f) {
+    return 2;
+  }
+  if (percent > 0.2f) {
+    return 1;
+  }
+  return 0;
+}
+
+int max_floor_clamp(int /*current_alcohol*/, int new_max) {
+  // 0x144daafa0: SetAlcoholMax floor at 0.
+  return new_max < 0 ? 0 : new_max;
+}
+
+int sdiv2(float x) {
+  // -((cvtss2si(f32(-0.5 - x))) >> 1); Python computes -0.5-x in double.
+  const float biased = f32(-0.5 - static_cast<double>(x));
+  return -arithmetic_shift_right_1(cvtss2si_rne(biased));
+}
+
+int percent_value(int alcohol_max, int value) {
+  // 0x144dcfc10 count==0 percentage branch.
+  if (alcohol_max <= 0) {
+    return 0;
+  }
+  const float x = f32_mul(f32_mul(static_cast<float>(alcohol_max), 0.02f),
+                          static_cast<float>(value));
+  return sdiv2(x);
+}
+
+bool percent_roll_success(int random_percent, int rng_roll) {
+  // Cooked BP_SkillEffect_* protocol: RandomPercent >= RandomIntegerInRange(1,100).
+  return random_percent >= rng_roll;
+}
+
+bool reduce_alcohol_result_success(int random_percent, int rng_roll) {
+  return percent_roll_success(random_percent, rng_roll);
+}
+
+int multiply_alco_apply(int alcohol, double multiplier) {
+  return multiply_alcohol_result(alcohol, multiplier);
+}
+
+BlessingApplyStep blessing_apply_step(int alcohol, int applied, int count) {
+  // 0x144deae90: for each missing blessing up to min(count,16), double and
+  // clamp the running value to [-99,99]; applied is raised to target.
+  const int target = std::min(count, 16);
+  int value = wrap_s32(alcohol);
+  int a = applied;
+  while (a < target) {
+    const int doubled = value * 2;
+    value = std::max(-99, std::min(99, doubled));
+    ++a;
+  }
+  return BlessingApplyStep{a, value};
+}
+
+int scale_round(double value, std::optional<double> factor_a,
+                std::optional<double> factor_b) {
+  // 0x144decd20: validate a,b (finite && >=0 else 1.0) as binary32;
+  // round-to-nearest-even of double(a)*value*double(b); clamp [0, 2147483647].
+  const auto valid = [](std::optional<double> factor) -> float {
+    if (!factor.has_value()) {
+      return 1.0f;
+    }
+    const double v = *factor;
+    if (!std::isfinite(v) || v < 0.0) {
+      return 1.0f;
+    }
+    return f32(v);
+  };
+  const float a = valid(factor_a);
+  const float b = valid(factor_b);
+  const double rounded = rne_double((static_cast<double>(a) * value) * static_cast<double>(b));
+  if (!(rounded > 0.0)) {
+    return 0;
+  }
+  if (rounded >= 2147483647.0) {
+    return std::numeric_limits<int>::max();
+  }
+  return static_cast<int>(rounded);
+}
+
+FamGaugeAddResult gauge_reset(int gauge, int overflow, int max_gauge_raw) {
+  // 0x144df5cd0 ResetFamRuleGauge.
+  const int maximum = std::max(max_gauge_raw, 1);
+  if (gauge >= maximum && overflow > 0) {
+    const int take = std::min(maximum, overflow);
+    return FamGaugeAddResult{take, overflow - take};
+  }
+  return FamGaugeAddResult{0, 0};
+}
+
+float fam_weight_scale(int mode, int fam_cur, int fam_max) {
+  // 0x144ded240.
+  if (mode == 1) {
+    if (fam_max <= 0) {
+      return 0.0f;
+    }
+    const float ratio =
+        f32(static_cast<double>(static_cast<float>(fam_cur)) /
+            static_cast<double>(static_cast<float>(fam_max)));
+    return std::max(0.0f, std::min(ratio, 1.0f));
+  }
+  if (mode == 2) {
+    if (fam_max > 0 && static_cast<std::int64_t>(2) * fam_cur >= fam_max) {
+      return 2.0f;
+    }
+    return 1.0f;
+  }
+  return 1.0f;
+}
+
+float effective_weight(int mode, int fam_cur, int fam_max, double weight) {
+  // 0x144df64c3..0x144df64f0: w = scale * weight; finite && >=0 ? w : 0.
+  const float w = f32_mul(fam_weight_scale(mode, fam_cur, fam_max), f32(weight));
+  if (!std::isfinite(w) || w < 0.0f) {
+    return 0.0f;
+  }
+  return w == 0.0f ? 0.0f : w;
+}
+
+float selector_chance(bool gate, double chance_raw, int fam_cur, int fam_max) {
+  // 0x144df6558..0x144df65c6.
+  if (!gate) {
+    return 0.0f;
+  }
+  float c = f32(chance_raw);
+  if (!std::isfinite(c)) {
+    c = 0.0f;
+  } else {
+    c = std::max(0.0f, std::min(c, 1.0f));
+  }
+  if (fam_max > 0) {
+    float ratio = f32(static_cast<double>(static_cast<float>(fam_cur)) /
+                       static_cast<double>(static_cast<float>(fam_max)));
+    ratio = std::max(0.0f, std::min(ratio, 1.0f));
+    return f32_mul(c, ratio);
+  }
+  return f32_mul(c, 0.0f);
+}
+
+bool selector_uses_weighted(bool gate, double chance_raw, int fam_cur, int fam_max,
+                            int rand15) {
+  // 0x144df65cb..0x144df65f6: weighted iff gate && chance>0 && rng<chance.
+  if (!gate) {
+    return false;
+  }
+  const float chance = selector_chance(gate, chance_raw, fam_cur, fam_max);
+  if (chance <= 0.0f) {
+    return false;
+  }
+  const float rng =
+      f32_mul(static_cast<float>(rand15 & 0x7fff), f32_from_bits(kBiasFractionBits));
+  return chance > rng;
+}
+
+int rand_range_inclusive(int min_value, int max_value, int rand15) {
+  // 0x141ea8830.
+  const std::int64_t count = static_cast<std::int64_t>(max_value) - min_value + 1;
+  if (count <= 0) {
+    return min_value;
+  }
+  const float t = f32_mul(f32_mul(static_cast<float>(rand15 & 0x7fff),
+                                 static_cast<float>(count)),
+                          f32_from_bits(kBiasFractionBits));
+  int delta = static_cast<int>(std::trunc(t));
+  if (delta > count - 1) {
+    delta = static_cast<int>(count - 1);
+  }
+  return min_value + delta;
+}
+
+std::optional<std::array<int, 3>> pattern_pick(const std::vector<std::array<int, 3>>& patterns,
+                                               int rand15) {
+  // SetupDrinkDeck weighted pattern choice 0x144df77d0..0x144df78e3.
+  std::vector<std::array<int, 3>> valid;
+  for (const auto& p : patterns) {
+    if (p[0] + p[1] > 0 && p[2] > 0) {
+      valid.push_back(p);
+    }
+  }
+  if (valid.empty()) {
+    return std::nullopt;
+  }
+  std::int64_t total = 0;
+  for (const auto& p : valid) {
+    total += p[2];
+  }
+  const int roll = rand_range_inclusive(1, static_cast<int>(total), rand15);
+  std::int64_t cum = 0;
+  std::array<int, 3> chosen = valid.back();
+  for (const auto& p : valid) {
+    cum += p[2];
+    if (roll <= cum) {
+      chosen = p;
+      break;
+    }
+  }
+  return std::array<int, 3>{chosen[0], chosen[1], roll};
+}
+
+std::vector<DrinkStrength> pattern_slots(int strong_count, int weak_count) {
+  std::vector<DrinkStrength> slots;
+  for (int i = 0; i < strong_count; ++i) {
+    slots.push_back(DrinkStrength::Strong);
+  }
+  for (int i = 0; i < weak_count; ++i) {
+    slots.push_back(DrinkStrength::Weak);
+  }
+  return slots;
+}
+
+bool fallback_slot_strong(int rand15) {
+  // 0x144df7a44 fallback slot: strong iff truncated bucket == 0.
+  const float x = f32_mul(static_cast<float>(rand15 & 0x7fff),
+                          f32_from_bits(kTwoBiasFractionBits));
+  const int bucket = static_cast<int>(std::trunc(x));
+  const int capped = bucket < 1 ? bucket : 1;
+  return capped == 0;
+}
+
+std::vector<DrinkStrength> fallback_pattern(const std::vector<int>& rand15_values) {
+  if (rand15_values.size() != 4) {
+    throw std::invalid_argument("fallback_pattern requires exactly four rand15 values");
+  }
+  std::vector<DrinkStrength> out;
+  out.reserve(4);
+  for (int r : rand15_values) {
+    out.push_back(fallback_slot_strong(r) ? DrinkStrength::Strong : DrinkStrength::Weak);
+  }
+  return out;
+}
+
+int overkill_cost(int fam_cur, int player_cur, int row_value, bool row_present,
+                  bool is_overkill, int fam_overflow, bool item_present,
+                  int coin_per_alcohol) {
+  // 0x144ded2b0 cost helper.
+  const int lv = row_present ? std::max(row_value, 0) : 2;
+  const int pair = wrap_s32(static_cast<std::int64_t>(fam_cur) + player_cur);
+  std::int64_t base = static_cast<std::int64_t>(lv) * pair;
+  if (is_overkill) {
+    const int rate = item_present ? std::max(coin_per_alcohol, 0) : 5;
+    base += static_cast<std::int64_t>(rate) * fam_overflow;
+  }
+  const double rounded = rne_double(static_cast<double>(base));
+  if (!(rounded > 0.0)) {
+    return 0;
+  }
+  if (rounded >= 2147483647.0) {
+    return std::numeric_limits<int>::max();
+  }
+  return static_cast<int>(rounded);
+}
+
+int coin_cost(int count, std::optional<double> multiplier,
+              std::optional<double> row_float) {
+  if (count <= 0) {
+    return 0;
+  }
+  return scale_round(static_cast<double>(count), multiplier, row_float);
+}
+
+TrickGateResult trick_gate_reason(const TrickGateInput& c) {
+  // CanUseTrick 0x144ded680 branch order.
+  if (!c.skill_present) {
+    return TrickGateResult{false, 1};
+  }
+  if (!c.a1_enabled) {
+    return TrickGateResult{false, 2};
+  }
+  if (c.sealed) {
+    return TrickGateResult{false, 7};
+  }
+  if (c.other_blocked) {
+    return TrickGateResult{false, 8};
+  }
+  if (c.has_player_status) {
+    if (c.player_current < c.rank_required) {
+      return TrickGateResult{false, 3};
+    }
+  }
+  if (c.fam_restriction) {
+    if (c.has_player_status && c.has_fam_status && c.player_current < c.fam_current) {
+      return TrickGateResult{false, 4};
+    }
+  }
+  if (c.single_restriction) {
+    const int rid = c.restricted_id;
+    if (rid != -1 && c.skill_id != rid) {
+      return TrickGateResult{false, 5};
+    }
+  }
+  if (c.coin_lock_count > 0 && c.has_progress) {
+    const std::int64_t balance =
+        static_cast<std::int64_t>(c.coin_balance) - c.coins_spent;
+    if (balance < c.coin_cost) {
+      return TrickGateResult{false, 6};
+    }
+  }
+  return TrickGateResult{true, 0};
+}
+
+int base_alcohol_max(int a240, int a23c, int prog_2b0, int prog_248, int cap) {
+  // 0x144e07e80 BaseAlcoholMax.
+  const std::int64_t total = static_cast<std::int64_t>(a240) + a23c + prog_2b0 + prog_248;
+  const std::int64_t cap_eff = cap < 0 ? 0 : static_cast<std::int64_t>(cap);
+  const std::int64_t clamped = std::max<std::int64_t>(0, std::min(total, cap_eff));
+  return static_cast<int>(clamped);
+}
+
+std::vector<int> cumulative_xp_table(const std::vector<int>& normal_xp,
+                                     const std::vector<int>& hard_xp, bool use_hard) {
+  // 0x144e0a7b0 GetCumulativeXPTable; zip-truncates to shorter array.
+  std::vector<int> out;
+  const std::size_t n = std::min(normal_xp.size(), hard_xp.size());
+  out.reserve(n);
+  std::int64_t cumulative = 0;
+  for (std::size_t i = 0; i < n; ++i) {
+    const int h = hard_xp[i];
+    const int v = (use_hard && h >= 0) ? h : normal_xp[i];
+    cumulative += v;
+    out.push_back(static_cast<int>(cumulative));
+  }
+  return out;
+}
+
+int max_player_level(int row_count, bool has_table, int rule_cap) {
+  // 0x144e0b670.
+  int n = has_table ? row_count : 20;
+  n = std::max(n, 1);
+  if (rule_cap >= 1) {
+    n = std::min(n, rule_cap);
+  }
+  return n;
+}
+
+int calc_level_for_xp(int xp, const std::vector<int>& normal_xp,
+                      const std::vector<int>& hard_xp, bool use_hard, int max_level) {
+  // 0x144e07fb0 CalcLevelForXP.
+  if (normal_xp.empty() || hard_xp.empty()) {
+    return 1;
+  }
+  const int limit = std::max(1, max_level);
+  if (limit > static_cast<int>(normal_xp.size()) ||
+      limit > static_cast<int>(hard_xp.size())) {
+    throw std::invalid_argument("max_level exceeds level row arrays");
+  }
+  std::int64_t cumulative = 0;
+  for (int level = 1; level <= limit; ++level) {
+    const int h = hard_xp[static_cast<std::size_t>(level - 1)];
+    const int n = normal_xp[static_cast<std::size_t>(level - 1)];
+    const int threshold = (use_hard && h >= 0) ? h : n;
+    cumulative += threshold;
+    if (xp < cumulative) {
+      return std::max(level - 1, 1);
+    }
+  }
+  return limit;
+}
+
+LockRandomTrickFilterResult lock_random_trick_filter(
+    const std::vector<RandomTrickFilterEntry>& entries, int locked_id,
+    bool gate_enabled) {
+  // 0x144dd2a20 LockRandomTrickType filter.
+  LockRandomTrickFilterResult out;
+  if (!gate_enabled || locked_id == -1) {
+    return out;
+  }
+  for (std::size_t i = 0; i < entries.size(); ++i) {
+    const RandomTrickFilterEntry& e = entries[i];
+    if (!e.present) {
+      continue;
+    }
+    if (e.sealed) {
+      continue;
+    }
+    if (!e.valid) {
+      continue;
+    }
+    if (e.skill_id == locked_id) {
+      out.match_indices.push_back(static_cast<int>(i));
+    } else {
+      out.seal_indices.push_back(static_cast<int>(i));
+    }
+  }
+  return out;
+}
+
+namespace {
+
+int rank4(int rank, const int (&table)[4]) {
+  return table[std::max(0, std::min(rank, 3))];
+}
+
+} // namespace
+
+int clear_cards_replacement_count(int rank) {
+  return std::max(0, std::min(rank, 3));
+}
+
+int doping_liver_item_id(int rank) {
+  return 101 + std::max(0, std::min(rank, 3));
+}
+
+int doping_draw_count(int last_drink_glasses) {
+  return last_drink_glasses >= 1 ? last_drink_glasses : 0;
+}
+
+int multiply_alcohol_rank_multiplier(int rank) {
+  static const int kTable[4] = {2, 3, 4, 5};
+  return rank4(rank, kTable);
+}
+
+int coinflip_rotate_speed_percent(int rank) {
+  static const int kTable[4] = {100, 50, 25, 10};
+  return rank4(rank, kTable);
+}
+
+int coinflip_animation_enum(int rotate_speed_percent) {
+  if (rotate_speed_percent == 100) {
+    return 1;
+  }
+  if (rotate_speed_percent == 50) {
+    return 2;
+  }
+  if (rotate_speed_percent == 25) {
+    return 3;
+  }
+  return 4;
+}
+
+int confusion_success_percent(int rank) {
+  static const int kTable[4] = {50, 70, 90, 100};
+  return rank4(rank, kTable);
+}
+
+int breakthrough_check_count(int rank) {
+  static const int kTable[4] = {0, 1, 1, 2};
+  return rank4(rank, kTable);
+}
+
+int breakthrough_chance_percent(int rank) {
+  static const int kTable[4] = {0, 50, 100, 100};
+  return rank4(rank, kTable);
+}
+
+int cool_off_player_delta(int rank) {
+  static const int kTable[4] = {-8, -8, -8, -10};
+  return rank4(rank, kTable);
+}
+
+int cool_off_max_delta(int rank) {
+  static const int kTable[4] = {-3, -2, -1, -1};
+  return rank4(rank, kTable);
+}
+
+int check_bonus_chance_percent(int rank) {
+  static const int kTable[4] = {0, 30, 60, 90};
+  return rank4(rank, kTable);
 }
 
 // ---------------------------------------------------------------------------
@@ -1194,11 +1682,18 @@ const std::vector<EvidenceRef>& evidence_table() {
        "Base pool = ctx.unlocked_drinks excluding bDrawOnlyByTransform drinks (0030/0040/0120); "
        "active rule adds 0030/0040/0120 (0003/0004/0006), restricts to {0030,0040} (0011), "
        "filters ABV>=5 (0008) or doubles special weights (0005, disabled)."},
+      {"DRINK-CLASSIFY",
+       "p04 U01: InitDrinkDeckOption 0x144df1ff0 / 0x144df2217 (cmp dword [drink+0x4c],4; "
+       "setge) + bar_rule_vectors U01",
+       "drink_strength(): Strong iff BCS_DrinkDataAsset::Alcohol >= 4, else Weak",
+       Confidence::Confirmed,
+       "Deck split at MS+0xd8 uses this predicate; 12 cooked drinks match (strong 20/40/80/90/"
+       "100/110, weak 10/30/50/60/70/120)."},
       {"DECK-PATTERN",
        "DATA-MAIN DrinkDeckPatterns + LOC-HELP HELP_000",
        "build_turn_glasses(): weighted pattern pick, 3 glasses",
        Confidence::High,
-       "Patterns and weights are typed data; strong/weak composition requires U01 classification."},
+       "Patterns and weights are typed data; strong/weak split uses proven drink_strength()."},
       {"DECK-DRAW",
        "DATA-MAIN + clean-room sampling policy",
        "build_turn_glasses(): GlassDraw slots",
@@ -1347,15 +1842,6 @@ const EvidenceRef* find_evidence(std::string_view rule_id) {
 
 const std::vector<UnresolvedMechanic>& unresolved_mechanics() {
   static const std::vector<UnresolvedMechanic> table = {
-      {"U01", "Strong/weak drink classification",
-       "Neither drinks.json nor main_game_rule.json carries a strong/weak type field per drink "
-       "(bDrawOnlyByTransform, TP, Alcohol and bIsSpecial are present, but no Weak/Strong enum).",
-       "Deck building requires RuleHooks::classify_drink; with no hook it returns "
-       "DeckBuildResult{ok=false, unresolved_id=\"U01\"} instead of guessing a mapping.",
-       "Locate the native/Blueprint function that reads bStrongDrink/bAlcoholType or the drink "
-       "data asset class defaults (e.g. grep the cooked DA_Drink_* exports for Weak/Strong "
-       "enum tokens) and supply a verified id map via RuleHooks::classify_drink.",
-       {"DECK-PATTERN", "DECK-DRAW"}},
       {"U02", "RequiredFamAlcoholPercent semantics",
        "Rule 0006 has RequiredFamAlcoholPercent=50 (typed), but whether it means Fam "
        "intoxication >= 50% of Fam alcohol max, or another denominator/rounding, is not traced.",
@@ -1483,16 +1969,6 @@ const std::vector<UnresolvedMechanic>& unresolved_mechanics() {
        "Trace the glass draw/board shuffle code (GA_MainGameState_PlayDrinkToBoard / "
        "ShuffleDrinksOnBoard) to observe selection order and replacement.",
        {"DECK-DRAW", "TRANSFORM"}},
-      {"U15", "Pukey Kiss 0009 ClearCards payload mismatch",
-       "b09 raw payload decodes ClearCards param as 1/1/2/3 for Lv.1..MAX, while localized "
-       "text says empty hand / 1 Check / 2 Checks / 3 Checks after next draw (i.e. 0/1/2/3 "
-       "forced Check cards).",
-       "SkillRankParameters.forced_check_cards follows the localized text 0/1/2/3 and "
-       "rank_parameters() reports unresolved_id=\"U15\" for skill 0009; raw effects remain "
-       "available in SkillRankParameters.effects.",
-       "Inspect BP_SkillEffect_ClearCards_C (whether param counts cards cleared including one "
-       "spawned Check, or checks granted) and the Pukey Kiss forced check logic.",
-       {"SKILL-RANK-PARAM", "SKILL-USE"}},
       {"U16", "Unused main-rule features: Search mode 4/5, SelfDestruct trick 3 x3, 0005/0016",
        "MaxSearchAvailableCount=4 / SearchAvailableCountDenominator=5 and SelfDestructTrick=0003 "
        "with SelfDestructUseCount=3 are typed in main_game_rule.json, but their runtime "
@@ -1557,24 +2033,6 @@ const std::vector<UnresolvedMechanic>& unresolved_mechanics() {
        "(round init), callers of IsFamOverkill 0x144df26b0 / OverkillOnly effect 0x144ce6f00, "
        "and inspect BCS_FamSkillAbility_OverkillOnlyFinish comparison/reset.",
        {"BUST", "DATA-MAIN", "FAM-OVERKILL"}},
-      {"U22", "Zero-valued payload defaults for Demon's Blessing 0004 Lv.1 and Heaven or Hell 0008 Lv.1",
-       "b09 candidate int32@0 is 0 for 0004 Lv.1 and 0008 Lv.1 while localization says x2 and a "
-       "100% spin speed; zero could mean 'unset/default' or a literal value in the unversioned "
-       "payload.",
-       "Reference treats 0004 param<=0 as multiplier 2 and 0008 param<=0 as 100% speed, and "
-       "rank_parameters() reports unresolved_id=\"U22\" when that default is used.",
-       "Compare the cooked effect subobject exports for 0004/0008 Lv.1 against the other ranks "
-       "to see whether the scalar defaults live in the blueprint CDO.",
-       {"SKILL-RANK-PARAM"}},
-      {"U23", "Level XP threshold accumulation and hard-mode selection",
-       "DT_PlayerLevelStatus has XPToThisLevel and XPToThisLevelHard per row (1..20) and HELP_060 "
-       "says intoxication is XP, but whether these are cumulative thresholds, per-level deltas, "
-       "and which column hard mode uses is inferred.",
-       "find_level_for_xp picks the highest row with XPToThisLevel(Hard) <= total_xp, assuming "
-       "cumulative thresholds; callers pass total_xp and hard_mode explicitly.",
-       "Trace the level-up check in BCS_PlayerProgressSubsystem/MainGame HUD and compare with "
-       "row values (e.g. Lv2=30, Lv3=33 normal vs 33/38 hard).",
-       {"LEVEL"}},
       {"U24", "Fam rule hand-rewrite effects not modeled beyond flags",
        "Rules 0007 Chaos Trick (replaces all hand tricks randomly), 0015 Hangover (one card -> "
        "Bad Buzz), 0016 Blind Shuffle (disabled, face-down shuffle) depend on card-pool "
@@ -1611,8 +2069,6 @@ const char* hook_status_name(HookStatus value) {
 
 const std::vector<HookBinding>& hook_registry() {
   static const std::vector<HookBinding> table = {
-      {"classify_drink", "DECK-DRAW", "U01", HookStatus::ActiveBlocked,
-       "Strong/weak id map absent from typed data; deck build refuses without this hook."},
       {"fam_alcohol_percent_condition", "FAM-ELIGIBILITY", "U02", HookStatus::ActiveBlocked,
        "RequiredFamAlcoholPercent=50 predicate not traced to native/BP code."},
       {"resolve_transform", "TRANSFORM", "U03", HookStatus::ActiveBlocked,
@@ -1638,6 +2094,10 @@ const std::vector<HookBinding>& hook_registry() {
        "and reset policy unproven."},
       {"sample_drinks", "DECK-DRAW", "U14", HookStatus::ActiveBlocked,
        "Glass sampling replacement/order/weights unproven."},
+      {"classify_drink", "DRINK-CLASSIFY", "", HookStatus::RemovedProven,
+       "Removed: strong/weak split proven at InitDrinkDeckOption 0x144df1ff0/0x144df2217 "
+       "(cmp [drink+0x4c],4; setge). Free function drink_strength() and "
+       "build_turn_glasses()/reference_resolve_transform() use it directly."},
       {"divide_round", "MULTIPLY-ALCO-EFFECT", "", HookStatus::RemovedProven,
        "Removed: Double-Fist rounding proven at BP_DrinkResultEffect_MultiplyAlco "
        "(trunc(alcohol*multiplier) for alcohol>0, unchanged otherwise). The unproven 0006 Fam "
@@ -2098,6 +2558,7 @@ BottleOptionsResult build_bottle_options(const RulesCatalog& catalog, const Rule
 int reference_resolve_transform(const RulesCatalog& catalog, int drink_id,
                                 const std::vector<int>& unlocked_drinks,
                                 const RuleHooks& hooks, RandomSource& rng) {
+  (void)hooks;  // U01 classification recovered; signature kept for U03 hook API.
   if (catalog.find_drink(drink_id) == nullptr) {
     return drink_id;
   }
@@ -2105,10 +2566,13 @@ int reference_resolve_transform(const RulesCatalog& catalog, int drink_id,
     bool matches = false;
     if (rule.source_type == TransformSource::SpecificDrink) {
       matches = rule.source_drink_id == drink_id;
-    } else {
-      if (hooks.classify_drink && rule.source_alcohol_type != AlcoholType::Unknown) {
-        const DrinkStrength strength = hooks.classify_drink(drink_id);
-        matches = (strength == DrinkStrength::Weak && rule.source_alcohol_type == AlcoholType::Weak) ||
+    } else if (rule.source_alcohol_type != AlcoholType::Unknown) {
+      // U01 resolved: strong iff BCS_DrinkDataAsset::Alcohol >= 4 (0x144df2217).
+      const DrinkDef* source = catalog.find_drink(drink_id);
+      if (source != nullptr) {
+        const DrinkStrength strength = drink_strength(source->alcohol);
+        matches = (strength == DrinkStrength::Weak &&
+                   rule.source_alcohol_type == AlcoholType::Weak) ||
                   (strength == DrinkStrength::Strong &&
                    rule.source_alcohol_type == AlcoholType::Strong);
       }
@@ -2134,15 +2598,6 @@ DeckBuildResult build_turn_glasses(const RulesCatalog& catalog, const RuleContex
                                    int active_fam_rule_id, RandomSource& rng,
                                    const RuleHooks& hooks) {
   DeckBuildResult result;
-  if (!hooks.classify_drink) {
-    result.ok = false;
-    result.unresolved_id = "U01";
-    result.error =
-        "strong/weak drink classification requires RuleHooks::classify_drink (U01); "
-        "no mapping is invented";
-    return result;
-  }
-
   const BottleOptionsResult bottles = build_bottle_options(catalog, ctx, active_fam_rule_id);
   result.events = bottles.events;
   if (bottles.options.empty()) {
@@ -2176,17 +2631,17 @@ DeckBuildResult build_turn_glasses(const RulesCatalog& catalog, const RuleContex
   std::vector<BottleOption> strong_pool;
   std::vector<BottleOption> weak_pool;
   for (const BottleOption& option : bottles.options) {
-    const DrinkStrength strength = hooks.classify_drink(option.drink_id);
+    const DrinkDef* drink = catalog.find_drink(option.drink_id);
+    if (drink == nullptr) {
+      result.error = "drink " + std::to_string(option.drink_id) + " missing from catalog";
+      return result;
+    }
+    // U01 resolved: InitDrinkDeckOption splits on Alcohol >= 4 (0x144df2217).
+    const DrinkStrength strength = drink_strength(drink->alcohol);
     if (strength == DrinkStrength::Strong) {
       strong_pool.push_back(option);
-    } else if (strength == DrinkStrength::Weak) {
-      weak_pool.push_back(option);
     } else {
-      result.ok = false;
-      result.unresolved_id = "U01";
-      result.error = "drink " + std::to_string(option.drink_id) +
-                     " has unknown strength from classify_drink (U01)";
-      return result;
+      weak_pool.push_back(option);
     }
   }
   if (pattern.strong_count > 0 && strong_pool.empty()) {
@@ -2582,15 +3037,10 @@ SkillRankParameters rank_parameters(const RulesCatalog& catalog, int skill_id, i
       if (const SkillEffectRef* effect = find_effect(rank_def, EffectClass::MultiplyAlcohol)) {
         param = effect->param;
       }
-      if (param <= 0) {
-        // Lv.1 payload scalar 0 interpreted as default x2 per localized text (U22).
-        params.glass_abv_multiplier = 2;
-        if (unresolved_id != nullptr) {
-          *unresolved_id = "U22";
-        }
-      } else {
-        params.glass_abv_multiplier = param;
-      }
+      // U22 resolved: rank0 omits the override and inherits BP CDO Multiply=2;
+      // ranks 1..3 carry explicit 3/4/5.
+      params.glass_abv_multiplier =
+          param <= 0 ? multiply_alcohol_rank_multiplier(rank) : param;
       break;
     }
     case 5: {
@@ -2630,25 +3080,16 @@ SkillRankParameters rank_parameters(const RulesCatalog& catalog, int skill_id, i
       if (const SkillEffectRef* effect = find_effect(rank_def, EffectClass::ChangeDrinkCoinFlip)) {
         param = effect->param;
       }
-      if (param <= 0) {
-        // Lv.1 payload scalar 0 interpreted as default 100% spin speed (U22).
-        params.coin_spin_speed_percent = 100;
-        if (unresolved_id != nullptr) {
-          *unresolved_id = "U22";
-        }
-      } else {
-        params.coin_spin_speed_percent = param;
-      }
+      // U22 resolved: rank0 omits the override and inherits CDO RotateSpeedPercent=100.
+      params.coin_spin_speed_percent =
+          param <= 0 ? coinflip_rotate_speed_percent(rank) : param;
       break;
     }
     case 9: {
       params.shifts_gain_to_fam = has_effect(rank_def, EffectClass::GiveDeltaAlcohol);
-      // Localized text: empty hand / 1 / 2 / 3 Checks after next draw.
-      // Raw ClearCards payload is 1/1/2/3 -> mismatch documented as U15.
-      params.forced_check_cards = rank;
-      if (unresolved_id != nullptr) {
-        *unresolved_id = "U15";
-      }
+      // U15 resolved: rank 0..3 queues 0/1/2/3 Check (DA_SkillItemV2_0001)
+      // replacements on the next draw via QueueReplaceHandOnNextDraw.
+      params.forced_check_cards = clear_cards_replacement_count(rank);
       break;
     }
     case 10: {

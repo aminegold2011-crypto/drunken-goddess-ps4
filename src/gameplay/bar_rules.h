@@ -265,6 +265,7 @@ struct MainRuleDef {
   int self_destruct_use_count = 0;       // 3
   int max_search_available_count = 0;    // 4
   int search_available_count_denominator = 0; // 5
+  int max_player_level = 0;              // rule+0x180 cap; 0 = absent/uncapped (U23)
 };
 
 struct RulesCatalog {
@@ -605,10 +606,142 @@ struct FemmeBlessingUpdate {
 FemmeBlessingUpdate femme_blessing_record_update(FemmeBlessingState& state, int epoch, int mode,
                                                  int amount);
 
-struct RuleHooks {
-  // U01: strong/weak drink classification. Empty hook => DrinkStrength::Unknown.
-  std::function<DrinkStrength(int drink_id)> classify_drink;
+// ---------------------------------------------------------------------------
+// p04 recovered reference-model functions (U01..U24)
+// Exact C++ transcription of tools/gameplay/bar_rule_model.py; every function is
+// exercised against analysis/gameplay/bar_rule_vectors.json by the tests.
+// ---------------------------------------------------------------------------
 
+// U01: 0x144df2217 InitDrinkDeckOption: strong iff DrinkDataAsset.Alcohol >= 4.
+DrinkStrength drink_strength(int alcohol);
+
+// 0x144dab010 / 0x144daafa0 percent state: >0.6f -> 2, >0.2f -> 1, else 0.
+int state_from_percent(float percent);
+// 0x144daafa0: max[+0x12c] floor at 0.
+int max_floor_clamp(int current_alcohol, int new_max);
+
+// U07 helper: percent branch of FillRankRequiredAlcohol (0x144dcfc10).
+int percent_value(int alcohol_max, int value);
+// Shared bias helper -((cvtss2si(-0.5f - x)) >> 1).
+int sdiv2(float x);
+
+// U12 / cooked Blueprint roll protocol: success iff percent >= roll (1..100).
+bool percent_roll_success(int random_percent, int rng_roll);
+bool reduce_alcohol_result_success(int random_percent, int rng_roll);
+
+// BP_DrinkResultEffect_MultiplyAlco::GetApplyResultToAlcohol (alias).
+int multiply_alco_apply(int alcohol, double multiplier);
+
+struct BlessingApplyStep {
+  int applied = 0;
+  int alcohol = 0;
+};
+// 0x144deae90 per-glass blessing application loop ([-99,99] clamp).
+BlessingApplyStep blessing_apply_step(int alcohol, int applied, int count);
+
+// 0x144ded20 RoundScaledCost helper with model nullopt/string semantics.
+int scale_round(double value, std::optional<double> factor_a,
+                std::optional<double> factor_b);
+
+// 0x144df5cd0 ResetFamRuleGauge: [new_gauge, new_overflow].
+FamGaugeAddResult gauge_reset(int gauge, int overflow, int max_gauge_raw);
+
+// U09 selector chance / weight helpers (0x144df6270 / 0x144ded240).
+float fam_weight_scale(int mode, int fam_cur, int fam_max);
+float effective_weight(int mode, int fam_cur, int fam_max, double weight);
+float selector_chance(bool gate, double chance_raw, int fam_cur, int fam_max);
+bool selector_uses_weighted(bool gate, double chance_raw, int fam_cur, int fam_max,
+                            int rand15);
+
+// U14/U18 deck helpers (0x141ea8830, SetupDrinkDeck 0x144df7710).
+int rand_range_inclusive(int min_value, int max_value, int rand15);
+std::optional<std::array<int, 3>> pattern_pick(const std::vector<std::array<int, 3>>& patterns,
+                                               int rand15);
+std::vector<DrinkStrength> pattern_slots(int strong_count, int weak_count);
+bool fallback_slot_strong(int rand15);
+std::vector<DrinkStrength> fallback_pattern(const std::vector<int>& rand15_values);
+
+// U18/U19/U20/U21 cost helper 0x144ded2b0.
+int overkill_cost(int fam_cur, int player_cur, int row_value, bool row_present = true,
+                  bool is_overkill = false, int fam_overflow = 0,
+                  bool item_present = false, int coin_per_alcohol = 5);
+int coin_cost(int count, std::optional<double> multiplier, std::optional<double> row_float);
+
+// U19 CanUseTrick gate 0x144ded680 branch order.
+struct TrickGateInput {
+  bool skill_present = true;
+  bool a1_enabled = true;
+  bool sealed = false;
+  bool other_blocked = false;
+  bool has_player_status = true;
+  int player_current = 0;
+  int rank_required = 0;
+  bool fam_restriction = false;
+  bool has_fam_status = false;
+  int fam_current = 0;
+  bool single_restriction = false;
+  int restricted_id = -1;
+  int skill_id = 0;
+  int coin_lock_count = 0;
+  bool has_progress = true;
+  int coin_balance = 0;
+  int coins_spent = 0;
+  int coin_cost = 0;
+};
+struct TrickGateResult {
+  bool allowed = true;
+  int reason = 0;
+};
+TrickGateResult trick_gate_reason(const TrickGateInput& input);
+
+// U20/U23 base alcohol max and player level curves (0x144e07e80 / 0x144e0a7b0 /
+// 0x144e0b670 / 0x144e07fb0).
+int base_alcohol_max(int a240 = 0, int a23c = 0, int prog_2b0 = 0,
+                     int prog_248 = 0, int cap = 0x7fffffff);
+std::vector<int> cumulative_xp_table(const std::vector<int>& normal_xp,
+                                     const std::vector<int>& hard_xp,
+                                     bool use_hard = false);
+int max_player_level(int row_count, bool has_table = true, int rule_cap = 0);
+int calc_level_for_xp(int xp, const std::vector<int>& normal_xp,
+                      const std::vector<int>& hard_xp, bool use_hard = false,
+                      int max_level = 20);
+
+// U18/U24 deck template and LockRandomTrickType helpers.
+// 0x144df22f0 copies the incoming pointer array in order.
+template <typename T>
+std::vector<T> init_deck_templates(const std::vector<T>& incoming) {
+  return std::vector<T>(incoming);
+}
+
+struct RandomTrickFilterEntry {
+  bool present = true;
+  bool sealed = false;
+  bool valid = true;
+  int skill_id = 0;
+};
+struct LockRandomTrickFilterResult {
+  std::vector<int> seal_indices;
+  std::vector<int> match_indices;
+};
+LockRandomTrickFilterResult lock_random_trick_filter(
+    const std::vector<RandomTrickFilterEntry>& entries, int locked_id,
+    bool gate_enabled = true);
+
+// Cooked skill rank payloads (DA_SkillItemV2_0001/0003/0004/0005/0006/0007/0008/0009).
+int clear_cards_replacement_count(int rank);
+int doping_liver_item_id(int rank);
+int doping_draw_count(int last_drink_glasses);
+int multiply_alcohol_rank_multiplier(int rank);
+int coinflip_rotate_speed_percent(int rank);
+int coinflip_animation_enum(int rotate_speed_percent);
+int confusion_success_percent(int rank);
+int breakthrough_check_count(int rank);
+int breakthrough_chance_percent(int rank);
+int cool_off_player_delta(int rank);
+int cool_off_max_delta(int rank);
+int check_bonus_chance_percent(int rank);
+
+struct RuleHooks {
   // U02: RequiredFamAlcoholPercent semantics (rule 0006 = 50). Receives the
   // reference answer (hypothesis: fam_intoxication >= required% of fam_max).
   std::function<bool(const FamRuleDef& rule, int fam_intoxication, int fam_alcohol_max,
@@ -894,7 +1027,7 @@ struct SkillRankParameters {
   int intoxication_delta = 0; // -8/-8/-8/-10
   int alcohol_max_delta = 0;  // -3/-2/-1/-1
   // 0004 Demon's Blessing
-  int glass_abv_multiplier = 1; // 2/3/4/5 (payload 0 on Lv.1 means default x2; U22)
+  int glass_abv_multiplier = 1; // 2/3/4/5 (rank0 CDO default x2; U22 resolved)
   // 0005 Bell of Confusion
   int fam_drinks_glasses = 2;
   int success_chance = 0; // 50/70/90/100
@@ -907,10 +1040,10 @@ struct SkillRankParameters {
   int liver_tier = 0;    // 1..4
   int liver_card_id = 0; // 101..104
   // 0008 Heaven or Hell
-  int coin_spin_speed_percent = 100; // 100/50/25/10 (payload 0 on Lv.1 means 100; U22)
+  int coin_spin_speed_percent = 100; // 100/50/25/10 (rank0 CDO default 100; U22 resolved)
   // 0009 Pukey Kiss
   bool shifts_gain_to_fam = false;
-  int forced_check_cards = 0; // 0/1/2/3 (localized text; raw ClearCards payload mismatch -> U15)
+  int forced_check_cards = 0; // 0/1/2/3 replacement Checks (U15 resolved)
   // 0010 Resetting Shot
   bool rerolls_hand_cards = false;
   int bonus_check_chance = 0; // 0/25/50/100

@@ -2241,13 +2241,7 @@ ScenarioResult run_full_round_scenario(std::uint64_t rng_seed) {
     deps.navigation = std::make_shared<MemoryMapNavigationService>();
     deps.game_menu = std::make_shared<MemoryGameMenuService>();
 
-    // Host policy for U01 (strong/weak classification is unresolved in b05/g01):
-    // identical synthetic test policy to tests/test_bar_rules.cpp (10/30 weak,
-    // everything else strong). Not claimed to be the original game mapping.
-    deps.rule_hooks.classify_drink = [](int drink_id) {
-        return (drink_id == 10 || drink_id == 30) ? bar::DrinkStrength::Weak
-                                                  : bar::DrinkStrength::Strong;
-    };
+    // U01 strong/weak classification is recovered (Alcohol >= 4); no hook needed.
     // Host policy for U08 (victory coin base unresolved): 100 coins base so the
     // BustBartender reward path produces a deterministic, visible coin change.
     deps.scoring_hooks.victory_coin_reward = [](const scoring::VictoryCoinInput&)

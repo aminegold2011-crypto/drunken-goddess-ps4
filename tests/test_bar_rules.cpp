@@ -52,18 +52,6 @@ RuleContext base_ctx() {
   return ctx;
 }
 
-// Test-only synthetic strong/weak classification (10/30 weak, everything else
-// strong). The production module never guesses this mapping (U01).
-DrinkStrength test_classify(int drink_id) {
-  return (drink_id == 10 || drink_id == 30) ? DrinkStrength::Weak : DrinkStrength::Strong;
-}
-
-RuleHooks classify_hooks() {
-  RuleHooks hooks;
-  hooks.classify_drink = [](int drink_id) { return test_classify(drink_id); };
-  return hooks;
-}
-
 int count_events(const std::vector<BarEvent>& events, EventType type) {
   int count = 0;
   for (const BarEvent& event : events) {
@@ -422,7 +410,7 @@ DG_TEST(bar_rules_evidence_and_transitions) {
   DG_CHECK(find_evidence("NOT-A-RULE") == nullptr);
 
   const auto& unresolved = unresolved_mechanics();
-  DG_CHECK_EQ(unresolved.size(), 22u);
+  DG_CHECK_EQ(unresolved.size(), 18u);
   for (std::size_t i = 0; i < unresolved.size(); ++i) {
     const UnresolvedMechanic& item = unresolved[i];
     DG_CHECK(!item.id.empty());
@@ -439,14 +427,16 @@ DG_TEST(bar_rules_evidence_and_transitions) {
       DG_CHECK(item.id != unresolved[j].id);
     }
   }
-  DG_CHECK(find_unresolved("U01") != nullptr);
-  DG_CHECK(find_unresolved("U15") != nullptr);
   DG_CHECK(find_unresolved("U24") != nullptr);
+  DG_CHECK(find_unresolved("U01") == nullptr);  // resolved: DRINK-CLASSIFY
+  DG_CHECK(find_unresolved("U15") == nullptr);  // resolved: Pukey Kiss ClearCards
+  DG_CHECK(find_unresolved("U22") == nullptr);  // resolved: rank payload defaults
+  DG_CHECK(find_unresolved("U23") == nullptr);  // resolved: LEVEL
   DG_CHECK(find_unresolved("U11") == nullptr);  // resolved: FEMME-TRIGGER
   DG_CHECK(find_unresolved("U13") == nullptr);  // resolved: DRINKER-SET-CURRENT
   DG_CHECK(find_unresolved("U99") == nullptr);
 
-  // Hook/proof register: 12 active blocked hooks + 3 removed proven hooks.
+  // Hook/proof register: 11 active blocked hooks + 4 removed proven hooks.
   const auto& hooks = hook_registry();
   DG_CHECK_EQ(hooks.size(), 15u);
   for (std::size_t i = 0; i < hooks.size(); ++i) {
@@ -478,6 +468,10 @@ DG_TEST(bar_rules_evidence_and_transitions) {
       DG_CHECK(b.hook != hooks[j].hook);
     }
   }
+  const HookBinding* removed_classify = find_hook_binding("classify_drink");
+  DG_REQUIRE(removed_classify != nullptr);
+  DG_CHECK(removed_classify->status == HookStatus::RemovedProven);
+  DG_CHECK_EQ(S(removed_classify->evidence_key), std::string("DRINK-CLASSIFY"));
   const HookBinding* removed_divide = find_hook_binding("divide_round");
   DG_REQUIRE(removed_divide != nullptr);
   DG_CHECK(removed_divide->status == HookStatus::RemovedProven);
@@ -499,8 +493,8 @@ DG_TEST(bar_rules_evidence_and_transitions) {
       ++removed_hooks;
     }
   }
-  DG_CHECK_EQ(active_hooks, 12u);
-  DG_CHECK_EQ(removed_hooks, 3u);
+  DG_CHECK_EQ(active_hooks, 11u);
+  DG_CHECK_EQ(removed_hooks, 4u);
   const HookBinding* fam_halve = find_hook_binding("fam_activation_halve");
   DG_REQUIRE(fam_halve != nullptr);
   DG_CHECK(fam_halve->status == HookStatus::ActiveBlocked);
@@ -1261,7 +1255,7 @@ DG_TEST(bar_rules_bottle_options) {
 
 DG_TEST(bar_rules_transforms_and_deck) {
   const RulesCatalog& catalog = default_catalog();
-  const RuleHooks hooks = classify_hooks();
+  const RuleHooks hooks;
 
   // SpecificDrink 0010 -> 0030 (rate 30) then 0010 -> 0040 (rate 100); both need
   // target unlocked.
@@ -1299,7 +1293,8 @@ DG_TEST(bar_rules_transforms_and_deck) {
     DG_CHECK_EQ(reference_resolve_transform(catalog, 999, unlocked_all, hooks, rng), 999);
   }
 
-  // AlcoholType-source transform requires classify_drink hook; no hook -> no match.
+  // U01 resolved: AlcoholType-source transform uses Alcohol >= 4 directly.
+  // Drink 10 (Alcohol 1) is Weak -> transforms; drink 20 (Alcohol 5) is Strong.
   RulesCatalog custom = catalog;
   custom.main_rule.drink_transform_rules.clear();
   TransformRuleDef type_rule;
@@ -1311,27 +1306,12 @@ DG_TEST(bar_rules_transforms_and_deck) {
   custom.main_rule.drink_transform_rules.push_back(type_rule);
   {
     DeterministicRng rng(1);
-    DG_CHECK_EQ(reference_resolve_transform(custom, 10, {10}, hooks, rng), 30);
+    DG_CHECK_EQ(reference_resolve_transform(custom, 10, {10}, RuleHooks{}, rng), 30);
     DeterministicRng rng2(1);
-    RuleHooks strong_hooks;
-    strong_hooks.classify_drink = [](int) { return DrinkStrength::Strong; };
-    DG_CHECK_EQ(reference_resolve_transform(custom, 10, {10}, strong_hooks, rng2), 10);
-    DeterministicRng rng3(1);
-    DG_CHECK_EQ(reference_resolve_transform(custom, 10, {10}, RuleHooks{}, rng3), 10);
+    DG_CHECK_EQ(reference_resolve_transform(custom, 20, {10}, RuleHooks{}, rng2), 20);
   }
 
-  // Deck building without classify_drink must refuse with U01 (no invented map).
   RuleContext ctx = base_ctx();
-  {
-    DeterministicRng rng(2024);
-    const DeckBuildResult refused = build_turn_glasses(catalog, ctx, 0, rng, RuleHooks{});
-    DG_CHECK(!refused.ok);
-    DG_CHECK_EQ(S(refused.unresolved_id), std::string("U01"));
-    DG_CHECK(refused.error.find("U01") != std::string::npos);
-    DG_CHECK_EQ(refused.pattern_index, -1);
-    DG_CHECK(refused.glasses.empty());
-  }
-
   DeterministicRng rng(2024);
   const DeckBuildResult deck = build_turn_glasses(catalog, ctx, 0, rng, hooks);
   DG_REQUIRE(deck.ok);
@@ -1401,24 +1381,9 @@ DG_TEST(bar_rules_transforms_and_deck) {
   DG_CHECK(seen_patterns[2]);
   DG_CHECK(seen_patterns[3]);
 
-  // Unknown classification for a pool drink -> U01 refusal.
-  {
-    RuleHooks unknown_hooks;
-    unknown_hooks.classify_drink = [](int drink_id) {
-      return drink_id == 10 ? DrinkStrength::Unknown : DrinkStrength::Strong;
-    };
-    DeterministicRng r(2024);
-    const DeckBuildResult d = build_turn_glasses(catalog, ctx, 0, r, unknown_hooks);
-    if (d.pattern_index != 3) {  // pattern 3 has only strong draws
-      DG_CHECK(!d.ok);
-      DG_CHECK_EQ(S(d.unresolved_id), std::string("U01"));
-      DG_CHECK(d.error.find("unknown strength") != std::string::npos);
-    }
-  }
-
   // sample_drinks hook receives reference picks and can replace them.
   {
-    RuleHooks sample_hooks = classify_hooks();
+    RuleHooks sample_hooks;
     int calls = 0;
     int total_returned = 0;
     sample_hooks.sample_drinks = [&](const std::vector<BottleOption>& candidates, int count,
@@ -1461,7 +1426,7 @@ DG_TEST(bar_rules_transforms_and_deck) {
 
   // Wrong hook result size -> failure mentioning U14.
   {
-    RuleHooks bad_hooks = classify_hooks();
+    RuleHooks bad_hooks;
     bad_hooks.sample_drinks = [](const std::vector<BottleOption>&, int, int strength,
                                  RandomSource&, const std::vector<int>&) {
       return std::vector<int>{strength == 2 ? 20 : 10};  // only 1 pick, even if count 2/3
@@ -1476,7 +1441,7 @@ DG_TEST(bar_rules_transforms_and_deck) {
   {
     RuleContext transform_ctx = base_ctx();
     transform_ctx.unlocked_drinks = {10, 20, 30, 40};
-    RuleHooks transform_hooks = classify_hooks();
+    RuleHooks transform_hooks;
     int transform_calls = 0;
     transform_hooks.resolve_transform =
         [&](int drink_id, const std::vector<int>& unlocked, const RulesCatalog&,
@@ -1520,7 +1485,7 @@ DG_TEST(bar_rules_transforms_and_deck) {
 
   // Transform hook returning an unknown drink id -> error with U03.
   {
-    RuleHooks bad_hooks = classify_hooks();
+    RuleHooks bad_hooks;
     bad_hooks.resolve_transform =
         [](int, const std::vector<int>&, const RulesCatalog&, const RuleHooks&, RandomSource&) {
           return 9999;
@@ -2305,12 +2270,12 @@ DG_TEST(bar_rules_rank_parameters) {
     DG_CHECK_EQ(p.alcohol_max_delta, cool_max[rank]);
   }
 
-  // 0004 Demon's Blessing: rank0 payload 0 -> default x2 (U22 flag), 3/4/5.
+  // 0004 Demon's Blessing: rank0 payload absent -> BP CDO x2 (U22 resolved), 3/4/5.
   {
-    std::string_view unresolved;
+    std::string_view unresolved = "sentinel";
     SkillRankParameters p = rank_parameters(catalog, 4, 0, &unresolved);
     DG_CHECK_EQ(p.glass_abv_multiplier, 2);
-    DG_CHECK_EQ(S(unresolved), std::string("U22"));
+    DG_CHECK(unresolved.empty());
     p = rank_parameters(catalog, 4, 1, &unresolved);
     DG_CHECK_EQ(p.glass_abv_multiplier, 3);
     DG_CHECK(unresolved.empty());
@@ -2345,12 +2310,12 @@ DG_TEST(bar_rules_rank_parameters) {
     DG_CHECK_EQ(p.liver_card_id, 101 + rank);
   }
 
-  // 0008 Heaven or Hell: rank0 payload 0 -> 100% spin speed (U22), 50/25/10.
+  // 0008 Heaven or Hell: rank0 payload absent -> CDO 100% spin speed (U22 resolved).
   {
-    std::string_view unresolved;
+    std::string_view unresolved = "sentinel";
     SkillRankParameters p = rank_parameters(catalog, 8, 0, &unresolved);
     DG_CHECK_EQ(p.coin_spin_speed_percent, 100);
-    DG_CHECK_EQ(S(unresolved), std::string("U22"));
+    DG_CHECK(unresolved.empty());
     p = rank_parameters(catalog, 8, 1, &unresolved);
     DG_CHECK_EQ(p.coin_spin_speed_percent, 50);
     DG_CHECK(unresolved.empty());
@@ -2358,14 +2323,14 @@ DG_TEST(bar_rules_rank_parameters) {
     DG_CHECK_EQ(rank_parameters(catalog, 8, 3, nullptr).coin_spin_speed_percent, 10);
   }
 
-  // 0009 Pukey Kiss: shifts gain; localized forced checks 0/1/2/3 vs raw
-  // ClearCards payload 1/1/2/3 -> U15 flagged on every rank.
+  // 0009 Pukey Kiss: shifts gain; ClearCards queue 0/1/2/3 Check replacements
+  // on the next draw (U15 resolved).
   for (int rank = 0; rank < 4; ++rank) {
-    std::string_view unresolved;
+    std::string_view unresolved = "sentinel";
     const SkillRankParameters p = rank_parameters(catalog, 9, rank, &unresolved);
     DG_CHECK(p.shifts_gain_to_fam);
     DG_CHECK_EQ(p.forced_check_cards, rank);
-    DG_CHECK_EQ(S(unresolved), std::string("U15"));
+    DG_CHECK(unresolved.empty());
     bool has_clear = false;
     for (const SkillEffectRef& e : p.effects) {
       if (e.effect == EffectClass::ClearCards) {
@@ -2939,27 +2904,31 @@ DG_TEST(bar_rules_key_items_and_levels) {
   DG_CHECK_EQ(unknown.unlocked_drinks.size(), 1u);
   DG_CHECK(unknown.events.empty());
 
-  // Level lookup by XP threshold (normal and hard).
+  // U23 resolved: CalcLevelForXP accumulates per-level thresholds
+  // (normal cumulative: 0,30,63,100,141,...; hard: 0,33,71,115,...).
   const LevelRowDef* lvl = level_for_xp(catalog, -1, false);
-  DG_CHECK(lvl == nullptr);
+  DG_REQUIRE(lvl != nullptr);
+  DG_CHECK_EQ(lvl->level, 1);
   lvl = level_for_xp(catalog, 0, false);
   DG_REQUIRE(lvl != nullptr);
   DG_CHECK_EQ(lvl->level, 1);
   DG_CHECK_EQ(level_for_xp(catalog, 29, false)->level, 1);
   DG_CHECK_EQ(level_for_xp(catalog, 30, false)->level, 2);
-  DG_CHECK_EQ(level_for_xp(catalog, 32, false)->level, 2);
-  DG_CHECK_EQ(level_for_xp(catalog, 33, false)->level, 3);
-  DG_CHECK_EQ(level_for_xp(catalog, 40, false)->level, 4);
-  DG_CHECK_EQ(level_for_xp(catalog, 124, false)->level, 19);
-  DG_CHECK_EQ(level_for_xp(catalog, 125, false)->level, 20);
+  DG_CHECK_EQ(level_for_xp(catalog, 62, false)->level, 2);
+  DG_CHECK_EQ(level_for_xp(catalog, 63, false)->level, 3);
+  DG_CHECK_EQ(level_for_xp(catalog, 100, false)->level, 4);
+  DG_CHECK_EQ(level_for_xp(catalog, 1247, false)->level, 19);
+  DG_CHECK_EQ(level_for_xp(catalog, 1371, false)->level, 19);
+  DG_CHECK_EQ(level_for_xp(catalog, 1372, false)->level, 20);
   DG_CHECK_EQ(level_for_xp(catalog, 9999, false)->level, 20);
-  // Hard mode uses xp_to_this_level_hard.
+  // Hard mode uses xp_to_this_level_hard thresholds when >= 0.
   DG_CHECK_EQ(level_for_xp(catalog, 32, true)->level, 1);
   DG_CHECK_EQ(level_for_xp(catalog, 33, true)->level, 2);
-  DG_CHECK_EQ(level_for_xp(catalog, 37, true)->level, 2);
-  DG_CHECK_EQ(level_for_xp(catalog, 38, true)->level, 3);
-  DG_CHECK_EQ(level_for_xp(catalog, 191, true)->level, 20);
-  DG_CHECK(level_for_xp(catalog, -1, true) == nullptr);
+  DG_CHECK_EQ(level_for_xp(catalog, 70, true)->level, 2);
+  DG_CHECK_EQ(level_for_xp(catalog, 71, true)->level, 3);
+  DG_CHECK_EQ(level_for_xp(catalog, 1933, true)->level, 19);
+  DG_CHECK_EQ(level_for_xp(catalog, 1934, true)->level, 20);
+  DG_CHECK_EQ(level_for_xp(catalog, -1, true)->level, 1);
 }
 
 DG_TEST(bar_rules_p39_vectors_v001_v159) {
