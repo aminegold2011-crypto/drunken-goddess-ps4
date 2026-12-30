@@ -1,0 +1,11 @@
+--- a/scripts/taming/prepare_project.py
++++ b/scripts/taming/prepare_project.py
+@@ -110,7 +110,7 @@
+             new_text, n = pattern.subn(r"\g<1>1\g<2>", text)
+             if n:
+                 open(path, "w", encoding="utf-8").write(new_text)
+-                patched.append(os.path.relpath(path, project))
++                patched.append(os.path.relpath(path, project).replace(os.sep, "/"))
+             elif not re.search(r"\n    Editor:\n      enabled: 1\n", text):
+                 raise PrepareError("plugin meta has no Editor platform entry: " + path)
+     if len(patched) < min_patched:

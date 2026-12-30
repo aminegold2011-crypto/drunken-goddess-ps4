@@ -1,0 +1,388 @@
+{
+  "schema": 1,
+  "agent": "agent-35",
+  "task": "tam01",
+  "helper_branch": "agent-35/help-tam01",
+  "notes": [
+    "Owner agent-33 already delivered taming/bootstrap and taming/tam01 on branch agent-33/tam01 @8eddca67bd8908befd0e8fa5a4d57dafa90c2d78; agent-35 did not duplicate or modify those paths.",
+    "This file records independent verification of that bootstrap from a clean workdir plus agent-35 layered Roslyn compile evidence and inventory cross-checks.",
+    "No Unity Editor import/build and no PS4/iOS hardware build were executed; compile evidence is Roslyn csc against Unity 6000.0.85f1 Managed/NetStandard reference DLLs."
+  ],
+  "pinned_inputs_observed": {
+    "outer_export_zip": {
+      "path": "C:\\taming\\taming-unity-export.zip",
+      "bytes": 269133563,
+      "sha256": "33eb2a52cd7fe92503a73131803a1295b984d2d75b5d41b2efab88c4c51d9c13"
+    },
+    "outer_scripts_zip": {
+      "path": "C:\\taming\\taming-scripts.zip",
+      "bytes": 1812178,
+      "sha256": "306623d1d7cc2c01d5d78635ddc95f3739ec83102254d1d46f4a3eff17054862"
+    },
+    "inner_export_zip": {
+      "path": "C:\\taming\\export\\taming-unity-export.zip",
+      "bytes": 266940036,
+      "sha256": "af45c31ca0628933db5eff291edd0de1eefb25551ce207baf899e6fb274f4016"
+    },
+    "inner_scripts_zip": {
+      "path": "C:\\taming\\scripts\\taming-scripts.zip",
+      "bytes": 2137841,
+      "sha256": "222bc0ee585fb1c4085a8e0b7ab42cc2b7b4998162f5bca8b11be478d7dd8c40"
+    },
+    "manifest_matches_observed": true
+  },
+  "owner_bootstrap_clean_verification": {
+    "owner_branch": "agent-33/tam01",
+    "owner_commit": "8eddca67bd8908befd0e8fa5a4d57dafa90c2d78",
+    "workdir": "C:\\taming-verify-a35",
+    "workdir_removed_before_run": true,
+    "command": "python C:\\taming\\owner-tam01\\taming\\bootstrap\\bootstrap.py --workdir C:\\taming-verify-a35",
+    "exit_code": 0,
+    "prepare_stdout": [
+      "Prepared UnityProject: 331 scripts, 24 plugin DLLs, 9 scenes, Unity 6000.0.85f1",
+      "prepare_project OK: extracted=7136 dropped=3 plugin_metas_patched=24 library_preserved=False"
+    ],
+    "post_conditions": "iOSBuild.cs hash matches, 24 plugin metas Editor-enabled, 0 Editor-disabled",
+    "inventory_check": "CHECK OK: expected_inventory.json matches expected inventory baseline",
+    "fresh_inventory_summary": {
+      "unity_version": "6000.0.85f1",
+      "assets_files": 7115,
+      "meta_files": 3552,
+      "unique_guids": 3552,
+      "duplicate_guid_count": 0,
+      "assets_without_meta": 11,
+      "cs_without_meta": 11,
+      "acs_cs_without_meta": 9,
+      "firstpass_cs_without_meta": 1,
+      "editor_cs_without_meta": 1,
+      "acs_scripts_total": 331,
+      "acs_dummy_stub": 295,
+      "acs_empty_decompile_failed": 2,
+      "acs_non_dummy_syntax_error": 15,
+      "acs_non_dummy_il_damaged": 9,
+      "acs_non_dummy_clean_or_semantic_risk": 10,
+      "acs_il_warning_files": 24,
+      "acs_il_warning_occurrences": 946,
+      "acs_method_not_found_files": 16,
+      "acs_method_not_found_occurrences": 215,
+      "acs_method_not_found_unique_addresses": 25,
+      "acs_error_near_il_files": 15,
+      "acs_error_near_il_occurrences": 72,
+      "acs_expected_got_files": 24,
+      "acs_expected_got_occurrences": 829,
+      "acs_unknown_result_type_files": 17,
+      "acs_unknown_result_type_occurrences": 98,
+      "firstpass_scripts_total": 8,
+      "firstpass_dummy_stub": 0,
+      "firstpass_syntax_error_files": 1,
+      "firstpass_il_warning_files": 8,
+      "firstpass_method_not_found_occurrences": 281,
+      "cs_scripts_referenced_by_scene_or_prefab": 173,
+      "cs_scripts_unreferenced": 158,
+      "prefabs_scanned": 34,
+      "shader_total": 59,
+      "shader_dummy_stub": 59,
+      "shader_with_meta": 59,
+      "shader_referenced_by_materials": 20,
+      "shader_unreferenced_by_materials": 39,
+      "material_total": 54,
+      "material_unresolved_shader": 0,
+      "yaml_files_scanned": 1690,
+      "unresolved_builtin_e000": 28,
+      "unresolved_builtin_f000": 12,
+      "unresolved_non_builtin_refs": 2,
+      "unresolved_non_builtin_guids": 2,
+      "build_scene_count": 9,
+      "scene_missing_script_refs": 3,
+      "scene_unresolved_script_refs": 2,
+      "plugin_dll_count": 24,
+      "plugin_meta_count": 24,
+      "plugin_editor_enabled_count": 24,
+      "manifest_dependency_count": 31
+    },
+    "log_local_path": "C:\\taming\\owner_bootstrap_verify.log",
+    "log_sha256": "efb848d6cda035d4a4c944074126706689f5d3cd27da98762dfdafdd7fcfe79a"
+  },
+  "scripts_artifact_staleness": {
+    "inner_scripts_zip_extracted_files": 738,
+    "dll_meta_count": 25,
+    "editor_disabled_before_prepare": 25,
+    "editor_enabled_before_prepare": 0,
+    "dropped_like_files_present": [
+      "Assets/Plugins/Assembly-CSharp-firstpass/Properties/AssemblyInfo.cs",
+      "Assets/Plugins/UnityEngine.UnityConsentModule.dll",
+      "Assets/Plugins/UnityEngine.UnityConsentModule.dll.meta"
+    ],
+    "conclusion": "taming-scripts artifact is a pre-prepare snapshot; the owner bootstrap correctly uses the inner export zip and re-runs prepare_project.py."
+  },
+  "fresh_vs_original_project": {
+    "original_project": "C:\\taming\\UnityProject",
+    "fresh_project": "C:\\taming-verify-a35\\UnityProject",
+    "agent35_inventory_json_sha256_original": "6ee3e0bc1348973b92f7b7cfe9aa78a8e3dd3d4e14384178ffc0845bd2cf1a02",
+    "agent35_inventory_json_sha256_fresh": "6ee3e0bc1348973b92f7b7cfe9aa78a8e3dd3d4e14384178ffc0845bd2cf1a02",
+    "agent35_inventory_json_identical": true,
+    "agent35_inventory_markdown_sha256_original": "94b39f9002ae821a0702eb6aa7faf335619f9d9b0530367ec8f3c830a7c82170",
+    "agent35_inventory_markdown_sha256_fresh": "94b39f9002ae821a0702eb6aa7faf335619f9d9b0530367ec8f3c830a7c82170",
+    "agent35_inventory_markdown_identical": true,
+    "fresh_compile_probe_counts_identical": true,
+    "fresh_compile_probe_note": "Fresh workdir compile run produced identical per-layer counts/codes; only nondeterministic compiler diagnostic ordering differed in sample_errors/sample_warnings."
+  },
+  "owner_inventory_vs_agent35": {
+    "agree": {
+      "unity_version": "6000.0.85f1",
+      "meta_files": 3552,
+      "unique_guids": 3552,
+      "duplicate_guid_count": 0,
+      "missing_cs_meta": 11,
+      "acs_scripts": 331,
+      "acs_dummy_stubs": 295,
+      "acs_empty": 2,
+      "acs_non_dummy": 34,
+      "acs_il_comment_files": 24,
+      "acs_il_comment_occurrences": 946,
+      "acs_method_not_found_files": 16,
+      "acs_method_not_found_occurrences": 215,
+      "acs_error_near_il_files": 15,
+      "acs_error_near_il_occurrences": 72,
+      "firstpass_scripts": 8,
+      "shader_total": 59,
+      "shader_stubs": 59,
+      "material_total": 54,
+      "material_unresolved_shader": 0,
+      "unresolved_non_builtin_guids": 2,
+      "unresolved_non_builtin_refs": 2,
+      "scene_missing_script_refs": 3,
+      "scene_unresolved_script_refs": 2,
+      "build_scenes": 9,
+      "plugin_dlls": 24,
+      "plugin_meta_editor_enabled": 24,
+      "manifest_dependencies": 31
+    },
+    "agent35_additional_counts": {
+      "acs_recovered": 34,
+      "acs_recovered_with_il_comments": 24,
+      "acs_recovered_without_il_comments": 10,
+      "marker_totals": {
+        "error_placeholder": {
+          "occurrences": 72,
+          "files": 15
+        },
+        "stack_underflow": {
+          "occurrences": 72,
+          "files": 15
+        },
+        "method_not_found": {
+          "occurrences": 215,
+          "files": 16
+        },
+        "invalid_instruction": {
+          "occurrences": 10,
+          "files": 3
+        },
+        "not_implemented_instruction": {
+          "occurrences": 37,
+          "files": 10
+        },
+        "unknown_call_target": {
+          "occurrences": 17,
+          "files": 7
+        },
+        "unmanaged_memory_load": {
+          "occurrences": 512,
+          "files": 20
+        },
+        "indirect_jump": {
+          "occurrences": 13,
+          "files": 9
+        },
+        "il_comment": {
+          "occurrences": 946,
+          "files": 24
+        },
+        "constructor_002E": {
+          "occurrences": 65,
+          "files": 14
+        },
+        "console_writeline": {
+          "occurrences": 844,
+          "files": 21
+        },
+        "not_supported_ex_null": {
+          "occurrences": 23,
+          "files": 8
+        }
+      },
+      "shader_categories": {
+        "Project UI": 2,
+        "Spine": 6,
+        "TextMeshPro": 11,
+        "URP/Engine": 40
+      },
+      "material_categories": {
+        "Project UI": 2,
+        "Spine": 19,
+        "TextMeshPro": 32,
+        "URP/Engine": 1
+      },
+      "yaml_files_scanned": 1690,
+      "builtin_unresolved_occurrences": 40
+    }
+  },
+  "compile_probe_summary": {
+    "harness": "taming/tam01/agent35_compile_probe.py",
+    "csc_version": "4.14.0-3.26064.1 (450493a9)",
+    "dotnet_version": "11.0.101",
+    "reference_counts": {
+      "bcl": 121,
+      "unity_managed": 144,
+      "project_plugins": 24
+    },
+    "layers": {
+      "assembly_csharp_raw": {
+        "sources": 331,
+        "returncode": 1,
+        "errors": 142,
+        "error_file_count": 15,
+        "warnings": 0,
+        "codes": {
+          "CS1525": 72,
+          "CS1547": 70
+        }
+      },
+      "firstpass_raw": {
+        "sources": 8,
+        "returncode": 1,
+        "errors": 2,
+        "error_file_count": 1,
+        "warnings": 0,
+        "codes": {
+          "CS1525": 1,
+          "CS1547": 1
+        }
+      },
+      "iosbuild_editor": {
+        "sources": 1,
+        "returncode": 0,
+        "errors": 0,
+        "error_file_count": 0,
+        "warnings": 6,
+        "codes": {}
+      },
+      "assembly_csharp_remove_stack_void": {
+        "sources": 331,
+        "returncode": 1,
+        "errors": 2,
+        "error_file_count": 1,
+        "warnings": 0,
+        "codes": {
+          "CS1525": 2
+        }
+      },
+      "firstpass_remove_stack_line": {
+        "sources": 8,
+        "returncode": 1,
+        "errors": 236,
+        "error_file_count": 8,
+        "warnings": 44,
+        "codes": {
+          "CS0019": 12,
+          "CS0023": 5,
+          "CS0030": 100,
+          "CS0103": 4,
+          "CS0117": 17,
+          "CS0122": 8,
+          "CS0123": 1,
+          "CS0144": 6,
+          "CS0234": 4,
+          "CS0246": 66,
+          "CS0426": 4,
+          "CS1061": 8,
+          "CS1510": 1
+        }
+      },
+      "assembly_csharp_error_tokens_replaced": {
+        "sources": 331,
+        "returncode": 1,
+        "errors": 70,
+        "error_file_count": 15,
+        "warnings": 0,
+        "codes": {
+          "CS1547": 70
+        }
+      },
+      "assembly_csharp_missing_types": {
+        "sources": 331,
+        "returncode": 1,
+        "errors": 10,
+        "error_file_count": 2,
+        "warnings": 0,
+        "codes": {
+          "CS0246": 10
+        }
+      },
+      "assembly_csharp_synthetic_missing_type_stubs": {
+        "sources": 332,
+        "returncode": 1,
+        "errors": 1175,
+        "error_file_count": 24,
+        "warnings": 87,
+        "codes": {
+          "CS0019": 135,
+          "CS0023": 16,
+          "CS0030": 318,
+          "CS0037": 64,
+          "CS0103": 14,
+          "CS0104": 16,
+          "CS0117": 135,
+          "CS0122": 122,
+          "CS0131": 3,
+          "CS0165": 2,
+          "CS0177": 6,
+          "CS0191": 1,
+          "CS0234": 41,
+          "CS0246": 6,
+          "CS0266": 47,
+          "CS0426": 4,
+          "CS1061": 240,
+          "CS1073": 1,
+          "CS1510": 1,
+          "CS1661": 1,
+          "CS1678": 1,
+          "CS8172": 1
+        }
+      }
+    },
+    "missing_types": {
+      "ChatState": 1,
+      "MapPlayerData": 8,
+      "XwitterPost": 1
+    },
+    "unsafe_plugin_cs0234_count": 40
+  },
+  "selftest_patch": {
+    "upstream_prepare_sha256": "4ec511e3f391741e19a9c2b830c59434bf5467eec994f76edc0f57cb67763f74",
+    "patched_prepare_sha256": "b55385097b93c67422cf2838a2376e42d79b7f9f1d73b65bae983491725e8b59",
+    "patch_file": "taming/tam01/agent35_prepare_project_windows_selftest.patch",
+    "patch_sha256": "5d6fcdade794fdf959b67067a3faf24c29a65aade838414eeb7a83572570c41a",
+    "unpatched_selftest": "exit 1: AssertionError: ['Assets\\\\Plugins\\\\Test.dll.meta']",
+    "patched_selftest": "exit 0: selftest OK (Prepared UnityProject: 0 scripts, 1 plugin DLLs, 9 scenes, Unity 6000.0.85f1)"
+  },
+  "tool_versions": {
+    "python": "Python 3.12.10",
+    "dotnet_sdk_selected": "11.0.101",
+    "roslyn_csc": "4.14.0-3.26064.1 (450493a9)",
+    "unity_reference_source": "C:\\Unity6000\\Editor\\Data (copied from agent-9)"
+  },
+  "original_export_metadata_name_search": {
+    "file": "C:\\taming\\taming\\AuxiliaryFiles\\GameAssemblies\\Assembly-CSharp.dll",
+    "bytes": 4066304,
+    "ascii_occurrences": {
+      "ChatState": 1,
+      "XwitterPost": 1,
+      "MapPlayerData": 1,
+      "MassageDebugTool": 0,
+      "LanguageDebugSwitcher": 0
+    },
+    "note": "Presence of the three missing type names in the original exported managed DLL metadata supports recovering their definitions; it does not supply them. The two MassageRoom scripts are not present as names in this DLL."
+  }
+}

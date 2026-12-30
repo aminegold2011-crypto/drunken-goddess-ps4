@@ -1,0 +1,360 @@
+{
+  "schema": 1,
+  "harness": "agent35_compile_probe.py",
+  "target_unity": "6000.0.85f1",
+  "csc_version": "4.14.0-3.26064.1 (450493a9)",
+  "dotnet_version": "11.0.101",
+  "defines": "UNITY_EDITOR;UNITY_6000_0_OR_NEWER;UNITY_6000_0;UNITY_2021_2_OR_NEWER;UNITY_2021_3_OR_NEWER;UNITY_IOS;PLATFORM_IOS;ENABLE_MONO;NET_STANDARD_2_1;NETSTANDARD2_1;NETSTANDARD;UNITY_64",
+  "reference_counts": {
+    "bcl": 121,
+    "unity_managed": 144,
+    "project_plugins": 24
+  },
+  "layers": {
+    "assembly_csharp_raw": {
+      "sources": 331,
+      "returncode": 1,
+      "errors": 142,
+      "warnings": 0,
+      "error_file_count": 15,
+      "codes": {
+        "CS1525": 72,
+        "CS1547": 70
+      },
+      "warning_codes": {},
+      "per_file": {
+        "AlphaFade.cs": 4,
+        "CharacterInteractionMenu.cs": 8,
+        "ConfirmWindowManager.cs": 6,
+        "CustomerManager.cs": 2,
+        "DialogueManager.cs": 12,
+        "DialogueMarkup.cs": 4,
+        "DialogueTrigger.cs": 2,
+        "DoorOpen.cs": 2,
+        "FadeInOut.cs": 14,
+        "Letterbox16x9.cs": 6,
+        "LobbyLanguageManager.cs": 6,
+        "LobbyUIManager.cs": 22,
+        "MapManager.cs": 4,
+        "PlayerManager.cs": 12,
+        "VoiceReferenceReel.cs": 38
+      },
+      "sample_errors": [
+        "<probe>\\Assets\\Scripts\\Assembly-CSharp\\AlphaFade.cs(31,4): error CS1547: Keyword 'void' cannot be used in this context",
+        "<probe>\\Assets\\Scripts\\Assembly-CSharp\\CharacterInteractionMenu.cs(625,4): error CS1547: Keyword 'void' cannot be used in this context",
+        "<probe>\\Assets\\Scripts\\Assembly-CSharp\\MapManager.cs(241,6): error CS1547: Keyword 'void' cannot be used in this context",
+        "<probe>\\Assets\\Scripts\\Assembly-CSharp\\CharacterInteractionMenu.cs(625,54): error CS1525: Invalid expression term ';'",
+        "<probe>\\Assets\\Scripts\\Assembly-CSharp\\AlphaFade.cs(31,55): error CS1525: Invalid expression term ';'"
+      ],
+      "description": "All 331 Assembly-CSharp .cs files as exported; syntax errors from corrupt /*Error near IL_...: Stack underflow*/ declarations stop the compiler."
+    },
+    "firstpass_raw": {
+      "sources": 8,
+      "returncode": 1,
+      "errors": 2,
+      "warnings": 0,
+      "error_file_count": 1,
+      "codes": {
+        "CS1525": 1,
+        "CS1547": 1
+      },
+      "warning_codes": {},
+      "per_file": {
+        "DOTweenModuleUI.cs": 2
+      },
+      "sample_errors": [
+        "<probe>\\Assets\\Plugins\\Assembly-CSharp-firstpass\\DG\\Tweening\\DOTweenModuleUI.cs(247,8): error CS1547: Keyword 'void' cannot be used in this context",
+        "<probe>\\Assets\\Plugins\\Assembly-CSharp-firstpass\\DG\\Tweening\\DOTweenModuleUI.cs(247,59): error CS1525: Invalid expression term ';'"
+      ],
+      "description": "All 8 DOTween module .cs files in Assets/Plugins/Assembly-CSharp-firstpass as exported."
+    },
+    "iosbuild_editor": {
+      "sources": 1,
+      "returncode": 0,
+      "errors": 0,
+      "warnings": 6,
+      "error_file_count": 0,
+      "codes": {},
+      "warning_codes": {
+        "CS0618": 6
+      },
+      "per_file": {},
+      "sample_errors": [],
+      "sample_warnings": [
+        "<probe>\\Assets\\Editor\\iOSBuild.cs(172,3): warning CS0618: 'PlayerSettings.SetApplicationIdentifier(BuildTargetGroup, string)' is obsolete: 'Use SetApplicationIdentifier(NamedBuildTarget buildTarget, string identifier) in",
+        "<probe>\\Assets\\Editor\\iOSBuild.cs(189,3): warning CS0618: 'PlayerSettings.SetScriptingBackend(BuildTargetGroup, ScriptingImplementation)' is obsolete: 'Use SetScriptingBackend(NamedBuildTarget buildTarget, ScriptingImple",
+        "<probe>\\Assets\\Editor\\iOSBuild.cs(190,3): warning CS0618: 'PlayerSettings.SetArchitecture(BuildTargetGroup, int)' is obsolete: 'Use SetArchitecture(NamedBuildTarget buildTarget, int architecture) instead'"
+      ],
+      "description": "Assets/Editor/iOSBuild.cs compiled against Unity 6000.0.85f1 Editor managed refs."
+    },
+    "assembly_csharp_remove_stack_void": {
+      "sources": 331,
+      "returncode": 1,
+      "errors": 2,
+      "warnings": 0,
+      "error_file_count": 1,
+      "codes": {
+        "CS1525": 2
+      },
+      "warning_codes": {},
+      "per_file": {
+        "VoiceReferenceReel.cs": 2
+      },
+      "sample_errors": [
+        "copies\\acs_strip_stack\\VoiceReferenceReel.cs(1065,46): error CS1525: Invalid expression term 'string'",
+        "copies\\acs_strip_stack\\VoiceReferenceReel.cs(1137,47): error CS1525: Invalid expression term 'string'"
+      ],
+      "removed_stack_lines": 70,
+      "description": "Diagnostic only: delete `void obj = /*Error near IL_...: Stack underflow*/;` lines; exposes next syntax error in VoiceReferenceReel.cs."
+    },
+    "firstpass_remove_stack_line": {
+      "sources": 8,
+      "returncode": 1,
+      "errors": 236,
+      "warnings": 44,
+      "error_file_count": 8,
+      "codes": {
+        "CS0019": 12,
+        "CS0023": 5,
+        "CS0030": 100,
+        "CS0103": 4,
+        "CS0117": 17,
+        "CS0122": 8,
+        "CS0123": 1,
+        "CS0144": 6,
+        "CS0234": 4,
+        "CS0246": 66,
+        "CS0426": 4,
+        "CS1061": 8,
+        "CS1510": 1
+      },
+      "warning_codes": {
+        "CS0162": 1,
+        "CS8500": 43
+      },
+      "per_file": {
+        "DOTweenCYInstruction.cs": 3,
+        "DOTweenModuleAudio.cs": 3,
+        "DOTweenModulePhysics.cs": 39,
+        "DOTweenModulePhysics2D.cs": 14,
+        "DOTweenModuleSprite.cs": 13,
+        "DOTweenModuleUI.cs": 69,
+        "DOTweenModuleUnityVersion.cs": 75,
+        "DOTweenModuleUtils.cs": 20
+      },
+      "sample_errors": [
+        "copies\\firstpass_strip_stack\\DG\\Tweening\\DOTweenModulePhysics2D.cs(83,4): error CS0246: The type or namespace name '_003C_003Ec__DisplayClass0_0' could not be found (are you missing a using directive or an assembly reference?)",
+        "copies\\firstpass_strip_stack\\DG\\Tweening\\DOTweenModuleAudio.cs(17,4): error CS0246: The type or namespace name '_003C_003Ec__DisplayClass0_0' could not be found (are you missing a using directive or an assembly reference?)",
+        "copies\\firstpass_strip_stack\\DG\\Tweening\\DOTweenModulePhysics.cs(97,4): error CS0246: The type or namespace name '_003C_003Ec__DisplayClass0_0' could not be found (are you missing a using directive or an assembly reference?)",
+        "copies\\firstpass_strip_stack\\DG\\Tweening\\DOTweenModulePhysics.cs(105,90): error CS0030: Cannot convert type 'object*' to 'UnityEngine.Vector3'",
+        "copies\\firstpass_strip_stack\\DG\\Tweening\\DOTweenModuleUtils.cs(243,63): error CS0123: No overload for 'SetOrientationOnPath' matches delegate 'Action<PathOptions, object, Quaternion, object>'"
+      ],
+      "sample_warnings": [
+        "copies\\firstpass_strip_stack\\DG\\Tweening\\DOTweenModulePhysics.cs(105,100): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('object')",
+        "copies\\firstpass_strip_stack\\DG\\Tweening\\DOTweenModulePhysics.cs(122,100): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('object')",
+        "copies\\firstpass_strip_stack\\DG\\Tweening\\DOTweenModulePhysics.cs(139,100): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('object')"
+      ],
+      "missing_type_counts": {
+        "_003C_003Ec__DisplayClass0_0": 5,
+        "_003C_003Ec__DisplayClass10_0": 2,
+        "_003C_003Ec__DisplayClass11_0": 1,
+        "_003C_003Ec__DisplayClass12_0": 1,
+        "_003C_003Ec__DisplayClass13_0": 1,
+        "_003C_003Ec__DisplayClass14_0": 1,
+        "_003C_003Ec__DisplayClass15_0": 1,
+        "_003C_003Ec__DisplayClass16_0": 1,
+        "_003C_003Ec__DisplayClass17_0": 1,
+        "_003C_003Ec__DisplayClass18_0": 1,
+        "_003C_003Ec__DisplayClass19_0": 1,
+        "_003C_003Ec__DisplayClass1_0": 5,
+        "_003C_003Ec__DisplayClass20_0": 1,
+        "_003C_003Ec__DisplayClass21_0": 1,
+        "_003C_003Ec__DisplayClass22_0": 1,
+        "_003C_003Ec__DisplayClass23_0": 1,
+        "_003C_003Ec__DisplayClass24_0": 1,
+        "_003C_003Ec__DisplayClass25_0": 1,
+        "_003C_003Ec__DisplayClass26_0": 1,
+        "_003C_003Ec__DisplayClass27_0": 1,
+        "_003C_003Ec__DisplayClass28_0": 1,
+        "_003C_003Ec__DisplayClass2_0": 4,
+        "_003C_003Ec__DisplayClass30_0": 1,
+        "_003C_003Ec__DisplayClass31_0": 1,
+        "_003C_003Ec__DisplayClass32_0": 1,
+        "_003C_003Ec__DisplayClass33_0": 1,
+        "_003C_003Ec__DisplayClass34_0": 1,
+        "_003C_003Ec__DisplayClass35_0": 1,
+        "_003C_003Ec__DisplayClass36_0": 1,
+        "_003C_003Ec__DisplayClass37_0": 1,
+        "_003C_003Ec__DisplayClass38_0": 1,
+        "_003C_003Ec__DisplayClass39_0": 1,
+        "_003C_003Ec__DisplayClass3_0": 4,
+        "_003C_003Ec__DisplayClass40_0": 1,
+        "_003C_003Ec__DisplayClass41_0": 1,
+        "_003C_003Ec__DisplayClass4_0": 2,
+        "_003C_003Ec__DisplayClass5_0": 3,
+        "_003C_003Ec__DisplayClass6_0": 1,
+        "_003C_003Ec__DisplayClass7_0": 3,
+        "_003C_003Ec__DisplayClass8_0": 4,
+        "_003C_003Ec__DisplayClass9_0": 3
+      },
+      "removed_stack_lines": 1,
+      "description": "Diagnostic only: delete 1 stack-underflow line in DOTweenModuleUI.cs; exposes missing closure/nested types and pointer/unsafe casts in decompiled DOTween modules."
+    },
+    "assembly_csharp_error_tokens_replaced": {
+      "sources": 331,
+      "returncode": 1,
+      "errors": 70,
+      "warnings": 0,
+      "error_file_count": 15,
+      "codes": {
+        "CS1547": 70
+      },
+      "warning_codes": {},
+      "per_file": {
+        "AlphaFade.cs": 2,
+        "CharacterInteractionMenu.cs": 4,
+        "ConfirmWindowManager.cs": 3,
+        "CustomerManager.cs": 1,
+        "DialogueManager.cs": 6,
+        "DialogueMarkup.cs": 2,
+        "DialogueTrigger.cs": 1,
+        "DoorOpen.cs": 1,
+        "FadeInOut.cs": 7,
+        "Letterbox16x9.cs": 3,
+        "LobbyLanguageManager.cs": 3,
+        "LobbyUIManager.cs": 11,
+        "MapManager.cs": 2,
+        "PlayerManager.cs": 6,
+        "VoiceReferenceReel.cs": 18
+      },
+      "sample_errors": [
+        "copies\\acs_error_tokens\\VoiceReferenceReel.cs(216,7): error CS1547: Keyword 'void' cannot be used in this context",
+        "copies\\acs_error_tokens\\CharacterInteractionMenu.cs(625,4): error CS1547: Keyword 'void' cannot be used in this context",
+        "copies\\acs_error_tokens\\FadeInOut.cs(77,5): error CS1547: Keyword 'void' cannot be used in this context",
+        "copies\\acs_error_tokens\\FadeInOut.cs(96,5): error CS1547: Keyword 'void' cannot be used in this context",
+        "copies\\acs_error_tokens\\FadeInOut.cs(104,4): error CS1547: Keyword 'void' cannot be used in this context"
+      ],
+      "replaced_tokens": 72,
+      "description": "Diagnostic only: replace every IL error token with `default`; leaves 70 `void obj = default;` declarations causing CS1547."
+    },
+    "assembly_csharp_missing_types": {
+      "sources": 331,
+      "returncode": 1,
+      "errors": 10,
+      "warnings": 0,
+      "error_file_count": 2,
+      "codes": {
+        "CS0246": 10
+      },
+      "warning_codes": {},
+      "per_file": {
+        "PlayerData.cs": 2,
+        "PlayerManager.cs": 8
+      },
+      "sample_errors": [
+        "copies\\acs_missing_types\\PlayerData.cs(323,14): error CS0246: The type or namespace name 'ChatState' could not be found (are you missing a using directive or an assembly reference?)",
+        "copies\\acs_missing_types\\PlayerData.cs(327,14): error CS0246: The type or namespace name 'XwitterPost' could not be found (are you missing a using directive or an assembly reference?)",
+        "copies\\acs_missing_types\\PlayerManager.cs(341,45): error CS0246: The type or namespace name 'MapPlayerData' could not be found (are you missing a using directive or an assembly reference?)",
+        "copies\\acs_missing_types\\PlayerManager.cs(283,14): error CS0246: The type or namespace name 'MapPlayerData' could not be found (are you missing a using directive or an assembly reference?)",
+        "copies\\acs_missing_types\\PlayerManager.cs(286,14): error CS0246: The type or namespace name 'MapPlayerData' could not be found (are you missing a using directive or an assembly reference?)"
+      ],
+      "missing_type_counts": {
+        "ChatState": 1,
+        "MapPlayerData": 8,
+        "XwitterPost": 1
+      },
+      "stripped_void_default_lines": 70,
+      "description": "Diagnostic only: remove the 70 void placeholder lines too; now 10 CS0246 errors for ChatState, XwitterPost and MapPlayerData, which are absent from the recovered scripts (their names occur in the original exported Assembly-CSharp.dll metadata per string probe)."
+    },
+    "assembly_csharp_synthetic_missing_type_stubs": {
+      "sources": 332,
+      "returncode": 1,
+      "errors": 1175,
+      "warnings": 87,
+      "error_file_count": 24,
+      "codes": {
+        "CS0019": 135,
+        "CS0023": 16,
+        "CS0030": 318,
+        "CS0037": 64,
+        "CS0103": 14,
+        "CS0104": 16,
+        "CS0117": 135,
+        "CS0122": 122,
+        "CS0131": 3,
+        "CS0165": 2,
+        "CS0177": 6,
+        "CS0191": 1,
+        "CS0234": 41,
+        "CS0246": 6,
+        "CS0266": 47,
+        "CS0426": 4,
+        "CS1061": 240,
+        "CS1073": 1,
+        "CS1510": 1,
+        "CS1661": 1,
+        "CS1678": 1,
+        "CS8172": 1
+      },
+      "warning_codes": {
+        "CS0162": 11,
+        "CS8500": 76
+      },
+      "per_file": {
+        "AlphaFade.cs": 4,
+        "ArinBlinkController.cs": 3,
+        "ArinBlinkControllerSC.cs": 4,
+        "ArinController.cs": 11,
+        "ChapterTitle.cs": 10,
+        "CharacterInteractionMenu.cs": 109,
+        "ConfirmWindowManager.cs": 22,
+        "CustomerManager.cs": 21,
+        "DataManager.cs": 18,
+        "DateSkipDebug.cs": 1,
+        "DialogueManager.cs": 158,
+        "DialogueMarkup.cs": 38,
+        "DialogueTrigger.cs": 200,
+        "DoorOpen.cs": 3,
+        "FadeInOut.cs": 23,
+        "GameCalendar.cs": 13,
+        "Letterbox16x9.cs": 133,
+        "LobbyLanguageManager.cs": 6,
+        "LobbyMenuButton.cs": 5,
+        "LobbyUIManager.cs": 32,
+        "MapManager.cs": 131,
+        "PlayerData.cs": 10,
+        "PlayerManager.cs": 50,
+        "VoiceReferenceReel.cs": 170
+      },
+      "sample_errors": [
+        "copies\\acs_synthetic_missing_type_stubs\\AlphaFade.cs(30,24): error CS0030: Cannot convert type 'object*' to 'UnityEngine.Color'",
+        "copies\\acs_synthetic_missing_type_stubs\\ArinBlinkControllerSC.cs(110,28): error CS0122: 'ArinBlinkControllerSC._003CBlinkLoop_003Ed__9._003C_003E1__state' is inaccessible due to its protection level",
+        "copies\\acs_synthetic_missing_type_stubs\\AlphaFade.cs(52,16): error CS0019: Operator '-' cannot be applied to operands of type 'object' and 'object'",
+        "copies\\acs_synthetic_missing_type_stubs\\AlphaFade.cs(62,25): error CS0019: Operator '+' cannot be applied to operands of type 'object' and 'object'",
+        "copies\\acs_synthetic_missing_type_stubs\\AlphaFade.cs(69,23): error CS0030: Cannot convert type 'object*' to 'UnityEngine.Color'"
+      ],
+      "sample_warnings": [
+        "copies\\acs_synthetic_missing_type_stubs\\AlphaFade.cs(30,32): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('object')",
+        "copies\\acs_synthetic_missing_type_stubs\\AlphaFade.cs(69,31): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('object')",
+        "copies\\acs_synthetic_missing_type_stubs\\ArinController.cs(66,6): warning CS0162: Unreachable code detected"
+      ],
+      "missing_type_counts": {
+        "_003C_003Ec__DisplayClass24_0": 2,
+        "_003C_003Ec__DisplayClass24_1": 1,
+        "_003C_003Ec__DisplayClass24_3": 1,
+        "_003C_003Ec__DisplayClass34_0": 1,
+        "_003C_003Ec__DisplayClass35_0": 1
+      },
+      "synthetic": true,
+      "description": "SYNTHETIC lower-bound diagnostic: add empty ChatState/XwitterPost/MapPlayerData classes. Exposes 1175 latent semantic errors across 24 files (pointer casts, missing UI fields, AppDomain/ctor placeholders, stub Unsafe reference, etc.). Not a fix and not recovered logic."
+    }
+  },
+  "notes": [
+    "No Unity Editor import or build was run; this is Roslyn csc analysis against Unity 6000.0.85f1 reference DLLs + project plugin DLLs.",
+    "csc defines: UNITY_EDITOR;UNITY_6000_0_OR_NEWER;UNITY_6000_0;UNITY_2021_2_OR_NEWER;UNITY_2021_3_OR_NEWER;UNITY_IOS;PLATFORM_IOS;ENABLE_MONO;NET_STANDARD_2_1;NETSTANDARD2_1;NETSTANDARD;UNITY_64",
+    "Reference counts: BCL=121, Unity Managed=144, project plugin DLLs=24.",
+    "The raw Assembly-CSharp error count matches agent-9's independent Unity-reference harness (142 errors / 15 files).",
+    "The synthetic missing-type layer is diagnostic only; never ship it as a game-logic fix. Real recovery belongs to tam02/tam03.",
+    "The 1,536-byte plugin System.Runtime.CompilerServices.Unsafe.dll exposes zero types; 40 of the synthetic-layer errors are CS0234 for System.Runtime.CompilerServices.Unsafe. tam04 should resolve the plugin/reference conflict."
+  ]
+}
