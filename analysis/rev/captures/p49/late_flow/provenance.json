@@ -1,0 +1,38 @@
+{
+ "schema": "dgps4.p49_provenance/1",
+ "kind": "seeded_userdata",
+ "fresh_userdata": false,
+ "host": "runnervm4wwbs",
+ "run": "search_a37",
+ "capture_driver": "C:\\dgps4-a37\\work\\p49\\p02cap\\dg_capture_interactive.py (p02 interactive ctl harness, p49_capture.py-derived; agent-37 invoked via run_in_session.ps1 -Mode Interactive task DG_P49_A37_SRCH)",
+ "saves": [
+  {
+   "name": "GameData.sav",
+   "bytes": 3985,
+   "sha256": "a24ddb8273bc551ea17a55d1fe3e0af9382701c91e6a068dfe408c353bd927b2",
+   "role": "seed save installed into %USERPROFILE%\\AppData\\LocalLow\\AllianceArts\\PUKEY_GODDESS_SHOT_TRICK before launch; real in-game post-round autosave (3985 B) copied from work/p49/a33seed/GameData_postround.sav"
+  },
+  {
+   "name": "SystemData.sav",
+   "bytes": 1866,
+   "sha256": "7f28e2308ec9b68e2b4735bce0e1529629639698708b70d2e517e0a81c67bcb0",
+   "role": "seed save installed before launch; real in-game SystemData.sav"
+  }
+ ],
+ "seed_copies_on_capture_host": [
+  "C:\\dgps4-a37\\work\\p49\\seed_late\\GameData.sav",
+  "C:\\dgps4-a37\\work\\p49\\seed_late\\SystemData.sav"
+ ],
+ "observed_after_run": {
+  "GameData.sav": {
+   "bytes": 4058,
+   "sha256": "bc5b46749bd5e8fe9a0102cc717468766fed85c3e1b427e529cdf05acfdfc11",
+   "last_write_utc": "2026-12-30T11:17:51"
+  },
+  "SystemData.sav": {
+   "bytes": 1866,
+   "sha256": "7f28e2308ec9b68e2b4735bce0e1529629639698708b70d2e517e0a81c67bcb0"
+  }
+ },
+ "note": "Seed saves are real in-game files and are NOT committed to git. Hashes/bytes were observed on the capture host (seed copies in work/p49/seed_late; post-run autosave GameData.sav 4058 B observed after the LEVEL result). ctl_step records in trace.jsonl are verbatim driver records of SendInput controls issued by agent-37 over 51 ctl batches; trace bytes were not edited. The p02 interactive harness does not emit session_end; the trace ends with ctl_step {\"op\":\"exit\"} followed by process_terminated (game pid 9100, rc=1)."
+}

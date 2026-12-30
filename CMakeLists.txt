@@ -117,6 +117,8 @@ add_subdirectory(src/persistence)
 add_subdirectory(src/settings_ui)
 # r12 real-data boot-to-title runtime slice over converted datasets.
 add_subdirectory(src/bootslice)
+# p75 host boot/title/menu state-flow harness over the r12 slice data and r23 controllers.
+add_subdirectory(src/boot_harness)
 # s12 PS4 runtime entry facade (host-testable) + concrete PS4 runtime ports.
 add_subdirectory(src/ps4_app)
 # p81 performance telemetry harness (frame stages, draw counters, memory/load
@@ -129,6 +131,10 @@ add_subdirectory(src/perf)
 # after gameplay/ui/loc_ui/persistence/settings_ui so the app shell can link
 # every merged runtime module.
 add_subdirectory(src/runtime)
+# p74 host real audio/video playback path (FFmpeg CLI MP4 source + AudioService
+# cue mix + deterministic pump/CLI). Host-only; PS4 builds reuse the underlying
+# VideoSource/VideoFrameUploader/AudioService/AvRuntime interfaces.
+add_subdirectory(src/host_av)
 
 # r19 Fam animation integration (catalog joins + render bridge + deterministic
 # headless host) over g04, x08, x09, x10 and x05 metadata. Defined here (after
@@ -175,12 +181,19 @@ if(DG_BUILD_TESTS)
   add_subdirectory(tests/loc_ui)
   add_subdirectory(tests/replay)
   add_subdirectory(tests/avsync)
+  # p74 host real A/V playback tests (synthetic + real converted assets when
+  # the host_av cache is staged).
+  if(NOT DG_TARGET_PS4)
+    add_subdirectory(tests/host_av)
+  endif()
   # s15 standalone PS4 device validation probe host tests.
   add_subdirectory(tests/probe)
   add_subdirectory(tests/persistence)
   # r23 settings/pause menu controller + screen definition tests.
   add_subdirectory(tests/settings_ui)
   add_subdirectory(tests/bootslice)
+  # p75 host boot/title/menu state-flow harness tests (host only).
+  add_subdirectory(tests/boot_harness)
   # s12 PS4 runtime entry facade state-machine tests (host only).
   add_subdirectory(tests/ps4_app)
   # r11 unified runtime app shell host tests + CLI e2e.
@@ -228,6 +241,8 @@ set(_dg_required_targets
   dg_slice
   dg_boot_slice
   dg_boot_slice_cli
+  dg_boot_harness
+  dg_boot_harness_cli
   dg_ps4_app
   drunken_goddess
   dg_headless_loop
@@ -243,6 +258,8 @@ if(NOT DG_TARGET_PS4)
     dg_story_bundle_cli
     dg_runtime_app
     dg_runtime
+    dg_host_av
+    dg_host_av_cli
     dg_perf_harness
   )
 else()
@@ -296,8 +313,10 @@ if(DG_BUILD_TESTS)
     dg_ui_tests
     dg_ui_text_demo
     dg_boot_slice_tests
+    dg_boot_harness_tests
     dg_ps4_app_tests
     dg_runtime_app_tests
+    dg_host_av_tests
     dg_perf_tests
   )
 endif()

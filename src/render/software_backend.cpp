@@ -29,6 +29,7 @@
 #endif
 
 #include "render/backend.h"
+#include "render/texture_decode.h"
 
 namespace dg::render {
 namespace {
@@ -281,13 +282,13 @@ class SoftwareBackend final : public RenderBackend {
       reject(error, "invalid texture dimensions");
       return kInvalidTexture;
     }
-    if (desc.format != TextureFormat::RGBA8 && desc.format != TextureFormat::RGB8) {
+    if (!is_supported_texture_format(desc.format)) {
       reject(error, "unsupported texture format");
       return kInvalidTexture;
     }
     const std::size_t texel_count = static_cast<std::size_t>(desc.width) * desc.height;
-    const std::uint64_t required = static_cast<std::uint64_t>(texel_count) *
-                                   texture_bytes_per_pixel(desc.format);
+    const std::uint64_t required =
+        texture_storage_size(desc.width, desc.height, desc.format);
     if (desc.pixels != nullptr && desc.pixels_size < required) {
       reject(error, "texture initial data buffer is smaller than width*height*bpp");
       return kInvalidTexture;
@@ -302,7 +303,10 @@ class SoftwareBackend final : public RenderBackend {
     data.format = desc.format;
     data.rgba.assign(texel_count * 4u, 0u);
     if (desc.pixels != nullptr) {
-      copy_texels(data, desc.pixels, static_cast<std::size_t>(required));
+      if (!copy_texels(data, desc.pixels, static_cast<std::size_t>(required))) {
+        reject(error, "texture initial data could not be decoded");
+        return kInvalidTexture;
+      }
     }
     const TextureId id = next_texture_id_++;
     textures_.emplace(id, std::move(data));
@@ -320,12 +324,13 @@ class SoftwareBackend final : public RenderBackend {
       return reject(error, "invalid texture handle");
     }
     const std::uint64_t required =
-        static_cast<std::uint64_t>(it->second.width) * it->second.height *
-        texture_bytes_per_pixel(it->second.format);
+        texture_storage_size(it->second.width, it->second.height, it->second.format);
     if (pixels == nullptr || bytes < required) {
       return reject(error, "texture update buffer is null or too small");
     }
-    copy_texels(it->second, pixels, static_cast<std::size_t>(required));
+    if (!copy_texels(it->second, pixels, static_cast<std::size_t>(required))) {
+      return reject(error, "texture update buffer could not be decoded");
+    }
     return true;
   }
 
@@ -469,20 +474,18 @@ class SoftwareBackend final : public RenderBackend {
   }
 
  private:
-  static void copy_texels(TextureData& dst, const void* pixels, std::size_t source_bytes) {
+  // Converts any supported TextureFormat (RGBA8/RGB8/BGRA8/R8/BC1/BC3/BC7)
+  // into the backend's internal straight-alpha RGBA8 texels.
+  static bool copy_texels(TextureData& dst, const void* pixels, std::size_t source_bytes) {
     const auto* src = static_cast<const std::uint8_t*>(pixels);
-    const std::size_t texel_count = static_cast<std::size_t>(dst.width) * dst.height;
-    if (dst.format == TextureFormat::RGBA8) {
-      std::copy(src, src + source_bytes, dst.rgba.begin());
-      return;
+    std::vector<std::uint8_t> decoded;
+    std::string decode_error;
+    if (!decode_texture_rgba8(dst.format, dst.width, dst.height, src, source_bytes,
+                              &decoded, &decode_error)) {
+      return false;
     }
-    // RGB8 -> RGBA8 expansion with opaque alpha.
-    for (std::size_t i = 0; i < texel_count; ++i) {
-      dst.rgba[i * 4u + 0] = src[i * 3u + 0];
-      dst.rgba[i * 4u + 1] = src[i * 3u + 1];
-      dst.rgba[i * 4u + 2] = src[i * 3u + 2];
-      dst.rgba[i * 4u + 3] = 255u;
-    }
+    dst.rgba = std::move(decoded);
+    return true;
   }
 
   bool check_initialized(std::string* error) {

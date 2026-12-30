@@ -358,8 +358,8 @@ TEST_CASE("r06_extracted_screens_smoke_load_and_deterministic_render")
         {"WB_Boot", 12, 11},
         {"WB_MainGame_Board", 23, 23},
         {"WB_MainGame", 65, 35},
-        {"WB_GameMenu", 112, 100},
-        {"WB_Setting", 191, 126},
+        {"WB_GameMenu", 112, 104},
+        {"WB_Setting", 191, 130},
     };
     for (const Case& c : cases) {
         ScreenRuntime rt;
