@@ -1,0 +1,725 @@
+{
+  "schema": "dg-steaminput-manifest-v1",
+  "source": {
+    "manifest_file": "game_actions_4150720.vdf",
+    "manifest_bytes": 2961,
+    "manifest_sha256": "008b6a2eb3fdcb00e7524b8034a604c5dd355b1ea40fbb19983433328a1e55b4",
+    "cache_relative_dir": "PUKEY_GODDESS_SHOT_TRICK/Config/SteamInput",
+    "controller_count": 9
+  },
+  "action_sets": [
+    {
+      "name": "GameControls",
+      "title_key": "#Set_Game",
+      "legacy_set": false,
+      "actions": [
+        {
+          "name": "Camera",
+          "kind": "StickPadGyro",
+          "title_key": "#Action_Camera",
+          "input_mode": "joystick_move",
+          "title_english": "Camera",
+          "title_japanese": "カメラ操作"
+        },
+        {
+          "name": "Up",
+          "kind": "Button",
+          "title_key": "#Action_Up",
+          "input_mode": "button",
+          "title_english": "Up",
+          "title_japanese": "上"
+        },
+        {
+          "name": "Down",
+          "kind": "Button",
+          "title_key": "#Action_Down",
+          "input_mode": "button",
+          "title_english": "Down",
+          "title_japanese": "下"
+        },
+        {
+          "name": "Left",
+          "kind": "Button",
+          "title_key": "#Action_Left",
+          "input_mode": "button",
+          "title_english": "Left",
+          "title_japanese": "左"
+        },
+        {
+          "name": "Right",
+          "kind": "Button",
+          "title_key": "#Action_Right",
+          "input_mode": "button",
+          "title_english": "Right",
+          "title_japanese": "右"
+        },
+        {
+          "name": "Interact",
+          "kind": "Button",
+          "title_key": "#Action_Interact",
+          "input_mode": "button",
+          "title_english": "Interact / Confirm",
+          "title_japanese": "インタラクト / 決定"
+        },
+        {
+          "name": "Back",
+          "kind": "Button",
+          "title_key": "#Action_Back",
+          "input_mode": "button",
+          "title_english": "Back",
+          "title_japanese": "戻る"
+        },
+        {
+          "name": "Menu",
+          "kind": "Button",
+          "title_key": "#Action_Menu",
+          "input_mode": "button",
+          "title_english": "Menu",
+          "title_japanese": "メニュー"
+        },
+        {
+          "name": "TabLeft",
+          "kind": "Button",
+          "title_key": "#Action_TabLeft",
+          "input_mode": "button",
+          "title_english": "Previous Tab",
+          "title_japanese": "前のタブ"
+        },
+        {
+          "name": "TabRight",
+          "kind": "Button",
+          "title_key": "#Action_TabRight",
+          "input_mode": "button",
+          "title_english": "Next Tab",
+          "title_japanese": "次のタブ"
+        }
+      ],
+      "title_english": "Game",
+      "title_japanese": "ゲーム"
+    },
+    {
+      "name": "SearchControls",
+      "title_key": "#Set_Search",
+      "legacy_set": false,
+      "actions": [
+        {
+          "name": "Move",
+          "kind": "StickPadGyro",
+          "title_key": "#Action_Move",
+          "input_mode": "joystick_move",
+          "title_english": "Move",
+          "title_japanese": "移動"
+        },
+        {
+          "name": "Search_Camera",
+          "kind": "StickPadGyro",
+          "title_key": "#Action_Camera",
+          "input_mode": "joystick_move",
+          "title_english": "Camera",
+          "title_japanese": "カメラ操作"
+        },
+        {
+          "name": "Search_Up",
+          "kind": "Button",
+          "title_key": "#Action_Up",
+          "input_mode": "button",
+          "title_english": "Up",
+          "title_japanese": "上"
+        },
+        {
+          "name": "Search_Down",
+          "kind": "Button",
+          "title_key": "#Action_Down",
+          "input_mode": "button",
+          "title_english": "Down",
+          "title_japanese": "下"
+        },
+        {
+          "name": "Search_Left",
+          "kind": "Button",
+          "title_key": "#Action_Left",
+          "input_mode": "button",
+          "title_english": "Left",
+          "title_japanese": "左"
+        },
+        {
+          "name": "Search_Right",
+          "kind": "Button",
+          "title_key": "#Action_Right",
+          "input_mode": "button",
+          "title_english": "Right",
+          "title_japanese": "右"
+        },
+        {
+          "name": "Search_Interact",
+          "kind": "Button",
+          "title_key": "#Action_Interact",
+          "input_mode": "button",
+          "title_english": "Interact / Confirm",
+          "title_japanese": "インタラクト / 決定"
+        },
+        {
+          "name": "Search_Back",
+          "kind": "Button",
+          "title_key": "#Action_Back",
+          "input_mode": "button",
+          "title_english": "Back",
+          "title_japanese": "戻る"
+        },
+        {
+          "name": "Search_Menu",
+          "kind": "Button",
+          "title_key": "#Action_Menu",
+          "input_mode": "button",
+          "title_english": "Menu",
+          "title_japanese": "メニュー"
+        },
+        {
+          "name": "Search_TabLeft",
+          "kind": "Button",
+          "title_key": "#Action_TabLeft",
+          "input_mode": "button",
+          "title_english": "Previous Tab",
+          "title_japanese": "前のタブ"
+        },
+        {
+          "name": "Search_TabRight",
+          "kind": "Button",
+          "title_key": "#Action_TabRight",
+          "input_mode": "button",
+          "title_english": "Next Tab",
+          "title_japanese": "次のタブ"
+        }
+      ],
+      "title_english": "Exploration",
+      "title_japanese": "探索"
+    }
+  ],
+  "localization": {
+    "english": {
+      "Set_Game": "Game",
+      "Set_Search": "Exploration",
+      "Action_Move": "Move",
+      "Action_Camera": "Camera",
+      "Action_Up": "Up",
+      "Action_Down": "Down",
+      "Action_Left": "Left",
+      "Action_Right": "Right",
+      "Action_Interact": "Interact / Confirm",
+      "Action_Back": "Back",
+      "Action_Menu": "Menu",
+      "Action_TabLeft": "Previous Tab",
+      "Action_TabRight": "Next Tab"
+    },
+    "japanese": {
+      "Set_Game": "ゲーム",
+      "Set_Search": "探索",
+      "Action_Move": "移動",
+      "Action_Camera": "カメラ操作",
+      "Action_Up": "上",
+      "Action_Down": "下",
+      "Action_Left": "左",
+      "Action_Right": "右",
+      "Action_Interact": "インタラクト / 決定",
+      "Action_Back": "戻る",
+      "Action_Menu": "メニュー",
+      "Action_TabLeft": "前のタブ",
+      "Action_TabRight": "次のタブ"
+    }
+  },
+  "configurations": [
+    {
+      "controller_type": "controller_xboxone",
+      "slot": "0",
+      "path": "xbox_controller.vdf"
+    },
+    {
+      "controller_type": "controller_ps4",
+      "slot": "0",
+      "path": "ps4_controller.vdf"
+    },
+    {
+      "controller_type": "controller_ps5",
+      "slot": "0",
+      "path": "ps5_controller.vdf"
+    },
+    {
+      "controller_type": "controller_ps5_edge",
+      "slot": "0",
+      "path": "ps5_edge_controller.vdf"
+    },
+    {
+      "controller_type": "controller_switch_pro",
+      "slot": "0",
+      "path": "switch_pro_controller.vdf"
+    },
+    {
+      "controller_type": "controller_switch2_pro",
+      "slot": "0",
+      "path": "switch2_pro_controller.vdf"
+    },
+    {
+      "controller_type": "controller_switch_joycon_pair",
+      "slot": "0",
+      "path": "switch_joycon_pair_controller.vdf"
+    },
+    {
+      "controller_type": "controller_triton",
+      "slot": "0",
+      "path": "steam_controller_2026.vdf"
+    },
+    {
+      "controller_type": "controller_neptune",
+      "slot": "0",
+      "path": "steam_deck_controller.vdf"
+    }
+  ],
+  "controller_files": [
+    {
+      "file": "xbox_controller.vdf",
+      "controller_type": "controller_xboxone",
+      "title": "Xbox",
+      "bytes": 7979,
+      "sha256": "300d3e2375c5bf2a514ce8e205debabe51ea940f0087ed919ea5442089c8e903",
+      "version": "3",
+      "revision": "3",
+      "preset_names": [
+        "GameControls",
+        "SearchControls"
+      ]
+    },
+    {
+      "file": "ps4_controller.vdf",
+      "controller_type": "controller_ps4",
+      "title": "DUALSHOCK 4",
+      "bytes": 7989,
+      "sha256": "5cf4468388333de4d2f38412456e804faac6e7d9b9a11ccc03b4cfaf6cf7af17",
+      "version": "3",
+      "revision": "3",
+      "preset_names": [
+        "GameControls",
+        "SearchControls"
+      ]
+    },
+    {
+      "file": "ps5_controller.vdf",
+      "controller_type": "controller_ps5",
+      "title": "DualSense",
+      "bytes": 7985,
+      "sha256": "e69dda08803e511d490b07d57373fd92d2f36caa6da8e171e86cb987446f6711",
+      "version": "3",
+      "revision": "3",
+      "preset_names": [
+        "GameControls",
+        "SearchControls"
+      ]
+    },
+    {
+      "file": "ps5_edge_controller.vdf",
+      "controller_type": "controller_ps5_edge",
+      "title": "DualSense Edge",
+      "bytes": 8000,
+      "sha256": "6575f7d33cb984a7e5fefa5afe090685220b4621380f7e31dbc9d4e163e6355b",
+      "version": "3",
+      "revision": "3",
+      "preset_names": [
+        "GameControls",
+        "SearchControls"
+      ]
+    },
+    {
+      "file": "switch_pro_controller.vdf",
+      "controller_type": "controller_switch_pro",
+      "title": "Nintendo Switch Pro",
+      "bytes": 8012,
+      "sha256": "829adce8dd4bd35f84afc307d970c2cea9521a92fe580f7d334d66f1db8c3e81",
+      "version": "3",
+      "revision": "3",
+      "preset_names": [
+        "GameControls",
+        "SearchControls"
+      ]
+    },
+    {
+      "file": "switch2_pro_controller.vdf",
+      "controller_type": "controller_switch2_pro",
+      "title": "Nintendo Switch 2 Pro",
+      "bytes": 8017,
+      "sha256": "a1e926d1ff6a9a1b1c1058895ea72c3d2f5000291bfb3b2b79ebec36a47713e3",
+      "version": "3",
+      "revision": "3",
+      "preset_names": [
+        "GameControls",
+        "SearchControls"
+      ]
+    },
+    {
+      "file": "switch_joycon_pair_controller.vdf",
+      "controller_type": "controller_switch_joycon_pair",
+      "title": "Joy-Con pair",
+      "bytes": 8006,
+      "sha256": "e698341749b116d2ab0421590963506229e014f12e49e3d557e4ef0be060217d",
+      "version": "3",
+      "revision": "3",
+      "preset_names": [
+        "GameControls",
+        "SearchControls"
+      ]
+    },
+    {
+      "file": "steam_controller_2026.vdf",
+      "controller_type": "controller_triton",
+      "title": "Steam Controller (2026)",
+      "bytes": 8580,
+      "sha256": "4cae2d80b8d6f1aff0ab6f452eccdefae2b3fb53094e4b6f208495b39eeb1202",
+      "version": "3",
+      "revision": "3",
+      "preset_names": [
+        "GameControls",
+        "SearchControls"
+      ]
+    },
+    {
+      "file": "steam_deck_controller.vdf",
+      "controller_type": "controller_neptune",
+      "title": "Steam Deck",
+      "bytes": 8555,
+      "sha256": "0dac56d379e543b2d9acd1bd781d0f9c8d0abbbef01b2ba68f7ef65fc3140055",
+      "version": "3",
+      "revision": "3",
+      "preset_names": [
+        "GameControls",
+        "SearchControls"
+      ]
+    }
+  ],
+  "controller_mappings": [
+    {
+      "file": "xbox_controller.vdf",
+      "controller_type": "controller_xboxone",
+      "title": "Xbox",
+      "sha256": "300d3e2375c5bf2a514ce8e205debabe51ea940f0087ed919ea5442089c8e903",
+      "preset_names": [
+        "GameControls",
+        "SearchControls"
+      ],
+      "extra_bindings": []
+    },
+    {
+      "file": "ps4_controller.vdf",
+      "controller_type": "controller_ps4",
+      "title": "DUALSHOCK 4",
+      "sha256": "5cf4468388333de4d2f38412456e804faac6e7d9b9a11ccc03b4cfaf6cf7af17",
+      "preset_names": [
+        "GameControls",
+        "SearchControls"
+      ],
+      "extra_bindings": []
+    },
+    {
+      "file": "ps5_controller.vdf",
+      "controller_type": "controller_ps5",
+      "title": "DualSense",
+      "sha256": "e69dda08803e511d490b07d57373fd92d2f36caa6da8e171e86cb987446f6711",
+      "preset_names": [
+        "GameControls",
+        "SearchControls"
+      ],
+      "extra_bindings": []
+    },
+    {
+      "file": "ps5_edge_controller.vdf",
+      "controller_type": "controller_ps5_edge",
+      "title": "DualSense Edge",
+      "sha256": "6575f7d33cb984a7e5fefa5afe090685220b4621380f7e31dbc9d4e163e6355b",
+      "preset_names": [
+        "GameControls",
+        "SearchControls"
+      ],
+      "extra_bindings": []
+    },
+    {
+      "file": "switch_pro_controller.vdf",
+      "controller_type": "controller_switch_pro",
+      "title": "Nintendo Switch Pro",
+      "sha256": "829adce8dd4bd35f84afc307d970c2cea9521a92fe580f7d334d66f1db8c3e81",
+      "preset_names": [
+        "GameControls",
+        "SearchControls"
+      ],
+      "extra_bindings": []
+    },
+    {
+      "file": "switch2_pro_controller.vdf",
+      "controller_type": "controller_switch2_pro",
+      "title": "Nintendo Switch 2 Pro",
+      "sha256": "a1e926d1ff6a9a1b1c1058895ea72c3d2f5000291bfb3b2b79ebec36a47713e3",
+      "preset_names": [
+        "GameControls",
+        "SearchControls"
+      ],
+      "extra_bindings": []
+    },
+    {
+      "file": "switch_joycon_pair_controller.vdf",
+      "controller_type": "controller_switch_joycon_pair",
+      "title": "Joy-Con pair",
+      "sha256": "e698341749b116d2ab0421590963506229e014f12e49e3d557e4ef0be060217d",
+      "preset_names": [
+        "GameControls",
+        "SearchControls"
+      ],
+      "extra_bindings": []
+    },
+    {
+      "file": "steam_controller_2026.vdf",
+      "controller_type": "controller_triton",
+      "title": "Steam Controller (2026)",
+      "sha256": "4cae2d80b8d6f1aff0ab6f452eccdefae2b3fb53094e4b6f208495b39eeb1202",
+      "preset_names": [
+        "GameControls",
+        "SearchControls"
+      ],
+      "extra_bindings": [
+        {
+          "preset": "GameControls",
+          "source": "right_trackpad",
+          "input": "click",
+          "binding": "mouse_button LEFT"
+        },
+        {
+          "preset": "SearchControls",
+          "source": "right_trackpad",
+          "input": "click",
+          "binding": "mouse_button LEFT"
+        }
+      ]
+    },
+    {
+      "file": "steam_deck_controller.vdf",
+      "controller_type": "controller_neptune",
+      "title": "Steam Deck",
+      "sha256": "0dac56d379e543b2d9acd1bd781d0f9c8d0abbbef01b2ba68f7ef65fc3140055",
+      "preset_names": [
+        "GameControls",
+        "SearchControls"
+      ],
+      "extra_bindings": [
+        {
+          "preset": "GameControls",
+          "source": "right_trackpad",
+          "input": "click",
+          "binding": "mouse_button LEFT"
+        },
+        {
+          "preset": "SearchControls",
+          "source": "right_trackpad",
+          "input": "click",
+          "binding": "mouse_button LEFT"
+        }
+      ]
+    }
+  ],
+  "canonical_bindings": [
+    {
+      "preset": "GameControls",
+      "source": "button_a",
+      "kind": "button",
+      "direction": "none",
+      "set": "GameControls",
+      "action": "Interact"
+    },
+    {
+      "preset": "GameControls",
+      "source": "button_b",
+      "kind": "button",
+      "direction": "none",
+      "set": "GameControls",
+      "action": "Back"
+    },
+    {
+      "preset": "GameControls",
+      "source": "button_escape",
+      "kind": "button",
+      "direction": "none",
+      "set": "GameControls",
+      "action": "Menu"
+    },
+    {
+      "preset": "GameControls",
+      "source": "dpad_east",
+      "kind": "button",
+      "direction": "none",
+      "set": "GameControls",
+      "action": "Right"
+    },
+    {
+      "preset": "GameControls",
+      "source": "dpad_north",
+      "kind": "button",
+      "direction": "none",
+      "set": "GameControls",
+      "action": "Up"
+    },
+    {
+      "preset": "GameControls",
+      "source": "dpad_south",
+      "kind": "button",
+      "direction": "none",
+      "set": "GameControls",
+      "action": "Down"
+    },
+    {
+      "preset": "GameControls",
+      "source": "dpad_west",
+      "kind": "button",
+      "direction": "none",
+      "set": "GameControls",
+      "action": "Left"
+    },
+    {
+      "preset": "GameControls",
+      "source": "left_bumper",
+      "kind": "button",
+      "direction": "none",
+      "set": "GameControls",
+      "action": "TabLeft"
+    },
+    {
+      "preset": "GameControls",
+      "source": "right_bumper",
+      "kind": "button",
+      "direction": "none",
+      "set": "GameControls",
+      "action": "TabRight"
+    },
+    {
+      "preset": "GameControls",
+      "source": "left_stick",
+      "kind": "stick_digital",
+      "direction": "down",
+      "set": "GameControls",
+      "action": "Down"
+    },
+    {
+      "preset": "GameControls",
+      "source": "left_stick",
+      "kind": "stick_digital",
+      "direction": "left",
+      "set": "GameControls",
+      "action": "Left"
+    },
+    {
+      "preset": "GameControls",
+      "source": "left_stick",
+      "kind": "stick_digital",
+      "direction": "right",
+      "set": "GameControls",
+      "action": "Right"
+    },
+    {
+      "preset": "GameControls",
+      "source": "left_stick",
+      "kind": "stick_digital",
+      "direction": "up",
+      "set": "GameControls",
+      "action": "Up"
+    },
+    {
+      "preset": "GameControls",
+      "source": "right_stick",
+      "kind": "stick_analog",
+      "direction": "none",
+      "set": "GameControls",
+      "action": "Camera"
+    },
+    {
+      "preset": "SearchControls",
+      "source": "button_a",
+      "kind": "button",
+      "direction": "none",
+      "set": "SearchControls",
+      "action": "Search_Interact"
+    },
+    {
+      "preset": "SearchControls",
+      "source": "button_b",
+      "kind": "button",
+      "direction": "none",
+      "set": "SearchControls",
+      "action": "Search_Back"
+    },
+    {
+      "preset": "SearchControls",
+      "source": "button_escape",
+      "kind": "button",
+      "direction": "none",
+      "set": "SearchControls",
+      "action": "Search_Menu"
+    },
+    {
+      "preset": "SearchControls",
+      "source": "dpad_east",
+      "kind": "button",
+      "direction": "none",
+      "set": "SearchControls",
+      "action": "Search_Right"
+    },
+    {
+      "preset": "SearchControls",
+      "source": "dpad_north",
+      "kind": "button",
+      "direction": "none",
+      "set": "SearchControls",
+      "action": "Search_Up"
+    },
+    {
+      "preset": "SearchControls",
+      "source": "dpad_south",
+      "kind": "button",
+      "direction": "none",
+      "set": "SearchControls",
+      "action": "Search_Down"
+    },
+    {
+      "preset": "SearchControls",
+      "source": "dpad_west",
+      "kind": "button",
+      "direction": "none",
+      "set": "SearchControls",
+      "action": "Search_Left"
+    },
+    {
+      "preset": "SearchControls",
+      "source": "left_bumper",
+      "kind": "button",
+      "direction": "none",
+      "set": "SearchControls",
+      "action": "Search_TabLeft"
+    },
+    {
+      "preset": "SearchControls",
+      "source": "right_bumper",
+      "kind": "button",
+      "direction": "none",
+      "set": "SearchControls",
+      "action": "Search_TabRight"
+    },
+    {
+      "preset": "SearchControls",
+      "source": "left_stick",
+      "kind": "stick_analog",
+      "direction": "none",
+      "set": "SearchControls",
+      "action": "Move"
+    },
+    {
+      "preset": "SearchControls",
+      "source": "right_stick",
+      "kind": "stick_analog",
+      "direction": "none",
+      "set": "SearchControls",
+      "action": "Search_Camera"
+    }
+  ]
+}
