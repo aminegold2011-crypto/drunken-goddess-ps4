@@ -152,7 +152,7 @@ the macOS runner. No Unity PASS is claimed.
 Committed on `agent-56/tam04` (`259a48c`, `37fc936`; pushed to origin):
 
 * `taming/project/ProjectSettings/ProjectSettings.asset` (replace, 20,117 B,
-  sha256 `6e780f85c4f5b1972bd4f7eebfa4fbd02c73a77088e05cf0483984a2fdd1c6d5`):
+  sha256 `6e780f85f24885454945b13e9a7acd4db6cd043e0fdaec5f5e8b4140ae8e4eca`):
   - `allowedAutorotateToPortrait: 0`, `allowedAutorotateToPortraitUpsideDown: 0`
     (landscape left/right stay `1`; `defaultScreenOrientation: 4`).
   - `applicationIdentifier: {iPhone: com.warumiyo.tamingmassageparlor}`,
