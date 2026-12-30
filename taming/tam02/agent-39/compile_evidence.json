@@ -1,0 +1,107 @@
+{
+  "agent": 39,
+  "task": "tam02",
+  "generated_utc": "2026-12-30T16:32:01Z",
+  "harness": {
+    "script": "compile_local.py",
+    "command": "python compile_local.py --src <tree> --out <json> --log <log> --plugins <Plugins> --aux <GameAssemblies>"
+  },
+  "baseline": {
+    "log": "base.log",
+    "sha256": "87940193e4579961403273cb5d9b266b8b9538139d620f264fb7f98d70a0c938",
+    "errors": 16412,
+    "files_with_errors": 265,
+    "sources": 388,
+    "refs": 168,
+    "markers": 33146
+  },
+  "worked_13": {
+    "log": "work5.log",
+    "sha256": "58fa1fc10ac7622fee3c729151a84d54019b08dbb297f86976bf4504d864a264",
+    "errors": 16368,
+    "files_with_errors": 252,
+    "sources": 388,
+    "refs": 168,
+    "markers": 32977,
+    "per_file_errors": {
+      "MeasureManager.cs": 0,
+      "Reception/Data/WeltsCalculator.cs": 0,
+      "Reception/UI/HeartGauge.cs": 0,
+      "Reception/Utils/LangTester.cs": 0,
+      "Reception/Utils/SystemLogTester.cs": 0,
+      "WRMY/Lobby/ChoiceRowHover.cs": 0,
+      "Reception/Utils/GuestDebugUI.cs": 0,
+      "SoundManager.cs": 0,
+      "TMPro/Examples/TMP_UiFrameRateCounter.cs": 0,
+      "TMPro/Examples/TMP_FrameRateCounter.cs": 0,
+      "TMPro/Examples/Benchmark04.cs": 0,
+      "Reception/Utils/DanaVoiceManager.cs": 0,
+      "Reception/Controllers/DanaAssShakeVisual.cs": 0
+    }
+  },
+  "delivered_4": {
+    "log": "deliv.log",
+    "sha256": "3f8477ba6fdec8d8db76d73bb1df95fb155922b1b15b66a38d1a0087b0fdfaf9",
+    "errors": 16388,
+    "files_with_errors": 261,
+    "sources": 388,
+    "refs": 168,
+    "markers": 33067,
+    "per_file_errors": {
+      "MeasureManager.cs": 0,
+      "Reception/Utils/GuestDebugUI.cs": 0,
+      "Reception/Utils/DanaVoiceManager.cs": 0,
+      "Reception/Controllers/DanaAssShakeVisual.cs": 0
+    }
+  },
+  "baseline_per_file_errors": {
+    "MeasureManager.cs": 1,
+    "Reception/Data/WeltsCalculator.cs": 1,
+    "Reception/UI/HeartGauge.cs": 1,
+    "Reception/Utils/LangTester.cs": 1,
+    "Reception/Utils/SystemLogTester.cs": 1,
+    "WRMY/Lobby/ChoiceRowHover.cs": 1,
+    "Reception/Utils/GuestDebugUI.cs": 5,
+    "SoundManager.cs": 2,
+    "TMPro/Examples/TMP_UiFrameRateCounter.cs": 1,
+    "TMPro/Examples/TMP_FrameRateCounter.cs": 6,
+    "TMPro/Examples/Benchmark04.cs": 6,
+    "Reception/Utils/DanaVoiceManager.cs": 8,
+    "Reception/Controllers/DanaAssShakeVisual.cs": 10
+  },
+  "marker_definition": "count of //IL_ + NoteDecompilerIssue + \"Method not found @\" in .cs text",
+  "delivered_files": [
+    {
+      "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/MeasureManager.cs",
+      "sha256": "cccbca3941d6f9c4780377ac89a175e11ca3531f3e0debdd641a2c7782b896e1",
+      "before_errors": 1,
+      "before_markers": 11,
+      "after_errors": 0,
+      "after_markers": 0
+    },
+    {
+      "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Utils/GuestDebugUI.cs",
+      "sha256": "a5d03f8f0a0da78ca442ae6ebdefae15a1cd662b50ac54bf52632e48689328bc",
+      "before_errors": 5,
+      "before_markers": 20,
+      "after_errors": 0,
+      "after_markers": 0
+    },
+    {
+      "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Utils/DanaVoiceManager.cs",
+      "sha256": "a3140ac96d505f613d1789839a0dc323e6eaca216add9b2970c33e979fd5bf9e",
+      "before_errors": 8,
+      "before_markers": 23,
+      "after_errors": 0,
+      "after_markers": 0
+    },
+    {
+      "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Controllers/DanaAssShakeVisual.cs",
+      "sha256": "4b8a35c0e93bbe7d6060555afeb5e5b76fea0960308107550f861ed96e660585",
+      "before_errors": 10,
+      "before_markers": 25,
+      "after_errors": 0,
+      "after_markers": 0
+    }
+  ]
+}

@@ -1,0 +1,271 @@
+{
+  "agent": 39,
+  "task": "tam02",
+  "role": "helper",
+  "branch": "agent-39/help-tam02",
+  "generated_utc": "2026-12-30T16:32:01Z",
+  "base": "origin/main 4d32e97 (no taming/ tree); owner cp3 snapshot 720b2fe9 reconstructed 388 sources for IL repair; peer coverage checked against all origin branches and owner pass5 39551715",
+  "toolchain": {
+    "decompiler": "ILSpy 11.3.0.10298 + Cpp2IL pseudo-IL extracted from recovered Assembly-CSharp.dll (SHA-256 2B28D3016B0C2FDFA91C6BE8B4D6A93BD07C0222724F1FC929C0A7995C6C3F8D)",
+    "compiler": "local Roslyn harness (compile_local.py) 388 sources, 168 refs: Unity 6000.0.85f1 refs + recovered game assemblies + DOTween plugins",
+    "tmp_reference": "official TMP 3.0.6 unitypackage examples (needle-mirror) for TMP example files"
+  },
+  "baseline": {
+    "sources": 388,
+    "refs": 168,
+    "errors": 16412,
+    "files_with_errors": 265,
+    "markers": 33146
+  },
+  "worked_13_overlay": {
+    "sources": 388,
+    "refs": 168,
+    "errors": 16368,
+    "files_with_errors": 252,
+    "markers": 32977,
+    "delta": {
+      "errors": -44,
+      "files": -13,
+      "markers": -169
+    }
+  },
+  "delivered_4_overlay": {
+    "sources": 388,
+    "refs": 168,
+    "errors": 16388,
+    "files_with_errors": 261,
+    "markers": 33067,
+    "delta_vs_baseline": {
+      "errors": -24,
+      "files": -4,
+      "markers": -79
+    },
+    "delivered_files_zero_errors_zero_markers": true,
+    "other_files_regressed": 0
+  },
+  "delivered_count": 4,
+  "worked_count": 13,
+  "delivered": [
+    {
+      "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/MeasureManager.cs",
+      "target": "Assets/Scripts/Assembly-CSharp/MeasureManager.cs",
+      "sha256_raw": "40c0a7103b1271756d985f8c187a6931eadfe5bb8ed79ea342c53685ee532efe",
+      "sha256_repaired": "cccbca3941d6f9c4780377ac89a175e11ca3531f3e0debdd641a2c7782b896e1",
+      "bytes_raw": 6434,
+      "bytes_repaired": 4331,
+      "before_errors": 1,
+      "before_markers": 11,
+      "after_errors": 0,
+      "after_markers": 0,
+      "delivered": true,
+      "confidence": "high",
+      "hypotheses": [
+        "IL lost SetTextPosition Vector2 argument (Cpp2IL emitted default(Vector2)); coordinates reconstructed from surrounding anchoredPosition constants in UpdateMeasure IL and match pass5 owner branch constants"
+      ],
+      "notes": "Unique marker-clean version: owner pass5 39551715 and agent-3 9b9daa6 carry MeasureManager with 10 //IL_ comment markers and default(Vector2) anchoredPosition; this override replaces those with real coordinates, 0 markers, same language/text logic.",
+      "overlap": "owner pass5 @39551715 (marker-laden version), agent-3 @9b9daa6"
+    },
+    {
+      "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Utils/GuestDebugUI.cs",
+      "target": "Assets/Scripts/Assembly-CSharp/Reception/Utils/GuestDebugUI.cs",
+      "sha256_raw": "7d863cc4e0c982173080da48903bf041e469e2437fbef166051a405ef7cec4f5",
+      "sha256_repaired": "a5d03f8f0a0da78ca442ae6ebdefae15a1cd662b50ac54bf52632e48689328bc",
+      "bytes_raw": 10809,
+      "bytes_repaired": 5428,
+      "before_errors": 5,
+      "before_markers": 20,
+      "after_errors": 0,
+      "after_markers": 0,
+      "delivered": true,
+      "confidence": "medium-high",
+      "hypotheses": [
+        "Lost il2cpp_value_box in slot label hypothesis: reconstructed as \"1-{slotIndex}\" interpolation (same lost boxed-arg pattern in GuestController IL)",
+        "OnGUI/DrawUI Rect literals reconstructed from IL constants"
+      ],
+      "notes": "No peer override existed at delivery time (agent-15 claimed GuestDebugUI at 16:18Z but had not pushed at 16:30Z); unique branch contribution.",
+      "overlap": "none pushed"
+    },
+    {
+      "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Utils/DanaVoiceManager.cs",
+      "target": "Assets/Scripts/Assembly-CSharp/Reception/Utils/DanaVoiceManager.cs",
+      "sha256_raw": "3e3157fcbe0fa085660eba53ae6d45791e7cde5831c093698f248db686764a3c",
+      "sha256_repaired": "a3140ac96d505f613d1789839a0dc323e6eaca216add9b2970c33e979fd5bf9e",
+      "bytes_raw": 8324,
+      "bytes_repaired": 3767,
+      "before_errors": 8,
+      "before_markers": 23,
+      "after_errors": 0,
+      "after_markers": 0,
+      "delivered": true,
+      "confidence": "high",
+      "hypotheses": [
+        "Awake foreach over voiceClips uses List<T>.GetEnumerator (MNF @18101C140) and item.key/item.clip",
+        "SyncFellatioLoop clip assignment/clear recovers AudioSource.set_clip MNF @181B31120",
+        "Loop key selection weak/mid/strong from blowjobCountThisSession <=1 / ==2 / >2"
+      ],
+      "notes": "Owner pass5 reverted marker-laden DanaVoiceManager to raw and listed unresolved; this is a marker-clean IL reconstruction. Agent-46 also pushed a marker-cleaned version @fabe80a0 after pass5; either is mergeable, this one has no Cpp2IL usings/unsafe wrappers.",
+      "overlap": "agent-46 @fabe80a0 (clean version pushed 16:21:26Z after owner pass5)"
+    },
+    {
+      "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Controllers/DanaAssShakeVisual.cs",
+      "target": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/DanaAssShakeVisual.cs",
+      "sha256_raw": "c4f1fc678e333aff392221bb0c765d1995f05e8d7a4f058d8ba42e9e4024de68",
+      "sha256_repaired": "4b8a35c0e93bbe7d6060555afeb5e5b76fea0960308107550f861ed96e660585",
+      "bytes_raw": 12820,
+      "bytes_repaired": 4134,
+      "before_errors": 10,
+      "before_markers": 25,
+      "after_errors": 0,
+      "after_markers": 0,
+      "delivered": true,
+      "confidence": "medium-high",
+      "hypotheses": [
+        "GetSitaToken maps OutfitHelper.ToIndices(outfit).Item2 2->\"sita2\", 1->\"sita1\", else \"sita0\" (IL jump table partially lost; strings sita0/sita1/sita2 present)",
+        "SetSpriteAlpha reconstructs lost Color constructor as new Color(color.r,color.g,color.b,alpha)",
+        "AlternateLoop targetName = (toggle==0 ? \"ShakeAss1_\" : \"ShakeAss2_\") + token; SingleSlot.NameMatches(child.name, name)",
+        "ClearShakeAttachments prefix \"ShakeAss\" and Set(name,false) for active shake attachments"
+      ],
+      "notes": "No peer override existed at delivery time; unique branch contribution. IL contains lost boxed constants/struct constructors; behavior reconstructed from field names, strings, and method call targets.",
+      "overlap": "none pushed"
+    }
+  ],
+  "worked_not_delivered": [
+    {
+      "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Data/WeltsCalculator.cs",
+      "target": "Assets/Scripts/Assembly-CSharp/Reception/Data/WeltsCalculator.cs",
+      "sha256_raw": "a24eaa5ac2fc15da876241c07a0b8f0e701ca7b2a308eea7fec8f45c8fcc6897",
+      "sha256_repaired": "693965735e52737e39285832e03afde8ba6b505a0384379d89a16cea04d3073a",
+      "bytes_raw": 4055,
+      "bytes_repaired": 1029,
+      "before_errors": 1,
+      "before_markers": 12,
+      "after_errors": 0,
+      "after_markers": 0,
+      "delivered": false,
+      "reason": "covered by agent-43 @f2f2a835 clean 0/0, integrated in owner pass5 @39551715",
+      "overlap": "agent-43 @f2f2a835; owner pass5"
+    },
+    {
+      "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/UI/HeartGauge.cs",
+      "target": "Assets/Scripts/Assembly-CSharp/Reception/UI/HeartGauge.cs",
+      "sha256_raw": "7bf54f119c49872d6f773e838da0966e60f41ff3e1418f8830a98d44bba335d5",
+      "sha256_repaired": "c1d75cb4ef47208517b3db4d78af39b7e904c9f2a99c3bbe9026053ce5fdbf59",
+      "bytes_raw": 4336,
+      "bytes_repaired": 2834,
+      "before_errors": 1,
+      "before_markers": 12,
+      "after_errors": 0,
+      "after_markers": 0,
+      "delivered": false,
+      "reason": "covered by agent-25 @4b44d697 clean 0/0 (also clears StatusHeartsUI CS0122 via internal shownValue)",
+      "overlap": "agent-25 @4b44d697"
+    },
+    {
+      "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Utils/LangTester.cs",
+      "target": "Assets/Scripts/Assembly-CSharp/Reception/Utils/LangTester.cs",
+      "sha256_raw": "dce7246f273d7c162777295f3a8ddafef2df98a41c103cc4d02bff69c4c16f89",
+      "sha256_repaired": "414e81006c0ea0ad783275aba6c00f27a3d53d9f0c525261db6ff2f56f3c636d",
+      "bytes_raw": 2688,
+      "bytes_repaired": 1995,
+      "before_errors": 1,
+      "before_markers": 2,
+      "after_errors": 0,
+      "after_markers": 0,
+      "delivered": false,
+      "reason": "covered by agent-43 @f2f2a835 clean 0/0, integrated in owner pass5 @39551715",
+      "overlap": "agent-43 @f2f2a835; owner pass5"
+    },
+    {
+      "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Utils/SystemLogTester.cs",
+      "target": "Assets/Scripts/Assembly-CSharp/Reception/Utils/SystemLogTester.cs",
+      "sha256_raw": "5c74962700b6e7f63621ac0fab332019a42283372a5e24883e39eca096f3fec6",
+      "sha256_repaired": "f3574d445b3e600bd6b58d35b02608f8527884f3e2cd19a531f6135cf5414f2a",
+      "bytes_raw": 1321,
+      "bytes_repaired": 798,
+      "before_errors": 1,
+      "before_markers": 3,
+      "after_errors": 0,
+      "after_markers": 0,
+      "delivered": false,
+      "reason": "covered by agent-43 @f2f2a835 clean 0/0, integrated in owner pass5 @39551715",
+      "overlap": "agent-43 @f2f2a835; owner pass5"
+    },
+    {
+      "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChoiceRowHover.cs",
+      "target": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChoiceRowHover.cs",
+      "sha256_raw": "8ced5ec4775e3286fd36d0b5e5c0dc0026bef51493add69527abd8277984d82c",
+      "sha256_repaired": "c425344eaca007933f3042105610a0f0abf65717a725cc2ebce18f8193a5aadb",
+      "bytes_raw": 982,
+      "bytes_repaired": 740,
+      "before_errors": 1,
+      "before_markers": 3,
+      "after_errors": 0,
+      "after_markers": 0,
+      "delivered": false,
+      "reason": "covered by agent-43 @f2f2a835 clean 0/0, integrated in owner pass5 @39551715",
+      "overlap": "agent-43 @f2f2a835; owner pass5"
+    },
+    {
+      "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/SoundManager.cs",
+      "target": "Assets/Scripts/Assembly-CSharp/SoundManager.cs",
+      "sha256_raw": "76cd9dcf0d63f12d6d0a45457eff076e75f9460802fae4ce22b333c9651d52f7",
+      "sha256_repaired": "a8d510de82553efbd6e0cd71aa38faa01bcd02615006bf3439562d1d7f44d7d0",
+      "bytes_raw": 4152,
+      "bytes_repaired": 2420,
+      "before_errors": 2,
+      "before_markers": 18,
+      "after_errors": 0,
+      "after_markers": 0,
+      "delivered": false,
+      "reason": "covered by agent-8 @23a04867 clean 0/0 (2->0 errors, 18->0 markers)",
+      "overlap": "agent-8 @23a04867"
+    },
+    {
+      "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/TMPro/Examples/TMP_UiFrameRateCounter.cs",
+      "target": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/TMP_UiFrameRateCounter.cs",
+      "sha256_raw": "af3891a8240e36946efe91a23d3c120a4d2c0f7391d2478acbb03fca3a97ce14",
+      "sha256_repaired": "770a721e5488bce376d67361ab729cdcea9a46b321b4aa704a3bae9ad8042877",
+      "bytes_raw": 5477,
+      "bytes_repaired": 4460,
+      "before_errors": 1,
+      "before_markers": 10,
+      "after_errors": 0,
+      "after_markers": 0,
+      "delivered": false,
+      "reason": "covered by agent-25 @4b44d697 clean 0/0",
+      "overlap": "agent-25 @4b44d697"
+    },
+    {
+      "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/TMPro/Examples/TMP_FrameRateCounter.cs",
+      "target": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/TMP_FrameRateCounter.cs",
+      "sha256_raw": "2593c1455689d6f2882341a1cef172078801da9f13cdf20b0687d2c7af9b8aff",
+      "sha256_repaired": "c92a8e4b8220ec8c8f3fcfec3fe5745202f978c2d3273fcbba4867ae613d74bd",
+      "bytes_raw": 6095,
+      "bytes_repaired": 4149,
+      "before_errors": 6,
+      "before_markers": 18,
+      "after_errors": 0,
+      "after_markers": 0,
+      "delivered": false,
+      "reason": "covered by agent-14 @520a8da0 clean 0/0, integrated in owner pass5 @39551715",
+      "overlap": "agent-14 @520a8da0; owner pass5"
+    },
+    {
+      "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/TMPro/Examples/Benchmark04.cs",
+      "target": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/Benchmark04.cs",
+      "sha256_raw": "ca4cee9ccbc8e67065dba1a7b7f510e449cca29d1c66af7d954c580e4fb16802",
+      "sha256_repaired": "617542a9b689ab00c12bfc1ca69df78eb5fd2a48eced6e22c6091e708a9ccf6f",
+      "bytes_raw": 2950,
+      "bytes_repaired": 1290,
+      "before_errors": 6,
+      "before_markers": 12,
+      "after_errors": 0,
+      "after_markers": 0,
+      "delivered": false,
+      "reason": "covered by agent-31 @e9d0e27b and agent-9 @d4a5a9b6 clean 0/0 stock TMP Examples source",
+      "overlap": "agent-31 @e9d0e27b; agent-9 @d4a5a9b6"
+    }
+  ],
+  "unresolved_or_hypotheses": "All 13 worked files compile 0 errors/0 markers in full 388-source tree; hypotheses per file above. No Unity 6000.0.85f1 editor compile available locally (editor compile PENDING); verification is Roslyn full-tree compile + IL/string/call-target matching.",
+  "peer_provenance_notes": "Four delivered files are unique (GuestDebugUI, DanaAssShakeVisual) or strictly cleaner/alternative to peer/owner versions (MeasureManager clean 0 markers vs pass5 10 //IL_ markers; DanaVoiceManager clean alternative to owner-reverted marker version and agent-46 @fabe80a0). Nine other worked files were dropped to avoid duplicating clean peer deliveries listed in worked_not_delivered."
+}
