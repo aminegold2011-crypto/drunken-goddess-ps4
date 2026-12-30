@@ -325,8 +325,8 @@ Artifacts produced by this slice:
 
 | File | Size | SHA-256 |
 | --- | ---: | --- |
-| `analysis/rev/p41_agent2_eligibility.json` | 29,471 B | `93fb8175e311ba46d9f043860edf86681d30b6105724e882f716c5e80f1fd0e1` |
-| `analysis/rev/p41_agent2_audit.json` | 39,058 B | `46c82368a81ab012e3ff0992e3ed238315a4d6a3fc24d9f40b6be6129982175c` |
+| `analysis/rev/p41_agent2_eligibility.json` | 28,177 B | `f811774c7c1aaeca0d72bb472380f2a4c1d9e290f128f9ebb1629547938e857c` |
+| `analysis/rev/p41_agent2_audit.json` | 37,746 B | `8a78eec1bf18720fa2c6c1568215280c7549fb6ea6347370ca69691409e347ec` |
 
 Both JSON files contain no wall-clock timestamps, so reruns are byte-identical.
 

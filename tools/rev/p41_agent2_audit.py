@@ -1266,7 +1266,8 @@ def main() -> int:
     }
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(result, indent=1, ensure_ascii=True) + "\n", encoding="utf-8")
+    # Write UTF-8 with LF line endings so artifact hashes are platform-stable.
+    out.write_bytes((json.dumps(result, indent=1, ensure_ascii=True) + "\n").encode("utf-8"))
 
     print("p41_agent2_audit")
     print("  exe sha256=%s size=%d base=0x%x" % (b.sha256, b.size, b.base))

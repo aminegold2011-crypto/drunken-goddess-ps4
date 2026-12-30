@@ -142,17 +142,17 @@ All changes are additive; owner files, `bin/**`, `TASK.md`, `.agent/**`,
 `board/tasks.json`, and other agents' reports were not touched. No original
 game binaries or media are committed.
 
-- `tools/rev/p41_agent2_audit.py` (57,660 B, 1,292 lines) — standalone
+- `tools/rev/p41_agent2_audit.py` (57,740 B, 1,293 lines) — standalone
   raw-PE audit of the owner JSON plus reflected-descriptor structure evidence
-  and C1–C6 records.
-- `tools/rev/p41_agent2_eligibility.py` (30,270 B, 724 lines) — Unicorn 2.1.4
+  and C1–C6 records. Writes UTF-8/LF JSON so hashes are platform-stable.
+- `tools/rev/p41_agent2_eligibility.py` (30,331 B, 724 lines) — Unicorn 2.1.4
   real-body vector runner for `0x144e2f600` and `0x144dcdac0` with 11
-  contract-faithful external hooks.
-- `analysis/rev/p41_agent2_audit.json` (39,058 B, SHA-256
-  `46c82368a81ab012e3ff0992e3ed238315a4d6a3fc24d9f40b6be6129982175c`) —
+  contract-faithful external hooks. Writes UTF-8/LF JSON.
+- `analysis/rev/p41_agent2_audit.json` (37,746 B, SHA-256
+  `8a78eec1bf18720fa2c6c1568215280c7549fb6ea6347370ca69691409e347ec`) —
   deterministic audit result (`PASS`, 1009 checks, 0 errors, 50 warnings).
-- `analysis/rev/p41_agent2_eligibility.json` (29,471 B, SHA-256
-  `93fb8175e311ba46d9f043860edf86681d30b6105724e882f716c5e80f1fd0e1`) —
+- `analysis/rev/p41_agent2_eligibility.json` (28,177 B, SHA-256
+  `f811774c7c1aaeca0d72bb472380f2a4c1d9e290f128f9ebb1629547938e857c`) —
   deterministic 55-vector result (`PASS`).
 - `docs/rev/p41_agent2_audit.md` — full audit narrative, correction tables,
   descriptor/addressing evidence, commands, remaining blockers, limitations.
@@ -199,6 +199,12 @@ Failures encountered and fixed during development:
 - An intermediate audit run reported 1 error because `GrantOnFamDefeatedBy`
   was asserted as descriptor type `0x16`; the raw descriptor is type `0x10`.
   The assertion was corrected and the audit reran with 0 errors.
+- The first delivered commit (`044f860`) had JSON written with Windows CRLF by
+  `Path.write_text`, which git normalized to LF on commit so the recorded
+  SHA-256 of the working file did not match the committed blob. Both tools were
+  changed to write UTF-8/LF bytes directly, artifacts regenerated, hashes in
+  this report and in `docs/rev/p41_agent2_audit.md` updated, and a deterministic
+  rerun confirmed LF/0 CRLF and byte-identical output.
 - Own suspicion that owner U02 F6 `obj+0x140==0` was wrong was disproved by
   descriptor/setter evidence; recorded as C5 naming clarification only.
 
