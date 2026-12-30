@@ -2,118 +2,247 @@
   "task": "tam02",
   "agent": "agent-45",
   "role": "helper",
-  "status": "partial-wip",
-  "slice": "ArinHonorific, ArinIdleTalk, OrderMenuBuilder (+ 11 more in progress)",
+  "status": "final",
+  "slice": "ArinIdleTalk.cs, ArinHonorific.cs, SoundManager.cs, Reception/Controllers/StrainResolver.cs; Reception/Controllers/OrderMenuBuilder.cs withdrawn (unresolved indirect jump tables)",
   "branch": "agent-45/help-tam02",
-  "baseline": {
-    "run_id": 52768422933,
-    "artifacts": {
-      "taming-unity-export": 18249570915,
-      "taming-scripts": 18248389564
-    },
+  "source_basis": {
     "recovered_assembly": {
       "Assembly-CSharp.dll": 3724800,
       "sha256": "2b28d3016b0c2fdfa91c6be8b4d6a93bd07c0222724f1fc929c0a7995c6c3f8d",
       "cpp2il_version": "1.0.11"
     },
-    "baseline_compile": {
-      "description": "owner tree (raw export 388 files + owner wip_partial + owner overrides)",
-      "errors": 16412,
-      "files_with_errors": 265
+    "decompiler_tool": "ILSpy 11.3.0.10298 (ilspycmd) + Cpp2IL 1.0.11 C# export",
+    "il_dumps": [
+      "C:\\taming\\ArinIdleTalk.il",
+      "C:\\taming\\ArinHonorific.il",
+      "C:\\taming\\SoundManager.il",
+      "C:\\taming\\StrainResolver.il",
+      "C:\\taming\\OrderMenuBuilder.il"
+    ]
+  },
+  "baseline_owner_pass5": {
+    "branch": "agent-59/tam02",
+    "commit": "39551715",
+    "description": "owner final integrated tree (388 Assembly-CSharp sources + owner overrides + owner wip_partial), compiled from C:\\taming\\integ_check\\Assembly-CSharp",
+    "sources": 388,
+    "refs": 240,
+    "errors": 13936,
+    "files_with_errors": 139,
+    "files_zero_error": 249,
+    "files_zero_error_zero_markers": 226
+  },
+  "overlay_result": {
+    "description": "owner pass5 tree + agent-45 clean overrides (ArinIdleTalk.cs, SoundManager.cs, Reception/Controllers/StrainResolver.cs replaced; ArinHonorific.cs already identical to owner final), compiled from C:\\taming\\a45_check\\Assembly-CSharp",
+    "sources": 388,
+    "refs": 240,
+    "errors": 13918,
+    "files_with_errors": 136,
+    "files_zero_error": 252,
+    "files_zero_error_zero_markers": 229,
+    "delta": {
+      "errors": -18,
+      "files_with_errors": -3,
+      "files_zero_error": 3,
+      "files_zero_error_zero_markers": 3
     }
   },
   "files": [
     {
-      "path": "Assets/Scripts/Assembly-CSharp/ArinIdleTalk.cs",
+      "path": "ArinIdleTalk.cs",
       "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/ArinIdleTalk.cs",
       "action": "replace",
-      "bytes": 8681,
-      "sha256": "b646b96d5e92204024f03872e77408d7d6e038e512f4712f7e686e387845025a",
-      "source_basis": "Recovered IL from Cpp2IL 1.0.11 Assembly-CSharp.dll (sha256 2b28d301...) plus owner wip_partial context; rewritten to remove Cpp2IL artifacts.",
-      "raw_baseline": {
-        "path": "ExportedProject/Assets/Scripts/Assembly-CSharp/ArinIdleTalk.cs",
+      "bytes": 2571,
+      "sha256": "58f436108b1da5d4ab1e30f1b39412bd12eda573236ac84bec997d57a7f2fdac",
+      "source_basis": "Recovered IL/Cpp2IL export + ILSpy target dump (C:\\taming\\ArinIdleTalk.il); Cpp2IL iterator state machine replaced with native C# iterator; control flow and guards verified against raw IL/export.",
+      "confidence": "high",
+      "raw_export_baseline": {
         "bytes": 8784,
         "sha256": "c23c3e8396feb9e0a14d7a5586db4b997992bd371dd62d9fce372d79a80515a7",
         "recovery_markers": {
-          "dummy_class": 0,
           "il_warn": 5,
           "method_not_found": 11,
           "note_decompiler_issue": 18,
-          "throw_null": 0
+          "dummy_class": 0,
+          "total": 34
         }
       },
+      "owner_pass5": {
+        "errors": 5,
+        "markers": 34
+      },
       "override_recovery_markers": {
+        "il_warn": 0,
+        "method_not_found": 0,
+        "note_decompiler_issue": 0,
         "dummy_class": 0,
-        "il_warn": 5,
-        "method_not_found": 11,
-        "note_decompiler_issue": 18,
-        "throw_null": 2
+        "throw_null": 0,
+        "new_nre": 0
       },
       "compile": {
-        "errors_before": 2,
-        "errors_after": 0
+        "errors_before": 5,
+        "errors_after": 0,
+        "markers_before": 34,
+        "markers_after": 0
       }
     },
     {
-      "path": "Assets/Scripts/Assembly-CSharp/ArinHonorific.cs",
+      "path": "ArinHonorific.cs",
       "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/ArinHonorific.cs",
       "action": "replace",
       "bytes": 2868,
       "sha256": "f84a8a36de6cf84eea439d3de508087397bb450260627ff9f9dc4c203a4a26b3",
-      "source_basis": "Recovered IL from Cpp2IL 1.0.11 Assembly-CSharp.dll (sha256 2b28d301...) plus owner wip_partial context; rewritten to remove Cpp2IL artifacts.",
-      "raw_baseline": {
-        "path": "ExportedProject/Assets/Scripts/Assembly-CSharp/ArinHonorific.cs",
+      "source_basis": "Recovered IL/Cpp2IL export; Hangul batchim rule reconstructed from preserved range guard and modulo-28 arithmetic; already integrated clean in owner pass5 (identical bytes/sha256).",
+      "confidence": "high",
+      "raw_export_baseline": {
         "bytes": 7452,
         "sha256": "ebf63da7af3e797880f9cf8724c888144761fc88453d04ec3dc0582d4b27e21d",
         "recovery_markers": {
-          "dummy_class": 0,
           "il_warn": 18,
           "method_not_found": 4,
           "note_decompiler_issue": 6,
-          "throw_null": 0
+          "dummy_class": 0,
+          "total": 28
         }
       },
+      "owner_pass5": {
+        "errors": 0,
+        "markers": 0
+      },
       "override_recovery_markers": {
-        "dummy_class": 0,
         "il_warn": 0,
         "method_not_found": 0,
         "note_decompiler_issue": 0,
-        "throw_null": 0
+        "dummy_class": 0,
+        "throw_null": 0,
+        "new_nre": 0
       },
       "compile": {
-        "errors_before": 14,
-        "errors_after": 0
+        "errors_before": 0,
+        "errors_after": 0,
+        "markers_before": 0,
+        "markers_after": 0
       }
     },
     {
-      "path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/OrderMenuBuilder.cs",
-      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Controllers/OrderMenuBuilder.cs",
+      "path": "SoundManager.cs",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/SoundManager.cs",
       "action": "replace",
-      "bytes": 13510,
-      "sha256": "06acf17a68e03d3634c64ce259b56dc93ffcfba74d589ba2a8f1779b3d4b95f6",
-      "source_basis": "Recovered IL from Cpp2IL 1.0.11 Assembly-CSharp.dll (sha256 2b28d301...) plus owner wip_partial context; rewritten to remove Cpp2IL artifacts.",
-      "raw_baseline": {
-        "path": "ExportedProject/Assets/Scripts/Assembly-CSharp/Reception/Controllers/OrderMenuBuilder.cs",
+      "bytes": 2285,
+      "sha256": "c9a146dc5d66c03e76c3ff3fc672c8de389973a283b94cee354ad0fd3f521f8a",
+      "source_basis": "Recovered IL via `ilspycmd -il -t SoundManager C:\\taming\\dl\\Assembly-CSharp.dll` (791-line dump). Missing call @181B31120 resolved as AudioSource.set_clip(AudioClip) from shared call target and sibling DanaVoiceManager.cs usage; clip indices from IL bounds checks and MapManager.cs:909 mapping; Update ducking reconstructed as Mathf.MoveTowards from IL branch shape/constants.",
+      "confidence": "high (set_clip identity inferred from shared missing target + cross-file usage)",
+      "raw_export_baseline": {
+        "bytes": 4152,
+        "sha256": "76cd9dcf0d63f12d6d0a45457eff076e75f9460802fae4ce22b333c9651d52f7",
+        "recovery_markers": {
+          "il_warn": 5,
+          "method_not_found": 5,
+          "note_decompiler_issue": 8,
+          "dummy_class": 0,
+          "total": 18
+        }
+      },
+      "owner_pass5": {
+        "errors": 2,
+        "markers": 18
+      },
+      "override_recovery_markers": {
+        "il_warn": 0,
+        "method_not_found": 0,
+        "note_decompiler_issue": 0,
+        "dummy_class": 0,
+        "throw_null": 0,
+        "new_nre": 0
+      },
+      "compile": {
+        "errors_before": 2,
+        "errors_after": 0,
+        "markers_before": 18,
+        "markers_after": 0
+      }
+    },
+    {
+      "path": "Reception/Controllers/StrainResolver.cs",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Controllers/StrainResolver.cs",
+      "action": "replace",
+      "bytes": 1081,
+      "sha256": "362e40316555951f7f9874fe99a334cc17b1ff4c0efd57e4581d13a0f5f4dd3c",
+      "source_basis": "Recovered IL via `ilspycmd -il -t Reception.Controllers.StrainResolver C:\\taming\\dl\\Assembly-CSharp.dll` (512-line dump). Distance uses threshold.strainTier-currentTier (64-bit packed struct load shifted right 32 in TryStrain; direct strainTier load in GetSuccessProbability); chance table 0.5/0.25/0.1/0.05 and exact log format from IL; success predicate value<chance from IL equality/negation sequence.",
+      "confidence": "high for table/logging; medium-high for <=0 boundary on negative distances (normal callers pass currentTier<=strainTier)",
+      "raw_export_baseline": {
+        "bytes": 4953,
+        "sha256": "487aea0c5670ad6c4f2a50343a9364e54643e3b9b81cd3ca6626b048b3af13a6",
+        "recovery_markers": {
+          "il_warn": 14,
+          "method_not_found": 8,
+          "note_decompiler_issue": 16,
+          "dummy_class": 0,
+          "total": 38
+        }
+      },
+      "owner_pass5": {
+        "errors": 11,
+        "markers": 38
+      },
+      "override_recovery_markers": {
+        "il_warn": 0,
+        "method_not_found": 0,
+        "note_decompiler_issue": 0,
+        "dummy_class": 0,
+        "throw_null": 0,
+        "new_nre": 0
+      },
+      "compile": {
+        "errors_before": 11,
+        "errors_after": 0,
+        "markers_before": 38,
+        "markers_after": 0
+      }
+    }
+  ],
+  "withdrawn": [
+    {
+      "path": "Reception/Controllers/OrderMenuBuilder.cs",
+      "status": "withdrawn_unresolved",
+      "reason": "Old override had 29 Cpp2IL markers and 3 compiled only by preserving placeholders; three methods are unresolved indirect jump tables and the target table contents are absent from local artifacts. Removed from branch in final delivery; raw file remains in owner tree with 3 errors / 29 markers.",
+      "raw_export_baseline": {
         "bytes": 13752,
         "sha256": "1495d52137821291ee9bd46291bc059d406bee82c5bf8fca15a411e8f3947ab6",
+        "errors_owner_pass5": 3,
         "recovery_markers": {
-          "dummy_class": 0,
           "il_warn": 13,
           "method_not_found": 0,
           "note_decompiler_issue": 16,
-          "throw_null": 0
+          "dummy_class": 0,
+          "total": 29
         }
       },
-      "override_recovery_markers": {
-        "dummy_class": 0,
-        "il_warn": 13,
-        "method_not_found": 0,
-        "note_decompiler_issue": 16,
-        "throw_null": 2
+      "removed_override": {
+        "bytes": 13510,
+        "sha256": "06acf17a68e03d3634c64ce259b56dc93ffcfba74d589ba2a8f1779b3d4b95f6",
+        "recovery_markers": 29
       },
-      "compile": {
-        "errors_before": 3,
-        "errors_after": 0
+      "blocker": {
+        "type": "unresolved_indirect_jump_tables",
+        "methods": [
+          {
+            "name": "AddPoseTransitions",
+            "il_lines": "C:\\taming\\OrderMenuBuilder.il:1873,1880",
+            "jump_table_image_offset": "0x47FBE4"
+          },
+          {
+            "name": "AddIfAllowed",
+            "il_lines": "C:\\taming\\OrderMenuBuilder.il:1938,1945",
+            "jump_table_image_offset": "0x47F69C"
+          },
+          {
+            "name": "IsPoseAllowed",
+            "il_lines": "C:\\taming\\OrderMenuBuilder.il:2047,2054",
+            "jump_table_image_offset": "0x4803A8"
+          }
+        ],
+        "evidence": "ILSpy emits `Indirect jump: ... (should have been resolved before IL gen)` with unmanaged jump-table bases; no target entries in recovered Assembly-CSharp.dll / Cpp2IL export, and no local native GameAssembly.dll (source archive parts encrypted with unavailable TAMING_SOURCE_KEY).",
+        "next_probe": "Obtain native GameAssembly.dll or a runtime memory dump and resolve the jump tables at image offsets 0x47FBE4, 0x47F69C, 0x4803A8; then implement the three methods and recompile to 0 errors / 0 markers."
       }
     }
   ]
