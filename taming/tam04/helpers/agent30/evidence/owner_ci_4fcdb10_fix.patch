@@ -1,0 +1,540 @@
+diff --git a/taming/project/Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs.meta b/taming/project/Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs.meta
+deleted file mode 100644
+index 8efacb4f0ce46f6558184f7abab5c349f08f8f97..0000000000000000000000000000000000000000
+--- a/taming/project/Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs.meta
++++ /dev/null
+@@ -1,13 +0,0 @@
+-fileFormatVersion: 2
+-guid: eaf9d2e9ad98076db9a07ca539fd472c
+-timeCreated: 1798640797
+-licenseType: Free
+-MonoImporter:
+-  serializedVersion: 2
+-  externalObjects: {}
+-  defaultReferences: []
+-  executionOrder: 0
+-  icon: {fileID: 0}
+-  userData:
+-  assetBundleName:
+-  assetBundleVariant:
+diff --git a/taming/project/README.md b/taming/project/README.md
+index 29dbf09473f1568f40fd81c9410329ba2095ebcf..73e839c490a60f5ba47837127f29e63d88bf949a 100644
+--- a/taming/project/README.md
++++ b/taming/project/README.md
+@@ -20,9 +20,18 @@ deletions.
+ | Export source | `taming-unity-export` artifact `18249570915`, workflow run `52768422933` (new ILSpy 11.3 real-script export; not the old run `52746669712`) |
+ | Artifact outer zip | `taming-unity-export.zip`, 271,248,264 B, sha256 `20a5779e27d13eb9d9e7df1b97ac56b80a718c53f36a14b5eeb2b5d39c4a7b30` |
+ | Inner export zip | `taming-unity-export.zip`, 268,010,617 B, sha256 `b9872116f046af6109ef0050efe868809b188ffdb80b52baeef04c53f0797a02` |
+-| Preparation | `scripts/taming/prepare_project.py` @ CI repo `main` `8a37e22`: `extracted=7194 dropped=4 plugin_metas_patched=24 library_preserved=False` |
+-| Raw export | 7,194 files under `taming/ExportedProject/`; 398 `.cs` with 329 `.cs.meta` (69 missing, including the dropped `AssemblyInfo.cs`) |
+-| Prepared layout | 387 `Assembly-CSharp` + 9 `Assembly-CSharp-firstpass` + 1 `Assembly-CSharp-Editor` = 397 `.cs`; 24 plugin DLLs; 9 scenes; 329 existing `.cs.meta` (68 missing) |
++| Preparation | `scripts/taming/prepare_project.py` @ CI repo `main` `4fcdb10`: `extracted=7194 dropped=5 plugin_metas_patched=24 library_preserved=False` |
++| Raw export | 7,194 files under `taming/ExportedProject/`; 398 `.cs` with 329 `.cs.meta` (69 missing, including the dropped `AssemblyInfo.cs` pair and zero-byte `_PrivateImplementationDetails_.cs`) |
++| Prepared layout | 386 `Assembly-CSharp` + 9 `Assembly-CSharp-firstpass` + 1 `Assembly-CSharp-Editor` = 396 `.cs`; 24 plugin DLLs; 9 scenes; 329 existing `.cs.meta` (67 missing) |
++
++CI main `4fcdb10` (2026-12-30) added the zero-byte compiler-generated
++`Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs` to
++`prepare_project.py` `DROP_FILES` and both that path and its `.cs.meta` to
++`validate_taming_project.py` `DROPPED_FILES`. The overlay therefore does **not**
++contain `_PrivateImplementationDetails_.cs.meta`; an earlier `8a37e22`-based
++variant had 397 `.cs` / 68 missing metas and shipped that orphan meta, which
++`validate_taming_project.py` now rejects and `verify_project.py` flags. Never
++re-add it on current CI main.
+ | Baseline `ProjectSettings.asset` | 19,866 B, sha256 `852973792a943c8438ad7b7939518031926ff435fad0b83bbc0f7f4f0506ce4e` |
+ | Baseline `Assets/Scenes/MassageRoom.unity` | 875,343 B, sha256 `e0e3670c0fcbe07581339060f2ad76e6fa1b82525a8edba3bf6ac3816511e5a9`, 1,506 docs |
+ 
+@@ -48,12 +57,13 @@ python3 taming/tam04/verify_project.py <UnityProject-dir> --overlay taming/proje
+ 
+ `taming/tam04/build_patch.py <prepared-UnityProject> <overlay-out>` deterministically
+ regenerates this overlay from a prepared project and refuses any other baseline
+-(`ProjectSettings.asset` / `MassageRoom.unity` sha256 guards). It is never run
+-by CI; it documents exactly which bytes are changed.
++(`ProjectSettings.asset` / `MassageRoom.unity` sha256 guards, plus all 8
++`DROP_FILES` paths including `_PrivateImplementationDetails_.cs`/`.meta` must be
++absent). It is never run by CI; it documents exactly which bytes are changed.
+ 
+ ## File inventory
+ 
+-96 overlay files, 927,819 bytes total (28 replacements + 68 additions); every
++95 overlay files, 927,541 bytes total (28 replacements + 67 additions); every
+ path, action, byte count, sha256 and mapped issue is listed in
+ [`manifest.json`](manifest.json).
+ 
+@@ -63,7 +73,7 @@ path, action, byte count, sha256 and mapped issue is listed in
+ | `ProjectSettings/ProjectVersion.txt` | 1 | replace |
+ | `Packages/manifest.json` | 1 | replace |
+ | `Assets/Plugins/*.dll.meta` (24 plugin DLLs) | 24 | replace |
+-| `Assets/**/*.cs.meta` (generated MonoImporter metas) | 68 | add |
++| `Assets/**/*.cs.meta` (generated MonoImporter metas) | 67 | add |
+ | `Assets/Scenes/MassageRoom.unity` | 1 | replace |
+ 
+ ## Issue map (before → after)
+@@ -90,15 +100,15 @@ Every entry below is also in `manifest.json` under `issues` with the same IDs.
+ | TAM04-16 | ProjectVersion.txt | Editor revision line | only `m_EditorVersion: 6000.0.85f1` | adds `m_EditorVersionWithRevision: 6000.0.85f1 (ee7790f1426a)` | fixed |
+ | TAM04-17 | Packages/manifest.json | Missing built-in modules | 31 `com.unity.modules.*` | 34 modules = exact original `PerformanceTestRunInfo.json` `Dependencies` module set; adds `accessibility`, `hierarchycore`, `subsystems` @ `1.0.0` | fixed |
+ | TAM04-18 | Packages/manifest.json | UPM packages vs plugin DLLs | No non-module deps; runtime assemblies shipped as 24 DLLs in `Assets/Plugins` | Colliding UPM packages intentionally not added (see policy below); DOTween/Spine are asset/plugin assemblies | documented |
+-| TAM04-19 | `Assets/**/*.cs.meta` | Missing script metas | 68 missing (65 `Assembly-CSharp`, 2 firstpass, 1 Editor); 329 existing | 68 deterministic `MonoImporter` metas added; 397/397 `.cs` have metas; 0 GUID collisions across 3,620 metas | fixed |
++| TAM04-19 | `Assets/**/*.cs.meta` | Missing script metas | 67 missing (64 `Assembly-CSharp`, 2 firstpass, 1 Editor); 329 existing; 396 `.cs` | 67 deterministic `MonoImporter` metas added; 396/396 `.cs` have metas; 0 orphan `.cs.meta`; 0 GUID collisions across 3,619 metas | fixed |
+ | TAM04-20 | MassageRoom.unity | Unresolved script GUIDs | comp 1108 (GO 71) guid `dbbf95a7d8276e45c738f588a71798c2` = `MassageDebugTool`; comp 1388 (GO 308) guid `b59dea4edaf6998877c99268e575505e` = `LanguageDebugSwitcher`; both zero-field MBs, absent from sources/DLLs | docs 1108/1388 and their `m_Component` entries removed; GOs 71/308 and sibling components preserved; no stub scripts invented | fixed |
+ | TAM04-21 | MassageRoom.unity | Scriptless MonoBehaviours | comps 1209 (GO 157), 1333 (GO 268), 1412 (GO 330) have `m_Script: {fileID: 0}`, zero fields | docs + `m_Component` entries removed; GOs and TextMeshPro components 1028/1031/1033 preserved; scene 1,506 → 1,501 docs, 875,343 B → 873,642 B | fixed |
+ | TAM04-22 | `Assets/Plugins/*.dll.meta` | Editor-disabled plugin metas | Exported metas Editor `enabled: 0` (prepare_project.py already patches to `1`) | 24 metas pinned in overlay: `Any: enabled: 1`, `Editor: enabled: 1`; GUID = `.NET Guid(md5(assemblyName))` verified 24/24 | fixed |
+-| TAM04-23 | AssemblyInfo/UnityConsentModule | Duplicate exported files | Raw export contains `Assets/Scripts/Assembly-CSharp/Properties/AssemblyInfo.cs`, `Assets/Plugins/Assembly-CSharp-firstpass/Properties/AssemblyInfo.cs` (no `.meta` exported) and `Assets/Plugins/UnityEngine.UnityConsentModule.dll` + `.meta` | 4 files dropped by `prepare_project.py` `DROP_FILES` before overlay; all 6 potential paths verified absent (copy-only overlay cannot delete) | fixed-by-prepare |
++| TAM04-23 | AssemblyInfo/UnityConsentModule/zero-byte generated file | Duplicate exported files and empty compiler-generated script | Raw export contains `Assets/Scripts/Assembly-CSharp/Properties/AssemblyInfo.cs`, `Assets/Plugins/Assembly-CSharp-firstpass/Properties/AssemblyInfo.cs` (no `.meta` exported), `Assets/Plugins/UnityEngine.UnityConsentModule.dll` + `.meta`, and zero-byte `Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs` (no `.meta` exported) | 5 files dropped by `prepare_project.py` @ `4fcdb10` `DROP_FILES` before overlay; all 8 potential paths verified absent (copy-only overlay cannot delete and must not add `_PrivateImplementationDetails_.cs.meta`) | fixed-by-prepare |
+ | TAM04-24 | EditorBuildSettings.asset | Scene build list | 9 scenes in order, GUIDs re-randomized in new export | verified 9/9 paths exact order + 9/9 GUIDs == `.unity.meta` guid; not overwritten | verified |
+ | TAM04-25 | ProjectSettings.asset | Identity/appearance already original | `companyName Warumiyo`, `productName The Taming Massage Parlor - Arin Demo`, `bundleVersion 1.0.0`, `m_ActiveColorSpace 0` (Gamma), `activeInputHandler 2`, `targetDevice 2`, `defaultScreenOrientation 4`, `stripEngineCode 0`, `allowUnsafeCode 1`, `usePlayerLog 1`, splash show/logo `1`, `m_SplashScreenLogoStyle 1` (LightOnDark), splash background `(0.13725491, 0.12156863, 0.1254902, 1)` | unchanged; verified against `iOSBuild.cs` `VerifyConfiguredPlayer` expectations | verified |
+ | TAM04-26 | Packages/manifest.json | Package policy | original runtime info lists 33 non-module packages | documented policy: keep 24 plugin DLLs (validator requires >= 20, scenes reference DLL GUIDs, copy-only overlay cannot delete DLLs) and list only built-in modules | documented |
+-| TAM04-27 | C#/shaders | Upstream recovery state | 6 C# files with IL recovery hard markers, 1 zero-byte `_PrivateImplementationDetails_.cs`, 59/59 dummy shaders | out of tam04 scope (tam02/tam05); `.cs.meta` added for zero-byte file; these remain expected preflight failures/warnings until upstream fixes land | upstream |
++| TAM04-27 | C#/shaders | Upstream recovery state | 6 C# files with IL recovery hard markers, 59/59 dummy shaders (zero-byte `_PrivateImplementationDetails_.cs` dropped by `prepare_project.py` @ `4fcdb10`) | out of tam04 scope (tam02/tam05); these remain expected preflight failures/warnings until upstream fixes land | upstream |
+ 
+ Patched `Assets/Scenes/MassageRoom.unity`: 873,642 B, sha256
+ `21fa84cbf00e349bf46a78b210f4ab1f78ba61bfa65ff8f24d6f5af2a895799c`.
+@@ -133,7 +143,7 @@ would require a separate upstream decision.
+ 
+ ## Script GUID formula for generated `.cs.meta`
+ 
+-The 68 added `.cs.meta` files use the same deterministic `MonoImporter` meta
++The 67 added `.cs.meta` files use the same deterministic `MonoImporter` meta
+ format as the 329 exported metas (`fileFormatVersion: 2`, `guid`,
+ `timeCreated: 1798640797`, `licenseType: Free`, `MonoImporter serializedVersion:
+ 2`, zero `executionOrder`, `icon: {fileID: 0}`), with LF line endings.
+@@ -142,11 +152,12 @@ GUID = lowercase hex of `.NET Guid(md5(assemblyName + namespace + className))`
+ (byte-swapped first three fields, i.e. `md5(utf8)` bytes 0-3, 4-5, 6-7
+ reversed). This formula was validated against all 329 existing `.cs.meta` files
+ in this export with **0 mismatches**. For multi-type files the first declared
+-type in the file is used; the zero-byte compiler-generated
+-`Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs` has no type
+-declaration and uses its file stem as the type token. All 68 computed GUIDs are
++type in the file is used. The zero-byte compiler-generated
++`Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs` is dropped
++by `prepare_project.py` @ `4fcdb10` and gets no meta. All 67 computed GUIDs are
+ unique, collide with none of the 3,552 pre-existing meta GUIDs, and are
+-referenced by no scene/prefab.
++referenced by no scene/prefab; every `.cs.meta` in the overlaid project has a
++matching `.cs` (0 orphan metas).
+ 
+ ## MassageRoom.unity repair evidence
+ 
+@@ -170,23 +181,32 @@ references resolve, and the scene has no unresolved GUIDs or scriptless
+ 
+ ## Verification status (Windows agent VM, no Unity editor)
+ 
+-Run on a fresh copy of the prepared new-export project (`C:\taming\new-UnityProject`)
+-at 2026-12-30:
++Run on a fresh copy of the prepared new-export project at 2026-12-30 against
++CI repo `main` `4fcdb10` (`prepare_project.py`: `extracted=7194 dropped=5
++plugin_metas_patched=24`; baseline 396 `.cs`, 67 missing `.cs.meta`, no
++`_PrivateImplementationDetails_.cs`):
+ 
+-* `apply_taming_overlay.py` run 1: `overlay OK: files=96 bytes=927819`, actions
+-  add=68 replace=28; run 2: same files/hashes, actions replace=96; full project
+-  tree digest identical before/after run 2 (7,259 files, 406,099,791 B) =
++* `apply_taming_overlay.py` run 1: `overlay OK: files=95 bytes=927541`, actions
++  add=67 replace=28; run 2: same files/hashes, actions replace=95; full project
++  tree digest identical before/after run 2 (7,257 files, 406,099,513 B) =
+   idempotent.
+ * `validate_taming_project.py` before: `hard_marker_files=6
+-  hard_marker_occurrences=18 dummy_cs=0 zero_byte=1 missing_cs_meta=68
+-  dummy_shaders=59` (3 warnings including 68 missing metas, 1 error = 6 upstream
+-  IL-marker files). After: `missing_cs_meta=0`, `manifest_dependencies=34`,
+-  warnings 2 (zero-byte file + 59 dummy shaders), same 1 error (6 upstream
+-  hard-marker files owned by tam02).
+-* `taming/tam04/verify_project.py`: **PASS, 95 checks, 0 failures** — all
+-  ProjectSettings values, manifest, 24 plugin metas, 397/397 `.cs.meta` + GUID
+-  uniqueness/formula, 9 build scenes + GUIDs + reference integrity, MassageRoom
+-  structure, dropped files absent, overlay bytes match project.
++  hard_marker_occurrences=18 dummy_cs=0 zero_byte=0 missing_cs_meta=67
++  dummy_shaders=59` (2 warnings: 67 missing metas + 59 dummy shaders; 1 error =
++  6 upstream IL-marker files). After: `zero_byte=0 missing_cs_meta=0
++  manifest_dependencies=34`, warnings 1 (59 dummy shaders), same 1 error (6
++  upstream hard-marker files owned by tam02); no dropped-file error.
++* `taming/tam04/verify_project.py`: **PASS, 96 checks, 0 failures** — all
++  ProjectSettings values, manifest, 24 plugin metas, 396/396 `.cs.meta` + 0
++  orphan `.cs.meta` + GUID uniqueness/formula, 9 build scenes + GUIDs +
++  reference integrity, MassageRoom structure, dropped files absent (8 paths),
++  overlay bytes match project.
++* Agent-30 compatibility fix: on CI `4fcdb10` the earlier `8a37e22`-based
++  overlay (96 files, including `_PrivateImplementationDetails_.cs.meta`) failed
++  `validate_taming_project.py` with `FAIL: duplicate exported file must be
++  dropped: Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs.meta`
++  and failed `verify_project.py` (`scripts.zero_byte_has_meta: None`). The
++  67-meta overlay above passes both.
+ * **Console/editor PENDING:** actual Unity 6000.0.85f1 import, script compile
+   and `iOSBuild.PrepareProject` (`[iOSBuild] Verified configured iOS PlayerSettings.`)
+   must run on the macOS CI runner after tam02/tam05 fixes remove the 6 hard-marker
+diff --git a/taming/project/manifest.json b/taming/project/manifest.json
+index 2823c000da939c77230d635d988ade439c050308..eaa2462722d263f4c88c06a146212a910e9469c0 100644
+--- a/taming/project/manifest.json
++++ b/taming/project/manifest.json
+@@ -13,9 +13,9 @@
+     "massage_room_source_docs": 1506,
+     "massage_room_source_sha256": "e0e3670c0fcbe07581339060f2ad76e6fa1b82525a8edba3bf6ac3816511e5a9",
+     "missing_cs_meta_after": 0,
+-    "missing_cs_meta_before": 68,
+-    "prepare_output": "extracted=7194 dropped=4 plugin_metas_patched=24 library_preserved=False",
+-    "prepared_with": "scripts/taming/prepare_project.py @ CI repo main 8a37e22",
++    "missing_cs_meta_before": 67,
++    "prepare_output": "extracted=7194 dropped=5 plugin_metas_patched=24 library_preserved=False",
++    "prepared_with": "scripts/taming/prepare_project.py @ CI repo main 4fcdb10",
+     "project_settings_source_sha256": "852973792a943c8438ad7b7939518031926ff435fad0b83bbc0f7f4f0506ce4e",
+     "scene_build_list": [
+       {
+@@ -55,12 +55,12 @@
+         "path": "Assets/LockerMiniGame/ChangingRoom/Scenes/ChangingRoomMiniGame.unity"
+       }
+     ],
+-    "scripts_total": 397,
++    "scripts_total": 396,
+     "unity_revision": "ee7790f1426a",
+     "unity_version": "6000.0.85f1"
+   },
+   "branch": "agent-56/tam04",
+-  "file_count": 96,
++  "file_count": 95,
+   "files": [
+     {
+       "action": "add",
+@@ -983,16 +983,6 @@
+       "reason": "Deterministic MonoImporter meta (Assembly-CSharp WRMY.LobbyXwitterPost)",
+       "sha256": "a59d57ca116a81b870e0eec761309ed218d9c549607b4e2e41615517bc4caba2"
+     },
+-    {
+-      "action": "add",
+-      "bytes": 278,
+-      "issue_ids": [
+-        "TAM04-19"
+-      ],
+-      "path": "Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs.meta",
+-      "reason": "Deterministic MonoImporter meta (Assembly-CSharp _PrivateImplementationDetails_)",
+-      "sha256": "14b79ed9eac7768a858f2d783b5ddb95cc27ac94bf1c841e24c24e653e7145d4"
+-    },
+     {
+       "action": "replace",
+       "bytes": 1559,
+@@ -1187,8 +1177,8 @@
+       "status": "documented"
+     },
+     {
+-      "after": "68 deterministic MonoImporter .cs.meta files added (GUID = .NET Guid(md5(assembly+namespace+type))); 329 existing .cs.meta verified with same formula and zero GUID collisions",
+-      "before": "68 missing .cs.meta (65 Assembly-CSharp + 2 Assembly-CSharp-firstpass + 1 Assembly-CSharp-Editor)",
++      "after": "67 deterministic MonoImporter .cs.meta files added (GUID = .NET Guid(md5(assembly+namespace+type))); 396/396 .cs have metas; 0 orphan .cs.meta; 329 existing .cs.meta verified with same formula and zero GUID collisions",
++      "before": "67 missing .cs.meta (64 Assembly-CSharp + 2 Assembly-CSharp-firstpass + 1 Assembly-CSharp-Editor); 329 existing; 396 .cs total",
+       "file": "Assets/**/*.cs.meta",
+       "id": "TAM04-19",
+       "issue": "Missing .cs.meta files for recovered scripts",
+@@ -1219,11 +1209,11 @@
+       "status": "fixed"
+     },
+     {
+-      "after": "prepare_project.py DROP_FILES removed all 4 files in prepared project (397 .cs, 68 missing .cs.meta); verified absent; validate_taming_project.py hard-fails if any of the 6 potential paths exist",
+-      "before": "Raw export (398 .cs, 69 missing .cs.meta) has Assets/Scripts/Assembly-CSharp/Properties/AssemblyInfo.cs, Assets/Plugins/Assembly-CSharp-firstpass/Properties/AssemblyInfo.cs (no .meta files exported), and Assets/Plugins/UnityEngine.UnityConsentModule.dll (+.meta)",
++      "after": "prepare_project.py @ CI main 4fcdb10 DROP_FILES removed the 5 existing files in prepared project (396 .cs, 67 missing .cs.meta); all 8 potential paths verified absent; overlay adds no _PrivateImplementationDetails_.cs.meta; validate_taming_project.py hard-fails if any of the 8 paths exist",
++      "before": "Raw export (398 .cs, 69 missing .cs.meta) has Assets/Scripts/Assembly-CSharp/Properties/AssemblyInfo.cs, Assets/Plugins/Assembly-CSharp-firstpass/Properties/AssemblyInfo.cs (no .meta files exported), Assets/Plugins/UnityEngine.UnityConsentModule.dll (+.meta) and zero-byte Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs (no .meta exported)",
+       "file": "Assets/Plugins + Assets/Scripts",
+       "id": "TAM04-23",
+-      "issue": "Duplicate AssemblyInfo and bundled UnityConsentModule DLL",
++      "issue": "Duplicate AssemblyInfo, bundled UnityConsentModule DLL and zero-byte generated _PrivateImplementationDetails_.cs",
+       "status": "fixed-by-prepare"
+     },
+     {
+@@ -1251,11 +1241,11 @@
+       "status": "documented"
+     },
+     {
+-      "after": "Out of tam04 scope (tam02/tam05); meta added for zero-byte file; will remain as preflight warnings/failures until upstream slices land",
+-      "before": "6 C# files with hard markers, 1 zero-byte _PrivateImplementationDetails_.cs, 59/59 dummy shaders",
++      "after": "Out of tam04 scope (tam02/tam05); will remain as expected preflight failures/warnings until upstream slices land",
++      "before": "6 C# files with hard markers, 59/59 dummy shaders (zero-byte _PrivateImplementationDetails_.cs dropped by prepare_project.py @ 4fcdb10)",
+       "file": "Assets/**/*.cs + *.shader",
+       "id": "TAM04-27",
+-      "issue": "Upstream IL recovery markers, empty compiler-generated file and dummy shaders",
++      "issue": "Upstream IL recovery markers and dummy shaders",
+       "status": "upstream"
+     }
+   ],
+@@ -1289,7 +1279,7 @@
+     "reason": "Assets/Plugins ships 24 managed plugin DLLs supplying these runtime assemblies and 3339 scene m_Script references use their DLL GUIDs/fileIDs; adding matching UPM packages would duplicate assembly names and the copy-only overlay cannot delete DLLs (validate_taming_project.py also requires >=20 plugin DLLs). DOTween and Spine are asset/plugin assemblies, not UPM packages."
+   },
+   "overlay_contract": {
+-    "applies_after": "scripts/taming/prepare_project.py (which drops duplicate AssemblyInfo/UnityConsentModule files and installs iOSBuild.cs)",
++    "applies_after": "scripts/taming/prepare_project.py @ CI main 4fcdb10 (which drops duplicate AssemblyInfo/UnityConsentModule files and the zero-byte _PrivateImplementationDetails_.cs, and installs iOSBuild.cs)",
+     "apply_command": "python3 scripts/taming/apply_taming_overlay.py taming-overrides UnityProject --manifest overlay-manifest.json",
+     "copy_to_ci_repo": "copy Assets/, Packages/, ProjectSettings/ from this overlay into the CI repo taming-overrides/ directory",
+     "layout": "Assets/, Packages/, ProjectSettings/ mirrored over prepared UnityProject; README.md and manifest.json at the overlay root are ignored by apply_taming_overlay.py",
+@@ -1299,8 +1289,8 @@
+   "owner": "agent-56",
+   "prepared_only_handling": [
+     {
+-      "dropped_count": 4,
+-      "handling": "scripts/taming/prepare_project.py DROP_FILES removed the 4 existing files (AssemblyInfo.cs in both assemblies, UnityEngine.UnityConsentModule.dll + .meta) before overlay application; the AssemblyInfo .meta paths were never in the export. apply_taming_overlay.py cannot delete files and validate_taming_project.py hard-fails if any of the 6 potential paths exist.",
++      "dropped_count": 5,
++      "handling": "scripts/taming/prepare_project.py @ CI main 4fcdb10 DROP_FILES removed the 5 existing files (AssemblyInfo.cs in both assemblies, UnityEngine.UnityConsentModule.dll + .meta, zero-byte _PrivateImplementationDetails_.cs) before overlay application; the three .meta paths were never in the export. apply_taming_overlay.py cannot delete files and validate_taming_project.py hard-fails if any of the 8 potential paths exist; the overlay must not add _PrivateImplementationDetails_.cs.meta.",
+       "issue_id": "TAM04-23",
+       "paths": [
+         "Assets/Scripts/Assembly-CSharp/Properties/AssemblyInfo.cs",
+@@ -1308,17 +1298,21 @@
+         "Assets/Plugins/Assembly-CSharp-firstpass/Properties/AssemblyInfo.cs",
+         "Assets/Plugins/Assembly-CSharp-firstpass/Properties/AssemblyInfo.cs.meta",
+         "Assets/Plugins/UnityEngine.UnityConsentModule.dll",
+-        "Assets/Plugins/UnityEngine.UnityConsentModule.dll.meta"
++        "Assets/Plugins/UnityEngine.UnityConsentModule.dll.meta",
++        "Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs",
++        "Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs.meta"
+       ],
+       "raw_export_absent": [
+         "Assets/Scripts/Assembly-CSharp/Properties/AssemblyInfo.cs.meta",
+-        "Assets/Plugins/Assembly-CSharp-firstpass/Properties/AssemblyInfo.cs.meta"
++        "Assets/Plugins/Assembly-CSharp-firstpass/Properties/AssemblyInfo.cs.meta",
++        "Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs.meta"
+       ],
+       "raw_export_present": [
+         "Assets/Scripts/Assembly-CSharp/Properties/AssemblyInfo.cs",
+         "Assets/Plugins/Assembly-CSharp-firstpass/Properties/AssemblyInfo.cs",
+         "Assets/Plugins/UnityEngine.UnityConsentModule.dll",
+-        "Assets/Plugins/UnityEngine.UnityConsentModule.dll.meta"
++        "Assets/Plugins/UnityEngine.UnityConsentModule.dll.meta",
++        "Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs"
+       ]
+     },
+     {
+@@ -1331,10 +1325,9 @@
+   ],
+   "schema": "taming-tam04-project-overlay-v1",
+   "task": "tam04",
+-  "total_bytes": 927819,
++  "total_bytes": 927541,
+   "upstream_out_of_scope": [
+     "6 C# files with IL recovery hard markers (tam02)",
+-    "1 zero-byte compiler-generated _PrivateImplementationDetails_.cs (meta added; content owned upstream)",
+     "59 DummyShaderTextExporter shaders (tam05)"
+   ]
+ }
+diff --git a/taming/tam04/build_patch.py b/taming/tam04/build_patch.py
+index 75e4741548f7c1d4b4e27ea466af5855a1a38b16..55673864e6a000c1f894b194baf3cf4fc8b3030b 100644
+--- a/taming/tam04/build_patch.py
++++ b/taming/tam04/build_patch.py
+@@ -470,6 +470,10 @@ def build(project, out_dir):
+         "Assets/Plugins/Assembly-CSharp-firstpass/Properties/AssemblyInfo.cs.meta",
+         "Assets/Plugins/UnityEngine.UnityConsentModule.dll",
+         "Assets/Plugins/UnityEngine.UnityConsentModule.dll.meta",
++        # CI main 4fcdb10 DROP_FILES: zero-byte compiler-generated stub is dropped
++        # and validate_taming_project.py hard-fails if either path exists.
++        "Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs",
++        "Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs.meta",
+     )
+     for rel in dropped_must_be_absent:
+         if os.path.exists(os.path.join(project, *rel.split("/"))):
+@@ -477,6 +481,9 @@ def build(project, out_dir):
+ 
+     scene_guids = verify_scene_build_list(project)
+     existing_meta_count = verify_existing_script_metas(project)
++    scripts_total = sum(
++        1 for root, _dirs, files in os.walk(os.path.join(project, "Assets"))
++        for name in files if name.endswith(".cs"))
+     missing_metas, existing_guids = find_missing_script_metas(project)
+     if not missing_metas:
+         raise RuntimeError("no missing .cs.meta files found")
+@@ -541,7 +548,9 @@ def build(project, out_dir):
+         ["TAM04-20", "TAM04-21"])
+ 
+     files.sort(key=lambda f: f["path"])
+-    issues = make_issues(scene_guids, existing_meta_count, len(missing_metas), len(plugin_metas), scene_text)
++    missing_split = collections.Counter(m["assembly"] for m in missing_metas)
++    issues = make_issues(scene_guids, existing_meta_count, len(missing_metas), len(plugin_metas),
++                         scene_text, scripts_total, missing_split)
+     root_manifest = {
+         "schema": "taming-tam04-project-overlay-v1",
+         "task": "tam04",
+@@ -553,8 +562,8 @@ def build(project, out_dir):
+             "export_artifact_outer_zip_sha256": "20a5779e27d13eb9d9e7df1b97ac56b80a718c53f36a14b5eeb2b5d39c4a7b30",
+             "inner_export_zip_bytes": 268010617,
+             "inner_export_zip_sha256": "b9872116f046af6109ef0050efe868809b188ffdb80b52baeef04c53f0797a02",
+-            "prepared_with": "scripts/taming/prepare_project.py @ CI repo main 8a37e22",
+-            "prepare_output": "extracted=7194 dropped=4 plugin_metas_patched=24 library_preserved=False",
++            "prepared_with": "scripts/taming/prepare_project.py @ CI repo main 4fcdb10",
++            "prepare_output": "extracted=7194 dropped=5 plugin_metas_patched=24 library_preserved=False",
+             "unity_version": EXPECTED_UNITY_VERSION,
+             "unity_revision": EXPECTED_REVISION,
+             "project_settings_source_sha256": BASELINE_PROJECT_SETTINGS_SHA256,
+@@ -566,13 +575,13 @@ def build(project, out_dir):
+             "massage_room_patched_docs": 1501,
+             "scene_build_list": [{"path": p, "guid": g} for p, g in scene_guids],
+             "existing_script_metas_formula_verified": existing_meta_count,
+-            "scripts_total": 397,
++            "scripts_total": scripts_total,
+             "missing_cs_meta_before": len(missing_metas),
+             "missing_cs_meta_after": 0,
+         },
+         "overlay_contract": {
+             "layout": "Assets/, Packages/, ProjectSettings/ mirrored over prepared UnityProject; README.md and manifest.json at the overlay root are ignored by apply_taming_overlay.py",
+-            "applies_after": "scripts/taming/prepare_project.py (which drops duplicate AssemblyInfo/UnityConsentModule files and installs iOSBuild.cs)",
++            "applies_after": "scripts/taming/prepare_project.py @ CI main 4fcdb10 (which drops duplicate AssemblyInfo/UnityConsentModule files and the zero-byte _PrivateImplementationDetails_.cs, and installs iOSBuild.cs)",
+             "copy_to_ci_repo": "copy Assets/, Packages/, ProjectSettings/ from this overlay into the CI repo taming-overrides/ directory",
+             "apply_command": "python3 scripts/taming/apply_taming_overlay.py taming-overrides UnityProject --manifest overlay-manifest.json",
+             "validator_command": "python3 scripts/taming/validate_taming_project.py UnityProject --json-out project-preflight.json",
+@@ -591,13 +600,15 @@ def build(project, out_dir):
+                     "Assets/Plugins/Assembly-CSharp-firstpass/Properties/AssemblyInfo.cs",
+                     "Assets/Plugins/UnityEngine.UnityConsentModule.dll",
+                     "Assets/Plugins/UnityEngine.UnityConsentModule.dll.meta",
++                    "Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs",
+                 ],
+                 "raw_export_absent": [
+                     "Assets/Scripts/Assembly-CSharp/Properties/AssemblyInfo.cs.meta",
+                     "Assets/Plugins/Assembly-CSharp-firstpass/Properties/AssemblyInfo.cs.meta",
++                    "Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs.meta",
+                 ],
+-                "dropped_count": 4,
+-                "handling": "scripts/taming/prepare_project.py DROP_FILES removed the 4 existing files (AssemblyInfo.cs in both assemblies, UnityEngine.UnityConsentModule.dll + .meta) before overlay application; the AssemblyInfo .meta paths were never in the export. apply_taming_overlay.py cannot delete files and validate_taming_project.py hard-fails if any of the 6 potential paths exist.",
++                "dropped_count": 5,
++                "handling": "scripts/taming/prepare_project.py @ CI main 4fcdb10 DROP_FILES removed the 5 existing files (AssemblyInfo.cs in both assemblies, UnityEngine.UnityConsentModule.dll + .meta, zero-byte _PrivateImplementationDetails_.cs) before overlay application; the three .meta paths were never in the export. apply_taming_overlay.py cannot delete files and validate_taming_project.py hard-fails if any of the 8 potential paths exist; the overlay must not add _PrivateImplementationDetails_.cs.meta.",
+             },
+             {
+                 "issue_id": "TAM04-24",
+@@ -612,7 +623,6 @@ def build(project, out_dir):
+         },
+         "upstream_out_of_scope": [
+             "6 C# files with IL recovery hard markers (tam02)",
+-            "1 zero-byte compiler-generated _PrivateImplementationDetails_.cs (meta added; content owned upstream)",
+             "59 DummyShaderTextExporter shaders (tam05)",
+         ],
+     }
+@@ -626,7 +636,12 @@ def build(project, out_dir):
+     return root_manifest
+ 
+ 
+-def make_issues(scene_guids, existing_meta_count, missing_meta_count, plugin_meta_count, scene_text):
++def make_issues(scene_guids, existing_meta_count, missing_meta_count, plugin_meta_count, scene_text,
++                scripts_total=396, missing_split=None):
++    missing_split = missing_split or {}
++    acs_missing = missing_split.get("Assembly-CSharp", 0)
++    fp_missing = missing_split.get("Assembly-CSharp-firstpass", 0)
++    ed_missing = missing_split.get("Assembly-CSharp-Editor", 0)
+     pf = "ProjectSettings/ProjectSettings.asset"
+     return [
+         {"id": "TAM04-01", "file": pf, "issue": "Portrait and portrait-upside-down autorotation allowed in landscape-only game",
+@@ -682,8 +697,10 @@ def make_issues(scene_guids, existing_meta_count, missing_meta_count, plugin_met
+          "after": "Not added: duplicate assembly names with the 24 plugin DLLs (e.g. UnityEngine.UI.dll vs com.unity.ugui, Unity.TextMeshPro.dll vs TMP, Unity.InputSystem.dll vs inputsystem, URP/Core DLLs vs SRP 17.0.4); copy-only overlay cannot delete DLLs and validator requires >=20 plugin DLLs; DOTween/Spine are asset/plugin assemblies",
+          "status": "documented"},
+         {"id": "TAM04-19", "file": "Assets/**/*.cs.meta", "issue": "Missing .cs.meta files for recovered scripts",
+-         "before": "%d missing .cs.meta (65 Assembly-CSharp + 2 Assembly-CSharp-firstpass + 1 Assembly-CSharp-Editor)" % missing_meta_count,
+-         "after": "%d deterministic MonoImporter .cs.meta files added (GUID = .NET Guid(md5(assembly+namespace+type))); %d existing .cs.meta verified with same formula and zero GUID collisions" % (missing_meta_count, existing_meta_count),
++         "before": "%d missing .cs.meta (%d Assembly-CSharp + %d Assembly-CSharp-firstpass + %d Assembly-CSharp-Editor); %d existing; %d .cs total" % (
++             missing_meta_count, acs_missing, fp_missing, ed_missing, existing_meta_count, scripts_total),
++         "after": "%d deterministic MonoImporter .cs.meta files added (GUID = .NET Guid(md5(assembly+namespace+type))); %d/%d .cs have metas; 0 orphan .cs.meta; %d existing .cs.meta verified with same formula and zero GUID collisions" % (
++             missing_meta_count, scripts_total, scripts_total, existing_meta_count),
+          "status": "fixed"},
+         {"id": "TAM04-20", "file": "Assets/Scenes/MassageRoom.unity", "issue": "Two unresolved script GUIDs in MassageRoom.unity",
+          "before": "component 1108 (GO 71 ActionOrder) MBScript guid dbbf95a7d8276e45c738f588a71798c2 = Assembly-CSharp MassageDebugTool; component 1388 (GO 308 Debug) MBScript guid b59dea4edaf6998877c99268e575505e = Assembly-CSharp LanguageDebugSwitcher; both scripts absent from recovered sources and DLLs; zero serialized fields",
+@@ -697,9 +714,9 @@ def make_issues(scene_guids, existing_meta_count, missing_meta_count, plugin_met
+          "before": "Exported plugin metas had Editor enabled: 0 (prepare_project.py patches them at extraction)",
+          "after": "%d plugin .dll.meta files pinned in overlay with Any enabled: 1 and Editor enabled: 1 (GUIDs verified = Guid(md5(assemblyName)))" % plugin_meta_count,
+          "status": "fixed"},
+-        {"id": "TAM04-23", "file": "Assets/Plugins + Assets/Scripts", "issue": "Duplicate AssemblyInfo and bundled UnityConsentModule DLL",
+-         "before": "Raw export (398 .cs, 69 missing .cs.meta) has Assets/Scripts/Assembly-CSharp/Properties/AssemblyInfo.cs, Assets/Plugins/Assembly-CSharp-firstpass/Properties/AssemblyInfo.cs (no .meta files exported), and Assets/Plugins/UnityEngine.UnityConsentModule.dll (+.meta)",
+-         "after": "prepare_project.py DROP_FILES removed all 4 files in prepared project (397 .cs, 68 missing .cs.meta); verified absent; validate_taming_project.py hard-fails if any of the 6 potential paths exist",
++        {"id": "TAM04-23", "file": "Assets/Plugins + Assets/Scripts", "issue": "Duplicate AssemblyInfo, bundled UnityConsentModule DLL and zero-byte generated _PrivateImplementationDetails_.cs",
++         "before": "Raw export (398 .cs, 69 missing .cs.meta) has Assets/Scripts/Assembly-CSharp/Properties/AssemblyInfo.cs, Assets/Plugins/Assembly-CSharp-firstpass/Properties/AssemblyInfo.cs (no .meta files exported), Assets/Plugins/UnityEngine.UnityConsentModule.dll (+.meta) and zero-byte Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs (no .meta exported)",
++         "after": "prepare_project.py @ CI main 4fcdb10 DROP_FILES removed the 5 existing files in prepared project (%d .cs, %d missing .cs.meta); all 8 potential paths verified absent; overlay adds no _PrivateImplementationDetails_.cs.meta; validate_taming_project.py hard-fails if any of the 8 paths exist" % (scripts_total, missing_meta_count),
+          "status": "fixed-by-prepare"},
+         {"id": "TAM04-24", "file": "ProjectSettings/EditorBuildSettings.asset", "issue": "Scene build list must contain the 9 game scenes in order with matching GUIDs",
+          "before": "9 scenes listed in order; GUIDs re-randomized by the new export",
+@@ -713,9 +730,9 @@ def make_issues(scene_guids, existing_meta_count, missing_meta_count, plugin_met
+          "before": "Original deployment included UPM packages; export provides 24 plugin DLLs and 3339 scene m_Script refs to 7 plugin DLL GUIDs",
+          "after": "Keep plugin DLLs (Editor=1); manifest lists only 34 built-in modules; colliding UPM packages intentionally excluded and documented",
+          "status": "documented"},
+-        {"id": "TAM04-27", "file": "Assets/**/*.cs + *.shader", "issue": "Upstream IL recovery markers, empty compiler-generated file and dummy shaders",
+-         "before": "6 C# files with hard markers, 1 zero-byte _PrivateImplementationDetails_.cs, 59/59 dummy shaders",
+-         "after": "Out of tam04 scope (tam02/tam05); meta added for zero-byte file; will remain as preflight warnings/failures until upstream slices land",
++        {"id": "TAM04-27", "file": "Assets/**/*.cs + *.shader", "issue": "Upstream IL recovery markers and dummy shaders",
++         "before": "6 C# files with hard markers, 59/59 dummy shaders (zero-byte _PrivateImplementationDetails_.cs dropped by prepare_project.py @ 4fcdb10)",
++         "after": "Out of tam04 scope (tam02/tam05); will remain as expected preflight failures/warnings until upstream slices land",
+          "status": "upstream"},
+     ]
+ 
+diff --git a/taming/tam04/verify_project.py b/taming/tam04/verify_project.py
+index ba30716aa6ca3a92424043ca19bdf599791151a3..f407607b5384b253d508e984afda77016940f06c 100644
+--- a/taming/tam04/verify_project.py
++++ b/taming/tam04/verify_project.py
+@@ -10,12 +10,14 @@ Checks every tam04 acceptance invariant from the files on disk:
+   * ProjectVersion.txt carries the Unity 6000.0.85f1 (ee7790f1426a) revision
+   * Packages/manifest.json lists the 34 built-in modules, no colliding UPM packages
+   * 24 plugin DLL .dll.meta files keep GUID formula + Any/Editor enabled
+-  * every Assets/**/*.cs has a .cs.meta, deterministic GUID formula, no GUID collisions
++  * every Assets/**/*.cs has a .cs.meta, no orphan .cs.meta, deterministic GUID
++    formula, no GUID collisions, no zero-byte .cs
+   * all 9 scenes exist, match EditorBuildSettings paths+GUIDs, have no unresolved
+     GUIDs / dangling local fileIDs / scriptless MonoBehaviours
+   * MassageRoom.unity orphan components 1108/1388/1209/1333/1412 are gone while
+     their GameObjects and sibling components remain
+-  * duplicate AssemblyInfo/UnityConsentModule files are absent
++  * duplicate AssemblyInfo/UnityConsentModule files and the dropped zero-byte
++    _PrivateImplementationDetails_.cs (+ .cs.meta) are absent
+ 
+ Exit code 0 = all checks passed, 1 = at least one check failed.
+ No Unity editor is required; this is static verification only.
+@@ -53,6 +55,8 @@ DROPPED_FILES = (
+     "Assets/Plugins/Assembly-CSharp-firstpass/Properties/AssemblyInfo.cs.meta",
+     "Assets/Plugins/UnityEngine.UnityConsentModule.dll",
+     "Assets/Plugins/UnityEngine.UnityConsentModule.dll.meta",
++    "Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs",
++    "Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs.meta",
+ )
+ MISSING_MODULES = (
+     "com.unity.modules.accessibility",
+@@ -386,10 +390,24 @@ class Verifier:
+                     cs_files.append(os.path.join(root, name))
+         cs_files.sort()
+         self.stats["cs_files"] = len(cs_files)
++        # CI main 4fcdb10 drops the zero-byte compiler-generated
++        # _PrivateImplementationDetails_.cs in prepare_project.py, and
++        # validate_taming_project.py hard-fails if that .cs or its .cs.meta exists.
++        # Every .cs.meta must therefore belong to an existing .cs (no orphan metas).
++        orphan_cs_metas = []
++        for root, dirs, files in os.walk(assets):
++            dirs.sort()
++            for name in sorted(files):
++                if not name.endswith(".cs.meta"):
++                    continue
++                meta_path = os.path.join(root, name)
++                if not os.path.isfile(meta_path[:-5]):
++                    orphan_cs_metas.append(
++                        os.path.relpath(meta_path, self.project).replace(os.sep, "/"))
+         missing = []
+         wrong = []
+         created = collections.Counter()
+-        zero_byte_meta = None
++        zero_byte = []
+         for path in cs_files:
+             rel = os.path.relpath(path, self.project).replace(os.sep, "/")
+             meta_path = path + ".meta"
+@@ -413,7 +431,7 @@ class Verifier:
+             if m.group(1) != expected:
+                 wrong.append((rel, "guid %s != expected %s" % (m.group(1), expected)))
+             if not text.strip():
+-                zero_byte_meta = rel
++                zero_byte.append(rel)
+             # MonoImporter shape for every .cs.meta.
+             if "MonoImporter:\n  serializedVersion: 2\n" not in meta_text or \
+                     "  assetBundleVariant:\n" not in meta_text:
+@@ -423,9 +441,12 @@ class Verifier:
+         self.check("scripts.all_have_meta", not missing, repr(missing[:10]))
+         self.check("scripts.meta_guid_formula", not wrong, repr(wrong[:10]))
+         self.check("scripts.timeCreated_uniform", len(created) <= 1, repr(created.most_common(3)))
+-        self.check("scripts.zero_byte_has_meta", zero_byte_meta is not None, repr(zero_byte_meta))
++        self.check("scripts.no_zero_byte_cs", not zero_byte, repr(zero_byte))
++        self.check("scripts.no_orphan_cs_metas", not orphan_cs_metas, repr(orphan_cs_metas[:10]))
+         self.stats["missing_cs_meta"] = len(missing)
+         self.stats["bad_cs_meta"] = len(wrong)
++        self.stats["zero_byte_cs"] = len(zero_byte)
++        self.stats["orphan_cs_metas"] = len(orphan_cs_metas)
+         self.stats["cs_meta_time_created"] = sorted(created)
+         # Assembly split counts (prepared export layout).
+         acs = [p for p in cs_files if os.path.relpath(p, self.project).replace(os.sep, "/")
+@@ -441,7 +462,7 @@ class Verifier:
+         for rel in ("Assets/Editor/iOSBuild.cs.meta",
+                     "Assets/Scripts/Assembly-CSharp/Cpp2ILInjected/Cpp2ILHelpers.cs.meta",
+                     "Assets/Plugins/Assembly-CSharp-firstpass/Cpp2ILInjected/Cpp2ILHelpers.cs.meta",
+-                    "Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs.meta"):
++                    "Assets/Scripts/Assembly-CSharp/ArinTolerance.cs.meta"):
+             self.check("scripts.key_meta_" + rel.replace("/", "_"),
+                        os.path.isfile(self.path(rel)))
+ 

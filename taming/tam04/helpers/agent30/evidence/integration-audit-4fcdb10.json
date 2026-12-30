@@ -1,0 +1,1562 @@
+{
+ "agent": 30,
+ "ci_refs": {
+  "current_4fcdb108": {
+   "applied_manifest_summary": {
+    "actions": {
+     "add": 68,
+     "replace": 28
+    },
+    "files": 96,
+    "manifest_sha256": "1e1cd025bcf1fcf50115390b3553463007387c5c9079d98766b3dd769653a728",
+    "total_bytes": 927819
+   },
+   "ci_commit": "4fcdb108046176bd626e7ed0981ce727f546e13f",
+   "ci_dir": "C:\\taming\\ci-repo",
+   "massage_room_diff": {
+    "added_lines": 0,
+    "added_nonempty_lines": [],
+    "baseline_bytes": 875343,
+    "baseline_docs": 1506,
+    "baseline_lines": 31863,
+    "baseline_sha256": "e0e3670c0fcbe07581339060f2ad76e6fa1b82525a8edba3bf6ac3816511e5a9",
+    "only_deletions": true,
+    "opcodes": [
+     {
+      "added": 0,
+      "base_lines": [
+       1371,
+       1371
+      ],
+      "overlay_lines": [
+       1371,
+       1370
+      ],
+      "removed": 1,
+      "tag": "delete"
+     },
+     {
+      "added": 0,
+      "base_lines": [
+       2925,
+       2925
+      ],
+      "overlay_lines": [
+       2924,
+       2923
+      ],
+      "removed": 1,
+      "tag": "delete"
+     },
+     {
+      "added": 0,
+      "base_lines": [
+       4911,
+       4911
+      ],
+      "overlay_lines": [
+       4909,
+       4908
+      ],
+      "removed": 1,
+      "tag": "delete"
+     },
+     {
+      "added": 0,
+      "base_lines": [
+       5638,
+       5638
+      ],
+      "overlay_lines": [
+       5635,
+       5634
+      ],
+      "removed": 1,
+      "tag": "delete"
+     },
+     {
+      "added": 0,
+      "base_lines": [
+       6031,
+       6031
+      ],
+      "overlay_lines": [
+       6027,
+       6026
+      ],
+      "removed": 1,
+      "tag": "delete"
+     },
+     {
+      "added": 0,
+      "base_lines": [
+       20180,
+       20191
+      ],
+      "overlay_lines": [
+       20175,
+       20174
+      ],
+      "removed": 12,
+      "tag": "delete"
+     },
+     {
+      "added": 0,
+      "base_lines": [
+       23211,
+       23222
+      ],
+      "overlay_lines": [
+       23194,
+       23193
+      ],
+      "removed": 12,
+      "tag": "delete"
+     },
+     {
+      "added": 0,
+      "base_lines": [
+       26760,
+       26771
+      ],
+      "overlay_lines": [
+       26731,
+       26730
+      ],
+      "removed": 12,
+      "tag": "delete"
+     },
+     {
+      "added": 0,
+      "base_lines": [
+       28459,
+       28470
+      ],
+      "overlay_lines": [
+       28418,
+       28417
+      ],
+      "removed": 12,
+      "tag": "delete"
+     },
+     {
+      "added": 0,
+      "base_lines": [
+       29166,
+       29177
+      ],
+      "overlay_lines": [
+       29113,
+       29112
+      ],
+      "removed": 12,
+      "tag": "delete"
+     }
+    ],
+    "overlay_bytes": 873642,
+    "overlay_docs": 1501,
+    "overlay_lines": 31798,
+    "overlay_sha256": "21fa84cbf00e349bf46a78b210f4ab1f78ba61bfa65ff8f24d6f5af2a895799c",
+    "removed_component_ref_ids": [
+     1108,
+     1209,
+     1333,
+     1388,
+     1412
+    ],
+    "removed_doc_ids": [
+     1108,
+     1209,
+     1333,
+     1388,
+     1412
+    ],
+    "removed_lines": 65
+   },
+   "overlay_apply": {
+    "cmd": [
+     "python.exe",
+     "C:\\taming\\ci-repo\\scripts\\taming\\apply_taming_overlay.py",
+     "C:\\taming\\a30\\audit\\owner\\taming\\project",
+     "C:\\taming\\a30\\audit\\proj-current_4fcdb108-ov",
+     "--manifest",
+     "C:\\taming\\a30\\audit\\overlay-applied-current_4fcdb108.json"
+    ],
+    "rc": 0,
+    "stderr_tail": [],
+    "stdout_tail": [
+     "overlay: add Assets/Scripts/Assembly-CSharp/Reception/UI/ChoiceItem.cs.meta (278 bytes, sha256 b3bb5c9584f91626e525dc905ecc51539e9e2a5952283cd6a2765bbad611d882)",
+     "overlay: add Assets/Scripts/Assembly-CSharp/WRMY/IAchievementBackend.cs.meta (278 bytes, sha256 ef3d71169bc08fdb9c4370c5aa58c0be378495e0b22129007490563ae7e145d9)",
+     "overlay: add Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatEntry.cs.meta (278 bytes, sha256 f713de7823fd81a18b47cee0b1d046f2b392be7d755fcb7a65dbe2555b9bd635)",
+     "overlay: add Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatStageCast.cs.meta (278 bytes, sha256 a06fbdfd56e338078151cb4754a535ea39681acf21d9ce7946e2d7964a9f16c3)",
+     "overlay: add Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatStageSettings.cs.meta (278 bytes, sha256 1692a4d2a8599ca250aab240af15ca4c6f64cc613900cdd08c7772300f89ade7)",
+     "overlay: add Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatState.cs.meta (278 bytes, sha256 55bdda775dcf602ff50d94be7811378f09b24a9aaca1f4d82d80fd21e03da662)",
+     "overlay: add Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChoiceRowHover.cs.meta (278 bytes, sha256 7a61c83eae278bb6ec0449d3d70e0fbc56433a5350a6f0739d78d65ac670c58a)",
+     "overlay: add Assets/Scripts/Assembly-CSharp/WRMY/Lobby/XwitterPost.cs.meta (278 bytes, sha256 a59d57ca116a81b870e0eec761309ed218d9c549607b4e2e41615517bc4caba2)",
+     "overlay: replace Packages/manifest.json (1559 bytes, sha256 64e079e1c60bba69b2fa253275818e18abdb1a55e9e494bfd31e08815f8dc822)",
+     "overlay: replace ProjectSettings/ProjectSettings.asset (20117 bytes, sha256 6e780f85f24885454945b13e9a7acd4db6cd043e0fdaec5f5e8b4140ae8e4eca)",
+     "overlay: replace ProjectSettings/ProjectVersion.txt (85 bytes, sha256 5ac6eeaa4a7e16dd21e398fdabf826a1fbde9295dcfb87e43c6ef131fb7a8b77)",
+     "overlay OK: files=96 bytes=927819 dry_run=False manifest=C:\\taming\\a30\\audit\\overlay-applied-current_4fcdb108.json"
+    ]
+   },
+   "owner_verify": {
+    "cmd": [
+     "python.exe",
+     "C:\\taming\\a30\\audit\\owner\\taming\\tam04\\verify_project.py",
+     "C:\\taming\\a30\\audit\\proj-current_4fcdb108-ov",
+     "--overlay",
+     "C:\\taming\\a30\\audit\\owner\\taming\\project",
+     "--json-out",
+     "C:\\taming\\a30\\audit\\verify-current_4fcdb108.json"
+    ],
+    "rc": 1,
+    "stderr_tail": [],
+    "stdout_tail": [
+     "FAIL: scripts.zero_byte_has_meta: None",
+     "tam04 verify: FAIL (95 checks, 1 failures, cs=396 plugin_dlls=24 scenes=9)",
+     "tam04 verify stats: missing_cs_meta=0 manifest_deps=34 meta_files=3620 massage_sha256=21fa84cbf00e349bf46a78b210f4ab1f78ba61bfa65ff8f24d6f5af2a895799c"
+    ],
+    "summary": {
+     "checks": 95,
+     "cs_files": 396,
+     "failed_checks": 1,
+     "failures": [
+      "scripts.zero_byte_has_meta: None"
+     ],
+     "massage_room_sha256": "21fa84cbf00e349bf46a78b210f4ab1f78ba61bfa65ff8f24d6f5af2a895799c",
+     "meta_files": 3620,
+     "missing_cs_meta": 0,
+     "ok": false,
+     "overlay_files_checked": 96,
+     "parsed": true
+    }
+   },
+   "preflight": {
+    "cmd": [
+     "python.exe",
+     "C:\\taming\\ci-repo\\scripts\\taming\\validate_taming_project.py",
+     "C:\\taming\\a30\\audit\\proj-current_4fcdb108-ov",
+     "--json-out",
+     "C:\\taming\\a30\\audit\\preflight-current_4fcdb108.json"
+    ],
+    "rc": 1,
+    "stderr_tail": [],
+    "stdout_tail": [
+     "[preflight] Unity 6000.0.85f1 scripts=386 firstpass=9 plugin_dlls=24 scenes=9",
+     "[preflight] hard_marker_files=6 hard_marker_occurrences=18 dummy_cs=0 zero_byte=0 missing_cs_meta=0 dummy_shaders=59",
+     "[preflight] WARN: 59/59 shader(s) are AssetRipper DummyShaderTextExporter stubs",
+     "[preflight] FAIL: duplicate exported file must be dropped: Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs.meta",
+     "[preflight] FAIL: 6 C# file(s) contain unrecovered IL markers that cannot compile: Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenModuleUI.cs, Assets/Scripts/Assembly-CSharp/ActionEntryButton.cs, Assets/Scripts/Assembly-CSharp/ArinNextPanel.cs, Assets/Scripts/Assembly-CSharp/Reception/Controllers/CommandExecutor.cs, Assets/Scripts/Assembly-CSharp/WRMY/Lobby/HStatusPage.cs, Assets/Scripts/Assembly-CSharp/WRMY/Lobby/XwitterPage.cs",
+     "[preflight] RESULT: FAILED (2 error(s), 1 warning(s))"
+    ],
+    "summary": {
+     "counts": {
+      "all_cs": 396,
+      "dummy_class_cs": 0,
+      "dummy_shaders": 59,
+      "firstpass_cs": 9,
+      "hard_marker_files": 6,
+      "hard_marker_occurrences": 18,
+      "manifest_dependencies": 34,
+      "missing_cs_meta": 0,
+      "plugin_dlls": 24,
+      "plugin_metas": 24,
+      "scripts_cs": 386,
+      "unity_version": "6000.0.85f1",
+      "zero_byte_cs": []
+     },
+     "error_count": 2,
+     "errors": [
+      "duplicate exported file must be dropped: Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs.meta",
+      "6 C# file(s) contain unrecovered IL markers that cannot compile: Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenModuleUI.cs, Assets/Scripts/Assembly-CSharp/ActionEntryButton.cs, Assets/Scripts/Assembly-CSharp/ArinNextPanel.cs, Assets/Scripts/Assembly-CSharp/Reception/Controllers/CommandExecutor.cs, Assets/Scripts/Assembly-CSharp/WRMY/Lobby/HStatusPage.cs, Assets/Scripts/Assembly-CSharp/WRMY/Lobby/XwitterPage.cs"
+     ],
+     "parsed": true,
+     "warning_count": 1,
+     "warnings": [
+      "59/59 shader(s) are AssetRipper DummyShaderTextExporter stubs"
+     ]
+    }
+   },
+   "prepare": {
+    "cmd": [
+     "python.exe",
+     "C:\\taming\\ci-repo\\scripts\\taming\\prepare_project.py",
+     "C:\\taming\\artifacts\\taming-unity-export-inner.zip",
+     "C:\\taming\\a30\\audit\\proj-current_4fcdb108"
+    ],
+    "rc": 0,
+    "stderr_tail": [],
+    "stdout_tail": [
+     "Prepared UnityProject: 386 scripts, 24 plugin DLLs, 9 scenes, Unity 6000.0.85f1",
+     "prepare_project OK: extracted=7194 dropped=5 plugin_metas_patched=24 library_preserved=False"
+    ]
+   },
+   "reference_integrity_baseline": {
+    "dangling_local_fileids": {},
+    "dir_metas": 0,
+    "dirs": 180,
+    "duplicate_meta_guids": [],
+    "editor_build_settings": {
+     "all_enabled": true,
+     "all_guid_match_meta": true,
+     "entries": [
+      {
+       "enabled": "1",
+       "guid": "81866990987eef34983fafeec4bb09c9",
+       "guid_matches_meta": true,
+       "meta_guid": "81866990987eef34983fafeec4bb09c9",
+       "path": "Assets/Scenes/OpeningTitle.unity"
+      },
+      {
+       "enabled": "1",
+       "guid": "f270e98193abc294a9070f59b629fbed",
+       "guid_matches_meta": true,
+       "meta_guid": "f270e98193abc294a9070f59b629fbed",
+       "path": "Assets/Scenes/StartMenu.unity"
+      },
+      {
+       "enabled": "1",
+       "guid": "dd5ad5bee51939345b48618922a3b788",
+       "guid_matches_meta": true,
+       "meta_guid": "dd5ad5bee51939345b48618922a3b788",
+       "path": "Assets/Scenes/Opening.unity"
+      },
+      {
+       "enabled": "1",
+       "guid": "374aafc5e550abd48ae18d30b6d411af",
+       "guid_matches_meta": true,
+       "meta_guid": "374aafc5e550abd48ae18d30b6d411af",
+       "path": "Assets/Scenes/Lobby.unity"
+      },
+      {
+       "enabled": "1",
+       "guid": "f0f92f7184beb594ca0c1fdd1acf5485",
+       "guid_matches_meta": true,
+       "meta_guid": "f0f92f7184beb594ca0c1fdd1acf5485",
+       "path": "Assets/Scenes/MassageRoom.unity"
+      },
+      {
+       "enabled": "1",
+       "guid": "86bfca19d40502542a0dc586172078f7",
+       "guid_matches_meta": true,
+       "meta_guid": "86bfca19d40502542a0dc586172078f7",
+       "path": "Assets/Scenes/Reception.unity"
+      },
+      {
+       "enabled": "1",
+       "guid": "53fa2c47ff45a4c43afb37dc1253a539",
+       "guid_matches_meta": true,
+       "meta_guid": "53fa2c47ff45a4c43afb37dc1253a539",
+       "path": "Assets/Scenes/DateSkip.unity"
+      },
+      {
+       "enabled": "1",
+       "guid": "d80d0544719e2fc4ea5b3142ff3d1825",
+       "guid_matches_meta": true,
+       "meta_guid": "d80d0544719e2fc4ea5b3142ff3d1825",
+       "path": "Assets/LockerMiniGame/Scenes/LockerMiniGame.unity"
+      },
+      {
+       "enabled": "1",
+       "guid": "76ade07adb19efa42b142922033899d0",
+       "guid_matches_meta": true,
+       "meta_guid": "76ade07adb19efa42b142922033899d0",
+       "path": "Assets/LockerMiniGame/ChangingRoom/Scenes/ChangingRoomMiniGame.unity"
+      }
+     ],
+     "paths": [
+      "Assets/Scenes/OpeningTitle.unity",
+      "Assets/Scenes/StartMenu.unity",
+      "Assets/Scenes/Opening.unity",
+      "Assets/Scenes/Lobby.unity",
+      "Assets/Scenes/MassageRoom.unity",
+      "Assets/Scenes/Reception.unity",
+      "Assets/Scenes/DateSkip.unity",
+      "Assets/LockerMiniGame/Scenes/LockerMiniGame.unity",
+      "Assets/LockerMiniGame/ChangingRoom/Scenes/ChangingRoomMiniGame.unity"
+     ],
+     "scene_count": 9
+    },
+    "files_under_assets": 7171,
+    "guid_refs_distinct": 2888,
+    "guid_refs_total": 9317,
+    "local_ref_anchors": 15037,
+    "local_ref_files": 1690,
+    "local_refs_total": 28782,
+    "meta_guids_distinct": 3552,
+    "metas": 3552,
+    "missing_meta_by_ext": {
+     ".cs": 67
+    },
+    "missing_meta_examples": [
+     "Assets/Editor/iOSBuild.cs",
+     "Assets/Plugins/Assembly-CSharp-firstpass/Cpp2ILInjected/Cpp2ILHelpers.cs",
+     "Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenCYInstruction.cs",
+     "Assets/Scripts/Assembly-CSharp/ArinTolerance.cs",
+     "Assets/Scripts/Assembly-CSharp/CustomerSlot.cs",
+     "Assets/Scripts/Assembly-CSharp/Dialogue.cs",
+     "Assets/Scripts/Assembly-CSharp/Fetish.cs",
+     "Assets/Scripts/Assembly-CSharp/LanguageManager.cs",
+     "Assets/Scripts/Assembly-CSharp/LoadingType.cs",
+     "Assets/Scripts/Assembly-CSharp/LockerData.cs"
+    ],
+    "missing_meta_total": 67,
+    "non_builtin_unresolved_guids": {
+     "b59dea4edaf6998877c99268e575505e": {
+      "examples": [
+       "Assets/Scenes/MassageRoom.unity"
+      ],
+      "refs": 1
+     },
+     "dbbf95a7d8276e45c738f588a71798c2": {
+      "examples": [
+       "Assets/Scenes/MassageRoom.unity"
+      ],
+      "refs": 1
+     }
+    },
+    "nonmeta_files": 3619,
+    "orphan_metas": [],
+    "scene_m_script": {
+     "cs": 504,
+     "dll": 2178,
+     "fileID0": 3,
+     "unresolved": 2
+    },
+    "scene_m_script_unresolved": [
+     {
+      "file": "Assets/Scenes/MassageRoom.unity",
+      "fileID": "11500000",
+      "guid": "dbbf95a7d8276e45c738f588a71798c2"
+     },
+     {
+      "file": "Assets/Scenes/MassageRoom.unity",
+      "fileID": "0",
+      "guid": ""
+     },
+     {
+      "file": "Assets/Scenes/MassageRoom.unity",
+      "fileID": "0",
+      "guid": ""
+     },
+     {
+      "file": "Assets/Scenes/MassageRoom.unity",
+      "fileID": "11500000",
+      "guid": "b59dea4edaf6998877c99268e575505e"
+     },
+     {
+      "file": "Assets/Scenes/MassageRoom.unity",
+      "fileID": "0",
+      "guid": ""
+     }
+    ],
+    "yaml_files_with_guid_refs": 1689
+   },
+   "reference_integrity_overlaid": {
+    "dangling_local_fileids": {},
+    "dir_metas": 0,
+    "dirs": 180,
+    "duplicate_meta_guids": [],
+    "editor_build_settings": {
+     "all_enabled": true,
+     "all_guid_match_meta": true,
+     "entries": [
+      {
+       "enabled": "1",
+       "guid": "81866990987eef34983fafeec4bb09c9",
+       "guid_matches_meta": true,
+       "meta_guid": "81866990987eef34983fafeec4bb09c9",
+       "path": "Assets/Scenes/OpeningTitle.unity"
+      },
+      {
+       "enabled": "1",
+       "guid": "f270e98193abc294a9070f59b629fbed",
+       "guid_matches_meta": true,
+       "meta_guid": "f270e98193abc294a9070f59b629fbed",
+       "path": "Assets/Scenes/StartMenu.unity"
+      },
+      {
+       "enabled": "1",
+       "guid": "dd5ad5bee51939345b48618922a3b788",
+       "guid_matches_meta": true,
+       "meta_guid": "dd5ad5bee51939345b48618922a3b788",
+       "path": "Assets/Scenes/Opening.unity"
+      },
+      {
+       "enabled": "1",
+       "guid": "374aafc5e550abd48ae18d30b6d411af",
+       "guid_matches_meta": true,
+       "meta_guid": "374aafc5e550abd48ae18d30b6d411af",
+       "path": "Assets/Scenes/Lobby.unity"
+      },
+      {
+       "enabled": "1",
+       "guid": "f0f92f7184beb594ca0c1fdd1acf5485",
+       "guid_matches_meta": true,
+       "meta_guid": "f0f92f7184beb594ca0c1fdd1acf5485",
+       "path": "Assets/Scenes/MassageRoom.unity"
+      },
+      {
+       "enabled": "1",
+       "guid": "86bfca19d40502542a0dc586172078f7",
+       "guid_matches_meta": true,
+       "meta_guid": "86bfca19d40502542a0dc586172078f7",
+       "path": "Assets/Scenes/Reception.unity"
+      },
+      {
+       "enabled": "1",
+       "guid": "53fa2c47ff45a4c43afb37dc1253a539",
+       "guid_matches_meta": true,
+       "meta_guid": "53fa2c47ff45a4c43afb37dc1253a539",
+       "path": "Assets/Scenes/DateSkip.unity"
+      },
+      {
+       "enabled": "1",
+       "guid": "d80d0544719e2fc4ea5b3142ff3d1825",
+       "guid_matches_meta": true,
+       "meta_guid": "d80d0544719e2fc4ea5b3142ff3d1825",
+       "path": "Assets/LockerMiniGame/Scenes/LockerMiniGame.unity"
+      },
+      {
+       "enabled": "1",
+       "guid": "76ade07adb19efa42b142922033899d0",
+       "guid_matches_meta": true,
+       "meta_guid": "76ade07adb19efa42b142922033899d0",
+       "path": "Assets/LockerMiniGame/ChangingRoom/Scenes/ChangingRoomMiniGame.unity"
+      }
+     ],
+     "expected_paths": [
+      "Assets/Scenes/OpeningTitle.unity",
+      "Assets/Scenes/StartMenu.unity",
+      "Assets/Scenes/Opening.unity",
+      "Assets/Scenes/Lobby.unity",
+      "Assets/Scenes/MassageRoom.unity",
+      "Assets/Scenes/Reception.unity",
+      "Assets/Scenes/DateSkip.unity",
+      "Assets/LockerMiniGame/Scenes/LockerMiniGame.unity",
+      "Assets/LockerMiniGame/ChangingRoom/Scenes/ChangingRoomMiniGame.unity"
+     ],
+     "order_matches_expected": true,
+     "paths": [
+      "Assets/Scenes/OpeningTitle.unity",
+      "Assets/Scenes/StartMenu.unity",
+      "Assets/Scenes/Opening.unity",
+      "Assets/Scenes/Lobby.unity",
+      "Assets/Scenes/MassageRoom.unity",
+      "Assets/Scenes/Reception.unity",
+      "Assets/Scenes/DateSkip.unity",
+      "Assets/LockerMiniGame/Scenes/LockerMiniGame.unity",
+      "Assets/LockerMiniGame/ChangingRoom/Scenes/ChangingRoomMiniGame.unity"
+     ],
+     "scene_count": 9
+    },
+    "files_under_assets": 7239,
+    "guid_refs_distinct": 2886,
+    "guid_refs_total": 9315,
+    "local_ref_anchors": 15032,
+    "local_ref_files": 1690,
+    "local_refs_total": 28772,
+    "meta_guids_distinct": 3620,
+    "metas": 3620,
+    "missing_meta_by_ext": {},
+    "missing_meta_examples": [],
+    "missing_meta_total": 0,
+    "non_builtin_unresolved_guids": {},
+    "nonmeta_files": 3619,
+    "orphan_metas": [
+     "Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs.meta"
+    ],
+    "scene_m_script": {
+     "cs": 504,
+     "dll": 2178
+    },
+    "scene_m_script_unresolved": [],
+    "yaml_files_with_guid_refs": 1689
+   }
+  },
+  "declared_8a37e22": {
+   "applied_manifest_summary": {
+    "actions": {
+     "add": 68,
+     "replace": 28
+    },
+    "files": 96,
+    "manifest_sha256": "e1e74acdc59cc4b99287bdb8e43156f1a74794621cb4a6971c04e12732fe61ff",
+    "total_bytes": 927819
+   },
+   "ci_commit": "8a37e2279719b6e838c72bf61b7f405ddfec6f69",
+   "ci_dir": "C:\\taming\\a30\\audit\\ci-declared-8a37e22",
+   "massage_room_diff": {
+    "added_lines": 0,
+    "added_nonempty_lines": [],
+    "baseline_bytes": 875343,
+    "baseline_docs": 1506,
+    "baseline_lines": 31863,
+    "baseline_sha256": "e0e3670c0fcbe07581339060f2ad76e6fa1b82525a8edba3bf6ac3816511e5a9",
+    "only_deletions": true,
+    "opcodes": [
+     {
+      "added": 0,
+      "base_lines": [
+       1371,
+       1371
+      ],
+      "overlay_lines": [
+       1371,
+       1370
+      ],
+      "removed": 1,
+      "tag": "delete"
+     },
+     {
+      "added": 0,
+      "base_lines": [
+       2925,
+       2925
+      ],
+      "overlay_lines": [
+       2924,
+       2923
+      ],
+      "removed": 1,
+      "tag": "delete"
+     },
+     {
+      "added": 0,
+      "base_lines": [
+       4911,
+       4911
+      ],
+      "overlay_lines": [
+       4909,
+       4908
+      ],
+      "removed": 1,
+      "tag": "delete"
+     },
+     {
+      "added": 0,
+      "base_lines": [
+       5638,
+       5638
+      ],
+      "overlay_lines": [
+       5635,
+       5634
+      ],
+      "removed": 1,
+      "tag": "delete"
+     },
+     {
+      "added": 0,
+      "base_lines": [
+       6031,
+       6031
+      ],
+      "overlay_lines": [
+       6027,
+       6026
+      ],
+      "removed": 1,
+      "tag": "delete"
+     },
+     {
+      "added": 0,
+      "base_lines": [
+       20180,
+       20191
+      ],
+      "overlay_lines": [
+       20175,
+       20174
+      ],
+      "removed": 12,
+      "tag": "delete"
+     },
+     {
+      "added": 0,
+      "base_lines": [
+       23211,
+       23222
+      ],
+      "overlay_lines": [
+       23194,
+       23193
+      ],
+      "removed": 12,
+      "tag": "delete"
+     },
+     {
+      "added": 0,
+      "base_lines": [
+       26760,
+       26771
+      ],
+      "overlay_lines": [
+       26731,
+       26730
+      ],
+      "removed": 12,
+      "tag": "delete"
+     },
+     {
+      "added": 0,
+      "base_lines": [
+       28459,
+       28470
+      ],
+      "overlay_lines": [
+       28418,
+       28417
+      ],
+      "removed": 12,
+      "tag": "delete"
+     },
+     {
+      "added": 0,
+      "base_lines": [
+       29166,
+       29177
+      ],
+      "overlay_lines": [
+       29113,
+       29112
+      ],
+      "removed": 12,
+      "tag": "delete"
+     }
+    ],
+    "overlay_bytes": 873642,
+    "overlay_docs": 1501,
+    "overlay_lines": 31798,
+    "overlay_sha256": "21fa84cbf00e349bf46a78b210f4ab1f78ba61bfa65ff8f24d6f5af2a895799c",
+    "removed_component_ref_ids": [
+     1108,
+     1209,
+     1333,
+     1388,
+     1412
+    ],
+    "removed_doc_ids": [
+     1108,
+     1209,
+     1333,
+     1388,
+     1412
+    ],
+    "removed_lines": 65
+   },
+   "overlay_apply": {
+    "cmd": [
+     "python.exe",
+     "C:\\taming\\a30\\audit\\ci-declared-8a37e22\\scripts\\taming\\apply_taming_overlay.py",
+     "C:\\taming\\a30\\audit\\owner\\taming\\project",
+     "C:\\taming\\a30\\audit\\proj-declared_8a37e22-ov",
+     "--manifest",
+     "C:\\taming\\a30\\audit\\overlay-applied-declared_8a37e22.json"
+    ],
+    "rc": 0,
+    "stderr_tail": [],
+    "stdout_tail": [
+     "overlay: add Assets/Scripts/Assembly-CSharp/Reception/UI/ChoiceItem.cs.meta (278 bytes, sha256 b3bb5c9584f91626e525dc905ecc51539e9e2a5952283cd6a2765bbad611d882)",
+     "overlay: add Assets/Scripts/Assembly-CSharp/WRMY/IAchievementBackend.cs.meta (278 bytes, sha256 ef3d71169bc08fdb9c4370c5aa58c0be378495e0b22129007490563ae7e145d9)",
+     "overlay: add Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatEntry.cs.meta (278 bytes, sha256 f713de7823fd81a18b47cee0b1d046f2b392be7d755fcb7a65dbe2555b9bd635)",
+     "overlay: add Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatStageCast.cs.meta (278 bytes, sha256 a06fbdfd56e338078151cb4754a535ea39681acf21d9ce7946e2d7964a9f16c3)",
+     "overlay: add Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatStageSettings.cs.meta (278 bytes, sha256 1692a4d2a8599ca250aab240af15ca4c6f64cc613900cdd08c7772300f89ade7)",
+     "overlay: add Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatState.cs.meta (278 bytes, sha256 55bdda775dcf602ff50d94be7811378f09b24a9aaca1f4d82d80fd21e03da662)",
+     "overlay: add Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChoiceRowHover.cs.meta (278 bytes, sha256 7a61c83eae278bb6ec0449d3d70e0fbc56433a5350a6f0739d78d65ac670c58a)",
+     "overlay: add Assets/Scripts/Assembly-CSharp/WRMY/Lobby/XwitterPost.cs.meta (278 bytes, sha256 a59d57ca116a81b870e0eec761309ed218d9c549607b4e2e41615517bc4caba2)",
+     "overlay: replace Packages/manifest.json (1559 bytes, sha256 64e079e1c60bba69b2fa253275818e18abdb1a55e9e494bfd31e08815f8dc822)",
+     "overlay: replace ProjectSettings/ProjectSettings.asset (20117 bytes, sha256 6e780f85f24885454945b13e9a7acd4db6cd043e0fdaec5f5e8b4140ae8e4eca)",
+     "overlay: replace ProjectSettings/ProjectVersion.txt (85 bytes, sha256 5ac6eeaa4a7e16dd21e398fdabf826a1fbde9295dcfb87e43c6ef131fb7a8b77)",
+     "overlay OK: files=96 bytes=927819 dry_run=False manifest=C:\\taming\\a30\\audit\\overlay-applied-declared_8a37e22.json"
+    ]
+   },
+   "owner_verify": {
+    "cmd": [
+     "python.exe",
+     "C:\\taming\\a30\\audit\\owner\\taming\\tam04\\verify_project.py",
+     "C:\\taming\\a30\\audit\\proj-declared_8a37e22-ov",
+     "--overlay",
+     "C:\\taming\\a30\\audit\\owner\\taming\\project",
+     "--json-out",
+     "C:\\taming\\a30\\audit\\verify-declared_8a37e22.json"
+    ],
+    "rc": 0,
+    "stderr_tail": [],
+    "stdout_tail": [
+     "tam04 verify: PASS (95 checks, 0 failures, cs=397 plugin_dlls=24 scenes=9)",
+     "tam04 verify stats: missing_cs_meta=0 manifest_deps=34 meta_files=3620 massage_sha256=21fa84cbf00e349bf46a78b210f4ab1f78ba61bfa65ff8f24d6f5af2a895799c"
+    ],
+    "summary": {
+     "checks": 95,
+     "cs_files": 397,
+     "failed_checks": 0,
+     "failures": [],
+     "massage_room_sha256": "21fa84cbf00e349bf46a78b210f4ab1f78ba61bfa65ff8f24d6f5af2a895799c",
+     "meta_files": 3620,
+     "missing_cs_meta": 0,
+     "ok": true,
+     "overlay_files_checked": 96,
+     "parsed": true
+    }
+   },
+   "preflight": {
+    "cmd": [
+     "python.exe",
+     "C:\\taming\\a30\\audit\\ci-declared-8a37e22\\scripts\\taming\\validate_taming_project.py",
+     "C:\\taming\\a30\\audit\\proj-declared_8a37e22-ov",
+     "--json-out",
+     "C:\\taming\\a30\\audit\\preflight-declared_8a37e22.json"
+    ],
+    "rc": 1,
+    "stderr_tail": [],
+    "stdout_tail": [
+     "[preflight] Unity 6000.0.85f1 scripts=387 firstpass=9 plugin_dlls=24 scenes=9",
+     "[preflight] hard_marker_files=6 hard_marker_occurrences=18 dummy_cs=0 zero_byte=1 missing_cs_meta=0 dummy_shaders=59",
+     "[preflight] WARN: 1 zero-byte C# file(s): Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs",
+     "[preflight] WARN: 59/59 shader(s) are AssetRipper DummyShaderTextExporter stubs",
+     "[preflight] FAIL: 6 C# file(s) contain unrecovered IL markers that cannot compile: Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenModuleUI.cs, Assets/Scripts/Assembly-CSharp/ActionEntryButton.cs, Assets/Scripts/Assembly-CSharp/ArinNextPanel.cs, Assets/Scripts/Assembly-CSharp/Reception/Controllers/CommandExecutor.cs, Assets/Scripts/Assembly-CSharp/WRMY/Lobby/HStatusPage.cs, Assets/Scripts/Assembly-CSharp/WRMY/Lobby/XwitterPage.cs",
+     "[preflight] RESULT: FAILED (1 error(s), 2 warning(s))"
+    ],
+    "summary": {
+     "counts": {
+      "all_cs": 397,
+      "dummy_class_cs": 0,
+      "dummy_shaders": 59,
+      "firstpass_cs": 9,
+      "hard_marker_files": 6,
+      "hard_marker_occurrences": 18,
+      "manifest_dependencies": 34,
+      "missing_cs_meta": 0,
+      "plugin_dlls": 24,
+      "plugin_metas": 24,
+      "scripts_cs": 387,
+      "unity_version": "6000.0.85f1",
+      "zero_byte_cs": [
+       "Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs"
+      ]
+     },
+     "error_count": 1,
+     "errors": [
+      "6 C# file(s) contain unrecovered IL markers that cannot compile: Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenModuleUI.cs, Assets/Scripts/Assembly-CSharp/ActionEntryButton.cs, Assets/Scripts/Assembly-CSharp/ArinNextPanel.cs, Assets/Scripts/Assembly-CSharp/Reception/Controllers/CommandExecutor.cs, Assets/Scripts/Assembly-CSharp/WRMY/Lobby/HStatusPage.cs, Assets/Scripts/Assembly-CSharp/WRMY/Lobby/XwitterPage.cs"
+     ],
+     "parsed": true,
+     "warning_count": 2,
+     "warnings": [
+      "1 zero-byte C# file(s): Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs",
+      "59/59 shader(s) are AssetRipper DummyShaderTextExporter stubs"
+     ]
+    }
+   },
+   "prepare": {
+    "cmd": [
+     "python.exe",
+     "C:\\taming\\a30\\audit\\ci-declared-8a37e22\\scripts\\taming\\prepare_project.py",
+     "C:\\taming\\artifacts\\taming-unity-export-inner.zip",
+     "C:\\taming\\a30\\audit\\proj-declared_8a37e22"
+    ],
+    "rc": 0,
+    "stderr_tail": [],
+    "stdout_tail": [
+     "Prepared UnityProject: 387 scripts, 24 plugin DLLs, 9 scenes, Unity 6000.0.85f1",
+     "prepare_project OK: extracted=7194 dropped=4 plugin_metas_patched=24 library_preserved=False"
+    ]
+   },
+   "reference_integrity_baseline": {
+    "dangling_local_fileids": {},
+    "dir_metas": 0,
+    "dirs": 180,
+    "duplicate_meta_guids": [],
+    "editor_build_settings": {
+     "all_enabled": true,
+     "all_guid_match_meta": true,
+     "entries": [
+      {
+       "enabled": "1",
+       "guid": "81866990987eef34983fafeec4bb09c9",
+       "guid_matches_meta": true,
+       "meta_guid": "81866990987eef34983fafeec4bb09c9",
+       "path": "Assets/Scenes/OpeningTitle.unity"
+      },
+      {
+       "enabled": "1",
+       "guid": "f270e98193abc294a9070f59b629fbed",
+       "guid_matches_meta": true,
+       "meta_guid": "f270e98193abc294a9070f59b629fbed",
+       "path": "Assets/Scenes/StartMenu.unity"
+      },
+      {
+       "enabled": "1",
+       "guid": "dd5ad5bee51939345b48618922a3b788",
+       "guid_matches_meta": true,
+       "meta_guid": "dd5ad5bee51939345b48618922a3b788",
+       "path": "Assets/Scenes/Opening.unity"
+      },
+      {
+       "enabled": "1",
+       "guid": "374aafc5e550abd48ae18d30b6d411af",
+       "guid_matches_meta": true,
+       "meta_guid": "374aafc5e550abd48ae18d30b6d411af",
+       "path": "Assets/Scenes/Lobby.unity"
+      },
+      {
+       "enabled": "1",
+       "guid": "f0f92f7184beb594ca0c1fdd1acf5485",
+       "guid_matches_meta": true,
+       "meta_guid": "f0f92f7184beb594ca0c1fdd1acf5485",
+       "path": "Assets/Scenes/MassageRoom.unity"
+      },
+      {
+       "enabled": "1",
+       "guid": "86bfca19d40502542a0dc586172078f7",
+       "guid_matches_meta": true,
+       "meta_guid": "86bfca19d40502542a0dc586172078f7",
+       "path": "Assets/Scenes/Reception.unity"
+      },
+      {
+       "enabled": "1",
+       "guid": "53fa2c47ff45a4c43afb37dc1253a539",
+       "guid_matches_meta": true,
+       "meta_guid": "53fa2c47ff45a4c43afb37dc1253a539",
+       "path": "Assets/Scenes/DateSkip.unity"
+      },
+      {
+       "enabled": "1",
+       "guid": "d80d0544719e2fc4ea5b3142ff3d1825",
+       "guid_matches_meta": true,
+       "meta_guid": "d80d0544719e2fc4ea5b3142ff3d1825",
+       "path": "Assets/LockerMiniGame/Scenes/LockerMiniGame.unity"
+      },
+      {
+       "enabled": "1",
+       "guid": "76ade07adb19efa42b142922033899d0",
+       "guid_matches_meta": true,
+       "meta_guid": "76ade07adb19efa42b142922033899d0",
+       "path": "Assets/LockerMiniGame/ChangingRoom/Scenes/ChangingRoomMiniGame.unity"
+      }
+     ],
+     "paths": [
+      "Assets/Scenes/OpeningTitle.unity",
+      "Assets/Scenes/StartMenu.unity",
+      "Assets/Scenes/Opening.unity",
+      "Assets/Scenes/Lobby.unity",
+      "Assets/Scenes/MassageRoom.unity",
+      "Assets/Scenes/Reception.unity",
+      "Assets/Scenes/DateSkip.unity",
+      "Assets/LockerMiniGame/Scenes/LockerMiniGame.unity",
+      "Assets/LockerMiniGame/ChangingRoom/Scenes/ChangingRoomMiniGame.unity"
+     ],
+     "scene_count": 9
+    },
+    "files_under_assets": 7172,
+    "guid_refs_distinct": 2888,
+    "guid_refs_total": 9317,
+    "local_ref_anchors": 15037,
+    "local_ref_files": 1690,
+    "local_refs_total": 28782,
+    "meta_guids_distinct": 3552,
+    "metas": 3552,
+    "missing_meta_by_ext": {
+     ".cs": 68
+    },
+    "missing_meta_examples": [
+     "Assets/Editor/iOSBuild.cs",
+     "Assets/Plugins/Assembly-CSharp-firstpass/Cpp2ILInjected/Cpp2ILHelpers.cs",
+     "Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenCYInstruction.cs",
+     "Assets/Scripts/Assembly-CSharp/ArinTolerance.cs",
+     "Assets/Scripts/Assembly-CSharp/CustomerSlot.cs",
+     "Assets/Scripts/Assembly-CSharp/Dialogue.cs",
+     "Assets/Scripts/Assembly-CSharp/Fetish.cs",
+     "Assets/Scripts/Assembly-CSharp/LanguageManager.cs",
+     "Assets/Scripts/Assembly-CSharp/LoadingType.cs",
+     "Assets/Scripts/Assembly-CSharp/LockerData.cs"
+    ],
+    "missing_meta_total": 68,
+    "non_builtin_unresolved_guids": {
+     "b59dea4edaf6998877c99268e575505e": {
+      "examples": [
+       "Assets/Scenes/MassageRoom.unity"
+      ],
+      "refs": 1
+     },
+     "dbbf95a7d8276e45c738f588a71798c2": {
+      "examples": [
+       "Assets/Scenes/MassageRoom.unity"
+      ],
+      "refs": 1
+     }
+    },
+    "nonmeta_files": 3620,
+    "orphan_metas": [],
+    "scene_m_script": {
+     "cs": 504,
+     "dll": 2178,
+     "fileID0": 3,
+     "unresolved": 2
+    },
+    "scene_m_script_unresolved": [
+     {
+      "file": "Assets/Scenes/MassageRoom.unity",
+      "fileID": "11500000",
+      "guid": "dbbf95a7d8276e45c738f588a71798c2"
+     },
+     {
+      "file": "Assets/Scenes/MassageRoom.unity",
+      "fileID": "0",
+      "guid": ""
+     },
+     {
+      "file": "Assets/Scenes/MassageRoom.unity",
+      "fileID": "0",
+      "guid": ""
+     },
+     {
+      "file": "Assets/Scenes/MassageRoom.unity",
+      "fileID": "11500000",
+      "guid": "b59dea4edaf6998877c99268e575505e"
+     },
+     {
+      "file": "Assets/Scenes/MassageRoom.unity",
+      "fileID": "0",
+      "guid": ""
+     }
+    ],
+    "yaml_files_with_guid_refs": 1689
+   },
+   "reference_integrity_overlaid": {
+    "dangling_local_fileids": {},
+    "dir_metas": 0,
+    "dirs": 180,
+    "duplicate_meta_guids": [],
+    "editor_build_settings": {
+     "all_enabled": true,
+     "all_guid_match_meta": true,
+     "entries": [
+      {
+       "enabled": "1",
+       "guid": "81866990987eef34983fafeec4bb09c9",
+       "guid_matches_meta": true,
+       "meta_guid": "81866990987eef34983fafeec4bb09c9",
+       "path": "Assets/Scenes/OpeningTitle.unity"
+      },
+      {
+       "enabled": "1",
+       "guid": "f270e98193abc294a9070f59b629fbed",
+       "guid_matches_meta": true,
+       "meta_guid": "f270e98193abc294a9070f59b629fbed",
+       "path": "Assets/Scenes/StartMenu.unity"
+      },
+      {
+       "enabled": "1",
+       "guid": "dd5ad5bee51939345b48618922a3b788",
+       "guid_matches_meta": true,
+       "meta_guid": "dd5ad5bee51939345b48618922a3b788",
+       "path": "Assets/Scenes/Opening.unity"
+      },
+      {
+       "enabled": "1",
+       "guid": "374aafc5e550abd48ae18d30b6d411af",
+       "guid_matches_meta": true,
+       "meta_guid": "374aafc5e550abd48ae18d30b6d411af",
+       "path": "Assets/Scenes/Lobby.unity"
+      },
+      {
+       "enabled": "1",
+       "guid": "f0f92f7184beb594ca0c1fdd1acf5485",
+       "guid_matches_meta": true,
+       "meta_guid": "f0f92f7184beb594ca0c1fdd1acf5485",
+       "path": "Assets/Scenes/MassageRoom.unity"
+      },
+      {
+       "enabled": "1",
+       "guid": "86bfca19d40502542a0dc586172078f7",
+       "guid_matches_meta": true,
+       "meta_guid": "86bfca19d40502542a0dc586172078f7",
+       "path": "Assets/Scenes/Reception.unity"
+      },
+      {
+       "enabled": "1",
+       "guid": "53fa2c47ff45a4c43afb37dc1253a539",
+       "guid_matches_meta": true,
+       "meta_guid": "53fa2c47ff45a4c43afb37dc1253a539",
+       "path": "Assets/Scenes/DateSkip.unity"
+      },
+      {
+       "enabled": "1",
+       "guid": "d80d0544719e2fc4ea5b3142ff3d1825",
+       "guid_matches_meta": true,
+       "meta_guid": "d80d0544719e2fc4ea5b3142ff3d1825",
+       "path": "Assets/LockerMiniGame/Scenes/LockerMiniGame.unity"
+      },
+      {
+       "enabled": "1",
+       "guid": "76ade07adb19efa42b142922033899d0",
+       "guid_matches_meta": true,
+       "meta_guid": "76ade07adb19efa42b142922033899d0",
+       "path": "Assets/LockerMiniGame/ChangingRoom/Scenes/ChangingRoomMiniGame.unity"
+      }
+     ],
+     "expected_paths": [
+      "Assets/Scenes/OpeningTitle.unity",
+      "Assets/Scenes/StartMenu.unity",
+      "Assets/Scenes/Opening.unity",
+      "Assets/Scenes/Lobby.unity",
+      "Assets/Scenes/MassageRoom.unity",
+      "Assets/Scenes/Reception.unity",
+      "Assets/Scenes/DateSkip.unity",
+      "Assets/LockerMiniGame/Scenes/LockerMiniGame.unity",
+      "Assets/LockerMiniGame/ChangingRoom/Scenes/ChangingRoomMiniGame.unity"
+     ],
+     "order_matches_expected": true,
+     "paths": [
+      "Assets/Scenes/OpeningTitle.unity",
+      "Assets/Scenes/StartMenu.unity",
+      "Assets/Scenes/Opening.unity",
+      "Assets/Scenes/Lobby.unity",
+      "Assets/Scenes/MassageRoom.unity",
+      "Assets/Scenes/Reception.unity",
+      "Assets/Scenes/DateSkip.unity",
+      "Assets/LockerMiniGame/Scenes/LockerMiniGame.unity",
+      "Assets/LockerMiniGame/ChangingRoom/Scenes/ChangingRoomMiniGame.unity"
+     ],
+     "scene_count": 9
+    },
+    "files_under_assets": 7240,
+    "guid_refs_distinct": 2886,
+    "guid_refs_total": 9315,
+    "local_ref_anchors": 15032,
+    "local_ref_files": 1690,
+    "local_refs_total": 28772,
+    "meta_guids_distinct": 3620,
+    "metas": 3620,
+    "missing_meta_by_ext": {},
+    "missing_meta_examples": [],
+    "missing_meta_total": 0,
+    "non_builtin_unresolved_guids": {},
+    "nonmeta_files": 3620,
+    "orphan_metas": [],
+    "scene_m_script": {
+     "cs": 504,
+     "dll": 2178
+    },
+    "scene_m_script_unresolved": [],
+    "yaml_files_with_guid_refs": 1689
+   }
+  }
+ },
+ "current_ci_orphan_fix_simulation": {
+  "apply": {
+   "cmd": [
+    "python.exe",
+    "C:\\taming\\ci-repo\\scripts\\taming\\apply_taming_overlay.py",
+    "C:\\taming\\a30\\audit\\overlay-current-ci-fix",
+    "C:\\taming\\a30\\audit\\proj-current_4fcdb108-fix",
+    "--manifest",
+    "C:\\taming\\a30\\audit\\overlay-applied-current_4fcdb108-fix.json"
+   ],
+   "rc": 0,
+   "stderr_tail": [],
+   "stdout_tail": [
+    "overlay: add Assets/Scripts/Assembly-CSharp/Reception/UI/ChoiceItem.cs.meta (278 bytes, sha256 b3bb5c9584f91626e525dc905ecc51539e9e2a5952283cd6a2765bbad611d882)",
+    "overlay: add Assets/Scripts/Assembly-CSharp/WRMY/IAchievementBackend.cs.meta (278 bytes, sha256 ef3d71169bc08fdb9c4370c5aa58c0be378495e0b22129007490563ae7e145d9)",
+    "overlay: add Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatEntry.cs.meta (278 bytes, sha256 f713de7823fd81a18b47cee0b1d046f2b392be7d755fcb7a65dbe2555b9bd635)",
+    "overlay: add Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatStageCast.cs.meta (278 bytes, sha256 a06fbdfd56e338078151cb4754a535ea39681acf21d9ce7946e2d7964a9f16c3)",
+    "overlay: add Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatStageSettings.cs.meta (278 bytes, sha256 1692a4d2a8599ca250aab240af15ca4c6f64cc613900cdd08c7772300f89ade7)",
+    "overlay: add Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatState.cs.meta (278 bytes, sha256 55bdda775dcf602ff50d94be7811378f09b24a9aaca1f4d82d80fd21e03da662)",
+    "overlay: add Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChoiceRowHover.cs.meta (278 bytes, sha256 7a61c83eae278bb6ec0449d3d70e0fbc56433a5350a6f0739d78d65ac670c58a)",
+    "overlay: add Assets/Scripts/Assembly-CSharp/WRMY/Lobby/XwitterPost.cs.meta (278 bytes, sha256 a59d57ca116a81b870e0eec761309ed218d9c549607b4e2e41615517bc4caba2)",
+    "overlay: replace Packages/manifest.json (1559 bytes, sha256 64e079e1c60bba69b2fa253275818e18abdb1a55e9e494bfd31e08815f8dc822)",
+    "overlay: replace ProjectSettings/ProjectSettings.asset (20117 bytes, sha256 6e780f85f24885454945b13e9a7acd4db6cd043e0fdaec5f5e8b4140ae8e4eca)",
+    "overlay: replace ProjectSettings/ProjectVersion.txt (85 bytes, sha256 5ac6eeaa4a7e16dd21e398fdabf826a1fbde9295dcfb87e43c6ef131fb7a8b77)",
+    "overlay OK: files=95 bytes=927541 dry_run=False manifest=C:\\taming\\a30\\audit\\overlay-applied-current_4fcdb108-fix.json"
+   ]
+  },
+  "orphan_candidates": [
+   "Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs.meta"
+  ],
+  "overlay_copy": {
+   "content_bytes": 927541,
+   "content_files": 95,
+   "content_sha256_manifest": "fe720573d663e8514001c419bac73f8be87e5bb2a9ad3943b408a6ecdbd106bf",
+   "excluded": [
+    "Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs.meta"
+   ],
+   "files_total_including_root": 97
+  },
+  "owner_verify": {
+   "cmd": [
+    "python.exe",
+    "C:\\taming\\a30\\audit\\owner\\taming\\tam04\\verify_project.py",
+    "C:\\taming\\a30\\audit\\proj-current_4fcdb108-fix",
+    "--overlay",
+    "C:\\taming\\a30\\audit\\overlay-current-ci-fix",
+    "--json-out",
+    "C:\\taming\\a30\\audit\\verify-current_4fcdb108-fix.json"
+   ],
+   "rc": 1,
+   "stderr_tail": [],
+   "stdout_tail": [
+    "FAIL: scripts.zero_byte_has_meta: None",
+    "FAIL: scripts.key_meta_Assets_Scripts_Assembly-CSharp__PrivateImplementationDetails_.cs.meta",
+    "tam04 verify: FAIL (95 checks, 2 failures, cs=396 plugin_dlls=24 scenes=9)",
+    "tam04 verify stats: missing_cs_meta=0 manifest_deps=34 meta_files=3619 massage_sha256=21fa84cbf00e349bf46a78b210f4ab1f78ba61bfa65ff8f24d6f5af2a895799c"
+   ],
+   "summary": {
+    "checks": 95,
+    "cs_files": 396,
+    "failed_checks": 2,
+    "failures": [
+     "scripts.zero_byte_has_meta: None",
+     "scripts.key_meta_Assets_Scripts_Assembly-CSharp__PrivateImplementationDetails_.cs.meta"
+    ],
+    "massage_room_sha256": "21fa84cbf00e349bf46a78b210f4ab1f78ba61bfa65ff8f24d6f5af2a895799c",
+    "meta_files": 3619,
+    "missing_cs_meta": 0,
+    "ok": false,
+    "overlay_files_checked": 95,
+    "parsed": true
+   }
+  },
+  "preflight": {
+   "cmd": [
+    "python.exe",
+    "C:\\taming\\ci-repo\\scripts\\taming\\validate_taming_project.py",
+    "C:\\taming\\a30\\audit\\proj-current_4fcdb108-fix",
+    "--json-out",
+    "C:\\taming\\a30\\audit\\preflight-current_4fcdb108-fix.json"
+   ],
+   "rc": 1,
+   "stderr_tail": [],
+   "stdout_tail": [
+    "[preflight] Unity 6000.0.85f1 scripts=386 firstpass=9 plugin_dlls=24 scenes=9",
+    "[preflight] hard_marker_files=6 hard_marker_occurrences=18 dummy_cs=0 zero_byte=0 missing_cs_meta=0 dummy_shaders=59",
+    "[preflight] WARN: 59/59 shader(s) are AssetRipper DummyShaderTextExporter stubs",
+    "[preflight] FAIL: 6 C# file(s) contain unrecovered IL markers that cannot compile: Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenModuleUI.cs, Assets/Scripts/Assembly-CSharp/ActionEntryButton.cs, Assets/Scripts/Assembly-CSharp/ArinNextPanel.cs, Assets/Scripts/Assembly-CSharp/Reception/Controllers/CommandExecutor.cs, Assets/Scripts/Assembly-CSharp/WRMY/Lobby/HStatusPage.cs, Assets/Scripts/Assembly-CSharp/WRMY/Lobby/XwitterPage.cs",
+    "[preflight] RESULT: FAILED (1 error(s), 1 warning(s))"
+   ],
+   "summary": {
+    "counts": {
+     "all_cs": 396,
+     "dummy_class_cs": 0,
+     "dummy_shaders": 59,
+     "firstpass_cs": 9,
+     "hard_marker_files": 6,
+     "hard_marker_occurrences": 18,
+     "manifest_dependencies": 34,
+     "missing_cs_meta": 0,
+     "plugin_dlls": 24,
+     "plugin_metas": 24,
+     "scripts_cs": 386,
+     "unity_version": "6000.0.85f1",
+     "zero_byte_cs": []
+    },
+    "error_count": 1,
+    "errors": [
+     "6 C# file(s) contain unrecovered IL markers that cannot compile: Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenModuleUI.cs, Assets/Scripts/Assembly-CSharp/ActionEntryButton.cs, Assets/Scripts/Assembly-CSharp/ArinNextPanel.cs, Assets/Scripts/Assembly-CSharp/Reception/Controllers/CommandExecutor.cs, Assets/Scripts/Assembly-CSharp/WRMY/Lobby/HStatusPage.cs, Assets/Scripts/Assembly-CSharp/WRMY/Lobby/XwitterPage.cs"
+    ],
+    "parsed": true,
+    "warning_count": 1,
+    "warnings": [
+     "59/59 shader(s) are AssetRipper DummyShaderTextExporter stubs"
+    ]
+   }
+  },
+  "ran": true,
+  "reference_integrity": {
+   "dangling_local_fileids": {},
+   "dir_metas": 0,
+   "dirs": 180,
+   "duplicate_meta_guids": [],
+   "editor_build_settings": {
+    "all_enabled": true,
+    "all_guid_match_meta": true,
+    "entries": [
+     {
+      "enabled": "1",
+      "guid": "81866990987eef34983fafeec4bb09c9",
+      "guid_matches_meta": true,
+      "meta_guid": "81866990987eef34983fafeec4bb09c9",
+      "path": "Assets/Scenes/OpeningTitle.unity"
+     },
+     {
+      "enabled": "1",
+      "guid": "f270e98193abc294a9070f59b629fbed",
+      "guid_matches_meta": true,
+      "meta_guid": "f270e98193abc294a9070f59b629fbed",
+      "path": "Assets/Scenes/StartMenu.unity"
+     },
+     {
+      "enabled": "1",
+      "guid": "dd5ad5bee51939345b48618922a3b788",
+      "guid_matches_meta": true,
+      "meta_guid": "dd5ad5bee51939345b48618922a3b788",
+      "path": "Assets/Scenes/Opening.unity"
+     },
+     {
+      "enabled": "1",
+      "guid": "374aafc5e550abd48ae18d30b6d411af",
+      "guid_matches_meta": true,
+      "meta_guid": "374aafc5e550abd48ae18d30b6d411af",
+      "path": "Assets/Scenes/Lobby.unity"
+     },
+     {
+      "enabled": "1",
+      "guid": "f0f92f7184beb594ca0c1fdd1acf5485",
+      "guid_matches_meta": true,
+      "meta_guid": "f0f92f7184beb594ca0c1fdd1acf5485",
+      "path": "Assets/Scenes/MassageRoom.unity"
+     },
+     {
+      "enabled": "1",
+      "guid": "86bfca19d40502542a0dc586172078f7",
+      "guid_matches_meta": true,
+      "meta_guid": "86bfca19d40502542a0dc586172078f7",
+      "path": "Assets/Scenes/Reception.unity"
+     },
+     {
+      "enabled": "1",
+      "guid": "53fa2c47ff45a4c43afb37dc1253a539",
+      "guid_matches_meta": true,
+      "meta_guid": "53fa2c47ff45a4c43afb37dc1253a539",
+      "path": "Assets/Scenes/DateSkip.unity"
+     },
+     {
+      "enabled": "1",
+      "guid": "d80d0544719e2fc4ea5b3142ff3d1825",
+      "guid_matches_meta": true,
+      "meta_guid": "d80d0544719e2fc4ea5b3142ff3d1825",
+      "path": "Assets/LockerMiniGame/Scenes/LockerMiniGame.unity"
+     },
+     {
+      "enabled": "1",
+      "guid": "76ade07adb19efa42b142922033899d0",
+      "guid_matches_meta": true,
+      "meta_guid": "76ade07adb19efa42b142922033899d0",
+      "path": "Assets/LockerMiniGame/ChangingRoom/Scenes/ChangingRoomMiniGame.unity"
+     }
+    ],
+    "paths": [
+     "Assets/Scenes/OpeningTitle.unity",
+     "Assets/Scenes/StartMenu.unity",
+     "Assets/Scenes/Opening.unity",
+     "Assets/Scenes/Lobby.unity",
+     "Assets/Scenes/MassageRoom.unity",
+     "Assets/Scenes/Reception.unity",
+     "Assets/Scenes/DateSkip.unity",
+     "Assets/LockerMiniGame/Scenes/LockerMiniGame.unity",
+     "Assets/LockerMiniGame/ChangingRoom/Scenes/ChangingRoomMiniGame.unity"
+    ],
+    "scene_count": 9
+   },
+   "files_under_assets": 7238,
+   "guid_refs_distinct": 2886,
+   "guid_refs_total": 9315,
+   "local_ref_anchors": 15032,
+   "local_ref_files": 1690,
+   "local_refs_total": 28772,
+   "meta_guids_distinct": 3619,
+   "metas": 3619,
+   "missing_meta_by_ext": {},
+   "missing_meta_examples": [],
+   "missing_meta_total": 0,
+   "non_builtin_unresolved_guids": {},
+   "nonmeta_files": 3619,
+   "orphan_metas": [],
+   "scene_m_script": {
+    "cs": 504,
+    "dll": 2178
+   },
+   "scene_m_script_unresolved": [],
+   "yaml_files_with_guid_refs": 1689
+  }
+ },
+ "findings": [
+  {
+   "evidence": {
+    "current_preflight_error_messages": [
+     "duplicate exported file must be dropped: Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs.meta",
+     "6 C# file(s) contain unrecovered IL markers that cannot compile: Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenModuleUI.cs, Assets/Scripts/Assembly-CSharp/ActionEntryButton.cs, Assets/Scripts/Assembly-CSharp/ArinNextPanel.cs, Assets/Scripts/Assembly-CSharp/Reception/Controllers/CommandExecutor.cs, Assets/Scripts/Assembly-CSharp/WRMY/Lobby/HStatusPage.cs, Assets/Scripts/Assembly-CSharp/WRMY/Lobby/XwitterPage.cs"
+    ],
+    "current_preflight_errors": 2,
+    "current_preflight_warnings": 1,
+    "declared_preflight_errors": 1,
+    "declared_preflight_warnings": 2,
+    "orphan_metas_after_overlay": [
+     "Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs.meta"
+    ],
+    "owner_verify_failures_current": [
+     "scripts.zero_byte_has_meta: None"
+    ],
+    "simulated_fix_owner_verify_failures": [
+     "scripts.zero_byte_has_meta: None",
+     "scripts.key_meta_Assets_Scripts_Assembly-CSharp__PrivateImplementationDetails_.cs.meta"
+    ],
+    "simulated_fix_preflight": {
+     "counts": {
+      "all_cs": 396,
+      "dummy_class_cs": 0,
+      "dummy_shaders": 59,
+      "firstpass_cs": 9,
+      "hard_marker_files": 6,
+      "hard_marker_occurrences": 18,
+      "manifest_dependencies": 34,
+      "missing_cs_meta": 0,
+      "plugin_dlls": 24,
+      "plugin_metas": 24,
+      "scripts_cs": 386,
+      "unity_version": "6000.0.85f1",
+      "zero_byte_cs": []
+     },
+     "error_count": 1,
+     "errors": [
+      "6 C# file(s) contain unrecovered IL markers that cannot compile: Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenModuleUI.cs, Assets/Scripts/Assembly-CSharp/ActionEntryButton.cs, Assets/Scripts/Assembly-CSharp/ArinNextPanel.cs, Assets/Scripts/Assembly-CSharp/Reception/Controllers/CommandExecutor.cs, Assets/Scripts/Assembly-CSharp/WRMY/Lobby/HStatusPage.cs, Assets/Scripts/Assembly-CSharp/WRMY/Lobby/XwitterPage.cs"
+     ],
+     "parsed": true,
+     "warning_count": 1,
+     "warnings": [
+      "59/59 shader(s) are AssetRipper DummyShaderTextExporter stubs"
+     ]
+    }
+   },
+   "id": "F-CURRENT-CI-ORPHAN-META",
+   "required_action": "Drop ['Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs.meta'] from taming/project (95 files, 927,541 B), regenerate manifest/README, and make taming/tam04/verify_project.py accept the 4fcdb10 prepared baseline (386 .cs, zero_byte=0, no _PrivateImplementationDetails_ .cs.meta); or pin CI back to 8a37e22.",
+   "severity": "high",
+   "title": "Owner overlay adds orphan meta(s) on current CI main (4fcdb108)"
+  },
+  {
+   "evidence": {
+    "lines": {
+     "env": 59,
+     "input": 17
+    },
+    "overlay_baseline_artifact": "18249570915",
+    "overlay_baseline_run": "52768422933",
+    "workflow_env_fallback": "52746669712",
+    "workflow_input_default": "52746669712"
+   },
+   "id": "F-CI-WORKFLOW-RUN-PIN",
+   "required_action": "Update taming-ios.yml export_run_id default/fallback to 52768422933 before landing the tam04 overlay; the overlay's MassageRoom.unity/68 .cs.meta set targets the new real-script export, not the old Dummy-heavy run.",
+   "severity": "high",
+   "title": "CI taming-ios.yml default export run is not the export run the overlay was built for"
+  },
+  {
+   "evidence": {
+    "ci_overlay_files": [
+     "README.md"
+    ],
+    "overlay_dir": "taming-overrides",
+    "overlay_revision_default": "1"
+   },
+   "id": "F-CI-OVERLAY-NOT-LANDED",
+   "required_action": "Copy taming/project/{Assets,Packages,ProjectSettings} into CI taming-overrides/ and bump overlay_revision default/fallback from '1' to 2 when landing tam04.",
+   "severity": "medium",
+   "title": "CI taming-overrides/ contains no overlay files yet"
+  }
+ ],
+ "inputs": {
+  "ci_declared_commit": "8a37e2279719b6e838c72bf61b7f405ddfec6f69",
+  "ci_declared_ref": "8a37e22",
+  "ci_repo_head": "4fcdb108046176bd626e7ed0981ce727f546e13f",
+  "export_zip_bytes": 268010617,
+  "export_zip_sha256": "b9872116f046af6109ef0050efe868809b188ffdb80b52baeef04c53f0797a02",
+  "owner_commit": "a794459a0000219a6783af2b0c034406849584d4",
+  "owner_ref": "origin/agent-56/tam04",
+  "python": "3.12.10"
+ },
+ "overlay": {
+  "action_mismatches": [],
+  "actions_actual_vs_baseline": {
+   "add": 68,
+   "replace": 28
+  },
+  "actions_manifest": {
+   "add": 68,
+   "replace": 28
+  },
+  "actual_content_files": 96,
+  "actual_total_bytes": 927819,
+  "bytes_mismatches": [],
+  "integrity_issues": [],
+  "issues_count": 0,
+  "manifest_file_count": 96,
+  "manifest_matches_files": true,
+  "manifest_schema": "taming-tam04-project-overlay-v1",
+  "manifest_sha256": "3f2f7f9e0eea67b5f9ddee9295ea2f20599c7bc375d4b9fa34f5a14b3847b0be",
+  "manifest_total_bytes": 927819,
+  "sha256_mismatches": []
+ },
+ "schema": "taming.tam04.agent30.integration_audit/1",
+ "summary": {
+  "ci_overlay_populated": false,
+  "current_ci_owner_verify_pass": false,
+  "current_ci_preflight_errors": 2,
+  "current_ci_preflight_warnings": 1,
+  "declared_ci_owner_verify_pass": true,
+  "declared_ci_preflight_errors": 1,
+  "declared_ci_preflight_warnings": 2,
+  "findings_count": 3,
+  "overlay_manifest_ok": true,
+  "reference_integrity_after_overlay": {
+   "current_4fcdb108": {
+    "dangling_local_fileids": {},
+    "editor_build_settings_ok": true,
+    "missing_meta_total": 0,
+    "non_builtin_unresolved_guids": {},
+    "orphan_metas": [
+     "Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs.meta"
+    ],
+    "scene_m_script": {
+     "cs": 504,
+     "dll": 2178
+    }
+   },
+   "declared_8a37e22": {
+    "dangling_local_fileids": {},
+    "editor_build_settings_ok": true,
+    "missing_meta_total": 0,
+    "non_builtin_unresolved_guids": {},
+    "orphan_metas": [],
+    "scene_m_script": {
+     "cs": 504,
+     "dll": 2178
+    }
+   }
+  },
+  "workflow_default_matches_overlay_baseline_run": false
+ },
+ "task": "tam04",
+ "workflow_audit": {
+  "artifact_download": {
+   "artifact_name_present": true,
+   "prepare_path": true,
+   "run_id_expr": true
+  },
+  "ci_overlay_content_file_count": 0,
+  "ci_overlay_dir_exists": true,
+  "ci_overlay_files": [
+   "README.md"
+  ],
+  "ci_overlay_populated": false,
+  "env_export_run_id_fallback": "52746669712",
+  "env_export_run_id_fallback_line": 59,
+  "env_overlay_revision_fallback": "1",
+  "env_overlay_revision_fallback_line": 66,
+  "has_apply_and_validate_steps": true,
+  "inputs_export_run_id_default": "52746669712",
+  "inputs_export_run_id_default_line": 17,
+  "inputs_overlay_revision_default": "1",
+  "inputs_overlay_revision_default_line": 21,
+  "library_cache_key": "key: Library-Taming-iOS-${{ runner.arch }}-${{ env.EXPORT_RUN_ID }}-ov${{ env.OVERLAY_REVISION }}-v2",
+  "library_cache_key_line": 118,
+  "overlay_baseline_artifact_id": "18249570915",
+  "overlay_baseline_run_id": "52768422933",
+  "overlay_dir": "taming-overrides",
+  "overlay_dir_line": 65,
+  "overlay_revision_bumped_for_tam04": false,
+  "overlay_revision_default": "1",
+  "workflow_default_matches_overlay_baseline_run": false,
+  "workflow_path": ".github/workflows/taming-ios.yml",
+  "workflow_sha256": "227255d1b6cf938d636f6b47c5cc6465f7f5e18a9906f09e309cfac4d4a1bdda"
+ }
+}

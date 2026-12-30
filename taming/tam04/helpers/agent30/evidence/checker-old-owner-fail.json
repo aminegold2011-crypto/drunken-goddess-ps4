@@ -1,0 +1,52 @@
+{
+ "cs_files": 396,
+ "cs_meta_files": 397,
+ "drop_file_source": "C:\\taming\\ci-repo",
+ "duplicate_guid_count": 0,
+ "errors": [
+  "overlay contains DROP_FILES paths: ['Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs.meta']",
+  "merged project contains DROP_FILES paths: ['Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs.meta']",
+  "orphan .cs.meta files (no matching .cs): ['Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs.meta']"
+ ],
+ "forbidden_paths_checked": [
+  "Assets/Plugins/Assembly-CSharp-firstpass/Properties/AssemblyInfo.cs",
+  "Assets/Plugins/Assembly-CSharp-firstpass/Properties/AssemblyInfo.cs.meta",
+  "Assets/Plugins/UnityEngine.UnityConsentModule.dll",
+  "Assets/Plugins/UnityEngine.UnityConsentModule.dll.meta",
+  "Assets/Scripts/Assembly-CSharp/Properties/AssemblyInfo.cs",
+  "Assets/Scripts/Assembly-CSharp/Properties/AssemblyInfo.cs.meta",
+  "Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs",
+  "Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs.meta"
+ ],
+ "merged_files": 7258,
+ "merged_forbidden": [
+  "Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs.meta"
+ ],
+ "missing_cs_meta_count": 0,
+ "ok": false,
+ "orphan_cs_meta": [
+  "Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs.meta"
+ ],
+ "orphan_cs_meta_count": 1,
+ "overlay": "C:\\taming\\wt-owner\\taming\\project",
+ "overlay_adds": 68,
+ "overlay_forbidden": [
+  "Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs.meta"
+ ],
+ "overlay_manifest": {
+  "file_count": 96,
+  "manifest_file_count": 96,
+  "manifest_total_bytes": 927819,
+  "present": true,
+  "sha256": "3f2f7f9e0eea67b5f9ddee9295ea2f20599c7bc375d4b9fa34f5a14b3847b0be",
+  "total_bytes": 927819
+ },
+ "overlay_payload_bytes": 927819,
+ "overlay_payload_files": 96,
+ "overlay_replaces": 28,
+ "prepared": "C:\\taming\\proj-main",
+ "prepared_files": 7190,
+ "prepared_forbidden": [],
+ "zero_byte_cs": [],
+ "zero_byte_cs_count": 0
+}
