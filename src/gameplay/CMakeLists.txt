@@ -75,6 +75,7 @@ if(TARGET dg_core_state AND TARGET dg_video AND TARGET dg_render
   add_library(dg_fam_runtime STATIC
     fam_manifest.cpp
     fam_runtime.cpp
+    fam_skill_runtime.cpp
   )
   add_library(dg::gameplay::fam ALIAS dg_fam_runtime)
 
