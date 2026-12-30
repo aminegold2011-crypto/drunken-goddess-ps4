@@ -16,3 +16,6 @@ data/**/*.json text eol=lf
 # Raw/binary golden images and documentation artifacts are pinned by SHA-256
 # and must stay byte-identical across checkouts.
 *.ppm -text
+
+# Agent-52 Q3 scan JSON is SHA-256 pinned to its CRLF generation bytes (reports/helpers/p15-agent-52.md).
+analysis/rev/p15_agent52_q3_scan.json -text

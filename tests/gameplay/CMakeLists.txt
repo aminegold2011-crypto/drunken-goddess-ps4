@@ -40,6 +40,16 @@ target_compile_definitions(dg_gameplay_rules_tests PRIVATE
 target_link_libraries(dg_gameplay_rules_tests PRIVATE dg_gameplay_rules dg_gameplay_data dg_warnings)
 
 # g03 search-mode and collection mechanics tests.
+# p15 helper: p05 Q6 WB_GameMenu native flow tests (pure host).
+add_executable(dg_game_menu_flow_tests test_game_menu_flow.cpp)
+target_include_directories(dg_game_menu_flow_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/..")
+target_link_libraries(dg_game_menu_flow_tests PRIVATE dg_game_menu_flow dg_warnings)
+
+# p15 helper: p05 Q8 native event-script effects tests (pure host).
+add_executable(dg_native_script_effects_tests test_native_script_effects.cpp)
+target_include_directories(dg_native_script_effects_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/..")
+target_link_libraries(dg_native_script_effects_tests PRIVATE dg_native_script_effects dg_warnings)
+
 add_executable(dg_search_collection_tests
   test_search_collection.cpp
   test_search_collection_rules.cpp
@@ -271,6 +281,8 @@ if(NOT DG_TARGET_PS4)
   add_test(NAME gameplay.json COMMAND dg_gameplay_json_tests)
   add_test(NAME gameplay.loader COMMAND dg_gameplay_loader_tests)
   add_test(NAME gameplay.rules COMMAND dg_gameplay_rules_tests)
+  add_test(NAME gameplay.menu_flow COMMAND dg_game_menu_flow_tests)
+  add_test(NAME gameplay.native_script_effects COMMAND dg_native_script_effects_tests)
   add_test(NAME gameplay.search_collection COMMAND dg_search_collection_tests)
   add_test(NAME gameplay.search_p06_vectors COMMAND dg_search_p06_vectors_tests)
   add_test(NAME gameplay.search_p16_agent46_vectors COMMAND dg_search_p16_agent46_vectors_tests)

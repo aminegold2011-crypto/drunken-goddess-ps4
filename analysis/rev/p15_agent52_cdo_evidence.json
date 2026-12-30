@@ -1,0 +1,80 @@
+{
+  "schema": "dgps4.p15_agent52_cdo_evidence/1",
+  "task": "p15",
+  "agent": 52,
+  "role": "helper",
+  "source": {
+    "tool": "tools/gameplay/state_probe",
+    "cue4parse_version": "1.2.2.202612",
+    "engine": {
+      "egame": "GAME_UE5_8"
+    },
+    "command": "dotnet tools/gameplay/state_probe/bin/Release/net10.0/StateProbe.dll --assets Bacchus/Gameplay/MainGame/State/GA_MainGameState_CustomDeck.uasset --out <probe.json>",
+    "probe_chars": 7442,
+    "probe_bytes": 7458,
+    "probe_sha256": "e0263a9e875672823c62416d6359909cc3e2e6afa4454c90cfc752be3bd25fed",
+    "probe_committed": false,
+    "note": "Deterministic StateProbe rerun reproduced the same SHA-256. Compact derived extract only; full 3672-package NameMap/ImportMap/ExportMap scan is in analysis/rev/p15_agent52_q3_scan.json."
+  },
+  "asset": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_CustomDeck.uasset",
+  "package": "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_CustomDeck",
+  "name_count": 17,
+  "import_count": 28,
+  "export_count": 4,
+  "exports": [
+    {
+      "export_index": 0,
+      "name": "GA_MainGameState_CustomDeck_C",
+      "class": "BlueprintGeneratedClass"
+    },
+    {
+      "export_index": 1,
+      "name": "ExecuteUbergraph_GA_MainGameState_CustomDeck",
+      "class": "Function",
+      "script_expression_count": 6,
+      "calls": [
+        "Class'/Script/Bacchus.BCS_MainGameSubsystem:SetupDrinkDeck'",
+        "Class'/Script/Bacchus.BCS_MainGameStateAbility:TransitionToNextState'"
+      ],
+      "object_consts": [
+        "Class'/Script/Bacchus.BCS_MainGameSubsystem'"
+      ],
+      "variables": [
+        "EntryPoint",
+        "CallFunc_GetWorldSubsystem_ReturnValue"
+      ]
+    },
+    {
+      "export_index": 3,
+      "name": "Default__GA_MainGameState_CustomDeck_C",
+      "class": "GA_MainGameState_CustomDeck_C",
+      "properties": [
+        {
+          "name": "UberGraphFrame",
+          "type": "StructProperty",
+          "value": {}
+        },
+        {
+          "name": "RerollCost",
+          "type": "IntProperty",
+          "value": 10
+        },
+        {
+          "name": "StateName",
+          "type": "TextProperty",
+          "value": "FText[Base]:酒デッキカスタム:"
+        },
+        {
+          "name": "NextStateAbilityClass",
+          "type": "ClassProperty",
+          "value": "BlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_1stCheers.GA_MainGameState_1stCheers_C'"
+        }
+      ]
+    }
+  ],
+  "conclusions": [
+    "The GA_MainGameState_CustomDeck CDO (export 3, Default__GA_MainGameState_CustomDeck_C) carries NextStateAbilityClass as a ClassProperty default pointing at GA_MainGameState_1stCheers_C.",
+    "The package's ExecuteUbergraph calls BCS_MainGameStateAbility:TransitionToNextState, whose native implementation 0x144e03940 reads the property at ability instance offset 0x490.",
+    "No central transition table is involved: per-state ability CDO property defaults provide the next ability class, matching the zero-external-caller scan for CoinFlip/CustomDeck/ReduceAlcohol and the 2 CustomDeck->1stCheers imports."
+  ]
+}

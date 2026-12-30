@@ -10,6 +10,7 @@
 //   f8f6cfe566181998aec867b567b68f6215801937254f43831a9ef7ce2b0a2ccf  analysis/gameplay/extracted/data/tables/DT_PlayerLevelStatus.json
 //   3cd3d8ee8277aa3c5345e6c9894bbe69482ce3a0b45ecd159925064be6ef686d  analysis/gameplay/extracted/text/DA_LocalizeTextData_FamRule.json
 //   3310defb806711a41c2c00b29e1be4148f40315bbdf38770f02e006c54199dbe  analysis/gameplay/skill_items.json
+//   36a7d44326b37f25bee0f54087a6e9d8f1e45cc23fbfd20d3a05c85c83b5b320  analysis/gameplay/bar_rules_blueprints.json
 //
 // Included from src/gameplay/bar_rules.cpp inside
 // namespace dg::gameplay::bar { namespace { ... } }.
@@ -596,7 +597,7 @@ void populate_generated_catalog(RulesCatalog& catalog) {
         SkillEffectRef e;
         e.effect = EffectClass::MultiplyAlcohol;
         e.class_name = "BP_SkillEffect_SelectGlass_MultiplyAlcohol_C";
-        e.param = 0;
+        e.param = 2;
         e.param2 = 0;
         e.has_param = true;
         r.effects.push_back(e);
@@ -951,7 +952,7 @@ void populate_generated_catalog(RulesCatalog& catalog) {
         SkillEffectRef e;
         e.effect = EffectClass::ChangeDrinkCoinFlip;
         e.class_name = "BP_SkillEffect_SelectGlass_ChangeDrink_CoinFlip_C";
-        e.param = 0;
+        e.param = 100;
         e.param2 = 0;
         e.has_param = true;
         r.effects.push_back(e);
@@ -1042,7 +1043,7 @@ void populate_generated_catalog(RulesCatalog& catalog) {
         SkillEffectRef e;
         e.effect = EffectClass::ClearCards;
         e.class_name = "BP_SkillEffect_ClearCards_C";
-        e.param = 1;
+        e.param = 0;
         e.param2 = 0;
         e.has_param = true;
         r.effects.push_back(e);

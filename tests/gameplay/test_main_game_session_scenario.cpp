@@ -81,8 +81,8 @@ DG_TEST(r15_full_round_scenario_golden) {
     const ScenarioResult second = run_full_round_scenario();
 
     DG_CHECK_EQ(first.name, std::string("full_round"));
-    DG_CHECK_EQ(first.trace.size(), static_cast<std::size_t>(547));
-    DG_CHECK_EQ(second.trace.size(), static_cast<std::size_t>(547));
+    DG_CHECK_EQ(first.trace.size(), static_cast<std::size_t>(559));
+    DG_CHECK_EQ(second.trace.size(), static_cast<std::size_t>(559));
     DG_CHECK_EQ(first.ticks, 32ULL);
     DG_CHECK_EQ(second.ticks, 32ULL);
     // p16 agent-12: hash refreshed after the default FAM path moved from the
@@ -137,7 +137,7 @@ DG_TEST(r15_full_round_scenario_golden) {
     DG_CHECK(scenario_has(first, "from_option", "MapEntry",
                           "From=NewGame branch=NewGame"));
     DG_CHECK(scenario_has(first, "start_game_phase", "MapEntry",
-                          "G09 -> Start (hypothesized native body)"));
+                          "BCS_MainGameSubsystem::StartGamePhase 0x144dd6b90 -> OnStartGamePhase"));
     DG_CHECK(scenario_has(first, "transition", "Start", "to=PlayDrinkToBoard T01"));
     DG_CHECK(scenario_has(first, "transition", "SelectGlassBartender",
                           "to=SelectedGlassBoth T07 "
@@ -164,11 +164,9 @@ DG_TEST(r15_full_round_scenario_golden) {
     DG_CHECK(scenario_has(first, "transition", "BustBartender",
                           "to=ChoiseSkillItem T26"));
     DG_CHECK(scenario_has(first, "transition", "BustPlayer",
-                          "to=ChoiseSkillItem T25 K[110] after Turn.End"));
+                          "to=ChoiseSkillItem T25 ChoiseSkillItem_C@3070 after Turn.End"));
     DG_CHECK(scenario_has(first, "transition", "BustPlayer",
-                          "to=GameOver T23 "
-                          "GiveAbilityAndActivateOnceWithEventData("
-                          "GA_MainGameState_GameOver_C)"));
+                          "to=GameOver T23 CS_EVENT_020_00 -> GameOver_C@100"));
     DG_CHECK(scenario_has(first, "growth_transition", "GameOver",
                           "xp_granted=0 total_xp=0->0 level=1->1 ticks=1 "
                           "finished=true"));

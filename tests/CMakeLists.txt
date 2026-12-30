@@ -161,9 +161,11 @@ if(NOT DG_TARGET_PS4)
   endif()
   add_test(NAME dg_story_tests.all COMMAND dg_story_tests)
 
-  add_executable(dg_bar_rules_tests test_bar_rules.cpp)
+  add_executable(dg_bar_rules_tests test_bar_rules.cpp test_bar_rule_vectors.cpp)
   target_include_directories(dg_bar_rules_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
-  target_link_libraries(dg_bar_rules_tests PRIVATE dg_bar_rules dg_warnings)
+  target_link_libraries(dg_bar_rules_tests PRIVATE dg_bar_rules dg_gameplay_data dg_warnings)
+  target_compile_definitions(dg_bar_rules_tests PRIVATE
+    DG_BAR_RULE_VECTORS_PATH="${CMAKE_SOURCE_DIR}/analysis/gameplay/bar_rule_vectors.json")
   add_test(NAME dg_bar_rules_tests COMMAND dg_bar_rules_tests)
 
   add_executable(dg_bar_runtime_tests test_bar_runtime.cpp)

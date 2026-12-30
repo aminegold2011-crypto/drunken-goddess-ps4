@@ -1,0 +1,51 @@
+{
+  "description": "p15 helper parity corpus (separate from the p14 seed manifest): recovered p04 bar-rule vectors (472) + p05 state-machine trace vectors (46) encoded as dg-parity-trace-v1. source=synthetic is the schema category for recovered reference vectors (not raw captures, not invented fixtures); provenance synthetic-p04/p05-recovered-vectors. Gate with --allow-coverage-gaps (bar gameplay screens only).",
+  "entries": [
+    {
+      "added_by": "agent-26/p15-helper",
+      "bytes": 63722,
+      "description": "Recovered p04 bar-rule reference vectors (472 cases / 66 functions) encoded as dg-parity-trace-v1 events: golden expect values vs Python recovered model replay. Numeric profile (1e-6) is justified because committed vector floats are display-rounded (e.g. V022 0.8571429 vs float32 0.8571428657, delta 3.4e-8; W061 0.3 vs 0.3000000119, delta 1.2e-8); ints/bools/strings/null remain exact. NOT raw captures.",
+      "gate": true,
+      "id": "p15.p04_bar_rules",
+      "path": "p04_bar_rules.jsonl",
+      "provenance": "synthetic-p04-recovered-vectors",
+      "records": 474,
+      "replay": "replays/p04_bar_rules.replay.json",
+      "scenario": "p04_bar_rules",
+      "screens": [
+        "bar_round"
+      ],
+      "sha256": "e034c6b36d65046a59bdc53e09cd1452a3d2bf37c9b39d1d0e21b4025900e6b1",
+      "source": "synthetic",
+      "tolerance": {
+        "float_abs": 1e-06,
+        "float_rel": 1e-06,
+        "profile": "numeric"
+      },
+      "tolerance_profile": "numeric"
+    },
+    {
+      "added_by": "agent-26/p15-helper",
+      "bytes": 20496,
+      "description": "Recovered p05 bar state-machine trace vectors (46 vectors / 42 transitions incl. T29 blocked) encoded as dg-parity-trace-v1 events: golden expected_next/transition/trace/outcome/blocker_id/resume vs Python recovered simulator replay. Exact profile. NOT raw captures.",
+      "gate": true,
+      "id": "p15.p05_state_machine",
+      "path": "p05_state_machine.jsonl",
+      "provenance": "synthetic-p05-recovered-vectors",
+      "records": 48,
+      "replay": "replays/p05_state_machine.replay.json",
+      "scenario": "p05_bar_state_machine",
+      "screens": [
+        "boot",
+        "title",
+        "bar_round",
+        "other"
+      ],
+      "sha256": "8c9542adde1c242646a0dbee55ee3ecc175f10e45f0db80cc74ff6be50c5268c",
+      "source": "synthetic",
+      "tolerance_profile": "exact"
+    }
+  ],
+  "schema": "dg-parity-golden-index",
+  "version": 1
+}
