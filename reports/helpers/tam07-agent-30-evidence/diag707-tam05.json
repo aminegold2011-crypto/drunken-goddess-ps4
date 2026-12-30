@@ -1,0 +1,42 @@
+{
+  "project": "C:\\taming\\diag707",
+  "mode": "apply",
+  "conflicts": [],
+  "planned": {
+    "create": 28,
+    "remove": 6,
+    "replace": 63,
+    "scene_prune": 1
+  },
+  "scene_action": {
+    "kind": "scene_prune",
+    "target": "Assets/Scenes/MassageRoom.unity",
+    "before_sha256": "f42a456d9de8d279101f185483fcb3d7e71764481e9b679de850dbdca1fb07bb",
+    "after_sha256": "9173c31bcb6150a2641b4c52516d7b7b89fe4fbd275593ccb20767f4b48fbddd",
+    "after_normalized_sha256": "0f3d295e786b2f3197fe6b8fd524966f21a9d5ca6ac88d603b05147ff230fd78",
+    "removed_components": [
+      {
+        "doc_fileID": "1108",
+        "script_guid": "dbbf95a7d8276e45c738f588a71798c2",
+        "game_object_fileID": "71",
+        "game_object_name": "ActionOrder",
+        "removal_safe": true
+      },
+      {
+        "doc_fileID": "1388",
+        "script_guid": "b59dea4edaf6998877c99268e575505e",
+        "game_object_fileID": "308",
+        "game_object_name": "Debug",
+        "removal_safe": true
+      }
+    ]
+  },
+  "applied": true,
+  "result": {
+    "removed": 6,
+    "written": 91,
+    "created": 28,
+    "semantic_materials": 7,
+    "scene_written": true
+  }
+}

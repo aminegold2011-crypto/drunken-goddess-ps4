@@ -1,0 +1,62 @@
+{
+  "helper": "agent-30",
+  "task": "tam07",
+  "date_utc": "2026-12-30",
+  "mdrg_main": "4fcdb108046176bd626e7ed0981ce727f546e13f",
+  "dg_main": "1297c60f10b3fec65565cb0f0a762b38254ef6d9",
+  "source_branches": {
+    "tam01": "agent-33/tam01@8eddca67bd8908befd0e8fa5a4d57dafa90c2d78",
+    "tam02": "agent-59/tam02@39551715bed737a42d06e4d385fa250ab33c1438",
+    "tam03": "agent-36/tam03@c70bce13c32ec7695affe41eea52da1a5e1fd41c",
+    "tam04": "agent-56/tam04@a794459a0000219a6783af2b0c034406849584d4",
+    "tam05": "agent-52/tam05@b4bf4545065f7d8910b25e5b69d5a713ef04d051",
+    "tam06": "agent-9/tam06@ccf6bc4627f610959aff2536a70b8dd0d4de021d"
+  },
+  "mdrg_api": {
+    "permissions": {"admin": false, "maintain": false, "push": false, "triage": false, "pull": true},
+    "taming_ios_workflow_id": 474306483,
+    "taming_ios_workflow_path": ".github/workflows/taming-ios.yml",
+    "taming_ios_workflow_blob_sha": "cfecbcb39d539ee7d4b8682fb87fb41aa0a98546",
+    "taming_ios_runs_total": 0,
+    "workflow_defaults": {"overlay_revision": "1", "export_run_id": "52746669712"}
+  },
+  "artifacts": {
+    "run_52770793666": {
+      "status": "completed/success",
+      "taming_unity_export": {"artifact_id": 18248449635, "zip_bytes": 271249542, "zip_sha256": "27edb3c6cf84be5ab8ba8d9a3a7764df2e24d1062baeb7392e5ef108e06db2af", "inner_zip_bytes": 268011043, "inner_zip_sha256": "7ea29ccc08cff0dfca9a2a08260c418829b16fd3d8ea6d15fa0b3e1b6d7b5a34"},
+      "taming_scripts": {"artifact_id": 18249781582, "zip_bytes": 3030339, "zip_sha256": "051a125b51a5ed553469eebe1915bcb5443a8e55bbef1334272fea60cd2bbd34"}
+    },
+    "run_52768422933": {
+      "status": "completed/failure (export artifact still produced)",
+      "taming_unity_export": {"artifact_id": 18249570915, "zip_bytes": 271248264, "zip_sha256": "20a5779e27d13eb9d9e7df1b97ac56b80a718c53f36a14b5eeb2b5d39c4a7b30", "inner_zip_bytes": 268010617, "inner_zip_sha256": "b9872116f046af6109ef0050efe868809b188ffdb80b52baeef04c53f0797a02"},
+      "taming_scripts": {"artifact_id": 18248389564, "zip_bytes": 3028375, "zip_sha256": "51494c8e7be4640d99f81264885f781b2661785f9d38e405707f6d1b28493b8b"}
+    }
+  },
+  "prepare_project": {
+    "selftest": "selftest OK",
+    "exp707": "Prepared UnityProject: 386 scripts, 24 plugin DLLs, 9 scenes, Unity 6000.0.85f1; prepare_project OK: extracted=7194 dropped=5 plugin_metas_patched=24 library_preserved=False",
+    "exp684": "same counts (extracted=7194 dropped=5 plugin_metas_patched=24 library_preserved=False)"
+  },
+  "raw_preflight_both_runs": {"hard_marker_files": 6, "hard_marker_occurrences": 18, "dummy_cs": 0, "dummy_shaders": 59, "zero_byte_cs": 0, "missing_cs_meta": 67, "scripts_cs": 386, "firstpass_cs": 9, "plugin_dlls": 24, "scenes": 9},
+  "candidate_v1": {
+    "contents": {"tam02": 234, "tam04": 96, "tam05_file_mode_copy": 81, "tam05_applier_only_skipped": 10, "total_files": 411, "total_bytes": 2778248},
+    "apply_overlay_exp707": "overlay OK: files=411 bytes=2778248 dry_run=False",
+    "validate_exp707": {"exit": 1, "errors": 2, "warnings": 1, "error_messages": ["duplicate exported file must be dropped: Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs.meta", "4 C# file(s) contain unrecovered IL markers that cannot compile: ActionEntryButton.cs, ArinNextPanel.cs, CommandExecutor.cs, HStatusPage.cs"], "warning": "2/56 shader(s) are AssetRipper DummyShaderTextExporter stubs"},
+    "tam05_apply_exp707": {"created": 3, "removed": 6, "scene_written": false, "semantic_materials": 7, "written": 10},
+    "verify_overlay_exp707": {"ok": false, "checks": "13/15", "failed": ["massage_room_scene_patch", "yaml_guid_refs"], "yaml_guid_refs": {"total": 9275, "unresolved": 337}},
+    "verify_overlay_exp684": {"ok": false, "checks": "14/15", "failed": ["massage_room_scene_patch"], "yaml_guid_refs": {"total": 9275, "unresolved": 0}, "actual_scene_sha256": "21fa84cbf00e349bf46a78b210f4ab1f78ba61bfa65ff8f24d6f5af2a895799c", "expected_after_sha256": "1aff2de2583932429017ff98372be5d4d83e30d0f8dc13332dbf27e1dae086d0"}
+  },
+  "diagnostic_707": {
+    "overlay": {"tam02": 234, "tam04": 94, "excluded_tam04": ["Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs.meta", "Assets/Scenes/MassageRoom.unity"], "total_files": 328, "total_bytes": 724376},
+    "apply_overlay": "overlay OK: files=328 bytes=724376 dry_run=False",
+    "apply_tam05": {"planned": {"create": 28, "remove": 6, "replace": 63, "scene_prune": 1}, "applied": {"created": 28, "removed": 6, "scene_written": true, "semantic_materials": 7, "written": 91}, "scene_sha256": "9173c31bcb6150a2641b4c52516d7b7b89fe4fbd275593ccb20767f4b48fbddd", "scene_normalized_sha256": "0f3d295e786b2f3197fe6b8fd524966f21a9d5ca6ac88d603b05147ff230fd78", "scene_bytes": 874596},
+    "verify_overlay": {"ok": true, "checks": "15/15 PASS", "guid_mode": "reexport_project_guids_preserved", "stub_guid_preservation": "59/59", "yaml_guid_refs": {"total": 9275, "unresolved": 0}, "dummy_markers": 0},
+    "validate_preflight": {"exit": 1, "errors": 1, "warnings": 1, "hard_marker_files": 4, "hard_marker_occurrences": 5, "dummy_shaders_reported": 2, "missing_cs_meta": 0, "error": "4 C# file(s) contain unrecovered IL markers that cannot compile: ActionEntryButton.cs, ArinNextPanel.cs, Reception/Controllers/CommandExecutor.cs, WRMY/Lobby/HStatusPage.cs", "warning_cause": "UI_HeartSaturation.shader and UI_Multiply.shader header comments contain literal string DummyShaderTextExporter; verify_overlay.py counts 0 dummy markers and 59/59 stubs resolved"}
+  },
+  "remaining_hard_marker_files": [
+    {"path": "Assets/Scripts/Assembly-CSharp/ActionEntryButton.cs", "line": 469, "sha256_prefix": "454d260abf9dae98", "sha256": "454d260abf9dae989dca36d70e31bd2fcb2305b4bb6911d84d600240ea024cb9", "bytes": 42956},
+    {"path": "Assets/Scripts/Assembly-CSharp/ArinNextPanel.cs", "line": 764, "sha256_prefix": "8f422a3da3b6c08e", "bytes": 24540},
+    {"path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/CommandExecutor.cs", "lines": [10660, 10675], "sha256_prefix": "138680243cb1a96b", "bytes": 528530},
+    {"path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/HStatusPage.cs", "line": 1650, "sha256_prefix": "8a58836bee00616f", "bytes": 82040}
+  ]
+}

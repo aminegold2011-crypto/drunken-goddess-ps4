@@ -1,0 +1,2305 @@
+{
+  "applied": [
+    {
+      "action": "add",
+      "bytes": 278,
+      "path": "Assets/Editor/iOSBuild.cs.meta",
+      "sha256": "3a76f67914b2e5da830604a6dd5223714d788b1e9ba9f488f9213db5f9d885ed",
+      "source": "Assets/Editor/iOSBuild.cs.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 563,
+      "path": "Assets/Plugins/DOTween.dll.meta",
+      "sha256": "2bca9b5c04c206164e577affede34a85ba6dfecaebe39e391ca7cc0214ae4407",
+      "source": "Assets/Plugins/DOTween.dll.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 563,
+      "path": "Assets/Plugins/System.Runtime.CompilerServices.Unsafe.dll.meta",
+      "sha256": "c963d64984b8901a4fc408c67acea1f88ff4c2330fb2c80e64a620611a0d078f",
+      "source": "Assets/Plugins/System.Runtime.CompilerServices.Unsafe.dll.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 563,
+      "path": "Assets/Plugins/Unity.2D.Animation.Runtime.dll.meta",
+      "sha256": "e5df91ae1c6fdbf9d0f9f9a2dc5ab44900d280936e4963dfeaee811c32fd964d",
+      "source": "Assets/Plugins/Unity.2D.Animation.Runtime.dll.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 563,
+      "path": "Assets/Plugins/Unity.2D.Common.Runtime.dll.meta",
+      "sha256": "201ea3209668ea7ad58f5cfd9459b90e23314f5f925faae36574dbabbc8f981f",
+      "source": "Assets/Plugins/Unity.2D.Common.Runtime.dll.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 563,
+      "path": "Assets/Plugins/Unity.2D.SpriteShape.Runtime.dll.meta",
+      "sha256": "01eaa5c45a0e84853a20b0fb5960cb0e30fc8e6886d874fdee539c0f3a89b9ed",
+      "source": "Assets/Plugins/Unity.2D.SpriteShape.Runtime.dll.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 563,
+      "path": "Assets/Plugins/Unity.Burst.Unsafe.dll.meta",
+      "sha256": "e155c98d7163cc744426bacda7a4a4b10678882ae8525b3c2bfaaa9fd13a13fa",
+      "source": "Assets/Plugins/Unity.Burst.Unsafe.dll.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 563,
+      "path": "Assets/Plugins/Unity.Burst.dll.meta",
+      "sha256": "c3d8cb535168c967f04739977871cd7dbafc6904cef468841770b9a8aa0d182e",
+      "source": "Assets/Plugins/Unity.Burst.dll.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 563,
+      "path": "Assets/Plugins/Unity.Collections.LowLevel.ILSupport.dll.meta",
+      "sha256": "a3bbdfc253c9a31a63fdc80a1def24783ea16978ba59a945c95c518d6bb48d90",
+      "source": "Assets/Plugins/Unity.Collections.LowLevel.ILSupport.dll.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 563,
+      "path": "Assets/Plugins/Unity.Collections.dll.meta",
+      "sha256": "409cd769a0cc04acdefebfe07665b30dcc93baf231d1dceaa40af85cd39c6544",
+      "source": "Assets/Plugins/Unity.Collections.dll.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 563,
+      "path": "Assets/Plugins/Unity.InputSystem.ForUI.dll.meta",
+      "sha256": "61605e97df5d59218e047b01d1d8b3185a2b86edd6b25e7a6522d6bbc8f0ab03",
+      "source": "Assets/Plugins/Unity.InputSystem.ForUI.dll.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 563,
+      "path": "Assets/Plugins/Unity.InputSystem.dll.meta",
+      "sha256": "e44190152babf2bac817987230d4d895ab034405514f8033849d2d781c2fa7f6",
+      "source": "Assets/Plugins/Unity.InputSystem.dll.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 563,
+      "path": "Assets/Plugins/Unity.InternalAPIEngineBridge.001.dll.meta",
+      "sha256": "09e5df652265d58bc4e3e167b691389b11b50f8c675626589a95fd656227d92e",
+      "source": "Assets/Plugins/Unity.InternalAPIEngineBridge.001.dll.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 563,
+      "path": "Assets/Plugins/Unity.Mathematics.dll.meta",
+      "sha256": "967b5ae09f6475df03a4d57759cf71f866c242a75ecc2f269220b8cfdf559e0f",
+      "source": "Assets/Plugins/Unity.Mathematics.dll.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 563,
+      "path": "Assets/Plugins/Unity.RenderPipeline.Universal.ShaderLibrary.dll.meta",
+      "sha256": "c58fae5f4a0e4225afb6e150794098fdc646cc8c453b7bb094f536cf3f897a35",
+      "source": "Assets/Plugins/Unity.RenderPipeline.Universal.ShaderLibrary.dll.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 563,
+      "path": "Assets/Plugins/Unity.RenderPipelines.Core.Runtime.Shared.dll.meta",
+      "sha256": "bf8d8b289de57e3cf820157ae7a6e964fdb25f93490279d69380a39f01920e87",
+      "source": "Assets/Plugins/Unity.RenderPipelines.Core.Runtime.Shared.dll.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 563,
+      "path": "Assets/Plugins/Unity.RenderPipelines.Core.Runtime.dll.meta",
+      "sha256": "4d9bd9a05814f2a93d105d58b1d635cee1d134c21c400e8efd65781958b4a50b",
+      "source": "Assets/Plugins/Unity.RenderPipelines.Core.Runtime.dll.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 563,
+      "path": "Assets/Plugins/Unity.RenderPipelines.GPUDriven.Runtime.dll.meta",
+      "sha256": "9f307e35c98834018b70e5e0c4205b68ba9ccbeea15a78acbfb62632114c6ce1",
+      "source": "Assets/Plugins/Unity.RenderPipelines.GPUDriven.Runtime.dll.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 563,
+      "path": "Assets/Plugins/Unity.RenderPipelines.Universal.2D.Runtime.dll.meta",
+      "sha256": "3d488e1076b6b1906f4dcaf0156f92fab70f7b1f8835745e1ac1049fbaf62ed2",
+      "source": "Assets/Plugins/Unity.RenderPipelines.Universal.2D.Runtime.dll.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 563,
+      "path": "Assets/Plugins/Unity.RenderPipelines.Universal.Runtime.dll.meta",
+      "sha256": "8bd2853c74cd4349e69fd86384ed1c01db7a9a0b6c01552d20d0a93d924e6294",
+      "source": "Assets/Plugins/Unity.RenderPipelines.Universal.Runtime.dll.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 563,
+      "path": "Assets/Plugins/Unity.TextMeshPro.dll.meta",
+      "sha256": "23fdf4950dc1cb1cfec310a0c4deddb38b2bae2e60d74e06fa4b36baa47f4272",
+      "source": "Assets/Plugins/Unity.TextMeshPro.dll.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 563,
+      "path": "Assets/Plugins/UnityEngine.UI.dll.meta",
+      "sha256": "15d3ed86153abe5c4b1ef31faad6a44542f077f4b2350aceeb9f685836fae358",
+      "source": "Assets/Plugins/UnityEngine.UI.dll.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 563,
+      "path": "Assets/Plugins/__Generated.dll.meta",
+      "sha256": "0af263b233d5451fc5c44e7ba12fdcaf2e5c996e22f98ba43371db9a7efc6e73",
+      "source": "Assets/Plugins/__Generated.dll.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 563,
+      "path": "Assets/Plugins/spine-csharp.dll.meta",
+      "sha256": "92a266c3ae83b535dcb8fe8f410a71d82ff0ba7d03dbad88e15f89f21b6de6ae",
+      "source": "Assets/Plugins/spine-csharp.dll.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 563,
+      "path": "Assets/Plugins/spine-unity.dll.meta",
+      "sha256": "d0f0c9aede32897f7d29bc320a8bacd765126b22adc2bd4b27cefd37a62c7c8c",
+      "source": "Assets/Plugins/spine-unity.dll.meta"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "path": "Assets/Plugins/Assembly-CSharp-firstpass/Cpp2ILInjected/Cpp2ILHelpers.cs.meta",
+      "sha256": "b7c8a83d91817fc104e170e79245241a4bdc2ce708ad5676d3e8324a19c29e9c",
+      "source": "Assets/Plugins/Assembly-CSharp-firstpass/Cpp2ILInjected/Cpp2ILHelpers.cs.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 2951,
+      "path": "Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenCYInstruction.cs",
+      "sha256": "fcbc7e63cc4a9bc38db12effc50b2cd82da154764f2a77650db4d02efbf32cce",
+      "source": "Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenCYInstruction.cs"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "path": "Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenCYInstruction.cs.meta",
+      "sha256": "8760eef7e6ecccea3465706ebf293cb542e6ed3597ab43511f2032e447ca23f0",
+      "source": "Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenCYInstruction.cs.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 8745,
+      "path": "Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenModuleAudio.cs",
+      "sha256": "ebd2a496724336f0edcc0d72773da4e30f1ad253525cfba7438d3e629e22fea6",
+      "source": "Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenModuleAudio.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 13773,
+      "path": "Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenModulePhysics.cs",
+      "sha256": "8de933bc4bf954bea14f8afd6e864a941d433053fa333c00d49a8a1cdb58f132",
+      "source": "Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenModulePhysics.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 11932,
+      "path": "Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenModulePhysics2D.cs",
+      "sha256": "3f17c4ca111065e2aa904a4482060ed378b013f96d1817bedb86030f3d0495e3",
+      "source": "Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenModulePhysics2D.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 4073,
+      "path": "Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenModuleSprite.cs",
+      "sha256": "aa51cd146bfdcb501e87b735eafce68d5fe348ca1bc849d6ea1dcf2f9a693768",
+      "source": "Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenModuleSprite.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 42583,
+      "path": "Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenModuleUI.cs",
+      "sha256": "9bf5aabd96e5ffad07178fa9218108cff71353e8b1d7a9e390163fd41f63b787",
+      "source": "Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenModuleUI.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 14525,
+      "path": "Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenModuleUnityVersion.cs",
+      "sha256": "021e373837ae7567e48e370e98eab508bb0acba46b1284b21293febb9ecfc77a",
+      "source": "Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenModuleUnityVersion.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 6552,
+      "path": "Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenModuleUtils.cs",
+      "sha256": "906053f5a7371f43326a99c39c122c66cd7c210b34e1c5ea65ced4904478dcc1",
+      "source": "Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenModuleUtils.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 919,
+      "path": "Assets/Scripts/Assembly-CSharp/AlphaFade.cs",
+      "sha256": "06c1ae3501bd93ae3c532a96c609ef64f274fee63767d1a41912ab497904edee",
+      "source": "Assets/Scripts/Assembly-CSharp/AlphaFade.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 2270,
+      "path": "Assets/Scripts/Assembly-CSharp/ArinBlinkController.cs",
+      "sha256": "5cc635d0e9524a9941496dd833696e50807e1faa7c40dc7ae43a4de673d58462",
+      "source": "Assets/Scripts/Assembly-CSharp/ArinBlinkController.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 1341,
+      "path": "Assets/Scripts/Assembly-CSharp/ArinBlinkControllerSC.cs",
+      "sha256": "f9235c5697fd5cf40bcc55ba534fbd49b18c47ff48dd247c406a96523e29b194",
+      "source": "Assets/Scripts/Assembly-CSharp/ArinBlinkControllerSC.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 3031,
+      "path": "Assets/Scripts/Assembly-CSharp/ArinController.cs",
+      "sha256": "9bc77178b3bc90c2e0c5c805853a9c5119c1da753b2198021845ebf20cc7a1bc",
+      "source": "Assets/Scripts/Assembly-CSharp/ArinController.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 2868,
+      "path": "Assets/Scripts/Assembly-CSharp/ArinHonorific.cs",
+      "sha256": "f84a8a36de6cf84eea439d3de508087397bb450260627ff9f9dc4c203a4a26b3",
+      "source": "Assets/Scripts/Assembly-CSharp/ArinHonorific.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 5198,
+      "path": "Assets/Scripts/Assembly-CSharp/ArinSlapManager.cs",
+      "sha256": "a4818a8277912af9777af481b3dd3f80db70f432680a4ac47b8247385122ea7d",
+      "source": "Assets/Scripts/Assembly-CSharp/ArinSlapManager.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 121,
+      "path": "Assets/Scripts/Assembly-CSharp/ArinTolerance.cs",
+      "sha256": "bfad6f27426717114d109d3a16bfb3b7582e48be2ac7096d312807667385e5e2",
+      "source": "Assets/Scripts/Assembly-CSharp/ArinTolerance.cs"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "path": "Assets/Scripts/Assembly-CSharp/ArinTolerance.cs.meta",
+      "sha256": "02798777a1d4d9034b5d77bf1e14071b82d26203b4ef3567e8ff6d3707593f50",
+      "source": "Assets/Scripts/Assembly-CSharp/ArinTolerance.cs.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 1381,
+      "path": "Assets/Scripts/Assembly-CSharp/ButtonLabelDim.cs",
+      "sha256": "fa47e40bea7df4bcbb76262df636fb35656d87741b25e839ecec107c9b385615",
+      "source": "Assets/Scripts/Assembly-CSharp/ButtonLabelDim.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 1644,
+      "path": "Assets/Scripts/Assembly-CSharp/ChapterTitle.cs",
+      "sha256": "16d47c82dbabf8018f6c9f784365971881730a424c68378bf14c6437663b2e1d",
+      "source": "Assets/Scripts/Assembly-CSharp/ChapterTitle.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 1131,
+      "path": "Assets/Scripts/Assembly-CSharp/ChatController.cs",
+      "sha256": "3a925a997a9187000292a0f9a850fbca2aa5669a94e715e117fcb768217566ae",
+      "source": "Assets/Scripts/Assembly-CSharp/ChatController.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 385,
+      "path": "Assets/Scripts/Assembly-CSharp/CustomerSlot.cs",
+      "sha256": "8c1e4b32a5140ae88853290470eeadadae8724d104cc6073a340c51e7b8e0f29",
+      "source": "Assets/Scripts/Assembly-CSharp/CustomerSlot.cs"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "path": "Assets/Scripts/Assembly-CSharp/CustomerSlot.cs.meta",
+      "sha256": "0b61a00f9697de570023c0249fd02d36a8625a6d474553f912f5fad3f725738a",
+      "source": "Assets/Scripts/Assembly-CSharp/CustomerSlot.cs.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 3915,
+      "path": "Assets/Scripts/Assembly-CSharp/DataManager.cs",
+      "sha256": "46bdfd0cac9e8f8024dd789174718314702ae701ca54959baff45abaeaefeda1",
+      "source": "Assets/Scripts/Assembly-CSharp/DataManager.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 1304,
+      "path": "Assets/Scripts/Assembly-CSharp/DateSkipDebug.cs",
+      "sha256": "04261989894210c89b0e455b332bfee068160e2c79f7b91459cae93278d2bcc0",
+      "source": "Assets/Scripts/Assembly-CSharp/DateSkipDebug.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 205,
+      "path": "Assets/Scripts/Assembly-CSharp/Dialogue.cs",
+      "sha256": "8e3c794d503f1d0fd212fc9d1bdcdc41d78c11c06dc544e577346bf1e07468d2",
+      "source": "Assets/Scripts/Assembly-CSharp/Dialogue.cs"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "path": "Assets/Scripts/Assembly-CSharp/Dialogue.cs.meta",
+      "sha256": "3f02f6d525b3fb5351dc92a34acc9dbfbf6e94a8403aaa4a99fff7f3630eb5cc",
+      "source": "Assets/Scripts/Assembly-CSharp/Dialogue.cs.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 3688,
+      "path": "Assets/Scripts/Assembly-CSharp/DialogueMarkup.cs",
+      "sha256": "fd9369764037afa085d07c790fa59182b5b0cb84c7732f0a8c4980edf7007bff",
+      "source": "Assets/Scripts/Assembly-CSharp/DialogueMarkup.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 1554,
+      "path": "Assets/Scripts/Assembly-CSharp/DoorOpen.cs",
+      "sha256": "448bc337c7574049f3c553a7c86bb6351d9db8e3f837243c0acba5c9b68df7e5",
+      "source": "Assets/Scripts/Assembly-CSharp/DoorOpen.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 607,
+      "path": "Assets/Scripts/Assembly-CSharp/DropdownSample.cs",
+      "sha256": "f178f7db97ae6e1cc5b8a563512cbdefc68a84957009765c8dd7be70636d9d83",
+      "source": "Assets/Scripts/Assembly-CSharp/DropdownSample.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 2208,
+      "path": "Assets/Scripts/Assembly-CSharp/EnvMapAnimator.cs",
+      "sha256": "a239ea61ceb447d73e3e67772811119fed9cb791303a334a022875ceb21f7563",
+      "source": "Assets/Scripts/Assembly-CSharp/EnvMapAnimator.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 122,
+      "path": "Assets/Scripts/Assembly-CSharp/Fetish.cs",
+      "sha256": "e68a54355c7ebc34b594407bb3abad62df78142741cfa1acb95de2bf6019d4b0",
+      "source": "Assets/Scripts/Assembly-CSharp/Fetish.cs"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "path": "Assets/Scripts/Assembly-CSharp/Fetish.cs.meta",
+      "sha256": "1d8ae7ab7726c04cef962807cd932d2ee1469a77eee6d745241df8b93b82596e",
+      "source": "Assets/Scripts/Assembly-CSharp/Fetish.cs.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 437,
+      "path": "Assets/Scripts/Assembly-CSharp/GameCalendar.cs",
+      "sha256": "30ca85b3dec7d1030801291e80002c51502f63771c9f0b817fa107e47b470519",
+      "source": "Assets/Scripts/Assembly-CSharp/GameCalendar.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 2734,
+      "path": "Assets/Scripts/Assembly-CSharp/GaugeBar.cs",
+      "sha256": "ffcf0415c19647d6ddd7a6872085b11f337645067c146a799acacbabeb807ba9",
+      "source": "Assets/Scripts/Assembly-CSharp/GaugeBar.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 800,
+      "path": "Assets/Scripts/Assembly-CSharp/HoverTooltip.cs",
+      "sha256": "24a7db4c54e47494f82fe77ffc739fa292bdaa72d46fa0b91233af73e92c181b",
+      "source": "Assets/Scripts/Assembly-CSharp/HoverTooltip.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 10101,
+      "path": "Assets/Scripts/Assembly-CSharp/Hstatus2Manager.cs",
+      "sha256": "f18519654a571adbef2add816f57ce2496f44d278665de09b9a3232814a0b603",
+      "source": "Assets/Scripts/Assembly-CSharp/Hstatus2Manager.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 2655,
+      "path": "Assets/Scripts/Assembly-CSharp/IntensityBadge.cs",
+      "sha256": "53d3e77283beb06e57af238c9ed8aebe66246fc5228dd0e71388818d4e8494f1",
+      "source": "Assets/Scripts/Assembly-CSharp/IntensityBadge.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 3100,
+      "path": "Assets/Scripts/Assembly-CSharp/InteractionOptionButton.cs",
+      "sha256": "8562c04a0eeb7ab9bdb7ce6784bf409fb82d54c2fff7202333397f510afde124",
+      "source": "Assets/Scripts/Assembly-CSharp/InteractionOptionButton.cs"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "path": "Assets/Scripts/Assembly-CSharp/LanguageManager.cs.meta",
+      "sha256": "56c83fd042dc71f33217a72bcfe1bdd5a1efb9f54eeb48a3c72400c302e3f7a5",
+      "source": "Assets/Scripts/Assembly-CSharp/LanguageManager.cs.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 7868,
+      "path": "Assets/Scripts/Assembly-CSharp/LanguageSettings.cs",
+      "sha256": "e8f6f5a38de03f4c56fb87d495bc39fcfd85104a65ec33d90764ec6d73194784",
+      "source": "Assets/Scripts/Assembly-CSharp/LanguageSettings.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 1118,
+      "path": "Assets/Scripts/Assembly-CSharp/LanguageSprite.cs",
+      "sha256": "8197ec1a80fc91e02b3c80ca892b06b0cb341ec44368d989df043e716c355c4e",
+      "source": "Assets/Scripts/Assembly-CSharp/LanguageSprite.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 8011,
+      "path": "Assets/Scripts/Assembly-CSharp/Letterbox16x9.cs",
+      "sha256": "7a60abbb0dff59f0778b1f56525ddcd7cc7add3c3a4a7f53e95cfee43721e246",
+      "source": "Assets/Scripts/Assembly-CSharp/Letterbox16x9.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 333,
+      "path": "Assets/Scripts/Assembly-CSharp/LinkManager.cs",
+      "sha256": "ef3953aa167e67ddf1eb29c24c77448d2b3ea60639bd7f7a38d7a9bfac53b743",
+      "source": "Assets/Scripts/Assembly-CSharp/LinkManager.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 141,
+      "path": "Assets/Scripts/Assembly-CSharp/LoadingType.cs",
+      "sha256": "1b90c8883db2722627359c9e04eb91e2a7b3334435459fa045dcc4cc360587ed",
+      "source": "Assets/Scripts/Assembly-CSharp/LoadingType.cs"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "path": "Assets/Scripts/Assembly-CSharp/LoadingType.cs.meta",
+      "sha256": "86f5224a169d2441afa2e7e1dd1991e154cf89d0fbf1610163497b67217dffc6",
+      "source": "Assets/Scripts/Assembly-CSharp/LoadingType.cs.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 6194,
+      "path": "Assets/Scripts/Assembly-CSharp/LobbyLanguageManager.cs",
+      "sha256": "5788088a187e7ca55fb25604b8dc996c92710ba9ab3089d298dc999f33193928",
+      "source": "Assets/Scripts/Assembly-CSharp/LobbyLanguageManager.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 962,
+      "path": "Assets/Scripts/Assembly-CSharp/LobbyMenuButton.cs",
+      "sha256": "447364e463e98125e6cd20fca272aa132299662d6e533ffee2993ed6bc333b05",
+      "source": "Assets/Scripts/Assembly-CSharp/LobbyMenuButton.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 3950,
+      "path": "Assets/Scripts/Assembly-CSharp/LobbyUIManager.cs",
+      "sha256": "cfbbc50226babcbe1314da7d0f0c554175842ee07e4b5ae7a8843cd3ed4ad633",
+      "source": "Assets/Scripts/Assembly-CSharp/LobbyUIManager.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 297,
+      "path": "Assets/Scripts/Assembly-CSharp/LocalizationFonts.cs",
+      "sha256": "ff89fd2ccaebcacd683a006d7b09f7b7770ca21c4eaa8a51d60ed730b6f7fee1",
+      "source": "Assets/Scripts/Assembly-CSharp/LocalizationFonts.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 1434,
+      "path": "Assets/Scripts/Assembly-CSharp/LocalizedFont.cs",
+      "sha256": "6e9b28b335cf1f900f78eeaa26941229b9cd11076c8da825730d6ba317eb0e37",
+      "source": "Assets/Scripts/Assembly-CSharp/LocalizedFont.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 861,
+      "path": "Assets/Scripts/Assembly-CSharp/LocalizedText.cs",
+      "sha256": "be2e8b6a787f9f6428aa4e45bf069de6a8afcbef123775aedf821c2c3ae0a151",
+      "source": "Assets/Scripts/Assembly-CSharp/LocalizedText.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 295,
+      "path": "Assets/Scripts/Assembly-CSharp/LockerData.cs",
+      "sha256": "57f2b48aebfd5e0aa865a9ddcbdbbed0318f4c3c382dc4429942614dbe87883b",
+      "source": "Assets/Scripts/Assembly-CSharp/LockerData.cs"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "path": "Assets/Scripts/Assembly-CSharp/LockerData.cs.meta",
+      "sha256": "9db7b45107aa38fb01c9b3c7874fa7b841b57bb1c1b8d40054370e51f7519b0d",
+      "source": "Assets/Scripts/Assembly-CSharp/LockerData.cs.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 49,
+      "path": "Assets/Scripts/Assembly-CSharp/LockerType.cs",
+      "sha256": "2a69187c5b096549c89fc4f1a4c928ada7b7722296c18a55561155baeb941ac3",
+      "source": "Assets/Scripts/Assembly-CSharp/LockerType.cs"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "path": "Assets/Scripts/Assembly-CSharp/LockerType.cs.meta",
+      "sha256": "68d0c8e2680815658ae34fc7b4d407cb90c1703407cf038b60975128fec0a25f",
+      "source": "Assets/Scripts/Assembly-CSharp/LockerType.cs.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 4496,
+      "path": "Assets/Scripts/Assembly-CSharp/LogSystem.cs",
+      "sha256": "a719e6023cc6a938fbabcd3900bac1d9deab8825eb06d595bb9fa1fd62078342",
+      "source": "Assets/Scripts/Assembly-CSharp/LogSystem.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 516,
+      "path": "Assets/Scripts/Assembly-CSharp/LogoVoice.cs",
+      "sha256": "9374bae292d1a62d4f64410eb99996706bef8d3443aac22dc19ea04b7e9ab91d",
+      "source": "Assets/Scripts/Assembly-CSharp/LogoVoice.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 2800,
+      "path": "Assets/Scripts/Assembly-CSharp/MSGInfoController.cs",
+      "sha256": "edf7ce3e6b257c2afb2e50ebe7c452d31ea836c45616c7ea44b51eda062cb3fc",
+      "source": "Assets/Scripts/Assembly-CSharp/MSGInfoController.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 131,
+      "path": "Assets/Scripts/Assembly-CSharp/MapPlayerData.cs",
+      "sha256": "7d3ab7c1242130065e63297b19e23272f7d2e7219530279c0a45fad65dd6b67d",
+      "source": "Assets/Scripts/Assembly-CSharp/MapPlayerData.cs"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "path": "Assets/Scripts/Assembly-CSharp/MapPlayerData.cs.meta",
+      "sha256": "be728a1e83d979ff9c4ecd7d2e50ccf98e9a99e159e82c55986fbbfff01cc418",
+      "source": "Assets/Scripts/Assembly-CSharp/MapPlayerData.cs.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 474,
+      "path": "Assets/Scripts/Assembly-CSharp/MassageActionInfo.cs",
+      "sha256": "e4ff4a251e7103cdc6383a5b6c729f5e7ad0dbe49b860f2b6fde02714e11d6fa",
+      "source": "Assets/Scripts/Assembly-CSharp/MassageActionInfo.cs"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "path": "Assets/Scripts/Assembly-CSharp/MassageActionInfo.cs.meta",
+      "sha256": "9c8ec40964d50c04b78e9b52c8da869bc5e6ab70feedb3a3a363784ca548f565",
+      "source": "Assets/Scripts/Assembly-CSharp/MassageActionInfo.cs.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 4209,
+      "path": "Assets/Scripts/Assembly-CSharp/MassageLevelEffects.cs",
+      "sha256": "d43547b0acd9f9cbf5002bfa6eaf2dd3c3d6bb8e98bd90848ad90bb18f56ce8a",
+      "source": "Assets/Scripts/Assembly-CSharp/MassageLevelEffects.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 130,
+      "path": "Assets/Scripts/Assembly-CSharp/MassagePartProgress.cs",
+      "sha256": "b5948139a0ffc130aab4d8dd4fd2ff5bc967aeebd62c65f7ee4ef7f5e4ff4e30",
+      "source": "Assets/Scripts/Assembly-CSharp/MassagePartProgress.cs"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "path": "Assets/Scripts/Assembly-CSharp/MassagePartProgress.cs.meta",
+      "sha256": "6eccf1cfa0779ee43c9cdbe89572d5d66976ff7e6178b36f4810ce020e76848a",
+      "source": "Assets/Scripts/Assembly-CSharp/MassagePartProgress.cs.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 2706,
+      "path": "Assets/Scripts/Assembly-CSharp/MassageProgress.cs",
+      "sha256": "5e33ec8878e6716ec3ae5c92fb3966592e9c4ab00656715e0c58d8fe81918687",
+      "source": "Assets/Scripts/Assembly-CSharp/MassageProgress.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 5383,
+      "path": "Assets/Scripts/Assembly-CSharp/MassageState.cs",
+      "sha256": "5d0b47459eeda057016ece9ec0c8ffa30be1ddc482b959d7b0f401c7db79b30a",
+      "source": "Assets/Scripts/Assembly-CSharp/MassageState.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 1195,
+      "path": "Assets/Scripts/Assembly-CSharp/MassageStateManager.cs",
+      "sha256": "c98015ee265209f0b6ea8e02c38b5af6b3064c0f3f4db1e517a383bc55dd6fac",
+      "source": "Assets/Scripts/Assembly-CSharp/MassageStateManager.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 6234,
+      "path": "Assets/Scripts/Assembly-CSharp/MeasureManager.cs",
+      "sha256": "b23f210f615e772b3685a836a9ff401bd05616531e024f44235e1b29d8e7089a",
+      "source": "Assets/Scripts/Assembly-CSharp/MeasureManager.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 1971,
+      "path": "Assets/Scripts/Assembly-CSharp/MenuButton.cs",
+      "sha256": "e519e3836080a5791033be33155c58988c60a80139291192388c93b4edbb4b32",
+      "source": "Assets/Scripts/Assembly-CSharp/MenuButton.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 7049,
+      "path": "Assets/Scripts/Assembly-CSharp/OpeningManager.cs",
+      "sha256": "f8cb13376176a511ceed393e35d054fece5345ae27afd75738e97a1d04421684",
+      "source": "Assets/Scripts/Assembly-CSharp/OpeningManager.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 1507,
+      "path": "Assets/Scripts/Assembly-CSharp/PCPowerToggle.cs",
+      "sha256": "b8b96dfb281a35cb6ce0cfc724dbc9d8f247adfa237391f27f8b52560591f3d3",
+      "source": "Assets/Scripts/Assembly-CSharp/PCPowerToggle.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 103,
+      "path": "Assets/Scripts/Assembly-CSharp/PartNeglect.cs",
+      "sha256": "297aeaec144bb249f98b82f44839bb334752c6214b005e57258192afd8b31e18",
+      "source": "Assets/Scripts/Assembly-CSharp/PartNeglect.cs"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "path": "Assets/Scripts/Assembly-CSharp/PartNeglect.cs.meta",
+      "sha256": "25336231db19dc4501db2859668b9c457d57b554b1ebaa9ac8d8f7a9e15344bb",
+      "source": "Assets/Scripts/Assembly-CSharp/PartNeglect.cs.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 9116,
+      "path": "Assets/Scripts/Assembly-CSharp/PlayerData.cs",
+      "sha256": "2a426485af2f65de08e08a7666dc484d574d354938d8422a8b057fa6c8f12f88",
+      "source": "Assets/Scripts/Assembly-CSharp/PlayerData.cs"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "path": "Assets/Scripts/Assembly-CSharp/PlayerData.cs.meta",
+      "sha256": "f83175b16472a7ac0d419c309a8ba8fdabfd27390117d89bbb5406b13aaca3e7",
+      "source": "Assets/Scripts/Assembly-CSharp/PlayerData.cs.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 4824,
+      "path": "Assets/Scripts/Assembly-CSharp/PlayerManager.cs",
+      "sha256": "f8f33bb1d4950d34a8fdcf41d48600d5c06be7687656a3e7d6ae1ef35f6103b1",
+      "source": "Assets/Scripts/Assembly-CSharp/PlayerManager.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 1013,
+      "path": "Assets/Scripts/Assembly-CSharp/PointerOver.cs",
+      "sha256": "a0520ce64624155a3206b7059e25687ad542017e39f33e850bee175c9a034292",
+      "source": "Assets/Scripts/Assembly-CSharp/PointerOver.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 1064,
+      "path": "Assets/Scripts/Assembly-CSharp/PointerOver2.cs",
+      "sha256": "cd28583f94d36b42b620daa3242ce4be03356ba8745c810d0c41a62da32df24b",
+      "source": "Assets/Scripts/Assembly-CSharp/PointerOver2.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 1647,
+      "path": "Assets/Scripts/Assembly-CSharp/PointerOver3.cs",
+      "sha256": "edaa653733680b7bb328a1b373bc1aee240eabe2226d1a30a2c7464b666100b5",
+      "source": "Assets/Scripts/Assembly-CSharp/PointerOver3.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 1190,
+      "path": "Assets/Scripts/Assembly-CSharp/PointerOver4.cs",
+      "sha256": "c4dfc83f047d973778e9f73f7a64cfada195b073158591a2b9b7c45e4e2870fe",
+      "source": "Assets/Scripts/Assembly-CSharp/PointerOver4.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 2189,
+      "path": "Assets/Scripts/Assembly-CSharp/ProfileManager.cs",
+      "sha256": "a430fc21b074ba647c6c6d1820cbf9d05f29e5f6b56b941678766bddf8e307c0",
+      "source": "Assets/Scripts/Assembly-CSharp/ProfileManager.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 5010,
+      "path": "Assets/Scripts/Assembly-CSharp/PussyCutNarration.cs",
+      "sha256": "cfc7b8aed408db9af17f5ed2abed22b87fc2de464eee843deb66f7847507bab8",
+      "source": "Assets/Scripts/Assembly-CSharp/PussyCutNarration.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 1857,
+      "path": "Assets/Scripts/Assembly-CSharp/RoundedSprite.cs",
+      "sha256": "13c9f271a230daead2fb6343b8436863cb4ba3beca1363f51e097a3857d6fc20",
+      "source": "Assets/Scripts/Assembly-CSharp/RoundedSprite.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 5174,
+      "path": "Assets/Scripts/Assembly-CSharp/SMBarController.cs",
+      "sha256": "26a839607b2a3457080d103745a8913cd1adebc6fbdeae280f3d8f83f04dbdc9",
+      "source": "Assets/Scripts/Assembly-CSharp/SMBarController.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 1865,
+      "path": "Assets/Scripts/Assembly-CSharp/SMChoiceIcon.cs",
+      "sha256": "413541b460c2a3e46098cbb84d17395d2dab5ca7ed8b654e8bbdfd0dcc01ff36",
+      "source": "Assets/Scripts/Assembly-CSharp/SMChoiceIcon.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 2090,
+      "path": "Assets/Scripts/Assembly-CSharp/SMPointsBox.cs",
+      "sha256": "a09d2dd96acce95737098b4b8a04d802628511b22ac598a2f903ddd92498e9c9",
+      "source": "Assets/Scripts/Assembly-CSharp/SMPointsBox.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 1390,
+      "path": "Assets/Scripts/Assembly-CSharp/SensitivesManager.cs",
+      "sha256": "993f7fa339e80c0e5cfa5f4d1edd468be8d82b4c2fe112db06532fd60cfb5f3d",
+      "source": "Assets/Scripts/Assembly-CSharp/SensitivesManager.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 517,
+      "path": "Assets/Scripts/Assembly-CSharp/SetActive.cs",
+      "sha256": "49490299ae3854e1d798205d64e3004b2b7bfd070fa750ae5c287e395c909c13",
+      "source": "Assets/Scripts/Assembly-CSharp/SetActive.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 187,
+      "path": "Assets/Scripts/Assembly-CSharp/SleepCutAction.cs",
+      "sha256": "aff1ced7bc3270f2d633d51e1fdfe9477c8e0d8defc06656634be79fefe4c2e3",
+      "source": "Assets/Scripts/Assembly-CSharp/SleepCutAction.cs"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "path": "Assets/Scripts/Assembly-CSharp/SleepCutAction.cs.meta",
+      "sha256": "3045bc12ead588afcafe845353e089d0ff6346af03a626ba723949bf18783da5",
+      "source": "Assets/Scripts/Assembly-CSharp/SleepCutAction.cs.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 81,
+      "path": "Assets/Scripts/Assembly-CSharp/SleepCutActionMode.cs",
+      "sha256": "2babdcc17bd3dd99e589ab5dd3f521f550fb2d004fcc3714b656fc63a59b0c6d",
+      "source": "Assets/Scripts/Assembly-CSharp/SleepCutActionMode.cs"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "path": "Assets/Scripts/Assembly-CSharp/SleepCutActionMode.cs.meta",
+      "sha256": "64627e8c7acd9b850ecd029f2ae972863d472452277e98f46361e1b30d500fac",
+      "source": "Assets/Scripts/Assembly-CSharp/SleepCutActionMode.cs.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 2261,
+      "path": "Assets/Scripts/Assembly-CSharp/SleepCutActionTable.cs",
+      "sha256": "84ad0b5de338c2cb5ea400cad590504269a6c7fcd7d053099ad28d62f5ed0c39",
+      "source": "Assets/Scripts/Assembly-CSharp/SleepCutActionTable.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 2244,
+      "path": "Assets/Scripts/Assembly-CSharp/SpineClipRaycastFilter.cs",
+      "sha256": "ad99a61af440943f84cc1a547679c7919c7959465b2b8dc1b0d2799aa0e435f7",
+      "source": "Assets/Scripts/Assembly-CSharp/SpineClipRaycastFilter.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 2292,
+      "path": "Assets/Scripts/Assembly-CSharp/StartManager.cs",
+      "sha256": "6f665ae715b4f34b4dca3513cb1236647d65dfe48a29884993846e60d16682bb",
+      "source": "Assets/Scripts/Assembly-CSharp/StartManager.cs"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "path": "Assets/Scripts/Assembly-CSharp/StatusPageBuilder.cs.meta",
+      "sha256": "75ccf8b3de598ffd05c7386b81d62df3672fc0a77f1ea1bb90d5a95ebe11e9d9",
+      "source": "Assets/Scripts/Assembly-CSharp/StatusPageBuilder.cs.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 383,
+      "path": "Assets/Scripts/Assembly-CSharp/StatusPageOptions.cs",
+      "sha256": "efdc3764703071b4ff00a84643a39e9f75cf53cda6186ebae8b3e7df032415e5",
+      "source": "Assets/Scripts/Assembly-CSharp/StatusPageOptions.cs"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "path": "Assets/Scripts/Assembly-CSharp/StatusPageOptions.cs.meta",
+      "sha256": "2f7d998c82306ade5a51673fb1cbe8786fcd0e3912e8dd36ff4d2adf026b838b",
+      "source": "Assets/Scripts/Assembly-CSharp/StatusPageOptions.cs.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 240,
+      "path": "Assets/Scripts/Assembly-CSharp/StatusRow.cs",
+      "sha256": "7b302ed2b91f73bffca08de30fcfe56fbfdef0bf99d9192e6ec25eb219543843",
+      "source": "Assets/Scripts/Assembly-CSharp/StatusRow.cs"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "path": "Assets/Scripts/Assembly-CSharp/StatusRow.cs.meta",
+      "sha256": "2d6856774271d9ff1a5912736633094e27c52f31ce98ef19dbbd95a9c57fcdf8",
+      "source": "Assets/Scripts/Assembly-CSharp/StatusRow.cs.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 137,
+      "path": "Assets/Scripts/Assembly-CSharp/StatusRowStyle.cs",
+      "sha256": "931ad8d3dbcddf93327871a7dfca143d0f815fcb12fa651c87c4bb4abf12c425",
+      "source": "Assets/Scripts/Assembly-CSharp/StatusRowStyle.cs"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "path": "Assets/Scripts/Assembly-CSharp/StatusRowStyle.cs.meta",
+      "sha256": "e063414d35fc1e4e199919af2233611f38ab3864e4ef2443cd235463bec39d85",
+      "source": "Assets/Scripts/Assembly-CSharp/StatusRowStyle.cs.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 2355,
+      "path": "Assets/Scripts/Assembly-CSharp/StatusText.cs",
+      "sha256": "fc9535351025bf350ae154326c0cb8b663af334e6bc1c570ffca49023a2d6f26",
+      "source": "Assets/Scripts/Assembly-CSharp/StatusText.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 7175,
+      "path": "Assets/Scripts/Assembly-CSharp/TargetGroupFader.cs",
+      "sha256": "2c606b9e07cc4629fa19c60c1639f7a1173a8f87e6d554f23e3e5b1f04553ee7",
+      "source": "Assets/Scripts/Assembly-CSharp/TargetGroupFader.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 5892,
+      "path": "Assets/Scripts/Assembly-CSharp/TimeGaugeUI.cs",
+      "sha256": "d1599653f78a5547fc00fe46d107f0dfb0c15a33164fd057ba0178b46e933127",
+      "source": "Assets/Scripts/Assembly-CSharp/TimeGaugeUI.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 2226,
+      "path": "Assets/Scripts/Assembly-CSharp/TutorialPopup.cs",
+      "sha256": "08641947a7e5d83e920a281c974334438afecfe86c724623712161e7a7af01be",
+      "source": "Assets/Scripts/Assembly-CSharp/TutorialPopup.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 1232,
+      "path": "Assets/Scripts/Assembly-CSharp/UISlideController.cs",
+      "sha256": "051d98d458d03f884b9145bd7869016eae9d92c93fab5bbd0d26805e6951c2f0",
+      "source": "Assets/Scripts/Assembly-CSharp/UISlideController.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 2401,
+      "path": "Assets/Scripts/Assembly-CSharp/UIText.cs",
+      "sha256": "3a5e1ea74dd32c28fee6a3ef1bb99b5b0add6ab89466f4945ce79e8cceacb664",
+      "source": "Assets/Scripts/Assembly-CSharp/UIText.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 3490,
+      "path": "Assets/Scripts/Assembly-CSharp/VibrationAnimation.cs",
+      "sha256": "fb117dee903aa658a361f08ee860bbcb534d88bff2fac9da1e657ce39dfb7fe8",
+      "source": "Assets/Scripts/Assembly-CSharp/VibrationAnimation.cs"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "path": "Assets/Scripts/Assembly-CSharp/Cpp2ILInjected/Cpp2ILHelpers.cs.meta",
+      "sha256": "35e63abc62a34900708065db07c1527fb1c878c9d0013ec19b2aa0bd82860327",
+      "source": "Assets/Scripts/Assembly-CSharp/Cpp2ILInjected/Cpp2ILHelpers.cs.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 5349,
+      "path": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/ComicCutPopup.cs",
+      "sha256": "b72dc3f7e908fc96e112e67cf858e4bee50cfdddc0c47fb5fe103ae8795adfa5",
+      "source": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/ComicCutPopup.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 1754,
+      "path": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/FitOneLine.cs",
+      "sha256": "0de44801772240973397b72ccd9eae5c7af55620cac25d85c399660ac5deac3b",
+      "source": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/FitOneLine.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 3077,
+      "path": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/HintBubble.cs",
+      "sha256": "37a529ff66b817d52418af136ea84e98cbed317cd38bd2549d35606ef206ef3f",
+      "source": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/HintBubble.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 378,
+      "path": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerFlow.cs",
+      "sha256": "322decb6ca9640438b4a3bc4df71f5af27a232506b61d54b49188222c211f39f",
+      "source": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerFlow.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 2617,
+      "path": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerHotspot.cs",
+      "sha256": "829ec24217a1ef1789c2c3c243b98fb8fac1fa5947680b66aa6f2f2787626d62",
+      "source": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerHotspot.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 107,
+      "path": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerHotspotKind.cs",
+      "sha256": "84a1524bb4dd2fa9487286b807b45f1906c65d7b8616196ec93492ff448781fe",
+      "source": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerHotspotKind.cs"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "path": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerHotspotKind.cs.meta",
+      "sha256": "8f1972e654da3281168d6067942bcc254d58390af2fa33a4b3c00664236ded00",
+      "source": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerHotspotKind.cs.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 948,
+      "path": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerOutOfOrderSign.cs",
+      "sha256": "8e0e6913b0ab13dde79c784ffe79774e8457f700a678b784a17c1b0f161b1183",
+      "source": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerOutOfOrderSign.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 115,
+      "path": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerResult.cs",
+      "sha256": "438a8fc3afff330524013d37b09e84d9a2e055a093699b0d093fc0af9d4314d5",
+      "source": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerResult.cs"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "path": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerResult.cs.meta",
+      "sha256": "e28a8824269c4898021ca4d0c755e5cdfe54445c8fa9f651846b2aef5500f228",
+      "source": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerResult.cs.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 113,
+      "path": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerReturn.cs",
+      "sha256": "f0cdb33a0722de5f21a95329906cd97b744fe7aa1dbb8159a4291f466bdcb447",
+      "source": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerReturn.cs"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "path": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerReturn.cs.meta",
+      "sha256": "71edcf7a2452abfe2043dc9a81c524c670a0e749b8c5b641245b499e328db437",
+      "source": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerReturn.cs.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 2970,
+      "path": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerSkill.cs",
+      "sha256": "818d3eee2415de5f1ad56417bf60bba47130c5423cc61661ea53c087738966a5",
+      "source": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerSkill.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 887,
+      "path": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerText.cs",
+      "sha256": "2553882e24b12679daa1a962036a9956bfc78e7e77ed9c5e11c79f2cc3b85f28",
+      "source": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerText.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 2212,
+      "path": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerTexts.cs",
+      "sha256": "39abc5b5b837dc9691db158f65477d868273e72f72324a35817cc545ad04e82f",
+      "source": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerTexts.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 1301,
+      "path": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerUiFx.cs",
+      "sha256": "8198622cd1b47e262b001f497bab264b51deb6e891278df87f6ee1b26dfcbb3d",
+      "source": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerUiFx.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 6146,
+      "path": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/MazePath.cs",
+      "sha256": "a4f4400c12eca6019800154f89cab836e5cf7a0497d9d4f3058ff59fa3a08e0c",
+      "source": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/MazePath.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 1233,
+      "path": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/PointerInput.cs",
+      "sha256": "bac5ab7302901afe5d1e9ed90230631687d41289e0c1c44d4931ae000601838e",
+      "source": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/PointerInput.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 142,
+      "path": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/RoomPhase.cs",
+      "sha256": "a775f26d3fa236b68b8431db3010b5b68e2179f854a2a1c8adc3adb140b73074",
+      "source": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/RoomPhase.cs"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "path": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/RoomPhase.cs.meta",
+      "sha256": "6b37e41d27003cca31cac37fc0549d1355f52c07abee3fd4fc7fed625d0b06a0",
+      "source": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/RoomPhase.cs.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 1408,
+      "path": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/ScrewView.cs",
+      "sha256": "e6e6488822301d13819e38c489790278ca5aa41774b86bb59dc976ac56175709",
+      "source": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/ScrewView.cs"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "path": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/SkillPathSet.cs.meta",
+      "sha256": "7dff2563ec71f79f084b9f58c77915376aae67eade24e561b37bd92d528cfbf1",
+      "source": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/SkillPathSet.cs.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 5242,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/DanaWorkVibrate.cs",
+      "sha256": "8cee2e11c5af975d522bb8c93237a0999aa5c90ec3b37c89d01b2655defac283",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/DanaWorkVibrate.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 106,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/EndReason.cs",
+      "sha256": "c6b4dc837c4b20eb923581f0cbd3b91d005463f01434ac2f85370bc639d3a628",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/EndReason.cs"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/EndReason.cs.meta",
+      "sha256": "43331162cad9f8eb1c98bd6bdf5151a5da38b5481f9b0114bbf325b196bc064f",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/EndReason.cs.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 152,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/ExpressionRotationMode.cs",
+      "sha256": "9620f018f8f6abe0ca75a90631406b62d50ea40745bae0b15d9e40608ed56d3e",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/ExpressionRotationMode.cs"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/ExpressionRotationMode.cs.meta",
+      "sha256": "e08914dd845b2f02a8241ee088c15d4152946860c36aef0f12ea48f686ae59ff",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/ExpressionRotationMode.cs.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 123,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/GuestSpawnInfo.cs",
+      "sha256": "f5f61bb6fde44d32509a631635c7249f82bd951e3ae68a475b64720d41712615",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/GuestSpawnInfo.cs"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/GuestSpawnInfo.cs.meta",
+      "sha256": "3807fda47bb91c03c459bf25fd020f4f5cc045fbde38575db7a75d1cd7f21238",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/GuestSpawnInfo.cs.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 4143,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/GuestStep3FaceOverlay.cs",
+      "sha256": "29128e81034262dfd9f7ee80870f4e0267896ae925f60f228354de28322c1690",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/GuestStep3FaceOverlay.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 3514,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/LangManager.cs",
+      "sha256": "c930175d9736677f35ac3765bdac923acb6c7c7d13aef3df0075b0a10ec189d6",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/LangManager.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 3910,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/MenuRegistry.cs",
+      "sha256": "87e309033115f27b955377a218d91a6e34229c4480e728529bad20f3a48fe917",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/MenuRegistry.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 3927,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/OngoingCommandRunner.cs",
+      "sha256": "9ae07752226adf10be6b2c5c8d7a43785a19c537d478835608268685e590440b",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/OngoingCommandRunner.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 1144,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/OutfitCoverRules.cs",
+      "sha256": "3d79029cbbf1734fdec0ea4cde21b139f25fdd53f20dc6823c1896664ed1c0f4",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/OutfitCoverRules.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 2277,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/OutfitTransitionRules.cs",
+      "sha256": "a4647232b2b6779e1e2663007a60f6703d18d53e1b6bdac83051e7c1f959ecbe",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/OutfitTransitionRules.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 1939,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/OutfitTurnEffects.cs",
+      "sha256": "60b50a90f6a808a0232c31e167b316fc57497d1279a18fb25f8b2c92ef0051bf",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/OutfitTurnEffects.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 1967,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/ReceptionDebugInitializer.cs",
+      "sha256": "e2810eb13c10489997eced20720c2c5183d0f68b59942eadde31c48a76500502",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/ReceptionDebugInitializer.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 5224,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/ReceptionInitializer.cs",
+      "sha256": "624635468d6535fadd4b413d6b05eb38b6de8df3e028ed52a5c5d507e7945f7a",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/ReceptionInitializer.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 5426,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/SuspicionCalc.cs",
+      "sha256": "fe9a2990808935bcdc44cd2e6d76042e35546eafbac703fcb5e8e2e7a7aab01a",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/SuspicionCalc.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 4651,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/TurnManager.cs",
+      "sha256": "316427279d71db29c4d50dad61d6efde4660241c0a549ef7ed3ace48a850c1f7",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/TurnManager.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 94,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/ArousalLevel.cs",
+      "sha256": "e1ca61e3d26cdf4224c8404e6ba419d4e82b128c204eb6da91b6df720aea5e47",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Data/ArousalLevel.cs"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/ArousalLevel.cs.meta",
+      "sha256": "149a539868bc2be0761fcf289ee6311e187a80b84c40ba7ce1a8024616fe53bb",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Data/ArousalLevel.cs.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 364,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/B2Context.cs",
+      "sha256": "e9c57e55cefb879f010ac8d329255928360981eb5fa0cb2f73cc81691bb47ca6",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Data/B2Context.cs"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/B2Context.cs.meta",
+      "sha256": "9022cc1e4dea7df7bb83c8a03029f142d4678454c1838d1f481cd3d2814cb216",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Data/B2Context.cs.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 311,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/BodyArmGroup.cs",
+      "sha256": "7afb25198af17a03dfdb914d6762befc6a00f47947fda61611afdc132f7598cb",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Data/BodyArmGroup.cs"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/BodyArmGroup.cs.meta",
+      "sha256": "5824c41a683a1645f2ab6a8b0d83a2e1dbf900e8913735c6cc5dbea72bd9be42",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Data/BodyArmGroup.cs.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 115,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/CommandCategory.cs",
+      "sha256": "a5cb6dc53c871de674929568ec046c65d9f1f5ecfcd50823bc022708728f02e3",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Data/CommandCategory.cs"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/CommandCategory.cs.meta",
+      "sha256": "a3525f63d28cd49dc8d4a271f0a2bd6abd84e0d164e9f4833c7db536fd16ef8d",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Data/CommandCategory.cs.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 123,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/DanaPose.cs",
+      "sha256": "6e753ee81669cf5a177a7c338d2d0dacf52d20439f6ac426caf3a69b42f4497e",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Data/DanaPose.cs"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/DanaPose.cs.meta",
+      "sha256": "a7140432054dec1cb3fc22c8336fe47889aa911c39274288dd3da0638e15710e",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Data/DanaPose.cs.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 543,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/DanaPoseState.cs",
+      "sha256": "c4c5e7c8360ba87809ea52876245c94d3de5da13d209820c5d6793defb1ca962",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Data/DanaPoseState.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 463,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/ExpressionCategory.cs",
+      "sha256": "8895fafd5527f370672e6f956de8914ebf3e63297ee9e80ebc0a338b1d61910e",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Data/ExpressionCategory.cs"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/ExpressionCategory.cs.meta",
+      "sha256": "9a8c085580fd89ce455c8d8e98ae4bbdb85c17e44e4fc329f5585a9c785e574e",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Data/ExpressionCategory.cs.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 617,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/ExpressionTokens.cs",
+      "sha256": "4c0d51fc9a38b9dee3f9e721dcd8ff9139853e4fc34d6fc2609c63338eb01944",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Data/ExpressionTokens.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 122,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/GuestActionState.cs",
+      "sha256": "1775b377f4f2b4d8181b1210fd62a001da1dcfea076b79bc243ee4073d7a6448",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Data/GuestActionState.cs"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/GuestActionState.cs.meta",
+      "sha256": "15351d8f71b714987ed06409732d3be3d2c28c8e7921559cdbf5aae8b2401751",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Data/GuestActionState.cs.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 136,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/GuestFace1State.cs",
+      "sha256": "68efcf34d103d6fd6a41d8c037fc219ba0393114c679acb66da338e6bd08bdac",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Data/GuestFace1State.cs"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/GuestFace1State.cs.meta",
+      "sha256": "b14b47c7a1e5cbcef89769a73640a355da5c4e876cbfa5ff286c04ee031316a9",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Data/GuestFace1State.cs.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 943,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/GuestGameState.cs",
+      "sha256": "5acf61e89fc3bb748a26dc4f78078d64ce8f9c9c8d4847b77f5762c497d2b0d0",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Data/GuestGameState.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 89,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/GuestGender.cs",
+      "sha256": "ed093c6184638237004975e0a7ec6554188025616956a3d76cc478db71882344",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Data/GuestGender.cs"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/GuestGender.cs.meta",
+      "sha256": "3cfa07fbf23a001fa309ffab6cc6e7b950fa1175032199777a5d2244fdaa0f60",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Data/GuestGender.cs.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 144,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/GuestRoute1Status.cs",
+      "sha256": "af3171fa022e06194b0e09db56d4ff44a201cff0330f0d872c818ead2c541e63",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Data/GuestRoute1Status.cs"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/GuestRoute1Status.cs.meta",
+      "sha256": "a81f60c4053087308397fed863e18d2171da3b24b40e664a9fc4425fc51f4644",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Data/GuestRoute1Status.cs.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 210,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/GuestServiceContext.cs",
+      "sha256": "20beab5be5579cfbf0bed0706f848549182730ad39dd05275c39997694e22441",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Data/GuestServiceContext.cs"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/GuestServiceContext.cs.meta",
+      "sha256": "d67dbf7b8613824d5a78f8578fc46ed48f1fbef0d3cdb958347e4aee0e1cd648",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Data/GuestServiceContext.cs.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 448,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/GuestSlotState.cs",
+      "sha256": "8147bab14260a3d4e0636006b578b811714edd8713c98ff1378eae2e0062ccfb",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Data/GuestSlotState.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 108,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/GuestStep.cs",
+      "sha256": "f030a44ce4891282452325c16d9dbfddde78f64b7a03aca30421ce9e9a7fdbc0",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Data/GuestStep.cs"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/GuestStep.cs.meta",
+      "sha256": "6b12391cb7dcd8adf15b5e8664a25cb38cba91584d141a69c8e9c9af91396074",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Data/GuestStep.cs.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 152,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/LangCode.cs",
+      "sha256": "65a7cb5393158522a0dab2a871b64fdbd11a6429ad5328d070d96653c0ee1d39",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Data/LangCode.cs"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/LangCode.cs.meta",
+      "sha256": "29814030e2645ab28521187118f793e41864434a04ac861e229a87cd0d461747",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Data/LangCode.cs.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 1321,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/LanguageData.cs",
+      "sha256": "50f8fae602d30045c82fb54a755afdf3393b69d3e91c5ba795b9a37fd32bde8c",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Data/LanguageData.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 151,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/MasturbationType.cs",
+      "sha256": "c93acaf908540d65683bd3701ac724e9f32417d5c5628f34f3cdaa89827ff9de",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Data/MasturbationType.cs"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/MasturbationType.cs.meta",
+      "sha256": "cd27b234308f5a49e764ddf7fdeeddd66dfa945f67029a5a9be8893416d2bf83",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Data/MasturbationType.cs.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 287,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/MenuEntry.cs",
+      "sha256": "88a14704015494dbb18fff210ac47443c274a4a6cf476912a6f7b36482497d05",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Data/MenuEntry.cs"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/MenuEntry.cs.meta",
+      "sha256": "b7b342d6ca4ceb6b3e2bc03e5c6c493eed41e07f765b3d9ca2d58331c917c532",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Data/MenuEntry.cs.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 99,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/ObedienceCategory.cs",
+      "sha256": "6f3569f68793467189ab7ef77130c4ae2269015ec04bef2e7df32cb95d23ddeb",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Data/ObedienceCategory.cs"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/ObedienceCategory.cs.meta",
+      "sha256": "4293d88ef4a0026ee786241035b62af7d42184ec5585d2d84ad2d98d44dd2135",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Data/ObedienceCategory.cs.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 139,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/ObedienceTier.cs",
+      "sha256": "aff70896c625be68f42bc19bd171a700d9b54e1457fe0099868f756b71b49766",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Data/ObedienceTier.cs"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/ObedienceTier.cs.meta",
+      "sha256": "a016b483fbff506eba5be1d9636d85153a184f4a9ef96188b84f6309381eb605",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Data/ObedienceTier.cs.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 122,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/OrgasmStage.cs",
+      "sha256": "2924083c01b2e5c22eb2cb9585aa6cba1cc4a83703f3ecaf2227f5c519fb6c0a",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Data/OrgasmStage.cs"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/OrgasmStage.cs.meta",
+      "sha256": "ef02416a5dc58ae848f6a1b878600e1bff71216ac354eca8ba1efbc4f4b13ae2",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Data/OrgasmStage.cs.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 1667,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/OutfitHelper.cs",
+      "sha256": "b31ffa05c1c214b25adf452e3f31bd96ee664b052af126f6ad3c0e98922a0816",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Data/OutfitHelper.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 166,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/OutfitState.cs",
+      "sha256": "523d5985e6b5ee9059b3eb0215aa4e119eae4660e6bd1c43b655c3928091667d",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Data/OutfitState.cs"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/OutfitState.cs.meta",
+      "sha256": "bf53f6545595bbbe80ffdb4d159b1423943589ddd0d6fa2971cd14520db6b4ae",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Data/OutfitState.cs.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 379,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/PoseGroup.cs",
+      "sha256": "3a01a3e958e0507981add6dd07a15e5da698fe67145f1927561e720ce962f59c",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Data/PoseGroup.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 104,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/Reaction.cs",
+      "sha256": "bc2f681a4c1bda015df1d309aabd169e80fe2e3f921908b18e09245c06128fc8",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Data/Reaction.cs"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/Reaction.cs.meta",
+      "sha256": "05bcf097cd94b52c27f9d235ccd27a191ae64d1b16a39438f58f79934fdeb816",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Data/Reaction.cs.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 555,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/ReactionThreshold.cs",
+      "sha256": "d46f256e8b62cdaa3467bab4cc180d7bb6f4b7de1cdc6b7dd3d479abc8df87ff",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Data/ReactionThreshold.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 103,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/Route1Outcome.cs",
+      "sha256": "44db7e12f1041b493606df7078ef54f4deb7cb9093d6e63b9bb142a2276c5d65",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Data/Route1Outcome.cs"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/Route1Outcome.cs.meta",
+      "sha256": "b0b0242d55334d2716341c3e81b560ee4380a098ba7848d619b3f5abbbd6001e",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Data/Route1Outcome.cs.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 94,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/SexTempo.cs",
+      "sha256": "38283731809c4814083a317aa7bf20757a4f14ea5242296cac8cb55219a6f8bf",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Data/SexTempo.cs"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/SexTempo.cs.meta",
+      "sha256": "87d7003b116c77b1734595e39739bfd9f9c2440955222bf8aa55224ea60cf1f1",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Data/SexTempo.cs.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 97,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/SubmissionLevel.cs",
+      "sha256": "b47330dd8c759a91d4271e66ce3ca8f46da99f9722222c83f2f5f20ecf446454",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Data/SubmissionLevel.cs"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/SubmissionLevel.cs.meta",
+      "sha256": "4edcc1e4f2f32adfb177ebf2d31ed5718f15447bc47a587f7ddb1e5d8b277f2f",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Data/SubmissionLevel.cs.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 97,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/TimeOption.cs",
+      "sha256": "82032d03ca636d85be6f5f22920f6711077a91efa5b54a4cc6a44f01536433a0",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Data/TimeOption.cs"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/TimeOption.cs.meta",
+      "sha256": "f369851be55430519537001cbadcb9bae6e1e74914b6493c753bbc3569a43373",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Data/TimeOption.cs.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 148,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/TouchCategory.cs",
+      "sha256": "0ee40dceb3a92dbf5b9172b279d1a33c5c25bae7c41b2fbb245e61e1b25faad3",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Data/TouchCategory.cs"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/TouchCategory.cs.meta",
+      "sha256": "595052e6ac1efb685c02dd5443ad7d4b539fad26799d230f07d6a2844243f950",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Data/TouchCategory.cs.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 452,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/TouchEffect.cs",
+      "sha256": "67eaf7e4210f3ec0e2a3f2ac0b37edd825b40dc04242ebe86929b9cd1f585312",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Data/TouchEffect.cs"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/TouchEffect.cs.meta",
+      "sha256": "8d03f38f107f99035efb8f25279e423441e45389b56be320384c8e06efc0ec41",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Data/TouchEffect.cs.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 118,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/TouchPermission.cs",
+      "sha256": "55c783484936720790a5dd889b76c403708f4fc067f6f605b499adae5accc9f8",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Data/TouchPermission.cs"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/TouchPermission.cs.meta",
+      "sha256": "7717cf1a46def6aaadc505e212e10604b8e30d57357eb7fc21525f06e7f99af7",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Data/TouchPermission.cs.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 680,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/TouchPoseInfo.cs",
+      "sha256": "f56d09ff47430d7383b18f0eeab974a3819c7d2d9383f4a3d84aa3ca35915d31",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Data/TouchPoseInfo.cs"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/TouchPoseTable.cs.meta",
+      "sha256": "8d3a5e489367eb94d63d8ee1f95d95ecb27969f0e9e431de535834883e92c974",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Data/TouchPoseTable.cs.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 1085,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Data/WeltsCalculator.cs",
+      "sha256": "7be9cab7b9b292974a048e461000a03683446412934a057873ddee482e5dffa5",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Data/WeltsCalculator.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 2351,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/UI/ChoiceButton.cs",
+      "sha256": "75187e7c1cb6806d9dce59694f809506080983b7c413c0f20d61b1f7ece5c49a",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/UI/ChoiceButton.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 220,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/UI/ChoiceItem.cs",
+      "sha256": "de157fb248c662ba3c9d61bd48a2b613104f252cd425f8bda95ecea93f7c080a",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/UI/ChoiceItem.cs"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/UI/ChoiceItem.cs.meta",
+      "sha256": "b3bb5c9584f91626e525dc905ecc51539e9e2a5952283cd6a2765bbad611d882",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/UI/ChoiceItem.cs.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 7378,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/UI/ChoiceUI.cs",
+      "sha256": "be508ef6c547aa20bedb051e27d472dfc45ff4213f0562cdedf19439a0528603",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/UI/ChoiceUI.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 5467,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/UI/CommandButton.cs",
+      "sha256": "d79636298677e0082e5e431cac88a355279181ded28f000349875b551e83ed95",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/UI/CommandButton.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 1319,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/UI/ExpFullPulse.cs",
+      "sha256": "bde8636b8fa4fe37e137df08f6f6deb2fddcc5ecbc1e6d6e1c5e45c93030daa9",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/UI/ExpFullPulse.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 3328,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/UI/GuestInfoRow.cs",
+      "sha256": "aeffcf3573f1c8050b4f65ebbd3cbc7c49dfbb1a43e3ac9d48c5a156cd4d3a4d",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/UI/GuestInfoRow.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 907,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/UI/GuestInfoTable.cs",
+      "sha256": "e0e16988d6d0a2c0c0fc8c03fa0a99619e0164b75c4e40d97cb5c1819f8725db",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/UI/GuestInfoTable.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 2293,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/UI/HoverHintIcon.cs",
+      "sha256": "8b11d9c64345cf6f112afb252134142eefbf1aed7db2143a43d3ba397414c735",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/UI/HoverHintIcon.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 1573,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/UI/LocalizedImage.cs",
+      "sha256": "a7efe838eaf594e4926db587215cbcf191d81a18b368f789a2973c15719310ef",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/UI/LocalizedImage.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 1326,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/UI/LocalizedText.cs",
+      "sha256": "d0d81075fb429a6144e4fb3e6a3db6e92d161234f6e8c4bc1886a13152407eac",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/UI/LocalizedText.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 6557,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/UI/SystemLog.cs",
+      "sha256": "128bc742ca682bd6da0cb7b72121c6afc301c1a4ef42048404647c12f60766ff",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/UI/SystemLog.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 2309,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/UI/SystemLogEntry.cs",
+      "sha256": "ed118088e163c08f98a2992c3f78eb32553abe9f28e55179b078ae05c35d6f6c",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/UI/SystemLogEntry.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 8361,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/UI/TopInfoUI.cs",
+      "sha256": "c418c3f596c8eff4c4e2a1615779bb8b30faca8e81b442a82c87102d2418fcfb",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/UI/TopInfoUI.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 2127,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/UI/TransparencyToggle.cs",
+      "sha256": "82e888891f6a81f28361f5b8fded94b9cc731d3403669fba4ad0166091d237b2",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/UI/TransparencyToggle.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 2373,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Utils/BlinkLoop.cs",
+      "sha256": "f3bf6995337ceb49654ef80f310370c655fd42cad881cea14aff8ef4b263b670",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Utils/BlinkLoop.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 5667,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Utils/DanaDebugUI.cs",
+      "sha256": "e2a9475325bfb56501d7d8b553a262750d1fe26846361c035f9a2d00ca9bedc3",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Utils/DanaDebugUI.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 3115,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Utils/GameObjectUtils.cs",
+      "sha256": "d2ca964f171a4f1e025c472d7ad3fdce61882d53a4eccbdfef1624221a6a240d",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Utils/GameObjectUtils.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 1859,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Utils/LangTester.cs",
+      "sha256": "e39ea1f4354493c1614df0c146091daa0e8bb5abf4a67f5dd25d3be0cb4ead26",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Utils/LangTester.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 2424,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Utils/MultiToggle.cs",
+      "sha256": "b16bd8ecefaca84501e54964409d166dee4da49a7ec852e0f946f3e46a085bd4",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Utils/MultiToggle.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 917,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Utils/PingPongLoop.cs",
+      "sha256": "0a6c45b3bc269a22b9294447b9c47fa54fbace0fa7b75149b21b615f936ba730",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Utils/PingPongLoop.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 3541,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Utils/PlayerDebugUI.cs",
+      "sha256": "345d2dfb4d50d5229a62da70132e31dfc17ae0d337a01fc71a382e276887b2a6",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Utils/PlayerDebugUI.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 1878,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Utils/PoseGroupParser.cs",
+      "sha256": "a4029d3d195c4254321fb308d845a468ef42c1f5dfb0659913f099bc85eeec10",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Utils/PoseGroupParser.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 3816,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Utils/ReceptionBgmManager.cs",
+      "sha256": "11322734e9964efce9e6f06a4a442bea9fd36b9a15fc1f36dcfc990d8ddfb4c0",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Utils/ReceptionBgmManager.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 12293,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Utils/ReceptionSfxManager.cs",
+      "sha256": "09bdc40307ef3fe6e05e58e70f532f4aeedb58840956196d5ea58196152584fa",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Utils/ReceptionSfxManager.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 2019,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Utils/Sequence.cs",
+      "sha256": "4a61eab71168f2a6e57fb3e46b0730aee53cd2b2d41d5e2693ed76f4c06de8b5",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Utils/Sequence.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 5203,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Utils/SequenceDemo.cs",
+      "sha256": "b1541f6c8d177d47b8f8e917fdb927c6a9a20500c629b2fa5af80b71786af43c",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Utils/SequenceDemo.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 3093,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Utils/SingleSlot.cs",
+      "sha256": "54e9b23365a51859ace0cef619716e515a79c7fe18b5a3c8c733c2f63ead1b0b",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Utils/SingleSlot.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 774,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Utils/SystemLogTester.cs",
+      "sha256": "0e2b0b0837d635e908735f2c86c291827c207b1c3647f3e79b8956b134a16f17",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Utils/SystemLogTester.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 5518,
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Utils/TurnManagerDebugUI.cs",
+      "sha256": "8ac75a5af6d1840295466ee25ddba56245719cc529d279f09b59a41d43aa2aaa",
+      "source": "Assets/Scripts/Assembly-CSharp/Reception/Utils/TurnManagerDebugUI.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 295,
+      "path": "Assets/Scripts/Assembly-CSharp/TMPro/TMP_DigitValidator.cs",
+      "sha256": "abafe55a65bd235759faf32c0f167290dca813323107271ad0c10183afe07610",
+      "source": "Assets/Scripts/Assembly-CSharp/TMPro/TMP_DigitValidator.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 6026,
+      "path": "Assets/Scripts/Assembly-CSharp/TMPro/TMP_TextEventHandler.cs",
+      "sha256": "296c94d8cc935d6c4c27fef1a3221f18acb582bd3713d2f704c936fbbd7065e5",
+      "source": "Assets/Scripts/Assembly-CSharp/TMPro/TMP_TextEventHandler.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 4311,
+      "path": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/Benchmark01.cs",
+      "sha256": "ee5af35b3e3e6e4bbbd3e8d7fc86329b7a8885d54bf1b9fed2f4a4312c54ccee",
+      "source": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/Benchmark01.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 2580,
+      "path": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/Benchmark02.cs",
+      "sha256": "0d72f8b30d6dfb882a3774489a1bb0815e5e417473e96e46f8df0baace6ea9bb",
+      "source": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/Benchmark02.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 2655,
+      "path": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/Benchmark03.cs",
+      "sha256": "0ed3238be41a31c6ef29212d80b6bb15030c19a199915f0ebfdd0244028d0aa8",
+      "source": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/Benchmark03.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 10637,
+      "path": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/CameraController.cs",
+      "sha256": "76575f9a696f7400c5a3c78e7b5b5ee540de2dacf691dcd322f63be00c4520fa",
+      "source": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/CameraController.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 2342,
+      "path": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/ObjectSpin.cs",
+      "sha256": "0648820dcff73a2d45114b09a75816dcf8c27dd2baa08d9b4f8d797c8640e3bc",
+      "source": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/ObjectSpin.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 766,
+      "path": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/ShaderPropAnimator.cs",
+      "sha256": "aba06c0a33998d99686b7a58a575d57592ff187ce1887a5bb594d8c5f9004b71",
+      "source": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/ShaderPropAnimator.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 6837,
+      "path": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/SkewTextExample.cs",
+      "sha256": "c9e6d50712b15ece9a7874026c2085b26c90f52d85de10202e8b36e3fea4f7e9",
+      "source": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/SkewTextExample.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 1187,
+      "path": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/TMP_ExampleScript_01.cs",
+      "sha256": "449601c80c18edb897ba8b5e541079398094dd5ef53a29f83b109ee56c6614b8",
+      "source": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/TMP_ExampleScript_01.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 3713,
+      "path": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/TMP_FrameRateCounter.cs",
+      "sha256": "7bd7e99e12eddf9c2f30c0184cabe4c43284c811a4b717d4ae73bb6798cc6b0b",
+      "source": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/TMP_FrameRateCounter.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 2245,
+      "path": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/TMP_TextEventCheck.cs",
+      "sha256": "b09d96251237bd853232b51706296145fb855685b08d117d13e21d2284f7c11f",
+      "source": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/TMP_TextEventCheck.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 107,
+      "path": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/TMP_TextInfoDebugTool.cs",
+      "sha256": "e58e30b05be3355cabf311a545cc3e51f7b31bc4955e9804751aab2e6687082a",
+      "source": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/TMP_TextInfoDebugTool.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 24590,
+      "path": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/TMP_TextSelector_B.cs",
+      "sha256": "abf848317fe552b5a3feae76851e0d41145aa0caedd984799512e940277dae4a",
+      "source": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/TMP_TextSelector_B.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 2443,
+      "path": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/TMPro_InstructionOverlay.cs",
+      "sha256": "76d8f1c8d17df047bec2a7a9937cf44e5ba7b1e0ce5fadc5816827affafc5f10",
+      "source": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/TMPro_InstructionOverlay.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 1567,
+      "path": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/TeleType.cs",
+      "sha256": "a2e36bb86ec66484263367417da4f0db663a444fd83ab844519f025f22ff666b",
+      "source": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/TeleType.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 2175,
+      "path": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/TextConsoleSimulator.cs",
+      "sha256": "62c432f44c85d37aabd6031757538cc9ed8ceb07b78f1d313e6ec2e7db3a5b5b",
+      "source": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/TextConsoleSimulator.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 9122,
+      "path": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/TextMeshProFloatingText.cs",
+      "sha256": "bd271a4266afd3ec49db4861402b971037931567882c8ec7c4845cc3a304e2e4",
+      "source": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/TextMeshProFloatingText.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 1402,
+      "path": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/TextMeshSpawner.cs",
+      "sha256": "f5e095007679fe8685b82e8f9c23fc2ca274acd7b2ec76fcbcc86abcb49420c3",
+      "source": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/TextMeshSpawner.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 3124,
+      "path": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/VertexColorCycler.cs",
+      "sha256": "898a6e7137c59985edca321ab1b5c85d7ef0894fcba674f245c88ea63d191529",
+      "source": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/VertexColorCycler.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 7113,
+      "path": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/VertexJitter.cs",
+      "sha256": "4e934def3bee0a2806572824cb7007efcb05f9b1082a24400e35d4de209d8506",
+      "source": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/VertexJitter.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 6846,
+      "path": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/VertexShakeA.cs",
+      "sha256": "3e9b5d4c3ccaa63663098964a33bd3640e4e67e61e4dda00dc90dc047d67f339",
+      "source": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/VertexShakeA.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 8724,
+      "path": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/VertexShakeB.cs",
+      "sha256": "6162673abf5de78d60b478dc1572b92b6108162390f4b37886afa52f66a7a613",
+      "source": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/VertexShakeB.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 8533,
+      "path": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/VertexZoom.cs",
+      "sha256": "06b01d3c103cf9190b2b7ab561194f8af09b9359398ec1336d7e6d210c1769eb",
+      "source": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/VertexZoom.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 5999,
+      "path": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/WarpTextExample.cs",
+      "sha256": "71b9808aca4e1c6ba124152a48c4eea1e10fc0ff7a66de5ef2ab26561123cbfe",
+      "source": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/WarpTextExample.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 3074,
+      "path": "Assets/Scripts/Assembly-CSharp/WRMY/Achievements.cs",
+      "sha256": "c44a27ba2283a5c6273a88e4c3c3d3b760389a0e48af7aa5ae16a5f0bc65eeb2",
+      "source": "Assets/Scripts/Assembly-CSharp/WRMY/Achievements.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 125,
+      "path": "Assets/Scripts/Assembly-CSharp/WRMY/IAchievementBackend.cs",
+      "sha256": "be8fff1c9749b0467459f6cee37b548bcbe1af6b05a662afed13b3df61254d05",
+      "source": "Assets/Scripts/Assembly-CSharp/WRMY/IAchievementBackend.cs"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "path": "Assets/Scripts/Assembly-CSharp/WRMY/IAchievementBackend.cs.meta",
+      "sha256": "ef3d71169bc08fdb9c4370c5aa58c0be378495e0b22129007490563ae7e145d9",
+      "source": "Assets/Scripts/Assembly-CSharp/WRMY/IAchievementBackend.cs.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 734,
+      "path": "Assets/Scripts/Assembly-CSharp/WRMY/Legal/LicenseButtonHover.cs",
+      "sha256": "bbdb27da7b8739227a5924fb9e35723cf6e3df0d51d31a284408981358e53576",
+      "source": "Assets/Scripts/Assembly-CSharp/WRMY/Legal/LicenseButtonHover.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 2304,
+      "path": "Assets/Scripts/Assembly-CSharp/WRMY/Legal/TitleLanguageSelector.cs",
+      "sha256": "ba357a946aef17275f708ab50e78c21c27cf8a1a81055d4c3d91626da3ab73d3",
+      "source": "Assets/Scripts/Assembly-CSharp/WRMY/Legal/TitleLanguageSelector.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 2137,
+      "path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/BlockedSpot.cs",
+      "sha256": "bc974614802279b07da1c1aa11a4d63fdd8a1afaef29f4bc8ccbf975af2cb5b5",
+      "source": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/BlockedSpot.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 631,
+      "path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/BlockedSpotLink.cs",
+      "sha256": "c2a5c3c949eadce58af6b748f8393beff6ddd84ea205648ca22e3c9d2c318db8",
+      "source": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/BlockedSpotLink.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 1278,
+      "path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/BreathingMesh.cs",
+      "sha256": "52974500787c6a9dbccbb5825ceea4eab569d7b45be228192e7180ca51696cc5",
+      "source": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/BreathingMesh.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 477,
+      "path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatEntry.cs",
+      "sha256": "a0e1957b3c7387a4d9976255322a7dc3b8a0d0b3069f4faef10d67c07f522f9f",
+      "source": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatEntry.cs"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatEntry.cs.meta",
+      "sha256": "f713de7823fd81a18b47cee0b1d046f2b392be7d755fcb7a65dbe2555b9bd635",
+      "source": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatEntry.cs.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 3432,
+      "path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatStage.cs",
+      "sha256": "3e314286fa034c3a297b6212e4be8138d0b5c55c015c8c55d5099a175e3ee59b",
+      "source": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatStage.cs"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatStageCast.cs.meta",
+      "sha256": "a06fbdfd56e338078151cb4754a535ea39681acf21d9ce7946e2d7964a9f16c3",
+      "source": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatStageCast.cs.meta"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatStageSettings.cs.meta",
+      "sha256": "1692a4d2a8599ca250aab240af15ca4c6f64cc613900cdd08c7772300f89ade7",
+      "source": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatStageSettings.cs.meta"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatState.cs.meta",
+      "sha256": "55bdda775dcf602ff50d94be7811378f09b24a9aaca1f4d82d80fd21e03da662",
+      "source": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatState.cs.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 783,
+      "path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChoiceRowHover.cs",
+      "sha256": "ff90b1e359f64f30e9a8ae773c87fbe42fda1c1d333ee718d97ff1597ad78ddb",
+      "source": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChoiceRowHover.cs"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChoiceRowHover.cs.meta",
+      "sha256": "7a61c83eae278bb6ec0449d3d70e0fbc56433a5350a6f0739d78d65ac670c58a",
+      "source": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChoiceRowHover.cs.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 2928,
+      "path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/DialogueSideLayout.cs",
+      "sha256": "1b1c0fc2fa2c954647377556dfa49ee8e2082edfe3228f53c715780ff9256c63",
+      "source": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/DialogueSideLayout.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 7543,
+      "path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/LobbyPhaseDisplay.cs",
+      "sha256": "575c2b0b3db23a51d4f1ddddbb3d3954494470f2ccbf5ea43d1437c98044dce5",
+      "source": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/LobbyPhaseDisplay.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 2839,
+      "path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/LockedHint.cs",
+      "sha256": "1e187ef99ee0a106fce79c1f19304f3f75dcf41f8fcfe5f866e0e1d71a823b4c",
+      "source": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/LockedHint.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 2032,
+      "path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/MapBreathing.cs",
+      "sha256": "2fecbdaab2b8d676273191d8649170322d0ff117be24d7ba9062601ab734981c",
+      "source": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/MapBreathing.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 100,
+      "path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/PCDebugUnlock.cs",
+      "sha256": "d6faa556f9a7cf7293d82f3799604183a27a7a980ae06fd26aa0b49f51c60945",
+      "source": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/PCDebugUnlock.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 717,
+      "path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/PropHover.cs",
+      "sha256": "400a53399aaec74566ac8b734a1b890d89bdeae017dde70b89f30ff3db5af33d",
+      "source": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/PropHover.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 632,
+      "path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ShopStateVisibility.cs",
+      "sha256": "a8e0a0228063cf835fdb790604e8c3a7466422195c7439bf280619a570f40cdc",
+      "source": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ShopStateVisibility.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 1451,
+      "path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/UITextLabel.cs",
+      "sha256": "ed961ff5fbe060b692d2cdf87f5fd7703a99b9ec3826f3c35e0e10d3f6d6ab96",
+      "source": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/UITextLabel.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 2806,
+      "path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/XwitterIconBadge.cs",
+      "sha256": "8bfe091a71b1df6ebfd0e4d160da29b683c510b13fd94d35b71bfb58da424eca",
+      "source": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/XwitterIconBadge.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 20781,
+      "path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/XwitterPage.cs",
+      "sha256": "4e0b6c520bd0233a31e73dc3a9bad5c10e837156c026410fb3a4183bc965a1f1",
+      "source": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/XwitterPage.cs"
+    },
+    {
+      "action": "replace",
+      "bytes": 168,
+      "path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/XwitterPost.cs",
+      "sha256": "d93672b3b32755d56a8e4a202994f64f4aeea05edcb85b767c4d453df49e8769",
+      "source": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/XwitterPost.cs"
+    },
+    {
+      "action": "add",
+      "bytes": 278,
+      "path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/XwitterPost.cs.meta",
+      "sha256": "a59d57ca116a81b870e0eec761309ed218d9c549607b4e2e41615517bc4caba2",
+      "source": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/XwitterPost.cs.meta"
+    },
+    {
+      "action": "replace",
+      "bytes": 1559,
+      "path": "Packages/manifest.json",
+      "sha256": "64e079e1c60bba69b2fa253275818e18abdb1a55e9e494bfd31e08815f8dc822",
+      "source": "Packages/manifest.json"
+    },
+    {
+      "action": "replace",
+      "bytes": 20117,
+      "path": "ProjectSettings/ProjectSettings.asset",
+      "sha256": "6e780f85f24885454945b13e9a7acd4db6cd043e0fdaec5f5e8b4140ae8e4eca",
+      "source": "ProjectSettings/ProjectSettings.asset"
+    },
+    {
+      "action": "replace",
+      "bytes": 85,
+      "path": "ProjectSettings/ProjectVersion.txt",
+      "sha256": "5ac6eeaa4a7e16dd21e398fdabf826a1fbde9295dcfb87e43c6ef131fb7a8b77",
+      "source": "ProjectSettings/ProjectVersion.txt"
+    }
+  ],
+  "dry_run": false,
+  "files": 328,
+  "overlay": "cand2",
+  "project": "diag707",
+  "total_bytes": 724376
+}
