@@ -309,6 +309,21 @@ class HostHookCompileTests(unittest.TestCase):
         self.assertEqual(invalid.returncode, 3)
         self.assertIn("invalid event name", invalid.stderr)
 
+    def _runtime_sources(self) -> list:
+        """All recovered runtime implementation sources present in the tree.
+
+        p16_agent38_host.cpp binds every runtime header that is on the include
+        path, so once scoring/Fam/search are merged the translation unit needs
+        every present implementation (plus the JSON reader) to link.
+        """
+        candidates = [
+            REPO_ROOT / "src" / "gameplay" / "scoring_recovered.cpp",
+            REPO_ROOT / "src" / "gameplay" / "fam_skill_runtime.cpp",
+            REPO_ROOT / "src" / "gameplay" / "search_collection.cpp",
+            REPO_ROOT / "src" / "gameplay" / "data" / "json.cpp",
+        ]
+        return [path for path in candidates if path.is_file()]
+
     def test_scoring_binding_when_recovered_runtime_is_merged(self) -> None:
         header = REPO_ROOT / "src" / "gameplay" / "scoring_recovered.h"
         impl = REPO_ROOT / "src" / "gameplay" / "scoring_recovered.cpp"
@@ -326,7 +341,7 @@ class HostHookCompileTests(unittest.TestCase):
         )
         proc = compile_cpp(
             self.compiler,
-            [HOST_SRC, impl, json_impl],
+            [HOST_SRC, *self._runtime_sources()],
             include_dirs=[REPO_ROOT / "tools" / "parity", REPO_ROOT / "src"],
             output=exe,
             cwd=REPO_ROOT,
@@ -381,7 +396,7 @@ class HostHookCompileTests(unittest.TestCase):
         )
         proc = compile_cpp(
             self.compiler,
-            [HOST_SRC, impl],
+            [HOST_SRC, *self._runtime_sources()],
             include_dirs=[REPO_ROOT / "tools" / "parity", REPO_ROOT / "src"],
             output=exe,
             cwd=REPO_ROOT,
