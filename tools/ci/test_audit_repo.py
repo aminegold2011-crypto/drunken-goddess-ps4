@@ -138,7 +138,14 @@ class RepoIntegrationTests(unittest.TestCase):
         self.assertTrue(payload["passed"])
         self.assertEqual(payload["violations"], [])
         tree = payload["tree"]
-        self.assertEqual(tree["board_tasks"], 140)
+        board = json.loads(
+            (REPO_ROOT / "board/tasks.json").read_text(encoding="utf-8")
+        )
+        self.assertEqual(tree["board_tasks"], len(board["tasks"]))
+        self.assertGreaterEqual(tree["board_tasks"], 247)
+        taming_ids = [t["id"] for t in board["tasks"] if t.get("area") == "taming"]
+        self.assertGreaterEqual(len(taming_ids), 11)
+        self.assertTrue(all(tid.startswith("tam") for tid in taming_ids))
         self.assertGreaterEqual(tree["task_reports_checked"], 82)
         self.assertGreaterEqual(tree["report_attachments_checked"], 1)
         self.assertGreater(tree["ios_references_checked"], 900)
@@ -260,6 +267,128 @@ class IosAndPolicyUnitTests(unittest.TestCase):
         ]
         for path, text in cases:
             self.assertEqual(ar.scan_ios_references(path, text), [], msg=(path, text))
+
+    def test_ios_reference_scanner_taming_scope_and_self_rule_names(self):
+        allowed = [
+            (
+                "docs/taming/RDP_RECOMPILE.md",
+                "# Taming Massage Parlor \u2013 iOS Unity recompile on fleet RDP agents\n",
+            ),
+            (
+                "docs/taming/RDP_RECOMPILE.md",
+                "`git clone https://github.com/example/Game-Unity-iOS.git`\n",
+            ),
+            (
+                "taming/ci/iOSBuild.cs",
+                'var target = BuildTarget.iOS;\n'
+                'Run("xcodebuild -project Unity-iPhone.xcodeproj/project.pbxproj");\n'
+                'SetPlist("Info.plist");\n',
+            ),
+            (
+                "reports/taming/tam06.md",
+                "Taming iOS recompile validation: unsigned IPA via xcodebuild.\n",
+            ),
+            (
+                "reports/helpers/tam06-agent-26.md",
+                "tam06 helper: xcodebuild + Info.plist + iOS build validation.\n",
+            ),
+            ("reports/ci_audit_notes.md", "Rule ios-reference reported 0 findings.\n"),
+            (
+                "reports/ci_audit_notes.md",
+                "Rule names: ios-port-reference ios-code-marker ios-platform-reference.\n",
+            ),
+            (
+                "reports/ci_audit_notes.md",
+                "Rule names: ios_port_reference ios_code_marker; counter ios_references_checked.\n",
+            ),
+        ]
+        for path, text in allowed:
+            self.assertEqual(ar.scan_ios_references(path, text), [], msg=(path, text))
+
+        flagged = [
+            (
+                "docs/taming/notes.md",
+                "import UIKit\n",
+                "ios-code-marker",
+            ),
+            (
+                "taming/ci/notes.cs",
+                "// adapted from ios-port module\n",
+                "ios-port-reference",
+            ),
+            (
+                "reports/ci_audit_notes.md",
+                "Copied from ios-port repository.\n",
+                "ios-port-reference",
+            ),
+            (
+                "src/app/notes.txt",
+                "Target platform: iOS.\n",
+                "ios-platform-reference",
+            ),
+        ]
+        for path, text, expected_rule in flagged:
+            hits = ar.scan_ios_references(path, text)
+            self.assertIn(expected_rule, {r for r, _ in hits}, msg=(path, text, hits))
+
+    def test_ios_reference_scanner_board_taming_task_scope(self):
+        board_text = json.dumps(
+            {
+                "schema": "dgps4.task-board.v1",
+                "generated": "2026-12-30",
+                "wave": "wave5",
+                "description": "test board",
+                "tasks": [
+                    {
+                        "id": "tam06",
+                        "title": "Taming: unsigned iOS IPA validation",
+                        "area": "taming",
+                        "priority": 52,
+                        "deps": [],
+                        "mode": "build",
+                        "report": "reports/taming/tam06.md",
+                        "brief": "Taming iOS recompile using xcodebuild and Info.plist",
+                        "acceptance": "iOS build checklist",
+                    },
+                    {
+                        "id": "x01",
+                        "title": "Target iOS platform notes",
+                        "area": "core",
+                        "priority": 1,
+                        "deps": [],
+                        "mode": "build",
+                        "report": "reports/tasks/x01.md",
+                        "brief": "brief",
+                        "acceptance": "accept",
+                    },
+                    {
+                        "id": "x02",
+                        "title": "Legacy iOS port notes",
+                        "area": "core",
+                        "priority": 1,
+                        "deps": [],
+                        "mode": "build",
+                        "report": "reports/tasks/x02.md",
+                        "brief": "brief",
+                        "acceptance": "accept",
+                    },
+                ],
+            },
+            indent=2,
+        )
+        hits = ar.scan_ios_references("board/tasks.json", board_text)
+        self.assertEqual(
+            hits,
+            [("ios-platform-reference", 20), ("ios-port-reference", 31)],
+            msg=hits,
+        )
+        bad_board = board_text.replace(
+            '"acceptance": "iOS build checklist"',
+            '"acceptance": "UIKit acceptance"',
+        )
+        hits2 = ar.scan_ios_references("board/tasks.json", bad_board)
+        self.assertIn(("ios-code-marker", 16), hits2, msg=hits2)
+        self.assertIn(("ios-port-reference", 31), hits2, msg=hits2)
 
     def test_gitattributes_policy_and_line_endings(self):
         text = (REPO_ROOT / ".gitattributes").read_text(encoding="utf-8")
@@ -402,6 +531,156 @@ class InjectedPolicyIntegrationTests(unittest.TestCase):
             self.assertTrue(
                 any("unreferenced non-Markdown report attachment" in m for m in report_msgs),
                 report_msgs,
+            )
+
+
+class TamingBoardReportIntegrationTests(unittest.TestCase):
+    @staticmethod
+    def _write_base(root: Path) -> None:
+        (root / ".gitignore").write_bytes((REPO_ROOT / ".gitignore").read_bytes())
+        (root / ".gitattributes").write_bytes((REPO_ROOT / ".gitattributes").read_bytes())
+
+    @staticmethod
+    def _task(tid: str, area: str, title: str) -> dict:
+        sub = "taming" if area == "taming" else "tasks"
+        return {
+            "id": tid,
+            "title": title,
+            "area": area,
+            "priority": 1,
+            "deps": [],
+            "mode": "build",
+            "report": f"reports/{sub}/{tid}.md",
+            "brief": "brief",
+            "acceptance": "accept",
+        }
+
+    @staticmethod
+    def _report(tid: str) -> bytes:
+        return (
+            f"# {tid}\n\n## Summary\n\n"
+            + "synthetic report body. " * 60
+            + "\n\n## Findings\n\nok\n\n## Changes\n\nok\n\n"
+            "## Verification\n\nok\n\n## Handoff / Next steps\n\nok\n"
+        ).encode("utf-8")
+
+    @staticmethod
+    def _write_board(root: Path, tasks) -> None:
+        (root / "board").mkdir(exist_ok=True)
+        board = {
+            "schema": "dgps4.task-board.v1",
+            "generated": "2026-12-30",
+            "wave": "test",
+            "description": "injected taming board",
+            "tasks": tasks,
+        }
+        (root / "board/tasks.json").write_bytes(
+            json.dumps(board, indent=2).encode("utf-8")
+        )
+
+    def test_cli_accepts_taming_schema_and_scope(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            self._write_base(root)
+            self._write_board(
+                root,
+                [
+                    self._task("tam06", "taming", "Taming: unsigned iOS IPA validation"),
+                    self._task("x01", "core", "Core task"),
+                ],
+            )
+            (root / "reports/taming").mkdir(parents=True)
+            (root / "reports/tasks").mkdir(parents=True)
+            (root / "reports/taming/tam06.md").write_bytes(self._report("tam06"))
+            (root / "reports/tasks/x01.md").write_bytes(self._report("x01"))
+            (root / "docs/taming").mkdir(parents=True)
+            (root / "docs/taming/RDP_RECOMPILE.md").write_bytes(
+                b"# Taming iOS Unity recompile\n\nClone the public Game-Unity-iOS repo.\n"
+            )
+            (root / "taming/ci").mkdir(parents=True)
+            (root / "taming/ci/iOSBuild.cs").write_bytes(
+                b'var t = BuildTarget.iOS; Run("xcodebuild -project Unity-iPhone.xcodeproj");\n'
+            )
+            code, out = run_cli(["--root", str(root), "--skip-history", "--json"])
+            self.assertEqual(code, 0, msg=out)
+            payload = json.loads(out)
+            self.assertTrue(payload["passed"], msg=payload["violations"])
+            self.assertEqual(payload["tree"]["board_tasks"], 2)
+            self.assertEqual(payload["tree"]["task_reports_checked"], 2)
+
+    def test_cli_flags_taming_report_gate_and_non_taming_ios_refs(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            self._write_base(root)
+            self._write_board(
+                root,
+                [
+                    self._task("tam07", "taming", "Taming task"),
+                    self._task("x01", "core", "Legacy iOS port notes"),
+                ],
+            )
+            (root / "reports/taming").mkdir(parents=True)
+            (root / "reports/tasks").mkdir(parents=True)
+            (root / "reports/taming/tam07.md").write_bytes(
+                b"# tam07\n\n## Summary\n\n- [ ] unfinished\n"
+            )
+            (root / "reports/tasks/x01.md").write_bytes(self._report("x01"))
+            (root / "docs/taming").mkdir(parents=True)
+            (root / "docs/taming/bad.md").write_bytes(b"import UIKit\n")
+            code, out = run_cli(["--root", str(root), "--skip-history", "--json"])
+            self.assertEqual(code, 1, msg=out)
+            payload = json.loads(out)
+            report_msgs = [
+                v["message"] for v in payload["violations"] if v["kind"] == "report"
+            ]
+            self.assertTrue(
+                any(
+                    "reports/taming/tam07.md" in m and "too short" in m
+                    for m in report_msgs
+                ),
+                msg=report_msgs,
+            )
+            self.assertTrue(
+                any(
+                    "reports/taming/tam07.md" in m and "unchecked" in m
+                    for m in report_msgs
+                ),
+                msg=report_msgs,
+            )
+            ios = [v for v in payload["violations"] if v["kind"] == "ios-reference"]
+            self.assertEqual(
+                sorted((v["path"], v["rule"]) for v in ios),
+                [
+                    ("board/tasks.json", "ios-port-reference"),
+                    ("docs/taming/bad.md", "ios-code-marker"),
+                ],
+                msg=ios,
+            )
+
+    def test_cli_flags_taming_report_without_board_task(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            self._write_base(root)
+            self._write_board(root, [self._task("x01", "core", "Core task")])
+            (root / "reports/tasks").mkdir(parents=True)
+            (root / "reports/tasks/x01.md").write_bytes(self._report("x01"))
+            (root / "reports/taming").mkdir(parents=True)
+            (root / "reports/taming/tam99.md").write_bytes(self._report("tam99"))
+            code, out = run_cli(["--root", str(root), "--skip-history", "--json"])
+            self.assertEqual(code, 1, msg=out)
+            payload = json.loads(out)
+            report_hits = [
+                (v["path"], v["message"])
+                for v in payload["violations"]
+                if v["kind"] == "report"
+            ]
+            self.assertTrue(
+                any(
+                    path == "reports/taming/tam99.md"
+                    and "no matching board task id" in msg
+                    for path, msg in report_hits
+                ),
+                msg=report_hits,
             )
 
 

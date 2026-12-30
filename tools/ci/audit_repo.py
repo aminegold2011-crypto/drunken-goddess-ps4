@@ -10,8 +10,11 @@ and on git history:
 2. No secret-like literals, tokens, private keys or embedded URL credentials;
    no credential/key paths or tracked logs/build caches.
 3. No iOS-port source files, project files, assets or actionable references
-   (explicit clean-room prohibition statements and engine platform-name
-   metadata are distinguished and allowed).
+   (explicit clean-room prohibition statements, engine platform-name metadata,
+   self-referential scanner rule names and the separate Taming Massage Parlor
+   Unity/iOS recompile workstream scoped to ``docs/taming/``, ``taming/``,
+   ``reports/taming/``, Taming reports and board tasks with area ``taming`` are
+   distinguished and allowed).
 4. No file larger than the configured threshold (default 5 MiB).
 5. The root ``.gitignore`` covers the forbidden artifact categories, original
    dump directories, credential files, generated build/test/compiler outputs
@@ -44,6 +47,7 @@ error.  Standard library only (Python 3.8+).
 from __future__ import annotations
 
 import argparse
+import bisect
 import hashlib
 import json
 import os
@@ -254,7 +258,9 @@ BOARD_REQUIRED_FIELDS = (
     "brief",
     "acceptance",
 )
-BOARD_AREAS = {"analysis", "assets", "core", "extraction", "gameplay", "ps4"}
+# "taming" is the separate The Taming Massage Parlor Unity/iOS recompile
+# workstream assigned by the project owner (NOT Drunken Goddess).
+BOARD_AREAS = {"analysis", "assets", "core", "extraction", "gameplay", "ps4", "taming"}
 TASK_REPORT_MIN_BYTES = 900
 HELPER_REPORT_MIN_BYTES = 400
 TASK_REPORT_HEADINGS = (
@@ -267,7 +273,8 @@ TASK_REPORT_HEADINGS = (
 HELPER_REPORT_HEADINGS = ("## Summary", "## Verification")
 _UNCHECKED_RE = re.compile(r"(?m)^\s*-\s*\[ \]\s+")
 _REPORT_HEADING_RE = re.compile(r"(?m)^#{1,3}\s+\S")
-_TASK_ID_RE = re.compile(r"^[a-z][0-9]{2}$")
+_TASK_ID_RE = re.compile(r"^(?:[a-z][0-9]{2}|tam[0-9]{2})$")
+_TAMING_TASK_ID_RE = re.compile(r"^tam[0-9]{2}$")
 
 # Wave3 directories that must be visibly covered by the scanner/tests
 # (including runtime/story/gameplay, asset compilers and analysis metadata).
@@ -1082,20 +1089,119 @@ _IOS_POLICY_DOC_PREFIXES = (
     "agent-kit/AGENTS.md",
     "tools/ci/README.md",
 )
+# The Taming Massage Parlor workstream is a separate Unity/iOS recompile project
+# explicitly assigned by the project owner (NOT Drunken Goddess and not the
+# forbidden iOS port).  Its docs, deliverables and board task entries legitimately
+# name iOS targets and Unity/Xcode build tooling (xcodebuild, Info.plist,
+# *.xcodeproj/project.pbxproj, *.ipa).  Those platform/build-tooling references
+# are allowed only inside Taming-scoped paths / board tasks with area "taming";
+# real iOS-port code markers outside that scope and explicit iOS-port/ObjC
+# references anywhere (including Taming scope) remain fatal.
+_TAMING_SCOPE_PATH_PREFIXES = ("docs/taming/", "taming/", "reports/taming/")
+_TAMING_SCOPE_REPORT_RE = re.compile(
+    r"^reports/(?:helpers|tasks)/tam[0-9]{2}(?:-|\.)"
+)
+_TAMING_ALLOWED_CODE_TOKENS_RE = re.compile(
+    r"(?i)\b(?:xcodebuild|Info\.plist)\b|"
+    r"\.(?:xcodeproj|xcworkspace|pbxproj|ipa)\b"
+)
+# Self-referential scanner rule identifiers (for example "ios-reference" in
+# hygiene notes/reports) are not iOS references.
+_IOS_SELF_RULE_RE = re.compile(
+    r"(?i)\bios[-_](?:reference|port-reference|code-marker|platform-reference)\b"
+)
+
+
+def _is_taming_text_path(posix_path: str) -> bool:
+    return posix_path.startswith(_TAMING_SCOPE_PATH_PREFIXES) or bool(
+        _TAMING_SCOPE_REPORT_RE.match(posix_path)
+    )
+
+
+def _board_taming_line_numbers(text: str) -> set:
+    """Return 1-based line numbers inside board tasks with area "taming".
+
+    ``board/tasks.json`` is scanned as plain text, so a flagged line inside a
+    Taming workstream task entry (``area: "taming"`` or a ``tamNN`` id) must be
+    attributed to that task scope.  The board JSON is parsed structurally
+    (string-aware brace matching from the ``"tasks"`` array) so formatting
+    changes do not silently widen the scope.
+    """
+    if '"taming"' not in text:
+        return set()
+    match = re.search(r'"tasks"\s*:\s*\[', text)
+    if match is None:
+        return set()
+    n = len(text)
+    i = match.end()
+    depth = 1
+    obj_start: Optional[int] = None
+    in_string = False
+    escaped = False
+    spans: List[Tuple[int, int]] = []
+    while i < n:
+        ch = text[i]
+        if in_string:
+            if escaped:
+                escaped = False
+            elif ch == "\\":
+                escaped = True
+            elif ch == '"':
+                in_string = False
+        elif ch == '"':
+            in_string = True
+        elif ch in "[{":
+            if ch == "{" and depth == 1 and obj_start is None:
+                obj_start = i
+            depth += 1
+        elif ch in "]}":
+            if ch == "}" and depth == 2 and obj_start is not None:
+                spans.append((obj_start, i + 1))
+                obj_start = None
+            depth -= 1
+            if depth <= 0:
+                break
+        i += 1
+    if not spans:
+        return set()
+    newlines = [pos for pos, ch in enumerate(text) if ch == "\n"]
+    lines: set = set()
+    for start, end in spans:
+        try:
+            obj = json.loads(text[start:end])
+        except json.JSONDecodeError:
+            continue
+        if not isinstance(obj, dict):
+            continue
+        tid = obj.get("id")
+        if obj.get("area") == "taming" or (
+            isinstance(tid, str) and bool(_TAMING_TASK_ID_RE.match(tid))
+        ):
+            first = bisect.bisect_right(newlines, start) + 1
+            last = bisect.bisect_right(newlines, end - 1) + 1
+            lines.update(range(first, last + 1))
+    return lines
 
 
 def scan_ios_references(path: str, text: str) -> List[Tuple[str, int]]:
     """Scan decoded text for iOS-port code/artifact references.
 
     Explicit clean-room prohibition statements (for example "never use the iOS
-    port"), C++ ``std::ios``, Unreal platform metadata enum values (``"IOS"``)
-    and third-party platform comments (``Mac/iOS``) are allowed.  Returns
-    ``(rule, line_number)`` pairs without echoing the full line.
+    port"), C++ ``std::ios``, Unreal platform metadata enum values (``"IOS"``),
+    third-party platform comments (``Mac/iOS``), self-referential scanner rule
+    names (``ios-reference`` and friends) and Taming workstream platform/build
+    tooling references (scoped to Taming paths and board tasks with area
+    ``taming``) are allowed.  Returns ``(rule, line_number)`` pairs without
+    echoing the full line.
     """
     posix_path = path.replace("\\", "/")
     if posix_path in _IOS_SELF_SCAN_EXEMPT or posix_path in _IOS_VENDOR_SCAN_EXEMPT:
         return []
     policy_doc = posix_path.startswith(_IOS_POLICY_DOC_PREFIXES)
+    taming_path = _is_taming_text_path(posix_path)
+    taming_board_lines = (
+        _board_taming_line_numbers(text) if posix_path == BOARD_PATH else set()
+    )
     hits: List[Tuple[str, int]] = []
     lines = text.splitlines()
     for idx, line in enumerate(lines):
@@ -1105,10 +1211,17 @@ def scan_ios_references(path: str, text: str) -> List[Tuple[str, int]]:
         lineno = idx + 1
         # C++ iostreams (`std::ios::binary`) are not iOS references.
         cleaned = _STD_IOS_RE.sub("", line)
+        cleaned = _IOS_SELF_RULE_RE.sub("", cleaned)
         context = "\n".join(lines[max(0, idx - 2) : min(len(lines), idx + 3)])
         context = _STD_IOS_RE.sub("", context)
         policy_context = bool(_IOS_POLICY_CONTEXT_RE.search(context))
-        if _IOS_CODE_MARKER_RE.search(cleaned):
+        in_taming_scope = taming_path or (lineno in taming_board_lines)
+        marker_text = (
+            _TAMING_ALLOWED_CODE_TOKENS_RE.sub("", cleaned)
+            if in_taming_scope
+            else cleaned
+        )
+        if _IOS_CODE_MARKER_RE.search(marker_text):
             # Documentation may mention a forbidden marker only as part of a
             # clean-room prohibition statement; real code markers stay fatal.
             if policy_doc and policy_context:
@@ -1127,7 +1240,7 @@ def scan_ios_references(path: str, text: str) -> List[Tuple[str, int]]:
                 continue
             if _IOS_SAFE_PLATFORM_RE.search(line):
                 continue
-            if policy_context:
+            if policy_context or in_taming_scope:
                 continue
             hits.append(("ios-platform-reference", lineno))
     return hits
@@ -1400,7 +1513,10 @@ def validate_board_and_reports(
                         deps = []
                     dep_records.append((str(tid), list(deps)))
                     report = task.get("report")
-                    expected_report = f"reports/tasks/{tid}.md"
+                    if area == "taming":
+                        expected_report = f"reports/taming/{tid}.md"
+                    else:
+                        expected_report = f"reports/tasks/{tid}.md"
                     if report != expected_report:
                         result.tree_violations.append(
                             Finding(
@@ -1434,12 +1550,18 @@ def validate_board_and_reports(
         data_by_path[rel].decode("utf-8", "replace")
         for rel in sorted(data_by_path)
         if rel.endswith(".md")
-        and (rel.startswith("reports/tasks/") or rel.startswith("reports/helpers/"))
+        and (
+            rel.startswith("reports/tasks/")
+            or rel.startswith("reports/helpers/")
+            or rel.startswith("reports/taming/")
+        )
     ]
     for rel in sorted(data_by_path):
         if not rel.startswith("reports/"):
             continue
-        if rel.endswith(".md") and rel.startswith("reports/tasks/"):
+        if rel.endswith(".md") and (
+            rel.startswith("reports/tasks/") or rel.startswith("reports/taming/")
+        ):
             raw = data_by_path[rel]
             stem = PurePosixPath(rel).stem
             if board_ids and stem not in board_ids:
@@ -1459,7 +1581,9 @@ def validate_board_and_reports(
                 result.tree_violations.append(Finding("report", rel, msg))
             result.helper_reports_checked += 1
         elif not rel.endswith(".md") and (
-            rel.startswith("reports/tasks/") or rel.startswith("reports/helpers/")
+            rel.startswith("reports/tasks/")
+            or rel.startswith("reports/helpers/")
+            or rel.startswith("reports/taming/")
         ):
             # Non-Markdown attachments (e.g. timing evidence) must be referenced
             # by a sibling Markdown report.
