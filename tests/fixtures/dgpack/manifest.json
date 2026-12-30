@@ -1,0 +1,104 @@
+{
+  "format": "dgpack-manifest-v1",
+  "alignment": 16,
+  "zlib_level": 9,
+  "entries": [
+    {
+      "path": "audio/beep_pcm16.bin",
+      "type": "audio",
+      "source": "source/audio/beep_pcm16.bin",
+      "compression": "auto",
+      "note": "synthetic 8 kHz mono PCM16 sawtooth"
+    },
+    {
+      "path": "data/game_config.json",
+      "type": "data",
+      "source": "source/data/game_config.json",
+      "compression": "zlib",
+      "note": "synthetic JSON config",
+      "level": 9
+    },
+    {
+      "path": "fonts/synthetic_glyphs.bin",
+      "type": "font",
+      "source": "source/fonts/synthetic_glyphs.bin",
+      "compression": "auto",
+      "note": "synthetic 64x 8x8 glyph bitmaps"
+    },
+    {
+      "path": "misc/empty.bin",
+      "type": "other",
+      "source": "source/misc/empty.bin",
+      "compression": "stored",
+      "note": "empty payload stored uncompressed"
+    },
+    {
+      "path": "misc/empty_zlib.bin",
+      "type": "other",
+      "source": "source/misc/empty_zlib.bin",
+      "compression": "zlib",
+      "note": "empty payload forced through zlib stream",
+      "level": 6
+    },
+    {
+      "path": "misc/mixed_8k_fixed.bin",
+      "type": "other",
+      "source": "source/misc/mixed_8k_fixed.bin",
+      "compression": "zlib",
+      "note": "8 KiB forced Z_FIXED Huffman",
+      "level": 6,
+      "strategy": "fixed"
+    },
+    {
+      "path": "misc/mixed_8k_lvl0.bin",
+      "type": "other",
+      "source": "source/misc/mixed_8k_lvl0.bin",
+      "compression": "zlib",
+      "note": "8 KiB forced zlib level 0 (DEFLATE stored blocks)",
+      "level": 0
+    },
+    {
+      "path": "misc/random_2k.bin",
+      "type": "other",
+      "source": "source/misc/random_2k.bin",
+      "compression": "auto",
+      "note": "incompressible SHA-256 stream (auto chooses stored)"
+    },
+    {
+      "path": "misc/repetitive_48k.bin",
+      "type": "other",
+      "source": "source/misc/repetitive_48k.bin",
+      "compression": "zlib",
+      "note": "48 KiB repetitive pattern (dynamic Huffman, long matches)",
+      "level": 9
+    },
+    {
+      "path": "text/ui_strings.txt",
+      "type": "text",
+      "source": "source/text/ui_strings.txt",
+      "compression": "auto",
+      "note": "synthetic UTF-8 strings"
+    },
+    {
+      "path": "textures/checker_rgba.bin",
+      "type": "texture",
+      "source": "source/textures/checker_rgba.bin",
+      "compression": "auto",
+      "note": "synthetic 32x32 RGBA8 checker texture"
+    },
+    {
+      "path": "textures/gradient_r8.bin",
+      "type": "texture",
+      "source": "source/textures/gradient_r8.bin",
+      "compression": "zlib",
+      "note": "synthetic 64x16 grayscale gradient"
+    },
+    {
+      "path": "video/intro_rgb24.bin",
+      "type": "video",
+      "source": "source/video/intro_rgb24.bin",
+      "compression": "auto",
+      "note": "synthetic 8 frames 16x16 RGB24"
+    }
+  ]
+}
