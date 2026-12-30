@@ -12,8 +12,20 @@ legacy clean-room `bar::` Fam functions and their call sites in
   user-visible baseline (per-round level adapter + session wiring) was not yet
   pushed to `origin/agent-50/p87` while this slice was verified; the branch was
   still `c108c543` in `git ls-remote` at `2026-12-30T18:01:34Z`.
+- **Owner head re-verification (2026-12-30T18:31Z):** `origin/agent-50/p87 @
+  4f5336df57f5e4889df6f811ba21dad248d8487c` (adds a11 level/cost slice, this
+  helper slice, owner D1/D2 fixes `04095f6`, and agent-59 D1 alignment
+  `4f5336d`) was independently rebuilt and re-verified: 501/501 build steps,
+  all 7 host test binaries pass, verifier `check_calls=9 equal_assertions=140
+  failed_checks=0 vectors=11744 failed_vectors=0`, and the new independent D1
+  no-store assertion passes on 1,736 vectors (`bad=0`). Session wiring
+  (per-round `FamAlcoholMax` + per-level reroll base/override) is still not
+  present at `4f5336d`; see Findings section 4.
 - **New files only:** `tools/gameplay/p87_agent41_verify.py` and this report.
   No `src/`, `tests/`, `CMake`, generator, or existing files were modified.
+  (The verifier was later extended with an independent D1 cache no-store
+  oracle after the owner D1 fix; owner had re-pinned the dossier SHA inside
+  this file in `04095f6`.)
 - **Independent result on base c108c543:** 140 static data-equality
   assertions pass (raw cooked levels, dossier defaults, `levels.json`,
   generated deck include, generated catalog include); 11,744 deterministic
@@ -154,6 +166,83 @@ only public `BarRuntime` wrapper remains (no default session caller found).
 No `bar::` Fam qualification appeared in `bar_runtime_loader.cpp` /
 `bar_runtime_compare.cpp` beyond Fam data structs/fields.
 
+### 4. Owner head `4f5336df` verification (D1/D2 fixes; session wiring still pending)
+
+Verified `origin/agent-50/p87 @ 4f5336df57f5e4889df6f811ba21dad248d8487c`
+(fetched 2026-12-30T18:31Z): `c108c543` + a11 level/cost slice `8fccbe9` +
+this helper slice `b097d7f` + owner D1/D2 `04095f6` + agent-59 alignment
+`4f5336d`. Fresh build directory
+`C:\Users\RDP\AppData\Local\Temp\opencode\p87-build41-4f5336d`; full build
+501/501 steps, exit 0.
+
+| Check | Result on 4f5336df |
+| --- | --- |
+| `dg_fam_runtime_tests` | 18 test(s) run, 0 failed |
+| `dg_gameplay_session_tests` | 28/28 tests passed, 0 failed checks |
+| `dg_p16_agent12_fam_session_test` | 12/12 tests passed, 0 failed checks |
+| `dg_p16_agent37_fam_session_test` | 9/9 tests passed, 0 failed checks |
+| `dg_p16_agent39_level_data_tests` | 8/8 tests passed, 0 failed checks |
+| `dg_p16_agent32_fam_conformance` | total=867 passed=867 failed=0 groups=6 |
+| `dg_p16_agent59_fam_conformance analysis\gameplay\p16_agent59_fam_edge_vectors.json` | vector_count=275 pass_native=275 known_open_divergence=0 unexpected=0; negative_controls rejected=275/275 |
+| `p87_agent41_verify.py --build-dir <fresh>` | check_calls=9 equal_assertions=140 failed_checks=0 vectors=11744 failed_vectors=0; `PASS reroll.d1_nostore d1_cases=1736 bad=0` |
+| `gen_p16_agent12_fam_levels.py` (no write) | `ok ... bytes=6981 sha256=86d398668d8e16f315eacfe1ced448d411098ba17f5668e3d37e4cd325cf3816`; 9 dossier defaults |
+| `p87_fam_level_conformance.py` | verified levels=5 rounds=111 override_rows=89 round_vectors=111 reroll_vectors=132 change_vectors=84 sha256=4d01544b3b344dba6afa5c5bdedab033d0ee849d20c29ab99f730aca5f449414 bytes=121741 |
+| `p16_agent15_fam_parity.py` | python-model vectors=136/136 groups=14 failed=0; vectors sha `3b1cae20...`, data inc sha `5adf18c1...` |
+| `p16_agent59_fam_edge_vectors.py --check` | byte-identical; total=275 known_open=29 hand_literals=264 oracle_self_checks=14/14 generator_negative_controls=7/7 |
+| `p16_agent59_fam_data_audit.py` | data audit: checks=22 failures=0; `alcohol_max: distinct=105 min=6 max=258 mult=1.5 tie_diff_values=49 tie_diff_rounds=49` |
+| `p16_agent57_cleanroom_audit.py --check` | OK: inventory matches scan (findings=231, unclassified=0) |
+
+D1 (`GetRerollCost` 0x144df0c30 same-epoch `count >= cached_max` no-store)
+reviewed against a11 disassembly in
+`analysis/gameplay/p87_agent11_level_cost_disasm.json`:
+`0x144df0c67 cmp [rdi+0x66c], edx; jne 0x144df0c79` (epoch mismatch stores
+epoch/count), `0x144df0c6f mov eax,[rdi+0x670]; 0x144df0c75 cmp ebx,eax; jge
+0x144df0c87` (same epoch and count >= cached max skips both stores), store at
+`0x144df0c79` writes `[rdi+0x66c]=edx` and `[rdi+0x670]=ebx`. Both
+`src/gameplay/fam_skill_runtime.cpp:546-550` (`new_max = input.cached_max`) and
+`tools/gameplay/fam_runtime_model.py:428-432` (`new_max = cached_max`) now
+match this; `p16_agent59_fam_oracle.py` / edge vectors were aligned (e.g.
+`same_epoch_delta2` cached_max=1, `free_count_covers_delta` cached_max=1),
+`tests/vectors/p16_agent15_fam_vectors.json` refreshed, and the verifier's new
+independent D1 oracle passes all 1,736 D1 cases with 0 bad. Dossier/probe/model
+pins refreshed (`cd39ced1...` 137,106 B / `093f2e7e...` 112,744 B /
+`3da815c5...` 21,229 B) and cleanroom inventory refreshed.
+
+D2 (`0x144e0b900` reads `InternalLevel` +0, not `FamTableLevel` +4) is updated
+in `docs/gameplay/fam_runtime_recovered.md:267-270` and the dossier; no C++
+change needed (`fam_table_level_evaluate` is a pure comparator and callers
+pass the resolved level). Generated artifacts on 4f5336df:
+`src/gameplay/p16_agent12_fam_levels_data.inc` `86d39866...` (6,981 B),
+`src/gameplay/fam_skill_runtime_data.inc` `5adf18c1...` (23,692 B),
+`data/gameplay/levels.json` unchanged `a5c8bc3e...` (31,352 B).
+
+**Still pending at 4f5336df:** session wiring. `main_game_session.cpp:790`
+still calls `fam_session_spend_cost(ctx.reroll_cost, ...)` (CDO 10, no per-level
+`RerollCostBase` 10/20/30/40/50, no L5-tail override 60, no `fam_reroll_cost`
+epoch/cache/free-count path), and `ctx.fam_alcohol_max = 14` resets remain at
+`main_game_session.cpp:2373,2389,2402` (header default `:612`). No
+`p87_agent43_fam_level_state.{h,cpp}` files exist in owner head; a43's adapter
+branch `agent-43/help-p87 @ 8048dae8` (rebased on 4f5336d, 720 vectors,
+4,075 checks / 0 failures) is ready for owner wiring.
+
+**Trace golden drift unchanged at 4f5336df:** built
+`dg_gameplay_session_trace.exe full_round` (exit 0) stdout is 551 lines,
+31,967 bytes, SHA-256 `c6c8b84ac7fe498f4364e1e2307fc416a25073f708ddfa846ccc01d2ac62109d`,
+trace hash `5ec7854c0be48da2`; committed golden
+`analysis/gameplay/r15_full_round_trace.txt` is 551 lines, 31,966 bytes,
+SHA-256 `a35f11a6c4eda1093f29caec92ab865bfd34279c0674796f35cc01bec5715adb`,
+trace hash `5e94c23f6c5e4bbf`. First diffs are unchanged (`select_random_fam_skill
+rule=15` vs `rule=1`, `pattern=1` vs `pattern=0`, drink `delta=1/9` vs `2/18`,
+gauge progress `1` vs `2`, victory coins `100` vs `200`). The base report's
+32,518-byte `d632c902...` stdout SHA was a PowerShell CRLF-joined capture; the
+raw binary LF output is 31,967 bytes `c6c8b84a...` with the same trace hash.
+
+**Coverage limitation:** exe-dependent probes (`fam_recovery_probe.py`,
+`p16_agent59_fam_native_evidence.py`, `p87_agent11_level_cost_probe.py`) could
+not run on this VM because `C:\dgps4-cache` (original exe) is absent and
+pefile/capstone are not installed; static pins/JSONs plus C++/Python parity and
+the D1 disassembly oracle were verified instead.
+
 ## Changes
 
 - Added `tools/gameplay/p87_agent41_verify.py` (new file, stdlib only):
@@ -166,6 +255,10 @@ No `bar::` Fam qualification appeared in `bar_runtime_loader.cpp` /
     independent adapter oracles; prints deterministic transcript SHA-256.
   - Supports `--repo`, `--build-dir`, `--no-native`, `--gxx`; exit 0 pass,
     1 mismatch, 2 setup error.
+  - Follow-up after owner D1 fix: added an independent D1 no-store oracle in
+    the `REROLL` branch (asserts native 0x144df0c30 semantics for cached epoch
+    and cached max on every reroll vector; `PASS reroll.d1_nostore
+    d1_cases=1736 bad=0`).
 - Added `reports/helpers/p87-agent-41.md` (this report).
 - **No edits** to `src/`, `tests/`, `CMake`, generated includes, generator, or
   owner/other agents' files.
@@ -232,12 +325,42 @@ CMake + Ninja; build directory outside repo at
    ```
    Output SHA-256 `d632c902332c6a873aac63c4be04efb15cde179ff7598eb8a3ee61073b7f993d`, trace hash `5ec7854c0be48da2`, vs committed golden SHA-256 `a35f11a6c4eda1093f29caec92ab865bfd34279c0674796f35cc01bec5715adb`, trace hash `5e94c23f6c5e4bbf` (both 551 lines; details in Findings). Not a helper regression; flagged for owner.
 
-6. **Owner baseline verification:** **PENDING at time of writing** — `origin/agent-50/p87` was still `c108c543` on repeated fetches/`git ls-remote` (last checked 2026-12-30T18:01:34Z). `#p87` message sent to owner at 17:57Z with verifier summary and request to ping when baseline is pushed.
+6. **Owner head `4f5336df` verification (2026-12-30T18:31Z):** **PASS** for
+   D1/D2 and all committed data/tests; **session wiring still pending** (owner
+   head unchanged at `4f5336d` on fetch). Fresh build dir
+   `C:\Users\RDP\AppData\Local\Temp\opencode\p87-build41-4f5336d`:
+   ```
+   cmake -S C:\Users\RDP\AppData\Local\Temp\opencode\p87-owner-4f5336d -B C:\Users\RDP\AppData\Local\Temp\opencode\p87-build41-4f5336d -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++
+   cmake --build C:\Users\RDP\AppData\Local\Temp\opencode\p87-build41-4f5336d
+   ```
+   Result: 501/501 steps, exit 0. Test binaries: `18/18`, `28/28`, `12/12`,
+   `9/9`, `8/8`, `867/867`, agent-59 `275/275` PASS_NATIVE + `275/275`
+   negative controls rejected. Verifier (exit 0):
+   ```
+   INFO sha256 analysis/gameplay/extracted/data/game_levels.json=d832d43a6ab688ceb538ecfe373c031c0de91a09dcf0be8ca9e6f120937bb705
+   INFO sha256 analysis/gameplay/fam_runtime_recovered.json=cd39ced13bc5c26ed248797dcca064a42fcd7532c30b2a8f3abff810648f34e8
+   INFO sha256 data/gameplay/levels.json=a5c8bc3e6fb672ba6434ef4bc20efdaa4a59e3b43028192cad366db1f4f0c72c bytes=31352
+   INFO sha256 src/gameplay/p16_agent12_fam_levels_data.inc=86d398668d8e16f315eacfe1ced448d411098ba17f5668e3d37e4cd325cf3816 bytes=6981
+   INFO sha256 src/gameplay/fam_skill_runtime_data.inc=5adf18c1fe84c0558a1f17005d7f5ff4cb8d4a11235dfeca871c1e4fc0879e65 bytes=23692
+   INFO native_harness lines=11743 transcript_sha256=f075eaac67585b879099893a427911efded3e709a32397122c3ba35592e7f53f
+   INFO native.transcript_sha256=f075eaac67585b879099893a427911efded3e709a32397122c3ba35592e7f53f
+   PASS reroll.d1_nostore d1_cases=1736 bad=0
+   p87_agent41_verify: check_calls=9 equal_assertions=140 failed_checks=0 vectors=11744 failed_vectors=0
+   ```
+   Generator: `ok src/gameplay/p16_agent12_fam_levels_data.inc bytes=6981
+   sha256=86d39866...`; conformance:
+   `levels=5 rounds=111 override_rows=89 round_vectors=111 reroll_vectors=132
+   change_vectors=84 sha256=4d01544b... bytes=121741`; parity `136/136`;
+   edge vectors byte-identical `total=275 known_open=29`; data audit
+   `checks=22 failures=0`; cleanroom audit `findings=231 unclassified=0`.
+   Details and trace-drift note in Findings section 4.
 
 ## Handoff / Next steps
 
-- **Owner agent-50:** push the user-visible baseline (level/round adapter +
-  session wiring) to `origin/agent-50/p87` and ping `#p87` / agent-41. Re-run
+- **Owner agent-50:** `4f5336df` D1/D2 fixes are independently verified.
+  Remaining work is the user-visible baseline (level/round adapter + session
+  wiring), still not pushed at 4f5336df. Push it to `origin/agent-50/p87` and
+  ping `#p87` / agent-41; re-run
   `python tools\gameplay\p87_agent41_verify.py --build-dir <new-build-dir>`.
   Expected wiring to verify when pushed:
   1. per-round `FamAlcoholMax` exposed from cooked levels and used with
@@ -259,9 +382,11 @@ CMake + Ninja; build directory outside repo at
   5. refresh or document `analysis/gameplay/r15_full_round_trace.txt`
      golden drift if the owner baseline changes session output (already
      differs at base c108c543).
-- **Follow-up checks for agent-41 once baseline lands:** fetch owner branch,
-  fast-forward helper branch (no conflicting repo edits from this helper),
-  rebuild in a fresh build dir, run full host tests + verifier, inspect owner
-  diff for fake/misleading tests (e.g., assertions that only mirror hardcoded
-  14 or don't reference per-round vectors), and update this report with exact
-  commit/hash/results before `helper-done`.
+- **Follow-up checks once wiring lands:** fetch owner branch, rebuild in a
+  fresh build dir, run full host tests + verifier (including
+  `reroll.d1_nostore`), inspect owner diff for fake/misleading tests (e.g.,
+  assertions that only mirror hardcoded 14 or don't reference per-round
+  vectors), and confirm `main_game_session.cpp` uses per-round cooked
+  `FamAlcoholMax` + hard 1.5 multiplier and per-level/override reroll base
+  with `fam::fam_reroll_cost`. Current helper delivery records verification of
+  `4f5336df`; the post-wiring baseline remains for the next helper pass.

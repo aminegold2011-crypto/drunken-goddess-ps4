@@ -23,7 +23,9 @@ reference model tools/gameplay/fam_runtime_model.py:
   * p16_agent12 activation/coin multiplier vectors,
   * p16_agent37 gauge/spend/Femme/max-down vectors,
   * fam::fam_rule_change_cost / fam::fam_reroll_cost vectors (111 rounds
-    alcohol max included above; cost vectors exercise cache/epoch/free/price).
+    alcohol max included above; cost vectors exercise cache/epoch/free/price),
+    including an independent D1 assertion that the native 0x144df0c30
+    same-epoch count>=cached_max path leaves cached_max unchanged.
 
 Exit code 0 on PASS, 1 on any mismatch, 2 on usage/setup error. Stdlib only.
 """
@@ -1213,6 +1215,8 @@ def check_native(v: Verifier, repo: Path, build_dir: Path, gxx: str,
         "FEMME": 0, "MAXDOWN": 0, "ALCOHOL_MAX": 0,
         "RULECHANGE": 0, "REROLL": 0,
     }
+    reroll_d1_cases = 0
+    reroll_d1_bad = 0
     select_seen = set()
     gauge_seen = set()
     activate_seen = set()
@@ -1404,6 +1408,17 @@ def check_native(v: Verifier, repo: Path, build_dir: Path, gxx: str,
             )
             v.vec("reroll", got, want,
                   f"{bcost}:{count}:{ce}:{ne}:{cached}:{freec}:{sb:08x}:{mb:08x}")
+            # Independent D1 oracle from native 0x144df0c30 disassembly
+            # (0x144df0c67 jne store / 0x144df0c77 jge skip): same-epoch
+            # count>=cached_max keeps +0x670 (cached_max) unchanged; every
+            # other path stores count (clamped >=0) and returns current_epoch.
+            clamped_count = max(count, 0)
+            d1_no_store = ce == ne and clamped_count >= cached
+            native_max = cached if d1_no_store else clamped_count
+            if d1_no_store:
+                reroll_d1_cases += 1
+            if out_epoch != ne or out_max != native_max:
+                reroll_d1_bad += 1
         elif kind == "FEMME":
             rule, p, f, maxv, mode = [int(x) for x in parts[1:6]]
             got = tuple(int(x) for x in parts[6:10])
@@ -1471,6 +1486,8 @@ def check_native(v: Verifier, repo: Path, build_dir: Path, gxx: str,
             2 * 2 * 4 * 2 * 4 * 3 * 4 * 4)
     v.equal("native.reroll.count", counts["REROLL"],
             7 * 6 * 3 * 5 * 3 + 4 * 4 * 3 * 2 * 4 * 4)
+    v.check("reroll.d1_nostore", reroll_d1_bad == 0 and reroll_d1_cases > 0,
+            f"d1_cases={reroll_d1_cases} bad={reroll_d1_bad}")
     return transcript_hash
 
 
