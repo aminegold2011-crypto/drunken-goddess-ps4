@@ -198,13 +198,14 @@ DG_TEST(assignment_policy_builders_are_deterministic) {
         "WallMirror",  "WallMirror",   "ToiletMirror", "ToiletMirror", "ToiletMirror",
         "Gramophone",  "GramophoneBox", "PaintingRight", "PaintingLeft", "Armor",
         "CounterShelf", "FamWallet"};
+    // Recovered NativeLcg32 Fisher-Yates draw of weighted non-fixed souls.
     const char* expected_souls[12] = {
-        "SOULS_SPECIAL_GOLD01",  "SOULS_SPECIAL_SILVER01",
-        "SOULS_UNIQUE_ICE01",    "SOULS_UNIQUE_ICE02",
-        "SOULS_UNIQUE_ICE03",    "SOULS_UNIQUE_PRIDE01",
-        "SOULS_UNIQUE_ORDER01",  "SOULS_UNIQUE_DAREKA03",
-        "SOULS_UNIQUE_GREED04",  "SOULS_UNIQUE_COURAGE01",
-        "SOULS_UNIQUE_HOPE01",   "SOULS_UNIQUE_ENVY01"};
+        "SOULS_SPECIAL_GOLD01",    "SOULS_SPECIAL_SILVER01",
+        "SOULS_UNIQUE_ICE01",      "SOULS_UNIQUE_ICE02",
+        "SOULS_UNIQUE_ICE03",      "SOULS_UNIQUE_PRIDE03",
+        "SOULS_UNIQUE_ORDER01",    "SOULS_UNIQUE_LUST03",
+        "SOULS_UNIQUE_GLUTTONY02", "SOULS_UNIQUE_ENVY01",
+        "SOULS_UNIQUE_GREED04",    "SOULS_UNIQUE_ENVY03"};
     for (std::size_t i = 0; i < souls_default.size() && i < 12; ++i) {
         DG_CHECK_EQ(souls_default[i].spot_id, std::string(expected_spots[i]));
         DG_CHECK_EQ(souls_default[i].soul_id, std::string(expected_souls[i]));
@@ -250,8 +251,8 @@ DG_TEST(assignment_policy_builders_are_deterministic) {
         "RabbitBarTable", "RabbitBox",        "RabbitFamRoomSide", "RabbitUnderFamTable",
         "RabbitTreasureBox", "RabbitToilet",  "RabbitFamRoomChair", "RabbitArmorStool"};
     const char* expected_rabbit_memos[8] = {
-        "Memo140", "Memo120", "Memo100", "Memo030",
-        "Memo050", "Memo020", "Memo090", "Memo040"};
+        "Memo100", "Memo040", "Memo060", "Memo120",
+        "Memo050", "Memo000", "Memo030", "Memo020"};
     for (std::size_t i = 0; i < rabbits_default.size() && i < 8; ++i) {
         DG_CHECK_EQ(rabbits_default[i].spot_name, std::string(expected_rabbit_spots[i]));
         DG_CHECK_EQ(rabbits_default[i].memo_id, std::string(expected_rabbit_memos[i]));
@@ -276,6 +277,17 @@ DG_TEST(assignment_policy_builders_are_deterministic) {
     DG_CHECK(sr::validate_soul_assignments(catalog, souls_seeded_a).empty());
     for (std::size_t i = 0; i < souls_seeded_a.size(); ++i) {
         DG_CHECK_EQ(souls_seeded_a[i].soul_id, souls_seeded_b[i].soul_id);
+    }
+    // Low 32 bits of 0x1234567890ABCDEF seed the recovered NativeLcg32 shuffle.
+    const char* seeded_expected[7] = {
+        "SOULS_UNIQUE_DAREKA02", "SOULS_UNIQUE_JUSTICE01", "SOULS_UNIQUE_ENVY04",
+        "SOULS_UNIQUE_DAREKA03", "SOULS_UNIQUE_COURAGE01", "SOULS_UNIQUE_SLOTH03",
+        "SOULS_UNIQUE_WRATH04"};
+    if (souls_seeded_a.size() == 12) {
+        for (std::size_t i = 0; i < 7; ++i) {
+            DG_CHECK_EQ(souls_seeded_a[5 + i].soul_id,
+                        std::string(seeded_expected[i]));
+        }
     }
     const auto rabbits_seeded_a = sr::build_rabbit_assignments(catalog, seeded);
     const auto rabbits_seeded_b = sr::build_rabbit_assignments(catalog, seeded);
@@ -400,7 +412,7 @@ DG_TEST(default_runtime_seeds_initial_state) {
     const sv::RabbitAssignment* rabbit = runtime.rabbit_assignment_for_spot("RabbitBarTable");
     DG_CHECK(rabbit != nullptr);
     if (rabbit != nullptr) {
-        DG_CHECK_EQ(rabbit->memo_id, std::string("Memo140"));
+        DG_CHECK_EQ(rabbit->memo_id, std::string("Memo100"));
         DG_CHECK(rabbit->face_down);
     }
     DG_CHECK(runtime.rabbit_assignment_for_spot("NoRabbit") == nullptr);
@@ -499,6 +511,9 @@ DG_TEST(profile_import_export_roundtrip_preserves_fields) {
     DG_CHECK(contains_sv(state.owned_souls, "SOULS_UNIQUE_HOPE01"));
     DG_CHECK(!contains_sv(state.owned_souls, "NOT_A_SOUL"));
     DG_CHECK(state.ever_acquired_souls.size() == 2);
+    // Sparse count map keeps unknown ids verbatim alongside the catalog view.
+    DG_CHECK_EQ(state.acquired_soul_count("NOT_A_SOUL"), 5);
+    DG_CHECK_EQ(state.acquired_soul_count("SOULS_UNIQUE_HOPE01"), 2);
     DG_CHECK(state.visited_rabbits.size() == 1);
     DG_CHECK(contains_sv(state.visited_rabbits, "RabbitBarTable"));
 
@@ -597,8 +612,10 @@ DG_TEST(profile_import_export_roundtrip_preserves_fields) {
     DG_CHECK(target.current_skill_item_ids == std::vector<std::string>({"99"}));
     DG_CHECK(target.ending_ids_reached_this_run == std::vector<std::string>({"9"}));
     DG_CHECK(target.read_tip_ids == std::vector<std::string>({"keep-tip"}));
+    // pendingNextRoundSoulIDs is now authoritative on SearchState (+0x108) and
+    // overwritten from the imported profile rather than passed through.
     DG_CHECK(target.pending_next_round_soul_ids ==
-             std::vector<std::string>({"KEEP_SOUL"}));
+             std::vector<std::string>({"SOULS_UNIQUE_HOPE01"}));
     DG_CHECK(target.seen_skill_ranks == (std::map<std::string, int>{{"4", 2}}));
     DG_CHECK(target.has_seen_first_play_help);
     DG_CHECK(target.has_pressed_challenge_button);
@@ -683,22 +700,25 @@ DG_TEST(import_clamps_and_regenerates_invalid_data) {
     DG_CHECK(!state.lose_search);
     DG_CHECK_EQ(runtime.soul_assignments().size(), static_cast<std::size_t>(12));
     DG_CHECK_EQ(runtime.rabbit_assignments().size(), static_cast<std::size_t>(8));
-    // Only recentAcquiredSoulIDs and positive acquiredSoulCounts own catalog souls.
-    DG_CHECK(state.owned_souls.size() == 1);
-    DG_CHECK(contains_sv(state.owned_souls, "SOULS_UNIQUE_HOPE01"));
+    // Recovered rule: only acquired_soul_counts > 0 confers ownership; the
+    // recent list never does (HOPE01 here has count 0/absent; GHOST unknown).
+    DG_CHECK(state.owned_souls.empty());
+    DG_CHECK(!state.owns_soul("SOULS_UNIQUE_HOPE01"));
+    DG_CHECK_EQ(state.acquired_soul_count("GHOST_SOUL"), 3);
+    DG_CHECK_EQ(state.acquired_soul_count("SOULS_UNIQUE_ENVY01"), 0);
 
     sv::ProfileSave exported = runtime.export_profile();
     DG_CHECK_EQ(exported.search.rabbit_spot_name, std::string(""));
     DG_CHECK(exported.search.rabbit_found);  // rabbit bool kept even though spot cleared
     DG_CHECK_EQ(exported.search.max_search_count, catalog.main.max_search_available_count);
-    DG_CHECK_EQ(exported.search.remaining_search_count,
-                catalog.main.max_search_available_count);
+    // Native sm+0x78 is a raw signed int32: no clamp to seeded max (0 -> 4).
+    DG_CHECK_EQ(exported.search.remaining_search_count, 99);
     DG_CHECK(exported.acquired_soul_counts ==
              (std::map<std::string, int>{{"GHOST_SOUL", 3}, {"SOULS_UNIQUE_ENVY01", 0}}));
     DG_CHECK(exported.recent_acquired_soul_ids ==
              std::vector<std::string>({"SOULS_UNIQUE_HOPE01"}));
 
-    // gameLevel <= 0 seeds to 1; explicit max/remaining counts clamp.
+    // gameLevel <= 0 seeds to 1; explicit max/remaining counts keep raw values.
     sv::ProfileSave zero;
     zero.game_level = 0;
     zero.search.max_search_count = 5;
@@ -710,7 +730,7 @@ DG_TEST(import_clamps_and_regenerates_invalid_data) {
     DG_CHECK_EQ(runtime.state().current_round_index, 0);
     exported = runtime.export_profile();
     DG_CHECK_EQ(exported.search.max_search_count, 5);
-    DG_CHECK_EQ(exported.search.remaining_search_count, 5);
+    DG_CHECK_EQ(exported.search.remaining_search_count, 9);
 
     sv::ProfileSave partial;
     partial.game_level = 1;
@@ -769,13 +789,14 @@ DG_TEST(runtime_setters_and_recent_soul_history_limit) {
     runtime.import_profile(p);
     DG_CHECK_EQ(runtime.state().coins, 300);
 
-    // Acquire 3 souls; recent list keeps only the 2 most recent (unique, newest first).
+    // Acquire 3 souls; host acquire appends old->new and runtime option trims
+    // to the configured 2 (recovered recent list is ordered, duplicates kept).
     DG_CHECK(runtime.acquire_soul("SOULS_UNIQUE_PRIDE01").ok);
     DG_CHECK(runtime.acquire_soul("SOULS_UNIQUE_DAREKA01").ok);
     DG_CHECK(runtime.acquire_soul("SOULS_UNIQUE_DAREKA02").ok);
     sv::ProfileSave exported = runtime.export_profile();
     DG_CHECK(exported.recent_acquired_soul_ids ==
-             (std::vector<std::string>{"SOULS_UNIQUE_DAREKA02", "SOULS_UNIQUE_DAREKA01"}));
+             (std::vector<std::string>{"SOULS_UNIQUE_DAREKA01", "SOULS_UNIQUE_DAREKA02"}));
     DG_CHECK(exported.acquired_soul_counts["SOULS_UNIQUE_PRIDE01"] == 1);
     DG_CHECK(exported.acquired_soul_counts["SOULS_UNIQUE_DAREKA02"] == 1);
     DG_CHECK_EQ(runtime.progress().soul_acquisitions_total, 3);
@@ -795,6 +816,8 @@ DG_TEST(runtime_setters_and_recent_soul_history_limit) {
     DG_CHECK(exported.search.reset_glass_location);
 
     runtime.set_alcohol(-3.0, 1e12);
+    // Native sm+0x78 is never clamped down to max (only ReduceSearchCount owns
+    // counter transitions), so an externally written 9 stays 9 with max 3.
     runtime.set_search_counts(9, 3);
     runtime.set_lock_drink(std::string("bad\x01token", 9));
     runtime.set_reset_glass_location(false);
@@ -803,9 +826,15 @@ DG_TEST(runtime_setters_and_recent_soul_history_limit) {
     DG_CHECK_NEAR(exported.search.fam_alcohol,
                   static_cast<double>(sv::kMaxGameplayCounter), 1e-6);
     DG_CHECK_EQ(exported.search.max_search_count, 3);
-    DG_CHECK_EQ(exported.search.remaining_search_count, 3);
+    DG_CHECK_EQ(exported.search.remaining_search_count, 9);
     DG_CHECK_EQ(exported.search.lock_drink, std::string(""));
     DG_CHECK(!exported.search.reset_glass_location);
+
+    // Negative remaining counts are valid native sm+0x78 values.
+    runtime.set_search_counts(-2, 4);
+    exported = runtime.export_profile();
+    DG_CHECK_EQ(exported.search.remaining_search_count, -2);
+    DG_CHECK_EQ(runtime.state().search_available_count, -2);
 
     runtime.set_alcohol(std::numeric_limits<double>::quiet_NaN(), 1.0);
     exported = runtime.export_profile();
@@ -967,37 +996,53 @@ DG_TEST(session_flows_and_soul_collection) {
 
     // Re-import clean state for acquisition chains; keep the 500 coins / 3 wins.
     rt.import_profile(start_input);
+    // Native AcquireSoul checks only enabled + non-unique owned + coins; it does
+    // not evaluate appear conditions (DAREKA02 succeeds without owning DAREKA01).
     DG_CHECK(rt.acquire_soul("SOULS_UNIQUE_PRIDE01").ok);
-    DG_CHECK(rt.acquire_soul("SOULS_UNIQUE_DAREKA02").ok == false);
+    DG_CHECK(rt.acquire_soul("SOULS_UNIQUE_DAREKA02").ok);
+    DG_CHECK(rt.state().skill_rank(1) == 2);
+    DG_CHECK(rt.state().skill_rank(2) == 2);
+    DG_CHECK(rt.state().skill_rank(3) == 2);
+    // DAREKA01's rank_up_to 1 never lowers an existing rank 2.
     acquire = rt.acquire_soul("SOULS_UNIQUE_DAREKA01");
     DG_CHECK(acquire.ok);
     DG_CHECK_EQ(acquire.coin_spent, 50);
-    DG_CHECK(rt.state().skill_rank(1) == 1);
-    DG_CHECK(rt.state().skill_rank(2) == 1);
-    DG_CHECK(rt.state().skill_rank(3) == 1);
-    DG_CHECK(rt.acquire_soul("SOULS_UNIQUE_DAREKA02").ok);
+    DG_CHECK(rt.state().skill_rank(1) == 2);
+    DG_CHECK(rt.state().skill_rank(2) == 2);
+    DG_CHECK(rt.state().skill_rank(3) == 2);
     DG_CHECK(rt.acquire_soul("SOULS_UNIQUE_DAREKA03").ok);
     DG_CHECK(rt.state().skill_rank(1) == 3);
     DG_CHECK(rt.state().skill_rank(2) == 3);
     DG_CHECK(rt.state().skill_rank(3) == 3);
-    DG_CHECK_EQ(rt.state().coins, 500 - 200);
+    DG_CHECK_EQ(rt.state().coins, 500 - 4 * 50);
     ex = rt.export_profile();
     DG_CHECK(ex.acquired_soul_counts["SOULS_UNIQUE_PRIDE01"] == 1);
+    DG_CHECK(ex.acquired_soul_counts["SOULS_UNIQUE_DAREKA02"] == 1);
+    DG_CHECK(ex.acquired_soul_counts["SOULS_UNIQUE_DAREKA01"] == 1);
     DG_CHECK(ex.acquired_soul_counts["SOULS_UNIQUE_DAREKA03"] == 1);
     DG_CHECK(ex.unlocked_drink_ids ==
              std::vector<std::string>({"10", "20", "50"}));
     DG_CHECK(ex.skill_item_ranks ==
              (std::map<std::string, int>{{"1", 3}, {"2", 3}, {"3", 3}}));
     DG_CHECK_EQ(rt.progress().soul_acquisitions_total, 4);
+    DG_CHECK(ex.recent_acquired_soul_ids ==
+             (std::vector<std::string>{"SOULS_UNIQUE_PRIDE01", "SOULS_UNIQUE_DAREKA02",
+                                       "SOULS_UNIQUE_DAREKA01", "SOULS_UNIQUE_DAREKA03"}));
 
-    // Already-owned reject and unknown soul.
+    // Unique souls may be re-acquired: count increments again.
     acquire = rt.acquire_soul("SOULS_UNIQUE_PRIDE01");
+    DG_CHECK(acquire.ok);
+    DG_CHECK_EQ(rt.export_profile().acquired_soul_counts["SOULS_UNIQUE_PRIDE01"], 2);
+    DG_CHECK_EQ(rt.progress().soul_acquisitions_total, 5);
+    // Non-unique souls reject repeat acquisition; unknown ids reject.
+    DG_CHECK(rt.acquire_soul("SOULS_COMMON_BLESSED01").ok);
+    acquire = rt.acquire_soul("SOULS_COMMON_BLESSED01");
     DG_CHECK(!acquire.ok);
     DG_CHECK(acquire.error == search::AcquireError::AlreadyOwned);
     acquire = rt.acquire_soul("SOULS_UNIQUE_NOPE");
     DG_CHECK(!acquire.ok);
     DG_CHECK(acquire.error == search::AcquireError::UnknownSoul);
-    DG_CHECK_EQ(rt.export_profile().acquired_soul_counts["SOULS_UNIQUE_PRIDE01"], 1);
+    DG_CHECK_EQ(rt.export_profile().acquired_soul_counts["SOULS_UNIQUE_PRIDE01"], 2);
     const std::vector<search::SearchEvent> rejected = rt.reject_soul("SOULS_UNIQUE_PRIDE01");
     DG_CHECK_EQ(count_type(rejected, search::EventType::SoulRejected), 1);
     DG_CHECK(events_have_known_rules(rejected));
@@ -1353,15 +1398,16 @@ DG_TEST(level_progression_and_win_counts) {
     DG_CHECK(runtime.state().owns_drink(120));
     ex = runtime.export_profile();
     DG_CHECK(contains_str(ex.unlocked_drink_ids, "120"));
+    // Level 3 requires script approval; the approval gate is checked before the
+    // win-count threshold (LevelAdvanceGate 0x144e2e820).
     check = runtime.check_level_advance();
     DG_CHECK(!check.can_advance);
-    DG_CHECK(check.reason == search::LevelAdvanceDeny::InsufficientLevelWins);
+    DG_CHECK(check.reason == search::LevelAdvanceDeny::ScriptApprovalRequired);
     for (int i = 0; i < 3; ++i) {
         win = runtime.record_level_win();
         DG_CHECK_EQ(win.level_win_count, i + 1);
     }
     DG_CHECK_EQ(runtime.state().level_win_count, 3);
-    // Level 3 additionally requires script approval (g03 advance condition).
     check = runtime.check_level_advance();
     DG_CHECK(!check.can_advance);
     DG_CHECK(check.reason == search::LevelAdvanceDeny::ScriptApprovalRequired);
@@ -1522,6 +1568,239 @@ DG_TEST(runtime_hooks_event_log_and_persist_callback) {
     DG_CHECK(!hooked.state().search_active);
 }
 
+DG_TEST(recovered_p08_search_counters_and_resume) {
+    sr::SearchRuntime runtime;
+    const search::Catalog& catalog = search::default_catalog();
+    DG_CHECK_EQ(catalog.main.max_search_available_count, 4);
+    DG_CHECK_EQ(catalog.main.search_available_count_denominator, 5);
+
+    // Fresh runtime: max = current = catalog max (4). OnUpdateAlcohol uses
+    // int32(playerAlcohol)/denominator + 1 clamped to [1, max], writes both.
+    runtime.set_alcohol(12.9, 0.0);
+    search::NativeCounterOutcome out = runtime.update_alcohol_search_count();
+    DG_CHECK(!out.skipped);
+    DG_CHECK(out.changed);
+    DG_CHECK(out.max_changed);
+    DG_CHECK(out.current_changed);
+    DG_CHECK_EQ(out.old_max, 4);
+    DG_CHECK_EQ(out.new_max, 3);
+    DG_CHECK_EQ(out.old_current, 4);
+    DG_CHECK_EQ(out.new_current, 3);
+    DG_CHECK_EQ(runtime.state().search_available_count, 3);
+    DG_CHECK_EQ(runtime.progress().max_search_count, 3);
+    DG_CHECK_EQ(runtime.progress().remaining_search_count, 3);
+    sv::ProfileSave exported = runtime.export_profile();
+    DG_CHECK_EQ(exported.search.max_search_count, 3);
+    DG_CHECK_EQ(exported.search.remaining_search_count, 3);
+
+    // Low clamp: 0 alcohol -> 1.
+    runtime.set_alcohol(0.0, 0.0);
+    out = runtime.update_alcohol_search_count();
+    DG_CHECK(!out.skipped);
+    DG_CHECK_EQ(out.new_max, 1);
+    DG_CHECK_EQ(out.new_current, 1);
+    // High clamp to rule max (catalog +0x204 = 4).
+    runtime.set_alcohol(100.0, 0.0);
+    out = runtime.update_alcohol_search_count();
+    DG_CHECK_EQ(out.new_max, 4);
+    DG_CHECK_EQ(out.new_current, 4);
+
+    // Guards: flag_1f2, flag_213, !drinker_ready skip the update untouched.
+    runtime.set_alcohol(12.9, 0.0);
+    out = runtime.update_alcohol_search_count(true, true, false);
+    DG_CHECK(out.skipped);
+    DG_CHECK(!out.changed);
+    DG_CHECK_EQ(runtime.progress().max_search_count, 4);
+    DG_CHECK_EQ(runtime.progress().remaining_search_count, 4);
+    out = runtime.update_alcohol_search_count(true, false, true);
+    DG_CHECK(out.skipped);
+    out = runtime.update_alcohol_search_count(false, false, false);
+    DG_CHECK(out.skipped);
+    DG_CHECK_EQ(runtime.progress().remaining_search_count, 4);
+
+    // ReduceSearchCount: consumes skip flag once, else decrements with no
+    // lower clamp and mirrors current into state (sm+0x78).
+    runtime.set_search_counts(2, 4);
+    DG_CHECK_EQ(runtime.state().search_available_count, 2);
+    out = runtime.reduce_search_count();
+    DG_CHECK(!out.skipped);
+    DG_CHECK(out.changed);
+    DG_CHECK_EQ(out.new_current, 1);
+    DG_CHECK_EQ(runtime.state().search_available_count, 1);
+    runtime.set_skip_next_search_cost_reduction(true);
+    DG_CHECK(runtime.progress().skip_next_search_cost_reduction);
+    out = runtime.reduce_search_count();
+    DG_CHECK(out.skipped);
+    DG_CHECK_EQ(runtime.state().search_available_count, 1);
+    DG_CHECK(!runtime.progress().skip_next_search_cost_reduction);
+    DG_CHECK(!runtime.state().skip_next_search_cost_reduction);
+    out = runtime.reduce_search_count();
+    DG_CHECK_EQ(out.new_current, 0);
+    out = runtime.reduce_search_count();
+    DG_CHECK(out.changed);
+    DG_CHECK_EQ(out.new_current, -1);
+    DG_CHECK_EQ(runtime.progress().remaining_search_count, -1);
+    DG_CHECK_EQ(runtime.export_profile().search.remaining_search_count, -1);
+
+    // ClearSearchCount: no-op at <= 0; positive sets 0 and raises exhausted.
+    out = runtime.clear_search_count();
+    DG_CHECK(out.skipped);
+    DG_CHECK_EQ(runtime.state().search_available_count, -1);
+    runtime.set_search_counts(0, 4);
+    out = runtime.clear_search_count();
+    DG_CHECK(out.skipped);
+    runtime.set_search_counts(2, 4);
+    out = runtime.clear_search_count();
+    DG_CHECK(!out.skipped);
+    DG_CHECK(out.changed);
+    DG_CHECK(out.current_changed);
+    DG_CHECK(out.exhausted_changed);
+    DG_CHECK_EQ(out.new_current, 0);
+    DG_CHECK_EQ(runtime.state().search_available_count, 0);
+
+    // CanResumeFromSave: save present && version >= 7 && inProgress.
+    DG_CHECK(!runtime.can_resume_from_save(7));  // default profile not in progress
+    sv::ProfileSave in_progress = started_profile(0);
+    runtime.import_profile(in_progress);
+    DG_CHECK(runtime.can_resume_from_save(7));
+    DG_CHECK(runtime.can_resume_from_save(8));
+    DG_CHECK(!runtime.can_resume_from_save(6));
+    runtime.suspend_search();
+    DG_CHECK(runtime.can_resume_from_save(7));
+    DG_CHECK(!search::native_can_resume_from_save(false, 7, true));
+    DG_CHECK(!search::native_can_resume_from_save(true, 6, true));
+    DG_CHECK(!search::native_can_resume_from_save(true, 7, false));
+}
+
+DG_TEST(recovered_soul_acquire_recent_pending_keys_and_rabbits) {
+    // Custom catalog copy where PRIDE01's acquire gate returns false so the
+    // soul id is appended to pending_next_round_soul_ids (+0x108).
+    search::Catalog catalog = search::default_catalog();
+    for (auto& soul : catalog.souls) {
+        if (soul.soul_id == "SOULS_UNIQUE_PRIDE01") {
+            soul.suppress_pending_next_round = false;
+        }
+    }
+    sr::SearchRuntime runtime(catalog);
+    sv::ProfileSave p = started_profile(400, 1, 0);
+    runtime.import_profile(p);
+
+    // Interleave unique re-acquires: recent list appends old->new with
+    // duplicates kept and native cap 5; pending list appends only gate-false ids.
+    const char* sequence[6] = {
+        "SOULS_UNIQUE_PRIDE01", "SOULS_UNIQUE_PRIDE01", "SOULS_UNIQUE_DAREKA01",
+        "SOULS_UNIQUE_PRIDE01", "SOULS_UNIQUE_DAREKA01", "SOULS_UNIQUE_PRIDE01"};
+    for (const char* soul_id : sequence) {
+        DG_CHECK(runtime.acquire_soul(soul_id).ok);
+    }
+    sv::ProfileSave exported = runtime.export_profile();
+    DG_CHECK_EQ(exported.acquired_soul_counts["SOULS_UNIQUE_PRIDE01"], 4);
+    DG_CHECK_EQ(exported.acquired_soul_counts["SOULS_UNIQUE_DAREKA01"], 2);
+    DG_CHECK_EQ(runtime.state().coins, 400 - 6 * 50);
+    DG_CHECK_EQ(runtime.progress().soul_acquisitions_total, 6);
+    DG_CHECK(exported.recent_acquired_soul_ids ==
+             (std::vector<std::string>{"SOULS_UNIQUE_PRIDE01",
+                                       "SOULS_UNIQUE_DAREKA01",
+                                       "SOULS_UNIQUE_PRIDE01",
+                                       "SOULS_UNIQUE_DAREKA01",
+                                       "SOULS_UNIQUE_PRIDE01"}));
+    DG_CHECK(exported.pending_next_round_soul_ids ==
+             (std::vector<std::string>{"SOULS_UNIQUE_PRIDE01", "SOULS_UNIQUE_PRIDE01",
+                                       "SOULS_UNIQUE_PRIDE01", "SOULS_UNIQUE_PRIDE01"}));
+
+    // Runtime option clamps to native cap [0, 5]; 0 clears recent after acquire.
+    sr::RuntimeOptions big_limit;
+    big_limit.recent_soul_history_limit = 99;
+    sr::SearchRuntime clamped(search::default_catalog(), big_limit);
+    DG_CHECK_EQ(clamped.options().recent_soul_history_limit, 5);
+    sr::RuntimeOptions negative_limit;
+    negative_limit.recent_soul_history_limit = -3;
+    sr::SearchRuntime clamped_zero(search::default_catalog(), negative_limit);
+    DG_CHECK_EQ(clamped_zero.options().recent_soul_history_limit, 0);
+    clamped_zero.import_profile(started_profile(100));
+    DG_CHECK(clamped_zero.acquire_soul("SOULS_UNIQUE_PRIDE01").ok);
+    DG_CHECK(clamped_zero.export_profile().recent_acquired_soul_ids.empty());
+
+    // Import enforces native recent cap 5 (dropping oldest front entries), keeps
+    // duplicate pending entries, and derives ownership only from count > 0.
+    sv::ProfileSave imported = started_profile(0);
+    imported.recent_acquired_soul_ids = {"R1", "R2", "R3", "R4", "R5", "R6", "R7"};
+    imported.pending_next_round_soul_ids = {"SOULS_UNIQUE_ICE01",
+                                            "SOULS_UNIQUE_ICE01"};
+    imported.acquired_soul_counts = {{"SOULS_UNIQUE_ICE01", 2}};
+    sr::SearchRuntime imported_rt;
+    const sr::ImportReport import_report = imported_rt.import_profile(imported);
+    DG_CHECK_EQ(import_report.recent_soul_ids_truncated, 2);
+    DG_CHECK(errors_contain(import_report.warnings, "recentAcquiredSoulIDs truncated"));
+    exported = imported_rt.export_profile();
+    DG_CHECK(exported.recent_acquired_soul_ids ==
+             (std::vector<std::string>{"R3", "R4", "R5", "R6", "R7"}));
+    DG_CHECK(exported.pending_next_round_soul_ids ==
+             (std::vector<std::string>{"SOULS_UNIQUE_ICE01", "SOULS_UNIQUE_ICE01"}));
+    DG_CHECK(imported_rt.state().owns_soul("SOULS_UNIQUE_ICE01"));
+    DG_CHECK_EQ(imported_rt.state().acquired_soul_count("SOULS_UNIQUE_ICE01"), 2);
+    DG_CHECK(!imported_rt.state().owns_soul("R7"));  // recent list never owns
+
+    // Transient KeyItemsReturnedThisWin (+0xe8) is excluded from saved owned keys
+    // until the next win clears the list.
+    sv::ProfileSave level3 = started_profile(0, 3, 2);
+    sr::SearchRuntime key_runtime;
+    key_runtime.import_profile(level3);
+    search::LevelWinResult win = key_runtime.record_level_win();
+    DG_CHECK_EQ(win.level_win_count, 3);
+    DG_CHECK(win.returned_key_items ==
+             (std::vector<std::string_view>{"KEY_SILVER", "KEY_GOLD"}));
+    DG_CHECK(key_runtime.state().owns_key_item("KEY_SILVER"));
+    DG_CHECK(key_runtime.state().owns_key_item("KEY_GOLD"));
+    exported = key_runtime.export_profile();
+    DG_CHECK(exported.owned_key_item_ids.empty());
+    DG_CHECK(exported.ever_acquired_key_item_ids ==
+             (std::vector<std::string>{"KEY_SILVER", "KEY_GOLD"}));
+    win = key_runtime.record_level_win();
+    DG_CHECK_EQ(win.level_win_count, 4);
+    DG_CHECK(win.returned_key_items.empty());
+    exported = key_runtime.export_profile();
+    DG_CHECK(exported.owned_key_item_ids ==
+             (std::vector<std::string>{"KEY_SILVER", "KEY_GOLD"}));
+
+    // Rabbit native bFound maps to r04 face_down = !bFound; resolving a rabbit
+    // marks only that assignment visited and sets rabbitSpotName/rabbitFound.
+    sv::ProfileSave rabbit_profile = started_profile(0);
+    rabbit_profile.search.rabbit_assignments =
+        sr::build_rabbit_assignments(search::default_catalog());
+    sr::SearchRuntime rabbit_rt;
+    rabbit_rt.import_profile(rabbit_profile);
+    DG_CHECK(rabbit_rt.state().visited_rabbits.empty());
+    const search::RabbitResult rabbit = rabbit_rt.resolve_rabbit("RabbitBarTable");
+    DG_CHECK(rabbit.ok);
+    exported = rabbit_rt.export_profile();
+    DG_CHECK(exported.search.rabbit_found);
+    DG_CHECK_EQ(exported.search.rabbit_spot_name, std::string("RabbitBarTable"));
+    DG_CHECK_EQ(exported.search.rabbit_assignments.size(), static_cast<std::size_t>(8));
+    if (exported.search.rabbit_assignments.size() == 8) {
+        DG_CHECK(!exported.search.rabbit_assignments[0].face_down);
+        DG_CHECK(exported.search.rabbit_assignments[1].face_down);
+    }
+    DG_CHECK(rabbit_rt.state().visited_rabbits.size() == 1);
+    DG_CHECK(contains_sv(rabbit_rt.state().visited_rabbits, "RabbitBarTable"));
+
+    // Documented r04 compatibility boundary: in-memory negative counters
+    // round-trip through runtime/ProfileSave, but profile_to_json sanitization
+    // clamps remainingSearchCount >= 0.
+    sv::ProfileSave debt = started_profile(0);
+    debt.search.remaining_search_count = -2;
+    sr::SearchRuntime debt_rt;
+    debt_rt.import_profile(debt);
+    DG_CHECK_EQ(debt_rt.progress().remaining_search_count, -2);
+    DG_CHECK_EQ(debt_rt.export_profile().search.remaining_search_count, -2);
+    const sv::Json json = sv::profile_to_json(debt_rt.export_profile());
+    const auto parsed = sv::profile_from_json(json);
+    DG_CHECK(parsed.ok());
+    if (parsed.ok()) {
+        DG_CHECK_EQ(parsed.value().search.remaining_search_count, 0);
+    }
+}
+
 #ifdef DG_R18_HAVE_PERSISTENCE
 DG_TEST(persistence_service_roundtrip_and_update_profile) {
     TempDir tmp("persist");
@@ -1626,10 +1905,10 @@ DG_TEST(persistence_service_roundtrip_and_update_profile) {
                                          {"SOULS_SPECIAL_SILVER01", 1},
                                          {"SOULS_UNIQUE_PRIDE01", 1}}));
     DG_CHECK(saved.recent_acquired_soul_ids ==
-             (std::vector<std::string>{"SOULS_SPECIAL_SILVER01",
-                                       "SOULS_UNIQUE_DAREKA02",
+             (std::vector<std::string>{"SOULS_UNIQUE_PRIDE01",
                                        "SOULS_UNIQUE_DAREKA01",
-                                       "SOULS_UNIQUE_PRIDE01"}));
+                                       "SOULS_UNIQUE_DAREKA02",
+                                       "SOULS_SPECIAL_SILVER01"}));
     DG_CHECK(saved.each_round_win_counts == (std::map<std::string, int>{{"0", 1}}));
     DG_CHECK(saved.skill_item_ranks ==
              (std::map<std::string, int>{{"1", 2}, {"2", 2}, {"3", 2}}));

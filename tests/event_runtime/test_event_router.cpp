@@ -383,8 +383,11 @@ TEST_CASE("event_router.concrete_approve_level_advance") {
   CHECK(router.dispatch(approve) == er::RouteCategory::Gameplay);
   CHECK_EQ(state.search.game_level, 1);
   CHECK(!state.battle.level_advanced);
-  CHECK_EQ(state.search.script_approved_levels.size(), std::size_t(1));
-  CHECK_EQ(state.search.script_approved_levels[0], 1);
+  // Recovered p06 U15: ApproveLevelAdvance sets soul+0x31a, then
+  // TryAdvanceGameLevelOnRoundStart (0x144e35b20) clears it on both success
+  // and failure. The blocked attempt (missing KEY_SILVER) therefore leaves no
+  // stored approval behind.
+  CHECK(state.search.script_approved_levels.empty());
   CHECK(!eval(state, "BCS_ChobiCondition_LevelAdvanced"));
 
   state.search.owned_key_items.push_back("KEY_SILVER");

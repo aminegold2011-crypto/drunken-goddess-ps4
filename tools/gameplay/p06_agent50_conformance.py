@@ -556,19 +556,23 @@ def check_host_divergences(vectors: dict, host: dict) -> tuple[bool, list[str], 
     return ok_all, messages, checks
 
 
+# These anchors guard the RECOVERED host implementation folded in by the p06
+# owner (agent-1). The original base-6ed57ab divergence observations remain
+# archived in analysis/gameplay/p06_agent50_host_observations.json and are
+# still asserted by check_host_divergences() as historical evidence.
 HOST_SOURCE_ANCHORS = [
-    ("src/gameplay/search_collection.cpp", "SplitMix64 - host-test policy only"),
-    ("src/gameplay/search_collection.cpp", "return static_cast<std::uint32_t>(next_u64() % bound);"),
-    ("src/gameplay/search_collection.cpp", "const int coin = soul.has_required_coin ? std::max(0, soul.required_coin) : 0;"),
-    ("src/gameplay/search_collection.cpp", "if (state.owns_soul(soul_id)) {"),
-    ("src/gameplay/search_collection.cpp", "out.affordable = !soul.has_required_coin || state.coins >= soul.required_coin;"),
-    ("src/gameplay/search_collection.cpp", "static_cast<double>(rng.uniform(1000000u)) / 1000000.0"),
-    ("src/gameplay/search_collection.cpp", "if (state.demo_build && state.owns_key_item(\"KEY_GOLD\")) {"),
-    ("src/gameplay/search_collection.cpp", "CS_EVENT_060_00 is referenced by the DemoBuild+Gold stool branch but absent"),
-    ("src/gameplay/search_runtime.h", "int recent_soul_history_limit = 16;"),
-    ("src/gameplay/search_runtime.cpp", "recent_acquired_soul_ids_.insert(recent_acquired_soul_ids_.begin(), soul_id);"),
-    ("src/gameplay/search_runtime.cpp", "assignment.face_down = true;"),
-    ("docs/gameplay/search_runtime.md", "The native `BuildSearchAssignments` body is not decompiled (b20)"),
+    ("src/gameplay/search_collection.cpp", "state_ = state_ * 0x0BB38435u + 0x3619636Bu;"),
+    ("src/gameplay/search_collection.cpp", "std::uint32_t NativeLcg32::index(std::uint32_t bound) {"),
+    ("src/gameplay/search_collection.cpp", "native_required_coin(soul.has_required_coin ? soul.required_coin : 0,"),
+    ("src/gameplay/search_collection.cpp", "soul.category != SoulCategory::Unique && acquired_before > 0"),
+    ("src/gameplay/search_collection.cpp", "out.affordable = state.coins >= effective_required_coin(state, soul, hooks);"),
+    ("src/gameplay/search_collection.cpp", "while (static_cast<int>(state.recent_acquired_soul_ids.size()) > kNativeRecentSoulCap)"),
+    ("src/gameplay/search_collection.cpp", "(void)state; // DemoBuild() 0x144480680 is constant false (bytes 32 c0 c3 cc)"),
+    ("src/gameplay/search_collection.cpp", "// TryAdvanceGameLevelOnRoundStart clears soul+0x31a (approval) on success"),
+    ("src/gameplay/search_collection.cpp", "NativeDrawOutput native_draw_search_assignments(const NativeDrawInput& input) {"),
+    ("src/gameplay/search_runtime.h", "int recent_soul_history_limit = 5;"),
+    ("src/gameplay/search_runtime.cpp", "clamp_int(options_.recent_soul_history_limit, 0, search::kNativeRecentSoulCap);"),
+    ("docs/gameplay/search_runtime.md", "NativeLcg32"),
 ]
 
 
