@@ -510,6 +510,8 @@ SessionPolicies default_session_policies() {
     };
     // U16 ResolveRetryButtonText override: empty -> scoring reference key.
     policies.retry_text_override_key = [](const SessionContext&) { return std::string(); };
+    // U16 ResolveRetryButtonText hide byte (+0x340): default not hidden.
+    policies.retry_text_hidden = [](const SessionContext&) { return false; };
     // G09 policy.start_game_phase intentionally empty: maybe_start_game_phase
     // uses the default deferred replace with GA_MainGameState_Start.
     return policies;
@@ -1781,6 +1783,8 @@ public:
         if (ctx.policies.retry_text_override_key) {
             input.retry_text_override_key = ctx.policies.retry_text_override_key(ctx);
         }
+        input.hide_retry_button =
+            ctx.policies.retry_text_hidden && ctx.policies.retry_text_hidden(ctx);
         const scoring::GrowthTransitionResult growth =
             scoring::simulate_growth_transition(catalog, input, ctx.scoring_hooks);
         if (growth.ok) {
@@ -2087,6 +2091,7 @@ MainGameSession::MainGameSession(SessionDependencies dependencies) {
     }
     if (!p.retry_open_level_options) p.retry_open_level_options = defaults.retry_open_level_options;
     if (!p.retry_text_override_key) p.retry_text_override_key = defaults.retry_text_override_key;
+    if (!p.retry_text_hidden) p.retry_text_hidden = defaults.retry_text_hidden;
 
     // Services: caller adapters win, deterministic memory adapters otherwise.
     if (dependencies.scripts) {
