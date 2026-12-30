@@ -1,0 +1,410 @@
+{
+  "checks": [
+    {
+      "detail": "runtime_engine.h=10205B runtime_engine.cpp=37888B",
+      "name": "source-audit:engine_files_present",
+      "ok": true,
+      "required": true
+    },
+    {
+      "detail": "header=2723233202051927393fcca95cb58bdb98b37b25dcb810ed6d249e05d8357f29 cpp=fa426480a5fa03e60aab9fb99cf73d04aa38ed74088a472c8126e6b2fe0b5b37",
+      "name": "source-audit:engine_sha256_pinned",
+      "ok": true,
+      "required": true
+    },
+    {
+      "detail": "all required types/fields/methods declared",
+      "name": "source-audit:api_surface",
+      "ok": true,
+      "required": true
+    },
+    {
+      "detail": "10/10 groups wired",
+      "name": "source-audit:real_module_groups_wired",
+      "ok": true,
+      "required": true
+    },
+    {
+      "detail": "calls=9 states=Bar,Boot,Menu,Pause,Result,SaveLoad,Search,Settings,Title",
+      "name": "source-audit:nine_state_enter_calls",
+      "ok": true,
+      "required": true
+    },
+    {
+      "detail": "bindTelemetry in initialize + finish(frame) + real observer STATE/STATE_SUMMARY log",
+      "name": "source-audit:telemetry_lifecycle",
+      "ok": true,
+      "required": true
+    },
+    {
+      "detail": "tick invokes overlay_callback; RealScreenRenderer(textures,fonts); explicit no-asset error; host sink gated on overlay_real_assets; no sink in render_overlay",
+      "name": "source-audit:overlay_seam_no_fallback",
+      "ok": true,
+      "required": true
+    },
+    {
+      "detail": "none",
+      "name": "source-audit:no_placeholder_markers",
+      "ok": true,
+      "required": true
+    },
+    {
+      "detail": "none",
+      "name": "source-audit:no_ps4_sdk_headers",
+      "ok": true,
+      "required": true
+    },
+    {
+      "detail": "runtime_engine.cpp_in_app=True missing_links=none dg_runtime_app_linked=False",
+      "name": "source-audit:cmake_engine_wiring",
+      "ok": true,
+      "required": true
+    },
+    {
+      "detail": "engine_test=True real_flow_test=True real_flow_host_guarded=True",
+      "name": "source-audit:cmake_host_test_targets",
+      "ok": true,
+      "required": true
+    },
+    {
+      "detail": "engine_test_states=9/9 real_flow_states=9/9 real_flow_modules=run_runtime_session,UiFlowRuntime,run_full_round_scenario,SearchRuntime,RuntimeStateTelemetry",
+      "name": "source-audit:host_flow_tests_cover_contract",
+      "ok": true,
+      "required": true
+    },
+    {
+      "detail": "host_test_a17=present+wired; story_test_a43=present+wired",
+      "name": "source-audit:additive_helper_tests_wired",
+      "ok": true,
+      "required": true
+    },
+    {
+      "detail": "p91-owned ps4_entry.cpp not yet wired on this branch",
+      "name": "source-audit:p91_entry_wired_optional",
+      "ok": false,
+      "required": false
+    },
+    {
+      "detail": "STATE records=9",
+      "name": "state-audit:state_records_present",
+      "ok": true,
+      "required": true
+    },
+    {
+      "detail": "distinct=9 missing=none unknown=none",
+      "name": "state-audit:all_nine_states_covered",
+      "ok": true,
+      "required": true
+    },
+    {
+      "detail": "seq 1..9 with prev chain starting None",
+      "name": "state-audit:state_sequence_ordered",
+      "ok": true,
+      "required": true
+    },
+    {
+      "detail": "final coverage=9/9",
+      "name": "state-audit:state_coverage_progression",
+      "ok": true,
+      "required": true
+    },
+    {
+      "detail": "STATE_SUMMARY records=1",
+      "name": "state-audit:summary_present_once",
+      "ok": true,
+      "required": true
+    },
+    {
+      "detail": "transitions=9 (events=9) coverage=9/9 missing=none current=save_load visits_missing=none",
+      "name": "state-audit:summary_contract",
+      "ok": true,
+      "required": true
+    },
+    {
+      "detail": "summary={'percent': 100, 'failed': 0, 'total': 167}",
+      "name": "ctest-log:ctest_summary_green",
+      "ok": true,
+      "required": true
+    },
+    {
+      "detail": "parsed_tests=167 summary_total=167 min_required=167",
+      "name": "ctest-log:ctest_total_matches",
+      "ok": true,
+      "required": true
+    },
+    {
+      "detail": "none",
+      "name": "ctest-log:ctest_no_failed_tests",
+      "ok": true,
+      "required": true
+    },
+    {
+      "detail": "dg_ps4_runtime_engine_tests=Passed; dg_ps4_runtime_real_flow_tests=Passed; dg_ps4_runtime_engine_host_tests=Passed; dg_ps4_runtime_story_flow_tests=Passed; dg_ps4_runtime_engine_trace_tests=Passed",
+      "name": "ctest-log:ctest_required_tests_passed",
+      "ok": true,
+      "required": true
+    }
+  ],
+  "command": "all",
+  "passed": true,
+  "sections": {
+    "ctest-log": {
+      "checks": [
+        {
+          "detail": "summary={'percent': 100, 'failed': 0, 'total': 167}",
+          "name": "ctest_summary_green",
+          "ok": true,
+          "required": true
+        },
+        {
+          "detail": "parsed_tests=167 summary_total=167 min_required=167",
+          "name": "ctest_total_matches",
+          "ok": true,
+          "required": true
+        },
+        {
+          "detail": "none",
+          "name": "ctest_no_failed_tests",
+          "ok": true,
+          "required": true
+        },
+        {
+          "detail": "dg_ps4_runtime_engine_tests=Passed; dg_ps4_runtime_real_flow_tests=Passed; dg_ps4_runtime_engine_host_tests=Passed; dg_ps4_runtime_story_flow_tests=Passed; dg_ps4_runtime_engine_trace_tests=Passed",
+          "name": "ctest_required_tests_passed",
+          "ok": true,
+          "required": true
+        }
+      ],
+      "command": "ctest-log",
+      "passed": true
+    },
+    "source-audit": {
+      "checks": [
+        {
+          "detail": "runtime_engine.h=10205B runtime_engine.cpp=37888B",
+          "name": "engine_files_present",
+          "ok": true,
+          "required": true
+        },
+        {
+          "detail": "header=2723233202051927393fcca95cb58bdb98b37b25dcb810ed6d249e05d8357f29 cpp=fa426480a5fa03e60aab9fb99cf73d04aa38ed74088a472c8126e6b2fe0b5b37",
+          "name": "engine_sha256_pinned",
+          "ok": true,
+          "required": true
+        },
+        {
+          "detail": "all required types/fields/methods declared",
+          "name": "api_surface",
+          "ok": true,
+          "required": true
+        },
+        {
+          "detail": "10/10 groups wired",
+          "name": "real_module_groups_wired",
+          "ok": true,
+          "required": true
+        },
+        {
+          "detail": "calls=9 states=Bar,Boot,Menu,Pause,Result,SaveLoad,Search,Settings,Title",
+          "name": "nine_state_enter_calls",
+          "ok": true,
+          "required": true
+        },
+        {
+          "detail": "bindTelemetry in initialize + finish(frame) + real observer STATE/STATE_SUMMARY log",
+          "name": "telemetry_lifecycle",
+          "ok": true,
+          "required": true
+        },
+        {
+          "detail": "tick invokes overlay_callback; RealScreenRenderer(textures,fonts); explicit no-asset error; host sink gated on overlay_real_assets; no sink in render_overlay",
+          "name": "overlay_seam_no_fallback",
+          "ok": true,
+          "required": true
+        },
+        {
+          "detail": "none",
+          "name": "no_placeholder_markers",
+          "ok": true,
+          "required": true
+        },
+        {
+          "detail": "none",
+          "name": "no_ps4_sdk_headers",
+          "ok": true,
+          "required": true
+        },
+        {
+          "detail": "runtime_engine.cpp_in_app=True missing_links=none dg_runtime_app_linked=False",
+          "name": "cmake_engine_wiring",
+          "ok": true,
+          "required": true
+        },
+        {
+          "detail": "engine_test=True real_flow_test=True real_flow_host_guarded=True",
+          "name": "cmake_host_test_targets",
+          "ok": true,
+          "required": true
+        },
+        {
+          "detail": "engine_test_states=9/9 real_flow_states=9/9 real_flow_modules=run_runtime_session,UiFlowRuntime,run_full_round_scenario,SearchRuntime,RuntimeStateTelemetry",
+          "name": "host_flow_tests_cover_contract",
+          "ok": true,
+          "required": true
+        },
+        {
+          "detail": "host_test_a17=present+wired; story_test_a43=present+wired",
+          "name": "additive_helper_tests_wired",
+          "ok": true,
+          "required": true
+        },
+        {
+          "detail": "p91-owned ps4_entry.cpp not yet wired on this branch",
+          "name": "p91_entry_wired_optional",
+          "ok": false,
+          "required": false
+        }
+      ],
+      "command": "source-audit",
+      "details": {
+        "additive_tests": {
+          "host_test_a17": "present+wired",
+          "story_test_a43": "present+wired"
+        },
+        "cmake_link_targets": [
+          "PRIVATE",
+          "PUBLIC",
+          "dg_audio",
+          "dg_boot_slice",
+          "dg_core",
+          "dg_event_runtime",
+          "dg_gameplay_session",
+          "dg_input",
+          "dg_persistence",
+          "dg_platform",
+          "dg_render",
+          "dg_replay",
+          "dg_search_runtime",
+          "dg_story",
+          "dg_ui",
+          "dg_video",
+          "dg_video_runtime",
+          "dg_warnings",
+          "dgpack"
+        ],
+        "engine_sha256": {
+          "src/ps4_app/runtime_engine.cpp": "fa426480a5fa03e60aab9fb99cf73d04aa38ed74088a472c8126e6b2fe0b5b37",
+          "src/ps4_app/runtime_engine.h": "2723233202051927393fcca95cb58bdb98b37b25dcb810ed6d249e05d8357f29"
+        },
+        "p91_entry_wired": false,
+        "real_module_groups": {
+          "assets": {
+            "missing_includes": [],
+            "missing_tokens": [],
+            "ok": true
+          },
+          "audio": {
+            "missing_includes": [],
+            "missing_tokens": [],
+            "ok": true
+          },
+          "boot": {
+            "missing_includes": [],
+            "missing_tokens": [],
+            "ok": true
+          },
+          "gameplay_session": {
+            "missing_includes": [],
+            "missing_tokens": [],
+            "ok": true
+          },
+          "input": {
+            "missing_includes": [],
+            "missing_tokens": [],
+            "ok": true
+          },
+          "overlay_renderer": {
+            "missing_includes": [],
+            "missing_tokens": [],
+            "ok": true
+          },
+          "persistence": {
+            "missing_includes": [],
+            "missing_tokens": [],
+            "ok": true
+          },
+          "story_event": {
+            "missing_includes": [],
+            "missing_tokens": [],
+            "ok": true
+          },
+          "ui_flow": {
+            "missing_includes": [],
+            "missing_tokens": [],
+            "ok": true
+          },
+          "video": {
+            "missing_includes": [],
+            "missing_tokens": [],
+            "ok": true
+          }
+        },
+        "repo_root": "C:\\dgps4-a55\\repo",
+        "state_enter_calls": [
+          "Boot",
+          "Title",
+          "Menu",
+          "Bar",
+          "Search",
+          "Result",
+          "Pause",
+          "Settings",
+          "SaveLoad"
+        ]
+      },
+      "passed": true
+    },
+    "state-audit": {
+      "checks": [
+        {
+          "detail": "STATE records=9",
+          "name": "state_records_present",
+          "ok": true,
+          "required": true
+        },
+        {
+          "detail": "distinct=9 missing=none unknown=none",
+          "name": "all_nine_states_covered",
+          "ok": true,
+          "required": true
+        },
+        {
+          "detail": "seq 1..9 with prev chain starting None",
+          "name": "state_sequence_ordered",
+          "ok": true,
+          "required": true
+        },
+        {
+          "detail": "final coverage=9/9",
+          "name": "state_coverage_progression",
+          "ok": true,
+          "required": true
+        },
+        {
+          "detail": "STATE_SUMMARY records=1",
+          "name": "summary_present_once",
+          "ok": true,
+          "required": true
+        },
+        {
+          "detail": "transitions=9 (events=9) coverage=9/9 missing=none current=save_load visits_missing=none",
+          "name": "summary_contract",
+          "ok": true,
+          "required": true
+        }
+      ],
+      "command": "state-audit",
+      "passed": true
+    }
+  }
+}
