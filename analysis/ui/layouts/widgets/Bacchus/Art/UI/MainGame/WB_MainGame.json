@@ -1,0 +1,528 @@
+{
+  "schema": "dgps4.ui_widget_layout/1",
+  "package": "/Game/Bacchus/Art/UI/MainGame/WB_MainGame",
+  "file": "Bacchus/Art/UI/MainGame/WB_MainGame.uasset",
+  "asset_name": "WB_MainGame",
+  "counts": {
+    "exports": 24,
+    "widgets": 8,
+    "widgets_reachable": 8,
+    "slot_exports": 7,
+    "widget_slots": 7,
+    "texts": 0,
+    "animations": 0,
+    "asset_refs": 2,
+    "unresolved_refs": 0,
+    "issues": 0
+  },
+  "class_hierarchy": [
+    "WB_MainGame_C",
+    "UserWidget",
+    "Widget",
+    "Visual",
+    "Object"
+  ],
+  "widget_blueprint": {
+    "class_export": "WB_MainGame_C",
+    "class_export_index": 22,
+    "parent_class": "UserWidget",
+    "class_hierarchy": [
+      "WB_MainGame_C",
+      "UserWidget",
+      "Widget",
+      "Visual",
+      "Object"
+    ],
+    "widget_tree_export": "WidgetTree",
+    "widget_tree_export_index": 23,
+    "root_widget_export": "CanvasPanel_0",
+    "animation_names": [],
+    "dynamic_binding_objects": [],
+    "cooked_property_guids": {
+      "CanvasPanel_0": "E7CE14284DF065FBA55E6E9DC9CE5830",
+      "CurrentFamRule": "DAA4D6474D7D2E6B206DF99A1E21C7DA",
+      "Dialogue Class": "02A7E13149C3461336B24295A50A1F49",
+      "RoundTurnCount": "6995DC454B6F07ECB0A78C89C70C5597",
+      "SelectGlassGuide": "E42A065E47ED9BBB554FCDBA42B9A08B",
+      "WB_Coin": "88953E8D46C435CFA145FA97DC8EA9AE"
+    },
+    "default_class_object_export": "Default__WB_MainGame_C",
+    "default_class_object_export_index": 17,
+    "defaults": {
+      "UberGraphFrame": {},
+      "Dialogue Class": {
+        "path": "/Game/Bacchus/Art/UI/MainGame/WB_MainGame_DialogueText.WB_MainGame_DialogueText_C"
+      },
+      "bHasScriptImplementedTick": false,
+      "bHasScriptImplementedPaint": false
+    },
+    "uber_graph_function": {
+      "name": "ExecuteUbergraph_WB_MainGame",
+      "class": "Function",
+      "path": "/Game/Bacchus/Art/UI/MainGame/WB_MainGame.WB_MainGame_C:ExecuteUbergraph_WB_MainGame",
+      "kind": "export",
+      "export_index": 9
+    }
+  },
+  "root_widget": "CanvasPanel_0",
+  "widgets": [
+    {
+      "path": "CanvasPanel_0",
+      "name": "CanvasPanel_0",
+      "export_index": 0,
+      "class": "CanvasPanel",
+      "class_hierarchy": [
+        "CanvasPanel",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": null,
+      "depth": 0,
+      "reachable_from_root": true,
+      "slot": null,
+      "b_is_variable": true,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "bOverride_Cursor": true
+      },
+      "children": [
+        "CanvasPanel_0/WB_Coin",
+        "CanvasPanel_0/WB_Common_OperateGuide",
+        "CanvasPanel_0/RoundTurnCount",
+        "CanvasPanel_0/CurrentFamRule",
+        "CanvasPanel_0/GameMenuOpenButton",
+        "CanvasPanel_0/SelectGlassGuide",
+        "CanvasPanel_0/StatusCheckButton"
+      ],
+      "children_count": 7
+    },
+    {
+      "path": "CanvasPanel_0/WB_Coin",
+      "name": "WB_Coin",
+      "export_index": 14,
+      "class": "WB_Coin_C",
+      "class_hierarchy": [
+        "WB_Coin_C",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_0",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "CanvasPanelSlot_4",
+        "export_index": 5,
+        "class": "CanvasPanelSlot",
+        "order": 0,
+        "layout_data": {
+          "anchors": {
+            "min": {
+              "x": 0.0,
+              "y": 0.5
+            },
+            "max": {
+              "x": 0.0,
+              "y": 0.5
+            }
+          },
+          "offsets": {
+            "left": -32.0,
+            "top": -150.0,
+            "right": 0.0,
+            "bottom": 0.0
+          },
+          "alignment": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        "auto_size": true,
+        "z_order": 0
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Collapsed",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_0/WB_Common_OperateGuide",
+      "name": "WB_Common_OperateGuide",
+      "export_index": 15,
+      "class": "WB_Common_OperateGuide_C",
+      "class_hierarchy": [
+        "WB_Common_OperateGuide_C",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_0",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "CanvasPanelSlot_3",
+        "export_index": 4,
+        "class": "CanvasPanelSlot",
+        "order": 1,
+        "layout_data": {
+          "anchors": {
+            "min": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "max": {
+              "x": 0.0,
+              "y": 1.0
+            }
+          },
+          "offsets": {
+            "left": 60.0,
+            "top": -40.0,
+            "right": 0.0,
+            "bottom": 0.0
+          },
+          "alignment": {
+            "x": 0.0,
+            "y": 1.0
+          }
+        },
+        "auto_size": true,
+        "z_order": 0
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Collapsed",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_0/RoundTurnCount",
+      "name": "RoundTurnCount",
+      "export_index": 19,
+      "class": "WB_MainGame_RountTurnCount_C",
+      "class_hierarchy": [
+        "WB_MainGame_RountTurnCount_C",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_0",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "CanvasPanelSlot_0",
+        "export_index": 1,
+        "class": "CanvasPanelSlot",
+        "order": 2,
+        "layout_data": {
+          "anchors": {
+            "min": {
+              "x": 1.0,
+              "y": 0.0
+            },
+            "max": {
+              "x": 1.0,
+              "y": 0.0
+            }
+          },
+          "offsets": {
+            "left": -50.0,
+            "top": 180.0,
+            "right": 0.0,
+            "bottom": 0.0
+          },
+          "alignment": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        "auto_size": true,
+        "z_order": 0
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "render_transform": {
+        "Scale": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      "render_transform_pivot": {
+        "x": -1.0,
+        "y": 0.0
+      },
+      "properties": {},
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_0/CurrentFamRule",
+      "name": "CurrentFamRule",
+      "export_index": 18,
+      "class": "WB_MainGame_CurrentFamRule_C",
+      "class_hierarchy": [
+        "WB_MainGame_CurrentFamRule_C",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_0",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "CanvasPanelSlot_1",
+        "export_index": 2,
+        "class": "CanvasPanelSlot",
+        "order": 3,
+        "layout_data": {
+          "anchors": {
+            "min": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "max": {
+              "x": 0.0,
+              "y": 0.0
+            }
+          },
+          "offsets": {
+            "left": 50.0,
+            "top": 187.0,
+            "right": 0.0,
+            "bottom": 0.0
+          },
+          "alignment": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        "auto_size": true,
+        "z_order": 0
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "render_transform": {
+        "Scale": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      "render_transform_pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "properties": {},
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_0/GameMenuOpenButton",
+      "name": "GameMenuOpenButton",
+      "export_index": 16,
+      "class": "WB_GameMenu_OpenButton_C",
+      "class_hierarchy": [
+        "WB_GameMenu_OpenButton_C",
+        "BCS_GameMenuOpenButton",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_0",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "CanvasPanelSlot_2",
+        "export_index": 3,
+        "class": "CanvasPanelSlot",
+        "order": 4,
+        "layout_data": {
+          "anchors": {
+            "min": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "max": {
+              "x": 0.0,
+              "y": 0.0
+            }
+          },
+          "offsets": {
+            "left": 40.0,
+            "top": 30.0,
+            "right": 125.0,
+            "bottom": 50.0
+          },
+          "alignment": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        "auto_size": false,
+        "z_order": 0
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_0/SelectGlassGuide",
+      "name": "SelectGlassGuide",
+      "export_index": 20,
+      "class": "WB_MainGame_SelectGlassGuide_C",
+      "class_hierarchy": [
+        "WB_MainGame_SelectGlassGuide_C",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_0",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "CanvasPanelSlot_5",
+        "export_index": 6,
+        "class": "CanvasPanelSlot",
+        "order": 5,
+        "layout_data": {
+          "anchors": {
+            "min": {
+              "x": 0.5,
+              "y": 1.0
+            },
+            "max": {
+              "x": 0.5,
+              "y": 1.0
+            }
+          },
+          "offsets": {
+            "left": 0.0,
+            "top": -80.0,
+            "right": 670.0,
+            "bottom": 90.0
+          },
+          "alignment": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        },
+        "auto_size": false,
+        "z_order": 0
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::HitTestInvisible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_0/StatusCheckButton",
+      "name": "StatusCheckButton",
+      "export_index": 21,
+      "class": "WB_MainGame_StatusCheckButton_C",
+      "class_hierarchy": [
+        "WB_MainGame_StatusCheckButton_C",
+        "BCS_StatusCheckButton",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_0",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "CanvasPanelSlot_6",
+        "export_index": 7,
+        "class": "CanvasPanelSlot",
+        "order": 6,
+        "layout_data": {
+          "anchors": {
+            "min": {
+              "x": 1.0,
+              "y": 0.0
+            },
+            "max": {
+              "x": 1.0,
+              "y": 0.0
+            }
+          },
+          "offsets": {
+            "left": 80.0,
+            "top": 615.0,
+            "right": 0.0,
+            "bottom": 0.0
+          },
+          "alignment": {
+            "x": 1.0,
+            "y": 0.5
+          }
+        },
+        "auto_size": true,
+        "z_order": 0
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Phase": "EBCS_StatusCheckPhase::GlassSelect",
+        "ScreenClass": {
+          "name": "WB_MainGame_StatusCheck_C",
+          "class": "WidgetBlueprintGeneratedClass",
+          "path": "/Game/Bacchus/Art/UI/MainGame/StatusCheck/WB_MainGame_StatusCheck.WB_MainGame_StatusCheck_C",
+          "kind": "import"
+        }
+      },
+      "children": [],
+      "children_count": 0
+    }
+  ],
+  "orphan_widget_paths": [],
+  "texts": [],
+  "animations": [],
+  "asset_refs": [
+    {
+      "name": "WB_MainGame_StatusCheck_C",
+      "class": "WidgetBlueprintGeneratedClass",
+      "path": "/Game/Bacchus/Art/UI/MainGame/StatusCheck/WB_MainGame_StatusCheck.WB_MainGame_StatusCheck_C",
+      "kind": "object_ref",
+      "referenced_by": [
+        "widget:CanvasPanel_0/StatusCheckButton.ScreenClass"
+      ]
+    },
+    {
+      "name": "WB_MainGame_DialogueText",
+      "class": null,
+      "path": "/Game/Bacchus/Art/UI/MainGame/WB_MainGame_DialogueText.WB_MainGame_DialogueText_C",
+      "kind": "soft_object",
+      "referenced_by": [
+        "default:Default__WB_MainGame_C.Dialogue Class"
+      ]
+    }
+  ],
+  "unresolved_refs": [],
+  "issues": [],
+  "screens": {
+    "primary": "main_hud",
+    "groups": [
+      "main_hud"
+    ]
+  }
+}
