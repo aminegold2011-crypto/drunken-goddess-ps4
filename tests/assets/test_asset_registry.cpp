@@ -1474,6 +1474,120 @@ void TestFailureModes(const fs::path& fixture_dir, const fs::path& temp_root) {
   }
 }
 
+// Lazy (index-only, on-demand payload/stream reads) and legacy eager pack
+// mounts must expose identical metadata, bytes, stream chunks and stats.
+void TestLazyPacksParity(const fs::path& fixture_dir) {
+  BeginTest("lazy_packs_parity");
+  MountOptions lazy_opts;
+  lazy_opts.asset_root = fixture_dir.string();
+  lazy_opts.lazy_packs = true;
+  AssetRegistry lazy;
+  CHECK_OK(AssetRegistry::mount(lazy_opts, lazy));
+
+  MountOptions eager_opts = lazy_opts;
+  eager_opts.lazy_packs = false;
+  AssetRegistry eager;
+  CHECK_OK(AssetRegistry::mount(eager_opts, eager));
+
+  CHECK(lazy.mounted());
+  CHECK(eager.mounted());
+  CHECK_EQ(lazy.entries().size(), eager.entries().size());
+  if (lazy.entries().size() == eager.entries().size()) {
+    for (size_t i = 0; i < lazy.entries().size(); ++i) {
+      const AssetEntry& a = lazy.entries()[i];
+      const AssetEntry& b = eager.entries()[i];
+      CHECK_EQ(a.path, b.path);
+      CHECK_EQ(a.raw_size, b.raw_size);
+      CHECK_EQ(a.size, b.size);
+      CHECK(a.residency == b.residency);
+      CHECK(a.storage == b.storage);
+      CHECK(a.codec == b.codec);
+    }
+  }
+  CHECK_EQ(lazy.stats().loads, eager.stats().loads);
+  CHECK_EQ(lazy.stats().bytes_read, eager.stats().bytes_read);
+  CHECK_EQ(lazy.stats().pinned_bytes, eager.stats().pinned_bytes);
+
+  const char* kLoadIds[] = {
+      "audio/se/click",      "data/gameplay_tables",
+      "testdata/chain/root", "fonts/glyph_atlas",
+      "data/raw_probe",      "testdata/rank/preload",
+  };
+  for (const char* id : kLoadIds) {
+    AssetBytes lazy_bytes;
+    AssetBytes eager_bytes;
+    CHECK_MSG(lazy.load(id, lazy_bytes).ok(), id);
+    CHECK_MSG(eager.load(id, eager_bytes).ok(), id);
+    CHECK(lazy_bytes != nullptr);
+    CHECK(eager_bytes != nullptr);
+    if (lazy_bytes != nullptr && eager_bytes != nullptr) {
+      CHECK(*lazy_bytes == *eager_bytes);
+    }
+  }
+  CHECK_EQ(lazy.stats().loads, eager.stats().loads);
+  CHECK_EQ(lazy.stats().cache_misses, eager.stats().cache_misses);
+  CHECK_EQ(lazy.stats().cache_hits, eager.stats().cache_hits);
+  CHECK_EQ(lazy.stats().dependency_loads, eager.stats().dependency_loads);
+  CHECK_EQ(lazy.stats().bytes_read, eager.stats().bytes_read);
+
+  const char* kStreamIds[] = {
+      "testdata/stream/probe",
+      "audio/bgm/title_theme",
+      "audio/voice/tutorial_01",
+  };
+  for (const char* id : kStreamIds) {
+    const uint32_t count = lazy.stream_chunk_count(id);
+    CHECK_EQ(count, eager.stream_chunk_count(id));
+    for (uint32_t i = 0; i < count; ++i) {
+      std::vector<uint8_t> lazy_chunk;
+      std::vector<uint8_t> eager_chunk;
+      CHECK_MSG(lazy.stream_chunk(id, i, lazy_chunk).ok(), id);
+      CHECK_MSG(eager.stream_chunk(id, i, eager_chunk).ok(), id);
+      CHECK(lazy_chunk == eager_chunk);
+
+      std::vector<uint8_t> lazy_into(lazy_chunk.size());
+      std::vector<uint8_t> eager_into(eager_chunk.size());
+      size_t lazy_size = 0;
+      size_t eager_size = 0;
+      CHECK_MSG(lazy.stream_chunk_into(id, i, lazy_into.data(),
+                                       lazy_into.size(), &lazy_size)
+                    .ok(),
+                id);
+      CHECK_MSG(eager.stream_chunk_into(id, i, eager_into.data(),
+                                        eager_into.size(), &eager_size)
+                    .ok(),
+                id);
+      CHECK_EQ(lazy_size, eager_size);
+      CHECK(lazy_into == eager_into);
+
+      if (!lazy_into.empty()) {
+        std::vector<uint8_t> too_small(lazy_into.size() - 1);
+        size_t ignored = 0;
+        CHECK_STATUS(lazy.stream_chunk_into(id, i, too_small.data(),
+                                            too_small.size(), &ignored),
+                     ErrorCode::InvalidArgument);
+        CHECK_STATUS(eager.stream_chunk_into(id, i, too_small.data(),
+                                             too_small.size(), &ignored),
+                     ErrorCode::InvalidArgument);
+      }
+    }
+  }
+  CHECK_EQ(lazy.stats().stream_reads, eager.stats().stream_reads);
+  CHECK_EQ(lazy.stats().stream_bytes, eager.stats().stream_bytes);
+
+  CHECK_OK(lazy.preload_all());
+  CHECK_OK(eager.preload_all());
+  CHECK_EQ(lazy.stats().loads, eager.stats().loads);
+  CHECK_EQ(lazy.stats().bytes_read, eager.stats().bytes_read);
+  CHECK_EQ(lazy.stats().cache_bytes, eager.stats().cache_bytes);
+  for (const AssetEntry& e : lazy.entries()) {
+    if (e.residency == AssetResidency::Preload) {
+      CHECK(lazy.is_cached(e.path));
+      CHECK(eager.is_cached(e.path));
+    }
+  }
+}
+
 }  // namespace
 
 int main(int argc, char** argv) {
@@ -1506,6 +1620,7 @@ int main(int argc, char** argv) {
   TestTypedAccessors(fixture_dir);
   TestResidencyAndDependencies(fixture_dir);
   TestCachePolicy(fixture_dir);
+  TestLazyPacksParity(fixture_dir);
   TestFailureModes(fixture_dir, temp_root);
 
   fs::remove_all(temp_root, ec);

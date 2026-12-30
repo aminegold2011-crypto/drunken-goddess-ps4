@@ -157,6 +157,11 @@ bool Ps4RuntimePorts::preparePackage(std::string* error) {
     mount_options.asset_root =
         impl_->config.asset_root.empty() ? std::string(kAssetRootDefault)
                                          : impl_->config.asset_root;
+    // Index-only packs + no whole-pack SHA scan at boot (2.4 GB bundle would
+    // exceed the 100 ms mount target in runtime_constraints.md 6.4). Pack
+    // header/index CRC-32 and per-read payload CRC-32 remain verified.
+    mount_options.lazy_packs = true;
+    mount_options.verify_pack_sha256 = impl_->config.verify_pack_sha256;
     const dg::assets::Status status =
         dg::assets::AssetRegistry::mount(mount_options, *impl_->assets);
     if (!status.ok()) {

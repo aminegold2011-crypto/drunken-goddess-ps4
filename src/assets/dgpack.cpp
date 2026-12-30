@@ -6,11 +6,22 @@
 #include <cstring>
 #include <fstream>
 #include <limits>
+#include <memory>
+#include <mutex>
 #include <utility>
 
 #include "inflate.h"
 
 namespace dg::assets {
+
+// File-backed state for packs opened with open_file_lazy(). The stream is
+// guarded by a mutex because AssetPack::read()/read_range() are const and may
+// be called from different threads (e.g. streaming worker + main thread).
+struct LazySource {
+  std::ifstream file;
+  mutable std::mutex mutex;
+  uint64_t size = 0;
+};
 
 namespace {
 
@@ -221,13 +232,23 @@ Status AssetPack::open_memory(std::vector<uint8_t> bytes, AssetPack& out) {
   return Status::Ok();
 }
 
-Status AssetPack::parse() {
-  entries_.clear();
-  lookup_.clear();
-  open_ = false;
+namespace {
 
-  const uint8_t* data = bytes_.data();
-  const size_t size = bytes_.size();
+struct HeaderInfo {
+  uint16_t major = 0;
+  uint16_t minor = 0;
+  uint32_t flags = 0;
+  uint32_t entry_count = 0;
+  uint32_t alignment = 0;
+  uint32_t index_crc = 0;
+  uint64_t index_offset = 0;
+  uint64_t index_size = 0;
+  uint64_t total_size = 0;
+};
+
+// Header validation shared by open_memory()/open_file() and open_file_lazy().
+// Keeps the original check order and error messages for both open modes.
+Status ValidatePackHeader(const uint8_t* data, uint64_t size, HeaderInfo* out) {
   if (size < kHeaderSize) {
     return Status::Error(ErrorCode::Truncated,
                          "buffer is smaller than the 64-byte dgpack header (" +
@@ -281,12 +302,12 @@ Status AssetPack::parse() {
     return Status::Error(ErrorCode::EntryTooLarge,
                          "pack total_size exceeds 8 GiB reader limit");
   }
-  if (static_cast<uint64_t>(size) < total_size) {
+  if (size < total_size) {
     return Status::Error(ErrorCode::Truncated,
                          "pack truncated: total_size=" + std::to_string(total_size) +
                              " but buffer has " + std::to_string(size) + " bytes");
   }
-  if (static_cast<uint64_t>(size) > total_size) {
+  if (size > total_size) {
     return Status::Error(ErrorCode::BadHeader,
                          "trailing bytes after declared total_size (" +
                              std::to_string(size - total_size) + " extra bytes)");
@@ -296,18 +317,125 @@ Status AssetPack::parse() {
                          "index_offset must be >= 64 and 8-byte aligned");
   }
   if (index_size < kIndexHeaderSize) {
-    return Status::Error(ErrorCode::BadHeader, "index_size is smaller than 16-byte index header");
+    return Status::Error(ErrorCode::BadHeader,
+                         "index_size is smaller than 16-byte index header");
   }
   if (index_offset > total_size || index_size > total_size - index_offset) {
-    return Status::Error(ErrorCode::BadHeader, "index section extends beyond total_size");
+    return Status::Error(ErrorCode::BadHeader,
+                         "index section extends beyond total_size");
+  }
+  out->major = major;
+  out->minor = minor;
+  out->flags = flags;
+  out->entry_count = entry_count;
+  out->index_offset = index_offset;
+  out->index_size = index_size;
+  out->total_size = total_size;
+  out->index_crc = index_crc;
+  out->alignment = alignment;
+  return Status::Ok();
+}
+
+}  // namespace
+
+Status AssetPack::open_file_lazy(const std::string& path, AssetPack& out) {
+  std::ifstream file(path, std::ios::binary | std::ios::ate);
+  if (!file) {
+    return Status::Error(ErrorCode::IoError, "cannot open pack file: " + path);
+  }
+  const std::streamoff end = file.tellg();
+  if (end < 0) {
+    return Status::Error(ErrorCode::IoError,
+                         "cannot determine size of pack file: " + path);
+  }
+  const uint64_t size = static_cast<uint64_t>(end);
+  if (size > kMaxPackSize) {
+    return Status::Error(ErrorCode::EntryTooLarge,
+                         "pack file exceeds reader limit (8 GiB): " + path);
+  }
+  if (size < kHeaderSize) {
+    return Status::Error(ErrorCode::Truncated,
+                         "buffer is smaller than the 64-byte dgpack header (" +
+                             std::to_string(size) + " bytes)");
+  }
+  uint8_t header[kHeaderSize];
+  file.seekg(0, std::ios::beg);
+  file.read(reinterpret_cast<char*>(header),
+            static_cast<std::streamsize>(kHeaderSize));
+  if (!file || static_cast<uint64_t>(file.gcount()) != kHeaderSize) {
+    return Status::Error(ErrorCode::IoError,
+                         "short read while reading pack header: " + path);
+  }
+  HeaderInfo h;
+  Status status = ValidatePackHeader(header, size, &h);
+  if (!status.ok()) return status;
+
+  // Read only the index section; payload bytes stay in the file.
+  if (h.index_size > static_cast<uint64_t>(std::numeric_limits<size_t>::max())) {
+    return Status::Error(ErrorCode::EntryTooLarge, "index section too large");
+  }
+  std::vector<uint8_t> index(static_cast<size_t>(h.index_size));
+  file.clear();
+  file.seekg(static_cast<std::streamoff>(h.index_offset), std::ios::beg);
+  if (!file) {
+    return Status::Error(ErrorCode::IoError,
+                         "cannot seek to pack index: " + path);
+  }
+  file.read(reinterpret_cast<char*>(index.data()),
+            static_cast<std::streamsize>(index.size()));
+  if (!file || file.gcount() != static_cast<std::streamsize>(index.size())) {
+    return Status::Error(ErrorCode::IoError,
+                         "short read while reading pack index: " + path);
   }
   const uint32_t actual_index_crc =
-      crc32_ieee(data + index_offset, static_cast<size_t>(index_size));
-  if (actual_index_crc != index_crc) {
+      crc32_ieee(index.data(), index.size());
+  if (actual_index_crc != h.index_crc) {
     return Status::Error(ErrorCode::BadIndexChecksum, "index CRC-32 mismatch");
   }
 
-  const uint8_t* index = data + index_offset;
+  AssetPack tmp;
+  status = tmp.parse_index(index.data(), h.flags, h.entry_count,
+                           h.index_offset, h.index_size, h.total_size,
+                           h.index_crc, h.alignment, h.major, h.minor);
+  if (!status.ok()) return status;
+  auto lazy = std::make_shared<LazySource>();
+  lazy->file = std::move(file);
+  lazy->size = size;
+  tmp.lazy_ = std::move(lazy);
+  out = std::move(tmp);
+  return Status::Ok();
+}
+
+Status AssetPack::parse() {
+  entries_.clear();
+  lookup_.clear();
+  open_ = false;
+  lazy_.reset();
+
+  const uint8_t* data = bytes_.data();
+  const uint64_t size = static_cast<uint64_t>(bytes_.size());
+  HeaderInfo h;
+  Status status = ValidatePackHeader(data, size, &h);
+  if (!status.ok()) return status;
+  const uint32_t actual_index_crc =
+      crc32_ieee(data + h.index_offset, static_cast<size_t>(h.index_size));
+  if (actual_index_crc != h.index_crc) {
+    return Status::Error(ErrorCode::BadIndexChecksum, "index CRC-32 mismatch");
+  }
+  return parse_index(data + h.index_offset, h.flags, h.entry_count,
+                     h.index_offset, h.index_size, h.total_size, h.index_crc,
+                     h.alignment, h.major, h.minor);
+}
+
+Status AssetPack::parse_index(const uint8_t* index, uint32_t flags,
+                              uint32_t entry_count, uint64_t index_offset,
+                              uint64_t index_size, uint64_t total_size,
+                              uint32_t index_crc, uint32_t alignment,
+                              uint16_t major, uint16_t minor) {
+  entries_.clear();
+  lookup_.clear();
+  open_ = false;
+
   const uint32_t index_count = ReadU32(index);
   const uint32_t path_blob_size = ReadU32(index + 4);
   const uint32_t entry_record_size = ReadU32(index + 8);
@@ -546,6 +674,43 @@ bool AssetPack::owns(const AssetInfo& info) const noexcept {
   return ((addr - base) % sizeof(AssetInfo)) == 0;
 }
 
+Status AssetPack::read_range(uint64_t offset, uint64_t length,
+                             uint8_t* dst) const {
+  if (!open_) {
+    return Status::Error(ErrorCode::InvalidArgument, "pack is not open");
+  }
+  if (offset > header_.total_size || length > header_.total_size - offset) {
+    return Status::Error(ErrorCode::OutOfBounds, "range exceeds pack size");
+  }
+  if (length == 0) return Status::Ok();
+  if (dst == nullptr) {
+    return Status::Error(ErrorCode::InvalidArgument,
+                         "destination buffer is null");
+  }
+  if (lazy_ != nullptr) {
+    std::lock_guard<std::mutex> lock(lazy_->mutex);
+    lazy_->file.clear();
+    lazy_->file.seekg(static_cast<std::streamoff>(offset), std::ios::beg);
+    if (!lazy_->file) {
+      return Status::Error(ErrorCode::IoError, "cannot seek in pack file");
+    }
+    lazy_->file.read(reinterpret_cast<char*>(dst),
+                     static_cast<std::streamsize>(length));
+    if (!lazy_->file ||
+        static_cast<uint64_t>(lazy_->file.gcount()) != length) {
+      return Status::Error(ErrorCode::IoError, "short read from pack file");
+    }
+    return Status::Ok();
+  }
+  if (offset > bytes_.size() ||
+      length > static_cast<uint64_t>(bytes_.size()) - offset) {
+    return Status::Error(ErrorCode::OutOfBounds, "range exceeds pack size");
+  }
+  std::memcpy(dst, bytes_.data() + static_cast<size_t>(offset),
+              static_cast<size_t>(length));
+  return Status::Ok();
+}
+
 Status AssetPack::read(const AssetInfo& info, std::vector<uint8_t>& out) const {
   if (!open_) {
     return Status::Error(ErrorCode::InvalidArgument, "pack is not open");
@@ -554,19 +719,37 @@ Status AssetPack::read(const AssetInfo& info, std::vector<uint8_t>& out) const {
     return Status::Error(ErrorCode::InvalidArgument,
                          "AssetInfo does not belong to this pack");
   }
-  const size_t pack_size = bytes_.size();
-  if (info.offset > pack_size ||
-      info.stored_size > static_cast<uint64_t>(pack_size) - info.offset) {
-    return Status::Error(ErrorCode::OutOfBounds, "entry payload outside pack bounds");
+  std::vector<uint8_t> stored_lazy;
+  const uint8_t* src = nullptr;
+  if (lazy_ != nullptr) {
+    if (info.stored_size > std::numeric_limits<size_t>::max()) {
+      return Status::Error(ErrorCode::EntryTooLarge, "entry stored_size too large");
+    }
+    stored_lazy.resize(static_cast<size_t>(info.stored_size));
+    if (!stored_lazy.empty()) {
+      Status read_status =
+          read_range(info.offset, info.stored_size, stored_lazy.data());
+      if (!read_status.ok()) return read_status;
+    }
+    src = stored_lazy.data();
+  } else {
+    if (info.offset > bytes_.size() ||
+        info.stored_size >
+            static_cast<uint64_t>(bytes_.size()) - info.offset) {
+      return Status::Error(ErrorCode::OutOfBounds,
+                           "entry payload outside pack bounds");
+    }
+    src = bytes_.data() + static_cast<size_t>(info.offset);
   }
-  const uint8_t* src = bytes_.data() + static_cast<size_t>(info.offset);
   std::vector<uint8_t> decoded;
   if (info.compression == Compression::Stored) {
     if (info.stored_size != info.raw_size) {
       return Status::Error(ErrorCode::SizeMismatch,
                            "stored entry stored_size != raw_size");
     }
-    decoded.assign(src, src + static_cast<size_t>(info.stored_size));
+    if (info.stored_size != 0) {
+      decoded.assign(src, src + static_cast<size_t>(info.stored_size));
+    }
   } else if (info.compression == Compression::Zlib) {
     if (info.raw_size > kMaxEntryRawSize) {
       return Status::Error(ErrorCode::EntryTooLarge, "entry raw_size exceeds 1 GiB limit");

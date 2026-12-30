@@ -29,6 +29,10 @@ struct Ps4RuntimeConfig {
   bool pace_frames = true;
   // Empty uses the platform default (/app0/assets, manifest.json).
   std::string asset_root;
+  // Stream-verify every whole pack SHA-256 at mount. Off for the boot path
+  // (2.4 GB bundle would add ~121 s at the 20 MB/s HDD budget); pack
+  // header/index CRC-32 and every payload CRC-32 stay verified regardless.
+  bool verify_pack_sha256 = false;
   // Empty probes /app0/movies/prepared_movies_manifest.json,
   // /app0/assets/prepared_movies_manifest.json and
   // /app0/prepared_movies_manifest.json.

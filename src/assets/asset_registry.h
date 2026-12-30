@@ -313,6 +313,11 @@ class AssetRegistry {
     std::string manifest_name = kManifestFileName;
     // Verify whole-pack SHA-256 against packs[].sha256 at mount (default on).
     bool verify_pack_sha256 = true;
+    // Open pack files index-only and read entry payloads / stream chunks on
+    // demand (default on). This keeps only headers + indexes resident instead
+    // of whole pack files (the shipping bundle's packs total ~2.4 GB). Set to
+    // false for the legacy behavior that loads every pack into memory at mount.
+    bool lazy_packs = true;
     // Verify loose-file SHA-256 at mount when true (size is always checked).
     bool verify_loose_sha256 = false;
     // Verify per-entry raw payload SHA-256 on load when manifest declares it.

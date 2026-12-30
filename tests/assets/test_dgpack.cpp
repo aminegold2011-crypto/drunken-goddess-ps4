@@ -437,6 +437,154 @@ void TestReadErrors(const std::string& fixture_path) {
   CHECK(pack.find("textures/gradient_r8.bin") != nullptr);
 }
 
+void TestLazyOpen(const std::string& fixture_path,
+                  const std::vector<uint8_t>& fixture_bytes) {
+  BeginTest("lazy_open");
+  AssetPack eager;
+  CHECK_OK(AssetPack::open_file(fixture_path, eager));
+  AssetPack lazy;
+  CHECK_OK(AssetPack::open_file_lazy(fixture_path, lazy));
+  CHECK(eager.is_open());
+  CHECK(lazy.is_open());
+  CHECK(!eager.is_lazy());
+  CHECK(lazy.is_lazy());
+  CHECK(lazy.bytes().empty());
+  CHECK(!eager.bytes().empty());
+
+  // Header and entry table must be identical between eager and lazy open.
+  const PackHeader& eh = eager.header();
+  const PackHeader& lh = lazy.header();
+  CHECK_EQ(lh.version_major, eh.version_major);
+  CHECK_EQ(lh.version_minor, eh.version_minor);
+  CHECK_EQ(lh.flags, eh.flags);
+  CHECK_EQ(lh.entry_count, eh.entry_count);
+  CHECK_EQ(lh.index_offset, eh.index_offset);
+  CHECK_EQ(lh.index_size, eh.index_size);
+  CHECK_EQ(lh.total_size, eh.total_size);
+  CHECK_EQ(lh.index_crc32, eh.index_crc32);
+  CHECK_EQ(lh.alignment, eh.alignment);
+  CHECK_EQ(lazy.entries().size(), eager.entries().size());
+  if (lazy.entries().size() == eager.entries().size()) {
+    for (size_t i = 0; i < eager.entries().size(); ++i) {
+      const AssetInfo& a = eager.entries()[i];
+      const AssetInfo& b = lazy.entries()[i];
+      CHECK_EQ(b.path, a.path);
+      CHECK(b.type == a.type);
+      CHECK(b.compression == a.compression);
+      CHECK_EQ(b.offset, a.offset);
+      CHECK_EQ(b.stored_size, a.stored_size);
+      CHECK_EQ(b.raw_size, a.raw_size);
+      CHECK_EQ(b.crc32, a.crc32);
+    }
+  }
+
+  // Every entry (stored, zlib, empty, zlib-empty) decodes byte-identically.
+  for (const AssetInfo& info : eager.entries()) {
+    std::vector<uint8_t> eager_payload;
+    std::vector<uint8_t> lazy_payload;
+    CHECK_OK(eager.read(info, eager_payload));
+    const AssetInfo* lazy_info = lazy.find(info.path);
+    CHECK(lazy_info != nullptr);
+    if (lazy_info == nullptr) continue;
+    CHECK_OK(lazy.read(*lazy_info, lazy_payload));
+    CHECK(lazy_payload == eager_payload);
+  }
+  for (const char* path : {"misc/empty.bin", "misc/empty_zlib.bin"}) {
+    const AssetInfo* li = lazy.find(path);
+    CHECK(li != nullptr);
+    if (li != nullptr) {
+      std::vector<uint8_t> out;
+      CHECK_OK(lazy.read(*li, out));
+      CHECK(out.empty());
+    }
+  }
+
+  // read_range matches the in-memory bytes and enforces bounds.
+  const uint64_t total = eager.header().total_size;
+  std::vector<uint8_t> whole(total);
+  CHECK_OK(eager.read_range(0, total, whole.data()));
+  CHECK(whole == eager.bytes());
+  std::vector<uint8_t> lazy_whole(total);
+  CHECK_OK(lazy.read_range(0, total, lazy_whole.data()));
+  CHECK(lazy_whole == eager.bytes());
+  const uint64_t off = 97;
+  const uint64_t len = 311;
+  std::vector<uint8_t> eager_slice(len), lazy_slice(len);
+  CHECK_OK(eager.read_range(off, len, eager_slice.data()));
+  CHECK_OK(lazy.read_range(off, len, lazy_slice.data()));
+  CHECK(lazy_slice == eager_slice);
+  CHECK_OK(lazy.read_range(total - 1, 1, lazy_slice.data()));
+  CHECK_OK(lazy.read_range(total, 0, lazy_slice.data()));
+  CHECK_STATUS(lazy.read_range(total, 1, lazy_slice.data()),
+               ErrorCode::OutOfBounds);
+  CHECK_STATUS(lazy.read_range(total + 1, 0, lazy_slice.data()),
+               ErrorCode::OutOfBounds);
+  CHECK_STATUS(lazy.read_range(1, total, lazy_slice.data()),
+               ErrorCode::OutOfBounds);
+  CHECK_STATUS(lazy.read_range(0, 4, nullptr), ErrorCode::InvalidArgument);
+  AssetPack closed;
+  CHECK_STATUS(closed.read_range(0, 1, lazy_slice.data()),
+               ErrorCode::InvalidArgument);
+
+  // Corrupted payload: lazy read fails CRC exactly like the in-memory reader.
+  {
+    const AssetInfo* target = nullptr;
+    for (const AssetInfo& info : eager.entries()) {
+      if (info.compression == Compression::Stored && info.stored_size > 0) {
+        target = &info;
+        break;
+      }
+    }
+    CHECK(target != nullptr);
+    if (target != nullptr) {
+      std::vector<uint8_t> corrupted = fixture_bytes;
+      corrupted[static_cast<size_t>(target->offset)] ^= 0x5A;
+      const std::string tmp =
+          (std::filesystem::temp_directory_path() /
+           "dgpack_lazy_corrupt_test.dgpack").string();
+      {
+        std::ofstream out(tmp, std::ios::binary | std::ios::trunc);
+        out.write(reinterpret_cast<const char*>(corrupted.data()),
+                  static_cast<std::streamsize>(corrupted.size()));
+      }
+      AssetPack corrupt_lazy;
+      CHECK_OK(AssetPack::open_file_lazy(tmp, corrupt_lazy));
+      const AssetInfo* corrupt_info = corrupt_lazy.find(target->path);
+      CHECK(corrupt_info != nullptr);
+      if (corrupt_info != nullptr) {
+        std::vector<uint8_t> out;
+        CHECK_STATUS(corrupt_lazy.read(*corrupt_info, out),
+                     ErrorCode::ChecksumMismatch);
+      }
+      std::error_code ec;
+      std::filesystem::remove(tmp, ec);
+    }
+  }
+
+  // Bad magic: lazy open propagates the header error and leaves `out` intact.
+  {
+    std::vector<uint8_t> bad = fixture_bytes;
+    bad[0] = 0;
+    const std::string tmp =
+        (std::filesystem::temp_directory_path() /
+         "dgpack_lazy_badmagic_test.dgpack").string();
+    {
+      std::ofstream out(tmp, std::ios::binary | std::ios::trunc);
+      out.write(reinterpret_cast<const char*>(bad.data()),
+                static_cast<std::streamsize>(bad.size()));
+    }
+    AssetPack keep;
+    CHECK_OK(AssetPack::open_file_lazy(fixture_path, keep));
+    const size_t before = keep.entries().size();
+    CHECK_STATUS(AssetPack::open_file_lazy(tmp, keep), ErrorCode::BadMagic);
+    CHECK(keep.is_open());
+    CHECK(keep.is_lazy());
+    CHECK_EQ(keep.entries().size(), before);
+    std::error_code ec;
+    std::filesystem::remove(tmp, ec);
+  }
+}
+
 void TestEmptyPackInMemory() {
   BeginTest("empty_pack_in_memory");
   auto make_empty = [](uint32_t alignment) {
@@ -1043,6 +1191,7 @@ int main(int argc, char** argv) {
   TestFixtureEntries(fixture_path);
   TestReadAllEntries(fixture_path, source_dir);
   TestReadErrors(fixture_path);
+  TestLazyOpen(fixture_path, fixture_bytes);
   TestEmptyPackInMemory();
   TestCorruptionMatrix(fixture_bytes);
   TestFuzzRobustness(fixture_bytes);

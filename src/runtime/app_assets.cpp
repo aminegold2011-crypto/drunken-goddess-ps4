@@ -120,7 +120,12 @@ bool mount_app_assets(AppAssets& out, const std::string& assets_dir,
   dg::assets::AssetRegistry::MountOptions options;
   options.asset_root = assets_dir;
   options.manifest_name = manifest_name;
-  options.verify_pack_sha256 = true;
+  // Boot budget (runtime_constraints.md 6.3/6.4): do not hash every whole pack
+  // at mount (the shipping bundle is ~2.4 GB). Packs mount index-only; pack
+  // header/index CRC-32, entry catalog and each read payload CRC-32 are still
+  // verified, and per-entry SHA-256 can be enabled via verify_entry_sha256.
+  options.verify_pack_sha256 = false;
+  options.lazy_packs = true;
   options.verify_loose_sha256 = false;
   options.verify_entry_sha256 = false;
   options.validate_loose_on_mount = true;

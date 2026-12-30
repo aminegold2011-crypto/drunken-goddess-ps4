@@ -1,0 +1,126 @@
+{
+  "schema": "p34.synthetic-bundle/1",
+  "source_manifest": "analysis/bundle/manifest.json",
+  "generated_manifest": "C:/dgps4-a15/synth-assets/manifest.json",
+  "elapsed_sec": 9.305,
+  "packs": 10,
+  "packed_entries": 2548,
+  "loose_entries": 85,
+  "total_logical_bytes": 2308228829,
+  "real_manifest_total_bytes": 2424889454,
+  "logical_ratio_vs_real": 0.95189,
+  "total_allocated_bytes": 9437184,
+  "pack_info": {
+    "core": {
+      "path": "packs/core.dgpack",
+      "bytes": 915955,
+      "real_manifest_bytes": 915955,
+      "allocated_on_disk": 65536,
+      "entry_count": 6,
+      "index_size": 427,
+      "zlib_entries": 0,
+      "zlib_stored_bytes": 0,
+      "sha256": "7d9ec5a2ceffd88bdc609c1b667b53f4f0547b6c806d82936e071a6ed264b81f"
+    },
+    "data": {
+      "path": "packs/data.dgpack",
+      "bytes": 110620,
+      "real_manifest_bytes": 2321633,
+      "allocated_on_disk": 65536,
+      "entry_count": 370,
+      "index_size": 31474,
+      "zlib_entries": 370,
+      "zlib_stored_bytes": 76147,
+      "sha256": "a399649fdeb4be472d3458d555b2d1bff31522d4e3c989c62636f8b357e2a0de"
+    },
+    "fonts": {
+      "path": "packs/fonts.dgpack",
+      "bytes": 345918,
+      "real_manifest_bytes": 41789450,
+      "allocated_on_disk": 65536,
+      "entry_count": 15,
+      "index_size": 1094,
+      "zlib_entries": 15,
+      "zlib_stored_bytes": 344661,
+      "sha256": "aad93f1668d7d1c3285037b26c53b73149409bcf621bbce0551a7796bda0fb18"
+    },
+    "ui": {
+      "path": "packs/ui.dgpack",
+      "bytes": 71474816,
+      "real_manifest_bytes": 73603712,
+      "allocated_on_disk": 327680,
+      "entry_count": 131,
+      "index_size": 13831,
+      "zlib_entries": 13,
+      "zlib_stored_bytes": 100984,
+      "sha256": "a898a73c4493f1c07b874bcf7558285e5766c4742dd40d3c7e906db79e19b430"
+    },
+    "audio": {
+      "path": "packs/audio.dgpack",
+      "bytes": 5059540,
+      "real_manifest_bytes": 5059540,
+      "allocated_on_disk": 65536,
+      "entry_count": 6,
+      "index_size": 388,
+      "zlib_entries": 0,
+      "zlib_stored_bytes": 0,
+      "sha256": "c21bfd5bbcbe5315a5b117112ad7cf0123cf5d183e1cb5e5246d4e108617482b"
+    },
+    "audio_bgm": {
+      "path": "packs/audio_bgm.dgpack",
+      "bytes": 566989288,
+      "real_manifest_bytes": 566989288,
+      "allocated_on_disk": 2228224,
+      "entry_count": 31,
+      "index_size": 2032,
+      "zlib_entries": 0,
+      "zlib_stored_bytes": 0,
+      "sha256": "c728c5dd7d6fdadcb5c89fc888c3069dd7801b86387e8ab62ba504bbce381ed4"
+    },
+    "audio_se": {
+      "path": "packs/audio_se.dgpack",
+      "bytes": 59436256,
+      "real_manifest_bytes": 59436256,
+      "allocated_on_disk": 262144,
+      "entry_count": 144,
+      "index_size": 10285,
+      "zlib_entries": 0,
+      "zlib_stored_bytes": 0,
+      "sha256": "40616f97b1728482f0cc689a5cf907f1c4c864d669c4f1e1be15cffd93c9db7d"
+    },
+    "audio_voice": {
+      "path": "packs/audio_voice.dgpack",
+      "bytes": 357592160,
+      "real_manifest_bytes": 358782048,
+      "allocated_on_disk": 1441792,
+      "entry_count": 709,
+      "index_size": 57527,
+      "zlib_entries": 0,
+      "zlib_stored_bytes": 0,
+      "sha256": "16b46a9a6dc0f47e4d343c51d3ad89eeaf232a6947d3d63f83d21e785261bd9b"
+    },
+    "textures": {
+      "path": "packs/textures.dgpack",
+      "bytes": 995137280,
+      "real_manifest_bytes": 1064824576,
+      "allocated_on_disk": 3932160,
+      "entry_count": 1047,
+      "index_size": 129971,
+      "zlib_entries": 64,
+      "zlib_stored_bytes": 6428148,
+      "sha256": "29aed261758786afa59e5d14c76a015aa224e8976c49fb57944568a8af72ee59"
+    },
+    "misc": {
+      "path": "packs/misc.dgpack",
+      "bytes": 251166996,
+      "real_manifest_bytes": 251166996,
+      "allocated_on_disk": 983040,
+      "entry_count": 89,
+      "index_size": 6724,
+      "zlib_entries": 0,
+      "zlib_stored_bytes": 0,
+      "sha256": "cb5f65738e78b9d7ff979a74456fd8cf5279ee92a84ba6080e2924524b4bf3dc"
+    }
+  },
+  "note": "zero-filled sparse payloads; zlib streams of zeros; per-entry sha256 inherited and not matching synthetic data"
+}

@@ -15,6 +15,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <memory>
 #include <optional>
 #include <string>
 #include <string_view>
@@ -22,6 +23,11 @@
 #include <vector>
 
 namespace dg::assets {
+
+// Opaque file-backed state used by index-only (lazy) packs. Defined in
+// dgpack.cpp; shared_ptr keeps AssetPack movable without exposing <fstream> or
+// <mutex> in this header.
+struct LazySource;
 
 // ---------------------------------------------------------------------------
 // Format constants (dgpack v1.0)
@@ -173,16 +179,33 @@ class AssetPack {
   AssetPack& operator=(const AssetPack&) = delete;
 
   // Open a pack from a file on disk. On failure `out` is left unchanged.
+  // This reads the whole pack into memory (retained until the pack is closed).
   static Status open_file(const std::string& path, AssetPack& out);
+
+  // Open a pack from a file on disk in index-only ("lazy") mode: only the
+  // 64-byte header and the index section are read; payload bytes stay in the
+  // file and are read on demand by read() / read_range(). Validates the same
+  // header, index, CRC and overlap rules as open_file(). On failure `out` is
+  // left unchanged.
+  static Status open_file_lazy(const std::string& path, AssetPack& out);
 
   // Open a pack from an owned memory buffer (also used by PS4 mmap/IO
   // integrations and tests). On failure `out` is left unchanged.
   static Status open_memory(std::vector<uint8_t> bytes, AssetPack& out);
 
   bool is_open() const noexcept { return open_; }
+  // True when opened with open_file_lazy(): payload bytes are not resident
+  // and bytes() returns an empty vector; read()/read_range() hit the file.
+  bool is_lazy() const noexcept { return lazy_ != nullptr; }
   const PackHeader& header() const noexcept { return header_; }
   const std::vector<AssetInfo>& entries() const noexcept { return entries_; }
   const std::vector<uint8_t>& bytes() const noexcept { return bytes_; }
+
+  // Copy `length` raw bytes at absolute pack offset `offset` into `dst`
+  // (bounds-checked against the pack size). Works for lazy and in-memory
+  // packs; used for residency=stream reads. Returns OutOfBounds when the range
+  // exceeds the pack, IoError on a failed file read.
+  Status read_range(uint64_t offset, uint64_t length, uint8_t* dst) const;
 
   // Exact lookup. The query is normalized with normalize_path(); returns
   // nullptr when the path is invalid or not present.
@@ -214,11 +237,16 @@ class AssetPack {
 
  private:
   Status parse();
+  Status parse_index(const uint8_t* index, uint32_t flags, uint32_t entry_count,
+                     uint64_t index_offset, uint64_t index_size,
+                     uint64_t total_size, uint32_t index_crc,
+                     uint32_t alignment, uint16_t major, uint16_t minor);
   bool owns(const AssetInfo& info) const noexcept;
   const AssetInfo* find_normalized(const std::string& canonical) const noexcept;
 
   bool open_ = false;
   PackHeader header_{};
+  std::shared_ptr<LazySource> lazy_;
   std::vector<AssetInfo> entries_;
   std::vector<uint8_t> bytes_;
   // Sorted (canonical path -> index into entries_) pairs for O(log n) lookup.
