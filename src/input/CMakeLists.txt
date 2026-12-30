@@ -17,6 +17,7 @@ set(_dg_input_sources
   ps4_user_service.cpp
   raw_input.cpp
   scripted_backend.cpp
+  uinav_repeat.cpp
 )
 
 # The shared core above is portable and always built. The OpenOrbis PS4 glue

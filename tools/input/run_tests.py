@@ -45,6 +45,7 @@ CPP_SOURCES = [
     "ps4_user_service_sce.cpp",
     "raw_input.cpp",
     "scripted_backend.cpp",
+    "uinav_repeat.cpp",
 ]
 TEST_SOURCES = [
     "fake_sce_pad.cpp",
@@ -58,6 +59,7 @@ TEST_SOURCES = [
     "test_ps4_input.cpp",
     "test_ps4_integration.cpp",
     "test_scripted.cpp",
+    "test_uinav_repeat.cpp",
 ]
 
 

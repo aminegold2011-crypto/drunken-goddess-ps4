@@ -31,6 +31,7 @@ add_executable(dg_input_tests
   test_ps4_input.cpp
   test_ps4_integration.cpp
   test_scripted.cpp
+  test_uinav_repeat.cpp
 )
 
 target_include_directories(dg_input_tests PRIVATE fake_orbis)

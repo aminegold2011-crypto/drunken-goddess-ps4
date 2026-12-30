@@ -1,0 +1,730 @@
+{
+  "algorithm": [
+    "dt = float32(dt_input)",
+    "state=1, timer=0.0f",
+    "each tick: if state==1: timer=f32(timer+dt); if timer>=0.5f: record fire phase=1 with before=timer, after=f32(timer-0.5f); timer=after; state=2",
+    "each tick: elif state==2: timer=f32(timer+dt); if timer>=0.15f: record fire phase=2 with before=timer, after=f32(timer-0.15f); timer=after"
+  ],
+  "cases": [
+    {
+      "dt": 0.016666666666666666,
+      "dt_f32": 0.01666666753590107,
+      "dt_f32_hex": "0x3c888889",
+      "final_state": 2,
+      "final_timer_hex": "0x34400000",
+      "fire_count": 11,
+      "fires": [
+        {
+          "phase": 1,
+          "tick": 29,
+          "timer_after_hex": "0x34400000",
+          "timer_before_hex": "0x3f000003"
+        },
+        {
+          "phase": 2,
+          "tick": 38,
+          "timer_after_hex": "0x34400000",
+          "timer_before_hex": "0x3e1999a6"
+        },
+        {
+          "phase": 2,
+          "tick": 47,
+          "timer_after_hex": "0x34400000",
+          "timer_before_hex": "0x3e1999a6"
+        },
+        {
+          "phase": 2,
+          "tick": 56,
+          "timer_after_hex": "0x34400000",
+          "timer_before_hex": "0x3e1999a6"
+        },
+        {
+          "phase": 2,
+          "tick": 65,
+          "timer_after_hex": "0x34400000",
+          "timer_before_hex": "0x3e1999a6"
+        },
+        {
+          "phase": 2,
+          "tick": 74,
+          "timer_after_hex": "0x34400000",
+          "timer_before_hex": "0x3e1999a6"
+        },
+        {
+          "phase": 2,
+          "tick": 83,
+          "timer_after_hex": "0x34400000",
+          "timer_before_hex": "0x3e1999a6"
+        },
+        {
+          "phase": 2,
+          "tick": 92,
+          "timer_after_hex": "0x34400000",
+          "timer_before_hex": "0x3e1999a6"
+        },
+        {
+          "phase": 2,
+          "tick": 101,
+          "timer_after_hex": "0x34400000",
+          "timer_before_hex": "0x3e1999a6"
+        },
+        {
+          "phase": 2,
+          "tick": 110,
+          "timer_after_hex": "0x34400000",
+          "timer_before_hex": "0x3e1999a6"
+        },
+        {
+          "phase": 2,
+          "tick": 119,
+          "timer_after_hex": "0x34400000",
+          "timer_before_hex": "0x3e1999a6"
+        }
+      ],
+      "fires_sha256": "694fcc3f9345993dc5aa2c2b8d5f7aa8ecaf11e15da14da5b71b2182fd9cf610",
+      "ticks": 120
+    },
+    {
+      "dt": 0.02,
+      "dt_f32": 0.019999999552965164,
+      "dt_f32_hex": "0x3ca3d70a",
+      "final_state": 2,
+      "final_timer_hex": "0x3dccccb0",
+      "fire_count": 13,
+      "fires": [
+        {
+          "phase": 1,
+          "tick": 24,
+          "timer_after_hex": "0x33800000",
+          "timer_before_hex": "0x3f000001"
+        },
+        {
+          "phase": 2,
+          "tick": 32,
+          "timer_after_hex": "0x3c23d730",
+          "timer_before_hex": "0x3e23d70d"
+        },
+        {
+          "phase": 2,
+          "tick": 39,
+          "timer_after_hex": "0x32800000",
+          "timer_before_hex": "0x3e19999b"
+        },
+        {
+          "phase": 2,
+          "tick": 47,
+          "timer_after_hex": "0x3c23d700",
+          "timer_before_hex": "0x3e23d70a"
+        },
+        {
+          "phase": 2,
+          "tick": 55,
+          "timer_after_hex": "0x3ca3d6f8",
+          "timer_before_hex": "0x3e2e1479"
+        },
+        {
+          "phase": 2,
+          "tick": 62,
+          "timer_after_hex": "0x3c23d6d0",
+          "timer_before_hex": "0x3e23d707"
+        },
+        {
+          "phase": 2,
+          "tick": 70,
+          "timer_after_hex": "0x3ca3d6e0",
+          "timer_before_hex": "0x3e2e1476"
+        },
+        {
+          "phase": 2,
+          "tick": 77,
+          "timer_after_hex": "0x3c23d6a0",
+          "timer_before_hex": "0x3e23d704"
+        },
+        {
+          "phase": 2,
+          "tick": 85,
+          "timer_after_hex": "0x3ca3d6c8",
+          "timer_before_hex": "0x3e2e1473"
+        },
+        {
+          "phase": 2,
+          "tick": 92,
+          "timer_after_hex": "0x3c23d670",
+          "timer_before_hex": "0x3e23d701"
+        },
+        {
+          "phase": 2,
+          "tick": 100,
+          "timer_after_hex": "0x3ca3d6b0",
+          "timer_before_hex": "0x3e2e1470"
+        },
+        {
+          "phase": 2,
+          "tick": 107,
+          "timer_after_hex": "0x3c23d640",
+          "timer_before_hex": "0x3e23d6fe"
+        },
+        {
+          "phase": 2,
+          "tick": 115,
+          "timer_after_hex": "0x3ca3d698",
+          "timer_before_hex": "0x3e2e146d"
+        }
+      ],
+      "fires_sha256": "7327bf2fe4ab590a0c134049bf65dcbc3b4716ce1de24d5d69cfb74a8db3cf40",
+      "ticks": 120
+    },
+    {
+      "dt": 0.01,
+      "dt_f32": 0.009999999776482582,
+      "dt_f32_hex": "0x3c23d70a",
+      "final_state": 2,
+      "final_timer_hex": "0x3dccccb2",
+      "fire_count": 5,
+      "fires": [
+        {
+          "phase": 1,
+          "tick": 50,
+          "timer_after_hex": "0x3c23d640",
+          "timer_before_hex": "0x3f028f59"
+        },
+        {
+          "phase": 2,
+          "tick": 65,
+          "timer_after_hex": "0x3c23d640",
+          "timer_before_hex": "0x3e23d6fe"
+        },
+        {
+          "phase": 2,
+          "tick": 80,
+          "timer_after_hex": "0x3c23d640",
+          "timer_before_hex": "0x3e23d6fe"
+        },
+        {
+          "phase": 2,
+          "tick": 95,
+          "timer_after_hex": "0x3c23d640",
+          "timer_before_hex": "0x3e23d6fe"
+        },
+        {
+          "phase": 2,
+          "tick": 110,
+          "timer_after_hex": "0x3c23d640",
+          "timer_before_hex": "0x3e23d6fe"
+        }
+      ],
+      "fires_sha256": "94c3e45ee06b9056c08dc2a80c51518e1003f7a00a8d0114b889b047a10ac9a8",
+      "ticks": 120
+    },
+    {
+      "dt": 0.03333333333333333,
+      "dt_f32": 0.03333333507180214,
+      "dt_f32_hex": "0x3d088889",
+      "final_state": 2,
+      "final_timer_hex": "0x3d4ccccd",
+      "fire_count": 24,
+      "fires": [
+        {
+          "phase": 1,
+          "tick": 14,
+          "timer_after_hex": "0x00000000",
+          "timer_before_hex": "0x3f000000"
+        },
+        {
+          "phase": 2,
+          "tick": 19,
+          "timer_after_hex": "0x3c888888",
+          "timer_before_hex": "0x3e2aaaab"
+        },
+        {
+          "phase": 2,
+          "tick": 23,
+          "timer_after_hex": "0x00000000",
+          "timer_before_hex": "0x3e19999a"
+        },
+        {
+          "phase": 2,
+          "tick": 28,
+          "timer_after_hex": "0x3c888888",
+          "timer_before_hex": "0x3e2aaaab"
+        },
+        {
+          "phase": 2,
+          "tick": 32,
+          "timer_after_hex": "0x00000000",
+          "timer_before_hex": "0x3e19999a"
+        },
+        {
+          "phase": 2,
+          "tick": 37,
+          "timer_after_hex": "0x3c888888",
+          "timer_before_hex": "0x3e2aaaab"
+        },
+        {
+          "phase": 2,
+          "tick": 41,
+          "timer_after_hex": "0x00000000",
+          "timer_before_hex": "0x3e19999a"
+        },
+        {
+          "phase": 2,
+          "tick": 46,
+          "timer_after_hex": "0x3c888888",
+          "timer_before_hex": "0x3e2aaaab"
+        },
+        {
+          "phase": 2,
+          "tick": 50,
+          "timer_after_hex": "0x00000000",
+          "timer_before_hex": "0x3e19999a"
+        },
+        {
+          "phase": 2,
+          "tick": 55,
+          "timer_after_hex": "0x3c888888",
+          "timer_before_hex": "0x3e2aaaab"
+        },
+        {
+          "phase": 2,
+          "tick": 59,
+          "timer_after_hex": "0x00000000",
+          "timer_before_hex": "0x3e19999a"
+        },
+        {
+          "phase": 2,
+          "tick": 64,
+          "timer_after_hex": "0x3c888888",
+          "timer_before_hex": "0x3e2aaaab"
+        },
+        {
+          "phase": 2,
+          "tick": 68,
+          "timer_after_hex": "0x00000000",
+          "timer_before_hex": "0x3e19999a"
+        },
+        {
+          "phase": 2,
+          "tick": 73,
+          "timer_after_hex": "0x3c888888",
+          "timer_before_hex": "0x3e2aaaab"
+        },
+        {
+          "phase": 2,
+          "tick": 77,
+          "timer_after_hex": "0x00000000",
+          "timer_before_hex": "0x3e19999a"
+        },
+        {
+          "phase": 2,
+          "tick": 82,
+          "timer_after_hex": "0x3c888888",
+          "timer_before_hex": "0x3e2aaaab"
+        },
+        {
+          "phase": 2,
+          "tick": 86,
+          "timer_after_hex": "0x00000000",
+          "timer_before_hex": "0x3e19999a"
+        },
+        {
+          "phase": 2,
+          "tick": 91,
+          "timer_after_hex": "0x3c888888",
+          "timer_before_hex": "0x3e2aaaab"
+        },
+        {
+          "phase": 2,
+          "tick": 95,
+          "timer_after_hex": "0x00000000",
+          "timer_before_hex": "0x3e19999a"
+        },
+        {
+          "phase": 2,
+          "tick": 100,
+          "timer_after_hex": "0x3c888888",
+          "timer_before_hex": "0x3e2aaaab"
+        },
+        {
+          "phase": 2,
+          "tick": 104,
+          "timer_after_hex": "0x00000000",
+          "timer_before_hex": "0x3e19999a"
+        },
+        {
+          "phase": 2,
+          "tick": 109,
+          "timer_after_hex": "0x3c888888",
+          "timer_before_hex": "0x3e2aaaab"
+        },
+        {
+          "phase": 2,
+          "tick": 113,
+          "timer_after_hex": "0x00000000",
+          "timer_before_hex": "0x3e19999a"
+        },
+        {
+          "phase": 2,
+          "tick": 118,
+          "timer_after_hex": "0x3c888888",
+          "timer_before_hex": "0x3e2aaaab"
+        }
+      ],
+      "fires_sha256": "14c5aba5966bc8914375295e28a51abee75b02501e33e5175ec84d42fabc6e6c",
+      "ticks": 120
+    },
+    {
+      "dt": 0.05,
+      "dt_f32": 0.05000000074505806,
+      "dt_f32_hex": "0x3d4ccccd",
+      "final_state": 2,
+      "final_timer_hex": "0x33800000",
+      "fire_count": 11,
+      "fires": [
+        {
+          "phase": 1,
+          "tick": 9,
+          "timer_after_hex": "0x33800000",
+          "timer_before_hex": "0x3f000001"
+        },
+        {
+          "phase": 2,
+          "tick": 12,
+          "timer_after_hex": "0x33800000",
+          "timer_before_hex": "0x3e19999e"
+        },
+        {
+          "phase": 2,
+          "tick": 15,
+          "timer_after_hex": "0x33800000",
+          "timer_before_hex": "0x3e19999e"
+        },
+        {
+          "phase": 2,
+          "tick": 18,
+          "timer_after_hex": "0x33800000",
+          "timer_before_hex": "0x3e19999e"
+        },
+        {
+          "phase": 2,
+          "tick": 21,
+          "timer_after_hex": "0x33800000",
+          "timer_before_hex": "0x3e19999e"
+        },
+        {
+          "phase": 2,
+          "tick": 24,
+          "timer_after_hex": "0x33800000",
+          "timer_before_hex": "0x3e19999e"
+        },
+        {
+          "phase": 2,
+          "tick": 27,
+          "timer_after_hex": "0x33800000",
+          "timer_before_hex": "0x3e19999e"
+        },
+        {
+          "phase": 2,
+          "tick": 30,
+          "timer_after_hex": "0x33800000",
+          "timer_before_hex": "0x3e19999e"
+        },
+        {
+          "phase": 2,
+          "tick": 33,
+          "timer_after_hex": "0x33800000",
+          "timer_before_hex": "0x3e19999e"
+        },
+        {
+          "phase": 2,
+          "tick": 36,
+          "timer_after_hex": "0x33800000",
+          "timer_before_hex": "0x3e19999e"
+        },
+        {
+          "phase": 2,
+          "tick": 39,
+          "timer_after_hex": "0x33800000",
+          "timer_before_hex": "0x3e19999e"
+        }
+      ],
+      "fires_sha256": "54ab4ad60e856831e66c862e194f00090cab27c2222613e5526c7a62e237fe3c",
+      "ticks": 40
+    },
+    {
+      "dt": 0.5,
+      "dt_f32": 0.5,
+      "dt_f32_hex": "0x3f000000",
+      "final_state": 2,
+      "final_timer_hex": "0x40766664",
+      "fire_count": 12,
+      "fires": [
+        {
+          "phase": 1,
+          "tick": 0,
+          "timer_after_hex": "0x00000000",
+          "timer_before_hex": "0x3f000000"
+        },
+        {
+          "phase": 2,
+          "tick": 1,
+          "timer_after_hex": "0x3eb33333",
+          "timer_before_hex": "0x3f000000"
+        },
+        {
+          "phase": 2,
+          "tick": 2,
+          "timer_after_hex": "0x3f333334",
+          "timer_before_hex": "0x3f59999a"
+        },
+        {
+          "phase": 2,
+          "tick": 3,
+          "timer_after_hex": "0x3f866667",
+          "timer_before_hex": "0x3f99999a"
+        },
+        {
+          "phase": 2,
+          "tick": 4,
+          "timer_after_hex": "0x3fb33334",
+          "timer_before_hex": "0x3fc66667"
+        },
+        {
+          "phase": 2,
+          "tick": 5,
+          "timer_after_hex": "0x3fe00001",
+          "timer_before_hex": "0x3ff33334"
+        },
+        {
+          "phase": 2,
+          "tick": 6,
+          "timer_after_hex": "0x40066666",
+          "timer_before_hex": "0x40100000"
+        },
+        {
+          "phase": 2,
+          "tick": 7,
+          "timer_after_hex": "0x401ccccc",
+          "timer_before_hex": "0x40266666"
+        },
+        {
+          "phase": 2,
+          "tick": 8,
+          "timer_after_hex": "0x40333332",
+          "timer_before_hex": "0x403ccccc"
+        },
+        {
+          "phase": 2,
+          "tick": 9,
+          "timer_after_hex": "0x40499998",
+          "timer_before_hex": "0x40533332"
+        },
+        {
+          "phase": 2,
+          "tick": 10,
+          "timer_after_hex": "0x405ffffe",
+          "timer_before_hex": "0x40699998"
+        },
+        {
+          "phase": 2,
+          "tick": 11,
+          "timer_after_hex": "0x40766664",
+          "timer_before_hex": "0x407ffffe"
+        }
+      ],
+      "fires_sha256": "b65f698560ddb578de6274d96b09dbd6d1180f38b18f18c647a5e9797bc793e0",
+      "ticks": 12
+    },
+    {
+      "dt": 0.15,
+      "dt_f32": 0.15000000596046448,
+      "dt_f32_hex": "0x3e19999a",
+      "final_state": 2,
+      "final_timer_hex": "0x3dccccd0",
+      "fire_count": 27,
+      "fires": [
+        {
+          "phase": 1,
+          "tick": 3,
+          "timer_after_hex": "0x3dccccd0",
+          "timer_before_hex": "0x3f19999a"
+        },
+        {
+          "phase": 2,
+          "tick": 4,
+          "timer_after_hex": "0x3dccccd0",
+          "timer_before_hex": "0x3e800001"
+        },
+        {
+          "phase": 2,
+          "tick": 5,
+          "timer_after_hex": "0x3dccccd0",
+          "timer_before_hex": "0x3e800001"
+        },
+        {
+          "phase": 2,
+          "tick": 6,
+          "timer_after_hex": "0x3dccccd0",
+          "timer_before_hex": "0x3e800001"
+        },
+        {
+          "phase": 2,
+          "tick": 7,
+          "timer_after_hex": "0x3dccccd0",
+          "timer_before_hex": "0x3e800001"
+        },
+        {
+          "phase": 2,
+          "tick": 8,
+          "timer_after_hex": "0x3dccccd0",
+          "timer_before_hex": "0x3e800001"
+        },
+        {
+          "phase": 2,
+          "tick": 9,
+          "timer_after_hex": "0x3dccccd0",
+          "timer_before_hex": "0x3e800001"
+        },
+        {
+          "phase": 2,
+          "tick": 10,
+          "timer_after_hex": "0x3dccccd0",
+          "timer_before_hex": "0x3e800001"
+        },
+        {
+          "phase": 2,
+          "tick": 11,
+          "timer_after_hex": "0x3dccccd0",
+          "timer_before_hex": "0x3e800001"
+        },
+        {
+          "phase": 2,
+          "tick": 12,
+          "timer_after_hex": "0x3dccccd0",
+          "timer_before_hex": "0x3e800001"
+        },
+        {
+          "phase": 2,
+          "tick": 13,
+          "timer_after_hex": "0x3dccccd0",
+          "timer_before_hex": "0x3e800001"
+        },
+        {
+          "phase": 2,
+          "tick": 14,
+          "timer_after_hex": "0x3dccccd0",
+          "timer_before_hex": "0x3e800001"
+        },
+        {
+          "phase": 2,
+          "tick": 15,
+          "timer_after_hex": "0x3dccccd0",
+          "timer_before_hex": "0x3e800001"
+        },
+        {
+          "phase": 2,
+          "tick": 16,
+          "timer_after_hex": "0x3dccccd0",
+          "timer_before_hex": "0x3e800001"
+        },
+        {
+          "phase": 2,
+          "tick": 17,
+          "timer_after_hex": "0x3dccccd0",
+          "timer_before_hex": "0x3e800001"
+        },
+        {
+          "phase": 2,
+          "tick": 18,
+          "timer_after_hex": "0x3dccccd0",
+          "timer_before_hex": "0x3e800001"
+        },
+        {
+          "phase": 2,
+          "tick": 19,
+          "timer_after_hex": "0x3dccccd0",
+          "timer_before_hex": "0x3e800001"
+        },
+        {
+          "phase": 2,
+          "tick": 20,
+          "timer_after_hex": "0x3dccccd0",
+          "timer_before_hex": "0x3e800001"
+        },
+        {
+          "phase": 2,
+          "tick": 21,
+          "timer_after_hex": "0x3dccccd0",
+          "timer_before_hex": "0x3e800001"
+        },
+        {
+          "phase": 2,
+          "tick": 22,
+          "timer_after_hex": "0x3dccccd0",
+          "timer_before_hex": "0x3e800001"
+        },
+        {
+          "phase": 2,
+          "tick": 23,
+          "timer_after_hex": "0x3dccccd0",
+          "timer_before_hex": "0x3e800001"
+        },
+        {
+          "phase": 2,
+          "tick": 24,
+          "timer_after_hex": "0x3dccccd0",
+          "timer_before_hex": "0x3e800001"
+        },
+        {
+          "phase": 2,
+          "tick": 25,
+          "timer_after_hex": "0x3dccccd0",
+          "timer_before_hex": "0x3e800001"
+        },
+        {
+          "phase": 2,
+          "tick": 26,
+          "timer_after_hex": "0x3dccccd0",
+          "timer_before_hex": "0x3e800001"
+        },
+        {
+          "phase": 2,
+          "tick": 27,
+          "timer_after_hex": "0x3dccccd0",
+          "timer_before_hex": "0x3e800001"
+        },
+        {
+          "phase": 2,
+          "tick": 28,
+          "timer_after_hex": "0x3dccccd0",
+          "timer_before_hex": "0x3e800001"
+        },
+        {
+          "phase": 2,
+          "tick": 29,
+          "timer_after_hex": "0x3dccccd0",
+          "timer_before_hex": "0x3e800001"
+        }
+      ],
+      "fires_sha256": "96ec19b953d9e0b2bbe220371d97a1dd4120a3a9f7e78909c479cd3f902771f3",
+      "ticks": 30
+    }
+  ],
+  "provenance": {
+    "note": "repeat_fixtures copied verbatim from the p46 analysis/rev/input_vectors.json blob; the p46 report quoted a different size/sha256 for this file than the blob actually contains.",
+    "source_artifact": "analysis/rev/input_vectors.json",
+    "source_artifact_sha256": "6cf9e609b92a273c8eed1b4028f72c430f20f5691462236582e03096101d847f",
+    "source_artifact_size": 25084,
+    "source_branch": "origin/agent-47/p46",
+    "source_key": "repeat_fixtures",
+    "source_task": "p46"
+  },
+  "schema": "dg.uinav_repeat_vectors.v1",
+  "thresholds_float32": {
+    "InputHeldWaitTime": 0.5,
+    "NavigationChainFrequency": 0.15000000596046448
+  },
+  "thresholds_hex": {
+    "InputHeldWaitTime": "0x3f000000",
+    "NavigationChainFrequency": "0x3e19999a"
+  }
+}
