@@ -1,0 +1,2607 @@
+// Drunken Goddess Reflux PS4 port - clean-room search-mode and collection
+// mechanics (task g03). See search_collection.h for the public contract.
+#include "search_collection.h"
+
+#include <algorithm>
+#include <cstdint>
+#include <limits>
+#include <set>
+#include <string>
+#include <utility>
+
+namespace dg::gameplay::search {
+
+namespace {
+
+// ---------------------------------------------------------------------------
+// Rule ids (shared with evidence_table() and unresolved_mechanics())
+// ---------------------------------------------------------------------------
+constexpr std::string_view kRuleContinue = "g03.session.continue";
+constexpr std::string_view kRuleStartLose = "g03.session.start_lose";
+constexpr std::string_view kRuleStartWin = "g03.session.start_win";
+constexpr std::string_view kRuleTargeting = "g03.targeting.select";
+constexpr std::string_view kRuleInteractAvail = "g03.interact.availability";
+constexpr std::string_view kRuleInteractDispatch = "g03.interact.dispatch";
+constexpr std::string_view kRuleStool = "g03.flow.stool";
+constexpr std::string_view kRuleFamRoomDoor = "g03.flow.fam_room_door";
+constexpr std::string_view kRuleFamRoomExit = "g03.flow.fam_room_exit";
+constexpr std::string_view kRuleFamRoomMemo = "g03.flow.fam_room_memo";
+constexpr std::string_view kRuleFamRoomDocs = "g03.flow.fam_room_documents";
+constexpr std::string_view kRuleDoorToilet = "g03.flow.door_to_toilet";
+constexpr std::string_view kRuleTips = "g03.flow.tips";
+constexpr std::string_view kRuleKeySpot = "g03.flow.key_item_spot";
+constexpr std::string_view kRuleDoorToBar = "g03.flow.door_to_bar";
+constexpr std::string_view kRuleRabbit = "g03.flow.rabbit";
+constexpr std::string_view kRulePainting = "g03.flow.painting";
+constexpr std::string_view kRuleKeyAcquire = "g03.flow.key_acquire";
+constexpr std::string_view kRuleBarDrink = "g03.flow.bar_drink";
+constexpr std::string_view kRuleBarTalk = "g03.flow.bar_talk";
+constexpr std::string_view kRuleBarVoice = "g03.flow.bar_voice";
+constexpr std::string_view kRuleFamTalkBgm = "g03.flow.fam_talk_bgm";
+constexpr std::string_view kRuleFamTalkChoices = "g03.flow.fam_talk_choices";
+constexpr std::string_view kRuleFamTalkChoice = "g03.flow.fam_talk_choice";
+constexpr std::string_view kRuleMood = "g03.flow.challenge_mood";
+constexpr std::string_view kRuleSoulAvail = "g03.soul.availability";
+constexpr std::string_view kRuleSoulPool = "g03.soul.pool";
+constexpr std::string_view kRuleSoulAcquire = "g03.soul.acquire";
+constexpr std::string_view kRuleSoulReject = "g03.soul.reject";
+constexpr std::string_view kRuleKeyGrant = "g03.key_item.grant";
+constexpr std::string_view kRuleKeyLost = "g03.key_item.lost";
+constexpr std::string_view kRuleKeyReturned = "g03.key_item.returned";
+constexpr std::string_view kRuleLevel = "g03.level.advance";
+
+#include "search_collection_data.inc"
+
+bool contains_str(const std::vector<std::string_view>& values, std::string_view needle) {
+  return std::find(values.begin(), values.end(), needle) != values.end();
+}
+
+template <typename T>
+bool contains_value(const std::vector<T>& values, const T& needle) {
+  return std::find(values.begin(), values.end(), needle) != values.end();
+}
+
+template <typename T>
+void add_unique(std::vector<T>& values, const T& value) {
+  if (!contains_value(values, value)) {
+    values.push_back(value);
+  }
+}
+
+bool is_lose_state(const SearchState& state) {
+  return state.lose_search || state.last_result == SearchResult::Lose;
+}
+
+const char* active_result_name(const SearchState& state) {
+  return is_lose_state(state) ? "Lose" : "Win";
+}
+
+int spot_index(const Catalog& catalog, std::string_view spot_short) {
+  for (std::size_t i = 0; i < catalog.spots.size(); ++i) {
+    if (catalog.spots[i].spot_short == spot_short) {
+      return static_cast<int>(i);
+    }
+  }
+  return -1;
+}
+
+int soul_index(const Catalog& catalog, std::string_view soul_id) {
+  for (std::size_t i = 0; i < catalog.souls.size(); ++i) {
+    if (catalog.souls[i].soul_id == soul_id) {
+      return static_cast<int>(i);
+    }
+  }
+  return -1;
+}
+
+int key_index(const Catalog& catalog, std::string_view key_item_id) {
+  for (std::size_t i = 0; i < catalog.key_items.size(); ++i) {
+    if (catalog.key_items[i].key_item_id == key_item_id) {
+      return static_cast<int>(i);
+    }
+  }
+  return -1;
+}
+
+int tip_index(const Catalog& catalog, std::string_view id) {
+  for (std::size_t i = 0; i < catalog.tips.size(); ++i) {
+    if (catalog.tips[i].id == id) {
+      return static_cast<int>(i);
+    }
+  }
+  return -1;
+}
+
+void add_event(std::vector<SearchEvent>& events, EventType type, std::string_view rule_id,
+               int a = 0, int b = 0, int c = 0) {
+  events.push_back(make_event(type, rule_id, a, b, c));
+}
+
+// Painting code used in events: 1 = FamRoomPainting / FEMMEART_01 /
+// PaintingMemo01, 2 = ToiletPainting / FEMMEART_02 / PaintingMemo02,
+// 3 = BarPainting / FEMMEART_03 / PaintingMemo03.
+int painting_code(std::string_view spot) {
+  if (spot == "FamRoomPainting") return 1;
+  if (spot == "ToiletPainting") return 2;
+  if (spot == "BarPainting") return 3;
+  return 0;
+}
+
+std::string_view key_spot_texture(std::string_view key_item_id) {
+  if (key_item_id == "KEY_SILVER") return "T_KEY_I_00_SilverKey";
+  if (key_item_id == "KEY_GOLD") return "T_KEY_I_01_GoldKey";
+  if (key_item_id == "KEY_GODDESS_FRAGMENT") return "T_KEY_I_02_GoddessKey";
+  return "";
+}
+
+std::string_view key_spot_title_token(std::string_view key_item_id) {
+  if (key_item_id == "KEY_SILVER") return "@text:DA_LocalizeTextData_Item:SYS_00KEY_01_00";
+  if (key_item_id == "KEY_GOLD") return "@text:DA_LocalizeTextData_Item:SYS_00KEY_02_00";
+  if (key_item_id == "KEY_GODDESS_FRAGMENT") return "@text:DA_LocalizeTextData_Item:SYS_00KEY_03_00";
+  return "";
+}
+
+std::string_view key_spot_description_token(std::string_view key_item_id) {
+  if (key_item_id == "KEY_SILVER") return "@text:DA_LocalizeTextData_Item:SYS_00KEY_01_01";
+  if (key_item_id == "KEY_GOLD") return "@text:DA_LocalizeTextData_Item:SYS_00KEY_02_01";
+  if (key_item_id == "KEY_GODDESS_FRAGMENT") return "@text:DA_LocalizeTextData_Item:SYS_00KEY_03_01";
+  return "";
+}
+
+bool key_spot_matches_script(std::string_view script, std::string_view key_item_id) {
+  if (key_item_id == "KEY_SILVER") return script == "CS_Search_KeyItem_Silver";
+  if (key_item_id == "KEY_GOLD") return script == "CS_Search_KeyItem_Gold";
+  if (key_item_id == "KEY_GODDESS_FRAGMENT") return script == "CS_Search_KeyItem_GoddessFragment";
+  return false;
+}
+
+const char* const kBarTalkDialogues = "dialogue prefix only; 356 Dialogue commands / 200 BAR_TALK_* keys are localization-bound";
+
+}  // namespace
+
+// ---------------------------------------------------------------------------
+// Enumerations / names
+// ---------------------------------------------------------------------------
+
+const char* confidence_name(Confidence value) {
+  switch (value) {
+    case Confidence::Confirmed: return "Confirmed";
+    case Confidence::High: return "High";
+    case Confidence::Medium: return "Medium";
+    case Confidence::Low: return "Low";
+    case Confidence::Blocked: return "Blocked";
+  }
+  return "Unknown";
+}
+
+const char* soul_category_name(SoulCategory value) {
+  switch (value) {
+    case SoulCategory::Unknown: return "Unknown";
+    case SoulCategory::Common: return "Common";
+    case SoulCategory::Special: return "Special";
+    case SoulCategory::Unique: return "Unique";
+  }
+  return "Unknown";
+}
+
+const char* interact_actor_class_name(InteractActorClass value) {
+  switch (value) {
+    case InteractActorClass::Unknown: return "Unknown";
+    case InteractActorClass::Reward: return "Reward";
+    case InteractActorClass::Rabbit: return "Rabbit";
+    case InteractActorClass::ApproachMessage: return "ApproachMessage";
+  }
+  return "Unknown";
+}
+
+const char* search_result_name(SearchResult value) {
+  switch (value) {
+    case SearchResult::None: return "None";
+    case SearchResult::Win: return "Win";
+    case SearchResult::Lose: return "Lose";
+  }
+  return "None";
+}
+
+const char* interact_deny_reason_name(InteractDenyReason value) {
+  switch (value) {
+    case InteractDenyReason::None: return "None";
+    case InteractDenyReason::UnknownSpot: return "UnknownSpot";
+    case InteractDenyReason::SearchInactive: return "SearchInactive";
+    case InteractDenyReason::DataAssetDisabled: return "DataAssetDisabled";
+    case InteractDenyReason::AppearOnMismatch: return "AppearOnMismatch";
+    case InteractDenyReason::LoseNotAllowed: return "LoseNotAllowed";
+    case InteractDenyReason::InsideFamRoomRequired: return "InsideFamRoomRequired";
+    case InteractDenyReason::MissingRequiredKeyItem: return "MissingRequiredKeyItem";
+  }
+  return "Unknown";
+}
+
+const char* acquire_error_name(AcquireError value) {
+  switch (value) {
+    case AcquireError::None: return "None";
+    case AcquireError::UnknownSoul: return "UnknownSoul";
+    case AcquireError::AlreadyOwned: return "AlreadyOwned";
+    case AcquireError::NotAvailable: return "NotAvailable";
+    case AcquireError::InsufficientCoins: return "InsufficientCoins";
+    case AcquireError::SpotNotAllowed: return "SpotNotAllowed";
+  }
+  return "Unknown";
+}
+
+const char* stool_branch_name(StoolBranch value) {
+  switch (value) {
+    case StoolBranch::FamInRoomBlocked: return "FamInRoomBlocked";
+    case StoolBranch::Event060DemoGoldMissing: return "Event060DemoGoldMissing";
+    case StoolBranch::Event040SilverLevel1: return "Event040SilverLevel1";
+    case StoolBranch::Event070GoldLevel2: return "Event070GoldLevel2";
+    case StoolBranch::Event120Level3BothKeys: return "Event120Level3BothKeys";
+    case StoolBranch::FamTalkNormal: return "FamTalkNormal";
+  }
+  return "Unknown";
+}
+
+const char* fam_talk_choice_name(FamTalkChoice value) {
+  switch (value) {
+    case FamTalkChoice::None: return "None";
+    case FamTalkChoice::ChallengeFemme: return "ChallengeFemme";
+    case FamTalkChoice::ChallengeNextRound: return "ChallengeNextRound";
+    case FamTalkChoice::ChallengeAdvance5: return "ChallengeAdvance5";
+    case FamTalkChoice::ChallengeAdvance10: return "ChallengeAdvance10";
+    case FamTalkChoice::ContinueExploring: return "ContinueExploring";
+    case FamTalkChoice::OneDrinkOneChat: return "OneDrinkOneChat";
+    case FamTalkChoice::ChangeMood: return "ChangeMood";
+  }
+  return "Unknown";
+}
+
+const char* flow_action_name(FlowAction value) {
+  switch (value) {
+    case FlowAction::None: return "None";
+    case FlowAction::StartMainGame: return "StartMainGame";
+    case FlowAction::ContinueExploring: return "ContinueExploring";
+    case FlowAction::RunBarDrink: return "RunBarDrink";
+    case FlowAction::ChangeMoodPrompt: return "ChangeMoodPrompt";
+    case FlowAction::AdvanceRounds: return "AdvanceRounds";
+  }
+  return "Unknown";
+}
+
+const char* interaction_flow_name(InteractionFlow value) {
+  switch (value) {
+    case InteractionFlow::None: return "None";
+    case InteractionFlow::Stool: return "Stool";
+    case InteractionFlow::Painting: return "Painting";
+    case InteractionFlow::Rabbit: return "Rabbit";
+    case InteractionFlow::FamRoomDoor: return "FamRoomDoor";
+    case InteractionFlow::FamRoomExit: return "FamRoomExit";
+    case InteractionFlow::FamRoomMemo: return "FamRoomMemo";
+    case InteractionFlow::FamRoomDocuments: return "FamRoomDocuments";
+    case InteractionFlow::DoorToBar: return "DoorToBar";
+    case InteractionFlow::DoorToToilet: return "DoorToToilet";
+    case InteractionFlow::Tips: return "Tips";
+    case InteractionFlow::KeySpot: return "KeySpot";
+    case InteractionFlow::BlueprintOnly: return "BlueprintOnly";
+  }
+  return "Unknown";
+}
+
+const char* level_advance_deny_name(LevelAdvanceDeny value) {
+  switch (value) {
+    case LevelAdvanceDeny::None: return "None";
+    case LevelAdvanceDeny::UnknownLevel: return "UnknownLevel";
+    case LevelAdvanceDeny::MaxLevel: return "MaxLevel";
+    case LevelAdvanceDeny::ConditionDisabled: return "ConditionDisabled";
+    case LevelAdvanceDeny::MissingKeyItem: return "MissingKeyItem";
+    case LevelAdvanceDeny::InsufficientLevelWins: return "InsufficientLevelWins";
+    case LevelAdvanceDeny::ScriptApprovalRequired: return "ScriptApprovalRequired";
+  }
+  return "Unknown";
+}
+
+const char* event_type_name(EventType value) {
+  switch (value) {
+    case EventType::Unknown: return "Unknown";
+    case EventType::SearchModeStarted: return "SearchModeStarted";
+    case EventType::SearchModeResumed: return "SearchModeResumed";
+    case EventType::SearchModeSuspended: return "SearchModeSuspended";
+    case EventType::StartMainGameRequested: return "StartMainGameRequested";
+    case EventType::TargetAcquired: return "TargetAcquired";
+    case EventType::TargetCleared: return "TargetCleared";
+    case EventType::InteractDenied: return "InteractDenied";
+    case EventType::InteractResolved: return "InteractResolved";
+    case EventType::InteractBlueprintUnhandled: return "InteractBlueprintUnhandled";
+    case EventType::UiMessageShown: return "UiMessageShown";
+    case EventType::TutorialShown: return "TutorialShown";
+    case EventType::EventScriptTriggered: return "EventScriptTriggered";
+    case EventType::EventScriptMissing: return "EventScriptMissing";
+    case EventType::SoulIneligible: return "SoulIneligible";
+    case EventType::SoulPoolBuilt: return "SoulPoolBuilt";
+    case EventType::SoulOffered: return "SoulOffered";
+    case EventType::SoulDrawn: return "SoulDrawn";
+    case EventType::SoulAcquired: return "SoulAcquired";
+    case EventType::SoulAcquireDenied: return "SoulAcquireDenied";
+    case EventType::SoulRejected: return "SoulRejected";
+    case EventType::KeyItemGranted: return "KeyItemGranted";
+    case EventType::KeyItemLost: return "KeyItemLost";
+    case EventType::KeyItemReturned: return "KeyItemReturned";
+    case EventType::DrinkUnlocked: return "DrinkUnlocked";
+    case EventType::SkillRanked: return "SkillRanked";
+    case EventType::TipAcquired: return "TipAcquired";
+    case EventType::PaintingSeen: return "PaintingSeen";
+    case EventType::RabbitFound: return "RabbitFound";
+    case EventType::RabbitRewardSkipped: return "RabbitRewardSkipped";
+    case EventType::RabbitMemoShown: return "RabbitMemoShown";
+    case EventType::CoinAdded: return "CoinAdded";
+    case EventType::CoinSpent: return "CoinSpent";
+    case EventType::AchievementUnlocked: return "AchievementUnlocked";
+    case EventType::ItemGetShown: return "ItemGetShown";
+    case EventType::TipsListShown: return "TipsListShown";
+    case EventType::StoolBranchChosen: return "StoolBranchChosen";
+    case EventType::FamTalkBgmSelected: return "FamTalkBgmSelected";
+    case EventType::FamTalkChoiceMade: return "FamTalkChoiceMade";
+    case EventType::ChallengeMoodChanged: return "ChallengeMoodChanged";
+    case EventType::ChallengeRoundsAdvanced: return "ChallengeRoundsAdvanced";
+    case EventType::BarDrinkConsumed: return "BarDrinkConsumed";
+    case EventType::BarTalkCaseSelected: return "BarTalkCaseSelected";
+    case EventType::FamRoomDoorLocked: return "FamRoomDoorLocked";
+    case EventType::FamRoomDoorPrompted: return "FamRoomDoorPrompted";
+    case EventType::FamRoomDoorChoice: return "FamRoomDoorChoice";
+    case EventType::FamRoomExitResolved: return "FamRoomExitResolved";
+    case EventType::FamRoomExitIgnored: return "FamRoomExitIgnored";
+    case EventType::FamRoomDocumentsChoice: return "FamRoomDocumentsChoice";
+    case EventType::DoorToBarResolved: return "DoorToBarResolved";
+    case EventType::KeyAcquireFlowSelected: return "KeyAcquireFlowSelected";
+    case EventType::PaintingFlowResolved: return "PaintingFlowResolved";
+    case EventType::LevelAdvanced: return "LevelAdvanced";
+    case EventType::LevelWinRecorded: return "LevelWinRecorded";
+    case EventType::LevelAdvanceBlocked: return "LevelAdvanceBlocked";
+  }
+  return "Unknown";
+}
+
+// ---------------------------------------------------------------------------
+// Evidence and unresolved mechanics
+// ---------------------------------------------------------------------------
+
+const std::vector<EvidenceRef>& evidence_table() {
+  static const std::vector<EvidenceRef> table = {
+      {kRuleContinue, "b10 search_mode.md", "§8.1 CS_Search_Continue command tree", Confidence::Confirmed,
+       "CanResumeSearch branch resumes search and hides Fam sublevel; else StartMainGame."},
+      {kRuleStartLose, "b10 search_mode.md", "§8.1 CS_Search_StartFromLose command tree", Confidence::Confirmed,
+       "Fresh (not SearchResumed) branch swaps lights/fog, plays LS_PukePlayer, ShowLevelUp, FadeIn; Fog_Seach_Lose always."},
+      {kRuleStartWin, "b10 search_mode.md", "§8.1 CS_Search_StartFromWin command tree", Confidence::Confirmed,
+       "Only ResetDepthOfField(0.1)."},
+      {kRuleTargeting, "b10 search_mode.md", "§4 DT_TargetPreset_Interact", Confidence::High,
+       "Five serialized tasks; trace geometry and front/side booleans supplied by caller."},
+      {kRuleInteractAvail, "b10 search_mode.md", "§3.2 interact point/actor tables + §8.2 flags", Confidence::High,
+       "Serialized flags bIsEnabled/AppearOn/bCanInteractWhenLose/bInsideFamRoom/RequiredKeyItemID projected to availability."},
+      {kRuleInteractDispatch, "b10 search_mode.md", "§8.2 exploration loop; §3.2 InteractPoint Script links", Confidence::High,
+       "Dispatches spot script to reconstructed flow; no-DA reward actors fall to BlueprintOnly."},
+      {kRuleStool, "b10 search_mode.md", "§8.5 CS_Serach_ConfirmFinishSearch tree", Confidence::Confirmed,
+       "FamInRoom block message and 5-branch switch (DemoBuild+Gold missing asset, Silver L1, Gold L2, L3 both keys, default)."},
+      {kRuleFamRoomDoor, "b10 search_mode.md", "§8.5 CS_Search_FamRoomDoor tree", Confidence::High,
+       "Locked message vs prompt + 3 choice cases; SetFamInRoom has no serialized argument (U06)."},
+      {kRuleFamRoomExit, "b10 search_mode.md", "§8.5 CS_Search_FamRoomExit tree", Confidence::High,
+       "Choice 1 exits and runs EVENT_090_01 when FamRoomMorningTalk(); no branch serialized for choice 2."},
+      {kRuleFamRoomMemo, "b10 search_mode.md", "§8.5 CS_Search_FamRoomMemo tree", Confidence::Confirmed,
+       "ShowTutorial SYS_MEMO_130_TITLE/SYS_MEMO_130_TEXT."},
+      {kRuleFamRoomDocs, "b10 search_mode.md", "§8.5 CS_Search_FamRoomDocuments tree", Confidence::Confirmed,
+       "Choice Read/Cancel; default/first result index runs EVENT_END07_00."},
+      {kRuleDoorToilet, "b10 search_mode.md", "§8.8 CS_Search_DoorToToilet tree", Confidence::Confirmed,
+       "ShowBlackBelt SYS_BAR_TOILET_DOOR."},
+      {kRuleTips, "b10 search_mode.md", "§8.8 CS_Search_Tips tree", Confidence::Confirmed,
+       "Book_Open SE then ShowTipsList(WB_TipsList); 17 DA_Tips entries."},
+      {kRuleKeySpot, "b10 search_mode.md", "§8.3 CS_Search_KeyItem_* trees", Confidence::Confirmed,
+       "ShowItemGet title/text/image for Silver, Gold, Goddess Fragment."},
+      {kRuleDoorToBar, "b10 search_mode.md", "§8.9 CS_Search_DoorToBar tree", Confidence::Confirmed,
+       "EVENT_END05 when NOT DemoBuild AND TripDeath; camera Z 50 if LoseSearch else 10; RemainLife 3-branch Femme dialogue."},
+      {kRuleRabbit, "b10 search_mode.md", "§8.8 CS_Search_Rabbit tree", Confidence::High,
+       "TROPHY_32, +50 coins, memo only when NOT ChallengeMode AND RabbitHasMemo(); per-rabbit gating unresolved (U05)."},
+      {kRulePainting, "b10 search_mode.md", "§8.7 CS_Search_Painting_* trees", Confidence::Confirmed,
+       "Comic lines, tip/seen/tutorial branches, per-painting BGM and Bar-only EVENT_END07_01."},
+      {kRuleKeyAcquire, "b10 search_mode.md", "§8.3 CS_Search_GetKey_Gold/Silver trees", Confidence::Confirmed,
+       "Gold DemoBuild branch selects CRIME vs PUNISHMENT; Silver always CRIME; texture and follow script."},
+      {kRuleBarDrink, "b10 search_mode.md", "§8.4 CS_Search_BarDrink tree", Confidence::Confirmed,
+       "AddGlass(10), SetGlassLabel(10, unresolved Base hash), WaitSelectGlass, restores camera (90,-60,10)."},
+      {kRuleBarTalk, "b10 search_mode.md", "§8.4 CS_Search_BarDrinkTalk 12-case switch", Confidence::Confirmed,
+       "Cases keyed on ChallengeMode/FamTableLevel/TipAcquired/GameLevel/EverAcquiredKey; case 12 empty fallback."},
+      {kRuleBarVoice, "b10 search_mode.md", "§8.4 CheersVoice/DrinkVoice trees", Confidence::Confirmed,
+       "3 cases each; DrinkVoice wait 3.18 s for NOT ChallengeMode AND GameLevel==4 else 1.98 s."},
+      {kRuleFamTalkBgm, "b10 search_mode.md", "§8.6 CS_Search_FamTalk_Normal BGM switch", Confidence::Confirmed,
+       "5 cases: ChallengeBGMLevel 4 -> bgm180, 1..3 -> bgm150_2, ChallengeMode -> bgm120, GameLevel 4 -> bgm180, default bgm150_2."},
+      {kRuleFamTalkChoices, "b10 search_mode.md", "§8.6 mode-choice switch", Confidence::Confirmed,
+       "5 branches; One Drink, One Chat omitted when BarDrinkUsed(); help kind BarDrink only for that option."},
+      {kRuleFamTalkChoice, "b10 search_mode.md", "§8.6 result switch + §5.1 AdvanceChallengeRounds", Confidence::High,
+       "Choice to action mapping verified; AdvanceChallengeRounds coin cost 400/800 and rounds count inferred (U10)."},
+      {kRuleMood, "b10 search_mode.md", "§8.6 Change the Mood label", Confidence::Confirmed,
+       "SYS_05BTN_CHO_99_LEVEL1..5 -> SetChallengeBGMLevel(1..5)."},
+      {kRuleSoulAvail, "analysis/gameplay/extracted/data/souls.json", "AppearOn/AppearCondition/fixed spots/RequiredCoin", Confidence::High,
+       "Data fields verified; omitted AppearOn treated as Win (U03), RequiredSoulIDs ownership semantics hooked (U04)."},
+      {kRuleSoulPool, "analysis/gameplay/extracted/data/souls.json", "DrawSeriesID/DrawWeight fields", Confidence::Medium,
+       "Pool = available souls with DrawWeight > 0; weighted sampling formula and RNG host-only (U02)."},
+      {kRuleSoulAcquire, "analysis/gameplay/extracted/data/souls.json", "AcquireEffect/PassiveEffect/NextRoundEffect", Confidence::High,
+       "Coin deduction, unlocks, key grants, skill rank-up applied as documented; effect combination semantics partly native (U11)."},
+      {kRuleSoulReject, "b10 search_mode.md", "§8.3 BP_InteractObjectReward.OnReject", Confidence::Low,
+       "Reject handled by Blueprint function with no exported script body."},
+      {kRuleKeyGrant, "analysis/gameplay/extracted/data/key_items.json", "KeyItemID/UnlockDrinksOnFirstGrant/GrantOnFamDefeatedBy", Confidence::High,
+       "First grant unlocks DA_Drink_0120 for Goddess Fragment; GrantOnFamDefeatedBy exposed only (U19)."},
+      {kRuleKeyLost, "analysis/gameplay/extracted/data/game_levels.json", "DA_GameLevel_03.KeyItemsLostOnLevelStart", Confidence::High,
+       "Silver and Gold removed on entering L3; exact transition timing inferred (U20)."},
+      {kRuleKeyReturned, "analysis/gameplay/extracted/data/game_levels.json", "DA_GameLevel_03.KeyItemsReturnedOnWin", Confidence::High,
+       "Silver and Gold returned when level win count reaches 3; timing inferred (U20)."},
+      {kRuleLevel, "analysis/gameplay/extracted/data/game_levels.json", "5 DA_GameLevel_* AdvanceCondition/Rounds", Confidence::High,
+       "Advance checks projected from data; script approval and win-count mutation semantics hooked (U15/U20)."},
+  };
+  return table;
+}
+
+const EvidenceRef* find_evidence(std::string_view rule_id) {
+  for (const auto& entry : evidence_table()) {
+    if (entry.rule_id == rule_id) {
+      return &entry;
+    }
+  }
+  return nullptr;
+}
+
+const std::vector<UnresolvedMechanic>& unresolved_mechanics() {
+  static const std::vector<UnresolvedMechanic> table = {
+      {"U01", "CanResumeSearch/SearchResumed state semantics",
+       "Blueprint/native predicates inside BP_Player_Search and GA_SearchMode_Player decide when search is resumable/resumed.",
+       "SearchState carries search_active/suspended_search/search_resumed; RuleHooks::can_resume_search can override CanResumeSearch.",
+       "Disassemble BP_Player_Search and GA_SearchMode_Player* or instrument pause/resume transitions.",
+       {kRuleContinue, kRuleStartLose, kRuleStartWin}},
+      {"U02", "Soul draw RNG and weight formula",
+       "DrawSeriesID/DrawWeight/DrawSeries selection and weighted sampling without replacement are not in exported scripts.",
+       "Reference pool uses DrawWeight > 0 with host SplitMix64 RNG; hooks soul_draw_weight/sample_souls replace it.",
+       "Locate the soul-selection consumer in BP_InteractObjectReward or native game mode; capture original rolls for calibration.",
+       {kRuleSoulPool, kRuleSoulAvail}},
+      {"U03", "Omitted Soul AppearOn default and fixed-spot wiring",
+       "EBCS_SoulSearchResult enum default is not decoded; 51 souls omit AppearOn while Ice01-03 set Lose.",
+       "Omitted AppearOn treated as Win; fixed spots resolved by exact spot short name; hooks soul_eligible can override.",
+       "Decode the EBCS_SoulSearchResult enum default and BP_InteractObjectReward soul mount/wiring.",
+       {kRuleSoulAvail, kRuleSoulPool, kRuleInteractAvail}},
+      {"U04", "RequiredSoulIDs and special-drink condition semantics",
+       "Scripts show RequiredSoulIDs/RequiredUnlockedSpecialDrinkCount fields but not whether ownership or ever-acquired satisfies chains.",
+       "Reference uses current ownership; RuleHooks::required_soul_satisfied can test ever-acquired instead.",
+       "Disassemble the AppearCondition evaluator in native/Blueprint code; verify chain behavior in a save.",
+       {kRuleSoulAvail}},
+      {"U05", "Rabbit once-per-rabbit reward/memo gating and RabbitHasMemo source",
+       "CS_Search_Rabbit has no consumed flag, and RabbitHasMemo() is an opaque Blueprint/native predicate.",
+       "Every execution follows the script literal (+50) unless hooks rabbit_reward_allowed denies; memo default false via hook rabbit_has_memo.",
+       "Disassemble BP_InteractObject_Rabbit and RabbitHasMemo; test map interactions twice.",
+       {kRuleRabbit}},
+      {"U06", "SetFamInRoom/SetPlayerInFamRoom argumentless commands",
+       "Cooked commands serialize no argument; SetFamInRoom on entry and SetPlayerInFamRoom on exit are inferred.",
+       "Entry sets player_in_fam_room=true and leaves fam_in_room unchanged (door requires fam_in_room already true); exit clears player_in_fam_room.",
+       "Disassemble the native Chobi command implementations or inspect Blueprint call sites with arguments.",
+       {kRuleFamRoomDoor, kRuleFamRoomExit, kRuleInteractAvail}},
+      {"U07", "IMC input modifier parameters",
+       "DeadZone/Scalar/LookSettings modifiers carry no serialized parameters in the export.",
+       "apply_mapping_modifiers implements SwizzleAxis/Negate; DeadZone/Scalar/LookSettings pass through unchanged.",
+       "Export UInputModifier struct defaults/properties from the cooked package or replicated C++ headers.",
+       {kRuleTargeting}},
+      {"U08", "Targeting trace geometry, interact-side/occlusion filters and front yaw",
+       "BCS_TargetingFilterTask_InteractSide/Occluded bodies are not decoded; world transforms of actors are relative only; "
+       "bInteractOnlyFromFront/InteractFrontYawOffset semantics (50 deg) are not in scripts.",
+       "Caller supplies trace_hit/occluded/side_ok/front_ok per candidate; RuleHooks::front_facing_ok replaces the facing rule.",
+       "Disassemble targeting filter tasks and compose map world transforms; instrument trace hits in the original.",
+       {kRuleTargeting, kRuleInteractAvail}},
+      {"U09", "Search availability counter semantics",
+       "DA_MainGameRule MaxSearchAvailableCount=4 and SearchAvailableCountDenominator=5 have no consumer in exported scripts; "
+       "OnChangeSearchableCount is an opaque Blueprint function.",
+       "Catalog exposes both values and SearchState::search_available_count is a callers' counter only; no implicit mutation.",
+       "Disassemble BP_Player_Search.OnChangeSearchableCount and native soul offer code.",
+       {kRuleSoulPool, kRuleSoulAvail}},
+      {"U10", "AdvanceChallengeRounds count and coin cost",
+       "5-ahead case calls AdvanceChallengeRounds with no serialized count; labels mention 400/800 coins but no coin deduction command exists.",
+       "Reference policy advances 5/10 rounds, deducts 400/800 coins and fails when coins are insufficient; RuleHooks::challenge_advance replaces it.",
+       "Disassemble GA_MainGameState/native AdvanceChallengeRounds and observe coin balance change.",
+       {kRuleFamTalkChoice, kRuleFamTalkChoices}},
+      {"U11", "SelfDestructTrick, EscapeSpecialSouls, CheckSkillItem and effect combination",
+       "MainGameRule fields (SelfDestructTrick=3 uses, EscapeSpecialSouls=Ice01-03, CheckSkillItem=1) and Passive/NextRound effect aggregation "
+       "are not consumed by any exported search script.",
+       "Catalog exposes the fields; Soul effects are summed/multiplied in a documented reference aggregation; no battle consumption is modeled.",
+       "Trace consumers in battle/trick scripts and native game mode; validate aggregation against a save or gameplay capture.",
+       {kRuleSoulAcquire, kRuleSoulAvail}},
+      {"U12", "Blueprint Kismet bytecode not disassembled",
+       "BP_Player_Search, BP_InteractObjectReward (OnAccept/OnReject/CanInteract/CanGetAnyAward), BP_InteractObject_Rabbit and GA_SearchMode_Player* bodies are opaque.",
+       "Module implements only serialized EventScript flows plus data-driven availability; accept/reject visuals and ability logic are event outputs.",
+       "Disassemble Kismet bytecode or instrument the original game; extend hooks for verified predicates.",
+       {kRuleInteractAvail, kRuleInteractDispatch, kRuleSoulReject, kRuleRabbit, kRuleContinue}},
+      {"U13", "Data_PlayerSearch float payload",
+       "PropertyBag MoveSpeed and CameraRotationSpeedRate values (SerialSize 10) are not decoded in the JSON export.",
+       "Catalog marks *_known=false and exposes component defaults (max_walk_speed=105, camera_relative_z=65).",
+       "Decode the PropertyBag serialized payload from the cooked asset or read values at runtime.",
+       {kRuleTargeting}},
+      {"U14", "Missing CS_EVENT_060_00 and T_SRS_G_NoGradient",
+       "CS_EVENT_060_00 is referenced by the DemoBuild+Gold stool branch but absent; T_SRS_G_NoGradient is absent from the export.",
+       "Stool flow returns missing_asset=true plus EventScriptMissing; texture is a rendering-side fallback not modeled here.",
+       "Recover the missing package from a full original build or confirm demo branch is unused; provide flat gradient fallback for PS4 materials.",
+       {kRuleStool}},
+      {"U15", "Level 3 bRequireScriptApproval gate",
+       "DA_GameLevel_03.AdvanceCondition.bRequireScriptApproval=true, but no search script writes the approval state.",
+       "Reference requires game_level 3 to be listed in SearchState::script_approved_levels; RuleHooks::level_script_approved overrides.",
+       "Locate the approval writer in EVENT_120/EVENT_200/blueprint bytecode and model the exact event sequence.",
+       {kRuleLevel}},
+      {"U16", "Unresolved Base FText placeholders",
+       "Bar glass label Base:c4ca4238a0b923820dcc509a6f75849b and BP_InteractObjectReward CDO action text are placeholders without text-table entries.",
+       "Stored verbatim as unresolved tokens (@text:Base:...) in results/catalog; never treated as localized text.",
+       "Check original localization tables at runtime; supply clean-room fallback labels if placeholders are intentional.",
+       {kRuleBarDrink, kRuleInteractAvail}},
+      {"U17", "ResultIndex and propertyless condition defaults",
+       "CBS_Condition_ResultIndex serializes without properties and GameLevel()/RemainLife() cases omit Value; serialization order implies "
+       "1-based result index, level 1, and RemainLife==1.",
+       "Implemented inferred 1-based indices and default values; documented in each flow function.",
+       "Inspect condition class defaults in the cooked export or confirm with runtime traces.",
+       {kRuleFamRoomDoor, kRuleFamRoomExit, kRuleFamRoomDocs, kRuleStool, kRuleBarTalk, kRuleDoorToBar}},
+      {"U18", "No-DataAsset Reward actors and shared Rabbit behavior",
+       "9 Reward map actors (Gramophone, GramophoneBox, WallMirror, PaintingLeft, PaintingRight, Armor, CounterShelf, FamWallet, ToiletMirror) "
+       "have no DA_InteractPoint script; only WallMirror/ToiletMirror have fixed-spot soul links.",
+       "They remain interactable by actor class; execute_interaction returns BlueprintOnly with InteractBlueprintUnhandled. "
+       "WallMirror/ToiletMirror offers come from soul FixedSpotCandidates.",
+       "Disassemble native/Blueprint handling keyed by SpotID and confirm whether the other 7 are decorative.",
+       {kRuleInteractDispatch, kRuleInteractAvail}},
+      {"U19", "GrantOnFamDefeatedBy key-item hook",
+       "DA_KeyItem_GoddessFragment.GrantOnFamDefeatedBy=DA_SkillItemV2_0009 is data, but no search script consumes it.",
+       "Catalog exposes grant_on_fam_defeated_by_skill=9; grant_key_item must be called by battle/game-mode code.",
+       "Locate the battle reward handler for DA_SkillItemV2_0009 and connect it to grant_key_item.",
+       {kRuleKeyGrant}},
+      {"U20", "Level-start key loss and win-count key return timing",
+       "KeyItemsLostOnLevelStart/KeyItemsReturnedOnWin exist only as data; exact call sites are native/Blueprint.",
+       "Reference removes keys when advancing into L3 and returns them when record_level_win reaches WinCount=3.",
+       "Disassemble GameMode level transition and confirm whether loss occurs on start vs advance and return is exact vs threshold.",
+       {kRuleKeyLost, kRuleKeyReturned, kRuleLevel}},
+      {"U21", "Bar talk dialogue lines and localization breadth",
+       "BarDrinkTalk holds 356 Dialogue commands across 200 BAR_TALK_* keys; only en/ja are resolved in the b10 JSON, other 13 languages are source-table only.",
+       "Module encodes case predicates/counts/prefix and returns case index; full dialogue line keys stay in localization tables.",
+       "Generate a dialogue table from DA_LocalizeTextData_* if the PS4 script runtime needs per-line data.",
+       {kRuleBarTalk}},
+  };
+  return table;
+}
+
+const UnresolvedMechanic* find_unresolved(std::string_view id) {
+  for (const auto& entry : unresolved_mechanics()) {
+    if (entry.id == id) {
+      return &entry;
+    }
+  }
+  return nullptr;
+}
+
+// ---------------------------------------------------------------------------
+// Catalog
+// ---------------------------------------------------------------------------
+
+const GameLevelDef* Catalog::find_level(int level_index) const {
+  for (const auto& level : levels) {
+    if (level.level_index == level_index) return &level;
+  }
+  return nullptr;
+}
+
+const InteractPointDef* Catalog::find_interact_point(std::string_view spot_short_or_spot_id) const {
+  for (const auto& point : interact_points) {
+    if (point.spot_short == spot_short_or_spot_id || point.spot_id == spot_short_or_spot_id) {
+      return &point;
+    }
+  }
+  return nullptr;
+}
+
+const InteractSpotDef* Catalog::find_spot(std::string_view spot_short) const {
+  for (const auto& spot : spots) {
+    if (spot.spot_short == spot_short) return &spot;
+  }
+  return nullptr;
+}
+
+const KeyItemDef* Catalog::find_key_item(std::string_view key_item_id) const {
+  for (const auto& item : key_items) {
+    if (item.key_item_id == key_item_id) return &item;
+  }
+  return nullptr;
+}
+
+const KeyItemDef* Catalog::find_key_item_by_asset(std::string_view asset_name) const {
+  for (const auto& item : key_items) {
+    if (item.asset_name == asset_name) return &item;
+  }
+  return nullptr;
+}
+
+const TipDef* Catalog::find_tip(std::string_view id) const {
+  for (const auto& tip : tips) {
+    if (tip.id == id) return &tip;
+  }
+  return nullptr;
+}
+
+const SoulDef* Catalog::find_soul(std::string_view soul_id) const {
+  for (const auto& soul : souls) {
+    if (soul.soul_id == soul_id) return &soul;
+  }
+  return nullptr;
+}
+
+const SoulDef* Catalog::find_soul_by_asset(std::string_view asset_name) const {
+  for (const auto& soul : souls) {
+    if (soul.asset_name == asset_name) return &soul;
+  }
+  return nullptr;
+}
+
+const DrinkDef* Catalog::find_drink(int drink_id) const {
+  for (const auto& drink : drinks) {
+    if (drink.drink_id == drink_id) return &drink;
+  }
+  return nullptr;
+}
+
+const Catalog& default_catalog() {
+  static const Catalog catalog = [] {
+    Catalog value;
+    populate_generated_catalog(value);
+    return value;
+  }();
+  return catalog;
+}
+
+// ---------------------------------------------------------------------------
+// State helpers
+// ---------------------------------------------------------------------------
+
+bool SearchState::has_tip(std::string_view id) const { return contains_str(acquired_tips, id); }
+
+bool SearchState::owns_key_item(std::string_view key_item_id) const {
+  return contains_str(owned_key_items, key_item_id);
+}
+
+bool SearchState::ever_had_key_item(std::string_view key_item_id) const {
+  return contains_str(ever_acquired_key_items, key_item_id);
+}
+
+bool SearchState::owns_soul(std::string_view soul_id) const {
+  return contains_str(owned_souls, soul_id);
+}
+
+bool SearchState::ever_had_soul(std::string_view soul_id) const {
+  return contains_str(ever_acquired_souls, soul_id);
+}
+
+bool SearchState::owns_drink(int drink_id) const {
+  return contains_value(unlocked_drinks, drink_id);
+}
+
+bool SearchState::has_ending(int ending_id) const {
+  return contains_value(endings_achieved, ending_id);
+}
+
+int SearchState::skill_rank(int skill_id) const {
+  for (const auto& entry : skill_ranks) {
+    if (entry.first == skill_id) return entry.second;
+  }
+  return 0;
+}
+
+int SearchState::count_unlocked_special_drinks(const Catalog& catalog) const {
+  int count = 0;
+  for (const auto& drink : catalog.drinks) {
+    if (drink.is_special && owns_drink(drink.drink_id)) {
+      ++count;
+    }
+  }
+  return count;
+}
+
+SearchState make_initial_state(const Catalog& catalog) {
+  SearchState state;
+  state.search_active = false;
+  state.suspended_search = false;
+  state.search_resumed = false;
+  state.last_result = SearchResult::None;
+  state.is_won = true; // BP_Player_Search CDO "Is Won" default
+  state.lose_search = false;
+  state.trip_death = false;
+  state.demo_build = false;
+  state.fam_in_room = false;
+  state.player_in_fam_room = false;
+  state.fam_room_morning_talk = false;
+  state.bar_drink_used = false;
+  state.bar_drink_count = 0;
+  state.challenge_mode = false;
+  state.challenge_bgm_level = 1;
+  state.challenge_can_advance5 = false;
+  state.challenge_can_advance10 = false;
+  state.challenge_rounds_advanced = 0;
+  state.game_level = 1;
+  state.current_round_index = 0;
+  state.fam_table_level = 0;
+  if (const auto* level = catalog.find_level(1); level && !level->rounds.empty()) {
+    state.fam_table_level = level->rounds[0].fam_table_level;
+  }
+  state.level_win_count = 0;
+  state.remain_life = 0;
+  state.coins = 0;
+  state.total_rabbit_coins = 0;
+  state.search_available_count = 0;
+  state.unlocked_drinks = catalog.main.initial_unlocked_drinks;
+  return state;
+}
+
+// ---------------------------------------------------------------------------
+// Events / trace hashing / RNG
+// ---------------------------------------------------------------------------
+
+SearchEvent make_event(EventType type, std::string_view rule_id, int a, int b, int c,
+                       Confidence confidence) {
+  SearchEvent event;
+  event.type = type;
+  event.rule_id = rule_id;
+  event.a = a;
+  event.b = b;
+  event.c = c;
+  if (const auto* ref = find_evidence(rule_id); ref != nullptr) {
+    event.confidence = ref->confidence;
+  } else {
+    event.confidence = confidence;
+  }
+  return event;
+}
+
+std::string describe_event(const SearchEvent& event) {
+  return std::string(event_type_name(event.type)) + ":" + std::string(event.rule_id) + "(" +
+         std::to_string(event.a) + "," + std::to_string(event.b) + "," + std::to_string(event.c) + ")";
+}
+
+std::string describe_events(const std::vector<SearchEvent>& events) {
+  std::string out;
+  for (std::size_t i = 0; i < events.size(); ++i) {
+    if (i != 0) out.push_back('\n');
+    out += describe_event(events[i]);
+  }
+  return out;
+}
+
+std::uint64_t hash_event_log(const std::vector<SearchEvent>& events) {
+  std::uint64_t hash = 14695981039346656037ull;
+  auto feed = [&hash](std::uint8_t byte) {
+    hash ^= static_cast<std::uint64_t>(byte);
+    hash *= 1099511628211ull;
+  };
+  auto feed_u32 = [&feed](std::uint32_t value) {
+    feed(static_cast<std::uint8_t>(value & 0xFFu));
+    feed(static_cast<std::uint8_t>((value >> 8) & 0xFFu));
+    feed(static_cast<std::uint8_t>((value >> 16) & 0xFFu));
+    feed(static_cast<std::uint8_t>((value >> 24) & 0xFFu));
+  };
+  for (const auto& event : events) {
+    const auto type = static_cast<std::uint16_t>(event.type);
+    feed(static_cast<std::uint8_t>(type & 0xFFu));
+    feed(static_cast<std::uint8_t>((type >> 8) & 0xFFu));
+    for (char ch : event.rule_id) {
+      feed(static_cast<std::uint8_t>(ch));
+    }
+    feed(0);
+    feed_u32(static_cast<std::uint32_t>(event.a));
+    feed_u32(static_cast<std::uint32_t>(event.b));
+    feed_u32(static_cast<std::uint32_t>(event.c));
+  }
+  return hash;
+}
+
+DeterministicRng::DeterministicRng(std::uint64_t seed) : state_(seed) {}
+
+std::uint64_t DeterministicRng::next_u64() {
+  // SplitMix64 - host-test policy only (original RNG unknown, U02).
+  state_ += 0x9E3779B97F4A7C15ull;
+  std::uint64_t z = state_;
+  z = (z ^ (z >> 30)) * 0xBF58476D1CE4E5B9ull;
+  z = (z ^ (z >> 27)) * 0x94D049BB133111EBull;
+  return z ^ (z >> 31);
+}
+
+std::uint32_t DeterministicRng::uniform(std::uint32_t bound) {
+  if (bound == 0) return 0;
+  return static_cast<std::uint32_t>(next_u64() % bound);
+}
+
+// ---------------------------------------------------------------------------
+// Script references / UI message tokens
+// ---------------------------------------------------------------------------
+
+const char* script_ref_name(ScriptRef value) {
+  switch (value) {
+    case ScriptRef::Unknown: return "";
+    case ScriptRef::CS_Search_Continue: return "CS_Search_Continue";
+    case ScriptRef::CS_Search_StartFromLose: return "CS_Search_StartFromLose";
+    case ScriptRef::CS_Search_StartFromWin: return "CS_Search_StartFromWin";
+    case ScriptRef::CS_Search_InteractSoul: return "CS_Search_InteractSoul";
+    case ScriptRef::CS_Search_AcquireSoul: return "CS_Search_AcquireSoul";
+    case ScriptRef::CS_Search_Rabbit: return "CS_Search_Rabbit";
+    case ScriptRef::CS_Serach_ConfirmFinishSearch: return "CS_Serach_ConfirmFinishSearch";
+    case ScriptRef::CS_Search_Tips: return "CS_Search_Tips";
+    case ScriptRef::CS_Search_FamRoomDoor: return "CS_Search_FamRoomDoor";
+    case ScriptRef::CS_Search_FamRoomExit: return "CS_Search_FamRoomExit";
+    case ScriptRef::CS_Search_FamRoomMemo: return "CS_Search_FamRoomMemo";
+    case ScriptRef::CS_Search_FamRoomDocuments: return "CS_Search_FamRoomDocuments";
+    case ScriptRef::CS_Search_DoorToBar: return "CS_Search_DoorToBar";
+    case ScriptRef::CS_Search_DoorToToilet: return "CS_Search_DoorToToilet";
+    case ScriptRef::CS_Search_BarDrink: return "CS_Search_BarDrink";
+    case ScriptRef::CS_Search_BarDrinkTalk: return "CS_Search_BarDrinkTalk";
+    case ScriptRef::CS_Search_BarDrink_CheersVoice: return "CS_Search_BarDrink_CheersVoice";
+    case ScriptRef::CS_Search_BarDrink_DrinkVoice: return "CS_Search_BarDrink_DrinkVoice";
+    case ScriptRef::CS_Search_FamTalk_Normal: return "CS_Search_FamTalk_Normal";
+    case ScriptRef::CS_Search_Painting_Bar: return "CS_Search_Painting_Bar";
+    case ScriptRef::CS_Search_Painting_FamRoom: return "CS_Search_Painting_FamRoom";
+    case ScriptRef::CS_Search_Painting_Toilet: return "CS_Search_Painting_Toilet";
+    case ScriptRef::CS_Search_GetKey_Gold: return "CS_Search_GetKey_Gold";
+    case ScriptRef::CS_Search_GetKey_Silver: return "CS_Search_GetKey_Silver";
+    case ScriptRef::CS_Search_KeyItem_Gold: return "CS_Search_KeyItem_Gold";
+    case ScriptRef::CS_Search_KeyItem_Silver: return "CS_Search_KeyItem_Silver";
+    case ScriptRef::CS_Search_KeyItem_GoddessFragment: return "CS_Search_KeyItem_GoddessFragment";
+    case ScriptRef::CS_EVENT_030_00: return "CS_EVENT_030_00";
+    case ScriptRef::CS_EVENT_040_00: return "CS_EVENT_040_00";
+    case ScriptRef::CS_EVENT_050_00: return "CS_EVENT_050_00";
+    case ScriptRef::CS_EVENT_060_00: return "CS_EVENT_060_00";
+    case ScriptRef::CS_EVENT_060_01: return "CS_EVENT_060_01";
+    case ScriptRef::CS_EVENT_070_00: return "CS_EVENT_070_00";
+    case ScriptRef::CS_EVENT_090_00: return "CS_EVENT_090_00";
+    case ScriptRef::CS_EVENT_090_01: return "CS_EVENT_090_01";
+    case ScriptRef::CS_EVENT_120_00: return "CS_EVENT_120_00";
+    case ScriptRef::CS_EVENT_200_00: return "CS_EVENT_200_00";
+    case ScriptRef::CS_EVENT_END05_00: return "CS_EVENT_END05_00";
+    case ScriptRef::CS_EVENT_END07_00: return "CS_EVENT_END07_00";
+    case ScriptRef::CS_EVENT_END07_01: return "CS_EVENT_END07_01";
+  }
+  return "";
+}
+
+ScriptRef script_ref_from_name(std::string_view name) {
+  static const ScriptRef all[] = {
+      ScriptRef::CS_Search_Continue,          ScriptRef::CS_Search_StartFromLose,
+      ScriptRef::CS_Search_StartFromWin,      ScriptRef::CS_Search_InteractSoul,
+      ScriptRef::CS_Search_AcquireSoul,       ScriptRef::CS_Search_Rabbit,
+      ScriptRef::CS_Serach_ConfirmFinishSearch, ScriptRef::CS_Search_Tips,
+      ScriptRef::CS_Search_FamRoomDoor,       ScriptRef::CS_Search_FamRoomExit,
+      ScriptRef::CS_Search_FamRoomMemo,       ScriptRef::CS_Search_FamRoomDocuments,
+      ScriptRef::CS_Search_DoorToBar,         ScriptRef::CS_Search_DoorToToilet,
+      ScriptRef::CS_Search_BarDrink,          ScriptRef::CS_Search_BarDrinkTalk,
+      ScriptRef::CS_Search_BarDrink_CheersVoice, ScriptRef::CS_Search_BarDrink_DrinkVoice,
+      ScriptRef::CS_Search_FamTalk_Normal,    ScriptRef::CS_Search_Painting_Bar,
+      ScriptRef::CS_Search_Painting_FamRoom,  ScriptRef::CS_Search_Painting_Toilet,
+      ScriptRef::CS_Search_GetKey_Gold,       ScriptRef::CS_Search_GetKey_Silver,
+      ScriptRef::CS_Search_KeyItem_Gold,      ScriptRef::CS_Search_KeyItem_Silver,
+      ScriptRef::CS_Search_KeyItem_GoddessFragment, ScriptRef::CS_EVENT_030_00,
+      ScriptRef::CS_EVENT_040_00,             ScriptRef::CS_EVENT_050_00,
+      ScriptRef::CS_EVENT_060_00,             ScriptRef::CS_EVENT_060_01,
+      ScriptRef::CS_EVENT_070_00,             ScriptRef::CS_EVENT_090_00,
+      ScriptRef::CS_EVENT_090_01,             ScriptRef::CS_EVENT_120_00,
+      ScriptRef::CS_EVENT_200_00,             ScriptRef::CS_EVENT_END05_00,
+      ScriptRef::CS_EVENT_END07_00,           ScriptRef::CS_EVENT_END07_01,
+  };
+  for (const auto ref : all) {
+    if (name == script_ref_name(ref)) return ref;
+  }
+  return ScriptRef::Unknown;
+}
+
+const char* ui_message_name(UiMessage value) {
+  switch (value) {
+    case UiMessage::None: return "None";
+    case UiMessage::ToiletDoorLocked: return "ToiletDoorLocked";
+    case UiMessage::FamRoomDoorLocked: return "FamRoomDoorLocked";
+    case UiMessage::FamRoomStoolBlocked: return "FamRoomStoolBlocked";
+    case UiMessage::RabbitMemoDiscovery: return "RabbitMemoDiscovery";
+  }
+  return "None";
+}
+
+const char* ui_message_token(UiMessage value) {
+  switch (value) {
+    case UiMessage::None: return "";
+    case UiMessage::ToiletDoorLocked: return "@text:DA_LocalizeTextData_UI:SYS_BAR_TOILET_DOOR";
+    case UiMessage::FamRoomDoorLocked: return "@text:DA_LocalizeTextData_UI:SYS_BAR_FAMROOM_DOOR";
+    case UiMessage::FamRoomStoolBlocked: return "@text:DA_LocalizeTextData_UI:SYS_BAR_FAMROOM_STOOL";
+    case UiMessage::RabbitMemoDiscovery: return "@text:DA_LocalizeTextData_UI:SYS_BAR_DISCOVERYUSAGI";
+  }
+  return "";
+}
+
+// ---------------------------------------------------------------------------
+// SearchControls evaluation and targeting
+// ---------------------------------------------------------------------------
+
+Vec2 apply_mapping_modifiers(const InputMappingDef& mapping, Vec2 raw) {
+  Vec2 value = raw;
+  for (const auto mod : mapping.modifiers) {
+    if (mod == "InputModifierSwizzleAxis") {
+      std::swap(value.x, value.y);
+    } else if (mod == "InputModifierNegate") {
+      value.x = -value.x;
+      value.y = -value.y;
+    }
+    // InputModifierDeadZone / InputModifierScalar /
+    // BCS_InputModifier_LookSettings expose no serialized parameters (U07).
+  }
+  return value;
+}
+
+ControlsFrame evaluate_controls(const Catalog& catalog, const InputSnapshot& input,
+                                const ControlContext& context, bool previous_interact_held) {
+  ControlsFrame frame;
+  if (!context.search_active || context.ui_modal_open) {
+    return frame;
+  }
+  frame.controls_active = true;
+
+  auto key_raw = [&input](std::string_view key) -> std::pair<bool, Vec2> {
+    if (key == "W") return {true, {input.move_w ? 1.0 : 0.0, 0.0}};
+    if (key == "S") return {true, {input.move_s ? 1.0 : 0.0, 0.0}};
+    if (key == "A") return {true, {input.move_a ? 1.0 : 0.0, 0.0}};
+    if (key == "D") return {true, {input.move_d ? 1.0 : 0.0, 0.0}};
+    if (key == "Up") return {true, {input.move_up ? 1.0 : 0.0, 0.0}};
+    if (key == "Down") return {true, {input.move_down ? 1.0 : 0.0, 0.0}};
+    if (key == "Right") return {true, {input.move_right ? 1.0 : 0.0, 0.0}};
+    if (key == "Left") return {true, {input.move_left ? 1.0 : 0.0, 0.0}};
+    if (key == "Gamepad_Left2D") return {true, {input.left_stick_x, input.left_stick_y}};
+    return {false, {0.0, 0.0}};
+  };
+
+  auto look_raw = [&input](std::string_view key) -> std::pair<bool, Vec2> {
+    if (key == "Mouse2D") return {true, {input.mouse_x, input.mouse_y}};
+    if (key == "Gamepad_Right2D") return {true, {input.right_stick_x, input.right_stick_y}};
+    return {false, {0.0, 0.0}};
+  };
+
+  auto interact_active = [&input](std::string_view key) -> bool {
+    if (key == "E") return input.interact_e;
+    if (key == "SpaceBar") return input.interact_space;
+    if (key == "Enter") return input.interact_enter;
+    if (key == "Gamepad_FaceButton_Bottom") return input.interact_gamepad_south;
+    return false;
+  };
+
+  for (const auto& mapping : catalog.input_mappings) {
+    if (mapping.action == "IA_Move") {
+      auto [known, raw] = key_raw(mapping.key);
+      if (known) {
+        const Vec2 value = apply_mapping_modifiers(mapping, raw);
+        frame.move_x += value.x;
+        frame.move_y += value.y;
+      }
+    } else if (mapping.action == "IA_Look") {
+      auto [known, raw] = look_raw(mapping.key);
+      if (known) {
+        const Vec2 value = apply_mapping_modifiers(mapping, raw);
+        frame.look_x += value.x;
+        frame.look_y += value.y;
+      }
+    } else if (mapping.action == "IA_Interact") {
+      if (interact_active(mapping.key)) {
+        frame.interact_held = true;
+      }
+    }
+  }
+  frame.interact_pressed = frame.interact_held && !previous_interact_held;
+  return frame;
+}
+
+TargetSelection select_target(const Catalog& catalog,
+                              const std::vector<TargetCandidate>& candidates,
+                              const RuleHooks& hooks) {
+  TargetSelection selection;
+  selection.considered = static_cast<int>(candidates.size());
+
+  auto class_allowed = [&catalog](std::string_view actor_class) {
+    for (const auto filter : catalog.targeting.actor_class_filters) {
+      const auto slash = filter.rfind('/');
+      const std::string_view base = slash == std::string_view::npos ? filter : filter.substr(slash + 1);
+      if (actor_class == base) return true;
+      if (actor_class.size() == base.size() + 2 && actor_class.substr(0, base.size()) == base &&
+          actor_class.substr(base.size()) == "_C") {
+        return true;
+      }
+    }
+    return false;
+  };
+
+  struct Passing {
+    double distance = 0.0;
+    std::size_t order = 0;
+    int index = -1;
+    std::string_view spot;
+  };
+  std::vector<Passing> passing;
+  for (std::size_t i = 0; i < candidates.size(); ++i) {
+    const auto& candidate = candidates[i];
+    bool ok = class_allowed(candidate.actor_class) && candidate.trace_hit && !candidate.occluded &&
+              candidate.side_ok;
+    if (ok) {
+      const auto* spot = catalog.find_spot(candidate.spot);
+      if (spot != nullptr && spot->only_from_front) {
+        const bool reference = candidate.front_ok;
+        ok = hooks.front_facing_ok ? hooks.front_facing_ok(candidate, *spot, reference) : reference;
+      }
+    }
+    if (!ok) {
+      ++selection.filtered_out;
+      continue;
+    }
+    passing.push_back(Passing{candidate.distance, i, static_cast<int>(i), candidate.spot});
+  }
+  std::stable_sort(passing.begin(), passing.end(), [](const Passing& lhs, const Passing& rhs) {
+    return lhs.distance < rhs.distance;
+  });
+  for (const auto& item : passing) {
+    selection.filtered_spots.push_back(item.spot);
+  }
+  if (!passing.empty()) {
+    selection.found = true;
+    selection.spot = passing.front().spot;
+    selection.candidate_index = passing.front().index;
+  }
+  return selection;
+}
+
+// ---------------------------------------------------------------------------
+// Session flows
+// ---------------------------------------------------------------------------
+
+ContinueSearchResult continue_search(const Catalog& catalog, SearchState& state,
+                                     const RuleHooks& hooks) {
+  (void)catalog;
+  ContinueSearchResult result;
+  const bool reference = state.suspended_search || state.search_active;
+  const bool can_resume = hooks.can_resume_search ? hooks.can_resume_search(state, reference) : reference;
+  if (can_resume) {
+    result.resumed = true;
+    state.suspended_search = false;
+    state.search_resumed = true;
+    state.search_active = true;
+    add_event(result.events, EventType::SearchModeResumed, kRuleContinue, state.fam_in_room ? 1 : 0);
+  } else {
+    result.start_main_game = true;
+    state.search_active = false;
+    state.suspended_search = false;
+    state.search_resumed = false;
+    add_event(result.events, EventType::StartMainGameRequested, kRuleContinue, 0);
+  }
+  return result;
+}
+
+StartSearchOutcome start_search_from_lose(const Catalog& catalog, SearchState& state) {
+  (void)catalog;
+  StartSearchOutcome outcome;
+  outcome.ok = true;
+  outcome.result = SearchResult::Lose;
+  const bool resumed = state.search_resumed;
+  outcome.resumed = resumed;
+  outcome.fog_lose = true;
+  if (!resumed) {
+    outcome.light_swap = true;
+    outcome.puke_sequence = true;
+    outcome.level_up_banner = true;
+    outcome.fade_in = true;
+  }
+  state.last_result = SearchResult::Lose;
+  state.is_won = false;
+  state.lose_search = true;
+  state.search_active = true;
+  add_event(outcome.events, EventType::SearchModeStarted, kRuleStartLose,
+            static_cast<int>(SearchResult::Lose), resumed ? 1 : 0,
+            (outcome.light_swap ? 1 : 0) | (outcome.fog_lose ? 2 : 0));
+  return outcome;
+}
+
+StartSearchOutcome start_search_from_win(const Catalog& catalog, SearchState& state) {
+  (void)catalog;
+  StartSearchOutcome outcome;
+  outcome.ok = true;
+  outcome.result = SearchResult::Win;
+  outcome.resumed = state.search_resumed;
+  state.last_result = SearchResult::Win;
+  state.is_won = true;
+  state.lose_search = false;
+  state.search_active = true;
+  add_event(outcome.events, EventType::SearchModeStarted, kRuleStartWin,
+            static_cast<int>(SearchResult::Win), outcome.resumed ? 1 : 0, 0);
+  return outcome;
+}
+
+void suspend_search(SearchState& state) {
+  state.suspended_search = true;
+  state.search_active = false;
+}
+
+// ---------------------------------------------------------------------------
+// Interact availability
+// ---------------------------------------------------------------------------
+
+
+InteractAvailability evaluate_spot_availability(const Catalog& catalog, const SearchState& state,
+                                                std::string_view spot_short) {
+  InteractAvailability out;
+  // Most interactables are backed by a placed map actor (Catalog::spots), but
+  // FamRoomMemo / FamRoomDocuments only exist as DataAssets in the export
+  // (disabled until an event enables them). Fall back to the interact-point
+  // table so enabled_spots_override can activate them by their short name.
+  const InteractSpotDef* spot = catalog.find_spot(spot_short);
+  InteractSpotDef interact_point_fallback;
+  if (spot == nullptr) {
+    const InteractPointDef* point = catalog.find_interact_point(spot_short);
+    if (point == nullptr || point->spot_short != spot_short) {
+      out.reason = InteractDenyReason::UnknownSpot;
+      return out;
+    }
+    interact_point_fallback.spot_short = point->spot_short;
+    interact_point_fallback.script = point->script;
+    interact_point_fallback.asset_name = point->asset_name;
+    interact_point_fallback.default_enabled = point->enabled;
+    interact_point_fallback.appear_on = point->appear_on;
+    spot = &interact_point_fallback;
+  }
+  out.script = spot->script;
+  out.focusing_text = spot->focusing_text;
+  out.action_text = (state.fam_in_room && !spot->action_text_while_fam_in_room.empty())
+                        ? spot->action_text_while_fam_in_room
+                        : spot->action_text;
+
+  bool enabled = spot->default_enabled;
+  if (contains_str(state.disabled_spots_override, spot_short)) {
+    enabled = false;
+  }
+  if (contains_str(state.enabled_spots_override, spot_short)) {
+    enabled = true;
+  }
+  out.da_enabled = enabled;
+
+  const std::string_view active = active_result_name(state);
+  out.appear_ok = spot->appear_on.empty() || spot->appear_on == active;
+
+  const bool lose = is_lose_state(state);
+  out.lose_ok = !lose || spot->can_interact_when_lose || spot->appear_on == "Lose";
+  out.room_ok = !spot->inside_fam_room || state.player_in_fam_room;
+  out.key_ok = spot->required_key_item.empty() || state.owns_key_item(spot->required_key_item);
+
+  if (!state.search_active) {
+    out.reason = InteractDenyReason::SearchInactive;
+  } else if (!out.da_enabled) {
+    out.reason = InteractDenyReason::DataAssetDisabled;
+  } else if (!out.appear_ok) {
+    out.reason = InteractDenyReason::AppearOnMismatch;
+  } else if (!out.lose_ok) {
+    out.reason = InteractDenyReason::LoseNotAllowed;
+  } else if (!out.room_ok) {
+    out.reason = InteractDenyReason::InsideFamRoomRequired;
+  } else if (!out.key_ok) {
+    out.reason = InteractDenyReason::MissingRequiredKeyItem;
+  } else {
+    out.reason = InteractDenyReason::None;
+    out.available = true;
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------------------
+// Souls: availability, offers, pool, draw, acquire, reject, effects
+// ---------------------------------------------------------------------------
+
+SoulAvailability evaluate_soul_availability(const Catalog& catalog, const SearchState& state,
+                                            const SoulDef& soul, const RuleHooks& hooks) {
+  SoulAvailability out;
+  out.already_owned = state.owns_soul(soul.soul_id);
+  if (out.already_owned) {
+    out.reasons.push_back("already_owned");
+  }
+  const std::string_view appear = soul.appear_on.empty() ? std::string_view("Win") : soul.appear_on;
+  if (appear != active_result_name(state)) {
+    out.reasons.push_back("appear_on");
+  }
+  if (soul.appear_condition.present) {
+    const auto& cond = soul.appear_condition;
+    if (cond.min_game_level > 0 && state.game_level < cond.min_game_level) {
+      out.reasons.push_back("min_game_level");
+    }
+    if (!cond.allowed_game_levels.empty() &&
+        !contains_value(cond.allowed_game_levels, state.game_level)) {
+      out.reasons.push_back("allowed_game_levels");
+    }
+    if (cond.required_level_win_count > 0 && state.level_win_count < cond.required_level_win_count) {
+      out.reasons.push_back("required_level_win_count");
+    }
+    for (const auto required : cond.required_soul_ids) {
+      const bool owned = state.owns_soul(required);
+      const bool ever = state.ever_had_soul(required);
+      const bool reference = owned;
+      const bool satisfied = hooks.required_soul_satisfied
+                                 ? hooks.required_soul_satisfied(required, owned, ever, reference)
+                                 : reference;
+      if (!satisfied) {
+        out.reasons.push_back("required_soul");
+      }
+    }
+    if (cond.required_unlocked_special_drink_count > 0 &&
+        state.count_unlocked_special_drinks(catalog) < cond.required_unlocked_special_drink_count) {
+      out.reasons.push_back("required_unlocked_special_drink_count");
+    }
+    if (!cond.required_tip_id.empty() && !state.has_tip(cond.required_tip_id)) {
+      out.reasons.push_back("required_tip_id");
+    }
+  }
+  const bool reference = out.reasons.empty();
+  bool eligible = reference;
+  if (hooks.soul_eligible) {
+    eligible = hooks.soul_eligible(soul, state, reference);
+    if (!eligible && reference) {
+      out.reasons.push_back("custom");
+    }
+  }
+  out.eligible = eligible;
+  out.affordable = !soul.has_required_coin || state.coins >= soul.required_coin;
+  if (!out.affordable) {
+    out.reasons.push_back("insufficient_coins");
+  }
+  out.available = out.eligible && out.affordable;
+  return out;
+}
+
+SoulSpotOffers souls_available_at_spot(const Catalog& catalog, const SearchState& state,
+                                       std::string_view spot_short, const RuleHooks& hooks) {
+  SoulSpotOffers out;
+  out.spot = spot_short;
+  if (catalog.find_spot(spot_short) == nullptr) {
+    out.ok = false;
+    out.error = "unknown spot";
+    return out;
+  }
+  out.ok = true;
+  std::vector<int> offered_indices;
+  for (std::size_t i = 0; i < catalog.souls.size(); ++i) {
+    const SoulDef& soul = catalog.souls[i];
+    if (!contains_str(soul.fixed_spots, spot_short)) continue;
+    const SoulAvailability availability = evaluate_soul_availability(catalog, state, soul, hooks);
+    if (availability.available) {
+      out.soul_ids.push_back(soul.soul_id);
+      offered_indices.push_back(static_cast<int>(i));
+    }
+  }
+  add_event(out.events, EventType::SoulPoolBuilt, kRuleSoulAvail,
+            static_cast<int>(out.soul_ids.size()), 0, 1);
+  for (std::size_t i = 0; i < out.soul_ids.size(); ++i) {
+    add_event(out.events, EventType::SoulOffered, kRuleSoulAvail, offered_indices[i],
+              static_cast<int>(i), 0);
+  }
+  return out;
+}
+
+SoulPoolResult build_soul_draw_pool(const Catalog& catalog, const SearchState& state,
+                                    const RuleHooks& hooks) {
+  SoulPoolResult out;
+  for (const SoulDef& soul : catalog.souls) {
+    if (soul.draw_weight <= 0) continue;
+    const SoulAvailability availability = evaluate_soul_availability(catalog, state, soul, hooks);
+    if (!availability.available) continue;
+    const double reference = static_cast<double>(soul.draw_weight);
+    const double weight =
+        hooks.soul_draw_weight ? hooks.soul_draw_weight(soul, state, reference) : reference;
+    if (weight <= 0.0) continue;
+    out.entries.push_back(SoulPoolEntry{soul.soul_id, weight});
+  }
+  add_event(out.events, EventType::SoulPoolBuilt, kRuleSoulPool,
+            static_cast<int>(out.entries.size()));
+  return out;
+}
+
+SoulDrawResult draw_souls(const Catalog& catalog, const SearchState& state, int count,
+                          RandomSource& rng, const RuleHooks& hooks) {
+  SoulDrawResult out;
+  const SoulPoolResult pool = build_soul_draw_pool(catalog, state, hooks);
+  out.events = pool.events;
+
+  const int wanted = std::max(0, count);
+  std::vector<std::string_view> reference;
+  std::vector<SoulPoolEntry> remaining = pool.entries;
+  while (static_cast<int>(reference.size()) < wanted && !remaining.empty()) {
+    double total = 0.0;
+    for (const auto& entry : remaining) total += entry.weight;
+    if (total <= 0.0) break;
+    const double roll =
+        (static_cast<double>(rng.uniform(1000000u)) / 1000000.0) * total;
+    std::size_t chosen = remaining.size() - 1;
+    double accum = 0.0;
+    for (std::size_t i = 0; i < remaining.size(); ++i) {
+      accum += remaining[i].weight;
+      if (roll < accum) {
+        chosen = i;
+        break;
+      }
+    }
+    reference.push_back(remaining[chosen].soul_id);
+    remaining.erase(remaining.begin() + static_cast<std::ptrdiff_t>(chosen));
+  }
+
+  out.picked = hooks.sample_souls ? hooks.sample_souls(pool.entries, wanted, rng, reference)
+                                  : reference;
+  for (std::size_t i = 0; i < out.picked.size(); ++i) {
+    add_event(out.events, EventType::SoulDrawn, kRuleSoulPool,
+              soul_index(catalog, out.picked[i]), static_cast<int>(i), 0);
+  }
+  return out;
+}
+
+KeyGrantResult grant_key_item(const Catalog& catalog, SearchState& state,
+                              std::string_view key_item_id) {
+  KeyGrantResult result;
+  const KeyItemDef* item = catalog.find_key_item(key_item_id);
+  if (item == nullptr || state.owns_key_item(key_item_id)) {
+    return result;
+  }
+  const bool first = !state.ever_had_key_item(key_item_id);
+  state.owned_key_items.push_back(key_item_id);
+  result.granted = true;
+  result.first_grant = first;
+  result.key_items.push_back(key_item_id);
+  add_event(result.events, EventType::KeyItemGranted, kRuleKeyGrant,
+            key_index(catalog, key_item_id), first ? 1 : 0);
+  if (first) {
+    add_unique(state.ever_acquired_key_items, key_item_id);
+    for (const int drink_id : item->unlock_drinks_on_first_grant) {
+      if (!state.owns_drink(drink_id)) {
+        state.unlocked_drinks.push_back(drink_id);
+        add_event(result.events, EventType::DrinkUnlocked, kRuleKeyGrant, drink_id, 1);
+      }
+    }
+  }
+  return result;
+}
+
+AcquireSoulResult acquire_soul(const Catalog& catalog, SearchState& state,
+                               std::string_view soul_id, const RuleHooks& hooks) {
+  AcquireSoulResult result;
+  const int index = soul_index(catalog, soul_id);
+  if (index < 0) {
+    result.error = AcquireError::UnknownSoul;
+    add_event(result.events, EventType::SoulAcquireDenied, kRuleSoulAvail,
+              static_cast<int>(AcquireError::UnknownSoul), -1);
+    return result;
+  }
+  const SoulDef& soul = catalog.souls[static_cast<std::size_t>(index)];
+  if (state.owns_soul(soul_id)) {
+    result.error = AcquireError::AlreadyOwned;
+    add_event(result.events, EventType::SoulAcquireDenied, kRuleSoulAvail,
+              static_cast<int>(AcquireError::AlreadyOwned), index);
+    return result;
+  }
+  const SoulAvailability availability = evaluate_soul_availability(catalog, state, soul, hooks);
+  if (!availability.available) {
+    result.error = (availability.eligible && !availability.affordable)
+                       ? AcquireError::InsufficientCoins
+                       : AcquireError::NotAvailable;
+    add_event(result.events, EventType::SoulAcquireDenied, kRuleSoulAvail,
+              static_cast<int>(result.error), index);
+    return result;
+  }
+
+  result.ok = true;
+  const int coin = soul.has_required_coin ? std::max(0, soul.required_coin) : 0;
+  state.coins -= coin;
+  result.coin_spent = coin;
+  state.owned_souls.push_back(soul_id);
+  add_unique(state.ever_acquired_souls, soul_id);
+  add_event(result.events, EventType::SoulAcquired, kRuleSoulAcquire, index, coin);
+  if (coin > 0) {
+    add_event(result.events, EventType::CoinSpent, kRuleSoulAcquire, coin, state.coins);
+  }
+
+  if (soul.acquire_effect.present) {
+    const auto& effect = soul.acquire_effect;
+    for (const auto key_id : effect.grant_key_items) {
+      KeyGrantResult grant = grant_key_item(catalog, state, key_id);
+      if (grant.granted) {
+        result.key_items_granted.push_back(key_id);
+        result.first_key_grant = result.first_key_grant || grant.first_grant;
+      }
+      result.events.insert(result.events.end(), grant.events.begin(), grant.events.end());
+    }
+    for (const int drink_id : effect.unlock_drinks) {
+      if (!state.owns_drink(drink_id)) {
+        state.unlocked_drinks.push_back(drink_id);
+        add_event(result.events, EventType::DrinkUnlocked, kRuleSoulAcquire, drink_id, 0);
+      }
+    }
+    if (effect.rank_up_to > 0) {
+      for (const int skill_id : effect.rank_up_skill_items) {
+        const int old_rank = state.skill_rank(skill_id);
+        if (effect.rank_up_to <= old_rank) continue;
+        bool found = false;
+        for (auto& entry : state.skill_ranks) {
+          if (entry.first == skill_id) {
+            entry.second = effect.rank_up_to;
+            found = true;
+            break;
+          }
+        }
+        if (!found) {
+          state.skill_ranks.emplace_back(skill_id, effect.rank_up_to);
+        }
+        add_event(result.events, EventType::SkillRanked, kRuleSoulAcquire, skill_id,
+                  effect.rank_up_to, old_rank);
+      }
+    }
+  }
+  result.acquire_script = soul.acquire_script;
+  return result;
+}
+
+AcquireSoulResult collect_soul_at_spot(const Catalog& catalog, SearchState& state,
+                                       std::string_view spot_short, std::string_view soul_id,
+                                       const RuleHooks& hooks) {
+  AcquireSoulResult result;
+  const int index = soul_index(catalog, soul_id);
+  if (index < 0) {
+    result.error = AcquireError::UnknownSoul;
+    add_event(result.events, EventType::SoulAcquireDenied, kRuleSoulAvail,
+              static_cast<int>(AcquireError::UnknownSoul), -1);
+    return result;
+  }
+  const SoulDef& soul = catalog.souls[static_cast<std::size_t>(index)];
+  const bool spot_known = catalog.find_spot(spot_short) != nullptr;
+  const bool allowed =
+      spot_known && (soul.fixed_spots.empty() || contains_str(soul.fixed_spots, spot_short));
+  if (!allowed) {
+    result.error = AcquireError::SpotNotAllowed;
+    add_event(result.events, EventType::SoulAcquireDenied, kRuleSoulAvail,
+              static_cast<int>(AcquireError::SpotNotAllowed), index);
+    return result;
+  }
+  return acquire_soul(catalog, state, soul_id, hooks);
+}
+
+std::vector<SearchEvent> reject_soul(const Catalog& catalog, SearchState& state,
+                                     std::string_view soul_id) {
+  (void)state;
+  std::vector<SearchEvent> events;
+  add_event(events, EventType::SoulRejected, kRuleSoulReject, soul_index(catalog, soul_id), 0);
+  return events;
+}
+
+PassiveTotals sum_passive_bonuses(const Catalog& catalog, const SearchState& state) {
+  PassiveTotals totals;
+  for (const SoulDef& soul : catalog.souls) {
+    if (!state.owns_soul(soul.soul_id) || !soul.passive_effect.present) continue;
+    totals.alcohol_max_bonus += soul.passive_effect.alcohol_max_bonus;
+    totals.hand_limit_bonus += soul.passive_effect.hand_limit_bonus;
+    totals.free_change_count_bonus += soul.passive_effect.free_change_count_bonus;
+  }
+  return totals;
+}
+
+NextRoundTotals sum_next_round_effects(const Catalog& catalog, const SearchState& state) {
+  NextRoundTotals totals;
+  for (const SoulDef& soul : catalog.souls) {
+    if (!state.owns_soul(soul.soul_id) || !soul.next_round_effect.present) continue;
+    const auto& effect = soul.next_round_effect;
+    totals.required_alcohol_offset += effect.required_alcohol_offset;
+    totals.alcohol_max_bonus += effect.alcohol_max_bonus;
+    totals.free_change_count_bonus += effect.free_change_count_bonus;
+    totals.draw_skill_item_count += effect.draw_skill_item_count;
+    if (effect.has_coin_gained_multiplier) {
+      totals.coin_gained_multiplier *= effect.coin_gained_multiplier;
+    }
+    totals.draw_skill_item_candidates.insert(totals.draw_skill_item_candidates.end(),
+                                             effect.draw_skill_item_candidates.begin(),
+                                             effect.draw_skill_item_candidates.end());
+    totals.special_drink_rate_boosts.insert(totals.special_drink_rate_boosts.end(),
+                                            effect.special_drink_rate_boosts.begin(),
+                                            effect.special_drink_rate_boosts.end());
+  }
+  return totals;
+}
+
+KeyAcquireFlowResult key_acquire_flow(const Catalog& catalog, const SearchState& state,
+                                      std::string_view soul_id) {
+  KeyAcquireFlowResult result;
+  result.soul_id = soul_id;
+  const SoulDef* soul = catalog.find_soul(soul_id);
+  if (soul == nullptr) {
+    result.valid = false;
+    result.error = "unknown soul";
+    return result;
+  }
+  if (soul->acquire_script == "CS_Search_GetKey_Gold") {
+    result.valid = true;
+    result.script = ScriptRef::CS_Search_GetKey_Gold;
+    result.demo_branch = true;
+    result.used_demo_branch = state.demo_build;
+    result.prerender = result.used_demo_branch ? "T_PRERENDER_CRIME" : "T_PRERENDER_PUNISHMENT";
+    result.prerender_se = result.used_demo_branch ? "CRIME" : "T_PRERENDER_PUNISHMENT";
+    result.key_texture = "T_KEY_I_01_GoldKey";
+    result.follow_event_script = ScriptRef::CS_EVENT_050_00;
+    result.key_item_id = "KEY_GOLD";
+  } else if (soul->acquire_script == "CS_Search_GetKey_Silver") {
+    result.valid = true;
+    result.script = ScriptRef::CS_Search_GetKey_Silver;
+    result.demo_branch = false;
+    result.used_demo_branch = false;
+    result.prerender = "T_PRERENDER_CRIME";
+    result.prerender_se = "CRIME";
+    result.key_texture = "T_KEY_I_00_SilverKey";
+    result.follow_event_script = ScriptRef::CS_EVENT_030_00;
+    result.key_item_id = "KEY_SILVER";
+  } else {
+    result.valid = false;
+    result.error = "soul has no key acquisition script";
+    return result;
+  }
+  result.image_x = 57.8;
+  result.image_y = 44.4;
+  result.image_height = 93.4;
+  result.image_angle = 45.0;
+  add_event(result.events, EventType::KeyAcquireFlowSelected, kRuleKeyAcquire,
+            static_cast<int>(result.script), result.used_demo_branch ? 1 : 0,
+            static_cast<int>(result.follow_event_script));
+  return result;
+}
+
+// ---------------------------------------------------------------------------
+// Level progression and completion
+// ---------------------------------------------------------------------------
+
+bool sync_round_from_level(const Catalog& catalog, SearchState& state, int round_index) {
+  const GameLevelDef* level = catalog.find_level(state.game_level);
+  if (level == nullptr || round_index < 0 ||
+      static_cast<std::size_t>(round_index) >= level->rounds.size()) {
+    return false;
+  }
+  state.current_round_index = round_index;
+  state.fam_table_level = level->rounds[static_cast<std::size_t>(round_index)].fam_table_level;
+  return true;
+}
+
+LevelAdvanceCheck check_level_advance(const Catalog& catalog, const SearchState& state,
+                                      const RuleHooks& hooks) {
+  LevelAdvanceCheck check;
+  const GameLevelDef* level = catalog.find_level(state.game_level);
+  if (level == nullptr) {
+    check.reason = LevelAdvanceDeny::UnknownLevel;
+    return check;
+  }
+  if (!level->advance.enabled) {
+    check.reason = LevelAdvanceDeny::ConditionDisabled;
+    return check;
+  }
+  for (const auto key_id : level->advance.required_key_items) {
+    if (!state.owns_key_item(key_id)) {
+      check.missing_key_items.push_back(key_id);
+    }
+  }
+  if (!check.missing_key_items.empty()) {
+    check.reason = LevelAdvanceDeny::MissingKeyItem;
+    return check;
+  }
+  if (state.level_win_count < level->advance.required_level_win_count) {
+    check.reason = LevelAdvanceDeny::InsufficientLevelWins;
+    return check;
+  }
+  if (level->advance.require_script_approval) {
+    const bool reference = contains_value(state.script_approved_levels, level->level_index);
+    const bool approved = hooks.level_script_approved
+                              ? hooks.level_script_approved(state, level->level_index, reference)
+                              : reference;
+    if (!approved) {
+      check.reason = LevelAdvanceDeny::ScriptApprovalRequired;
+      return check;
+    }
+  }
+  const GameLevelDef* next = catalog.find_level(level->level_index + 1);
+  if (next == nullptr) {
+    check.reason = LevelAdvanceDeny::MaxLevel;
+    return check;
+  }
+  check.can_advance = true;
+  check.reason = LevelAdvanceDeny::None;
+  check.next_level = next->level_index;
+  return check;
+}
+
+LevelAdvanceResult advance_level(const Catalog& catalog, SearchState& state,
+                                 const RuleHooks& hooks) {
+  LevelAdvanceResult result;
+  result.from_level = state.game_level;
+  const LevelAdvanceCheck check = check_level_advance(catalog, state, hooks);
+  if (!check.can_advance) {
+    result.ok = false;
+    result.deny = check.reason;
+    add_event(result.events, EventType::LevelAdvanceBlocked, kRuleLevel,
+              static_cast<int>(check.reason), state.game_level,
+              static_cast<int>(check.missing_key_items.size()));
+    return result;
+  }
+  result.ok = true;
+  result.deny = LevelAdvanceDeny::None;
+  result.to_level = check.next_level;
+  state.game_level = check.next_level;
+  state.level_win_count = 0;
+  state.current_round_index = 0;
+  state.fam_table_level = 0;
+  const GameLevelDef* target = catalog.find_level(check.next_level);
+  if (target != nullptr && !target->rounds.empty()) {
+    state.fam_table_level = target->rounds[0].fam_table_level;
+  }
+  add_event(result.events, EventType::LevelAdvanced, kRuleLevel, result.from_level,
+            result.to_level);
+  if (target != nullptr) {
+    for (const auto key_id : target->key_items_lost_on_level_start) {
+      auto it = std::find(state.owned_key_items.begin(), state.owned_key_items.end(), key_id);
+      if (it != state.owned_key_items.end()) {
+        state.owned_key_items.erase(it);
+        result.lost_key_items.push_back(key_id);
+        add_event(result.events, EventType::KeyItemLost, kRuleKeyLost,
+                  key_index(catalog, key_id), result.to_level);
+      }
+    }
+  }
+  return result;
+}
+
+LevelWinResult record_level_win(const Catalog& catalog, SearchState& state) {
+  LevelWinResult result;
+  result.level = state.game_level;
+  const GameLevelDef* level = catalog.find_level(state.game_level);
+  if (level == nullptr) {
+    add_event(result.events, EventType::LevelWinRecorded, kRuleLevel, state.game_level,
+              state.level_win_count, 0);
+    result.level_win_count = state.level_win_count;
+    return result;
+  }
+  state.level_win_count += 1;
+  result.level_win_count = state.level_win_count;
+  add_event(result.events, EventType::LevelWinRecorded, kRuleLevel, state.game_level,
+            state.level_win_count, 0);
+  for (const auto& returned : level->key_items_returned_on_win) {
+    if (returned.level_win_count != state.level_win_count) continue;
+    for (const auto key_id : returned.key_items) {
+      if (state.owns_key_item(key_id)) continue;
+      state.owned_key_items.push_back(key_id);
+      add_unique(state.ever_acquired_key_items, key_id);
+      result.returned_key_items.push_back(key_id);
+      add_event(result.events, EventType::KeyItemReturned, kRuleKeyReturned,
+                key_index(catalog, key_id), state.game_level);
+    }
+  }
+  return result;
+}
+
+CompletionStatus compute_completion(const Catalog& catalog, const SearchState& state) {
+  CompletionStatus status;
+  std::set<std::string_view> unique;
+  for (const auto& tip : catalog.tips) {
+    if (contains_str(state.acquired_tips, tip.id)) {
+      ++status.tips_acquired;
+    }
+  }
+  status.tips_total = static_cast<int>(catalog.tips.size());
+
+  for (const auto painting : {std::string_view("FamRoomPainting"), std::string_view("ToiletPainting"),
+                              std::string_view("BarPainting")}) {
+    unique.clear();
+    if (contains_str(state.seen_paintings, painting)) {
+      ++status.paintings_seen;
+    }
+  }
+  status.paintings_total = 3;
+
+  for (const SoulDef& soul : catalog.souls) {
+    if (!state.owns_soul(soul.soul_id)) continue;
+    ++status.souls_owned;
+    switch (soul.category) {
+      case SoulCategory::Common: ++status.common_owned; break;
+      case SoulCategory::Special: ++status.special_owned; break;
+      case SoulCategory::Unique: ++status.unique_owned; break;
+      case SoulCategory::Unknown: break;
+    }
+  }
+  status.souls_total = static_cast<int>(catalog.souls.size());
+
+  for (const KeyItemDef& item : catalog.key_items) {
+    if (state.owns_key_item(item.key_item_id)) ++status.key_items_owned;
+    if (state.ever_had_key_item(item.key_item_id)) ++status.key_items_ever;
+  }
+  status.key_items_total = static_cast<int>(catalog.key_items.size());
+
+  for (const DrinkDef& drink : catalog.drinks) {
+    if (state.owns_drink(drink.drink_id)) {
+      ++status.drinks_unlocked;
+      if (drink.is_special) ++status.special_drinks_unlocked;
+    }
+  }
+
+  unique.clear();
+  for (const auto& spot : catalog.spots) {
+    if (spot.is_rabbit && contains_str(state.visited_rabbits, spot.spot_short)) {
+      ++status.rabbits_visited;
+    }
+  }
+  for (const auto& spot : catalog.spots) {
+    if (spot.is_rabbit) ++status.rabbits_total;
+  }
+  return status;
+}
+
+// ---------------------------------------------------------------------------
+// Stool / fam talk / challenge mood
+// ---------------------------------------------------------------------------
+
+StoolOutcome resolve_stool_flow(const Catalog& catalog, const SearchState& state) {
+  StoolOutcome out;
+  if (state.fam_in_room) {
+    out.branch = StoolBranch::FamInRoomBlocked;
+    out.fam_room_blocked = true;
+    out.blocking_message = UiMessage::FamRoomStoolBlocked;
+    add_event(out.events, EventType::StoolBranchChosen, kRuleStool,
+              static_cast<int>(out.branch), 1, 0);
+    add_event(out.events, EventType::UiMessageShown, kRuleStool,
+              static_cast<int>(UiMessage::FamRoomStoolBlocked), 0, 1);
+    return out;
+  }
+
+  auto select_script = [&out](StoolBranch branch, ScriptRef ref) {
+    out.branch = branch;
+    out.script_ref = ref;
+    // Header contract: event_script stays empty for blocked / fam talk; the
+    // normal conversation is identified by script_ref only.
+    out.event_script = branch == StoolBranch::FamTalkNormal
+                           ? std::string_view{}
+                           : std::string_view(script_ref_name(ref));
+  };
+
+  // Switch order mirrors CS_Serach_ConfirmFinishSearch §8.5.
+  if (state.demo_build && state.owns_key_item("KEY_GOLD")) {
+    select_script(StoolBranch::Event060DemoGoldMissing, ScriptRef::CS_EVENT_060_00);
+    out.missing_asset = true;
+  } else if (state.owns_key_item("KEY_SILVER") && state.game_level == 1) {
+    select_script(StoolBranch::Event040SilverLevel1, ScriptRef::CS_EVENT_040_00);
+  } else if (state.owns_key_item("KEY_GOLD") && state.game_level == 2) {
+    select_script(StoolBranch::Event070GoldLevel2, ScriptRef::CS_EVENT_070_00);
+  } else if (state.game_level == 3 && state.owns_key_item("KEY_SILVER") &&
+             state.owns_key_item("KEY_GOLD")) {
+    select_script(StoolBranch::Event120Level3BothKeys, ScriptRef::CS_EVENT_120_00);
+  } else {
+    select_script(StoolBranch::FamTalkNormal, ScriptRef::CS_Search_FamTalk_Normal);
+  }
+
+  add_event(out.events, EventType::StoolBranchChosen, kRuleStool,
+            static_cast<int>(out.branch), 0, out.missing_asset ? 1 : 0);
+  if (out.missing_asset) {
+    add_event(out.events, EventType::EventScriptMissing, kRuleStool,
+              static_cast<int>(out.script_ref), state.game_level, 0);
+  } else {
+    add_event(out.events, EventType::EventScriptTriggered, kRuleStool,
+              static_cast<int>(out.script_ref), state.game_level,
+              static_cast<int>(out.branch));
+  }
+  (void)catalog;
+  return out;
+}
+
+std::string_view select_fam_talk_bgm(const SearchState& state) {
+  if (state.challenge_bgm_level == 4) return "bgm180";
+  if (state.challenge_bgm_level >= 1 && state.challenge_bgm_level <= 3) {
+    return "bgm150_2";
+  }
+  if (state.challenge_mode) return "bgm120";
+  if (state.game_level == 4) return "bgm180";
+  return "bgm150_2";
+}
+
+std::vector<FamTalkChoiceOption> build_fam_talk_choices(const SearchState& state) {
+  using namespace std::string_view_literals;
+  constexpr std::string_view kChoice01 =
+      "@text:DA_LocalizeTextData_UI:SYS_DIALOGUE_99inHELL_CHOICE01";
+  constexpr std::string_view kChoice02 =
+      "@text:DA_LocalizeTextData_UI:SYS_DIALOGUE_99inHELL_CHOICE02";
+  constexpr std::string_view kChoice03 =
+      "@text:DA_LocalizeTextData_UI:SYS_DIALOGUE_99inHELL_CHOICE03";
+  constexpr std::string_view kExplore =
+      "@text:DA_LocalizeTextData_UI:SYS_05BTN_CHO_010";
+  constexpr std::string_view kOneDrink =
+      "@text:DA_LocalizeTextData_UI:SYS_05BTN_CHO_020";
+  constexpr std::string_view kMood =
+      "@text:DA_LocalizeTextData_UI:SYS_05BTN_CHO_99";
+  constexpr std::string_view kFemme =
+      "@text:DA_LocalizeTextData_UI:SYS_05BTN_CHO_000";
+
+  std::vector<FamTalkChoiceOption> choices;
+  auto add = [&choices](FamTalkChoice choice, std::string_view token, bool help) {
+    FamTalkChoiceOption option;
+    option.choice = choice;
+    option.label_token = token;
+    option.has_help = help;
+    option.help_kind = help ? "EBCS_HelpKind::BarDrink" : "";
+    choices.push_back(option);
+  };
+
+  if (state.challenge_mode) {
+    add(FamTalkChoice::ChallengeNextRound, kChoice01, false);
+    if (state.challenge_can_advance5) {
+      add(FamTalkChoice::ChallengeAdvance5, kChoice02, false);
+    }
+    if (state.challenge_can_advance10) {
+      add(FamTalkChoice::ChallengeAdvance10, kChoice03, false);
+    }
+    add(FamTalkChoice::ContinueExploring, kExplore, false);
+    if (!state.bar_drink_used) {
+      add(FamTalkChoice::OneDrinkOneChat, kOneDrink, true);
+    }
+    add(FamTalkChoice::ChangeMood, kMood, false);
+  } else {
+    add(FamTalkChoice::ChallengeFemme, kFemme, false);
+    add(FamTalkChoice::ContinueExploring, kExplore, false);
+    if (!state.bar_drink_used) {
+      add(FamTalkChoice::OneDrinkOneChat, kOneDrink, true);
+    }
+  }
+  return choices;
+}
+
+FamTalkChoiceResult execute_fam_talk_choice(const Catalog& catalog, SearchState& state,
+                                            FamTalkChoice choice, const RuleHooks& hooks) {
+  FamTalkChoiceResult result;
+  if (choice == FamTalkChoice::None) {
+    result.error = "invalid fam talk choice";
+    return result;
+  }
+
+  FlowAction action = FlowAction::None;
+  int requested_rounds = 0;
+  bool use_advance_policy = false;
+  switch (choice) {
+    case FamTalkChoice::ChallengeFemme:
+      if (state.challenge_mode) {
+        result.error = "challenge femme is only available in normal mode";
+        return result;
+      }
+      action = FlowAction::StartMainGame;
+      break;
+    case FamTalkChoice::ChallengeNextRound:
+      if (!state.challenge_mode) {
+        result.error = "challenge next round requires challenge mode";
+        return result;
+      }
+      action = FlowAction::StartMainGame;
+      requested_rounds = 0;  // U10: next-round hand-off; no serialized advance command
+      use_advance_policy = true;
+      break;
+    case FamTalkChoice::ChallengeAdvance5:
+      if (!state.challenge_mode || !state.challenge_can_advance5) {
+        result.error = "challenge advance 5 is not available";
+        return result;
+      }
+      action = FlowAction::AdvanceRounds;
+      requested_rounds = 5;
+      use_advance_policy = true;
+      break;
+    case FamTalkChoice::ChallengeAdvance10:
+      if (!state.challenge_mode || !state.challenge_can_advance10) {
+        result.error = "challenge advance 10 is not available";
+        return result;
+      }
+      action = FlowAction::AdvanceRounds;
+      requested_rounds = 10;
+      use_advance_policy = true;
+      break;
+    case FamTalkChoice::ContinueExploring:
+      action = FlowAction::ContinueExploring;
+      break;
+    case FamTalkChoice::OneDrinkOneChat:
+      if (state.bar_drink_used) {
+        result.error = "one drink one chat already used";
+        return result;
+      }
+      action = FlowAction::RunBarDrink;
+      break;
+    case FamTalkChoice::ChangeMood:
+      if (!state.challenge_mode) {
+        result.error = "change the mood requires challenge mode";
+        return result;
+      }
+      action = FlowAction::ChangeMoodPrompt;
+      break;
+    case FamTalkChoice::None:
+      result.error = "invalid fam talk choice";
+      return result;
+  }
+
+  ChallengeAdvancePolicy policy;
+  if (use_advance_policy) {
+    // U10: labels advertise 400/800 coins and AdvanceChallengeRounds has no
+    // serialized count; the reference policy advances 5/10 and deducts the
+    // advertised coins, replaceable through RuleHooks::challenge_advance.
+    ChallengeAdvancePolicy reference;
+    reference.rounds = requested_rounds;  // 0 for next-round hand-off
+    reference.coin_cost =
+        requested_rounds == 5 ? 400 : (requested_rounds == 10 ? 800 : 0);
+    policy = hooks.challenge_advance
+                 ? hooks.challenge_advance(state, requested_rounds, reference)
+                 : reference;
+    policy.rounds = std::max(0, policy.rounds);
+    policy.coin_cost = std::max(0, policy.coin_cost);
+    if (state.coins < policy.coin_cost) {
+      result.action = action;
+      result.error = "insufficient coins for challenge advance";
+      return result;
+    }
+  }
+
+  result.action = action;
+  result.ok = true;
+  add_event(result.events, EventType::FamTalkChoiceMade, kRuleFamTalkChoice,
+            static_cast<int>(choice), static_cast<int>(action), 0);
+
+  switch (action) {
+    case FlowAction::StartMainGame: {
+      // U10 hook override may attach rounds/coins to the next-round hand-off;
+      // the serialized reference policy leaves both at zero.
+      if (use_advance_policy && policy.coin_cost > 0) {
+        state.coins -= policy.coin_cost;
+        result.coins_spent = policy.coin_cost;
+        add_event(result.events, EventType::CoinSpent, kRuleFamTalkChoice,
+                  policy.coin_cost, state.coins, 0);
+      }
+      if (use_advance_policy && policy.rounds > 0) {
+        state.challenge_rounds_advanced += policy.rounds;
+        result.rounds_advanced = policy.rounds;
+        add_event(result.events, EventType::ChallengeRoundsAdvanced, kRuleFamTalkChoice,
+                  policy.rounds, state.challenge_rounds_advanced, policy.coin_cost);
+      }
+      state.search_active = false;
+      state.suspended_search = false;
+      state.search_resumed = false;
+      add_event(result.events, EventType::StartMainGameRequested, kRuleFamTalkChoice,
+                static_cast<int>(choice), requested_rounds, 0);
+      break;
+    }
+    case FlowAction::AdvanceRounds: {
+      if (policy.coin_cost > 0) {
+        state.coins -= policy.coin_cost;
+        result.coins_spent = policy.coin_cost;
+        add_event(result.events, EventType::CoinSpent, kRuleFamTalkChoice,
+                  policy.coin_cost, state.coins, 0);
+      }
+      state.challenge_rounds_advanced += policy.rounds;
+      result.rounds_advanced = policy.rounds;
+      add_event(result.events, EventType::ChallengeRoundsAdvanced, kRuleFamTalkChoice,
+                policy.rounds, state.challenge_rounds_advanced, policy.coin_cost);
+      state.search_active = false;
+      state.suspended_search = false;
+      state.search_resumed = false;
+      add_event(result.events, EventType::StartMainGameRequested, kRuleFamTalkChoice,
+                static_cast<int>(choice), policy.rounds, 0);
+      break;
+    }
+    case FlowAction::ContinueExploring:
+      break;
+    case FlowAction::RunBarDrink: {
+      const BarDrinkResult drink = perform_bar_drink(catalog, state);
+      result.events.insert(result.events.end(), drink.events.begin(), drink.events.end());
+      break;
+    }
+    case FlowAction::ChangeMoodPrompt:
+      // Selection of mood 1..5 is applied by apply_challenge_mood.
+      break;
+    case FlowAction::None:
+      break;
+  }
+  return result;
+}
+
+bool apply_challenge_mood(const Catalog& catalog, SearchState& state, int level) {
+  (void)catalog;
+  if (level < 1 || level > 5) return false;
+  // SetChallengeBGMLevel(Level = 1..5) only writes ChallengeBGMLevel; the
+  // challenge-mode switch itself is owned by the caller/state.
+  state.challenge_bgm_level = level;
+  return true;
+}
+
+// ---------------------------------------------------------------------------
+// Bar drink, talk-case selection and voice selection
+// ---------------------------------------------------------------------------
+
+BarDrinkResult perform_bar_drink(const Catalog& catalog, SearchState& state) {
+  BarDrinkResult result;
+  result.glass_drink_id = 10;
+  result.already_used_before = state.bar_drink_used;
+  state.bar_drink_used = true;
+  state.bar_drink_count += 1;
+  result.bar_drink_count = state.bar_drink_count;
+  result.unresolved_glass_label = "@text:Base:c4ca4238a0b923820dcc509a6f75849b";
+
+  add_event(result.events, EventType::BarDrinkConsumed, kRuleBarDrink,
+            result.glass_drink_id, result.already_used_before ? 1 : 0,
+            result.bar_drink_count);
+  const int case_index = select_bar_talk_case(catalog, state);
+  const BarTalkCase& info = bar_talk_case_info(case_index);
+  add_event(result.events, EventType::BarTalkCaseSelected, kRuleBarTalk, case_index,
+            info.line_count, info.requires_lust_tip ? 1 : 0);
+  return result;
+}
+
+const BarTalkCase& bar_talk_case_info(int case_index) {
+  (void)kBarTalkDialogues;
+  static const BarTalkCase kEmpty{};
+  // Case predicates, dialogue families and line counts from b10 §8.4
+  // (356 total Dialogue commands across 200 BAR_TALK_* keys, U21).
+  static const BarTalkCase kCases[13] = {
+      BarTalkCase{},  // 0: empty entry for invalid index
+      BarTalkCase{1,
+                  "ChallengeMode && FamTableLevel >= 4 && TipAcquired(LustSoul)",
+                  "BAR_TALK_PHASE030", 26, true},
+      BarTalkCase{2,
+                  "ChallengeMode && FamTableLevel >= 4 && !TipAcquired(LustSoul)",
+                  "BAR_TALK_PHASE030", 24, false},
+      BarTalkCase{3, "ChallengeMode", "BAR_TALK_CHALLENGE", 54, false},
+      BarTalkCase{4, "GameLevel == 1", "BAR_TALK_PHASE000", 52, false},
+      BarTalkCase{5, "GameLevel == 2", "BAR_TALK_PHASE010", 38, false},
+      BarTalkCase{6,
+                  "GameLevel == 3 && TipAcquired(Memo010) && "
+                  "EverAcquiredKey(KEY_SILVER)",
+                  "BAR_TALK_PHASE020", 30, false},
+      BarTalkCase{7,
+                  "GameLevel == 3 && !TipAcquired(Memo010) && "
+                  "EverAcquiredKey(KEY_SILVER)",
+                  "BAR_TALK_PHASE020", 28, false},
+      BarTalkCase{8,
+                  "GameLevel == 3 && TipAcquired(Memo010) && "
+                  "!EverAcquiredKey(KEY_SILVER)",
+                  "BAR_TALK_PHASE020", 28, false},
+      BarTalkCase{9,
+                  "GameLevel == 3 && !TipAcquired(Memo010) && "
+                  "!EverAcquiredKey(KEY_SILVER)",
+                  "BAR_TALK_PHASE020", 26, false},
+      BarTalkCase{10, "GameLevel == 4 && TipAcquired(LustSoul)",
+                  "BAR_TALK_PHASE030", 26, true},
+      BarTalkCase{11, "GameLevel == 4 && !TipAcquired(LustSoul)",
+                  "BAR_TALK_PHASE030", 24, false},
+      BarTalkCase{12, "unconditional fallback (empty)", "", 0, false},
+  };
+  if (case_index < 1 || case_index > 12) return kEmpty;
+  return kCases[case_index];
+}
+
+int select_bar_talk_case(const Catalog& catalog, const SearchState& state) {
+  (void)catalog;
+  if (state.challenge_mode) {
+    if (state.fam_table_level >= 4) {
+      return state.has_tip("LustSoul") ? 1 : 2;
+    }
+    return 3;
+  }
+  if (state.game_level == 1) return 4;
+  if (state.game_level == 2) return 5;
+  if (state.game_level == 3) {
+    const bool memo = state.has_tip("Memo010");
+    const bool ever_silver = state.ever_had_key_item("KEY_SILVER");
+    if (memo && ever_silver) return 6;
+    if (!memo && ever_silver) return 7;
+    if (memo && !ever_silver) return 8;
+    return 9;
+  }
+  if (state.game_level == 4) {
+    return state.has_tip("LustSoul") ? 10 : 11;
+  }
+  // Level 5 (and unknown levels) fall through the script switch to case 12.
+  return 12;
+}
+
+BarDrinkVoiceInfo bar_drink_voice_info(const SearchState& state) {
+  constexpr std::string_view kCheers040_040 =
+      "@text:DA_LocalizeTextData_Battle:BATTLE_CHEERS_PHASE040_040";
+  constexpr std::string_view kCheers040_050 =
+      "@text:DA_LocalizeTextData_Battle:BATTLE_CHEERS_PHASE040_050";
+  constexpr std::string_view kCheers000_000 =
+      "@text:DA_LocalizeTextData_Battle:BATTLE_CHEERS_PHASE000_000";
+  constexpr std::string_view kCheers000_010 =
+      "@text:DA_LocalizeTextData_Battle:BATTLE_CHEERS_PHASE000_010";
+  constexpr std::string_view kCheers000_020 =
+      "@text:DA_LocalizeTextData_Battle:BATTLE_CHEERS_PHASE000_020";
+  constexpr std::string_view kDrinkHigh020 =
+      "@text:DA_LocalizeTextData_Battle:BATTLE_D-HIGH_PHASE040_020";
+  constexpr std::string_view kDrinkHigh030 =
+      "@text:DA_LocalizeTextData_Battle:BATTLE_D-HIGH_PHASE040_030";
+  constexpr std::string_view kDrinkLow020 =
+      "@text:DA_LocalizeTextData_Battle:BATTLE_D-HIGH_PHASE000_020";
+  constexpr std::string_view kDrinkLow030 =
+      "@text:DA_LocalizeTextData_Battle:BATTLE_D-HIGH_PHASE000_030";
+
+  BarDrinkVoiceInfo info;
+  const bool challenge_high = state.challenge_mode && state.fam_table_level >= 4;
+  const bool normal_level4 = !state.challenge_mode && state.game_level == 4;
+  if (challenge_high) {
+    info.cheers_case = 1;
+    info.drink_voice_case = 1;
+  } else if (normal_level4) {
+    info.cheers_case = 2;
+    info.drink_voice_case = 2;
+  } else {
+    info.cheers_case = 3;
+    info.drink_voice_case = 3;
+  }
+
+  if (info.cheers_case == 3) {
+    info.cheers_keys = {kCheers000_000, kCheers000_010, kCheers000_020};
+  } else {
+    info.cheers_keys = {kCheers040_040, kCheers040_050};
+  }
+  if (info.drink_voice_case == 3) {
+    info.drink_keys = {kDrinkLow020, kDrinkLow030};
+  } else {
+    info.drink_keys = {kDrinkHigh020, kDrinkHigh030};
+  }
+  info.drink_log_delay_seconds = normal_level4 ? 3.18 : 1.98;
+  return info;
+}
+
+// ---------------------------------------------------------------------------
+// Paintings and rabbits
+// ---------------------------------------------------------------------------
+
+PaintingResult resolve_painting(const Catalog& catalog, SearchState& state,
+                                std::string_view spot_short) {
+  PaintingResult result;
+  const InteractSpotDef* spot = catalog.find_spot(spot_short);
+  const int code = painting_code(spot_short);
+  if (code == 0 || spot == nullptr) {
+    result.ok = false;
+    result.error = "unknown painting spot";
+    return result;
+  }
+  const std::string_view canonical_spot = spot->spot_short;
+  result.spot = canonical_spot;
+
+  result.ok = true;
+  result.bgm = "bgm160";
+  result.bgm_started = true;
+  result.bgm_stopped = false;
+  result.post_bgm = "";
+  switch (code) {
+    case 1:  // FamRoomPainting
+      result.comic_movie = "DA_ComicMovie_SpecialArt000";
+      result.movie = "T_SPECIALART_000";
+      result.line_count = 9;
+      result.tip_id = "PaintingMemo01";
+      result.tutorial_key = "FEMMEART_01";
+      result.post_bgm = "bgm110";
+      break;
+    case 2:  // ToiletPainting
+      result.comic_movie = "DA_ComicMovie_SpecialArt010";
+      result.movie = "T_SPECIALART_010";
+      result.line_count = 10;
+      result.tip_id = "PaintingMemo02";
+      result.tutorial_key = "FEMMEART_02";
+      // Both PlayBGM(bgm160) and post-comic StopBGM are inside IF !LoseSearch.
+      result.bgm_started = !is_lose_state(state);
+      result.bgm_stopped = !is_lose_state(state);
+      break;
+    case 3:  // BarPainting
+      result.comic_movie = "DA_ComicMovie_SpecialArt020";
+      result.movie = "T_SPECIALART_020";
+      result.line_count = 7;
+      result.tip_id = "PaintingMemo03";
+      result.tutorial_key = "FEMMEART_03";
+      result.bgm_stopped = true;
+      break;
+    default:
+      break;
+  }
+
+  if (!state.challenge_mode && !contains_str(state.acquired_tips, result.tip_id)) {
+    state.acquired_tips.push_back(result.tip_id);
+    result.tip_added = true;
+    add_event(result.events, EventType::TipAcquired, kRulePainting,
+              tip_index(catalog, result.tip_id), code, 0);
+  }
+  if (!contains_str(state.seen_paintings, canonical_spot)) {
+    state.seen_paintings.push_back(canonical_spot);
+    result.newly_seen = true;
+    add_event(result.events, EventType::PaintingSeen, kRulePainting, code, 0, 0);
+  }
+  result.tutorial_shown = !state.challenge_mode && !state.has_ending(7);
+  if (result.tutorial_shown) {
+    add_event(result.events, EventType::TutorialShown, kRulePainting, code, 0, 0);
+  }
+  if (code == 3 && result.tutorial_shown) {
+    result.event_end07 = true;
+    result.end07_script = "CS_EVENT_END07_01";
+    add_event(result.events, EventType::EventScriptTriggered, kRulePainting,
+              static_cast<int>(ScriptRef::CS_EVENT_END07_01), code, 0);
+  }
+  const int flags = (result.tip_added ? 1 : 0) | (result.newly_seen ? 2 : 0) |
+                    (result.tutorial_shown ? 4 : 0) | (result.event_end07 ? 8 : 0);
+  add_event(result.events, EventType::PaintingFlowResolved, kRulePainting, code, flags,
+            result.line_count);
+  return result;
+}
+
+RabbitResult resolve_rabbit(const Catalog& catalog, SearchState& state,
+                            std::string_view spot_short, const RuleHooks& hooks) {
+  RabbitResult result;
+  result.coins_after = state.coins;
+  const int index = spot_index(catalog, spot_short);
+  const InteractSpotDef* spot = index >= 0 ? &catalog.spots[static_cast<std::size_t>(index)]
+                                           : nullptr;
+  if (spot == nullptr) {
+    result.ok = false;
+    result.error = "unknown rabbit spot";
+    return result;
+  }
+  if (!spot->is_rabbit) {
+    result.ok = false;
+    result.error = "spot is not a rabbit";
+    return result;
+  }
+  result.ok = true;
+  result.rabbit_spot_index = index;
+  const std::string_view canonical_spot = spot->spot_short;
+
+  const bool reference_reward = true;
+  const bool reward_allowed = hooks.rabbit_reward_allowed
+                                  ? hooks.rabbit_reward_allowed(*spot, state, reference_reward)
+                                  : reference_reward;
+  const bool reference_memo = false;
+  const bool has_memo = hooks.rabbit_has_memo
+                            ? hooks.rabbit_has_memo(*spot, state, reference_memo)
+                            : reference_memo;
+  const bool memo_shown = !state.challenge_mode && has_memo;
+
+  result.reward_skipped = !reward_allowed;
+  result.memo_shown = memo_shown;
+  add_unique(state.visited_rabbits, canonical_spot);
+
+  add_event(result.events, EventType::RabbitFound, kRuleRabbit, index,
+            reward_allowed ? 1 : 0, memo_shown ? 1 : 0);
+  // Script order: Achievement(TROPHY_32) then AddCoin(50) panel, then memo IF.
+  add_event(result.events, EventType::AchievementUnlocked, kRuleRabbit, 32, index, 0);
+  if (reward_allowed) {
+    result.coin_awarded = 50;
+    state.coins += 50;
+    state.total_rabbit_coins += 50;
+    result.coins_after = state.coins;
+    add_event(result.events, EventType::CoinAdded, kRuleRabbit, 50, state.coins, index);
+  } else {
+    add_event(result.events, EventType::RabbitRewardSkipped, kRuleRabbit, index, 0, 0);
+  }
+  if (memo_shown) {
+    add_event(result.events, EventType::UiMessageShown, kRuleRabbit,
+              static_cast<int>(UiMessage::RabbitMemoDiscovery), index, 0);
+    add_event(result.events, EventType::RabbitMemoShown, kRuleRabbit, index, 0, 0);
+  }
+  return result;
+}
+
+// ---------------------------------------------------------------------------
+// Fam room: door, exit, memo, documents, and toilet door / tips / key spots
+// ---------------------------------------------------------------------------
+
+FamRoomDoorResult interact_back_room_door(const Catalog& catalog,
+                                          const SearchState& state) {
+  (void)catalog;
+  FamRoomDoorResult result;
+  result.ok = true;
+  if (!state.fam_in_room) {
+    result.locked = true;
+    add_event(result.events, EventType::FamRoomDoorLocked, kRuleFamRoomDoor, 0, 0, 0);
+    add_event(result.events, EventType::UiMessageShown, kRuleFamRoomDoor,
+              static_cast<int>(UiMessage::FamRoomDoorLocked), 0, 1);
+    return result;
+  }
+  result.prompted = true;
+  add_event(result.events, EventType::FamRoomDoorPrompted, kRuleFamRoomDoor, 0, 0, 0);
+  return result;
+}
+
+FamRoomDoorResult choose_fam_room_door(const Catalog& catalog, SearchState& state,
+                                       int choice) {
+  if (!state.fam_in_room) {
+    return interact_back_room_door(catalog, state);
+  }
+  FamRoomDoorResult result;
+  result.prompted = true;
+  if (choice < 1 || choice > 3) {
+    result.ok = false;
+    result.error = "invalid fam room door choice";
+    return result;
+  }
+  result.ok = true;
+  if (choice == 1) {
+    // U06: SetFamInRoom has no serialized argument; entry sets
+    // player_in_fam_room and leaves fam_in_room unchanged (it was the gate).
+    state.player_in_fam_room = true;
+    result.entered_room = true;
+    add_event(result.events, EventType::FamRoomDoorChoice, kRuleFamRoomDoor, 1, 1, 0);
+  } else if (choice == 2) {
+    add_event(result.events, EventType::FamRoomDoorChoice, kRuleFamRoomDoor, 2, 0, 0);
+  } else {
+    result.ran_event = true;
+    result.event_script = "CS_EVENT_090_00";
+    add_event(result.events, EventType::FamRoomDoorChoice, kRuleFamRoomDoor, 3, 2, 0);
+    add_event(result.events, EventType::EventScriptTriggered, kRuleFamRoomDoor,
+              static_cast<int>(ScriptRef::CS_EVENT_090_00), 3, 0);
+  }
+  return result;
+}
+
+FamRoomExitResult choose_fam_room_exit(const Catalog& catalog, SearchState& state,
+                                       int choice) {
+  (void)catalog;
+  FamRoomExitResult result;
+  if (choice == 1) {
+    result.ok = true;
+    result.exited = true;
+    // U06: SetPlayerInFamRoom with no serialized arg is inferred to clear it.
+    state.player_in_fam_room = false;
+    if (state.fam_room_morning_talk) {
+      result.ran_morning_event = true;
+      result.event_script = "CS_EVENT_090_01";
+      add_event(result.events, EventType::FamRoomExitResolved, kRuleFamRoomExit, 1, 1, 1);
+      add_event(result.events, EventType::EventScriptTriggered, kRuleFamRoomExit,
+                static_cast<int>(ScriptRef::CS_EVENT_090_01), 1, 0);
+    } else {
+      add_event(result.events, EventType::FamRoomExitResolved, kRuleFamRoomExit, 1, 1, 0);
+    }
+  } else if (choice == 2) {
+    // No branch is serialized for the second choice (U17).
+    result.ok = true;
+    add_event(result.events, EventType::FamRoomExitIgnored, kRuleFamRoomExit, 2, 0, 0);
+  } else {
+    result.ok = false;
+    result.error = "invalid fam room exit choice";
+  }
+  return result;
+}
+
+TutorialResult resolve_fam_room_memo(const Catalog& catalog, SearchState& state) {
+  (void)catalog;
+  (void)state;
+  TutorialResult result;
+  result.ok = true;
+  result.title_key = "@text:DA_LocalizeTextData_Item:SYS_MEMO_130_TITLE";
+  result.text_key = "@text:DA_LocalizeTextData_Item:SYS_MEMO_130_TEXT";
+  add_event(result.events, EventType::TutorialShown, kRuleFamRoomMemo, 130, 0, 0);
+  return result;
+}
+
+std::vector<SearchEvent> resolve_fam_room_documents(const Catalog& catalog,
+                                                    SearchState& state, int choice) {
+  (void)catalog;
+  (void)state;
+  std::vector<SearchEvent> events;
+  const bool read = choice == 1;
+  add_event(events, EventType::FamRoomDocumentsChoice, kRuleFamRoomDocs, choice,
+            read ? 1 : 0, 0);
+  if (read) {
+    add_event(events, EventType::EventScriptTriggered, kRuleFamRoomDocs,
+              static_cast<int>(ScriptRef::CS_EVENT_END07_00), 1, 0);
+  }
+  return events;
+}
+
+std::vector<SearchEvent> resolve_door_to_toilet(const Catalog& catalog,
+                                                SearchState& state) {
+  (void)catalog;
+  (void)state;
+  std::vector<SearchEvent> events;
+  add_event(events, EventType::UiMessageShown, kRuleDoorToilet,
+            static_cast<int>(UiMessage::ToiletDoorLocked), 0, 1);
+  return events;
+}
+
+std::vector<SearchEvent> resolve_tips_spot(const Catalog& catalog, SearchState& state) {
+  std::vector<SearchEvent> events;
+  add_event(events, EventType::TipsListShown, kRuleTips,
+            static_cast<int>(catalog.tips.size()),
+            static_cast<int>(state.acquired_tips.size()), 0);
+  return events;
+}
+
+ItemGetResult resolve_key_spot(const Catalog& catalog, const SearchState& state,
+                               std::string_view key_item_id) {
+  ItemGetResult result;
+  if (catalog.find_key_item(key_item_id) == nullptr ||
+      key_spot_texture(key_item_id).empty()) {
+    result.error = "unknown key item";
+    return result;
+  }
+  result.ok = true;
+  result.key_item_id = key_item_id;
+  result.image_texture = key_spot_texture(key_item_id);
+  result.title_key = key_spot_title_token(key_item_id);
+  result.description_key = key_spot_description_token(key_item_id);
+  add_event(result.events, EventType::ItemGetShown, kRuleKeySpot,
+            key_index(catalog, key_item_id),
+            state.owns_key_item(key_item_id) ? 1 : 0,
+            state.ever_had_key_item(key_item_id) ? 1 : 0);
+  return result;
+}
+
+// ---------------------------------------------------------------------------
+// Door to bar
+// ---------------------------------------------------------------------------
+
+DoorToBarResult resolve_door_to_bar(const Catalog& catalog, SearchState& state) {
+  (void)catalog;
+  DoorToBarResult result;
+  if (state.remain_life <= 0) {
+    result.remain_life_case = 0;
+  } else if (state.remain_life == 1) {
+    result.remain_life_case = 1;  // inferred from the default-valued middle case
+  } else {
+    result.remain_life_case = 2;
+  }
+
+  result.end05_script = !state.demo_build && state.trip_death;
+  result.end05_script_name = result.end05_script ? "CS_EVENT_END05_00" : "";
+  result.camera_offset_x = 90.0;
+  result.camera_offset_y = -60.0;
+  const bool lose = is_lose_state(state);
+  result.camera_offset_z = lose ? 50.0 : 10.0;
+  result.prerender = "T_PRERENDER_TOILET_STAIRS";
+  result.bgm = "bgm070";
+  result.start_main_game = true;
+
+  if (result.remain_life_case == 0) {
+    result.fam_anim_tags = {"DA_FamAnim_STANDBY_A_TYPEA_05",
+                            "DA_FamAnim_STANDBY_A_TYPEA_02",
+                            "DA_FamAnim_STANDBY_A_TYPEA_03"};
+    result.dialogue_keys = {"@text:DA_LocalizeTextData_Event:EVE_021_020",
+                            "@text:DA_LocalizeTextData_Event:EVE_021_030",
+                            "@text:DA_LocalizeTextData_Event:EVE_021_040"};
+  } else if (result.remain_life_case == 1) {
+    result.fam_anim_tags = {"DA_FamAnim_STANDBY_A_TYPEA_02",
+                            "DA_FamAnim_STANDBY_A_TYPEA_03"};
+    result.dialogue_keys = {"@text:DA_LocalizeTextData_Event:EVE_022_020",
+                            "@text:DA_LocalizeTextData_Event:EVE_022_030"};
+  } else {
+    result.fam_anim_tags = {"DA_FamAnim_STANDBY_A_TYPEA_05",
+                            "DA_FamAnim_STANDBY_A_TYPEA_02",
+                            "DA_FamAnim_STANDBY_A_TYPEA_03"};
+    result.dialogue_keys = {"@text:DA_LocalizeTextData_Event:EVE_023_030",
+                            "@text:DA_LocalizeTextData_Event:EVE_023_040",
+                            "@text:DA_LocalizeTextData_Event:EVE_023_050"};
+  }
+
+  if (result.end05_script) {
+    add_event(result.events, EventType::EventScriptTriggered, kRuleDoorToBar,
+              static_cast<int>(ScriptRef::CS_EVENT_END05_00), result.remain_life_case,
+              lose ? 1 : 0);
+  }
+  add_event(result.events, EventType::DoorToBarResolved, kRuleDoorToBar,
+            result.remain_life_case, lose ? 1 : 0,
+            static_cast<int>(result.dialogue_keys.size()));
+  state.search_active = false;
+  state.suspended_search = false;
+  state.search_resumed = false;
+  add_event(result.events, EventType::StartMainGameRequested, kRuleDoorToBar, 1,
+            result.remain_life_case, 0);
+  result.ok = true;
+  return result;
+}
+
+// ---------------------------------------------------------------------------
+// Generic interaction dispatch
+// ---------------------------------------------------------------------------
+
+InteractionOutcome execute_interaction(const Catalog& catalog, SearchState& state,
+                                       std::string_view spot_short,
+                                       const RuleHooks& hooks) {
+  InteractionOutcome out;
+  out.spot = spot_short;
+  const InteractAvailability availability =
+      evaluate_spot_availability(catalog, state, spot_short);
+  out.script = availability.script;
+
+  if (!availability.available) {
+    out.ok = false;
+    out.deny = availability.reason;
+    out.flow = InteractionFlow::None;
+    out.error = interact_deny_reason_name(availability.reason);
+    add_event(out.events, EventType::InteractDenied, kRuleInteractAvail,
+              static_cast<int>(availability.reason), spot_index(catalog, spot_short), 0);
+    return out;
+  }
+
+  out.deny = InteractDenyReason::None;
+  const InteractSpotDef* spot = catalog.find_spot(spot_short);
+  const std::string_view script = availability.script;
+  std::vector<SearchEvent> flow_events;
+  std::string error;
+
+  if (spot != nullptr && spot->is_rabbit) {
+    out.flow = InteractionFlow::Rabbit;
+    RabbitResult rabbit = resolve_rabbit(catalog, state, spot_short, hooks);
+    flow_events = std::move(rabbit.events);
+    if (!rabbit.ok) error = rabbit.error;
+  } else if (script == "CS_Serach_ConfirmFinishSearch") {
+    out.flow = InteractionFlow::Stool;
+    StoolOutcome stool = resolve_stool_flow(catalog, state);
+    flow_events = std::move(stool.events);
+  } else if (script == "CS_Search_Painting_Bar" ||
+             script == "CS_Search_Painting_FamRoom" ||
+             script == "CS_Search_Painting_Toilet") {
+    out.flow = InteractionFlow::Painting;
+    PaintingResult painting = resolve_painting(catalog, state, spot_short);
+    flow_events = std::move(painting.events);
+    if (!painting.ok) error = painting.error;
+  } else if (script == "CS_Search_FamRoomDoor") {
+    out.flow = InteractionFlow::FamRoomDoor;
+    FamRoomDoorResult door = interact_back_room_door(catalog, state);
+    flow_events = std::move(door.events);
+    if (!door.ok) error = door.error;
+  } else if (script == "CS_Search_FamRoomExit") {
+    out.flow = InteractionFlow::FamRoomExit;
+    // Parameterless dispatch uses the default/first choice (U17).
+    FamRoomExitResult exit = choose_fam_room_exit(catalog, state, 1);
+    flow_events = std::move(exit.events);
+    if (!exit.ok) error = exit.error;
+  } else if (script == "CS_Search_FamRoomMemo") {
+    out.flow = InteractionFlow::FamRoomMemo;
+    TutorialResult memo = resolve_fam_room_memo(catalog, state);
+    flow_events = std::move(memo.events);
+    if (!memo.ok) error = memo.error;
+  } else if (script == "CS_Search_FamRoomDocuments") {
+    out.flow = InteractionFlow::FamRoomDocuments;
+    // Parameterless dispatch uses the default/first choice (Read, U17).
+    flow_events = resolve_fam_room_documents(catalog, state, 1);
+  } else if (script == "CS_Search_DoorToBar") {
+    out.flow = InteractionFlow::DoorToBar;
+    DoorToBarResult bar = resolve_door_to_bar(catalog, state);
+    flow_events = std::move(bar.events);
+    if (!bar.ok) error = bar.error;
+  } else if (script == "CS_Search_DoorToToilet") {
+    out.flow = InteractionFlow::DoorToToilet;
+    flow_events = resolve_door_to_toilet(catalog, state);
+  } else if (script == "CS_Search_Tips") {
+    out.flow = InteractionFlow::Tips;
+    flow_events = resolve_tips_spot(catalog, state);
+  } else if (key_spot_matches_script(script, "KEY_SILVER")) {
+    out.flow = InteractionFlow::KeySpot;
+    ItemGetResult item = resolve_key_spot(catalog, state, "KEY_SILVER");
+    flow_events = std::move(item.events);
+    if (!item.ok) error = item.error;
+  } else if (key_spot_matches_script(script, "KEY_GOLD")) {
+    out.flow = InteractionFlow::KeySpot;
+    ItemGetResult item = resolve_key_spot(catalog, state, "KEY_GOLD");
+    flow_events = std::move(item.events);
+    if (!item.ok) error = item.error;
+  } else if (key_spot_matches_script(script, "KEY_GODDESS_FRAGMENT")) {
+    out.flow = InteractionFlow::KeySpot;
+    ItemGetResult item = resolve_key_spot(catalog, state, "KEY_GODDESS_FRAGMENT");
+    flow_events = std::move(item.events);
+    if (!item.ok) error = item.error;
+  } else if (script.empty()) {
+    // Reward actors without a DA_InteractPoint script fall to Blueprint code
+    // (U18/U12).
+    out.flow = InteractionFlow::BlueprintOnly;
+    add_event(flow_events, EventType::InteractBlueprintUnhandled, kRuleInteractDispatch,
+              spot_index(catalog, spot_short),
+              spot != nullptr ? static_cast<int>(spot->actor_class) : 0, 0);
+  } else {
+    out.flow = InteractionFlow::None;
+    error = "unsupported interact script: " + std::string(script);
+  }
+
+  out.events = std::move(flow_events);
+  out.ok = error.empty();
+  if (!out.ok) {
+    out.error = error;
+  }
+  add_event(out.events, EventType::InteractResolved, kRuleInteractDispatch,
+            static_cast<int>(out.flow), spot_index(catalog, spot_short),
+            out.ok ? 1 : 0);
+  return out;
+}
+
+}  // namespace dg::gameplay::search
