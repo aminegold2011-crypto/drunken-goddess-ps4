@@ -137,6 +137,14 @@ Commands run from `C:\dgps4-a51\repo`:
   `.b64`, ran the verifier → exit 1 with
   `decoded sha ... != manifest ...`, `b64 file sha mismatch`, `sidecar sha mismatch`,
   `decoded PNG invalid: not a PNG`.
+- Shared p02 schema cross-check: materialized the committed `.png.b64` files of both bundles into
+  temp dirs (`tools_tmp/schema_validate/{fresh,continue}`, with temp manifest `file` fields pointing
+  at the decoded `.png` names; committed files unmodified) and ran p02's
+  `python tools/rev/capture/validate_capture.py <tempdir>` (with `jsonschema 4.26.0` installed):
+  fresh → `records=911 screenshots_present=14 curated=14 errors=0` (exit 0);
+  continue → `records=705 screenshots_present=16 curated=16 errors=0` (exit 0). So every trace
+  record validates against `schemas/rev/capture_trace.schema.json`, env validates, and every
+  curated entry hash/bytes/dims matches its screenshot record.
 - `git status --short -uall` lists only the new files above (p02 harness/reference PNGs are
   git-excluded locally, raw PNGs stay in `tools_tmp/` outside the repo).
 
