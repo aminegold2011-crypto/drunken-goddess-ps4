@@ -1,0 +1,153 @@
+{
+  "agent": 28,
+  "task": "tam02",
+  "role": "helper",
+  "slice": "TMPro/Examples stock TextMesh Pro package batch (10 files)",
+  "commands": [
+    "python C:\\taming\\tools\\compile_acs.py --src C:\\taming\\newpass7 --out C:\\taming\\work\\base28.json --log C:\\taming\\work\\base28.log --plugins C:\\taming\\scripts\\inner\\Assets\\Plugins --aux C:\\taming\\export\\extracted\\taming\\AuxiliaryFiles\\GameAssemblies --extra-ref C:\\taming\\refs\\System.Runtime.CompilerServices.Unsafe.dll",
+    "python C:\\taming\\tools\\compile_acs.py --src C:\\taming\\work\\tree28 --out C:\\taming\\work\\tree28.json --log C:\\taming\\work\\tree28.log --plugins C:\\taming\\scripts\\inner\\Assets\\Plugins --aux C:\\taming\\export\\extracted\\taming\\AuxiliaryFiles\\GameAssemblies --extra-ref C:\\taming\\refs\\System.Runtime.CompilerServices.Unsafe.dll",
+    "C:\\taming\\tools\\ilspybin\\ilspycmd.exe -il <Assembly-CSharp.dll> (rec_full.il)",
+    "C:\\taming\\tools\\ilspybin\\ilspycmd.exe -il C:\\taming\\work\\stock28.dll (stock_full.il)",
+    "python C:\\taming\\work\\il_equiv_agent28.py"
+  ],
+  "baseline_compile": {
+    "src": "C:/taming/newpass7",
+    "files": 388,
+    "refs": 168,
+    "exit_code": 1,
+    "errors": 17031,
+    "files_with_errors": 282,
+    "seconds": 10.32
+  },
+  "overlay_compile": {
+    "src": "C:/taming/work/tree28 (newpass7 + 10 stock overrides)",
+    "files": 388,
+    "refs": 168,
+    "exit_code": 1,
+    "errors": 16012,
+    "files_with_errors": 272,
+    "seconds": 4.42,
+    "delta_errors": -1019,
+    "delta_files_with_errors": -10,
+    "files_increased": [],
+    "files_removed_from_errors": [
+      "TMPro/Examples/Benchmark01.cs",
+      "TMPro/Examples/CameraController.cs",
+      "TMPro/Examples/SkewTextExample.cs",
+      "TMPro/Examples/TMP_TextSelector_B.cs",
+      "TMPro/Examples/TextMeshProFloatingText.cs",
+      "TMPro/Examples/VertexJitter.cs",
+      "TMPro/Examples/VertexShakeA.cs",
+      "TMPro/Examples/VertexShakeB.cs",
+      "TMPro/Examples/VertexZoom.cs",
+      "TMPro/Examples/WarpTextExample.cs"
+    ]
+  },
+  "slice_files": [
+    {
+      "file": "TMPro/Examples/TMP_TextSelector_B.cs",
+      "baseline_errors": 252,
+      "after_errors": 0,
+      "baseline_markers": 634,
+      "after_markers": 0,
+      "bytes": 24590,
+      "sha256": "abf848317fe552b5a3feae76851e0d41145aa0caedd984799512e940277dae4a"
+    },
+    {
+      "file": "TMPro/Examples/VertexJitter.cs",
+      "baseline_errors": 80,
+      "after_errors": 0,
+      "baseline_markers": 192,
+      "after_markers": 0,
+      "bytes": 7113,
+      "sha256": "4e934def3bee0a2806572824cb7007efcb05f9b1082a24400e35d4de209d8506"
+    },
+    {
+      "file": "TMPro/Examples/VertexShakeA.cs",
+      "baseline_errors": 88,
+      "after_errors": 0,
+      "baseline_markers": 227,
+      "after_markers": 0,
+      "bytes": 6846,
+      "sha256": "3e9b5d4c3ccaa63663098964a33bd3640e4e67e61e4dda00dc90dc047d67f339"
+    },
+    {
+      "file": "TMPro/Examples/VertexShakeB.cs",
+      "baseline_errors": 109,
+      "after_errors": 0,
+      "baseline_markers": 362,
+      "after_markers": 0,
+      "bytes": 8724,
+      "sha256": "6162673abf5de78d60b478dc1572b92b6108162390f4b37886afa52f66a7a613"
+    },
+    {
+      "file": "TMPro/Examples/VertexZoom.cs",
+      "baseline_errors": 125,
+      "after_errors": 0,
+      "baseline_markers": 315,
+      "after_markers": 0,
+      "bytes": 8533,
+      "sha256": "06b01d3c103cf9190b2b7ab561194f8af09b9359398ec1336d7e6d210c1769eb"
+    },
+    {
+      "file": "TMPro/Examples/WarpTextExample.cs",
+      "baseline_errors": 117,
+      "after_errors": 0,
+      "baseline_markers": 206,
+      "after_markers": 0,
+      "bytes": 5999,
+      "sha256": "71b9808aca4e1c6ba124152a48c4eea1e10fc0ff7a66de5ef2ab26561123cbfe"
+    },
+    {
+      "file": "TMPro/Examples/SkewTextExample.cs",
+      "baseline_errors": 123,
+      "after_errors": 0,
+      "baseline_markers": 232,
+      "after_markers": 0,
+      "bytes": 6837,
+      "sha256": "c9e6d50712b15ece9a7874026c2085b26c90f52d85de10202e8b36e3fea4f7e9"
+    },
+    {
+      "file": "TMPro/Examples/TextMeshProFloatingText.cs",
+      "baseline_errors": 38,
+      "after_errors": 0,
+      "baseline_markers": 103,
+      "after_markers": 0,
+      "bytes": 9122,
+      "sha256": "bd271a4266afd3ec49db4861402b971037931567882c8ec7c4845cc3a304e2e4"
+    },
+    {
+      "file": "TMPro/Examples/CameraController.cs",
+      "baseline_errors": 59,
+      "after_errors": 0,
+      "baseline_markers": 107,
+      "after_markers": 0,
+      "bytes": 10637,
+      "sha256": "76575f9a696f7400c5a3c78e7b5b5ee540de2dacf691dcd322f63be00c4520fa"
+    },
+    {
+      "file": "TMPro/Examples/Benchmark01.cs",
+      "baseline_errors": 28,
+      "after_errors": 0,
+      "baseline_markers": 98,
+      "after_markers": 0,
+      "bytes": 4311,
+      "sha256": "ee5af35b3e3e6e4bbbd3e8d7fc86329b7a8885d54bf1b9fed2f4a4312c54ccee"
+    }
+  ],
+  "stock_only_compile": {
+    "comment": "10 files compiled alone against same refs: 0 errors, 0 warnings; emitted stock28.dll used for IL comparison",
+    "errors": 0,
+    "warnings": 0,
+    "files": 10
+  },
+  "il_equivalence_summary": {
+    "classes": 10,
+    "outer_fields_equal": 10,
+    "method_names_equal": 10,
+    "real_string_literals_equal": 10,
+    "method_counts_identical": 10,
+    "cpp2il_isil_lossy": true
+  },
+  "unresolved_in_slice": []
+}
