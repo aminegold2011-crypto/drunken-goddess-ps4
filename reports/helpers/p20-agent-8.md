@@ -224,6 +224,10 @@ authoritative and complete; this is a low-severity CLI parity gap.
   sha256 `9c17d0a0...` identical; `save_state` files identical.
 * `dg_playthrough_tests.exe`: `2 test(s) run, 0 failed`
   (`playthrough.compose_full_flow`, `playthrough.option_validation`).
+* Full host CTest on the fresh build: `ctest --test-dir build-p20-owner-a8
+  --output-on-failure` → `100% tests passed, 0 tests failed out of 185`
+  (`185/185`, 53.51 s), including `dg_playthrough_cli` (#184) and
+  `dg_p20_edge_flows_tests` (#185), matching the owner's 185/185 claim.
 * p14 `tools/parity/run_parity.py validate`: `VALID ... records=732
   source=port scenario=p20.full_playthrough screens=boot,title,menu,bar_round,
   gameplay,search,result,save,load,settings,pause,video
@@ -344,9 +348,11 @@ build-p20-owner-a8\bin\dg_playthrough.exe --repo-root wt-p20-owner `
 #    GameData.sav 5752 7a3a1ba2..., SystemData.sav 1869 d007c2b8...,
 #    GameUserSettings.ini 464 e57b3c0a...
 
-# 3. Playthrough unit tests
+# 3. Playthrough unit tests + full host CTest
 build-p20-owner-a8\bin\dg_playthrough_tests.exe
 # -> 2 test(s) run, 0 failed
+ctest --test-dir build-p20-owner-a8 --output-on-failure
+# -> 100% tests passed, 0 tests failed out of 185 (53.51 s)
 
 # 4. My validator unit tests (owner head tree; also copied to repo base tree)
 cd wt-p20-owner  # temporary copy of my two test/validator files, removed after
