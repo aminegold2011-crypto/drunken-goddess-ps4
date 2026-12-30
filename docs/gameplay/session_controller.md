@@ -49,9 +49,9 @@ or asset was consulted; no original game files are committed.
 | `tests/gameplay/test_main_game_session_evidence.cpp` | JSON cross-check of states/transitions, names/enums/factories, parser, services, policies, title helpers, trace hash |
 | `tests/gameplay/test_main_game_session_flow.cpp` | Map entry, install, PlayDrinkToBoard, Shuffle/Trick/Glass, Bartender branches, SelectedGlassBoth/Cheer, SuggestChangeRules, DrawCard/ChoiseSkillItem |
 | `tests/gameplay/test_main_game_session_results.cpp` | ReduceAlcohol, CustomDeck/1stCheers, CoinFlip T18/T19, Cheer bust routing, BustPlayer T23/T24/T25, BustBoth T27, GameOver G10/G11, Ending family, pause/menu blocking |
-| `tests/gameplay/test_main_game_session_scenario.cpp` | Deterministic full-round golden (`559` trace entries, `32` ticks, hash `1b08c7f87df23b21`, other seed `2e1c9e514393f1cd`) |
+| `tests/gameplay/test_main_game_session_scenario.cpp` | Deterministic full-round golden (`559` trace entries, `32` ticks, hash `f142f4eacaa64e57`, other seed `9e84f08d4bc2958c`; refreshed on the p20+p86 merge) |
 | `tests/gameplay/test_game_menu_flow.cpp` / `test_native_script_effects.cpp` | Q6 12/12 and Q8 17/17 helper tests |
-| `analysis/gameplay/r15_full_round_trace.txt` | Retained **legacy r15** reference trace (547 entries, hash `ae59211c19d6af4e`, 31,960 bytes LF); current p15 golden is asserted by `test_main_game_session_scenario.cpp` |
+| `analysis/gameplay/r15_full_round_trace.txt` | Reference trace regenerated from the p20+p86 merged controller (559 entries, 32 ticks, FNV hash `f142f4eacaa64e57`, 33,221 bytes LF, SHA-256 `7662038d4acb948beee98780554befe166f233385a714f372ceadff3ed398107`); current golden is asserted by `test_main_game_session_scenario.cpp` |
 
 Root `CMakeLists.txt` keeps `dg_gameplay_session`/`dg_gameplay_session_tests`
 in `_dg_required_targets`; `tests/gameplay/CMakeLists.txt` registers the
@@ -167,7 +167,7 @@ parity.
 | 14 | `CoinFlip` | `main_game_turn` | Tag `.State.CoinFlip`; presentation `WB_CoinFlip`/`WB_CoinFlipResult`/`Start CoinFlip`, broadcasts `CoinFlip.Finish`; `rand = fix_result_front ? 6 : coin_flip_rand_result`; `rand < 4` -> T19 `SelectGlassBartender`, else T18 `SelectGlassPlayer`. |
 | 15 | `Cheer` | `main_game_turn` | `bBlocksGameMenu=true`; `CS_Battle_Cheers`, `CS_Battle_Judge_Start`; resolves both drinks via p04 bar rules (`resolve_glass_intoxication`, `evaluate_femme_blessing`, `apply_intoxication_delta`, `advance_fam_rule_gauge`); broadcasts `Glass.ReturnToDeck`/`Drank`, sets `b_is_finished_1st_cheer=true`; Busted selector T20/T21/T22; if safe records `cheer_safe` and pops to caller. |
 | 16 | `BustPlayer` | `main_game_result` | Tag `.Camera.Mode.Near`, achievement `FAM_LOSE`; `GetLP == 0` -> T23 `CS_EVENT_020_00` async -> `GameOver`; `LP != 0` -> `CS_Battle_Lose` async, `bust_coin_flip_result`: false -> T24 record SearchMode transition, `SearchModeService::start(false, false)@3867`, `end_ability`, pop; true -> T25 `Shuffle(false)`, restart glasses, broadcast `Turn.End`, replace `ChoiseSkillItem`. |
-| 17 | `BustBartender` | `main_game_result` | Tag `.Camera.Mode.Near`, achievement `FAM_WIN`; `CS_EVENT_010_00` async, `CS_Battle_Win` sync, victory coin via scoring (`evaluate_victory_coin_reward`, `ScoringHooks::victory_coin_reward`), `add_coin`, coin display + `CurveFloat_WinItemDrop`, `mark_fam_won`, sends `Turn.End`; T26 replace `ChoiseSkillItem`. |
+| 17 | `BustBartender` | `main_game_result` | Tag `.Camera.Mode.Near`, achievement `FAM_WIN`; `CS_EVENT_010_00` async, `CS_Battle_Win` sync, victory coin via `scoring::evaluate_victory_coin_reward` with the recovered p07 U08 `CalcVictoryCoinReward` default (no host coin-base hook; zero-alcohol scenario inputs yield `base=0 coins=0 resolved=true`), `add_coin`, coin display + `CurveFloat_WinItemDrop`, `mark_fam_won`, sends `Turn.End`; T26 replace `ChoiseSkillItem`. |
 | 18 | `BustBoth` | `main_game_result` | Tag `.Camera.Mode.Near`; `CS_Battle_Draw` async (`K[4]`), records recovered restart chain, clears board glasses/slots, sets `start_game_phase_finished_opening=true`, records `StartGamePhase 0x144df8240 -> GA_MainGameState_Start`, T27 replace `Start` (recovered `RestartMainGame` resume; no longer terminal). Legacy `terminal` spec flag remains in b05 parity JSON. |
 | 19 | `GameOver` | `game_over` | `CS_Battle_GameOver` async, `WB_GameOver`; growth via scoring `simulate_growth_transition` (`GetRunAlcoholConsumed` -> `AddBattleXP`), `AsyncSaveData`; retry label via `retry_text_override_key` (default empty -> scoring reference key), `WB_Choise` left `SYS_05BTN_END_000`, right `ResolveRetryButtonText(SYS_05BTN_TTL_000)`. Retry event -> fade 0.6, `reset_progress_for_new_game`, `AsyncSaveData`, `bStartNewGame = !challenge_choice_only`, `retry_open_level_options` (default empty), `OpenLevel LV_Sandbox_MainGame` (G10), clear. Title event -> fade 0.6, `OpenLevel Boot From=Menu?` (G11), clear. |
 | 20 | `Ending` | `ending` | Template host seam (`Ending ID=-1`): `ending_template`, no successor; entered for unknown ids via `enter_ending`. Event-script endings are Q8 `AchieveEnding`/`ShowEnding`/`HideEnding` IDs 1..11; Blueprint Ending assets have zero external refs and T29 inbound trigger stays blocked. |
@@ -258,9 +258,11 @@ tag guard), `both_glass_selected` (T08 switch guard plus `Twice.Fam` loop),
 and `bust_player_decision_name` remain only for API compatibility.
 
 Rule/scoring hooks forwarded unchanged: `ctx.rule_hooks` (9 `ActiveBlocked`
-members in `bar_rules.h`, 6 removed), `scoring_hooks.victory_coin_reward`,
-`scoring_hooks.resolve_retry_text`, and optional `bar_catalog` /
-`scoring_catalog` overrides.
+members in `bar_rules.h`, 6 removed), `ctx.scoring_hooks` (the full recovered
+`scoring::ScoringHooks`, including `victory_coin_reward` and
+`resolve_retry_text`), and optional `bar_catalog` / `scoring_catalog`
+overrides. The p86 full-round scenario installs **no** victory-coin override
+(`victory_coin_reward` stays empty and the recovered p07 U08 default runs).
 
 ## 7. Services (mockable)
 
@@ -302,41 +304,52 @@ G08 cleanly. Boot/title paths G01-G05/G12/G13 stay in r11.
 
 `run_full_round_scenario(seed)` drives map entry `From=NewGame?` -> G09 ->
 Start -> six turn loops (six safe/drink rounds covering T12/T13, T14,
-BustBartender T21/T26 with host victory-coin hook 100, BustPlayer T25 with LP
-remaining, BustPlayer T23 with LP 0) -> GameOver -> Retry G10 clear. The host
-scenario policy takes T12 fast path when `cheer_count % 3 != 0`, forcing T13
-main path after the third Cheer; the host victory-coin hook supplies 100 coins.
+BustBartender T21/T26, BustPlayer T25 with LP remaining, BustPlayer T23 with
+LP 0) -> GameOver -> Retry G10 clear. The host scenario policy takes T12 fast
+path when `cheer_count % 3 != 0`, forcing T13 main path after the third Cheer.
+p86 removed the synthetic victory-coin host hook: `BustBartender` now uses the
+recovered p07 U08 `CalcVictoryCoinReward` default, and because the scenario
+inputs carry zero battle alcohol/overkill it records `base=0 coins=0
+resolved=true` (no invented coin reward).
 
-Reference command from repo root (build dir `C:\dgps4-a20\build-p15`):
+Reference command from repo root (host build dir, e.g. `build\host`):
 
 ```powershell
-..\build-p15\bin\dg_gameplay_session_trace.exe full_round > $env:TEMP\p15_trace.txt
+build\host\bin\dg_gameplay_session_trace.exe full_round > $env:TEMP\p15_trace.txt
 ```
 
-Observed p15 output (LF bytes, header `scenario=full_round` + 559 entries +
-trailers):
+Observed p20+p86 merged output (LF bytes, header `scenario=full_round` + 559
+entries + trailers):
 
 | Metric | Value |
 | --- | --- |
 | Trace entries | 559 (`format_trace` lines) |
 | Ticks | 32 |
-| Trace hash (FNV-1a 64) | `1b08c7f87df23b21` |
-| CLI file size / SHA-256 | 33,225 bytes / `f5cfea99ff775c53d9d9c9e2c70563dcf8ef7406bff31c0d2e94f293a87d080f` |
-| Seed 12345 hash | `2e1c9e514393f1cd` (same 559 entries/32 ticks, different text/hash) |
+| Trace hash (FNV-1a 64) | `f142f4eacaa64e57` |
+| CLI file size / SHA-256 | 33,221 bytes / `7662038d4acb948beee98780554befe166f233385a714f372ceadff3ed398107` |
+| Seed 12345 hash | `9e84f08d4bc2958c` (same 559 entries/32 ticks, different text/hash; 33,221 bytes / SHA-256 `100da98527588a7441a9390d03d1fe57d97cd8456b6db90651228df9fa4ac34f`) |
 | Visited states (first visit) | `MapEntry, Start, PlayDrinkToBoard, ShuffleDrinksOnBoard, SelectTrickCard, SelectGlassPlayer, SelectGlassBartender, SelectedGlassBoth, Cheer, DrawCard, SuggestChangeRules, BustBartender, ChoiseSkillItem, BustPlayer, GameOver` |
 | Transition entries | 57 total: T01=1, T02=6, T03=6, T04=6, T05=6, T07=6, T09=3, T10=6, T11=3, T12=4, T13=1, T14=2, T20=2, T21=1, T23=1, T25=1, T26=1, G10=1 |
 | Map-entry marker (first lines) | `from_option ... From=NewGame branch=NewGame`, `script CS_EVENT_000_00 async`, `clear_start_new_game ... bStartNewGame=false`, `start_game_phase ... StartGamePhase 0x144dd6b90 -> OnStartGamePhase(+0x38) -> GA_MainGameState_Start Level=0` |
 
-`analysis/gameplay/r15_full_round_trace.txt` remains the older r15 golden
-(547 entries, hash `ae59211c19d6af4e`) for historical comparison; do not use it
-for p15 behavior checks.
+`analysis/gameplay/r15_full_round_trace.txt` is regenerated from this merged
+controller and matches the default CLI run byte-for-byte (559 entries, hash
+`f142f4eacaa64e57`).
 
 ## 10. Tests and verification
 
-- `ctest --test-dir build-p15 -j 8`: **143/143 passed** (full host suite).
-- Session target `dg_gameplay_session_tests`: **28/28** tests; evidence,
+- p20+p86 merged helper verification (agent-22, MinGW g++ 14.2.0):
+  `dg_gameplay_session_tests` **29/29 passed**, `dg_scoring_tests`
+  **17/17**, `dg_scoring_recovered_tests` **414/414 vectors + 19/19 NaN/SSE
+  checks**, `dg_scoring_ui_tests` **11/11**, `dg_scoring_ui_p16_agent29_tests`
+  **10/10**, `dg_p16_agent47_scoring_facade_tests` **8/8**,
+  `dg_playthrough_tests` **2/2**; full `ctest --test-dir build\host -j 8`
+  suite **184/184 passed** (0 failed), evidence recorded in
+  `reports/helpers/p20-agent-22.md`.
+- Session target `dg_gameplay_session_tests`: **29/29** tests; evidence,
   flow, results, and scenario golden with 559 entries/32 ticks/hash
-  `1b08c7f87df23b21`, seed sensitivity, all 57 transition counts.
+  `f142f4eacaa64e57`, seed sensitivity (`9e84f08d4bc2958c` for seed 12345),
+  all 57 transition counts.
 - Helper targets: `dg_game_menu_flow_tests` **12/12**,
   `dg_native_script_effects_tests` **17/17**, `dg_bar_rules_tests` **19/19**,
   `dg_bar_runtime_tests` **7/7**.

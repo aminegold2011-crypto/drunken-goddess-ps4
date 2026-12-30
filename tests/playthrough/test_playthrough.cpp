@@ -114,6 +114,9 @@ TEST_CASE("playthrough.compose_full_flow") {
         int save_digest_records = 0;
         int state_records = 0;
         int audio_records = 0;
+        int victory_coin_events = 0;
+        int victory_coin_scores = 0;
+        int growth_result_events = 0;
         std::map<std::string, int> audio_by_cue;
         for (std::size_t i = 0; i < parsed.records.size(); ++i) {
             const auto& rec = parsed.records[i];
@@ -134,7 +137,46 @@ TEST_CASE("playthrough.compose_full_flow") {
                         CHECK_EQ(counters->get_number("audio_cue_bgm", 0), 5.0);
                         CHECK_EQ(counters->get_number("audio_cue_one_shot", 0), 9.0);
                         CHECK_EQ(counters->get_number("audio_cue_scripts", 0), 5.0);
+                        // Post-p86 merged controller (p20 base + p86 scoring):
+                        // 559-entry session trace, recovered victory-coin
+                        // default (no synthetic 100-coin hook), 4 status rows.
+                        CHECK_EQ(counters->get_number("body_records", 0), 730.0);
+                        CHECK_EQ(counters->get_number("records", 0), 732.0);
+                        CHECK_EQ(counters->get_number("final_tick", 0), 2674.0);
+                        CHECK_EQ(counters->get_number("session_entries", 0), 559.0);
+                        CHECK_EQ(counters->get_number("session_ticks", 0), 32.0);
+                        CHECK_EQ(counters->get_string("session_trace_hash", ""),
+                                 std::string("f142f4eacaa64e57"));
+                        CHECK_EQ(counters->get_number("result_bound", 0), 37.0);
+                        CHECK_EQ(counters->get_number("result_status_rows", 0), 4.0);
+                        CHECK_EQ(counters->get_number("save_profile_bytes", 0), 5752.0);
+                        CHECK_EQ(counters->get_number("save_system_bytes", 0), 1869.0);
+                        CHECK_EQ(counters->get_number("save_settings_bytes", 0), 464.0);
                     }
+                }
+            } else if (type == "event") {
+                const std::string name = rec.get_string("name", "");
+                if (name == "victory_coin") {
+                    ++victory_coin_events;
+                    CHECK_EQ(rec.get_string("detail", ""),
+                             std::string("base=0 coins=0 resolved=true unresolved="));
+                } else if (name == "growth_transition") {
+                    const auto* data = rec.find("data");
+                    CHECK(data != nullptr);
+                    if (data != nullptr) {
+                        CHECK_EQ(data->get_number("status_rows", 0), 4.0);
+                        CHECK_EQ(data->get_number("bound", 0), 37.0);
+                        CHECK_EQ(data->get_number("xp_granted", 0), 0.0);
+                        CHECK_EQ(data->get_number("ticks_executed", 0), 1.0);
+                    }
+                    ++growth_result_events;
+                }
+            } else if (type == "score") {
+                if (rec.get_string("reason", "") == "bust_bartender_victory_coin") {
+                    ++victory_coin_scores;
+                    CHECK_EQ(rec.get_string("target", ""), std::string("coins"));
+                    CHECK_EQ(rec.get_number("delta", -1), 0.0);
+                    CHECK_EQ(rec.get_number("value", -1), 0.0);
                 }
             } else if (type == "save") {
                 ++save_records;
@@ -163,6 +205,9 @@ TEST_CASE("playthrough.compose_full_flow") {
         CHECK_EQ(save_digest_records, 6);
         CHECK(state_records >= 10);
         CHECK_EQ(audio_records, 14);
+        CHECK_EQ(victory_coin_events, 1);
+        CHECK_EQ(victory_coin_scores, 1);
+        CHECK_EQ(growth_result_events, 1);
         // Real recovered cue values from analysis/parity/p20_av_cue_table.json.
         CHECK_EQ(audio_by_cue["bgm/bgm010"], 1);
         CHECK_EQ(audio_by_cue["se/ArtNext"], 2);
