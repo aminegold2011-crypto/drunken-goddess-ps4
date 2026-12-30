@@ -284,6 +284,18 @@ def model_acquire(inputs: Dict[str, Any]) -> Dict[str, Any]:
 
 
 def model_eligibility(inputs: Dict[str, Any]) -> Dict[str, Any]:
+    """Recovered 0x144e2f600 eligibility (C02/B01 closed by agent-46).
+
+    Mirrors the host wrapper in src/gameplay/search_collection.cpp:
+    * final_level_flag (and is_challenge_mode) is the recovered 0x144e0c540
+      challenge/final-level predicate: when progress is present it skips
+      normal level/stage/phase/special-drink gates and the RequiredTipID gate,
+      but rejects when AcquireEffect.GrantKeyItems.Num() != 0.
+    * RequiredUnlockedSpecialDrinkCount (+0x124; legacy challenge_gate alias
+      means == 1) compares against the 0x144dcdac0 distinct-special counter
+      over unlocked drinks; challenge_gate_blocked is retired (always false).
+    * RequiredSoulIDs applies on both normal and challenge paths.
+    """
     obj = inputs.get("object") or {}
     counts = inputs.get("required_soul_counts") or {}
     if not isinstance(counts, dict):
@@ -291,7 +303,10 @@ def model_eligibility(inputs: Dict[str, Any]) -> Dict[str, Any]:
     acquired_value = as_int(inputs.get("acquired_value"), 0)
     level = as_int(inputs.get("level"), 0)
     phase = as_int(inputs.get("phase"), 0)
-    final_level_flag = as_bool(inputs.get("final_level_flag"), False)
+    progress_present = as_bool(inputs.get("progress_present"), True)
+    challenge_mode = progress_present and (
+        as_bool(inputs.get("is_challenge_mode"), False)
+        or as_bool(inputs.get("final_level_flag"), False))
     flag_satisfied = as_bool(inputs.get("flag_satisfied"), False)
     enabled = as_bool(obj.get("enabled"), True)
     category = as_int(obj.get("category"), 0)
@@ -300,31 +315,61 @@ def model_eligibility(inputs: Dict[str, Any]) -> Dict[str, Any]:
     min_phase = as_int(obj.get("min_phase"), 0)
     required_ids = [as_int(v) for v in (obj.get("required_soul_ids") or [])]
     required_flag = as_bool(obj.get("required_flag"), False)
+    required_tip_id = as_int(obj.get("required_tip_id"), 0)
     final_gate = as_bool(obj.get("final_gate"), False)
+    grant_key_items_num = as_int(obj.get("grant_key_items_num"), 0)
+    if grant_key_items_num == 0 and final_gate:
+        grant_key_items_num = 1
     challenge_gate = as_bool(obj.get("challenge_gate"), False)
+    required_special = as_int(
+        obj.get("required_unlocked_special_drink_count"), 0)
+    if required_special == 0 and challenge_gate:
+        required_special = 1
     out = {"return_al": 0, "challenge_gate_blocked": False}
     if not enabled:
         return out
     if category != 1 and acquired_value > 0:
         return out
-    if level < min_level:
-        return out
-    if stage_list and level not in stage_list:
-        return out
-    if phase < min_phase:
-        return out
+    challenge_shortcut = False
+    if challenge_mode:
+        if grant_key_items_num != 0:
+            return out
+        challenge_shortcut = True
+    if not challenge_shortcut:
+        if level < min_level:
+            return out
+        if stage_list and level not in stage_list:
+            return out
+        if phase < min_phase:
+            return out
+        if required_special > 0:
+            if not progress_present:
+                return out
+            drinks = inputs.get("unlocked_drinks") or []
+            distinct = set()
+            for drink in drinks:
+                if not isinstance(drink, dict):
+                    continue
+                if not as_bool(drink.get("enabled"), True):
+                    continue
+                if not as_bool(drink.get("is_special"), True):
+                    continue
+                if as_bool(drink.get("draw_only_by_transform"), False):
+                    continue
+                distinct.add(as_int(drink.get("id_lo",
+                                             drink.get("drink_id", 0)), 0)
+                             & 0xFFFFFFFF)
+            if len(distinct) < required_special:
+                return out
     count_map = {parse_id_key(k): as_int(v) for k, v in counts.items()}
     for rid in required_ids:
         if count_map.get(rid, 0) < 1:
             return out
-    if required_flag and not flag_satisfied:
-        return out
-    if final_level_flag and final_gate:
-        return out
-    if challenge_gate:
-        # Blocker B01: obj+0x124 branch calls unresolved stubs.
-        out["challenge_gate_blocked"] = True
-        return out
+    if not challenge_shortcut:
+        if (required_tip_id != 0 or required_flag) and not progress_present:
+            return out
+        if (required_tip_id != 0 or required_flag) and not flag_satisfied:
+            return out
     out["return_al"] = 1
     return out
 
@@ -1302,7 +1347,7 @@ def build_extra_vectors() -> List[Dict[str, Any]]:
     elig("stage_and_phase_all_pass", "combined stage/phase/required flag gates all pass",
          level=3, phase=4, stage_list=[2, 3], min_phase=4, required_flag=1,
          flag_satisfied=1, min_level=2)
-    add("eligibility", "challenge_gate_b01_blocked", {
+    add("eligibility", "challenge_gate_b01_recovered_denies", {
         "level": 1, "phase": 0, "acquired_value": 0, "final_level_flag": 0,
         "flag_satisfied": 0,
         "object": {
@@ -1311,10 +1356,9 @@ def build_extra_vectors() -> List[Dict[str, Any]]:
             "final_gate": 0, "challenge_gate": 1,
         },
         "required_soul_counts": {},
-    }, "B01 obj+0x124 branch: C++ must report challenge_gate_blocked; return_al is "
-       "not asserted (stubs 0x144dcdac0/0x14115d520 unresolved)",
-        expected_override={"challenge_gate_blocked": True},
-        confidence="blocker-B01", blocker="B01")
+    }, "B01 closed by agent-46: obj+0x124 (legacy challenge_gate == required 1 "
+       "unlocked special drink) rejects when zero valid unlocked drinks are "
+       "present; challenge_gate_blocked is retired false")
 
     # ---- draw (pass1/pass2/grouped/weighted/limits/clamps/eligibility) ----
     def dadd(name: str, desc: str, seed: int, param3: int, level_data: Dict[str, Any],
@@ -1387,13 +1431,14 @@ def build_extra_vectors() -> List[Dict[str, Any]]:
     dadd("slot_exhaustion_breaks", "one A spot with limit 3 yields one record then breaks",
          0x88888888, 1, {"limit": 3, "weight_cap": 100, "bytes": [1, 2, 3]},
          [extra_spot(70, category=0, weight=1)])
-    dadd("eligibility_filters_all_but_one", "disabled/min_level/min_phase/final/flag/stage/"
-         "weight/mode/appearon filters remove every ineligible spot",
+    dadd("eligibility_filters_all_but_one", "normal mode: disabled/already-owned/"
+         "min_level/min_phase/flag/stage/weight/mode/appearon filters remove every "
+         "ineligible spot (final_gate is challenge-only under recovered C02)",
          0x99999999, 1, {"limit": 2, "weight_cap": 50, "bytes": [5, 6]},
          [extra_spot(80, enabled=0),
           extra_spot(81, min_level=9),
           extra_spot(82, min_phase=9),
-          extra_spot(83, final_gate=1),
+          extra_spot(83, acquired_count=1),
           extra_spot(84, required_flag=1),
           extra_spot(85, stage_list=[2, 3]),
           extra_spot(86, weight=0),
@@ -1403,7 +1448,7 @@ def build_extra_vectors() -> List[Dict[str, Any]]:
           extra_spot(90, appearon_flag=1),
           extra_spot(91, appearon=[1], appearon_flag=1),
           extra_spot(92, category=1, weight=15)],
-         level=5, phase=2, final_level_flag=1, flag_satisfied=0)
+         level=5, phase=2, final_level_flag=0, flag_satisfied=0)
     dadd("eligibility_unique_acquired_kept", "unique spot with acquired_count>0 kept; "
          "nonunique with acquired_count=1 filtered; category 2 behaves nonunique",
          0xAAAAAAAA, 1, {"limit": 3, "weight_cap": 0, "bytes": [11, 12, 13]},
@@ -1414,9 +1459,12 @@ def build_extra_vectors() -> List[Dict[str, Any]]:
     dadd("eligibility_flag_satisfied", "required_flag spot passes when flag_satisfied=1",
          0xBBBBBBBB, 1, {"limit": 1, "weight_cap": 100, "bytes": [21]},
          [extra_spot(110, required_flag=1, min_level=1, min_phase=1)], flag_satisfied=1)
-    dadd("eligibility_final_gate_off", "final_gate=0 spot passes while final_level_flag=1",
+    dadd("eligibility_final_gate_off", "recovered 0x144e0c540 challenge shortcut: "
+         "final_level_flag=1 skips min_level/min_phase/stage/required_flag/challenge_gate "
+         "when GrantKeyItems is empty (spot 111), while final_gate=1 rejects (spot 112)",
          0xCCCCCCCC, 1, {"limit": 1, "weight_cap": 100, "bytes": [22]},
-         [extra_spot(111, final_gate=0, min_level=1, min_phase=1),
+         [extra_spot(111, final_gate=0, min_level=99, min_phase=99,
+                     stage_list=[99], required_flag=1, challenge_gate=1),
           extra_spot(112, final_gate=1, min_level=1, min_phase=1)],
          final_level_flag=1)
     dadd("eligibility_stage_list_match", "stage_list [5,6] passes at level 5",
@@ -1602,8 +1650,9 @@ def build_extra_document() -> Dict[str, Any]:
         "agent": 51,
         "description": "Spec-derived edge/tie/rounding vectors for the recovered p06 "
                        "search/collection native rules (independent of agent-50 native "
-                       "vectors; B01 challenge gate vectors assert only the exposed "
-                       "blocked flag).",
+                       "vectors; B01 challenge/RequiredUnlockedSpecialDrinkCount gate "
+                       "and 0x144e0c540 final-level/challenge shortcut updated after "
+                       "agent-46 closed C02/B01/C09).",
         "generator": "tools/gameplay/p16_agent51_search_conformance.py --emit-extra",
         "basis": {
             "p06_vectors_sha256": P06_DISK_SHA256,

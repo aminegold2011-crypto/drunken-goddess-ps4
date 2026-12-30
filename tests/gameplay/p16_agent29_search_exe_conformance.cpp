@@ -13,10 +13,13 @@
 //   {"id": "...", "group": "eligibility", "inputs": {
 //      "object": {enabled, category, min_level, stage_list, min_phase,
 //                 required_soul_ids, required_flag, final_gate,
-//                 challenge_gate},
+//                 grant_key_items_num, challenge_gate,
+//                 required_unlocked_special_drink_count},
 //      "level": int, "phase": int, "acquired_value": int,
-//      "final_level_flag": bool, "flag_satisfied": bool,
-//      "required_soul_counts": {"<u64 decimal>": int}}}
+//      "final_level_flag": bool, "is_challenge_mode": bool,
+//      "progress_present": bool, "flag_satisfied": bool,
+//      "required_soul_counts": {"<u64 decimal>": int},
+//      "unlocked_drinks": [{present, drink_id, enabled, special, draw_only}]}}
 // Output:
 //   {"id": "...", "output": {"return_eax": int}}
 //   {"id": "...", "output": {"return_al": 0|1, "eligible": bool,
@@ -62,7 +65,15 @@ bool jbool(const JsonValue& obj, const char* key, bool fallback = false) {
     if (v == nullptr || v->is_null()) return fallback;
     if (v->is_bool()) return v->as_bool();
     if (v->is_number()) return v->as_number() != 0.0;
-    if (v->is_string()) return !v->as_string().empty();
+    if (v->is_string()) {
+        const std::string text = v->as_string();
+        if (text.empty()) return false;
+        try {
+            return std::stoll(text, nullptr, 0) != 0;
+        } catch (...) {
+            return true;
+        }
+    }
     return fallback;
 }
 
@@ -183,14 +194,38 @@ std::string handle_eligibility(const JsonValue& inputs) {
         object.required_soul_ids = ju64_array(*obj, "required_soul_ids");
         object.required_flag = jbool(*obj, "required_flag");
         object.final_gate = jbool(*obj, "final_gate");
+        object.grant_key_items_num = jint(*obj, "grant_key_items_num");
         object.challenge_gate = jbool(*obj, "challenge_gate");
+        object.required_unlocked_special_drink_count =
+            jint(*obj, "required_unlocked_special_drink_count");
     }
     NativeEligibilityInput in;
     in.level = jint(inputs, "level");
     in.phase = jint(inputs, "phase");
     in.acquired_value = jint(inputs, "acquired_value");
     in.final_level_flag = jbool(inputs, "final_level_flag");
+    in.is_challenge_mode = jbool(inputs, "is_challenge_mode");
+    in.progress_present = jbool(inputs, "progress_present", true);
     in.flag_satisfied = jbool(inputs, "flag_satisfied");
+    if (const JsonValue* drinks = field(inputs, "unlocked_drinks")) {
+        if (drinks->is_array()) {
+            for (const auto& item : drinks->as_array()) {
+                NativeDrinkElement drink;
+                if (item.is_null()) {
+                    drink.present = false;
+                } else if (item.is_object()) {
+                    drink.present = jbool(item, "present", true);
+                    drink.drink_id = jint(item, "drink_id", jint(item, "id_lo"));
+                    drink.enabled = jbool(item, "enabled", true);
+                    drink.is_special = jbool(item, "special", true);
+                    drink.draw_only_by_transform = jbool(item, "draw_only");
+                } else {
+                    drink.present = false;
+                }
+                in.unlocked_drinks.push_back(drink);
+            }
+        }
+    }
     if (const JsonValue* counts = field(inputs, "required_soul_counts")) {
         if (counts->is_object()) {
             for (const auto& kv : counts->as_object()) {

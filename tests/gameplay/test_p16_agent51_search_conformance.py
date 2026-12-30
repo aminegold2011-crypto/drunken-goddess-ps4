@@ -73,14 +73,14 @@ class SearchConformanceToolTests(unittest.TestCase):
             "clear_search_count": 8, "can_resume_from_save": 10,
         })
 
-    def test_b01_challenge_gate_is_marked_blocker_only(self) -> None:
+    def test_b01_challenge_gate_is_recovered_not_stub(self) -> None:
         doc = self.tool.load_json_file(REPO_ROOT / self.tool.EXTRA_VECTORS_REL)
         vec = next(v for v in doc["vectors"]
-                   if v["id"] == "a51_eligibility_challenge_gate_b01_blocked")
-        self.assertEqual(vec["expected"], {"challenge_gate_blocked": True})
-        self.assertEqual(vec["blocker"], "B01")
-        self.assertEqual(vec["confidence"], "blocker-B01")
-        self.assertNotIn("return_al", vec["expected"])
+                   if v["id"] == "a51_eligibility_challenge_gate_b01_recovered_denies")
+        self.assertEqual(vec["expected"],
+                         {"return_al": 0, "challenge_gate_blocked": False})
+        self.assertNotIn("blocker", vec)
+        self.assertEqual(vec["confidence"], "confirmed-spec-derived")
 
     def test_comparator_strictness_negative_controls(self) -> None:
         cmp = self.tool.compare_values

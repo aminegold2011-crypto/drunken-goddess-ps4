@@ -19,8 +19,8 @@ Results at a glance:
 
 | Result | Detail |
 | --- | --- |
-| Recovered | U01, U02, U03, U06, U08, U09, U10, U13, U14, U15, U16, U20 |
-| Recovered with explicit caveats | U04, U05, U11, U12, U17, U18, U19, U21 |
+| Recovered | U01, U02, U03, U04, U06, U08, U09, U10, U13, U14, U15, U16, U20 |
+| Recovered with explicit caveats | U05, U11, U12, U17, U18, U19, U21 |
 | Blocker | U07 (cooked IMC/InputAction modifier parameters are data-driven; no exe-native modifier math) |
 | Missing packages | `CS_EVENT_060_00` **absent and unreachable as shipped**; `T_SRS_G_NoGradient` **present and resolved** |
 | Console status | Host-side verification only; PS4/Orbis hardware execution is console-PENDING and not claimed |
@@ -287,8 +287,9 @@ singleton `0x144d10460` / global `0x148afdaf0` (agent-58).
 
 ### U04 — `RequiredSoulIDs`, special-drink multiplier, eligibility and acquire
 
-**Status:** recovered with caveat C02. **Vectors:** 21 (`required_coin`,
-`soul_eligibility`).
+**Status:** recovered (C02/B01 closed by agent-46; real-body Unicorn vectors).
+**Vectors:** 21 (`required_coin`, `soul_eligibility`) plus the agent-46 C02
+suite (89 eligibility + 10 dedup) and agent-29 strict exe conformance 73/73.
 
 Addresses:
 
@@ -306,22 +307,33 @@ Addresses:
   `RabbitMemoAcquired`; save `+0x180/+0x188`).
 - `0x144e36370` — spawn-list suppress gate on `soul+0x1d8`.
 
-Eligibility pseudocode (confirmed by 14 emulated vectors):
+Eligibility pseudocode (confirmed by 14 emulated vectors and the agent-46
+real-body C02 suite):
 
 ```text
 eligible(this, soul, level, phase):
   if !byte[soul+0x30]: return false
   if byte[soul+0x3c] != 1:                 # not Unique
       if max(0, acquiredCount[this+0x78][id]) > 0: return false
-  if level < s32[soul+0x108]: return false
-  if allowedLevels(soul+0x110/0x118) nonempty and level not in list: return false
-  if phase < s32[soul+0x120]: return false
-  # GAP C02: if field obj+0x124 branch (calls 0x144dcdac0/0x14115d520) ...
-  for id in RequiredSoulIDs(soul+0x128/0x130):
+  if progress != null and IsChallengeMode(progress):   # 0x144e0c540
+      if GrantKeyItems.Num() (soul+0x198) != 0: return false
+      # challenge shortcut skips level/stage/phase/+0x124/RequiredTipID
+  else:
+      if level < s32[soul+0x108]: return false
+      if allowedLevels(soul+0x110/0x118) nonempty and level not in list: return false
+      if phase < s32[soul+0x120]: return false
+      if s32[soul+0x124] > 0:              # RequiredUnlockedSpecialDrinkCount
+          if progress == null: return false
+          if CountUniqueSpecialDrinks(progress) < s32[soul+0x124]: return false
+      if soul+0x138 != 0 and (progress == null or !FlagSatisfied(progress, soul+0x138)):
+          return false
+  for id in RequiredSoulIDs(soul+0x128/0x130):   # both paths
       if acquiredCount[id] < 1: return false
-  if soul+0x138 != 0 and !FlagSatisfied(progress, soul+0x138): return false
-  if HasFinalLevelFlag(progress) and soul+0x198 != 0: return false
   return true
+
+CountUniqueSpecialDrinks(progress):        # 0x144dcdac0 over UnlockedDrinks +0x2e0/+0x2e8
+  skip null / +0x30==0 / +0x48==0 / +0x49!=0 entries;
+  insert low32(DrinkID at +0x34) into a set; return set size
 ```
 
 Required coin and acquisition:
@@ -351,10 +363,12 @@ at `+0x1d8` is within epsilon of `1.0f`, dwords `+4/+8/+0xc` are zero,
 dword `+0x10 <= 0`, and dword `+0x30 == 0`; a nonzero `+0x4` forces false
 (append). Owner oracle vectors use values far from the epsilon boundary.
 
-Caveat C02: the eligibility branch at `obj+0x124` (challenge-gated path calling
-`0x144dcdac0` / `0x14115d520`) was stubbed in helper emulation and is not
-vectorized; agent-39 claimed it. The semantic label of `0x144e0bdb0` is a
-keyed save-flag lookup shared by `TipAcquired`/`RabbitMemoAcquired`.
+C02/B01 is closed by agent-46: `0x144e2f600` eligibility, `0x144dcdac0`
+distinct-special-drink counter, the `0x144e0c540` challenge shortcut and
+`0x144e2a418` FixedSeed source are implemented in `search_collection.{h,cpp}`
+and verified by `analysis/gameplay/p16_agent46_c02_c09_vectors.json`.
+The semantic label of `0x144e0bdb0` is a keyed save-flag lookup shared by
+`TipAcquired`/`RabbitMemoAcquired`.
 
 ### U05 — Rabbit reward/memo gating and `RabbitHasMemo` source
 
@@ -1063,14 +1077,14 @@ selection order/counts/localization exactness.
 | B01 | `CS_EVENT_060_00` | Absent; dead branch (DemoBuild false). Do not fabricate. | Optional patch-container search only. |
 | B02 | `T_SRS_G_NoGradient` | Resolved present (512x1 PNG, package `ac42cb88106d1c54`). | Renderer sampling (console-PENDING). |
 | C01 | U07 IMC modifiers | **Blocker** | Decode cooked `IMC_Search`/`IA_*` modifier assets; agent-56 pending. |
-| C02 | U04 eligibility `obj+0x124` challenge branch | Stubbed/unvectorized | Agent-39 claimed; disassemble `0x144dcdac0`/`0x14115d520` and emulate. |
+| C02 | U04 eligibility `obj+0x124` challenge branch | Resolved by agent-46 (C02/B01) | `native_soul_eligibility` + `native_count_unique_special_drinks`; agent-29 strict 73/73. |
 | C03 | U17 `ResultIndex` ctor `0x144479600` | Default Value=1 inferred | Agent-39 claimed; disassemble ctor and add vector. |
 | C04 | U05/U18 rabbit repeatability | No once-per-rabbit guard found | Agent-35/48: trace interact consumption/reward cleanup on repeat interaction. |
 | C05 | U11 effect combination math | Data/predicate recovered; numeric effect math pending | Agent-44/54: battle/drink effect consumption vectors. |
 | C06 | U18 native effect bodies | 10 slots mapped; rest unmapped | Agent-35/50/54 effect execution vectors. |
 | C07 | U21 Weight hidden RNG | Explicit candidate index only | Emulate `CBS_Command_Weight` selection over 178 candidates. |
 | C08 | U19 reflection-name binding `+0x34/+0x2c` | High-confidence inference | Verify reflected property definitions in cooked class schemas. |
-| C09 | U02 FixedSeed branch | Default QPC seeding confirmed | Inspect shipped config for `FixedSeed` and `r15d` source. |
+| C09 | U02 FixedSeed branch | Source resolved by agent-46; process-wide CRT `rand()` call order residual | Shipped config has no FixedSeed/DemoBuild flag; callers pass observed `crt_rand_value`. |
 | C10 | U08 trace ignore bits `+0x170 & 4` | Inferred | Emulate trace task with flag bits and collision channel matrix. |
 | C11 | Save/persistence field maps | Recovered by agent-58/60 interim | Integrate into port save/load schema. |
 | C12 | U01 Start wrapper/rollback virtual | Agent-27 interim facts | Push/verify agent-27 emulation vectors. |

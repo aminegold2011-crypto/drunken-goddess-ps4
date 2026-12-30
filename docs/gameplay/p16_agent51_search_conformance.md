@@ -66,10 +66,12 @@ recovered API the probe fails cleanly and existing targets are unchanged.
 - The acquire gate float tolerance epsilon is not extracted; vectors separate
   exact `1.0f` from far values (`0.5`, `0.0`, `-1.0`) and exercise the
   integer gate fields (`+4`, `+8`, `+0xc`, `+0x10 <= 0`, `+0x30`).
-- Blocker B01 (`obj+0x124` challenge branch): the B01 extra vector asserts only
-  `challenge_gate_blocked: true`; it deliberately does not assert `return_al`.
-  Agent-12's p41 C02 real-body probe now documents the predicate and
-  `0x144dcdac0` counter; once integrated, the vector can be tightened.
+- Blocker B01 (`obj+0x124` challenge branch) is closed by agent-46's C02
+  implementation: the extra vector asserts the recovered denial
+  (`return_al: 0`, zero valid unlocked special drinks) and that the retired
+  `challenge_gate_blocked` flag stays false. The 0x144e0c540
+  final-level/challenge shortcut is exercised by the draw vectors (skip normal
+  gates when `GrantKeyItems` is empty; reject when it is non-empty).
 - This harness calls agent-1's `native_*` API directly; it does not exercise
   the clean-room host `DeterministicRng` or host runtime adapter paths. Those
   remain subject to owner alignment and parity tests (D01 etc.).

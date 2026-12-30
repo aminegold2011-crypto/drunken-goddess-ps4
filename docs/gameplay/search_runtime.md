@@ -162,9 +162,14 @@ an r28 `PersistenceService` roundtrip/`update_profile` test (guarded by
   from cooked `GameLevelDef` fields is blocker B02, so the adapter keeps the
   host mapping above with the recovered `NativeLcg32` RNG. `draw_souls()`
   remains the legacy weighted soul-pool sampler, not the native spot draw.
-- Challenge-eligible-souls gate (C02/B01) and FixedSeed source (C09/B03) are
-  delegated to helper agent-46 (`agent-46/help-p16`); remaining g03 items are
-  tracked in `g03.md` / `search_mode.md` and `RuleHooks` defaults are unchanged.
+- Challenge-eligible-souls gate (C02/B01, `0x144e2f600` + `0x144dcdac0`) and
+  FixedSeed source (C09/B03, `0x1444679b0`/`0x14132d4e0`/`0x1411a4070`) are
+  implemented by agent-46 in `search_collection.{h,cpp}` (`native_soul_eligibility`,
+  `native_count_unique_special_drinks`, `native_seed_init`,
+  `native_guarded_run_seed`, `native_float_stream_fraction`, `native_crt_rand`);
+  remaining g03 items are tracked in `g03.md` / `search_mode.md` and `RuleHooks`
+  defaults are unchanged. Residual C09 limit: exact process-wide CRT `rand()`
+  call order is not captured; callers pass the observed `crt_rand_value`.
 - `clearRoundIndex` clamp policy, `rabbit_has_memo` default `false`,
   search-count seeding (`{0,0} -> {4,4}`) and
   `not in progress && win == false -> last_result = None` are host policies.

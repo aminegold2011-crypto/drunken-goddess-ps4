@@ -49,17 +49,11 @@ HARNESS_CPP_REL = Path("tests/gameplay/p16_agent29_search_exe_conformance.cpp")
 VECTORS_SHA256 = "695b97e92e0dc97d9ec84b71c35cbe2a1a11a29163f7aa6a90ac37abb3807b0a"
 PROBE_SHA256 = "fdf0ca2b2a7fe5c50d7d6e900e4e0c913128d62a198a6ccbd18b2077dfceb589"
 
-# Known-open return-value divergences observed against agent-1/help-p16 @283d1b3.
-# Values are the first failing/different explanation for the owner/agent-46 fix.
-KNOWN_OPEN = {
-    "elig_17_gate_four_distinct_pass": "B01_challenge_gate_stub",
-    "elig_20_gate_two_mixed_flags_pass": "B01_challenge_gate_stub",
-    "elig_22_gate_two_null_entries_ignored_pass": "B01_challenge_gate_stub",
-    "elig_26_gate_one_distinct_pass": "B01_challenge_gate_stub",
-    "elig_38_final_flag_skips_min_level_stage_phase_challenge": "final_level_ordering",
-    "elig_39_final_flag_skips_required_flag_lookup": "final_level_ordering",
-    "elig_45_final_flag_boundary_current_two_is_true": "final_level_ordering",
-}
+# Known-open return-value divergences. All seven former divergences (four B01
+# challenge-gate vectors and three 0x144e0c540 final-level shortcut vectors)
+# were closed by agent-46's recovered C02/p06 implementation; strict mode now
+# requires 73/73.
+KNOWN_OPEN: dict[str, str] = {}
 
 
 def sha256_file(path: Path) -> str:
@@ -248,6 +242,20 @@ def translate_vector(vector: dict) -> tuple[dict | None, dict]:
         counts = {}
         for raw_key, raw_val in (inputs.get("required_soul_counts") or {}).items():
             counts[str(_int(raw_key))] = _int(raw_val)
+        object_wire["required_unlocked_special_drink_count"] = gate
+        drinks_wire = []
+        for drink in inputs.get("unlocked_drinks", []) or []:
+            if not isinstance(drink, dict):
+                drinks_wire.append({"present": False})
+                continue
+            drinks_wire.append({
+                "present": True,
+                "drink_id": _int(drink.get("id_lo", 0)),
+                "enabled": _int(drink.get("enabled", 1)) != 0,
+                "special": _int(drink.get("special", 1)) != 0,
+                "draw_only": _int(drink.get("draw_only", 0)) != 0,
+            })
+        has_final_flag = compute_has_final_level_flag(inputs)
         req = {
             "id": vid,
             "group": "eligibility",
@@ -256,9 +264,12 @@ def translate_vector(vector: dict) -> tuple[dict | None, dict]:
                 "level": _int(inputs["level"]),
                 "phase": _int(inputs["phase"]),
                 "acquired_value": 0 if acquired is None else _int(acquired),
-                "final_level_flag": compute_has_final_level_flag(inputs),
+                "final_level_flag": has_final_flag,
+                "is_challenge_mode": has_final_flag,
+                "progress_present": bool(inputs.get("progress_present", True)),
                 "flag_satisfied": flag_satisfied(inputs, soul),
                 "required_soul_counts": counts,
+                "unlocked_drinks": drinks_wire,
             },
         }
         meta = {

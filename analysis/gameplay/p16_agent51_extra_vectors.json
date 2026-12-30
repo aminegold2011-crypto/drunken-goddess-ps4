@@ -19,7 +19,7 @@
   },
   "total": 160
  },
- "description": "Spec-derived edge/tie/rounding vectors for the recovered p06 search/collection native rules (independent of agent-50 native vectors; B01 challenge gate vectors assert only the exposed blocked flag).",
+ "description": "Spec-derived edge/tie/rounding vectors for the recovered p06 search/collection native rules (independent of agent-50 native vectors; B01 challenge/RequiredUnlockedSpecialDrinkCount gate and 0x144e0c540 final-level/challenge shortcut updated after agent-46 closed C02/B01/C09).",
  "generator": "tools/gameplay/p16_agent51_search_conformance.py --emit-extra",
  "schema": "dgps4.gameplay.p16_agent51_extra_vectors/1",
  "task": "p16",
@@ -1390,14 +1390,14 @@
    "source": "agent51_spec_derived"
   },
   {
-   "blocker": "B01",
-   "confidence": "blocker-B01",
-   "description": "B01 obj+0x124 branch: C++ must report challenge_gate_blocked; return_al is not asserted (stubs 0x144dcdac0/0x14115d520 unresolved)",
+   "confidence": "confirmed-spec-derived",
+   "description": "B01 closed by agent-46: obj+0x124 (legacy challenge_gate == required 1 unlocked special drink) rejects when zero valid unlocked drinks are present; challenge_gate_blocked is retired false",
    "expected": {
-    "challenge_gate_blocked": true
+    "challenge_gate_blocked": false,
+    "return_al": 0
    },
    "group": "eligibility",
-   "id": "a51_eligibility_challenge_gate_b01_blocked",
+   "id": "a51_eligibility_challenge_gate_b01_recovered_denies",
    "inputs": {
     "acquired_value": 0,
     "final_level_flag": 0,
@@ -2694,7 +2694,7 @@
   },
   {
    "confidence": "confirmed-spec-derived",
-   "description": "disabled/min_level/min_phase/final/flag/stage/weight/mode/appearon filters remove every ineligible spot",
+   "description": "normal mode: disabled/already-owned/min_level/min_phase/flag/stage/weight/mode/appearon filters remove every ineligible spot (final_gate is challenge-only under recovered C02)",
    "expected": {
     "final_state": 391077866,
     "records": [
@@ -2711,7 +2711,7 @@
    "group": "draw",
    "id": "a51_draw_eligibility_filters_all_but_one",
    "inputs": {
-    "final_level_flag": 1,
+    "final_level_flag": 0,
     "flag_satisfied": 0,
     "level": 5,
     "level_data": {
@@ -2778,13 +2778,13 @@
       "weight": 10
      },
      {
-      "acquired_count": 0,
+      "acquired_count": 1,
       "appearon": [],
       "appearon_flag": 0,
       "category": 0,
       "challenge_gate": 0,
       "enabled": 1,
-      "final_gate": 1,
+      "final_gate": 0,
       "group_key": 0,
       "id": 83,
       "min_level": 0,
@@ -2958,7 +2958,7 @@
   },
   {
    "confidence": "confirmed-spec-derived",
-   "description": "final_gate=0 spot passes while final_level_flag=1",
+   "description": "recovered 0x144e0c540 challenge shortcut: final_level_flag=1 skips min_level/min_phase/stage/required_flag/challenge_gate when GrantKeyItems is empty (spot 111), while final_gate=1 rejects (spot 112)",
    "expected": {
     "final_state": 2014320129,
     "records": [
@@ -2990,16 +2990,18 @@
       "appearon": [],
       "appearon_flag": 0,
       "category": 0,
-      "challenge_gate": 0,
+      "challenge_gate": 1,
       "enabled": 1,
       "final_gate": 0,
       "group_key": 0,
       "id": 111,
-      "min_level": 1,
-      "min_phase": 1,
+      "min_level": 99,
+      "min_phase": 99,
       "mode": 0,
-      "required_flag": 0,
-      "stage_list": [],
+      "required_flag": 1,
+      "stage_list": [
+       99
+      ],
       "weight": 10
      },
      {

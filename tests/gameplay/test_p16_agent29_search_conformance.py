@@ -100,7 +100,18 @@ class SearchConformanceToolTests(unittest.TestCase):
         req_by_id = {r["id"]: r for r in self.requests}
         g = req_by_id["elig_17_gate_four_distinct_pass"]["inputs"]
         self.assertTrue(g["object"]["challenge_gate"])
+        self.assertEqual(g["object"]["required_unlocked_special_drink_count"], 4)
         self.assertEqual(g["object"]["min_level"], 0)
+        self.assertTrue(g["progress_present"])
+        self.assertEqual(len(g["unlocked_drinks"]), 4)
+        self.assertTrue(all(d["present"] and d["special"] and d["enabled"]
+                            for d in g["unlocked_drinks"]))
+        mixed = req_by_id["elig_20_gate_two_mixed_flags_pass"]["inputs"]["unlocked_drinks"]
+        self.assertEqual([d["special"] for d in mixed], [True, False, True, True, True])
+        self.assertEqual([d["draw_only"] for d in mixed], [False, False, True, False, False])
+        self.assertEqual([d["enabled"] for d in mixed], [True, True, True, False, True])
+        nulls = req_by_id["elig_22_gate_two_null_entries_ignored_pass"]["inputs"]["unlocked_drinks"]
+        self.assertEqual([d["present"] for d in nulls], [False, True, False, True])
         # Final-level flag: gm+0x120 > 1 && progress+0x19c == gm+0x120.
         self.assertTrue(req_by_id["elig_38_final_flag_skips_min_level_stage_phase_challenge"]
                         ["inputs"]["final_level_flag"])
@@ -159,6 +170,8 @@ class SearchConformanceToolTests(unittest.TestCase):
         self.assertEqual([r["id"] for r in bad], ["elig_01_baseline_pass"])
 
     def test_known_open_classification(self) -> None:
+        # Agent-46 closed all former divergences; strict mode has no known-open.
+        self.assertEqual(self.tool.KNOWN_OPEN, {})
         expected = {
             "elig_17_gate_four_distinct_pass",
             "elig_20_gate_two_mixed_flags_pass",
@@ -168,18 +181,16 @@ class SearchConformanceToolTests(unittest.TestCase):
             "elig_39_final_flag_skips_required_flag_lookup",
             "elig_45_final_flag_boundary_current_two_is_true",
         }
-        self.assertEqual(set(self.tool.KNOWN_OPEN), expected)
         lines = []
         for meta in self.metas:
             out = {meta["expected_key"]: meta["expected"]}
             if meta["id"] in expected:
                 out["return_al"] = 0
-                out["challenge_gate_blocked"] = meta["id"].startswith("elig_17") or \
-                    meta["id"].startswith("elig_20") or meta["id"].startswith("elig_22") or \
-                    meta["id"].startswith("elig_26")
-                out["deny"] = "challenge_gate_blocked" if out["challenge_gate_blocked"] else ""
             lines.append(json.dumps({"id": meta["id"], "output": out}))
-        ev = self.tool.evaluate_transcript(lines, self.metas)
+        # The classification mechanism still detects divergences when a caller
+        # supplies a non-empty known-open table.
+        synthetic = {vid: "synthetic_known_open" for vid in expected}
+        ev = self.tool.evaluate_transcript(lines, self.metas, synthetic)
         self.assertEqual(ev["known_open"], 7)
         self.assertEqual(ev["unexpected"], 0)
         self.assertEqual(ev["matched"], 66)
@@ -226,9 +237,12 @@ class SearchConformanceToolTests(unittest.TestCase):
             lines = self.tool.run_harness(harness, self.requests)
             ev = self.tool.evaluate_transcript(lines, self.metas, self.tool.KNOWN_OPEN)
             self.assertEqual(ev["compared"], 73)
+            self.assertEqual(ev["matched"], 73)
+            self.assertEqual(ev["known_open"], 0)
             self.assertEqual(ev["unexpected"], 0, [r for r in ev["results"]
                                                   if r["status"] == "unexpected"])
             self.assertEqual(ev["parse_errors"], [])
+            self.assertTrue(ev["ok_strict"])
             # Negative control on the real compiled adapter: asking the harness
             # for a vector whose expected output we flip must be detected.
             bad_metas = [dict(self.metas[0])]

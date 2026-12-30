@@ -372,7 +372,9 @@ DG_TEST(p06_native_eligibility_vectors_14) {
 
         const NativeEligibilityOutcome out = native_soul_eligibility(object, in);
         DG_CHECK_EQ(out.eligible ? 1 : 0, jint(*expected, "return_al"));
-        if (object.challenge_gate) DG_CHECK(out.challenge_gate_blocked);
+        // C02/B01 closed (agent-46): the retired stub marker is always false;
+        // real challenge-gate denial is asserted by p16_agent46_* vectors.
+        DG_CHECK(!out.challenge_gate_blocked);
     }
 }
 
