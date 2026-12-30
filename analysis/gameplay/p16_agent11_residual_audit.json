@@ -1,0 +1,1170 @@
+{
+  "schema": "dgps4.p16-agent11-residual-audit.v1",
+  "generator": "tools/gameplay/p16_agent11_residual_audit.py",
+  "method": "C++ comments/string literals blanked, then namespace-qualified bar::/scoring:: call expressions at package head b6fd9a2f are counted with exact line/snippet; every executable symbol has an explicit scope/recovered-equivalent decision.",
+  "observed_base_head": "b6fd9a2fa41c34737db946899b5e10552dcc1b32",
+  "source_pins": [
+    {
+      "path": "src/gameplay/main_game_session.cpp",
+      "exists": true,
+      "bytes": 144152,
+      "sha256": "88ce28aaa602df2cf65e92e70d543a7ff16c7230c56c72f7388ddd850f4e084c"
+    },
+    {
+      "path": "src/gameplay/main_game_session.h",
+      "exists": true,
+      "bytes": 31786,
+      "sha256": "7e3c5d11066593957c919c0a80a08c35cb73bd0c9dd332d3378fd48d65e5d0c9"
+    },
+    {
+      "path": "src/gameplay/bar_rules.h",
+      "exists": true,
+      "bytes": 33474,
+      "sha256": "488a4537a32af8c03edb8e333126d2efd47b29aa8eb5abf0fb1f2d04d52dca73"
+    },
+    {
+      "path": "src/gameplay/scoring.h",
+      "exists": true,
+      "bytes": 37218,
+      "sha256": "aa777b599297a5de26684db3d9ea2884aa91c2e06b0eaa5e3466c48815b0d001"
+    },
+    {
+      "path": "src/gameplay/scoring.cpp",
+      "exists": true,
+      "bytes": 94011,
+      "sha256": "d6a42b47cd0b15067d2eba1e129b91bb4751759cbad7361f91ba65d6a1aa00bf"
+    },
+    {
+      "path": "src/gameplay/scoring_data.inc",
+      "exists": true,
+      "bytes": 52699,
+      "sha256": "45ebc740f4c3197e10a934d7f63861acc1585475bb09da7e1ad8aa913b0572a4"
+    },
+    {
+      "path": "src/gameplay/scoring_recovered.h",
+      "exists": true,
+      "bytes": 18839,
+      "sha256": "9689adc9c5d7e6c59db32a093a8856701552716ac597d97314fa805297e310fc"
+    },
+    {
+      "path": "src/gameplay/scoring_recovered.cpp",
+      "exists": true,
+      "bytes": 66343,
+      "sha256": "e67b79066ce3a268772deee3b9eb758d6deaab74e5e7103615a73e07518b3676"
+    },
+    {
+      "path": "src/gameplay/scoring_recovered_data.inc",
+      "exists": true,
+      "bytes": 43299,
+      "sha256": "0d4a4b27d60802e9272001d485b19eb97d1f7efe33b2d35fc44861616e91f20c"
+    },
+    {
+      "path": "src/gameplay/fam_skill_runtime.h",
+      "exists": true,
+      "bytes": 15177,
+      "sha256": "309e3f65a1d7d22427feeb88dfe6bc4c125c38490a0d41c2bbc176599f902d51"
+    },
+    {
+      "path": "src/gameplay/fam_skill_runtime.cpp",
+      "exists": true,
+      "bytes": 28183,
+      "sha256": "a292fbd06436b8c784140edd064dbddb09bbc6f55e577736834fc3646b8b8e46"
+    },
+    {
+      "path": "src/gameplay/search_collection.h",
+      "exists": true,
+      "bytes": 54208,
+      "sha256": "934fff2f85593a5b5ab3c96ed05b8c30409010d9a94c7fc37eff917ccc2baa8e"
+    },
+    {
+      "path": "src/gameplay/search_collection.cpp",
+      "exists": true,
+      "bytes": 144864,
+      "sha256": "6f9b11eee181a9ef6d5c3c89cd28dd82abed0b466e2d7d851a91f92cf2df0898"
+    },
+    {
+      "path": "src/gameplay/p16_agent12_fam_session.h",
+      "exists": true,
+      "bytes": 6532,
+      "sha256": "85288194120dbbe9582d31e29f1d5c00c454f8bb3675412bf345d79d47ae534d"
+    },
+    {
+      "path": "src/gameplay/p16_agent12_fam_session.cpp",
+      "exists": true,
+      "bytes": 8150,
+      "sha256": "a4262d6eac5f417f2431c2ee8b9b60fb26c0d3af15b22f8c0baa87ba0b80fb92"
+    },
+    {
+      "path": "src/gameplay/p16_agent37_fam_session.h",
+      "exists": true,
+      "bytes": 6451,
+      "sha256": "ef59cbfb5b77166ab6d36129fe4130207efa290cd18dd0d7b1bc083e80009c29"
+    },
+    {
+      "path": "src/gameplay/p16_agent37_fam_session.cpp",
+      "exists": true,
+      "bytes": 4559,
+      "sha256": "6494afe9ad1cd95b150c41f1eacc7e32ada92b74276d5a19d38dbd691e0cff39"
+    }
+  ],
+  "summary": {
+    "session_file": "src/gameplay/main_game_session.cpp",
+    "observed_base_head": "b6fd9a2fa41c34737db946899b5e10552dcc1b32",
+    "total_namespace_call_sites": 17,
+    "bar_call_sites": 9,
+    "bar_call_functions": 6,
+    "scoring_call_sites": 8,
+    "scoring_call_functions": 7,
+    "p16_scope_call_sites": 8,
+    "p16_scope_call_functions": 7,
+    "p04_p05_bar_call_sites": 8,
+    "p04_p05_bar_call_functions": 5,
+    "host_bridge_call_sites": 1,
+    "host_bridge_call_functions": 1,
+    "noncall_namespace_refs": 44,
+    "bridged_fam_legacy_symbols": 6,
+    "bridged_fam_legacy_executable_call_sites": 0,
+    "scope_counts": {
+      "host_bridge": 1,
+      "p04_p05_bar": 8,
+      "p16_scope": 8
+    }
+  },
+  "scope_definitions": {
+    "p16_scope": "search/scoring/Fam logic owned by p16 (p06/p07/p08)",
+    "p04_p05_bar": "bar rules/drink resolution/state machine (p04/p05/p15)",
+    "host_bridge": "documented host RNG/policy boundary, not a clean-room rule"
+  },
+  "call_sites": [
+    {
+      "line": 351,
+      "column": 9,
+      "qualified": "scoring::player_level_for_total_xp",
+      "namespace": "scoring",
+      "symbol": "player_level_for_total_xp",
+      "reference_kind": "call_expression",
+      "snippet": "scoring::player_level_for_total_xp(snapshot_.difficulty, snapshot_.total_xp);",
+      "scope": "p16_scope",
+      "in_p16_scope": true,
+      "owner_task": "p16/p07 scoring (agent-7 scoring.{h,cpp} rebind)",
+      "migration_status": "recovered_equivalent_available_delegate_rebind",
+      "recovered_equivalent": [
+        "dg::gameplay::scoring::recovered::get_cumulative_xp_table (src/gameplay/scoring_recovered.h:224)",
+        "dg::gameplay::scoring::recovered::calc_level_for_xp (src/gameplay/scoring_recovered.h:229)",
+        "p07 H1/U01 resolved in analysis/gameplay/scoring_recovered.json"
+      ],
+      "rationale": "MemoryProgressService uses the legacy XP-level lookup. The exact p07 recovered function calc_level_for_xp (with get_cumulative_xp_table) exists and owns edge/tie behavior; keep the facade call and let the scoring rebind replace its body instead of forking a second path in main_game_session.cpp.",
+      "evidence_refs": [
+        "src/gameplay/scoring.h:492 (scoring::player_level_for_total_xp declaration)",
+        "src/gameplay/scoring.cpp:958 (legacy implementation at audit head)",
+        "src/gameplay/scoring_recovered.h:224-232 (recovered XP table + level resolution)"
+      ]
+    },
+    {
+      "line": 544,
+      "column": 70,
+      "qualified": "bar::default_catalog",
+      "namespace": "bar",
+      "symbol": "default_catalog",
+      "reference_kind": "call_expression",
+      "snippet": "return bar_catalog_override != nullptr ? *bar_catalog_override : bar::default_catalog();",
+      "scope": "p04_p05_bar",
+      "in_p16_scope": false,
+      "owner_task": "p04/p05/p15 (bar rules catalog)",
+      "migration_status": "leave_out_of_p16_scope",
+      "recovered_equivalent": null,
+      "rationale": "Returns the clean-room bar RulesCatalog for drink/Fam rule data; this is the p04 bar-rules data surface, not searched/scored here and not part of the p08 Fam native runtime. No recovered p06/p07/p08 replacement exists for the full bar catalog.",
+      "evidence_refs": [
+        "src/gameplay/bar_rules.h:270 (bar::default_catalog declaration)",
+        "docs/ps4/fleet_roles.md:16 (bar rules & state machine = p04/p05)",
+        "docs/ps4/real_port_plan.md:110-111,126-127 (p04/p05/p15 vs p16 scope)"
+      ]
+    },
+    {
+      "line": 549,
+      "column": 50,
+      "qualified": "scoring::default_catalog",
+      "namespace": "scoring",
+      "symbol": "default_catalog",
+      "reference_kind": "call_expression",
+      "snippet": ": scoring::default_catalog();",
+      "scope": "p16_scope",
+      "in_p16_scope": true,
+      "owner_task": "p16/p07 scoring (agent-7 scoring.{h,cpp} rebind)",
+      "migration_status": "delegated_to_scoring_rebind",
+      "recovered_equivalent": [
+        "src/gameplay/scoring_recovered.h (recovered p07 tables: Rule, PlayerLevelRow, SkillItem, GameLevelAsset, default_levels/default_level_rows)",
+        "analysis/gameplay/scoring_recovered.json"
+      ],
+      "rationale": "Returns the p07 ScoringCatalog used by session scoring/result paths. The session should keep calling the scoring facade while agent-7 rebinds scoring.{h,cpp} to recovered p07 data/runtime; editing this call directly would overlap that active rebind and duplicate scope.",
+      "evidence_refs": [
+        "src/gameplay/scoring.h:258 (scoring::default_catalog declaration)",
+        "src/gameplay/scoring.cpp:758 (clean-room catalog implementation at audit head)",
+        "src/gameplay/scoring_recovered.h:66-165 (recovered metadata/tables API)"
+      ]
+    },
+    {
+      "line": 761,
+      "column": 32,
+      "qualified": "bar::build_turn_glasses",
+      "namespace": "bar",
+      "symbol": "build_turn_glasses",
+      "reference_kind": "call_expression",
+      "snippet": "bar::DeckBuildResult res = bar::build_turn_glasses(catalog, make_rule_context(ctx),",
+      "scope": "p04_p05_bar",
+      "in_p16_scope": false,
+      "owner_task": "p04/p05/p15 (bar drink deck rules)",
+      "migration_status": "leave_out_of_p16_scope",
+      "recovered_equivalent": null,
+      "rationale": "Builds the turn glass/bottle pool from bar rules (patterns, transform rolls and Blueprint GA_FamSkillEffect bodies). p08 only recovers the Fam selector/cut-in runtime, not this bar deck builder; p04/p15 remain the owners.",
+      "evidence_refs": [
+        "src/gameplay/bar_rules.h:584 (bar::build_turn_glasses declaration)",
+        "reports/helpers/p16-agent-37.md:105-107 (remaining legacy Fam dependency rationale)",
+        "docs/ps4/fleet_roles.md:16 (p04/p05/p15 ownership)"
+      ]
+    },
+    {
+      "line": 1552,
+      "column": 13,
+      "qualified": "bar::resolve_glass_intoxication",
+      "namespace": "bar",
+      "symbol": "resolve_glass_intoxication",
+      "reference_kind": "call_expression",
+      "snippet": "bar::resolve_glass_intoxication(catalog, pin, rc, hooks);",
+      "scope": "p04_p05_bar",
+      "in_p16_scope": false,
+      "owner_task": "p04/p05/p15 (bar drink resolution)",
+      "migration_status": "leave_out_of_p16_scope",
+      "recovered_equivalent": null,
+      "rationale": "Resolves player/Fam glass ABV and drink delta from the bar rules catalog. Recovered p08 primitives (fam_blessed_alcohol, fam_current_alcohol_max) are partial inputs, but the full chain (display/transform/rule hooks, Blueprint gadgets/effects, Last Call/Overkill interaction) is p04/p05 scope and no complete p16 runtime exists to swap in safely.",
+      "evidence_refs": [
+        "src/gameplay/bar_rules.h:612 (bar::resolve_glass_intoxication declaration)",
+        "reports/helpers/p16-agent-37.md:108-110 (partial recovered pieces; Blueprint gaps)",
+        "src/gameplay/fam_skill_runtime.h:184,244 (blessed alcohol/current max are only partial primitives)"
+      ]
+    },
+    {
+      "line": 1554,
+      "column": 13,
+      "qualified": "bar::resolve_glass_intoxication",
+      "namespace": "bar",
+      "symbol": "resolve_glass_intoxication",
+      "reference_kind": "call_expression",
+      "snippet": "bar::resolve_glass_intoxication(catalog, fin, rc, hooks);",
+      "scope": "p04_p05_bar",
+      "in_p16_scope": false,
+      "owner_task": "p04/p05/p15 (bar drink resolution)",
+      "migration_status": "leave_out_of_p16_scope",
+      "recovered_equivalent": null,
+      "rationale": "Resolves player/Fam glass ABV and drink delta from the bar rules catalog. Recovered p08 primitives (fam_blessed_alcohol, fam_current_alcohol_max) are partial inputs, but the full chain (display/transform/rule hooks, Blueprint gadgets/effects, Last Call/Overkill interaction) is p04/p05 scope and no complete p16 runtime exists to swap in safely.",
+      "evidence_refs": [
+        "src/gameplay/bar_rules.h:612 (bar::resolve_glass_intoxication declaration)",
+        "reports/helpers/p16-agent-37.md:108-110 (partial recovered pieces; Blueprint gaps)",
+        "src/gameplay/fam_skill_runtime.h:184,244 (blessed alcohol/current max are only partial primitives)"
+      ]
+    },
+    {
+      "line": 1574,
+      "column": 50,
+      "qualified": "bar::apply_intoxication_delta",
+      "namespace": "bar",
+      "symbol": "apply_intoxication_delta",
+      "reference_kind": "call_expression",
+      "snippet": "const bar::DrinkApplication player_app = bar::apply_intoxication_delta(",
+      "scope": "p04_p05_bar",
+      "in_p16_scope": false,
+      "owner_task": "p04/p05/p15 (bar intoxication/bust state rules)",
+      "migration_status": "leave_out_of_p16_scope",
+      "recovered_equivalent": null,
+      "rationale": "Applies player/Fam delta and computes bust/no-bust outcomes through bar rules and engine hooks. This is bar state/rules logic (p04/p05), not search/scoring/Fam runtime; p16 must not guess replacements.",
+      "evidence_refs": [
+        "src/gameplay/bar_rules.h:631 (bar::apply_intoxication_delta declaration)",
+        "reports/helpers/p16-agent-37.md:111-114 (same blocker: Bust/Last Call/Overkill)",
+        "docs/ps4/fleet_roles.md:16 (p04/p05 ownership)"
+      ]
+    },
+    {
+      "line": 1576,
+      "column": 47,
+      "qualified": "bar::apply_intoxication_delta",
+      "namespace": "bar",
+      "symbol": "apply_intoxication_delta",
+      "reference_kind": "call_expression",
+      "snippet": "const bar::DrinkApplication fam_app = bar::apply_intoxication_delta(",
+      "scope": "p04_p05_bar",
+      "in_p16_scope": false,
+      "owner_task": "p04/p05/p15 (bar intoxication/bust state rules)",
+      "migration_status": "leave_out_of_p16_scope",
+      "recovered_equivalent": null,
+      "rationale": "Applies player/Fam delta and computes bust/no-bust outcomes through bar rules and engine hooks. This is bar state/rules logic (p04/p05), not search/scoring/Fam runtime; p16 must not guess replacements.",
+      "evidence_refs": [
+        "src/gameplay/bar_rules.h:631 (bar::apply_intoxication_delta declaration)",
+        "reports/helpers/p16-agent-37.md:111-114 (same blocker: Bust/Last Call/Overkill)",
+        "docs/ps4/fleet_roles.md:16 (p04/p05 ownership)"
+      ]
+    },
+    {
+      "line": 1586,
+      "column": 38,
+      "qualified": "bar::bust_outcome_name",
+      "namespace": "bar",
+      "symbol": "bust_outcome_name",
+      "reference_kind": "call_expression",
+      "snippet": "\" outcome=\" + bar::bust_outcome_name(player_app.outcome) +",
+      "scope": "p04_p05_bar",
+      "in_p16_scope": false,
+      "owner_task": "p04/p05 (bar outcome presentation)",
+      "migration_status": "leave_out_of_p16_scope",
+      "recovered_equivalent": null,
+      "rationale": "Formats the bar::BustOutcome enum for session trace strings; it is a pure presentation helper for bar rules outcomes, not a p16 search/scoring/Fam formula.",
+      "evidence_refs": [
+        "src/gameplay/bar_rules.h:391 (bar::bust_outcome_name declaration)",
+        "docs/ps4/fleet_roles.md:16 (p04/p05 ownership)"
+      ]
+    },
+    {
+      "line": 1592,
+      "column": 38,
+      "qualified": "bar::bust_outcome_name",
+      "namespace": "bar",
+      "symbol": "bust_outcome_name",
+      "reference_kind": "call_expression",
+      "snippet": "\" outcome=\" + bar::bust_outcome_name(fam_app.outcome) +",
+      "scope": "p04_p05_bar",
+      "in_p16_scope": false,
+      "owner_task": "p04/p05 (bar outcome presentation)",
+      "migration_status": "leave_out_of_p16_scope",
+      "recovered_equivalent": null,
+      "rationale": "Formats the bar::BustOutcome enum for session trace strings; it is a pure presentation helper for bar rules outcomes, not a p16 search/scoring/Fam formula.",
+      "evidence_refs": [
+        "src/gameplay/bar_rules.h:391 (bar::bust_outcome_name declaration)",
+        "docs/ps4/fleet_roles.md:16 (p04/p05 ownership)"
+      ]
+    },
+    {
+      "line": 1758,
+      "column": 13,
+      "qualified": "scoring::evaluate_victory_coin_reward",
+      "namespace": "scoring",
+      "symbol": "evaluate_victory_coin_reward",
+      "reference_kind": "call_expression",
+      "snippet": "scoring::evaluate_victory_coin_reward(input, ctx.scoring_hooks);",
+      "scope": "p16_scope",
+      "in_p16_scope": true,
+      "owner_task": "p16/p07 scoring (agent-7 scoring.{h,cpp} rebind)",
+      "migration_status": "recovered_equivalent_available_delegate_rebind",
+      "recovered_equivalent": [
+        "dg::gameplay::scoring::recovered::calc_victory_coin_reward (src/gameplay/scoring_recovered.h:279)",
+        "p07 H10/U08/U11 recovered pieces in analysis/gameplay/scoring_recovered.json"
+      ],
+      "rationale": "BustBartender victory-coin path calls the legacy scoring facade with ScoringHooks; recovered calc_victory_coin_reward and recovered coin arithmetic exist. Session still needs the hook/result trace contract, so migrate inside scoring.{h,cpp} (agent-7 rebind), not by a direct session rewrite that would conflict with the active rebind.",
+      "evidence_refs": [
+        "src/gameplay/scoring.h:805 (scoring::evaluate_victory_coin_reward declaration)",
+        "src/gameplay/scoring.cpp:1569 (legacy implementation at audit head)",
+        "src/gameplay/scoring_recovered.h:264-282 (recovered coin helpers/reward)"
+      ]
+    },
+    {
+      "line": 1826,
+      "column": 13,
+      "qualified": "scoring::result_screen_layout",
+      "namespace": "scoring",
+      "symbol": "result_screen_layout",
+      "reference_kind": "call_expression",
+      "snippet": "scoring::result_screen_layout(ctx.challenge_choice_only);",
+      "scope": "p16_scope",
+      "in_p16_scope": true,
+      "owner_task": "p16/p07 result flow (agent-7/owner scoring adapter)",
+      "migration_status": "composite_result_adapter_delegate_rebind",
+      "recovered_equivalent": [
+        "dg::gameplay::scoring::recovered::result_flow_json (src/gameplay/scoring_recovered.h:66)",
+        "scoring_recovered result-flow metadata + src/scoring_ui recovered composition"
+      ],
+      "rationale": "Returns result-screen/G10 retry layout constants consumed by GameOver and its retry handler. Recovered p07 result-flow metadata is present, but no single recovered C++ function replaces the legacy struct accessor yet; this belongs to the p07 result/scoring adapter rebind, not a p16 session edit.",
+      "evidence_refs": [
+        "src/gameplay/scoring.h:696 (scoring::result_screen_layout declaration)",
+        "src/gameplay/scoring.cpp:1406 (legacy implementation at audit head)",
+        "src/gameplay/scoring_recovered.h:66 (recovered result_flow_json)"
+      ]
+    },
+    {
+      "line": 1840,
+      "column": 13,
+      "qualified": "scoring::simulate_growth_transition",
+      "namespace": "scoring",
+      "symbol": "simulate_growth_transition",
+      "reference_kind": "call_expression",
+      "snippet": "scoring::simulate_growth_transition(catalog, input, ctx.scoring_hooks);",
+      "scope": "p16_scope",
+      "in_p16_scope": true,
+      "owner_task": "p16/p07 result flow (agent-7/owner scoring adapter)",
+      "migration_status": "composite_result_adapter_delegate_rebind",
+      "recovered_equivalent": [
+        "dg::gameplay::scoring::recovered::apply_battle_xp / apply_game_over_growth / setup_challenge_game_over / resolve_retry_button_text (src/gameplay/scoring_recovered.h:340-370)",
+        "analysis/gameplay/scoring_recovered.json (H1/H9/H10/H16 etc.)"
+      ],
+      "rationale": "GameOver calls the legacy growth-transition composition (XP grant, level-up dialog, overkill/result flow). Recovered primitives exist and are being wired by the p07 scoring/result adapter; the composite session-facing call stays on scoring:: during the active rebind.",
+      "evidence_refs": [
+        "src/gameplay/scoring.h:1017 (scoring::simulate_growth_transition declaration)",
+        "src/gameplay/scoring.cpp:2069 (legacy composite implementation at audit head)",
+        "src/gameplay/scoring_recovered.h:340-370 (recovered result/growth primitives)"
+      ]
+    },
+    {
+      "line": 1882,
+      "column": 13,
+      "qualified": "scoring::result_screen_layout",
+      "namespace": "scoring",
+      "symbol": "result_screen_layout",
+      "reference_kind": "call_expression",
+      "snippet": "scoring::result_screen_layout(ctx.challenge_choice_only);",
+      "scope": "p16_scope",
+      "in_p16_scope": true,
+      "owner_task": "p16/p07 result flow (agent-7/owner scoring adapter)",
+      "migration_status": "composite_result_adapter_delegate_rebind",
+      "recovered_equivalent": [
+        "dg::gameplay::scoring::recovered::result_flow_json (src/gameplay/scoring_recovered.h:66)",
+        "scoring_recovered result-flow metadata + src/scoring_ui recovered composition"
+      ],
+      "rationale": "Returns result-screen/G10 retry layout constants consumed by GameOver and its retry handler. Recovered p07 result-flow metadata is present, but no single recovered C++ function replaces the legacy struct accessor yet; this belongs to the p07 result/scoring adapter rebind, not a p16 session edit.",
+      "evidence_refs": [
+        "src/gameplay/scoring.h:696 (scoring::result_screen_layout declaration)",
+        "src/gameplay/scoring.cpp:1406 (legacy implementation at audit head)",
+        "src/gameplay/scoring_recovered.h:66 (recovered result_flow_json)"
+      ]
+    },
+    {
+      "line": 1966,
+      "column": 9,
+      "qualified": "scoring::resolve_ending_presentation",
+      "namespace": "scoring",
+      "symbol": "resolve_ending_presentation",
+      "reference_kind": "call_expression",
+      "snippet": "scoring::resolve_ending_presentation(ctx.scoring_catalog(), ending_id);",
+      "scope": "p16_scope",
+      "in_p16_scope": true,
+      "owner_task": "p16/p07 result flow (agent-7/owner scoring adapter)",
+      "migration_status": "composite_result_adapter_delegate_rebind",
+      "recovered_equivalent": [
+        "dg::gameplay::scoring::recovered::result_flow_json (src/gameplay/scoring_recovered.h:66)",
+        "recovered scoring ending data consulted through ScoringCatalog after rebind"
+      ],
+      "rationale": "Ending family resolves growth-follow-up presentation from the scoring catalog. The call is a p16/p07 result-flow facade; the rebind should source catalog/ending fields from recovered data while preserving ending presentation contract and hooks.",
+      "evidence_refs": [
+        "src/gameplay/scoring.h:725 (scoring::resolve_ending_presentation declaration)",
+        "src/gameplay/scoring.cpp:1432 (legacy implementation at audit head)",
+        "src/gameplay/scoring_recovered.h:66 (recovered result_flow_json)"
+      ]
+    },
+    {
+      "line": 2124,
+      "column": 21,
+      "qualified": "bar::DeterministicRng",
+      "namespace": "bar",
+      "symbol": "DeterministicRng",
+      "reference_kind": "call_expression",
+      "snippet": "context_->rng = bar::DeterministicRng(dependencies.rng_seed);",
+      "scope": "host_bridge",
+      "in_p16_scope": false,
+      "owner_task": "host bridge (documented; native RNG not replayed)",
+      "migration_status": "host_policy_leave",
+      "recovered_equivalent": null,
+      "rationale": "Constructs the documented SplitMix64 host RNG (bar::DeterministicRng), not native CRT rand(); the session's FAM bridge explicitly documents this RNG as a host policy because native seedless rand() cannot be replayed. Not a clean-room p16 formula; leave unless a future RNG parity slice recovers the exact native stream.",
+      "evidence_refs": [
+        "src/gameplay/bar_rules.h:351 (class DeterministicRng declaration)",
+        "src/gameplay/main_game_session.cpp:741-756 (FAM selector host RNG bridge note)",
+        "reports/helpers/p16-agent-12.md (RNG host bridge rationale; SplitMix64 not native)"
+      ]
+    },
+    {
+      "line": 2172,
+      "column": 13,
+      "qualified": "scoring::initial_unlocked_drinks",
+      "namespace": "scoring",
+      "symbol": "initial_unlocked_drinks",
+      "reference_kind": "call_expression",
+      "snippet": "scoring::initial_unlocked_drinks(context_->scoring_catalog());",
+      "scope": "p16_scope",
+      "in_p16_scope": true,
+      "owner_task": "p16/p07 progression/catalog (agent-7 scoring.{h,cpp} rebind)",
+      "migration_status": "recovered_data_already_generated_delegate_rebind",
+      "recovered_equivalent": [
+        "scoring_data.inc:729 initial_unlocked_drinks = {10, 20} (generated from cooked DA_MainGameRule InitialUnlockedDrinks)",
+        "tools/gameplay/gen_scoring_data.py:424-427"
+      ],
+      "rationale": "MainGameSession constructor seeds unlocked drinks from the scoring catalog. The current generated catalog already carries the confirmed cooked {10,20} values; the accessor belongs to the scoring facade and needs no p16 session edit during the agent-7 rebind.",
+      "evidence_refs": [
+        "src/gameplay/scoring.h:906 (scoring::initial_unlocked_drinks declaration)",
+        "src/gameplay/scoring.cpp:1835 (legacy accessor at audit head)",
+        "src/gameplay/scoring_data.inc:729 (cooked DA_MainGameRule values {10,20})"
+      ]
+    }
+  ],
+  "noncall_namespace_references": [
+    {
+      "line": 369,
+      "column": 60,
+      "qualified": "scoring::Difficulty",
+      "namespace": "scoring",
+      "symbol": "Difficulty",
+      "reference_kind": "type_or_enum_or_data_reference",
+      "snippet": "void MemoryProgressService::start_new_game_with_difficulty(scoring::Difficulty difficulty) {"
+    },
+    {
+      "line": 379,
+      "column": 28,
+      "qualified": "scoring::Difficulty",
+      "namespace": "scoring",
+      "symbol": "Difficulty",
+      "reference_kind": "qualified_member_reference",
+      "snippet": "snapshot_.difficulty = scoring::Difficulty::Normal;"
+    },
+    {
+      "line": 386,
+      "column": 40,
+      "qualified": "scoring::ChoiceDialogModel",
+      "namespace": "scoring",
+      "symbol": "ChoiceDialogModel",
+      "reference_kind": "type_or_enum_or_data_reference",
+      "snippet": "std::string choice_dialog_detail(const scoring::ChoiceDialogModel& dialog) {"
+    },
+    {
+      "line": 428,
+      "column": 58,
+      "qualified": "scoring::ChoiceDialogModel",
+      "namespace": "scoring",
+      "symbol": "ChoiceDialogModel",
+      "reference_kind": "type_or_enum_or_data_reference",
+      "snippet": "void MemoryPresentationService::show_choice_dialog(const scoring::ChoiceDialogModel& dialog) {"
+    },
+    {
+      "line": 543,
+      "column": 7,
+      "qualified": "bar::RulesCatalog",
+      "namespace": "bar",
+      "symbol": "RulesCatalog",
+      "reference_kind": "type_or_enum_or_data_reference",
+      "snippet": "const bar::RulesCatalog& SessionContext::rules_catalog() const {"
+    },
+    {
+      "line": 547,
+      "column": 7,
+      "qualified": "scoring::ScoringCatalog",
+      "namespace": "scoring",
+      "symbol": "ScoringCatalog",
+      "reference_kind": "type_or_enum_or_data_reference",
+      "snippet": "const scoring::ScoringCatalog& SessionContext::scoring_catalog() const {"
+    },
+    {
+      "line": 729,
+      "column": 1,
+      "qualified": "bar::RuleContext",
+      "namespace": "bar",
+      "symbol": "RuleContext",
+      "reference_kind": "type_or_enum_or_data_reference",
+      "snippet": "bar::RuleContext make_rule_context(const SessionContext& ctx) {"
+    },
+    {
+      "line": 730,
+      "column": 5,
+      "qualified": "bar::RuleContext",
+      "namespace": "bar",
+      "symbol": "RuleContext",
+      "reference_kind": "type_or_enum_or_data_reference",
+      "snippet": "bar::RuleContext rc;"
+    },
+    {
+      "line": 731,
+      "column": 66,
+      "qualified": "scoring::Difficulty",
+      "namespace": "scoring",
+      "symbol": "Difficulty",
+      "reference_kind": "qualified_member_reference",
+      "snippet": "rc.hard_mode = ctx.progress && ctx.progress->difficulty() == scoring::Difficulty::Hard;"
+    },
+    {
+      "line": 750,
+      "column": 55,
+      "qualified": "scoring::Difficulty",
+      "namespace": "scoring",
+      "symbol": "Difficulty",
+      "reference_kind": "qualified_member_reference",
+      "snippet": "ctx.progress && ctx.progress->difficulty() == scoring::Difficulty::Hard;"
+    },
+    {
+      "line": 760,
+      "column": 11,
+      "qualified": "bar::RulesCatalog",
+      "namespace": "bar",
+      "symbol": "RulesCatalog",
+      "reference_kind": "type_or_enum_or_data_reference",
+      "snippet": "const bar::RulesCatalog& catalog = ctx.rules_catalog();"
+    },
+    {
+      "line": 761,
+      "column": 5,
+      "qualified": "bar::DeckBuildResult",
+      "namespace": "bar",
+      "symbol": "DeckBuildResult",
+      "reference_kind": "type_or_enum_or_data_reference",
+      "snippet": "bar::DeckBuildResult res = bar::build_turn_glasses(catalog, make_rule_context(ctx),"
+    },
+    {
+      "line": 782,
+      "column": 22,
+      "qualified": "bar::BustOutcome",
+      "namespace": "bar",
+      "symbol": "BustOutcome",
+      "reference_kind": "type_or_enum_or_data_reference",
+      "snippet": "bool is_bust_outcome(bar::BustOutcome outcome) {"
+    },
+    {
+      "line": 783,
+      "column": 23,
+      "qualified": "bar::BustOutcome",
+      "namespace": "bar",
+      "symbol": "BustOutcome",
+      "reference_kind": "qualified_member_reference",
+      "snippet": "return outcome == bar::BustOutcome::Busted || outcome == bar::BustOutcome::OverkillBusted;"
+    },
+    {
+      "line": 783,
+      "column": 62,
+      "qualified": "bar::BustOutcome",
+      "namespace": "bar",
+      "symbol": "BustOutcome",
+      "reference_kind": "qualified_member_reference",
+      "snippet": "return outcome == bar::BustOutcome::Busted || outcome == bar::BustOutcome::OverkillBusted;"
+    },
+    {
+      "line": 1538,
+      "column": 15,
+      "qualified": "bar::RulesCatalog",
+      "namespace": "bar",
+      "symbol": "RulesCatalog",
+      "reference_kind": "type_or_enum_or_data_reference",
+      "snippet": "const bar::RulesCatalog& catalog = ctx.rules_catalog();"
+    },
+    {
+      "line": 1539,
+      "column": 15,
+      "qualified": "bar::RuleHooks",
+      "namespace": "bar",
+      "symbol": "RuleHooks",
+      "reference_kind": "type_or_enum_or_data_reference",
+      "snippet": "const bar::RuleHooks& hooks = ctx.rule_hooks;"
+    },
+    {
+      "line": 1542,
+      "column": 15,
+      "qualified": "bar::RuleContext",
+      "namespace": "bar",
+      "symbol": "RuleContext",
+      "reference_kind": "type_or_enum_or_data_reference",
+      "snippet": "const bar::RuleContext rc = make_rule_context(ctx);"
+    },
+    {
+      "line": 1543,
+      "column": 9,
+      "qualified": "bar::GlassResolutionInput",
+      "namespace": "bar",
+      "symbol": "GlassResolutionInput",
+      "reference_kind": "type_or_enum_or_data_reference",
+      "snippet": "bar::GlassResolutionInput pin;"
+    },
+    {
+      "line": 1545,
+      "column": 21,
+      "qualified": "bar::Actor",
+      "namespace": "bar",
+      "symbol": "Actor",
+      "reference_kind": "qualified_member_reference",
+      "snippet": "pin.actor = bar::Actor::Player;"
+    },
+    {
+      "line": 1547,
+      "column": 9,
+      "qualified": "bar::GlassResolutionInput",
+      "namespace": "bar",
+      "symbol": "GlassResolutionInput",
+      "reference_kind": "type_or_enum_or_data_reference",
+      "snippet": "bar::GlassResolutionInput fin;"
+    },
+    {
+      "line": 1549,
+      "column": 21,
+      "qualified": "bar::Actor",
+      "namespace": "bar",
+      "symbol": "Actor",
+      "reference_kind": "qualified_member_reference",
+      "snippet": "fin.actor = bar::Actor::Fam;"
+    },
+    {
+      "line": 1551,
+      "column": 15,
+      "qualified": "bar::GlassResolution",
+      "namespace": "bar",
+      "symbol": "GlassResolution",
+      "reference_kind": "type_or_enum_or_data_reference",
+      "snippet": "const bar::GlassResolution player_res ="
+    },
+    {
+      "line": 1553,
+      "column": 15,
+      "qualified": "bar::GlassResolution",
+      "namespace": "bar",
+      "symbol": "GlassResolution",
+      "reference_kind": "type_or_enum_or_data_reference",
+      "snippet": "const bar::GlassResolution fam_res ="
+    },
+    {
+      "line": 1569,
+      "column": 9,
+      "qualified": "bar::IntoxicationState",
+      "namespace": "bar",
+      "symbol": "IntoxicationState",
+      "reference_kind": "type_or_enum_or_data_reference",
+      "snippet": "bar::IntoxicationState state;"
+    },
+    {
+      "line": 1574,
+      "column": 15,
+      "qualified": "bar::DrinkApplication",
+      "namespace": "bar",
+      "symbol": "DrinkApplication",
+      "reference_kind": "type_or_enum_or_data_reference",
+      "snippet": "const bar::DrinkApplication player_app = bar::apply_intoxication_delta("
+    },
+    {
+      "line": 1575,
+      "column": 29,
+      "qualified": "bar::Actor",
+      "namespace": "bar",
+      "symbol": "Actor",
+      "reference_kind": "qualified_member_reference",
+      "snippet": "catalog, state, bar::Actor::Player, player_res.delta, ctx.active_fam_rule_id, hooks);"
+    },
+    {
+      "line": 1576,
+      "column": 15,
+      "qualified": "bar::DrinkApplication",
+      "namespace": "bar",
+      "symbol": "DrinkApplication",
+      "reference_kind": "type_or_enum_or_data_reference",
+      "snippet": "const bar::DrinkApplication fam_app = bar::apply_intoxication_delta("
+    },
+    {
+      "line": 1577,
+      "column": 40,
+      "qualified": "bar::Actor",
+      "namespace": "bar",
+      "symbol": "Actor",
+      "reference_kind": "qualified_member_reference",
+      "snippet": "catalog, player_app.state, bar::Actor::Fam, fam_res.delta, ctx.active_fam_rule_id,"
+    },
+    {
+      "line": 1603,
+      "column": 17,
+      "qualified": "bar::FamGaugeOutput",
+      "namespace": "bar",
+      "symbol": "FamGaugeOutput",
+      "reference_kind": "type_or_enum_or_data_reference",
+      "snippet": "bar::FamGaugeOutput reference_output;"
+    },
+    {
+      "line": 1606,
+      "column": 23,
+      "qualified": "bar::FamGaugeOutput",
+      "namespace": "bar",
+      "symbol": "FamGaugeOutput",
+      "reference_kind": "type_or_enum_or_data_reference",
+      "snippet": "const bar::FamGaugeOutput applied ="
+    },
+    {
+      "line": 1746,
+      "column": 9,
+      "qualified": "scoring::VictoryCoinInput",
+      "namespace": "scoring",
+      "symbol": "VictoryCoinInput",
+      "reference_kind": "type_or_enum_or_data_reference",
+      "snippet": "scoring::VictoryCoinInput input;"
+    },
+    {
+      "line": 1757,
+      "column": 15,
+      "qualified": "scoring::VictoryCoinReward",
+      "namespace": "scoring",
+      "symbol": "VictoryCoinReward",
+      "reference_kind": "type_or_enum_or_data_reference",
+      "snippet": "const scoring::VictoryCoinReward reward ="
+    },
+    {
+      "line": 1824,
+      "column": 15,
+      "qualified": "scoring::ScoringCatalog",
+      "namespace": "scoring",
+      "symbol": "ScoringCatalog",
+      "reference_kind": "type_or_enum_or_data_reference",
+      "snippet": "const scoring::ScoringCatalog& catalog = ctx.scoring_catalog();"
+    },
+    {
+      "line": 1825,
+      "column": 15,
+      "qualified": "scoring::ResultScreenLayout",
+      "namespace": "scoring",
+      "symbol": "ResultScreenLayout",
+      "reference_kind": "type_or_enum_or_data_reference",
+      "snippet": "const scoring::ResultScreenLayout layout ="
+    },
+    {
+      "line": 1827,
+      "column": 9,
+      "qualified": "scoring::GrowthTransitionInput",
+      "namespace": "scoring",
+      "symbol": "GrowthTransitionInput",
+      "reference_kind": "type_or_enum_or_data_reference",
+      "snippet": "scoring::GrowthTransitionInput input;"
+    },
+    {
+      "line": 1839,
+      "column": 15,
+      "qualified": "scoring::GrowthTransitionResult",
+      "namespace": "scoring",
+      "symbol": "GrowthTransitionResult",
+      "reference_kind": "type_or_enum_or_data_reference",
+      "snippet": "const scoring::GrowthTransitionResult growth ="
+    },
+    {
+      "line": 1881,
+      "column": 15,
+      "qualified": "scoring::ResultScreenLayout",
+      "namespace": "scoring",
+      "symbol": "ResultScreenLayout",
+      "reference_kind": "type_or_enum_or_data_reference",
+      "snippet": "const scoring::ResultScreenLayout layout ="
+    },
+    {
+      "line": 1965,
+      "column": 11,
+      "qualified": "scoring::EndingPresentation",
+      "namespace": "scoring",
+      "symbol": "EndingPresentation",
+      "reference_kind": "type_or_enum_or_data_reference",
+      "snippet": "const scoring::EndingPresentation presentation ="
+    },
+    {
+      "line": 2100,
+      "column": 64,
+      "qualified": "scoring::Difficulty",
+      "namespace": "scoring",
+      "symbol": "Difficulty",
+      "reference_kind": "type_or_enum_or_data_reference",
+      "snippet": "std::string begin_new_game_from_title(SessionContext& context, scoring::Difficulty difficulty) {"
+    },
+    {
+      "line": 2105,
+      "column": 39,
+      "qualified": "scoring::Difficulty",
+      "namespace": "scoring",
+      "symbol": "Difficulty",
+      "reference_kind": "qualified_member_reference",
+      "snippet": "(difficulty == scoring::Difficulty::Hard ? \"Hard\" : \"Normal\") +"
+    },
+    {
+      "line": 2317,
+      "column": 53,
+      "qualified": "bar::DrinkStrength",
+      "namespace": "bar",
+      "symbol": "DrinkStrength",
+      "reference_kind": "qualified_member_reference",
+      "snippet": "return (drink_id == 10 || drink_id == 30) ? bar::DrinkStrength::Weak"
+    },
+    {
+      "line": 2318,
+      "column": 53,
+      "qualified": "bar::DrinkStrength",
+      "namespace": "bar",
+      "symbol": "DrinkStrength",
+      "reference_kind": "qualified_member_reference",
+      "snippet": ": bar::DrinkStrength::Strong;"
+    },
+    {
+      "line": 2322,
+      "column": 55,
+      "qualified": "scoring::VictoryCoinInput",
+      "namespace": "scoring",
+      "symbol": "VictoryCoinInput",
+      "reference_kind": "type_or_enum_or_data_reference",
+      "snippet": "deps.scoring_hooks.victory_coin_reward = [](const scoring::VictoryCoinInput&)"
+    }
+  ],
+  "bridged_fam_legacy_symbols": [
+    {
+      "qualified": "bar::select_fam_rule",
+      "executable_call_sites": [],
+      "comment_only_mention_lines": [
+        1266
+      ]
+    },
+    {
+      "qualified": "bar::apply_fam_rule_activation",
+      "executable_call_sites": [],
+      "comment_only_mention_lines": []
+    },
+    {
+      "qualified": "bar::describe_fam_rule",
+      "executable_call_sites": [],
+      "comment_only_mention_lines": [
+        1753
+      ]
+    },
+    {
+      "qualified": "bar::adjust_coin_amount",
+      "executable_call_sites": [],
+      "comment_only_mention_lines": [
+        788
+      ]
+    },
+    {
+      "qualified": "bar::advance_fam_rule_gauge",
+      "executable_call_sites": [],
+      "comment_only_mention_lines": [
+        1597
+      ]
+    },
+    {
+      "qualified": "bar::evaluate_femme_blessing",
+      "executable_call_sites": [],
+      "comment_only_mention_lines": [
+        1557
+      ]
+    }
+  ],
+  "recovered_fam_bridges": [
+    {
+      "bridge": "p16_agent12::select_fam_session_skill",
+      "replaces": "bar::select_fam_rule",
+      "runtime": [
+        "dg::gameplay::fam::select_fam_skill (0x144df6270)",
+        "src/gameplay/p16_agent12_fam_session.cpp:153"
+      ],
+      "evidence": "reports/helpers/p16-agent-12.md; reports/helpers/p16-agent-12.md"
+    },
+    {
+      "bridge": "p16_agent12::apply_fam_session_rule_activation",
+      "replaces": "bar::apply_fam_rule_activation",
+      "runtime": [
+        "dg::gameplay::fam::find_recovered_fam_skill_item + activation adapter",
+        "src/gameplay/p16_agent12_fam_session.cpp:171-195"
+      ],
+      "evidence": "reports/helpers/p16-agent-12.md"
+    },
+    {
+      "bridge": "p16_agent12::fam_session_rule_coin_multiplier",
+      "replaces": "bar::describe_fam_rule(...).coin_multiplier",
+      "runtime": "dg::gameplay::fam::find_recovered_fam_skill_item effect magnitude",
+      "evidence": "reports/helpers/p16-agent-12.md"
+    },
+    {
+      "bridge": "p16_agent37::advance_fam_session_gauge",
+      "replaces": "bar::advance_fam_rule_gauge",
+      "runtime": "dg::gameplay::fam::FamRuleGauge (0x144deb110/0x144df71f0)",
+      "evidence": "src/gameplay/p16_agent37_fam_session.cpp:29-82; reports/helpers/p16-agent-37.md:26-40"
+    },
+    {
+      "bridge": "p16_agent37::fam_session_spend_cost",
+      "replaces": "bar::adjust_coin_amount (reroll spend path)",
+      "runtime": "dg::gameplay::fam::fam_cost_scaler (0x144decd20)",
+      "evidence": "src/gameplay/p16_agent37_fam_session.cpp:80-86; reports/helpers/p16-agent-37.md:42-60"
+    },
+    {
+      "bridge": "p16_agent37::evaluate_fam_session_femme_blessing",
+      "replaces": "bar::evaluate_femme_blessing",
+      "runtime": "0x144dd55f0 comparator + fam_femme_max_down (0x144deb260)",
+      "evidence": "src/gameplay/p16_agent37_fam_session.cpp:88-132; reports/helpers/p16-agent-37.md:62-91"
+    }
+  ],
+  "zero_caller_fam_followups": [
+    "fam_bless_drink_by_id",
+    "fam_blessed_alcohol",
+    "fam_compare_op",
+    "fam_current_alcohol_max",
+    "fam_cutin_script_branch",
+    "fam_drink_blessing_count",
+    "fam_reroll_cost",
+    "fam_rule_change_cost",
+    "fam_rng_state_next",
+    "fam_skill_item_eligible_inner",
+    "fam_weight_scaling",
+    "fam_weighted_pick"
+  ],
+  "p16_scope_callers": [
+    {
+      "line": 351,
+      "qualified": "scoring::player_level_for_total_xp",
+      "owner_task": "p16/p07 scoring (agent-7 scoring.{h,cpp} rebind)",
+      "migration_status": "recovered_equivalent_available_delegate_rebind",
+      "recovered_equivalent": [
+        "dg::gameplay::scoring::recovered::get_cumulative_xp_table (src/gameplay/scoring_recovered.h:224)",
+        "dg::gameplay::scoring::recovered::calc_level_for_xp (src/gameplay/scoring_recovered.h:229)",
+        "p07 H1/U01 resolved in analysis/gameplay/scoring_recovered.json"
+      ],
+      "rationale": "MemoryProgressService uses the legacy XP-level lookup. The exact p07 recovered function calc_level_for_xp (with get_cumulative_xp_table) exists and owns edge/tie behavior; keep the facade call and let the scoring rebind replace its body instead of forking a second path in main_game_session.cpp."
+    },
+    {
+      "line": 549,
+      "qualified": "scoring::default_catalog",
+      "owner_task": "p16/p07 scoring (agent-7 scoring.{h,cpp} rebind)",
+      "migration_status": "delegated_to_scoring_rebind",
+      "recovered_equivalent": [
+        "src/gameplay/scoring_recovered.h (recovered p07 tables: Rule, PlayerLevelRow, SkillItem, GameLevelAsset, default_levels/default_level_rows)",
+        "analysis/gameplay/scoring_recovered.json"
+      ],
+      "rationale": "Returns the p07 ScoringCatalog used by session scoring/result paths. The session should keep calling the scoring facade while agent-7 rebinds scoring.{h,cpp} to recovered p07 data/runtime; editing this call directly would overlap that active rebind and duplicate scope."
+    },
+    {
+      "line": 1758,
+      "qualified": "scoring::evaluate_victory_coin_reward",
+      "owner_task": "p16/p07 scoring (agent-7 scoring.{h,cpp} rebind)",
+      "migration_status": "recovered_equivalent_available_delegate_rebind",
+      "recovered_equivalent": [
+        "dg::gameplay::scoring::recovered::calc_victory_coin_reward (src/gameplay/scoring_recovered.h:279)",
+        "p07 H10/U08/U11 recovered pieces in analysis/gameplay/scoring_recovered.json"
+      ],
+      "rationale": "BustBartender victory-coin path calls the legacy scoring facade with ScoringHooks; recovered calc_victory_coin_reward and recovered coin arithmetic exist. Session still needs the hook/result trace contract, so migrate inside scoring.{h,cpp} (agent-7 rebind), not by a direct session rewrite that would conflict with the active rebind."
+    },
+    {
+      "line": 1826,
+      "qualified": "scoring::result_screen_layout",
+      "owner_task": "p16/p07 result flow (agent-7/owner scoring adapter)",
+      "migration_status": "composite_result_adapter_delegate_rebind",
+      "recovered_equivalent": [
+        "dg::gameplay::scoring::recovered::result_flow_json (src/gameplay/scoring_recovered.h:66)",
+        "scoring_recovered result-flow metadata + src/scoring_ui recovered composition"
+      ],
+      "rationale": "Returns result-screen/G10 retry layout constants consumed by GameOver and its retry handler. Recovered p07 result-flow metadata is present, but no single recovered C++ function replaces the legacy struct accessor yet; this belongs to the p07 result/scoring adapter rebind, not a p16 session edit."
+    },
+    {
+      "line": 1840,
+      "qualified": "scoring::simulate_growth_transition",
+      "owner_task": "p16/p07 result flow (agent-7/owner scoring adapter)",
+      "migration_status": "composite_result_adapter_delegate_rebind",
+      "recovered_equivalent": [
+        "dg::gameplay::scoring::recovered::apply_battle_xp / apply_game_over_growth / setup_challenge_game_over / resolve_retry_button_text (src/gameplay/scoring_recovered.h:340-370)",
+        "analysis/gameplay/scoring_recovered.json (H1/H9/H10/H16 etc.)"
+      ],
+      "rationale": "GameOver calls the legacy growth-transition composition (XP grant, level-up dialog, overkill/result flow). Recovered primitives exist and are being wired by the p07 scoring/result adapter; the composite session-facing call stays on scoring:: during the active rebind."
+    },
+    {
+      "line": 1882,
+      "qualified": "scoring::result_screen_layout",
+      "owner_task": "p16/p07 result flow (agent-7/owner scoring adapter)",
+      "migration_status": "composite_result_adapter_delegate_rebind",
+      "recovered_equivalent": [
+        "dg::gameplay::scoring::recovered::result_flow_json (src/gameplay/scoring_recovered.h:66)",
+        "scoring_recovered result-flow metadata + src/scoring_ui recovered composition"
+      ],
+      "rationale": "Returns result-screen/G10 retry layout constants consumed by GameOver and its retry handler. Recovered p07 result-flow metadata is present, but no single recovered C++ function replaces the legacy struct accessor yet; this belongs to the p07 result/scoring adapter rebind, not a p16 session edit."
+    },
+    {
+      "line": 1966,
+      "qualified": "scoring::resolve_ending_presentation",
+      "owner_task": "p16/p07 result flow (agent-7/owner scoring adapter)",
+      "migration_status": "composite_result_adapter_delegate_rebind",
+      "recovered_equivalent": [
+        "dg::gameplay::scoring::recovered::result_flow_json (src/gameplay/scoring_recovered.h:66)",
+        "recovered scoring ending data consulted through ScoringCatalog after rebind"
+      ],
+      "rationale": "Ending family resolves growth-follow-up presentation from the scoring catalog. The call is a p16/p07 result-flow facade; the rebind should source catalog/ending fields from recovered data while preserving ending presentation contract and hooks."
+    },
+    {
+      "line": 2172,
+      "qualified": "scoring::initial_unlocked_drinks",
+      "owner_task": "p16/p07 progression/catalog (agent-7 scoring.{h,cpp} rebind)",
+      "migration_status": "recovered_data_already_generated_delegate_rebind",
+      "recovered_equivalent": [
+        "scoring_data.inc:729 initial_unlocked_drinks = {10, 20} (generated from cooked DA_MainGameRule InitialUnlockedDrinks)",
+        "tools/gameplay/gen_scoring_data.py:424-427"
+      ],
+      "rationale": "MainGameSession constructor seeds unlocked drinks from the scoring catalog. The current generated catalog already carries the confirmed cooked {10,20} values; the accessor belongs to the scoring facade and needs no p16 session edit during the agent-7 rebind."
+    }
+  ],
+  "p04_p05_callers": [
+    {
+      "line": 544,
+      "qualified": "bar::default_catalog",
+      "owner_task": "p04/p05/p15 (bar rules catalog)",
+      "migration_status": "leave_out_of_p16_scope",
+      "rationale": "Returns the clean-room bar RulesCatalog for drink/Fam rule data; this is the p04 bar-rules data surface, not searched/scored here and not part of the p08 Fam native runtime. No recovered p06/p07/p08 replacement exists for the full bar catalog."
+    },
+    {
+      "line": 761,
+      "qualified": "bar::build_turn_glasses",
+      "owner_task": "p04/p05/p15 (bar drink deck rules)",
+      "migration_status": "leave_out_of_p16_scope",
+      "rationale": "Builds the turn glass/bottle pool from bar rules (patterns, transform rolls and Blueprint GA_FamSkillEffect bodies). p08 only recovers the Fam selector/cut-in runtime, not this bar deck builder; p04/p15 remain the owners."
+    },
+    {
+      "line": 1552,
+      "qualified": "bar::resolve_glass_intoxication",
+      "owner_task": "p04/p05/p15 (bar drink resolution)",
+      "migration_status": "leave_out_of_p16_scope",
+      "rationale": "Resolves player/Fam glass ABV and drink delta from the bar rules catalog. Recovered p08 primitives (fam_blessed_alcohol, fam_current_alcohol_max) are partial inputs, but the full chain (display/transform/rule hooks, Blueprint gadgets/effects, Last Call/Overkill interaction) is p04/p05 scope and no complete p16 runtime exists to swap in safely."
+    },
+    {
+      "line": 1554,
+      "qualified": "bar::resolve_glass_intoxication",
+      "owner_task": "p04/p05/p15 (bar drink resolution)",
+      "migration_status": "leave_out_of_p16_scope",
+      "rationale": "Resolves player/Fam glass ABV and drink delta from the bar rules catalog. Recovered p08 primitives (fam_blessed_alcohol, fam_current_alcohol_max) are partial inputs, but the full chain (display/transform/rule hooks, Blueprint gadgets/effects, Last Call/Overkill interaction) is p04/p05 scope and no complete p16 runtime exists to swap in safely."
+    },
+    {
+      "line": 1574,
+      "qualified": "bar::apply_intoxication_delta",
+      "owner_task": "p04/p05/p15 (bar intoxication/bust state rules)",
+      "migration_status": "leave_out_of_p16_scope",
+      "rationale": "Applies player/Fam delta and computes bust/no-bust outcomes through bar rules and engine hooks. This is bar state/rules logic (p04/p05), not search/scoring/Fam runtime; p16 must not guess replacements."
+    },
+    {
+      "line": 1576,
+      "qualified": "bar::apply_intoxication_delta",
+      "owner_task": "p04/p05/p15 (bar intoxication/bust state rules)",
+      "migration_status": "leave_out_of_p16_scope",
+      "rationale": "Applies player/Fam delta and computes bust/no-bust outcomes through bar rules and engine hooks. This is bar state/rules logic (p04/p05), not search/scoring/Fam runtime; p16 must not guess replacements."
+    },
+    {
+      "line": 1586,
+      "qualified": "bar::bust_outcome_name",
+      "owner_task": "p04/p05 (bar outcome presentation)",
+      "migration_status": "leave_out_of_p16_scope",
+      "rationale": "Formats the bar::BustOutcome enum for session trace strings; it is a pure presentation helper for bar rules outcomes, not a p16 search/scoring/Fam formula."
+    },
+    {
+      "line": 1592,
+      "qualified": "bar::bust_outcome_name",
+      "owner_task": "p04/p05 (bar outcome presentation)",
+      "migration_status": "leave_out_of_p16_scope",
+      "rationale": "Formats the bar::BustOutcome enum for session trace strings; it is a pure presentation helper for bar rules outcomes, not a p16 search/scoring/Fam formula."
+    }
+  ],
+  "recommendations": [
+    {
+      "id": "R1",
+      "target": "p16_scope scoring:: callers (8 call sites / 7 functions)",
+      "action": "Do not fork replacements in main_game_session.cpp while the p16/p07 scoring.{h,cpp} -> scoring_recovered rebind is active (agent-7). Verify the rebind routes each function to the listed recovered equivalent or records an explicit blocker.",
+      "why": "The session uses the scoring facade and hooks/traces; changing session calls before the rebind would duplicate work and risk trace/API drift."
+    },
+    {
+      "id": "R2",
+      "target": "p04/p05 bar:: callers (8 call sites / 5 functions) + host RNG (1)",
+      "action": "Keep out of p16; track under p04/p05/p15. bar::build_turn_glasses, resolve_glass_intoxication and apply_intoxication_delta depend on bar rules/Blueprint effect bodies; no complete recovered p06/p07/p08 replacement exists.",
+      "why": "p16 scope is search/scoring/Fam. The remaining FAM calls were already replaced by recovered p16_agent12/37 bridges; remaining bar calls are bar rules/state and cannot be migrated by equivalence without a real recovered bar runtime."
+    },
+    {
+      "id": "R3",
+      "target": "recovered FAM functions with zero production callers",
+      "action": "Separate follow-up for fam_bless_drink_by_id/fam_blessed_alcohol/fam_drink_blessing_count, fam_current_alcohol_max, fam_reroll_cost/fam_rule_change_cost and fam_compare_op/fam_cutin_script_branch; trace callers/session state before wiring.",
+      "why": "These are unreferenced native primitives, not replacements for the remaining bar::/scoring:: session calls. Full GetRerollCost epoch/cache/free-count state is explicitly documented open in p16-agent-37.md."
+    }
+  ]
+}
