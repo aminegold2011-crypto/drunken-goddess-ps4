@@ -1,0 +1,174 @@
+{
+  "legacy_thresholds": true,
+  "log": {
+    "checks": {
+      "no_aggregate_exception": false,
+      "no_error_decompiling": false
+    },
+    "error_methods": [
+      "@06000171 Hstatus2Manager.CollectRows",
+      "@060010FF DemoShowcase.<>c__DisplayClass69_0.<NewTextButton>b__0"
+    ],
+    "metrics": {
+      "aggregate_exception_count": 1,
+      "bytes": 15598,
+      "cpp2il_metadata_initialized": true,
+      "decompiling_assembly_csharp": 2,
+      "error_decompiling_count": 2,
+      "error_decompiling_occurrences": 4,
+      "export_finished": true,
+      "key_function_addresses_found_lines": 0,
+      "log_path": "C:\\taming\\export\\export.log",
+      "log_sha256": "f26336e7eea96ce9512f5a31ba9bd3d4bf1dadb2f6a70943823a8f9c341617ba",
+      "methods_successfully_decompiled_lines": 0,
+      "old_guard_marker_present": false,
+      "skipping_lines": 0
+    },
+    "pass": false
+  },
+  "pass": false,
+  "scripts": {
+    "c0f9f1e_guard_checks": {
+      "max_dummy_40": false,
+      "min_real_150": false,
+      "min_total_300": true
+    },
+    "c0f9f1e_guard_pass": false,
+    "final_guard_checks": {
+      "canary_absent": false,
+      "decompile_errors_le_10": true,
+      "dummy_zero": false,
+      "empty_zero": false,
+      "key_scripts_ok": false,
+      "min_real_300": false,
+      "min_total_300": true
+    },
+    "final_guard_pass": false,
+    "metrics": {
+      "canary_hits": [
+        "TargetAspect\\s*=\\s*\\(float\\) x1",
+        "\\(Letterbox16x9\\)\\s*TargetAspect x5"
+      ],
+      "constructor_missing_files": 6,
+      "dummy_ratio_pct": 89.12,
+      "dummy_scripts": 295,
+      "empty_scripts": 2,
+      "error_marker_files": 15,
+      "error_marker_occurrences": 72,
+      "il_warn_files": 24,
+      "il_warn_occurrences": 946,
+      "ilspy_member_error_comments": 0,
+      "indirect_call_files": 9,
+      "key_scripts": {
+        "ArinController.cs": "ok",
+        "DemoShowcase.cs": "empty",
+        "DialogueManager.cs": "ok",
+        "Hstatus1Manager.cs": "dummy",
+        "Hstatus2Manager.cs": "empty",
+        "Letterbox16x9.cs": "ok",
+        "PlayerData.cs": "ok",
+        "WRMY/Lobby/ChoiceOverlay.cs": "dummy",
+        "WRMY/Lobby/MeasureDatabasePage.cs": "dummy",
+        "WRMY/Lobby/MeasureDetailPage.cs": "dummy"
+      },
+      "method_missing_files": 16,
+      "project_digest_sha256": "b5ab49caaae063359162aa1233f8e554359c90d9e099c9f8801da1befbd67b04",
+      "real_clean_scripts": 10,
+      "real_scripts": 34,
+      "real_with_il_warnings": 24,
+      "scripts_root": "C:\\taming\\full\\taming\\ExportedProject\\Assets\\Scripts",
+      "throw_null_scripts": 0,
+      "total_scripts": 331,
+      "unmanaged_memory_files": 20
+    },
+    "samples": {
+      "dummy": [
+        "Assembly-CSharp/ActionEntryButton.cs",
+        "Assembly-CSharp/ActionListPanel.cs",
+        "Assembly-CSharp/ActionOrderManager.cs",
+        "Assembly-CSharp/ArinHonorific.cs",
+        "Assembly-CSharp/ArinIdleTalk.cs",
+        "Assembly-CSharp/ArinMood.cs",
+        "Assembly-CSharp/ArinNextPanel.cs",
+        "Assembly-CSharp/ArinRequest.cs",
+        "Assembly-CSharp/ArinSlapManager.cs",
+        "Assembly-CSharp/BodyPoseController.cs",
+        "Assembly-CSharp/BraPeekSlider.cs",
+        "Assembly-CSharp/BubbleLine.cs"
+      ],
+      "empty": [
+        "Assembly-CSharp/DemoShowcase.cs",
+        "Assembly-CSharp/Hstatus2Manager.cs"
+      ],
+      "error_marker": [
+        "Assembly-CSharp/AlphaFade.cs",
+        "Assembly-CSharp/CharacterInteractionMenu.cs",
+        "Assembly-CSharp/ConfirmWindowManager.cs",
+        "Assembly-CSharp/CustomerManager.cs",
+        "Assembly-CSharp/DialogueManager.cs",
+        "Assembly-CSharp/DialogueMarkup.cs",
+        "Assembly-CSharp/DialogueTrigger.cs",
+        "Assembly-CSharp/DoorOpen.cs",
+        "Assembly-CSharp/FadeInOut.cs",
+        "Assembly-CSharp/Letterbox16x9.cs",
+        "Assembly-CSharp/LobbyLanguageManager.cs",
+        "Assembly-CSharp/LobbyUIManager.cs"
+      ],
+      "il_warn": [
+        "Assembly-CSharp/AlphaFade.cs",
+        "Assembly-CSharp/ArinBlinkController.cs",
+        "Assembly-CSharp/ArinBlinkControllerSC.cs",
+        "Assembly-CSharp/ArinController.cs",
+        "Assembly-CSharp/ChapterTitle.cs",
+        "Assembly-CSharp/CharacterInteractionMenu.cs",
+        "Assembly-CSharp/ConfirmWindowManager.cs",
+        "Assembly-CSharp/CustomerManager.cs",
+        "Assembly-CSharp/DataManager.cs",
+        "Assembly-CSharp/DateSkipDebug.cs",
+        "Assembly-CSharp/DialogueManager.cs",
+        "Assembly-CSharp/DialogueMarkup.cs",
+        "Assembly-CSharp/DialogueTrigger.cs",
+        "Assembly-CSharp/DoorOpen.cs",
+        "Assembly-CSharp/FadeInOut.cs",
+        "Assembly-CSharp/GameCalendar.cs",
+        "Assembly-CSharp/Letterbox16x9.cs",
+        "Assembly-CSharp/LobbyLanguageManager.cs",
+        "Assembly-CSharp/LobbyMenuButton.cs",
+        "Assembly-CSharp/LobbyUIManager.cs",
+        "Assembly-CSharp/MapManager.cs",
+        "Assembly-CSharp/PlayerData.cs",
+        "Assembly-CSharp/PlayerManager.cs",
+        "Assembly-CSharp/VoiceReferenceReel.cs"
+      ],
+      "method_missing": [
+        "Assembly-CSharp/ArinBlinkController.cs",
+        "Assembly-CSharp/ArinBlinkControllerSC.cs",
+        "Assembly-CSharp/CharacterInteractionMenu.cs",
+        "Assembly-CSharp/CustomerManager.cs",
+        "Assembly-CSharp/DataManager.cs",
+        "Assembly-CSharp/DialogueManager.cs",
+        "Assembly-CSharp/DialogueMarkup.cs",
+        "Assembly-CSharp/DialogueTrigger.cs",
+        "Assembly-CSharp/FadeInOut.cs",
+        "Assembly-CSharp/Letterbox16x9.cs",
+        "Assembly-CSharp/LobbyLanguageManager.cs",
+        "Assembly-CSharp/LobbyUIManager.cs"
+      ]
+    },
+    "strict_checks": {
+      "no_error_markers": false,
+      "no_ilspy_member_errors": true,
+      "no_invalid_il_warnings": false,
+      "no_method_missing": false,
+      "no_throw_null": true
+    },
+    "strict_pass": false,
+    "workflow_guard_checks": {
+      "max_dummy_40": false,
+      "min_real_150": false,
+      "min_total_300": true
+    },
+    "workflow_guard_pass": false
+  },
+  "strict": false
+}

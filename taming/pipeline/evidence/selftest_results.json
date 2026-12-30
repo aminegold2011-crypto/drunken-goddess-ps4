@@ -1,0 +1,351 @@
+{
+  "failed": [],
+  "pass": true,
+  "results": [
+    {
+      "detail": {
+        "canary_hits": [],
+        "constructor_missing_files": 0,
+        "dummy_ratio_pct": 0.0,
+        "dummy_scripts": 0,
+        "empty_scripts": 0,
+        "error_marker_files": 0,
+        "error_marker_occurrences": 0,
+        "il_warn_files": 0,
+        "il_warn_occurrences": 0,
+        "ilspy_member_error_comments": 0,
+        "indirect_call_files": 0,
+        "key_scripts": {
+          "ArinController.cs": "ok",
+          "DemoShowcase.cs": "ok",
+          "DialogueManager.cs": "ok",
+          "Hstatus1Manager.cs": "ok",
+          "Hstatus2Manager.cs": "ok",
+          "Letterbox16x9.cs": "ok",
+          "PlayerData.cs": "ok",
+          "WRMY/Lobby/ChoiceOverlay.cs": "ok",
+          "WRMY/Lobby/MeasureDatabasePage.cs": "ok",
+          "WRMY/Lobby/MeasureDetailPage.cs": "ok"
+        },
+        "method_missing_files": 0,
+        "project_digest_sha256": "ce60f39fbbb23eb17981716abbbb40966d111e20142d99b3018a5528f0e4dff5",
+        "real_clean_scripts": 331,
+        "real_scripts": 331,
+        "real_with_il_warnings": 0,
+        "scripts_root": "C:\\Users\\RDP\\AppData\\Local\\Temp\\taming_selftest_i2mdbto7\\fixed\\output\\taming\\ExportedProject\\Assets\\Scripts",
+        "throw_null_scripts": 0,
+        "total_scripts": 331,
+        "unmanaged_memory_files": 0
+      },
+      "name": "synthetic_fixed_final_guard_pass",
+      "pass": true
+    },
+    {
+      "detail": {
+        "max_dummy_40": true,
+        "min_real_150": true,
+        "min_total_300": true
+      },
+      "name": "synthetic_fixed_c0f9f1e_guard_pass",
+      "pass": true
+    },
+    {
+      "detail": {
+        "max_dummy_40": true,
+        "min_real_150": true,
+        "min_total_300": true
+      },
+      "name": "dummy10_passes_c0f9f1e",
+      "pass": true
+    },
+    {
+      "detail": {
+        "canary_absent": true,
+        "decompile_errors_le_10": true,
+        "dummy_zero": false,
+        "empty_zero": true,
+        "key_scripts_ok": true,
+        "min_real_300": true,
+        "min_total_300": true
+      },
+      "name": "dummy10_fails_final_guard",
+      "pass": true
+    },
+    {
+      "detail": {
+        "canary_hits": [],
+        "constructor_missing_files": 0,
+        "dummy_ratio_pct": 0.0,
+        "dummy_scripts": 0,
+        "empty_scripts": 0,
+        "error_marker_files": 0,
+        "error_marker_occurrences": 0,
+        "il_warn_files": 0,
+        "il_warn_occurrences": 0,
+        "ilspy_member_error_comments": 0,
+        "indirect_call_files": 0,
+        "key_scripts": {
+          "ArinController.cs": "ok",
+          "DemoShowcase.cs": "ok",
+          "DialogueManager.cs": "ok",
+          "Hstatus1Manager.cs": "ok",
+          "Hstatus2Manager.cs": "ok",
+          "Letterbox16x9.cs": "ok",
+          "PlayerData.cs": "ok",
+          "WRMY/Lobby/ChoiceOverlay.cs": "ok",
+          "WRMY/Lobby/MeasureDatabasePage.cs": "ok",
+          "WRMY/Lobby/MeasureDetailPage.cs": "ok"
+        },
+        "method_missing_files": 0,
+        "project_digest_sha256": "1a685e6220afe9fae39e3970ef68f5b29df1f4d90cefb03a473ceedf8fa726cb",
+        "real_clean_scripts": 299,
+        "real_scripts": 299,
+        "real_with_il_warnings": 0,
+        "scripts_root": "C:\\Users\\RDP\\AppData\\Local\\Temp\\taming_selftest_i2mdbto7\\total299\\output\\taming\\ExportedProject\\Assets\\Scripts",
+        "throw_null_scripts": 0,
+        "total_scripts": 299,
+        "unmanaged_memory_files": 0
+      },
+      "name": "total_299_fails",
+      "pass": true
+    },
+    {
+      "detail": {
+        "canary_hits": [],
+        "constructor_missing_files": 0,
+        "dummy_ratio_pct": 0.0,
+        "dummy_scripts": 0,
+        "empty_scripts": 182,
+        "error_marker_files": 0,
+        "error_marker_occurrences": 0,
+        "il_warn_files": 0,
+        "il_warn_occurrences": 0,
+        "ilspy_member_error_comments": 0,
+        "indirect_call_files": 0,
+        "key_scripts": {
+          "ArinController.cs": "ok",
+          "DemoShowcase.cs": "ok",
+          "DialogueManager.cs": "ok",
+          "Hstatus1Manager.cs": "ok",
+          "Hstatus2Manager.cs": "ok",
+          "Letterbox16x9.cs": "ok",
+          "PlayerData.cs": "ok",
+          "WRMY/Lobby/ChoiceOverlay.cs": "ok",
+          "WRMY/Lobby/MeasureDatabasePage.cs": "ok",
+          "WRMY/Lobby/MeasureDetailPage.cs": "ok"
+        },
+        "method_missing_files": 0,
+        "project_digest_sha256": "40f721f269703f4aeaa08a27fd7ffcc31bb422e635c63b80d33a9308814ef9bb",
+        "real_clean_scripts": 149,
+        "real_scripts": 149,
+        "real_with_il_warnings": 0,
+        "scripts_root": "C:\\Users\\RDP\\AppData\\Local\\Temp\\taming_selftest_i2mdbto7\\real149\\output\\taming\\ExportedProject\\Assets\\Scripts",
+        "throw_null_scripts": 0,
+        "total_scripts": 331,
+        "unmanaged_memory_files": 0
+      },
+      "name": "real_149_fails",
+      "pass": true
+    },
+    {
+      "detail": {
+        "max_dummy_40": false,
+        "min_real_150": true,
+        "min_total_300": true
+      },
+      "name": "dummy_41_fails_c0f9f1e",
+      "pass": true
+    },
+    {
+      "detail": {
+        "ArinController.cs": "ok",
+        "DemoShowcase.cs": "ok",
+        "DialogueManager.cs": "ok",
+        "Hstatus1Manager.cs": "ok",
+        "Hstatus2Manager.cs": "ok",
+        "Letterbox16x9.cs": "ok",
+        "PlayerData.cs": "ok",
+        "WRMY/Lobby/ChoiceOverlay.cs": "missing",
+        "WRMY/Lobby/MeasureDatabasePage.cs": "ok",
+        "WRMY/Lobby/MeasureDetailPage.cs": "ok"
+      },
+      "name": "missing_key_script_fails",
+      "pass": true
+    },
+    {
+      "detail": [
+        "TargetAspect\\s*=\\s*\\(float\\) x1"
+      ],
+      "name": "canary_fails",
+      "pass": true
+    },
+    {
+      "detail": {
+        "canary_hits": [],
+        "constructor_missing_files": 0,
+        "dummy_ratio_pct": 0.0,
+        "dummy_scripts": 0,
+        "empty_scripts": 0,
+        "error_marker_files": 3,
+        "error_marker_occurrences": 3,
+        "il_warn_files": 3,
+        "il_warn_occurrences": 3,
+        "ilspy_member_error_comments": 0,
+        "indirect_call_files": 0,
+        "key_scripts": {
+          "ArinController.cs": "ok",
+          "DemoShowcase.cs": "ok",
+          "DialogueManager.cs": "ok",
+          "Hstatus1Manager.cs": "ok",
+          "Hstatus2Manager.cs": "ok",
+          "Letterbox16x9.cs": "ok",
+          "PlayerData.cs": "ok",
+          "WRMY/Lobby/ChoiceOverlay.cs": "ok",
+          "WRMY/Lobby/MeasureDatabasePage.cs": "ok",
+          "WRMY/Lobby/MeasureDetailPage.cs": "ok"
+        },
+        "method_missing_files": 0,
+        "project_digest_sha256": "6b6a451e2ff620510bd34d711d91d47b45f308c58fcafdf8aeb29e615dcf36fb",
+        "real_clean_scripts": 328,
+        "real_scripts": 331,
+        "real_with_il_warnings": 3,
+        "scripts_root": "C:\\Users\\RDP\\AppData\\Local\\Temp\\taming_selftest_i2mdbto7\\ilwarn\\output\\taming\\ExportedProject\\Assets\\Scripts",
+        "throw_null_scripts": 0,
+        "total_scripts": 331,
+        "unmanaged_memory_files": 0
+      },
+      "name": "il_warnings_fail_strict_only",
+      "pass": true
+    },
+    {
+      "detail": {},
+      "name": "old_guard_rejects_1_0_9_log",
+      "pass": true
+    },
+    {
+      "detail": {},
+      "name": "old_guard_rejects_1_0_11_build_log",
+      "pass": true
+    },
+    {
+      "detail": {},
+      "name": "old_guard_accepts_dooutput_line_only",
+      "pass": true
+    },
+    {
+      "detail": {
+        "aggregate_exception_count": 0,
+        "bytes": 166,
+        "cpp2il_metadata_initialized": true,
+        "decompiling_assembly_csharp": 1,
+        "error_decompiling_count": 0,
+        "error_decompiling_occurrences": 0,
+        "export_finished": true,
+        "key_function_addresses_found_lines": 1,
+        "log_path": "C:\\Users\\RDP\\AppData\\Local\\Temp\\taming_selftest_i2mdbto7\\clean.log",
+        "log_sha256": "02e5f0e895698e603b3e1cec32b51edd24906e8c24315630321a38aaa63a2206",
+        "methods_successfully_decompiled_lines": 0,
+        "old_guard_marker_present": false,
+        "skipping_lines": 0
+      },
+      "name": "clean_log_passes",
+      "pass": true
+    },
+    {
+      "detail": {
+        "aggregate_exception_count": 1,
+        "bytes": 149,
+        "cpp2il_metadata_initialized": false,
+        "decompiling_assembly_csharp": 1,
+        "error_decompiling_count": 1,
+        "error_decompiling_occurrences": 1,
+        "export_finished": false,
+        "key_function_addresses_found_lines": 0,
+        "log_path": "C:\\Users\\RDP\\AppData\\Local\\Temp\\taming_selftest_i2mdbto7\\bad.log",
+        "log_sha256": "82a5abef1679ce7c815ad8bf3ac38c325b16c43675d38583222f86bce1a83bc9",
+        "methods_successfully_decompiled_lines": 0,
+        "old_guard_marker_present": false,
+        "skipping_lines": 0
+      },
+      "name": "crash_log_fails",
+      "pass": true
+    },
+    {
+      "detail": {
+        "canary_hits": [
+          "TargetAspect\\s*=\\s*\\(float\\) x1",
+          "\\(Letterbox16x9\\)\\s*TargetAspect x5"
+        ],
+        "constructor_missing_files": 6,
+        "dummy_ratio_pct": 89.12,
+        "dummy_scripts": 295,
+        "empty_scripts": 2,
+        "error_marker_files": 15,
+        "error_marker_occurrences": 72,
+        "il_warn_files": 24,
+        "il_warn_occurrences": 946,
+        "ilspy_member_error_comments": 0,
+        "indirect_call_files": 9,
+        "key_scripts": {
+          "ArinController.cs": "ok",
+          "DemoShowcase.cs": "empty",
+          "DialogueManager.cs": "ok",
+          "Hstatus1Manager.cs": "dummy",
+          "Hstatus2Manager.cs": "empty",
+          "Letterbox16x9.cs": "ok",
+          "PlayerData.cs": "ok",
+          "WRMY/Lobby/ChoiceOverlay.cs": "dummy",
+          "WRMY/Lobby/MeasureDatabasePage.cs": "dummy",
+          "WRMY/Lobby/MeasureDetailPage.cs": "dummy"
+        },
+        "method_missing_files": 16,
+        "project_digest_sha256": "b5ab49caaae063359162aa1233f8e554359c90d9e099c9f8801da1befbd67b04",
+        "real_clean_scripts": 10,
+        "real_scripts": 34,
+        "real_with_il_warnings": 24,
+        "scripts_root": "C:\\taming\\full\\taming\\ExportedProject\\Assets\\Scripts",
+        "throw_null_scripts": 0,
+        "total_scripts": 331,
+        "unmanaged_memory_files": 20
+      },
+      "name": "old_artifact_52746669712_counts_match",
+      "pass": true
+    },
+    {
+      "detail": {
+        "max_dummy_40": false,
+        "min_real_150": false,
+        "min_total_300": true
+      },
+      "name": "old_artifact_fails_c0f9f1e_and_final_guard",
+      "pass": true
+    },
+    {
+      "detail": [
+        "TargetAspect\\s*=\\s*\\(float\\) x1",
+        "\\(Letterbox16x9\\)\\s*TargetAspect x5"
+      ],
+      "name": "old_artifact_canary_present",
+      "pass": true
+    },
+    {
+      "detail": {
+        "aggregate_exception_count": 1,
+        "bytes": 15598,
+        "cpp2il_metadata_initialized": true,
+        "decompiling_assembly_csharp": 2,
+        "error_decompiling_count": 2,
+        "error_decompiling_occurrences": 4,
+        "export_finished": true,
+        "key_function_addresses_found_lines": 0,
+        "log_path": "C:\\taming\\export\\export.log",
+        "log_sha256": "f26336e7eea96ce9512f5a31ba9bd3d4bf1dadb2f6a70943823a8f9c341617ba",
+        "methods_successfully_decompiled_lines": 0,
+        "old_guard_marker_present": false,
+        "skipping_lines": 0
+      },
+      "name": "old_artifact_log_matches_root_cause",
+      "pass": true
+    }
+  ]
+}

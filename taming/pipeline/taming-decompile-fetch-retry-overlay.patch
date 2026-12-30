@@ -1,0 +1,61 @@
+--- a/taming/pipeline/.github/workflows/taming-decompile.yml
++++ b/taming/pipeline/.github/workflows/taming-decompile.yml
+@@ -68,11 +68,35 @@
+       - name: Build pinned AssetRipper CLI with Cpp2IL IL recovery enabled
+         run: |
+           set -euo pipefail
++          # Fetch the pinned CLI commit with retries plus a commit-pinned codeload
++          # tarball fallback. Run 52749228736 failed here on a transient
++          # "Recv failure: Connection reset by peer" from github.com (exit 128).
+           git init -q arcli
+           git -C arcli remote add origin https://github.com/MeikoMei16/AssetRipper-CLI.git
+-          git -C arcli fetch --depth 1 origin "$ASSETRIPPER_COMMIT"
+-          git -C arcli checkout --detach FETCH_HEAD
+-          test "$(git -C arcli rev-parse HEAD)" = "$ASSETRIPPER_COMMIT"
++          fetched=0
++          for attempt in 1 2 3 4 5; do
++            if git -C arcli fetch --depth 1 origin "$ASSETRIPPER_COMMIT"; then
++              git -C arcli checkout --detach FETCH_HEAD
++              test "$(git -C arcli rev-parse HEAD)" = "$ASSETRIPPER_COMMIT"
++              fetched=1
++              break
++            fi
++            echo "git fetch attempt ${attempt}/5 failed; retrying in $((attempt * 5))s"
++            sleep $((attempt * 5))
++          done
++          if [ "$fetched" -ne 1 ]; then
++            echo "git fetch failed 5 times; falling back to codeload archive ${ASSETRIPPER_COMMIT}"
++            rm -rf arcli
++            mkdir -p arcli
++            curl -fsSL --retry 8 --retry-delay 10 --retry-all-errors --retry-max-time 300 \
++              -o arcli.tar.gz \
++              "https://codeload.github.com/MeikoMei16/AssetRipper-CLI/tar.gz/${ASSETRIPPER_COMMIT}"
++            sha256sum arcli.tar.gz | tee arcli-source-sha256.txt
++            tar -xzf arcli.tar.gz -C arcli --strip-components=1
++            test -f arcli/AssetRipperCLI.slnx
++            test -d arcli/vendor/assetripper
++            test -f arcli/src/AssetRipper.Tools.ExportRunner/CliExportExecutor.cs
++          fi
+           python3 - <<'PY_PATCH'
+           from pathlib import Path
+           p = Path('arcli/src/AssetRipper.Tools.ExportRunner/CliExportExecutor.cs')
+@@ -95,8 +119,9 @@
+           # ds5678/AssetRipper at the pinned commit whose dependency set matches a
+           # Cpp2IL.Core build with working IL recovery and compatible AsmResolver/CIL.
+           mkdir -p arsrc
+-          curl -fsSL --retry 5 --retry-delay 5 -o arsrc.tar.gz \
+-            "https://github.com/ds5678/AssetRipper/archive/${ASSETRIPPER_UPSTREAM_COMMIT}.tar.gz"
++          curl -fsSL --retry 8 --retry-delay 10 --retry-all-errors --retry-max-time 600 \
++            -o arsrc.tar.gz \
++            "https://codeload.github.com/ds5678/AssetRipper/tar.gz/${ASSETRIPPER_UPSTREAM_COMMIT}"
+           tar -xzf arsrc.tar.gz -C arsrc --strip-components=1
+           test -f arsrc/Source/AssetRipper.Import/AssetRipper.Import.csproj
+           rm -rf arcli/vendor/assetripper/Source
+@@ -261,6 +286,7 @@
+           set -uo pipefail
+           mkdir -p dist
+           cp inspect.log export.log arcli-build.log fetch.log source-sha256.txt input-list.txt dist/ 2>/dev/null || true
++          cp arcli-source-sha256.txt dist/ 2>/dev/null || true
+           cp output/taming/summary.txt output/taming/export-manifest.json output/taming/export-plan.json dist/ 2>/dev/null || true
+           cp output/taming/failed-assets.json dist/ 2>/dev/null || true
+           if [ -d output/taming/ExportedProject ]; then

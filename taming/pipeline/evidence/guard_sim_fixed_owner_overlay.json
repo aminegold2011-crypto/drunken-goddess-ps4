@@ -1,0 +1,8 @@
+{
+  "guard": "C:\\taming\\arwork\\ci-owner\\scripts\\taming\\verify_recovered_scripts.py",
+  "kind": "script",
+  "pass": true,
+  "returncode": 0,
+  "stderr_tail": "",
+  "stdout_tail": "IL recovery script check: total=331 real=331 dummy=0 empty=0 throw_null=0 il_warn_files=0 il_warn_lines=0 method_missing_files=0 method_missing_lines=0 unmanaged_load_files=0 unmanaged_load_lines=0 indirect_jump_files=0 decompile_errors=0\ndummy sample: []\nempty: []\nkey script OK: Hstatus1Manager.cs bytes=79\nkey script OK: Hstatus2Manager.cs bytes=78\nkey script OK: DemoShowcase.cs bytes=81\nkey script OK: Letterbox16x9.cs bytes=143\nkey script OK: WRMY/Lobby/ChoiceOverlay.cs bytes=84\nkey script OK: WRMY/Lobby/MeasureDatabasePage.cs bytes=90\nkey script OK: WRMY/Lobby/MeasureDetailPage.cs bytes=88\nkey script OK: ArinController.cs bytes=77\nkey script OK: DialogueManager.cs bytes=78\nkey script OK: PlayerData.cs bytes=46\nCpp2IL Letterbox16x9 static-field canary: absent\nVERDICT: PASS\n"
+}

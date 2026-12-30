@@ -1,0 +1,48 @@
+{
+  "apply_script_sha256": "13a5e49ebb012a35a4439f2922be33e20bc9ea5a65dbf9f548d8c328b995c72d",
+  "checks": {
+    "apply_overrides_invoked": true,
+    "armv8_override_updated": true,
+    "cil_1_3_2_pinned": true,
+    "cli_fetch_retry_with_codeload_fallback": false,
+    "cpp2il_1_0_11_pinned": true,
+    "guard_detected": true,
+    "guard_rejects_static_field_canary": true,
+    "guard_zero_dummy": true,
+    "ilspy_11_3_pinned": true,
+    "new_guard_present": true,
+    "old_guard_removed": true,
+    "script_export_override_present": true,
+    "upstream_archive_retry_all_errors": false,
+    "upstream_commit_pinned": true,
+    "workflow_exists": true
+  },
+  "ci_repo": "C:\\taming\\arwork\\ci-owner",
+  "guard": "C:\\taming\\arwork\\ci-owner\\scripts\\taming\\verify_recovered_scripts.py",
+  "guard_kind": "script",
+  "guard_sha256": "ca5b089df954d80c014ae6fe0af029b5ee7a79356d246bc6afbbdb7054d742c3",
+  "optional": [
+    "upstream_archive_retry_all_errors",
+    "cli_fetch_retry_with_codeload_fallback"
+  ],
+  "pass": true,
+  "require_fetch_retry": false,
+  "require_overlay": true,
+  "required": [
+    "workflow_exists",
+    "old_guard_removed",
+    "guard_detected",
+    "new_guard_present",
+    "guard_rejects_static_field_canary",
+    "upstream_commit_pinned",
+    "apply_overrides_invoked",
+    "cpp2il_1_0_11_pinned",
+    "cil_1_3_2_pinned",
+    "armv8_override_updated",
+    "script_export_override_present",
+    "guard_zero_dummy",
+    "ilspy_11_3_pinned"
+  ],
+  "workflow_path": "C:\\taming\\arwork\\ci-owner\\.github\\workflows\\taming-decompile.yml",
+  "workflow_sha256": "659cf568ad95a7f4484297a188c997e02c0534342c971fbec086cf2db167e07a"
+}

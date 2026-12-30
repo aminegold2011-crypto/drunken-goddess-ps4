@@ -1,0 +1,160 @@
+{
+  "artifacts": {
+    "nested_taming-unity-export.zip_bytes": 266940036,
+    "nested_taming-unity-export.zip_sha256": "af45c31ca0628933db5eff291edd0de1eefb25551ce207baf899e6fb274f4016",
+    "taming-scripts.zip_bytes": 1812178,
+    "taming-scripts.zip_sha256": "306623d1d7cc2c01d5d78635ddc95f3739ec83102254d1d46f4a3eff17054862",
+    "taming-unity-export.zip_bytes": 269133563,
+    "taming-unity-export.zip_sha256": "33eb2a52cd7fe92503a73131803a1295b984d2d75b5d41b2efab88c4c51d9c13"
+  },
+  "ci_repo": {
+    "apply_overrides_sha256": "414e6f8b36767044fcf3c77e89c3edc9bb32a5e5884547036b8842bfc7d5756f",
+    "head": {
+      "cmd": "git -C C:\\taming\\ci-repo rev-parse HEAD",
+      "rc": 0,
+      "stderr": "",
+      "stdout": "c0f9f1e38e36bbff98a52f58dc1d636683dffc9c"
+    },
+    "path": "C:\\taming\\ci-repo",
+    "workflow_sha256": "c4b7673698287d27ad24240d1acf94931459b16f5a752b38f55c4cbac7eb4783"
+  },
+  "dotnet_sdks_list": {
+    "cmd": "dotnet --list-sdks",
+    "rc": 0,
+    "stderr": "",
+    "stdout": "8.0.134 [C:\\Program Files\\dotnet\\sdk]\n8.0.206 [C:\\Program Files\\dotnet\\sdk]\n8.0.319 [C:\\Program Files\\dotnet\\sdk]\n8.0.428 [C:\\Program Files\\dotnet\\sdk]\n9.0.124 [C:\\Program Files\\dotnet\\sdk]\n9.0.205 [C:\\Program Files\\dotnet\\sdk]\n9.0.321 [C:\\Program Files\\dotnet\\sdk]\n10.0.116 [C:\\Program Files\\dotnet\\sdk]\n10.0.204 [C:\\Program Files\\dotnet\\sdk]\n10.0.303 [C:\\Program Files\\dotnet\\sdk]\n10.0.405 [C:\\Program Files\\dotnet\\sdk]\n11.0.101 [C:\\Program Files\\dotnet\\sdk]"
+  },
+  "dotnet_version": {
+    "cmd": "dotnet --version",
+    "rc": 0,
+    "stderr": "",
+    "stdout": "11.0.101"
+  },
+  "generated_by": "agent-21 tam03 helper",
+  "local_build_c0f9f1e_overrides": {
+    "command": "dotnet build <arcli>/AssetRipperCLI.slnx -c Release",
+    "compiled_dll": "C:\\taming\\arwork\\AssetRipper-CLI-e0dc88f6dbea9773d2a8f0916a9221e753897e56\\artifacts\\bin\\AssetRipper.Tools.ExportRunner\\Release\\net10.0\\AssetRipper.Tools.ExportRunner.dll",
+    "compiled_dll_bytes": 336384,
+    "compiled_dll_sha256": "f617984ad6e4fc9ff678cb8dc73d32bb96f15d27d54210831914c596eaf931b4",
+    "note": "c0f9f1e override set (Cpp2IL.Core 1.0.11, AssetRipper.CIL 1.3.2, NewArmV8 IL2CppManager, 10 overrides); owner's ILSpy 11.3 overlay is newer and was built in owner report.",
+    "package_pins": {
+      "AssetRipper.Export/AssetRipper.Export.csproj": [
+        "<PackageReference Include=\"AssetRipper.ICSharpCode.Decompiler\" Version=\"11.0.0.9313-rc\" />"
+      ],
+      "AssetRipper.Import/AssetRipper.Import.csproj": [
+        "<PackageReference Include=\"AsmResolver.DotNet\" Version=\"6.0.1\" />",
+        "<PackageReference Include=\"AssetRipper.Cpp2IL.Core\" Version=\"1.0.11\" />",
+        "<PackageReference Include=\"AssetRipper.CIL\" Version=\"1.3.2\" />"
+      ],
+      "AssetRipper.Processing/AssetRipper.Processing.csproj": [
+        "<PackageReference Include=\"AssetRipper.CIL\" Version=\"1.3.2\" />"
+      ],
+      "AssetRipper.SerializationLogic/AssetRipper.SerializationLogic.csproj": [
+        "<PackageReference Include=\"AsmResolver.DotNet\" Version=\"6.0.1\" />"
+      ]
+    },
+    "result_lines": [
+      "Build succeeded.",
+      "2 Warning(s)",
+      "0 Error(s)",
+      "Time Elapsed 00:00:57.04"
+    ]
+  },
+  "old_export_52746669712": {
+    "arcli_build_log_sha256": "bc650ac274fe0c229aa29f1df63d8fd5a5e42c1598d355ff608ca5034ae506ae",
+    "assembly_csharp_dll_bytes": 4066304,
+    "assembly_csharp_dll_sha256": "7b7b0ce3398ee7c78f95e3e9378a8b1a0055ac7ebcaf106ce4d77c99bd732abf",
+    "assembly_csharp_dll_utf16le_markers": {
+      "Constructor not found": {
+        "ascii": 0,
+        "utf16le": 40
+      },
+      "Indirect call": {
+        "ascii": 0,
+        "utf16le": 264
+      },
+      "Method not found @": {
+        "ascii": 0,
+        "utf16le": 138
+      },
+      "Unmanaged memory load": {
+        "ascii": 0,
+        "utf16le": 4614
+      }
+    },
+    "export_log_bytes": 15598,
+    "export_log_sha256": "f26336e7eea96ce9512f5a31ba9bd3d4bf1dadb2f6a70943823a8f9c341617ba",
+    "scripts_metrics": {
+      "dummy_scripts": 295,
+      "empty_scripts": 2,
+      "error_marker_files": 15,
+      "error_marker_occurrences": 72,
+      "il_warn_files": 24,
+      "il_warn_occurrences": 946,
+      "ilspy_member_error_comments": 0,
+      "method_missing_files": 16,
+      "real_clean_scripts": 10,
+      "real_scripts": 34,
+      "throw_null_scripts": 0,
+      "total_scripts": 331,
+      "unmanaged_memory_files": 20
+    },
+    "scripts_project_digest_sha256": "b5ab49caaae063359162aa1233f8e554359c90d9e099c9f8801da1befbd67b04",
+    "summary_txt_sha256": "f7ea2e1f41133451b54fc604b2d13c002fa0b62d70b7544b9657a2fcbbe23b28"
+  },
+  "owner_branch": {
+    "branch": "origin/agent-36/tam03",
+    "head": {
+      "cmd": "git -C C:\\dgps4-a21\\repo rev-parse origin/agent-36/tam03",
+      "rc": 0,
+      "stderr": "",
+      "stdout": "c70bce13c32ec7695affe41eea52da1a5e1fd41c"
+    },
+    "verify_recovered_scripts_sha256": "ca5b089df954d80c014ae6fe0af029b5ee7a79356d246bc6afbbdb7054d742c3",
+    "workflow_sha256": "659cf568ad95a7f4484297a188c997e02c0534342c971fbec086cf2db167e07a"
+  },
+  "patches": {
+    "patched_workflow_c0f9f1e_sha256": "ceefabed4856658d307e27e90f42a6f1bc30838155a1a4f1c6d8bb3902b76808",
+    "patched_workflow_owner_overlay_sha256": "624a19ae532a561c9ff0a7d8ff6e35f9e0b9a21dae0dde01065d4e1ca7167dea",
+    "taming-decompile-fetch-retry-overlay.patch": "998a5de817199eb1e880409ae4783162c394d9b2633a875b947e45ae4da492ba",
+    "taming-decompile-fetch-retry.patch": "396bd5470ee96ab33b56a8ea113ad07c03fecb1f3260454ae6fcbd98b3c763f2"
+  },
+  "platform": "Windows-2022Server-10.0.20348-SP0",
+  "python": "3.12.10",
+  "runlogs": {
+    "52746669712": [
+      {
+        "bytes": 154309,
+        "path": "0_Fetch Windows IL2CPP build, export Unity project and recover scripts.txt",
+        "sha256": "4f42e67be211cd8c61954edf4f0e43b6bca501287541836ed528724643a43630"
+      },
+      {
+        "bytes": 778,
+        "path": "Fetch Windows IL2CPP build, export Unity project and recover scripts/system.txt",
+        "sha256": "076006c283cce749587408bbba05d2ce8542f37b3b9801136b2630de3ab3dbe6"
+      }
+    ],
+    "52749228736": [
+      {
+        "bytes": 29656,
+        "path": "0_Fetch Windows IL2CPP build, export Unity project and recover scripts.txt",
+        "sha256": "2240963129cc25dc3a612ca2bf0bcb96f78e4520c940811e8ea6de2e5347633e"
+      },
+      {
+        "bytes": 778,
+        "path": "Fetch Windows IL2CPP build, export Unity project and recover scripts/system.txt",
+        "sha256": "2e8d6f90bf3f88540e6688f3df1e9018d5afc4d5d48bbf283e23bade75541b2e"
+      }
+    ]
+  },
+  "source_archives": {
+    "arcli_commit": "e0dc88f6dbea9773d2a8f0916a9221e753897e56",
+    "arcli_tar_gz_sha256": "6e735f98d763cca7ac0ab9f38f87779ce8eb7f50219ada113abf2f8eb2e6af84",
+    "arsrc_tar_gz_sha256": "a786ce4a1dd75d30bd407fce9f29c9d79ce1d5261b034b3fe755ed875a39d2cc",
+    "upstream_commit": "39e7088af8d6078a3a0280f50b15a09fe1a1428a"
+  },
+  "source_runs": {
+    "run_52746669712": "failed old inline guard (grep 'methods successfully decompiled'); produced 331 scripts (295 Dummy) + export.log",
+    "run_52749228736": "failed build step: git fetch MeikoMei16/AssetRipper-CLI 'Recv failure: Connection reset by peer' (exit 128), no retry"
+  }
+}

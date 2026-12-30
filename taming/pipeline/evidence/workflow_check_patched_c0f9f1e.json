@@ -1,0 +1,48 @@
+{
+  "apply_script_sha256": "414e6f8b36767044fcf3c77e89c3edc9bb32a5e5884547036b8842bfc7d5756f",
+  "checks": {
+    "apply_overrides_invoked": true,
+    "armv8_override_updated": true,
+    "cil_1_3_2_pinned": true,
+    "cli_fetch_retry_with_codeload_fallback": true,
+    "cpp2il_1_0_11_pinned": true,
+    "guard_detected": true,
+    "guard_rejects_static_field_canary": true,
+    "guard_zero_dummy": false,
+    "ilspy_11_3_pinned": false,
+    "new_guard_present": true,
+    "old_guard_removed": true,
+    "script_export_override_present": true,
+    "upstream_archive_retry_all_errors": true,
+    "upstream_commit_pinned": true,
+    "workflow_exists": true
+  },
+  "ci_repo": "C:\\taming\\arwork\\ci-patched",
+  "guard": "inline PY_CHECK heredoc",
+  "guard_kind": "heredoc",
+  "guard_sha256": "48a39127273540129b5263b5343e0302c79aca740672c0fbb13cac4f3cc8502d",
+  "optional": [
+    "guard_zero_dummy",
+    "ilspy_11_3_pinned"
+  ],
+  "pass": true,
+  "require_fetch_retry": true,
+  "require_overlay": false,
+  "required": [
+    "workflow_exists",
+    "old_guard_removed",
+    "guard_detected",
+    "new_guard_present",
+    "guard_rejects_static_field_canary",
+    "upstream_commit_pinned",
+    "apply_overrides_invoked",
+    "cpp2il_1_0_11_pinned",
+    "cil_1_3_2_pinned",
+    "armv8_override_updated",
+    "script_export_override_present",
+    "upstream_archive_retry_all_errors",
+    "cli_fetch_retry_with_codeload_fallback"
+  ],
+  "workflow_path": "C:\\taming\\arwork\\ci-patched\\.github\\workflows\\taming-decompile.yml",
+  "workflow_sha256": "ceefabed4856658d307e27e90f42a6f1bc30838155a1a4f1c6d8bb3902b76808"
+}
