@@ -10,6 +10,19 @@ std::string withDetail(const std::string& base, const std::string& detail) {
   return base + ": " + detail;
 }
 
+bool anySoftwareAvailable(const Ps4VideoBackendAvailability& availability) {
+  return availability.softwareFfmpeg || availability.softwareOpenH264;
+}
+
+Ps4DecodeSelection selectSoftware(
+    Ps4DecodeBackend backend, const std::string& baseReason,
+    const std::string& detail) {
+  Ps4DecodeSelection result;
+  result.backend = backend;
+  result.reason = withDetail(baseReason, detail);
+  return result;
+}
+
 }  // namespace
 
 const char* ps4DecodeBackendName(Ps4DecodeBackend backend) noexcept {
@@ -20,6 +33,8 @@ const char* ps4DecodeBackendName(Ps4DecodeBackend backend) noexcept {
       return "auto";
     case Ps4DecodeBackend::SoftwareFfmpeg:
       return "software-ffmpeg";
+    case Ps4DecodeBackend::SoftwareOpenH264:
+      return "software-openh264";
     case Ps4DecodeBackend::HardwareVideodec2:
       return "hardware-videodec2";
     case Ps4DecodeBackend::AvPlayer:
@@ -43,11 +58,22 @@ Ps4DecodeSelection selectPs4DecodeBackend(
       return result;
     }
     if (availability.softwareFfmpeg) {
-      result.backend = Ps4DecodeBackend::SoftwareFfmpeg;
-      result.reason = withDetail(
-          "auto selected software-ffmpeg (primary v1 path; hardware decode not "
-          "available/unproven)",
+      result = selectSoftware(
+          Ps4DecodeBackend::SoftwareFfmpeg,
+          "auto selected software-ffmpeg (primary v1 path; hardware decode "
+          "not available/unproven)",
           availability.softwareDetail);
+      if (!availability.hardwareDetail.empty()) {
+        result.reason += "; hardware: " + availability.hardwareDetail;
+      }
+      return result;
+    }
+    if (availability.softwareOpenH264) {
+      result = selectSoftware(
+          Ps4DecodeBackend::SoftwareOpenH264,
+          "auto selected software-openh264 (self-contained software path; "
+          "FFmpeg hook not built and hardware decode unavailable/unproven)",
+          availability.softwareOpenH264Detail);
       if (!availability.hardwareDetail.empty()) {
         result.reason += "; hardware: " + availability.hardwareDetail;
       }
@@ -55,8 +81,8 @@ Ps4DecodeSelection selectPs4DecodeBackend(
     }
     result.backend = Ps4DecodeBackend::Unavailable;
     result.reason =
-        "no PS4 decode backend available: software FFmpeg hook is not built "
-        "and hardware-videodec2 is unavailable/unproven";
+        "no PS4 decode backend available: no software decoder (FFmpeg or "
+        "OpenH264) is built and hardware-videodec2 is unavailable/unproven";
     return result;
   }
 
@@ -68,18 +94,26 @@ Ps4DecodeSelection selectPs4DecodeBackend(
           availability.hardwareDetail);
       return result;
     }
-    if (availability.softwareFfmpeg && allowSoftwareFallback) {
-      result.backend = Ps4DecodeBackend::SoftwareFfmpeg;
+    if (anySoftwareAvailable(availability) && allowSoftwareFallback) {
+      if (availability.softwareFfmpeg) {
+        result = selectSoftware(
+            Ps4DecodeBackend::SoftwareFfmpeg,
+            "hardware-videodec2 unavailable/unproven; fell back to "
+            "software-ffmpeg (c09 primary path)",
+            availability.hardwareDetail);
+      } else {
+        result = selectSoftware(
+            Ps4DecodeBackend::SoftwareOpenH264,
+            "hardware-videodec2 unavailable/unproven; fell back to "
+            "software-openh264 (self-contained software path)",
+            availability.hardwareDetail);
+      }
       result.usedFallback = true;
-      result.reason = withDetail(
-          "hardware-videodec2 unavailable/unproven; fell back to "
-          "software-ffmpeg (c09 primary path)",
-          availability.hardwareDetail);
       return result;
     }
     result.backend = Ps4DecodeBackend::Unavailable;
     result.reason = withDetail(
-        availability.softwareFfmpeg
+        anySoftwareAvailable(availability)
             ? "hardware-videodec2 unavailable/unproven and software fallback "
               "was disabled by the caller"
             : "hardware-videodec2 unavailable/unproven and software-ffmpeg "
@@ -90,16 +124,28 @@ Ps4DecodeSelection selectPs4DecodeBackend(
 
   if (requested == Ps4DecodeBackend::SoftwareFfmpeg) {
     if (availability.softwareFfmpeg) {
-      result.backend = Ps4DecodeBackend::SoftwareFfmpeg;
-      result.reason = withDetail(
-          "explicit software-ffmpeg request is available",
-          availability.softwareDetail);
-      return result;
+      return selectSoftware(Ps4DecodeBackend::SoftwareFfmpeg,
+                            "explicit software-ffmpeg request is available",
+                            availability.softwareDetail);
     }
     result.backend = Ps4DecodeBackend::Unavailable;
     result.reason = withDetail(
         "software-ffmpeg decoder was requested but is not built/available",
         availability.softwareDetail);
+    return result;
+  }
+
+  if (requested == Ps4DecodeBackend::SoftwareOpenH264) {
+    if (availability.softwareOpenH264) {
+      return selectSoftware(
+          Ps4DecodeBackend::SoftwareOpenH264,
+          "explicit software-openh264 request is available",
+          availability.softwareOpenH264Detail);
+    }
+    result.backend = Ps4DecodeBackend::Unavailable;
+    result.reason = withDetail(
+        "software-openh264 decoder was requested but is not built/available",
+        availability.softwareOpenH264Detail);
     return result;
   }
 

@@ -53,7 +53,7 @@ bool contains(const std::vector<std::string>& values,
 }  // namespace
 
 TEST_CASE("event_router.classification_table") {
-  CHECK_EQ(er::event_kind_category_count(), std::size_t(158));
+  CHECK_EQ(er::event_kind_category_count(), std::size_t(162));
   CHECK_EQ(std::string(er::event_kind_category("play_se")),
            std::string("audio"));
   CHECK_EQ(std::string(er::event_kind_category("command")),
@@ -89,6 +89,10 @@ TEST_CASE("event_router.classification_table") {
       {"achieve_ending", er::RouteCategory::Save},
       {"preload_class", er::RouteCategory::System},
       {"hide_frame", er::RouteCategory::Ui},
+      {"bp_addcoinbattlewin", er::RouteCategory::Ui},
+      {"bp_hidecoinui", er::RouteCategory::Ui},
+      {"bp_hideselectglassguide", er::RouteCategory::Ui},
+      {"bp_showselectglassguide", er::RouteCategory::Ui},
       {"lock_input", er::RouteCategory::Input},
       {"play_fullscreen_movie", er::RouteCategory::Movie},
       {"start_comic", er::RouteCategory::Comic},

@@ -11,7 +11,8 @@ Stages
    (PS4 Pro, GFX8) is required; select with ``--ps4-target base|neo``.
 
 GNM set (needs PSBC):   clear.frag, dg_2d.vert, dg_2d.frag,
-                        tri_static.vert, tri_static.frag
+                        tri_static.vert, tri_static.frag,
+                        dg_scene3d.vert, dg_scene3d.frag
 Vulkan/RADV set only:   triangle.vert, triangle.frag, ui.vert, ui.frag
 
 Tool lookup order
@@ -43,6 +44,8 @@ SHADERS = [
     ("dg_2d.frag", "frag", "fragment", True),
     ("tri_static.vert", "vert", "vertex", True),
     ("tri_static.frag", "frag", "fragment", True),
+    ("dg_scene3d.vert", "vert", "vertex", True),
+    ("dg_scene3d.frag", "frag", "fragment", True),
 ]
 
 

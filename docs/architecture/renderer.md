@@ -313,11 +313,14 @@ builds produced byte-identical PPM and PNG outputs.
 - **Verified vs pending:** shared PS4 GNM logic is host-tested (408 checks);
   PS4-target compile, ELF link and `create-fself` packaging passed with clang
   20.1.8 + OpenOrbis v0.5.4 + OpenGNM `orbis`; 9/9 shaders compile to SPIR-V.
-  Not yet done: PSBC `.sb` generation (no `psbc` binary locally), staging
-  shader assets under `/app0/assets/shaders`, and execution/visual confirmation
-  on PS4 hardware. The RADV Vulkan path (M3) stays future work. Exact commands,
-  hashes and the `sce*` API/import list are in `src/render/ps4/README.md` and
-  `reports/tasks/s06.md`.
+  Task p21 completed PSBC `.sb` generation, validation and staging under
+  `/app0/assets/shaders`; `build-ps4-runtime.sh` and
+  `build-ps4-full-package.sh` default `DG_RENDER_PS4_GNM=ON` and link the
+  OpenGNM backend into the runtime ELF. Still pending: hosted CI re-run and
+  on-console execution/visual confirmation (no PS4 hardware available). The
+  RADV Vulkan path (M3) stays future work. Exact commands, hashes and the
+  `sce*` API/import list are in `src/render/ps4/README.md`,
+  `docs/ps4/gnm_activation.md` and `reports/tasks/p21.md`.
 
 ### Integration mechanics (compile-time selection)
 

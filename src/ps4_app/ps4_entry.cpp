@@ -129,6 +129,37 @@ int main(int argc, char** argv) {
 
   std::uint64_t telemetry_frames = 0;
   dg::ps4app::Ps4RuntimeConfig runtime_config;
+  // Runtime pass-through options (task p27): --replay PATH feeds input from a
+  // recorded .dgrp/JSON replay; --save-root PATH overrides /data/DrunkenGoddessReflux.
+  for (std::size_t i = 0; i < options.passthrough.size(); ++i) {
+    const std::string& arg = options.passthrough[i];
+    auto consume = [&](const char* name, std::string& out) -> int {
+      const std::string flag(name);
+      if (arg == flag) {
+        if (i + 1 >= options.passthrough.size()) return -1;
+        out = options.passthrough[++i];
+        return out.empty() ? -1 : 1;
+      }
+      const std::string prefix = flag + "=";
+      if (arg.rfind(prefix, 0) == 0) {
+        out = arg.substr(prefix.size());
+        return out.empty() ? -1 : 1;
+      }
+      return 0;
+    };
+    int matched = consume("--replay", runtime_config.replay_path);
+    if (matched < 0) {
+      std::cerr << "error: missing value for --replay\n";
+      return 2;
+    }
+    if (matched == 0) {
+      matched = consume("--save-root", runtime_config.save_root_override);
+      if (matched < 0) {
+        std::cerr << "error: missing value for --save-root\n";
+        return 2;
+      }
+    }
+  }
   runtime_config.frame_observer = [&telemetry, &telemetry_frames](
                                       std::uint64_t, std::uint64_t nanos) {
     telemetry.record_frame(nanos);

@@ -568,7 +568,7 @@ Task `s14` adds the end-to-end packaging path that combines the runtime app bina
 | `scripts/ps4/package_full.py` | Validation + staging + packaging + extraction verifier. Supports `--mode fixture\|full`, `--dry-run`, metadata, reference dir, hardlink control, `--keep-extract`. Emits `package-report.json` (`dg.ps4-package-report/1`). |
 | `scripts/ps4/ci/make_fixture_bundle.py` | Builds the tiny synthetic `x12`-format bundle (committed fixtures via `tools/assets/build_game_bundle.py`) for fixture mode. Not shippable game data. |
 | `scripts/ps4/build_pkg.py` | Unchanged `c04` staging→SFO→`create-gp4`→`pkg_build`→`pkg_validate` helper reused by `package_full.py`. |
-| `.github/workflows/build-ps4.yml` job `ps4-full-package` | `ubuntu-latest`, timeout 45 min, pinned actions; restores/verifies OpenOrbis v0.5.4, installs clang-18/lld-18/binutils/ninja-build + PkgTool.Core libssl1.1 compat, runs `build-ps4-full-package.sh` (fixture mode by default), uploads `ps4-full-package-<run_id>-<run_attempt>` from `$PS4_OUT_DIR`, publishes build info/checksums/PKG log tail to the job summary. |
+| `.github/workflows/build-ps4.yml` job `ps4-full-package` | `ubuntu-latest`, timeout 60 min, pinned actions; restores/verifies OpenOrbis v0.5.4, installs clang-18/lld-18/binutils/ninja-build/python3-yaml/python3-mako + PkgTool.Core libssl1.1 compat, installs pinned glslang 16.7.0, runs `build-ps4-full-package.sh` (fixture mode by default, `DG_RENDER_PS4_GNM=ON` by default), uploads `ps4-full-package-<run_id>-<run_attempt>` from `$PS4_OUT_DIR`, publishes build info/checksums/PKG log tail to the job summary. |
 
 `workflow_dispatch` inputs for the job: `package_mode` (`fixture` default or `full`), `bundle_dir` (required
 for `full`, path to a validated `x12` bundle directory with payloads), `dry_run` (validate/plan only), plus
@@ -604,10 +604,13 @@ Staging tree (`work-dir/stage`, removed or kept only in scratch; `--keep-extract
 | `assets/manifest.json` | bundle manifest | 8,269 | inner PFS |
 | `assets/packs/*.dgpack` | every manifest pack (hardlinked, else copied) | 16,494 total | inner PFS |
 | `assets/video/*.mp4` | every loose manifest entry | 1,503 total | inner PFS |
+| `assets/shaders/*.sb` | validated GNM shaders (`--shader-dir`, default when GNM ON and the app is built by the script) | 1,360 total (5 files) | inner PFS |
 
-Fixture staging: 17 files / 1,706,223 bytes (11 asset files = 26,266 bytes, 11 hardlinks, 0 copies). Full mode
-would stage 1 manifest + 10 packs + 85 loose videos + eboot + 3 modules = 100 inner-PFS files plus the two PKG
-header entries (expected from `analysis/bundle/manifest.json`; not executed here because payloads/s12 are absent).
+Fixture staging with `DG_RENDER_PS4_GNM=ON` (the p21 default): 22 files / 3,416,863 bytes including the five
+`gnm-shader` entries (1,360 bytes) in `package-report.json`. (The pre-p21 s14 GNM-OFF fixture run staged 17
+files / 1,706,223 bytes with 11 asset files = 26,266 bytes.) Full mode would stage 1 manifest + 10 packs +
+85 loose videos + eboot + 3 modules + 5 shaders = 105 inner-PFS files plus the two PKG header entries
+(expected from `analysis/bundle/manifest.json`; not executed here because the real payloads are absent).
 
 Checks enforced for a real (non-dry-run) build:
 
@@ -671,7 +674,10 @@ python scripts/ps4/package_full.py --mode full --bundle-dir /path/to/x12-bundle 
 ```
 
 Environment knobs: `PS4_TITLE_ID`, `PS4_CONTENT_ID`, `PS4_TITLE`, `PS4_VERSION`, `PS4_CMAKE_TARGET`,
-`PS4_RENDER_PS4_GNM` (default `OFF`), `PS4_CLANG/PS4_CXX/PS4_LD/PS4_AR/PS4_RANLIB`, `PS4_READELF`,
+`PS4_RENDER_PS4_GNM` (default `ON` since p21; `OFF` keeps the nullptr GCM hook stub for diagnostics),
+`PS4_SHADER_DIR` (optional prebuilt `.sb` directory to stage under `assets/shaders`; default is the validated
+build output when GNM is ON and the script builds the app), `GLSLANG_VALIDATOR` / `GLSLANG_ROOT` (GNM ON),
+`PS4_PSBC_WORK` / `PS4_PSBC_DIST` (optional persistent `opengnm-psbc` caches), `PS4_CLANG/PS4_CXX/PS4_LD/PS4_AR/PS4_RANLIB`, `PS4_READELF`,
 `PS4_CMAKE_GENERATOR`, `PS4_PACKAGE_KEEP_EXTRACT=1`, `PS4_PACKAGE_NO_HARDLINK=1`, `PS4_REFERENCE_DIR`,
 `PS4_ALLOW_NONREFERENCE_BUNDLE=1`, `PS4_ELF`, `PS4_EBOOT`, `PS4_JOBS`.
 
@@ -734,5 +740,27 @@ Additional runs:
   statically validated (`scripts/ps4/ci/validate-workflow.py`: 0 errors) but has not run on GitHub Actions from
   this Windows agent. Next full-path command once the bundle directory and ELF exist:
   `PS4_PACKAGE_MODE=full PS4_BUNDLE_DIR=<x12-bundle> bash scripts/ps4/ci/build-ps4-full-package.sh`
-  (expected inner-PFS count 100 files, 2,633 manifest entries, 10 packs, 85 loose files; default metadata
-  `DGOD00001` / `IV0000-DGOD00001_00-DRUNKENGODDESS00`).
+  (expected inner-PFS count 105 files with the five GNM `.sb` shaders, 2,633 manifest entries, 10 packs,
+  85 loose files; default metadata `DGOD00001` / `IV0000-DGOD00001_00-DRUNKENGODDESS00`; GNM ON by default).
+
+### 8.7 GNM ON packaging evidence (task p21)
+
+Both real build scripts now source `scripts/ps4/ci/gnm_prepare.sh` and default to
+`DG_RENDER_PS4_GNM=ON`. Detailed tool pins, commands, shader hashes and logs are in
+`docs/ps4/gnm_activation.md`; summary of the 2026-12-30 local Windows runs:
+
+* **Runtime** (`build-ps4-runtime.sh`, exit 0): `render_ps4_gnm=ON`, `gnm_backend=opengnm`, 5 `.sb`
+  staged/extracted under `assets/shaders` (console `/app0/assets/shaders`), 28 `pkg_validate` `[OK]`.
+  `drunken_goddess.elf` 4,212,768 bytes sha256 `796913c1cd43c978765925d1bd8e4a6f176817a3401493d58fce56aed5aca92c`;
+  `.oelf` 4,330,960 bytes `9c62a36c…`; `.eboot.bin` 3,142,032 bytes `b2272b1c…`; fake PKG 6,619,136 bytes
+  `b43aafb6cbbd3f8e3712d3c200021d22c82b9272c34e8ad920ce513642823f19` (timestamp-dependent).
+* **Full package fixture** (`build-ps4-full-package.sh`, exit 0): same ELF, PKG 6,619,136 bytes sha256
+  `89b34c682342d52dffeb4a9cf62ae266ca5f4049eeb5a23ca1a8504201de9948`; `package-report.json` `status=ok`,
+  staging 22 files / 3,416,863 bytes with 5 `gnm-shader` entries; `pkg_validate` 28 `[OK]` / 0 `[FAIL]`;
+  `pkg_listentries` 14; `pkg_extract` 20/20 files matched, 0 mismatches; shaders extracted at
+  `uroot/assets/shaders/*.sb`.
+* **Prebuilt/negative paths:** `PS4_ELF` + `PS4_SHADER_DIR` fixture run passed (5 shaders, 28 `[OK]`, 20/20);
+  an empty `--shader-dir` fails fast with `--shader-dir contains no .sb shader binaries`.
+* **Regression:** `PS4_RENDER_PS4_GNM=OFF` runtime build still exits 0 (`nullptr-hook`, 28 `[OK]`).
+* **Pending:** hosted Linux CI re-run (jobs updated with glslang/PyYAML/Mako install and raised timeouts) and
+  console install/launch/visual verification (`docs/ps4/gnm_activation.md` sections 6-7).

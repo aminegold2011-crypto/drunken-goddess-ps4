@@ -209,6 +209,90 @@ TEST(ScriptedBackend, AutoRepeatDisabledAndReleaseStops) {
   CHECK(manager3.state().action(LogicalAction::Confirm).repeated);
 }
 
+TEST(ScriptedBackend, TimedRepeatMatchesRecoveredUinavFixtures) {
+  // Native UINavPCComponent float32 repeat chain (p46 analysis/rev/input_vectors
+  // fixtures): 0.5 s hold wait (0x3f000000), 0.15 s chain (0x3e19999a).
+  InputConfig recovered;
+  CHECK_NEAR(recovered.repeat_delay_seconds, 0.5, 1e-7);
+  CHECK_NEAR(recovered.repeat_interval_seconds, 0.15, 1e-7);
+  struct Case {
+    double dt;
+    int ticks;
+    int fires;
+  };
+  const Case cases[] = {
+      {1.0 / 60.0, 120, 11}, {0.02, 120, 13}, {0.01, 120, 5},
+      {1.0 / 30.0, 120, 24}, {0.05, 40, 11}, {0.5, 12, 12}, {0.15, 30, 27},
+  };
+  for (const Case& c : cases) {
+    InputManager manager;
+    RawInputFrame held = pad_buttons_frame(pad_button_mask(PadButton::DpadNorth));
+    int fires = 0;
+    int hold_wait_fires = 0;
+    for (int i = 0; i < c.ticks; ++i) {
+      const std::uint8_t before = manager.repeat_state(LogicalAction::Up);
+      manager.update(held, c.dt);
+      const ActionState& state = manager.state().action(LogicalAction::Up);
+      CHECK(state.held);
+      CHECK_EQ(state.just_pressed, i == 0);
+      if (state.repeated) {
+        ++fires;
+        // The hold-wait phase emits the first repeat exactly once. With a
+        // dt >= 0.5 s the press and first repeat happen in the same update, so
+        // the pre-update state is still 0 (just pressed entering state 1).
+        if (before != 2) {
+          ++hold_wait_fires;
+        }
+        CHECK_EQ(manager.repeat_state(LogicalAction::Up), std::uint8_t{2});
+      }
+    }
+    CHECK_EQ(fires, c.fires);
+    if (fires > 0) {
+      CHECK_EQ(manager.repeat_state(LogicalAction::Up), std::uint8_t{2});
+      // Exactly the first repeat is emitted by the 0.5 s hold-wait phase; the
+      // rest chain at the 0.15 s interval.
+      CHECK_EQ(hold_wait_fires, 1);
+    }
+  }
+  // Release resets the repeat chain, and a fresh press restarts the delay.
+  InputManager manager;
+  RawInputFrame held = pad_buttons_frame(pad_button_mask(PadButton::ButtonA));
+  for (int i = 0; i < 29; ++i) {
+    manager.update(held, 1.0 / 60.0);
+    CHECK(!manager.state().action(LogicalAction::Confirm).repeated);
+  }
+  manager.update(held, 1.0 / 60.0);
+  CHECK(manager.state().action(LogicalAction::Confirm).repeated);
+  CHECK_EQ(manager.repeat_state(LogicalAction::Confirm), std::uint8_t{2});
+  manager.update(RawInputFrame{}, 1.0 / 60.0);
+  CHECK(manager.action_just_released(LogicalAction::Confirm));
+  CHECK_EQ(manager.repeat_state(LogicalAction::Confirm), std::uint8_t{0});
+  CHECK_NEAR(manager.repeat_timer_seconds(LogicalAction::Confirm), 0.0, 1e-9);
+  manager.update(held, 1.0 / 60.0);
+  CHECK(manager.action_just_pressed(LogicalAction::Confirm));
+  CHECK(!manager.state().action(LogicalAction::Confirm).repeated);
+  // Timed repeat can also be disabled by zero thresholds.
+  InputConfig disabled;
+  disabled.repeat_delay_seconds = 0.0f;
+  InputManager manager2(disabled);
+  for (int i = 0; i < 120; ++i) {
+    manager2.update(held, 1.0 / 60.0);
+    CHECK(!manager2.state().action(LogicalAction::Confirm).repeated);
+  }
+  // Keyboard mapping feeds the same timed repeat path (arrows -> D-pad).
+  RawInputFrame arrow;
+  arrow.keyboard.set(Key::Down);
+  InputManager keyboard_manager;
+  int nav_fires = 0;
+  for (int i = 0; i < 120; ++i) {
+    keyboard_manager.update(arrow, 1.0 / 60.0);
+    if (keyboard_manager.action_repeated(LogicalAction::Down)) {
+      ++nav_fires;
+    }
+  }
+  CHECK_EQ(nav_fires, 11);
+}
+
 TEST(ScriptedBackend, ActionSetSwitchSuppressesEdges) {
   InputManager manager;
   // Press Confirm in GameControls.

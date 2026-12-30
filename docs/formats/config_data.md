@@ -143,7 +143,7 @@ payloads) and is explicitly **not compatible with original UE saves**
 - `dgrs_envelope`: 48-byte little-endian header with `DGRS` magic, version 1,
   JSON encoding tag 1, 32-bit payload length, CRC-32, and SHA-256; 64 MiB
   payload cap; header field offsets total 48 bytes.
-- `paths`: PS4 root `/data/DGR-PS4`, legacy root `/data/drunken-goddess-reflux`,
+- `paths`: PS4 root `/data/DrunkenGoddessReflux`, legacy root `/data/drunken-goddess-reflux`,
   host root `dg-savedata`, `DG_SAVE_DIR` override, DGRS file names
   (`save/profile.sav`, `save/challenge.sav`, `save/system.sav`,
   `config/settings.sav`, `config/achievements.sav`,

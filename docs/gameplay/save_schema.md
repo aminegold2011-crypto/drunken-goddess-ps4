@@ -733,18 +733,18 @@ exe 0x78e9548, exe 0x78f5be0, exe 0x78f1f78, exe 0x78ec170, exe 0x78ed3f0, exe 0
 
 Status: **proposed clean-room format; not run on PS4 hardware in b08**.
 
-Proposed root: `/data/DGR-PS4`. Use the writable per-title homebrew storage area. Path resolution is isolated in one runtime module so the exact mount (/data/DGR-PS4 or a per-title directory) can be confirmed on target hardware. Never read or write original Windows Saved/ paths.
+Root: `/data/DrunkenGoddessReflux` (task p27; matches `platformDefaultSaveRoot("DrunkenGoddessReflux")` = `/data/<app>` so the DGRS `save/` and `config/` paths do not double-append `save`). Use the writable per-title homebrew storage area. Path resolution is isolated in one runtime module so the exact mount can be confirmed on target hardware. Never read or write original Windows Saved/ paths.
 
 ### 8.1 Files
 
 | PS4 path | Replaces (original clue) | Format |
 |---|---|---|
-| `/data/DGR-PS4/save/profile.sav` | Normal-mode BCS_SaveGame (NormalSaveData) + embedded BCS_SearchSaveState | DGRS binary envelope with JSON payload (UTF-8) |
-| `/data/DGR-PS4/save/challenge.sav` | Challenge-mode BCS_SaveGame (ChallengeSaveData) challenge fields | DGRS binary envelope with JSON payload (UTF-8) |
-| `/data/DGR-PS4/save/system.sav` | BCS_SystemSaveGame / SystemData candidate | DGRS binary envelope with JSON payload (UTF-8) |
-| `/data/DGR-PS4/config/settings.sav` | BCS_GameUserSettings (GameUserSettings.ini equivalent) | DGRS binary envelope with JSON payload (UTF-8) |
-| `/data/DGR-PS4/config/achievements.sav` | BCS_AchievementSubsystem local records/stats + pending queue | DGRS binary envelope with JSON payload (UTF-8) |
-| `/data/DGR-PS4/config/benchmark_in_progress.txt` | BacchusBenchmarkInProgress.txt | plain text marker |
+| `/data/DrunkenGoddessReflux/save/profile.sav` | Normal-mode BCS_SaveGame (NormalSaveData) + embedded BCS_SearchSaveState | DGRS binary envelope with JSON payload (UTF-8) |
+| `/data/DrunkenGoddessReflux/save/challenge.sav` | Challenge-mode BCS_SaveGame (ChallengeSaveData) challenge fields | DGRS binary envelope with JSON payload (UTF-8) |
+| `/data/DrunkenGoddessReflux/save/system.sav` | BCS_SystemSaveGame / SystemData candidate | DGRS binary envelope with JSON payload (UTF-8) |
+| `/data/DrunkenGoddessReflux/config/settings.sav` | BCS_GameUserSettings (GameUserSettings.ini equivalent) | DGRS binary envelope with JSON payload (UTF-8) |
+| `/data/DrunkenGoddessReflux/config/achievements.sav` | BCS_AchievementSubsystem local records/stats + pending queue | DGRS binary envelope with JSON payload (UTF-8) |
+| `/data/DrunkenGoddessReflux/config/benchmark_in_progress.txt` | BacchusBenchmarkInProgress.txt | plain text marker |
 
 ### 8.2 Envelope
 

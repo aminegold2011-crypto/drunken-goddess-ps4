@@ -6,6 +6,13 @@ pipeline was run locally in full. PS4 hardware install/launch is **Unverified**
 application shell) had not landed when s12 was delivered; section 6 documents
 the binding seam that keeps this entry point ready for r11.
 
+**Task p21 update:** `scripts/ps4/ci/build-ps4-runtime.sh` now defaults to
+`DG_RENDER_PS4_GNM=ON`, prepares `opengnm-psbc` + the five validated `.sb`
+shaders + `libopengnm.a` via `scripts/ps4/ci/gnm_prepare.sh`, links the real
+OpenGNM backend into `drunken_goddess`, and stages the `.sb` shaders under
+`assets/shaders/` (`/app0/assets/shaders`). See section 4.1 and
+`docs/ps4/gnm_activation.md`.
+
 ## 1. Components and CMake wiring
 
 | File | Target | Notes |
@@ -29,9 +36,10 @@ drunken_goddess runtime ELF + fake PKG build"). It runs
 `scripts/ps4/ci/build-ps4-runtime.sh` and uploads `$PS4_OUT_DIR` as artifact
 `ps4-runtime-${{ github.run_id }}-${{ github.run_attempt }}` (14-day retention),
 publishing `build-info.txt`, `SHA256SUMS.txt` and the PKG log tail in the job
-summary. The workflow did not need structural changes; the script now also
-records and asserts the ELF's dynamic dependencies, undefined imports and the
-`s12` entry symbol `main`.
+summary. Since p21 the job installs `python3-yaml`, `python3-mako` and pinned
+glslang 16.7.0 (timeout raised to 45 min) so the script can build PSBC and the
+GNM `.sb` shaders; the script also records and asserts the ELF's dynamic
+dependencies, undefined imports and the `s12` entry symbol `main`.
 
 ## 2. Entry flow and lifecycle
 
@@ -69,9 +77,11 @@ Frame loop (`RuntimeFacade::pump`):
   renderer `beginFrame(black)`/`endFrame()` pair (errors logged once), invokes
   the frame observer, then sleeps the remaining time toward a 60 Hz period
   (`1e9 / 60` ns) when `pace_frames` is enabled.
-* `exitRequested()` currently always returns `false`: on a console the shell is
-  expected to run until the system terminates the process. A bounded run is
-  available through `RuntimeFacadeOptions::maxFrames` (used by host tests).
+* `exitRequested()` returns `true` when `--replay PATH` input reaches the end of
+  the replay or reports a recorded-logical-state mismatch (p27); without a
+  replay it returns `false` and the console shell runs until the system
+  terminates the process. A bounded run is also available through
+  `RuntimeFacadeOptions::maxFrames` (used by host tests).
 * Shutdown always runs for every attempted phase in reverse order
   (`shutdownTitle` -> `shutdownPackage` -> `shutdownPlatform`) and is
   idempotent.
@@ -83,18 +93,23 @@ Frame loop (`RuntimeFacade::pump`):
 | `/app0/eboot.bin` | platform | Packaged executable path reported by `platformExecutablePath()`; no relative paths on PS4. |
 | `/app0/assets` | `AssetRegistry::mount` | Default asset root; expects `/app0/assets/manifest.json` (schema `dg.asset-manifest/1`, see `docs/ps4/asset_pipeline.md`). Missing/invalid manifest logs a warning and startup continues with assets unmounted. |
 | `/app0/movies/prepared_movies_manifest.json` | `VideoService` | First probe. Fallbacks: `/app0/assets/prepared_movies_manifest.json`, `/app0/prepared_movies_manifest.json`; an explicit `movies_manifest_path` overrides the probe list. |
-| `/data/DrunkenGoddessReflux/save` | persistence | Platform default save root for `appName="DrunkenGoddessReflux"` (`resolveAppPaths`). `save_root_override` can replace it in `Ps4RuntimeConfig`. |
-| root-relative persistence files | `PersistencePaths` | `PersistencePaths` joins `save/profile.sav`, `save/challenge.sav`, `save/system.sav`, `save/slots/slot_0..15.sav`, `config/settings.sav`, `config/achievements.sav`, `config/benchmark_in_progress.txt` under the resolved root. With the default PS4 root, the `save/...` entries therefore resolve one level deeper (`/data/DrunkenGoddessReflux/save/save/...`) and config entries under `/data/DrunkenGoddessReflux/save/config/...`. This is inherited from the existing persistence/platform path composition; verify on hardware or change via the existing persistence path options. |
+| `/data/DrunkenGoddessReflux` | persistence | Platform default save root for `appName="DrunkenGoddessReflux"` (`resolveAppPaths`; p27 removed the extra `save` level). `save_root_override` (`--save-root PATH`) can replace it in `Ps4RuntimeConfig`; `$DG_SAVE_DIR` is the environment override. See `docs/ps4/p27_input_save_persistence.md`. |
+| root-relative persistence files | `PersistencePaths` | `PersistencePaths` joins `save/profile.sav`, `save/challenge.sav`, `save/system.sav`, `save/slots/slot_0..15.sav`, `config/settings.sav`, `config/achievements.sav`, `config/benchmark_in_progress.txt` under the resolved root, so the default PS4 paths are `/data/DrunkenGoddessReflux/save/...` and `/data/DrunkenGoddessReflux/config/...`. `src/save/src/save_io.cpp` uses `sceKernel*` file I/O on Orbis (atomic temp+fsync+rename). Hardware verification is console-PENDING (`P27-CON-03`/`04`). |
 | `/data/drunken-goddess-reflux` | persistence | Default read-only legacy d09 migration source on PS4 (`legacy_root`); skipped if empty. |
 | `/temp0/DrunkenGoddessReflux/cache` | platform | Regenerable cache root; log directory is `<cacheDir>/logs`, so default telemetry is `/temp0/DrunkenGoddessReflux/cache/logs/telemetry.log`. |
 
-The `ps4-runtime` job packages only `eboot.bin`, `sce_sys/param.sfo`,
-`sce_sys/icon0.png` and the `sce_module` stubs; it does **not** stage
-`/app0/assets` or movie manifests. The runtime tolerates that (warnings, idle
-video, empty asset registry). Asset-enabled builds need the full clean-room
-package pipeline (`docs/ps4/packaging.md` and the `ps4-full-package` job).
+The `ps4-runtime` job packages `eboot.bin`, `sce_sys/param.sfo`,
+`sce_sys/icon0.png`, the `sce_module` stubs, and (since p21, `DG_RENDER_PS4_GNM=ON`
+default) the five validated `.sb` shaders under `assets/shaders/`
+(`/app0/assets/shaders`). It does **not** stage the asset manifest/packs,
+movie manifests or other `/app0/assets` content; the runtime tolerates that
+(warnings, idle video, empty asset registry). Asset-enabled builds use the full
+clean-room package pipeline (`docs/ps4/packaging.md` and the
+`ps4-full-package` job).
 
 ## 4. Cross-built binary layout and imports (local evidence)
+
+### 4.0 Original s12 build (GNM OFF, historical)
 
 Built locally on Windows with Git Bash using OpenOrbis v0.5.4
 (`C:/Users/RDP/AppData/Local/Temp/opencode/openorbis`), Clang 20.1.8, LLD
@@ -166,8 +181,39 @@ symbols with 0 unresolved.
   `poll`, `pthread_create`, `pthread_mutex_*`, `sce` wrappers are resolved by
   the OpenOrbis stub libraries at link time (the s09 cross-compile audit allows
   these six libraries). `sceGnmSubmitDone` is referenced by the PS4 video flip
-  path (`src/video/ps4_videoout.cpp`); the GNM renderer backend remains OFF by
-  default (`DG_RENDER_PS4_GNM=OFF`) and the shell uses the Software renderer.
+  path (`src/video/ps4_videoout.cpp`); this s12 build used the nullptr GCM hook
+  stub (`DG_RENDER_PS4_GNM=OFF`, now a non-default diagnostic option).
+
+### 4.1 Current GNM ON default build (task p21, 2026-12-30)
+
+`bash scripts/ps4/ci/build-ps4-runtime.sh` with GNM ON (the default) on the
+same Windows host path, OpenOrbis v0.5.4, clang/LLD 20.1.8, CMake 3.31.6,
+MinGW gcc 14.2.0 for PSBC, glslang 16.7.0 (`PS4_PSBC_WORK`/`PS4_PSBC_DIST`
+caches):
+
+| Artifact | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `drunken_goddess.elf` | 4,212,768 | `796913c1cd43c978765925d1bd8e4a6f176817a3401493d58fce56aed5aca92c` |
+| `drunken_goddess.oelf` | 4,330,960 | `9c62a36cdd7054cbf1b260a29904a15974e3761c2c9ccd2e0a6028ec352aef38` |
+| `drunken_goddess.eboot.bin` | 3,142,032 | `b2272b1c0f27e2a4c8983e176fc12d5933e87c9dc83d5f1234801d9c5d78a46d` |
+| `IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg` | 6,619,136 | `b43aafb6cbbd3f8e3712d3c200021d22c82b9272c34e8ad920ce513642823f19` |
+
+`build-info.txt`: `render_ps4_gnm=ON`, `gnm_backend=opengnm`, `psbc_sha256=2f4bd85a…`,
+`libopengnm_sha256=fd82adff…`, `shader_manifest_sha256=604c4ca8…`,
+`shader_sb_count=5`, `shaders_console_path=/app0/assets/shaders`,
+`pkg_validate_ok_checks=28`, `packaging=ok`. The ELF keeps the same six
+`DT_NEEDED` libraries and `main`, and now has 141 named undefined dynamic
+symbols (77 `sce*`), adding 14 `sceGnm*` imports (including
+`sceGnmSubmitAndFlipCommandBuffers`, `sceGnmSubmitDone`,
+`sceGnmSetEmbeddedVsShader`, `sceGnmSetEmbeddedPsShader`, `sceGnmFlushGarlic`
+and the `sceGnmDraw*` family) and 11 `sceVideoOut*` imports. Embedded shader
+markers `clear.frag.sb`, `dg_2d.vert.sb`, `dg_2d.frag.sb` are asserted by the
+script; the fake PKG extracts the five `.sb` files under
+`uroot/assets/shaders/` with the hashes in `docs/ps4/gnm_activation.md`.
+A regression run with `PS4_RENDER_PS4_GNM=OFF` still succeeds (ELF 4,051,960
+bytes, 118 named imports, 54 `sce*`). Full details and the standalone
+`dg_ps4_firstlight`/`dg_ps4_ui2d`/`dg_ps4_video_smoke` artifacts are in
+`docs/ps4/gnm_activation.md`; console execution remains pending.
 
 ## 5. Console run steps
 
@@ -232,7 +278,11 @@ against yet. The intended seam is small and keeps r11 host-buildable:
   1/1 passed).
 * PS4: `scripts/ps4/ci/build-ps4-runtime.sh` completed the ELF -> OELF/eboot ->
   fake PKG pipeline (28/28 `pkg_validate` checks OK).
-* Workflow: `python scripts/ps4/ci/validate-workflow.py` -> OK (51 steps, 4
+* Workflow: `python scripts/ps4/ci/validate-workflow.py` -> OK (53 steps, 4
   pinned actions, 0 errors).
-* See `reports/tasks/s12.md` for the complete command/result log and the
+* p21 (2026-12-30): GNM ON default runtime build passed (28/28 `pkg_validate`,
+  141 named imports / 77 `sce*`, five `.sb` under `/app0/assets/shaders`);
+  `PS4_RENDER_PS4_GNM=OFF` regression passed; full-package fixture mode passed
+  (`status=ok`, 20/20 extract matched). See `docs/ps4/gnm_activation.md`.
+* See `reports/tasks/s12.md` for the complete s12 command/result log and the
   upstream host-build caveat encountered on this runner.

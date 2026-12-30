@@ -1104,7 +1104,7 @@ class SaveSchemaTests(unittest.TestCase):
         self.assertTrue(compat["clean_room_only"])
         self.assertFalse(compat["compatible_with_original_saves"])
         paths = self.p["paths"]
-        self.assertEqual(paths["ps4_root"], "/data/DGR-PS4")
+        self.assertEqual(paths["ps4_root"], "/data/DrunkenGoddessReflux")
         self.assertEqual(paths["ps4_legacy_root"], "/data/drunken-goddess-reflux")
         self.assertEqual(paths["host_root"], "dg-savedata")
         self.assertEqual(paths["env_override"], "DG_SAVE_DIR")

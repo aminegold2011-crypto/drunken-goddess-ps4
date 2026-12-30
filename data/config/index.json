@@ -41,14 +41,14 @@
     },
     {
       "asset_path": "data/config/save_schema",
-      "bytes": 49914,
+      "bytes": 49927,
       "dataset": "save_schema",
       "payload_file": "data/config/save_schema.json",
       "priority": 8,
       "residency": "resident",
       "schema": "dg.config.save_schema/1",
       "schema_file": "schemas/config/save_schema.schema.json",
-      "sha256": "8b48817ed3b462fcf8281f791d86784580ce01d0220c468b50c8778d67a157b7"
+      "sha256": "c0322ab3677e182e15b735a380a60db54b4659197839e3d7f4d235724a4aacaa"
     },
     {
       "asset_path": "data/config/replay_version",
@@ -59,7 +59,7 @@
       "residency": "ondemand",
       "schema": "dg.config.replay_version/1",
       "schema_file": "schemas/config/replay_version.schema.json",
-      "sha256": "68c9660a3aa3d7363501da804d0f2fc787583a5f4fc07c2731d889ad22fcc358"
+      "sha256": "337ae06453363ae18252fce16284e03753941f9dac6de52839e75c6d3b25e12c"
     }
   ],
   "fragment": "analysis/config/config_fragment.json",
@@ -68,9 +68,9 @@
   "schema": "dg.config.index/1",
   "sources": [
     {
-      "bytes": 6583,
+      "bytes": 9981,
       "path": "CMakeLists.txt",
-      "sha256": "2429d2cfa145945ccb7dc7f7713eaad5d5e03f4541c696de6ba4a00a80af59cc"
+      "sha256": "65b94abe5af0e2d67c05bcb405d0762e8b18c37da83a5c2191f36496dbef9ac0"
     },
     {
       "bytes": 19523,
@@ -88,9 +88,9 @@
       "sha256": "e2ed7d67c43ed95b1d623d75a95f2d654b364b684d3ca4e7023a7cafa901b108"
     },
     {
-      "bytes": 322113,
+      "bytes": 322217,
       "path": "analysis/gameplay/save_schema.json",
-      "sha256": "c1290a611e45746d7d7ff282b86a97dff98400066a211b3bec1f9cc81579cbf7"
+      "sha256": "7ee28de3b4b9ace9b89ff0823e4aa91a905bcead13fb732c056670d6785baad5"
     },
     {
       "bytes": 701169,
@@ -108,9 +108,9 @@
       "sha256": "2d0a4858e23551807c5533aa64a36a3396aaf4e8909f71bda5042e98bafc4fa3"
     },
     {
-      "bytes": 18886,
+      "bytes": 19193,
       "path": "docs/replay_format.md",
-      "sha256": "f4f9684d03587c93c54ff210108ed9a9483b376e20f3e0cb8c2f3716abcd41a5"
+      "sha256": "32476d499848705015b530cf3dfc82a342a9b1765c2190d1918331daa043108f"
     },
     {
       "bytes": 7135,
@@ -178,9 +178,9 @@
       "sha256": "6f7dd86e57d16a94f810c27f2813cffb42db187516b2225b35ab7337dc080484"
     },
     {
-      "bytes": 2740,
+      "bytes": 2814,
       "path": "src/save/include/dg/save/paths.hpp",
-      "sha256": "0d4c59324179de65001a61d1d3c79ef453f104b4936f407a96b01a24288788da"
+      "sha256": "0ad6edf58aca01245bd6e8d72c204b45d6b6a430514ca49eb3833d7542597d6a"
     },
     {
       "bytes": 22973,

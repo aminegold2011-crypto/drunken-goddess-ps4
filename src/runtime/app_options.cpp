@@ -133,8 +133,14 @@ std::string app_usage_text(const std::string& program_name) {
      << "  --manifest <name>          manifest file name under --assets (default manifest.json)\n"
      << "  --strict-assets            boot assets must exist in AssetRegistry (no synthetic fallback)\n"
      << "  --asset-probe <id>         load one AssetRegistry entry and report size/sha256\n"
-     << "  --save-dir <dir>           persist boot/save state on disk via PersistenceService\n"
-     << "  --cache-dir <dir>          cache root override for --save-dir\n"
+     << "  --save-dir <dir>           BCS save root on disk (SystemData.sav; recovered p12/p73)\n"
+     << "  --config-dir <dir>         directory holding GameUserSettings.ini (recovered BCS settings)\n"
+     << "  --local-app-data <dir>     recovered host LOCALAPPDATA root for BCS save/INI paths\n"
+     << "  --cache-dir <dir>          legacy option accepted with --save-dir (unused by BCS store)\n"
+     << "  --audio-manifest <file>    audio cue manifest (default <data-root>/data/audio/audio_cue_manifest.json)\n"
+     << "  --audio-assets <dir>       converted PCM root (<asset_id>.wav); missing assets stay silent\n"
+     << "  --record-replay <file>     record raw input frames to a DGRP v1 replay (.dgrp binary / .json)\n"
+     << "  --replay <file>            replay a DGRP v1 replay with recovered input timing and verify\n"
      << "  --video-manifest <file>    validate an r21 prepared movies manifest via VideoService\n"
      << "  --video-root <dir>         /app0 payload root for --video-manifest\n"
      << "  --skip-boot-flow           seed in-memory save as already booted + language saved\n"
@@ -160,7 +166,8 @@ std::string app_usage_text(const std::string& program_name) {
      << "  -V, --version              show version/build banner\n"
      << "\n"
      << "exit codes: 0 ok, 1 runtime error, 2 usage error, 3 golden mismatch,\n"
-     << "            4 replay golden verification failed, 5 self-test failed.\n";
+     << "            4 replay golden verification failed, 5 self-test failed,\n"
+     << "            6 replay verification failed.\n";
   return os.str();
 }
 
@@ -287,6 +294,18 @@ AppParseResult parse_app_options(const std::vector<std::string>& args) {
       if (!take_value(opt.save_dir)) return result;
     } else if (arg == "--cache-dir") {
       if (!take_value(opt.cache_dir)) return result;
+    } else if (arg == "--config-dir") {
+      if (!take_value(opt.config_dir)) return result;
+    } else if (arg == "--local-app-data") {
+      if (!take_value(opt.local_app_data)) return result;
+    } else if (arg == "--audio-manifest") {
+      if (!take_value(opt.audio_manifest)) return result;
+    } else if (arg == "--audio-assets") {
+      if (!take_value(opt.audio_assets)) return result;
+    } else if (arg == "--record-replay") {
+      if (!take_value(opt.record_replay_path)) return result;
+    } else if (arg == "--replay") {
+      if (!take_value(opt.replay_path)) return result;
     } else if (arg == "--video-manifest") {
       if (!take_value(opt.video_manifest)) return result;
     } else if (arg == "--video-root") {
@@ -367,8 +386,21 @@ AppParseResult parse_app_options(const std::vector<std::string>& args) {
   }
 
   // Cross-option validation.
-  if (opt.skip_boot_flow && !opt.save_dir.empty()) {
-    return fail("--skip-boot-flow seeds an in-memory save and cannot be combined with --save-dir");
+  if (opt.skip_boot_flow &&
+      (!opt.save_dir.empty() || !opt.local_app_data.empty())) {
+    return fail("--skip-boot-flow seeds an in-memory save and cannot be combined with --save-dir or --local-app-data");
+  }
+  if (!opt.record_replay_path.empty() && !opt.replay_path.empty()) {
+    return fail("--record-replay and --replay cannot be combined");
+  }
+  if (!opt.replay_path.empty() && !opt.script_path.empty()) {
+    return fail("--replay supplies recorded input and cannot be combined with --script");
+  }
+  if (!opt.record_replay_path.empty() && trim_copy(opt.record_replay_path).empty()) {
+    return fail("--record-replay path must not be empty");
+  }
+  if (!opt.replay_path.empty() && trim_copy(opt.replay_path).empty()) {
+    return fail("--replay path must not be empty");
   }
   if (!opt.framebuffer_path.empty() && opt.backend != AppBackend::Software) {
     return fail("--framebuffer requires --backend software");

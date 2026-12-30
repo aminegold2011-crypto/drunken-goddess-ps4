@@ -56,6 +56,7 @@ REQUIRED_MODULE_TESTS: Dict[str, Tuple[str, ...]] = {
         "renderer_host",
         "ps4_gnm_backend_host",
         "ps4_video_presenter_host",
+        "gnm_scene3d_host",
     ),
     "video": (
         "dg_video_tests",
@@ -168,7 +169,12 @@ REQUIRED_MODULE_TESTS: Dict[str, Tuple[str, ...]] = {
     "avsync": ("dg_avsync_tests",),
     "probe": ("dg_ps4_probe_tests",),
     "settings_ui": ("dg_settings_ui_tests",),
-    "ps4_app": ("dg_ps4_app_tests",),
+    "ps4_app": (
+        "dg_ps4_app_tests",
+        "dg_replay_runtime_input_tests",
+        "dg_ps4_paths_tests",
+        "dg_ps4_window_fallback_tests",
+    ),
     "runtime": (
         "dg_vertical_slice_tests",
         "vertical_slice_cli_golden",

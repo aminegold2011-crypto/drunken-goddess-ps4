@@ -1,0 +1,858 @@
+{
+  "schema": "dgps4.p23_parity.v1",
+  "generator": "tools/rendering/p23_evidence.py",
+  "captures": {
+    "bar_scene": {
+      "width": 960,
+      "height": 540,
+      "png_sha256": "f3e4553bb9a69e1d37798e1787beeed7aa7ac8e7b8c0d1946e495223a12323c8",
+      "ppm": "captures/bar_scene.ppm",
+      "ppm_bytes": 1555215,
+      "render": {
+        "draw_calls": 271,
+        "triangles_submitted": 1198888,
+        "overlay_draws": 0,
+        "render_ms": 233.083
+      },
+      "gnm_plan": {
+        "draws": 271,
+        "overlay_draws": 0,
+        "unique_meshes": 79,
+        "unique_textures": 87,
+        "logical_gpu_bytes": 411229920
+      }
+    },
+    "bar_fam_standby_f0": {
+      "width": 960,
+      "height": 540,
+      "png_sha256": "6bd44d4e3ca40b336439cd46afaed8b9b251b5c204a47b4abe69921efeeb1f0a",
+      "ppm": "captures/bar_fam_standby_f0.ppm",
+      "ppm_bytes": 1555215,
+      "render": {
+        "draw_calls": 271,
+        "triangles_submitted": 1198888,
+        "overlay_draws": 2,
+        "render_ms": 284.494
+      },
+      "gnm_plan": {
+        "draws": 271,
+        "overlay_draws": 2,
+        "unique_meshes": 79,
+        "unique_textures": 89,
+        "logical_gpu_bytes": 429304308
+      }
+    },
+    "bar_fam_standby_f3": {
+      "width": 960,
+      "height": 540,
+      "png_sha256": "a8dd8f40caa29387a533a2c6323e4f7e7dc9cb6dab72e61e29645d40df88cbd2",
+      "render": {
+        "draw_calls": 271,
+        "triangles_submitted": 1198888,
+        "overlay_draws": 2,
+        "render_ms": 350.159
+      },
+      "gnm_plan": {
+        "draws": 271,
+        "overlay_draws": 2,
+        "unique_meshes": 79,
+        "unique_textures": 89,
+        "logical_gpu_bytes": 429304308
+      }
+    },
+    "bar_trick_overlay": {
+      "width": 960,
+      "height": 540,
+      "png_sha256": "33df4682173284245fd311174f83bdc6ae2a8bde67605401863947bd66e84f9f",
+      "ppm": "captures/bar_trick_overlay.ppm",
+      "ppm_bytes": 1555215,
+      "render": {
+        "draw_calls": 271,
+        "triangles_submitted": 1198888,
+        "overlay_draws": 1,
+        "render_ms": 250.899
+      },
+      "gnm_plan": {
+        "draws": 271,
+        "overlay_draws": 1,
+        "unique_meshes": 79,
+        "unique_textures": 88,
+        "logical_gpu_bytes": 449467680
+      }
+    },
+    "bar_ghost_overlay": {
+      "width": 960,
+      "height": 540,
+      "png_sha256": "18db622f5a2dc7c929f58eb344671142feff9151afead50b7a6eecef1c176669",
+      "render": {
+        "draw_calls": 271,
+        "triangles_submitted": 1198888,
+        "overlay_draws": 1,
+        "render_ms": 241.283
+      },
+      "gnm_plan": {
+        "draws": 271,
+        "overlay_draws": 1,
+        "unique_meshes": 79,
+        "unique_textures": 88,
+        "logical_gpu_bytes": 441602528
+      }
+    },
+    "bar_scene_1080p": {
+      "width": 1920,
+      "height": 1080,
+      "png_sha256": "a395e5d2a9128f8da8947edadf43d834247234414d79657b7af58de6f90c25df",
+      "render": {
+        "draw_calls": 271,
+        "triangles_submitted": 1198888,
+        "overlay_draws": 0,
+        "render_ms": 444.438
+      },
+      "gnm_plan": {
+        "draws": 271,
+        "overlay_draws": 0,
+        "unique_meshes": 79,
+        "unique_textures": 87,
+        "logical_gpu_bytes": 411229920
+      }
+    }
+  },
+  "references": [
+    {
+      "file": "030_walk_03.png",
+      "width": 960,
+      "height": 540,
+      "sha256": "6c702838fbdf4a4164d6dc038a7a7805c448271bfa8a4ecae3a4ff7fa2d93800"
+    },
+    {
+      "file": "043_event_drink_a.png",
+      "width": 960,
+      "height": 540,
+      "sha256": "8410e2b4c3460919061a0c158262c29be58717d1de050b763d7e2710e75bf012"
+    },
+    {
+      "file": "057_bar_idle_1.png",
+      "width": 960,
+      "height": 540,
+      "sha256": "d60cbdb9dd69fc0286256bc49845b799efe33178846e99170f217855d34e3b10"
+    },
+    {
+      "file": "058_bar_viewhand.png",
+      "width": 960,
+      "height": 540,
+      "sha256": "df1e5abd02bf3abda99a76abdb6ad4e79abddeadaa540ab7b49995939f2d72cb"
+    },
+    {
+      "file": "082_drink_viewstatus.png",
+      "width": 960,
+      "height": 540,
+      "sha256": "6fc106f78f80f074877ed34dac6503cc4838bd0081e1d1e408c777848b019492"
+    },
+    {
+      "file": "107_puke_wait1.png",
+      "width": 960,
+      "height": 540,
+      "sha256": "ce90a552471d99bae05f7d343055614f1224e33a62021180d744289dc9c8642e"
+    }
+  ],
+  "pairs": [
+    {
+      "mean_abs_diff_0_255": 72.7248,
+      "rmse": 96.0659,
+      "psnr_db": 8.4794,
+      "frac_pixels_any_channel_diff_gt32": 0.778771,
+      "luma_mean_capture": 90.2093,
+      "luma_mean_ref": 62.8984,
+      "luma_std_capture": 77.0325,
+      "luma_std_ref": 56.2419,
+      "luma_hist16_intersection": 0.527998,
+      "rgb_mean_capture": [
+        100.763,
+        86.507,
+        81.47
+      ],
+      "rgb_mean_ref": [
+        84.214,
+        51.784,
+        64.207
+      ],
+      "capture": "bar_scene",
+      "reference": "030_walk_03.png"
+    },
+    {
+      "mean_abs_diff_0_255": 80.1367,
+      "rmse": 106.908,
+      "psnr_db": 7.5506,
+      "frac_pixels_any_channel_diff_gt32": 0.805114,
+      "luma_mean_capture": 90.2093,
+      "luma_mean_ref": 54.0472,
+      "luma_std_capture": 77.0325,
+      "luma_std_ref": 63.253,
+      "luma_hist16_intersection": 0.458312,
+      "rgb_mean_capture": [
+        100.763,
+        86.507,
+        81.47
+      ],
+      "rgb_mean_ref": [
+        66.893,
+        47.152,
+        56.174
+      ],
+      "capture": "bar_scene",
+      "reference": "043_event_drink_a.png"
+    },
+    {
+      "mean_abs_diff_0_255": 82.3718,
+      "rmse": 109.1064,
+      "psnr_db": 7.3738,
+      "frac_pixels_any_channel_diff_gt32": 0.822608,
+      "luma_mean_capture": 90.2093,
+      "luma_mean_ref": 68.4901,
+      "luma_std_capture": 77.0325,
+      "luma_std_ref": 66.4578,
+      "luma_hist16_intersection": 0.491869,
+      "rgb_mean_capture": [
+        100.763,
+        86.507,
+        81.47
+      ],
+      "rgb_mean_ref": [
+        88.957,
+        57.764,
+        69.758
+      ],
+      "capture": "bar_scene",
+      "reference": "057_bar_idle_1.png"
+    },
+    {
+      "mean_abs_diff_0_255": 82.9709,
+      "rmse": 109.5018,
+      "psnr_db": 7.3424,
+      "frac_pixels_any_channel_diff_gt32": 0.828304,
+      "luma_mean_capture": 90.2093,
+      "luma_mean_ref": 68.9204,
+      "luma_std_capture": 77.0325,
+      "luma_std_ref": 67.2805,
+      "luma_hist16_intersection": 0.481644,
+      "rgb_mean_capture": [
+        100.763,
+        86.507,
+        81.47
+      ],
+      "rgb_mean_ref": [
+        89.046,
+        58.387,
+        70.07
+      ],
+      "capture": "bar_scene",
+      "reference": "058_bar_viewhand.png"
+    },
+    {
+      "mean_abs_diff_0_255": 73.7194,
+      "rmse": 99.9257,
+      "psnr_db": 8.1373,
+      "frac_pixels_any_channel_diff_gt32": 0.77653,
+      "luma_mean_capture": 90.2093,
+      "luma_mean_ref": 51.8308,
+      "luma_std_capture": 77.0325,
+      "luma_std_ref": 54.0166,
+      "luma_hist16_intersection": 0.463355,
+      "rgb_mean_capture": [
+        100.763,
+        86.507,
+        81.47
+      ],
+      "rgb_mean_ref": [
+        67.645,
+        43.787,
+        51.673
+      ],
+      "capture": "bar_scene",
+      "reference": "082_drink_viewstatus.png"
+    },
+    {
+      "mean_abs_diff_0_255": 72.3024,
+      "rmse": 98.9705,
+      "psnr_db": 8.2207,
+      "frac_pixels_any_channel_diff_gt32": 0.754309,
+      "luma_mean_capture": 90.2093,
+      "luma_mean_ref": 54.2656,
+      "luma_std_capture": 77.0325,
+      "luma_std_ref": 60.8173,
+      "luma_hist16_intersection": 0.476478,
+      "rgb_mean_capture": [
+        100.763,
+        86.507,
+        81.47
+      ],
+      "rgb_mean_ref": [
+        68.682,
+        46.681,
+        55.569
+      ],
+      "capture": "bar_scene",
+      "reference": "107_puke_wait1.png"
+    },
+    {
+      "mean_abs_diff_0_255": 68.6383,
+      "rmse": 91.0175,
+      "psnr_db": 8.9483,
+      "frac_pixels_any_channel_diff_gt32": 0.779913,
+      "luma_mean_capture": 89.5747,
+      "luma_mean_ref": 62.8984,
+      "luma_std_capture": 72.3046,
+      "luma_std_ref": 56.2419,
+      "luma_hist16_intersection": 0.648893,
+      "rgb_mean_capture": [
+        106.909,
+        82.442,
+        80.448
+      ],
+      "rgb_mean_ref": [
+        84.214,
+        51.784,
+        64.207
+      ],
+      "capture": "bar_fam_standby_f0",
+      "reference": "030_walk_03.png"
+    },
+    {
+      "mean_abs_diff_0_255": 79.8108,
+      "rmse": 103.3254,
+      "psnr_db": 7.8467,
+      "frac_pixels_any_channel_diff_gt32": 0.807442,
+      "luma_mean_capture": 89.5747,
+      "luma_mean_ref": 54.0472,
+      "luma_std_capture": 72.3046,
+      "luma_std_ref": 63.253,
+      "luma_hist16_intersection": 0.538445,
+      "rgb_mean_capture": [
+        106.909,
+        82.442,
+        80.448
+      ],
+      "rgb_mean_ref": [
+        66.893,
+        47.152,
+        56.174
+      ],
+      "capture": "bar_fam_standby_f0",
+      "reference": "043_event_drink_a.png"
+    },
+    {
+      "mean_abs_diff_0_255": 81.9688,
+      "rmse": 105.4897,
+      "psnr_db": 7.6666,
+      "frac_pixels_any_channel_diff_gt32": 0.820006,
+      "luma_mean_capture": 89.5747,
+      "luma_mean_ref": 68.4901,
+      "luma_std_capture": 72.3046,
+      "luma_std_ref": 66.4578,
+      "luma_hist16_intersection": 0.56055,
+      "rgb_mean_capture": [
+        106.909,
+        82.442,
+        80.448
+      ],
+      "rgb_mean_ref": [
+        88.957,
+        57.764,
+        69.758
+      ],
+      "capture": "bar_fam_standby_f0",
+      "reference": "057_bar_idle_1.png"
+    },
+    {
+      "mean_abs_diff_0_255": 82.1845,
+      "rmse": 105.7405,
+      "psnr_db": 7.646,
+      "frac_pixels_any_channel_diff_gt32": 0.822124,
+      "luma_mean_capture": 89.5747,
+      "luma_mean_ref": 68.9204,
+      "luma_std_capture": 72.3046,
+      "luma_std_ref": 67.2805,
+      "luma_hist16_intersection": 0.554425,
+      "rgb_mean_capture": [
+        106.909,
+        82.442,
+        80.448
+      ],
+      "rgb_mean_ref": [
+        89.046,
+        58.387,
+        70.07
+      ],
+      "capture": "bar_fam_standby_f0",
+      "reference": "058_bar_viewhand.png"
+    },
+    {
+      "mean_abs_diff_0_255": 71.8848,
+      "rmse": 94.2553,
+      "psnr_db": 8.6447,
+      "frac_pixels_any_channel_diff_gt32": 0.79178,
+      "luma_mean_capture": 89.5747,
+      "luma_mean_ref": 51.8308,
+      "luma_std_capture": 72.3046,
+      "luma_std_ref": 54.0166,
+      "luma_hist16_intersection": 0.549012,
+      "rgb_mean_capture": [
+        106.909,
+        82.442,
+        80.448
+      ],
+      "rgb_mean_ref": [
+        67.645,
+        43.787,
+        51.673
+      ],
+      "capture": "bar_fam_standby_f0",
+      "reference": "082_drink_viewstatus.png"
+    },
+    {
+      "mean_abs_diff_0_255": 72.1334,
+      "rmse": 96.8559,
+      "psnr_db": 8.4083,
+      "frac_pixels_any_channel_diff_gt32": 0.756103,
+      "luma_mean_capture": 89.5747,
+      "luma_mean_ref": 54.2656,
+      "luma_std_capture": 72.3046,
+      "luma_std_ref": 60.8173,
+      "luma_hist16_intersection": 0.574711,
+      "rgb_mean_capture": [
+        106.909,
+        82.442,
+        80.448
+      ],
+      "rgb_mean_ref": [
+        68.682,
+        46.681,
+        55.569
+      ],
+      "capture": "bar_fam_standby_f0",
+      "reference": "107_puke_wait1.png"
+    },
+    {
+      "mean_abs_diff_0_255": 68.76,
+      "rmse": 91.1221,
+      "psnr_db": 8.9383,
+      "frac_pixels_any_channel_diff_gt32": 0.779412,
+      "luma_mean_capture": 89.7579,
+      "luma_mean_ref": 62.8984,
+      "luma_std_capture": 72.3871,
+      "luma_std_ref": 56.2419,
+      "luma_hist16_intersection": 0.649419,
+      "rgb_mean_capture": [
+        107.149,
+        82.596,
+        80.627
+      ],
+      "rgb_mean_ref": [
+        84.214,
+        51.784,
+        64.207
+      ],
+      "capture": "bar_fam_standby_f3",
+      "reference": "030_walk_03.png"
+    },
+    {
+      "mean_abs_diff_0_255": 79.8639,
+      "rmse": 103.3729,
+      "psnr_db": 7.8427,
+      "frac_pixels_any_channel_diff_gt32": 0.806989,
+      "luma_mean_capture": 89.7579,
+      "luma_mean_ref": 54.0472,
+      "luma_std_capture": 72.3871,
+      "luma_std_ref": 63.253,
+      "luma_hist16_intersection": 0.538972,
+      "rgb_mean_capture": [
+        107.149,
+        82.596,
+        80.627
+      ],
+      "rgb_mean_ref": [
+        66.893,
+        47.152,
+        56.174
+      ],
+      "capture": "bar_fam_standby_f3",
+      "reference": "043_event_drink_a.png"
+    },
+    {
+      "mean_abs_diff_0_255": 82.1905,
+      "rmse": 105.6976,
+      "psnr_db": 7.6495,
+      "frac_pixels_any_channel_diff_gt32": 0.821034,
+      "luma_mean_capture": 89.7579,
+      "luma_mean_ref": 68.4901,
+      "luma_std_capture": 72.3871,
+      "luma_std_ref": 66.4578,
+      "luma_hist16_intersection": 0.560648,
+      "rgb_mean_capture": [
+        107.149,
+        82.596,
+        80.627
+      ],
+      "rgb_mean_ref": [
+        88.957,
+        57.764,
+        69.758
+      ],
+      "capture": "bar_fam_standby_f3",
+      "reference": "057_bar_idle_1.png"
+    },
+    {
+      "mean_abs_diff_0_255": 82.386,
+      "rmse": 105.9362,
+      "psnr_db": 7.6299,
+      "frac_pixels_any_channel_diff_gt32": 0.82287,
+      "luma_mean_capture": 89.7579,
+      "luma_mean_ref": 68.9204,
+      "luma_std_capture": 72.3871,
+      "luma_std_ref": 67.2805,
+      "luma_hist16_intersection": 0.554952,
+      "rgb_mean_capture": [
+        107.149,
+        82.596,
+        80.627
+      ],
+      "rgb_mean_ref": [
+        89.046,
+        58.387,
+        70.07
+      ],
+      "capture": "bar_fam_standby_f3",
+      "reference": "058_bar_viewhand.png"
+    },
+    {
+      "mean_abs_diff_0_255": 72.1385,
+      "rmse": 94.5779,
+      "psnr_db": 8.615,
+      "frac_pixels_any_channel_diff_gt32": 0.792124,
+      "luma_mean_capture": 89.7579,
+      "luma_mean_ref": 51.8308,
+      "luma_std_capture": 72.3871,
+      "luma_std_ref": 54.0166,
+      "luma_hist16_intersection": 0.549462,
+      "rgb_mean_capture": [
+        107.149,
+        82.596,
+        80.627
+      ],
+      "rgb_mean_ref": [
+        67.645,
+        43.787,
+        51.673
+      ],
+      "capture": "bar_fam_standby_f3",
+      "reference": "082_drink_viewstatus.png"
+    },
+    {
+      "mean_abs_diff_0_255": 72.3171,
+      "rmse": 97.0387,
+      "psnr_db": 8.3919,
+      "frac_pixels_any_channel_diff_gt32": 0.756591,
+      "luma_mean_capture": 89.7579,
+      "luma_mean_ref": 54.2656,
+      "luma_std_capture": 72.3871,
+      "luma_std_ref": 60.8173,
+      "luma_hist16_intersection": 0.575156,
+      "rgb_mean_capture": [
+        107.149,
+        82.596,
+        80.627
+      ],
+      "rgb_mean_ref": [
+        68.682,
+        46.681,
+        55.569
+      ],
+      "capture": "bar_fam_standby_f3",
+      "reference": "107_puke_wait1.png"
+    },
+    {
+      "mean_abs_diff_0_255": 72.9455,
+      "rmse": 95.0029,
+      "psnr_db": 8.5761,
+      "frac_pixels_any_channel_diff_gt32": 0.836161,
+      "luma_mean_capture": 78.1829,
+      "luma_mean_ref": 62.8984,
+      "luma_std_capture": 69.806,
+      "luma_std_ref": 56.2419,
+      "luma_hist16_intersection": 0.690054,
+      "rgb_mean_capture": [
+        94.212,
+        70.79,
+        74.205
+      ],
+      "rgb_mean_ref": [
+        84.214,
+        51.784,
+        64.207
+      ],
+      "capture": "bar_trick_overlay",
+      "reference": "030_walk_03.png"
+    },
+    {
+      "mean_abs_diff_0_255": 73.9076,
+      "rmse": 98.7839,
+      "psnr_db": 8.2371,
+      "frac_pixels_any_channel_diff_gt32": 0.773002,
+      "luma_mean_capture": 78.1829,
+      "luma_mean_ref": 54.0472,
+      "luma_std_capture": 69.806,
+      "luma_std_ref": 63.253,
+      "luma_hist16_intersection": 0.618729,
+      "rgb_mean_capture": [
+        94.212,
+        70.79,
+        74.205
+      ],
+      "rgb_mean_ref": [
+        66.893,
+        47.152,
+        56.174
+      ],
+      "capture": "bar_trick_overlay",
+      "reference": "043_event_drink_a.png"
+    },
+    {
+      "mean_abs_diff_0_255": 79.5072,
+      "rmse": 103.5355,
+      "psnr_db": 7.829,
+      "frac_pixels_any_channel_diff_gt32": 0.81321,
+      "luma_mean_capture": 78.1829,
+      "luma_mean_ref": 68.4901,
+      "luma_std_capture": 69.806,
+      "luma_std_ref": 66.4578,
+      "luma_hist16_intersection": 0.591451,
+      "rgb_mean_capture": [
+        94.212,
+        70.79,
+        74.205
+      ],
+      "rgb_mean_ref": [
+        88.957,
+        57.764,
+        69.758
+      ],
+      "capture": "bar_trick_overlay",
+      "reference": "057_bar_idle_1.png"
+    },
+    {
+      "mean_abs_diff_0_255": 79.874,
+      "rmse": 104.0029,
+      "psnr_db": 7.7899,
+      "frac_pixels_any_channel_diff_gt32": 0.806472,
+      "luma_mean_capture": 78.1829,
+      "luma_mean_ref": 68.9204,
+      "luma_std_capture": 69.806,
+      "luma_std_ref": 67.2805,
+      "luma_hist16_intersection": 0.602905,
+      "rgb_mean_capture": [
+        94.212,
+        70.79,
+        74.205
+      ],
+      "rgb_mean_ref": [
+        89.046,
+        58.387,
+        70.07
+      ],
+      "capture": "bar_trick_overlay",
+      "reference": "058_bar_viewhand.png"
+    },
+    {
+      "mean_abs_diff_0_255": 71.7815,
+      "rmse": 94.6417,
+      "psnr_db": 8.6092,
+      "frac_pixels_any_channel_diff_gt32": 0.812297,
+      "luma_mean_capture": 78.1829,
+      "luma_mean_ref": 51.8308,
+      "luma_std_capture": 69.806,
+      "luma_std_ref": 54.0166,
+      "luma_hist16_intersection": 0.612407,
+      "rgb_mean_capture": [
+        94.212,
+        70.79,
+        74.205
+      ],
+      "rgb_mean_ref": [
+        67.645,
+        43.787,
+        51.673
+      ],
+      "capture": "bar_trick_overlay",
+      "reference": "082_drink_viewstatus.png"
+    },
+    {
+      "mean_abs_diff_0_255": 76.3953,
+      "rmse": 100.3666,
+      "psnr_db": 8.099,
+      "frac_pixels_any_channel_diff_gt32": 0.809379,
+      "luma_mean_capture": 78.1829,
+      "luma_mean_ref": 54.2656,
+      "luma_std_capture": 69.806,
+      "luma_std_ref": 60.8173,
+      "luma_hist16_intersection": 0.643017,
+      "rgb_mean_capture": [
+        94.212,
+        70.79,
+        74.205
+      ],
+      "rgb_mean_ref": [
+        68.682,
+        46.681,
+        55.569
+      ],
+      "capture": "bar_trick_overlay",
+      "reference": "107_puke_wait1.png"
+    },
+    {
+      "mean_abs_diff_0_255": 73.6256,
+      "rmse": 96.6147,
+      "psnr_db": 8.4299,
+      "frac_pixels_any_channel_diff_gt32": 0.799678,
+      "luma_mean_capture": 94.3116,
+      "luma_mean_ref": 62.8984,
+      "luma_std_capture": 78.1982,
+      "luma_std_ref": 56.2419,
+      "luma_hist16_intersection": 0.565122,
+      "rgb_mean_capture": [
+        101.87,
+        91.288,
+        89.955
+      ],
+      "rgb_mean_ref": [
+        84.214,
+        51.784,
+        64.207
+      ],
+      "capture": "bar_ghost_overlay",
+      "reference": "030_walk_03.png"
+    },
+    {
+      "mean_abs_diff_0_255": 81.6205,
+      "rmse": 108.2325,
+      "psnr_db": 7.4437,
+      "frac_pixels_any_channel_diff_gt32": 0.816823,
+      "luma_mean_capture": 94.3116,
+      "luma_mean_ref": 54.0472,
+      "luma_std_capture": 78.1982,
+      "luma_std_ref": 63.253,
+      "luma_hist16_intersection": 0.495656,
+      "rgb_mean_capture": [
+        101.87,
+        91.288,
+        89.955
+      ],
+      "rgb_mean_ref": [
+        66.893,
+        47.152,
+        56.174
+      ],
+      "capture": "bar_ghost_overlay",
+      "reference": "043_event_drink_a.png"
+    },
+    {
+      "mean_abs_diff_0_255": 84.0034,
+      "rmse": 110.2406,
+      "psnr_db": 7.284,
+      "frac_pixels_any_channel_diff_gt32": 0.834495,
+      "luma_mean_capture": 94.3116,
+      "luma_mean_ref": 68.4901,
+      "luma_std_capture": 78.1982,
+      "luma_std_ref": 66.4578,
+      "luma_hist16_intersection": 0.527689,
+      "rgb_mean_capture": [
+        101.87,
+        91.288,
+        89.955
+      ],
+      "rgb_mean_ref": [
+        88.957,
+        57.764,
+        69.758
+      ],
+      "capture": "bar_ghost_overlay",
+      "reference": "057_bar_idle_1.png"
+    },
+    {
+      "mean_abs_diff_0_255": 84.0938,
+      "rmse": 110.2362,
+      "psnr_db": 7.2843,
+      "frac_pixels_any_channel_diff_gt32": 0.836944,
+      "luma_mean_capture": 94.3116,
+      "luma_mean_ref": 68.9204,
+      "luma_std_capture": 78.1982,
+      "luma_std_ref": 67.2805,
+      "luma_hist16_intersection": 0.518644,
+      "rgb_mean_capture": [
+        101.87,
+        91.288,
+        89.955
+      ],
+      "rgb_mean_ref": [
+        89.046,
+        58.387,
+        70.07
+      ],
+      "capture": "bar_ghost_overlay",
+      "reference": "058_bar_viewhand.png"
+    },
+    {
+      "mean_abs_diff_0_255": 75.8071,
+      "rmse": 101.4427,
+      "psnr_db": 8.0064,
+      "frac_pixels_any_channel_diff_gt32": 0.801244,
+      "luma_mean_capture": 94.3116,
+      "luma_mean_ref": 51.8308,
+      "luma_std_capture": 78.1982,
+      "luma_std_ref": 54.0166,
+      "luma_hist16_intersection": 0.495041,
+      "rgb_mean_capture": [
+        101.87,
+        91.288,
+        89.955
+      ],
+      "rgb_mean_ref": [
+        67.645,
+        43.787,
+        51.673
+      ],
+      "capture": "bar_ghost_overlay",
+      "reference": "082_drink_viewstatus.png"
+    },
+    {
+      "mean_abs_diff_0_255": 73.0176,
+      "rmse": 99.6415,
+      "psnr_db": 8.162,
+      "frac_pixels_any_channel_diff_gt32": 0.766991,
+      "luma_mean_capture": 94.3116,
+      "luma_mean_ref": 54.2656,
+      "luma_std_capture": 78.1982,
+      "luma_std_ref": 60.8173,
+      "luma_hist16_intersection": 0.510021,
+      "rgb_mean_capture": [
+        101.87,
+        91.288,
+        89.955
+      ],
+      "rgb_mean_ref": [
+        68.682,
+        46.681,
+        55.569
+      ],
+      "capture": "bar_ghost_overlay",
+      "reference": "107_puke_wait1.png"
+    }
+  ],
+  "note": "References are original p02 D3D11 gameplay screenshots (960x540) captured from the shipping build; they include 2D gameplay UI, visual-novel flipbook overlays, lighting and post-processing. Captures here are raw unlit base-colour CPU reference renders of the recovered 3D scene + flipbook atlas pages from the recovered bar-round camera (BP_WarpPoint_C_1.Camera). Pixel differences are therefore expected; the metrics quantify the gap and track convergence.",
+  "primary_pair": {
+    "capture": "bar_fam_standby_f0",
+    "reference": "057_bar_idle_1.png",
+    "mean_abs_diff_0_255": 81.9688,
+    "psnr_db": 7.6666,
+    "luma_hist16_intersection": 0.56055
+  }
+}

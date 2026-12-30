@@ -1,0 +1,4731 @@
+{
+  "schema": "dgps4.p18_agent36_flow_golden/1",
+  "generator": "tools/ui/p18_agent36_flow_golden.py/1.0",
+  "viewport": [
+    960,
+    540
+  ],
+  "backend": "quad",
+  "clear_colors": {
+    "golden": "0x101018FF",
+    "matte_black": "0x000000FF",
+    "matte_white": "0xFFFFFFFF"
+  },
+  "inputs": {
+    "bindings": {
+      "path": "analysis/ui/runtime/p18_flow_bindings.json",
+      "bytes": 294157,
+      "sha256": "33400a83c4982088ff95917b4bec00e843b061e33ecf8e16cd6e59bedaa8adb4"
+    },
+    "font_manifest": {
+      "path": "data/ui/font_manifest.json",
+      "bytes": 57142,
+      "sha256": "b5d3d6244db9f1866a293555e95b15df6dc62d181ca02d751fb67fd3aa2056f6"
+    },
+    "font_atlas_manifest": {
+      "path": "analysis/fonts/font_atlas_manifest.json",
+      "bytes": 4096679,
+      "sha256": "85f200d7a74f738e80521fa01b5c737e90313b645600d1e8cbf8f94a0a818a7f"
+    },
+    "ui_texture_index": {
+      "path": "analysis/ui/runtime/ui_texture_index.json",
+      "bytes": 56881,
+      "sha256": "4da351c239d851a8e5c0b574eda3d0730b66601150a1477c3f67760a4d674694"
+    },
+    "localization": {
+      "path": "data/localization/localization.json",
+      "bytes": 1489004,
+      "sha256": "ce6fbc26cec84b8ef32354f1510d23ee1ea0721ac9ffd322e95cd1050abfd854"
+    },
+    "widget_layouts": {
+      "glob": "analysis/ui/layouts/widgets/**/*.json",
+      "files": 101,
+      "bytes": 3092679,
+      "sha256": "3a20a23cd638be4b9eb407ce0a71c20909824250c37e2b54b5cca8bf3f02d343"
+    },
+    "text_tables": {
+      "glob": "analysis/gameplay/extracted/text/*.json",
+      "files": 18,
+      "bytes": 1503018,
+      "sha256": "a93d32f304bf49c7ac87eb40c97f94bdbf1db12259bfc209369b74336ae61827"
+    }
+  },
+  "renderer": {
+    "tool": "dg_ui_real_flow_demo",
+    "file": "dg_ui_real_flow_demo.exe",
+    "sha256": "235c1ccfe4fec61515958a0f72db80d385a45f76af5c3e455f6425024c1e7ed7",
+    "bytes": 849408,
+    "invocation": "dg_ui_real_flow_demo --scenario <id> --repo <repo> --width 960 --height 540 --pack-dir <bundle> --pages-dir <atlas-pages> --bindings <bindings> --clear <clear> [--lang <table_code>] --out <png> --json <json>"
+  },
+  "method": {
+    "golden": "Every bindings scenario rendered twice with the default clear; FNV-1a64, PNG SHA-256, byte size and stats must match.",
+    "locales": "Every scenario rendered for all 15 font_manifest locales using each locale table_code; en hashes must equal golden hashes.",
+    "p02_matte": "Black (0x000000FF) and white (0xFFFFFFFF) clear renders: alpha_byte = 255 - round(sum_channel(white - black) / 3); transparent <= 2, opaque >= 253, otherwise translucent. Only opaque pixels are compared against the 960x540 p02 reference; translucent pixels are background-dependent and reported unscored.",
+    "thresholds": {
+      "alpha_none_max": 2,
+      "alpha_opaque_min": 253,
+      "exact_max_channel_diff": 2,
+      "near_max_channel_diff": 16
+    }
+  },
+  "summary": {
+    "scenario_count": 28,
+    "golden_deterministic_scenarios": 28,
+    "locale_count": 15,
+    "locale_render_count": 420,
+    "p02_pair_count": 10,
+    "unique_golden_frames": 27,
+    "aggregate_stats": {
+      "visited": 2193,
+      "texture_quads": 426,
+      "solid_quads": 61,
+      "glyph_quads": 4230,
+      "shadow_glyph_quads": 734,
+      "text_blocks": 506,
+      "default_texts_skipped": 24,
+      "focus_outlines": 0,
+      "placeholders": 0,
+      "unresolved": 0,
+      "video_brushes": 10,
+      "material_brushes": 4,
+      "sprite_brushes": 7,
+      "upload_failures": 0,
+      "texture_lookups": 458,
+      "glyph_page_failures": 0,
+      "glyph_quads_skipped": 0,
+      "text_missing_glyphs": 0,
+      "text_replacement_glyphs": 0,
+      "text_missing_boxes": 0,
+      "transformed_nodes": 149,
+      "transformed_quads": 1752,
+      "rotated_quads": 16,
+      "fit_text_shrinks": 0
+    },
+    "locale_totals": {
+      "glyph_quads": 64200,
+      "shadow_glyph_quads": 11715,
+      "text_blocks": 7590,
+      "text_missing_glyphs": 0,
+      "text_replacement_glyphs": 0,
+      "text_missing_boxes": 0,
+      "glyph_page_failures": 0,
+      "texture_upload_failures": 0,
+      "unresolved": 0,
+      "placeholders": 0
+    },
+    "p02_opaque_mae_mean": 22.4346,
+    "p02_opaque_near_fraction_mean": 0.738134,
+    "invariant_count": 29,
+    "invariants_failed": 0,
+    "all_invariants_ok": true
+  },
+  "scenarios": [
+    {
+      "id": "boot",
+      "description": "Boot logo/attention overlay (WB_Boot) with Start animation mid-flight",
+      "stack_screens": [
+        "boot"
+      ],
+      "stack_assets": [
+        "WB_Boot"
+      ],
+      "screens": [
+        {
+          "screen": "boot",
+          "asset": "WB_Boot",
+          "nodes": 12,
+          "drawn": 11,
+          "animations": 1,
+          "focused": -1,
+          "focus_path": ""
+        }
+      ],
+      "focus_path": "",
+      "fnv1a64": "0x0A3C3402444A4290",
+      "png_sha256": "53d88d1d19763d4e9eb57d1e772a1bdd0282b9145bf42a338502b2efa0f7ebf3",
+      "png_bytes": 2074363,
+      "draw_calls": 306,
+      "live_textures": 4,
+      "stats": {
+        "visited": 11,
+        "texture_quads": 0,
+        "solid_quads": 2,
+        "glyph_quads": 304,
+        "shadow_glyph_quads": 0,
+        "text_blocks": 3,
+        "default_texts_skipped": 0,
+        "focus_outlines": 0,
+        "placeholders": 0,
+        "unresolved": 0,
+        "video_brushes": 0,
+        "material_brushes": 1,
+        "sprite_brushes": 0,
+        "sprite_quads": 0,
+        "unresolved_sprite_brushes": 0,
+        "upload_failures": 0,
+        "texture_lookups": 0,
+        "glyph_page_failures": 0,
+        "glyph_quads_skipped": 0,
+        "text_missing_glyphs": 0,
+        "text_replacement_glyphs": 0,
+        "text_missing_boxes": 0,
+        "transformed_nodes": 0,
+        "transformed_quads": 0,
+        "rotated_quads": 0,
+        "fit_text_shrinks": 0,
+        "texture_paths": 0,
+        "font_stacks": 1
+      },
+      "texture_paths_used": [],
+      "unresolved_resources": [],
+      "video_brush_resources": [],
+      "material_brush_resources": [
+        "/Game/Bacchus/Art/UI/Boot/MI_Boot_Fam_ChromaKey.MI_Boot_Fam_ChromaKey"
+      ],
+      "sprite_brush_resources": [],
+      "library": {
+        "index_entries": 91,
+        "lookups": 0,
+        "lookup_misses": 0,
+        "uploads": 0,
+        "uploaded_bytes": 0,
+        "read_failures": 0,
+        "decode_failures": 0,
+        "upload_failures": 0
+      },
+      "fonts": {
+        "pages_requested": 3,
+        "pages_loaded": 3,
+        "page_failures": 0,
+        "page_bytes": 3145728
+      },
+      "last_errors": [],
+      "quit_requested": false,
+      "determinism": {
+        "runs": 2,
+        "identical_fnv1a64": true,
+        "identical_png_sha256": true,
+        "identical_stats": true
+      }
+    },
+    {
+      "id": "language_select",
+      "description": "First-run language select (WB_LanguageSelect) with 15 mounted language buttons (English selected)",
+      "stack_screens": [
+        "language_select"
+      ],
+      "stack_assets": [
+        "WB_LanguageSelect"
+      ],
+      "screens": [
+        {
+          "screen": "language_select",
+          "asset": "WB_LanguageSelect",
+          "nodes": 84,
+          "drawn": 70,
+          "animations": 0,
+          "focused": 7,
+          "focus_path": "Root/Content/DecideButton/NavButton"
+        }
+      ],
+      "focus_path": "Root/Content/DecideButton/NavButton",
+      "fnv1a64": "0xFD49106CA8BAF339",
+      "png_sha256": "28a09e1ab2b2468cccd46373406de898039fb95bf5c3598ba7d0e3da8a9fa855",
+      "png_bytes": 2074363,
+      "draw_calls": 265,
+      "live_textures": 6,
+      "stats": {
+        "visited": 70,
+        "texture_quads": 17,
+        "solid_quads": 1,
+        "glyph_quads": 127,
+        "shadow_glyph_quads": 120,
+        "text_blocks": 16,
+        "default_texts_skipped": 0,
+        "focus_outlines": 0,
+        "placeholders": 0,
+        "unresolved": 0,
+        "video_brushes": 0,
+        "material_brushes": 1,
+        "sprite_brushes": 0,
+        "sprite_quads": 0,
+        "unresolved_sprite_brushes": 0,
+        "upload_failures": 0,
+        "texture_lookups": 17,
+        "glyph_page_failures": 0,
+        "glyph_quads_skipped": 0,
+        "text_missing_glyphs": 0,
+        "text_replacement_glyphs": 0,
+        "text_missing_boxes": 0,
+        "transformed_nodes": 0,
+        "transformed_quads": 0,
+        "rotated_quads": 0,
+        "fit_text_shrinks": 0,
+        "texture_paths": 2,
+        "font_stacks": 1
+      },
+      "texture_paths_used": [
+        "textures/ui/common/texture/base_button_hovered",
+        "textures/ui/common/texture/title03_button_normal"
+      ],
+      "unresolved_resources": [],
+      "video_brush_resources": [],
+      "material_brush_resources": [
+        "/Game/Bacchus/Art/UI/Boot/MI_Boot_Fam_ChromaKey.MI_Boot_Fam_ChromaKey"
+      ],
+      "sprite_brush_resources": [],
+      "library": {
+        "index_entries": 91,
+        "lookups": 17,
+        "lookup_misses": 0,
+        "uploads": 2,
+        "uploaded_bytes": 213744,
+        "read_failures": 0,
+        "decode_failures": 0,
+        "upload_failures": 0
+      },
+      "fonts": {
+        "pages_requested": 3,
+        "pages_loaded": 3,
+        "page_failures": 0,
+        "page_bytes": 3145728
+      },
+      "last_errors": [],
+      "quit_requested": false,
+      "determinism": {
+        "runs": 2,
+        "identical_fnv1a64": true,
+        "identical_png_sha256": true,
+        "identical_stats": true
+      },
+      "p02_shot": "analysis/rev/captures/shots/002_probe_02.png"
+    },
+    {
+      "id": "title_default",
+      "description": "Title menu (WB_Title), has_save=false, focus New Game",
+      "stack_screens": [
+        "title"
+      ],
+      "stack_assets": [
+        "WB_Title"
+      ],
+      "screens": [
+        {
+          "screen": "title",
+          "asset": "WB_Title",
+          "nodes": 73,
+          "drawn": 54,
+          "animations": 3,
+          "focused": 29,
+          "focus_path": "Root/VerticalBox_0/Button_NewGame/NavButton"
+        }
+      ],
+      "focus_path": "Root/VerticalBox_0/Button_NewGame/NavButton",
+      "fnv1a64": "0xCBEC7AA0624A2798",
+      "png_sha256": "2e7a7306e8c348d864eae28a4ce985407a71dac23122fd9c36aec10b9d4081fe",
+      "png_bytes": 2074363,
+      "draw_calls": 131,
+      "live_textures": 8,
+      "stats": {
+        "visited": 54,
+        "texture_quads": 12,
+        "solid_quads": 0,
+        "glyph_quads": 119,
+        "shadow_glyph_quads": 0,
+        "text_blocks": 12,
+        "default_texts_skipped": 0,
+        "focus_outlines": 0,
+        "placeholders": 0,
+        "unresolved": 0,
+        "video_brushes": 1,
+        "material_brushes": 0,
+        "sprite_brushes": 0,
+        "sprite_quads": 0,
+        "unresolved_sprite_brushes": 0,
+        "upload_failures": 0,
+        "texture_lookups": 13,
+        "glyph_page_failures": 0,
+        "glyph_quads_skipped": 0,
+        "text_missing_glyphs": 0,
+        "text_replacement_glyphs": 0,
+        "text_missing_boxes": 0,
+        "transformed_nodes": 5,
+        "transformed_quads": 94,
+        "rotated_quads": 0,
+        "fit_text_shrinks": 0,
+        "texture_paths": 6,
+        "font_stacks": 1
+      },
+      "texture_paths_used": [
+        "textures/ui/common/texture/base_button_hovered",
+        "textures/ui/common/texture/base_button_normal",
+        "textures/ui/common/texture/fam_serif_wait_icon",
+        "textures/ui/common/texture/title03_button_normal",
+        "textures/ui/logo/bacchus_logo_mihon_en",
+        "textures/ui/maingame/runskill/t_maingame_runskillframe"
+      ],
+      "unresolved_resources": [],
+      "video_brush_resources": [
+        "/Game/Bacchus/Movie/Event/M_EventScript.M_EventScript"
+      ],
+      "material_brush_resources": [],
+      "sprite_brush_resources": [],
+      "library": {
+        "index_entries": 91,
+        "lookups": 13,
+        "lookup_misses": 0,
+        "uploads": 6,
+        "uploaded_bytes": 4425296,
+        "read_failures": 0,
+        "decode_failures": 0,
+        "upload_failures": 0
+      },
+      "fonts": {
+        "pages_requested": 1,
+        "pages_loaded": 1,
+        "page_failures": 0,
+        "page_bytes": 1048576
+      },
+      "last_errors": [],
+      "quit_requested": false,
+      "determinism": {
+        "runs": 2,
+        "identical_fnv1a64": true,
+        "identical_png_sha256": true,
+        "identical_stats": true
+      },
+      "p02_shot": "analysis/rev/captures/shots/006_video_05.png"
+    },
+    {
+      "id": "title_has_save",
+      "description": "Title menu (WB_Title), has_save=true, focus New Game",
+      "stack_screens": [
+        "title"
+      ],
+      "stack_assets": [
+        "WB_Title"
+      ],
+      "screens": [
+        {
+          "screen": "title",
+          "asset": "WB_Title",
+          "nodes": 73,
+          "drawn": 54,
+          "animations": 3,
+          "focused": 29,
+          "focus_path": "Root/VerticalBox_0/Button_NewGame/NavButton"
+        }
+      ],
+      "focus_path": "Root/VerticalBox_0/Button_NewGame/NavButton",
+      "fnv1a64": "0xCBEC7AA0624A2798",
+      "png_sha256": "2e7a7306e8c348d864eae28a4ce985407a71dac23122fd9c36aec10b9d4081fe",
+      "png_bytes": 2074363,
+      "draw_calls": 131,
+      "live_textures": 8,
+      "stats": {
+        "visited": 54,
+        "texture_quads": 12,
+        "solid_quads": 0,
+        "glyph_quads": 119,
+        "shadow_glyph_quads": 0,
+        "text_blocks": 12,
+        "default_texts_skipped": 0,
+        "focus_outlines": 0,
+        "placeholders": 0,
+        "unresolved": 0,
+        "video_brushes": 1,
+        "material_brushes": 0,
+        "sprite_brushes": 0,
+        "sprite_quads": 0,
+        "unresolved_sprite_brushes": 0,
+        "upload_failures": 0,
+        "texture_lookups": 13,
+        "glyph_page_failures": 0,
+        "glyph_quads_skipped": 0,
+        "text_missing_glyphs": 0,
+        "text_replacement_glyphs": 0,
+        "text_missing_boxes": 0,
+        "transformed_nodes": 5,
+        "transformed_quads": 94,
+        "rotated_quads": 0,
+        "fit_text_shrinks": 0,
+        "texture_paths": 6,
+        "font_stacks": 1
+      },
+      "texture_paths_used": [
+        "textures/ui/common/texture/base_button_hovered",
+        "textures/ui/common/texture/base_button_normal",
+        "textures/ui/common/texture/fam_serif_wait_icon",
+        "textures/ui/common/texture/title03_button_normal",
+        "textures/ui/logo/bacchus_logo_mihon_en",
+        "textures/ui/maingame/runskill/t_maingame_runskillframe"
+      ],
+      "unresolved_resources": [],
+      "video_brush_resources": [
+        "/Game/Bacchus/Movie/Event/M_EventScript.M_EventScript"
+      ],
+      "material_brush_resources": [],
+      "sprite_brush_resources": [],
+      "library": {
+        "index_entries": 91,
+        "lookups": 13,
+        "lookup_misses": 0,
+        "uploads": 6,
+        "uploaded_bytes": 4425296,
+        "read_failures": 0,
+        "decode_failures": 0,
+        "upload_failures": 0
+      },
+      "fonts": {
+        "pages_requested": 1,
+        "pages_loaded": 1,
+        "page_failures": 0,
+        "page_bytes": 1048576
+      },
+      "last_errors": [],
+      "quit_requested": false,
+      "determinism": {
+        "runs": 2,
+        "identical_fnv1a64": true,
+        "identical_png_sha256": true,
+        "identical_stats": true
+      },
+      "p02_shot": "analysis/rev/captures/shots/139_title_after_save_b.png"
+    },
+    {
+      "id": "title_exit_confirm",
+      "description": "Quit-game confirm over title (WB_Setting_Confirm, SYS_05BTN_TTL_090)",
+      "stack_screens": [
+        "title",
+        "settings_confirm"
+      ],
+      "stack_assets": [
+        "WB_Title",
+        "WB_Setting_Confirm"
+      ],
+      "screens": [
+        {
+          "screen": "title",
+          "asset": "WB_Title",
+          "nodes": 73,
+          "drawn": 54,
+          "animations": 3,
+          "focused": -1,
+          "focus_path": ""
+        },
+        {
+          "screen": "settings_confirm",
+          "asset": "WB_Setting_Confirm",
+          "nodes": 12,
+          "drawn": 12,
+          "animations": 1,
+          "focused": 8,
+          "focus_path": "CanvasPanel_12/DialogBox/YesButton/NavButton"
+        }
+      ],
+      "focus_path": "CanvasPanel_12/DialogBox/YesButton/NavButton",
+      "fnv1a64": "0xE819BCEBAFFF8C95",
+      "png_sha256": "64ed73dbaa6d08a7e447798923962ec3c163c3d659efbdb9f5caa34b35a1dfdb",
+      "png_bytes": 2074363,
+      "draw_calls": 152,
+      "live_textures": 10,
+      "stats": {
+        "visited": 66,
+        "texture_quads": 15,
+        "solid_quads": 1,
+        "glyph_quads": 136,
+        "shadow_glyph_quads": 0,
+        "text_blocks": 15,
+        "default_texts_skipped": 0,
+        "focus_outlines": 0,
+        "placeholders": 0,
+        "unresolved": 0,
+        "video_brushes": 1,
+        "material_brushes": 0,
+        "sprite_brushes": 0,
+        "sprite_quads": 0,
+        "unresolved_sprite_brushes": 0,
+        "upload_failures": 0,
+        "texture_lookups": 16,
+        "glyph_page_failures": 0,
+        "glyph_quads_skipped": 0,
+        "text_missing_glyphs": 0,
+        "text_replacement_glyphs": 0,
+        "text_missing_boxes": 0,
+        "transformed_nodes": 5,
+        "transformed_quads": 94,
+        "rotated_quads": 0,
+        "fit_text_shrinks": 0,
+        "texture_paths": 8,
+        "font_stacks": 1
+      },
+      "texture_paths_used": [
+        "textures/ui/common/texture/base_button_normal",
+        "textures/ui/common/texture/fam_serif_wait_icon",
+        "textures/ui/common/texture/title03_button_normal",
+        "textures/ui/logo/bacchus_logo_mihon_en",
+        "textures/ui/maingame/runskill/t_maingame_runskillframe",
+        "textures/ui/daialogue/bacchus_gui_05_acceptbutton_psd/bacchus_gui_05_acceptbutton_base_button_hovered",
+        "textures/ui/daialogue/bacchus_gui_05_acceptbutton_psd/bacchus_gui_05_acceptbutton_base_button_normal",
+        "textures/ui/setting/texture/dialoguebox_sub"
+      ],
+      "unresolved_resources": [],
+      "video_brush_resources": [
+        "/Game/Bacchus/Movie/Event/M_EventScript.M_EventScript"
+      ],
+      "material_brush_resources": [],
+      "sprite_brush_resources": [],
+      "library": {
+        "index_entries": 91,
+        "lookups": 16,
+        "lookup_misses": 0,
+        "uploads": 8,
+        "uploaded_bytes": 6799360,
+        "read_failures": 0,
+        "decode_failures": 0,
+        "upload_failures": 0
+      },
+      "fonts": {
+        "pages_requested": 1,
+        "pages_loaded": 1,
+        "page_failures": 0,
+        "page_bytes": 1048576
+      },
+      "last_errors": [],
+      "quit_requested": false,
+      "determinism": {
+        "runs": 2,
+        "identical_fnv1a64": true,
+        "identical_png_sha256": true,
+        "identical_stats": true
+      }
+    },
+    {
+      "id": "title_delete_confirm",
+      "description": "Delete-save confirm over title (WB_Setting_Confirm, SYS_05BTN_TTL_071)",
+      "stack_screens": [
+        "title",
+        "settings_confirm"
+      ],
+      "stack_assets": [
+        "WB_Title",
+        "WB_Setting_Confirm"
+      ],
+      "screens": [
+        {
+          "screen": "title",
+          "asset": "WB_Title",
+          "nodes": 73,
+          "drawn": 54,
+          "animations": 3,
+          "focused": -1,
+          "focus_path": ""
+        },
+        {
+          "screen": "settings_confirm",
+          "asset": "WB_Setting_Confirm",
+          "nodes": 12,
+          "drawn": 12,
+          "animations": 1,
+          "focused": 10,
+          "focus_path": "CanvasPanel_12/DialogBox/NoButton/NavButton"
+        }
+      ],
+      "focus_path": "CanvasPanel_12/DialogBox/NoButton/NavButton",
+      "fnv1a64": "0xFBC27985F3281614",
+      "png_sha256": "6e1aceaf184db538559e6380e1e9f2e5535deb0e1a073f77c1774b80541b215f",
+      "png_bytes": 2074363,
+      "draw_calls": 159,
+      "live_textures": 10,
+      "stats": {
+        "visited": 66,
+        "texture_quads": 15,
+        "solid_quads": 1,
+        "glyph_quads": 143,
+        "shadow_glyph_quads": 0,
+        "text_blocks": 15,
+        "default_texts_skipped": 0,
+        "focus_outlines": 0,
+        "placeholders": 0,
+        "unresolved": 0,
+        "video_brushes": 1,
+        "material_brushes": 0,
+        "sprite_brushes": 0,
+        "sprite_quads": 0,
+        "unresolved_sprite_brushes": 0,
+        "upload_failures": 0,
+        "texture_lookups": 16,
+        "glyph_page_failures": 0,
+        "glyph_quads_skipped": 0,
+        "text_missing_glyphs": 0,
+        "text_replacement_glyphs": 0,
+        "text_missing_boxes": 0,
+        "transformed_nodes": 5,
+        "transformed_quads": 94,
+        "rotated_quads": 0,
+        "fit_text_shrinks": 0,
+        "texture_paths": 8,
+        "font_stacks": 1
+      },
+      "texture_paths_used": [
+        "textures/ui/common/texture/base_button_normal",
+        "textures/ui/common/texture/fam_serif_wait_icon",
+        "textures/ui/common/texture/title03_button_normal",
+        "textures/ui/logo/bacchus_logo_mihon_en",
+        "textures/ui/maingame/runskill/t_maingame_runskillframe",
+        "textures/ui/daialogue/bacchus_gui_05_acceptbutton_psd/bacchus_gui_05_acceptbutton_base_button_hovered",
+        "textures/ui/daialogue/bacchus_gui_05_acceptbutton_psd/bacchus_gui_05_acceptbutton_base_button_normal",
+        "textures/ui/setting/texture/dialoguebox_sub"
+      ],
+      "unresolved_resources": [],
+      "video_brush_resources": [
+        "/Game/Bacchus/Movie/Event/M_EventScript.M_EventScript"
+      ],
+      "material_brush_resources": [],
+      "sprite_brush_resources": [],
+      "library": {
+        "index_entries": 91,
+        "lookups": 16,
+        "lookup_misses": 0,
+        "uploads": 8,
+        "uploaded_bytes": 6799360,
+        "read_failures": 0,
+        "decode_failures": 0,
+        "upload_failures": 0
+      },
+      "fonts": {
+        "pages_requested": 1,
+        "pages_loaded": 1,
+        "page_failures": 0,
+        "page_bytes": 1048576
+      },
+      "last_errors": [],
+      "quit_requested": false,
+      "determinism": {
+        "runs": 2,
+        "identical_fnv1a64": true,
+        "identical_png_sha256": true,
+        "identical_stats": true
+      }
+    },
+    {
+      "id": "credits",
+      "description": "Credits panel (WB_Credits)",
+      "stack_screens": [
+        "title",
+        "credits"
+      ],
+      "stack_assets": [
+        "WB_Title",
+        "WB_Credits"
+      ],
+      "screens": [
+        {
+          "screen": "title",
+          "asset": "WB_Title",
+          "nodes": 73,
+          "drawn": 54,
+          "animations": 3,
+          "focused": -1,
+          "focus_path": ""
+        },
+        {
+          "screen": "credits",
+          "asset": "WB_Credits",
+          "nodes": 24,
+          "drawn": 24,
+          "animations": 0,
+          "focused": 17,
+          "focus_path": "Root/PanelOverlay/Content/FooterOverlay/BackButton/NavButton"
+        }
+      ],
+      "focus_path": "Root/PanelOverlay/Content/FooterOverlay/BackButton/NavButton",
+      "fnv1a64": "0x78507CC00A7C454A",
+      "png_sha256": "4104a12c1f0b7430b4e317ce2a43da3d8dc3d0c8765335bbd813a91c71f83741",
+      "png_bytes": 2074363,
+      "draw_calls": 150,
+      "live_textures": 11,
+      "stats": {
+        "visited": 78,
+        "texture_quads": 15,
+        "solid_quads": 3,
+        "glyph_quads": 132,
+        "shadow_glyph_quads": 0,
+        "text_blocks": 16,
+        "default_texts_skipped": 1,
+        "focus_outlines": 0,
+        "placeholders": 0,
+        "unresolved": 0,
+        "video_brushes": 1,
+        "material_brushes": 0,
+        "sprite_brushes": 0,
+        "sprite_quads": 0,
+        "unresolved_sprite_brushes": 0,
+        "upload_failures": 0,
+        "texture_lookups": 16,
+        "glyph_page_failures": 0,
+        "glyph_quads_skipped": 0,
+        "text_missing_glyphs": 0,
+        "text_replacement_glyphs": 0,
+        "text_missing_boxes": 0,
+        "transformed_nodes": 6,
+        "transformed_quads": 101,
+        "rotated_quads": 0,
+        "fit_text_shrinks": 0,
+        "texture_paths": 7,
+        "font_stacks": 2
+      },
+      "texture_paths_used": [
+        "textures/ui/common/texture/base_button_normal",
+        "textures/ui/common/texture/fam_serif_wait_icon",
+        "textures/ui/common/texture/title03_button_normal",
+        "textures/ui/logo/bacchus_logo_mihon_en",
+        "textures/ui/maingame/runskill/t_maingame_runskillframe",
+        "textures/ui/common/texture/base_button_hovered",
+        "textures/ui/common/texture/frame_heading_normal"
+      ],
+      "unresolved_resources": [],
+      "video_brush_resources": [
+        "/Game/Bacchus/Movie/Event/M_EventScript.M_EventScript"
+      ],
+      "material_brush_resources": [],
+      "sprite_brush_resources": [],
+      "library": {
+        "index_entries": 91,
+        "lookups": 16,
+        "lookup_misses": 0,
+        "uploads": 7,
+        "uploaded_bytes": 5295664,
+        "read_failures": 0,
+        "decode_failures": 0,
+        "upload_failures": 0
+      },
+      "fonts": {
+        "pages_requested": 3,
+        "pages_loaded": 3,
+        "page_failures": 0,
+        "page_bytes": 3145728
+      },
+      "last_errors": [],
+      "quit_requested": false,
+      "determinism": {
+        "runs": 2,
+        "identical_fnv1a64": true,
+        "identical_png_sha256": true,
+        "identical_stats": true
+      }
+    },
+    {
+      "id": "difficulty_select",
+      "description": "Difficulty select (WB_DifficultySelect): card_normal focused, confirm enabled",
+      "stack_screens": [
+        "difficulty_select"
+      ],
+      "stack_assets": [
+        "WB_DifficultySelect"
+      ],
+      "screens": [
+        {
+          "screen": "difficulty_select",
+          "asset": "WB_DifficultySelect",
+          "nodes": 105,
+          "drawn": 104,
+          "animations": 0,
+          "focused": 77,
+          "focus_path": "Root/PanelOverlay/Content/Body/RightPanel/Card_Normal/Overlay_Root/NavButton"
+        }
+      ],
+      "focus_path": "Root/PanelOverlay/Content/Body/RightPanel/Card_Normal/Overlay_Root/NavButton",
+      "fnv1a64": "0xE6ACC20C2F520FD7",
+      "png_sha256": "0cd622504ce7b01ec21dc9371fc5cea26bf4c83b5456c9805167f976b71fe5ed",
+      "png_bytes": 2074363,
+      "draw_calls": 153,
+      "live_textures": 18,
+      "stats": {
+        "visited": 104,
+        "texture_quads": 23,
+        "solid_quads": 3,
+        "glyph_quads": 127,
+        "shadow_glyph_quads": 0,
+        "text_blocks": 21,
+        "default_texts_skipped": 3,
+        "focus_outlines": 0,
+        "placeholders": 0,
+        "unresolved": 0,
+        "video_brushes": 0,
+        "material_brushes": 0,
+        "sprite_brushes": 2,
+        "sprite_quads": 2,
+        "unresolved_sprite_brushes": 0,
+        "upload_failures": 0,
+        "texture_lookups": 23,
+        "glyph_page_failures": 0,
+        "glyph_quads_skipped": 0,
+        "text_missing_glyphs": 0,
+        "text_replacement_glyphs": 0,
+        "text_missing_boxes": 0,
+        "transformed_nodes": 8,
+        "transformed_quads": 38,
+        "rotated_quads": 0,
+        "fit_text_shrinks": 0,
+        "texture_paths": 13,
+        "font_stacks": 4
+      },
+      "texture_paths_used": [
+        "textures/ui/art/prop/glass/texture/t_glass_a_typea_loop/t_glass_a_typea_loop_0001",
+        "textures/ui/common/texture/base_button_normal",
+        "textures/ui/common/texture/frame_heading_normal",
+        "textures/ui/common/texture/help_icon",
+        "textures/ui/daialogue/bacchus_gui_08_money_psd/bacchus_gui_08_money_money_obi",
+        "textures/ui/daialogue/dialoguebox_obi_white",
+        "textures/ui/gameover/expbar_negative",
+        "textures/ui/gameover/expbar_positive",
+        "textures/ui/gameover/line_0316",
+        "textures/ui/maingame/beforestart/daialgue_0316",
+        "textures/ui/maingame/beforestart/t_cardcheck",
+        "textures/ui/maingame/runskill/t_maingame_runskillframe",
+        "textures/ui/setting/texture/checkbox_box"
+      ],
+      "unresolved_resources": [],
+      "video_brush_resources": [],
+      "material_brush_resources": [],
+      "sprite_brush_resources": [
+        "/Game/Bacchus/Art/Prop/Glass/Texture/T_GLASS_A_TYPEA_LOOP/T_GLASS_A_TYPEA_LOOP_0001_Sprite.T_GLASS_A_TYPEA_LOOP_0001_Sprite"
+      ],
+      "library": {
+        "index_entries": 91,
+        "lookups": 21,
+        "lookup_misses": 0,
+        "uploads": 13,
+        "uploaded_bytes": 6175268,
+        "read_failures": 0,
+        "decode_failures": 0,
+        "upload_failures": 0
+      },
+      "fonts": {
+        "pages_requested": 4,
+        "pages_loaded": 4,
+        "page_failures": 0,
+        "page_bytes": 4194304
+      },
+      "last_errors": [],
+      "quit_requested": false,
+      "determinism": {
+        "runs": 2,
+        "identical_fnv1a64": true,
+        "identical_png_sha256": true,
+        "identical_stats": true
+      },
+      "p02_shot": "analysis/rev/captures/shots/014_after_newgame_click.png"
+    },
+    {
+      "id": "settings_basic",
+      "description": "Settings modal, General Settings tab with all 11 rows populated from settings_ui defaults / p02 labels",
+      "stack_screens": [
+        "title",
+        "settings"
+      ],
+      "stack_assets": [
+        "WB_Title",
+        "WB_Setting"
+      ],
+      "screens": [
+        {
+          "screen": "title",
+          "asset": "WB_Title",
+          "nodes": 73,
+          "drawn": 54,
+          "animations": 3,
+          "focused": -1,
+          "focus_path": ""
+        },
+        {
+          "screen": "settings",
+          "asset": "WB_Setting",
+          "nodes": 191,
+          "drawn": 131,
+          "animations": 0,
+          "focused": 70,
+          "focus_path": "Root/PanelOverlay/Content/HeaderOverlay/DefaultButton/NavButton"
+        }
+      ],
+      "focus_path": "Root/PanelOverlay/Content/HeaderOverlay/DefaultButton/NavButton",
+      "fnv1a64": "0x3B9BFF532F2521A6",
+      "png_sha256": "a21a30376e0abd4557edab3f96442b90e47b8cd65cf77ff6428070f64a6891b3",
+      "png_bytes": 2074363,
+      "draw_calls": 452,
+      "live_textures": 14,
+      "stats": {
+        "visited": 185,
+        "texture_quads": 33,
+        "solid_quads": 8,
+        "glyph_quads": 411,
+        "shadow_glyph_quads": 0,
+        "text_blocks": 56,
+        "default_texts_skipped": 1,
+        "focus_outlines": 0,
+        "placeholders": 0,
+        "unresolved": 0,
+        "video_brushes": 1,
+        "material_brushes": 0,
+        "sprite_brushes": 0,
+        "sprite_quads": 0,
+        "unresolved_sprite_brushes": 0,
+        "upload_failures": 0,
+        "texture_lookups": 35,
+        "glyph_page_failures": 0,
+        "glyph_quads_skipped": 0,
+        "text_missing_glyphs": 0,
+        "text_replacement_glyphs": 0,
+        "text_missing_boxes": 0,
+        "transformed_nodes": 7,
+        "transformed_quads": 102,
+        "rotated_quads": 0,
+        "fit_text_shrinks": 0,
+        "texture_paths": 10,
+        "font_stacks": 2
+      },
+      "texture_paths_used": [
+        "textures/ui/common/texture/base_button_normal",
+        "textures/ui/common/texture/fam_serif_wait_icon",
+        "textures/ui/common/texture/title03_button_normal",
+        "textures/ui/logo/bacchus_logo_mihon_en",
+        "textures/ui/maingame/runskill/t_maingame_runskillframe",
+        "textures/ui/common/texture/base_button_hovered",
+        "textures/ui/common/texture/frame_heading_normal",
+        "textures/ui/common/texture/title03_button_hovered",
+        "textures/ui/setting/texture/dialoguebox_sub",
+        "textures/ui/setting/texture/zabuton_normal"
+      ],
+      "unresolved_resources": [],
+      "video_brush_resources": [
+        "/Game/Bacchus/Movie/Event/M_EventScript.M_EventScript"
+      ],
+      "material_brush_resources": [],
+      "sprite_brush_resources": [],
+      "library": {
+        "index_entries": 91,
+        "lookups": 35,
+        "lookup_misses": 0,
+        "uploads": 10,
+        "uploaded_bytes": 7783584,
+        "read_failures": 0,
+        "decode_failures": 0,
+        "upload_failures": 0
+      },
+      "fonts": {
+        "pages_requested": 3,
+        "pages_loaded": 3,
+        "page_failures": 0,
+        "page_bytes": 3145728
+      },
+      "last_errors": [],
+      "quit_requested": false,
+      "determinism": {
+        "runs": 2,
+        "identical_fnv1a64": true,
+        "identical_png_sha256": true,
+        "identical_stats": true
+      },
+      "p02_shot": "analysis/rev/captures/shots/010_settings_from_title.png"
+    },
+    {
+      "id": "settings_sound",
+      "description": "Settings modal, Sound Settings tab (4 volume rows)",
+      "stack_screens": [
+        "title",
+        "settings"
+      ],
+      "stack_assets": [
+        "WB_Title",
+        "WB_Setting"
+      ],
+      "screens": [
+        {
+          "screen": "title",
+          "asset": "WB_Title",
+          "nodes": 73,
+          "drawn": 54,
+          "animations": 3,
+          "focused": -1,
+          "focus_path": ""
+        },
+        {
+          "screen": "settings",
+          "asset": "WB_Setting",
+          "nodes": 191,
+          "drawn": 94,
+          "animations": 0,
+          "focused": 70,
+          "focus_path": "Root/PanelOverlay/Content/HeaderOverlay/DefaultButton/NavButton"
+        }
+      ],
+      "focus_path": "Root/PanelOverlay/Content/HeaderOverlay/DefaultButton/NavButton",
+      "fnv1a64": "0xB46BF965C9438713",
+      "png_sha256": "05bedb622cb5c40fdd05d86ffb2433b380d1425e7b2ca9b5ccb45f125a4c4cbf",
+      "png_bytes": 2074363,
+      "draw_calls": 297,
+      "live_textures": 14,
+      "stats": {
+        "visited": 148,
+        "texture_quads": 26,
+        "solid_quads": 10,
+        "glyph_quads": 261,
+        "shadow_glyph_quads": 0,
+        "text_blocks": 36,
+        "default_texts_skipped": 1,
+        "focus_outlines": 0,
+        "placeholders": 0,
+        "unresolved": 0,
+        "video_brushes": 1,
+        "material_brushes": 0,
+        "sprite_brushes": 0,
+        "sprite_quads": 0,
+        "unresolved_sprite_brushes": 0,
+        "upload_failures": 0,
+        "texture_lookups": 28,
+        "glyph_page_failures": 0,
+        "glyph_quads_skipped": 0,
+        "text_missing_glyphs": 0,
+        "text_replacement_glyphs": 0,
+        "text_missing_boxes": 0,
+        "transformed_nodes": 7,
+        "transformed_quads": 102,
+        "rotated_quads": 0,
+        "fit_text_shrinks": 0,
+        "texture_paths": 10,
+        "font_stacks": 2
+      },
+      "texture_paths_used": [
+        "textures/ui/common/texture/base_button_normal",
+        "textures/ui/common/texture/fam_serif_wait_icon",
+        "textures/ui/common/texture/title03_button_normal",
+        "textures/ui/logo/bacchus_logo_mihon_en",
+        "textures/ui/maingame/runskill/t_maingame_runskillframe",
+        "textures/ui/common/texture/base_button_hovered",
+        "textures/ui/common/texture/frame_heading_normal",
+        "textures/ui/common/texture/title03_button_hovered",
+        "textures/ui/setting/texture/dialoguebox_sub",
+        "textures/ui/setting/texture/zabuton_normal"
+      ],
+      "unresolved_resources": [],
+      "video_brush_resources": [
+        "/Game/Bacchus/Movie/Event/M_EventScript.M_EventScript"
+      ],
+      "material_brush_resources": [],
+      "sprite_brush_resources": [],
+      "library": {
+        "index_entries": 91,
+        "lookups": 28,
+        "lookup_misses": 0,
+        "uploads": 10,
+        "uploaded_bytes": 7783584,
+        "read_failures": 0,
+        "decode_failures": 0,
+        "upload_failures": 0
+      },
+      "fonts": {
+        "pages_requested": 3,
+        "pages_loaded": 3,
+        "page_failures": 0,
+        "page_bytes": 3145728
+      },
+      "last_errors": [],
+      "quit_requested": false,
+      "determinism": {
+        "runs": 2,
+        "identical_fnv1a64": true,
+        "identical_png_sha256": true,
+        "identical_stats": true
+      }
+    },
+    {
+      "id": "settings_language",
+      "description": "Settings modal, Language Settings tab with 15 mounted language buttons (English selected)",
+      "stack_screens": [
+        "title",
+        "settings"
+      ],
+      "stack_assets": [
+        "WB_Title",
+        "WB_Setting"
+      ],
+      "screens": [
+        {
+          "screen": "title",
+          "asset": "WB_Title",
+          "nodes": 73,
+          "drawn": 54,
+          "animations": 3,
+          "focused": -1,
+          "focus_path": ""
+        },
+        {
+          "screen": "settings",
+          "asset": "WB_Setting",
+          "nodes": 266,
+          "drawn": 111,
+          "animations": 0,
+          "focused": 70,
+          "focus_path": "Root/PanelOverlay/Content/HeaderOverlay/DefaultButton/NavButton"
+        }
+      ],
+      "focus_path": "Root/PanelOverlay/Content/HeaderOverlay/DefaultButton/NavButton",
+      "fnv1a64": "0x4851542C66038118",
+      "png_sha256": "cec2b423d30f489232c9dd6c820a6b32bdce7d778d7f87f3cae5b23929419a45",
+      "png_bytes": 2074363,
+      "draw_calls": 492,
+      "live_textures": 14,
+      "stats": {
+        "visited": 165,
+        "texture_quads": 38,
+        "solid_quads": 2,
+        "glyph_quads": 332,
+        "shadow_glyph_quads": 120,
+        "text_blocks": 35,
+        "default_texts_skipped": 1,
+        "focus_outlines": 0,
+        "placeholders": 0,
+        "unresolved": 0,
+        "video_brushes": 1,
+        "material_brushes": 0,
+        "sprite_brushes": 0,
+        "sprite_quads": 0,
+        "unresolved_sprite_brushes": 0,
+        "upload_failures": 0,
+        "texture_lookups": 40,
+        "glyph_page_failures": 0,
+        "glyph_quads_skipped": 0,
+        "text_missing_glyphs": 0,
+        "text_replacement_glyphs": 0,
+        "text_missing_boxes": 0,
+        "transformed_nodes": 7,
+        "transformed_quads": 102,
+        "rotated_quads": 0,
+        "fit_text_shrinks": 0,
+        "texture_paths": 9,
+        "font_stacks": 2
+      },
+      "texture_paths_used": [
+        "textures/ui/common/texture/base_button_normal",
+        "textures/ui/common/texture/fam_serif_wait_icon",
+        "textures/ui/common/texture/title03_button_normal",
+        "textures/ui/logo/bacchus_logo_mihon_en",
+        "textures/ui/maingame/runskill/t_maingame_runskillframe",
+        "textures/ui/common/texture/base_button_hovered",
+        "textures/ui/common/texture/frame_heading_normal",
+        "textures/ui/common/texture/title03_button_hovered",
+        "textures/ui/setting/texture/dialoguebox_sub"
+      ],
+      "unresolved_resources": [],
+      "video_brush_resources": [
+        "/Game/Bacchus/Movie/Event/M_EventScript.M_EventScript"
+      ],
+      "material_brush_resources": [],
+      "sprite_brush_resources": [],
+      "library": {
+        "index_entries": 91,
+        "lookups": 40,
+        "lookup_misses": 0,
+        "uploads": 9,
+        "uploaded_bytes": 7573024,
+        "read_failures": 0,
+        "decode_failures": 0,
+        "upload_failures": 0
+      },
+      "fonts": {
+        "pages_requested": 4,
+        "pages_loaded": 4,
+        "page_failures": 0,
+        "page_bytes": 4194304
+      },
+      "last_errors": [],
+      "quit_requested": false,
+      "determinism": {
+        "runs": 2,
+        "identical_fnv1a64": true,
+        "identical_png_sha256": true,
+        "identical_stats": true
+      },
+      "p02_shot": "analysis/rev/captures/shots/012_settings_language.png"
+    },
+    {
+      "id": "settings_confirm",
+      "description": "Apply-settings confirm over settings (WB_Setting_Confirm, SYS_05BTN_SET_060)",
+      "stack_screens": [
+        "title",
+        "settings",
+        "settings_confirm"
+      ],
+      "stack_assets": [
+        "WB_Title",
+        "WB_Setting",
+        "WB_Setting_Confirm"
+      ],
+      "screens": [
+        {
+          "screen": "title",
+          "asset": "WB_Title",
+          "nodes": 73,
+          "drawn": 54,
+          "animations": 3,
+          "focused": -1,
+          "focus_path": ""
+        },
+        {
+          "screen": "settings",
+          "asset": "WB_Setting",
+          "nodes": 191,
+          "drawn": 130,
+          "animations": 0,
+          "focused": -1,
+          "focus_path": ""
+        },
+        {
+          "screen": "settings_confirm",
+          "asset": "WB_Setting_Confirm",
+          "nodes": 12,
+          "drawn": 12,
+          "animations": 1,
+          "focused": 8,
+          "focus_path": "CanvasPanel_12/DialogBox/YesButton/NavButton"
+        }
+      ],
+      "focus_path": "CanvasPanel_12/DialogBox/YesButton/NavButton",
+      "fnv1a64": "0x707F00962835EE6E",
+      "png_sha256": "127d95432d8a65991996078fc2dad25a855bd5a82b3138dea298a3cc2d2a228a",
+      "png_bytes": 2074363,
+      "draw_calls": 470,
+      "live_textures": 14,
+      "stats": {
+        "visited": 196,
+        "texture_quads": 35,
+        "solid_quads": 9,
+        "glyph_quads": 426,
+        "shadow_glyph_quads": 0,
+        "text_blocks": 59,
+        "default_texts_skipped": 1,
+        "focus_outlines": 0,
+        "placeholders": 0,
+        "unresolved": 0,
+        "video_brushes": 1,
+        "material_brushes": 0,
+        "sprite_brushes": 0,
+        "sprite_quads": 0,
+        "unresolved_sprite_brushes": 0,
+        "upload_failures": 0,
+        "texture_lookups": 37,
+        "glyph_page_failures": 0,
+        "glyph_quads_skipped": 0,
+        "text_missing_glyphs": 0,
+        "text_replacement_glyphs": 0,
+        "text_missing_boxes": 0,
+        "transformed_nodes": 7,
+        "transformed_quads": 102,
+        "rotated_quads": 0,
+        "fit_text_shrinks": 0,
+        "texture_paths": 10,
+        "font_stacks": 2
+      },
+      "texture_paths_used": [
+        "textures/ui/common/texture/base_button_normal",
+        "textures/ui/common/texture/fam_serif_wait_icon",
+        "textures/ui/common/texture/title03_button_normal",
+        "textures/ui/logo/bacchus_logo_mihon_en",
+        "textures/ui/maingame/runskill/t_maingame_runskillframe",
+        "textures/ui/common/texture/frame_heading_normal",
+        "textures/ui/setting/texture/dialoguebox_sub",
+        "textures/ui/setting/texture/zabuton_normal",
+        "textures/ui/daialogue/bacchus_gui_05_acceptbutton_psd/bacchus_gui_05_acceptbutton_base_button_hovered",
+        "textures/ui/daialogue/bacchus_gui_05_acceptbutton_psd/bacchus_gui_05_acceptbutton_base_button_normal"
+      ],
+      "unresolved_resources": [],
+      "video_brush_resources": [
+        "/Game/Bacchus/Movie/Event/M_EventScript.M_EventScript"
+      ],
+      "material_brush_resources": [],
+      "sprite_brush_resources": [],
+      "library": {
+        "index_entries": 91,
+        "lookups": 37,
+        "lookup_misses": 0,
+        "uploads": 10,
+        "uploaded_bytes": 7880288,
+        "read_failures": 0,
+        "decode_failures": 0,
+        "upload_failures": 0
+      },
+      "fonts": {
+        "pages_requested": 3,
+        "pages_loaded": 3,
+        "page_failures": 0,
+        "page_bytes": 3145728
+      },
+      "last_errors": [],
+      "quit_requested": false,
+      "determinism": {
+        "runs": 2,
+        "identical_fnv1a64": true,
+        "identical_png_sha256": true,
+        "identical_stats": true
+      }
+    },
+    {
+      "id": "main_hud",
+      "description": "In-game HUD (WB_MainGame) with coin, round/turn and rule widgets populated",
+      "stack_screens": [
+        "main_hud"
+      ],
+      "stack_assets": [
+        "WB_MainGame"
+      ],
+      "screens": [
+        {
+          "screen": "main_hud",
+          "asset": "WB_MainGame",
+          "nodes": 65,
+          "drawn": 42,
+          "animations": 0,
+          "focused": -1,
+          "focus_path": ""
+        }
+      ],
+      "focus_path": "",
+      "fnv1a64": "0xF6244F9A7F376A7F",
+      "png_sha256": "1764cda55d882d007ec2a7e4dedfa9c23471f5884b0cad377c66e14631b7b5a4",
+      "png_bytes": 2074363,
+      "draw_calls": 57,
+      "live_textures": 13,
+      "stats": {
+        "visited": 42,
+        "texture_quads": 9,
+        "solid_quads": 0,
+        "glyph_quads": 48,
+        "shadow_glyph_quads": 0,
+        "text_blocks": 8,
+        "default_texts_skipped": 1,
+        "focus_outlines": 0,
+        "placeholders": 0,
+        "unresolved": 0,
+        "video_brushes": 0,
+        "material_brushes": 0,
+        "sprite_brushes": 0,
+        "sprite_quads": 0,
+        "unresolved_sprite_brushes": 0,
+        "upload_failures": 0,
+        "texture_lookups": 10,
+        "glyph_page_failures": 0,
+        "glyph_quads_skipped": 0,
+        "text_missing_glyphs": 0,
+        "text_replacement_glyphs": 0,
+        "text_missing_boxes": 0,
+        "transformed_nodes": 5,
+        "transformed_quads": 41,
+        "rotated_quads": 0,
+        "fit_text_shrinks": 0,
+        "texture_paths": 7,
+        "font_stacks": 3
+      },
+      "texture_paths_used": [
+        "textures/ui/common/texture/help_icon",
+        "textures/ui/common/texture/title03_button_normal",
+        "textures/ui/daialogue/bacchus_gui_01_daialoguebase-01_psd/bacchus_gui_01_daialoguebase-01_dialoguebox",
+        "textures/ui/daialogue/bacchus_gui_08_money_psd/bacchus_gui_08_money_money_obi",
+        "textures/ui/daialogue/dialoguebox_obi_white",
+        "textures/ui/gamemenu/posemenu",
+        "textures/ui/maingame/statuscheck/t_statuscheckbutton_fill"
+      ],
+      "unresolved_resources": [],
+      "video_brush_resources": [],
+      "material_brush_resources": [],
+      "sprite_brush_resources": [],
+      "library": {
+        "index_entries": 91,
+        "lookups": 10,
+        "lookup_misses": 0,
+        "uploads": 7,
+        "uploaded_bytes": 5922256,
+        "read_failures": 0,
+        "decode_failures": 0,
+        "upload_failures": 0
+      },
+      "fonts": {
+        "pages_requested": 5,
+        "pages_loaded": 5,
+        "page_failures": 0,
+        "page_bytes": 5242880
+      },
+      "last_errors": [],
+      "quit_requested": false,
+      "determinism": {
+        "runs": 2,
+        "identical_fnv1a64": true,
+        "identical_png_sha256": true,
+        "identical_stats": true
+      }
+    },
+    {
+      "id": "bar_hud",
+      "description": "Bar round HUD stack: WB_MainGame + WB_MainGame_Board score strip",
+      "stack_screens": [
+        "main_hud",
+        "WB_MainGame_Board"
+      ],
+      "stack_assets": [
+        "WB_MainGame",
+        "WB_MainGame_Board"
+      ],
+      "screens": [
+        {
+          "screen": "main_hud",
+          "asset": "WB_MainGame",
+          "nodes": 65,
+          "drawn": 42,
+          "animations": 0,
+          "focused": -1,
+          "focus_path": ""
+        },
+        {
+          "screen": "",
+          "asset": "WB_MainGame_Board",
+          "nodes": 23,
+          "drawn": 23,
+          "animations": 0,
+          "focused": -1,
+          "focus_path": ""
+        }
+      ],
+      "focus_path": "",
+      "fnv1a64": "0xF7B3440E7CF59328",
+      "png_sha256": "1e39ab36773f4c48e8343f469ae722a304b4034b202b4e7ba3114cb52da7f455",
+      "png_bytes": 2074363,
+      "draw_calls": 72,
+      "live_textures": 15,
+      "stats": {
+        "visited": 65,
+        "texture_quads": 12,
+        "solid_quads": 0,
+        "glyph_quads": 60,
+        "shadow_glyph_quads": 0,
+        "text_blocks": 14,
+        "default_texts_skipped": 1,
+        "focus_outlines": 0,
+        "placeholders": 0,
+        "unresolved": 0,
+        "video_brushes": 0,
+        "material_brushes": 0,
+        "sprite_brushes": 0,
+        "sprite_quads": 0,
+        "unresolved_sprite_brushes": 0,
+        "upload_failures": 0,
+        "texture_lookups": 13,
+        "glyph_page_failures": 0,
+        "glyph_quads_skipped": 0,
+        "text_missing_glyphs": 0,
+        "text_replacement_glyphs": 0,
+        "text_missing_boxes": 0,
+        "transformed_nodes": 5,
+        "transformed_quads": 41,
+        "rotated_quads": 0,
+        "fit_text_shrinks": 0,
+        "texture_paths": 9,
+        "font_stacks": 3
+      },
+      "texture_paths_used": [
+        "textures/ui/common/texture/help_icon",
+        "textures/ui/common/texture/title03_button_normal",
+        "textures/ui/daialogue/bacchus_gui_01_daialoguebase-01_psd/bacchus_gui_01_daialoguebase-01_dialoguebox",
+        "textures/ui/daialogue/bacchus_gui_08_money_psd/bacchus_gui_08_money_money_obi",
+        "textures/ui/daialogue/dialoguebox_obi_white",
+        "textures/ui/gamemenu/posemenu",
+        "textures/ui/maingame/statuscheck/t_statuscheckbutton_fill",
+        "textures/ui/daialogue/bacchus_gui_09_boardlayout_02_psd/bacchus_gui_09_boardlayout_02_line_dup_0",
+        "textures/ui/daialogue/bacchus_gui_09_boardlayout_02_psd/bacchus_gui_09_boardlayout_02_shikiri"
+      ],
+      "unresolved_resources": [],
+      "video_brush_resources": [],
+      "material_brush_resources": [],
+      "sprite_brush_resources": [],
+      "library": {
+        "index_entries": 91,
+        "lookups": 13,
+        "lookup_misses": 0,
+        "uploads": 9,
+        "uploaded_bytes": 5944784,
+        "read_failures": 0,
+        "decode_failures": 0,
+        "upload_failures": 0
+      },
+      "fonts": {
+        "pages_requested": 5,
+        "pages_loaded": 5,
+        "page_failures": 0,
+        "page_bytes": 5242880
+      },
+      "last_errors": [],
+      "quit_requested": false,
+      "determinism": {
+        "runs": 2,
+        "identical_fnv1a64": true,
+        "identical_png_sha256": true,
+        "identical_stats": true
+      }
+    },
+    {
+      "id": "game_menu",
+      "description": "Pause menu overlay (WB_MainGame + WB_GameMenu) with In animation at end and p02 stats",
+      "stack_screens": [
+        "main_hud",
+        "game_menu"
+      ],
+      "stack_assets": [
+        "WB_MainGame",
+        "WB_GameMenu"
+      ],
+      "screens": [
+        {
+          "screen": "main_hud",
+          "asset": "WB_MainGame",
+          "nodes": 65,
+          "drawn": 35,
+          "animations": 0,
+          "focused": -1,
+          "focus_path": ""
+        },
+        {
+          "screen": "game_menu",
+          "asset": "WB_GameMenu",
+          "nodes": 112,
+          "drawn": 104,
+          "animations": 3,
+          "focused": 83,
+          "focus_path": "Root/PanelOverlay/Content/MenuButtons/TrickListButton/NavButton"
+        }
+      ],
+      "focus_path": "Root/PanelOverlay/Content/MenuButtons/TrickListButton/NavButton",
+      "fnv1a64": "0x1C3414C6DC7A1EB9",
+      "png_sha256": "da54a50c96b754ef044222c998a1fe70e55c857f4cba08c49fffb87d1b156730",
+      "png_bytes": 2074363,
+      "draw_calls": 468,
+      "live_textures": 28,
+      "stats": {
+        "visited": 139,
+        "texture_quads": 25,
+        "solid_quads": 3,
+        "glyph_quads": 280,
+        "shadow_glyph_quads": 160,
+        "text_blocks": 33,
+        "default_texts_skipped": 2,
+        "focus_outlines": 0,
+        "placeholders": 0,
+        "unresolved": 0,
+        "video_brushes": 0,
+        "material_brushes": 0,
+        "sprite_brushes": 1,
+        "sprite_quads": 1,
+        "unresolved_sprite_brushes": 0,
+        "upload_failures": 0,
+        "texture_lookups": 28,
+        "glyph_page_failures": 0,
+        "glyph_quads_skipped": 0,
+        "text_missing_glyphs": 0,
+        "text_replacement_glyphs": 0,
+        "text_missing_boxes": 0,
+        "transformed_nodes": 16,
+        "transformed_quads": 244,
+        "rotated_quads": 0,
+        "fit_text_shrinks": 0,
+        "texture_paths": 19,
+        "font_stacks": 4
+      },
+      "texture_paths_used": [
+        "textures/ui/common/texture/help_icon",
+        "textures/ui/common/texture/title03_button_normal",
+        "textures/ui/daialogue/bacchus_gui_01_daialoguebase-01_psd/bacchus_gui_01_daialoguebase-01_dialoguebox",
+        "textures/ui/daialogue/dialoguebox_obi_white",
+        "textures/ui/gamemenu/posemenu",
+        "textures/ui/maingame/statuscheck/t_statuscheckbutton_fill",
+        "textures/ui/art/prop/glass/texture/t_glass_a_typea_loop/t_glass_a_typea_loop_0001",
+        "textures/ui/common/texture/base_button_hovered",
+        "textures/ui/common/texture/base_button_normal",
+        "textures/ui/common/texture/fam_serif_wait_icon",
+        "textures/ui/common/texture/frame_heading_normal",
+        "textures/ui/daialogue/bacchus_gui_08_money_psd/bacchus_gui_08_money_money_obi",
+        "textures/ui/gameover/expbar_negative",
+        "textures/ui/gameover/expbar_positive",
+        "textures/ui/gameover/line_0316",
+        "textures/ui/gameover/obi_0316",
+        "textures/ui/maingame/beforestart/daialgue_0316",
+        "textures/ui/maingame/runskill/t_maingame_runskillframe",
+        "textures/ui/setting/texture/dialoguebox_sub"
+      ],
+      "unresolved_resources": [],
+      "video_brush_resources": [],
+      "material_brush_resources": [],
+      "sprite_brush_resources": [
+        "/Game/Bacchus/Art/Prop/Glass/Texture/T_GLASS_A_TYPEA_LOOP/T_GLASS_A_TYPEA_LOOP_0001_Sprite.T_GLASS_A_TYPEA_LOOP_0001_Sprite"
+      ],
+      "library": {
+        "index_entries": 91,
+        "lookups": 27,
+        "lookup_misses": 0,
+        "uploads": 19,
+        "uploaded_bytes": 14012944,
+        "read_failures": 0,
+        "decode_failures": 0,
+        "upload_failures": 0
+      },
+      "fonts": {
+        "pages_requested": 8,
+        "pages_loaded": 8,
+        "page_failures": 0,
+        "page_bytes": 8388608
+      },
+      "last_errors": [],
+      "quit_requested": false,
+      "determinism": {
+        "runs": 2,
+        "identical_fnv1a64": true,
+        "identical_png_sha256": true,
+        "identical_stats": true
+      },
+      "p02_shot": "analysis/rev/captures/shots/127_ingame_pause4.png"
+    },
+    {
+      "id": "game_menu_title_confirm",
+      "description": "Return-to-title confirm over pause menu (WB_Setting_Confirm, SYS_05BTN_MNU_040)",
+      "stack_screens": [
+        "main_hud",
+        "game_menu",
+        "settings_confirm"
+      ],
+      "stack_assets": [
+        "WB_MainGame",
+        "WB_GameMenu",
+        "WB_Setting_Confirm"
+      ],
+      "screens": [
+        {
+          "screen": "main_hud",
+          "asset": "WB_MainGame",
+          "nodes": 65,
+          "drawn": 35,
+          "animations": 0,
+          "focused": -1,
+          "focus_path": ""
+        },
+        {
+          "screen": "game_menu",
+          "asset": "WB_GameMenu",
+          "nodes": 112,
+          "drawn": 104,
+          "animations": 3,
+          "focused": -1,
+          "focus_path": ""
+        },
+        {
+          "screen": "settings_confirm",
+          "asset": "WB_Setting_Confirm",
+          "nodes": 12,
+          "drawn": 12,
+          "animations": 1,
+          "focused": 8,
+          "focus_path": "CanvasPanel_12/DialogBox/YesButton/NavButton"
+        }
+      ],
+      "focus_path": "CanvasPanel_12/DialogBox/YesButton/NavButton",
+      "fnv1a64": "0xCA7F403E775D94BC",
+      "png_sha256": "14717f7853cd1610a3ab2563719a9b85b386bd502819d6456e8987f9f97f75f7",
+      "png_bytes": 2074363,
+      "draw_calls": 549,
+      "live_textures": 29,
+      "stats": {
+        "visited": 151,
+        "texture_quads": 29,
+        "solid_quads": 4,
+        "glyph_quads": 349,
+        "shadow_glyph_quads": 167,
+        "text_blocks": 38,
+        "default_texts_skipped": 2,
+        "focus_outlines": 0,
+        "placeholders": 0,
+        "unresolved": 0,
+        "video_brushes": 0,
+        "material_brushes": 0,
+        "sprite_brushes": 1,
+        "sprite_quads": 1,
+        "unresolved_sprite_brushes": 0,
+        "upload_failures": 0,
+        "texture_lookups": 31,
+        "glyph_page_failures": 0,
+        "glyph_quads_skipped": 0,
+        "text_missing_glyphs": 0,
+        "text_replacement_glyphs": 0,
+        "text_missing_boxes": 0,
+        "transformed_nodes": 6,
+        "transformed_quads": 48,
+        "rotated_quads": 0,
+        "fit_text_shrinks": 0,
+        "texture_paths": 20,
+        "font_stacks": 4
+      },
+      "texture_paths_used": [
+        "textures/ui/common/texture/help_icon",
+        "textures/ui/common/texture/title03_button_normal",
+        "textures/ui/daialogue/bacchus_gui_01_daialoguebase-01_psd/bacchus_gui_01_daialoguebase-01_dialoguebox",
+        "textures/ui/daialogue/dialoguebox_obi_white",
+        "textures/ui/gamemenu/posemenu",
+        "textures/ui/maingame/statuscheck/t_statuscheckbutton_fill",
+        "textures/ui/art/prop/glass/texture/t_glass_a_typea_loop/t_glass_a_typea_loop_0001",
+        "textures/ui/common/texture/base_button_normal",
+        "textures/ui/common/texture/fam_serif_wait_icon",
+        "textures/ui/common/texture/frame_heading_normal",
+        "textures/ui/daialogue/bacchus_gui_08_money_psd/bacchus_gui_08_money_money_obi",
+        "textures/ui/gameover/expbar_negative",
+        "textures/ui/gameover/expbar_positive",
+        "textures/ui/gameover/line_0316",
+        "textures/ui/gameover/obi_0316",
+        "textures/ui/maingame/beforestart/daialgue_0316",
+        "textures/ui/maingame/runskill/t_maingame_runskillframe",
+        "textures/ui/setting/texture/dialoguebox_sub",
+        "textures/ui/daialogue/bacchus_gui_05_acceptbutton_psd/bacchus_gui_05_acceptbutton_base_button_hovered",
+        "textures/ui/daialogue/bacchus_gui_05_acceptbutton_psd/bacchus_gui_05_acceptbutton_base_button_normal"
+      ],
+      "unresolved_resources": [],
+      "video_brush_resources": [],
+      "material_brush_resources": [],
+      "sprite_brush_resources": [
+        "/Game/Bacchus/Art/Prop/Glass/Texture/T_GLASS_A_TYPEA_LOOP/T_GLASS_A_TYPEA_LOOP_0001_Sprite.T_GLASS_A_TYPEA_LOOP_0001_Sprite"
+      ],
+      "library": {
+        "index_entries": 91,
+        "lookups": 30,
+        "lookup_misses": 0,
+        "uploads": 20,
+        "uploaded_bytes": 14167104,
+        "read_failures": 0,
+        "decode_failures": 0,
+        "upload_failures": 0
+      },
+      "fonts": {
+        "pages_requested": 8,
+        "pages_loaded": 8,
+        "page_failures": 0,
+        "page_bytes": 8388608
+      },
+      "last_errors": [],
+      "quit_requested": false,
+      "determinism": {
+        "runs": 2,
+        "identical_fnv1a64": true,
+        "identical_png_sha256": true,
+        "identical_stats": true
+      },
+      "p02_shot": "analysis/rev/captures/shots/137_to_title_dlg_b.png"
+    },
+    {
+      "id": "game_menu_quit",
+      "description": "Quit-game dialogue overlay (WB_GameMenu_QuitDialogue) with SYS_05BTN_MNU_041 text",
+      "stack_screens": [
+        "main_hud",
+        "game_menu",
+        "game_menu_quit"
+      ],
+      "stack_assets": [
+        "WB_MainGame",
+        "WB_GameMenu",
+        "WB_GameMenu_QuitDialogue"
+      ],
+      "screens": [
+        {
+          "screen": "main_hud",
+          "asset": "WB_MainGame",
+          "nodes": 65,
+          "drawn": 35,
+          "animations": 0,
+          "focused": -1,
+          "focus_path": ""
+        },
+        {
+          "screen": "game_menu",
+          "asset": "WB_GameMenu",
+          "nodes": 112,
+          "drawn": 104,
+          "animations": 3,
+          "focused": -1,
+          "focus_path": ""
+        },
+        {
+          "screen": "game_menu_quit",
+          "asset": "WB_GameMenu_QuitDialogue",
+          "nodes": 16,
+          "drawn": 8,
+          "animations": 0,
+          "focused": -1,
+          "focus_path": ""
+        }
+      ],
+      "focus_path": "",
+      "fnv1a64": "0xF29D9CD43340DE44",
+      "png_sha256": "d7621e5d2c6a6505ce564e6c257148e45754ebf4da85fe5b9dcf6588653490f8",
+      "png_bytes": 2074363,
+      "draw_calls": 487,
+      "live_textures": 27,
+      "stats": {
+        "visited": 147,
+        "texture_quads": 26,
+        "solid_quads": 3,
+        "glyph_quads": 291,
+        "shadow_glyph_quads": 167,
+        "text_blocks": 35,
+        "default_texts_skipped": 2,
+        "focus_outlines": 0,
+        "placeholders": 0,
+        "unresolved": 0,
+        "video_brushes": 0,
+        "material_brushes": 0,
+        "sprite_brushes": 1,
+        "sprite_quads": 1,
+        "unresolved_sprite_brushes": 0,
+        "upload_failures": 0,
+        "texture_lookups": 29,
+        "glyph_page_failures": 0,
+        "glyph_quads_skipped": 0,
+        "text_missing_glyphs": 0,
+        "text_replacement_glyphs": 0,
+        "text_missing_boxes": 0,
+        "transformed_nodes": 7,
+        "transformed_quads": 48,
+        "rotated_quads": 0,
+        "fit_text_shrinks": 0,
+        "texture_paths": 18,
+        "font_stacks": 4
+      },
+      "texture_paths_used": [
+        "textures/ui/common/texture/help_icon",
+        "textures/ui/common/texture/title03_button_normal",
+        "textures/ui/daialogue/bacchus_gui_01_daialoguebase-01_psd/bacchus_gui_01_daialoguebase-01_dialoguebox",
+        "textures/ui/daialogue/dialoguebox_obi_white",
+        "textures/ui/gamemenu/posemenu",
+        "textures/ui/maingame/statuscheck/t_statuscheckbutton_fill",
+        "textures/ui/art/prop/glass/texture/t_glass_a_typea_loop/t_glass_a_typea_loop_0001",
+        "textures/ui/common/texture/base_button_normal",
+        "textures/ui/common/texture/fam_serif_wait_icon",
+        "textures/ui/common/texture/frame_heading_normal",
+        "textures/ui/daialogue/bacchus_gui_08_money_psd/bacchus_gui_08_money_money_obi",
+        "textures/ui/gameover/expbar_negative",
+        "textures/ui/gameover/expbar_positive",
+        "textures/ui/gameover/line_0316",
+        "textures/ui/gameover/obi_0316",
+        "textures/ui/maingame/beforestart/daialgue_0316",
+        "textures/ui/maingame/runskill/t_maingame_runskillframe",
+        "textures/ui/setting/texture/dialoguebox_sub"
+      ],
+      "unresolved_resources": [],
+      "video_brush_resources": [],
+      "material_brush_resources": [],
+      "sprite_brush_resources": [
+        "/Game/Bacchus/Art/Prop/Glass/Texture/T_GLASS_A_TYPEA_LOOP/T_GLASS_A_TYPEA_LOOP_0001_Sprite.T_GLASS_A_TYPEA_LOOP_0001_Sprite"
+      ],
+      "library": {
+        "index_entries": 91,
+        "lookups": 28,
+        "lookup_misses": 0,
+        "uploads": 18,
+        "uploaded_bytes": 13858784,
+        "read_failures": 0,
+        "decode_failures": 0,
+        "upload_failures": 0
+      },
+      "fonts": {
+        "pages_requested": 8,
+        "pages_loaded": 8,
+        "page_failures": 0,
+        "page_bytes": 8388608
+      },
+      "last_errors": [],
+      "quit_requested": false,
+      "determinism": {
+        "runs": 2,
+        "identical_fnv1a64": true,
+        "identical_png_sha256": true,
+        "identical_stats": true
+      }
+    },
+    {
+      "id": "trick_list",
+      "description": "Trick list overlay (WB_TrickList) over main HUD",
+      "stack_screens": [
+        "main_hud",
+        "trick_list"
+      ],
+      "stack_assets": [
+        "WB_MainGame",
+        "WB_TrickList"
+      ],
+      "screens": [
+        {
+          "screen": "main_hud",
+          "asset": "WB_MainGame",
+          "nodes": 65,
+          "drawn": 35,
+          "animations": 0,
+          "focused": -1,
+          "focus_path": ""
+        },
+        {
+          "screen": "trick_list",
+          "asset": "WB_TrickList",
+          "nodes": 22,
+          "drawn": 21,
+          "animations": 0,
+          "focused": 20,
+          "focus_path": "Root/PanelOverlay/Content/BackButton/NavButton"
+        }
+      ],
+      "focus_path": "Root/PanelOverlay/Content/BackButton/NavButton",
+      "fnv1a64": "0x16D4BD097CB1999D",
+      "png_sha256": "3119fd79be6a83a936e44738588553cc585ff726b0897456b15ab87a9a69b48a",
+      "png_bytes": 2074363,
+      "draw_calls": 84,
+      "live_textures": 15,
+      "stats": {
+        "visited": 56,
+        "texture_quads": 11,
+        "solid_quads": 3,
+        "glyph_quads": 70,
+        "shadow_glyph_quads": 0,
+        "text_blocks": 9,
+        "default_texts_skipped": 2,
+        "focus_outlines": 0,
+        "placeholders": 0,
+        "unresolved": 0,
+        "video_brushes": 0,
+        "material_brushes": 0,
+        "sprite_brushes": 0,
+        "sprite_quads": 0,
+        "unresolved_sprite_brushes": 0,
+        "upload_failures": 0,
+        "texture_lookups": 12,
+        "glyph_page_failures": 0,
+        "glyph_quads_skipped": 0,
+        "text_missing_glyphs": 0,
+        "text_replacement_glyphs": 0,
+        "text_missing_boxes": 0,
+        "transformed_nodes": 6,
+        "transformed_quads": 60,
+        "rotated_quads": 0,
+        "fit_text_shrinks": 0,
+        "texture_paths": 10,
+        "font_stacks": 2
+      },
+      "texture_paths_used": [
+        "textures/ui/common/texture/help_icon",
+        "textures/ui/common/texture/title03_button_normal",
+        "textures/ui/daialogue/bacchus_gui_01_daialoguebase-01_psd/bacchus_gui_01_daialoguebase-01_dialoguebox",
+        "textures/ui/daialogue/dialoguebox_obi_white",
+        "textures/ui/gamemenu/posemenu",
+        "textures/ui/maingame/statuscheck/t_statuscheckbutton_fill",
+        "textures/ui/common/texture/base_button_hovered",
+        "textures/ui/common/texture/frame_heading_normal",
+        "textures/ui/maingame/runskill/t_maingame_runskillframe",
+        "textures/ui/setting/texture/dialoguebox_sub"
+      ],
+      "unresolved_resources": [],
+      "video_brush_resources": [],
+      "material_brush_resources": [],
+      "sprite_brush_resources": [],
+      "library": {
+        "index_entries": 91,
+        "lookups": 12,
+        "lookup_misses": 0,
+        "uploads": 10,
+        "uploaded_bytes": 11043296,
+        "read_failures": 0,
+        "decode_failures": 0,
+        "upload_failures": 0
+      },
+      "fonts": {
+        "pages_requested": 4,
+        "pages_loaded": 4,
+        "page_failures": 0,
+        "page_bytes": 4194304
+      },
+      "last_errors": [],
+      "quit_requested": false,
+      "determinism": {
+        "runs": 2,
+        "identical_fnv1a64": true,
+        "identical_png_sha256": true,
+        "identical_stats": true
+      }
+    },
+    {
+      "id": "game_over",
+      "description": "Game over overlay (WB_GameOver) with FadeIn animation at end",
+      "stack_screens": [
+        "main_hud",
+        "game_over"
+      ],
+      "stack_assets": [
+        "WB_MainGame",
+        "WB_GameOver"
+      ],
+      "screens": [
+        {
+          "screen": "main_hud",
+          "asset": "WB_MainGame",
+          "nodes": 65,
+          "drawn": 35,
+          "animations": 0,
+          "focused": -1,
+          "focus_path": ""
+        },
+        {
+          "screen": "game_over",
+          "asset": "WB_GameOver",
+          "nodes": 29,
+          "drawn": 29,
+          "animations": 2,
+          "focused": -1,
+          "focus_path": ""
+        }
+      ],
+      "focus_path": "",
+      "fnv1a64": "0xDF740DAFE2F9E376",
+      "png_sha256": "9c190b7726dbbf18f96000c4ab2f4d59d549736998fd831ef2ec95ff84f09f65",
+      "png_bytes": 2074363,
+      "draw_calls": 84,
+      "live_textures": 19,
+      "stats": {
+        "visited": 64,
+        "texture_quads": 13,
+        "solid_quads": 2,
+        "glyph_quads": 69,
+        "shadow_glyph_quads": 0,
+        "text_blocks": 15,
+        "default_texts_skipped": 1,
+        "focus_outlines": 0,
+        "placeholders": 0,
+        "unresolved": 0,
+        "video_brushes": 0,
+        "material_brushes": 0,
+        "sprite_brushes": 2,
+        "sprite_quads": 2,
+        "unresolved_sprite_brushes": 0,
+        "upload_failures": 0,
+        "texture_lookups": 14,
+        "glyph_page_failures": 0,
+        "glyph_quads_skipped": 0,
+        "text_missing_glyphs": 0,
+        "text_replacement_glyphs": 0,
+        "text_missing_boxes": 0,
+        "transformed_nodes": 6,
+        "transformed_quads": 46,
+        "rotated_quads": 0,
+        "fit_text_shrinks": 0,
+        "texture_paths": 10,
+        "font_stacks": 4
+      },
+      "texture_paths_used": [
+        "textures/ui/common/texture/help_icon",
+        "textures/ui/common/texture/title03_button_normal",
+        "textures/ui/daialogue/bacchus_gui_01_daialoguebase-01_psd/bacchus_gui_01_daialoguebase-01_dialoguebox",
+        "textures/ui/daialogue/dialoguebox_obi_white",
+        "textures/ui/gamemenu/posemenu",
+        "textures/ui/maingame/statuscheck/t_statuscheckbutton_fill",
+        "textures/ui/art/prop/glass/texture/t_glass_a_typea_loop/t_glass_a_typea_loop_0001",
+        "textures/ui/gameover/expbar_negative",
+        "textures/ui/gameover/expbar_positive",
+        "textures/ui/maingame/runskill/t_maingame_runskillframe"
+      ],
+      "unresolved_resources": [],
+      "video_brush_resources": [],
+      "material_brush_resources": [],
+      "sprite_brush_resources": [
+        "/Game/Bacchus/Art/Prop/Glass/Texture/T_GLASS_A_TYPEA_LOOP/T_GLASS_A_TYPEA_LOOP_0001_Sprite.T_GLASS_A_TYPEA_LOOP_0001_Sprite"
+      ],
+      "library": {
+        "index_entries": 91,
+        "lookups": 12,
+        "lookup_misses": 0,
+        "uploads": 10,
+        "uploaded_bytes": 9392464,
+        "read_failures": 0,
+        "decode_failures": 0,
+        "upload_failures": 0
+      },
+      "fonts": {
+        "pages_requested": 8,
+        "pages_loaded": 8,
+        "page_failures": 0,
+        "page_bytes": 8388608
+      },
+      "last_errors": [],
+      "quit_requested": false,
+      "determinism": {
+        "runs": 2,
+        "identical_fnv1a64": true,
+        "identical_png_sha256": true,
+        "identical_stats": true
+      }
+    },
+    {
+      "id": "choice",
+      "description": "In-game choice dialog (WB_Choise) with FadeIn animation at end",
+      "stack_screens": [
+        "main_hud",
+        "choice"
+      ],
+      "stack_assets": [
+        "WB_MainGame",
+        "WB_Choise"
+      ],
+      "screens": [
+        {
+          "screen": "main_hud",
+          "asset": "WB_MainGame",
+          "nodes": 65,
+          "drawn": 35,
+          "animations": 0,
+          "focused": -1,
+          "focus_path": ""
+        },
+        {
+          "screen": "choice",
+          "asset": "WB_Choise",
+          "nodes": 76,
+          "drawn": 33,
+          "animations": 7,
+          "focused": -1,
+          "focus_path": ""
+        }
+      ],
+      "focus_path": "",
+      "fnv1a64": "0x0FB33EEA84F1363B",
+      "png_sha256": "32e72eeca7ad60d09aaedd6137aaa527f267ab122a98cbc52081ad5f87f931c5",
+      "png_bytes": 2074363,
+      "draw_calls": 85,
+      "live_textures": 13,
+      "stats": {
+        "visited": 68,
+        "texture_quads": 11,
+        "solid_quads": 0,
+        "glyph_quads": 74,
+        "shadow_glyph_quads": 0,
+        "text_blocks": 10,
+        "default_texts_skipped": 1,
+        "focus_outlines": 0,
+        "placeholders": 0,
+        "unresolved": 0,
+        "video_brushes": 0,
+        "material_brushes": 2,
+        "sprite_brushes": 0,
+        "sprite_quads": 0,
+        "unresolved_sprite_brushes": 0,
+        "upload_failures": 0,
+        "texture_lookups": 12,
+        "glyph_page_failures": 0,
+        "glyph_quads_skipped": 0,
+        "text_missing_glyphs": 0,
+        "text_replacement_glyphs": 0,
+        "text_missing_boxes": 0,
+        "transformed_nodes": 9,
+        "transformed_quads": 62,
+        "rotated_quads": 16,
+        "fit_text_shrinks": 0,
+        "texture_paths": 8,
+        "font_stacks": 2
+      },
+      "texture_paths_used": [
+        "textures/ui/common/texture/help_icon",
+        "textures/ui/common/texture/title03_button_normal",
+        "textures/ui/daialogue/bacchus_gui_01_daialoguebase-01_psd/bacchus_gui_01_daialoguebase-01_dialoguebox",
+        "textures/ui/daialogue/dialoguebox_obi_white",
+        "textures/ui/gamemenu/posemenu",
+        "textures/ui/maingame/statuscheck/t_statuscheckbutton_fill",
+        "textures/ui/bacchus_gui_06_handui_ok-cancel-01_normal_hand_normal_o_35348728",
+        "textures/ui/bacchus_gui_06_handui_ok-cancel-01_normal_hand_normal_o_3f3198ef"
+      ],
+      "unresolved_resources": [],
+      "video_brush_resources": [],
+      "material_brush_resources": [
+        "/Game/Bacchus/Art/Shared/BaseMaterial/BaseM_T2DArrayAnimation.BaseM_T2DArrayAnimation"
+      ],
+      "sprite_brush_resources": [],
+      "library": {
+        "index_entries": 91,
+        "lookups": 12,
+        "lookup_misses": 0,
+        "uploads": 8,
+        "uploaded_bytes": 6178528,
+        "read_failures": 0,
+        "decode_failures": 0,
+        "upload_failures": 0
+      },
+      "fonts": {
+        "pages_requested": 4,
+        "pages_loaded": 4,
+        "page_failures": 0,
+        "page_bytes": 4194304
+      },
+      "last_errors": [],
+      "quit_requested": false,
+      "determinism": {
+        "runs": 2,
+        "identical_fnv1a64": true,
+        "identical_png_sha256": true,
+        "identical_stats": true
+      }
+    },
+    {
+      "id": "choice_simple",
+      "description": "Challenge choice dialog (WB_ChoiseSimple) with 2 mounted WB_ChoiseSimpleButton entries",
+      "stack_screens": [
+        "title",
+        "choice_simple"
+      ],
+      "stack_assets": [
+        "WB_Title",
+        "WB_ChoiseSimple"
+      ],
+      "screens": [
+        {
+          "screen": "title",
+          "asset": "WB_Title",
+          "nodes": 73,
+          "drawn": 54,
+          "animations": 3,
+          "focused": -1,
+          "focus_path": ""
+        },
+        {
+          "screen": "choice_simple",
+          "asset": "WB_ChoiseSimple",
+          "nodes": 8,
+          "drawn": 8,
+          "animations": 0,
+          "focused": -1,
+          "focus_path": ""
+        }
+      ],
+      "focus_path": "",
+      "fnv1a64": "0x5CC7750E9E32DE0C",
+      "png_sha256": "43319034840eeb16f50c81e256f2c95a1f4a933142389f30bd411716da83ca44",
+      "png_bytes": 2074363,
+      "draw_calls": 146,
+      "live_textures": 8,
+      "stats": {
+        "visited": 62,
+        "texture_quads": 14,
+        "solid_quads": 0,
+        "glyph_quads": 132,
+        "shadow_glyph_quads": 0,
+        "text_blocks": 14,
+        "default_texts_skipped": 0,
+        "focus_outlines": 0,
+        "placeholders": 0,
+        "unresolved": 0,
+        "video_brushes": 1,
+        "material_brushes": 0,
+        "sprite_brushes": 0,
+        "sprite_quads": 0,
+        "unresolved_sprite_brushes": 0,
+        "upload_failures": 0,
+        "texture_lookups": 15,
+        "glyph_page_failures": 0,
+        "glyph_quads_skipped": 0,
+        "text_missing_glyphs": 0,
+        "text_replacement_glyphs": 0,
+        "text_missing_boxes": 0,
+        "transformed_nodes": 5,
+        "transformed_quads": 94,
+        "rotated_quads": 0,
+        "fit_text_shrinks": 0,
+        "texture_paths": 6,
+        "font_stacks": 1
+      },
+      "texture_paths_used": [
+        "textures/ui/common/texture/base_button_normal",
+        "textures/ui/common/texture/fam_serif_wait_icon",
+        "textures/ui/common/texture/title03_button_normal",
+        "textures/ui/logo/bacchus_logo_mihon_en",
+        "textures/ui/maingame/runskill/t_maingame_runskillframe",
+        "textures/ui/daialogue/bacchus_gui_16_title_psd/bacchus_gui_16_title_newgame_button_normal"
+      ],
+      "unresolved_resources": [],
+      "video_brush_resources": [
+        "/Game/Bacchus/Movie/Event/M_EventScript.M_EventScript"
+      ],
+      "material_brush_resources": [],
+      "sprite_brush_resources": [],
+      "library": {
+        "index_entries": 91,
+        "lookups": 15,
+        "lookup_misses": 0,
+        "uploads": 6,
+        "uploaded_bytes": 4399792,
+        "read_failures": 0,
+        "decode_failures": 0,
+        "upload_failures": 0
+      },
+      "fonts": {
+        "pages_requested": 1,
+        "pages_loaded": 1,
+        "page_failures": 0,
+        "page_bytes": 1048576
+      },
+      "last_errors": [],
+      "quit_requested": false,
+      "determinism": {
+        "runs": 2,
+        "identical_fnv1a64": true,
+        "identical_png_sha256": true,
+        "identical_stats": true
+      }
+    },
+    {
+      "id": "ending",
+      "description": "Bad-end overlay (WB_Ending)",
+      "stack_screens": [
+        "ending"
+      ],
+      "stack_assets": [
+        "WB_Ending"
+      ],
+      "screens": [
+        {
+          "screen": "ending",
+          "asset": "WB_Ending",
+          "nodes": 17,
+          "drawn": 12,
+          "animations": 0,
+          "focused": -1,
+          "focus_path": ""
+        }
+      ],
+      "focus_path": "",
+      "fnv1a64": "0xB76E2CB6E3850D08",
+      "png_sha256": "dd7d783b54f6d7d81e60c053ab0b46715bb2390793b003d972aee12f76eb5719",
+      "png_bytes": 2074363,
+      "draw_calls": 18,
+      "live_textures": 4,
+      "stats": {
+        "visited": 12,
+        "texture_quads": 2,
+        "solid_quads": 1,
+        "glyph_quads": 15,
+        "shadow_glyph_quads": 0,
+        "text_blocks": 2,
+        "default_texts_skipped": 0,
+        "focus_outlines": 0,
+        "placeholders": 0,
+        "unresolved": 0,
+        "video_brushes": 0,
+        "material_brushes": 0,
+        "sprite_brushes": 0,
+        "sprite_quads": 0,
+        "unresolved_sprite_brushes": 0,
+        "upload_failures": 0,
+        "texture_lookups": 2,
+        "glyph_page_failures": 0,
+        "glyph_quads_skipped": 0,
+        "text_missing_glyphs": 0,
+        "text_replacement_glyphs": 0,
+        "text_missing_boxes": 0,
+        "transformed_nodes": 1,
+        "transformed_quads": 6,
+        "rotated_quads": 0,
+        "fit_text_shrinks": 0,
+        "texture_paths": 2,
+        "font_stacks": 1
+      },
+      "texture_paths_used": [
+        "textures/ui/common/texture/frame_heading_normal",
+        "textures/ui/maingame/runskill/t_maingame_runskillframe"
+      ],
+      "unresolved_resources": [],
+      "video_brush_resources": [],
+      "material_brush_resources": [],
+      "sprite_brush_resources": [],
+      "library": {
+        "index_entries": 91,
+        "lookups": 2,
+        "lookup_misses": 0,
+        "uploads": 2,
+        "uploaded_bytes": 2943968,
+        "read_failures": 0,
+        "decode_failures": 0,
+        "upload_failures": 0
+      },
+      "fonts": {
+        "pages_requested": 1,
+        "pages_loaded": 1,
+        "page_failures": 0,
+        "page_bytes": 1048576
+      },
+      "last_errors": [],
+      "quit_requested": false,
+      "determinism": {
+        "runs": 2,
+        "identical_fnv1a64": true,
+        "identical_png_sha256": true,
+        "identical_stats": true
+      }
+    },
+    {
+      "id": "ending_kari",
+      "description": "Ending_01 overlay (WB_Ending_Kari)",
+      "stack_screens": [
+        "ending_kari"
+      ],
+      "stack_assets": [
+        "WB_Ending_Kari"
+      ],
+      "screens": [
+        {
+          "screen": "ending_kari",
+          "asset": "WB_Ending_Kari",
+          "nodes": 6,
+          "drawn": 6,
+          "animations": 0,
+          "focused": -1,
+          "focus_path": ""
+        }
+      ],
+      "focus_path": "",
+      "fnv1a64": "0xBBEE73D7256CDABB",
+      "png_sha256": "4abc17d47c410ae2f5c2d4d681d955740b5e38f212595efd8639bae186f793aa",
+      "png_bytes": 2074363,
+      "draw_calls": 9,
+      "live_textures": 2,
+      "stats": {
+        "visited": 6,
+        "texture_quads": 0,
+        "solid_quads": 1,
+        "glyph_quads": 8,
+        "shadow_glyph_quads": 0,
+        "text_blocks": 1,
+        "default_texts_skipped": 0,
+        "focus_outlines": 0,
+        "placeholders": 0,
+        "unresolved": 0,
+        "video_brushes": 0,
+        "material_brushes": 0,
+        "sprite_brushes": 0,
+        "sprite_quads": 0,
+        "unresolved_sprite_brushes": 0,
+        "upload_failures": 0,
+        "texture_lookups": 0,
+        "glyph_page_failures": 0,
+        "glyph_quads_skipped": 0,
+        "text_missing_glyphs": 0,
+        "text_replacement_glyphs": 0,
+        "text_missing_boxes": 0,
+        "transformed_nodes": 0,
+        "transformed_quads": 0,
+        "rotated_quads": 0,
+        "fit_text_shrinks": 0,
+        "texture_paths": 0,
+        "font_stacks": 1
+      },
+      "texture_paths_used": [],
+      "unresolved_resources": [],
+      "video_brush_resources": [],
+      "material_brush_resources": [],
+      "sprite_brush_resources": [],
+      "library": {
+        "index_entries": 91,
+        "lookups": 0,
+        "lookup_misses": 0,
+        "uploads": 0,
+        "uploaded_bytes": 0,
+        "read_failures": 0,
+        "decode_failures": 0,
+        "upload_failures": 0
+      },
+      "fonts": {
+        "pages_requested": 1,
+        "pages_loaded": 1,
+        "page_failures": 0,
+        "page_bytes": 1048576
+      },
+      "last_errors": [],
+      "quit_requested": false,
+      "determinism": {
+        "runs": 2,
+        "identical_fnv1a64": true,
+        "identical_png_sha256": true,
+        "identical_stats": true
+      }
+    },
+    {
+      "id": "tips",
+      "description": "Tips modal (WB_TipsList) over main HUD",
+      "stack_screens": [
+        "main_hud",
+        "tips"
+      ],
+      "stack_assets": [
+        "WB_MainGame",
+        "WB_TipsList"
+      ],
+      "screens": [
+        {
+          "screen": "main_hud",
+          "asset": "WB_MainGame",
+          "nodes": 65,
+          "drawn": 35,
+          "animations": 0,
+          "focused": -1,
+          "focus_path": ""
+        },
+        {
+          "screen": "tips",
+          "asset": "WB_TipsList",
+          "nodes": 25,
+          "drawn": 25,
+          "animations": 0,
+          "focused": 19,
+          "focus_path": "Root/PanelOverlay/Content/BackButton/NavButton"
+        }
+      ],
+      "focus_path": "Root/PanelOverlay/Content/BackButton/NavButton",
+      "fnv1a64": "0x7345FA0D680EFA5D",
+      "png_sha256": "3039e3604b93ef9983fb5775f073f7349a8b3165d9a9a8bb75d3fff43a3484e8",
+      "png_bytes": 2074363,
+      "draw_calls": 79,
+      "live_textures": 17,
+      "stats": {
+        "visited": 60,
+        "texture_quads": 13,
+        "solid_quads": 2,
+        "glyph_quads": 64,
+        "shadow_glyph_quads": 0,
+        "text_blocks": 12,
+        "default_texts_skipped": 2,
+        "focus_outlines": 0,
+        "placeholders": 0,
+        "unresolved": 0,
+        "video_brushes": 0,
+        "material_brushes": 0,
+        "sprite_brushes": 0,
+        "sprite_quads": 0,
+        "unresolved_sprite_brushes": 0,
+        "upload_failures": 0,
+        "texture_lookups": 14,
+        "glyph_page_failures": 0,
+        "glyph_quads_skipped": 0,
+        "text_missing_glyphs": 0,
+        "text_replacement_glyphs": 0,
+        "text_missing_boxes": 0,
+        "transformed_nodes": 5,
+        "transformed_quads": 49,
+        "rotated_quads": 0,
+        "fit_text_shrinks": 0,
+        "texture_paths": 11,
+        "font_stacks": 2
+      },
+      "texture_paths_used": [
+        "textures/ui/common/texture/help_icon",
+        "textures/ui/common/texture/title03_button_normal",
+        "textures/ui/daialogue/bacchus_gui_01_daialoguebase-01_psd/bacchus_gui_01_daialoguebase-01_dialoguebox",
+        "textures/ui/daialogue/dialoguebox_obi_white",
+        "textures/ui/gamemenu/posemenu",
+        "textures/ui/maingame/statuscheck/t_statuscheckbutton_fill",
+        "textures/ui/common/texture/base_button_hovered",
+        "textures/ui/common/texture/base_button_normal",
+        "textures/ui/common/texture/frame_heading_normal",
+        "textures/ui/maingame/runskill/t_maingame_runskillframe",
+        "textures/ui/setting/texture/dialoguebox_sub"
+      ],
+      "unresolved_resources": [],
+      "video_brush_resources": [],
+      "material_brush_resources": [],
+      "sprite_brush_resources": [],
+      "library": {
+        "index_entries": 91,
+        "lookups": 14,
+        "lookup_misses": 0,
+        "uploads": 11,
+        "uploaded_bytes": 11197456,
+        "read_failures": 0,
+        "decode_failures": 0,
+        "upload_failures": 0
+      },
+      "fonts": {
+        "pages_requested": 5,
+        "pages_loaded": 5,
+        "page_failures": 0,
+        "page_bytes": 5242880
+      },
+      "last_errors": [],
+      "quit_requested": false,
+      "determinism": {
+        "runs": 2,
+        "identical_fnv1a64": true,
+        "identical_png_sha256": true,
+        "identical_stats": true
+      }
+    },
+    {
+      "id": "comic",
+      "description": "Comic viewer overlay (WB_ComicEvent) with FadeIn animation sampled",
+      "stack_screens": [
+        "comic"
+      ],
+      "stack_assets": [
+        "WB_ComicEvent"
+      ],
+      "screens": [
+        {
+          "screen": "comic",
+          "asset": "WB_ComicEvent",
+          "nodes": 41,
+          "drawn": 18,
+          "animations": 3,
+          "focused": -1,
+          "focus_path": ""
+        }
+      ],
+      "focus_path": "",
+      "fnv1a64": "0x30B3C6478ACFC1C1",
+      "png_sha256": "ff83401fbd1c958a216b02258d73fecfd8088fdec8f1935ccf4d3db3040a14fb",
+      "png_bytes": 2074363,
+      "draw_calls": 23,
+      "live_textures": 7,
+      "stats": {
+        "visited": 18,
+        "texture_quads": 2,
+        "solid_quads": 2,
+        "glyph_quads": 19,
+        "shadow_glyph_quads": 0,
+        "text_blocks": 2,
+        "default_texts_skipped": 0,
+        "focus_outlines": 0,
+        "placeholders": 0,
+        "unresolved": 0,
+        "video_brushes": 0,
+        "material_brushes": 0,
+        "sprite_brushes": 0,
+        "sprite_quads": 0,
+        "unresolved_sprite_brushes": 0,
+        "upload_failures": 0,
+        "texture_lookups": 3,
+        "glyph_page_failures": 0,
+        "glyph_quads_skipped": 0,
+        "text_missing_glyphs": 0,
+        "text_replacement_glyphs": 0,
+        "text_missing_boxes": 0,
+        "transformed_nodes": 1,
+        "transformed_quads": 0,
+        "rotated_quads": 0,
+        "fit_text_shrinks": 0,
+        "texture_paths": 3,
+        "font_stacks": 1
+      },
+      "texture_paths_used": [
+        "textures/ui/common/bacchus_gui_03_famline_fam_serif_shadow",
+        "textures/ui/common/texture/fam_serif_wait_icon",
+        "textures/ui/maingame/runskill/t_maingame_runskillframe"
+      ],
+      "unresolved_resources": [],
+      "video_brush_resources": [],
+      "material_brush_resources": [],
+      "sprite_brush_resources": [],
+      "library": {
+        "index_entries": 91,
+        "lookups": 3,
+        "lookup_misses": 0,
+        "uploads": 3,
+        "uploaded_bytes": 2690736,
+        "read_failures": 0,
+        "decode_failures": 0,
+        "upload_failures": 0
+      },
+      "fonts": {
+        "pages_requested": 3,
+        "pages_loaded": 3,
+        "page_failures": 0,
+        "page_bytes": 3145728
+      },
+      "last_errors": [],
+      "quit_requested": false,
+      "determinism": {
+        "runs": 2,
+        "identical_fnv1a64": true,
+        "identical_png_sha256": true,
+        "identical_stats": true
+      }
+    },
+    {
+      "id": "search_mode",
+      "description": "Search mode HUD (WB_SearchMode): coin visible, dialogue widget visible with bar talk line",
+      "stack_screens": [
+        "main_hud",
+        "WB_SearchMode"
+      ],
+      "stack_assets": [
+        "WB_MainGame",
+        "WB_SearchMode"
+      ],
+      "screens": [
+        {
+          "screen": "main_hud",
+          "asset": "WB_MainGame",
+          "nodes": 65,
+          "drawn": 35,
+          "animations": 0,
+          "focused": -1,
+          "focus_path": ""
+        },
+        {
+          "screen": "",
+          "asset": "WB_SearchMode",
+          "nodes": 24,
+          "drawn": 15,
+          "animations": 1,
+          "focused": -1,
+          "focus_path": ""
+        }
+      ],
+      "focus_path": "",
+      "fnv1a64": "0x7A9D910705832F5B",
+      "png_sha256": "e3336c32a392e88a783746fc1dee9a9ef57353d474c7b8f7aa1e4d1bd325a79e",
+      "png_bytes": 2074363,
+      "draw_calls": 61,
+      "live_textures": 14,
+      "stats": {
+        "visited": 50,
+        "texture_quads": 9,
+        "solid_quads": 0,
+        "glyph_quads": 52,
+        "shadow_glyph_quads": 0,
+        "text_blocks": 8,
+        "default_texts_skipped": 1,
+        "focus_outlines": 0,
+        "placeholders": 0,
+        "unresolved": 0,
+        "video_brushes": 0,
+        "material_brushes": 0,
+        "sprite_brushes": 0,
+        "sprite_quads": 0,
+        "unresolved_sprite_brushes": 0,
+        "upload_failures": 0,
+        "texture_lookups": 11,
+        "glyph_page_failures": 0,
+        "glyph_quads_skipped": 0,
+        "text_missing_glyphs": 0,
+        "text_replacement_glyphs": 0,
+        "text_missing_boxes": 0,
+        "transformed_nodes": 6,
+        "transformed_quads": 45,
+        "rotated_quads": 0,
+        "fit_text_shrinks": 0,
+        "texture_paths": 8,
+        "font_stacks": 3
+      },
+      "texture_paths_used": [
+        "textures/ui/common/texture/help_icon",
+        "textures/ui/common/texture/title03_button_normal",
+        "textures/ui/daialogue/bacchus_gui_01_daialoguebase-01_psd/bacchus_gui_01_daialoguebase-01_dialoguebox",
+        "textures/ui/daialogue/dialoguebox_obi_white",
+        "textures/ui/gamemenu/posemenu",
+        "textures/ui/maingame/statuscheck/t_statuscheckbutton_fill",
+        "textures/ui/common/texture/fam_serif_wait_icon",
+        "textures/ui/daialogue/bacchus_gui_08_money_psd/bacchus_gui_08_money_money_obi"
+      ],
+      "unresolved_resources": [],
+      "video_brush_resources": [],
+      "material_brush_resources": [],
+      "sprite_brush_resources": [],
+      "library": {
+        "index_entries": 91,
+        "lookups": 11,
+        "lookup_misses": 0,
+        "uploads": 8,
+        "uploaded_bytes": 5924992,
+        "read_failures": 0,
+        "decode_failures": 0,
+        "upload_failures": 0
+      },
+      "fonts": {
+        "pages_requested": 5,
+        "pages_loaded": 5,
+        "page_failures": 0,
+        "page_bytes": 5242880
+      },
+      "last_errors": [],
+      "quit_requested": false,
+      "determinism": {
+        "runs": 2,
+        "identical_fnv1a64": true,
+        "identical_png_sha256": true,
+        "identical_stats": true
+      },
+      "p02_shot": "analysis/rev/captures/shots/152_search_talk_d1.png"
+    },
+    {
+      "id": "search_level_round_banner",
+      "description": "Search level/round banner (WB_SearchLevelRoundBanner) with In animation",
+      "stack_screens": [
+        "WB_SearchLevelRoundBanner"
+      ],
+      "stack_assets": [
+        "WB_SearchLevelRoundBanner"
+      ],
+      "screens": [
+        {
+          "screen": "",
+          "asset": "WB_SearchLevelRoundBanner",
+          "nodes": 6,
+          "drawn": 6,
+          "animations": 2,
+          "focused": -1,
+          "focus_path": ""
+        }
+      ],
+      "focus_path": "",
+      "fnv1a64": "0xDE7986F64E347C5B",
+      "png_sha256": "008eccef85acb67c7946e297268db166c06f1a87254b9f0495003370c98f7ae8",
+      "png_bytes": 2074363,
+      "draw_calls": 13,
+      "live_textures": 3,
+      "stats": {
+        "visited": 6,
+        "texture_quads": 1,
+        "solid_quads": 0,
+        "glyph_quads": 12,
+        "shadow_glyph_quads": 0,
+        "text_blocks": 2,
+        "default_texts_skipped": 0,
+        "focus_outlines": 0,
+        "placeholders": 0,
+        "unresolved": 0,
+        "video_brushes": 0,
+        "material_brushes": 0,
+        "sprite_brushes": 0,
+        "sprite_quads": 0,
+        "unresolved_sprite_brushes": 0,
+        "upload_failures": 0,
+        "texture_lookups": 1,
+        "glyph_page_failures": 0,
+        "glyph_quads_skipped": 0,
+        "text_missing_glyphs": 0,
+        "text_replacement_glyphs": 0,
+        "text_missing_boxes": 0,
+        "transformed_nodes": 0,
+        "transformed_quads": 0,
+        "rotated_quads": 0,
+        "fit_text_shrinks": 0,
+        "texture_paths": 1,
+        "font_stacks": 1
+      },
+      "texture_paths_used": [
+        "textures/ui/daialogue/dialoguebox_obi_white"
+      ],
+      "unresolved_resources": [],
+      "video_brush_resources": [],
+      "material_brush_resources": [],
+      "sprite_brush_resources": [],
+      "library": {
+        "index_entries": 91,
+        "lookups": 1,
+        "lookup_misses": 0,
+        "uploads": 1,
+        "uploaded_bytes": 62784,
+        "read_failures": 0,
+        "decode_failures": 0,
+        "upload_failures": 0
+      },
+      "fonts": {
+        "pages_requested": 1,
+        "pages_loaded": 1,
+        "page_failures": 0,
+        "page_bytes": 1048576
+      },
+      "last_errors": [],
+      "quit_requested": false,
+      "determinism": {
+        "runs": 2,
+        "identical_fnv1a64": true,
+        "identical_png_sha256": true,
+        "identical_stats": true
+      },
+      "p02_shot": "analysis/rev/captures/shots/142_continue_load3.png"
+    },
+    {
+      "id": "drink_result",
+      "description": "Drink result panel (WB_MainGame_DrinkResult) with one revealed player drink slot over bar HUD",
+      "stack_screens": [
+        "main_hud",
+        "WB_MainGame_DrinkResult"
+      ],
+      "stack_assets": [
+        "WB_MainGame",
+        "WB_MainGame_DrinkResult"
+      ],
+      "screens": [
+        {
+          "screen": "main_hud",
+          "asset": "WB_MainGame",
+          "nodes": 65,
+          "drawn": 35,
+          "animations": 0,
+          "focused": -1,
+          "focus_path": ""
+        },
+        {
+          "screen": "",
+          "asset": "WB_MainGame_DrinkResult",
+          "nodes": 43,
+          "drawn": 15,
+          "animations": 3,
+          "focused": -1,
+          "focus_path": ""
+        }
+      ],
+      "focus_path": "",
+      "fnv1a64": "0xEAEBEF272A92B10D",
+      "png_sha256": "867d4c72ca3530851f280e82e99c6993e3ae07a9bdf3783b431a18e6027ebc1a",
+      "png_bytes": 2074363,
+      "draw_calls": 58,
+      "live_textures": 12,
+      "stats": {
+        "visited": 50,
+        "texture_quads": 8,
+        "solid_quads": 0,
+        "glyph_quads": 50,
+        "shadow_glyph_quads": 0,
+        "text_blocks": 7,
+        "default_texts_skipped": 1,
+        "focus_outlines": 0,
+        "placeholders": 0,
+        "unresolved": 0,
+        "video_brushes": 0,
+        "material_brushes": 0,
+        "sprite_brushes": 0,
+        "sprite_quads": 0,
+        "unresolved_sprite_brushes": 0,
+        "upload_failures": 0,
+        "texture_lookups": 9,
+        "glyph_page_failures": 0,
+        "glyph_quads_skipped": 0,
+        "text_missing_glyphs": 0,
+        "text_replacement_glyphs": 0,
+        "text_missing_boxes": 0,
+        "transformed_nodes": 9,
+        "transformed_quads": 45,
+        "rotated_quads": 0,
+        "fit_text_shrinks": 0,
+        "texture_paths": 7,
+        "font_stacks": 2
+      },
+      "texture_paths_used": [
+        "textures/ui/common/texture/help_icon",
+        "textures/ui/common/texture/title03_button_normal",
+        "textures/ui/daialogue/bacchus_gui_01_daialoguebase-01_psd/bacchus_gui_01_daialoguebase-01_dialoguebox",
+        "textures/ui/daialogue/dialoguebox_obi_white",
+        "textures/ui/gamemenu/posemenu",
+        "textures/ui/maingame/statuscheck/t_statuscheckbutton_fill",
+        "textures/ui/common/number/n2_0_number_blackborder"
+      ],
+      "unresolved_resources": [],
+      "video_brush_resources": [],
+      "material_brush_resources": [],
+      "sprite_brush_resources": [],
+      "library": {
+        "index_entries": 91,
+        "lookups": 9,
+        "lookup_misses": 0,
+        "uploads": 7,
+        "uploaded_bytes": 5802288,
+        "read_failures": 0,
+        "decode_failures": 0,
+        "upload_failures": 0
+      },
+      "fonts": {
+        "pages_requested": 4,
+        "pages_loaded": 4,
+        "page_failures": 0,
+        "page_bytes": 4194304
+      },
+      "last_errors": [],
+      "quit_requested": false,
+      "determinism": {
+        "runs": 2,
+        "identical_fnv1a64": true,
+        "identical_png_sha256": true,
+        "identical_stats": true
+      }
+    }
+  ],
+  "locales": [
+    {
+      "id": "en",
+      "lang_arg": "en",
+      "table_code": "en",
+      "stack_key": "en",
+      "order": 0,
+      "scenarios_rendered": 28,
+      "scenario_fnv1a64": {
+        "boot": "0x0A3C3402444A4290",
+        "language_select": "0xFD49106CA8BAF339",
+        "title_default": "0xCBEC7AA0624A2798",
+        "title_has_save": "0xCBEC7AA0624A2798",
+        "title_exit_confirm": "0xE819BCEBAFFF8C95",
+        "title_delete_confirm": "0xFBC27985F3281614",
+        "credits": "0x78507CC00A7C454A",
+        "difficulty_select": "0xE6ACC20C2F520FD7",
+        "settings_basic": "0x3B9BFF532F2521A6",
+        "settings_sound": "0xB46BF965C9438713",
+        "settings_language": "0x4851542C66038118",
+        "settings_confirm": "0x707F00962835EE6E",
+        "main_hud": "0xF6244F9A7F376A7F",
+        "bar_hud": "0xF7B3440E7CF59328",
+        "game_menu": "0x1C3414C6DC7A1EB9",
+        "game_menu_title_confirm": "0xCA7F403E775D94BC",
+        "game_menu_quit": "0xF29D9CD43340DE44",
+        "trick_list": "0x16D4BD097CB1999D",
+        "game_over": "0xDF740DAFE2F9E376",
+        "choice": "0x0FB33EEA84F1363B",
+        "choice_simple": "0x5CC7750E9E32DE0C",
+        "ending": "0xB76E2CB6E3850D08",
+        "ending_kari": "0xBBEE73D7256CDABB",
+        "tips": "0x7345FA0D680EFA5D",
+        "comic": "0x30B3C6478ACFC1C1",
+        "search_mode": "0x7A9D910705832F5B",
+        "search_level_round_banner": "0xDE7986F64E347C5B",
+        "drink_result": "0xEAEBEF272A92B10D"
+      },
+      "totals": {
+        "glyph_quads": 4230,
+        "shadow_glyph_quads": 734,
+        "text_blocks": 506,
+        "text_missing_glyphs": 0,
+        "text_replacement_glyphs": 0,
+        "text_missing_boxes": 0,
+        "glyph_page_failures": 0,
+        "texture_upload_failures": 0,
+        "unresolved": 0,
+        "placeholders": 0
+      },
+      "errors": [],
+      "scenarios_changed_from_en": 0
+    },
+    {
+      "id": "ja",
+      "lang_arg": "ja",
+      "table_code": "ja",
+      "stack_key": "ja",
+      "order": 1,
+      "scenarios_rendered": 28,
+      "scenario_fnv1a64": {
+        "boot": "0xA0969BEEBCAEB3F3",
+        "language_select": "0x5A7B4C6BF6D9C673",
+        "title_default": "0x651DEE905824C87E",
+        "title_has_save": "0x651DEE905824C87E",
+        "title_exit_confirm": "0x945280DCBF4CCA8C",
+        "title_delete_confirm": "0x0BBC349F93CD21AF",
+        "credits": "0x0B01FAB570DC4918",
+        "difficulty_select": "0x06BE560CA929712D",
+        "settings_basic": "0x763EF007EEA229C7",
+        "settings_sound": "0xFCBD0CE333E42A7A",
+        "settings_language": "0x6FB2A770149596C6",
+        "settings_confirm": "0x708B2FEF8224926B",
+        "main_hud": "0x2502C98317DEAF10",
+        "bar_hud": "0xD6780768A2AB001B",
+        "game_menu": "0x6B3F165D74A474E4",
+        "game_menu_title_confirm": "0x66A4591AF316CDB0",
+        "game_menu_quit": "0x2A6FFEAF7A76174D",
+        "trick_list": "0x91C974EDD1F0D6DF",
+        "game_over": "0xDF740DAFE2F9E376",
+        "choice": "0x490A17739A4EF3F5",
+        "choice_simple": "0x4329EDB45A704397",
+        "ending": "0xB76E2CB6E3850D08",
+        "ending_kari": "0xBBEE73D7256CDABB",
+        "tips": "0x3AD8D75308026E2C",
+        "comic": "0x30B3C6478ACFC1C1",
+        "search_mode": "0x437DA10965884A3C",
+        "search_level_round_banner": "0xDE7986F64E347C5B",
+        "drink_result": "0xA6E17ADBDF5B3526"
+      },
+      "totals": {
+        "glyph_quads": 2856,
+        "shadow_glyph_quads": 609,
+        "text_blocks": 506,
+        "text_missing_glyphs": 0,
+        "text_replacement_glyphs": 0,
+        "text_missing_boxes": 0,
+        "glyph_page_failures": 0,
+        "texture_upload_failures": 0,
+        "unresolved": 0,
+        "placeholders": 0
+      },
+      "errors": [],
+      "scenarios_changed_from_en": 23
+    },
+    {
+      "id": "zh-Hans",
+      "lang_arg": "zh-hans",
+      "table_code": "zh-hans",
+      "stack_key": "zh-Hans",
+      "order": 2,
+      "scenarios_rendered": 28,
+      "scenario_fnv1a64": {
+        "boot": "0x766E53A4AD7697E7",
+        "language_select": "0x31AB61673557DBF7",
+        "title_default": "0x6FE5E292101D3725",
+        "title_has_save": "0x6FE5E292101D3725",
+        "title_exit_confirm": "0xD836D267835016F7",
+        "title_delete_confirm": "0x1C3087BF3992E408",
+        "credits": "0xC3B909992C372936",
+        "difficulty_select": "0x2810F9E5903C214B",
+        "settings_basic": "0xB92BCBF258447BB2",
+        "settings_sound": "0x906DC678031AB808",
+        "settings_language": "0x1CBCE46CD264A015",
+        "settings_confirm": "0x1D518047FA6BFA1D",
+        "main_hud": "0x137D449C5C5489AA",
+        "bar_hud": "0xFF8A62A01A698CCD",
+        "game_menu": "0xB029A7807E9507D9",
+        "game_menu_title_confirm": "0x8CC08DA84ED1A825",
+        "game_menu_quit": "0x69535A32C6D63166",
+        "trick_list": "0x713F4F89A24EF3F4",
+        "game_over": "0x436221B7E29E596D",
+        "choice": "0x413CE6D71DA13761",
+        "choice_simple": "0x83DBCCB91E75C455",
+        "ending": "0xB76E2CB6E3850D08",
+        "ending_kari": "0xBBEE73D7256CDABB",
+        "tips": "0xF45A01C461AE1E6B",
+        "comic": "0x30B3C6478ACFC1C1",
+        "search_mode": "0x86C117A216C1148C",
+        "search_level_round_banner": "0xDE7986F64E347C5B",
+        "drink_result": "0xABF82F108D5D4762"
+      },
+      "totals": {
+        "glyph_quads": 2338,
+        "shadow_glyph_quads": 596,
+        "text_blocks": 506,
+        "text_missing_glyphs": 0,
+        "text_replacement_glyphs": 0,
+        "text_missing_boxes": 0,
+        "glyph_page_failures": 0,
+        "texture_upload_failures": 0,
+        "unresolved": 0,
+        "placeholders": 0
+      },
+      "errors": [],
+      "scenarios_changed_from_en": 24
+    },
+    {
+      "id": "zh-Hant",
+      "lang_arg": "zh-hant",
+      "table_code": "zh-hant",
+      "stack_key": "zh-Hant",
+      "order": 3,
+      "scenarios_rendered": 28,
+      "scenario_fnv1a64": {
+        "boot": "0x72205B584B4E941A",
+        "language_select": "0x318EA9DA9C44B23D",
+        "title_default": "0xB8D031E07C55660A",
+        "title_has_save": "0xB8D031E07C55660A",
+        "title_exit_confirm": "0x2A9A5E91B0F2D9EF",
+        "title_delete_confirm": "0x2C2AA01289DE83D1",
+        "credits": "0xB853D7381A625DEA",
+        "difficulty_select": "0x7FA275B89DF0CDDA",
+        "settings_basic": "0x513C974A5A75A31C",
+        "settings_sound": "0xCCE93A0F50CEE5E6",
+        "settings_language": "0x008E6220872B1555",
+        "settings_confirm": "0xF6193B19A09993F6",
+        "main_hud": "0x7848BB4CA5E151A6",
+        "bar_hud": "0xA9D1A86463F3BC05",
+        "game_menu": "0x5E9368F6F5D8AB3B",
+        "game_menu_title_confirm": "0xA5B84447397EA0AC",
+        "game_menu_quit": "0x5497CBA74CB3A1D6",
+        "trick_list": "0xCE955253034DB6DA",
+        "game_over": "0xDF740DAFE2F9E376",
+        "choice": "0x6DBEA388150CA84D",
+        "choice_simple": "0x890F1302341D8F4E",
+        "ending": "0xB76E2CB6E3850D08",
+        "ending_kari": "0xBBEE73D7256CDABB",
+        "tips": "0x173FF22354A6E9C1",
+        "comic": "0x30B3C6478ACFC1C1",
+        "search_mode": "0x47470A07F9F2226B",
+        "search_level_round_banner": "0xDE7986F64E347C5B",
+        "drink_result": "0x66533F324A1CAE89"
+      },
+      "totals": {
+        "glyph_quads": 2461,
+        "shadow_glyph_quads": 605,
+        "text_blocks": 506,
+        "text_missing_glyphs": 0,
+        "text_replacement_glyphs": 0,
+        "text_missing_boxes": 0,
+        "glyph_page_failures": 0,
+        "texture_upload_failures": 0,
+        "unresolved": 0,
+        "placeholders": 0
+      },
+      "errors": [],
+      "scenarios_changed_from_en": 23
+    },
+    {
+      "id": "ko",
+      "lang_arg": "ko",
+      "table_code": "ko",
+      "stack_key": "default",
+      "order": 4,
+      "scenarios_rendered": 28,
+      "scenario_fnv1a64": {
+        "boot": "0x9F0B0C0770F7F9C1",
+        "language_select": "0xF3C2C341E3AE8E05",
+        "title_default": "0xFE808D914C528808",
+        "title_has_save": "0xFE808D914C528808",
+        "title_exit_confirm": "0xD38E82C286B547AE",
+        "title_delete_confirm": "0xC2D1D7970238D2D2",
+        "credits": "0x59727BFDEB11CDE6",
+        "difficulty_select": "0x43825F476F328121",
+        "settings_basic": "0xF169A8357FCFE5B2",
+        "settings_sound": "0x9E8142CB826B4A8E",
+        "settings_language": "0x00EAFFD11C2F7500",
+        "settings_confirm": "0x7374870AB97AFF8A",
+        "main_hud": "0xED48FA91D5F34046",
+        "bar_hud": "0x902C6241C971ED59",
+        "game_menu": "0x84A1627EBD6CFDCD",
+        "game_menu_title_confirm": "0xED227F105A46671A",
+        "game_menu_quit": "0xA087A0545937F012",
+        "trick_list": "0x65D36ABDA5D28096",
+        "game_over": "0xDF740DAFE2F9E376",
+        "choice": "0x51D7B3F0E72A903C",
+        "choice_simple": "0xDA3A453EABDA08C6",
+        "ending": "0xB76E2CB6E3850D08",
+        "ending_kari": "0xBBEE73D7256CDABB",
+        "tips": "0xF95955EF39A3656D",
+        "comic": "0x30B3C6478ACFC1C1",
+        "search_mode": "0xD909E1C27E1E84FB",
+        "search_level_round_banner": "0xDE7986F64E347C5B",
+        "drink_result": "0x9F8CE38F0574C869"
+      },
+      "totals": {
+        "glyph_quads": 2630,
+        "shadow_glyph_quads": 599,
+        "text_blocks": 506,
+        "text_missing_glyphs": 0,
+        "text_replacement_glyphs": 0,
+        "text_missing_boxes": 0,
+        "glyph_page_failures": 0,
+        "texture_upload_failures": 0,
+        "unresolved": 0,
+        "placeholders": 0
+      },
+      "errors": [],
+      "scenarios_changed_from_en": 23
+    },
+    {
+      "id": "ru",
+      "lang_arg": "ru",
+      "table_code": "ru",
+      "stack_key": "default",
+      "order": 5,
+      "scenarios_rendered": 28,
+      "scenario_fnv1a64": {
+        "boot": "0xDDD6C78F93831F83",
+        "language_select": "0xE9255F788AE8ADAA",
+        "title_default": "0x4FE88CE2081355BD",
+        "title_has_save": "0x4FE88CE2081355BD",
+        "title_exit_confirm": "0x02EE083F41E9EC47",
+        "title_delete_confirm": "0x29681E441007E535",
+        "credits": "0x23C8B11F9A0B8667",
+        "difficulty_select": "0x53E82C41D245E15B",
+        "settings_basic": "0xC3841B47BBAF2F11",
+        "settings_sound": "0x968931B1CA8A5721",
+        "settings_language": "0x92967B562DE4AAD7",
+        "settings_confirm": "0xAB3715F362A0407B",
+        "main_hud": "0xF0559783BC73A8A3",
+        "bar_hud": "0x9A1AD9928205C2F8",
+        "game_menu": "0x61BBFE5085151B1B",
+        "game_menu_title_confirm": "0x43B30080404EA7FD",
+        "game_menu_quit": "0x2A1EA999093C9398",
+        "trick_list": "0xFD0078EA9E18251A",
+        "game_over": "0xAFD593D09AA36C4F",
+        "choice": "0x61009A262C67824E",
+        "choice_simple": "0xD3B24C7F8B2E2CC1",
+        "ending": "0xB76E2CB6E3850D08",
+        "ending_kari": "0xBBEE73D7256CDABB",
+        "tips": "0xDA54E02D4C4A20D3",
+        "comic": "0x30B3C6478ACFC1C1",
+        "search_mode": "0x5A2BD2DEE2BEFA3B",
+        "search_level_round_banner": "0xDE7986F64E347C5B",
+        "drink_result": "0x790588A54C1DD8E1"
+      },
+      "totals": {
+        "glyph_quads": 4455,
+        "shadow_glyph_quads": 717,
+        "text_blocks": 506,
+        "text_missing_glyphs": 0,
+        "text_replacement_glyphs": 0,
+        "text_missing_boxes": 0,
+        "glyph_page_failures": 0,
+        "texture_upload_failures": 0,
+        "unresolved": 0,
+        "placeholders": 0
+      },
+      "errors": [],
+      "scenarios_changed_from_en": 24
+    },
+    {
+      "id": "fr",
+      "lang_arg": "fr",
+      "table_code": "fr",
+      "stack_key": "default",
+      "order": 6,
+      "scenarios_rendered": 28,
+      "scenario_fnv1a64": {
+        "boot": "0xF00BFBE4D63119AC",
+        "language_select": "0xFD51E234DA4C2A19",
+        "title_default": "0x906C5B2F593BC615",
+        "title_has_save": "0x906C5B2F593BC615",
+        "title_exit_confirm": "0x3F66E651F3768F44",
+        "title_delete_confirm": "0x099A834F0DD6CEA5",
+        "credits": "0x4EEE19AC0FD21828",
+        "difficulty_select": "0x1428059D91796232",
+        "settings_basic": "0x6305ABEF2CA8D337",
+        "settings_sound": "0xCE9836E43929BC18",
+        "settings_language": "0x8E28330B188AB3D3",
+        "settings_confirm": "0xD50D6D962E7E7B04",
+        "main_hud": "0x3010543CF687E5C9",
+        "bar_hud": "0xB2906C8DF9B533FE",
+        "game_menu": "0x9EA5EBB5A06BF9E0",
+        "game_menu_title_confirm": "0x73C2238E0B5C5082",
+        "game_menu_quit": "0xB1EDF08C44888A9D",
+        "trick_list": "0xB711B88E65056D70",
+        "game_over": "0x85A64377011D1C85",
+        "choice": "0xEA3210E5AD762043",
+        "choice_simple": "0xC9DEA3E704906A03",
+        "ending": "0xB76E2CB6E3850D08",
+        "ending_kari": "0xBBEE73D7256CDABB",
+        "tips": "0xAEF38DD2261B2C3A",
+        "comic": "0x30B3C6478ACFC1C1",
+        "search_mode": "0xCCEDDCDB54058812",
+        "search_level_round_banner": "0xDE7986F64E347C5B",
+        "drink_result": "0x322B559C05E97698"
+      },
+      "totals": {
+        "glyph_quads": 4909,
+        "shadow_glyph_quads": 811,
+        "text_blocks": 506,
+        "text_missing_glyphs": 0,
+        "text_replacement_glyphs": 0,
+        "text_missing_boxes": 0,
+        "glyph_page_failures": 0,
+        "texture_upload_failures": 0,
+        "unresolved": 0,
+        "placeholders": 0
+      },
+      "errors": [],
+      "scenarios_changed_from_en": 24
+    },
+    {
+      "id": "de",
+      "lang_arg": "de",
+      "table_code": "de",
+      "stack_key": "default",
+      "order": 7,
+      "scenarios_rendered": 28,
+      "scenario_fnv1a64": {
+        "boot": "0xE6263ECDA4BB8B46",
+        "language_select": "0x7A467BFBE89E4E5E",
+        "title_default": "0x163BB8EB899C5AC7",
+        "title_has_save": "0x163BB8EB899C5AC7",
+        "title_exit_confirm": "0x85C379C3466DF5DE",
+        "title_delete_confirm": "0x4872A5648564DB80",
+        "credits": "0xFABF7118F6970CB3",
+        "difficulty_select": "0xC37F26CCB548F264",
+        "settings_basic": "0x10ED81096D15066D",
+        "settings_sound": "0x418A8BEE4A38D692",
+        "settings_language": "0xBA6F88A35661079E",
+        "settings_confirm": "0x890C4EE4A1ABC103",
+        "main_hud": "0x7C1CF671D2E7F8E5",
+        "bar_hud": "0x782F3DF9C5BCCC36",
+        "game_menu": "0x3D95A24CA7D44A92",
+        "game_menu_title_confirm": "0x67505A6FE0E827C2",
+        "game_menu_quit": "0x1C68AE0D9FD34744",
+        "trick_list": "0xBAE12FA0ED84B3A4",
+        "game_over": "0xDF740DAFE2F9E376",
+        "choice": "0x1AE80ECEDA812303",
+        "choice_simple": "0x5C9C62CEA8C4186E",
+        "ending": "0xB76E2CB6E3850D08",
+        "ending_kari": "0xBBEE73D7256CDABB",
+        "tips": "0x07A15664F12375B8",
+        "comic": "0x30B3C6478ACFC1C1",
+        "search_mode": "0xB16803F0141D4545",
+        "search_level_round_banner": "0xDE7986F64E347C5B",
+        "drink_result": "0x5968AEA981E86023"
+      },
+      "totals": {
+        "glyph_quads": 4590,
+        "shadow_glyph_quads": 790,
+        "text_blocks": 506,
+        "text_missing_glyphs": 0,
+        "text_replacement_glyphs": 0,
+        "text_missing_boxes": 0,
+        "glyph_page_failures": 0,
+        "texture_upload_failures": 0,
+        "unresolved": 0,
+        "placeholders": 0
+      },
+      "errors": [],
+      "scenarios_changed_from_en": 23
+    },
+    {
+      "id": "es-ES",
+      "lang_arg": "es",
+      "table_code": "es",
+      "stack_key": "default",
+      "order": 8,
+      "scenarios_rendered": 28,
+      "scenario_fnv1a64": {
+        "boot": "0x822DB73A1C6A922B",
+        "language_select": "0x0C7EC95AF3E2C85C",
+        "title_default": "0xE1DB9AA7220E7861",
+        "title_has_save": "0xE1DB9AA7220E7861",
+        "title_exit_confirm": "0x6E12D42A851D277C",
+        "title_delete_confirm": "0xFC5BDF21536A3F53",
+        "credits": "0xCF7C6FC2C0256551",
+        "difficulty_select": "0x1519752F15B4EB4D",
+        "settings_basic": "0xE5C3B1577B796D48",
+        "settings_sound": "0x54EB18E22132F327",
+        "settings_language": "0xF9E7E5A6AF90F889",
+        "settings_confirm": "0xFA9C6C848CFA835F",
+        "main_hud": "0xBD701EA3B755530F",
+        "bar_hud": "0x3121A26DDC3A03E8",
+        "game_menu": "0x71F19BC37DF13EFF",
+        "game_menu_title_confirm": "0x1A9112C32F5D5904",
+        "game_menu_quit": "0x41CA3EFB0D34BEA8",
+        "trick_list": "0xA540A13C3BEAD317",
+        "game_over": "0x2F736167C6943A18",
+        "choice": "0x2E85E215B0F8FD1C",
+        "choice_simple": "0x6049D1CF2CD1B46F",
+        "ending": "0xB76E2CB6E3850D08",
+        "ending_kari": "0xBBEE73D7256CDABB",
+        "tips": "0x99332FCAFB910E38",
+        "comic": "0x30B3C6478ACFC1C1",
+        "search_mode": "0xD2E14D5E07144445",
+        "search_level_round_banner": "0xDE7986F64E347C5B",
+        "drink_result": "0xDEEBE6747C53813B"
+      },
+      "totals": {
+        "glyph_quads": 4700,
+        "shadow_glyph_quads": 801,
+        "text_blocks": 506,
+        "text_missing_glyphs": 0,
+        "text_replacement_glyphs": 0,
+        "text_missing_boxes": 0,
+        "glyph_page_failures": 0,
+        "texture_upload_failures": 0,
+        "unresolved": 0,
+        "placeholders": 0
+      },
+      "errors": [],
+      "scenarios_changed_from_en": 24
+    },
+    {
+      "id": "es-419",
+      "lang_arg": "es-419",
+      "table_code": "es-419",
+      "stack_key": "default",
+      "order": 9,
+      "scenarios_rendered": 28,
+      "scenario_fnv1a64": {
+        "boot": "0x09E68B8D1DAA13C1",
+        "language_select": "0xDA59155282333692",
+        "title_default": "0x39EB39F2C75967CB",
+        "title_has_save": "0x39EB39F2C75967CB",
+        "title_exit_confirm": "0xF50164B05484BA54",
+        "title_delete_confirm": "0x98C4D00C2855B2A5",
+        "credits": "0xCF7C6FC2C0256551",
+        "difficulty_select": "0xA472B3BD00F2BF59",
+        "settings_basic": "0x8D6A47743A70D800",
+        "settings_sound": "0xB80A73BDA73AA9A7",
+        "settings_language": "0xF7FBB8928E2AF6F1",
+        "settings_confirm": "0x3E139A5B58FB173D",
+        "main_hud": "0x7C843B714041EE44",
+        "bar_hud": "0x1426EB6635A7618B",
+        "game_menu": "0xE0F3654590B20C14",
+        "game_menu_title_confirm": "0x06CCE32D88417C07",
+        "game_menu_quit": "0x659FB0232DF6FC5A",
+        "trick_list": "0xE76EAE0B105BA1AA",
+        "game_over": "0x2F736167C6943A18",
+        "choice": "0xFC7D5138D278C39F",
+        "choice_simple": "0xC99188442E74ECB5",
+        "ending": "0xB76E2CB6E3850D08",
+        "ending_kari": "0xBBEE73D7256CDABB",
+        "tips": "0xD1E393EC3CFE6A03",
+        "comic": "0x30B3C6478ACFC1C1",
+        "search_mode": "0x65F551BE247EED8E",
+        "search_level_round_banner": "0xDE7986F64E347C5B",
+        "drink_result": "0x84C8D32C1A7D6C48"
+      },
+      "totals": {
+        "glyph_quads": 5075,
+        "shadow_glyph_quads": 806,
+        "text_blocks": 506,
+        "text_missing_glyphs": 0,
+        "text_replacement_glyphs": 0,
+        "text_missing_boxes": 0,
+        "glyph_page_failures": 0,
+        "texture_upload_failures": 0,
+        "unresolved": 0,
+        "placeholders": 0
+      },
+      "errors": [],
+      "scenarios_changed_from_en": 24
+    },
+    {
+      "id": "it",
+      "lang_arg": "it",
+      "table_code": "it",
+      "stack_key": "default",
+      "order": 10,
+      "scenarios_rendered": 28,
+      "scenario_fnv1a64": {
+        "boot": "0x26082D4DDAB7007E",
+        "language_select": "0x9A902551B9F3A48C",
+        "title_default": "0x9210374A3D99A1CA",
+        "title_has_save": "0x9210374A3D99A1CA",
+        "title_exit_confirm": "0x491B31AE03E3F6C9",
+        "title_delete_confirm": "0x6B8BAC39F62E1C5A",
+        "credits": "0x8522232E499D0CB3",
+        "difficulty_select": "0x30264B6ECB970506",
+        "settings_basic": "0x6ADBF60352D9E87F",
+        "settings_sound": "0xE1CF8C5D293F7C10",
+        "settings_language": "0x59527F92A3543DC9",
+        "settings_confirm": "0x6B61E45365D8EE84",
+        "main_hud": "0x23615BC109A7F1D9",
+        "bar_hud": "0xD84B274A5AE5FE2A",
+        "game_menu": "0xD103EA20C5E5A5D2",
+        "game_menu_title_confirm": "0xDA91A98BCB38F8A1",
+        "game_menu_quit": "0x2FA95572C52B80FD",
+        "trick_list": "0x0F0186A99CD3EF0A",
+        "game_over": "0xCBB7292FEDDCF01E",
+        "choice": "0xF8C5C725B05A616C",
+        "choice_simple": "0x8EF6E072F229EE66",
+        "ending": "0xB76E2CB6E3850D08",
+        "ending_kari": "0xBBEE73D7256CDABB",
+        "tips": "0x90BA5F23EA651C8D",
+        "comic": "0x30B3C6478ACFC1C1",
+        "search_mode": "0x06461E1E49918CD0",
+        "search_level_round_banner": "0xDE7986F64E347C5B",
+        "drink_result": "0x4F5D7603B22838EA"
+      },
+      "totals": {
+        "glyph_quads": 4926,
+        "shadow_glyph_quads": 794,
+        "text_blocks": 506,
+        "text_missing_glyphs": 0,
+        "text_replacement_glyphs": 0,
+        "text_missing_boxes": 0,
+        "glyph_page_failures": 0,
+        "texture_upload_failures": 0,
+        "unresolved": 0,
+        "placeholders": 0
+      },
+      "errors": [],
+      "scenarios_changed_from_en": 24
+    },
+    {
+      "id": "pt-BR",
+      "lang_arg": "pt-br",
+      "table_code": "pt-br",
+      "stack_key": "default",
+      "order": 11,
+      "scenarios_rendered": 28,
+      "scenario_fnv1a64": {
+        "boot": "0x52B6FF3E2E40088D",
+        "language_select": "0xDA59155282333692",
+        "title_default": "0xFF9AE5923A027CE2",
+        "title_has_save": "0xFF9AE5923A027CE2",
+        "title_exit_confirm": "0xBA9EF310EC30C704",
+        "title_delete_confirm": "0xAFE06A11CCC383ED",
+        "credits": "0xD85235401DA5B5CB",
+        "difficulty_select": "0x19A33F17E0F9E6B8",
+        "settings_basic": "0xC4AC6A1D7AFA9622",
+        "settings_sound": "0x01594517981C6A1F",
+        "settings_language": "0x63E6F39A91B9E029",
+        "settings_confirm": "0x6F4DD5DF1E267878",
+        "main_hud": "0x46E5B78135A6E43F",
+        "bar_hud": "0x3A4BAFB919DA3960",
+        "game_menu": "0xDEAB6C23A2589A78",
+        "game_menu_title_confirm": "0x3CC0DCC9E893FA03",
+        "game_menu_quit": "0xA645A9E9125268F7",
+        "trick_list": "0xCD8AF37207A030E7",
+        "game_over": "0x340AAF82BA5459CA",
+        "choice": "0xFA8F7B893BB73EAB",
+        "choice_simple": "0xC273E590FCD962B5",
+        "ending": "0xB76E2CB6E3850D08",
+        "ending_kari": "0xBBEE73D7256CDABB",
+        "tips": "0x477FDFA03D0C3232",
+        "comic": "0x30B3C6478ACFC1C1",
+        "search_mode": "0xA7D8C0D8F59A724D",
+        "search_level_round_banner": "0xDE7986F64E347C5B",
+        "drink_result": "0x970618F1A78392FB"
+      },
+      "totals": {
+        "glyph_quads": 4745,
+        "shadow_glyph_quads": 792,
+        "text_blocks": 506,
+        "text_missing_glyphs": 0,
+        "text_replacement_glyphs": 0,
+        "text_missing_boxes": 0,
+        "glyph_page_failures": 0,
+        "texture_upload_failures": 0,
+        "unresolved": 0,
+        "placeholders": 0
+      },
+      "errors": [],
+      "scenarios_changed_from_en": 24
+    },
+    {
+      "id": "pl",
+      "lang_arg": "pl",
+      "table_code": "pl",
+      "stack_key": "default",
+      "order": 12,
+      "scenarios_rendered": 28,
+      "scenario_fnv1a64": {
+        "boot": "0xB87AA1D8B33F8A9F",
+        "language_select": "0x76F2AD724D51EA73",
+        "title_default": "0xACA1F3A2BA82E323",
+        "title_has_save": "0xACA1F3A2BA82E323",
+        "title_exit_confirm": "0x4CAF9E71800A233F",
+        "title_delete_confirm": "0x0836DFF342343F49",
+        "credits": "0x126B4CDCB8123168",
+        "difficulty_select": "0x0AB32D427E169F4F",
+        "settings_basic": "0x6D8F133FCC1903F9",
+        "settings_sound": "0x99163D31B74FCB6A",
+        "settings_language": "0x32E2EB409FECD9A7",
+        "settings_confirm": "0xB0594B6E9061322D",
+        "main_hud": "0x143F2D4EE2A679B8",
+        "bar_hud": "0xD08E58DBD6C6E25F",
+        "game_menu": "0x67DC51A1750466DE",
+        "game_menu_title_confirm": "0xC567C24BAF9ADFC1",
+        "game_menu_quit": "0xC47F59CF6610FC78",
+        "trick_list": "0x42ABDC20D9BB27AA",
+        "game_over": "0x2D5755C4671E7A9D",
+        "choice": "0x3F14CF3053B1181E",
+        "choice_simple": "0xF2144F1EBDB0A804",
+        "ending": "0xB76E2CB6E3850D08",
+        "ending_kari": "0xBBEE73D7256CDABB",
+        "tips": "0x10F3D3200FE87D05",
+        "comic": "0x30B3C6478ACFC1C1",
+        "search_mode": "0x29D26E66CF65F953",
+        "search_level_round_banner": "0xDE7986F64E347C5B",
+        "drink_result": "0xCAA162F3C50F5D71"
+      },
+      "totals": {
+        "glyph_quads": 4625,
+        "shadow_glyph_quads": 809,
+        "text_blocks": 506,
+        "text_missing_glyphs": 0,
+        "text_replacement_glyphs": 0,
+        "text_missing_boxes": 0,
+        "glyph_page_failures": 0,
+        "texture_upload_failures": 0,
+        "unresolved": 0,
+        "placeholders": 0
+      },
+      "errors": [],
+      "scenarios_changed_from_en": 24
+    },
+    {
+      "id": "tr",
+      "lang_arg": "tr",
+      "table_code": "tr",
+      "stack_key": "default",
+      "order": 13,
+      "scenarios_rendered": 28,
+      "scenario_fnv1a64": {
+        "boot": "0x59A1465DDCA8D857",
+        "language_select": "0x9E3E35D0C0CA6AA2",
+        "title_default": "0xBE8FE0ADA308D898",
+        "title_has_save": "0xBE8FE0ADA308D898",
+        "title_exit_confirm": "0x03AA176BD677C168",
+        "title_delete_confirm": "0x839A5134472052A8",
+        "credits": "0x01A47FFA30D33B1B",
+        "difficulty_select": "0x93EC50284DF88BF7",
+        "settings_basic": "0x4370B8FD14BE58EC",
+        "settings_sound": "0x81747F59B60FE60F",
+        "settings_language": "0xB15963F4EE0D7E12",
+        "settings_confirm": "0x938FA19A67C580BD",
+        "main_hud": "0xCA0464F97FD35D0D",
+        "bar_hud": "0x9407D86A0AF91492",
+        "game_menu": "0x89EF8E1CF61011F2",
+        "game_menu_title_confirm": "0x3A9C17C4CAC5E8F7",
+        "game_menu_quit": "0xBFDA5A871E939535",
+        "trick_list": "0xF3ACB43D578AE63F",
+        "game_over": "0x3AD545F72D3BFDA0",
+        "choice": "0x7BC0EE433B25D7BC",
+        "choice_simple": "0x919B3B4F3FC3BEA1",
+        "ending": "0xB76E2CB6E3850D08",
+        "ending_kari": "0xBBEE73D7256CDABB",
+        "tips": "0xFDB96A1D24387B35",
+        "comic": "0x30B3C6478ACFC1C1",
+        "search_mode": "0xF39A8A836F774473",
+        "search_level_round_banner": "0xDE7986F64E347C5B",
+        "drink_result": "0x6F8E09A7CE08ACD1"
+      },
+      "totals": {
+        "glyph_quads": 4202,
+        "shadow_glyph_quads": 769,
+        "text_blocks": 506,
+        "text_missing_glyphs": 0,
+        "text_replacement_glyphs": 0,
+        "text_missing_boxes": 0,
+        "glyph_page_failures": 0,
+        "texture_upload_failures": 0,
+        "unresolved": 0,
+        "placeholders": 0
+      },
+      "errors": [],
+      "scenarios_changed_from_en": 24
+    },
+    {
+      "id": "th",
+      "lang_arg": "th",
+      "table_code": "th",
+      "stack_key": "default",
+      "order": 14,
+      "scenarios_rendered": 28,
+      "scenario_fnv1a64": {
+        "boot": "0x68527C9EF2B709C8",
+        "language_select": "0x4CB92D444FBB5119",
+        "title_default": "0x0F75E3328A80E2F5",
+        "title_has_save": "0x0F75E3328A80E2F5",
+        "title_exit_confirm": "0x08E5012FA581A212",
+        "title_delete_confirm": "0x0A1A1FD81FCCD98A",
+        "credits": "0x4EB1B07830280E46",
+        "difficulty_select": "0xDE4582A56EE3A997",
+        "settings_basic": "0x541886329736207C",
+        "settings_sound": "0x8373D5224ACFFDE6",
+        "settings_language": "0xB3611B0BB004EED2",
+        "settings_confirm": "0xFBFB9E4D0985C454",
+        "main_hud": "0x37736E2A1DEA0DC7",
+        "bar_hud": "0xE4DD4F5050AEAA8C",
+        "game_menu": "0x09E7036D115792AB",
+        "game_menu_title_confirm": "0x369EE7C4E114732D",
+        "game_menu_quit": "0x7E16341325CE43BF",
+        "trick_list": "0x8F2FCF198EEBD24B",
+        "game_over": "0xDF740DAFE2F9E376",
+        "choice": "0xE4CF837542E732C5",
+        "choice_simple": "0x89365FC5BE0C1676",
+        "ending": "0xB76E2CB6E3850D08",
+        "ending_kari": "0xBBEE73D7256CDABB",
+        "tips": "0x7A3277D51115DA56",
+        "comic": "0x30B3C6478ACFC1C1",
+        "search_mode": "0x23034D41625CD1C0",
+        "search_level_round_banner": "0xDE7986F64E347C5B",
+        "drink_result": "0x2F08963B254C2812"
+      },
+      "totals": {
+        "glyph_quads": 4280,
+        "shadow_glyph_quads": 781,
+        "text_blocks": 506,
+        "text_missing_glyphs": 0,
+        "text_replacement_glyphs": 0,
+        "text_missing_boxes": 0,
+        "glyph_page_failures": 0,
+        "texture_upload_failures": 0,
+        "unresolved": 0,
+        "placeholders": 0
+      },
+      "errors": [],
+      "scenarios_changed_from_en": 23
+    }
+  ],
+  "p02_parity": {
+    "method": "Dual-clear UI coverage matte; opaque pixels scored against the p02 reference, translucent pixels reported only; all bindings scenarios declare p02_parity_expected=false.",
+    "thresholds": {
+      "alpha_none_max": 2,
+      "alpha_opaque_min": 253,
+      "exact_max_channel_diff": 2,
+      "near_max_channel_diff": 16
+    },
+    "summary": {
+      "pair_count": 10,
+      "pixels_per_frame": 518400,
+      "total_opaque_pixels": 3100872,
+      "total_translucent_pixels": 576976,
+      "opaque_mae_mean": 22.4346,
+      "opaque_near_fraction_mean": 0.738134
+    },
+    "pairs": [
+      {
+        "scenario": "language_select",
+        "reference": "analysis/rev/captures/shots/002_probe_02.png",
+        "reference_sha256": "23833fcbd8a16056945f14e179a9b50eca13966b1aac9d2d3ad98c76935ece95",
+        "reference_width": 960,
+        "reference_height": 540,
+        "p02_segment": "boot_title",
+        "p02_parity_expected": false,
+        "p02_description": "Language select on first launch (15 language buttons, Confirm)",
+        "candidate_stack_screens": [
+          "language_select"
+        ],
+        "mapping": "aligned",
+        "alignment_note": "First-run language select (002_probe_02.png): 15 language buttons + Confirm over black. Corrected pairing (p22 baseline had paired this reference with WB_LanguageSelect screen id mismatch; flow bindings pair 002 with language_select and 012 with settings_language).",
+        "black_fnv1a64": "0xFD49106CA8BAF339",
+        "white_fnv1a64": "0xFD49106CA8BAF339",
+        "black_png_sha256": "28a09e1ab2b2468cccd46373406de898039fb95bf5c3598ba7d0e3da8a9fa855",
+        "white_png_sha256": "28a09e1ab2b2468cccd46373406de898039fb95bf5c3598ba7d0e3da8a9fa855",
+        "clear_frames_identical": true,
+        "pixels_total": 518400,
+        "transparent_pixels": 0,
+        "translucent_pixels": 0,
+        "opaque_pixels": 518400,
+        "ui_pixels": 518400,
+        "transparent_fraction": 0.0,
+        "translucent_fraction": 0.0,
+        "opaque_fraction": 1.0,
+        "ui_fraction": 1.0,
+        "non_monotonic_pixels": 0,
+        "opaque_exact_pixels": 487146,
+        "opaque_near_pixels": 491678,
+        "opaque_changed_pixels": 26722,
+        "opaque_exact_fraction": 0.939711,
+        "opaque_near_fraction": 0.948453,
+        "opaque_changed_fraction": 0.051547,
+        "opaque_mae": 5.4708
+      },
+      {
+        "scenario": "title_default",
+        "reference": "analysis/rev/captures/shots/006_video_05.png",
+        "reference_sha256": "7ceabb62d2ee56e62214db62eff50d7515ddabbdb45e85004c5c4d9d63f53dd3",
+        "reference_width": 960,
+        "reference_height": 540,
+        "p02_segment": "boot_title",
+        "p02_parity_expected": false,
+        "p02_description": "Title screen main menu (Ver.1.0.2): New Game, Continue (disabled), Settings, Quit Game, Delete Save Data (disabled)",
+        "candidate_stack_screens": [
+          "title"
+        ],
+        "mapping": "aligned",
+        "alignment_note": "Title screen default state (no save, Continue/Delete Save Data disabled) over a candle-lit background absent from the standalone flow render; opaque candidate pixels are compared.",
+        "black_fnv1a64": "0xEA87B54CBA9C1C31",
+        "white_fnv1a64": "0x96268DEB6D965204",
+        "black_png_sha256": "2822300eee45ba07f8e2833eb21fdf25da01ccc555f14beee9c37a0ff749c4ce",
+        "white_png_sha256": "859bc0fcde9a792aaf41a9f4a2eb5ba0003bcf8cfa9798df7be5f050050a9e6d",
+        "clear_frames_identical": false,
+        "pixels_total": 518400,
+        "transparent_pixels": 249797,
+        "translucent_pixels": 17989,
+        "opaque_pixels": 250614,
+        "ui_pixels": 268603,
+        "transparent_fraction": 0.481861,
+        "translucent_fraction": 0.034701,
+        "opaque_fraction": 0.483438,
+        "ui_fraction": 0.518139,
+        "non_monotonic_pixels": 0,
+        "opaque_exact_pixels": 204905,
+        "opaque_near_pixels": 235850,
+        "opaque_changed_pixels": 14764,
+        "opaque_exact_fraction": 0.817612,
+        "opaque_near_fraction": 0.941089,
+        "opaque_changed_fraction": 0.058911,
+        "opaque_mae": 3.3319
+      },
+      {
+        "scenario": "title_has_save",
+        "reference": "analysis/rev/captures/shots/139_title_after_save_b.png",
+        "reference_sha256": "85575c7d5d6b3427130bc15cd50bb8ead9fa2e292224f7a8c5371d666a51b002",
+        "reference_width": 960,
+        "reference_height": 540,
+        "p02_segment": "save_load",
+        "p02_parity_expected": false,
+        "p02_description": "Title screen after autosave: Continue button now enabled (magenta) and Delete Save Data enabled",
+        "candidate_stack_screens": [
+          "title"
+        ],
+        "mapping": "aligned",
+        "alignment_note": "Title after autosave (Continue magenta/enabled, Delete Save Data enabled, Ver.1.0.2) over the absent candle-lit background. See findings.title_has_save_visual_change for whether the candidate has_save state currently changes the rendered frame.",
+        "black_fnv1a64": "0xEA87B54CBA9C1C31",
+        "white_fnv1a64": "0x96268DEB6D965204",
+        "black_png_sha256": "2822300eee45ba07f8e2833eb21fdf25da01ccc555f14beee9c37a0ff749c4ce",
+        "white_png_sha256": "859bc0fcde9a792aaf41a9f4a2eb5ba0003bcf8cfa9798df7be5f050050a9e6d",
+        "clear_frames_identical": false,
+        "pixels_total": 518400,
+        "transparent_pixels": 249797,
+        "translucent_pixels": 17989,
+        "opaque_pixels": 250614,
+        "ui_pixels": 268603,
+        "transparent_fraction": 0.481861,
+        "translucent_fraction": 0.034701,
+        "opaque_fraction": 0.483438,
+        "ui_fraction": 0.518139,
+        "non_monotonic_pixels": 0,
+        "opaque_exact_pixels": 208625,
+        "opaque_near_pixels": 239641,
+        "opaque_changed_pixels": 10973,
+        "opaque_exact_fraction": 0.832455,
+        "opaque_near_fraction": 0.956216,
+        "opaque_changed_fraction": 0.043784,
+        "opaque_mae": 2.6792
+      },
+      {
+        "scenario": "difficulty_select",
+        "reference": "analysis/rev/captures/shots/014_after_newgame_click.png",
+        "reference_sha256": "053695d08f28d139df418db50fa69cf38f1473631b04df27884a2d6a876a8d4a",
+        "reference_width": 960,
+        "reference_height": 540,
+        "p02_segment": "newgame_intro",
+        "p02_parity_expected": false,
+        "p02_description": "New Game -> difficulty select (Straight selected, Strong option, Confirm/Back; starting stats 100, LEVEL 1/20, 0/30, Max Intoxication 15, Lives 0, Starting Hand Size 0, Max Hand Size 2)",
+        "candidate_stack_screens": [
+          "difficulty_select"
+        ],
+        "mapping": "aligned_partial",
+        "alignment_note": "New Game -> difficulty select (014_after_newgame_click.png): reference is a full composite including starting stats/LEVEL panel; candidate renders WB_DifficultySelect layers only.",
+        "black_fnv1a64": "0x57FC059E40BD2716",
+        "white_fnv1a64": "0xFC44EEE44035E15A",
+        "black_png_sha256": "f6d42d4d8c53090af02e5eac1e1b5e63e1443afba6225b1732c32c73b1ce1b63",
+        "white_png_sha256": "d228a1ca86155b1a310784aa14f63ffe966688312266743eaf5a54201d225b9e",
+        "clear_frames_identical": false,
+        "pixels_total": 518400,
+        "transparent_pixels": 0,
+        "translucent_pixels": 163541,
+        "opaque_pixels": 354859,
+        "ui_pixels": 518400,
+        "transparent_fraction": 0.0,
+        "translucent_fraction": 0.315473,
+        "opaque_fraction": 0.684527,
+        "ui_fraction": 1.0,
+        "non_monotonic_pixels": 0,
+        "opaque_exact_pixels": 169485,
+        "opaque_near_pixels": 244917,
+        "opaque_changed_pixels": 109942,
+        "opaque_exact_fraction": 0.477612,
+        "opaque_near_fraction": 0.690181,
+        "opaque_changed_fraction": 0.309819,
+        "opaque_mae": 23.6136
+      },
+      {
+        "scenario": "settings_basic",
+        "reference": "analysis/rev/captures/shots/010_settings_from_title.png",
+        "reference_sha256": "2caae3dc1d0bef80d9aecdc765f21937298de64fcb4a63acd78dc487a1662faa",
+        "reference_width": 960,
+        "reference_height": 540,
+        "p02_segment": "title_settings",
+        "p02_parity_expected": false,
+        "p02_description": "Title Settings -> General Settings tab (Graphics Quality LOW, Display BORDERLESS, Resolution 960x720, Frame Rate 30FPS, Special Effects On, Text Speed Normal, Camera Sensitivity 30, Invert Camera Off, Exploration FOV 80, Movement Speed 100%, Keyboard QWERTY)",
+        "candidate_stack_screens": [
+          "title",
+          "settings"
+        ],
+        "mapping": "aligned",
+        "alignment_note": "Title Settings -> General Settings tab (010_settings_from_title.png). Candidate stack is title + settings; reference also includes the 3D/title backdrop behind the modal.",
+        "black_fnv1a64": "0x88678CA5EC25513C",
+        "white_fnv1a64": "0x6A7B0EE5F79FD67A",
+        "black_png_sha256": "52bd073b5c7e1b309ad521b40d463e3b36d3464d89259d3e4255536f90859d62",
+        "white_png_sha256": "7801a1a4349504e1e4ae4b4d20df19e6613a81c5af2aa1723fafbb4ffb75b442",
+        "clear_frames_identical": false,
+        "pixels_total": 518400,
+        "transparent_pixels": 0,
+        "translucent_pixels": 72446,
+        "opaque_pixels": 445954,
+        "ui_pixels": 518400,
+        "transparent_fraction": 0.0,
+        "translucent_fraction": 0.139749,
+        "opaque_fraction": 0.860251,
+        "ui_fraction": 1.0,
+        "non_monotonic_pixels": 0,
+        "opaque_exact_pixels": 229802,
+        "opaque_near_pixels": 289973,
+        "opaque_changed_pixels": 155981,
+        "opaque_exact_fraction": 0.515304,
+        "opaque_near_fraction": 0.650231,
+        "opaque_changed_fraction": 0.349769,
+        "opaque_mae": 26.3862
+      },
+      {
+        "scenario": "settings_language",
+        "reference": "analysis/rev/captures/shots/012_settings_language.png",
+        "reference_sha256": "1912b7ed80a5b3efde27ce688624f2d8d336dc62682977e78137651858e7f980",
+        "reference_width": 960,
+        "reference_height": 540,
+        "p02_segment": "title_settings",
+        "p02_parity_expected": false,
+        "p02_description": "Title Settings -> Language Settings tab (15 languages; English selected)",
+        "candidate_stack_screens": [
+          "title",
+          "settings"
+        ],
+        "mapping": "aligned",
+        "alignment_note": "Title Settings -> Language Settings tab (012_settings_language.png), specifically the Settings Language tab (not the first-run language select modal, fixing the p22 pairing mismatch).",
+        "black_fnv1a64": "0xA1A9EC99EE08D97C",
+        "white_fnv1a64": "0xBA4B61A60B71676B",
+        "black_png_sha256": "9775a86a1941b0a25996b86b4e251fe38b764b7d2c3b7191640eb34a3435f599",
+        "white_png_sha256": "6273aaa4ac4d287b0a8891cba98fe38329905219a951a9bfc96ebce696f7d112",
+        "clear_frames_identical": false,
+        "pixels_total": 518400,
+        "transparent_pixels": 0,
+        "translucent_pixels": 122884,
+        "opaque_pixels": 395516,
+        "ui_pixels": 518400,
+        "transparent_fraction": 0.0,
+        "translucent_fraction": 0.237045,
+        "opaque_fraction": 0.762955,
+        "ui_fraction": 1.0,
+        "non_monotonic_pixels": 0,
+        "opaque_exact_pixels": 189628,
+        "opaque_near_pixels": 280734,
+        "opaque_changed_pixels": 114782,
+        "opaque_exact_fraction": 0.479445,
+        "opaque_near_fraction": 0.709792,
+        "opaque_changed_fraction": 0.290208,
+        "opaque_mae": 21.4643
+      },
+      {
+        "scenario": "game_menu",
+        "reference": "analysis/rev/captures/shots/127_ingame_pause4.png",
+        "reference_sha256": "adb42c5c3869806f4c76e5765707fc5c0858ab899732843c238d25637a4e47d3",
+        "reference_width": 960,
+        "reference_height": 540,
+        "p02_segment": "pause_settings",
+        "p02_parity_expected": false,
+        "p02_description": "In-game pause menu: Drunken Deception, Settings, Title Screen, Quit Game, Back; stats 84, 6/30, LEVEL 1, Level 1 Round 2",
+        "candidate_stack_screens": [
+          "main_hud",
+          "game_menu"
+        ],
+        "mapping": "aligned_partial",
+        "alignment_note": "In-game pause menu (127_ingame_pause4.png) with live round stats (84, 6/30, Level 1 Round 2) and a blurred bar scene absent from the candidate main_hud + game_menu stack.",
+        "black_fnv1a64": "0xC1FE001AF9C12AA5",
+        "white_fnv1a64": "0x21B1D91FF1A2DADF",
+        "black_png_sha256": "af5798c201914c0a2ed6b586c17cba7e201f4829573c4c781030497574a37a79",
+        "white_png_sha256": "1ce215707fef73be722ad77f695afdc8686fad26b1c8cf88852ee2048b5bc749",
+        "clear_frames_identical": false,
+        "pixels_total": 518400,
+        "transparent_pixels": 0,
+        "translucent_pixels": 106648,
+        "opaque_pixels": 411752,
+        "ui_pixels": 518400,
+        "transparent_fraction": 0.0,
+        "translucent_fraction": 0.205725,
+        "opaque_fraction": 0.794275,
+        "ui_fraction": 1.0,
+        "non_monotonic_pixels": 0,
+        "opaque_exact_pixels": 195858,
+        "opaque_near_pixels": 294978,
+        "opaque_changed_pixels": 116774,
+        "opaque_exact_fraction": 0.47567,
+        "opaque_near_fraction": 0.716397,
+        "opaque_changed_fraction": 0.283603,
+        "opaque_mae": 19.0267
+      },
+      {
+        "scenario": "game_menu_title_confirm",
+        "reference": "analysis/rev/captures/shots/137_to_title_dlg_b.png",
+        "reference_sha256": "7ebafdd1e276025ddfc72ec6758be4091b0d61db326500f1bc184e67d8099adf",
+        "reference_width": 960,
+        "reference_height": 540,
+        "p02_segment": "pause_settings",
+        "p02_parity_expected": false,
+        "p02_description": "Return to title screen? confirmation: 'The current round will not be saved.' YES / NO",
+        "candidate_stack_screens": [
+          "main_hud",
+          "game_menu",
+          "settings_confirm"
+        ],
+        "mapping": "aligned_partial",
+        "alignment_note": "Return-to-title confirmation (137_to_title_dlg_b.png) over the pause menu; candidate stack is main_hud + game_menu + settings_confirm without the 3D bar scene.",
+        "black_fnv1a64": "0x1098E07D902AC4A4",
+        "white_fnv1a64": "0xE5165A0E99FC3A4D",
+        "black_png_sha256": "d59b93135a0bd4ce5366f94574457814232972b47daa51621887659e7a49004d",
+        "white_png_sha256": "0b214c7d3c88480ca7d493949fb43e0a4862feb07a90df3e2b53d4c39fb904ee",
+        "clear_frames_identical": false,
+        "pixels_total": 518400,
+        "transparent_pixels": 0,
+        "translucent_pixels": 60476,
+        "opaque_pixels": 457924,
+        "ui_pixels": 518400,
+        "transparent_fraction": 0.0,
+        "translucent_fraction": 0.116659,
+        "opaque_fraction": 0.883341,
+        "ui_fraction": 1.0,
+        "non_monotonic_pixels": 0,
+        "opaque_exact_pixels": 336342,
+        "opaque_near_pixels": 406256,
+        "opaque_changed_pixels": 51668,
+        "opaque_exact_fraction": 0.734493,
+        "opaque_near_fraction": 0.887169,
+        "opaque_changed_fraction": 0.112831,
+        "opaque_mae": 8.7585
+      },
+      {
+        "scenario": "search_mode",
+        "reference": "analysis/rev/captures/shots/152_search_talk_d1.png",
+        "reference_sha256": "c10788a53cbc3f99aa0bf9a9e8c1cb028ce0299b0d2fdabaef466249e640a15d",
+        "reference_width": 960,
+        "reference_height": 540,
+        "p02_segment": "search_mode",
+        "p02_parity_expected": false,
+        "p02_description": "Search mode Fam talk dialogue after pressing E (Hurry, let's do it. Hearts racing, he...)",
+        "candidate_stack_screens": [
+          "main_hud",
+          "WB_SearchMode"
+        ],
+        "mapping": "aligned_partial",
+        "alignment_note": "Search-mode Fam talk dialogue (152_search_talk_d1.png): reference is dominated by character CG and dialogue; candidate renders the main_hud + WB_SearchMode widget overlay only.",
+        "black_fnv1a64": "0x0D22F343A55AAF49",
+        "white_fnv1a64": "0x632ABC43AA1E0109",
+        "black_png_sha256": "1050df6c9dafcc385d74762f943f09f76cadec90afa942c59502f6113ad8792d",
+        "white_png_sha256": "9d125d65c4ced78492c88cb97f6712e20bfb54a43d06d34454341e071e932aba",
+        "clear_frames_identical": false,
+        "pixels_total": 518400,
+        "transparent_pixels": 492193,
+        "translucent_pixels": 14665,
+        "opaque_pixels": 11542,
+        "ui_pixels": 26207,
+        "transparent_fraction": 0.949446,
+        "translucent_fraction": 0.028289,
+        "opaque_fraction": 0.022265,
+        "ui_fraction": 0.050554,
+        "non_monotonic_pixels": 0,
+        "opaque_exact_pixels": 2,
+        "opaque_near_pixels": 687,
+        "opaque_changed_pixels": 10855,
+        "opaque_exact_fraction": 0.000173,
+        "opaque_near_fraction": 0.059522,
+        "opaque_changed_fraction": 0.940478,
+        "opaque_mae": 87.8123
+      },
+      {
+        "scenario": "search_level_round_banner",
+        "reference": "analysis/rev/captures/shots/142_continue_load3.png",
+        "reference_sha256": "a162abb702c35f38d84456f1f3679c37f9583977f811c29939c574e01937f9e5",
+        "reference_width": 960,
+        "reference_height": 540,
+        "p02_segment": "save_load",
+        "p02_parity_expected": false,
+        "p02_description": "Continue -> loaded save: back in the bar, banner Level 1 Round 2",
+        "candidate_stack_screens": [
+          "WB_SearchLevelRoundBanner"
+        ],
+        "mapping": "aligned_partial",
+        "alignment_note": "Continue -> loaded save banner (142_continue_load3.png): candidate is the WB_SearchLevelRoundBanner layer alone over the transparent clear; reference includes the full 3D bar scene and HUD.",
+        "black_fnv1a64": "0x0523B271460F0EC4",
+        "white_fnv1a64": "0x530D57B9922957A8",
+        "black_png_sha256": "24ca91b6ffc10198f1c96100ab3fb95b51acc3adf782b9f309b0ef78917e455e",
+        "white_png_sha256": "d9ef9261fa219fbea154bac20f68a80d1f468199ff5b874a4ce4555e0bee793c",
+        "clear_frames_identical": false,
+        "pixels_total": 518400,
+        "transparent_pixels": 514365,
+        "translucent_pixels": 338,
+        "opaque_pixels": 3697,
+        "ui_pixels": 4035,
+        "transparent_fraction": 0.992216,
+        "translucent_fraction": 0.000652,
+        "opaque_fraction": 0.007132,
+        "ui_fraction": 0.007784,
+        "non_monotonic_pixels": 0,
+        "opaque_exact_pixels": 2984,
+        "opaque_near_pixels": 3040,
+        "opaque_changed_pixels": 657,
+        "opaque_exact_fraction": 0.807141,
+        "opaque_near_fraction": 0.822288,
+        "opaque_changed_fraction": 0.177712,
+        "opaque_mae": 25.8025
+      }
+    ]
+  },
+  "backend_smoke": {
+    "scenario": "language_select",
+    "backend": "d04",
+    "fnv1a64": "0x7B0E3A2C22302AB2",
+    "quad_golden_fnv1a64": "0xFD49106CA8BAF339",
+    "same_fn_as_quad": false,
+    "draw_calls": 265,
+    "live_textures": 6,
+    "stats": {
+      "visited": 70,
+      "texture_quads": 17,
+      "solid_quads": 1,
+      "glyph_quads": 127,
+      "text_blocks": 16,
+      "placeholders": 0,
+      "unresolved": 0,
+      "video_brushes": 0,
+      "material_brushes": 1,
+      "sprite_brushes": 0,
+      "upload_failures": 0,
+      "glyph_page_failures": 0,
+      "glyph_quads_skipped": 0,
+      "text_missing_glyphs": 0,
+      "text_replacement_glyphs": 0,
+      "text_missing_boxes": 0
+    },
+    "note": "d04 sink smoke only: different sink implementation from the quad golden backend, so its FNV-1a64 is not expected to equal the quad hash."
+  },
+  "findings": {
+    "unique_golden_frames": 27,
+    "identical_golden_frame_groups": [
+      {
+        "fnv1a64": "0xCBEC7AA0624A2798",
+        "scenarios": [
+          "title_default",
+          "title_has_save"
+        ]
+      }
+    ],
+    "identical_golden_png_groups": [
+      {
+        "png_sha256": "2e7a7306e8c348d864eae28a4ce985407a71dac23122fd9c36aec10b9d4081fe",
+        "scenarios": [
+          "title_default",
+          "title_has_save"
+        ]
+      }
+    ],
+    "title_has_save_visual_change": false,
+    "material_brush_scenarios": {
+      "boot": [
+        "/Game/Bacchus/Art/UI/Boot/MI_Boot_Fam_ChromaKey.MI_Boot_Fam_ChromaKey"
+      ],
+      "language_select": [
+        "/Game/Bacchus/Art/UI/Boot/MI_Boot_Fam_ChromaKey.MI_Boot_Fam_ChromaKey"
+      ],
+      "choice": [
+        "/Game/Bacchus/Art/Shared/BaseMaterial/BaseM_T2DArrayAnimation.BaseM_T2DArrayAnimation"
+      ]
+    },
+    "video_brush_scenarios": {
+      "title_default": [
+        "/Game/Bacchus/Movie/Event/M_EventScript.M_EventScript"
+      ],
+      "title_has_save": [
+        "/Game/Bacchus/Movie/Event/M_EventScript.M_EventScript"
+      ],
+      "title_exit_confirm": [
+        "/Game/Bacchus/Movie/Event/M_EventScript.M_EventScript"
+      ],
+      "title_delete_confirm": [
+        "/Game/Bacchus/Movie/Event/M_EventScript.M_EventScript"
+      ],
+      "credits": [
+        "/Game/Bacchus/Movie/Event/M_EventScript.M_EventScript"
+      ],
+      "settings_basic": [
+        "/Game/Bacchus/Movie/Event/M_EventScript.M_EventScript"
+      ],
+      "settings_sound": [
+        "/Game/Bacchus/Movie/Event/M_EventScript.M_EventScript"
+      ],
+      "settings_language": [
+        "/Game/Bacchus/Movie/Event/M_EventScript.M_EventScript"
+      ],
+      "settings_confirm": [
+        "/Game/Bacchus/Movie/Event/M_EventScript.M_EventScript"
+      ],
+      "choice_simple": [
+        "/Game/Bacchus/Movie/Event/M_EventScript.M_EventScript"
+      ]
+    },
+    "sprite_brush_scenarios": {
+      "difficulty_select": [
+        "/Game/Bacchus/Art/Prop/Glass/Texture/T_GLASS_A_TYPEA_LOOP/T_GLASS_A_TYPEA_LOOP_0001_Sprite.T_GLASS_A_TYPEA_LOOP_0001_Sprite"
+      ],
+      "game_menu": [
+        "/Game/Bacchus/Art/Prop/Glass/Texture/T_GLASS_A_TYPEA_LOOP/T_GLASS_A_TYPEA_LOOP_0001_Sprite.T_GLASS_A_TYPEA_LOOP_0001_Sprite"
+      ],
+      "game_menu_title_confirm": [
+        "/Game/Bacchus/Art/Prop/Glass/Texture/T_GLASS_A_TYPEA_LOOP/T_GLASS_A_TYPEA_LOOP_0001_Sprite.T_GLASS_A_TYPEA_LOOP_0001_Sprite"
+      ],
+      "game_menu_quit": [
+        "/Game/Bacchus/Art/Prop/Glass/Texture/T_GLASS_A_TYPEA_LOOP/T_GLASS_A_TYPEA_LOOP_0001_Sprite.T_GLASS_A_TYPEA_LOOP_0001_Sprite"
+      ],
+      "game_over": [
+        "/Game/Bacchus/Art/Prop/Glass/Texture/T_GLASS_A_TYPEA_LOOP/T_GLASS_A_TYPEA_LOOP_0001_Sprite.T_GLASS_A_TYPEA_LOOP_0001_Sprite"
+      ]
+    },
+    "scenario_distinct_locale_hashes": {
+      "boot": 15,
+      "language_select": 14,
+      "title_default": 15,
+      "title_has_save": 15,
+      "title_exit_confirm": 15,
+      "title_delete_confirm": 15,
+      "credits": 14,
+      "difficulty_select": 15,
+      "settings_basic": 15,
+      "settings_sound": 15,
+      "settings_language": 15,
+      "settings_confirm": 15,
+      "main_hud": 15,
+      "bar_hud": 15,
+      "game_menu": 15,
+      "game_menu_title_confirm": 15,
+      "game_menu_quit": 15,
+      "trick_list": 15,
+      "game_over": 9,
+      "choice": 15,
+      "choice_simple": 15,
+      "ending": 1,
+      "ending_kari": 1,
+      "tips": 15,
+      "comic": 1,
+      "search_mode": 15,
+      "search_level_round_banner": 1,
+      "drink_result": 15
+    },
+    "duplicate_locale_hash_groups": {
+      "language_select": [
+        [
+          "es-419",
+          "pt-BR"
+        ]
+      ],
+      "credits": [
+        [
+          "es-ES",
+          "es-419"
+        ]
+      ],
+      "game_over": [
+        [
+          "en",
+          "ja",
+          "zh-Hant",
+          "ko",
+          "de",
+          "th"
+        ],
+        [
+          "es-ES",
+          "es-419"
+        ]
+      ],
+      "ending": [
+        [
+          "en",
+          "ja",
+          "zh-Hans",
+          "zh-Hant",
+          "ko",
+          "ru",
+          "fr",
+          "de",
+          "es-ES",
+          "es-419",
+          "it",
+          "pt-BR",
+          "pl",
+          "tr",
+          "th"
+        ]
+      ],
+      "ending_kari": [
+        [
+          "en",
+          "ja",
+          "zh-Hans",
+          "zh-Hant",
+          "ko",
+          "ru",
+          "fr",
+          "de",
+          "es-ES",
+          "es-419",
+          "it",
+          "pt-BR",
+          "pl",
+          "tr",
+          "th"
+        ]
+      ],
+      "comic": [
+        [
+          "en",
+          "ja",
+          "zh-Hans",
+          "zh-Hant",
+          "ko",
+          "ru",
+          "fr",
+          "de",
+          "es-ES",
+          "es-419",
+          "it",
+          "pt-BR",
+          "pl",
+          "tr",
+          "th"
+        ]
+      ],
+      "search_level_round_banner": [
+        [
+          "en",
+          "ja",
+          "zh-Hans",
+          "zh-Hant",
+          "ko",
+          "ru",
+          "fr",
+          "de",
+          "es-ES",
+          "es-419",
+          "it",
+          "pt-BR",
+          "pl",
+          "tr",
+          "th"
+        ]
+      ]
+    }
+  },
+  "invariants": [
+    {
+      "id": "scenario_count_matches_bindings",
+      "ok": true,
+      "expected": 28,
+      "actual": 28,
+      "detail": "scenario ids and order must match bindings"
+    },
+    {
+      "id": "golden_determinism",
+      "ok": true,
+      "expected": "28 scenarios x 2 identical renders",
+      "actual": "28/28"
+    },
+    {
+      "id": "golden_placeholders_zero",
+      "ok": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "id": "golden_unresolved_zero",
+      "ok": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "id": "golden_upload_failures_zero",
+      "ok": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "id": "golden_glyph_page_failures_zero",
+      "ok": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "id": "golden_missing_glyphs_zero",
+      "ok": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "id": "golden_replacement_glyphs_zero",
+      "ok": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "id": "golden_missing_boxes_zero",
+      "ok": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "id": "golden_last_errors_empty",
+      "ok": true,
+      "expected": [],
+      "actual": []
+    },
+    {
+      "id": "golden_quit_not_requested",
+      "ok": true,
+      "expected": "all false",
+      "actual": []
+    },
+    {
+      "id": "locale_count_15",
+      "ok": true,
+      "expected": 15,
+      "actual": 15
+    },
+    {
+      "id": "locale_ids_match_font_manifest",
+      "ok": true,
+      "expected": [
+        "en",
+        "ja",
+        "zh-Hans",
+        "zh-Hant",
+        "ko",
+        "ru",
+        "fr",
+        "de",
+        "es-ES",
+        "es-419",
+        "it",
+        "pt-BR",
+        "pl",
+        "tr",
+        "th"
+      ],
+      "actual": [
+        "en",
+        "ja",
+        "zh-Hans",
+        "zh-Hant",
+        "ko",
+        "ru",
+        "fr",
+        "de",
+        "es-ES",
+        "es-419",
+        "it",
+        "pt-BR",
+        "pl",
+        "tr",
+        "th"
+      ]
+    },
+    {
+      "id": "locale_render_count",
+      "ok": true,
+      "expected": 420,
+      "actual": 420
+    },
+    {
+      "id": "locale_en_matches_golden",
+      "ok": true,
+      "expected": "en locale render hashes equal golden hashes",
+      "actual": true
+    },
+    {
+      "id": "locale_missing_glyphs_zero",
+      "ok": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "id": "locale_replacement_glyphs_zero",
+      "ok": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "id": "locale_missing_boxes_zero",
+      "ok": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "id": "locale_glyph_page_failures_zero",
+      "ok": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "id": "locale_upload_failures_zero",
+      "ok": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "id": "locale_unresolved_zero",
+      "ok": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "id": "locale_placeholders_zero",
+      "ok": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "id": "locale_errors_empty",
+      "ok": true,
+      "expected": [],
+      "actual": []
+    },
+    {
+      "id": "p02_pair_scenarios_match_bindings",
+      "ok": true,
+      "expected": [
+        "difficulty_select",
+        "game_menu",
+        "game_menu_title_confirm",
+        "language_select",
+        "search_level_round_banner",
+        "search_mode",
+        "settings_basic",
+        "settings_language",
+        "title_default",
+        "title_has_save"
+      ],
+      "actual": [
+        "difficulty_select",
+        "game_menu",
+        "game_menu_title_confirm",
+        "language_select",
+        "search_level_round_banner",
+        "search_mode",
+        "settings_basic",
+        "settings_language",
+        "title_default",
+        "title_has_save"
+      ]
+    },
+    {
+      "id": "p02_all_have_opaque_pixels",
+      "ok": true,
+      "expected": "> 0 opaque pixels per pair",
+      "actual": []
+    },
+    {
+      "id": "p02_counts_partition_frame",
+      "ok": true,
+      "expected": 518400,
+      "actual": []
+    },
+    {
+      "id": "p02_reference_dimensions",
+      "ok": true,
+      "expected": [
+        960,
+        540
+      ],
+      "actual": [
+        [
+          960,
+          540
+        ]
+      ]
+    },
+    {
+      "id": "p02_non_monotonic_zero",
+      "ok": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "id": "backend_smoke_clean",
+      "ok": true,
+      "expected": "zero resource/text failures on d04 smoke",
+      "actual": {
+        "placeholders": 0,
+        "unresolved": 0,
+        "upload_failures": 0,
+        "glyph_page_failures": 0,
+        "text_missing_glyphs": 0,
+        "text_replacement_glyphs": 0,
+        "text_missing_boxes": 0
+      }
+    }
+  ]
+}

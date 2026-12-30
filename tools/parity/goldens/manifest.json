@@ -1,0 +1,131 @@
+{
+  "description": "p14 golden parity corpus index: synthetic unit vectors (clearly labelled harness fixtures) plus original captures added via tools/parity/run_parity.py add-golden/import-p02.",
+  "entries": [
+    {
+      "added_by": "agent-17/p14",
+      "bytes": 2607,
+      "description": "SYNTHETIC fixture (not game evidence): bar_round scoring, rng, audio and HUD fixture.",
+      "gate": true,
+      "id": "synthetic.bar_round",
+      "path": "synthetic/synthetic.bar_round.jsonl",
+      "provenance": "synthetic-unit-vector",
+      "records": 24,
+      "replay": "replays/synthetic.bar_round.replay.json",
+      "scenario": "bar_round",
+      "screens": [
+        "boot",
+        "title",
+        "menu",
+        "bar_round"
+      ],
+      "sha256": "96b19a834e9387c03882a5ba8ff61aea856142aedc436f77185502afb5b1263e",
+      "source": "synthetic",
+      "tolerance_profile": "exact"
+    },
+    {
+      "added_by": "agent-17/p14",
+      "bytes": 2247,
+      "description": "SYNTHETIC fixture (not game evidence): boot/title/menu screen transition and focus fixture.",
+      "gate": true,
+      "id": "synthetic.boot_title_menu",
+      "path": "synthetic/synthetic.boot_title_menu.jsonl",
+      "provenance": "synthetic-unit-vector",
+      "records": 19,
+      "replay": "replays/synthetic.boot_title_menu.replay.json",
+      "scenario": "boot_title_menu",
+      "screens": [
+        "boot",
+        "title",
+        "menu"
+      ],
+      "sha256": "0bc91d806b25850bcbeceee3e1a7cc73fa6666472d0c24113169939ad6de0584",
+      "source": "synthetic",
+      "tolerance_profile": "exact"
+    },
+    {
+      "added_by": "agent-17/p14",
+      "bytes": 1806,
+      "description": "SYNTHETIC fixture (not game evidence): result screen score summary and confirm fixture.",
+      "gate": true,
+      "id": "synthetic.result",
+      "path": "synthetic/synthetic.result.jsonl",
+      "provenance": "synthetic-unit-vector",
+      "records": 14,
+      "replay": "replays/synthetic.result.replay.json",
+      "scenario": "result",
+      "screens": [
+        "bar_round",
+        "result"
+      ],
+      "sha256": "c57705741aebfa9e8d9c9f7add27f79c15327494ce484a40fcc8437816ddfff7",
+      "source": "synthetic",
+      "tolerance_profile": "exact"
+    },
+    {
+      "added_by": "agent-17/p14",
+      "bytes": 2855,
+      "description": "SYNTHETIC fixture (not game evidence): save/load/delete slot fixture.",
+      "gate": true,
+      "id": "synthetic.save_load",
+      "path": "synthetic/synthetic.save_load.jsonl",
+      "provenance": "synthetic-unit-vector",
+      "records": 25,
+      "replay": "replays/synthetic.save_load.replay.json",
+      "scenario": "save_load",
+      "screens": [
+        "boot",
+        "title",
+        "menu",
+        "save",
+        "load"
+      ],
+      "sha256": "7906dc22d211f28cd60e576cb53e21ea329818ea35747cba16f9f6b32677e5e5",
+      "source": "synthetic",
+      "tolerance_profile": "exact"
+    },
+    {
+      "added_by": "agent-17/p14",
+      "bytes": 2732,
+      "description": "SYNTHETIC fixture (not game evidence): search mode tab/query/result fixture.",
+      "gate": true,
+      "id": "synthetic.search",
+      "path": "synthetic/synthetic.search.jsonl",
+      "provenance": "synthetic-unit-vector",
+      "records": 25,
+      "replay": "replays/synthetic.search.replay.json",
+      "scenario": "search",
+      "screens": [
+        "boot",
+        "title",
+        "menu",
+        "search"
+      ],
+      "sha256": "3883b2d24d89d3493da750ba8bc0235340878485d758c937ac9ba84d93604f3a",
+      "source": "synthetic",
+      "tolerance_profile": "exact"
+    },
+    {
+      "added_by": "agent-17/p14",
+      "bytes": 2606,
+      "description": "SYNTHETIC fixture (not game evidence): settings slider/toggle/cancel fixture.",
+      "gate": true,
+      "id": "synthetic.settings",
+      "path": "synthetic/synthetic.settings.jsonl",
+      "provenance": "synthetic-unit-vector",
+      "records": 23,
+      "replay": "replays/synthetic.settings.replay.json",
+      "scenario": "settings",
+      "screens": [
+        "boot",
+        "title",
+        "menu",
+        "settings"
+      ],
+      "sha256": "60bb523174c559758b5c69fe06edbdc1ee864727cd3fa0d81c4f43cb14d654d7",
+      "source": "synthetic",
+      "tolerance_profile": "exact"
+    }
+  ],
+  "schema": "dg-parity-golden-index",
+  "version": 1
+}

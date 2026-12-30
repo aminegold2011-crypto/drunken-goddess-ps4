@@ -6,11 +6,12 @@
 //     "dg-savedata" on host builds.
 //   * b08-reconciled DGRS layout: save/{profile,challenge,system}.sav and
 //     config/{settings,achievements}.sav + config/benchmark_in_progress.txt
-//     under "/data/DGR-PS4" on PS4 or "dg-savedata" on host builds.
+//     under "/data/DrunkenGoddessReflux" on PS4 or "dg-savedata" on host
+//     builds.
 //
-// The PS4 root is a proposed clean-room path from b08 and has NOT been
-// verified on PS4 hardware. Storage is isolated here so the mount can be
-// changed without touching the rest of the library.
+// The PS4 root is the application's persistent data directory under /data
+// (platformDefaultSaveRoot("DrunkenGoddessReflux")). Storage is isolated here
+// so the mount can be changed without touching the rest of the library.
 #pragma once
 
 #include <string>
@@ -19,7 +20,7 @@ namespace dg {
 namespace save {
 
 constexpr const char* kPs4LegacySaveRoot = "/data/drunken-goddess-reflux";
-constexpr const char* kPs4DgrsSaveRoot = "/data/DGR-PS4";
+constexpr const char* kPs4DgrsSaveRoot = "/data/DrunkenGoddessReflux";
 constexpr const char* kHostDefaultSaveRoot = "dg-savedata";
 
 enum class SavePlatform { Host, PS4 };
@@ -32,7 +33,7 @@ struct SavePaths {
     // Slot 0..N-1 -> "<root>/saves/slot_<n>.json"; negative slot returns "".
     std::string slot_path(int slot) const;
 
-    // b08-reconciled DGRS layout ("<root>" is "/data/DGR-PS4" on PS4).
+    // b08-reconciled DGRS layout ("<root>" is "/data/DrunkenGoddessReflux" on PS4).
     std::string profile_path() const;           // <root>/save/profile.sav
     std::string challenge_path() const;         // <root>/save/challenge.sav
     std::string system_path() const;            // <root>/save/system.sav
@@ -53,8 +54,8 @@ SavePaths dgrs_save_paths_for(SavePlatform platform, const std::string& env_over
 // (Legacy d09 behavior, preserved.)
 SavePaths default_save_paths();
 
-// Same $DG_SAVE_DIR override, otherwise the b08-proposed DGRS root:
-// "/data/DGR-PS4" on PS4 builds and "dg-savedata" on host builds.
+// Same $DG_SAVE_DIR override, otherwise the DGRS root:
+// "/data/DrunkenGoddessReflux" on PS4 builds and "dg-savedata" on host builds.
 SavePaths default_dgrs_save_paths();
 
 }  // namespace save

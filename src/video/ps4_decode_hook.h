@@ -64,22 +64,26 @@ class Ps4VideoDecodeHook {
   virtual const char* backendName() const noexcept = 0;
 };
 
-// Returns the platform hook. On a host build this is a stub whose open()
-// fails with an actionable message. On a PS4 build (__ORBIS__ / __PS4__ /
-// DG_TARGET_PS4) this selects the c09 primary path: FFmpeg software decode
-// when DG_VIDEO_ENABLE_FFMPEG=ON, otherwise an explicit unavailable
-// diagnostic hook. sceVideodec2 hardware decode stays off until proven.
+// Returns the platform hook. When a real software decoder is compiled in
+// (DG_VIDEO_ENABLE_OPENH264=ON, or any PS4 target) this resolves through the
+// c09/p25 selection policy: FFmpeg software decode when
+// DG_VIDEO_ENABLE_FFMPEG=ON and Auto prefers it, otherwise the self-contained
+// OpenH264 subset; with no backend it returns an explicit unavailable
+// diagnostic hook. A host build with no compiled software decoder returns the
+// legacy diagnostic stub whose open() fails with an actionable message.
+// sceVideodec2 hardware decode stays off until proven.
 std::unique_ptr<Ps4VideoDecodeHook> createPs4VideoDecodeHook();
 
-// Backends this build can actually offer (FFmpeg compiled in, hardware tiers
-// unavailable/rejected per docs/ps4/video_playback.md).
+// Backends this build can actually offer (FFmpeg / OpenH264 compiled in,
+// hardware tiers unavailable/rejected per docs/ps4/video_playback.md).
 Ps4VideoBackendAvailability queryPs4VideoBackendAvailability();
 
-// Creates the hook selected by selectPs4DecodeBackend() (c09 policy). When no
-// backend resolves, returns a non-null diagnostic hook whose open() fails with
-// the selection reason. Allows tests to exercise Auto / SoftwareFfmpeg /
-// HardwareVideodec2 fallback / AvPlayer rejection without touching the default
-// host stub returned by createPs4VideoDecodeHook().
+// Creates the hook selected by selectPs4DecodeBackend() (c09/p25 policy).
+// When no backend resolves, returns a non-null diagnostic hook whose open()
+// fails with the selection reason. Allows tests to exercise Auto /
+// SoftwareFfmpeg / SoftwareOpenH264 / HardwareVideodec2 fallback / AvPlayer
+// rejection without depending on the default returned by
+// createPs4VideoDecodeHook().
 std::unique_ptr<Ps4VideoDecodeHook> createPs4VideoDecodeHook(
     Ps4DecodeBackend requested, bool allowSoftwareFallback = true);
 

@@ -136,6 +136,21 @@ CliParseResult parse_cli(const std::vector<std::string>& args) {
       options.telemetry_file = value;
       continue;
     }
+    if (arg == "--replay" || arg == "--save-root" ||
+        arg.rfind("--replay=", 0) == 0 || arg.rfind("--save-root=", 0) == 0) {
+      // PS4 runtime pass-through options (task p27): preserved verbatim in
+      // passthrough for the PS4 entry point (src/ps4_app/ps4_entry.cpp).
+      options.passthrough.push_back(arg);
+      if (arg == "--replay" || arg == "--save-root") {
+        if (i + 1 >= args.size()) {
+          return fail("missing value for " + arg);
+        }
+        options.passthrough.push_back(args[++i]);
+      } else if (arg.back() == '=') {
+        return fail("missing value for " + arg.substr(0, arg.size() - 1));
+      }
+      continue;
+    }
     if (arg.size() > 1 && arg[0] == '-') {
       return fail("unknown option: " + arg);
     }
@@ -163,6 +178,8 @@ std::string usage_text(std::string_view program_name) {
   out += "      --log-file PATH    Append logs to PATH instead of stderr\n";
   out += "      --telemetry-file PATH  Append telemetry to PATH (implies telemetry)\n";
   out += "      --no-telemetry     Disable the runtime telemetry log file\n";
+  out += "      --replay PATH      PS4 runtime: replay input from a .dgrp/.json file\n";
+  out += "      --save-root PATH   PS4 runtime: override the persistent save root\n";
   out += "  --                     Treat all remaining arguments as passthrough\n";
   return out;
 }

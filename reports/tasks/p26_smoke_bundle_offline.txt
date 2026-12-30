@@ -1,0 +1,6 @@
+audio_smoke: mode=offline assets=bundle_uniform720 degrade_on_pack_failure=1
+audio_smoke: queued 10 offline requests=6
+audio_smoke: offline blocks=64 frames=16384 nonzero_frames=16384 peak=0.647381
+audio_smoke: sequence cues=6 sc=3 cs=3 unknown=0 candidates=31 planned=10 requested=10 rejected=0 results_ok=10 results_failed=0 bgm=2 se=4 me=2 voice=2
+audio_smoke: RESULT PASS mode=offline requested=10 results_ok=10 results_failed=0 nonzero_frames=16384
+audio_smoke: cleanup closed=1 offline=1 shutdown=1

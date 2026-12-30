@@ -167,11 +167,17 @@ enforced by `fleet-board.py next`.
    low-spec flags, running on a Linux runner under Wine/vkd3d, or using static RE
    + data-driven parity where runtime capture is impossible. Honest reporting is
    required; no fake traces.
-3. **PS4 shader compilation (PSBC)**: `opengnm-psbc` is already pinned and built in
-   Linux CI (s08), but `DG_RENDER_PS4_GNM` defaults OFF because `.sb` generation /
-   console run was never observed. p21 must turn it into a real artifact and verify
-   `.sb` outputs; if blocked, report exact error + alternative (e.g., hand-written
-   GNM shader binaries or sample-derived shaders).
+3. **PS4 shader compilation (PSBC)**: **activated in p21.** `opengnm-psbc` builds
+   from pinned sources (Linux clang-18 and Windows MinGW, deterministic PE output),
+   the five real GNM `.sb` shaders compile via glslang 16.7.0 + PSBC and pass
+   `validate_sb.py` (headers, stage, GFX7 target, GCN size, shader hash, PS4 CRC32),
+   and `build-ps4-runtime.sh` / `build-ps4-full-package.sh` now default
+   `DG_RENDER_PS4_GNM=ON`, link the OpenGNM backend into `drunken_goddess`, stage
+   `.sb` at `/app0/assets/shaders` and produce ELF/OELF/eboot/fake-PKG artifacts
+   with recorded hashes (`docs/ps4/gnm_activation.md`). Still open: re-run hosted
+   Linux CI after the workflow changes, verify the first on-console frame (p31),
+   add skinning/flipbook/postprocess shaders in p22/p23/p25/p26, and refresh the
+   q08 gap register (`REND-02`/`PKG-05`).
 4. **3D fidelity on base PS4** (1.6 TFLOPS, 8 GB): from-scratch GNM engine; plan
    for baked lighting, BCn textures, 720p/30 target, draw-call budgets; p23/p34.
 5. **Hardware access**: no PS4 console in the fleet. p31 is PENDING until the user

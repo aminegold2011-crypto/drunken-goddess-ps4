@@ -1,0 +1,2520 @@
+{
+ "commands": [
+  {
+   "checks": [
+    {
+     "check": "ctor_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "execute_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "ctor_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "execute_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "vtable_mapped",
+     "detail": ".rdata",
+     "ok": true
+    },
+    {
+     "check": "vtable_slot_0x2a0_equals_execute",
+     "detail": {
+      "slot_value": "0x144d7b470"
+     },
+     "ok": true
+    },
+    {
+     "check": "helpers_in_exec_section",
+     "detail": "1 helpers checked",
+     "ok": true
+    },
+    {
+     "check": "ctor_rip_lea_targets_vtable",
+     "detail": [
+      "0x147861570"
+     ],
+     "ok": true
+    },
+    {
+     "check": "ctor_field_defaults",
+     "detail": "0 fields verified",
+     "ok": true
+    }
+   ],
+   "command": "AcceptDialogue",
+   "ctor": "0x144d7b410",
+   "execute": "0x144d7b470",
+   "execute_function_end": "0x144d7b52c",
+   "fields_checked": 0,
+   "helpers_checked": 1,
+   "ok": true,
+   "vtable": "0x147861570",
+   "vtable_slot_0x2a0": "0x144d7b470"
+  },
+  {
+   "checks": [
+    {
+     "check": "ctor_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "execute_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "ctor_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "execute_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "vtable_mapped",
+     "detail": ".rdata",
+     "ok": true
+    },
+    {
+     "check": "vtable_slot_0x2a0_equals_execute",
+     "detail": {
+      "slot_value": "0x144d7b470"
+     },
+     "ok": true
+    },
+    {
+     "check": "helpers_in_exec_section",
+     "detail": "1 helpers checked",
+     "ok": true
+    },
+    {
+     "check": "ctor_rip_lea_targets_vtable",
+     "detail": [
+      "0x147861278"
+     ],
+     "ok": true
+    },
+    {
+     "check": "ctor_field_defaults",
+     "detail": "0 fields verified",
+     "ok": true
+    }
+   ],
+   "command": "ChoiceDialogue",
+   "ctor": "0x144d7b440",
+   "execute": "0x144d7b470",
+   "execute_function_end": "0x144d7b52c",
+   "fields_checked": 0,
+   "helpers_checked": 1,
+   "ok": true,
+   "vtable": "0x147861278",
+   "vtable_slot_0x2a0": "0x144d7b470"
+  },
+  {
+   "checks": [
+    {
+     "check": "ctor_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "execute_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "ctor_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "execute_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "vtable_mapped",
+     "detail": ".rdata",
+     "ok": true
+    },
+    {
+     "check": "vtable_slot_0x2a0_equals_execute",
+     "detail": {
+      "slot_value": "0x144d64420"
+     },
+     "ok": true
+    },
+    {
+     "check": "helpers_in_exec_section",
+     "detail": "1 helpers checked",
+     "ok": true
+    },
+    {
+     "check": "ctor_rip_lea_targets_vtable",
+     "detail": [
+      "0x147861c38"
+     ],
+     "ok": true
+    },
+    {
+     "check": "ctor_field_defaults",
+     "detail": "1 fields verified",
+     "ok": true
+    }
+   ],
+   "command": "ClearVoiceEffect",
+   "ctor": "0x144d643f0",
+   "execute": "0x144d64420",
+   "execute_function_end": "0x144d644f7",
+   "fields_checked": 1,
+   "helpers_checked": 1,
+   "ok": true,
+   "vtable": "0x147861c38",
+   "vtable_slot_0x2a0": "0x144d64420"
+  },
+  {
+   "checks": [
+    {
+     "check": "ctor_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "execute_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "ctor_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "execute_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "vtable_mapped",
+     "detail": ".rdata",
+     "ok": true
+    },
+    {
+     "check": "vtable_slot_0x2a0_equals_execute",
+     "detail": {
+      "slot_value": "0x144d69520"
+     },
+     "ok": true
+    },
+    {
+     "check": "helpers_in_exec_section",
+     "detail": "1 helpers checked",
+     "ok": true
+    },
+    {
+     "check": "ctor_rip_lea_targets_vtable",
+     "detail": [
+      "0x1478628f8"
+     ],
+     "ok": true
+    },
+    {
+     "check": "ctor_field_defaults",
+     "detail": "3 fields verified",
+     "ok": true
+    }
+   ],
+   "command": "CountUpFamAlcoholMax",
+   "ctor": "0x144d69380",
+   "execute": "0x144d69520",
+   "execute_function_end": "0x144d69659",
+   "fields_checked": 3,
+   "helpers_checked": 1,
+   "ok": true,
+   "vtable": "0x1478628f8",
+   "vtable_slot_0x2a0": "0x144d69520"
+  },
+  {
+   "checks": [
+    {
+     "check": "ctor_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "execute_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "ctor_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "execute_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "vtable_mapped",
+     "detail": ".rdata",
+     "ok": true
+    },
+    {
+     "check": "vtable_slot_0x2a0_equals_execute",
+     "detail": {
+      "slot_value": "0x144d7c790"
+     },
+     "ok": true
+    },
+    {
+     "check": "helpers_in_exec_section",
+     "detail": "6 helpers checked",
+     "ok": true
+    },
+    {
+     "check": "ctor_rip_lea_targets_vtable",
+     "detail": [
+      "0x147860f98",
+      "0x146922a20"
+     ],
+     "ok": true
+    },
+    {
+     "check": "ctor_field_defaults",
+     "detail": "5 fields verified",
+     "ok": true
+    }
+   ],
+   "command": "Dialogue",
+   "ctor": "0x144d7bee0",
+   "execute": "0x144d7c790",
+   "execute_function_end": "0x144d7cc0e",
+   "fields_checked": 5,
+   "helpers_checked": 6,
+   "ok": true,
+   "vtable": "0x147860f98",
+   "vtable_slot_0x2a0": "0x144d7c790"
+  },
+  {
+   "checks": [
+    {
+     "check": "ctor_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "execute_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "ctor_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "execute_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "vtable_mapped",
+     "detail": ".rdata",
+     "ok": true
+    },
+    {
+     "check": "vtable_slot_0x2a0_equals_execute",
+     "detail": {
+      "slot_value": "0x144d7c790"
+     },
+     "ok": true
+    },
+    {
+     "check": "helpers_in_exec_section",
+     "detail": "3 helpers checked",
+     "ok": true
+    },
+    {
+     "check": "ctor_rip_lea_targets_vtable",
+     "detail": [
+      "0x147860f98"
+     ],
+     "ok": true
+    },
+    {
+     "check": "ctor_field_defaults",
+     "detail": "0 fields verified",
+     "ok": true
+    }
+   ],
+   "command": "DialogueNoVoice",
+   "ctor": "0x144d7e720",
+   "execute": "0x144d7c790",
+   "execute_function_end": "0x144d7cc0e",
+   "fields_checked": 0,
+   "helpers_checked": 3,
+   "ok": true,
+   "vtable": "0x147860f98",
+   "vtable_slot_0x2a0": "0x144d7c790"
+  },
+  {
+   "checks": [
+    {
+     "check": "ctor_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "execute_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "ctor_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "execute_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "vtable_mapped",
+     "detail": ".rdata",
+     "ok": true
+    },
+    {
+     "check": "vtable_slot_0x2a0_equals_execute",
+     "detail": {
+      "slot_value": "0x144d7ee70"
+     },
+     "ok": true
+    },
+    {
+     "check": "helpers_in_exec_section",
+     "detail": "6 helpers checked",
+     "ok": true
+    },
+    {
+     "check": "ctor_rip_lea_targets_vtable",
+     "detail": [
+      "0x147865c98"
+     ],
+     "ok": true
+    },
+    {
+     "check": "ctor_field_defaults",
+     "detail": "2 fields verified",
+     "ok": true
+    }
+   ],
+   "command": "HideDeathCall",
+   "ctor": "0x144d7ee30",
+   "execute": "0x144d7ee70",
+   "execute_function_end": "0x144d7ef78",
+   "fields_checked": 2,
+   "helpers_checked": 6,
+   "ok": true,
+   "vtable": "0x147865c98",
+   "vtable_slot_0x2a0": "0x144d7ee70"
+  },
+  {
+   "checks": [
+    {
+     "check": "ctor_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "execute_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "ctor_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "execute_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "vtable_mapped",
+     "detail": ".rdata",
+     "ok": true
+    },
+    {
+     "check": "vtable_slot_0x2a0_equals_execute",
+     "detail": {
+      "slot_value": "0x144d7f010"
+     },
+     "ok": true
+    },
+    {
+     "check": "helpers_in_exec_section",
+     "detail": "9 helpers checked",
+     "ok": true
+    },
+    {
+     "check": "ctor_rip_lea_targets_vtable",
+     "detail": [
+      "0x147865fc0"
+     ],
+     "ok": true
+    },
+    {
+     "check": "ctor_field_defaults",
+     "detail": "3 fields verified",
+     "ok": true
+    }
+   ],
+   "command": "HideEnding",
+   "ctor": "0x144d7ef80",
+   "execute": "0x144d7f010",
+   "execute_function_end": "0x144d7f1eb",
+   "fields_checked": 3,
+   "helpers_checked": 9,
+   "ok": true,
+   "vtable": "0x147865fc0",
+   "vtable_slot_0x2a0": "0x144d7f010"
+  },
+  {
+   "checks": [
+    {
+     "check": "ctor_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "execute_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "ctor_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "execute_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "vtable_mapped",
+     "detail": ".rdata",
+     "ok": true
+    },
+    {
+     "check": "vtable_slot_0x2a0_equals_execute",
+     "detail": {
+      "slot_value": "0x144d7f430"
+     },
+     "ok": true
+    },
+    {
+     "check": "helpers_in_exec_section",
+     "detail": "1 helpers checked",
+     "ok": true
+    },
+    {
+     "check": "ctor_rip_lea_targets_vtable",
+     "detail": [
+      "0x14786f238"
+     ],
+     "ok": true
+    },
+    {
+     "check": "ctor_field_defaults",
+     "detail": "0 fields verified",
+     "ok": true
+    }
+   ],
+   "command": "HideFullscreenMovie",
+   "ctor": "0x144d7f400",
+   "execute": "0x144d7f430",
+   "execute_function_end": "0x144d7f449",
+   "fields_checked": 0,
+   "helpers_checked": 1,
+   "ok": true,
+   "vtable": "0x14786f238",
+   "vtable_slot_0x2a0": "0x144d7f430"
+  },
+  {
+   "checks": [
+    {
+     "check": "ctor_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "execute_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "ctor_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "execute_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "vtable_mapped",
+     "detail": ".rdata",
+     "ok": true
+    },
+    {
+     "check": "vtable_slot_0x2a0_equals_execute",
+     "detail": {
+      "slot_value": "0x144d800b0"
+     },
+     "ok": true
+    },
+    {
+     "check": "helpers_in_exec_section",
+     "detail": "3 helpers checked",
+     "ok": true
+    },
+    {
+     "check": "ctor_rip_lea_targets_vtable",
+     "detail": [
+      "0x1478721f0"
+     ],
+     "ok": true
+    },
+    {
+     "check": "ctor_field_defaults",
+     "detail": "0 fields verified",
+     "ok": true
+    }
+   ],
+   "command": "PauseMovie",
+   "ctor": "0x144d80080",
+   "execute": "0x144d800b0",
+   "execute_function_end": "0x144d8014a",
+   "fields_checked": 0,
+   "helpers_checked": 3,
+   "ok": true,
+   "vtable": "0x1478721f0",
+   "vtable_slot_0x2a0": "0x144d800b0"
+  },
+  {
+   "checks": [
+    {
+     "check": "ctor_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "execute_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "ctor_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "execute_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "continuation_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "continuation_after_execute_entry",
+     "detail": {
+      "execute_end": "0x144d64908",
+      "offset_from_execute": 120,
+      "offset_from_pdata_end": 0
+     },
+     "ok": true
+    },
+    {
+     "check": "vtable_mapped",
+     "detail": ".rdata",
+     "ok": true
+    },
+    {
+     "check": "vtable_slot_0x2a0_equals_execute",
+     "detail": {
+      "slot_value": "0x144d64890"
+     },
+     "ok": true
+    },
+    {
+     "check": "helpers_in_exec_section",
+     "detail": "1 helpers checked",
+     "ok": true
+    },
+    {
+     "check": "ctor_rip_lea_targets_vtable",
+     "detail": [
+      "0x147872510"
+     ],
+     "ok": true
+    },
+    {
+     "check": "ctor_field_defaults",
+     "detail": "3 fields verified",
+     "ok": true
+    }
+   ],
+   "command": "PlayBGM",
+   "ctor": "0x144d646d0",
+   "execute": "0x144d64890",
+   "execute_function_end": "0x144d64908",
+   "fields_checked": 3,
+   "helpers_checked": 1,
+   "ok": true,
+   "vtable": "0x147872510",
+   "vtable_slot_0x2a0": "0x144d64890"
+  },
+  {
+   "checks": [
+    {
+     "check": "ctor_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "execute_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "ctor_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "execute_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "vtable_mapped",
+     "detail": ".rdata",
+     "ok": true
+    },
+    {
+     "check": "vtable_slot_0x2a0_equals_execute",
+     "detail": {
+      "slot_value": "0x144d6a3b0"
+     },
+     "ok": true
+    },
+    {
+     "check": "helpers_in_exec_section",
+     "detail": "6 helpers checked",
+     "ok": true
+    },
+    {
+     "check": "ctor_rip_lea_targets_vtable",
+     "detail": [
+      "0x147872b68"
+     ],
+     "ok": true
+    },
+    {
+     "check": "ctor_field_defaults",
+     "detail": "3 fields verified",
+     "ok": true
+    }
+   ],
+   "command": "PlayFamAnim",
+   "ctor": "0x144d6a120",
+   "execute": "0x144d6a3b0",
+   "execute_function_end": "0x144d6a5cb",
+   "fields_checked": 3,
+   "helpers_checked": 6,
+   "ok": true,
+   "vtable": "0x147872b68",
+   "vtable_slot_0x2a0": "0x144d6a3b0"
+  },
+  {
+   "checks": [
+    {
+     "check": "ctor_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "execute_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "ctor_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "execute_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "vtable_mapped",
+     "detail": ".rdata",
+     "ok": true
+    },
+    {
+     "check": "vtable_slot_0x2a0_equals_execute",
+     "detail": {
+      "slot_value": "0x144d6a3b0"
+     },
+     "ok": true
+    },
+    {
+     "check": "helpers_in_exec_section",
+     "detail": "4 helpers checked",
+     "ok": true
+    },
+    {
+     "check": "ctor_rip_lea_targets_vtable",
+     "detail": [
+      "0x1478731b8"
+     ],
+     "ok": true
+    },
+    {
+     "check": "ctor_field_defaults",
+     "detail": "10 fields verified",
+     "ok": true
+    }
+   ],
+   "command": "PlayFamAnimKeepCamera",
+   "ctor": "0x144d6a900",
+   "execute": "0x144d6a3b0",
+   "execute_function_end": "0x144d6a5cb",
+   "fields_checked": 10,
+   "helpers_checked": 4,
+   "ok": true,
+   "vtable": "0x1478731b8",
+   "vtable_slot_0x2a0": "0x144d6a3b0"
+  },
+  {
+   "checks": [
+    {
+     "check": "ctor_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "execute_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "ctor_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "execute_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "vtable_mapped",
+     "detail": ".rdata",
+     "ok": true
+    },
+    {
+     "check": "vtable_slot_0x2a0_equals_execute",
+     "detail": {
+      "slot_value": "0x144d6a3b0"
+     },
+     "ok": true
+    },
+    {
+     "check": "helpers_in_exec_section",
+     "detail": "1 helpers checked",
+     "ok": true
+    },
+    {
+     "check": "ctor_rip_lea_targets_vtable",
+     "detail": [
+      "0x147872ec0"
+     ],
+     "ok": true
+    },
+    {
+     "check": "ctor_field_defaults",
+     "detail": "10 fields verified",
+     "ok": true
+    }
+   ],
+   "command": "PlayFamAnimNoVoice",
+   "ctor": "0x144d6b7c0",
+   "execute": "0x144d6a3b0",
+   "execute_function_end": "0x144d6a5cb",
+   "fields_checked": 10,
+   "helpers_checked": 1,
+   "ok": true,
+   "vtable": "0x147872ec0",
+   "vtable_slot_0x2a0": "0x144d6a3b0"
+  },
+  {
+   "checks": [
+    {
+     "check": "ctor_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "execute_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "ctor_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "execute_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "vtable_mapped",
+     "detail": ".rdata",
+     "ok": true
+    },
+    {
+     "check": "vtable_slot_0x2a0_equals_execute",
+     "detail": {
+      "slot_value": "0x144d6c2b0"
+     },
+     "ok": true
+    },
+    {
+     "check": "helpers_in_exec_section",
+     "detail": "2 helpers checked",
+     "ok": true
+    },
+    {
+     "check": "ctor_rip_lea_targets_vtable",
+     "detail": [
+      "0x147873888"
+     ],
+     "ok": true
+    },
+    {
+     "check": "ctor_field_defaults",
+     "detail": "0 fields verified",
+     "ok": true
+    }
+   ],
+   "command": "PlayFamTrickCutIn",
+   "ctor": "0x144d6c0e0",
+   "execute": "0x144d6c2b0",
+   "execute_function_end": "0x144d6c339",
+   "fields_checked": 0,
+   "helpers_checked": 2,
+   "ok": true,
+   "vtable": "0x147873888",
+   "vtable_slot_0x2a0": "0x144d6c2b0"
+  },
+  {
+   "checks": [
+    {
+     "check": "ctor_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "execute_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "ctor_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "execute_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "vtable_mapped",
+     "detail": ".rdata",
+     "ok": true
+    },
+    {
+     "check": "vtable_slot_0x2a0_equals_execute",
+     "detail": {
+      "slot_value": "0x144d809c0"
+     },
+     "ok": true
+    },
+    {
+     "check": "helpers_in_exec_section",
+     "detail": "3 helpers checked",
+     "ok": true
+    },
+    {
+     "check": "ctor_rip_lea_targets_vtable",
+     "detail": [
+      "0x147873bb8"
+     ],
+     "ok": true
+    },
+    {
+     "check": "ctor_field_defaults",
+     "detail": "7 fields verified",
+     "ok": true
+    }
+   ],
+   "command": "PlayFullscreenFlipbook",
+   "ctor": "0x144d804d0",
+   "execute": "0x144d809c0",
+   "execute_function_end": "0x144d80ab5",
+   "fields_checked": 7,
+   "helpers_checked": 3,
+   "ok": true,
+   "vtable": "0x147873bb8",
+   "vtable_slot_0x2a0": "0x144d809c0"
+  },
+  {
+   "checks": [
+    {
+     "check": "ctor_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "execute_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "ctor_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "execute_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "continuation_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "continuation_after_execute_entry",
+     "detail": {
+      "execute_end": "0x144d8141b",
+      "offset_from_execute": 674,
+      "offset_from_pdata_end": 295
+     },
+     "ok": true
+    },
+    {
+     "check": "vtable_mapped",
+     "detail": ".rdata",
+     "ok": true
+    },
+    {
+     "check": "vtable_slot_0x2a0_equals_execute",
+     "detail": {
+      "slot_value": "0x144d812a0"
+     },
+     "ok": true
+    },
+    {
+     "check": "helpers_in_exec_section",
+     "detail": "10 helpers checked",
+     "ok": true
+    },
+    {
+     "check": "ctor_rip_lea_targets_vtable",
+     "detail": [
+      "0x147873ef0"
+     ],
+     "ok": true
+    },
+    {
+     "check": "ctor_field_defaults",
+     "detail": "4 fields verified",
+     "ok": true
+    }
+   ],
+   "command": "PlayFullscreenMovie",
+   "ctor": "0x144d80f90",
+   "execute": "0x144d812a0",
+   "execute_function_end": "0x144d8141b",
+   "fields_checked": 4,
+   "helpers_checked": 10,
+   "ok": true,
+   "vtable": "0x147873ef0",
+   "vtable_slot_0x2a0": "0x144d812a0"
+  },
+  {
+   "checks": [
+    {
+     "check": "ctor_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "execute_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "ctor_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "execute_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "continuation_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "continuation_after_execute_entry",
+     "detail": {
+      "execute_end": "0x144d81aab",
+      "offset_from_execute": 1025,
+      "offset_from_pdata_end": 438
+     },
+     "ok": true
+    },
+    {
+     "check": "vtable_mapped",
+     "detail": ".rdata",
+     "ok": true
+    },
+    {
+     "check": "vtable_slot_0x2a0_equals_execute",
+     "detail": {
+      "slot_value": "0x144d81860"
+     },
+     "ok": true
+    },
+    {
+     "check": "helpers_in_exec_section",
+     "detail": "3 helpers checked",
+     "ok": true
+    },
+    {
+     "check": "ctor_rip_lea_targets_vtable",
+     "detail": [
+      "0x147874230"
+     ],
+     "ok": true
+    },
+    {
+     "check": "ctor_field_defaults",
+     "detail": "2 fields verified",
+     "ok": true
+    }
+   ],
+   "command": "PlayMovie",
+   "ctor": "0x144d81600",
+   "execute": "0x144d81860",
+   "execute_function_end": "0x144d81aab",
+   "fields_checked": 2,
+   "helpers_checked": 3,
+   "ok": true,
+   "vtable": "0x147874230",
+   "vtable_slot_0x2a0": "0x144d81860"
+  },
+  {
+   "checks": [
+    {
+     "check": "ctor_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "execute_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "ctor_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "execute_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "continuation_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "continuation_after_execute_entry",
+     "detail": {
+      "execute_end": "0x144d64ea3",
+      "offset_from_execute": 549,
+      "offset_from_pdata_end": 450
+     },
+     "ok": true
+    },
+    {
+     "check": "vtable_mapped",
+     "detail": ".rdata",
+     "ok": true
+    },
+    {
+     "check": "vtable_slot_0x2a0_equals_execute",
+     "detail": {
+      "slot_value": "0x144d64e40"
+     },
+     "ok": true
+    },
+    {
+     "check": "helpers_in_exec_section",
+     "detail": "2 helpers checked",
+     "ok": true
+    },
+    {
+     "check": "ctor_rip_lea_targets_vtable",
+     "detail": [
+      "0x1478748a0"
+     ],
+     "ok": true
+    },
+    {
+     "check": "ctor_field_defaults",
+     "detail": "4 fields verified",
+     "ok": true
+    }
+   ],
+   "command": "PlaySE",
+   "ctor": "0x144d64c20",
+   "execute": "0x144d64e40",
+   "execute_function_end": "0x144d64ea3",
+   "fields_checked": 4,
+   "helpers_checked": 2,
+   "ok": true,
+   "vtable": "0x1478748a0",
+   "vtable_slot_0x2a0": "0x144d64e40"
+  },
+  {
+   "checks": [
+    {
+     "check": "ctor_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "execute_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "ctor_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "execute_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "vtable_mapped",
+     "detail": ".rdata",
+     "ok": true
+    },
+    {
+     "check": "vtable_slot_0x2a0_equals_execute",
+     "detail": {
+      "slot_value": "0x144d6c540"
+     },
+     "ok": true
+    },
+    {
+     "check": "helpers_in_exec_section",
+     "detail": "1 helpers checked",
+     "ok": true
+    },
+    {
+     "check": "ctor_rip_lea_targets_vtable",
+     "detail": [
+      "0x147874bb8"
+     ],
+     "ok": true
+    },
+    {
+     "check": "ctor_field_defaults",
+     "detail": "3 fields verified",
+     "ok": true
+    }
+   ],
+   "command": "PlaySearchFamAnim",
+   "ctor": "0x144d6c510",
+   "execute": "0x144d6c540",
+   "execute_function_end": "0x144d6c574",
+   "fields_checked": 3,
+   "helpers_checked": 1,
+   "ok": true,
+   "vtable": "0x147874bb8",
+   "vtable_slot_0x2a0": "0x144d6c540"
+  },
+  {
+   "checks": [
+    {
+     "check": "ctor_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "execute_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "ctor_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "execute_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "vtable_mapped",
+     "detail": ".rdata",
+     "ok": true
+    },
+    {
+     "check": "vtable_slot_0x2a0_equals_execute",
+     "detail": {
+      "slot_value": "0x144d673b0"
+     },
+     "ok": true
+    },
+    {
+     "check": "helpers_in_exec_section",
+     "detail": "5 helpers checked",
+     "ok": true
+    },
+    {
+     "check": "ctor_rip_lea_targets_vtable",
+     "detail": [
+      "0x147874ef8"
+     ],
+     "ok": true
+    },
+    {
+     "check": "ctor_field_defaults",
+     "detail": "2 fields verified",
+     "ok": true
+    }
+   ],
+   "command": "PlaySequence",
+   "ctor": "0x144d66ba0",
+   "execute": "0x144d673b0",
+   "execute_function_end": "0x144d675a2",
+   "fields_checked": 2,
+   "helpers_checked": 5,
+   "ok": true,
+   "vtable": "0x147874ef8",
+   "vtable_slot_0x2a0": "0x144d673b0"
+  },
+  {
+   "checks": [
+    {
+     "check": "ctor_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "execute_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "ctor_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "execute_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "vtable_mapped",
+     "detail": ".rdata",
+     "ok": true
+    },
+    {
+     "check": "vtable_slot_0x2a0_equals_execute",
+     "detail": {
+      "slot_value": "0x144d81e90"
+     },
+     "ok": true
+    },
+    {
+     "check": "helpers_in_exec_section",
+     "detail": "7 helpers checked",
+     "ok": true
+    },
+    {
+     "check": "ctor_rip_lea_targets_vtable",
+     "detail": [
+      "0x147875230"
+     ],
+     "ok": true
+    },
+    {
+     "check": "ctor_field_defaults",
+     "detail": "1 fields verified",
+     "ok": true
+    }
+   ],
+   "command": "PlaySkillMovie",
+   "ctor": "0x144d81d30",
+   "execute": "0x144d81e90",
+   "execute_function_end": "0x144d8227b",
+   "fields_checked": 1,
+   "helpers_checked": 7,
+   "ok": true,
+   "vtable": "0x147875230",
+   "vtable_slot_0x2a0": "0x144d81e90"
+  },
+  {
+   "checks": [
+    {
+     "check": "ctor_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "execute_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "ctor_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "execute_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "vtable_mapped",
+     "detail": ".rdata",
+     "ok": true
+    },
+    {
+     "check": "vtable_slot_0x2a0_equals_execute",
+     "detail": {
+      "slot_value": "0x144d82ad0"
+     },
+     "ok": true
+    },
+    {
+     "check": "helpers_in_exec_section",
+     "detail": "5 helpers checked",
+     "ok": true
+    },
+    {
+     "check": "ctor_rip_lea_targets_vtable",
+     "detail": [
+      "0x147875560",
+      "0x146922a20"
+     ],
+     "ok": true
+    },
+    {
+     "check": "ctor_field_defaults",
+     "detail": "4 fields verified",
+     "ok": true
+    }
+   ],
+   "command": "PlayStaffRoll",
+   "ctor": "0x144d828e0",
+   "execute": "0x144d82ad0",
+   "execute_function_end": "0x144d8320b",
+   "fields_checked": 4,
+   "helpers_checked": 5,
+   "ok": true,
+   "vtable": "0x147875560",
+   "vtable_slot_0x2a0": "0x144d82ad0"
+  },
+  {
+   "checks": [
+    {
+     "check": "ctor_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "execute_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "ctor_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "execute_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "vtable_mapped",
+     "detail": ".rdata",
+     "ok": true
+    },
+    {
+     "check": "vtable_slot_0x2a0_equals_execute",
+     "detail": {
+      "slot_value": "0x144d6c720"
+     },
+     "ok": true
+    },
+    {
+     "check": "helpers_in_exec_section",
+     "detail": "2 helpers checked",
+     "ok": true
+    },
+    {
+     "check": "ctor_rip_lea_targets_vtable",
+     "detail": [
+      "0x147875bb0"
+     ],
+     "ok": true
+    },
+    {
+     "check": "ctor_field_defaults",
+     "detail": "0 fields verified",
+     "ok": true
+    }
+   ],
+   "command": "PreloadFamAnim",
+   "ctor": "0x144d6c580",
+   "execute": "0x144d6c720",
+   "execute_function_end": "0x144d6c822",
+   "fields_checked": 0,
+   "helpers_checked": 2,
+   "ok": true,
+   "vtable": "0x147875bb0",
+   "vtable_slot_0x2a0": "0x144d6c720"
+  },
+  {
+   "checks": [
+    {
+     "check": "ctor_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "execute_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "ctor_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "execute_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "vtable_mapped",
+     "detail": ".rdata",
+     "ok": true
+    },
+    {
+     "check": "vtable_slot_0x2a0_equals_execute",
+     "detail": {
+      "slot_value": "0x144d6c8e0"
+     },
+     "ok": true
+    },
+    {
+     "check": "helpers_in_exec_section",
+     "detail": "0 helpers checked",
+     "ok": true
+    },
+    {
+     "check": "ctor_rip_lea_targets_vtable",
+     "detail": [
+      "0x147875ef0"
+     ],
+     "ok": true
+    },
+    {
+     "check": "ctor_field_defaults",
+     "detail": "0 fields verified",
+     "ok": true
+    }
+   ],
+   "command": "PreloadFamTrickCutIn",
+   "ctor": "0x144d6c8b0",
+   "execute": "0x144d6c8e0",
+   "execute_function_end": "0x144d6c970",
+   "fields_checked": 0,
+   "helpers_checked": 0,
+   "ok": true,
+   "vtable": "0x147875ef0",
+   "vtable_slot_0x2a0": "0x144d6c8e0"
+  },
+  {
+   "checks": [
+    {
+     "check": "ctor_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "execute_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "ctor_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "execute_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "vtable_mapped",
+     "detail": ".rdata",
+     "ok": true
+    },
+    {
+     "check": "vtable_slot_0x2a0_equals_execute",
+     "detail": {
+      "slot_value": "0x144d83600"
+     },
+     "ok": true
+    },
+    {
+     "check": "helpers_in_exec_section",
+     "detail": "7 helpers checked",
+     "ok": true
+    },
+    {
+     "check": "ctor_rip_lea_targets_vtable",
+     "detail": [
+      "0x147876230"
+     ],
+     "ok": true
+    },
+    {
+     "check": "ctor_field_defaults",
+     "detail": "2 fields verified",
+     "ok": true
+    }
+   ],
+   "command": "PreloadMovie",
+   "ctor": "0x144d834e0",
+   "execute": "0x144d83600",
+   "execute_function_end": "0x144d836f1",
+   "fields_checked": 2,
+   "helpers_checked": 7,
+   "ok": true,
+   "vtable": "0x147876230",
+   "vtable_slot_0x2a0": "0x144d83600"
+  },
+  {
+   "checks": [
+    {
+     "check": "ctor_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "execute_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "ctor_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "execute_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "vtable_mapped",
+     "detail": ".rdata",
+     "ok": true
+    },
+    {
+     "check": "vtable_slot_0x2a0_equals_execute",
+     "detail": {
+      "slot_value": "0x144d653e0"
+     },
+     "ok": true
+    },
+    {
+     "check": "helpers_in_exec_section",
+     "detail": "3 helpers checked",
+     "ok": true
+    },
+    {
+     "check": "ctor_rip_lea_targets_vtable",
+     "detail": [
+      "0x14787b1f8"
+     ],
+     "ok": true
+    },
+    {
+     "check": "ctor_field_defaults",
+     "detail": "3 fields verified",
+     "ok": true
+    }
+   ],
+   "command": "SetBGMVolume",
+   "ctor": "0x144d65230",
+   "execute": "0x144d653e0",
+   "execute_function_end": "0x144d654ed",
+   "fields_checked": 3,
+   "helpers_checked": 3,
+   "ok": true,
+   "vtable": "0x14787b1f8",
+   "vtable_slot_0x2a0": "0x144d653e0"
+  },
+  {
+   "checks": [
+    {
+     "check": "ctor_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "execute_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "ctor_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "execute_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "vtable_mapped",
+     "detail": ".rdata",
+     "ok": true
+    },
+    {
+     "check": "vtable_slot_0x2a0_equals_execute",
+     "detail": {
+      "slot_value": "0x144d73c10"
+     },
+     "ok": true
+    },
+    {
+     "check": "helpers_in_exec_section",
+     "detail": "2 helpers checked",
+     "ok": true
+    },
+    {
+     "check": "ctor_rip_lea_targets_vtable",
+     "detail": [
+      "0x14787bb78"
+     ],
+     "ok": true
+    },
+    {
+     "check": "ctor_field_defaults",
+     "detail": "1 fields verified",
+     "ok": true
+    }
+   ],
+   "command": "SetChallengeBGMLevel",
+   "ctor": "0x144d73be0",
+   "execute": "0x144d73c10",
+   "execute_function_end": "0x144d73c46",
+   "fields_checked": 1,
+   "helpers_checked": 2,
+   "ok": true,
+   "vtable": "0x14787bb78",
+   "vtable_slot_0x2a0": "0x144d73c10"
+  },
+  {
+   "checks": [
+    {
+     "check": "ctor_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "execute_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "ctor_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "execute_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "vtable_mapped",
+     "detail": ".rdata",
+     "ok": true
+    },
+    {
+     "check": "vtable_slot_0x2a0_equals_execute",
+     "detail": {
+      "slot_value": "0x144d655b0"
+     },
+     "ok": true
+    },
+    {
+     "check": "helpers_in_exec_section",
+     "detail": "1 helpers checked",
+     "ok": true
+    },
+    {
+     "check": "ctor_rip_lea_targets_vtable",
+     "detail": [
+      "0x14787f1f8"
+     ],
+     "ok": true
+    },
+    {
+     "check": "ctor_field_defaults",
+     "detail": "1 fields verified",
+     "ok": true
+    }
+   ],
+   "command": "SetVoiceEffect",
+   "ctor": "0x144d65570",
+   "execute": "0x144d655b0",
+   "execute_function_end": "0x144d655d6",
+   "fields_checked": 1,
+   "helpers_checked": 1,
+   "ok": true,
+   "vtable": "0x14787f1f8",
+   "vtable_slot_0x2a0": "0x144d655b0"
+  },
+  {
+   "checks": [
+    {
+     "check": "ctor_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "execute_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "ctor_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "execute_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "vtable_mapped",
+     "detail": ".rdata",
+     "ok": true
+    },
+    {
+     "check": "vtable_slot_0x2a0_equals_execute",
+     "detail": {
+      "slot_value": "0x144d717a0"
+     },
+     "ok": true
+    },
+    {
+     "check": "helpers_in_exec_section",
+     "detail": "1 helpers checked",
+     "ok": true
+    },
+    {
+     "check": "ctor_rip_lea_targets_vtable",
+     "detail": [
+      "0x1478801e0"
+     ],
+     "ok": true
+    },
+    {
+     "check": "ctor_field_defaults",
+     "detail": "2 fields verified",
+     "ok": true
+    }
+   ],
+   "command": "ShowBoardPlayerAlcoholMaxPreview",
+   "ctor": "0x144d716a0",
+   "execute": "0x144d717a0",
+   "execute_function_end": "0x144d71822",
+   "fields_checked": 2,
+   "helpers_checked": 1,
+   "ok": true,
+   "vtable": "0x1478801e0",
+   "vtable_slot_0x2a0": "0x144d717a0"
+  },
+  {
+   "checks": [
+    {
+     "check": "ctor_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "execute_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "ctor_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "execute_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "vtable_mapped",
+     "detail": ".rdata",
+     "ok": true
+    },
+    {
+     "check": "vtable_slot_0x2a0_equals_execute",
+     "detail": {
+      "slot_value": "0x144d84fc0"
+     },
+     "ok": true
+    },
+    {
+     "check": "helpers_in_exec_section",
+     "detail": "0 helpers checked",
+     "ok": true
+    },
+    {
+     "check": "ctor_rip_lea_targets_vtable",
+     "detail": [
+      "0x147880868"
+     ],
+     "ok": true
+    },
+    {
+     "check": "ctor_field_defaults",
+     "detail": "5 fields verified",
+     "ok": true
+    }
+   ],
+   "command": "ShowComicFlipbook",
+   "ctor": "0x144d84f60",
+   "execute": "0x144d84fc0",
+   "execute_function_end": "0x144d85024",
+   "fields_checked": 5,
+   "helpers_checked": 0,
+   "ok": true,
+   "vtable": "0x147880868",
+   "vtable_slot_0x2a0": "0x144d84fc0"
+  },
+  {
+   "checks": [
+    {
+     "check": "ctor_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "execute_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "ctor_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "execute_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "vtable_mapped",
+     "detail": ".rdata",
+     "ok": true
+    },
+    {
+     "check": "vtable_slot_0x2a0_equals_execute",
+     "detail": {
+      "slot_value": "0x144d85c10"
+     },
+     "ok": true
+    },
+    {
+     "check": "helpers_in_exec_section",
+     "detail": "1 helpers checked",
+     "ok": true
+    },
+    {
+     "check": "ctor_rip_lea_targets_vtable",
+     "detail": [
+      "0x147881208"
+     ],
+     "ok": true
+    },
+    {
+     "check": "ctor_field_defaults",
+     "detail": "12 fields verified",
+     "ok": true
+    }
+   ],
+   "command": "ShowDeathCall",
+   "ctor": "0x144d859f0",
+   "execute": "0x144d85c10",
+   "execute_function_end": "0x144d85cb3",
+   "fields_checked": 12,
+   "helpers_checked": 1,
+   "ok": true,
+   "vtable": "0x147881208",
+   "vtable_slot_0x2a0": "0x144d85c10"
+  },
+  {
+   "checks": [
+    {
+     "check": "ctor_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "execute_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "ctor_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "execute_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "vtable_mapped",
+     "detail": ".rdata",
+     "ok": true
+    },
+    {
+     "check": "vtable_slot_0x2a0_equals_execute",
+     "detail": {
+      "slot_value": "0x144d86610"
+     },
+     "ok": true
+    },
+    {
+     "check": "helpers_in_exec_section",
+     "detail": "1 helpers checked",
+     "ok": true
+    },
+    {
+     "check": "ctor_rip_lea_targets_vtable",
+     "detail": [
+      "0x147881858"
+     ],
+     "ok": true
+    },
+    {
+     "check": "ctor_field_defaults",
+     "detail": "6 fields verified",
+     "ok": true
+    }
+   ],
+   "command": "ShowEnding",
+   "ctor": "0x144d86520",
+   "execute": "0x144d86610",
+   "execute_function_end": "0x144d8693d",
+   "fields_checked": 6,
+   "helpers_checked": 1,
+   "ok": true,
+   "vtable": "0x147881858",
+   "vtable_slot_0x2a0": "0x144d86610"
+  },
+  {
+   "checks": [
+    {
+     "check": "ctor_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "execute_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "ctor_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "execute_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "vtable_mapped",
+     "detail": ".rdata",
+     "ok": true
+    },
+    {
+     "check": "vtable_slot_0x2a0_equals_execute",
+     "detail": {
+      "slot_value": "0x144d65790"
+     },
+     "ok": true
+    },
+    {
+     "check": "helpers_in_exec_section",
+     "detail": "1 helpers checked",
+     "ok": true
+    },
+    {
+     "check": "ctor_rip_lea_targets_vtable",
+     "detail": [
+      "0x14788f2f8"
+     ],
+     "ok": true
+    },
+    {
+     "check": "ctor_field_defaults",
+     "detail": "1 fields verified",
+     "ok": true
+    }
+   ],
+   "command": "StopBGM",
+   "ctor": "0x144d65760",
+   "execute": "0x144d65790",
+   "execute_function_end": "0x144d657c7",
+   "fields_checked": 1,
+   "helpers_checked": 1,
+   "ok": true,
+   "vtable": "0x14788f2f8",
+   "vtable_slot_0x2a0": "0x144d65790"
+  },
+  {
+   "checks": [
+    {
+     "check": "ctor_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "execute_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "ctor_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "execute_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "vtable_mapped",
+     "detail": ".rdata",
+     "ok": true
+    },
+    {
+     "check": "vtable_slot_0x2a0_equals_execute",
+     "detail": {
+      "slot_value": "0x144d8c290"
+     },
+     "ok": true
+    },
+    {
+     "check": "helpers_in_exec_section",
+     "detail": "6 helpers checked",
+     "ok": true
+    },
+    {
+     "check": "ctor_rip_lea_targets_vtable",
+     "detail": [
+      "0x14788fcc8"
+     ],
+     "ok": true
+    },
+    {
+     "check": "ctor_field_defaults",
+     "detail": "2 fields verified",
+     "ok": true
+    }
+   ],
+   "command": "StopFullscreenFlipbook",
+   "ctor": "0x144d8c130",
+   "execute": "0x144d8c290",
+   "execute_function_end": "0x144d8c42f",
+   "fields_checked": 2,
+   "helpers_checked": 6,
+   "ok": true,
+   "vtable": "0x14788fcc8",
+   "vtable_slot_0x2a0": "0x144d8c290"
+  },
+  {
+   "checks": [
+    {
+     "check": "ctor_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "execute_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "ctor_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "execute_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "vtable_mapped",
+     "detail": ".rdata",
+     "ok": true
+    },
+    {
+     "check": "vtable_slot_0x2a0_equals_execute",
+     "detail": {
+      "slot_value": "0x144d8c510"
+     },
+     "ok": true
+    },
+    {
+     "check": "helpers_in_exec_section",
+     "detail": "1 helpers checked",
+     "ok": true
+    },
+    {
+     "check": "ctor_rip_lea_targets_vtable",
+     "detail": [
+      "0x147890338"
+     ],
+     "ok": true
+    },
+    {
+     "check": "ctor_field_defaults",
+     "detail": "0 fields verified",
+     "ok": true
+    }
+   ],
+   "command": "StopMovie",
+   "ctor": "0x144d8c4e0",
+   "execute": "0x144d8c510",
+   "execute_function_end": "0x144d8c52a",
+   "fields_checked": 0,
+   "helpers_checked": 1,
+   "ok": true,
+   "vtable": "0x147890338",
+   "vtable_slot_0x2a0": "0x144d8c510"
+  },
+  {
+   "checks": [
+    {
+     "check": "ctor_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "execute_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "ctor_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "execute_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "vtable_mapped",
+     "detail": ".rdata",
+     "ok": true
+    },
+    {
+     "check": "vtable_slot_0x2a0_equals_execute",
+     "detail": {
+      "slot_value": "0x144d65810"
+     },
+     "ok": true
+    },
+    {
+     "check": "helpers_in_exec_section",
+     "detail": "1 helpers checked",
+     "ok": true
+    },
+    {
+     "check": "ctor_rip_lea_targets_vtable",
+     "detail": [
+      "0x147890658"
+     ],
+     "ok": true
+    },
+    {
+     "check": "ctor_field_defaults",
+     "detail": "1 fields verified",
+     "ok": true
+    }
+   ],
+   "command": "StopSE",
+   "ctor": "0x144d657d0",
+   "execute": "0x144d65810",
+   "execute_function_end": "0x144d6586f",
+   "fields_checked": 1,
+   "helpers_checked": 1,
+   "ok": true,
+   "vtable": "0x147890658",
+   "vtable_slot_0x2a0": "0x144d65810"
+  },
+  {
+   "checks": [
+    {
+     "check": "ctor_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "execute_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "ctor_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "execute_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "vtable_mapped",
+     "detail": ".rdata",
+     "ok": true
+    },
+    {
+     "check": "vtable_slot_0x2a0_equals_execute",
+     "detail": {
+      "slot_value": "0x144d639b0"
+     },
+     "ok": true
+    },
+    {
+     "check": "helpers_in_exec_section",
+     "detail": "2 helpers checked",
+     "ok": true
+    },
+    {
+     "check": "ctor_rip_lea_targets_vtable",
+     "detail": [
+      "0x147890ff8"
+     ],
+     "ok": true
+    },
+    {
+     "check": "ctor_field_defaults",
+     "detail": "4 fields verified",
+     "ok": true
+    }
+   ],
+   "command": "VanishActor",
+   "ctor": "0x144d632b0",
+   "execute": "0x144d639b0",
+   "execute_function_end": "0x144d63a7d",
+   "fields_checked": 4,
+   "helpers_checked": 2,
+   "ok": true,
+   "vtable": "0x147890ff8",
+   "vtable_slot_0x2a0": "0x144d639b0"
+  },
+  {
+   "checks": [
+    {
+     "check": "ctor_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "execute_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "ctor_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "execute_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "vtable_mapped",
+     "detail": ".rdata",
+     "ok": true
+    },
+    {
+     "check": "vtable_slot_0x2a0_equals_execute",
+     "detail": {
+      "slot_value": "0x144d7c790"
+     },
+     "ok": true
+    },
+    {
+     "check": "helpers_in_exec_section",
+     "detail": "3 helpers checked",
+     "ok": true
+    },
+    {
+     "check": "ctor_rip_lea_targets_vtable",
+     "detail": [
+      "0x147891320"
+     ],
+     "ok": true
+    },
+    {
+     "check": "ctor_field_defaults",
+     "detail": "0 fields verified",
+     "ok": true
+    }
+   ],
+   "command": "VoiceSyncDialogue",
+   "ctor": "0x144d8c660",
+   "execute": "0x144d7c790",
+   "execute_function_end": "0x144d7cc0e",
+   "fields_checked": 0,
+   "helpers_checked": 3,
+   "ok": true,
+   "vtable": "0x147891320",
+   "vtable_slot_0x2a0": "0x144d7c790"
+  },
+  {
+   "checks": [
+    {
+     "check": "ctor_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "execute_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "ctor_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "execute_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "vtable_mapped",
+     "detail": ".rdata",
+     "ok": true
+    },
+    {
+     "check": "vtable_slot_0x2a0_equals_execute",
+     "detail": {
+      "slot_value": "0x144d8e6a0"
+     },
+     "ok": true
+    },
+    {
+     "check": "helpers_in_exec_section",
+     "detail": "4 helpers checked",
+     "ok": true
+    },
+    {
+     "check": "ctor_rip_lea_targets_vtable",
+     "detail": [
+      "0x147892668"
+     ],
+     "ok": true
+    },
+    {
+     "check": "ctor_field_defaults",
+     "detail": "1 fields verified",
+     "ok": true
+    }
+   ],
+   "command": "WaitFullscreenMovie",
+   "ctor": "0x144d8e590",
+   "execute": "0x144d8e6a0",
+   "execute_function_end": "0x144d8e800",
+   "fields_checked": 1,
+   "helpers_checked": 4,
+   "ok": true,
+   "vtable": "0x147892668",
+   "vtable_slot_0x2a0": "0x144d8e6a0"
+  },
+  {
+   "checks": [
+    {
+     "check": "ctor_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "execute_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "ctor_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "execute_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "vtable_mapped",
+     "detail": ".rdata",
+     "ok": true
+    },
+    {
+     "check": "vtable_slot_0x2a0_equals_execute",
+     "detail": {
+      "slot_value": "0x144d8e9c0"
+     },
+     "ok": true
+    },
+    {
+     "check": "helpers_in_exec_section",
+     "detail": "7 helpers checked",
+     "ok": true
+    },
+    {
+     "check": "ctor_rip_lea_targets_vtable",
+     "detail": [
+      "0x1478929a0"
+     ],
+     "ok": true
+    },
+    {
+     "check": "ctor_field_defaults",
+     "detail": "2 fields verified",
+     "ok": true
+    }
+   ],
+   "command": "WaitMovieTime",
+   "ctor": "0x144d8e8b0",
+   "execute": "0x144d8e9c0",
+   "execute_function_end": "0x144d8eac4",
+   "fields_checked": 2,
+   "helpers_checked": 7,
+   "ok": true,
+   "vtable": "0x1478929a0",
+   "vtable_slot_0x2a0": "0x144d8e9c0"
+  },
+  {
+   "checks": [
+    {
+     "check": "ctor_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "execute_in_exec_section",
+     "ok": true
+    },
+    {
+     "check": "ctor_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "execute_is_pdata_function_start",
+     "ok": true
+    },
+    {
+     "check": "vtable_mapped",
+     "detail": ".rdata",
+     "ok": true
+    },
+    {
+     "check": "vtable_slot_0x2a0_equals_execute",
+     "detail": {
+      "slot_value": "0x144d77b90"
+     },
+     "ok": true
+    },
+    {
+     "check": "helpers_in_exec_section",
+     "detail": "1 helpers checked",
+     "ok": true
+    },
+    {
+     "check": "ctor_rip_lea_targets_vtable",
+     "detail": [
+      "0x147892fe8",
+      "0x146fc6130"
+     ],
+     "ok": true
+    },
+    {
+     "check": "ctor_field_defaults",
+     "detail": "20 fields verified",
+     "ok": true
+    }
+   ],
+   "command": "WaitPickKeyItems",
+   "ctor": "0x144d76870",
+   "execute": "0x144d77b90",
+   "execute_function_end": "0x144d77e02",
+   "fields_checked": 20,
+   "helpers_checked": 1,
+   "ok": true,
+   "vtable": "0x147892fe8",
+   "vtable_slot_0x2a0": "0x144d77b90"
+  }
+ ],
+ "exe": {
+  "committed": false,
+  "file": "PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+  "image_base": "0x140000000",
+  "matches_generator_source_exe": true,
+  "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+  "pdata_function_count": 458625,
+  "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "size_bytes": 151393064
+ },
+ "failures": [],
+ "passed": true,
+ "schema": "dgps4.av-cues-exe-verification/1",
+ "summary": {
+  "commands_checked": 42,
+  "commands_failed": 0,
+  "commands_passed": 42,
+  "ctor_fields_checked": 130,
+  "failed_checks": 0,
+  "pdata_ctor_and_exec_matches": 42,
+  "total_checks": 386,
+  "vtable_slot_0x2a0_matches": 42
+ },
+ "task": "p13",
+ "tool": "tools/gameplay/verify_av_cues_exe.py"
+}

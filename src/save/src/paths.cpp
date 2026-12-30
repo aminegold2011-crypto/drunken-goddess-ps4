@@ -30,7 +30,7 @@ SavePaths make_paths(const std::string& root) {
 }
 
 bool compiled_for_ps4() {
-#if defined(__ORBIS__) || defined(DG_PLATFORM_PS4)
+#if defined(__ORBIS__) || (defined(DG_PLATFORM_PS4) && DG_PLATFORM_PS4)
     return true;
 #else
     return false;

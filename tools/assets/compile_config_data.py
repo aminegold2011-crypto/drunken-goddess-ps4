@@ -1531,7 +1531,7 @@ def build_save_schema(repo_root: Path) -> dict[str, Any]:
         "src/save/include/dg/save/paths.hpp",
         [
             'constexpr const char* kPs4LegacySaveRoot = "/data/drunken-goddess-reflux";',
-            'constexpr const char* kPs4DgrsSaveRoot = "/data/DGR-PS4";',
+            'constexpr const char* kPs4DgrsSaveRoot = "/data/DrunkenGoddessReflux";',
             'constexpr const char* kHostDefaultSaveRoot = "dg-savedata";',
         ],
     )
@@ -1927,7 +1927,7 @@ def build_save_schema(repo_root: Path) -> dict[str, Any]:
             "sha256": "SHA-256 (FIPS 180-4) over payload bytes",
         },
         "paths": {
-            "ps4_root": "/data/DGR-PS4",
+            "ps4_root": "/data/DrunkenGoddessReflux",
             "ps4_legacy_root": "/data/drunken-goddess-reflux",
             "host_root": "dg-savedata",
             "env_override": "DG_SAVE_DIR",

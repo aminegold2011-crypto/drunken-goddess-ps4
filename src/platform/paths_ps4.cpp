@@ -83,7 +83,11 @@ std::string platformEnvironmentVariable(const char* name) {
 }
 
 std::string platformDefaultSaveRoot(const std::string& appName) {
-  return pathJoin(pathJoin("/data", appName), "save");
+  // Persistent data partition root for the application.  Callers append
+  // their own layout (the DGRS persistence service adds "save/..." and
+  // "config/..."), so the default must not add another "save" level (which
+  // produced /data/<app>/save/save/... before task p27).
+  return pathJoin("/data", appName);
 }
 
 std::string platformDefaultCacheRoot(const std::string& appName) {
@@ -225,7 +229,9 @@ std::string platformEnvironmentVariable(const char* name) {
 }
 
 std::string platformDefaultSaveRoot(const std::string& appName) {
-  return pathJoin(pathJoin("/data", appName), "save");
+  // Same constant as the OpenOrbis branch: /data/<app>, without an extra
+  // "save" component (task p27).
+  return pathJoin("/data", appName);
 }
 
 std::string platformDefaultCacheRoot(const std::string& appName) {

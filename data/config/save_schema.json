@@ -340,7 +340,7 @@
       "slot": "saves/slot_<n>.json"
     },
     "ps4_legacy_root": "/data/drunken-goddess-reflux",
-    "ps4_root": "/data/DGR-PS4",
+    "ps4_root": "/data/DrunkenGoddessReflux",
     "status": "proposed clean-room layout; PS4 root not yet verified on hardware"
   },
   "provenance": {
@@ -352,9 +352,9 @@
     ],
     "sources": [
       {
-        "bytes": 322113,
+        "bytes": 322217,
         "path": "analysis/gameplay/save_schema.json",
-        "sha256": "c1290a611e45746d7d7ff282b86a97dff98400066a211b3bec1f9cc81579cbf7"
+        "sha256": "7ee28de3b4b9ace9b89ff0823e4aa91a905bcead13fb732c056670d6785baad5"
       },
       {
         "bytes": 4126,
@@ -362,9 +362,9 @@
         "sha256": "47403c3a836ba0ec9dbb02b76711390e79b68116e11b19b537b86451d6627ee3"
       },
       {
-        "bytes": 2740,
+        "bytes": 2814,
         "path": "src/save/include/dg/save/paths.hpp",
-        "sha256": "0d4c59324179de65001a61d1d3c79ef453f104b4936f407a96b01a24288788da"
+        "sha256": "0ad6edf58aca01245bd6e8d72c204b45d6b6a430514ca49eb3833d7542597d6a"
       },
       {
         "bytes": 7684,

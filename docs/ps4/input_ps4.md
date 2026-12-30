@@ -38,9 +38,15 @@ original-game data.
 | `docs/ps4/input_ps4.md` | This document. |
 
 Status: mapping, generated JSON, validator and tests are complete and verified on this Windows
-host. No PS4 toolchain compile or hardware run was available here; the PS4 adapter plan is
-verified only against public OpenOrbis `v0.5.4` headers, docs and samples and is explicitly
-flagged for CI/hardware confirmation.
+host. Task p27 has since wired and compiled the real OpenOrbis `scePad` adapter
+(`src/input/ps4_input.cpp`, `ps4_runtime_input_sce.cpp`) into the PS4 cross-build
+(`drunken_goddess` ELF imports `scePadInit/Open/Read/ReadState/GetControllerInformation/Close`),
+added the console `--replay` path (`ReplayRuntimeInput`, `src/ps4_app/replay_runtime_input.*`) and
+the `Window` VideoOut/UserService backend; see
+[`p27_input_save_persistence.md`](p27_input_save_persistence.md). Physical DS4
+mapping/deadzone/replay behavior on PS4 hardware is still console-PENDING (`P27-CON-01`/`02`),
+and the mapping remains derived from the shipped Steam Input VDFs until native-exe recovery
+(p11/p46) lands.
 
 ## 2. Authoritative sources `[VDF]`
 
@@ -553,7 +559,7 @@ this task did not rewrite d07's or c05's documents.
 
 | Item | Why unverified | How to close |
 |---|---|---|
-| OpenOrbis compile/link of the PS4 adapter | No PS4 toolchain/sysroot on this Windows host; no PS4 compile in this task | In CI with pinned `v0.5.4` (c01/c03/c05 scripts), compile `src/platform/ps4/ps4_input_backend.cpp`, resolve the exact link library name for the pad API (not verified here). |
+| OpenOrbis compile/link of the PS4 adapter | Closed by p27: `src/input/ps4_input.cpp` + `ps4_runtime_input_sce.cpp` compile and link with the pinned OpenOrbis `v0.5.4` toolchain into `drunken_goddess` (ELF SHA-256 `03831625...`, `libScePad.so` + `libSceUserService.so` DT_NEEDED, all `scePad*` imports present); no console run yet | Run the p65/p27 PS4 smoke on hardware and verify the live pad probe (`P27-CON-01`). |
 | Physical button correspondence | No PS4 hardware here; Cross/Circle/OPTIONS/D-pad/L1/R1 follow Steam Input DS4 conventions, OpenOrbis masks and d07 hook | On hardware, press each mapped button and log `state.buttons` + resulting logical action; confirm `button_escape -> OPTIONS` (`0x00000008`). |
 | `scePadReadState` analog data | `Pad.md:108` contradicts OpenOrbis samples (`ootk_InputManager.cpp:83-110`) | On hardware, poll sticks/triggers; if zero, switch to `scePadRead(handle, &state, 1)` (same fields) and re-test. |
 | Raw stick/trigger byte ranges and feel | `InputConfig` deadzone 0.20/0.95, stick-D-pad 0.50, trigger 0.10 are clean-room defaults aligned with d07, not original values | Measure stick min/center/max and drift per pad, tune `InputConfig`; confirm diagonal stick-D-pad behaviour is acceptable in menus and gameplay. |

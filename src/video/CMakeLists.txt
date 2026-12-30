@@ -15,6 +15,14 @@
 #                          (ps4_ffmpeg_hook.cpp). Requires
 #                          DG_FFMPEG_INCLUDE_DIR and DG_FFMPEG_LIBRARY_DIR (plus
 #                          DG_FFMPEG_EXTRA_LINK_LIBRARIES for static FFmpeg).
+#   DG_VIDEO_ENABLE_OPENH264=ON
+#                          compiles the self-contained OpenH264 software decode
+#                          hook (ps4_openh264_hook.cpp) over the in-tree MP4
+#                          demuxer (mp4_demuxer.cpp, always built). Requires
+#                          DG_OPENH264_INCLUDE_DIR (contains codec_api.h) and
+#                          DG_OPENH264_LIBRARY (static archive built by
+#                          scripts/ps4/ci/build-openh264.sh; semicolon-separated
+#                          list also accepted).
 set(_dg_video_ps4_orbis_default OFF)
 if(CMAKE_SYSTEM_NAME STREQUAL "Orbis" OR CMAKE_SYSTEM_NAME STREQUAL "PS4" OR DG_TARGET_PS4)
   if((PS4_TOOLCHAIN AND EXISTS "${PS4_TOOLCHAIN}/include/orbis/VideoOut.h") OR
@@ -36,13 +44,21 @@ set(DG_FFMPEG_LIBRARY_DIR "" CACHE PATH
     "FFmpeg library directory (contains libavformat/libavcodec/libswscale/libavutil)")
 set(DG_FFMPEG_EXTRA_LINK_LIBRARIES "" CACHE STRING
     "Extra linker libraries/flags required by static FFmpeg dependencies")
+option(DG_VIDEO_ENABLE_OPENH264
+       "Compile the self-contained OpenH264 software video decode hook" OFF)
+set(DG_OPENH264_INCLUDE_DIR "" CACHE PATH
+    "OpenH264 include directory (contains codec_api.h)")
+set(DG_OPENH264_LIBRARY "" CACHE STRING
+    "OpenH264 static library path(s) (semicolon-separated list allowed)")
 
 add_library(dg_video STATIC
   audio_clock.cpp
   host_sources.cpp
+  mp4_demuxer.cpp
   ps4_audio_clock.cpp
   ps4_decode_hook.cpp
   ps4_ffmpeg_hook.cpp
+  ps4_openh264_hook.cpp
   ps4_frame_pacer.cpp
   ps4_timing.cpp
   ps4_video_decoder_selection.cpp
@@ -126,4 +142,54 @@ if (DG_VIDEO_ENABLE_FFMPEG)
     target_link_libraries(dg_video PRIVATE ${_dg_ffmpeg_extra})
   endif()
   message(STATUS "dg_video: FFmpeg software decode hook enabled (${DG_FFMPEG_AVCODEC_INCLUDE_DIR})")
+endif()
+
+if (DG_VIDEO_ENABLE_OPENH264)
+  # Resolve the explicit OpenH264 include directory without relying on
+  # find_path alone: cross toolchains (cmake/toolchains/ps4.cmake) set
+  # CMAKE_FIND_ROOT_PATH_MODE_INCLUDE=ONLY, which hides host paths such as
+  # the fetched OpenH264 checkout outside the Orbis sysroot.
+  set(DG_OPENH264_API_INCLUDE_DIR "")
+  if (DG_OPENH264_INCLUDE_DIR)
+    if (EXISTS "${DG_OPENH264_INCLUDE_DIR}/codec_api.h")
+      set(DG_OPENH264_API_INCLUDE_DIR "${DG_OPENH264_INCLUDE_DIR}")
+    else()
+      foreach(_dg_oh264_suffix codec/api/wels wels api)
+        if (EXISTS "${DG_OPENH264_INCLUDE_DIR}/${_dg_oh264_suffix}/codec_api.h")
+          set(DG_OPENH264_API_INCLUDE_DIR
+              "${DG_OPENH264_INCLUDE_DIR}/${_dg_oh264_suffix}")
+          break()
+        endif()
+      endforeach()
+    endif()
+  endif()
+  if (NOT DG_OPENH264_API_INCLUDE_DIR)
+    find_path(DG_OPENH264_API_INCLUDE_DIR
+      NAMES codec_api.h
+      HINTS "${DG_OPENH264_INCLUDE_DIR}"
+      PATH_SUFFIXES codec/api/wels wels api
+      NO_CMAKE_FIND_ROOT_PATH)
+  endif()
+  if (NOT DG_OPENH264_API_INCLUDE_DIR)
+    message(FATAL_ERROR
+      "DG_VIDEO_ENABLE_OPENH264=ON requires -DDG_OPENH264_INCLUDE_DIR=<OpenH264 include dir containing codec_api.h>")
+  endif()
+  if (NOT DG_OPENH264_LIBRARY)
+    message(FATAL_ERROR
+      "DG_VIDEO_ENABLE_OPENH264=ON requires -DDG_OPENH264_LIBRARY=<libdg_openh264.a> (built by scripts/ps4/ci/build-openh264.sh)")
+  endif()
+  foreach(_dg_oh264_lib IN LISTS DG_OPENH264_LIBRARY)
+    if (NOT EXISTS "${_dg_oh264_lib}")
+      message(FATAL_ERROR
+        "DG_OPENH264_LIBRARY entry does not exist: ${_dg_oh264_lib}")
+    endif()
+  endforeach()
+  target_compile_definitions(dg_video PRIVATE DG_VIDEO_ENABLE_OPENH264=1)
+  target_include_directories(dg_video SYSTEM PRIVATE "${DG_OPENH264_API_INCLUDE_DIR}")
+  target_link_libraries(dg_video PRIVATE ${DG_OPENH264_LIBRARY})
+  if (UNIX)
+    find_package(Threads REQUIRED)
+    target_link_libraries(dg_video PRIVATE Threads::Threads)
+  endif()
+  message(STATUS "dg_video: OpenH264 software decode hook enabled (${DG_OPENH264_API_INCLUDE_DIR})")
 endif()

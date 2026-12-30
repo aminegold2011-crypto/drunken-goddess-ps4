@@ -27,7 +27,7 @@ tokens into this file before committing it anywhere. Keep raw evidence and scree
 | Console LAN IP (kept out of git) | `<redacted>` |
 | ps4debug payload/version (if used) | `<CONFIRM>` |
 | Runtime `<logDir>/telemetry.log` path | `<CONFIRM>` |
-| Save root verified | `/data/DGR-PS4` / `/data/drunken-goddess-reflux` / `$DG_SAVE_DIR` |
+| Save root verified | `/data/DrunkenGoddessReflux` (p27) / `/data/drunken-goddess-reflux` / `--save-root PATH` / `$DG_SAVE_DIR` |
 | Capture route | Share screenshot / video clip / Remote Play / HDMI |
 | Startup profile | skeleton (3 milestones) / full-startup (6 milestones) |
 | Artifact `IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg` SHA-256 | `<from SHA256SUMS.txt>` |

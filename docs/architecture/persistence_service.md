@@ -42,7 +42,8 @@ the service), and `legacy_root` (optional legacy d09 migration source).
    `<exeDir>/save` and `<exeDir>/cache`
 4. OS per-user defaults: Windows `%LOCALAPPDATA%/<app>/save|cache`, Linux
    `$XDG_DATA_HOME/<app>/save|cache` or `~/.local/share/<app>/save|cache`,
-   PS4 `/data/<app>/save|cache` (d02 layout; not verified on hardware here)
+   PS4 `/data/<app>` and `/temp0/<app>/cache` (p27: no extra `save` level;
+   persistence adds `save/...` and `config/...`; not verified on hardware here)
 
 `app_name` defaults to `"DrunkenGoddessReflux"`; `executable_dir_override`
 allows deterministic portable tests. `legacy_root` defaults to
@@ -527,10 +528,13 @@ python tools\save\run_host_tests.py
   compiled/run with the OpenOrbis toolchain in r28; `default_legacy_save_root`
   PS4 branch (`/data/drunken-goddess-reflux`) is compile-time-selected and
   not hardware-tested.
-- `dg_platform::resolveAppPaths` PS4 default (`/data/<app>/save|cache`) is
-  inherited from d02 and not hardware-verified; if `sceSaveData` mounts a
-  different path, pass `PersistencePathOptions::root_override` or a
-  `PersistencePaths` with the concrete root.
+- `dg_platform::resolveAppPaths` PS4 default (`/data/<app>` + `cache` under
+  `/temp0`, p27) is not hardware-verified; if `sceSaveData` mounts a different
+  path, pass `PersistencePathOptions::root_override`, the runtime
+  `--save-root PATH` option, or a `PersistencePaths` with the concrete root.
+  `save_io.cpp` uses `sceKernelOpen/Fstat/Pread/Write/Fsync/Close/Rename/Stat/
+  Unlink/Mkdir` on Orbis (p27); the POSIX lock branch still needs a hardware
+  run.
 - Lock files use exclusive-create + unlink without a kernel file lock; on PS4
   the atomic-create semantics of `open(O_CREAT|O_EXCL)` on the target mount
   must be verified. Stale-lock reclaim relies on mtime; clock skew across

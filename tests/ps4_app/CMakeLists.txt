@@ -7,3 +7,85 @@ set_target_properties(dg_ps4_app_tests PROPERTIES CXX_EXTENSIONS OFF)
 if(NOT DG_TARGET_PS4)
   add_test(NAME dg_ps4_app_tests COMMAND dg_ps4_app_tests)
 endif()
+
+# p27: replay-backed RuntimeInput host tests (binary/JSON replay loading,
+# per-frame raw input playback, logical consistency checks, corrupt rejection).
+add_executable(dg_replay_runtime_input_tests test_replay_runtime_input.cpp)
+target_link_libraries(dg_replay_runtime_input_tests PRIVATE dg_ps4_app dg_replay dg_input dg_warnings)
+target_compile_features(dg_replay_runtime_input_tests PRIVATE cxx_std_17)
+set_target_properties(dg_replay_runtime_input_tests PROPERTIES CXX_EXTENSIONS OFF)
+if(MSVC)
+  target_compile_options(dg_replay_runtime_input_tests PRIVATE /W4 /utf-8)
+else()
+  target_compile_options(dg_replay_runtime_input_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
+endif()
+if(NOT DG_TARGET_PS4)
+  add_test(NAME dg_replay_runtime_input_tests COMMAND dg_replay_runtime_input_tests)
+endif()
+
+# p27: PS4 save-root resolution on host.  Compiles the real platform and
+# persistence path modules with DG_PLATFORM_PS4=1 (host fallback, no SDK
+# headers) to assert /data/DrunkenGoddessReflux and the DGRS layout.
+add_executable(dg_ps4_paths_tests
+  test_ps4_paths.cpp
+  ../../src/platform/paths.cpp
+  ../../src/platform/paths_ps4.cpp
+  ../../src/persistence/src/paths.cpp
+  ../../src/save/src/paths.cpp
+  ../../src/save/src/save_io.cpp
+)
+target_include_directories(dg_ps4_paths_tests PRIVATE
+  "${CMAKE_CURRENT_SOURCE_DIR}/../../src"
+  "${CMAKE_CURRENT_SOURCE_DIR}/../../src/save/include"
+  "${CMAKE_CURRENT_SOURCE_DIR}/../../src/persistence/include"
+)
+target_compile_definitions(dg_ps4_paths_tests PRIVATE
+  DG_PLATFORM_WINDOWS=0 DG_PLATFORM_LINUX=0 DG_PLATFORM_PS4=1
+  DG_PLATFORM_PS4_SDK=0
+)
+if(WIN32)
+  target_compile_definitions(dg_ps4_paths_tests PRIVATE _CRT_SECURE_NO_WARNINGS)
+endif()
+target_compile_features(dg_ps4_paths_tests PRIVATE cxx_std_17)
+if(MSVC)
+  target_compile_options(dg_ps4_paths_tests PRIVATE /W4 /utf-8)
+else()
+  target_compile_options(dg_ps4_paths_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
+endif()
+if(NOT DG_TARGET_PS4)
+  add_test(NAME dg_ps4_paths_tests COMMAND dg_ps4_paths_tests)
+endif()
+
+# p27: PS4 window backend host compile-check/state-machine test
+# (DG_PLATFORM_PS4=1, DG_PLATFORM_PS4_SDK=0 without OpenOrbis headers).
+add_executable(dg_ps4_window_fallback_tests
+  test_ps4_window_fallback.cpp
+  ../../src/platform/window.cpp
+  ../../src/platform/window_ps4.cpp
+)
+target_include_directories(dg_ps4_window_fallback_tests PRIVATE
+  "${CMAKE_CURRENT_SOURCE_DIR}/../../src"
+)
+target_compile_definitions(dg_ps4_window_fallback_tests PRIVATE
+  DG_PLATFORM_WINDOWS=0 DG_PLATFORM_LINUX=0 DG_PLATFORM_PS4=1
+  DG_PLATFORM_PS4_SDK=0
+)
+target_compile_features(dg_ps4_window_fallback_tests PRIVATE cxx_std_17)
+if(MSVC)
+  target_compile_options(dg_ps4_window_fallback_tests PRIVATE /W4 /utf-8)
+else()
+  target_compile_options(dg_ps4_window_fallback_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
+endif()
+if(NOT DG_TARGET_PS4)
+  add_test(NAME dg_ps4_window_fallback_tests COMMAND dg_ps4_window_fallback_tests)
+endif()
+
+# p28 real-flow state telemetry observer host tests (deterministic fake clock;
+# no PS4 SDK headers are included).
+add_executable(dg_ps4_state_telemetry_tests test_runtime_state_telemetry.cpp)
+target_link_libraries(dg_ps4_state_telemetry_tests PRIVATE dg_ps4_app dg_core dg_warnings)
+target_compile_features(dg_ps4_state_telemetry_tests PRIVATE cxx_std_17)
+set_target_properties(dg_ps4_state_telemetry_tests PROPERTIES CXX_EXTENSIONS OFF)
+if(NOT DG_TARGET_PS4)
+  add_test(NAME dg_ps4_state_telemetry_tests COMMAND dg_ps4_state_telemetry_tests)
+endif()

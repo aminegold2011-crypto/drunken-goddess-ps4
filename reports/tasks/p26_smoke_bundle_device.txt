@@ -1,0 +1,7 @@
+audio_smoke: mode=device assets=bundle_uniform720 degrade_on_pack_failure=1
+audio_smoke: queued 10 device requests=6
+audio_smoke: started platform=windows-host device=fake_ps4_audio_out blocking=1 blockFrames=1024 targetBlocks=32
+audio_smoke: sequence cues=6 sc=3 cs=3 unknown=0 candidates=31 planned=10 requested=10 rejected=0 results_ok=10 results_failed=0 bgm=2 se=4 me=2 voice=2
+audio_smoke: device block_metrics captured_blocks=32 captured_frames=32768 nonzero_frames=32768 peak=21213 rendered_frames=32768 submitted_frames=32768 callbacks=32 device_errors=0
+audio: open=true running=true sampleRate=48000 channels=2 deviceErrors=0 blockFrames=1024 deviceHandle=1 lastDeviceError=0 outputGain=1.0000 callbacks=32 pausedBlocks=0 framesRendered=32768 framesSubmitted=32768 underrunEvents=0 overrunEvents=0 commandsEnqueued=0 commandsApplied=0 commandsDropped=0 seeks=0 pauses=0 resumes=0 playRequests=10 playOk=10 playFailures=0 activeBgm=1 activeSe=5 activeVoice=2 masterVolume=1.0000 muted=false clockMaster=audio-samples clockSeconds=0.682667 clockAudioSeconds=0.682667 clockLocked=true cues=100 scCues=5 csCues=95 assets=890
+cleanup: RESULT PASS audio_closed=1 audio_stopped=1 detail=device_mode

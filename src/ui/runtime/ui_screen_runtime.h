@@ -11,6 +11,7 @@
 #include <vector>
 
 #include "ui/font_stack.h"
+#include "ui/flow/ui_navigation.h"
 #include "ui/render_sink.h"
 #include "ui/runtime/ui_catalog.h"
 #include "ui/runtime/ui_layout_engine.h"
@@ -18,8 +19,6 @@
 #include "ui/text_renderer.h"
 
 namespace dg::ui {
-
-enum class NavDirection { Up, Down, Left, Right };
 
 enum class PointerButton { Primary, Secondary };
 
@@ -61,6 +60,12 @@ public:
     FontStack& fonts() { return fonts_; }
     const FontStack& fonts() const { return fonts_; }
     TextRenderer& text_renderer() { return text_renderer_; }
+    // Optional real-font text measurement callback (design-space pixels) used
+    // by the wave-5 real-asset renderer so layout uses the prebaked font atlas
+    // metrics. When unset, the legacy TextRenderer/FontStack measure is used.
+    // Call before load_* (or call refresh() afterwards) for it to affect layout.
+    void set_text_measure(TextMeasureFn fn) { text_measure_ = std::move(fn); }
+    bool has_text_measure() const { return static_cast<bool>(text_measure_); }
     // Releases TextRenderer atlas textures created on `sink`; call before the
     // sink or runtime is destroyed.
     void release_textures(RenderSink& sink);
@@ -81,7 +86,32 @@ public:
     bool set_percent(const std::string& path, float percent);
     bool clear_percent(const std::string& path);
     bool set_switcher_index(const std::string& path, int index);
+    // Animation overrides (wave-5 flow runtime): multiplicative opacity scale
+    // on top of the model's RenderOpacity and a full RenderTransform override.
+    // Both are saved/restored like the other runtime overrides.
+    bool set_opacity_scale(const std::string& path, float scale);
+    bool clear_opacity_scale(const std::string& path);
+    // Absolute RenderOpacity override (UMG RenderOpacity animation tracks
+    // assign the property absolutely, so widgets authored with RenderOpacity=0
+    // can fade in), unlike the multiplicative set_opacity_scale above.
+    bool set_render_opacity(const std::string& path, float opacity);
+    bool clear_render_opacity(const std::string& path);
+    // Runtime BlurStrength override for BackgroundBlur widgets (UMG
+    // FloatTrack "BlurStrength" sections); restores authored value on clear.
+    bool set_blur_strength(const std::string& path, float strength);
+    bool clear_blur_strength(const std::string& path);
+    bool set_render_transform(const std::string& path, const RenderTransformData& transform);
+    bool clear_render_transform(const std::string& path);
     void refresh();
+    // Batching: coalesce recompute() while applying a set of animation
+    // overrides; end_update() recomputes once when nesting returns to zero.
+    void begin_update() { ++update_depth_; }
+    void end_update()
+    {
+        if (update_depth_ > 0 && --update_depth_ == 0) {
+            recompute();
+        }
+    }
 
     // ---- Dynamic child subtrees ------------------------------------------
     // Instantiates an extracted widget and appends the whole subtree as a
@@ -120,6 +150,19 @@ public:
     bool move_focus(NavDirection dir);
     bool activate();
 
+    // ---- Recovered widget navigation rules (p44 ui_nav_rules.json) --------
+    // Optional extracted UWidgetNavigation rules + runtime
+    // SetNavigationRuleExplicit overrides that drive move_focus(). Loading a
+    // new screen resets the attached rules; attach after load_*().
+    bool load_navigation_rules(const std::string& path, std::string* error = nullptr);
+    void set_navigation_rules(NavigationRules rules);
+    void clear_navigation_rules();
+    bool has_navigation_rules() const { return has_navigation_rules_; }
+    const NavigationRules& navigation_rules() const { return navigation_rules_; }
+    // Trace of the most recent move_focus() call (rule owner/source/target,
+    // outcome) for diagnostics and tests.
+    const NavigationTrace& last_navigation() const { return last_navigation_; }
+
     int hit_test(float screen_x, float screen_y) const;
     void pointer_move(float screen_x, float screen_y);
     bool pointer_down(float screen_x, float screen_y,
@@ -134,6 +177,12 @@ public:
 private:
     void reset_transient_state();
     void recompute();
+    void request_recompute()
+    {
+        if (update_depth_ == 0) {
+            recompute();
+        }
+    }
     void recompute_view();
     int active_switcher_child(const WidgetNode& node) const;
     int resolve_pointer_target(int hit) const;
@@ -144,6 +193,7 @@ private:
     ScreenModel model_;
     FontStack fonts_;
     TextRenderer text_renderer_;
+    TextMeasureFn text_measure_;
     float viewport_w_ = 1920.0f;
     float viewport_h_ = 1080.0f;
     ScaleMode scale_mode_ = ScaleMode::Fit;
@@ -154,6 +204,10 @@ private:
     std::unordered_map<int, std::string> original_text_;
     std::unordered_map<int, Visibility> original_visibility_;
     std::unordered_map<int, float> original_percent_;
+    std::unordered_map<int, float> opacity_scale_;
+    std::unordered_map<int, float> render_opacity_;
+    std::unordered_map<int, float> original_blur_strength_;
+    std::unordered_map<int, RenderTransformData> original_transform_;
     std::unordered_map<int, std::vector<std::pair<int, int>>> appended_ranges_;
     std::vector<int> paint_order_;
     int focused_ = -1;
@@ -162,6 +216,10 @@ private:
     PointerButton pressed_button_ = PointerButton::Primary;
     std::vector<ClickEvent> clicks_;
     std::vector<std::string> actions_;
+    int update_depth_ = 0;
+    NavigationRules navigation_rules_;
+    bool has_navigation_rules_ = false;
+    NavigationTrace last_navigation_;
 };
 
 }  // namespace dg::ui
