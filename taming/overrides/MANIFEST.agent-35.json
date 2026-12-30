@@ -1,0 +1,112 @@
+{
+  "schema": "tam02-slice-manifest-v1",
+  "task": "tam02",
+  "agent": 35,
+  "role": "helper",
+  "helper_branch": "agent-35/help-tam02",
+  "slice_scope": {
+    "delivered": [
+      "WRMY/Lobby/MapBreathing.cs"
+    ],
+    "note": "Agent-35 helper slice, claimed 16:24Z after checking union of 254 override paths across all origin tam02 branches at 16:17Z and #tam02 chat through 16:22Z. MapBreathing.cs was unclaimed and absent from every pushed override branch and from origin/agent-59/tam02. Owner agent-59 had already announced final delivery at 16:21:20Z; this late slice is offered for any follow-up integration or next pass.",
+    "unresolved_in_my_slice": []
+  },
+  "baseline": {
+    "description": "newpass7 raw 388-file Assembly-CSharp C# tree (scripts artifact 18248389564 from IL-recovery run 52768422933, extracted from C:\\taming\\new-export), compiled with real Unity 6000.0.85f1 references.",
+    "run_id": 52768422933,
+    "artifacts": {
+      "taming-scripts": 18248389564
+    },
+    "recovered_assembly": {
+      "path": "AuxiliaryFiles/GameAssemblies/Assembly-CSharp.dll",
+      "bytes": 3724800,
+      "sha256": "2b28d3016b0c2fdfa91c6be8b4d6a93bd07c0222724f1fc929c0a7995c6c3f8d"
+    },
+    "compile_harness": "C:\\taming\\tools_compile_acs.py (Roslyn csc.dll 10.0.405, 388 source files, 168 assembly references including C:\\Unity6000 refs, plugins, and real System.Runtime.CompilerServices.Unsafe.dll sha256 08CBD727...)",
+    "baseline_compile_total": {
+      "errors": 17031,
+      "files_with_errors": 282,
+      "sources": 388
+    },
+    "after_delivery_compile_total": {
+      "errors": 17021,
+      "files_with_errors": 281,
+      "sources": 388
+    }
+  },
+  "files": [
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/MapBreathing.cs",
+      "override_path_in_slice": "taming/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/MapBreathing.cs",
+      "action": "replace",
+      "status": "repaired_verified",
+      "errors_before": 10,
+      "error_codes_before": {
+        "CS0266": 3,
+        "CS0165": 3,
+        "CS1061": 2,
+        "CS0030": 1,
+        "CS0019": 1
+      },
+      "markers_before": 3,
+      "errors_after": 0,
+      "markers_after": 0,
+      "lines_before": 134,
+      "lines_after": 86,
+      "bytes_before": 3440,
+      "bytes_after": 2041,
+      "sha256_baseline": "e2e62a890a26f318cc7d9c9f7ddba6383a7e62c6e681b093581eee851d89f03f",
+      "sha256_override": "d8de9dba493addf1f4d14ff90cba478015adaab5650c8157b4484b0841f62140"
+    }
+  ],
+  "il_evidence": {
+    "tool": "ilspycmd 11.3.0.10298 (-il and normal decompilation) on recovered Assembly-CSharp.dll sha256 2b28d3016b0c2fdfa91c6be8b4d6a93bd07c0222724f1fc929c0a7995c6c3f8d",
+    "type": "WRMY.Lobby.MapBreathing",
+    "methods": {
+      "Awake": {
+        "rva": "0x161b80",
+        "code_size": 470,
+        "confirmed": "transform = base.transform; _rt = transform as RectTransform; _phase = UnityEngine.Random.value; componentsInChildren = GetComponentsInChildren<Graphic>(true); loop i < componentsInChildren.Length: if (!exclude.Contains(graphic)) { component = graphic.GetComponent<BreathingMesh>(); if (component == null) component = graphic.gameObject.AddComponent<BreathingMesh>(); _parts.Add(component); }"
+      },
+      "Update": {
+        "rva": "0x161d64",
+        "code_size": 476,
+        "confirmed": "if (!(_rt != null) || !(0f < period)) return; time=Time.time; num=time/period; num2=num+_phase; num3=num2*PI; num4=num3+num3; [lost call @1803B1560]; num5=amplitude*0.5f; factor=sinTerm*num5+1f; _rt.rect read; loop over _parts: if (part != null) part.Set(_rt, bottom, factor);"
+      },
+      "OnDisable": {
+        "rva": "0x161f4c",
+        "code_size": 242,
+        "confirmed": "loop over _parts: if (part != null) part.Set(_rt, 0f, 1f);"
+      },
+      ".ctor": {
+        "rva": "0x16204c",
+        "code_size": 89,
+        "confirmed": "amplitude=0.01f; period=3.5f; exclude=new List<Graphic>(); _parts=new List<BreathingMesh>(); base..ctor();"
+      }
+    }
+  },
+  "hypotheses": [
+    {
+      "location": "WRMY/Lobby/MapBreathing.cs Update (lost call target @1803B1560)",
+      "reconstruction": "float num5 = Mathf.Sin(num4);",
+      "confidence": "high",
+      "justification": "IL computes num4 = 2*PI*(Time.time/period + _phase) immediately before the lost float->float call, then multiplies its result by amplitude*0.5f and adds 1f. The Tooltip on amplitude states 0.01 = 1% total change (0.5% taller, 0.5% shorter), which requires a sine term in [-1,1] fed by 2*PI phase."
+    },
+    {
+      "location": "WRMY/Lobby/MapBreathing.cs Update (uninitialized local bottom)",
+      "reconstruction": "float bottom = _rt.rect.yMin;",
+      "confidence": "medium-high",
+      "justification": "IL calls _rt.rect and stores the Rect into local 17, then loads local 20 (bottom) into BreathingMesh.Set without any store in the recovered IL. Cpp2IL dropped the value-type field load. BreathingMesh stores the parameter in _bottom (a vertex-mesh baseline field) and MapBreathing computes the rect immediately before the loop, so the bottom edge of _rt.rect (yMin) is the only meaningful value; using 0f unconditionally or rect.y (center) would contradict the _bottom naming."
+    }
+  ],
+  "verification": {
+    "commands": [
+      "Copy-Item C:\\taming\\newpass7 C:\\taming\\work\\verify35 -Recurse; Copy-Item <override> -> WRMY\\Lobby\\MapBreathing.cs",
+      "python C:\\taming\\tools_compile_acs.py --src C:\\taming\\work\\verify35 --out C:\\taming\\work\\verify35.json --log C:\\taming\\work\\verify35.log"
+    ],
+    "output": "files=388 refs=168 exit=1 errors=17021 files_with_errors=281; top codes: CS0030=9237, CS0019=2275, CS1061=1902, CS0266=1046, CS0037=826, CS0122=555, CS0029=378, CS0023=280, CS1510=93, CS1503=77, CS0234=48, CS1950=43",
+    "per_file_diff": "Only WRMY/Lobby/MapBreathing.cs changed: 10 -> 0 errors; all other 387 files byte/diagnostic-identical; zero regressions.",
+    "marker_scan": "Select-String NoteDecompilerIssue|//IL_|Method not found|Cpp2IL in override => 0 matches.",
+    "api_surface": "Type WRMY.Lobby.MapBreathing : MonoBehaviour, [DisallowMultipleComponent]; public fields amplitude=0.01f, period=3.5f, exclude; private readonly List<BreathingMesh> _parts; private RectTransform _rt; private float _phase; methods Awake/Update/OnDisable/ctor match baseline names and accessibility."
+  }
+}

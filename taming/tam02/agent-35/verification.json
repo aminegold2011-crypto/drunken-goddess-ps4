@@ -1,0 +1,33 @@
+{
+  "task": "tam02",
+  "agent": 35,
+  "helper_branch": "agent-35/help-tam02",
+  "harness": "C:\\taming\\tools_compile_acs.py",
+  "sources": 388,
+  "references": 168,
+  "baseline": {
+    "tree": "newpass7 (raw 388-file IL-recovery scripts artifact 18248389564)",
+    "errors": 17031,
+    "files_with_errors": 282,
+    "target_file": {
+      "path": "WRMY/Lobby/MapBreathing.cs",
+      "errors": 10,
+      "codes": {"CS0266": 3, "CS0165": 3, "CS1061": 2, "CS0030": 1, "CS0019": 1},
+      "markers": 3
+    }
+  },
+  "after_slice": {
+    "tree": "newpass7 + taming/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/MapBreathing.cs",
+    "errors": 17021,
+    "files_with_errors": 281,
+    "target_file": {
+      "path": "WRMY/Lobby/MapBreathing.cs",
+      "errors": 0,
+      "markers": 0
+    },
+    "files_changed": [
+      {"path": "WRMY/Lobby/MapBreathing.cs", "errors_before": 10, "errors_after": 0}
+    ],
+    "regressions": []
+  }
+}
