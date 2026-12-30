@@ -1,0 +1,126 @@
+{
+  "full_playthrough_trace": {
+    "available_at_base": false,
+    "base_sha": "486a7c44314e754d20c3406ea93e0ad42ccf90a0",
+    "owner_branch": "agent-44/p20",
+    "status": "Not present at base 486a7c4 (no src/playthrough, no full 10-screen trace); owner a44 produces the runner/trace. This tool is ready to validate/record it once pushed."
+  },
+  "profile": {
+    "canonical": "compact sorted-key ASCII JSONL, LF only",
+    "required_cue_types": [
+      "input",
+      "event",
+      "audio",
+      "video",
+      "ui",
+      "save"
+    ],
+    "required_screens": [
+      "boot",
+      "title",
+      "menu",
+      "bar_round",
+      "search",
+      "result",
+      "pause",
+      "settings",
+      "save",
+      "load"
+    ],
+    "save_load_evidence": "save action=save result=ok sha256+size matched by action=load result=ok",
+    "screen_evidence": "state records (header.screens must also declare them)",
+    "source": "port",
+    "summary_result": "ok"
+  },
+  "provenance": "Derived from local host runs of the new p20 trace tool and existing p75 boot harness on agent-7; deterministic fields only, no absolute paths.",
+  "real_boot_harness_probe": {
+    "assessment": "Expected partial trace: the p75 boot harness covers boot/video/title/gameplay-boundary/pause/settings only, finishes with summary.result=quit, and has no audio cue record. It is valid dg-parity-trace-v1 and byte-identical across fresh runs, but fails the full 10-screen p20 profile.",
+    "byte_identical_across_runs": true,
+    "command": "dg_boot_harness_cli.exe --repo-root . --scenario replay_boot_flow --output-dir <tmp> --fresh --persistence-boot-save",
+    "covered_required_screens": [
+      "boot",
+      "title",
+      "pause",
+      "settings"
+    ],
+    "cues": {
+      "audio": 0,
+      "event": 45,
+      "input": 43,
+      "save": 2,
+      "ui": 12,
+      "video": 2
+    },
+    "emitter": "build/host/bin/dg_boot_harness_cli.exe (existing 486a7c4 build)",
+    "fresh_runs": 2,
+    "header_screens": [
+      "boot",
+      "gameplay",
+      "pause",
+      "settings",
+      "title",
+      "video"
+    ],
+    "missing_required_screens": [
+      "menu",
+      "bar_round",
+      "search",
+      "result",
+      "save",
+      "load"
+    ],
+    "p14_schema_valid": true,
+    "p14_validate_exit": 0,
+    "p20_determinism_all_valid": false,
+    "p20_determinism_exit": 1,
+    "p20_determinism_identical_bytes": true,
+    "p20_determinism_pass": false,
+    "p20_validate_exit": 1,
+    "p20_validate_pass": false,
+    "p20_validation_errors": [
+      "summary_ok: summary.result is 'quit', expected 'ok'",
+      "header_screens_coverage: missing header.screens: menu,bar_round,search,result,save,load",
+      "state_screen_coverage: missing visited screens: menu,bar_round,search,result,save,load",
+      "cue_coverage: missing record types: audio"
+    ],
+    "save_load_matches": [
+      {
+        "sha256": "306e05d33ec4c611347b70b79dd856ce4161ab3a26c9d6a153fe8c5202649254",
+        "size": 172,
+        "slot": "system"
+      }
+    ],
+    "state_screens": [
+      "boot",
+      "title",
+      "gameplay",
+      "settings",
+      "pause",
+      "video"
+    ],
+    "trace_bytes": 17553,
+    "trace_records": 117,
+    "trace_sha256": "ddd5c5739afbade4932033dc100ec72e8dd20df7ea3cbbaf4d06b7ff3b791143"
+  },
+  "schema": "dg-p20-agent7-trace-tool-evidence-v1",
+  "synthetic_unit_vector": {
+    "bytes": 1969,
+    "note": "Hand-authored fixture inside tests; not game logic or original capture.",
+    "p20_checks_all_pass": true,
+    "records": 19,
+    "sha256": "f1a56faebf0f3177f0887a034a137367d0c31d5b09af73f46e2748808d8c4a48"
+  },
+  "tests": {
+    "bytes": 42634,
+    "path": "tests/parity/test_p20_trace_tool.py",
+    "result": "OK",
+    "sha256": "0bb2a5bbd293815b79f05c3a8d5e75d141d850099719931ed592cb8a4b996d97",
+    "tests_run": 57
+  },
+  "tool": {
+    "bytes": 32056,
+    "path": "tools/parity/p20_trace_tool.py",
+    "sha256": "2c32454a60b342bf9d1e600679cdfb24dfb84931ec4ac7e26243b6913809d708",
+    "tool_version": "p20-trace-tool-v1"
+  }
+}
