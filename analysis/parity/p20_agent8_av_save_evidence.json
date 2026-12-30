@@ -131,6 +131,7 @@
       "root_order_match": 126,
       "root_order_mismatch": [],
       "scripts_with_direct_cues": 50,
+      "sound_cue_entries": 1,
       "unknown_assets": []
     },
     "derived_entries_total": 109,
@@ -380,24 +381,29 @@
       "scripts": 50
     },
     "derived_entries": 109,
-    "divergences": [
-      {
-        "cue": "bgm/SC_bgm210_Once",
-        "diff": {
-          "cue": {
-            "derived": "bgm/SC_bgm210_Once",
-            "table": "SC_bgm210_Once"
-          }
-        },
-        "order": 60,
-        "script": "CS_EVENT_END10_00"
-      }
-    ],
-    "matched_entries": 108,
-    "path": "analysis/parity/p20_av_cue_table.json",
+    "divergences": [],
+    "matched_entries": 109,
+    "path": "<OWNER_TREE>/analysis/parity/p20_av_cue_table.json",
     "present": true,
     "schema": "dgps4.p20-av-cue-table/1",
     "sha256": "5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052",
+    "sound_cue_resolutions": [
+      {
+        "asset": "/Game/Bacchus/Audio/BGM/SC_bgm210_Once",
+        "category": "bgm",
+        "command": "PlayBGM",
+        "cue": "SC_bgm210_Once",
+        "cue_mode": "once",
+        "export_index": 30,
+        "loop": false,
+        "order": 60,
+        "script": "CS_EVENT_END10_00",
+        "variants": [
+          "bgm/bgm210"
+        ]
+      }
+    ],
+    "table_counts_match": true,
     "table_entries": 109
   },
   "checks": [
@@ -451,7 +457,7 @@
     },
     {
       "category": "determinism",
-      "detail": "trace sha256=ad0fbdb60108df44f8007cd4fbf0897b456c4de32bd10bf009a93b110bdfb1c4 second sha256=ad0fbdb60108df44f8007cd4fbf0897b456c4de32bd10bf009a93b110bdfb1c4 bytes=99117/99117 byte_identical=True",
+      "detail": "trace sha256=8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8 second sha256=8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8 bytes=99102/99102 byte_identical=True",
       "id": "determinism.byte_identical",
       "status": "pass"
     },
@@ -529,10 +535,9 @@
     },
     {
       "category": "audio",
-      "detail": "full table cross-check: 108/109 entries identical to independent derivation",
-      "fail_detail": "1 non-dispatched divergence(s): [{\"script\": \"CS_EVENT_END10_00\", \"order\": 60, \"cue\": \"bgm/SC_bgm210_Once\", \"diff\": {\"cue\": {\"derived\": \"bgm/SC_bgm210_Once\", \"table\": \"SC_bgm210_Once\"}}}]",
+      "detail": "full table cross-check: 109/109 entries identical to the independent derivation (wave assets via manifest assets, 1 SoundCue entry via manifest cues)",
       "id": "av.table_full_crosscheck",
-      "status": "warn"
+      "status": "pass"
     },
     {
       "category": "save",
@@ -764,7 +769,7 @@
     },
     {
       "category": "summary",
-      "detail": "counters.session_trace_hash='18ab32864d7c9869' == repository scenario test expectation '18ab32864d7c9869'",
+      "detail": "counters.session_trace_hash='f142f4eacaa64e57' == repository scenario test expectation 'f142f4eacaa64e57'",
       "id": "summary.session_trace_hash",
       "status": "pass"
     },
@@ -776,15 +781,9 @@
     },
     {
       "category": "summary",
-      "detail": "pre-p86 baseline session hash 18ab32864d7c9869; result_status_rows=6 (pre-p86 expects 6; p86 scoring merge not present in this trace)",
+      "detail": "post-p86 session hash f142f4eacaa64e57: result_status_rows=4, victory_coin='base=0 coins=0 resolved=true unresolved=', add_coin='amount=0 coin=0->0', coin_score=[{'delta': 0, 'reason': 'bust_bartender_victory_coin', 'target': 'coins', 'tick': 2590, 'type': 'score', 'value': 0}]",
       "id": "summary.scoring_profile",
       "status": "pass"
-    },
-    {
-      "category": "summary",
-      "detail": "trace uses the pre-p86 r15 session hash 18ab32864d7c9869; agent-47 audit reports p86 expects session hash 9b591e95711a7b4e, result_status_rows=4 and victory_coin base=0/coins=0 (no synthetic U08 victory coin). Owner should merge p86 and regenerate if not already merged.",
-      "id": "summary.p86_merge_status",
-      "status": "warn"
     },
     {
       "category": "summary",
@@ -794,7 +793,7 @@
     },
     {
       "category": "summary",
-      "detail": "counters.result_bound=47 is an owner-reported scoring_ui binding count not recomputable from trace records alone (covered by UI/scoring helper audits)",
+      "detail": "counters.result_bound=37 is an owner-reported scoring_ui binding count not recomputable from trace records alone (covered by UI/scoring helper audits)",
       "id": "summary.counter_result_bound",
       "status": "info"
     },
@@ -845,8 +844,8 @@
     "final_tick": 2674,
     "menu_bound": 27,
     "records": 732,
-    "result_bound": 47,
-    "result_status_rows": 6,
+    "result_bound": 37,
+    "result_status_rows": 4,
     "save_profile_bytes": 5752,
     "save_profile_sha256": "7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7",
     "save_settings_bytes": 464,
@@ -863,20 +862,20 @@
     "session_score_records": 1,
     "session_states": 15,
     "session_ticks": 32,
-    "session_trace_hash": "18ab32864d7c9869"
+    "session_trace_hash": "f142f4eacaa64e57"
   },
   "counts": {
     "failed": 0,
     "info": 2,
-    "passed": 63,
-    "warnings": 3
+    "passed": 64,
+    "warnings": 1
   },
   "determinism": {
     "byte_identical": true,
     "checked": true,
-    "second_bytes": 99117,
-    "second_sha256": "ad0fbdb60108df44f8007cd4fbf0897b456c4de32bd10bf009a93b110bdfb1c4",
-    "second_trace": "<run2>/trace.jsonl"
+    "second_bytes": 99102,
+    "second_sha256": "8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8",
+    "second_trace": "<RUN_TMP>/run2/trace.jsonl"
   },
   "failures": [],
   "honest_gaps": [
@@ -910,21 +909,21 @@
     "files": {
       "GameData": {
         "magic": "GVAS",
-        "path": "<run1>/save_state/GameData.sav",
+        "path": "<RUN_TMP>/run1/save_state/GameData.sav",
         "sha256": "7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7",
         "size": 5752
       },
       "SystemData": {
         "magic": "GVAS",
-        "path": "<run1>/save_state/SystemData.sav",
+        "path": "<RUN_TMP>/run1/save_state/SystemData.sav",
         "sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071",
         "size": 1869
       },
       "checked": true,
-      "dir": "<run1>/save_state",
+      "dir": "<RUN_TMP>/run1/save_state",
       "settings": {
         "magic": "[/Sc",
-        "path": "<run1>/save_state/GameUserSettings.ini",
+        "path": "<RUN_TMP>/run1/save_state/GameUserSettings.ini",
         "sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83",
         "size": 464
       }
@@ -1040,30 +1039,17 @@
       "search_log_hash",
       "session_trace_hash"
     ],
-    "path": "<run1>/summary.json",
-    "sha256": "f7b7a8d7fdbe4528d4df983c2684ba0fbf3773cfe333c148628bd7797b681b1d"
+    "path": "<RUN_TMP>/run1/summary.json",
+    "sha256": "9c17d0a0e3461d9a24d0c164870e1dfa72c3e5a6f1565acc96d2a16b59fc203d"
   },
   "tool": "tools/parity/p20_agent8_validate.py",
   "trace": {
-    "bytes": 99117,
-    "path": "analysis/parity/p20_full_playthrough.trace.jsonl",
+    "bytes": 99102,
+    "path": "<OWNER_TREE>/analysis/parity/p20_full_playthrough.trace.jsonl",
     "records": 732,
-    "sha256": "ad0fbdb60108df44f8007cd4fbf0897b456c4de32bd10bf009a93b110bdfb1c4"
+    "sha256": "8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8"
   },
   "warnings": [
-    {
-      "category": "audio",
-      "detail": "full table cross-check: 108/109 entries identical to independent derivation",
-      "fail_detail": "1 non-dispatched divergence(s): [{\"script\": \"CS_EVENT_END10_00\", \"order\": 60, \"cue\": \"bgm/SC_bgm210_Once\", \"diff\": {\"cue\": {\"derived\": \"bgm/SC_bgm210_Once\", \"table\": \"SC_bgm210_Once\"}}}]",
-      "id": "av.table_full_crosscheck",
-      "status": "warn"
-    },
-    {
-      "category": "summary",
-      "detail": "trace uses the pre-p86 r15 session hash 18ab32864d7c9869; agent-47 audit reports p86 expects session hash 9b591e95711a7b4e, result_status_rows=4 and victory_coin base=0/coins=0 (no synthetic U08 victory coin). Owner should merge p86 and regenerate if not already merged.",
-      "id": "summary.p86_merge_status",
-      "status": "warn"
-    },
     {
       "category": "summary",
       "detail": "standalone summary.json omits string counters ['av_cue_table_sha256', 'save_profile_sha256', 'save_settings_sha256', 'save_system_sha256', 'search_log_hash', 'session_trace_hash'] that are present in the trace summary record",

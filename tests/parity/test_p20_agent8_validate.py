@@ -153,6 +153,10 @@ def build_fixture(tmp: Path, *, save_magic: bytes = b"GVAS") -> dict:
             body.append({"type": "audio", "tick": tick, **payload})
         seq += 1
         event(tick, "script_completed", script, {"seq": seq, "state": "MapEntry"})
+    event(2590, "victory_coin", "base=0 coins=0 resolved=true unresolved=",
+          {"seq": seq + 1, "state": "BustBartender"})
+    event(2590, "add_coin", "amount=0 coin=0->0",
+          {"seq": seq + 2, "state": "BustBartender"})
     body.append({
         "type": "score", "tick": 2590, "target": "coins",
         "reason": "bust_bartender_victory_coin", "delta": 0, "value": 0,
@@ -208,6 +212,7 @@ def build_fixture(tmp: Path, *, save_magic: bytes = b"GVAS") -> dict:
             "save_data_version": 3,
             "coins": 50,
             "unlocked_drinks": 2,
+            "acquired_souls": 1,
             "player_level": 1,
             "game_level": 1,
             "sound_volume_master": 100,
@@ -256,7 +261,7 @@ def build_fixture(tmp: Path, *, save_magic: bytes = b"GVAS") -> dict:
         "result_status_rows": status_rows,
         "av_cue_table_sha256": table_sha,
         "menu_bound": 27,
-        "result_bound": 47,
+        "result_bound": 37,
     }
     summary = {
         "type": "summary",
@@ -370,13 +375,60 @@ class TestIndependentDerivation(unittest.TestCase):
         total = sum(len(scripts[s]) for s in expected)
         self.assertEqual(total, 14)
 
-    def test_non_manifest_bgm_soundcue_is_marked_missing(self):
+    def test_bgm_soundcue_resolves_via_cue_manifest(self):
+        # CS_EVENT_END10_00 #30 PlayBGM points at the SoundCue asset
+        # /Game/Bacchus/Audio/BGM/SC_bgm210_Once. It is not a wave asset
+        # (manifest ``assets``); the recovered cue manifest ``cues`` entry
+        # owns its identity/category/mode: SC_bgm210_Once, cat=bgm,
+        # mode=once -> non-looping (src/audio cue_controller resolveLoop).
         derived = v.derive_direct_av(REPO_ROOT)
         entries = derived["scripts"]["CS_EVENT_END10_00"]
-        sc = [e for e in entries if e["cue"] == "bgm/SC_bgm210_Once"]
+        sc = [e for e in entries if e["cue"] == "SC_bgm210_Once"]
         self.assertEqual(len(sc), 1)
-        self.assertTrue(sc[0].get("manifest_missing"))
-        self.assertIsNone(sc[0].get("loop"))
+        self.assertEqual(sc[0]["cue_kind"], "sound_cue")
+        self.assertEqual(sc[0]["cue_mode"], "once")
+        self.assertEqual(sc[0]["category"], "bgm")
+        self.assertEqual(sc[0]["channel"], "bgm")
+        self.assertIs(sc[0]["loop"], False)
+        self.assertFalse(sc[0].get("manifest_missing", False))
+        self.assertFalse(any(e["cue"] == "bgm/SC_bgm210_Once" for e in entries))
+        self.assertEqual(derived["counts"]["sound_cue_entries"], 1)
+        res = derived["sound_cue_resolutions"]
+        self.assertEqual(len(res), 1)
+        self.assertEqual(res[0]["script"], "CS_EVENT_END10_00")
+        self.assertEqual(res[0]["export_index"], 30)
+        self.assertEqual(res[0]["order"], 60)
+        self.assertEqual(res[0]["variants"], ["bgm/bgm210"])
+
+    def test_committed_runtime_table_matches_independent_derivation(self):
+        derived = v.derive_direct_av(REPO_ROOT)
+        derived_scripts = derived["scripts"]
+        table_path = REPO_ROOT / "analysis" / "parity" / "p20_av_cue_table.json"
+        table = json.loads(table_path.read_text(encoding="utf-8"))
+        table_scripts = table["scripts"]
+        self.assertEqual(table["counts"],
+                         {"entries": 109, "play_bgm": 27, "play_se": 82, "scripts": 50})
+        self.assertEqual(set(derived_scripts), set(table_scripts))
+        matched = 0
+        fields = ("action", "category", "channel", "command", "cue", "export_index", "loop", "order", "asset")
+        for script in sorted(derived_scripts):
+            de, te = derived_scripts[script], table_scripts[script]
+            self.assertEqual(len(de), len(te), script)
+            for a, b in zip(de, te):
+                for k in fields:
+                    if k == "loop" and a["command"] == "PlayBGM":
+                        self.assertEqual(bool(b.get("loop", False)), bool(a.get("loop", False)),
+                                         f"{script}[{a['order']}].loop")
+                        continue
+                    self.assertEqual(a.get(k), b.get(k), f"{script}[{a['order']}].{k}")
+                if a["command"] == "PlaySE":
+                    self.assertEqual(float(a.get("volume", 1.0)), float(b.get("volume", 1.0)))
+                matched += 1
+        self.assertEqual(matched, 109)
+        sc_row = table_scripts["CS_EVENT_END10_00"][1]
+        self.assertEqual((sc_row["order"], sc_row["cue"], sc_row["category"], sc_row["channel"]),
+                         (60, "SC_bgm210_Once", "bgm", "bgm"))
+        self.assertNotIn("loop", sc_row)
 
     def test_expected_session_hash_from_repo_test(self):
         h, src = v._extract_expected_session_hash(REPO_ROOT)
@@ -401,6 +453,8 @@ class TestValidator(unittest.TestCase):
                 "audio.manifest_cues",
                 "audio.bgm_loop_semantics",
                 "av.table_dispatched_scripts",
+                "av.table_full_crosscheck",
+                "summary.scoring_profile",
                 "save.roundtrip_GameData",
                 "save.roundtrip_SystemData",
                 "save.roundtrip_settings",
@@ -564,6 +618,21 @@ class TestValidator(unittest.TestCase):
             )
             self.assertEqual(rep["result"], "FAIL")
             self.assertIn("av.table_present", _failed_ids(rep))
+
+    def test_post_p86_coin_semantics_mutation_detected(self):
+        expected_hash, _ = v._extract_expected_session_hash(REPO_ROOT)
+        if expected_hash == "18ab32864d7c9869":
+            self.skipTest("repository tree carries the pre-p86 scenario pin")
+        with tempfile.TemporaryDirectory() as td:
+            fx = build_fixture(Path(td))
+            recs = copy.deepcopy(fx["records"])
+            for r in recs:
+                if r.get("type") == "event" and r.get("name") == "victory_coin":
+                    r["detail"] = "base=0 coins=100 resolved=true unresolved="
+            fx["trace"].write_text("\n".join(json.dumps(r, sort_keys=True) for r in recs) + "\n", encoding="utf-8")
+            rep = _run(fx)
+            self.assertEqual(rep["result"], "FAIL")
+            self.assertIn("summary.scoring_profile", _failed_ids(rep))
 
     def test_table_mutation_detected_for_dispatched_scripts(self):
         with tempfile.TemporaryDirectory() as td:

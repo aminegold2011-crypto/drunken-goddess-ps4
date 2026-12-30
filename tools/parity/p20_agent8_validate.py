@@ -184,12 +184,14 @@ def derive_direct_av(repo_root: Path) -> Dict[str, Any]:
     bundle = load_json(repo_root / "analysis" / "gameplay" / "story_bundle.json")
     manifest = load_json(repo_root / "data" / "audio" / "audio_cue_manifest.json")
     manifest_assets = manifest.get("assets") or {}
+    manifest_cues = manifest.get("cues") or {}
 
     scripts: Dict[str, List[Dict[str, Any]]] = {}
     assets_checked = 0
     root_order_match = 0
     root_order_mismatch: List[str] = []
     unknown_assets: List[str] = []
+    sound_cue_resolutions: List[Dict[str, Any]] = []
     total_commands = 0
 
     for asset in bundle.get("assets") or []:
@@ -222,16 +224,33 @@ def derive_direct_av(repo_root: Path) -> Dict[str, Any]:
                 continue
             if cls == "BCS_ChobiCommand_PlayBGM":
                 channel = "bgm"
-                cue = f"bgm/{file_name}"
                 action = "play"
+                category = "bgm"
+                cue = f"bgm/{file_name}"
+                loop: Optional[bool] = None
+                cue_kind = "wave"
+                cue_mode: Optional[str] = None
+                manifest_missing = False
                 manifest_entry = manifest_assets.get(cue)
-                if manifest_entry is None:
-                    # Non-manifest SoundCue (e.g. BGM/SC_bgm210_Once): loop flag
-                    # cannot be resolved from the committed manifest.
-                    loop = None
-                else:
+                if manifest_entry is not None:
                     flags = manifest_entry.get("flags") or []
                     loop = "loop" in flags
+                elif file_name in manifest_cues:
+                    # SoundCue asset (e.g. BGM/SC_bgm210_Once): the cue manifest
+                    # ``cues`` table owns its identity/category/mode. A SoundCue
+                    # with mode ``once`` is a non-looping one-shot cue -> loop
+                    # false; it is NOT a wave asset so it has no ``/`` asset id
+                    # and no manifest loop flag.
+                    cue_def = manifest_cues[file_name]
+                    cue = file_name
+                    category = str(cue_def.get("cat") or "bgm")
+                    cue_kind = "sound_cue"
+                    cue_mode = cue_def.get("mode")
+                    if cue_mode == "once":
+                        loop = False
+                    manifest_entry = cue_def
+                else:
+                    manifest_missing = True
                 entry: Dict[str, Any] = {
                     "script": name,
                     "export_index": export_index,
@@ -239,25 +258,70 @@ def derive_direct_av(repo_root: Path) -> Dict[str, Any]:
                     "command": "PlayBGM",
                     "action": action,
                     "channel": channel,
-                    "category": "bgm",
+                    "category": category,
                     "cue": cue,
+                    "cue_kind": cue_kind,
                     "asset": logical,
                     "loop": loop,
                     "keep_after_script_end": bool(props.get("bKeepAfterScriptEnd", False)),
                     "sound_path": sound_path,
                 }
-                if manifest_entry is None:
+                if cue_mode is not None:
+                    entry["cue_mode"] = cue_mode
+                if manifest_missing:
                     entry["manifest_missing"] = True
+                if cue_kind == "sound_cue":
+                    sound_cue_resolutions.append(
+                        {
+                            "script": name,
+                            "export_index": export_index,
+                            "order": order_index,
+                            "command": "PlayBGM",
+                            "asset": logical,
+                            "cue": cue,
+                            "category": category,
+                            "cue_mode": cue_mode,
+                            "variants": list((manifest_entry or {}).get("variants") or []),
+                            "loop": loop,
+                        }
+                    )
             else:
                 raw_lower = raw_cat.lower()
-                manifest_entry = manifest_assets.get(f"{raw_lower}/{file_name}")
+                category = raw_lower
+                channel = raw_lower
+                cue = f"{raw_lower}/{file_name}"
+                cue_kind = "wave"
+                cue_mode = None
+                manifest_missing = False
+                manifest_entry = manifest_assets.get(cue)
                 if manifest_entry is not None:
                     category = str(manifest_entry.get("cat") or raw_lower)
                     channel = category
+                elif file_name in manifest_cues:
+                    # SoundCue referenced by PlaySE: resolve via the cue table
+                    # (cue id = SoundCue asset name, category = cue category).
+                    cue_def = manifest_cues[file_name]
+                    cue = file_name
+                    category = str(cue_def.get("cat") or raw_lower)
+                    channel = category
+                    cue_kind = "sound_cue"
+                    cue_mode = cue_def.get("mode")
+                    manifest_entry = cue_def
+                    sound_cue_resolutions.append(
+                        {
+                            "script": name,
+                            "export_index": export_index,
+                            "order": order_index,
+                            "command": "PlaySE",
+                            "asset": logical,
+                            "cue": cue,
+                            "category": category,
+                            "cue_mode": cue_mode,
+                            "variants": list(cue_def.get("variants") or []),
+                        }
+                    )
                 else:
-                    category = raw_lower
-                    channel = raw_lower
-                cue = f"{channel}/{file_name}"
+                    manifest_missing = True
                 entry = {
                     "script": name,
                     "export_index": export_index,
@@ -267,15 +331,18 @@ def derive_direct_av(repo_root: Path) -> Dict[str, Any]:
                     "channel": channel,
                     "category": category,
                     "cue": cue,
+                    "cue_kind": cue_kind,
                     "asset": logical,
                     "loop": bool(props.get("Loop", False)),
                     "volume": float(props.get("Volume", 1.0)),
                     "keep_after_script_end": bool(props.get("bKeepAfterScriptEnd", False)),
                     "sound_path": sound_path,
                 }
+                if cue_mode is not None:
+                    entry["cue_mode"] = cue_mode
                 if props.get("Name"):
                     entry["name"] = props["Name"]
-                if manifest_entry is None:
+                if manifest_missing:
                     entry["manifest_missing"] = True
             entries.append(entry)
             total_commands += 1
@@ -290,9 +357,15 @@ def derive_direct_av(repo_root: Path) -> Dict[str, Any]:
         "direct_entries": total_commands,
         "play_bgm": sum(1 for es in scripts.values() for e in es if e["command"] == "PlayBGM"),
         "play_se": sum(1 for es in scripts.values() for e in es if e["command"] == "PlaySE"),
+        "sound_cue_entries": sum(1 for es in scripts.values() for e in es if e.get("cue_kind") == "sound_cue"),
         "unknown_assets": unknown_assets,
     }
-    return {"scripts": scripts, "counts": counts, "manifest": manifest}
+    return {
+        "scripts": scripts,
+        "counts": counts,
+        "manifest": manifest,
+        "sound_cue_resolutions": sound_cue_resolutions,
+    }
 
 
 def expected_trace_audio_fields(entry: Dict[str, Any]) -> Dict[str, Any]:
@@ -758,6 +831,14 @@ def validate(
                 continue
             for i, (a, b) in enumerate(zip(de, te)):
                 for k in fields:
+                    if k == "loop" and a["command"] == "PlayBGM":
+                        # the runtime table omits `loop` when the SoundCue/wave
+                        # is not a looping manifest asset; absent == false.
+                        if bool(b.get("loop", False)) != bool(a.get("loop", False)):
+                            dispatched_diffs.append(
+                                f"{script}[{i}].loop: table={b.get('loop')!r} derived={a.get('loop')!r}"
+                            )
+                        continue
                     if a.get(k) != b.get(k):
                         dispatched_diffs.append(f"{script}[{i}].{k}: table={b.get(k)!r} derived={a.get(k)!r}")
                 if a["command"] == "PlaySE":
@@ -773,8 +854,9 @@ def validate(
             f"({sum(len(derived_scripts[d['script']]) for d in dispatched_with_cues)} cues)",
             fail_detail="; ".join(dispatched_diffs[:10]),
         )
-        # whole table comparison (information + require exact match for 108/109,
-        # tolerate the documented non-manifest SoundCue divergence)
+        # whole table comparison: every entry of the runtime table must match
+        # the independent story_bundle derivation (wave assets via manifest
+        # ``assets``, SoundCues via manifest ``cues`` - e.g. SC_bgm210_Once).
         all_diffs: List[Dict[str, Any]] = []
         matched_entries = 0
         for script in sorted(set(derived_scripts) | set(table_scripts)):
@@ -786,31 +868,52 @@ def validate(
             for i, (a, b) in enumerate(zip(de, te)):
                 mism = {}
                 for k in fields:
-                    if k in ("loop",) and a.get("manifest_missing"):
+                    if k == "loop" and a["command"] == "PlayBGM":
+                        if bool(b.get("loop", False)) != bool(a.get("loop", False)):
+                            mism[k] = {"derived": a.get("loop"), "table": b.get("loop")}
                         continue
                     if a.get(k) != b.get(k):
                         mism[k] = {"derived": a.get(k), "table": b.get(k)}
-                if not a.get("manifest_missing") and float(a.get("volume", 1.0)) != float(b.get("volume", 1.0)) and a["command"] == "PlaySE":
+                if a["command"] == "PlaySE" and float(a.get("volume", 1.0)) != float(b.get("volume", 1.0)):
                     mism["volume"] = {"derived": a.get("volume"), "table": b.get("volume")}
+                if a["command"] == "PlaySE" and a.get("name") != b.get("name"):
+                    mism["name"] = {"derived": a.get("name"), "table": b.get("name")}
                 if mism:
-                    all_diffs.append({"script": script, "order": a.get("order"), "cue": a.get("cue"), "diff": mism})
+                    all_diffs.append({
+                        "script": script,
+                        "order": a.get("order"),
+                        "cue": a.get("cue"),
+                        "cue_kind": a.get("cue_kind"),
+                        "diff": mism,
+                    })
                 else:
                     matched_entries += 1
+        table_counts = table.get("counts") or {}
+        counts_ok = (
+            table_counts.get("entries") == dcounts["direct_entries"] == 109
+            and table_counts.get("play_bgm") == dcounts["play_bgm"] == 27
+            and table_counts.get("play_se") == dcounts["play_se"] == 82
+            and table_counts.get("scripts") == dcounts["scripts_with_direct_cues"] == 50
+        )
         table_report.update(
             {
                 "table_entries": sum(len(v) for v in table_scripts.values()),
                 "derived_entries": dcounts["direct_entries"],
                 "matched_entries": matched_entries,
                 "divergences": all_diffs,
+                "sound_cue_resolutions": derived.get("sound_cue_resolutions", []),
+                "table_counts_match": counts_ok,
             }
         )
         chk.add(
             "av.table_full_crosscheck",
             "audio",
-            len(all_diffs) == 0,
-            f"full table cross-check: {matched_entries}/{dcounts['direct_entries']} entries identical to independent derivation",
-            fail_detail=f"{len(all_diffs)} non-dispatched divergence(s): {json.dumps(all_diffs[:4], ensure_ascii=False)}",
-            warn_only=True,
+            len(all_diffs) == 0 and matched_entries == dcounts["direct_entries"] == 109 and counts_ok,
+            f"full table cross-check: {matched_entries}/{dcounts['direct_entries']} entries identical to the independent "
+            f"derivation (wave assets via manifest assets, {dcounts['sound_cue_entries']} SoundCue entry via manifest cues)",
+            fail_detail=(
+                f"{len(all_diffs)} divergence(s): {json.dumps(all_diffs[:4], ensure_ascii=False)}; counts_ok={counts_ok}"
+            ),
         )
     else:
         chk.add(
@@ -891,6 +994,7 @@ def validate(
         and vdata.get("save_data_version") == 3
         and vdata.get("coins") == search_coins
         and vdata.get("unlocked_drinks") == 2
+        and vdata.get("acquired_souls") == 1
         and vdata.get("player_level") == 1
         and vdata.get("game_level") == 1
         and vdata.get("sound_volume_master") == 100,
@@ -1131,13 +1235,39 @@ def validate(
     status_rows = counters.get("result_status_rows")
     post_p86 = observed_session_hash != "18ab32864d7c9869"
     if post_p86:
+        victory_ev = next(
+            (r for r in body if r.get("type") == "event" and r.get("name") == "victory_coin"),
+            None,
+        )
+        add_coin_ev = next(
+            (r for r in body if r.get("type") == "event" and r.get("name") == "add_coin"),
+            None,
+        )
+        coin_scores = [
+            r for r in body
+            if r.get("type") == "score" and r.get("reason") == "bust_bartender_victory_coin"
+        ]
         chk.add(
             "summary.scoring_profile",
             "summary",
-            status_rows == 4,
-            f"post-p86 session hash detected (session_trace_hash={observed_session_hash}); result_status_rows={status_rows} (p86 expects 4)",
-            fail_detail=f"post-p86 hash but result_status_rows={status_rows} (expected 4)",
-            warn_only=True,
+            status_rows == 4
+            and victory_ev is not None
+            and victory_ev.get("detail") == "base=0 coins=0 resolved=true unresolved="
+            and add_coin_ev is not None
+            and add_coin_ev.get("detail") == "amount=0 coin=0->0"
+            and len(coin_scores) == 1
+            and coin_scores[0].get("target") == "coins"
+            and coin_scores[0].get("delta") == 0
+            and coin_scores[0].get("value") == 0,
+            f"post-p86 session hash {observed_session_hash}: result_status_rows={status_rows}, "
+            f"victory_coin={(victory_ev or {}).get('detail')!r}, add_coin={(add_coin_ev or {}).get('detail')!r}, "
+            f"coin_score={coin_scores}",
+            fail_detail=(
+                f"post-p86 scoring mismatch: status_rows={status_rows} (expect 4), "
+                f"victory_coin={(victory_ev or {}).get('detail')!r} (expect 'base=0 coins=0 resolved=true unresolved='), "
+                f"add_coin={(add_coin_ev or {}).get('detail')!r} (expect 'amount=0 coin=0->0'), "
+                f"coin score={coin_scores} (expect single delta=0 value=0)"
+            ),
         )
     else:
         chk.add(
