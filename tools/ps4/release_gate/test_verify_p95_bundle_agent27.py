@@ -503,6 +503,92 @@ class VerifyP95BundleAgent27Tests(unittest.TestCase):
         self.assertIn("analysis/release_gate/final_verdict.json", fr["allowed_changes"])
         self.assertIn("reports/tasks/p95.md", fr["allowed_changes"])
         self.assertEqual(fr["disallowed_changes"], [])
+        prov = res["summary"]["evidence_provenance"]
+        self.assertTrue(prov["ok"], prov["errors"])
+        self.assertEqual(sorted(prov["anchors"]), ["components.json", "evidence_manifest.json"])
+        self.assertEqual(prov["stale_anchor_files"], [])
+        self.assertEqual(prov["untracked_files"], [])
+
+    def test_evidence_provenance_forged_verdict_head_with_stale_anchors_fails(self):
+        """Real bypass negative control: rewrite verdict tree.head to a newer
+        code commit while reusing the old evidence bundle.  The ancestry/diff
+        check alone passes (only verdict JSON changed after the claimed head),
+        but the evidence anchors were last committed before that head."""
+        fx = self.fixture("ev_forged_head", "blocked")
+        baseline = git_init(fx["root"])
+        src = fx["root"] / "src" / "main.cpp"
+        src.parent.mkdir(parents=True, exist_ok=True)
+        src.write_text("int main() { return 0; }\n", encoding="utf-8")
+        git(fx["root"], "add", "-A")
+        git(fx["root"], "commit", "-q", "-m", "candidate code after stale p85 evidence")
+        code_tip = git(fx["root"], "rev-parse", "HEAD")
+        vdoc = load(fx["verdict_path"])
+        vdoc["tree"]["head"] = code_tip
+        vdoc["tree"]["label"] = "forged tree head on stale evidence"
+        dump(fx["verdict_path"], vdoc)
+        git(fx["root"], "add", "-A")
+        git(fx["root"], "commit", "-q", "-m", "forge verdict tree head only")
+        tip = git(fx["root"], "rev-parse", "HEAD")
+        res = v.verify_root(fx["root"], require_fresh_evidence=True, expect_head=tip)
+        self.assertFalse(res["overall_pass"])
+        ids = fail_ids(res)
+        self.assertNotIn("evidence_fresh_vs_current_tree", ids)
+        self.assertTrue(res["summary"]["evidence_freshness"]["ok"])
+        self.assertIn("evidence_committed_at_or_after_verdict_head", ids)
+        prov = res["summary"]["evidence_provenance"]
+        self.assertFalse(prov["ok"])
+        self.assertEqual(
+            sorted(e["path"] for e in prov["stale_anchor_files"]),
+            ["components.json", "evidence_manifest.json"],
+        )
+        self.assertTrue(all(e["last_commit"] == baseline for e in prov["stale_anchor_files"]))
+
+    def test_evidence_provenance_untracked_evidence_file_fails(self):
+        fx = self.fixture("ev_untracked", "blocked")
+        baseline = git_init(fx["root"])
+        sample = fx["evidence_dir"] / "sample.json"
+        self._commit_verdict_anchored_at(fx, baseline)
+        git(fx["root"], "rm", "-q", "--cached", "analysis/release_gate/final/sample.json")
+        self.assertTrue(sample.is_file())
+        res = v.verify_root(fx["root"], require_fresh_evidence=True)
+        self.assertFalse(res["overall_pass"])
+        ids = fail_ids(res)
+        self.assertIn("evidence_committed_at_or_after_verdict_head", ids)
+        prov = res["summary"]["evidence_provenance"]
+        self.assertIn("sample.json", prov["untracked_files"])
+        self.assertEqual(prov["stale_anchor_files"], [])
+
+    def test_evidence_provenance_anchor_older_than_verdict_head_fails(self):
+        fx = self.fixture("ev_anchor_older", "blocked")
+        baseline = git_init(fx["root"])
+        # A later commit moves the claimed verdict head forward past the
+        # evidence commit (even if the intervening commit only changes the
+        # report/verdict); anchors last touched at the older baseline are then
+        # stale relative to the claimed head.
+        vdoc = load(fx["verdict_path"])
+        vdoc["tree"]["head"] = baseline
+        dump(fx["verdict_path"], vdoc)
+        rp = fx["root"] / "reports" / "tasks" / "p95.md"
+        rp.parent.mkdir(parents=True, exist_ok=True)
+        rp.write_text("## Summary\n## Changes\n## Verification\n" + ("y" * 500), encoding="utf-8")
+        git(fx["root"], "add", "-A")
+        git(fx["root"], "commit", "-q", "-m", "evidence report and verdict at baseline")
+        c1 = git(fx["root"], "rev-parse", "HEAD")
+        vdoc = load(fx["verdict_path"])
+        vdoc["tree"]["head"] = c1
+        dump(fx["verdict_path"], vdoc)
+        git(fx["root"], "add", "-A")
+        git(fx["root"], "commit", "-q", "-m", "claim later evidence head without touching anchors")
+        res = v.verify_root(fx["root"], require_fresh_evidence=True)
+        self.assertFalse(res["overall_pass"])
+        ids = fail_ids(res)
+        self.assertNotIn("evidence_fresh_vs_current_tree", ids)
+        self.assertIn("evidence_committed_at_or_after_verdict_head", ids)
+        prov = res["summary"]["evidence_provenance"]
+        self.assertEqual(
+            sorted(e["path"] for e in prov["stale_anchor_files"]),
+            ["components.json", "evidence_manifest.json"],
+        )
 
     def test_evidence_stale_when_source_changes_after_verdict_head_fails(self):
         fx = self.fixture("ev_stale", "blocked")

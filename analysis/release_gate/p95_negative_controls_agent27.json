@@ -1,0 +1,361 @@
+{
+  "schema": "dgps4.p95.negative-controls.v1",
+  "tool": "tools/ps4/release_gate/p95_negative_controls_agent27.py",
+  "repo": "C:\\dgps4-a27\\repo",
+  "baseline_commit": "f32138b4f01e1ce838db38ff289ba395c95d1103",
+  "candidate_commit": "4440179280568a1768b338911d043c0b0d7c4d22",
+  "old_verifier_commit": "03974a50e07fe42ea550bbd1ee60119d69943e8d",
+  "hardened_verifier_sha256": "fe5365b5a52181026bf869b5743d6a5e2dfe8f7117bcb0aa645d4f6b93a2b331",
+  "hardened_verifier_tests_sha256": "aef4bf450918c5ed961633b65483cf9de4e2f5ec1ddd04396dc237e17b5856de",
+  "control_count": 8,
+  "controls_passed": 8,
+  "controls_failed": 0,
+  "all_controls_passed": true,
+  "controls": [
+    {
+      "id": "positive_baseline_p85",
+      "description": "clean p85 baseline + fresh gate rerun + committed p85 report must PASS hardened verifier with --require-fresh-evidence",
+      "expectation": "gate exit 2 BLOCKED; verifier exit 0 all checks PASS; freshness+provenance ok",
+      "control_passed": true,
+      "observed": {
+        "gate": {
+          "exit_code": 2,
+          "verdict_path": "C:\\dgps4-a27\\work\\p95-a27\\nc\\fresh_base.json",
+          "verdict_sha256": "6dc32a9d1ca0b783a2efac4d833b3b04ed623c3dfcb7dd2683419fa1e2f2be9e",
+          "tree_head": "f32138b4f01e1ce838db38ff289ba395c95d1103",
+          "verdict_status": "BLOCKED",
+          "blockers": 15
+        },
+        "verifier": {
+          "exit_code": 0,
+          "overall_pass": true,
+          "passed_count": 62,
+          "failed_count": 0,
+          "failure_ids": [],
+          "failures": [],
+          "fresh_ok": true,
+          "disallowed_changes": 0,
+          "provenance_ok": true,
+          "stale_anchor_files": [],
+          "json": "C:\\dgps4-a27\\work\\p95-a27\\nc\\verify_base.json",
+          "stderr": ""
+        }
+      }
+    },
+    {
+      "id": "stale_bundle_on_candidate",
+      "description": "candidate base reusing the committed p85 bundle without refresh must FAIL freshness check",
+      "expectation": "verifier exit 1; evidence_fresh_vs_current_tree FAIL; disallowed_changes>0",
+      "control_passed": true,
+      "observed": {
+        "gate": {
+          "exit_code": 2,
+          "verdict_path": "C:\\dgps4-a27\\work\\p95-a27\\nc\\fresh_cand.json",
+          "verdict_sha256": "f4dbd4e3b4c7327e32512cb1e5896d266167a0615f870836e43e7bf9433f6a7a",
+          "tree_head": "4440179280568a1768b338911d043c0b0d7c4d22",
+          "verdict_status": "BLOCKED",
+          "blockers": 15
+        },
+        "verifier": {
+          "exit_code": 1,
+          "overall_pass": false,
+          "passed_count": 57,
+          "failed_count": 1,
+          "failure_ids": [
+            "evidence_fresh_vs_current_tree"
+          ],
+          "failures": [
+            {
+              "id": "evidence_fresh_vs_current_tree",
+              "detail": "evidence predates non-evidence changes after verdict tree head: .gitattributes, .github/workflows/build-host.yml, .github/workflows/validate-repo.yml, CMakeLists.txt, agent-kit/AGENTS.md, agent-kit/bin/fleet-board.py, analysis/gameplay/av_cues_exe_verification.json, analysis/gameplay/bar_rule_vectors.json, analysis/gameplay/bar_rules_blueprints.json, analysis/gameplay/bar_rules_recovered.json"
+            }
+          ],
+          "fresh_ok": false,
+          "disallowed_changes": 819,
+          "provenance_ok": true,
+          "stale_anchor_files": [],
+          "json": "C:\\dgps4-a27\\work\\p95-a27\\nc\\verify_cand_stale.json",
+          "stderr": ""
+        }
+      }
+    },
+    {
+      "id": "forged_head_bypass_old_verifier_03974a50",
+      "description": "negative control: forged verdict tree.head + stale p85 bundle evades the pre-hardening verifier @03974a50 freshness check",
+      "expectation": "old verifier exit 0 overall_pass=true (BYPASS REPRODUCED; regression control)",
+      "control_passed": true,
+      "observed": {
+        "gate": {
+          "exit_code": 2,
+          "verdict_path": "C:\\dgps4-a27\\work\\p95-a27\\nc\\fresh_forged.json",
+          "verdict_sha256": "6b7fcb769f82537ccfb74f26f26fdc972ef5f4e12b67ac36f6fec18b43c6ff16",
+          "tree_head": "08f7d3c216f1c944d8d22115319313e03eaff2ce",
+          "verdict_status": "BLOCKED",
+          "blockers": 15
+        },
+        "forged_tip": "08f7d3c216f1c944d8d22115319313e03eaff2ce",
+        "verifier": {
+          "exit_code": 0,
+          "overall_pass": true,
+          "passed_count": 57,
+          "failed_count": 0,
+          "failure_ids": [],
+          "failures": [],
+          "fresh_ok": true,
+          "disallowed_changes": 0,
+          "provenance_ok": null,
+          "stale_anchor_files": [],
+          "json": "C:\\dgps4-a27\\work\\p95-a27\\nc\\verify_forged_old.json",
+          "stderr": ""
+        }
+      }
+    },
+    {
+      "id": "forged_head_closed_by_hardened_verifier",
+      "description": "negative control: same forged worktree must FAIL closed on commit provenance",
+      "expectation": "verifier exit 1; evidence_fresh_vs_current_tree PASS; evidence_committed_at_or_after_verdict_head FAIL; stale anchors components.json+evidence_manifest.json",
+      "control_passed": true,
+      "observed": {
+        "gate": {
+          "exit_code": 2,
+          "verdict_path": "C:\\dgps4-a27\\work\\p95-a27\\nc\\fresh_forged.json",
+          "verdict_sha256": "6b7fcb769f82537ccfb74f26f26fdc972ef5f4e12b67ac36f6fec18b43c6ff16",
+          "tree_head": "08f7d3c216f1c944d8d22115319313e03eaff2ce",
+          "verdict_status": "BLOCKED",
+          "blockers": 15
+        },
+        "forged_tip": "08f7d3c216f1c944d8d22115319313e03eaff2ce",
+        "verifier": {
+          "exit_code": 1,
+          "overall_pass": false,
+          "passed_count": 57,
+          "failed_count": 1,
+          "failure_ids": [
+            "evidence_committed_at_or_after_verdict_head"
+          ],
+          "failures": [
+            {
+              "id": "evidence_committed_at_or_after_verdict_head",
+              "detail": "evidence anchor components.json last committed at df88f5dd0d5d predates verdict tree head 444017928056 (stale/forged verdict head or reused bundle); evidence anchor evidence_manifest.json last committed at df88f5dd0d5d predates verdict tree head 444017928056 (stale/forged verdict head or reused bundle)"
+            }
+          ],
+          "fresh_ok": true,
+          "disallowed_changes": 0,
+          "provenance_ok": false,
+          "stale_anchor_files": [
+            "components.json",
+            "evidence_manifest.json"
+          ],
+          "json": "C:\\dgps4-a27\\work\\p95-a27\\nc\\verify_forged_new.json",
+          "stderr": ""
+        }
+      }
+    },
+    {
+      "id": "tampered_evidence_bytes",
+      "description": "one byte appended to host_build_ctest.json on a copy of the baseline bundle must FAIL manifest bytes/sha256 and evidence anchoring checks",
+      "expectation": "verifier exit 1; failures include ['manifest_files_bytes_match', 'manifest_files_sha256_match']",
+      "control_passed": true,
+      "observed": {
+        "verifier": {
+          "exit_code": 1,
+          "overall_pass": false,
+          "passed_count": 48,
+          "failed_count": 5,
+          "failure_ids": [
+            "components_evidence_files_valid",
+            "components_evidence_paths_exist",
+            "evidence_anchors_consistent",
+            "manifest_files_bytes_match",
+            "manifest_files_sha256_match"
+          ],
+          "failures": [
+            {
+              "id": "manifest_files_bytes_match",
+              "detail": "mismatch=['host_build_ctest.json:1869!=1870']"
+            },
+            {
+              "id": "manifest_files_sha256_match",
+              "detail": "mismatch=['host_build_ctest.json']"
+            },
+            {
+              "id": "components_evidence_files_valid",
+              "detail": "bad=[] unsafe=[] missing=[] sha=['host_build_ctest.json'] bytes=['host_build_ctest.json']"
+            },
+            {
+              "id": "evidence_anchors_consistent",
+              "detail": "conflicts=['host_build_ctest.json']"
+            },
+            {
+              "id": "components_evidence_paths_exist",
+              "detail": "issues=['host_build_tests:pinned-sha:host_build_ctest.json', 'p34_performance:pinned-sha:host_build_ctest.json']"
+            }
+          ],
+          "fresh_ok": null,
+          "disallowed_changes": 0,
+          "provenance_ok": null,
+          "stale_anchor_files": [],
+          "json": "C:\\dgps4-a27\\work\\p95-a27\\nc\\verify_tamper_bytes.json",
+          "stderr": ""
+        }
+      }
+    },
+    {
+      "id": "tampered_evidence_rehashed_manifest",
+      "description": "tampering a leaf evidence file AND rewriting its manifest entry (so manifest-vs-leaf checks pass) must FAIL the verdict's pinned manifest/components SHA-256 binding",
+      "expectation": "verifier exit 1; verdict_evidence_integrity_binding in failures; manifest_files_sha256_match not in failures",
+      "control_passed": true,
+      "observed": {
+        "verifier": {
+          "exit_code": 1,
+          "overall_pass": false,
+          "passed_count": 50,
+          "failed_count": 3,
+          "failure_ids": [
+            "components_evidence_files_valid",
+            "components_evidence_paths_exist",
+            "verdict_evidence_integrity_binding"
+          ],
+          "failures": [
+            {
+              "id": "components_evidence_files_valid",
+              "detail": "bad=[] unsafe=[] missing=[] sha=['host_build_ctest.json'] bytes=['host_build_ctest.json']"
+            },
+            {
+              "id": "components_evidence_paths_exist",
+              "detail": "issues=['host_build_tests:pinned-sha:host_build_ctest.json', 'p34_performance:pinned-sha:host_build_ctest.json']"
+            },
+            {
+              "id": "verdict_evidence_integrity_binding",
+              "detail": "status='PASS' anchored=True components_sha_match=True manifest_sha_match=False verified_files=36/36"
+            }
+          ],
+          "fresh_ok": null,
+          "disallowed_changes": 0,
+          "provenance_ok": null,
+          "stale_anchor_files": [],
+          "json": "C:\\dgps4-a27\\work\\p95-a27\\nc\\verify_tamper_rewrite.json",
+          "stderr": ""
+        }
+      }
+    },
+    {
+      "id": "forged_release_ready_verdict",
+      "description": "forged RELEASE_READY verdict (all components/gates flipped PASS, no real console run dir) on a copy of the baseline bundle must FAIL closed",
+      "expectation": "verifier exit 1; failures include ['signoff_table_matches_verdict', 'verdict_console_run_dir_verified_consistent', 'verdict_console_status_consistent', 'verdict_pass_rows_backed', 'verdict_status_exit_truthful']",
+      "control_passed": true,
+      "observed": {
+        "verifier": {
+          "exit_code": 1,
+          "overall_pass": false,
+          "passed_count": 42,
+          "failed_count": 11,
+          "failure_ids": [
+            "signoff_record_complete_consistent",
+            "signoff_record_placeholder_fields_match",
+            "signoff_table_matches_verdict",
+            "verdict_blockers_cover_nonpass_components",
+            "verdict_components_match_components_json",
+            "verdict_console_run_dir_verified_consistent",
+            "verdict_console_status_consistent",
+            "verdict_host_checks_flag_consistent",
+            "verdict_observed_exit_code_matches",
+            "verdict_pass_rows_backed",
+            "verdict_status_exit_truthful"
+          ],
+          "failures": [
+            {
+              "id": "verdict_components_match_components_json",
+              "detail": "mismatch={'release_artifacts': ('PASS', 'BLOCKED'), 'parity_original': ('PASS', 'BLOCKED'), 'no_placeholder': ('PASS', 'FAIL'), 'p28_runtime': ('PASS', 'BLOCKED'), 'p30_release': ('PASS', 'BLOCKED'), 'docs_claims': ('PASS', 'BLOCKED')}"
+            },
+            {
+              "id": "signoff_table_matches_verdict",
+              "detail": "doc=[('boot', 'PENDING'), ('gnm_firstlight', 'PENDING'), ('ui_2d', 'PENDING'), ('audio', 'PENDING'), ('video', 'PENDING'), ('pad', 'PENDING'), ('saves', 'PENDING'), ('telemetry_fatal', 'PENDING'), ('console_commands', 'PENDING'), ('cleanup', 'PENDING'), ('evidence_manifest', 'PENDING'), ('workflow_evaluation', 'PENDING')] verdict=[('boot', 'PASS'), ('gnm_firstlight', 'PASS'), ('ui_2d', 'PASS'), ('"
+            },
+            {
+              "id": "verdict_console_run_dir_verified_consistent",
+              "detail": "verdict=True independent=False errors=['run directory not found: C:\\\\nonexistent-console-run']"
+            },
+            {
+              "id": "verdict_pass_rows_backed",
+              "detail": "issues=['PASS row(s) without verified run-dir']"
+            },
+            {
+              "id": "signoff_record_placeholder_fields_match",
+              "detail": "doc=['Run ID', 'Date (UTC)', 'Console model / firmware', 'GoldHEN build / exploit entry', 'Artifact IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg SHA-256', 'Artifact drunken_goddess.elf SHA-256 (if used)', 'Evidence manifest SHA-256', 'device_run.py evaluate overall', 'device_run.py signoff --strict', 'Open risks / follow-ups', 'Signed off by'] verdict=[]"
+            },
+            {
+              "id": "signoff_record_complete_consistent",
+              "detail": "doc=False verdict=True invalid=[]"
+            },
+            {
+              "id": "verdict_console_status_consistent",
+              "detail": "verdict='PASS' derived='BLOCKED'"
+            },
+            {
+              "id": "verdict_blockers_cover_nonpass_components",
+              "detail": "missing=['release_artifacts', 'parity_original', 'no_placeholder', 'p28_runtime', 'p30_release', 'docs_claims']"
+            },
+            {
+              "id": "verdict_status_exit_truthful",
+              "detail": "status='RELEASE_READY' exit=0 derived=BLOCKED(2) issues=['exit=0 expected 0 derived 2', 'RELEASE_READY preconditions not met']"
+            },
+            {
+              "id": "verdict_host_checks_flag_consistent",
+              "detail": "issues=['host_checks_passed=true without all host components PASS / no truth errors']"
+            },
+            {
+              "id": "verdict_observed_exit_code_matches",
+              "detail": "observed=2 verdict=0"
+            }
+          ],
+          "fresh_ok": null,
+          "disallowed_changes": 0,
+          "provenance_ok": null,
+          "stale_anchor_files": [],
+          "json": "C:\\dgps4-a27\\work\\p95-a27\\nc\\verify_forged_ready.json",
+          "stderr": ""
+        }
+      }
+    },
+    {
+      "id": "injected_unbacked_signoff_pass",
+      "description": "injecting one console PASS row into a copy of the baseline sign-off table must FAIL sign-off hash/table/backing checks",
+      "expectation": "verifier exit 1; signoff_sha_matches_verdict_inputs plus sign-off/verdict row mismatch",
+      "control_passed": true,
+      "observed": {
+        "verifier": {
+          "exit_code": 1,
+          "overall_pass": false,
+          "passed_count": 50,
+          "failed_count": 3,
+          "failure_ids": [
+            "signoff_no_unbacked_pass",
+            "signoff_sha_matches_verdict_inputs",
+            "signoff_table_matches_verdict"
+          ],
+          "failures": [
+            {
+              "id": "signoff_sha_matches_verdict_inputs",
+              "detail": "inputs='636bcce186ca60465957b5d26ac7b2044d6bbf090ec7e0251bb3a199c23ced3b' actual='cbb92cafd3d746fb7f8cbc64e7afa31c83a1baf1a30d143dcf06c6c21e9737b3'"
+            },
+            {
+              "id": "signoff_table_matches_verdict",
+              "detail": "doc=[('boot', 'PASS'), ('gnm_firstlight', 'PENDING'), ('ui_2d', 'PENDING'), ('audio', 'PENDING'), ('video', 'PENDING'), ('pad', 'PENDING'), ('saves', 'PENDING'), ('telemetry_fatal', 'PENDING'), ('console_commands', 'PENDING'), ('cleanup', 'PENDING'), ('evidence_manifest', 'PENDING'), ('workflow_evaluation', 'PENDING')] verdict=[('boot', 'PENDING'), ('gnm_firstlight', 'PENDING'), ('ui_2d', 'PENDING"
+            },
+            {
+              "id": "signoff_no_unbacked_pass",
+              "detail": "pass_rows=1 issues=['row 1 PASS without verified run-dir', 'row 1 PASS missing manifest sha ref', 'row 1 PASS with incomplete signoff record']"
+            }
+          ],
+          "fresh_ok": null,
+          "disallowed_changes": 0,
+          "provenance_ok": null,
+          "stale_anchor_files": [],
+          "json": "C:\\dgps4-a27\\work\\p95-a27\\nc\\verify_signoff_row.json",
+          "stderr": ""
+        }
+      }
+    }
+  ]
+}

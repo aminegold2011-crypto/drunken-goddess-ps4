@@ -1,0 +1,1892 @@
+{
+  "schema": "dgps4.p95.blocker-closure-audit.v1",
+  "tool": "tools/ps4/release_gate/p95_blocker_closure_agent27.py",
+  "generated_utc": "2026-12-30T18:37:40Z",
+  "baseline_ref": "origin/agent-2/p85",
+  "baseline_verdict_sha256": "9f076ad3a822903d66f10d79409eb9bcdb1db0835186f7c74394562c7f3535da",
+  "candidate": {
+    "root": "C:\\dgps4-a27\\work\\p95-a27\\wt-6d42",
+    "head": "6d4211a677f80b335d576c0be6a12a5e36df1bd3",
+    "tree": "53709db99e1a329f8ed84c171396c26e70eae416",
+    "dirty": false,
+    "tracked_file_count": 2580
+  },
+  "fresh_gate": {
+    "tool_present": true,
+    "exit_code": 2,
+    "status": "BLOCKED",
+    "exit_code_field": 2,
+    "blockers_count": 15,
+    "blockers": [
+      "[release_artifacts] published PKG v2 embeds p21 GNM-ON ELF 796913c1cd43c978765925d1bd8e4a6f176817a3401493d58fce56aed5aca92c (4,212,768 B) with zero p29 device-marker emitters and no p28 runtime: v2.1 repack required",
+      "[release_artifacts] 0/12 console hardware sign-off gates PASS (all PENDING; no PS4 console run)",
+      "[parity_original] 0 original golden traces / 0 real original-vs-port screenshot pairs; only synthetic fixtures pass",
+      "[parity_original] p14 parity tool not merged into candidate tree; original game cache not present on this host",
+      "[no_placeholder] 44 blocker + 41 warning wave-5 placeholder/stub findings remain (85 total, 10/10 rules triggered)",
+      "[p28_runtime] origin/agent-13/p28 @ 20ad5406c6 is WIP with no reports/tasks/p28.md",
+      "[p28_runtime] ps4_entry.cpp on owner branch does not wire RuntimeEngine / real-flow host driver; entry audit remains 2/10 source (boot/gameplay/ui/story_event real-flow symbols missing)",
+      "[p28_runtime] p28 recovered runtime modules (RuntimeStateTelemetry, bcs_runtime, scene3d, bcs_save) are on owner branch only and absent from the p85 candidate tree",
+      "[p28_runtime] no runtime_engine.* or docs/ps4/runtime_entry_v2.md on owner branch; agent-9 host test exists only on agent-9/help-p28 and is not integrated",
+      "[p30_release] v2.1 repack with final p29+p28 runtime required (published PKG embeds p21 ELF 796913c1)",
+      "[p30_release] agent-4/p30 @75e5882 unmerged into main 4d32e97",
+      "[docs_claims] 0/12 console gates PASS; 12 PENDING with no PS4 hardware evidence",
+      "[docs_claims] canonical docs/register reconciliation is branch-local; origin/main 4d32e97 (b4cdd43c + 2 fleet doc commits) retains stale wave-4 claims",
+      "[docs_claims] 66-items dispositions: 37 partially addressed, 7 still open, 9 resolved on branch only, 6 hardware pending",
+      "[docs_claims] wave-5 parity vs original and no-placeholder criteria unmet"
+    ],
+    "components": {
+      "evidence_integrity": "PASS",
+      "host_build_tests": "PASS",
+      "release_artifacts": "BLOCKED",
+      "parity_original": "BLOCKED",
+      "no_placeholder": "FAIL",
+      "device_evaluator_machinery": "PASS",
+      "signoff_truth": "PASS",
+      "release_pipeline": "PASS",
+      "p28_runtime": "BLOCKED",
+      "p29_device_markers": "PASS",
+      "p30_release": "BLOCKED",
+      "p31_hardware_attempt": "PASS",
+      "p34_performance": "PASS",
+      "docs_claims": "BLOCKED"
+    },
+    "console": null,
+    "tree_head": "6d4211a677f80b335d576c0be6a12a5e36df1bd3",
+    "release_ready": false,
+    "host_checks_passed": false,
+    "console_pending": [
+      "boot",
+      "gnm_firstlight",
+      "ui_2d",
+      "audio",
+      "video",
+      "pad",
+      "saves",
+      "telemetry_fatal",
+      "console_commands",
+      "cleanup",
+      "evidence_manifest",
+      "workflow_evaluation"
+    ]
+  },
+  "placeholder_scan": {
+    "tool_present": true,
+    "exit_code": 1,
+    "summary": {
+      "status": "FAIL",
+      "blockers": 44,
+      "warnings": 36,
+      "findings": 80,
+      "rules_triggered": 9,
+      "rules_total": 10,
+      "files_scanned": 279
+    }
+  },
+  "probes": {
+    "release_v21": {
+      "evidence_json_files": 28,
+      "live_release_verification_present": true,
+      "live_release_verdict": {
+        "bundle_failed_checks": [],
+        "bundle_release_verified": true,
+        "exit_code": 3,
+        "final_runtime_blocker": "v2.1 repack: build p29+p28(+p21 GNM-ON) runtime ELF, re-run full-mode package with PS4_ELF/PS4_SHADER_DIR, verify, publish as new tag",
+        "live_assets_verified": true,
+        "pkg_failed_checks": [],
+        "pkg_release_verified": true,
+        "published_pkg_contains_final_runtime": false,
+        "repack_required": true,
+        "status": "ARTIFACTS_VERIFIED_FINAL_RUNTIME_REPACK_PENDING"
+      },
+      "published_pkg_contains_final_runtime_true_in": [],
+      "repack_required_false_in": [],
+      "files_mentioning_v21": []
+    },
+    "console": {
+      "signoff_table": {
+        "counts": {
+          "PASS": 0,
+          "PENDING": 12,
+          "FAIL": 0
+        },
+        "rows": [
+          {
+            "n": 1,
+            "status": "PENDING",
+            "title": "Boot / startup milestones (`boot`)"
+          },
+          {
+            "n": 2,
+            "status": "PENDING",
+            "title": "GNM first-light (`gnm_firstlight`)"
+          },
+          {
+            "n": 3,
+            "status": "PENDING",
+            "title": "2D UI first render (`ui_2d`)"
+          },
+          {
+            "n": 4,
+            "status": "PENDING",
+            "title": "Audio output (`audio`)"
+          },
+          {
+            "n": 5,
+            "status": "PENDING",
+            "title": "Video playback (`video`)"
+          },
+          {
+            "n": 6,
+            "status": "PENDING",
+            "title": "DualShock 4 input (`pad`)"
+          },
+          {
+            "n": 7,
+            "status": "PENDING",
+            "title": "Saves (`saves`)"
+          },
+          {
+            "n": 8,
+            "status": "PENDING",
+            "title": "Telemetry and fatal path (`telemetry_fatal`)"
+          },
+          {
+            "n": 9,
+            "status": "PENDING",
+            "title": "On-console CLI commands (`console_commands`)"
+          },
+          {
+            "n": 10,
+            "status": "PENDING",
+            "title": "Console and workstation cleanup (`cleanup`)"
+          },
+          {
+            "n": 11,
+            "status": "PENDING",
+            "title": "Evidence manifest"
+          },
+          {
+            "n": 12,
+            "status": "PENDING",
+            "title": "Workflow evaluation"
+          }
+        ]
+      },
+      "verdict_console_status": "PENDING",
+      "verdict_gates_pass": 0,
+      "verdict_gates_pending": 12,
+      "verdict_gates_fail": 0,
+      "verdict_run_dir_verified": false,
+      "verdict_row_status_counts": {
+        "PASS": 0,
+        "PENDING": 12,
+        "FAIL": 0
+      },
+      "verdict_row_keys_pending": [
+        "audio",
+        "boot",
+        "cleanup",
+        "console_commands",
+        "evidence_manifest",
+        "gnm_firstlight",
+        "pad",
+        "saves",
+        "telemetry_fatal",
+        "ui_2d",
+        "video",
+        "workflow_evaluation"
+      ],
+      "verdict_row_keys_pass": [],
+      "no_console_run_evidence": true
+    },
+    "parity": {
+      "manifest": {
+        "present": true,
+        "entries_total": 6,
+        "entries_original": 0,
+        "entries_original_gate_true": 0,
+        "entries_original_gate_false": 0,
+        "entries_synthetic": 6,
+        "sha256": "5694ad0786955112e5307124fb7086399bec4c2d8bf03a98cfd159087722f637"
+      },
+      "reports": [],
+      "tools": {
+        "run_parity.py": true,
+        "diff.py": true,
+        "import_original_capture.py": false
+      },
+      "original_cache": {
+        "path": "C:\\dgps4-cache\\original",
+        "exists": true,
+        "file_count": 108,
+        "bytes": 1195382739
+      },
+      "parity_closed": false,
+      "real_parity_gap": false
+    },
+    "entry_modules": {
+      "entry_present": true,
+      "entry_markers": {
+        "RuntimeEngine": true,
+        "RuntimeStateTelemetry": true,
+        "D04RenderSink": true,
+        "RecoveredFlowDriver": true,
+        "flow_advance": true,
+        "dispatchEntryFlowInput": false,
+        "just_pressed": false,
+        "engine_tick": true,
+        "exit_requested": true
+      },
+      "host_tests_present": [
+        "tests/ps4_app/test_entry_real_flow.cpp",
+        "tests/ps4_app/test_runtime_real_flow.cpp",
+        "tests/ps4_app/test_runtime_engine.cpp"
+      ],
+      "runtime_docs_present": true,
+      "modules": {
+        "RuntimeStateTelemetry": true,
+        "bcs_runtime": true,
+        "bcs_save": true,
+        "runtime_engine": true,
+        "scene3d": false
+      },
+      "scene3d_files": [],
+      "scene3d_file_count": 0,
+      "input_driven_markers": false,
+      "auto_advance_driver": true
+    },
+    "reports_docs": {
+      "candidate_reports": {
+        "reports/tasks/p28.md": false,
+        "reports/tasks/p30.md": true,
+        "reports/tasks/p85.md": true,
+        "reports/tasks/p89.md": false,
+        "reports/tasks/p91.md": true,
+        "reports/tasks/p93.md": false,
+        "reports/tasks/p94.md": false
+      },
+      "main": {
+        "ref": "origin/main",
+        "tip": "f585f5dc9a8c41484d01be2769638dcebfec9efd",
+        "has_p94_report": false,
+        "canonical_docs": {
+          "docs/ps4/release_signoff.md": {
+            "candidate_sha256": "636bcce186ca60465957b5d26ac7b2044d6bbf090ec7e0251bb3a199c23ced3b",
+            "main_sha256": "90950afc02a1962726485e38bddbe44ad4312d3ef134221c309d78b917eee71c",
+            "same": false,
+            "main_has_cleanroom_marker": true,
+            "main_has_wave5_marker": false
+          },
+          "docs/project_status.md": {
+            "candidate_sha256": "cee15335c04c0747b1251836cd37e7a647f9b994eb6b5214ece3442bd04f8154",
+            "main_sha256": "65f2007f6daada4e10df8a200890fb503e7b1fd2dc2a5e24b1c1e970a62137ec",
+            "same": false,
+            "main_has_cleanroom_marker": false,
+            "main_has_wave5_marker": false
+          },
+          "docs/RELEASE_NOTES.md": {
+            "candidate_sha256": "da1649b7f0bb3c8e3f308acb8f26129649072bbe876591c6d5c6eafb147afbd3",
+            "main_sha256": null,
+            "same": false,
+            "main_has_cleanroom_marker": null,
+            "main_has_wave5_marker": null
+          },
+          "docs/ps4/real_port_plan.md": {
+            "candidate_sha256": "6a3daf847fd2fade5a0eb6e132d3315ac884d455fc8b0bd75bbb9567a8a45661",
+            "main_sha256": "f9a1e463b4c77fd76236c953724a7d265f4773702f9475648c786b35ef966c81",
+            "same": false,
+            "main_has_cleanroom_marker": true,
+            "main_has_wave5_marker": true
+          },
+          "docs/ps4/packaging.md": {
+            "candidate_sha256": "d4cf355db8d0a5286c5915eb6ed0ec4615e81fb5cd55c0686731d85d150becbd",
+            "main_sha256": "102af2362f62a4fd0717f545ecf7c8b6f0ab1138ac3be214af594b5f98caec99",
+            "same": false,
+            "main_has_cleanroom_marker": true,
+            "main_has_wave5_marker": false
+          }
+        },
+        "stale_cleanroom_docs": [
+          "docs/ps4/release_signoff.md",
+          "docs/ps4/real_port_plan.md",
+          "docs/ps4/packaging.md"
+        ]
+      },
+      "dispositions": {
+        "present": true,
+        "path": "analysis/release_gate/final/release_gaps_wave5_agent11.json",
+        "sha256": "36cf8186e92b86811084a6f2fbf070394383aabaa7806280f318101d9091f4a4",
+        "summary": {
+          "blockers_by_disposition": {
+            "hardware_pending": 1,
+            "partially_addressed_on_branch": 6,
+            "resolved_on_branch": 0,
+            "still_open": 1,
+            "verified_documented_limitation": 0
+          },
+          "claimed_tasks": 6,
+          "done_tasks_cited": 66,
+          "done_tasks_evidence": 79,
+          "done_tasks_not_cited": [
+            "p01",
+            "p02",
+            "p14",
+            "p39",
+            "p49",
+            "p50",
+            "p52",
+            "p58",
+            "p76",
+            "p78",
+            "p79",
+            "p80",
+            "p83"
+          ],
+          "hardware": {
+            "console_reachable": false,
+            "hardware_evidence_observed": false,
+            "signoff_gates_fail": 0,
+            "signoff_gates_pass": 0,
+            "signoff_gates_pending": 12,
+            "signoff_gates_total": 12,
+            "signoff_record_complete": false
+          },
+          "items_by_disposition": {
+            "hardware_pending": 6,
+            "partially_addressed_on_branch": 37,
+            "resolved_on_branch": 9,
+            "still_open": 7,
+            "verified_documented_limitation": 7
+          },
+          "items_by_disposition_ids": {
+            "hardware_pending": [
+              "LOC-03",
+              "AUD-01",
+              "VID-02",
+              "INPUT-02",
+              "TELE-01",
+              "TELE-03"
+            ],
+            "partially_addressed_on_branch": [
+              "BOOT-02",
+              "BOOT-03",
+              "BOOT-04",
+              "LOC-02",
+              "AUD-03",
+              "AUD-04",
+              "VID-03",
+              "VID-04",
+              "UI-02",
+              "UI-03",
+              "UI-04",
+              "UI-05",
+              "GAME-01",
+              "GAME-02",
+              "SEARCH-01",
+              "SEARCH-03",
+              "SCORE-01",
+              "SCORE-02",
+              "SCORE-03",
+              "SCORE-04",
+              "FAM-01",
+              "FAM-03",
+              "FAM-04",
+              "EVT-03",
+              "SAVE-02",
+              "SAVE-04",
+              "SAVE-05",
+              "INPUT-01",
+              "REND-01",
+              "REND-03",
+              "REND-04",
+              "PKG-01",
+              "PKG-02",
+              "PKG-04",
+              "PKG-05",
+              "TELE-02",
+              "TELE-05"
+            ],
+            "resolved_on_branch": [
+              "LOC-04",
+              "VID-01",
+              "VID-05",
+              "UI-01",
+              "FAM-02",
+              "EVT-01",
+              "SAVE-01",
+              "INPUT-03",
+              "REND-02"
+            ],
+            "still_open": [
+              "BOOT-01",
+              "BOOT-05",
+              "AUD-02",
+              "GAME-04",
+              "SEARCH-04",
+              "EVT-04",
+              "TELE-04"
+            ],
+            "verified_documented_limitation": [
+              "LOC-01",
+              "GAME-03",
+              "SEARCH-02",
+              "EVT-02",
+              "SAVE-03",
+              "INPUT-04",
+              "PKG-03"
+            ]
+          },
+          "items_by_subsystem": {
+            "audio": {
+              "hardware_pending": 1,
+              "partially_addressed_on_branch": 2,
+              "resolved_on_branch": 0,
+              "still_open": 1,
+              "verified_documented_limitation": 0
+            },
+            "boot_title": {
+              "hardware_pending": 0,
+              "partially_addressed_on_branch": 3,
+              "resolved_on_branch": 0,
+              "still_open": 2,
+              "verified_documented_limitation": 0
+            },
+            "eventscript_flows": {
+              "hardware_pending": 0,
+              "partially_addressed_on_branch": 1,
+              "resolved_on_branch": 1,
+              "still_open": 1,
+              "verified_documented_limitation": 1
+            },
+            "fam_tricks": {
+              "hardware_pending": 0,
+              "partially_addressed_on_branch": 3,
+              "resolved_on_branch": 1,
+              "still_open": 0,
+              "verified_documented_limitation": 0
+            },
+            "gameplay_rules": {
+              "hardware_pending": 0,
+              "partially_addressed_on_branch": 2,
+              "resolved_on_branch": 0,
+              "still_open": 1,
+              "verified_documented_limitation": 1
+            },
+            "input": {
+              "hardware_pending": 1,
+              "partially_addressed_on_branch": 1,
+              "resolved_on_branch": 1,
+              "still_open": 0,
+              "verified_documented_limitation": 1
+            },
+            "localization_fonts": {
+              "hardware_pending": 1,
+              "partially_addressed_on_branch": 1,
+              "resolved_on_branch": 1,
+              "still_open": 0,
+              "verified_documented_limitation": 1
+            },
+            "packaging": {
+              "hardware_pending": 0,
+              "partially_addressed_on_branch": 4,
+              "resolved_on_branch": 0,
+              "still_open": 0,
+              "verified_documented_limitation": 1
+            },
+            "renderer": {
+              "hardware_pending": 0,
+              "partially_addressed_on_branch": 3,
+              "resolved_on_branch": 1,
+              "still_open": 0,
+              "verified_documented_limitation": 0
+            },
+            "saves_settings": {
+              "hardware_pending": 0,
+              "partially_addressed_on_branch": 3,
+              "resolved_on_branch": 1,
+              "still_open": 0,
+              "verified_documented_limitation": 1
+            },
+            "scoring_result": {
+              "hardware_pending": 0,
+              "partially_addressed_on_branch": 4,
+              "resolved_on_branch": 0,
+              "still_open": 0,
+              "verified_documented_limitation": 0
+            },
+            "search": {
+              "hardware_pending": 0,
+              "partially_addressed_on_branch": 2,
+              "resolved_on_branch": 0,
+              "still_open": 1,
+              "verified_documented_limitation": 1
+            },
+            "telemetry": {
+              "hardware_pending": 2,
+              "partially_addressed_on_branch": 2,
+              "resolved_on_branch": 0,
+              "still_open": 1,
+              "verified_documented_limitation": 0
+            },
+            "ui_screens": {
+              "hardware_pending": 0,
+              "partially_addressed_on_branch": 4,
+              "resolved_on_branch": 1,
+              "still_open": 0,
+              "verified_documented_limitation": 0
+            },
+            "video": {
+              "hardware_pending": 1,
+              "partially_addressed_on_branch": 2,
+              "resolved_on_branch": 2,
+              "still_open": 0,
+              "verified_documented_limitation": 0
+            }
+          },
+          "items_by_subsystem_ids": {
+            "audio": {
+              "hardware_pending": [
+                "AUD-01"
+              ],
+              "partially_addressed_on_branch": [
+                "AUD-03",
+                "AUD-04"
+              ],
+              "resolved_on_branch": [],
+              "still_open": [
+                "AUD-02"
+              ],
+              "verified_documented_limitation": []
+            },
+            "boot_title": {
+              "hardware_pending": [],
+              "partially_addressed_on_branch": [
+                "BOOT-02",
+                "BOOT-03",
+                "BOOT-04"
+              ],
+              "resolved_on_branch": [],
+              "still_open": [
+                "BOOT-01",
+                "BOOT-05"
+              ],
+              "verified_documented_limitation": []
+            },
+            "eventscript_flows": {
+              "hardware_pending": [],
+              "partially_addressed_on_branch": [
+                "EVT-03"
+              ],
+              "resolved_on_branch": [
+                "EVT-01"
+              ],
+              "still_open": [
+                "EVT-04"
+              ],
+              "verified_documented_limitation": [
+                "EVT-02"
+              ]
+            },
+            "fam_tricks": {
+              "hardware_pending": [],
+              "partially_addressed_on_branch": [
+                "FAM-01",
+                "FAM-03",
+                "FAM-04"
+              ],
+              "resolved_on_branch": [
+                "FAM-02"
+              ],
+              "still_open": [],
+              "verified_documented_limitation": []
+            },
+            "gameplay_rules": {
+              "hardware_pending": [],
+              "partially_addressed_on_branch": [
+                "GAME-01",
+                "GAME-02"
+              ],
+              "resolved_on_branch": [],
+              "still_open": [
+                "GAME-04"
+              ],
+              "verified_documented_limitation": [
+                "GAME-03"
+              ]
+            },
+            "input": {
+              "hardware_pending": [
+                "INPUT-02"
+              ],
+              "partially_addressed_on_branch": [
+                "INPUT-01"
+              ],
+              "resolved_on_branch": [
+                "INPUT-03"
+              ],
+              "still_open": [],
+              "verified_documented_limitation": [
+                "INPUT-04"
+              ]
+            },
+            "localization_fonts": {
+              "hardware_pending": [
+                "LOC-03"
+              ],
+              "partially_addressed_on_branch": [
+                "LOC-02"
+              ],
+              "resolved_on_branch": [
+                "LOC-04"
+              ],
+              "still_open": [],
+              "verified_documented_limitation": [
+                "LOC-01"
+              ]
+            },
+            "packaging": {
+              "hardware_pending": [],
+              "partially_addressed_on_branch": [
+                "PKG-01",
+                "PKG-02",
+                "PKG-04",
+                "PKG-05"
+              ],
+              "resolved_on_branch": [],
+              "still_open": [],
+              "verified_documented_limitation": [
+                "PKG-03"
+              ]
+            },
+            "renderer": {
+              "hardware_pending": [],
+              "partially_addressed_on_branch": [
+                "REND-01",
+                "REND-03",
+                "REND-04"
+              ],
+              "resolved_on_branch": [
+                "REND-02"
+              ],
+              "still_open": [],
+              "verified_documented_limitation": []
+            },
+            "saves_settings": {
+              "hardware_pending": [],
+              "partially_addressed_on_branch": [
+                "SAVE-02",
+                "SAVE-04",
+                "SAVE-05"
+              ],
+              "resolved_on_branch": [
+                "SAVE-01"
+              ],
+              "still_open": [],
+              "verified_documented_limitation": [
+                "SAVE-03"
+              ]
+            },
+            "scoring_result": {
+              "hardware_pending": [],
+              "partially_addressed_on_branch": [
+                "SCORE-01",
+                "SCORE-02",
+                "SCORE-03",
+                "SCORE-04"
+              ],
+              "resolved_on_branch": [],
+              "still_open": [],
+              "verified_documented_limitation": []
+            },
+            "search": {
+              "hardware_pending": [],
+              "partially_addressed_on_branch": [
+                "SEARCH-01",
+                "SEARCH-03"
+              ],
+              "resolved_on_branch": [],
+              "still_open": [
+                "SEARCH-04"
+              ],
+              "verified_documented_limitation": [
+                "SEARCH-02"
+              ]
+            },
+            "telemetry": {
+              "hardware_pending": [
+                "TELE-01",
+                "TELE-03"
+              ],
+              "partially_addressed_on_branch": [
+                "TELE-02",
+                "TELE-05"
+              ],
+              "resolved_on_branch": [],
+              "still_open": [
+                "TELE-04"
+              ],
+              "verified_documented_limitation": []
+            },
+            "ui_screens": {
+              "hardware_pending": [],
+              "partially_addressed_on_branch": [
+                "UI-02",
+                "UI-03",
+                "UI-04",
+                "UI-05"
+              ],
+              "resolved_on_branch": [
+                "UI-01"
+              ],
+              "still_open": [],
+              "verified_documented_limitation": []
+            },
+            "video": {
+              "hardware_pending": [
+                "VID-02"
+              ],
+              "partially_addressed_on_branch": [
+                "VID-03",
+                "VID-04"
+              ],
+              "resolved_on_branch": [
+                "VID-01",
+                "VID-05"
+              ],
+              "still_open": [],
+              "verified_documented_limitation": []
+            }
+          },
+          "items_total": 66,
+          "subsystems_total": 15,
+          "top_blockers_total": 8
+        },
+        "hardware_truth": {
+          "console_reachable": false,
+          "hardware_evidence_observed": false,
+          "note": "p31: 8,186 hosts x 4 ports = 32,744 attempts, 0 open endpoints; 0 PASS / 12 PENDING / 0 FAIL; no verified run dir exists on the tree or in the fleet.",
+          "signoff_gates_fail": 0,
+          "signoff_gates_pass": 0,
+          "signoff_gates_pending": 12,
+          "signoff_gates_total": 12,
+          "source_tasks": [
+            "p31",
+            "p68",
+            "p36"
+          ]
+        },
+        "origin_main": {
+          "head_sha": "b4cdd43c996259a14821763893b747446bc8d85f",
+          "note": "origin/main contains 0 reports/tasks/p*.md wave-5 reports and no wave-5 integration; all wave-5 deliverables cited here exist only on task branches.",
+          "wave5_merges_on_main": false,
+          "wave5_reports_merged": 0
+        }
+      }
+    }
+  },
+  "upstream": {
+    "p28": {
+      "ref": "origin/agent-13/p28",
+      "available": true,
+      "tip": "5b7ab1b07b5f04fcf86195ee2310b7a5bc1a377f",
+      "has_report": true
+    },
+    "p30": {
+      "ref": "origin/agent-4/p30",
+      "available": true,
+      "tip": "75e58829e1b0ba9230b0bef297bdadaef59a6fe2",
+      "has_report": true
+    },
+    "p89": {
+      "ref": "origin/agent-34/p89",
+      "available": true,
+      "tip": "890d7b8bceefdf1aeaf585f7be9f4bef2dd9d792",
+      "has_report": true,
+      "manifest_original_entries": 3,
+      "manifest_original_gate_true": 0
+    },
+    "p92": {
+      "ref": "origin/agent-48/p92",
+      "available": true,
+      "tip": "078516f5b2bb18b582b5f602115b110b82889f88",
+      "has_report": true
+    },
+    "p93": {
+      "ref": "origin/agent-51/p93",
+      "available": true,
+      "tip": "ff5790befac2ea1b86a73427115a0962c0cf34d8",
+      "has_report": false
+    },
+    "p94": {
+      "ref": "origin/agent-35/p94",
+      "available": true,
+      "tip": "b4b9ec5624387b9de6a8acc46826305d808022c2",
+      "has_report": true
+    },
+    "main": {
+      "ref": "origin/main",
+      "available": true,
+      "tip": "f585f5dc9a8c41484d01be2769638dcebfec9efd",
+      "has_report": false,
+      "p30_ancestor_of_main": false,
+      "main_has_p30_report": false,
+      "main_has_p94_report": false,
+      "main_signoff_has_cleanroom": true
+    }
+  },
+  "summary": {
+    "baseline_blocker_count": 15,
+    "closed": 3,
+    "partial": 3,
+    "open": 9,
+    "remaining_not_closed": 12,
+    "fresh_gate_exit_code": 2,
+    "fresh_gate_status": "BLOCKED",
+    "fresh_gate_blockers_count": 15,
+    "evidence_bundle_stale_vs_candidate": true,
+    "release_ready_permitted": false,
+    "recommended_verdict": "BLOCKED",
+    "note": "Fresh release_gate status is included as a signal only; the candidate evidence bundle is stale unless regenerated on the candidate head and verified with --require-fresh-evidence."
+  },
+  "blockers": [
+    {
+      "index": 1,
+      "id": "B01",
+      "component": "release_artifacts",
+      "baseline_text": "published PKG v2 embeds p21 GNM-ON ELF 796913c1cd43c978765925d1bd8e4a6f176817a3401493d58fce56aed5aca92c (4,212,768 B) with zero p29 device-marker emitters and no p28 runtime: v2.1 repack required",
+      "status": "OPEN",
+      "closed": false,
+      "evidence": {
+        "release_v21": {
+          "evidence_json_files": 28,
+          "live_release_verification_present": true,
+          "live_release_verdict": {
+            "bundle_failed_checks": [],
+            "bundle_release_verified": true,
+            "exit_code": 3,
+            "final_runtime_blocker": "v2.1 repack: build p29+p28(+p21 GNM-ON) runtime ELF, re-run full-mode package with PS4_ELF/PS4_SHADER_DIR, verify, publish as new tag",
+            "live_assets_verified": true,
+            "pkg_failed_checks": [],
+            "pkg_release_verified": true,
+            "published_pkg_contains_final_runtime": false,
+            "repack_required": true,
+            "status": "ARTIFACTS_VERIFIED_FINAL_RUNTIME_REPACK_PENDING"
+          },
+          "published_pkg_contains_final_runtime_true_in": [],
+          "repack_required_false_in": [],
+          "files_mentioning_v21": []
+        }
+      },
+      "note": "no published v2.1 PKG with final runtime proof"
+    },
+    {
+      "index": 2,
+      "id": "B02",
+      "component": "release_artifacts",
+      "baseline_text": "0/12 console hardware sign-off gates PASS (all PENDING; no PS4 console run)",
+      "status": "OPEN",
+      "closed": false,
+      "evidence": {
+        "console": {
+          "signoff_table": {
+            "counts": {
+              "PASS": 0,
+              "PENDING": 12,
+              "FAIL": 0
+            },
+            "rows": [
+              {
+                "n": 1,
+                "status": "PENDING",
+                "title": "Boot / startup milestones (`boot`)"
+              },
+              {
+                "n": 2,
+                "status": "PENDING",
+                "title": "GNM first-light (`gnm_firstlight`)"
+              },
+              {
+                "n": 3,
+                "status": "PENDING",
+                "title": "2D UI first render (`ui_2d`)"
+              },
+              {
+                "n": 4,
+                "status": "PENDING",
+                "title": "Audio output (`audio`)"
+              },
+              {
+                "n": 5,
+                "status": "PENDING",
+                "title": "Video playback (`video`)"
+              },
+              {
+                "n": 6,
+                "status": "PENDING",
+                "title": "DualShock 4 input (`pad`)"
+              },
+              {
+                "n": 7,
+                "status": "PENDING",
+                "title": "Saves (`saves`)"
+              },
+              {
+                "n": 8,
+                "status": "PENDING",
+                "title": "Telemetry and fatal path (`telemetry_fatal`)"
+              },
+              {
+                "n": 9,
+                "status": "PENDING",
+                "title": "On-console CLI commands (`console_commands`)"
+              },
+              {
+                "n": 10,
+                "status": "PENDING",
+                "title": "Console and workstation cleanup (`cleanup`)"
+              },
+              {
+                "n": 11,
+                "status": "PENDING",
+                "title": "Evidence manifest"
+              },
+              {
+                "n": 12,
+                "status": "PENDING",
+                "title": "Workflow evaluation"
+              }
+            ]
+          },
+          "verdict_console_status": "PENDING",
+          "verdict_gates_pass": 0,
+          "verdict_gates_pending": 12,
+          "verdict_gates_fail": 0,
+          "verdict_run_dir_verified": false,
+          "verdict_row_status_counts": {
+            "PASS": 0,
+            "PENDING": 12,
+            "FAIL": 0
+          },
+          "verdict_row_keys_pending": [
+            "audio",
+            "boot",
+            "cleanup",
+            "console_commands",
+            "evidence_manifest",
+            "gnm_firstlight",
+            "pad",
+            "saves",
+            "telemetry_fatal",
+            "ui_2d",
+            "video",
+            "workflow_evaluation"
+          ],
+          "verdict_row_keys_pass": [],
+          "no_console_run_evidence": true
+        }
+      },
+      "note": "0/12 console gates PASS; all PENDING/no verified PS4 run dir"
+    },
+    {
+      "index": 3,
+      "id": "B03",
+      "component": "parity_original",
+      "baseline_text": "0 original golden traces / 0 real original-vs-port screenshot pairs; only synthetic fixtures pass",
+      "status": "OPEN",
+      "closed": false,
+      "evidence": {
+        "parity": {
+          "manifest": {
+            "present": true,
+            "entries_total": 6,
+            "entries_original": 0,
+            "entries_original_gate_true": 0,
+            "entries_original_gate_false": 0,
+            "entries_synthetic": 6,
+            "sha256": "5694ad0786955112e5307124fb7086399bec4c2d8bf03a98cfd159087722f637"
+          },
+          "reports": [],
+          "tools": {
+            "run_parity.py": true,
+            "diff.py": true,
+            "import_original_capture.py": false
+          }
+        }
+      },
+      "note": "0 source=original goldens / no port-vs-original parity report in candidate tree"
+    },
+    {
+      "index": 4,
+      "id": "B04",
+      "component": "parity_original",
+      "baseline_text": "p14 parity tool not merged into candidate tree; original game cache not present on this host",
+      "status": "CLOSED",
+      "closed": true,
+      "evidence": {
+        "parity_tools": {
+          "run_parity.py": true,
+          "diff.py": true,
+          "import_original_capture.py": false
+        },
+        "original_cache": {
+          "path": "C:\\dgps4-cache\\original",
+          "exists": true,
+          "file_count": 108,
+          "bytes": 1195382739
+        }
+      },
+      "note": "p14 tool present=True; original cache present=True on audit host"
+    },
+    {
+      "index": 5,
+      "id": "B05",
+      "component": "no_placeholder",
+      "baseline_text": "44 blocker + 41 warning wave-5 placeholder/stub findings remain (85 total, 10/10 rules triggered)",
+      "status": "PARTIAL",
+      "closed": false,
+      "evidence": {
+        "scan": {
+          "status": "FAIL",
+          "blockers": 44,
+          "warnings": 36,
+          "findings": 80,
+          "rules_triggered": 9,
+          "rules_total": 10,
+          "files_scanned": 279
+        },
+        "scan_exit": 1
+      },
+      "note": "strict scan exit=1 blockers=44 warnings=36 findings=80 rules=9/10 (baseline 44/41/85 10/10)"
+    },
+    {
+      "index": 6,
+      "id": "B06",
+      "component": "p28_runtime",
+      "baseline_text": "origin/agent-13/p28 @ 20ad5406c6 is WIP with no reports/tasks/p28.md",
+      "status": "PARTIAL",
+      "closed": false,
+      "evidence": {
+        "p28_upstream": {
+          "ref": "origin/agent-13/p28",
+          "available": true,
+          "tip": "5b7ab1b07b5f04fcf86195ee2310b7a5bc1a377f",
+          "has_report": true
+        },
+        "candidate_report": false
+      },
+      "note": "candidate p28 report=False; upstream p28 report=True"
+    },
+    {
+      "index": 7,
+      "id": "B07",
+      "component": "p28_runtime",
+      "baseline_text": "ps4_entry.cpp on owner branch does not wire RuntimeEngine / real-flow host driver; entry audit remains 2/10 source (boot/gameplay/ui/story_event real-flow symbols missing)",
+      "status": "CLOSED",
+      "closed": true,
+      "evidence": {
+        "entry_modules": {
+          "entry_present": true,
+          "entry_markers": {
+            "RuntimeEngine": true,
+            "RuntimeStateTelemetry": true,
+            "D04RenderSink": true,
+            "RecoveredFlowDriver": true,
+            "flow_advance": true,
+            "dispatchEntryFlowInput": false,
+            "just_pressed": false,
+            "engine_tick": true,
+            "exit_requested": true
+          },
+          "host_tests_present": [
+            "tests/ps4_app/test_entry_real_flow.cpp",
+            "tests/ps4_app/test_runtime_real_flow.cpp",
+            "tests/ps4_app/test_runtime_engine.cpp"
+          ],
+          "runtime_docs_present": true,
+          "modules": {
+            "RuntimeStateTelemetry": true,
+            "bcs_runtime": true,
+            "bcs_save": true,
+            "runtime_engine": true,
+            "scene3d": false
+          },
+          "scene3d_files": [],
+          "scene3d_file_count": 0,
+          "input_driven_markers": false,
+          "auto_advance_driver": true
+        }
+      },
+      "note": "RuntimeEngine wired in ps4_entry.cpp + host entry test; CAVEAT: auto-advance RecoveredFlowDriver present (input-driven flow not yet on this candidate)"
+    },
+    {
+      "index": 8,
+      "id": "B08",
+      "component": "p28_runtime",
+      "baseline_text": "p28 recovered runtime modules (RuntimeStateTelemetry, bcs_runtime, scene3d, bcs_save) are on owner branch only and absent from the p85 candidate tree",
+      "status": "PARTIAL",
+      "closed": false,
+      "evidence": {
+        "modules": {
+          "RuntimeStateTelemetry": true,
+          "bcs_runtime": true,
+          "bcs_save": true,
+          "runtime_engine": true,
+          "scene3d": false
+        },
+        "scene3d_files": [],
+        "p28_upstream": {
+          "ref": "origin/agent-13/p28",
+          "available": true,
+          "tip": "5b7ab1b07b5f04fcf86195ee2310b7a5bc1a377f",
+          "has_report": true
+        }
+      },
+      "note": "3/4 modules present in candidate: {'RuntimeStateTelemetry': True, 'bcs_runtime': True, 'bcs_save': True, 'runtime_engine': True, 'scene3d': False}"
+    },
+    {
+      "index": 9,
+      "id": "B09",
+      "component": "p28_runtime",
+      "baseline_text": "no runtime_engine.* or docs/ps4/runtime_entry_v2.md on owner branch; agent-9 host test exists only on agent-9/help-p28 and is not integrated",
+      "status": "CLOSED",
+      "closed": true,
+      "evidence": {
+        "runtime_engine": true,
+        "docs": true,
+        "host_tests": [
+          "tests/ps4_app/test_entry_real_flow.cpp",
+          "tests/ps4_app/test_runtime_real_flow.cpp",
+          "tests/ps4_app/test_runtime_engine.cpp"
+        ]
+      },
+      "note": "runtime_engine=True docs=True host_tests=['tests/ps4_app/test_entry_real_flow.cpp', 'tests/ps4_app/test_runtime_real_flow.cpp', 'tests/ps4_app/test_runtime_engine.cpp']"
+    },
+    {
+      "index": 10,
+      "id": "B10",
+      "component": "p30_release",
+      "baseline_text": "v2.1 repack with final p29+p28 runtime required (published PKG embeds p21 ELF 796913c1)",
+      "status": "OPEN",
+      "closed": false,
+      "evidence": {
+        "release_v21": {
+          "evidence_json_files": 28,
+          "live_release_verification_present": true,
+          "live_release_verdict": {
+            "bundle_failed_checks": [],
+            "bundle_release_verified": true,
+            "exit_code": 3,
+            "final_runtime_blocker": "v2.1 repack: build p29+p28(+p21 GNM-ON) runtime ELF, re-run full-mode package with PS4_ELF/PS4_SHADER_DIR, verify, publish as new tag",
+            "live_assets_verified": true,
+            "pkg_failed_checks": [],
+            "pkg_release_verified": true,
+            "published_pkg_contains_final_runtime": false,
+            "repack_required": true,
+            "status": "ARTIFACTS_VERIFIED_FINAL_RUNTIME_REPACK_PENDING"
+          },
+          "published_pkg_contains_final_runtime_true_in": [],
+          "repack_required_false_in": [],
+          "files_mentioning_v21": []
+        }
+      },
+      "note": "no published v2.1 PKG with final runtime proof"
+    },
+    {
+      "index": 11,
+      "id": "B11",
+      "component": "p30_release",
+      "baseline_text": "agent-4/p30 @75e5882 unmerged into main 4d32e97",
+      "status": "OPEN",
+      "closed": false,
+      "evidence": {
+        "main": {
+          "ref": "origin/main",
+          "available": true,
+          "tip": "f585f5dc9a8c41484d01be2769638dcebfec9efd",
+          "has_report": false,
+          "p30_ancestor_of_main": false,
+          "main_has_p30_report": false,
+          "main_has_p94_report": false,
+          "main_signoff_has_cleanroom": true
+        },
+        "p30_upstream": {
+          "ref": "origin/agent-4/p30",
+          "available": true,
+          "tip": "75e58829e1b0ba9230b0bef297bdadaef59a6fe2",
+          "has_report": true
+        }
+      },
+      "note": "main=f585f5dc9a8c41484d01be2769638dcebfec9efd p30_ancestor_of_main=False main_has_p30_report=False"
+    },
+    {
+      "index": 12,
+      "id": "B12",
+      "component": "docs_claims",
+      "baseline_text": "0/12 console gates PASS; 12 PENDING with no PS4 hardware evidence",
+      "status": "OPEN",
+      "closed": false,
+      "evidence": {
+        "console": {
+          "signoff_table": {
+            "counts": {
+              "PASS": 0,
+              "PENDING": 12,
+              "FAIL": 0
+            },
+            "rows": [
+              {
+                "n": 1,
+                "status": "PENDING",
+                "title": "Boot / startup milestones (`boot`)"
+              },
+              {
+                "n": 2,
+                "status": "PENDING",
+                "title": "GNM first-light (`gnm_firstlight`)"
+              },
+              {
+                "n": 3,
+                "status": "PENDING",
+                "title": "2D UI first render (`ui_2d`)"
+              },
+              {
+                "n": 4,
+                "status": "PENDING",
+                "title": "Audio output (`audio`)"
+              },
+              {
+                "n": 5,
+                "status": "PENDING",
+                "title": "Video playback (`video`)"
+              },
+              {
+                "n": 6,
+                "status": "PENDING",
+                "title": "DualShock 4 input (`pad`)"
+              },
+              {
+                "n": 7,
+                "status": "PENDING",
+                "title": "Saves (`saves`)"
+              },
+              {
+                "n": 8,
+                "status": "PENDING",
+                "title": "Telemetry and fatal path (`telemetry_fatal`)"
+              },
+              {
+                "n": 9,
+                "status": "PENDING",
+                "title": "On-console CLI commands (`console_commands`)"
+              },
+              {
+                "n": 10,
+                "status": "PENDING",
+                "title": "Console and workstation cleanup (`cleanup`)"
+              },
+              {
+                "n": 11,
+                "status": "PENDING",
+                "title": "Evidence manifest"
+              },
+              {
+                "n": 12,
+                "status": "PENDING",
+                "title": "Workflow evaluation"
+              }
+            ]
+          },
+          "verdict_console_status": "PENDING",
+          "verdict_gates_pass": 0,
+          "verdict_gates_pending": 12,
+          "verdict_gates_fail": 0,
+          "verdict_run_dir_verified": false,
+          "verdict_row_status_counts": {
+            "PASS": 0,
+            "PENDING": 12,
+            "FAIL": 0
+          },
+          "verdict_row_keys_pending": [
+            "audio",
+            "boot",
+            "cleanup",
+            "console_commands",
+            "evidence_manifest",
+            "gnm_firstlight",
+            "pad",
+            "saves",
+            "telemetry_fatal",
+            "ui_2d",
+            "video",
+            "workflow_evaluation"
+          ],
+          "verdict_row_keys_pass": [],
+          "no_console_run_evidence": true
+        }
+      },
+      "note": "0/12 console gates PASS; all PENDING/no verified PS4 run dir"
+    },
+    {
+      "index": 13,
+      "id": "B13",
+      "component": "docs_claims",
+      "baseline_text": "canonical docs/register reconciliation is branch-local; origin/main 4d32e97 (b4cdd43c + 2 fleet doc commits) retains stale wave-4 claims",
+      "status": "OPEN",
+      "closed": false,
+      "evidence": {
+        "main": {
+          "ref": "origin/main",
+          "tip": "f585f5dc9a8c41484d01be2769638dcebfec9efd",
+          "has_p94_report": false,
+          "canonical_docs": {
+            "docs/ps4/release_signoff.md": {
+              "candidate_sha256": "636bcce186ca60465957b5d26ac7b2044d6bbf090ec7e0251bb3a199c23ced3b",
+              "main_sha256": "90950afc02a1962726485e38bddbe44ad4312d3ef134221c309d78b917eee71c",
+              "same": false,
+              "main_has_cleanroom_marker": true,
+              "main_has_wave5_marker": false
+            },
+            "docs/project_status.md": {
+              "candidate_sha256": "cee15335c04c0747b1251836cd37e7a647f9b994eb6b5214ece3442bd04f8154",
+              "main_sha256": "65f2007f6daada4e10df8a200890fb503e7b1fd2dc2a5e24b1c1e970a62137ec",
+              "same": false,
+              "main_has_cleanroom_marker": false,
+              "main_has_wave5_marker": false
+            },
+            "docs/RELEASE_NOTES.md": {
+              "candidate_sha256": "da1649b7f0bb3c8e3f308acb8f26129649072bbe876591c6d5c6eafb147afbd3",
+              "main_sha256": null,
+              "same": false,
+              "main_has_cleanroom_marker": null,
+              "main_has_wave5_marker": null
+            },
+            "docs/ps4/real_port_plan.md": {
+              "candidate_sha256": "6a3daf847fd2fade5a0eb6e132d3315ac884d455fc8b0bd75bbb9567a8a45661",
+              "main_sha256": "f9a1e463b4c77fd76236c953724a7d265f4773702f9475648c786b35ef966c81",
+              "same": false,
+              "main_has_cleanroom_marker": true,
+              "main_has_wave5_marker": true
+            },
+            "docs/ps4/packaging.md": {
+              "candidate_sha256": "d4cf355db8d0a5286c5915eb6ed0ec4615e81fb5cd55c0686731d85d150becbd",
+              "main_sha256": "102af2362f62a4fd0717f545ecf7c8b6f0ab1138ac3be214af594b5f98caec99",
+              "same": false,
+              "main_has_cleanroom_marker": true,
+              "main_has_wave5_marker": false
+            }
+          },
+          "stale_cleanroom_docs": [
+            "docs/ps4/release_signoff.md",
+            "docs/ps4/real_port_plan.md",
+            "docs/ps4/packaging.md"
+          ]
+        },
+        "main_upstream": {
+          "ref": "origin/main",
+          "available": true,
+          "tip": "f585f5dc9a8c41484d01be2769638dcebfec9efd",
+          "has_report": false,
+          "p30_ancestor_of_main": false,
+          "main_has_p30_report": false,
+          "main_has_p94_report": false,
+          "main_signoff_has_cleanroom": true
+        }
+      },
+      "note": "p94 report candidate=False main=f585f5dc9a8c41484d01be2769638dcebfec9efd main_has_p94=False main_cleanroom_docs=['docs/ps4/release_signoff.md', 'docs/ps4/real_port_plan.md', 'docs/ps4/packaging.md']"
+    },
+    {
+      "index": 14,
+      "id": "B14",
+      "component": "docs_claims",
+      "baseline_text": "66-items dispositions: 37 partially addressed, 7 still open, 9 resolved on branch only, 6 hardware pending",
+      "status": "OPEN",
+      "closed": false,
+      "evidence": {
+        "dispositions": {
+          "present": true,
+          "path": "analysis/release_gate/final/release_gaps_wave5_agent11.json",
+          "sha256": "36cf8186e92b86811084a6f2fbf070394383aabaa7806280f318101d9091f4a4",
+          "summary": {
+            "blockers_by_disposition": {
+              "hardware_pending": 1,
+              "partially_addressed_on_branch": 6,
+              "resolved_on_branch": 0,
+              "still_open": 1,
+              "verified_documented_limitation": 0
+            },
+            "claimed_tasks": 6,
+            "done_tasks_cited": 66,
+            "done_tasks_evidence": 79,
+            "done_tasks_not_cited": [
+              "p01",
+              "p02",
+              "p14",
+              "p39",
+              "p49",
+              "p50",
+              "p52",
+              "p58",
+              "p76",
+              "p78",
+              "p79",
+              "p80",
+              "p83"
+            ],
+            "hardware": {
+              "console_reachable": false,
+              "hardware_evidence_observed": false,
+              "signoff_gates_fail": 0,
+              "signoff_gates_pass": 0,
+              "signoff_gates_pending": 12,
+              "signoff_gates_total": 12,
+              "signoff_record_complete": false
+            },
+            "items_by_disposition": {
+              "hardware_pending": 6,
+              "partially_addressed_on_branch": 37,
+              "resolved_on_branch": 9,
+              "still_open": 7,
+              "verified_documented_limitation": 7
+            },
+            "items_by_disposition_ids": {
+              "hardware_pending": [
+                "LOC-03",
+                "AUD-01",
+                "VID-02",
+                "INPUT-02",
+                "TELE-01",
+                "TELE-03"
+              ],
+              "partially_addressed_on_branch": [
+                "BOOT-02",
+                "BOOT-03",
+                "BOOT-04",
+                "LOC-02",
+                "AUD-03",
+                "AUD-04",
+                "VID-03",
+                "VID-04",
+                "UI-02",
+                "UI-03",
+                "UI-04",
+                "UI-05",
+                "GAME-01",
+                "GAME-02",
+                "SEARCH-01",
+                "SEARCH-03",
+                "SCORE-01",
+                "SCORE-02",
+                "SCORE-03",
+                "SCORE-04",
+                "FAM-01",
+                "FAM-03",
+                "FAM-04",
+                "EVT-03",
+                "SAVE-02",
+                "SAVE-04",
+                "SAVE-05",
+                "INPUT-01",
+                "REND-01",
+                "REND-03",
+                "REND-04",
+                "PKG-01",
+                "PKG-02",
+                "PKG-04",
+                "PKG-05",
+                "TELE-02",
+                "TELE-05"
+              ],
+              "resolved_on_branch": [
+                "LOC-04",
+                "VID-01",
+                "VID-05",
+                "UI-01",
+                "FAM-02",
+                "EVT-01",
+                "SAVE-01",
+                "INPUT-03",
+                "REND-02"
+              ],
+              "still_open": [
+                "BOOT-01",
+                "BOOT-05",
+                "AUD-02",
+                "GAME-04",
+                "SEARCH-04",
+                "EVT-04",
+                "TELE-04"
+              ],
+              "verified_documented_limitation": [
+                "LOC-01",
+                "GAME-03",
+                "SEARCH-02",
+                "EVT-02",
+                "SAVE-03",
+                "INPUT-04",
+                "PKG-03"
+              ]
+            },
+            "items_by_subsystem": {
+              "audio": {
+                "hardware_pending": 1,
+                "partially_addressed_on_branch": 2,
+                "resolved_on_branch": 0,
+                "still_open": 1,
+                "verified_documented_limitation": 0
+              },
+              "boot_title": {
+                "hardware_pending": 0,
+                "partially_addressed_on_branch": 3,
+                "resolved_on_branch": 0,
+                "still_open": 2,
+                "verified_documented_limitation": 0
+              },
+              "eventscript_flows": {
+                "hardware_pending": 0,
+                "partially_addressed_on_branch": 1,
+                "resolved_on_branch": 1,
+                "still_open": 1,
+                "verified_documented_limitation": 1
+              },
+              "fam_tricks": {
+                "hardware_pending": 0,
+                "partially_addressed_on_branch": 3,
+                "resolved_on_branch": 1,
+                "still_open": 0,
+                "verified_documented_limitation": 0
+              },
+              "gameplay_rules": {
+                "hardware_pending": 0,
+                "partially_addressed_on_branch": 2,
+                "resolved_on_branch": 0,
+                "still_open": 1,
+                "verified_documented_limitation": 1
+              },
+              "input": {
+                "hardware_pending": 1,
+                "partially_addressed_on_branch": 1,
+                "resolved_on_branch": 1,
+                "still_open": 0,
+                "verified_documented_limitation": 1
+              },
+              "localization_fonts": {
+                "hardware_pending": 1,
+                "partially_addressed_on_branch": 1,
+                "resolved_on_branch": 1,
+                "still_open": 0,
+                "verified_documented_limitation": 1
+              },
+              "packaging": {
+                "hardware_pending": 0,
+                "partially_addressed_on_branch": 4,
+                "resolved_on_branch": 0,
+                "still_open": 0,
+                "verified_documented_limitation": 1
+              },
+              "renderer": {
+                "hardware_pending": 0,
+                "partially_addressed_on_branch": 3,
+                "resolved_on_branch": 1,
+                "still_open": 0,
+                "verified_documented_limitation": 0
+              },
+              "saves_settings": {
+                "hardware_pending": 0,
+                "partially_addressed_on_branch": 3,
+                "resolved_on_branch": 1,
+                "still_open": 0,
+                "verified_documented_limitation": 1
+              },
+              "scoring_result": {
+                "hardware_pending": 0,
+                "partially_addressed_on_branch": 4,
+                "resolved_on_branch": 0,
+                "still_open": 0,
+                "verified_documented_limitation": 0
+              },
+              "search": {
+                "hardware_pending": 0,
+                "partially_addressed_on_branch": 2,
+                "resolved_on_branch": 0,
+                "still_open": 1,
+                "verified_documented_limitation": 1
+              },
+              "telemetry": {
+                "hardware_pending": 2,
+                "partially_addressed_on_branch": 2,
+                "resolved_on_branch": 0,
+                "still_open": 1,
+                "verified_documented_limitation": 0
+              },
+              "ui_screens": {
+                "hardware_pending": 0,
+                "partially_addressed_on_branch": 4,
+                "resolved_on_branch": 1,
+                "still_open": 0,
+                "verified_documented_limitation": 0
+              },
+              "video": {
+                "hardware_pending": 1,
+                "partially_addressed_on_branch": 2,
+                "resolved_on_branch": 2,
+                "still_open": 0,
+                "verified_documented_limitation": 0
+              }
+            },
+            "items_by_subsystem_ids": {
+              "audio": {
+                "hardware_pending": [
+                  "AUD-01"
+                ],
+                "partially_addressed_on_branch": [
+                  "AUD-03",
+                  "AUD-04"
+                ],
+                "resolved_on_branch": [],
+                "still_open": [
+                  "AUD-02"
+                ],
+                "verified_documented_limitation": []
+              },
+              "boot_title": {
+                "hardware_pending": [],
+                "partially_addressed_on_branch": [
+                  "BOOT-02",
+                  "BOOT-03",
+                  "BOOT-04"
+                ],
+                "resolved_on_branch": [],
+                "still_open": [
+                  "BOOT-01",
+                  "BOOT-05"
+                ],
+                "verified_documented_limitation": []
+              },
+              "eventscript_flows": {
+                "hardware_pending": [],
+                "partially_addressed_on_branch": [
+                  "EVT-03"
+                ],
+                "resolved_on_branch": [
+                  "EVT-01"
+                ],
+                "still_open": [
+                  "EVT-04"
+                ],
+                "verified_documented_limitation": [
+                  "EVT-02"
+                ]
+              },
+              "fam_tricks": {
+                "hardware_pending": [],
+                "partially_addressed_on_branch": [
+                  "FAM-01",
+                  "FAM-03",
+                  "FAM-04"
+                ],
+                "resolved_on_branch": [
+                  "FAM-02"
+                ],
+                "still_open": [],
+                "verified_documented_limitation": []
+              },
+              "gameplay_rules": {
+                "hardware_pending": [],
+                "partially_addressed_on_branch": [
+                  "GAME-01",
+                  "GAME-02"
+                ],
+                "resolved_on_branch": [],
+                "still_open": [
+                  "GAME-04"
+                ],
+                "verified_documented_limitation": [
+                  "GAME-03"
+                ]
+              },
+              "input": {
+                "hardware_pending": [
+                  "INPUT-02"
+                ],
+                "partially_addressed_on_branch": [
+                  "INPUT-01"
+                ],
+                "resolved_on_branch": [
+                  "INPUT-03"
+                ],
+                "still_open": [],
+                "verified_documented_limitation": [
+                  "INPUT-04"
+                ]
+              },
+              "localization_fonts": {
+                "hardware_pending": [
+                  "LOC-03"
+                ],
+                "partially_addressed_on_branch": [
+                  "LOC-02"
+                ],
+                "resolved_on_branch": [
+                  "LOC-04"
+                ],
+                "still_open": [],
+                "verified_documented_limitation": [
+                  "LOC-01"
+                ]
+              },
+              "packaging": {
+                "hardware_pending": [],
+                "partially_addressed_on_branch": [
+                  "PKG-01",
+                  "PKG-02",
+                  "PKG-04",
+                  "PKG-05"
+                ],
+                "resolved_on_branch": [],
+                "still_open": [],
+                "verified_documented_limitation": [
+                  "PKG-03"
+                ]
+              },
+              "renderer": {
+                "hardware_pending": [],
+                "partially_addressed_on_branch": [
+                  "REND-01",
+                  "REND-03",
+                  "REND-04"
+                ],
+                "resolved_on_branch": [
+                  "REND-02"
+                ],
+                "still_open": [],
+                "verified_documented_limitation": []
+              },
+              "saves_settings": {
+                "hardware_pending": [],
+                "partially_addressed_on_branch": [
+                  "SAVE-02",
+                  "SAVE-04",
+                  "SAVE-05"
+                ],
+                "resolved_on_branch": [
+                  "SAVE-01"
+                ],
+                "still_open": [],
+                "verified_documented_limitation": [
+                  "SAVE-03"
+                ]
+              },
+              "scoring_result": {
+                "hardware_pending": [],
+                "partially_addressed_on_branch": [
+                  "SCORE-01",
+                  "SCORE-02",
+                  "SCORE-03",
+                  "SCORE-04"
+                ],
+                "resolved_on_branch": [],
+                "still_open": [],
+                "verified_documented_limitation": []
+              },
+              "search": {
+                "hardware_pending": [],
+                "partially_addressed_on_branch": [
+                  "SEARCH-01",
+                  "SEARCH-03"
+                ],
+                "resolved_on_branch": [],
+                "still_open": [
+                  "SEARCH-04"
+                ],
+                "verified_documented_limitation": [
+                  "SEARCH-02"
+                ]
+              },
+              "telemetry": {
+                "hardware_pending": [
+                  "TELE-01",
+                  "TELE-03"
+                ],
+                "partially_addressed_on_branch": [
+                  "TELE-02",
+                  "TELE-05"
+                ],
+                "resolved_on_branch": [],
+                "still_open": [
+                  "TELE-04"
+                ],
+                "verified_documented_limitation": []
+              },
+              "ui_screens": {
+                "hardware_pending": [],
+                "partially_addressed_on_branch": [
+                  "UI-02",
+                  "UI-03",
+                  "UI-04",
+                  "UI-05"
+                ],
+                "resolved_on_branch": [
+                  "UI-01"
+                ],
+                "still_open": [],
+                "verified_documented_limitation": []
+              },
+              "video": {
+                "hardware_pending": [
+                  "VID-02"
+                ],
+                "partially_addressed_on_branch": [
+                  "VID-03",
+                  "VID-04"
+                ],
+                "resolved_on_branch": [
+                  "VID-01",
+                  "VID-05"
+                ],
+                "still_open": [],
+                "verified_documented_limitation": []
+              }
+            },
+            "items_total": 66,
+            "subsystems_total": 15,
+            "top_blockers_total": 8
+          },
+          "hardware_truth": {
+            "console_reachable": false,
+            "hardware_evidence_observed": false,
+            "note": "p31: 8,186 hosts x 4 ports = 32,744 attempts, 0 open endpoints; 0 PASS / 12 PENDING / 0 FAIL; no verified run dir exists on the tree or in the fleet.",
+            "signoff_gates_fail": 0,
+            "signoff_gates_pass": 0,
+            "signoff_gates_pending": 12,
+            "signoff_gates_total": 12,
+            "source_tasks": [
+              "p31",
+              "p68",
+              "p36"
+            ]
+          },
+          "origin_main": {
+            "head_sha": "b4cdd43c996259a14821763893b747446bc8d85f",
+            "note": "origin/main contains 0 reports/tasks/p*.md wave-5 reports and no wave-5 integration; all wave-5 deliverables cited here exist only on task branches.",
+            "wave5_merges_on_main": false,
+            "wave5_reports_merged": 0
+          }
+        }
+      },
+      "note": "dispositions={'hardware_pending': 6, 'partially_addressed_on_branch': 37, 'resolved_on_branch': 9, 'still_open': 7, 'verified_documented_limitation': 7}; baseline={'still_open': 7, 'partially_addressed_on_branch': 37, 'resolved_on_branch': 9, 'hardware_pending': 6, 'verified_documented_limitation': 7}; p94 report=False"
+    },
+    {
+      "index": 15,
+      "id": "B15",
+      "component": "docs_claims",
+      "baseline_text": "wave-5 parity vs original and no-placeholder criteria unmet",
+      "status": "OPEN",
+      "closed": false,
+      "evidence": {
+        "parity_closed": false,
+        "noplace_closed": false
+      },
+      "note": "parity_closed=False; no_placeholder_closed=False"
+    }
+  ]
+}

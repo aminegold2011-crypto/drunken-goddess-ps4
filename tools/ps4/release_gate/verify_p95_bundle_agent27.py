@@ -26,6 +26,12 @@ candidate fail-closed:
   ``generated_utc`` / tree label-branch fields).
 * Optional ``--report``: helper/task report heading, size and unchecked-box
   checks.
+* Optional ``--require-fresh-evidence``: candidate worktree cleanliness,
+  verdict tree head ancestry + only evidence/report paths changed after it,
+  optional ``--expect-head`` tip binding, AND git commit provenance of the
+  evidence bundle (``components.json`` / ``evidence_manifest.json`` must be
+  committed at or after the verdict tree head, closing the forged-tree.head
+  bypass of the ancestry check).
 
 Truthfulness rules are directional: a BLOCKED / PENDING_CONSOLE verdict is
 never upgraded, and a RELEASE_READY verdict is accepted only when all 13 host
@@ -562,6 +568,121 @@ def check_evidence_freshness(root: Path, verdict_tree_head, expect_head=None):
     return res
 
 
+def check_evidence_commit_provenance(root: Path, verdict_tree_head, evidence_dir, manifest_rel_paths):
+    """Prove evidence anchors were committed at (or after) the verdict tree head.
+
+    Closes a real bypass of :func:`check_evidence_freshness`: rewriting only the
+    ``tree.head`` field of an old verdict to the current candidate tip makes the
+    ancestor/diff check pass while every evidence file still predates the
+    candidate code.  Editing one JSON field cannot rewrite git history:
+
+    * every evidence file listed in the manifest plus ``components.json`` and
+      ``evidence_manifest.json`` must be tracked in the candidate repository;
+    * the two bundle anchor files (``components.json`` and
+      ``evidence_manifest.json``) must have been last modified by a commit at
+      or after the verdict tree head (i.e. the verdict head must be an ancestor
+      of the file's last-touch commit), which is true for a genuine bundle
+      committed together with (or in an evidence-only descendant commit after)
+      the evidence-generation head, and false when a stale bundle from an older
+      tree is reused with a forged verdict head;
+    * manifest-listed leaf files last touched before the verdict head are
+      reported in ``older_manifest_files`` (a regenerated file with identical
+      bytes produces no new git commit, so this is informational unless the
+      anchors themselves are stale).
+
+    A truly sophisticated forger who fabricates fresh commit(s) touching the
+    anchors and rewrites the manifest/verdict bindings is outside what git
+    provenance alone can disprove; that requires recomputing the evidence from
+    real commands on the candidate tree (see the p95 final rerun commands).
+    """
+    res = {
+        "checked": True,
+        "ok": False,
+        "errors": [],
+        "verdict_tree_head": verdict_tree_head,
+        "current_head": None,
+        "evidence_dir": None,
+        "files_checked": 0,
+        "ok_files": 0,
+        "anchors": {},
+        "stale_anchor_files": [],
+        "untracked_files": [],
+        "missing_files": [],
+        "older_manifest_files": [],
+    }
+    errors = res["errors"]
+    if not isinstance(verdict_tree_head, str) or HEX40_RE.match(verdict_tree_head.lower()) is None:
+        errors.append(f"verdict tree.head invalid: {verdict_tree_head!r}")
+        return res
+    vhead = verdict_tree_head.lower()
+    rc, out, err = _git(root, "rev-parse", "HEAD")
+    if rc != 0:
+        errors.append(f"cannot derive candidate HEAD: {err or out}")
+        return res
+    res["current_head"] = out.lower()
+    rc, out, err = _git(root, "cat-file", "-e", vhead + "^{commit}")
+    if rc != 0:
+        errors.append(f"verdict tree.head {vhead} not a commit in candidate repo")
+        return res
+    root_res = Path(root).resolve()
+    try:
+        ev_rel = Path(evidence_dir).resolve().relative_to(root_res).as_posix()
+    except (ValueError, OSError):
+        errors.append(f"evidence dir {evidence_dir} is outside candidate root")
+        return res
+    res["evidence_dir"] = ev_rel
+    if not safe_rel(ev_rel):
+        errors.append(f"evidence dir rel invalid: {ev_rel!r}")
+        return res
+
+    anchor_names = {"components.json", "evidence_manifest.json"}
+    rels = []
+    for rel in manifest_rel_paths:
+        if safe_rel(rel) and rel not in rels:
+            rels.append(rel)
+    for name in ("components.json", "evidence_manifest.json"):
+        if name not in rels:
+            rels.append(name)
+
+    for rel in rels:
+        repo_rel = f"{ev_rel}/{rel}"
+        res["files_checked"] += 1
+        fp = contained(Path(evidence_dir), rel)
+        if fp is None or not fp.is_file():
+            res["missing_files"].append(rel)
+            errors.append(f"evidence file missing: {repo_rel}")
+            continue
+        rc, out, err = _git(root, "ls-files", "--error-unmatch", "--", repo_rel)
+        if rc != 0:
+            res["untracked_files"].append(rel)
+            errors.append(f"evidence file not tracked in git: {repo_rel}")
+            continue
+        rc, out, err = _git(root, "log", "-1", "--format=%H", "--", repo_rel)
+        last = out.lower() if rc == 0 else ""
+        if HEX40_RE.match(last) is None:
+            res["untracked_files"].append(rel)
+            errors.append(f"no git history for evidence file: {repo_rel}")
+            continue
+        rc2, _, _ = _git(root, "merge-base", "--is-ancestor", vhead, last)
+        entry = {"path": rel, "last_commit": last}
+        if rc2 != 0:
+            if rel in anchor_names:
+                res["stale_anchor_files"].append(entry)
+                errors.append(
+                    f"evidence anchor {rel} last committed at {last[:12]} predates verdict tree head "
+                    f"{vhead[:12]} (stale/forged verdict head or reused bundle)"
+                )
+            else:
+                res["older_manifest_files"].append(entry)
+        else:
+            res["ok_files"] += 1
+            if rel in anchor_names:
+                res["anchors"][rel] = entry
+
+    res["ok"] = not errors
+    return res
+
+
 def verify_root(
     root: Path,
     *,
@@ -756,6 +877,17 @@ def verify_root(
                f"missing={missing_from_disk[:5]}")
     summary["evidence_files_in_manifest"] = len(listed)
     summary["evidence_dir_file_count"] = len(actual_files)
+
+    if require_fresh_evidence:
+        prov = check_evidence_commit_provenance(root, head, evidence_dir, list(listed.keys()))
+        summary["evidence_provenance"] = prov
+        checks.add(
+            "evidence_committed_at_or_after_verdict_head",
+            prov["ok"],
+            "; ".join(prov["errors"][:3]) if prov["errors"]
+            else f"files={prov['files_checked']} anchors={sorted(prov['anchors'])} "
+                 f"older_manifest_files={len(prov['older_manifest_files'])}",
+        )
 
     # components.json anchor list
     ev_files_obj = comp_obj.get("evidence_files")
@@ -1786,7 +1918,9 @@ def main(argv=None) -> int:
                              "with --require-fresh-evidence also the candidate HEAD tip)")
     parser.add_argument("--require-fresh-evidence", action="store_true",
                         help="fail if the committed verdict tree.head is not an ancestor of the "
-                             "candidate HEAD or if non-evidence/report files changed after it")
+                             "candidate HEAD, if non-evidence/report files changed after it, or if "
+                             "evidence anchors were committed before the verdict tree head "
+                             "(stale/forged head)")
     parser.add_argument("--observed-exit", type=int, default=None,
                         help="exit code observed from the committed verdict's gate run")
     parser.add_argument("--report", default=None, help="optional task/helper report file to check")
