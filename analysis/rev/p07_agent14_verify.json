@@ -1,0 +1,2884 @@
+{
+  "data_audit": {
+    "checks": [
+      {
+        "name": "game_levels_asset_count_5",
+        "pass": true
+      },
+      {
+        "name": "game_levels_names",
+        "pass": true
+      },
+      {
+        "name": "game_levels_no_serialized_victory_coin_multiplier",
+        "pass": true
+      },
+      {
+        "actual": {
+          "DA_GameLevel_01": null,
+          "DA_GameLevel_02": 2,
+          "DA_GameLevel_03": 3,
+          "DA_GameLevel_04": 4,
+          "DA_GameLevel_05": 5
+        },
+        "expected": {
+          "DA_GameLevel_01": null,
+          "DA_GameLevel_02": 2,
+          "DA_GameLevel_03": 3,
+          "DA_GameLevel_04": 4,
+          "DA_GameLevel_05": 5
+        },
+        "name": "game_levels_level_index_values",
+        "pass": true
+      },
+      {
+        "actual": {
+          "DA_GameLevel_01": null,
+          "DA_GameLevel_02": 20,
+          "DA_GameLevel_03": 30,
+          "DA_GameLevel_04": 40,
+          "DA_GameLevel_05": 50
+        },
+        "expected": {
+          "DA_GameLevel_01": null,
+          "DA_GameLevel_02": 20,
+          "DA_GameLevel_03": 30,
+          "DA_GameLevel_04": 40,
+          "DA_GameLevel_05": 50
+        },
+        "name": "game_levels_reroll_cost_values",
+        "pass": true
+      },
+      {
+        "name": "game_level_01_uses_cdo_defaults",
+        "pass": true
+      },
+      {
+        "name": "skill_items_asset_count_21",
+        "pass": true
+      },
+      {
+        "name": "skill_items_names",
+        "pass": true
+      },
+      {
+        "name": "skill_items_rank_array_count_10",
+        "pass": true
+      },
+      {
+        "actual": {
+          "DA_SkillItemV2_0001": [
+            1,
+            13,
+            25,
+            37
+          ],
+          "DA_SkillItemV2_0002": [
+            2,
+            14,
+            26,
+            38
+          ],
+          "DA_SkillItemV2_0003": [
+            2,
+            14,
+            26,
+            38
+          ],
+          "DA_SkillItemV2_0004": [
+            10,
+            22,
+            34,
+            46
+          ],
+          "DA_SkillItemV2_0005": [
+            10,
+            22,
+            34,
+            46
+          ],
+          "DA_SkillItemV2_0006": [
+            2,
+            14,
+            26,
+            38
+          ],
+          "DA_SkillItemV2_0007": [
+            1,
+            13,
+            25,
+            37
+          ],
+          "DA_SkillItemV2_0008": [
+            2,
+            14,
+            26,
+            38
+          ],
+          "DA_SkillItemV2_0009": [
+            -4,
+            -3,
+            -2,
+            -1
+          ],
+          "DA_SkillItemV2_0010": [
+            2,
+            14,
+            26,
+            38
+          ]
+        },
+        "expected": {
+          "DA_SkillItemV2_0001": [
+            1,
+            13,
+            25,
+            37
+          ],
+          "DA_SkillItemV2_0002": [
+            2,
+            14,
+            26,
+            38
+          ],
+          "DA_SkillItemV2_0003": [
+            2,
+            14,
+            26,
+            38
+          ],
+          "DA_SkillItemV2_0004": [
+            10,
+            22,
+            34,
+            46
+          ],
+          "DA_SkillItemV2_0005": [
+            10,
+            22,
+            34,
+            46
+          ],
+          "DA_SkillItemV2_0006": [
+            2,
+            14,
+            26,
+            38
+          ],
+          "DA_SkillItemV2_0007": [
+            1,
+            13,
+            25,
+            37
+          ],
+          "DA_SkillItemV2_0008": [
+            2,
+            14,
+            26,
+            38
+          ],
+          "DA_SkillItemV2_0009": [
+            -4,
+            -3,
+            -2,
+            -1
+          ],
+          "DA_SkillItemV2_0010": [
+            2,
+            14,
+            26,
+            38
+          ]
+        },
+        "name": "skill_items_rank_array_values",
+        "pass": true
+      },
+      {
+        "name": "skill_items_percentage_serialized_count_0",
+        "pass": true
+      },
+      {
+        "actual": {
+          "DA_SkillItemV2_0001": 1,
+          "DA_SkillItemV2_0002": 2,
+          "DA_SkillItemV2_0003": 2,
+          "DA_SkillItemV2_0004": 10,
+          "DA_SkillItemV2_0005": 10,
+          "DA_SkillItemV2_0006": 2,
+          "DA_SkillItemV2_0007": 1,
+          "DA_SkillItemV2_0008": 2,
+          "DA_SkillItemV2_0010": 2
+        },
+        "expected": {
+          "DA_SkillItemV2_0001": 1,
+          "DA_SkillItemV2_0002": 2,
+          "DA_SkillItemV2_0003": 2,
+          "DA_SkillItemV2_0004": 10,
+          "DA_SkillItemV2_0005": 10,
+          "DA_SkillItemV2_0006": 2,
+          "DA_SkillItemV2_0007": 1,
+          "DA_SkillItemV2_0008": 2,
+          "DA_SkillItemV2_0010": 2
+        },
+        "name": "skill_items_required_alcohol_serialized_values",
+        "pass": true
+      },
+      {
+        "name": "skill_items_only_v2_0009_offset_mode",
+        "pass": true
+      },
+      {
+        "name": "skill_item_v2_0009_scalar_and_pct_are_cdo_defaults",
+        "pass": true
+      },
+      {
+        "assets": [
+          "DA_MainGameRule"
+        ],
+        "initial_alcohol_max": 14,
+        "name": "main_game_rule_has_asset_and_initial_alcohol_14",
+        "pass": true
+      }
+    ],
+    "counts": {
+      "failed": 0,
+      "passed": 15,
+      "total": 15
+    },
+    "data_root": "analysis/gameplay/extracted/data",
+    "files": {
+      "game_levels.json": {
+        "asset_count": 5,
+        "assets": [
+          {
+            "has_victory_coin_multiplier_key": false,
+            "level_index": null,
+            "name": "DA_GameLevel_01",
+            "reroll_cost_base": null,
+            "serialized_property_keys": [
+              "AdvanceCondition",
+              "BattleBGMByAlcohol",
+              "FamSkillItems",
+              "Rounds",
+              "SearchBGM"
+            ]
+          },
+          {
+            "has_victory_coin_multiplier_key": false,
+            "level_index": 2,
+            "name": "DA_GameLevel_02",
+            "reroll_cost_base": 20,
+            "serialized_property_keys": [
+              "AdvanceCondition",
+              "BattleBGMByAlcohol",
+              "FamSkillComboBaseChance",
+              "FamSkillCombos",
+              "FamSkillItems",
+              "LevelIndex",
+              "LevelLook",
+              "RerollCostBase",
+              "Rounds",
+              "SearchBGM"
+            ]
+          },
+          {
+            "has_victory_coin_multiplier_key": false,
+            "level_index": 3,
+            "name": "DA_GameLevel_03",
+            "reroll_cost_base": 30,
+            "serialized_property_keys": [
+              "AdvanceCondition",
+              "BattleBGMByAlcohol",
+              "FamSkillComboBaseChance",
+              "FamSkillCombos",
+              "FamSkillItems",
+              "KeyItemsLostOnLevelStart",
+              "KeyItemsReturnedOnWin",
+              "LevelIndex",
+              "LevelLook",
+              "RerollCostBase",
+              "Rounds",
+              "SearchBGM"
+            ]
+          },
+          {
+            "has_victory_coin_multiplier_key": false,
+            "level_index": 4,
+            "name": "DA_GameLevel_04",
+            "reroll_cost_base": 40,
+            "serialized_property_keys": [
+              "AdvanceCondition",
+              "BattleBGMByAlcohol",
+              "FamSkillComboBaseChance",
+              "FamSkillCombos",
+              "FamSkillItems",
+              "LevelIndex",
+              "LevelLook",
+              "RerollCostBase",
+              "Rounds",
+              "SearchBGM",
+              "SearchFamTexture"
+            ]
+          },
+          {
+            "has_victory_coin_multiplier_key": false,
+            "level_index": 5,
+            "name": "DA_GameLevel_05",
+            "reroll_cost_base": 50,
+            "serialized_property_keys": [
+              "AdvanceCondition",
+              "BattleBGMByAlcohol",
+              "FamSkillItems",
+              "LevelIndex",
+              "RerollCostBase",
+              "Rounds",
+              "SearchBGM"
+            ]
+          }
+        ],
+        "sha256": "d832d43a6ab688ceb538ecfe373c031c0de91a09dcf0be8ca9e6f120937bb705",
+        "victory_coin_multiplier_serialized_count": 0
+      },
+      "main_game_rule.json": {
+        "asset_count": 1,
+        "initial_alcohol_max": 14,
+        "sha256": "caa7ec3e0222765ec5c56dcf00e5b4e8469c6908a6a65a7bf1e22ebc19c655c7"
+      },
+      "skill_items.json": {
+        "asset_count": 21,
+        "assets": [
+          {
+            "b_required_alcohol_is_percentage_present": false,
+            "mode_byte": 0,
+            "name": "DA_SkillItemV2_0001",
+            "rank_required_alcohol": [
+              1,
+              13,
+              25,
+              37
+            ],
+            "rank_required_alcohol_mode_effective": "Fixed",
+            "rank_required_alcohol_mode_serialized": null,
+            "rank_required_alcohol_present": true,
+            "required_alcohol_effective_cdo_default": 1,
+            "required_alcohol_present": true,
+            "required_alcohol_serialized": 1,
+            "skill_item_id": 1
+          },
+          {
+            "b_required_alcohol_is_percentage_present": false,
+            "mode_byte": 0,
+            "name": "DA_SkillItemV2_0002",
+            "rank_required_alcohol": [
+              2,
+              14,
+              26,
+              38
+            ],
+            "rank_required_alcohol_mode_effective": "Fixed",
+            "rank_required_alcohol_mode_serialized": null,
+            "rank_required_alcohol_present": true,
+            "required_alcohol_effective_cdo_default": 2,
+            "required_alcohol_present": true,
+            "required_alcohol_serialized": 2,
+            "skill_item_id": 2
+          },
+          {
+            "b_required_alcohol_is_percentage_present": false,
+            "mode_byte": 0,
+            "name": "DA_SkillItemV2_0003",
+            "rank_required_alcohol": [
+              2,
+              14,
+              26,
+              38
+            ],
+            "rank_required_alcohol_mode_effective": "Fixed",
+            "rank_required_alcohol_mode_serialized": null,
+            "rank_required_alcohol_present": true,
+            "required_alcohol_effective_cdo_default": 2,
+            "required_alcohol_present": true,
+            "required_alcohol_serialized": 2,
+            "skill_item_id": 3
+          },
+          {
+            "b_required_alcohol_is_percentage_present": false,
+            "mode_byte": 0,
+            "name": "DA_SkillItemV2_0004",
+            "rank_required_alcohol": [
+              10,
+              22,
+              34,
+              46
+            ],
+            "rank_required_alcohol_mode_effective": "Fixed",
+            "rank_required_alcohol_mode_serialized": null,
+            "rank_required_alcohol_present": true,
+            "required_alcohol_effective_cdo_default": 10,
+            "required_alcohol_present": true,
+            "required_alcohol_serialized": 10,
+            "skill_item_id": 4
+          },
+          {
+            "b_required_alcohol_is_percentage_present": false,
+            "mode_byte": 0,
+            "name": "DA_SkillItemV2_0005",
+            "rank_required_alcohol": [
+              10,
+              22,
+              34,
+              46
+            ],
+            "rank_required_alcohol_mode_effective": "Fixed",
+            "rank_required_alcohol_mode_serialized": null,
+            "rank_required_alcohol_present": true,
+            "required_alcohol_effective_cdo_default": 10,
+            "required_alcohol_present": true,
+            "required_alcohol_serialized": 10,
+            "skill_item_id": 5
+          },
+          {
+            "b_required_alcohol_is_percentage_present": false,
+            "mode_byte": 0,
+            "name": "DA_SkillItemV2_0006",
+            "rank_required_alcohol": [
+              2,
+              14,
+              26,
+              38
+            ],
+            "rank_required_alcohol_mode_effective": "Fixed",
+            "rank_required_alcohol_mode_serialized": null,
+            "rank_required_alcohol_present": true,
+            "required_alcohol_effective_cdo_default": 2,
+            "required_alcohol_present": true,
+            "required_alcohol_serialized": 2,
+            "skill_item_id": 6
+          },
+          {
+            "b_required_alcohol_is_percentage_present": false,
+            "mode_byte": 0,
+            "name": "DA_SkillItemV2_0007",
+            "rank_required_alcohol": [
+              1,
+              13,
+              25,
+              37
+            ],
+            "rank_required_alcohol_mode_effective": "Fixed",
+            "rank_required_alcohol_mode_serialized": null,
+            "rank_required_alcohol_present": true,
+            "required_alcohol_effective_cdo_default": 1,
+            "required_alcohol_present": true,
+            "required_alcohol_serialized": 1,
+            "skill_item_id": 7
+          },
+          {
+            "b_required_alcohol_is_percentage_present": false,
+            "mode_byte": 0,
+            "name": "DA_SkillItemV2_0008",
+            "rank_required_alcohol": [
+              2,
+              14,
+              26,
+              38
+            ],
+            "rank_required_alcohol_mode_effective": "Fixed",
+            "rank_required_alcohol_mode_serialized": null,
+            "rank_required_alcohol_present": true,
+            "required_alcohol_effective_cdo_default": 2,
+            "required_alcohol_present": true,
+            "required_alcohol_serialized": 2,
+            "skill_item_id": 8
+          },
+          {
+            "b_required_alcohol_is_percentage_present": false,
+            "mode_byte": 1,
+            "name": "DA_SkillItemV2_0009",
+            "rank_required_alcohol": [
+              -4,
+              -3,
+              -2,
+              -1
+            ],
+            "rank_required_alcohol_mode_effective": "OffsetFromAlcoholMax",
+            "rank_required_alcohol_mode_serialized": "EBCS_RankRequiredAlcoholMode::OffsetFromAlcoholMax",
+            "rank_required_alcohol_present": true,
+            "required_alcohol_effective_cdo_default": 0,
+            "required_alcohol_present": false,
+            "required_alcohol_serialized": null,
+            "skill_item_id": 9
+          },
+          {
+            "b_required_alcohol_is_percentage_present": false,
+            "mode_byte": 0,
+            "name": "DA_SkillItemV2_0010",
+            "rank_required_alcohol": [
+              2,
+              14,
+              26,
+              38
+            ],
+            "rank_required_alcohol_mode_effective": "Fixed",
+            "rank_required_alcohol_mode_serialized": null,
+            "rank_required_alcohol_present": true,
+            "required_alcohol_effective_cdo_default": 2,
+            "required_alcohol_present": true,
+            "required_alcohol_serialized": 2,
+            "skill_item_id": 10
+          },
+          {
+            "b_required_alcohol_is_percentage_present": false,
+            "mode_byte": 0,
+            "name": "DA_SkillItemV2_0101",
+            "rank_required_alcohol": [],
+            "rank_required_alcohol_mode_effective": "Fixed",
+            "rank_required_alcohol_mode_serialized": null,
+            "rank_required_alcohol_present": false,
+            "required_alcohol_effective_cdo_default": 0,
+            "required_alcohol_present": false,
+            "required_alcohol_serialized": null,
+            "skill_item_id": 101
+          },
+          {
+            "b_required_alcohol_is_percentage_present": false,
+            "mode_byte": 0,
+            "name": "DA_SkillItemV2_0102",
+            "rank_required_alcohol": [],
+            "rank_required_alcohol_mode_effective": "Fixed",
+            "rank_required_alcohol_mode_serialized": null,
+            "rank_required_alcohol_present": false,
+            "required_alcohol_effective_cdo_default": 0,
+            "required_alcohol_present": false,
+            "required_alcohol_serialized": null,
+            "skill_item_id": 102
+          },
+          {
+            "b_required_alcohol_is_percentage_present": false,
+            "mode_byte": 0,
+            "name": "DA_SkillItemV2_0103",
+            "rank_required_alcohol": [],
+            "rank_required_alcohol_mode_effective": "Fixed",
+            "rank_required_alcohol_mode_serialized": null,
+            "rank_required_alcohol_present": false,
+            "required_alcohol_effective_cdo_default": 0,
+            "required_alcohol_present": false,
+            "required_alcohol_serialized": null,
+            "skill_item_id": 103
+          },
+          {
+            "b_required_alcohol_is_percentage_present": false,
+            "mode_byte": 0,
+            "name": "DA_SkillItemV2_0104",
+            "rank_required_alcohol": [],
+            "rank_required_alcohol_mode_effective": "Fixed",
+            "rank_required_alcohol_mode_serialized": null,
+            "rank_required_alcohol_present": false,
+            "required_alcohol_effective_cdo_default": 0,
+            "required_alcohol_present": false,
+            "required_alcohol_serialized": null,
+            "skill_item_id": 104
+          },
+          {
+            "b_required_alcohol_is_percentage_present": false,
+            "mode_byte": 0,
+            "name": "DA_SkillItemV2_0201",
+            "rank_required_alcohol": [],
+            "rank_required_alcohol_mode_effective": "Fixed",
+            "rank_required_alcohol_mode_serialized": null,
+            "rank_required_alcohol_present": false,
+            "required_alcohol_effective_cdo_default": 0,
+            "required_alcohol_present": false,
+            "required_alcohol_serialized": null,
+            "skill_item_id": 201
+          },
+          {
+            "b_required_alcohol_is_percentage_present": false,
+            "mode_byte": 0,
+            "name": "DA_SkillItemV2_0202",
+            "rank_required_alcohol": [],
+            "rank_required_alcohol_mode_effective": "Fixed",
+            "rank_required_alcohol_mode_serialized": null,
+            "rank_required_alcohol_present": false,
+            "required_alcohol_effective_cdo_default": 0,
+            "required_alcohol_present": false,
+            "required_alcohol_serialized": null,
+            "skill_item_id": 202
+          },
+          {
+            "b_required_alcohol_is_percentage_present": false,
+            "mode_byte": 0,
+            "name": "DA_SkillItemV2_0203",
+            "rank_required_alcohol": [],
+            "rank_required_alcohol_mode_effective": "Fixed",
+            "rank_required_alcohol_mode_serialized": null,
+            "rank_required_alcohol_present": false,
+            "required_alcohol_effective_cdo_default": 0,
+            "required_alcohol_present": false,
+            "required_alcohol_serialized": null,
+            "skill_item_id": 203
+          },
+          {
+            "b_required_alcohol_is_percentage_present": false,
+            "mode_byte": 0,
+            "name": "DA_SkillItemV2_0204",
+            "rank_required_alcohol": [],
+            "rank_required_alcohol_mode_effective": "Fixed",
+            "rank_required_alcohol_mode_serialized": null,
+            "rank_required_alcohol_present": false,
+            "required_alcohol_effective_cdo_default": 0,
+            "required_alcohol_present": false,
+            "required_alcohol_serialized": null,
+            "skill_item_id": 204
+          },
+          {
+            "b_required_alcohol_is_percentage_present": false,
+            "mode_byte": 0,
+            "name": "DA_SkillItem_0006",
+            "rank_required_alcohol": [],
+            "rank_required_alcohol_mode_effective": "Fixed",
+            "rank_required_alcohol_mode_serialized": null,
+            "rank_required_alcohol_present": false,
+            "required_alcohol_effective_cdo_default": 0,
+            "required_alcohol_present": false,
+            "required_alcohol_serialized": null,
+            "skill_item_id": 6
+          },
+          {
+            "b_required_alcohol_is_percentage_present": false,
+            "mode_byte": 0,
+            "name": "DA_SkillItem_0007",
+            "rank_required_alcohol": [],
+            "rank_required_alcohol_mode_effective": "Fixed",
+            "rank_required_alcohol_mode_serialized": null,
+            "rank_required_alcohol_present": false,
+            "required_alcohol_effective_cdo_default": 0,
+            "required_alcohol_present": false,
+            "required_alcohol_serialized": null,
+            "skill_item_id": 7
+          },
+          {
+            "b_required_alcohol_is_percentage_present": false,
+            "mode_byte": 0,
+            "name": "DA_SkillItem_0008",
+            "rank_required_alcohol": [],
+            "rank_required_alcohol_mode_effective": "Fixed",
+            "rank_required_alcohol_mode_serialized": null,
+            "rank_required_alcohol_present": false,
+            "required_alcohol_effective_cdo_default": 0,
+            "required_alcohol_present": false,
+            "required_alcohol_serialized": null,
+            "skill_item_id": 8
+          }
+        ],
+        "b_required_alcohol_is_percentage_serialized_count": 0,
+        "rank_required_alcohol_asset_count": 10,
+        "required_alcohol_serialized_count": 9,
+        "sha256": "c5107e1aa0ab4209206c42e9517da2bd078b87597988dbb89df54f6c33e1f215"
+      }
+    },
+    "notes": [
+      "No DA_GameLevel asset serializes VictoryCoinMultiplier; all five use the GameLevelDataAsset constructor default 2 at field offset +0x54 (VA 0x144de68b6).",
+      "No DA_SkillItem asset serializes bRequiredAlcoholIsPercentage; the bool defaults to 0 at byte +0x88 (ctor write VA 0x144d11ee9).",
+      "DA_SkillItemV2_0009 omits RequiredAlcohol: its scalar at +0x84 defaults to 0, but RankRequiredAlcoholMode=OffsetFromAlcoholMax (byte +0xa0=1) selects the array branch."
+    ],
+    "schema": "p07_agent14_data_audit/v1"
+  },
+  "evidence_counts": {
+    "class_records": 7,
+    "constants": 6,
+    "enum_entries": 2,
+    "enum_strings": 3,
+    "functions": 34,
+    "instruction_windows": 67,
+    "reflection_properties": 8,
+    "xrefs": 57
+  },
+  "exe": {
+    "actual_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "actual_size_bytes": 151393064,
+    "categories": {
+      "class_records": {
+        "failed": 0,
+        "passed": 7
+      },
+      "constants": {
+        "failed": 0,
+        "passed": 6
+      },
+      "enum_entries": {
+        "failed": 0,
+        "passed": 2
+      },
+      "enum_strings": {
+        "failed": 0,
+        "passed": 3
+      },
+      "functions": {
+        "failed": 0,
+        "passed": 34
+      },
+      "hash": {
+        "failed": 0,
+        "passed": 3
+      },
+      "imports": {
+        "failed": 0,
+        "passed": 1
+      },
+      "reflection_properties": {
+        "failed": 0,
+        "passed": 8
+      },
+      "windows": {
+        "failed": 0,
+        "passed": 67
+      },
+      "xrefs": {
+        "failed": 0,
+        "passed": 57
+      }
+    },
+    "checks": [
+      {
+        "actual": 151393064,
+        "category": "hash",
+        "expected": 151393064,
+        "name": "exe_size_bytes",
+        "pass": true
+      },
+      {
+        "actual": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+        "category": "hash",
+        "expected": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+        "name": "exe_sha256",
+        "pass": true
+      },
+      {
+        "actual": "0x140000000",
+        "category": "hash",
+        "expected": "0x140000000",
+        "name": "pe_image_base",
+        "pass": true
+      },
+      {
+        "actual_dll": "api-ms-win-crt-math-l1-1-0.dll",
+        "actual_name": "_finite",
+        "category": "imports",
+        "expected_dll": "api-ms-win-crt-math-l1-1-0.dll",
+        "expected_name": "_finite",
+        "iat_va": "0x1468f2910",
+        "name": "finite_iat_slot_0x1468f2910",
+        "pass": true
+      },
+      {
+        "actual_hex": "48895c241048896c2418488974242057",
+        "category": "functions",
+        "expected_hex": "48895c241048896c2418488974242057",
+        "name": "GameLevelDataAsset_ctor",
+        "pass": true,
+        "va": "0x144de6870"
+      },
+      {
+        "actual_hex": "488b094885c90f8534860d00c3cccccc",
+        "category": "functions",
+        "expected_hex": "488b094885c90f8534860d00c3cccccc",
+        "name": "GameLevelDataAsset_thunk",
+        "pass": true,
+        "va": "0x144d0e230"
+      },
+      {
+        "actual_hex": "4c8bdc4883ec7884c90f85a700000048",
+        "category": "functions",
+        "expected_hex": "4c8bdc4883ec7884c90f85a700000048",
+        "name": "GameLevelDataAsset_reg",
+        "pass": true,
+        "va": "0x144d0c0f0"
+      },
+      {
+        "actual_hex": "48895c2408574883ec20488bd9e86e92",
+        "category": "functions",
+        "expected_hex": "48895c2408574883ec20488bd9e86e92",
+        "name": "SkillItemDataAsset_ctor",
+        "pass": true,
+        "va": "0x144d11e70"
+      },
+      {
+        "actual_hex": "488b014885c0740b488bd1488bc8e91d",
+        "category": "functions",
+        "expected_hex": "488b014885c0740b488bd1488bc8e91d",
+        "name": "SkillItemDataAsset_thunk",
+        "pass": true,
+        "va": "0x144d10240"
+      },
+      {
+        "actual_hex": "4c8bdc4883ec7884c90f85a700000048",
+        "category": "functions",
+        "expected_hex": "4c8bdc4883ec7884c90f85a700000048",
+        "name": "SkillItemDataAsset_reg",
+        "pass": true,
+        "va": "0x144cff420"
+      },
+      {
+        "actual_hex": "48895c240848896c2410488974241848",
+        "category": "functions",
+        "expected_hex": "48895c240848896c2410488974241848",
+        "name": "CalcVictoryCoinReward",
+        "pass": true,
+        "va": "0x144ded2b0"
+      },
+      {
+        "actual_hex": "48895c2408574883ec508bda488bf985",
+        "category": "functions",
+        "expected_hex": "48895c2408574883ec508bda488bf985",
+        "name": "ApplyCoinGainedMultiplier",
+        "pass": true,
+        "va": "0x144deb5f0"
+      },
+      {
+        "actual_hex": "48895c24084889742410574883ec2048",
+        "category": "functions",
+        "expected_hex": "48895c24084889742410574883ec2048",
+        "name": "IsFamOverkill",
+        "pass": true,
+        "va": "0x144df26b0"
+      },
+      {
+        "actual_hex": "8b912401000033c02b912c01000085d2",
+        "category": "functions",
+        "expected_hex": "8b912401000033c02b912c01000085d2",
+        "name": "GetFamOverkillExcess",
+        "pass": true,
+        "va": "0x144daa4d0"
+      },
+      {
+        "actual_hex": "4c8bdc55498d6b884881ec7001000048",
+        "category": "functions",
+        "expected_hex": "4c8bdc55498d6b884881ec7001000048",
+        "name": "CalcDrinkDeckBonus",
+        "pass": true,
+        "va": "0x144decde0"
+      },
+      {
+        "actual_hex": "48895c24088b8198000000458bd04c8b",
+        "category": "functions",
+        "expected_hex": "48895c24088b8198000000458bd04c8b",
+        "name": "BuildRankThresholds",
+        "pass": true,
+        "va": "0x144dcfc10"
+      },
+      {
+        "actual_hex": "83b9980000000075080fb68188000000",
+        "category": "functions",
+        "expected_hex": "83b9980000000075080fb68188000000",
+        "name": "IsPctOrOffsetMode",
+        "pass": true,
+        "va": "0x144dd0190"
+      },
+      {
+        "actual_hex": "40534883ec20488bd933c9e810ddf2ff",
+        "category": "functions",
+        "expected_hex": "40534883ec20488bd933c9e810ddf2ff",
+        "name": "IsFamSkillItemAsset",
+        "pass": true,
+        "va": "0x144dce5b0"
+      },
+      {
+        "actual_hex": "4c8bdc5641564883ec78488b05ff07a2",
+        "category": "functions",
+        "expected_hex": "4c8bdc5641564883ec78488b05ff07a2",
+        "name": "GetEffectiveTrickRank",
+        "pass": true,
+        "va": "0x144dce5f0"
+      },
+      {
+        "actual_hex": "4056574883ec58488b059205a2034833",
+        "category": "functions",
+        "expected_hex": "4056574883ec58488b059205a2034833",
+        "name": "GetEffectiveTrickRequiredAlcohol",
+        "pass": true,
+        "va": "0x144dce860"
+      },
+      {
+        "actual_hex": "48895c2418488974242055574156488d",
+        "category": "functions",
+        "expected_hex": "48895c2418488974242055574156488d",
+        "name": "RankAdjustmentHelper",
+        "pass": true,
+        "va": "0x144dce9d0"
+      },
+      {
+        "actual_hex": "8b81400300004c8bc93b816c03000074",
+        "category": "functions",
+        "expected_hex": "8b81400300004c8bc93b816c03000074",
+        "name": "GetSkillRank",
+        "pass": true,
+        "va": "0x144e0b7f0"
+      },
+      {
+        "actual_hex": "4885d274088b5234e983ffffff33c0c3",
+        "category": "functions",
+        "expected_hex": "4885d274088b5234e983ffffff33c0c3",
+        "name": "GetSkillRankByAsset",
+        "pass": true,
+        "va": "0x144e0b860"
+      },
+      {
+        "actual_hex": "48895c2418574883ec40498bd8e84efc",
+        "category": "functions",
+        "expected_hex": "48895c2418574883ec40498bd8e84efc",
+        "name": "GetSkillRankData",
+        "pass": true,
+        "va": "0x144dcff20"
+      },
+      {
+        "actual_hex": "e9db120000cccccccccccccccccccccc",
+        "category": "functions",
+        "expected_hex": "e9db120000cccccccccccccccccccccc",
+        "name": "GetSkillRankData_thunk",
+        "pass": true,
+        "va": "0x144dcec40"
+      },
+      {
+        "actual_hex": "b8030000004c8bc93bd00f4cc24533db",
+        "category": "functions",
+        "expected_hex": "b8030000004c8bc93bd00f4cc24533db",
+        "name": "GetSkillRankLookup",
+        "pass": true,
+        "va": "0x144dcfb80"
+      },
+      {
+        "actual_hex": "f30f1015984bb301f30f58c9660f6ec1",
+        "category": "functions",
+        "expected_hex": "f30f1015984bb301f30f58c9660f6ec1",
+        "name": "RankAlcoholFromThreshold",
+        "pass": true,
+        "va": "0x144df1890"
+      },
+      {
+        "actual_hex": "40565741564883ec60488b0570b29803",
+        "category": "functions",
+        "expected_hex": "40565741564883ec60488b0570b29803",
+        "name": "RankReqAtRank_UI_A",
+        "pass": true,
+        "va": "0x144e63b80"
+      },
+      {
+        "actual_hex": "405341574883ec68488b0571ed960348",
+        "category": "functions",
+        "expected_hex": "405341574883ec68488b0571ed960348",
+        "name": "RankReqAtRank_UI_B",
+        "pass": true,
+        "va": "0x144e80080"
+      },
+      {
+        "actual_hex": "40534883ec20488bd9e812031efe33c9",
+        "category": "functions",
+        "expected_hex": "40534883ec20488bd9e812031efe33c9",
+        "name": "MainGameSubsystem_ctor",
+        "pass": true,
+        "va": "0x144d10d50"
+      },
+      {
+        "actual_hex": "488b014885c0740b488bd1488bc8e9dd",
+        "category": "functions",
+        "expected_hex": "488b014885c0740b488bd1488bc8e9dd",
+        "name": "MainGameSubsystem_thunk",
+        "pass": true,
+        "va": "0x144d0f260"
+      },
+      {
+        "actual_hex": "4c8bdc4883ec7884c90f85a700000048",
+        "category": "functions",
+        "expected_hex": "4c8bdc4883ec7884c90f85a700000048",
+        "name": "MainGameSubsystem_reg",
+        "pass": true,
+        "va": "0x144d01be0"
+      },
+      {
+        "actual_hex": "40534883ec20488bd9e8d2ed1dfe488d",
+        "category": "functions",
+        "expected_hex": "40534883ec20488bd9e8d2ed1dfe488d",
+        "name": "SoulSubsystem_ctor",
+        "pass": true,
+        "va": "0x144d12190"
+      },
+      {
+        "actual_hex": "40555357488d6c24b94881ecb0000000",
+        "category": "functions",
+        "expected_hex": "40555357488d6c24b94881ecb0000000",
+        "name": "SoulRankData_snapshot_144d209a0",
+        "pass": true,
+        "va": "0x144d209a0"
+      },
+      {
+        "actual_hex": "488b014885c0740b488bd1488bc8e95d",
+        "category": "functions",
+        "expected_hex": "488b014885c0740b488bd1488bc8e95d",
+        "name": "SoulSubsystem_thunk",
+        "pass": true,
+        "va": "0x144d10420"
+      },
+      {
+        "actual_hex": "488bc448895810488970184889782055",
+        "category": "functions",
+        "expected_hex": "488bc448895810488970184889782055",
+        "name": "MainGameRule_ctor",
+        "pass": true,
+        "va": "0x144de7ff0"
+      },
+      {
+        "actual_hex": "8b919c010000e935060000cccccccccc",
+        "category": "functions",
+        "expected_hex": "8b919c010000e935060000cccccccccc",
+        "name": "GameLevelAsset_lookup_144e0a880",
+        "pass": true,
+        "va": "0x144e0a880"
+      },
+      {
+        "actual_hex": "48895c2408574883ec20488bd9e89e5e",
+        "category": "functions",
+        "expected_hex": "48895c2408574883ec20488bd9e89e5e",
+        "name": "GetCurrentLevelHolder_144df17e0",
+        "pass": true,
+        "va": "0x144df17e0"
+      },
+      {
+        "actual_hex": "48895c241048896c2418488974242057415641574883ec40488bd9e870ba70fc488bd0488bcbe855489afd33edc7432801000000488d7360c743500a000000488d8bd8000000c7435402000000c7435803000000488d0525ceb1024889034c8d760c",
+        "byte_length": 98,
+        "category": "windows",
+        "expected_hex": "48895c241048896c2418488974242057415641574883ec40488bd9e870ba70fc488bd0488bcbe855489afd33edc7432801000000488d7360c743500a000000488d8bd8000000c7435402000000c7435803000000488d0525ceb1024889034c8d760c",
+        "name": "gamelevel_ctor_prologue_writes",
+        "pass": true,
+        "va": "0x144de6870"
+      },
+      {
+        "actual_hex": "c743500a000000",
+        "byte_length": 7,
+        "category": "windows",
+        "expected_hex": "c743500a000000",
+        "name": "gamelevel_ctor_rerollcost_10",
+        "pass": true,
+        "va": "0x144de68a8"
+      },
+      {
+        "actual_hex": "c7435402000000",
+        "byte_length": 7,
+        "category": "windows",
+        "expected_hex": "c7435402000000",
+        "name": "gamelevel_ctor_victorycoin_2",
+        "pass": true,
+        "va": "0x144de68b6"
+      },
+      {
+        "actual_hex": "c7435803000000",
+        "byte_length": 7,
+        "category": "windows",
+        "expected_hex": "c7435803000000",
+        "name": "gamelevel_ctor_souldrop_3",
+        "pass": true,
+        "va": "0x144de68bd"
+      },
+      {
+        "actual_hex": "c7435c50000000",
+        "byte_length": 7,
+        "category": "windows",
+        "expected_hex": "c7435c50000000",
+        "name": "gamelevel_ctor_unique_soul_draw_80",
+        "pass": true,
+        "va": "0x144de693a"
+      },
+      {
+        "actual_hex": "c7834c01000046000000",
+        "byte_length": 10,
+        "category": "windows",
+        "expected_hex": "c7834c01000046000000",
+        "name": "gamelevel_ctor_random_pair_cost_70",
+        "pass": true,
+        "va": "0x144de69bc"
+      },
+      {
+        "actual_hex": "488b094885c90f8534860d00c3cccccc",
+        "byte_length": 16,
+        "category": "windows",
+        "expected_hex": "488b094885c90f8534860d00c3cccccc",
+        "name": "gamelevel_thunk_body",
+        "pass": true,
+        "va": "0x144d0e230"
+      },
+      {
+        "actual_hex": "48895c2408574883ec20488bd9e86e92a7fd488d051ff2be0266c743300100488903488d4b38488d05abf4be0233ff48894328897b34e8953a4dfc488d4b6848897b4848893933d24889790848897b5048897b6048897b58e8436d46fc48c743780000803f488d8b1001000048c783800000000000803f33d24088bb880000",
+        "byte_length": 127,
+        "category": "windows",
+        "expected_hex": "48895c2408574883ec20488bd9e86e92a7fd488d051ff2be0266c743300100488903488d4b38488d05abf4be0233ff48894328897b34e8953a4dfc488d4b6848897b4848893933d24889790848897b5048897b6048897b58e8436d46fc48c743780000803f488d8b1001000048c783800000000000803f33d24088bb880000",
+        "name": "skillitem_ctor_prologue_writes",
+        "pass": true,
+        "va": "0x144d11e70"
+      },
+      {
+        "actual_hex": "48c743780000803f488d8b1001000048c783800000000000803f33d24088bb880000004889bb900000004889bb98000000c783a000000000010000c783a4000000ffffffff4889bba80000004889bbb00000004889bbc800000089bbd0000000c783d400000080000000c783d8000000ffffffff89bbdc0000004889bbe800000089bbf0000000488939488979084889bbf80000004889bb080100004889bb00",
+        "byte_length": 160,
+        "category": "windows",
+        "expected_hex": "48c743780000803f488d8b1001000048c783800000000000803f33d24088bb880000004889bb900000004889bb98000000c783a000000000010000c783a4000000ffffffff4889bba80000004889bbb00000004889bbc800000089bbd0000000c783d400000080000000c783d8000000ffffffff89bbdc0000004889bbe800000089bbf0000000488939488979084889bbf80000004889bb080100004889bb00",
+        "name": "skillitem_ctor_defaults_block",
+        "pass": true,
+        "va": "0x144d11ecd"
+      },
+      {
+        "actual_hex": "48895c240848896c2410488974241848897c242041564883ec20488b81b80000004533f6488bd94885c07414488b80400300004885c074088bb024010000eb03418bf6",
+        "byte_length": 67,
+        "category": "windows",
+        "expected_hex": "48895c240848896c2410488974241848897c242041564883ec20488b81b80000004533f6488bd94885c07414488b80400300004885c074088bb024010000eb03418bf6",
+        "name": "victorycoin_function_body_a",
+        "pass": true,
+        "va": "0x144ded2b0"
+      },
+      {
+        "actual_hex": "488b81b00000004885c07414488b88400300004885c974088bb924010000eb03418bfe488bcbe8c24400004885c07412488bc8e855d501004885c074058b4054eb05b80200000085c0410f48c64863e88d04374863c8480fafe9",
+        "byte_length": 90,
+        "category": "windows",
+        "expected_hex": "488b81b00000004885c07414488b88400300004885c974088bb924010000eb03418bfe488bcbe8c24400004885c07412488bc8e855d501004885c074058b4054eb05b80200000085c0410f48c64863e88d04374863c8480fafe9",
+        "name": "victorycoin_level_multiplier",
+        "pass": true,
+        "va": "0x144ded2f3"
+      },
+      {
+        "actual_hex": "488bcbe85b53000084c07448488b8bb8000000488b8940030000e864d1fbff488b8bd00200004885c9740e8b89f000000085c9410f48ceeb05b9050000004863c90f57c04898480fafc84803cdf2480f2ac1eb080f57c0f2480f2ac5",
+        "byte_length": 92,
+        "category": "windows",
+        "expected_hex": "488bcbe85b53000084c07448488b8bb8000000488b8940030000e864d1fbff488b8bd00200004885c9740e8b89f000000085c9410f48ceeb05b9050000004863c90f57c04898480fafc84803cdf2480f2ac1eb080f57c0f2480f2ac5",
+        "name": "victorycoin_overkill_add",
+        "pass": true,
+        "va": "0x144ded34d"
+      },
+      {
+        "actual_hex": "660f3a09d001f20f5d15d9cdb6010f57c0488bcbf20f5fd0f20f2cd2488b5c2430488b6c2438488b742440488b7c24484883c420415ee90ce2ffffcc",
+        "byte_length": 60,
+        "category": "windows",
+        "expected_hex": "660f3a09d001f20f5d15d9cdb6010f57c0488bcbf20f5fd0f20f2cd2488b5c2430488b6c2438488b742440488b7c24484883c420415ee90ce2ffffcc",
+        "name": "victorycoin_floor_clamp_tail",
+        "pass": true,
+        "va": "0x144ded3a9"
+      },
+      {
+        "actual_hex": "48895c2408574883ec508bda488bf985d27f0d8bc2488b5c24604883c4505fc30f297424400f297c2430f30f10b9980300000f5ac7440f294c2420ff15df72b001",
+        "byte_length": 65,
+        "category": "windows",
+        "expected_hex": "48895c2408574883ec508bda488bf985d27f0d8bc2488b5c24604883c4505fc30f297424400f297c2430f30f10b9980300000f5ac7440f294c2420ff15df72b001",
+        "name": "applycoin_entry",
+        "pass": true,
+        "va": "0x144deb5f0"
+      },
+      {
+        "actual_hex": "450f57c985c07406410f2ff97308f30f103df1acb301f30f10b7a00300000f5ac6ff15b872b00185c07406410f2ff17308f30f1035ceacb301440f284c24200f57c0f20f2ac3488b5c2460",
+        "byte_length": 75,
+        "category": "windows",
+        "expected_hex": "450f57c985c07406410f2ff97308f30f103df1acb301f30f10b7a00300000f5ac6ff15b872b00185c07406410f2ff17308f30f1035ceacb301440f284c24200f57c0f20f2ac3488b5c2460",
+        "name": "applycoin_validity",
+        "pass": true,
+        "va": "0x144deb631"
+      },
+      {
+        "actual_hex": "0f5ad70f287c24300f5ace0f28742440f20f59d00f57c0f20f59d1660f3a09ca01f20f5d0debeab601f20f5fc8f20f2cc14883c4505fc3",
+        "byte_length": 55,
+        "category": "windows",
+        "expected_hex": "0f5ad70f287c24300f5ace0f28742440f20f59d00f57c0f20f59d1660f3a09ca01f20f5d0debeab601f20f5fc8f20f2cc14883c4505fc3",
+        "name": "applycoin_multiply_floor",
+        "pass": true,
+        "va": "0x144deb67c"
+      },
+      {
+        "actual_hex": "48895c24084889742410574883ec20488b99b800000033f6488bf94885db742e403835e962b203488b9b40030000740d4885db741c488bcbe8b37b62fc4885db740f488bcbe8d67dfbff8bf0eb03488bde",
+        "byte_length": 81,
+        "category": "windows",
+        "expected_hex": "48895c24084889742410574883ec20488b99b800000033f6488bf94885db742e403835e962b203488b9b40030000740d4885db741c488bcbe8b37b62fc4885db740f488bcbe8d67dfbff8bf0eb03488bde",
+        "name": "overkill_entry",
+        "pass": true,
+        "va": "0x144df26b0"
+      },
+      {
+        "actual_hex": "488b87d00200004885c074128b80ec000000b9010000003bc10f4cc1eb05b80a000000488b8fb00000004885c97419488b91400300004885d2740d80ba20010000007404b201eb0232d2",
+        "byte_length": 74,
+        "category": "windows",
+        "expected_hex": "488b87d00200004885c074128b80ec000000b9010000003bc10f4cc1eb05b80a000000488b8fb00000004885c97419488b91400300004885d2740d80ba20010000007404b201eb0232d2",
+        "name": "overkill_threshold_guard",
+        "pass": true,
+        "va": "0x144df2701"
+      },
+      {
+        "actual_hex": "4885db74294885c974244883b94003000000741a3bf07c1684d27512b001488b5c2430488b7424384883c4205fc3488b5c243032c0488b7424384883c4205fc3",
+        "byte_length": 64,
+        "category": "windows",
+        "expected_hex": "4885db74294885c974244883b94003000000741a3bf07c1684d27512b001488b5c2430488b7424384883c4205fc3488b5c243032c0488b7424384883c4205fc3",
+        "name": "overkill_predicate",
+        "pass": true,
+        "va": "0x144df274b"
+      },
+      {
+        "actual_hex": "8b912401000033c02b912c01000085d20f4fc2c3",
+        "byte_length": 20,
+        "category": "windows",
+        "expected_hex": "8b912401000033c02b912c01000085d20f4fc2c3",
+        "name": "overkill_excess_body",
+        "pass": true,
+        "va": "0x144daa4d0"
+      },
+      {
+        "actual_hex": "458bc34c8bb0c8000000458bd3486380d00000004c894c2458458bcb48897424604c895da04d8d24c6894da844895dac48895dc044895dc8c745cc80000000c745d0ffffffff8955d44c895de044895de84d3bf40f8402010000",
+        "byte_length": 90,
+        "category": "windows",
+        "expected_hex": "458bc34c8bb0c8000000458bd3486380d00000004c894c2458458bcb48897424604c895da04d8d24c6894da844895dac48895dc044895dc8c745cc80000000c745d0ffffffff8955d44c895de044895de84d3bf40f8402010000",
+        "name": "deck_init_loop",
+        "pass": true,
+        "va": "0x144dece49"
+      },
+      {
+        "actual_hex": "498b364885f60f84d70000008b464c41014500807e4800740341ff07",
+        "byte_length": 28,
+        "category": "windows",
+        "expected_hex": "498b364885f60f84d70000008b464c41014500807e4800740341ff07",
+        "name": "deck_sum_special",
+        "pass": true,
+        "va": "0x144decea3"
+      },
+      {
+        "actual_hex": "4983c6084d3bf40f8510ffffff448b55c8488b5dc0488b7c2458488b7424604533f6c744243c010000004c8974244c418bce894c2438488d45b0",
+        "byte_length": 58,
+        "category": "windows",
+        "expected_hex": "4983c6084d3bf40f8510ffffff448b55c8488b5dc0488b7c2458488b7424604533f6c744243c010000004c8974244c418bce894c2438488d45b0",
+        "name": "deck_maxscan_init",
+        "pass": true,
+        "va": "0x144decf86"
+      },
+      {
+        "actual_hex": "418b45000106418b0f8b064c8bbc24380100004c8bac24480100004c8ba424500100008d148803d189168b0783f8027516660f6ec2f30fe6c0f20f5905b0ebc001f20f2cd0eb0783f803750203d285d2418bde0f4fda891e",
+        "byte_length": 88,
+        "category": "windows",
+        "expected_hex": "418b45000106418b0f8b064c8bbc24380100004c8bac24480100004c8ba424500100008d148803d189168b0783f8027516660f6ec2f30fe6c0f20f5905b0ebc001f20f2cd0eb0783f803750203d285d2418bde0f4fda891e",
+        "name": "deck_base_bonus",
+        "pass": true,
+        "va": "0x144ded0df"
+      },
+      {
+        "actual_hex": "85db0f8eaf000000488b7c24680f29b424200100000f29bc2410010000440f298c2400010000f30f10bf980300000f5ac7ff15a257b001450f57c985c07406410f2ff97308f30f103db491b301",
+        "byte_length": 77,
+        "category": "windows",
+        "expected_hex": "85db0f8eaf000000488b7c24680f29b424200100000f29bc2410010000440f298c2400010000f30f10bf980300000f5ac7ff15a257b001450f57c985c07406410f2ff97308f30f103db491b301",
+        "name": "deck_valid_gain",
+        "pass": true,
+        "va": "0x144ded137"
+      },
+      {
+        "actual_hex": "f30f10b7a00300000f5ac6ff157b57b00185c07406410f2ff17308f30f10359191b301440f288c24000100000f57d2f20f2ad30f5ac70f28bc24100100000f5ace0f28b42420010000f20f59d00f57c0f20f59d1660f3a09ca01f20f5d0daacfb601f20f5fc8f20f2cd9",
+        "byte_length": 106,
+        "category": "windows",
+        "expected_hex": "f30f10b7a00300000f5ac6ff157b57b00185c07406410f2ff17308f30f10359191b301440f288c24000100000f57d2f20f2ad30f5ac70f28bc24100100000f5ace0f28b42420010000f20f59d00f57c0f20f59d1660f3a09ca01f20f5d0daacfb601f20f5fc8f20f2cd9",
+        "name": "deck_apply_multipliers",
+        "pass": true,
+        "va": "0x144ded184"
+      },
+      {
+        "actual_hex": "488b4de0488bbc2458010000891e488b",
+        "byte_length": 16,
+        "category": "windows",
+        "expected_hex": "488b4de0488bbc2458010000891e488b",
+        "name": "deck_store",
+        "pass": true,
+        "va": "0x144ded1ee"
+      },
+      {
+        "actual_hex": "48895c24088b8198000000458bd04c8bda488bd985c0757a448b898400000038818800000074534585c07e4bf30f10",
+        "byte_length": 47,
+        "category": "windows",
+        "expected_hex": "48895c24088b8198000000458bd04c8bda488bd985c0757a448b898400000038818800000074534585c07e4bf30f10",
+        "name": "buildrank_entry",
+        "pass": true,
+        "va": "0x144dcfc10"
+      },
+      {
+        "actual_hex": "4585c07e4bf30f100dec67b501488bc266410f6ec166410f6ed00f5bd20f5bc0f30f5915f116cb01f30f59d0f30f5ccaf3440f2dc941d1f941f7d944890a44894a0444894a0844894a0c488b5c2408",
+        "byte_length": 79,
+        "category": "windows",
+        "expected_hex": "4585c07e4bf30f100dec67b501488bc266410f6ec166410f6ed00f5bd20f5bc0f30f5915f116cb01f30f59d0f30f5ccaf3440f2dc941d1f941f7d944890a44894a0444894a0844894a0c488b5c2408",
+        "name": "buildrank_pct_branch",
+        "pass": true,
+        "va": "0x144dcfc37"
+      },
+      {
+        "actual_hex": "ffc84533c985c0410f4fc180bba0000000014863c8488b83900000008b148875164585d27e0e428d040285c08bd0410f48d1eb03418bd185d2b901000000410f48d1",
+        "byte_length": 66,
+        "category": "windows",
+        "expected_hex": "ffc84533c985c0410f4fc180bba0000000014863c8488b83900000008b148875164585d27e0e428d040285c08bd0410f48d1eb03418bd185d2b901000000410f48d1",
+        "name": "buildrank_array_first",
+        "pass": true,
+        "va": "0x144dcfca2"
+      },
+      {
+        "actual_hex": "4189138b8398000000ffc83bc10f4fc180bba0000000014863c8488b8390000000448b048875174585d27e0f438d041085c0448bc0450f48c1eb03458bc14585c0b902000000450f48c1413bd0410f4cd0418953048b8398000000ffc83bc10f4fc180bba0000000014863c8488b8390000000448b048875174585d27e0f438d041085c0448bc0450f48c1eb03458bc14585c0b903000000450f48c1413bd0410f4cd0418953088b8398000000ffc83bc10f4fc180bba0000000014863c8488b8390000000448b048875174585d27e0f438d041085c0448bc0450f48c1eb03458bc1488b5c24084585c0498bc3450f48c1413bd0410f4cd04189530c",
+        "byte_length": 252,
+        "category": "windows",
+        "expected_hex": "4189138b8398000000ffc83bc10f4fc180bba0000000014863c8488b8390000000448b048875174585d27e0f438d041085c0448bc0450f48c1eb03458bc14585c0b902000000450f48c1413bd0410f4cd0418953048b8398000000ffc83bc10f4fc180bba0000000014863c8488b8390000000448b048875174585d27e0f438d041085c0448bc0450f48c1eb03458bc14585c0b903000000450f48c1413bd0410f4cd0418953088b8398000000ffc83bc10f4fc180bba0000000014863c8488b8390000000448b048875174585d27e0f438d041085c0448bc0450f48c1eb03458bc1488b5c24084585c0498bc3450f48c1413bd0410f4cd04189530c",
+        "name": "buildrank_array_rest",
+        "pass": true,
+        "va": "0x144dcfce4"
+      },
+      {
+        "actual_hex": "83b9980000000075080fb68188000000c380b9a0000000010f94c0c3",
+        "byte_length": 28,
+        "category": "windows",
+        "expected_hex": "83b9980000000075080fb68188000000c380b9a0000000010f94c0c3",
+        "name": "ispctormode_body",
+        "pass": true,
+        "va": "0x144dd0190"
+      },
+      {
+        "actual_hex": "40534883ec20488bd933c9e810ddf2ff488b53104c8d4030486340383b42387f15488bc8488b42304c3904c87508b0014883c4205bc332c04883c4205bc3",
+        "byte_length": 62,
+        "category": "windows",
+        "expected_hex": "40534883ec20488bd933c9e810ddf2ff488b53104c8d4030486340383b42387f15488bc8488b42304c3904c87508b0014883c4205bc332c04883c4205bc3",
+        "name": "isfamskill_body",
+        "pass": true,
+        "va": "0x144dce5b0"
+      },
+      {
+        "actual_hex": "4c8bdc5641564883ec78488b05ff07a2034833c448894424304c8bf2488bf14885d20f843e0200004885c90f8435020000",
+        "byte_length": 49,
+        "category": "windows",
+        "expected_hex": "4c8bdc5641564883ec78488b05ff07a2034833c448894424304c8bf2488bf14885d20f843e0200004885c90f8435020000",
+        "name": "rank_prologue_nulls",
+        "pass": true,
+        "va": "0x144dce5f0"
+      },
+      {
+        "actual_hex": "ff90700100004533ed488bf84885c00f8491000000488b80280200004885c00f848100000033c9488da800010000e8d9d3f2ff44382d52a3b403488bd8740f4885c0743f488bc8e820bc64fceb054885db743033c9e8b2d3f2ff4885c07424488d5030486340383b43387f11488bc8488b4330483914c87504b001eb0232c084c07503498bdd488bd3488bcde81b8c13fe",
+        "byte_length": 145,
+        "category": "windows",
+        "expected_hex": "ff90700100004533ed488bf84885c00f8491000000488b80280200004885c00f848100000033c9488da800010000e8d9d3f2ff44382d52a3b403488bd8740f4885c0743f488bc8e820bc64fceb054885db743033c9e8b2d3f2ff4885c07424488d5030486340383b43387f11488bc8488b4330483914c87504b001eb0232c084c07503498bdd488bd3488bcde81b8c13fe",
+        "name": "rank_owner_progress",
+        "pass": true,
+        "va": "0x144dce634"
+      },
+      {
+        "actual_hex": "4885c07410418b5634488bc8e81ad103008bd8",
+        "byte_length": 19,
+        "category": "windows",
+        "expected_hex": "4885c07410418b5634488bc8e81ad103008bd8",
+        "name": "rank_getskillrank_call",
+        "pass": true,
+        "va": "0x144dce6c5"
+      },
+      {
+        "actual_hex": "33c94c897c2450e8e7dbf2ff498b56104c8d4030486340383b42387f11488bc8488b42304c3904c80f84470100004885ff0f843e010000",
+        "byte_length": 55,
+        "category": "windows",
+        "expected_hex": "33c94c897c2450e8e7dbf2ff498b56104c8d4030486340383b42387f11488bc8488b42304c3904c80f84470100004885ff0f843e010000",
+        "name": "rank_famskill_check",
+        "pass": true,
+        "va": "0x144dce6dd"
+      },
+      {
+        "actual_hex": "488bcfe8f4b3f7ff488be84885c00f842a010000488b80b00000004885c00f841a0100004c8bb8400300004d85ff0f840a010000458bbf24010000",
+        "byte_length": 59,
+        "category": "windows",
+        "expected_hex": "488bcfe8f4b3f7ff488be84885c00f842a010000488b80b00000004885c00f841a0100004c8bb8400300004d85ff0f840a010000458bbf24010000",
+        "name": "rank_main_player_status",
+        "pass": true,
+        "va": "0x144dce714"
+      },
+      {
+        "actual_hex": "498bd64c89642460488bce448ba5880400000f29742440f30f10b57c040000e85d020000488b95b0000000498bce8bf84c8b8240030000488d542420458b802c010000e879140000",
+        "byte_length": 72,
+        "category": "windows",
+        "expected_hex": "498bd64c89642460488bce448ba5880400000f29742440f30f10b57c040000e85d020000488b95b0000000498bce8bf84c8b8240030000488d542420458b802c010000e879140000",
+        "name": "rank_scale_base_adj",
+        "pass": true,
+        "va": "0x144dce74f"
+      },
+      {
+        "actual_hex": "b903000000418bd53bd94c8bc00f4ccb85c90f4fd185d27e62f30f101d787cb5010f1f840000000000b903000000418bc53bd10f28c6f30f58c60f28cb0f42ca85c90f45c1418bcc66410f6e14800f5bd2f30f59d0f30f5ccaf30f2dc1d1f82bc885ff740b8d043985c08bc8410f48cd443bf97d09ffca85d27fae",
+        "byte_length": 123,
+        "category": "windows",
+        "expected_hex": "b903000000418bd53bd94c8bc00f4ccb85c90f4fd185d27e62f30f101d787cb5010f1f840000000000b903000000418bc53bd10f28c6f30f58c60f28cb0f42ca85c90f45c1418bcc66410f6e14800f5bd2f30f59d0f30f5ccaf30f2dc1d1f82bc885ff740b8d043985c08bc8410f48cd443bf97d09ffca85d27fae",
+        "name": "rank_loop",
+        "pass": true,
+        "va": "0x144dce797"
+      },
+      {
+        "actual_hex": "418bd50f287424408bc24c8b6424604c8b7c2450488b6c2470488b9c24a0000000488b7c24684c8b6c2458488b4c24304833cce806bc9f014883c478415e5ec38bc3ebcb33c0",
+        "byte_length": 70,
+        "category": "windows",
+        "expected_hex": "418bd50f287424408bc24c8b6424604c8b7c2450488b6c2470488b9c24a0000000488b7c24684c8b6c2458488b4c24304833cce806bc9f014883c478415e5ec38bc3ebcb33c0",
+        "name": "rank_return_tail",
+        "pass": true,
+        "va": "0x144dce812"
+      },
+      {
+        "actual_hex": "4056574883ec58488b059205a2034833c44889442430488bfa488bf14885d2750733c0e92e010000",
+        "byte_length": 40,
+        "category": "windows",
+        "expected_hex": "4056574883ec58488b059205a2034833c44889442430488bfa488bf14885d2750733c0e92e010000",
+        "name": "reqalcohol_prologue",
+        "pass": true,
+        "va": "0x144dce860"
+      },
+      {
+        "actual_hex": "48899c24800000004889ac24880000004c897424500f29742440e849fdffff4533f68be84885f67460488b0e488b9170010000488bceffd24885c0744c488bc8e843b2f7ff488bd84885c0743f",
+        "byte_length": 77,
+        "category": "windows",
+        "expected_hex": "48899c24800000004889ac24880000004c897424500f29742440e849fdffff4533f68be84885f67460488b0e488b9170010000488bceffd24885c0744c488bc8e843b2f7ff488bd84885c0743f",
+        "name": "reqalcohol_rank_mainlookup",
+        "pass": true,
+        "va": "0x144dce888"
+      },
+      {
+        "actual_hex": "488b80b00000004885c074334c8b80400300004d85c07427458b802c010000488d542420488bcfe80f130000f30f10b37c0400008b9b88040000eb33498bde4533c0488d542420488bcfe8ec1200004885db7410f30f10b37c0400008b9b88040000eb0bf30f1035f779b501418bde",
+        "byte_length": 111,
+        "category": "windows",
+        "expected_hex": "488b80b00000004885c074334c8b80400300004d85c07427458b802c010000488d542420488bcfe80f130000f30f10b37c0400008b9b88040000eb33498bde4533c0488d542420488bcfe8ec1200004885db7410f30f10b37c0400008b9b88040000eb0bf30f1035f779b501418bde",
+        "name": "reqalcohol_status_or_fallback",
+        "pass": true,
+        "va": "0x144dce8d5"
+      },
+      {
+        "actual_hex": "488bd7488bcee881000000f30f100dd97ab501f30f58f6ba03000000448bc03bea418bce0f4cd5488bac248800000085d20f4fca660f6e448c200f5bc0f30f59c60f28742440f30f5cc8f30f2dc1d1f82bd84585c0740c428d0c0385c98bd9410f48de4c8b7424508bc3",
+        "byte_length": 106,
+        "category": "windows",
+        "expected_hex": "488bd7488bcee881000000f30f100dd97ab501f30f58f6ba03000000448bc03bea418bce0f4cd5488bac248800000085d20f4fca660f6e448c200f5bc0f30f59c60f28742440f30f5cc8f30f2dc1d1f82bd84585c0740c428d0c0385c98bd9410f48de4c8b7424508bc3",
+        "name": "reqalcohol_formula",
+        "pass": true,
+        "va": "0x144dce944"
+      },
+      {
+        "actual_hex": "48895c2418488974242055574156488d6c24b94881ecc0000000488b050f04a2034833c4488945374533f6488bda448975b7488bf9418bf64885c90f84bf0100004885d20f84b6010000488bcae86e170000",
+        "byte_length": 82,
+        "category": "windows",
+        "expected_hex": "48895c2418488974242055574156488d6c24b94881ecc0000000488b050f04a2034833c4488945374533f6488bda448975b7488bf9418bf64885c90f84bf0100004885d20f84b6010000488bcae86e170000",
+        "name": "adjhelper_entry_mode",
+        "pass": true,
+        "va": "0x144dce9d0"
+      },
+      {
+        "actual_hex": "84c00f85a6010000488bcbe87efbffff84c00f8596010000488b07488bcfff90700100004885c00f84ea000000488bb8280200004885ff0f84da00000033c9e87a0cf3ff",
+        "byte_length": 68,
+        "category": "windows",
+        "expected_hex": "84c00f85a6010000488bcbe87efbffff84c00f8596010000488b07488bcfff90700100004885c00f84ea000000488bb8280200004885ff0f84da00000033c9e87a0cf3ff",
+        "name": "adjhelper_checks_soul",
+        "pass": true,
+        "va": "0x144dcea22"
+      },
+      {
+        "actual_hex": "8b88b0020000488d90c8020000f30f1080c0020000894dc78b88b4020000894dcb8b88b8020000894dcf8b88bc020000f30f1145d7660f6f0586c0b501894dd3488d4ddf4c8975df4c8975e74c8975ff660f7f45074c89751f44897527e8d1a73bfc8b5dd3be01000000eb03418bde",
+        "byte_length": 111,
+        "category": "windows",
+        "expected_hex": "8b88b0020000488d90c8020000f30f1080c0020000894dc78b88b4020000894dcb8b88b8020000894dcf8b88bc020000f30f1145d7660f6f0586c0b501894dd3488d4ddf4c8975df4c8975e74c8975ff660f7f45074c89751f44897527e8d1a73bfc8b5dd3be01000000eb03418bde",
+        "name": "adjhelper_soul_read",
+        "pass": true,
+        "va": "0x144dceacd"
+      },
+      {
+        "actual_hex": "8b81400300004c8bc93b816c03000074474c8b8178030000488d81700300008b89800300004d85c04c0f44c0ffc98bc24823c8418b048883f8ff741c498b8938030000489848c1e0044803c13910740b8b400883f8ff75eb33c0c333d2488d48044885c0480f44ca4885c974eb8b01c3",
+        "byte_length": 112,
+        "category": "windows",
+        "expected_hex": "8b81400300004c8bc93b816c03000074474c8b8178030000488d81700300008b89800300004d85c04c0f44c0ffc98bc24823c8418b048883f8ff741c498b8938030000489848c1e0044803c13910740b8b400883f8ff75eb33c0c333d2488d48044885c0480f44ca4885c974eb8b01c3",
+        "name": "getskillrank_body",
+        "pass": true,
+        "va": "0x144e0b7f0"
+      },
+      {
+        "actual_hex": "4885d274088b5234e983ffffff33c0c3",
+        "byte_length": 16,
+        "category": "windows",
+        "expected_hex": "4885d274088b5234e983ffffff33c0c3",
+        "name": "getskillrankbyasset_body",
+        "pass": true,
+        "va": "0x144e0b860"
+      },
+      {
+        "actual_hex": "48895c2418574883ec40498bd8e84efcffff488bf84885c00f84a30000004889742458483bd874528b7708488d430c448b0848896c2450488b2f89730885f675094585c975048930eb2b4889442430ba080000008bca89742428448bc648895c2420e899d538fc488b0b448bc6488bd5e8fb5ad2ff488b6c2450",
+        "byte_length": 122,
+        "category": "windows",
+        "expected_hex": "48895c2418574883ec40498bd8e84efcffff488bf84885c00f84a30000004889742458483bd874528b7708488d430c448b0848896c2450488b2f89730885f675094585c975048930eb2b4889442430ba080000008bca89742428448bc648895c2420e899d538fc488b0b448bc6488bd5e8fb5ad2ff488b6c2450",
+        "name": "getskillrankdata_entry_copy",
+        "pass": true,
+        "va": "0x144dcff20"
+      },
+      {
+        "actual_hex": "488b4f10488b7310483bf1742248894b104885c97406488b01ff50084885f6740e488b06488d542468488bceff50108b4718488b742458894318b001",
+        "byte_length": 60,
+        "category": "windows",
+        "expected_hex": "488b4f10488b7310483bf1742248894b104885c97406488b01ff50084885f6740e488b06488d542468488bceff50108b4718488b742458894318b001",
+        "name": "getskillrankdata_ptr_copy",
+        "pass": true,
+        "va": "0x144dcff9a"
+      },
+      {
+        "actual_hex": "b8030000004c8bc93bd00f4cc24533db85c0458bc3440f4fc04585c07867448b5130442b515c4585d27454498b416849",
+        "byte_length": 48,
+        "category": "windows",
+        "expected_hex": "b8030000004c8bc93bd00f4cc24533db85c0458bc3440f4fc04585c07867448b5130442b515c4585d27454498b416849",
+        "name": "getskillranklookup_clamp",
+        "pass": true,
+        "va": "0x144dcfb80"
+      },
+      {
+        "actual_hex": "498b51284863c8488d0c4948c1e1044803ca443901740a8b412883f8ff75e5eb104885c9488d4108490f44c34885c075084183e80179a133c0",
+        "byte_length": 57,
+        "category": "windows",
+        "expected_hex": "498b51284863c8488d0c4948c1e1044803ca443901740a8b412883f8ff75e5eb104885c9488d4108490f44c34885c075084183e80179a133c0",
+        "name": "getskillranklookup_walk",
+        "pass": true,
+        "va": "0x144dcfbce"
+      },
+      {
+        "actual_hex": "f30f1015984bb301f30f58c9660f6ec10f5bc0f30f59c8f30f5cd1f30f2dc2d1f8442bc04585c97504418bc0c3438d040833c985c00f48c1c3",
+        "byte_length": 57,
+        "category": "windows",
+        "expected_hex": "f30f1015984bb301f30f58c9660f6ec10f5bc0f30f59c8f30f5cd1f30f2dc2d1f8442bc04585c97504418bc0c3438d040833c985c00f48c1c3",
+        "name": "rankreq_helper_body",
+        "pass": true,
+        "va": "0x144df1890"
+      },
+      {
+        "actual_hex": "4533ff0f297424404d85c0740a498bc8e8b165faffeb03418bc7448bc0488d542420488bcee82cc0f6ff",
+        "byte_length": 42,
+        "category": "windows",
+        "expected_hex": "4533ff0f297424404d85c0740a498bc8e8b165faffeb03418bc7448bc0488d542420488bcee82cc0f6ff",
+        "name": "ui_a_thresholds",
+        "pass": true,
+        "va": "0x144e63bba"
+      },
+      {
+        "actual_hex": "488bd3488bcde86a360afe488b6c24584885c07410f30f10b07c0400008b9888040000eb0bf30f1035a026ac01418bdf",
+        "byte_length": 48,
+        "category": "windows",
+        "expected_hex": "488bd3488bcde86a360afe488b6c24584885c07410f30f10b07c0400008b9888040000eb0bf30f1035a026ac01418bdf",
+        "name": "ui_a_mainresolve",
+        "pass": true,
+        "va": "0x144e63c6b"
+      },
+      {
+        "actual_hex": "488bd6488bcfe82aadf6fff30f100d8227ac01f30f58f6ba03000000448bc0443bf2418bcf410f4cd685d20f4fca660f6e448c200f5bc0f30f59c60f28742440f30f5cc8f30f2dc1d1f82bd84585c0740c428d0c0385c98bd9410f48df4c8b7c24508bc3488b9c2498000000",
+        "byte_length": 108,
+        "category": "windows",
+        "expected_hex": "488bd6488bcfe82aadf6fff30f100d8227ac01f30f58f6ba03000000448bc0443bf2418bcf410f4cd685d20f4fca660f6e448c200f5bc0f30f59c60f28742440f30f5cc8f30f2dc1d1f82bd84585c0740c428d0c0385c98bd9410f48df4c8b7c24508bc3488b9c2498000000",
+        "name": "ui_a_formula",
+        "pass": true,
+        "va": "0x144e63c9b"
+      },
+      {
+        "actual_hex": "4d85c0740a498bc8e8b9a0f8ffeb03418bc7448bc04889742460488d542420488bcde82ffbf4ff",
+        "byte_length": 39,
+        "category": "windows",
+        "expected_hex": "4d85c0740a498bc8e8b9a0f8ffeb03418bc7448bc04889742460488d542420488bcde82ffbf4ff",
+        "name": "ui_b_thresholds",
+        "pass": true,
+        "va": "0x144e800ba"
+      },
+      {
+        "actual_hex": "488d8ee8090000488bd3e8797108fe4885c07410f30f10b07c0400008b9888040000eb0bf30f1035b461aa01418bdf",
+        "byte_length": 47,
+        "category": "windows",
+        "expected_hex": "488d8ee8090000488bd3e8797108fe4885c07410f30f10b07c0400008b9888040000eb0bf30f1035b461aa01418bdf",
+        "name": "ui_b_mainresolve",
+        "pass": true,
+        "va": "0x144e80158"
+      },
+      {
+        "actual_hex": "488bd5488bcfe83ee8f4fff30f100d9662aa01f30f58f6488b7c2458ba03000000488b742460443bf2488bac2498000000418bcf410f4cd64c8b74245085d20f4fca660f6e448c200f5bc0f30f59c60f28742440f30f5cc8f30f2dc9d1f92bd985c075048bc3eb0603c3410f48c7",
+        "byte_length": 110,
+        "category": "windows",
+        "expected_hex": "488bd5488bcfe83ee8f4fff30f100d9662aa01f30f58f6488b7c2458ba03000000488b742460443bf2488bac2498000000418bcf410f4cd64c8b74245085d20f4fca660f6e448c200f5bc0f30f59c60f28742440f30f5cc8f30f2dc9d1f92bd985c075048bc3eb0603c3410f48c7",
+        "name": "ui_b_formula",
+        "pass": true,
+        "va": "0x144e80187"
+      },
+      {
+        "actual_hex": "c783980300000000803fc7839c0300000000803fc783a00300000000",
+        "byte_length": 28,
+        "category": "windows",
+        "expected_hex": "c783980300000000803fc7839c0300000000803fc783a00300000000",
+        "name": "maingamesubsystem_ctor_398_3a0",
+        "pass": true,
+        "va": "0x144d110ba"
+      },
+      {
+        "actual_hex": "888b78040000c7837c0400000000803f888b8004000048898b84040000c7",
+        "byte_length": 30,
+        "category": "windows",
+        "expected_hex": "888b78040000c7837c0400000000803f888b8004000048898b84040000c7",
+        "name": "maingamesubsystem_ctor_47c_488",
+        "pass": true,
+        "va": "0x144d11131"
+      },
+      {
+        "actual_hex": "488983b0020000488983b8020000488983c8020000488983d0020000488983e8020000c783c00200000000803f89",
+        "byte_length": 46,
+        "category": "windows",
+        "expected_hex": "488983b0020000488983b8020000488983c8020000488983d0020000488983e8020000c783c00200000000803f89",
+        "name": "soul_ctor_2b0_2c0",
+        "pass": true,
+        "va": "0x144d123ae"
+      },
+      {
+        "actual_hex": "41be0500000048893133d248897108c787d800000064000000c787dc00000064000000c787e00000002c010000c787e4000000e7030000c787e800000014000000c787ec0000000a0000004489b7f0000000",
+        "byte_length": 82,
+        "category": "windows",
+        "expected_hex": "41be0500000048893133d248897108c787d800000064000000c787dc00000064000000c787e00000002c010000c787e4000000e7030000c787e800000014000000c787ec0000000a0000004489b7f0000000",
+        "name": "maingamerule_overkill_setup",
+        "pass": true,
+        "va": "0x144de810b"
+      },
+      {
+        "actual_hex": "c787ec0000000a0000004489b7f0000000c787f4",
+        "byte_length": 20,
+        "category": "windows",
+        "expected_hex": "c787ec0000000a0000004489b7f0000000c787f4",
+        "name": "maingamerule_ec_f0",
+        "pass": true,
+        "va": "0x144de814c"
+      },
+      {
+        "actual_hex": "488d91c80200008b81b0020000f30f1081c00200008945c78b81b40200008945cb8b81b80200008945cf8b81bc020000488d4ddff30f1145d7660f6f0569a1c0018945d3660f7f4507",
+        "byte_length": 73,
+        "category": "windows",
+        "expected_hex": "488d91c80200008b81b0020000f30f1081c00200008945c78b81b40200008945cb8b81b80200008945cf8b81bc020000488d4ddff30f1145d7660f6f0569a1c0018945d3660f7f4507",
+        "name": "soul_snapshot_struct_reads",
+        "pass": true,
+        "va": "0x144d209e6"
+      },
+      {
+        "actual_hex": "f30f100dec67b501",
+        "category": "xrefs",
+        "disp_offset": 4,
+        "expected_hex": "f30f100dec67b501",
+        "expected_target_va": "0x146926430",
+        "instruction_len": 8,
+        "kind": "rip",
+        "name": "BuildRankThresholds_-0.5f",
+        "pass": true,
+        "resolved_target_va": "0x146926430",
+        "va": "0x144dcfc3c"
+      },
+      {
+        "actual_hex": "f30f5915f116cb01",
+        "category": "xrefs",
+        "disp_offset": 4,
+        "expected_hex": "f30f5915f116cb01",
+        "expected_target_va": "0x146a81350",
+        "instruction_len": 8,
+        "kind": "rip",
+        "name": "BuildRankThresholds_0.02f",
+        "pass": true,
+        "resolved_target_va": "0x146a81350",
+        "va": "0x144dcfc57"
+      },
+      {
+        "actual_hex": "f30f1015984bb301",
+        "category": "xrefs",
+        "disp_offset": 4,
+        "expected_hex": "f30f1015984bb301",
+        "expected_target_va": "0x146926430",
+        "instruction_len": 8,
+        "kind": "rip",
+        "name": "RankAlcoholFromThreshold_-0.5f",
+        "pass": true,
+        "resolved_target_va": "0x146926430",
+        "va": "0x144df1890"
+      },
+      {
+        "actual_hex": "f30f101d787cb501",
+        "category": "xrefs",
+        "disp_offset": 4,
+        "expected_hex": "f30f101d787cb501",
+        "expected_target_va": "0x146926430",
+        "instruction_len": 8,
+        "kind": "rip",
+        "name": "GetEffectiveTrickRank_-0.5f",
+        "pass": true,
+        "resolved_target_va": "0x146926430",
+        "va": "0x144dce7b0"
+      },
+      {
+        "actual_hex": "f30f103df1acb301",
+        "category": "xrefs",
+        "disp_offset": 4,
+        "expected_hex": "f30f103df1acb301",
+        "expected_target_va": "0x146926338",
+        "instruction_len": 8,
+        "kind": "rip",
+        "name": "ApplyCoinGainedMultiplier_1.0f_a",
+        "pass": true,
+        "resolved_target_va": "0x146926338",
+        "va": "0x144deb63f"
+      },
+      {
+        "actual_hex": "f30f1035ceacb301",
+        "category": "xrefs",
+        "disp_offset": 4,
+        "expected_hex": "f30f1035ceacb301",
+        "expected_target_va": "0x146926338",
+        "instruction_len": 8,
+        "kind": "rip",
+        "name": "ApplyCoinGainedMultiplier_1.0f_b",
+        "pass": true,
+        "resolved_target_va": "0x146926338",
+        "va": "0x144deb662"
+      },
+      {
+        "actual_hex": "f20f5d0debeab601",
+        "category": "xrefs",
+        "disp_offset": 4,
+        "expected_hex": "f20f5d0debeab601",
+        "expected_target_va": "0x14695a190",
+        "instruction_len": 8,
+        "kind": "rip",
+        "name": "ApplyCoinGainedMultiplier_intmax",
+        "pass": true,
+        "resolved_target_va": "0x14695a190",
+        "va": "0x144deb69d"
+      },
+      {
+        "actual_hex": "f20f5d15d9cdb601",
+        "category": "xrefs",
+        "disp_offset": 4,
+        "expected_hex": "f20f5d15d9cdb601",
+        "expected_target_va": "0x14695a190",
+        "instruction_len": 8,
+        "kind": "rip",
+        "name": "CalcVictoryCoinReward_intmax",
+        "pass": true,
+        "resolved_target_va": "0x14695a190",
+        "va": "0x144ded3af"
+      },
+      {
+        "actual_hex": "f20f5905b0ebc001",
+        "category": "xrefs",
+        "disp_offset": 4,
+        "expected_hex": "f20f5905b0ebc001",
+        "expected_target_va": "0x1469fbcd0",
+        "instruction_len": 8,
+        "kind": "rip",
+        "name": "CalcDrinkDeckBonus_1.5",
+        "pass": true,
+        "resolved_target_va": "0x1469fbcd0",
+        "va": "0x144ded118"
+      },
+      {
+        "actual_hex": "f20f5d0daacfb601",
+        "category": "xrefs",
+        "disp_offset": 4,
+        "expected_hex": "f20f5d0daacfb601",
+        "expected_target_va": "0x14695a190",
+        "instruction_len": 8,
+        "kind": "rip",
+        "name": "CalcDrinkDeckBonus_intmax",
+        "pass": true,
+        "resolved_target_va": "0x14695a190",
+        "va": "0x144ded1de"
+      },
+      {
+        "actual_hex": "f30f1035f779b501",
+        "category": "xrefs",
+        "disp_offset": 4,
+        "expected_hex": "f30f1035f779b501",
+        "expected_target_va": "0x146926338",
+        "instruction_len": 8,
+        "kind": "rip",
+        "name": "GetEffectiveTrickRequiredAlcohol_1.0f",
+        "pass": true,
+        "resolved_target_va": "0x146926338",
+        "va": "0x144dce939"
+      },
+      {
+        "actual_hex": "f30f100dd97ab501",
+        "category": "xrefs",
+        "disp_offset": 4,
+        "expected_hex": "f30f100dd97ab501",
+        "expected_target_va": "0x146926430",
+        "instruction_len": 8,
+        "kind": "rip",
+        "name": "GetEffectiveTrickRequiredAlcohol_-0.5f",
+        "pass": true,
+        "resolved_target_va": "0x146926430",
+        "va": "0x144dce94f"
+      },
+      {
+        "actual_hex": "f30f1035a026ac01",
+        "category": "xrefs",
+        "disp_offset": 4,
+        "expected_hex": "f30f1035a026ac01",
+        "expected_target_va": "0x146926338",
+        "instruction_len": 8,
+        "kind": "rip",
+        "name": "UI_A_1.0f",
+        "pass": true,
+        "resolved_target_va": "0x146926338",
+        "va": "0x144e63c90"
+      },
+      {
+        "actual_hex": "f30f100d8227ac01",
+        "category": "xrefs",
+        "disp_offset": 4,
+        "expected_hex": "f30f100d8227ac01",
+        "expected_target_va": "0x146926430",
+        "instruction_len": 8,
+        "kind": "rip",
+        "name": "UI_A_-0.5f",
+        "pass": true,
+        "resolved_target_va": "0x146926430",
+        "va": "0x144e63ca6"
+      },
+      {
+        "actual_hex": "f30f1035b461aa01",
+        "category": "xrefs",
+        "disp_offset": 4,
+        "expected_hex": "f30f1035b461aa01",
+        "expected_target_va": "0x146926338",
+        "instruction_len": 8,
+        "kind": "rip",
+        "name": "UI_B_1.0f",
+        "pass": true,
+        "resolved_target_va": "0x146926338",
+        "va": "0x144e8017c"
+      },
+      {
+        "actual_hex": "f30f100d9662aa01",
+        "category": "xrefs",
+        "disp_offset": 4,
+        "expected_hex": "f30f100d9662aa01",
+        "expected_target_va": "0x146926430",
+        "instruction_len": 8,
+        "kind": "rip",
+        "name": "UI_B_-0.5f",
+        "pass": true,
+        "resolved_target_va": "0x146926430",
+        "va": "0x144e80192"
+      },
+      {
+        "actual_hex": "660f6f0586c0b501",
+        "category": "xrefs",
+        "disp_offset": 4,
+        "expected_hex": "660f6f0586c0b501",
+        "expected_target_va": "0x14692ab90",
+        "instruction_len": 8,
+        "kind": "rip",
+        "name": "RankAdjustmentHelper_xmmconst",
+        "pass": true,
+        "resolved_target_va": "0x14692ab90",
+        "va": "0x144dceb02"
+      },
+      {
+        "actual_hex": "e90ce2ffff",
+        "category": "xrefs",
+        "disp_offset": 1,
+        "expected_hex": "e90ce2ffff",
+        "expected_target_va": "0x144deb5f0",
+        "instruction_len": 5,
+        "kind": "rel",
+        "name": "CalcVictoryCoinReward_tail_jmp_ApplyCoin",
+        "pass": true,
+        "resolved_target_va": "0x144deb5f0",
+        "va": "0x144ded3df"
+      },
+      {
+        "actual_hex": "488d05ca200000",
+        "category": "xrefs",
+        "disp_offset": 3,
+        "expected_hex": "488d05ca200000",
+        "expected_target_va": "0x144d0e230",
+        "instruction_len": 7,
+        "kind": "rel",
+        "name": "GameLevel_reg_lea_thunk",
+        "pass": true,
+        "resolved_target_va": "0x144d0e230",
+        "va": "0x144d0c15f"
+      },
+      {
+        "actual_hex": "0f8534860d00",
+        "category": "xrefs",
+        "disp_offset": 2,
+        "expected_hex": "0f8534860d00",
+        "expected_target_va": "0x144de6870",
+        "instruction_len": 6,
+        "kind": "rel",
+        "name": "GameLevel_thunk_jne_ctor",
+        "pass": true,
+        "resolved_target_va": "0x144de6870",
+        "va": "0x144d0e236"
+      },
+      {
+        "actual_hex": "e91d1c0000",
+        "category": "xrefs",
+        "disp_offset": 1,
+        "expected_hex": "e91d1c0000",
+        "expected_target_va": "0x144d11e70",
+        "instruction_len": 5,
+        "kind": "rel",
+        "name": "SkillItem_thunk_jmp_ctor",
+        "pass": true,
+        "resolved_target_va": "0x144d11e70",
+        "va": "0x144d1024e"
+      },
+      {
+        "actual_hex": "488d05aa0d0100",
+        "category": "xrefs",
+        "disp_offset": 3,
+        "expected_hex": "488d05aa0d0100",
+        "expected_target_va": "0x144d10240",
+        "instruction_len": 7,
+        "kind": "rel",
+        "name": "SkillItem_reg_lea_thunk",
+        "pass": true,
+        "resolved_target_va": "0x144d10240",
+        "va": "0x144cff48f"
+      },
+      {
+        "actual_hex": "e9dd1a0000",
+        "category": "xrefs",
+        "disp_offset": 1,
+        "expected_hex": "e9dd1a0000",
+        "expected_target_va": "0x144d10d50",
+        "instruction_len": 5,
+        "kind": "rel",
+        "name": "MainGameSubsystem_thunk_jmp_ctor",
+        "pass": true,
+        "resolved_target_va": "0x144d10d50",
+        "va": "0x144d0f26e"
+      },
+      {
+        "actual_hex": "e8b2d3f2ff",
+        "category": "xrefs",
+        "disp_offset": 1,
+        "expected_hex": "e8b2d3f2ff",
+        "expected_target_va": "0x144cfba40",
+        "instruction_len": 5,
+        "kind": "rel",
+        "name": "GetEffectiveTrickRank_call_progressclass",
+        "pass": true,
+        "resolved_target_va": "0x144cfba40",
+        "va": "0x144dce689"
+      },
+      {
+        "actual_hex": "e8e7dbf2ff",
+        "category": "xrefs",
+        "disp_offset": 1,
+        "expected_hex": "e8e7dbf2ff",
+        "expected_target_va": "0x144cfc2d0",
+        "instruction_len": 5,
+        "kind": "rel",
+        "name": "GetEffectiveTrickRank_call_famclass",
+        "pass": true,
+        "resolved_target_va": "0x144cfc2d0",
+        "va": "0x144dce6e4"
+      },
+      {
+        "actual_hex": "e81b8c13fe",
+        "category": "xrefs",
+        "disp_offset": 1,
+        "expected_hex": "e81b8c13fe",
+        "expected_target_va": "0x142f072e0",
+        "instruction_len": 5,
+        "kind": "rel",
+        "name": "GetEffectiveTrickRank_call_maplookup",
+        "pass": true,
+        "resolved_target_va": "0x142f072e0",
+        "va": "0x144dce6c0"
+      },
+      {
+        "actual_hex": "e81ad10300",
+        "category": "xrefs",
+        "disp_offset": 1,
+        "expected_hex": "e81ad10300",
+        "expected_target_va": "0x144e0b7f0",
+        "instruction_len": 5,
+        "kind": "rel",
+        "name": "GetEffectiveTrickRank_call_getskillrank",
+        "pass": true,
+        "resolved_target_va": "0x144e0b7f0",
+        "va": "0x144dce6d1"
+      },
+      {
+        "actual_hex": "e8f4b3f7ff",
+        "category": "xrefs",
+        "disp_offset": 1,
+        "expected_hex": "e8f4b3f7ff",
+        "expected_target_va": "0x144d49b10",
+        "instruction_len": 5,
+        "kind": "rel",
+        "name": "GetEffectiveTrickRank_call_mainlookup",
+        "pass": true,
+        "resolved_target_va": "0x144d49b10",
+        "va": "0x144dce717"
+      },
+      {
+        "actual_hex": "e85d020000",
+        "category": "xrefs",
+        "disp_offset": 1,
+        "expected_hex": "e85d020000",
+        "expected_target_va": "0x144dce9d0",
+        "instruction_len": 5,
+        "kind": "rel",
+        "name": "GetEffectiveTrickRank_call_adjhelper",
+        "pass": true,
+        "resolved_target_va": "0x144dce9d0",
+        "va": "0x144dce76e"
+      },
+      {
+        "actual_hex": "e879140000",
+        "category": "xrefs",
+        "disp_offset": 1,
+        "expected_hex": "e879140000",
+        "expected_target_va": "0x144dcfc10",
+        "instruction_len": 5,
+        "kind": "rel",
+        "name": "GetEffectiveTrickRank_call_buildthresholds",
+        "pass": true,
+        "resolved_target_va": "0x144dcfc10",
+        "va": "0x144dce792"
+      },
+      {
+        "actual_hex": "e849fdffff",
+        "category": "xrefs",
+        "disp_offset": 1,
+        "expected_hex": "e849fdffff",
+        "expected_target_va": "0x144dce5f0",
+        "instruction_len": 5,
+        "kind": "rel",
+        "name": "GetEffectiveTrickRequiredAlcohol_call_rank",
+        "pass": true,
+        "resolved_target_va": "0x144dce5f0",
+        "va": "0x144dce8a2"
+      },
+      {
+        "actual_hex": "e843b2f7ff",
+        "category": "xrefs",
+        "disp_offset": 1,
+        "expected_hex": "e843b2f7ff",
+        "expected_target_va": "0x144d49b10",
+        "instruction_len": 5,
+        "kind": "rel",
+        "name": "GetEffectiveTrickRequiredAlcohol_call_mainlookup",
+        "pass": true,
+        "resolved_target_va": "0x144d49b10",
+        "va": "0x144dce8c8"
+      },
+      {
+        "actual_hex": "e80f130000",
+        "category": "xrefs",
+        "disp_offset": 1,
+        "expected_hex": "e80f130000",
+        "expected_target_va": "0x144dcfc10",
+        "instruction_len": 5,
+        "kind": "rel",
+        "name": "GetEffectiveTrickRequiredAlcohol_call_thresholds_a",
+        "pass": true,
+        "resolved_target_va": "0x144dcfc10",
+        "va": "0x144dce8fc"
+      },
+      {
+        "actual_hex": "e8ec120000",
+        "category": "xrefs",
+        "disp_offset": 1,
+        "expected_hex": "e8ec120000",
+        "expected_target_va": "0x144dcfc10",
+        "instruction_len": 5,
+        "kind": "rel",
+        "name": "GetEffectiveTrickRequiredAlcohol_call_thresholds_b",
+        "pass": true,
+        "resolved_target_va": "0x144dcfc10",
+        "va": "0x144dce91f"
+      },
+      {
+        "actual_hex": "e881000000",
+        "category": "xrefs",
+        "disp_offset": 1,
+        "expected_hex": "e881000000",
+        "expected_target_va": "0x144dce9d0",
+        "instruction_len": 5,
+        "kind": "rel",
+        "name": "GetEffectiveTrickRequiredAlcohol_call_adjhelper",
+        "pass": true,
+        "resolved_target_va": "0x144dce9d0",
+        "va": "0x144dce94a"
+      },
+      {
+        "actual_hex": "e86e170000",
+        "category": "xrefs",
+        "disp_offset": 1,
+        "expected_hex": "e86e170000",
+        "expected_target_va": "0x144dd0190",
+        "instruction_len": 5,
+        "kind": "rel",
+        "name": "RankAdjustmentHelper_call_ispctormode",
+        "pass": true,
+        "resolved_target_va": "0x144dd0190",
+        "va": "0x144dcea1d"
+      },
+      {
+        "actual_hex": "e87efbffff",
+        "category": "xrefs",
+        "disp_offset": 1,
+        "expected_hex": "e87efbffff",
+        "expected_target_va": "0x144dce5b0",
+        "instruction_len": 5,
+        "kind": "rel",
+        "name": "RankAdjustmentHelper_call_isfamskill",
+        "pass": true,
+        "resolved_target_va": "0x144dce5b0",
+        "va": "0x144dcea2d"
+      },
+      {
+        "actual_hex": "e87a0cf3ff",
+        "category": "xrefs",
+        "disp_offset": 1,
+        "expected_hex": "e87a0cf3ff",
+        "expected_target_va": "0x144cff6e0",
+        "instruction_len": 5,
+        "kind": "rel",
+        "name": "RankAdjustmentHelper_call_soulclass",
+        "pass": true,
+        "resolved_target_va": "0x144cff6e0",
+        "va": "0x144dcea61"
+      },
+      {
+        "actual_hex": "e8188813fe",
+        "category": "xrefs",
+        "disp_offset": 1,
+        "expected_hex": "e8188813fe",
+        "expected_target_va": "0x142f072e0",
+        "instruction_len": 5,
+        "kind": "rel",
+        "name": "RankAdjustmentHelper_call_maplookup",
+        "pass": true,
+        "resolved_target_va": "0x142f072e0",
+        "va": "0x144dceac3"
+      },
+      {
+        "actual_hex": "e810ddf2ff",
+        "category": "xrefs",
+        "disp_offset": 1,
+        "expected_hex": "e810ddf2ff",
+        "expected_target_va": "0x144cfc2d0",
+        "instruction_len": 5,
+        "kind": "rel",
+        "name": "IsFamSkillItemAsset_call_famclass",
+        "pass": true,
+        "resolved_target_va": "0x144cfc2d0",
+        "va": "0x144dce5bb"
+      },
+      {
+        "actual_hex": "e8b165faff",
+        "category": "xrefs",
+        "disp_offset": 1,
+        "expected_hex": "e8b165faff",
+        "expected_target_va": "0x144e0a180",
+        "instruction_len": 5,
+        "kind": "rel",
+        "name": "UI_A_call_maxalcohol",
+        "pass": true,
+        "resolved_target_va": "0x144e0a180",
+        "va": "0x144e63bca"
+      },
+      {
+        "actual_hex": "e82cc0f6ff",
+        "category": "xrefs",
+        "disp_offset": 1,
+        "expected_hex": "e82cc0f6ff",
+        "expected_target_va": "0x144dcfc10",
+        "instruction_len": 5,
+        "kind": "rel",
+        "name": "UI_A_call_thresholds",
+        "pass": true,
+        "resolved_target_va": "0x144dcfc10",
+        "va": "0x144e63bdf"
+      },
+      {
+        "actual_hex": "e82aadf6ff",
+        "category": "xrefs",
+        "disp_offset": 1,
+        "expected_hex": "e82aadf6ff",
+        "expected_target_va": "0x144dce9d0",
+        "instruction_len": 5,
+        "kind": "rel",
+        "name": "UI_A_call_adjhelper",
+        "pass": true,
+        "resolved_target_va": "0x144dce9d0",
+        "va": "0x144e63ca1"
+      },
+      {
+        "actual_hex": "e8b9a0f8ff",
+        "category": "xrefs",
+        "disp_offset": 1,
+        "expected_hex": "e8b9a0f8ff",
+        "expected_target_va": "0x144e0a180",
+        "instruction_len": 5,
+        "kind": "rel",
+        "name": "UI_B_call_maxalcohol",
+        "pass": true,
+        "resolved_target_va": "0x144e0a180",
+        "va": "0x144e800c2"
+      },
+      {
+        "actual_hex": "e82ffbf4ff",
+        "category": "xrefs",
+        "disp_offset": 1,
+        "expected_hex": "e82ffbf4ff",
+        "expected_target_va": "0x144dcfc10",
+        "instruction_len": 5,
+        "kind": "rel",
+        "name": "UI_B_call_thresholds",
+        "pass": true,
+        "resolved_target_va": "0x144dcfc10",
+        "va": "0x144e800dc"
+      },
+      {
+        "actual_hex": "e83ee8f4ff",
+        "category": "xrefs",
+        "disp_offset": 1,
+        "expected_hex": "e83ee8f4ff",
+        "expected_target_va": "0x144dce9d0",
+        "instruction_len": 5,
+        "kind": "rel",
+        "name": "UI_B_call_adjhelper",
+        "pass": true,
+        "resolved_target_va": "0x144dce9d0",
+        "va": "0x144e8018d"
+      },
+      {
+        "actual_hex": "e8c2440000",
+        "category": "xrefs",
+        "disp_offset": 1,
+        "expected_hex": "e8c2440000",
+        "expected_target_va": "0x144df17e0",
+        "instruction_len": 5,
+        "kind": "rel",
+        "name": "CalcVictoryCoinReward_call_levelholder",
+        "pass": true,
+        "resolved_target_va": "0x144df17e0",
+        "va": "0x144ded319"
+      },
+      {
+        "actual_hex": "e855d50100",
+        "category": "xrefs",
+        "disp_offset": 1,
+        "expected_hex": "e855d50100",
+        "expected_target_va": "0x144e0a880",
+        "instruction_len": 5,
+        "kind": "rel",
+        "name": "CalcVictoryCoinReward_call_levelgetter",
+        "pass": true,
+        "resolved_target_va": "0x144e0a880",
+        "va": "0x144ded326"
+      },
+      {
+        "actual_hex": "e85b530000",
+        "category": "xrefs",
+        "disp_offset": 1,
+        "expected_hex": "e85b530000",
+        "expected_target_va": "0x144df26b0",
+        "instruction_len": 5,
+        "kind": "rel",
+        "name": "CalcVictoryCoinReward_call_isfamoverkill",
+        "pass": true,
+        "resolved_target_va": "0x144df26b0",
+        "va": "0x144ded350"
+      },
+      {
+        "actual_hex": "e864d1fbff",
+        "category": "xrefs",
+        "disp_offset": 1,
+        "expected_hex": "e864d1fbff",
+        "expected_target_va": "0x144daa4d0",
+        "instruction_len": 5,
+        "kind": "rel",
+        "name": "CalcVictoryCoinReward_call_excess",
+        "pass": true,
+        "resolved_target_va": "0x144daa4d0",
+        "va": "0x144ded367"
+      },
+      {
+        "actual_hex": "e8d67dfbff",
+        "category": "xrefs",
+        "disp_offset": 1,
+        "expected_hex": "e8d67dfbff",
+        "expected_target_va": "0x144daa4d0",
+        "instruction_len": 5,
+        "kind": "rel",
+        "name": "IsFamOverkill_call_excess",
+        "pass": true,
+        "resolved_target_va": "0x144daa4d0",
+        "va": "0x144df26f5"
+      },
+      {
+        "actual_hex": "e983ffffff",
+        "category": "xrefs",
+        "disp_offset": 1,
+        "expected_hex": "e983ffffff",
+        "expected_target_va": "0x144e0b7f0",
+        "instruction_len": 5,
+        "kind": "rel",
+        "name": "GetSkillRankByAsset_jmp_getskillrank",
+        "pass": true,
+        "resolved_target_va": "0x144e0b7f0",
+        "va": "0x144e0b868"
+      },
+      {
+        "actual_hex": "e9db120000",
+        "category": "xrefs",
+        "disp_offset": 1,
+        "expected_hex": "e9db120000",
+        "expected_target_va": "0x144dcff20",
+        "instruction_len": 5,
+        "kind": "rel",
+        "name": "GetSkillRankData_thunk_jmp",
+        "pass": true,
+        "resolved_target_va": "0x144dcff20",
+        "va": "0x144dcec40"
+      },
+      {
+        "actual_hex": "ff15df72b001",
+        "category": "xrefs",
+        "disp_offset": 2,
+        "expected_hex": "ff15df72b001",
+        "expected_target_va": "0x1468f2910",
+        "instruction_len": 6,
+        "kind": "rip",
+        "name": "ApplyCoinGainedMultiplier_finite_slot_a",
+        "pass": true,
+        "resolved_target_va": "0x1468f2910",
+        "va": "0x144deb62b"
+      },
+      {
+        "actual_hex": "ff15b872b001",
+        "category": "xrefs",
+        "disp_offset": 2,
+        "expected_hex": "ff15b872b001",
+        "expected_target_va": "0x1468f2910",
+        "instruction_len": 6,
+        "kind": "rip",
+        "name": "ApplyCoinGainedMultiplier_finite_slot_b",
+        "pass": true,
+        "resolved_target_va": "0x1468f2910",
+        "va": "0x144deb652"
+      },
+      {
+        "actual_hex": "ff15a257b001",
+        "category": "xrefs",
+        "disp_offset": 2,
+        "expected_hex": "ff15a257b001",
+        "expected_target_va": "0x1468f2910",
+        "instruction_len": 6,
+        "kind": "rip",
+        "name": "CalcDrinkDeckBonus_finite_slot_a",
+        "pass": true,
+        "resolved_target_va": "0x1468f2910",
+        "va": "0x144ded168"
+      },
+      {
+        "actual_hex": "ff157b57b001",
+        "category": "xrefs",
+        "disp_offset": 2,
+        "expected_hex": "ff157b57b001",
+        "expected_target_va": "0x1468f2910",
+        "instruction_len": 6,
+        "kind": "rip",
+        "name": "CalcDrinkDeckBonus_finite_slot_b",
+        "pass": true,
+        "resolved_target_va": "0x1468f2910",
+        "va": "0x144ded18f"
+      },
+      {
+        "actual_hex": "0000803f",
+        "byte_length": 4,
+        "category": "constants",
+        "decoded": "float32 1.0 fallback multiplier",
+        "expected_hex": "0000803f",
+        "name": "1.0f",
+        "pass": true,
+        "va": "0x146926338"
+      },
+      {
+        "actual_hex": "000000bf",
+        "byte_length": 4,
+        "category": "constants",
+        "decoded": "float32 -0.5 used in cvtss2si rounding",
+        "expected_hex": "000000bf",
+        "name": "-0.5f",
+        "pass": true,
+        "va": "0x146926430"
+      },
+      {
+        "actual_hex": "0ad7a33c",
+        "byte_length": 4,
+        "category": "constants",
+        "decoded": "float32 0.02 percentage scale",
+        "expected_hex": "0ad7a33c",
+        "name": "0.02f",
+        "pass": true,
+        "va": "0x146a81350"
+      },
+      {
+        "actual_hex": "000000000000f83f",
+        "byte_length": 8,
+        "category": "constants",
+        "decoded": "float64 1.5 deck duplicate bonus",
+        "expected_hex": "000000000000f83f",
+        "name": "1.5_double",
+        "pass": true,
+        "va": "0x1469fbcd0"
+      },
+      {
+        "actual_hex": "0000c0ffffffdf41",
+        "byte_length": 8,
+        "category": "constants",
+        "decoded": "float64 2147483647.0 clamp bound",
+        "expected_hex": "0000c0ffffffdf41",
+        "name": "intmax_double",
+        "pass": true,
+        "va": "0x14695a190"
+      },
+      {
+        "actual_hex": "0000000080000000ffffffff00000000",
+        "byte_length": 16,
+        "category": "constants",
+        "decoded": "16-byte XMM constant loaded by RankAdjustmentHelper before calling hashed-map lookup",
+        "expected_hex": "0000000080000000ffffffff00000000",
+        "name": "rank_adj_xmm16",
+        "pass": true,
+        "va": "0x14692ab90"
+      },
+      {
+        "actual_hex": "d80b8f4701000000000000000000000005000000000010000300000000000000000000000000000000000000000000000100540000000000",
+        "actual_name": "VictoryCoinMultiplier",
+        "actual_name_ptr": "0x1478f0bd8",
+        "actual_q18": "0x3",
+        "actual_q30": "0x540001",
+        "byte_length": 56,
+        "category": "reflection_properties",
+        "derived_field_offset_va": 84,
+        "expected_hex": "d80b8f4701000000000000000000000005000000000010000300000000000000000000000000000000000000000000000100540000000000",
+        "expected_name": "VictoryCoinMultiplier",
+        "expected_name_ptr": "0x1478f0bd8",
+        "expected_q18": "0x3",
+        "expected_q30": "0x540001",
+        "name": "GameLevelDataAsset.VictoryCoinMultiplier",
+        "note": "q30>>16 & 0xffff = 0x54; ctor write at 0x144de68b6 and CalcVictoryCoinReward read at 0x144ded330 confirm runtime offset +0x54.",
+        "pass": true,
+        "va": "0x1478efdc0"
+      },
+      {
+        "actual_hex": "28f28e4701000000000000000000000015000000000010000a00000000000000000000000000000000000000000000000100800000000000",
+        "actual_name": "HandCountDrawDecay",
+        "actual_name_ptr": "0x1478ef228",
+        "actual_q18": "0xa",
+        "actual_q30": "0x800001",
+        "byte_length": 56,
+        "category": "reflection_properties",
+        "derived_field_offset_va": 128,
+        "expected_hex": "28f28e4701000000000000000000000015000000000010000a00000000000000000000000000000000000000000000000100800000000000",
+        "expected_name": "HandCountDrawDecay",
+        "expected_name_ptr": "0x1478ef228",
+        "expected_q18": "0xa",
+        "expected_q30": "0x800001",
+        "name": "SkillItemDataAsset.HandCountDrawDecay",
+        "note": "q30>>16 & 0xffff = 0x80; ctor qword write at 0x144d11ecd sets f32 +0x80=1.0f and int32 +0x84=0.",
+        "pass": true,
+        "va": "0x1478edf90"
+      },
+      {
+        "actual_hex": "50f28e4701000000000000000000000005000000000010000300000000000000000000000000000000000000000000000100840000000000",
+        "actual_name": "RequiredAlcohol",
+        "actual_name_ptr": "0x1478ef250",
+        "actual_q18": "0x3",
+        "actual_q30": "0x840001",
+        "byte_length": 56,
+        "category": "reflection_properties",
+        "derived_field_offset_va": 132,
+        "expected_hex": "50f28e4701000000000000000000000005000000000010000300000000000000000000000000000000000000000000000100840000000000",
+        "expected_name": "RequiredAlcohol",
+        "expected_name_ptr": "0x1478ef250",
+        "expected_q18": "0x3",
+        "expected_q30": "0x840001",
+        "name": "SkillItemDataAsset.RequiredAlcohol",
+        "note": "q30>>16 & 0xffff = 0x84; ctor qword write at 0x144d11ecd sets +0x84 int32 default 0; BuildRankThresholds reads [param+0x84].",
+        "pass": true,
+        "va": "0x1478edfc8"
+      },
+      {
+        "actual_hex": "60f28e4701000000000000000000000005000000000010004c00000000000000000000000000000000000000000000000100010038010000c06ace4401000000",
+        "actual_name": "bRequiredAlcoholIsPercentage",
+        "actual_name_ptr": "0x1478ef260",
+        "actual_q18": "0x4c",
+        "actual_q30": "0x13800010001",
+        "byte_length": 64,
+        "category": "reflection_properties",
+        "derived_field_offset_va": 1,
+        "expected_hex": "60f28e4701000000000000000000000005000000000010004c00000000000000000000000000000000000000000000000100010038010000c06ace4401000000",
+        "expected_name": "bRequiredAlcoholIsPercentage",
+        "expected_name_ptr": "0x1478ef260",
+        "expected_q18": "0x4c",
+        "expected_q30": "0x13800010001",
+        "name": "SkillItemDataAsset.bRequiredAlcoholIsPercentage",
+        "note": "ANOMALY: packed q30=0x0000013800010001 is not a plain offset<<16|type word; +0x38 holds function pointer 0x144ce6ac0. Runtime byte offset +0x88 is separately confirmed by ctor write 40 88 bb 88 00 00 00 at 0x144d11ee9 and reads at 0x144dcfc2f / 0x144dd0199.",
+        "pass": true,
+        "va": "0x1478ee000"
+      },
+      {
+        "actual_hex": "c0f28e4701000000000000000000000000000000000000000300000000000000000000000000000000000000000000000100000000000000",
+        "actual_name": "RankRequiredAlcohol",
+        "actual_name_ptr": "0x1478ef2c0",
+        "actual_q18": "0x3",
+        "actual_q30": "0x1",
+        "byte_length": 56,
+        "category": "reflection_properties",
+        "derived_field_offset_va": 0,
+        "expected_hex": "c0f28e4701000000000000000000000000000000000000000300000000000000000000000000000000000000000000000100000000000000",
+        "expected_name": "RankRequiredAlcohol",
+        "expected_name_ptr": "0x1478ef2c0",
+        "expected_q18": "0x3",
+        "expected_q30": "0x1",
+        "name": "SkillItemDataAsset.RankRequiredAlcohol_outer",
+        "note": "Outer TArray wrapper property: q30=0x1 and derived offset=0 are not the runtime array offset; inner element property at 0x1478ee078 carries offset +0x90 (TArray data) / +0x98 (count) via ctor zeroing and +0x98 count read at 0x144dcfc17.",
+        "pass": true,
+        "va": "0x1478ee040"
+      },
+      {
+        "actual_hex": "c0f28e4701000000000000000000000015000000000010001600000000000000000000000000000000000000000000000100900000000000",
+        "actual_name": "RankRequiredAlcohol",
+        "actual_name_ptr": "0x1478ef2c0",
+        "actual_q18": "0x16",
+        "actual_q30": "0x900001",
+        "byte_length": 56,
+        "category": "reflection_properties",
+        "derived_field_offset_va": 144,
+        "expected_hex": "c0f28e4701000000000000000000000015000000000010001600000000000000000000000000000000000000000000000100900000000000",
+        "expected_name": "RankRequiredAlcohol",
+        "expected_name_ptr": "0x1478ef2c0",
+        "expected_q18": "0x16",
+        "expected_q30": "0x900001",
+        "name": "SkillItemDataAsset.RankRequiredAlcohol_element",
+        "note": "Inner element property for TArray<int32> RankRequiredAlcohol: q30>>16 & 0xffff = 0x90; count stored at +0x98 (confirmed BuildRankThresholds read [rcx+0x98] at 0x144dcfc17).",
+        "pass": true,
+        "va": "0x1478ee078"
+      },
+      {
+        "actual_hex": "88f38e4701000000000000000000000015000000000010001e00000000000000000000000000000000000000000000000100a00000000000",
+        "actual_name": "RankRequiredAlcoholMode",
+        "actual_name_ptr": "0x1478ef388",
+        "actual_q18": "0x1e",
+        "actual_q30": "0xa00001",
+        "byte_length": 56,
+        "category": "reflection_properties",
+        "derived_field_offset_va": 160,
+        "expected_hex": "88f38e4701000000000000000000000015000000000010001e00000000000000000000000000000000000000000000000100a00000000000",
+        "expected_name": "RankRequiredAlcoholMode",
+        "expected_name_ptr": "0x1478ef388",
+        "expected_q18": "0x1e",
+        "expected_q30": "0xa00001",
+        "name": "SkillItemDataAsset.RankRequiredAlcoholMode",
+        "note": "q30>>16 & 0xffff = 0xa0; ctor stores dword 0x00000100 at +0xa0 (mode byte 0=Fixed, +0xa1=1); BuildRankThresholds/IsPctOrOffsetMode compare byte [param+0xa0] == 1.",
+        "pass": true,
+        "va": "0x1478ee150"
+      },
+      {
+        "actual_hex": "60aa864701000000000000000000000005000000000110000300000000000000000000000000000000000000000000000100340000000000",
+        "actual_name": "SkillItemID",
+        "actual_name_ptr": "0x14786aa60",
+        "actual_q18": "0x3",
+        "actual_q30": "0x340001",
+        "byte_length": 56,
+        "category": "reflection_properties",
+        "derived_field_offset_va": 52,
+        "expected_hex": "60aa864701000000000000000000000005000000000110000300000000000000000000000000000000000000000000000100340000000000",
+        "expected_name": "SkillItemID",
+        "expected_name_ptr": "0x14786aa60",
+        "expected_q18": "0x3",
+        "expected_q30": "0x340001",
+        "name": "SkillItemDataAsset.SkillItemID",
+        "note": "q30>>16 & 0xffff = 0x34; GetSkillRankByAsset loads key dword [rdx+0x34] at 0x144e0b865.",
+        "pass": true,
+        "va": "0x1478edd30"
+      },
+      {
+        "actual_class_slot_va": "0x148afe280",
+        "actual_name": "BCS_GameLevelDataAsset",
+        "actual_raw30_hex": "f0c0d04401000000b82b8f470100000080e2af4801000000000000000000000000000000000000003844ca4601000000",
+        "actual_registration_va": "0x144d0c0f0",
+        "category": "class_records",
+        "expected_class_slot_va": "0x148afe280",
+        "expected_name": "BCS_GameLevelDataAsset",
+        "expected_raw30_hex": "f0c0d04401000000b82b8f470100000080e2af4801000000000000000000000000000000000000003844ca4601000000",
+        "expected_registration_va": "0x144d0c0f0",
+        "name": "BCS_GameLevelDataAsset",
+        "name_off_in_record": 114,
+        "pass": true,
+        "va": "0x1478f2b48"
+      },
+      {
+        "actual_class_slot_va": "0x148afe1d8",
+        "actual_name": "BCS_SkillItemDataAsset",
+        "actual_raw30_hex": "20f4cf4401000000f0058f4701000000d8e1af4801000000000000000000000028148f47010000000000000000000000",
+        "actual_registration_va": "0x144cff420",
+        "category": "class_records",
+        "expected_class_slot_va": "0x148afe1d8",
+        "expected_name": "BCS_SkillItemDataAsset",
+        "expected_raw30_hex": "20f4cf4401000000f0058f4701000000d8e1af4801000000000000000000000028148f47010000000000000000000000",
+        "expected_registration_va": "0x144cff420",
+        "name": "BCS_SkillItemDataAsset",
+        "name_off_in_record": 210,
+        "pass": true,
+        "va": "0x1478f0520"
+      },
+      {
+        "actual_class_slot_va": "0x148afdc38",
+        "actual_name": "BCS_FamSkillItemDataAsset",
+        "actual_raw30_hex": "d0c2cf440100000040b58d470100000038dcaf48010000000000000000000000a8329746010000000000000000000000",
+        "actual_registration_va": "0x144cfc2d0",
+        "category": "class_records",
+        "expected_class_slot_va": "0x148afdc38",
+        "expected_name": "BCS_FamSkillItemDataAsset",
+        "expected_raw30_hex": "d0c2cf440100000040b58d470100000038dcaf48010000000000000000000000a8329746010000000000000000000000",
+        "expected_registration_va": "0x144cfc2d0",
+        "name": "BCS_FamSkillItemDataAsset",
+        "name_off_in_record": 130,
+        "pass": true,
+        "va": "0x1478db4c0"
+      },
+      {
+        "actual_class_slot_va": "0x148afe418",
+        "actual_name": "BCS_PlayerProgressSubsystem",
+        "actual_raw30_hex": "40bacf4401000000d0be8f470100000018e4af4801000000000000000000000055004200430053005f0050006c006100",
+        "actual_registration_va": "0x144cfba40",
+        "category": "class_records",
+        "expected_class_slot_va": "0x148afe418",
+        "expected_name": "BCS_PlayerProgressSubsystem",
+        "expected_raw30_hex": "40bacf4401000000d0be8f470100000018e4af4801000000000000000000000055004200430053005f0050006c006100",
+        "expected_registration_va": "0x144cfba40",
+        "name": "BCS_PlayerProgressSubsystem",
+        "name_off_in_record": 34,
+        "pass": true,
+        "va": "0x1478fbeb0"
+      },
+      {
+        "actual_class_slot_va": "0x148afe448",
+        "actual_name": "BCS_SoulSubsystem",
+        "actual_raw30_hex": "e0f6cf4401000000c0bd8f470100000048e4af4801000000000000000000000030add0440100000080bd8f4701000000",
+        "actual_registration_va": "0x144cff6e0",
+        "category": "class_records",
+        "expected_class_slot_va": "0x148afe448",
+        "expected_name": "BCS_SoulSubsystem",
+        "expected_raw30_hex": "e0f6cf4401000000c0bd8f470100000048e4af4801000000000000000000000030add0440100000080bd8f4701000000",
+        "expected_registration_va": "0x144cff6e0",
+        "name": "BCS_SoulSubsystem",
+        "name_off_in_record": 226,
+        "pass": true,
+        "va": "0x1478fbce0"
+      },
+      {
+        "actual_class_slot_va": "0x148afdf80",
+        "actual_name": "BCS_MainGameSubsystem",
+        "actual_raw30_hex": "e01bd0440100000040ae8e470100000080dfaf48010000000000000000000000537472656e6774685363616c65000000",
+        "actual_registration_va": "0x144d01be0",
+        "category": "class_records",
+        "expected_class_slot_va": "0x148afdf80",
+        "expected_name": "BCS_MainGameSubsystem",
+        "expected_raw30_hex": "e01bd0440100000040ae8e470100000080dfaf48010000000000000000000000537472656e6774685363616c65000000",
+        "expected_registration_va": "0x144d01be0",
+        "name": "BCS_MainGameSubsystem",
+        "name_off_in_record": 50,
+        "pass": true,
+        "va": "0x1478eae10"
+      },
+      {
+        "actual_class_slot_va": "0x148afdf68",
+        "actual_name": null,
+        "actual_raw30_hex": "0059d04401000000e89d8e470100000068dfaf4801000000000000000000000070118f47010000000000000000000000",
+        "actual_registration_va": "0x144d05900",
+        "category": "class_records",
+        "expected_class_slot_va": "0x148afdf68",
+        "expected_name": "EBCS_RankRequiredAlcoholMode",
+        "expected_raw30_hex": "0059d04401000000e89d8e470100000068dfaf4801000000000000000000000070118f47010000000000000000000000",
+        "expected_registration_va": "0x144d05900",
+        "name": "EBCS_RankRequiredAlcoholMode",
+        "name_off_in_record": null,
+        "pass": true,
+        "va": "0x1478f02a0"
+      },
+      {
+        "actual": "EBCS_RankRequiredAlcoholMode::Fixed",
+        "category": "enum_strings",
+        "expected": "EBCS_RankRequiredAlcoholMode::Fixed",
+        "name": "enum_entry_full_fixed",
+        "pass": true,
+        "va": "0x1478e9cc0"
+      },
+      {
+        "actual": "EBCS_RankRequiredAlcoholMode::OffsetFromAlcoholMax",
+        "category": "enum_strings",
+        "expected": "EBCS_RankRequiredAlcoholMode::OffsetFromAlcoholMax",
+        "name": "enum_entry_full_offset",
+        "pass": true,
+        "va": "0x1478e9ce8"
+      },
+      {
+        "actual": "EBCS_RankRequiredAlcoholMode",
+        "category": "enum_strings",
+        "expected": "EBCS_RankRequiredAlcoholMode",
+        "name": "enum_short_name",
+        "pass": true,
+        "va": "0x1478e9d80"
+      },
+      {
+        "actual_name": "EBCS_RankRequiredAlcoholMode::Fixed",
+        "actual_value": 0,
+        "category": "enum_entries",
+        "expected_name": "EBCS_RankRequiredAlcoholMode::Fixed",
+        "expected_value": 0,
+        "name": "EBCS_RankRequiredAlcoholMode::Fixed_value_0",
+        "name_ptr_va": "0x1478e9c88",
+        "pass": true,
+        "resolved_name_va": "0x1478e9cc0",
+        "value_va": "0x1478e9c90"
+      },
+      {
+        "actual_name": "EBCS_RankRequiredAlcoholMode::OffsetFromAlcoholMax",
+        "actual_value": 1,
+        "category": "enum_entries",
+        "expected_name": "EBCS_RankRequiredAlcoholMode::OffsetFromAlcoholMax",
+        "expected_value": 1,
+        "name": "EBCS_RankRequiredAlcoholMode::OffsetFromAlcoholMax_value_1",
+        "name_ptr_va": "0x1478e9c98",
+        "pass": true,
+        "resolved_name_va": "0x1478e9ce8",
+        "value_va": "0x1478e9ca0"
+      }
+    ],
+    "counts": {
+      "class_records": 7,
+      "constants": 6,
+      "enum_entries": 2,
+      "enum_strings": 3,
+      "failed": 0,
+      "functions": 34,
+      "passed": 188,
+      "reflection_properties": 8,
+      "total_checks": 188,
+      "windows": 67,
+      "xrefs": 57
+    },
+    "exe_name": "PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "expected_image_base": "0x140000000",
+    "expected_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "expected_size_bytes": 151393064,
+    "schema": "p07_agent14_exe_verify/v1",
+    "status": "PASS"
+  },
+  "instructions": {
+    "rank": {
+      "BuildRankThresholds_va": "0x144dcfc10",
+      "GetEffectiveTrickRank_va": "0x144dce5f0",
+      "GetEffectiveTrickRequiredAlcohol_va": "0x144dce860",
+      "GetSkillRankByAsset_va": "0x144e0b860",
+      "GetSkillRank_va": "0x144e0b7f0",
+      "IsFamSkillItemAsset_va": "0x144dce5b0",
+      "IsPctOrOffsetMode_va": "0x144dd0190",
+      "RankAdjustmentHelper_va": "0x144dce9d0",
+      "RankAlcoholFromThreshold_va": "0x144df1890",
+      "UI_callers_va": [
+        "0x144e63b80",
+        "0x144e80080"
+      ],
+      "notes": [
+        "GetEffectiveTrickRank clamps loop rank to [0,3] only on the live player-status path; fam-skill assets and missing owner/main/player/status return storedRank directly (including >3 or negative values).",
+        "GetEffectiveTrickRank indexes thr[rank] for rank>=1 and GetEffectiveTrickRequiredAlcohol indexes thr[max(0,min(3,rank))]; rank1 therefore uses thr[1], rank0 uses thr[0].",
+        "RankAdjustmentHelper returns 0 for percentage scalar / offset-mode params and for FamSkillItemDataAsset assets; otherwise it returns int32 [soul_subsystem+0x2bc] unchanged after the lookup guard.",
+        "When adj==0 the required-alcohol formula is not clamped and can return a negative int32 (e.g. scalar RequiredAlcohol=-5); when adj!=0 the sum is clamped to >=0."
+      ],
+      "param_offsets": {
+        "RankRequiredAlcoholMode_byte": "+0xa0 (0=Fixed, 1=OffsetFromAlcoholMax)",
+        "RankRequiredAlcohol_TArray_data": "+0x90",
+        "RankRequiredAlcohol_TArray_num": "+0x98",
+        "RequiredAlcohol_scalar_int32": "+0x84",
+        "SkillItemID": "+0x34",
+        "bRequiredAlcoholIsPercentage_bool_byte": "+0x88"
+      },
+      "rank_adjustment_return_field": "BCS_SoulSubsystem+0x2bc (returned unchanged)",
+      "rank_formula": "req = max_or_raw(base - sar(cvtss2si(-0.5f - f32(thr) * f32(scale+scale)),1), adj)"
+    },
+    "victory_coin_multiplier": {
+      "consumer_read_va": "0x144ded330",
+      "consumer_va": "0x144ded2b0",
+      "ctor_write_asm": "mov dword ptr [rbx+0x54], 2",
+      "ctor_write_bytes": "c7435402000000",
+      "ctor_write_va": "0x144de68b6",
+      "fallback_va": "0x144ded335",
+      "fallback_when_level_or_asset_null": 2,
+      "field": "BCS_GameLevelDataAsset.VictoryCoinMultiplier",
+      "field_offset_va": "0x54",
+      "name_va": "0x1478f0bd8",
+      "negative_clamp_va": "0x144ded33c",
+      "reflection_block_va": "0x1478efdc0",
+      "type_reflection_q18": "0x3 (int32)"
+    }
+  },
+  "probe": "tools/rev/p07_agent14_probe.py",
+  "schema": "p07_agent14_verify/v1",
+  "scope": "U08 GameLevelDataAsset.VictoryCoinMultiplier CDO + U19 rank functions + consuming scoring functions",
+  "summary": {
+    "data_checks_failed": 0,
+    "exe_checks_failed": 0,
+    "exe_status": "PASS",
+    "status": "PASS",
+    "vector_checks_failed": 0
+  },
+  "unresolved_or_notes": [
+    "RankAdjustmentHelper field BCS_SoulSubsystem+0x2bc: SoulSubsystem ctor zeroes the qword at +0x2b8 (covering +0x2bc) at VA 0x144d123b5, so the CDO default is 0; RankAdjustmentHelper reads +0x2bc at 0x144dceaf7 and returns the saved value unchanged at 0x144dceb2f. One other function in the Bacchus module range, 0x144d209a0, snapshots the same struct (+0x2b0/+0x2b4/+0x2b8/+0x2bc int32, +0x2c0 f32, +0x2c8 ptr) before calling 0x141189300 and 0x144d14460, but no direct call xref to 0x144d209a0 was found and no writer of +0x2bc on SoulSubsystem was located in 0x144c00000..0x144e80000; which gameplay path sets +0x2bc (or whether it is memcpy/replication-populated) and its semantic field name remain unresolved. Next probe: trace 0x144d209a0 through vtable/function-pointer references and identify the struct type at SoulSubsystem+0x2b0 and the 16-byte constant 0x14692ab90 passed to 0x141189300.",
+    "bRequiredAlcoholIsPercentage reflection block at 0x1478ee000 has packed q30=0x0000013800010001 (not a simple offset<<16|type encoding); runtime byte offset +0x88 is confirmed independently by ctor write at 0x144d11ee9 and BuildRankThresholds/IsPctOrOffsetMode reads at 0x144dcfc2f / 0x144dd019b.",
+    "GetSkillRank's TMap inline layout (+0x338 element array stride 0x10, hash table pointers +0x370/+0x378, mask +0x380) is verified by instruction windows; the vector model collapses it to a Python dict lookup so hash-bucket collision order is not simulated bit-for-bit.",
+    "GetSkillRankData lookup internals (0x144dcfb80/0x144dcff20) were not part of the rank-formula slice; p42 reports entry stride 0x30 while our quick read of 0x144dcff48 used +8/+0x10 fields. Left to owner/agent-46 rather than guessed.",
+    "CalcDrinkDeckBonus maxDup==2 uses cvttsd2si (truncation) of double(base)*1.5, not floor; for positive base this is identical to floor, and negative base is clamped to 0 before return.",
+    "All float32 rounding follows MXCSR default round-to-nearest-even (cvtss2si); the probe does not mutate MXCSR in any verified function."
+  ],
+  "vectors_summary": {
+    "by_group": {
+      "effective_rank": {
+        "failed": 0,
+        "passed": 59,
+        "total": 59
+      },
+      "effective_required_alcohol": {
+        "failed": 0,
+        "passed": 38,
+        "total": 38
+      },
+      "rank_adjustment_helper": {
+        "failed": 0,
+        "passed": 12,
+        "total": 12
+      },
+      "rank_mode": {
+        "failed": 0,
+        "passed": 27,
+        "total": 27
+      },
+      "rank_thresholds": {
+        "failed": 0,
+        "passed": 69,
+        "total": 69
+      },
+      "scoring": {
+        "failed": 0,
+        "passed": 68,
+        "total": 68
+      },
+      "skill_rank_map": {
+        "failed": 0,
+        "passed": 10,
+        "total": 10
+      }
+    },
+    "failed": 0,
+    "passed": 283,
+    "total": 283
+  }
+}

@@ -1,0 +1,8291 @@
+{
+  "probe": "tools/rev/p07_agent14_probe.py",
+  "reference_models": [
+    "apply_coin_gained_multiplier",
+    "build_rank_thresholds",
+    "calc_drink_deck_bonus",
+    "calc_victory_coin_reward",
+    "get_effective_trick_rank",
+    "get_effective_trick_required_alcohol",
+    "get_fam_overkill_excess",
+    "get_skill_rank",
+    "get_skill_rank_by_asset",
+    "is_fam_overkill",
+    "is_pct_or_offset_mode",
+    "rank_adjustment_helper"
+  ],
+  "schema": "p07_agent14_vectors/v1",
+  "summary": {
+    "by_group": {
+      "effective_rank": {
+        "failed": 0,
+        "passed": 59,
+        "total": 59
+      },
+      "effective_required_alcohol": {
+        "failed": 0,
+        "passed": 38,
+        "total": 38
+      },
+      "rank_adjustment_helper": {
+        "failed": 0,
+        "passed": 12,
+        "total": 12
+      },
+      "rank_mode": {
+        "failed": 0,
+        "passed": 27,
+        "total": 27
+      },
+      "rank_thresholds": {
+        "failed": 0,
+        "passed": 69,
+        "total": 69
+      },
+      "scoring": {
+        "failed": 0,
+        "passed": 68,
+        "total": 68
+      },
+      "skill_rank_map": {
+        "failed": 0,
+        "passed": 10,
+        "total": 10
+      }
+    },
+    "failed": 0,
+    "passed": 283,
+    "total": 283
+  },
+  "vectors": [
+    {
+      "actual": 16,
+      "expected": 16,
+      "group": "scoring",
+      "id": "scoring.calc_coin_fallback_multiplier_null_level",
+      "input": {
+        "excess": 0,
+        "fam_alcohol": 3,
+        "level_mult": null,
+        "overkill": false,
+        "per_alcohol": null,
+        "player_alcohol": 5
+      },
+      "model": "calc_victory_coin_reward",
+      "note": "levelData null -> multiplier 2",
+      "pass": true
+    },
+    {
+      "actual": 20,
+      "expected": 20,
+      "group": "scoring",
+      "id": "scoring.calc_coin_level_cdo_multiplier_2",
+      "input": {
+        "excess": 0,
+        "fam_alcohol": 4,
+        "level_mult": 2,
+        "overkill": false,
+        "per_alcohol": null,
+        "player_alcohol": 6
+      },
+      "model": "calc_victory_coin_reward",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 30,
+      "expected": 30,
+      "group": "scoring",
+      "id": "scoring.calc_coin_level_override_3",
+      "input": {
+        "excess": 0,
+        "fam_alcohol": 4,
+        "level_mult": 3,
+        "overkill": false,
+        "per_alcohol": null,
+        "player_alcohol": 6
+      },
+      "model": "calc_victory_coin_reward",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 20,
+      "expected": 20,
+      "group": "scoring",
+      "id": "scoring.calc_coin_level_zero_plus_overkill",
+      "input": {
+        "excess": 4,
+        "fam_alcohol": 2,
+        "level_mult": 0,
+        "overkill": true,
+        "per_alcohol": 5,
+        "player_alcohol": 3
+      },
+      "model": "calc_victory_coin_reward",
+      "note": "overkill added after multiplier",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "scoring",
+      "id": "scoring.calc_coin_negative_level_multiplier_clamped_0",
+      "input": {
+        "excess": 0,
+        "fam_alcohol": 4,
+        "level_mult": -5,
+        "overkill": false,
+        "per_alcohol": null,
+        "player_alcohol": 5
+      },
+      "model": "calc_victory_coin_reward",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 14,
+      "expected": 14,
+      "group": "scoring",
+      "id": "scoring.calc_coin_no_overkill_ignores_excess",
+      "input": {
+        "excess": 10,
+        "fam_alcohol": 3,
+        "level_mult": 2,
+        "overkill": false,
+        "per_alcohol": 7,
+        "player_alcohol": 4
+      },
+      "model": "calc_victory_coin_reward",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 25,
+      "expected": 25,
+      "group": "scoring",
+      "id": "scoring.calc_coin_overkill_rule_null_fallback_5",
+      "input": {
+        "excess": 3,
+        "fam_alcohol": 2,
+        "level_mult": 2,
+        "overkill": true,
+        "per_alcohol": null,
+        "player_alcohol": 3
+      },
+      "model": "calc_victory_coin_reward",
+      "note": "default 5/fam alcohol",
+      "pass": true
+    },
+    {
+      "actual": 10,
+      "expected": 10,
+      "group": "scoring",
+      "id": "scoring.calc_coin_overkill_rule_per_negative_clamped_0",
+      "input": {
+        "excess": 3,
+        "fam_alcohol": 2,
+        "level_mult": 2,
+        "overkill": true,
+        "per_alcohol": -9,
+        "player_alcohol": 3
+      },
+      "model": "calc_victory_coin_reward",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 31,
+      "expected": 31,
+      "group": "scoring",
+      "id": "scoring.calc_coin_overkill_rule_per_7",
+      "input": {
+        "excess": 3,
+        "fam_alcohol": 2,
+        "level_mult": 2,
+        "overkill": true,
+        "per_alcohol": 7,
+        "player_alcohol": 3
+      },
+      "model": "calc_victory_coin_reward",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "scoring",
+      "id": "scoring.calc_coin_negative_alcohol_sum_clamped_0",
+      "input": {
+        "excess": 0,
+        "fam_alcohol": -5,
+        "level_mult": 2,
+        "overkill": false,
+        "per_alcohol": null,
+        "player_alcohol": 2
+      },
+      "model": "calc_victory_coin_reward",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 19,
+      "expected": 19,
+      "group": "scoring",
+      "id": "scoring.calc_coin_negative_alcohol_plus_overkill_positive",
+      "input": {
+        "excess": 5,
+        "fam_alcohol": -5,
+        "level_mult": 2,
+        "overkill": true,
+        "per_alcohol": 5,
+        "player_alcohol": 2
+      },
+      "model": "calc_victory_coin_reward",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 31,
+      "expected": 31,
+      "group": "scoring",
+      "id": "scoring.calc_coin_gain_and_fam_multipliers_floor",
+      "input": {
+        "excess": 0,
+        "fam_alcohol": 3,
+        "fam_gain_mult": 1.5,
+        "gain_mult": 1.5,
+        "level_mult": 2,
+        "overkill": false,
+        "per_alcohol": null,
+        "player_alcohol": 4
+      },
+      "model": "calc_victory_coin_reward",
+      "note": "floor(14*1.5*1.5=31.5)",
+      "pass": true
+    },
+    {
+      "actual": 28,
+      "expected": 28,
+      "group": "scoring",
+      "id": "scoring.calc_coin_gain_nan_fallback_1_fam_2",
+      "input": {
+        "excess": 0,
+        "fam_alcohol": 3,
+        "fam_gain_mult": 2.0,
+        "gain_mult": "nan",
+        "level_mult": 2,
+        "overkill": false,
+        "per_alcohol": null,
+        "player_alcohol": 4
+      },
+      "model": "calc_victory_coin_reward",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 14,
+      "expected": 14,
+      "group": "scoring",
+      "id": "scoring.calc_coin_gain_negative_inf_fallback_1",
+      "input": {
+        "excess": 0,
+        "fam_alcohol": 3,
+        "fam_gain_mult": "inf",
+        "gain_mult": -1,
+        "level_mult": 2,
+        "overkill": false,
+        "per_alcohol": null,
+        "player_alcohol": 4
+      },
+      "model": "calc_victory_coin_reward",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 2147483647,
+      "expected": 2147483647,
+      "group": "scoring",
+      "id": "scoring.calc_coin_saturates_intmax",
+      "input": {
+        "excess": 0,
+        "fam_alcohol": 2,
+        "fam_gain_mult": 1.0,
+        "gain_mult": 1000000,
+        "level_mult": 1000000,
+        "overkill": false,
+        "per_alcohol": null,
+        "player_alcohol": 3
+      },
+      "model": "calc_victory_coin_reward",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 2,
+      "expected": 2,
+      "group": "scoring",
+      "id": "scoring.calc_coin_floor_of_half",
+      "input": {
+        "excess": 0,
+        "fam_alcohol": 5,
+        "fam_gain_mult": 1.0,
+        "gain_mult": 0.5,
+        "level_mult": 1,
+        "overkill": false,
+        "per_alcohol": null,
+        "player_alcohol": 0
+      },
+      "model": "calc_victory_coin_reward",
+      "note": "floor(2.5)",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "scoring",
+      "id": "scoring.calc_coin_zero_gain_multiplier",
+      "input": {
+        "excess": 0,
+        "fam_alcohol": 5,
+        "fam_gain_mult": 1.0,
+        "gain_mult": 0.0,
+        "level_mult": 1,
+        "overkill": false,
+        "per_alcohol": null,
+        "player_alcohol": 0
+      },
+      "model": "calc_victory_coin_reward",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 17,
+      "expected": 17,
+      "group": "scoring",
+      "id": "scoring.calc_coin_both_multipliers_floor",
+      "input": {
+        "excess": 0,
+        "fam_alcohol": 7,
+        "fam_gain_mult": 2.0,
+        "gain_mult": 1.25,
+        "level_mult": 1,
+        "overkill": false,
+        "per_alcohol": null,
+        "player_alcohol": 0
+      },
+      "model": "calc_victory_coin_reward",
+      "note": "floor(17.5)",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "scoring",
+      "id": "scoring.apply_coin_zero_amount",
+      "input": {
+        "amount": 0,
+        "fam_mult": 2,
+        "gain_mult": 2
+      },
+      "model": "apply_coin_gained_multiplier",
+      "note": "amount<=0 early return",
+      "pass": true
+    },
+    {
+      "actual": -5,
+      "expected": -5,
+      "group": "scoring",
+      "id": "scoring.apply_coin_negative_amount_early_return",
+      "input": {
+        "amount": -5,
+        "fam_mult": 2,
+        "gain_mult": 2
+      },
+      "model": "apply_coin_gained_multiplier",
+      "note": "no multipliers on negative amount",
+      "pass": true
+    },
+    {
+      "actual": 1,
+      "expected": 1,
+      "group": "scoring",
+      "id": "scoring.apply_coin_unit",
+      "input": {
+        "amount": 1,
+        "fam_mult": 1,
+        "gain_mult": 1
+      },
+      "model": "apply_coin_gained_multiplier",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 21,
+      "expected": 21,
+      "group": "scoring",
+      "id": "scoring.apply_coin_integer_product",
+      "input": {
+        "amount": 7,
+        "fam_mult": 2.0,
+        "gain_mult": 1.5
+      },
+      "model": "apply_coin_gained_multiplier",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 2,
+      "expected": 2,
+      "group": "scoring",
+      "id": "scoring.apply_coin_floor_half",
+      "input": {
+        "amount": 5,
+        "fam_mult": 1.0,
+        "gain_mult": 0.5
+      },
+      "model": "apply_coin_gained_multiplier",
+      "note": "floor(2.5)",
+      "pass": true
+    },
+    {
+      "actual": 11,
+      "expected": 11,
+      "group": "scoring",
+      "id": "scoring.apply_coin_floor_2p25",
+      "input": {
+        "amount": 5,
+        "fam_mult": 1.5,
+        "gain_mult": 1.5
+      },
+      "model": "apply_coin_gained_multiplier",
+      "note": "floor(11.25)",
+      "pass": true
+    },
+    {
+      "actual": 250,
+      "expected": 250,
+      "group": "scoring",
+      "id": "scoring.apply_coin_quarter",
+      "input": {
+        "amount": 1000,
+        "fam_mult": 0.5,
+        "gain_mult": 0.5
+      },
+      "model": "apply_coin_gained_multiplier",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 100,
+      "expected": 100,
+      "group": "scoring",
+      "id": "scoring.apply_coin_nan_inf_fallbacks",
+      "input": {
+        "amount": 100,
+        "fam_mult": "inf",
+        "gain_mult": "nan"
+      },
+      "model": "apply_coin_gained_multiplier",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 100,
+      "expected": 100,
+      "group": "scoring",
+      "id": "scoring.apply_coin_negative_fallbacks",
+      "input": {
+        "amount": 100,
+        "fam_mult": -4,
+        "gain_mult": -3
+      },
+      "model": "apply_coin_gained_multiplier",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "scoring",
+      "id": "scoring.apply_coin_zero_gain",
+      "input": {
+        "amount": 100,
+        "fam_mult": 2.0,
+        "gain_mult": 0.0
+      },
+      "model": "apply_coin_gained_multiplier",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 2147483647,
+      "expected": 2147483647,
+      "group": "scoring",
+      "id": "scoring.apply_coin_saturates_intmax",
+      "input": {
+        "amount": 100,
+        "fam_mult": 1000000000.0,
+        "gain_mult": 1000000000.0
+      },
+      "model": "apply_coin_gained_multiplier",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "scoring",
+      "id": "scoring.apply_coin_floor_below_one_is_zero",
+      "input": {
+        "amount": 3,
+        "fam_mult": 0.5,
+        "gain_mult": 0.5
+      },
+      "model": "apply_coin_gained_multiplier",
+      "note": "floor(0.75)",
+      "pass": true
+    },
+    {
+      "actual": -1,
+      "expected": -1,
+      "group": "scoring",
+      "id": "scoring.apply_coin_negative_one_early_return",
+      "input": {
+        "amount": -1,
+        "fam_mult": 3,
+        "gain_mult": 3
+      },
+      "model": "apply_coin_gained_multiplier",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "scoring",
+      "id": "scoring.overkill_excess_negative_excess_clamps_0",
+      "input": {
+        "current_alcohol": 10,
+        "max_alcohol": 12
+      },
+      "model": "get_fam_overkill_excess",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 3,
+      "expected": 3,
+      "group": "scoring",
+      "id": "scoring.overkill_excess_positive_excess_3",
+      "input": {
+        "current_alcohol": 15,
+        "max_alcohol": 12
+      },
+      "model": "get_fam_overkill_excess",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "scoring",
+      "id": "scoring.overkill_excess_equal_excess_0",
+      "input": {
+        "current_alcohol": 12,
+        "max_alcohol": 12
+      },
+      "model": "get_fam_overkill_excess",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 25,
+      "expected": 25,
+      "group": "scoring",
+      "id": "scoring.overkill_excess_negative_max_alcohol",
+      "input": {
+        "current_alcohol": 20,
+        "max_alcohol": -5
+      },
+      "model": "get_fam_overkill_excess",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 5,
+      "expected": 5,
+      "group": "scoring",
+      "id": "scoring.overkill_excess_both_negative_signed_sub",
+      "input": {
+        "current_alcohol": -5,
+        "max_alcohol": -10
+      },
+      "model": "get_fam_overkill_excess",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": false,
+      "expected": false,
+      "group": "scoring",
+      "id": "scoring.is_fam_overkill_no_fam_status",
+      "input": {
+        "fam_alcohol": 20,
+        "fam_max": 0,
+        "fam_status_present": false,
+        "guard_byte": false,
+        "margin": 5,
+        "player_present": true,
+        "player_status_present": true,
+        "rule_present": true
+      },
+      "model": "is_fam_overkill",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": false,
+      "expected": false,
+      "group": "scoring",
+      "id": "scoring.is_fam_overkill_no_rule_default_10_below",
+      "input": {
+        "fam_alcohol": 14,
+        "fam_max": 10,
+        "fam_status_present": true,
+        "guard_byte": false,
+        "margin": 0,
+        "player_present": true,
+        "player_status_present": true,
+        "rule_present": false
+      },
+      "model": "is_fam_overkill",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": false,
+      "expected": false,
+      "group": "scoring",
+      "id": "scoring.is_fam_overkill_no_rule_default_10_below_9",
+      "input": {
+        "fam_alcohol": 19,
+        "fam_max": 10,
+        "fam_status_present": true,
+        "guard_byte": false,
+        "margin": 0,
+        "player_present": true,
+        "player_status_present": true,
+        "rule_present": false
+      },
+      "model": "is_fam_overkill",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "group": "scoring",
+      "id": "scoring.is_fam_overkill_no_rule_default_10_equal",
+      "input": {
+        "fam_alcohol": 20,
+        "fam_max": 10,
+        "fam_status_present": true,
+        "guard_byte": false,
+        "margin": 0,
+        "player_present": true,
+        "player_status_present": true,
+        "rule_present": false
+      },
+      "model": "is_fam_overkill",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "group": "scoring",
+      "id": "scoring.is_fam_overkill_rule_margin_5_equal",
+      "input": {
+        "fam_alcohol": 15,
+        "fam_max": 10,
+        "fam_status_present": true,
+        "guard_byte": false,
+        "margin": 5,
+        "player_present": true,
+        "player_status_present": true,
+        "rule_present": true
+      },
+      "model": "is_fam_overkill",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "group": "scoring",
+      "id": "scoring.is_fam_overkill_rule_margin_0_clamped_1_equal",
+      "input": {
+        "fam_alcohol": 11,
+        "fam_max": 10,
+        "fam_status_present": true,
+        "guard_byte": false,
+        "margin": 0,
+        "player_present": true,
+        "player_status_present": true,
+        "rule_present": true
+      },
+      "model": "is_fam_overkill",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": false,
+      "expected": false,
+      "group": "scoring",
+      "id": "scoring.is_fam_overkill_rule_margin_0_clamped_1_below",
+      "input": {
+        "fam_alcohol": 10,
+        "fam_max": 10,
+        "fam_status_present": true,
+        "guard_byte": false,
+        "margin": 0,
+        "player_present": true,
+        "player_status_present": true,
+        "rule_present": true
+      },
+      "model": "is_fam_overkill",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "group": "scoring",
+      "id": "scoring.is_fam_overkill_rule_margin_negative_clamped_1",
+      "input": {
+        "fam_alcohol": 11,
+        "fam_max": 10,
+        "fam_status_present": true,
+        "guard_byte": false,
+        "margin": -7,
+        "player_present": true,
+        "player_status_present": true,
+        "rule_present": true
+      },
+      "model": "is_fam_overkill",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": false,
+      "expected": false,
+      "group": "scoring",
+      "id": "scoring.is_fam_overkill_guard_byte_blocks",
+      "input": {
+        "fam_alcohol": 20,
+        "fam_max": 10,
+        "fam_status_present": true,
+        "guard_byte": true,
+        "margin": 0,
+        "player_present": true,
+        "player_status_present": true,
+        "rule_present": false
+      },
+      "model": "is_fam_overkill",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": false,
+      "expected": false,
+      "group": "scoring",
+      "id": "scoring.is_fam_overkill_no_player",
+      "input": {
+        "fam_alcohol": 20,
+        "fam_max": 10,
+        "fam_status_present": true,
+        "guard_byte": false,
+        "margin": 0,
+        "player_present": false,
+        "player_status_present": true,
+        "rule_present": false
+      },
+      "model": "is_fam_overkill",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": false,
+      "expected": false,
+      "group": "scoring",
+      "id": "scoring.is_fam_overkill_no_player_status",
+      "input": {
+        "fam_alcohol": 20,
+        "fam_max": 10,
+        "fam_status_present": true,
+        "guard_byte": false,
+        "margin": 0,
+        "player_present": true,
+        "player_status_present": false,
+        "rule_present": false
+      },
+      "model": "is_fam_overkill",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "group": "scoring",
+      "id": "scoring.is_fam_overkill_all_present_overkill",
+      "input": {
+        "fam_alcohol": 20,
+        "fam_max": 10,
+        "fam_status_present": true,
+        "guard_byte": false,
+        "margin": 0,
+        "player_present": true,
+        "player_status_present": true,
+        "rule_present": false
+      },
+      "model": "is_fam_overkill",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "group": "scoring",
+      "id": "scoring.calc_deck_empty",
+      "input": {
+        "fam_mult": 1,
+        "gain_mult": 1,
+        "items": []
+      },
+      "model": "calc_drink_deck_bonus",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": [
+        5,
+        5,
+        0,
+        1
+      ],
+      "expected": [
+        5,
+        5,
+        0,
+        1
+      ],
+      "group": "scoring",
+      "id": "scoring.calc_deck_single",
+      "input": {
+        "fam_mult": 1,
+        "gain_mult": 1,
+        "items": [
+          [
+            5,
+            false
+          ]
+        ]
+      },
+      "model": "calc_drink_deck_bonus",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": [
+        12,
+        7,
+        1,
+        1
+      ],
+      "expected": [
+        12,
+        7,
+        1,
+        1
+      ],
+      "group": "scoring",
+      "id": "scoring.calc_deck_special_mix",
+      "input": {
+        "fam_mult": 1,
+        "gain_mult": 1,
+        "items": [
+          [
+            3,
+            true
+          ],
+          [
+            4,
+            false
+          ]
+        ]
+      },
+      "model": "calc_drink_deck_bonus",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": [
+        8,
+        8,
+        0,
+        1
+      ],
+      "expected": [
+        8,
+        8,
+        0,
+        1
+      ],
+      "group": "scoring",
+      "id": "scoring.calc_deck_null_element_skipped",
+      "input": {
+        "fam_mult": 1,
+        "gain_mult": 1,
+        "items": [
+          [
+            5,
+            false
+          ],
+          null,
+          [
+            3,
+            false
+          ]
+        ]
+      },
+      "model": "calc_drink_deck_bonus",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "group": "scoring",
+      "id": "scoring.calc_deck_all_null",
+      "input": {
+        "fam_mult": 1,
+        "gain_mult": 1,
+        "items": [
+          null,
+          null
+        ]
+      },
+      "model": "calc_drink_deck_bonus",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": [
+        15,
+        10,
+        0,
+        2
+      ],
+      "expected": [
+        15,
+        10,
+        0,
+        2
+      ],
+      "group": "scoring",
+      "id": "scoring.calc_deck_duplicate_pair_x1p5",
+      "input": {
+        "fam_mult": 1,
+        "gain_mult": 1,
+        "items": [
+          [
+            5,
+            false
+          ],
+          [
+            5,
+            false
+          ]
+        ]
+      },
+      "model": "calc_drink_deck_bonus",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": [
+        7,
+        5,
+        0,
+        2
+      ],
+      "expected": [
+        7,
+        5,
+        0,
+        2
+      ],
+      "group": "scoring",
+      "id": "scoring.calc_deck_duplicate_pair_odd_trunc",
+      "input": {
+        "fam_mult": 1,
+        "gain_mult": 1,
+        "items": [
+          [
+            2,
+            false
+          ],
+          [
+            2,
+            false
+          ],
+          [
+            1,
+            false
+          ]
+        ]
+      },
+      "model": "calc_drink_deck_bonus",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": [
+        30,
+        15,
+        0,
+        3
+      ],
+      "expected": [
+        30,
+        15,
+        0,
+        3
+      ],
+      "group": "scoring",
+      "id": "scoring.calc_deck_duplicate_triple_x2",
+      "input": {
+        "fam_mult": 1,
+        "gain_mult": 1,
+        "items": [
+          [
+            5,
+            false
+          ],
+          [
+            5,
+            false
+          ],
+          [
+            5,
+            false
+          ]
+        ]
+      },
+      "model": "calc_drink_deck_bonus",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": [
+        20,
+        20,
+        0,
+        4
+      ],
+      "expected": [
+        20,
+        20,
+        0,
+        4
+      ],
+      "group": "scoring",
+      "id": "scoring.calc_deck_duplicate_quad_no_bonus",
+      "input": {
+        "fam_mult": 1,
+        "gain_mult": 1,
+        "items": [
+          [
+            5,
+            false
+          ],
+          [
+            5,
+            false
+          ],
+          [
+            5,
+            false
+          ],
+          [
+            5,
+            false
+          ]
+        ]
+      },
+      "model": "calc_drink_deck_bonus",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": [
+        15,
+        10,
+        0,
+        2
+      ],
+      "expected": [
+        15,
+        10,
+        0,
+        2
+      ],
+      "group": "scoring",
+      "id": "scoring.calc_deck_two_pairs_maxdup2",
+      "input": {
+        "fam_mult": 1,
+        "gain_mult": 1,
+        "items": [
+          [
+            2,
+            false
+          ],
+          [
+            2,
+            false
+          ],
+          [
+            3,
+            false
+          ],
+          [
+            3,
+            false
+          ]
+        ]
+      },
+      "model": "calc_drink_deck_bonus",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": [
+        30,
+        10,
+        2,
+        2
+      ],
+      "expected": [
+        30,
+        10,
+        2,
+        2
+      ],
+      "group": "scoring",
+      "id": "scoring.calc_deck_pair_both_special",
+      "input": {
+        "fam_mult": 1,
+        "gain_mult": 1,
+        "items": [
+          [
+            5,
+            true
+          ],
+          [
+            5,
+            true
+          ]
+        ]
+      },
+      "model": "calc_drink_deck_bonus",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": [
+        54,
+        12,
+        3,
+        3
+      ],
+      "expected": [
+        54,
+        12,
+        3,
+        3
+      ],
+      "group": "scoring",
+      "id": "scoring.calc_deck_triple_special",
+      "input": {
+        "fam_mult": 1,
+        "gain_mult": 1,
+        "items": [
+          [
+            4,
+            true
+          ],
+          [
+            4,
+            true
+          ],
+          [
+            4,
+            true
+          ]
+        ]
+      },
+      "model": "calc_drink_deck_bonus",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": [
+        0,
+        -10,
+        0,
+        1
+      ],
+      "expected": [
+        0,
+        -10,
+        0,
+        1
+      ],
+      "group": "scoring",
+      "id": "scoring.calc_deck_negative_base_clamped",
+      "input": {
+        "fam_mult": 1,
+        "gain_mult": 1,
+        "items": [
+          [
+            -10,
+            false
+          ]
+        ]
+      },
+      "model": "calc_drink_deck_bonus",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": [
+        0,
+        -11,
+        0,
+        1
+      ],
+      "expected": [
+        0,
+        -11,
+        0,
+        1
+      ],
+      "group": "scoring",
+      "id": "scoring.calc_deck_negative_mix_clamped",
+      "input": {
+        "fam_mult": 1,
+        "gain_mult": 1,
+        "items": [
+          [
+            -5,
+            false
+          ],
+          [
+            -6,
+            false
+          ]
+        ]
+      },
+      "model": "calc_drink_deck_bonus",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": [
+        3,
+        5,
+        0,
+        2
+      ],
+      "expected": [
+        3,
+        5,
+        0,
+        2
+      ],
+      "group": "scoring",
+      "id": "scoring.calc_deck_gain_half_floor",
+      "input": {
+        "fam_mult": 1.0,
+        "gain_mult": 0.5,
+        "items": [
+          [
+            2,
+            false
+          ],
+          [
+            2,
+            false
+          ],
+          [
+            1,
+            false
+          ]
+        ]
+      },
+      "model": "calc_drink_deck_bonus",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": [
+        27,
+        8,
+        0,
+        2
+      ],
+      "expected": [
+        27,
+        8,
+        0,
+        2
+      ],
+      "group": "scoring",
+      "id": "scoring.calc_deck_gain_1p5_both",
+      "input": {
+        "fam_mult": 1.5,
+        "gain_mult": 1.5,
+        "items": [
+          [
+            4,
+            false
+          ],
+          [
+            4,
+            false
+          ]
+        ]
+      },
+      "model": "calc_drink_deck_bonus",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": [
+        7,
+        7,
+        0,
+        1
+      ],
+      "expected": [
+        7,
+        7,
+        0,
+        1
+      ],
+      "group": "scoring",
+      "id": "scoring.calc_deck_negative_nan_fallbacks",
+      "input": {
+        "fam_mult": "nan",
+        "gain_mult": -2,
+        "items": [
+          [
+            3,
+            false
+          ],
+          [
+            4,
+            false
+          ]
+        ]
+      },
+      "model": "calc_drink_deck_bonus",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": [
+        0,
+        7,
+        0,
+        1
+      ],
+      "expected": [
+        0,
+        7,
+        0,
+        1
+      ],
+      "group": "scoring",
+      "id": "scoring.calc_deck_zero_gain",
+      "input": {
+        "fam_mult": 1.0,
+        "gain_mult": 0.0,
+        "items": [
+          [
+            3,
+            false
+          ],
+          [
+            4,
+            false
+          ]
+        ]
+      },
+      "model": "calc_drink_deck_bonus",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": [
+        2147483647,
+        200,
+        0,
+        2
+      ],
+      "expected": [
+        2147483647,
+        200,
+        0,
+        2
+      ],
+      "group": "scoring",
+      "id": "scoring.calc_deck_saturates_intmax",
+      "input": {
+        "fam_mult": 1.0,
+        "gain_mult": 1000000000.0,
+        "items": [
+          [
+            100,
+            false
+          ],
+          [
+            100,
+            false
+          ]
+        ]
+      },
+      "model": "calc_drink_deck_bonus",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": [
+        34,
+        8,
+        3,
+        2
+      ],
+      "expected": [
+        34,
+        8,
+        3,
+        2
+      ],
+      "group": "scoring",
+      "id": "scoring.calc_deck_special_duplicate_pair",
+      "input": {
+        "fam_mult": 1,
+        "gain_mult": 1,
+        "items": [
+          [
+            3,
+            true
+          ],
+          [
+            3,
+            true
+          ],
+          [
+            2,
+            true
+          ]
+        ]
+      },
+      "model": "calc_drink_deck_bonus",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": [
+        1,
+        13,
+        25,
+        37
+      ],
+      "expected": [
+        1,
+        13,
+        25,
+        37
+      ],
+      "group": "rank_thresholds",
+      "id": "rank_thresholds.shipped_DA_SkillItemV2_0001_max16",
+      "input": {
+        "max_alcohol": 16,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            1,
+            13,
+            25,
+            37
+          ],
+          "required_alcohol": 1,
+          "skill_item_id": 1
+        }
+      },
+      "model": "build_rank_thresholds",
+      "note": "shipped skill data, maxAlcohol 16",
+      "pass": true
+    },
+    {
+      "actual": [
+        1,
+        13,
+        25,
+        37
+      ],
+      "expected": [
+        1,
+        13,
+        25,
+        37
+      ],
+      "group": "rank_thresholds",
+      "id": "rank_thresholds.shipped_DA_SkillItemV2_0001_max0",
+      "input": {
+        "max_alcohol": 0,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            1,
+            13,
+            25,
+            37
+          ],
+          "required_alcohol": 1,
+          "skill_item_id": 1
+        }
+      },
+      "model": "build_rank_thresholds",
+      "note": "shipped skill data, maxAlcohol 0",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "rank_mode",
+      "id": "rank_mode.shipped_DA_SkillItemV2_0001",
+      "input": {
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            1,
+            13,
+            25,
+            37
+          ],
+          "required_alcohol": 1,
+          "skill_item_id": 1
+        }
+      },
+      "model": "is_pct_or_offset_mode",
+      "note": "shipped skill data",
+      "pass": true
+    },
+    {
+      "actual": [
+        2,
+        14,
+        26,
+        38
+      ],
+      "expected": [
+        2,
+        14,
+        26,
+        38
+      ],
+      "group": "rank_thresholds",
+      "id": "rank_thresholds.shipped_DA_SkillItemV2_0002_max16",
+      "input": {
+        "max_alcohol": 16,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            2,
+            14,
+            26,
+            38
+          ],
+          "required_alcohol": 2,
+          "skill_item_id": 2
+        }
+      },
+      "model": "build_rank_thresholds",
+      "note": "shipped skill data, maxAlcohol 16",
+      "pass": true
+    },
+    {
+      "actual": [
+        2,
+        14,
+        26,
+        38
+      ],
+      "expected": [
+        2,
+        14,
+        26,
+        38
+      ],
+      "group": "rank_thresholds",
+      "id": "rank_thresholds.shipped_DA_SkillItemV2_0002_max0",
+      "input": {
+        "max_alcohol": 0,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            2,
+            14,
+            26,
+            38
+          ],
+          "required_alcohol": 2,
+          "skill_item_id": 2
+        }
+      },
+      "model": "build_rank_thresholds",
+      "note": "shipped skill data, maxAlcohol 0",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "rank_mode",
+      "id": "rank_mode.shipped_DA_SkillItemV2_0002",
+      "input": {
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            2,
+            14,
+            26,
+            38
+          ],
+          "required_alcohol": 2,
+          "skill_item_id": 2
+        }
+      },
+      "model": "is_pct_or_offset_mode",
+      "note": "shipped skill data",
+      "pass": true
+    },
+    {
+      "actual": [
+        2,
+        14,
+        26,
+        38
+      ],
+      "expected": [
+        2,
+        14,
+        26,
+        38
+      ],
+      "group": "rank_thresholds",
+      "id": "rank_thresholds.shipped_DA_SkillItemV2_0003_max16",
+      "input": {
+        "max_alcohol": 16,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            2,
+            14,
+            26,
+            38
+          ],
+          "required_alcohol": 2,
+          "skill_item_id": 3
+        }
+      },
+      "model": "build_rank_thresholds",
+      "note": "shipped skill data, maxAlcohol 16",
+      "pass": true
+    },
+    {
+      "actual": [
+        2,
+        14,
+        26,
+        38
+      ],
+      "expected": [
+        2,
+        14,
+        26,
+        38
+      ],
+      "group": "rank_thresholds",
+      "id": "rank_thresholds.shipped_DA_SkillItemV2_0003_max0",
+      "input": {
+        "max_alcohol": 0,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            2,
+            14,
+            26,
+            38
+          ],
+          "required_alcohol": 2,
+          "skill_item_id": 3
+        }
+      },
+      "model": "build_rank_thresholds",
+      "note": "shipped skill data, maxAlcohol 0",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "rank_mode",
+      "id": "rank_mode.shipped_DA_SkillItemV2_0003",
+      "input": {
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            2,
+            14,
+            26,
+            38
+          ],
+          "required_alcohol": 2,
+          "skill_item_id": 3
+        }
+      },
+      "model": "is_pct_or_offset_mode",
+      "note": "shipped skill data",
+      "pass": true
+    },
+    {
+      "actual": [
+        10,
+        22,
+        34,
+        46
+      ],
+      "expected": [
+        10,
+        22,
+        34,
+        46
+      ],
+      "group": "rank_thresholds",
+      "id": "rank_thresholds.shipped_DA_SkillItemV2_0004_max16",
+      "input": {
+        "max_alcohol": 16,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            10,
+            22,
+            34,
+            46
+          ],
+          "required_alcohol": 10,
+          "skill_item_id": 4
+        }
+      },
+      "model": "build_rank_thresholds",
+      "note": "shipped skill data, maxAlcohol 16",
+      "pass": true
+    },
+    {
+      "actual": [
+        10,
+        22,
+        34,
+        46
+      ],
+      "expected": [
+        10,
+        22,
+        34,
+        46
+      ],
+      "group": "rank_thresholds",
+      "id": "rank_thresholds.shipped_DA_SkillItemV2_0004_max0",
+      "input": {
+        "max_alcohol": 0,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            10,
+            22,
+            34,
+            46
+          ],
+          "required_alcohol": 10,
+          "skill_item_id": 4
+        }
+      },
+      "model": "build_rank_thresholds",
+      "note": "shipped skill data, maxAlcohol 0",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "rank_mode",
+      "id": "rank_mode.shipped_DA_SkillItemV2_0004",
+      "input": {
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            10,
+            22,
+            34,
+            46
+          ],
+          "required_alcohol": 10,
+          "skill_item_id": 4
+        }
+      },
+      "model": "is_pct_or_offset_mode",
+      "note": "shipped skill data",
+      "pass": true
+    },
+    {
+      "actual": [
+        10,
+        22,
+        34,
+        46
+      ],
+      "expected": [
+        10,
+        22,
+        34,
+        46
+      ],
+      "group": "rank_thresholds",
+      "id": "rank_thresholds.shipped_DA_SkillItemV2_0005_max16",
+      "input": {
+        "max_alcohol": 16,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            10,
+            22,
+            34,
+            46
+          ],
+          "required_alcohol": 10,
+          "skill_item_id": 5
+        }
+      },
+      "model": "build_rank_thresholds",
+      "note": "shipped skill data, maxAlcohol 16",
+      "pass": true
+    },
+    {
+      "actual": [
+        10,
+        22,
+        34,
+        46
+      ],
+      "expected": [
+        10,
+        22,
+        34,
+        46
+      ],
+      "group": "rank_thresholds",
+      "id": "rank_thresholds.shipped_DA_SkillItemV2_0005_max0",
+      "input": {
+        "max_alcohol": 0,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            10,
+            22,
+            34,
+            46
+          ],
+          "required_alcohol": 10,
+          "skill_item_id": 5
+        }
+      },
+      "model": "build_rank_thresholds",
+      "note": "shipped skill data, maxAlcohol 0",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "rank_mode",
+      "id": "rank_mode.shipped_DA_SkillItemV2_0005",
+      "input": {
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            10,
+            22,
+            34,
+            46
+          ],
+          "required_alcohol": 10,
+          "skill_item_id": 5
+        }
+      },
+      "model": "is_pct_or_offset_mode",
+      "note": "shipped skill data",
+      "pass": true
+    },
+    {
+      "actual": [
+        2,
+        14,
+        26,
+        38
+      ],
+      "expected": [
+        2,
+        14,
+        26,
+        38
+      ],
+      "group": "rank_thresholds",
+      "id": "rank_thresholds.shipped_DA_SkillItemV2_0006_max16",
+      "input": {
+        "max_alcohol": 16,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            2,
+            14,
+            26,
+            38
+          ],
+          "required_alcohol": 2,
+          "skill_item_id": 6
+        }
+      },
+      "model": "build_rank_thresholds",
+      "note": "shipped skill data, maxAlcohol 16",
+      "pass": true
+    },
+    {
+      "actual": [
+        2,
+        14,
+        26,
+        38
+      ],
+      "expected": [
+        2,
+        14,
+        26,
+        38
+      ],
+      "group": "rank_thresholds",
+      "id": "rank_thresholds.shipped_DA_SkillItemV2_0006_max0",
+      "input": {
+        "max_alcohol": 0,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            2,
+            14,
+            26,
+            38
+          ],
+          "required_alcohol": 2,
+          "skill_item_id": 6
+        }
+      },
+      "model": "build_rank_thresholds",
+      "note": "shipped skill data, maxAlcohol 0",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "rank_mode",
+      "id": "rank_mode.shipped_DA_SkillItemV2_0006",
+      "input": {
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            2,
+            14,
+            26,
+            38
+          ],
+          "required_alcohol": 2,
+          "skill_item_id": 6
+        }
+      },
+      "model": "is_pct_or_offset_mode",
+      "note": "shipped skill data",
+      "pass": true
+    },
+    {
+      "actual": [
+        1,
+        13,
+        25,
+        37
+      ],
+      "expected": [
+        1,
+        13,
+        25,
+        37
+      ],
+      "group": "rank_thresholds",
+      "id": "rank_thresholds.shipped_DA_SkillItemV2_0007_max16",
+      "input": {
+        "max_alcohol": 16,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            1,
+            13,
+            25,
+            37
+          ],
+          "required_alcohol": 1,
+          "skill_item_id": 7
+        }
+      },
+      "model": "build_rank_thresholds",
+      "note": "shipped skill data, maxAlcohol 16",
+      "pass": true
+    },
+    {
+      "actual": [
+        1,
+        13,
+        25,
+        37
+      ],
+      "expected": [
+        1,
+        13,
+        25,
+        37
+      ],
+      "group": "rank_thresholds",
+      "id": "rank_thresholds.shipped_DA_SkillItemV2_0007_max0",
+      "input": {
+        "max_alcohol": 0,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            1,
+            13,
+            25,
+            37
+          ],
+          "required_alcohol": 1,
+          "skill_item_id": 7
+        }
+      },
+      "model": "build_rank_thresholds",
+      "note": "shipped skill data, maxAlcohol 0",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "rank_mode",
+      "id": "rank_mode.shipped_DA_SkillItemV2_0007",
+      "input": {
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            1,
+            13,
+            25,
+            37
+          ],
+          "required_alcohol": 1,
+          "skill_item_id": 7
+        }
+      },
+      "model": "is_pct_or_offset_mode",
+      "note": "shipped skill data",
+      "pass": true
+    },
+    {
+      "actual": [
+        2,
+        14,
+        26,
+        38
+      ],
+      "expected": [
+        2,
+        14,
+        26,
+        38
+      ],
+      "group": "rank_thresholds",
+      "id": "rank_thresholds.shipped_DA_SkillItemV2_0008_max16",
+      "input": {
+        "max_alcohol": 16,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            2,
+            14,
+            26,
+            38
+          ],
+          "required_alcohol": 2,
+          "skill_item_id": 8
+        }
+      },
+      "model": "build_rank_thresholds",
+      "note": "shipped skill data, maxAlcohol 16",
+      "pass": true
+    },
+    {
+      "actual": [
+        2,
+        14,
+        26,
+        38
+      ],
+      "expected": [
+        2,
+        14,
+        26,
+        38
+      ],
+      "group": "rank_thresholds",
+      "id": "rank_thresholds.shipped_DA_SkillItemV2_0008_max0",
+      "input": {
+        "max_alcohol": 0,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            2,
+            14,
+            26,
+            38
+          ],
+          "required_alcohol": 2,
+          "skill_item_id": 8
+        }
+      },
+      "model": "build_rank_thresholds",
+      "note": "shipped skill data, maxAlcohol 0",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "rank_mode",
+      "id": "rank_mode.shipped_DA_SkillItemV2_0008",
+      "input": {
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            2,
+            14,
+            26,
+            38
+          ],
+          "required_alcohol": 2,
+          "skill_item_id": 8
+        }
+      },
+      "model": "is_pct_or_offset_mode",
+      "note": "shipped skill data",
+      "pass": true
+    },
+    {
+      "actual": [
+        12,
+        13,
+        14,
+        15
+      ],
+      "expected": [
+        12,
+        13,
+        14,
+        15
+      ],
+      "group": "rank_thresholds",
+      "id": "rank_thresholds.shipped_DA_SkillItemV2_0009_max16",
+      "input": {
+        "max_alcohol": 16,
+        "param": {
+          "is_percentage": false,
+          "mode": 1,
+          "rank_required_alcohol": [
+            -4,
+            -3,
+            -2,
+            -1
+          ],
+          "required_alcohol": 0,
+          "skill_item_id": 9
+        }
+      },
+      "model": "build_rank_thresholds",
+      "note": "shipped skill data, maxAlcohol 16",
+      "pass": true
+    },
+    {
+      "actual": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "group": "rank_thresholds",
+      "id": "rank_thresholds.shipped_DA_SkillItemV2_0009_max0",
+      "input": {
+        "max_alcohol": 0,
+        "param": {
+          "is_percentage": false,
+          "mode": 1,
+          "rank_required_alcohol": [
+            -4,
+            -3,
+            -2,
+            -1
+          ],
+          "required_alcohol": 0,
+          "skill_item_id": 9
+        }
+      },
+      "model": "build_rank_thresholds",
+      "note": "shipped skill data, maxAlcohol 0",
+      "pass": true
+    },
+    {
+      "actual": 1,
+      "expected": 1,
+      "group": "rank_mode",
+      "id": "rank_mode.shipped_DA_SkillItemV2_0009",
+      "input": {
+        "param": {
+          "is_percentage": false,
+          "mode": 1,
+          "rank_required_alcohol": [
+            -4,
+            -3,
+            -2,
+            -1
+          ],
+          "required_alcohol": 0,
+          "skill_item_id": 9
+        }
+      },
+      "model": "is_pct_or_offset_mode",
+      "note": "shipped skill data",
+      "pass": true
+    },
+    {
+      "actual": [
+        2,
+        14,
+        26,
+        38
+      ],
+      "expected": [
+        2,
+        14,
+        26,
+        38
+      ],
+      "group": "rank_thresholds",
+      "id": "rank_thresholds.shipped_DA_SkillItemV2_0010_max16",
+      "input": {
+        "max_alcohol": 16,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            2,
+            14,
+            26,
+            38
+          ],
+          "required_alcohol": 2,
+          "skill_item_id": 10
+        }
+      },
+      "model": "build_rank_thresholds",
+      "note": "shipped skill data, maxAlcohol 16",
+      "pass": true
+    },
+    {
+      "actual": [
+        2,
+        14,
+        26,
+        38
+      ],
+      "expected": [
+        2,
+        14,
+        26,
+        38
+      ],
+      "group": "rank_thresholds",
+      "id": "rank_thresholds.shipped_DA_SkillItemV2_0010_max0",
+      "input": {
+        "max_alcohol": 0,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            2,
+            14,
+            26,
+            38
+          ],
+          "required_alcohol": 2,
+          "skill_item_id": 10
+        }
+      },
+      "model": "build_rank_thresholds",
+      "note": "shipped skill data, maxAlcohol 0",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "rank_mode",
+      "id": "rank_mode.shipped_DA_SkillItemV2_0010",
+      "input": {
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            2,
+            14,
+            26,
+            38
+          ],
+          "required_alcohol": 2,
+          "skill_item_id": 10
+        }
+      },
+      "model": "is_pct_or_offset_mode",
+      "note": "shipped skill data",
+      "pass": true
+    },
+    {
+      "actual": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "group": "rank_thresholds",
+      "id": "rank_thresholds.shipped_DA_SkillItemV2_0101_max16",
+      "input": {
+        "max_alcohol": 16,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": 0,
+          "skill_item_id": 101
+        }
+      },
+      "model": "build_rank_thresholds",
+      "note": "shipped skill data, maxAlcohol 16",
+      "pass": true
+    },
+    {
+      "actual": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "group": "rank_thresholds",
+      "id": "rank_thresholds.shipped_DA_SkillItemV2_0101_max0",
+      "input": {
+        "max_alcohol": 0,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": 0,
+          "skill_item_id": 101
+        }
+      },
+      "model": "build_rank_thresholds",
+      "note": "shipped skill data, maxAlcohol 0",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "rank_mode",
+      "id": "rank_mode.shipped_DA_SkillItemV2_0101",
+      "input": {
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": 0,
+          "skill_item_id": 101
+        }
+      },
+      "model": "is_pct_or_offset_mode",
+      "note": "shipped skill data",
+      "pass": true
+    },
+    {
+      "actual": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "group": "rank_thresholds",
+      "id": "rank_thresholds.shipped_DA_SkillItemV2_0102_max16",
+      "input": {
+        "max_alcohol": 16,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": 0,
+          "skill_item_id": 102
+        }
+      },
+      "model": "build_rank_thresholds",
+      "note": "shipped skill data, maxAlcohol 16",
+      "pass": true
+    },
+    {
+      "actual": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "group": "rank_thresholds",
+      "id": "rank_thresholds.shipped_DA_SkillItemV2_0102_max0",
+      "input": {
+        "max_alcohol": 0,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": 0,
+          "skill_item_id": 102
+        }
+      },
+      "model": "build_rank_thresholds",
+      "note": "shipped skill data, maxAlcohol 0",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "rank_mode",
+      "id": "rank_mode.shipped_DA_SkillItemV2_0102",
+      "input": {
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": 0,
+          "skill_item_id": 102
+        }
+      },
+      "model": "is_pct_or_offset_mode",
+      "note": "shipped skill data",
+      "pass": true
+    },
+    {
+      "actual": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "group": "rank_thresholds",
+      "id": "rank_thresholds.shipped_DA_SkillItemV2_0103_max16",
+      "input": {
+        "max_alcohol": 16,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": 0,
+          "skill_item_id": 103
+        }
+      },
+      "model": "build_rank_thresholds",
+      "note": "shipped skill data, maxAlcohol 16",
+      "pass": true
+    },
+    {
+      "actual": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "group": "rank_thresholds",
+      "id": "rank_thresholds.shipped_DA_SkillItemV2_0103_max0",
+      "input": {
+        "max_alcohol": 0,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": 0,
+          "skill_item_id": 103
+        }
+      },
+      "model": "build_rank_thresholds",
+      "note": "shipped skill data, maxAlcohol 0",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "rank_mode",
+      "id": "rank_mode.shipped_DA_SkillItemV2_0103",
+      "input": {
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": 0,
+          "skill_item_id": 103
+        }
+      },
+      "model": "is_pct_or_offset_mode",
+      "note": "shipped skill data",
+      "pass": true
+    },
+    {
+      "actual": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "group": "rank_thresholds",
+      "id": "rank_thresholds.shipped_DA_SkillItemV2_0104_max16",
+      "input": {
+        "max_alcohol": 16,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": 0,
+          "skill_item_id": 104
+        }
+      },
+      "model": "build_rank_thresholds",
+      "note": "shipped skill data, maxAlcohol 16",
+      "pass": true
+    },
+    {
+      "actual": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "group": "rank_thresholds",
+      "id": "rank_thresholds.shipped_DA_SkillItemV2_0104_max0",
+      "input": {
+        "max_alcohol": 0,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": 0,
+          "skill_item_id": 104
+        }
+      },
+      "model": "build_rank_thresholds",
+      "note": "shipped skill data, maxAlcohol 0",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "rank_mode",
+      "id": "rank_mode.shipped_DA_SkillItemV2_0104",
+      "input": {
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": 0,
+          "skill_item_id": 104
+        }
+      },
+      "model": "is_pct_or_offset_mode",
+      "note": "shipped skill data",
+      "pass": true
+    },
+    {
+      "actual": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "group": "rank_thresholds",
+      "id": "rank_thresholds.shipped_DA_SkillItemV2_0201_max16",
+      "input": {
+        "max_alcohol": 16,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": 0,
+          "skill_item_id": 201
+        }
+      },
+      "model": "build_rank_thresholds",
+      "note": "shipped skill data, maxAlcohol 16",
+      "pass": true
+    },
+    {
+      "actual": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "group": "rank_thresholds",
+      "id": "rank_thresholds.shipped_DA_SkillItemV2_0201_max0",
+      "input": {
+        "max_alcohol": 0,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": 0,
+          "skill_item_id": 201
+        }
+      },
+      "model": "build_rank_thresholds",
+      "note": "shipped skill data, maxAlcohol 0",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "rank_mode",
+      "id": "rank_mode.shipped_DA_SkillItemV2_0201",
+      "input": {
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": 0,
+          "skill_item_id": 201
+        }
+      },
+      "model": "is_pct_or_offset_mode",
+      "note": "shipped skill data",
+      "pass": true
+    },
+    {
+      "actual": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "group": "rank_thresholds",
+      "id": "rank_thresholds.shipped_DA_SkillItemV2_0202_max16",
+      "input": {
+        "max_alcohol": 16,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": 0,
+          "skill_item_id": 202
+        }
+      },
+      "model": "build_rank_thresholds",
+      "note": "shipped skill data, maxAlcohol 16",
+      "pass": true
+    },
+    {
+      "actual": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "group": "rank_thresholds",
+      "id": "rank_thresholds.shipped_DA_SkillItemV2_0202_max0",
+      "input": {
+        "max_alcohol": 0,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": 0,
+          "skill_item_id": 202
+        }
+      },
+      "model": "build_rank_thresholds",
+      "note": "shipped skill data, maxAlcohol 0",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "rank_mode",
+      "id": "rank_mode.shipped_DA_SkillItemV2_0202",
+      "input": {
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": 0,
+          "skill_item_id": 202
+        }
+      },
+      "model": "is_pct_or_offset_mode",
+      "note": "shipped skill data",
+      "pass": true
+    },
+    {
+      "actual": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "group": "rank_thresholds",
+      "id": "rank_thresholds.shipped_DA_SkillItemV2_0203_max16",
+      "input": {
+        "max_alcohol": 16,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": 0,
+          "skill_item_id": 203
+        }
+      },
+      "model": "build_rank_thresholds",
+      "note": "shipped skill data, maxAlcohol 16",
+      "pass": true
+    },
+    {
+      "actual": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "group": "rank_thresholds",
+      "id": "rank_thresholds.shipped_DA_SkillItemV2_0203_max0",
+      "input": {
+        "max_alcohol": 0,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": 0,
+          "skill_item_id": 203
+        }
+      },
+      "model": "build_rank_thresholds",
+      "note": "shipped skill data, maxAlcohol 0",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "rank_mode",
+      "id": "rank_mode.shipped_DA_SkillItemV2_0203",
+      "input": {
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": 0,
+          "skill_item_id": 203
+        }
+      },
+      "model": "is_pct_or_offset_mode",
+      "note": "shipped skill data",
+      "pass": true
+    },
+    {
+      "actual": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "group": "rank_thresholds",
+      "id": "rank_thresholds.shipped_DA_SkillItemV2_0204_max16",
+      "input": {
+        "max_alcohol": 16,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": 0,
+          "skill_item_id": 204
+        }
+      },
+      "model": "build_rank_thresholds",
+      "note": "shipped skill data, maxAlcohol 16",
+      "pass": true
+    },
+    {
+      "actual": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "group": "rank_thresholds",
+      "id": "rank_thresholds.shipped_DA_SkillItemV2_0204_max0",
+      "input": {
+        "max_alcohol": 0,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": 0,
+          "skill_item_id": 204
+        }
+      },
+      "model": "build_rank_thresholds",
+      "note": "shipped skill data, maxAlcohol 0",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "rank_mode",
+      "id": "rank_mode.shipped_DA_SkillItemV2_0204",
+      "input": {
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": 0,
+          "skill_item_id": 204
+        }
+      },
+      "model": "is_pct_or_offset_mode",
+      "note": "shipped skill data",
+      "pass": true
+    },
+    {
+      "actual": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "group": "rank_thresholds",
+      "id": "rank_thresholds.shipped_DA_SkillItem_0006_max16",
+      "input": {
+        "max_alcohol": 16,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": 0,
+          "skill_item_id": 6
+        }
+      },
+      "model": "build_rank_thresholds",
+      "note": "shipped skill data, maxAlcohol 16",
+      "pass": true
+    },
+    {
+      "actual": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "group": "rank_thresholds",
+      "id": "rank_thresholds.shipped_DA_SkillItem_0006_max0",
+      "input": {
+        "max_alcohol": 0,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": 0,
+          "skill_item_id": 6
+        }
+      },
+      "model": "build_rank_thresholds",
+      "note": "shipped skill data, maxAlcohol 0",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "rank_mode",
+      "id": "rank_mode.shipped_DA_SkillItem_0006",
+      "input": {
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": 0,
+          "skill_item_id": 6
+        }
+      },
+      "model": "is_pct_or_offset_mode",
+      "note": "shipped skill data",
+      "pass": true
+    },
+    {
+      "actual": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "group": "rank_thresholds",
+      "id": "rank_thresholds.shipped_DA_SkillItem_0007_max16",
+      "input": {
+        "max_alcohol": 16,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": 0,
+          "skill_item_id": 7
+        }
+      },
+      "model": "build_rank_thresholds",
+      "note": "shipped skill data, maxAlcohol 16",
+      "pass": true
+    },
+    {
+      "actual": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "group": "rank_thresholds",
+      "id": "rank_thresholds.shipped_DA_SkillItem_0007_max0",
+      "input": {
+        "max_alcohol": 0,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": 0,
+          "skill_item_id": 7
+        }
+      },
+      "model": "build_rank_thresholds",
+      "note": "shipped skill data, maxAlcohol 0",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "rank_mode",
+      "id": "rank_mode.shipped_DA_SkillItem_0007",
+      "input": {
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": 0,
+          "skill_item_id": 7
+        }
+      },
+      "model": "is_pct_or_offset_mode",
+      "note": "shipped skill data",
+      "pass": true
+    },
+    {
+      "actual": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "group": "rank_thresholds",
+      "id": "rank_thresholds.shipped_DA_SkillItem_0008_max16",
+      "input": {
+        "max_alcohol": 16,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": 0,
+          "skill_item_id": 8
+        }
+      },
+      "model": "build_rank_thresholds",
+      "note": "shipped skill data, maxAlcohol 16",
+      "pass": true
+    },
+    {
+      "actual": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "group": "rank_thresholds",
+      "id": "rank_thresholds.shipped_DA_SkillItem_0008_max0",
+      "input": {
+        "max_alcohol": 0,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": 0,
+          "skill_item_id": 8
+        }
+      },
+      "model": "build_rank_thresholds",
+      "note": "shipped skill data, maxAlcohol 0",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "rank_mode",
+      "id": "rank_mode.shipped_DA_SkillItem_0008",
+      "input": {
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": 0,
+          "skill_item_id": 8
+        }
+      },
+      "model": "is_pct_or_offset_mode",
+      "note": "shipped skill data",
+      "pass": true
+    },
+    {
+      "actual": [
+        7,
+        7,
+        7,
+        7
+      ],
+      "expected": [
+        7,
+        7,
+        7,
+        7
+      ],
+      "group": "rank_thresholds",
+      "id": "rank_thresholds.scalar_fixed_7_max16",
+      "input": {
+        "max_alcohol": 16,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": 7,
+          "skill_item_id": 50
+        }
+      },
+      "model": "build_rank_thresholds",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": [
+        7,
+        7,
+        7,
+        7
+      ],
+      "expected": [
+        7,
+        7,
+        7,
+        7
+      ],
+      "group": "rank_thresholds",
+      "id": "rank_thresholds.scalar_fixed_7_max0",
+      "input": {
+        "max_alcohol": 0,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": 7,
+          "skill_item_id": 50
+        }
+      },
+      "model": "build_rank_thresholds",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": [
+        -5,
+        -5,
+        -5,
+        -5
+      ],
+      "expected": [
+        -5,
+        -5,
+        -5,
+        -5
+      ],
+      "group": "rank_thresholds",
+      "id": "rank_thresholds.scalar_fixed_negative_noclamp",
+      "input": {
+        "max_alcohol": 16,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": -5,
+          "skill_item_id": 50
+        }
+      },
+      "model": "build_rank_thresholds",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "group": "rank_thresholds",
+      "id": "rank_thresholds.scalar_pct_2_max0",
+      "input": {
+        "max_alcohol": 0,
+        "param": {
+          "is_percentage": true,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": 2,
+          "skill_item_id": 50
+        }
+      },
+      "model": "build_rank_thresholds",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "group": "rank_thresholds",
+      "id": "rank_thresholds.scalar_pct_2_maxneg",
+      "input": {
+        "max_alcohol": -10,
+        "param": {
+          "is_percentage": true,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": 2,
+          "skill_item_id": 50
+        }
+      },
+      "model": "build_rank_thresholds",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "expected": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "group": "rank_thresholds",
+      "id": "rank_thresholds.scalar_pct_2_max16",
+      "input": {
+        "max_alcohol": 16,
+        "param": {
+          "is_percentage": true,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": 2,
+          "skill_item_id": 50
+        }
+      },
+      "model": "build_rank_thresholds",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "expected": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "group": "rank_thresholds",
+      "id": "rank_thresholds.scalar_pct_2_max100",
+      "input": {
+        "max_alcohol": 100,
+        "param": {
+          "is_percentage": true,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": 2,
+          "skill_item_id": 50
+        }
+      },
+      "model": "build_rank_thresholds",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": [
+        50,
+        50,
+        50,
+        50
+      ],
+      "expected": [
+        50,
+        50,
+        50,
+        50
+      ],
+      "group": "rank_thresholds",
+      "id": "rank_thresholds.scalar_pct_50_max100",
+      "input": {
+        "max_alcohol": 100,
+        "param": {
+          "is_percentage": true,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": 50,
+          "skill_item_id": 50
+        }
+      },
+      "model": "build_rank_thresholds",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "expected": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "group": "rank_thresholds",
+      "id": "rank_thresholds.scalar_pct_1_max100_tie",
+      "input": {
+        "max_alcohol": 100,
+        "param": {
+          "is_percentage": true,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": 1,
+          "skill_item_id": 50
+        }
+      },
+      "model": "build_rank_thresholds",
+      "note": "literal -0.5-X / neven / sar / neg",
+      "pass": true
+    },
+    {
+      "actual": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "expected": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "group": "rank_thresholds",
+      "id": "rank_thresholds.scalar_pct_10_max16",
+      "input": {
+        "max_alcohol": 16,
+        "param": {
+          "is_percentage": true,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": 10,
+          "skill_item_id": 50
+        }
+      },
+      "model": "build_rank_thresholds",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "expected": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "group": "rank_thresholds",
+      "id": "rank_thresholds.scalar_pct_50_max16",
+      "input": {
+        "max_alcohol": 16,
+        "param": {
+          "is_percentage": true,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": 50,
+          "skill_item_id": 50
+        }
+      },
+      "model": "build_rank_thresholds",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "expected": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "group": "rank_thresholds",
+      "id": "rank_thresholds.scalar_pct_50_max10",
+      "input": {
+        "max_alcohol": 10,
+        "param": {
+          "is_percentage": true,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": 50,
+          "skill_item_id": 50
+        }
+      },
+      "model": "build_rank_thresholds",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "expected": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "group": "rank_thresholds",
+      "id": "rank_thresholds.scalar_pct_negative_base",
+      "input": {
+        "max_alcohol": 50,
+        "param": {
+          "is_percentage": true,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": -3,
+          "skill_item_id": 50
+        }
+      },
+      "model": "build_rank_thresholds",
+      "note": "percentage branch does not clamp negative result",
+      "pass": true
+    },
+    {
+      "actual": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "expected": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "group": "rank_thresholds",
+      "id": "rank_thresholds.array_count1_fixed",
+      "input": {
+        "max_alcohol": 16,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            6
+          ],
+          "required_alcohol": 0,
+          "skill_item_id": 61
+        }
+      },
+      "model": "build_rank_thresholds",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": [
+        7,
+        9,
+        9,
+        9
+      ],
+      "expected": [
+        7,
+        9,
+        9,
+        9
+      ],
+      "group": "rank_thresholds",
+      "id": "rank_thresholds.array_count2_fixed",
+      "input": {
+        "max_alcohol": 16,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            7,
+            9
+          ],
+          "required_alcohol": 0,
+          "skill_item_id": 61
+        }
+      },
+      "model": "build_rank_thresholds",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "expected": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "group": "rank_thresholds",
+      "id": "rank_thresholds.array_count5_uses_first4_cumulative",
+      "input": {
+        "max_alcohol": 16,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "required_alcohol": 0,
+          "skill_item_id": 61
+        }
+      },
+      "model": "build_rank_thresholds",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": [
+        0,
+        4,
+        4,
+        8
+      ],
+      "expected": [
+        0,
+        4,
+        4,
+        8
+      ],
+      "group": "rank_thresholds",
+      "id": "rank_thresholds.array_cumulative_max_mixed",
+      "input": {
+        "max_alcohol": 16,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            -5,
+            4,
+            -1,
+            8
+          ],
+          "required_alcohol": 0,
+          "skill_item_id": 61
+        }
+      },
+      "model": "build_rank_thresholds",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "expected": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "group": "rank_thresholds",
+      "id": "rank_thresholds.array_cumulative_positive",
+      "input": {
+        "max_alcohol": 16,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            5,
+            2,
+            3,
+            1
+          ],
+          "required_alcohol": 0,
+          "skill_item_id": 61
+        }
+      },
+      "model": "build_rank_thresholds",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "group": "rank_thresholds",
+      "id": "rank_thresholds.array_negative_fixed_clamped",
+      "input": {
+        "max_alcohol": 16,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            -5,
+            -2,
+            -3,
+            -4
+          ],
+          "required_alcohol": 0,
+          "skill_item_id": 61
+        }
+      },
+      "model": "build_rank_thresholds",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": [
+        5,
+        7,
+        12,
+        14
+      ],
+      "expected": [
+        5,
+        7,
+        12,
+        14
+      ],
+      "group": "rank_thresholds",
+      "id": "rank_thresholds.array_offset_mixed_max10",
+      "input": {
+        "max_alcohol": 10,
+        "param": {
+          "is_percentage": false,
+          "mode": 1,
+          "rank_required_alcohol": [
+            -5,
+            -3,
+            2,
+            4
+          ],
+          "required_alcohol": 0,
+          "skill_item_id": 61
+        }
+      },
+      "model": "build_rank_thresholds",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": [
+        12,
+        13,
+        14,
+        15
+      ],
+      "expected": [
+        12,
+        13,
+        14,
+        15
+      ],
+      "group": "rank_thresholds",
+      "id": "rank_thresholds.array_offset_shipped_shape_max16",
+      "input": {
+        "max_alcohol": 16,
+        "param": {
+          "is_percentage": false,
+          "mode": 1,
+          "rank_required_alcohol": [
+            -4,
+            -3,
+            -2,
+            -1
+          ],
+          "required_alcohol": 0,
+          "skill_item_id": 61
+        }
+      },
+      "model": "build_rank_thresholds",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "group": "rank_thresholds",
+      "id": "rank_thresholds.array_offset_max0_all_zero",
+      "input": {
+        "max_alcohol": 0,
+        "param": {
+          "is_percentage": false,
+          "mode": 1,
+          "rank_required_alcohol": [
+            -4,
+            -3,
+            -2,
+            -1
+          ],
+          "required_alcohol": 0,
+          "skill_item_id": 61
+        }
+      },
+      "model": "build_rank_thresholds",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "group": "rank_thresholds",
+      "id": "rank_thresholds.array_offset_maxneg_all_zero",
+      "input": {
+        "max_alcohol": -5,
+        "param": {
+          "is_percentage": false,
+          "mode": 1,
+          "rank_required_alcohol": [
+            -4,
+            -3,
+            -2,
+            -1
+          ],
+          "required_alcohol": 0,
+          "skill_item_id": 61
+        }
+      },
+      "model": "build_rank_thresholds",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": [
+        0,
+        12,
+        12,
+        15
+      ],
+      "expected": [
+        0,
+        12,
+        12,
+        15
+      ],
+      "group": "rank_thresholds",
+      "id": "rank_thresholds.array_offset_clamp_then_cumulative",
+      "input": {
+        "max_alcohol": 7,
+        "param": {
+          "is_percentage": false,
+          "mode": 1,
+          "rank_required_alcohol": [
+            -10,
+            5,
+            -20,
+            8
+          ],
+          "required_alcohol": 0,
+          "skill_item_id": 61
+        }
+      },
+      "model": "build_rank_thresholds",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "group": "rank_thresholds",
+      "id": "rank_thresholds.array_offset_single_negative_clamped",
+      "input": {
+        "max_alcohol": 2,
+        "param": {
+          "is_percentage": false,
+          "mode": 1,
+          "rank_required_alcohol": [
+            -4
+          ],
+          "required_alcohol": 0,
+          "skill_item_id": 61
+        }
+      },
+      "model": "build_rank_thresholds",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "expected": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "group": "rank_thresholds",
+      "id": "rank_thresholds.array_mode_2_is_fixed",
+      "input": {
+        "max_alcohol": 16,
+        "param": {
+          "is_percentage": false,
+          "mode": 2,
+          "rank_required_alcohol": [
+            5,
+            6,
+            7,
+            8
+          ],
+          "required_alcohol": 0,
+          "skill_item_id": 61
+        }
+      },
+      "model": "build_rank_thresholds",
+      "note": "byte +0xa0 compares only ==1",
+      "pass": true
+    },
+    {
+      "actual": [
+        1,
+        13,
+        25,
+        37
+      ],
+      "expected": [
+        1,
+        13,
+        25,
+        37
+      ],
+      "group": "rank_thresholds",
+      "id": "rank_thresholds.array_array_ignores_scalar_pct",
+      "input": {
+        "max_alcohol": 16,
+        "param": {
+          "is_percentage": true,
+          "mode": 0,
+          "rank_required_alcohol": [
+            1,
+            13,
+            25,
+            37
+          ],
+          "required_alcohol": 0,
+          "skill_item_id": 61
+        }
+      },
+      "model": "build_rank_thresholds",
+      "note": "count!=0 takes array path",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "rank_mode",
+      "id": "rank_mode.scalar_fixed",
+      "input": {
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": 5,
+          "skill_item_id": 70
+        }
+      },
+      "model": "is_pct_or_offset_mode",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 1,
+      "expected": 1,
+      "group": "rank_mode",
+      "id": "rank_mode.scalar_pct",
+      "input": {
+        "param": {
+          "is_percentage": true,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": 5,
+          "skill_item_id": 71
+        }
+      },
+      "model": "is_pct_or_offset_mode",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "rank_mode",
+      "id": "rank_mode.array_mode0",
+      "input": {
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "required_alcohol": 0,
+          "skill_item_id": 72
+        }
+      },
+      "model": "is_pct_or_offset_mode",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 1,
+      "expected": 1,
+      "group": "rank_mode",
+      "id": "rank_mode.array_mode1",
+      "input": {
+        "param": {
+          "is_percentage": false,
+          "mode": 1,
+          "rank_required_alcohol": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "required_alcohol": 0,
+          "skill_item_id": 73
+        }
+      },
+      "model": "is_pct_or_offset_mode",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "rank_mode",
+      "id": "rank_mode.array_mode2_not_1",
+      "input": {
+        "param": {
+          "is_percentage": false,
+          "mode": 2,
+          "rank_required_alcohol": [
+            5,
+            6,
+            7,
+            8
+          ],
+          "required_alcohol": 0,
+          "skill_item_id": 74
+        }
+      },
+      "model": "is_pct_or_offset_mode",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "rank_mode",
+      "id": "rank_mode.array_mode0_with_scalar_pct_true",
+      "input": {
+        "param": {
+          "is_percentage": true,
+          "mode": 0,
+          "rank_required_alcohol": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "required_alcohol": 0,
+          "skill_item_id": 75
+        }
+      },
+      "model": "is_pct_or_offset_mode",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "skill_rank_map",
+      "id": "skill_rank_map.empty_map",
+      "input": {
+        "key": 1,
+        "progress_map": {}
+      },
+      "model": "get_skill_rank",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 2,
+      "expected": 2,
+      "group": "skill_rank_map",
+      "id": "skill_rank_map.present_key_1",
+      "input": {
+        "key": 1,
+        "progress_map": {
+          "1": 2,
+          "5": 3
+        }
+      },
+      "model": "get_skill_rank",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 3,
+      "expected": 3,
+      "group": "skill_rank_map",
+      "id": "skill_rank_map.present_key_5",
+      "input": {
+        "key": 5,
+        "progress_map": {
+          "1": 2,
+          "5": 3
+        }
+      },
+      "model": "get_skill_rank",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "skill_rank_map",
+      "id": "skill_rank_map.missing_key",
+      "input": {
+        "key": 7,
+        "progress_map": {
+          "1": 2,
+          "5": 3
+        }
+      },
+      "model": "get_skill_rank",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": -1,
+      "expected": -1,
+      "group": "skill_rank_map",
+      "id": "skill_rank_map.signed_negative_value",
+      "input": {
+        "key": 9,
+        "progress_map": {
+          "9": -1
+        }
+      },
+      "model": "get_skill_rank",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "skill_rank_map",
+      "id": "skill_rank_map.stored_zero_value",
+      "input": {
+        "key": 1,
+        "progress_map": {
+          "1": 0
+        }
+      },
+      "model": "get_skill_rank",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "skill_rank_map",
+      "id": "skill_rank_map.by_asset_null_param",
+      "input": {
+        "param": null,
+        "progress_map": {
+          "1": 2
+        }
+      },
+      "model": "get_skill_rank_by_asset",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 3,
+      "expected": 3,
+      "group": "skill_rank_map",
+      "id": "skill_rank_map.by_asset_key_5",
+      "input": {
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            10,
+            22,
+            34,
+            46
+          ],
+          "required_alcohol": 10,
+          "skill_item_id": 5
+        },
+        "progress_map": {
+          "5": 3
+        }
+      },
+      "model": "get_skill_rank_by_asset",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "skill_rank_map",
+      "id": "skill_rank_map.by_asset_missing_key",
+      "input": {
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            1,
+            13,
+            25,
+            37
+          ],
+          "required_alcohol": 1,
+          "skill_item_id": 7
+        },
+        "progress_map": {
+          "5": 3
+        }
+      },
+      "model": "get_skill_rank_by_asset",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 3,
+      "expected": 3,
+      "group": "skill_rank_map",
+      "id": "skill_rank_map.by_asset_key_9_offset",
+      "input": {
+        "param": {
+          "is_percentage": false,
+          "mode": 1,
+          "rank_required_alcohol": [
+            -4,
+            -3,
+            -2,
+            -1
+          ],
+          "required_alcohol": 0,
+          "skill_item_id": 9
+        },
+        "progress_map": {
+          "9": 3
+        }
+      },
+      "model": "get_skill_rank_by_asset",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "rank_adjustment_helper",
+      "id": "rank_adjustment_helper.this_null",
+      "input": {
+        "is_fam_skill": false,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": 5,
+          "skill_item_id": 80
+        },
+        "soul_field_2bc": 7,
+        "soul_subsystem_present": true,
+        "this_present": false
+      },
+      "model": "rank_adjustment_helper",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "rank_adjustment_helper",
+      "id": "rank_adjustment_helper.param_null",
+      "input": {
+        "is_fam_skill": false,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": null,
+        "soul_field_2bc": 7,
+        "soul_subsystem_present": true,
+        "this_present": true
+      },
+      "model": "rank_adjustment_helper",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "rank_adjustment_helper",
+      "id": "rank_adjustment_helper.scalar_pct_mode_blocks",
+      "input": {
+        "is_fam_skill": false,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": true,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": 5,
+          "skill_item_id": 81
+        },
+        "soul_field_2bc": 7,
+        "soul_subsystem_present": true,
+        "this_present": true
+      },
+      "model": "rank_adjustment_helper",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "rank_adjustment_helper",
+      "id": "rank_adjustment_helper.offset_mode_blocks",
+      "input": {
+        "is_fam_skill": false,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 1,
+          "rank_required_alcohol": [
+            -4,
+            -3,
+            -2,
+            -1
+          ],
+          "required_alcohol": 0,
+          "skill_item_id": 82
+        },
+        "soul_field_2bc": 7,
+        "soul_subsystem_present": true,
+        "this_present": true
+      },
+      "model": "rank_adjustment_helper",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "rank_adjustment_helper",
+      "id": "rank_adjustment_helper.fam_skill_blocks",
+      "input": {
+        "is_fam_skill": true,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": 5,
+          "skill_item_id": 80
+        },
+        "soul_field_2bc": 7,
+        "soul_subsystem_present": true,
+        "this_present": true
+      },
+      "model": "rank_adjustment_helper",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "rank_adjustment_helper",
+      "id": "rank_adjustment_helper.owner_missing",
+      "input": {
+        "is_fam_skill": false,
+        "owner_228_present": true,
+        "owner_present": false,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": 5,
+          "skill_item_id": 80
+        },
+        "soul_field_2bc": 7,
+        "soul_subsystem_present": true,
+        "this_present": true
+      },
+      "model": "rank_adjustment_helper",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "rank_adjustment_helper",
+      "id": "rank_adjustment_helper.owner_228_missing",
+      "input": {
+        "is_fam_skill": false,
+        "owner_228_present": false,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": 5,
+          "skill_item_id": 80
+        },
+        "soul_field_2bc": 7,
+        "soul_subsystem_present": true,
+        "this_present": true
+      },
+      "model": "rank_adjustment_helper",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "rank_adjustment_helper",
+      "id": "rank_adjustment_helper.soul_subsystem_missing",
+      "input": {
+        "is_fam_skill": false,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": 5,
+          "skill_item_id": 80
+        },
+        "soul_field_2bc": 7,
+        "soul_subsystem_present": false,
+        "this_present": true
+      },
+      "model": "rank_adjustment_helper",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 7,
+      "expected": 7,
+      "group": "rank_adjustment_helper",
+      "id": "rank_adjustment_helper.all_guards_pass_7",
+      "input": {
+        "is_fam_skill": false,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": 5,
+          "skill_item_id": 80
+        },
+        "soul_field_2bc": 7,
+        "soul_subsystem_present": true,
+        "this_present": true
+      },
+      "model": "rank_adjustment_helper",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": -3,
+      "expected": -3,
+      "group": "rank_adjustment_helper",
+      "id": "rank_adjustment_helper.all_guards_pass_negative",
+      "input": {
+        "is_fam_skill": false,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": 5,
+          "skill_item_id": 80
+        },
+        "soul_field_2bc": -3,
+        "soul_subsystem_present": true,
+        "this_present": true
+      },
+      "model": "rank_adjustment_helper",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 4,
+      "expected": 4,
+      "group": "rank_adjustment_helper",
+      "id": "rank_adjustment_helper.fixed_array_mode_allowed",
+      "input": {
+        "is_fam_skill": false,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            1,
+            13,
+            25,
+            37
+          ],
+          "required_alcohol": 1,
+          "skill_item_id": 1
+        },
+        "soul_field_2bc": 4,
+        "soul_subsystem_present": true,
+        "this_present": true
+      },
+      "model": "rank_adjustment_helper",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "rank_adjustment_helper",
+      "id": "rank_adjustment_helper.fixed_scalar_soul_zero",
+      "input": {
+        "is_fam_skill": false,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": 5,
+          "skill_item_id": 80
+        },
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": true,
+        "this_present": true
+      },
+      "model": "rank_adjustment_helper",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "effective_rank",
+      "id": "effective_rank.param_null",
+      "input": {
+        "base": 0,
+        "current_alcohol": 0,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": null,
+        "player_present": true,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 2,
+        "this_present": true
+      },
+      "model": "get_effective_trick_rank",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "effective_rank",
+      "id": "effective_rank.this_null",
+      "input": {
+        "base": 0,
+        "current_alcohol": 0,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            1,
+            13,
+            25,
+            37
+          ],
+          "required_alcohol": 1,
+          "skill_item_id": 1
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 2,
+        "this_present": false
+      },
+      "model": "get_effective_trick_rank",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "effective_rank",
+      "id": "effective_rank.owner_null",
+      "input": {
+        "base": 0,
+        "current_alcohol": 0,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": false,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            1,
+            13,
+            25,
+            37
+          ],
+          "required_alcohol": 1,
+          "skill_item_id": 1
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 2,
+        "this_present": true
+      },
+      "model": "get_effective_trick_rank",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "effective_rank",
+      "id": "effective_rank.owner_no_228_no_main",
+      "input": {
+        "base": 0,
+        "current_alcohol": 0,
+        "is_fam_skill": false,
+        "main_present": false,
+        "max_alcohol": 16,
+        "owner_228_present": false,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            1,
+            13,
+            25,
+            37
+          ],
+          "required_alcohol": 1,
+          "skill_item_id": 1
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 0,
+        "this_present": true
+      },
+      "model": "get_effective_trick_rank",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "effective_rank",
+      "id": "effective_rank.progress_missing_no_main",
+      "input": {
+        "base": 0,
+        "current_alcohol": 0,
+        "is_fam_skill": false,
+        "main_present": false,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            1,
+            13,
+            25,
+            37
+          ],
+          "required_alcohol": 1,
+          "skill_item_id": 1
+        },
+        "player_present": true,
+        "progress_present": false,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 2,
+        "this_present": true
+      },
+      "model": "get_effective_trick_rank",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 2,
+      "expected": 2,
+      "group": "effective_rank",
+      "id": "effective_rank.fam_skill_stored_2_early_return",
+      "input": {
+        "base": 0,
+        "current_alcohol": 0,
+        "is_fam_skill": true,
+        "main_present": false,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            1,
+            13,
+            25,
+            37
+          ],
+          "required_alcohol": 1,
+          "skill_item_id": 1
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 2,
+        "this_present": true
+      },
+      "model": "get_effective_trick_rank",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": -1,
+      "expected": -1,
+      "group": "effective_rank",
+      "id": "effective_rank.fam_skill_stored_neg1_early_return",
+      "input": {
+        "base": 0,
+        "current_alcohol": 0,
+        "is_fam_skill": true,
+        "main_present": false,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            1,
+            13,
+            25,
+            37
+          ],
+          "required_alcohol": 1,
+          "skill_item_id": 1
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": -1,
+        "this_present": true
+      },
+      "model": "get_effective_trick_rank",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 5,
+      "expected": 5,
+      "group": "effective_rank",
+      "id": "effective_rank.fam_skill_stored_5_early_return",
+      "input": {
+        "base": 0,
+        "current_alcohol": 0,
+        "is_fam_skill": true,
+        "main_present": false,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            1,
+            13,
+            25,
+            37
+          ],
+          "required_alcohol": 1,
+          "skill_item_id": 1
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 5,
+        "this_present": true
+      },
+      "model": "get_effective_trick_rank",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 2,
+      "expected": 2,
+      "group": "effective_rank",
+      "id": "effective_rank.no_main_returns_stored_2",
+      "input": {
+        "base": 0,
+        "current_alcohol": 0,
+        "is_fam_skill": false,
+        "main_present": false,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            1,
+            13,
+            25,
+            37
+          ],
+          "required_alcohol": 1,
+          "skill_item_id": 1
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 2,
+        "this_present": true
+      },
+      "model": "get_effective_trick_rank",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 5,
+      "expected": 5,
+      "group": "effective_rank",
+      "id": "effective_rank.no_main_returns_stored_5",
+      "input": {
+        "base": 0,
+        "current_alcohol": 0,
+        "is_fam_skill": false,
+        "main_present": false,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            1,
+            13,
+            25,
+            37
+          ],
+          "required_alcohol": 1,
+          "skill_item_id": 1
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 5,
+        "this_present": true
+      },
+      "model": "get_effective_trick_rank",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": -1,
+      "expected": -1,
+      "group": "effective_rank",
+      "id": "effective_rank.no_main_returns_stored_neg1",
+      "input": {
+        "base": 0,
+        "current_alcohol": 0,
+        "is_fam_skill": false,
+        "main_present": false,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            1,
+            13,
+            25,
+            37
+          ],
+          "required_alcohol": 1,
+          "skill_item_id": 1
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": -1,
+        "this_present": true
+      },
+      "model": "get_effective_trick_rank",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 2,
+      "expected": 2,
+      "group": "effective_rank",
+      "id": "effective_rank.no_player_returns_stored_2",
+      "input": {
+        "base": 0,
+        "current_alcohol": 0,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            1,
+            13,
+            25,
+            37
+          ],
+          "required_alcohol": 1,
+          "skill_item_id": 1
+        },
+        "player_present": false,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 2,
+        "this_present": true
+      },
+      "model": "get_effective_trick_rank",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 2,
+      "expected": 2,
+      "group": "effective_rank",
+      "id": "effective_rank.no_status_returns_stored_2",
+      "input": {
+        "base": 0,
+        "current_alcohol": 0,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            1,
+            13,
+            25,
+            37
+          ],
+          "required_alcohol": 1,
+          "skill_item_id": 1
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": false,
+        "stored_rank": 2,
+        "this_present": true
+      },
+      "model": "get_effective_trick_rank",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "effective_rank",
+      "id": "effective_rank.live_stored_0",
+      "input": {
+        "base": 0,
+        "current_alcohol": 100,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            1,
+            13,
+            25,
+            37
+          ],
+          "required_alcohol": 1,
+          "skill_item_id": 1
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 0,
+        "this_present": true
+      },
+      "model": "get_effective_trick_rank",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "effective_rank",
+      "id": "effective_rank.live_stored_neg1",
+      "input": {
+        "base": 0,
+        "current_alcohol": 100,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            1,
+            13,
+            25,
+            37
+          ],
+          "required_alcohol": 1,
+          "skill_item_id": 1
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": -1,
+        "this_present": true
+      },
+      "model": "get_effective_trick_rank",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "effective_rank",
+      "id": "effective_rank.fixed1_s1_c0",
+      "input": {
+        "base": 0,
+        "current_alcohol": 0,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            1,
+            13,
+            25,
+            37
+          ],
+          "required_alcohol": 1,
+          "skill_item_id": 1
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 1,
+        "this_present": true
+      },
+      "model": "get_effective_trick_rank",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "effective_rank",
+      "id": "effective_rank.fixed1_s1_c1",
+      "input": {
+        "base": 0,
+        "current_alcohol": 1,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            1,
+            13,
+            25,
+            37
+          ],
+          "required_alcohol": 1,
+          "skill_item_id": 1
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 1,
+        "this_present": true
+      },
+      "model": "get_effective_trick_rank",
+      "note": "rank1 checks thr[1]=13",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "effective_rank",
+      "id": "effective_rank.fixed1_s1_c12",
+      "input": {
+        "base": 0,
+        "current_alcohol": 12,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            1,
+            13,
+            25,
+            37
+          ],
+          "required_alcohol": 1,
+          "skill_item_id": 1
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 1,
+        "this_present": true
+      },
+      "model": "get_effective_trick_rank",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "effective_rank",
+      "id": "effective_rank.fixed1_s2_c12",
+      "input": {
+        "base": 0,
+        "current_alcohol": 12,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            1,
+            13,
+            25,
+            37
+          ],
+          "required_alcohol": 1,
+          "skill_item_id": 1
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 2,
+        "this_present": true
+      },
+      "model": "get_effective_trick_rank",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 1,
+      "expected": 1,
+      "group": "effective_rank",
+      "id": "effective_rank.fixed1_s2_c13",
+      "input": {
+        "base": 0,
+        "current_alcohol": 13,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            1,
+            13,
+            25,
+            37
+          ],
+          "required_alcohol": 1,
+          "skill_item_id": 1
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 2,
+        "this_present": true
+      },
+      "model": "get_effective_trick_rank",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 2,
+      "expected": 2,
+      "group": "effective_rank",
+      "id": "effective_rank.fixed1_s3_c25",
+      "input": {
+        "base": 0,
+        "current_alcohol": 25,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            1,
+            13,
+            25,
+            37
+          ],
+          "required_alcohol": 1,
+          "skill_item_id": 1
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 3,
+        "this_present": true
+      },
+      "model": "get_effective_trick_rank",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 1,
+      "expected": 1,
+      "group": "effective_rank",
+      "id": "effective_rank.fixed1_s5_c24",
+      "input": {
+        "base": 0,
+        "current_alcohol": 24,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            1,
+            13,
+            25,
+            37
+          ],
+          "required_alcohol": 1,
+          "skill_item_id": 1
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 5,
+        "this_present": true
+      },
+      "model": "get_effective_trick_rank",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 2,
+      "expected": 2,
+      "group": "effective_rank",
+      "id": "effective_rank.fixed1_s5_c25",
+      "input": {
+        "base": 0,
+        "current_alcohol": 25,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            1,
+            13,
+            25,
+            37
+          ],
+          "required_alcohol": 1,
+          "skill_item_id": 1
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 5,
+        "this_present": true
+      },
+      "model": "get_effective_trick_rank",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 3,
+      "expected": 3,
+      "group": "effective_rank",
+      "id": "effective_rank.fixed1_s5_c100",
+      "input": {
+        "base": 0,
+        "current_alcohol": 100,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            1,
+            13,
+            25,
+            37
+          ],
+          "required_alcohol": 1,
+          "skill_item_id": 1
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 5,
+        "this_present": true
+      },
+      "model": "get_effective_trick_rank",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 1,
+      "expected": 1,
+      "group": "effective_rank",
+      "id": "effective_rank.fixed4_s3_c33",
+      "input": {
+        "base": 0,
+        "current_alcohol": 33,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            10,
+            22,
+            34,
+            46
+          ],
+          "required_alcohol": 10,
+          "skill_item_id": 4
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 3,
+        "this_present": true
+      },
+      "model": "get_effective_trick_rank",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 2,
+      "expected": 2,
+      "group": "effective_rank",
+      "id": "effective_rank.fixed4_s3_c34",
+      "input": {
+        "base": 0,
+        "current_alcohol": 34,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            10,
+            22,
+            34,
+            46
+          ],
+          "required_alcohol": 10,
+          "skill_item_id": 4
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 3,
+        "this_present": true
+      },
+      "model": "get_effective_trick_rank",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "effective_rank",
+      "id": "effective_rank.offset9_s3_max16_c11",
+      "input": {
+        "base": 0,
+        "current_alcohol": 11,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 1,
+          "rank_required_alcohol": [
+            -4,
+            -3,
+            -2,
+            -1
+          ],
+          "required_alcohol": 0,
+          "skill_item_id": 9
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 3,
+        "this_present": true
+      },
+      "model": "get_effective_trick_rank",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "effective_rank",
+      "id": "effective_rank.offset9_s3_max16_c12",
+      "input": {
+        "base": 0,
+        "current_alcohol": 12,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 1,
+          "rank_required_alcohol": [
+            -4,
+            -3,
+            -2,
+            -1
+          ],
+          "required_alcohol": 0,
+          "skill_item_id": 9
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 3,
+        "this_present": true
+      },
+      "model": "get_effective_trick_rank",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 3,
+      "expected": 3,
+      "group": "effective_rank",
+      "id": "effective_rank.offset9_s3_max16_c15",
+      "input": {
+        "base": 0,
+        "current_alcohol": 15,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 1,
+          "rank_required_alcohol": [
+            -4,
+            -3,
+            -2,
+            -1
+          ],
+          "required_alcohol": 0,
+          "skill_item_id": 9
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 3,
+        "this_present": true
+      },
+      "model": "get_effective_trick_rank",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 3,
+      "expected": 3,
+      "group": "effective_rank",
+      "id": "effective_rank.offset9_s3_max0_c0",
+      "input": {
+        "base": 0,
+        "current_alcohol": 0,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 0,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 1,
+          "rank_required_alcohol": [
+            -4,
+            -3,
+            -2,
+            -1
+          ],
+          "required_alcohol": 0,
+          "skill_item_id": 9
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 3,
+        "this_present": true
+      },
+      "model": "get_effective_trick_rank",
+      "note": "zero thresholds satisfy req=0",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "effective_rank",
+      "id": "effective_rank.fixed1_s3_max0_c0",
+      "input": {
+        "base": 0,
+        "current_alcohol": 0,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 0,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            1,
+            13,
+            25,
+            37
+          ],
+          "required_alcohol": 1,
+          "skill_item_id": 1
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 3,
+        "this_present": true
+      },
+      "model": "get_effective_trick_rank",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 3,
+      "expected": 3,
+      "group": "effective_rank",
+      "id": "effective_rank.scalar7_s3_c7",
+      "input": {
+        "base": 0,
+        "current_alcohol": 7,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": 7,
+          "skill_item_id": 50
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 3,
+        "this_present": true
+      },
+      "model": "get_effective_trick_rank",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "effective_rank",
+      "id": "effective_rank.scalar7_s3_c6",
+      "input": {
+        "base": 0,
+        "current_alcohol": 6,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": 7,
+          "skill_item_id": 50
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 3,
+        "this_present": true
+      },
+      "model": "get_effective_trick_rank",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 2,
+      "expected": 2,
+      "group": "effective_rank",
+      "id": "effective_rank.scalar7_s2_c7",
+      "input": {
+        "base": 0,
+        "current_alcohol": 7,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": 7,
+          "skill_item_id": 50
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 2,
+        "this_present": true
+      },
+      "model": "get_effective_trick_rank",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 3,
+      "expected": 3,
+      "group": "effective_rank",
+      "id": "effective_rank.pct2_s3_c1",
+      "input": {
+        "base": 0,
+        "current_alcohol": 1,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": true,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": 2,
+          "skill_item_id": 51
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 3,
+        "this_present": true
+      },
+      "model": "get_effective_trick_rank",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "effective_rank",
+      "id": "effective_rank.pct2_s3_c0",
+      "input": {
+        "base": 0,
+        "current_alcohol": 0,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": true,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": 2,
+          "skill_item_id": 51
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 3,
+        "this_present": true
+      },
+      "model": "get_effective_trick_rank",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "effective_rank",
+      "id": "effective_rank.arr10_scale05_base100_c104",
+      "input": {
+        "base": 100,
+        "current_alcohol": 104,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            10,
+            20,
+            30,
+            40
+          ],
+          "required_alcohol": 0,
+          "skill_item_id": 60
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 0.5,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 3,
+        "this_present": true
+      },
+      "model": "get_effective_trick_rank",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "effective_rank",
+      "id": "effective_rank.arr10_scale05_base100_c105",
+      "input": {
+        "base": 100,
+        "current_alcohol": 105,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            10,
+            20,
+            30,
+            40
+          ],
+          "required_alcohol": 0,
+          "skill_item_id": 60
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 0.5,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 3,
+        "this_present": true
+      },
+      "model": "get_effective_trick_rank",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "effective_rank",
+      "id": "effective_rank.arr10_scale05_base100_c109",
+      "input": {
+        "base": 100,
+        "current_alcohol": 109,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            10,
+            20,
+            30,
+            40
+          ],
+          "required_alcohol": 0,
+          "skill_item_id": 60
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 0.5,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 3,
+        "this_present": true
+      },
+      "model": "get_effective_trick_rank",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 1,
+      "expected": 1,
+      "group": "effective_rank",
+      "id": "effective_rank.arr10_scale05_base100_c110",
+      "input": {
+        "base": 100,
+        "current_alcohol": 110,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            10,
+            20,
+            30,
+            40
+          ],
+          "required_alcohol": 0,
+          "skill_item_id": 60
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 0.5,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 3,
+        "this_present": true
+      },
+      "model": "get_effective_trick_rank",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 2,
+      "expected": 2,
+      "group": "effective_rank",
+      "id": "effective_rank.arr10_scale05_base100_c119",
+      "input": {
+        "base": 100,
+        "current_alcohol": 119,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            10,
+            20,
+            30,
+            40
+          ],
+          "required_alcohol": 0,
+          "skill_item_id": 60
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 0.5,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 3,
+        "this_present": true
+      },
+      "model": "get_effective_trick_rank",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 3,
+      "expected": 3,
+      "group": "effective_rank",
+      "id": "effective_rank.arr10_scale05_base100_c120",
+      "input": {
+        "base": 100,
+        "current_alcohol": 120,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            10,
+            20,
+            30,
+            40
+          ],
+          "required_alcohol": 0,
+          "skill_item_id": 60
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 0.5,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 3,
+        "this_present": true
+      },
+      "model": "get_effective_trick_rank",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "effective_rank",
+      "id": "effective_rank.arr10_scale05_base100_adj3_c107",
+      "input": {
+        "base": 100,
+        "current_alcohol": 107,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            10,
+            20,
+            30,
+            40
+          ],
+          "required_alcohol": 0,
+          "skill_item_id": 60
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 0.5,
+        "soul_field_2bc": 3,
+        "soul_subsystem_present": true,
+        "status_present": true,
+        "stored_rank": 3,
+        "this_present": true
+      },
+      "model": "get_effective_trick_rank",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "effective_rank",
+      "id": "effective_rank.arr10_scale05_base100_adj3_c108",
+      "input": {
+        "base": 100,
+        "current_alcohol": 108,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            10,
+            20,
+            30,
+            40
+          ],
+          "required_alcohol": 0,
+          "skill_item_id": 60
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 0.5,
+        "soul_field_2bc": 3,
+        "soul_subsystem_present": true,
+        "status_present": true,
+        "stored_rank": 3,
+        "this_present": true
+      },
+      "model": "get_effective_trick_rank",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "effective_rank",
+      "id": "effective_rank.arr10_scale05_base100_adj3_c112",
+      "input": {
+        "base": 100,
+        "current_alcohol": 112,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            10,
+            20,
+            30,
+            40
+          ],
+          "required_alcohol": 0,
+          "skill_item_id": 60
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 0.5,
+        "soul_field_2bc": 3,
+        "soul_subsystem_present": true,
+        "status_present": true,
+        "stored_rank": 3,
+        "this_present": true
+      },
+      "model": "get_effective_trick_rank",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 1,
+      "expected": 1,
+      "group": "effective_rank",
+      "id": "effective_rank.arr10_scale05_base100_adj3_c113",
+      "input": {
+        "base": 100,
+        "current_alcohol": 113,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            10,
+            20,
+            30,
+            40
+          ],
+          "required_alcohol": 0,
+          "skill_item_id": 60
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 0.5,
+        "soul_field_2bc": 3,
+        "soul_subsystem_present": true,
+        "status_present": true,
+        "stored_rank": 3,
+        "this_present": true
+      },
+      "model": "get_effective_trick_rank",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 2,
+      "expected": 2,
+      "group": "effective_rank",
+      "id": "effective_rank.arr10_scale05_base100_adj3_c122",
+      "input": {
+        "base": 100,
+        "current_alcohol": 122,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            10,
+            20,
+            30,
+            40
+          ],
+          "required_alcohol": 0,
+          "skill_item_id": 60
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 0.5,
+        "soul_field_2bc": 3,
+        "soul_subsystem_present": true,
+        "status_present": true,
+        "stored_rank": 3,
+        "this_present": true
+      },
+      "model": "get_effective_trick_rank",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 3,
+      "expected": 3,
+      "group": "effective_rank",
+      "id": "effective_rank.arr10_scale05_base100_adj3_c123",
+      "input": {
+        "base": 100,
+        "current_alcohol": 123,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            10,
+            20,
+            30,
+            40
+          ],
+          "required_alcohol": 0,
+          "skill_item_id": 60
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 0.5,
+        "soul_field_2bc": 3,
+        "soul_subsystem_present": true,
+        "status_present": true,
+        "stored_rank": 3,
+        "this_present": true
+      },
+      "model": "get_effective_trick_rank",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 3,
+      "expected": 3,
+      "group": "effective_rank",
+      "id": "effective_rank.arr10_scale05_base100_adjneg_clamps_0_c0",
+      "input": {
+        "base": 100,
+        "current_alcohol": 0,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            10,
+            20,
+            30,
+            40
+          ],
+          "required_alcohol": 0,
+          "skill_item_id": 60
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 0.5,
+        "soul_field_2bc": -1000,
+        "soul_subsystem_present": true,
+        "status_present": true,
+        "stored_rank": 3,
+        "this_present": true
+      },
+      "model": "get_effective_trick_rank",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 1,
+      "expected": 1,
+      "group": "effective_rank",
+      "id": "effective_rank.scalar_neg5_s1_c0",
+      "input": {
+        "base": 0,
+        "current_alcohol": 0,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": -5,
+          "skill_item_id": 52
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 1,
+        "this_present": true
+      },
+      "model": "get_effective_trick_rank",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "effective_rank",
+      "id": "effective_rank.scalar_neg5_s1_cm10",
+      "input": {
+        "base": 0,
+        "current_alcohol": -10,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": -5,
+          "skill_item_id": 52
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 1,
+        "this_present": true
+      },
+      "model": "get_effective_trick_rank",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 3,
+      "expected": 3,
+      "group": "effective_rank",
+      "id": "effective_rank.pctneg3_s3_cm1",
+      "input": {
+        "base": 0,
+        "current_alcohol": -1,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 50,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": true,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": -3,
+          "skill_item_id": 53
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 3,
+        "this_present": true
+      },
+      "model": "get_effective_trick_rank",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "effective_rank",
+      "id": "effective_rank.pctneg3_s3_cm2",
+      "input": {
+        "base": 0,
+        "current_alcohol": -2,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 50,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": true,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": -3,
+          "skill_item_id": 53
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 3,
+        "this_present": true
+      },
+      "model": "get_effective_trick_rank",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "effective_rank",
+      "id": "effective_rank.offset_s3_max5_c1",
+      "input": {
+        "base": 0,
+        "current_alcohol": 1,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 5,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 1,
+          "rank_required_alcohol": [
+            -5,
+            -3,
+            2,
+            4
+          ],
+          "required_alcohol": 0,
+          "skill_item_id": 62
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 3,
+        "this_present": true
+      },
+      "model": "get_effective_trick_rank",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 1,
+      "expected": 1,
+      "group": "effective_rank",
+      "id": "effective_rank.offset_s3_max5_c4",
+      "input": {
+        "base": 0,
+        "current_alcohol": 4,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 5,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 1,
+          "rank_required_alcohol": [
+            -5,
+            -3,
+            2,
+            4
+          ],
+          "required_alcohol": 0,
+          "skill_item_id": 62
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 3,
+        "this_present": true
+      },
+      "model": "get_effective_trick_rank",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 3,
+      "expected": 3,
+      "group": "effective_rank",
+      "id": "effective_rank.offset_s3_max5_c9",
+      "input": {
+        "base": 0,
+        "current_alcohol": 9,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 5,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 1,
+          "rank_required_alcohol": [
+            -5,
+            -3,
+            2,
+            4
+          ],
+          "required_alcohol": 0,
+          "skill_item_id": 62
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 3,
+        "this_present": true
+      },
+      "model": "get_effective_trick_rank",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 3,
+      "expected": 3,
+      "group": "effective_rank",
+      "id": "effective_rank.offset_s3_max5_c10",
+      "input": {
+        "base": 0,
+        "current_alcohol": 10,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 5,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 1,
+          "rank_required_alcohol": [
+            -5,
+            -3,
+            2,
+            4
+          ],
+          "required_alcohol": 0,
+          "skill_item_id": 62
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 3,
+        "this_present": true
+      },
+      "model": "get_effective_trick_rank",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 3,
+      "expected": 3,
+      "group": "effective_rank",
+      "id": "effective_rank.fixedneg_s3_c0",
+      "input": {
+        "base": 0,
+        "current_alcohol": 0,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            -5,
+            -4,
+            -3,
+            -2
+          ],
+          "required_alcohol": 0,
+          "skill_item_id": 61
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 3,
+        "this_present": true
+      },
+      "model": "get_effective_trick_rank",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 2,
+      "expected": 2,
+      "group": "effective_rank",
+      "id": "effective_rank.empty_array_s2_c0",
+      "input": {
+        "base": 0,
+        "current_alcohol": 0,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": 0,
+          "skill_item_id": 101
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 2,
+        "this_present": true
+      },
+      "model": "get_effective_trick_rank",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "effective_required_alcohol",
+      "id": "effective_required_alcohol.param_null",
+      "input": {
+        "base": 0,
+        "current_alcohol": 0,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": null,
+        "player_present": true,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 2,
+        "this_present": true
+      },
+      "model": "get_effective_trick_required_alcohol",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 1,
+      "expected": 1,
+      "group": "effective_required_alcohol",
+      "id": "effective_required_alcohol.this_null_fallback_rank0",
+      "input": {
+        "base": 0,
+        "current_alcohol": 0,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            1,
+            13,
+            25,
+            37
+          ],
+          "required_alcohol": 1,
+          "skill_item_id": 1
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 2,
+        "this_present": false
+      },
+      "model": "get_effective_trick_required_alcohol",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 1,
+      "expected": 1,
+      "group": "effective_required_alcohol",
+      "id": "effective_required_alcohol.owner_null_fallback_rank0",
+      "input": {
+        "base": 0,
+        "current_alcohol": 0,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": false,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            1,
+            13,
+            25,
+            37
+          ],
+          "required_alcohol": 1,
+          "skill_item_id": 1
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 2,
+        "this_present": true
+      },
+      "model": "get_effective_trick_required_alcohol",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 1,
+      "expected": 1,
+      "group": "effective_required_alcohol",
+      "id": "effective_required_alcohol.owner_no_228_soul_ignored",
+      "input": {
+        "base": 0,
+        "current_alcohol": 0,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": false,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            1,
+            13,
+            25,
+            37
+          ],
+          "required_alcohol": 1,
+          "skill_item_id": 1
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 4,
+        "soul_subsystem_present": true,
+        "status_present": true,
+        "stored_rank": 2,
+        "this_present": true
+      },
+      "model": "get_effective_trick_required_alcohol",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 25,
+      "expected": 25,
+      "group": "effective_required_alcohol",
+      "id": "effective_required_alcohol.main_missing_returns_stored_rank_then_thr2",
+      "input": {
+        "base": 0,
+        "current_alcohol": 0,
+        "is_fam_skill": false,
+        "main_present": false,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            1,
+            13,
+            25,
+            37
+          ],
+          "required_alcohol": 1,
+          "skill_item_id": 1
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 2,
+        "this_present": true
+      },
+      "model": "get_effective_trick_required_alcohol",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 25,
+      "expected": 25,
+      "group": "effective_required_alcohol",
+      "id": "effective_required_alcohol.main_missing_also_player_false",
+      "input": {
+        "base": 0,
+        "current_alcohol": 0,
+        "is_fam_skill": false,
+        "main_present": false,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            1,
+            13,
+            25,
+            37
+          ],
+          "required_alcohol": 1,
+          "skill_item_id": 1
+        },
+        "player_present": false,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": false,
+        "stored_rank": 2,
+        "this_present": true
+      },
+      "model": "get_effective_trick_required_alcohol",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 1,
+      "expected": 1,
+      "group": "effective_required_alcohol",
+      "id": "effective_required_alcohol.owner_null_main_flag_true_not_resolved",
+      "input": {
+        "base": 100,
+        "current_alcohol": 0,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": false,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            1,
+            13,
+            25,
+            37
+          ],
+          "required_alcohol": 1,
+          "skill_item_id": 1
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 0.5,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 2,
+        "this_present": true
+      },
+      "model": "get_effective_trick_required_alcohol",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 113,
+      "expected": 113,
+      "group": "effective_required_alcohol",
+      "id": "effective_required_alcohol.player_false_main_fallback_max0_uses_main_fields",
+      "input": {
+        "base": 100,
+        "current_alcohol": 0,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            1,
+            13,
+            25,
+            37
+          ],
+          "required_alcohol": 1,
+          "skill_item_id": 1
+        },
+        "player_present": false,
+        "progress_present": true,
+        "scale": 0.5,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": false,
+        "stored_rank": 2,
+        "this_present": true
+      },
+      "model": "get_effective_trick_required_alcohol",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 113,
+      "expected": 113,
+      "group": "effective_required_alcohol",
+      "id": "effective_required_alcohol.status_false_main_fallback_max0_uses_main_fields",
+      "input": {
+        "base": 100,
+        "current_alcohol": 0,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            1,
+            13,
+            25,
+            37
+          ],
+          "required_alcohol": 1,
+          "skill_item_id": 1
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 0.5,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": false,
+        "stored_rank": 2,
+        "this_present": true
+      },
+      "model": "get_effective_trick_required_alcohol",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 1,
+      "expected": 1,
+      "group": "effective_required_alcohol",
+      "id": "effective_required_alcohol.fixed1_s1_c1",
+      "input": {
+        "base": 0,
+        "current_alcohol": 1,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            1,
+            13,
+            25,
+            37
+          ],
+          "required_alcohol": 1,
+          "skill_item_id": 1
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 1,
+        "this_present": true
+      },
+      "model": "get_effective_trick_required_alcohol",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 13,
+      "expected": 13,
+      "group": "effective_required_alcohol",
+      "id": "effective_required_alcohol.fixed1_s2_c13",
+      "input": {
+        "base": 0,
+        "current_alcohol": 13,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            1,
+            13,
+            25,
+            37
+          ],
+          "required_alcohol": 1,
+          "skill_item_id": 1
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 2,
+        "this_present": true
+      },
+      "model": "get_effective_trick_required_alcohol",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 25,
+      "expected": 25,
+      "group": "effective_required_alcohol",
+      "id": "effective_required_alcohol.fixed1_s3_c25",
+      "input": {
+        "base": 0,
+        "current_alcohol": 25,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            1,
+            13,
+            25,
+            37
+          ],
+          "required_alcohol": 1,
+          "skill_item_id": 1
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 3,
+        "this_present": true
+      },
+      "model": "get_effective_trick_required_alcohol",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 37,
+      "expected": 37,
+      "group": "effective_required_alcohol",
+      "id": "effective_required_alcohol.fixed1_s5_c100",
+      "input": {
+        "base": 0,
+        "current_alcohol": 100,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            1,
+            13,
+            25,
+            37
+          ],
+          "required_alcohol": 1,
+          "skill_item_id": 1
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 5,
+        "this_present": true
+      },
+      "model": "get_effective_trick_required_alcohol",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 1,
+      "expected": 1,
+      "group": "effective_required_alcohol",
+      "id": "effective_required_alcohol.fixed1_s3_c0",
+      "input": {
+        "base": 0,
+        "current_alcohol": 0,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            1,
+            13,
+            25,
+            37
+          ],
+          "required_alcohol": 1,
+          "skill_item_id": 1
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 3,
+        "this_present": true
+      },
+      "model": "get_effective_trick_required_alcohol",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 12,
+      "expected": 12,
+      "group": "effective_required_alcohol",
+      "id": "effective_required_alcohol.offset9_s3_c11",
+      "input": {
+        "base": 0,
+        "current_alcohol": 11,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 1,
+          "rank_required_alcohol": [
+            -4,
+            -3,
+            -2,
+            -1
+          ],
+          "required_alcohol": 0,
+          "skill_item_id": 9
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 3,
+        "this_present": true
+      },
+      "model": "get_effective_trick_required_alcohol",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 12,
+      "expected": 12,
+      "group": "effective_required_alcohol",
+      "id": "effective_required_alcohol.offset9_s3_c12",
+      "input": {
+        "base": 0,
+        "current_alcohol": 12,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 1,
+          "rank_required_alcohol": [
+            -4,
+            -3,
+            -2,
+            -1
+          ],
+          "required_alcohol": 0,
+          "skill_item_id": 9
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 3,
+        "this_present": true
+      },
+      "model": "get_effective_trick_required_alcohol",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 15,
+      "expected": 15,
+      "group": "effective_required_alcohol",
+      "id": "effective_required_alcohol.offset9_s3_c15",
+      "input": {
+        "base": 0,
+        "current_alcohol": 15,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 1,
+          "rank_required_alcohol": [
+            -4,
+            -3,
+            -2,
+            -1
+          ],
+          "required_alcohol": 0,
+          "skill_item_id": 9
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 3,
+        "this_present": true
+      },
+      "model": "get_effective_trick_required_alcohol",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 12,
+      "expected": 12,
+      "group": "effective_required_alcohol",
+      "id": "effective_required_alcohol.offset9_s3_c0",
+      "input": {
+        "base": 0,
+        "current_alcohol": 0,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 1,
+          "rank_required_alcohol": [
+            -4,
+            -3,
+            -2,
+            -1
+          ],
+          "required_alcohol": 0,
+          "skill_item_id": 9
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 3,
+        "this_present": true
+      },
+      "model": "get_effective_trick_required_alcohol",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "effective_required_alcohol",
+      "id": "effective_required_alcohol.offset9_s3_max0_c0",
+      "input": {
+        "base": 0,
+        "current_alcohol": 0,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 0,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 1,
+          "rank_required_alcohol": [
+            -4,
+            -3,
+            -2,
+            -1
+          ],
+          "required_alcohol": 0,
+          "skill_item_id": 9
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 3,
+        "this_present": true
+      },
+      "model": "get_effective_trick_required_alcohol",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 1,
+      "expected": 1,
+      "group": "effective_required_alcohol",
+      "id": "effective_required_alcohol.pct2_s3_max16_c1",
+      "input": {
+        "base": 0,
+        "current_alcohol": 1,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": true,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": 2,
+          "skill_item_id": 51
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 3,
+        "this_present": true
+      },
+      "model": "get_effective_trick_required_alcohol",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 1,
+      "expected": 1,
+      "group": "effective_required_alcohol",
+      "id": "effective_required_alcohol.pct2_s3_max16_c0",
+      "input": {
+        "base": 0,
+        "current_alcohol": 0,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": true,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": 2,
+          "skill_item_id": 51
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 3,
+        "this_present": true
+      },
+      "model": "get_effective_trick_required_alcohol",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "effective_required_alcohol",
+      "id": "effective_required_alcohol.pct2_s3_max0_c0",
+      "input": {
+        "base": 0,
+        "current_alcohol": 0,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 0,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": true,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": 2,
+          "skill_item_id": 51
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 3,
+        "this_present": true
+      },
+      "model": "get_effective_trick_required_alcohol",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": -5,
+      "expected": -5,
+      "group": "effective_required_alcohol",
+      "id": "effective_required_alcohol.scalar_neg5_s2_c0",
+      "input": {
+        "base": 0,
+        "current_alcohol": 0,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": -5,
+          "skill_item_id": 52
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 2,
+        "this_present": true
+      },
+      "model": "get_effective_trick_required_alcohol",
+      "note": "adj==0 raw negative allowed",
+      "pass": true
+    },
+    {
+      "actual": -5,
+      "expected": -5,
+      "group": "effective_required_alcohol",
+      "id": "effective_required_alcohol.scalar_neg5_s0_c0",
+      "input": {
+        "base": 0,
+        "current_alcohol": 0,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": -5,
+          "skill_item_id": 52
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 0,
+        "this_present": true
+      },
+      "model": "get_effective_trick_required_alcohol",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": -5,
+      "expected": -5,
+      "group": "effective_required_alcohol",
+      "id": "effective_required_alcohol.scalar_neg5_s2_cm10",
+      "input": {
+        "base": 0,
+        "current_alcohol": -10,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": -5,
+          "skill_item_id": 52
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 2,
+        "this_present": true
+      },
+      "model": "get_effective_trick_required_alcohol",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 105,
+      "expected": 105,
+      "group": "effective_required_alcohol",
+      "id": "effective_required_alcohol.arr10_scale05_base100_s1_c105",
+      "input": {
+        "base": 100,
+        "current_alcohol": 105,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            10,
+            20,
+            30,
+            40
+          ],
+          "required_alcohol": 0,
+          "skill_item_id": 60
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 0.5,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 1,
+        "this_present": true
+      },
+      "model": "get_effective_trick_required_alcohol",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 120,
+      "expected": 120,
+      "group": "effective_required_alcohol",
+      "id": "effective_required_alcohol.arr10_scale05_base100_s3_c120",
+      "input": {
+        "base": 100,
+        "current_alcohol": 120,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            10,
+            20,
+            30,
+            40
+          ],
+          "required_alcohol": 0,
+          "skill_item_id": 60
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 0.5,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 3,
+        "this_present": true
+      },
+      "model": "get_effective_trick_required_alcohol",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 108,
+      "expected": 108,
+      "group": "effective_required_alcohol",
+      "id": "effective_required_alcohol.arr10_scale05_base100_adj3_s1_c108",
+      "input": {
+        "base": 100,
+        "current_alcohol": 108,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            10,
+            20,
+            30,
+            40
+          ],
+          "required_alcohol": 0,
+          "skill_item_id": 60
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 0.5,
+        "soul_field_2bc": 3,
+        "soul_subsystem_present": true,
+        "status_present": true,
+        "stored_rank": 1,
+        "this_present": true
+      },
+      "model": "get_effective_trick_required_alcohol",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 123,
+      "expected": 123,
+      "group": "effective_required_alcohol",
+      "id": "effective_required_alcohol.arr10_scale05_base100_adj3_s3_c123",
+      "input": {
+        "base": 100,
+        "current_alcohol": 123,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            10,
+            20,
+            30,
+            40
+          ],
+          "required_alcohol": 0,
+          "skill_item_id": 60
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 0.5,
+        "soul_field_2bc": 3,
+        "soul_subsystem_present": true,
+        "status_present": true,
+        "stored_rank": 3,
+        "this_present": true
+      },
+      "model": "get_effective_trick_required_alcohol",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "effective_required_alcohol",
+      "id": "effective_required_alcohol.arr10_scale05_base100_adjneg_s3_c0",
+      "input": {
+        "base": 100,
+        "current_alcohol": 0,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            10,
+            20,
+            30,
+            40
+          ],
+          "required_alcohol": 0,
+          "skill_item_id": 60
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 0.5,
+        "soul_field_2bc": -1000,
+        "soul_subsystem_present": true,
+        "status_present": true,
+        "stored_rank": 3,
+        "this_present": true
+      },
+      "model": "get_effective_trick_required_alcohol",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 25,
+      "expected": 25,
+      "group": "effective_required_alcohol",
+      "id": "effective_required_alcohol.fam_skill_fixed1_s2_c13",
+      "input": {
+        "base": 0,
+        "current_alcohol": 13,
+        "is_fam_skill": true,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            1,
+            13,
+            25,
+            37
+          ],
+          "required_alcohol": 1,
+          "skill_item_id": 1
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 2,
+        "this_present": true
+      },
+      "model": "get_effective_trick_required_alcohol",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 25,
+      "expected": 25,
+      "group": "effective_required_alcohol",
+      "id": "effective_required_alcohol.fam_skill_fixed1_s2_c1",
+      "input": {
+        "base": 0,
+        "current_alcohol": 1,
+        "is_fam_skill": true,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            1,
+            13,
+            25,
+            37
+          ],
+          "required_alcohol": 1,
+          "skill_item_id": 1
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 2,
+        "this_present": true
+      },
+      "model": "get_effective_trick_required_alcohol",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 7,
+      "expected": 7,
+      "group": "effective_required_alcohol",
+      "id": "effective_required_alcohol.scalar7_s3_c6",
+      "input": {
+        "base": 0,
+        "current_alcohol": 6,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": 7,
+          "skill_item_id": 50
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 3,
+        "this_present": true
+      },
+      "model": "get_effective_trick_required_alcohol",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 7,
+      "expected": 7,
+      "group": "effective_required_alcohol",
+      "id": "effective_required_alcohol.scalar7_s3_c7",
+      "input": {
+        "base": 0,
+        "current_alcohol": 7,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": 7,
+          "skill_item_id": 50
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 3,
+        "this_present": true
+      },
+      "model": "get_effective_trick_required_alcohol",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 7,
+      "expected": 7,
+      "group": "effective_required_alcohol",
+      "id": "effective_required_alcohol.scalar7_s2_c7",
+      "input": {
+        "base": 0,
+        "current_alcohol": 7,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": 7,
+          "skill_item_id": 50
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 2,
+        "this_present": true
+      },
+      "model": "get_effective_trick_required_alcohol",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "effective_required_alcohol",
+      "id": "effective_required_alcohol.fixedneg_s3_c0",
+      "input": {
+        "base": 0,
+        "current_alcohol": 0,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            -5,
+            -4,
+            -3,
+            -2
+          ],
+          "required_alcohol": 0,
+          "skill_item_id": 61
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 3,
+        "this_present": true
+      },
+      "model": "get_effective_trick_required_alcohol",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "effective_required_alcohol",
+      "id": "effective_required_alcohol.empty_array_s2_c0",
+      "input": {
+        "base": 0,
+        "current_alcohol": 0,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [],
+          "required_alcohol": 0,
+          "skill_item_id": 101
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 1.0,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 2,
+        "this_present": true
+      },
+      "model": "get_effective_trick_required_alcohol",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 13,
+      "expected": 13,
+      "group": "effective_required_alcohol",
+      "id": "effective_required_alcohol.arr10_scale025_base10_s3_c11",
+      "input": {
+        "base": 10,
+        "current_alcohol": 11,
+        "is_fam_skill": false,
+        "main_present": true,
+        "max_alcohol": 16,
+        "owner_228_present": true,
+        "owner_present": true,
+        "param": {
+          "is_percentage": false,
+          "mode": 0,
+          "rank_required_alcohol": [
+            10,
+            20,
+            30,
+            40
+          ],
+          "required_alcohol": 0,
+          "skill_item_id": 60
+        },
+        "player_present": true,
+        "progress_present": true,
+        "scale": 0.25,
+        "soul_field_2bc": 0,
+        "soul_subsystem_present": false,
+        "status_present": true,
+        "stored_rank": 3,
+        "this_present": true
+      },
+      "model": "get_effective_trick_required_alcohol",
+      "note": "",
+      "pass": true
+    }
+  ]
+}
