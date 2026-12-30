@@ -1,0 +1,389 @@
+{
+  "schema": "dgps4.p36.p82_overlay_agent5.v1",
+  "verifier_version": "1.0",
+  "label": "p36_agent5_overlay",
+  "generated_at": "2026-12-30T14:48:40Z",
+  "repo": "C:\\dgps4-a5\\repo",
+  "refs": {
+    "main": "b4cdd43c996259a14821763893b747446bc8d85f",
+    "p36": "3a01b23e63414e4b3dbb3812c631b395b60b9647",
+    "p82": "26ee996267f1d6571ad7a3ce171b3bd4a851409f"
+  },
+  "patches": {
+    "p36": {
+      "path": "C:\\dgps4-a5\\repo\\tools\\ps4\\release_gate\\patches\\p36_agent5_media_hardening.patch",
+      "sha256": "770b721bff8aa00b7da11fad1c8206239fdd6daa6870d35d2f5a1c98e11a0236"
+    },
+    "p82": {
+      "path": "C:\\dgps4-a5\\repo\\tools\\ps4\\release_gate\\patches\\p82_agent5_fixture_compat.patch",
+      "sha256": "83e21e2180faeafab0228552a039740734de610508daf756ac63ca9d561172bb"
+    }
+  },
+  "checks": {
+    "p82_alone_green": true,
+    "p36_alone_green": true,
+    "p36_p82_with_p82_patch_green": true,
+    "p36_p82_both_patches_only_stale_anchor": true
+  },
+  "verdict": "GREEN",
+  "exit_code": 0,
+  "scenarios": {
+    "p82_alone": {
+      "name": "p82_alone",
+      "patch_results": [],
+      "errors": [],
+      "base_commit": "b4cdd43c996259a14821763893b747446bc8d85f",
+      "overlaid": {
+        "origin/agent-32/p82": [
+          "A:analysis/ps4/device_markers.json",
+          "A:docs/ps4/device_markers_wave5.md",
+          "A:reports/tasks/p82.md",
+          "A:scripts/ps4/device/device_markers.py",
+          "A:scripts/ps4/device/marker_selftest.py"
+        ]
+      },
+      "marker_selftest": {
+        "rc": 0,
+        "passed": 118,
+        "total": 118,
+        "ok": true,
+        "failed": [],
+        "failed_details": [],
+        "stderr": ""
+      },
+      "validate_spec": {
+        "rc": 0,
+        "ok": true,
+        "passed": 16,
+        "failed": 0,
+        "failed_checks": [],
+        "stderr": ""
+      }
+    },
+    "p36_alone": {
+      "name": "p36_alone",
+      "patch_results": [],
+      "errors": [],
+      "base_commit": "b4cdd43c996259a14821763893b747446bc8d85f",
+      "overlaid": {
+        "origin/agent-54/p36": [
+          "A:analysis/ps4/p36/console_reachability_recheck.json",
+          "A:analysis/ps4/p36/hardening_evidence.json",
+          "A:reports/tasks/p36.md",
+          "M:scripts/ps4/device/device_run.py",
+          "M:scripts/ps4/device/evidence_manifest.py",
+          "M:scripts/ps4/device/selftest.py"
+        ]
+      },
+      "device_selftest": {
+        "rc": 0,
+        "passed": 116,
+        "total": 116,
+        "ok": true,
+        "failed_checks": [],
+        "stderr": ""
+      },
+      "probe_run_selftest": {
+        "rc": 0,
+        "ok": true,
+        "summary": {
+          "checks": 18,
+          "passed": 18,
+          "failed": 0
+        },
+        "stderr": ""
+      }
+    },
+    "p36_p82_unpatched": {
+      "name": "p36_p82_unpatched",
+      "patch_results": [],
+      "errors": [],
+      "base_commit": "b4cdd43c996259a14821763893b747446bc8d85f",
+      "overlaid": {
+        "origin/agent-54/p36": [
+          "A:analysis/ps4/p36/console_reachability_recheck.json",
+          "A:analysis/ps4/p36/hardening_evidence.json",
+          "A:reports/tasks/p36.md",
+          "M:scripts/ps4/device/device_run.py",
+          "M:scripts/ps4/device/evidence_manifest.py",
+          "M:scripts/ps4/device/selftest.py"
+        ],
+        "origin/agent-32/p82": [
+          "A:analysis/ps4/device_markers.json",
+          "A:docs/ps4/device_markers_wave5.md",
+          "A:reports/tasks/p82.md",
+          "A:scripts/ps4/device/device_markers.py",
+          "A:scripts/ps4/device/marker_selftest.py"
+        ]
+      },
+      "device_selftest": {
+        "rc": 0,
+        "passed": 116,
+        "total": 116,
+        "ok": true,
+        "failed_checks": [],
+        "stderr": ""
+      },
+      "probe_run_selftest": {
+        "rc": 0,
+        "ok": true,
+        "summary": {
+          "checks": 18,
+          "passed": 18,
+          "failed": 0
+        },
+        "stderr": ""
+      },
+      "marker_selftest": {
+        "rc": 1,
+        "passed": 105,
+        "total": 118,
+        "ok": false,
+        "failed": [
+          "spec.validate_live_ok",
+          "cli.validate_spec",
+          "emit.full_strict_require_manifest_pass",
+          "emit.skeleton_pass",
+          "cli.check_run_pass_exit0",
+          "cli.evaluate_pass_exit0",
+          "cli.signoff_strict_pass_exit0",
+          "gnm.jpeg_capture_accepted",
+          "gnm.capture_matched_by_basename_in_subdir",
+          "video.mp4_capture_accepted",
+          "manifest.missing_without_require_is_pending",
+          "manifest.missing_with_require_is_fail",
+          "manifest.rebuild_after_edit_ok"
+        ],
+        "failed_details": [
+          {
+            "name": "spec.validate_live_ok",
+            "detail": "passed=14 failed=2"
+          },
+          {
+            "name": "cli.validate_spec",
+            "detail": "rc=2 out=VALIDATE-SPEC FAIL passed=14 failed=2"
+          },
+          {
+            "name": "emit.full_strict_require_manifest_pass",
+            "detail": "overall=fail summary={'pass': 7, 'fail': 3, 'pending': 0, 'total': 10} manifest=ok"
+          },
+          {
+            "name": "emit.skeleton_pass",
+            "detail": "overall=fail summary={'pass': 7, 'fail': 3, 'pending': 0, 'total': 10}"
+          },
+          {
+            "name": "cli.check_run_pass_exit0",
+            "detail": "rc=2 overall=fail"
+          },
+          {
+            "name": "cli.evaluate_pass_exit0",
+            "detail": "rc=2 stderr="
+          },
+          {
+            "name": "cli.signoff_strict_pass_exit0",
+            "detail": "rc=2 overall_pass=False"
+          },
+          {
+            "name": "gnm.jpeg_capture_accepted",
+            "detail": "invalid capture: captures/gnm_firstlight.jpg: jpeg invalid segment length"
+          },
+          {
+            "name": "gnm.capture_matched_by_basename_in_subdir",
+            "detail": "invalid capture: captures/screens/gnm_firstlight.png: png chunk \u0000\u0000\u0000\u0000 CRC mismatch"
+          },
+          {
+            "name": "video.mp4_capture_accepted",
+            "detail": "invalid capture: captures/video_clip.mp4: iso-bmff truncated box header"
+          },
+          {
+            "name": "manifest.missing_without_require_is_pending",
+            "detail": "overall=fail summary={'pass': 7, 'fail': 3, 'pending': 0, 'total': 10}"
+          },
+          {
+            "name": "manifest.missing_with_require_is_fail",
+            "detail": "overall=fail summary={'pass': 7, 'fail': 3, 'pending': 0, 'total': 10}"
+          },
+          {
+            "name": "manifest.rebuild_after_edit_ok",
+            "detail": "overall=fail manifest=ok"
+          }
+        ],
+        "stderr": ""
+      },
+      "validate_spec": {
+        "rc": 2,
+        "ok": false,
+        "passed": 14,
+        "failed": 2,
+        "failed_checks": [
+          {
+            "name": "stale.entries_anchor_in_files",
+            "detail": "STALE-15: quote segment not found near line 588: 'UI 2D, audio, video, pad, saves markers recorded (pending harness wiring).'"
+          },
+          {
+            "name": "evaluator.synthetic_emit_roundtrip",
+            "detail": "overall=fail summary={'pass': 7, 'fail': 3, 'pending': 0, 'total': 10} subsystems={'boot': 'pass', 'telemetry_fatal': 'pass', 'gnm_firstlight': 'fail', 'ui_2d': 'fail', 'audio': 'pass', 'video': 'fail', 'pad': 'pass', 'saves': 'pass', 'console_commands': 'pass', 'cleanup': 'pass'}"
+          }
+        ],
+        "stderr": ""
+      }
+    },
+    "p36_p82_with_p82_patch": {
+      "name": "p36_p82_with_p82_patch",
+      "patch_results": [
+        {
+          "path": "C:\\dgps4-a5\\repo\\tools\\ps4\\release_gate\\patches\\p82_agent5_fixture_compat.patch",
+          "sha256": "83e21e2180faeafab0228552a039740734de610508daf756ac63ca9d561172bb",
+          "rc": 0,
+          "stderr": ""
+        }
+      ],
+      "errors": [],
+      "base_commit": "b4cdd43c996259a14821763893b747446bc8d85f",
+      "overlaid": {
+        "origin/agent-54/p36": [
+          "A:analysis/ps4/p36/console_reachability_recheck.json",
+          "A:analysis/ps4/p36/hardening_evidence.json",
+          "A:reports/tasks/p36.md",
+          "M:scripts/ps4/device/device_run.py",
+          "M:scripts/ps4/device/evidence_manifest.py",
+          "M:scripts/ps4/device/selftest.py"
+        ],
+        "origin/agent-32/p82": [
+          "A:analysis/ps4/device_markers.json",
+          "A:docs/ps4/device_markers_wave5.md",
+          "A:reports/tasks/p82.md",
+          "A:scripts/ps4/device/device_markers.py",
+          "A:scripts/ps4/device/marker_selftest.py"
+        ]
+      },
+      "device_selftest": {
+        "rc": 0,
+        "passed": 116,
+        "total": 116,
+        "ok": true,
+        "failed_checks": [],
+        "stderr": ""
+      },
+      "probe_run_selftest": {
+        "rc": 0,
+        "ok": true,
+        "summary": {
+          "checks": 18,
+          "passed": 18,
+          "failed": 0
+        },
+        "stderr": ""
+      },
+      "marker_selftest": {
+        "rc": 0,
+        "passed": 118,
+        "total": 118,
+        "ok": true,
+        "failed": [],
+        "failed_details": [],
+        "stderr": ""
+      },
+      "validate_spec": {
+        "rc": 0,
+        "ok": true,
+        "passed": 16,
+        "failed": 0,
+        "failed_checks": [],
+        "stderr": ""
+      }
+    },
+    "p36_p82_with_both_patches": {
+      "name": "p36_p82_with_both_patches",
+      "patch_results": [
+        {
+          "path": "C:\\dgps4-a5\\repo\\tools\\ps4\\release_gate\\patches\\p36_agent5_media_hardening.patch",
+          "sha256": "770b721bff8aa00b7da11fad1c8206239fdd6daa6870d35d2f5a1c98e11a0236",
+          "rc": 0,
+          "stderr": ""
+        },
+        {
+          "path": "C:\\dgps4-a5\\repo\\tools\\ps4\\release_gate\\patches\\p82_agent5_fixture_compat.patch",
+          "sha256": "83e21e2180faeafab0228552a039740734de610508daf756ac63ca9d561172bb",
+          "rc": 0,
+          "stderr": ""
+        }
+      ],
+      "errors": [],
+      "base_commit": "b4cdd43c996259a14821763893b747446bc8d85f",
+      "overlaid": {
+        "origin/agent-54/p36": [
+          "A:analysis/ps4/p36/console_reachability_recheck.json",
+          "A:analysis/ps4/p36/hardening_evidence.json",
+          "A:reports/tasks/p36.md",
+          "M:scripts/ps4/device/device_run.py",
+          "M:scripts/ps4/device/evidence_manifest.py",
+          "M:scripts/ps4/device/selftest.py"
+        ],
+        "origin/agent-32/p82": [
+          "A:analysis/ps4/device_markers.json",
+          "A:docs/ps4/device_markers_wave5.md",
+          "A:reports/tasks/p82.md",
+          "A:scripts/ps4/device/device_markers.py",
+          "A:scripts/ps4/device/marker_selftest.py"
+        ]
+      },
+      "device_selftest": {
+        "rc": 0,
+        "passed": 116,
+        "total": 116,
+        "ok": true,
+        "failed_checks": [],
+        "stderr": ""
+      },
+      "probe_run_selftest": {
+        "rc": 0,
+        "ok": true,
+        "summary": {
+          "checks": 18,
+          "passed": 18,
+          "failed": 0
+        },
+        "stderr": ""
+      },
+      "marker_selftest": {
+        "rc": 1,
+        "passed": 116,
+        "total": 118,
+        "ok": false,
+        "failed": [
+          "spec.validate_live_ok",
+          "cli.validate_spec"
+        ],
+        "failed_details": [
+          {
+            "name": "spec.validate_live_ok",
+            "detail": "passed=15 failed=1"
+          },
+          {
+            "name": "cli.validate_spec",
+            "detail": "rc=2 out=VALIDATE-SPEC FAIL passed=15 failed=1"
+          }
+        ],
+        "stderr": ""
+      },
+      "validate_spec": {
+        "rc": 2,
+        "ok": false,
+        "passed": 15,
+        "failed": 1,
+        "failed_checks": [
+          {
+            "name": "stale.entries_anchor_in_files",
+            "detail": "STALE-15: quote segment not found near line 962: 'UI 2D, audio, video, pad, saves markers recorded (pending harness wiring).'"
+          }
+        ],
+        "stderr": ""
+      }
+    }
+  },
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-2022Server-10.0.20348-SP0"
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "schema": "dgps4.p36.media_robustness_agent5.v1",
+  "verifier_version": "1.0",
+  "label": "p36_agent54_3a01b23_unpatched",
+  "generated_at": "2026-12-30T14:47:30Z",
+  "repo_root": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\p36_agent5",
+  "device_run_sha256": "35c783eadc98ea5e2770d2a72774a9aa06e3d899c0d23a1189dfc103eed8904f",
+  "selftest_sha256": "a873cde640341eb6ae79afe217548cdcb863edb2a06e740ee15f5ff3bafaa822",
+  "fixture_bundle_sha256": "63e3de6be6c720246a62f1f77182d73620c3275d6c8c1629bddaea8b44dbbec6",
+  "fixture_count": 21,
+  "verdict": "EXTENSIONS_OPEN",
+  "exit_code": 2,
+  "summary": {
+    "controls_total": 5,
+    "controls_passed": 5,
+    "probes_total": 17,
+    "probes_rejected": 6,
+    "probes_open": [
+      "ext_webm_live_truncated_500",
+      "ext_webm_live_truncated_last_byte",
+      "ext_webm_live_cluster_id_only",
+      "ext_webm_live_cluster_size_overflow",
+      "ext_webm_unknown_size_cluster",
+      "ext_mp4_moov_1byte_payload",
+      "ext_mp4_ftyp_empty_payload",
+      "ext_png_invalid_filter_byte",
+      "ext_png_palette_missing_plte",
+      "ext_jpeg_empty_entropy_scan",
+      "ext_e2e_webm_truncated_video_gate"
+    ],
+    "controls_failed": []
+  },
+  "controls": [
+    {
+      "name": "selftest_py",
+      "ok": true,
+      "detail": "rc=0 passed=116 total=116 stderr=''"
+    },
+    {
+      "name": "probe_run_selftest",
+      "ok": true,
+      "detail": "rc=0 summary={'checks': 18, 'passed': 18, 'failed': 0}"
+    },
+    {
+      "name": "real_media_positives_accepted",
+      "ok": true,
+      "detail": "21/21 accepted"
+    },
+    {
+      "name": "synthetic_fixture_builders_accepted",
+      "ok": true,
+      "detail": "7/7 accepted"
+    },
+    {
+      "name": "e2e_valid_run_evaluate_pass",
+      "ok": true,
+      "detail": "manifest_rc=0 evaluate_rc=0 overall=pass summary={'pass': 10, 'fail': 0, 'pending': 0, 'total': 10} err=''"
+    }
+  ],
+  "probes": [
+    {
+      "name": "ext_webm_live_truncated_500",
+      "rejected": false,
+      "detail": "valid ebml webm/mkv",
+      "description": "ffmpeg -live WebM (unknown-size Segment) truncated to 500 bytes must be rejected"
+    },
+    {
+      "name": "ext_webm_live_truncated_last_byte",
+      "rejected": false,
+      "detail": "valid ebml webm/mkv",
+      "description": "live WebM truncated by one trailing byte must be rejected"
+    },
+    {
+      "name": "ext_webm_live_cluster_id_only",
+      "rejected": false,
+      "detail": "valid ebml webm/mkv",
+      "description": "EBML header + unknown-size Segment + 4-byte Cluster id (52B) must be rejected"
+    },
+    {
+      "name": "ext_webm_live_cluster_size_overflow",
+      "rejected": false,
+      "detail": "valid ebml webm/mkv",
+      "description": "Cluster declares 256-byte payload with only 5 bytes present must be rejected"
+    },
+    {
+      "name": "ext_webm_unknown_size_cluster",
+      "rejected": false,
+      "detail": "valid ebml webm/mkv",
+      "description": "unknown-size Cluster cannot be proven complete in a capture file (fail closed)"
+    },
+    {
+      "name": "guard_webm_unknown_segment_no_cluster",
+      "rejected": true,
+      "detail": "ebml missing Cluster element",
+      "description": "unknown-size Segment with only an empty Void and no Cluster must be rejected"
+    },
+    {
+      "name": "guard_webm_magic_only",
+      "rejected": true,
+      "detail": "ebml invalid header size",
+      "description": "EBML magic + zeros must be rejected"
+    },
+    {
+      "name": "ext_mp4_moov_1byte_payload",
+      "rejected": false,
+      "detail": "valid mp4 (3 boxes)",
+      "description": "ftyp + 1-byte garbage moov + mdat must be rejected (moov child/mvhd check)"
+    },
+    {
+      "name": "ext_mp4_ftyp_empty_payload",
+      "rejected": false,
+      "detail": "valid mp4 (3 boxes)",
+      "description": "ftyp with zero-length payload must be rejected"
+    },
+    {
+      "name": "ext_png_invalid_filter_byte",
+      "rejected": false,
+      "detail": "valid png 2x2",
+      "description": "PNG row filter byte 0xFF must be rejected"
+    },
+    {
+      "name": "ext_png_palette_missing_plte",
+      "rejected": false,
+      "detail": "valid png 2x2",
+      "description": "palette color type 3 without PLTE before IDAT must be rejected"
+    },
+    {
+      "name": "ext_jpeg_empty_entropy_scan",
+      "rejected": false,
+      "detail": "valid jpeg 2x2",
+      "description": "JPEG SOI+DQT+SOF+SOS+EOI with zero entropy bytes must be rejected"
+    },
+    {
+      "name": "guard_png_9byte",
+      "rejected": true,
+      "detail": "png truncated chunk header",
+      "description": "9-byte truncated PNG must stay rejected (HARDEN-3 core)"
+    },
+    {
+      "name": "guard_mp4_ftyp_only",
+      "rejected": true,
+      "detail": "iso-bmff missing moov box",
+      "description": "24-byte ftyp-only MP4 must stay rejected (HARDEN-3 core)"
+    },
+    {
+      "name": "guard_jpeg_soi_eoi_only",
+      "rejected": true,
+      "detail": "jpeg missing SOF",
+      "description": "4-byte SOI+EOI JPEG must stay rejected (HARDEN-3 extended)"
+    },
+    {
+      "name": "guard_png_no_idat",
+      "rejected": true,
+      "detail": "png missing IDAT chunk",
+      "description": "PNG without IDAT must stay rejected"
+    },
+    {
+      "name": "ext_e2e_webm_truncated_video_gate",
+      "rejected": false,
+      "detail": "manifest_rc=0 evaluate_rc=0 overall=pass video=pass reasons=[]",
+      "description": "passing run with captures/video.webm replaced by 500B truncated live WebM must fail video gate (exit 2)"
+    }
+  ],
+  "observations": [
+    {
+      "name": "obs_h3k_invalid_mp4_next_to_valid_png",
+      "detail": "evaluate_rc=0 overall=pass video=pass evidence=['captures/video.png'] (any-valid-capture policy; non-gating)"
+    }
+  ],
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-2022Server-10.0.20348-SP0"
+  }
+}

@@ -1,0 +1,199 @@
+diff --git a/scripts/ps4/device/device_run.py b/scripts/ps4/device/device_run.py
+index 3c67e83..95b8969 100644
+--- a/scripts/ps4/device/device_run.py
++++ b/scripts/ps4/device/device_run.py
+@@ -216,6 +216,7 @@ def _png_status(data: bytes) -> tuple[bool, str]:
+     bit_depth = 0
+     interlace = 0
+     seen_ihdr = seen_idat = seen_iend = False
++    plte_seen = False
+     idat_parts: list[bytes] = []
+     total = len(data)
+     while pos < total:
+@@ -249,7 +250,13 @@ def _png_status(data: bytes) -> tuple[bool, str]:
+             seen_ihdr = True
+         elif ctype == b"IHDR":
+             return False, "png duplicate IHDR chunk"
++        elif ctype == b"PLTE":
++            if seen_idat or length == 0 or length % 3 != 0 or length > 768:
++                return False, "png invalid PLTE chunk"
++            plte_seen = True
+         elif ctype == b"IDAT":
++            if color_type == 3 and not plte_seen:
++                return False, "png palette image missing PLTE before IDAT"
+             seen_idat = True
+             idat_parts.append(payload)
+         elif ctype == b"IEND":
+@@ -289,6 +296,10 @@ def _png_status(data: bytes) -> tuple[bool, str]:
+         expected_raw = height * (1 + row_bytes)
+         if len(raw) != expected_raw:
+             return False, f"png decoded size {len(raw)} != expected {expected_raw}"
++        stride = 1 + row_bytes
++        for row in range(height):
++            if raw[row * stride] > 4:
++                return False, f"png invalid row filter byte {raw[row * stride]} at row {row}"
+     return True, f"valid png {width}x{height}"
+ 
+ 
+@@ -300,6 +311,7 @@ def _jpeg_status(data: bytes) -> tuple[bool, str]:
+     dims: tuple[int, int] | None = None
+     seen_sos = False
+     seen_eoi = False
++    entropy_seen = False
+     while pos < total:
+         if data[pos] != 0xFF:
+             return False, f"jpeg expected marker at offset {pos}"
+@@ -347,8 +359,12 @@ def _jpeg_status(data: bytes) -> tuple[bool, str]:
+                 idx = data.find(b"\xff", pos)
+                 if idx < 0 or idx + 1 >= total:
+                     return False, "jpeg missing EOI"
++                if idx > pos:
++                    entropy_seen = True
+                 nxt = data[idx + 1]
+                 if nxt == 0x00 or 0xD0 <= nxt <= 0xD7:
++                    if nxt == 0x00:
++                        entropy_seen = True
+                     pos = idx + 2
+                     continue
+                 if nxt == 0xFF:
+@@ -370,11 +386,13 @@ def _jpeg_status(data: bytes) -> tuple[bool, str]:
+         return False, "jpeg missing SOS"
+     if not seen_eoi:
+         return False, "jpeg missing EOI"
++    if not entropy_seen:
++        return False, "jpeg empty entropy-coded scan"
+     return True, f"valid jpeg {dims[0]}x{dims[1]}"
+ 
+ 
+ def _iso_bmff_status(path: Path, size: int, *, require_ftyp_first: bool) -> tuple[bool, str]:
+-    boxes: list[tuple[bytes, int]] = []
++    boxes: list[tuple[bytes, int, int, int]] = []
+     pos = 0
+     with path.open("rb") as handle:
+         while pos < size:
+@@ -399,27 +417,68 @@ def _iso_bmff_status(path: Path, size: int, *, require_ftyp_first: bool) -> tupl
+                 return False, f"iso-bmff invalid box size at offset {pos}"
+             if not all(0x20 <= b <= 0x7E for b in box_type):
+                 return False, f"iso-bmff invalid box type at offset {pos}"
+-            boxes.append((box_type, box_size))
++            boxes.append((box_type, box_size, pos, header_len))
+             pos += box_size
+     if not boxes:
+         return False, "iso-bmff no boxes"
+-    first_type = boxes[0][0]
++    first_type, first_size, _, _ = boxes[0]
+     if require_ftyp_first:
+         if first_type != b"ftyp":
+             return False, "iso-bmff missing leading ftyp box"
++        if first_size < 16:
++            return False, "iso-bmff ftyp payload too short"
+     elif first_type not in (b"ftyp", b"moov", b"mdat", b"wide"):
+         return False, "quicktime missing leading ftyp/moov/mdat/wide box"
+-    types = {box_type for box_type, _ in boxes}
++    types = {box_type for box_type, _, _, _ in boxes}
+     if b"moov" not in types:
+         return False, "iso-bmff missing moov box"
+     if b"mdat" not in types:
+         return False, "iso-bmff missing mdat box"
+-    moov_size = next(box_size for box_type, box_size in boxes if box_type == b"moov")
+-    mdat_sizes = [box_size for box_type, box_size in boxes if box_type == b"mdat"]
+-    if moov_size <= 8:
+-        return False, "iso-bmff moov box has no payload"
+-    if all(box_size <= 8 for box_size in mdat_sizes):
++    moov_box = next(box for box in boxes if box[0] == b"moov")
++    mdat_payloads = [
++        box_size > header_len
++        for box_type, box_size, _, header_len in boxes
++        if box_type == b"mdat"
++    ]
++    if not any(mdat_payloads):
+         return False, "iso-bmff mdat box has no media payload"
++    moov_offset = moov_box[2]
++    moov_hdr = moov_box[3]
++    moov_end = moov_offset + moov_box[1]
++    child_pos = moov_offset + moov_hdr
++    child_count = 0
++    mvhd_seen = False
++    with path.open("rb") as handle:
++        while child_pos < moov_end:
++            remaining = moov_end - child_pos
++            if remaining < 8:
++                return False, "iso-bmff truncated moov child header"
++            handle.seek(child_pos)
++            head = handle.read(16)
++            if len(head) < 8:
++                return False, "iso-bmff truncated moov child header"
++            child_size = int.from_bytes(head[0:4], "big")
++            child_type = head[4:8]
++            child_hdr = 8
++            if child_size == 1:
++                if len(head) < 16:
++                    return False, "iso-bmff truncated largesize moov child"
++                child_size = int.from_bytes(head[8:16], "big")
++                child_hdr = 16
++            elif child_size == 0:
++                child_size = remaining
++            if child_size < child_hdr or child_size > remaining:
++                return False, f"iso-bmff invalid moov child size at offset {child_pos}"
++            if not all(0x20 <= b <= 0x7E for b in child_type):
++                return False, f"iso-bmff invalid moov child type at offset {child_pos}"
++            child_count += 1
++            if child_type == b"mvhd":
++                if child_size <= child_hdr:
++                    return False, "iso-bmff mvhd box has no payload"
++                mvhd_seen = True
++            child_pos += child_size
++    if child_count == 0 or not mvhd_seen:
++        return False, "iso-bmff moov missing mvhd box"
+     kind = "mp4" if require_ftyp_first else "mov"
+     return True, f"valid {kind} ({len(boxes)} boxes)"
+ 
+@@ -530,6 +589,7 @@ def _ebml_status(path: Path, size: int) -> tuple[bool, str]:
+             return False, "ebml missing Segment element"
+         scan_end = size if segment_unknown else segment_data_start + segment_size
+         pos = segment_data_start
++        saw_cluster = False
+         while pos < scan_end:
+             handle.seek(pos)
+             elem_head = handle.read(12)
+@@ -539,18 +599,21 @@ def _ebml_status(path: Path, size: int) -> tuple[bool, str]:
+             if id_parsed is None:
+                 return False, "ebml invalid Segment child id"
+             elem_id, id_len = id_parsed
+-            if elem_id == 0x1F43B675:
+-                return True, "valid ebml webm/mkv"
+             size_parsed = _ebml_read_size(elem_head, id_len)
+             if size_parsed is None:
+                 return False, "ebml invalid Segment child size"
+             elem_size, sz_len, elem_unknown = size_parsed
++            data_start = pos + id_len + sz_len
+             if elem_unknown:
+-                return False, "ebml unknown-size Segment child before Cluster"
+-            pos += id_len + sz_len + elem_size
+-            if pos > scan_end:
++                return False, "ebml unknown-size Segment child cannot be verified"
++            if data_start + elem_size > scan_end:
+                 return False, "ebml Segment child exceeds Segment bounds"
+-        return False, "ebml missing Cluster element"
++            if elem_id == 0x1F43B675:
++                saw_cluster = True
++            pos = data_start + elem_size
++        if not saw_cluster:
++            return False, "ebml missing Cluster element"
++        return True, "valid ebml webm/mkv"
+ 
+ 
+ def capture_magic_status(path: Path) -> tuple[bool, str]:
+diff --git a/scripts/ps4/device/selftest.py b/scripts/ps4/device/selftest.py
+index a06983b..2f947e7 100644
+--- a/scripts/ps4/device/selftest.py
++++ b/scripts/ps4/device/selftest.py
+@@ -106,7 +106,7 @@ def make_mp4() -> bytes:
+         return struct.pack(">I", len(payload) + 8) + tag + payload
+ 
+     ftyp = box(b"ftyp", b"isom" + struct.pack(">I", 0x200) + b"isomiso2")
+-    moov = box(b"moov", box(b"free", b""))
++    moov = box(b"moov", box(b"mvhd", b"\x00" * 100))
+     mdat = box(b"mdat", b"\x00" * 16)
+     return ftyp + moov + mdat
+ 
