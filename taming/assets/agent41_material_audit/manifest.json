@@ -1,0 +1,114 @@
+{
+  "schema": "agent41-tam05-material-audit-manifest/1",
+  "task": "tam05",
+  "helper": "agent-41",
+  "subtask": "C",
+  "branch": "agent-41/help-tam05",
+  "baseline_project": "Prepared UnityProject from taming-unity-export.zip via scripts/taming/prepare_project.py (331 scripts, 24 plugin DLLs, 9 scenes)",
+  "contract": {
+    "schema": "agent41-tam05-shader-contract/1",
+    "shader_count": 59,
+    "categories": {
+      "unity_urp": 40,
+      "spine": 6,
+      "tmp": 8,
+      "tmp_srp": 3,
+      "custom": 2
+    },
+    "upstream": {
+      "unity": "6000.0.85f1 (URP/Core/ShaderGraph 17.0.4)",
+      "spine": "EsotericSoftware/spine-runtimes 4.2 commit 0cc0803ea7003a51a1939b87262c8bedb4986494",
+      "textmeshpro": "3.2.0-pre.15 tgz sha256 31e8f4294c04c8d3e51f187afb310f7392e9d6c872f98aac2ab405795930c940"
+    }
+  },
+  "baseline_summary": {
+    "shader_stubs": 59,
+    "shader_stubs_with_dummy_marker": 59,
+    "contract_shaders": 59,
+    "materials": 54,
+    "materials_with_resolved_shader": 54,
+    "materials_with_unresolved_shader": 0,
+    "unique_shaders_referenced_by_materials": 20,
+    "materials_with_keyword_changes": 1,
+    "materials_with_stale_properties": 29,
+    "materials_with_absent_declared_properties": 6,
+    "materials_with_property_category_mismatches": 0,
+    "total_stale_properties": 916,
+    "total_absent_declared_properties": 10,
+    "total_property_category_mismatches": 0,
+    "material_texture_refs_nonnull": 58,
+    "material_texture_refs_resolved": 58,
+    "unresolved_texture_guids": 0,
+    "missing_texture_files": 0,
+    "keyword_moves_valid_to_invalid": 1,
+    "keyword_moves_invalid_to_valid": 0,
+    "duplicate_guid_meta_entries": 0,
+    "error_issues": 0,
+    "warning_issues": 1
+  },
+  "patch_targets": [
+    {
+      "path": "Assets/Resources/fonts & materials/LiberationSans SDF - Metalic Green.mat",
+      "sha256_before": "ffbf348e90745bf33cbbb2c892de219015cf4930a6b01956a8cf66a23660e91a",
+      "sha256_after": "37b70fce02c8f3f27ff05b5426ef0a20a74ba6ee7731aea75743462ba36e7e55",
+      "bytes_before": 3264,
+      "bytes_after": 3261,
+      "moved_to_invalid": [
+        "OUTLINE_ON"
+      ],
+      "moved_to_valid": []
+    }
+  ],
+  "post_patch_summary": {
+    "materials_with_keyword_changes": 0,
+    "keyword_moves_valid_to_invalid": 0,
+    "keyword_moves_invalid_to_valid": 0,
+    "error_issues": 0,
+    "warning_issues": 0
+  },
+  "applied_on_test_copy": [
+    "Assets/Resources/fonts & materials/LiberationSans SDF - Metalic Green.mat"
+  ],
+  "verification": {
+    "unit_tests": "python -m unittest discover -s taming/assets/agent41_material_audit -p \"test_*.py\" -v -> 5 tests OK",
+    "check_exit_before_patch": 1,
+    "apply_exit": 0,
+    "check_exit_after_patch": 0,
+    "tree_diff_changed_files": 1,
+    "idempotent_second_apply_files": 0
+  },
+  "files": {
+    "README.md": {
+      "bytes": 10892,
+      "sha256": "53dcd49a128cc024b84cb210603f12b1564053ad2ab94fd610c58d975450ee2f"
+    },
+    "build_contract.py": {
+      "bytes": 15452,
+      "sha256": "6099db6496f54656977a418b5e41e676d87bdff2f138d716e2c732b6103a9e95"
+    },
+    "evidence_after_patch.json": {
+      "bytes": 129394,
+      "sha256": "4737999dc2ff58a5611180f72524997884033971789263c572daadb0d117fbfd"
+    },
+    "evidence_before_patch.json": {
+      "bytes": 128173,
+      "sha256": "21be168b5d215750bb058d42312352e394650b92c0bb9d5a8e7d3942f203f7c3"
+    },
+    "material_audit.py": {
+      "bytes": 33955,
+      "sha256": "2e81e790970ba6af4cb1e710d08393ea1df15feae077d2f9c2883d549e7d7936"
+    },
+    "shader_contract.json": {
+      "bytes": 98797,
+      "sha256": "61ed75e0a09da95a18e2e397317b2717dacd7ae7650df4f60745c1c3713375d7"
+    },
+    "test_material_audit.py": {
+      "bytes": 9446,
+      "sha256": "6366ee29682c3f43a3975a17f3faa8b60ecd4e6abe3ba285e2be6ab5063cab99"
+    },
+    "urp_source_map.tsv": {
+      "bytes": 5157,
+      "sha256": "58bec8237fff96a34887b0a18e32e8738ba6e84197d1ecda8011e3fe267eb90d"
+    }
+  }
+}
