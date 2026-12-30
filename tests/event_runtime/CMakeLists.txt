@@ -36,6 +36,7 @@ add_executable(dg_event_runtime_tests
   test_event_router.cpp
   test_event_runtime_vm.cpp
   test_event_host_harness.cpp
+  test_recovered_core_handlers.cpp
 )
 target_include_directories(dg_event_runtime_tests PRIVATE
   "${CMAKE_CURRENT_SOURCE_DIR}/..")
@@ -53,6 +54,10 @@ add_test(NAME event_runtime.vm
 # the 126-script JSONL trace, plus CLI smoke/full runs.
 add_test(NAME event_runtime.harness
          COMMAND dg_event_runtime_tests "--filter=event_harness")
+# p17 helper agent-27 recovered core command handlers (BP 4-class, RunScript,
+# Jump, Random, Case/Weight, Wait) and 126-script corpus regression.
+add_test(NAME event_runtime.recovered_core
+         COMMAND dg_event_runtime_tests "--filter=event_recovered_core")
 if(TARGET dg_eventscript_harness)
   add_test(NAME event_runtime.harness_cli_smoke
            COMMAND dg_eventscript_harness --script CS_Battle_Win)
