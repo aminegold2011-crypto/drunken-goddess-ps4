@@ -52,8 +52,10 @@ PREFIX = "FLEET "
 LEASE_MINUTES = 480
 TASK_REPORT_MIN_BYTES = 900
 HELPER_REPORT_MIN_BYTES = 400
-MAX_AUTO_HELPERS = 1
-TAMING_MAX_AUTO_HELPERS = 10
+# DG tasks keep a small core helper pool (extra DG review/verify helpers are
+# assigned explicitly by the phone dispenser); Taming absorbs the rest of the fleet.
+MAX_AUTO_HELPERS = 6
+TAMING_MAX_AUTO_HELPERS = 0  # Taming paused 2026-12-30 per user directive; all 60 agents on DG remaining slices
 REQUIRED_REPORT_HEADINGS = ("## Summary", "## Changes", "## Verification")
 
 
@@ -340,6 +342,9 @@ def do_claim(cwd: Path, board, tid: str, agent: int, note: str = ""):
         if owner == agent:
             return True, "already-owner"
         return False, f"already claimed by agent-{owner}"
+    missing_deps = [d for d in (find_task(board["tasks"], tid).get("deps") or []) if d not in board["done"]]
+    if missing_deps:
+        return False, f"dependencies not done: {', '.join(missing_deps)}"
     payload = {
         "task": tid, "agent": agent, "role": "owner", "status": "claimed",
         "progress": 0, "note": note or "claimed", "help": "", "ts": now_utc(),
@@ -768,7 +773,7 @@ def cmd_next(args):
                        if v["payload"].get("status") != "done")
         explicit = bool(p.get("help"))
         cap = TAMING_MAX_AUTO_HELPERS if tid.startswith("tam") else MAX_AUTO_HELPERS
-        if not explicit and active_h >= cap:
+        if active_h >= cap:
             continue
         # Balance helpers across active tasks: explicit HELP requests get a
         # 2-helper head start so many idle agents spread out instead of all
@@ -845,7 +850,7 @@ def cmd_watchdog_info(args):
         active_h = sum(1 for hv in board["helpers"].get(tid, {}).values()
                        if hv["payload"].get("status") != "done")
         cap = TAMING_MAX_AUTO_HELPERS if tid.startswith("tam") else MAX_AUTO_HELPERS
-        if p.get("help") or active_h < cap:
+        if active_h < cap:
             help_ready.append(tid)
     unfinished = c["open"] + c["claimed"]
     if own_claims:
