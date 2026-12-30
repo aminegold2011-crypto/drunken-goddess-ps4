@@ -1,0 +1,35 @@
+{
+  "schema": "dg.asset-fragment/1",
+  "producer": "e02-fonts/1.0",
+  "notes": "synthetic fixture font payloads (not game content)",
+  "entries": [
+    {
+      "path": "fonts/ui_regular",
+      "type": "font",
+      "format": "ttf",
+      "source": "../source/fonts/ui_regular.bin",
+      "residency": "resident",
+      "priority": 5,
+      "meta": {
+        "family": "DG UI Sans",
+        "style": "Regular",
+        "glyph_count": 256,
+        "kind": "truetype"
+      }
+    },
+    {
+      "path": "fonts/glyph_atlas",
+      "type": "font",
+      "format": "atlas_bin",
+      "source": "../source/fonts/glyph_atlas.bin",
+      "residency": "preload",
+      "priority": 6,
+      "meta": {
+        "family": "DG UI Sans",
+        "style": "Regular",
+        "glyph_count": 256,
+        "kind": "atlas"
+      }
+    }
+  ]
+}
