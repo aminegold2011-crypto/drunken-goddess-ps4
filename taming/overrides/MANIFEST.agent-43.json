@@ -1,0 +1,61 @@
+{
+ "agent": 43,
+ "task": "tam02",
+ "branch": "agent-43/help-tam02",
+ "baseline": "new export run 52768422933 (taming-scripts 18248389564, taming-unity-export 18249570915), Assembly-CSharp.dll sha256 2B28D3016B0C2FDFA91C6BE8B4D6A93BD07C0222724F1FC929C0A7995C6C3F8D; overlaid on owner checkpoint 3 integ tree (origin/agent-59/tam02 720b2fe: raw + 123 overrides + 181 wip_partial)",
+ "il_source": "C:\\taming\\export\\taming\\AuxiliaryFiles\\GameAssemblies\\Assembly-CSharp.dll via ilspycmd 11.3.0.10298 -il -t <Type>",
+ "compiler": "Roslyn csc dotnet SDK 10.0.405 via taming/tam02/compile_real.py flags, 168 refs (Unity 6000.0.85f1 refs2 + real System.Runtime.CompilerServices.Unsafe.dll)",
+ "full_tree_before": {
+  "sources": 388,
+  "refs": 168,
+  "errors": 16412,
+  "files_with_errors": 265,
+  "files_zero_error": 123,
+  "files_zero_error_zero_markers": 95
+ },
+ "full_tree_after": {
+  "sources": 388,
+  "refs": 168,
+  "errors": 16386,
+  "files_with_errors": 263,
+  "files_zero_error": 125,
+  "files_zero_error_zero_markers": 97
+ },
+ "files": [
+  {
+   "path": "PointerOver3.cs",
+   "override": "taming/overrides/Assets/Scripts/Assembly-CSharp/PointerOver3.cs",
+   "sha256_override": "edaa653733680b7bb328a1b373bc1aee240eabe2226d1a30a2c7464b666100b5",
+   "size": 1647,
+   "sha256_raw": "4714fec014d110a31febcf469ae424c752561e594bd3888fe88f20ea968ed847",
+   "errors_before_owner_integ": 22,
+   "markers_before_owner_integ": 28,
+   "errors_after": 0,
+   "markers_after": 0,
+   "lines_raw": 178,
+   "lines_override": 79
+  },
+  {
+   "path": "Reception/Utils/BlinkLoop.cs",
+   "override": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Utils/BlinkLoop.cs",
+   "sha256_override": "f3bf6995337ceb49654ef80f310370c655fd42cad881cea14aff8ef4b263b670",
+   "size": 2373,
+   "sha256_raw": "360a41201a44e36ee3a622701b77f4868f82c4dedc498599fec3ad5bb9f10857",
+   "errors_before_owner_integ": 4,
+   "markers_before_owner_integ": 13,
+   "errors_after": 0,
+   "markers_after": 0,
+   "lines_raw": 281,
+   "lines_override": 120
+  }
+ ],
+ "notes": {
+  "PointerOver3.cs": "IL-reconstructed (RVA 0xb6404 Start, 0xb64c8 Awake, 0xb6724 OnPointerEnter, 0xb6884 OnPointerExit, 0xb697c OnDisable, 0xb6a74 .ctor). Cpp2IL lost the Vector3 array/struct stores; restored element-wise localScale save/restore and originalScales[i] * hoverScale per IL shape and sibling PointerOver pattern. Start kept as sprite!=null -> sprite.texture.isReadable -> alphaHitTestMinimumThreshold=0.01f as in Start IL.",
+  "Reception/Utils/BlinkLoop.cs": "IL-reconstructed (get_IsRunning RVA 0xc5d70, .ctor 0xc5dc8, Start 0xc5e20, Stop 0xc5f14, StopAndRestoreNormal 0xc5f60, Loop 0xc6004, IsSuppressed 0xc608c, nested <Loop>d__15 MoveNext RVA 0x1ee83c). Native iterator restores compiler state machine (state 0: slot.Set(NormalName) then yield WaitForSeconds(Random.Range(min,max)); state 1: if !IsSuppressed(NormalName) && slot!=null { slot.Set(blinkName); yield blinkDuration; slot.Set(NormalName) }). IsSuppressed exact digit-suffix rule (item equality, or prefix + \"_\" + one-or-more ASCII digits to end of string). Removed Cpp2IL HashSet<object> enumerator garbage and NRE-frame artifacts."
+ },
+ "verification": {
+  "compile_log": "taming/tam02/agent-43/final_compile_summary.json",
+  "syntax_parse": "Roslyn full semantic compile of 388-file tree: both files 0 errors, 0 recovery markers (//IL_, NoteDecompilerIssue, Method not found @).",
+  "unity_editor": "PENDING - no Unity 6000.0.85f1 editor/license on this VM"
+ }
+}
