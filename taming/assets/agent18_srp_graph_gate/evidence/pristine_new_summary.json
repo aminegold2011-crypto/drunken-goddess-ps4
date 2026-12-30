@@ -1,0 +1,59 @@
+{
+  "schema": "agent18.tam05.srp_graph_gate.v1",
+  "tool": "srp_graph_gate.py",
+  "tool_version": "1.0.0",
+  "project_label": "pristine_new",
+  "verdict": "NO_GRAPHS",
+  "defer_safe": false,
+  "check_counts": {
+    "PASS": 3,
+    "WARN": 0,
+    "FAIL": 0,
+    "INFO": 3
+  },
+  "graphs": [],
+  "filename_stem_mismatch_graphs": [],
+  "graph_referencing_materials": 0,
+  "materials_missing_declared_properties": {},
+  "materials_missing_declared_property_defaults": {},
+  "tmp_components_with_graph_shader": 0,
+  "tmp_component_count": 15,
+  "tmp_settings_default_font": {
+    "font_asset": "Assets/Resources/fonts & materials/LiberationSans SDF.asset",
+    "material": "Assets/Resources/fonts & materials/LiberationSans SDF Material_0.mat",
+    "shader": "Assets/Shader/TextMeshPro_Mobile_Distance Field.shader",
+    "is_shadergraph": false
+  },
+  "script_dynamic_load_types": {
+    "AudioClip": 3,
+    "Sprite": 16,
+    "TextAsset": 12,
+    "Texture2D": 1
+  },
+  "script_shader_find_literal_count": 2,
+  "script_shader_find_dynamic_count": 0,
+  "script_mentions_of_graph_materials": {},
+  "dummy_shader_stub_count": 59,
+  "dummy_shader_reconstruction_mentions": [],
+  "import_prerequisites": {
+    "missing_packages": [],
+    "required_versions": {},
+    "precompiled_tmp_runtime_dll_present": true,
+    "precompiled_render_pipeline_runtime_dlls": [
+      "Unity.RenderPipeline.Universal.ShaderLibrary",
+      "Unity.RenderPipelines.Core.Runtime",
+      "Unity.RenderPipelines.Core.Runtime.Shared",
+      "Unity.RenderPipelines.GPUDriven.Runtime",
+      "Unity.RenderPipelines.Universal.2D.Runtime",
+      "Unity.RenderPipelines.Universal.Runtime",
+      "Unity.TextMeshPro"
+    ],
+    "custom_editor_gui_classes": [],
+    "editor_assembly_markers": [],
+    "graph_rename_to_match_pristine_stub": [],
+    "note": "static import prerequisites only; Unity 6000.0.85f1 editor import remains PENDING"
+  },
+  "required_packages": {},
+  "fail_checks": [],
+  "warn_checks": []
+}

@@ -1,0 +1,715 @@
+{
+  "schema": "agent18.tam05.srp_graph_gate.v1",
+  "tool": "srp_graph_gate.py",
+  "tool_version": "1.0.0",
+  "artifact_kind": "compact_evidence_copy_of_gate_json",
+  "project_label": "pristine_new",
+  "verdict": "NO_GRAPHS",
+  "summary": {
+    "schema": "agent18.tam05.srp_graph_gate.v1",
+    "tool": "srp_graph_gate.py",
+    "tool_version": "1.0.0",
+    "project_label": "pristine_new",
+    "verdict": "NO_GRAPHS",
+    "defer_safe": false,
+    "check_counts": {
+      "PASS": 3,
+      "WARN": 0,
+      "FAIL": 0,
+      "INFO": 3
+    },
+    "graphs": [],
+    "filename_stem_mismatch_graphs": [],
+    "graph_referencing_materials": 0,
+    "materials_missing_declared_properties": {},
+    "materials_missing_declared_property_defaults": {},
+    "tmp_components_with_graph_shader": 0,
+    "tmp_component_count": 15,
+    "tmp_settings_default_font": {
+      "font_asset": "Assets/Resources/fonts & materials/LiberationSans SDF.asset",
+      "material": "Assets/Resources/fonts & materials/LiberationSans SDF Material_0.mat",
+      "shader": "Assets/Shader/TextMeshPro_Mobile_Distance Field.shader",
+      "is_shadergraph": false
+    },
+    "script_dynamic_load_types": {
+      "AudioClip": 3,
+      "Sprite": 16,
+      "TextAsset": 12,
+      "Texture2D": 1
+    },
+    "script_shader_find_literal_count": 2,
+    "script_shader_find_dynamic_count": 0,
+    "script_mentions_of_graph_materials": {},
+    "dummy_shader_stub_count": 59,
+    "dummy_shader_reconstruction_mentions": [],
+    "import_prerequisites": {
+      "missing_packages": [],
+      "required_versions": {},
+      "precompiled_tmp_runtime_dll_present": true,
+      "precompiled_render_pipeline_runtime_dlls": [
+        "Unity.RenderPipeline.Universal.ShaderLibrary",
+        "Unity.RenderPipelines.Core.Runtime",
+        "Unity.RenderPipelines.Core.Runtime.Shared",
+        "Unity.RenderPipelines.GPUDriven.Runtime",
+        "Unity.RenderPipelines.Universal.2D.Runtime",
+        "Unity.RenderPipelines.Universal.Runtime",
+        "Unity.TextMeshPro"
+      ],
+      "custom_editor_gui_classes": [],
+      "editor_assembly_markers": [],
+      "graph_rename_to_match_pristine_stub": [],
+      "note": "static import prerequisites only; Unity 6000.0.85f1 editor import remains PENDING"
+    },
+    "required_packages": {},
+    "fail_checks": [],
+    "warn_checks": []
+  },
+  "checks": [
+    {
+      "id": "ASSET_META_DUPLICATE_GUIDS",
+      "status": "PASS",
+      "detail": "3552 assets with unique meta GUIDs; 67 asset(s) without meta; 0 orphan meta(s)"
+    },
+    {
+      "id": "SDFFUNCTIONS_PROVENANCE",
+      "status": "INFO",
+      "detail": "SDFFunctions.hlsl (guid 96de908384869cd409c75efa351d5edf) not present; CFN source resolution is reported per graph"
+    },
+    {
+      "id": "BUILD_SCENES",
+      "status": "PASS",
+      "detail": "9 build scenes resolve; enabled GUIDs match metas"
+    },
+    {
+      "id": "TMP_COMPONENT_CENSUS",
+      "status": "PASS",
+      "detail": "15 TMP components in build scenes/prefabs; 0 use graph-shader materials; fonts: Assets/MonoBehaviour/Moneygraphy-Rounded SDF.asset, Assets/Resources/fonts & materials/LiberationSans SDF - Fallback.asset"
+    },
+    {
+      "id": "DUMMY_SHADER_STUBS",
+      "status": "INFO",
+      "detail": "59 DummyShaderTextExporter shader stub(s) present (baseline/export before overlay)",
+      "data": {
+        "examples": [
+          "Assets/Shader/Hidden_CoreSRP_CoreCopy.shader",
+          "Assets/Shader/Hidden_Core_FallbackError.shader",
+          "Assets/Shader/Hidden_Light2D.shader",
+          "Assets/Shader/Hidden_Shader Graph_FallbackError.shader",
+          "Assets/Shader/Hidden_Shadow2DShadowGeometry.shader",
+          "Assets/Shader/Hidden_Shadow2DShadowSprite.shader",
+          "Assets/Shader/Hidden_Shadow2DUnshadowGeometry.shader",
+          "Assets/Shader/Hidden_Shadow2DUnshadowSprite.shader",
+          "Assets/Shader/Hidden_ShadowProjected2D.shader",
+          "Assets/Shader/Hidden_TerrainEngine_Details_UniversalPipeline_BillboardWavingDoublePass.shader"
+        ]
+      }
+    },
+    {
+      "id": "RUNTIME_ROOTS",
+      "status": "INFO",
+      "detail": "no .shadergraph assets present; runtime graph closure skipped"
+    }
+  ],
+  "graphs": [],
+  "sdf_functions": {
+    "expected_guid": "96de908384869cd409c75efa351d5edf",
+    "present": false,
+    "path": null,
+    "meta_guid_matches": false,
+    "sha256": null,
+    "upstream_match": false,
+    "bytes": null,
+    "pristine_present": false,
+    "pristine_path": null
+  },
+  "upstream_ess": {
+    "provided": true,
+    "graphs": {},
+    "extra_upstream_graphs": {
+      "TMP_SDF-URP Unlit.shadergraph": {
+        "upstream_pathname": "Assets/TextMesh Pro/Shaders/TMP_SDF-URP Unlit.shadergraph",
+        "upstream_found": true,
+        "upstream_sha256": "dc15b6819ad87a4b34ed888ae2c274624efc0ada902d1a9e7752d87922414dcc",
+        "pinned_sha256": "dc15b6819ad87a4b34ed888ae2c274624efc0ada902d1a9e7752d87922414dcc",
+        "match_pinned": true,
+        "note": "present in upstream TMP 3.2.0-pre.15 Essentials but not exported as a stub by AssetRipper for this project"
+      }
+    },
+    "sdf_functions": {
+      "upstream_pathname": "Assets/TextMesh Pro/Shaders/SDFFunctions.hlsl",
+      "upstream_found": true,
+      "upstream_sha256": "88cf0f62e4000b71750c059d0886b19504cd1cf10f39bb61ddc11b77a882d417",
+      "match": false
+    }
+  },
+  "runtime": {
+    "roots": {
+      "build_scenes": [
+        "Assets/Scenes/OpeningTitle.unity",
+        "Assets/Scenes/StartMenu.unity",
+        "Assets/Scenes/Opening.unity",
+        "Assets/Scenes/Lobby.unity",
+        "Assets/Scenes/MassageRoom.unity",
+        "Assets/Scenes/Reception.unity",
+        "Assets/Scenes/DateSkip.unity",
+        "Assets/LockerMiniGame/Scenes/LockerMiniGame.unity",
+        "Assets/LockerMiniGame/ChangingRoom/Scenes/ChangingRoomMiniGame.unity"
+      ],
+      "prefab_count": 34,
+      "tmp_settings": "Assets/Resources/TMP Settings.asset",
+      "script_resources_load_resolved_count": 35
+    },
+    "build_scenes": {
+      "path": "ProjectSettings/EditorBuildSettings.asset",
+      "present": true,
+      "scenes": [
+        {
+          "enabled": true,
+          "path": "Assets/Scenes/OpeningTitle.unity",
+          "listed_guid": "81866990987eef34983fafeec4bb09c9",
+          "exists": true,
+          "meta_guid": "81866990987eef34983fafeec4bb09c9",
+          "guid_matches": true
+        },
+        {
+          "enabled": true,
+          "path": "Assets/Scenes/StartMenu.unity",
+          "listed_guid": "f270e98193abc294a9070f59b629fbed",
+          "exists": true,
+          "meta_guid": "f270e98193abc294a9070f59b629fbed",
+          "guid_matches": true
+        },
+        {
+          "enabled": true,
+          "path": "Assets/Scenes/Opening.unity",
+          "listed_guid": "dd5ad5bee51939345b48618922a3b788",
+          "exists": true,
+          "meta_guid": "dd5ad5bee51939345b48618922a3b788",
+          "guid_matches": true
+        },
+        {
+          "enabled": true,
+          "path": "Assets/Scenes/Lobby.unity",
+          "listed_guid": "374aafc5e550abd48ae18d30b6d411af",
+          "exists": true,
+          "meta_guid": "374aafc5e550abd48ae18d30b6d411af",
+          "guid_matches": true
+        },
+        {
+          "enabled": true,
+          "path": "Assets/Scenes/MassageRoom.unity",
+          "listed_guid": "f0f92f7184beb594ca0c1fdd1acf5485",
+          "exists": true,
+          "meta_guid": "f0f92f7184beb594ca0c1fdd1acf5485",
+          "guid_matches": true
+        },
+        {
+          "enabled": true,
+          "path": "Assets/Scenes/Reception.unity",
+          "listed_guid": "86bfca19d40502542a0dc586172078f7",
+          "exists": true,
+          "meta_guid": "86bfca19d40502542a0dc586172078f7",
+          "guid_matches": true
+        },
+        {
+          "enabled": true,
+          "path": "Assets/Scenes/DateSkip.unity",
+          "listed_guid": "53fa2c47ff45a4c43afb37dc1253a539",
+          "exists": true,
+          "meta_guid": "53fa2c47ff45a4c43afb37dc1253a539",
+          "guid_matches": true
+        },
+        {
+          "enabled": true,
+          "path": "Assets/LockerMiniGame/Scenes/LockerMiniGame.unity",
+          "listed_guid": "d80d0544719e2fc4ea5b3142ff3d1825",
+          "exists": true,
+          "meta_guid": "d80d0544719e2fc4ea5b3142ff3d1825",
+          "guid_matches": true
+        },
+        {
+          "enabled": true,
+          "path": "Assets/LockerMiniGame/ChangingRoom/Scenes/ChangingRoomMiniGame.unity",
+          "listed_guid": "76ade07adb19efa42b142922033899d0",
+          "exists": true,
+          "meta_guid": "76ade07adb19efa42b142922033899d0",
+          "guid_matches": true
+        }
+      ],
+      "errors": []
+    },
+    "script_loads": {
+      "literal_loads": 41,
+      "literal_types": {
+        "AudioClip": 1,
+        "Font": 2,
+        "LocalizationFonts": 3,
+        "Material": 6,
+        "Sprite": 8,
+        "TMP_FontAsset": 4,
+        "TextAsset": 16,
+        "unspecified": 1
+      },
+      "dynamic_load_calls_not_statically_resolvable": 32,
+      "dynamic_types": {
+        "AudioClip": 3,
+        "Sprite": 16,
+        "TextAsset": 12,
+        "Texture2D": 1
+      },
+      "dynamic_calls": [
+        {
+          "script": "Assets/Scripts/Assembly-CSharp/DialogueManager.cs",
+          "line": 1338,
+          "type": "AudioClip",
+          "statement": "AudioClip audioClip = Resources.Load<AudioClip>(path);"
+        },
+        {
+          "script": "Assets/Scripts/Assembly-CSharp/DialogueManager.cs",
+          "line": 1353,
+          "type": "TextAsset",
+          "statement": "TextAsset textAsset = Resources.Load<TextAsset>(path);"
+        },
+        {
+          "script": "Assets/Scripts/Assembly-CSharp/DialogueManager.cs",
+          "line": 1407,
+          "type": "TextAsset",
+          "statement": "TextAsset textAsset = Resources.Load<TextAsset>(path);"
+        },
+        {
+          "script": "Assets/Scripts/Assembly-CSharp/DialogueTrigger.cs",
+          "line": 1732,
+          "type": "TextAsset",
+          "statement": "TextAsset textAsset = Resources.Load<TextAsset>(path);"
+        },
+        {
+          "script": "Assets/Scripts/Assembly-CSharp/RageReaction.cs",
+          "line": 2700,
+          "type": "AudioClip",
+          "statement": "AudioClip audioClip = Resources.Load<AudioClip>(path);"
+        },
+        {
+          "script": "Assets/Scripts/Assembly-CSharp/RageReaction.cs",
+          "line": 2727,
+          "type": "AudioClip",
+          "statement": "AudioClip[] array = Resources.LoadAll<AudioClip>(path);"
+        },
+        {
+          "script": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/ArinFaceScript.cs",
+          "line": 215,
+          "type": "TextAsset",
+          "statement": "TextAsset textAsset = Resources.Load<TextAsset>(path);"
+        },
+        {
+          "script": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/ArinLobbyFlow.cs",
+          "line": 476,
+          "type": "TextAsset",
+          "statement": "TextAsset textAsset = Resources.Load<TextAsset>(path);"
+        },
+        {
+          "script": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/ArinLobbyFlow.cs",
+          "line": 1402,
+          "type": "TextAsset",
+          "statement": "TextAsset textAsset = Resources.Load<TextAsset>(path);"
+        },
+        {
+          "script": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/ArinLobbyFlow.cs",
+          "line": 1642,
+          "type": "TextAsset",
+          "statement": "TextAsset textAsset = Resources.Load<TextAsset>(path);"
+        },
+        {
+          "script": "Assets/Scripts/Assembly-CSharp/WRMY/Legal/CreditsMenu.cs",
+          "line": 1138,
+          "type": "Sprite",
+          "statement": "Sprite sprite = Resources.Load<Sprite>(path2);"
+        },
+        {
+          "script": "Assets/Scripts/Assembly-CSharp/WRMY/Legal/CreditsMenu.cs",
+          "line": 1706,
+          "type": "Sprite",
+          "statement": "Sprite sprite = Resources.Load<Sprite>(path);"
+        },
+        {
+          "script": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ArinChat.cs",
+          "line": 311,
+          "type": "TextAsset",
+          "statement": "TextAsset textAsset = Resources.Load<TextAsset>(path);"
+        },
+        {
+          "script": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatTable.cs",
+          "line": 283,
+          "type": "TextAsset",
+          "statement": "TextAsset textAsset = Resources.Load<TextAsset>(path);"
+        },
+        {
+          "script": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/FertilityPage.cs",
+          "line": 1068,
+          "type": "Sprite",
+          "statement": "Sprite sprite = Resources.Load<Sprite>(path);"
+        },
+        {
+          "script": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/FertilityPage.cs",
+          "line": 1441,
+          "type": "Sprite",
+          "statement": "return Resources.Load<Sprite>(path);"
+        },
+        {
+          "script": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/FertilityPage.cs",
+          "line": 1653,
+          "type": "Sprite",
+          "statement": "Sprite sprite2 = Resources.Load<Sprite>(text2);"
+        },
+        {
+          "script": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/FertilityPage.cs",
+          "line": 1692,
+          "type": "Sprite",
+          "statement": "Sprite sprite2 = Resources.Load<Sprite>(path);"
+        },
+        {
+          "script": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/HStatus.cs",
+          "line": 100,
+          "type": "TextAsset",
+          "statement": "TextAsset textAsset = Resources.Load<TextAsset>(resource);"
+        },
+        {
+          "script": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/HStatusPage.cs",
+          "line": 826,
+          "type": "Sprite",
+          "statement": "Sprite sprite = Resources.Load<Sprite>(path);"
+        },
+        {
+          "script": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/LobbyCuts.cs",
+          "line": 904,
+          "type": "Sprite",
+          "statement": "Sprite sprite = Resources.Load<Sprite>(path);"
+        },
+        {
+          "script": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/LobbyEasterEggs.cs",
+          "line": 1231,
+          "type": "Sprite",
+          "statement": "Sprite sprite2 = Resources.Load<Sprite>(path);"
+        },
+        {
+          "script": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/OpeningStageScript.cs",
+          "line": 4554,
+          "type": "Sprite",
+          "statement": "Sprite sprite = Resources.Load<Sprite>(path);"
+        },
+        {
+          "script": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/OpeningStageScript.cs",
+          "line": 5301,
+          "type": "TextAsset",
+          "statement": "TextAsset textAsset = Resources.Load<TextAsset>(path);"
+        },
+        {
+          "script": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/OpeningStageScript.cs",
+          "line": 5374,
+          "type": "TextAsset",
+          "statement": "TextAsset textAsset = Resources.Load<TextAsset>(path);"
+        },
+        {
+          "script": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ProfileArinLook.cs",
+          "line": 380,
+          "type": "Sprite",
+          "statement": "Sprite sprite = Resources.Load<Sprite>(path);"
+        },
+        {
+          "script": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/XwitterFeed.cs",
+          "line": 653,
+          "type": "Sprite",
+          "statement": "return Resources.Load<Sprite>(path);"
+        },
+        {
+          "script": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/XwitterPage.cs",
+          "line": 588,
+          "type": "Sprite",
+          "statement": "Sprite sprite = Resources.Load<Sprite>(path);"
+        },
+        {
+          "script": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/XwitterPage.cs",
+          "line": 595,
+          "type": "Texture2D",
+          "statement": "Texture2D texture2D = Resources.Load<Texture2D>(path2);"
+        },
+        {
+          "script": "Assets/Scripts/Assembly-CSharp/WRMY/Opening/OpeningCuts.cs",
+          "line": 2368,
+          "type": "Sprite",
+          "statement": "Sprite sprite = Resources.Load<Sprite>(path);"
+        },
+        {
+          "script": "Assets/Scripts/Assembly-CSharp/WRMY/Opening/OpeningIntro.cs",
+          "line": 515,
+          "type": "Sprite",
+          "statement": "Sprite sprite = Resources.Load<Sprite>(path);"
+        },
+        {
+          "script": "Assets/Scripts/Assembly-CSharp/WRMY/Opening/OpeningIntro.cs",
+          "line": 527,
+          "type": "Sprite",
+          "statement": "Sprite sprite3 = Resources.Load<Sprite>(path2);"
+        }
+      ],
+      "dynamic_calls_with_graph_capable_or_unspecified_type": [],
+      "resolved_roots": [
+        "Assets/Resources/ChatStageSettings.json",
+        "Assets/Resources/M1Table.txt",
+        "Assets/Resources/MassageActions.txt",
+        "Assets/Resources/MassageLevelEffects.txt",
+        "Assets/Resources/S1Table.txt",
+        "Assets/Resources/SelfActions.txt",
+        "Assets/Resources/SleepCutActions.txt",
+        "Assets/Resources/credits/Credits.txt",
+        "Assets/Resources/fonts & materials/Anton SDF - Drop Shadow.mat",
+        "Assets/Resources/fonts & materials/Anton SDF.asset",
+        "Assets/Resources/fonts & materials/LiberationSans SDF - Drop Shadow.mat",
+        "Assets/Resources/fonts & materials/LiberationSans SDF - Overlay.mat",
+        "Assets/Resources/fonts & materials/LiberationSans SDF.asset",
+        "Assets/Resources/hstatus/AccessDenied403.asset",
+        "Assets/Resources/hstatus/AccessDenied403.png",
+        "Assets/Resources/lobbyprops/pot_sparkle.asset",
+        "Assets/Resources/lobbyprops/pot_sparkle.png",
+        "Assets/Resources/localization/LocalizationFonts.asset",
+        "Assets/Resources/localization/LockerTexts.txt",
+        "Assets/Resources/localization/MassageTexts.txt",
+        "Assets/Resources/localization/OpeningIntro.txt",
+        "Assets/Resources/localization/SpeakerNames.txt",
+        "Assets/Resources/localization/StatusTexts.txt",
+        "Assets/Resources/localization/UITexts.txt",
+        "Assets/Resources/openingintro/Logo_KR.asset",
+        "Assets/Resources/openingintro/Logo_KR.png",
+        "Assets/Resources/sensitivity/SensitivityBox.asset",
+        "Assets/Resources/sensitivity/SensitivityBox.png",
+        "Assets/Resources/ui/NoticeStrip.asset",
+        "Assets/Resources/ui/NoticeStrip.png",
+        "Assets/Resources/xwitter/Tweets.txt",
+        "Assets/Resources/xwitter/avatar.asset",
+        "Assets/Resources/xwitter/avatar.png",
+        "Assets/Resources/xwitter/banner.asset",
+        "Assets/Resources/xwitter/banner.png"
+      ],
+      "unresolved_literals": [
+        {
+          "script": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/Benchmark01.cs",
+          "line": 138,
+          "type": "unspecified",
+          "path": "Fonts/ARIAL"
+        },
+        {
+          "script": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/Benchmark01_UGUI.cs",
+          "line": 197,
+          "type": "Material",
+          "path": "Fonts & Materials/LiberationSans SDF - BEVEL"
+        },
+        {
+          "script": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/Benchmark02.cs",
+          "line": 95,
+          "type": "Font",
+          "path": "Fonts/ARIAL"
+        },
+        {
+          "script": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/TextMeshProFloatingText.cs",
+          "line": 571,
+          "type": "Font",
+          "path": "Fonts/ARIAL"
+        },
+        {
+          "script": "Assets/Scripts/Assembly-CSharp/WRMY/Opening/OpeningIntro.cs",
+          "line": 1605,
+          "type": "AudioClip",
+          "path": "OpeningTyping"
+        }
+      ],
+      "resolved_count": 35
+    },
+    "script_shader_find_literal": [
+      {
+        "script": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/Benchmark03.cs",
+        "line": 68,
+        "shader_name": "TextMeshPro/Distance Field"
+      },
+      {
+        "script": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/Benchmark03.cs",
+        "line": 77,
+        "shader_name": "TextMeshPro/Mobile/Distance Field SSD"
+      }
+    ],
+    "script_shader_find_dynamic": [],
+    "script_mentions_of_graph_materials": {},
+    "tmp_settings": {
+      "path": "Assets/Resources/TMP Settings.asset",
+      "default_font_asset": "Assets/Resources/fonts & materials/LiberationSans SDF.asset",
+      "default_font_material": "Assets/Resources/fonts & materials/LiberationSans SDF Material_0.mat",
+      "default_font_shader": "Assets/Shader/TextMeshPro_Mobile_Distance Field.shader",
+      "default_font_shader_is_shadergraph": false,
+      "default_sprite_asset": "Assets/Resources/sprite assets/EmojiOne.asset",
+      "default_style_sheet": "Assets/Resources/style sheets/Default Style Sheet.asset",
+      "refs": [
+        "0195eb5a453a1ef4681b51d64ff9118f",
+        "5ec6b155979d1a140ab497e8b62b6538",
+        "67dfb1fdfb2b407222eda8e23ac8b724",
+        "93ecaf36165951f40a2eaad2948d18ed",
+        "d16039ad4b6bd604f85ac3cb7f9bd3f9",
+        "eba342caed43fea43abe3f8ce4b2f5be"
+      ],
+      "ref_targets": [
+        {
+          "guid": "0195eb5a453a1ef4681b51d64ff9118f",
+          "path": "Assets/Resources/LineBreaking Following Characters.txt",
+          "resolved": true
+        },
+        {
+          "guid": "5ec6b155979d1a140ab497e8b62b6538",
+          "path": "Assets/Resources/LineBreaking Leading Characters.txt",
+          "resolved": true
+        },
+        {
+          "guid": "67dfb1fdfb2b407222eda8e23ac8b724",
+          "path": "Assets/Plugins/Unity.TextMeshPro.dll",
+          "resolved": true
+        },
+        {
+          "guid": "93ecaf36165951f40a2eaad2948d18ed",
+          "path": "Assets/Resources/fonts & materials/LiberationSans SDF.asset",
+          "resolved": true
+        },
+        {
+          "guid": "d16039ad4b6bd604f85ac3cb7f9bd3f9",
+          "path": "Assets/Resources/style sheets/Default Style Sheet.asset",
+          "resolved": true
+        },
+        {
+          "guid": "eba342caed43fea43abe3f8ce4b2f5be",
+          "path": "Assets/Resources/sprite assets/EmojiOne.asset",
+          "resolved": true
+        }
+      ]
+    },
+    "tmp_components": {
+      "tmp_runtime_dll_guids": [
+        "67dfb1fdfb2b407222eda8e23ac8b724"
+      ],
+      "components_with_font_asset": 15,
+      "enabled_components": 15,
+      "fonts_used": {
+        "Assets/Resources/fonts & materials/LiberationSans SDF - Fallback.asset": 9,
+        "Assets/MonoBehaviour/Moneygraphy-Rounded SDF.asset": 6
+      },
+      "font_material_shaders_used": {
+        "Assets/Shader/TextMeshPro_Mobile_Distance Field.shader": 9,
+        "Assets/Shader/TextMeshPro_Distance Field.shader": 6
+      },
+      "shared_material_shaders_used": {
+        "Assets/Shader/TextMeshPro_Mobile_Distance Field.shader": 9,
+        "Assets/Shader/TextMeshPro_Distance Field.shader": 6
+      },
+      "graph_shader_components": 0
+    },
+    "material_audit": {}
+  },
+  "packages": {
+    "manifest_path": "Packages/manifest.json",
+    "manifest_present": true,
+    "manifest_error": null,
+    "manifest_dependency_count": 31,
+    "manifest_dependencies": [
+      "com.unity.modules.ai",
+      "com.unity.modules.androidjni",
+      "com.unity.modules.animation",
+      "com.unity.modules.assetbundle",
+      "com.unity.modules.audio",
+      "com.unity.modules.cloth",
+      "com.unity.modules.director",
+      "com.unity.modules.imageconversion",
+      "com.unity.modules.imgui",
+      "com.unity.modules.jsonserialize",
+      "com.unity.modules.particlesystem",
+      "com.unity.modules.physics",
+      "com.unity.modules.physics2d",
+      "com.unity.modules.screencapture",
+      "com.unity.modules.terrain",
+      "com.unity.modules.terrainphysics",
+      "com.unity.modules.tilemap",
+      "com.unity.modules.ui",
+      "com.unity.modules.uielements",
+      "com.unity.modules.umbra",
+      "com.unity.modules.unityanalytics",
+      "com.unity.modules.unitywebrequest",
+      "com.unity.modules.unitywebrequestassetbundle",
+      "com.unity.modules.unitywebrequestaudio",
+      "com.unity.modules.unitywebrequesttexture",
+      "com.unity.modules.unitywebrequestwww",
+      "com.unity.modules.vehicles",
+      "com.unity.modules.video",
+      "com.unity.modules.vr",
+      "com.unity.modules.wind",
+      "com.unity.modules.xr"
+    ],
+    "required_packages": {},
+    "pipelines": [],
+    "plugin_dll_count": 24,
+    "plugin_dlls": [
+      "DOTween",
+      "System.Runtime.CompilerServices.Unsafe",
+      "Unity.2D.Animation.Runtime",
+      "Unity.2D.Common.Runtime",
+      "Unity.2D.SpriteShape.Runtime",
+      "Unity.Burst",
+      "Unity.Burst.Unsafe",
+      "Unity.Collections",
+      "Unity.Collections.LowLevel.ILSupport",
+      "Unity.InputSystem",
+      "Unity.InputSystem.ForUI",
+      "Unity.InternalAPIEngineBridge.001",
+      "Unity.Mathematics",
+      "Unity.RenderPipeline.Universal.ShaderLibrary",
+      "Unity.RenderPipelines.Core.Runtime",
+      "Unity.RenderPipelines.Core.Runtime.Shared",
+      "Unity.RenderPipelines.GPUDriven.Runtime",
+      "Unity.RenderPipelines.Universal.2D.Runtime",
+      "Unity.RenderPipelines.Universal.Runtime",
+      "Unity.TextMeshPro",
+      "UnityEngine.UI",
+      "__Generated",
+      "spine-csharp",
+      "spine-unity"
+    ],
+    "precompiled_render_pipeline_runtime_dlls": [
+      "Unity.RenderPipeline.Universal.ShaderLibrary",
+      "Unity.RenderPipelines.Core.Runtime",
+      "Unity.RenderPipelines.Core.Runtime.Shared",
+      "Unity.RenderPipelines.GPUDriven.Runtime",
+      "Unity.RenderPipelines.Universal.2D.Runtime",
+      "Unity.RenderPipelines.Universal.Runtime",
+      "Unity.TextMeshPro"
+    ],
+    "precompiled_tmp_runtime_dll_present": true,
+    "editor_assembly_markers": [],
+    "custom_editor_gui_classes": []
+  },
+  "asset_index": {
+    "asset_count": 3619,
+    "meta_guid_count": 3552,
+    "asset_without_meta_count": 67,
+    "asset_without_meta_sample": [
+      "Assets/Editor/iOSBuild.cs",
+      "Assets/Plugins/Assembly-CSharp-firstpass/Cpp2ILInjected/Cpp2ILHelpers.cs",
+      "Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenCYInstruction.cs",
+      "Assets/Scripts/Assembly-CSharp/ArinTolerance.cs",
+      "Assets/Scripts/Assembly-CSharp/Cpp2ILInjected/Cpp2ILHelpers.cs",
+      "Assets/Scripts/Assembly-CSharp/CustomerSlot.cs",
+      "Assets/Scripts/Assembly-CSharp/Dialogue.cs",
+      "Assets/Scripts/Assembly-CSharp/Fetish.cs",
+      "Assets/Scripts/Assembly-CSharp/LanguageManager.cs",
+      "Assets/Scripts/Assembly-CSharp/LoadingType.cs",
+      "Assets/Scripts/Assembly-CSharp/LockerData.cs",
+      "Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerHotspotKind.cs"
+    ],
+    "meta_without_asset_count": 0,
+    "meta_without_asset_sample": [],
+    "duplicate_guid_count": 0
+  },
+  "pristine_compared": true,
+  "upstream_ess_provided": true
+}

@@ -1,0 +1,320 @@
+{
+  "schema": "agent18.tam05.srp_graph_gate.v1",
+  "tool": "srp_graph_gate.py",
+  "tool_version": "1.0.0",
+  "project_label": "patched_new",
+  "verdict": "RUNTIME_SAFE_TO_DEFER",
+  "defer_safe": true,
+  "check_counts": {
+    "PASS": 22,
+    "WARN": 5,
+    "FAIL": 0,
+    "INFO": 4
+  },
+  "graphs": [
+    {
+      "path": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shadergraph",
+      "guid": "e6420ccd8abdbd5498350958c47228b1",
+      "sha256": "bf68062f68b38b588abd1c354f64e905f824d9a2c47f92ebdd70a32989eb2097",
+      "upstream_match": true,
+      "upstream_name": "TMP_SDF-HDRP LIT.shadergraph",
+      "generated_shader_name": "TextMeshPro/SRP/TextMeshPro_SRP_TMP_SDF-HDRP LIT",
+      "stem_matches_upstream": false,
+      "structural_errors": 0,
+      "structural_warnings": 2,
+      "target_pipelines": [
+        "hdrp"
+      ],
+      "runtime_reachable": false,
+      "resources_folder_chain": [
+        "Assets/Resources/fonts & materials/Unity SDF - HDRP LIT - Bloom.mat",
+        "Assets/Resources/fonts & materials/Unity SDF - HDRP LIT - Outline.mat"
+      ]
+    },
+    {
+      "path": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shadergraph",
+      "guid": "c377a3cab4227c34895ddd22676675b1",
+      "sha256": "8a969c2d775079cce4e1c45d5eb6d3964b27d44dc884178363050c74fd5e9742",
+      "upstream_match": true,
+      "upstream_name": "TMP_SDF-HDRP UNLIT.shadergraph",
+      "generated_shader_name": "TextMeshPro/SRP/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT",
+      "stem_matches_upstream": false,
+      "structural_errors": 0,
+      "structural_warnings": 2,
+      "target_pipelines": [
+        "hdrp"
+      ],
+      "runtime_reachable": false,
+      "resources_folder_chain": [
+        "Assets/Resources/fonts & materials/Roboto-Bold SDF - HDRP Unlit.mat",
+        "Assets/Resources/fonts & materials/Unity Atlas Material.mat",
+        "Assets/Resources/fonts & materials/Unity SDF.asset"
+      ]
+    },
+    {
+      "path": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shadergraph",
+      "guid": "6fcdda86371d5994b91e1bd378aca5a5",
+      "sha256": "e0148ce8e5904232a4e711376a45b7af2a007fb9690c5a69c1cb4952a696cdbf",
+      "upstream_match": true,
+      "upstream_name": "TMP_SDF-URP Lit.shadergraph",
+      "generated_shader_name": "TextMeshPro/SRP/TextMeshPro_SRP_TMP_SDF-URP Lit",
+      "stem_matches_upstream": false,
+      "structural_errors": 0,
+      "structural_warnings": 2,
+      "target_pipelines": [
+        "urp"
+      ],
+      "runtime_reachable": false,
+      "resources_folder_chain": [
+        "Assets/Resources/fonts & materials/Bangers SDF Logo - URP.mat",
+        "Assets/Resources/fonts & materials/Roboto-Bold SDF - URP.mat"
+      ]
+    }
+  ],
+  "filename_stem_mismatch_graphs": [
+    "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shadergraph",
+    "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shadergraph",
+    "Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shadergraph"
+  ],
+  "graph_referencing_materials": 6,
+  "materials_missing_declared_properties": {
+    "Assets/Resources/fonts & materials/Bangers SDF Logo - URP.mat": [
+      "_FaceTex_ST",
+      "_OutlineTex_ST"
+    ],
+    "Assets/Resources/fonts & materials/Roboto-Bold SDF - HDRP Unlit.mat": [
+      "_FaceTex_ST",
+      "_OutlineTex_ST"
+    ],
+    "Assets/Resources/fonts & materials/Roboto-Bold SDF - URP.mat": [
+      "_FaceTex_ST",
+      "_OutlineTex_ST"
+    ],
+    "Assets/Resources/fonts & materials/Unity Atlas Material.mat": [
+      "_FaceTex_ST",
+      "_OutlineTex_ST"
+    ],
+    "Assets/Resources/fonts & materials/Unity SDF - HDRP LIT - Bloom.mat": [
+      "_OutlineTex_ST"
+    ],
+    "Assets/Resources/fonts & materials/Unity SDF - HDRP LIT - Outline.mat": [
+      "_OutlineTex_ST"
+    ]
+  },
+  "materials_missing_declared_property_defaults": {
+    "Assets/Resources/fonts & materials/Bangers SDF Logo - URP.mat": {
+      "_FaceTex_ST": {
+        "type": "UnityEditor.ShaderGraph.Internal.Vector4ShaderProperty",
+        "name": "_FaceTex_ST",
+        "default": {
+          "x": 2.0,
+          "y": 2.0,
+          "z": 0.0,
+          "w": 0.0
+        }
+      },
+      "_OutlineTex_ST": {
+        "type": "UnityEditor.ShaderGraph.Internal.Vector4ShaderProperty",
+        "name": "_OutlineTex_ST",
+        "default": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 0.0,
+          "w": 0.0
+        }
+      }
+    },
+    "Assets/Resources/fonts & materials/Roboto-Bold SDF - HDRP Unlit.mat": {
+      "_FaceTex_ST": {
+        "type": "UnityEditor.ShaderGraph.Internal.Vector4ShaderProperty",
+        "name": "_FaceTex_ST",
+        "default": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 0.0,
+          "w": 0.0
+        }
+      },
+      "_OutlineTex_ST": {
+        "type": "UnityEditor.ShaderGraph.Internal.Vector4ShaderProperty",
+        "name": "_OutlineTex_ST",
+        "default": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 0.0,
+          "w": 0.0
+        }
+      }
+    },
+    "Assets/Resources/fonts & materials/Roboto-Bold SDF - URP.mat": {
+      "_FaceTex_ST": {
+        "type": "UnityEditor.ShaderGraph.Internal.Vector4ShaderProperty",
+        "name": "_FaceTex_ST",
+        "default": {
+          "x": 2.0,
+          "y": 2.0,
+          "z": 0.0,
+          "w": 0.0
+        }
+      },
+      "_OutlineTex_ST": {
+        "type": "UnityEditor.ShaderGraph.Internal.Vector4ShaderProperty",
+        "name": "_OutlineTex_ST",
+        "default": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 0.0,
+          "w": 0.0
+        }
+      }
+    },
+    "Assets/Resources/fonts & materials/Unity Atlas Material.mat": {
+      "_FaceTex_ST": {
+        "type": "UnityEditor.ShaderGraph.Internal.Vector4ShaderProperty",
+        "name": "_FaceTex_ST",
+        "default": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 0.0,
+          "w": 0.0
+        }
+      },
+      "_OutlineTex_ST": {
+        "type": "UnityEditor.ShaderGraph.Internal.Vector4ShaderProperty",
+        "name": "_OutlineTex_ST",
+        "default": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 0.0,
+          "w": 0.0
+        }
+      }
+    },
+    "Assets/Resources/fonts & materials/Unity SDF - HDRP LIT - Bloom.mat": {
+      "_OutlineTex_ST": {
+        "type": "UnityEditor.ShaderGraph.Internal.Vector4ShaderProperty",
+        "name": "_OutlineTex_ST",
+        "default": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 0.0,
+          "w": 0.0
+        }
+      }
+    },
+    "Assets/Resources/fonts & materials/Unity SDF - HDRP LIT - Outline.mat": {
+      "_OutlineTex_ST": {
+        "type": "UnityEditor.ShaderGraph.Internal.Vector4ShaderProperty",
+        "name": "_OutlineTex_ST",
+        "default": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 0.0,
+          "w": 0.0
+        }
+      }
+    }
+  },
+  "tmp_components_with_graph_shader": 0,
+  "tmp_component_count": 15,
+  "tmp_settings_default_font": {
+    "font_asset": "Assets/Resources/fonts & materials/LiberationSans SDF.asset",
+    "material": "Assets/Resources/fonts & materials/LiberationSans SDF Material_0.mat",
+    "shader": "Assets/Shader/TextMeshPro_Mobile_Distance Field.shader",
+    "is_shadergraph": false
+  },
+  "script_dynamic_load_types": {
+    "AudioClip": 3,
+    "Sprite": 16,
+    "TextAsset": 12,
+    "Texture2D": 1
+  },
+  "script_shader_find_literal_count": 2,
+  "script_shader_find_dynamic_count": 0,
+  "script_mentions_of_graph_materials": {},
+  "dummy_shader_stub_count": 0,
+  "dummy_shader_reconstruction_mentions": [
+    "Assets/Shader/UI_HeartSaturation.shader",
+    "Assets/Shader/UI_Multiply.shader"
+  ],
+  "import_prerequisites": {
+    "missing_packages": [
+      "com.unity.render-pipelines.high-definition",
+      "com.unity.render-pipelines.universal",
+      "com.unity.shadergraph"
+    ],
+    "required_versions": {
+      "com.unity.render-pipelines.high-definition": "17.0.4",
+      "com.unity.render-pipelines.universal": "17.0.4",
+      "com.unity.shadergraph": "17.0.4"
+    },
+    "precompiled_tmp_runtime_dll_present": true,
+    "precompiled_render_pipeline_runtime_dlls": [
+      "Unity.RenderPipeline.Universal.ShaderLibrary",
+      "Unity.RenderPipelines.Core.Runtime",
+      "Unity.RenderPipelines.Core.Runtime.Shared",
+      "Unity.RenderPipelines.GPUDriven.Runtime",
+      "Unity.RenderPipelines.Universal.2D.Runtime",
+      "Unity.RenderPipelines.Universal.Runtime",
+      "Unity.TextMeshPro"
+    ],
+    "custom_editor_gui_classes": [
+      "TMPro.EditorUtilities.TMP_SDFShaderGUI",
+      "TMPro.EditorUtilities.TMP_SDF_HDRPLitShaderGUI",
+      "TMPro.EditorUtilities.TMP_SDF_HDRPUnlitShaderGUI"
+    ],
+    "editor_assembly_markers": [],
+    "graph_rename_to_match_pristine_stub": [
+      "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shadergraph",
+      "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shadergraph",
+      "Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shadergraph"
+    ],
+    "note": "static import prerequisites only; Unity 6000.0.85f1 editor import remains PENDING"
+  },
+  "required_packages": {
+    "com.unity.render-pipelines.high-definition": {
+      "satisfied": false,
+      "required_version": "17.0.4",
+      "manifest_version": null,
+      "embedded_present": false,
+      "embedded_cs_files": 0
+    },
+    "com.unity.render-pipelines.universal": {
+      "satisfied": false,
+      "required_version": "17.0.4",
+      "manifest_version": null,
+      "embedded_present": false,
+      "embedded_cs_files": 0
+    },
+    "com.unity.shadergraph": {
+      "satisfied": false,
+      "required_version": "17.0.4",
+      "manifest_version": null,
+      "embedded_present": false,
+      "embedded_cs_files": 0
+    }
+  },
+  "fail_checks": [],
+  "warn_checks": [
+    {
+      "id": "GRAPH_WARNINGS_TextMeshPro_SRP_TMP_SDF-HDRP LIT",
+      "detail": "GRAPH_FILENAME_STEM_DIFFERS_UPSTREAM: file stem 'TextMeshPro_SRP_TMP_SDF-HDRP LIT' vs upstream 'TMP_SDF-HDRP LIT' (m_Path + stem gives 'TextMeshPro/SRP/TextMeshPro_SRP_TMP_SDF-HDRP LIT'); owner overlay flattened filename; GRAPH_GENERATED_NAME_MISMATCH: generated 'TextMeshPro/SRP/TextMeshPro_SRP_TMP_SDF-HDRP LIT' != stub declared 'TextMeshPro/SRP/TMP_SDF-HDRP LIT'"
+    },
+    {
+      "id": "GRAPH_WARNINGS_TextMeshPro_SRP_TMP_SDF-HDRP UNLIT",
+      "detail": "GRAPH_FILENAME_STEM_DIFFERS_UPSTREAM: file stem 'TextMeshPro_SRP_TMP_SDF-HDRP UNLIT' vs upstream 'TMP_SDF-HDRP UNLIT' (m_Path + stem gives 'TextMeshPro/SRP/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT'); owner overlay flattened fi; GRAPH_GENERATED_NAME_MISMATCH: generated 'TextMeshPro/SRP/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT' != stub declared 'TextMeshPro/SRP/TMP_SDF-HDRP UNLIT'"
+    },
+    {
+      "id": "GRAPH_WARNINGS_TextMeshPro_SRP_TMP_SDF-URP Lit",
+      "detail": "GRAPH_FILENAME_STEM_DIFFERS_UPSTREAM: file stem 'TextMeshPro_SRP_TMP_SDF-URP Lit' vs upstream 'TMP_SDF-URP Lit' (m_Path + stem gives 'TextMeshPro/SRP/TextMeshPro_SRP_TMP_SDF-URP Lit'); owner overlay flattened filenames; ; GRAPH_GENERATED_NAME_MISMATCH: generated 'TextMeshPro/SRP/TextMeshPro_SRP_TMP_SDF-URP Lit' != stub declared 'TextMeshPro/SRP/TMP_SDF-URP Lit'"
+    },
+    {
+      "id": "PACKAGE_PREREQS",
+      "detail": "packages required by graph targets are absent from manifest and Packages/: com.unity.render-pipelines.high-definition, com.unity.render-pipelines.universal, com.unity.shadergraph; 24 precompiled plugin DLL(s) include 7 render-pipeline/TMP runtime DLL(s); shader-only embed option has 0 C#/asmdef"
+    },
+    {
+      "id": "GRAPH_CUSTOM_EDITOR_GUI",
+      "detail": "graph targets request TMP ShaderGUI classes TMPro.EditorUtilities.TMP_SDFShaderGUI, TMPro.EditorUtilities.TMP_SDF_HDRPLitShaderGUI, TMPro.EditorUtilities.TMP_SDF_HDRPUnlitShaderGUI; no TMP/ShaderGraph editor assembly (.dll/.asmdef) is present in Assets or Packages"
+    }
+  ]
+}
