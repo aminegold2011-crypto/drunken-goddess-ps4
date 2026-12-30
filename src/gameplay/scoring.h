@@ -31,6 +31,8 @@
 #include <string_view>
 #include <vector>
 
+#include "gameplay/scoring_recovered.h"
+
 namespace dg::gameplay::scoring {
 
 // ---------------------------------------------------------------------------
@@ -662,14 +664,19 @@ struct ChoiceDialogModel {
   std::string left_text_en = "Title Screen";
   std::string right_text_key = "SYS_05BTN_TTL_000";
   std::string right_text_en = "New Game";
-  bool use_money = true;
-  bool retry_text_resolved = false; // U16: ResolveRetryButtonText native
+  // p07 U16: WB_GameOver constructs WB_Choise with UseMoney=false.
+  bool use_money = false;
+  // p07 U16: ResolveRetryButtonText hide byte +0x340 -> empty right label.
+  bool hide_retry_button = false;
+  // True when the retry label was resolved by recovered logic/hook (default).
+  bool retry_text_resolved = false;
   std::vector<ScoringEvent> events;
 };
 
 ChoiceDialogModel build_choice_dialog(const ScoringCatalog& catalog,
                                       std::string_view retry_text_override_key = "",
-                                      const ScoringHooks& hooks = ScoringHooks{});
+                                      const ScoringHooks& hooks = ScoringHooks{},
+                                      bool hide_retry_button = false);
 
 struct ResultScreenLayout {
   bool b_play_fade_in = true;
@@ -988,6 +995,8 @@ struct GrowthTransitionInput {
   bool skip = false;
   bool challenge_choice_only = false;
   std::string retry_text_override_key;
+  // p07 U16: ResolveRetryButtonText hide byte (+0x340) -> empty right label.
+  bool hide_retry_button = false;
   int max_ticks = 100000;
 };
 

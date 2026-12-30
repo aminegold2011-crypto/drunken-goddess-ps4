@@ -65,6 +65,17 @@ add_executable(dg_scoring_tests
 target_include_directories(dg_scoring_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/..")
 target_link_libraries(dg_scoring_tests PRIVATE dg_scoring dg_warnings)
 
+# p16/p07 recovered scoring runtime 408-vector conformance test.
+add_executable(dg_scoring_recovered_tests
+  test_scoring_recovered_vectors.cpp)
+target_include_directories(dg_scoring_recovered_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/..")
+target_compile_definitions(dg_scoring_recovered_tests PRIVATE
+  "DG_SCORING_VECTORS_PATH=\"${CMAKE_CURRENT_SOURCE_DIR}/../../analysis/gameplay/scoring_vectors.json\"")
+target_link_libraries(dg_scoring_recovered_tests PRIVATE
+  dg_scoring
+  dg_gameplay_data
+  dg_warnings)
+
 # r15 main-game session controller tests (b05 evidence tables, state flows,
 # bust/game-over/ending branches, deterministic full-round scenario).
 if(TARGET dg_gameplay_session)
@@ -91,6 +102,7 @@ if(NOT DG_TARGET_PS4)
     add_test(NAME gameplay.search_runtime COMMAND dg_search_runtime_tests)
   endif()
   add_test(NAME gameplay.scoring COMMAND dg_scoring_tests)
+  add_test(NAME gameplay.scoring_recovered COMMAND dg_scoring_recovered_tests)
   if(TARGET dg_gameplay_session_tests)
     add_test(NAME gameplay.session_controller COMMAND dg_gameplay_session_tests)
   endif()
