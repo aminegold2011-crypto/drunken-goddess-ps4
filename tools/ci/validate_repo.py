@@ -321,6 +321,21 @@ def detail_asset_pipeline_gate(output: str) -> str:
     return _clip(_last_line(output), 160) or "asset pipeline gate checked"
 
 
+def detail_bar_state_machine_validate(output: str) -> str:
+    m = re.search(
+        r"bar-state-machine validate: checks=(\d+) failures=(\d+) transitions=(\d+) "
+        r"vectors=(\d+)/(\d+) cites=(\d+) anchors=(\d+) scripts=(\S+) commands=(\S+)",
+        output,
+    )
+    if m:
+        return (
+            f"checks={m.group(1)} failures={m.group(2)} "
+            f"vectors={m.group(4)}/{m.group(5)} cites={m.group(6)} "
+            f"anchors={m.group(7)} scripts={m.group(8)} commands={m.group(9)}"
+        )
+    return _clip(_last_line(output), 160) or "bar state machine validated"
+
+
 def detail_powershell(script_count: Optional[int] = None) -> Callable[[str], str]:
     def _inner(output: str) -> str:
         scripts = len(re.findall(r"(?m)^OK \[", output))
@@ -596,6 +611,22 @@ def check_asset_pipeline_unittest(ctx: Context) -> CheckResult:
     return _cmd_check(
         ctx,
         ["tests/assets/test_check_asset_pipeline.py", "-v"],
+        detail_fn=detail_unittest,
+    )
+
+
+def check_bar_state_machine_validate(ctx: Context) -> CheckResult:
+    return _cmd_check(
+        ctx,
+        ["tools/gameplay/bar_state_machine/validate_bar_state_machine.py"],
+        detail_fn=detail_bar_state_machine_validate,
+    )
+
+
+def check_bar_state_machine_unittest(ctx: Context) -> CheckResult:
+    return _cmd_check(
+        ctx,
+        ["tests/gameplay/test_bar_state_machine.py", "-v"],
         detail_fn=detail_unittest,
     )
 
@@ -1237,6 +1268,8 @@ def build_checks() -> List[Check]:
         # Python checkers / self-tests
         Check("asset-pipeline-gate", "python", "tools/assets/check_asset_pipeline.py metadata + determinism + reader gate", check_asset_pipeline_gate),
         Check("asset-pipeline-unittest", "python", "tests/assets/test_check_asset_pipeline.py gate metadata checks", check_asset_pipeline_unittest),
+        Check("bar-state-machine-validate", "python", "tools/gameplay/bar_state_machine/validate_bar_state_machine.py recovered JSON + 46 trace vectors", check_bar_state_machine_validate),
+        Check("bar-state-machine-unittest", "python", "tests/gameplay/test_bar_state_machine.py deterministic simulator trace tests", check_bar_state_machine_unittest),
         Check("build-manifest-unittest", "python", "tests/assets/test_build_manifest.py synthetic builder tests", check_build_manifest_unittest),
         Check("build-game-bundle-unittest", "python", "tests/assets/test_build_game_bundle.py orchestrator tests", check_build_game_bundle_unittest),
         Check("dgpack-unittest", "python", "tools/assets/test_dgpack.py unit + fixture tests", check_dgpack_unittest),
