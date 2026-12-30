@@ -717,13 +717,21 @@ int SearchState::skill_rank(int skill_id) const {
 }
 
 int SearchState::count_unlocked_special_drinks(const Catalog& catalog) const {
-  int count = 0;
+  // Mirrors 0x144dcdac0: unlocked drinks are the TArray built from owned
+  // catalog Drinks; element filter + low-32-bit dedupe is shared with the
+  // recovered native counter.
+  std::vector<NativeDrinkElement> elements;
   for (const auto& drink : catalog.drinks) {
-    if (drink.is_special && owns_drink(drink.drink_id)) {
-      ++count;
-    }
+    if (!owns_drink(drink.drink_id)) continue;
+    NativeDrinkElement element;
+    element.present = true;
+    element.drink_id = drink.drink_id;
+    element.enabled = drink.enabled;
+    element.is_special = drink.is_special;
+    element.draw_only_by_transform = drink.draw_only_by_transform;
+    elements.push_back(element);
   }
-  return count;
+  return native_count_unique_special_drinks(elements);
 }
 
 SearchState make_initial_state(const Catalog& catalog) {
@@ -907,54 +915,120 @@ NativeAcquireOutput native_acquire_soul(const NativeAcquireInput& input) {
   return out;
 }
 
-NativeEligibilityOutcome native_soul_eligibility(const NativeEligibilityObject& object,
+int native_count_unique_special_drinks(const std::vector<NativeDrinkElement>& drinks) {
+  // 0x144dcdac0: null elements and elements with bIsEnabled==0 (+0x30),
+  // bIsSpecial==0 (+0x48) or bDrawOnlyByTransform!=0 (+0x49) are skipped.
+  // The TSet insert reads a 32-bit key at +0x34 (DrinkID), so keys that only
+  // differ in their upper 32 bits collide.
+  std::set<std::uint32_t> unique_ids;
+  for (const auto& drink : drinks) {
+    if (!drink.present) continue;
+    if (!drink.enabled) continue;
+    if (!drink.is_special) continue;
+    if (drink.draw_only_by_transform) continue;
+    unique_ids.insert(static_cast<std::uint32_t>(drink.drink_id));
+  }
+  return static_cast<int>(unique_ids.size());
+}
+
+NativeEligibilityOutcome native_soul_eligibility(const NativeEligibilityObject* object,
                                                  const NativeEligibilityInput& input) {
   NativeEligibilityOutcome out;
-  if (!object.enabled) {
+  // 0x144e2f630 test rdx, rdx / 0x144e2f639 cmp byte [obj+0x30], 0.
+  if (object == nullptr) {
+    out.deny = "null_object";
+    return out;
+  }
+  if (!object->enabled) {
     out.deny = "disabled";
     return out;
   }
-  if (object.category != 1 && input.acquired_value > 0) {
+  // 0x144e2f643: only exact byte [obj+0x3c] == 1 bypasses the owned-count
+  // lookup; non-null count clamps negative to 0, then > 0 rejects.
+  if (object->category != 1 && input.acquired_value > 0) {
     out.deny = "already_owned";
     return out;
   }
-  if (input.level < object.min_level) {
-    out.deny = "min_level";
-    return out;
+  // 0x144e2f667..0x144e2f68e + shared jne at 0x144e2f797: when progress is
+  // non-null and IsChallengeMode(progress) is true, reject if
+  // GrantKeyItems.Num() (soul+0x198) != 0; otherwise skip min level, allowed
+  // stages, RequiredLevelWinCount, +0x124 and RequiredTipID and jump to
+  // RequiredSoulIDs (r15b = 1).
+  const bool challenge_mode =
+      input.progress_present && (input.is_challenge_mode || input.final_level_flag);
+  const int grant_key_items_num =
+      object->grant_key_items_num != 0
+          ? object->grant_key_items_num
+          : (object->final_gate ? 1 : 0);
+  bool challenge_shortcut = false;
+  if (challenge_mode) {
+    if (grant_key_items_num != 0) {
+      out.deny = "challenge_grant_key_items";
+      return out;
+    }
+    challenge_shortcut = true;
+    out.challenge_shortcut = true;
   }
-  if (!object.stage_list.empty() &&
-      !contains_value(object.stage_list, input.level)) {
-    out.deny = "stage_list";
-    return out;
+  if (!challenge_shortcut) {
+    // Normal gates: MinGameLevel, AllowedGameLevels, RequiredLevelWinCount.
+    if (input.level < object->min_level) {
+      out.deny = "min_level";
+      return out;
+    }
+    if (!object->stage_list.empty() &&
+        !contains_value(object->stage_list, input.level)) {
+      out.deny = "stage_list";
+      return out;
+    }
+    if (input.phase < object->min_phase) {
+      out.deny = "min_phase";
+      return out;
+    }
+    // 0x144e2f6e4: if [obj+0x124] <= 0 skip the branch entirely; otherwise
+    // require non-null progress, copy progress UnlockedDrinks (+0x2e0/+0x2e8)
+    // and compare the 0x144dcdac0 unique count against the requirement.
+    int required_special = object->required_unlocked_special_drink_count;
+    if (required_special == 0 && object->challenge_gate) required_special = 1;
+    if (required_special > 0) {
+      if (!input.progress_present) {
+        out.deny = "required_unlocked_special_drink_count";
+        return out;
+      }
+      out.unique_special_drink_count =
+          native_count_unique_special_drinks(input.unlocked_drinks);
+      if (out.unique_special_drink_count < required_special) {
+        out.deny = "required_unlocked_special_drink_count";
+        return out;
+      }
+    }
   }
-  if (input.phase < object.min_phase) {
-    out.deny = "min_phase";
-    return out;
-  }
-  for (const std::uint64_t required_id : object.required_soul_ids) {
+  // RequiredSoulIDs: missing map entry, 0 and negative counts all reject.
+  for (const std::uint64_t required_id : object->required_soul_ids) {
     auto it = input.required_soul_counts.find(required_id);
     const int count = it == input.required_soul_counts.end() ? 0 : it->second;
-    if (count < 1) {
+    if (count <= 0) {
       out.deny = "required_soul";
       return out;
     }
   }
-  if (object.required_flag && !input.flag_satisfied) {
-    out.deny = "required_flag";
-    return out;
-  }
-  if (input.final_level_flag && object.final_gate) {
-    out.deny = "final_level_gate";
-    return out;
-  }
-  if (object.challenge_gate) {
-    // Blocker B01: obj+0x124 branch calls stubs 0x144dcdac0 / 0x14115d520.
-    out.challenge_gate_blocked = true;
-    out.deny = "challenge_gate_blocked";
-    return out;
+  // Flag gate only when not in the challenge shortcut: qword [obj+0x138]
+  // (RequiredTipID) != 0 requires non-null progress and predicate true.
+  if (!challenge_shortcut) {
+    const bool needs_tip = object->required_tip_id != 0 || object->required_flag;
+    if (needs_tip) {
+      if (!input.progress_present || !input.flag_satisfied) {
+        out.deny = "required_tip_id";
+        return out;
+      }
+    }
   }
   out.eligible = true;
   return out;
+}
+
+NativeEligibilityOutcome native_soul_eligibility(const NativeEligibilityObject& object,
+                                                 const NativeEligibilityInput& input) {
+  return native_soul_eligibility(&object, input);
 }
 
 NativeDrawOutput native_draw_search_assignments(const NativeDrawInput& input) {
@@ -1025,8 +1099,12 @@ NativeDrawOutput native_draw_search_assignments(const NativeDrawInput& input) {
     object.min_phase = spot.min_phase;
     object.required_soul_ids = spot.required_soul_ids;
     object.required_flag = spot.required_flag;
+    object.required_tip_id = spot.required_tip_id;
     object.final_gate = spot.final_gate;
+    object.grant_key_items_num = spot.grant_key_items_num;
     object.challenge_gate = spot.challenge_gate;
+    object.required_unlocked_special_drink_count =
+        spot.required_unlocked_special_drink_count;
     NativeEligibilityInput elig_input;
     elig_input.level = input.level;
     elig_input.phase = input.phase;
@@ -1034,6 +1112,9 @@ NativeDrawOutput native_draw_search_assignments(const NativeDrawInput& input) {
     elig_input.flag_satisfied = input.flag_satisfied;
     elig_input.acquired_value = spot.acquired_count;
     elig_input.required_soul_counts = input.acquired_soul_counts;
+    elig_input.progress_present = input.progress_present;
+    elig_input.is_challenge_mode = input.is_challenge_mode;
+    elig_input.unlocked_drinks = input.unlocked_drinks;
     const NativeEligibilityOutcome eligibility = native_soul_eligibility(object, elig_input);
     if (!eligibility.eligible) continue;
     if (spot.category == 0) {
@@ -1130,7 +1211,14 @@ NativeDrawOutput native_draw_search_assignments(const NativeDrawInput& input) {
 NativeBuildOutput native_build_search_assignments(
     const NativeDrawInput& input, const std::map<std::uint64_t, std::uint64_t>& slot_values) {
   NativeBuildOutput out;
-  const NativeDrawOutput draw = native_draw_search_assignments(input);
+  // 0x144e2a418 calls CRT rand() once; eax seeds both dwords of the seed pair
+  // and Draw consumes the evolving pair. When the caller supplies that rand
+  // result, use it as the draw LCG seed state.
+  NativeDrawInput draw_input = input;
+  if (input.crt_rand_value_valid) {
+    draw_input.seed_state = input.crt_rand_value;
+  }
+  const NativeDrawOutput draw = native_draw_search_assignments(draw_input);
   out.records = draw.records;
   out.final_state = draw.final_state;
   for (const auto& record : draw.records) {
@@ -1139,9 +1227,82 @@ NativeBuildOutput native_build_search_assignments(
     if (it->second == 0) continue;
     out.mapped_values.push_back(it->second);
   }
+  // 0x144e2a418 calls CRT rand() once; eax is stored to both seed-pair dwords
+  // at [rsp+0x90] and [rsp+0x94].
   out.seed_pair_equal = true;
   out.rand_calls = 1;
+  if (input.crt_rand_value_valid) {
+    out.seed_pair_from_crt_rand = true;
+    out.seed_pair_dword0 = input.crt_rand_value;
+    out.seed_pair_dword1 = input.crt_rand_value;
+  }
   return out;
+}
+
+NativeSeedInitOutput native_seed_init(const NativeSeedInitInput& input) {
+  NativeSeedInitOutput out;
+  // 0x144468824: -Deterministic jumps to fixed branch; 0x144468826 compares
+  // dead byte 0x1488140b9 (stored 0 at 0x14446874a) with dil=0 and never
+  // branches; 0x144468845: -FixedSeed jumps to fixed branch.
+  out.fixed_time_step_config = input.deterministic || input.use_fixed_time_step;
+  out.fixed_branch = input.deterministic || input.fixed_seed;
+  if (out.fixed_branch) {
+    // 0x144468869: mov byte [0x1488140b8], 1; r15d proven 0 -> ebx=edi=0.
+    out.fixed_flag_byte = 1;
+    out.crt_srand_seed = 0;
+    out.float_stream_seed = 0;
+  } else {
+    // 0x14446884b: mov byte [0x1488140b8], al (0); two QPC low dwords seed
+    // CRT srand (ebx) and the float stream (edi).
+    out.fixed_flag_byte = 0;
+    out.crt_srand_seed = input.qpc1_low32;
+    out.float_stream_seed = input.qpc2_low32;
+  }
+  return out;
+}
+
+NativeGuardedRunSeedOutcome native_guarded_run_seed(std::uint8_t fixed_flag_byte,
+                                                    std::uint32_t prior_srand_seed,
+                                                    std::uint32_t qpc_low32) {
+  NativeGuardedRunSeedOutcome out;
+  // 0x14132d516: cmp byte [0x1488140b8], 0; jne skips QPC + srand reseed.
+  if (fixed_flag_byte != 0) {
+    out.qpc_srand_called = false;
+    out.crt_srand_seed = prior_srand_seed;
+  } else {
+    out.qpc_srand_called = true;
+    out.crt_srand_seed = qpc_low32;
+  }
+  return out;
+}
+
+NativeFloatStream::NativeFloatStream(std::uint32_t seed) : state_(seed) {}
+
+std::uint32_t NativeFloatStream::next_state() {
+  // 0x1411a4074..0x1411a4088: state = state * 0x0BB38435 + 0x3619636B.
+  state_ = state_ * 0x0BB38435u + 0x3619636Bu;
+  return state_;
+}
+
+float native_float_stream_fraction(std::uint32_t state) {
+  // 0x1411a408e..0x1411a40ab: (state & 0x7FFFFF) | 0x3F800000, then
+  // v - truncf(v) -> [0, 1).
+  const std::uint32_t bits = (state & 0x7FFFFFu) | 0x3F800000u;
+  float value = 0.0f;
+  std::memcpy(&value, &bits, sizeof(value));
+  return value - std::trunc(value);
+}
+
+float NativeFloatStream::next_float() {
+  return native_float_stream_fraction(next_state());
+}
+
+NativeCrtRand::NativeCrtRand(std::uint32_t seed) : state_(seed) {}
+
+std::uint32_t NativeCrtRand::next() {
+  // Windows UCRT rand(): state = state * 214013 + 2531011; (state >> 16) & 0x7FFF.
+  state_ = state_ * 214013u + 2531011u;
+  return (state_ >> 16) & 0x7FFFu;
 }
 
 NativeCounterOutcome native_on_update_alcohol(const NativeAlcoholRule& rule, int& max_search_count,
@@ -1627,30 +1788,56 @@ SoulAvailability evaluate_soul_availability(const Catalog& catalog, const Search
   const int acquired_count = state.acquired_soul_count(soul.soul_id);
   const bool unique = soul.category == SoulCategory::Unique;
   out.already_owned = state.owns_soul(soul.soul_id);
-  // Native eligibility 0x144e2f600: category 1 (Unique) ignores the acquired
-  // count; other categories with count > 0 are ineligible. Negative counts pass.
-  if (!unique && acquired_count > 0) {
-    out.reasons.push_back("already_owned");
-  }
+  // Native eligibility 0x144e2f600: disabled rejects; only category 1
+  // (Unique) ignores the acquired count; other categories with count > 0 are
+  // ineligible (negative counts clamp to 0 and pass).
   if (!soul.enabled) {
     out.reasons.push_back("disabled");
   }
-  // Native eligibility reads level/phase/flags/RequiredSoulIDs; AppearOn is
-  // consumed by Draw pass 1 and interact scripts, not by 0x144e2f600.
+  if (!unique && acquired_count > 0) {
+    out.reasons.push_back("already_owned");
+  }
+  // AppearOn is consumed by Draw pass 1 and interact scripts, not by
+  // 0x144e2f600. In challenge mode (IsChallengeMode(progress), host exposes
+  // state.challenge_mode) the normal gates are skipped; a non-empty
+  // AcquireEffect.GrantKeyItems rejects; RequiredSoulIDs still applies.
+  const bool challenge_shortcut = state.challenge_mode;
+  if (challenge_shortcut && !soul.acquire_effect.grant_key_items.empty()) {
+    out.reasons.push_back("challenge_grant_key_items");
+  }
   if (soul.appear_condition.present) {
     const auto& cond = soul.appear_condition;
-    if (cond.min_game_level > 0 && state.game_level < cond.min_game_level) {
-      out.reasons.push_back("min_game_level");
-    }
-    if (!cond.allowed_game_levels.empty() &&
-        !contains_value(cond.allowed_game_levels, state.game_level)) {
-      out.reasons.push_back("allowed_game_levels");
-    }
-    if (cond.required_level_win_count > 0 && state.level_win_count < cond.required_level_win_count) {
-      out.reasons.push_back("required_level_win_count");
-    }
-    if (cond.min_phase > 0 && state.search_phase < cond.min_phase) {
-      out.reasons.push_back("min_phase");
+    if (!challenge_shortcut) {
+      if (cond.min_game_level > 0 && state.game_level < cond.min_game_level) {
+        out.reasons.push_back("min_game_level");
+      }
+      if (!cond.allowed_game_levels.empty() &&
+          !contains_value(cond.allowed_game_levels, state.game_level)) {
+        out.reasons.push_back("allowed_game_levels");
+      }
+      // Recovered +0x120 is RequiredLevelWinCount compared to the phase arg
+      // (progress+0x274 CurrentLevelWinCount; host state.level_win_count).
+      if (cond.required_level_win_count > 0 &&
+          state.level_win_count < cond.required_level_win_count) {
+        out.reasons.push_back("required_level_win_count");
+      }
+      if (cond.min_phase > 0 && state.level_win_count < cond.min_phase) {
+        out.reasons.push_back("min_phase");
+      }
+      if (cond.required_unlocked_special_drink_count > 0 &&
+          state.count_unlocked_special_drinks(catalog) <
+              cond.required_unlocked_special_drink_count) {
+        out.reasons.push_back("required_unlocked_special_drink_count");
+      }
+      if (!cond.required_tip_id.empty() && !state.has_tip(cond.required_tip_id)) {
+        out.reasons.push_back("required_tip_id");
+      }
+      if (cond.required_flag && !state.final_flag_satisfied) {
+        out.reasons.push_back("required_flag");
+      }
+      if (state.final_level_flag && cond.final_level_gate) {
+        out.reasons.push_back("final_level_gate");
+      }
     }
     for (const auto required : cond.required_soul_ids) {
       const bool owned = state.acquired_soul_count(required) >= 1;
@@ -1662,19 +1849,6 @@ SoulAvailability evaluate_soul_availability(const Catalog& catalog, const Search
       if (!satisfied) {
         out.reasons.push_back("required_soul");
       }
-    }
-    if (cond.required_unlocked_special_drink_count > 0 &&
-        state.count_unlocked_special_drinks(catalog) < cond.required_unlocked_special_drink_count) {
-      out.reasons.push_back("required_unlocked_special_drink_count");
-    }
-    if (!cond.required_tip_id.empty() && !state.has_tip(cond.required_tip_id)) {
-      out.reasons.push_back("required_tip_id");
-    }
-    if (cond.required_flag && !state.final_flag_satisfied) {
-      out.reasons.push_back("required_flag");
-    }
-    if (state.final_level_flag && cond.final_level_gate) {
-      out.reasons.push_back("final_level_gate");
     }
   }
   const bool reference = out.reasons.empty();

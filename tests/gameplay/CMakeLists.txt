@@ -57,6 +57,15 @@ target_compile_definitions(dg_search_p06_vectors_tests PRIVATE
 target_link_libraries(dg_search_p06_vectors_tests PRIVATE
   dg_search_collection dg_gameplay_data dg_warnings)
 
+# p16 agent-46 recovered C02/C09 vectors: 44 agent-12 + 45 agent-2
+# eligibility, 10 special-drink dedup, 8 seed-init truth rows, 4 UCRT vectors.
+add_executable(dg_search_p16_agent46_vectors_tests p16_agent46_c02_c09.cpp)
+target_include_directories(dg_search_p16_agent46_vectors_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/..")
+target_compile_definitions(dg_search_p16_agent46_vectors_tests PRIVATE
+  "DG_P16_AGENT46_VECTORS_PATH=\"${CMAKE_CURRENT_SOURCE_DIR}/../../analysis/gameplay/p16_agent46_c02_c09_vectors.json\"")
+target_link_libraries(dg_search_p16_agent46_vectors_tests PRIVATE
+  dg_search_collection dg_gameplay_data dg_warnings)
+
 # r18 search-mode/collection runtime adapter tests (requires dg_save from root).
 if(TARGET dg_search_runtime)
   add_executable(dg_search_runtime_tests test_search_runtime.cpp)
@@ -191,6 +200,7 @@ if(NOT DG_TARGET_PS4)
   add_test(NAME gameplay.rules COMMAND dg_gameplay_rules_tests)
   add_test(NAME gameplay.search_collection COMMAND dg_search_collection_tests)
   add_test(NAME gameplay.search_p06_vectors COMMAND dg_search_p06_vectors_tests)
+  add_test(NAME gameplay.search_p16_agent46_vectors COMMAND dg_search_p16_agent46_vectors_tests)
   if(TARGET dg_search_runtime_tests)
     add_test(NAME gameplay.search_runtime COMMAND dg_search_runtime_tests)
   endif()
