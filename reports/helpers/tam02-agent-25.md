@@ -254,3 +254,86 @@ the final files (results above are from the final tree).
   files (LanguageSettings, ProfileManager, MassageStateManager, PointerOver,
   PointerOver2, MSGInfoController, VibrationAnimation, TargetGroupFader,
   GambleRoulette) are outside this delivery.
+
+## Session 2 addendum (2026-12-30T16:19Z) - 2 additional disjoint overrides
+
+### Summary (session 2)
+
+Extended branch `agent-25/help-tam02` with 2 further full-file IL-reconstructed
+overrides on top of the 9 from the first delivery (11 total):
+
+| File | Errors (newpass7) | Markers raw -> override | Confidence |
+|---|---:|---:|---|
+| `Reception/UI/HeartGauge.cs` | 1 -> 0 | 20 -> 0 | medium-high |
+| `TMPro/Examples/TMP_UiFrameRateCounter.cs` | 1 -> 0 | 18 -> 0 | medium |
+
+Both were claimed as abandoned/unclaimed in `#tam02` at 16:13:35Z after checking
+all pushed `origin/agent-*/help-tam02` branches and chat claims. No STOP reply was
+received before delivery. The 9 prior overrides are unchanged.
+
+### Findings (session 2)
+
+- `HeartGauge.SetValue` IL (RVA 0xd856c) shows explicit first-call branch
+  (`targetFill < 0f`: immediate assign shown=target + `ApplyShown`), tween branch
+  with `DOTween.To(getter, setter, 1f, 5f).SetEase(Ease.OutQuad)` (`FillTweenDuration`
+  const 5f, Ease 6 = OutQuad), setter lambda b__1 doing `Clamp01(t)` linear interpolation
+  of `shownFill` and (when `numberTweened`) `shownValue` + `ApplyShown`, and
+  `OnDestroy` killing `fillTween`. Getter b__13_0 IL is `ldc.i4 0` => `() => 0f`.
+- The two lost calls `@180433350` in the tween-branch guard were reconstructed as
+  `Mathf.Approximately(targetFill, clamped) && Mathf.Approximately(targetValue, numericValue)`:
+  `targetValue` is otherwise write-only, and the same two-call `@180433350` pattern
+  guards float equality in `WRMY.Lobby.BreathingMesh.Set`. The lost indirect
+  `Func<float,string>` invoke in `ApplyShown` is `format(shownValue)`.
+- `HeartGauge.shownValue` is declared `internal` instead of `private`: raw
+  `StatusHeartsUI.cs` lines 242/287 access `heartGauge.shownValue` directly (Cpp2IL
+  flattened the public `ShownValue` getter), causing its 2 CS0122 baseline errors.
+  `internal` preserves the public API, avoids Unity serializing a public field, and
+  clears those 2 CS0122 errors as a bonus (StatusHeartsUI.cs: 2 -> 0, no edit needed).
+- `TMP_UiFrameRateCounter` IL (Awake 0xc3960, Start 0xc3ac8, Update 0xc3af4,
+  Set_FrameCounter_Position 0xc3d04) pins font/material resource names, 1000 target
+  framerate, 36f font size, NoWrap/isOverlay, SetParent(false), SetText(format,fps,ms),
+  explicit color tag strings, and alignment enum literals 257/1025/260/1028 =
+  TopLeft/BottomLeft/TopRight/BottomRight. Lost constants at `[181F44CE0]` were
+  reconstructed as 30f yellow threshold and 1e-5f Mathf.Max epsilon (red check 10f is
+  explicit IL), matching agent-14's TMP_FrameCounter delivery; corner vectors
+  (0,1)/(0,0)/(1,1)/(1,0) reconstructed for the single dropped Vector2 temp per case.
+  A leading lost guard `[1829A752E]` in Update converges on the same body in both
+  branches and was omitted exactly like agent-14's TMP_FrameCounter.
+
+### Changes (session 2)
+
+- Added `taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/UI/HeartGauge.cs`
+  (2,215 B, 101 lines, SHA256 `cc1ce99113bf605b19aae74b96641df50c00ae82499c67af09637f290529f1d7`).
+- Added `taming/overrides/Assets/Scripts/Assembly-CSharp/TMPro/Examples/TMP_UiFrameRateCounter.cs`
+  (3,279 B, 119 lines, SHA256 `0e6b2f5d91f6c8e5e8ef3ddda954ec8d8250d859a360eee8f532c087c5d85aa6`).
+- Updated `taming/overrides/MANIFEST.agent-25.json`: 11 `files` entries,
+  raw/override hashes and marker counts, `verification_newpass7_session2` block.
+
+### Verification (session 2)
+
+Harness: `python C:\\taming\\tools\\compile_acs.py` (dotnet SDK 10.0.405 Roslyn
+csc.dll, `-langversion:9.0`, 388 sources, 168 refs), tree = `C:\\taming\\newpass7`
+(scripts artifact 18248389564, 388 files) + all 11 agent-25 overrides.
+
+- Baseline `C:\\taming\\newpass7`: **17,031 errors / 282 files**.
+- After 11 agent-25 overrides: **16,955 errors / 271 files** (delta **-76 errors, -11
+  files**; 0 regressions in any other file).
+- Per-file delta: HeartGauge 1->0, TMP_UiFrameRateCounter 1->0, StatusHeartsUI 2->0
+  (bonus via internal shownValue), plus the 9 prior files (ButtonLabelDim 11,
+  MassageProgress 16, PCPowerToggle 4, SMBarController 4, SMChoiceIcon 11,
+  SensitivesManager 7, UISlideController 4, UIText 15) -> 0.
+- Markers regex audit (`//IL_`, `NoteDecompilerIssue`, `Unmanaged memory load:`,
+  `Method not found`, `Indirect call`, `Indirect jump`, `Cpp2IL`, `_002Ector`)
+  on both new overrides: **0 matches**.
+- Intermediate failure found and fixed before final run: first overlay compile was
+  16,958/273 with HeartGauge 1 CS0246 (missing `using DG.Tweening.Core;` for
+  `DOSetter<float>`); added the using and widened `shownValue` to internal, then
+  recompiled to 16,955/271.
+
+### Handoff / Next steps (session 2)
+
+- Owner agent-59 can lift the 2 new files from `agent-25/help-tam02` (plus manifest)
+  onto the integrated tree; both are marker-clean and compile 0 errors on newpass7.
+- Remaining medium-confidence items for native second-pass verification: HeartGauge
+  `Mathf.Approximately` guard inference; TMP_UiFrameRateCounter threshold 30f,
+  epsilon 1e-5f and corner-anchor Vector2 constants (all lost in recovered DLL IL).

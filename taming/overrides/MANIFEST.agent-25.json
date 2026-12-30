@@ -14,9 +14,11 @@
       "ButtonLabelDim.cs",
       "SMChoiceIcon.cs",
       "UIText.cs",
-      "MassageProgress.cs"
+      "MassageProgress.cs",
+      "Reception/UI/HeartGauge.cs",
+      "TMPro/Examples/TMP_UiFrameRateCounter.cs"
     ],
-    "note": "Agent-25 helper slice: 9 Assembly-CSharp scripts disjoint from agent-37 dropped set (LanguageSettings, ProfileManager, MassageStateManager, PointerOver, PointerOver2, MSGInfoController, VibrationAnimation, TargetGroupFader, GambleRoulette) and from owner/other helper claims. All 9 verified 0 Roslyn errors and 0 recovery markers.",
+    "note": "Agent-25 helper slice: 9 Assembly-CSharp scripts disjoint from agent-37 dropped set (LanguageSettings, ProfileManager, MassageStateManager, PointerOver, PointerOver2, MSGInfoController, VibrationAnimation, TargetGroupFader, GambleRoulette) and from owner/other helper claims. All 9 verified 0 Roslyn errors and 0 recovery markers. Session 2 (16:2xZ): added Reception/UI/HeartGauge.cs and TMPro/Examples/TMP_UiFrameRateCounter.cs; HeartGauge widening shownValue internal also clears StatusHeartsUI.cs 2 CS0122 errors.",
     "unresolved_in_my_slice": []
   },
   "baseline": {
@@ -399,6 +401,81 @@
       "source_basis": "IL: Find scans DataManager.instance.nowPlayer.massageParts for part==part; GetLevel/GetExp null fallbacks 1/0; IsMaxLevel level>=MassageActionTable.GetMaxLevel(part); GetExpToNext returns LevelUpExp[level-1] if level<maxLevel else 0; AddExp clamps actionNumber to 1..ActionExp.Length, adds ActionExp[n-1], loops while level<maxLevel subtracting LevelUpExp[level-1] when exp>=threshold, sets exp=0 when maxLevel reached (incl. already max); SetLevel clamps 1..maxLevel and resets exp=0; GetOrCreate creates MassagePartProgress, assigns part, adds to nowPlayer.massageParts. ActionExp/LevelUpExp arrays carried over verbatim from raw baseline.",
       "hypotheses_or_uncertainty": "Cpp2IL-inlined List<T> internals (_items/_size/_version/AddWithResize, enumerator pointers) replaced with standard List<T>.Add/foreach; behavior matches the inlined checks seen in IL. MassagePartProgress default level=1/exp=0 from its own raw class initializer.",
       "confidence": "high"
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/UI/HeartGauge.cs",
+      "override_path_in_slice": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/UI/HeartGauge.cs",
+      "action": "replace",
+      "status": "repaired_verified",
+      "session": "session2",
+      "errors_before": 1,
+      "error_codes_before": {
+        "CS0019": 1
+      },
+      "errors_after": 0,
+      "raw_baseline": {
+        "bytes": 4337,
+        "sha256": "ae40935bba78f21c6d46e332d9819db34064f9e41a70e5d5bf046107b05d5578",
+        "matches_new_export_raw": true,
+        "markers": {
+          "il_markers": 7,
+          "note_decompiler_issue": 3,
+          "method_not_found": 2,
+          "unmanaged_memory_load": 0
+        }
+      },
+      "override": {
+        "bytes": 2215,
+        "sha256": "cc1ce99113bf605b19aae74b96641df50c00ae82499c67af09637f290529f1d7",
+        "markers": {},
+        "lines": 101
+      },
+      "methods_reconstructed": [
+        "SetValue",
+        "ApplyShown",
+        "OnDestroy"
+      ],
+      "source_basis": "IL (ilspycmd -il -t Reception.UI.HeartGauge, RVA SetValue=0xd856c, ApplyShown=0xd8850, OnDestroy=0xd892c, ctor=0xd896c): fields/Tooltips/const FillTweenDuration=5f/targetFill init -1f/numberTweened init true/targetValue/shownFill/shownValue/format/fillTween and property ShownValue from metadata. SetValue: format=formatter; numberTweened=tweenNumber; clamped=Clamp01(fill01) (0f>fill01 -> 0; fill01>1 -> 1); if targetFill<0 immediate branch sets targetFill=clamped,targetValue=numericValue,shownFill=clamped,shownValue=numericValue,ApplyShown(),return; else guard (two calls @180433350) then targetFill=clamped,targetValue=numericValue,startFill=shownFill,startValue=shownValue, fillTween?.Kill(), if(!numberTweened) shownValue=numericValue, DOTween.To(getter, setter, 1f, 5f).SetEase(Ease.OutQuad) stored in fillTween. Getter lambda b__13_0 returns 0. Setter b__1(float t): Clamp01(t); shownFill=startFill+(clamped-startFill)*t01; if(numberTweened){Clamp01(t); shownValue=startValue+(numericValue-startValue)*t01}; ApplyShown(). ApplyShown: if(fillImage!=null) fillImage.fillAmount=shownFill; if(valueText!=null && format!=null) valueText.text=format(shownValue). OnDestroy: if(fillTween!=null) fillTween.Kill().",
+      "hypotheses_or_uncertainty": "1) Missing calls @180433350 are reconstructed as Mathf.Approximately(targetFill, clamped) && Mathf.Approximately(targetValue, numericValue) (early return on unchanged target). Evidence: targetValue is otherwise write-only, and the same @180433350 pattern appears for float comparisons in WRMY.Lobby.BreathingMesh.Set (bottom/factor equality guard). 2) ApplyShown lost indirect Func<float,string> call: reconstructed as format(shownValue), the only numeric gauge value. 3) Access widening: shownValue declared internal instead of private because raw StatusHeartsUI.cs accesses heartGauge.shownValue directly (Cpp2IL flattened the public ShownValue property getter); internal avoids Unity serialization of a public field and clears StatusHeartsUI.cs 2 CS0122 errors -> 0 (bonus, no regression). 4) Getter lambda returns 0f from IL ldc.i4.0 (F4/I4 mismatch marker); tween duration 5f and Ease enum 6 (OutQuad) are explicit IL literals.",
+      "confidence": "medium-high"
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/TMPro/Examples/TMP_UiFrameRateCounter.cs",
+      "override_path_in_slice": "taming/overrides/Assets/Scripts/Assembly-CSharp/TMPro/Examples/TMP_UiFrameRateCounter.cs",
+      "action": "replace",
+      "status": "repaired_verified",
+      "session": "session2",
+      "errors_before": 1,
+      "error_codes_before": {
+        "CS0019": 1
+      },
+      "errors_after": 0,
+      "raw_baseline": {
+        "bytes": 5477,
+        "sha256": "af3891a8240e36946efe91a23d3c120a4d2c0f7391d2478acbb03fca3a97ce14",
+        "matches_new_export_raw": true,
+        "markers": {
+          "il_markers": 6,
+          "note_decompiler_issue": 4,
+          "unmanaged_memory_load": 4,
+          "method_not_found": 0
+        }
+      },
+      "override": {
+        "bytes": 3279,
+        "sha256": "0e6b2f5d91f6c8e5e8ef3ddda954ec8d8250d859a360eee8f532c087c5d85aa6",
+        "markers": {},
+        "lines": 119
+      },
+      "methods_reconstructed": [
+        "Awake",
+        "Start",
+        "Update",
+        "Set_FrameCounter_Position"
+      ],
+      "source_basis": "IL (ilspycmd -il -t TMPro.Examples.TMP_UiFrameRateCounter, Awake RVA 0xc3960, Start 0xc3ac8, Update 0xc3af4, Set_FrameCounter_Position 0xc3d04, ctor 0xc3f34): Awake if(enabled){Application.targetFrameRate=1000; new GameObject(\"Frame Counter\"); AddComponent<RectTransform>() -> m_frameCounter_transform; SetParent(transform,false); AddComponent<TextMeshProUGUI>() -> m_TextMeshPro; Resources.Load<TMP_FontAsset>(\"Fonts & Materials/LiberationSans SDF\"); Resources.Load<Material>(\"Fonts & Materials/LiberationSans SDF - Overlay\"); textWrappingMode=NoWrap; fontSize=36f; isOverlay=true; Set_FrameCounter_Position(AnchorPosition); last_AnchorPosition=AnchorPosition}. Start: m_LastInterval=Time.realtimeSinceStartup; m_Frames=0. Update: if(AnchorPosition!=last_AnchorPosition) Set_FrameCounter_Position; m_Frames++; last_AnchorPosition=AnchorPosition; timeNow=Time.realtimeSinceStartup; if(timeNow>m_LastInterval+UpdateInterval){fps=m_Frames/(timeNow-m_LastInterval); ms=1000f/Mathf.Max(fps,<const>); color tag from fps comparisons (strings <color=yellow>/<color=red>/<color=green> explicit IL); m_TextMeshPro.SetText(htmlColorTag+fpsLabel, fps, ms); m_LastInterval=timeNow; m_Frames=0}. Set_FrameCounter_Position: switch on enum with explicit IL alignment codes 257=TopLeft, 1025=BottomLeft, 260=TopRight, 1028=BottomRight, each setting pivot, anchorMin, anchorMax, anchoredPosition from a single Vector2 temp; default no-op.",
+      "hypotheses_or_uncertainty": "IL-loss items reconstructed: (1) Update has three Unmanaged memory load [181F44CE0] placeholders: Mathf.Max epsilon reconstructed as 0.00001f and yellow threshold as 30f (red condition 10f is explicit IL), matching sibling TMP_FrameCounter reconstruction delivered by agent-14; comparison direction explicit in IL (fps>threshold -> yellow, 10>fps -> red, else green). (2) Set_FrameCounter_Position Vector2 constant loads were dropped by Cpp2IL (single uninitialized Vector2 local applied to all four RectTransform properties per case); reconstructed as corner anchors (0,1)/(0,0)/(1,1)/(1,0) for pivot/anchorMin/anchorMax/anchoredPosition. (3) Leading Unmanaged memory load [1829A752E] guard in Update converges on the same body in both branches and was omitted like agent-14 TMP_FrameCounter. (4) SetAnchor private helper factors the four identical property assignments; behavior identical.",
+      "confidence": "medium"
     }
   ],
   "unresolved": [],
@@ -435,5 +512,88 @@
     },
     "compile_returncode": 1,
     "compile_returncode_reason": "Non-zero exit is caused by 18,293 pre-existing errors in 290 other files outside this slice; every delivered override file contributes 0 errors."
+  },
+  "verification_newpass7_session2": {
+    "tree": "C:\\taming\\newpass7 (388 candidate scripts) + 11 agent-25 overrides (9 previous + 2 new)",
+    "command": "python C:\\taming\\tools\\compile_acs.py --src C:\\taming-work\\ov25 --out C:\\taming-work\\ov25.json --log C:\\taming-work\\ov25.log",
+    "csc": "dotnet SDK 10.0.405 Roslyn csc.dll, -langversion:9.0, 388 sources, 168 refs (Unity6000 managed + Assets/Plugins + GameAssemblies)",
+    "baseline": {
+      "errors": 17031,
+      "files_with_errors": 282
+    },
+    "after_all_11_agent25_overrides": {
+      "errors": 16955,
+      "files_with_errors": 271
+    },
+    "delta": {
+      "errors": -76,
+      "files": -11
+    },
+    "per_file_changed": {
+      "Reception/UI/HeartGauge.cs": {
+        "before": 1,
+        "after": 0
+      },
+      "Reception/UI/StatusHeartsUI.cs": {
+        "before": 2,
+        "after": 0,
+        "note": "bonus cleared by internal shownValue on HeartGauge"
+      },
+      "TMPro/Examples/TMP_UiFrameRateCounter.cs": {
+        "before": 1,
+        "after": 0
+      },
+      "ButtonLabelDim.cs": {
+        "before": 11,
+        "after": 0
+      },
+      "MassageProgress.cs": {
+        "before": 16,
+        "after": 0
+      },
+      "PCPowerToggle.cs": {
+        "before": 4,
+        "after": 0
+      },
+      "SMBarController.cs": {
+        "before": 4,
+        "after": 0
+      },
+      "SMChoiceIcon.cs": {
+        "before": 11,
+        "after": 0
+      },
+      "SensitivesManager.cs": {
+        "before": 7,
+        "after": 0
+      },
+      "UISlideController.cs": {
+        "before": 4,
+        "after": 0
+      },
+      "UIText.cs": {
+        "before": 15,
+        "after": 0
+      }
+    },
+    "regressions_elsewhere": 0,
+    "intermediate_failure_fixed": "First pass after overlay: HeartGauge 1 CS0246 (missing using DG.Tweening.Core for DOSetter<float>) and HeartGauge still private shownValue caused no direct error but StatusHeartsUI 2 CS0122 remained; fixed both (using + internal shownValue) then recompiled to 16955/271.",
+    "markers_after": {
+      "HeartGauge.cs": 0,
+      "TMP_UiFrameRateCounter.cs": 0,
+      "all_11_overrides": 0
+    },
+    "session2_new_overrides": {
+      "Reception/UI/HeartGauge.cs": {
+        "errors": "1->0",
+        "markers": "20->0",
+        "sha256": "cc1ce99113bf605b19aae74b96641df50c00ae82499c67af09637f290529f1d7"
+      },
+      "TMPro/Examples/TMP_UiFrameRateCounter.cs": {
+        "errors": "1->0",
+        "markers": "18->0",
+        "sha256": "0e6b2f5d91f6c8e5e8ef3ddda954ec8d8250d859a360eee8f532c087c5d85aa6"
+      }
+    }
   }
 }
