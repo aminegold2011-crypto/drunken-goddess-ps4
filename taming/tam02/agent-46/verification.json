@@ -1,0 +1,64 @@
+{
+  "agent": 46,
+  "task": "tam02",
+  "timestamp_utc": "2026-12-30T15:58:30.626903Z",
+  "baseline": {
+    "files": 388,
+    "refs": 168,
+    "errors": 17031,
+    "files_with_errors": 282
+  },
+  "with_overrides": {
+    "files": 388,
+    "refs": 168,
+    "errors": 16993,
+    "files_with_errors": 278,
+    "exit_code": 1
+  },
+  "delta": {
+    "errors_fixed": 38,
+    "files_cleared": 4
+  },
+  "per_file": [
+    {
+      "file": "Reception/Controllers/TurnManager.cs",
+      "baseline_errors": 11,
+      "after_errors": 0,
+      "sha256": "fff2df114f71722cf627ba3316eaae0ff4bf857c9910a98b45804485915e2f61"
+    },
+    {
+      "file": "Reception/Utils/DanaVoiceManager.cs",
+      "baseline_errors": 8,
+      "after_errors": 0,
+      "sha256": "9f78ba204bb101b58ecb7bf78e2a58b4e887ad5cc8ee33e9f1cee06e5d89a770"
+    },
+    {
+      "file": "Reception/Utils/TurnManagerDebugUI.cs",
+      "baseline_errors": 8,
+      "after_errors": 0,
+      "sha256": "3f415c92edeff8179ffb725d01ab8a67c607cf8484233b3390ba0709bd2bd59d"
+    },
+    {
+      "file": "Reception/Utils/ReceptionSfxManager.cs",
+      "baseline_errors": 11,
+      "after_errors": 0,
+      "sha256": "9917e655b2695a6d596008ac5872ab76e85157802823d35d8046a4b49b726c84"
+    }
+  ],
+  "remaining_claimed": [
+    "Reception/Controllers/DanaAssShakeVisual.cs",
+    "Reception/Utils/SequenceDemo.cs",
+    "Reception/UI/GuestInfoRow.cs",
+    "Reception/Data/GameState.cs",
+    "PussyCutNarration.cs",
+    "PlayerManager.cs",
+    "PointerOver3.cs",
+    "WRMY/Lobby/LockedHint.cs",
+    "TMPro/Examples/TMP_TextSelector_A.cs",
+    "TMPro/Examples/Benchmark01_UGUI.cs",
+    "MassageGaugeUI.cs",
+    "WRMY/Lobby/BlockedSpot.cs",
+    "LockerMiniGame/TimerGauge.cs"
+  ],
+  "reproduce": "python C:\\taming\\tools\\compile_acs.py --src C:\\taming\\worktree --out C:\\taming\\wt.json --log C:\\taming\\wt.log --plugins C:\\taming\\scripts\\inner\\Assets\\Plugins --aux C:\\taming\\export\\extracted\\taming\\AuxiliaryFiles\\GameAssemblies"
+}

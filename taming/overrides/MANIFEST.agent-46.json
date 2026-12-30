@@ -1,0 +1,88 @@
+{
+  "agent": 46,
+  "task": "tam02",
+  "role": "helper",
+  "branch": "agent-46/help-tam02",
+  "status": "partial",
+  "baseline": {
+    "working_baseline": "agent-36 newpass7 (388 .cs)",
+    "file_count": 388,
+    "ref_count": 168,
+    "errors": 17031,
+    "files_with_errors": 282
+  },
+  "harness": {
+    "compile_acs": "C:\\taming\\tools\\compile_acs.py",
+    "unity_refs": "C:\\Unity6000\\Editor\\Data\\Managed (Unity 6000.0.85f1)",
+    "plugins": "C:\\taming\\scripts\\inner\\Assets\\Plugins",
+    "aux_assemblies": "C:\\taming\\export\\extracted\\taming\\AuxiliaryFiles\\GameAssemblies",
+    "il": "C:\\taming\\work\\il\\Assembly-CSharp.il (Cpp2IL dump)",
+    "note": "local full-tree compile of newpass7 with overrides overlaid: 16993 errors / 278 files (warnings CS0436 ignored)"
+  },
+  "override_root": "taming/overrides/Assets/Scripts/Assembly-CSharp",
+  "overrides": [
+    {
+      "file": "Reception/Controllers/TurnManager.cs",
+      "baseline_errors": 11,
+      "after_errors": 0,
+      "confidence": "high",
+      "methods": [
+        "OnTurnEnded",
+        "OnGameEnded",
+        "EndTurn",
+        "EndGame",
+        "FormatTime"
+      ],
+      "summary": "Restored compiler-generated event add/remove accessors (m_OnTurnEnded/m_OnGameEnded +=/-= value); EndTurn now logs TurnNumber and remaining mm:ss computed from GameState.timeLeftSeconds and invokes m_OnTurnEnded(secondsToConsume); EndGame bool/null/obfuscated sign-bit expressions reduced to direct equivalents; shopState uses public property.",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Controllers/TurnManager.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/TurnManager.cs",
+      "sha256": "fff2df114f71722cf627ba3316eaae0ff4bf857c9910a98b45804485915e2f61",
+      "bytes": 12464
+    },
+    {
+      "file": "Reception/Utils/DanaVoiceManager.cs",
+      "baseline_errors": 8,
+      "after_errors": 0,
+      "confidence": "high",
+      "methods": [
+        "Awake",
+        "PlayRandomCustomerTouch",
+        "SyncFellatioLoop"
+      ],
+      "summary": "Awake rebuilds clipMap from voiceClips entries and collects keys starting with 'dana.customer_touch' into customerTouchKeys (loop over entries); PlayRandomCustomerTouch uses list.Count; SyncFellatioLoop assigns loopSrc.clip (unresolved native setter @181B31120) and clears it when no clip.",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Utils/DanaVoiceManager.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/Reception/Utils/DanaVoiceManager.cs",
+      "sha256": "9f78ba204bb101b58ecb7bf78e2a58b4e887ad5cc8ee33e9f1cee06e5d89a770",
+      "bytes": 6056
+    },
+    {
+      "file": "Reception/Utils/TurnManagerDebugUI.cs",
+      "baseline_errors": 8,
+      "after_errors": 0,
+      "confidence": "medium-high",
+      "methods": [
+        "OnGUI"
+      ],
+      "summary": "Restored early-return when Screen.height-20 < 700; BeginArea uses screen-inset Rect (Cpp2IL lost Rect literal); labels interpolate TurnManager.Instance.TurnNumber / IsEnded / obedienceLevel / obedienceExp / arousal; sliders cast to int; 4-slot guest loop restored with Slot n/Empty/gender cycle, sus+10 and Face1State increment.",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Utils/TurnManagerDebugUI.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/Reception/Utils/TurnManagerDebugUI.cs",
+      "sha256": "3f415c92edeff8179ffb725d01ab8a67c607cf8484233b3390ba0709bd2bd59d",
+      "bytes": 7672
+    },
+    {
+      "file": "Reception/Utils/ReceptionSfxManager.cs",
+      "baseline_errors": 11,
+      "after_errors": 0,
+      "confidence": "high",
+      "methods": [
+        "Awake",
+        "orderReactionCo.MoveNext"
+      ],
+      "summary": "Awake loop over vibeSrc/actionSrc/timeSrc sets playOnAwake/loop/spatialBlend/volume from loopVolumeScale; touchClips loop fills touchMap keyed by commandId; reaction coroutine MoveNext returns false on destroyed owner instead of throwing NullReferenceException artifact.",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Utils/ReceptionSfxManager.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/Reception/Utils/ReceptionSfxManager.cs",
+      "sha256": "9917e655b2695a6d596008ac5872ab76e85157802823d35d8046a4b49b726c84",
+      "bytes": 14141
+    }
+  ]
+}
