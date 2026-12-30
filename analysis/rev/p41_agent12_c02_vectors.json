@@ -1,0 +1,2456 @@
+{
+  "schema": "dgps4.rev.p41_agent12_c02_vectors/1",
+  "tool": "tools/rev/p41_agent12_c02_emu.py",
+  "exe": {
+    "exe_size": 151393064,
+    "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "image_base": "0x140000000"
+  },
+  "functions": {
+    "eligibility_gate": {
+      "va": "0x144e2f600",
+      "end": "0x144e2f81f",
+      "size": 543,
+      "pdata_bounds": [
+        "0x144e2f600",
+        "0x144e2f81f"
+      ],
+      "sha256": "337cc7d3cc3662afe8a30d5c1dd44245152e08bbc02c2ee096937b80341b2bf0"
+    },
+    "unique_valid_counter": {
+      "va": "0x144dcdac0",
+      "end": "0x144dcdc29",
+      "size": 361,
+      "pdata_bounds": [
+        "0x144dcdac0",
+        "0x144dcdc29"
+      ],
+      "sha256": "1667399b3a1557563f06c8e455f21f5823f4dbc2ed8bdd27bc91e48720e5f12d"
+    },
+    "callers_of_eligibility_gate": [
+      "0x144e2c35c",
+      "0x144e2c8c2"
+    ]
+  },
+  "anchors_checked": 96,
+  "stubs": [
+    {
+      "va": "0x1411400d0",
+      "name": "tset_cleanup_a"
+    },
+    {
+      "va": "0x141151160",
+      "name": "tset_cleanup_b"
+    },
+    {
+      "va": "0x14115d520",
+      "name": "array_reserve"
+    },
+    {
+      "va": "0x1411c4430",
+      "name": "free"
+    },
+    {
+      "va": "0x141265780",
+      "name": "tset_insert"
+    },
+    {
+      "va": "0x1418274d0",
+      "name": "count_map_lookup"
+    },
+    {
+      "va": "0x144e0bdb0",
+      "name": "flag_predicate"
+    },
+    {
+      "va": "0x144e0c540",
+      "name": "challenge_mode_predicate"
+    },
+    {
+      "va": "0x144e2dc40",
+      "name": "progress_getter"
+    },
+    {
+      "va": "0x1467ca450",
+      "name": "security_check_cookie"
+    },
+    {
+      "va": "0x1467d6535",
+      "name": "memcpy"
+    }
+  ],
+  "stub_semantics": {
+    "progress_getter": "returns scenario progress ptr (0x144e2dc40 not executed)",
+    "challenge_mode_predicate": "returns scenario challenge_mode bool (0x144e0c540 not executed)",
+    "count_map_lookup": "returns scenario owned[key] int32 ptr or null (0x1418274d0 not executed)",
+    "flag_predicate": "returns scenario flag_result bool (0x144e0bdb0 not executed)",
+    "array_reserve": "allocates deterministic heap buffer; writes *outPtr and *outMax (0x14115d520 not executed)",
+    "memcpy": "copies bytes (0x1467d6535 not executed)",
+    "free": "logs and no-ops (0x1411c4430 not executed)",
+    "tset_insert": "set semantics on 32-bit key read from [r8] (real 0x141265780 reads dword [r8]); writes [rcx+8]=unique_count,[rcx+0x34]=0 so real caller [base+8]-[base+0x34] returns unique count (0x141265780 not executed)",
+    "security_check_cookie": "ret (0x1467ca450 not executed)",
+    "tset_cleanup_a": "ret (0x1411400d0 expected unreachable)",
+    "tset_cleanup_b": "ret (0x141151160 expected unreachable)"
+  },
+  "real_bodies_executed": [
+    {
+      "va": "0x144e2f600",
+      "end": "0x144e2f81f",
+      "role": "eligibility gate"
+    },
+    {
+      "va": "0x144dcdac0",
+      "end": "0x144dcdc29",
+      "role": "unique valid element counter"
+    }
+  ],
+  "vectors": [
+    {
+      "id": "c02_null_obj",
+      "note": "null obj -> return false",
+      "scenario": {
+        "obj_present": false
+      },
+      "expected": false,
+      "observed_al": 0,
+      "pass": true,
+      "counts": {
+        "progress_getter": 0,
+        "challenge_mode_predicate": 0,
+        "count_map_lookup": 0,
+        "flag_predicate": 0,
+        "array_reserve": 0,
+        "memcpy": 0,
+        "free": 0,
+        "tset_insert": 0,
+        "tset_unique": 0,
+        "tset_duplicate": 0,
+        "security_check_cookie": 0,
+        "tset_cleanup_a": 0,
+        "tset_cleanup_b": 0
+      },
+      "expected_counts": {
+        "security_check_cookie": 0
+      },
+      "checks": {},
+      "trace": [],
+      "trace_ok": true,
+      "extra_counts_ok": true,
+      "free_nonnull_ok": true,
+      "freed_nonnull": 0
+    },
+    {
+      "id": "c02_disabled",
+      "note": "byte[obj+0x30]==0 -> return false",
+      "scenario": {
+        "enabled": false
+      },
+      "expected": false,
+      "observed_al": 0,
+      "pass": true,
+      "counts": {
+        "progress_getter": 0,
+        "challenge_mode_predicate": 0,
+        "count_map_lookup": 0,
+        "flag_predicate": 0,
+        "array_reserve": 0,
+        "memcpy": 0,
+        "free": 0,
+        "tset_insert": 0,
+        "tset_unique": 0,
+        "tset_duplicate": 0,
+        "security_check_cookie": 0,
+        "tset_cleanup_a": 0,
+        "tset_cleanup_b": 0
+      },
+      "expected_counts": {
+        "security_check_cookie": 0
+      },
+      "checks": {},
+      "trace": [],
+      "trace_ok": true,
+      "extra_counts_ok": true,
+      "free_nonnull_ok": true,
+      "freed_nonnull": 0
+    },
+    {
+      "id": "c02_trivial_pass",
+      "note": "enabled, no other gates",
+      "scenario": {
+        "soul_id": 100
+      },
+      "expected": true,
+      "observed_al": 1,
+      "pass": true,
+      "counts": {
+        "progress_getter": 1,
+        "challenge_mode_predicate": 0,
+        "count_map_lookup": 1,
+        "flag_predicate": 0,
+        "array_reserve": 0,
+        "memcpy": 0,
+        "free": 0,
+        "tset_insert": 0,
+        "tset_unique": 0,
+        "tset_duplicate": 0,
+        "security_check_cookie": 0,
+        "tset_cleanup_a": 0,
+        "tset_cleanup_b": 0
+      },
+      "expected_counts": {
+        "progress_getter": 1,
+        "count_map_lookup": 1,
+        "security_check_cookie": 0
+      },
+      "checks": {},
+      "trace": [
+        "count_map_lookup",
+        "progress_getter"
+      ],
+      "trace_ok": true,
+      "extra_counts_ok": true,
+      "free_nonnull_ok": true,
+      "freed_nonnull": 0
+    },
+    {
+      "id": "c02_owned_positive_reject",
+      "note": "uniqueness flag != 1 and owned count 1 -> reject",
+      "scenario": {
+        "soul_id": 100,
+        "unique_flag": 0,
+        "owned": {
+          "100": 1
+        }
+      },
+      "expected": false,
+      "observed_al": 0,
+      "pass": true,
+      "counts": {
+        "progress_getter": 0,
+        "challenge_mode_predicate": 0,
+        "count_map_lookup": 1,
+        "flag_predicate": 0,
+        "array_reserve": 0,
+        "memcpy": 0,
+        "free": 0,
+        "tset_insert": 0,
+        "tset_unique": 0,
+        "tset_duplicate": 0,
+        "security_check_cookie": 0,
+        "tset_cleanup_a": 0,
+        "tset_cleanup_b": 0
+      },
+      "expected_counts": {
+        "count_map_lookup": 1,
+        "security_check_cookie": 0
+      },
+      "checks": {},
+      "trace": [
+        "count_map_lookup"
+      ],
+      "trace_ok": true,
+      "extra_counts_ok": true,
+      "free_nonnull_ok": true,
+      "freed_nonnull": 0
+    },
+    {
+      "id": "c02_owned_negative_clamped_pass",
+      "note": "owned -3 clamped to 0 by cmovs -> pass",
+      "scenario": {
+        "soul_id": 100,
+        "unique_flag": 0,
+        "owned": {
+          "100": -3
+        }
+      },
+      "expected": true,
+      "observed_al": 1,
+      "pass": true,
+      "counts": {
+        "progress_getter": 1,
+        "challenge_mode_predicate": 0,
+        "count_map_lookup": 1,
+        "flag_predicate": 0,
+        "array_reserve": 0,
+        "memcpy": 0,
+        "free": 0,
+        "tset_insert": 0,
+        "tset_unique": 0,
+        "tset_duplicate": 0,
+        "security_check_cookie": 0,
+        "tset_cleanup_a": 0,
+        "tset_cleanup_b": 0
+      },
+      "expected_counts": {
+        "progress_getter": 1,
+        "count_map_lookup": 1,
+        "security_check_cookie": 0
+      },
+      "checks": {},
+      "trace": [
+        "count_map_lookup",
+        "progress_getter"
+      ],
+      "trace_ok": true,
+      "extra_counts_ok": true,
+      "free_nonnull_ok": true,
+      "freed_nonnull": 0
+    },
+    {
+      "id": "c02_owned_zero_pass",
+      "note": "owned 0 -> pass",
+      "scenario": {
+        "soul_id": 100,
+        "unique_flag": 0,
+        "owned": {
+          "100": 0
+        }
+      },
+      "expected": true,
+      "observed_al": 1,
+      "pass": true,
+      "counts": {
+        "progress_getter": 1,
+        "challenge_mode_predicate": 0,
+        "count_map_lookup": 1,
+        "flag_predicate": 0,
+        "array_reserve": 0,
+        "memcpy": 0,
+        "free": 0,
+        "tset_insert": 0,
+        "tset_unique": 0,
+        "tset_duplicate": 0,
+        "security_check_cookie": 0,
+        "tset_cleanup_a": 0,
+        "tset_cleanup_b": 0
+      },
+      "expected_counts": {
+        "progress_getter": 1,
+        "count_map_lookup": 1,
+        "security_check_cookie": 0
+      },
+      "checks": {},
+      "trace": [
+        "count_map_lookup",
+        "progress_getter"
+      ],
+      "trace_ok": true,
+      "extra_counts_ok": true,
+      "free_nonnull_ok": true,
+      "freed_nonnull": 0
+    },
+    {
+      "id": "c02_unique_flag1_bypass_owned",
+      "note": "byte[obj+0x3c]==1 skips count-map lookup -> pass",
+      "scenario": {
+        "soul_id": 100,
+        "unique_flag": 1,
+        "owned": {
+          "100": 5
+        }
+      },
+      "expected": true,
+      "observed_al": 1,
+      "pass": true,
+      "counts": {
+        "progress_getter": 1,
+        "challenge_mode_predicate": 0,
+        "count_map_lookup": 0,
+        "flag_predicate": 0,
+        "array_reserve": 0,
+        "memcpy": 0,
+        "free": 0,
+        "tset_insert": 0,
+        "tset_unique": 0,
+        "tset_duplicate": 0,
+        "security_check_cookie": 0,
+        "tset_cleanup_a": 0,
+        "tset_cleanup_b": 0
+      },
+      "expected_counts": {
+        "progress_getter": 1,
+        "security_check_cookie": 0
+      },
+      "checks": {},
+      "trace": [
+        "progress_getter"
+      ],
+      "trace_ok": true,
+      "extra_counts_ok": true,
+      "free_nonnull_ok": true,
+      "freed_nonnull": 0
+    },
+    {
+      "id": "c02_unique_flag2_does_not_bypass",
+      "note": "only exact byte 1 skips; 2 still checks owned -> reject",
+      "scenario": {
+        "soul_id": 100,
+        "unique_flag": 2,
+        "owned": {
+          "100": 5
+        }
+      },
+      "expected": false,
+      "observed_al": 0,
+      "pass": true,
+      "counts": {
+        "progress_getter": 0,
+        "challenge_mode_predicate": 0,
+        "count_map_lookup": 1,
+        "flag_predicate": 0,
+        "array_reserve": 0,
+        "memcpy": 0,
+        "free": 0,
+        "tset_insert": 0,
+        "tset_unique": 0,
+        "tset_duplicate": 0,
+        "security_check_cookie": 0,
+        "tset_cleanup_a": 0,
+        "tset_cleanup_b": 0
+      },
+      "expected_counts": {
+        "count_map_lookup": 1,
+        "security_check_cookie": 0
+      },
+      "checks": {},
+      "trace": [
+        "count_map_lookup"
+      ],
+      "trace_ok": true,
+      "extra_counts_ok": true,
+      "free_nonnull_ok": true,
+      "freed_nonnull": 0
+    },
+    {
+      "id": "c02_min_level_reject",
+      "note": "min_level 3 > stage 2 -> reject",
+      "scenario": {
+        "min_level": 3,
+        "stage": 2
+      },
+      "expected": false,
+      "observed_al": 0,
+      "pass": true,
+      "counts": {
+        "progress_getter": 1,
+        "challenge_mode_predicate": 0,
+        "count_map_lookup": 1,
+        "flag_predicate": 0,
+        "array_reserve": 0,
+        "memcpy": 0,
+        "free": 0,
+        "tset_insert": 0,
+        "tset_unique": 0,
+        "tset_duplicate": 0,
+        "security_check_cookie": 0,
+        "tset_cleanup_a": 0,
+        "tset_cleanup_b": 0
+      },
+      "expected_counts": {
+        "progress_getter": 1,
+        "count_map_lookup": 1,
+        "security_check_cookie": 0
+      },
+      "checks": {},
+      "trace": [
+        "count_map_lookup",
+        "progress_getter"
+      ],
+      "trace_ok": true,
+      "extra_counts_ok": true,
+      "free_nonnull_ok": true,
+      "freed_nonnull": 0
+    },
+    {
+      "id": "c02_min_level_equal_pass",
+      "note": "min_level == stage -> pass",
+      "scenario": {
+        "min_level": 2,
+        "stage": 2
+      },
+      "expected": true,
+      "observed_al": 1,
+      "pass": true,
+      "counts": {
+        "progress_getter": 1,
+        "challenge_mode_predicate": 0,
+        "count_map_lookup": 1,
+        "flag_predicate": 0,
+        "array_reserve": 0,
+        "memcpy": 0,
+        "free": 0,
+        "tset_insert": 0,
+        "tset_unique": 0,
+        "tset_duplicate": 0,
+        "security_check_cookie": 0,
+        "tset_cleanup_a": 0,
+        "tset_cleanup_b": 0
+      },
+      "expected_counts": {
+        "progress_getter": 1,
+        "count_map_lookup": 1,
+        "security_check_cookie": 0
+      },
+      "checks": {},
+      "trace": [
+        "count_map_lookup",
+        "progress_getter"
+      ],
+      "trace_ok": true,
+      "extra_counts_ok": true,
+      "free_nonnull_ok": true,
+      "freed_nonnull": 0
+    },
+    {
+      "id": "c02_allowed_stages_reject",
+      "note": "nonempty stages list without current stage -> reject",
+      "scenario": {
+        "stages": [
+          1,
+          3
+        ],
+        "stage": 2
+      },
+      "expected": false,
+      "observed_al": 0,
+      "pass": true,
+      "counts": {
+        "progress_getter": 1,
+        "challenge_mode_predicate": 0,
+        "count_map_lookup": 1,
+        "flag_predicate": 0,
+        "array_reserve": 0,
+        "memcpy": 0,
+        "free": 0,
+        "tset_insert": 0,
+        "tset_unique": 0,
+        "tset_duplicate": 0,
+        "security_check_cookie": 0,
+        "tset_cleanup_a": 0,
+        "tset_cleanup_b": 0
+      },
+      "expected_counts": {
+        "progress_getter": 1,
+        "count_map_lookup": 1,
+        "security_check_cookie": 0
+      },
+      "checks": {},
+      "trace": [
+        "count_map_lookup",
+        "progress_getter"
+      ],
+      "trace_ok": true,
+      "extra_counts_ok": true,
+      "free_nonnull_ok": true,
+      "freed_nonnull": 0
+    },
+    {
+      "id": "c02_allowed_stages_pass",
+      "note": "current stage present -> pass",
+      "scenario": {
+        "stages": [
+          1,
+          2,
+          3
+        ],
+        "stage": 2
+      },
+      "expected": true,
+      "observed_al": 1,
+      "pass": true,
+      "counts": {
+        "progress_getter": 1,
+        "challenge_mode_predicate": 0,
+        "count_map_lookup": 1,
+        "flag_predicate": 0,
+        "array_reserve": 0,
+        "memcpy": 0,
+        "free": 0,
+        "tset_insert": 0,
+        "tset_unique": 0,
+        "tset_duplicate": 0,
+        "security_check_cookie": 0,
+        "tset_cleanup_a": 0,
+        "tset_cleanup_b": 0
+      },
+      "expected_counts": {
+        "progress_getter": 1,
+        "count_map_lookup": 1,
+        "security_check_cookie": 0
+      },
+      "checks": {},
+      "trace": [
+        "count_map_lookup",
+        "progress_getter"
+      ],
+      "trace_ok": true,
+      "extra_counts_ok": true,
+      "free_nonnull_ok": true,
+      "freed_nonnull": 0
+    },
+    {
+      "id": "c02_allowed_stages_empty_skip",
+      "note": "empty stages list skips membership test -> pass",
+      "scenario": {
+        "stages": [],
+        "stage": 9
+      },
+      "expected": true,
+      "observed_al": 1,
+      "pass": true,
+      "counts": {
+        "progress_getter": 1,
+        "challenge_mode_predicate": 0,
+        "count_map_lookup": 1,
+        "flag_predicate": 0,
+        "array_reserve": 0,
+        "memcpy": 0,
+        "free": 0,
+        "tset_insert": 0,
+        "tset_unique": 0,
+        "tset_duplicate": 0,
+        "security_check_cookie": 0,
+        "tset_cleanup_a": 0,
+        "tset_cleanup_b": 0
+      },
+      "expected_counts": {
+        "progress_getter": 1,
+        "count_map_lookup": 1,
+        "security_check_cookie": 0
+      },
+      "checks": {},
+      "trace": [
+        "count_map_lookup",
+        "progress_getter"
+      ],
+      "trace_ok": true,
+      "extra_counts_ok": true,
+      "free_nonnull_ok": true,
+      "freed_nonnull": 0
+    },
+    {
+      "id": "c02_min_phase_reject",
+      "note": "min_phase 4 > phase 3 -> reject",
+      "scenario": {
+        "min_phase": 4,
+        "phase": 3
+      },
+      "expected": false,
+      "observed_al": 0,
+      "pass": true,
+      "counts": {
+        "progress_getter": 1,
+        "challenge_mode_predicate": 0,
+        "count_map_lookup": 1,
+        "flag_predicate": 0,
+        "array_reserve": 0,
+        "memcpy": 0,
+        "free": 0,
+        "tset_insert": 0,
+        "tset_unique": 0,
+        "tset_duplicate": 0,
+        "security_check_cookie": 0,
+        "tset_cleanup_a": 0,
+        "tset_cleanup_b": 0
+      },
+      "expected_counts": {
+        "progress_getter": 1,
+        "count_map_lookup": 1,
+        "security_check_cookie": 0
+      },
+      "checks": {},
+      "trace": [
+        "count_map_lookup",
+        "progress_getter"
+      ],
+      "trace_ok": true,
+      "extra_counts_ok": true,
+      "free_nonnull_ok": true,
+      "freed_nonnull": 0
+    },
+    {
+      "id": "c02_min_phase_equal_pass",
+      "note": "min_phase == phase -> pass",
+      "scenario": {
+        "min_phase": 3,
+        "phase": 3
+      },
+      "expected": true,
+      "observed_al": 1,
+      "pass": true,
+      "counts": {
+        "progress_getter": 1,
+        "challenge_mode_predicate": 0,
+        "count_map_lookup": 1,
+        "flag_predicate": 0,
+        "array_reserve": 0,
+        "memcpy": 0,
+        "free": 0,
+        "tset_insert": 0,
+        "tset_unique": 0,
+        "tset_duplicate": 0,
+        "security_check_cookie": 0,
+        "tset_cleanup_a": 0,
+        "tset_cleanup_b": 0
+      },
+      "expected_counts": {
+        "progress_getter": 1,
+        "count_map_lookup": 1,
+        "security_check_cookie": 0
+      },
+      "checks": {},
+      "trace": [
+        "count_map_lookup",
+        "progress_getter"
+      ],
+      "trace_ok": true,
+      "extra_counts_ok": true,
+      "free_nonnull_ok": true,
+      "freed_nonnull": 0
+    },
+    {
+      "id": "c02_challenge_need_negative_skip",
+      "note": "need <= 0 skips obj+0x124 branch even without progress -> pass",
+      "scenario": {
+        "challenge_need": -1,
+        "progress": false
+      },
+      "expected": true,
+      "observed_al": 1,
+      "pass": true,
+      "counts": {
+        "progress_getter": 1,
+        "challenge_mode_predicate": 0,
+        "count_map_lookup": 1,
+        "flag_predicate": 0,
+        "array_reserve": 0,
+        "memcpy": 0,
+        "free": 0,
+        "tset_insert": 0,
+        "tset_unique": 0,
+        "tset_duplicate": 0,
+        "security_check_cookie": 0,
+        "tset_cleanup_a": 0,
+        "tset_cleanup_b": 0
+      },
+      "expected_counts": {
+        "progress_getter": 1,
+        "count_map_lookup": 1,
+        "security_check_cookie": 0
+      },
+      "checks": {},
+      "trace": [
+        "count_map_lookup",
+        "progress_getter"
+      ],
+      "trace_ok": true,
+      "extra_counts_ok": true,
+      "free_nonnull_ok": true,
+      "freed_nonnull": 0
+    },
+    {
+      "id": "c02_challenge_need_positive_null_progress_reject",
+      "note": "need > 0 and progress getter null -> reject",
+      "scenario": {
+        "challenge_need": 1,
+        "progress": false
+      },
+      "expected": false,
+      "observed_al": 0,
+      "pass": true,
+      "counts": {
+        "progress_getter": 2,
+        "challenge_mode_predicate": 0,
+        "count_map_lookup": 1,
+        "flag_predicate": 0,
+        "array_reserve": 0,
+        "memcpy": 0,
+        "free": 0,
+        "tset_insert": 0,
+        "tset_unique": 0,
+        "tset_duplicate": 0,
+        "security_check_cookie": 0,
+        "tset_cleanup_a": 0,
+        "tset_cleanup_b": 0
+      },
+      "expected_counts": {
+        "progress_getter": 2,
+        "count_map_lookup": 1,
+        "security_check_cookie": 0
+      },
+      "checks": {},
+      "trace": [
+        "count_map_lookup",
+        "progress_getter",
+        "progress_getter"
+      ],
+      "trace_ok": true,
+      "extra_counts_ok": true,
+      "free_nonnull_ok": true,
+      "freed_nonnull": 0
+    },
+    {
+      "id": "c02_challenge_need_positive_zero_elems_reject",
+      "note": "need 1, progress array empty -> unique count 0 -> reject",
+      "scenario": {
+        "challenge_need": 1,
+        "progress": true,
+        "elements": []
+      },
+      "expected": false,
+      "observed_al": 0,
+      "pass": true,
+      "counts": {
+        "progress_getter": 2,
+        "challenge_mode_predicate": 1,
+        "count_map_lookup": 1,
+        "flag_predicate": 0,
+        "array_reserve": 0,
+        "memcpy": 0,
+        "free": 0,
+        "tset_insert": 0,
+        "tset_unique": 0,
+        "tset_duplicate": 0,
+        "security_check_cookie": 1,
+        "tset_cleanup_a": 0,
+        "tset_cleanup_b": 0
+      },
+      "expected_counts": {
+        "progress_getter": 2,
+        "challenge_mode_predicate": 1,
+        "count_map_lookup": 1,
+        "security_check_cookie": 1
+      },
+      "checks": {
+        "array_reserve": 0,
+        "memcpy": 0,
+        "free": 0,
+        "tset_insert": 0,
+        "security_check_cookie": 1
+      },
+      "trace": [
+        "count_map_lookup",
+        "progress_getter",
+        "challenge_mode_predicate",
+        "progress_getter",
+        "security_check_cookie"
+      ],
+      "trace_ok": true,
+      "extra_counts_ok": true,
+      "free_nonnull_ok": true,
+      "freed_nonnull": 0
+    },
+    {
+      "id": "c02_challenge_need1_one_valid_pass",
+      "note": "need 1, one valid element -> unique 1 >= 1 -> pass",
+      "scenario": {
+        "challenge_need": 1,
+        "progress": true,
+        "elements": [
+          {
+            "key": 11,
+            "enabled": true,
+            "flag48": true,
+            "flag49": false,
+            "ptr": true
+          }
+        ]
+      },
+      "expected": true,
+      "observed_al": 1,
+      "pass": true,
+      "counts": {
+        "progress_getter": 2,
+        "challenge_mode_predicate": 1,
+        "count_map_lookup": 1,
+        "flag_predicate": 0,
+        "array_reserve": 1,
+        "memcpy": 1,
+        "free": 1,
+        "tset_insert": 1,
+        "tset_unique": 1,
+        "tset_duplicate": 0,
+        "security_check_cookie": 1,
+        "tset_cleanup_a": 0,
+        "tset_cleanup_b": 0
+      },
+      "expected_counts": {
+        "progress_getter": 2,
+        "challenge_mode_predicate": 1,
+        "count_map_lookup": 1,
+        "array_reserve": 1,
+        "memcpy": 1,
+        "free": 1,
+        "tset_insert": 1,
+        "tset_unique": 1,
+        "security_check_cookie": 1
+      },
+      "checks": {
+        "array_reserve": 1,
+        "memcpy": 1,
+        "free": 1,
+        "tset_insert": 1,
+        "tset_unique": 1,
+        "tset_duplicate": 0,
+        "security_check_cookie": 1
+      },
+      "trace": [
+        "count_map_lookup",
+        "progress_getter",
+        "challenge_mode_predicate",
+        "progress_getter",
+        "array_reserve:1",
+        "memcpy:8",
+        "tset:new",
+        "security_check_cookie",
+        "free"
+      ],
+      "trace_ok": true,
+      "extra_counts_ok": true,
+      "free_nonnull_ok": true,
+      "freed_nonnull": 1
+    },
+    {
+      "id": "c02_challenge_need2_one_valid_reject",
+      "note": "need 2, only 1 valid -> reject",
+      "scenario": {
+        "challenge_need": 2,
+        "progress": true,
+        "elements": [
+          {
+            "key": 11,
+            "enabled": true,
+            "flag48": true,
+            "flag49": false,
+            "ptr": true
+          }
+        ]
+      },
+      "expected": false,
+      "observed_al": 0,
+      "pass": true,
+      "counts": {
+        "progress_getter": 2,
+        "challenge_mode_predicate": 1,
+        "count_map_lookup": 1,
+        "flag_predicate": 0,
+        "array_reserve": 1,
+        "memcpy": 1,
+        "free": 1,
+        "tset_insert": 1,
+        "tset_unique": 1,
+        "tset_duplicate": 0,
+        "security_check_cookie": 1,
+        "tset_cleanup_a": 0,
+        "tset_cleanup_b": 0
+      },
+      "expected_counts": {
+        "progress_getter": 2,
+        "challenge_mode_predicate": 1,
+        "count_map_lookup": 1,
+        "array_reserve": 1,
+        "memcpy": 1,
+        "free": 1,
+        "tset_insert": 1,
+        "tset_unique": 1,
+        "security_check_cookie": 1
+      },
+      "checks": {
+        "array_reserve": 1,
+        "memcpy": 1,
+        "free": 1,
+        "tset_insert": 1,
+        "tset_unique": 1
+      },
+      "trace": [
+        "count_map_lookup",
+        "progress_getter",
+        "challenge_mode_predicate",
+        "progress_getter",
+        "array_reserve:1",
+        "memcpy:8",
+        "tset:new",
+        "security_check_cookie",
+        "free"
+      ],
+      "trace_ok": true,
+      "extra_counts_ok": true,
+      "free_nonnull_ok": true,
+      "freed_nonnull": 1
+    },
+    {
+      "id": "c02_challenge_need2_two_valid_pass",
+      "note": "need 2, 2 valid distinct keys -> pass",
+      "scenario": {
+        "challenge_need": 2,
+        "progress": true,
+        "elements": [
+          {
+            "key": 11,
+            "enabled": true,
+            "flag48": true,
+            "flag49": false,
+            "ptr": true
+          },
+          {
+            "key": 22,
+            "enabled": true,
+            "flag48": true,
+            "flag49": false,
+            "ptr": true
+          }
+        ]
+      },
+      "expected": true,
+      "observed_al": 1,
+      "pass": true,
+      "counts": {
+        "progress_getter": 2,
+        "challenge_mode_predicate": 1,
+        "count_map_lookup": 1,
+        "flag_predicate": 0,
+        "array_reserve": 1,
+        "memcpy": 1,
+        "free": 1,
+        "tset_insert": 2,
+        "tset_unique": 2,
+        "tset_duplicate": 0,
+        "security_check_cookie": 1,
+        "tset_cleanup_a": 0,
+        "tset_cleanup_b": 0
+      },
+      "expected_counts": {
+        "progress_getter": 2,
+        "challenge_mode_predicate": 1,
+        "count_map_lookup": 1,
+        "array_reserve": 1,
+        "memcpy": 1,
+        "free": 1,
+        "tset_insert": 2,
+        "tset_unique": 2,
+        "security_check_cookie": 1
+      },
+      "checks": {
+        "array_reserve": 1,
+        "memcpy": 1,
+        "free": 1,
+        "tset_insert": 2,
+        "tset_unique": 2,
+        "tset_duplicate": 0
+      },
+      "trace": [
+        "count_map_lookup",
+        "progress_getter",
+        "challenge_mode_predicate",
+        "progress_getter",
+        "array_reserve:2",
+        "memcpy:16",
+        "tset:new",
+        "tset:new",
+        "security_check_cookie",
+        "free"
+      ],
+      "trace_ok": true,
+      "extra_counts_ok": true,
+      "free_nonnull_ok": true,
+      "freed_nonnull": 1
+    },
+    {
+      "id": "c02_challenge_null_elem_reject",
+      "note": "null element pointer skipped -> 0 valid -> reject",
+      "scenario": {
+        "challenge_need": 1,
+        "progress": true,
+        "elements": [
+          {
+            "key": 11,
+            "enabled": true,
+            "flag48": true,
+            "flag49": false,
+            "ptr": false
+          }
+        ]
+      },
+      "expected": false,
+      "observed_al": 0,
+      "pass": true,
+      "counts": {
+        "progress_getter": 2,
+        "challenge_mode_predicate": 1,
+        "count_map_lookup": 1,
+        "flag_predicate": 0,
+        "array_reserve": 1,
+        "memcpy": 1,
+        "free": 1,
+        "tset_insert": 0,
+        "tset_unique": 0,
+        "tset_duplicate": 0,
+        "security_check_cookie": 1,
+        "tset_cleanup_a": 0,
+        "tset_cleanup_b": 0
+      },
+      "expected_counts": {
+        "progress_getter": 2,
+        "challenge_mode_predicate": 1,
+        "count_map_lookup": 1,
+        "array_reserve": 1,
+        "memcpy": 1,
+        "free": 1,
+        "security_check_cookie": 1
+      },
+      "checks": {
+        "tset_insert": 0
+      },
+      "trace": [
+        "count_map_lookup",
+        "progress_getter",
+        "challenge_mode_predicate",
+        "progress_getter",
+        "array_reserve:1",
+        "memcpy:8",
+        "security_check_cookie",
+        "free"
+      ],
+      "trace_ok": true,
+      "extra_counts_ok": true,
+      "free_nonnull_ok": true,
+      "freed_nonnull": 1
+    },
+    {
+      "id": "c02_challenge_elem_disabled_reject",
+      "note": "byte[elem+0x30]==0 skipped -> reject",
+      "scenario": {
+        "challenge_need": 1,
+        "progress": true,
+        "elements": [
+          {
+            "key": 11,
+            "enabled": false,
+            "flag48": true,
+            "flag49": false,
+            "ptr": true
+          }
+        ]
+      },
+      "expected": false,
+      "observed_al": 0,
+      "pass": true,
+      "counts": {
+        "progress_getter": 2,
+        "challenge_mode_predicate": 1,
+        "count_map_lookup": 1,
+        "flag_predicate": 0,
+        "array_reserve": 1,
+        "memcpy": 1,
+        "free": 1,
+        "tset_insert": 0,
+        "tset_unique": 0,
+        "tset_duplicate": 0,
+        "security_check_cookie": 1,
+        "tset_cleanup_a": 0,
+        "tset_cleanup_b": 0
+      },
+      "expected_counts": {
+        "progress_getter": 2,
+        "challenge_mode_predicate": 1,
+        "count_map_lookup": 1,
+        "array_reserve": 1,
+        "memcpy": 1,
+        "free": 1,
+        "security_check_cookie": 1
+      },
+      "checks": {
+        "tset_insert": 0
+      },
+      "trace": [
+        "count_map_lookup",
+        "progress_getter",
+        "challenge_mode_predicate",
+        "progress_getter",
+        "array_reserve:1",
+        "memcpy:8",
+        "security_check_cookie",
+        "free"
+      ],
+      "trace_ok": true,
+      "extra_counts_ok": true,
+      "free_nonnull_ok": true,
+      "freed_nonnull": 1
+    },
+    {
+      "id": "c02_challenge_elem_flag48_zero_reject",
+      "note": "byte[elem+0x48]==0 skipped -> reject",
+      "scenario": {
+        "challenge_need": 1,
+        "progress": true,
+        "elements": [
+          {
+            "key": 11,
+            "enabled": true,
+            "flag48": false,
+            "flag49": false,
+            "ptr": true
+          }
+        ]
+      },
+      "expected": false,
+      "observed_al": 0,
+      "pass": true,
+      "counts": {
+        "progress_getter": 2,
+        "challenge_mode_predicate": 1,
+        "count_map_lookup": 1,
+        "flag_predicate": 0,
+        "array_reserve": 1,
+        "memcpy": 1,
+        "free": 1,
+        "tset_insert": 0,
+        "tset_unique": 0,
+        "tset_duplicate": 0,
+        "security_check_cookie": 1,
+        "tset_cleanup_a": 0,
+        "tset_cleanup_b": 0
+      },
+      "expected_counts": {
+        "progress_getter": 2,
+        "challenge_mode_predicate": 1,
+        "count_map_lookup": 1,
+        "array_reserve": 1,
+        "memcpy": 1,
+        "free": 1,
+        "security_check_cookie": 1
+      },
+      "checks": {
+        "tset_insert": 0
+      },
+      "trace": [
+        "count_map_lookup",
+        "progress_getter",
+        "challenge_mode_predicate",
+        "progress_getter",
+        "array_reserve:1",
+        "memcpy:8",
+        "security_check_cookie",
+        "free"
+      ],
+      "trace_ok": true,
+      "extra_counts_ok": true,
+      "free_nonnull_ok": true,
+      "freed_nonnull": 1
+    },
+    {
+      "id": "c02_challenge_elem_flag49_one_reject",
+      "note": "byte[elem+0x49]!=0 skipped -> reject",
+      "scenario": {
+        "challenge_need": 1,
+        "progress": true,
+        "elements": [
+          {
+            "key": 11,
+            "enabled": true,
+            "flag48": true,
+            "flag49": true,
+            "ptr": true
+          }
+        ]
+      },
+      "expected": false,
+      "observed_al": 0,
+      "pass": true,
+      "counts": {
+        "progress_getter": 2,
+        "challenge_mode_predicate": 1,
+        "count_map_lookup": 1,
+        "flag_predicate": 0,
+        "array_reserve": 1,
+        "memcpy": 1,
+        "free": 1,
+        "tset_insert": 0,
+        "tset_unique": 0,
+        "tset_duplicate": 0,
+        "security_check_cookie": 1,
+        "tset_cleanup_a": 0,
+        "tset_cleanup_b": 0
+      },
+      "expected_counts": {
+        "progress_getter": 2,
+        "challenge_mode_predicate": 1,
+        "count_map_lookup": 1,
+        "array_reserve": 1,
+        "memcpy": 1,
+        "free": 1,
+        "security_check_cookie": 1
+      },
+      "checks": {
+        "tset_insert": 0
+      },
+      "trace": [
+        "count_map_lookup",
+        "progress_getter",
+        "challenge_mode_predicate",
+        "progress_getter",
+        "array_reserve:1",
+        "memcpy:8",
+        "security_check_cookie",
+        "free"
+      ],
+      "trace_ok": true,
+      "extra_counts_ok": true,
+      "free_nonnull_ok": true,
+      "freed_nonnull": 1
+    },
+    {
+      "id": "c02_challenge_duplicate_keys_need2_reject",
+      "note": "two valid elements with same key -> unique 1 < 2 -> reject",
+      "scenario": {
+        "challenge_need": 2,
+        "progress": true,
+        "elements": [
+          {
+            "key": 77,
+            "enabled": true,
+            "flag48": true,
+            "flag49": false,
+            "ptr": true
+          },
+          {
+            "key": 77,
+            "enabled": true,
+            "flag48": true,
+            "flag49": false,
+            "ptr": true
+          }
+        ]
+      },
+      "expected": false,
+      "observed_al": 0,
+      "pass": true,
+      "counts": {
+        "progress_getter": 2,
+        "challenge_mode_predicate": 1,
+        "count_map_lookup": 1,
+        "flag_predicate": 0,
+        "array_reserve": 1,
+        "memcpy": 1,
+        "free": 1,
+        "tset_insert": 2,
+        "tset_unique": 1,
+        "tset_duplicate": 1,
+        "security_check_cookie": 1,
+        "tset_cleanup_a": 0,
+        "tset_cleanup_b": 0
+      },
+      "expected_counts": {
+        "progress_getter": 2,
+        "challenge_mode_predicate": 1,
+        "count_map_lookup": 1,
+        "array_reserve": 1,
+        "memcpy": 1,
+        "free": 1,
+        "tset_insert": 2,
+        "tset_unique": 1,
+        "tset_duplicate": 1,
+        "security_check_cookie": 1
+      },
+      "checks": {
+        "tset_insert": 2,
+        "tset_unique": 1,
+        "tset_duplicate": 1
+      },
+      "trace": [
+        "count_map_lookup",
+        "progress_getter",
+        "challenge_mode_predicate",
+        "progress_getter",
+        "array_reserve:2",
+        "memcpy:16",
+        "tset:new",
+        "tset:dup",
+        "security_check_cookie",
+        "free"
+      ],
+      "trace_ok": true,
+      "extra_counts_ok": true,
+      "free_nonnull_ok": true,
+      "freed_nonnull": 1
+    },
+    {
+      "id": "c02_challenge_duplicate_keys_need1_pass",
+      "note": "two valid duplicate keys -> unique 1 >= 1 -> pass",
+      "scenario": {
+        "challenge_need": 1,
+        "progress": true,
+        "elements": [
+          {
+            "key": 77,
+            "enabled": true,
+            "flag48": true,
+            "flag49": false,
+            "ptr": true
+          },
+          {
+            "key": 77,
+            "enabled": true,
+            "flag48": true,
+            "flag49": false,
+            "ptr": true
+          }
+        ]
+      },
+      "expected": true,
+      "observed_al": 1,
+      "pass": true,
+      "counts": {
+        "progress_getter": 2,
+        "challenge_mode_predicate": 1,
+        "count_map_lookup": 1,
+        "flag_predicate": 0,
+        "array_reserve": 1,
+        "memcpy": 1,
+        "free": 1,
+        "tset_insert": 2,
+        "tset_unique": 1,
+        "tset_duplicate": 1,
+        "security_check_cookie": 1,
+        "tset_cleanup_a": 0,
+        "tset_cleanup_b": 0
+      },
+      "expected_counts": {
+        "progress_getter": 2,
+        "challenge_mode_predicate": 1,
+        "count_map_lookup": 1,
+        "array_reserve": 1,
+        "memcpy": 1,
+        "free": 1,
+        "tset_insert": 2,
+        "tset_unique": 1,
+        "tset_duplicate": 1,
+        "security_check_cookie": 1
+      },
+      "checks": {
+        "tset_insert": 2,
+        "tset_unique": 1,
+        "tset_duplicate": 1
+      },
+      "trace": [
+        "count_map_lookup",
+        "progress_getter",
+        "challenge_mode_predicate",
+        "progress_getter",
+        "array_reserve:2",
+        "memcpy:16",
+        "tset:new",
+        "tset:dup",
+        "security_check_cookie",
+        "free"
+      ],
+      "trace_ok": true,
+      "extra_counts_ok": true,
+      "free_nonnull_ok": true,
+      "freed_nonnull": 1
+    },
+    {
+      "id": "c02_challenge_mixed_filters_unique2_pass",
+      "note": "valid keys {1,4} after filters/dup -> unique 2 >= 2 -> pass",
+      "scenario": {
+        "challenge_need": 2,
+        "progress": true,
+        "elements": [
+          {
+            "key": 1,
+            "enabled": true,
+            "flag48": true,
+            "flag49": false,
+            "ptr": true
+          },
+          {
+            "key": 2,
+            "enabled": false,
+            "flag48": true,
+            "flag49": false,
+            "ptr": true
+          },
+          {
+            "key": 1,
+            "enabled": true,
+            "flag48": true,
+            "flag49": false,
+            "ptr": true
+          },
+          {
+            "key": 3,
+            "enabled": true,
+            "flag48": true,
+            "flag49": true,
+            "ptr": true
+          },
+          {
+            "key": 4,
+            "enabled": true,
+            "flag48": true,
+            "flag49": false,
+            "ptr": true
+          }
+        ]
+      },
+      "expected": true,
+      "observed_al": 1,
+      "pass": true,
+      "counts": {
+        "progress_getter": 2,
+        "challenge_mode_predicate": 1,
+        "count_map_lookup": 1,
+        "flag_predicate": 0,
+        "array_reserve": 1,
+        "memcpy": 1,
+        "free": 1,
+        "tset_insert": 3,
+        "tset_unique": 2,
+        "tset_duplicate": 1,
+        "security_check_cookie": 1,
+        "tset_cleanup_a": 0,
+        "tset_cleanup_b": 0
+      },
+      "expected_counts": {
+        "progress_getter": 2,
+        "challenge_mode_predicate": 1,
+        "count_map_lookup": 1,
+        "array_reserve": 1,
+        "memcpy": 1,
+        "free": 1,
+        "tset_insert": 3,
+        "tset_unique": 2,
+        "tset_duplicate": 1,
+        "security_check_cookie": 1
+      },
+      "checks": {
+        "tset_insert": 3,
+        "tset_unique": 2,
+        "tset_duplicate": 1
+      },
+      "trace": [
+        "count_map_lookup",
+        "progress_getter",
+        "challenge_mode_predicate",
+        "progress_getter",
+        "array_reserve:5",
+        "memcpy:40",
+        "tset:new",
+        "tset:dup",
+        "tset:new",
+        "security_check_cookie",
+        "free"
+      ],
+      "trace_ok": true,
+      "extra_counts_ok": true,
+      "free_nonnull_ok": true,
+      "freed_nonnull": 1
+    },
+    {
+      "id": "c02_challenge_need3_three_valid_pass",
+      "note": "need 3, three distinct valid keys -> pass",
+      "scenario": {
+        "challenge_need": 3,
+        "progress": true,
+        "elements": [
+          {
+            "key": 5,
+            "enabled": true,
+            "flag48": true,
+            "flag49": false,
+            "ptr": true
+          },
+          {
+            "key": 6,
+            "enabled": true,
+            "flag48": true,
+            "flag49": false,
+            "ptr": true
+          },
+          {
+            "key": 7,
+            "enabled": true,
+            "flag48": true,
+            "flag49": false,
+            "ptr": true
+          }
+        ]
+      },
+      "expected": true,
+      "observed_al": 1,
+      "pass": true,
+      "counts": {
+        "progress_getter": 2,
+        "challenge_mode_predicate": 1,
+        "count_map_lookup": 1,
+        "flag_predicate": 0,
+        "array_reserve": 1,
+        "memcpy": 1,
+        "free": 1,
+        "tset_insert": 3,
+        "tset_unique": 3,
+        "tset_duplicate": 0,
+        "security_check_cookie": 1,
+        "tset_cleanup_a": 0,
+        "tset_cleanup_b": 0
+      },
+      "expected_counts": {
+        "progress_getter": 2,
+        "challenge_mode_predicate": 1,
+        "count_map_lookup": 1,
+        "array_reserve": 1,
+        "memcpy": 1,
+        "free": 1,
+        "tset_insert": 3,
+        "tset_unique": 3,
+        "security_check_cookie": 1
+      },
+      "checks": {
+        "tset_unique": 3
+      },
+      "trace": [
+        "count_map_lookup",
+        "progress_getter",
+        "challenge_mode_predicate",
+        "progress_getter",
+        "array_reserve:3",
+        "memcpy:24",
+        "tset:new",
+        "tset:new",
+        "tset:new",
+        "security_check_cookie",
+        "free"
+      ],
+      "trace_ok": true,
+      "extra_counts_ok": true,
+      "free_nonnull_ok": true,
+      "freed_nonnull": 1
+    },
+    {
+      "id": "c02_challenge_key_is_low32_dword_highbits_collide_reject",
+      "note": "keys differ only in high dword; real TSet insert reads dword [r8] so both map to key 7 -> unique 1 < 2 -> reject",
+      "scenario": {
+        "challenge_need": 2,
+        "progress": true,
+        "elements": [
+          {
+            "key": 4294967303,
+            "enabled": true,
+            "flag48": true,
+            "flag49": false,
+            "ptr": true
+          },
+          {
+            "key": 8589934599,
+            "enabled": true,
+            "flag48": true,
+            "flag49": false,
+            "ptr": true
+          }
+        ]
+      },
+      "expected": false,
+      "observed_al": 0,
+      "pass": true,
+      "counts": {
+        "progress_getter": 2,
+        "challenge_mode_predicate": 1,
+        "count_map_lookup": 1,
+        "flag_predicate": 0,
+        "array_reserve": 1,
+        "memcpy": 1,
+        "free": 1,
+        "tset_insert": 2,
+        "tset_unique": 1,
+        "tset_duplicate": 1,
+        "security_check_cookie": 1,
+        "tset_cleanup_a": 0,
+        "tset_cleanup_b": 0
+      },
+      "expected_counts": {
+        "progress_getter": 2,
+        "challenge_mode_predicate": 1,
+        "count_map_lookup": 1,
+        "array_reserve": 1,
+        "memcpy": 1,
+        "free": 1,
+        "tset_insert": 2,
+        "tset_unique": 1,
+        "tset_duplicate": 1,
+        "security_check_cookie": 1
+      },
+      "checks": {
+        "tset_insert": 2,
+        "tset_unique": 1,
+        "tset_duplicate": 1
+      },
+      "trace": [
+        "count_map_lookup",
+        "progress_getter",
+        "challenge_mode_predicate",
+        "progress_getter",
+        "array_reserve:2",
+        "memcpy:16",
+        "tset:new",
+        "tset:dup",
+        "security_check_cookie",
+        "free"
+      ],
+      "trace_ok": true,
+      "extra_counts_ok": true,
+      "free_nonnull_ok": true,
+      "freed_nonnull": 1
+    },
+    {
+      "id": "c02_challenge_key_is_low32_dword_distinct_low_pass",
+      "note": "different low dwords 7 and 8 -> unique 2 >= 2 -> pass",
+      "scenario": {
+        "challenge_need": 2,
+        "progress": true,
+        "elements": [
+          {
+            "key": 4294967303,
+            "enabled": true,
+            "flag48": true,
+            "flag49": false,
+            "ptr": true
+          },
+          {
+            "key": 8589934600,
+            "enabled": true,
+            "flag48": true,
+            "flag49": false,
+            "ptr": true
+          }
+        ]
+      },
+      "expected": true,
+      "observed_al": 1,
+      "pass": true,
+      "counts": {
+        "progress_getter": 2,
+        "challenge_mode_predicate": 1,
+        "count_map_lookup": 1,
+        "flag_predicate": 0,
+        "array_reserve": 1,
+        "memcpy": 1,
+        "free": 1,
+        "tset_insert": 2,
+        "tset_unique": 2,
+        "tset_duplicate": 0,
+        "security_check_cookie": 1,
+        "tset_cleanup_a": 0,
+        "tset_cleanup_b": 0
+      },
+      "expected_counts": {
+        "progress_getter": 2,
+        "challenge_mode_predicate": 1,
+        "count_map_lookup": 1,
+        "array_reserve": 1,
+        "memcpy": 1,
+        "free": 1,
+        "tset_insert": 2,
+        "tset_unique": 2,
+        "security_check_cookie": 1
+      },
+      "checks": {
+        "tset_insert": 2,
+        "tset_unique": 2,
+        "tset_duplicate": 0
+      },
+      "trace": [
+        "count_map_lookup",
+        "progress_getter",
+        "challenge_mode_predicate",
+        "progress_getter",
+        "array_reserve:2",
+        "memcpy:16",
+        "tset:new",
+        "tset:new",
+        "security_check_cookie",
+        "free"
+      ],
+      "trace_ok": true,
+      "extra_counts_ok": true,
+      "free_nonnull_ok": true,
+      "freed_nonnull": 1
+    },
+    {
+      "id": "c02_required_souls_pass",
+      "note": "all required souls owned > 0 -> pass",
+      "scenario": {
+        "required_souls": [
+          11,
+          22
+        ],
+        "owned": {
+          "11": 1,
+          "22": 2
+        },
+        "stage": 0,
+        "phase": 0
+      },
+      "expected": true,
+      "observed_al": 1,
+      "pass": true,
+      "counts": {
+        "progress_getter": 1,
+        "challenge_mode_predicate": 0,
+        "count_map_lookup": 3,
+        "flag_predicate": 0,
+        "array_reserve": 0,
+        "memcpy": 0,
+        "free": 0,
+        "tset_insert": 0,
+        "tset_unique": 0,
+        "tset_duplicate": 0,
+        "security_check_cookie": 0,
+        "tset_cleanup_a": 0,
+        "tset_cleanup_b": 0
+      },
+      "expected_counts": {
+        "progress_getter": 1,
+        "count_map_lookup": 3,
+        "security_check_cookie": 0
+      },
+      "checks": {},
+      "trace": [
+        "count_map_lookup",
+        "progress_getter",
+        "count_map_lookup",
+        "count_map_lookup"
+      ],
+      "trace_ok": true,
+      "extra_counts_ok": true,
+      "free_nonnull_ok": true,
+      "freed_nonnull": 0
+    },
+    {
+      "id": "c02_required_souls_missing_reject",
+      "note": "missing required soul -> map lookup null -> reject",
+      "scenario": {
+        "required_souls": [
+          11,
+          33
+        ],
+        "owned": {
+          "11": 1
+        }
+      },
+      "expected": false,
+      "observed_al": 0,
+      "pass": true,
+      "counts": {
+        "progress_getter": 1,
+        "challenge_mode_predicate": 0,
+        "count_map_lookup": 3,
+        "flag_predicate": 0,
+        "array_reserve": 0,
+        "memcpy": 0,
+        "free": 0,
+        "tset_insert": 0,
+        "tset_unique": 0,
+        "tset_duplicate": 0,
+        "security_check_cookie": 0,
+        "tset_cleanup_a": 0,
+        "tset_cleanup_b": 0
+      },
+      "expected_counts": {
+        "progress_getter": 1,
+        "count_map_lookup": 3,
+        "security_check_cookie": 0
+      },
+      "checks": {},
+      "trace": [
+        "count_map_lookup",
+        "progress_getter",
+        "count_map_lookup",
+        "count_map_lookup"
+      ],
+      "trace_ok": true,
+      "extra_counts_ok": true,
+      "free_nonnull_ok": true,
+      "freed_nonnull": 0
+    },
+    {
+      "id": "c02_required_souls_zero_reject",
+      "note": "owned count 0 -> jle reject",
+      "scenario": {
+        "required_souls": [
+          11
+        ],
+        "owned": {
+          "11": 0
+        }
+      },
+      "expected": false,
+      "observed_al": 0,
+      "pass": true,
+      "counts": {
+        "progress_getter": 1,
+        "challenge_mode_predicate": 0,
+        "count_map_lookup": 2,
+        "flag_predicate": 0,
+        "array_reserve": 0,
+        "memcpy": 0,
+        "free": 0,
+        "tset_insert": 0,
+        "tset_unique": 0,
+        "tset_duplicate": 0,
+        "security_check_cookie": 0,
+        "tset_cleanup_a": 0,
+        "tset_cleanup_b": 0
+      },
+      "expected_counts": {
+        "progress_getter": 1,
+        "count_map_lookup": 2,
+        "security_check_cookie": 0
+      },
+      "checks": {},
+      "trace": [
+        "count_map_lookup",
+        "progress_getter",
+        "count_map_lookup"
+      ],
+      "trace_ok": true,
+      "extra_counts_ok": true,
+      "free_nonnull_ok": true,
+      "freed_nonnull": 0
+    },
+    {
+      "id": "c02_required_souls_negative_reject",
+      "note": "owned -1 clamped to 0 -> reject",
+      "scenario": {
+        "required_souls": [
+          11
+        ],
+        "owned": {
+          "11": -1
+        }
+      },
+      "expected": false,
+      "observed_al": 0,
+      "pass": true,
+      "counts": {
+        "progress_getter": 1,
+        "challenge_mode_predicate": 0,
+        "count_map_lookup": 2,
+        "flag_predicate": 0,
+        "array_reserve": 0,
+        "memcpy": 0,
+        "free": 0,
+        "tset_insert": 0,
+        "tset_unique": 0,
+        "tset_duplicate": 0,
+        "security_check_cookie": 0,
+        "tset_cleanup_a": 0,
+        "tset_cleanup_b": 0
+      },
+      "expected_counts": {
+        "progress_getter": 1,
+        "count_map_lookup": 2,
+        "security_check_cookie": 0
+      },
+      "checks": {},
+      "trace": [
+        "count_map_lookup",
+        "progress_getter",
+        "count_map_lookup"
+      ],
+      "trace_ok": true,
+      "extra_counts_ok": true,
+      "free_nonnull_ok": true,
+      "freed_nonnull": 0
+    },
+    {
+      "id": "c02_flag_ptr_null_skip",
+      "note": "no flag pointer -> skip flag gate",
+      "scenario": {
+        "flag_ptr": false,
+        "progress": false
+      },
+      "expected": true,
+      "observed_al": 1,
+      "pass": true,
+      "counts": {
+        "progress_getter": 1,
+        "challenge_mode_predicate": 0,
+        "count_map_lookup": 1,
+        "flag_predicate": 0,
+        "array_reserve": 0,
+        "memcpy": 0,
+        "free": 0,
+        "tset_insert": 0,
+        "tset_unique": 0,
+        "tset_duplicate": 0,
+        "security_check_cookie": 0,
+        "tset_cleanup_a": 0,
+        "tset_cleanup_b": 0
+      },
+      "expected_counts": {
+        "progress_getter": 1,
+        "count_map_lookup": 1,
+        "security_check_cookie": 0
+      },
+      "checks": {},
+      "trace": [
+        "count_map_lookup",
+        "progress_getter"
+      ],
+      "trace_ok": true,
+      "extra_counts_ok": true,
+      "free_nonnull_ok": true,
+      "freed_nonnull": 0
+    },
+    {
+      "id": "c02_flag_check_false_reject",
+      "note": "flag ptr set, normal mode, predicate false -> reject",
+      "scenario": {
+        "flag_ptr": true,
+        "flag_result": false,
+        "progress": true,
+        "challenge_mode": false
+      },
+      "expected": false,
+      "observed_al": 0,
+      "pass": true,
+      "counts": {
+        "progress_getter": 2,
+        "challenge_mode_predicate": 1,
+        "count_map_lookup": 1,
+        "flag_predicate": 1,
+        "array_reserve": 0,
+        "memcpy": 0,
+        "free": 0,
+        "tset_insert": 0,
+        "tset_unique": 0,
+        "tset_duplicate": 0,
+        "security_check_cookie": 0,
+        "tset_cleanup_a": 0,
+        "tset_cleanup_b": 0
+      },
+      "expected_counts": {
+        "progress_getter": 2,
+        "challenge_mode_predicate": 1,
+        "count_map_lookup": 1,
+        "flag_predicate": 1,
+        "security_check_cookie": 0
+      },
+      "checks": {},
+      "trace": [
+        "count_map_lookup",
+        "progress_getter",
+        "challenge_mode_predicate",
+        "progress_getter",
+        "flag_predicate"
+      ],
+      "trace_ok": true,
+      "extra_counts_ok": true,
+      "free_nonnull_ok": true,
+      "freed_nonnull": 0
+    },
+    {
+      "id": "c02_flag_check_true_pass",
+      "note": "flag ptr set, normal mode, predicate true -> pass",
+      "scenario": {
+        "flag_ptr": true,
+        "flag_result": true,
+        "progress": true,
+        "challenge_mode": false
+      },
+      "expected": true,
+      "observed_al": 1,
+      "pass": true,
+      "counts": {
+        "progress_getter": 2,
+        "challenge_mode_predicate": 1,
+        "count_map_lookup": 1,
+        "flag_predicate": 1,
+        "array_reserve": 0,
+        "memcpy": 0,
+        "free": 0,
+        "tset_insert": 0,
+        "tset_unique": 0,
+        "tset_duplicate": 0,
+        "security_check_cookie": 0,
+        "tset_cleanup_a": 0,
+        "tset_cleanup_b": 0
+      },
+      "expected_counts": {
+        "progress_getter": 2,
+        "challenge_mode_predicate": 1,
+        "count_map_lookup": 1,
+        "flag_predicate": 1,
+        "security_check_cookie": 0
+      },
+      "checks": {},
+      "trace": [
+        "count_map_lookup",
+        "progress_getter",
+        "challenge_mode_predicate",
+        "progress_getter",
+        "flag_predicate"
+      ],
+      "trace_ok": true,
+      "extra_counts_ok": true,
+      "free_nonnull_ok": true,
+      "freed_nonnull": 0
+    },
+    {
+      "id": "c02_flag_check_null_progress_reject",
+      "note": "flag ptr set, progress getter null -> reject",
+      "scenario": {
+        "flag_ptr": true,
+        "flag_result": true,
+        "progress": false
+      },
+      "expected": false,
+      "observed_al": 0,
+      "pass": true,
+      "counts": {
+        "progress_getter": 2,
+        "challenge_mode_predicate": 0,
+        "count_map_lookup": 1,
+        "flag_predicate": 0,
+        "array_reserve": 0,
+        "memcpy": 0,
+        "free": 0,
+        "tset_insert": 0,
+        "tset_unique": 0,
+        "tset_duplicate": 0,
+        "security_check_cookie": 0,
+        "tset_cleanup_a": 0,
+        "tset_cleanup_b": 0
+      },
+      "expected_counts": {
+        "progress_getter": 2,
+        "count_map_lookup": 1,
+        "security_check_cookie": 0
+      },
+      "checks": {},
+      "trace": [
+        "count_map_lookup",
+        "progress_getter",
+        "progress_getter"
+      ],
+      "trace_ok": true,
+      "extra_counts_ok": true,
+      "free_nonnull_ok": true,
+      "freed_nonnull": 0
+    },
+    {
+      "id": "c02_challenge_mode_field198_nonzero_reject",
+      "note": "final-level/challenge mode, [obj+0x198]!=0 -> reject (shared ZF jne)",
+      "scenario": {
+        "progress": true,
+        "challenge_mode": true,
+        "field_198": 1
+      },
+      "expected": false,
+      "observed_al": 0,
+      "pass": true,
+      "counts": {
+        "progress_getter": 1,
+        "challenge_mode_predicate": 1,
+        "count_map_lookup": 1,
+        "flag_predicate": 0,
+        "array_reserve": 0,
+        "memcpy": 0,
+        "free": 0,
+        "tset_insert": 0,
+        "tset_unique": 0,
+        "tset_duplicate": 0,
+        "security_check_cookie": 0,
+        "tset_cleanup_a": 0,
+        "tset_cleanup_b": 0
+      },
+      "expected_counts": {
+        "progress_getter": 1,
+        "challenge_mode_predicate": 1,
+        "count_map_lookup": 1,
+        "security_check_cookie": 0
+      },
+      "checks": {},
+      "trace": [
+        "count_map_lookup",
+        "progress_getter",
+        "challenge_mode_predicate"
+      ],
+      "trace_ok": true,
+      "extra_counts_ok": true,
+      "free_nonnull_ok": true,
+      "freed_nonnull": 0
+    },
+    {
+      "id": "c02_challenge_mode_field198_zero_skips_gates_pass",
+      "note": "challenge mode with [obj+0x198]==0 skips min level/stage/phase/0x124 gate and skips flag gate (r15b=1) -> pass",
+      "scenario": {
+        "progress": true,
+        "challenge_mode": true,
+        "field_198": 0,
+        "min_level": 99,
+        "stage": 0,
+        "stages": [
+          7
+        ],
+        "min_phase": 99,
+        "phase": 0,
+        "challenge_need": 5,
+        "elements": [],
+        "required_souls": [],
+        "flag_ptr": true,
+        "flag_result": false
+      },
+      "expected": true,
+      "observed_al": 1,
+      "pass": true,
+      "counts": {
+        "progress_getter": 1,
+        "challenge_mode_predicate": 1,
+        "count_map_lookup": 1,
+        "flag_predicate": 0,
+        "array_reserve": 0,
+        "memcpy": 0,
+        "free": 0,
+        "tset_insert": 0,
+        "tset_unique": 0,
+        "tset_duplicate": 0,
+        "security_check_cookie": 0,
+        "tset_cleanup_a": 0,
+        "tset_cleanup_b": 0
+      },
+      "expected_counts": {
+        "progress_getter": 1,
+        "challenge_mode_predicate": 1,
+        "count_map_lookup": 1,
+        "security_check_cookie": 0
+      },
+      "checks": {},
+      "trace": [
+        "count_map_lookup",
+        "progress_getter",
+        "challenge_mode_predicate"
+      ],
+      "trace_ok": true,
+      "extra_counts_ok": true,
+      "free_nonnull_ok": true,
+      "freed_nonnull": 0
+    },
+    {
+      "id": "c02_challenge_mode_still_checks_required_souls",
+      "note": "challenge mode still runs RequiredSoulIDs loop -> missing -> reject",
+      "scenario": {
+        "progress": true,
+        "challenge_mode": true,
+        "field_198": 0,
+        "required_souls": [
+          11
+        ]
+      },
+      "expected": false,
+      "observed_al": 0,
+      "pass": true,
+      "counts": {
+        "progress_getter": 1,
+        "challenge_mode_predicate": 1,
+        "count_map_lookup": 2,
+        "flag_predicate": 0,
+        "array_reserve": 0,
+        "memcpy": 0,
+        "free": 0,
+        "tset_insert": 0,
+        "tset_unique": 0,
+        "tset_duplicate": 0,
+        "security_check_cookie": 0,
+        "tset_cleanup_a": 0,
+        "tset_cleanup_b": 0
+      },
+      "expected_counts": {
+        "progress_getter": 1,
+        "challenge_mode_predicate": 1,
+        "count_map_lookup": 2,
+        "security_check_cookie": 0
+      },
+      "checks": {},
+      "trace": [
+        "count_map_lookup",
+        "progress_getter",
+        "challenge_mode_predicate",
+        "count_map_lookup"
+      ],
+      "trace_ok": true,
+      "extra_counts_ok": true,
+      "free_nonnull_ok": true,
+      "freed_nonnull": 0
+    },
+    {
+      "id": "c02_normal_progress_challenge_false_checks_level",
+      "note": "progress present but predicate false -> normal gates -> reject",
+      "scenario": {
+        "progress": true,
+        "challenge_mode": false,
+        "min_level": 99,
+        "stage": 0
+      },
+      "expected": false,
+      "observed_al": 0,
+      "pass": true,
+      "counts": {
+        "progress_getter": 1,
+        "challenge_mode_predicate": 1,
+        "count_map_lookup": 1,
+        "flag_predicate": 0,
+        "array_reserve": 0,
+        "memcpy": 0,
+        "free": 0,
+        "tset_insert": 0,
+        "tset_unique": 0,
+        "tset_duplicate": 0,
+        "security_check_cookie": 0,
+        "tset_cleanup_a": 0,
+        "tset_cleanup_b": 0
+      },
+      "expected_counts": {
+        "progress_getter": 1,
+        "challenge_mode_predicate": 1,
+        "count_map_lookup": 1,
+        "security_check_cookie": 0
+      },
+      "checks": {},
+      "trace": [
+        "count_map_lookup",
+        "progress_getter",
+        "challenge_mode_predicate"
+      ],
+      "trace_ok": true,
+      "extra_counts_ok": true,
+      "free_nonnull_ok": true,
+      "freed_nonnull": 0
+    },
+    {
+      "id": "c02_complex_all_gates_pass",
+      "note": "all normal gates pass with mixed elements, required souls and flag predicate",
+      "scenario": {
+        "soul_id": 500,
+        "unique_flag": 0,
+        "owned": {
+          "500": 0,
+          "11": 2
+        },
+        "stage": 2,
+        "min_level": 2,
+        "stages": [
+          1,
+          2,
+          3
+        ],
+        "phase": 3,
+        "min_phase": 3,
+        "challenge_need": 2,
+        "progress": true,
+        "elements": [
+          {
+            "key": 11,
+            "enabled": true,
+            "flag48": true,
+            "flag49": false,
+            "ptr": true
+          },
+          {
+            "key": 22,
+            "enabled": true,
+            "flag48": true,
+            "flag49": false,
+            "ptr": true
+          },
+          {
+            "key": 22,
+            "enabled": true,
+            "flag48": false,
+            "flag49": false,
+            "ptr": true
+          }
+        ],
+        "required_souls": [
+          11
+        ],
+        "flag_ptr": true,
+        "flag_result": true,
+        "challenge_mode": false
+      },
+      "expected": true,
+      "observed_al": 1,
+      "pass": true,
+      "counts": {
+        "progress_getter": 3,
+        "challenge_mode_predicate": 1,
+        "count_map_lookup": 2,
+        "flag_predicate": 1,
+        "array_reserve": 1,
+        "memcpy": 1,
+        "free": 1,
+        "tset_insert": 2,
+        "tset_unique": 2,
+        "tset_duplicate": 0,
+        "security_check_cookie": 1,
+        "tset_cleanup_a": 0,
+        "tset_cleanup_b": 0
+      },
+      "expected_counts": {
+        "progress_getter": 3,
+        "challenge_mode_predicate": 1,
+        "count_map_lookup": 2,
+        "flag_predicate": 1,
+        "array_reserve": 1,
+        "memcpy": 1,
+        "free": 1,
+        "tset_insert": 2,
+        "tset_unique": 2,
+        "security_check_cookie": 1
+      },
+      "checks": {
+        "array_reserve": 1,
+        "memcpy": 1,
+        "free": 1,
+        "tset_insert": 2,
+        "tset_unique": 2,
+        "tset_duplicate": 0,
+        "flag_predicate": 1
+      },
+      "trace": [
+        "count_map_lookup",
+        "progress_getter",
+        "challenge_mode_predicate",
+        "progress_getter",
+        "array_reserve:3",
+        "memcpy:24",
+        "tset:new",
+        "tset:new",
+        "security_check_cookie",
+        "free",
+        "count_map_lookup",
+        "progress_getter",
+        "flag_predicate"
+      ],
+      "trace_ok": true,
+      "extra_counts_ok": true,
+      "free_nonnull_ok": true,
+      "freed_nonnull": 1
+    }
+  ],
+  "summary": {
+    "vectors_total": 44,
+    "vectors_passed": 44,
+    "expected_true": 20,
+    "expected_false": 24,
+    "anchors_ok": 96,
+    "anchors_total": 96,
+    "real_bodies": 2
+  },
+  "vectors_sha256": "84fcedba24592a49318df15bd9f50a39caa9a13dda41fe26ca13f32666053339",
+  "limits": [
+    "Host Unicorn only; engine helper functions are stubbed at explicit boundaries and logged per vector.",
+    "No live game runtime/PS4 hardware execution; gate behavior outside these two bodies is out of scope.",
+    "The TSet insert stub preserves only the counted fields observed by 0x144dcdac0; the real TSet allocation/hash path is not executed."
+  ]
+}
