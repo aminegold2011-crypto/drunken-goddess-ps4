@@ -349,6 +349,37 @@ DG_TEST(transition_cap_per_pass_leaves_remainder_pending) {
     CHECK_LOG(log, "enter:A, pause:A, enter:B, pause:B, enter:C");
 }
 
+DG_TEST(append_stack_names_matches_stack_names_and_empty_dash) {
+    StateMachine sm;
+    std::string out = "prefix:";
+    sm.append_stack_names(out);
+    DG_CHECK_EQ(out, std::string("prefix:-"));
+
+    Log log;
+    sm.request_push(std::make_unique<TestState>("A", &log));
+    sm.request_push(std::make_unique<TestState>("B", &log));
+    sm.apply_transitions();
+
+    std::string joined;
+    sm.append_stack_names(joined);
+    DG_CHECK_EQ(joined, std::string("A,B"));
+    std::string expected;
+    const std::vector<std::string> names = sm.stack_names();
+    for (std::size_t i = 0; i < names.size(); ++i) {
+        if (i != 0) {
+            expected.push_back(',');
+        }
+        expected += names[i];
+    }
+    DG_CHECK_EQ(joined, expected);
+
+    // Reusing a cleared buffer must append exactly the current stack names.
+    std::string reused = "stale";
+    reused.clear();
+    sm.append_stack_names(reused);
+    DG_CHECK_EQ(reused, expected);
+}
+
 DG_TEST(chained_transition_requested_from_on_exit_runs_fifo) {
     StateMachine sm;
     Log log;

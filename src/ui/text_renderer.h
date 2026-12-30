@@ -2,6 +2,7 @@
 #pragma once
 
 #include <cstdint>
+#include <memory>
 #include <string>
 
 #include "ui/glyph_atlas.h"
@@ -58,6 +59,11 @@ struct TextMetrics {
     uint32_t texture_upload_count = 0; // texture create/update ops during draw()
 };
 
+// Reusable layout scratch storage owned by a TextRenderer (private to
+// text_renderer.cpp). Kept across draw()/measure() calls so repeated text
+// layout does not allocate per frame (p34).
+struct LayoutScratch;
+
 // Owns a GlyphAtlas and the renderer texture handles mirroring its pages.
 // Not thread-safe; use one TextRenderer per UI thread / renderer context.
 class TextRenderer {
@@ -98,9 +104,11 @@ private:
     };
 
     uint32_t sync_textures(RenderSink& sink);
+    LayoutScratch& ensure_scratch();
 
     GlyphAtlas atlas_;
     std::vector<PageTexture> page_textures_;
+    std::unique_ptr<LayoutScratch> scratch_;
     uint64_t synced_epoch_ = 0xFFFFFFFFFFFFFFFFull;
     bool has_synced_epoch_ = false;
 };

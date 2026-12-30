@@ -390,6 +390,75 @@ TEST_CASE("text: deterministic embedded-font frame and golden FNV-1a hash")
     renderer.release_textures(a);
 }
 
+TEST_CASE("text: layout scratch reuse matches fresh renderer across alternating calls")
+{
+    FontStack stack = make_stack();
+    TextRenderer reused;
+    TextRenderer fresh;
+    TextStyle style;
+    style.pixel_size = 24.0f;
+    TextLayoutOptions options;
+    options.max_width = 140.0f;
+
+    SoftwareQuadSink reused_sink(240, 160, 0x00000000u);
+    SoftwareQuadSink fresh_sink(240, 160, 0x00000000u);
+    testhelpers::RecordingSink rec_reused(reused_sink);
+    testhelpers::RecordingSink rec_fresh(fresh_sink);
+
+    const std::string long_text =
+        "Wrap this line with a longword and \xE6\x97\xA5\xE6\x9C\xAC\xE8\xAA\x9E "
+        "text\nsecond line";
+    const std::string short_text = "Hi";
+    const std::string empty_text = "";
+    const std::vector<std::string> calls = {
+        long_text, short_text, empty_text, long_text, short_text, long_text,
+    };
+
+    for (const std::string& text : calls) {
+        const TextMetrics ma = reused.measure(stack, text, style, options);
+        const TextMetrics mb = fresh.measure(stack, text, style, options);
+        CHECK_EQ(ma.line_count, mb.line_count);
+        CHECK_EQ(ma.glyph_count, mb.glyph_count);
+        CHECK_EQ(ma.quad_count, mb.quad_count);
+        CHECK_EQ(ma.missing_glyph_count, mb.missing_glyph_count);
+        CHECK_EQ(ma.line_height, mb.line_height);
+        CHECK_NEAR(ma.width, mb.width, 0.001f);
+        CHECK_NEAR(ma.height, mb.height, 0.001f);
+
+        const std::size_t before_reused = rec_reused.quads.size();
+        const std::size_t before_fresh = rec_fresh.quads.size();
+        const TextMetrics da = reused.draw(rec_reused, stack, text, style,
+                                           RectF{4.0f, 4.0f, 0.0f, 0.0f}, options);
+        const TextMetrics db = fresh.draw(rec_fresh, stack, text, style,
+                                          RectF{4.0f, 4.0f, 0.0f, 0.0f}, options);
+        CHECK_EQ(da.quad_count, db.quad_count);
+        CHECK_EQ(da.line_count, db.line_count);
+        CHECK_EQ(da.glyph_count, db.glyph_count);
+        CHECK_NEAR(da.width, db.width, 0.001f);
+        CHECK_NEAR(da.height, db.height, 0.001f);
+        CHECK_EQ(rec_reused.quads.size() - before_reused,
+                 rec_fresh.quads.size() - before_fresh);
+        const std::size_t produced = rec_reused.quads.size() - before_reused;
+        for (std::size_t i = 0; i < produced; ++i) {
+            const TextQuad& qa = rec_reused.quads[before_reused + i];
+            const TextQuad& qb = rec_fresh.quads[before_fresh + i];
+            CHECK_EQ(qa.texture, qb.texture);
+            CHECK_EQ(qa.rgba, qb.rgba);
+            CHECK_EQ(qa.x, qb.x);
+            CHECK_EQ(qa.y, qb.y);
+            CHECK_EQ(qa.w, qb.w);
+            CHECK_EQ(qa.h, qb.h);
+            CHECK_EQ(qa.u0, qb.u0);
+            CHECK_EQ(qa.v0, qb.v0);
+            CHECK_EQ(qa.u1, qb.u1);
+            CHECK_EQ(qa.v1, qb.v1);
+        }
+    }
+    CHECK_EQ(reused_sink.pixels(), fresh_sink.pixels());
+    reused.release_textures(rec_reused);
+    fresh.release_textures(rec_fresh);
+}
+
 TEST_CASE("text: deterministic system-font render and PPM artifact")
 {
     FontStack stack = make_stack();

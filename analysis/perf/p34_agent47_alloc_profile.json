@@ -1,0 +1,2775 @@
+{
+  "schema": "dg.perf.p34_alloc_profile/1",
+  "generated_by": "tools/ps4/perf/p34_alloc_profile.py",
+  "labels": {
+    "host_measurements": "MEASURED-HOST: allocation counters, elapsed_us and process RSS were measured by dg_perf_alloc_probe on the developer host; they are not PS4 console measurements.",
+    "parity": "CONFIRMED: trace/golden/framebuffer/stdout SHA-256 equality between base and new binaries, recomputed from the observed output files.",
+    "console": "PENDING-HARDWARE: PS4 console allocator/memory behavior is not measured by this tool; no PS4 console is attached to the fleet.",
+    "marginal": "DERIVED: marginal per-tick numbers are (counter(ticks_b) - counter(ticks_a)) / (ticks_b - ticks_a) over the observed tick sweep."
+  },
+  "config": {
+    "ticks": [
+      60,
+      120,
+      240,
+      480
+    ],
+    "backends": [
+      "null",
+      "software"
+    ],
+    "width": 640,
+    "height": 360,
+    "repeats": 2,
+    "top_sites": 12,
+    "script": null,
+    "runtime_cwd": ".",
+    "binaries": {
+      "base": {
+        "bin_dir": "../p34-47-out/basebin",
+        "probe": "dg_perf_alloc_probe.exe",
+        "probe_sha256": "4f074b193856845b9e3ad2162013aa1e1b557b854405470025045225d7452220",
+        "runtime": "dg_runtime.exe",
+        "runtime_sha256": "af16bc981f0c1ca1c347a0640dbeb7716d0bd2c19c14bc9550c44d70032b4781"
+      },
+      "new": {
+        "bin_dir": "../build-p34-47/bin",
+        "probe": "dg_perf_alloc_probe.exe",
+        "probe_sha256": "a974da6d43c710f56f86aad728f3b8f03c54af8e3f8e8cc11548d4579f23de67",
+        "runtime": "dg_runtime.exe",
+        "runtime_sha256": "f9313f9554ffd51a6b07cd5c671740fd2de8b7850ed703bc6be3a705d1bbcf77"
+      }
+    },
+    "probe_schema": "dg.perf.p34_alloc_probe/1"
+  },
+  "variants": {
+    "base": {
+      "null": {
+        "ticks": [
+          {
+            "ticks": 60,
+            "probe_rc": 0,
+            "probe_exit_code": 0,
+            "probe_report_ok": true,
+            "probe_schema": "dg.perf.p34_alloc_probe/1",
+            "alloc_count": 291605,
+            "alloc_bytes": 47430790,
+            "free_count": 291603,
+            "free_bytes": 54162780,
+            "live_bytes_at_exit": 0,
+            "peak_live_bytes": 10138792,
+            "site_slots_used": 236,
+            "site_overflow": 0,
+            "alloc_counts_deterministic": true,
+            "alloc_count_runs": [
+              291605,
+              291605
+            ],
+            "alloc_bytes_runs": [
+              47430790,
+              47430790
+            ],
+            "peak_live_runs": [
+              10138792,
+              10138792
+            ],
+            "elapsed_us_runs": [
+              93591,
+              95995
+            ],
+            "elapsed_us_median": 94793,
+            "rss_bytes_runs": [
+              7098368,
+              6742016
+            ],
+            "rss_bytes_median": 6920192,
+            "rss_peak_bytes_runs": [
+              22441984,
+              22441984
+            ],
+            "rss_peak_bytes_median": 22441984,
+            "runtime_summary": {
+              "ticks_run": "60",
+              "final_state": "boot_logo",
+              "final_stack": "boot_logo",
+              "score": "0",
+              "boot_error": "None",
+              "boot_trace_hash": "caec8c5e85396d0a",
+              "audio_blocks": "60",
+              "audio_nonzero_blocks": "0",
+              "framebuffer_sha256": "-",
+              "trace_sha256": "b676fb90be20d82e39b1d8429084b6c811407a4c22b65b8b1288d1bb82266cb1",
+              "golden": "none"
+            },
+            "runtime_stdout_sha256": "212f1db1c58061a540a211cab4df8bb253b721002188a520abe2c8eaec410cb9",
+            "runtime_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "top_sites": [
+              {
+                "rva": 2292999,
+                "count": 57514,
+                "bytes": 2229184
+              },
+              {
+                "rva": 2308483,
+                "count": 38691,
+                "bytes": 1905222
+              },
+              {
+                "rva": 2284474,
+                "count": 26261,
+                "bytes": 1260528
+              },
+              {
+                "rva": 3039626,
+                "count": 22154,
+                "bytes": 1417856
+              },
+              {
+                "rva": 3047444,
+                "count": 21705,
+                "bytes": 2083680
+              },
+              {
+                "rva": 3047094,
+                "count": 21705,
+                "bytes": 2083680
+              },
+              {
+                "rva": 2308115,
+                "count": 18555,
+                "bytes": 1247626
+              },
+              {
+                "rva": 2272348,
+                "count": 17874,
+                "bytes": 1412214
+              },
+              {
+                "rva": 2272538,
+                "count": 13552,
+                "bytes": 2039992
+              },
+              {
+                "rva": 2272812,
+                "count": 12227,
+                "bytes": 379037
+              },
+              {
+                "rva": 2286628,
+                "count": 9117,
+                "bytes": 7716776
+              },
+              {
+                "rva": 2284663,
+                "count": 3472,
+                "bytes": 588192
+              }
+            ]
+          },
+          {
+            "ticks": 120,
+            "probe_rc": 0,
+            "probe_exit_code": 0,
+            "probe_report_ok": true,
+            "probe_schema": "dg.perf.p34_alloc_probe/1",
+            "alloc_count": 297365,
+            "alloc_bytes": 48478870,
+            "free_count": 297363,
+            "free_bytes": 55222292,
+            "live_bytes_at_exit": 0,
+            "peak_live_bytes": 10138792,
+            "site_slots_used": 236,
+            "site_overflow": 0,
+            "alloc_counts_deterministic": true,
+            "alloc_count_runs": [
+              297365,
+              297365
+            ],
+            "alloc_bytes_runs": [
+              48478870,
+              48478870
+            ],
+            "peak_live_runs": [
+              10138792,
+              10138792
+            ],
+            "elapsed_us_runs": [
+              94129,
+              92203
+            ],
+            "elapsed_us_median": 93166,
+            "rss_bytes_runs": [
+              6737920,
+              6668288
+            ],
+            "rss_bytes_median": 6703104,
+            "rss_peak_bytes_runs": [
+              22491136,
+              22626304
+            ],
+            "rss_peak_bytes_median": 22558720,
+            "runtime_summary": {
+              "ticks_run": "120",
+              "final_state": "boot_logo",
+              "final_stack": "boot_logo",
+              "score": "0",
+              "boot_error": "None",
+              "boot_trace_hash": "caec8c5e85396d0a",
+              "audio_blocks": "120",
+              "audio_nonzero_blocks": "0",
+              "framebuffer_sha256": "-",
+              "trace_sha256": "a83cfdff453832d9bf5007c1b37489e76da87321c11ec394d182a92071f95a74",
+              "golden": "none"
+            },
+            "runtime_stdout_sha256": "317049b55d5f7bd26b9f8541b792876d2ee52e7e82dcd63a474db6327cdd0541",
+            "runtime_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "top_sites": [
+              {
+                "rva": 2292999,
+                "count": 57514,
+                "bytes": 2229184
+              },
+              {
+                "rva": 2308483,
+                "count": 38691,
+                "bytes": 1905222
+              },
+              {
+                "rva": 2284474,
+                "count": 26261,
+                "bytes": 1260528
+              },
+              {
+                "rva": 3039626,
+                "count": 22154,
+                "bytes": 1417856
+              },
+              {
+                "rva": 3047444,
+                "count": 21705,
+                "bytes": 2083680
+              },
+              {
+                "rva": 3047094,
+                "count": 21705,
+                "bytes": 2083680
+              },
+              {
+                "rva": 2308115,
+                "count": 18555,
+                "bytes": 1247626
+              },
+              {
+                "rva": 2272348,
+                "count": 17874,
+                "bytes": 1412214
+              },
+              {
+                "rva": 2272538,
+                "count": 13552,
+                "bytes": 2039992
+              },
+              {
+                "rva": 2272812,
+                "count": 12227,
+                "bytes": 379037
+              },
+              {
+                "rva": 2286628,
+                "count": 9117,
+                "bytes": 7716776
+              },
+              {
+                "rva": 2284663,
+                "count": 3472,
+                "bytes": 588192
+              }
+            ]
+          },
+          {
+            "ticks": 240,
+            "probe_rc": 0,
+            "probe_exit_code": 0,
+            "probe_report_ok": true,
+            "probe_schema": "dg.perf.p34_alloc_probe/1",
+            "alloc_count": 308885,
+            "alloc_bytes": 50575030,
+            "free_count": 308883,
+            "free_bytes": 57341374,
+            "live_bytes_at_exit": 0,
+            "peak_live_bytes": 10138792,
+            "site_slots_used": 236,
+            "site_overflow": 0,
+            "alloc_counts_deterministic": true,
+            "alloc_count_runs": [
+              308885,
+              308885
+            ],
+            "alloc_bytes_runs": [
+              50575030,
+              50575030
+            ],
+            "peak_live_runs": [
+              10138792,
+              10138792
+            ],
+            "elapsed_us_runs": [
+              95454,
+              93284
+            ],
+            "elapsed_us_median": 94369,
+            "rss_bytes_runs": [
+              6819840,
+              6586368
+            ],
+            "rss_bytes_median": 6703104,
+            "rss_peak_bytes_runs": [
+              22589440,
+              22487040
+            ],
+            "rss_peak_bytes_median": 22538240,
+            "runtime_summary": {
+              "ticks_run": "240",
+              "final_state": "boot_logo",
+              "final_stack": "boot_logo",
+              "score": "0",
+              "boot_error": "None",
+              "boot_trace_hash": "caec8c5e85396d0a",
+              "audio_blocks": "240",
+              "audio_nonzero_blocks": "0",
+              "framebuffer_sha256": "-",
+              "trace_sha256": "63d4a0f94daa5f30d6bb074f1ea419e29eab7bd2c5269f2b26ea33fe045255d4",
+              "golden": "none"
+            },
+            "runtime_stdout_sha256": "eb165c5c2d682a9c0f2b2d2f87056af66c1d39c6a2a8dfd826c2ed5224998f35",
+            "runtime_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "top_sites": [
+              {
+                "rva": 2292999,
+                "count": 57514,
+                "bytes": 2229184
+              },
+              {
+                "rva": 2308483,
+                "count": 38691,
+                "bytes": 1905222
+              },
+              {
+                "rva": 2284474,
+                "count": 26261,
+                "bytes": 1260528
+              },
+              {
+                "rva": 3039626,
+                "count": 22154,
+                "bytes": 1417856
+              },
+              {
+                "rva": 3047444,
+                "count": 21705,
+                "bytes": 2083680
+              },
+              {
+                "rva": 3047094,
+                "count": 21705,
+                "bytes": 2083680
+              },
+              {
+                "rva": 2308115,
+                "count": 18555,
+                "bytes": 1247626
+              },
+              {
+                "rva": 2272348,
+                "count": 17874,
+                "bytes": 1412214
+              },
+              {
+                "rva": 2272538,
+                "count": 13552,
+                "bytes": 2039992
+              },
+              {
+                "rva": 2272812,
+                "count": 12227,
+                "bytes": 379037
+              },
+              {
+                "rva": 2286628,
+                "count": 9117,
+                "bytes": 7716776
+              },
+              {
+                "rva": 721933,
+                "count": 5593,
+                "bytes": 1652112
+              }
+            ]
+          },
+          {
+            "ticks": 480,
+            "probe_rc": 0,
+            "probe_exit_code": 0,
+            "probe_report_ok": true,
+            "probe_schema": "dg.perf.p34_alloc_probe/1",
+            "alloc_count": 331925,
+            "alloc_bytes": 54767350,
+            "free_count": 331923,
+            "free_bytes": 61579536,
+            "live_bytes_at_exit": 0,
+            "peak_live_bytes": 10138792,
+            "site_slots_used": 236,
+            "site_overflow": 0,
+            "alloc_counts_deterministic": true,
+            "alloc_count_runs": [
+              331925,
+              331925
+            ],
+            "alloc_bytes_runs": [
+              54767350,
+              54767350
+            ],
+            "peak_live_runs": [
+              10138792,
+              10138792
+            ],
+            "elapsed_us_runs": [
+              95143,
+              96170
+            ],
+            "elapsed_us_median": 95656,
+            "rss_bytes_runs": [
+              6823936,
+              6750208
+            ],
+            "rss_bytes_median": 6787072,
+            "rss_peak_bytes_runs": [
+              22441984,
+              22654976
+            ],
+            "rss_peak_bytes_median": 22548480,
+            "runtime_summary": {
+              "ticks_run": "480",
+              "final_state": "boot_logo",
+              "final_stack": "boot_logo",
+              "score": "0",
+              "boot_error": "None",
+              "boot_trace_hash": "caec8c5e85396d0a",
+              "audio_blocks": "480",
+              "audio_nonzero_blocks": "0",
+              "framebuffer_sha256": "-",
+              "trace_sha256": "a42ee842f82eac9067caf27da98978f1723e1849a078bf10b58a83178fedd2db",
+              "golden": "none"
+            },
+            "runtime_stdout_sha256": "19c446d46dfa326342a73071fce85f13ac18fe2123c89610378aec3613db0b29",
+            "runtime_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "top_sites": [
+              {
+                "rva": 2292999,
+                "count": 57514,
+                "bytes": 2229184
+              },
+              {
+                "rva": 2308483,
+                "count": 38691,
+                "bytes": 1905222
+              },
+              {
+                "rva": 2284474,
+                "count": 26261,
+                "bytes": 1260528
+              },
+              {
+                "rva": 3039626,
+                "count": 22154,
+                "bytes": 1417856
+              },
+              {
+                "rva": 3047444,
+                "count": 21705,
+                "bytes": 2083680
+              },
+              {
+                "rva": 3047094,
+                "count": 21705,
+                "bytes": 2083680
+              },
+              {
+                "rva": 2308115,
+                "count": 18555,
+                "bytes": 1247626
+              },
+              {
+                "rva": 2272348,
+                "count": 17874,
+                "bytes": 1412214
+              },
+              {
+                "rva": 2272538,
+                "count": 13552,
+                "bytes": 2039992
+              },
+              {
+                "rva": 2272812,
+                "count": 12227,
+                "bytes": 379037
+              },
+              {
+                "rva": 721933,
+                "count": 10873,
+                "bytes": 3193872
+              },
+              {
+                "rva": 2286628,
+                "count": 9117,
+                "bytes": 7716776
+              }
+            ]
+          }
+        ],
+        "marginal": {
+          "pairs": [
+            {
+              "from_ticks": 60,
+              "to_ticks": 120,
+              "delta_ticks": 60,
+              "alloc_count_delta": 5760,
+              "alloc_bytes_delta": 1048080,
+              "allocs_per_tick": 96.0,
+              "bytes_per_tick": 17468.0
+            },
+            {
+              "from_ticks": 120,
+              "to_ticks": 240,
+              "delta_ticks": 120,
+              "alloc_count_delta": 11520,
+              "alloc_bytes_delta": 2096160,
+              "allocs_per_tick": 96.0,
+              "bytes_per_tick": 17468.0
+            },
+            {
+              "from_ticks": 240,
+              "to_ticks": 480,
+              "delta_ticks": 240,
+              "alloc_count_delta": 23040,
+              "alloc_bytes_delta": 4192320,
+              "allocs_per_tick": 96.0,
+              "bytes_per_tick": 17468.0
+            }
+          ],
+          "overall": {
+            "from_ticks": 60,
+            "to_ticks": 480,
+            "delta_ticks": 420,
+            "alloc_count_delta": 40320,
+            "alloc_bytes_delta": 7336560,
+            "allocs_per_tick": 96.0,
+            "bytes_per_tick": 17468.0
+          }
+        }
+      },
+      "software": {
+        "ticks": [
+          {
+            "ticks": 60,
+            "probe_rc": 0,
+            "probe_exit_code": 0,
+            "probe_report_ok": true,
+            "probe_schema": "dg.perf.p34_alloc_probe/1",
+            "alloc_count": 291609,
+            "alloc_bytes": 50322687,
+            "free_count": 291607,
+            "free_bytes": 57054815,
+            "live_bytes_at_exit": 0,
+            "peak_live_bytes": 10138792,
+            "site_slots_used": 239,
+            "site_overflow": 0,
+            "alloc_counts_deterministic": true,
+            "alloc_count_runs": [
+              291609,
+              291609
+            ],
+            "alloc_bytes_runs": [
+              50322687,
+              50322687
+            ],
+            "peak_live_runs": [
+              10138792,
+              10138792
+            ],
+            "elapsed_us_runs": [
+              140973,
+              140507
+            ],
+            "elapsed_us_median": 140740,
+            "rss_bytes_runs": [
+              6627328,
+              6787072
+            ],
+            "rss_bytes_median": 6707200,
+            "rss_peak_bytes_runs": [
+              22437888,
+              22585344
+            ],
+            "rss_peak_bytes_median": 22511616,
+            "runtime_summary": {
+              "ticks_run": "60",
+              "final_state": "boot_logo",
+              "final_stack": "boot_logo",
+              "score": "0",
+              "boot_error": "None",
+              "boot_trace_hash": "caec8c5e85396d0a",
+              "audio_blocks": "60",
+              "audio_nonzero_blocks": "0",
+              "framebuffer_sha256": "2c0e2f0646c03c05802e7317691f9cf8c7eecadc0488c8e7cce9a8caefa219d6",
+              "trace_sha256": "a58b80031a33589ff790ecd0870ceb17711630042ffe35af9d31fd320d8d595d",
+              "golden": "none"
+            },
+            "runtime_stdout_sha256": "f414b808ef9c48ace58a9a632247896efb3975a4ba8ae30e5a2a913d5d6e31bd",
+            "runtime_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "top_sites": [
+              {
+                "rva": 2292999,
+                "count": 57514,
+                "bytes": 2229184
+              },
+              {
+                "rva": 2308483,
+                "count": 38691,
+                "bytes": 1905222
+              },
+              {
+                "rva": 2284474,
+                "count": 26261,
+                "bytes": 1260528
+              },
+              {
+                "rva": 3039626,
+                "count": 22154,
+                "bytes": 1417856
+              },
+              {
+                "rva": 3047444,
+                "count": 21705,
+                "bytes": 2083680
+              },
+              {
+                "rva": 3047094,
+                "count": 21705,
+                "bytes": 2083680
+              },
+              {
+                "rva": 2308115,
+                "count": 18555,
+                "bytes": 1247626
+              },
+              {
+                "rva": 2272348,
+                "count": 17874,
+                "bytes": 1412214
+              },
+              {
+                "rva": 2272538,
+                "count": 13552,
+                "bytes": 2039992
+              },
+              {
+                "rva": 2272812,
+                "count": 12227,
+                "bytes": 379037
+              },
+              {
+                "rva": 2286628,
+                "count": 9117,
+                "bytes": 7716776
+              },
+              {
+                "rva": 2284663,
+                "count": 3472,
+                "bytes": 588192
+              }
+            ]
+          },
+          {
+            "ticks": 120,
+            "probe_rc": 0,
+            "probe_exit_code": 0,
+            "probe_report_ok": true,
+            "probe_schema": "dg.perf.p34_alloc_probe/1",
+            "alloc_count": 297369,
+            "alloc_bytes": 51370767,
+            "free_count": 297367,
+            "free_bytes": 58114327,
+            "live_bytes_at_exit": 0,
+            "peak_live_bytes": 10138792,
+            "site_slots_used": 239,
+            "site_overflow": 0,
+            "alloc_counts_deterministic": true,
+            "alloc_count_runs": [
+              297369,
+              297369
+            ],
+            "alloc_bytes_runs": [
+              51370767,
+              51370767
+            ],
+            "peak_live_runs": [
+              10138792,
+              10138792
+            ],
+            "elapsed_us_runs": [
+              186491,
+              182883
+            ],
+            "elapsed_us_median": 184687,
+            "rss_bytes_runs": [
+              6897664,
+              6750208
+            ],
+            "rss_bytes_median": 6823936,
+            "rss_peak_bytes_runs": [
+              22491136,
+              22437888
+            ],
+            "rss_peak_bytes_median": 22464512,
+            "runtime_summary": {
+              "ticks_run": "120",
+              "final_state": "boot_logo",
+              "final_stack": "boot_logo",
+              "score": "0",
+              "boot_error": "None",
+              "boot_trace_hash": "caec8c5e85396d0a",
+              "audio_blocks": "120",
+              "audio_nonzero_blocks": "0",
+              "framebuffer_sha256": "84cea6df430ae1b51c1f65554f19107634a4f0b3de1e4d9d180933138b5ac117",
+              "trace_sha256": "2ad3a98236d7fc70f389a0f54a29a58910216d984b2bd3064f187285f93415b2",
+              "golden": "none"
+            },
+            "runtime_stdout_sha256": "62c1804d32daf94c5a2372c065f3f55a68708d3b7ddae39fbfe1f501b679af85",
+            "runtime_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "top_sites": [
+              {
+                "rva": 2292999,
+                "count": 57514,
+                "bytes": 2229184
+              },
+              {
+                "rva": 2308483,
+                "count": 38691,
+                "bytes": 1905222
+              },
+              {
+                "rva": 2284474,
+                "count": 26261,
+                "bytes": 1260528
+              },
+              {
+                "rva": 3039626,
+                "count": 22154,
+                "bytes": 1417856
+              },
+              {
+                "rva": 3047444,
+                "count": 21705,
+                "bytes": 2083680
+              },
+              {
+                "rva": 3047094,
+                "count": 21705,
+                "bytes": 2083680
+              },
+              {
+                "rva": 2308115,
+                "count": 18555,
+                "bytes": 1247626
+              },
+              {
+                "rva": 2272348,
+                "count": 17874,
+                "bytes": 1412214
+              },
+              {
+                "rva": 2272538,
+                "count": 13552,
+                "bytes": 2039992
+              },
+              {
+                "rva": 2272812,
+                "count": 12227,
+                "bytes": 379037
+              },
+              {
+                "rva": 2286628,
+                "count": 9117,
+                "bytes": 7716776
+              },
+              {
+                "rva": 2284663,
+                "count": 3472,
+                "bytes": 588192
+              }
+            ]
+          },
+          {
+            "ticks": 240,
+            "probe_rc": 0,
+            "probe_exit_code": 0,
+            "probe_report_ok": true,
+            "probe_schema": "dg.perf.p34_alloc_probe/1",
+            "alloc_count": 308889,
+            "alloc_bytes": 53466927,
+            "free_count": 308887,
+            "free_bytes": 60233409,
+            "live_bytes_at_exit": 0,
+            "peak_live_bytes": 10138792,
+            "site_slots_used": 239,
+            "site_overflow": 0,
+            "alloc_counts_deterministic": true,
+            "alloc_count_runs": [
+              308889,
+              308889
+            ],
+            "alloc_bytes_runs": [
+              53466927,
+              53466927
+            ],
+            "peak_live_runs": [
+              10138792,
+              10138792
+            ],
+            "elapsed_us_runs": [
+              268891,
+              272996
+            ],
+            "elapsed_us_median": 270943,
+            "rss_bytes_runs": [
+              7045120,
+              6840320
+            ],
+            "rss_bytes_median": 6942720,
+            "rss_peak_bytes_runs": [
+              22716416,
+              22466560
+            ],
+            "rss_peak_bytes_median": 22591488,
+            "runtime_summary": {
+              "ticks_run": "240",
+              "final_state": "boot_logo",
+              "final_stack": "boot_logo",
+              "score": "0",
+              "boot_error": "None",
+              "boot_trace_hash": "caec8c5e85396d0a",
+              "audio_blocks": "240",
+              "audio_nonzero_blocks": "0",
+              "framebuffer_sha256": "8a0da7547a249443e64f8bcfc7b0ea37ad87bdf3a3a970481f8484a62e6b1c57",
+              "trace_sha256": "3a0a22392b7519f749659f19443d355ec38d8e961124cc173b02e69a3df44d04",
+              "golden": "none"
+            },
+            "runtime_stdout_sha256": "4b00e4a2da885a2355b6780a01f5b75a8b8ea1e32f742cc65a0ff6faeac71c59",
+            "runtime_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "top_sites": [
+              {
+                "rva": 2292999,
+                "count": 57514,
+                "bytes": 2229184
+              },
+              {
+                "rva": 2308483,
+                "count": 38691,
+                "bytes": 1905222
+              },
+              {
+                "rva": 2284474,
+                "count": 26261,
+                "bytes": 1260528
+              },
+              {
+                "rva": 3039626,
+                "count": 22154,
+                "bytes": 1417856
+              },
+              {
+                "rva": 3047444,
+                "count": 21705,
+                "bytes": 2083680
+              },
+              {
+                "rva": 3047094,
+                "count": 21705,
+                "bytes": 2083680
+              },
+              {
+                "rva": 2308115,
+                "count": 18555,
+                "bytes": 1247626
+              },
+              {
+                "rva": 2272348,
+                "count": 17874,
+                "bytes": 1412214
+              },
+              {
+                "rva": 2272538,
+                "count": 13552,
+                "bytes": 2039992
+              },
+              {
+                "rva": 2272812,
+                "count": 12227,
+                "bytes": 379037
+              },
+              {
+                "rva": 2286628,
+                "count": 9117,
+                "bytes": 7716776
+              },
+              {
+                "rva": 721933,
+                "count": 5593,
+                "bytes": 1652112
+              }
+            ]
+          },
+          {
+            "ticks": 480,
+            "probe_rc": 0,
+            "probe_exit_code": 0,
+            "probe_report_ok": true,
+            "probe_schema": "dg.perf.p34_alloc_probe/1",
+            "alloc_count": 331929,
+            "alloc_bytes": 57659247,
+            "free_count": 331927,
+            "free_bytes": 64471571,
+            "live_bytes_at_exit": 0,
+            "peak_live_bytes": 10138792,
+            "site_slots_used": 239,
+            "site_overflow": 0,
+            "alloc_counts_deterministic": true,
+            "alloc_count_runs": [
+              331929,
+              331929
+            ],
+            "alloc_bytes_runs": [
+              57659247,
+              57659247
+            ],
+            "peak_live_runs": [
+              10138792,
+              10138792
+            ],
+            "elapsed_us_runs": [
+              438594,
+              442140
+            ],
+            "elapsed_us_median": 440367,
+            "rss_bytes_runs": [
+              7073792,
+              6995968
+            ],
+            "rss_bytes_median": 7034880,
+            "rss_peak_bytes_runs": [
+              22454272,
+              22499328
+            ],
+            "rss_peak_bytes_median": 22476800,
+            "runtime_summary": {
+              "ticks_run": "480",
+              "final_state": "boot_logo",
+              "final_stack": "boot_logo",
+              "score": "0",
+              "boot_error": "None",
+              "boot_trace_hash": "caec8c5e85396d0a",
+              "audio_blocks": "480",
+              "audio_nonzero_blocks": "0",
+              "framebuffer_sha256": "00e663d2025ec2486ccaa9f4a28e81d47ddbd7b29e5992bd5ad0151e7b1d2b55",
+              "trace_sha256": "37671bd5f186b18e55e2d1e9bc07646e50fe6940ea5ef3897c8afffc64f9ffc5",
+              "golden": "none"
+            },
+            "runtime_stdout_sha256": "24648def86f8ff85729eab9da7ef060e7a80078738e36fd91941484c034a4d05",
+            "runtime_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "top_sites": [
+              {
+                "rva": 2292999,
+                "count": 57514,
+                "bytes": 2229184
+              },
+              {
+                "rva": 2308483,
+                "count": 38691,
+                "bytes": 1905222
+              },
+              {
+                "rva": 2284474,
+                "count": 26261,
+                "bytes": 1260528
+              },
+              {
+                "rva": 3039626,
+                "count": 22154,
+                "bytes": 1417856
+              },
+              {
+                "rva": 3047444,
+                "count": 21705,
+                "bytes": 2083680
+              },
+              {
+                "rva": 3047094,
+                "count": 21705,
+                "bytes": 2083680
+              },
+              {
+                "rva": 2308115,
+                "count": 18555,
+                "bytes": 1247626
+              },
+              {
+                "rva": 2272348,
+                "count": 17874,
+                "bytes": 1412214
+              },
+              {
+                "rva": 2272538,
+                "count": 13552,
+                "bytes": 2039992
+              },
+              {
+                "rva": 2272812,
+                "count": 12227,
+                "bytes": 379037
+              },
+              {
+                "rva": 721933,
+                "count": 10873,
+                "bytes": 3193872
+              },
+              {
+                "rva": 2286628,
+                "count": 9117,
+                "bytes": 7716776
+              }
+            ]
+          }
+        ],
+        "marginal": {
+          "pairs": [
+            {
+              "from_ticks": 60,
+              "to_ticks": 120,
+              "delta_ticks": 60,
+              "alloc_count_delta": 5760,
+              "alloc_bytes_delta": 1048080,
+              "allocs_per_tick": 96.0,
+              "bytes_per_tick": 17468.0
+            },
+            {
+              "from_ticks": 120,
+              "to_ticks": 240,
+              "delta_ticks": 120,
+              "alloc_count_delta": 11520,
+              "alloc_bytes_delta": 2096160,
+              "allocs_per_tick": 96.0,
+              "bytes_per_tick": 17468.0
+            },
+            {
+              "from_ticks": 240,
+              "to_ticks": 480,
+              "delta_ticks": 240,
+              "alloc_count_delta": 23040,
+              "alloc_bytes_delta": 4192320,
+              "allocs_per_tick": 96.0,
+              "bytes_per_tick": 17468.0
+            }
+          ],
+          "overall": {
+            "from_ticks": 60,
+            "to_ticks": 480,
+            "delta_ticks": 420,
+            "alloc_count_delta": 40320,
+            "alloc_bytes_delta": 7336560,
+            "allocs_per_tick": 96.0,
+            "bytes_per_tick": 17468.0
+          }
+        }
+      }
+    },
+    "new": {
+      "null": {
+        "ticks": [
+          {
+            "ticks": 60,
+            "probe_rc": 0,
+            "probe_exit_code": 0,
+            "probe_report_ok": true,
+            "probe_schema": "dg.perf.p34_alloc_probe/1",
+            "alloc_count": 285490,
+            "alloc_bytes": 46184524,
+            "free_count": 285488,
+            "free_bytes": 52916514,
+            "live_bytes_at_exit": 0,
+            "peak_live_bytes": 10138792,
+            "site_slots_used": 234,
+            "site_overflow": 0,
+            "alloc_counts_deterministic": true,
+            "alloc_count_runs": [
+              285490,
+              285490
+            ],
+            "alloc_bytes_runs": [
+              46184524,
+              46184524
+            ],
+            "peak_live_runs": [
+              10138792,
+              10138792
+            ],
+            "elapsed_us_runs": [
+              92752,
+              87682
+            ],
+            "elapsed_us_median": 90217,
+            "rss_bytes_runs": [
+              7168000,
+              6848512
+            ],
+            "rss_bytes_median": 7008256,
+            "rss_peak_bytes_runs": [
+              22458368,
+              22429696
+            ],
+            "rss_peak_bytes_median": 22444032,
+            "runtime_summary": {
+              "ticks_run": "60",
+              "final_state": "boot_logo",
+              "final_stack": "boot_logo",
+              "score": "0",
+              "boot_error": "None",
+              "boot_trace_hash": "caec8c5e85396d0a",
+              "audio_blocks": "60",
+              "audio_nonzero_blocks": "0",
+              "framebuffer_sha256": "-",
+              "trace_sha256": "b676fb90be20d82e39b1d8429084b6c811407a4c22b65b8b1288d1bb82266cb1",
+              "golden": "none"
+            },
+            "runtime_stdout_sha256": "212f1db1c58061a540a211cab4df8bb253b721002188a520abe2c8eaec410cb9",
+            "runtime_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "top_sites": [
+              {
+                "rva": 2291399,
+                "count": 57514,
+                "bytes": 2229184
+              },
+              {
+                "rva": 2306883,
+                "count": 38691,
+                "bytes": 1905222
+              },
+              {
+                "rva": 2282874,
+                "count": 26261,
+                "bytes": 1260528
+              },
+              {
+                "rva": 3039434,
+                "count": 22154,
+                "bytes": 1417856
+              },
+              {
+                "rva": 3046902,
+                "count": 21705,
+                "bytes": 2083680
+              },
+              {
+                "rva": 3047252,
+                "count": 21705,
+                "bytes": 2083680
+              },
+              {
+                "rva": 2306515,
+                "count": 18555,
+                "bytes": 1247626
+              },
+              {
+                "rva": 2270748,
+                "count": 17874,
+                "bytes": 1412214
+              },
+              {
+                "rva": 2270938,
+                "count": 13552,
+                "bytes": 2039992
+              },
+              {
+                "rva": 2271212,
+                "count": 12227,
+                "bytes": 379037
+              },
+              {
+                "rva": 2285028,
+                "count": 9117,
+                "bytes": 7716776
+              },
+              {
+                "rva": 2283063,
+                "count": 3472,
+                "bytes": 588192
+              }
+            ]
+          },
+          {
+            "ticks": 120,
+            "probe_rc": 0,
+            "probe_exit_code": 0,
+            "probe_report_ok": true,
+            "probe_schema": "dg.perf.p34_alloc_probe/1",
+            "alloc_count": 285490,
+            "alloc_bytes": 46184524,
+            "free_count": 285488,
+            "free_bytes": 52927946,
+            "live_bytes_at_exit": 0,
+            "peak_live_bytes": 10138792,
+            "site_slots_used": 234,
+            "site_overflow": 0,
+            "alloc_counts_deterministic": true,
+            "alloc_count_runs": [
+              285490,
+              285490
+            ],
+            "alloc_bytes_runs": [
+              46184524,
+              46184524
+            ],
+            "peak_live_runs": [
+              10138792,
+              10138792
+            ],
+            "elapsed_us_runs": [
+              98546,
+              93052
+            ],
+            "elapsed_us_median": 95799,
+            "rss_bytes_runs": [
+              6742016,
+              7077888
+            ],
+            "rss_bytes_median": 6909952,
+            "rss_peak_bytes_runs": [
+              22421504,
+              22540288
+            ],
+            "rss_peak_bytes_median": 22480896,
+            "runtime_summary": {
+              "ticks_run": "120",
+              "final_state": "boot_logo",
+              "final_stack": "boot_logo",
+              "score": "0",
+              "boot_error": "None",
+              "boot_trace_hash": "caec8c5e85396d0a",
+              "audio_blocks": "120",
+              "audio_nonzero_blocks": "0",
+              "framebuffer_sha256": "-",
+              "trace_sha256": "a83cfdff453832d9bf5007c1b37489e76da87321c11ec394d182a92071f95a74",
+              "golden": "none"
+            },
+            "runtime_stdout_sha256": "317049b55d5f7bd26b9f8541b792876d2ee52e7e82dcd63a474db6327cdd0541",
+            "runtime_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "top_sites": [
+              {
+                "rva": 2291399,
+                "count": 57514,
+                "bytes": 2229184
+              },
+              {
+                "rva": 2306883,
+                "count": 38691,
+                "bytes": 1905222
+              },
+              {
+                "rva": 2282874,
+                "count": 26261,
+                "bytes": 1260528
+              },
+              {
+                "rva": 3039434,
+                "count": 22154,
+                "bytes": 1417856
+              },
+              {
+                "rva": 3046902,
+                "count": 21705,
+                "bytes": 2083680
+              },
+              {
+                "rva": 3047252,
+                "count": 21705,
+                "bytes": 2083680
+              },
+              {
+                "rva": 2306515,
+                "count": 18555,
+                "bytes": 1247626
+              },
+              {
+                "rva": 2270748,
+                "count": 17874,
+                "bytes": 1412214
+              },
+              {
+                "rva": 2270938,
+                "count": 13552,
+                "bytes": 2039992
+              },
+              {
+                "rva": 2271212,
+                "count": 12227,
+                "bytes": 379037
+              },
+              {
+                "rva": 2285028,
+                "count": 9117,
+                "bytes": 7716776
+              },
+              {
+                "rva": 2283063,
+                "count": 3472,
+                "bytes": 588192
+              }
+            ]
+          },
+          {
+            "ticks": 240,
+            "probe_rc": 0,
+            "probe_exit_code": 0,
+            "probe_report_ok": true,
+            "probe_schema": "dg.perf.p34_alloc_probe/1",
+            "alloc_count": 285490,
+            "alloc_bytes": 46184524,
+            "free_count": 285488,
+            "free_bytes": 52950868,
+            "live_bytes_at_exit": 0,
+            "peak_live_bytes": 10138792,
+            "site_slots_used": 234,
+            "site_overflow": 0,
+            "alloc_counts_deterministic": true,
+            "alloc_count_runs": [
+              285490,
+              285490
+            ],
+            "alloc_bytes_runs": [
+              46184524,
+              46184524
+            ],
+            "peak_live_runs": [
+              10138792,
+              10138792
+            ],
+            "elapsed_us_runs": [
+              96084,
+              92865
+            ],
+            "elapsed_us_median": 94474,
+            "rss_bytes_runs": [
+              6742016,
+              6668288
+            ],
+            "rss_bytes_median": 6705152,
+            "rss_peak_bytes_runs": [
+              22487040,
+              22310912
+            ],
+            "rss_peak_bytes_median": 22398976,
+            "runtime_summary": {
+              "ticks_run": "240",
+              "final_state": "boot_logo",
+              "final_stack": "boot_logo",
+              "score": "0",
+              "boot_error": "None",
+              "boot_trace_hash": "caec8c5e85396d0a",
+              "audio_blocks": "240",
+              "audio_nonzero_blocks": "0",
+              "framebuffer_sha256": "-",
+              "trace_sha256": "63d4a0f94daa5f30d6bb074f1ea419e29eab7bd2c5269f2b26ea33fe045255d4",
+              "golden": "none"
+            },
+            "runtime_stdout_sha256": "eb165c5c2d682a9c0f2b2d2f87056af66c1d39c6a2a8dfd826c2ed5224998f35",
+            "runtime_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "top_sites": [
+              {
+                "rva": 2291399,
+                "count": 57514,
+                "bytes": 2229184
+              },
+              {
+                "rva": 2306883,
+                "count": 38691,
+                "bytes": 1905222
+              },
+              {
+                "rva": 2282874,
+                "count": 26261,
+                "bytes": 1260528
+              },
+              {
+                "rva": 3039434,
+                "count": 22154,
+                "bytes": 1417856
+              },
+              {
+                "rva": 3046902,
+                "count": 21705,
+                "bytes": 2083680
+              },
+              {
+                "rva": 3047252,
+                "count": 21705,
+                "bytes": 2083680
+              },
+              {
+                "rva": 2306515,
+                "count": 18555,
+                "bytes": 1247626
+              },
+              {
+                "rva": 2270748,
+                "count": 17874,
+                "bytes": 1412214
+              },
+              {
+                "rva": 2270938,
+                "count": 13552,
+                "bytes": 2039992
+              },
+              {
+                "rva": 2271212,
+                "count": 12227,
+                "bytes": 379037
+              },
+              {
+                "rva": 2285028,
+                "count": 9117,
+                "bytes": 7716776
+              },
+              {
+                "rva": 2283063,
+                "count": 3472,
+                "bytes": 588192
+              }
+            ]
+          },
+          {
+            "ticks": 480,
+            "probe_rc": 0,
+            "probe_exit_code": 0,
+            "probe_report_ok": true,
+            "probe_schema": "dg.perf.p34_alloc_probe/1",
+            "alloc_count": 285490,
+            "alloc_bytes": 46184524,
+            "free_count": 285488,
+            "free_bytes": 52996710,
+            "live_bytes_at_exit": 0,
+            "peak_live_bytes": 10138792,
+            "site_slots_used": 234,
+            "site_overflow": 0,
+            "alloc_counts_deterministic": true,
+            "alloc_count_runs": [
+              285490,
+              285490
+            ],
+            "alloc_bytes_runs": [
+              46184524,
+              46184524
+            ],
+            "peak_live_runs": [
+              10138792,
+              10138792
+            ],
+            "elapsed_us_runs": [
+              100150,
+              95136
+            ],
+            "elapsed_us_median": 97643,
+            "rss_bytes_runs": [
+              6963200,
+              7028736
+            ],
+            "rss_bytes_median": 6995968,
+            "rss_peak_bytes_runs": [
+              22511616,
+              22470656
+            ],
+            "rss_peak_bytes_median": 22491136,
+            "runtime_summary": {
+              "ticks_run": "480",
+              "final_state": "boot_logo",
+              "final_stack": "boot_logo",
+              "score": "0",
+              "boot_error": "None",
+              "boot_trace_hash": "caec8c5e85396d0a",
+              "audio_blocks": "480",
+              "audio_nonzero_blocks": "0",
+              "framebuffer_sha256": "-",
+              "trace_sha256": "a42ee842f82eac9067caf27da98978f1723e1849a078bf10b58a83178fedd2db",
+              "golden": "none"
+            },
+            "runtime_stdout_sha256": "19c446d46dfa326342a73071fce85f13ac18fe2123c89610378aec3613db0b29",
+            "runtime_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "top_sites": [
+              {
+                "rva": 2291399,
+                "count": 57514,
+                "bytes": 2229184
+              },
+              {
+                "rva": 2306883,
+                "count": 38691,
+                "bytes": 1905222
+              },
+              {
+                "rva": 2282874,
+                "count": 26261,
+                "bytes": 1260528
+              },
+              {
+                "rva": 3039434,
+                "count": 22154,
+                "bytes": 1417856
+              },
+              {
+                "rva": 3046902,
+                "count": 21705,
+                "bytes": 2083680
+              },
+              {
+                "rva": 3047252,
+                "count": 21705,
+                "bytes": 2083680
+              },
+              {
+                "rva": 2306515,
+                "count": 18555,
+                "bytes": 1247626
+              },
+              {
+                "rva": 2270748,
+                "count": 17874,
+                "bytes": 1412214
+              },
+              {
+                "rva": 2270938,
+                "count": 13552,
+                "bytes": 2039992
+              },
+              {
+                "rva": 2271212,
+                "count": 12227,
+                "bytes": 379037
+              },
+              {
+                "rva": 2285028,
+                "count": 9117,
+                "bytes": 7716776
+              },
+              {
+                "rva": 2283063,
+                "count": 3472,
+                "bytes": 588192
+              }
+            ]
+          }
+        ],
+        "marginal": {
+          "pairs": [
+            {
+              "from_ticks": 60,
+              "to_ticks": 120,
+              "delta_ticks": 60,
+              "alloc_count_delta": 0,
+              "alloc_bytes_delta": 0,
+              "allocs_per_tick": 0.0,
+              "bytes_per_tick": 0.0
+            },
+            {
+              "from_ticks": 120,
+              "to_ticks": 240,
+              "delta_ticks": 120,
+              "alloc_count_delta": 0,
+              "alloc_bytes_delta": 0,
+              "allocs_per_tick": 0.0,
+              "bytes_per_tick": 0.0
+            },
+            {
+              "from_ticks": 240,
+              "to_ticks": 480,
+              "delta_ticks": 240,
+              "alloc_count_delta": 0,
+              "alloc_bytes_delta": 0,
+              "allocs_per_tick": 0.0,
+              "bytes_per_tick": 0.0
+            }
+          ],
+          "overall": {
+            "from_ticks": 60,
+            "to_ticks": 480,
+            "delta_ticks": 420,
+            "alloc_count_delta": 0,
+            "alloc_bytes_delta": 0,
+            "allocs_per_tick": 0.0,
+            "bytes_per_tick": 0.0
+          }
+        }
+      },
+      "software": {
+        "ticks": [
+          {
+            "ticks": 60,
+            "probe_rc": 0,
+            "probe_exit_code": 0,
+            "probe_report_ok": true,
+            "probe_schema": "dg.perf.p34_alloc_probe/1",
+            "alloc_count": 285494,
+            "alloc_bytes": 49076421,
+            "free_count": 285492,
+            "free_bytes": 55808549,
+            "live_bytes_at_exit": 0,
+            "peak_live_bytes": 10138792,
+            "site_slots_used": 237,
+            "site_overflow": 0,
+            "alloc_counts_deterministic": true,
+            "alloc_count_runs": [
+              285494,
+              285494
+            ],
+            "alloc_bytes_runs": [
+              49076421,
+              49076421
+            ],
+            "peak_live_runs": [
+              10138792,
+              10138792
+            ],
+            "elapsed_us_runs": [
+              137686,
+              164307
+            ],
+            "elapsed_us_median": 150996,
+            "rss_bytes_runs": [
+              7184384,
+              6737920
+            ],
+            "rss_bytes_median": 6961152,
+            "rss_peak_bytes_runs": [
+              22478848,
+              22441984
+            ],
+            "rss_peak_bytes_median": 22460416,
+            "runtime_summary": {
+              "ticks_run": "60",
+              "final_state": "boot_logo",
+              "final_stack": "boot_logo",
+              "score": "0",
+              "boot_error": "None",
+              "boot_trace_hash": "caec8c5e85396d0a",
+              "audio_blocks": "60",
+              "audio_nonzero_blocks": "0",
+              "framebuffer_sha256": "2c0e2f0646c03c05802e7317691f9cf8c7eecadc0488c8e7cce9a8caefa219d6",
+              "trace_sha256": "a58b80031a33589ff790ecd0870ceb17711630042ffe35af9d31fd320d8d595d",
+              "golden": "none"
+            },
+            "runtime_stdout_sha256": "f414b808ef9c48ace58a9a632247896efb3975a4ba8ae30e5a2a913d5d6e31bd",
+            "runtime_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "top_sites": [
+              {
+                "rva": 2291399,
+                "count": 57514,
+                "bytes": 2229184
+              },
+              {
+                "rva": 2306883,
+                "count": 38691,
+                "bytes": 1905222
+              },
+              {
+                "rva": 2282874,
+                "count": 26261,
+                "bytes": 1260528
+              },
+              {
+                "rva": 3039434,
+                "count": 22154,
+                "bytes": 1417856
+              },
+              {
+                "rva": 3046902,
+                "count": 21705,
+                "bytes": 2083680
+              },
+              {
+                "rva": 3047252,
+                "count": 21705,
+                "bytes": 2083680
+              },
+              {
+                "rva": 2306515,
+                "count": 18555,
+                "bytes": 1247626
+              },
+              {
+                "rva": 2270748,
+                "count": 17874,
+                "bytes": 1412214
+              },
+              {
+                "rva": 2270938,
+                "count": 13552,
+                "bytes": 2039992
+              },
+              {
+                "rva": 2271212,
+                "count": 12227,
+                "bytes": 379037
+              },
+              {
+                "rva": 2285028,
+                "count": 9117,
+                "bytes": 7716776
+              },
+              {
+                "rva": 2283063,
+                "count": 3472,
+                "bytes": 588192
+              }
+            ]
+          },
+          {
+            "ticks": 120,
+            "probe_rc": 0,
+            "probe_exit_code": 0,
+            "probe_report_ok": true,
+            "probe_schema": "dg.perf.p34_alloc_probe/1",
+            "alloc_count": 285494,
+            "alloc_bytes": 49076421,
+            "free_count": 285492,
+            "free_bytes": 55819981,
+            "live_bytes_at_exit": 0,
+            "peak_live_bytes": 10138792,
+            "site_slots_used": 237,
+            "site_overflow": 0,
+            "alloc_counts_deterministic": true,
+            "alloc_count_runs": [
+              285494,
+              285494
+            ],
+            "alloc_bytes_runs": [
+              49076421,
+              49076421
+            ],
+            "peak_live_runs": [
+              10138792,
+              10138792
+            ],
+            "elapsed_us_runs": [
+              182840,
+              179537
+            ],
+            "elapsed_us_median": 181188,
+            "rss_bytes_runs": [
+              7106560,
+              7184384
+            ],
+            "rss_bytes_median": 7145472,
+            "rss_peak_bytes_runs": [
+              22573056,
+              22429696
+            ],
+            "rss_peak_bytes_median": 22501376,
+            "runtime_summary": {
+              "ticks_run": "120",
+              "final_state": "boot_logo",
+              "final_stack": "boot_logo",
+              "score": "0",
+              "boot_error": "None",
+              "boot_trace_hash": "caec8c5e85396d0a",
+              "audio_blocks": "120",
+              "audio_nonzero_blocks": "0",
+              "framebuffer_sha256": "84cea6df430ae1b51c1f65554f19107634a4f0b3de1e4d9d180933138b5ac117",
+              "trace_sha256": "2ad3a98236d7fc70f389a0f54a29a58910216d984b2bd3064f187285f93415b2",
+              "golden": "none"
+            },
+            "runtime_stdout_sha256": "62c1804d32daf94c5a2372c065f3f55a68708d3b7ddae39fbfe1f501b679af85",
+            "runtime_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "top_sites": [
+              {
+                "rva": 2291399,
+                "count": 57514,
+                "bytes": 2229184
+              },
+              {
+                "rva": 2306883,
+                "count": 38691,
+                "bytes": 1905222
+              },
+              {
+                "rva": 2282874,
+                "count": 26261,
+                "bytes": 1260528
+              },
+              {
+                "rva": 3039434,
+                "count": 22154,
+                "bytes": 1417856
+              },
+              {
+                "rva": 3046902,
+                "count": 21705,
+                "bytes": 2083680
+              },
+              {
+                "rva": 3047252,
+                "count": 21705,
+                "bytes": 2083680
+              },
+              {
+                "rva": 2306515,
+                "count": 18555,
+                "bytes": 1247626
+              },
+              {
+                "rva": 2270748,
+                "count": 17874,
+                "bytes": 1412214
+              },
+              {
+                "rva": 2270938,
+                "count": 13552,
+                "bytes": 2039992
+              },
+              {
+                "rva": 2271212,
+                "count": 12227,
+                "bytes": 379037
+              },
+              {
+                "rva": 2285028,
+                "count": 9117,
+                "bytes": 7716776
+              },
+              {
+                "rva": 2283063,
+                "count": 3472,
+                "bytes": 588192
+              }
+            ]
+          },
+          {
+            "ticks": 240,
+            "probe_rc": 0,
+            "probe_exit_code": 0,
+            "probe_report_ok": true,
+            "probe_schema": "dg.perf.p34_alloc_probe/1",
+            "alloc_count": 285494,
+            "alloc_bytes": 49076421,
+            "free_count": 285492,
+            "free_bytes": 55842903,
+            "live_bytes_at_exit": 0,
+            "peak_live_bytes": 10138792,
+            "site_slots_used": 237,
+            "site_overflow": 0,
+            "alloc_counts_deterministic": true,
+            "alloc_count_runs": [
+              285494,
+              285494
+            ],
+            "alloc_bytes_runs": [
+              49076421,
+              49076421
+            ],
+            "peak_live_runs": [
+              10138792,
+              10138792
+            ],
+            "elapsed_us_runs": [
+              266727,
+              267871
+            ],
+            "elapsed_us_median": 267299,
+            "rss_bytes_runs": [
+              6742016,
+              7110656
+            ],
+            "rss_bytes_median": 6926336,
+            "rss_peak_bytes_runs": [
+              22499328,
+              22589440
+            ],
+            "rss_peak_bytes_median": 22544384,
+            "runtime_summary": {
+              "ticks_run": "240",
+              "final_state": "boot_logo",
+              "final_stack": "boot_logo",
+              "score": "0",
+              "boot_error": "None",
+              "boot_trace_hash": "caec8c5e85396d0a",
+              "audio_blocks": "240",
+              "audio_nonzero_blocks": "0",
+              "framebuffer_sha256": "8a0da7547a249443e64f8bcfc7b0ea37ad87bdf3a3a970481f8484a62e6b1c57",
+              "trace_sha256": "3a0a22392b7519f749659f19443d355ec38d8e961124cc173b02e69a3df44d04",
+              "golden": "none"
+            },
+            "runtime_stdout_sha256": "4b00e4a2da885a2355b6780a01f5b75a8b8ea1e32f742cc65a0ff6faeac71c59",
+            "runtime_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "top_sites": [
+              {
+                "rva": 2291399,
+                "count": 57514,
+                "bytes": 2229184
+              },
+              {
+                "rva": 2306883,
+                "count": 38691,
+                "bytes": 1905222
+              },
+              {
+                "rva": 2282874,
+                "count": 26261,
+                "bytes": 1260528
+              },
+              {
+                "rva": 3039434,
+                "count": 22154,
+                "bytes": 1417856
+              },
+              {
+                "rva": 3046902,
+                "count": 21705,
+                "bytes": 2083680
+              },
+              {
+                "rva": 3047252,
+                "count": 21705,
+                "bytes": 2083680
+              },
+              {
+                "rva": 2306515,
+                "count": 18555,
+                "bytes": 1247626
+              },
+              {
+                "rva": 2270748,
+                "count": 17874,
+                "bytes": 1412214
+              },
+              {
+                "rva": 2270938,
+                "count": 13552,
+                "bytes": 2039992
+              },
+              {
+                "rva": 2271212,
+                "count": 12227,
+                "bytes": 379037
+              },
+              {
+                "rva": 2285028,
+                "count": 9117,
+                "bytes": 7716776
+              },
+              {
+                "rva": 2283063,
+                "count": 3472,
+                "bytes": 588192
+              }
+            ]
+          },
+          {
+            "ticks": 480,
+            "probe_rc": 0,
+            "probe_exit_code": 0,
+            "probe_report_ok": true,
+            "probe_schema": "dg.perf.p34_alloc_probe/1",
+            "alloc_count": 285494,
+            "alloc_bytes": 49076421,
+            "free_count": 285492,
+            "free_bytes": 55888745,
+            "live_bytes_at_exit": 0,
+            "peak_live_bytes": 10138792,
+            "site_slots_used": 237,
+            "site_overflow": 0,
+            "alloc_counts_deterministic": true,
+            "alloc_count_runs": [
+              285494,
+              285494
+            ],
+            "alloc_bytes_runs": [
+              49076421,
+              49076421
+            ],
+            "peak_live_runs": [
+              10138792,
+              10138792
+            ],
+            "elapsed_us_runs": [
+              436793,
+              445311
+            ],
+            "elapsed_us_median": 441052,
+            "rss_bytes_runs": [
+              6750208,
+              6803456
+            ],
+            "rss_bytes_median": 6776832,
+            "rss_peak_bytes_runs": [
+              22622208,
+              22458368
+            ],
+            "rss_peak_bytes_median": 22540288,
+            "runtime_summary": {
+              "ticks_run": "480",
+              "final_state": "boot_logo",
+              "final_stack": "boot_logo",
+              "score": "0",
+              "boot_error": "None",
+              "boot_trace_hash": "caec8c5e85396d0a",
+              "audio_blocks": "480",
+              "audio_nonzero_blocks": "0",
+              "framebuffer_sha256": "00e663d2025ec2486ccaa9f4a28e81d47ddbd7b29e5992bd5ad0151e7b1d2b55",
+              "trace_sha256": "37671bd5f186b18e55e2d1e9bc07646e50fe6940ea5ef3897c8afffc64f9ffc5",
+              "golden": "none"
+            },
+            "runtime_stdout_sha256": "24648def86f8ff85729eab9da7ef060e7a80078738e36fd91941484c034a4d05",
+            "runtime_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "top_sites": [
+              {
+                "rva": 2291399,
+                "count": 57514,
+                "bytes": 2229184
+              },
+              {
+                "rva": 2306883,
+                "count": 38691,
+                "bytes": 1905222
+              },
+              {
+                "rva": 2282874,
+                "count": 26261,
+                "bytes": 1260528
+              },
+              {
+                "rva": 3039434,
+                "count": 22154,
+                "bytes": 1417856
+              },
+              {
+                "rva": 3046902,
+                "count": 21705,
+                "bytes": 2083680
+              },
+              {
+                "rva": 3047252,
+                "count": 21705,
+                "bytes": 2083680
+              },
+              {
+                "rva": 2306515,
+                "count": 18555,
+                "bytes": 1247626
+              },
+              {
+                "rva": 2270748,
+                "count": 17874,
+                "bytes": 1412214
+              },
+              {
+                "rva": 2270938,
+                "count": 13552,
+                "bytes": 2039992
+              },
+              {
+                "rva": 2271212,
+                "count": 12227,
+                "bytes": 379037
+              },
+              {
+                "rva": 2285028,
+                "count": 9117,
+                "bytes": 7716776
+              },
+              {
+                "rva": 2283063,
+                "count": 3472,
+                "bytes": 588192
+              }
+            ]
+          }
+        ],
+        "marginal": {
+          "pairs": [
+            {
+              "from_ticks": 60,
+              "to_ticks": 120,
+              "delta_ticks": 60,
+              "alloc_count_delta": 0,
+              "alloc_bytes_delta": 0,
+              "allocs_per_tick": 0.0,
+              "bytes_per_tick": 0.0
+            },
+            {
+              "from_ticks": 120,
+              "to_ticks": 240,
+              "delta_ticks": 120,
+              "alloc_count_delta": 0,
+              "alloc_bytes_delta": 0,
+              "allocs_per_tick": 0.0,
+              "bytes_per_tick": 0.0
+            },
+            {
+              "from_ticks": 240,
+              "to_ticks": 480,
+              "delta_ticks": 240,
+              "alloc_count_delta": 0,
+              "alloc_bytes_delta": 0,
+              "allocs_per_tick": 0.0,
+              "bytes_per_tick": 0.0
+            }
+          ],
+          "overall": {
+            "from_ticks": 60,
+            "to_ticks": 480,
+            "delta_ticks": 420,
+            "alloc_count_delta": 0,
+            "alloc_bytes_delta": 0,
+            "allocs_per_tick": 0.0,
+            "bytes_per_tick": 0.0
+          }
+        }
+      }
+    }
+  },
+  "comparison": {
+    "null": {
+      "max_ticks": 480,
+      "totals_at_max_ticks": {
+        "alloc_count": {
+          "base": 331925,
+          "new": 285490,
+          "delta": -46435,
+          "reduction_pct": 13.99
+        },
+        "alloc_bytes": {
+          "base": 54767350,
+          "new": 46184524,
+          "delta": -8582826,
+          "reduction_pct": 15.671
+        },
+        "peak_live_bytes": {
+          "base": 10138792,
+          "new": 10138792,
+          "delta": 0,
+          "reduction_pct": 0.0
+        },
+        "rss_peak_bytes_median": {
+          "base": 22548480,
+          "new": 22491136,
+          "delta": -57344,
+          "reduction_pct": 0.254
+        }
+      },
+      "marginal": {
+        "base": {
+          "from_ticks": 60,
+          "to_ticks": 480,
+          "delta_ticks": 420,
+          "alloc_count_delta": 40320,
+          "alloc_bytes_delta": 7336560,
+          "allocs_per_tick": 96.0,
+          "bytes_per_tick": 17468.0
+        },
+        "new": {
+          "from_ticks": 60,
+          "to_ticks": 480,
+          "delta_ticks": 420,
+          "alloc_count_delta": 0,
+          "alloc_bytes_delta": 0,
+          "allocs_per_tick": 0.0,
+          "bytes_per_tick": 0.0
+        },
+        "allocs_per_tick_delta": -96.0,
+        "bytes_per_tick_delta": -17468.0,
+        "allocs_per_tick_reduction_pct": 100.0,
+        "bytes_per_tick_reduction_pct": 100.0
+      }
+    },
+    "software": {
+      "max_ticks": 480,
+      "totals_at_max_ticks": {
+        "alloc_count": {
+          "base": 331929,
+          "new": 285494,
+          "delta": -46435,
+          "reduction_pct": 13.989
+        },
+        "alloc_bytes": {
+          "base": 57659247,
+          "new": 49076421,
+          "delta": -8582826,
+          "reduction_pct": 14.885
+        },
+        "peak_live_bytes": {
+          "base": 10138792,
+          "new": 10138792,
+          "delta": 0,
+          "reduction_pct": 0.0
+        },
+        "rss_peak_bytes_median": {
+          "base": 22476800,
+          "new": 22540288,
+          "delta": 63488,
+          "reduction_pct": -0.282
+        }
+      },
+      "marginal": {
+        "base": {
+          "from_ticks": 60,
+          "to_ticks": 480,
+          "delta_ticks": 420,
+          "alloc_count_delta": 40320,
+          "alloc_bytes_delta": 7336560,
+          "allocs_per_tick": 96.0,
+          "bytes_per_tick": 17468.0
+        },
+        "new": {
+          "from_ticks": 60,
+          "to_ticks": 480,
+          "delta_ticks": 420,
+          "alloc_count_delta": 0,
+          "alloc_bytes_delta": 0,
+          "allocs_per_tick": 0.0,
+          "bytes_per_tick": 0.0
+        },
+        "allocs_per_tick_delta": -96.0,
+        "bytes_per_tick_delta": -17468.0,
+        "allocs_per_tick_reduction_pct": 100.0,
+        "bytes_per_tick_reduction_pct": 100.0
+      }
+    }
+  },
+  "parity": {
+    "all_equal": true,
+    "cases": [
+      {
+        "backend": "null",
+        "ticks": 60,
+        "base": {
+          "rc": 0,
+          "stdout_sha256": "26c8662421c80267af0c0c25ca95c2d6dd3f51c893efd18013714d1783d598c1",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "trace_sha256": "b676fb90be20d82e39b1d8429084b6c811407a4c22b65b8b1288d1bb82266cb1",
+          "trace_bytes": 13906,
+          "golden_sha256": "e0e0b1a2b54f302ab3ad1b27348ddaa9aa8fd0927a70d75e54aca5172f52d796",
+          "golden_bytes": 603,
+          "framebuffer_sha256": null,
+          "framebuffer_bytes": null,
+          "runtime_summary": {
+            "ticks_run": "60",
+            "final_state": "boot_logo",
+            "final_stack": "boot_logo",
+            "score": "0",
+            "boot_error": "None",
+            "boot_trace_hash": "caec8c5e85396d0a",
+            "audio_blocks": "60",
+            "audio_nonzero_blocks": "0",
+            "framebuffer_sha256": "-",
+            "trace_sha256": "b676fb90be20d82e39b1d8429084b6c811407a4c22b65b8b1288d1bb82266cb1",
+            "golden": "written"
+          }
+        },
+        "new": {
+          "rc": 0,
+          "stdout_sha256": "26c8662421c80267af0c0c25ca95c2d6dd3f51c893efd18013714d1783d598c1",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "trace_sha256": "b676fb90be20d82e39b1d8429084b6c811407a4c22b65b8b1288d1bb82266cb1",
+          "trace_bytes": 13906,
+          "golden_sha256": "e0e0b1a2b54f302ab3ad1b27348ddaa9aa8fd0927a70d75e54aca5172f52d796",
+          "golden_bytes": 603,
+          "framebuffer_sha256": null,
+          "framebuffer_bytes": null,
+          "runtime_summary": {
+            "ticks_run": "60",
+            "final_state": "boot_logo",
+            "final_stack": "boot_logo",
+            "score": "0",
+            "boot_error": "None",
+            "boot_trace_hash": "caec8c5e85396d0a",
+            "audio_blocks": "60",
+            "audio_nonzero_blocks": "0",
+            "framebuffer_sha256": "-",
+            "trace_sha256": "b676fb90be20d82e39b1d8429084b6c811407a4c22b65b8b1288d1bb82266cb1",
+            "golden": "written"
+          }
+        },
+        "equal": {
+          "stdout_sha256": true,
+          "trace_sha256": true,
+          "golden_sha256": true,
+          "framebuffer_sha256": true
+        },
+        "all_equal": true
+      },
+      {
+        "backend": "null",
+        "ticks": 120,
+        "base": {
+          "rc": 0,
+          "stdout_sha256": "fa908c910af80af24997d8a296d82c595d4ce53bde01829218fc25f4fa5c8812",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "trace_sha256": "a83cfdff453832d9bf5007c1b37489e76da87321c11ec394d182a92071f95a74",
+          "trace_bytes": 25334,
+          "golden_sha256": "49301ba0284ffb82de37d69b2c5456ddd0cdb7e996536339bf42c84d452a2f53",
+          "golden_bytes": 607,
+          "framebuffer_sha256": null,
+          "framebuffer_bytes": null,
+          "runtime_summary": {
+            "ticks_run": "120",
+            "final_state": "boot_logo",
+            "final_stack": "boot_logo",
+            "score": "0",
+            "boot_error": "None",
+            "boot_trace_hash": "caec8c5e85396d0a",
+            "audio_blocks": "120",
+            "audio_nonzero_blocks": "0",
+            "framebuffer_sha256": "-",
+            "trace_sha256": "a83cfdff453832d9bf5007c1b37489e76da87321c11ec394d182a92071f95a74",
+            "golden": "written"
+          }
+        },
+        "new": {
+          "rc": 0,
+          "stdout_sha256": "fa908c910af80af24997d8a296d82c595d4ce53bde01829218fc25f4fa5c8812",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "trace_sha256": "a83cfdff453832d9bf5007c1b37489e76da87321c11ec394d182a92071f95a74",
+          "trace_bytes": 25334,
+          "golden_sha256": "49301ba0284ffb82de37d69b2c5456ddd0cdb7e996536339bf42c84d452a2f53",
+          "golden_bytes": 607,
+          "framebuffer_sha256": null,
+          "framebuffer_bytes": null,
+          "runtime_summary": {
+            "ticks_run": "120",
+            "final_state": "boot_logo",
+            "final_stack": "boot_logo",
+            "score": "0",
+            "boot_error": "None",
+            "boot_trace_hash": "caec8c5e85396d0a",
+            "audio_blocks": "120",
+            "audio_nonzero_blocks": "0",
+            "framebuffer_sha256": "-",
+            "trace_sha256": "a83cfdff453832d9bf5007c1b37489e76da87321c11ec394d182a92071f95a74",
+            "golden": "written"
+          }
+        },
+        "equal": {
+          "stdout_sha256": true,
+          "trace_sha256": true,
+          "golden_sha256": true,
+          "framebuffer_sha256": true
+        },
+        "all_equal": true
+      },
+      {
+        "backend": "null",
+        "ticks": 240,
+        "base": {
+          "rc": 0,
+          "stdout_sha256": "277d317aeef6edb1e1c78220b4103cc53ce9584e5ae4861cd5ed7ea52edf9e15",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "trace_sha256": "63d4a0f94daa5f30d6bb074f1ea419e29eab7bd2c5269f2b26ea33fe045255d4",
+          "trace_bytes": 48255,
+          "golden_sha256": "420b0becdd4353a340d183f3813c752b0b4f7bb3324732472b362e274983c69c",
+          "golden_bytes": 608,
+          "framebuffer_sha256": null,
+          "framebuffer_bytes": null,
+          "runtime_summary": {
+            "ticks_run": "240",
+            "final_state": "boot_logo",
+            "final_stack": "boot_logo",
+            "score": "0",
+            "boot_error": "None",
+            "boot_trace_hash": "caec8c5e85396d0a",
+            "audio_blocks": "240",
+            "audio_nonzero_blocks": "0",
+            "framebuffer_sha256": "-",
+            "trace_sha256": "63d4a0f94daa5f30d6bb074f1ea419e29eab7bd2c5269f2b26ea33fe045255d4",
+            "golden": "written"
+          }
+        },
+        "new": {
+          "rc": 0,
+          "stdout_sha256": "277d317aeef6edb1e1c78220b4103cc53ce9584e5ae4861cd5ed7ea52edf9e15",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "trace_sha256": "63d4a0f94daa5f30d6bb074f1ea419e29eab7bd2c5269f2b26ea33fe045255d4",
+          "trace_bytes": 48255,
+          "golden_sha256": "420b0becdd4353a340d183f3813c752b0b4f7bb3324732472b362e274983c69c",
+          "golden_bytes": 608,
+          "framebuffer_sha256": null,
+          "framebuffer_bytes": null,
+          "runtime_summary": {
+            "ticks_run": "240",
+            "final_state": "boot_logo",
+            "final_stack": "boot_logo",
+            "score": "0",
+            "boot_error": "None",
+            "boot_trace_hash": "caec8c5e85396d0a",
+            "audio_blocks": "240",
+            "audio_nonzero_blocks": "0",
+            "framebuffer_sha256": "-",
+            "trace_sha256": "63d4a0f94daa5f30d6bb074f1ea419e29eab7bd2c5269f2b26ea33fe045255d4",
+            "golden": "written"
+          }
+        },
+        "equal": {
+          "stdout_sha256": true,
+          "trace_sha256": true,
+          "golden_sha256": true,
+          "framebuffer_sha256": true
+        },
+        "all_equal": true
+      },
+      {
+        "backend": "null",
+        "ticks": 480,
+        "base": {
+          "rc": 0,
+          "stdout_sha256": "f1be110a9daabcb5cb4be9570da42dfc72fe6bdabbc80007cb0b0eaf12cdf220",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "trace_sha256": "a42ee842f82eac9067caf27da98978f1723e1849a078bf10b58a83178fedd2db",
+          "trace_bytes": 94096,
+          "golden_sha256": "f46c536419e2b63809be830052c6818bb1419b7d167391d47e83131a49211466",
+          "golden_bytes": 609,
+          "framebuffer_sha256": null,
+          "framebuffer_bytes": null,
+          "runtime_summary": {
+            "ticks_run": "480",
+            "final_state": "boot_logo",
+            "final_stack": "boot_logo",
+            "score": "0",
+            "boot_error": "None",
+            "boot_trace_hash": "caec8c5e85396d0a",
+            "audio_blocks": "480",
+            "audio_nonzero_blocks": "0",
+            "framebuffer_sha256": "-",
+            "trace_sha256": "a42ee842f82eac9067caf27da98978f1723e1849a078bf10b58a83178fedd2db",
+            "golden": "written"
+          }
+        },
+        "new": {
+          "rc": 0,
+          "stdout_sha256": "f1be110a9daabcb5cb4be9570da42dfc72fe6bdabbc80007cb0b0eaf12cdf220",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "trace_sha256": "a42ee842f82eac9067caf27da98978f1723e1849a078bf10b58a83178fedd2db",
+          "trace_bytes": 94096,
+          "golden_sha256": "f46c536419e2b63809be830052c6818bb1419b7d167391d47e83131a49211466",
+          "golden_bytes": 609,
+          "framebuffer_sha256": null,
+          "framebuffer_bytes": null,
+          "runtime_summary": {
+            "ticks_run": "480",
+            "final_state": "boot_logo",
+            "final_stack": "boot_logo",
+            "score": "0",
+            "boot_error": "None",
+            "boot_trace_hash": "caec8c5e85396d0a",
+            "audio_blocks": "480",
+            "audio_nonzero_blocks": "0",
+            "framebuffer_sha256": "-",
+            "trace_sha256": "a42ee842f82eac9067caf27da98978f1723e1849a078bf10b58a83178fedd2db",
+            "golden": "written"
+          }
+        },
+        "equal": {
+          "stdout_sha256": true,
+          "trace_sha256": true,
+          "golden_sha256": true,
+          "framebuffer_sha256": true
+        },
+        "all_equal": true
+      },
+      {
+        "backend": "software",
+        "ticks": 60,
+        "base": {
+          "rc": 0,
+          "stdout_sha256": "bb4f2ecb2b60a81cfd90dbfd81c4f94503b614d75625725e96f5465525813a8c",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "trace_sha256": "7545d6405df00ab7eda46aaad2967511c80d8cda2a00df90b5a8df37d50c22b0",
+          "trace_bytes": 13987,
+          "golden_sha256": "1ec731177b5939f5af1a42f71c4e63c2062d66d7b5546c5a8bda04426a46f3d9",
+          "golden_bytes": 666,
+          "framebuffer_sha256": "a26d31fdc518ea38f99ce010f2d9e75fed5ea5537fd074396e8ffec86b51e7e0",
+          "framebuffer_bytes": 691215,
+          "runtime_summary": {
+            "ticks_run": "60",
+            "final_state": "boot_logo",
+            "final_stack": "boot_logo",
+            "score": "0",
+            "boot_error": "None",
+            "boot_trace_hash": "caec8c5e85396d0a",
+            "audio_blocks": "60",
+            "audio_nonzero_blocks": "0",
+            "framebuffer_sha256": "2c0e2f0646c03c05802e7317691f9cf8c7eecadc0488c8e7cce9a8caefa219d6",
+            "trace_sha256": "7545d6405df00ab7eda46aaad2967511c80d8cda2a00df90b5a8df37d50c22b0",
+            "golden": "written"
+          }
+        },
+        "new": {
+          "rc": 0,
+          "stdout_sha256": "bb4f2ecb2b60a81cfd90dbfd81c4f94503b614d75625725e96f5465525813a8c",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "trace_sha256": "7545d6405df00ab7eda46aaad2967511c80d8cda2a00df90b5a8df37d50c22b0",
+          "trace_bytes": 13987,
+          "golden_sha256": "1ec731177b5939f5af1a42f71c4e63c2062d66d7b5546c5a8bda04426a46f3d9",
+          "golden_bytes": 666,
+          "framebuffer_sha256": "a26d31fdc518ea38f99ce010f2d9e75fed5ea5537fd074396e8ffec86b51e7e0",
+          "framebuffer_bytes": 691215,
+          "runtime_summary": {
+            "ticks_run": "60",
+            "final_state": "boot_logo",
+            "final_stack": "boot_logo",
+            "score": "0",
+            "boot_error": "None",
+            "boot_trace_hash": "caec8c5e85396d0a",
+            "audio_blocks": "60",
+            "audio_nonzero_blocks": "0",
+            "framebuffer_sha256": "2c0e2f0646c03c05802e7317691f9cf8c7eecadc0488c8e7cce9a8caefa219d6",
+            "trace_sha256": "7545d6405df00ab7eda46aaad2967511c80d8cda2a00df90b5a8df37d50c22b0",
+            "golden": "written"
+          }
+        },
+        "equal": {
+          "stdout_sha256": true,
+          "trace_sha256": true,
+          "golden_sha256": true,
+          "framebuffer_sha256": true
+        },
+        "all_equal": true
+      },
+      {
+        "backend": "software",
+        "ticks": 120,
+        "base": {
+          "rc": 0,
+          "stdout_sha256": "d11403a236b3b6aabd1f12dd475b78790c579174e0e7c0a0338199aa1350ec40",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "trace_sha256": "45f786e16115d2fef239118642b73baac24fe856833fad7337e14b71a23c151c",
+          "trace_bytes": 25415,
+          "golden_sha256": "869d9bafc769abaf34bc01f29a596c91739ba0de6f731f0918aae9ec0c50b95b",
+          "golden_bytes": 670,
+          "framebuffer_sha256": "55405d639545c13e62c5d9a51b83f826b1d7883c76c51844a24bd1ff5aa94e10",
+          "framebuffer_bytes": 691215,
+          "runtime_summary": {
+            "ticks_run": "120",
+            "final_state": "boot_logo",
+            "final_stack": "boot_logo",
+            "score": "0",
+            "boot_error": "None",
+            "boot_trace_hash": "caec8c5e85396d0a",
+            "audio_blocks": "120",
+            "audio_nonzero_blocks": "0",
+            "framebuffer_sha256": "84cea6df430ae1b51c1f65554f19107634a4f0b3de1e4d9d180933138b5ac117",
+            "trace_sha256": "45f786e16115d2fef239118642b73baac24fe856833fad7337e14b71a23c151c",
+            "golden": "written"
+          }
+        },
+        "new": {
+          "rc": 0,
+          "stdout_sha256": "d11403a236b3b6aabd1f12dd475b78790c579174e0e7c0a0338199aa1350ec40",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "trace_sha256": "45f786e16115d2fef239118642b73baac24fe856833fad7337e14b71a23c151c",
+          "trace_bytes": 25415,
+          "golden_sha256": "869d9bafc769abaf34bc01f29a596c91739ba0de6f731f0918aae9ec0c50b95b",
+          "golden_bytes": 670,
+          "framebuffer_sha256": "55405d639545c13e62c5d9a51b83f826b1d7883c76c51844a24bd1ff5aa94e10",
+          "framebuffer_bytes": 691215,
+          "runtime_summary": {
+            "ticks_run": "120",
+            "final_state": "boot_logo",
+            "final_stack": "boot_logo",
+            "score": "0",
+            "boot_error": "None",
+            "boot_trace_hash": "caec8c5e85396d0a",
+            "audio_blocks": "120",
+            "audio_nonzero_blocks": "0",
+            "framebuffer_sha256": "84cea6df430ae1b51c1f65554f19107634a4f0b3de1e4d9d180933138b5ac117",
+            "trace_sha256": "45f786e16115d2fef239118642b73baac24fe856833fad7337e14b71a23c151c",
+            "golden": "written"
+          }
+        },
+        "equal": {
+          "stdout_sha256": true,
+          "trace_sha256": true,
+          "golden_sha256": true,
+          "framebuffer_sha256": true
+        },
+        "all_equal": true
+      },
+      {
+        "backend": "software",
+        "ticks": 240,
+        "base": {
+          "rc": 0,
+          "stdout_sha256": "83893a2f876f44f7b15b20e22fd227f8efefd172b647793470fcda06a9fe841d",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "trace_sha256": "e84c437eb935f63a728ea603d7bea65c64bbc9652daba8ee150299eac3422150",
+          "trace_bytes": 48336,
+          "golden_sha256": "86e94909ab1d0f8fe886f4773f602161f87f778c3cdc47cc4df59e1cec3d4e9b",
+          "golden_bytes": 671,
+          "framebuffer_sha256": "bcd3427e10bfea16e6670796520784007b6a3340df1d8e23baf287d99def7edd",
+          "framebuffer_bytes": 691215,
+          "runtime_summary": {
+            "ticks_run": "240",
+            "final_state": "boot_logo",
+            "final_stack": "boot_logo",
+            "score": "0",
+            "boot_error": "None",
+            "boot_trace_hash": "caec8c5e85396d0a",
+            "audio_blocks": "240",
+            "audio_nonzero_blocks": "0",
+            "framebuffer_sha256": "8a0da7547a249443e64f8bcfc7b0ea37ad87bdf3a3a970481f8484a62e6b1c57",
+            "trace_sha256": "e84c437eb935f63a728ea603d7bea65c64bbc9652daba8ee150299eac3422150",
+            "golden": "written"
+          }
+        },
+        "new": {
+          "rc": 0,
+          "stdout_sha256": "83893a2f876f44f7b15b20e22fd227f8efefd172b647793470fcda06a9fe841d",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "trace_sha256": "e84c437eb935f63a728ea603d7bea65c64bbc9652daba8ee150299eac3422150",
+          "trace_bytes": 48336,
+          "golden_sha256": "86e94909ab1d0f8fe886f4773f602161f87f778c3cdc47cc4df59e1cec3d4e9b",
+          "golden_bytes": 671,
+          "framebuffer_sha256": "bcd3427e10bfea16e6670796520784007b6a3340df1d8e23baf287d99def7edd",
+          "framebuffer_bytes": 691215,
+          "runtime_summary": {
+            "ticks_run": "240",
+            "final_state": "boot_logo",
+            "final_stack": "boot_logo",
+            "score": "0",
+            "boot_error": "None",
+            "boot_trace_hash": "caec8c5e85396d0a",
+            "audio_blocks": "240",
+            "audio_nonzero_blocks": "0",
+            "framebuffer_sha256": "8a0da7547a249443e64f8bcfc7b0ea37ad87bdf3a3a970481f8484a62e6b1c57",
+            "trace_sha256": "e84c437eb935f63a728ea603d7bea65c64bbc9652daba8ee150299eac3422150",
+            "golden": "written"
+          }
+        },
+        "equal": {
+          "stdout_sha256": true,
+          "trace_sha256": true,
+          "golden_sha256": true,
+          "framebuffer_sha256": true
+        },
+        "all_equal": true
+      },
+      {
+        "backend": "software",
+        "ticks": 480,
+        "base": {
+          "rc": 0,
+          "stdout_sha256": "1f1e3291937426e38d6a614446e930d3b7289bb919cbfdc99af8f257b2824601",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "trace_sha256": "7fc1badf4900b623e6c8813b2888672c1db7a7fadb739cb60f8ddc11350bb59a",
+          "trace_bytes": 94177,
+          "golden_sha256": "9f0a350307d615df17818ef2b16465e4fdfe9352f948177bea357c76300bca4d",
+          "golden_bytes": 672,
+          "framebuffer_sha256": "3a1b40af621b763d4a2cf765512f8a798b2b436c120e5034b29635dfc0d1d848",
+          "framebuffer_bytes": 691215,
+          "runtime_summary": {
+            "ticks_run": "480",
+            "final_state": "boot_logo",
+            "final_stack": "boot_logo",
+            "score": "0",
+            "boot_error": "None",
+            "boot_trace_hash": "caec8c5e85396d0a",
+            "audio_blocks": "480",
+            "audio_nonzero_blocks": "0",
+            "framebuffer_sha256": "00e663d2025ec2486ccaa9f4a28e81d47ddbd7b29e5992bd5ad0151e7b1d2b55",
+            "trace_sha256": "7fc1badf4900b623e6c8813b2888672c1db7a7fadb739cb60f8ddc11350bb59a",
+            "golden": "written"
+          }
+        },
+        "new": {
+          "rc": 0,
+          "stdout_sha256": "1f1e3291937426e38d6a614446e930d3b7289bb919cbfdc99af8f257b2824601",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "trace_sha256": "7fc1badf4900b623e6c8813b2888672c1db7a7fadb739cb60f8ddc11350bb59a",
+          "trace_bytes": 94177,
+          "golden_sha256": "9f0a350307d615df17818ef2b16465e4fdfe9352f948177bea357c76300bca4d",
+          "golden_bytes": 672,
+          "framebuffer_sha256": "3a1b40af621b763d4a2cf765512f8a798b2b436c120e5034b29635dfc0d1d848",
+          "framebuffer_bytes": 691215,
+          "runtime_summary": {
+            "ticks_run": "480",
+            "final_state": "boot_logo",
+            "final_stack": "boot_logo",
+            "score": "0",
+            "boot_error": "None",
+            "boot_trace_hash": "caec8c5e85396d0a",
+            "audio_blocks": "480",
+            "audio_nonzero_blocks": "0",
+            "framebuffer_sha256": "00e663d2025ec2486ccaa9f4a28e81d47ddbd7b29e5992bd5ad0151e7b1d2b55",
+            "trace_sha256": "7fc1badf4900b623e6c8813b2888672c1db7a7fadb739cb60f8ddc11350bb59a",
+            "golden": "written"
+          }
+        },
+        "equal": {
+          "stdout_sha256": true,
+          "trace_sha256": true,
+          "golden_sha256": true,
+          "framebuffer_sha256": true
+        },
+        "all_equal": true
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "all_probe_runs_ok",
+      "passed": true,
+      "detail": "all probe runs exited 0 with valid JSON"
+    },
+    {
+      "name": "deterministic_alloc_counts",
+      "passed": true,
+      "detail": "alloc_count/alloc_bytes identical across repeats"
+    },
+    {
+      "name": "live_bytes_at_exit_zero",
+      "passed": true,
+      "detail": "no live heap bytes at exit in any run"
+    },
+    {
+      "name": "site_overflow_zero",
+      "passed": true,
+      "detail": "call-site table had no overflow"
+    },
+    {
+      "name": "new_total_allocs_and_bytes_not_higher",
+      "passed": true,
+      "detail": "new <= base at max tick for alloc_count and alloc_bytes"
+    },
+    {
+      "name": "new_marginal_not_higher",
+      "passed": true,
+      "detail": "null: allocs/tick 96.0 -> 0.0; bytes/tick 17468.0 -> 0.0; software: allocs/tick 96.0 -> 0.0; bytes/tick 17468.0 -> 0.0"
+    },
+    {
+      "name": "new_peak_live_not_higher",
+      "passed": true,
+      "detail": "peak_live_bytes(new) <= peak_live_bytes(base) for every backend"
+    },
+    {
+      "name": "parity_all_equal",
+      "passed": true,
+      "detail": "8 base/new artifact cases byte-identical"
+    }
+  ],
+  "checks_passed": true
+}

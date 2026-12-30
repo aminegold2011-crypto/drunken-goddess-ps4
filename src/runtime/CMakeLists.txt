@@ -102,6 +102,23 @@ if(NOT DG_TARGET_PS4 AND _dg_runtime_app_have_deps)
     target_link_libraries(dg_runtime PRIVATE dg_warnings)
   endif()
   install(TARGETS dg_runtime RUNTIME DESTINATION bin)
+
+  # p34 helper (agent-47): host heap-allocation probe. Links the untouched
+  # runtime app shell with counting global operator new/delete to measure
+  # per-tick allocation churn on the real runtime path. Host-only profiling
+  # tool; not part of the PS4 build path.
+  add_executable(dg_perf_alloc_probe
+    "${CMAKE_CURRENT_SOURCE_DIR}/../perf/p34_alloc_probe_main.cpp")
+  target_link_libraries(dg_perf_alloc_probe PRIVATE dg_runtime_app)
+  if(WIN32)
+    # GetProcessMemoryInfo for host RSS reporting in the probe JSON.
+    target_link_libraries(dg_perf_alloc_probe PRIVATE psapi)
+  endif()
+  target_compile_features(dg_perf_alloc_probe PRIVATE cxx_std_17)
+  set_target_properties(dg_perf_alloc_probe PROPERTIES CXX_EXTENSIONS OFF)
+  if(TARGET dg_warnings)
+    target_link_libraries(dg_perf_alloc_probe PRIVATE dg_warnings)
+  endif()
 else()
   message(STATUS "dg_runtime_app: skipped (host app shell requires the full root module set)")
 endif()

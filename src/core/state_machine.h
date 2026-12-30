@@ -187,6 +187,9 @@ public:
     const State* state_at(std::size_t index) const;
     std::string_view top_name() const;
     std::vector<std::string> stack_names() const;
+    // Append the stack names joined by ',' ("-" when empty) without allocating
+    // a temporary vector; used on the per-tick runtime trace path (p34).
+    void append_stack_names(std::string& out) const;
 
     // --- Tick phases (driven by GameLoop; public for direct control/tests) ---
     // Applies queued transitions FIFO, up to config().max_transitions_per_pass.

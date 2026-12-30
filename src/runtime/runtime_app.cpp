@@ -738,6 +738,7 @@ RuntimeRunResult run_runtime_session(const AppOptions& options,
 
   std::uint64_t prev_title_actions = 0;
   std::string failure;
+  std::string stack_names_buf;
   bool failed = false;
   for (std::uint64_t t = 0; t < options.ticks; ++t) {
     if (perf) {
@@ -854,9 +855,11 @@ RuntimeRunResult run_runtime_session(const AppOptions& options,
                                                    : "-";
     prev_title_actions = shared->title_actions;
 
+    stack_names_buf.clear();
+    sm.append_stack_names(stack_names_buf);
     trace << "tick=" << pad_number(report.tick, 6)
           << " state=" << (top.empty() ? "-" : top)
-          << " stack=" << join_names(sm.stack_names())
+          << " stack=" << stack_names_buf
           << " phase=" << dg::gameplay::boot::phase_name(boot.context()->phase)
           << " input=" << describe_raw_frame(raw)
           << " pushes=" << pushes

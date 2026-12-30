@@ -86,6 +86,20 @@ std::vector<std::string> StateMachine::stack_names() const {
     return names;
 }
 
+void StateMachine::append_stack_names(std::string& out) const {
+    if (stack_.empty()) {
+        out += '-';
+        return;
+    }
+    for (std::size_t i = 0; i < stack_.size(); ++i) {
+        if (i != 0) {
+            out.push_back(',');
+        }
+        const std::string_view name = stack_[i]->name();
+        out.append(name.data(), name.size());
+    }
+}
+
 void StateMachine::apply_one(Transition&& transition) {
     const std::size_t depth_before = stack_.size();
     switch (transition.kind) {
