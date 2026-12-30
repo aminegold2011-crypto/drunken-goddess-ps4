@@ -1,11 +1,13 @@
 {
  "agent": 43,
  "task": "tam02",
+ "role": "helper",
+ "status": "final",
  "branch": "agent-43/help-tam02",
- "baseline": "new export run 52768422933 (taming-scripts 18248389564, taming-unity-export 18249570915), Assembly-CSharp.dll sha256 2B28D3016B0C2FDFA91C6BE8B4D6A93BD07C0222724F1FC929C0A7995C6C3F8D; overlaid on owner checkpoint 3 integ tree (origin/agent-59/tam02 720b2fe: raw + 123 overrides + 181 wip_partial)",
- "il_source": "C:\\taming\\export\\taming\\AuxiliaryFiles\\GameAssemblies\\Assembly-CSharp.dll via ilspycmd 11.3.0.10298 -il -t <Type>",
- "compiler": "Roslyn csc dotnet SDK 10.0.405 via taming/tam02/compile_real.py flags, 168 refs (Unity 6000.0.85f1 refs2 + real System.Runtime.CompilerServices.Unsafe.dll)",
- "full_tree_before": {
+ "baseline": "new export run 52768422933 (taming-scripts 18248389564, taming-unity-export 18249570915), recovered Assembly-CSharp.dll sha256 2B28D3016B0C2FDFA91C6BE8B4D6A93BD07C0222724F1FC929C0A7995C6C3F8D; overlaid on reconstructed owner checkpoint 3 integ tree (origin/agent-59/tam02 720b2fe: raw 388 + 123 overrides + 181 wip_partial files, 165 nonzero-error/overwritten sources merged, total 388 sources)",
+ "il_source": "C:\\taming\\export\\taming\\AuxiliaryFiles\\GameAssemblies\\Assembly-CSharp.dll via ilspycmd 11.3.0.10298 -il -t <FullTypeName>; raw export = C:\\taming\\scripts (newpass7)",
+ "compiler": "Roslyn csc.dll dotnet SDK 10.0.405 via owner taming/tam02/compile_real.py flags, 168 refs (Unity 6000.0.85f1 refs2 + real System.Runtime.CompilerServices.Unsafe.dll)",
+ "full_tree_before_owner_integ": {
   "sources": 388,
   "refs": 168,
   "errors": 16412,
@@ -13,13 +15,19 @@
   "files_zero_error": 123,
   "files_zero_error_zero_markers": 95
  },
- "full_tree_after": {
+ "full_tree_after_all_10_overrides": {
   "sources": 388,
   "refs": 168,
-  "errors": 16386,
-  "files_with_errors": 263,
-  "files_zero_error": 125,
-  "files_zero_error_zero_markers": 97
+  "errors": 16373,
+  "files_with_errors": 255,
+  "files_zero_error": 133,
+  "files_zero_error_zero_markers": 105
+ },
+ "delta": {
+  "errors": -39,
+  "files_with_errors": -10,
+  "files_zero_error": 10,
+  "files_zero_error_zero_markers": 10
  },
  "files": [
   {
@@ -27,35 +35,186 @@
    "override": "taming/overrides/Assets/Scripts/Assembly-CSharp/PointerOver3.cs",
    "sha256_override": "edaa653733680b7bb328a1b373bc1aee240eabe2226d1a30a2c7464b666100b5",
    "size": 1647,
-   "sha256_raw": "4714fec014d110a31febcf469ae424c752561e594bd3888fe88f20ea968ed847",
+   "sha256_raw_export": "4714fec014d110a31febcf469ae424c752561e594bd3888fe88f20ea968ed847",
+   "raw_export_bytes": 4655,
+   "lines_raw": 178,
+   "lines_override": 79,
    "errors_before_owner_integ": 22,
    "markers_before_owner_integ": 28,
    "errors_after": 0,
    "markers_after": 0,
-   "lines_raw": 178,
-   "lines_override": 79
+   "il_rva": "Start 0xb6404, Awake 0xb64c8, OnPointerEnter 0xb6724, OnPointerExit 0xb6884, OnDisable 0xb697c, .ctor 0xb6a74",
+   "notes": "HYPOTHESIS: hoverScale multiplication (originalScales[i] * hoverScale) is inferred from IL shape because Cpp2IL lost the inlined Vector3 multiply; cross-checked with sibling PointerOver pattern. Start keeps sprite!=null -> sprite.texture.isReadable -> alphaHitTestMinimumThreshold=0.01f as in Start IL."
   },
   {
    "path": "Reception/Utils/BlinkLoop.cs",
    "override": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Utils/BlinkLoop.cs",
    "sha256_override": "f3bf6995337ceb49654ef80f310370c655fd42cad881cea14aff8ef4b263b670",
    "size": 2373,
-   "sha256_raw": "360a41201a44e36ee3a622701b77f4868f82c4dedc498599fec3ad5bb9f10857",
+   "sha256_raw_export": "360a41201a44e36ee3a622701b77f4868f82c4dedc498599fec3ad5bb9f10857",
+   "raw_export_bytes": 6683,
+   "lines_raw": 281,
+   "lines_override": 120,
    "errors_before_owner_integ": 4,
    "markers_before_owner_integ": 13,
    "errors_after": 0,
    "markers_after": 0,
-   "lines_raw": 281,
-   "lines_override": 120
+   "il_rva": "get_IsRunning 0xc5d70, .ctor 0xc5dc8, Start 0xc5e20, Stop 0xc5f14, StopAndRestoreNormal 0xc5f60, Loop 0xc6004, IsSuppressed 0xc608c, <Loop>d__15.MoveNext 0x1ee83c",
+   "notes": "IsSuppressed rule from IL: exact match, or prefix + \"_\" + one-or-more ASCII digits to end. Iterator-native Loop matches <Loop>d__15 state machine (state0 slot.Set(NormalName) + wait Random.Range(min,max); state1 if !IsSuppressed && slot!=null blink/wait/restore). NOTE: independently also delivered by agent-56; both 0-error/0-marker."
+  },
+  {
+   "path": "LockerMiniGame/LockerOutOfOrderSign.cs",
+   "override": "taming/overrides/Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerOutOfOrderSign.cs",
+   "sha256_override": "8e0e6913b0ab13dde79c784ffe79774e8457f700a678b784a17c1b0f161b1183",
+   "size": 948,
+   "sha256_raw_export": "1b2f38b1d88c8af910eeb09b02cbbc86186fb70b96df0bbd88f7c2e7bcf87422",
+   "raw_export_bytes": 2325,
+   "lines_raw": 107,
+   "lines_override": 50,
+   "errors_before_owner_integ": 2,
+   "markers_before_owner_integ": 6,
+   "errors_after": 0,
+   "markers_after": 0,
+   "il_rva": "OnEnable 0x1395a0, LateUpdate 0x1395b4, Refresh 0x1395c8, Set 0x1398e8, .ctor 0x13996c",
+   "notes": "All logic from IL: isOut = nowPlayer != null && lockerFoundDay >= 0 && lockerFoundDay >= daysSinceArinArrived; open = door!=null && doorOpenSprite!=null && door.sprite==doorOpenSprite; paperClosed = !open && isOut; paperOpen = open && isOut; SetActive only when activeSelf differs. Refresh inlines Set (Set==same helper)."
+  },
+  {
+   "path": "LogoVoice.cs",
+   "override": "taming/overrides/Assets/Scripts/Assembly-CSharp/LogoVoice.cs",
+   "sha256_override": "9374bae292d1a62d4f64410eb99996706bef8d3443aac22dc19ea04b7e9ab91d",
+   "size": 516,
+   "sha256_raw_export": "68fa4f8f8112e037946702bff8db4166db0aa9cbb82eb82353331eefef324c8c",
+   "raw_export_bytes": 3191,
+   "lines_raw": 131,
+   "lines_override": 19,
+   "errors_before_owner_integ": 2,
+   "markers_before_owner_integ": 11,
+   "errors_after": 0,
+   "markers_after": 0,
+   "il_rva": "Start 0xb544c, .ctor 0xb5490, <Start>d__2.MoveNext 0x1e0b50",
+   "notes": "IL-pinned: yield new WaitForSeconds(delay) (delay float field default 0.3 in .ctor); then gameObject.AddComponent<AudioSource>(); PlayOneShot(clip, PlayerPrefs.GetFloat(\"Voice\", 0.5f)). Cpp2IL had zeroed the delay and clip field loads; both restored from the only matching fields and the tooltip text."
+  },
+  {
+   "path": "Reception/Utils/PingPongLoop.cs",
+   "override": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Utils/PingPongLoop.cs",
+   "sha256_override": "0a6c45b3bc269a22b9294447b9c47fa54fbace0fa7b75149b21b615f936ba730",
+   "size": 917,
+   "sha256_raw_export": "ca71f6a1c9f2246cc2170921061ada38e5e031cd35ba689327baf0be4cd76e06",
+   "raw_export_bytes": 3523,
+   "lines_raw": 178,
+   "lines_override": 56,
+   "errors_before_owner_integ": 2,
+   "markers_before_owner_integ": 6,
+   "errors_after": 0,
+   "markers_after": 0,
+   "il_rva": "<Loop>d__7.MoveNext 0x1eead8, get_IsRunning 0xcad74, .ctor 0xcadcc, Start 0xcadf0, Stop 0xcaeb0, Loop 0xcaefc",
+   "notes": "IL-pinned: IsRunning => running != null; Start stops existing coroutine, starts Loop; iterator state0 aOn=true, state1 aOn=!aOn; each step SetActive(aOn) on a (if !=null) and SetActive(!aOn) on b (if !=null), yield WaitForSeconds(interval). Removed NRE-as-bool Cpp2IL artifact."
+  },
+  {
+   "path": "WRMY/Legal/TitleLanguageSelector.cs",
+   "override": "taming/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Legal/TitleLanguageSelector.cs",
+   "sha256_override": "ba357a946aef17275f708ab50e78c21c27cf8a1a81055d4c3d91626da3ab73d3",
+   "size": 2304,
+   "sha256_raw_export": "659973dc565fa1602eb91feef01c24139dce760fcc28e43e4e233f28fb340b2b",
+   "raw_export_bytes": 4620,
+   "lines_raw": 210,
+   "lines_override": 106,
+   "errors_before_owner_integ": 3,
+   "markers_before_owner_integ": 18,
+   "errors_after": 0,
+   "markers_after": 0,
+   "il_rva": "get_Language 0x1ac5a0, Awake 0x1ac5f8, Update 0x1ac6e8, Show 0x1ac864, Step 0x1ac97c, Select 0x1acba4, .ctor 0x1acd2c",
+   "notes": "HYPOTHESIS: Step wrap ((current+direction)%5+5)%5 - IL lost the idiv/imul modulo instructions for the wrap; constants +4,+1 (=+5) and Count=5 establish modulo 5, expression shape inferred. HYPOTHESIS: toggle pre-reset `if (toggle.isOn) toggle.isOn = false; toggle.isOn = true;` - IL loads a lost boolean field/property at Object+120 before `ceq; brtrue`, inferred as isOn (standard Unity Toggle re-trigger). Everything else (PlayerPrefs keys, names/toggles arrays size 5, _shown=-1, Show bounds, NotifyLanguageChanged) is directly from IL."
+  },
+  {
+   "path": "Reception/Data/WeltsCalculator.cs",
+   "override": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Data/WeltsCalculator.cs",
+   "sha256_override": "7be9cab7b9b292974a048e461000a03683446412934a057873ddee482e5dffa5",
+   "size": 1085,
+   "sha256_raw_export": "a24eaa5ac2fc15da876241c07a0b8f0e701ca7b2a308eea7fec8f45c8fcc6897",
+   "raw_export_bytes": 4055,
+   "lines_raw": 142,
+   "lines_override": 59,
+   "errors_before_owner_integ": 1,
+   "markers_before_owner_integ": 12,
+   "errors_after": 0,
+   "markers_after": 0,
+   "il_rva": "OnSpank 0xe24b8, UpdateWelts 0xe2720, <UpdateWelts>b__0 0x1f0044",
+   "notes": "IL-pinned: OnSpank adds totalTimeSeconds-timeLeftSeconds then runs UpdateWelts logic (inlined by compiler); UpdateWelts removes timestamps where !((now-t)<180) && (now-t)!=180, then Count>=10 -> (true,true), >=7 -> (false,true), >=3 -> (true,false), else (false,false). Removed List.AddWithResize/NoteDecompilerIssue artifacts."
+  },
+  {
+   "path": "Reception/Utils/LangTester.cs",
+   "override": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Utils/LangTester.cs",
+   "sha256_override": "e39ea1f4354493c1614df0c146091daa0e8bb5abf4a67f5dd25d3be0cb4ead26",
+   "size": 1859,
+   "sha256_raw_export": "dce7246f273d7c162777295f3a8ddafef2df98a41c103cc4d02bff69c4c16f89",
+   "raw_export_bytes": 2688,
+   "lines_raw": 80,
+   "lines_override": 55,
+   "errors_before_owner_integ": 1,
+   "markers_before_owner_integ": 2,
+   "errors_after": 0,
+   "markers_after": 0,
+   "il_rva": "OnGUI 0xca060, .ctor 0xca420",
+   "notes": "HYPOTHESIS: BeginArea Rect literal was lost by Cpp2IL (uninitialized struct); reconstructed as Rect(10,10,Screen.width-20,300) because IL loads Screen.width and nothing else; exact panel rect is NOT evidenced. Current language from IL boxed LangCode = LangManager.Instance.CurrentLanguage; button labels restored with arrow U+2192 from export strings; SystemLog.Log(text) default priority=2 matches IL ldc.i4 2."
+  },
+  {
+   "path": "Reception/Utils/SystemLogTester.cs",
+   "override": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Utils/SystemLogTester.cs",
+   "sha256_override": "0e2b0b0837d635e908735f2c86c291827c207b1c3647f3e79b8956b134a16f17",
+   "size": 774,
+   "sha256_raw_export": "5c74962700b6e7f63621ac0fab332019a42283372a5e24883e39eca096f3fec6",
+   "raw_export_bytes": 1321,
+   "lines_raw": 46,
+   "lines_override": 30,
+   "errors_before_owner_integ": 1,
+   "markers_before_owner_integ": 3,
+   "errors_after": 0,
+   "markers_after": 0,
+   "il_rva": "OnGUI 0xd0288, .ctor 0xd0410",
+   "notes": "HYPOTHESIS: BeginArea Rect literal lost by Cpp2IL; reconstructed as Rect(10,10,Screen.width-20,120) because IL loads Screen.width only; exact rect NOT evidenced. Counter post-increment and string.Format placeholders restored from IL (il2cpp_value_box lost args); SystemLog.Log(text) uses default priority=2 as in IL."
+  },
+  {
+   "path": "WRMY/Lobby/ChoiceRowHover.cs",
+   "override": "taming/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChoiceRowHover.cs",
+   "sha256_override": "ff90b1e359f64f30e9a8ae773c87fbe42fda1c1d333ee718d97ff1597ad78ddb",
+   "size": 783,
+   "sha256_raw_export": "8ced5ec4775e3286fd36d0b5e5c0dc0026bef51493add69527abd8277984d82c",
+   "raw_export_bytes": 982,
+   "lines_raw": 43,
+   "lines_override": 34,
+   "errors_before_owner_integ": 1,
+   "markers_before_owner_integ": 3,
+   "errors_after": 0,
+   "markers_after": 0,
+   "il_rva": "OnPointerEnter 0x153bdc, OnPointerExit 0x153bf4, Update 0x153c0c, .ctor 0x153ccc",
+   "notes": "HYPOTHESIS (lossy IL): call @1803B3430 inside Update is lost; reconstructed as Mathf.Exp(num) with num=Time.unscaledDeltaTime*-12f and inlined Clamp01 as t=Mathf.Clamp01(1-Exp(num)), then Vector3.Lerp(localScale, Vector3.one*_target, t). Exact easing/target vector shape not byte-exact. OnPointerEnter _target=1.04, OnPointerExit _target=1, ctor _target=1, HoverScale=1.04, Speed=12 are IL-pinned."
   }
  ],
- "notes": {
-  "PointerOver3.cs": "IL-reconstructed (RVA 0xb6404 Start, 0xb64c8 Awake, 0xb6724 OnPointerEnter, 0xb6884 OnPointerExit, 0xb697c OnDisable, 0xb6a74 .ctor). Cpp2IL lost the Vector3 array/struct stores; restored element-wise localScale save/restore and originalScales[i] * hoverScale per IL shape and sibling PointerOver pattern. Start kept as sprite!=null -> sprite.texture.isReadable -> alphaHitTestMinimumThreshold=0.01f as in Start IL.",
-  "Reception/Utils/BlinkLoop.cs": "IL-reconstructed (get_IsRunning RVA 0xc5d70, .ctor 0xc5dc8, Start 0xc5e20, Stop 0xc5f14, StopAndRestoreNormal 0xc5f60, Loop 0xc6004, IsSuppressed 0xc608c, nested <Loop>d__15 MoveNext RVA 0x1ee83c). Native iterator restores compiler state machine (state 0: slot.Set(NormalName) then yield WaitForSeconds(Random.Range(min,max)); state 1: if !IsSuppressed(NormalName) && slot!=null { slot.Set(blinkName); yield blinkDuration; slot.Set(NormalName) }). IsSuppressed exact digit-suffix rule (item equality, or prefix + \"_\" + one-or-more ASCII digits to end of string). Removed Cpp2IL HashSet<object> enumerator garbage and NRE-frame artifacts."
- },
+ "unresolved_not_delivered": [
+  {
+   "file": "PoseChangeTalk.cs",
+   "errors_owner_integ": 10,
+   "markers": 53,
+   "reason": "Recovered DLL IL for nested <TowelOffer>d__9.MoveNext is missing its body entirely (RVA 0x1d23a4, code size 101 B, unresolved indirect jump table / Cpp2IL \"Indirect jump v52\"); RageReaction.IsPlaying private setter inlined/lost; Pick() il2cpp_value_box lost. Not shipping a stub."
+  },
+  {
+   "file": "WRMY/Lobby/LobbyEasterEggs.cs",
+   "errors_owner_integ": 52,
+   "markers": 119,
+   "reason": "Released as unclaimed/too large for remaining window (52 err / 119 markers, ~20 methods + 3 iterators with heavy IL loss)."
+  },
+  {
+   "file": "WRMY/Lobby/HintTooltip.cs",
+   "errors_owner_integ": 75,
+   "markers": 167,
+   "reason": "Released as unclaimed/too large for remaining window (75 err / 167 markers)."
+  }
+ ],
  "verification": {
-  "compile_log": "taming/tam02/agent-43/final_compile_summary.json",
-  "syntax_parse": "Roslyn full semantic compile of 388-file tree: both files 0 errors, 0 recovery markers (//IL_, NoteDecompilerIssue, Method not found @).",
+  "final_compile_log": "taming/tam02/agent-43/compile_summary_final.json",
+  "filtered_compile_log": "taming/tam02/agent-43/compile_filtered_final.log",
+  "method": "Roslyn full semantic compile of the 388-file reconstructed owner tree with all 10 overrides overlaid; each file 0 errors and 0 recovery markers (//IL_, NoteDecompilerIssue, Method not found @), no new diagnostics in any other file (16386 -> 16373 total across the 3 batches, only the 10 target files changed).",
   "unity_editor": "PENDING - no Unity 6000.0.85f1 editor/license on this VM"
  }
 }
