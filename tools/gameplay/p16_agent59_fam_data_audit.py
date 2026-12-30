@@ -43,10 +43,12 @@ EXE_SHA256 = "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
 EXE_BYTES = 151393064
 
 DOSSIER_REL = Path("analysis/gameplay/fam_runtime_recovered.json")
-# Updated after agent-32 added native-exact CostScaler/GetCurrentFamAlcoholMax
-# evidence to the dossier (136636 bytes); the earlier p08 dossier was 135823 B
-# / 5d908cc6e22194e0b23206c1ae44cdd335c1ac5e1c55424189bef103108e196a.
-DOSSIER_SHA256 = "eeeb9a50d289a86eb28467c1acb44d281eb4408c0d12c4510178395845afe8da"
+# Updated after agent-21 corrected the p08 Femme rule erratum (136997 bytes;
+# 86e603aac6f08e456c4cb07d07b152d1d7ec55aeabe93b5f65b2ea8eb6760d70); previous
+# hashes: 136636 B / eeeb9a50d289a86eb28467c1acb44d281eb4408c0d12c4510178395845afe8da
+# (agent-32 native CostScaler/GetCurrentFamAlcoholMax), 135823 B /
+# 5d908cc6e22194e0b23206c1ae44cdd335c1ac5e1c55424189bef103108e196a (p08).
+DOSSIER_SHA256 = "86e603aac6f08e456c4cb07d07b152d1d7ec55aeabe93b5f65b2ea8eb6760d70"
 DOSSIER_SCHEMA = "dgps4.fam-runtime-recovered.v1"
 
 INC_REL = Path("src/gameplay/fam_skill_runtime_data.inc")
@@ -64,7 +66,7 @@ AUDITED_RUNTIME_PINS = {
     "src/gameplay/fam_skill_runtime.h":
         "31e327ae3521c74d1210b928b8562a839bc8d3e46e082bc2720ebce7219d2cca",
     "src/gameplay/fam_skill_runtime_data.inc":
-        "b781076b3722e5c7ef20ba518d1282423e907b55ccec9cd65c8fdc1bcfc00634",
+        "3ed7c1d84f9acd2460ab5f9abd1894427887378de6d0963d35200f1674d338dc",
 }
 
 CATEGORY_NUM = {"None": 0, "Bottle": 1, "Rule": 2, "Card": 3}

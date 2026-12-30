@@ -36,8 +36,8 @@ DATA_INC_REL = Path("src/gameplay/fam_skill_runtime_data.inc")
 
 PINNED = {
     DOSSIER_REL: (
-        136636,
-        "eeeb9a50d289a86eb28467c1acb44d281eb4408c0d12c4510178395845afe8da",
+        136997,
+        "86e603aac6f08e456c4cb07d07b152d1d7ec55aeabe93b5f65b2ea8eb6760d70",
     ),
     MODEL_REL: (
         21087,
@@ -49,11 +49,11 @@ PINNED = {
     ),
     VECTORS_REL: (
         28631,
-        "1f54e6cd7da042034db0c0a34021cd24f2919a8e91e212807eb9d13f8088c7e8",
+        "0101618ddbf0923380a343ac182a0dca1032dd2bf53aabe4c16d2e6fe686273a",
     ),
     DATA_INC_REL: (
         23692,
-        "c0923c7dde1913fda684481033d6b5114c4d380e53068bc11559a622f961c5b3",
+        "3ed7c1d84f9acd2460ab5f9abd1894427887378de6d0963d35200f1674d338dc",
     ),
 }
 

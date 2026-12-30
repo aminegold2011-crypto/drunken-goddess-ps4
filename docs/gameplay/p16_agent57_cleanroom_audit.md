@@ -11,7 +11,7 @@ and maps each finding to the recovered dossier (p06 search U01-U21, p07 scoring
 H1-H10/U01-U20, p08 Fam runtime/rule-0010/manifest-gaps/open-blockers).
 
 Baseline inventory: `analysis/gameplay/p16_agent57_cleanroom_inventory.json`
-(sha256 `6ebb4b2aedbe7961433683ec0c2a4c6321aae53df595c359be97b4c253cff354`),
+(sha256 `7a5dc1a7b4d058af46905d0b28c38ac629a9cf41296c48069ecb0d8a49b44d28`),
 generated deterministically by `tools/gameplay/p16_agent57_cleanroom_audit.py`
 at baseline commit `0b1f53703fc81e9db1e57f6b3ee78656155089d7`
 (`origin/agent-60/p16`, 2026-12-30T11:02:01Z).
@@ -62,8 +62,9 @@ committed source files and the three committed recovered JSON dossiers.
     (refreshed after agent-45 resolved p07 U18 `MakeSignedNumberText` comma
     grouping, clearing `B_SIGNED_ASNUMBER`; 414 vectors, 16 open blockers)
   - `analysis/gameplay/fam_runtime_recovered.json`
-    `eeeb9a50d289a86eb28467c1acb44d281eb4408c0d12c4510178395845afe8da` (136,636 B)
-    (refreshed after agent-32 native p08 CostScaler/GetCurrentFamAlcoholMax merge)
+    `86e603aac6f08e456c4cb07d07b152d1d7ec55aeabe93b5f65b2ea8eb6760d70` (136,997 B)
+    (refreshed after agent-21 corrected the inverted p08 Femme rule predicate
+    in `runtime_model.femme.rule` and `0x144dd55f0` semantics)
   - Note: the target-file snapshot and anchors remain the `0b1f537` baseline;
     these three recovered-dossier pins track the current merged recovered JSON,
     and recovered statuses/titles are re-joined from the dossier (agent-45:
@@ -384,6 +385,10 @@ Commands run at baseline `0b1f537`:
   `wrote analysis/gameplay/p16_agent57_cleanroom_inventory.json (findings=231, sha256=6ebb4b2aedbe7961433683ec0c2a4c6321aae53df595c359be97b4c253cff354)`;
   `SCOR-UNRES-U18` is now `resolved` / high / `replace_with_recovered` and
   `SCOR-EV-NUMBER` is `resolved`; summary counts updated above.
+- Agent-21 refresh after correcting the p08 Femme rule erratum: only the
+  `recovered_sources` fam dossier pin (`sha256`/`bytes`) changed; target-file
+  snapshot and findings are unchanged. New inventory sha256:
+  `7a5dc1a7b4d058af46905d0b28c38ac629a9cf41296c48069ecb0d8a49b44d28`.
 - `--check` at the baseline target snapshot with current dossiers ->
   `OK: analysis/gameplay/p16_agent57_cleanroom_inventory.json matches current scan (findings=231, unclassified=0)`.
   In the merged tree, `--diff` reports drifted target files from other helper

@@ -2,7 +2,7 @@
 // Raw cooked source: analysis/gameplay/extracted/data/game_levels.json
 // Raw source SHA-256: d832d43a6ab688ceb538ecfe373c031c0de91a09dcf0be8ca9e6f120937bb705
 // Level-defaults source: analysis/gameplay/fam_runtime_recovered.json
-// Dossier SHA-256: eeeb9a50d289a86eb28467c1acb44d281eb4408c0d12c4510178395845afe8da
+// Dossier SHA-256: 86e603aac6f08e456c4cb07d07b152d1d7ec55aeabe93b5f65b2ea8eb6760d70
 // Levels: 5  Items: 51  Combos: 30  RandomPairCombos: 3
 // Fields absent from raw DA_GameLevel_01 serialization take the p08 dossier
 // value: DA_GameLevel_01.LevelIndex<-dossier, DA_GameLevel_01.RerollCostBase<-dossier, DA_GameLevel_01.FamSkillComboBaseChance<-dossier, DA_GameLevel_01.RandomFamSkillPairCostPercent<-dossier, DA_GameLevel_02.RandomFamSkillPairCostPercent<-dossier, DA_GameLevel_03.RandomFamSkillPairCostPercent<-dossier, DA_GameLevel_04.RandomFamSkillPairCostPercent<-dossier, DA_GameLevel_05.FamSkillComboBaseChance<-dossier, DA_GameLevel_05.RandomFamSkillPairCostPercent<-dossier

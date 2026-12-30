@@ -650,7 +650,7 @@
   {
    "va": "0x144dd55f0",
    "name": "ApplyPlayerMaxDownUnlessStronger",
-   "semantics": "Rule 0017 effect implementation. Validates object/epoch (+0x37c vs +0x4fc); mode0 accumulates famAcc(+0x504), mode1 playerAcc(+0x500) (int32 clamp), sets flags +0x508/+0x509, latch +0x50a when both; if playerAcc<=famAcc return; else 0x144deb260(subsystem, [obj+0x4e8]); if mode==0 && drinker[+0x120]==0 && drinker[+0x124]>=drinker[+0x12c] call 0x144da9860 (Bust). Mode wrappers 0x144dd5090 mode0 / 0x144dd50a0 mode1; subsystem wrappers 0x144cf92b0/0x144cf96d0.",
+   "semantics": "Rule 0017 effect implementation. Validates object/epoch (+0x37c vs +0x4fc); mode0 accumulates famAcc(+0x504), mode1 playerAcc(+0x500) (int32 clamp), sets flags +0x508/+0x509, returns early if latch +0x50a already set, latch +0x50a when both; once both flags are set, calls 0x144deb260(subsystem, [obj+0x4e8]) only when playerAcc<=famAcc (strict greater-than jump skips iff playerAcc>famAcc; tie inclusive); if mode==0 && drinker[+0x120]==0 && drinker[+0x124]>=drinker[+0x12c] call 0x144da9860 (Bust). Mode wrappers 0x144dd5090 mode0 / 0x144dd50a0 mode1; subsystem wrappers 0x144cf92b0/0x144cf96d0.",
    "args": "this, edx=mode, r8d=amount?",
    "returns": "void",
    "confidence": "confirmed_by_disassembly"
@@ -997,7 +997,7 @@
    "mode0": "0x144dd5090",
    "mode1": "0x144dd50a0",
    "accumulator_helper": "0x144deb260",
-   "rule": "epoch-reset per +0x37c/+0x4fc; mode1 adds to playerAcc +0x500, mode0 adds to famAcc +0x504; both flags latch +0x50a; only apply when playerAcc>famAcc; mode0 may call Bust 0x144da9860 if drinker[+0x120]==0 && drinker[+0x124]>=drinker[+0x12c]; exact amount/flags require runtime trace"
+   "rule": "epoch-reset per +0x37c/+0x4fc (clears accumulators/flags/latch); return if latch +0x50a already set; mode1 adds to playerAcc +0x500 and sets +0x508, mode0 adds to famAcc +0x504 and sets +0x509; when both flags are set, latch +0x50a and call 0x144deb260(subsystem, [obj+0x4e8]) only when playerAcc<=famAcc (strict greater-than jump skips iff playerAcc>famAcc; tie inclusive); mode0 may call Bust 0x144da9860 if drinker[+0x120]==0 && drinker[+0x124]>=drinker[+0x12c]; exact amount/flags require runtime trace"
   },
   "lock_random_trick_type": {
    "impl": "0x144dd2a20",
