@@ -1,0 +1,3413 @@
+{
+  "schema": "dgps4.p41_agent47_facts/1",
+  "task": "p41",
+  "agent": 47,
+  "scope": {
+    "U16": "Base FText resolution for BCS_ChobiCommand_SetGlassLabel + BCS_Glass label path",
+    "U17": "CBS_Condition_ResultIndex ctor/eval/default + propertyless condition defaults"
+  },
+  "tool": "tools/rev/p41_agent47_probe.py",
+  "evidence_classes": {
+    "static": "PE bytes/disassembly/vtables read directly from the shipping exe",
+    "emulated": "Unicorn x86-64 execution of small self-contained functions",
+    "asset-side": "raw/decoded cooked JSON and localization tables derived from game files"
+  },
+  "inputs": {
+    "exe_path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "exe_size": 151393064,
+    "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "image_base": "0x140000000",
+    "sections": {
+      ".text": {
+        "va": "0x140001000",
+        "raw": "0x600"
+      },
+      ".rdata": {
+        "va": "0x1468f1000",
+        "raw": "0x68f0200"
+      },
+      ".data": {
+        "va": "0x14862c000",
+        "raw": "0x862b000"
+      },
+      ".pdata": {
+        "va": "0x148b74000",
+        "raw": "0x87f6600"
+      },
+      ".msvcjmc": {
+        "va": "0x1490b4000",
+        "raw": "0x8d36200"
+      },
+      "_RDATA": {
+        "va": "0x1490b5000",
+        "raw": "0x8d36400"
+      },
+      ".rsrc": {
+        "va": "0x149113000",
+        "raw": "0x8d93a00"
+      },
+      ".reloc": {
+        "va": "0x1491a0000",
+        "raw": "0x8e20200"
+      }
+    },
+    "data_files": {
+      "analysis/gameplay/event_scripts.json": "8ddfa40b39a76dd3b8d1e843cb7d64b1ec053c4fae9b189fd402b48ad3fbe69c",
+      "analysis/gameplay/event_scripts_decoded.json": "4033434e0ee73f341e68dfb9763e86ad9f560c735302889e9608a86a394dd52c",
+      "analysis/gameplay/event_command_schema.json": "d53eb1efd5288e851e36fd23f90c570bae8dbea51630879dee8689a80b257ed2",
+      "analysis/gameplay/classes.json": "1eaae5b1b572f6af8754ac15df00aec944e850d3719b5c56dd2ac0bb40b21b36"
+    }
+  },
+  "u17_result_index": {
+    "class_name": "CBS_Condition_ResultIndex",
+    "module": "/Script/ChobiScript",
+    "parent": "CBS_Condition",
+    "vtable_va": "0x147566188",
+    "vtable_slots": {
+      "0x2a0": "0x14448f730",
+      "0x2a8": "0x1444870e0"
+    },
+    "name_utf16_va": "0x147566438",
+    "ctor_va": "0x14448f6f0",
+    "base_ctor_va": "0x14447e970",
+    "base_vtable_va": "0x147565030",
+    "eval_va": "0x14448f730",
+    "eval_null_context_tail_va": "0x14448f780",
+    "debug_label_va": "0x1444870e0",
+    "context_getter_va": "0x144487040",
+    "compare_helper_va": "0x14448d300",
+    "compare_jump_table_va": "0x14448d34c",
+    "compare_out_of_range_stub_va": "0x14448d346",
+    "result_index_getter_va": "0x144487810",
+    "selected_object_getter_va": "0x144487820",
+    "fields": {
+      "Op": {
+        "offset": "0x38",
+        "size": 1,
+        "default": 0,
+        "enum": "ECBS_CompareOp"
+      },
+      "Value": {
+        "offset": "0x3c",
+        "size": 4,
+        "default": 1
+      },
+      "bNegate": {
+        "offset": "0x28",
+        "size": 1,
+        "default": 0
+      },
+      "ActiveInstance": {
+        "offset": "0x2c",
+        "size": 8,
+        "default": 0
+      }
+    },
+    "context_fields": {
+      "result_index": {
+        "offset": "0x180",
+        "size": 4
+      },
+      "selected_object": {
+        "offset": "0x178",
+        "size": 8
+      }
+    },
+    "compare_ops": {
+      "0": "Equal",
+      "1": "NotEqual",
+      "2": "Less",
+      "3": "LessOrEqual",
+      "4": "Greater",
+      "5": "GreaterOrEqual",
+      "6": "ECBS_MAX"
+    },
+    "semantics": "0x14448f730: ctx=0x144487040(this,&scratch); ctx==0 -> false; cur=0x144487810(ctx) reads dword [ctx+0x180]; 0x14448d300(cur, [this+0x3c] Value, byte [this+0x38] Op); true iff AL!=0.",
+    "notes": [
+      "bNegate at +0x28 is initialised to 0 by 0x14447e970 but is not read in the disassembled ctor/eval bytes of CBS_Condition_ResultIndex.",
+      "ActiveInstance at +0x2c is a weak object pointer resolved by 0x144487040."
+    ],
+    "compare_targets": [
+      "0x14448d31c",
+      "0x14448d323",
+      "0x14448d32a",
+      "0x14448d331",
+      "0x14448d338",
+      "0x14448d33f"
+    ],
+    "compare_opcodes": {
+      "0": "sete",
+      "1": "setne",
+      "2": "setl",
+      "3": "setle",
+      "4": "setg",
+      "5": "setge"
+    },
+    "reflection": {
+      "registration_func_va": "0x144479600",
+      "function_size_bytes": 221,
+      "record_file_offset": "0x7559500",
+      "class_slot_va": "0x148ad1cc8",
+      "static_class_thunk_records": [
+        "UObject",
+        "UCBS_Condition"
+      ]
+    },
+    "schema": {
+      "super_type": "CBS_Condition",
+      "own_property_count": 2,
+      "total_property_count": 4,
+      "properties": [
+        {
+          "index": 0,
+          "name": "Op",
+          "type": {
+            "kind": "EnumProperty",
+            "enum": "ECBS_CompareOp",
+            "inner": {
+              "kind": "ByteProperty"
+            }
+          }
+        },
+        {
+          "index": 1,
+          "name": "Value",
+          "type": {
+            "kind": "IntProperty"
+          }
+        },
+        {
+          "index": 2,
+          "name": "bNegate",
+          "type": {
+            "kind": "BoolProperty"
+          }
+        },
+        {
+          "index": 3,
+          "name": "ActiveInstance",
+          "type": {
+            "kind": "WeakObjectProperty"
+          }
+        }
+      ],
+      "enum": [
+        {
+          "value": 0,
+          "name": "Equal"
+        },
+        {
+          "value": 1,
+          "name": "NotEqual"
+        },
+        {
+          "value": 2,
+          "name": "Less"
+        },
+        {
+          "value": 3,
+          "name": "LessOrEqual"
+        },
+        {
+          "value": 4,
+          "name": "Greater"
+        },
+        {
+          "value": 5,
+          "name": "GreaterOrEqual"
+        },
+        {
+          "value": 6,
+          "name": "ECBS_MAX"
+        }
+      ]
+    }
+  },
+  "u17_condition_instances": {
+    "source": "analysis/gameplay/event_scripts_decoded.json",
+    "source_sha256": "4033434e0ee73f341e68dfb9763e86ad9f560c735302889e9608a86a394dd52c",
+    "instances_total": 70,
+    "instances_with_serialized_properties": 51,
+    "instances_propertyless": 19,
+    "serialized_property_counts": {
+      "Value": 51
+    },
+    "value_distribution": {
+      "2": 19,
+      "3": 14,
+      "4": 10,
+      "5": 6,
+      "6": 1,
+      "30": 1
+    },
+    "never_serialized_properties": [
+      "Op",
+      "bNegate",
+      "ActiveInstance"
+    ],
+    "propertyless_instances": [
+      [
+        29,
+        "/Game/Bacchus/EventScript/Event/EVENT_000/CS_EVENT_000_00",
+        75,
+        "CBS_Condition_ResultIndex_0"
+      ],
+      [
+        30,
+        "/Game/Bacchus/EventScript/Event/EVENT_000/CS_EVENT_000_01",
+        147,
+        "CBS_Condition_ResultIndex_0"
+      ],
+      [
+        35,
+        "/Game/Bacchus/EventScript/Event/EVENT_030/CS_EVENT_030_00",
+        48,
+        "CBS_Condition_ResultIndex_0"
+      ],
+      [
+        36,
+        "/Game/Bacchus/EventScript/Event/EVENT_040/CS_EVENT_040_00",
+        58,
+        "CBS_Condition_ResultIndex_0"
+      ],
+      [
+        40,
+        "/Game/Bacchus/EventScript/Event/EVENT_070/CS_EVENT_070_00",
+        49,
+        "CBS_Condition_ResultIndex_0"
+      ],
+      [
+        49,
+        "/Game/Bacchus/EventScript/Event/EVENT_120/CS_EVENT_120_00",
+        226,
+        "CBS_Condition_ResultIndex_0"
+      ],
+      [
+        49,
+        "/Game/Bacchus/EventScript/Event/EVENT_120/CS_EVENT_120_00",
+        231,
+        "CBS_Condition_ResultIndex_0"
+      ],
+      [
+        49,
+        "/Game/Bacchus/EventScript/Event/EVENT_120/CS_EVENT_120_00",
+        235,
+        "CBS_Condition_ResultIndex_0"
+      ],
+      [
+        49,
+        "/Game/Bacchus/EventScript/Event/EVENT_120/CS_EVENT_120_00",
+        239,
+        "CBS_Condition_ResultIndex_0"
+      ],
+      [
+        51,
+        "/Game/Bacchus/EventScript/Event/EVENT_220/CS_EVENT_220_00",
+        77,
+        "CBS_Condition_ResultIndex_0"
+      ],
+      [
+        83,
+        "/Game/Bacchus/EventScript/Search/CS_Search_FamTalk_Normal",
+        288,
+        "CBS_Condition_ResultIndex_0"
+      ],
+      [
+        83,
+        "/Game/Bacchus/EventScript/Search/CS_Search_FamTalk_Normal",
+        295,
+        "CBS_Condition_ResultIndex_0"
+      ],
+      [
+        83,
+        "/Game/Bacchus/EventScript/Search/CS_Search_FamTalk_Normal",
+        301,
+        "CBS_Condition_ResultIndex_0"
+      ],
+      [
+        83,
+        "/Game/Bacchus/EventScript/Search/CS_Search_FamTalk_Normal",
+        307,
+        "CBS_Condition_ResultIndex_0"
+      ],
+      [
+        83,
+        "/Game/Bacchus/EventScript/Search/CS_Search_FamTalk_Normal",
+        312,
+        "CBS_Condition_ResultIndex_0"
+      ],
+      [
+        83,
+        "/Game/Bacchus/EventScript/Search/CS_Search_FamTalk_Normal",
+        315,
+        "CBS_Condition_ResultIndex_0"
+      ],
+      [
+        95,
+        "/Game/Bacchus/EventScript/Search/FamRoom/CS_Search_FamRoomDocuments",
+        8,
+        "CBS_Condition_ResultIndex_0"
+      ],
+      [
+        96,
+        "/Game/Bacchus/EventScript/Search/FamRoom/CS_Search_FamRoomDoor",
+        34,
+        "CBS_Condition_ResultIndex_0"
+      ],
+      [
+        97,
+        "/Game/Bacchus/EventScript/Search/FamRoom/CS_Search_FamRoomExit",
+        21,
+        "CBS_Condition_ResultIndex_0"
+      ]
+    ],
+    "defaults_applied_to_propertyless": {
+      "Op": "0 (Equal) - default from 0x14448f6f0",
+      "Value": "1 - default from 0x14448f6f0",
+      "bNegate": "0 - default from 0x14447e970",
+      "ActiveInstance": "null weak pointer - default from 0x14447e970"
+    },
+    "semantics_evidence": "Peer agent-45 script analysis: omitted ResultIndex() is the first/default case and explicit Value=2..N index the remaining WaitChoice branches (1-based choice index); cf. CS_EVENT_060 dead-script analysis."
+  },
+  "u17_native_defaults": {
+    "BCS_ChobiCondition_GameLevel": {
+      "ctor_va": "0x144d91930",
+      "vtable_va": "0x1478990b8",
+      "defaults": {
+        "Op": 0,
+        "Value": 1,
+        "Op_offset": "0x38",
+        "Value_offset": "0x3c"
+      },
+      "reflection": {
+        "registration_func_va": "0x144ce0010",
+        "function_size_bytes": 221,
+        "record_file_offset": "0x7887130",
+        "class_slot_va": "0x148afc000",
+        "static_class_thunk_records": [
+          "UObject",
+          "UBCS_ChobiCondition"
+        ]
+      },
+      "eval_tail": {
+        "r8_value_va": "0x144d91a16",
+        "edx_ctx_field": "[ctxobj+0x19c]",
+        "cl_op_va": "0x144d91a20",
+        "tail_jmp_to_compare_va": "0x144d91a2e"
+      }
+    },
+    "BCS_ChobiCondition_RemainLife": {
+      "ctor_va": "0x144d92740",
+      "vtable_va": "0x14789b760",
+      "defaults": {
+        "Op": 0,
+        "Value": 1,
+        "Op_offset": "0x38",
+        "Value_offset": "0x3c"
+      },
+      "reflection": {
+        "registration_func_va": "0x144cdca20",
+        "function_size_bytes": 221,
+        "record_file_offset": "0x7882500",
+        "class_slot_va": "0x148afba78",
+        "static_class_thunk_records": [
+          "UObject",
+          "UBCS_ChobiCondition"
+        ]
+      },
+      "eval_tail": {
+        "r8_value_va": "0x144d92826",
+        "edx_ctx_field": "[ctxobj+0x244]",
+        "cl_op_va": "0x144d92830",
+        "tail_jmp_to_compare_va": "0x144d9283e"
+      }
+    },
+    "BCS_ChobiCondition_ChallengeBGMLevel": {
+      "ctor_va": "0x144d90a20",
+      "vtable_va": "0x147894f08",
+      "defaults": {
+        "Op": 0,
+        "Value": 1,
+        "Op_offset": "0x38",
+        "Value_offset": "0x3c"
+      },
+      "reflection": {
+        "registration_func_va": "0x144cdcc10",
+        "function_size_bytes": 221,
+        "record_file_offset": "0x7882830",
+        "class_slot_va": "0x148afba90",
+        "static_class_thunk_records": [
+          "UObject",
+          "UBCS_ChobiCondition"
+        ]
+      },
+      "eval_tail": {
+        "call_va": "0x144d90b09",
+        "callee": "0x144e0a460",
+        "value_va": "0x144d90b0e",
+        "tail_jmp_to_compare_va": "0x144d90b22"
+      }
+    },
+    "BCS_ChobiCondition_DemoBuild": {
+      "ctor_va": "0x144d90f90",
+      "vtable_va": "0x1478966e0",
+      "defaults": {
+        "field_at_0x38": 0
+      },
+      "reflection": {
+        "registration_func_va": "0x144cde7f0",
+        "function_size_bytes": 221,
+        "record_file_offset": "0x78848b0",
+        "class_slot_va": "0x148afbd90",
+        "static_class_thunk_records": [
+          "UObject",
+          "UBCS_ChobiCondition"
+        ]
+      },
+      "eval_va": "0x144d90f80",
+      "eval_behavior": "jmp 0x144480680 (xor al,al; ret) -> always false"
+    },
+    "BCS_ChobiCommand_AdvanceChallengeRounds": {
+      "ctor_va": "0x144d72540",
+      "vtable_va": "0x14785f288",
+      "ctor_store_va": "0x144d72555",
+      "ctor_store_bytes": "c7839800000005000000",
+      "schema_first_property": [
+        "Count",
+        "IntProperty"
+      ]
+    },
+    "BCS_ChobiCommand_AddCoin": {
+      "ctor_va": "0x144d724b0",
+      "vtable_va": "0x14785e918",
+      "ctor_store_va": "0x144d724c5",
+      "ctor_store_bytes": "c7839800000000000000",
+      "schema_first_property": [
+        "Amount",
+        "IntProperty"
+      ]
+    },
+    "BCS_ChobiCommand_SetFamInRoom": {
+      "ctor_va": "0x144d73c50",
+      "vtable_va": "0x14787cb90",
+      "ctor_store_va": "0x144d73c65",
+      "ctor_store_bytes": "c6839800000000",
+      "schema_first_property": [
+        "bInRoom",
+        "BoolProperty"
+      ]
+    }
+  },
+  "u17_event060": {
+    "confirm_asset": "/Game/Bacchus/EventScript/Search/CS_Serach_ConfirmFinishSearch",
+    "conditions_10_19": {
+      "10": {
+        "name": "BCS_ChobiCondition_DemoBuild_0",
+        "class_name": "BCS_ChobiCondition_DemoBuild",
+        "properties": []
+      },
+      "12": {
+        "name": "BCS_ChobiCondition_GameLevel_0",
+        "class_name": "BCS_ChobiCondition_GameLevel",
+        "properties": []
+      },
+      "13": {
+        "name": "BCS_ChobiCondition_GameLevel_0",
+        "class_name": "BCS_ChobiCondition_GameLevel",
+        "properties": [
+          [
+            "Value",
+            2
+          ]
+        ]
+      },
+      "14": {
+        "name": "BCS_ChobiCondition_GameLevel_0",
+        "class_name": "BCS_ChobiCondition_GameLevel",
+        "properties": [
+          [
+            "Value",
+            3
+          ]
+        ]
+      },
+      "15": {
+        "name": "BCS_ChobiCondition_HasKey_0",
+        "class_name": "BCS_ChobiCondition_HasKey",
+        "properties": [
+          [
+            "KeyItemID",
+            "KEY_GOLD"
+          ]
+        ]
+      },
+      "16": {
+        "name": "BCS_ChobiCondition_HasKey_0",
+        "class_name": "BCS_ChobiCondition_HasKey",
+        "properties": [
+          [
+            "KeyItemID",
+            "KEY_SILVER"
+          ]
+        ]
+      },
+      "17": {
+        "name": "BCS_ChobiCondition_HasKey_0",
+        "class_name": "BCS_ChobiCondition_HasKey",
+        "properties": [
+          [
+            "KeyItemID",
+            "KEY_GOLD"
+          ]
+        ]
+      },
+      "18": {
+        "name": "BCS_ChobiCondition_HasKey_0",
+        "class_name": "BCS_ChobiCondition_HasKey",
+        "properties": [
+          [
+            "KeyItemID",
+            "KEY_SILVER"
+          ]
+        ]
+      },
+      "19": {
+        "name": "BCS_ChobiCondition_HasKey_1",
+        "class_name": "BCS_ChobiCondition_HasKey",
+        "properties": [
+          [
+            "KeyItemID",
+            "KEY_GOLD"
+          ]
+        ]
+      }
+    },
+    "exports_10_24": [
+      {
+        "export_index": 10,
+        "name": "BCS_ChobiCondition_DemoBuild_0",
+        "class_name": "BCS_ChobiCondition_DemoBuild",
+        "property_names": []
+      },
+      {
+        "export_index": 11,
+        "name": "BCS_ChobiCondition_FamInRoom_0",
+        "class_name": "BCS_ChobiCondition_FamInRoom",
+        "property_names": []
+      },
+      {
+        "export_index": 12,
+        "name": "BCS_ChobiCondition_GameLevel_0",
+        "class_name": "BCS_ChobiCondition_GameLevel",
+        "property_names": []
+      },
+      {
+        "export_index": 13,
+        "name": "BCS_ChobiCondition_GameLevel_0",
+        "class_name": "BCS_ChobiCondition_GameLevel",
+        "property_names": [
+          "Value"
+        ]
+      },
+      {
+        "export_index": 14,
+        "name": "BCS_ChobiCondition_GameLevel_0",
+        "class_name": "BCS_ChobiCondition_GameLevel",
+        "property_names": [
+          "Value"
+        ]
+      },
+      {
+        "export_index": 15,
+        "name": "BCS_ChobiCondition_HasKey_0",
+        "class_name": "BCS_ChobiCondition_HasKey",
+        "property_names": [
+          "KeyItemID"
+        ]
+      },
+      {
+        "export_index": 16,
+        "name": "BCS_ChobiCondition_HasKey_0",
+        "class_name": "BCS_ChobiCondition_HasKey",
+        "property_names": [
+          "KeyItemID"
+        ]
+      },
+      {
+        "export_index": 17,
+        "name": "BCS_ChobiCondition_HasKey_0",
+        "class_name": "BCS_ChobiCondition_HasKey",
+        "property_names": [
+          "KeyItemID"
+        ]
+      },
+      {
+        "export_index": 18,
+        "name": "BCS_ChobiCondition_HasKey_0",
+        "class_name": "BCS_ChobiCondition_HasKey",
+        "property_names": [
+          "KeyItemID"
+        ]
+      },
+      {
+        "export_index": 19,
+        "name": "BCS_ChobiCondition_HasKey_1",
+        "class_name": "BCS_ChobiCondition_HasKey",
+        "property_names": [
+          "KeyItemID"
+        ]
+      },
+      {
+        "export_index": 20,
+        "name": "CBS_Command_Case_0",
+        "class_name": "CBS_Command_Case",
+        "property_names": [
+          "Conditions",
+          "Commands"
+        ]
+      },
+      {
+        "export_index": 21,
+        "name": "CBS_Command_Case_1",
+        "class_name": "CBS_Command_Case",
+        "property_names": [
+          "Conditions",
+          "Commands"
+        ]
+      },
+      {
+        "export_index": 22,
+        "name": "CBS_Command_Case_2",
+        "class_name": "CBS_Command_Case",
+        "property_names": [
+          "Conditions",
+          "Commands"
+        ]
+      },
+      {
+        "export_index": 23,
+        "name": "CBS_Command_Case_3",
+        "class_name": "CBS_Command_Case",
+        "property_names": [
+          "Conditions",
+          "Commands"
+        ]
+      },
+      {
+        "export_index": 24,
+        "name": "CBS_Command_Case_4",
+        "class_name": "CBS_Command_Case",
+        "property_names": [
+          "Commands"
+        ]
+      }
+    ],
+    "runscript_targets": {
+      "44": "/Game/Bacchus/EventScript/Event/EVENT_060/CS_EVENT_060_00.CS_EVENT_060_00",
+      "45": "/Game/Bacchus/EventScript/Event/EVENT_040/CS_EVENT_040_00.CS_EVENT_040_00",
+      "46": "/Game/Bacchus/EventScript/Event/EVENT_070/CS_EVENT_070_00.CS_EVENT_070_00",
+      "47": "/Game/Bacchus/EventScript/Event/EVENT_120/CS_EVENT_120_00.CS_EVENT_120_00",
+      "48": "/Game/Bacchus/EventScript/Search/CS_Search_FamTalk_Normal.CS_Search_FamTalk_Normal"
+    },
+    "event060_01_export_count": 33,
+    "event060_01_dialogue_keys": {
+      "0": "EVE_060_010",
+      "1": "EVE_060_020",
+      "3": "EVE_060_050"
+    },
+    "event070_export0_key": "EVE_060_000",
+    "event060_00_absent_from_inventory": true,
+    "event060_00_referenced_only_by": [
+      "/Game/Bacchus/EventScript/Search/CS_Serach_ConfirmFinishSearch"
+    ],
+    "event060_01_asset_path": "/Game/Bacchus/EventScript/Event/EVENT_060/CS_EVENT_060_01",
+    "event070_runscript_to_060_01": {
+      "export_index": 43,
+      "name": "CBS_Command_RunScript_0",
+      "class_name": "CBS_Command_RunScript",
+      "target": "/Game/Bacchus/EventScript/Event/EVENT_060/CS_EVENT_060_01.CS_EVENT_060_01"
+    }
+  },
+  "vectors": {
+    "compare_helper": {
+      "va": "0x14448d300",
+      "rows": 800,
+      "mismatches": [],
+      "domain": "op 0..7 x cur -3..6 x val -3..6 (800 vectors)",
+      "sample": [
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          2,
+          0
+        ],
+        [
+          1,
+          1,
+          2,
+          1
+        ],
+        [
+          2,
+          1,
+          2,
+          1
+        ],
+        [
+          3,
+          2,
+          2,
+          1
+        ],
+        [
+          4,
+          3,
+          2,
+          1
+        ],
+        [
+          5,
+          2,
+          2,
+          1
+        ],
+        [
+          6,
+          1,
+          1,
+          0
+        ],
+        [
+          7,
+          1,
+          1,
+          0
+        ]
+      ]
+    },
+    "ftext_display_accessor": {
+      "va": "0x1411ffc40",
+      "inline": {
+        "rax": "0x20002020",
+        "expected": "0x20002020"
+      },
+      "shared": {
+        "rax": "0x20002108",
+        "expected": "0x20002108"
+      }
+    },
+    "ftext_localization_gate": {
+      "va": "0x1411f55c0",
+      "global_mode_va": "0x1488120ac",
+      "vectors": [
+        {
+          "mode": 0,
+          "pair_lo": -1,
+          "pair_hi": -1,
+          "got": 0,
+          "expected": 0
+        },
+        {
+          "mode": 0,
+          "pair_lo": 0,
+          "pair_hi": -1,
+          "got": 1,
+          "expected": 1
+        },
+        {
+          "mode": 0,
+          "pair_lo": -1,
+          "pair_hi": 0,
+          "got": 1,
+          "expected": 1
+        },
+        {
+          "mode": 1,
+          "pair_lo": -1,
+          "pair_hi": -1,
+          "got": 0,
+          "expected": 0
+        },
+        {
+          "mode": 2,
+          "pair_lo": 0,
+          "pair_hi": 0,
+          "got": 0,
+          "expected": 0
+        },
+        {
+          "mode": 3,
+          "pair_lo": -1,
+          "pair_hi": -1,
+          "got": 0,
+          "expected": 0
+        },
+        {
+          "mode": 3,
+          "pair_lo": 5,
+          "pair_hi": 5,
+          "got": 1,
+          "expected": 1
+        }
+      ]
+    },
+    "result_index_getter": {
+      "va": "0x144487810",
+      "rax": "0x12345678"
+    },
+    "selected_object_getter": {
+      "va": "0x144487820",
+      "stored": "0x1122334455667788",
+      "rax": "0x20002100"
+    }
+  },
+  "u16_ftext_reference": {
+    "asset": "/Game/Bacchus/EventScript/Search/CS_Search_BarDrink",
+    "raw_inventory_index": 134,
+    "raw_container_chunk": {
+      "chunk_id": "0x5f2067bb9dc54d73",
+      "index": 0,
+      "type": 1,
+      "logical_offset": 396099584,
+      "logical_length": 16219
+    },
+    "raw_package_size": 16219,
+    "raw_package_sha256": "af7eb26af0aad552349846558d935e423296a213643ddc39748a035eb1e5704e",
+    "raw_export": {
+      "export_index": 31,
+      "name": "BCS_ChobiCommand_SetGlassLabel_1",
+      "class_name": "BCS_ChobiCommand_SetGlassLabel",
+      "class_path": "/Script/Bacchus.BCS_ChobiCommand_SetGlassLabel",
+      "class_raw": "0x539bd6b4ca040e11",
+      "outer_export_index": 96,
+      "serial_size": 99,
+      "top_level_order": 31,
+      "payload_hex": "00050a00000000000000002500000064333133613631642d343137622d373039332d306137362d303538303838366638366135002100000063346361343233386130623932333832306463633530396136663735383439620002000000310000000000"
+    },
+    "payload_parse": {
+      "framing": "0005",
+      "drink_id": 10,
+      "ftext_flags": 0,
+      "history_byte": 0,
+      "history_name": "Base",
+      "namespace": "d313a61d-417b-7093-0a76-0580886f86a5",
+      "key": "c4ca4238a0b923820dcc509a6f75849b",
+      "source_string": "1",
+      "source_raw_hex": "3100",
+      "trailing_zero_bytes": 4,
+      "md5_source_equals_key": true,
+      "total_bytes": 99
+    },
+    "decoded": {
+      "asset_index": 76,
+      "export_index": 31,
+      "export_name": "BCS_ChobiCommand_SetGlassLabel_1",
+      "class_name": "BCS_ChobiCommand_SetGlassLabel",
+      "properties": {
+        "DrinkID": {
+          "name": "DrinkID",
+          "type": "IntProperty",
+          "value": 10
+        },
+        "Text": {
+          "name": "Text",
+          "type": "TextProperty",
+          "value": {
+            "flags": 0,
+            "history_type": "Base",
+            "namespace": "d313a61d-417b-7093-0a76-0580886f86a5",
+            "key": "c4ca4238a0b923820dcc509a6f75849b",
+            "source_string": "1",
+            "localized_string": "1"
+          }
+        }
+      },
+      "note": "localized_string='1' is decoder fallback output, not runtime evidence"
+    },
+    "ftext_census_in_126_decoded_scripts": {
+      "total": 1108,
+      "by_history_type": {
+        "StringTableEntry": 1107,
+        "Base": 1
+      },
+      "base_location": [
+        76,
+        31,
+        "properties",
+        1,
+        "value"
+      ]
+    },
+    "localization_tables": {
+      "tables": 17,
+      "total_keys": 1447,
+      "languages": 15,
+      "entries": 1447,
+      "namespace_key_hits": [],
+      "key_present": false
+    },
+    "validator": {
+      "tool": "tools/gameplay/validate_extracted.py",
+      "expected_missing_text_ref": [
+        "event_scripts/search.json",
+        "d313a61d-417b-7093-0a76-0580886f86a5",
+        "c4ca4238a0b923820dcc509a6f75849b"
+      ]
+    }
+  },
+  "u16_ftext_exe": {
+    "empty_ctor_va": "0x1411e5940",
+    "base_history_ctor_va": "0x1411e1cb0",
+    "history_vtable_va": "0x146942860",
+    "history_size": 56,
+    "history_initial_fields": {
+      "qword_0x18": "-1 (id pair sentinel -1,-1)",
+      "qword_0x20": 0,
+      "qword_0x28": 0,
+      "qword_0x30": 0,
+      "refcount_dword_0x08": 0
+    },
+    "read_switch_va": "0x141215520",
+    "read_switch_table_va": "0x141215c78",
+    "read_switch_cases": 13,
+    "read_switch_case0_target": "0x1412159be",
+    "display_accessor_slot": "0x28",
+    "display_accessor_va": "0x1411ffc40",
+    "emptiness_check_va": "0x141205d30",
+    "display_refresh_va": "0x14120d0e0",
+    "localization_id_gate_slot": "0xa8",
+    "localization_id_gate_va": "0x1411f55c0",
+    "wiring_caveat": "0x141213a00 (vtable+0x78) is the Base/other-history payload reader invoked by the read switch; its full field-by-field copy of serialized namespace/key/source into the history object was not exhaustively traced. The verified accessor/gate chain below determines display-string and emptiness behavior.",
+    "vtable_slots": {
+      "0x0": "0x1411ed180",
+      "0x8": "0x1411ede40",
+      "0x10": "0x14120fd30",
+      "0x28": "0x1411ffc40",
+      "0x50": "0x14118cc80",
+      "0x60": "0x141202740",
+      "0x78": "0x141213a00",
+      "0xa8": "0x1411f55c0",
+      "0xb0": "0x1412192c0"
+    },
+    "read_switch_targets": [
+      "0x1412159be",
+      "0x141215a5e",
+      "0x141215a6c",
+      "0x141215a7a",
+      "0x141215a88",
+      "0x141215a96",
+      "0x141215aa4",
+      "0x141215ab2",
+      "0x141215ac0",
+      "0x141215ace",
+      "0x141215adc",
+      "0x141215aea",
+      "0x141215af8"
+    ],
+    "resolution_chain": {
+      "display_string": "vtable+0x28 (0x1411ffc40): if [obj+0x30]!=0 return [obj+0x30]+8 (shared localized FString), else return obj+0x20 (inline FString).",
+      "emptiness": "0x141205d30: refresh(obj via 0x14120d0e0), get display FString via vtable+0x28, return (length_field <= 1).",
+      "localization_refresh_gate": "0x14120d0e0: if [FText]==0 return; call slot+0x50 -> obj; call slot+0xa8 (0x1411f55c0); if false return; else look up id pair [obj+0x18] in manager table via 0x1411fb2a0(manager+0xc8,&pair) and update cached text ids.",
+      "id_gate": "0x1411f55c0: mode 2 -> false; mode 0/1/other -> true iff [obj+0x18..0x1f] != (-1,-1). Base-history ctor initialises [obj+0x18]=-1.",
+      "base_ftext_serialized": {
+        "history_byte": 0,
+        "history_name": "Base",
+        "namespace": "d313a61d-417b-7093-0a76-0580886f86a5",
+        "key": "c4ca4238a0b923820dcc509a6f75849b",
+        "source_string": "1"
+      },
+      "label_nonempty_result": "With namespace/key absent from all 17 localization tables (0 hits), no localized string exists; inline source string '1' has FString length 2 (incl. NUL), so 0x141205d30 returns false and HasGlassLabel (xor al,1) returns true."
+    }
+  },
+  "u16_setglasslabel": {
+    "command_class": {
+      "name": "BCS_ChobiCommand_SetGlassLabel",
+      "module": "/Script/Bacchus",
+      "parent": "BCS_ChobiCommand",
+      "reflection": {
+        "registration_func_va": "0x144cd8a30",
+        "function_size_bytes": 221,
+        "record_file_offset": "0x7865600",
+        "class_slot_va": "0x148afb838",
+        "static_class_thunk_records": [
+          "UObject",
+          "UBCS_ChobiCommand"
+        ]
+      },
+      "schema": {
+        "super_type": "BCS_ChobiCommand",
+        "own_property_count": 2,
+        "total_property_count": 5,
+        "properties": [
+          {
+            "index": 0,
+            "name": "DrinkID",
+            "type": {
+              "kind": "IntProperty"
+            }
+          },
+          {
+            "index": 1,
+            "name": "Text",
+            "type": {
+              "kind": "TextProperty"
+            }
+          },
+          {
+            "index": 2,
+            "name": "RequiredContextClass",
+            "type": {
+              "kind": "ClassProperty"
+            }
+          },
+          {
+            "index": 3,
+            "name": "ActiveInstance",
+            "type": {
+              "kind": "WeakObjectProperty"
+            }
+          },
+          {
+            "index": 4,
+            "name": "TimerWorld",
+            "type": {
+              "kind": "WeakObjectProperty"
+            }
+          }
+        ]
+      },
+      "ctor_va": "0x144d6d7c0",
+      "vtable_va": "0x14787d1f8",
+      "layout": {
+        "DrinkID": {
+          "offset": "0x98",
+          "size": 4,
+          "default": 0
+        },
+        "Text": {
+          "offset": "0xa0",
+          "size": 16,
+          "default": "empty FText via 0x1411e5940"
+        }
+      }
+    },
+    "evidence_classes": {
+      "ctor": "static",
+      "payload": "asset-side"
+    },
+    "glass_class": {
+      "name": "BCS_Glass",
+      "module": "/Script/Bacchus",
+      "parent": "Actor",
+      "reflection": {
+        "registration_func_va": "0x144d08730",
+        "function_size_bytes": 225,
+        "record_file_offset": "0x78cbe40",
+        "class_slot_va": "0x148afd698",
+        "static_class_thunk_records": [
+          "UObject",
+          "AActor"
+        ]
+      },
+      "vtable_va": "0x147907000",
+      "ctor_va": "0x144dc4080",
+      "label_ftext_offset": "0x2b8",
+      "label_flags_offset": "0x2c0",
+      "widget_ptr_offset": "0x2d0",
+      "delegate_field_offset": "0x2a8",
+      "delegate_field_initial": "0x147907758",
+      "ctor_float_0x2c8": "12.0f (0x41400000)",
+      "ctor_float_0x2cc": "9.0f (0x41100000)",
+      "ctor_qword_0x2e8": "0x3f800000",
+      "native_table_va": "0x147907770",
+      "native_table": [
+        {
+          "name": "ApplyWideNumber",
+          "func": "0x144d1c220"
+        },
+        {
+          "name": "CloseFromPlayer",
+          "func": "0x144cf70c0"
+        },
+        {
+          "name": "Deselect",
+          "func": "0x144d1d8d0"
+        },
+        {
+          "name": "HasGlassLabel",
+          "func": "0x144d22d30"
+        },
+        {
+          "name": "IsSelectedByDrinker",
+          "func": "0x144d23e40"
+        },
+        {
+          "name": "OpenToPlayer",
+          "func": "0x144d26010"
+        },
+        {
+          "name": "Select",
+          "func": "0x144d27870"
+        },
+        {
+          "name": "SetGlassLabel",
+          "func": "0x144d28800"
+        }
+      ],
+      "set_label_thunk_va": "0x144d28800",
+      "internal_setter_va": "0x144dc4c20",
+      "has_label_thunk_va": "0x144d22d30",
+      "label_notify_va": "0x144d194e0",
+      "label_notify_global_va": "0x148afe618",
+      "label_notify_name": "OnGlassLabelChanged",
+      "set_label_behavior": "0x144d28800: creates an empty local FText (0x1411e5940), resolves/normalises the incoming text argument via 0x1414d5550/0x1414d5580, calls internal setter 0x144dc4c20(glass, text), then releases the local FText via vtable+0x10.",
+      "internal_setter_behavior": "0x144dc4c20: stores FText ptr at [glass+0x2b8], AddRef new / Release old, copies flags dword to [glass+0x2c0], calls 0x141205d30(&Label); if not empty and [glass+0x2d0]!=0 calls 0x14270c410(widget,0,1); tail-jumps to 0x144d194e0.",
+      "has_label_behavior": "0x144d22d30: updates out-refcount, calls 0x141205d30(&Label@+0x2b8), xor al,1, stores bool to [r8] -> HasGlassLabel == !emptiness(Label)."
+    }
+  },
+  "checks": {
+    "total": 372,
+    "passed": 372,
+    "failed": 0,
+    "items": [
+      {
+        "id": "exe.size",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=151393064 expected=151393064"
+      },
+      {
+        "id": "exe.sha256",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got='9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082' expected='9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082'"
+      },
+      {
+        "id": "exe.image_base",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=5368709120 expected=5368709120"
+      },
+      {
+        "id": "exe.section.text.va",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=5368713216 expected=5368713216"
+      },
+      {
+        "id": "exe.section.rdata.va",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=5478748160 expected=5478748160"
+      },
+      {
+        "id": "exe.section.data.va",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=5509398528 expected=5509398528"
+      },
+      {
+        "id": "u17.resultindex.name",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got='CBS_Condition_ResultIndex' expected='CBS_Condition_ResultIndex'"
+      },
+      {
+        "id": "u17.resultindex.vtable.2a0",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=5440599856 expected=5440599856"
+      },
+      {
+        "id": "u17.resultindex.vtable.2a8",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=5440565472 expected=5440565472"
+      },
+      {
+        "id": "u17.resultindex.ctor.bytes",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x14448f6f0 len=55 got=40534883ec20488bd9e8022c06fd488bd0488bcbe867f2feff488d05786a0d03c6433800488903488bc3c7433c010000004883c4205bc3"
+      },
+      {
+        "id": "u17.resultindex.ctor.call0",
+        "ok": true,
+        "evidence": "static",
+        "detail": "call@0x14448f6f9 bytes=e8022c06fd resolved=0x1414f2300 expected=0x1414f2300"
+      },
+      {
+        "id": "u17.resultindex.ctor.call_base",
+        "ok": true,
+        "evidence": "static",
+        "detail": "call@0x14448f704 bytes=e867f2feff resolved=0x14447e970 expected=0x14447e970"
+      },
+      {
+        "id": "u17.resultindex.ctor.vtable",
+        "ok": true,
+        "evidence": "static",
+        "detail": "rip@0x14448f709 op=488d05 bytes=488d05786a0d03 resolved=0x147566188 expected=0x147566188"
+      },
+      {
+        "id": "u17.resultindex.ctor.op_default",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x14448f710 len=4 got=c6433800"
+      },
+      {
+        "id": "u17.resultindex.ctor.value_default",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x14448f71a len=7 got=c7433c01000000"
+      },
+      {
+        "id": "u17.resultindex.base_ctor.bytes",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x14447e970 len=43 got=40534883ec20488bd9e872b206fd488d05ab660e03c643280048890333c04889432c488bc34883c4205bc3"
+      },
+      {
+        "id": "u17.resultindex.base_ctor.call0",
+        "ok": true,
+        "evidence": "static",
+        "detail": "call@0x14447e979 bytes=e872b206fd resolved=0x1414e9bf0 expected=0x1414e9bf0"
+      },
+      {
+        "id": "u17.resultindex.base_ctor.vtable",
+        "ok": true,
+        "evidence": "static",
+        "detail": "rip@0x14447e97e op=488d05 bytes=488d05ab660e03 resolved=0x147565030 expected=0x147565030"
+      },
+      {
+        "id": "u17.resultindex.base_ctor.bnegate_default",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x14447e985 len=4 got=c6432800"
+      },
+      {
+        "id": "u17.resultindex.eval.bytes",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x14448f730 len=80 got=40574883ec20488d54243848c744243800000000488bf9e8f478ffff4885c0742f48895c2430488bc88b5f3ce8af80ffff0fb64f38448bc38bd0e891dbffff488b5c243084c07408b0014883c4205fc3"
+      },
+      {
+        "id": "u17.resultindex.eval.false_tail",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x14448f780 len=8 got=32c04883c4205fc3"
+      },
+      {
+        "id": "u17.resultindex.eval.get_ctx",
+        "ok": true,
+        "evidence": "static",
+        "detail": "call@0x14448f747 bytes=e8f478ffff resolved=0x144487040 expected=0x144487040"
+      },
+      {
+        "id": "u17.resultindex.eval.get_result",
+        "ok": true,
+        "evidence": "static",
+        "detail": "call@0x14448f75c bytes=e8af80ffff resolved=0x144487810 expected=0x144487810"
+      },
+      {
+        "id": "u17.resultindex.eval.compare",
+        "ok": true,
+        "evidence": "static",
+        "detail": "call@0x14448f76a bytes=e891dbffff resolved=0x14448d300 expected=0x14448d300"
+      },
+      {
+        "id": "u17.resultindex.ctx_getter.weakptr",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x14448704a len=4 got=488d592c"
+      },
+      {
+        "id": "u17.resultindex.ctx_getter.valid1",
+        "ok": true,
+        "evidence": "static",
+        "detail": "call@0x144487054 bytes=e877ef07fd resolved=0x141505fd0 expected=0x141505fd0"
+      },
+      {
+        "id": "u17.resultindex.ctx_getter.resolve",
+        "ok": true,
+        "evidence": "static",
+        "detail": "call@0x144487060 bytes=e83bda07fd resolved=0x141504aa0 expected=0x141504aa0"
+      },
+      {
+        "id": "u17.resultindex.ctx_getter.instance",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x144487065 len=7 got=488b98c0000000"
+      },
+      {
+        "id": "u17.resultindex.ctx_getter.ctx_check",
+        "ok": true,
+        "evidence": "static",
+        "detail": "call@0x144487073 bytes=e8e8f1ffff resolved=0x144486260 expected=0x144486260"
+      },
+      {
+        "id": "u17.resultindex.ctx_getter.obj_check",
+        "ok": true,
+        "evidence": "static",
+        "detail": "call@0x1444870a2 bytes=e8b9f1ffff resolved=0x144486260 expected=0x144486260"
+      },
+      {
+        "id": "u17.resultindex.ctx_getter.list_ptr",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x1444870a7 len=4 got=488b4b10"
+      },
+      {
+        "id": "u17.resultindex.ctx_getter.index",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x1444870af len=4 got=48635008"
+      },
+      {
+        "id": "u17.resultindex.ctx_getter.bounds",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x1444870b3 len=3 got=3b5138"
+      },
+      {
+        "id": "u17.resultindex.ctx_getter.array",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x1444870b8 len=4 got=488b4930"
+      },
+      {
+        "id": "u17.resultindex.ctx_getter.member",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x1444870bc len=4 got=483904d1"
+      },
+      {
+        "id": "u17.resultindex.getter.result",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x144487810 len=7 got=8b8180010000c3"
+      },
+      {
+        "id": "u17.resultindex.getter.selected",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x144487820 len=14 got=488b8178010000488902488bc2c3"
+      },
+      {
+        "id": "u17.resultindex.debug_label.none_str",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x146925790 len=10 got=4e006f006e0065000000"
+      },
+      {
+        "id": "u17.resultindex.debug_label.none_ref",
+        "ok": true,
+        "evidence": "static",
+        "detail": "rip@0x1444870f6 op=488d15 bytes=488d1593e64902 resolved=0x146925790 expected=0x146925790"
+      },
+      {
+        "id": "u17.compare.bytes",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x14448d300 len=73 got=80f90577414c8d0df42cb7fb0fb6c1418b84814cd348044903c1ffe0413bd00f94c0c3413bd00f95c0c3413bd00f9cc0c3413bd00f9ec0c3413bd00f9fc0c3413bd00f9dc0c332c0c3"
+      },
+      {
+        "id": "u17.compare.jump_table",
+        "ok": true,
+        "evidence": "static",
+        "detail": "targets=['0x14448d31c', '0x14448d323', '0x14448d32a', '0x14448d331', '0x14448d338', '0x14448d33f']"
+      },
+      {
+        "id": "u17.compare.op0",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x14448d31c len=7 got=413bd00f94c0c3"
+      },
+      {
+        "id": "u17.compare.op1",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x14448d323 len=7 got=413bd00f95c0c3"
+      },
+      {
+        "id": "u17.compare.op2",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x14448d32a len=7 got=413bd00f9cc0c3"
+      },
+      {
+        "id": "u17.compare.op3",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x14448d331 len=7 got=413bd00f9ec0c3"
+      },
+      {
+        "id": "u17.compare.op4",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x14448d338 len=7 got=413bd00f9fc0c3"
+      },
+      {
+        "id": "u17.compare.op5",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x14448d33f len=7 got=413bd00f9dc0c3"
+      },
+      {
+        "id": "u17.compare.out_of_range",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x14448d346 len=3 got=32c0c3"
+      },
+      {
+        "id": "u17.resultindex.classes_entry",
+        "ok": true,
+        "evidence": "static",
+        "detail": ""
+      },
+      {
+        "id": "u17.resultindex.classes.record_name",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got='UCBS_Condition_ResultIndex' expected='UCBS_Condition_ResultIndex'"
+      },
+      {
+        "id": "u17.resultindex.classes.module",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got='/Script/ChobiScript' expected='/Script/ChobiScript'"
+      },
+      {
+        "id": "u17.resultindex.classes.parent",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got='CBS_Condition' expected='CBS_Condition'"
+      },
+      {
+        "id": "u17.resultindex.classes.registration",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got='0x144479600' expected='0x144479600'"
+      },
+      {
+        "id": "u17.resultindex.classes.record_offset",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got='0x7559500' expected='0x7559500'"
+      },
+      {
+        "id": "u17.resultindex.classes.class_slot",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got='0x148ad1cc8' expected='0x148ad1cc8'"
+      },
+      {
+        "id": "u17.resultindex.schema.super",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got='CBS_Condition' expected='CBS_Condition'"
+      },
+      {
+        "id": "u17.resultindex.schema.own",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=2 expected=2"
+      },
+      {
+        "id": "u17.resultindex.schema.total",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=4 expected=4"
+      },
+      {
+        "id": "u17.resultindex.schema.props",
+        "ok": true,
+        "evidence": "static",
+        "detail": "[('Op', 'EnumProperty', 'ECBS_CompareOp', 'ByteProperty'), ('Value', 'IntProperty', None, None), ('bNegate', 'BoolProperty', None, None), ('ActiveInstance', 'WeakObjectProperty', None, None)]"
+      },
+      {
+        "id": "u17.compare_enum",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=[(0, 'Equal'), (1, 'NotEqual'), (2, 'Less'), (3, 'LessOrEqual'), (4, 'Greater'), (5, 'GreaterOrEqual'), (6, 'ECBS_MAX')] expected=[(0, 'Equal'), (1, 'NotEqual'), (2, 'Less'), (3, 'LessOrEqual'), (4, 'Greater'), (5, 'GreaterOrEqual'), (6, 'ECBS_MAX')]"
+      },
+      {
+        "id": "u17.decoded.asset_count",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=126 expected=126"
+      },
+      {
+        "id": "u17.decoded.export_total",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=6547 expected=6547"
+      },
+      {
+        "id": "u17.decoded.errors",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=0 expected=0"
+      },
+      {
+        "id": "u17.resultindex.instances_total",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=70 expected=70"
+      },
+      {
+        "id": "u17.resultindex.instances_with_props",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=51 expected=51"
+      },
+      {
+        "id": "u17.resultindex.instances_propertyless",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=19 expected=19"
+      },
+      {
+        "id": "u17.resultindex.serialized_property_counts",
+        "ok": true,
+        "evidence": "asset-side",
+        "detail": "got={'Value': 51} expected={'Value': 51}"
+      },
+      {
+        "id": "u17.resultindex.value_distribution",
+        "ok": true,
+        "evidence": "asset-side",
+        "detail": "got={2: 19, 3: 14, 4: 10, 5: 6, 6: 1, 30: 1} expected={2: 19, 3: 14, 4: 10, 5: 6, 6: 1, 30: 1}"
+      },
+      {
+        "id": "u17.resultindex.propertyless_list",
+        "ok": true,
+        "evidence": "asset-side",
+        "detail": "count=19"
+      },
+      {
+        "id": "u17.resultindex.never_serialized",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=['ActiveInstance', 'Op', 'bNegate'] expected=['ActiveInstance', 'Op', 'bNegate']"
+      },
+      {
+        "id": "u17.native.BCS_ChobiCondition_GameLevel.ctor_bytes",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x144d91930 len=55 got=40534883ec20488bd9e8c20976fc488bd0488bcbe8a705f5ff488d056877b002c6433800488903488bc3c7433c010000004883c4205bc3"
+      },
+      {
+        "id": "u17.native.BCS_ChobiCondition_GameLevel.ctor_base",
+        "ok": true,
+        "evidence": "static",
+        "detail": "call@0x144d91939 bytes=e8c20976fc resolved=0x1414f2300 expected=0x1414f2300"
+      },
+      {
+        "id": "u17.native.BCS_ChobiCondition_GameLevel.ctor_parent",
+        "ok": true,
+        "evidence": "static",
+        "detail": "call@0x144d91944 bytes=e8a705f5ff resolved=0x144ce1ef0 expected=0x144ce1ef0"
+      },
+      {
+        "id": "u17.native.BCS_ChobiCondition_GameLevel.vtable",
+        "ok": true,
+        "evidence": "static",
+        "detail": "rip@0x144d91949 op=488d05 bytes=488d056877b002 resolved=0x1478990b8 expected=0x1478990b8"
+      },
+      {
+        "id": "u17.native.BCS_ChobiCondition_GameLevel.op_default",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x144d91950 len=4 got=c6433800"
+      },
+      {
+        "id": "u17.native.BCS_ChobiCondition_GameLevel.value_default",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x144d9195a len=7 got=c7433c01000000"
+      },
+      {
+        "id": "u17.native.BCS_ChobiCondition_GameLevel.classes_entry",
+        "ok": true,
+        "evidence": "static",
+        "detail": ""
+      },
+      {
+        "id": "u17.native.BCS_ChobiCondition_RemainLife.ctor_bytes",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x144d92740 len=55 got=40534883ec20488bd9e8b2fb75fc488bd0488bcbe897f7f4ff488d050090b002c6433800488903488bc3c7433c010000004883c4205bc3"
+      },
+      {
+        "id": "u17.native.BCS_ChobiCondition_RemainLife.ctor_base",
+        "ok": true,
+        "evidence": "static",
+        "detail": "call@0x144d92749 bytes=e8b2fb75fc resolved=0x1414f2300 expected=0x1414f2300"
+      },
+      {
+        "id": "u17.native.BCS_ChobiCondition_RemainLife.ctor_parent",
+        "ok": true,
+        "evidence": "static",
+        "detail": "call@0x144d92754 bytes=e897f7f4ff resolved=0x144ce1ef0 expected=0x144ce1ef0"
+      },
+      {
+        "id": "u17.native.BCS_ChobiCondition_RemainLife.vtable",
+        "ok": true,
+        "evidence": "static",
+        "detail": "rip@0x144d92759 op=488d05 bytes=488d050090b002 resolved=0x14789b760 expected=0x14789b760"
+      },
+      {
+        "id": "u17.native.BCS_ChobiCondition_RemainLife.op_default",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x144d92760 len=4 got=c6433800"
+      },
+      {
+        "id": "u17.native.BCS_ChobiCondition_RemainLife.value_default",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x144d9276a len=7 got=c7433c01000000"
+      },
+      {
+        "id": "u17.native.BCS_ChobiCondition_RemainLife.classes_entry",
+        "ok": true,
+        "evidence": "static",
+        "detail": ""
+      },
+      {
+        "id": "u17.native.BCS_ChobiCondition_ChallengeBGMLevel.ctor_bytes",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x144d90a20 len=55 got=40534883ec20488bd9e8d21876fc488bd0488bcbe8b714f5ff488d05c844b002c6433800488903488bc3c7433c010000004883c4205bc3"
+      },
+      {
+        "id": "u17.native.BCS_ChobiCondition_ChallengeBGMLevel.ctor_base",
+        "ok": true,
+        "evidence": "static",
+        "detail": "call@0x144d90a29 bytes=e8d21876fc resolved=0x1414f2300 expected=0x1414f2300"
+      },
+      {
+        "id": "u17.native.BCS_ChobiCondition_ChallengeBGMLevel.ctor_parent",
+        "ok": true,
+        "evidence": "static",
+        "detail": "call@0x144d90a34 bytes=e8b714f5ff resolved=0x144ce1ef0 expected=0x144ce1ef0"
+      },
+      {
+        "id": "u17.native.BCS_ChobiCondition_ChallengeBGMLevel.vtable",
+        "ok": true,
+        "evidence": "static",
+        "detail": "rip@0x144d90a39 op=488d05 bytes=488d05c844b002 resolved=0x147894f08 expected=0x147894f08"
+      },
+      {
+        "id": "u17.native.BCS_ChobiCondition_ChallengeBGMLevel.op_default",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x144d90a40 len=4 got=c6433800"
+      },
+      {
+        "id": "u17.native.BCS_ChobiCondition_ChallengeBGMLevel.value_default",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x144d90a4a len=7 got=c7433c01000000"
+      },
+      {
+        "id": "u17.native.BCS_ChobiCondition_ChallengeBGMLevel.classes_entry",
+        "ok": true,
+        "evidence": "static",
+        "detail": ""
+      },
+      {
+        "id": "u17.native.BCS_ChobiCondition_DemoBuild.ctor_bytes",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x144d90f90 len=51 got=40534883ec20488bd9e8621376fc488bd0488bcbe8470ff5ff488d053057b002c7433800000000488903488bc34883c4205bc3"
+      },
+      {
+        "id": "u17.native.BCS_ChobiCondition_DemoBuild.ctor_base",
+        "ok": true,
+        "evidence": "static",
+        "detail": "call@0x144d90f99 bytes=e8621376fc resolved=0x1414f2300 expected=0x1414f2300"
+      },
+      {
+        "id": "u17.native.BCS_ChobiCondition_DemoBuild.ctor_parent",
+        "ok": true,
+        "evidence": "static",
+        "detail": "call@0x144d90fa4 bytes=e8470ff5ff resolved=0x144ce1ef0 expected=0x144ce1ef0"
+      },
+      {
+        "id": "u17.native.BCS_ChobiCondition_DemoBuild.vtable",
+        "ok": true,
+        "evidence": "static",
+        "detail": "rip@0x144d90fa9 op=488d05 bytes=488d053057b002 resolved=0x1478966e0 expected=0x1478966e0"
+      },
+      {
+        "id": "u17.native.BCS_ChobiCondition_DemoBuild.ctor_field",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x144d90fb0 len=7 got=c7433800000000"
+      },
+      {
+        "id": "u17.native.BCS_ChobiCondition_DemoBuild.classes_entry",
+        "ok": true,
+        "evidence": "static",
+        "detail": ""
+      },
+      {
+        "id": "u17.native.DemoBuild.eval_jmp",
+        "ok": true,
+        "evidence": "static",
+        "detail": "jmp@0x144d90f80 bytes=e9fbf66eff resolved=0x144480680 expected=0x144480680"
+      },
+      {
+        "id": "u17.native.DemoBuild.eval_stub",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x144480680 len=3 got=32c0c3"
+      },
+      {
+        "id": "u17.native.GameLevel.eval_r8",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x144d91a16 len=4 got=448b473c"
+      },
+      {
+        "id": "u17.native.GameLevel.eval_edx_gamelevel",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x144d91a1a len=6 got=8b909c010000"
+      },
+      {
+        "id": "u17.native.GameLevel.eval_cl_op",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x144d91a20 len=4 got=0fb64f38"
+      },
+      {
+        "id": "u17.native.GameLevel.eval_cmp",
+        "ok": true,
+        "evidence": "static",
+        "detail": "jmp@0x144d91a2e bytes=e9cdb86fff resolved=0x14448d300 expected=0x14448d300"
+      },
+      {
+        "id": "u17.native.RemainLife.eval_r8",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x144d92826 len=4 got=448b473c"
+      },
+      {
+        "id": "u17.native.RemainLife.eval_edx_remain",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x144d9282a len=6 got=8b9044020000"
+      },
+      {
+        "id": "u17.native.RemainLife.eval_cl_op",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x144d92830 len=4 got=0fb64f38"
+      },
+      {
+        "id": "u17.native.RemainLife.eval_cmp",
+        "ok": true,
+        "evidence": "static",
+        "detail": "jmp@0x144d9283e bytes=e9bdaa6fff resolved=0x14448d300 expected=0x14448d300"
+      },
+      {
+        "id": "u17.native.ChallengeBGMLevel.eval_call",
+        "ok": true,
+        "evidence": "static",
+        "detail": "call@0x144d90b09 bytes=e852990700 resolved=0x144e0a460 expected=0x144e0a460"
+      },
+      {
+        "id": "u17.native.ChallengeBGMLevel.eval_r8",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x144d90b0e len=4 got=448b463c"
+      },
+      {
+        "id": "u17.native.ChallengeBGMLevel.eval_edx",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x144d90b12 len=2 got=8bd0"
+      },
+      {
+        "id": "u17.native.ChallengeBGMLevel.eval_cl_op",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x144d90b14 len=4 got=0fb64e38"
+      },
+      {
+        "id": "u17.native.ChallengeBGMLevel.eval_cmp",
+        "ok": true,
+        "evidence": "static",
+        "detail": "jmp@0x144d90b22 bytes=e9d9c76fff resolved=0x14448d300 expected=0x14448d300"
+      },
+      {
+        "id": "u17.native.BCS_ChobiCommand_AdvanceChallengeRounds.ctor_bytes",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x144d72540 len=43 got=40534883ec20488bd9e8e23dfeff488d0533cdae02c7839800000005000000488903488bc34883c4205bc3"
+      },
+      {
+        "id": "u17.native.BCS_ChobiCommand_AdvanceChallengeRounds.ctor_parent",
+        "ok": true,
+        "evidence": "static",
+        "detail": "call@0x144d72549 bytes=e8e23dfeff resolved=0x144d56330 expected=0x144d56330"
+      },
+      {
+        "id": "u17.native.BCS_ChobiCommand_AdvanceChallengeRounds.vtable",
+        "ok": true,
+        "evidence": "static",
+        "detail": "rip@0x144d7254e op=488d05 bytes=488d0533cdae02 resolved=0x14785f288 expected=0x14785f288"
+      },
+      {
+        "id": "u17.native.BCS_ChobiCommand_AdvanceChallengeRounds.default",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x144d72555 len=10 got=c7839800000005000000"
+      },
+      {
+        "id": "u17.native.BCS_ChobiCommand_AdvanceChallengeRounds.schema.super",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got='BCS_ChobiCommand' expected='BCS_ChobiCommand'"
+      },
+      {
+        "id": "u17.native.BCS_ChobiCommand_AdvanceChallengeRounds.schema.total",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=4 expected=4"
+      },
+      {
+        "id": "u17.native.BCS_ChobiCommand_AdvanceChallengeRounds.schema.first_prop",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=['Count', 'IntProperty'] expected=['Count', 'IntProperty']"
+      },
+      {
+        "id": "u17.native.BCS_ChobiCommand_AddCoin.ctor_bytes",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x144d724b0 len=43 got=40534883ec20488bd9e8723efeff488d0553c4ae02c7839800000000000000488903488bc34883c4205bc3"
+      },
+      {
+        "id": "u17.native.BCS_ChobiCommand_AddCoin.ctor_parent",
+        "ok": true,
+        "evidence": "static",
+        "detail": "call@0x144d724b9 bytes=e8723efeff resolved=0x144d56330 expected=0x144d56330"
+      },
+      {
+        "id": "u17.native.BCS_ChobiCommand_AddCoin.vtable",
+        "ok": true,
+        "evidence": "static",
+        "detail": "rip@0x144d724be op=488d05 bytes=488d0553c4ae02 resolved=0x14785e918 expected=0x14785e918"
+      },
+      {
+        "id": "u17.native.BCS_ChobiCommand_AddCoin.default",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x144d724c5 len=10 got=c7839800000000000000"
+      },
+      {
+        "id": "u17.native.BCS_ChobiCommand_AddCoin.schema.super",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got='BCS_ChobiCommand' expected='BCS_ChobiCommand'"
+      },
+      {
+        "id": "u17.native.BCS_ChobiCommand_AddCoin.schema.total",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=4 expected=4"
+      },
+      {
+        "id": "u17.native.BCS_ChobiCommand_AddCoin.schema.first_prop",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=['Amount', 'IntProperty'] expected=['Amount', 'IntProperty']"
+      },
+      {
+        "id": "u17.native.BCS_ChobiCommand_SetFamInRoom.ctor_bytes",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x144d73c50 len=40 got=40534883ec20488bd9e8d226feff488d052b8fb002c6839800000000488903488bc34883c4205bc3"
+      },
+      {
+        "id": "u17.native.BCS_ChobiCommand_SetFamInRoom.ctor_parent",
+        "ok": true,
+        "evidence": "static",
+        "detail": "call@0x144d73c59 bytes=e8d226feff resolved=0x144d56330 expected=0x144d56330"
+      },
+      {
+        "id": "u17.native.BCS_ChobiCommand_SetFamInRoom.vtable",
+        "ok": true,
+        "evidence": "static",
+        "detail": "rip@0x144d73c5e op=488d05 bytes=488d052b8fb002 resolved=0x14787cb90 expected=0x14787cb90"
+      },
+      {
+        "id": "u17.native.BCS_ChobiCommand_SetFamInRoom.default",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x144d73c65 len=7 got=c6839800000000"
+      },
+      {
+        "id": "u17.native.BCS_ChobiCommand_SetFamInRoom.schema.super",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got='BCS_ChobiCommand' expected='BCS_ChobiCommand'"
+      },
+      {
+        "id": "u17.native.BCS_ChobiCommand_SetFamInRoom.schema.total",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=4 expected=4"
+      },
+      {
+        "id": "u17.native.BCS_ChobiCommand_SetFamInRoom.schema.first_prop",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=['bInRoom', 'BoolProperty'] expected=['bInRoom', 'BoolProperty']"
+      },
+      {
+        "id": "u17.event060.confirm_asset_present",
+        "ok": true,
+        "evidence": "static",
+        "detail": ""
+      },
+      {
+        "id": "u17.event060.confirm_export_count",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=51 expected=51"
+      },
+      {
+        "id": "u17.event060.cond10.class",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got='BCS_ChobiCondition_DemoBuild' expected='BCS_ChobiCondition_DemoBuild'"
+      },
+      {
+        "id": "u17.event060.cond10.props",
+        "ok": true,
+        "evidence": "asset-side",
+        "detail": "got=[] expected=[]"
+      },
+      {
+        "id": "u17.event060.cond10.name",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got='BCS_ChobiCondition_DemoBuild_0' expected='BCS_ChobiCondition_DemoBuild_0'"
+      },
+      {
+        "id": "u17.event060.cond12.class",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got='BCS_ChobiCondition_GameLevel' expected='BCS_ChobiCondition_GameLevel'"
+      },
+      {
+        "id": "u17.event060.cond12.props",
+        "ok": true,
+        "evidence": "asset-side",
+        "detail": "got=[] expected=[]"
+      },
+      {
+        "id": "u17.event060.cond12.name",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got='BCS_ChobiCondition_GameLevel_0' expected='BCS_ChobiCondition_GameLevel_0'"
+      },
+      {
+        "id": "u17.event060.cond13.class",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got='BCS_ChobiCondition_GameLevel' expected='BCS_ChobiCondition_GameLevel'"
+      },
+      {
+        "id": "u17.event060.cond13.props",
+        "ok": true,
+        "evidence": "asset-side",
+        "detail": "got=[['Value', 2]] expected=[['Value', 2]]"
+      },
+      {
+        "id": "u17.event060.cond13.name",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got='BCS_ChobiCondition_GameLevel_0' expected='BCS_ChobiCondition_GameLevel_0'"
+      },
+      {
+        "id": "u17.event060.cond14.class",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got='BCS_ChobiCondition_GameLevel' expected='BCS_ChobiCondition_GameLevel'"
+      },
+      {
+        "id": "u17.event060.cond14.props",
+        "ok": true,
+        "evidence": "asset-side",
+        "detail": "got=[['Value', 3]] expected=[['Value', 3]]"
+      },
+      {
+        "id": "u17.event060.cond14.name",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got='BCS_ChobiCondition_GameLevel_0' expected='BCS_ChobiCondition_GameLevel_0'"
+      },
+      {
+        "id": "u17.event060.cond15.class",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got='BCS_ChobiCondition_HasKey' expected='BCS_ChobiCondition_HasKey'"
+      },
+      {
+        "id": "u17.event060.cond15.props",
+        "ok": true,
+        "evidence": "asset-side",
+        "detail": "got=[['KeyItemID', 'KEY_GOLD']] expected=[['KeyItemID', 'KEY_GOLD']]"
+      },
+      {
+        "id": "u17.event060.cond15.name",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got='BCS_ChobiCondition_HasKey_0' expected='BCS_ChobiCondition_HasKey_0'"
+      },
+      {
+        "id": "u17.event060.cond16.class",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got='BCS_ChobiCondition_HasKey' expected='BCS_ChobiCondition_HasKey'"
+      },
+      {
+        "id": "u17.event060.cond16.props",
+        "ok": true,
+        "evidence": "asset-side",
+        "detail": "got=[['KeyItemID', 'KEY_SILVER']] expected=[['KeyItemID', 'KEY_SILVER']]"
+      },
+      {
+        "id": "u17.event060.cond16.name",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got='BCS_ChobiCondition_HasKey_0' expected='BCS_ChobiCondition_HasKey_0'"
+      },
+      {
+        "id": "u17.event060.cond17.class",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got='BCS_ChobiCondition_HasKey' expected='BCS_ChobiCondition_HasKey'"
+      },
+      {
+        "id": "u17.event060.cond17.props",
+        "ok": true,
+        "evidence": "asset-side",
+        "detail": "got=[['KeyItemID', 'KEY_GOLD']] expected=[['KeyItemID', 'KEY_GOLD']]"
+      },
+      {
+        "id": "u17.event060.cond17.name",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got='BCS_ChobiCondition_HasKey_0' expected='BCS_ChobiCondition_HasKey_0'"
+      },
+      {
+        "id": "u17.event060.cond18.class",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got='BCS_ChobiCondition_HasKey' expected='BCS_ChobiCondition_HasKey'"
+      },
+      {
+        "id": "u17.event060.cond18.props",
+        "ok": true,
+        "evidence": "asset-side",
+        "detail": "got=[['KeyItemID', 'KEY_SILVER']] expected=[['KeyItemID', 'KEY_SILVER']]"
+      },
+      {
+        "id": "u17.event060.cond18.name",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got='BCS_ChobiCondition_HasKey_0' expected='BCS_ChobiCondition_HasKey_0'"
+      },
+      {
+        "id": "u17.event060.cond19.class",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got='BCS_ChobiCondition_HasKey' expected='BCS_ChobiCondition_HasKey'"
+      },
+      {
+        "id": "u17.event060.cond19.props",
+        "ok": true,
+        "evidence": "asset-side",
+        "detail": "got=[['KeyItemID', 'KEY_GOLD']] expected=[['KeyItemID', 'KEY_GOLD']]"
+      },
+      {
+        "id": "u17.event060.cond19.name",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got='BCS_ChobiCondition_HasKey_1' expected='BCS_ChobiCondition_HasKey_1'"
+      },
+      {
+        "id": "u17.event060.runscript44",
+        "ok": true,
+        "evidence": "asset-side",
+        "detail": "got='/Game/Bacchus/EventScript/Event/EVENT_060/CS_EVENT_060_00.CS_EVENT_060_00' expected='/Game/Bacchus/EventScript/Event/EVENT_060/CS_EVENT_060_00.CS_EVENT_060_00'"
+      },
+      {
+        "id": "u17.event060.runscript44.class",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got='CBS_Command_RunScript' expected='CBS_Command_RunScript'"
+      },
+      {
+        "id": "u17.event060.runscript45",
+        "ok": true,
+        "evidence": "asset-side",
+        "detail": "got='/Game/Bacchus/EventScript/Event/EVENT_040/CS_EVENT_040_00.CS_EVENT_040_00' expected='/Game/Bacchus/EventScript/Event/EVENT_040/CS_EVENT_040_00.CS_EVENT_040_00'"
+      },
+      {
+        "id": "u17.event060.runscript45.class",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got='CBS_Command_RunScript' expected='CBS_Command_RunScript'"
+      },
+      {
+        "id": "u17.event060.runscript46",
+        "ok": true,
+        "evidence": "asset-side",
+        "detail": "got='/Game/Bacchus/EventScript/Event/EVENT_070/CS_EVENT_070_00.CS_EVENT_070_00' expected='/Game/Bacchus/EventScript/Event/EVENT_070/CS_EVENT_070_00.CS_EVENT_070_00'"
+      },
+      {
+        "id": "u17.event060.runscript46.class",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got='CBS_Command_RunScript' expected='CBS_Command_RunScript'"
+      },
+      {
+        "id": "u17.event060.runscript47",
+        "ok": true,
+        "evidence": "asset-side",
+        "detail": "got='/Game/Bacchus/EventScript/Event/EVENT_120/CS_EVENT_120_00.CS_EVENT_120_00' expected='/Game/Bacchus/EventScript/Event/EVENT_120/CS_EVENT_120_00.CS_EVENT_120_00'"
+      },
+      {
+        "id": "u17.event060.runscript47.class",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got='CBS_Command_RunScript' expected='CBS_Command_RunScript'"
+      },
+      {
+        "id": "u17.event060.runscript48",
+        "ok": true,
+        "evidence": "asset-side",
+        "detail": "got='/Game/Bacchus/EventScript/Search/CS_Search_FamTalk_Normal.CS_Search_FamTalk_Normal' expected='/Game/Bacchus/EventScript/Search/CS_Search_FamTalk_Normal.CS_Search_FamTalk_Normal'"
+      },
+      {
+        "id": "u17.event060.runscript48.class",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got='CBS_Command_RunScript' expected='CBS_Command_RunScript'"
+      },
+      {
+        "id": "u17.event060.decoded_060_00_absent",
+        "ok": true,
+        "evidence": "static",
+        "detail": ""
+      },
+      {
+        "id": "u17.event060.raw_060_00_absent",
+        "ok": true,
+        "evidence": "static",
+        "detail": ""
+      },
+      {
+        "id": "u17.event060.only_reference_asset",
+        "ok": true,
+        "evidence": "asset-side",
+        "detail": "got=['/Game/Bacchus/EventScript/Search/CS_Serach_ConfirmFinishSearch'] expected=['/Game/Bacchus/EventScript/Search/CS_Serach_ConfirmFinishSearch']"
+      },
+      {
+        "id": "u17.event060.decoded_060_01_present",
+        "ok": true,
+        "evidence": "asset-side",
+        "detail": "got=['/Game/Bacchus/EventScript/Event/EVENT_060/CS_EVENT_060_01'] expected=['/Game/Bacchus/EventScript/Event/EVENT_060/CS_EVENT_060_01']"
+      },
+      {
+        "id": "u17.event060.raw_060_01_present",
+        "ok": true,
+        "evidence": "static",
+        "detail": ""
+      },
+      {
+        "id": "u17.event060.event060_01_present",
+        "ok": true,
+        "evidence": "static",
+        "detail": ""
+      },
+      {
+        "id": "u17.event060.event060_01_export_count",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=33 expected=33"
+      },
+      {
+        "id": "u17.event060.event060_01_export0_key",
+        "ok": true,
+        "evidence": "asset-side",
+        "detail": "got='EVE_060_010' expected='EVE_060_010'"
+      },
+      {
+        "id": "u17.event060.event060_01_export1_key",
+        "ok": true,
+        "evidence": "asset-side",
+        "detail": "got='EVE_060_020' expected='EVE_060_020'"
+      },
+      {
+        "id": "u17.event060.event060_01_export3_key",
+        "ok": true,
+        "evidence": "asset-side",
+        "detail": "got='EVE_060_050' expected='EVE_060_050'"
+      },
+      {
+        "id": "u17.event060.event070_present",
+        "ok": true,
+        "evidence": "static",
+        "detail": ""
+      },
+      {
+        "id": "u17.event060.event070_refs_060_01",
+        "ok": true,
+        "evidence": "static",
+        "detail": ""
+      },
+      {
+        "id": "u17.event060.event070_no_060_00",
+        "ok": true,
+        "evidence": "static",
+        "detail": ""
+      },
+      {
+        "id": "u17.event060.event070_export43_present",
+        "ok": true,
+        "evidence": "static",
+        "detail": ""
+      },
+      {
+        "id": "u17.event060.event070_export43_target",
+        "ok": true,
+        "evidence": "asset-side",
+        "detail": "got='/Game/Bacchus/EventScript/Event/EVENT_060/CS_EVENT_060_01.CS_EVENT_060_01' expected='/Game/Bacchus/EventScript/Event/EVENT_060/CS_EVENT_060_01.CS_EVENT_060_01'"
+      },
+      {
+        "id": "u17.event060.event070_export0_key",
+        "ok": true,
+        "evidence": "asset-side",
+        "detail": "got='EVE_060_000' expected='EVE_060_000'"
+      },
+      {
+        "id": "vectors.compare_helper.ran",
+        "ok": true,
+        "evidence": "emulated",
+        "detail": "rows=800 steps_cap=4096"
+      },
+      {
+        "id": "vectors.compare_helper.truth_table",
+        "ok": true,
+        "evidence": "emulated",
+        "detail": "rows=800 mismatches=0"
+      },
+      {
+        "id": "vectors.ftext_display_accessor.inline",
+        "ok": true,
+        "evidence": "emulated",
+        "detail": "rax=0x20002020 expected=0x20002020 ok=True"
+      },
+      {
+        "id": "vectors.ftext_display_accessor.shared",
+        "ok": true,
+        "evidence": "emulated",
+        "detail": "rax=0x20002108 expected=0x20002108 ok=True"
+      },
+      {
+        "id": "vectors.ftext_localization_gate",
+        "ok": true,
+        "evidence": "emulated",
+        "detail": "vectors=[[0, -1, -1, 0, 0], [0, 0, -1, 1, 1], [0, -1, 0, 1, 1], [1, -1, -1, 0, 0], [2, 0, 0, 0, 0], [3, -1, -1, 0, 0], [3, 5, 5, 1, 1]]"
+      },
+      {
+        "id": "vectors.result_index_getter",
+        "ok": true,
+        "evidence": "emulated",
+        "detail": "rax=0x12345678 ok=True"
+      },
+      {
+        "id": "vectors.selected_object_getter",
+        "ok": true,
+        "evidence": "emulated",
+        "detail": "rax=0x20002100 stored=0x1122334455667788 ok=True"
+      },
+      {
+        "id": "u16.bar_raw.index",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=134 expected=134"
+      },
+      {
+        "id": "u16.bar_raw.package_size",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=16219 expected=16219"
+      },
+      {
+        "id": "u16.bar_raw.package_sha256",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got='af7eb26af0aad552349846558d935e423296a213643ddc39748a035eb1e5704e' expected='af7eb26af0aad552349846558d935e423296a213643ddc39748a035eb1e5704e'"
+      },
+      {
+        "id": "u16.bar_raw.chunk_id",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got='0x5f2067bb9dc54d73' expected='0x5f2067bb9dc54d73'"
+      },
+      {
+        "id": "u16.bar_raw.chunk_offset",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=396099584 expected=396099584"
+      },
+      {
+        "id": "u16.bar_raw.chunk_length",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=16219 expected=16219"
+      },
+      {
+        "id": "u16.setglass.raw_export_index",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=31 expected=31"
+      },
+      {
+        "id": "u16.setglass.raw_name",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got='BCS_ChobiCommand_SetGlassLabel_1' expected='BCS_ChobiCommand_SetGlassLabel_1'"
+      },
+      {
+        "id": "u16.setglass.raw_class",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got='BCS_ChobiCommand_SetGlassLabel' expected='BCS_ChobiCommand_SetGlassLabel'"
+      },
+      {
+        "id": "u16.setglass.raw_class_path",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got='/Script/Bacchus.BCS_ChobiCommand_SetGlassLabel' expected='/Script/Bacchus.BCS_ChobiCommand_SetGlassLabel'"
+      },
+      {
+        "id": "u16.setglass.raw_class_raw",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got='0x539bd6b4ca040e11' expected='0x539bd6b4ca040e11'"
+      },
+      {
+        "id": "u16.setglass.raw_outer",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=96 expected=96"
+      },
+      {
+        "id": "u16.setglass.raw_serial_size",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=99 expected=99"
+      },
+      {
+        "id": "u16.setglass.raw_top_level_order",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=31 expected=31"
+      },
+      {
+        "id": "u16.setglass.payload_len",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=99 expected=99"
+      },
+      {
+        "id": "u16.payload.frame",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got='0005' expected='0005'"
+      },
+      {
+        "id": "u16.payload.drink_id",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=10 expected=10"
+      },
+      {
+        "id": "u16.payload.ftext_flags",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=0 expected=0"
+      },
+      {
+        "id": "u16.payload.history_byte",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=0 expected=0"
+      },
+      {
+        "id": "u16.payload.namespace_len",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=37 expected=37"
+      },
+      {
+        "id": "u16.payload.namespace",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got='d313a61d-417b-7093-0a76-0580886f86a5' expected='d313a61d-417b-7093-0a76-0580886f86a5'"
+      },
+      {
+        "id": "u16.payload.namespace_nul",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=b'\\x00' expected=b'\\x00'"
+      },
+      {
+        "id": "u16.payload.key_len",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=33 expected=33"
+      },
+      {
+        "id": "u16.payload.key",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got='c4ca4238a0b923820dcc509a6f75849b' expected='c4ca4238a0b923820dcc509a6f75849b'"
+      },
+      {
+        "id": "u16.payload.source_len",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=2 expected=2"
+      },
+      {
+        "id": "u16.payload.source_raw",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=b'1\\x00' expected=b'1\\x00'"
+      },
+      {
+        "id": "u16.payload.source",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got='1' expected='1'"
+      },
+      {
+        "id": "u16.payload.key_is_md5_source",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got='c4ca4238a0b923820dcc509a6f75849b' expected='c4ca4238a0b923820dcc509a6f75849b'"
+      },
+      {
+        "id": "u16.payload.trailing",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=b'\\x00\\x00\\x00\\x00' expected=b'\\x00\\x00\\x00\\x00'"
+      },
+      {
+        "id": "u16.payload.parsed_len",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=95 expected=95"
+      },
+      {
+        "id": "u16.bar_dec.index",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=76 expected=76"
+      },
+      {
+        "id": "u16.setglass.dec_export_name",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got='BCS_ChobiCommand_SetGlassLabel_1' expected='BCS_ChobiCommand_SetGlassLabel_1'"
+      },
+      {
+        "id": "u16.setglass.dec_class",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got='BCS_ChobiCommand_SetGlassLabel' expected='BCS_ChobiCommand_SetGlassLabel'"
+      },
+      {
+        "id": "u16.setglass.dec_prop_names",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=['DrinkID', 'Text'] expected=['DrinkID', 'Text']"
+      },
+      {
+        "id": "u16.setglass.dec_drink",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=('IntProperty', 10) expected=('IntProperty', 10)"
+      },
+      {
+        "id": "u16.setglass.dec_text",
+        "ok": true,
+        "evidence": "asset-side",
+        "detail": "got=('TextProperty', {'flags': 0, 'history_type': 'Base', 'namespace': 'd313a61d-417b-7093-0a76-0580886f86a5', 'key': 'c4ca4238a0b923820dcc509a6f75849b', 'source_string': '1', 'localized_string': '1'}) expected=('TextProperty', {'flags': 0, 'history_type': 'Base', 'namespace': 'd313a61d-417b-7093-0a76-0580886f86a5', 'key': 'c4ca4238a0b923820dcc509a6f75849b', 'source_string': '1', 'localized_string': '1'})"
+      },
+      {
+        "id": "u16.ftext.census_total",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=1108 expected=1108"
+      },
+      {
+        "id": "u16.ftext.census_base",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=1 expected=1"
+      },
+      {
+        "id": "u16.ftext.census_stringtable",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=1107 expected=1107"
+      },
+      {
+        "id": "u16.ftext.unique_base_location",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=1 expected=1"
+      },
+      {
+        "id": "u16.ftext.base_at_bar_export31",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=[76, 31] expected=[76, 31]"
+      },
+      {
+        "id": "u16.ftext.dec_stats_base",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=1 expected=1"
+      },
+      {
+        "id": "u16.ftext.dec_stats_stringtable",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=1107 expected=1107"
+      },
+      {
+        "id": "u16.loc.table_files",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=17 expected=17"
+      },
+      {
+        "id": "u16.loc.index_tables",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=17 expected=17"
+      },
+      {
+        "id": "u16.loc.total_keys",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=1447 expected=1447"
+      },
+      {
+        "id": "u16.loc.language_count",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=15 expected=15"
+      },
+      {
+        "id": "u16.loc.index_key_sum",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=1447 expected=1447"
+      },
+      {
+        "id": "u16.loc.entry_total",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=1447 expected=1447"
+      },
+      {
+        "id": "u16.loc.key_set_size",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=1447 expected=1447"
+      },
+      {
+        "id": "u16.loc.namespace_key_hits",
+        "ok": true,
+        "evidence": "asset-side",
+        "detail": "got=[] expected=[]"
+      },
+      {
+        "id": "u16.loc.key_not_in_tables",
+        "ok": true,
+        "evidence": "asset-side",
+        "detail": "key=c4ca4238a0b923820dcc509a6f75849b"
+      },
+      {
+        "id": "u16.validator.expected_missing_entry",
+        "ok": true,
+        "evidence": "asset-side",
+        "detail": "EXPECTED_MISSING_TEXT_REFS entry"
+      },
+      {
+        "id": "u16.decoder.base_history_map",
+        "ok": true,
+        "evidence": "static",
+        "detail": ""
+      },
+      {
+        "id": "u16.decoder.base_branch",
+        "ok": true,
+        "evidence": "static",
+        "detail": ""
+      },
+      {
+        "id": "u16.ftext.empty_ctor.bytes",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x1411e5940 len=54 got=40534883ec20488bd9e832a5010048c70300000000488b0848890b4885c97406488b01ff5008488bc3c74308000000004883c4205bc3"
+      },
+      {
+        "id": "u16.ftext.empty_ctor.global_empty",
+        "ok": true,
+        "evidence": "static",
+        "detail": "call@0x1411e5949 bytes=e832a50100 resolved=0x1411ffe80 expected=0x1411ffe80"
+      },
+      {
+        "id": "u16.ftext.empty_ctor.flags_zero",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x1411e5969 len=7 got=c7430800000000"
+      },
+      {
+        "id": "u16.ftext.base_ctor.alloc_size",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x1411e1cb9 len=5 got=b938000000"
+      },
+      {
+        "id": "u16.ftext.base_ctor.alloc",
+        "ok": true,
+        "evidence": "static",
+        "detail": "call@0x1411e1cbe bytes=e84d5bb503 resolved=0x144d37810 expected=0x144d37810"
+      },
+      {
+        "id": "u16.ftext.base_ctor.vtable",
+        "ok": true,
+        "evidence": "static",
+        "detail": "rip@0x1411e1cce op=488d0d bytes=488d0d8b0b7605 resolved=0x146942860 expected=0x146942860"
+      },
+      {
+        "id": "u16.ftext.base_ctor.id_sentinel",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x1411e1ce5 len=8 got=48c74018ffffffff"
+      },
+      {
+        "id": "u16.ftext.base_ctor.store_out",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x1411e1cf9 len=3 got=488903"
+      },
+      {
+        "id": "u16.ftext.base_ctor.refcount",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x1411e1cfc len=4 got=f0ff4008"
+      },
+      {
+        "id": "u16.ftext.vtable.0x0",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=5387506048 expected=5387506048"
+      },
+      {
+        "id": "u16.ftext.vtable.0x8",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=5387509312 expected=5387509312"
+      },
+      {
+        "id": "u16.ftext.vtable.0x10",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=5387648304 expected=5387648304"
+      },
+      {
+        "id": "u16.ftext.vtable.0x28",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=5387582528 expected=5387582528"
+      },
+      {
+        "id": "u16.ftext.vtable.0x50",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=5387111552 expected=5387111552"
+      },
+      {
+        "id": "u16.ftext.vtable.0x60",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=5387593536 expected=5387593536"
+      },
+      {
+        "id": "u16.ftext.vtable.0x78",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=5387663872 expected=5387663872"
+      },
+      {
+        "id": "u16.ftext.vtable.0xa8",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=5387539904 expected=5387539904"
+      },
+      {
+        "id": "u16.ftext.vtable.0xb0",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=5387686592 expected=5387686592"
+      },
+      {
+        "id": "u16.ftext.read_switch.cmp",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x1412159a2 len=3 got=83f80c"
+      },
+      {
+        "id": "u16.ftext.read_switch.ja",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x1412159a5 len=6 got=0f87b2010000"
+      },
+      {
+        "id": "u16.ftext.read_switch.base",
+        "ok": true,
+        "evidence": "static",
+        "detail": "rip@0x1412159ab op=488d15 bytes=488d154ea6defe resolved=0x140000000 expected=0x140000000"
+      },
+      {
+        "id": "u16.ftext.read_switch.table",
+        "ok": true,
+        "evidence": "static",
+        "detail": "targets=['0x1412159be', '0x141215a5e', '0x141215a6c', '0x141215a7a', '0x141215a88', '0x141215a96', '0x141215aa4', '0x141215ab2', '0x141215ac0', '0x141215ace', '0x141215adc', '0x141215aea', '0x141215af8']"
+      },
+      {
+        "id": "u16.ftext.read_switch.case0_setup",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x1412159be len=4 got=488d4d60"
+      },
+      {
+        "id": "u16.ftext.read_switch.case0_ctor",
+        "ok": true,
+        "evidence": "static",
+        "detail": "call@0x1412159c2 bytes=e8e9c2fcff resolved=0x1411e1cb0 expected=0x1411e1cb0"
+      },
+      {
+        "id": "u16.ftext.display_accessor.bytes",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x1411ffc40 len=20 got=488b51304883c1204885d2488d4208480f44c1c3"
+      },
+      {
+        "id": "u16.ftext.slot50.identity",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x14118cc80 len=4 got=488bc1c3"
+      },
+      {
+        "id": "u16.ftext.slot60.bytes",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x141202740 len=11 got=488b4118488902488bc2c3"
+      },
+      {
+        "id": "u16.ftext.emptiness.bytes",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x141205d30 len=36 got=40534883ec20488bd9e8a2730000488b0b488b01ff5028837808010f9ec04883c4205bc3"
+      },
+      {
+        "id": "u16.ftext.emptiness.refresh",
+        "ok": true,
+        "evidence": "static",
+        "detail": "call@0x141205d39 bytes=e8a2730000 resolved=0x14120d0e0 expected=0x14120d0e0"
+      },
+      {
+        "id": "u16.ftext.emptiness.vtable28",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x141205d44 len=3 got=ff5028"
+      },
+      {
+        "id": "u16.ftext.emptiness.len_le_1",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x141205d47 len=4 got=83780801"
+      },
+      {
+        "id": "u16.ftext.emptiness.setle",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x141205d4b len=3 got=0f9ec0"
+      },
+      {
+        "id": "u16.ftext.refresh.head",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x14120d0e0 len=16 got=4883ec38488b094885c90f8420010000"
+      },
+      {
+        "id": "u16.ftext.refresh.call_slot50",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x14120d0f8 len=3 got=ff5050"
+      },
+      {
+        "id": "u16.ftext.refresh.load_slot_a8",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x14120d101 len=7 got=488b91a8000000"
+      },
+      {
+        "id": "u16.ftext.refresh.call_slot_a8",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x14120d10b len=2 got=ffd2"
+      },
+      {
+        "id": "u16.ftext.refresh.if_false_return",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x14120d10f len=6 got=0f84f6000000"
+      },
+      {
+        "id": "u16.ftext.refresh.manager",
+        "ok": true,
+        "evidence": "static",
+        "detail": "call@0x14120d12e bytes=e8bd13ffff resolved=0x1411fe4f0 expected=0x1411fe4f0"
+      },
+      {
+        "id": "u16.ftext.refresh.lookup_rcx",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x14120d16e len=7 got=498d8fc8000000"
+      },
+      {
+        "id": "u16.ftext.refresh.lookup",
+        "ok": true,
+        "evidence": "static",
+        "detail": "call@0x14120d178 bytes=e823e1feff resolved=0x1411fb2a0 expected=0x1411fb2a0"
+      },
+      {
+        "id": "u16.ftext.refresh.id_lo",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x14120d162 len=4 got=837d00ff"
+      },
+      {
+        "id": "u16.ftext.refresh.id_hi",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x14120d168 len=4 got=837d04ff"
+      },
+      {
+        "id": "u16.ftext.refresh.cmp_word0",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x14120d1c0 len=5 got=6644397710"
+      },
+      {
+        "id": "u16.ftext.refresh.cmp_word1",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x14120d1c7 len=4 got=66397712"
+      },
+      {
+        "id": "u16.ftext.refresh.call_slot_b0",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x14120d1dc len=6 got=ff90b0000000"
+      },
+      {
+        "id": "u16.ftext.id_gate.bytes",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x1411f55c0 len=38 got=8b15e6ca610785d2740a83ea01740583fa01740c837918ff750983791cff750332c0c3b001c3"
+      },
+      {
+        "id": "u16.ftext.id_gate.global_mode",
+        "ok": true,
+        "evidence": "static",
+        "detail": "rip@0x1411f55c0 op=8b15 bytes=8b15e6ca6107 resolved=0x1488120ac expected=0x1488120ac"
+      },
+      {
+        "id": "u16.setglass.schema.super",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got='BCS_ChobiCommand' expected='BCS_ChobiCommand'"
+      },
+      {
+        "id": "u16.setglass.schema.own",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=2 expected=2"
+      },
+      {
+        "id": "u16.setglass.schema.total",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=5 expected=5"
+      },
+      {
+        "id": "u16.setglass.schema.props",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got=[('DrinkID', 'IntProperty'), ('Text', 'TextProperty'), ('RequiredContextClass', 'ClassProperty'), ('ActiveInstance', 'WeakObjectProperty'), ('TimerWorld', 'WeakObjectProperty')] expected=[('DrinkID', 'IntProperty'), ('Text', 'TextProperty'), ('RequiredContextClass', 'ClassProperty'), ('ActiveInstance', 'WeakObjectProperty'), ('TimerWorld', 'WeakObjectProperty')]"
+      },
+      {
+        "id": "u16.setglass.classes_entry",
+        "ok": true,
+        "evidence": "static",
+        "detail": ""
+      },
+      {
+        "id": "u16.setglass.classes.record_name",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got='UBCS_ChobiCommand_SetGlassLabel' expected='UBCS_ChobiCommand_SetGlassLabel'"
+      },
+      {
+        "id": "u16.setglass.classes.module",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got='/Script/Bacchus' expected='/Script/Bacchus'"
+      },
+      {
+        "id": "u16.setglass.classes.parent",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got='BCS_ChobiCommand' expected='BCS_ChobiCommand'"
+      },
+      {
+        "id": "u16.setglass.classes.registration",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got='0x144cd8a30' expected='0x144cd8a30'"
+      },
+      {
+        "id": "u16.setglass.classes.record_offset",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got='0x7865600' expected='0x7865600'"
+      },
+      {
+        "id": "u16.setglass.classes.class_slot",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got='0x148afb838' expected='0x148afb838'"
+      },
+      {
+        "id": "u16.setglass.exename",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got='BCS_ChobiCommand_SetGlassLabel' expected='BCS_ChobiCommand_SetGlassLabel'"
+      },
+      {
+        "id": "u16.setglass.module_str",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got='/Script/Bacchus' expected='/Script/Bacchus'"
+      },
+      {
+        "id": "u16.setglass.reg.slot",
+        "ok": true,
+        "evidence": "static",
+        "detail": "rip@0x144cd8a3f op=488b05 bytes=488b05f22de203 resolved=0x148afb838 expected=0x148afb838"
+      },
+      {
+        "id": "u16.setglass.reg.name",
+        "ok": true,
+        "evidence": "static",
+        "detail": "rip@0x144cd8a6f op=488d15 bytes=488d156a4aba02 resolved=0x14787d4e0 expected=0x14787d4e0"
+      },
+      {
+        "id": "u16.setglass.reg.module",
+        "ok": true,
+        "evidence": "static",
+        "detail": "rip@0x144cd8a81 op=488d0d bytes=488d0d38ceb602 resolved=0x1478458c0 expected=0x1478458c0"
+      },
+      {
+        "id": "u16.setglass.ctor.bytes",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x144d6d7c0 len=55 got=40534883ec20488bd9e8628bfeff488d0523fab002c7839800000000000000488d8ba0000000488903e8528147fc488bc34883c4205bc3"
+      },
+      {
+        "id": "u16.setglass.ctor.parent",
+        "ok": true,
+        "evidence": "static",
+        "detail": "call@0x144d6d7c9 bytes=e8628bfeff resolved=0x144d56330 expected=0x144d56330"
+      },
+      {
+        "id": "u16.setglass.ctor.vtable",
+        "ok": true,
+        "evidence": "static",
+        "detail": "rip@0x144d6d7ce op=488d05 bytes=488d0523fab002 resolved=0x14787d1f8 expected=0x14787d1f8"
+      },
+      {
+        "id": "u16.setglass.ctor.drinkid_default",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x144d6d7d5 len=10 got=c7839800000000000000"
+      },
+      {
+        "id": "u16.setglass.ctor.text_empty",
+        "ok": true,
+        "evidence": "static",
+        "detail": "call@0x144d6d7e9 bytes=e8528147fc resolved=0x1411e5940 expected=0x1411e5940"
+      },
+      {
+        "id": "u16.glass.classes_entry",
+        "ok": true,
+        "evidence": "static",
+        "detail": ""
+      },
+      {
+        "id": "u16.glass.classes.record_name",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got='ABCS_Glass' expected='ABCS_Glass'"
+      },
+      {
+        "id": "u16.glass.classes.module",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got='/Script/Bacchus' expected='/Script/Bacchus'"
+      },
+      {
+        "id": "u16.glass.classes.parent",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got='Actor' expected='Actor'"
+      },
+      {
+        "id": "u16.glass.classes.registration",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got='0x144d08730' expected='0x144d08730'"
+      },
+      {
+        "id": "u16.glass.classes.record_offset",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got='0x78cbe40' expected='0x78cbe40'"
+      },
+      {
+        "id": "u16.glass.classes.class_slot",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got='0x148afd698' expected='0x148afd698'"
+      },
+      {
+        "id": "u16.glass.exename",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got='BCS_Glass' expected='BCS_Glass'"
+      },
+      {
+        "id": "u16.glass.reg.slot",
+        "ok": true,
+        "evidence": "static",
+        "detail": "rip@0x144d0873f op=488b05 bytes=488b05524fdf03 resolved=0x148afd698 expected=0x148afd698"
+      },
+      {
+        "id": "u16.glass.reg.name",
+        "ok": true,
+        "evidence": "static",
+        "detail": "rip@0x144d0877e op=488d15 bytes=488d156bf0bf02 resolved=0x1479077f0 expected=0x1479077f0"
+      },
+      {
+        "id": "u16.glass.ctor.bytes",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x144dc4080 len=152 got=40534883ec20488bd9e8f28062fd488d056b2fb402c683b002000000488903488d8bb8020000488d05ab36b402488983a8020000e8871842fc33c0c783c802000000004041806332fd488983d0020000488983d8020000488983e0020000488983f0020000488983f80200004889830003000048898308030000488bc3c783cc0200000000104148c783e80200000000803f4883c4205bc3"
+      },
+      {
+        "id": "u16.glass.ctor.parent",
+        "ok": true,
+        "evidence": "static",
+        "detail": "call@0x144dc4089 bytes=e8f28062fd resolved=0x1423ec180 expected=0x1423ec180"
+      },
+      {
+        "id": "u16.glass.ctor.vtable",
+        "ok": true,
+        "evidence": "static",
+        "detail": "rip@0x144dc408e op=488d05 bytes=488d056b2fb402 resolved=0x147907000 expected=0x147907000"
+      },
+      {
+        "id": "u16.glass.ctor.delegate_field",
+        "ok": true,
+        "evidence": "static",
+        "detail": "rip@0x144dc40a6 op=488d05 bytes=488d05ab36b402 resolved=0x147907758 expected=0x147907758"
+      },
+      {
+        "id": "u16.glass.ctor.label_empty",
+        "ok": true,
+        "evidence": "static",
+        "detail": "call@0x144dc40b4 bytes=e8871842fc resolved=0x1411e5940 expected=0x1411e5940"
+      },
+      {
+        "id": "u16.glass.ctor.float_12",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x144dc40bb len=10 got=c783c802000000004041"
+      },
+      {
+        "id": "u16.glass.ctor.byte32_clear",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x144dc40c5 len=4 got=806332fd"
+      },
+      {
+        "id": "u16.glass.ctor.float_9",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x144dc40fd len=10 got=c783cc02000000001041"
+      },
+      {
+        "id": "u16.glass.ctor.qword_1f",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x144dc4107 len=11 got=48c783e80200000000803f"
+      },
+      {
+        "id": "u16.glass.native_table",
+        "ok": true,
+        "evidence": "static",
+        "detail": "[['ApplyWideNumber', '0x144d1c220'], ['CloseFromPlayer', '0x144cf70c0'], ['Deselect', '0x144d1d8d0'], ['HasGlassLabel', '0x144d22d30'], ['IsSelectedByDrinker', '0x144d23e40'], ['OpenToPlayer', '0x144d26010'], ['Select', '0x144d27870'], ['SetGlassLabel', '0x144d28800']]"
+      },
+      {
+        "id": "u16.setglass.thunk.head",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x144d28800 len=15 got=48895c24084889742418574883ec30"
+      },
+      {
+        "id": "u16.setglass.thunk.local_init",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x144d28815 len=5 got=488d4c2420"
+      },
+      {
+        "id": "u16.setglass.thunk.local_empty",
+        "ok": true,
+        "evidence": "static",
+        "detail": "call@0x144d2881a bytes=e821d14bfc resolved=0x1411e5940 expected=0x1411e5940"
+      },
+      {
+        "id": "u16.setglass.thunk.arg_field20",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x144d2882c len=4 got=48397b20"
+      },
+      {
+        "id": "u16.setglass.thunk.arg_field18",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x144d28832 len=4 got=488b5318"
+      },
+      {
+        "id": "u16.setglass.thunk.resolve_arg1",
+        "ok": true,
+        "evidence": "static",
+        "detail": "call@0x144d2883b bytes=e810cd7afc resolved=0x1414d5550 expected=0x1414d5550"
+      },
+      {
+        "id": "u16.setglass.thunk.arg_field88",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x144d28842 len=7 got=4c8b8388000000"
+      },
+      {
+        "id": "u16.setglass.thunk.resolve_arg2",
+        "ok": true,
+        "evidence": "static",
+        "detail": "call@0x144d28859 bytes=e822cd7afc resolved=0x1414d5580 expected=0x1414d5580"
+      },
+      {
+        "id": "u16.setglass.thunk.pick_text",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x144d2885e len=4 got=488b4338"
+      },
+      {
+        "id": "u16.setglass.thunk.cmovne",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x144d2886d len=4 got=480f45d0"
+      },
+      {
+        "id": "u16.setglass.thunk.internal_setter",
+        "ok": true,
+        "evidence": "static",
+        "detail": "call@0x144d28883 bytes=e898c30900 resolved=0x144dc4c20 expected=0x144dc4c20"
+      },
+      {
+        "id": "u16.setglass.thunk.release_local",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x144d2889a len=3 got=ff5010"
+      },
+      {
+        "id": "u16.glass.setter.head",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x144dc4c20 len=21 got=48895c2410488974241848897c242041564883ec20"
+      },
+      {
+        "id": "u16.glass.setter.new_ptr",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x144dc4c3b len=3 got=488b0a"
+      },
+      {
+        "id": "u16.glass.setter.old_label",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x144dc4c3e len=7 got=488bbeb8020000"
+      },
+      {
+        "id": "u16.glass.setter.store_label",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x144dc4c4a len=7 got=48898eb8020000"
+      },
+      {
+        "id": "u16.glass.setter.new_flags",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x144dc4c6f len=4 got=418b4608"
+      },
+      {
+        "id": "u16.glass.setter.store_flags",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x144dc4c7a len=6 got=8986c0020000"
+      },
+      {
+        "id": "u16.glass.setter.refresh",
+        "ok": true,
+        "evidence": "static",
+        "detail": "call@0x144dc4c80 bytes=e8ab1044fc resolved=0x141205d30 expected=0x141205d30"
+      },
+      {
+        "id": "u16.glass.setter.widget_ptr",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x144dc4c89 len=7 got=488b8ed0020000"
+      },
+      {
+        "id": "u16.glass.setter.widget_update",
+        "ok": true,
+        "evidence": "static",
+        "detail": "call@0x144dc4c9a bytes=e8717794fd resolved=0x14270c410 expected=0x14270c410"
+      },
+      {
+        "id": "u16.glass.setter.notify",
+        "ok": true,
+        "evidence": "static",
+        "detail": "jmp@0x144dc4cbe bytes=e91d48f5ff resolved=0x144d194e0 expected=0x144d194e0"
+      },
+      {
+        "id": "u16.glass.has_label.bytes",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x144d22d30 len=52 got=40534883ec20488b42204533c94885c0498bd8410f95c14881c1b80200004c03c84c894a20e8d62f4efc340188034883c4205bc3"
+      },
+      {
+        "id": "u16.glass.has_label.label_offset",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x144d22d47 len=7 got=4881c1b8020000"
+      },
+      {
+        "id": "u16.glass.has_label.emptiness",
+        "ok": true,
+        "evidence": "static",
+        "detail": "call@0x144d22d55 bytes=e8d62f4efc resolved=0x141205d30 expected=0x141205d30"
+      },
+      {
+        "id": "u16.glass.has_label.invert",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x144d22d5a len=2 got=3401"
+      },
+      {
+        "id": "u16.glass.has_label.store_result",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x144d22d5c len=2 got=8803"
+      },
+      {
+        "id": "u16.glass.notify.head",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x144d194e0 len=15 got=48895c24104889742418574883ec30"
+      },
+      {
+        "id": "u16.glass.notify.local_empty",
+        "ok": true,
+        "evidence": "static",
+        "detail": "call@0x144d194fa bytes=e841c44cfc resolved=0x1411e5940 expected=0x1411e5940"
+      },
+      {
+        "id": "u16.glass.notify.global_delegate",
+        "ok": true,
+        "evidence": "static",
+        "detail": "rip@0x144d19535 op=488b15 bytes=488b15dc50de03 resolved=0x148afe618 expected=0x148afe618"
+      },
+      {
+        "id": "u16.glass.notify.delegate_helper",
+        "ok": true,
+        "evidence": "static",
+        "detail": "call@0x144d19540 bytes=e8db107bfc resolved=0x1414ca620 expected=0x1414ca620"
+      },
+      {
+        "id": "u16.glass.notify.dispatch_slot",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x144d19550 len=7 got=4c8b8950020000"
+      },
+      {
+        "id": "u16.glass.notify.call_slot",
+        "ok": true,
+        "evidence": "static",
+        "detail": "va=0x144d1955a len=3 got=41ffd1"
+      },
+      {
+        "id": "u16.glass.notify.delegate_name",
+        "ok": true,
+        "evidence": "static",
+        "detail": "got='OnGlassLabelChanged' expected='OnGlassLabelChanged'"
+      }
+    ]
+  }
+}
