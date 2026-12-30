@@ -1,0 +1,15 @@
+LocalFunctions=false ILSpy 11.3 test on Cpp2IL 1.0.9 Assembly-CSharp.dll (rejected alternative)
+
+DemoShowcase.cs chars=150549 il_warn_lines=588 stack_underflow=28 decompile_errors=1
+  @060010FF DemoShowcase.<>c__DisplayClass69_0.<NewTextButton>b__0: Index was outside the bounds of the array.
+Hstatus1Manager.cs chars=18139 il_warn_lines=37 stack_underflow=3 decompile_errors=0
+Hstatus2Manager.cs chars=31918 il_warn_lines=96 stack_underflow=7 decompile_errors=0
+WRMY.Lobby.ChoiceOverlay.cs chars=52901 il_warn_lines=224 stack_underflow=9 decompile_errors=0
+WRMY.Lobby.MeasureDatabasePage.cs chars=62011 il_warn_lines=200 stack_underflow=8 decompile_errors=1
+  @06000F2B WRMY.Lobby.MeasureDatabasePage.Listen: Index was outside the bounds of the array.
+WRMY.Lobby.MeasureDetailPage.cs chars=193497 il_warn_lines=599 stack_underflow=23 decompile_errors=1
+  @06001AB2 WRMY.Lobby.MeasureDetailPage.<>c__DisplayClass78_0.<OnClick>b__0: Index was outside the bounds of the array.
+
+Invalid C# emitted with LocalFunctions=false (examples from Hstatus2Manager.cs):
+  void obj3 = /*Error near IL_0058: Stack underflow*/; present=True
+  hashSet..ctor(); present=True

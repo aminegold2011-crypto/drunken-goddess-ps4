@@ -1,0 +1,85 @@
+Export : Exporting scripts...
+Export : Decompiling Assembly-CSharp
+System.AggregateException: One or more errors occurred. (Error decompiling @06000171 Hstatus2Manager.CollectRows) (Error decompiling @060010FF DemoShowcase.<>c__DisplayClass69_0.<NewTextButton>b__0)
+ ---> Error decompiling @06000171 Hstatus2Manager.CollectRows
+in assembly "Assembly-CSharp"
+ ---> System.InvalidOperationException: Sequence contains no elements
+   at System.Linq.ThrowHelper.ThrowNoElementsException() in offset 10
+   at System.Linq.Enumerable.First[TSource](IEnumerable`1 source) in offset 0
+   at ICSharpCode.Decompiler.IL.Transforms.LocalFunctionDecompiler.<DetermineCaptureAndDeclarationScope>g__GetClosureInitializer|23_0(ILVariable variable) in LocalFunctionDecompiler.cs:line 747
+   at ICSharpCode.Decompiler.IL.Transforms.LocalFunctionDecompiler.DetermineCaptureAndDeclarationScope(LocalFunctionInfo info, Int32 parameterIndex, ILInstruction arg) in LocalFunctionDecompiler.cs:line 716
+   at ICSharpCode.Decompiler.IL.Transforms.LocalFunctionDecompiler.DetermineCaptureAndDeclarationScope(LocalFunctionInfo info, ILInstruction useSite) in LocalFunctionDecompiler.cs:line 678
+   at ICSharpCode.Decompiler.IL.Transforms.LocalFunctionDecompiler.DetermineCaptureAndDeclarationScopes(ValueCollection localFunctions) in LocalFunctionDecompiler.cs:line 143
+   at ICSharpCode.Decompiler.IL.Transforms.LocalFunctionDecompiler.Run(ILFunction function, ILTransformContext context) in LocalFunctionDecompiler.cs:line 97
+   at ICSharpCode.Decompiler.CSharp.CSharpDecompiler.DecompileBody(IMethod method, EntityDeclaration entityDecl, DecompileRun decompileRun, ITypeResolveContext decompilationContext, ExtensionInfo extensionInfo) in CSharpDecompiler.cs:line 2188
+-- continuing with outer exception (ICSharpCode.Decompiler.DecompilerException) --
+   at ICSharpCode.Decompiler.CSharp.CSharpDecompiler.DecompileBody(IMethod method, EntityDeclaration entityDecl, DecompileRun decompileRun, ITypeResolveContext decompilationContext, ExtensionInfo extensionInfo) in CSharpDecompiler.cs:line 2229
+   at ICSharpCode.Decompiler.CSharp.CSharpDecompiler.DoDecompile(IMethod method, DecompileRun decompileRun, ITypeResolveContext decompilationContext, ExtensionInfo extensionInfo) in CSharpDecompiler.cs:line 2062
+   at ICSharpCode.Decompiler.CSharp.CSharpDecompiler.<DoDecompile>g__DoDecompileMember|80_1(IEntity entity, RecordDecompiler recordDecompiler, PartialTypeInfo partialType, ExtensionInfo extensionInfo, <>c__DisplayClass80_0&) in CSharpDecompiler.cs:line 1893
+   at ICSharpCode.Decompiler.CSharp.CSharpDecompiler.DoDecompile(ITypeDefinition typeDef, DecompileRun decompileRun, ITypeResolveContext decompilationContext, Boolean asExtension) in CSharpDecompiler.cs:line 1718
+   at ICSharpCode.Decompiler.CSharp.CSharpDecompiler.DoDecompileTypes(IEnumerable`1 types, DecompileRun decompileRun, ITypeResolveContext decompilationContext, SyntaxTree syntaxTree) in CSharpDecompiler.cs:line 869
+   at ICSharpCode.Decompiler.CSharp.CSharpDecompiler.DecompileTypes(IEnumerable`1 types) in CSharpDecompiler.cs:line 1224
+   at ICSharpCode.Decompiler.CSharp.ProjectDecompiler.WholeProjectDecompiler.<>c__DisplayClass50_0.<WriteCodeFilesInProject>b__5(IGrouping`2 file) in WholeProjectDecompiler.cs:line 317
+   at System.Threading.Tasks.Parallel.<>c__DisplayClass43_0`2.<PartitionerForEachWorker>b__1(IEnumerator& partitionState, Int64 timeout, Boolean& replicationDelegateYieldedBeforeCompletion) in offset 259
+   at System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw() in offset 17
+   at System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw(Exception source) in offset 0
+   at System.Threading.Tasks.Parallel.<>c__DisplayClass43_0`2.<PartitionerForEachWorker>b__1(IEnumerator& partitionState, Int64 timeout, Boolean& replicationDelegateYieldedBeforeCompletion) in offset 607
+   at System.Threading.Tasks.TaskReplicator.Replica.Execute() in offset 35
+   --- End of inner exception stack trace ---
+   at System.Threading.Tasks.TaskReplicator.Run[TState](ReplicatableUserAction`1 action, ParallelOptions options, Boolean stopOnFirstFailure)
+   at System.Threading.Tasks.Parallel.PartitionerForEachWorker[TSource,TLocal](Partitioner`1 source, ParallelOptions parallelOptions, Action`1 simpleBody, Action`2 bodyWithState, Action`3 bodyWithStateAndIndex, Func`4 bodyWithStateAndLocal, Func`5 bodyWithEverything, Func`1 localInit, Action`1 localFinally)
+--- End of stack trace from previous location ---
+   at System.Threading.Tasks.Parallel.PartitionerForEachWorker[TSource,TLocal](Partitioner`1 source, ParallelOptions parallelOptions, Action`1 simpleBody, Action`2 bodyWithState, Action`3 bodyWithStateAndIndex, Func`4 bodyWithStateAndLocal, Func`5 bodyWithEverything, Func`1 localInit, Action`1 localFinally)
+   at System.Threading.Tasks.Parallel.ForEach[TSource](Partitioner`1 source, ParallelOptions parallelOptions, Action`1 body)
+   at ICSharpCode.Decompiler.CSharp.ProjectDecompiler.WholeProjectDecompiler.<>c__DisplayClass50_0.<WriteCodeFilesInProject>g__ProcessFiles|3(List`1 files) in /_/ICSharpCode.Decompiler/CSharp/ProjectDecompiler/WholeProjectDecompiler.cs:line 297
+   at ICSharpCode.Decompiler.CSharp.ProjectDecompiler.WholeProjectDecompiler.WriteCodeFilesInProject(MetadataFile module, IList`1 partialTypes, CancellationToken cancellationToken) in /_/ICSharpCode.Decompiler/CSharp/ProjectDecompiler/WholeProjectDecompiler.cs:line 260
+   at ICSharpCode.Decompiler.CSharp.ProjectDecompiler.WholeProjectDecompiler.DecompileProject(MetadataFile file, String targetDirectory, TextWriter projectFileWriter, CancellationToken cancellationToken) in /_/ICSharpCode.Decompiler/CSharp/ProjectDecompiler/WholeProjectDecompiler.cs:line 165
+   at AssetRipper.Export.UnityProjects.Scripts.ScriptDecompiler.DecompileWholeProject(WholeProjectDecompiler decompiler, AssemblyDefinition assembly, String outputFolder) in /Users/runner/work/MyDystopianRobotGirlfriend-Unity-iOS/MyDystopianRobotGirlfriend-Unity-iOS/arcli/vendor/assetripper/Source/AssetRipper.Export.UnityProjects/Scripts/ScriptDecompiler.cs:line 54
+ ---> (Inner Exception #1) Error decompiling @060010FF DemoShowcase.<>c__DisplayClass69_0.<NewTextButton>b__0
+in assembly "Assembly-CSharp"
+ ---> System.IndexOutOfRangeException: Index was outside the bounds of the array.
+   at Internal.Runtime.CompilerHelpers.ThrowHelpers.ThrowIndexOutOfRangeException() in offset 5
+   at ICSharpCode.Decompiler.Util.BitSet.get_Item(Int32 index) in BitSet.cs:line 65
+   at ICSharpCode.Decompiler.IL.ILReader.ReadBlock(ImportedBlock block, CancellationToken cancellationToken) in ILReader.cs:line 565
+   at ICSharpCode.Decompiler.IL.ILReader.ReadInstructions(CancellationToken cancellationToken) in ILReader.cs:line 504
+   at ICSharpCode.Decompiler.IL.ILReader.ReadIL(MethodDefinitionHandle method, MethodBodyBlock body, GenericContext genericContext, ILFunctionKind kind, CancellationToken cancellationToken) in ILReader.cs:line 724
+   at ICSharpCode.Decompiler.CSharp.CSharpDecompiler.DecompileBody(IMethod method, EntityDeclaration entityDecl, DecompileRun decompileRun, ITypeResolveContext decompilationContext, ExtensionInfo extensionInfo) in CSharpDecompiler.cs:line 2166
+-- continuing with outer exception (ICSharpCode.Decompiler.DecompilerException) --
+   at ICSharpCode.Decompiler.CSharp.CSharpDecompiler.DecompileBody(IMethod method, EntityDeclaration entityDecl, DecompileRun decompileRun, ITypeResolveContext decompilationContext, ExtensionInfo extensionInfo) in CSharpDecompiler.cs:line 2229
+   at ICSharpCode.Decompiler.CSharp.CSharpDecompiler.DoDecompile(IMethod method, DecompileRun decompileRun, ITypeResolveContext decompilationContext, ExtensionInfo extensionInfo) in CSharpDecompiler.cs:line 2062
+   at ICSharpCode.Decompiler.CSharp.CSharpDecompiler.<DoDecompile>g__DoDecompileMember|80_1(IEntity entity, RecordDecompiler recordDecompiler, PartialTypeInfo partialType, ExtensionInfo extensionInfo, <>c__DisplayClass80_0&) in CSharpDecompiler.cs:line 1893
+   at ICSharpCode.Decompiler.CSharp.CSharpDecompiler.DoDecompile(ITypeDefinition typeDef, DecompileRun decompileRun, ITypeResolveContext decompilationContext, Boolean asExtension) in CSharpDecompiler.cs:line 1718
+   at ICSharpCode.Decompiler.CSharp.CSharpDecompiler.<DoDecompile>g__DoDecompileMember|80_1(IEntity entity, RecordDecompiler recordDecompiler, PartialTypeInfo partialType, ExtensionInfo extensionInfo, <>c__DisplayClass80_0&) in CSharpDecompiler.cs:line 1905
+   at ICSharpCode.Decompiler.CSharp.CSharpDecompiler.DoDecompile(ITypeDefinition typeDef, DecompileRun decompileRun, ITypeResolveContext decompilationContext, Boolean asExtension) in CSharpDecompiler.cs:line 1730
+   at ICSharpCode.Decompiler.CSharp.CSharpDecompiler.DoDecompileTypes(IEnumerable`1 types, DecompileRun decompileRun, ITypeResolveContext decompilationContext, SyntaxTree syntaxTree) in CSharpDecompiler.cs:line 869
+   at ICSharpCode.Decompiler.CSharp.CSharpDecompiler.DecompileTypes(IEnumerable`1 types) in CSharpDecompiler.cs:line 1224
+   at ICSharpCode.Decompiler.CSharp.ProjectDecompiler.WholeProjectDecompiler.<>c__DisplayClass50_0.<WriteCodeFilesInProject>b__5(IGrouping`2 file) in WholeProjectDecompiler.cs:line 317
+   at System.Threading.Tasks.Parallel.<>c__DisplayClass43_0`2.<PartitionerForEachWorker>b__1(IEnumerator& partitionState, Int64 timeout, Boolean& replicationDelegateYieldedBeforeCompletion) in offset 259
+   at System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw() in offset 17
+   at System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw(Exception source) in offset 0
+   at System.Threading.Tasks.Parallel.<>c__DisplayClass43_0`2.<PartitionerForEachWorker>b__1(IEnumerator& partitionState, Int64 timeout, Boolean& replicationDelegateYieldedBeforeCompletion) in offset 607
+   at System.Threading.Tasks.TaskReplicator.Replica.Execute() in offset 35<---
+
+
+Export : Saving Unity.InputSystem
+Export : Saving Unity.RenderPipelines.Core.Runtime
+Export : Saving Unity.RenderPipelines.Universal.Runtime
+Export : Saving Unity.Mathematics
+Export : Saving Unity.TextMeshPro
+Export : Saving Unity.Collections
+Export : Saving Unity.Burst
+Export : Saving UnityEngine.UI
+Export : Saving Unity.RenderPipelines.Universal.2D.Runtime
+Export : Saving Unity.RenderPipelines.GPUDriven.Runtime
+Export : Saving spine-csharp
+Export : Saving spine-unity
+Export : Saving DOTween
+Export : Saving Unity.2D.SpriteShape.Runtime
+Export : Saving Unity.2D.Animation.Runtime
+Export : Saving Unity.2D.Common.Runtime
+Export : Decompiling Assembly-CSharp-firstpass
+Export : Saving Unity.InputSystem.ForUI
+Export : Saving Unity.RenderPipeline.Universal.ShaderLibrary
+Export : Saving Unity.Burst.Unsafe
+Export : Saving Unity.InternalAPIEngineBridge.001
+Export : Saving Unity.Collections.LowLevel.ILSupport

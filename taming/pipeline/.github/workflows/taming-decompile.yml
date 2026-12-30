@@ -1,0 +1,294 @@
+name: Taming Massage Parlor - Windows IL2CPP decompile (AssetRipper + Cpp2IL)
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_url:
+        description: "URL of encrypted taming-windows-v1.0.0.tar.gz.enc (AES-256-GCM, TAMING_SOURCE_KEY)"
+        required: true
+      source_sha256:
+        description: "Expected SHA-256 of the decrypted taming-windows-v1.0.0.tar.gz"
+        required: true
+        default: "2d19c6a518e0fd72cf2e6f2f478287fe17b9cdcd2bb66248a23b32fed812d928"
+      script_level:
+        description: "AssetRipper ScriptContentLevel (2=dummy IL2CPP methods, 3=Cpp2IL IL recovery)"
+        required: false
+        default: "3"
+      runner:
+        description: "macOS runner"
+        required: false
+        default: "macos-26"
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: taming-decompile-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  ASSETRIPPER_COMMIT: "e0dc88f6dbea9773d2a8f0916a9221e753897e56"
+  # Upstream AssetRipper commit pinned for AsmResolver.DotNet 6.0.1 compatibility
+  # (the CLI's bundled Apr 2026 vendor snapshot pins AsmResolver 6.0.0-beta.5 +
+  # Cpp2IL 1.0.1, whose AsmResolverDllOutputFormatIlRecovery is a stub).
+  # scripts/taming/apply_assetripper_overrides.py re-applies Meiko's CLI-required
+  # export/loading customizations and pins Cpp2IL.Core 1.0.11 + AssetRipper.CIL
+  # 1.3.2 (Unity 6000.0 metadata v31.1 IL recovery fixes) plus an IL2CppManager
+  # override for the removed Arm64InstructionSet type.
+  ASSETRIPPER_UPSTREAM_COMMIT: "39e7088af8d6078a3a0280f50b15a09fe1a1428a"
+  ASSETRIPPER_LOAD_WORKERS: "2"
+  ASSETRIPPER_EXPORT_WORKERS: "2"
+  ASSETRIPPER_UNPACK_WORKERS: "1"
+  ASSETRIPPER_JOB_WORKERS: "1"
+
+jobs:
+  decompile:
+    name: Fetch Windows IL2CPP build, export Unity project and recover scripts
+    runs-on: ${{ inputs.runner || 'macos-26' }}
+    timeout-minutes: 300
+    env:
+      AR_SCRIPT_LEVEL: ${{ inputs.script_level || '3' }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Runner info
+        run: |
+          sw_vers
+          uname -m
+          sysctl -n hw.memsize hw.ncpu
+          df -h /
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
+        with:
+          dotnet-version: 10.0.405
+
+      - name: Build pinned AssetRipper CLI with Cpp2IL IL recovery enabled
+        run: |
+          set -euo pipefail
+          git init -q arcli
+          git -C arcli remote add origin https://github.com/MeikoMei16/AssetRipper-CLI.git
+          git -C arcli fetch --depth 1 origin "$ASSETRIPPER_COMMIT"
+          git -C arcli checkout --detach FETCH_HEAD
+          test "$(git -C arcli rev-parse HEAD)" = "$ASSETRIPPER_COMMIT"
+          python3 - <<'PY_PATCH'
+          from pathlib import Path
+          p = Path('arcli/src/AssetRipper.Tools.ExportRunner/CliExportExecutor.cs')
+          s = p.read_text(encoding='utf-8-sig')
+          old = '\t\tsettings.LoadFromDefaultPath();\n\t\treturn settings;'
+          new = (
+              '\t\tsettings.LoadFromDefaultPath();\n'
+              '\t\tsettings.ImportSettings.ScriptContentLevel = (AssetRipper.Import.Configuration.ScriptContentLevel)int.Parse(Environment.GetEnvironmentVariable("AR_SCRIPT_LEVEL") ?? "3");\n'
+              '\t\tif (settings.ImportSettings.ScriptContentLevel == AssetRipper.Import.Configuration.ScriptContentLevel.Level3)\n'
+              '\t\t{\n'
+              '\t\t\tAssetRipper.Import.Structure.Assembly.Managers.IL2CppManager.RecoveryOutputFormat = new Cpp2IL.Core.OutputFormats.AsmResolverDllOutputFormatIlRecovery();\n'
+              '\t\t}\n'
+              '\t\treturn settings;'
+          )
+          assert old in s, 'LoadSettings anchor not found'
+          p.write_text(s.replace(old, new, 1), encoding='utf-8-sig')
+          print('Patched CliExportExecutor.LoadSettings for AR_SCRIPT_LEVEL + Cpp2IL IL recovery')
+          PY_PATCH
+          # Replace the CLI's stale Apr 2026 vendored AssetRipper Source with upstream
+          # ds5678/AssetRipper at the pinned commit whose dependency set matches a
+          # Cpp2IL.Core build with working IL recovery and compatible AsmResolver/CIL.
+          mkdir -p arsrc
+          curl -fsSL --retry 5 --retry-delay 5 -o arsrc.tar.gz \
+            "https://github.com/ds5678/AssetRipper/archive/${ASSETRIPPER_UPSTREAM_COMMIT}.tar.gz"
+          tar -xzf arsrc.tar.gz -C arsrc --strip-components=1
+          test -f arsrc/Source/AssetRipper.Import/AssetRipper.Import.csproj
+          rm -rf arcli/vendor/assetripper/Source
+          cp -R arsrc/Source arcli/vendor/assetripper/Source
+          # Re-apply Meiko CLI-required customizations, pin Cpp2IL.Core 1.0.11 + CIL 1.3.2,
+          # and upgrade AssetRipper's stale ILSpy fork to ICSharpCode.Decompiler 11.3.0.10298
+          # (keep arcli/vendor/assetripper/nuget.config: it includes both SamboyDev and nuget.org).
+          python3 "$GITHUB_WORKSPACE/scripts/taming/apply_assetripper_overrides.py" arcli/vendor/assetripper/Source
+          grep -n -E 'AsmResolver.DotNet|AssetRipper.CIL|AssetRipper.Cpp2IL.Core|ICSharpCode.Decompiler' \
+            arcli/vendor/assetripper/Source/AssetRipper.Import/AssetRipper.Import.csproj \
+            arcli/vendor/assetripper/Source/AssetRipper.Processing/AssetRipper.Processing.csproj \
+            arcli/vendor/assetripper/Source/AssetRipper.SerializationLogic/AssetRipper.SerializationLogic.csproj \
+            arcli/vendor/assetripper/Source/AssetRipper.Export/AssetRipper.Export.csproj \
+            arcli/vendor/assetripper/Source/AssetRipper.AssemblyDumper.Recompiler/AssetRipper.AssemblyDumper.Recompiler.csproj
+          if grep -R -n 'AssetRipper.ICSharpCode.Decompiler' arcli/vendor/assetripper/Source --include='*.csproj'; then
+            echo 'stale AssetRipper.ICSharpCode.Decompiler package pin remains' >&2
+            exit 1
+          fi
+          grep -n -A12 'private static FullConfiguration LoadSettings' arcli/src/AssetRipper.Tools.ExportRunner/CliExportExecutor.cs
+          cd arcli
+          dotnet build AssetRipperCLI.slnx -c Release 2>&1 | tee "$GITHUB_WORKSPACE/arcli-build.log"
+          find . -name 'AssetRipper.Tools.ExportRunner.dll' -print
+
+      - name: Fetch and decrypt original Windows build
+        env:
+          SOURCE_URL: ${{ inputs.source_url }}
+          SOURCE_SHA256: ${{ inputs.source_sha256 }}
+          SOURCE_KEY: ${{ secrets.TAMING_SOURCE_KEY }}
+        run: |
+          set -euo pipefail
+          : > source-download.bin
+          IFS=',' read -ra SOURCE_URLS <<< "$SOURCE_URL"
+          n=0
+          for u in "${SOURCE_URLS[@]}"; do
+            n=$((n+1))
+            echo "Fetching part $n: $u" | tee -a fetch.log
+            if [[ "$u" == *"tmpfiles.org"* ]]; then
+              page="$(curl -fsSL --retry 5 --retry-delay 5 --retry-all-errors -A 'Mozilla/5.0' "$u" 2>>fetch.log || true)"
+              dl="$(printf '%s' "$page" | grep -oE 'https://tmpfiles\.org/dl/[^"]+' | head -n1 || true)"
+              if [ -z "$dl" ]; then
+                echo "ERROR: could not resolve tmpfiles direct link from $u" | tee -a fetch.log
+                exit 1
+              fi
+              echo "Resolved direct link: $dl" | tee -a fetch.log
+              u="$dl"
+            fi
+            curl -fL --retry 5 --retry-delay 10 --retry-all-errors -sS -o "source-part-${n}.bin" "$u" 2>&1 | tee -a fetch.log
+            ls -lh "source-part-${n}.bin" | tee -a fetch.log
+            cat "source-part-${n}.bin" >> source-download.bin
+            rm -f "source-part-${n}.bin"
+          done
+          ls -lh source-download.bin
+          if [ -n "${SOURCE_KEY:-}" ]; then
+            echo "Decrypting source archive with AES-256-GCM..."
+            node - <<'NODE'
+          const fs = require('fs');
+          const crypto = require('crypto');
+          const { pipeline } = require('stream/promises');
+          (async () => {
+            const src = 'source-download.bin';
+            const dst = 'taming-windows.tar.gz';
+            const pass = process.env.SOURCE_KEY;
+            if (!pass) throw new Error('SOURCE_KEY is empty');
+            const st = fs.statSync(src);
+            if (st.size < 48) throw new Error('encrypted source too small');
+            const fd = fs.openSync(src, 'r');
+            const header = Buffer.alloc(32);
+            fs.readSync(fd, header, 0, 32, 0);
+            fs.closeSync(fd);
+            if (header.subarray(0, 4).toString() !== 'TMG1') throw new Error('bad source archive magic');
+            const salt = header.subarray(4, 20);
+            const iv = header.subarray(20, 32);
+            const tag = Buffer.alloc(16);
+            const fd2 = fs.openSync(src, 'r');
+            fs.readSync(fd2, tag, 0, 16, st.size - 16);
+            fs.closeSync(fd2);
+            const key = crypto.scryptSync(pass, salt, 32);
+            const decipher = crypto.createDecipheriv('aes-256-gcm', key, iv);
+            decipher.setAuthTag(tag);
+            const rs = fs.createReadStream(src, { start: 32, end: st.size - 17 });
+            const ws = fs.createWriteStream(dst);
+            await pipeline(rs, decipher, ws);
+            console.log('Decrypted source archive:', fs.statSync(dst).size, 'bytes');
+          })().catch((err) => { console.error(err); process.exit(1); });
+          NODE
+            rm -f source-download.bin
+          else
+            echo "TAMING_SOURCE_KEY is not set; treating download as a plain tar.gz"
+            mv source-download.bin taming-windows.tar.gz
+          fi
+          echo "$SOURCE_SHA256  taming-windows.tar.gz" | shasum -a 256 -c - | tee source-sha256.txt
+          mkdir -p input
+          tar -xzf taming-windows.tar.gz -C input
+          echo '--- input tree ---' | tee input-list.txt
+          find input -maxdepth 2 -type f -exec ls -lh {} \; | tee -a input-list.txt | head -80
+          test -f 'input/GameAssembly.dll'
+          test -f 'input/The Taming Massage Parlor - Arin Demo.exe'
+          test -d 'input/The Taming Massage Parlor - Arin Demo_Data'
+
+      - name: Inspect game with AssetRipper
+        run: |
+          set -o pipefail
+          DLL="$(find arcli/artifacts/bin -name 'AssetRipper.Tools.ExportRunner.dll' | head -n 1)"
+          echo "DLL=$DLL"
+          dotnet "$DLL" inspect input 2>&1 | tee inspect.log
+
+      - name: Export full Unity project with Cpp2IL-recovered method bodies
+        run: |
+          set -o pipefail
+          DLL="$(find arcli/artifacts/bin -name 'AssetRipper.Tools.ExportRunner.dll' | head -n 1)"
+          echo "DLL=$DLL AR_SCRIPT_LEVEL=$AR_SCRIPT_LEVEL"
+          mkdir -p output
+          time dotnet "$DLL" export input \
+            --output output/taming \
+            --profile full-project \
+            --recursive-unpack off 2>&1 | tee export.log
+          grep -E 'Decompil|Key function addresses found|Skipping |Recover' export.log | tail -40 || true
+          # Guard against silent stub exports / whole-assembly decompile fallbacks.
+          # Fails on Dummy class placeholders, empty files, missing key scripts,
+          # the Cpp2IL 1.0.9 Letterbox16x9 static-field canary, or excessive ILSpy
+          # per-method decompile errors. Also reports Cpp2IL IL-quality counters.
+          python3 "$GITHUB_WORKSPACE/scripts/taming/verify_recovered_scripts.py" \
+            output/taming/ExportedProject/Assets/Scripts
+
+      - name: Summarize export
+        if: always()
+        run: |
+          set -uo pipefail
+          echo '--- output tree ---'
+          ls -la output 2>/dev/null || true
+          du -sh output/taming/* 2>/dev/null | sort -h | tail -30 || true
+          echo '--- summary.txt ---'
+          cat output/taming/summary.txt 2>/dev/null || true
+          echo '--- manifest head ---'
+          head -c 3000 output/taming/export-manifest.json 2>/dev/null || true
+          echo
+          echo '--- failed assets ---'
+          head -c 3000 output/taming/failed-assets.json 2>/dev/null || true
+          echo
+          echo '--- counts ---'
+          find output/taming -type f 2>/dev/null | wc -l || true
+          find output/taming/ExportedProject/Assets -name '*.cs' 2>/dev/null | wc -l || true
+          find output/taming/ExportedProject/Assets -name '*.unity' 2>/dev/null | wc -l || true
+          find output/taming/ExportedProject/Assets -name '*.prefab' 2>/dev/null | wc -l || true
+          find output/taming/ExportedProject/Assets -name '*.dll' 2>/dev/null | wc -l || true
+          echo '--- ExportedProject top-level ---'
+          ls -la output/taming/ExportedProject 2>/dev/null || true
+          ls -la output/taming/ExportedProject/Assets 2>/dev/null | head -60 || true
+          echo '--- Scripts sample ---'
+          find output/taming/ExportedProject/Assets/Scripts -maxdepth 3 -type f 2>/dev/null | head -60 || true
+          echo '--- Scripts body sample ---'
+          for f in $(find output/taming/ExportedProject/Assets/Scripts -name '*.cs' 2>/dev/null | head -3); do
+            echo "### $f"; head -80 "$f"; done || true
+          echo '--- log tail ---'
+          tail -100 export.log 2>/dev/null || true
+          echo '--- recovery markers ---'
+          grep -n -i -E 'recover|Cpp2IL|decompil|failed|exception|Access Violation' export.log 2>/dev/null | tail -80 || true
+
+      - name: Package export
+        if: always()
+        run: |
+          set -uo pipefail
+          mkdir -p dist
+          cp inspect.log export.log arcli-build.log fetch.log source-sha256.txt input-list.txt dist/ 2>/dev/null || true
+          cp output/taming/summary.txt output/taming/export-manifest.json output/taming/export-plan.json dist/ 2>/dev/null || true
+          cp output/taming/failed-assets.json dist/ 2>/dev/null || true
+          if [ -d output/taming/ExportedProject ]; then
+            (cd output/taming/ExportedProject && zip -qry "$GITHUB_WORKSPACE/dist/taming-scripts.zip" Assets/Scripts Assets/Plugins ProjectSettings Packages 2>/dev/null) || true
+            (cd output && zip -qry "$GITHUB_WORKSPACE/dist/taming-unity-export.zip" taming) || true
+          fi
+          ls -lh dist
+
+      - name: Upload export artifacts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: taming-unity-export
+          path: dist
+          if-no-files-found: warn
+          retention-days: 14
+          compression-level: 0
+
+      - name: Upload small scripts and logs bundle
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: taming-scripts
+          path: |
+            dist/taming-scripts.zip
+            dist/export.log
+            dist/summary.txt
+            dist/export-manifest.json
+            dist/arcli-build.log
+          if-no-files-found: warn
+          retention-days: 14

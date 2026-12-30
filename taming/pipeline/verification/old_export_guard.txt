@@ -1,0 +1,18 @@
+IL recovery script check: total=331 real=34 dummy=295 empty=2 throw_null=0 il_warn_files=24 il_warn_lines=946 method_missing_files=16 method_missing_lines=215 unmanaged_load_files=20 unmanaged_load_lines=512 indirect_jump_files=9 decompile_errors=0
+dummy sample: ['Assembly-CSharp/ActionEntryButton.cs', 'Assembly-CSharp/ActionListPanel.cs', 'Assembly-CSharp/ActionOrderManager.cs', 'Assembly-CSharp/ArinHonorific.cs', 'Assembly-CSharp/ArinIdleTalk.cs', 'Assembly-CSharp/ArinMood.cs', 'Assembly-CSharp/ArinNextPanel.cs', 'Assembly-CSharp/ArinRequest.cs', 'Assembly-CSharp/ArinSlapManager.cs', 'Assembly-CSharp/BodyPoseController.cs', 'Assembly-CSharp/BraPeekSlider.cs', 'Assembly-CSharp/BubbleLine.cs']
+empty: ['Assembly-CSharp/DemoShowcase.cs', 'Assembly-CSharp/Hstatus2Manager.cs']
+key script OK: Letterbox16x9.cs bytes=37537
+key script OK: ArinController.cs bytes=6975
+key script OK: DialogueManager.cs bytes=57871
+key script OK: PlayerData.cs bytes=11556
+VERDICT: FAIL
+  - whole-assembly decompile fallback detected: 295 Dummy class files (max 0)
+  - 2 empty script files (max 0)
+  - only 34 real scripts (need >=300)
+  - key script is Dummy class fallback: Hstatus1Manager.cs
+  - key script is empty: Hstatus2Manager.cs
+  - key script is empty: DemoShowcase.cs
+  - key script is Dummy class fallback: WRMY/Lobby/ChoiceOverlay.cs
+  - key script is Dummy class fallback: WRMY/Lobby/MeasureDatabasePage.cs
+  - key script is Dummy class fallback: WRMY/Lobby/MeasureDetailPage.cs
+  - Cpp2IL static-field canary present in Letterbox16x9.cs: TargetAspect = (float)... x1, (Letterbox16x9)TargetAspect x5

@@ -1,0 +1,23 @@
+IL recovery script check: total=386 real=386 dummy=0 empty=0 throw_null=0 il_warn_files=297 il_warn_lines=36064 method_missing_files=236 method_missing_lines=4255 unmanaged_load_files=269 unmanaged_load_lines=10276 indirect_jump_files=69 decompile_errors=7
+dummy sample: []
+empty: []
+decompile error methods:
+  DemoShowcase.cs: @060010FF DemoShowcase.<>c__DisplayClass69_0.<NewTextButton>b__0: Index was outside the bounds of the array.
+  Hstatus1Manager.cs: @06000165 Hstatus1Manager.CollectRows: Sequence contains no elements
+  Hstatus2Manager.cs: @06000171 Hstatus2Manager.CollectRows: Sequence contains no elements
+  Hstatus2Manager.cs: @06000172 Hstatus2Manager.AddSexTables: Sequence contains no elements
+  WRMY/Lobby/ChoiceOverlay.cs: @06000DA0 WRMY.Lobby.ChoiceOverlay.Show: Specified cast is not valid.
+  WRMY/Lobby/MeasureDatabasePage.cs: @06000F2B WRMY.Lobby.MeasureDatabasePage.Listen: Index was outside the bounds of the array.
+  WRMY/Lobby/MeasureDetailPage.cs: @06001AB2 WRMY.Lobby.MeasureDetailPage.<>c__DisplayClass78_0.<OnClick>b__0: Index was outside the bounds of the array.
+key script OK: Hstatus1Manager.cs bytes=11849
+key script OK: Hstatus2Manager.cs bytes=9560
+key script OK: DemoShowcase.cs bytes=186463
+key script OK: Letterbox16x9.cs bytes=49572
+key script OK: WRMY/Lobby/ChoiceOverlay.cs bytes=10091
+key script OK: WRMY/Lobby/MeasureDatabasePage.cs bytes=75767
+key script OK: WRMY/Lobby/MeasureDetailPage.cs bytes=218994
+key script OK: ArinController.cs bytes=8336
+key script OK: DialogueManager.cs bytes=66088
+key script OK: PlayerData.cs bytes=11361
+Cpp2IL Letterbox16x9 static-field canary: absent
+VERDICT: PASS
