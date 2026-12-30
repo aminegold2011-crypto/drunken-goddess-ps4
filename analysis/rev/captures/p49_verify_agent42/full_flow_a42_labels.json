@@ -1,0 +1,441 @@
+{
+  "schema": "dgps4.p49.label_check/1",
+  "path": "C:\\dgps4-a42\\work\\p49\\pub_full_flow_a",
+  "sig_dir": "C:\\dgps4-a42\\work\\p49\\owner37\\capture\\scenarios\\sigs",
+  "max_mad": 8.0,
+  "ref_shot": "36_level_result",
+  "screens": 48,
+  "labels_checked": 26,
+  "labels_ok": 12,
+  "labels_failed": 14,
+  "unmapped": 22,
+  "rows": [
+    {
+      "name": "01_lang_select",
+      "expected_sig": "lang_select",
+      "best_sig": "lang_select",
+      "best_mad": 1.625,
+      "mad_vs_ref": 48.056,
+      "expected_mad": 1.625,
+      "status": "ok"
+    },
+    {
+      "name": "02_boot_video_splash",
+      "expected_sig": "splash_alliance",
+      "best_sig": "splash_alliance",
+      "best_mad": 0.299,
+      "mad_vs_ref": 194.868,
+      "expected_mad": 0.299,
+      "status": "ok"
+    },
+    {
+      "name": "03_title",
+      "expected_sig": "title",
+      "best_sig": "title",
+      "best_mad": 4.056,
+      "mad_vs_ref": 42.035,
+      "expected_mad": 4.056,
+      "status": "ok"
+    },
+    {
+      "name": "04_difficulty",
+      "expected_sig": "difficulty",
+      "best_sig": "difficulty",
+      "best_mad": 2.5,
+      "mad_vs_ref": 38.868,
+      "expected_mad": 2.5,
+      "status": "ok"
+    },
+    {
+      "name": "05_opening_quote",
+      "expected_sig": "p49_opening_quote",
+      "best_sig": "p49_opening_quote",
+      "best_mad": 0.215,
+      "mad_vs_ref": 53.299,
+      "expected_mad": 0.215,
+      "status": "ok"
+    },
+    {
+      "name": "06_opening_cutscene_page",
+      "expected_sig": "p49_opening_cutscene",
+      "best_sig": "p49_opening_cutscene",
+      "best_mad": 5.917,
+      "mad_vs_ref": 44.09,
+      "expected_mad": 5.917,
+      "status": "ok"
+    },
+    {
+      "name": "07_skip_event_scenes_confirm",
+      "expected_sig": "skip_dialog",
+      "best_sig": "skip_dialog",
+      "best_mad": 1.375,
+      "mad_vs_ref": 45.333,
+      "expected_mad": 1.375,
+      "status": "ok"
+    },
+    {
+      "name": "08_bar_intro",
+      "expected_sig": "bar_intro",
+      "best_sig": "bar_intro",
+      "best_mad": 0.16,
+      "mad_vs_ref": 46.944,
+      "expected_mad": 0.16,
+      "status": "ok"
+    },
+    {
+      "name": "09_bar_free_roam",
+      "expected_sig": "bar_roam",
+      "best_sig": "bar_intro",
+      "best_mad": 0.924,
+      "mad_vs_ref": 46.792,
+      "expected_mad": 30.34,
+      "status": "mismatch"
+    },
+    {
+      "name": "10_bar_bartender",
+      "expected_sig": null,
+      "best_sig": "p49_opening_quote",
+      "best_mad": 0.438,
+      "mad_vs_ref": 53.951,
+      "status": "no_sig_mapping"
+    },
+    {
+      "name": "11_fam_intro_cg",
+      "expected_sig": "fam_talk",
+      "best_sig": "fam_talk",
+      "best_mad": 5.403,
+      "mad_vs_ref": 27.972,
+      "expected_mad": 5.403,
+      "status": "ok"
+    },
+    {
+      "name": "12_fam_choose_glasses",
+      "expected_sig": "choose_tutorial",
+      "best_sig": "choose_tutorial",
+      "best_mad": 3.979,
+      "mad_vs_ref": 17.958,
+      "expected_mad": 3.979,
+      "status": "ok"
+    },
+    {
+      "name": "13_fam_choose_pressed",
+      "expected_sig": null,
+      "best_sig": "choose_tutorial",
+      "best_mad": 3.514,
+      "mad_vs_ref": 17.785,
+      "status": "no_sig_mapping"
+    },
+    {
+      "name": "14_first_toast_glass",
+      "expected_sig": "toast_pre",
+      "best_sig": "toast_pre",
+      "best_mad": 1.236,
+      "mad_vs_ref": 22.347,
+      "expected_mad": 1.236,
+      "status": "ok"
+    },
+    {
+      "name": "15_first_toast_tutorial",
+      "expected_sig": null,
+      "best_sig": "toast_pre",
+      "best_mad": 12.576,
+      "mad_vs_ref": 21.549,
+      "status": "no_sig_mapping"
+    },
+    {
+      "name": "16_tutorial_first_toast_cutin",
+      "expected_sig": null,
+      "best_sig": "p49_opening_quote",
+      "best_mad": 13.167,
+      "mad_vs_ref": 58.319,
+      "status": "no_sig_mapping"
+    },
+    {
+      "name": "17_tutorial_story_line",
+      "expected_sig": null,
+      "best_sig": "skill_cutin",
+      "best_mad": 25.542,
+      "mad_vs_ref": 37.868,
+      "status": "no_sig_mapping"
+    },
+    {
+      "name": "18_tutorial_hand_hint",
+      "expected_sig": null,
+      "best_sig": "let_die_choice",
+      "best_mad": 13.16,
+      "mad_vs_ref": 49.396,
+      "status": "no_sig_mapping"
+    },
+    {
+      "name": "19_tutorial_skip_cg",
+      "expected_sig": null,
+      "best_sig": "let_die_choice",
+      "best_mad": 13.708,
+      "mad_vs_ref": 49.111,
+      "status": "no_sig_mapping"
+    },
+    {
+      "name": "20_turn1_board",
+      "expected_sig": "turn1_board",
+      "best_sig": "turn1_board",
+      "best_mad": 2.333,
+      "mad_vs_ref": 29.847,
+      "expected_mad": 2.333,
+      "status": "ok"
+    },
+    {
+      "name": "21_round_view_hand",
+      "expected_sig": "view_hand",
+      "best_sig": "turn1_board",
+      "best_mad": 2.264,
+      "mad_vs_ref": 30.583,
+      "expected_mad": 30.25,
+      "status": "mismatch"
+    },
+    {
+      "name": "22_round_bottle_select",
+      "expected_sig": null,
+      "best_sig": "glass_selected",
+      "best_mad": 3.021,
+      "mad_vs_ref": 30.41,
+      "status": "no_sig_mapping"
+    },
+    {
+      "name": "23_round_glass_pick",
+      "expected_sig": null,
+      "best_sig": "drink_cutin",
+      "best_mad": 4.979,
+      "mad_vs_ref": 1.319,
+      "status": "no_sig_mapping"
+    },
+    {
+      "name": "24_round_first_drink",
+      "expected_sig": null,
+      "best_sig": "p49_glass_reveal",
+      "best_mad": 3.611,
+      "mad_vs_ref": 4.271,
+      "status": "no_sig_mapping"
+    },
+    {
+      "name": "25_round_drink_locked",
+      "expected_sig": null,
+      "best_sig": "p49_glass_reveal",
+      "best_mad": 4.104,
+      "mad_vs_ref": 4.5,
+      "status": "no_sig_mapping"
+    },
+    {
+      "name": "26_round_toast_cg",
+      "expected_sig": null,
+      "best_sig": "p49_glass_reveal",
+      "best_mad": 5.597,
+      "mad_vs_ref": 2.021,
+      "status": "no_sig_mapping"
+    },
+    {
+      "name": "27_round_turn2_board",
+      "expected_sig": "turn2_board",
+      "best_sig": "drink_cutin",
+      "best_mad": 5.083,
+      "mad_vs_ref": 1.424,
+      "expected_mad": 29.229,
+      "status": "mismatch"
+    },
+    {
+      "name": "28_skill_pick_a_shot",
+      "expected_sig": "p49_pick_a_shot",
+      "best_sig": "p49_glass_reveal",
+      "best_mad": 3.535,
+      "mad_vs_ref": 3.361,
+      "expected_mad": 30.681,
+      "status": "mismatch"
+    },
+    {
+      "name": "29_skill_select_glasses",
+      "expected_sig": null,
+      "best_sig": "drink_cutin",
+      "best_mad": 5.632,
+      "mad_vs_ref": 1.847,
+      "status": "no_sig_mapping"
+    },
+    {
+      "name": "30_skill_glass_pick",
+      "expected_sig": null,
+      "best_sig": "drink_cutin",
+      "best_mad": 4.681,
+      "mad_vs_ref": 1.382,
+      "status": "no_sig_mapping"
+    },
+    {
+      "name": "31_skill_toast",
+      "expected_sig": null,
+      "best_sig": "drink_cutin",
+      "best_mad": 5.34,
+      "mad_vs_ref": 1.917,
+      "status": "no_sig_mapping"
+    },
+    {
+      "name": "32_skill_cheers",
+      "expected_sig": null,
+      "best_sig": "drink_cutin",
+      "best_mad": 4.611,
+      "mad_vs_ref": 0.993,
+      "status": "no_sig_mapping"
+    },
+    {
+      "name": "33_fam_drunk_reaction",
+      "expected_sig": null,
+      "best_sig": "drink_cutin",
+      "best_mad": 3.597,
+      "mad_vs_ref": 3.16,
+      "status": "no_sig_mapping"
+    },
+    {
+      "name": "34_fam_result_dialogue",
+      "expected_sig": null,
+      "best_sig": "drink_cutin",
+      "best_mad": 4.868,
+      "mad_vs_ref": 0.722,
+      "status": "no_sig_mapping"
+    },
+    {
+      "name": "35_round_closing_line",
+      "expected_sig": null,
+      "best_sig": "p49_glass_reveal",
+      "best_mad": 4.882,
+      "mad_vs_ref": 1.167,
+      "status": "no_sig_mapping"
+    },
+    {
+      "name": "36_level_result",
+      "expected_sig": "level_result",
+      "best_sig": "drink_cutin",
+      "best_mad": 5.035,
+      "mad_vs_ref": 0.0,
+      "expected_mad": 53.931,
+      "status": "mismatch"
+    },
+    {
+      "name": "37_postround_bar_scene",
+      "expected_sig": null,
+      "best_sig": "drink_cutin",
+      "best_mad": 3.799,
+      "mad_vs_ref": 2.472,
+      "status": "no_sig_mapping"
+    },
+    {
+      "name": "38_postround_dialogue",
+      "expected_sig": null,
+      "best_sig": "drink_cutin",
+      "best_mad": 5.521,
+      "mad_vs_ref": 1.431,
+      "status": "no_sig_mapping"
+    },
+    {
+      "name": "39_pause_menu",
+      "expected_sig": "p49_pause_menu",
+      "best_sig": "drink_cutin",
+      "best_mad": 3.819,
+      "mad_vs_ref": 3.34,
+      "expected_mad": 36.229,
+      "status": "mismatch"
+    },
+    {
+      "name": "40_settings_opened",
+      "expected_sig": "p49_settings_general",
+      "best_sig": "p49_glass_reveal",
+      "best_mad": 3.972,
+      "mad_vs_ref": 4.382,
+      "expected_mad": 37.625,
+      "status": "mismatch"
+    },
+    {
+      "name": "41_settings_sound",
+      "expected_sig": "p49_settings_sound",
+      "best_sig": "p49_glass_reveal",
+      "best_mad": 4.181,
+      "mad_vs_ref": 4.618,
+      "expected_mad": 36.368,
+      "status": "mismatch"
+    },
+    {
+      "name": "42_settings_language",
+      "expected_sig": "p49_settings_language",
+      "best_sig": "p49_glass_reveal",
+      "best_mad": 3.882,
+      "mad_vs_ref": 3.694,
+      "expected_mad": 33.562,
+      "status": "mismatch"
+    },
+    {
+      "name": "43_back_to_pause_menu",
+      "expected_sig": "p49_pause_menu",
+      "best_sig": "drink_cutin",
+      "best_mad": 5.465,
+      "mad_vs_ref": 1.778,
+      "expected_mad": 36.736,
+      "status": "mismatch"
+    },
+    {
+      "name": "44_bar_after_pause",
+      "expected_sig": "postround_bar",
+      "best_sig": "drink_cutin",
+      "best_mad": 5.229,
+      "mad_vs_ref": 1.653,
+      "expected_mad": 25.924,
+      "status": "mismatch"
+    },
+    {
+      "name": "45_bar_book_piles",
+      "expected_sig": "p49_book_piles",
+      "best_sig": "p49_glass_reveal",
+      "best_mad": 3.931,
+      "mad_vs_ref": 4.229,
+      "expected_mad": 44.91,
+      "status": "mismatch"
+    },
+    {
+      "name": "46_examine_prompt",
+      "expected_sig": "p49_examine_prompt",
+      "best_sig": "p49_glass_reveal",
+      "best_mad": 3.715,
+      "mad_vs_ref": 3.125,
+      "expected_mad": 40.854,
+      "status": "mismatch"
+    },
+    {
+      "name": "47_search_notes",
+      "expected_sig": "p49_notes",
+      "best_sig": "drink_cutin",
+      "best_mad": 5.5,
+      "mad_vs_ref": 1.354,
+      "expected_mad": 32.819,
+      "status": "mismatch"
+    },
+    {
+      "name": "48_search_notes_closed",
+      "expected_sig": null,
+      "best_sig": "drink_cutin",
+      "best_mad": 5.215,
+      "mad_vs_ref": 0.639,
+      "status": "no_sig_mapping"
+    }
+  ],
+  "errors": [
+    "09_bar_free_roam: shot does not match expected sig bar_roam (MAD 30.34 > 8.0)",
+    "21_round_view_hand: shot does not match expected sig view_hand (MAD 30.25 > 8.0)",
+    "27_round_turn2_board: shot does not match expected sig turn2_board (MAD 29.23 > 8.0)",
+    "28_skill_pick_a_shot: shot does not match expected sig p49_pick_a_shot (MAD 30.68 > 8.0)",
+    "36_level_result: shot does not match expected sig level_result (MAD 53.93 > 8.0)",
+    "39_pause_menu: shot does not match expected sig p49_pause_menu (MAD 36.23 > 8.0)",
+    "40_settings_opened: shot does not match expected sig p49_settings_general (MAD 37.62 > 8.0)",
+    "41_settings_sound: shot does not match expected sig p49_settings_sound (MAD 36.37 > 8.0)",
+    "42_settings_language: shot does not match expected sig p49_settings_language (MAD 33.56 > 8.0)",
+    "43_back_to_pause_menu: shot does not match expected sig p49_pause_menu (MAD 36.74 > 8.0)",
+    "44_bar_after_pause: shot does not match expected sig postround_bar (MAD 25.92 > 8.0)",
+    "45_bar_book_piles: shot does not match expected sig p49_book_piles (MAD 44.91 > 8.0)",
+    "46_examine_prompt: shot does not match expected sig p49_examine_prompt (MAD 40.85 > 8.0)",
+    "47_search_notes: shot does not match expected sig p49_notes (MAD 32.82 > 8.0)"
+  ],
+  "ok": false
+}

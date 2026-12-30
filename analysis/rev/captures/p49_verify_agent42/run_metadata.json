@@ -1,0 +1,133 @@
+{
+  "schema": "dgps4.p49.run_metadata/1",
+  "note": "Compact metadata for agent-42 independent fresh-launch runs on VM a42 (hostname runnervm4wwbs, console session 2). Raw PNGs stay outside git at the raw_run_dir paths listed here; trace.jsonl and result.json are copied verbatim (LF) into this evidence directory. pre_run.json is stored inline because run_capture.py wrote it with CRLF, which the repo .gitattributes (* text=auto eol=lf) would normalize to LF on commit; both raw and LF-normalized SHA-256 are recorded.",
+  "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "runs": {
+    "boot_title_a42_1024x576": {
+      "raw_run_dir": "C:\\dgps4-a42\\work\\p49\\runs\\boot_title_a",
+      "trace_file": "boot_title_a42_trace.jsonl",
+      "trace_bytes": 11168,
+      "trace_sha256": "065162c314a5880078878d9412df8c66081cfe2937c5db4d101cbb903ecfb80a",
+      "result_file": "boot_title_a42_result.json",
+      "result_bytes": 668,
+      "result_sha256": "047341ff039c7e6f55517a10c9b7e4640bf8992aede8b3d0bf7b7c78c1a90699",
+      "pre_run_raw": {
+        "bytes": 257,
+        "sha256": "e452e007d8a829f33750baf5482a7bcb3f6c7700eb01b76f363eaf7924f21c79",
+        "line_endings": "CRLF"
+      },
+      "pre_run_lf": {
+        "bytes": 250,
+        "sha256": "3b51c714aa5efc5605f40ef7f135a28d17f778191fbfd0830f92e3c10e797be5"
+      },
+      "pre_run_content": {
+        "userdata_dir": "C:\\Users\\runneradmin\\AppData\\LocalLow\\AllianceArts\\PUKEY_GODDESS_SHOT_TRICK",
+        "backup_dir": "C:\\dgps4-a42\\work\\p49\\runs\\boot_title_a\\userdata_backup",
+        "files": [],
+        "removed": [],
+        "pristine_before_run": true
+      },
+      "scenario_bytes": 1569,
+      "scenario_sha256": "b6fbe8b3c562f2f4dcf065fcad6a510deb0445d2b8c0fc84e1693f9e2b017b3a"
+    },
+    "boot_title_a42_960x540": {
+      "raw_run_dir": "C:\\dgps4-a42\\work\\p49\\runs\\boot_title_960x540",
+      "trace_file": "boot_title_a42_960x540_trace.jsonl",
+      "trace_bytes": 11151,
+      "trace_sha256": "a8adafd39c33d2f6f5bee54bcae9cc87c6ca95cf5cbe1905fb8b635fa3a7b3c5",
+      "result_file": "boot_title_a42_960x540_result.json",
+      "result_bytes": 673,
+      "result_sha256": "8e7ca8badcaf8ee49cb5cce31b2888778b329004eea05dd4a0e192c78121d442",
+      "pre_run_raw": {
+        "bytes": 620,
+        "sha256": "2bd8e64a9693e7656559aa2caa50c1d99c825e00151014141cab0d01a8196fcc",
+        "line_endings": "CRLF"
+      },
+      "pre_run_lf": {
+        "bytes": 599,
+        "sha256": "4e45531ec5f79f8cf4305dc01fc2cf6db2afc55b90c6ee385a708eb60ea588c3"
+      },
+      "pre_run_content": {
+        "userdata_dir": "C:\\Users\\runneradmin\\AppData\\LocalLow\\AllianceArts\\PUKEY_GODDESS_SHOT_TRICK",
+        "backup_dir": "C:\\dgps4-a42\\work\\p49\\runs\\boot_title_960x540\\userdata_backup",
+        "files": [
+          {
+            "name": "GameData.sav",
+            "bytes": 2190,
+            "sha256": "23df087b4446f6a474868b36a7ff99f0e52d41579a3f5a98e3d4dbf03fcce6c2"
+          },
+          {
+            "name": "SystemData.sav",
+            "bytes": 1866,
+            "sha256": "7f28e2308ec9b68e2b4735bce0e1529629639698708b70d2e517e0a81c67bcb0"
+          }
+        ],
+        "removed": [
+          "GameData.sav",
+          "SystemData.sav"
+        ],
+        "pristine_before_run": false
+      },
+      "scenario_bytes": 1568,
+      "scenario_sha256": "bf301379880482e705b2826fff077d88b87c0e8e79f4fe9048678056e4918aed"
+    },
+    "full_flow_a42_1024x576_published": {
+      "raw_run_dir": "C:\\dgps4-a42\\work\\p49\\pub_full_flow_a",
+      "trace_file": "full_flow_a42_trace.jsonl",
+      "trace_bytes": 74111,
+      "trace_sha256": "c9e2e4bba5b4681cc89dc984e5dba945c84533d044a724831ed4b278d105e668",
+      "result_file": "full_flow_a42_result.json",
+      "result_bytes": 1585,
+      "result_sha256": "5d186fb79c8b84bfb51ef285ad34729d21212a7fb0676412b71f73fec6621dab",
+      "pre_run_raw": {
+        "bytes": 440,
+        "sha256": "e06678d9a32e0ed6c8f6390ed5164aebdd76d6fe4db8caa0bdeab5c3ec0b6241",
+        "line_endings": "CRLF"
+      },
+      "pre_run_lf": {
+        "bytes": 425,
+        "sha256": "82d6b3f7cd9942e3da50c7caa5332af25e61f86e4f925aa4958a05432ae71dd2"
+      },
+      "pre_run_content": {
+        "userdata_dir": "C:\\Users\\runneradmin\\AppData\\LocalLow\\AllianceArts\\PUKEY_GODDESS_SHOT_TRICK",
+        "backup_dir": "C:\\dgps4-a42\\work\\p49\\runs\\full_flow_a\\userdata_backup",
+        "files": [
+          {
+            "name": "SystemData.sav",
+            "bytes": 1866,
+            "sha256": "7f28e2308ec9b68e2b4735bce0e1529629639698708b70d2e517e0a81c67bcb0"
+          }
+        ],
+        "removed": [
+          "SystemData.sav"
+        ],
+        "pristine_before_run": false
+      },
+      "scenario_bytes": 9464,
+      "scenario_sha256": "ceebcbe36bc224d36b6a65a00ccdaa4cf4512d57c71c6c946a5198879a766bbd",
+      "manifest_bytes": 38595,
+      "manifest_sha256": "f0572a7dce94943e333000d4b6f0cd216ac67eba89477d1439eeeeb3cdfab6ee"
+    }
+  },
+  "owner_working_tree_boot_title_bundle": {
+    "path_on_a42_copy": "C:\\dgps4-a42\\work\\p49\\owner37_boot_title",
+    "source": "scp copy of C:\\dgps4-a37\\repo\\analysis\\rev\\captures\\p49\\boot_title (working tree, not yet pushed at capture time)",
+    "manifest_sha256": "c6d6da70cd6eb259e547206dc01681bca0b7d358cc85062b73fd60051c31c734",
+    "manifest_pre_run_sha256_field": "be7e9bc5792f0b7dd1e13bbde88bb6a1d05e162fd8d3a87741f0fcaeee8288b8",
+    "pre_run_file_bytes": 247,
+    "pre_run_file_sha256": "5f4760f42cff976c746c73b9eb999a2d34c05536902d88bf1bac450f4dd81fa7",
+    "pre_run_line_endings": "LF",
+    "trace_sha256": "164314c3cb894e9f968540851a86c77707b13fcb137ee011c5aa7c3a2dcfee2a",
+    "trace_sha256_field": "164314c3cb894e9f968540851a86c77707b13fcb137ee011c5aa7c3a2dcfee2a",
+    "scenario_sha256": "b6fbe8b3c562f2f4dcf065fcad6a510deb0445d2b8c0fc84e1693f9e2b017b3a",
+    "scenario_sha256_field": "b6fbe8b3c562f2f4dcf065fcad6a510deb0445d2b8c0fc84e1693f9e2b017b3a",
+    "screens": 9,
+    "run_screens_total": 9,
+    "partial": false
+  },
+  "owner_tooling_scenarios": {
+    "boot_title_dsl_sha256": "b6fbe8b3c562f2f4dcf065fcad6a510deb0445d2b8c0fc84e1693f9e2b017b3a",
+    "full_flow_dsl_sha256": "ceebcbe36bc224d36b6a65a00ccdaa4cf4512d57c71c6c946a5198879a766bbd",
+    "sig_count": 47
+  }
+}

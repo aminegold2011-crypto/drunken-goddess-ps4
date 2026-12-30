@@ -1,0 +1,97 @@
+{
+  "schema": "dgps4.p49.label_check/1",
+  "path": "C:\\dgps4-a42\\work\\p49\\owner37_boot_title",
+  "sig_dir": "C:\\dgps4-a42\\work\\p49\\owner37\\capture\\scenarios\\sigs",
+  "max_mad": 8.0,
+  "ref_shot": "04_title",
+  "screens": 9,
+  "labels_checked": 9,
+  "labels_ok": 9,
+  "labels_failed": 0,
+  "unmapped": 0,
+  "rows": [
+    {
+      "name": "01_lang_select",
+      "expected_sig": "lang_select",
+      "best_sig": "lang_select",
+      "best_mad": 0.583,
+      "mad_vs_ref": 35.056,
+      "expected_mad": 0.583,
+      "status": "ok"
+    },
+    {
+      "name": "02_legal_notice",
+      "expected_sig": "legal_notice",
+      "best_sig": "legal_notice",
+      "best_mad": 0.91,
+      "mad_vs_ref": 35.944,
+      "expected_mad": 0.91,
+      "status": "ok"
+    },
+    {
+      "name": "03_splash_alliance",
+      "expected_sig": "splash_alliance",
+      "best_sig": "splash_alliance",
+      "best_mad": 0.146,
+      "mad_vs_ref": 207.465,
+      "expected_mad": 0.146,
+      "status": "ok"
+    },
+    {
+      "name": "04_title",
+      "expected_sig": "title",
+      "best_sig": "title",
+      "best_mad": 4.062,
+      "mad_vs_ref": 0.0,
+      "expected_mad": 4.062,
+      "status": "ok"
+    },
+    {
+      "name": "05_settings_general",
+      "expected_sig": "p49_settings_general",
+      "best_sig": "p49_settings_general",
+      "best_mad": 0.424,
+      "mad_vs_ref": 18.458,
+      "expected_mad": 0.424,
+      "status": "ok"
+    },
+    {
+      "name": "06_settings_sound",
+      "expected_sig": "p49_settings_sound",
+      "best_sig": "p49_settings_sound",
+      "best_mad": 1.361,
+      "mad_vs_ref": 16.097,
+      "expected_mad": 1.361,
+      "status": "ok"
+    },
+    {
+      "name": "07_settings_language",
+      "expected_sig": "p49_settings_language",
+      "best_sig": "p49_settings_language",
+      "best_mad": 1.326,
+      "mad_vs_ref": 18.028,
+      "expected_mad": 1.326,
+      "status": "ok"
+    },
+    {
+      "name": "08_back_to_title",
+      "expected_sig": "title",
+      "best_sig": "title",
+      "best_mad": 3.722,
+      "mad_vs_ref": 4.41,
+      "expected_mad": 3.722,
+      "status": "ok"
+    },
+    {
+      "name": "09_difficulty",
+      "expected_sig": "difficulty",
+      "best_sig": "difficulty",
+      "best_mad": 2.514,
+      "mad_vs_ref": 17.938,
+      "expected_mad": 2.514,
+      "status": "ok"
+    }
+  ],
+  "errors": [],
+  "ok": true
+}

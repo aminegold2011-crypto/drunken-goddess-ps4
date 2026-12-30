@@ -1,0 +1,59 @@
+{"schema":"dg.original.capture.v1","seq":1,"t_ms":153,"event":"env","host":"runnervm4wwbs","user":"runneradmin","session":2,"os":"Microsoft Windows NT 6.2.9200.0","clr":"4.0.30319.42000","exe":"C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe","exe_sha256":"9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082","scenario":"C:\\dgps4-a42\\work\\p49\\runs\\boot_title_960x540\\scenario.dsl","attach":false,"worker_version":"1.2"}
+{"schema":"dg.original.capture.v1","seq":2,"t_ms":160,"event":"set","key":"args","value":"-d3d11"}
+{"schema":"dg.original.capture.v1","seq":3,"t_ms":161,"event":"coords","width":1024,"height":576}
+{"schema":"dg.original.capture.v1","seq":4,"t_ms":313,"event":"launch","pid":2212,"args":"-d3d11 -AllowSoftwareRendering -windowed -ResX=960 -ResY=540 -WinX=0 -WinY=0","cwd":"C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK","exe":"C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe","exe_sha256":"9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"}
+{"schema":"dg.original.capture.v1","seq":5,"t_ms":567,"event":"window_found","hwnd":459488,"pid":2212,"title":"Drunken Goddess Reflux  ","wait_ms":253}
+{"schema":"dg.original.capture.v1","seq":6,"t_ms":2098,"event":"wait_screen","sig":"lang_select","max_mad":6,"mad":2.4722,"ok":true,"elapsed_ms":1528,"samples":3,"mean_luma":7.7576,"nonblack_pct":6.3704}
+{"schema":"dg.original.capture.v1","seq":7,"t_ms":2120,"event":"focus","ok":true}
+{"schema":"dg.original.capture.v1","seq":8,"t_ms":2125,"event":"focus","ok":true}
+{"schema":"dg.original.capture.v1","seq":9,"t_ms":3298,"event":"hover","x":420,"y":391,"client_x":394,"client_y":367,"screen_x":394,"screen_y":367,"title_after":"Drunken Goddess Reflux"}
+{"schema":"dg.original.capture.v1","seq":10,"t_ms":3413,"event":"wait_color","x":420,"y":391,"target":[224,27,97],"rgb":[218,0,76],"tol":45,"radius":4,"ok":true,"elapsed_ms":46,"samples":1}
+{"schema":"dg.original.capture.v1","seq":11,"t_ms":3924,"event":"sleep","requested_ms":500,"actual_ms":510}
+{"schema":"dg.original.capture.v1","seq":12,"t_ms":4143,"event":"screenshot","name":"01_lang_select","file":"screens/01_lang_select.png","sha256":"4f71cfe186b6284cae81f2dd1a6bf17778bc68defe9d2bc832ae567e289351e7","bytes":65796,"width":960,"height":540,"mean_luma":7.5042,"nonblack_pct":6.679,"color_classes":115,"capture_ms":161,"note":"","window_title":"Drunken Goddess Reflux","foreground":true}
+{"schema":"dg.original.capture.v1","seq":13,"t_ms":4148,"event":"marker","text":"language-select-visible"}
+{"schema":"dg.original.capture.v1","seq":14,"t_ms":4191,"event":"focus","ok":true}
+{"schema":"dg.original.capture.v1","seq":15,"t_ms":6406,"event":"click","x":420,"y":391,"client_x":394,"client_y":367,"screen_x":394,"screen_y":367,"mode":"sendinput","title_after":"Drunken Goddess Reflux"}
+{"schema":"dg.original.capture.v1","seq":16,"t_ms":6634,"event":"wait_screen","sig":"legal_notice","max_mad":6,"mad":3.7569,"ok":true,"elapsed_ms":227,"samples":1,"mean_luma":4.5286,"nonblack_pct":3.9352}
+{"schema":"dg.original.capture.v1","seq":17,"t_ms":7286,"event":"sleep","requested_ms":600,"actual_ms":651}
+{"schema":"dg.original.capture.v1","seq":18,"t_ms":7498,"event":"screenshot","name":"02_legal_notice","file":"screens/02_legal_notice.png","sha256":"b2d292646fdf0416b46101d3c4da997e18ac6d1bccec8d8a77d8a85533bb1aa0","bytes":36820,"width":960,"height":540,"mean_luma":7.2025,"nonblack_pct":4.7562,"color_classes":63,"capture_ms":186,"note":"","window_title":"Drunken Goddess Reflux","foreground":true}
+{"schema":"dg.original.capture.v1","seq":19,"t_ms":7499,"event":"marker","text":"legal-notice-visible"}
+{"schema":"dg.original.capture.v1","seq":20,"t_ms":11935,"event":"sleep","requested_ms":4000,"actual_ms":4436}
+{"schema":"dg.original.capture.v1","seq":21,"t_ms":12007,"event":"focus","ok":true}
+{"schema":"dg.original.capture.v1","seq":22,"t_ms":12182,"event":"key","key":"ENTER","vk":13,"hold_ms":80,"mode":"sendinput","title_after":"Drunken Goddess Reflux"}
+{"schema":"dg.original.capture.v1","seq":23,"t_ms":16728,"event":"wait_screen","sig":"splash_alliance","max_mad":10,"mad":0.1597,"ok":true,"elapsed_ms":4545,"samples":5,"mean_luma":248.9209,"nonblack_pct":100}
+{"schema":"dg.original.capture.v1","seq":24,"t_ms":16952,"event":"screenshot","name":"03_splash_alliance","file":"screens/03_splash_alliance.png","sha256":"5228d2f6f6cd7ae35ca13078b05d2a399b475c92f5d018a14c9ef68e9d81861e","bytes":71475,"width":960,"height":540,"mean_luma":248.9209,"nonblack_pct":100,"color_classes":60,"capture_ms":186,"note":"","window_title":"Drunken Goddess Reflux","foreground":true}
+{"schema":"dg.original.capture.v1","seq":25,"t_ms":16952,"event":"marker","text":"boot-video-alliance-splash"}
+{"schema":"dg.original.capture.v1","seq":26,"t_ms":16952,"event":"focus","ok":true}
+{"schema":"dg.original.capture.v1","seq":27,"t_ms":19693,"event":"click","x":937,"y":547,"client_x":878,"client_y":513,"screen_x":878,"screen_y":513,"mode":"sendinput","title_after":"Drunken Goddess Reflux"}
+{"schema":"dg.original.capture.v1","seq":28,"t_ms":22023,"event":"wait_screen","sig":"title","max_mad":6,"mad":3.0069,"ok":true,"elapsed_ms":2316,"samples":2,"mean_luma":40.2035,"nonblack_pct":92.0123}
+{"schema":"dg.original.capture.v1","seq":29,"t_ms":23443,"event":"sleep","requested_ms":1200,"actual_ms":1363}
+{"schema":"dg.original.capture.v1","seq":30,"t_ms":24930,"event":"screenshot","name":"04_title","file":"screens/04_title.png","sha256":"c0c998c67ce8770a6d0fbec9bee3cfc79e426449c536479ccb180e42e0f7e25f","bytes":634023,"width":960,"height":540,"mean_luma":41.7557,"nonblack_pct":92.0957,"color_classes":398,"capture_ms":1416,"note":"","window_title":"Drunken Goddess Reflux","foreground":true}
+{"schema":"dg.original.capture.v1","seq":31,"t_ms":24931,"event":"marker","text":"title-visible"}
+{"schema":"dg.original.capture.v1","seq":32,"t_ms":28036,"event":"sleep","requested_ms":3000,"actual_ms":3105}
+{"schema":"dg.original.capture.v1","seq":33,"t_ms":28036,"event":"focus","ok":true}
+{"schema":"dg.original.capture.v1","seq":34,"t_ms":31157,"event":"click","x":512,"y":413,"client_x":480,"client_y":387,"screen_x":480,"screen_y":387,"mode":"sendinput","title_after":"Drunken Goddess Reflux"}
+{"schema":"dg.original.capture.v1","seq":35,"t_ms":31694,"event":"wait_screen","sig":"settings","max_mad":8,"mad":1.7639,"ok":true,"elapsed_ms":536,"samples":1,"mean_luma":35.036,"nonblack_pct":63.5463}
+{"schema":"dg.original.capture.v1","seq":36,"t_ms":32760,"event":"sleep","requested_ms":800,"actual_ms":1066}
+{"schema":"dg.original.capture.v1","seq":37,"t_ms":33449,"event":"screenshot","name":"05_settings_general","file":"screens/05_settings_general.png","sha256":"b165fe139d371a232959feb54a697c38d81c197c1b0d59253c34c912406ec739","bytes":397232,"width":960,"height":540,"mean_luma":35.4771,"nonblack_pct":64.4691,"color_classes":104,"capture_ms":651,"note":"","window_title":"Drunken Goddess Reflux","foreground":true}
+{"schema":"dg.original.capture.v1","seq":38,"t_ms":33449,"event":"focus","ok":true}
+{"schema":"dg.original.capture.v1","seq":39,"t_ms":35642,"event":"click","x":512,"y":165,"client_x":480,"client_y":155,"screen_x":480,"screen_y":155,"mode":"sendinput","title_after":"Drunken Goddess Reflux"}
+{"schema":"dg.original.capture.v1","seq":40,"t_ms":38218,"event":"sleep","requested_ms":2500,"actual_ms":2575}
+{"schema":"dg.original.capture.v1","seq":41,"t_ms":38660,"event":"screenshot","name":"06_settings_sound","file":"screens/06_settings_sound.png","sha256":"f5ed9afb8e46bafda05835989c89adc1c11dba703315e24a58f0dbce1495fac9","bytes":422351,"width":960,"height":540,"mean_luma":39.0916,"nonblack_pct":76.679,"color_classes":123,"capture_ms":412,"note":"","window_title":"Drunken Goddess Reflux","foreground":true}
+{"schema":"dg.original.capture.v1","seq":42,"t_ms":38679,"event":"focus","ok":true}
+{"schema":"dg.original.capture.v1","seq":43,"t_ms":41281,"event":"click","x":800,"y":165,"client_x":750,"client_y":155,"screen_x":750,"screen_y":155,"mode":"sendinput","title_after":"Drunken Goddess Reflux"}
+{"schema":"dg.original.capture.v1","seq":44,"t_ms":44180,"event":"sleep","requested_ms":2500,"actual_ms":2898}
+{"schema":"dg.original.capture.v1","seq":45,"t_ms":44772,"event":"screenshot","name":"07_settings_language","file":"screens/07_settings_language.png","sha256":"f6f6411b4c39a0abb4548d9ddbba1401a61ea16fdb6d3a1cd7848cb6c334b188","bytes":467442,"width":960,"height":540,"mean_luma":41.7877,"nonblack_pct":82.6883,"color_classes":115,"capture_ms":584,"note":"","window_title":"Drunken Goddess Reflux","foreground":true}
+{"schema":"dg.original.capture.v1","seq":46,"t_ms":44774,"event":"focus","ok":true}
+{"schema":"dg.original.capture.v1","seq":47,"t_ms":47757,"event":"click","x":864,"y":480,"client_x":810,"client_y":450,"screen_x":810,"screen_y":450,"mode":"sendinput","title_after":"Drunken Goddess Reflux"}
+{"schema":"dg.original.capture.v1","seq":48,"t_ms":49200,"event":"wait_screen","sig":"title","max_mad":6,"mad":4.6319,"ok":true,"elapsed_ms":1420,"samples":1,"mean_luma":41.7196,"nonblack_pct":92.0586}
+{"schema":"dg.original.capture.v1","seq":49,"t_ms":50552,"event":"sleep","requested_ms":800,"actual_ms":1338}
+{"schema":"dg.original.capture.v1","seq":50,"t_ms":51251,"event":"screenshot","name":"08_back_to_title","file":"screens/08_back_to_title.png","sha256":"e32a7ecec7280a0d2b774d8b4c8c624adef519f07600749a6f7faf1fcd1f66ca","bytes":662409,"width":960,"height":540,"mean_luma":42.0273,"nonblack_pct":92.0525,"color_classes":383,"capture_ms":644,"note":"","window_title":"Drunken Goddess Reflux","foreground":true}
+{"schema":"dg.original.capture.v1","seq":51,"t_ms":54419,"event":"sleep","requested_ms":3000,"actual_ms":3157}
+{"schema":"dg.original.capture.v1","seq":52,"t_ms":54458,"event":"focus","ok":true}
+{"schema":"dg.original.capture.v1","seq":53,"t_ms":57277,"event":"click","x":512,"y":344,"client_x":480,"client_y":322,"screen_x":480,"screen_y":322,"mode":"sendinput","title_after":"Drunken Goddess Reflux"}
+{"schema":"dg.original.capture.v1","seq":54,"t_ms":57815,"event":"wait_screen","sig":"difficulty","max_mad":6,"mad":3.4306,"ok":true,"elapsed_ms":537,"samples":1,"mean_luma":35.5442,"nonblack_pct":68.1173}
+{"schema":"dg.original.capture.v1","seq":55,"t_ms":59026,"event":"sleep","requested_ms":800,"actual_ms":1204}
+{"schema":"dg.original.capture.v1","seq":56,"t_ms":59699,"event":"screenshot","name":"09_difficulty","file":"screens/09_difficulty.png","sha256":"8cfd6b81163c02856cc5c7ab56d4527b6f3e2535a78bbcb0ce6e2e305618bc3e","bytes":474254,"width":960,"height":540,"mean_luma":35.3251,"nonblack_pct":67.1265,"color_classes":103,"capture_ms":625,"note":"","window_title":"Drunken Goddess Reflux","foreground":true}
+{"schema":"dg.original.capture.v1","seq":57,"t_ms":59700,"event":"marker","text":"new-game-difficulty-visible"}
+{"schema":"dg.original.capture.v1","seq":58,"t_ms":59879,"event":"kill","pid":2212}
+{"schema":"dg.original.capture.v1","seq":59,"t_ms":59880,"event":"run_end","status":"ok","steps":48,"failures":0,"elapsed_ms":59880}
