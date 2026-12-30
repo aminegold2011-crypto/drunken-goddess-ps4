@@ -1,0 +1,60 @@
+{
+  "task": "tam02",
+  "agent": "agent-6",
+  "role": "helper",
+  "slice": "IL-recovery repair batch (incremental): Hstatus2Manager.cs (first); more files follow in later commits",
+  "branch": "agent-6/help-tam02",
+  "baseline": {
+    "description": "NEW IL-recovery export (Cpp2IL 1.0.11 + ILSpy 11.3) from GitHub Actions run 52768422933; integrated tree = owner checkpoint 3 (720b2fe) + merged helper overrides, 16,412 errors / 265 files (raw slice: Hstatus2 1 err, Hstatus1 4, DemoShowcase 575, ChangingRoom 422, MeasureDatabase 126, MeasureDetail 394, Xwitter 57).",
+    "run_id": 52768422933,
+    "recovered_assembly": {
+      "Assembly-CSharp.dll": 3724800,
+      "sha256": "2b28d3016b0c2fdfa91c6be8b4d6a93bd07c0222724f1fc929c0a7995c6c3f8d",
+      "cpp2il_version": "1.0.11"
+    }
+  },
+  "files": [
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/Hstatus2Manager.cs",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Hstatus2Manager.cs",
+      "action": "replace",
+      "bytes": 10451,
+      "sha256": "66b7de4ea09488b9962574a7c612f0585fb7f43cab4e499d1ee36840072462f7",
+      "source_basis": "Recovered IL (Cpp2IL dump Hstatus2Manager.il) for CollectRows (@06000171), AddSexTables (@06000172) and captured local functions g__Add|26_0 / g__T|27_0 / g__N|27_1 / g__Section|27_2 / g__Cols|27_3; converted to private methods Add/Cols and static AddSexTables. Real localized string keys (hstatus2.label.fetishism, hs.col.first/recent/total/count/amount, hs.oral/sex/anal/orgasm/orgasm.recent, hs.cum.mouth/pussy/anal/skin, ml), real PlayerData fields (unlockedFetishes, oralCount, sexCount, analExperience, orgasms, hsCumCount, hsCumMl), RVA float arrays (140,230,190,110,110) and (170,140,120,120,120) read from recovered DLL FieldRVA table. Dropped Cpp2IL NoteDecompilerIssue noise. Rest of file unchanged from raw export.",
+      "hypotheses": [
+        "CollectRows obtains PlayerData via DataManager.instance.nowPlayer (IL player-load operands were replaced by 'Unmanaged memory load' noise; only DataManager.instance is the static accessor in this codebase).",
+        "Fetish loop fallback language column is index 2 (same as StatusText convention) when label[lang] is empty; dedup via HashSet<int> corresponds to IL HashSet<int> local.",
+        "Title markup '<color=#E0538E><size=26>' + title + '</size></color>' reconstructs the two string.Concat sequences and FetishTitleColor const.",
+        "Divide layout widths: first table cell = (contentWidth 590 - label1 - 100) / 2 with fixed 100 total column; second table recent = 590 - label2 - 100; third table half = (590 - label2) / 2 (float constants recovered from IL, exact rounding may differ by layout style but structurally identical).",
+        "Third table row amount formats as hsCumMl[i] + \"ml\" and recent orgasm string is UIText.Get(\"hs.orgasm.recent\", lang) when orgasms > 0 else \"-\"."
+      ],
+      "raw_baseline": {
+        "path": "ExportedProject/Assets/Scripts/Assembly-CSharp/Hstatus2Manager.cs",
+        "bytes": 9863,
+        "sha256": "93a6149b86c4c2a173b2df2904b51f7f692139cf728052f234a0b99b14ce053a",
+        "recovery_markers": {
+          "dummy_class": 0,
+          "il_warn": 4,
+          "method_not_found": 0,
+          "note_decompiler_issue": 0,
+          "throw_null": 0,
+          "ilspy_failed": 2
+        }
+      },
+      "override_recovery_markers": {
+        "dummy_class": 0,
+        "il_warn": 4,
+        "method_not_found": 0,
+        "note_decompiler_issue": 0,
+        "throw_null": 0,
+        "ilspy_failed": 0
+      },
+      "compile": {
+        "errors_before": 1,
+        "errors_after": 0,
+        "warnings_after": 0,
+        "harness": "C:\\taming\\tools\\compile_acs.py on integrated tree copy (integ3), 388 files, 168 refs"
+      }
+    }
+  ]
+}
