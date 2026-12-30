@@ -215,6 +215,59 @@ Observed in `evidence/integration-audit-4fcdb10.json` (52,986 B sha256
   `52746669712` vs overlay baseline run `52768422933`), and
   `F-CI-OVERLAY-NOT-LANDED` (medium: `taming-overrides/` has only `README.md`).
 
+## 7. Session-resume revalidation (2026-12-30T15:25Z)
+
+Upstream heads were re-checked: DG `origin/main` `b4cdd43c`, owner
+`origin/agent-56/tam04` `a794459a`, public CI `main` `4fcdb108` (all
+unchanged from sections 1-6). Fresh end-to-end rerun on a newly downloaded
+outer artifact zip (271,248,264 B, sha256
+`20a5779e27d13eb9d9e7df1b97ac56b80a718c53f36a14b5eeb2b5d39c4a7b30`; inner
+`taming-unity-export.zip` 268,010,617 B, sha256
+`b9872116f046af6109ef0050efe868809b188ffdb80b52baeef04c53f0797a02`) and a
+fresh CI clone at `4fcdb108`:
+
+* `prepare_project.py@4fcdb10`: `Prepared UnityProject: 386 scripts, 24 plugin
+  DLLs, 9 scenes, Unity 6000.0.85f1`, `extracted=7194 dropped=5
+  plugin_metas_patched=24`, 7,190 files.
+* Unpatched owner `a794459a` overlay: apply `files=96 bytes=927819`; validator
+  `2 error(s), 1 warning(s)` including
+  `duplicate exported file must be dropped: Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs.meta`;
+  owner verifier `FAIL (95 checks, 1 failures, cs=396 ...)` with
+  `scripts.zero_byte_has_meta: None`; `check_ci_overlay_compat.py` FAIL with
+  `overlay_files=96 bytes=927819 adds=68 replaces=28 merged_cs=396
+  missing_cs_meta=0 orphan_cs_meta=1 zero_byte_cs=0 duplicate_guid=0` and 3
+  errors.
+* `git -C C:\taming\wt-owner-latest apply --check` and apply of
+  `owner_ci_4fcdb10_fix.patch`: rc=0; 5 files changed (delete orphan meta +
+  `README.md`, `manifest.json`, `build_patch.py`, `verify_project.py`).
+  Resulting hashes matched section 4 exactly (`manifest.json` `aaf806a0...`,
+  `README.md` `a096d6bf...`, `build_patch.py` `5dfc92a9...`,
+  `verify_project.py` `e398fee7...`).
+* Fixed overlay on fresh `proj-main` copy: apply `files=95 bytes=927541`;
+  validator `1 error(s), 1 warning(s)` (upstream 6-file IL markers + 59 dummy
+  shaders only); owner verifier `PASS (96 checks, 0 failures, cs=396
+  plugin_dlls=24 scenes=9)`, `missing_cs_meta=0 meta_files=3619
+  massage_sha256=21fa84cb...`, rc=0; `check_ci_overlay_compat.py` PASS
+  (`overlay_files=95 bytes=927541 adds=67 replaces=28 merged_cs=396
+  missing_cs_meta=0 orphan_cs_meta=0 zero_byte_cs=0 duplicate_guid=0`), rc=0;
+  `--self-test` 4/4 true.
+* `build_patch.py C:\taming\proj-main C:\taming\overlay-latest-regen`:
+  `build_patch OK: files=95 bytes=927541 missing_meta=67 plugin_metas=24
+  existing_meta_verified=329 scene_sha256=21fa84cb...`; vs patched overlay
+  96 shared files with 0 differing (regen 96 files = 95 payload + manifest,
+  owner-fixed 97 = + README).
+* Second apply of the fixed overlay to `proj-fixed`: rc=0, same 7,257 files /
+  406,099,513 B and identical full-tree digest before and after
+  (`071c433546856c36ea452f7c814169622e0522a11c01a677ac659d4b6251c0b1`,
+  this rerun's digest construction includes relative paths).
+* `audit_tam04_integration.py` rerun with
+  `--owner-ref origin/agent-56/tam04 --ci-declared-ref 8a37e22`: reproduced
+  `integration-audit-4fcdb10.json` byte-for-byte, sha256
+  `faa93cad87d61ceea91b60d59037f5c214832022d4714650bfc3fc2c70e9d18e`;
+  `findings=3` (`F-CURRENT-CI-ORPHAN-META`, `F-CI-WORKFLOW-RUN-PIN`,
+  `F-CI-OVERLAY-NOT-LANDED`), reference integrity `unresolved_guids=0`,
+  `dangling=0`, scene `m_Script` `dll=2178 cs=504`.
+
 ## Limits
 
 * No Unity 6000.0.85f1 editor/import/compile or `iOSBuild.PrepareProject` was

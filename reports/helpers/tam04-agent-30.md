@@ -136,6 +136,27 @@ editor. Full commands and outputs are in
 * No secret/token or original binary assets are present in this slice; files
   are patch/JSON/Python/Markdown only.
 
+### Session-resume revalidation
+
+After session resume (2026-12-30T15:25Z) the existing branch head `d917875`
+was re-checked against unchanged upstream heads (`origin/main` `b4cdd43c`,
+`origin/agent-56/tam04` `a794459a`, public CI `main` `4fcdb108`). Fresh full
+reproduction on this RDP: artifact `18249570915` outer sha256 `20a5779e...`
+(271,248,264 B) / inner export zip sha256 `b9872116...` (268,010,617 B);
+`prepare_project.py@4fcdb10` gave `386 scripts, dropped=5`; the unpatched owner
+overlay (`96 files / 927,819 B`) reproduced the 2-error validator,
+`scripts.zero_byte_has_meta` verifier failure and checker FAIL (3 errors).
+`git apply --check` and apply of `owner_ci_4fcdb10_fix.patch` on owner
+`a794459a` returned 0; the fixed overlay (`95 files / 927,541 B`) gave owner
+verifier `PASS (96 checks, 0 failures)`, validator 1 error / 1 warning
+(upstream only) and checker PASS. `build_patch.py` regeneration matched the
+patched overlay byte-for-byte (96 shared files, 0 differing, only `README.md`
+not emitted), a second overlay apply was idempotent (7,257 files,
+406,099,513 B, full-tree digest unchanged), and
+`audit_tam04_integration.py` reproduced the committed
+`integration-audit-4fcdb10.json` byte-for-byte (sha256
+`faa93cad87d61ceea91b60d59037f5c214832022d4714650bfc3fc2c70e9d18e`).
+
 ## Handoff / Next steps
 
 1. Owner/integrator: apply
