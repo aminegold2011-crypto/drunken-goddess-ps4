@@ -143,7 +143,7 @@
       "pass": true,
       "returncode": 0,
       "stderr": "",
-      "stdout": "VALID trace=C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\a9_chk_4838\\run1\\trace.jsonl records=732 source=port scenario=p20.full_playthrough screens=boot,title,menu,bar_round,gameplay,search,result,save,load,settings,pause,video sha256=8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8"
+      "stdout": "VALID trace=C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\a9_chk_final\\run1\\trace.jsonl records=732 source=port scenario=p20.full_playthrough screens=boot,title,menu,bar_round,gameplay,search,result,save,load,settings,pause,video sha256=8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8"
     },
     "p20_profile": {
       "body_records": 730,
@@ -803,11 +803,11 @@
   "repo": "C:\\dgps4-a9\\repo",
   "runs": [
     {
-      "dir": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\a9_chk_4838\\run1",
+      "dir": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\a9_chk_final\\run1",
       "records": 732,
       "returncode": 0,
       "stderr": "",
-      "stdout": "ok=1 records=732 body_records=730 final_tick=2674 final_screen=load sha256=8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8 trace=C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\a9_chk_4838\\run1/trace.jsonl",
+      "stdout": "ok=1 records=732 body_records=730 final_tick=2674 final_screen=load sha256=8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8 trace=C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\a9_chk_final\\run1/trace.jsonl",
       "summary": {
         "body_records": 730,
         "counters": {
@@ -864,16 +864,16 @@
         ],
         "sha256": "8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8"
       },
-      "trace": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\a9_chk_4838\\run1\\trace.jsonl",
+      "trace": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\a9_chk_final\\run1\\trace.jsonl",
       "trace_bytes": 99102,
       "trace_sha256": "8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8"
     },
     {
-      "dir": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\a9_chk_4838\\run2",
+      "dir": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\a9_chk_final\\run2",
       "records": 732,
       "returncode": 0,
       "stderr": "",
-      "stdout": "ok=1 records=732 body_records=730 final_tick=2674 final_screen=load sha256=8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8 trace=C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\a9_chk_4838\\run2/trace.jsonl",
+      "stdout": "ok=1 records=732 body_records=730 final_tick=2674 final_screen=load sha256=8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8 trace=C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\a9_chk_final\\run2/trace.jsonl",
       "summary": {
         "body_records": 730,
         "counters": {
@@ -930,17 +930,14 @@
         ],
         "sha256": "8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8"
       },
-      "trace": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\a9_chk_4838\\run2\\trace.jsonl",
+      "trace": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\a9_chk_final\\run2\\trace.jsonl",
       "trace_bytes": 99102,
       "trace_sha256": "8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8"
     }
   ],
   "schema": "dgps4.p20-agent9-host-integration/2",
   "source_state": {
-    "dirty": [
-      " M tests/parity/test_p20_agent9_host_integration.py",
-      " M tools/parity/p20_agent9_host_integration_check.py"
-    ],
+    "dirty": [],
     "file_sha256": {
       "CMakeLists.txt": "9f400d725a6240edf512f3ce8deb5788ce9c4ab8862700868f70f47c34bf9b14",
       "analysis/parity/p20_av_cue_table.json": "5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052",
@@ -953,7 +950,7 @@
       "tests/playthrough/CMakeLists.txt": "30d58b39418398b73e22a2cd674bd124834e7027baf53abbd310cdf86ef6d6b1",
       "tools/parity/p20_trace_tool.py": "2c32454a60b342bf9d1e600679cdfb24dfb84931ec4ac7e26243b6913809d708"
     },
-    "head": "b840e0a502524b5ee4780704f99c7a7b44910195"
+    "head": "2845f081563e9ed6abaeab71708451d514072a4a"
   },
   "tool": "tools/parity/p20_agent9_host_integration_check.py",
   "warnings": [

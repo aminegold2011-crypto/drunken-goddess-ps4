@@ -111,9 +111,11 @@ owner files (`src/playthrough/**`, `docs/parity_playthrough.md`,
   header/property-order/values tamper negatives, truncated GVAS, fixture
   byte-match, INI rules, post-p86/pre-p86/mismatch scoring cases, docs stale /
   negated-history / missing-token cases.
-- Refreshed `analysis/parity/p20_agent9_host_integration.json` with the
-  schema-2 evidence from two fresh runs on a clean tree at `48388701`
-  (source state, binaries sha256, per-check results, gaps=[], warnings).
+- Refreshed `analysis/parity/p20_agent9_host_integration.json` (32,581 B,
+  sha256 `8cbf74523696348d3a17709b564b2804191814a8fc6a906e25107b4107a08d15`)
+  with the schema-2 evidence from two fresh runs on a clean tree at helper
+  commit `2845f081` (source_state dirty=[], binaries sha256, per-check
+  results, gaps=[], warnings).
 - Removed stale `analysis/parity/p20_agent9_trace_pre_p86.jsonl` (pre-GVAS
   730-record helper copy); the owner-committed 732-record trace is now landed
   and verified byte-identical to reproduction.
@@ -168,8 +170,11 @@ All commands from `C:\dgps4-a9` with `$env:PYTHONUTF8="1"`:
    a35c7023 earlier in session, which failed only `scoring_p86` and
    `docs_consistency` with gaps `pre_p86_scoring_result_rows`,
    `docs_parity_playthrough_stale`, confirming gap detection).
-9. Evidence refreshed on clean tree: `analysis/parity/p20_agent9_host_integration.json`
-   (source_state dirty=[] at verification; passed to `validate p20 --agent 9 --helper`).
+9. Evidence refreshed on clean tree (commit `2845f081`, `source_state.dirty=[]`):
+   `analysis/parity/p20_agent9_host_integration.json` 32,581 B sha256
+   `8cbf74523696348d3a17709b564b2804191814a8fc6a906e25107b4107a08d15`,
+   `pass=true`, 13 checks, `gaps=[]`; then checked with
+   `python bin\fleet-board.py validate p20 --agent 9 --helper`.
 
 ## Handoff / Next steps
 
