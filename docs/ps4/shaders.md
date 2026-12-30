@@ -264,10 +264,10 @@ same three s06 `.sb` shaders. Expected stdout (exit code 0; `text_quads`
 counts are `20+22` per frame):
 
 ```text
-ui2d: backend=ps4-gnm 1920x1080 frames=2
-ui2d: frame 0 presented (frame_index=1 draw_calls=45 triangles=90 total_draws=45 text_quads=20+22 uploads=2 checker_updates=0 rejected=0)
-ui2d: frame 1 presented (frame_index=2 draw_calls=45 triangles=90 total_draws=90 text_quads=20+22 uploads=0 checker_updates=1 rejected=0)
-ui2d: RESULT PASS
+ui_2d: backend=ps4-gnm 1920x1080 frames=2
+ui_2d: frame 0 presented (frame_index=1 draw_calls=45 triangles=90 total_draws=45 text_quads=20+22 uploads=2 checker_updates=0 rejected=0)
+ui_2d: frame 1 presented (frame_index=2 draw_calls=45 triangles=90 total_draws=90 text_quads=20+22 uploads=0 checker_updates=1 rejected=0)
+ui_2d: RESULT PASS
 ```
 
 Expected frame on screen (frame 0 vs frame 1 differ only in the checker

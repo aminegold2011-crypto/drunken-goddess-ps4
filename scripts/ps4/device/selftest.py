@@ -24,6 +24,7 @@ import sys
 import tempfile
 import threading
 import time
+import zlib
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -72,6 +73,93 @@ def wait_for(predicate, timeout: float = 3.0) -> bool:
             return True
         time.sleep(0.02)
     return bool(predicate())
+
+
+def make_png(width: int = 2, height: int = 2) -> bytes:
+    """Build a small structurally valid RGB PNG fixture (CRCs + zlib IDAT)."""
+    def chunk(tag: bytes, payload: bytes) -> bytes:
+        crc = zlib.crc32(tag + payload) & 0xFFFFFFFF
+        return struct.pack(">I", len(payload)) + tag + payload + struct.pack(">I", crc)
+
+    ihdr = struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0)
+    raw = b"".join(b"\x00" + b"\x20\x40\x60" * width for _ in range(height))
+    return b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", ihdr) + chunk(b"IDAT", zlib.compress(raw)) + chunk(b"IEND", b"")
+
+
+def make_jpeg() -> bytes:
+    """Minimal structurally valid JPEG: SOI + APP0/ JFIF + SOF0 1x1 + SOS + EOI."""
+    app0 = b"\xff\xe0\x00\x10JFIF\x00\x01\x01\x00\x00\x01\x00\x01\x00\x00"
+    sof0 = b"\x08\x00\x01\x00\x01\x01\x01\x11\x00"
+    sos = b"\x01\x01\x00\x00\x3f\x00"
+    return (
+        b"\xff\xd8"
+        + app0
+        + b"\xff\xc0" + struct.pack(">H", len(sof0) + 2) + sof0
+        + b"\xff\xda" + struct.pack(">H", len(sos) + 2) + sos
+        + b"\x12\x34\xff\xd9"
+    )
+
+
+def make_mp4() -> bytes:
+    """Minimal ISO-BMFF fixture: ftyp + non-empty moov + non-empty mdat."""
+    def box(tag: bytes, payload: bytes) -> bytes:
+        return struct.pack(">I", len(payload) + 8) + tag + payload
+
+    ftyp = box(b"ftyp", b"isom" + struct.pack(">I", 0x200) + b"isomiso2")
+    moov = box(b"moov", box(b"free", b""))
+    mdat = box(b"mdat", b"\x00" * 16)
+    return ftyp + moov + mdat
+
+
+def make_webm() -> bytes:
+    """Minimal EBML WebM fixture: EBML header with DocType + Segment + Cluster."""
+    doctype = b"\x42\x82\x84webm"
+    header = b"\x1a\x45\xdf\xa3" + bytes([0x80 | len(doctype)]) + doctype
+    cluster = b"\x1f\x43\xb6\x75\x80"
+    segment = b"\x18\x53\x80\x67" + bytes([0x80 | len(cluster)]) + cluster
+    return header + segment
+
+
+def write_manifest(run_dir: Path, run_id: str) -> subprocess.CompletedProcess[str]:
+    return run("evidence_manifest.py", run_dir, "--run-id", run_id)
+
+
+def write_passing_run(work: Path, name: str, run_id: str, telemetry: str) -> Path:
+    """Create a synthetic fully-passing run directory (valid PNG captures, no manifest yet)."""
+    run_dir = work / name
+    run("device_run.py", "init-run", run_dir, "--run-id", run_id, "--host", "127.0.0.1")
+    (run_dir / "logs" / "telemetry.log").write_text(telemetry, encoding="utf-8")
+    (run_dir / "logs" / "firstlight.log").write_text(
+        "\n".join(
+            [
+                "first-light: backend=ps4 1920x1080 frames=2",
+                "first-light: frame 0 presented (frame_index=0 draw_calls=1 triangles=1 rejected=0)",
+                "first-light: frame 1 presented (frame_index=1 draw_calls=1 triangles=1 rejected=0)",
+                "first-light: RESULT PASS",
+            ]
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    png = make_png()
+    (run_dir / "captures" / "gnm_firstlight.png").write_bytes(png)
+    (run_dir / "captures" / "ui_2d.png").write_bytes(png)
+    (run_dir / "captures" / "video.png").write_bytes(png)
+    (run_dir / "logs" / "ui2d.log").write_text("ui_2d: RESULT PASS\n", encoding="utf-8")
+    (run_dir / "logs" / "audio.log").write_text(
+        "2026-12-29T12:00:00Z [INFO ] audio: ps4_audio open=true running=true sampleRate=48000 channels=2 deviceErrors=0\n",
+        encoding="utf-8",
+    )
+    (run_dir / "logs" / "video.log").write_text("video: RESULT PASS 720p\n", encoding="utf-8")
+    (run_dir / "logs" / "pad.log").write_text("pad: RESULT PASS Cross=Confirm Circle=Cancel\n", encoding="utf-8")
+    (run_dir / "logs" / "saves.log").write_text("saves: RESULT PASS roundtrip ok\n", encoding="utf-8")
+    (run_dir / "logs" / "fatal_injection.log").write_text(
+        "2026-12-29T12:00:00Z [FATAL] crash: FATAL message=simulated fatal: demo crash path\n",
+        encoding="utf-8",
+    )
+    (run_dir / "logs" / "console_commands.log").write_text("console_commands: RESULT PASS\n", encoding="utf-8")
+    (run_dir / "logs" / "cleanup.log").write_text("cleanup: RESULT PASS\n", encoding="utf-8")
+    return run_dir
 
 
 # --------------------------------------------------------------------------- mocks
@@ -1246,10 +1334,10 @@ def main() -> int:
                 + "\n",
                 encoding="utf-8",
             )
-            png_magic = b"\x89PNG\r\n\x1a\n" + b"\x00" * 16
-            (run2 / "captures" / "gnm_firstlight.png").write_bytes(png_magic)
-            (run2 / "captures" / "ui_2d.png").write_bytes(png_magic)
-            (run2 / "captures" / "video.png").write_bytes(png_magic)
+            png_fixture = make_png()
+            (run2 / "captures" / "gnm_firstlight.png").write_bytes(png_fixture)
+            (run2 / "captures" / "ui_2d.png").write_bytes(png_fixture)
+            (run2 / "captures" / "video.png").write_bytes(png_fixture)
             (run2 / "logs" / "ui2d.log").write_text("ui_2d: RESULT PASS\n", encoding="utf-8")
             (run2 / "logs" / "audio.log").write_text(
                 "2026-12-29T12:00:00Z [INFO ] audio: ps4_audio open=true running=true sampleRate=48000 channels=2 deviceErrors=0\n",
@@ -1344,6 +1432,219 @@ def main() -> int:
                 and eval_fail.get("summary", {}).get("pending") == 8,
                 f"rc={proc.returncode} summary={eval_fail.get('summary')} info={eval_fail}",
             )
+
+            # ---------------------------------------------- p36 gate hardening regressions
+            # HARDEN-1: signoff --strict must re-evaluate current evidence, not trust a stale record
+            stale_run = write_passing_run(work, "run-hardening-signoff", "selftest-stale-signoff", telemetry_skeleton)
+            proc = write_manifest(stale_run, "selftest-stale-signoff")
+            check("hardening:signoff_fixture_manifest", proc.returncode == 0, f"rc={proc.returncode} err={proc.stderr!r}")
+            proc = run("device_run.py", "evaluate", stale_run, "--json")
+            check("hardening:signoff_fixture_evaluate_pass", proc.returncode == 0, f"rc={proc.returncode} err={proc.stderr!r}")
+            proc = run("device_run.py", "signoff", stale_run, "--strict")
+            check(
+                "hardening:signoff_valid_strict_pass",
+                proc.returncode == 0 and "**PASS**" in proc.stdout,
+                f"rc={proc.returncode} out={proc.stdout[:200]!r}",
+            )
+            with (stale_run / "logs" / "cleanup.log").open("a", encoding="utf-8") as handle:
+                handle.write("post-evaluate-tamper\n")
+            proc = run("device_run.py", "signoff", stale_run, "--strict")
+            check(
+                "hardening:signoff_rejects_post_evaluate_tamper",
+                proc.returncode == 2 and "**FAIL**" in proc.stdout
+                and "signoff re-verification failed" in proc.stdout,
+                f"rc={proc.returncode} out={proc.stdout[:300]!r}",
+            )
+
+            stale_sha_run = write_passing_run(work, "run-hardening-stale-sha", "selftest-stale-sha", telemetry_skeleton)
+            write_manifest(stale_sha_run, "selftest-stale-sha")
+            proc = run("device_run.py", "evaluate", stale_sha_run, "--json")
+            check("hardening:stale_sha_fixture_evaluate_pass", proc.returncode == 0, f"rc={proc.returncode} err={proc.stderr!r}")
+            with (stale_sha_run / "logs" / "pad.log").open("a", encoding="utf-8") as handle:
+                handle.write("harmless appended line\n")
+            write_manifest(stale_sha_run, "selftest-stale-sha")
+            proc = run("device_run.py", "signoff", stale_sha_run, "--strict")
+            check(
+                "hardening:signoff_rejects_stale_manifest_sha",
+                proc.returncode == 2 and "evidence_manifest.json changed since evaluate" in proc.stdout,
+                f"rc={proc.returncode} out={proc.stdout[:300]!r}",
+            )
+            with (stale_sha_run / "logs" / "pad.log").open("a", encoding="utf-8") as handle:
+                handle.write("pad: RESULT FAIL reason=post-evaluate\n")
+            write_manifest(stale_sha_run, "selftest-stale-sha")
+            proc = run("device_run.py", "signoff", stale_sha_run, "--strict")
+            check(
+                "hardening:signoff_rejects_rehashed_failure",
+                proc.returncode == 2 and "**FAIL**" in proc.stdout
+                and "run_record overall=pass but current evidence evaluates to fail" in proc.stdout,
+                f"rc={proc.returncode} out={proc.stdout[:300]!r}",
+            )
+
+            # HARDEN-2: manifest verification rejects traversal, absolute, duplicate and malformed entries
+            attack_dir = work / "manifest-hardening"
+            attack_dir.mkdir()
+            (attack_dir / "good.txt").write_bytes(b"good\n")
+            proc = write_manifest(attack_dir, "selftest-manifest-hardening")
+            check("hardening:manifest_attack_fixture", proc.returncode == 0, f"rc={proc.returncode} err={proc.stderr!r}")
+            base_manifest = json.loads((attack_dir / "evidence_manifest.json").read_text(encoding="utf-8"))
+            base_entries = list(base_manifest.get("files", []))
+            outside = work / "outside-evidence.txt"
+            outside.write_bytes(b"outside secret\n")
+            out_bytes = outside.read_bytes()
+            out_sha = hashlib.sha256(out_bytes).hexdigest()
+
+            def verify_crafted(entries: list[dict], file_count: object = None) -> tuple[int, dict]:
+                crafted = json.loads(json.dumps(base_manifest))
+                crafted["files"] = entries
+                crafted["file_count"] = len(entries) if file_count is None else file_count
+                (attack_dir / "evidence_manifest.json").write_text(json.dumps(crafted, indent=2) + "\n", encoding="utf-8")
+                proc = run("evidence_manifest.py", attack_dir, "--verify", "--json")
+                try:
+                    info = json.loads(proc.stdout)
+                except json.JSONDecodeError:
+                    info = {}
+                return proc.returncode, info
+
+            rc_tr, info_tr = verify_crafted(base_entries + [{"path": "../outside-evidence.txt", "bytes": len(out_bytes), "sha256": out_sha}])
+            check(
+                "hardening:manifest_traversal_rejected",
+                rc_tr == 2 and info_tr.get("ok") is False
+                and any("invalid manifest path" in e and ".." in e for e in info_tr.get("errors", [])),
+                f"rc={rc_tr} info={info_tr}",
+            )
+            rc_abs, info_abs = verify_crafted(
+                base_entries
+                + [
+                    {"path": outside.as_posix(), "bytes": len(out_bytes), "sha256": out_sha},
+                    {"path": "/etc/passwd", "bytes": 1, "sha256": "0" * 64},
+                ]
+            )
+            abs_errors = info_abs.get("errors", [])
+            check(
+                "hardening:manifest_absolute_paths_rejected",
+                rc_abs == 2 and info_abs.get("ok") is False
+                and any("drive-qualified" in e for e in abs_errors)
+                and any("absolute or anchored" in e for e in abs_errors),
+                f"rc={rc_abs} info={info_abs}",
+            )
+            rc_dup, info_dup = verify_crafted(base_entries + [dict(base_entries[0])])
+            check(
+                "hardening:manifest_duplicate_rejected",
+                rc_dup == 2 and info_dup.get("ok") is False
+                and any("duplicate manifest entry" in e for e in info_dup.get("errors", [])),
+                f"rc={rc_dup} info={info_dup}",
+            )
+            rc_bad, info_bad = verify_crafted(base_entries + [{"path": "sub\\good.txt", "bytes": 5, "sha256": hashlib.sha256(b"good\n").hexdigest()}])
+            check(
+                "hardening:manifest_backslash_path_rejected",
+                rc_bad == 2 and info_bad.get("ok") is False
+                and any("backslash" in e for e in info_bad.get("errors", [])),
+                f"rc={rc_bad} info={info_bad}",
+            )
+            rc_cnt, info_cnt = verify_crafted(base_entries, file_count=len(base_entries) + 1)
+            check(
+                "hardening:manifest_file_count_mismatch_rejected",
+                rc_cnt == 2 and info_cnt.get("ok") is False
+                and any("file_count mismatch" in e for e in info_cnt.get("errors", [])),
+                f"rc={rc_cnt} info={info_cnt}",
+            )
+
+            trav_run = write_passing_run(work, "run-hardening-traversal", "selftest-traversal", telemetry_skeleton)
+            write_manifest(trav_run, "selftest-traversal")
+            proc = run("device_run.py", "evaluate", trav_run, "--json")
+            check("hardening:traversal_fixture_pass", proc.returncode == 0, f"rc={proc.returncode} err={proc.stderr!r}")
+            trav_manifest_path = trav_run / "evidence_manifest.json"
+            trav_data = json.loads(trav_manifest_path.read_text(encoding="utf-8"))
+            trav_data["files"].append({"path": "../outside-evidence.txt", "bytes": len(out_bytes), "sha256": out_sha})
+            trav_data["file_count"] = len(trav_data["files"])
+            trav_manifest_path.write_text(json.dumps(trav_data, indent=2) + "\n", encoding="utf-8")
+            proc = run("device_run.py", "evaluate", trav_run, "--json")
+            try:
+                eval_trav = json.loads(proc.stdout) if proc.returncode == 2 else {}
+            except json.JSONDecodeError:
+                eval_trav = {}
+            check(
+                "hardening:evaluate_rejects_traversal_manifest",
+                proc.returncode == 2 and eval_trav.get("overall") == "fail"
+                and eval_trav.get("manifest", {}).get("status") == "failed"
+                and any("invalid manifest path" in r for r in eval_trav.get("manifest", {}).get("reasons", [])),
+                f"rc={proc.returncode} manifest={eval_trav.get('manifest')}",
+            )
+
+            # HARDEN-3: captures require structural validation, not magic bytes only
+            cap_run = write_passing_run(work, "run-hardening-captures", "selftest-captures", telemetry_skeleton)
+            write_manifest(cap_run, "selftest-captures")
+            proc = run("device_run.py", "evaluate", cap_run, "--json")
+            check("hardening:captures_fixture_pass", proc.returncode == 0, f"rc={proc.returncode} err={proc.stderr!r}")
+            png_path = cap_run / "captures" / "gnm_firstlight.png"
+            orig_png = png_path.read_bytes()
+
+            def eval_capture_negative(name: str, payload: bytes, expected_substr: str = "") -> None:
+                png_path.write_bytes(payload)
+                write_manifest(cap_run, "selftest-captures")
+                proc = run("device_run.py", "evaluate", cap_run, "--json")
+                try:
+                    ev = json.loads(proc.stdout) if proc.returncode == 2 else {}
+                except json.JSONDecodeError:
+                    ev = {}
+                gnm = ev.get("subsystems", {}).get("gnm_firstlight", {})
+                blob = " ".join(gnm.get("reasons", []))
+                check(
+                    name,
+                    proc.returncode == 2 and ev.get("overall") == "fail"
+                    and gnm.get("status") == "fail" and "invalid capture" in blob
+                    and (not expected_substr or expected_substr in blob),
+                    f"rc={proc.returncode} gnm={gnm}",
+                )
+
+            eval_capture_negative("hardening:truncated_9byte_png_rejected", b"\x89PNG\r\n\x1a\n\x00", "png")
+            eval_capture_negative("hardening:magic_only_png_rejected", b"\x89PNG\r\n\x1a\n" + b"\x00" * 16, "png")
+            corrupt_png = bytearray(orig_png)
+            corrupt_png[-1] ^= 0xFF
+            eval_capture_negative("hardening:png_crc_corruption_rejected", bytes(corrupt_png), "CRC")
+            png_path.write_bytes(orig_png)
+            write_manifest(cap_run, "selftest-captures")
+
+            video_run = write_passing_run(work, "run-hardening-video", "selftest-video-formats", telemetry_skeleton)
+            write_manifest(video_run, "selftest-video-formats")
+            proc = run("device_run.py", "evaluate", video_run, "--json")
+            check("hardening:video_fixture_pass", proc.returncode == 0, f"rc={proc.returncode} err={proc.stderr!r}")
+            video_cap = video_run / "captures"
+
+            def check_video_capture(name: str, payload: bytes, ext: str, expect_pass: bool) -> None:
+                for existing in video_cap.glob("video.*"):
+                    existing.unlink()
+                target = video_cap / f"video{ext}"
+                target.write_bytes(payload)
+                write_manifest(video_run, "selftest-video-formats")
+                proc = run("device_run.py", "evaluate", video_run, "--json")
+                expected_rc = 0 if expect_pass else 2
+                try:
+                    ev = json.loads(proc.stdout) if proc.returncode == expected_rc else {}
+                except json.JSONDecodeError:
+                    ev = {}
+                vid = ev.get("subsystems", {}).get("video", {})
+                rel = f"captures/video{ext}"
+                if expect_pass:
+                    ok = (
+                        proc.returncode == 0 and ev.get("overall") == "pass"
+                        and vid.get("status") == "pass" and rel in vid.get("evidence", [])
+                    )
+                else:
+                    ok = (
+                        proc.returncode == 2 and ev.get("overall") == "fail"
+                        and vid.get("status") == "fail"
+                        and any("invalid capture" in r for r in vid.get("reasons", []))
+                    )
+                check(name, ok, f"rc={proc.returncode} video={vid}")
+                target.unlink()
+
+            check_video_capture("hardening:magic_only_jpeg_rejected", b"\xff\xd8\xff\xe0\x00\x10JFIF\x00" + b"\x00" * 16, ".jpg", False)
+            check_video_capture("hardening:valid_jpeg_accepted", make_jpeg(), ".jpg", True)
+            check_video_capture("hardening:magic_only_mp4_rejected", b"\x00\x00\x00\x18ftypmp42" + b"\x00" * 16, ".mp4", False)
+            check_video_capture("hardening:valid_mp4_accepted", make_mp4(), ".mp4", True)
+            check_video_capture("hardening:magic_only_webm_rejected", b"\x1a\x45\xdf\xa3" + b"\x00" * 16, ".webm", False)
+            check_video_capture("hardening:valid_webm_accepted", make_webm(), ".webm", True)
 
             # ------------------------------------------------------------------ probe_run.py
             proc = run("probe_run.py", "selftest", "--json")
@@ -1560,7 +1861,7 @@ def main() -> int:
             )
             capture_dir = probe_run_dir / "captures"
             capture_dir.mkdir(parents=True, exist_ok=True)
-            (capture_dir / "video.png").write_bytes(b"\x89PNG\r\n\x1a\n" + b"\x00" * 32)
+            (capture_dir / "video.png").write_bytes(make_png())
             proc = run("device_run.py", "evaluate", probe_run_dir, "--json")
             try:
                 probe_eval = json.loads(proc.stdout) if proc.returncode in (0, 3) else {}

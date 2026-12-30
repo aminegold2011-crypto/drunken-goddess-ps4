@@ -318,12 +318,13 @@ int main(int argc, char** argv) {
   Renderer renderer;
   std::string error;
   if (!renderer.initialize(rendererConfig, &error)) {
-    std::printf("video-smoke: Renderer::initialize(Ps4Gcm %ux%u) failed: %s\n",
+    std::printf("video: Renderer::initialize(Ps4Gcm %ux%u) failed: %s\n",
                 surfaceWidth, surfaceHeight, error.c_str());
+    std::printf("video: RESULT FAIL reason=renderer-init\n");
     return 2;
   }
   std::printf(
-      "video-smoke: backend=%s %ux%u frames=%d format=%s movie=%ux%u "
+      "video: backend=%s %ux%u frames=%d format=%s movie=%ux%u "
       "fps=%.3f movie_frames=%u\n",
       renderer.backendName(), surfaceWidth, surfaceHeight, frames,
       dg::video::pixelFormatName(format), kMovieWidth, kMovieHeight, movieFps,
@@ -344,7 +345,8 @@ int main(int argc, char** argv) {
     info.frameCount = movieFrames;
     info.format = format;
     if (!presenter.configureVideo(info, &error)) {
-      std::printf("video-smoke: configureVideo failed: %s\n", error.c_str());
+      std::printf("video: configureVideo failed: %s\n", error.c_str());
+      std::printf("video: RESULT FAIL reason=configure-video\n");
       return 3;
     }
 
@@ -356,8 +358,9 @@ int main(int argc, char** argv) {
     const PipelineId overlayPipeline =
         renderer.createPipeline(overlayDesc, &error);
     if (overlayPipeline == dg::render::kInvalidPipeline) {
-      std::printf("video-smoke: overlay createPipeline failed: %s\n",
+      std::printf("video: overlay createPipeline failed: %s\n",
                   error.c_str());
+      std::printf("video: RESULT FAIL reason=overlay-pipeline\n");
       return 3;
     }
 
@@ -375,8 +378,9 @@ int main(int argc, char** argv) {
       const dg::video::VideoFrameView view = synthetic.view(movieFrame, mediaTime);
       std::string uploadError;
       if (!presenter.upload(view, &uploadError)) {
-        std::printf("video-smoke: upload(%u) failed: %s\n", movieFrame,
+        std::printf("video: upload(%u) failed: %s\n", movieFrame,
                     uploadError.c_str());
+        std::printf("video: RESULT FAIL reason=upload frame=%u\n", movieFrame);
         return 3;
       }
 
@@ -432,8 +436,9 @@ int main(int argc, char** argv) {
 
       std::string presentError;
       if (!presenter.present(request, overlay, &presentError)) {
-        std::printf("video-smoke: present(%d) failed: %s\n", frame,
+        std::printf("video: present(%d) failed: %s\n", frame,
                     presentError.c_str());
+        std::printf("video: RESULT FAIL reason=present frame=%d\n", frame);
         return 3;
       }
       const Ps4VideoPresentContext& ctx = presenter.lastContext();
@@ -446,7 +451,7 @@ int main(int argc, char** argv) {
         stepOk = stepOk && pacerMatched;
       }
       std::printf(
-          "video-smoke: frame %d presented (frame_index=%u pacer_frame=%u "
+          "video: frame %d presented (frame_index=%u pacer_frame=%u "
           "overlay_draws=%d movie_visible=%d new_frame=%d)\n",
           frame, ctx.frameIndex, ctx.pacerFrameIndex, overlayDraws,
           ctx.movieVisible ? 1 : 0, ctx.newFrame ? 1 : 0);
@@ -492,11 +497,11 @@ int main(int argc, char** argv) {
     std::string report = presenter.makeReport();
     std::printf("%s", report.c_str());
     if (!presenter.lastError().empty()) {
-      std::printf("video-smoke: last_error=%s\n",
+      std::printf("video: last_error=%s\n",
                   presenter.lastError().c_str());
     }
     std::printf(
-        "video-smoke: stats%s (presents=%llu movie_draws=%llu "
+        "video: stats%s (presents=%llu movie_draws=%llu "
         "overlay_calls=%llu overlay_draw_calls=%llu frame_index=%llu "
         "rejected=%llu)\n",
         statsOk ? " ok" : " FAILED",
@@ -509,7 +514,7 @@ int main(int argc, char** argv) {
 
     std::string destroyError;
     if (!renderer.destroyPipeline(overlayPipeline, &destroyError)) {
-      std::printf("video-smoke: destroy overlay pipeline failed: %s\n",
+      std::printf("video: destroy overlay pipeline failed: %s\n",
                   destroyError.c_str());
       statsOk = false;
     }
@@ -517,9 +522,9 @@ int main(int argc, char** argv) {
 
   renderer.shutdown();
   if (!statsOk) {
-    std::printf("video-smoke: RESULT FAIL\n");
+    std::printf("video: RESULT FAIL\n");
     return 3;
   }
-  std::printf("video-smoke: RESULT PASS\n");
+  std::printf("video: RESULT PASS\n");
   return 0;
 }

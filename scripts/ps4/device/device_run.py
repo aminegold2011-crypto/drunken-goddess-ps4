@@ -34,6 +34,7 @@ import hashlib
 import json
 import re
 import sys
+import zlib
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -189,28 +190,401 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
+_PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
+_PNG_MAX_DIM = 16384
+_PNG_MAX_IMAGE_BYTES = 128 * 1024 * 1024
+_PNG_MAX_DECODED_BYTES = 256 * 1024 * 1024
+_PNG_BIT_DEPTHS = {
+    0: (1, 2, 4, 8, 16),
+    2: (8, 16),
+    3: (1, 2, 4, 8),
+    4: (8, 16),
+    6: (8, 16),
+}
+_PNG_CHANNELS = {0: 1, 2: 3, 3: 1, 4: 2, 6: 4}
+_JPEG_SOF_MARKERS = frozenset(
+    {0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7, 0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF}
+)
+
+
+def _png_status(data: bytes) -> tuple[bool, str]:
+    if not data.startswith(_PNG_SIGNATURE):
+        return False, "png magic"
+    pos = 8
+    width = height = 0
+    color_type = 0
+    bit_depth = 0
+    interlace = 0
+    seen_ihdr = seen_idat = seen_iend = False
+    idat_parts: list[bytes] = []
+    total = len(data)
+    while pos < total:
+        if total - pos < 12:
+            return False, "png truncated chunk header"
+        length = int.from_bytes(data[pos : pos + 4], "big")
+        ctype = data[pos + 4 : pos + 8]
+        if length > 0x7FFFFFFF or pos + 12 + length > total:
+            return False, "png truncated chunk data"
+        payload = data[pos + 8 : pos + 8 + length]
+        expected_crc = int.from_bytes(data[pos + 8 + length : pos + 12 + length], "big")
+        actual_crc = zlib.crc32(ctype + payload) & 0xFFFFFFFF
+        if actual_crc != expected_crc:
+            return False, f"png chunk {ctype.decode('latin-1')} CRC mismatch"
+        if not seen_ihdr:
+            if ctype != b"IHDR" or length != 13:
+                return False, "png missing IHDR first chunk"
+            width = int.from_bytes(payload[0:4], "big")
+            height = int.from_bytes(payload[4:8], "big")
+            bit_depth = payload[8]
+            color_type = payload[9]
+            compression = payload[10]
+            filter_method = payload[11]
+            interlace = payload[12]
+            if width == 0 or height == 0 or width > _PNG_MAX_DIM or height > _PNG_MAX_DIM:
+                return False, f"png invalid dimensions {width}x{height}"
+            if color_type not in _PNG_BIT_DEPTHS or bit_depth not in _PNG_BIT_DEPTHS[color_type]:
+                return False, f"png invalid color type/bit depth {color_type}/{bit_depth}"
+            if compression != 0 or filter_method != 0 or interlace not in (0, 1):
+                return False, "png invalid IHDR fields"
+            seen_ihdr = True
+        elif ctype == b"IHDR":
+            return False, "png duplicate IHDR chunk"
+        elif ctype == b"IDAT":
+            seen_idat = True
+            idat_parts.append(payload)
+        elif ctype == b"IEND":
+            if length != 0:
+                return False, "png IEND chunk not empty"
+            seen_iend = True
+            pos += 12 + length
+            break
+        pos += 12 + length
+    if not seen_ihdr:
+        return False, "png missing IHDR chunk"
+    if not seen_idat:
+        return False, "png missing IDAT chunk"
+    if not seen_iend:
+        return False, "png missing IEND chunk"
+    if pos != total:
+        return False, "png trailing bytes after IEND"
+    decomp = zlib.decompressobj()
+    try:
+        raw = decomp.decompress(b"".join(idat_parts), _PNG_MAX_DECODED_BYTES + 1)
+        if len(raw) > _PNG_MAX_DECODED_BYTES or decomp.unconsumed_tail:
+            return False, "png decoded image exceeds size cap"
+        raw += decomp.flush()
+        if len(raw) > _PNG_MAX_DECODED_BYTES:
+            return False, "png decoded image exceeds size cap"
+    except zlib.error as exc:
+        return False, f"png IDAT zlib error: {exc}"
+    if not decomp.eof:
+        return False, "png IDAT zlib stream truncated"
+    if decomp.unused_data or decomp.unconsumed_tail:
+        return False, "png trailing compressed data after IDAT stream"
+    if not raw:
+        return False, "png decoded image is empty"
+    if interlace == 0:
+        row_bits = width * _PNG_CHANNELS[color_type] * bit_depth
+        row_bytes = (row_bits + 7) // 8
+        expected_raw = height * (1 + row_bytes)
+        if len(raw) != expected_raw:
+            return False, f"png decoded size {len(raw)} != expected {expected_raw}"
+    return True, f"valid png {width}x{height}"
+
+
+def _jpeg_status(data: bytes) -> tuple[bool, str]:
+    if len(data) < 4 or not data.startswith(b"\xff\xd8"):
+        return False, "jpeg magic"
+    total = len(data)
+    pos = 2
+    dims: tuple[int, int] | None = None
+    seen_sos = False
+    seen_eoi = False
+    while pos < total:
+        if data[pos] != 0xFF:
+            return False, f"jpeg expected marker at offset {pos}"
+        while pos < total and data[pos] == 0xFF:
+            pos += 1
+        if pos >= total:
+            return False, "jpeg truncated marker"
+        marker = data[pos]
+        pos += 1
+        if marker == 0xD9:
+            seen_eoi = True
+            break
+        if marker in (0x00, 0xD8):
+            return False, "jpeg invalid marker"
+        if marker == 0x01 or 0xD0 <= marker <= 0xD7:
+            continue
+        if pos + 2 > total:
+            return False, "jpeg truncated segment length"
+        seglen = int.from_bytes(data[pos : pos + 2], "big")
+        if seglen < 2 or pos + seglen > total:
+            return False, "jpeg invalid segment length"
+        seg = data[pos + 2 : pos + seglen]
+        if marker in _JPEG_SOF_MARKERS:
+            if len(seg) < 6:
+                return False, "jpeg SOF segment too short"
+            precision = seg[0]
+            height = int.from_bytes(seg[1:3], "big")
+            width = int.from_bytes(seg[3:5], "big")
+            ncomp = seg[5]
+            if precision not in (8, 12, 16):
+                return False, f"jpeg invalid SOF precision {precision}"
+            if width == 0 or height == 0 or width > _PNG_MAX_DIM or height > _PNG_MAX_DIM:
+                return False, f"jpeg invalid dimensions {width}x{height}"
+            if ncomp == 0 or len(seg) < 6 + 3 * ncomp:
+                return False, "jpeg invalid SOF component table"
+            dims = (width, height)
+        if marker == 0xDA:
+            if dims is None:
+                return False, "jpeg SOS before SOF"
+            if len(seg) < 1 or len(seg) < 4 + 2 * seg[0]:
+                return False, "jpeg invalid SOS segment"
+            seen_sos = True
+            pos += seglen
+            while pos < total:
+                idx = data.find(b"\xff", pos)
+                if idx < 0 or idx + 1 >= total:
+                    return False, "jpeg missing EOI"
+                nxt = data[idx + 1]
+                if nxt == 0x00 or 0xD0 <= nxt <= 0xD7:
+                    pos = idx + 2
+                    continue
+                if nxt == 0xFF:
+                    pos = idx + 1
+                    continue
+                if nxt == 0xD9:
+                    seen_eoi = True
+                    pos = idx + 2
+                    break
+                pos = idx
+                break
+            if seen_eoi:
+                break
+            continue
+        pos += seglen
+    if dims is None:
+        return False, "jpeg missing SOF"
+    if not seen_sos:
+        return False, "jpeg missing SOS"
+    if not seen_eoi:
+        return False, "jpeg missing EOI"
+    return True, f"valid jpeg {dims[0]}x{dims[1]}"
+
+
+def _iso_bmff_status(path: Path, size: int, *, require_ftyp_first: bool) -> tuple[bool, str]:
+    boxes: list[tuple[bytes, int]] = []
+    pos = 0
+    with path.open("rb") as handle:
+        while pos < size:
+            remaining = size - pos
+            if remaining < 8:
+                return False, "iso-bmff truncated box header"
+            handle.seek(pos)
+            head = handle.read(16)
+            if len(head) < 8:
+                return False, "iso-bmff truncated box header"
+            box_size = int.from_bytes(head[0:4], "big")
+            box_type = head[4:8]
+            header_len = 8
+            if box_size == 1:
+                if len(head) < 16:
+                    return False, "iso-bmff truncated largesize box"
+                box_size = int.from_bytes(head[8:16], "big")
+                header_len = 16
+            elif box_size == 0:
+                box_size = remaining
+            if box_size < header_len or box_size > remaining:
+                return False, f"iso-bmff invalid box size at offset {pos}"
+            if not all(0x20 <= b <= 0x7E for b in box_type):
+                return False, f"iso-bmff invalid box type at offset {pos}"
+            boxes.append((box_type, box_size))
+            pos += box_size
+    if not boxes:
+        return False, "iso-bmff no boxes"
+    first_type = boxes[0][0]
+    if require_ftyp_first:
+        if first_type != b"ftyp":
+            return False, "iso-bmff missing leading ftyp box"
+    elif first_type not in (b"ftyp", b"moov", b"mdat", b"wide"):
+        return False, "quicktime missing leading ftyp/moov/mdat/wide box"
+    types = {box_type for box_type, _ in boxes}
+    if b"moov" not in types:
+        return False, "iso-bmff missing moov box"
+    if b"mdat" not in types:
+        return False, "iso-bmff missing mdat box"
+    moov_size = next(box_size for box_type, box_size in boxes if box_type == b"moov")
+    mdat_sizes = [box_size for box_type, box_size in boxes if box_type == b"mdat"]
+    if moov_size <= 8:
+        return False, "iso-bmff moov box has no payload"
+    if all(box_size <= 8 for box_size in mdat_sizes):
+        return False, "iso-bmff mdat box has no media payload"
+    kind = "mp4" if require_ftyp_first else "mov"
+    return True, f"valid {kind} ({len(boxes)} boxes)"
+
+
+def _ebml_read_id(data: bytes, pos: int) -> tuple[int, int] | None:
+    if pos >= len(data) or data[pos] == 0:
+        return None
+    first = data[pos]
+    length = 1
+    mask = 0x80
+    while length <= 4 and not (first & mask):
+        mask >>= 1
+        length += 1
+    if length > 4 or pos + length > len(data):
+        return None
+    value = 0
+    for i in range(length):
+        value = (value << 8) | data[pos + i]
+    return value, length
+
+
+def _ebml_read_size(data: bytes, pos: int) -> tuple[int, int, bool] | None:
+    if pos >= len(data) or data[pos] == 0:
+        return None
+    first = data[pos]
+    length = 1
+    mask = 0x80
+    while length <= 8 and not (first & mask):
+        mask >>= 1
+        length += 1
+    if length > 8 or pos + length > len(data):
+        return None
+    value = first & (mask - 1)
+    for i in range(1, length):
+        value = (value << 8) | data[pos + i]
+    unknown = value == (1 << (7 * length)) - 1
+    return value, length, unknown
+
+
+def _ebml_status(path: Path, size: int) -> tuple[bool, str]:
+    with path.open("rb") as handle:
+        head = handle.read(64 * 1024)
+        if not head.startswith(b"\x1a\x45\xdf\xa3"):
+            return False, "ebml magic"
+        parsed_size = _ebml_read_size(head, 4)
+        if parsed_size is None:
+            return False, "ebml invalid header size"
+        hdr_size, hdr_len, hdr_unknown = parsed_size
+        if hdr_unknown:
+            return False, "ebml unknown header size"
+        header_end = 4 + hdr_len + hdr_size
+        if header_end > size:
+            return False, "ebml truncated header"
+        if header_end > len(head):
+            handle.seek(0)
+            head = handle.read(header_end)
+        hpos = 4 + hdr_len
+        doctype: bytes | None = None
+        while hpos < header_end:
+            id_parsed = _ebml_read_id(head, hpos)
+            if id_parsed is None:
+                return False, "ebml invalid header element id"
+            elem_id, id_len = id_parsed
+            size_parsed = _ebml_read_size(head, hpos + id_len)
+            if size_parsed is None:
+                return False, "ebml invalid header element size"
+            elem_size, sz_len, elem_unknown = size_parsed
+            data_start = hpos + id_len + sz_len
+            if elem_unknown or data_start + elem_size > header_end:
+                return False, "ebml truncated header element"
+            if elem_id == 0x4282:
+                doctype = head[data_start : data_start + elem_size]
+            hpos = data_start + elem_size
+        if doctype not in (b"webm", b"matroska"):
+            return False, f"ebml missing or unsupported DocType {doctype!r}"
+        pos = header_end
+        segment_data_start = 0
+        segment_unknown = False
+        segment_size = 0
+        segment_seen = False
+        while pos < size:
+            handle.seek(pos)
+            elem_head = handle.read(12)
+            id_parsed = _ebml_read_id(elem_head, 0)
+            if id_parsed is None:
+                return False, "ebml invalid top-level element id"
+            elem_id, id_len = id_parsed
+            size_parsed = _ebml_read_size(elem_head, id_len)
+            if size_parsed is None:
+                return False, "ebml invalid top-level element size"
+            elem_size, sz_len, elem_unknown = size_parsed
+            if elem_id == 0x18538067:
+                segment_seen = True
+                segment_unknown = elem_unknown
+                segment_size = elem_size
+                segment_data_start = pos + id_len + sz_len
+                if not elem_unknown:
+                    if elem_size == 0 or segment_data_start + elem_size > size:
+                        return False, "ebml invalid Segment size"
+                break
+            if elem_id in (0xEC, 0xBF):
+                if elem_unknown:
+                    return False, "ebml invalid Void/CRC size"
+                pos += id_len + sz_len + elem_size
+                continue
+            return False, "ebml missing Segment element"
+        if not segment_seen:
+            return False, "ebml missing Segment element"
+        scan_end = size if segment_unknown else segment_data_start + segment_size
+        pos = segment_data_start
+        while pos < scan_end:
+            handle.seek(pos)
+            elem_head = handle.read(12)
+            if not elem_head:
+                return False, "ebml truncated Segment child"
+            id_parsed = _ebml_read_id(elem_head, 0)
+            if id_parsed is None:
+                return False, "ebml invalid Segment child id"
+            elem_id, id_len = id_parsed
+            if elem_id == 0x1F43B675:
+                return True, "valid ebml webm/mkv"
+            size_parsed = _ebml_read_size(elem_head, id_len)
+            if size_parsed is None:
+                return False, "ebml invalid Segment child size"
+            elem_size, sz_len, elem_unknown = size_parsed
+            if elem_unknown:
+                return False, "ebml unknown-size Segment child before Cluster"
+            pos += id_len + sz_len + elem_size
+            if pos > scan_end:
+                return False, "ebml Segment child exceeds Segment bounds"
+        return False, "ebml missing Cluster element"
+
+
 def capture_magic_status(path: Path) -> tuple[bool, str]:
+    """Validate capture structure (not only leading magic bytes)."""
     try:
         if not path.is_file():
             return False, "not a file"
         size = path.stat().st_size
         if size == 0:
             return False, "empty file"
-        with path.open("rb") as handle:
-            head = handle.read(16)
     except OSError as exc:
         return False, f"unreadable: {exc}"
     suffix = path.suffix.lower()
-    if suffix == ".png":
-        return head.startswith(b"\x89PNG\r\n\x1a\n"), "png magic"
-    if suffix in (".jpg", ".jpeg"):
-        return head.startswith(b"\xff\xd8\xff"), "jpeg magic"
-    if suffix == ".mp4":
-        return len(head) >= 8 and head[4:8] == b"ftyp", "mp4 ftyp magic"
-    if suffix in (".webm", ".mkv"):
-        return head.startswith(b"\x1a\x45\xdf\xa3"), "ebml magic"
-    if suffix == ".mov":
-        return len(head) >= 8 and head[4:8] in (b"ftyp", b"moov", b"mdat", b"wide"), "quicktime magic"
+    try:
+        if suffix == ".png":
+            if size > _PNG_MAX_IMAGE_BYTES:
+                return False, "png file exceeds size cap"
+            with path.open("rb") as handle:
+                data = handle.read()
+            return _png_status(data)
+        if suffix in (".jpg", ".jpeg"):
+            if size > _PNG_MAX_IMAGE_BYTES:
+                return False, "jpeg file exceeds size cap"
+            with path.open("rb") as handle:
+                data = handle.read()
+            return _jpeg_status(data)
+        if suffix == ".mp4":
+            return _iso_bmff_status(path, size, require_ftyp_first=True)
+        if suffix == ".mov":
+            return _iso_bmff_status(path, size, require_ftyp_first=False)
+        if suffix in (".webm", ".mkv"):
+            return _ebml_status(path, size)
+    except OSError as exc:
+        return False, f"unreadable: {exc}"
     return False, f"unsupported extension {suffix}"
 
 
@@ -422,23 +796,23 @@ def build_plan(host: str, run_id: str, pkg: dict | None, elf: dict | None, full_
         {
             "phase": "7-fatal-cli-cleanup",
             "id": "7.1",
-            "title": "Fatal path check (dg_telemetry_demo --fatal or injected fatal); save logs/fatal_injection.log",
+            "title": "Fatal path check: PS4 ELF drunken_goddess --simulate-fatal --telemetry-file <dedicated file> (host dg_telemetry_demo --fatal is not console evidence); save logs/fatal_injection.log",
             "hardware": True,
             "commands": [],
-            "expected_evidence": f"{run_dir}/logs/fatal_injection.log containing '[FATAL] crash: FATAL message='",
+            "expected_evidence": f"{run_dir}/logs/fatal_injection.log containing '[FATAL] crash: FATAL message=' (from the ELF fatal handler, never mixed into normal telemetry.log)",
         },
         {
             "phase": "7-fatal-cli-cleanup",
             "id": "7.2",
-            "title": "Run console CLI commands (--version, --help, --self-test, --telemetry-file, --no-telemetry, --log-file); record 'console_commands: RESULT PASS'",
+            "title": "Run console CLI commands via drunken_goddess --console-commands-check --log-file <path> (checks --version, --help, --self-test, --telemetry-file, --no-telemetry, --log-file before services); record 'console_commands: RESULT PASS'",
             "hardware": True,
             "commands": [],
-            "expected_evidence": f"{run_dir}/logs/console_commands.log",
+            "expected_evidence": f"{run_dir}/logs/console_commands.log containing the canonical 'console_commands: RESULT PASS' line",
         },
         {
             "phase": "7-fatal-cli-cleanup",
             "id": "7.3",
-            "title": "Cleanup console/workstation: remove /data/pkg/<pkg> and staging files, close captures; record 'cleanup: RESULT PASS'",
+            "title": "Cleanup console/workstation: remove /data/pkg/<pkg> and staging files, close captures; runtime shutdownTitle emits 'cleanup: RESULT PASS audio_closed=1 pad_closed=1 video_closed=1 renderer_closed=1' (or record operator cleanup evidence)",
             "hardware": True,
             "commands": [
                 f"python scripts/ps4/device/ps4_ftp.py rm {host} /data/pkg/{DEFAULT_PKG_NAME} --anonymous --json",
@@ -583,10 +957,13 @@ def render_checklist(record: dict) -> str:
             "- [ ] Artifact hashes (PKG/ELF/build-info) match CI output.",
             "- [ ] Fake PKG installed and launched; Klog capture and ps4debug launch marker correlated.",
             "- [ ] Screenshot captured and pulled via `ps4_ftp.py pull-latest`.",
-            "- [ ] `telemetry_check.py` passes for the selected startup profile.",
+            "- [ ] `telemetry_check.py` passes for the selected startup profile; measured `MEMORY` snapshots present (startup + every 300 frames).",
             "- [ ] GNM first-light run produces `first-light: RESULT PASS` and a valid capture.",
-            "- [ ] UI 2D, audio, video, pad, saves markers recorded (pending harness wiring).",
-            "- [ ] Fatal injection, console CLI commands and cleanup recorded.",
+            "- [ ] Canonical markers recorded: `ui_2d: RESULT PASS` + `captures/ui_2d.png`; "
+            "audio keys `open=true running=true sampleRate=48000 channels=2 deviceErrors=0`; "
+            "`video: RESULT PASS` + `captures/video*`; `pad: RESULT PASS`; "
+            "`saves: RESULT PASS` (or `save: RESULT PASS`); `cleanup: RESULT PASS`.",
+            "- [ ] Fatal injection via ELF `--simulate-fatal` (dedicated `--telemetry-file`), console CLI `--console-commands-check` and cleanup recorded.",
             "- [ ] `evidence_manifest.py` created and `--verify` passes.",
             "- [ ] `device_run.py evaluate` reports pass and `signoff` rendered.",
             "",
@@ -605,6 +982,9 @@ def new_record(run_id: str, host: str, full_startup: bool) -> dict:
         "created_at": utc_now(),
         "evaluated_at": "",
         "full_startup": bool(full_startup),
+        "strict_frames": False,
+        "memory_cap_mib": telemetry_check.DEFAULT_MEMORY_CAP_MIB,
+        "require_manifest": False,
         "overall": "pending",
         "manifest": {"status": "missing", "checked": 0, "missing": 0, "mismatched": 0, "extra": 0},
         "summary": {"pass": 0, "fail": 0, "pending": len(SUBSYSTEM_ORDER), "total": len(SUBSYSTEM_ORDER)},
@@ -869,7 +1249,7 @@ def evaluate_run(
         fail_patterns=[r"ui_2d:\s*RESULT FAIL", r"ui_2d:.*failed"],
         capture_patterns=["captures/ui_2d.png", "captures/ui_2d.jpg", "captures/ui_2d.jpeg"],
         trigger_patterns=[r"ui_2d:"],
-        pending_reason="no UI 2D device evidence yet (harness wiring pending)",
+        pending_reason="no UI 2D device evidence yet (dg_ps4_ui2d on-console run pending)",
     )
 
     # ---- audio (native telemetry key contract)
@@ -1050,6 +1430,9 @@ def cmd_evaluate(args: argparse.Namespace) -> int:
         "created_at": existing.get("created_at") or utc_now(),
         "evaluated_at": evaluation["evaluated_at"],
         "full_startup": evaluation["full_startup"],
+        "strict_frames": evaluation["strict_frames"],
+        "memory_cap_mib": evaluation["memory_cap_mib"],
+        "require_manifest": evaluation["require_manifest"],
         "overall": evaluation["overall"],
         "summary": evaluation["summary"],
         "manifest": evaluation["manifest"],
@@ -1122,9 +1505,74 @@ def render_signoff(record: dict) -> str:
     return "\n".join(lines)
 
 
+def _verify_signoff_fresh(run_dir: Path, record: dict) -> tuple[dict, list[str]]:
+    """Re-evaluate current evidence and report any drift from run_record.json."""
+    problems: list[str] = []
+    raw_cap = record.get("memory_cap_mib", telemetry_check.DEFAULT_MEMORY_CAP_MIB)
+    try:
+        memory_cap_mib = float(raw_cap)
+    except (TypeError, ValueError):
+        memory_cap_mib = telemetry_check.DEFAULT_MEMORY_CAP_MIB
+        problems.append("run_record.json has invalid memory_cap_mib")
+    if memory_cap_mib <= 0:
+        memory_cap_mib = telemetry_check.DEFAULT_MEMORY_CAP_MIB
+        problems.append("run_record.json has non-positive memory_cap_mib")
+    try:
+        fresh = evaluate_run(
+            run_dir,
+            full_startup=bool(record.get("full_startup", False)),
+            strict_frames=bool(record.get("strict_frames", False)),
+            memory_cap_mib=memory_cap_mib,
+            require_manifest=bool(record.get("require_manifest", False)),
+        )
+    except Exception as exc:  # noqa: BLE001 - fail closed on any evaluation error
+        return {}, [f"cannot re-evaluate evidence during signoff: {exc}"]
+    recorded_overall = str(record.get("overall", "pending")).lower()
+    if fresh.get("overall") != recorded_overall:
+        problems.append(
+            f"run_record overall={recorded_overall} but current evidence evaluates to {fresh.get('overall')}"
+        )
+    recorded_subsystems = record.get("subsystems")
+    fresh_subsystems = fresh.get("subsystems", {})
+    if not isinstance(recorded_subsystems, dict):
+        problems.append("run_record.json subsystems field is invalid")
+    else:
+        for name in SUBSYSTEM_ORDER:
+            rec_status = str((recorded_subsystems.get(name) or {}).get("status", "missing"))
+            fresh_status = str((fresh_subsystems.get(name) or {}).get("status", "missing"))
+            if rec_status != fresh_status:
+                problems.append(
+                    f"run_record subsystem {name}={rec_status} but current evidence evaluates to {fresh_status}"
+                )
+        extra = sorted(set(recorded_subsystems) - set(SUBSYSTEM_ORDER))
+        if extra:
+            problems.append("run_record has unknown subsystems: " + ", ".join(extra))
+    if record.get("summary") != fresh.get("summary"):
+        problems.append("run_record summary does not match current evidence evaluation")
+    recorded_manifest = record.get("manifest") if isinstance(record.get("manifest"), dict) else {}
+    fresh_manifest = fresh.get("manifest", {})
+    if recorded_overall == "pass" or str(recorded_manifest.get("status", "")).lower() == "ok":
+        if fresh_manifest.get("status") != "ok":
+            detail = "; ".join(fresh_manifest.get("reasons") or ["evidence manifest failed verification"])
+            problems.append("evidence manifest no longer verifies: " + detail)
+        else:
+            recorded_sha = recorded_manifest.get("sha256")
+            fresh_sha = fresh_manifest.get("sha256")
+            if not recorded_sha:
+                problems.append("run_record.json has no manifest sha256 binding; re-run evaluate")
+            elif recorded_sha != fresh_sha:
+                problems.append("evidence_manifest.json changed since evaluate (sha256 mismatch); re-run evaluate")
+    return fresh, problems
+
+
 def cmd_signoff(args: argparse.Namespace) -> int:
     target = Path(args.path)
-    record_path = target / "run_record.json" if target.is_dir() else target
+    if target.is_dir():
+        run_dir = target
+        record_path = target / "run_record.json"
+    else:
+        record_path = target
+        run_dir = target.parent
     if not record_path.is_file():
         return fail(f"run record not found: {record_path}", 1)
     try:
@@ -1133,7 +1581,28 @@ def cmd_signoff(args: argparse.Namespace) -> int:
         return fail(f"cannot read run record {record_path}: {exc}", 1)
     if not isinstance(record, dict) or record.get("schema") != RUN_SCHEMA:
         return fail(f"unexpected run record schema in {record_path}", 1)
-    text = render_signoff(record)
+    rendered = dict(record)
+    fresh, problems = _verify_signoff_fresh(run_dir, record)
+    if problems:
+        rendered["overall"] = "fail"
+        if fresh:
+            rendered["subsystems"] = fresh.get("subsystems", record.get("subsystems", {}))
+            rendered["summary"] = fresh.get("summary", record.get("summary", {}))
+            manifest = dict(fresh.get("manifest", {}))
+            reasons = list(manifest.get("reasons") or [])
+            manifest["status"] = "failed"
+            manifest["reasons"] = ["signoff re-verification failed: " + p for p in problems] + reasons
+            rendered["manifest"] = manifest
+        else:
+            manifest = dict(record.get("manifest") or {})
+            manifest["status"] = "failed"
+            manifest["reasons"] = ["signoff re-verification failed: " + p for p in problems]
+            rendered["manifest"] = manifest
+    elif fresh:
+        rendered["manifest"] = fresh.get("manifest", record.get("manifest", {}))
+        rendered["subsystems"] = fresh.get("subsystems", record.get("subsystems", {}))
+        rendered["summary"] = fresh.get("summary", record.get("summary", {}))
+    text = render_signoff(rendered)
     if args.out:
         out_path = Path(args.out)
         try:
@@ -1143,9 +1612,9 @@ def cmd_signoff(args: argparse.Namespace) -> int:
             return fail(f"cannot write signoff {out_path}: {exc}", 1)
     else:
         print(text, end="")
-    overall = record.get("overall", "pending")
+    overall = str(rendered.get("overall", "pending")).lower()
     if args.out:
-        print(f"SIGNOFF {args.out} overall={str(overall).upper()}")
+        print(f"SIGNOFF {args.out} overall={overall.upper()}")
     if args.strict:
         if overall == "fail":
             return 2

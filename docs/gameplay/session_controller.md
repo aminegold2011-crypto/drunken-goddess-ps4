@@ -1,398 +1,423 @@
-# Main-game session controller (r15)
+# Main-game session controller (p05 recovered implementation)
 
-Status: implemented clean-room host/PS4-portable controller for the b05-reconstructed
-main-game state machine. Source of truth: [`analysis/gameplay/state_machine.json`](../../analysis/gameplay/state_machine.json)
-and [`docs/gameplay/state_machine.md`](state_machine.md) (22 states, 42 transitions).
-No iOS-port repository, code, report, or asset was consulted. No original game
-files are committed.
+Status: host/PS4-portable controller in `src/gameplay/main_game_session.{h,cpp}`
+now implements the recovered p05 bar-loop contract from
+`analysis/gameplay/bar_state_machine_recovered.json` (sha256
+`1608043810dbb0e3f57109af3b8605732d6ca0bdf855444eea49287619e34649`, 328,429
+bytes): **22 states, 42 transitions** = 39 `confirmed`, T12
+`confirmed_call_partial_guard`, G13 `confirmed_dev_path`, T29
+`blocked_reclassified`. Q1, Q2, Q4, Q5, Q6, Q7 and Q8 are resolved; Q3 is
+partial in the locked p05 JSON, while agent-52 resolved both Q3 blocker
+questions in code/docs (3672-package external-reference scan and
+`BCS_ChobiCommand_StartSearchMode` mapping). The controller uses the
+recovered branch rules (T06/T08/T10/T19/T23/T24/T25/T27/G09), the p04 bar
+rules (`bar_rules.*`: 24 units = 8 resolved, 14 partial, 2 blocked; 9
+`ActiveBlocked` + 6 `RemovedProven` hooks), and the Q6/Q8 helper modules
+(`game_menu_flow.*`, `native_script_effects.*`).
+
+Four `SessionPolicies` fields remain documented advisory seams for exact
+questions that are still open (T12 `suggest_rules_fast_path`, T13
+`accept_fam_rule_suggestion`, G10 `retry_open_level_options`, U16
+`retry_text_override_key`); see sections 6 and 11. No iOS-port code, report,
+or asset was consulted; no original game files are committed.
 
 ## 1. Scope and boundaries
 
-| Area | Owned by r15? | Notes |
+| Area | Owned by controller | Notes |
 | --- | --- | --- |
 | 22 `BCS_MainGameStateAbility` states on the d08 `StateMachine` | Yes | `src/gameplay/main_game_session.*` |
 | `LV_Sandbox_MainGame` map-entry flow G06-G08 + G09 gate | Yes | `MapEntryState`, `parse_map_entry_options`, `maybe_start_game_phase` |
 | GameOver growth/save/choice dialog + Retry (G10) / Title (G11) | Yes | `GameOverState`; scoring formulas come from g02 |
-| Ending family `Ending` / `Ending_01` / `Ending_02` (T28/T29 seam) | Yes | `MainGameSession::enter_ending` |
-| Pause / `WB_GameMenu` gate (`bBlocksGameMenu` on Cheer and DrawCard) | Yes | `SessionStateBase::handle_event` |
-| Script execution (`CS_*` scripts) | No | `ScriptRunner` service seam; r14 `RuntimeAdapter`/`ScriptVm` adapter plugs in here |
-| Story/script VM | No | r14 owns `src/event_runtime` + `src/runtime` `ScriptVm`; r15 does not re-implement it |
-| Boot / Title menu (G01-G05, G12, G13) | No | r11 owns the title/boot flow; r15 exposes title handoff helpers and map-entry parser |
-| Pure drink/bust/gauge rules | No | g01 `bar_rules` (`bar::*`), linked by `dg_gameplay_session` |
+| Ending family `Ending` / `Ending_01` / `Ending_02` (T28/T29 seam) | Yes (host seam) | `MainGameSession::enter_ending`; event-script endings live in `native_script_effects.*` |
+| Pause / `WB_GameMenu` gate (`bBlocksGameMenu` on Cheer and DrawCard) | Yes | `SessionStateBase::handle_event`; native menu flow in `game_menu_flow.*` |
+| Script execution (`CS_*` scripts) | No | `ScriptRunner` service seam; r14 adapter plugs in here |
+| Story/script VM | No | r14 owns `src/event_runtime` + `src/runtime` |
+| Boot / Title menu (G01-G05, G12, G13) | No | r11 owns title/boot flow; controller exposes handoff helpers/parser |
+| Pure drink/bust/gauge rules | No | p04 `bar_rules` (`bar::*`), linked by `dg_gameplay_session` |
 | Scoring, growth, ending presentation, result layout | No | g02 `scoring` (`scoring::*`), linked by `dg_gameplay_session` |
+| Q6 `WB_GameMenu` native confirm/back/quit model | No | `game_menu_flow.*` (`dg::gameplay::menu_flow`) |
+| Q8 native event-script effects | No | `native_script_effects.*` (`dg::gameplay::native_script_effects`) |
 
-Every unresolved b05 branch (Q1-Q8) is isolated behind a policy callback or a
-service interface. No hypothesized branch is hard-wired as if confirmed.
-
-## 2. Files, targets, and build wiring
+## 2. Files, targets, and tests
 
 | Path | Purpose |
 | --- | --- |
-| `src/gameplay/main_game_session.h` / `.cpp` | Public API, evidence tables (`state_spec`, `transition_spec`), 22 state classes + `MapEntryState`, memory services, default policies, `MainGameSession`, deterministic `run_full_round_scenario` |
-| `src/gameplay/main_game_trace_main.cpp` | Host-only CLI `dg_gameplay_session_trace full_round [--seed N]`; emits LF on all platforms |
-| `src/gameplay/CMakeLists.txt` | Defines `dg_gameplay_session` (guarded by `dg_core_state`, `dg_bar_rules`, `dg_scoring`) and host-only `dg_gameplay_session_trace` |
-| `tests/gameplay/test_main_game_session_evidence.cpp` | JSON cross-check of all 22 states / 42 transitions, names/enums/factories, map-entry parser, memory services, policies, title helpers, trace format/hash |
-| `tests/gameplay/test_main_game_session_flow.cpp` | Map entry (sync/deferred/continue/direct), install/enter_state, PlayDrinkToBoard, Shuffle/Trick/Glass, Bartender branches, SelectedGlassBoth/Cheer, SuggestChangeRules, DrawCard/ChoiseSkillItem |
-| `tests/gameplay/test_main_game_session_results.cpp` | ReduceAlcohol, CustomDeck/1stCheers, CoinFlip, Cheer bust routing and victory reward, BustPlayer decisions, GameOver growth/Retry/Title, Ending family, pause/menu blocking |
-| `tests/gameplay/test_main_game_session_scenario.cpp` | Deterministic full-round golden (`547` entries, `32` ticks, hash `ae59211c19d6af4e`, seed sensitivity) |
-| `tests/gameplay/session_test_helpers.h` | `Rig`, trace predicates (`trace_has`, `has_transition`, `top_name`) used by the tests |
-| `analysis/gameplay/r15_full_round_trace.txt` | Committed reference trace (31,960 bytes LF, SHA-256 `8baf9e78cb7bc41d37952c941bef18e71cf0486fef365056543ba27476cce5aa`) |
+| `src/gameplay/main_game_session.h` / `.cpp` | Public API, evidence tables (`state_spec`, `transition_spec`), 22 state classes + `MapEntryState`, memory services, 5-field `SessionPolicies`, `MainGameSession`, deterministic `run_full_round_scenario` |
+| `src/gameplay/main_game_trace_main.cpp` | Host-only CLI `dg_gameplay_session_trace full_round [--seed N]`; emits LF |
+| `src/gameplay/game_menu_flow.{h,cpp}` | Q6 deterministic `BCS_GameMenuWidget` / `WB_GameMenu` flow model |
+| `src/gameplay/native_script_effects.{h,cpp,inc}` | Q8 native `StartMainGame`/`RestartMainGame`/`StartSearchMode`/`AchieveEnding`/`ShowEnding`/`HideEnding` effects; table generated by `tools/gameplay/gen_native_script_effects.py` |
+| `tests/gameplay/test_main_game_session_evidence.cpp` | JSON cross-check of states/transitions, names/enums/factories, parser, services, policies, title helpers, trace hash |
+| `tests/gameplay/test_main_game_session_flow.cpp` | Map entry, install, PlayDrinkToBoard, Shuffle/Trick/Glass, Bartender branches, SelectedGlassBoth/Cheer, SuggestChangeRules, DrawCard/ChoiseSkillItem |
+| `tests/gameplay/test_main_game_session_results.cpp` | ReduceAlcohol, CustomDeck/1stCheers, CoinFlip T18/T19, Cheer bust routing, BustPlayer T23/T24/T25, BustBoth T27, GameOver G10/G11, Ending family, pause/menu blocking |
+| `tests/gameplay/test_main_game_session_scenario.cpp` | Deterministic full-round golden (`559` trace entries, `32` ticks, hash `1b08c7f87df23b21`, other seed `2e1c9e514393f1cd`) |
+| `tests/gameplay/test_game_menu_flow.cpp` / `test_native_script_effects.cpp` | Q6 12/12 and Q8 17/17 helper tests |
+| `analysis/gameplay/r15_full_round_trace.txt` | Retained **legacy r15** reference trace (547 entries, hash `ae59211c19d6af4e`, 31,960 bytes LF); current p15 golden is asserted by `test_main_game_session_scenario.cpp` |
 
-Root `CMakeLists.txt` adds only `dg_gameplay_session` and
-`dg_gameplay_session_tests` to `_dg_required_targets`; `tests/gameplay/CMakeLists.txt`
-registers `dg_gameplay_session_tests` (CTest `gameplay.session_controller`) and
-`tools/ci/host_test_inventory.py` adds `gameplay.session_controller` under
-`gameplay`.
+Root `CMakeLists.txt` keeps `dg_gameplay_session`/`dg_gameplay_session_tests`
+in `_dg_required_targets`; `tests/gameplay/CMakeLists.txt` registers the
+session plus `gameplay.menu_flow` and `gameplay.native_script_effects` CTest
+entries.
 
 ## 3. Runtime model
 
 ### 3.1 Machine integration
 
 `MainGameSession` owns a `std::shared_ptr<SessionContext>` and queues states on
-an existing `dg::core::StateMachine` (d08): transitions are deferred requests
-(`request_replace` / `request_push` / `request_pop` / `request_clear`) that the
-machine applies in its apply phase; a single `machine.step()` can chain several
-on-enter transitions until a state waits for input/events.
+an existing `dg::core::StateMachine` (d08): deferred `request_replace` /
+`request_push` / `request_pop` / `request_clear` requests are applied in the
+machine's apply phase; one `machine.step()` can chain on-enter transitions
+until a state waits for input/events.
 
 | Entry point | Behavior |
 | --- | --- |
-| `enter_from_map(machine, options)` | Pushes `MapEntryState` (LV_Sandbox_MainGame launch flow G06-G09). Options examples: `"From=NewGame?"`, `"From=Continue?"`, `""` |
-| `install(machine)` | Direct G09 entry: queues `Start` without map entry (used by host tests and harnesses) |
-| `enter_state(machine, StateIndex)` | Variant/debug hook: pushes a single gameplay state (`CustomDeck`, `ReduceAlcohol`, `CoinFlip`, `BustPlayer`, `BustBoth`, `GameOver`, ...) without touching the map-entry flow |
-| `enter_ending(machine, ending_id)` | Q2 seam: pushes `1 -> Ending_01`, `2 -> Ending_02`, anything else `-> Ending` |
-| `pump(machine)` | Completes deferred async scripts on the `ScriptRunner` and then applies `maybe_start_game_phase` |
+| `enter_from_map(machine, options)` | Pushes `MapEntryState` (G06-G09). Options examples: `"From=NewGame?"`, `"From=Continue?"`, `""` |
+| `install(machine)` | Direct G09 entry: queues `Start` without map entry |
+| `enter_state(machine, StateIndex)` | Debug/variant hook: pushes one gameplay state directly |
+| `enter_ending(machine, ending_id)` | Host T29 test hook: pushes `1 -> Ending_01`, `2 -> Ending_02`, anything else `-> Ending` |
+| `pump(machine)` | Completes deferred async scripts and applies `maybe_start_game_phase` |
 
-Map entry (from `MapEntryState::on_enter`):
+Map entry (`MapEntryState::on_enter`):
 
 1. Records `map_enter`, mirrors ReceiveBeginPlay (`start_camera_fade(1.0)`, `WB_SharedDialogue`, trace `begin_play`).
-2. Parses `From` case-insensitively; keys are case-insensitive, values end at `?` (matching `ParseOption("From")` and `NotEqual_StriStri`):
-   - `NewGame`: sets `b_is_event_scene=true`, runs `CS_EVENT_000_00` async; OnCompleted callback clears `bStartNewGame=false` (trace `clear_start_new_game`). (G06)
+2. Parses `From` case-insensitively; keys are case-insensitive, values end at `?`:
+   - `NewGame`: sets `b_is_event_scene=true`, runs `CS_EVENT_000_00` async; OnCompleted clears `bStartNewGame=false` (`clear_start_new_game`). (G06)
    - `Continue`: sets `b_is_event_scene=false`, runs `CS_Search_Continue` sync. (G07)
    - anything else/absent: records `direct_entry`, no script. (G08)
-3. Calls `maybe_start_game_phase`: when `running_scripts == 0`, records `start_game_phase` with `G09 -> Start (hypothesized native body)` and applies `policy.start_game_phase` (default: replace with `Start`). With deferred async scripts (host tests pass `complete_async_scripts_immediately=false`), the gate stays pending until `pump()`.
+3. Calls `maybe_start_game_phase`: when `running_scripts == 0` and not yet started,
+   records `start_game_phase` with the recovered body
+   `BCS_MainGameSubsystem::StartGamePhase 0x144dd6b90 -> OnStartGamePhase(+0x38) -> GA_MainGameState_Start Level=<0|1>`
+   and replaces `MapEntryState` with `Start`. `FinishedOpening` defaults to `false`
+   (Level=0); `BustBoth` T27 sets it `true` for its restart. With deferred async
+   scripts (`complete_async_scripts_immediately=false`), the gate stays pending
+   until `pump()`.
 
-### 3.2 SessionContext mirrors
+### 3.2 SessionContext mirrors and recovered inputs
 
-`SessionContext` exposes the b05 subsystem fields for UI/r14/r11 observers:
-`main_game_director`, `player`, `bartender`, `current_phase`, `glass_placement_handler`,
+`SessionContext` exposes the subsystem mirror fields (`main_game_director`,
+`player`, `bartender`, `current_phase`, `glass_placement_handler`,
 `board_glass_count`, `board_glasses`, `main_game_rule`, `current_turn`,
 `b_is_finished_1st_cheer`, `b_is_reverse_glass_select`, `b_is_event_scene`,
-`fam_rule_gauge`, `fam_rule_gauge_max` (3), `current_fam_skill`,
+`fam_rule_gauge`, `fam_rule_gauge_max`, `current_fam_skill`,
 `pending_next_fam_skill`, `active_fam_rule_id`, `fam_rule_gauge_trigger_due`,
-`forced_next_turn`, `game_level_index`, `unlocked_drinks`, plus runtime mirrors
-(`active_state`, `map_active/map_entered/map_options/entry_mode`,
-`awaiting_start_game_phase`, `level_exited`, `menu_blocked`, `running_scripts`,
-`reroll_cost/reroll_count`, selections, drinker intoxication/max, results,
-`last_*` fields) and the ordered trace (`SessionTraceEntry{tick, sequence, action, state, detail}`).
+`forced_next_turn`, `game_level_index`, `unlocked_drinks`) plus runtime mirrors
+(`active_state`, map fields, `awaiting_start_game_phase`,
+`start_game_phase_started`, `level_exited`, `menu_blocked`, `running_scripts`,
+`reroll_cost/reroll_count`, selections, intoxication/max, results, `last_*`)
+and the ordered trace (`SessionTraceEntry{tick, sequence, action, state, detail}`).
 
-`MainGameSession::format_trace` renders `seq|tick|action|state|detail` lines;
-`hash_trace` is FNV-1a 64-bit over the formatted trace (empty hash
-`cbf29ce484222325`). Every state entry, event dispatch, service call, script,
-transition, and b05 evidence marker is recorded so a trace can be replayed
-against `state_machine.json`.
+Recovered branch inputs used by the p05 state handlers are plain context
+fields with deterministic defaults: `glass_twice_player_tag=false`,
+`glass_skip_player_tag=false`, `glass_twice_fam_tag=false`,
+`glass_is_selected_by_player_and_bartender=true`, `coin_flip_rand_result=6`,
+`coin_flip_fix_result_front=false`, `bust_coin_flip_result=true`,
+`start_game_phase_finished_opening=false`. Tests set these directly to exercise
+all recovered branches.
+
+`format_trace` renders `seq|tick|action|state|detail` lines; `hash_trace` is
+FNV-1a 64-bit over the formatted trace (empty hash `cbf29ce484222325`).
 
 ### 3.3 Event ids
 
-Gameplay event ids occupy the d08 gameplay range (`1000+`); core menu events
+Gameplay event ids occupy the d08 gameplay range (`1000+`); menu events
 (`kMenuConfirm=10`, `kMenuCancel=11`, `kMenuPause=12`, `kAppQuit=1`) are reused
 so d07/r01 keep one mapping.
 
-| Constant | Id | b05 tag/origin |
+| Constant | Id | Origin |
 | --- | ---: | --- |
-| `kShuffleStart` / `kShuffleEnd` | 1000 / 1001 | `Bacchus.Event.Shuffle.Start` / `.End` (ShuffleDrinksOnBoard K[76]/K[5]) |
-| `kSkillMovieEnd` | 1002 | `Bacchus.Event.Skill.Movie.End` (SelectTrickCard K[224]) |
-| `kGlassSelected` | 1003 | `Bacchus.Event.Glass.Selected` (SelectGlassPlayer K[61]); payload `GlassSelection{slot, drink_id}` |
-| `kGlassSelectedFam` | 1004 | `Bacchus.Event.Glass.Selected.Fam` (SelectGlassBartender K[28]) |
-| `kGlassReturnToDeck` | 1005 | `Bacchus.Event.Glass.ReturnToDeck` (Cheer K[25]/K[489]) |
-| `kTurnEnd` | 1006 | `Bacchus.Event.Turn.End` (SelectedGlassBoth K[26], BustPlayer K[108], BustBartender K[28]) |
-| `kDrank` | 1007 | `Bacchus.Event.Drank` (Cheer K[27]/K[491]) |
-| `kCoinFlipFinish` | 1008 | `Bacchus.Event.CoinFlip.Finish` (CoinFlip K[69]) |
-| `kCoolOffFinish` | 1009 | `Bacchus.Event.CoolOff.Finish` (SuggestChangeRules K[178], ReduceAlcohol K[17]) |
-| `kSkillItemHovered` / `kSkillItemUnHovered` / `kSkillItemSelected` | 1010 / 1011 / 1012 | Skill item waits in ChoiseSkillItem and BustBartender |
-| `kInputNext` .. `kInputInteract` | 1013..1018 | `Bacchus.Input.Next/Down/Up/Right/Left/Interact` |
+| `kShuffleStart` / `kShuffleEnd` | 1000 / 1001 | `Bacchus.Event.Shuffle.Start` / `.End` |
+| `kSkillMovieEnd` | 1002 | `Bacchus.Event.Skill.Movie.End` |
+| `kGlassSelected` | 1003 | `Bacchus.Event.Glass.Selected`; payload `GlassSelection{slot, drink_id}` |
+| `kGlassSelectedFam` | 1004 | `Bacchus.Event.Glass.Selected.Fam` |
+| `kGlassReturnToDeck` | 1005 | `Bacchus.Event.Glass.ReturnToDeck` |
+| `kTurnEnd` | 1006 | `Bacchus.Event.Turn.End` |
+| `kDrank` | 1007 | `Bacchus.Event.Drank` |
+| `kCoinFlipFinish` | 1008 | `Bacchus.Event.CoinFlip.Finish` |
+| `kCoolOffFinish` | 1009 | `Bacchus.Event.CoolOff.Finish` |
+| `kSkillItemHovered` / `kSkillItemUnHovered` / `kSkillItemSelected` | 1010 / 1011 / 1012 | Skill-item events in ChoiseSkillItem/BustBartender |
+| `kInputNext` .. `kInputInteract` | 1013..1018 | `Bacchus.Input.*` |
 | `kGameOverRetry` / `kGameOverTitle` | 1019 / 1020 | WB_GameOver choice dialog G10/G11 |
-| `kReroll` | 1021 | RerollCost=10 on PlayDrinkToBoard and CustomDeck |
+| `kReroll` | 1021 | RerollCost=10 on PlayDrinkToBoard/CustomDeck |
 
-`event_type_name()` returns the trace-friendly tag (unknown ids -> `"Unknown"`).
+`event_type_name()` returns the trace tag (unknown ids -> `"Unknown"`).
 
 ## 4. State mapping (22 states)
 
-`state_spec(StateIndex)` carries the asset path, class path, CDO `StateName` (ja),
+`state_spec(StateIndex)` carries asset path, class path, CDO `StateName` (ja),
 `NextStateAbilityClass` successor, b05 index 1..22, phase, status-check phase,
 `bBlocksGameMenu`, `bEndsFamSkillOnBegin`, achievement stat, reroll cost, owned
-tags, ending id, and the b05 evidence string. The evidence test cross-checks
-every field against `state_machine.json`.
+tags, ending id and evidence string. The evidence test cross-checks the legacy
+`state_machine.json` fields; the acceptance gate cross-checks p05 recovered
+parity.
 
-| # | State | Phase | Handler behavior in r15 (evidence basis) |
+| # | State | Phase | Current handler behavior |
 | ---: | --- | --- | --- |
-| 1 | `Start` | `main_game_entry` | `WB_MainGame`, round init (`round_index`, max alcohol 14, `bIsEventScene`), `GA_MainGame_UpdateDrunkEffect`; `CS_Battle_Start` sync; T01 replace (`Start K[62]/K[64]`, CDO Next). |
-| 2 | `PlayDrinkToBoard` | `main_game_turn` | Tag `.State.PlayDrinkToBoard`, `RerollCost=10`, `CS_Battle_Bottle_Wait_Select`; handles Accept (`CS_Battle_Bottle_Confirm`, T02 with `bIsFinished1stCheer` detail), Cancel (`CS_Battle_Bottle_Cancel`), Reroll (g02 coin cost 10, reject when short; trace `reroll`/`reroll_rejected`). |
-| 3 | `ShuffleDrinksOnBoard` | `main_game_turn` | Sends `Shuffle.Start`/`Shuffle.End`; builds 3 board glasses via `bar::build_board_glasses` using `rule_hooks.classify_drink`; without that hook it records `setup_drink_deck ok=false unresolved=U01` instead of guessing (g01 U01). T03 replace to `SelectTrickCard` (`K[27]`). |
-| 4 | `SelectTrickCard` | `main_game_turn` | Tag `.State.SelectTrickCard`, `StatusCheckPhase=CardSelect`; `CS_Battle_Trick_Wait_Select`; waits `Input.Next`/Confirm -> `CS_Battle_Trick_Select_End`, sends `Skill.Movie.End`, selects trick id, T04 (`K[155]`). |
-| 5 | `SelectGlassPlayer` | `main_game_turn` | Tags `.State.PlayerSelectGlass` + `.Camera.Mode.Near`, `StatusCheckPhase=GlassSelect`; runs `CS_Battle_Glass_Wait_Select`, activates `GA_Fam_WaitPlayerAction`; waits `Glass.Selected` (payload `GlassSelection` or default `{0, player_drink_id}`), then runs `CS_Battle_Glass_Selected`, broadcasts `Glass.Selected`, and branches T05 to `SelectGlassBartender` (`K[44]`) or hypothesized T06 self re-entry via `policy.player_glass_reselect` (`K[48]`, trace `reactivate_self`). |
-| 6 | `SelectGlassBartender` | `main_game_turn` | Tag `.Camera.Mode.Near`; activates `GA_Fam_SelectGlass`, waits `Glass.Selected.Fam` (payload or default `{1, fam_drink_id}`), records the pick and broadcasts `Glass.Selected.Fam`; branches T07 to `SelectedGlassBoth` when `policy.both_glass_selected` (default true, `IsSelectedByPlayerAndBartender`) or hypothesized T08 to `SelectGlassPlayer` (`K[53]`/`K[57]`, trace `dynamic_class=SelectGlassPlayer_C (hypothesized)`). |
-| 7 | `SelectedGlassBoth` | `main_game_turn` | Tag `.Camera.Mode.Near`; on enter plays `GlassToCenter` timeline and either pushes `Cheer` (T10, `policy.should_launch_cheer` default true once per entry) or records `skip_cheer`; waits Turn.End (`K[12] @219`). When Cheer is safe it pops back here (`on_resume` restores phase/menu/active state); a received Turn.End is forwarded once (`K[26] @536` broadcast) and T09 replaces with `DrawCard` (`K[27] @729`). |
-| 8 | `DrawCard` | `main_game_turn` | `bBlocksGameMenu=true`, `bEndsFamSkillOnBegin=true`; ends active Fam skill (`current_fam_skill`/`pending_next_fam_skill` cleared), shows `WB_MainGame_BeforeStart_V2` + `WB_MainGame_DrawCard`, `set_draw_cards(draw_card_count)`, records `hide_hand_cards` (`K[142]`), then T11 to `SuggestChangeRules` (`K[140]`). Pause is ignored while active. |
-| 9 | `SuggestChangeRules` | `main_game_turn` | Tag `.State.SuggestChangeRules`; `policy.suggest_rules_fast_path` selects T12 (resets `fam_rule_gauge`/`trigger_due`/`forced_next_turn`, `K[9]-K[10]`) or the T13 main path (`Fam_Idle` sequence, `bar::select_fam_rule` with deterministic RNG, `CS_Battle_FamRule_CutIn`, `CS_Battle_FamRule_Suggest`, `policy.accept_fam_rule_suggestion` -> `apply_fam_rule_activation`, `AddCurrentTurn`, `CoolOff.Finish`, `K[113]`). Both replace with `PlayDrinkToBoard`. |
-| 10 | `ChoiseSkillItem` | `main_game_reward` | Shows `WB_MainGame_SelectSkillItem`, records `setup_skill_item_options`; when `total_tp == 0` sets it to host default 1 and records `start_select_skill_item` (`K[80]/K[81]`, exact native value unresolved); waits `SkillItem.Hovered` / `SkillItem.Selected`; Hovered records the hovered id; Selected records `activate_skill` (`ActiveSkills=true`) and T14 `K[124] loop_exit`; Confirm records `break_skill_path` and T14 `K[129] break_path`. Both replace to `SuggestChangeRules`. |
-| 11 | `ReduceAlcohol` | `main_game_turn` | Immediate T15 (`K[1] @10`) to `PlayDrinkToBoard`; secondary flow only when `b_is_finished_1st_cheer`: increments `current_turn` (`AddCurrentTurn`, K[15]) and sends `CoolOff.Finish` (K[17]), otherwise records `skip_secondary_flow`. |
-| 12 | `CustomDeck` | `main_game_turn` | `RerollCost=10`; `SetupDrinkDeck` through g01 (same U01-aware path), handles Reroll (coin cost 10), T16 (`K[2]-K[3]`) to `1stCheers`. |
-| 13 | `1stCheers` | `main_game_first_round` | Tag `.Camera.Mode.Near`, `CurrentIndex=-1`; records `shuffle_drink_deck` + `add_glass_to_board`, plays `WB_PlayerAnimation` sequence, `Watch Input` with `CurrentIndex=-1`; waits `Glass.Selected` or `Menu.Confirm` (default slot 0/drink 10), sets `first_cheers_index` and `b_is_finished_1st_cheer=true`, then T17 (`K[84]`) to `SelectGlassBartender`. |
-| 14 | `CoinFlip` | `main_game_turn` | Tag `.State.CoinFlip`; presentation `WB_CoinFlip`, `WB_CoinFlipResult`, sequence `Start CoinFlip`; sends `CoinFlip.Finish`; T18 (`K[76]`) to `SelectGlassPlayer` by default, hypothesized T19 (`K[11]`) to `SelectGlassBartender` via `policy.coin_flip_bartender_first`. |
-| 15 | `Cheer` | `main_game_turn` | `bBlocksGameMenu=true`; `CS_Battle_Cheers`, `CS_Battle_Judge_Start`; resolves both drinks through g01 (`resolve_glass_intoxication`, `evaluate_femme_blessing`, `apply_intoxication_delta`, `advance_fam_rule_gauge`); broadcasts `Glass.ReturnToDeck` and `Drank`, sets `bIsFinished1stCheer=true`; Busted selector (T20/T21/T22) follows `Busted K[12]`; when neither busted records `cheer_safe` and pops back to the caller (`K[462] K2_EndAbility`). |
-| 16 | `BustPlayer` | `main_game_result` | Tag `.Camera.Mode.Near`, achievement `FAM_LOSE`; `CS_EVENT_020_00` async, `CS_Battle_Lose` async, `RestartGlassLoop`, sends `Turn.End`; `policy.bust_player_decision` (default `lp<=0 -> GameOver` T23, `bust_player_search_mode -> SearchMode` T24, else `ChoiseSkillItem` T25). T24 calls `SearchModeService::start(true,false)` and pops back (`K[78]`). |
-| 17 | `BustBartender` | `main_game_result` | Tag `.Camera.Mode.Near`, achievement `FAM_WIN`; `CS_EVENT_010_00` async, `CS_Battle_Win` sync, victory coin reward via g02 `scoring::evaluate_victory_coin_reward` (`ScoringHooks::victory_coin_reward`), `ProgressService::add_coin`, presentation coin display + `CurveFloat_WinItemDrop`, `mark_fam_won`; sends `Turn.End`; T26 to `ChoiseSkillItem` (`K[30]`). |
-| 18 | `BustBoth` | `main_game_result` | Tag `.Camera.Mode.Near`, terminal: `CS_Battle_Draw` async; records `terminal` trace `no successor activation or TransitionToNextState observed (T27; resume Q3)`; stays active (no invented resume). |
-| 19 | `GameOver` | `game_over` | Terminal ability: `CS_Battle_GameOver` async, `WB_GameOver`; growth via g02 `simulate_growth_transition` (`GetRunAlcoholConsumed` -> `AddBattleXP`), `AsyncSaveData`; choice dialog `WB_Choise` (left `SYS_05BTN_END_000`, right `ResolveRetryButtonText(SYS_05BTN_TTL_000)`); Retry event -> fade 0.6, `reset_progress_for_new_game`, `AsyncSaveData`, `bStartNewGame = !bChallengeChoiceOnly`, `OpenLevel LV_Sandbox_MainGame` (G10) then clear; Title event -> fade 0.6, `OpenLevel Boot` `From=Menu?` (G11) then clear. |
-| 20 | `Ending` | `ending` | Template/base (`Ending ID=-1`): records `ending_template`, no successor observed (Q2). Entered for unknown ending ids. |
-| 21 | `Ending_01` | `ending` | `Ending ID=1` (defeat): `WB_Ending_Kari` + `Message=Ending ID 1`, `CS_Battle_GameOver` sync, `Delay`, `AchieveEnding(1)`, T28 -> `GameOver` (`WB_Ending_Kari To GameOver`). |
-| 22 | `Ending_02` | `ending` | `Ending ID=2` (normal victory): growth screen/command via g02 `resolve_ending_presentation` (`growth_screen=true`, retry key `SYS_05BTN_END_020`), same `WB_Ending_Kari` -> `GameOver` T28 path marked hypothesized inherited behavior (Q2). |
+| 1 | `Start` | `main_game_entry` | `WB_MainGame`, `round_index += 1`, max alcohol 14, `bIsEventScene`, `GA_MainGame_UpdateDrunkEffect`; `CS_Battle_Start` sync; T01 replace to `PlayDrinkToBoard` (CDO Next). |
+| 2 | `PlayDrinkToBoard` | `main_game_turn` | Tag `.State.PlayDrinkToBoard`, `RerollCost=10`; `CS_Battle_Bottle_Wait_Select`; Accept runs `CS_Battle_Bottle_Confirm` and T02; Cancel runs `CS_Battle_Bottle_Cancel`; Reroll charges 10 (rejects when short, `reroll`/`reroll_rejected`). |
+| 3 | `ShuffleDrinksOnBoard` | `main_game_turn` | Sends `Shuffle.Start`/`Shuffle.End`; builds 3 board glasses via `bar::build_turn_glasses` using recovered U01 (`Alcohol >= 4`); T03 replace to `SelectTrickCard`. |
+| 4 | `SelectTrickCard` | `main_game_turn` | Tag `.State.SelectTrickCard`, `StatusCheckPhase=CardSelect`; `CS_Battle_Trick_Wait_Select`; `Input.Next`/Confirm -> `CS_Battle_Trick_Select_End`, sends `Skill.Movie.End`, selects trick id, T04. |
+| 5 | `SelectGlassPlayer` | `main_game_turn` | Tags `.State.PlayerSelectGlass` + `.Camera.Mode.Near`, `StatusCheckPhase=GlassSelect`; `CS_Battle_Glass_Wait_Select`, `GA_Fam_WaitPlayerAction`; waits `Glass.Selected`, runs `CS_Battle_Glass_Selected`, broadcasts. T06 guard `glass_twice_player_tag && !glass_skip_player_tag` (`HasGameplayTag(Twice.Player) @1753`, `Level=1`) -> self replace T06 + `b_is_reverse_glass_select=true`; else T05 replace `SelectGlassBartender`. |
+| 6 | `SelectGlassBartender` | `main_game_turn` | Tag `.Camera.Mode.Near`; `GA_Fam_SelectGlass`; waits `Glass.Selected.Fam`. `glass_twice_fam_tag` -> trace tag check + re-grant self-loop without a transition row (recovered `Twice.Fam`); else `Skip.Player` or `IsSelectedByPlayerAndBartender` -> T07 `SelectedGlassBoth`, false -> T08 `SelectGlassPlayer` (`K[53]`). |
+| 7 | `SelectedGlassBoth` | `main_game_turn` | Tag `.Camera.Mode.Near`; plays `GlassToCenter`, records `wait_delay 0.2`, unconditionally pushes `Cheer` (T10, recovered `K[103] @2961`); waits `Turn.End`. On Cheer-safe pop (`on_resume`) restores active context and waits again; on first external `Turn.End` broadcasts it once (`K[26]`) then T09 replace `DrawCard` (`K[27]`). |
+| 8 | `DrawCard` | `main_game_turn` | `bBlocksGameMenu=true`, `bEndsFamSkillOnBegin=true`; clears `current_fam_skill`/`pending_next_fam_skill`, shows `WB_MainGame_BeforeStart_V2` + `WB_MainGame_DrawCard`, `set_draw_cards`, `K[142]` hide_hand_cards, T11 to `SuggestChangeRules`. Pause ignored while active. |
+| 9 | `SuggestChangeRules` | `main_game_turn` | Policy `suggest_rules_fast_path` selects T12 (resets `fam_rule_gauge`/`trigger_due`/`forced_next_turn`, `K[9]`/`K[10]`) or T13 host main path (`Fam_Idle` sequence, `bar::select_fam_rule` with deterministic RNG, `CS_Battle_FamRule_CutIn`, `CS_Battle_FamRule_Suggest`, `accept_fam_rule_suggestion` -> `bar::apply_fam_rule_activation`, host-assumed gauge reset, `AddCurrentTurn`, `CoolOff.Finish`, T13). Both replace `PlayDrinkToBoard`. Advisory seam: agent-36 decoded the Kismet predicate `BooleanOR(IsFamRuleGaugeFull(), ForceSuggest)` and noted host fast/main labels are an approximation pending fold; native helper bodies/ForceSuggest writer remain open. |
+| 10 | `ChoiseSkillItem` | `main_game_reward` | Shows `WB_MainGame_SelectSkillItem`, `setup_skill_item_options`; `total_tp == 0` -> host default 1 + `start_select_skill_item` (`K[80]/K[81]`, exact native value unresolved); waits Hovered/Selected. Selected records `activate_skill` (ActiveSkills=true) T14 `K[124]`; Confirm records break `K[129]` T14; both replace `SuggestChangeRules`. |
+| 11 | `ReduceAlcohol` | `main_game_turn` | Secondary flow only when `b_is_finished_1st_cheer`: `current_turn += 1` and broadcast `CoolOff.Finish` (`K[15]`/`K[17]`), else records skip; immediate T15 replace `PlayDrinkToBoard` (`K[1] @10`). |
+| 12 | `CustomDeck` | `main_game_turn` | `RerollCost=10`; `SetupDrinkDeck` via `bar::build_turn_glasses`; handles Reroll (10 coins); T16 replace `1stCheers`. |
+| 13 | `1stCheers` | `main_game_first_round` | Tag `.Camera.Mode.Near`; shuffle deck/add glass/`WB_PlayerAnimation`, `CurrentIndex=-1`; waits `Glass.Selected` or `Menu.Confirm` (default slot 0/drink 10), sets `first_cheers_index` and `b_is_finished_1st_cheer=true`; T17 replace `SelectGlassBartender`. |
+| 14 | `CoinFlip` | `main_game_turn` | Tag `.State.CoinFlip`; presentation `WB_CoinFlip`/`WB_CoinFlipResult`/`Start CoinFlip`, broadcasts `CoinFlip.Finish`; `rand = fix_result_front ? 6 : coin_flip_rand_result`; `rand < 4` -> T19 `SelectGlassBartender`, else T18 `SelectGlassPlayer`. |
+| 15 | `Cheer` | `main_game_turn` | `bBlocksGameMenu=true`; `CS_Battle_Cheers`, `CS_Battle_Judge_Start`; resolves both drinks via p04 bar rules (`resolve_glass_intoxication`, `evaluate_femme_blessing`, `apply_intoxication_delta`, `advance_fam_rule_gauge`); broadcasts `Glass.ReturnToDeck`/`Drank`, sets `b_is_finished_1st_cheer=true`; Busted selector T20/T21/T22; if safe records `cheer_safe` and pops to caller. |
+| 16 | `BustPlayer` | `main_game_result` | Tag `.Camera.Mode.Near`, achievement `FAM_LOSE`; `GetLP == 0` -> T23 `CS_EVENT_020_00` async -> `GameOver`; `LP != 0` -> `CS_Battle_Lose` async, `bust_coin_flip_result`: false -> T24 record SearchMode transition, `SearchModeService::start(false, false)@3867`, `end_ability`, pop; true -> T25 `Shuffle(false)`, restart glasses, broadcast `Turn.End`, replace `ChoiseSkillItem`. |
+| 17 | `BustBartender` | `main_game_result` | Tag `.Camera.Mode.Near`, achievement `FAM_WIN`; `CS_EVENT_010_00` async, `CS_Battle_Win` sync, victory coin via scoring (`evaluate_victory_coin_reward`, `ScoringHooks::victory_coin_reward`), `add_coin`, coin display + `CurveFloat_WinItemDrop`, `mark_fam_won`, sends `Turn.End`; T26 replace `ChoiseSkillItem`. |
+| 18 | `BustBoth` | `main_game_result` | Tag `.Camera.Mode.Near`; `CS_Battle_Draw` async (`K[4]`), records recovered restart chain, clears board glasses/slots, sets `start_game_phase_finished_opening=true`, records `StartGamePhase 0x144df8240 -> GA_MainGameState_Start`, T27 replace `Start` (recovered `RestartMainGame` resume; no longer terminal). Legacy `terminal` spec flag remains in b05 parity JSON. |
+| 19 | `GameOver` | `game_over` | `CS_Battle_GameOver` async, `WB_GameOver`; growth via scoring `simulate_growth_transition` (`GetRunAlcoholConsumed` -> `AddBattleXP`), `AsyncSaveData`; retry label via `retry_text_override_key` (default empty -> scoring reference key), `WB_Choise` left `SYS_05BTN_END_000`, right `ResolveRetryButtonText(SYS_05BTN_TTL_000)`. Retry event -> fade 0.6, `reset_progress_for_new_game`, `AsyncSaveData`, `bStartNewGame = !challenge_choice_only`, `retry_open_level_options` (default empty), `OpenLevel LV_Sandbox_MainGame` (G10), clear. Title event -> fade 0.6, `OpenLevel Boot From=Menu?` (G11), clear. |
+| 20 | `Ending` | `ending` | Template host seam (`Ending ID=-1`): `ending_template`, no successor; entered for unknown ids via `enter_ending`. Event-script endings are Q8 `AchieveEnding`/`ShowEnding`/`HideEnding` IDs 1..11; Blueprint Ending assets have zero external refs and T29 inbound trigger stays blocked. |
+| 21 | `Ending_01` | `ending` | `Ending ID=1` host parity seam: `WB_Ending_Kari`, `CS_Battle_GameOver`, `Delay`, `AchieveEnding(1)`, T28 -> `GameOver`. Blueprint asset unreferenced (`B-T29-BLUEPRINT-ENDING-TRIGGER`). |
+| 22 | `Ending_02` | `ending` | `Ending ID=2` CDO-only child of `Ending_C`; host growth-screen/retry-map seam (`resolve_ending_presentation`), T28 inherited -> `GameOver`; Blueprint asset unreferenced. |
 
-State CDO facts cross-checked in tests: `bBlocksGameMenu` true only on
-`DrawCard` and `Cheer`; `bEndsFamSkillOnBegin` true only on `DrawCard`;
-`StatusCheckPhase` `CardSelect`/`GlassSelect` on `SelectTrickCard`/`SelectGlassPlayer`
-(`HandCheck` never assigned); `RerollCost=10` on `PlayDrinkToBoard` and
-`CustomDeck`; `AchievementStatOnActivate` `FAM_LOSE`/`FAM_WIN`; ending IDs
--1/1/2. The `terminal` spec flag is set on five states (`BustBoth`, `GameOver`,
-`Ending`, `Ending_01`, `Ending_02`); `Ending_01`/`Ending_02` additionally carry
-the confirmed/inherited UI successor T28 to `GameOver` in the transition table.
-The evidence test checks the JSON flags directly.
+CDO facts cross-checked in tests: `bBlocksGameMenu` true only on `DrawCard`
+and `Cheer`; `bEndsFamSkillOnBegin` true only on `DrawCard`;
+`StatusCheckPhase` `CardSelect`/`GlassSelect` on `SelectTrickCard`/
+`SelectGlassPlayer`; `RerollCost=10` on `PlayDrinkToBoard`/`CustomDeck`;
+achievement stats `FAM_LOSE`/`FAM_WIN`; ending IDs -1/1/2.
 
-## 5. Transition mapping (42 b05 entries)
+## 5. Transition mapping (42 rows)
 
-`transition_spec(id)` exposes all 42 rows from `state_machine.json` with
-trigger, condition, joined evidence, confidence, from/to state indices and the
-owning mechanism/hook. The evidence test requires exact joined evidence string
-equality for every row and pointer-equality lookup through `find_transition`.
+`transition_spec(id)` exposes all 42 rows. `state_machine.json` remains the
+legacy b05/b16 evidence table pinned by the evidence test; p05 recovered
+statuses are now represented in `TransitionConfidence` and the acceptance
+parity gate. Counts: **39 `Confirmed`**, T12 `ConfirmedCallPartialGuard`, G13
+`ConfirmedDevPath`, T29 `BlockedReclassified`; legacy b05 labels
+(`ConfirmedCallHypothesizedCondition`/`Hypothesized`) are retained in the enum
+for API compatibility.
 
-Confidence counts (from b05): 31 confirmed, 6 hypothesized (T06, T08, T19, T29,
-G09, G13), 5 mixed confirmed-call/hypothesized-condition (T10, T23, T24, T25,
-T27).
-
-| ID | Route | Conf. | Runtime hook / evidence |
+| ID | Route | p05 status | Implemented behavior / evidence |
 | --- | --- | --- | --- |
-| T01 | Start -> PlayDrinkToBoard | C | `TransitionToNextState` after `CS_Battle_Start` (Start K[64] @1793, CDO Next) |
-| T02 | PlayDrinkToBoard -> ShuffleDrinksOnBoard | C | Accept + `CS_Battle_Bottle_Confirm` (K[203] @5991); trace tags `bIsFinished1stCheer` read at K[201] |
-| T03 | ShuffleDrinksOnBoard -> SelectTrickCard | C | `GiveAbilityAndActivateOnceOnDirector(SelectTrickCard)` (K[27] @1093, end K[22]) |
-| T04 | SelectTrickCard -> SelectGlassPlayer | C | `TransitionToNextState` after trick select (K[155] @4002) |
-| T05 | SelectGlassPlayer -> SelectGlassBartender | C | `GiveAbilityAndActivateOnceWithEventData` (K[44] @1548, end K[45]) |
-| T06 | SelectGlassPlayer -> SelectGlassPlayer | H | `policy.player_glass_reselect` (K[48] @1773, end K[49]); default false |
-| T07 | SelectGlassBartender -> SelectedGlassBoth | C | `IsSelectedByPlayerAndBartender` + activate (K[57] @1995) |
-| T08 | SelectGlassBartender -> SelectGlassPlayer | H | `policy.both_glass_selected` false branch (K[53] @1722, class const K[51]); default takes T07 |
-| T09 | SelectedGlassBoth -> DrawCard | C | Turn.End wait/send + `TransitionToNextState` (K[12] @219, K[26] @536, K[27] @729) |
-| T10 | SelectedGlassBoth -> Cheer | C/h | `policy.should_launch_cheer` (K[103] @2961); default true once per entry, condition undecoded |
-| T11 | DrawCard -> SuggestChangeRules | C | draw loop Finish + `TransitionToNextState` (K[140] @4074) |
-| T12 | SuggestChangeRules -> PlayDrinkToBoard (fast) | C | `policy.suggest_rules_fast_path` true -> `ResetFamRuleGauge` + transition (K[9] @234, K[10] @266) |
-| T13 | SuggestChangeRules -> PlayDrinkToBoard (main) | C | default branch: Idle/FamRule_CutIn/Suggest, `AddCurrentTurn`, `CoolOff.Finish` (K[178] @5008), transition K[113] @2961; `policy.accept_fam_rule_suggestion` controls accept/reject |
-| T14 | ChoiseSkillItem -> SuggestChangeRules | C | SkillItem.Selected or loop exit (K[94] @2441, K[124] @3284, K[129] @3316) |
-| T15 | ReduceAlcohol -> PlayDrinkToBoard | C | immediate `TransitionToNextState` (K[1] @10); secondary `AddCurrentTurn`/`CoolOff.Finish` when `bIsFinished1stCheer` |
-| T16 | CustomDeck -> 1stCheers | C | `SetupDrinkDeck` then transition (K[2] @40, K[3] @72, CDO Next) |
-| T17 | 1stCheers -> SelectGlassBartender | C | glass select activates `SelectGlassBartender_C` (K[84] @2400, end K[85]/K[88]) |
-| T18 | CoinFlip -> SelectGlassPlayer | C | `CoinFlip.Finish` then activate (K[69] @2182, K[76] @2336) |
-| T19 | CoinFlip -> SelectGlassBartender | H | `policy.coin_flip_bartender_first` (K[11] @188, end K[12]); default false -> T18 |
-| T20 | Cheer -> BustPlayer | C | `Busted` `K2Node_Select`: player only (K[12] @201, ubergraph K[103] @3082) |
-| T21 | Cheer -> BustBartender | C | same selector: bartender only |
-| T22 | Cheer -> BustBoth | C | same selector: both |
-| T23 | BustPlayer -> GameOver | C/h | `policy.bust_player_decision` GameOver (K[36] @633, K[9] @100); LP==0 constant hypothesized (Q4) |
-| T24 | BustPlayer -> SearchMode sub-loop | C/h | `policy.bust_player_decision` SearchMode + `SearchModeService::start(true,false)` + pop (K[145] @3867, K[78]) |
-| T25 | BustPlayer -> ChoiseSkillItem | C/h | `policy.bust_player_decision` ChoiceSkillItem after Turn.End (K[108] @2857, K[110] @3070); default when LP>0 |
-| T26 | BustBartender -> ChoiseSkillItem | C | Turn.End then activate (K[28] @875, K[30] @1088) |
-| T27 | BustBoth -> terminal (`CS_Battle_Draw`) | C/h | `CS_Battle_Draw` async + `terminal` trace; no resume invented (K[4] @127, K[1] @10; Q3) |
-| T28 | Ending_01 -> WB_GameOver (UI) | C | `AchieveEnding`, then To GameOver (`WB_Ending_Kari` 33 exprs); also used for Ending_02 via Q2 seam |
-| T29 | Ending trigger -> Ending_01/02 | H | `MainGameSession::enter_ending` (CDO IDs 1/2; no external trigger observed, Q2) |
-| G06 | Map -> `CS_EVENT_000_00` (NewGame) | C | `enter_from_map("From=NewGame?")`; OnCompleted clears `bStartNewGame=false` (LV K[8]-K[39]) |
-| G07 | Map -> `CS_Search_Continue` (Continue) | C | `enter_from_map("From=Continue?")` (LV K[11]/K[12]/K[31]) |
-| G08 | Map -> `StartGamePhase` (direct) | C | `enter_from_map(other/absent)` only vcall (LV K[13]-K[15]); BeginPlay camera fade/dialogue kept separate |
-| G09 | `StartGamePhase` -> `Start` | H | `policy.start_game_phase` / `maybe_start_game_phase` (Q1); default queues `Start` |
-| G10 | WB_GameOver -> LV_Sandbox_MainGame (Retry) | C | GameOver Retry event: fade 0.6, reset, save, `bStartNewGame`, `policy.retry_open_level_options`, `OpenLevelBySoftObjectPtr` (K[40]-K[47]) |
-| G11 | WB_GameOver -> Boot (Title) | C | GameOver Title event: fade 0.6, `OpenLevel Boot` `From=Menu?` (K[49] @1594) |
+| T01 | Start -> PlayDrinkToBoard | confirmed | `CS_Battle_Start` then T01 (`Start K[62]/K[64]`, CDO Next). |
+| T02 | PlayDrinkToBoard -> ShuffleDrinksOnBoard | confirmed | Accept + `CS_Battle_Bottle_Confirm` (`K[203] @5991`); `bIsFinished1stCheer` read `K[201]`. |
+| T03 | ShuffleDrinksOnBoard -> SelectTrickCard | confirmed | `GiveAbilityAndActivateOnceOnDirector(SelectTrickCard)` (`K[27] @1093`). |
+| T04 | SelectTrickCard -> SelectGlassPlayer | confirmed | `TransitionToNextState` after trick select (`K[155] @4002`). |
+| T05 | SelectGlassPlayer -> SelectGlassBartender | confirmed | `GiveAbilityAndActivateOnceWithEventData` (`K[44] @1548`); taken when T06 guard false. |
+| T06 | SelectGlassPlayer -> SelectGlassPlayer | confirmed | `HasGameplayTag(Twice.Player)` `OnHasTag @1753`; `Skip.Player` fast path goes T05; host self-replace Level=1. |
+| T07 | SelectGlassBartender -> SelectedGlassBoth | confirmed | `IsSelectedByPlayerAndBartender` true or `Skip.Player` -> `SelectedGlassBoth_C` (`K[57] @1995`). |
+| T08 | SelectGlassBartender -> SelectGlassPlayer | confirmed | `IsSelectedByPlayerAndBartender()` false -> `SelectGlassPlayer_C` (`K[53] @1722`); `Twice.Fam` is self loop `GA_Fam_SelectGlass_C`. |
+| T09 | SelectedGlassBoth -> DrawCard | confirmed | Turn.End wait/forward `K[12]@219`, `K[26]@536`, `TransitionToNextState K[27]@729`. |
+| T10 | SelectedGlassBoth -> Cheer | confirmed | Unconditional `WaitDelay(0.2)` -> `OnFinish_1A2F@3213` -> `GiveAbilityAndActivateOnceWithEventData(Cheer_C) @2961`. |
+| T11 | DrawCard -> SuggestChangeRules | confirmed | draw finish + `TransitionToNextState` (`K[140] @4074`). |
+| T12 | SuggestChangeRules -> PlayDrinkToBoard | confirmed_call_partial_guard | Fast/reset branch (`ResetFamRuleGauge K[9] @234`, `K[10] @266`); host policy `suggest_rules_fast_path` (default false). p05 JSON keeps partial-guard status; agent-36 Kismet decode recorded in doc, native helper bodies/ForceSuggest writer open. |
+| T13 | SuggestChangeRules -> PlayDrinkToBoard | confirmed | Main host suggestion branch (`select_fam_rule`, `CS_Battle_FamRule_CutIn`, `CS_Battle_FamRule_Suggest`, `accept_fam_rule_suggestion`, `AddCurrentTurn`, `CoolOff.Finish K[178]`, `K[113] @2961`). |
+| T14 | ChoiseSkillItem -> SuggestChangeRules | confirmed | SkillItem.Selected or loop exit/break (`K[94]/K[124]/K[129]`). |
+| T15 | ReduceAlcohol -> PlayDrinkToBoard | confirmed | Immediate `TransitionToNextState` (`K[1] @10`); secondary `AddCurrentTurn`/`CoolOff.Finish` when `bIsFinished1stCheer`. |
+| T16 | CustomDeck -> 1stCheers | confirmed | `SetupDrinkDeck` then transition (`K[2]`, `K[3]`, CDO Next). |
+| T17 | 1stCheers -> SelectGlassBartender | confirmed | Glass select activates `SelectGlassBartender_C` (`K[84]`). |
+| T18 | CoinFlip -> SelectGlassPlayer | confirmed | `RandResult >= 4` (`FixResult.Front` forces 6) -> `SelectGlassPlayer_C` (`K[76]`/`K[11]`). |
+| T19 | CoinFlip -> SelectGlassBartender | confirmed | `RandResult < 4` (1..6) -> `SelectGlassBartender_C` (`K[11] @188`). |
+| T20 | Cheer -> BustPlayer | confirmed | `Busted` selector `K2Node_Select`: player only (`K[12] @201`). |
+| T21 | Cheer -> BustBartender | confirmed | `Busted` selector: bartender only. |
+| T22 | Cheer -> BustBoth | confirmed | `Busted` selector: both. |
+| T23 | BustPlayer -> GameOver | confirmed | `EqualEqual_IntInt(GetLP,0)` true (`K[45]@943`, `K[141]@3784`) -> `CS_EVENT_020_00` async -> `GameOver_C@100`. |
+| T24 | BustPlayer -> SearchMode sub-loop | confirmed | LP!=0 K2 `CS_Battle_Lose` coin false -> `Bust` -> `SearchModeSubsystem:Start(false,false)@3867` -> `K2_EndAbility@1988`; host calls `SearchModeService::start(false,false)` and pops. |
+| T25 | BustPlayer -> ChoiseSkillItem | confirmed | LP!=0 K2 coin true -> `Shuffle(false)@3965`, restart glasses `@2504`, `Turn.End@2857`, `ChoiseSkillItem_C@3070`. |
+| T26 | BustBartender -> ChoiseSkillItem | confirmed | `Turn.End` (`K[28] @875`) then `ChoiseSkillItem_C` (`K[30] @1088`). |
+| T27 | BustBoth -> Start (restart) | confirmed | `CS_Battle_Draw` export18 `RestartMainGame_1` -> `CmdRestartMainGame 0x144d735c0` -> `RestartMainGame 0x144df5ed0` -> EndGamePhase -> `StartGamePhase` `0x144df8240`/`0x144dd6b90` -> `GA_MainGameState_Start`; implemented in `BustBothState`. |
+| T28 | Ending_01 -> WB_GameOver (UI) | confirmed | `AchieveEnding`, then To GameOver (`WB_Ending_Kari` 33 exprs); used for Ending_02 via Q2 seam. |
+| T29 | Ending trigger -> Ending_01/02 | blocked_reclassified | Blueprint Ending assets have zero external refs; shipped endings are event-script `AchieveEnding`/`ShowEnding` IDs 1..11. Inbound Blueprint trigger remains blocked (`B-T29-BLUEPRINT-ENDING-TRIGGER`); host `enter_ending` is a test-only seam. |
+| G06 | Map -> CS_EVENT_000_00 (NewGame) | confirmed | `From=NewGame?`; OnCompleted clears `bStartNewGame=false` (`LV K[8]-K[39]`). |
+| G07 | Map -> CS_Search_Continue (Continue) | confirmed | `From=Continue?` (`LV K[11]/K[12]/K[31]`). |
+| G08 | Map -> StartGamePhase (direct) | confirmed | absent/other `From` -> `StartGamePhase` only (`LV K[13]-K[15]`); BeginPlay fade/dialogue kept separate. |
+| G09 | StartGamePhase -> Start | confirmed | Base `0x144dd6b90` guards `+0x58`, sets it, calls peer EndGamePhase, broadcasts `OnStartGamePhase`; `BP_Drinker_Player @1209` grants `GA_MainGameState_Start_C` with `Level=FinishedOpening?1:0`; implemented in `maybe_start_game_phase` (host queue + trace, no legacy policy). |
+| G10 | WB_GameOver -> LV_Sandbox_MainGame (Retry) | confirmed | Retry event: fade 0.6, reset/save, `bStartNewGame`, `retry_open_level_options` (default empty), `OpenLevelBySoftObjectPtr` (`K[40]-K[47]`). |
+| G11 | WB_GameOver -> Boot (Title) | confirmed | Title event: fade 0.6, `OpenLevel Boot From=Menu?` (`K[49] @1594`). |
+| G13 | Boot -> LV_Sandbox_MainGame shortcut | confirmed_dev_path | Not wired as normal path: normal startup preloads `LoadAsset @216` only; `OpenLevelBySoftObjectPtr @379` is `DevelopmentBuild()`-gated `InpActEvt_Two @1319` one-shot. |
 
-Not routed by r15 (owned by r11 boot/title flow; specs still present for
-cross-reference and the JSON evidence test):
+Not routed by this controller (r11 owns): G01 Boot->Title, G02/G03/G04 Title
+launch options, G05 Quit, G12 difficulty selection. Title handoff helpers
+`begin_new_game_from_title`/`begin_continue_from_title` return the G02/G03
+option strings; G13 remains dev-only evidence.
 
-| ID | Route | Conf. | Hook |
+## 6. Policy seams and removed legacy policies
+
+`SessionPolicies` now has **5 fields**. Defaults are merged in the
+`MainGameSession` constructor when a caller leaves a field empty. Four policy
+fields are the documented residual advisory seams allowed by the acceptance
+gate; the fifth is an observer.
+
+| Policy | Transition / question | Default | Status |
 | --- | --- | --- | --- |
-| G01 | Boot -> Title | C | r11 boot flow (`dg_boot_sequence`) |
-| G02 | Title -> LV_Sandbox_MainGame (New Game) | C | `begin_new_game_from_title(context, difficulty)` -> `"From=NewGame?"` |
-| G03 | Title -> LV_Sandbox_MainGame (Continue) | C | `begin_continue_from_title(context)` -> `"From=Continue?"` |
-| G04 | Title -> LV_Sandbox_MainGame (Challenge) | C | r11 challenge options; pass returned options to `enter_from_map` |
-| G05 | Title -> Quit | C | r11 (`kQuit` / quit confirm) |
-| G12 | Title button -> DifficultySelect / Confirm | C | r11 title UI |
-| G13 | Boot -> LV_Sandbox_MainGame shortcut | H | not wired (Q7 unverified debug shortcut) |
+| `suggest_rules_fast_path(const SessionContext&)` | T12 vs T13 branch | `false` (T13 host path) | **Advisory seam.** Kismet predicate `BooleanOR(IsFamRuleGaugeFull(), ForceSuggest)` decoded (agent-36); native helper bodies / `ForceSuggest` writer and exact host branch mapping remain open. |
+| `accept_fam_rule_suggestion(const SessionContext&, int rule_id)` | T13 accept/reject | `rule_id > 0` | **Advisory seam.** `PayFamRuleChangeCost` / coin/cost predicate unresolved beyond recovered Kismet call sites. |
+| `retry_open_level_options(const SessionContext&)` | G10 options | `""` | **Advisory seam.** `GetRetryOpenLevelOptions()` native body unresolved. |
+| `retry_text_override_key(const SessionContext&)` | WB_GameOver retry label (Q6/U16) | `""` -> scoring reference key | **Advisory seam.** `ResolveRetryButtonText` override key U16 unresolved; `SYS_05BTN_END_000` is GameOver left/title text (`WB_GameOver K[97]`); `WB_GameMenu` confirms use `SYS_05BTN_MNU_040/041` and TitleButton `SYS_05BTN_MNU_012`. |
+| `on_state_entered(SessionContext&, StateIndex)` | observer for UI/r14 | none | Host observer seam (not a blocker). |
 
-## 6. Policy hooks (hypothesized branches / open questions)
+Removed legacy b05 policies (no longer fields in `SessionPolicies`):
+`should_launch_cheer` (T10 now unconditional), `player_glass_reselect` (T06
+tag guard), `both_glass_selected` (T08 switch guard plus `Twice.Fam` loop),
+`coin_flip_bartender_first` (T19 `RandResult<4` with `FixResult.Front`),
+`bust_player_decision` (T23/T24/T25 recovered branch), and `start_game_phase`
+(G09 queues `Start` directly with recovered trace). `BustPlayerDecision` enum
+and `bust_player_decision_name` remain only for API compatibility.
 
-`SessionPolicies` fields are `std::function` callbacks; an empty callback is
-replaced by `default_session_policies()` in the `MainGameSession` constructor,
-so callers override only what they need.
+Rule/scoring hooks forwarded unchanged: `ctx.rule_hooks` (9 `ActiveBlocked`
+members in `bar_rules.h`, 6 removed), `scoring_hooks.victory_coin_reward`,
+`scoring_hooks.resolve_retry_text`, and optional `bar_catalog` /
+`scoring_catalog` overrides.
 
-| Policy | Transition / question | Default |
+## 7. Services (mockable)
+
+| Interface | Methods | Memory adapter |
 | --- | --- | --- |
-| `should_launch_cheer(const SessionContext&)` | T10 (Q3) | `true` once per `SelectedGlassBoth` entry |
-| `player_glass_reselect(const SessionContext&)` | T06 | `false` (T05) |
-| `both_glass_selected(const SessionContext&)` | T07 vs T08 | `true` (T07) |
-| `coin_flip_bartender_first(const SessionContext&)` | T19 vs T18 | `false` (T18) |
-| `bust_player_decision(const SessionContext&)` | T23/T24/T25 (Q4) | `lp<=0 -> GameOver`; else `ctx.bust_player_search_mode ? SearchMode : ChoiceSkillItem` |
-| `suggest_rules_fast_path(const SessionContext&)` | T12 vs T13 | `false` (main path T13) |
-| `accept_fam_rule_suggestion(const SessionContext&, int rule_id)` | T13 suggestion accept/reject | `true` |
-| `retry_open_level_options(const SessionContext&)` | G10 options | `""` |
-| `start_game_phase(SessionContext&, StateMachine&)` | G09 (Q1) | queue replace with `Start` |
-| `retry_text_override_key(const SessionContext&)` | WB_GameOver retry label (Q6/U16) | `""` -> fallback `SYS_05BTN_TTL_000` |
-| `on_state_entered(SessionContext&, StateIndex)` | observer for UI/r14 | none |
+| `ScriptRunner` | `run_script(id, async, done)`, `pump()` | `MemoryScriptRunner(complete_immediately=true)` records `Call{script, async}`, can defer async completion |
+| `ProgressService` | LP, coin, fam_won, run alcohol, XP/level, endings, reset, save, start-new-game flag, difficulty, level-advance flag | `MemoryProgressService` (`ProgressSnapshot`: LP=3, level=1, difficulty Normal) |
+| `PresentationService` | widget show/hide, text, audio, sequence, camera mode/fade, choice dialog, coin display, draw cards | `MemoryPresentationService` records `Event{kind, detail}` |
+| `SearchModeService` | `start(arg_a, arg_b)` | `MemorySearchModeService` records calls |
+| `MapNavigationService` | `open_level_by_soft_object_ptr(map, absolute, options)` | `MemoryMapNavigationService` records G10/G11 requests |
+| `GameMenuService` | `open_game_menu()` | `MemoryGameMenuService` counts opens |
 
-Rule/scoring seams forwarded to g01/g02:
-`rule_hooks.classify_drink`, `rule_hooks.evaluate_bust`,
-`scoring_hooks.victory_coin_reward`, `scoring_hooks.resolve_retry_text`, plus
-optional `bar_catalog` / `scoring_catalog` pointers.
-
-## 7. Service interfaces (mockable)
-
-| Interface | Methods | b05 subsystem / role | Memory adapter |
-| --- | --- | --- | --- |
-| `ScriptRunner` | `run_script(id, async, done)`, `pump()` | Runs `CS_*` event scripts; r14 adapter implements this | `MemoryScriptRunner(complete_immediately=true)` records `Call{script, async}`, can defer async completion |
-| `ProgressService` | LP, coin, fam_won, run alcohol, XP/level, endings, reset, save, start-new-game flag, difficulty, level-advance flag | `BCS_PlayerProgressSubsystem` + `BCS_SaveGame` | `MemoryProgressService` with `ProgressSnapshot` (LP=3, level=1, difficulty Normal) |
-| `PresentationService` | widget show/hide, text, audio, sequence, camera mode/fade, choice dialog, coin display, draw cards | UI/audio/camera sink for b05 widget names and WB_* sequences | `MemoryPresentationService` records `Event{kind, detail}` with predicate helpers |
-| `SearchModeService` | `start(arg_a, arg_b)` | `BCS_SearchModeSubsystem:Start` (BustPlayer K[145]) | `MemorySearchModeService` records calls |
-| `MapNavigationService` | `open_level_by_soft_object_ptr(map, absolute, options)` | `OpenLevelBySoftObjectPtr` for G10/G11 | `MemoryMapNavigationService` records requests |
-| `GameMenuService` | `open_game_menu()` | `WB_GameMenu` open sink | `MemoryGameMenuService` counts opens |
-
-Pause handling: `SessionStateBase::handle_event` intercepts `kPause` before the
-state's own handler. When `ctx.menu_blocked` (set from `spec.blocks_game_menu` on
-enter, i.e. `Cheer`/`DrawCard`) it records `menu_blocked ... pause_ignored`; otherwise
-it records `open_game_menu` and calls `game_menu->open_game_menu()`. `ctx.menu_blocked`
-is restored to the newly active state's spec on every transition.
+Pause handling: `SessionStateBase::handle_event` intercepts pause before the
+state handler. When `ctx.menu_blocked` (set from `spec.blocks_game_menu` on
+enter: `Cheer`, `DrawCard`) it records `menu_blocked ... pause_ignored`;
+otherwise it records `open_game_menu` and calls `game_menu->open_game_menu()`.
+`ctx.menu_blocked` is restored on every transition.
 
 ## 8. Integration hooks for r11 and r14
 
-### r14 (Story/Script VM) — `ScriptRunner` adapter
+r14 `ScriptRunner` adapter: implement `run_script` to map the clean-room script
+ids in `analysis/gameplay/event_scripts.json` to `ScriptLibrary` paths and run
+`RuntimeAdapter::run_script`; complete async callbacks from `pump()` so map
+entry waits for `CS_EVENT_000_00` before `Start` (G06/G09). `SessionContext`
+exposes services and mirror fields (`b_is_finished_1st_cheer`,
+`b_is_event_scene`, `b_is_reverse_glass_select`, `current_turn`, `round_index`,
+`fam_rule_gauge`, `active_fam_rule_id`, `board_glass_count`,
+intoxication/maxima, etc.) for script condition providers. No r15 code includes
+r14 headers.
 
-r15 does not re-implement or duplicate the r14 VM. All b05 script calls are
-routed through one virtual interface:
+r11 title handoff: `begin_new_game_from_title(context, difficulty)` calls
+`start_new_game_with_difficulty` + `set_b_start_new_game(true)` and returns
+`"From=NewGame?"`; `begin_continue_from_title(context)` calls
+`prepare_normal_continue_from_title` and returns `"From=Continue?"`. Challenge
+options are passed directly to `enter_from_map`; unknown `From` values map to
+G08 cleanly. Boot/title paths G01-G05/G12/G13 stay in r11.
 
-```cpp
-class ScriptRunner {
- public:
-  virtual void run_script(std::string_view script_id, bool async, ScriptDone done) = 0;
-  virtual void pump() {}
-};
-```
+## 9. Deterministic full-round scenario
 
-- `run_script(script_id, async, done)`: start the script named by b05
-  (`CS_Battle_Start`, `CS_EVENT_000_00`, `CS_Search_Continue`, `CS_Battle_Cheers`, ...).
-  Script ids are clean-room names from `analysis/gameplay/event_scripts.json`.
-  A concrete adapter wraps r14's `dg::event_runtime::RuntimeAdapter` /
-  `story::ScriptVm`, maps each script id to the matching `ScriptLibrary` path,
-  calls `RuntimeAdapter::run_script`, and invokes `done` when the script
-  finishes; the main-game module itself has no r14 header dependency.
-- Async semantics: `MainGameSession::pump(machine)` first calls `scripts->pump()`
-  and then `maybe_start_game_phase`; a real r14 adapter should complete its
-  pending script callbacks from `pump()` so map entry waits for
-  `CS_EVENT_000_00` before `Start` (G06/G09) exactly like the game's
-  `IsAnyScriptRunning` gate.
-- Services and context: `SessionContext` exposes `scripts`, `progress`,
-  `presentation`, `search_mode`, `navigation`, `game_menu`, and the
-  mirror fields a script condition provider (r14 `RuntimeState`) may read
-  (`b_is_finished_1st_cheer`, `b_is_event_scene`, `b_is_reverse_glass_select`,
-  `current_turn`, `round_index`, `fam_rule_gauge`, `active_fam_rule_id`,
-  `board_glass_count`, `player_intoxication`/`fam_intoxication`, etc.).
-- Suggested adapter shape (host test / runtime shell): implement a
-  `ScriptRunner` holding `story::ScriptVm&` + `event_runtime::RuntimeAdapter&`
-  and a map from script id to `ScriptLibrary` path; call `adapter.run_script(path)`
-  and invoke `done()` when the report reaches `Finished` (or buffer `done`
-  callbacks and run them from `pump()` so the state machine observes completion
-  at a stable point). No r15 code includes r14 headers, so the controller
-  remains dependency-free and both C++17 and PS4 builds work.
+`run_full_round_scenario(seed)` drives map entry `From=NewGame?` -> G09 ->
+Start -> six turn loops (six safe/drink rounds covering T12/T13, T14,
+BustBartender T21/T26 with host victory-coin hook 100, BustPlayer T25 with LP
+remaining, BustPlayer T23 with LP 0) -> GameOver -> Retry G10 clear. The host
+scenario policy takes T12 fast path when `cheer_count % 3 != 0`, forcing T13
+main path after the third Cheer; the host victory-coin hook supplies 100 coins.
 
-### r11 (Boot/Title flow) — handoff helpers
-
-r11 owns `Boot.umap` -> `WB_Title` -> Launch options (G01-G05, G12, G13).
-r15 provides the exact launch-string and progress-state contract:
-
-- `std::string begin_new_game_from_title(SessionContext&, scoring::Difficulty)`:
-  calls `ProgressService::start_new_game_with_difficulty(difficulty)` and
-  `set_b_start_new_game(true)`, records `title_new_game`, returns `"From=NewGame?"`.
-- `std::string begin_continue_from_title(SessionContext&)`:
-  calls `ProgressService::prepare_normal_continue_from_title()`, records
-  `title_continue`, returns `"From=Continue?"`.
-- Challenge launch: r11 computes options via its own challenge flow and passes
-  them to `enter_from_map(machine, options)`; `parse_map_entry_options()` maps
-  unknown `From` values to the G08 direct `StartGamePhase` path.
-- After `OpenLevelBySoftObjectPtr` navigation, the runtime shell creates a new
-  `MainGameSession` (or reuses context services), calls
-  `enter_from_map(machine, options)`, and drives `machine.step()` each tick plus
-  `session.pump(machine)` for deferred scripts.
-- Boot shortcut G13 and title menu paths G01-G05/G12 are not implemented here;
-  `kQuit` (`kAppQuit` alias) is passed through for r11's quit behavior.
-
-## 9. Deterministic full-round trace
-
-`run_full_round_scenario(seed)` drives the controller through:
-`MapEntry("From=NewGame?")` -> G09 -> `Start` -> 6 turn loops (`PlayDrinkToBoard`
--> `ShuffleDrinksOnBoard` -> `SelectTrickCard` -> `SelectGlassPlayer` ->
-`SelectGlassBartender` -> `SelectedGlassBoth` -> `Cheer` safe pop -> `DrawCard`
--> `SuggestChangeRules` fast/main paths) -> `BustBartender` (victory coin 100)
--> `ChoiseSkillItem` -> `SuggestChangeRules` -> ... -> `BustPlayer` (LP>0 ->
-`ChoiseSkillItem`) -> ... -> `BustPlayer` (LP 0 -> `GameOver`) -> Retry G10 clear.
-
-Reference run (default seed `20261229`):
+Reference command from repo root (build dir `C:\dgps4-a20\build-p15`):
 
 ```powershell
-cmake -S . -B build/host -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++ -DDG_CXX_STANDARD=17 -DDG_BUILD_TESTS=ON
-cmake --build build/host --target dg_gameplay_session_trace dg_gameplay_session_tests
-.\build\host\bin\dg_gameplay_session_trace.exe full_round > analysis\gameplay\r15_full_round_trace.txt
+..\build-p15\bin\dg_gameplay_session_trace.exe full_round > $env:TEMP\p15_trace.txt
 ```
 
-Observed counts (LF bytes; Windows stdout is switched to binary so output equals
-the committed LF file byte for byte):
+Observed p15 output (LF bytes, header `scenario=full_round` + 559 entries +
+trailers):
 
 | Metric | Value |
 | --- | --- |
-| Trace entries | 547 (file lines 551 incl. header/trailers) |
+| Trace entries | 559 (`format_trace` lines) |
 | Ticks | 32 |
-| Trace hash (FNV-1a 64) | `ae59211c19d6af4e` |
-| File size / SHA-256 | 31,960 bytes / `8baf9e78cb7bc41d37952c941bef18e71cf0486fef365056543ba27476cce5aa` |
-| Seed 12345 hash | `5748aace2d90c674` (different trace, same 547 entries/32 ticks/states) |
-| Visited states (first-visit order) | `MapEntry, Start, PlayDrinkToBoard, ShuffleDrinksOnBoard, SelectTrickCard, SelectGlassPlayer, SelectGlassBartender, SelectedGlassBoth, Cheer, DrawCard, SuggestChangeRules, BustBartender, ChoiseSkillItem, BustPlayer, GameOver` |
+| Trace hash (FNV-1a 64) | `1b08c7f87df23b21` |
+| CLI file size / SHA-256 | 33,225 bytes / `f5cfea99ff775c53d9d9c9e2c70563dcf8ef7406bff31c0d2e94f293a87d080f` |
+| Seed 12345 hash | `2e1c9e514393f1cd` (same 559 entries/32 ticks, different text/hash) |
+| Visited states (first visit) | `MapEntry, Start, PlayDrinkToBoard, ShuffleDrinksOnBoard, SelectTrickCard, SelectGlassPlayer, SelectGlassBartender, SelectedGlassBoth, Cheer, DrawCard, SuggestChangeRules, BustBartender, ChoiseSkillItem, BustPlayer, GameOver` |
 | Transition entries | 57 total: T01=1, T02=6, T03=6, T04=6, T05=6, T07=6, T09=3, T10=6, T11=3, T12=4, T13=1, T14=2, T20=2, T21=1, T23=1, T25=1, T26=1, G10=1 |
-| Map-entry markers | `from_option From=NewGame branch=NewGame`, `script CS_EVENT_000_00 async`, `clear_start_new_game`, `start_game_phase G09 -> Start (hypothesized native body)` |
+| Map-entry marker (first lines) | `from_option ... From=NewGame branch=NewGame`, `script CS_EVENT_000_00 async`, `clear_start_new_game ... bStartNewGame=false`, `start_game_phase ... StartGamePhase 0x144dd6b90 -> OnStartGamePhase(+0x38) -> GA_MainGameState_Start Level=0` |
 
-The scenario test (`r15_full_round_scenario_golden`) asserts determinism across
-two runs, exact entry/transition counts, sequence numbering, ticks 1..32,
-first/last lines, key milestone details, seed sensitivity, and equality of
-`trace_text` / `trace_hash` with the formatter/hasher. The golden file is
-regenerated only when behavior intentionally changes; update the pinned hash
-and file hash in the test/report in the same commit.
+`analysis/gameplay/r15_full_round_trace.txt` remains the older r15 golden
+(547 entries, hash `ae59211c19d6af4e`) for historical comparison; do not use it
+for p15 behavior checks.
 
 ## 10. Tests and verification
 
-- 28 tests in `dg_gameplay_session_tests` (CTest `gameplay.session_controller`),
-  0 failed checks, built with GCC 14 `-Wall -Wextra -Wpedantic` via `dg_warnings`.
-- Evidence tests load `analysis/gameplay/state_machine.json` directly (compile
-  definition `DG_R15_STATE_MACHINE_JSON`) and compare all 22 state rows, all 42
-  transition rows, evidence strings, confidence mapping, names/enums, factories,
-  memory services, policies, title helpers, and trace hashing.
-- Flow/result tests cover every state class, every confirmed transition, and
-  every policy branch (including negative branches: cancel, reroll reject,
-  missing classify hook U01, deferred async, both-bust terminal, unknown ending
-  template, menu block).
-- `python tools/ci/host_test_inventory.py --build-dir build/host --cxx-standard 17`
-  passes (see report for the exact `18 modules, 117 required, 126 registered`
-  output on the rebased tree).
+- `ctest --test-dir build-p15 -j 8`: **143/143 passed** (full host suite).
+- Session target `dg_gameplay_session_tests`: **28/28** tests; evidence,
+  flow, results, and scenario golden with 559 entries/32 ticks/hash
+  `1b08c7f87df23b21`, seed sensitivity, all 57 transition counts.
+- Helper targets: `dg_game_menu_flow_tests` **12/12**,
+  `dg_native_script_effects_tests` **17/17**, `dg_bar_rules_tests` **19/19**,
+  `dg_bar_runtime_tests` **7/7**.
+- p05 artifact validator: `bar-state-machine validate: checks=870 failures=0
+  transitions=42 vectors=46/46 cites=153 anchors=30 scripts=29 commands=774`
+  + `PASS`; `tests/gameplay/test_bar_state_machine.py` 32 tests PASS.
+- p04/p05 acceptance gate (`tools/gameplay/p15_agent56_acceptance_gate.py`):
+  `SUMMARY checks=14 passed=14 failed=0 p05_failed=0 p04_failed=0
+  failure_messages=0 advisories=4 RESULT=PASS`; baseline p05 JSON sha
+  `1608043810...`, p04 units 8/14/2, RuleHooks 9/6/16, SessionPolicies 5 with
+  exactly 4 documented advisory seams.
+- p04 drift/evidence: `gen_bar_rules_data.py --check` (64743 B sha
+  `4877412047...`), `verify_bar_rules_recovered.py --check` (24 units, 472
+  vectors, 66 fns/signatures, 38 blueprints, 9 rank maps),
+  `gen_native_script_effects.py --check` (24 scripts, 58 commands, output sha
+  `9e2775791c0b...`), `verify_p15_agent48_q6.py` PASS 115/0 anchors=11,
+  `verify_p15_agent48_q8.py` PASS 318/0 anchors=12,
+  `audit_rule_hooks_p15.py` exit 0 failures=0 warnings=4.
+- p14 parity: `python tools\gameplay\p15_bar_parity.py check` ->
+  `PASS drift=ok manifest=ok gate=PASS entries=2 passed=2 compared=520
+  mismatches=0` (472 p04 bar-rule cases/66 fns + 46 p05 state vectors).
+- Python test suites: 221 unit tests OK (skipped=2) across p15 helper/owner
+  suites; 7 parity tests OK; 11 rev tests OK (skipped=1).
+- Helper live-exe verification ran on helper VMs with the original cache
+  (agent-2 66/66 signatures + 27/27 assets + 153/153 cites + 30/30 anchors;
+  agent-10 86/86 anchors/110 vectors; agent-25 199 checks/116 vectors;
+  agent-46 27 functions/8 traces; agent-52 870/0 + 153/153 + 30/30). This VM's
+  `C:\dgps4-cache` is absent, so local `p15_agent2_live_verify.py --check`
+  cannot run here (exits 2 with cache-missing error); offline artifacts and
+  hashes are verified.
 
-## 11. Unresolved questions and next steps
+## 11. Open blockers and next steps
 
-| b05 open question | r15 state | Next step / owner |
-| --- | --- | --- |
-| Q1 StartGamePhase native body | G09 hook `policy.start_game_phase`; default replace `Start` | Native exe/subsystem analysis; replace policy when resolved |
-| Q2 Ending trigger and Ending_02 behavior | T29 `enter_ending(ending_id)` hook; `Ending` template terminal; Ending_02 inherits Ending_01 flow marked hypothesized via `resolve_ending_presentation` | Probe ending-related scripts/assets; wire trigger to real condition |
-| Q3 Cheer vs DrawCard order; entry into CoinFlip/CustomDeck/1stCheers/ReduceAlcohol; BustBoth resume | T10 default `should_launch_cheer` once per entry; variants reachable via `enter_state`; BustBoth stays terminal (`CS_Battle_Draw`) | Decode `SelectedGlassBoth` jump/entry targets and `CS_Battle_Draw` callers; replace policies |
-| Q4 BustPlayer LP predicate/branch ordering | `policy.bust_player_decision` default LP<=0 GameOver else ChoiceSkillItem (or SearchMode flag) | Decode stack operands K[141]/K[45]; adjust default when proven |
-| Q5 Dynamic class `Temp_class_Variable` (T08/T19) | T06/T08/T19 policy hooks | Trace assignments to `Temp_class_Variable`; policies stay default-off until proven |
-| Q6 WB_GameMenu quit-to-title and `SYS_05BTN_END_000` key | Pause opens `GameMenuService` when not blocked; retry label default + `retry_text_override_key` | Probe `WB_GameMenu`/`CS_Battle_Pose` and localization assets; implement quit flow in r11/UI layer |
-| Q7 Boot debug shortcut G13 | Spec present, not wired | Decode Boot K[0..20]; only wire if proven non-debug |
-| Q8 Exact in-script effects (`CS_*`) | Scripts dispatched by name through `ScriptRunner` | r14 `RuntimeAdapter` executes real `story_bundle.json` scripts via adapter |
+### Residual advisory policy seams (4, accepted by gate)
 
-No placeholder behavior is presented as confirmed: mixed/hypothesized routes
-carry the b05 confidence label in `TransitionSpec`, trace details mark
-hypothesized branches, and tests assert both default and overridden policy
-paths.
+1. `suggest_rules_fast_path` / T12/T13: fold agent-36's full Kismet decode
+   (`BooleanOR(IsFamRuleGaugeFull(), ForceSuggest)`, true -> Suggest Rule flow,
+   false -> Idle/skip; ResetFamRuleGauge after suggestion) into a revised p05
+   contract/session default and re-baseline T12 status in a follow-up task.
+2. `accept_fam_rule_suggestion` / T13: resolve `PayFamRuleChangeCost` and the
+   exact accept/reject coin predicate (writer/callers) before removing the seam.
+3. `retry_open_level_options` / G10: disassemble `GetRetryOpenLevelOptions()`
+   native body to recover the exact retry launch options.
+4. `retry_text_override_key` / U16: resolve `ResolveRetryButtonText` override
+   behavior (p04 U16 blocker) plus CS_Menu_Exit direct trigger (Q6 residual).
+
+### p05 locked JSON baseline blockers (`bar_state_machine_recovered.json` stays immutable)
+
+- `B-Q3-EXTERNAL-CALLERS`: locked JSON retains the blocker; agent-52's
+  3672-package NameMap/ImportMap/ExportMap scan (0 failed) enumerated external
+  refs (zero for CoinFlip/CustomDeck/ReduceAlcohol; only `CustomDeck ->
+  1stCheers` CDO imports and `DA_LevelLook_L4` soft paths for 1stCheers) and
+  decoded `TransitionToNextState 0x144e03940` reading per-state
+  `NextStateAbilityClass` at `+0x490` through resolver `0x144d38f20`. Runtime
+  activation observation of the four orphan state abilities remains the only
+  possible next probe.
+- `B-UFS-STARTSEARCHMODE-COMMAND`: locked JSON retains the blocker; agent-52
+  resolved `BCS_ChobiCommand_StartSearchMode 0x144d74b00`:
+  `cmd+0x98 Win -> arg1 (edx)`, `cmd+0x99 EventScene -> arg2 (r8d)`, ctor
+  defaults `Win=true, EventScene=false`. Implemented in
+  `native_script_effects.*` and tested (6 command instances: CS_Battle_Lose
+  export24 false,false; CS_Battle_Win 70/71/72 defaults true,false;
+  CS_EVENT_000_00 export29 EventScene=true true,true rejected by arg2 guard;
+  CS_EVENT_010_00 export28 defaults true,false). P05 JSON remains immutable.
+- `B-T29-BLUEPRINT-ENDING-TRIGGER`: remains explicitly blocked (no inbound
+  Blueprint trigger found); shipped event-script endings via Q8
+  `AchieveEnding`/`ShowEnding`/`HideEnding` IDs 1..11 are implemented/tested.
+- `B-HELPER-SYMBOLS`: engine helper names (`0x144cec630`, `0x142892ed0`,
+  `0x142978a40`, `0x144df2400`/`0x144df8000`, `0x144484390`, etc.) remain
+  unnamed; behavior is modeled at the event level in Q6/Q8 modules.
+
+### p04 resolved/partial/blocked register (16 unresolved)
+
+8 resolved units (U01, U02, U10, U11, U13, U15, U22, U23) have no RuleHooks
+seam. Remaining: partial U03, U04, U05, U06, U07, U08, U09, U12, U14, U18,
+U19, U20, U21, U24; blocked U16 (Search modes 4/5, SelfDestruct 0003,
+disabled 0005/0016) and U17 (buff tick timing/AutoRemoveRemainTurn). See
+`bar_rules_refactor.md`, `bar_rules_recovered.md`, and the helper reports
+(agent-25 U19, agent-46 U24, agent-45 U03, agent-30 U09, etc.) for per-unit
+next probes; 13 exported helper functions are intentionally not yet wired into
+production paths (audit warnings list U05/U07/U09/U12/U14/U21 slices).
+
+PS4 console execution of this controller remains PENDING (host-side C++17 +
+Python verification only; no PS4 hardware evidence claimed).

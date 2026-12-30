@@ -1,10 +1,11 @@
 # PS4 runtime constraints and port architecture baselines (task c05)
 
-Target: clean-room PS4 port of **Drunken Goddess Reflux** (original Windows UE 5.5.x build,
-`PUKEY_GODDESS_SHOT_TRICK`). This document records the platform constraints that shape the
-runtime, the media/memory/CPU/IO budgets we design against, and the rules the clean-room C++
-runtime must follow. It does not choose the final renderer backend by itself; task `c06` owns the
-triangle/clear prototype and final selection between the options compared here.
+Target: wave-5 real faithful PS4 port of **Drunken Goddess Reflux** (original Windows UE 5.8
+shipping build, `PUKEY_GODDESS_SHOT_TRICK`, using the original assets and recovered original game
+logic). This document records the platform constraints that shape the runtime, the
+media/memory/CPU/IO budgets we design against, and the rules the faithful PS4 runtime must
+follow. It was originally written as a platform baseline in c05; the budgets and constraints
+remain the design reference, while gameplay/content come from the recovered original build.
 
 ## Evidence labels
 
@@ -76,7 +77,7 @@ Additional runtime/OS facts from public homebrew tooling:
 native low-level graphics library is **GNM** (with the higher-level GNMX wrapper in Sony's
 official SDK). The brief's "GCM vs Vulkan translation" should therefore be read as
 **"native GNM vs Vulkan translation"** for PS4. GNM/GNMX are not publicly documented by Sony;
-the clean-room options are OpenOrbis/OpenGNM and the ps4-kit RADV (Vulkan) path.
+the candidate options are OpenOrbis/OpenGNM and the ps4-kit RADV (Vulkan) path.
 
 ### 2.2 Option comparison
 
@@ -84,7 +85,7 @@ the clean-room options are OpenOrbis/OpenGNM and the ps4-kit RADV (Vulkan) path.
 |---|---|---|---|---|
 | Native GNM via OpenGNM + OpenOrbis | Clean-room `sceGnm*` / `sceGpa*` drop-in API compatibility with Sony's PS4 SDK; 207 functions; `orbis` backend delegates to firmware `libSceGnmDriver`/`libSceVideoOut`; `generic` pure-software PM4 backend for host tests; GCN assembler, PM4 encoding, surface/gpuaddr computation; `opengnm-psbc` shader compiler validated on PS4 FW 9.00 | `[VERIFIED-PUBLIC]` OpenGNM README (commit `4b295ca5...`), OpenOrbis `include/orbis/GnmDriver.h` and samples | Lowest CPU overhead in principle; direct control of PS4 GPU; host-testable generic backend; no Mesa dependency | Shader toolchain is PSSL/PSBC rather than GLSL/SPIR-V; API is reverse-engineered/drop-in compatibility, not official docs; renderer code must be written against GNM-style command buffers; hardware validation still needed by `c06`/`c12` |
 | Vulkan via ps4-kit (Mesa RADV) | Mesa 26.0.8 RADV on PS4 GCN 1.1 Liverpool with 37 PS4 patches + Vulkan swapchain on VideoOut; built on OpenOrbis + clang 21/libc++ 21; Linux/WSL2 build host | `[VERIFIED-PUBLIC]` ps4-kit README (commit `a5913049...`), `docs/gpu-thread-performance.md` | Standard Vulkan 1.x + GLSL/SPIR-V; fastest bring-up for a UE5-like renderer; real ports ship on it; host-testable core; supports offscreen/2D/3D | Extra GPU driver memory/code footprint; CPU overhead on Jaguar measured at ~6.2 us per draw on the render thread in a 4,600-draw/frame workload (~2 us for `vkCmdDrawIndexed` alone); RADV and app direct memory share one pool (ps4-kit patch 0037 reclaim hook) |
-| vkd3d D3D12 on ps4-kit | D3D12 translated through vkd3d with DXGI swapchain on VideoOut and D3DCompile via Microsoft compiler bytecode; experimental D3D9 subset | `[VERIFIED-PUBLIC]` ps4-kit README | Could reuse D3D12-oriented code; HLSL via D3DCompile | Unnecessary for a clean-room C++ runtime; more translation layers on a slow CPU; adds Windows/HLSL coupling; not recommended for this port |
+| vkd3d D3D12 on ps4-kit | D3D12 translated through vkd3d with DXGI swapchain on VideoOut and D3DCompile via Microsoft compiler bytecode; experimental D3D9 subset | `[VERIFIED-PUBLIC]` ps4-kit README | Could reuse D3D12-oriented code; HLSL via D3DCompile | Unnecessary for this port; more translation layers on a slow CPU; adds Windows/HLSL coupling; not recommended |
 | OpenOrbis Piglet (GLES2/EGL) | System library implementing OpenGL ES 2.0 and EGL 1.4; OpenOrbis `samples/piglet` | `[VERIFIED-PUBLIC]` OpenOrbis `samples/piglet/README.md` | Simple 2D/ES2 path; exists in OpenOrbis samples | ES2 feature level only (no compute, limited shaders/textures); sample links `Pigletv2VSH` and `PrecompiledShaders` (Sony WebKit shader cache), so shader/packaging assumptions need checking; not suited to UE5-scale content |
 | OpenOrbis CPU framebuffer | `samples/graphics` writes pixels directly to VideoOut framebuffer | `[VERIFIED-PUBLIC]` OpenOrbis `samples/graphics/README.md` | Zero GPU dependency; useful as last-resort fallback/boot diagnostic | CPU-only blitting/fractal; cannot render the game at target quality |
 | OpenOrbis SDL2 sample | Asteroids clone using SDL 2.0, TTF, TGA assets, `video.mp4` in assets | `[VERIFIED-PUBLIC]` OpenOrbis `samples/SDL2/README.md` | Reference for SDL2/VideoOut/input bring-up | Sample only; SDL2 is not a renderer strategy for the full game |
@@ -108,11 +109,11 @@ the clean-room options are OpenOrbis/OpenGNM and the ps4-kit RADV (Vulkan) path.
   Keep pipeline state objects and shader permutations small (dozens, not hundreds) to bound
   driver memory and startup time.
 - `[ASSUMED]` Renderer architecture: an abstract `IRenderDevice` + frame command list in the
-  clean-room core (task `d04`), with:
+  runtime core (task `d04`), with:
   - host software/null backend for Windows/Linux CI and tests;
-  - PS4 backend chosen by `c06`: **Vulkan/RADV via ps4-kit is the default candidate** for
-    fastest bring-up and standard shader tooling; **OpenGNM native GNM is the performance
-    fallback** if RADV overhead proves too high on hardware.
+  - the wave-5 PS4 renderer target is the **native GNM backend via OpenOrbis/OpenGNM with
+    PSBC shaders** (`docs/ps4/shaders.md`); the c06 proto-task had shortlisted RADV/
+    ps4-kit for bring-up — that remains a reference option, not the wave-5 target.
 - `[VERIFIED-LOCAL]` Original content is 2D/UI-heavy with simple 3D presentation (the Steam
   Input manifest only defines 2D-style directional/confirm/camera actions, and package paths
   include UI widgets/characters/animations). `[ASSUMED]` A 2D-first batched renderer with
@@ -128,7 +129,7 @@ heap share the same 5.0 GiB base-PS4 game pool (`[VERIFIED-PUBLIC]`).
 
 | Category | Steady-state target | Hard cap | Notes |
 |---|---:|---:|---|
-| Executable, code, static data | 96 MiB | 160 MiB | Clean-room C++ binary; the original Windows shipping exe is 144.38 MiB `[VERIFIED-LOCAL]` but is not shipped in the port. |
+| Executable, code, static data | 96 MiB | 160 MiB | Native C++ binary; the original Windows shipping exe is 144.38 MiB `[VERIFIED-LOCAL]` but is not shipped in the port. |
 | Runtime, allocator, stacks, libc++ | 48 MiB | 96 MiB | 8 threads x 1-2 MiB stacks = 8-16 MiB; heap metadata; lazy stacks in ps4-kit. |
 | GPU driver + command buffers + pipeline/shader cache | 160 MiB | 256 MiB | RADV/Mesa footprint `[ASSUMED]`; native GNM path should be smaller. Measure with c06/c12. |
 | Render targets (1080p) | 40 MiB | 64 MiB | 3 x RGBA8 1920x1080 = 23.7 MiB + depth ~8 MiB + UI/compose ~8 MiB. No MSAA by default. |
@@ -225,7 +226,7 @@ exist, not that hardware decode works from homebrew. `[VERIFIED-LOCAL]` The `.pa
 | Original movie footprint | `[ASSUMED]` <= 150 MiB after transcode | 250 MiB | To be confirmed by `a11`/`e04` census. |
 
 `[UNKNOWN]` Whether `sceAvPlayer`/`sceVideodec` work in unprivileged homebrew on current
-firmware is the main open question for `c09`; the clean-room `VideoPlayback` interface (`d11`)
+firmware is the main open question for `c09`; the `VideoPlayback` interface (`d11`)
 must hide either backend.
 
 ---
@@ -385,7 +386,7 @@ optionally drives lightbar/vibration. Task `c07` owns the detailed mapping imple
 
 ---
 
-## 8. Architecture implications and design rules for the clean-room C++ runtime
+## 8. Architecture implications and design rules for the faithful C++ runtime
 
 These rules bind tasks `d01`-`d12` and the PS4 platform work:
 
@@ -445,7 +446,7 @@ These rules bind tasks `d01`-`d12` and the PS4 platform work:
     draw calls, texture binds, streaming bytes/hitches, startup timestamps, open handles. Host
     tests assert deterministic budget/limits; hardware runs validate the `[ASSUMED]` numbers and
     update this document.
-17. **Clean-room hygiene.** No iOS-port code/assets/reports; no Sony proprietary SDK headers or
+17. **IP hygiene.** No iOS-port code/assets/reports; no Sony proprietary SDK headers or
     binaries; only original PC data converted offline + public open-source toolchains
     (OpenOrbis, OpenGNM, ps4-kit/Mesa/vkd3d, clang/LLVM). No original binaries/media committed.
 

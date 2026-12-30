@@ -202,7 +202,7 @@ DG_TEST(difficulty_select_normal_and_hard)
     ui::ScreenRuntime rt;
     DG_CHECK(load(rt, sui::screens::kDifficultySelect));
     const std::uint64_t default_hash = render_and_log(rt, "WB_DifficultySelect default");
-    DG_CHECK_EQ(default_hash, 0x94A654D37D6BF25BULL);
+    DG_CHECK_EQ(default_hash, 0x1C39E09591ACDF34ULL);  // localized/promoted text snapshot
     sui::ScoringUiBinder binder(cat());
     const std::string body = "Root/PanelOverlay/Content/Body";
     const std::string left = body + "/LeftPanel";
@@ -292,7 +292,7 @@ DG_TEST(difficulty_select_normal_and_hard)
 
     const std::uint64_t normal_hash = render_and_log(rt, "WB_DifficultySelect normal");
     DG_CHECK(normal_hash != default_hash);
-    DG_CHECK_EQ(normal_hash, 0x7879F420A15ABF3FULL);
+    DG_CHECK_EQ(normal_hash, 0x8F28054BA7184F0FULL);  // localized/promoted text snapshot
 
     // Independent runtime + binder produce the identical bound hash (determinism).
     ui::ScreenRuntime rt_again;
@@ -332,7 +332,7 @@ DG_TEST(difficulty_select_normal_and_hard)
                 std::to_string(hard.gauge.max_level));
     const std::uint64_t hard_hash = render_and_log(rt, "WB_DifficultySelect hard");
     DG_CHECK(hard_hash != normal_hash);
-    DG_CHECK_EQ(hard_hash, 0x2D0227709C86C457ULL);
+    DG_CHECK_EQ(hard_hash, 0x1833930D289C79E7ULL);  // localized/promoted text snapshot
 
     // Raw enum value Hard (1) via bind_difficulty_select matches card selection.
     const auto hard_direct = sui::bind_difficulty_select(rt, binder, 1);
@@ -426,7 +426,7 @@ DG_TEST(game_over_growth_and_choice)
     DG_CHECK(load(rt, sui::screens::kGameOver));
     DG_CHECK(load(choice_rt, sui::screens::kChoice));
     const std::uint64_t default_hash = render_and_log(rt, "WB_GameOver default");
-    DG_CHECK_EQ(default_hash, 0x410663C28BE27C89ULL);
+    DG_CHECK_EQ(default_hash, 0xC91CF415C2647089ULL);  // localized via combined table
     sui::ScoringUiBinder binder(cat());
 
     scoring::GrowthTransitionInput input;
@@ -493,7 +493,7 @@ DG_TEST(game_over_growth_and_choice)
 
     const std::uint64_t bound_hash = render_and_log(rt, "WB_GameOver level-up");
     DG_CHECK(bound_hash != default_hash);
-    DG_CHECK_EQ(bound_hash, 0x2308A3EE73879E13ULL);
+    DG_CHECK_EQ(bound_hash, 0xC63C7FC25AED5837ULL);  // localized via combined table
 
     // Re-binding replaces the status rows instead of appending duplicates.
     const int nodes_after_first = rt.node_count();
@@ -517,10 +517,12 @@ DG_TEST(game_over_growth_and_choice)
     const std::string right_base = "CanvasPanel_12/Root_Hand_Right/Root_Hand_text_Right";
     const std::string left_sw = left_base + "/WidgetSwitcher_Text_Left";
     const std::string right_sw = right_base + "/WidgetSwitcher_Text_Right";
-    DG_CHECK(choice_rt.is_arranged(choice_rt.find_node(left_sw + "/Overlay_165")));
-    DG_CHECK(!choice_rt.is_arranged(choice_rt.find_node(left_sw + "/TextBox_Left")));
-    DG_CHECK(choice_rt.is_arranged(choice_rt.find_node(right_sw + "/Overlay_UseCoin_Right")));
-    DG_CHECK(!choice_rt.is_arranged(choice_rt.find_node(right_sw + "/FitSize_Right")));
+    // p07 U16: WB_GameOver constructs WB_Choise with UseMoney=false, so both
+    // switchers select the plain branch (index 0).
+    DG_CHECK(!choice_rt.is_arranged(choice_rt.find_node(left_sw + "/Overlay_165")));
+    DG_CHECK(choice_rt.is_arranged(choice_rt.find_node(left_sw + "/TextBox_Left")));
+    DG_CHECK(!choice_rt.is_arranged(choice_rt.find_node(right_sw + "/Overlay_UseCoin_Right")));
+    DG_CHECK(choice_rt.is_arranged(choice_rt.find_node(right_sw + "/FitSize_Right")));
     expect_text(choice_rt, left_sw + "/TextBox_Left", "Title Screen");
     expect_text(choice_rt,
                 left_sw + "/Overlay_165/SizeBox_0/VerticalBox_0/FitScale_UseCoin_Left/"
@@ -541,7 +543,9 @@ DG_TEST(game_over_growth_and_choice)
                            "HorizontalBox_UseCoin_Right/TextBox_UseCoin_Right_01",
                 "10");
     const std::uint64_t choice_hash = render_and_log(choice_rt, "WB_Choise bound");
-    DG_CHECK_EQ(choice_hash, 0x8B46E5B2936C7DC8ULL);
+    DG_CHECK_EQ(choice_hash, 0xB86DF629CE09F365ULL);
+    DG_CHECK(!res.transition.choice.use_money);
+    DG_CHECK(res.transition.choice.retry_text_resolved);
     // Determinism: fresh runtimes + binders repeat the exact hashes.
     ui::ScreenRuntime rt2;
     ui::ScreenRuntime choice2;
@@ -584,10 +588,15 @@ DG_TEST(game_over_growth_and_choice)
                 left_sw + "/Overlay_165/SizeBox_0/VerticalBox_0/HorizontalBox_0/"
                           "TextBox_UseCoin_Left_01",
                 "25");
-    // Binding the g02 default model again restores the use-money branch (index 1).
+    // The game-over choice model keeps UseMoney=false (p07 U16): binding it
+    // again stays on the plain branch (index 0) and keeps the retry override.
+    DG_CHECK(!retry.transition.choice.use_money);
     DG_CHECK(sui::bind_choice_dialog(choice_rt, binder, retry.transition.choice, 10));
-    DG_CHECK(choice_rt.is_arranged(choice_rt.find_node(left_sw + "/Overlay_165")));
-    DG_CHECK(!choice_rt.is_arranged(choice_rt.find_node(left_sw + "/TextBox_Left")));
+    DG_CHECK(choice_rt.is_arranged(choice_rt.find_node(left_sw + "/TextBox_Left")));
+    DG_CHECK(!choice_rt.is_arranged(choice_rt.find_node(left_sw + "/Overlay_165")));
+    DG_CHECK(choice_rt.is_arranged(choice_rt.find_node(right_sw + "/FitSize_Right")));
+    DG_CHECK(!choice_rt.is_arranged(choice_rt.find_node(right_sw + "/Overlay_UseCoin_Right")));
+    expect_text(choice_rt, right_sw + "/FitSize_Right/FitScale_Right/TextBox_Right", "Continue");
 }
 
 DG_TEST(game_over_challenge_only_and_status_row_hidden_rule)
@@ -642,7 +651,7 @@ DG_TEST(ending_bindings_normal_full_and_invalid)
     ui::ScreenRuntime rt;
     DG_CHECK(load(rt, sui::screens::kEnding));
     const std::uint64_t default_hash = render_and_log(rt, "WB_Ending default");
-    DG_CHECK_EQ(default_hash, 0x5238CA1B4D3313C5ULL);
+    DG_CHECK_EQ(default_hash, 0xBD44E25EC3D874B7ULL);  // promoted HeadingText visible
     sui::ScoringUiBinder binder(cat());
 
     const auto e1 = sui::bind_ending(rt, binder, 1);
@@ -757,7 +766,11 @@ DG_TEST(deck_bonus_bindings_and_u09_hook)
     const auto res = sui::bind_deck_bonus(rt, binder, inputs);
     DG_CHECK(res.ok);
     DG_CHECK_EQ(res.bind.missing, 0);
-    DG_CHECK(!res.display.bonus_resolved);
+    // U09 recovered natively: CalcDrinkDeckBonus(sub=10, special=2, same=3):
+    // base = 10 + 5*2 = 20; same==3 doubles -> 40 -> "+40".
+    DG_CHECK(res.display.bonus_resolved);
+    DG_CHECK_EQ(res.display.bonus_result, 40);
+    DG_CHECK_EQ(res.display.bonus_text, std::string("+40"));
     expect_text(rt, base + "/Overlay_0/Text_Heading", "Challenge Bonus");
     expect_text(rt, base + "/HorizontalBox_57/VerticalBox_74/TextBlock_Basic", expected.basic_line);
     expect_text(rt, base + "/HorizontalBox_57/VerticalBox_74/TextBlock_Special",
@@ -769,13 +782,14 @@ DG_TEST(deck_bonus_bindings_and_u09_hook)
     DG_CHECK_EQ(
         rt.node_text(rt.find_node(base + "/HorizontalBox_57/VerticalBox/TextBlock_SameAlcohol")),
         std::string("Type Bonus : x 2"));
-    // U09 unresolved: placeholder "+28" is cleared and the coin row stays collapsed.
-    expect_vis(rt, base + "/HorizontalBox_57/HorizontalBox_59", ui::Visibility::Collapsed);
-    expect_text(rt, base + "/HorizontalBox_57/HorizontalBox_59/TextBlock_CoinBonus", "");
-    const std::uint64_t unresolved_hash =
-        render_and_log(rt, "WB_MainGame_DrinkDeckBonus unresolved");
-    DG_CHECK(unresolved_hash != default_hash);
-    DG_CHECK_EQ(unresolved_hash, 0x61D798F066B14FCFULL);
+    // U09: recovered MakeSignedNumberText overwrites the CDO "+28" placeholder
+    // and the coin row is Visible.
+    expect_vis(rt, base + "/HorizontalBox_57/HorizontalBox_59", ui::Visibility::Visible);
+    expect_text(rt, base + "/HorizontalBox_57/HorizontalBox_59/TextBlock_CoinBonus", "+40");
+    const std::uint64_t recovered_hash =
+        render_and_log(rt, "WB_MainGame_DrinkDeckBonus recovered U09");
+    DG_CHECK(recovered_hash != default_hash);
+    DG_CHECK_EQ(recovered_hash, 0x18114F743A6A1932ULL);
 
     // Hook resolves U09 OutBonusResult -> row visible with formatted signed text.
     scoring::ScoringHooks hooks;
@@ -789,16 +803,25 @@ DG_TEST(deck_bonus_bindings_and_u09_hook)
     expect_vis(rt, base + "/HorizontalBox_57/HorizontalBox_59", ui::Visibility::Visible);
     expect_text(rt, base + "/HorizontalBox_57/HorizontalBox_59/TextBlock_CoinBonus", "+28");
     const std::uint64_t resolved_hash = render_and_log(rt, "WB_MainGame_DrinkDeckBonus U09");
-    DG_CHECK(resolved_hash != unresolved_hash);
+    DG_CHECK(resolved_hash != recovered_hash);
     DG_CHECK_EQ(resolved_hash, 0x4D0535A7AD10FA95ULL);
 
-    // Narrow hook forwarding: format_signed_number changes only the bonus text.
+    // Hook precedence: deck_bonus_result keeps returning the hook value; a
+    // format_signed_number hook changes only the bonus text.
     scoring::ScoringHooks alt;
     alt.deck_bonus_result = hooks.deck_bonus_result;
     alt.format_signed_number = [](int value) { return "BONUS=" + std::to_string(value); };
     const auto formatted = sui::bind_deck_bonus(rt, binder, inputs, alt);
     DG_CHECK(formatted.ok);
     expect_text(rt, base + "/HorizontalBox_57/HorizontalBox_59/TextBlock_CoinBonus", "BONUS=28");
+
+    // Format-only hook over the recovered bonus value (40).
+    scoring::ScoringHooks format_only;
+    format_only.format_signed_number = [](int value) { return "BONUS=" + std::to_string(value); };
+    const auto formatted_recovered = sui::bind_deck_bonus(rt, binder, inputs, format_only);
+    DG_CHECK(formatted_recovered.ok);
+    DG_CHECK_EQ(formatted_recovered.display.bonus_result, 40);
+    expect_text(rt, base + "/HorizontalBox_57/HorizontalBox_59/TextBlock_CoinBonus", "BONUS=40");
 
     // Type bonus thresholds from g02: 0/1 -> "0", 2 -> "x 1.5", 3 -> "x 2".
     scoring::DeckBonusInputs two = inputs;
@@ -951,6 +974,16 @@ DG_TEST(board_score_bindings_and_count_steps)
     DG_CHECK(down_hash != up_hash);
     DG_CHECK_EQ(down_hash, 0x14BD8E22645DE8E4ULL);
 
+    // U13 CountUpPlayRate algebra via explicit timing: length * EndTime / Duration.
+    const auto timed = sui::bind_board_score_timed(rt, 0, 50, 100, 2.0, 4.0, "GOD");
+    DG_CHECK(timed.ok);
+    DG_CHECK(timed.plan.play_rate_resolved);
+    DG_CHECK_NEAR(timed.plan.play_rate, 25.0, 1e-9);
+    // Non-positive Duration falls back to 1.0.
+    const auto timed_fallback = sui::bind_board_score_timed(rt, 0, 50, 100, 2.0, 0.0, "GOD");
+    DG_CHECK(timed_fallback.ok);
+    DG_CHECK_NEAR(timed_fallback.plan.play_rate, 1.0, 1e-9);
+
     // BoardScoreCountPlan::play_rate hook (U13) forwarded by bind_board_score.
     scoring::ScoringHooks hooks;
     hooks.board_play_rate = [](int previous, int current, double) {
@@ -979,6 +1012,32 @@ DG_TEST(overkill_is_data_only_because_widget_tree_is_empty)
     const auto under = sui::bind_overkill(binder, 105, 100);
     DG_CHECK(!under.evaluation.overkill);
     DG_CHECK_EQ(under.evaluation.excess, 5);
+
+    // GetExcessAlcohol clamps negative/exact-max differences to 0; IsFamOverkill
+    // requires excess >= 10 (boundary 110 true, 109 false).
+    const auto negative = sui::bind_overkill(binder, 90, 100);
+    DG_CHECK(!negative.evaluation.overkill);
+    DG_CHECK_EQ(negative.evaluation.excess, 0);
+    const auto boundary_true = sui::bind_overkill(binder, 110, 100);
+    DG_CHECK(boundary_true.evaluation.overkill);
+    DG_CHECK_EQ(boundary_true.evaluation.excess, 10);
+    const auto boundary_false = sui::bind_overkill(binder, 109, 100);
+    DG_CHECK(!boundary_false.evaluation.overkill);
+    DG_CHECK_EQ(boundary_false.evaluation.excess, 9);
+
+    // H9/U10 native OnPaint composition metadata: 4 children + CDO band layout.
+    DG_CHECK(over.native_composition);
+    DG_CHECK_EQ(over.child_names[0], std::string("OverkillRoot"));
+    DG_CHECK_EQ(over.child_names[1], std::string("OverkillBand"));
+    DG_CHECK_EQ(over.child_names[2], std::string("OverkillBackground"));
+    DG_CHECK_EQ(over.child_names[3], std::string("OverkillText"));
+    DG_CHECK_EQ(over.widget_layout.cdo_band_position.x, 36.0);
+    DG_CHECK_EQ(over.widget_layout.cdo_band_position.y, 290.0);
+    DG_CHECK_EQ(over.widget_layout.cdo_band_size.x, 430.0);
+    DG_CHECK_EQ(over.widget_layout.cdo_band_size.y, 34.0);
+    DG_CHECK_EQ(over.widget_layout.cdo_font_size, 20);
+    DG_CHECK_EQ(std::string(over.widget_layout.brush_texture),
+                std::string("Bacchus_GUI_01_DaialogueBASE-02_Fam_Obi"));
 
     // U10 hook forwarded through g02 evaluate_overkill.
     scoring::ScoringHooks hooks;

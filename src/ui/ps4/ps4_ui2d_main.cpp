@@ -83,18 +83,20 @@ int main(int argc, char** argv) {
   Renderer renderer;
   std::string error;
   if (!renderer.initialize(config, &error)) {
-    std::printf("ui2d: Renderer::initialize(Ps4Gcm %ux%u) failed: %s\n", width, height,
+    std::printf("ui_2d: Renderer::initialize(Ps4Gcm %ux%u) failed: %s\n", width, height,
                 error.c_str());
+    std::printf("ui_2d: RESULT FAIL reason=renderer-init\n");
     return 2;
   }
-  std::printf("ui2d: backend=%s %ux%u frames=%d\n", renderer.backendName(), width, height, frames);
+  std::printf("ui_2d: backend=%s %ux%u frames=%d\n", renderer.backendName(), width, height, frames);
 
   dg::ui::Ui2dScene scene(renderer);
   dg::ui::Ui2dSceneConfig scene_config;
   scene_config.width = width;
   scene_config.height = height;
   if (!scene.initialize(scene_config, &error)) {
-    std::printf("ui2d: Ui2dScene::initialize failed: %s\n", error.c_str());
+    std::printf("ui_2d: Ui2dScene::initialize failed: %s\n", error.c_str());
+    std::printf("ui_2d: RESULT FAIL reason=scene-init\n");
     renderer.shutdown();
     return 3;
   }
@@ -116,9 +118,10 @@ int main(int argc, char** argv) {
   if (expected_line1.quad_count == 0 || expected_line2.quad_count == 0 ||
       expected_line1.missing_glyph_count != 0 || expected_line2.missing_glyph_count != 0 ||
       expected_line1.overflow_count != 0 || expected_line2.overflow_count != 0) {
-    std::printf("ui2d: embedded bitmap font metrics invalid (quads=%u+%u missing=%u+%u)\n",
+    std::printf("ui_2d: embedded bitmap font metrics invalid (quads=%u+%u missing=%u+%u)\n",
                 expected_line1.quad_count, expected_line2.quad_count,
                 expected_line1.missing_glyph_count, expected_line2.missing_glyph_count);
+    std::printf("ui_2d: RESULT FAIL reason=bitmap-font-metrics\n");
     scene.shutdown();
     renderer.shutdown();
     return 3;
@@ -128,14 +131,15 @@ int main(int argc, char** argv) {
   for (int frame = 0; frame < frames; ++frame) {
     dg::ui::Ui2dFrameMetrics fm;
     if (!scene.renderFrame(frame, clear_color, &fm, &error)) {
-      std::printf("ui2d: renderFrame(%d) failed: %s\n", frame, error.c_str());
+      std::printf("ui_2d: renderFrame(%d) failed: %s\n", frame, error.c_str());
+      std::printf("ui_2d: RESULT FAIL reason=render-frame frame=%d\n", frame);
       scene.shutdown();
       renderer.shutdown();
       return 3;
     }
     const RenderStats st = renderer.stats();
     std::printf(
-        "ui2d: frame %d presented (frame_index=%llu draw_calls=%llu triangles=%llu "
+        "ui_2d: frame %d presented (frame_index=%llu draw_calls=%llu triangles=%llu "
         "total_draws=%llu text_quads=%u+%u uploads=%u checker_updates=%u rejected=%llu)\n",
         frame, static_cast<unsigned long long>(fm.frame_index),
         static_cast<unsigned long long>(fm.draw_calls),
@@ -150,7 +154,8 @@ int main(int argc, char** argv) {
         fm.line1.overflow_count != 0 || fm.line2.overflow_count != 0 ||
         fm.line1.bitmap_fallback_count != expected_line1.bitmap_fallback_count ||
         fm.line2.bitmap_fallback_count != expected_line2.bitmap_fallback_count) {
-      std::printf("ui2d: frame %d text metrics check failed\n", frame);
+      std::printf("ui_2d: frame %d text metrics check failed\n", frame);
+      std::printf("ui_2d: RESULT FAIL reason=text-metrics frame=%d\n", frame);
       scene.shutdown();
       renderer.shutdown();
       return 3;
@@ -159,8 +164,9 @@ int main(int argc, char** argv) {
     // line 2's new glyphs); subsequent frames reuse the synced texture.
     const std::uint32_t expected_uploads = (frame == 0) ? 2u : 0u;
     if (fm.texture_uploads != expected_uploads) {
-      std::printf("ui2d: frame %d expected %u texture uploads, got %u\n", frame,
+      std::printf("ui_2d: frame %d expected %u texture uploads, got %u\n", frame,
                   expected_uploads, fm.texture_uploads);
+      std::printf("ui_2d: RESULT FAIL reason=texture-uploads frame=%d\n", frame);
       scene.shutdown();
       renderer.shutdown();
       return 3;
@@ -194,7 +200,7 @@ int main(int argc, char** argv) {
   if (!checker_ok || !uploads_ok || !sink_ok || !frame_stats_ok || !resource_stats_ok ||
       !release_ok) {
     std::printf(
-        "ui2d: stats check failed (frames=%llu draws=%llu/%llu triangles=%llu/%llu "
+        "ui_2d: stats check failed (frames=%llu draws=%llu/%llu triangles=%llu/%llu "
         "rejected=%llu texture_creates=%llu/destroys=%llu pipeline_creates=%llu/"
         "destroys=%llu live_tex=%u/%u live_pipe=%u/%u checker_updates=%u uploads=%u "
         "sink_failures=%llu)\n",
@@ -213,8 +219,9 @@ int main(int argc, char** argv) {
         before_shutdown.live_textures, after_shutdown.live_textures,
         before_shutdown.live_pipelines, after_shutdown.live_pipelines, scene.checker_updates(),
         scene.texture_uploads_total(), static_cast<unsigned long long>(scene.sink_failures()));
+    std::printf("ui_2d: RESULT FAIL reason=stats\n");
     return 3;
   }
-  std::printf("ui2d: RESULT PASS\n");
+  std::printf("ui_2d: RESULT PASS\n");
   return 0;
 }

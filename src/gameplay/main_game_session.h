@@ -142,8 +142,13 @@ const char* status_check_phase_name(StatusCheckPhase phase);
 
 enum class TransitionConfidence : std::uint8_t {
     Confirmed = 0,
+    // Legacy b05 names retained for API compatibility; p05 rows use the
+    // recovered statuses below.
     ConfirmedCallHypothesizedCondition = 1,
     Hypothesized = 2,
+    ConfirmedCallPartialGuard = 3, // p05 T12: call/action confirmed, guard partial
+    BlockedReclassified = 4,       // p05 T29: no inbound Blueprint ending trigger observed
+    ConfirmedDevPath = 5,          // p05 G13: DevelopmentBuild InpActEvt_Two shortcut
 };
 const char* transition_confidence_name(TransitionConfidence value);
 
@@ -474,35 +479,22 @@ const char* bust_player_decision_name(BustPlayerDecision decision);
 struct SessionContext;
 
 struct SessionPolicies {
-    // T10: SelectedGlassBoth optionally activates Cheer (K[103]). Condition is
-    // hypothesized; default launches Cheer once per SelectedGlassBoth entry.
-    std::function<bool(const SessionContext&)> should_launch_cheer;
-    // T06: SelectGlassPlayer re-enters itself (reverse / second pick) instead
-    // of T05 SelectGlassBartender. Default false.
-    std::function<bool(const SessionContext&)> player_glass_reselect;
-    // T07/T08: SelectGlassBartender -> SelectedGlassBoth when both selected;
-    // false selects the hypothesized dynamic fallback SelectGlassPlayer (T08).
-    std::function<bool(const SessionContext&)> both_glass_selected;
-    // T19: CoinFlip finish -> SelectGlassBartender (T19) when true, otherwise
-    // the confirmed T18 SelectGlassPlayer. Default false (T18).
-    std::function<bool(const SessionContext&)> coin_flip_bartender_first;
-    // T23/T24/T25: BustPlayer LP branch. Default: lp<=0 -> GameOver, else
-    // ChoiceSkillItem unless ctx.bust_player_search_mode is set -> SearchMode.
-    std::function<BustPlayerDecision(const SessionContext&)> bust_player_decision;
-    // T12 fast path vs T13 main path in SuggestChangeRules. The native
-    // predicate is not decoded in b05 (T12 condition); default always takes
-    // the main path (T13) because the confirmed T12 bytecode resets the gauge.
+    // T12/T13: the recovered Kismet predicate is
+    // BooleanOR(IsFamRuleGaugeFull(), this.ForceSuggest) (agent-36 decode);
+    // the exact native helper semantics / ForceSuggest writer remain a
+    // documented partial guard, so the host seam is retained. Default false.
     std::function<bool(const SessionContext&)> suggest_rules_fast_path;
-    // T13: accept/reject the randomly selected Fam rule suggestion (Pay cost /
-    // IsFamRuleGaugeFull predicate is unresolved). Default accepts.
+    // T13 accept/pay decision (PayFamRuleChangeCost / coin/cost predicate is
+    // unresolved beyond the recovered Kismet call sites). Default accepts.
     std::function<bool(const SessionContext&, int suggested_rule_id)> accept_fam_rule_suggestion;
-    // G10: GetRetryOpenLevelOptions() string (native body unresolved). Default "".
+    // G10: GetRetryOpenLevelOptions() recovered p07 U16 (0x144e65a70).
+    // Default resolves challenge_choice_only -> "" else "From=NewGame?".
     std::function<std::string(const SessionContext&)> retry_open_level_options;
-    // G09: StartGamePhase -> GA_MainGameState_Start. Default queues a replace
-    // with the Start state via request_start_state().
-    std::function<void(SessionContext&, dg::core::StateMachine&)> start_game_phase;
     // U16: ResolveRetryButtonText override key for WB_GameOver choice dialog.
     std::function<std::string(const SessionContext&)> retry_text_override_key;
+    // U16: ResolveRetryButtonText hide byte (+0x340): when true the retry
+    // button text resolves to empty regardless of override/default.
+    std::function<bool(const SessionContext&)> retry_text_hidden;
     // Optional observer invoked after each gameplay state enter.
     std::function<void(SessionContext&, StateIndex)> on_state_entered;
 };
@@ -621,8 +613,24 @@ struct SessionContext {
     int overkill_excess = 0;
     int battle_alcohol_score = 0;
 
-    // Host flags used by default policies / scenarios.
-    bool bust_player_search_mode = false; // route T24 instead of T25 when LP > 0
+    // Recovered tag / handler / RNG inputs for deterministic host tests.
+    // T06: HasGameplayTag(Bacchus.SkillEffect.Drink.Twice.Player) @1753.
+    bool glass_twice_player_tag = false;
+    // T05/T07/T08: HasGameplayTag(Skip.Player) fast path / unconditional T07.
+    bool glass_skip_player_tag = false;
+    // T07/T08: HasGameplayTag(Twice.Fam) re-grant loop.
+    bool glass_twice_fam_tag = false;
+    // T07/T08: GlassPlacementHandler::IsSelectedByPlayerAndBartender() switch @1722.
+    bool glass_is_selected_by_player_and_bartender = true;
+    // T18/T19: CoinFlip RandResult 1..6; FixResult.Front forces 6.
+    int coin_flip_rand_result = 6;
+    bool coin_flip_fix_result_front = false;
+    // T23/T24/T25: BustPlayer LP!=0 -> CS_Battle_Lose -> WB_CoinFlip Result
+    // (OnFinish_37D1): true -> T25 Turn.End/ChoiseSkillItem, false -> T24
+    // SearchModeSubsystem::Start(false,false).
+    bool bust_coin_flip_result = true;
+    // G09: Level=Conv_BoolToInt(FinishedOpening) on the Start grant.
+    bool start_game_phase_finished_opening = false;
 
     // Trace.
     std::uint64_t trace_sequence = 0;
@@ -647,9 +655,11 @@ std::unique_ptr<dg::core::State> make_state(StateIndex index,
 std::unique_ptr<dg::core::State> make_map_entry_state(std::shared_ptr<SessionContext> context,
                                                       std::string options_string);
 
-// G09: applies policy.start_game_phase (or the default Start replace) once map
-// entry scripts are idle. MainGameSession::pump() calls this after deferred
-// async completion; MapEntryState calls it at the end of on_enter.
+// G09: native BCS_MainGameSubsystem::StartGamePhase (0x144dd6b90) guard/set
+// +0x58, broadcast OnStartGamePhase(+0x38), then the BP_Drinker_Player
+// handler grants GA_MainGameState_Start with Level=FinishedOpening. Called once
+// map entry scripts are idle (MainGameSession::pump after deferred async
+// completion; MapEntryState at the end of on_enter).
 void maybe_start_game_phase(SessionContext& context, dg::core::StateMachine& machine,
                             const std::shared_ptr<SessionContext>& self);
 

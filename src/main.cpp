@@ -12,7 +12,9 @@
 #include "core/selftest.h"
 #include "core/telemetry.h"
 #include "core/version.h"
+#include "platform/fatal.h"
 #include "platform/platform.h"
+#include "ps4_app/device_markers.h"
 
 namespace {
 
@@ -67,6 +69,12 @@ int main(int argc, char** argv) {
       break;
   }
 
+  if (options.console_commands_check) {
+    // Device harness mode (p29): runs the console command checks before any
+    // logger/telemetry owner exists and prints/logs the canonical marker.
+    return dg::ps4app::run_console_commands_check_cli(options.log_file);
+  }
+
   auto logger = std::make_shared<dg::core::Logger>(options.log_level);
   const dg::core::LogSink stderr_sink = dg::core::make_stderr_sink();
   if (!options.log_file.empty()) {
@@ -115,6 +123,14 @@ int main(int argc, char** argv) {
   }
 
   dg::core::log_info("app", "drunken_goddess " + dg::core::version_string() + " starting");
+  if (options.simulate_fatal) {
+    // Fatal-path fixture (p29): use the installed handler + telemetry sink.
+    // Run with a dedicated --telemetry-file so crash evidence is never mixed
+    // into the normal session log.
+    dg::core::log_info("app", "simulating fatal error (--simulate-fatal)");
+    telemetry.flush();
+    dg::platform::fatalError(dg::ps4app::kSimulatedFatalMessage);
+  }
   dg::core::log_debug("app", "debug logging enabled");
   if (!options.passthrough.empty()) {
     dg::core::log_info("app",
