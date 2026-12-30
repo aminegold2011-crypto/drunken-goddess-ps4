@@ -133,7 +133,7 @@ DETERMINISTIC_PROBES: Tuple[Tuple[str, str, Tuple[str, ...], int], ...] = (
     (
         "b20-token-evidence",
         "tools/gameplay/verify_b20_token_evidence.py",
-        (),
+        ("--skip-artifacts",),
         150,
     ),
 )

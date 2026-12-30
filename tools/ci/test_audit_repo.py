@@ -138,7 +138,9 @@ class RepoIntegrationTests(unittest.TestCase):
         self.assertTrue(payload["passed"])
         self.assertEqual(payload["violations"], [])
         tree = payload["tree"]
-        self.assertEqual(tree["board_tasks"], 140)
+        # Wave 5 expanded the board beyond the original 140 tasks (225 at the
+        # time of p78); keep a lower bound so board growth does not break CI.
+        self.assertGreaterEqual(tree["board_tasks"], 140)
         self.assertGreaterEqual(tree["task_reports_checked"], 82)
         self.assertGreaterEqual(tree["report_attachments_checked"], 1)
         self.assertGreater(tree["ios_references_checked"], 900)

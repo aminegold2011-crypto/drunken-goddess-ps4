@@ -33,12 +33,17 @@ Runtime bounds inside `wave5_gates.py`:
 - `placeholder-scan`: 180 s subprocess timeout (only when a scanner exists).
 - `deterministic-probes`: 150 s per registered probe
   (`p14-parity-gate` 180 s, `p39-bar-rules-vectors` 120 s,
-  `b20-token-evidence` 150 s).
+  `b20-token-evidence` 150 s with `--skip-artifacts` so CI never needs the
+  Windows original exe; the artifact check stays a local run).
 - `host-modules`, `artifact-budget`, `workflow-policy`: pure in-process scans
   (well under 1 s on the current tree).
 - The `wave5-gates` job itself is capped at 10 minutes; the whole full profile
   finishes in a few seconds on the current tree (b20 probe 0.75 s) and in
-  ~3 s once p76 + p14 are merged (measured on a local merge worktree).
+  ~3 s once p76 + p14 are merged (measured on a local merge worktree). The b20
+  probe runs `verify_b20_token_evidence.py --skip-artifacts` (1,141 checks,
+  CI-safe without `C:\dgps4-cache\original`); running it without
+  `--skip-artifacts` locally adds the shipping-exe hash/offset checks (1,200
+  checks total).
 - Unit tests (`tools/ci/test_wave5_gates.py`): 58 tests, ~2.3 s.
 
 `build-host.yml` only runs the fast `host` profile (`host-modules` +
@@ -54,7 +59,7 @@ Profiles: `full` = all six gates; `host` = `host-modules`, `artifact-budget`;
 | --- | --- | --- | --- |
 | `evidence` | Delegates to `tools/rev/validate_evidence.py check --root . --json-out <tmp> --quiet` when present (p76). Until then, built-in fallback validates every `*.evidence.json` / `analysis/evidence/*.json` against `dgps4.evidence-ledger.v1` rules (ledger_id, non-empty claims, unique ids, confidence enum, source type enum, verification.command + sha256, `next_probe` for hypothesis/unresolved) and checks every wave-5 report (`reports/tasks/p{37..84}*.md`, `reports/helpers/p{37..84}-agent-*.md`) has a concrete `## Verification` section (command/output/address/hash/code fence marker, or an explicit blocker/hypothesis note). `[ev:...]` citations are resolved when used. | `PASS` on the fallback contract (0 ledgers/0 reports on a clean tree) | `FAIL` if the validator exits non-zero or any contract problem is found |
 | `placeholder-scan` | Runs the p77 no-placeholder scanner when it exists (candidates `tools/qa|ci|rev/*placeholder*.py`, then deterministic glob `tools/*/*placeholder*.py` excluding `test_*`). Calls `<scanner> --gate --root <root>`, retrying once with no arguments if `--gate` is unrecognised; `DG_WAVE5_PLACEHOLDER_SCANNER_ARGS` pins an exact argv. | `SKIP` with explicit "p77 pending" detail | `FAIL` on non-zero exit or unrecognised CLI contract |
-| `deterministic-probes` | Runs every registered offline probe script that exists: `tools/parity/run_parity.py gate --manifest tools/parity/goldens/manifest.json` (p14), `tools/rev/check_bar_rules_vectors.py` (p39), `tools/gameplay/verify_b20_token_evidence.py` (b20 token evidence, 1200 checks). | `SKIP` with the registry listed | `FAIL` on any non-zero exit (last 6 output lines attached as problems) |
+| `deterministic-probes` | Runs every registered offline probe script that exists: `tools/parity/run_parity.py gate --manifest tools/parity/goldens/manifest.json` (p14), `tools/rev/check_bar_rules_vectors.py` (p39), `tools/gameplay/verify_b20_token_evidence.py --skip-artifacts` (b20 token evidence, 1141 checks, no original exe needed). | `SKIP` with the registry listed | `FAIL` on any non-zero exit (last 6 output lines attached as problems) |
 | `host-modules` | Walks `add_subdirectory(...)` transitively from the root `CMakeLists.txt` (handles quotes, comments, `${CMAKE_CURRENT_SOURCE_DIR}`, `${CMAKE_SOURCE_DIR}`, `${PROJECT_SOURCE_DIR}`) and requires every `src/*/CMakeLists.txt` and `tests/*/CMakeLists.txt` module to be reachable, so host tests for new wave-5 modules are actually built. Also imports `tools/ci/host_test_inventory.py` and requires `REQUIRED_MODULE_TESTS` (>= 20 modules, each with a module dir and tests) and `REQUIRED_CTEST_TESTS` (>= 100 CTests; currently 22 modules / 131 tests). | Always active | `FAIL` listing unwired `src/` or `tests/` modules, or a broken/shrunk inventory |
 | `artifact-budget` | Compact-artifact limits for committed `analysis/`: <= 400 files, <= 120 MiB total, <= 5 MiB per file (matches `audit_repo.py`'s hard cap; current tree 269 files / 86.90 MiB / max 4.66 MiB `analysis/gameplay/event_scripts.json`). Wave-5 artifact directories (`analysis/evidence`, `analysis/rev`, `analysis/qa`, `analysis/parity`, `analysis/ci`): <= 2 MiB per file, suffix whitelist `{.json, .jsonl, .md, .txt}`, valid UTF-8, LF-only (no CR bytes), `.json` parses as JSON, `.jsonl` parses per non-empty line. | Always active | `FAIL` listing each violating path/reason |
 | `workflow-policy` | Parses every `.github/workflows/*.yml` with PyYAML; requires each job to have `runs-on` and a positive `timeout-minutes` <= 30; forbids `pull_request_target`; requires `validate-repo.yml` and `build-host.yml` to have `permissions: {contents: read}`, triggers `push`/`pull_request`/`workflow_dispatch`, no `secrets.` / `PROJECT_TOKEN` / `TAILSCALE_` / `FLEET_SSH` strings, actions pinned to the reviewed SHA allow-list (`actions/checkout` `11d5960a...`, `actions/upload-artifact` `ea165f8d...`, `actions/cache*` `0057852b...`), and asserts the wave-5 wiring (`wave5-gates` job in `validate-repo.yml`, `--profile host` step in `build-host.yml`) is present. | `SKIP` when PyYAML is not installed | `FAIL` listing every policy violation |
