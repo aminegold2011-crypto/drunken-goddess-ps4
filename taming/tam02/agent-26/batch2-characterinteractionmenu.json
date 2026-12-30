@@ -1,0 +1,220 @@
+{
+ "schema": "tam02-agent26-batch2-verification-v1",
+ "task": "tam02",
+ "agent": "agent-26",
+ "role": "helper",
+ "branch": "agent-26/help-tam02",
+ "batch": "batch2-continuation",
+ "file": "Assets/Scripts/Assembly-CSharp/CharacterInteractionMenu.cs",
+ "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/CharacterInteractionMenu.cs",
+ "source_of_truth": {
+  "recovered_dll": {
+   "path": "C:\\taming\\export\\taming\\AuxiliaryFiles\\GameAssemblies\\Assembly-CSharp.dll",
+   "bytes": 3724800,
+   "sha256": "2b28d3016b0c2fdfa91c6be8b4d6a93bd07c0222724f1fc929c0a7995c6c3f8d"
+  },
+  "il_extract": "ilspycmd 11.3.0.10298 -il -t CharacterInteractionMenu <Assembly-CSharp.dll> -> C:\\taming-work\\a26b\\ref\\CharacterInteractionMenu.il (119684 B)",
+  "scene_reference": {
+   "path": "C:\\taming\\export\\taming\\ExportedProject\\Assets\\Scenes\\Lobby.unity",
+   "script_guid": "9c9ce7ae8094bd9b7dec1e201e4cf1cf",
+   "only_scene_referencing_script": true,
+   "serialized_fields_observed": [
+    "arinMenuOffset: {x: 100, y: 56}",
+    "sortingOrder: 10",
+    "choiceRowSprite sprite ref",
+    "all 28 serialized references present; menuEnabled/openedFrame/inApproachFlow not serialized"
+   ]
+  }
+ },
+ "hashes": {
+  "raw_export": {
+   "path": "C:\\taming-work\\raw\\Assets\\Scripts\\Assembly-CSharp\\CharacterInteractionMenu.cs",
+   "bytes": 30633,
+   "sha256": "fc5f0765fd1bf971e2d5224bca7df813c15d385c8933a6355d360e7baa358055"
+  },
+  "integrated_baseline_cp3": {
+   "path": "C:\\taming-work\\cp3\\Assets\\Scripts\\Assembly-CSharp\\CharacterInteractionMenu.cs",
+   "bytes": 30609,
+   "sha256": "459fffce39e36071043d5958dd88f4b385151080b1de65e3099152c29db14fc5"
+  },
+  "owner_pass5_wip": {
+   "path": "C:\\taming-work\\a26b\\owner_pass5_cim.cs",
+   "bytes": 30609,
+   "sha256": "459fffce39e36071043d5958dd88f4b385151080b1de65e3099152c29db14fc5"
+  },
+  "override": {
+   "path": "C:\\dgps4-a26\\repo\\taming\\overrides\\Assets\\Scripts\\Assembly-CSharp\\CharacterInteractionMenu.cs",
+   "bytes": 12098,
+   "sha256": "6a96e335a4f6dddcbfc27d97a6cb430e80b43659c7d77787ece5d490aefe4923",
+   "lines": 511,
+   "line_endings": "LF",
+   "bom": false
+  }
+ },
+ "baseline": {
+  "description": "Owner checkpoint 3 integrated tree C:\\taming-work\\cp3 = extracted origin/agent-59/tam02 @ 720b2fe overlaid with raw scripts (388 .cs sources); compile matches owner compile_integrated_pass3.json",
+  "compile": {
+   "sources": 388,
+   "refs": 239,
+   "errors": 16424,
+   "files_with_errors": 265,
+   "files_zero_error": 123,
+   "files_zero_error_zero_markers": 95,
+   "markers_total_compile_formula": 33146
+  },
+  "file_errors": 71,
+  "file_error_codes": {
+   "CS0030": 17,
+   "CS0266": 2,
+   "CS0019": 9,
+   "CS0023": 2,
+   "CS1061": 39,
+   "CS0426": 2
+  },
+  "file_markers": {
+   "compile_formula_total": 103,
+   "il_warn_comments": 38,
+   "note_decompiler_issue": 55,
+   "method_not_found": 10,
+   "cpp2il_using": 1,
+   "throw_null": 6,
+   "unmanaged_load": 35,
+   "invalid_instruction": 0,
+   "todo": 0,
+   "placeholder": 0
+  },
+  "file_source_lines": 1105
+ },
+ "after": {
+  "description": "Full cp3 tree (tree2 copy) with only CharacterInteractionMenu.cs replaced by the override",
+  "compile": {
+   "sources": 388,
+   "refs": 239,
+   "errors": 16353,
+   "files_with_errors": 264,
+   "files_zero_error": 124,
+   "files_zero_error_zero_markers": 96,
+   "markers_total_compile_formula": 33043
+  },
+  "file_errors": 0,
+  "file_error_codes": {},
+  "file_markers": {
+   "compile_formula_total": 0,
+   "il_warn_comments": 0,
+   "note_decompiler_issue": 0,
+   "method_not_found": 0,
+   "cpp2il_using": 0,
+   "throw_null": 0,
+   "unmanaged_load": 0,
+   "invalid_instruction": 0,
+   "todo": 0,
+   "placeholder": 0
+  },
+  "file_diagnostics_in_compile_json": 0,
+  "file_lines_in_compile_log_csc_warnings_or_errors": 0
+ },
+ "delta": {
+  "errors": -71,
+  "files_with_errors": -1,
+  "files_zero_error": 1,
+  "files_zero_error_zero_markers": 1,
+  "markers_total_compile_formula": -103,
+  "changed_error_files": [
+   {
+    "file": "CharacterInteractionMenu.cs",
+    "before": 71,
+    "after": 0
+   }
+  ],
+  "changed_marker_files": [
+   {
+    "file": "CharacterInteractionMenu.cs",
+    "before": 103,
+    "after": 0
+   }
+  ],
+  "other_files_changed": [],
+  "new_diagnostics_not_in_baseline": 0,
+  "warnings_or_errors_mentioning_override_in_b2_log": 0
+ },
+ "commands": [
+  "python C:\\taming-work\\a26b\\compile.py --src C:\\taming-work\\a26b\\tree2\\Assets\\Scripts\\Assembly-CSharp --log C:\\taming-work\\a26b\\b2.log --json C:\\taming-work\\a26b\\b2.json",
+  "python C:\\taming-work\\a26b\\diff2.py",
+  "python C:\\taming-work\\a26b\\api2\\build.py  (standalone Roslyn compile of override + minimal API stubs -> agent26-api2.dll rc=0)",
+  "ilspycmd -il -t CharacterInteractionMenu C:\\taming-work\\a26b\\api2\\agent26-api2.dll > CharacterInteractionMenu.il",
+  "python C:\\taming-work\\a26b\\api2\\compare_api2.py"
+ ],
+ "compile_harness": {
+  "script": "C:\\taming-work\\a26b\\compile.py (same full-tree harness used for batch 1)",
+  "roslyn": ".NET SDK 10.0.405 csc.dll, -nologo -noconfig -nostdlib+ -target:library -langversion:9.0 -unsafe+",
+  "refs": "239 dlls: C:\\taming\\unityrefs\\refs2 + real C:\\taming\\System.Runtime.CompilerServices.Unsafe.dll (sha256 08cbd7278b66f1e68425a82d4b97181a4130d93e3dd91831407aba7212ccdacf)",
+  "marker_formula": "count(\"//IL_\") + count(\"NoteDecompilerIssue\") + count(\"Method not found @\") per file (compile.py)"
+ },
+ "api_surface": {
+  "method": "Standalone Roslyn build of override + minimal stubs (api2\\stubs.cs), ilspycmd -il -t CharacterInteractionMenu on resulting dll; outer field/method lines compared with recovered DLL ilspycmd -il output",
+  "orig_fields": 34,
+  "mine_fields": 34,
+  "fields_missing_in_mine": [],
+  "fields_extra_in_mine": [],
+  "orig_methods": 28,
+  "mine_methods": 28,
+  "methods_missing_in_mine": [
+   "'<OnSecretCode_Dana>b__53_1'()",
+   "'<ShowReceptionTimeChoice>b__56_0'(int32 picked)"
+  ],
+  "methods_extra_in_mine": [
+   "'<OnSecretCode_Dana>b__56_1'()",
+   "'<ShowReceptionTimeChoice>b__57_0'(int32 picked)"
+  ],
+  "method_diff_classification": "Compiler-generated lambda names only: original <OnSecretCode_Dana>b__53_1 / <ShowReceptionTimeChoice>b__56_0 vs rebuilt <OnSecretCode_Dana>b__56_1 / <ShowReceptionTimeChoice>b__57_0 (Roslyn ordinal numbering). All declared methods, property getter get_ChoiceRowSprite, .ctor, .cctor present; 34/34 outer field names identical.",
+  "visibility_diffs": [
+   {
+    "member": "choiceRowSprite",
+    "orig": "private",
+    "mine": "public",
+    "reason": "Raw Cpp2IL also declared private; owner integrated baseline widened it to public because DialogueTrigger.cs:1864 directly reads characterInteractionMenu.choiceRowSprite (recovered DialogueTrigger IL also directly ldflds CharacterInteractionMenu::choiceRowSprite). Keeping public matches cp3 and prevents a cross-file CS0122 regression; public getter ChoiceRowSprite and [SerializeField] preserved."
+   }
+  ],
+  "nested_compiler_generated_orig": [
+   ".class nested private auto ansi beforefieldinit MenuOption",
+   ".class nested private auto ansi sealed serializable beforefieldinit '<>c'",
+   ".class nested private auto ansi sealed beforefieldinit '<>c__DisplayClass40_0'"
+  ],
+  "nested_compiler_generated_mine": [
+   ".class nested private auto ansi beforefieldinit MenuOption",
+   ".class nested private auto ansi sealed serializable beforefieldinit '<>c'",
+   ".class nested private auto ansi sealed beforefieldinit '<>c__DisplayClass44_0'",
+   ".class nested private auto ansi sealed beforefieldinit '<>c__DisplayClass51_0'"
+  ],
+  "nested_note": "Original groups BuildMenu closure in <>c__DisplayClass40_0; override uses lambdas/delegates compiled to <>c__DisplayClass44_0 and <>c__DisplayClass51_0. Both preserve capturedAction + this (inApproachFlow=false; CloseAll(); capturedAction?.Invoke()). Compiler-generated only; no serialized/reflected names."
+ },
+ "il_evidence": {
+  "ctor": {
+   "rva": "0x12ab8",
+   "code_size": 65,
+   "il": "ldarg.0; ldc.i8 3280601088; stfld Vector2 arinMenuOffset; ldc.i4 1121189888; pop; ldarg.0; ldc.i4 10; stfld int32 sortingOrder; ldarg.0; ldc.i8 4294967295; stfld int32 openedFrame; ldarg.0; ldc.i4 1; stfld bool menuEnabled; ldarg.0; call MonoBehaviour::.ctor; ret",
+   "decode": "3280601088 = 0x00000000C38A0000 -> Vector2.x = -276.0f; popped 1121189888 = 0x42D40000 -> Vector2.y = 106.0f. Pattern verified in recovered DLL ctor of ArinMood (tenseMultiplier stfld 0x3F000000 + popped 0x3DCCCCCD = (0.5f,0.1f); panelPivot (1f,1f); panelOffset (-20f,-20f)) and UIManager faceOffset (-500f,0f with popped 0). Override initializer = new Vector2(-276f, 106f). 4294967295 = -1."
+  },
+  "scene_override": "Lobby.unity serializes arinMenuOffset {x:100, y:56}, sortingOrder 10 and choiceRowSprite sprite; scene value replaces field initializer at runtime. menuEnabled/openedFrame/inApproachFlow not serialized.",
+  "update": "IL inlines GetComponentsInChildren<RectTransform> loop + RectTransformUtility.RectangleContainsScreenPoint(rt, Input.mousePosition, null) and calls CloseAll() when click outside; it does not call IsPointerOver. Private static IsPointerOver retained because DLL metadata declares it (28 methods). Raw Input.GetKeyDownInt artifact corrected to Input.GetKeyDown(KeyCode.Escape) as in cp3.",
+  "openarinmenu": "IL loads arinBase.anchoredPosition into local 6, then stores default/uninitialized local 9 into arinPanel RectTransform.anchoredPosition; arinMenuOffset is never loaded in lifted IL. Override uses arinBase.anchoredPosition + arinMenuOffset (labeled hypothesis).",
+  "onchat_arin": "IL: ArinChat.Next(player); Pick.kind-1; inner kind-2==1 selects Action -> lambda in DialogueTrigger.<>c__DisplayClass34_0 (<Chat_Arin>b__0: ApplyWentHome(player); TimeSlotCard.GoToLobby()) for ArinTalk(pick.file/onEnd); other ArinTalk branch onEnd=null; ArinMonologue branches onEnd=null or dialogueTrigger.ShowArinPesterChoice. Two branch predicates were lifted as constant loc5=((nint)0==0) and psrldq xmm0,8 was lost, so Cpp2IL printed (string)pick.kind instead of pick.file. Pick layout {Kind kind; string file} (file at +8) confirms pick.file. Kind mapping Monologue->ArinMonologue(file,null), LimitChoice->ArinMonologue(file,ShowArinPesterChoice), WentHome->ArinTalk(file,callback), default Talk->ArinTalk(file,null) inferred from enum names + IL targets (hypothesis for exact predicates).",
+  "onapproach_dana": "IL: if (!ArinLobbyFlow.ChangingRoomUsedToday) { nowPlayer=DataManager.instance.nowPlayer; if (!nowPlayer.receptionPlayedToday) { nowPlayer2=DataManager.instance.nowPlayer; playerManager.ShowPlayer(\"L1\"); if (nowPlayer2.receptionPlayedToday) { Approach_Dana_RageBlocked(); return; } Approach_Dana_Intro(ShowReceptionTimeChoice); return; } } dialogueTrigger.dialogueManager.OnDialogueLineStart=null; OnDialogueEnd=null; dialogueManager.ShowDialogue(\"Approach/Dana/arin_waiting\"). Inner check literally loads receptionPlayedToday (not receptionRageDaysLeft) and is dead under the outer guard; preserved literally rather than inventing a rage-day check.",
+  "secretcode": "OnSecretCode_Dana: inApproachFlow=true; font from fonts[PlayerPrefs.GetInt(\"Language\",1)] with DataManager.instance/fonts null+range checks; SecretCodeWindow.Show(transform, font, check, onClosed). Lambda b__53_0: code==\"I DUNNO\" else null; DataManager.instance non-null; max=GameState.MaxObedienceLevel; if (receptionObedienceLevel < max) { receptionObedienceLevel=max; receptionObedienceExp=0; } DataManager.instance.AutoSave(); return string.Format(UIText.Get(\"ui.secret.success\"), <lost il2cpp_value_box arg>). onClosed sets inApproachFlow=false.",
+  "reception_choice": "ShowReceptionTimeChoice: loops ReceptionTimeKeys[3] = ui.reception.time.short/normal/long formatting with ReceptionInitializer.MinutesFor(i); num=UnlockPlays(i)-receptionPlayCount; locked label ui.reception.time.locked {0}=text,{1}=num when num>0; appends ui.reception.time.cancel; enabled list has flag=num<=0 per row and true for cancel (List<bool> inlined Add was garbled in IL); inApproachFlow=true; font lookup; ChoiceOverlay.Show(transform, choiceRowSprite, font, list, onPick, UIText.Get(\"ui.reception.time.title\"), list2). onPick: inApproachFlow=false; if picked<3 { receptionTimeOption=picked; playerManager.ShowPlayer(\"L1\"); fadeInOut.StopAllCoroutines(); fadeInOut.StartCoroutine(fadeInOut.FadeOutAndLoad(\"Scenes/Reception\")); }.",
+  "startreception_gotoreception": "StartReception(timeOption): receptionTimeOption=timeOption; playerManager.ShowPlayer(\"L1\"); fadeInOut.StopAllCoroutines(); fadeInOut.StartCoroutine(fadeInOut.FadeOutAndLoad(\"Scenes/Reception\")). GoToReception(): same tail without setting option.",
+  "buildmenu": "IL enumerates container children destroying transform.gameObject, then for each option instantiates optionButtonPrefab under container, GetComponent<InteractionOptionButton>().Setup(option.label, option.icon, captured lambda) where lambda does inApproachFlow=false; CloseAll(); capturedAction?.Invoke(). Cpp2IL lift showed raw Indirect jump on capturedAction; C# delegate invoke reproduces. Original display class <>c__DisplayClass40_0 fields capturedAction + <>4__this matched."
+ },
+ "hypotheses": [
+  "OpenArinMenu: anchoredPosition = arinBase.anchoredPosition + arinMenuOffset. Field load lost in lifted IL (stores uninitialized local 9); high confidence from field name and Lobby.unity serialized offset {x:100,y:56}, not directly observable.",
+  "OnChat_Arin: exact branch predicates lost (constant loc5); Kind mapping Monologue(1)->ArinMonologue(file,null), LimitChoice(2)->ArinMonologue(file,ShowArinPesterChoice), WentHome(3)->ArinTalk(file,ApplyWentHome+GoToLobby callback), Talk(0)->ArinTalk(file,null) inferred from Kind enum names plus surviving ArinTalk/ArinMonologue/callback/ShowArinPesterChoice IL targets.",
+  "OnSecretCode_Dana success message formats maxObedienceLevel (il2cpp_value_box argument lost). Normally identical to the stored level (set to max when below, or already >= max); differs only if receptionObedienceLevel were somehow > max.",
+  "ShowReceptionTimeChoice enabled list uses flag=(UnlockPlays(i)-receptionPlayCount <= 0) per time row and true for cancel; raw kept `flag = num <= 0` but inlined List<bool>.Add argument was garbled by Cpp2IL, so list2 contents reconstructed.",
+  "OnApproach_Dana inner receptionPlayedToday check is literally what recovered IL loads; it makes Approach_Dana_RageBlocked unreachable under the outer !receptionPlayedToday guard. Preserved as-is (apparent original-game dead check; not silently rewritten to receptionRageDaysLeft > 0).",
+  "choiceRowSprite kept public (raw export was private; owner cp3 widened to public) because DialogueTrigger.cs directly accesses it and cp3 full-tree compile must stay delta-free; no behavioral/API change to the public getter ChoiceRowSprite."
+ ],
+ "exclusions": [
+  "No native game binary used; all bodies reconstructed from recovered Assembly-CSharp.dll IL (sha256 2b28d301...) + raw Cpp2IL script + ExportedProject Lobby.unity/localization/dialogue data.",
+  "Did not claim Unity Editor compile or console/hardware execution; verification is full-tree Roslyn C# compile with Unity 6000.0.85f1 refs."
+ ]
+}
