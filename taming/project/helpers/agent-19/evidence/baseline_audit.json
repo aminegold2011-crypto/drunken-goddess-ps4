@@ -1,0 +1,956 @@
+{
+  "categories": {
+    "buildlist": {
+      "actual": {
+        "all_unity_files": [
+          "Assets/LockerMiniGame/ChangingRoom/Scenes/ChangingRoomMiniGame.unity",
+          "Assets/LockerMiniGame/Scenes/LockerMiniGame.unity",
+          "Assets/Scenes/DateSkip.unity",
+          "Assets/Scenes/Lobby.unity",
+          "Assets/Scenes/MassageRoom.unity",
+          "Assets/Scenes/Opening.unity",
+          "Assets/Scenes/OpeningTitle.unity",
+          "Assets/Scenes/Reception.unity",
+          "Assets/Scenes/StartMenu.unity"
+        ],
+        "entries": [
+          {
+            "enabled": "1",
+            "exists": true,
+            "guid": "81866990987eef34983fafeec4bb09c9",
+            "guid_match": true,
+            "meta_exists": true,
+            "meta_guid": "81866990987eef34983fafeec4bb09c9",
+            "path": "Assets/Scenes/OpeningTitle.unity"
+          },
+          {
+            "enabled": "1",
+            "exists": true,
+            "guid": "f270e98193abc294a9070f59b629fbed",
+            "guid_match": true,
+            "meta_exists": true,
+            "meta_guid": "f270e98193abc294a9070f59b629fbed",
+            "path": "Assets/Scenes/StartMenu.unity"
+          },
+          {
+            "enabled": "1",
+            "exists": true,
+            "guid": "dd5ad5bee51939345b48618922a3b788",
+            "guid_match": true,
+            "meta_exists": true,
+            "meta_guid": "dd5ad5bee51939345b48618922a3b788",
+            "path": "Assets/Scenes/Opening.unity"
+          },
+          {
+            "enabled": "1",
+            "exists": true,
+            "guid": "374aafc5e550abd48ae18d30b6d411af",
+            "guid_match": true,
+            "meta_exists": true,
+            "meta_guid": "374aafc5e550abd48ae18d30b6d411af",
+            "path": "Assets/Scenes/Lobby.unity"
+          },
+          {
+            "enabled": "1",
+            "exists": true,
+            "guid": "f0f92f7184beb594ca0c1fdd1acf5485",
+            "guid_match": true,
+            "meta_exists": true,
+            "meta_guid": "f0f92f7184beb594ca0c1fdd1acf5485",
+            "path": "Assets/Scenes/MassageRoom.unity"
+          },
+          {
+            "enabled": "1",
+            "exists": true,
+            "guid": "86bfca19d40502542a0dc586172078f7",
+            "guid_match": true,
+            "meta_exists": true,
+            "meta_guid": "86bfca19d40502542a0dc586172078f7",
+            "path": "Assets/Scenes/Reception.unity"
+          },
+          {
+            "enabled": "1",
+            "exists": true,
+            "guid": "53fa2c47ff45a4c43afb37dc1253a539",
+            "guid_match": true,
+            "meta_exists": true,
+            "meta_guid": "53fa2c47ff45a4c43afb37dc1253a539",
+            "path": "Assets/Scenes/DateSkip.unity"
+          },
+          {
+            "enabled": "1",
+            "exists": true,
+            "guid": "d80d0544719e2fc4ea5b3142ff3d1825",
+            "guid_match": true,
+            "meta_exists": true,
+            "meta_guid": "d80d0544719e2fc4ea5b3142ff3d1825",
+            "path": "Assets/LockerMiniGame/Scenes/LockerMiniGame.unity"
+          },
+          {
+            "enabled": "1",
+            "exists": true,
+            "guid": "76ade07adb19efa42b142922033899d0",
+            "guid_match": true,
+            "meta_exists": true,
+            "meta_guid": "76ade07adb19efa42b142922033899d0",
+            "path": "Assets/LockerMiniGame/ChangingRoom/Scenes/ChangingRoomMiniGame.unity"
+          }
+        ],
+        "expected_scenes": [
+          "Assets/Scenes/OpeningTitle.unity",
+          "Assets/Scenes/StartMenu.unity",
+          "Assets/Scenes/Opening.unity",
+          "Assets/Scenes/Lobby.unity",
+          "Assets/Scenes/MassageRoom.unity",
+          "Assets/Scenes/Reception.unity",
+          "Assets/Scenes/DateSkip.unity",
+          "Assets/LockerMiniGame/Scenes/LockerMiniGame.unity",
+          "Assets/LockerMiniGame/ChangingRoom/Scenes/ChangingRoomMiniGame.unity"
+        ],
+        "path": "ProjectSettings/EditorBuildSettings.asset",
+        "sha256": "8cd31ec1dd8269dc53befce479e9b60a48c8dd512dde9292f7c55da946c5e5fd",
+        "unlisted_scenes": []
+      },
+      "errors": [],
+      "status": "PASS",
+      "warnings": []
+    },
+    "iossettings": {
+      "actual": {
+        "checks": [
+          {
+            "actual": "Warumiyo",
+            "expected": "Warumiyo",
+            "key": "companyName",
+            "kind": "scalar",
+            "ok": true,
+            "source": "iOSBuild.cs:180,244"
+          },
+          {
+            "actual": "The Taming Massage Parlor - Arin Demo",
+            "expected": "The Taming Massage Parlor - Arin Demo",
+            "key": "productName",
+            "kind": "scalar",
+            "ok": true,
+            "source": "iOSBuild.cs:31,181,245"
+          },
+          {
+            "actual": "1.0.0",
+            "expected": "1.0.0",
+            "key": "bundleVersion",
+            "kind": "scalar",
+            "ok": true,
+            "source": "iOSBuild.cs:28,182,246"
+          },
+          {
+            "actual": "4",
+            "expected": "4",
+            "key": "defaultScreenOrientation",
+            "kind": "scalar",
+            "ok": true,
+            "source": "iOSBuild.cs:194,254 UIOrientation.AutoRotation=4"
+          },
+          {
+            "actual": "1",
+            "expected": "0",
+            "key": "allowedAutorotateToPortrait",
+            "kind": "scalar",
+            "ok": false,
+            "source": "iOSBuild.cs:195,255"
+          },
+          {
+            "actual": "1",
+            "expected": "0",
+            "key": "allowedAutorotateToPortraitUpsideDown",
+            "kind": "scalar",
+            "ok": false,
+            "source": "iOSBuild.cs:196,256"
+          },
+          {
+            "actual": "1",
+            "expected": "1",
+            "key": "allowedAutorotateToLandscapeRight",
+            "kind": "scalar",
+            "ok": true,
+            "source": "iOSBuild.cs:198,258"
+          },
+          {
+            "actual": "1",
+            "expected": "1",
+            "key": "allowedAutorotateToLandscapeLeft",
+            "kind": "scalar",
+            "ok": true,
+            "source": "iOSBuild.cs:197,257"
+          },
+          {
+            "actual": "0",
+            "expected": "0",
+            "key": "m_ActiveColorSpace",
+            "kind": "scalar",
+            "ok": true,
+            "source": "iOSBuild.cs:213,267 ColorSpace.Gamma=0"
+          },
+          {
+            "actual": "0",
+            "expected": "988",
+            "key": "iPhoneSdkVersion",
+            "kind": "scalar",
+            "ok": false,
+            "source": "iOSBuild.cs:186,250 iOSSdkVersion.DeviceSDK=988"
+          },
+          {
+            "actual": "",
+            "expected": "15.0",
+            "key": "iOSTargetOSVersionString",
+            "kind": "scalar",
+            "ok": false,
+            "source": "iOSBuild.cs:30,185,249"
+          },
+          {
+            "actual": "2",
+            "expected": "2",
+            "key": "targetDevice",
+            "kind": "scalar",
+            "ok": true,
+            "source": "iOSBuild.cs:190,251 iOSTargetDevice.iPhoneAndiPad=2"
+          },
+          {
+            "actual": "0",
+            "expected": "1",
+            "key": "uIRequiresFullScreen",
+            "kind": "scalar",
+            "ok": false,
+            "source": "iOSBuild.cs:191,252 requiresFullScreen=true"
+          },
+          {
+            "actual": "0",
+            "expected": "1",
+            "key": "uIStatusBarHidden",
+            "kind": "scalar",
+            "ok": false,
+            "source": "iOSBuild.cs:192,253 statusBarHidden=true"
+          },
+          {
+            "actual": "0",
+            "expected": "0",
+            "key": "stripEngineCode",
+            "kind": "scalar",
+            "ok": true,
+            "source": "iOSBuild.cs:205,263"
+          },
+          {
+            "actual": "1",
+            "expected": "1",
+            "key": "allowUnsafeCode",
+            "kind": "scalar",
+            "ok": true,
+            "source": "iOSBuild.cs:206,264"
+          },
+          {
+            "actual": "1",
+            "expected": "1",
+            "key": "usePlayerLog",
+            "kind": "scalar",
+            "ok": true,
+            "source": "iOSBuild.cs:207,265"
+          },
+          {
+            "actual": "0",
+            "expected": "2",
+            "key": "appleEnableAutomaticSigning",
+            "kind": "scalar",
+            "ok": false,
+            "source": "iOSBuild.cs:218,272 false -> iOSAutomaticallySignValue.AutomaticallySignValueFalse=2"
+          },
+          {
+            "actual": "3",
+            "expected": "3",
+            "key": "apiCompatibilityLevel",
+            "kind": "scalar",
+            "ok": true,
+            "source": "iOSBuild.cs:210,266 ApiCompatibilityLevel.NET_Unity_4_8=3"
+          },
+          {
+            "actual": "1",
+            "expected": "1",
+            "key": "m_ShowUnitySplashScreen",
+            "kind": "scalar",
+            "ok": true,
+            "source": "iOSBuild.cs:223,273 SplashScreen.show=true"
+          },
+          {
+            "actual": "1",
+            "expected": "1",
+            "key": "m_ShowUnitySplashLogo",
+            "kind": "scalar",
+            "ok": true,
+            "source": "iOSBuild.cs:224,274 SplashScreen.showUnityLogo=true"
+          },
+          {
+            "actual": "1",
+            "expected": "1",
+            "key": "m_SplashScreenLogoStyle",
+            "kind": "scalar",
+            "ok": true,
+            "source": "iOSBuild.cs:226,275 UnityLogoStyle.LightOnDark=1"
+          },
+          {
+            "actual": "{r: 0.13725491, g: 0.12156863, b: 0.1254902, a: 1}",
+            "expected": "{r: 0.13725491, g: 0.12156863, b: 0.1254902, a: 1}",
+            "key": "m_SplashScreenBackgroundColor",
+            "kind": "scalar",
+            "ok": true,
+            "source": "iOSBuild.cs:225"
+          },
+          {
+            "actual": "2",
+            "expected": "2",
+            "key": "activeInputHandler",
+            "kind": "scalar",
+            "ok": true,
+            "source": "iOSBuild.cs:23 doc comment; original ProjectSettings activeInputHandler=2 (not written by ConfigurePlayer)"
+          },
+          {
+            "actual": null,
+            "expected": "com.warumiyo.tamingmassageparlor",
+            "key": "applicationIdentifier.iPhone",
+            "kind": "map",
+            "ok": false,
+            "source": "iOSBuild.cs:27,183,247 NamedBuildTarget.iOS"
+          },
+          {
+            "actual": null,
+            "expected": "1",
+            "key": "buildNumber.iPhone",
+            "kind": "map",
+            "ok": false,
+            "source": "iOSBuild.cs:29,184,248"
+          },
+          {
+            "actual": null,
+            "expected": "1",
+            "key": "scriptingBackend.iPhone",
+            "kind": "map",
+            "ok": false,
+            "source": "iOSBuild.cs:200,259 IL2CPP=1"
+          },
+          {
+            "actual": null,
+            "expected": "1",
+            "key": "platformArchitecture.iPhone",
+            "kind": "map",
+            "ok": false,
+            "source": "iOSBuild.cs:201,260 ARM64=1"
+          },
+          {
+            "actual": null,
+            "expected": "1",
+            "key": "il2cppCompilerConfiguration.iPhone",
+            "kind": "map",
+            "ok": false,
+            "source": "iOSBuild.cs:202,261 Release=1"
+          },
+          {
+            "actual": null,
+            "expected": "0",
+            "key": "managedStrippingLevel.iPhone",
+            "kind": "map",
+            "ok": false,
+            "source": "iOSBuild.cs:204,262 Disabled=0"
+          },
+          {
+            "actual": null,
+            "expected": "3",
+            "key": "apiCompatibilityLevelPerPlatform.iPhone",
+            "kind": "map",
+            "ok": false,
+            "source": "iOSBuild.cs:210,266 NET_Unity_4_8=3"
+          },
+          {
+            "actual": null,
+            "expected": "iOSSupport",
+            "key": "m_BuildTargetGraphicsAPIs[iOSSupport].m_BuildTarget",
+            "kind": "list",
+            "ok": false,
+            "source": "iOSBuild.cs:214-215,268-271 Metal (0x10000000=Metal)"
+          },
+          {
+            "actual": null,
+            "expected": "10000000",
+            "key": "m_BuildTargetGraphicsAPIs[iOSSupport].m_APIs",
+            "kind": "list",
+            "ok": false,
+            "source": "iOSBuild.cs:214-215,268-271 Metal (0x10000000=Metal)"
+          },
+          {
+            "actual": null,
+            "expected": "0",
+            "key": "m_BuildTargetGraphicsAPIs[iOSSupport].m_Automatic",
+            "kind": "list",
+            "ok": false,
+            "source": "iOSBuild.cs:214-215,268-271 Metal (0x10000000=Metal)"
+          },
+          {
+            "actual": null,
+            "expected": "3",
+            "key": "m_BuildTargetDefaultTextureCompressionFormat[iOS].serializedVersion",
+            "kind": "list",
+            "ok": false,
+            "source": "iOSBuild.cs:291-336 ConfigureIosTextureCompression reflection ASTC=3"
+          },
+          {
+            "actual": null,
+            "expected": "iOS",
+            "key": "m_BuildTargetDefaultTextureCompressionFormat[iOS].m_BuildTarget",
+            "kind": "list",
+            "ok": false,
+            "source": "iOSBuild.cs:291-336 ConfigureIosTextureCompression reflection ASTC=3"
+          },
+          {
+            "actual": null,
+            "expected": "03000000",
+            "key": "m_BuildTargetDefaultTextureCompressionFormat[iOS].m_Formats",
+            "kind": "list",
+            "ok": false,
+            "source": "iOSBuild.cs:291-336 ConfigureIosTextureCompression reflection ASTC=3"
+          }
+        ],
+        "checks_failed": 20,
+        "checks_passed": 17,
+        "checks_total": 37,
+        "m_BuildTargetDefaultTextureCompressionFormat_entries": [],
+        "m_BuildTargetDefaultTextureCompressionFormat_inline": "[]",
+        "m_BuildTargetGraphicsAPIs_entries": [],
+        "m_BuildTargetGraphicsAPIs_inline": "[]",
+        "path": "ProjectSettings/ProjectSettings.asset",
+        "sha256": "852973792a943c8438ad7b7939518031926ff435fad0b83bbc0f7f4f0506ce4e"
+      },
+      "errors": [
+        "allowedAutorotateToPortrait is '1', expected '0' (iOSBuild.cs:195,255)",
+        "allowedAutorotateToPortraitUpsideDown is '1', expected '0' (iOSBuild.cs:196,256)",
+        "iPhoneSdkVersion is '0', expected '988' (iOSBuild.cs:186,250 iOSSdkVersion.DeviceSDK=988)",
+        "iOSTargetOSVersionString is '', expected '15.0' (iOSBuild.cs:30,185,249)",
+        "uIRequiresFullScreen is '0', expected '1' (iOSBuild.cs:191,252 requiresFullScreen=true)",
+        "uIStatusBarHidden is '0', expected '1' (iOSBuild.cs:192,253 statusBarHidden=true)",
+        "appleEnableAutomaticSigning is '0', expected '2' (iOSBuild.cs:218,272 false -> iOSAutomaticallySignValue.AutomaticallySignValueFalse=2)",
+        "applicationIdentifier.iPhone is None, expected 'com.warumiyo.tamingmassageparlor' (iOSBuild.cs:27,183,247 NamedBuildTarget.iOS)",
+        "buildNumber.iPhone is None, expected '1' (iOSBuild.cs:29,184,248)",
+        "scriptingBackend.iPhone is None, expected '1' (iOSBuild.cs:200,259 IL2CPP=1)",
+        "platformArchitecture.iPhone is None, expected '1' (iOSBuild.cs:201,260 ARM64=1)",
+        "il2cppCompilerConfiguration.iPhone is None, expected '1' (iOSBuild.cs:202,261 Release=1)",
+        "managedStrippingLevel.iPhone is None, expected '0' (iOSBuild.cs:204,262 Disabled=0)",
+        "apiCompatibilityLevelPerPlatform.iPhone is None, expected '3' (iOSBuild.cs:210,266 NET_Unity_4_8=3)",
+        "m_BuildTargetGraphicsAPIs[iOSSupport].m_BuildTarget is None, expected 'iOSSupport' (iOSBuild.cs:214-215,268-271 Metal (0x10000000=Metal))",
+        "m_BuildTargetGraphicsAPIs[iOSSupport].m_APIs is None, expected '10000000' (iOSBuild.cs:214-215,268-271 Metal (0x10000000=Metal))",
+        "m_BuildTargetGraphicsAPIs[iOSSupport].m_Automatic is None, expected '0' (iOSBuild.cs:214-215,268-271 Metal (0x10000000=Metal))",
+        "m_BuildTargetDefaultTextureCompressionFormat[iOS].serializedVersion is None, expected '3' (iOSBuild.cs:291-336 ConfigureIosTextureCompression reflection ASTC=3)",
+        "m_BuildTargetDefaultTextureCompressionFormat[iOS].m_BuildTarget is None, expected 'iOS' (iOSBuild.cs:291-336 ConfigureIosTextureCompression reflection ASTC=3)",
+        "m_BuildTargetDefaultTextureCompressionFormat[iOS].m_Formats is None, expected '03000000' (iOSBuild.cs:291-336 ConfigureIosTextureCompression reflection ASTC=3)"
+      ],
+      "status": "FAIL"
+    },
+    "metas": {
+      "actual": {
+        "distinct_guids": 3552,
+        "duplicate_guids": 0,
+        "duplicates": {},
+        "meta_files_with_guid": 3552,
+        "missing_cs_meta_count": 67,
+        "missing_cs_meta_files": [
+          "Assets/Editor/iOSBuild.cs",
+          "Assets/Plugins/Assembly-CSharp-firstpass/Cpp2ILInjected/Cpp2ILHelpers.cs",
+          "Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenCYInstruction.cs",
+          "Assets/Scripts/Assembly-CSharp/ArinTolerance.cs",
+          "Assets/Scripts/Assembly-CSharp/Cpp2ILInjected/Cpp2ILHelpers.cs",
+          "Assets/Scripts/Assembly-CSharp/CustomerSlot.cs",
+          "Assets/Scripts/Assembly-CSharp/Dialogue.cs",
+          "Assets/Scripts/Assembly-CSharp/Fetish.cs",
+          "Assets/Scripts/Assembly-CSharp/LanguageManager.cs",
+          "Assets/Scripts/Assembly-CSharp/LoadingType.cs",
+          "Assets/Scripts/Assembly-CSharp/LockerData.cs",
+          "Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerHotspotKind.cs",
+          "Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerResult.cs",
+          "Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerReturn.cs",
+          "Assets/Scripts/Assembly-CSharp/LockerMiniGame/RoomPhase.cs",
+          "Assets/Scripts/Assembly-CSharp/LockerMiniGame/SkillPathSet.cs",
+          "Assets/Scripts/Assembly-CSharp/LockerType.cs",
+          "Assets/Scripts/Assembly-CSharp/MapPlayerData.cs",
+          "Assets/Scripts/Assembly-CSharp/MassageActionInfo.cs",
+          "Assets/Scripts/Assembly-CSharp/MassagePartProgress.cs",
+          "Assets/Scripts/Assembly-CSharp/PartNeglect.cs",
+          "Assets/Scripts/Assembly-CSharp/PlayerData.cs",
+          "Assets/Scripts/Assembly-CSharp/Reception/Controllers/EndReason.cs",
+          "Assets/Scripts/Assembly-CSharp/Reception/Controllers/ExpressionRotationMode.cs",
+          "Assets/Scripts/Assembly-CSharp/Reception/Controllers/GuestSpawnInfo.cs",
+          "Assets/Scripts/Assembly-CSharp/Reception/Data/ArousalLevel.cs",
+          "Assets/Scripts/Assembly-CSharp/Reception/Data/B2Context.cs",
+          "Assets/Scripts/Assembly-CSharp/Reception/Data/BodyArmGroup.cs",
+          "Assets/Scripts/Assembly-CSharp/Reception/Data/CommandCategory.cs",
+          "Assets/Scripts/Assembly-CSharp/Reception/Data/DanaPose.cs",
+          "Assets/Scripts/Assembly-CSharp/Reception/Data/ExpressionCategory.cs",
+          "Assets/Scripts/Assembly-CSharp/Reception/Data/GuestActionState.cs",
+          "Assets/Scripts/Assembly-CSharp/Reception/Data/GuestFace1State.cs",
+          "Assets/Scripts/Assembly-CSharp/Reception/Data/GuestGender.cs",
+          "Assets/Scripts/Assembly-CSharp/Reception/Data/GuestRoute1Status.cs",
+          "Assets/Scripts/Assembly-CSharp/Reception/Data/GuestServiceContext.cs",
+          "Assets/Scripts/Assembly-CSharp/Reception/Data/GuestStep.cs",
+          "Assets/Scripts/Assembly-CSharp/Reception/Data/LangCode.cs",
+          "Assets/Scripts/Assembly-CSharp/Reception/Data/MasturbationType.cs",
+          "Assets/Scripts/Assembly-CSharp/Reception/Data/MenuEntry.cs",
+          "Assets/Scripts/Assembly-CSharp/Reception/Data/ObedienceCategory.cs",
+          "Assets/Scripts/Assembly-CSharp/Reception/Data/ObedienceTier.cs",
+          "Assets/Scripts/Assembly-CSharp/Reception/Data/OrgasmStage.cs",
+          "Assets/Scripts/Assembly-CSharp/Reception/Data/OutfitState.cs",
+          "Assets/Scripts/Assembly-CSharp/Reception/Data/Reaction.cs",
+          "Assets/Scripts/Assembly-CSharp/Reception/Data/Route1Outcome.cs",
+          "Assets/Scripts/Assembly-CSharp/Reception/Data/SexTempo.cs",
+          "Assets/Scripts/Assembly-CSharp/Reception/Data/SubmissionLevel.cs",
+          "Assets/Scripts/Assembly-CSharp/Reception/Data/TimeOption.cs",
+          "Assets/Scripts/Assembly-CSharp/Reception/Data/TouchCategory.cs",
+          "Assets/Scripts/Assembly-CSharp/Reception/Data/TouchEffect.cs",
+          "Assets/Scripts/Assembly-CSharp/Reception/Data/TouchPermission.cs",
+          "Assets/Scripts/Assembly-CSharp/Reception/Data/TouchPoseTable.cs",
+          "Assets/Scripts/Assembly-CSharp/Reception/UI/ChoiceItem.cs",
+          "Assets/Scripts/Assembly-CSharp/SleepCutAction.cs",
+          "Assets/Scripts/Assembly-CSharp/SleepCutActionMode.cs",
+          "Assets/Scripts/Assembly-CSharp/StatusPageBuilder.cs",
+          "Assets/Scripts/Assembly-CSharp/StatusPageOptions.cs",
+          "Assets/Scripts/Assembly-CSharp/StatusRow.cs",
+          "Assets/Scripts/Assembly-CSharp/StatusRowStyle.cs",
+          "Assets/Scripts/Assembly-CSharp/WRMY/IAchievementBackend.cs",
+          "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatEntry.cs",
+          "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatStageCast.cs",
+          "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatStageSettings.cs",
+          "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatState.cs",
+          "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChoiceRowHover.cs",
+          "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/XwitterPost.cs"
+        ],
+        "missing_cs_meta_split": {
+          "Assembly-CSharp": 64,
+          "Assembly-CSharp-firstpass": 2,
+          "Editor": 1
+        }
+      },
+      "errors": [],
+      "status": "PASS",
+      "warnings": [
+        "67 .cs files have no .cs.meta (owned by agent-34 / owner): Counter({'Assembly-CSharp': 64, 'Assembly-CSharp-firstpass': 2, 'Editor': 1})"
+      ]
+    },
+    "scenes": {
+      "actual": {
+        "asset_files_scanned_for_guids": 1681,
+        "builtin_guids": {
+          "0000000000000000e000000000000000": "unity_default_resources",
+          "0000000000000000f000000000000000": "unity_builtin_extra"
+        },
+        "non_scene_unresolved_assets": [],
+        "per_scene": {
+          "Assets/LockerMiniGame/ChangingRoom/Scenes/ChangingRoomMiniGame.unity": {
+            "builtin_guid": 0,
+            "dll_breakdown": {
+              "Unity.InputSystem.dll": 1,
+              "UnityEngine.UI.dll": 186
+            },
+            "docs": 700,
+            "m_script_total": 194,
+            "resolved_cs": 7,
+            "resolved_dll": 187,
+            "scriptless_fileID0": 0,
+            "unresolved": [],
+            "unresolved_guid": 0
+          },
+          "Assets/LockerMiniGame/Scenes/LockerMiniGame.unity": {
+            "builtin_guid": 0,
+            "dll_breakdown": {
+              "Unity.InputSystem.dll": 1,
+              "Unity.RenderPipelines.Universal.Runtime.dll": 1,
+              "UnityEngine.UI.dll": 81
+            },
+            "docs": 331,
+            "m_script_total": 98,
+            "resolved_cs": 15,
+            "resolved_dll": 83,
+            "scriptless_fileID0": 0,
+            "unresolved": [],
+            "unresolved_guid": 0
+          },
+          "Assets/Scenes/DateSkip.unity": {
+            "builtin_guid": 0,
+            "dll_breakdown": {
+              "Unity.InputSystem.dll": 1,
+              "Unity.RenderPipelines.Universal.Runtime.dll": 1,
+              "UnityEngine.UI.dll": 136
+            },
+            "docs": 525,
+            "m_script_total": 144,
+            "resolved_cs": 6,
+            "resolved_dll": 138,
+            "scriptless_fileID0": 0,
+            "unresolved": [],
+            "unresolved_guid": 0
+          },
+          "Assets/Scenes/Lobby.unity": {
+            "builtin_guid": 0,
+            "dll_breakdown": {
+              "Unity.InputSystem.dll": 1,
+              "Unity.RenderPipelines.Universal.Runtime.dll": 1,
+              "Unity.TextMeshPro.dll": 6,
+              "UnityEngine.UI.dll": 1094
+            },
+            "docs": 4530,
+            "m_script_total": 1298,
+            "resolved_cs": 196,
+            "resolved_dll": 1102,
+            "scriptless_fileID0": 0,
+            "unresolved": [],
+            "unresolved_guid": 0
+          },
+          "Assets/Scenes/MassageRoom.unity": {
+            "builtin_guid": 0,
+            "dll_breakdown": {
+              "Unity.InputSystem.dll": 1,
+              "Unity.RenderPipelines.Universal.Runtime.dll": 1,
+              "Unity.TextMeshPro.dll": 9,
+              "UnityEngine.UI.dll": 307,
+              "spine-unity.dll": 27
+            },
+            "docs": 1506,
+            "m_script_total": 483,
+            "resolved_cs": 133,
+            "resolved_dll": 345,
+            "scriptless_fileID0": 3,
+            "unresolved": [
+              {
+                "doc_class": "114:MonoBehaviour",
+                "doc_id": "1108",
+                "fileID": "11500000",
+                "game_object_id": "71",
+                "game_object_name": "ActionOrder",
+                "guid": "dbbf95a7d8276e45c738f588a71798c2",
+                "kind": "m_Script_unresolved_guid",
+                "scene": "Assets/Scenes/MassageRoom.unity",
+                "type": "3"
+              },
+              {
+                "doc_class": "114:MonoBehaviour",
+                "doc_id": "1209",
+                "game_object_id": "157",
+                "game_object_name": "Text_Rage (1)",
+                "kind": "m_Script_fileID_0",
+                "scene": "Assets/Scenes/MassageRoom.unity"
+              },
+              {
+                "doc_class": "114:MonoBehaviour",
+                "doc_id": "1333",
+                "game_object_id": "268",
+                "game_object_name": "Text_Rage",
+                "kind": "m_Script_fileID_0",
+                "scene": "Assets/Scenes/MassageRoom.unity"
+              },
+              {
+                "doc_class": "114:MonoBehaviour",
+                "doc_id": "1388",
+                "fileID": "11500000",
+                "game_object_id": "308",
+                "game_object_name": "Debug",
+                "guid": "b59dea4edaf6998877c99268e575505e",
+                "kind": "m_Script_unresolved_guid",
+                "scene": "Assets/Scenes/MassageRoom.unity",
+                "type": "3"
+              },
+              {
+                "doc_class": "114:MonoBehaviour",
+                "doc_id": "1412",
+                "game_object_id": "330",
+                "game_object_name": "Text_Rage (1)",
+                "kind": "m_Script_fileID_0",
+                "scene": "Assets/Scenes/MassageRoom.unity"
+              }
+            ],
+            "unresolved_guid": 2
+          },
+          "Assets/Scenes/Opening.unity": {
+            "builtin_guid": 0,
+            "dll_breakdown": {
+              "Unity.InputSystem.dll": 1,
+              "Unity.RenderPipelines.Universal.Runtime.dll": 1,
+              "UnityEngine.UI.dll": 15,
+              "spine-unity.dll": 1
+            },
+            "docs": 98,
+            "m_script_total": 26,
+            "resolved_cs": 8,
+            "resolved_dll": 18,
+            "scriptless_fileID0": 0,
+            "unresolved": [],
+            "unresolved_guid": 0
+          },
+          "Assets/Scenes/OpeningTitle.unity": {
+            "builtin_guid": 0,
+            "dll_breakdown": {
+              "Unity.InputSystem.dll": 1,
+              "Unity.RenderPipelines.Universal.2D.Runtime.dll": 1,
+              "Unity.RenderPipelines.Universal.Runtime.dll": 1,
+              "UnityEngine.UI.dll": 5
+            },
+            "docs": 31,
+            "m_script_total": 11,
+            "resolved_cs": 3,
+            "resolved_dll": 8,
+            "scriptless_fileID0": 0,
+            "unresolved": [],
+            "unresolved_guid": 0
+          },
+          "Assets/Scenes/Reception.unity": {
+            "builtin_guid": 0,
+            "dll_breakdown": {
+              "Unity.InputSystem.dll": 1,
+              "Unity.RenderPipelines.Universal.Runtime.dll": 1,
+              "UnityEngine.UI.dll": 94
+            },
+            "docs": 2795,
+            "m_script_total": 187,
+            "resolved_cs": 91,
+            "resolved_dll": 96,
+            "scriptless_fileID0": 0,
+            "unresolved": [],
+            "unresolved_guid": 0
+          },
+          "Assets/Scenes/StartMenu.unity": {
+            "builtin_guid": 0,
+            "dll_breakdown": {
+              "Unity.InputSystem.dll": 1,
+              "Unity.RenderPipelines.Universal.Runtime.dll": 1,
+              "UnityEngine.UI.dll": 198,
+              "spine-unity.dll": 1
+            },
+            "docs": 753,
+            "m_script_total": 246,
+            "resolved_cs": 45,
+            "resolved_dll": 201,
+            "scriptless_fileID0": 0,
+            "unresolved": [],
+            "unresolved_guid": 0
+          }
+        },
+        "preloaded_assets_unresolved": [],
+        "resolved_targets_top": [
+          [
+            "Assets/Plugins/UnityEngine.UI.dll",
+            2116
+          ],
+          [
+            "Assets/Scripts/Assembly-CSharp/ButtonHoverScale.cs",
+            47
+          ],
+          [
+            "Assets/Scripts/Assembly-CSharp/Reception/UI/LocalizedText.cs",
+            35
+          ],
+          [
+            "Assets/Scripts/Assembly-CSharp/PointerOver.cs",
+            29
+          ],
+          [
+            "Assets/Plugins/spine-unity.dll",
+            29
+          ],
+          [
+            "Assets/Scripts/Assembly-CSharp/PointerOver2.cs",
+            27
+          ],
+          [
+            "Assets/Scripts/Assembly-CSharp/MenuButton.cs",
+            25
+          ],
+          [
+            "Assets/Scripts/Assembly-CSharp/LocalizedText.cs",
+            21
+          ],
+          [
+            "Assets/Scripts/Assembly-CSharp/TargetManager.cs",
+            17
+          ],
+          [
+            "Assets/Plugins/Unity.TextMeshPro.dll",
+            15
+          ],
+          [
+            "Assets/Scripts/Assembly-CSharp/GaugeBar.cs",
+            15
+          ],
+          [
+            "Assets/Scripts/Assembly-CSharp/SetActive.cs",
+            14
+          ],
+          [
+            "Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerText.cs",
+            11
+          ],
+          [
+            "Assets/Plugins/Unity.InputSystem.dll",
+            9
+          ],
+          [
+            "Assets/Scripts/Assembly-CSharp/LocalizedFont.cs",
+            9
+          ],
+          [
+            "Assets/Plugins/Unity.RenderPipelines.Universal.Runtime.dll",
+            8
+          ],
+          [
+            "Assets/Scripts/Assembly-CSharp/FadeInOut.cs",
+            7
+          ],
+          [
+            "Assets/Scripts/Assembly-CSharp/DoorOpen.cs",
+            7
+          ],
+          [
+            "Assets/Scripts/Assembly-CSharp/LockerMiniGame/FitOneLine.cs",
+            7
+          ],
+          [
+            "Assets/Scripts/Assembly-CSharp/ArinBlinkControllerSC.cs",
+            6
+          ],
+          [
+            "Assets/Scripts/Assembly-CSharp/LobbyMenuButton.cs",
+            6
+          ],
+          [
+            "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/BlockedSpot.cs",
+            6
+          ],
+          [
+            "Assets/Scripts/Assembly-CSharp/DataManager.cs",
+            5
+          ],
+          [
+            "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/StandingFace.cs",
+            5
+          ]
+        ],
+        "scene_count": 9,
+        "total_m_script": 2687,
+        "unresolved": [
+          {
+            "doc_class": "114:MonoBehaviour",
+            "doc_id": "1108",
+            "fileID": "11500000",
+            "game_object_id": "71",
+            "game_object_name": "ActionOrder",
+            "guid": "dbbf95a7d8276e45c738f588a71798c2",
+            "kind": "m_Script_unresolved_guid",
+            "scene": "Assets/Scenes/MassageRoom.unity",
+            "type": "3"
+          },
+          {
+            "doc_class": "114:MonoBehaviour",
+            "doc_id": "1209",
+            "game_object_id": "157",
+            "game_object_name": "Text_Rage (1)",
+            "kind": "m_Script_fileID_0",
+            "scene": "Assets/Scenes/MassageRoom.unity"
+          },
+          {
+            "doc_class": "114:MonoBehaviour",
+            "doc_id": "1333",
+            "game_object_id": "268",
+            "game_object_name": "Text_Rage",
+            "kind": "m_Script_fileID_0",
+            "scene": "Assets/Scenes/MassageRoom.unity"
+          },
+          {
+            "doc_class": "114:MonoBehaviour",
+            "doc_id": "1388",
+            "fileID": "11500000",
+            "game_object_id": "308",
+            "game_object_name": "Debug",
+            "guid": "b59dea4edaf6998877c99268e575505e",
+            "kind": "m_Script_unresolved_guid",
+            "scene": "Assets/Scenes/MassageRoom.unity",
+            "type": "3"
+          },
+          {
+            "doc_class": "114:MonoBehaviour",
+            "doc_id": "1412",
+            "game_object_id": "330",
+            "game_object_name": "Text_Rage (1)",
+            "kind": "m_Script_fileID_0",
+            "scene": "Assets/Scenes/MassageRoom.unity"
+          }
+        ],
+        "unresolved_by_kind": {
+          "m_Script_fileID_0": 3,
+          "m_Script_unresolved_guid": 2
+        },
+        "unresolved_total": 5
+      },
+      "errors": [
+        "Assets/Scenes/MassageRoom.unity: m_Script_unresolved_guid doc &1108 (114:MonoBehaviour GameObject &71 'ActionOrder') guid dbbf95a7d8276e45c738f588a71798c2",
+        "Assets/Scenes/MassageRoom.unity: m_Script_fileID_0 doc &1209 (114:MonoBehaviour GameObject &157 'Text_Rage (1)')",
+        "Assets/Scenes/MassageRoom.unity: m_Script_fileID_0 doc &1333 (114:MonoBehaviour GameObject &268 'Text_Rage')",
+        "Assets/Scenes/MassageRoom.unity: m_Script_unresolved_guid doc &1388 (114:MonoBehaviour GameObject &308 'Debug') guid b59dea4edaf6998877c99268e575505e",
+        "Assets/Scenes/MassageRoom.unity: m_Script_fileID_0 doc &1412 (114:MonoBehaviour GameObject &330 'Text_Rage (1)')"
+      ],
+      "status": "FAIL",
+      "warnings": []
+    },
+    "version": {
+      "actual": {
+        "bytes": 29,
+        "editor_version": "6000.0.85f1",
+        "editor_version_with_revision": null,
+        "exists": true,
+        "lines": [
+          "m_EditorVersion: 6000.0.85f1"
+        ],
+        "path": "ProjectSettings/ProjectVersion.txt",
+        "sha256": "727158df9c30d6c5e6c248e55c937b06249dea33fabdd1434f9b600e6e92a640"
+      },
+      "errors": [
+        "missing 'm_EditorVersionWithRevision: 6000.0.85f1 (ee7790f1426a)' line (Unity writes both lines in ProjectVersion.txt)"
+      ],
+      "status": "FAIL"
+    }
+  },
+  "project": "C:\\taming\\UnityProject",
+  "schema": "taming.tam04.agent19.audit.v1",
+  "summary": {
+    "by_category": {
+      "buildlist": {
+        "errors": 0,
+        "status": "PASS",
+        "warnings": 0
+      },
+      "iossettings": {
+        "errors": 20,
+        "status": "FAIL",
+        "warnings": 0
+      },
+      "metas": {
+        "errors": 0,
+        "status": "PASS",
+        "warnings": 1
+      },
+      "scenes": {
+        "errors": 5,
+        "status": "FAIL",
+        "warnings": 0
+      },
+      "version": {
+        "errors": 1,
+        "status": "FAIL",
+        "warnings": 0
+      }
+    },
+    "errors": 26,
+    "guid_map_meta_files": 3552,
+    "warnings": 1
+  },
+  "unity_changeset": "ee7790f1426a",
+  "unity_expected": "6000.0.85f1"
+}

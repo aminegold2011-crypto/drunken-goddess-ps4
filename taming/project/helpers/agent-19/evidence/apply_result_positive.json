@@ -1,0 +1,33 @@
+{
+  "changed": true,
+  "check": false,
+  "patches": [
+    {
+      "after_bytes": 85,
+      "after_sha256": "5ac6eeaa4a7e16dd21e398fdabf826a1fbde9295dcfb87e43c6ef131fb7a8b77",
+      "before_bytes": 29,
+      "before_sha256": "727158df9c30d6c5e6c248e55c937b06249dea33fabdd1434f9b600e6e92a640",
+      "changed": true,
+      "exists": true,
+      "notes": [
+        "appended m_EditorVersionWithRevision line"
+      ],
+      "target": "ProjectSettings/ProjectVersion.txt"
+    },
+    {
+      "after_bytes": 1126,
+      "after_sha256": "8cd31ec1dd8269dc53befce479e9b60a48c8dd512dde9292f7c55da946c5e5fd",
+      "before_bytes": 1126,
+      "before_sha256": "8cd31ec1dd8269dc53befce479e9b60a48c8dd512dde9292f7c55da946c5e5fd",
+      "changed": false,
+      "changes": [],
+      "exists": true,
+      "notes": [
+        "no build-list guid/enabled drift; no-op"
+      ],
+      "target": "ProjectSettings/EditorBuildSettings.asset"
+    }
+  ],
+  "project": "C:\\taming\\UnityProject-agent19",
+  "schema": "taming.tam04.agent19.patch.v1"
+}

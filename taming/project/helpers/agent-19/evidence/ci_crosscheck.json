@@ -1,0 +1,786 @@
+{
+  "ci_files": {
+    "apply_taming_overlay.py": {
+      "bytes": 6936,
+      "exists": true,
+      "path": "C:\\taming\\ci-repo\\scripts\\taming\\apply_taming_overlay.py",
+      "sha256": "3e5e1fc9cef146b13a985145ce275fbeae3b0b38133c21d7f7efab2db42c4573"
+    },
+    "iOSBuild.cs": {
+      "bytes": 16238,
+      "exists": true,
+      "path": "C:\\taming\\ci-repo\\scripts\\taming\\iOSBuild.cs",
+      "sha256": "34a370d0919953d7eb0805507fa5c4681e480e5fd99c488fbdb72713c5765225"
+    },
+    "prepare_project.py": {
+      "bytes": 14128,
+      "exists": true,
+      "path": "C:\\taming\\ci-repo\\scripts\\taming\\prepare_project.py",
+      "sha256": "103d2ffbd00ebf08a499f889a6dc2841501dd4a368dafe41ecee25b783ece021"
+    },
+    "taming-ios.yml": {
+      "bytes": 41199,
+      "exists": true,
+      "path": "C:\\taming\\ci-repo\\.github\\workflows\\taming-ios.yml",
+      "sha256": "227255d1b6cf938d636f6b47c5cc6465f7f5e18a9906f09e309cfac4d4a1bdda"
+    },
+    "validate_taming_project.py": {
+      "bytes": 12019,
+      "exists": true,
+      "path": "C:\\taming\\ci-repo\\scripts\\taming\\validate_taming_project.py",
+      "sha256": "22e9f088457010e60412e170fea663c99e775ec14be694b6908561d9c7068b9f"
+    }
+  },
+  "ci_repo": "C:\\taming\\ci-repo",
+  "ci_repo_head": "4fcdb108046176bd626e7ed0981ce727f546e13f",
+  "csref": {
+    "checks": [
+      {
+        "file": "Editor_Mono_PlayerSettings.bindings.cs",
+        "found": true,
+        "id": "SetDefaultTextureCompressionFormat",
+        "line": 1767,
+        "snippet": "internal static extern void SetDefaultTextureCompressionFormat(BuildTarget platform, TextureCompressionFormat format);"
+      },
+      {
+        "file": "Editor_Mono_PlayerSettings.bindings.cs",
+        "found": true,
+        "id": "GetDefaultTextureCompressionFormat",
+        "line": 1764,
+        "snippet": "internal static extern TextureCompressionFormat GetDefaultTextureCompressionFormat(BuildTarget platform);"
+      },
+      {
+        "file": "Editor_Mono_PlayerSettings.bindings.cs",
+        "found": true,
+        "id": "SetArchitecture(NamedBuildTarget,int)",
+        "line": 1074,
+        "snippet": "public static void SetArchitecture(NamedBuildTarget buildTarget, int architecture)"
+      },
+      {
+        "file": "Editor_Mono_PlayerSettings.bindings.cs",
+        "found": true,
+        "id": "GetArchitecture(NamedBuildTarget)",
+        "line": 1068,
+        "snippet": "public static int GetArchitecture(NamedBuildTarget buildTarget)"
+      },
+      {
+        "file": "Editor_Mono_PlayerSettings.bindings.cs",
+        "found": true,
+        "id": "SetScriptingBackend(NamedBuildTarget)",
+        "line": 1088,
+        "snippet": "public static void SetScriptingBackend(NamedBuildTarget buildTarget, ScriptingImplementation backend)"
+      },
+      {
+        "file": "Editor_Mono_PlayerSettings.bindings.cs",
+        "found": true,
+        "id": "SetIl2CppCompilerConfiguration(NamedBuildTarget)",
+        "line": 1152,
+        "snippet": "public static void SetIl2CppCompilerConfiguration(NamedBuildTarget buildTarget, Il2CppCompilerConfiguration configuration)"
+      },
+      {
+        "file": "Editor_Mono_PlayerSettings.bindings.cs",
+        "found": true,
+        "id": "SetManagedStrippingLevel(NamedBuildTarget)",
+        "line": 1204,
+        "snippet": "public static void SetManagedStrippingLevel(NamedBuildTarget buildTarget, ManagedStrippingLevel level)"
+      },
+      {
+        "file": "Editor_Mono_PlayerSettings.bindings.cs",
+        "found": true,
+        "id": "SetApiCompatibilityLevel(NamedBuildTarget)",
+        "line": 1223,
+        "snippet": "public static void SetApiCompatibilityLevel(NamedBuildTarget buildTarget, ApiCompatibilityLevel value)"
+      },
+      {
+        "file": "Editor_Mono_PlayerSettings.bindings.cs",
+        "found": true,
+        "id": "SetApplicationIdentifier(NamedBuildTarget)",
+        "line": 1120,
+        "snippet": "public static void SetApplicationIdentifier(NamedBuildTarget buildTarget, string identifier)"
+      },
+      {
+        "file": "Editor_Mono_PlayerSettings.bindings.cs",
+        "found": true,
+        "id": "GetApplicationIdentifier(NamedBuildTarget)",
+        "line": 1127,
+        "snippet": "public static string GetApplicationIdentifier(NamedBuildTarget buildTarget)"
+      },
+      {
+        "file": "Editor_Mono_PlayerSettings.bindings.cs",
+        "found": true,
+        "id": "SetUseDefaultGraphicsAPIs",
+        "line": 866,
+        "snippet": "public static void SetUseDefaultGraphicsAPIs(BuildTarget platform, bool automatic)"
+      },
+      {
+        "file": "Editor_Mono_PlayerSettings.bindings.cs",
+        "found": true,
+        "id": "SetGraphicsAPIs",
+        "line": 853,
+        "snippet": "public static void SetGraphicsAPIs(BuildTarget platform, UnityEngine.Rendering.GraphicsDeviceType[] apis)"
+      },
+      {
+        "file": "Editor_Mono_PlayerSettings.bindings.cs",
+        "found": true,
+        "id": "GetGraphicsAPIs",
+        "line": 851,
+        "snippet": "public static extern UnityEngine.Rendering.GraphicsDeviceType[] GetGraphicsAPIs(BuildTarget platform)"
+      },
+      {
+        "file": "Editor_Mono_PlayerSettings.bindings.cs",
+        "found": true,
+        "id": "GetUseDefaultGraphicsAPIs",
+        "line": 864,
+        "snippet": "public static extern bool GetUseDefaultGraphicsAPIs(BuildTarget platform)"
+      },
+      {
+        "file": "Editor_Mono_PlayerSettings.bindings.cs",
+        "found": true,
+        "id": "statusBarHidden",
+        "line": 1573,
+        "snippet": "public static extern bool statusBarHidden { get; set; }"
+      },
+      {
+        "file": "Editor_Mono_PlayerSettings.bindings.cs",
+        "found": true,
+        "id": "stripEngineCode",
+        "line": 1588,
+        "snippet": "public static extern bool stripEngineCode { get; set; }"
+      },
+      {
+        "file": "Editor_Mono_PlayerSettings.bindings.cs",
+        "found": true,
+        "id": "allowUnsafeCode",
+        "line": 1335,
+        "snippet": "public static extern bool allowUnsafeCode"
+      },
+      {
+        "file": "Editor_Mono_PlayerSettings.bindings.cs",
+        "found": true,
+        "id": "usePlayerLog",
+        "line": 596,
+        "snippet": "public static extern bool usePlayerLog { get; set; }"
+      },
+      {
+        "file": "Editor_Mono_PlayerSettings.bindings.cs",
+        "found": true,
+        "id": "colorSpace",
+        "line": 559,
+        "snippet": "public static extern ColorSpace colorSpace { get; set; }"
+      },
+      {
+        "file": "Editor_Mono_PlayerSettings.bindings.cs",
+        "found": true,
+        "id": "defaultInterfaceOrientation",
+        "line": 1592,
+        "snippet": "public static extern UIOrientation defaultInterfaceOrientation { get; set; }"
+      },
+      {
+        "file": "Editor_Mono_PlayerSettings.bindings.cs",
+        "found": true,
+        "id": "allowedAutorotateToPortrait",
+        "line": 1596,
+        "snippet": "public static extern bool allowedAutorotateToPortrait { get; set; }"
+      },
+      {
+        "file": "Editor_Mono_PlayerSettings.bindings.cs",
+        "found": true,
+        "id": "allowedAutorotateToPortraitUpsideDown",
+        "line": 1600,
+        "snippet": "public static extern bool allowedAutorotateToPortraitUpsideDown { get; set; }"
+      },
+      {
+        "file": "Editor_Mono_PlayerSettings.bindings.cs",
+        "found": true,
+        "id": "allowedAutorotateToLandscapeRight",
+        "line": 1604,
+        "snippet": "public static extern bool allowedAutorotateToLandscapeRight { get; set; }"
+      },
+      {
+        "file": "Editor_Mono_PlayerSettings.bindings.cs",
+        "found": true,
+        "id": "allowedAutorotateToLandscapeLeft",
+        "line": 1608,
+        "snippet": "public static extern bool allowedAutorotateToLandscapeLeft { get; set; }"
+      },
+      {
+        "file": "Editor_Mono_PlayerSettings.bindings.cs",
+        "found": true,
+        "id": "UIOrientation.AutoRotation=4",
+        "line": 144,
+        "snippet": "AutoRotation = 4"
+      },
+      {
+        "file": "Editor_Mono_PlayerSettings.bindings.cs",
+        "found": true,
+        "id": "ScriptingImplementation.IL2CPP=1",
+        "line": 35,
+        "snippet": "IL2CPP = 1,"
+      },
+      {
+        "file": "Editor_Mono_PlayerSettings.bindings.cs",
+        "found": true,
+        "id": "Il2CppCompilerConfiguration.Release=1",
+        "line": 46,
+        "snippet": "Release = 1,"
+      },
+      {
+        "file": "Editor_Mono_PlayerSettings.bindings.cs",
+        "found": true,
+        "id": "ManagedStrippingLevel.Disabled=0",
+        "line": 23,
+        "snippet": "Disabled = 0,"
+      },
+      {
+        "file": "Editor_Mono_PlayerSettings.bindings.cs",
+        "found": true,
+        "id": "ApiCompatibilityLevel.NET_Unity_4_8",
+        "line": 183,
+        "snippet": "NET_Unity_4_8 = NET_4_6,"
+      },
+      {
+        "file": "Editor_Mono_PlayerSettings.bindings.cs",
+        "found": true,
+        "id": "ApiCompatibilityLevel.NET_4_6=3",
+        "line": 168,
+        "snippet": "NET_4_6 = 3,"
+      },
+      {
+        "file": "Editor_Mono_PlayerSettings.bindings.cs",
+        "found": true,
+        "id": "TextureCompressionFormat.ASTC=3",
+        "line": 320,
+        "snippet": "ASTC = 3,"
+      },
+      {
+        "file": "PlayerSettingsSplashScreen.bindings.cs",
+        "found": true,
+        "id": "SplashScreen.backgroundColor",
+        "line": 99,
+        "snippet": "public static extern Color backgroundColor { get; set; }"
+      },
+      {
+        "file": "PlayerSettingsSplashScreen.bindings.cs",
+        "found": true,
+        "id": "SplashScreen.show",
+        "line": 111,
+        "snippet": "public static extern bool show { get; set; }"
+      },
+      {
+        "file": "PlayerSettingsSplashScreen.bindings.cs",
+        "found": true,
+        "id": "SplashScreen.showUnityLogo",
+        "line": 114,
+        "snippet": "public static extern bool showUnityLogo { get; set; }"
+      },
+      {
+        "file": "PlayerSettingsSplashScreen.bindings.cs",
+        "found": true,
+        "id": "SplashScreen.unityLogoStyle",
+        "line": 117,
+        "snippet": "public static extern UnityLogoStyle unityLogoStyle { get; set; }"
+      },
+      {
+        "file": "PlayerSettingsSplashScreen.cs",
+        "found": true,
+        "id": "UnityLogoStyle.LightOnDark=1",
+        "line": 27,
+        "snippet": "LightOnDark = 1"
+      },
+      {
+        "file": "Editor_Mono_PlayerSettingsIOS.bindings.cs",
+        "found": true,
+        "id": "iOSSdkVersion.DeviceSDK=988",
+        "line": 46,
+        "snippet": "DeviceSDK = 988,"
+      },
+      {
+        "file": "Editor_Mono_PlayerSettingsIOS.bindings.cs",
+        "found": true,
+        "id": "iOSTargetDevice.iPhoneAndiPad=2",
+        "line": 61,
+        "snippet": "iPhoneAndiPad = 2,"
+      },
+      {
+        "file": "Editor_Mono_PlayerSettingsIOS.bindings.cs",
+        "found": true,
+        "id": "iOS.requiresFullScreen",
+        "line": 394,
+        "snippet": "public extern static bool requiresFullScreen"
+      },
+      {
+        "file": "Editor_Mono_PlayerSettingsIOS.bindings.cs",
+        "found": true,
+        "id": "iOS.targetOSVersionString",
+        "line": 364,
+        "snippet": "public extern static string targetOSVersionString"
+      },
+      {
+        "file": "Editor_Mono_PlayerSettingsIOS.bindings.cs",
+        "found": true,
+        "id": "iOS.buildNumber",
+        "line": 288,
+        "snippet": "public static string buildNumber"
+      },
+      {
+        "file": "Editor_Mono_PlayerSettingsIOS.bindings.cs",
+        "found": true,
+        "id": "iOS.sdkVersion property",
+        "line": 317,
+        "snippet": "public static iOSSdkVersion sdkVersion"
+      },
+      {
+        "file": "Editor_Mono_PlayerSettingsIOS.bindings.cs",
+        "found": true,
+        "id": "iOS.appleEnableAutomaticSigning",
+        "line": 592,
+        "snippet": "public static bool appleEnableAutomaticSigning"
+      },
+      {
+        "file": "Editor_Mono_PlayerSettingsIOS.bindings.cs",
+        "found": true,
+        "id": "iOS.appleDeveloperTeamID",
+        "line": 477,
+        "snippet": "public static string appleDeveloperTeamID"
+      },
+      {
+        "file": "Editor_Mono_PlayerSettingsIOS.bindings.cs",
+        "found": true,
+        "id": "iOSAutomaticallySignValue.False=2",
+        "line": 185,
+        "snippet": "AutomaticallySignValueFalse = 2"
+      },
+      {
+        "file": "Editor_Mono_PlayerSettingsIOS.bindings.cs",
+        "found": true,
+        "id": "AppleMobileArchitecture.ARM64=1",
+        "line": 30,
+        "snippet": "ARM64 = 1 << 0,"
+      },
+      {
+        "file": "Editor_Mono_EditorUserBuildSettings.bindings.cs",
+        "found": true,
+        "id": "XcodeBuildConfig.Release=1",
+        "line": 269,
+        "snippet": "Release = 1,"
+      },
+      {
+        "file": "Editor_Mono_EditorUserBuildSettings.bindings.cs",
+        "found": true,
+        "id": "EditorUserBuildSettings.iOSXcodeBuildConfig",
+        "line": 922,
+        "snippet": "public static extern XcodeBuildConfig iOSXcodeBuildConfig"
+      },
+      {
+        "file": "Editor_Mono_BuildPipeline.bindings.cs",
+        "found": true,
+        "id": "BuildPlayerOptions.targetGroup",
+        "line": 223,
+        "snippet": "public BuildTargetGroup targetGroup {get; set; }"
+      },
+      {
+        "file": "Editor_Mono_BuildPipeline.bindings.cs",
+        "found": true,
+        "id": "BuildPipeline.BuildPlayer(BuildPlayerOptions)",
+        "line": 363,
+        "snippet": "public static BuildReport BuildPlayer(BuildPlayerOptions buildPlayerOptions)"
+      },
+      {
+        "file": "NamedBuildTarget.cs",
+        "found": true,
+        "id": "NamedBuildTarget.iOS",
+        "line": 44,
+        "snippet": "public static readonly NamedBuildTarget iOS = new NamedBuildTarget(\"iPhone\");"
+      },
+      {
+        "file": "Editor_Mono_EditorBuildSettings.bindings.cs",
+        "found": true,
+        "id": "EditorBuildSettings.scenes",
+        "line": 48,
+        "snippet": "EditorBuildSettingsScene[] scenes"
+      }
+    ],
+    "dir": "C:\\taming",
+    "passed": 52,
+    "source": "UnityCsReference branch 6000.0 (raw.githubusercontent.com/Unity-Technologies/UnityCsReference/6000.0)",
+    "total": 52
+  },
+  "errors": [],
+  "export_zip": "C:\\taming\\export-new\\taming-unity-export.zip",
+  "export_zip_files_under_prefix": 7194,
+  "iosbuild": {
+    "DefaultBuildNumber": "1",
+    "DefaultBundleId": "com.warumiyo.tamingmassageparlor",
+    "DefaultCompanyName": "Warumiyo",
+    "DefaultProductName": "The Taming Massage Parlor - Arin Demo",
+    "DefaultTargetOs": "15.0",
+    "DefaultVersion": "1.0.0",
+    "ExpectedSceneCount": 9,
+    "source_call_checks": [
+      {
+        "found": true,
+        "line": 180,
+        "snippet": "PlayerSettings.companyName = DefaultCompanyName;"
+      },
+      {
+        "found": true,
+        "line": 181,
+        "snippet": "PlayerSettings.productName = productName;"
+      },
+      {
+        "found": true,
+        "line": 182,
+        "snippet": "PlayerSettings.bundleVersion = version;"
+      },
+      {
+        "found": true,
+        "line": 183,
+        "snippet": "PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.iOS, bundleId);"
+      },
+      {
+        "found": true,
+        "line": 184,
+        "snippet": "PlayerSettings.iOS.buildNumber = buildNumber;"
+      },
+      {
+        "found": true,
+        "line": 185,
+        "snippet": "PlayerSettings.iOS.targetOSVersionString = targetOs;"
+      },
+      {
+        "found": true,
+        "line": 186,
+        "snippet": "PlayerSettings.iOS.sdkVersion = iOSSdkVersion.DeviceSDK;"
+      },
+      {
+        "found": true,
+        "line": 188,
+        "snippet": "EditorUserBuildSettings.iOSXcodeBuildConfig = XcodeBuildConfig.Release;"
+      },
+      {
+        "found": true,
+        "line": 190,
+        "snippet": "PlayerSettings.iOS.targetDevice = iOSTargetDevice.iPhoneAndiPad;"
+      },
+      {
+        "found": true,
+        "line": 191,
+        "snippet": "PlayerSettings.iOS.requiresFullScreen = true;"
+      },
+      {
+        "found": true,
+        "line": 192,
+        "snippet": "PlayerSettings.statusBarHidden = true;"
+      },
+      {
+        "found": true,
+        "line": 194,
+        "snippet": "PlayerSettings.defaultInterfaceOrientation = UIOrientation.AutoRotation;"
+      },
+      {
+        "found": true,
+        "line": 195,
+        "snippet": "PlayerSettings.allowedAutorotateToPortrait = false;"
+      },
+      {
+        "found": true,
+        "line": 196,
+        "snippet": "PlayerSettings.allowedAutorotateToPortraitUpsideDown = false;"
+      },
+      {
+        "found": true,
+        "line": 197,
+        "snippet": "PlayerSettings.allowedAutorotateToLandscapeLeft = true;"
+      },
+      {
+        "found": true,
+        "line": 198,
+        "snippet": "PlayerSettings.allowedAutorotateToLandscapeRight = true;"
+      },
+      {
+        "found": true,
+        "line": 200,
+        "snippet": "PlayerSettings.SetScriptingBackend(NamedBuildTarget.iOS, ScriptingImplementation.IL2CPP);"
+      },
+      {
+        "found": true,
+        "line": 201,
+        "snippet": "PlayerSettings.SetArchitecture(NamedBuildTarget.iOS, 1);"
+      },
+      {
+        "found": true,
+        "line": 202,
+        "snippet": "PlayerSettings.SetIl2CppCompilerConfiguration(NamedBuildTarget.iOS, Il2CppCompilerConfiguration.Release);"
+      },
+      {
+        "found": true,
+        "line": 204,
+        "snippet": "PlayerSettings.SetManagedStrippingLevel(NamedBuildTarget.iOS, ManagedStrippingLevel.Disabled);"
+      },
+      {
+        "found": true,
+        "line": 205,
+        "snippet": "PlayerSettings.stripEngineCode = false;"
+      },
+      {
+        "found": true,
+        "line": 206,
+        "snippet": "PlayerSettings.allowUnsafeCode = true;"
+      },
+      {
+        "found": true,
+        "line": 207,
+        "snippet": "PlayerSettings.usePlayerLog = true;"
+      },
+      {
+        "found": true,
+        "line": 210,
+        "snippet": "PlayerSettings.SetApiCompatibilityLevel(NamedBuildTarget.iOS, ApiCompatibilityLevel.NET_Unity_4_8);"
+      },
+      {
+        "found": true,
+        "line": 213,
+        "snippet": "PlayerSettings.colorSpace = ColorSpace.Gamma;"
+      },
+      {
+        "found": true,
+        "line": 214,
+        "snippet": "PlayerSettings.SetUseDefaultGraphicsAPIs(BuildTarget.iOS, false);"
+      },
+      {
+        "found": true,
+        "line": 215,
+        "snippet": "PlayerSettings.SetGraphicsAPIs(BuildTarget.iOS, new[] { GraphicsDeviceType.Metal });"
+      },
+      {
+        "found": true,
+        "line": 218,
+        "snippet": "PlayerSettings.iOS.appleEnableAutomaticSigning = false;"
+      },
+      {
+        "found": true,
+        "line": 219,
+        "snippet": "PlayerSettings.iOS.appleDeveloperTeamID = string.Empty;"
+      },
+      {
+        "found": true,
+        "line": 223,
+        "snippet": "PlayerSettings.SplashScreen.show = true;"
+      },
+      {
+        "found": true,
+        "line": 224,
+        "snippet": "PlayerSettings.SplashScreen.showUnityLogo = true;"
+      },
+      {
+        "found": true,
+        "line": 225,
+        "snippet": "PlayerSettings.SplashScreen.backgroundColor = new Color(0.13725491f, 0.12156863f, 0.1254902f, 1f);"
+      },
+      {
+        "found": true,
+        "line": 226,
+        "snippet": "PlayerSettings.SplashScreen.unityLogoStyle = PlayerSettings.SplashScreen.UnityLogoStyle.LightOnDark;"
+      },
+      {
+        "found": true,
+        "line": 299,
+        "snippet": "\"SetDefaultTextureCompressionFormat\""
+      },
+      {
+        "found": true,
+        "line": 315,
+        "snippet": "Enum.Parse(setter.GetParameters()[1].ParameterType, \"ASTC\")"
+      },
+      {
+        "found": true,
+        "line": 316,
+        "snippet": "setter.Invoke(null, new object[] { BuildTarget.iOS, astc });"
+      }
+    ],
+    "source_call_checks_passed": 36,
+    "source_call_checks_total": 36
+  },
+  "notes": [
+    "export zip ProjectSettings/ProjectVersion.txt lacks m_EditorVersionWithRevision line (fixed by agent-19 patch)",
+    "taming-ios.yml default export_run_id input is still the old Dummy-heavy run 52746669712; dispatch with 52768422933 (real ILSpy-11.3 export) or update the default in CI repo",
+    "hardening gap: validate_taming_project.py validates build-list path/file/.meta presence but not EditorBuildSettings guid == scene .meta guid (lines 109-126)",
+    "hardening gap: validate_taming_project.py checks m_EditorVersion only (lines 82-91), not m_EditorVersionWithRevision"
+  ],
+  "ok": true,
+  "prepare_project": {
+    "assembly_info_files_in_zip": [
+      "Assets/Plugins/Assembly-CSharp-firstpass/Properties/AssemblyInfo.cs",
+      "Assets/Scripts/Assembly-CSharp/Properties/AssemblyInfo.cs"
+    ],
+    "consent_files_in_zip": [
+      "Assets/Plugins/UnityEngine.UnityConsentModule.dll",
+      "Assets/Plugins/UnityEngine.UnityConsentModule.dll.meta"
+    ],
+    "drop_files": [
+      "Assets/Scripts/Assembly-CSharp/Properties/AssemblyInfo.cs",
+      "Assets/Plugins/Assembly-CSharp-firstpass/Properties/AssemblyInfo.cs",
+      "Assets/Plugins/UnityEngine.UnityConsentModule.dll",
+      "Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs"
+    ],
+    "drop_files_present_in_export_zip": {
+      "Assets/Plugins/Assembly-CSharp-firstpass/Properties/AssemblyInfo.cs": true,
+      "Assets/Plugins/UnityEngine.UnityConsentModule.dll": true,
+      "Assets/Scripts/Assembly-CSharp/Properties/AssemblyInfo.cs": true,
+      "Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs": true
+    },
+    "editor_script_sha256_matches_ci": true,
+    "editor_script_target": "Assets/Editor/iOSBuild.cs",
+    "expected_scenes": [
+      "Assets/Scenes/OpeningTitle.unity",
+      "Assets/Scenes/StartMenu.unity",
+      "Assets/Scenes/Opening.unity",
+      "Assets/Scenes/Lobby.unity",
+      "Assets/Scenes/MassageRoom.unity",
+      "Assets/Scenes/Reception.unity",
+      "Assets/Scenes/DateSkip.unity",
+      "Assets/LockerMiniGame/Scenes/LockerMiniGame.unity",
+      "Assets/LockerMiniGame/ChangingRoom/Scenes/ChangingRoomMiniGame.unity"
+    ],
+    "expected_unity_version": "6000.0.85f1",
+    "export_prefix": "taming/ExportedProject/",
+    "installed_editor_script": "C:/taming/UnityProject/Assets/Editor/iOSBuild.cs",
+    "project_counts": {
+      "all_cs": 396,
+      "editor_cs": 1,
+      "firstpass_cs": 9,
+      "missing_cs_meta": 67,
+      "missing_cs_meta_top": {
+        "Assets/Editor/": 1,
+        "Assets/Plugins/Assembly-CSharp-firstpass/": 2,
+        "Assets/Scripts/Assembly-CSharp/": 64
+      },
+      "scenes": 9,
+      "scripts_cs": 386
+    },
+    "project_plugin_dlls": 24,
+    "project_plugin_metas": 24,
+    "project_plugin_metas_editor_disabled": 0,
+    "project_plugin_metas_editor_enabled": 24,
+    "zip_build_scenes": [
+      "Assets/Scenes/OpeningTitle.unity",
+      "Assets/Scenes/StartMenu.unity",
+      "Assets/Scenes/Opening.unity",
+      "Assets/Scenes/Lobby.unity",
+      "Assets/Scenes/MassageRoom.unity",
+      "Assets/Scenes/Reception.unity",
+      "Assets/Scenes/DateSkip.unity",
+      "Assets/LockerMiniGame/Scenes/LockerMiniGame.unity",
+      "Assets/LockerMiniGame/ChangingRoom/Scenes/ChangingRoomMiniGame.unity"
+    ],
+    "zip_plugin_dll_metas": 25,
+    "zip_plugin_dlls": 25,
+    "zip_plugin_metas_editor_disabled": 25,
+    "zip_project_version_file": "m_EditorVersion: 6000.0.85f1\n"
+  },
+  "project": "C:\\taming\\UnityProject",
+  "schema": "taming.tam04.agent19.ci_crosscheck.v1",
+  "validate_taming_project": {
+    "expected_scenes": [
+      "Assets/Scenes/OpeningTitle.unity",
+      "Assets/Scenes/StartMenu.unity",
+      "Assets/Scenes/Opening.unity",
+      "Assets/Scenes/Lobby.unity",
+      "Assets/Scenes/MassageRoom.unity",
+      "Assets/Scenes/Reception.unity",
+      "Assets/Scenes/DateSkip.unity",
+      "Assets/LockerMiniGame/Scenes/LockerMiniGame.unity",
+      "Assets/LockerMiniGame/ChangingRoom/Scenes/ChangingRoomMiniGame.unity"
+    ],
+    "hardening_gaps": [
+      "validate_taming_project.py validates build-list path/file/.meta presence but not EditorBuildSettings guid == scene .meta guid (lines 109-126)",
+      "validate_taming_project.py checks m_EditorVersion only (lines 82-91), not m_EditorVersionWithRevision"
+    ],
+    "has_exact_scene_guid_validation": false,
+    "has_revision_line_check": false,
+    "has_scene_guid_check": false
+  },
+  "workflow": {
+    "checks": [
+      {
+        "check": "execute PrepareProject",
+        "found": true,
+        "line": 401
+      },
+      {
+        "check": "execute Build",
+        "found": true,
+        "line": 516
+      },
+      {
+        "check": "IOS_TARGET_OS 15.0",
+        "found": true,
+        "line": 63
+      },
+      {
+        "check": "bundle id default",
+        "found": true,
+        "line": 25
+      },
+      {
+        "check": "version default",
+        "found": true,
+        "line": 29
+      },
+      {
+        "check": "build number default",
+        "found": true,
+        "line": 21
+      },
+      {
+        "check": "log marker verify",
+        "found": true,
+        "line": 454
+      },
+      {
+        "check": "log marker xcode",
+        "found": true,
+        "line": 565
+      },
+      {
+        "check": "Info.plist landscape right",
+        "found": true,
+        "line": 607
+      },
+      {
+        "check": "Info.plist landscape left",
+        "found": true,
+        "line": 608
+      },
+      {
+        "check": "Info.plist fullscreen",
+        "found": true,
+        "line": 600
+      },
+      {
+        "check": "Info.plist statusbar",
+        "found": true,
+        "line": 598
+      },
+      {
+        "check": "Info.plist min OS check",
+        "found": true,
+        "line": 681
+      },
+      {
+        "check": "validate_taming_project call",
+        "found": true,
+        "line": 150
+      }
+    ],
+    "checks_passed": 14,
+    "checks_total": 14,
+    "default_export_run_id": "52746669712",
+    "iosbuild_log_markers_in_source": {
+      "Exported Xcode project": true,
+      "Verified configured": true,
+      "[iOSBuild] Exported Xcode project:": true,
+      "[iOSBuild] Verified configured iOS PlayerSettings.": true
+    }
+  }
+}
