@@ -1,0 +1,157 @@
+{
+  "schema": "dgps4.p85.final-gate-independent-verification.v1",
+  "agent": "agent-17",
+  "tool": "tools/ps4/release_gate/verify_final_gate_agent17.py",
+  "root": "C:\\dgps4-a17\\wt-p85",
+  "fresh_verdict": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\a17_p85_verdict.json",
+  "checks": [
+    {
+      "id": "manifest_schema",
+      "pass": true,
+      "detail": "schema=dgps4.p85.evidence-manifest.v1"
+    },
+    {
+      "id": "manifest_file_list",
+      "pass": true,
+      "detail": "entries=36"
+    },
+    {
+      "id": "manifest_file_count",
+      "pass": true,
+      "detail": "file_count=36 len=36"
+    },
+    {
+      "id": "manifest_paths_safe",
+      "pass": true,
+      "detail": "bad_paths=[]"
+    },
+    {
+      "id": "manifest_all_files_present_bytes",
+      "pass": true,
+      "detail": "issues=[]"
+    },
+    {
+      "id": "manifest_all_hashes_match",
+      "pass": true,
+      "detail": "issues=[]"
+    },
+    {
+      "id": "manifest_no_unlisted_files",
+      "pass": true,
+      "detail": "unlisted=[] unlisted_on_disk_missing=[]"
+    },
+    {
+      "id": "components_schema",
+      "pass": true,
+      "detail": "schema=dgps4.p85.release-gate-components.v1"
+    },
+    {
+      "id": "components_ids_canonical",
+      "pass": true,
+      "detail": "ids=['host_build_tests', 'release_artifacts', 'parity_original', 'no_placeholder', 'device_evaluator_machinery', 'signoff_truth', 'release_pipeline', 'p28_runtime', 'p29_device_markers', 'p30_release', 'p31_hardware_attempt', 'p34_performance', 'docs_claims']"
+    },
+    {
+      "id": "components_evidence_anchored",
+      "pass": true,
+      "detail": "unanchored=[]"
+    },
+    {
+      "id": "components_evidence_sha_match_manifest",
+      "pass": true,
+      "detail": "mismatch=[]"
+    },
+    {
+      "id": "components_status_values",
+      "pass": true,
+      "detail": "bad=[]"
+    },
+    {
+      "id": "verdict_schema",
+      "pass": true,
+      "detail": "schema=dgps4.p85.release-gate-verdict.v1"
+    },
+    {
+      "id": "verdict_blocked_truthful",
+      "pass": true,
+      "detail": "status=BLOCKED exit=2 release_ready=False host_checks_passed=False"
+    },
+    {
+      "id": "verdict_tree_clean",
+      "pass": true,
+      "detail": "head=df88f5dd0d5d dirty=False"
+    },
+    {
+      "id": "verdict_components_match_components_json",
+      "pass": true,
+      "detail": "n=14 mismatches={}"
+    },
+    {
+      "id": "verdict_evidence_integrity_pass",
+      "pass": true,
+      "detail": "evidence_integrity=PASS"
+    },
+    {
+      "id": "verdict_no_placeholder_fail",
+      "pass": true,
+      "detail": "verdict=FAIL components=FAIL"
+    },
+    {
+      "id": "verdict_blocker_count",
+      "pass": true,
+      "detail": "blockers=15"
+    },
+    {
+      "id": "verdict_pkg_v21_repack_blocker",
+      "pass": true,
+      "detail": "blockers name packaged ELF 796913c1; verdict bundle names PKG v2 join 9fa31ab5"
+    },
+    {
+      "id": "verdict_blocked_components",
+      "pass": true,
+      "detail": "blocked=['docs_claims', 'no_placeholder', 'p28_runtime', 'p30_release', 'parity_original', 'release_artifacts']"
+    },
+    {
+      "id": "console_gates_12_pending",
+      "pass": true,
+      "detail": "status=PENDING pass=0 pending=12 fail=0 rows=12 record_complete=False"
+    },
+    {
+      "id": "console_pending_keys_12",
+      "pass": true,
+      "detail": "n=12"
+    },
+    {
+      "id": "fresh_verdict_reproduces_committed",
+      "pass": true,
+      "detail": "equal_except_generated_tree=True fresh_head=f32138b4f01e fresh_dirty=False fresh_status=BLOCKED"
+    },
+    {
+      "id": "signoff_doc_12_pending",
+      "pass": true,
+      "detail": "rows=12 statuses=['PENDING']"
+    },
+    {
+      "id": "signoff_record_still_placeholders",
+      "pass": true,
+      "detail": "fields=12 placeholder_rows=11 hex64=0"
+    },
+    {
+      "id": "report_hash_claims_match_files",
+      "pass": true,
+      "detail": "verdict=8f615b4d954b components=274edaa3a974 manifest=e50cc314f8ab signoff=636bcce186ca gate_file=ed806a66007a bad=[]"
+    },
+    {
+      "id": "no_placeholder_evidence_counts",
+      "pass": true,
+      "detail": "blockers=None warnings=None keys=['findings', 'rules', 'schema', 'summary', 'tool']"
+    },
+    {
+      "id": "verdict_blocker_mentions_85_findings",
+      "pass": true,
+      "detail": "blocker text cites 44+41=85"
+    }
+  ],
+  "passed": 29,
+  "total": 29,
+  "all_pass": true
+}
