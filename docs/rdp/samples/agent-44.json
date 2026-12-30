@@ -1,0 +1,393 @@
+{
+  "schema": "dgps4.rdp_tool_doctor.v1",
+  "generated_at_utc": "2026-12-30T02:19:37Z",
+  "host": "runnervm4wwbs",
+  "agent": "agent-44",
+  "platform": {
+    "os": "Windows Server 2022 Datacenter 21H2 (build 20348)",
+    "powershell": "7.6.11",
+    "powershell_edition": "Core",
+    "is_windows": true
+  },
+  "summary": {
+    "required_total": 18,
+    "required_found": 13,
+    "required_missing": [
+      "ghidra",
+      "radare2",
+      "ffmpeg",
+      "winget",
+      "scoop"
+    ],
+    "optional_total": 17,
+    "optional_found": 14,
+    "optional_missing": [
+      "ffprobe",
+      "x64dbg",
+      "ida"
+    ],
+    "total": 35,
+    "found": 27,
+    "missing": 8
+  },
+  "warnings": [
+    "Ghidra not found; install Ghidra PUBLIC + matching JDK under C:\\tools (see install_hint)",
+    "PATH java major 8 is old; newer JDK 25.0.5.1 at C:\\hostedtoolcache\\windows\\Java_Temurin-Hotspot_jdk\\25.0.5-100000002.0\\x64\\bin\\java.exe (set JAVA_HOME for Ghidra/builds)"
+  ],
+  "tools": [
+    {
+      "name": "git",
+      "category": "vcs",
+      "required": true,
+      "found": true,
+      "path": "C:\\Program Files\\Git\\bin\\git.exe",
+      "version": "2.56.1.windows.2",
+      "source": "path"
+    },
+    {
+      "name": "python",
+      "category": "runtime",
+      "required": true,
+      "found": true,
+      "path": "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+      "version": "3.12.10",
+      "source": "path"
+    },
+    {
+      "name": "node",
+      "category": "runtime",
+      "required": true,
+      "found": true,
+      "path": "C:\\Program Files\\nodejs\\node.exe",
+      "version": "22.24.0",
+      "source": "path"
+    },
+    {
+      "name": "npm",
+      "category": "runtime",
+      "required": true,
+      "found": true,
+      "path": "C:\\Program Files\\nodejs\\npm.cmd",
+      "version": "10.9.9",
+      "source": "path"
+    },
+    {
+      "name": "java",
+      "category": "runtime",
+      "required": true,
+      "found": true,
+      "path": "C:\\hostedtoolcache\\windows\\Java_Temurin-Hotspot_jdk\\8.0.514-1\\x64\\bin\\java.exe",
+      "version": "1.8.0_514",
+      "source": "path",
+      "alternatives": [
+        {
+          "path": "C:\\hostedtoolcache\\windows\\Java_Temurin-Hotspot_jdk\\11.0.33-100000001\\x64\\bin\\java.exe",
+          "version": "11.0.33.1",
+          "major": 11
+        },
+        {
+          "path": "C:\\hostedtoolcache\\windows\\Java_Temurin-Hotspot_jdk\\17.0.21-100000002\\x64\\bin\\java.exe",
+          "version": "17.0.21.1",
+          "major": 17
+        },
+        {
+          "path": "C:\\hostedtoolcache\\windows\\Java_Temurin-Hotspot_jdk\\21.0.13-100000002.0\\x64\\bin\\java.exe",
+          "version": "21.0.13.1",
+          "major": 21
+        },
+        {
+          "path": "C:\\hostedtoolcache\\windows\\Java_Temurin-Hotspot_jdk\\25.0.5-100000002.0\\x64\\bin\\java.exe",
+          "version": "25.0.5.1",
+          "major": 25
+        }
+      ],
+      "primary_major": 8,
+      "alternate_jdk_note": "PATH java major 8 is old; newer JDK 25.0.5.1 at C:\\hostedtoolcache\\windows\\Java_Temurin-Hotspot_jdk\\25.0.5-100000002.0\\x64\\bin\\java.exe (set JAVA_HOME for Ghidra/builds)"
+    },
+    {
+      "name": "ghidra",
+      "category": "re",
+      "required": true,
+      "found": false,
+      "path": null,
+      "version": null,
+      "source": "missing",
+      "install_hint": "Install Ghidra PUBLIC zip (e.g. ghidra_12.2_PUBLIC) under C:\\tools\\ghidra and extract; ensure a matching JDK (Ghidra 12.2 requires JDK 25 per application.properties). Run support\\analyzeHeadless.bat; see docs/rdp/tool_doctor.md"
+    },
+    {
+      "name": "rea",
+      "category": "re",
+      "required": true,
+      "found": true,
+      "path": "C:\\npm\\prefix\\rea.cmd",
+      "version": "7.2.0",
+      "source": "path",
+      "package_json": "C:\\npm\\prefix\\node_modules\\rea-agents\\package.json",
+      "mcp_configured": true,
+      "config_file": "C:\\Users\\RDP\\.config\\opencode\\opencode.json",
+      "skill_installed": true,
+      "skill_path": "C:\\Users\\RDP\\.config\\opencode\\skills\\reverse-engineer-anything\\SKILL.md"
+    },
+    {
+      "name": "radare2",
+      "category": "re",
+      "required": true,
+      "found": false,
+      "path": null,
+      "version": null,
+      "source": "missing",
+      "install_hint": "choco install radare2 -y, or download a radare2 release zip from github.com/radareorg/radare2/releases and extract to C:\\tools\\radare2"
+    },
+    {
+      "name": "llvm-objdump",
+      "category": "re",
+      "required": true,
+      "found": true,
+      "path": "C:\\Program Files\\LLVM\\bin\\llvm-objdump.exe",
+      "version": "20.1.8",
+      "source": "path"
+    },
+    {
+      "name": "dotnet",
+      "category": "build",
+      "required": true,
+      "found": true,
+      "path": "C:\\Program Files\\dotnet\\dotnet.exe",
+      "version": "11.0.101",
+      "source": "path"
+    },
+    {
+      "name": "ffmpeg",
+      "category": "media",
+      "required": true,
+      "found": false,
+      "path": null,
+      "version": null,
+      "source": "missing",
+      "install_hint": "choco install ffmpeg -y, or extract gyan.dev essentials build to C:\\dgps4-cache\\tools\\ffmpeg\\ffmpeg-<ver>-essentials_build\\bin and add bin to PATH (or set DGPS4_FFMPEG/FFMPEG_PATH). See docs/rdp/tool_doctor.md"
+    },
+    {
+      "name": "7zip",
+      "category": "archive",
+      "required": true,
+      "found": true,
+      "path": "C:\\ProgramData\\Chocolatey\\bin\\7z.exe",
+      "version": "26.06",
+      "source": "path"
+    },
+    {
+      "name": "cmake",
+      "category": "build",
+      "required": true,
+      "found": true,
+      "path": "C:\\Program Files\\CMake\\bin\\cmake.exe",
+      "version": "3.31.6",
+      "source": "path"
+    },
+    {
+      "name": "clang",
+      "category": "compiler",
+      "required": true,
+      "found": true,
+      "path": "C:\\Program Files\\LLVM\\bin\\clang.exe",
+      "version": "20.1.8",
+      "source": "path"
+    },
+    {
+      "name": "cl",
+      "category": "compiler",
+      "required": true,
+      "found": true,
+      "path": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.29.30133\\bin\\Hostx64\\x64\\cl.exe",
+      "version": "14.29.30133",
+      "source": "search",
+      "vs_install_path": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise",
+      "vcvars64": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Auxiliary\\Build\\vcvars64.bat"
+    },
+    {
+      "name": "winget",
+      "category": "pkgmgr",
+      "required": true,
+      "found": false,
+      "path": null,
+      "version": null,
+      "source": "missing",
+      "install_hint": "Windows Server usually lacks App Installer. Install winget from github.com/microsoft/winget-cli/releases (msixbundle + dependencies) or use choco/direct downloads. See docs/rdp/tool_doctor.md"
+    },
+    {
+      "name": "choco",
+      "category": "pkgmgr",
+      "required": true,
+      "found": true,
+      "path": "C:\\ProgramData\\Chocolatey\\bin\\choco.exe",
+      "version": "2.8.0",
+      "source": "path"
+    },
+    {
+      "name": "scoop",
+      "category": "pkgmgr",
+      "required": true,
+      "found": false,
+      "path": null,
+      "version": null,
+      "source": "missing",
+      "install_hint": "Set-ExecutionPolicy RemoteSigned -Scope CurrentUser; irm get.scoop.sh | iex  (needs git; optional on RDPs with choco/direct downloads)"
+    },
+    {
+      "name": "pip",
+      "category": "runtime",
+      "required": false,
+      "found": true,
+      "path": "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Scripts\\pip.exe",
+      "version": "26.3.1",
+      "source": "path"
+    },
+    {
+      "name": "ffprobe",
+      "category": "media",
+      "required": false,
+      "found": false,
+      "path": null,
+      "version": null,
+      "source": "missing",
+      "install_hint": "Ships with the ffmpeg essentials build (same bin directory as ffmpeg.exe)"
+    },
+    {
+      "name": "ninja",
+      "category": "build",
+      "required": false,
+      "found": true,
+      "path": "C:\\ProgramData\\Chocolatey\\bin\\ninja.exe",
+      "version": "1.13.2",
+      "source": "path"
+    },
+    {
+      "name": "make",
+      "category": "build",
+      "required": false,
+      "found": true,
+      "path": "C:\\mingw64\\bin\\make.exe",
+      "version": "4.4.1",
+      "source": "path"
+    },
+    {
+      "name": "gcc",
+      "category": "compiler",
+      "required": false,
+      "found": true,
+      "path": "C:\\mingw64\\bin\\gcc.exe",
+      "version": "14.2.0",
+      "source": "path"
+    },
+    {
+      "name": "g++",
+      "category": "compiler",
+      "required": false,
+      "found": true,
+      "path": "C:\\mingw64\\bin\\g++.exe",
+      "version": "14.2.0",
+      "source": "path"
+    },
+    {
+      "name": "cargo",
+      "category": "runtime",
+      "required": false,
+      "found": true,
+      "path": "C:\\Users\\RDP\\.cargo\\bin\\cargo.exe",
+      "version": "1.100.1",
+      "source": "path"
+    },
+    {
+      "name": "rustc",
+      "category": "runtime",
+      "required": false,
+      "found": true,
+      "path": "C:\\Users\\RDP\\.cargo\\bin\\rustc.exe",
+      "version": "1.100.1",
+      "source": "path"
+    },
+    {
+      "name": "git-lfs",
+      "category": "vcs",
+      "required": false,
+      "found": true,
+      "path": "C:\\Program Files\\Git\\cmd\\git-lfs.exe",
+      "version": "3.8.1",
+      "source": "path"
+    },
+    {
+      "name": "curl",
+      "category": "util",
+      "required": false,
+      "found": true,
+      "path": "C:\\Windows\\system32\\curl.exe",
+      "version": "8.21.0",
+      "source": "path"
+    },
+    {
+      "name": "tar",
+      "category": "util",
+      "required": false,
+      "found": true,
+      "path": "C:\\Windows\\system32\\tar.exe",
+      "version": "3.8.9",
+      "source": "path"
+    },
+    {
+      "name": "x64dbg",
+      "category": "re",
+      "required": false,
+      "found": false,
+      "path": null,
+      "version": null,
+      "source": "missing",
+      "install_hint": "Download the x64dbg snapshot zip from x64dbg.com and extract to C:\\tools\\x64dbg (or choco install x64dbg -y); x64\\x64dbg.exe is a portable GUI debugger, no installer needed"
+    },
+    {
+      "name": "windbg",
+      "category": "re",
+      "required": false,
+      "found": true,
+      "path": "C:\\Program Files (x86)\\Windows Kits\\10\\Debuggers\\x64\\windbg.exe",
+      "version": "10.0.26100.4202",
+      "source": "search"
+    },
+    {
+      "name": "ida",
+      "category": "re",
+      "required": false,
+      "found": false,
+      "path": null,
+      "version": null,
+      "source": "missing",
+      "install_hint": "Proprietary commercial disassembler; install manually if licensed (optional, not required by the fleet)"
+    },
+    {
+      "name": "opencode",
+      "category": "agent",
+      "required": false,
+      "found": true,
+      "path": "C:\\npm\\prefix\\opencode.cmd",
+      "version": "2.7.0",
+      "source": "path"
+    },
+    {
+      "name": "gh",
+      "category": "vcs",
+      "required": false,
+      "found": true,
+      "path": "C:\\Program Files\\GitHub CLI\\gh.exe",
+      "version": "2.107.0",
+      "source": "path"
+    },
+    {
+      "name": "ssh",
+      "category": "util",
+      "required": false,
+      "found": true,
+      "path": "C:\\Windows\\System32\\OpenSSH\\ssh.exe",
+      "version": "9.5p2",
+      "source": "path"
+    }
+  ]
+}

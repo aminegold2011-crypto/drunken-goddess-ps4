@@ -1,0 +1,49 @@
+DGPS4 RDP tool doctor (dgps4.rdp_tool_doctor.v1)
+agent=agent-44 host=runnervm4wwbs os=Windows Server 2022 Datacenter 21H2 (build 20348) ps=7.6.11 (Core)
+generated=2026-12-30T02:19:43Z  found=27/35  required=13/18
+
+FOUND:
+  [ok] git           2.56.1.windows.2                  C:\Program Files\Git\bin\git.exe
+  [ok] python        3.12.10                           C:\hostedtoolcache\windows\Python\3.12.10\x64\python.exe
+  [ok] node          22.24.0                           C:\Program Files\nodejs\node.exe
+  [ok] npm           10.9.9                            C:\Program Files\nodejs\npm.cmd
+  [ok] java          1.8.0_514                         C:\hostedtoolcache\windows\Java_Temurin-Hotspot_jdk\8.0.514-1\x64\bin\java.exe  (alternates: 11.0.33.1 @ C:\hostedtoolcache\windows\Java_Temurin-Hotspot_jdk\11.0.33-100000001\x64\bin\java.exe; 17.0.21.1 @ C:\hostedtoolcache\windows\Java_Temurin-Hotspot_jdk\17.0.21-100000002\x64\bin\java.exe; 21.0.13.1 @ C:\hostedtoolcache\windows\Java_Temurin-Hotspot_jdk\21.0.13-100000002.0\x64\bin\java.exe; 25.0.5.1 @ C:\hostedtoolcache\windows\Java_Temurin-Hotspot_jdk\25.0.5-100000002.0\x64\bin\java.exe)
+  [ok] rea           7.2.0                             C:\npm\prefix\rea.cmd  [mcp=True, skill=True]
+  [ok] llvm-objdump  20.1.8                            C:\Program Files\LLVM\bin\llvm-objdump.exe
+  [ok] dotnet        11.0.101                          C:\Program Files\dotnet\dotnet.exe
+  [ok] 7zip          26.06                             C:\ProgramData\Chocolatey\bin\7z.exe
+  [ok] cmake         3.31.6                            C:\Program Files\CMake\bin\cmake.exe
+  [ok] clang         20.1.8                            C:\Program Files\LLVM\bin\clang.exe
+  [ok] cl            14.29.30133                       C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.29.30133\bin\Hostx64\x64\cl.exe
+  [ok] choco         2.8.0                             C:\ProgramData\Chocolatey\bin\choco.exe
+  [ok] pip           26.3.1                            C:\hostedtoolcache\windows\Python\3.12.10\x64\Scripts\pip.exe
+  [ok] ninja         1.13.2                            C:\ProgramData\Chocolatey\bin\ninja.exe
+  [ok] make          4.4.1                             C:\mingw64\bin\make.exe
+  [ok] gcc           14.2.0                            C:\mingw64\bin\gcc.exe
+  [ok] g++           14.2.0                            C:\mingw64\bin\g++.exe
+  [ok] cargo         1.100.1                           C:\Users\RDP\.cargo\bin\cargo.exe
+  [ok] rustc         1.100.1                           C:\Users\RDP\.cargo\bin\rustc.exe
+  [ok] git-lfs       3.8.1                             C:\Program Files\Git\cmd\git-lfs.exe
+  [ok] curl          8.21.0                            C:\Windows\system32\curl.exe
+  [ok] tar           3.8.9                             C:\Windows\system32\tar.exe
+  [ok] windbg        10.0.26100.4202                   C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\windbg.exe
+  [ok] opencode      2.7.0                             C:\npm\prefix\opencode.cmd
+  [ok] gh            2.107.0                           C:\Program Files\GitHub CLI\gh.exe
+  [ok] ssh           9.5p2                             C:\Windows\System32\OpenSSH\ssh.exe
+
+MISSING:
+  [--] ghidra        (REQUIRED)  hint: Install Ghidra PUBLIC zip (e.g. ghidra_12.2_PUBLIC) under C:\tools\ghidra and extract; ensure a matching JDK (Ghidra 12.2 requires JDK 25 per application.properties). Run support\analyzeHeadless.bat; see docs/rdp/tool_doctor.md
+  [--] radare2       (REQUIRED)  hint: choco install radare2 -y, or download a radare2 release zip from github.com/radareorg/radare2/releases and extract to C:\tools\radare2
+  [--] ffmpeg        (REQUIRED)  hint: choco install ffmpeg -y, or extract gyan.dev essentials build to C:\dgps4-cache\tools\ffmpeg\ffmpeg-<ver>-essentials_build\bin and add bin to PATH (or set DGPS4_FFMPEG/FFMPEG_PATH). See docs/rdp/tool_doctor.md
+  [--] winget        (REQUIRED)  hint: Windows Server usually lacks App Installer. Install winget from github.com/microsoft/winget-cli/releases (msixbundle + dependencies) or use choco/direct downloads. See docs/rdp/tool_doctor.md
+  [--] scoop         (REQUIRED)  hint: Set-ExecutionPolicy RemoteSigned -Scope CurrentUser; irm get.scoop.sh | iex  (needs git; optional on RDPs with choco/direct downloads)
+  [--] ffprobe       (optional)  hint: Ships with the ffmpeg essentials build (same bin directory as ffmpeg.exe)
+  [--] x64dbg        (optional)  hint: Download the x64dbg snapshot zip from x64dbg.com and extract to C:\tools\x64dbg (or choco install x64dbg -y); x64\x64dbg.exe is a portable GUI debugger, no installer needed
+  [--] ida           (optional)  hint: Proprietary commercial disassembler; install manually if licensed (optional, not required by the fleet)
+
+WARNINGS:
+  - Ghidra not found; install Ghidra PUBLIC + matching JDK under C:\tools (see install_hint)
+  - PATH java major 8 is old; newer JDK 25.0.5.1 at C:\hostedtoolcache\windows\Java_Temurin-Hotspot_jdk\25.0.5-100000002.0\x64\bin\java.exe (set JAVA_HOME for Ghidra/builds)
+
+SUMMARY: required 13/18 found; missing required: ghidra, radare2, ffmpeg, winget, scoop
+         optional missing: ffprobe, x64dbg, ida
