@@ -96,6 +96,39 @@ void SoftwareQuadSink::update_alpha_texture(TextureId id, uint32_t width, uint32
     tex.alpha.assign(alpha, alpha + static_cast<std::size_t>(width) * height);
 }
 
+TextureId SoftwareQuadSink::create_rgba_texture(uint32_t width, uint32_t height,
+                                                 const uint8_t* rgba)
+{
+    if (width == 0 || height == 0 || !rgba) {
+        return kInvalidTexture;
+    }
+    Texture tex;
+    tex.width = width;
+    tex.height = height;
+    const std::size_t bytes = static_cast<std::size_t>(width) * height * 4u;
+    tex.rgba.assign(rgba, rgba + bytes);
+    tex.is_rgba = true;
+    tex.alive = true;
+    textures_.push_back(std::move(tex));
+    return static_cast<TextureId>(textures_.size());  // TextureId is 1-based
+}
+
+void SoftwareQuadSink::update_rgba_texture(TextureId id, uint32_t width, uint32_t height,
+                                           const uint8_t* rgba)
+{
+    if (id == kInvalidTexture || id > textures_.size() || !rgba) {
+        return;
+    }
+    Texture& tex = textures_[id - 1];
+    if (!tex.alive || !tex.is_rgba) {
+        return;
+    }
+    tex.width = width;
+    tex.height = height;
+    const std::size_t bytes = static_cast<std::size_t>(width) * height * 4u;
+    tex.rgba.assign(rgba, rgba + bytes);
+}
+
 void SoftwareQuadSink::destroy_texture(TextureId id)
 {
     if (id == kInvalidTexture || id > textures_.size()) {
@@ -103,7 +136,9 @@ void SoftwareQuadSink::destroy_texture(TextureId id)
     }
     Texture& tex = textures_[id - 1];
     tex.alive = false;
+    tex.is_rgba = false;
     tex.alpha.clear();
+    tex.rgba.clear();
 }
 
 uint32_t SoftwareQuadSink::live_textures() const
@@ -117,6 +152,91 @@ uint32_t SoftwareQuadSink::live_textures() const
     return count;
 }
 
+void SoftwareQuadSink::draw_rgba_quad(const TextQuad& quad, const Texture& tex)
+{
+    const int bx0 = std::max(0, static_cast<int>(std::floor(quad.x)));
+    const int by0 = std::max(0, static_cast<int>(std::floor(quad.y)));
+    const int bx1 = std::min(static_cast<int>(width_),
+                             static_cast<int>(std::ceil(quad.x + quad.w)));
+    const int by1 = std::min(static_cast<int>(height_),
+                             static_cast<int>(std::ceil(quad.y + quad.h)));
+    const int tw = static_cast<int>(tex.width);
+    const int th = static_cast<int>(tex.height);
+    const float tr = static_cast<float>((quad.rgba >> 24) & 0xFFu) / 255.0f;
+    const float tg = static_cast<float>((quad.rgba >> 16) & 0xFFu) / 255.0f;
+    const float tb = static_cast<float>((quad.rgba >> 8) & 0xFFu) / 255.0f;
+    const float ta = static_cast<float>(quad.rgba & 0xFFu) / 255.0f;
+    const float u_span = quad.u1 - quad.u0;
+    const float v_span = quad.v1 - quad.v0;
+    for (int py = by0; py < by1; ++py) {
+        const float fy = (static_cast<float>(py) + 0.5f - quad.y) / quad.h;
+        if (fy < 0.0f || fy >= 1.0f) {
+            continue;
+        }
+        const float v = quad.v0 + fy * v_span;
+        const float sy = v * static_cast<float>(th) - 0.5f;
+        const int y0 = static_cast<int>(std::floor(sy));
+        const float wy = sy - static_cast<float>(y0);
+        const int y0c = std::clamp(y0, 0, th - 1);
+        const int y1c = std::clamp(y0 + 1, 0, th - 1);
+        const uint8_t* row0 = &tex.rgba[static_cast<std::size_t>(y0c) * tw * 4u];
+        const uint8_t* row1 = &tex.rgba[static_cast<std::size_t>(y1c) * tw * 4u];
+        for (int px = bx0; px < bx1; ++px) {
+            const float fx = (static_cast<float>(px) + 0.5f - quad.x) / quad.w;
+            if (fx < 0.0f || fx >= 1.0f) {
+                continue;
+            }
+            const float u = quad.u0 + fx * u_span;
+            const float sx = u * static_cast<float>(tw) - 0.5f;
+            const int x0 = static_cast<int>(std::floor(sx));
+            const float wx = sx - static_cast<float>(x0);
+            const int x0c = std::clamp(x0, 0, tw - 1);
+            const int x1c = std::clamp(x0 + 1, 0, tw - 1);
+            const uint8_t* p00 = row0 + x0c * 4;
+            const uint8_t* p10 = row0 + x1c * 4;
+            const uint8_t* p01 = row1 + x0c * 4;
+            const uint8_t* p11 = row1 + x1c * 4;
+            const float w00 = (1.0f - wx) * (1.0f - wy);
+            const float w10 = wx * (1.0f - wy);
+            const float w01 = (1.0f - wx) * wy;
+            const float w11 = wx * wy;
+            const auto sample = [](const uint8_t* p, float weight, float* pr, float* pg,
+                                   float* pb, float* pa) {
+                const float a = static_cast<float>(p[3]) / 255.0f;
+                *pr += weight * (static_cast<float>(p[0]) / 255.0f) * a;
+                *pg += weight * (static_cast<float>(p[1]) / 255.0f) * a;
+                *pb += weight * (static_cast<float>(p[2]) / 255.0f) * a;
+                *pa += weight * a;
+            };
+            // Bilinear interpolation in premultiplied-alpha space avoids dark
+            // fringes around transparent texture edges.
+            float pr = 0.0f, pg = 0.0f, pb = 0.0f, pa = 0.0f;
+            sample(p00, w00, &pr, &pg, &pb, &pa);
+            sample(p10, w10, &pr, &pg, &pb, &pa);
+            sample(p01, w01, &pr, &pg, &pb, &pa);
+            sample(p11, w11, &pr, &pg, &pb, &pa);
+            if (pa <= 0.0f) {
+                continue;
+            }
+            const float inv_a = 1.0f / pa;
+            const float sr = pr * inv_a * tr;
+            const float sg = pg * inv_a * tg;
+            const float sb = pb * inv_a * tb;
+            const float sa = pa * ta;
+            const auto to_byte = [](float x) -> uint32_t {
+                const float c = x < 0.0f ? 0.0f : (x > 1.0f ? 1.0f : x);
+                return static_cast<uint32_t>(std::lround(c * 255.0f));
+            };
+            const uint8_t alpha = static_cast<uint8_t>(to_byte(sa));
+            if (alpha == 0) {
+                continue;
+            }
+            const uint32_t rgb = (to_byte(sr) << 16) | (to_byte(sg) << 8) | to_byte(sb);
+            blend_pixel(static_cast<uint32_t>(px), static_cast<uint32_t>(py), rgb, alpha);
+        }
+    }
+}
+
 void SoftwareQuadSink::draw_textured_quad(const TextQuad& quad)
 {
     ++draw_calls_;
@@ -128,6 +248,10 @@ void SoftwareQuadSink::draw_textured_quad(const TextQuad& quad)
         return;
     }
     if (!(quad.w > 0.0f) || !(quad.h > 0.0f)) {
+        return;
+    }
+    if (tex.is_rgba) {
+        draw_rgba_quad(quad, tex);
         return;
     }
     const int bx0 = std::max(0, static_cast<int>(std::floor(quad.x)));

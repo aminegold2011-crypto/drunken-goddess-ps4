@@ -127,9 +127,45 @@ void ScreenRuntime::set_scale_mode(ScaleMode mode)
     recompute_view();
 }
 
+void ScreenRuntime::set_font_library(UiFontLibrary* library, std::string language)
+{
+    font_library_ = library;
+    font_language_ = language.empty() ? std::string("en") : std::move(language);
+    if (ready()) {
+        recompute();
+    }
+}
+
+bool ScreenRuntime::resolve_node_font(const WidgetNode& node, const FontStack** stack,
+                                      TextRenderer** renderer,
+                                      const FontResolution** resolution)
+{
+    if (!font_library_) {
+        return false;
+    }
+    FontStackInstance* inst = font_library_->acquire(node.text.font_name, node.text.typeface,
+                                                     font_language_);
+    if (!inst) {
+        return false;
+    }
+    if (stack) {
+        *stack = &inst->stack;
+    }
+    if (renderer) {
+        *renderer = &inst->renderer;
+    }
+    if (resolution) {
+        *resolution = &inst->resolution;
+    }
+    return true;
+}
+
 void ScreenRuntime::release_textures(RenderSink& sink)
 {
     text_renderer_.release_textures(sink);
+    if (font_library_) {
+        font_library_->release_textures(sink);
+    }
 }
 
 void ScreenRuntime::set_state(const std::string& name, StateValue value)
@@ -308,7 +344,8 @@ bool ScreenRuntime::clear_percent(const std::string& path)
 int ScreenRuntime::append_template_child(const std::string& parent_path, WidgetCatalog& catalog,
                                          const std::string& asset_name,
                                          const std::string& child_name,
-                                         const InstantiateOptions& options, std::string* error)
+                                         const InstantiateOptions& options, std::string* error,
+                                         bool fill_root_slot)
 {
     const int parent_idx = find_node(parent_path);
     if (parent_idx < 0) {
@@ -366,6 +403,17 @@ int ScreenRuntime::append_template_child(const std::string& parent_path, WidgetC
             if (c >= 0 && c < count) {
                 c = base_index + c;
             }
+        }
+        if (i == 0 && fill_root_slot) {
+            n.slot = SlotData{};
+            n.slot.kind = SlotData::Kind::Canvas;
+            n.slot.anchor_min = Vec2f{0.0f, 0.0f};
+            n.slot.anchor_max = Vec2f{1.0f, 1.0f};
+            n.slot.offsets = Margin{};
+            n.slot.alignment = Vec2f{0.0f, 0.0f};
+            n.slot.auto_size = false;
+            n.slot.z_order = 0;
+            n.slot.order = static_cast<int>(temp.nodes[0].children.size());
         }
         appended.push_back(std::move(n));
     }
@@ -493,7 +541,18 @@ Vec2f ScreenRuntime::measure_node_text(const WidgetNode& node, const std::string
 
     TextLayoutOptions options;
     options.max_width = max_width > 0.0f ? max_width : 0.0f;
-    const TextMetrics m = text_renderer_.measure(fonts_, text, style, options);
+    const FontStack* stack = &fonts_;
+    TextRenderer* renderer = &text_renderer_;
+    if (font_library_) {
+        const FontStack* resolved_stack = nullptr;
+        TextRenderer* resolved_renderer = nullptr;
+        if (resolve_node_font(node, &resolved_stack, &resolved_renderer) &&
+            resolved_stack && resolved_renderer) {
+            stack = resolved_stack;
+            renderer = resolved_renderer;
+        }
+    }
+    const TextMetrics m = renderer->measure(*stack, text, style, options);
     return Vec2f{m.width, m.height};
 }
 

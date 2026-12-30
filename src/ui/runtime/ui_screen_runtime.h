@@ -13,6 +13,7 @@
 #include "ui/font_stack.h"
 #include "ui/render_sink.h"
 #include "ui/runtime/ui_catalog.h"
+#include "ui/runtime/ui_fonts.h"
 #include "ui/runtime/ui_layout_engine.h"
 #include "ui/runtime/ui_model.h"
 #include "ui/text_renderer.h"
@@ -61,8 +62,26 @@ public:
     FontStack& fonts() { return fonts_; }
     const FontStack& fonts() const { return fonts_; }
     TextRenderer& text_renderer() { return text_renderer_; }
+
+    // Attaches the real font library (task p69 asset mode). When set, every
+    // node's text is measured (and rendered by ScreenRenderer in asset mode)
+    // with the ordered FontStack resolved from the node's FName/Typeface and
+    // the requested UI language. Passing nullptr restores the legacy single
+    // FontStack behaviour used by the deterministic 5x7 golden.
+    void set_font_library(UiFontLibrary* library, std::string language = "en");
+    UiFontLibrary* font_library() const { return font_library_; }
+    const std::string& font_language() const { return font_language_; }
+
+    // Resolves the FontStack + TextRenderer for `node` when a font library is
+    // attached. Returns false when no library is attached or the font cannot
+    // be resolved at all. `resolution` (optional) describes the stack chosen.
+    bool resolve_node_font(const WidgetNode& node, const FontStack** stack,
+                           TextRenderer** renderer,
+                           const FontResolution** resolution = nullptr);
+
     // Releases TextRenderer atlas textures created on `sink`; call before the
-    // sink or runtime is destroyed.
+    // sink or runtime is destroyed. Also releases every stack renderer of the
+    // attached UiFontLibrary.
     void release_textures(RenderSink& sink);
 
     // ---- Runtime state bindings -------------------------------------------
@@ -87,12 +106,17 @@ public:
     // Instantiates an extracted widget and appends the whole subtree as a
     // child of `parent_path`. `child_name` selects the path segment below the
     // parent (defaults to `asset_name`); collisions get a numeric suffix.
+    // When `fill_root_slot` is true the appended root gets a full-parent
+    // CanvasPanel slot (anchors 0..1, zero offsets) so an independent
+    // full-screen widget can be layered over the root layout, mirroring UE
+    // AddToPlayerScreen(0) widgets sharing one 1920x1080 viewport.
     // Returns the index of the appended root, or -1 on failure.
     int append_template_child(const std::string& parent_path, WidgetCatalog& catalog,
                               const std::string& asset_name,
                               const std::string& child_name = {},
                               const InstantiateOptions& options = {},
-                              std::string* error = nullptr);
+                              std::string* error = nullptr,
+                              bool fill_root_slot = false);
     // Removes every subtree previously appended to `parent_path` (most recent
     // first; appended ranges must reach the end of the node list). Returns the
     // number of removed nodes, or -1 when `parent_path` does not exist.
@@ -144,6 +168,8 @@ private:
     ScreenModel model_;
     FontStack fonts_;
     TextRenderer text_renderer_;
+    UiFontLibrary* font_library_ = nullptr;
+    std::string font_language_ = "en";
     float viewport_w_ = 1920.0f;
     float viewport_h_ = 1080.0f;
     ScaleMode scale_mode_ = ScaleMode::Fit;

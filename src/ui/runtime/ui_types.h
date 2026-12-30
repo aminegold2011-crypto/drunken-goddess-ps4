@@ -180,6 +180,11 @@ struct SlotData {
 struct Brush {
     std::string resource_name;
     std::string resource_path;
+    // Source UE class ("Texture2D", "Material", "PaperSprite", ...) and object
+    // path ("/Game/.../Asset.Asset") used by the asset-backed renderer to
+    // resolve real textures from analysis/ui/runtime/ui_layouts_bundle.json.
+    std::string resource_class;
+    std::string resource_ue_path;
     Vec2f image_size{0.0f, 0.0f};
     bool has_resource = false;
     bool has_image_size = false;

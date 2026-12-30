@@ -108,7 +108,7 @@ class RepoIntegrationTests(unittest.TestCase):
         current = [
             (p, e) for p, e in ar.ALLOWED_FIXTURES.items() if bool(e["current"])
         ]
-        self.assertEqual(len(current), 28)
+        self.assertEqual(len(current), 36)
         for rel, entry in current:
             full = REPO_ROOT / rel
             self.assertTrue(full.is_file(), msg=rel)

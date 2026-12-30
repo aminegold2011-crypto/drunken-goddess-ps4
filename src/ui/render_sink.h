@@ -33,6 +33,10 @@ struct TextQuad {
     float v1 = 0.0f;
     uint32_t rgba = 0xFFFFFFFFu;
     TextureId texture = kInvalidTexture;
+    // True when `texture` was created with create_rgba_texture() (full color
+    // straight-alpha RGBA8, bilinear/clamp sampling). Alpha coverage textures
+    // created with create_alpha_texture() keep this false.
+    bool rgba_texture = false;
 };
 
 class RenderSink {
@@ -47,6 +51,22 @@ public:
     // Replaces the full contents of an existing alpha texture.
     virtual void update_alpha_texture(TextureId id, uint32_t width, uint32_t height,
                                       const uint8_t* alpha) = 0;
+
+    // Optional full-color RGBA8 texture support (straight alpha, row-major,
+    // width*height*4 bytes) used by the real-asset UI renderer. Sinks that do
+    // not implement it return kInvalidTexture; callers must not fall back to
+    // placeholders. Default implementations keep existing adapters (d04/GNM)
+    // compiling; real PS4 GNM RGBA support is tracked by p22.
+    virtual TextureId create_rgba_texture(uint32_t /*width*/, uint32_t /*height*/,
+                                          const uint8_t* /*rgba*/)
+    {
+        return kInvalidTexture;
+    }
+
+    virtual void update_rgba_texture(TextureId /*id*/, uint32_t /*width*/,
+                                     uint32_t /*height*/, const uint8_t* /*rgba*/)
+    {
+    }
 
     virtual void destroy_texture(TextureId id) = 0;
 

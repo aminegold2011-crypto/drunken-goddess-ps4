@@ -358,6 +358,22 @@ _R06_PPM_GEN = (
     "dg_ui_tests --out-dir <build>/ui_test_output (writes r06_title_golden.ppm); "
     "ctest -R dg_ui_title_golden_match compares it to docs/artifacts/r06_title_golden.ppm"
 )
+_P69_SAMPLE_REASON = (
+    "Deterministic host UI harness sample frame (960x540 P6, 1,555,215 bytes) "
+    "emitted by dg_ui_host_harness from the committed extracted widget layout "
+    "JSON, the original extracted UI textures and font payloads (kept outside "
+    "git, decoded from the local C:/dgps4-cache/analysis cache and sha256-verified "
+    "against committed manifests) and recovered UI logic; it is a rendered "
+    "composite, not an extracted game image. The matching .tree.json records "
+    "layout/asset provenance and residual gaps; dg_ui_tests p69 committed "
+    "sample test regenerates and byte-compares it."
+)
+_P69_SAMPLE_GEN = (
+    "dg_ui_host_harness --repo . --out-dir docs/artifacts/ui_harness "
+    "--format ppm --no-components "
+    "--screens title,menus,settings,pause,bar_hud,search,result,language_select "
+    "(after python tools/textures/extract_textures.py and tools/fonts/font_inventory.py)"
+)
 _MB_SOURCE_GEN = (
     "python tools/assets/check_manifest_builder_fixtures.py --check "
     "(deterministic synthetic bytes defined in that checker, matching e11 fixtures)"
@@ -523,6 +539,62 @@ ALLOWED_FIXTURES: Dict[str, Dict[str, object]] = dict(
             2000000,
             _R06_PPM_REASON,
             _R06_PPM_GEN,
+        ),
+        _allow(
+            "docs/artifacts/ui_harness/title.ppm",
+            "8cbe04a695def091c8e77463669b87e481d7a96d2bfa40d6f536904dde74813c",
+            2000000,
+            _P69_SAMPLE_REASON + " Screen: title (WB_Title).",
+            _P69_SAMPLE_GEN,
+        ),
+        _allow(
+            "docs/artifacts/ui_harness/menus.ppm",
+            "ea1f36188928ec0da9f1e9b617fc8ca0d1e195553d900d7ed8a55b0083b73f95",
+            2000000,
+            _P69_SAMPLE_REASON + " Screen: menus (WB_GameMenu).",
+            _P69_SAMPLE_GEN,
+        ),
+        _allow(
+            "docs/artifacts/ui_harness/settings.ppm",
+            "9d1e89b076a5ef3afac53b935b2fea23b16fc0c4ba34f655c8b9e28404f84a2a",
+            2000000,
+            _P69_SAMPLE_REASON + " Screen: settings (WB_Setting).",
+            _P69_SAMPLE_GEN,
+        ),
+        _allow(
+            "docs/artifacts/ui_harness/pause.ppm",
+            "ea1f36188928ec0da9f1e9b617fc8ca0d1e195553d900d7ed8a55b0083b73f95",
+            2000000,
+            _P69_SAMPLE_REASON + " Screen: pause (WB_GameMenu alias; pixels match menus).",
+            _P69_SAMPLE_GEN,
+        ),
+        _allow(
+            "docs/artifacts/ui_harness/bar_hud.ppm",
+            "5ba93d809814c38e197082c8958794862664bff2e80e469004a1bcf939b64cdb",
+            2000000,
+            _P69_SAMPLE_REASON + " Screen: bar_hud (WB_MainGame + composed WB_MainGame_Board).",
+            _P69_SAMPLE_GEN,
+        ),
+        _allow(
+            "docs/artifacts/ui_harness/search.ppm",
+            "2f0abd725ca900871a583a1006a3101ac3e4235cbdd335894abe314cdcc2c582",
+            2000000,
+            _P69_SAMPLE_REASON + " Screen: search (WB_SearchMode + composed banner/input button).",
+            _P69_SAMPLE_GEN,
+        ),
+        _allow(
+            "docs/artifacts/ui_harness/result.ppm",
+            "928b59daf17bb3196271f5faeae69248b02624d220e7deca2e63bfe651a2467d",
+            2000000,
+            _P69_SAMPLE_REASON + " Screen: result (WB_SoulResult).",
+            _P69_SAMPLE_GEN,
+        ),
+        _allow(
+            "docs/artifacts/ui_harness/language_select.ppm",
+            "6c728365847fdaa012e183c5c13d576ea5b9a1efd1aeb4cbd5f2813f7d6f822f",
+            2000000,
+            _P69_SAMPLE_REASON + " Screen: language_select (WB_LanguageSelect).",
+            _P69_SAMPLE_GEN,
         ),
         _allow(
             "tests/fixtures/manifest_builder/source/audio/bgm_title_theme.bin",

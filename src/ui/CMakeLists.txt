@@ -56,7 +56,10 @@ set(DG_UI_SOURCES
     glyph_atlas.cpp
     text_renderer.cpp
     software_quad_sink.cpp
+    png_writer.cpp
     runtime/ui_json.cpp
+    runtime/ui_assets.cpp
+    runtime/ui_fonts.cpp
     runtime/ui_parse.cpp
     runtime/ui_model.cpp
     runtime/ui_catalog.cpp
@@ -64,6 +67,8 @@ set(DG_UI_SOURCES
     runtime/ui_layout_engine.cpp
     runtime/ui_screen_runtime.cpp
     runtime/ui_screen_renderer.cpp
+    runtime/ui_screen_tree.cpp
+    runtime/ui_harness.cpp
     screens/x07_bundle.cpp
     screens/ui_bindings.cpp
     screens/screen_manager.cpp
@@ -82,6 +87,7 @@ add_library(dg_ui STATIC ${DG_UI_SOURCES})
 target_include_directories(dg_ui
     PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/..
     PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../../third_party/stb
+    PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../../tools/assets/native/third_party
 )
 target_compile_features(dg_ui PUBLIC cxx_std_17)
 

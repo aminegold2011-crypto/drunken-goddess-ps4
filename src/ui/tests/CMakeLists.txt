@@ -14,6 +14,7 @@ set(DG_UI_TEST_SOURCES
     test_ui_runtime.cpp
     test_ui_extracted_screen.cpp
     test_ui_screens.cpp
+    test_ui_harness.cpp
 )
 if(DG_UI_D04_AVAILABLE)
     list(APPEND DG_UI_TEST_SOURCES test_d04_render_sink.cpp test_ui2d_scene.cpp)
@@ -40,6 +41,13 @@ target_link_libraries(dg_ui_screen_demo PRIVATE dg_ui)
 target_compile_definitions(dg_ui_screen_demo PRIVATE DG_UI_REPO_ROOT="${DG_UI_REPO_ROOT}")
 if(MSVC)
     target_compile_options(dg_ui_screen_demo PRIVATE /utf-8)
+endif()
+
+add_executable(dg_ui_host_harness ${CMAKE_CURRENT_SOURCE_DIR}/../demo/host_ui_harness.cpp)
+target_link_libraries(dg_ui_host_harness PRIVATE dg_ui)
+target_compile_definitions(dg_ui_host_harness PRIVATE DG_UI_REPO_ROOT="${DG_UI_REPO_ROOT}")
+if(MSVC)
+    target_compile_options(dg_ui_host_harness PRIVATE /utf-8)
 endif()
 
 add_test(NAME dg_ui_tests

@@ -383,6 +383,11 @@ Brush parse_brush(const JsonValue& value)
         if (res->is_object()) {
             brush.resource_name = res->get_string("name");
             brush.resource_path = res->get_string("path", brush.resource_name);
+            brush.resource_class = res->get_string("class");
+            brush.resource_ue_path = res->get_string("ue_path");
+            if (brush.resource_ue_path.empty()) {
+                brush.resource_ue_path = res->get_string("path");
+            }
             brush.has_resource = !brush.resource_path.empty() || !brush.resource_name.empty();
         }
     }

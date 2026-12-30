@@ -28,6 +28,10 @@ public:
                                    const uint8_t* alpha) override;
     void update_alpha_texture(TextureId id, uint32_t width, uint32_t height,
                               const uint8_t* alpha) override;
+    TextureId create_rgba_texture(uint32_t width, uint32_t height,
+                                  const uint8_t* rgba) override;
+    void update_rgba_texture(TextureId id, uint32_t width, uint32_t height,
+                             const uint8_t* rgba) override;
     void destroy_texture(TextureId id) override;
     void draw_textured_quad(const TextQuad& quad) override;
 
@@ -45,10 +49,13 @@ private:
         uint32_t width = 0;
         uint32_t height = 0;
         std::vector<uint8_t> alpha;
+        std::vector<uint8_t> rgba;  // non-empty for full-color textures
+        bool is_rgba = false;
         bool alive = false;
     };
 
     void blend_pixel(uint32_t px, uint32_t py, uint32_t rgb, uint8_t alpha);
+    void draw_rgba_quad(const TextQuad& quad, const Texture& tex);
 
     uint32_t width_ = 0;
     uint32_t height_ = 0;
