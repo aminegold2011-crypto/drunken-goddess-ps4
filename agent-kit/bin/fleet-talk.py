@@ -74,8 +74,10 @@ def git(args, cwd=None, check=True):
 
 
 def configure_auth(cwd: Path):
-    helper = '!f() { echo username=x-access-token; echo "password=$PROJECT_TOKEN"; }; f'
-    git(["config", "--local", "credential.helper", helper], cwd=cwd, check=False)
+    existing = git(["config", "--local", "--get-all", "credential.helper"], cwd=cwd, check=False).stdout.strip()
+    if not existing:
+        helper = '!f() { echo username=x-access-token; echo "password=$PROJECT_TOKEN"; }; f'
+        git(["config", "--local", "credential.helper", helper], cwd=cwd, check=False)
     r = git(["remote", "get-url", "origin"], cwd=cwd, check=False)
     if r.returncode == 0 and "@github.com" in r.stdout:
         git(["remote", "set-url", "origin", f"https://github.com/{repo_slug()}.git"], cwd=cwd, check=False)
@@ -100,11 +102,27 @@ def resolve_agent(args):
     return int(agent)
 
 
+def auth_url():
+    tok = os.environ.get("PROJECT_TOKEN", "").strip()
+    if not tok:
+        return None
+    return f"https://x-access-token:{tok}@github.com/{repo_slug()}.git"
+
+
+def fetch_refspecs(cwd: Path, remote: str):
+    r1 = git(["fetch", "--no-tags", "--prune", remote,
+              "+refs/heads/main:refs/remotes/origin/main"], cwd=cwd, check=False)
+    r2 = git(["fetch", "--no-tags", "--prune", remote,
+              f"+refs/heads/{NS}/*:refs/remotes/origin/{NS}/*"], cwd=cwd, check=False)
+    return r1.returncode == 0, r2.returncode == 0
+
+
 def fetch_talk(cwd: Path):
-    git(["fetch", "--no-tags", "--prune", "origin",
-         "+refs/heads/main:refs/remotes/origin/main"], cwd=cwd, check=False)
-    git(["fetch", "--no-tags", "--prune", "origin",
-         f"+refs/heads/{NS}/*:refs/remotes/origin/{NS}/*"], cwd=cwd, check=False)
+    ok_main, _ = fetch_refspecs(cwd, "origin")
+    if not ok_main:
+        url = auth_url()
+        if url:
+            fetch_refspecs(cwd, url)
 
 
 def make_commit(cwd: Path, payload: dict):
@@ -160,7 +178,15 @@ def cmd_say(args):
     ref = f"refs/heads/{NS}/{rid}"
     proc = git(["push", "origin", f"{sha}:{ref}"], cwd=cwd, check=False)
     if proc.returncode != 0:
-        raise SystemExit(f"chat push failed: {(proc.stderr or proc.stdout).strip()}")
+        url = auth_url()
+        if url:
+            proc = git(["push", url, f"{sha}:{ref}"], cwd=cwd, check=False)
+    if proc.returncode != 0:
+        err = (proc.stderr or proc.stdout).strip()
+        tok = os.environ.get("PROJECT_TOKEN", "").strip()
+        if tok:
+            err = err.replace(tok, "***")
+        raise SystemExit(f"chat push failed: {err}")
     print(f"sent #{thread} -> {to}: {text[:160]}")
 
 
