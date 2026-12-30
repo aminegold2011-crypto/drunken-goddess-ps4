@@ -18,6 +18,10 @@
 #include "ps4_app/runtime_state_telemetry.h"
 #include "render/ps4/ps4_video_presenter.h"
 
+namespace dg::input {
+struct FrameState;
+}
+
 namespace dg::ps4app {
 
 // Renderer backend preference for the PS4 ports.
@@ -138,6 +142,10 @@ class Ps4RuntimePorts final : public RuntimePorts {
   // True when the unified GNM video/overlay presenter owns frame presentation
   // (compiled with DG_RENDER_PS4_GNM=ON and the renderer initialized).
   bool usesPresenter() const noexcept;
+  // Last polled input state (DualShock 4 or ReplayRuntimeInput); idle when
+  // input is disabled. Used by the entry flow router to map fresh action
+  // edges (Confirm/Cancel/Menu/TabRight) onto RuntimeEngine transitions.
+  const dg::input::FrameState& inputState() const noexcept;
   // First fatal runtime error observed after startup (e.g. frame submission
   // failure). Empty when none; once set, exitRequested() returns true so the
   // pump stops and the entry point can report a non-zero exit code.

@@ -102,6 +102,8 @@ struct Ps4RuntimePorts::Impl {
   std::unique_ptr<dg::audio::Mixer> mixer;
   std::unique_ptr<dg::audio::Ps4AudioRuntime> audio;
   std::unique_ptr<dg::input::RuntimeInput> input;
+  // Idle action state returned by inputState() when input is disabled.
+  dg::input::FrameState idle_input_state;
   // Non-owning view of `input` when it is a ReplayRuntimeInput (replay_path).
   ReplayRuntimeInput* replay_input = nullptr;
 #if defined(DG_PS4_APP_HAVE_VIDEOOUT_ORBIS) && DG_PS4_APP_HAVE_VIDEOOUT_ORBIS
@@ -839,6 +841,13 @@ const Ps4RuntimeConfig& Ps4RuntimePorts::config() const noexcept {
 
 std::uint64_t Ps4RuntimePorts::framesStepped() const noexcept {
   return impl_->frames_stepped;
+}
+
+const dg::input::FrameState& Ps4RuntimePorts::inputState() const noexcept {
+  if (impl_->input) {
+    return impl_->input->state();
+  }
+  return impl_->idle_input_state;
 }
 
 RuntimeStateTelemetry& Ps4RuntimePorts::stateTelemetry() noexcept {

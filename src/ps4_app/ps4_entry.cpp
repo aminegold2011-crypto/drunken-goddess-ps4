@@ -42,6 +42,7 @@
 #include "ps4_app/device_markers.h"
 #include "ps4_app/ps4_runtime_ports.h"
 #include "ps4_app/runtime_engine.h"
+#include "ps4_app/runtime_entry_flow.h"
 #include "ps4_app/runtime_state_telemetry.h"
 #include "render/renderer.h"
 #include "ui/d04_render_sink.h"
@@ -181,61 +182,35 @@ std::string resolve_movies_manifest(const LaunchOptions& launch,
   return {};
 }
 
-// Drives the recovered RuntimeEngine flow one real transition per presented
-// frame after engine.start() reached the title screen. Every screen is drawn
-// at least once before the next transition, then the run completes after the
-// final save_load screen has been presented.
+// Drives the recovered RuntimeEngine flow from fresh input edges (DualShock 4
+// or ReplayRuntimeInput). Each presented frame reads the polled ports input
+// state and dispatches at most one recovered transition; normal play never
+// exits on its own, and Quit is only requested by an explicit Cancel/Menu edge
+// (or the terminal SaveLoad screen returning to shutdown).
 class RecoveredFlowDriver {
  public:
   explicit RecoveredFlowDriver(dg::ps4app::RuntimeEngine& engine)
       : engine_(engine) {}
 
-  void advance() {
-    if (complete_ || failed_) {
+  void advance(const dg::input::FrameState& input) {
+    if (exit_requested_ || failed_) {
       return;
     }
-    if (step_ >= kTransitionCount) {
-      complete_ = true;
-      return;
-    }
+    const dg::ps4app::RuntimeFlowState before = engine_.currentState();
     std::string error;
-    bool ok = false;
-    switch (step_) {
-      case 0:
-        ok = engine_.beginNewGame(&error);
-        break;
-      case 1:
-        ok = engine_.launchGameplay(&error);
-        break;
-      case 2:
-        ok = engine_.openSearch(&error);
-        break;
-      case 3:
-        ok = engine_.completeSearch(true, &error);
-        break;
-      case 4:
-        ok = engine_.pauseGame(&error);
-        break;
-      case 5:
-        ok = engine_.openSettings(&error);
-        break;
-      case 6:
-        ok = engine_.openSaveLoad(&error);
-        break;
-      default:
-        ok = true;
-        break;
-    }
-    if (!ok) {
+    if (!dg::ps4app::dispatchEntryFlowInput(engine_, input, &exit_requested_,
+                                             &error)) {
       fail(error.empty() ? "recovered flow transition failed" : error);
       return;
     }
-    ++step_;
-    dg::core::log_debug(
-        "ps4_app",
-        "flow transition step=" + std::to_string(step_) +
-            " state=" +
-            dg::ps4app::runtimeFlowStateName(engine_.currentState()));
+    const dg::ps4app::RuntimeFlowState after = engine_.currentState();
+    if (after != before || exit_requested_) {
+      dg::core::log_debug(
+          "ps4_app",
+          "flow input state=" +
+              std::string(dg::ps4app::runtimeFlowStateName(after)) +
+              (exit_requested_ ? " (quit requested)" : ""));
+    }
   }
 
   void fail(const std::string& message) {
@@ -247,16 +222,13 @@ class RecoveredFlowDriver {
     dg::core::log_error("ps4_app", "runtime flow failed: " + error_);
   }
 
-  bool complete() const noexcept { return complete_; }
+  bool exitRequested() const noexcept { return exit_requested_; }
   bool failed() const noexcept { return failed_; }
   const std::string& error() const noexcept { return error_; }
 
  private:
-  static constexpr int kTransitionCount = 7;
-
   dg::ps4app::RuntimeEngine& engine_;
-  int step_ = 0;
-  bool complete_ = false;
+  bool exit_requested_ = false;
   bool failed_ = false;
   std::string error_;
 };
@@ -428,6 +400,7 @@ int main(int argc, char** argv) {
   engine.attachTelemetry(telemetry.telemetry());
   RecoveredFlowDriver flow(engine);
   OverlayRendererState overlay_state;
+  const dg::input::FrameState* input_state = nullptr;
 
   std::uint64_t telemetry_frames = 0;
   runtime_config.frame_step = [&engine, &flow](std::uint64_t, double delta) {
@@ -454,23 +427,27 @@ int main(int argc, char** argv) {
     return engine.renderOverlay(*overlay_state.sink, error);
   };
   runtime_config.exit_requested = [&flow]() {
-    return flow.complete() || flow.failed();
+    return flow.failed() || flow.exitRequested();
   };
-  runtime_config.frame_observer = [&telemetry, &telemetry_frames, &flow](
-                                      std::uint64_t, std::uint64_t nanos) {
+  runtime_config.frame_observer = [&telemetry, &telemetry_frames, &flow,
+                                   &input_state](std::uint64_t,
+                                                 std::uint64_t nanos) {
     telemetry.record_frame(nanos);
     ++telemetry_frames;
     if (telemetry.enabled() && telemetry_frames % 300 == 0) {
       telemetry.log_frame_stats();
       telemetry.log_memory_snapshot();
     }
-    // Advance the recovered flow after this frame is presented so every
-    // entered screen (title -> menu -> bar -> search -> result -> pause ->
-    // settings -> save_load) is drawn at least once.
-    flow.advance();
+    // Route fresh input edges after the frame is presented: each recovered
+    // screen is drawn at least once and a transition happens only on a fresh
+    // Confirm/Cancel/Menu/TabRight action from the polled input state.
+    if (input_state != nullptr) {
+      flow.advance(*input_state);
+    }
   };
 
   dg::ps4app::Ps4RuntimePorts ports(std::move(runtime_config));
+  input_state = &ports.inputState();
   dg::ps4app::RuntimeFacade facade;
   facade.setMilestoneSink([&telemetry](dg::core::StartupMilestone milestone) {
     telemetry.milestone(milestone);
@@ -539,20 +516,20 @@ int main(int argc, char** argv) {
                                                  : ports.lastError()));
     run_failed = true;
   }
-  if (flow.complete()) {
+  if (flow.exitRequested() && !run_failed) {
     dg::core::log_info(
         "ps4_app",
-        "recovered flow complete: frames=" + std::to_string(frames_run) +
+        "recovered flow quit requested: frames=" + std::to_string(frames_run) +
             " states=" +
             std::to_string(engine.stateTelemetry().coverage()) + "/" +
             std::to_string(dg::ps4app::kRuntimeFlowStateCount) +
             " current=" +
             dg::ps4app::runtimeFlowStateName(engine.currentState()));
   } else if (!run_failed) {
-    dg::core::log_warn(
+    dg::core::log_info(
         "ps4_app",
-        "frame loop stopped before flow completion: frames=" +
-            std::to_string(frames_run) + " states=" +
+        "runtime frame loop complete: frames=" + std::to_string(frames_run) +
+            " states=" +
             std::to_string(engine.stateTelemetry().coverage()) + "/" +
             std::to_string(dg::ps4app::kRuntimeFlowStateCount) + " current=" +
             dg::ps4app::runtimeFlowStateName(engine.currentState()));
