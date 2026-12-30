@@ -1,0 +1,3318 @@
+{
+  "schema": "agent41-tam05-shader-contract/1",
+  "purpose": "Material keyword validity + saved-property audit contract for tam05",
+  "project_baseline": {
+    "unity": "6000.0.85f1 (ee7790f1426a)",
+    "unity_builtin_packages": {
+      "com.unity.render-pipelines.universal": "17.0.4",
+      "com.unity.render-pipelines.core": "17.0.4",
+      "com.unity.shadergraph": "17.0.4"
+    },
+    "spine_runtime": "EsotericSoftware/spine-runtimes branch 4.2 commit 0cc0803ea7003a51a1939b87262c8bedb4986494",
+    "textmeshpro": "com.unity.textmeshpro 3.2.0-pre.15 (tmp-3.2.0-pre.15.tgz sha256 31e8f4294c04c8d3e51f187afb310f7392e9d6c872f98aac2ab405795930c940)"
+  },
+  "notes": [
+    "declared_keywords = explicit #pragma multi_compile / shader_feature keywords (+ instancing/fog shortcuts).",
+    "TMP SRP .shadergraph graphs declare zero keywords; their Boolean properties are float properties, not keywords.",
+    "Lifetime keywords such as _USE8NEIGHBOURHOOD_ON in Spine Property MaterialToggle attributes are not #pragma keywords and are therefore invalid for materials.",
+    "Properties for TMP URP Lit are the union of graph properties (35) and the 5 generated/global properties present in the original stub."
+  ],
+  "shaders": {
+    "Hidden/Core/FallbackError": {
+      "stub_file": "Assets/Shader/Hidden_Core_FallbackError.shader",
+      "category": "unity_urp",
+      "source_id": "unity-6000.0.85f1/BuiltInPackages/com.unity.render-pipelines.core/Runtime/RenderPipelineResources/FallbackShader.shader",
+      "source_sha256": "d98a814cd05dc721837098cdeb82e916f7f452e125de12f49ed1bb02f2b21e93",
+      "declared_keywords": [
+        "STEREO_INSTANCING_ON",
+        "STEREO_MULTIVIEW_ON"
+      ],
+      "properties": {},
+      "stub_property_count": 0,
+      "contract_property_count": 0,
+      "stub_only_properties": [],
+      "reference_only_properties": []
+    },
+    "Hidden/CoreSRP/CoreCopy": {
+      "stub_file": "Assets/Shader/Hidden_CoreSRP_CoreCopy.shader",
+      "category": "unity_urp",
+      "source_id": "unity-6000.0.85f1/BuiltInPackages/com.unity.render-pipelines.core/Shaders/CoreCopy.shader",
+      "source_sha256": "c322b9834b9f75008a5fc01c197250505d057d53df23a63ddcf37e0813b0e1b4",
+      "declared_keywords": [
+        "DISABLE_TEXTURE2D_X_ARRAY"
+      ],
+      "properties": {},
+      "stub_property_count": 0,
+      "contract_property_count": 0,
+      "stub_only_properties": [],
+      "reference_only_properties": []
+    },
+    "Hidden/Light2D": {
+      "stub_file": "Assets/Shader/Hidden_Light2D.shader",
+      "category": "unity_urp",
+      "source_id": "unity-6000.0.85f1/BuiltInPackages/com.unity.render-pipelines.universal/Shaders/2D/Light2D.shader",
+      "source_sha256": "ce7ad6cdfb9ddf82859b713079b29acd1fe5a032d5fd820b32ef0fcb6586df93",
+      "declared_keywords": [
+        "LIGHT_QUALITY_FAST",
+        "USE_ADDITIVE_BLENDING",
+        "USE_NORMAL_MAP",
+        "USE_POINT_LIGHT_COOKIES",
+        "USE_SHADOW_MAP",
+        "USE_VOLUMETRIC"
+      ],
+      "properties": {
+        "_DstBlend": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_SrcBlend": {
+          "type": "Float",
+          "category": "float"
+        }
+      },
+      "stub_property_count": 2,
+      "contract_property_count": 2,
+      "stub_only_properties": [],
+      "reference_only_properties": []
+    },
+    "Hidden/Shader Graph/FallbackError": {
+      "stub_file": "Assets/Shader/Hidden_Shader Graph_FallbackError.shader",
+      "category": "unity_urp",
+      "source_id": "unity-6000.0.85f1/BuiltInPackages/com.unity.shadergraph/Editor/Resources/Shaders/FallbackError.shader",
+      "source_sha256": "ed25f92548fb8a4b99574118079b877352dd8142eda87df02ce2c01b25af2699",
+      "declared_keywords": [
+        "STEREO_INSTANCING_ON",
+        "STEREO_MULTIVIEW_ON",
+        "UNITY_SINGLE_PASS_STEREO"
+      ],
+      "properties": {},
+      "stub_property_count": 0,
+      "contract_property_count": 0,
+      "stub_only_properties": [],
+      "reference_only_properties": []
+    },
+    "Hidden/Shadow2DShadowGeometry": {
+      "stub_file": "Assets/Shader/Hidden_Shadow2DShadowGeometry.shader",
+      "category": "unity_urp",
+      "source_id": "unity-6000.0.85f1/BuiltInPackages/com.unity.render-pipelines.universal/Shaders/2D/Shadow2D-Shadow-Geometry.shader",
+      "source_sha256": "6e43a4908976c9488075ef24a6105b24b42f7f53eb7b989319cc256543a1e754",
+      "declared_keywords": [],
+      "properties": {
+        "_ShadowColorMask": {
+          "type": "Int",
+          "category": "float"
+        }
+      },
+      "stub_property_count": 1,
+      "contract_property_count": 1,
+      "stub_only_properties": [],
+      "reference_only_properties": []
+    },
+    "Hidden/Shadow2DShadowSprite": {
+      "stub_file": "Assets/Shader/Hidden_Shadow2DShadowSprite.shader",
+      "category": "unity_urp",
+      "source_id": "unity-6000.0.85f1/BuiltInPackages/com.unity.render-pipelines.universal/Shaders/2D/Shadow2D-Shadow-Sprite.shader",
+      "source_sha256": "3059b04487264f15711c975c272605c5bd5fd2fbdda5f7434698d9b07522443d",
+      "declared_keywords": [],
+      "properties": {
+        "_Color": {
+          "type": "Color",
+          "category": "color"
+        },
+        "_MainTex": {
+          "type": "2D",
+          "category": "tex"
+        },
+        "_ShadowColorMask": {
+          "type": "Int",
+          "category": "float"
+        }
+      },
+      "stub_property_count": 3,
+      "contract_property_count": 3,
+      "stub_only_properties": [],
+      "reference_only_properties": []
+    },
+    "Hidden/Shadow2DUnshadowGeometry": {
+      "stub_file": "Assets/Shader/Hidden_Shadow2DUnshadowGeometry.shader",
+      "category": "unity_urp",
+      "source_id": "unity-6000.0.85f1/BuiltInPackages/com.unity.render-pipelines.universal/Shaders/2D/Shadow2D-Unshadow-Geometry.shader",
+      "source_sha256": "584efa10cb4eddaec2c74d5f57c1a4a65bc81a16ce5f2081d02ec7d598f91402",
+      "declared_keywords": [],
+      "properties": {
+        "_ShadowColorMask": {
+          "type": "Int",
+          "category": "float"
+        }
+      },
+      "stub_property_count": 1,
+      "contract_property_count": 1,
+      "stub_only_properties": [],
+      "reference_only_properties": []
+    },
+    "Hidden/Shadow2DUnshadowSprite": {
+      "stub_file": "Assets/Shader/Hidden_Shadow2DUnshadowSprite.shader",
+      "category": "unity_urp",
+      "source_id": "unity-6000.0.85f1/BuiltInPackages/com.unity.render-pipelines.universal/Shaders/2D/Shadow2D-Unshadow-Sprite.shader",
+      "source_sha256": "b3b17b50a3844ddbad03e5ad888fea94ad5209a6babfc9a4f530839b6ba40e4f",
+      "declared_keywords": [],
+      "properties": {
+        "_Color": {
+          "type": "Color",
+          "category": "color"
+        },
+        "_MainTex": {
+          "type": "2D",
+          "category": "tex"
+        },
+        "_ShadowColorMask": {
+          "type": "Int",
+          "category": "float"
+        }
+      },
+      "stub_property_count": 3,
+      "contract_property_count": 3,
+      "stub_only_properties": [],
+      "reference_only_properties": []
+    },
+    "Hidden/ShadowProjected2D": {
+      "stub_file": "Assets/Shader/Hidden_ShadowProjected2D.shader",
+      "category": "unity_urp",
+      "source_id": "unity-6000.0.85f1/BuiltInPackages/com.unity.render-pipelines.universal/Shaders/2D/Shadow2D-Projected.shader",
+      "source_sha256": "7b284f48ca4158eb0a6b00808ed881af4b9d2e3420dde25d49991f931556cd94",
+      "declared_keywords": [],
+      "properties": {
+        "_ShadowColorMask": {
+          "type": "Float",
+          "category": "float"
+        }
+      },
+      "stub_property_count": 1,
+      "contract_property_count": 1,
+      "stub_only_properties": [],
+      "reference_only_properties": []
+    },
+    "Hidden/TerrainEngine/Details/UniversalPipeline/BillboardWavingDoublePass": {
+      "stub_file": "Assets/Shader/Hidden_TerrainEngine_Details_UniversalPipeline_BillboardWavingDoublePass.shader",
+      "category": "unity_urp",
+      "source_id": "unity-6000.0.85f1/BuiltInPackages/com.unity.render-pipelines.universal/Shaders/Terrain/WavingGrassBillboard.shader",
+      "source_sha256": "cfa7148b52d1a81569d4d9e7aa0362b4198cc80c2dabfeeadb34c5f8c622b833",
+      "declared_keywords": [
+        "DEBUG_DISPLAY",
+        "DIRLIGHTMAP_COMBINED",
+        "FOG_EXP",
+        "FOG_EXP2",
+        "FOG_LINEAR",
+        "INSTANCING_ON",
+        "LIGHTMAP_ON",
+        "LIGHTMAP_SHADOW_MIXING",
+        "SHADOWS_SHADOWMASK",
+        "_ADDITIONAL_LIGHTS",
+        "_ADDITIONAL_LIGHTS_VERTEX",
+        "_ADDITIONAL_LIGHT_SHADOWS",
+        "_FORWARD_PLUS",
+        "_GBUFFER_NORMALS_OCT",
+        "_GLOSSINESS_FROM_BASE_ALPHA",
+        "_MAIN_LIGHT_SHADOWS",
+        "_MAIN_LIGHT_SHADOWS_CASCADE",
+        "_MAIN_LIGHT_SHADOWS_SCREEN",
+        "_RENDER_PASS_ENABLED",
+        "_SHADOWS_SOFT",
+        "_SHADOWS_SOFT_HIGH",
+        "_SHADOWS_SOFT_LOW",
+        "_SHADOWS_SOFT_MEDIUM"
+      ],
+      "properties": {
+        "_Cutoff": {
+          "type": "float",
+          "category": "other"
+        },
+        "_MainTex": {
+          "type": "2D",
+          "category": "tex"
+        },
+        "_WaveAndDistance": {
+          "type": "Vector",
+          "category": "vector"
+        },
+        "_WavingTint": {
+          "type": "Color",
+          "category": "color"
+        }
+      },
+      "stub_property_count": 4,
+      "contract_property_count": 4,
+      "stub_only_properties": [],
+      "reference_only_properties": []
+    },
+    "Hidden/TerrainEngine/Details/UniversalPipeline/Vertexlit": {
+      "stub_file": "Assets/Shader/Hidden_TerrainEngine_Details_UniversalPipeline_Vertexlit.shader",
+      "category": "unity_urp",
+      "source_id": "unity-6000.0.85f1/BuiltInPackages/com.unity.render-pipelines.universal/Shaders/Terrain/TerrainDetailLit.shader",
+      "source_sha256": "f89529c62dc4d5deda7a005f2b7fa808fc3595d3aec7f5ac03dfa2dd6ad07fb6",
+      "declared_keywords": [
+        "DEBUG_DISPLAY",
+        "DIRLIGHTMAP_COMBINED",
+        "FOG_EXP",
+        "FOG_EXP2",
+        "FOG_LINEAR",
+        "INSTANCING_ON",
+        "LIGHTMAP_ON",
+        "LIGHTMAP_SHADOW_MIXING",
+        "SHADOWS_SHADOWMASK",
+        "_ADDITIONAL_LIGHTS",
+        "_ADDITIONAL_LIGHTS_VERTEX",
+        "_FORWARD_PLUS",
+        "_GBUFFER_NORMALS_OCT",
+        "_LIGHT_COOKIES",
+        "_MAIN_LIGHT_SHADOWS",
+        "_MAIN_LIGHT_SHADOWS_CASCADE",
+        "_MAIN_LIGHT_SHADOWS_SCREEN",
+        "_MIXED_LIGHTING_SUBTRACTIVE",
+        "_RENDER_PASS_ENABLED",
+        "_SCREEN_SPACE_OCCLUSION",
+        "_SHADOWS_SOFT",
+        "_SHADOWS_SOFT_HIGH",
+        "_SHADOWS_SOFT_LOW",
+        "_SHADOWS_SOFT_MEDIUM",
+        "_SPECGLOSSMAP"
+      ],
+      "properties": {
+        "_MainTex": {
+          "type": "2D",
+          "category": "tex"
+        }
+      },
+      "stub_property_count": 1,
+      "contract_property_count": 1,
+      "stub_only_properties": [],
+      "reference_only_properties": []
+    },
+    "Hidden/TerrainEngine/Details/UniversalPipeline/WavingDoublePass": {
+      "stub_file": "Assets/Shader/Hidden_TerrainEngine_Details_UniversalPipeline_WavingDoublePass.shader",
+      "category": "unity_urp",
+      "source_id": "unity-6000.0.85f1/BuiltInPackages/com.unity.render-pipelines.universal/Shaders/Terrain/WavingGrass.shader",
+      "source_sha256": "eb2860a6a49ba5113d21daecf990d1fe662daecf201528283eafe3dddd6b5ac3",
+      "declared_keywords": [
+        "DEBUG_DISPLAY",
+        "DIRLIGHTMAP_COMBINED",
+        "EVALUATE_SH_MIXED",
+        "EVALUATE_SH_VERTEX",
+        "FOG_EXP",
+        "FOG_EXP2",
+        "FOG_LINEAR",
+        "INSTANCING_ON",
+        "LIGHTMAP_ON",
+        "LIGHTMAP_SHADOW_MIXING",
+        "SHADOWS_SHADOWMASK",
+        "_ADDITIONAL_LIGHTS",
+        "_ADDITIONAL_LIGHTS_VERTEX",
+        "_ADDITIONAL_LIGHT_SHADOWS",
+        "_FORWARD_PLUS",
+        "_GBUFFER_NORMALS_OCT",
+        "_GLOSSINESS_FROM_BASE_ALPHA",
+        "_LIGHT_COOKIES",
+        "_LIGHT_LAYERS",
+        "_MAIN_LIGHT_SHADOWS",
+        "_MAIN_LIGHT_SHADOWS_CASCADE",
+        "_MAIN_LIGHT_SHADOWS_SCREEN",
+        "_RENDER_PASS_ENABLED",
+        "_SCREEN_SPACE_OCCLUSION",
+        "_SHADOWS_SOFT",
+        "_SHADOWS_SOFT_HIGH",
+        "_SHADOWS_SOFT_LOW",
+        "_SHADOWS_SOFT_MEDIUM"
+      ],
+      "properties": {
+        "_Cutoff": {
+          "type": "float",
+          "category": "other"
+        },
+        "_MainTex": {
+          "type": "2D",
+          "category": "tex"
+        },
+        "_WaveAndDistance": {
+          "type": "Vector",
+          "category": "vector"
+        },
+        "_WavingTint": {
+          "type": "Color",
+          "category": "color"
+        }
+      },
+      "stub_property_count": 4,
+      "contract_property_count": 4,
+      "stub_only_properties": [],
+      "reference_only_properties": []
+    },
+    "Hidden/Universal Render Pipeline/Bloom": {
+      "stub_file": "Assets/Shader/Hidden_Universal Render Pipeline_Bloom.shader",
+      "category": "unity_urp",
+      "source_id": "unity-6000.0.85f1/BuiltInPackages/com.unity.render-pipelines.universal/Shaders/PostProcessing/Bloom.shader",
+      "source_sha256": "c9f2ea0a7c00de3914572e2239dbddcf8799bc62210d4166d897dcda797771e6",
+      "declared_keywords": [
+        "_BLOOM_HQ",
+        "_ENABLE_ALPHA_OUTPUT"
+      ],
+      "properties": {},
+      "stub_property_count": 0,
+      "contract_property_count": 0,
+      "stub_only_properties": [],
+      "reference_only_properties": []
+    },
+    "Hidden/Universal Render Pipeline/BokehDepthOfField": {
+      "stub_file": "Assets/Shader/Hidden_Universal Render Pipeline_BokehDepthOfField.shader",
+      "category": "unity_urp",
+      "source_id": "unity-6000.0.85f1/BuiltInPackages/com.unity.render-pipelines.universal/Shaders/PostProcessing/BokehDepthOfField.shader",
+      "source_sha256": "0832e88938830e8e08613830643ef0b48572408e40fc4540de7e702731b1e233",
+      "declared_keywords": [
+        "_ENABLE_ALPHA_OUTPUT",
+        "_USE_FAST_SRGB_LINEAR_CONVERSION"
+      ],
+      "properties": {},
+      "stub_property_count": 0,
+      "contract_property_count": 0,
+      "stub_only_properties": [],
+      "reference_only_properties": []
+    },
+    "Hidden/Universal Render Pipeline/CameraMotionBlur": {
+      "stub_file": "Assets/Shader/Hidden_Universal Render Pipeline_CameraMotionBlur.shader",
+      "category": "unity_urp",
+      "source_id": "unity-6000.0.85f1/BuiltInPackages/com.unity.render-pipelines.universal/Shaders/PostProcessing/CameraMotionBlur.shader",
+      "source_sha256": "60555b5c91155f7f6a32f9abac04faa62a78a9a3d58034882aff7b6440644780",
+      "declared_keywords": [
+        "_ENABLE_ALPHA_OUTPUT"
+      ],
+      "properties": {},
+      "stub_property_count": 0,
+      "contract_property_count": 0,
+      "stub_only_properties": [],
+      "reference_only_properties": []
+    },
+    "Hidden/Universal Render Pipeline/CopyDepth": {
+      "stub_file": "Assets/Shader/Hidden_Universal Render Pipeline_CopyDepth.shader",
+      "category": "unity_urp",
+      "source_id": "unity-6000.0.85f1/BuiltInPackages/com.unity.render-pipelines.universal/Shaders/Utils/CopyDepth.shader",
+      "source_sha256": "465d81eb964e0b44485a2c0f6e4bfd42e66fc6329b4164f1775b57519851646e",
+      "declared_keywords": [
+        "_DEPTH_MSAA_2",
+        "_DEPTH_MSAA_4",
+        "_DEPTH_MSAA_8",
+        "_OUTPUT_DEPTH"
+      ],
+      "properties": {},
+      "stub_property_count": 0,
+      "contract_property_count": 0,
+      "stub_only_properties": [],
+      "reference_only_properties": []
+    },
+    "Hidden/Universal Render Pipeline/Debug/DebugReplacement": {
+      "stub_file": "Assets/Shader/Hidden_Universal Render Pipeline_Debug_DebugReplacement.shader",
+      "category": "unity_urp",
+      "source_id": "unity-6000.0.85f1/BuiltInPackages/com.unity.render-pipelines.universal/Shaders/Debug/DebugReplacement.shader",
+      "source_sha256": "b9509c00cf949c892eba9aafd2b60d5b5962908c0c59669a2dd7e865d7349a6c",
+      "declared_keywords": [],
+      "properties": {},
+      "stub_property_count": 0,
+      "contract_property_count": 0,
+      "stub_only_properties": [],
+      "reference_only_properties": []
+    },
+    "Hidden/Universal Render Pipeline/Edge Adaptive Spatial Upsampling": {
+      "stub_file": "Assets/Shader/Hidden_Universal Render Pipeline_Edge Adaptive Spatial Upsampling.shader",
+      "category": "unity_urp",
+      "source_id": "unity-6000.0.85f1/BuiltInPackages/com.unity.render-pipelines.universal/Shaders/PostProcessing/EdgeAdaptiveSpatialUpsampling.shader",
+      "source_sha256": "8c00ba6f3465720e9295e7335c2e6958b3000d5cefd1363ea876fc4c6d917ecd",
+      "declared_keywords": [
+        "_ENABLE_ALPHA_OUTPUT"
+      ],
+      "properties": {},
+      "stub_property_count": 0,
+      "contract_property_count": 0,
+      "stub_only_properties": [],
+      "reference_only_properties": []
+    },
+    "Hidden/Universal Render Pipeline/FallbackError": {
+      "stub_file": "Assets/Shader/Hidden_Universal Render Pipeline_FallbackError.shader",
+      "category": "unity_urp",
+      "source_id": "unity-6000.0.85f1/BuiltInPackages/com.unity.render-pipelines.universal/Shaders/Utils/FallbackError.shader",
+      "source_sha256": "6bdb875dc44fdbdd5ea2a92b3c9bd7aaf9ac9e7650c62bd9e77d0332d048418e",
+      "declared_keywords": [
+        "STEREO_INSTANCING_ON",
+        "STEREO_MULTIVIEW_ON"
+      ],
+      "properties": {},
+      "stub_property_count": 0,
+      "contract_property_count": 0,
+      "stub_only_properties": [],
+      "reference_only_properties": []
+    },
+    "Hidden/Universal Render Pipeline/FinalPost": {
+      "stub_file": "Assets/Shader/Hidden_Universal Render Pipeline_FinalPost.shader",
+      "category": "unity_urp",
+      "source_id": "unity-6000.0.85f1/BuiltInPackages/com.unity.render-pipelines.universal/Shaders/PostProcessing/FinalPost.shader",
+      "source_sha256": "e9be627ebf749bf8b47fd87b4cbbb356f87c0f1c111e9ace7bd600a81381f799",
+      "declared_keywords": [
+        "DEBUG_DISPLAY",
+        "HDR_COLORSPACE_CONVERSION",
+        "HDR_COLORSPACE_CONVERSION_AND_ENCODING",
+        "HDR_ENCODING",
+        "HDR_INPUT",
+        "SCREEN_COORD_OVERRIDE",
+        "_DITHERING",
+        "_EASU_RCAS_AND_HDR_INPUT",
+        "_ENABLE_ALPHA_OUTPUT",
+        "_FILM_GRAIN",
+        "_FXAA",
+        "_LINEAR_TO_SRGB_CONVERSION",
+        "_POINT_SAMPLING",
+        "_RCAS"
+      ],
+      "properties": {},
+      "stub_property_count": 0,
+      "contract_property_count": 0,
+      "stub_only_properties": [],
+      "reference_only_properties": []
+    },
+    "Hidden/Universal Render Pipeline/GaussianDepthOfField": {
+      "stub_file": "Assets/Shader/Hidden_Universal Render Pipeline_GaussianDepthOfField.shader",
+      "category": "unity_urp",
+      "source_id": "unity-6000.0.85f1/BuiltInPackages/com.unity.render-pipelines.universal/Shaders/PostProcessing/GaussianDepthOfField.shader",
+      "source_sha256": "daf1449bbd23d14eba8381cba415b2fae995ea7a1f0ab279d1731e40f3537735",
+      "declared_keywords": [
+        "_ENABLE_ALPHA_OUTPUT",
+        "_HIGH_QUALITY_SAMPLING"
+      ],
+      "properties": {},
+      "stub_property_count": 0,
+      "contract_property_count": 0,
+      "stub_only_properties": [],
+      "reference_only_properties": []
+    },
+    "Hidden/Universal Render Pipeline/LensFlareDataDriven": {
+      "stub_file": "Assets/Shader/Hidden_Universal Render Pipeline_LensFlareDataDriven.shader",
+      "category": "unity_urp",
+      "source_id": "unity-6000.0.85f1/BuiltInPackages/com.unity.render-pipelines.universal/Shaders/PostProcessing/LensFlareDataDriven.shader",
+      "source_sha256": "bf43d36bf0e1e24c1ec6fd08dfb5e378a5d3fd299465d3c1531f225bdea94e3c",
+      "declared_keywords": [
+        "FLARE_HAS_OCCLUSION",
+        "FLARE_INVERSE_SDF",
+        "FLARE_OPENGL3_OR_OPENGLCORE"
+      ],
+      "properties": {},
+      "stub_property_count": 0,
+      "contract_property_count": 0,
+      "stub_only_properties": [],
+      "reference_only_properties": []
+    },
+    "Hidden/Universal Render Pipeline/LensFlareScreenSpace": {
+      "stub_file": "Assets/Shader/Hidden_Universal Render Pipeline_LensFlareScreenSpace.shader",
+      "category": "unity_urp",
+      "source_id": "unity-6000.0.85f1/BuiltInPackages/com.unity.render-pipelines.universal/Shaders/PostProcessing/LensFlareScreenSpace.shader",
+      "source_sha256": "3cd6c18348914be6627c4c82888328503f855b624da6ff931c648a86231624a2",
+      "declared_keywords": [],
+      "properties": {},
+      "stub_property_count": 0,
+      "contract_property_count": 0,
+      "stub_only_properties": [],
+      "reference_only_properties": []
+    },
+    "Hidden/Universal Render Pipeline/LutBuilderHdr": {
+      "stub_file": "Assets/Shader/Hidden_Universal Render Pipeline_LutBuilderHdr.shader",
+      "category": "unity_urp",
+      "source_id": "unity-6000.0.85f1/BuiltInPackages/com.unity.render-pipelines.universal/Shaders/PostProcessing/LutBuilderHdr.shader",
+      "source_sha256": "9aaa902e8d6b47f9fd9a96b6d52fe0c677cb98204fa8e0f96a7995dc8b711f9a",
+      "declared_keywords": [
+        "HDR_COLORSPACE_CONVERSION",
+        "_TONEMAP_ACES",
+        "_TONEMAP_NEUTRAL"
+      ],
+      "properties": {},
+      "stub_property_count": 0,
+      "contract_property_count": 0,
+      "stub_only_properties": [],
+      "reference_only_properties": []
+    },
+    "Hidden/Universal Render Pipeline/LutBuilderLdr": {
+      "stub_file": "Assets/Shader/Hidden_Universal Render Pipeline_LutBuilderLdr.shader",
+      "category": "unity_urp",
+      "source_id": "unity-6000.0.85f1/BuiltInPackages/com.unity.render-pipelines.universal/Shaders/PostProcessing/LutBuilderLdr.shader",
+      "source_sha256": "e858546a45890d9b45f3d83f289ced7ab28a594c6bbfaa76e484f2b954e34f4a",
+      "declared_keywords": [],
+      "properties": {},
+      "stub_property_count": 0,
+      "contract_property_count": 0,
+      "stub_only_properties": [],
+      "reference_only_properties": []
+    },
+    "Hidden/Universal Render Pipeline/PaniniProjection": {
+      "stub_file": "Assets/Shader/Hidden_Universal Render Pipeline_PaniniProjection.shader",
+      "category": "unity_urp",
+      "source_id": "unity-6000.0.85f1/BuiltInPackages/com.unity.render-pipelines.universal/Shaders/PostProcessing/PaniniProjection.shader",
+      "source_sha256": "e9d728d3e795e1b551f0acc73b69717cc1d10754ec6f7712266977e80918bb1d",
+      "declared_keywords": [
+        "_GENERIC",
+        "_UNIT_DISTANCE"
+      ],
+      "properties": {},
+      "stub_property_count": 0,
+      "contract_property_count": 0,
+      "stub_only_properties": [],
+      "reference_only_properties": []
+    },
+    "Hidden/Universal Render Pipeline/Sampling": {
+      "stub_file": "Assets/Shader/Hidden_Universal Render Pipeline_Sampling.shader",
+      "category": "unity_urp",
+      "source_id": "unity-6000.0.85f1/BuiltInPackages/com.unity.render-pipelines.universal/Shaders/Utils/Sampling.shader",
+      "source_sha256": "097d0523ccfe54bcd351ff5273840ed5a84dc1ee3ae9fa91bd230003b611c968",
+      "declared_keywords": [],
+      "properties": {},
+      "stub_property_count": 0,
+      "contract_property_count": 0,
+      "stub_only_properties": [],
+      "reference_only_properties": []
+    },
+    "Hidden/Universal Render Pipeline/Scaling Setup": {
+      "stub_file": "Assets/Shader/Hidden_Universal Render Pipeline_Scaling Setup.shader",
+      "category": "unity_urp",
+      "source_id": "unity-6000.0.85f1/BuiltInPackages/com.unity.render-pipelines.universal/Shaders/PostProcessing/ScalingSetup.shader",
+      "source_sha256": "9e3ce9bc1d27d9d39496c023c1d3bf208f4e253295a2fcee2e1dc7391521008b",
+      "declared_keywords": [
+        "_ENABLE_ALPHA_OUTPUT",
+        "_FXAA",
+        "_GAMMA_20",
+        "_GAMMA_20_AND_HDR_INPUT"
+      ],
+      "properties": {},
+      "stub_property_count": 0,
+      "contract_property_count": 0,
+      "stub_only_properties": [],
+      "reference_only_properties": []
+    },
+    "Hidden/Universal Render Pipeline/Stop NaN": {
+      "stub_file": "Assets/Shader/Hidden_Universal Render Pipeline_Stop NaN.shader",
+      "category": "unity_urp",
+      "source_id": "unity-6000.0.85f1/BuiltInPackages/com.unity.render-pipelines.universal/Shaders/PostProcessing/StopNaN.shader",
+      "source_sha256": "157731dfb02a03e11525737375c1872296eb0e1e301cac9ab56edb97162ff489",
+      "declared_keywords": [],
+      "properties": {},
+      "stub_property_count": 0,
+      "contract_property_count": 0,
+      "stub_only_properties": [],
+      "reference_only_properties": []
+    },
+    "Hidden/Universal Render Pipeline/SubpixelMorphologicalAntialiasing": {
+      "stub_file": "Assets/Shader/Hidden_Universal Render Pipeline_SubpixelMorphologicalAntialiasing.shader",
+      "category": "unity_urp",
+      "source_id": "unity-6000.0.85f1/BuiltInPackages/com.unity.render-pipelines.universal/Shaders/PostProcessing/SubpixelMorphologicalAntialiasing.shader",
+      "source_sha256": "84d602c0d79abaadda480ab88b28b324529d50c8bd1d02d80f9fa1fb25da6372",
+      "declared_keywords": [
+        "_SMAA_PRESET_HIGH",
+        "_SMAA_PRESET_LOW",
+        "_SMAA_PRESET_MEDIUM"
+      ],
+      "properties": {
+        "_StencilMask": {
+          "type": "Int",
+          "category": "float"
+        },
+        "_StencilRef": {
+          "type": "Int",
+          "category": "float"
+        }
+      },
+      "stub_property_count": 2,
+      "contract_property_count": 2,
+      "stub_only_properties": [],
+      "reference_only_properties": []
+    },
+    "Hidden/Universal Render Pipeline/TemporalAA": {
+      "stub_file": "Assets/Shader/Hidden_Universal Render Pipeline_TemporalAA.shader",
+      "category": "unity_urp",
+      "source_id": "unity-6000.0.85f1/BuiltInPackages/com.unity.render-pipelines.universal/Shaders/PostProcessing/TemporalAA.shader",
+      "source_sha256": "48b53bc4087c86a1e56976afbe1faefbd73a4e6452997a670de0a4d887488451",
+      "declared_keywords": [
+        "TAA_LOW_PRECISION_SOURCE",
+        "_ENABLE_ALPHA_OUTPUT"
+      ],
+      "properties": {},
+      "stub_property_count": 0,
+      "contract_property_count": 0,
+      "stub_only_properties": [],
+      "reference_only_properties": []
+    },
+    "Hidden/Universal Render Pipeline/UberPost": {
+      "stub_file": "Assets/Shader/Hidden_Universal Render Pipeline_UberPost.shader",
+      "category": "unity_urp",
+      "source_id": "unity-6000.0.85f1/BuiltInPackages/com.unity.render-pipelines.universal/Shaders/PostProcessing/UberPost.shader",
+      "source_sha256": "32abcd1b4a99808c9d0c719a7a0eac619cb6ff93951c98364ecd5319840c4864",
+      "declared_keywords": [
+        "DEBUG_DISPLAY",
+        "HDR_ENCODING",
+        "HDR_INPUT",
+        "SCREEN_COORD_OVERRIDE",
+        "_BLOOM_HQ",
+        "_BLOOM_HQ_DIRT",
+        "_BLOOM_LQ",
+        "_BLOOM_LQ_DIRT",
+        "_CHROMATIC_ABERRATION",
+        "_DISTORTION",
+        "_DITHERING",
+        "_ENABLE_ALPHA_OUTPUT",
+        "_FILM_GRAIN",
+        "_GAMMA_20",
+        "_HDR_GRADING",
+        "_LINEAR_TO_SRGB_CONVERSION",
+        "_TONEMAP_ACES",
+        "_TONEMAP_NEUTRAL",
+        "_USE_FAST_SRGB_LINEAR_CONVERSION"
+      ],
+      "properties": {},
+      "stub_property_count": 0,
+      "contract_property_count": 0,
+      "stub_only_properties": [],
+      "reference_only_properties": []
+    },
+    "Hidden/Universal Render Pipeline/XR/XRMirrorView": {
+      "stub_file": "Assets/Shader/Hidden_Universal Render Pipeline_XR_XRMirrorView.shader",
+      "category": "unity_urp",
+      "source_id": "unity-6000.0.85f1/BuiltInPackages/com.unity.render-pipelines.universal/Shaders/XR/XRMirrorView.shader",
+      "source_sha256": "287ab3e36dd6fdda72dd57c1cc6d83929b4d3a48da1d5967597a06e7094ed0bf",
+      "declared_keywords": [
+        "DISABLE_TEXTURE2D_X_ARRAY",
+        "HDR_COLORSPACE_CONVERSION_AND_ENCODING"
+      ],
+      "properties": {},
+      "stub_property_count": 0,
+      "contract_property_count": 0,
+      "stub_only_properties": [],
+      "reference_only_properties": []
+    },
+    "Hidden/Universal Render Pipeline/XR/XRMotionVector": {
+      "stub_file": "Assets/Shader/Hidden_Universal Render Pipeline_XR_XRMotionVector.shader",
+      "category": "unity_urp",
+      "source_id": "unity-6000.0.85f1/BuiltInPackages/com.unity.render-pipelines.universal/Shaders/XR/XRMotionVector.shader",
+      "source_sha256": "21b5e659390ac39852629be7c4ee6afbc2aa6004f8be077defc674a09b712883",
+      "declared_keywords": [],
+      "properties": {},
+      "stub_property_count": 0,
+      "contract_property_count": 0,
+      "stub_only_properties": [],
+      "reference_only_properties": []
+    },
+    "Hidden/Universal Render Pipeline/XR/XROcclusionMesh": {
+      "stub_file": "Assets/Shader/Hidden_Universal Render Pipeline_XR_XROcclusionMesh.shader",
+      "category": "unity_urp",
+      "source_id": "unity-6000.0.85f1/BuiltInPackages/com.unity.render-pipelines.universal/Shaders/XR/XROcclusionMesh.shader",
+      "source_sha256": "15f5f2f7b563a3cf0b9218f091aadafe02d7618dbea10df862e3099237f55272",
+      "declared_keywords": [
+        "XR_OCCLUSION_MESH_COMBINED"
+      ],
+      "properties": {},
+      "stub_property_count": 0,
+      "contract_property_count": 0,
+      "stub_only_properties": [],
+      "reference_only_properties": []
+    },
+    "Hidden/Universal/BlitHDROverlay": {
+      "stub_file": "Assets/Shader/Hidden_Universal_BlitHDROverlay.shader",
+      "category": "unity_urp",
+      "source_id": "unity-6000.0.85f1/BuiltInPackages/com.unity.render-pipelines.universal/Shaders/Utils/BlitHDROverlay.shader",
+      "source_sha256": "374ceb8fd152a7079364fb836ccf27170610fc30af1ebcaba0284351796f2890",
+      "declared_keywords": [
+        "DEBUG_DISPLAY",
+        "HDR_COLORSPACE_CONVERSION",
+        "HDR_COLORSPACE_CONVERSION_AND_ENCODING",
+        "HDR_ENCODING"
+      ],
+      "properties": {},
+      "stub_property_count": 0,
+      "contract_property_count": 0,
+      "stub_only_properties": [],
+      "reference_only_properties": []
+    },
+    "Hidden/Universal/CoreBlit": {
+      "stub_file": "Assets/Shader/Hidden_Universal_CoreBlit.shader",
+      "category": "unity_urp",
+      "source_id": "unity-6000.0.85f1/BuiltInPackages/com.unity.render-pipelines.universal/Shaders/Utils/CoreBlit.shader",
+      "source_sha256": "111adb36a08142215867771ad85487ce6aae4880e08e54569ac7d90996519067",
+      "declared_keywords": [
+        "BLIT_DECODE_HDR",
+        "DEBUG_DISPLAY",
+        "_LINEAR_TO_SRGB_CONVERSION"
+      ],
+      "properties": {},
+      "stub_property_count": 0,
+      "contract_property_count": 0,
+      "stub_only_properties": [],
+      "reference_only_properties": []
+    },
+    "Hidden/Universal/CoreBlitColorAndDepth": {
+      "stub_file": "Assets/Shader/Hidden_Universal_CoreBlitColorAndDepth.shader",
+      "category": "unity_urp",
+      "source_id": "unity-6000.0.85f1/BuiltInPackages/com.unity.render-pipelines.universal/Shaders/Utils/CoreBlitColorAndDepth.shader",
+      "source_sha256": "fd8b76d8e952fed6ea354bbf5a947ffab2e04d5cfa7920e73d6ee6ffe6540861",
+      "declared_keywords": [],
+      "properties": {},
+      "stub_property_count": 0,
+      "contract_property_count": 0,
+      "stub_only_properties": [],
+      "reference_only_properties": []
+    },
+    "Hidden/Universal/HDRDebugView": {
+      "stub_file": "Assets/Shader/Hidden_Universal_HDRDebugView.shader",
+      "category": "unity_urp",
+      "source_id": "unity-6000.0.85f1/BuiltInPackages/com.unity.render-pipelines.universal/Shaders/Debug/HDRDebugView.shader",
+      "source_sha256": "a504b149f27c44b591ebe7accd68c7a494ea0b6a084e00e7ce4f4998d7c74b9d",
+      "declared_keywords": [
+        "DEBUG_DISPLAY",
+        "HDR_ENCODING"
+      ],
+      "properties": {},
+      "stub_property_count": 0,
+      "contract_property_count": 0,
+      "stub_only_properties": [],
+      "reference_only_properties": []
+    },
+    "Spine/Blend Modes/Skeleton PMA Multiply": {
+      "stub_file": "Assets/Shader/Spine_Blend Modes_Skeleton PMA Multiply.shader",
+      "category": "spine",
+      "source_id": "spine-runtimes-4.2/spine-unity/Assets/Spine/Runtime/spine-unity/Shaders/BlendModes/Spine-Skeleton-PMA-Multiply.shader",
+      "source_sha256": "55f6f8944849d02729035b838bb806a6635d7af7cb06ec5031af79f963902b42",
+      "declared_keywords": [
+        "_STRAIGHT_ALPHA_INPUT"
+      ],
+      "properties": {
+        "_Color": {
+          "type": "Color",
+          "category": "color"
+        },
+        "_Cutoff": {
+          "type": "Range(0,1)",
+          "category": "float"
+        },
+        "_Fill": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_MainTex": {
+          "type": "2D",
+          "category": "tex"
+        },
+        "_OutlineColor": {
+          "type": "Color",
+          "category": "color"
+        },
+        "_OutlineMipLevel": {
+          "type": "Range(0,3)",
+          "category": "float"
+        },
+        "_OutlineOpaqueAlpha": {
+          "type": "Range(0,1)",
+          "category": "float"
+        },
+        "_OutlineReferenceTexWidth": {
+          "type": "Int",
+          "category": "float"
+        },
+        "_OutlineSmoothness": {
+          "type": "Range(0,1)",
+          "category": "float"
+        },
+        "_OutlineWidth": {
+          "type": "Range(0,8)",
+          "category": "float"
+        },
+        "_StencilComp": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_StencilRef": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_StraightAlphaInput": {
+          "type": "Int",
+          "category": "float"
+        },
+        "_ThresholdEnd": {
+          "type": "Range(0,1)",
+          "category": "float"
+        },
+        "_Use8Neighbourhood": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_UseScreenSpaceOutlineWidth": {
+          "type": "Float",
+          "category": "float"
+        }
+      },
+      "stub_property_count": 16,
+      "contract_property_count": 16,
+      "stub_only_properties": [],
+      "reference_only_properties": []
+    },
+    "Spine/Skeleton": {
+      "stub_file": "Assets/Shader/Spine_Skeleton.shader",
+      "category": "spine",
+      "source_id": "spine-runtimes-4.2/spine-unity/Assets/Spine/Runtime/spine-unity/Shaders/Spine-Skeleton.shader",
+      "source_sha256": "c248780b938c3e5d945b73ef1191226b84de4f343a8626ed22c5c948780f4952",
+      "declared_keywords": [
+        "_STRAIGHT_ALPHA_INPUT"
+      ],
+      "properties": {
+        "_Cutoff": {
+          "type": "Range(0,1)",
+          "category": "float"
+        },
+        "_Fill": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_MainTex": {
+          "type": "2D",
+          "category": "tex"
+        },
+        "_OutlineColor": {
+          "type": "Color",
+          "category": "color"
+        },
+        "_OutlineMipLevel": {
+          "type": "Range(0,3)",
+          "category": "float"
+        },
+        "_OutlineOpaqueAlpha": {
+          "type": "Range(0,1)",
+          "category": "float"
+        },
+        "_OutlineReferenceTexWidth": {
+          "type": "Int",
+          "category": "float"
+        },
+        "_OutlineSmoothness": {
+          "type": "Range(0,1)",
+          "category": "float"
+        },
+        "_OutlineWidth": {
+          "type": "Range(0,8)",
+          "category": "float"
+        },
+        "_StencilComp": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_StencilRef": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_StraightAlphaInput": {
+          "type": "Int",
+          "category": "float"
+        },
+        "_ThresholdEnd": {
+          "type": "Range(0,1)",
+          "category": "float"
+        },
+        "_Use8Neighbourhood": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_UseScreenSpaceOutlineWidth": {
+          "type": "Float",
+          "category": "float"
+        }
+      },
+      "stub_property_count": 15,
+      "contract_property_count": 15,
+      "stub_only_properties": [],
+      "reference_only_properties": []
+    },
+    "Spine/SkeletonGraphic": {
+      "stub_file": "Assets/Shader/Spine_SkeletonGraphic.shader",
+      "category": "spine",
+      "source_id": "spine-runtimes-4.2/spine-unity/Assets/Spine/Runtime/spine-unity/Shaders/SkeletonGraphic/Spine-SkeletonGraphic.shader",
+      "source_sha256": "7bcc63323ad1ef410d647535bbab3141c1bd4342ddf027c2b430954121a89161",
+      "declared_keywords": [
+        "_CANVAS_GROUP_COMPATIBLE",
+        "_STRAIGHT_ALPHA_INPUT"
+      ],
+      "properties": {
+        "_CanvasGroupCompatible": {
+          "type": "Int",
+          "category": "float"
+        },
+        "_Color": {
+          "type": "Color",
+          "category": "color"
+        },
+        "_ColorMask": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_Fill": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_MainTex": {
+          "type": "2D",
+          "category": "tex"
+        },
+        "_OutlineColor": {
+          "type": "Color",
+          "category": "color"
+        },
+        "_OutlineMipLevel": {
+          "type": "Range(0,3)",
+          "category": "float"
+        },
+        "_OutlineOpaqueAlpha": {
+          "type": "Range(0,1)",
+          "category": "float"
+        },
+        "_OutlineReferenceTexWidth": {
+          "type": "Int",
+          "category": "float"
+        },
+        "_OutlineSmoothness": {
+          "type": "Range(0,1)",
+          "category": "float"
+        },
+        "_OutlineWidth": {
+          "type": "Range(0,8)",
+          "category": "float"
+        },
+        "_Stencil": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_StencilComp": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_StencilOp": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_StencilReadMask": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_StencilWriteMask": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_StraightAlphaInput": {
+          "type": "Int",
+          "category": "float"
+        },
+        "_ThresholdEnd": {
+          "type": "Range(0,1)",
+          "category": "float"
+        },
+        "_Use8Neighbourhood": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_UseScreenSpaceOutlineWidth": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_UseUIAlphaClip": {
+          "type": "Float",
+          "category": "float"
+        }
+      },
+      "stub_property_count": 21,
+      "contract_property_count": 21,
+      "stub_only_properties": [],
+      "reference_only_properties": []
+    },
+    "Spine/SkeletonGraphic Additive": {
+      "stub_file": "Assets/Shader/Spine_SkeletonGraphic Additive.shader",
+      "category": "spine",
+      "source_id": "spine-runtimes-4.2/spine-unity/Assets/Spine/Runtime/spine-unity/Shaders/SkeletonGraphic/Spine-SkeletonGraphic-Additive.shader",
+      "source_sha256": "1e27804d67ffa31f012bb20eb8277ed78ead9adb07697eddb8160f533380fd29",
+      "declared_keywords": [
+        "_CANVAS_GROUP_COMPATIBLE",
+        "_STRAIGHT_ALPHA_INPUT"
+      ],
+      "properties": {
+        "_CanvasGroupCompatible": {
+          "type": "Int",
+          "category": "float"
+        },
+        "_Color": {
+          "type": "Color",
+          "category": "color"
+        },
+        "_ColorMask": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_Fill": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_MainTex": {
+          "type": "2D",
+          "category": "tex"
+        },
+        "_OutlineColor": {
+          "type": "Color",
+          "category": "color"
+        },
+        "_OutlineMipLevel": {
+          "type": "Range(0,3)",
+          "category": "float"
+        },
+        "_OutlineOpaqueAlpha": {
+          "type": "Range(0,1)",
+          "category": "float"
+        },
+        "_OutlineReferenceTexWidth": {
+          "type": "Int",
+          "category": "float"
+        },
+        "_OutlineSmoothness": {
+          "type": "Range(0,1)",
+          "category": "float"
+        },
+        "_OutlineWidth": {
+          "type": "Range(0,8)",
+          "category": "float"
+        },
+        "_Stencil": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_StencilComp": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_StencilOp": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_StencilReadMask": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_StencilWriteMask": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_StraightAlphaInput": {
+          "type": "Int",
+          "category": "float"
+        },
+        "_ThresholdEnd": {
+          "type": "Range(0,1)",
+          "category": "float"
+        },
+        "_Use8Neighbourhood": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_UseScreenSpaceOutlineWidth": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_UseUIAlphaClip": {
+          "type": "Float",
+          "category": "float"
+        }
+      },
+      "stub_property_count": 21,
+      "contract_property_count": 21,
+      "stub_only_properties": [],
+      "reference_only_properties": []
+    },
+    "Spine/SkeletonGraphic Multiply": {
+      "stub_file": "Assets/Shader/Spine_SkeletonGraphic Multiply.shader",
+      "category": "spine",
+      "source_id": "spine-runtimes-4.2/spine-unity/Assets/Spine/Runtime/spine-unity/Shaders/SkeletonGraphic/Spine-SkeletonGraphic-Multiply.shader",
+      "source_sha256": "5ad8f89c2e89d9558a3982ce99890a9f3b385f36daf85ee8f14b4bb38ac6f275",
+      "declared_keywords": [
+        "_CANVAS_GROUP_COMPATIBLE",
+        "_STRAIGHT_ALPHA_INPUT"
+      ],
+      "properties": {
+        "_CanvasGroupCompatible": {
+          "type": "Int",
+          "category": "float"
+        },
+        "_Color": {
+          "type": "Color",
+          "category": "color"
+        },
+        "_ColorMask": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_Fill": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_MainTex": {
+          "type": "2D",
+          "category": "tex"
+        },
+        "_OutlineColor": {
+          "type": "Color",
+          "category": "color"
+        },
+        "_OutlineMipLevel": {
+          "type": "Range(0,3)",
+          "category": "float"
+        },
+        "_OutlineOpaqueAlpha": {
+          "type": "Range(0,1)",
+          "category": "float"
+        },
+        "_OutlineReferenceTexWidth": {
+          "type": "Int",
+          "category": "float"
+        },
+        "_OutlineSmoothness": {
+          "type": "Range(0,1)",
+          "category": "float"
+        },
+        "_OutlineWidth": {
+          "type": "Range(0,8)",
+          "category": "float"
+        },
+        "_Stencil": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_StencilComp": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_StencilOp": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_StencilReadMask": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_StencilWriteMask": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_StraightAlphaInput": {
+          "type": "Int",
+          "category": "float"
+        },
+        "_ThresholdEnd": {
+          "type": "Range(0,1)",
+          "category": "float"
+        },
+        "_Use8Neighbourhood": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_UseScreenSpaceOutlineWidth": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_UseUIAlphaClip": {
+          "type": "Float",
+          "category": "float"
+        }
+      },
+      "stub_property_count": 21,
+      "contract_property_count": 21,
+      "stub_only_properties": [],
+      "reference_only_properties": []
+    },
+    "Spine/SkeletonGraphic Screen": {
+      "stub_file": "Assets/Shader/Spine_SkeletonGraphic Screen.shader",
+      "category": "spine",
+      "source_id": "spine-runtimes-4.2/spine-unity/Assets/Spine/Runtime/spine-unity/Shaders/SkeletonGraphic/Spine-SkeletonGraphic-Screen.shader",
+      "source_sha256": "7b0427654d15b5851203af941698c2451ae81a0695c9d66f4a14cb54d32940c8",
+      "declared_keywords": [
+        "_CANVAS_GROUP_COMPATIBLE",
+        "_STRAIGHT_ALPHA_INPUT"
+      ],
+      "properties": {
+        "_CanvasGroupCompatible": {
+          "type": "Int",
+          "category": "float"
+        },
+        "_Color": {
+          "type": "Color",
+          "category": "color"
+        },
+        "_ColorMask": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_Fill": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_MainTex": {
+          "type": "2D",
+          "category": "tex"
+        },
+        "_OutlineColor": {
+          "type": "Color",
+          "category": "color"
+        },
+        "_OutlineMipLevel": {
+          "type": "Range(0,3)",
+          "category": "float"
+        },
+        "_OutlineOpaqueAlpha": {
+          "type": "Range(0,1)",
+          "category": "float"
+        },
+        "_OutlineReferenceTexWidth": {
+          "type": "Int",
+          "category": "float"
+        },
+        "_OutlineSmoothness": {
+          "type": "Range(0,1)",
+          "category": "float"
+        },
+        "_OutlineWidth": {
+          "type": "Range(0,8)",
+          "category": "float"
+        },
+        "_Stencil": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_StencilComp": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_StencilOp": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_StencilReadMask": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_StencilWriteMask": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_StraightAlphaInput": {
+          "type": "Int",
+          "category": "float"
+        },
+        "_ThresholdEnd": {
+          "type": "Range(0,1)",
+          "category": "float"
+        },
+        "_Use8Neighbourhood": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_UseScreenSpaceOutlineWidth": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_UseUIAlphaClip": {
+          "type": "Float",
+          "category": "float"
+        }
+      },
+      "stub_property_count": 21,
+      "contract_property_count": 21,
+      "stub_only_properties": [],
+      "reference_only_properties": []
+    },
+    "TextMeshPro/Distance Field": {
+      "stub_file": "Assets/Shader/TextMeshPro_Distance Field.shader",
+      "category": "tmp",
+      "source_id": "com.unity.textmeshpro@3.2.0-pre.15/Assets/TextMesh Pro/Shaders/TMP_SDF.shader",
+      "source_sha256": "10efe6d4728474a09970b857faf37913793e168dc13dbd4d7316b54b37615d97",
+      "declared_keywords": [
+        "BEVEL_ON",
+        "GLOW_ON",
+        "UNDERLAY_INNER",
+        "UNDERLAY_ON",
+        "UNITY_UI_ALPHACLIP",
+        "UNITY_UI_CLIP_RECT"
+      ],
+      "properties": {
+        "_Ambient": {
+          "type": "Range(1,0)",
+          "category": "float"
+        },
+        "_Bevel": {
+          "type": "Range(0,1)",
+          "category": "float"
+        },
+        "_BevelClamp": {
+          "type": "Range(0,1)",
+          "category": "float"
+        },
+        "_BevelOffset": {
+          "type": "Range(-0.5,0.5)",
+          "category": "float"
+        },
+        "_BevelRoundness": {
+          "type": "Range(0,1)",
+          "category": "float"
+        },
+        "_BevelWidth": {
+          "type": "Range(-.5,0.5)",
+          "category": "float"
+        },
+        "_BumpFace": {
+          "type": "Range(0,1)",
+          "category": "float"
+        },
+        "_BumpMap": {
+          "type": "2D",
+          "category": "tex"
+        },
+        "_BumpOutline": {
+          "type": "Range(0,1)",
+          "category": "float"
+        },
+        "_ClipRect": {
+          "type": "vector",
+          "category": "other"
+        },
+        "_ColorMask": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_Cube": {
+          "type": "Cube",
+          "category": "tex"
+        },
+        "_CullMode": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_Diffuse": {
+          "type": "Range(0,1)",
+          "category": "float"
+        },
+        "_EnvMatrixRotation": {
+          "type": "vector",
+          "category": "other"
+        },
+        "_FaceColor": {
+          "type": "Color",
+          "category": "color"
+        },
+        "_FaceDilate": {
+          "type": "Range(-1,1)",
+          "category": "float"
+        },
+        "_FaceTex": {
+          "type": "2D",
+          "category": "tex"
+        },
+        "_FaceUVSpeedX": {
+          "type": "Range(-5, 5)",
+          "category": "float"
+        },
+        "_FaceUVSpeedY": {
+          "type": "Range(-5, 5)",
+          "category": "float"
+        },
+        "_GlowColor": {
+          "type": "Color",
+          "category": "color"
+        },
+        "_GlowInner": {
+          "type": "Range(0,1)",
+          "category": "float"
+        },
+        "_GlowOffset": {
+          "type": "Range(-1,1)",
+          "category": "float"
+        },
+        "_GlowOuter": {
+          "type": "Range(0,1)",
+          "category": "float"
+        },
+        "_GlowPower": {
+          "type": "Range(1, 0)",
+          "category": "float"
+        },
+        "_GradientScale": {
+          "type": "float",
+          "category": "other"
+        },
+        "_LightAngle": {
+          "type": "Range(0.0, 6.2831853)",
+          "category": "float"
+        },
+        "_MainTex": {
+          "type": "2D",
+          "category": "tex"
+        },
+        "_MaskCoord": {
+          "type": "vector",
+          "category": "other"
+        },
+        "_MaskSoftnessX": {
+          "type": "float",
+          "category": "other"
+        },
+        "_MaskSoftnessY": {
+          "type": "float",
+          "category": "other"
+        },
+        "_OutlineColor": {
+          "type": "Color",
+          "category": "color"
+        },
+        "_OutlineSoftness": {
+          "type": "Range(0,1)",
+          "category": "float"
+        },
+        "_OutlineTex": {
+          "type": "2D",
+          "category": "tex"
+        },
+        "_OutlineUVSpeedX": {
+          "type": "Range(-5, 5)",
+          "category": "float"
+        },
+        "_OutlineUVSpeedY": {
+          "type": "Range(-5, 5)",
+          "category": "float"
+        },
+        "_OutlineWidth": {
+          "type": "Range(0, 1)",
+          "category": "float"
+        },
+        "_PerspectiveFilter": {
+          "type": "Range(0, 1)",
+          "category": "float"
+        },
+        "_ReflectFaceColor": {
+          "type": "Color",
+          "category": "color"
+        },
+        "_ReflectOutlineColor": {
+          "type": "Color",
+          "category": "color"
+        },
+        "_Reflectivity": {
+          "type": "Range(5.0,15.0)",
+          "category": "float"
+        },
+        "_ScaleRatioA": {
+          "type": "float",
+          "category": "other"
+        },
+        "_ScaleRatioB": {
+          "type": "float",
+          "category": "other"
+        },
+        "_ScaleRatioC": {
+          "type": "float",
+          "category": "other"
+        },
+        "_ScaleX": {
+          "type": "float",
+          "category": "other"
+        },
+        "_ScaleY": {
+          "type": "float",
+          "category": "other"
+        },
+        "_ShaderFlags": {
+          "type": "float",
+          "category": "other"
+        },
+        "_Sharpness": {
+          "type": "Range(-1,1)",
+          "category": "float"
+        },
+        "_SpecularColor": {
+          "type": "Color",
+          "category": "color"
+        },
+        "_SpecularPower": {
+          "type": "Range(0,4)",
+          "category": "float"
+        },
+        "_Stencil": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_StencilComp": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_StencilOp": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_StencilReadMask": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_StencilWriteMask": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_TextureHeight": {
+          "type": "float",
+          "category": "other"
+        },
+        "_TextureWidth": {
+          "type": "float",
+          "category": "other"
+        },
+        "_UnderlayColor": {
+          "type": "Color",
+          "category": "color"
+        },
+        "_UnderlayDilate": {
+          "type": "Range(-1,1)",
+          "category": "float"
+        },
+        "_UnderlayOffsetX": {
+          "type": "Range(-1,1)",
+          "category": "float"
+        },
+        "_UnderlayOffsetY": {
+          "type": "Range(-1,1)",
+          "category": "float"
+        },
+        "_UnderlaySoftness": {
+          "type": "Range(0,1)",
+          "category": "float"
+        },
+        "_VertexOffsetX": {
+          "type": "float",
+          "category": "other"
+        },
+        "_VertexOffsetY": {
+          "type": "float",
+          "category": "other"
+        },
+        "_WeightBold": {
+          "type": "float",
+          "category": "other"
+        },
+        "_WeightNormal": {
+          "type": "float",
+          "category": "other"
+        }
+      },
+      "stub_property_count": 66,
+      "contract_property_count": 66,
+      "stub_only_properties": [],
+      "reference_only_properties": []
+    },
+    "TextMeshPro/Distance Field (Surface)": {
+      "stub_file": "Assets/Shader/TextMeshPro_Distance Field (Surface).shader",
+      "category": "tmp",
+      "source_id": "com.unity.textmeshpro@3.2.0-pre.15/Assets/TextMesh Pro/Shaders/TMP_SDF-Surface.shader",
+      "source_sha256": "5dadb68b56429547918b392626e9af8fd5173936d20bb43cfca58dfa00947257",
+      "declared_keywords": [
+        "GLOW_ON"
+      ],
+      "properties": {
+        "_Bevel": {
+          "type": "Range(0,1)",
+          "category": "float"
+        },
+        "_BevelClamp": {
+          "type": "Range(0,1)",
+          "category": "float"
+        },
+        "_BevelOffset": {
+          "type": "Range(-0.5,0.5)",
+          "category": "float"
+        },
+        "_BevelRoundness": {
+          "type": "Range(0,1)",
+          "category": "float"
+        },
+        "_BevelWidth": {
+          "type": "Range(-.5,0.5)",
+          "category": "float"
+        },
+        "_BumpFace": {
+          "type": "Range(0,1)",
+          "category": "float"
+        },
+        "_BumpMap": {
+          "type": "2D",
+          "category": "tex"
+        },
+        "_BumpOutline": {
+          "type": "Range(0,1)",
+          "category": "float"
+        },
+        "_Cube": {
+          "type": "Cube",
+          "category": "tex"
+        },
+        "_CullMode": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_EnvMatrixRotation": {
+          "type": "vector",
+          "category": "other"
+        },
+        "_FaceColor": {
+          "type": "Color",
+          "category": "color"
+        },
+        "_FaceDilate": {
+          "type": "Range(-1,1)",
+          "category": "float"
+        },
+        "_FaceShininess": {
+          "type": "Range(0,1)",
+          "category": "float"
+        },
+        "_FaceTex": {
+          "type": "2D",
+          "category": "tex"
+        },
+        "_FaceUVSpeedX": {
+          "type": "Range(-5, 5)",
+          "category": "float"
+        },
+        "_FaceUVSpeedY": {
+          "type": "Range(-5, 5)",
+          "category": "float"
+        },
+        "_GlowColor": {
+          "type": "Color",
+          "category": "color"
+        },
+        "_GlowInner": {
+          "type": "Range(0,1)",
+          "category": "float"
+        },
+        "_GlowOffset": {
+          "type": "Range(-1,1)",
+          "category": "float"
+        },
+        "_GlowOuter": {
+          "type": "Range(0,1)",
+          "category": "float"
+        },
+        "_GlowPower": {
+          "type": "Range(1, 0)",
+          "category": "float"
+        },
+        "_GradientScale": {
+          "type": "float",
+          "category": "other"
+        },
+        "_MainTex": {
+          "type": "2D",
+          "category": "tex"
+        },
+        "_OutlineColor": {
+          "type": "Color",
+          "category": "color"
+        },
+        "_OutlineShininess": {
+          "type": "Range(0,1)",
+          "category": "float"
+        },
+        "_OutlineSoftness": {
+          "type": "Range(0,1)",
+          "category": "float"
+        },
+        "_OutlineTex": {
+          "type": "2D",
+          "category": "tex"
+        },
+        "_OutlineUVSpeedX": {
+          "type": "Range(-5, 5)",
+          "category": "float"
+        },
+        "_OutlineUVSpeedY": {
+          "type": "Range(-5, 5)",
+          "category": "float"
+        },
+        "_OutlineWidth": {
+          "type": "Range(0, 1)",
+          "category": "float"
+        },
+        "_PerspectiveFilter": {
+          "type": "Range(0, 1)",
+          "category": "float"
+        },
+        "_ReflectFaceColor": {
+          "type": "Color",
+          "category": "color"
+        },
+        "_ReflectOutlineColor": {
+          "type": "Color",
+          "category": "color"
+        },
+        "_ScaleRatioA": {
+          "type": "float",
+          "category": "other"
+        },
+        "_ScaleRatioB": {
+          "type": "float",
+          "category": "other"
+        },
+        "_ScaleRatioC": {
+          "type": "float",
+          "category": "other"
+        },
+        "_ScaleX": {
+          "type": "float",
+          "category": "other"
+        },
+        "_ScaleY": {
+          "type": "float",
+          "category": "other"
+        },
+        "_ShaderFlags": {
+          "type": "float",
+          "category": "other"
+        },
+        "_Sharpness": {
+          "type": "Range(-1,1)",
+          "category": "float"
+        },
+        "_SpecColor": {
+          "type": "Color",
+          "category": "color"
+        },
+        "_TextureHeight": {
+          "type": "float",
+          "category": "other"
+        },
+        "_TextureWidth": {
+          "type": "float",
+          "category": "other"
+        },
+        "_VertexOffsetX": {
+          "type": "float",
+          "category": "other"
+        },
+        "_VertexOffsetY": {
+          "type": "float",
+          "category": "other"
+        },
+        "_WeightBold": {
+          "type": "float",
+          "category": "other"
+        },
+        "_WeightNormal": {
+          "type": "float",
+          "category": "other"
+        }
+      },
+      "stub_property_count": 48,
+      "contract_property_count": 48,
+      "stub_only_properties": [],
+      "reference_only_properties": []
+    },
+    "TextMeshPro/Mobile/Distance Field": {
+      "stub_file": "Assets/Shader/TextMeshPro_Mobile_Distance Field.shader",
+      "category": "tmp",
+      "source_id": "com.unity.textmeshpro@3.2.0-pre.15/Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile.shader",
+      "source_sha256": "44c39aabc7e88e7e1feffc1880df754f4adf86b62e9512aa89e9d2d65171aff4",
+      "declared_keywords": [
+        "OUTLINE_ON",
+        "UNDERLAY_INNER",
+        "UNDERLAY_ON",
+        "UNITY_UI_ALPHACLIP",
+        "UNITY_UI_CLIP_RECT"
+      ],
+      "properties": {
+        "_ClipRect": {
+          "type": "vector",
+          "category": "other"
+        },
+        "_ColorMask": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_CullMode": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_FaceColor": {
+          "type": "Color",
+          "category": "color"
+        },
+        "_FaceDilate": {
+          "type": "Range(-1,1)",
+          "category": "float"
+        },
+        "_GradientScale": {
+          "type": "float",
+          "category": "other"
+        },
+        "_MainTex": {
+          "type": "2D",
+          "category": "tex"
+        },
+        "_MaskSoftnessX": {
+          "type": "float",
+          "category": "other"
+        },
+        "_MaskSoftnessY": {
+          "type": "float",
+          "category": "other"
+        },
+        "_OutlineColor": {
+          "type": "Color",
+          "category": "color"
+        },
+        "_OutlineSoftness": {
+          "type": "Range(0,1)",
+          "category": "float"
+        },
+        "_OutlineWidth": {
+          "type": "Range(0,1)",
+          "category": "float"
+        },
+        "_PerspectiveFilter": {
+          "type": "Range(0, 1)",
+          "category": "float"
+        },
+        "_ScaleRatioA": {
+          "type": "float",
+          "category": "other"
+        },
+        "_ScaleRatioB": {
+          "type": "float",
+          "category": "other"
+        },
+        "_ScaleRatioC": {
+          "type": "float",
+          "category": "other"
+        },
+        "_ScaleX": {
+          "type": "float",
+          "category": "other"
+        },
+        "_ScaleY": {
+          "type": "float",
+          "category": "other"
+        },
+        "_ShaderFlags": {
+          "type": "float",
+          "category": "other"
+        },
+        "_Sharpness": {
+          "type": "Range(-1,1)",
+          "category": "float"
+        },
+        "_Stencil": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_StencilComp": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_StencilOp": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_StencilReadMask": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_StencilWriteMask": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_TextureHeight": {
+          "type": "float",
+          "category": "other"
+        },
+        "_TextureWidth": {
+          "type": "float",
+          "category": "other"
+        },
+        "_UnderlayColor": {
+          "type": "Color",
+          "category": "color"
+        },
+        "_UnderlayDilate": {
+          "type": "Range(-1,1)",
+          "category": "float"
+        },
+        "_UnderlayOffsetX": {
+          "type": "Range(-1,1)",
+          "category": "float"
+        },
+        "_UnderlayOffsetY": {
+          "type": "Range(-1,1)",
+          "category": "float"
+        },
+        "_UnderlaySoftness": {
+          "type": "Range(0,1)",
+          "category": "float"
+        },
+        "_VertexOffsetX": {
+          "type": "float",
+          "category": "other"
+        },
+        "_VertexOffsetY": {
+          "type": "float",
+          "category": "other"
+        },
+        "_WeightBold": {
+          "type": "float",
+          "category": "other"
+        },
+        "_WeightNormal": {
+          "type": "float",
+          "category": "other"
+        }
+      },
+      "stub_property_count": 36,
+      "contract_property_count": 36,
+      "stub_only_properties": [],
+      "reference_only_properties": []
+    },
+    "TextMeshPro/Mobile/Distance Field (Surface)": {
+      "stub_file": "Assets/Shader/TextMeshPro_Mobile_Distance Field (Surface).shader",
+      "category": "tmp",
+      "source_id": "com.unity.textmeshpro@3.2.0-pre.15/Assets/TextMesh Pro/Shaders/TMP_SDF-Surface-Mobile.shader",
+      "source_sha256": "f9fae5906dd37d89298338953294459975de58a5421e68dd9e82a79794b95509",
+      "declared_keywords": [
+        "GLOW_ON"
+      ],
+      "properties": {
+        "_CullMode": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_FaceColor": {
+          "type": "Color",
+          "category": "color"
+        },
+        "_FaceDilate": {
+          "type": "Range(-1,1)",
+          "category": "float"
+        },
+        "_FaceTex": {
+          "type": "2D",
+          "category": "tex"
+        },
+        "_GlowColor": {
+          "type": "Color",
+          "category": "color"
+        },
+        "_GlowInner": {
+          "type": "Range(0,1)",
+          "category": "float"
+        },
+        "_GlowOffset": {
+          "type": "Range(-1,1)",
+          "category": "float"
+        },
+        "_GlowOuter": {
+          "type": "Range(0,1)",
+          "category": "float"
+        },
+        "_GlowPower": {
+          "type": "Range(1, 0)",
+          "category": "float"
+        },
+        "_GradientScale": {
+          "type": "float",
+          "category": "other"
+        },
+        "_MainTex": {
+          "type": "2D",
+          "category": "tex"
+        },
+        "_OutlineColor": {
+          "type": "Color",
+          "category": "color"
+        },
+        "_OutlineSoftness": {
+          "type": "Range(0,1)",
+          "category": "float"
+        },
+        "_OutlineTex": {
+          "type": "2D",
+          "category": "tex"
+        },
+        "_OutlineWidth": {
+          "type": "Range(0, 1)",
+          "category": "float"
+        },
+        "_PerspectiveFilter": {
+          "type": "Range(0, 1)",
+          "category": "float"
+        },
+        "_ScaleRatioA": {
+          "type": "float",
+          "category": "other"
+        },
+        "_ScaleRatioB": {
+          "type": "float",
+          "category": "other"
+        },
+        "_ScaleRatioC": {
+          "type": "float",
+          "category": "other"
+        },
+        "_ScaleX": {
+          "type": "float",
+          "category": "other"
+        },
+        "_ScaleY": {
+          "type": "float",
+          "category": "other"
+        },
+        "_ShaderFlags": {
+          "type": "float",
+          "category": "other"
+        },
+        "_Sharpness": {
+          "type": "Range(-1,1)",
+          "category": "float"
+        },
+        "_TextureHeight": {
+          "type": "float",
+          "category": "other"
+        },
+        "_TextureWidth": {
+          "type": "float",
+          "category": "other"
+        },
+        "_VertexOffsetX": {
+          "type": "float",
+          "category": "other"
+        },
+        "_VertexOffsetY": {
+          "type": "float",
+          "category": "other"
+        },
+        "_WeightBold": {
+          "type": "float",
+          "category": "other"
+        },
+        "_WeightNormal": {
+          "type": "float",
+          "category": "other"
+        }
+      },
+      "stub_property_count": 29,
+      "contract_property_count": 29,
+      "stub_only_properties": [],
+      "reference_only_properties": []
+    },
+    "TextMeshPro/Mobile/Distance Field - 2 Pass": {
+      "stub_file": "Assets/Shader/TextMeshPro_Mobile_Distance Field - 2 Pass.shader",
+      "category": "tmp",
+      "source_id": "com.unity.textmeshpro@3.2.0-pre.15/Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile-2-Pass.shader",
+      "source_sha256": "4bc2db64befbd0e37e23539f21096ad2fcd9d61b36d2174d208a7d831a0883f7",
+      "declared_keywords": [
+        "OUTLINE_ON",
+        "UNDERLAY_INNER",
+        "UNDERLAY_ON",
+        "UNITY_UI_ALPHACLIP",
+        "UNITY_UI_CLIP_RECT"
+      ],
+      "properties": {
+        "_ClipRect": {
+          "type": "vector",
+          "category": "other"
+        },
+        "_ColorMask": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_CullMode": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_FaceColor": {
+          "type": "Color",
+          "category": "color"
+        },
+        "_FaceDilate": {
+          "type": "Range(-1,1)",
+          "category": "float"
+        },
+        "_GradientScale": {
+          "type": "float",
+          "category": "other"
+        },
+        "_MainTex": {
+          "type": "2D",
+          "category": "tex"
+        },
+        "_MaskSoftnessX": {
+          "type": "float",
+          "category": "other"
+        },
+        "_MaskSoftnessY": {
+          "type": "float",
+          "category": "other"
+        },
+        "_OutlineColor": {
+          "type": "Color",
+          "category": "color"
+        },
+        "_OutlineSoftness": {
+          "type": "Range(0,1)",
+          "category": "float"
+        },
+        "_OutlineWidth": {
+          "type": "Range(0,1)",
+          "category": "float"
+        },
+        "_PerspectiveFilter": {
+          "type": "Range(0, 1)",
+          "category": "float"
+        },
+        "_ScaleRatioA": {
+          "type": "float",
+          "category": "other"
+        },
+        "_ScaleRatioB": {
+          "type": "float",
+          "category": "other"
+        },
+        "_ScaleRatioC": {
+          "type": "float",
+          "category": "other"
+        },
+        "_ScaleX": {
+          "type": "float",
+          "category": "other"
+        },
+        "_ScaleY": {
+          "type": "float",
+          "category": "other"
+        },
+        "_ShaderFlags": {
+          "type": "float",
+          "category": "other"
+        },
+        "_Sharpness": {
+          "type": "Range(-1,1)",
+          "category": "float"
+        },
+        "_Stencil": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_StencilComp": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_StencilOp": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_StencilReadMask": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_StencilWriteMask": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_TextureHeight": {
+          "type": "float",
+          "category": "other"
+        },
+        "_TextureWidth": {
+          "type": "float",
+          "category": "other"
+        },
+        "_UnderlayColor": {
+          "type": "Color",
+          "category": "color"
+        },
+        "_UnderlayDilate": {
+          "type": "Range(-1,1)",
+          "category": "float"
+        },
+        "_UnderlayOffsetX": {
+          "type": "Range(-1,1)",
+          "category": "float"
+        },
+        "_UnderlayOffsetY": {
+          "type": "Range(-1,1)",
+          "category": "float"
+        },
+        "_UnderlaySoftness": {
+          "type": "Range(0,1)",
+          "category": "float"
+        },
+        "_VertexOffsetX": {
+          "type": "float",
+          "category": "other"
+        },
+        "_VertexOffsetY": {
+          "type": "float",
+          "category": "other"
+        },
+        "_WeightBold": {
+          "type": "float",
+          "category": "other"
+        },
+        "_WeightNormal": {
+          "type": "float",
+          "category": "other"
+        }
+      },
+      "stub_property_count": 36,
+      "contract_property_count": 36,
+      "stub_only_properties": [],
+      "reference_only_properties": []
+    },
+    "TextMeshPro/Mobile/Distance Field - Masking": {
+      "stub_file": "Assets/Shader/TextMeshPro_Mobile_Distance Field - Masking.shader",
+      "category": "tmp",
+      "source_id": "com.unity.textmeshpro@3.2.0-pre.15/Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile Masking.shader",
+      "source_sha256": "41cff58473557bf760d03513a8c098f43a24e4eeb4c8ccd7d828c045a338a9ed",
+      "declared_keywords": [
+        "OUTLINE_ON",
+        "UNDERLAY_INNER",
+        "UNDERLAY_ON",
+        "UNITY_UI_ALPHACLIP",
+        "UNITY_UI_CLIP_RECT"
+      ],
+      "properties": {
+        "_ClipRect": {
+          "type": "vector",
+          "category": "other"
+        },
+        "_ColorMask": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_CullMode": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_FaceColor": {
+          "type": "Color",
+          "category": "color"
+        },
+        "_FaceDilate": {
+          "type": "Range(-1,1)",
+          "category": "float"
+        },
+        "_GradientScale": {
+          "type": "float",
+          "category": "other"
+        },
+        "_MainTex": {
+          "type": "2D",
+          "category": "tex"
+        },
+        "_MaskEdgeColor": {
+          "type": "Color",
+          "category": "color"
+        },
+        "_MaskEdgeSoftness": {
+          "type": "Range(0, 1)",
+          "category": "float"
+        },
+        "_MaskInverse": {
+          "type": "float",
+          "category": "other"
+        },
+        "_MaskSoftnessX": {
+          "type": "float",
+          "category": "other"
+        },
+        "_MaskSoftnessY": {
+          "type": "float",
+          "category": "other"
+        },
+        "_MaskTex": {
+          "type": "2D",
+          "category": "tex"
+        },
+        "_MaskWipeControl": {
+          "type": "Range(0, 1)",
+          "category": "float"
+        },
+        "_OutlineColor": {
+          "type": "Color",
+          "category": "color"
+        },
+        "_OutlineSoftness": {
+          "type": "Range(0,1)",
+          "category": "float"
+        },
+        "_OutlineWidth": {
+          "type": "Range(0,1)",
+          "category": "float"
+        },
+        "_PerspectiveFilter": {
+          "type": "Range(0, 1)",
+          "category": "float"
+        },
+        "_ScaleRatioA": {
+          "type": "float",
+          "category": "other"
+        },
+        "_ScaleRatioB": {
+          "type": "float",
+          "category": "other"
+        },
+        "_ScaleRatioC": {
+          "type": "float",
+          "category": "other"
+        },
+        "_ScaleX": {
+          "type": "float",
+          "category": "other"
+        },
+        "_ScaleY": {
+          "type": "float",
+          "category": "other"
+        },
+        "_ShaderFlags": {
+          "type": "float",
+          "category": "other"
+        },
+        "_Sharpness": {
+          "type": "Range(-1,1)",
+          "category": "float"
+        },
+        "_Stencil": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_StencilComp": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_StencilOp": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_StencilReadMask": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_StencilWriteMask": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_TextureHeight": {
+          "type": "float",
+          "category": "other"
+        },
+        "_TextureWidth": {
+          "type": "float",
+          "category": "other"
+        },
+        "_UnderlayColor": {
+          "type": "Color",
+          "category": "color"
+        },
+        "_UnderlayDilate": {
+          "type": "Range(-1,1)",
+          "category": "float"
+        },
+        "_UnderlayOffsetX": {
+          "type": "Range(-1,1)",
+          "category": "float"
+        },
+        "_UnderlayOffsetY": {
+          "type": "Range(-1,1)",
+          "category": "float"
+        },
+        "_UnderlaySoftness": {
+          "type": "Range(0,1)",
+          "category": "float"
+        },
+        "_VertexOffsetX": {
+          "type": "float",
+          "category": "other"
+        },
+        "_VertexOffsetY": {
+          "type": "float",
+          "category": "other"
+        },
+        "_WeightBold": {
+          "type": "float",
+          "category": "other"
+        },
+        "_WeightNormal": {
+          "type": "float",
+          "category": "other"
+        }
+      },
+      "stub_property_count": 41,
+      "contract_property_count": 41,
+      "stub_only_properties": [],
+      "reference_only_properties": []
+    },
+    "TextMeshPro/Mobile/Distance Field Overlay": {
+      "stub_file": "Assets/Shader/TextMeshPro_Mobile_Distance Field Overlay.shader",
+      "category": "tmp",
+      "source_id": "com.unity.textmeshpro@3.2.0-pre.15/Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile Overlay.shader",
+      "source_sha256": "fb286386d0592ce6d63eb736f180b4b0f638ec538b0855aa54767a438ebd1173",
+      "declared_keywords": [
+        "OUTLINE_ON",
+        "UNDERLAY_INNER",
+        "UNDERLAY_ON",
+        "UNITY_UI_ALPHACLIP",
+        "UNITY_UI_CLIP_RECT"
+      ],
+      "properties": {
+        "_ClipRect": {
+          "type": "vector",
+          "category": "other"
+        },
+        "_ColorMask": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_CullMode": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_FaceColor": {
+          "type": "Color",
+          "category": "color"
+        },
+        "_FaceDilate": {
+          "type": "Range(-1,1)",
+          "category": "float"
+        },
+        "_GradientScale": {
+          "type": "float",
+          "category": "other"
+        },
+        "_MainTex": {
+          "type": "2D",
+          "category": "tex"
+        },
+        "_MaskSoftnessX": {
+          "type": "float",
+          "category": "other"
+        },
+        "_MaskSoftnessY": {
+          "type": "float",
+          "category": "other"
+        },
+        "_OutlineColor": {
+          "type": "Color",
+          "category": "color"
+        },
+        "_OutlineSoftness": {
+          "type": "Range(0,1)",
+          "category": "float"
+        },
+        "_OutlineWidth": {
+          "type": "Range(0,1)",
+          "category": "float"
+        },
+        "_PerspectiveFilter": {
+          "type": "Range(0, 1)",
+          "category": "float"
+        },
+        "_ScaleRatioA": {
+          "type": "float",
+          "category": "other"
+        },
+        "_ScaleRatioB": {
+          "type": "float",
+          "category": "other"
+        },
+        "_ScaleRatioC": {
+          "type": "float",
+          "category": "other"
+        },
+        "_ScaleX": {
+          "type": "float",
+          "category": "other"
+        },
+        "_ScaleY": {
+          "type": "float",
+          "category": "other"
+        },
+        "_ShaderFlags": {
+          "type": "float",
+          "category": "other"
+        },
+        "_Sharpness": {
+          "type": "Range(-1,1)",
+          "category": "float"
+        },
+        "_Stencil": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_StencilComp": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_StencilOp": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_StencilReadMask": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_StencilWriteMask": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_TextureHeight": {
+          "type": "float",
+          "category": "other"
+        },
+        "_TextureWidth": {
+          "type": "float",
+          "category": "other"
+        },
+        "_UnderlayColor": {
+          "type": "Color",
+          "category": "color"
+        },
+        "_UnderlayDilate": {
+          "type": "Range(-1,1)",
+          "category": "float"
+        },
+        "_UnderlayOffsetX": {
+          "type": "Range(-1,1)",
+          "category": "float"
+        },
+        "_UnderlayOffsetY": {
+          "type": "Range(-1,1)",
+          "category": "float"
+        },
+        "_UnderlaySoftness": {
+          "type": "Range(0,1)",
+          "category": "float"
+        },
+        "_VertexOffsetX": {
+          "type": "float",
+          "category": "other"
+        },
+        "_VertexOffsetY": {
+          "type": "float",
+          "category": "other"
+        },
+        "_WeightBold": {
+          "type": "float",
+          "category": "other"
+        },
+        "_WeightNormal": {
+          "type": "float",
+          "category": "other"
+        }
+      },
+      "stub_property_count": 36,
+      "contract_property_count": 36,
+      "stub_only_properties": [],
+      "reference_only_properties": []
+    },
+    "TextMeshPro/SRP/TMP_SDF-HDRP LIT": {
+      "stub_file": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shader",
+      "category": "tmp_srp",
+      "source_id": "com.unity.textmeshpro@3.2.0-pre.15/Assets/TextMesh Pro/Shaders/TMP_SDF-HDRP LIT.shadergraph",
+      "source_sha256": "bf68062f68b38b588abd1c354f64e905f824d9a2c47f92ebdd70a32989eb2097",
+      "declared_keywords": [],
+      "properties": {
+        "_Ambient": {
+          "type": "Vector1ShaderProperty",
+          "category": "float"
+        },
+        "_BevelAmount": {
+          "type": "Vector1ShaderProperty",
+          "category": "float"
+        },
+        "_BevelClamp": {
+          "type": "Vector1ShaderProperty",
+          "category": "float"
+        },
+        "_BevelOffset": {
+          "type": "Vector1ShaderProperty",
+          "category": "float"
+        },
+        "_BevelRoundness": {
+          "type": "Vector1ShaderProperty",
+          "category": "float"
+        },
+        "_BevelType": {
+          "type": "BooleanShaderProperty",
+          "category": "float"
+        },
+        "_BevelWidth": {
+          "type": "Vector1ShaderProperty",
+          "category": "float"
+        },
+        "_Diffuse": {
+          "type": "Vector1ShaderProperty",
+          "category": "float"
+        },
+        "_FaceColor": {
+          "type": "ColorShaderProperty",
+          "category": "color"
+        },
+        "_FaceTex": {
+          "type": "Texture2DShaderProperty",
+          "category": "tex"
+        },
+        "_FaceText_ST": {
+          "type": "Vector4ShaderProperty",
+          "category": "vector"
+        },
+        "_FaceUVSpeed": {
+          "type": "Vector2ShaderProperty",
+          "category": "vector"
+        },
+        "_GradientScale": {
+          "type": "Vector1ShaderProperty",
+          "category": "float"
+        },
+        "_IsoPerimeter": {
+          "type": "Vector4ShaderProperty",
+          "category": "vector"
+        },
+        "_LightAngle": {
+          "type": "Vector1ShaderProperty",
+          "category": "float"
+        },
+        "_MainTex": {
+          "type": "Texture2DShaderProperty",
+          "category": "tex"
+        },
+        "_OutlineColor1": {
+          "type": "ColorShaderProperty",
+          "category": "color"
+        },
+        "_OutlineColor2": {
+          "type": "ColorShaderProperty",
+          "category": "color"
+        },
+        "_OutlineColor3": {
+          "type": "ColorShaderProperty",
+          "category": "color"
+        },
+        "_OutlineMode": {
+          "type": "BooleanShaderProperty",
+          "category": "float"
+        },
+        "_OutlineOffset1": {
+          "type": "Vector2ShaderProperty",
+          "category": "vector"
+        },
+        "_OutlineOffset2": {
+          "type": "Vector2ShaderProperty",
+          "category": "vector"
+        },
+        "_OutlineOffset3": {
+          "type": "Vector2ShaderProperty",
+          "category": "vector"
+        },
+        "_OutlineTex": {
+          "type": "Texture2DShaderProperty",
+          "category": "tex"
+        },
+        "_OutlineTex_ST": {
+          "type": "Vector4ShaderProperty",
+          "category": "vector"
+        },
+        "_OutlineUVSpeed": {
+          "type": "Vector2ShaderProperty",
+          "category": "vector"
+        },
+        "_Reflectivity": {
+          "type": "Vector1ShaderProperty",
+          "category": "float"
+        },
+        "_ScaleRatioA": {
+          "type": "Vector1ShaderProperty",
+          "category": "float"
+        },
+        "_Softness": {
+          "type": "Vector4ShaderProperty",
+          "category": "vector"
+        },
+        "_SpecularColor": {
+          "type": "ColorShaderProperty",
+          "category": "color"
+        },
+        "_SpecularPower": {
+          "type": "Vector1ShaderProperty",
+          "category": "float"
+        },
+        "_UnderlayColor": {
+          "type": "ColorShaderProperty",
+          "category": "color"
+        },
+        "_UnderlayDilate": {
+          "type": "Vector1ShaderProperty",
+          "category": "float"
+        },
+        "_UnderlayOffset": {
+          "type": "Vector2ShaderProperty",
+          "category": "vector"
+        },
+        "_UnderlaySoftness": {
+          "type": "Vector1ShaderProperty",
+          "category": "float"
+        }
+      },
+      "stub_property_count": 35,
+      "contract_property_count": 35,
+      "stub_only_properties": [],
+      "reference_only_properties": [],
+      "graph_keyword_count": 0
+    },
+    "TextMeshPro/SRP/TMP_SDF-HDRP UNLIT": {
+      "stub_file": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shader",
+      "category": "tmp_srp",
+      "source_id": "com.unity.textmeshpro@3.2.0-pre.15/Assets/TextMesh Pro/Shaders/TMP_SDF-HDRP UNLIT.shadergraph",
+      "source_sha256": "8a969c2d775079cce4e1c45d5eb6d3964b27d44dc884178363050c74fd5e9742",
+      "declared_keywords": [],
+      "properties": {
+        "_Ambient": {
+          "type": "Vector1ShaderProperty",
+          "category": "float"
+        },
+        "_BevelAmount": {
+          "type": "Vector1ShaderProperty",
+          "category": "float"
+        },
+        "_BevelClamp": {
+          "type": "Vector1ShaderProperty",
+          "category": "float"
+        },
+        "_BevelOffset": {
+          "type": "Vector1ShaderProperty",
+          "category": "float"
+        },
+        "_BevelRoundness": {
+          "type": "Vector1ShaderProperty",
+          "category": "float"
+        },
+        "_BevelType": {
+          "type": "BooleanShaderProperty",
+          "category": "float"
+        },
+        "_BevelWidth": {
+          "type": "Vector1ShaderProperty",
+          "category": "float"
+        },
+        "_Diffuse": {
+          "type": "Vector1ShaderProperty",
+          "category": "float"
+        },
+        "_FaceColor": {
+          "type": "ColorShaderProperty",
+          "category": "color"
+        },
+        "_FaceTex": {
+          "type": "Texture2DShaderProperty",
+          "category": "tex"
+        },
+        "_FaceTex_ST": {
+          "type": "Vector4ShaderProperty",
+          "category": "vector"
+        },
+        "_FaceUVSpeed": {
+          "type": "Vector2ShaderProperty",
+          "category": "vector"
+        },
+        "_GradientScale": {
+          "type": "Vector1ShaderProperty",
+          "category": "float"
+        },
+        "_IsoPerimeter": {
+          "type": "Vector4ShaderProperty",
+          "category": "vector"
+        },
+        "_LightAngle": {
+          "type": "Vector1ShaderProperty",
+          "category": "float"
+        },
+        "_MainTex": {
+          "type": "Texture2DShaderProperty",
+          "category": "tex"
+        },
+        "_OutlineColor1": {
+          "type": "ColorShaderProperty",
+          "category": "color"
+        },
+        "_OutlineColor2": {
+          "type": "ColorShaderProperty",
+          "category": "color"
+        },
+        "_OutlineColor3": {
+          "type": "ColorShaderProperty",
+          "category": "color"
+        },
+        "_OutlineMode": {
+          "type": "BooleanShaderProperty",
+          "category": "float"
+        },
+        "_OutlineOffset1": {
+          "type": "Vector2ShaderProperty",
+          "category": "vector"
+        },
+        "_OutlineOffset2": {
+          "type": "Vector2ShaderProperty",
+          "category": "vector"
+        },
+        "_OutlineOffset3": {
+          "type": "Vector2ShaderProperty",
+          "category": "vector"
+        },
+        "_OutlineTex": {
+          "type": "Texture2DShaderProperty",
+          "category": "tex"
+        },
+        "_OutlineTex_ST": {
+          "type": "Vector4ShaderProperty",
+          "category": "vector"
+        },
+        "_OutlineUVSpeed": {
+          "type": "Vector2ShaderProperty",
+          "category": "vector"
+        },
+        "_Reflectivity": {
+          "type": "Vector1ShaderProperty",
+          "category": "float"
+        },
+        "_ScaleRatioA": {
+          "type": "Vector1ShaderProperty",
+          "category": "float"
+        },
+        "_Softness": {
+          "type": "Vector4ShaderProperty",
+          "category": "vector"
+        },
+        "_SpecularColor": {
+          "type": "ColorShaderProperty",
+          "category": "color"
+        },
+        "_SpecularPower": {
+          "type": "Vector1ShaderProperty",
+          "category": "float"
+        },
+        "_UnderlayColor": {
+          "type": "ColorShaderProperty",
+          "category": "color"
+        },
+        "_UnderlayDilate": {
+          "type": "Vector1ShaderProperty",
+          "category": "float"
+        },
+        "_UnderlayOffset": {
+          "type": "Vector2ShaderProperty",
+          "category": "vector"
+        },
+        "_UnderlaySoftness": {
+          "type": "Vector1ShaderProperty",
+          "category": "float"
+        }
+      },
+      "stub_property_count": 35,
+      "contract_property_count": 35,
+      "stub_only_properties": [],
+      "reference_only_properties": [],
+      "graph_keyword_count": 0
+    },
+    "TextMeshPro/SRP/TMP_SDF-URP Lit": {
+      "stub_file": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shader",
+      "category": "tmp_srp",
+      "source_id": "com.unity.textmeshpro@3.2.0-pre.15/Assets/TextMesh Pro/Shaders/TMP_SDF-URP Lit.shadergraph",
+      "source_sha256": "e0148ce8e5904232a4e711376a45b7af2a007fb9690c5a69c1cb4952a696cdbf",
+      "declared_keywords": [],
+      "properties": {
+        "_Ambient": {
+          "type": "Vector1ShaderProperty",
+          "category": "float"
+        },
+        "_BevelAmount": {
+          "type": "Vector1ShaderProperty",
+          "category": "float"
+        },
+        "_BevelClamp": {
+          "type": "Vector1ShaderProperty",
+          "category": "float"
+        },
+        "_BevelOffset": {
+          "type": "Vector1ShaderProperty",
+          "category": "float"
+        },
+        "_BevelRoundness": {
+          "type": "Vector1ShaderProperty",
+          "category": "float"
+        },
+        "_BevelType": {
+          "type": "BooleanShaderProperty",
+          "category": "float"
+        },
+        "_BevelWidth": {
+          "type": "Vector1ShaderProperty",
+          "category": "float"
+        },
+        "_Diffuse": {
+          "type": "Vector1ShaderProperty",
+          "category": "float"
+        },
+        "_FaceColor": {
+          "type": "ColorShaderProperty",
+          "category": "color"
+        },
+        "_FaceTex": {
+          "type": "Texture2DShaderProperty",
+          "category": "tex"
+        },
+        "_FaceTex_ST": {
+          "type": "Vector4ShaderProperty",
+          "category": "vector"
+        },
+        "_FaceUVSpeed": {
+          "type": "Vector2ShaderProperty",
+          "category": "vector"
+        },
+        "_GradientScale": {
+          "type": "Vector1ShaderProperty",
+          "category": "float"
+        },
+        "_IsoPerimeter": {
+          "type": "Vector4ShaderProperty",
+          "category": "vector"
+        },
+        "_LightAngle": {
+          "type": "Vector1ShaderProperty",
+          "category": "float"
+        },
+        "_MainTex": {
+          "type": "Texture2DShaderProperty",
+          "category": "tex"
+        },
+        "_OutlineColor1": {
+          "type": "ColorShaderProperty",
+          "category": "color"
+        },
+        "_OutlineColor2": {
+          "type": "ColorShaderProperty",
+          "category": "color"
+        },
+        "_OutlineColor3": {
+          "type": "ColorShaderProperty",
+          "category": "color"
+        },
+        "_OutlineMode": {
+          "type": "BooleanShaderProperty",
+          "category": "float"
+        },
+        "_OutlineOffset1": {
+          "type": "Vector2ShaderProperty",
+          "category": "vector"
+        },
+        "_OutlineOffset2": {
+          "type": "Vector2ShaderProperty",
+          "category": "vector"
+        },
+        "_OutlineOffset3": {
+          "type": "Vector2ShaderProperty",
+          "category": "vector"
+        },
+        "_OutlineTex": {
+          "type": "Texture2DShaderProperty",
+          "category": "tex"
+        },
+        "_OutlineTex_ST": {
+          "type": "Vector4ShaderProperty",
+          "category": "vector"
+        },
+        "_OutlineUVSpeed": {
+          "type": "Vector2ShaderProperty",
+          "category": "vector"
+        },
+        "_QueueControl": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_QueueOffset": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_Reflectivity": {
+          "type": "Vector1ShaderProperty",
+          "category": "float"
+        },
+        "_ScaleRatioA": {
+          "type": "Vector1ShaderProperty",
+          "category": "float"
+        },
+        "_Softness": {
+          "type": "Vector4ShaderProperty",
+          "category": "vector"
+        },
+        "_SpecularColor": {
+          "type": "ColorShaderProperty",
+          "category": "color"
+        },
+        "_SpecularPower": {
+          "type": "Vector1ShaderProperty",
+          "category": "float"
+        },
+        "_UnderlayColor": {
+          "type": "ColorShaderProperty",
+          "category": "color"
+        },
+        "_UnderlayDilate": {
+          "type": "Vector1ShaderProperty",
+          "category": "float"
+        },
+        "_UnderlayOffset": {
+          "type": "Vector2ShaderProperty",
+          "category": "vector"
+        },
+        "_UnderlaySoftness": {
+          "type": "Vector1ShaderProperty",
+          "category": "float"
+        },
+        "unity_Lightmaps": {
+          "type": "2DArray",
+          "category": "tex"
+        },
+        "unity_LightmapsInd": {
+          "type": "2DArray",
+          "category": "tex"
+        },
+        "unity_ShadowMasks": {
+          "type": "2DArray",
+          "category": "tex"
+        }
+      },
+      "stub_property_count": 40,
+      "contract_property_count": 40,
+      "stub_only_properties": [
+        "_QueueControl",
+        "_QueueOffset",
+        "unity_Lightmaps",
+        "unity_LightmapsInd",
+        "unity_ShadowMasks"
+      ],
+      "reference_only_properties": [],
+      "graph_keyword_count": 0
+    },
+    "TextMeshPro/Sprite": {
+      "stub_file": "Assets/Shader/TextMeshPro_Sprite.shader",
+      "category": "tmp",
+      "source_id": "com.unity.textmeshpro@3.2.0-pre.15/Assets/TextMesh Pro/Shaders/TMP_Sprite.shader",
+      "source_sha256": "af669bb9ae136c8099f8e0a94a6933fd2f1e1fb0a6842129939a319fab4b8dbb",
+      "declared_keywords": [
+        "UNITY_UI_ALPHACLIP",
+        "UNITY_UI_CLIP_RECT"
+      ],
+      "properties": {
+        "_ClipRect": {
+          "type": "vector",
+          "category": "other"
+        },
+        "_Color": {
+          "type": "Color",
+          "category": "color"
+        },
+        "_ColorMask": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_CullMode": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_MainTex": {
+          "type": "2D",
+          "category": "tex"
+        },
+        "_Stencil": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_StencilComp": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_StencilOp": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_StencilReadMask": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_StencilWriteMask": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_UseUIAlphaClip": {
+          "type": "Float",
+          "category": "float"
+        }
+      },
+      "stub_property_count": 11,
+      "contract_property_count": 11,
+      "stub_only_properties": [],
+      "reference_only_properties": []
+    },
+    "UI/HeartSaturation": {
+      "stub_file": "Assets/Shader/UI_HeartSaturation.shader",
+      "category": "custom",
+      "source_id": "custom:original-stub-properties-only",
+      "source_sha256": null,
+      "declared_keywords": [],
+      "properties": {
+        "_Color": {
+          "type": "Vector",
+          "category": "vector"
+        },
+        "_ColorMask": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_MainTex": {
+          "type": "2D",
+          "category": "tex"
+        },
+        "_Saturation": {
+          "type": "Range(0, 1)",
+          "category": "float"
+        },
+        "_Stencil": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_StencilComp": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_StencilOp": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_StencilReadMask": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_StencilWriteMask": {
+          "type": "Float",
+          "category": "float"
+        }
+      },
+      "stub_property_count": 9,
+      "contract_property_count": 9,
+      "stub_only_properties": [],
+      "reference_only_properties": []
+    },
+    "UI/Multiply": {
+      "stub_file": "Assets/Shader/UI_Multiply.shader",
+      "category": "custom",
+      "source_id": "custom:original-stub-properties-only",
+      "source_sha256": null,
+      "declared_keywords": [],
+      "properties": {
+        "_Color": {
+          "type": "Vector",
+          "category": "vector"
+        },
+        "_ColorMask": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_MainTex": {
+          "type": "2D",
+          "category": "tex"
+        },
+        "_Stencil": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_StencilComp": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_StencilOp": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_StencilReadMask": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_StencilWriteMask": {
+          "type": "Float",
+          "category": "float"
+        }
+      },
+      "stub_property_count": 8,
+      "contract_property_count": 8,
+      "stub_only_properties": [],
+      "reference_only_properties": []
+    },
+    "Universal Render Pipeline/2D/Sprite-Lit-Default": {
+      "stub_file": "Assets/Shader/Universal Render Pipeline_2D_Sprite-Lit-Default.shader",
+      "category": "unity_urp",
+      "source_id": "unity-6000.0.85f1/BuiltInPackages/com.unity.render-pipelines.universal/Shaders/2D/Sprite-Lit-Default.shader",
+      "source_sha256": "aa310810fd107305fa43fad0f73abbda0cc57125dcc102b866887d4a4c67a57d",
+      "declared_keywords": [
+        "DEBUG_DISPLAY",
+        "INSTANCING_ON",
+        "SKINNED_SPRITE"
+      ],
+      "properties": {
+        "_AlphaTex": {
+          "type": "2D",
+          "category": "tex"
+        },
+        "_Color": {
+          "type": "Color",
+          "category": "color"
+        },
+        "_EnableExternalAlpha": {
+          "type": "Float",
+          "category": "float"
+        },
+        "_MainTex": {
+          "type": "2D",
+          "category": "tex"
+        },
+        "_MaskTex": {
+          "type": "2D",
+          "category": "tex"
+        },
+        "_NormalMap": {
+          "type": "2D",
+          "category": "tex"
+        },
+        "_RendererColor": {
+          "type": "Color",
+          "category": "color"
+        },
+        "_ZWrite": {
+          "type": "Float",
+          "category": "float"
+        }
+      },
+      "stub_property_count": 8,
+      "contract_property_count": 8,
+      "stub_only_properties": [],
+      "reference_only_properties": []
+    }
+  }
+}

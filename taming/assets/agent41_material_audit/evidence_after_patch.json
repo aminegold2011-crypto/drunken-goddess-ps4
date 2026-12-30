@@ -1,0 +1,4257 @@
+{
+  "schema": "agent41-tam05-material-audit/1",
+  "contract": {
+    "schema": "agent41-tam05-shader-contract/1",
+    "sha256": "61ed75e0a09da95a18e2e397317b2717dacd7ae7650df4f60745c1c3713375d7",
+    "shader_count": 59,
+    "project_baseline": {
+      "unity": "6000.0.85f1 (ee7790f1426a)",
+      "unity_builtin_packages": {
+        "com.unity.render-pipelines.universal": "17.0.4",
+        "com.unity.render-pipelines.core": "17.0.4",
+        "com.unity.shadergraph": "17.0.4"
+      },
+      "spine_runtime": "EsotericSoftware/spine-runtimes branch 4.2 commit 0cc0803ea7003a51a1939b87262c8bedb4986494",
+      "textmeshpro": "com.unity.textmeshpro 3.2.0-pre.15 (tmp-3.2.0-pre.15.tgz sha256 31e8f4294c04c8d3e51f187afb310f7392e9d6c872f98aac2ab405795930c940)"
+    }
+  },
+  "summary": {
+    "shader_stubs": 59,
+    "shader_stubs_with_dummy_marker": 59,
+    "contract_shaders": 59,
+    "materials": 54,
+    "materials_with_resolved_shader": 54,
+    "materials_with_unresolved_shader": 0,
+    "unique_shaders_referenced_by_materials": 20,
+    "materials_with_keyword_changes": 0,
+    "materials_with_stale_properties": 29,
+    "materials_with_absent_declared_properties": 6,
+    "materials_with_property_category_mismatches": 0,
+    "total_stale_properties": 916,
+    "total_absent_declared_properties": 10,
+    "total_property_category_mismatches": 0,
+    "material_texture_refs_nonnull": 58,
+    "material_texture_refs_resolved": 58,
+    "unresolved_texture_guids": 0,
+    "missing_texture_files": 0,
+    "keyword_moves_valid_to_invalid": 0,
+    "keyword_moves_invalid_to_valid": 0,
+    "duplicate_guid_meta_entries": 0,
+    "error_issues": 0,
+    "warning_issues": 0
+  },
+  "cleanup_rules": [
+    {
+      "id": "R1-keyword-membership",
+      "rule": "A material keyword belongs in m_ValidKeywords iff the real upstream shader declares it with #pragma multi_compile / shader_feature (or a built-in shortcut keyword). Otherwise it belongs in m_InvalidKeywords.",
+      "action": "Reclassify list membership only; keep every enabled keyword in the union m_ValidKeywords + m_InvalidKeywords. Never add/remove enabled keywords.",
+      "implemented_by": "material_audit.py --apply"
+    },
+    {
+      "id": "R2-stale-saved-properties",
+      "rule": "Keys in m_SavedProperties not declared in the shader Properties block are stale leftovers from older shaders (Standard/URP/HDRP/full-TMP). Unity ignores them at render time, and they are original material provenance.",
+      "action": "Do not prune during compile/rendering repair. Leave untouched; only remove if a material is deliberately re-authored.",
+      "implemented_by": "audit only (no property deletion)"
+    },
+    {
+      "id": "R3-absent-declared-properties",
+      "rule": "Shader-declared Properties missing from m_SavedProperties simply use shader defaults (and _ST vectors are represented by m_TexEnvs scale/offset). This is valid Unity material serialization.",
+      "action": "No patch needed; informational only.",
+      "implemented_by": "audit only"
+    },
+    {
+      "id": "R4-custom-ui-shaders",
+      "rule": "UI/HeartSaturation and UI/Multiply have no upstream source; original export-stub Properties are the contract. HeartObedience_Mat/MultiplyMaterial carry legacy UI leftovers (_EnableExternalAlpha, _ZWrite float; _RendererColor color) not present in those Properties.",
+      "action": "Leave the saved values in the materials; do not add properties to the reconstructed shaders without original-shader evidence.",
+      "implemented_by": "audit only"
+    },
+    {
+      "id": "R5-spine-material-toggle",
+      "rule": "Spine _USE8NEIGHBOURHOOD_ON is a Property MaterialToggle expression, not a #pragma keyword in Spine 4.2 shaders; it must stay in m_InvalidKeywords.",
+      "action": "No change; already correctly classified in all 15 Spine materials.",
+      "implemented_by": "audit only"
+    },
+    {
+      "id": "R6-tmp-srp-keywords",
+      "rule": "TMP SRP .shadergraph files declare zero shader keywords; Boolean graph properties (_BevelType, _OutlineMode) are float properties. HDRP/URP global keywords on those materials are stale and belong in m_InvalidKeywords.",
+      "action": "Audit only; no material currently needs a TMP-SRP keyword move.",
+      "implemented_by": "audit only"
+    }
+  ],
+  "contract_issues": [
+    {
+      "severity": "info",
+      "code": "stub_vs_reference_property_differences",
+      "details": [
+        {
+          "shader": "TextMeshPro/SRP/TMP_SDF-URP Lit",
+          "category": "tmp_srp",
+          "stub_only_properties": [
+            "_QueueControl",
+            "_QueueOffset",
+            "unity_Lightmaps",
+            "unity_LightmapsInd",
+            "unity_ShadowMasks"
+          ],
+          "reference_only_properties": []
+        }
+      ]
+    }
+  ],
+  "patch_plan": {
+    "mode": "keyword-list-only",
+    "files": []
+  },
+  "materials": [
+    {
+      "path": "Assets/Material/HeartObedience_Mat.mat",
+      "name": "HeartObedience_Mat",
+      "sha256": "922f23cc55b7750e71aca7813b396d368a52cd4ef245afa88474d5f3e3342a74",
+      "bytes": 1153,
+      "bom": false,
+      "line_endings": "lf",
+      "shader_name": "UI/HeartSaturation",
+      "shader_guid": "cb43dff02dfb3bd459995912d4e0cb52",
+      "shader_stub": "Assets/Shader/UI_HeartSaturation.shader",
+      "shader_category": "custom",
+      "shader_source": "custom:original-stub-properties-only",
+      "m_CustomRenderQueue": -1,
+      "disabledShaderPasses": [],
+      "keywords": {
+        "valid": [],
+        "invalid": [],
+        "expected_valid": [],
+        "expected_invalid": [],
+        "changed": false,
+        "moved_to_invalid": [],
+        "moved_to_valid": [],
+        "declared_keywords": []
+      },
+      "saved_property_counts": {
+        "m_TexEnvs": 1,
+        "m_Ints": 0,
+        "m_Floats": 9,
+        "m_Colors": 2
+      },
+      "stale_properties": {
+        "m_Floats": [
+          "_EnableExternalAlpha",
+          "_ZWrite"
+        ],
+        "m_Colors": [
+          "_RendererColor"
+        ]
+      },
+      "absent_properties": [],
+      "category_mismatches": [],
+      "texture_refs": [],
+      "issues": [
+        {
+          "severity": "info",
+          "code": "stale_saved_properties",
+          "count": 3,
+          "action": "leave untouched (Unity ignores; original material provenance)"
+        }
+      ]
+    },
+    {
+      "path": "Assets/Material/Moneygraphy-Rounded Atlas Material.mat",
+      "name": "Moneygraphy-Rounded Atlas Material",
+      "sha256": "54396cceedc117b82008493f1c6308c6f62be754bc50c30cd2736754add99faa",
+      "bytes": 3086,
+      "bom": false,
+      "line_endings": "lf",
+      "shader_name": "TextMeshPro/Distance Field",
+      "shader_guid": "50d6018bc6f8d8b43841eb47ede59fc9",
+      "shader_stub": "Assets/Shader/TextMeshPro_Distance Field.shader",
+      "shader_category": "tmp",
+      "shader_source": "com.unity.textmeshpro@3.2.0-pre.15/Assets/TextMesh Pro/Shaders/TMP_SDF.shader",
+      "m_CustomRenderQueue": -1,
+      "disabledShaderPasses": [],
+      "keywords": {
+        "valid": [],
+        "invalid": [],
+        "expected_valid": [],
+        "expected_invalid": [],
+        "changed": false,
+        "moved_to_invalid": [],
+        "moved_to_valid": [],
+        "declared_keywords": [
+          "BEVEL_ON",
+          "GLOW_ON",
+          "UNDERLAY_INNER",
+          "UNDERLAY_ON",
+          "UNITY_UI_ALPHACLIP",
+          "UNITY_UI_CLIP_RECT"
+        ]
+      },
+      "saved_property_counts": {
+        "m_TexEnvs": 5,
+        "m_Ints": 0,
+        "m_Floats": 51,
+        "m_Colors": 10
+      },
+      "stale_properties": {},
+      "absent_properties": [],
+      "category_mismatches": [],
+      "texture_refs": [
+        {
+          "property": "_MainTex",
+          "guid": "408f5fc0d030a27429d3b3d9bb89d255",
+          "fileID": 2800000,
+          "resolved_path": "Assets/Texture2D/Moneygraphy-Rounded Atlas.png",
+          "resolved": true
+        }
+      ],
+      "issues": []
+    },
+    {
+      "path": "Assets/Material/MultiplyMaterial.mat",
+      "name": "MultiplyMaterial",
+      "sha256": "b3bb26ef179b9e4d7adcf6d01bdfc506b2dc9554c8a05fe6e77e79bf6a460720",
+      "bytes": 1130,
+      "bom": false,
+      "line_endings": "lf",
+      "shader_name": "UI/Multiply",
+      "shader_guid": "4f09a98a02ed9fa4798104e9cb0ee32e",
+      "shader_stub": "Assets/Shader/UI_Multiply.shader",
+      "shader_category": "custom",
+      "shader_source": "custom:original-stub-properties-only",
+      "m_CustomRenderQueue": -1,
+      "disabledShaderPasses": [],
+      "keywords": {
+        "valid": [],
+        "invalid": [],
+        "expected_valid": [],
+        "expected_invalid": [],
+        "changed": false,
+        "moved_to_invalid": [],
+        "moved_to_valid": [],
+        "declared_keywords": []
+      },
+      "saved_property_counts": {
+        "m_TexEnvs": 1,
+        "m_Ints": 0,
+        "m_Floats": 8,
+        "m_Colors": 2
+      },
+      "stale_properties": {
+        "m_Floats": [
+          "_EnableExternalAlpha",
+          "_ZWrite"
+        ],
+        "m_Colors": [
+          "_RendererColor"
+        ]
+      },
+      "absent_properties": [],
+      "category_mismatches": [],
+      "texture_refs": [],
+      "issues": [
+        {
+          "severity": "info",
+          "code": "stale_saved_properties",
+          "count": 3,
+          "action": "leave untouched (Unity ignores; original material provenance)"
+        }
+      ]
+    },
+    {
+      "path": "Assets/Material/Onani_Material.mat",
+      "name": "Onani_Material",
+      "sha256": "a9c46e21b08349bb0209a058244af8d510c2f93d731f6cd6c2b7f6de951fcedd",
+      "bytes": 1322,
+      "bom": false,
+      "line_endings": "lf",
+      "shader_name": "Spine/Skeleton",
+      "shader_guid": "4786590d200c5284e8e10cf3692ddcae",
+      "shader_stub": "Assets/Shader/Spine_Skeleton.shader",
+      "shader_category": "spine",
+      "shader_source": "spine-runtimes-4.2/spine-unity/Assets/Spine/Runtime/spine-unity/Shaders/Spine-Skeleton.shader",
+      "m_CustomRenderQueue": -1,
+      "disabledShaderPasses": [],
+      "keywords": {
+        "valid": [],
+        "invalid": [
+          "_USE8NEIGHBOURHOOD_ON"
+        ],
+        "expected_valid": [],
+        "expected_invalid": [
+          "_USE8NEIGHBOURHOOD_ON"
+        ],
+        "changed": false,
+        "moved_to_invalid": [],
+        "moved_to_valid": [],
+        "declared_keywords": [
+          "_STRAIGHT_ALPHA_INPUT"
+        ]
+      },
+      "saved_property_counts": {
+        "m_TexEnvs": 1,
+        "m_Ints": 0,
+        "m_Floats": 13,
+        "m_Colors": 1
+      },
+      "stale_properties": {},
+      "absent_properties": [],
+      "category_mismatches": [],
+      "texture_refs": [
+        {
+          "property": "_MainTex",
+          "guid": "6407e0176693ac64e9b0fb70dffe95a6",
+          "fileID": 2800000,
+          "resolved_path": "Assets/Texture2D/Onani.png",
+          "resolved": true
+        }
+      ],
+      "issues": []
+    },
+    {
+      "path": "Assets/Material/SkeletonGraphicAdditive.mat",
+      "name": "SkeletonGraphicAdditive",
+      "sha256": "32bb603a14b49b7554cdfc18196e57cc0b9d62d1e8448c1a88641c3315968e54",
+      "bytes": 1854,
+      "bom": false,
+      "line_endings": "lf",
+      "shader_name": "Spine/SkeletonGraphic Additive",
+      "shader_guid": "b00be2ffa85693a4ca7776287e60c3cb",
+      "shader_stub": "Assets/Shader/Spine_SkeletonGraphic Additive.shader",
+      "shader_category": "spine",
+      "shader_source": "spine-runtimes-4.2/spine-unity/Assets/Spine/Runtime/spine-unity/Shaders/SkeletonGraphic/Spine-SkeletonGraphic-Additive.shader",
+      "m_CustomRenderQueue": -1,
+      "disabledShaderPasses": [],
+      "keywords": {
+        "valid": [],
+        "invalid": [],
+        "expected_valid": [],
+        "expected_invalid": [],
+        "changed": false,
+        "moved_to_invalid": [],
+        "moved_to_valid": [],
+        "declared_keywords": [
+          "_CANVAS_GROUP_COMPATIBLE",
+          "_STRAIGHT_ALPHA_INPUT"
+        ]
+      },
+      "saved_property_counts": {
+        "m_TexEnvs": 1,
+        "m_Ints": 0,
+        "m_Floats": 32,
+        "m_Colors": 5
+      },
+      "stale_properties": {
+        "m_Floats": [
+          "PixelSnap",
+          "_BumpScale",
+          "_Cutoff",
+          "_DetailNormalMapScale",
+          "_DstBlend",
+          "_EnableExternalAlpha",
+          "_Glossiness",
+          "_Metallic",
+          "_Mode",
+          "_OcclusionStrength",
+          "_Parallax",
+          "_SrcBlend",
+          "_UVSec",
+          "_ZWrite"
+        ],
+        "m_Colors": [
+          "_EmissionColor",
+          "_Flip",
+          "_RendererColor"
+        ]
+      },
+      "absent_properties": [],
+      "category_mismatches": [],
+      "texture_refs": [],
+      "issues": [
+        {
+          "severity": "info",
+          "code": "stale_saved_properties",
+          "count": 17,
+          "action": "leave untouched (Unity ignores; original material provenance)"
+        }
+      ]
+    },
+    {
+      "path": "Assets/Material/SkeletonGraphicDefault.mat",
+      "name": "SkeletonGraphicDefault",
+      "sha256": "1990529f16c811f08caeb84d85094972ced9cbefeda3c7c1380f685c431a5b1e",
+      "bytes": 1853,
+      "bom": false,
+      "line_endings": "lf",
+      "shader_name": "Spine/SkeletonGraphic",
+      "shader_guid": "725679b70386b7d48ad1d569d6160cf6",
+      "shader_stub": "Assets/Shader/Spine_SkeletonGraphic.shader",
+      "shader_category": "spine",
+      "shader_source": "spine-runtimes-4.2/spine-unity/Assets/Spine/Runtime/spine-unity/Shaders/SkeletonGraphic/Spine-SkeletonGraphic.shader",
+      "m_CustomRenderQueue": -1,
+      "disabledShaderPasses": [],
+      "keywords": {
+        "valid": [],
+        "invalid": [],
+        "expected_valid": [],
+        "expected_invalid": [],
+        "changed": false,
+        "moved_to_invalid": [],
+        "moved_to_valid": [],
+        "declared_keywords": [
+          "_CANVAS_GROUP_COMPATIBLE",
+          "_STRAIGHT_ALPHA_INPUT"
+        ]
+      },
+      "saved_property_counts": {
+        "m_TexEnvs": 1,
+        "m_Ints": 0,
+        "m_Floats": 32,
+        "m_Colors": 5
+      },
+      "stale_properties": {
+        "m_Floats": [
+          "PixelSnap",
+          "_BumpScale",
+          "_Cutoff",
+          "_DetailNormalMapScale",
+          "_DstBlend",
+          "_EnableExternalAlpha",
+          "_Glossiness",
+          "_Metallic",
+          "_Mode",
+          "_OcclusionStrength",
+          "_Parallax",
+          "_SrcBlend",
+          "_UVSec",
+          "_ZWrite"
+        ],
+        "m_Colors": [
+          "_EmissionColor",
+          "_Flip",
+          "_RendererColor"
+        ]
+      },
+      "absent_properties": [],
+      "category_mismatches": [],
+      "texture_refs": [],
+      "issues": [
+        {
+          "severity": "info",
+          "code": "stale_saved_properties",
+          "count": 17,
+          "action": "leave untouched (Unity ignores; original material provenance)"
+        }
+      ]
+    },
+    {
+      "path": "Assets/Material/SkeletonGraphicMultiply.mat",
+      "name": "SkeletonGraphicMultiply",
+      "sha256": "2ae9a96f278ed6b5768374c650e056e965a4032c61f5154238936b73156f01ac",
+      "bytes": 1854,
+      "bom": false,
+      "line_endings": "lf",
+      "shader_name": "Spine/SkeletonGraphic Multiply",
+      "shader_guid": "358d69da11a85e24db31306c7f13299e",
+      "shader_stub": "Assets/Shader/Spine_SkeletonGraphic Multiply.shader",
+      "shader_category": "spine",
+      "shader_source": "spine-runtimes-4.2/spine-unity/Assets/Spine/Runtime/spine-unity/Shaders/SkeletonGraphic/Spine-SkeletonGraphic-Multiply.shader",
+      "m_CustomRenderQueue": -1,
+      "disabledShaderPasses": [],
+      "keywords": {
+        "valid": [],
+        "invalid": [],
+        "expected_valid": [],
+        "expected_invalid": [],
+        "changed": false,
+        "moved_to_invalid": [],
+        "moved_to_valid": [],
+        "declared_keywords": [
+          "_CANVAS_GROUP_COMPATIBLE",
+          "_STRAIGHT_ALPHA_INPUT"
+        ]
+      },
+      "saved_property_counts": {
+        "m_TexEnvs": 1,
+        "m_Ints": 0,
+        "m_Floats": 32,
+        "m_Colors": 5
+      },
+      "stale_properties": {
+        "m_Floats": [
+          "PixelSnap",
+          "_BumpScale",
+          "_Cutoff",
+          "_DetailNormalMapScale",
+          "_DstBlend",
+          "_EnableExternalAlpha",
+          "_Glossiness",
+          "_Metallic",
+          "_Mode",
+          "_OcclusionStrength",
+          "_Parallax",
+          "_SrcBlend",
+          "_UVSec",
+          "_ZWrite"
+        ],
+        "m_Colors": [
+          "_EmissionColor",
+          "_Flip",
+          "_RendererColor"
+        ]
+      },
+      "absent_properties": [],
+      "category_mismatches": [],
+      "texture_refs": [],
+      "issues": [
+        {
+          "severity": "info",
+          "code": "stale_saved_properties",
+          "count": 17,
+          "action": "leave untouched (Unity ignores; original material provenance)"
+        }
+      ]
+    },
+    {
+      "path": "Assets/Material/SkeletonGraphicScreen.mat",
+      "name": "SkeletonGraphicScreen",
+      "sha256": "5180a40fc061e23c41ca96ce630c8c8fa3af16fd1a8b3f747f936f071f6f7e37",
+      "bytes": 1852,
+      "bom": false,
+      "line_endings": "lf",
+      "shader_name": "Spine/SkeletonGraphic Screen",
+      "shader_guid": "27346ad74aa018b47894824bd8796a04",
+      "shader_stub": "Assets/Shader/Spine_SkeletonGraphic Screen.shader",
+      "shader_category": "spine",
+      "shader_source": "spine-runtimes-4.2/spine-unity/Assets/Spine/Runtime/spine-unity/Shaders/SkeletonGraphic/Spine-SkeletonGraphic-Screen.shader",
+      "m_CustomRenderQueue": -1,
+      "disabledShaderPasses": [],
+      "keywords": {
+        "valid": [],
+        "invalid": [],
+        "expected_valid": [],
+        "expected_invalid": [],
+        "changed": false,
+        "moved_to_invalid": [],
+        "moved_to_valid": [],
+        "declared_keywords": [
+          "_CANVAS_GROUP_COMPATIBLE",
+          "_STRAIGHT_ALPHA_INPUT"
+        ]
+      },
+      "saved_property_counts": {
+        "m_TexEnvs": 1,
+        "m_Ints": 0,
+        "m_Floats": 32,
+        "m_Colors": 5
+      },
+      "stale_properties": {
+        "m_Floats": [
+          "PixelSnap",
+          "_BumpScale",
+          "_Cutoff",
+          "_DetailNormalMapScale",
+          "_DstBlend",
+          "_EnableExternalAlpha",
+          "_Glossiness",
+          "_Metallic",
+          "_Mode",
+          "_OcclusionStrength",
+          "_Parallax",
+          "_SrcBlend",
+          "_UVSec",
+          "_ZWrite"
+        ],
+        "m_Colors": [
+          "_EmissionColor",
+          "_Flip",
+          "_RendererColor"
+        ]
+      },
+      "absent_properties": [],
+      "category_mismatches": [],
+      "texture_refs": [],
+      "issues": [
+        {
+          "severity": "info",
+          "code": "stale_saved_properties",
+          "count": 17,
+          "action": "leave untouched (Unity ignores; original material provenance)"
+        }
+      ]
+    },
+    {
+      "path": "Assets/Material/Sleep_Body1_Material.mat",
+      "name": "Sleep_Body1_Material",
+      "sha256": "52cae830a9bae7621560efc01a8cdc476ebc1551cb1dacf11e1e0e30a1f5daac",
+      "bytes": 1328,
+      "bom": false,
+      "line_endings": "lf",
+      "shader_name": "Spine/Skeleton",
+      "shader_guid": "4786590d200c5284e8e10cf3692ddcae",
+      "shader_stub": "Assets/Shader/Spine_Skeleton.shader",
+      "shader_category": "spine",
+      "shader_source": "spine-runtimes-4.2/spine-unity/Assets/Spine/Runtime/spine-unity/Shaders/Spine-Skeleton.shader",
+      "m_CustomRenderQueue": -1,
+      "disabledShaderPasses": [],
+      "keywords": {
+        "valid": [],
+        "invalid": [
+          "_USE8NEIGHBOURHOOD_ON"
+        ],
+        "expected_valid": [],
+        "expected_invalid": [
+          "_USE8NEIGHBOURHOOD_ON"
+        ],
+        "changed": false,
+        "moved_to_invalid": [],
+        "moved_to_valid": [],
+        "declared_keywords": [
+          "_STRAIGHT_ALPHA_INPUT"
+        ]
+      },
+      "saved_property_counts": {
+        "m_TexEnvs": 1,
+        "m_Ints": 0,
+        "m_Floats": 13,
+        "m_Colors": 1
+      },
+      "stale_properties": {},
+      "absent_properties": [],
+      "category_mismatches": [],
+      "texture_refs": [
+        {
+          "property": "_MainTex",
+          "guid": "fd68adc0ee3238d478fa4b5caf401c17",
+          "fileID": 2800000,
+          "resolved_path": "Assets/Texture2D/Sleep_Body1.png",
+          "resolved": true
+        }
+      ],
+      "issues": []
+    },
+    {
+      "path": "Assets/Material/Sleep_Body2-1_Boobs_Material.mat",
+      "name": "Sleep_Body2-1_Boobs_Material",
+      "sha256": "4072ff1a6dd4faae65dcdaef6606a209a4efaac6c3fdb57b43505eadda02e401",
+      "bytes": 1336,
+      "bom": false,
+      "line_endings": "lf",
+      "shader_name": "Spine/Skeleton",
+      "shader_guid": "4786590d200c5284e8e10cf3692ddcae",
+      "shader_stub": "Assets/Shader/Spine_Skeleton.shader",
+      "shader_category": "spine",
+      "shader_source": "spine-runtimes-4.2/spine-unity/Assets/Spine/Runtime/spine-unity/Shaders/Spine-Skeleton.shader",
+      "m_CustomRenderQueue": -1,
+      "disabledShaderPasses": [],
+      "keywords": {
+        "valid": [],
+        "invalid": [
+          "_USE8NEIGHBOURHOOD_ON"
+        ],
+        "expected_valid": [],
+        "expected_invalid": [
+          "_USE8NEIGHBOURHOOD_ON"
+        ],
+        "changed": false,
+        "moved_to_invalid": [],
+        "moved_to_valid": [],
+        "declared_keywords": [
+          "_STRAIGHT_ALPHA_INPUT"
+        ]
+      },
+      "saved_property_counts": {
+        "m_TexEnvs": 1,
+        "m_Ints": 0,
+        "m_Floats": 13,
+        "m_Colors": 1
+      },
+      "stale_properties": {},
+      "absent_properties": [],
+      "category_mismatches": [],
+      "texture_refs": [
+        {
+          "property": "_MainTex",
+          "guid": "b45965644ea7a8b46928931ccaf27f87",
+          "fileID": 2800000,
+          "resolved_path": "Assets/Texture2D/Sleep_Body2-1_Boobs.png",
+          "resolved": true
+        }
+      ],
+      "issues": []
+    },
+    {
+      "path": "Assets/Material/Sleep_Body2-1_Face_Material.mat",
+      "name": "Sleep_Body2-1_Face_Material",
+      "sha256": "10e374c1e24d926724278e7eb093817ea9d0e1beeb386c72ca5962c6fc98e757",
+      "bytes": 1335,
+      "bom": false,
+      "line_endings": "lf",
+      "shader_name": "Spine/Skeleton",
+      "shader_guid": "4786590d200c5284e8e10cf3692ddcae",
+      "shader_stub": "Assets/Shader/Spine_Skeleton.shader",
+      "shader_category": "spine",
+      "shader_source": "spine-runtimes-4.2/spine-unity/Assets/Spine/Runtime/spine-unity/Shaders/Spine-Skeleton.shader",
+      "m_CustomRenderQueue": -1,
+      "disabledShaderPasses": [],
+      "keywords": {
+        "valid": [],
+        "invalid": [
+          "_USE8NEIGHBOURHOOD_ON"
+        ],
+        "expected_valid": [],
+        "expected_invalid": [
+          "_USE8NEIGHBOURHOOD_ON"
+        ],
+        "changed": false,
+        "moved_to_invalid": [],
+        "moved_to_valid": [],
+        "declared_keywords": [
+          "_STRAIGHT_ALPHA_INPUT"
+        ]
+      },
+      "saved_property_counts": {
+        "m_TexEnvs": 1,
+        "m_Ints": 0,
+        "m_Floats": 13,
+        "m_Colors": 1
+      },
+      "stale_properties": {},
+      "absent_properties": [],
+      "category_mismatches": [],
+      "texture_refs": [
+        {
+          "property": "_MainTex",
+          "guid": "d81e9b12e985a154bb664b1b1588acac",
+          "fileID": 2800000,
+          "resolved_path": "Assets/Texture2D/Sleep_Body2-1_Face.png",
+          "resolved": true
+        }
+      ],
+      "issues": []
+    },
+    {
+      "path": "Assets/Material/Sprite-Lit-Default.mat",
+      "name": "Sprite-Lit-Default",
+      "sha256": "0cabf8eaf66f4e5259b8a897c1058f6dc900179a122fd84bd86ba1d04b78be75",
+      "bytes": 1380,
+      "bom": false,
+      "line_endings": "lf",
+      "shader_name": "Universal Render Pipeline/2D/Sprite-Lit-Default",
+      "shader_guid": "c6b29c5378a5b664aa2b3f587b151174",
+      "shader_stub": "Assets/Shader/Universal Render Pipeline_2D_Sprite-Lit-Default.shader",
+      "shader_category": "unity_urp",
+      "shader_source": "unity-6000.0.85f1/BuiltInPackages/com.unity.render-pipelines.universal/Shaders/2D/Sprite-Lit-Default.shader",
+      "m_CustomRenderQueue": -1,
+      "disabledShaderPasses": [],
+      "keywords": {
+        "valid": [],
+        "invalid": [
+          "ETC1_EXTERNAL_ALPHA"
+        ],
+        "expected_valid": [],
+        "expected_invalid": [
+          "ETC1_EXTERNAL_ALPHA"
+        ],
+        "changed": false,
+        "moved_to_invalid": [],
+        "moved_to_valid": [],
+        "declared_keywords": [
+          "DEBUG_DISPLAY",
+          "INSTANCING_ON",
+          "SKINNED_SPRITE"
+        ]
+      },
+      "saved_property_counts": {
+        "m_TexEnvs": 4,
+        "m_Ints": 0,
+        "m_Floats": 2,
+        "m_Colors": 3
+      },
+      "stale_properties": {
+        "m_Colors": [
+          "_Flip"
+        ]
+      },
+      "absent_properties": [],
+      "category_mismatches": [],
+      "texture_refs": [],
+      "issues": [
+        {
+          "severity": "info",
+          "code": "stale_saved_properties",
+          "count": 1,
+          "action": "leave untouched (Unity ignores; original material provenance)"
+        }
+      ]
+    },
+    {
+      "path": "Assets/Material/TMPro_Sprite.mat",
+      "name": "TMPro/Sprite",
+      "sha256": "10380816a8922c5cbdb238a97bd32d1593748b4ff3cc365cea565b67e23fd86c",
+      "bytes": 1191,
+      "bom": false,
+      "line_endings": "lf",
+      "shader_name": "TextMeshPro/Sprite",
+      "shader_guid": "6588b903ab69e4349a2ffc2f6ec1ee5c",
+      "shader_stub": "Assets/Shader/TextMeshPro_Sprite.shader",
+      "shader_category": "tmp",
+      "shader_source": "com.unity.textmeshpro@3.2.0-pre.15/Assets/TextMesh Pro/Shaders/TMP_Sprite.shader",
+      "m_CustomRenderQueue": -1,
+      "disabledShaderPasses": [],
+      "keywords": {
+        "valid": [],
+        "invalid": [],
+        "expected_valid": [],
+        "expected_invalid": [],
+        "changed": false,
+        "moved_to_invalid": [],
+        "moved_to_valid": [],
+        "declared_keywords": [
+          "UNITY_UI_ALPHACLIP",
+          "UNITY_UI_CLIP_RECT"
+        ]
+      },
+      "saved_property_counts": {
+        "m_TexEnvs": 1,
+        "m_Ints": 0,
+        "m_Floats": 8,
+        "m_Colors": 2
+      },
+      "stale_properties": {},
+      "absent_properties": [],
+      "category_mismatches": [],
+      "texture_refs": [
+        {
+          "property": "_MainTex",
+          "guid": "7df69d45255e5b744859ec107dd5e53a",
+          "fileID": 2800000,
+          "resolved_path": "Assets/Texture2D/Default Sprites.png",
+          "resolved": true
+        }
+      ],
+      "issues": []
+    },
+    {
+      "path": "Assets/Material/TextMeshPro_Sprite.mat",
+      "name": "TextMeshPro/Sprite",
+      "sha256": "309f17e42ed608720d409aa6f3c8d15919878b3f8a074d22027457cd0d5a0951",
+      "bytes": 1217,
+      "bom": false,
+      "line_endings": "lf",
+      "shader_name": "TextMeshPro/Sprite",
+      "shader_guid": "6588b903ab69e4349a2ffc2f6ec1ee5c",
+      "shader_stub": "Assets/Shader/TextMeshPro_Sprite.shader",
+      "shader_category": "tmp",
+      "shader_source": "com.unity.textmeshpro@3.2.0-pre.15/Assets/TextMesh Pro/Shaders/TMP_Sprite.shader",
+      "m_CustomRenderQueue": -1,
+      "disabledShaderPasses": [],
+      "keywords": {
+        "valid": [
+          "UNITY_UI_CLIP_RECT"
+        ],
+        "invalid": [],
+        "expected_valid": [
+          "UNITY_UI_CLIP_RECT"
+        ],
+        "expected_invalid": [],
+        "changed": false,
+        "moved_to_invalid": [],
+        "moved_to_valid": [],
+        "declared_keywords": [
+          "UNITY_UI_ALPHACLIP",
+          "UNITY_UI_CLIP_RECT"
+        ]
+      },
+      "saved_property_counts": {
+        "m_TexEnvs": 1,
+        "m_Ints": 0,
+        "m_Floats": 8,
+        "m_Colors": 2
+      },
+      "stale_properties": {},
+      "absent_properties": [],
+      "category_mismatches": [],
+      "texture_refs": [
+        {
+          "property": "_MainTex",
+          "guid": "b65968a9dc0ac7245a871d88956f645c",
+          "fileID": 2800000,
+          "resolved_path": "Assets/Texture2D/EmojiOne.png",
+          "resolved": true
+        }
+      ],
+      "issues": []
+    },
+    {
+      "path": "Assets/Material/TextMeshPro_Sprite_0.mat",
+      "name": "TextMeshPro/Sprite",
+      "sha256": "cbfc5ba309e63cb6d9cf9925273618cb4c4b0cf5f9424afe638625fb357ed228",
+      "bytes": 1197,
+      "bom": false,
+      "line_endings": "lf",
+      "shader_name": "TextMeshPro/Sprite",
+      "shader_guid": "6588b903ab69e4349a2ffc2f6ec1ee5c",
+      "shader_stub": "Assets/Shader/TextMeshPro_Sprite.shader",
+      "shader_category": "tmp",
+      "shader_source": "com.unity.textmeshpro@3.2.0-pre.15/Assets/TextMesh Pro/Shaders/TMP_Sprite.shader",
+      "m_CustomRenderQueue": -1,
+      "disabledShaderPasses": [],
+      "keywords": {
+        "valid": [],
+        "invalid": [],
+        "expected_valid": [],
+        "expected_invalid": [],
+        "changed": false,
+        "moved_to_invalid": [],
+        "moved_to_valid": [],
+        "declared_keywords": [
+          "UNITY_UI_ALPHACLIP",
+          "UNITY_UI_CLIP_RECT"
+        ]
+      },
+      "saved_property_counts": {
+        "m_TexEnvs": 1,
+        "m_Ints": 0,
+        "m_Floats": 8,
+        "m_Colors": 2
+      },
+      "stale_properties": {},
+      "absent_properties": [],
+      "category_mismatches": [],
+      "texture_refs": [
+        {
+          "property": "_MainTex",
+          "guid": "45b2f145219e44f459ee71d242ec165c",
+          "fileID": 2800000,
+          "resolved_path": "Assets/Texture2D/DropCap Numbers.png",
+          "resolved": true
+        }
+      ],
+      "issues": []
+    },
+    {
+      "path": "Assets/Material/arin_1_Material.mat",
+      "name": "arin_1_Material",
+      "sha256": "017ae41e458f49be5a1b668130e994ca969f4961606c6689132cea5042b36313",
+      "bytes": 1323,
+      "bom": false,
+      "line_endings": "lf",
+      "shader_name": "Spine/Skeleton",
+      "shader_guid": "4786590d200c5284e8e10cf3692ddcae",
+      "shader_stub": "Assets/Shader/Spine_Skeleton.shader",
+      "shader_category": "spine",
+      "shader_source": "spine-runtimes-4.2/spine-unity/Assets/Spine/Runtime/spine-unity/Shaders/Spine-Skeleton.shader",
+      "m_CustomRenderQueue": -1,
+      "disabledShaderPasses": [],
+      "keywords": {
+        "valid": [],
+        "invalid": [
+          "_USE8NEIGHBOURHOOD_ON"
+        ],
+        "expected_valid": [],
+        "expected_invalid": [
+          "_USE8NEIGHBOURHOOD_ON"
+        ],
+        "changed": false,
+        "moved_to_invalid": [],
+        "moved_to_valid": [],
+        "declared_keywords": [
+          "_STRAIGHT_ALPHA_INPUT"
+        ]
+      },
+      "saved_property_counts": {
+        "m_TexEnvs": 1,
+        "m_Ints": 0,
+        "m_Floats": 13,
+        "m_Colors": 1
+      },
+      "stale_properties": {},
+      "absent_properties": [],
+      "category_mismatches": [],
+      "texture_refs": [
+        {
+          "property": "_MainTex",
+          "guid": "6b001260033d033439fee957d419bd43",
+          "fileID": 2800000,
+          "resolved_path": "Assets/Texture2D/arin_1.png",
+          "resolved": true
+        }
+      ],
+      "issues": []
+    },
+    {
+      "path": "Assets/Material/arin_2-1_Material.mat",
+      "name": "arin_2-1_Material",
+      "sha256": "0e152e90992cd50915d5a9d74a536875fb7e07b8b6852ff76622586adff12a84",
+      "bytes": 1325,
+      "bom": false,
+      "line_endings": "lf",
+      "shader_name": "Spine/Skeleton",
+      "shader_guid": "4786590d200c5284e8e10cf3692ddcae",
+      "shader_stub": "Assets/Shader/Spine_Skeleton.shader",
+      "shader_category": "spine",
+      "shader_source": "spine-runtimes-4.2/spine-unity/Assets/Spine/Runtime/spine-unity/Shaders/Spine-Skeleton.shader",
+      "m_CustomRenderQueue": -1,
+      "disabledShaderPasses": [],
+      "keywords": {
+        "valid": [],
+        "invalid": [
+          "_USE8NEIGHBOURHOOD_ON"
+        ],
+        "expected_valid": [],
+        "expected_invalid": [
+          "_USE8NEIGHBOURHOOD_ON"
+        ],
+        "changed": false,
+        "moved_to_invalid": [],
+        "moved_to_valid": [],
+        "declared_keywords": [
+          "_STRAIGHT_ALPHA_INPUT"
+        ]
+      },
+      "saved_property_counts": {
+        "m_TexEnvs": 1,
+        "m_Ints": 0,
+        "m_Floats": 13,
+        "m_Colors": 1
+      },
+      "stale_properties": {},
+      "absent_properties": [],
+      "category_mismatches": [],
+      "texture_refs": [
+        {
+          "property": "_MainTex",
+          "guid": "cdbce2950e608134783c63cd898a9429",
+          "fileID": 2800000,
+          "resolved_path": "Assets/Texture2D/arin_2-1.png",
+          "resolved": true
+        }
+      ],
+      "issues": []
+    },
+    {
+      "path": "Assets/Material/arin_2-2_Material.mat",
+      "name": "arin_2-2_Material",
+      "sha256": "7155d8cfcf70faddee90806b3178188a9366cf37fd5c48ea72d8864f86afd5f5",
+      "bytes": 1325,
+      "bom": false,
+      "line_endings": "lf",
+      "shader_name": "Spine/Skeleton",
+      "shader_guid": "4786590d200c5284e8e10cf3692ddcae",
+      "shader_stub": "Assets/Shader/Spine_Skeleton.shader",
+      "shader_category": "spine",
+      "shader_source": "spine-runtimes-4.2/spine-unity/Assets/Spine/Runtime/spine-unity/Shaders/Spine-Skeleton.shader",
+      "m_CustomRenderQueue": -1,
+      "disabledShaderPasses": [],
+      "keywords": {
+        "valid": [],
+        "invalid": [
+          "_USE8NEIGHBOURHOOD_ON"
+        ],
+        "expected_valid": [],
+        "expected_invalid": [
+          "_USE8NEIGHBOURHOOD_ON"
+        ],
+        "changed": false,
+        "moved_to_invalid": [],
+        "moved_to_valid": [],
+        "declared_keywords": [
+          "_STRAIGHT_ALPHA_INPUT"
+        ]
+      },
+      "saved_property_counts": {
+        "m_TexEnvs": 1,
+        "m_Ints": 0,
+        "m_Floats": 13,
+        "m_Colors": 1
+      },
+      "stale_properties": {},
+      "absent_properties": [],
+      "category_mismatches": [],
+      "texture_refs": [
+        {
+          "property": "_MainTex",
+          "guid": "a930796660d602c4ca35446845e0cc57",
+          "fileID": 2800000,
+          "resolved_path": "Assets/Texture2D/arin_2-2.png",
+          "resolved": true
+        }
+      ],
+      "issues": []
+    },
+    {
+      "path": "Assets/Material/arin_3_Material.mat",
+      "name": "arin_3_Material",
+      "sha256": "5af6bdca6f12690b475a26533bfcbc74925ad95abf9e85a8c534eb9c0eb050f6",
+      "bytes": 1323,
+      "bom": false,
+      "line_endings": "lf",
+      "shader_name": "Spine/Skeleton",
+      "shader_guid": "4786590d200c5284e8e10cf3692ddcae",
+      "shader_stub": "Assets/Shader/Spine_Skeleton.shader",
+      "shader_category": "spine",
+      "shader_source": "spine-runtimes-4.2/spine-unity/Assets/Spine/Runtime/spine-unity/Shaders/Spine-Skeleton.shader",
+      "m_CustomRenderQueue": -1,
+      "disabledShaderPasses": [],
+      "keywords": {
+        "valid": [],
+        "invalid": [
+          "_USE8NEIGHBOURHOOD_ON"
+        ],
+        "expected_valid": [],
+        "expected_invalid": [
+          "_USE8NEIGHBOURHOOD_ON"
+        ],
+        "changed": false,
+        "moved_to_invalid": [],
+        "moved_to_valid": [],
+        "declared_keywords": [
+          "_STRAIGHT_ALPHA_INPUT"
+        ]
+      },
+      "saved_property_counts": {
+        "m_TexEnvs": 1,
+        "m_Ints": 0,
+        "m_Floats": 13,
+        "m_Colors": 1
+      },
+      "stale_properties": {},
+      "absent_properties": [],
+      "category_mismatches": [],
+      "texture_refs": [
+        {
+          "property": "_MainTex",
+          "guid": "112736f3558af624ea6fb0ffa53135c2",
+          "fileID": 2800000,
+          "resolved_path": "Assets/Texture2D/arin_3.png",
+          "resolved": true
+        }
+      ],
+      "issues": []
+    },
+    {
+      "path": "Assets/Material/arin_Hand_Material.mat",
+      "name": "arin_Hand_Material",
+      "sha256": "cbb5fb590fd753d4c5de3ea06eb2258f27061cd97befd212acca1fdca325fd55",
+      "bytes": 1326,
+      "bom": false,
+      "line_endings": "lf",
+      "shader_name": "Spine/Skeleton",
+      "shader_guid": "4786590d200c5284e8e10cf3692ddcae",
+      "shader_stub": "Assets/Shader/Spine_Skeleton.shader",
+      "shader_category": "spine",
+      "shader_source": "spine-runtimes-4.2/spine-unity/Assets/Spine/Runtime/spine-unity/Shaders/Spine-Skeleton.shader",
+      "m_CustomRenderQueue": -1,
+      "disabledShaderPasses": [],
+      "keywords": {
+        "valid": [],
+        "invalid": [
+          "_USE8NEIGHBOURHOOD_ON"
+        ],
+        "expected_valid": [],
+        "expected_invalid": [
+          "_USE8NEIGHBOURHOOD_ON"
+        ],
+        "changed": false,
+        "moved_to_invalid": [],
+        "moved_to_valid": [],
+        "declared_keywords": [
+          "_STRAIGHT_ALPHA_INPUT"
+        ]
+      },
+      "saved_property_counts": {
+        "m_TexEnvs": 1,
+        "m_Ints": 0,
+        "m_Floats": 13,
+        "m_Colors": 1
+      },
+      "stale_properties": {},
+      "absent_properties": [],
+      "category_mismatches": [],
+      "texture_refs": [
+        {
+          "property": "_MainTex",
+          "guid": "d77c3e61a2e01be4ba5ecd204c47c4f9",
+          "fileID": 2800000,
+          "resolved_path": "Assets/Texture2D/arin_Hand.png",
+          "resolved": true
+        }
+      ],
+      "issues": []
+    },
+    {
+      "path": "Assets/Material/arin_title_Material.mat",
+      "name": "arin_title_Material",
+      "sha256": "7f51b613e78237c83edd0260d906fab7cbbf988ca30670f14c6cdc2a45dfe09b",
+      "bytes": 1327,
+      "bom": false,
+      "line_endings": "lf",
+      "shader_name": "Spine/Skeleton",
+      "shader_guid": "4786590d200c5284e8e10cf3692ddcae",
+      "shader_stub": "Assets/Shader/Spine_Skeleton.shader",
+      "shader_category": "spine",
+      "shader_source": "spine-runtimes-4.2/spine-unity/Assets/Spine/Runtime/spine-unity/Shaders/Spine-Skeleton.shader",
+      "m_CustomRenderQueue": -1,
+      "disabledShaderPasses": [],
+      "keywords": {
+        "valid": [],
+        "invalid": [
+          "_USE8NEIGHBOURHOOD_ON"
+        ],
+        "expected_valid": [],
+        "expected_invalid": [
+          "_USE8NEIGHBOURHOOD_ON"
+        ],
+        "changed": false,
+        "moved_to_invalid": [],
+        "moved_to_valid": [],
+        "declared_keywords": [
+          "_STRAIGHT_ALPHA_INPUT"
+        ]
+      },
+      "saved_property_counts": {
+        "m_TexEnvs": 1,
+        "m_Ints": 0,
+        "m_Floats": 13,
+        "m_Colors": 1
+      },
+      "stale_properties": {},
+      "absent_properties": [],
+      "category_mismatches": [],
+      "texture_refs": [
+        {
+          "property": "_MainTex",
+          "guid": "d107b3962fc42954ba700c80783db69d",
+          "fileID": 2800000,
+          "resolved_path": "Assets/Texture2D/arin_title.png",
+          "resolved": true
+        }
+      ],
+      "issues": []
+    },
+    {
+      "path": "Assets/Material/cut_4_Material.mat",
+      "name": "cut_4_Material",
+      "sha256": "3d418d0721c0033278b18efd0a6a8b764db965d817c412196f9feba0a31aeb6e",
+      "bytes": 1322,
+      "bom": false,
+      "line_endings": "lf",
+      "shader_name": "Spine/Skeleton",
+      "shader_guid": "4786590d200c5284e8e10cf3692ddcae",
+      "shader_stub": "Assets/Shader/Spine_Skeleton.shader",
+      "shader_category": "spine",
+      "shader_source": "spine-runtimes-4.2/spine-unity/Assets/Spine/Runtime/spine-unity/Shaders/Spine-Skeleton.shader",
+      "m_CustomRenderQueue": -1,
+      "disabledShaderPasses": [],
+      "keywords": {
+        "valid": [],
+        "invalid": [
+          "_USE8NEIGHBOURHOOD_ON"
+        ],
+        "expected_valid": [],
+        "expected_invalid": [
+          "_USE8NEIGHBOURHOOD_ON"
+        ],
+        "changed": false,
+        "moved_to_invalid": [],
+        "moved_to_valid": [],
+        "declared_keywords": [
+          "_STRAIGHT_ALPHA_INPUT"
+        ]
+      },
+      "saved_property_counts": {
+        "m_TexEnvs": 1,
+        "m_Ints": 0,
+        "m_Floats": 13,
+        "m_Colors": 1
+      },
+      "stale_properties": {},
+      "absent_properties": [],
+      "category_mismatches": [],
+      "texture_refs": [
+        {
+          "property": "_MainTex",
+          "guid": "5ef84df8533e14c41ae63d0bc9f5b884",
+          "fileID": 2800000,
+          "resolved_path": "Assets/Texture2D/cut_4.png",
+          "resolved": true
+        }
+      ],
+      "issues": []
+    },
+    {
+      "path": "Assets/Material/cut_face2_Material-Multiply.mat",
+      "name": "cut_face2_Material-Multiply",
+      "sha256": "bba0cf087ec4ab01f79248af1219ad56c25fa5a19962d66cffb7ae69ffe70447",
+      "bytes": 1457,
+      "bom": false,
+      "line_endings": "lf",
+      "shader_name": "Spine/Blend Modes/Skeleton PMA Multiply",
+      "shader_guid": "a5b07e4edbee65e44837a65325c9cc28",
+      "shader_stub": "Assets/Shader/Spine_Blend Modes_Skeleton PMA Multiply.shader",
+      "shader_category": "spine",
+      "shader_source": "spine-runtimes-4.2/spine-unity/Assets/Spine/Runtime/spine-unity/Shaders/BlendModes/Spine-Skeleton-PMA-Multiply.shader",
+      "m_CustomRenderQueue": -1,
+      "disabledShaderPasses": [],
+      "keywords": {
+        "valid": [],
+        "invalid": [
+          "_USE8NEIGHBOURHOOD_ON"
+        ],
+        "expected_valid": [],
+        "expected_invalid": [
+          "_USE8NEIGHBOURHOOD_ON"
+        ],
+        "changed": false,
+        "moved_to_invalid": [],
+        "moved_to_valid": [],
+        "declared_keywords": [
+          "_STRAIGHT_ALPHA_INPUT"
+        ]
+      },
+      "saved_property_counts": {
+        "m_TexEnvs": 1,
+        "m_Ints": 0,
+        "m_Floats": 13,
+        "m_Colors": 2
+      },
+      "stale_properties": {},
+      "absent_properties": [],
+      "category_mismatches": [],
+      "texture_refs": [
+        {
+          "property": "_MainTex",
+          "guid": "32bf9e9ac0197014088c8f7c13579f3e",
+          "fileID": 2800000,
+          "resolved_path": "Assets/Texture2D/cut_face2.png",
+          "resolved": true
+        }
+      ],
+      "issues": []
+    },
+    {
+      "path": "Assets/Material/cut_face2_Material-Multiply_0.mat",
+      "name": "cut_face2_Material-Multiply",
+      "sha256": "20361dae0f4c5aa20e9d2ac1aeec7cff5e935d3a3f2322a34788ca881844bd97",
+      "bytes": 1457,
+      "bom": false,
+      "line_endings": "lf",
+      "shader_name": "Spine/Blend Modes/Skeleton PMA Multiply",
+      "shader_guid": "a5b07e4edbee65e44837a65325c9cc28",
+      "shader_stub": "Assets/Shader/Spine_Blend Modes_Skeleton PMA Multiply.shader",
+      "shader_category": "spine",
+      "shader_source": "spine-runtimes-4.2/spine-unity/Assets/Spine/Runtime/spine-unity/Shaders/BlendModes/Spine-Skeleton-PMA-Multiply.shader",
+      "m_CustomRenderQueue": -1,
+      "disabledShaderPasses": [],
+      "keywords": {
+        "valid": [],
+        "invalid": [
+          "_USE8NEIGHBOURHOOD_ON"
+        ],
+        "expected_valid": [],
+        "expected_invalid": [
+          "_USE8NEIGHBOURHOOD_ON"
+        ],
+        "changed": false,
+        "moved_to_invalid": [],
+        "moved_to_valid": [],
+        "declared_keywords": [
+          "_STRAIGHT_ALPHA_INPUT"
+        ]
+      },
+      "saved_property_counts": {
+        "m_TexEnvs": 1,
+        "m_Ints": 0,
+        "m_Floats": 13,
+        "m_Colors": 2
+      },
+      "stale_properties": {},
+      "absent_properties": [],
+      "category_mismatches": [],
+      "texture_refs": [
+        {
+          "property": "_MainTex",
+          "guid": "562fbfc18ecdb8949949f7db1f3b6e93",
+          "fileID": 2800000,
+          "resolved_path": "Assets/Texture2D/cut_face2_0.png",
+          "resolved": true
+        }
+      ],
+      "issues": []
+    },
+    {
+      "path": "Assets/Material/cut_face2_Material.mat",
+      "name": "cut_face2_Material",
+      "sha256": "2e19412a7e91d5d4e873fd4525330fb0516238de4ac771005297f76fa645139f",
+      "bytes": 1326,
+      "bom": false,
+      "line_endings": "lf",
+      "shader_name": "Spine/Skeleton",
+      "shader_guid": "4786590d200c5284e8e10cf3692ddcae",
+      "shader_stub": "Assets/Shader/Spine_Skeleton.shader",
+      "shader_category": "spine",
+      "shader_source": "spine-runtimes-4.2/spine-unity/Assets/Spine/Runtime/spine-unity/Shaders/Spine-Skeleton.shader",
+      "m_CustomRenderQueue": -1,
+      "disabledShaderPasses": [],
+      "keywords": {
+        "valid": [],
+        "invalid": [
+          "_USE8NEIGHBOURHOOD_ON"
+        ],
+        "expected_valid": [],
+        "expected_invalid": [
+          "_USE8NEIGHBOURHOOD_ON"
+        ],
+        "changed": false,
+        "moved_to_invalid": [],
+        "moved_to_valid": [],
+        "declared_keywords": [
+          "_STRAIGHT_ALPHA_INPUT"
+        ]
+      },
+      "saved_property_counts": {
+        "m_TexEnvs": 1,
+        "m_Ints": 0,
+        "m_Floats": 13,
+        "m_Colors": 1
+      },
+      "stale_properties": {},
+      "absent_properties": [],
+      "category_mismatches": [],
+      "texture_refs": [
+        {
+          "property": "_MainTex",
+          "guid": "32bf9e9ac0197014088c8f7c13579f3e",
+          "fileID": 2800000,
+          "resolved_path": "Assets/Texture2D/cut_face2.png",
+          "resolved": true
+        }
+      ],
+      "issues": []
+    },
+    {
+      "path": "Assets/Material/cut_face2_Material_0.mat",
+      "name": "cut_face2_Material",
+      "sha256": "bb72858a92e77d6b865f9e629f8da2d6c575f0755a4195745401901512453f56",
+      "bytes": 1326,
+      "bom": false,
+      "line_endings": "lf",
+      "shader_name": "Spine/Skeleton",
+      "shader_guid": "4786590d200c5284e8e10cf3692ddcae",
+      "shader_stub": "Assets/Shader/Spine_Skeleton.shader",
+      "shader_category": "spine",
+      "shader_source": "spine-runtimes-4.2/spine-unity/Assets/Spine/Runtime/spine-unity/Shaders/Spine-Skeleton.shader",
+      "m_CustomRenderQueue": -1,
+      "disabledShaderPasses": [],
+      "keywords": {
+        "valid": [],
+        "invalid": [
+          "_USE8NEIGHBOURHOOD_ON"
+        ],
+        "expected_valid": [],
+        "expected_invalid": [
+          "_USE8NEIGHBOURHOOD_ON"
+        ],
+        "changed": false,
+        "moved_to_invalid": [],
+        "moved_to_valid": [],
+        "declared_keywords": [
+          "_STRAIGHT_ALPHA_INPUT"
+        ]
+      },
+      "saved_property_counts": {
+        "m_TexEnvs": 1,
+        "m_Ints": 0,
+        "m_Floats": 13,
+        "m_Colors": 1
+      },
+      "stale_properties": {},
+      "absent_properties": [],
+      "category_mismatches": [],
+      "texture_refs": [
+        {
+          "property": "_MainTex",
+          "guid": "562fbfc18ecdb8949949f7db1f3b6e93",
+          "fileID": 2800000,
+          "resolved_path": "Assets/Texture2D/cut_face2_0.png",
+          "resolved": true
+        }
+      ],
+      "issues": []
+    },
+    {
+      "path": "Assets/Resources/fonts & materials/Anton SDF - Drop Shadow.mat",
+      "name": "Anton SDF - Drop Shadow",
+      "sha256": "460801864af1068bd0e80e863ad24ff7339c834a7d6f3821ae75aa63359b1911",
+      "bytes": 2648,
+      "bom": false,
+      "line_endings": "lf",
+      "shader_name": "TextMeshPro/Mobile/Distance Field",
+      "shader_guid": "8f85b272a8b3e604794317f0e46503d8",
+      "shader_stub": "Assets/Shader/TextMeshPro_Mobile_Distance Field.shader",
+      "shader_category": "tmp",
+      "shader_source": "com.unity.textmeshpro@3.2.0-pre.15/Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile.shader",
+      "m_CustomRenderQueue": -1,
+      "disabledShaderPasses": [],
+      "keywords": {
+        "valid": [
+          "OUTLINE_ON",
+          "UNDERLAY_ON"
+        ],
+        "invalid": [],
+        "expected_valid": [
+          "OUTLINE_ON",
+          "UNDERLAY_ON"
+        ],
+        "expected_invalid": [],
+        "changed": false,
+        "moved_to_invalid": [],
+        "moved_to_valid": [],
+        "declared_keywords": [
+          "OUTLINE_ON",
+          "UNDERLAY_INNER",
+          "UNDERLAY_ON",
+          "UNITY_UI_ALPHACLIP",
+          "UNITY_UI_CLIP_RECT"
+        ]
+      },
+      "saved_property_counts": {
+        "m_TexEnvs": 1,
+        "m_Ints": 0,
+        "m_Floats": 51,
+        "m_Colors": 10
+      },
+      "stale_properties": {
+        "m_Floats": [
+          "_Ambient",
+          "_Bevel",
+          "_BevelClamp",
+          "_BevelOffset",
+          "_BevelRoundness",
+          "_BevelWidth",
+          "_BumpFace",
+          "_BumpOutline",
+          "_Diffuse",
+          "_FaceUVSpeedX",
+          "_FaceUVSpeedY",
+          "_GlowInner",
+          "_GlowOffset",
+          "_GlowOuter",
+          "_GlowPower",
+          "_LightAngle",
+          "_OutlineUVSpeedX",
+          "_OutlineUVSpeedY",
+          "_Reflectivity",
+          "_SpecularPower"
+        ],
+        "m_Colors": [
+          "_EnvMatrixRotation",
+          "_GlowColor",
+          "_MaskCoord",
+          "_ReflectFaceColor",
+          "_ReflectOutlineColor",
+          "_SpecularColor"
+        ]
+      },
+      "absent_properties": [],
+      "category_mismatches": [],
+      "texture_refs": [
+        {
+          "property": "_MainTex",
+          "guid": "17571e21b5e2be543a946d08cef1aa2a",
+          "fileID": 2800000,
+          "resolved_path": "Assets/Resources/fonts & materials/Anton SDF Atlas.png",
+          "resolved": true
+        }
+      ],
+      "issues": [
+        {
+          "severity": "info",
+          "code": "stale_saved_properties",
+          "count": 26,
+          "action": "leave untouched (Unity ignores; original material provenance)"
+        }
+      ]
+    },
+    {
+      "path": "Assets/Resources/fonts & materials/Anton SDF - Outline.mat",
+      "name": "Anton SDF - Outline",
+      "sha256": "192305805745b155b15d3bd23bd0a724f1b74b38935d175ed03321ba0cef2de9",
+      "bytes": 2626,
+      "bom": false,
+      "line_endings": "lf",
+      "shader_name": "TextMeshPro/Mobile/Distance Field",
+      "shader_guid": "8f85b272a8b3e604794317f0e46503d8",
+      "shader_stub": "Assets/Shader/TextMeshPro_Mobile_Distance Field.shader",
+      "shader_category": "tmp",
+      "shader_source": "com.unity.textmeshpro@3.2.0-pre.15/Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile.shader",
+      "m_CustomRenderQueue": -1,
+      "disabledShaderPasses": [],
+      "keywords": {
+        "valid": [
+          "OUTLINE_ON"
+        ],
+        "invalid": [],
+        "expected_valid": [
+          "OUTLINE_ON"
+        ],
+        "expected_invalid": [],
+        "changed": false,
+        "moved_to_invalid": [],
+        "moved_to_valid": [],
+        "declared_keywords": [
+          "OUTLINE_ON",
+          "UNDERLAY_INNER",
+          "UNDERLAY_ON",
+          "UNITY_UI_ALPHACLIP",
+          "UNITY_UI_CLIP_RECT"
+        ]
+      },
+      "saved_property_counts": {
+        "m_TexEnvs": 1,
+        "m_Ints": 0,
+        "m_Floats": 51,
+        "m_Colors": 10
+      },
+      "stale_properties": {
+        "m_Floats": [
+          "_Ambient",
+          "_Bevel",
+          "_BevelClamp",
+          "_BevelOffset",
+          "_BevelRoundness",
+          "_BevelWidth",
+          "_BumpFace",
+          "_BumpOutline",
+          "_Diffuse",
+          "_FaceUVSpeedX",
+          "_FaceUVSpeedY",
+          "_GlowInner",
+          "_GlowOffset",
+          "_GlowOuter",
+          "_GlowPower",
+          "_LightAngle",
+          "_OutlineUVSpeedX",
+          "_OutlineUVSpeedY",
+          "_Reflectivity",
+          "_SpecularPower"
+        ],
+        "m_Colors": [
+          "_EnvMatrixRotation",
+          "_GlowColor",
+          "_MaskCoord",
+          "_ReflectFaceColor",
+          "_ReflectOutlineColor",
+          "_SpecularColor"
+        ]
+      },
+      "absent_properties": [],
+      "category_mismatches": [],
+      "texture_refs": [
+        {
+          "property": "_MainTex",
+          "guid": "17571e21b5e2be543a946d08cef1aa2a",
+          "fileID": 2800000,
+          "resolved_path": "Assets/Resources/fonts & materials/Anton SDF Atlas.png",
+          "resolved": true
+        }
+      ],
+      "issues": [
+        {
+          "severity": "info",
+          "code": "stale_saved_properties",
+          "count": 26,
+          "action": "leave untouched (Unity ignores; original material provenance)"
+        }
+      ]
+    },
+    {
+      "path": "Assets/Resources/fonts & materials/Anton SDF - Sunny Days.mat",
+      "name": "Anton SDF - Sunny Days",
+      "sha256": "38c302c24a07624e340af5d74a55c32ca324b24b36259feb830dca40e96a667a",
+      "bytes": 3243,
+      "bom": false,
+      "line_endings": "lf",
+      "shader_name": "TextMeshPro/Distance Field",
+      "shader_guid": "50d6018bc6f8d8b43841eb47ede59fc9",
+      "shader_stub": "Assets/Shader/TextMeshPro_Distance Field.shader",
+      "shader_category": "tmp",
+      "shader_source": "com.unity.textmeshpro@3.2.0-pre.15/Assets/TextMesh Pro/Shaders/TMP_SDF.shader",
+      "m_CustomRenderQueue": -1,
+      "disabledShaderPasses": [],
+      "keywords": {
+        "valid": [
+          "BEVEL_ON",
+          "UNDERLAY_ON"
+        ],
+        "invalid": [],
+        "expected_valid": [
+          "BEVEL_ON",
+          "UNDERLAY_ON"
+        ],
+        "expected_invalid": [],
+        "changed": false,
+        "moved_to_invalid": [],
+        "moved_to_valid": [],
+        "declared_keywords": [
+          "BEVEL_ON",
+          "GLOW_ON",
+          "UNDERLAY_INNER",
+          "UNDERLAY_ON",
+          "UNITY_UI_ALPHACLIP",
+          "UNITY_UI_CLIP_RECT"
+        ]
+      },
+      "saved_property_counts": {
+        "m_TexEnvs": 5,
+        "m_Ints": 0,
+        "m_Floats": 51,
+        "m_Colors": 10
+      },
+      "stale_properties": {},
+      "absent_properties": [],
+      "category_mismatches": [],
+      "texture_refs": [
+        {
+          "property": "_FaceTex",
+          "guid": "81546f6d28ce0fe4f922e5d149b6669c",
+          "fileID": 2800000,
+          "resolved_path": "Assets/Texture2D/Sunny Days - Seamless.png",
+          "resolved": true
+        },
+        {
+          "property": "_MainTex",
+          "guid": "17571e21b5e2be543a946d08cef1aa2a",
+          "fileID": 2800000,
+          "resolved_path": "Assets/Resources/fonts & materials/Anton SDF Atlas.png",
+          "resolved": true
+        },
+        {
+          "property": "_OutlineTex",
+          "guid": "3a4679f7283866a4d97fc78f7a1b02d5",
+          "fileID": 2800000,
+          "resolved_path": "Assets/Texture2D/Fruit Jelly (B&W).png",
+          "resolved": true
+        }
+      ],
+      "issues": []
+    },
+    {
+      "path": "Assets/Resources/fonts & materials/Anton SDF Material.mat",
+      "name": "Anton SDF Material",
+      "sha256": "f606a4f49a014959976c4034a4c8a375ff116b9ef98d42daa3ecedee83ed4fd2",
+      "bytes": 2603,
+      "bom": false,
+      "line_endings": "lf",
+      "shader_name": "TextMeshPro/Mobile/Distance Field",
+      "shader_guid": "8f85b272a8b3e604794317f0e46503d8",
+      "shader_stub": "Assets/Shader/TextMeshPro_Mobile_Distance Field.shader",
+      "shader_category": "tmp",
+      "shader_source": "com.unity.textmeshpro@3.2.0-pre.15/Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile.shader",
+      "m_CustomRenderQueue": -1,
+      "disabledShaderPasses": [],
+      "keywords": {
+        "valid": [],
+        "invalid": [],
+        "expected_valid": [],
+        "expected_invalid": [],
+        "changed": false,
+        "moved_to_invalid": [],
+        "moved_to_valid": [],
+        "declared_keywords": [
+          "OUTLINE_ON",
+          "UNDERLAY_INNER",
+          "UNDERLAY_ON",
+          "UNITY_UI_ALPHACLIP",
+          "UNITY_UI_CLIP_RECT"
+        ]
+      },
+      "saved_property_counts": {
+        "m_TexEnvs": 1,
+        "m_Ints": 0,
+        "m_Floats": 51,
+        "m_Colors": 10
+      },
+      "stale_properties": {
+        "m_Floats": [
+          "_Ambient",
+          "_Bevel",
+          "_BevelClamp",
+          "_BevelOffset",
+          "_BevelRoundness",
+          "_BevelWidth",
+          "_BumpFace",
+          "_BumpOutline",
+          "_Diffuse",
+          "_FaceUVSpeedX",
+          "_FaceUVSpeedY",
+          "_GlowInner",
+          "_GlowOffset",
+          "_GlowOuter",
+          "_GlowPower",
+          "_LightAngle",
+          "_OutlineUVSpeedX",
+          "_OutlineUVSpeedY",
+          "_Reflectivity",
+          "_SpecularPower"
+        ],
+        "m_Colors": [
+          "_EnvMatrixRotation",
+          "_GlowColor",
+          "_MaskCoord",
+          "_ReflectFaceColor",
+          "_ReflectOutlineColor",
+          "_SpecularColor"
+        ]
+      },
+      "absent_properties": [],
+      "category_mismatches": [],
+      "texture_refs": [
+        {
+          "property": "_MainTex",
+          "guid": "17571e21b5e2be543a946d08cef1aa2a",
+          "fileID": 2800000,
+          "resolved_path": "Assets/Resources/fonts & materials/Anton SDF Atlas.png",
+          "resolved": true
+        }
+      ],
+      "issues": [
+        {
+          "severity": "info",
+          "code": "stale_saved_properties",
+          "count": 26,
+          "action": "leave untouched (Unity ignores; original material provenance)"
+        }
+      ]
+    },
+    {
+      "path": "Assets/Resources/fonts & materials/Bangers SDF - Drop Shadow - 2 Pass.mat",
+      "name": "Bangers SDF - Drop Shadow - 2 Pass",
+      "sha256": "6feeacb37503085fff078f0d71a024ffdecd5fbd38d69e506df82f05f5a6ad08",
+      "bytes": 2724,
+      "bom": false,
+      "line_endings": "lf",
+      "shader_name": "TextMeshPro/Mobile/Distance Field - 2 Pass",
+      "shader_guid": "1fa48c6ce5887c94d92374052309b769",
+      "shader_stub": "Assets/Shader/TextMeshPro_Mobile_Distance Field - 2 Pass.shader",
+      "shader_category": "tmp",
+      "shader_source": "com.unity.textmeshpro@3.2.0-pre.15/Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile-2-Pass.shader",
+      "m_CustomRenderQueue": -1,
+      "disabledShaderPasses": [],
+      "keywords": {
+        "valid": [
+          "OUTLINE_ON",
+          "UNDERLAY_ON"
+        ],
+        "invalid": [],
+        "expected_valid": [
+          "OUTLINE_ON",
+          "UNDERLAY_ON"
+        ],
+        "expected_invalid": [],
+        "changed": false,
+        "moved_to_invalid": [],
+        "moved_to_valid": [],
+        "declared_keywords": [
+          "OUTLINE_ON",
+          "UNDERLAY_INNER",
+          "UNDERLAY_ON",
+          "UNITY_UI_ALPHACLIP",
+          "UNITY_UI_CLIP_RECT"
+        ]
+      },
+      "saved_property_counts": {
+        "m_TexEnvs": 1,
+        "m_Ints": 0,
+        "m_Floats": 52,
+        "m_Colors": 11
+      },
+      "stale_properties": {
+        "m_Floats": [
+          "_Ambient",
+          "_Bevel",
+          "_BevelClamp",
+          "_BevelOffset",
+          "_BevelRoundness",
+          "_BevelWidth",
+          "_BumpFace",
+          "_BumpOutline",
+          "_Diffuse",
+          "_FaceUVSpeedX",
+          "_FaceUVSpeedY",
+          "_GlowInner",
+          "_GlowOffset",
+          "_GlowOuter",
+          "_GlowPower",
+          "_LightAngle",
+          "_MaskID",
+          "_OutlineUVSpeedX",
+          "_OutlineUVSpeedY",
+          "_Reflectivity",
+          "_SpecularPower"
+        ],
+        "m_Colors": [
+          "_Color",
+          "_EnvMatrixRotation",
+          "_GlowColor",
+          "_MaskCoord",
+          "_ReflectFaceColor",
+          "_ReflectOutlineColor",
+          "_SpecularColor"
+        ]
+      },
+      "absent_properties": [],
+      "category_mismatches": [],
+      "texture_refs": [
+        {
+          "property": "_MainTex",
+          "guid": "e13ef7a6524652a4f9a0619affc87653",
+          "fileID": 2800000,
+          "resolved_path": "Assets/Resources/fonts & materials/Bangers SDF Atlas.png",
+          "resolved": true
+        }
+      ],
+      "issues": [
+        {
+          "severity": "info",
+          "code": "stale_saved_properties",
+          "count": 28,
+          "action": "leave untouched (Unity ignores; original material provenance)"
+        }
+      ]
+    },
+    {
+      "path": "Assets/Resources/fonts & materials/Bangers SDF - Drop Shadow.mat",
+      "name": "Bangers SDF - Drop Shadow",
+      "sha256": "b6f868349ff32baaa49e0e2513619aff07e06d1a26d4f0c88eb058f20f345e30",
+      "bytes": 2715,
+      "bom": false,
+      "line_endings": "lf",
+      "shader_name": "TextMeshPro/Mobile/Distance Field",
+      "shader_guid": "8f85b272a8b3e604794317f0e46503d8",
+      "shader_stub": "Assets/Shader/TextMeshPro_Mobile_Distance Field.shader",
+      "shader_category": "tmp",
+      "shader_source": "com.unity.textmeshpro@3.2.0-pre.15/Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile.shader",
+      "m_CustomRenderQueue": -1,
+      "disabledShaderPasses": [],
+      "keywords": {
+        "valid": [
+          "OUTLINE_ON",
+          "UNDERLAY_ON"
+        ],
+        "invalid": [],
+        "expected_valid": [
+          "OUTLINE_ON",
+          "UNDERLAY_ON"
+        ],
+        "expected_invalid": [],
+        "changed": false,
+        "moved_to_invalid": [],
+        "moved_to_valid": [],
+        "declared_keywords": [
+          "OUTLINE_ON",
+          "UNDERLAY_INNER",
+          "UNDERLAY_ON",
+          "UNITY_UI_ALPHACLIP",
+          "UNITY_UI_CLIP_RECT"
+        ]
+      },
+      "saved_property_counts": {
+        "m_TexEnvs": 1,
+        "m_Ints": 0,
+        "m_Floats": 52,
+        "m_Colors": 11
+      },
+      "stale_properties": {
+        "m_Floats": [
+          "_Ambient",
+          "_Bevel",
+          "_BevelClamp",
+          "_BevelOffset",
+          "_BevelRoundness",
+          "_BevelWidth",
+          "_BumpFace",
+          "_BumpOutline",
+          "_Diffuse",
+          "_FaceUVSpeedX",
+          "_FaceUVSpeedY",
+          "_GlowInner",
+          "_GlowOffset",
+          "_GlowOuter",
+          "_GlowPower",
+          "_LightAngle",
+          "_MaskID",
+          "_OutlineUVSpeedX",
+          "_OutlineUVSpeedY",
+          "_Reflectivity",
+          "_SpecularPower"
+        ],
+        "m_Colors": [
+          "_Color",
+          "_EnvMatrixRotation",
+          "_GlowColor",
+          "_MaskCoord",
+          "_ReflectFaceColor",
+          "_ReflectOutlineColor",
+          "_SpecularColor"
+        ]
+      },
+      "absent_properties": [],
+      "category_mismatches": [],
+      "texture_refs": [
+        {
+          "property": "_MainTex",
+          "guid": "e13ef7a6524652a4f9a0619affc87653",
+          "fileID": 2800000,
+          "resolved_path": "Assets/Resources/fonts & materials/Bangers SDF Atlas.png",
+          "resolved": true
+        }
+      ],
+      "issues": [
+        {
+          "severity": "info",
+          "code": "stale_saved_properties",
+          "count": 28,
+          "action": "leave untouched (Unity ignores; original material provenance)"
+        }
+      ]
+    },
+    {
+      "path": "Assets/Resources/fonts & materials/Bangers SDF - Outline.mat",
+      "name": "Bangers SDF - Outline",
+      "sha256": "744b4fb392227d90f056b9765d3e752992969d79b5ec08dab42a8f8d9543a50c",
+      "bytes": 2683,
+      "bom": false,
+      "line_endings": "lf",
+      "shader_name": "TextMeshPro/Mobile/Distance Field",
+      "shader_guid": "8f85b272a8b3e604794317f0e46503d8",
+      "shader_stub": "Assets/Shader/TextMeshPro_Mobile_Distance Field.shader",
+      "shader_category": "tmp",
+      "shader_source": "com.unity.textmeshpro@3.2.0-pre.15/Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile.shader",
+      "m_CustomRenderQueue": -1,
+      "disabledShaderPasses": [],
+      "keywords": {
+        "valid": [
+          "OUTLINE_ON"
+        ],
+        "invalid": [],
+        "expected_valid": [
+          "OUTLINE_ON"
+        ],
+        "expected_invalid": [],
+        "changed": false,
+        "moved_to_invalid": [],
+        "moved_to_valid": [],
+        "declared_keywords": [
+          "OUTLINE_ON",
+          "UNDERLAY_INNER",
+          "UNDERLAY_ON",
+          "UNITY_UI_ALPHACLIP",
+          "UNITY_UI_CLIP_RECT"
+        ]
+      },
+      "saved_property_counts": {
+        "m_TexEnvs": 1,
+        "m_Ints": 0,
+        "m_Floats": 52,
+        "m_Colors": 11
+      },
+      "stale_properties": {
+        "m_Floats": [
+          "_Ambient",
+          "_Bevel",
+          "_BevelClamp",
+          "_BevelOffset",
+          "_BevelRoundness",
+          "_BevelWidth",
+          "_BumpFace",
+          "_BumpOutline",
+          "_Diffuse",
+          "_FaceUVSpeedX",
+          "_FaceUVSpeedY",
+          "_GlowInner",
+          "_GlowOffset",
+          "_GlowOuter",
+          "_GlowPower",
+          "_LightAngle",
+          "_MaskID",
+          "_OutlineUVSpeedX",
+          "_OutlineUVSpeedY",
+          "_Reflectivity",
+          "_SpecularPower"
+        ],
+        "m_Colors": [
+          "_Color",
+          "_EnvMatrixRotation",
+          "_GlowColor",
+          "_MaskCoord",
+          "_ReflectFaceColor",
+          "_ReflectOutlineColor",
+          "_SpecularColor"
+        ]
+      },
+      "absent_properties": [],
+      "category_mismatches": [],
+      "texture_refs": [
+        {
+          "property": "_MainTex",
+          "guid": "e13ef7a6524652a4f9a0619affc87653",
+          "fileID": 2800000,
+          "resolved_path": "Assets/Resources/fonts & materials/Bangers SDF Atlas.png",
+          "resolved": true
+        }
+      ],
+      "issues": [
+        {
+          "severity": "info",
+          "code": "stale_saved_properties",
+          "count": 28,
+          "action": "leave untouched (Unity ignores; original material provenance)"
+        }
+      ]
+    },
+    {
+      "path": "Assets/Resources/fonts & materials/Bangers SDF Glow.mat",
+      "name": "Bangers SDF Glow",
+      "sha256": "8c660fb3f0c7ca5c2fef565caffbb399f33f50e341dbf79a83832e33901b0fa4",
+      "bytes": 3279,
+      "bom": false,
+      "line_endings": "lf",
+      "shader_name": "TextMeshPro/Distance Field",
+      "shader_guid": "50d6018bc6f8d8b43841eb47ede59fc9",
+      "shader_stub": "Assets/Shader/TextMeshPro_Distance Field.shader",
+      "shader_category": "tmp",
+      "shader_source": "com.unity.textmeshpro@3.2.0-pre.15/Assets/TextMesh Pro/Shaders/TMP_SDF.shader",
+      "m_CustomRenderQueue": -1,
+      "disabledShaderPasses": [],
+      "keywords": {
+        "valid": [
+          "GLOW_ON",
+          "UNDERLAY_ON"
+        ],
+        "invalid": [],
+        "expected_valid": [
+          "GLOW_ON",
+          "UNDERLAY_ON"
+        ],
+        "expected_invalid": [],
+        "changed": false,
+        "moved_to_invalid": [],
+        "moved_to_valid": [],
+        "declared_keywords": [
+          "BEVEL_ON",
+          "GLOW_ON",
+          "UNDERLAY_INNER",
+          "UNDERLAY_ON",
+          "UNITY_UI_ALPHACLIP",
+          "UNITY_UI_CLIP_RECT"
+        ]
+      },
+      "saved_property_counts": {
+        "m_TexEnvs": 5,
+        "m_Ints": 0,
+        "m_Floats": 55,
+        "m_Colors": 11
+      },
+      "stale_properties": {
+        "m_Floats": [
+          "_FaceShininess",
+          "_MaskID",
+          "_OutlineShininess",
+          "_UseClipRect"
+        ],
+        "m_Colors": [
+          "_SpecColor"
+        ]
+      },
+      "absent_properties": [],
+      "category_mismatches": [],
+      "texture_refs": [
+        {
+          "property": "_FaceTex",
+          "guid": "6cfc56c6546f41b49a18c8c724fe0c8f",
+          "fileID": 2800000,
+          "resolved_path": "Assets/Texture2D/Gradient Diagonal (Color).png",
+          "resolved": true
+        },
+        {
+          "property": "_MainTex",
+          "guid": "e13ef7a6524652a4f9a0619affc87653",
+          "fileID": 2800000,
+          "resolved_path": "Assets/Resources/fonts & materials/Bangers SDF Atlas.png",
+          "resolved": true
+        }
+      ],
+      "issues": [
+        {
+          "severity": "info",
+          "code": "stale_saved_properties",
+          "count": 5,
+          "action": "leave untouched (Unity ignores; original material provenance)"
+        }
+      ]
+    },
+    {
+      "path": "Assets/Resources/fonts & materials/Bangers SDF Logo - URP.mat",
+      "name": "Bangers SDF Logo - URP",
+      "sha256": "a79d75a4332ac69ee4df1284359d2389466c0d222f5ce61cac4e50b0523b6e56",
+      "bytes": 3920,
+      "bom": false,
+      "line_endings": "lf",
+      "shader_name": "TextMeshPro/SRP/TMP_SDF-URP Lit",
+      "shader_guid": "e498015c88d857a45b09117327015ba6",
+      "shader_stub": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shader",
+      "shader_category": "tmp_srp",
+      "shader_source": "com.unity.textmeshpro@3.2.0-pre.15/Assets/TextMesh Pro/Shaders/TMP_SDF-URP Lit.shadergraph",
+      "m_CustomRenderQueue": -1,
+      "disabledShaderPasses": [
+        "MOTIONVECTORS"
+      ],
+      "keywords": {
+        "valid": [],
+        "invalid": [
+          "GLOW_ON"
+        ],
+        "expected_valid": [],
+        "expected_invalid": [
+          "GLOW_ON"
+        ],
+        "changed": false,
+        "moved_to_invalid": [],
+        "moved_to_valid": [],
+        "declared_keywords": []
+      },
+      "saved_property_counts": {
+        "m_TexEnvs": 6,
+        "m_Ints": 0,
+        "m_Floats": 53,
+        "m_Colors": 21
+      },
+      "stale_properties": {
+        "m_Floats": [
+          "_Bevel",
+          "_BumpFace",
+          "_BumpOutline",
+          "_CullMode",
+          "_FaceDilate",
+          "_FaceShininess",
+          "_FaceUVSpeedX",
+          "_FaceUVSpeedY",
+          "_GlowInner",
+          "_GlowOffset",
+          "_GlowOuter",
+          "_GlowPower",
+          "_MaskID",
+          "_MaskSoftnessX",
+          "_MaskSoftnessY",
+          "_OutlineShininess",
+          "_OutlineSoftness",
+          "_OutlineUVSpeedX",
+          "_OutlineUVSpeedY",
+          "_OutlineWidth",
+          "_PerspectiveFilter",
+          "_ScaleRatioB",
+          "_ScaleRatioC",
+          "_ScaleX",
+          "_ScaleY",
+          "_ShaderFlags",
+          "_Sharpness",
+          "_TextureHeight",
+          "_TextureWidth",
+          "_UnderlayOffsetX",
+          "_UnderlayOffsetY",
+          "_VertexOffsetX",
+          "_VertexOffsetY",
+          "_WeightBold",
+          "_WeightNormal"
+        ],
+        "m_Colors": [
+          "_EnvMatrixRotation",
+          "_GlowColor",
+          "_MaskCoord",
+          "_OutlineColor",
+          "_ReflectFaceColor",
+          "_ReflectOutlineColor",
+          "_SpecColor"
+        ]
+      },
+      "absent_properties": [
+        "_FaceTex_ST",
+        "_OutlineTex_ST"
+      ],
+      "category_mismatches": [],
+      "texture_refs": [
+        {
+          "property": "_FaceTex",
+          "guid": "55fa5b98303c3e0469b6a762c4c11fa9",
+          "fileID": 2800000,
+          "resolved_path": "Assets/Texture2D/Floor Cement.png",
+          "resolved": true
+        },
+        {
+          "property": "_MainTex",
+          "guid": "e13ef7a6524652a4f9a0619affc87653",
+          "fileID": 2800000,
+          "resolved_path": "Assets/Resources/fonts & materials/Bangers SDF Atlas.png",
+          "resolved": true
+        },
+        {
+          "property": "_OutlineTex",
+          "guid": "3a4679f7283866a4d97fc78f7a1b02d5",
+          "fileID": 2800000,
+          "resolved_path": "Assets/Texture2D/Fruit Jelly (B&W).png",
+          "resolved": true
+        }
+      ],
+      "issues": [
+        {
+          "severity": "info",
+          "code": "stale_saved_properties",
+          "count": 42,
+          "action": "leave untouched (Unity ignores; original material provenance)"
+        }
+      ]
+    },
+    {
+      "path": "Assets/Resources/fonts & materials/Bangers SDF Logo.mat",
+      "name": "Bangers SDF Logo",
+      "sha256": "f66cf39e37e0d331bf24321c49d99d3d06c2f70658f6a6c1db5cee5507121efb",
+      "bytes": 3104,
+      "bom": false,
+      "line_endings": "lf",
+      "shader_name": "TextMeshPro/Distance Field (Surface)",
+      "shader_guid": "19833c7268cd8734483eb078ab01c08a",
+      "shader_stub": "Assets/Shader/TextMeshPro_Distance Field (Surface).shader",
+      "shader_category": "tmp",
+      "shader_source": "com.unity.textmeshpro@3.2.0-pre.15/Assets/TextMesh Pro/Shaders/TMP_SDF-Surface.shader",
+      "m_CustomRenderQueue": -1,
+      "disabledShaderPasses": [],
+      "keywords": {
+        "valid": [
+          "GLOW_ON"
+        ],
+        "invalid": [],
+        "expected_valid": [
+          "GLOW_ON"
+        ],
+        "expected_invalid": [],
+        "changed": false,
+        "moved_to_invalid": [],
+        "moved_to_valid": [],
+        "declared_keywords": [
+          "GLOW_ON"
+        ]
+      },
+      "saved_property_counts": {
+        "m_TexEnvs": 5,
+        "m_Ints": 0,
+        "m_Floats": 48,
+        "m_Colors": 10
+      },
+      "stale_properties": {
+        "m_Floats": [
+          "_Ambient",
+          "_Diffuse",
+          "_LightAngle",
+          "_MaskID",
+          "_MaskSoftnessX",
+          "_MaskSoftnessY",
+          "_Reflectivity",
+          "_SpecularPower",
+          "_UnderlayDilate",
+          "_UnderlayOffsetX",
+          "_UnderlayOffsetY",
+          "_UnderlaySoftness"
+        ],
+        "m_Colors": [
+          "_MaskCoord",
+          "_SpecularColor",
+          "_UnderlayColor"
+        ]
+      },
+      "absent_properties": [],
+      "category_mismatches": [],
+      "texture_refs": [
+        {
+          "property": "_FaceTex",
+          "guid": "55fa5b98303c3e0469b6a762c4c11fa9",
+          "fileID": 2800000,
+          "resolved_path": "Assets/Texture2D/Floor Cement.png",
+          "resolved": true
+        },
+        {
+          "property": "_MainTex",
+          "guid": "e13ef7a6524652a4f9a0619affc87653",
+          "fileID": 2800000,
+          "resolved_path": "Assets/Resources/fonts & materials/Bangers SDF Atlas.png",
+          "resolved": true
+        },
+        {
+          "property": "_OutlineTex",
+          "guid": "3a4679f7283866a4d97fc78f7a1b02d5",
+          "fileID": 2800000,
+          "resolved_path": "Assets/Texture2D/Fruit Jelly (B&W).png",
+          "resolved": true
+        }
+      ],
+      "issues": [
+        {
+          "severity": "info",
+          "code": "stale_saved_properties",
+          "count": 15,
+          "action": "leave untouched (Unity ignores; original material provenance)"
+        }
+      ]
+    },
+    {
+      "path": "Assets/Resources/fonts & materials/Bangers SDF Material.mat",
+      "name": "Bangers SDF Material",
+      "sha256": "bdfe2c014fa7e519b1db29e2dbcc010f315a6c64089c4dfcacf49e987ff52fdc",
+      "bytes": 3047,
+      "bom": false,
+      "line_endings": "lf",
+      "shader_name": "TextMeshPro/Distance Field",
+      "shader_guid": "50d6018bc6f8d8b43841eb47ede59fc9",
+      "shader_stub": "Assets/Shader/TextMeshPro_Distance Field.shader",
+      "shader_category": "tmp",
+      "shader_source": "com.unity.textmeshpro@3.2.0-pre.15/Assets/TextMesh Pro/Shaders/TMP_SDF.shader",
+      "m_CustomRenderQueue": -1,
+      "disabledShaderPasses": [],
+      "keywords": {
+        "valid": [],
+        "invalid": [],
+        "expected_valid": [],
+        "expected_invalid": [],
+        "changed": false,
+        "moved_to_invalid": [],
+        "moved_to_valid": [],
+        "declared_keywords": [
+          "BEVEL_ON",
+          "GLOW_ON",
+          "UNDERLAY_INNER",
+          "UNDERLAY_ON",
+          "UNITY_UI_ALPHACLIP",
+          "UNITY_UI_CLIP_RECT"
+        ]
+      },
+      "saved_property_counts": {
+        "m_TexEnvs": 5,
+        "m_Ints": 0,
+        "m_Floats": 51,
+        "m_Colors": 10
+      },
+      "stale_properties": {},
+      "absent_properties": [],
+      "category_mismatches": [],
+      "texture_refs": [
+        {
+          "property": "_MainTex",
+          "guid": "e13ef7a6524652a4f9a0619affc87653",
+          "fileID": 2800000,
+          "resolved_path": "Assets/Resources/fonts & materials/Bangers SDF Atlas.png",
+          "resolved": true
+        }
+      ],
+      "issues": []
+    },
+    {
+      "path": "Assets/Resources/fonts & materials/Electronic Highway Sign SDF Material.mat",
+      "name": "Electronic Highway Sign SDF Material",
+      "sha256": "c0a577db102c9db2f5af91864a470825cd4a89b1fb97dba9a9711dbfd2edb581",
+      "bytes": 2640,
+      "bom": false,
+      "line_endings": "lf",
+      "shader_name": "TextMeshPro/Mobile/Distance Field",
+      "shader_guid": "8f85b272a8b3e604794317f0e46503d8",
+      "shader_stub": "Assets/Shader/TextMeshPro_Mobile_Distance Field.shader",
+      "shader_category": "tmp",
+      "shader_source": "com.unity.textmeshpro@3.2.0-pre.15/Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile.shader",
+      "m_CustomRenderQueue": -1,
+      "disabledShaderPasses": [],
+      "keywords": {
+        "valid": [
+          "OUTLINE_ON"
+        ],
+        "invalid": [],
+        "expected_valid": [
+          "OUTLINE_ON"
+        ],
+        "expected_invalid": [],
+        "changed": false,
+        "moved_to_invalid": [],
+        "moved_to_valid": [],
+        "declared_keywords": [
+          "OUTLINE_ON",
+          "UNDERLAY_INNER",
+          "UNDERLAY_ON",
+          "UNITY_UI_ALPHACLIP",
+          "UNITY_UI_CLIP_RECT"
+        ]
+      },
+      "saved_property_counts": {
+        "m_TexEnvs": 1,
+        "m_Ints": 0,
+        "m_Floats": 51,
+        "m_Colors": 10
+      },
+      "stale_properties": {
+        "m_Floats": [
+          "_Ambient",
+          "_Bevel",
+          "_BevelClamp",
+          "_BevelOffset",
+          "_BevelRoundness",
+          "_BevelWidth",
+          "_BumpFace",
+          "_BumpOutline",
+          "_Diffuse",
+          "_FaceUVSpeedX",
+          "_FaceUVSpeedY",
+          "_GlowInner",
+          "_GlowOffset",
+          "_GlowOuter",
+          "_GlowPower",
+          "_LightAngle",
+          "_OutlineUVSpeedX",
+          "_OutlineUVSpeedY",
+          "_Reflectivity",
+          "_SpecularPower"
+        ],
+        "m_Colors": [
+          "_EnvMatrixRotation",
+          "_GlowColor",
+          "_MaskCoord",
+          "_ReflectFaceColor",
+          "_ReflectOutlineColor",
+          "_SpecularColor"
+        ]
+      },
+      "absent_properties": [],
+      "category_mismatches": [],
+      "texture_refs": [
+        {
+          "property": "_MainTex",
+          "guid": "f719c5e9c0b85544abf88d527a723741",
+          "fileID": 2800000,
+          "resolved_path": "Assets/Resources/fonts & materials/Electronic Highway Sign SDF Atlas.png",
+          "resolved": true
+        }
+      ],
+      "issues": [
+        {
+          "severity": "info",
+          "code": "stale_saved_properties",
+          "count": 26,
+          "action": "leave untouched (Unity ignores; original material provenance)"
+        }
+      ]
+    },
+    {
+      "path": "Assets/Resources/fonts & materials/LiberationSans SDF - Drop Shadow.mat",
+      "name": "LiberationSans SDF - Drop Shadow",
+      "sha256": "55b1c29593a012004c0f6ae3ad0786dd57f8b4625514cb6cd2dc07bbf7e8efca",
+      "bytes": 2717,
+      "bom": false,
+      "line_endings": "lf",
+      "shader_name": "TextMeshPro/Mobile/Distance Field",
+      "shader_guid": "8f85b272a8b3e604794317f0e46503d8",
+      "shader_stub": "Assets/Shader/TextMeshPro_Mobile_Distance Field.shader",
+      "shader_category": "tmp",
+      "shader_source": "com.unity.textmeshpro@3.2.0-pre.15/Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile.shader",
+      "m_CustomRenderQueue": -1,
+      "disabledShaderPasses": [],
+      "keywords": {
+        "valid": [
+          "OUTLINE_ON",
+          "UNDERLAY_ON"
+        ],
+        "invalid": [],
+        "expected_valid": [
+          "OUTLINE_ON",
+          "UNDERLAY_ON"
+        ],
+        "expected_invalid": [],
+        "changed": false,
+        "moved_to_invalid": [],
+        "moved_to_valid": [],
+        "declared_keywords": [
+          "OUTLINE_ON",
+          "UNDERLAY_INNER",
+          "UNDERLAY_ON",
+          "UNITY_UI_ALPHACLIP",
+          "UNITY_UI_CLIP_RECT"
+        ]
+      },
+      "saved_property_counts": {
+        "m_TexEnvs": 1,
+        "m_Ints": 0,
+        "m_Floats": 52,
+        "m_Colors": 11
+      },
+      "stale_properties": {
+        "m_Floats": [
+          "_Ambient",
+          "_Bevel",
+          "_BevelClamp",
+          "_BevelOffset",
+          "_BevelRoundness",
+          "_BevelWidth",
+          "_BumpFace",
+          "_BumpOutline",
+          "_Diffuse",
+          "_DiffusePower",
+          "_FaceUVSpeedX",
+          "_FaceUVSpeedY",
+          "_GlowInner",
+          "_GlowOffset",
+          "_GlowOuter",
+          "_GlowPower",
+          "_LightAngle",
+          "_OutlineUVSpeedX",
+          "_OutlineUVSpeedY",
+          "_Reflectivity",
+          "_SpecularPower"
+        ],
+        "m_Colors": [
+          "_Color",
+          "_EnvMatrixRotation",
+          "_GlowColor",
+          "_MaskCoord",
+          "_ReflectFaceColor",
+          "_ReflectOutlineColor",
+          "_SpecularColor"
+        ]
+      },
+      "absent_properties": [],
+      "category_mismatches": [],
+      "texture_refs": [
+        {
+          "property": "_MainTex",
+          "guid": "f4f3cce3118451745aff78fc59bd42b1",
+          "fileID": 2800000,
+          "resolved_path": "Assets/Resources/fonts & materials/LiberationSans SDF Atlas_0.png",
+          "resolved": true
+        }
+      ],
+      "issues": [
+        {
+          "severity": "info",
+          "code": "stale_saved_properties",
+          "count": 28,
+          "action": "leave untouched (Unity ignores; original material provenance)"
+        }
+      ]
+    },
+    {
+      "path": "Assets/Resources/fonts & materials/LiberationSans SDF - Metalic Green.mat",
+      "name": "LiberationSans SDF - Metalic Green",
+      "sha256": "37b70fce02c8f3f27ff05b5426ef0a20a74ba6ee7731aea75743462ba36e7e55",
+      "bytes": 3261,
+      "bom": false,
+      "line_endings": "lf",
+      "shader_name": "TextMeshPro/Distance Field",
+      "shader_guid": "50d6018bc6f8d8b43841eb47ede59fc9",
+      "shader_stub": "Assets/Shader/TextMeshPro_Distance Field.shader",
+      "shader_category": "tmp",
+      "shader_source": "com.unity.textmeshpro@3.2.0-pre.15/Assets/TextMesh Pro/Shaders/TMP_SDF.shader",
+      "m_CustomRenderQueue": -1,
+      "disabledShaderPasses": [],
+      "keywords": {
+        "valid": [
+          "BEVEL_ON",
+          "GLOW_ON",
+          "UNDERLAY_ON"
+        ],
+        "invalid": [
+          "OUTLINE_ON"
+        ],
+        "expected_valid": [
+          "BEVEL_ON",
+          "GLOW_ON",
+          "UNDERLAY_ON"
+        ],
+        "expected_invalid": [
+          "OUTLINE_ON"
+        ],
+        "changed": false,
+        "moved_to_invalid": [],
+        "moved_to_valid": [],
+        "declared_keywords": [
+          "BEVEL_ON",
+          "GLOW_ON",
+          "UNDERLAY_INNER",
+          "UNDERLAY_ON",
+          "UNITY_UI_ALPHACLIP",
+          "UNITY_UI_CLIP_RECT"
+        ]
+      },
+      "saved_property_counts": {
+        "m_TexEnvs": 5,
+        "m_Ints": 0,
+        "m_Floats": 51,
+        "m_Colors": 10
+      },
+      "stale_properties": {},
+      "absent_properties": [],
+      "category_mismatches": [],
+      "texture_refs": [
+        {
+          "property": "_FaceTex",
+          "guid": "55fa5b98303c3e0469b6a762c4c11fa9",
+          "fileID": 2800000,
+          "resolved_path": "Assets/Texture2D/Floor Cement.png",
+          "resolved": true
+        },
+        {
+          "property": "_MainTex",
+          "guid": "f4f3cce3118451745aff78fc59bd42b1",
+          "fileID": 2800000,
+          "resolved_path": "Assets/Resources/fonts & materials/LiberationSans SDF Atlas_0.png",
+          "resolved": true
+        },
+        {
+          "property": "_OutlineTex",
+          "guid": "df6c2b3175c33c84f83864c96dc2a0e1",
+          "fileID": 2800000,
+          "resolved_path": "Assets/Texture2D/Brushed Metal 3.png",
+          "resolved": true
+        }
+      ],
+      "issues": []
+    },
+    {
+      "path": "Assets/Resources/fonts & materials/LiberationSans SDF - Outline.mat",
+      "name": "LiberationSans SDF - Outline",
+      "sha256": "a2ace0e7c6e9cf11d5db6141e81924340b069d04edd27b70a34d9affb4e893d6",
+      "bytes": 2627,
+      "bom": false,
+      "line_endings": "lf",
+      "shader_name": "TextMeshPro/Mobile/Distance Field",
+      "shader_guid": "8f85b272a8b3e604794317f0e46503d8",
+      "shader_stub": "Assets/Shader/TextMeshPro_Mobile_Distance Field.shader",
+      "shader_category": "tmp",
+      "shader_source": "com.unity.textmeshpro@3.2.0-pre.15/Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile.shader",
+      "m_CustomRenderQueue": -1,
+      "disabledShaderPasses": [],
+      "keywords": {
+        "valid": [
+          "OUTLINE_ON"
+        ],
+        "invalid": [],
+        "expected_valid": [
+          "OUTLINE_ON"
+        ],
+        "expected_invalid": [],
+        "changed": false,
+        "moved_to_invalid": [],
+        "moved_to_valid": [],
+        "declared_keywords": [
+          "OUTLINE_ON",
+          "UNDERLAY_INNER",
+          "UNDERLAY_ON",
+          "UNITY_UI_ALPHACLIP",
+          "UNITY_UI_CLIP_RECT"
+        ]
+      },
+      "saved_property_counts": {
+        "m_TexEnvs": 1,
+        "m_Ints": 0,
+        "m_Floats": 51,
+        "m_Colors": 10
+      },
+      "stale_properties": {
+        "m_Floats": [
+          "_Ambient",
+          "_Bevel",
+          "_BevelClamp",
+          "_BevelOffset",
+          "_BevelRoundness",
+          "_BevelWidth",
+          "_BumpFace",
+          "_BumpOutline",
+          "_Diffuse",
+          "_FaceUVSpeedX",
+          "_FaceUVSpeedY",
+          "_GlowInner",
+          "_GlowOffset",
+          "_GlowOuter",
+          "_GlowPower",
+          "_LightAngle",
+          "_OutlineUVSpeedX",
+          "_OutlineUVSpeedY",
+          "_Reflectivity",
+          "_SpecularPower"
+        ],
+        "m_Colors": [
+          "_EnvMatrixRotation",
+          "_GlowColor",
+          "_MaskCoord",
+          "_ReflectFaceColor",
+          "_ReflectOutlineColor",
+          "_SpecularColor"
+        ]
+      },
+      "absent_properties": [],
+      "category_mismatches": [],
+      "texture_refs": [
+        {
+          "property": "_MainTex",
+          "guid": "f4f3cce3118451745aff78fc59bd42b1",
+          "fileID": 2800000,
+          "resolved_path": "Assets/Resources/fonts & materials/LiberationSans SDF Atlas_0.png",
+          "resolved": true
+        }
+      ],
+      "issues": [
+        {
+          "severity": "info",
+          "code": "stale_saved_properties",
+          "count": 26,
+          "action": "leave untouched (Unity ignores; original material provenance)"
+        }
+      ]
+    },
+    {
+      "path": "Assets/Resources/fonts & materials/LiberationSans SDF - Overlay.mat",
+      "name": "LiberationSans SDF - Overlay",
+      "sha256": "af1d977337068729f8051e3ff182938629bf2c685ae9cb4d2e405e0c6e261119",
+      "bytes": 1858,
+      "bom": false,
+      "line_endings": "lf",
+      "shader_name": "TextMeshPro/Mobile/Distance Field Overlay",
+      "shader_guid": "cff3b6189edb9a14fbe3e3e6b5ea3359",
+      "shader_stub": "Assets/Shader/TextMeshPro_Mobile_Distance Field Overlay.shader",
+      "shader_category": "tmp",
+      "shader_source": "com.unity.textmeshpro@3.2.0-pre.15/Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile Overlay.shader",
+      "m_CustomRenderQueue": -1,
+      "disabledShaderPasses": [],
+      "keywords": {
+        "valid": [],
+        "invalid": [],
+        "expected_valid": [],
+        "expected_invalid": [],
+        "changed": false,
+        "moved_to_invalid": [],
+        "moved_to_valid": [],
+        "declared_keywords": [
+          "OUTLINE_ON",
+          "UNDERLAY_INNER",
+          "UNDERLAY_ON",
+          "UNITY_UI_ALPHACLIP",
+          "UNITY_UI_CLIP_RECT"
+        ]
+      },
+      "saved_property_counts": {
+        "m_TexEnvs": 1,
+        "m_Ints": 0,
+        "m_Floats": 31,
+        "m_Colors": 4
+      },
+      "stale_properties": {},
+      "absent_properties": [],
+      "category_mismatches": [],
+      "texture_refs": [
+        {
+          "property": "_MainTex",
+          "guid": "f4f3cce3118451745aff78fc59bd42b1",
+          "fileID": 2800000,
+          "resolved_path": "Assets/Resources/fonts & materials/LiberationSans SDF Atlas_0.png",
+          "resolved": true
+        }
+      ],
+      "issues": []
+    },
+    {
+      "path": "Assets/Resources/fonts & materials/LiberationSans SDF - Soft Mask.mat",
+      "name": "LiberationSans SDF - Soft Mask",
+      "sha256": "53665e4725372997525520308106ea663bf7555e4d8d3e15b2e894655894cdc4",
+      "bytes": 2924,
+      "bom": false,
+      "line_endings": "lf",
+      "shader_name": "TextMeshPro/Mobile/Distance Field - Masking",
+      "shader_guid": "8c358cea2d72ae34f8857a822373113d",
+      "shader_stub": "Assets/Shader/TextMeshPro_Mobile_Distance Field - Masking.shader",
+      "shader_category": "tmp",
+      "shader_source": "com.unity.textmeshpro@3.2.0-pre.15/Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile Masking.shader",
+      "m_CustomRenderQueue": -1,
+      "disabledShaderPasses": [],
+      "keywords": {
+        "valid": [],
+        "invalid": [],
+        "expected_valid": [],
+        "expected_invalid": [],
+        "changed": false,
+        "moved_to_invalid": [],
+        "moved_to_valid": [],
+        "declared_keywords": [
+          "OUTLINE_ON",
+          "UNDERLAY_INNER",
+          "UNDERLAY_ON",
+          "UNITY_UI_ALPHACLIP",
+          "UNITY_UI_CLIP_RECT"
+        ]
+      },
+      "saved_property_counts": {
+        "m_TexEnvs": 2,
+        "m_Ints": 0,
+        "m_Floats": 54,
+        "m_Colors": 11
+      },
+      "stale_properties": {
+        "m_Floats": [
+          "_Ambient",
+          "_Bevel",
+          "_BevelClamp",
+          "_BevelOffset",
+          "_BevelRoundness",
+          "_BevelWidth",
+          "_BumpFace",
+          "_BumpOutline",
+          "_Diffuse",
+          "_FaceUVSpeedX",
+          "_FaceUVSpeedY",
+          "_GlowInner",
+          "_GlowOffset",
+          "_GlowOuter",
+          "_GlowPower",
+          "_LightAngle",
+          "_OutlineUVSpeedX",
+          "_OutlineUVSpeedY",
+          "_Reflectivity",
+          "_SpecularPower"
+        ],
+        "m_Colors": [
+          "_EnvMatrixRotation",
+          "_GlowColor",
+          "_MaskCoord",
+          "_ReflectFaceColor",
+          "_ReflectOutlineColor",
+          "_SpecularColor"
+        ]
+      },
+      "absent_properties": [],
+      "category_mismatches": [],
+      "texture_refs": [
+        {
+          "property": "_MainTex",
+          "guid": "f4f3cce3118451745aff78fc59bd42b1",
+          "fileID": 2800000,
+          "resolved_path": "Assets/Resources/fonts & materials/LiberationSans SDF Atlas_0.png",
+          "resolved": true
+        },
+        {
+          "property": "_MaskTex",
+          "guid": "a031d217a3fbc294095b0f8374c589fb",
+          "fileID": 2800000,
+          "resolved_path": "Assets/Texture2D/Wipe Pattern - Circle.png",
+          "resolved": true
+        }
+      ],
+      "issues": [
+        {
+          "severity": "info",
+          "code": "stale_saved_properties",
+          "count": 26,
+          "action": "leave untouched (Unity ignores; original material provenance)"
+        }
+      ]
+    },
+    {
+      "path": "Assets/Resources/fonts & materials/LiberationSans SDF Material.mat",
+      "name": "LiberationSans SDF Material",
+      "sha256": "5715eb6e6fc93a71975e225f0f385111c07f79845171eb76912fa9ec12489086",
+      "bytes": 3131,
+      "bom": false,
+      "line_endings": "lf",
+      "shader_name": "TextMeshPro/Mobile/Distance Field",
+      "shader_guid": "8f85b272a8b3e604794317f0e46503d8",
+      "shader_stub": "Assets/Shader/TextMeshPro_Mobile_Distance Field.shader",
+      "shader_category": "tmp",
+      "shader_source": "com.unity.textmeshpro@3.2.0-pre.15/Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile.shader",
+      "m_CustomRenderQueue": -1,
+      "disabledShaderPasses": [],
+      "keywords": {
+        "valid": [
+          "OUTLINE_ON"
+        ],
+        "invalid": [],
+        "expected_valid": [
+          "OUTLINE_ON"
+        ],
+        "expected_invalid": [],
+        "changed": false,
+        "moved_to_invalid": [],
+        "moved_to_valid": [],
+        "declared_keywords": [
+          "OUTLINE_ON",
+          "UNDERLAY_INNER",
+          "UNDERLAY_ON",
+          "UNITY_UI_ALPHACLIP",
+          "UNITY_UI_CLIP_RECT"
+        ]
+      },
+      "saved_property_counts": {
+        "m_TexEnvs": 1,
+        "m_Ints": 0,
+        "m_Floats": 67,
+        "m_Colors": 12
+      },
+      "stale_properties": {
+        "m_Floats": [
+          "_Ambient",
+          "_Bevel",
+          "_BevelClamp",
+          "_BevelOffset",
+          "_BevelRoundness",
+          "_BevelWidth",
+          "_BumpFace",
+          "_BumpOutline",
+          "_BumpScale",
+          "_Cutoff",
+          "_DetailNormalMapScale",
+          "_Diffuse",
+          "_DstBlend",
+          "_FaceUVSpeedX",
+          "_FaceUVSpeedY",
+          "_GlossMapScale",
+          "_Glossiness",
+          "_GlossyReflections",
+          "_GlowInner",
+          "_GlowOffset",
+          "_GlowOuter",
+          "_GlowPower",
+          "_LightAngle",
+          "_Metallic",
+          "_Mode",
+          "_OcclusionStrength",
+          "_OutlineUVSpeedX",
+          "_OutlineUVSpeedY",
+          "_Parallax",
+          "_Reflectivity",
+          "_SmoothnessTextureChannel",
+          "_SpecularHighlights",
+          "_SpecularPower",
+          "_SrcBlend",
+          "_UVSec",
+          "_ZWrite"
+        ],
+        "m_Colors": [
+          "_Color",
+          "_EmissionColor",
+          "_EnvMatrixRotation",
+          "_GlowColor",
+          "_MaskCoord",
+          "_ReflectFaceColor",
+          "_ReflectOutlineColor",
+          "_SpecularColor"
+        ]
+      },
+      "absent_properties": [],
+      "category_mismatches": [],
+      "texture_refs": [
+        {
+          "property": "_MainTex",
+          "guid": "67d07ac04d84638498218074cecd1c62",
+          "fileID": 2800000,
+          "resolved_path": "Assets/Resources/fonts & materials/LiberationSans SDF Atlas.png",
+          "resolved": true
+        }
+      ],
+      "issues": [
+        {
+          "severity": "info",
+          "code": "stale_saved_properties",
+          "count": 44,
+          "action": "leave untouched (Unity ignores; original material provenance)"
+        }
+      ]
+    },
+    {
+      "path": "Assets/Resources/fonts & materials/LiberationSans SDF Material_0.mat",
+      "name": "LiberationSans SDF Material",
+      "sha256": "52b4975eac03ce7697351f4d9562c7deb52b391e62e4ed61b7203399af2ec9c8",
+      "bytes": 1861,
+      "bom": false,
+      "line_endings": "lf",
+      "shader_name": "TextMeshPro/Mobile/Distance Field",
+      "shader_guid": "8f85b272a8b3e604794317f0e46503d8",
+      "shader_stub": "Assets/Shader/TextMeshPro_Mobile_Distance Field.shader",
+      "shader_category": "tmp",
+      "shader_source": "com.unity.textmeshpro@3.2.0-pre.15/Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile.shader",
+      "m_CustomRenderQueue": -1,
+      "disabledShaderPasses": [],
+      "keywords": {
+        "valid": [],
+        "invalid": [],
+        "expected_valid": [],
+        "expected_invalid": [],
+        "changed": false,
+        "moved_to_invalid": [],
+        "moved_to_valid": [],
+        "declared_keywords": [
+          "OUTLINE_ON",
+          "UNDERLAY_INNER",
+          "UNDERLAY_ON",
+          "UNITY_UI_ALPHACLIP",
+          "UNITY_UI_CLIP_RECT"
+        ]
+      },
+      "saved_property_counts": {
+        "m_TexEnvs": 1,
+        "m_Ints": 0,
+        "m_Floats": 31,
+        "m_Colors": 4
+      },
+      "stale_properties": {},
+      "absent_properties": [],
+      "category_mismatches": [],
+      "texture_refs": [
+        {
+          "property": "_MainTex",
+          "guid": "f4f3cce3118451745aff78fc59bd42b1",
+          "fileID": 2800000,
+          "resolved_path": "Assets/Resources/fonts & materials/LiberationSans SDF Atlas_0.png",
+          "resolved": true
+        }
+      ],
+      "issues": []
+    },
+    {
+      "path": "Assets/Resources/fonts & materials/Oswald Bold SDF Material.mat",
+      "name": "Oswald Bold SDF Material",
+      "sha256": "e3fa60391234ea9afba56f72408e7bca08f1bb14a6ee2b16be97fb27a12d8977",
+      "bytes": 3039,
+      "bom": false,
+      "line_endings": "lf",
+      "shader_name": "TextMeshPro/Distance Field",
+      "shader_guid": "50d6018bc6f8d8b43841eb47ede59fc9",
+      "shader_stub": "Assets/Shader/TextMeshPro_Distance Field.shader",
+      "shader_category": "tmp",
+      "shader_source": "com.unity.textmeshpro@3.2.0-pre.15/Assets/TextMesh Pro/Shaders/TMP_SDF.shader",
+      "m_CustomRenderQueue": -1,
+      "disabledShaderPasses": [],
+      "keywords": {
+        "valid": [],
+        "invalid": [],
+        "expected_valid": [],
+        "expected_invalid": [],
+        "changed": false,
+        "moved_to_invalid": [],
+        "moved_to_valid": [],
+        "declared_keywords": [
+          "BEVEL_ON",
+          "GLOW_ON",
+          "UNDERLAY_INNER",
+          "UNDERLAY_ON",
+          "UNITY_UI_ALPHACLIP",
+          "UNITY_UI_CLIP_RECT"
+        ]
+      },
+      "saved_property_counts": {
+        "m_TexEnvs": 5,
+        "m_Ints": 0,
+        "m_Floats": 51,
+        "m_Colors": 10
+      },
+      "stale_properties": {},
+      "absent_properties": [],
+      "category_mismatches": [],
+      "texture_refs": [
+        {
+          "property": "_MainTex",
+          "guid": "02955fdf05863ed43877d46dc159370e",
+          "fileID": 2800000,
+          "resolved_path": "Assets/Resources/fonts & materials/Oswald Bold SDF Atlas.png",
+          "resolved": true
+        }
+      ],
+      "issues": []
+    },
+    {
+      "path": "Assets/Resources/fonts & materials/Roboto-Bold SDF - Drop Shadow.mat",
+      "name": "Roboto-Bold SDF - Drop Shadow",
+      "sha256": "7066699d057fbc30649d6713efd842dc5f43290468bb12039019972204a17684",
+      "bytes": 2651,
+      "bom": false,
+      "line_endings": "lf",
+      "shader_name": "TextMeshPro/Mobile/Distance Field",
+      "shader_guid": "8f85b272a8b3e604794317f0e46503d8",
+      "shader_stub": "Assets/Shader/TextMeshPro_Mobile_Distance Field.shader",
+      "shader_category": "tmp",
+      "shader_source": "com.unity.textmeshpro@3.2.0-pre.15/Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile.shader",
+      "m_CustomRenderQueue": -1,
+      "disabledShaderPasses": [],
+      "keywords": {
+        "valid": [
+          "OUTLINE_ON",
+          "UNDERLAY_ON"
+        ],
+        "invalid": [],
+        "expected_valid": [
+          "OUTLINE_ON",
+          "UNDERLAY_ON"
+        ],
+        "expected_invalid": [],
+        "changed": false,
+        "moved_to_invalid": [],
+        "moved_to_valid": [],
+        "declared_keywords": [
+          "OUTLINE_ON",
+          "UNDERLAY_INNER",
+          "UNDERLAY_ON",
+          "UNITY_UI_ALPHACLIP",
+          "UNITY_UI_CLIP_RECT"
+        ]
+      },
+      "saved_property_counts": {
+        "m_TexEnvs": 1,
+        "m_Ints": 0,
+        "m_Floats": 51,
+        "m_Colors": 10
+      },
+      "stale_properties": {
+        "m_Floats": [
+          "_Ambient",
+          "_Bevel",
+          "_BevelClamp",
+          "_BevelOffset",
+          "_BevelRoundness",
+          "_BevelWidth",
+          "_BumpFace",
+          "_BumpOutline",
+          "_Diffuse",
+          "_FaceUVSpeedX",
+          "_FaceUVSpeedY",
+          "_GlowInner",
+          "_GlowOffset",
+          "_GlowOuter",
+          "_GlowPower",
+          "_LightAngle",
+          "_OutlineUVSpeedX",
+          "_OutlineUVSpeedY",
+          "_Reflectivity",
+          "_SpecularPower"
+        ],
+        "m_Colors": [
+          "_EnvMatrixRotation",
+          "_GlowColor",
+          "_MaskCoord",
+          "_ReflectFaceColor",
+          "_ReflectOutlineColor",
+          "_SpecularColor"
+        ]
+      },
+      "absent_properties": [],
+      "category_mismatches": [],
+      "texture_refs": [
+        {
+          "property": "_MainTex",
+          "guid": "11cdb4761fcac234ea95e06f9c108faa",
+          "fileID": 2800000,
+          "resolved_path": "Assets/Resources/fonts & materials/Roboto-Bold SDF Atlas.png",
+          "resolved": true
+        }
+      ],
+      "issues": [
+        {
+          "severity": "info",
+          "code": "stale_saved_properties",
+          "count": 26,
+          "action": "leave untouched (Unity ignores; original material provenance)"
+        }
+      ]
+    },
+    {
+      "path": "Assets/Resources/fonts & materials/Roboto-Bold SDF - HDRP Unlit.mat",
+      "name": "Roboto-Bold SDF - HDRP Unlit",
+      "sha256": "0033eefa4b2579c98690f4ca075e066d921c1e1d2008cd6b1911707ccaa6ded6",
+      "bytes": 4937,
+      "bom": false,
+      "line_endings": "lf",
+      "shader_name": "TextMeshPro/SRP/TMP_SDF-HDRP UNLIT",
+      "shader_guid": "b0e2bf38ea094614aaabfff7dd598afd",
+      "shader_stub": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shader",
+      "shader_category": "tmp_srp",
+      "shader_source": "com.unity.textmeshpro@3.2.0-pre.15/Assets/TextMesh Pro/Shaders/TMP_SDF-HDRP UNLIT.shadergraph",
+      "m_CustomRenderQueue": 2750,
+      "disabledShaderPasses": [
+        "TransparentDepthPrepass",
+        "TransparentDepthPostpass",
+        "TransparentBackface",
+        "MOTIONVECTORS"
+      ],
+      "keywords": {
+        "valid": [],
+        "invalid": [
+          "_ALPHATEST_ON",
+          "_ENABLE_FOG_ON_TRANSPARENT",
+          "_SURFACE_TYPE_TRANSPARENT"
+        ],
+        "expected_valid": [],
+        "expected_invalid": [
+          "_ALPHATEST_ON",
+          "_ENABLE_FOG_ON_TRANSPARENT",
+          "_SURFACE_TYPE_TRANSPARENT"
+        ],
+        "changed": false,
+        "moved_to_invalid": [],
+        "moved_to_valid": [],
+        "declared_keywords": []
+      },
+      "saved_property_counts": {
+        "m_TexEnvs": 3,
+        "m_Ints": 0,
+        "m_Floats": 93,
+        "m_Colors": 23
+      },
+      "stale_properties": {
+        "m_Floats": [
+          "_AddPrecomputedVelocity",
+          "_AlphaCutoffEnable",
+          "_AlphaDstBlend",
+          "_AlphaSrcBlend",
+          "_AlphaToMask",
+          "_AlphaToMaskInspectorValue",
+          "_Bevel",
+          "_BlendMode",
+          "_BumpFace",
+          "_BumpOutline",
+          "_ColorMask",
+          "_CullMode",
+          "_CullModeForward",
+          "_DepthOffsetEnable",
+          "_DoubleSidedEnable",
+          "_DoubleSidedNormalMode",
+          "_DstBlend",
+          "_EnableBlendModePreserveSpecularLighting",
+          "_EnableFogOnTransparent",
+          "_FaceDilate",
+          "_FaceUVSpeedX",
+          "_FaceUVSpeedY",
+          "_GlowInner",
+          "_GlowOffset",
+          "_GlowOuter",
+          "_GlowPower",
+          "_MaskSoftnessX",
+          "_MaskSoftnessY",
+          "_OpaqueCullMode",
+          "_OutlineSoftness",
+          "_OutlineUVSpeedX",
+          "_OutlineUVSpeedY",
+          "_OutlineWidth",
+          "_PerspectiveFilter",
+          "_RenderQueueType",
+          "_ScaleRatioB",
+          "_ScaleRatioC",
+          "_ScaleX",
+          "_ScaleY",
+          "_ShaderFlags",
+          "_Sharpness",
+          "_SrcBlend",
+          "_Stencil",
+          "_StencilComp",
+          "_StencilOp",
+          "_StencilReadMask",
+          "_StencilRef",
+          "_StencilRefDepth",
+          "_StencilRefDistortionVec",
+          "_StencilRefGBuffer",
+          "_StencilRefMV",
+          "_StencilWriteMask",
+          "_StencilWriteMaskDepth",
+          "_StencilWriteMaskDistortionVec",
+          "_StencilWriteMaskGBuffer",
+          "_StencilWriteMaskMV",
+          "_SurfaceType",
+          "_TextureHeight",
+          "_TextureWidth",
+          "_TransparentBackfaceEnable",
+          "_TransparentCullMode",
+          "_TransparentDepthPostpassEnable",
+          "_TransparentDepthPrepassEnable",
+          "_TransparentSortPriority",
+          "_TransparentWritingMotionVec",
+          "_TransparentZWrite",
+          "_UnderlayOffsetX",
+          "_UnderlayOffsetY",
+          "_UseShadowThreshold",
+          "_VertexOffsetX",
+          "_VertexOffsetY",
+          "_WeightBold",
+          "_WeightNormal",
+          "_ZTestDepthEqualForOpaque",
+          "_ZTestGBuffer",
+          "_ZTestTransparent",
+          "_ZWrite"
+        ],
+        "m_Colors": [
+          "_ClipRect",
+          "_DoubleSidedConstants",
+          "_EmissionColor",
+          "_EnvMatrixRotation",
+          "_GlowColor",
+          "_MaskCoord",
+          "_OutlineColor",
+          "_ReflectFaceColor",
+          "_ReflectOutlineColor"
+        ]
+      },
+      "absent_properties": [
+        "_FaceTex_ST",
+        "_OutlineTex_ST"
+      ],
+      "category_mismatches": [],
+      "texture_refs": [
+        {
+          "property": "_FaceTex",
+          "guid": "acbfa791508552649b9905f223717deb",
+          "fileID": 2800000,
+          "resolved_path": "Assets/Texture2D/Gradient Horizontal (Color).png",
+          "resolved": true
+        },
+        {
+          "property": "_MainTex",
+          "guid": "11cdb4761fcac234ea95e06f9c108faa",
+          "fileID": 2800000,
+          "resolved_path": "Assets/Resources/fonts & materials/Roboto-Bold SDF Atlas.png",
+          "resolved": true
+        }
+      ],
+      "issues": [
+        {
+          "severity": "info",
+          "code": "stale_saved_properties",
+          "count": 86,
+          "action": "leave untouched (Unity ignores; original material provenance)"
+        }
+      ]
+    },
+    {
+      "path": "Assets/Resources/fonts & materials/Roboto-Bold SDF - Surface.mat",
+      "name": "Roboto-Bold SDF - Surface",
+      "sha256": "6dc212848b45862a7a1c1c1225015eb321a23b30ff9ed5a0aba6acc29c88ba2e",
+      "bytes": 2968,
+      "bom": false,
+      "line_endings": "lf",
+      "shader_name": "TextMeshPro/Mobile/Distance Field (Surface)",
+      "shader_guid": "1d4240fe547768640aea285dbb052160",
+      "shader_stub": "Assets/Shader/TextMeshPro_Mobile_Distance Field (Surface).shader",
+      "shader_category": "tmp",
+      "shader_source": "com.unity.textmeshpro@3.2.0-pre.15/Assets/TextMesh Pro/Shaders/TMP_SDF-Surface-Mobile.shader",
+      "m_CustomRenderQueue": -1,
+      "disabledShaderPasses": [],
+      "keywords": {
+        "valid": [],
+        "invalid": [
+          "UNDERLAY_ON"
+        ],
+        "expected_valid": [],
+        "expected_invalid": [
+          "UNDERLAY_ON"
+        ],
+        "changed": false,
+        "moved_to_invalid": [],
+        "moved_to_valid": [],
+        "declared_keywords": [
+          "GLOW_ON"
+        ]
+      },
+      "saved_property_counts": {
+        "m_TexEnvs": 3,
+        "m_Ints": 0,
+        "m_Floats": 53,
+        "m_Colors": 11
+      },
+      "stale_properties": {
+        "m_Floats": [
+          "_Ambient",
+          "_Bevel",
+          "_BevelClamp",
+          "_BevelOffset",
+          "_BevelRoundness",
+          "_BevelWidth",
+          "_BumpFace",
+          "_BumpOutline",
+          "_ColorMask",
+          "_Diffuse",
+          "_FaceShininess",
+          "_FaceUVSpeedX",
+          "_FaceUVSpeedY",
+          "_LightAngle",
+          "_MaskSoftnessX",
+          "_MaskSoftnessY",
+          "_OutlineShininess",
+          "_OutlineUVSpeedX",
+          "_OutlineUVSpeedY",
+          "_Reflectivity",
+          "_SpecularPower",
+          "_Stencil",
+          "_StencilComp",
+          "_StencilOp",
+          "_StencilReadMask",
+          "_StencilWriteMask",
+          "_UnderlayDilate",
+          "_UnderlayOffsetX",
+          "_UnderlayOffsetY",
+          "_UnderlaySoftness"
+        ],
+        "m_Colors": [
+          "_ClipRect",
+          "_EnvMatrixRotation",
+          "_MaskCoord",
+          "_ReflectFaceColor",
+          "_ReflectOutlineColor",
+          "_SpecColor",
+          "_SpecularColor",
+          "_UnderlayColor"
+        ]
+      },
+      "absent_properties": [],
+      "category_mismatches": [],
+      "texture_refs": [
+        {
+          "property": "_MainTex",
+          "guid": "11cdb4761fcac234ea95e06f9c108faa",
+          "fileID": 2800000,
+          "resolved_path": "Assets/Resources/fonts & materials/Roboto-Bold SDF Atlas.png",
+          "resolved": true
+        }
+      ],
+      "issues": [
+        {
+          "severity": "info",
+          "code": "stale_saved_properties",
+          "count": 38,
+          "action": "leave untouched (Unity ignores; original material provenance)"
+        }
+      ]
+    },
+    {
+      "path": "Assets/Resources/fonts & materials/Roboto-Bold SDF - URP.mat",
+      "name": "Roboto-Bold SDF - URP",
+      "sha256": "80148944bf75940546093f77d55de172be7a3032e53c9c1e468f1caea25645ec",
+      "bytes": 3953,
+      "bom": false,
+      "line_endings": "lf",
+      "shader_name": "TextMeshPro/SRP/TMP_SDF-URP Lit",
+      "shader_guid": "e498015c88d857a45b09117327015ba6",
+      "shader_stub": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shader",
+      "shader_category": "tmp_srp",
+      "shader_source": "com.unity.textmeshpro@3.2.0-pre.15/Assets/TextMesh Pro/Shaders/TMP_SDF-URP Lit.shadergraph",
+      "m_CustomRenderQueue": -1,
+      "disabledShaderPasses": [
+        "MOTIONVECTORS"
+      ],
+      "keywords": {
+        "valid": [],
+        "invalid": [
+          "UNDERLAY_ON"
+        ],
+        "expected_valid": [],
+        "expected_invalid": [
+          "UNDERLAY_ON"
+        ],
+        "changed": false,
+        "moved_to_invalid": [],
+        "moved_to_valid": [],
+        "declared_keywords": []
+      },
+      "saved_property_counts": {
+        "m_TexEnvs": 6,
+        "m_Ints": 0,
+        "m_Floats": 58,
+        "m_Colors": 22
+      },
+      "stale_properties": {
+        "m_Floats": [
+          "_Bevel",
+          "_BumpFace",
+          "_BumpOutline",
+          "_ColorMask",
+          "_CullMode",
+          "_FaceDilate",
+          "_FaceShininess",
+          "_FaceUVSpeedX",
+          "_FaceUVSpeedY",
+          "_GlowInner",
+          "_GlowOffset",
+          "_GlowOuter",
+          "_GlowPower",
+          "_MaskSoftnessX",
+          "_MaskSoftnessY",
+          "_OutlineShininess",
+          "_OutlineSoftness",
+          "_OutlineUVSpeedX",
+          "_OutlineUVSpeedY",
+          "_OutlineWidth",
+          "_PerspectiveFilter",
+          "_ScaleRatioB",
+          "_ScaleRatioC",
+          "_ScaleX",
+          "_ScaleY",
+          "_ShaderFlags",
+          "_Sharpness",
+          "_Stencil",
+          "_StencilComp",
+          "_StencilOp",
+          "_StencilReadMask",
+          "_StencilWriteMask",
+          "_TextureHeight",
+          "_TextureWidth",
+          "_UnderlayOffsetX",
+          "_UnderlayOffsetY",
+          "_VertexOffsetX",
+          "_VertexOffsetY",
+          "_WeightBold",
+          "_WeightNormal"
+        ],
+        "m_Colors": [
+          "_ClipRect",
+          "_EnvMatrixRotation",
+          "_GlowColor",
+          "_MaskCoord",
+          "_OutlineColor",
+          "_ReflectFaceColor",
+          "_ReflectOutlineColor",
+          "_SpecColor"
+        ]
+      },
+      "absent_properties": [
+        "_FaceTex_ST",
+        "_OutlineTex_ST"
+      ],
+      "category_mismatches": [],
+      "texture_refs": [
+        {
+          "property": "_MainTex",
+          "guid": "11cdb4761fcac234ea95e06f9c108faa",
+          "fileID": 2800000,
+          "resolved_path": "Assets/Resources/fonts & materials/Roboto-Bold SDF Atlas.png",
+          "resolved": true
+        }
+      ],
+      "issues": [
+        {
+          "severity": "info",
+          "code": "stale_saved_properties",
+          "count": 48,
+          "action": "leave untouched (Unity ignores; original material provenance)"
+        }
+      ]
+    },
+    {
+      "path": "Assets/Resources/fonts & materials/Roboto-Bold SDF Material.mat",
+      "name": "Roboto-Bold SDF Material",
+      "sha256": "0c22aa9c745cd3996a5eeeee9978342d0941a46e372e03ff2adea12dafbf35ab",
+      "bytes": 2607,
+      "bom": false,
+      "line_endings": "lf",
+      "shader_name": "TextMeshPro/Mobile/Distance Field",
+      "shader_guid": "8f85b272a8b3e604794317f0e46503d8",
+      "shader_stub": "Assets/Shader/TextMeshPro_Mobile_Distance Field.shader",
+      "shader_category": "tmp",
+      "shader_source": "com.unity.textmeshpro@3.2.0-pre.15/Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile.shader",
+      "m_CustomRenderQueue": -1,
+      "disabledShaderPasses": [],
+      "keywords": {
+        "valid": [],
+        "invalid": [],
+        "expected_valid": [],
+        "expected_invalid": [],
+        "changed": false,
+        "moved_to_invalid": [],
+        "moved_to_valid": [],
+        "declared_keywords": [
+          "OUTLINE_ON",
+          "UNDERLAY_INNER",
+          "UNDERLAY_ON",
+          "UNITY_UI_ALPHACLIP",
+          "UNITY_UI_CLIP_RECT"
+        ]
+      },
+      "saved_property_counts": {
+        "m_TexEnvs": 1,
+        "m_Ints": 0,
+        "m_Floats": 51,
+        "m_Colors": 10
+      },
+      "stale_properties": {
+        "m_Floats": [
+          "_Ambient",
+          "_Bevel",
+          "_BevelClamp",
+          "_BevelOffset",
+          "_BevelRoundness",
+          "_BevelWidth",
+          "_BumpFace",
+          "_BumpOutline",
+          "_Diffuse",
+          "_FaceUVSpeedX",
+          "_FaceUVSpeedY",
+          "_GlowInner",
+          "_GlowOffset",
+          "_GlowOuter",
+          "_GlowPower",
+          "_LightAngle",
+          "_OutlineUVSpeedX",
+          "_OutlineUVSpeedY",
+          "_Reflectivity",
+          "_SpecularPower"
+        ],
+        "m_Colors": [
+          "_EnvMatrixRotation",
+          "_GlowColor",
+          "_MaskCoord",
+          "_ReflectFaceColor",
+          "_ReflectOutlineColor",
+          "_SpecularColor"
+        ]
+      },
+      "absent_properties": [],
+      "category_mismatches": [],
+      "texture_refs": [
+        {
+          "property": "_MainTex",
+          "guid": "11cdb4761fcac234ea95e06f9c108faa",
+          "fileID": 2800000,
+          "resolved_path": "Assets/Resources/fonts & materials/Roboto-Bold SDF Atlas.png",
+          "resolved": true
+        }
+      ],
+      "issues": [
+        {
+          "severity": "info",
+          "code": "stale_saved_properties",
+          "count": 26,
+          "action": "leave untouched (Unity ignores; original material provenance)"
+        }
+      ]
+    },
+    {
+      "path": "Assets/Resources/fonts & materials/Unity Atlas Material.mat",
+      "name": "Unity Atlas Material",
+      "sha256": "6c8cb3dee6b3350327b60ac5096fc76e2298106c08f0ef35a0408c45d9341820",
+      "bytes": 4936,
+      "bom": false,
+      "line_endings": "lf",
+      "shader_name": "TextMeshPro/SRP/TMP_SDF-HDRP UNLIT",
+      "shader_guid": "b0e2bf38ea094614aaabfff7dd598afd",
+      "shader_stub": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shader",
+      "shader_category": "tmp_srp",
+      "shader_source": "com.unity.textmeshpro@3.2.0-pre.15/Assets/TextMesh Pro/Shaders/TMP_SDF-HDRP UNLIT.shadergraph",
+      "m_CustomRenderQueue": 3000,
+      "disabledShaderPasses": [
+        "TransparentDepthPrepass",
+        "TransparentDepthPostpass",
+        "TransparentBackface",
+        "MOTIONVECTORS"
+      ],
+      "keywords": {
+        "valid": [],
+        "invalid": [
+          "_ALPHATEST_ON",
+          "_DOUBLESIDED_ON",
+          "_ENABLE_FOG_ON_TRANSPARENT",
+          "_SURFACE_TYPE_TRANSPARENT"
+        ],
+        "expected_valid": [],
+        "expected_invalid": [
+          "_ALPHATEST_ON",
+          "_DOUBLESIDED_ON",
+          "_ENABLE_FOG_ON_TRANSPARENT",
+          "_SURFACE_TYPE_TRANSPARENT"
+        ],
+        "changed": false,
+        "moved_to_invalid": [],
+        "moved_to_valid": [],
+        "declared_keywords": []
+      },
+      "saved_property_counts": {
+        "m_TexEnvs": 3,
+        "m_Ints": 0,
+        "m_Floats": 93,
+        "m_Colors": 23
+      },
+      "stale_properties": {
+        "m_Floats": [
+          "_AddPrecomputedVelocity",
+          "_AlphaCutoffEnable",
+          "_AlphaDstBlend",
+          "_AlphaSrcBlend",
+          "_AlphaToMask",
+          "_AlphaToMaskInspectorValue",
+          "_Bevel",
+          "_BlendMode",
+          "_BumpFace",
+          "_BumpOutline",
+          "_ColorMask",
+          "_CullMode",
+          "_CullModeForward",
+          "_DepthOffsetEnable",
+          "_DoubleSidedEnable",
+          "_DoubleSidedNormalMode",
+          "_DstBlend",
+          "_EnableBlendModePreserveSpecularLighting",
+          "_EnableFogOnTransparent",
+          "_FaceDilate",
+          "_FaceUVSpeedX",
+          "_FaceUVSpeedY",
+          "_GlowInner",
+          "_GlowOffset",
+          "_GlowOuter",
+          "_GlowPower",
+          "_MaskSoftnessX",
+          "_MaskSoftnessY",
+          "_OpaqueCullMode",
+          "_OutlineSoftness",
+          "_OutlineUVSpeedX",
+          "_OutlineUVSpeedY",
+          "_OutlineWidth",
+          "_PerspectiveFilter",
+          "_RenderQueueType",
+          "_ScaleRatioB",
+          "_ScaleRatioC",
+          "_ScaleX",
+          "_ScaleY",
+          "_ShaderFlags",
+          "_Sharpness",
+          "_SrcBlend",
+          "_Stencil",
+          "_StencilComp",
+          "_StencilOp",
+          "_StencilReadMask",
+          "_StencilRef",
+          "_StencilRefDepth",
+          "_StencilRefDistortionVec",
+          "_StencilRefGBuffer",
+          "_StencilRefMV",
+          "_StencilWriteMask",
+          "_StencilWriteMaskDepth",
+          "_StencilWriteMaskDistortionVec",
+          "_StencilWriteMaskGBuffer",
+          "_StencilWriteMaskMV",
+          "_SurfaceType",
+          "_TextureHeight",
+          "_TextureWidth",
+          "_TransparentBackfaceEnable",
+          "_TransparentCullMode",
+          "_TransparentDepthPostpassEnable",
+          "_TransparentDepthPrepassEnable",
+          "_TransparentSortPriority",
+          "_TransparentWritingMotionVec",
+          "_TransparentZWrite",
+          "_UnderlayOffsetX",
+          "_UnderlayOffsetY",
+          "_UseShadowThreshold",
+          "_VertexOffsetX",
+          "_VertexOffsetY",
+          "_WeightBold",
+          "_WeightNormal",
+          "_ZTestDepthEqualForOpaque",
+          "_ZTestGBuffer",
+          "_ZTestTransparent",
+          "_ZWrite"
+        ],
+        "m_Colors": [
+          "_ClipRect",
+          "_DoubleSidedConstants",
+          "_EmissionColor",
+          "_EnvMatrixRotation",
+          "_GlowColor",
+          "_MaskCoord",
+          "_OutlineColor",
+          "_ReflectFaceColor",
+          "_ReflectOutlineColor"
+        ]
+      },
+      "absent_properties": [
+        "_FaceTex_ST",
+        "_OutlineTex_ST"
+      ],
+      "category_mismatches": [],
+      "texture_refs": [
+        {
+          "property": "_MainTex",
+          "guid": "7697e0c17dc426e49aab21e1f6071803",
+          "fileID": 2800000,
+          "resolved_path": "Assets/Resources/fonts & materials/Unity Atlas.png",
+          "resolved": true
+        }
+      ],
+      "issues": [
+        {
+          "severity": "info",
+          "code": "stale_saved_properties",
+          "count": 86,
+          "action": "leave untouched (Unity ignores; original material provenance)"
+        }
+      ]
+    },
+    {
+      "path": "Assets/Resources/fonts & materials/Unity SDF - HDRP LIT - Bloom.mat",
+      "name": "Unity SDF - HDRP LIT - Bloom",
+      "sha256": "3938daf0a2ccd0a739b46b8b693159d324804970c52a30dd22f7db5f775de8f1",
+      "bytes": 5389,
+      "bom": false,
+      "line_endings": "lf",
+      "shader_name": "TextMeshPro/SRP/TMP_SDF-HDRP LIT",
+      "shader_guid": "305e453143d270a4b92b5d6d4ce611bc",
+      "shader_stub": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shader",
+      "shader_category": "tmp_srp",
+      "shader_source": "com.unity.textmeshpro@3.2.0-pre.15/Assets/TextMesh Pro/Shaders/TMP_SDF-HDRP LIT.shadergraph",
+      "m_CustomRenderQueue": 3000,
+      "disabledShaderPasses": [
+        "TransparentDepthPrepass",
+        "TransparentDepthPostpass",
+        "TransparentBackface",
+        "RayTracingPrepass",
+        "MOTIONVECTORS"
+      ],
+      "keywords": {
+        "valid": [],
+        "invalid": [
+          "_ALPHATEST_ON",
+          "_DISABLE_SSR_TRANSPARENT",
+          "_DOUBLESIDED_ON",
+          "_ENABLE_FOG_ON_TRANSPARENT",
+          "_SURFACE_TYPE_TRANSPARENT"
+        ],
+        "expected_valid": [],
+        "expected_invalid": [
+          "_ALPHATEST_ON",
+          "_DISABLE_SSR_TRANSPARENT",
+          "_DOUBLESIDED_ON",
+          "_ENABLE_FOG_ON_TRANSPARENT",
+          "_SURFACE_TYPE_TRANSPARENT"
+        ],
+        "changed": false,
+        "moved_to_invalid": [],
+        "moved_to_valid": [],
+        "declared_keywords": []
+      },
+      "saved_property_counts": {
+        "m_TexEnvs": 3,
+        "m_Ints": 0,
+        "m_Floats": 107,
+        "m_Colors": 24
+      },
+      "stale_properties": {
+        "m_Floats": [
+          "_AddPrecomputedVelocity",
+          "_AlphaCutoffEnable",
+          "_AlphaDstBlend",
+          "_AlphaSrcBlend",
+          "_AlphaToMask",
+          "_AlphaToMaskInspectorValue",
+          "_Bevel",
+          "_BlendMode",
+          "_BumpFace",
+          "_BumpOutline",
+          "_ColorMask",
+          "_ConservativeDepthOffsetEnable",
+          "_CullMode",
+          "_CullModeForward",
+          "_DepthOffsetEnable",
+          "_DoubleSidedEnable",
+          "_DoubleSidedGIMode",
+          "_DoubleSidedNormalMode",
+          "_DstBlend",
+          "_DstBlend2",
+          "_EnableBlendModePreserveSpecularLighting",
+          "_EnableFogOnTransparent",
+          "_ExcludeFromTUAndAA",
+          "_FaceDilate",
+          "_FaceUVSpeedX",
+          "_FaceUVSpeedY",
+          "_GlowInner",
+          "_GlowOffset",
+          "_GlowOuter",
+          "_GlowPower",
+          "_MaskSoftnessX",
+          "_MaskSoftnessY",
+          "_MaterialID",
+          "_MaterialTypeMask",
+          "_OpaqueCullMode",
+          "_OutlineSoftness",
+          "_OutlineUVSpeedX",
+          "_OutlineUVSpeedY",
+          "_OutlineWidth",
+          "_PerPixelSorting",
+          "_PerspectiveFilter",
+          "_RayTracing",
+          "_ReceivesSSR",
+          "_ReceivesSSRTransparent",
+          "_RefractionModel",
+          "_RenderQueueType",
+          "_RequireSplitLighting",
+          "_ScaleRatioB",
+          "_ScaleRatioC",
+          "_ScaleX",
+          "_ScaleY",
+          "_ShaderFlags",
+          "_Sharpness",
+          "_SrcBlend",
+          "_Stencil",
+          "_StencilComp",
+          "_StencilOp",
+          "_StencilReadMask",
+          "_StencilRef",
+          "_StencilRefDepth",
+          "_StencilRefDistortionVec",
+          "_StencilRefGBuffer",
+          "_StencilRefMV",
+          "_StencilWriteMask",
+          "_StencilWriteMaskDepth",
+          "_StencilWriteMaskDistortionVec",
+          "_StencilWriteMaskGBuffer",
+          "_StencilWriteMaskMV",
+          "_SupportDecals",
+          "_SurfaceType",
+          "_TextureHeight",
+          "_TextureWidth",
+          "_TransmissionEnable",
+          "_TransparentBackfaceEnable",
+          "_TransparentCullMode",
+          "_TransparentDepthPostpassEnable",
+          "_TransparentDepthPrepassEnable",
+          "_TransparentSortPriority",
+          "_TransparentWritingMotionVec",
+          "_TransparentZWrite",
+          "_UnderlayOffsetX",
+          "_UnderlayOffsetY",
+          "_UseShadowThreshold",
+          "_VertexOffsetX",
+          "_VertexOffsetY",
+          "_WeightBold",
+          "_WeightNormal",
+          "_ZTestDepthEqualForOpaque",
+          "_ZTestGBuffer",
+          "_ZTestTransparent",
+          "_ZWrite"
+        ],
+        "m_Colors": [
+          "_ClipRect",
+          "_DoubleSidedConstants",
+          "_EmissionColor",
+          "_EnvMatrixRotation",
+          "_GlowColor",
+          "_MaskCoord",
+          "_OutlineColor",
+          "_ReflectFaceColor",
+          "_ReflectOutlineColor"
+        ]
+      },
+      "absent_properties": [
+        "_OutlineTex_ST"
+      ],
+      "category_mismatches": [],
+      "texture_refs": [
+        {
+          "property": "_MainTex",
+          "guid": "7697e0c17dc426e49aab21e1f6071803",
+          "fileID": 2800000,
+          "resolved_path": "Assets/Resources/fonts & materials/Unity Atlas.png",
+          "resolved": true
+        }
+      ],
+      "issues": [
+        {
+          "severity": "info",
+          "code": "stale_saved_properties",
+          "count": 100,
+          "action": "leave untouched (Unity ignores; original material provenance)"
+        }
+      ]
+    },
+    {
+      "path": "Assets/Resources/fonts & materials/Unity SDF - HDRP LIT - Outline.mat",
+      "name": "Unity SDF - HDRP LIT - Outline",
+      "sha256": "4a6340708c3f09ca507c6ff129d373dde3897265a52c877e10f5f1f15f352413",
+      "bytes": 4210,
+      "bom": false,
+      "line_endings": "lf",
+      "shader_name": "TextMeshPro/SRP/TMP_SDF-HDRP LIT",
+      "shader_guid": "305e453143d270a4b92b5d6d4ce611bc",
+      "shader_stub": "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shader",
+      "shader_category": "tmp_srp",
+      "shader_source": "com.unity.textmeshpro@3.2.0-pre.15/Assets/TextMesh Pro/Shaders/TMP_SDF-HDRP LIT.shadergraph",
+      "m_CustomRenderQueue": 3000,
+      "disabledShaderPasses": [
+        "TransparentDepthPrepass",
+        "TransparentDepthPostpass",
+        "TransparentBackface",
+        "RayTracingPrepass",
+        "MOTIONVECTORS"
+      ],
+      "keywords": {
+        "valid": [],
+        "invalid": [
+          "_ALPHATEST_ON",
+          "_DISABLE_DECALS",
+          "_DISABLE_SSR_TRANSPARENT",
+          "_DOUBLESIDED_ON",
+          "_ENABLE_FOG_ON_TRANSPARENT",
+          "_SURFACE_TYPE_TRANSPARENT"
+        ],
+        "expected_valid": [],
+        "expected_invalid": [
+          "_ALPHATEST_ON",
+          "_DISABLE_DECALS",
+          "_DISABLE_SSR_TRANSPARENT",
+          "_DOUBLESIDED_ON",
+          "_ENABLE_FOG_ON_TRANSPARENT",
+          "_SURFACE_TYPE_TRANSPARENT"
+        ],
+        "changed": false,
+        "moved_to_invalid": [],
+        "moved_to_valid": [],
+        "declared_keywords": []
+      },
+      "saved_property_counts": {
+        "m_TexEnvs": 3,
+        "m_Ints": 0,
+        "m_Floats": 71,
+        "m_Colors": 17
+      },
+      "stale_properties": {
+        "m_Floats": [
+          "_AddPrecomputedVelocity",
+          "_AlphaCutoffEnable",
+          "_AlphaDstBlend",
+          "_AlphaSrcBlend",
+          "_AlphaToMask",
+          "_AlphaToMaskInspectorValue",
+          "_BlendMode",
+          "_ConservativeDepthOffsetEnable",
+          "_CullMode",
+          "_CullModeForward",
+          "_DepthOffsetEnable",
+          "_DoubleSidedEnable",
+          "_DoubleSidedGIMode",
+          "_DoubleSidedNormalMode",
+          "_DstBlend",
+          "_DstBlend2",
+          "_EnableBlendModePreserveSpecularLighting",
+          "_EnableFogOnTransparent",
+          "_ExcludeFromTUAndAA",
+          "_MaterialID",
+          "_MaterialTypeMask",
+          "_OpaqueCullMode",
+          "_PerPixelSorting",
+          "_RayTracing",
+          "_ReceivesSSR",
+          "_ReceivesSSRTransparent",
+          "_RefractionModel",
+          "_RenderQueueType",
+          "_RequireSplitLighting",
+          "_SrcBlend",
+          "_StencilRef",
+          "_StencilRefDepth",
+          "_StencilRefDistortionVec",
+          "_StencilRefGBuffer",
+          "_StencilRefMV",
+          "_StencilWriteMask",
+          "_StencilWriteMaskDepth",
+          "_StencilWriteMaskDistortionVec",
+          "_StencilWriteMaskGBuffer",
+          "_StencilWriteMaskMV",
+          "_SupportDecals",
+          "_SurfaceType",
+          "_TransmissionEnable",
+          "_TransparentBackfaceEnable",
+          "_TransparentCullMode",
+          "_TransparentDepthPostpassEnable",
+          "_TransparentDepthPrepassEnable",
+          "_TransparentSortPriority",
+          "_TransparentWritingMotionVec",
+          "_TransparentZWrite",
+          "_UseShadowThreshold",
+          "_ZTestDepthEqualForOpaque",
+          "_ZTestGBuffer",
+          "_ZTestTransparent",
+          "_ZWrite"
+        ],
+        "m_Colors": [
+          "_DoubleSidedConstants",
+          "_EmissionColor"
+        ]
+      },
+      "absent_properties": [
+        "_OutlineTex_ST"
+      ],
+      "category_mismatches": [],
+      "texture_refs": [
+        {
+          "property": "_MainTex",
+          "guid": "7697e0c17dc426e49aab21e1f6071803",
+          "fileID": 2800000,
+          "resolved_path": "Assets/Resources/fonts & materials/Unity Atlas.png",
+          "resolved": true
+        }
+      ],
+      "issues": [
+        {
+          "severity": "info",
+          "code": "stale_saved_properties",
+          "count": 57,
+          "action": "leave untouched (Unity ignores; original material provenance)"
+        }
+      ]
+    }
+  ],
+  "patch_application": {
+    "mode": "apply",
+    "files_applied": [
+      "Assets/Resources/fonts & materials/LiberationSans SDF - Metalic Green.mat"
+    ],
+    "pre_patch_summary": {
+      "shader_stubs": 59,
+      "shader_stubs_with_dummy_marker": 59,
+      "contract_shaders": 59,
+      "materials": 54,
+      "materials_with_resolved_shader": 54,
+      "materials_with_unresolved_shader": 0,
+      "unique_shaders_referenced_by_materials": 20,
+      "materials_with_keyword_changes": 1,
+      "materials_with_stale_properties": 29,
+      "materials_with_absent_declared_properties": 6,
+      "materials_with_property_category_mismatches": 0,
+      "total_stale_properties": 916,
+      "total_absent_declared_properties": 10,
+      "total_property_category_mismatches": 0,
+      "material_texture_refs_nonnull": 58,
+      "material_texture_refs_resolved": 58,
+      "unresolved_texture_guids": 0,
+      "missing_texture_files": 0,
+      "keyword_moves_valid_to_invalid": 1,
+      "keyword_moves_invalid_to_valid": 0,
+      "duplicate_guid_meta_entries": 0,
+      "error_issues": 0,
+      "warning_issues": 1
+    },
+    "post_patch_summary": {
+      "shader_stubs": 59,
+      "shader_stubs_with_dummy_marker": 59,
+      "contract_shaders": 59,
+      "materials": 54,
+      "materials_with_resolved_shader": 54,
+      "materials_with_unresolved_shader": 0,
+      "unique_shaders_referenced_by_materials": 20,
+      "materials_with_keyword_changes": 0,
+      "materials_with_stale_properties": 29,
+      "materials_with_absent_declared_properties": 6,
+      "materials_with_property_category_mismatches": 0,
+      "total_stale_properties": 916,
+      "total_absent_declared_properties": 10,
+      "total_property_category_mismatches": 0,
+      "material_texture_refs_nonnull": 58,
+      "material_texture_refs_resolved": 58,
+      "unresolved_texture_guids": 0,
+      "missing_texture_files": 0,
+      "keyword_moves_valid_to_invalid": 0,
+      "keyword_moves_invalid_to_valid": 0,
+      "duplicate_guid_meta_entries": 0,
+      "error_issues": 0,
+      "warning_issues": 0
+    }
+  }
+}
