@@ -1,0 +1,2561 @@
+{
+ "ascii_anchors": [
+  {
+   "expected": "ReturnKeyItemOnCurrentWin",
+   "got": "ReturnKeyItemOnCurrentWin",
+   "ok": true,
+   "va": "0x1478f4f68"
+  },
+  {
+   "expected": "RemoveKeyItem",
+   "got": "RemoveKeyItem",
+   "ok": true,
+   "va": "0x1478f3aa0"
+  },
+  {
+   "expected": "TryAdvanceGameLevelOnRoundStart",
+   "got": "TryAdvanceGameLevelOnRoundStart",
+   "ok": true,
+   "va": "0x1478f6580"
+  }
+ ],
+ "class_strings": [
+  {
+   "name": "BCS_KeyItemDataAsset",
+   "va": "0x1478ea0fa"
+  },
+  {
+   "name": "BCS_SkillItemDataAsset",
+   "va": "0x1478f05f2"
+  },
+  {
+   "name": "BCS_SoulSubsystem",
+   "va": "0x1478fbdc2"
+  },
+  {
+   "name": "BCS_PlayerProgress",
+   "va": "0x1478fbed2"
+  },
+  {
+   "name": "BCS_MainGameRuleDataAsset",
+   "va": "0x1478e9a42"
+  },
+  {
+   "name": "BCS_SoulDataAsset",
+   "va": "0x1478d0cb2"
+  }
+ ],
+ "cooked_data_crosscheck": {
+  "CheckSkillItem": {
+   "cooked_value": "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0001",
+   "rule_offset": "0x1d0"
+  },
+  "EscapeSpecialSouls": {
+   "cooked_value": [
+    "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Ice01",
+    "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Ice02",
+    "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Ice03"
+   ],
+   "rule_offset": "0x238"
+  },
+  "GameLevelDatas": {
+   "cooked_value": {
+    "count": 5,
+    "first": "/Game/Bacchus/Gameplay/MainGame/Level/DA_GameLevel_01"
+   },
+   "rule_offset": "0x118"
+  },
+  "MaxSearchAvailableCount": {
+   "cooked_value": 4,
+   "rule_offset": "0x204"
+  },
+  "SearchAvailableCountDenominator": {
+   "cooked_value": 5,
+   "rule_offset": "0x208"
+  },
+  "SelfDestructTrick": {
+   "cooked_value": "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0003",
+   "rule_offset": "0x258"
+  },
+  "SelfDestructUseCount": {
+   "cooked_value": 3,
+   "rule_offset": "0x280"
+  }
+ },
+ "descriptors": [
+  {
+   "metadata": "0x1180001",
+   "name": "GameLevelDatas",
+   "offset": "0x118",
+   "ok": true,
+   "va": "0x1478e6480"
+  },
+  {
+   "metadata": "0x1d00001",
+   "name": "CheckSkillItem",
+   "offset": "0x1d0",
+   "ok": true,
+   "va": "0x1478e6b10"
+  },
+  {
+   "metadata": "0x2040001",
+   "name": "MaxSearchAvailableCount",
+   "offset": "0x204",
+   "ok": true,
+   "va": "0x1478e6d00"
+  },
+  {
+   "metadata": "0x2080001",
+   "name": "SearchAvailableCountDenominator",
+   "offset": "0x208",
+   "ok": true,
+   "va": "0x1478e6dc0"
+  },
+  {
+   "metadata": "0x2380001",
+   "name": "EscapeSpecialSouls",
+   "offset": "0x238",
+   "ok": true,
+   "va": "0x1478e70e0"
+  },
+  {
+   "metadata": "0x2580001",
+   "name": "SelfDestructTrick",
+   "offset": "0x258",
+   "ok": true,
+   "va": "0x1478e7200"
+  },
+  {
+   "metadata": "0x2800001",
+   "name": "SelfDestructUseCount",
+   "offset": "0x280",
+   "ok": true,
+   "va": "0x1478e7240"
+  }
+ ],
+ "functions": [
+  {
+   "end": "0x144d91c61",
+   "head16": "48895c240848896c2410488974241848",
+   "name": "U11_cond_HasEscapeSpecialSoul",
+   "sha256": "a5225931f96ebbd10459cd77a9a995b2d64f5975ecff9cf669e0c479d8eb26ca",
+   "size": 497,
+   "va": "0x144d91a70"
+  },
+  {
+   "end": "0x144d92a26",
+   "head16": "48895c2410574883ec20488b01ff9070",
+   "name": "U11_cond_SoulEnduresRecall",
+   "sha256": "eeb2e446daa2aabb5ce5ff0381179ed2e8f19175c8cff744b328b7f32318120d",
+   "size": 214,
+   "va": "0x144d92950"
+  },
+  {
+   "end": "0x144e2ea51",
+   "head16": "4883ec284883c178e8a38a9ffc33c948",
+   "name": "U11_HasAcquiredSoulCount",
+   "sha256": "9092e55b61ac2af22133f9d6ebb7a758d289e470c8d52fc6715de14c59343168",
+   "size": 49,
+   "va": "0x144e2ea20"
+  },
+  {
+   "end": "0x144dd37ff",
+   "head16": "4055535641564157488d6c24c94881ec",
+   "name": "U11_CheckSkillItem_consumerA",
+   "sha256": "3e89bc5ebc24fc87f122a1d12d7e089c19c22379f63b193dccca2c4dd26d6f7c",
+   "size": 2479,
+   "va": "0x144dd2e50"
+  },
+  {
+   "end": "0x144dd6683",
+   "head16": "40555356488d6c24b94881ece0000000",
+   "name": "U11_CheckSkillItem_consumerB",
+   "sha256": "1e9721b930b7a23a59074a8ecef9fa1f340a2c57dc2f49446a28b44ca42baad3",
+   "size": 1683,
+   "va": "0x144dd5ff0"
+  },
+  {
+   "end": "0x144e03afd",
+   "head16": "40534883ec2033c9e89367eeff488bd8",
+   "name": "GameRule_Get",
+   "sha256": "ae0e52449c8b26d94014f8d6a106e5d11fdbf4315fd5ae46b6e0368057293fed",
+   "size": 141,
+   "va": "0x144e03a70"
+  },
+  {
+   "end": "0x144e35d1d",
+   "head16": "48894c24085356574883ec6080b91903",
+   "name": "U20_TryAdvanceGameLevelOnRoundStart",
+   "sha256": "fd989dd18cc163122f586d2e5377b3a8b844004cbf105f9695719b11a53df904",
+   "size": 509,
+   "va": "0x144e35b20"
+  },
+  {
+   "end": "0x144d2aa9b",
+   "head16": "40534883ec20488b42204533c94885c0",
+   "name": "U20_TryAdvance_wrapper",
+   "sha256": "e9bb00ee7cade3b16ae4004e95afe3ea1cabaaa3ef6322d8f5cdd8b2a94e2f1e",
+   "size": 43,
+   "va": "0x144d2aa70"
+  },
+  {
+   "end": "0x144e35b12",
+   "head16": "48895c24084889742420488954241057",
+   "name": "U20_ReturnKeyItemOnCurrentWin",
+   "sha256": "2dc219d9d465df67b5888a1b0f556448bc5fc794e1a7cc6748c2860a57a51abb",
+   "size": 226,
+   "va": "0x144e35a30"
+  },
+  {
+   "end": "0x144d276f4",
+   "head16": "48895c240848896c2418488974242057",
+   "name": "U20_ReturnKeyItem_wrapper",
+   "sha256": "b6d9d13e30e8de1f19536dd0ecb04bcfd4ee722d52a4d5ca77bdc97e8c98c314",
+   "size": 148,
+   "va": "0x144d27660"
+  },
+  {
+   "end": "0x144d92254",
+   "head16": "40574883ec20488b01ff907001000048",
+   "name": "U20_cond_KeyItemsReturnOnWin",
+   "sha256": "5cc12343e769fd92262659eef1a24ba9ffde115834eaf83c9d791151faeefe21",
+   "size": 180,
+   "va": "0x144d921a0"
+  },
+  {
+   "end": "0x144e35ddc",
+   "head16": "40534883ec30488d542420488bd9e82d",
+   "name": "U20_KeyItemsReturnOnWin_impl",
+   "sha256": "8f154a0967b66def7ea7d03f0bf729a7124863af45a73d362a039b78e5875c8f",
+   "size": 188,
+   "va": "0x144e35d20"
+  },
+  {
+   "end": "0x144d92168",
+   "head16": "48895c2410488974241848897c242055",
+   "name": "U20_cond_KeyItemSpitOnWin",
+   "sha256": "9bbe5a50e84e75eb589cee2ed5eb311554a3367f1b2e582d91bbf9aee6d5d65e",
+   "size": 936,
+   "va": "0x144d91dc0"
+  },
+  {
+   "end": "0x144e35e34",
+   "head16": "40534883ec304533c044894424404439",
+   "name": "U20_KeyItemSpitOnWin_impl",
+   "sha256": "b477a3292b483a9fcc3d71894b5655503eac094d868807c20a829ddab359d031",
+   "size": 84,
+   "va": "0x144e35de0"
+  },
+  {
+   "end": "0x144e343b3",
+   "head16": "4c8bdc49894b08534883ec50486381d0",
+   "name": "U20_RemoveKeyItem",
+   "sha256": "edc8b24baec80c803d5d7561ba434c3ec41eb9329ac24b2b0bcca3a1806385e0",
+   "size": 275,
+   "va": "0x144e342a0"
+  },
+  {
+   "end": "0x144d26f04",
+   "head16": "48895c240848896c2418488974242057",
+   "name": "U20_RemoveKeyItem_wrapper",
+   "sha256": "5ce62fc14c5882e3d063b1cddb8cb820175cece2a618f761bf7d568ed1c1a7ca",
+   "size": 148,
+   "va": "0x144d26e70"
+  },
+  {
+   "end": "0x144e2b255",
+   "head16": "405356415541564883ec384533ed488b",
+   "name": "U20_GatherReturnKeys",
+   "sha256": "3aa6fceca79dba27327bd196ce6377881ac9240a99743bad3da52dfd48e95c3a",
+   "size": 501,
+   "va": "0x144e2b060"
+  },
+  {
+   "end": "0x144e347ba",
+   "head16": "48895c240848896c2410488974241857",
+   "name": "U20_ExtractKeyId",
+   "sha256": "d2ed60dc806009d740532f2b61c65b3e41f221ba720d5f541fbbd81f1705b9c0",
+   "size": 170,
+   "va": "0x144e34710"
+  },
+  {
+   "end": "0x144e2e419",
+   "head16": "40535541564883ec20488bda488be9e8",
+   "name": "U20_GrantKeyItem",
+   "sha256": "93e9a769ddc9ac15c86a7a98e0b77f3fc4e932f69ecd1efd4e923d0a6c88eb89",
+   "size": 473,
+   "va": "0x144e2e240"
+  },
+  {
+   "end": "0x144e2e9ab",
+   "head16": "48895c240848896c2418488974242057",
+   "name": "U20_SoulAdvancePrereq",
+   "sha256": "35606ba8d4efb3625336dca391ebaf8d1c87716b1a273d29b679c2f374a737a8",
+   "size": 395,
+   "va": "0x144e2e820"
+  },
+  {
+   "end": "0x144e2b513",
+   "head16": "4055565741564157488bec4883ec7033",
+   "name": "U20_CollectReturnCandidates",
+   "sha256": "d2ca57a71e447b2474cd8432170b58eaaa7ecc708302ccb9d746e8b156fe548c",
+   "size": 691,
+   "va": "0x144e2b260"
+  }
+ ],
+ "helper": "agent-44",
+ "limitations": [
+  "SelfDestructTrick (+0x258) / SelfDestructUseCount (+0x280): descriptors + cooked values confirmed, no direct native reader found in scanned executable range; effect math not ported (agent-46 owns effect aggregation).",
+  "CheckSkillItem consumers A/B: native control flow decoded; reflected class name of `this` not confirmed, so named consumer A/B. Caller contract returning selection semantics verified.",
+  "0x144e2b260 CollectReturnCandidates: only partial decode; spit candidate collection modeled as explicit input boundary.",
+  "Flag names for progress+0x270 (observed as cleared-this-round style round counter compared < CurrentRound) follow agent-60/agent-27 naming; offset semantics exact, label provisional."
+ ],
+ "model_summary": {
+  "failed": 0,
+  "groups": [
+   "u11_check_skill",
+   "u11_escape",
+   "u11_recall",
+   "u20_advance",
+   "u20_cond_return",
+   "u20_gather",
+   "u20_grant",
+   "u20_prereq",
+   "u20_remove",
+   "u20_return",
+   "u20_spit"
+  ],
+  "passed": 67,
+  "total": 67
+ },
+ "model_vectors": [
+  {
+   "actual": false,
+   "expected": false,
+   "group": "u11_escape",
+   "id": "u11_esc_empty",
+   "input": {
+    "counts": {},
+    "entries": []
+   },
+   "pass": true
+  },
+  {
+   "actual": true,
+   "expected": true,
+   "group": "u11_escape",
+   "id": "u11_esc_all_one",
+   "input": {
+    "counts": {
+     "S1": 1
+    },
+    "entries": [
+     {
+      "class_ok": true,
+      "resolved": true,
+      "soul_id": "S1"
+     }
+    ]
+   },
+   "pass": true
+  },
+  {
+   "actual": false,
+   "expected": false,
+   "group": "u11_escape",
+   "id": "u11_esc_missing_count",
+   "input": {
+    "counts": {},
+    "entries": [
+     {
+      "class_ok": true,
+      "resolved": true,
+      "soul_id": "S1"
+     }
+    ]
+   },
+   "pass": true
+  },
+  {
+   "actual": false,
+   "expected": false,
+   "group": "u11_escape",
+   "id": "u11_esc_zero_count",
+   "input": {
+    "counts": {
+     "S1": 0
+    },
+    "entries": [
+     {
+      "class_ok": true,
+      "resolved": true,
+      "soul_id": "S1"
+     }
+    ]
+   },
+   "pass": true
+  },
+  {
+   "actual": false,
+   "expected": false,
+   "group": "u11_escape",
+   "id": "u11_esc_negative_count",
+   "input": {
+    "counts": {
+     "S1": -2
+    },
+    "entries": [
+     {
+      "class_ok": true,
+      "resolved": true,
+      "soul_id": "S1"
+     }
+    ]
+   },
+   "pass": true
+  },
+  {
+   "actual": true,
+   "expected": true,
+   "group": "u11_escape",
+   "id": "u11_esc_count_gt1",
+   "input": {
+    "counts": {
+     "S1": 3
+    },
+    "entries": [
+     {
+      "class_ok": true,
+      "resolved": true,
+      "soul_id": "S1"
+     }
+    ]
+   },
+   "pass": true
+  },
+  {
+   "actual": false,
+   "expected": false,
+   "group": "u11_escape",
+   "id": "u11_esc_zero_soul_id",
+   "input": {
+    "counts": {},
+    "entries": [
+     {
+      "class_ok": true,
+      "resolved": true,
+      "soul_id": ""
+     }
+    ]
+   },
+   "pass": true
+  },
+  {
+   "actual": false,
+   "expected": false,
+   "group": "u11_escape",
+   "id": "u11_esc_bad_class",
+   "input": {
+    "counts": {
+     "S1": 1
+    },
+    "entries": [
+     {
+      "class_ok": false,
+      "resolved": true,
+      "soul_id": "S1"
+     }
+    ]
+   },
+   "pass": true
+  },
+  {
+   "actual": false,
+   "expected": false,
+   "group": "u11_escape",
+   "id": "u11_esc_two_one_missing",
+   "input": {
+    "counts": {
+     "S1": 1
+    },
+    "entries": [
+     {
+      "class_ok": true,
+      "resolved": true,
+      "soul_id": "S1"
+     },
+     {
+      "class_ok": true,
+      "resolved": true,
+      "soul_id": "S2"
+     }
+    ]
+   },
+   "pass": true
+  },
+  {
+   "actual": true,
+   "expected": true,
+   "group": "u11_escape",
+   "id": "u11_esc_two_all",
+   "input": {
+    "counts": {
+     "S1": 1,
+     "S2": 2
+    },
+    "entries": [
+     {
+      "class_ok": true,
+      "resolved": true,
+      "soul_id": "S1"
+     },
+     {
+      "class_ok": true,
+      "resolved": true,
+      "soul_id": "S2"
+     }
+    ]
+   },
+   "pass": true
+  },
+  {
+   "actual": true,
+   "expected": true,
+   "group": "u11_recall",
+   "id": "u11_recall_present",
+   "input": {
+    "owned_keys": [
+     "KEY_GODDESS_FRAGMENT"
+    ]
+   },
+   "pass": true
+  },
+  {
+   "actual": false,
+   "expected": false,
+   "group": "u11_recall",
+   "id": "u11_recall_absent_other_keys",
+   "input": {
+    "owned_keys": [
+     "KEY_GOLD"
+    ]
+   },
+   "pass": true
+  },
+  {
+   "actual": false,
+   "expected": false,
+   "group": "u11_recall",
+   "id": "u11_has_key_null",
+   "input": {
+    "key_id": null
+   },
+   "pass": true
+  },
+  {
+   "actual": {
+    "broadcast": true,
+    "others": [
+     5
+    ],
+    "outcome": "selected",
+    "pool_ids": [
+     2,
+     5
+    ],
+    "selected": 2,
+    "survivor_ids": [
+     2,
+     5
+    ]
+   },
+   "expected": {
+    "broadcast": true,
+    "others": [
+     5
+    ],
+    "outcome": "selected",
+    "pool_ids": [
+     2,
+     5
+    ],
+    "selected": 2,
+    "survivor_ids": [
+     2,
+     5
+    ]
+   },
+   "group": "u11_check_skill",
+   "id": "u11_checkA_filter_and_pick",
+   "input": {
+    "candidates": [
+     {
+      "byte130": 1,
+      "helper_true": true,
+      "id": 1
+     },
+     {
+      "byte130": 0,
+      "helper_true": true,
+      "id": 2
+     },
+     {
+      "byte130": 0,
+      "helper_true": false,
+      "id": 3
+     },
+     {
+      "byte130": 0,
+      "helper_true": true,
+      "id": 4,
+      "non_null": false
+     },
+     {
+      "byte130": 0,
+      "helper_true": true,
+      "id": 5
+     }
+    ],
+    "rand_int": [
+     0
+    ],
+    "reroll_threshold": 0.0,
+    "rule_check_id": 1
+   },
+   "pass": true
+  },
+  {
+   "actual": {
+    "broadcast": true,
+    "others": [
+     2
+    ],
+    "outcome": "selected",
+    "pool_ids": [
+     2,
+     3
+    ],
+    "selected": 3,
+    "survivor_ids": [
+     2,
+     3
+    ]
+   },
+   "expected": {
+    "broadcast": true,
+    "others": [
+     2
+    ],
+    "outcome": "selected",
+    "pool_ids": [
+     2,
+     3
+    ],
+    "selected": 3,
+    "survivor_ids": [
+     2,
+     3
+    ]
+   },
+   "group": "u11_check_skill",
+   "id": "u11_checkA_threshold_zero_no_reroll",
+   "input": {
+    "candidates": [
+     {
+      "byte130": 0,
+      "helper_true": true,
+      "id": 2
+     },
+     {
+      "byte130": 0,
+      "helper_true": true,
+      "id": 3
+     }
+    ],
+    "rand15": [
+     1234
+    ],
+    "rand_int": [
+     1
+    ],
+    "reroll_threshold": 0.0,
+    "rule_check_id": 3
+   },
+   "pass": true
+  },
+  {
+   "actual": {
+    "broadcast": true,
+    "others": [
+     3
+    ],
+    "outcome": "selected",
+    "pool_ids": [
+     2,
+     3
+    ],
+    "selected": 2,
+    "survivor_ids": [
+     2,
+     3
+    ]
+   },
+   "expected": {
+    "broadcast": true,
+    "others": [
+     3
+    ],
+    "outcome": "selected",
+    "pool_ids": [
+     2,
+     3
+    ],
+    "selected": 2,
+    "survivor_ids": [
+     2,
+     3
+    ]
+   },
+   "group": "u11_check_skill",
+   "id": "u11_checkA_threshold_half_reroll",
+   "input": {
+    "candidates": [
+     {
+      "byte130": 0,
+      "helper_true": true,
+      "id": 2
+     },
+     {
+      "byte130": 0,
+      "helper_true": true,
+      "id": 3
+     }
+    ],
+    "rand15": [
+     0
+    ],
+    "rand_int": [
+     1,
+     0
+    ],
+    "reroll_threshold": 0.5,
+    "rule_check_id": 3
+   },
+   "pass": true
+  },
+  {
+   "actual": {
+    "broadcast": true,
+    "others": [
+     2
+    ],
+    "outcome": "selected",
+    "pool_ids": [
+     2,
+     3
+    ],
+    "selected": 3,
+    "survivor_ids": [
+     2,
+     3
+    ]
+   },
+   "expected": {
+    "broadcast": true,
+    "others": [
+     2
+    ],
+    "outcome": "selected",
+    "pool_ids": [
+     2,
+     3
+    ],
+    "selected": 3,
+    "survivor_ids": [
+     2,
+     3
+    ]
+   },
+   "group": "u11_check_skill",
+   "id": "u11_checkA_threshold_half_keep",
+   "input": {
+    "candidates": [
+     {
+      "byte130": 0,
+      "helper_true": true,
+      "id": 2
+     },
+     {
+      "byte130": 0,
+      "helper_true": true,
+      "id": 3
+     }
+    ],
+    "rand15": [
+     16384
+    ],
+    "rand_int": [
+     1
+    ],
+    "reroll_threshold": 0.5,
+    "rule_check_id": 3
+   },
+   "pass": true
+  },
+  {
+   "actual": {
+    "broadcast": true,
+    "others": [
+     3
+    ],
+    "outcome": "selected",
+    "pool_ids": [
+     2,
+     3
+    ],
+    "selected": 2,
+    "survivor_ids": [
+     2,
+     3
+    ]
+   },
+   "expected": {
+    "broadcast": true,
+    "others": [
+     3
+    ],
+    "outcome": "selected",
+    "pool_ids": [
+     2,
+     3
+    ],
+    "selected": 2,
+    "survivor_ids": [
+     2,
+     3
+    ]
+   },
+   "group": "u11_check_skill",
+   "id": "u11_checkA_threshold_one_reroll",
+   "input": {
+    "candidates": [
+     {
+      "byte130": 0,
+      "helper_true": true,
+      "id": 2
+     },
+     {
+      "byte130": 0,
+      "helper_true": true,
+      "id": 3
+     }
+    ],
+    "rand_int": [
+     1,
+     0
+    ],
+    "reroll_threshold": 1.0,
+    "rule_check_id": 3
+   },
+   "pass": true
+  },
+  {
+   "actual": {
+    "broadcast": true,
+    "others": [
+     2
+    ],
+    "outcome": "selected",
+    "pool_ids": [
+     2,
+     3
+    ],
+    "selected": 3,
+    "survivor_ids": [
+     2,
+     3
+    ]
+   },
+   "expected": {
+    "broadcast": true,
+    "others": [
+     2
+    ],
+    "outcome": "selected",
+    "pool_ids": [
+     2,
+     3
+    ],
+    "selected": 3,
+    "survivor_ids": [
+     2,
+     3
+    ]
+   },
+   "group": "u11_check_skill",
+   "id": "u11_checkA_override_weak",
+   "input": {
+    "candidates": [
+     {
+      "byte130": 0,
+      "helper_true": true,
+      "id": 2
+     },
+     {
+      "byte130": 0,
+      "helper_true": true,
+      "id": 3
+     }
+    ],
+    "override": {
+     "class_ok": true,
+     "id": 3,
+     "raw_present": true,
+     "resolves": true
+    },
+    "rand_int": [
+     1
+    ],
+    "reroll_threshold": 0.0,
+    "rule_check_id": 2
+   },
+   "pass": true
+  },
+  {
+   "actual": {
+    "broadcast": true,
+    "others": [
+     2
+    ],
+    "outcome": "selected",
+    "pool_ids": [
+     2,
+     3
+    ],
+    "selected": 3,
+    "survivor_ids": [
+     2,
+     3
+    ]
+   },
+   "expected": {
+    "broadcast": true,
+    "others": [
+     2
+    ],
+    "outcome": "selected",
+    "pool_ids": [
+     2,
+     3
+    ],
+    "selected": 3,
+    "survivor_ids": [
+     2,
+     3
+    ]
+   },
+   "group": "u11_check_skill",
+   "id": "u11_checkA_override_unresolved_no_reroll",
+   "input": {
+    "candidates": [
+     {
+      "byte130": 0,
+      "helper_true": true,
+      "id": 2
+     },
+     {
+      "byte130": 0,
+      "helper_true": true,
+      "id": 3
+     }
+    ],
+    "override": {
+     "class_ok": false,
+     "id": 3,
+     "raw_present": true,
+     "resolves": false
+    },
+    "rand_int": [
+     1
+    ],
+    "reroll_threshold": 1.0,
+    "rule_check_id": 3
+   },
+   "pass": true
+  },
+  {
+   "actual": {
+    "broadcast": true,
+    "others": [
+     5,
+     7
+    ],
+    "outcome": "selected",
+    "pool_ids": [
+     6,
+     7
+    ],
+    "selected": 6,
+    "survivor_ids": [
+     5,
+     6,
+     7
+    ]
+   },
+   "expected": {
+    "broadcast": true,
+    "others": [
+     5,
+     7
+    ],
+    "outcome": "selected",
+    "pool_ids": [
+     6,
+     7
+    ],
+    "selected": 6,
+    "survivor_ids": [
+     5,
+     6,
+     7
+    ]
+   },
+   "group": "u11_check_skill",
+   "id": "u11_checkA_second_filter_pool",
+   "input": {
+    "candidates": [
+     {
+      "byte130": 0,
+      "helper_true": true,
+      "id": 5,
+      "second_filter": false
+     },
+     {
+      "byte130": 0,
+      "helper_true": true,
+      "id": 6,
+      "second_filter": true
+     },
+     {
+      "byte130": 0,
+      "helper_true": true,
+      "id": 7,
+      "second_filter": true
+     }
+    ],
+    "rand_int": [
+     0
+    ],
+    "reroll_threshold": 0.0,
+    "rule_check_id": -1
+   },
+   "pass": true
+  },
+  {
+   "actual": {
+    "broadcast": false,
+    "others": [],
+    "outcome": "empty_filtered",
+    "selected": null
+   },
+   "expected": {
+    "broadcast": false,
+    "others": [],
+    "outcome": "empty_filtered",
+    "selected": null
+   },
+   "group": "u11_check_skill",
+   "id": "u11_checkA_empty",
+   "input": {
+    "candidates": [
+     {
+      "byte130": 1,
+      "helper_true": true,
+      "id": 1
+     }
+    ],
+    "rule_check_id": -1
+   },
+   "pass": true
+  },
+  {
+   "actual": {
+    "broadcast": true,
+    "fallback": false,
+    "outcome": "selected",
+    "selected_ids": [
+     2,
+     3
+    ],
+    "survivor_ids": [
+     2,
+     3
+    ]
+   },
+   "expected": {
+    "broadcast": true,
+    "fallback": false,
+    "outcome": "selected",
+    "selected_ids": [
+     2,
+     3
+    ],
+    "survivor_ids": [
+     2,
+     3
+    ]
+   },
+   "group": "u11_check_skill",
+   "id": "u11_checkB_prob_include",
+   "input": {
+    "candidates": [
+     {
+      "byte130": 0,
+      "helper_true": true,
+      "id": 2
+     },
+     {
+      "byte130": 0,
+      "helper_true": true,
+      "id": 3
+     }
+    ],
+    "prob_default": 0.5,
+    "prob_preferred": 1.0,
+    "rand15": [
+     100
+    ],
+    "rule_check_id": 3
+   },
+   "pass": true
+  },
+  {
+   "actual": {
+    "broadcast": true,
+    "fallback": false,
+    "outcome": "selected",
+    "selected_ids": [
+     3
+    ],
+    "survivor_ids": [
+     2,
+     3
+    ]
+   },
+   "expected": {
+    "broadcast": true,
+    "fallback": false,
+    "outcome": "selected",
+    "selected_ids": [
+     3
+    ],
+    "survivor_ids": [
+     2,
+     3
+    ]
+   },
+   "group": "u11_check_skill",
+   "id": "u11_checkB_prob_exclude",
+   "input": {
+    "candidates": [
+     {
+      "byte130": 0,
+      "helper_true": true,
+      "id": 2
+     },
+     {
+      "byte130": 0,
+      "helper_true": true,
+      "id": 3
+     }
+    ],
+    "prob_default": 0.5,
+    "prob_preferred": 1.0,
+    "rand15": [
+     20000
+    ],
+    "rule_check_id": 3
+   },
+   "pass": true
+  },
+  {
+   "actual": {
+    "broadcast": true,
+    "fallback": true,
+    "outcome": "selected",
+    "selected_ids": [
+     3
+    ],
+    "survivor_ids": [
+     2,
+     3
+    ]
+   },
+   "expected": {
+    "broadcast": true,
+    "fallback": true,
+    "outcome": "selected",
+    "selected_ids": [
+     3
+    ],
+    "survivor_ids": [
+     2,
+     3
+    ]
+   },
+   "group": "u11_check_skill",
+   "id": "u11_checkB_fallback_uniform",
+   "input": {
+    "candidates": [
+     {
+      "byte130": 0,
+      "helper_true": true,
+      "id": 2
+     },
+     {
+      "byte130": 0,
+      "helper_true": true,
+      "id": 3
+     }
+    ],
+    "prob_default": 0.0,
+    "prob_preferred": 0.0,
+    "rand15": [
+     32767
+    ],
+    "rule_check_id": -1
+   },
+   "pass": true
+  },
+  {
+   "actual": {
+    "broadcast": false,
+    "outcome": "empty_filtered",
+    "selected_ids": []
+   },
+   "expected": {
+    "broadcast": false,
+    "outcome": "empty_filtered",
+    "selected_ids": []
+   },
+   "group": "u11_check_skill",
+   "id": "u11_checkB_empty",
+   "input": {
+    "candidates": [],
+    "rule_check_id": -1
+   },
+   "pass": true
+  },
+  {
+   "actual": [
+    "KEY_C"
+   ],
+   "expected": [
+    "KEY_C"
+   ],
+   "group": "u20_gather",
+   "id": "u20_gather_win_plus_one",
+   "input": {
+    "progress": {
+     "broadcasts": [],
+     "cleared_round": 4,
+     "current_level": 1,
+     "current_level_win_count": 1,
+     "current_round": 5,
+     "flag_41a": false,
+     "has_rule": true
+    },
+    "schedule": [
+     {
+      "entries": [
+       {
+        "class_ok": true,
+        "demo": false,
+        "key_id": "KEY_A",
+        "raw_ptr": true,
+        "weak_resolves": true
+       },
+       {
+        "class_ok": true,
+        "demo": false,
+        "key_id": "KEY_A",
+        "raw_ptr": true,
+        "weak_resolves": true
+       },
+       {
+        "class_ok": true,
+        "demo": false,
+        "key_id": "KEY_B",
+        "raw_ptr": true,
+        "weak_resolves": true
+       }
+      ],
+      "round": 1
+     },
+     {
+      "entries": [
+       {
+        "class_ok": true,
+        "demo": false,
+        "key_id": "KEY_C",
+        "raw_ptr": true,
+        "weak_resolves": true
+       }
+      ],
+      "round": 2
+     }
+    ]
+   },
+   "pass": true
+  },
+  {
+   "actual": [
+    "KEY_A",
+    "KEY_B"
+   ],
+   "expected": [
+    "KEY_A",
+    "KEY_B"
+   ],
+   "group": "u20_gather",
+   "id": "u20_gather_no_bonus",
+   "input": {
+    "progress": {
+     "broadcasts": [],
+     "cleared_round": 4,
+     "current_level": 1,
+     "current_level_win_count": 1,
+     "current_round": 4,
+     "flag_41a": false,
+     "has_rule": true
+    },
+    "schedule": [
+     {
+      "entries": [
+       {
+        "class_ok": true,
+        "demo": false,
+        "key_id": "KEY_A",
+        "raw_ptr": true,
+        "weak_resolves": true
+       },
+       {
+        "class_ok": true,
+        "demo": false,
+        "key_id": "KEY_A",
+        "raw_ptr": true,
+        "weak_resolves": true
+       },
+       {
+        "class_ok": true,
+        "demo": false,
+        "key_id": "KEY_B",
+        "raw_ptr": true,
+        "weak_resolves": true
+       }
+      ],
+      "round": 1
+     },
+     {
+      "entries": [
+       {
+        "class_ok": true,
+        "demo": false,
+        "key_id": "KEY_C",
+        "raw_ptr": true,
+        "weak_resolves": true
+       }
+      ],
+      "round": 2
+     }
+    ]
+   },
+   "pass": true
+  },
+  {
+   "actual": [
+    "KEY_A",
+    "KEY_B"
+   ],
+   "expected": [
+    "KEY_A",
+    "KEY_B"
+   ],
+   "group": "u20_gather",
+   "id": "u20_gather_target_one",
+   "input": {
+    "progress": {
+     "broadcasts": [],
+     "cleared_round": 4,
+     "current_level": 1,
+     "current_level_win_count": 0,
+     "current_round": 5,
+     "flag_41a": false,
+     "has_rule": true
+    },
+    "schedule": [
+     {
+      "entries": [
+       {
+        "class_ok": true,
+        "demo": false,
+        "key_id": "KEY_A",
+        "raw_ptr": true,
+        "weak_resolves": true
+       },
+       {
+        "class_ok": true,
+        "demo": false,
+        "key_id": "KEY_A",
+        "raw_ptr": true,
+        "weak_resolves": true
+       },
+       {
+        "class_ok": true,
+        "demo": false,
+        "key_id": "KEY_B",
+        "raw_ptr": true,
+        "weak_resolves": true
+       }
+      ],
+      "round": 1
+     },
+     {
+      "entries": [
+       {
+        "class_ok": true,
+        "demo": false,
+        "key_id": "KEY_C",
+        "raw_ptr": true,
+        "weak_resolves": true
+       }
+      ],
+      "round": 2
+     }
+    ]
+   },
+   "pass": true
+  },
+  {
+   "actual": [
+    "KEY_OK"
+   ],
+   "expected": [
+    "KEY_OK"
+   ],
+   "group": "u20_gather",
+   "id": "u20_gather_skip_invalid_dedupe",
+   "input": {
+    "progress": {
+     "broadcasts": [],
+     "cleared_round": 1,
+     "current_level": 1,
+     "current_level_win_count": 2,
+     "current_round": 1,
+     "flag_41a": false,
+     "has_rule": true
+    },
+    "schedule": [
+     {
+      "entries": [
+       {
+        "class_ok": true,
+        "demo": true,
+        "key_id": "KEY_X",
+        "raw_ptr": true,
+        "weak_resolves": true
+       },
+       {
+        "class_ok": false,
+        "demo": false,
+        "key_id": "KEY_Y",
+        "raw_ptr": true,
+        "weak_resolves": true
+       },
+       {
+        "class_ok": true,
+        "demo": false,
+        "key_id": "KEY_Z",
+        "raw_ptr": false,
+        "weak_resolves": true
+       },
+       {
+        "class_ok": true,
+        "demo": false,
+        "key_id": "KEY_OK",
+        "raw_ptr": true,
+        "weak_resolves": true
+       }
+      ],
+      "round": 2
+     }
+    ]
+   },
+   "pass": true
+  },
+  {
+   "actual": [],
+   "expected": [],
+   "group": "u20_gather",
+   "id": "u20_gather_no_progress",
+   "input": {
+    "progress": null,
+    "schedule": [
+     {
+      "entries": [
+       {
+        "class_ok": true,
+        "demo": false,
+        "key_id": "KEY_A",
+        "raw_ptr": true,
+        "weak_resolves": true
+       },
+       {
+        "class_ok": true,
+        "demo": false,
+        "key_id": "KEY_A",
+        "raw_ptr": true,
+        "weak_resolves": true
+       },
+       {
+        "class_ok": true,
+        "demo": false,
+        "key_id": "KEY_B",
+        "raw_ptr": true,
+        "weak_resolves": true
+       }
+      ],
+      "round": 1
+     },
+     {
+      "entries": [
+       {
+        "class_ok": true,
+        "demo": false,
+        "key_id": "KEY_C",
+        "raw_ptr": true,
+        "weak_resolves": true
+       }
+      ],
+      "round": 2
+     }
+    ]
+   },
+   "pass": true
+  },
+  {
+   "actual": [],
+   "expected": [],
+   "group": "u20_gather",
+   "id": "u20_gather_missing_level",
+   "input": {
+    "progress": {
+     "current_level": 9
+    },
+    "schedule": [
+     {
+      "entries": [
+       {
+        "class_ok": true,
+        "demo": false,
+        "key_id": "KEY_A",
+        "raw_ptr": true,
+        "weak_resolves": true
+       },
+       {
+        "class_ok": true,
+        "demo": false,
+        "key_id": "KEY_A",
+        "raw_ptr": true,
+        "weak_resolves": true
+       },
+       {
+        "class_ok": true,
+        "demo": false,
+        "key_id": "KEY_B",
+        "raw_ptr": true,
+        "weak_resolves": true
+       }
+      ],
+      "round": 1
+     },
+     {
+      "entries": [
+       {
+        "class_ok": true,
+        "demo": false,
+        "key_id": "KEY_C",
+        "raw_ptr": true,
+        "weak_resolves": true
+       }
+      ],
+      "round": 2
+     }
+    ]
+   },
+   "pass": true
+  },
+  {
+   "actual": {
+    "broadcasts": [
+     "soul+0x58"
+    ],
+    "owned_keys": [
+     "B",
+     "C"
+    ],
+    "result": true
+   },
+   "expected": {
+    "broadcasts": [
+     "soul+0x58"
+    ],
+    "owned_keys": [
+     "B",
+     "C"
+    ],
+    "result": true
+   },
+   "group": "u20_remove",
+   "id": "u20_remove_all_occurrences",
+   "input": {
+    "key_id": "A",
+    "owned_keys": [
+     "A",
+     "B",
+     "A",
+     "C",
+     "A"
+    ]
+   },
+   "pass": true
+  },
+  {
+   "actual": {
+    "broadcasts": [],
+    "owned_keys": [
+     "A",
+     "B"
+    ],
+    "result": false
+   },
+   "expected": {
+    "broadcasts": [],
+    "owned_keys": [
+     "A",
+     "B"
+    ],
+    "result": false
+   },
+   "group": "u20_remove",
+   "id": "u20_remove_absent",
+   "input": {
+    "key_id": "Z",
+    "owned_keys": [
+     "A",
+     "B"
+    ]
+   },
+   "pass": true
+  },
+  {
+   "actual": {
+    "broadcasts": [],
+    "owned_keys": [],
+    "result": false
+   },
+   "expected": {
+    "broadcasts": [],
+    "owned_keys": [],
+    "result": false
+   },
+   "group": "u20_remove",
+   "id": "u20_remove_empty",
+   "input": {
+    "key_id": "A",
+    "owned_keys": []
+   },
+   "pass": true
+  },
+  {
+   "actual": {
+    "broadcasts": [
+     "soul+0x58"
+    ],
+    "ever_acquired_keys": [
+     "KEY_GOLD"
+    ],
+    "owned_keys": [
+     "KEY_GOLD"
+    ],
+    "result": true,
+    "special_key_notifications": [
+     "KEY_GOLD",
+     "KEY_GOLD"
+    ],
+    "unlocked_drinks": [
+     "DRINK1",
+     "DRINK1"
+    ]
+   },
+   "expected": {
+    "broadcasts": [
+     "soul+0x58"
+    ],
+    "ever_acquired_keys": [
+     "KEY_GOLD"
+    ],
+    "owned_keys": [
+     "KEY_GOLD"
+    ],
+    "result": true,
+    "special_key_notifications": [
+     "KEY_GOLD"
+    ],
+    "unlocked_drinks": [
+     "DRINK1"
+    ]
+   },
+   "group": "u20_grant",
+   "id": "u20_grant_new_key",
+   "input": {
+    "key": "KEY_GOLD",
+    "level": 1
+   },
+   "pass": true
+  },
+  {
+   "actual": {
+    "broadcasts": [
+     "soul+0x58"
+    ],
+    "ever_acquired_keys": [
+     "KEY_GOLD"
+    ],
+    "owned_keys": [
+     "KEY_GOLD"
+    ],
+    "result": true,
+    "unlocked_drinks": [
+     "DRINK1",
+     "DRINK1"
+    ]
+   },
+   "expected": {
+    "broadcasts": [
+     "soul+0x58"
+    ],
+    "ever_acquired_keys": [
+     "KEY_GOLD"
+    ],
+    "owned_keys": [
+     "KEY_GOLD"
+    ],
+    "result": true,
+    "unlocked_drinks": [
+     "DRINK1",
+     "DRINK1"
+    ]
+   },
+   "group": "u20_grant",
+   "id": "u20_grant_duplicate",
+   "input": {
+    "duplicate": true,
+    "key": "KEY_GOLD"
+   },
+   "pass": true
+  },
+  {
+   "actual": {
+    "broadcasts": [],
+    "owned_keys": [],
+    "result": false
+   },
+   "expected": {
+    "broadcasts": [],
+    "owned_keys": [],
+    "result": false
+   },
+   "group": "u20_grant",
+   "id": "u20_grant_refused_final_level",
+   "input": {
+    "key": "KEY_GOLD",
+    "level": 2,
+    "levels": 2
+   },
+   "pass": true
+  },
+  {
+   "actual": {
+    "owned_keys": [
+     "KEY_GOLD"
+    ],
+    "result": true
+   },
+   "expected": {
+    "owned_keys": [
+     "KEY_GOLD"
+    ],
+    "result": true
+   },
+   "group": "u20_grant",
+   "id": "u20_grant_single_level_allowed",
+   "input": {
+    "key": "KEY_GOLD",
+    "levels": 1
+   },
+   "pass": true
+  },
+  {
+   "actual": {
+    "owned_keys": [],
+    "result": false
+   },
+   "expected": {
+    "owned_keys": [],
+    "result": false
+   },
+   "group": "u20_grant",
+   "id": "u20_grant_missing_asset",
+   "input": {
+    "asset": "missing",
+    "key": "KEY_GOLD"
+   },
+   "pass": true
+  },
+  {
+   "actual": {
+    "broadcasts": [
+     "soul+0x58"
+    ],
+    "owned_keys": [
+     "KEY_GOLD"
+    ],
+    "result": true,
+    "returned_this_win": [
+     "KEY_GOLD"
+    ]
+   },
+   "expected": {
+    "broadcasts": [
+     "soul+0x58"
+    ],
+    "owned_keys": [
+     "KEY_GOLD"
+    ],
+    "result": true,
+    "returned_this_win": [
+     "KEY_GOLD"
+    ]
+   },
+   "group": "u20_return",
+   "id": "u20_return_grant_and_mark",
+   "input": {
+    "asset": "present",
+    "key": "KEY_GOLD",
+    "owned": [],
+    "progress": {
+     "cleared_round": 1,
+     "current_level": 2,
+     "current_level_win_count": 1,
+     "current_round": 2
+    }
+   },
+   "pass": true
+  },
+  {
+   "actual": {
+    "owned_keys": [],
+    "result": false,
+    "returned_this_win": []
+   },
+   "expected": {
+    "owned_keys": [],
+    "result": false,
+    "returned_this_win": []
+   },
+   "group": "u20_return",
+   "id": "u20_return_not_in_gather",
+   "input": {
+    "key": "KEY_GOLD",
+    "progress": {
+     "cleared_round": 1,
+     "current_level": 2,
+     "current_level_win_count": 1,
+     "current_round": 1
+    }
+   },
+   "pass": true
+  },
+  {
+   "actual": false,
+   "expected": false,
+   "group": "u20_return",
+   "id": "u20_return_null_key",
+   "input": {
+    "key": null
+   },
+   "pass": true
+  },
+  {
+   "actual": {
+    "broadcasts": [],
+    "owned_keys": [
+     "KEY_GOLD"
+    ],
+    "result": true,
+    "returned_this_win": []
+   },
+   "expected": {
+    "broadcasts": [],
+    "owned_keys": [
+     "KEY_GOLD"
+    ],
+    "result": true,
+    "returned_this_win": []
+   },
+   "group": "u20_return",
+   "id": "u20_return_already_owned",
+   "input": {
+    "key": "KEY_GOLD",
+    "owned": [
+     "KEY_GOLD"
+    ],
+    "progress": {
+     "cleared_round": 1,
+     "current_level": 2,
+     "current_level_win_count": 1,
+     "current_round": 2
+    }
+   },
+   "pass": true
+  },
+  {
+   "actual": {
+    "broadcasts": [],
+    "owned_keys": [],
+    "result": true,
+    "returned_this_win": [
+     "KEY_GOLD"
+    ]
+   },
+   "expected": {
+    "broadcasts": [],
+    "owned_keys": [],
+    "result": true,
+    "returned_this_win": [
+     "KEY_GOLD"
+    ]
+   },
+   "group": "u20_return",
+   "id": "u20_return_grant_refused_still_marks",
+   "input": {
+    "grant_refused": true,
+    "key": "KEY_GOLD",
+    "owned": [],
+    "progress": {
+     "cleared_round": 1,
+     "current_level": 2,
+     "current_level_win_count": 1,
+     "current_round": 2,
+     "levels": 2
+    }
+   },
+   "pass": true
+  },
+  {
+   "actual": true,
+   "expected": true,
+   "group": "u20_cond_return",
+   "id": "u20_cond_return_unowned_true",
+   "input": {
+    "owned": [],
+    "progress": {
+     "cleared_round": 1,
+     "current_level": 2,
+     "current_level_win_count": 1,
+     "current_round": 2
+    },
+    "returned_this_win": []
+   },
+   "pass": true
+  },
+  {
+   "actual": false,
+   "expected": false,
+   "group": "u20_cond_return",
+   "id": "u20_cond_return_owned_not_returned_false",
+   "input": {
+    "owned": [
+     "KEY_GOLD"
+    ],
+    "progress": {
+     "cleared_round": 1,
+     "current_level": 2,
+     "current_level_win_count": 1,
+     "current_round": 2
+    },
+    "returned_this_win": []
+   },
+   "pass": true
+  },
+  {
+   "actual": true,
+   "expected": true,
+   "group": "u20_cond_return",
+   "id": "u20_cond_return_owned_returned_true",
+   "input": {
+    "owned": [
+     "KEY_GOLD"
+    ],
+    "progress": {
+     "cleared_round": 1,
+     "current_level": 2,
+     "current_level_win_count": 1,
+     "current_round": 2
+    },
+    "returned_this_win": [
+     "KEY_GOLD"
+    ]
+   },
+   "pass": true
+  },
+  {
+   "actual": false,
+   "expected": false,
+   "group": "u20_cond_return",
+   "id": "u20_cond_return_empty_false",
+   "input": {
+    "gather": [],
+    "progress": {
+     "cleared_round": 1,
+     "current_level": 2,
+     "current_level_win_count": 1,
+     "current_round": 2
+    }
+   },
+   "pass": true
+  },
+  {
+   "actual": false,
+   "expected": false,
+   "group": "u20_prereq",
+   "id": "u20_prereq_win_short",
+   "input": {
+    "current_level": 2,
+    "owned": [
+     "KEY_GOLD"
+    ],
+    "threshold": 2,
+    "win_count": 1
+   },
+   "pass": true
+  },
+  {
+   "actual": false,
+   "expected": false,
+   "group": "u20_prereq",
+   "id": "u20_prereq_missing_key",
+   "input": {
+    "current_level": 2,
+    "owned": [],
+    "threshold": 2,
+    "win_count": 2
+   },
+   "pass": true
+  },
+  {
+   "actual": true,
+   "expected": true,
+   "group": "u20_prereq",
+   "id": "u20_prereq_ok",
+   "input": {
+    "current_level": 2,
+    "owned": [
+     "KEY_GOLD"
+    ],
+    "threshold": 2,
+    "win_count": 2
+   },
+   "pass": true
+  },
+  {
+   "actual": false,
+   "expected": false,
+   "group": "u20_prereq",
+   "id": "u20_prereq_approval_required",
+   "input": {
+    "approval": false,
+    "flag_91": true,
+    "win_count": 0
+   },
+   "pass": true
+  },
+  {
+   "actual": true,
+   "expected": true,
+   "group": "u20_prereq",
+   "id": "u20_prereq_approval_ok",
+   "input": {
+    "approval": true,
+    "flag_91": true,
+    "threshold": 99,
+    "win_count": 0
+   },
+   "pass": true
+  },
+  {
+   "actual": false,
+   "expected": false,
+   "group": "u20_prereq",
+   "id": "u20_prereq_flag91_false",
+   "input": {
+    "flag_90": false
+   },
+   "pass": true
+  },
+  {
+   "actual": true,
+   "expected": true,
+   "group": "u20_prereq",
+   "id": "u20_prereq_null_entry_skipped",
+   "input": {
+    "owned": [
+     "KEY_GOLD"
+    ],
+    "required": [
+     "raw_null",
+     "KEY_GOLD"
+    ]
+   },
+   "pass": true
+  },
+  {
+   "actual": false,
+   "expected": false,
+   "group": "u20_prereq",
+   "id": "u20_prereq_zero_key_id_false",
+   "input": {
+    "owned": [
+     "KEY_GOLD"
+    ],
+    "required": [
+     "KEY_GOLD",
+     "zero_id"
+    ]
+   },
+   "pass": true
+  },
+  {
+   "actual": {
+    "approval": false,
+    "current_level": 2,
+    "owned_keys": [
+     "KEY_X"
+    ],
+    "progress_broadcasts": [
+     "progress+0x120",
+     "progress+0xb0"
+    ],
+    "result": true,
+    "soul_broadcasts": [
+     "soul+0x58",
+     "soul+0x58"
+    ],
+    "win_count": 0
+   },
+   "expected": {
+    "approval": false,
+    "current_level": 2,
+    "owned_keys": [
+     "KEY_X"
+    ],
+    "progress_broadcasts": [
+     "progress+0x120",
+     "progress+0xb0"
+    ],
+    "result": true,
+    "soul_broadcasts": [
+     "soul+0x58",
+     "soul+0x58"
+    ],
+    "win_count": 0
+   },
+   "group": "u20_advance",
+   "id": "u20_advance_success_strip",
+   "input": {
+    "approval": true,
+    "current_level": 1,
+    "levels": 3,
+    "new_level_strip": [
+     "KEY_A",
+     "KEY_B"
+    ],
+    "owned": [
+     "KEY_A",
+     "KEY_X",
+     "KEY_A",
+     "KEY_B"
+    ],
+    "win_count": 3
+   },
+   "pass": true
+  },
+  {
+   "actual": {
+    "approval": false,
+    "current_level": 1,
+    "progress_broadcasts": [],
+    "result": false
+   },
+   "expected": {
+    "approval": false,
+    "current_level": 1,
+    "progress_broadcasts": [],
+    "result": false
+   },
+   "group": "u20_advance",
+   "id": "u20_advance_flag319_skip",
+   "input": {
+    "approval": true,
+    "key_removal_flag_319": true
+   },
+   "pass": true
+  },
+  {
+   "actual": {
+    "approval": false,
+    "current_level": 3,
+    "result": false
+   },
+   "expected": {
+    "approval": false,
+    "current_level": 3,
+    "result": false
+   },
+   "group": "u20_advance",
+   "id": "u20_advance_at_max",
+   "input": {
+    "approval": true,
+    "current_level": 3,
+    "levels": 3
+   },
+   "pass": true
+  },
+  {
+   "actual": {
+    "approval": false,
+    "current_level": 1,
+    "result": false
+   },
+   "expected": {
+    "approval": false,
+    "current_level": 1,
+    "result": false
+   },
+   "group": "u20_advance",
+   "id": "u20_advance_prereq_fail",
+   "input": {
+    "approval": true,
+    "current_level": 1,
+    "level1_flag_90": false,
+    "levels": 2
+   },
+   "pass": true
+  },
+  {
+   "actual": {
+    "approval": false,
+    "result": false
+   },
+   "expected": {
+    "approval": false,
+    "result": false
+   },
+   "group": "u20_advance",
+   "id": "u20_advance_no_progress",
+   "input": {
+    "approval": true,
+    "progress": null
+   },
+   "pass": true
+  },
+  {
+   "actual": {
+    "approval": false,
+    "current_level": 2,
+    "owned_keys": [],
+    "result": true,
+    "soul_broadcasts": [],
+    "win_count": 0
+   },
+   "expected": {
+    "approval": false,
+    "current_level": 2,
+    "owned_keys": [],
+    "result": true,
+    "soul_broadcasts": [],
+    "win_count": 0
+   },
+   "group": "u20_advance",
+   "id": "u20_advance_no_owned_keys_no_strip",
+   "input": {
+    "current_level": 1,
+    "new_level_strip": [
+     "KEY_A"
+    ],
+    "owned": []
+   },
+   "pass": true
+  },
+  {
+   "actual": {
+    "current_level": 3,
+    "flag_41a": true,
+    "progress_broadcasts": [
+     "progress+0x120",
+     "progress+0xb0",
+     "progress+0x120"
+    ],
+    "results": [
+     true,
+     true
+    ]
+   },
+   "expected": {
+    "current_level": 3,
+    "flag_41a": true,
+    "progress_broadcasts": [
+     "progress+0x120",
+     "progress+0xb0",
+     "progress+0x120"
+    ],
+    "results": [
+     true,
+     true
+    ]
+   },
+   "group": "u20_advance",
+   "id": "u20_advance_twice_flag41a_once",
+   "input": {
+    "levels": 3,
+    "two_advances": true
+   },
+   "pass": true
+  },
+  {
+   "actual": true,
+   "expected": true,
+   "group": "u20_spit",
+   "id": "u20_spit_nonempty_list_true",
+   "input": {
+    "spit_this_win": [
+     "KEY_A"
+    ]
+   },
+   "pass": true
+  },
+  {
+   "actual": false,
+   "expected": false,
+   "group": "u20_spit",
+   "id": "u20_spit_empty_list_no_candidates",
+   "input": {
+    "collected_candidates_count": 0,
+    "spit_this_win": []
+   },
+   "pass": true
+  },
+  {
+   "actual": true,
+   "expected": true,
+   "group": "u20_spit",
+   "id": "u20_spit_empty_list_candidates",
+   "input": {
+    "collected_candidates_count": 2,
+    "spit_this_win": []
+   },
+   "pass": true
+  }
+ ],
+ "owner": "agent-1",
+ "probe_summary": {
+  "ascii_anchors_ok": 3,
+  "ascii_anchors_total": 3,
+  "class_strings_ok": 6,
+  "class_strings_total": 6,
+  "descriptors_ok": 7,
+  "descriptors_total": 7,
+  "functions_ok": 21,
+  "functions_total": 21
+ },
+ "schema": "p06_agent44_u11_u20_v1",
+ "scope": "U11 (EscapeSpecialSouls / CheckSkillItem / SelfDestructTrick / SoulEnduresRecall) + U20 (level-start key loss + win-count key return timing)",
+ "source_exe": {
+  "image_base": "0x140000000",
+  "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+  "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "size": 151393064
+ },
+ "task": "p06",
+ "u11": {
+  "check_skill_item": {
+   "candidate_source": "0x144e0a9e0(progress, &out) after world->MainGameSubsystem (0x144d49b10), holder+0x100 PlayerProgress (0x144cfba40); class validation BCS_SkillItemDataAsset 0x144cff420",
+   "confidence": "high for decoded control flow/constants; role naming medium",
+   "constants": {
+    "f32_inv32768_0x146952cb4": "0x38000100",
+    "f32_one_0x146926338": "0x3f800000"
+   },
+   "consumer_a_va": "0x144dd2e50",
+   "consumer_b_va": "0x144dd5ff0",
+   "filter_predicate": "kept iff candidate != null && byte[obj+0x130]==0 && 0x144dd00d0(obj)!=0; both consumers stable-compact keeping predicate-true entries (B run compaction at 0x144dd62c0..0x144dd6300)",
+   "override_slots": {
+    "consumer_a": "weak+0x4e8 / raw+0x4f0; floats +0x510 (reroll threshold), +0x518 (result/excluded array), +0x520/+0x524, +0x528 selected id, +0x52c selected weak",
+    "consumer_b": "weak+0x4f0 / raw+0x4f8; floats +0x4e8, +0x518; array +0x520"
+   },
+   "role_naming_status": "consumer A = single-pick with preferred-item reroll; consumer B = per-item probabilistic filter with guaranteed at least one. Class owner of `this` not yet tied to a reflected class name; documented as consumer A/B.",
+   "rule_field_offset": "0x1d0",
+   "rule_field_type": "weak object ptr -> BCS_SkillItemDataAsset; SkillItemID int32 at +0x34",
+   "semantics_a": "candidate filter as above; if 0x144ded680 sub-list nonempty restrict pick pool (helper body not decoded; model uses optional second_filter flag); dedupe pick pool by SkillItemID preserving first; uniform pick 0x141ea8830(0,n-1); if picked ID == effective CheckSkillItemID then single reroll: threshold>=1 unconditional; 0<threshold<1 draws rand()&0x7fff * 1/32768 and rerolls iff draw < threshold (draw>=threshold keeps); <=0 keeps; other survivors (ID != selected) broadcast via 0x144df74b0 and stored at +0x518; selected written +0x528/+0x52c; calls 0x144c97f10(selected+0x178, this, FName HandleCurrentSkillItemsChanged)",
+   "semantics_b": "same candidate filter; constructor 0x144dd5fc0 initialises this+0x518=0.25f (0x3e800000); each surviving candidate included with p = +0x518 if ID==effective CheckSkillItemID else +0x4e8 (p>=1 always, p<=0 never, else draw rand()&0x7fff/32768 and include iff draw < p); if none included picks one uniformly via trunc(draw*n) clamped; result broadcast + stored +0x520; no reroll of a preferred pick"
+  },
+  "escape_special_souls": {
+   "acquired_count_helper_va": "0x144e2ea20",
+   "condition_va": "0x144d91a70",
+   "confidence": "high (full function decode + probe hash)",
+   "entry_stride": "0x28",
+   "rule_count_offset": "0x240",
+   "rule_field_offset": "0x238",
+   "semantics": "false if rule null or count 0; every entry must resolve as BCS_SoulDataAsset with nonzero SoulID at +0x34 (pass 1); every entry must then have max(AcquiredSoulCounts[SoulID], 0) > 0 (pass 2, all-of, count>1 not required)",
+   "soul_counts_map_offset": "0x78",
+   "soul_id_offset": "0x34"
+  },
+  "self_destruct": {
+   "cooked_values": {
+    "SelfDestructTrick": "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0003",
+    "SelfDestructUseCount": 3
+   },
+   "interpretation": "Field descriptors and cooked asset values are confirmed; effect semantics (use count decrement/trick activation) are NOT recoverable from a direct native reader at these offsets. Likely consumed via generic reflection/Blueprint or code outside scanned range; do not invent formula. Agent-46 owns collection effect aggregation; cross-check with their results before implementing.",
+   "rule_field_offsets": {
+    "SelfDestructTrick": "0x258",
+    "SelfDestructUseCount": "0x280"
+   },
+   "scan_evidence": [
+    "Raw displacement scan of executable text 0x144d00000..0x144e80000 found 0 instructions referencing [reg+0x258] or [reg+0x280] (capstone-verified ModRM/displacement matches).",
+    "22 call sites of BCS_SkillItemDataAsset class getter 0x144cff420 were listed; none read GameRule +0x258 in the nearby instruction windows.",
+    "GameRule getter 0x144e03a70 callers in 0x144d00000..0x144e80000: 24; direct field reads found only +0x1d0 (CheckSkillItem consumers), +0x238/+0x240 (HasEscapeSpecialSoul), +0x204/+0x208/+0x254/+0x2b4/+0x260/+0x340 etc. in other tasks' slices; +0x258/+0x280 no native reader."
+   ],
+   "status": "UNRESOLVED native consumer"
+  },
+  "soul_endures_recall": {
+   "condition_va": "0x144d92950",
+   "confidence": "high",
+   "has_key_item_va": "0x144e2e7e0",
+   "key": "KEY_GODDESS_FRAGMENT (FName @0x147939960)",
+   "owned_count_offset": "0xd0",
+   "owned_keys_offset": "0xc8",
+   "semantics": "true iff KEY_GODDESS_FRAGMENT is present in OwnedKeyItemIDs (linear exact FName scan); null id false"
+  }
+ },
+ "u20": {
+  "function_roles": {
+   "0x144d91dc0": "ChobiCondition_KeyItemSpitOnWin",
+   "0x144d921a0": "ChobiCondition_KeyItemsReturnOnWin",
+   "0x144e0b640": "max_level(progress): [progress+0x2d0] level table ? max(dword[table+0x120],1) : 1 (model uses explicit max_level_table override or rule levels count)",
+   "0x144e0c540": "final-level/Challenge predicate: level table present && max_level>1 && current_level==max_level (demo stub 0x144480680=false)",
+   "0x144e0c900": "resolve unlock entry -> drink/object ptr (used by Grant)",
+   "0x144e12940": "SetCurrentLevel(progress, new_level)",
+   "0x144e2b060": "GatherReturnKeys(soul, out TArray) -> void",
+   "0x144e2b260": "CollectReturnCandidates(soul, out, int32-array) \u2014 partially decoded (candidate collection body not fully modeled)",
+   "0x144e2cfd0": "LookupKeyItemData(soul, key_id) -> asset ptr (map soul+0x370, rebuild flags +0x3c0/+0x3c1)",
+   "0x144e2e240": "GrantKeyItem(soul, key_id) -> bool",
+   "0x144e2e820": "SoulAdvancePrereq(soul, progress, add_wins) -> bool",
+   "0x144e342a0": "RemoveKeyItem(soul, key_id) -> bool (wrapper 0x144d26e70)",
+   "0x144e34710": "ExtractKeyId(soul?, entry, out qword) -> bool",
+   "0x144e35a30": "ReturnKeyItemOnCurrentWin(soul, key_id) -> bool (wrapper 0x144d27660)",
+   "0x144e35b20": "TryAdvanceGameLevelOnRoundStart(soul) -> bool (wrapper 0x144d2aa70)",
+   "0x144e35d20": "KeyItemsReturnOnWin impl predicate",
+   "0x144e35de0": "KeyItemSpitOnWin impl guard"
+  },
+  "gather_return_keys": {
+   "approval_field": "0x144e0a7a0 reads [progress+0x270]; compared < CurrentRound [progress+0x26c]",
+   "confidence": "high",
+   "semantics": "out empty; progress=get_progress(soul) null->empty; level=level_data(progress, current_level [p+0x19c]) null->empty; bonus = ([progress+0x270] < [progress+0x26c] CurrentRound) ? 1 : 0; target = CurrentLevelWinCount [progress+0x274] + bonus; iterate level+0x80 stage array (count +0x88, stride 0x18): stage.round dword@+0 == target; inner entry array (data entry+8, count entry+0x10, stride 0x28; weak@+0, raw@+8): skip weak==0, skip if DemoBuild(raw) true, resolve weak, validate BCS_KeyItemDataAsset 0x144d053b0, id=[obj+0x2c], skip zero, dedupe preserving first"
+  },
+  "grant_key_item": {
+   "confidence": "high",
+   "semantics": "progress=get_progress; if progress && final-level predicate 0x144e0c540 -> false; asset=LookupKeyItemData 0x144e2cfd0 (null->false); if world stats inst && id in {KEY_SILVER,KEY_GOLD,KEY_GODDESS_FRAGMENT} -> 0x144dd9de0(inst,id,1); append owned +0xc8 if absent (new_owned); append ever +0xd8 if absent (new_ever); if progress: iterate asset+0x68/+0x70 entries stride 0x28 -> 0x144e0c900 then 0x144e136c0(progress,obj); broadcast soul+0x58 iff new_owned||new_ever; return true even if duplicate"
+  },
+  "key_items_return_on_win_cond": {
+   "confidence": "high",
+   "semantics": "world->holder+0x100 SoulSubsystem (0x144cff6e0); null->false; gather=GatherReturnKeys; empty->false; true iff exists e in gather: e null OR e not in owned +0xc8 OR (e in owned AND e in returned_this_win +0xe8); false when all gathered owned and none in +0xe8"
+  },
+  "offsets": {
+   "level_data": {
+    "flag_90": "0x90",
+    "flag_91": "0x91",
+    "required_keys": "0x98/+0xa0 (stride 0x28)",
+    "return_schedule": "0x80/+0x88 (stage stride 0x18: round dword@+0, inner array@+8 count@+0x10)",
+    "strip_keys_for_entry": "0x70/+0x78 (stride 0x28)",
+    "threshold_a8": "0xa8"
+   },
+   "progress": {
+    "CurrentLevelWinCount": "0x274",
+    "CurrentRound": "0x26c",
+    "current_level": "0x19c",
+    "early_round_field": "0x270",
+    "flag_41a": "0x41a",
+    "max_level_table_ptr": "0x2d0 (+0x120 max level dword)",
+    "save_data": "0x3d8"
+   },
+   "soul": {
+    "acquired_soul_counts_map": "0x78",
+    "approval_flag": "0x31a",
+    "broadcast_delegate": "0x58",
+    "ever_acquired_keys": "0xd8/+0xe0",
+    "key_lookup_map": "0x370",
+    "key_removal_flag": "0x319",
+    "owned_keys": "0xc8 (data) / 0xd0 (count)",
+    "rebuild_flags": "0x3c0/0x3c1",
+    "returned_this_win": "0xe8/+0xf0",
+    "spit_this_win": "0xf8/+0x100"
+   }
+  },
+  "remove_key_item": {
+   "confidence": "high",
+   "semantics": "owned_count [soul+0xd0]==0 -> false; stable in-place compaction removing ALL qword entries == id; update count; broadcast soul+0x58 iff removed>0; return removed>0"
+  },
+  "return_key_item_on_current_win": {
+   "confidence": "high",
+   "semantics": "id==0 -> false; GatherReturnKeys; id not in gathered -> false; id already in owned +0xc8 -> true (no grant, +0xe8 untouched); else GrantKeyItem(0x144e2e240) [return value ignored], append id to KeyItemsReturnedThisWin soul+0xe8, return true"
+  },
+  "set_current_level": {
+   "confidence": "high",
+   "semantics": "clamp target into [1, max_level]; no-op if equal; set [progress+0x19c], zero CurrentLevelWinCount [progress+0x274], broadcast progress+0x120 {old,new dwords}; if world/instance present call 0x144ddb730(inst, FName, new); if byte[progress+0x41a]==0 set 1 and broadcast progress+0xb0 {byte 1}"
+  },
+  "soul_advance_prereq": {
+   "confidence": "high",
+   "semantics": "progress null->false; max=max_level(progress); idx=min(max,[p+0x19c]); level null->false; byte[level+0x90]==0->false; if byte[level+0x91]!=0 require byte[soul+0x31a]!=0 else require [p+0x274]+add_wins >= dword[level+0xa8]; iterate level+0x98 required-key array (count +0xa0, stride 0x28): raw@+8==0 skip; DemoBuild(raw)->false; resolve weak, class BCS_KeyItemDataAsset, id=[obj+0x2c]; id==0->false; id must be in owned +0xc8; all pass->true"
+  },
+  "spit_on_win": {
+   "cond_va": "0x144d91dc0",
+   "confidence": "medium-high for impl guard, partial for collector",
+   "decoded": "cond gathers world/holder+0x100 soul (0x144cff6e0) and second subsystem (0x144d01be0) at world+0x9e8; r12 = subsystem+0x2e0 int32 TArray; builds temp arrays from r12 + soul+0xf8 (KeyItemsSpitThisWin) + CollectReturnCandidates 0x144e2b260; calls impl: if dword[soul+0x100]!=0 return true else return CollectReturnCandidates(soul,&tmp,r12).count != 0",
+   "impl_va": "0x144e35de0",
+   "status": "boundary only: 0x144e2b260 CollectReturnCandidates body decoded partially (400..691 bytes); full candidate production not modeled"
+  },
+  "try_advance": {
+   "confidence": "high",
+   "note": "Key loss targets the NEWLY entered level's +0x70 strip list, not the old level's.",
+   "order": [
+    "if byte[soul+0x319]!=0: byte[soul+0x31a]=0; return false",
+    "progress=0x144e2dc40(soul); null -> clear 0x31a; return false",
+    "current=[progress+0x19c]; if current >= max_level(0x144e0b640) -> clear 0x31a; return false",
+    "if !SoulAdvancePrereq(soul, progress, 0) -> clear 0x31a; return false",
+    "SetCurrentLevel(progress, current+1); if [progress+0x19c]==current -> clear 0x31a; return false",
+    "iterate NEW level's levelData+0x70 array (count +0x78, stride 0x28): id=ExtractKeyId(entry); if id!=0 && owned_count[soul+0xd0]!=0: remove ALL occurrences of id from owned +0xc8; if removed>0 broadcast soul+0x58",
+    "success: byte[soul+0x31a]=0; return true"
+   ]
+  }
+ }
+}
