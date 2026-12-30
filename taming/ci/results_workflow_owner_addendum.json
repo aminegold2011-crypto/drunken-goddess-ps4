@@ -1,0 +1,23 @@
+{
+  "baseline": "C:\\taming\\agent50\\owner-base.yml",
+  "baseline_sha256": "c3fb1025958070f6f8f3e0ab0d350bb209ffa7c4fa6637e4c2229bb5393d7b85",
+  "bash_syntax_errors": [],
+  "checks": {
+    "build_compile_error_gate": true,
+    "env_expect_scene_levels_9": true,
+    "import_compile_error_gate": true,
+    "package_min_os_normalized": true,
+    "plist_typed_python_helper": true,
+    "prepare_selftest": true,
+    "verify_ipa_standalone": true,
+    "xcode_fallback_warning": true
+  },
+  "git_apply_rc": 0,
+  "git_apply_stderr": "",
+  "ok": true,
+  "patch": "C:\\dgps4-a50\\repo\\taming\\ci\\taming-ios-owner-addendum.diff",
+  "patch_sha256": "ef95c303268e8d8fd1f3fadd3718d96a2241fc07979eda051614fcc32ada33d9",
+  "patched_sha256": "35349223846e6dfc67706a9a83013c957788b01d295d42e53f684619c431d7ae",
+  "run_steps_checked": 18,
+  "steps": 26
+}

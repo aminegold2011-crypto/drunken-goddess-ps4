@@ -1,0 +1,101 @@
+diff --git a/.github/workflows/taming-ios.yml b/.github/workflows/taming-ios.yml
+index cfecbcb..d931711 100644
+--- a/.github/workflows/taming-ios.yml
++++ b/.github/workflows/taming-ios.yml
+@@ -62,6 +62,7 @@ jobs:
+       IOS_BUILD_NUMBER: ${{ inputs.build_number || '1' }}
+       IOS_TARGET_OS: "15.0"
+       IOS_PRODUCT_NAME: "The Taming Massage Parlor - Arin Demo"
++      IOS_EXPECT_SCENE_LEVELS: "9"
+       OVERLAY_DIR: "taming-overrides"
+       OVERLAY_REVISION: ${{ inputs.overlay_revision || '1' }}
+ 
+@@ -73,12 +74,20 @@ jobs:
+       - name: Select Xcode
+         run: |
+           set -euo pipefail
++          SELECTED_XCODE=""
+           for candidate in /Applications/Xcode_16.4.app /Applications/Xcode_16.3.app /Applications/Xcode_16.2.app; do
+             if [ -d "$candidate" ]; then
+               sudo xcode-select -s "$candidate"
++              SELECTED_XCODE="$candidate"
+               break
+             fi
+           done
++          if [ -z "$SELECTED_XCODE" ]; then
++            echo "::warning title=Xcode fallback::None of Xcode_16.4/16.3/16.2 is installed; using the runner default."
++            ls -d /Applications/Xcode*.app 2>/dev/null || true
++          else
++            echo "Selected Xcode: $SELECTED_XCODE"
++          fi
+           xcodebuild -version
+           xcrun --sdk iphoneos --show-sdk-version
+ 
+@@ -134,6 +143,7 @@ jobs:
+         run: |
+           set -euo pipefail
+           ls -lh artifacts/taming-unity-export | head -n 20
++          python3 scripts/taming/prepare_project.py --selftest
+           python3 scripts/taming/prepare_project.py artifacts/taming-unity-export/taming-unity-export.zip UnityProject | tee prepare.log
+           echo "Prepared UnityProject: $(find UnityProject/Assets -type f | wc -l | tr -d ' ') files under Assets"
+           du -sh UnityProject
+@@ -590,39 +600,13 @@ jobs:
+             find "$PROJECT_DIR" -maxdepth 3 -name "Info.plist" -print || true
+             exit 1
+           fi
+-          set_bool() {
+-            /usr/libexec/PlistBuddy -c "Set :$1 $2" "$PLIST" 2>/dev/null || \
+-              /usr/libexec/PlistBuddy -c "Add :$1 bool $2" "$PLIST"
+-          }
+-          set_bool ITSAppUsesNonExemptEncryption false
+-          set_bool UIStatusBarHidden true
+-          set_bool UIViewControllerBasedStatusBarAppearance false
+-          set_bool UIRequiresFullScreen true
+-          set_bool CADisableMinimumFrameDurationOnPhone true
+           # Landscape-only 16:9 game (Letterbox16x9); mirror the PlayerSettings in
+-          # iOSBuild.cs for both iPhone and iPad.
+-          for key in UISupportedInterfaceOrientations "UISupportedInterfaceOrientations~ipad"; do
+-            /usr/libexec/PlistBuddy -c "Delete :$key" "$PLIST" 2>/dev/null || true
+-            /usr/libexec/PlistBuddy -c "Add :$key array" "$PLIST"
+-            /usr/libexec/PlistBuddy -c "Add :$key:0 string UIInterfaceOrientationLandscapeRight" "$PLIST"
+-            /usr/libexec/PlistBuddy -c "Add :$key:1 string UIInterfaceOrientationLandscapeLeft" "$PLIST"
+-          done
++          # iOSBuild.cs for both iPhone and iPad. apply_plist_metadata.py writes real
++          # plist booleans/arrays (PlistBuddy Set relies on existing node type),
++          # preserves binary vs XML encoding, and re-reads the file to verify types.
++          python3 scripts/taming/apply_plist_metadata.py "$PLIST"
+           plutil -lint "$PLIST"
+-          expect_bool() {
+-            GOT="$(/usr/libexec/PlistBuddy -c "Print :$1" "$PLIST")"
+-            if [ "$GOT" != "$2" ]; then
+-              echo "::error title=Info.plist mismatch:::$1 is '$GOT', expected '$2'."
+-              exit 1
+-            fi
+-          }
+-          expect_bool ITSAppUsesNonExemptEncryption false
+-          expect_bool UIStatusBarHidden true
+-          expect_bool UIViewControllerBasedStatusBarAppearance false
+-          expect_bool UIRequiresFullScreen true
+-          expect_bool CADisableMinimumFrameDurationOnPhone true
+-          echo "Orientations:"
+-          /usr/libexec/PlistBuddy -c "Print :UISupportedInterfaceOrientations" "$PLIST" || true
+-          /usr/libexec/PlistBuddy -c "Print :UISupportedInterfaceOrientations~ipad" "$PLIST" || true
++          python3 scripts/taming/apply_plist_metadata.py "$PLIST" --verify-only
+           echo "Info.plist after metadata patch:"
+           plutil -p "$PLIST"
+ 
+@@ -679,9 +663,12 @@ jobs:
+           GOT_VERSION="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP_PLIST")"
+           GOT_BUILD="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$APP_PLIST")"
+           GOT_MIN_OS="$(/usr/libexec/PlistBuddy -c 'Print :MinimumOSVersion' "$APP_PLIST")"
++          # Xcode/Unity may serialize 15.0 as 15.0.0; compare major.minor.
++          GOT_MIN_OS_MM="$(python3 -c 'import sys; p=(sys.argv[1].split(".")+["0","0"])[:2]; print("%d.%d" % (int(p[0]), int(p[1])))' "$GOT_MIN_OS")"
++          WANT_MIN_OS_MM="$(python3 -c 'import sys; p=(sys.argv[1].split(".")+["0","0"])[:2]; print("%d.%d" % (int(p[0]), int(p[1])))' "$IOS_TARGET_OS")"
+           echo "Archived Info.plist: id=$GOT_ID version=$GOT_VERSION build=$GOT_BUILD minOS=$GOT_MIN_OS"
+-          if [ "$GOT_ID" != "$IOS_BUNDLE_ID" ] || [ "$GOT_VERSION" != "$IOS_BUNDLE_VERSION" ] || [ "$GOT_BUILD" != "$IOS_BUILD_NUMBER" ] || [ "$GOT_MIN_OS" != "$IOS_TARGET_OS" ]; then
+-            echo "::error::Archived Info.plist identity mismatch (expected id=$IOS_BUNDLE_ID version=$IOS_BUNDLE_VERSION build=$IOS_BUILD_NUMBER minOS=$IOS_TARGET_OS)."
++          if [ "$GOT_ID" != "$IOS_BUNDLE_ID" ] || [ "$GOT_VERSION" != "$IOS_BUNDLE_VERSION" ] || [ "$GOT_BUILD" != "$IOS_BUILD_NUMBER" ] || [ "$GOT_MIN_OS_MM" != "$WANT_MIN_OS_MM" ]; then
++            echo "::error::Archived Info.plist identity mismatch (expected id=$IOS_BUNDLE_ID version=$IOS_BUNDLE_VERSION build=$IOS_BUILD_NUMBER minOS=$WANT_MIN_OS_MM, got minOS=$GOT_MIN_OS_MM)."
+             exit 1
+           fi
+           rm -rf "$RUNNER_TEMP/Payload"

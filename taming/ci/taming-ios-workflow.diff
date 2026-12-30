@@ -1,0 +1,256 @@
+diff --git a/.github/workflows/taming-ios.yml b/.github/workflows/taming-ios.yml
+index de7f5ab..1235be2 100644
+--- a/.github/workflows/taming-ios.yml
++++ b/.github/workflows/taming-ios.yml
+@@ -58,6 +58,7 @@ jobs:
+       IOS_BUILD_NUMBER: ${{ inputs.build_number || '1' }}
+       IOS_TARGET_OS: "15.0"
+       IOS_PRODUCT_NAME: "The Taming Massage Parlor - Arin Demo"
++      IOS_EXPECT_SCENE_LEVELS: "9"
+ 
+     steps:
+ 
+@@ -67,12 +68,20 @@ jobs:
+       - name: Select Xcode
+         run: |
+           set -euo pipefail
++          SELECTED_XCODE=""
+           for candidate in /Applications/Xcode_16.4.app /Applications/Xcode_16.3.app /Applications/Xcode_16.2.app; do
+             if [ -d "$candidate" ]; then
+               sudo xcode-select -s "$candidate"
++              SELECTED_XCODE="$candidate"
+               break
+             fi
+           done
++          if [ -z "$SELECTED_XCODE" ]; then
++            echo "::warning title=Xcode fallback::None of Xcode_16.4/16.3/16.2 is installed; using the runner default."
++            ls -d /Applications/Xcode*.app 2>/dev/null || true
++          else
++            echo "Selected Xcode: $SELECTED_XCODE"
++          fi
+           xcodebuild -version
+           xcrun --sdk iphoneos --show-sdk-version
+ 
+@@ -127,6 +136,7 @@ jobs:
+         run: |
+           set -euo pipefail
+           ls -lh artifacts/taming-unity-export | head -n 20
++          python3 scripts/taming/prepare_project.py --selftest
+           python3 scripts/taming/prepare_project.py artifacts/taming-unity-export/taming-unity-export.zip UnityProject | tee prepare.log
+           echo "Prepared UnityProject: $(find UnityProject/Assets -type f | wc -l | tr -d ' ') files under Assets"
+           du -sh UnityProject
+@@ -428,6 +438,11 @@ jobs:
+             tail -n 120 "$LOG" || true
+             exit "$CODE"
+           fi
++          if grep -qE 'error CS[0-9]+|Scripts have compiler errors' "$LOG"; then
++            echo "::error title=Unity compile errors::Unity exited 0 but the log contains compiler errors."
++            grep -n -E 'error CS[0-9]+|Scripts have compiler errors' "$LOG" | head -n 80 || true
++            exit 1
++          fi
+           echo "::notice title=Unity import complete::Project imported and scripts compiled."
+ 
+       - name: Summarize Unity compile errors
+@@ -529,6 +544,11 @@ jobs:
+             tail -n 160 "$LOG" || true
+             exit "$BUILD_CODE"
+           fi
++          if grep -qE 'error CS[0-9]+|Scripts have compiler errors' "$LOG"; then
++            echo "::error title=Unity compile errors::Unity build log contains compiler errors."
++            grep -n -E 'error CS[0-9]+|Scripts have compiler errors' "$LOG" | head -n 80 || true
++            exit 1
++          fi
+           if [ ! -d "$OUT/Unity-iPhone.xcodeproj" ]; then
+             echo "::error title=Unity build failed::Unity-iPhone.xcodeproj was not exported to $OUT"
+             tail -n 160 "$LOG" || true
+@@ -552,39 +572,13 @@ jobs:
+             find "$PROJECT_DIR" -maxdepth 3 -name "Info.plist" -print || true
+             exit 1
+           fi
+-          set_bool() {
+-            /usr/libexec/PlistBuddy -c "Set :$1 $2" "$PLIST" 2>/dev/null || \
+-              /usr/libexec/PlistBuddy -c "Add :$1 bool $2" "$PLIST"
+-          }
+-          set_bool ITSAppUsesNonExemptEncryption false
+-          set_bool UIStatusBarHidden true
+-          set_bool UIViewControllerBasedStatusBarAppearance false
+-          set_bool UIRequiresFullScreen true
+-          set_bool CADisableMinimumFrameDurationOnPhone true
+           # Landscape-only 16:9 game (Letterbox16x9); mirror the PlayerSettings in
+-          # iOSBuild.cs for both iPhone and iPad.
+-          for key in UISupportedInterfaceOrientations "UISupportedInterfaceOrientations~ipad"; do
+-            /usr/libexec/PlistBuddy -c "Delete :$key" "$PLIST" 2>/dev/null || true
+-            /usr/libexec/PlistBuddy -c "Add :$key array" "$PLIST"
+-            /usr/libexec/PlistBuddy -c "Add :$key:0 string UIInterfaceOrientationLandscapeRight" "$PLIST"
+-            /usr/libexec/PlistBuddy -c "Add :$key:1 string UIInterfaceOrientationLandscapeLeft" "$PLIST"
+-          done
++          # iOSBuild.cs for both iPhone and iPad. apply_plist_metadata.py writes real
++          # plist booleans/arrays (PlistBuddy Set relies on existing node type),
++          # preserves binary vs XML encoding, and re-reads the file to verify types.
++          python3 scripts/taming/apply_plist_metadata.py "$PLIST"
+           plutil -lint "$PLIST"
+-          expect_bool() {
+-            GOT="$(/usr/libexec/PlistBuddy -c "Print :$1" "$PLIST")"
+-            if [ "$GOT" != "$2" ]; then
+-              echo "::error title=Info.plist mismatch:::$1 is '$GOT', expected '$2'."
+-              exit 1
+-            fi
+-          }
+-          expect_bool ITSAppUsesNonExemptEncryption false
+-          expect_bool UIStatusBarHidden true
+-          expect_bool UIViewControllerBasedStatusBarAppearance false
+-          expect_bool UIRequiresFullScreen true
+-          expect_bool CADisableMinimumFrameDurationOnPhone true
+-          echo "Orientations:"
+-          /usr/libexec/PlistBuddy -c "Print :UISupportedInterfaceOrientations" "$PLIST" || true
+-          /usr/libexec/PlistBuddy -c "Print :UISupportedInterfaceOrientations~ipad" "$PLIST" || true
++          python3 scripts/taming/apply_plist_metadata.py "$PLIST" --verify-only
+           echo "Info.plist after metadata patch:"
+           plutil -p "$PLIST"
+ 
+@@ -640,9 +634,12 @@ jobs:
+           GOT_VERSION="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP_PLIST")"
+           GOT_BUILD="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$APP_PLIST")"
+           GOT_MIN_OS="$(/usr/libexec/PlistBuddy -c 'Print :MinimumOSVersion' "$APP_PLIST")"
++          # Xcode/Unity may serialize 15.0 as 15.0.0; compare major.minor.
++          GOT_MIN_OS_MM="$(python3 -c 'import sys; p=(sys.argv[1].split(".")+["0","0"])[:2]; print("%d.%d" % (int(p[0]), int(p[1])))' "$GOT_MIN_OS")"
++          WANT_MIN_OS_MM="$(python3 -c 'import sys; p=(sys.argv[1].split(".")+["0","0"])[:2]; print("%d.%d" % (int(p[0]), int(p[1])))' "$IOS_TARGET_OS")"
+           echo "Archived Info.plist: id=$GOT_ID version=$GOT_VERSION build=$GOT_BUILD minOS=$GOT_MIN_OS"
+-          if [ "$GOT_ID" != "$IOS_BUNDLE_ID" ] || [ "$GOT_VERSION" != "$IOS_BUNDLE_VERSION" ] || [ "$GOT_BUILD" != "$IOS_BUILD_NUMBER" ] || [ "$GOT_MIN_OS" != "$IOS_TARGET_OS" ]; then
+-            echo "::error::Archived Info.plist identity mismatch (expected id=$IOS_BUNDLE_ID version=$IOS_BUNDLE_VERSION build=$IOS_BUILD_NUMBER minOS=$IOS_TARGET_OS)."
++          if [ "$GOT_ID" != "$IOS_BUNDLE_ID" ] || [ "$GOT_VERSION" != "$IOS_BUNDLE_VERSION" ] || [ "$GOT_BUILD" != "$IOS_BUILD_NUMBER" ] || [ "$GOT_MIN_OS_MM" != "$WANT_MIN_OS_MM" ]; then
++            echo "::error::Archived Info.plist identity mismatch (expected id=$IOS_BUNDLE_ID version=$IOS_BUNDLE_VERSION build=$IOS_BUILD_NUMBER minOS=$WANT_MIN_OS_MM, got minOS=$GOT_MIN_OS_MM)."
+             exit 1
+           fi
+           rm -rf "$RUNNER_TEMP/Payload"
+@@ -662,126 +659,10 @@ jobs:
+           IPA: ${{ steps.package.outputs.ipa }}
+         run: |
+           set -euo pipefail
+-          python3 - <<'PY' 2>&1 | tee verify-ipa.log
+-          import os, plistlib, struct, sys, zipfile
+-
+-          try:
+-              sys.stdout.reconfigure(errors="backslashreplace")
+-          except Exception:
+-              pass
+-          IPA = os.environ["IPA"]
+-          WANT_ID = os.environ["IOS_BUNDLE_ID"]
+-          WANT_VER = os.environ["IOS_BUNDLE_VERSION"]
+-          WANT_BUILD = str(os.environ["IOS_BUILD_NUMBER"])
+-          WANT_MIN_OS = tuple(int(x) for x in os.environ.get("IOS_TARGET_OS", "15.0").split("."))
+-          FAILS = []
+-
+-          def log(msg):
+-              print("[verify-ipa] " + msg, flush=True)
+-
+-          def fail(msg):
+-              FAILS.append(msg)
+-              print("[verify-ipa] FAIL: " + msg, flush=True)
+-
+-          def check(cond, msg):
+-              if not cond:
+-                  fail(msg)
+-              return cond
+-
+-          def macho_info(data):
+-              if len(data) < 32:
+-                  return None
+-              magic = struct.unpack("<I", data[:4])[0]
+-              if magic != 0xFEEDFACF:  # MH_MAGIC_64 (little-endian)
+-                  return None
+-              cputype, cpusubtype, filetype, ncmds, sizeofcmds, flags, reserved = struct.unpack("<IIIIIII", data[4:32])
+-              pos = 32
+-              platform = None
+-              build_minos = None
+-              version_min = None
+-              for _ in range(ncmds):
+-                  if pos + 8 > len(data):
+-                      break
+-                  cmd, cmdsize = struct.unpack("<II", data[pos:pos + 8])
+-                  if cmdsize < 8:
+-                      break
+-                  if cmd == 0x32 and cmdsize >= 24:  # LC_BUILD_VERSION
+-                      platform, build_minos, sdk, ntools = struct.unpack("<IIII", data[pos + 8:pos + 24])
+-                  elif cmd == 0x25 and cmdsize >= 16:  # LC_VERSION_MIN_IPHONEOS
+-                      version_min, sdk = struct.unpack("<II", data[pos + 8:pos + 16])
+-                  pos += cmdsize
+-              return {"cputype": cputype, "filetype": filetype, "platform": platform,
+-                      "minos": build_minos, "version_min": version_min}
+-
+-          def unpack_version(v):
+-              return ((v >> 16) & 0xFFFF, (v >> 8) & 0xFF, v & 0xFF)
+-
+-          with zipfile.ZipFile(IPA) as zf:
+-              names = zf.namelist()
+-              nameset = set(names)
+-              apps = sorted({n.split("/")[1] for n in names if n.startswith("Payload/") and n.count("/") >= 2 and n.split("/")[1].endswith(".app")})
+-              if len(apps) != 1:
+-                  fail("expected exactly one Payload/*.app, found %r" % (apps,))
+-                  print("RESULT: FAILED")
+-                  sys.exit(1)
+-              app = "Payload/" + apps[0]
+-              infos = [n for n in names if n in (app + "/Info.plist", app.rstrip("/") + "/Info.plist")]
+-              if not infos:
+-                  # Unity archives may nest the app one level deeper
+-                  cands = [n for n in names if n.endswith("/Info.plist") and n.startswith("Payload/") and n.count("/") <= 3]
+-                  if not cands:
+-                      fail("no Info.plist under Payload")
+-                      sys.exit(1)
+-                  infos = [cands[0]]
+-              plist_path = infos[0]
+-              app_dir = os.path.dirname(plist_path)
+-              app_name = os.path.basename(app_dir)
+-              pl = plistlib.loads(zf.read(plist_path))
+-              log("app=%s id=%s version=%s build=%s minOS=%s" % (app_name, pl.get("CFBundleIdentifier"), pl.get("CFBundleShortVersionString"), pl.get("CFBundleVersion"), pl.get("MinimumOSVersion")))
+-              check(pl.get("CFBundleIdentifier") == WANT_ID, "CFBundleIdentifier %r != %r" % (pl.get("CFBundleIdentifier"), WANT_ID))
+-              check(pl.get("CFBundleShortVersionString") == WANT_VER, "CFBundleShortVersionString %r != %r" % (pl.get("CFBundleShortVersionString"), WANT_VER))
+-              check(str(pl.get("CFBundleVersion")) == WANT_BUILD, "CFBundleVersion %r != %r" % (pl.get("CFBundleVersion"), WANT_BUILD))
+-              min_os = str(pl.get("MinimumOSVersion", ""))
+-              check(tuple(int(x) for x in min_os.split("."))[:2] == WANT_MIN_OS, "MinimumOSVersion %r != %r" % (min_os, WANT_MIN_OS))
+-              check(pl.get("UIFileSharingEnabled") in (True, None), "unexpected UIFileSharingEnabled")
+-              orients = set(pl.get("UISupportedInterfaceOrientations", []))
+-              check(orients == {"UIInterfaceOrientationLandscapeLeft", "UIInterfaceOrientationLandscapeRight"}, "unexpected orientations %r" % (orients,))
+-              exec_name = pl.get("CFBundleExecutable", "")
+-              exe_path = app_dir + "/" + exec_name
+-              check(exe_path in nameset, "app executable missing in IPA: " + exe_path)
+-              if exe_path in nameset:
+-                  info = macho_info(zf.read(exe_path))
+-                  check(info is not None and info["cputype"] == 0x0100000C, "app executable is not Mach-O arm64: %r" % (info,))
+-                  if info:
+-                      check(info["filetype"] == 2, "app executable filetype %r != MH_EXECUTE(2)" % (info["filetype"],))
+-                      check(info["platform"] == 2, "app executable platform %r != iOS(2)" % (info["platform"],))
+-                      mv = info["minos"] if info["minos"] is not None else info["version_min"]
+-                      check(mv is not None and unpack_version(mv)[:2] == WANT_MIN_OS, "app executable minos %r != %r" % (mv, WANT_MIN_OS))
+-                      log("app executable: arm64 iOS minos=%r" % (unpack_version(mv),))
+-              fw = app_dir + "/Frameworks/UnityFramework.framework/UnityFramework"
+-              check(fw in nameset, "UnityFramework.framework/UnityFramework missing: " + fw)
+-              if fw in nameset:
+-                  fwinfo = macho_info(zf.read(fw))
+-                  check(fwinfo is not None and fwinfo["cputype"] == 0x0100000C, "UnityFramework is not Mach-O arm64: %r" % (fwinfo,))
+-                  if fwinfo:
+-                      check(fwinfo["filetype"] == 6, "UnityFramework filetype %r != MH_DYLIB(6)" % (fwinfo["filetype"],))
+-                      check(fwinfo["platform"] == 2, "UnityFramework platform %r != iOS(2)" % (fwinfo["platform"],))
+-                      log("UnityFramework: arm64 iOS dylib")
+-              check(app_dir + "/Data/Managed/Metadata/global-metadata.dat" in nameset, "IL2CPP global-metadata.dat missing")
+-              check(app_dir + "/Data/globalgamemanagers" in nameset or app_dir + "/Data/globalgamemanagers.assets" in nameset, "Data/globalgamemanagers missing")
+-              levels = [n for n in names if n.startswith(app_dir + "/Data/level") and zf.getinfo(n).file_size > 0]
+-              check(len(levels) >= 1, "no scene level* file in IPA")
+-              log("scene level files: %s" % ", ".join(sorted(os.path.basename(n) for n in levels)))
+-              check(not any("_CodeSignature/" in n for n in names), "IPA contains _CodeSignature")
+-              check(not any(n.endswith("embedded.mobileprovision") for n in names), "IPA contains embedded.mobileprovision")
+-              log("entries=%d, unsigned=yes" % len(names))
+-          if FAILS:
+-              print("[verify-ipa] RESULT: FAILED (%d failures)" % len(FAILS), flush=True)
+-              for item in FAILS:
+-                  print("  - " + item, flush=True)
+-              sys.exit(1)
+-          print("[verify-ipa] RESULT: OK", flush=True)
+-          PY
++          # Standalone stdlib verifier; env contract: IPA, IOS_BUNDLE_ID,
++          # IOS_BUNDLE_VERSION, IOS_BUILD_NUMBER, IOS_TARGET_OS,
++          # IOS_EXPECT_SCENE_LEVELS. Install scripts/taming/verify_ipa.py.
++          python3 scripts/taming/verify_ipa.py "$IPA" 2>&1 | tee verify-ipa.log
+ 
+       - name: Upload unsigned IPA
+         if: inputs.mode == 'build'

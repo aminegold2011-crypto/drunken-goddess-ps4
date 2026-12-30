@@ -1,0 +1,23 @@
+{
+  "baseline": "C:\\taming\\ci-repo\\.github\\workflows\\taming-ios.yml",
+  "baseline_sha256": "fabf9b9e5b338833ba06428baebc1354cf3fde44c0ffbb0c37695bdfdeb2f399",
+  "bash_syntax_errors": [],
+  "checks": {
+    "build_compile_error_gate": true,
+    "env_expect_scene_levels_9": true,
+    "import_compile_error_gate": true,
+    "package_min_os_normalized": true,
+    "plist_typed_python_helper": true,
+    "prepare_selftest": true,
+    "verify_ipa_standalone": true,
+    "xcode_fallback_warning": true
+  },
+  "git_apply_rc": 0,
+  "git_apply_stderr": "",
+  "ok": true,
+  "patch": "C:\\dgps4-a50\\repo\\taming\\ci\\taming-ios-workflow.diff",
+  "patch_sha256": "bac33bb434269020d5f93e8fe9c58930f324e70da6372a47e83d3b4f7bb76198",
+  "patched_sha256": "c241823bc9e57e6ef3426433e93c4def3086db1d012df56d71de3260ed17f823",
+  "run_steps_checked": 17,
+  "steps": 25
+}
