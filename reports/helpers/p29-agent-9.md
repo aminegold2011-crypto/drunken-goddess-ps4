@@ -45,10 +45,62 @@ python scripts\ps4\device\telemetry_check.py <tmp>\telemetry.log --full-startup 
 python scripts\ps4\device\p29_marker_verify.py audit --samples <tmp>\telemetry.log --full-startup   # samples: pass, 0 mismatches
 ```
 
-Owner branch `agent-18/p29` was not yet on origin at this commit; independent build/audit of `device_markers.*` + `ps4_entry` + host tests lands in the follow-up commit on this same branch.
+Owner branch `agent-18/p29` was not yet on origin at this commit; independent build/audit of `device_markers.*` + `ps4_entry` + host tests is recorded in the follow-up section below.
+
+## Follow-up: independent verification of owner branch `agent-18/p29` @ `719e5cba`
+
+Verified `origin/agent-18/p29` at `719e5cba4372972d73d987e848b837a8956d6f7c` from a detached temporary worktree (`git worktree add --detach ... origin/agent-18/p29`, clean tree, no edits to owner files). Diff vs `main`: 30 files changed, 2534 insertions, 258 deletions, all source/scripts/tests/docs/reports (no original game assets or large dumps).
+
+### Findings
+
+- **Static marker/contract audit (independent verifier):** `audit --root <owner worktree>` → **12/12 gates PASS** (445 PS4-reachable source files, no `--elf`), gates 11/12 (`evidence_manifest`, `workflow_evaluation`) PASS, docs anchors advisory `14/16 clear` (present `STALE-11` = legitimate `Boot / startup milestones (boot) | PENDING` row in `docs/ps4/release_signoff.md`; `STALE-16` = `DEFAULT_TITLE_ID = "DGOD00001"` in `device_run.py`, benign/p30-p31), **OVERALL: PASS (hardware_status=PENDING)**.
+- **Docs / 12-gate coverage:** `docs/ps4/release_signoff.md` table documents all 12 gates, every row **PENDING**; `docs/ps4/device_testing.md` §2.4 lists each subsystem's offline status and on-console **PENDING**, documents `--console-commands-check`, `--simulate-fatal`, `--max-frames N`, measured executable `MEMORY`, and distinguishes host 3-milestone skeleton from PS4 ELF 6-milestone `RuntimeFacade`/`RuntimePorts`. Remaining `s12`/`Software 1280x720 shell` text in `device_testing.md` §2.2 and `runtime_entry.md` is explicitly labelled as the s12 baseline whose wave-5 real GNM/game-flow replacement is **PENDING (p28)** — advisory only: refresh when p28 merges.
+- **Host build + tests (owner tree):** configured/built with MSVC 19.44.35230 (`vcvars64.bat`), Ninja, CMake 3.31.6, Release, `DG_BUILD_TESTS=ON`, C++20. `ctest --test-dir <build> -j 8`: **100% tests passed, 0 failed out of 142** (26.19 s). Direct: `dg_device_markers_tests.exe` → `all checks passed`; `dg_ps4_app_tests.exe` → `all checks passed`. `tools/ci/host_test_inventory.py --build-dir <build> --cxx-standard 20`: `OK 22 modules, 132 required, 142 registered, C++20`.
+- **Real formatter + telemetry harness (host, linked against owner `src/ps4_app/device_markers.cpp` → `dg_ps4_app`):** compiled `p29_owner_harness.cpp` with `/std:c++20`, ran exit 0 (`failures=0`, scratch dirs clean). Emitted through real `log_info(category, payload)` / `AppTelemetry`:
+  - `audio: open=true running=true sampleRate=48000 channels=2 deviceErrors=0 blocks=3 frames=192`
+  - `pad: RESULT PASS mapping=automated physical_mapping=manual polls=3 fresh_frames=3`
+  - `video: RESULT PASS width=1280 height=720 uploads=4 uploaded_frames=4 upload_failures=0`
+  - `saves: RESULT PASS roundtrip=ok recovery=ok` (real `run_saves_self_check`: save→load round-trip + corrupt-primary `.bak` recovery)
+  - `console_commands: RESULT PASS --version --help --self-test --telemetry-file --no-telemetry --log-file` (real `run_console_commands_checks`)
+  - `cleanup: RESULT PASS audio_closed=1 pad_closed=1 video_closed=1 renderer_closed=1`
+  - 6 `MILESTONE` records in canonical order (`process_start`..`startup_complete`), `FRAME_STATS frames=3 ... fps=60.00 over_budget=0`, `MEMORY_TOTAL current_bytes=6482432 peak_bytes=6482432`, `MEMORY category=executable current_bytes=190976` (measured owner host `drunken_goddess.exe` 190976 bytes), `MEMORY category=runtime current_bytes=6291456`.
+  - `telemetry_check.py <harness log> --full-startup`: `TELEMETRY OK ... records=10 sessions=1 milestones=6 fatal=0`, `FRAME_STATS count=1 last_fps=60.00 max_over_budget=0 max_p99_ms=16.667`, `MEMORY_TOTAL peak_bytes=6482432 cap_bytes=2617245696`, exit 0.
+  - Harness also printed real formatter FAIL lines for all six categories; each matches the spec fail patterns (`audio: RESULT FAIL reason=open-failed ...`, `pad: RESULT FAIL reason=pad-not-connected ready=0 connected=0 ...`, `video: RESULT FAIL reason=preload-failed ...`, `saves: RESULT FAIL reason=recovery-check-failed ...`, `console_commands: RESULT FAIL reason=self-test`, `cleanup: RESULT FAIL reason=teardown-incomplete ...`).
+- **Sample validation caveat:** the host harness covers the 6 `device_markers` formatters, but `first-light:` and `ui_2d:` PASS lines are emitted only by the PS4 GNM smoke drivers (`dg_ps4_firstlight`, `dg_ps4_ui2d`), which are not host-buildable. Auditing the harness log alone gave `samples: fail` with `not_pass_gates=[gnm_firstlight, ui_2d]`, 0 mismatches, all other 6 marker/audio states pass. Appending those two drivers' exact source literals (`first-light: RESULT PASS`, `ui_2d: RESULT PASS`, `first-light: frame 0 presented (frame_index=0 draw_calls=1 triangles=1 rejected=0)`) yielded `samples: pass` with all 8 marker/audio states pass, `mismatches=0`, GATES 12/12, **OVERALL PASS**. Those two lines are source-literal contract checks, not host executions.
+- **Real binary flags (host `drunken_goddess.exe`):** `--console-commands-check --log-file <tmp>` → exit 0, log contains `console_commands: RESULT PASS --version --help --self-test --telemetry-file --no-telemetry --log-file`. `--simulate-fatal --telemetry-file <dedicated>` → exit `-1073740791`, fatal log ends with `[FATAL] crash: FATAL message=simulated fatal: --simulate-fatal`; running `telemetry_check --full-startup` on that dedicated fatal log reports `fatal=1` and missing later milestones as expected (it is a fatal-only log, not the normal session log). Host normal `--max-frames 3 --telemetry-file ... --log-file ...` → exit 0 and emits the documented 3-milestone host skeleton.
+- **Synthetic run-directory cross-check:** composed a fixture run dir (6 telemetry milestones + FRAME_STATS + MEMORY, 6 real formatter lines + 2 PS4-driver literal lines, `fatal_injection.log`, 3 valid PNG captures, `evidence_manifest.json`) and ran `p29_marker_verify.py audit --root <owner wt> --run-dir <fixture> --full-startup --require-manifest` → `run_dir: pass evaluator_overall=pass summary={'pass': 10, 'fail': 0, 'pending': 0, 'total': 10} manifest=ok`, `OVERALL PASS`; `device_run.py evaluate <fixture> --full-startup --strict-frames --require-manifest` → exit 0, `overall=PASS pass=10 fail=0 pending=0 manifest=ok`. Fixture only — **not hardware evidence**.
+- **Repo tooling on owner tree:** `scripts/ps4/device/selftest.py` → `SELFTEST 90/90 checks passed`; `scripts/ps4/device/probe_run.py selftest` → `18/18 checks passed`; `tools/ci/check_release_gaps.py` → `Summary: 6 passed, 0 failed ... RESULT: PASS`; `python -m py_compile ...` exit 0; `scripts/ps4/ci/validate-workflow.py --root .` → `validate-workflow: checked .github/workflows/build-ps4.yml (51 steps, 4 pinned actions, toolchain v0.5.4, 0 error(s))` / `validate-workflow: OK`; `p29_marker_verify.py selftest` → `21/21 checks passed`.
+
+### Verdict
+
+Owner `origin/agent-18/p29` @ `719e5cba` satisfies every offline acceptance check I could execute: 12/12 gate emitters present, host build/tests green (142/142), real marker formatter lines validate against the frozen p82 contract and `telemetry_check.py`/`device_run.py` with 0 mismatches, docs updated with all 12 gates documented and console status **PENDING**. **Hardware status remains PENDING** (no PS4 toolchain/ELF, no PS4 hardware run performed).
+
+### Commands (owner worktree `C:\Users\RDP\AppData\Local\Temp\opencode\p29_owner_wt`, build `...\p29_build_owner_719e`)
+
+```powershell
+cmd /c '"C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat" >nul && cmake -S <owner-wt> -B <build> -G Ninja -DCMAKE_BUILD_TYPE=Release -DDG_BUILD_TESTS=ON'
+cmd /c '"C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat" >nul && cmake --build <build> -j 8'
+ctest --test-dir <build> -j 8                                    # 142/142 passed
+& <build>\bin\dg_device_markers_tests.exe                         # all checks passed
+& <build>\bin\dg_ps4_app_tests.exe                               # all checks passed
+python tools\ci\host_test_inventory.py --build-dir <build> --cxx-standard 20   # OK 142 registered, C++20
+python scripts\ps4\device\selftest.py                            # 90/90
+python scripts\ps4\device\probe_run.py selftest                  # 18/18
+python tools\ci\check_release_gaps.py                            # PASS 6/6
+python scripts\ps4\ci\validate-workflow.py --root .              # OK
+# from C:\dgps4-a9\repo (helper branch, verifier present):
+python scripts\ps4\device\p29_marker_verify.py selftest          # 21/21
+python scripts\ps4\device\p29_marker_verify.py audit --root <owner-wt>   # 12/12, OVERALL PASS (PENDING)
+python scripts\ps4\device\p29_marker_verify.py audit --root <owner-wt> --samples <harness+2 PS4-driver literal lines> --full-startup --samples-expect-pass   # samples pass, mismatches=0
+python scripts\ps4\device\p29_marker_verify.py audit --root <owner-wt> --run-dir <synthetic fixture> --full-startup --require-manifest   # run_dir pass, 10/10, manifest ok
+python scripts\ps4\device\device_run.py evaluate <synthetic fixture> --full-startup --strict-frames --require-manifest   # overall=PASS
+& <build>\bin\drunken_goddess.exe --console-commands-check --log-file <tmp>\console_commands.log   # exit 0, RESULT PASS line
+& <build>\bin\drunken_goddess.exe --simulate-fatal --telemetry-file <tmp>\fatal_injection.log      # exit -1073740791, [FATAL] crash record present
+```
 
 ## Handoff / Next steps
 
-- **PENDING (agent-18):** push `agent-18/p29`; agent-9 then runs `audit` against that tree (and `--elf` if an ELF is produced), builds `dg_ps4_app_tests` and the new marker tests, drives the real `device_markers` formatters through a throw-away host harness, and validates every emitted line against the p82 spec regexes + `telemetry_check.py`.
-- **PENDING (console):** real PS4 console run for all 12 gates + captures + evidence manifest via `device_run.py`; emulator/host/synthetic output must never be recorded as hardware PASS.
-- Owner can run the verifier directly: `python scripts\ps4\device\p29_marker_verify.py selftest` and `... audit --samples <log>` once `p29_marker_verify.py` is cherry-picked.
+- **Done (helper agent-9):** independent verification of `origin/agent-18/p29` @ `719e5cba` complete (see follow-up section): 12/12 gates, 142/142 host CTests, real formatter/telemetry sample validation 0 mismatches, synthetic run-dir evaluation PASS. Owner branch needs no offline fix from this helper.
+- **PENDING (console):** real PS4 console run for all 12 gates + captures + evidence manifest via `device_run.py`; emulator/host/synthetic output must never be recorded as hardware PASS. This requires the PS4 toolchain/ELF and hardware.
+- **PENDING (p28 merge):** when the wave-5 real GNM/game-flow runtime (p28) lands, refresh the remaining explicitly-labelled s12 baseline/Software-shell notes in `docs/ps4/device_testing.md` §2.2 and `docs/ps4/runtime_entry.md`, and re-run `p29_marker_verify.py audit --elf <drunken_goddess.elf>` on the real ELF.
+- Integrator: `scripts/ps4/device/p29_marker_verify.py` is helper-authored on branch `agent-9/help-p29` (not in owner branch `agent-18/p29`); copy it in if the 12-gate audit should run in CI. Owner/peers can run it directly: `python scripts\ps4\device\p29_marker_verify.py selftest` and `... audit --root <tree> --samples <log>`.
