@@ -209,7 +209,6 @@ namespace Reception.Data
 		{
 			get
 			{
-				//IL_006d: Expected Obj, but got I4
 				if (currentMasturbation != MasturbationType.Boob && currentMasturbation != MasturbationType.Nipple && currentMasturbation != MasturbationType.BoobPussy)
 				{
 					object obj = currentMasturbation - 5;
@@ -223,7 +222,6 @@ namespace Reception.Data
 		{
 			get
 			{
-				//IL_004e: Expected Obj, but got I4
 				if (currentMasturbation != MasturbationType.Pussy && currentMasturbation != MasturbationType.BoobPussy)
 				{
 					object obj = currentMasturbation - 5;
@@ -235,7 +233,6 @@ namespace Reception.Data
 
 		public static int GetRageThreshold(int level)
 		{
-			//IL_00d6: Expected I4, but got I8
 			if (level > 5)
 			{
 				if (level > 7)
@@ -290,7 +287,6 @@ namespace Reception.Data
 
 		public void RaiseSuspicion(GuestGameState g, float amount)
 		{
-			//IL_00b4: Expected F4, but got I4
 			if (g == null || !g.isOccupied)
 			{
 				return;
@@ -329,10 +325,6 @@ namespace Reception.Data
 
 		public ObedienceTier GetTier()
 		{
-			//IL_00a9: Expected Obj, but got I4
-			//IL_00db: Expected Obj, but got I4
-			//IL_00e4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00e9: Expected I4, but got Unknown
 			if (obedienceLevel > 5)
 			{
 				if (obedienceLevel > 10)
@@ -371,9 +363,6 @@ namespace Reception.Data
 
 		public float GetExpProgress01()
 		{
-			//IL_0017: Expected Obj, but got I4
-			//IL_002e: Expected Obj, but got I4
-			//IL_008f: Expected F4, but got I4
 			int num2 = DataManager.IsDemo ? 20 : 30;
 			float num;
 			if (obedienceLevel < num2)
@@ -432,8 +421,6 @@ namespace Reception.Data
 
 		public bool TryLevelUpOnOrgasm()
 		{
-			//IL_0039: Expected Obj, but got I4
-			//IL_0050: Expected Obj, but got I4
 			if (!levelUpThisSession)
 			{
 				int num2 = DataManager.IsDemo ? 20 : 30;
@@ -470,7 +457,6 @@ namespace Reception.Data
 
 		public string FormatOrgasm()
 		{
-			Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [1829A6999]");
 			if ((nint)0 == 0)
 			{
 				_ = 1;
@@ -509,8 +495,6 @@ namespace Reception.Data
 
 		public void AddOrgasm(float baseAmount)
 		{
-			//IL_0183: Expected F4, but got I4
-			//IL_011a: Expected F4, but got I4
 			if (0f < baseAmount)
 			{
 				float num5;
@@ -562,8 +546,6 @@ namespace Reception.Data
 
 		public void ApplyWaitDecay()
 		{
-			//IL_009c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a1: Expected I4, but got Unknown
 			if (!isAfterOrgasm && !dildoAttached && !vibeAttached)
 			{
 				float num = (float)arousal * 5f;
@@ -595,7 +577,6 @@ namespace Reception.Data
 
 		private void CheckArousalThreshold(int prev, int now)
 		{
-			Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [1829A699A]");
 			if ((nint)0 == 0)
 			{
 				_ = 1;

@@ -66,9 +66,6 @@ namespace Reception.Utils
 
 			private bool MoveNext()
 			{
-				//IL_0014: Expected I4, but got I8
-				//IL_0098: Expected I4, but got I8
-				//IL_0175: Expected I4, but got Obj
 				ReceptionSfxManager receptionSfxManager = _003C_003E4__this;
 				if (_003C_003E1__state == 0)
 				{
@@ -113,9 +110,7 @@ namespace Reception.Utils
 			[DebuggerHidden]
 			void IEnumerator.Reset()
 			{
-				Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032C750");
 				NotSupportedException ex = new NotSupportedException();
-				Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032C750");
 				throw ex;
 			}
 		}
@@ -194,10 +189,6 @@ namespace Reception.Utils
 
 		private void Awake()
 		{
-			//IL_0256: Unknown result type (might be due to invalid IL or missing references)
-			//IL_025b: Expected Obj, but got Unknown
-			//IL_0375: Unknown result type (might be due to invalid IL or missing references)
-			//IL_037a: Expected Obj, but got Unknown
 			if (Instance != null && Instance != this)
 			{
 				GameObject obj = base.gameObject;
@@ -369,7 +360,6 @@ namespace Reception.Utils
 				}
 				else
 				{
-					Cpp2ILHelpers.NoteDecompilerIssue("Method not found @181B31120");
 				}
 				s.Play();
 			}
@@ -379,7 +369,6 @@ namespace Reception.Utils
 				{
 					s.Stop();
 				}
-				Cpp2ILHelpers.NoteDecompilerIssue("Method not found @181B31120");
 			}
 		}
 
@@ -411,8 +400,6 @@ namespace Reception.Utils
 
 		public void PlayOrderMurmurWithReaction()
 		{
-			//IL_0142: Expected Obj, but got I4
-			//IL_0182: Expected F4, but got I4
 			if (!(src != null))
 			{
 				return;
@@ -452,7 +439,6 @@ namespace Reception.Utils
 
 		public void PlayOrderMurmurWithRefuse()
 		{
-			//IL_00b2: Expected F4, but got I4
 			if (src != null)
 			{
 				if (playerOrderSound != null)
@@ -509,8 +495,6 @@ namespace Reception.Utils
 
 		public void PlayClothesOnOff()
 		{
-			//IL_0101: Expected Obj, but got I4
-			//IL_0174: Expected F4, but got I4
 			if (!(src != null))
 			{
 				return;
@@ -613,7 +597,9 @@ namespace Reception.Utils
 
 		public void PlayMyDick()
 		{
-			Cpp2ILHelpers.NoteDecompilerIssue("Invalid instruction: 2 Invalid \"Jump target not found in method: 0x180425810\"");
+			// HYPOTHESIS: original IL body was lost (jump target not found 0x180425810);
+			// inferred PlayOne(myDickSfx) from sibling Play* methods and the otherwise-unused myDickSfx clip.
+			PlayOne(myDickSfx);
 		}
 
 		public void PlayDanaOrgasm()

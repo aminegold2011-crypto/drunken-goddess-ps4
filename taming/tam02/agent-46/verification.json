@@ -1,7 +1,7 @@
 {
   "agent": 46,
   "task": "tam02",
-  "timestamp_utc": "2026-12-30T16:10:48.017964Z",
+  "timestamp_utc": "2026-12-30T16:19:46.355247Z",
   "baseline": {
     "files": 388,
     "refs": 168,
@@ -11,16 +11,22 @@
   "with_overrides": {
     "files": 388,
     "refs": 168,
-    "errors": 16843,
-    "files_with_errors": 270,
+    "errors": 16802,
+    "files_with_errors": 269,
     "exit_code": 1
   },
   "delta": {
-    "errors_fixed": 188,
-    "files_cleared": 12
+    "errors_fixed": 229,
+    "files_cleared": 13
   },
-  "override_count": 12,
+  "override_count": 13,
   "per_file": [
+    {
+      "file": "MassageGaugeUI.cs",
+      "baseline_errors": 23,
+      "after_errors": 0,
+      "sha256": "1634654db84cabe1c32a494c51f3f9ea6f0f966fbaecc6f68ff2f30c1f341522"
+    },
     {
       "file": "PlayerManager.cs",
       "baseline_errors": 19,
@@ -69,5 +75,8 @@
       "after_errors": 0,
       "sha256": "1e187ef99ee0a106fce79c1f19304f3f75dcf41f8fcfe5f866e0e1d71a823b4c"
     }
+  ],
+  "notes": [
+    "MassageGaugeUI override also clears 18 MassageTutorial.cs CS0122 diagnostics for arousalGauge/affectionLevelText/rageText (errors_fixed therefore counts 23 + 18 = 41 for this batch)."
   ]
 }

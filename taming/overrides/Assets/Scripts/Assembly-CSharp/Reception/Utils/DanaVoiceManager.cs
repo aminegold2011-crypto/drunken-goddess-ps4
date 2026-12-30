@@ -33,14 +33,6 @@ namespace Reception.Utils
 
 		private unsafe void Awake()
 		{
-			//IL_0304: Expected Obj, but got I
-			//IL_032d: Expected Obj, but got I
-			//IL_038c: Expected Obj, but got I
-			//IL_038c: Expected Obj, but got I
-			//IL_03b3: Expected Obj, but got I
-			//IL_03d7: Expected Obj, but got I
-			//IL_0438: Expected Obj, but got I
-			//IL_0438: Expected Obj, but got I
 			if (Instance != null && Instance != this)
 			{
 				GameObject obj = base.gameObject;
@@ -171,7 +163,6 @@ namespace Reception.Utils
 
 		private void Update()
 		{
-			Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [1829A68C1]");
 			if ((nint)0 == 0)
 			{
 				_ = 1;

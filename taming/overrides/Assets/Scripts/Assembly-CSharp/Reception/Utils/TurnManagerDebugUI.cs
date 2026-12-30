@@ -13,23 +13,6 @@ namespace Reception.Utils
 
 		private unsafe void OnGUI()
 		{
-			//IL_0072: Expected Obj, but got I4
-			//IL_00b5: Expected VT, but got Ref
-			//IL_0212: Expected F4, but got I4
-			//IL_022d: Expected I4, but got Obj
-			//IL_0293: Expected F4, but got I4
-			//IL_02ae: Expected I4, but got Obj
-			//IL_03d2: Expected Obj, but got I4
-			//IL_04ba: Expected F4, but got I4
-			//IL_04da: Expected I4, but got Obj
-			//IL_0431: Expected Obj, but got I4
-			//IL_046b: Expected Obj, but got I4
-			//IL_05e2: Expected Obj, but got I4
-			//IL_0490: Expected Obj, but got I4
-			//IL_065b: Expected Obj, but got I4
-			//IL_06f2: Expected Obj, but got Ref
-			//IL_070d: Expected VT, but got Obj
-			//IL_0bad: Expected Obj, but got I4
 			GameStateManager gameStateManager = GameStateManager.Instance;
 			GameState gameState = (((object)GameStateManager.Instance == null) ? null : gameStateManager.State);
 			if (!(TurnManager.Instance != null) || gameState == null)
