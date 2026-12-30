@@ -9,7 +9,7 @@ mapping in the Drunken Goddess Reflux UE 5.8.0 shipping executable.
 | Task | p43 (agent agent-20) |
 | Machine-readable evidence | `analysis/rev/fam_functions.json` |
 | JSON schema | `dgps4.fam-functions.v1` |
-| JSON SHA-256 | `47dd496ef0a9ddef551872c9b36f32bb7e8e14791156daf139cf0d637614c8c0` |
+| JSON SHA-256 | `3f494df66b805ccde5dd6447a79b47a81e93947eca21791097f87907250eea05` |
 | Generator | `tools/rev/fam_kb/build_fam_json.py` v`1.0.0` |
 | Verifier | `tools/rev/fam_runtime_probe.py` |
 | Doc renderer | `tools/rev/gen_fam_dossier.py` |

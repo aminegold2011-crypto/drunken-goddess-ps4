@@ -255,7 +255,7 @@ def main():
         "crosscheck": META_MAPS.CROSSCHECK,
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    OUT.write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(f"wrote {OUT} bytes={OUT.stat().st_size} functions={len(funcs)} classes={len(classes)} constants={len(const_checks)}")
     print("sha256", hashlib.sha256(OUT.read_bytes()).hexdigest())
 
