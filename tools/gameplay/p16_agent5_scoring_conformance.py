@@ -48,19 +48,19 @@ DEFAULT_MODEL = REPO_ROOT / "tools" / "gameplay" / "p07_scoring_model.py"
 
 EXPECTED_SCHEMA = "dgps4.p07.scoring-vectors.v1"
 EXPECTED_TASK = "p07"
-EXPECTED_TOTAL = 408
+EXPECTED_TOTAL = 414
 EXPECTED_RUNNERS = 60
 EXPECTED_UNITS = [f"H{i}" for i in range(1, 11)] + [f"U{i:02d}" for i in range(1, 21)]
 EXPECTED_BY_UNIT = {
     "H1": 8, "H2": 26, "H3": 28, "H4": 7, "H5": 5, "H6": 13, "H7": 21,
-    "H8": 14, "H9": 26, "H10": 14, "U01": 8, "U02": 26, "U03": 28, "U04": 8,
-    "U05": 5, "U06": 18, "U07": 2, "U08": 21, "U09": 13, "U10": 26, "U11": 3,
+    "H8": 14, "H9": 32, "H10": 14, "U01": 8, "U02": 26, "U03": 28, "U04": 8,
+    "U05": 5, "U06": 18, "U07": 2, "U08": 21, "U09": 13, "U10": 32, "U11": 3,
     "U12": 10, "U13": 1, "U14": 14, "U15": 109, "U16": 39, "U17": 8, "U18": 10,
     "U19": 70, "U20": 1,
 }
 # SHA-256 over the canonical JSON encoding produced by _canonical_bytes().
-EXPECTED_CANONICAL_SHA256 = "bde8bdee8f68b5095b65a4abdb0732b853984c0e359480b511388bc272a3271a"
-EXPECTED_CANONICAL_BYTES = 157240
+EXPECTED_CANONICAL_SHA256 = "f167e6e9aa3bc73723f49452019ea40495f72eb3237a05e39fe2e01561bcf7f9"
+EXPECTED_CANONICAL_BYTES = 164370
 ID_RE = re.compile(r"^[A-Za-z0-9_]+$")
 
 
@@ -639,7 +639,7 @@ def main(argv: Optional[List[str]] = None) -> int:
             extra_records = []
         errs, info = evaluate(
             vectors, main_records, units_of,
-            args.float_rel_tol, args.float_abs_tol, args.max_report, "p07_408", verbose
+            args.float_rel_tol, args.float_abs_tol, args.max_report, "p07_414", verbose
         )
         report["conformance"] = info
         all_errors += errs

@@ -126,13 +126,12 @@ LEVEL_PARAM_DESCRIPTORS: List[Dict[str, Any]] = [
      "fallback": "初期トリック使用可能数", "fallback_va": 0x14793CA78},
     {"row_offset": 0x18, "field": "HandLimit", "key": "SYS_05BTN_MNU_023", "key_va": 0x14793CAC8,
      "fallback": "手札上限", "fallback_va": 0x14793CAB8},
+    # exe descriptor table @0x14793c9e0 entry 4 (qword @0x14793ca28) = 0x14793caf0
+    # (JP string "残機（ロウソクの数）"); 0x14793cae0 is the interior of the
+    # HandLimit key string "SYS_05BTN_MNU_023" ("U_023"), not a fallback ptr.
     {"row_offset": 0x1C, "field": "LP", "key": "SYS_05BTN_MNU_021", "key_va": 0x14793CB08,
-     "fallback": "残機（ロウソクの数）", "fallback_va": 0x14793CAC8 + 0x20},
+     "fallback": "残機（ロウソクの数）", "fallback_va": 0x14793CAF0},
 ]
-# NOTE: fallback VA for LP entry re-checked below; the descriptor table stores
-# fallback pointers 0x14793ca40, 0x14793ca78, 0x14793cab8, 0x14793cae0 (see
-# level_param_descriptor_table EXE_DATA_CHECKS: second qword of each entry).
-LEVEL_PARAM_DESCRIPTORS[3]["fallback_va"] = 0x14793CAE0
 
 # BCS_OverkillBonusWidget constructor defaults (ctor 0x144d0f480, vtable
 # 0x147917ac0) vs serialized CDO values observed in WB_OverkillBonus.json.
@@ -457,6 +456,39 @@ BLOCKERS: Dict[str, Dict[str, str]] = {
 def f32(x: float) -> float:
     """Round a Python float to IEEE-754 binary32 (SSE single precision)."""
     return struct.unpack("<f", struct.pack("<f", float(x)))[0]
+
+
+def _minss(a: float, b: float) -> float:
+    """x86 MINSS dst, src: NaN in either operand yields src (second operand)."""
+    if math.isnan(a) or math.isnan(b):
+        return b
+    return a if a < b else b
+
+
+def _maxss(a: float, b: float) -> float:
+    """x86 MAXSS dst, src: NaN in either operand yields src (second operand)."""
+    if math.isnan(a) or math.isnan(b):
+        return b
+    return a if a > b else b
+
+
+def _divss(a: float, b: float) -> float:
+    """IEEE-754 binary32 DIVSS without Python ZeroDivisionError."""
+    a = f32(a)
+    b = f32(b)
+    if math.isnan(a) or math.isnan(b):
+        return float("nan")
+    if b == 0.0:
+        if a == 0.0:
+            return float("nan")
+        return math.copysign(float("inf"), a) * math.copysign(1.0, b)
+    if math.isinf(a) and math.isinf(b):
+        return float("nan")
+    if math.isinf(a):
+        return math.copysign(float("inf"), a) * math.copysign(1.0, b)
+    if math.isinf(b):
+        return math.copysign(0.0, a) * math.copysign(1.0, b)
+    return f32(a / b)
 
 
 def _f32_finite_nonneg_or_one(x: float) -> float:
@@ -2241,38 +2273,59 @@ class OverkillWidgetState:
             self.removed = True
 
     def tick(self, dt: float) -> None:
-        """Overkill_Tick 0x144e76130: slide-in has priority over fade-out."""
+        """Overkill_Tick 0x144e76130, exact SSE order from the native body.
+
+        Prologue calls helper 0x143dd2680 (early-returns when byte[this+0x2e0]
+        == 0), then slide byte +0x4a0 has priority over fade byte +0x4a1.
+
+        Slide branch 0x144e76229: `addss xmm7,[+0x488]`; `movss` elapsed;
+        `comiss dur,0; jbe` -> alpha=1.0 (duration<=0 OR NaN); else
+        `divss xmm7,dur; minss xmm7,1.0; maxss xmm7,0.0` (SSE NaN rules:
+        MINSS/MAXSS return the second operand on unordered/NaN, so NaN elapsed
+        or NaN dt clamps to 1.0); opacity=alpha; translation x is float32
+        `offset - (offset * alpha)` (`mulss`/`subss`), y=0; if alpha>=1.0
+        (`comiss alpha,1.0; jb`) clear slide byte only.
+
+        Fade branch 0x144e76165: no duration guard; `addss`; `movss` elapsed;
+        `divss xmm7,fadeDuration; minss 1.0; maxss 0.0` (so fadeDuration NaN or
+        0 yields alpha 1.0/NaN-clamped); opacity is float32
+        `saved_opacity - (saved_opacity * alpha)` (`mulss`/`subss`); translation
+        is DOUBLE precision (`cvtps2pd` offset, `cvtss2sd` alpha, `subsd`,
+        `mulsd`, `addsd`): x = (offset - saved_x)*alpha + saved_x,
+        y = saved_y - saved_y*alpha; if alpha>=1.0 clear fade byte and
+        tail-jump remove (vtable+0x2c0).
+        """
         dt = f32(dt)
         if self.slide_active:
-            self.elapsed = f32(self.elapsed + dt)
-            if self.slide_duration <= 0.0:
-                alpha = 1.0
+            self.elapsed = f32(dt + self.elapsed)
+            if self.slide_duration > 0.0:  # comiss dur,0.0; jbe -> alpha=1.0
+                alpha = _minss(_divss(self.elapsed, self.slide_duration), 1.0)
+                alpha = _maxss(alpha, 0.0)
             else:
-                alpha = f32(self.elapsed / self.slide_duration)
-                alpha = 0.0 if alpha < 0.0 else (1.0 if alpha > 1.0 else alpha)
+                alpha = 1.0
             self.opacity = alpha
-            self.x = f32(self.slide_offset_x * f32(1.0 - alpha))
+            self.x = f32(self.slide_offset_x - f32(self.slide_offset_x * alpha))
             self.y = 0.0
             if alpha >= 1.0:
-                self.state_word = 0
+                self.state_word &= ~0x00FF
         elif self.fade_active:
-            self.elapsed = f32(self.elapsed + dt)
-            if self.fade_duration <= 0.0:
-                progress = 1.0
-            else:
-                progress = f32(self.elapsed / self.fade_duration)
-                progress = 0.0 if progress < 0.0 else (1.0 if progress > 1.0 else progress)
-            self.opacity = f32(self.saved_opacity * f32(1.0 - progress))
-            self.x = f32(f32(f32(self.slide_offset_x - self.saved_x) * progress) + self.saved_x)
-            self.y = f32(self.saved_y * f32(1.0 - progress))
-            if progress >= 1.0:
-                self.state_word = 0
+            self.elapsed = f32(dt + self.elapsed)
+            alpha = _minss(_divss(self.elapsed, self.fade_duration), 1.0)
+            alpha = _maxss(alpha, 0.0)
+            self.opacity = f32(self.saved_opacity - f32(self.saved_opacity * alpha))
+            a_d = float(alpha)
+            self.x = ((float(self.slide_offset_x) - self.saved_x) * a_d) + self.saved_x
+            self.y = self.saved_y - (self.saved_y * a_d)
+            if alpha >= 1.0:
+                self.state_word &= ~0xFF00
                 self.removed = True
 
     def set_text(self, text: str) -> bool:
-        """Overkill_SetText 0x144e76380: only if BonusText (+0x480) non-null."""
+        """Overkill_SetText 0x144e76380: void; call only if BonusText (+0x480)
+        non-null. Returns presence and stores the text for the model."""
         if self.bonus_text is None:
             return False
+        self.bonus_text = text
         return True
 
     def as_dict(self) -> Dict[str, Any]:

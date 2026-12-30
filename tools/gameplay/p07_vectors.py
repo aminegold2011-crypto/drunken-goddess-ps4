@@ -1329,6 +1329,25 @@ CASES += [
        {"widget_exists": True, "fade_active": False}),
     _v("H9_U10_114_overkill_defaults_and_widget_layout", ["H9", "U10"], "result_flow_snapshot",
        {"keys": ["ui_assets.WB_OverkillBonus", "event_scripts.CS_EVENT_110_00"]}),
+    # Native SSE/double/NaN edge cases verified against Overkill_Tick 0x144e76130
+    # disassembly and agent-4's independent oracle (P16A4_H9_014..019).
+    _v("H9_U10_115_overkill_negative_dt_clamps_alpha", ["H9", "U10"], "overkill_widget_sequence",
+       {"ops": [["show_start"], ["tick", -0.05], ["tick", 0.2]]}),
+    _v("H9_U10_116_overkill_nan_fade_duration_clamps_complete", ["H9", "U10"],
+       "overkill_widget_sequence",
+       {"defaults": {"fade_duration": "nan"},
+        "ops": [["show_start"], ["tick", 0.2], ["hide"], ["tick", 0.1]]}),
+    _v("H9_U10_117_overkill_nan_slide_duration_immediate", ["H9", "U10"],
+       "overkill_widget_sequence",
+       {"defaults": {"slide_duration": "nan"}, "ops": [["show_start"], ["tick", 0.1]]}),
+    _v("H9_U10_118_overkill_non_dyadic_slide_x_sse", ["H9", "U10"], "overkill_widget_sequence",
+       {"ops": [["show_start"], ["tick", 0.1]]}),
+    _v("H9_U10_119_overkill_non_dyadic_fade_double_x_zero", ["H9", "U10"],
+       "overkill_widget_sequence",
+       {"ops": [["show_start"], ["tick", 0.2], ["hide"], ["tick", 0.07]]}),
+    _v("H9_U10_120_overkill_non_dyadic_fade_double_x_slide", ["H9", "U10"],
+       "overkill_widget_sequence",
+       {"ops": [["show_start"], ["tick", 0.05], ["hide"], ["tick", 0.07]]}),
 ]
 
 # ---- U15: GameLevel advance chain ---------------------------------------------
