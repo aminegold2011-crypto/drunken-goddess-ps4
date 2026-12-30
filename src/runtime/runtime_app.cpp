@@ -887,9 +887,6 @@ RuntimeRunResult run_runtime_session(const AppOptions& options) {
     }
   }
 
-  dg::input::InputManager input(
-      replay_mode ? replay_data.header.input_config : dg::input::InputConfig{});
-
   // Deterministic trace header (no absolute paths, timestamps or host data).
   std::ostringstream trace;
   trace << "dg_runtime_trace_v1\n";
