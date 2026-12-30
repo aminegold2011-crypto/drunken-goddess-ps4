@@ -56,6 +56,7 @@ REQUIRED_MODULE_TESTS: Dict[str, Tuple[str, ...]] = {
         "renderer_host",
         "ps4_gnm_backend_host",
         "ps4_video_presenter_host",
+        "gnm_scene3d_host",
     ),
     "video": (
         "dg_video_tests",
