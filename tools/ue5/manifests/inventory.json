@@ -1,0 +1,201 @@
+{
+  "generator": "tools/ue5/extract_original.py list",
+  "iostore": {
+    "global": {
+      "chunk_count": 1,
+      "chunk_types": {
+        "ScriptObjects": {
+          "bytes": 3485858,
+          "count": 1
+        }
+      },
+      "chunks_with_path": 0,
+      "extensions": {},
+      "info": {
+        "chunks": 1,
+        "compression_methods": "[]",
+        "container_flags": "EIoContainerFlags(0x0)",
+        "container_header_version": "None",
+        "container_id": "FIoContainerId(ffffffffffffffff)",
+        "container_name": "global",
+        "packages": 0,
+        "version": "ReplaceIoChunkHashWithIoHash"
+      },
+      "path_roots": {
+        "(no path)": 1
+      },
+      "sample_chunks": [
+        {
+          "chunk_id": "000000000000000000000005",
+          "container": "global",
+          "path": "-",
+          "size": 3485858,
+          "type": "ScriptObjects"
+        }
+      ],
+      "total_chunk_bytes": 3485858
+    },
+    "main": {
+      "chunk_count": 5970,
+      "chunk_types": {
+        "BulkData": {
+          "bytes": 378507436,
+          "count": 1162
+        },
+        "ContainerHeader": {
+          "bytes": 150640,
+          "count": 1
+        },
+        "ExportBundleData": {
+          "bytes": 930148641,
+          "count": 4201
+        },
+        "ShaderCode": {
+          "bytes": 5408848,
+          "count": 604
+        },
+        "ShaderCodeLibrary": {
+          "bytes": 145184,
+          "count": 2
+        }
+      },
+      "chunks_with_path": 5365,
+      "extensions": {
+        ".uasset": 4179,
+        ".ubulk": 1162,
+        ".umap": 22,
+        ".ushaderbytecode": 2
+      },
+      "info": {
+        "chunks": 5970,
+        "compression_methods": "[Oodle]",
+        "container_flags": "EIoContainerFlags(Compressed | Indexed)",
+        "container_header_version": "Some(SoftPackageReferencesOffset)",
+        "container_id": "FIoContainerId(d974a3e09175fabc)",
+        "container_name": "PUKEY_GODDESS_SHOT_TRICK-Windows",
+        "mount_point": "../../../",
+        "packages": 4201,
+        "version": "ReplaceIoChunkHashWithIoHash"
+      },
+      "path_roots": {
+        "(no path)": 605,
+        "Engine": 389,
+        "PUKEY_GODDESS_SHOT_TRICK": 4976
+      },
+      "sample_chunks": [
+        {
+          "chunk_id": "d67728ac487dba4c00000001",
+          "container": "PUKEY_GODDESS_SHOT_TRICK-Windows",
+          "path": "../../../PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0010.uasset",
+          "size": 3023,
+          "type": "ExportBundleData"
+        },
+        {
+          "chunk_id": "a902feadf89e203b00000001",
+          "container": "PUKEY_GODDESS_SHOT_TRICK-Windows",
+          "path": "../../../PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Art/Enviroment/Prop/Material/MI_Counterchair01.uasset",
+          "size": 5330,
+          "type": "ExportBundleData"
+        },
+        {
+          "chunk_id": "27bcecef68498eab00000009",
+          "container": "PUKEY_GODDESS_SHOT_TRICK-Windows",
+          "path": "-",
+          "size": 4705,
+          "type": "ShaderCode"
+        },
+        {
+          "chunk_id": "4d431dffca517fb400000001",
+          "container": "PUKEY_GODDESS_SHOT_TRICK-Windows",
+          "path": "../../../PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Audio/Voice/BATTLE_BOTTLE_PHASE000_450.uasset",
+          "size": 1597,
+          "type": "ExportBundleData"
+        },
+        {
+          "chunk_id": "4d431dffca517fb400000002",
+          "container": "PUKEY_GODDESS_SHOT_TRICK-Windows",
+          "path": "../../../PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Audio/Voice/BATTLE_BOTTLE_PHASE000_450.ubulk",
+          "size": 27833,
+          "type": "BulkData"
+        },
+        {
+          "chunk_id": "cfb4a73ba3c0dc4a00000001",
+          "container": "PUKEY_GODDESS_SHOT_TRICK-Windows",
+          "path": "../../../PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/EventScript/Search/CS_Search_DoorToToilet.uasset",
+          "size": 1089,
+          "type": "ExportBundleData"
+        },
+        {
+          "chunk_id": "f26d1a629657eb4200000001",
+          "container": "PUKEY_GODDESS_SHOT_TRICK-Windows",
+          "path": "../../../PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Art/Enviroment/Prop/Texture/T_Picture05_C.uasset",
+          "size": 3746,
+          "type": "ExportBundleData"
+        },
+        {
+          "chunk_id": "6d0cc860761902d500000009",
+          "container": "PUKEY_GODDESS_SHOT_TRICK-Windows",
+          "path": "-",
+          "size": 29921,
+          "type": "ShaderCode"
+        }
+      ],
+      "total_chunk_bytes": 1314360749
+    },
+    "totals": {
+      "listed_chunk_bytes": 1317846607,
+      "listed_chunks": 5971
+    }
+  },
+  "pak": {
+    "cooked_package_entries": 0,
+    "entry_count": 4633,
+    "extensions": {
+      ".bin": 2,
+      ".brk": 12,
+      ".cfu": 1,
+      ".dict": 5,
+      ".icu": 4,
+      ".ini": 70,
+      ".locmeta": 4,
+      ".locres": 49,
+      ".mp4": 85,
+      ".nrm": 3,
+      ".png": 429,
+      ".res": 3438,
+      ".stinfo": 2,
+      ".svg": 345,
+      ".tps": 3,
+      ".ttf": 15,
+      ".ufont": 32,
+      ".uplugin": 132,
+      ".upluginmanifest": 1,
+      ".uproject": 1
+    },
+    "info": {
+      "compression": "Oodle",
+      "encrypted_index": false,
+      "encryption_guid": "00000000000000000000000000000000",
+      "file_entries": 4633,
+      "mount_point": "../../../",
+      "path_hash_seed": "0C0D6196",
+      "version": "V11",
+      "version_major": "Fnv64BugFix"
+    },
+    "top_level_dirs": {
+      "Engine": 4495,
+      "PUKEY_GODDESS_SHOT_TRICK": 138
+    }
+  },
+  "schema": 1,
+  "source": {
+    "global_utoc": "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/global.utoc",
+    "main_utoc": "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.utoc",
+    "pak": "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.pak"
+  },
+  "tool_versions": {
+    "repak": "repak_cli 0.2.3",
+    "retoc": "retoc_cli 0.1.5"
+  },
+  "wrapper_version": "1.0.0"
+}
