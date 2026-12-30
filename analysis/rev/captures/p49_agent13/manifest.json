@@ -1,0 +1,39 @@
+{
+  "schema": "dgps4.p49_agent13_bundle/1",
+  "created_utc": "2026-12-30T13:06:38.275Z",
+  "generator": "tools/rev/capture/p49_agent13_bundle.py",
+  "files": [
+    {
+      "path": "refs_p02_4x4.json",
+      "bytes": 703748,
+      "sha256": "cb01e51ec563a536c0bb2a63fee6b2e55de3ea0300b68887dd571820b7c54a94"
+    },
+    {
+      "path": "run1/anchors.json",
+      "bytes": 430774,
+      "sha256": "37c5d7c203979fdd419493befad4de57bd7d6d2ea7f323d5f6def6d6a5539104"
+    },
+    {
+      "path": "run1/env.json",
+      "bytes": 1939,
+      "sha256": "7b99fa66069f2dbc498f375ed9f8b37c08e85fd26c2ad3573d713a4902b9b5d7"
+    },
+    {
+      "path": "run1/shots.sha256",
+      "bytes": 15129,
+      "sha256": "6bf611b8431fbf8df460ed9dcdf1ae36284387a22c28b4a823fdb5d58e6ee590"
+    },
+    {
+      "path": "run1/summary.json",
+      "bytes": 14821,
+      "sha256": "898e627c99e77c5ec509279268bf70013ca9397771acf135f79ece0aab162759"
+    },
+    {
+      "path": "run1/trace.jsonl",
+      "bytes": 108234,
+      "sha256": "65f530adc2df7035cc10f6b0fd87021f9532e11e4914e9fbf82fdc875cc8a1c1"
+    }
+  ],
+  "total_bytes": 1274645,
+  "file_count": 6
+}

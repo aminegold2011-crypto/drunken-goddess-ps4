@@ -1,0 +1,493 @@
+{
+  "schema": "dgps4.p49_agent13_summary/1",
+  "run": "run1",
+  "analyzed_utc": "2026-12-30T13:06:38.243Z",
+  "driver": {
+    "name": "p49_agent13_continue.py",
+    "argv0": "C:\\dgps4-a13\\repo\\tools\\rev\\capture\\p49_agent13_continue.py",
+    "sha256": "f9c4841a3f5651222257388bec0da3912f4bbfd2b3bebd45f8681e828f6a0f11"
+  },
+  "status": "ok",
+  "error": null,
+  "shot_count": 91,
+  "input_count": 68,
+  "input_counts": {
+    "key": 8,
+    "click": 57,
+    "hold": 3
+  },
+  "input_modes": {
+    "sendinput": 68
+  },
+  "max_shot_bytes": 877399,
+  "total_png_bytes": 55531275,
+  "trace_records": 191,
+  "anchors_ok": [
+    "bar_round1_turn1",
+    "continue_explore",
+    "deception_cards",
+    "drink_select",
+    "explore_walk",
+    "final_explore",
+    "level_popup",
+    "level_stats_screen",
+    "pause_menu",
+    "post_round_explore",
+    "search_talk",
+    "search_talk_c4",
+    "settings_general",
+    "settings_language",
+    "title_after_autosave",
+    "title_continue",
+    "to_title_confirm"
+  ],
+  "anchors_failed": [],
+  "anchors_missing": [],
+  "post_round_autosave": true,
+  "post_saves": {
+    "GameData.sav": {
+      "size": 4087,
+      "sha256": "c6a55c3d82af10dfce6528f2aafb15acbf80ca254323f236838c7c0de06b3dca",
+      "mtime_ns": 1798635584777043000
+    },
+    "SystemData.sav": {
+      "size": 1866,
+      "sha256": "7f28e2308ec9b68e2b4735bce0e1529629639698708b70d2e517e0a81c67bcb0",
+      "mtime_ns": 1798633695749612400
+    }
+  },
+  "save_growth": {
+    "game_pre": 2190,
+    "game_post": 4087,
+    "game_post_sha256": "c6a55c3d82af10dfce6528f2aafb15acbf80ca254323f236838c7c0de06b3dca"
+  },
+  "env_core": {
+    "host": "runnervm4wwbs",
+    "windows": "Windows-2022Server-10.0.20348-SP0",
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "screen": [
+      1024,
+      768
+    ],
+    "game_args": "-windowed -ResX=960 -ResY=540 -d3d11 -AllowSoftwareRendering -nosplash",
+    "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "exe_bytes": 151393064,
+    "seed_game_sha256": "03258026aa95d6279052c046d9e54fd169d243c592f564df1a4900935fae9193",
+    "seed_game_bytes": 2190,
+    "seed_system_sha256": "7f28e2308ec9b68e2b4735bce0e1529629639698708b70d2e517e0a81c67bcb0",
+    "seed_system_bytes": 1866,
+    "refs_sha256": "cb01e51ec563a536c0bb2a63fee6b2e55de3ea0300b68887dd571820b7c54a94",
+    "captured_utc": "2026-12-30T12:34:51.946Z"
+  },
+  "key_shots": [
+    {
+      "file": "shots/002_title_continue.png",
+      "name": "002_title_continue.png",
+      "sha256": "7a1670e9d3ef412485b5e006dd92f91fdb6c4748f3f5af3f0fcb490f55f30cab",
+      "bytes": 558074,
+      "width": 960,
+      "height": 540,
+      "tag": "title_continue",
+      "luma": 40.278,
+      "nonblack_pct": 94.383,
+      "nearest": "139_title_after_save_b.png",
+      "nearest_score": 0.08821,
+      "published_b64": false
+    },
+    {
+      "file": "shots/014_bar_resumed.png",
+      "name": "014_bar_resumed.png",
+      "sha256": "354fe5b8d5bf35d84bbb83a0269fc039e8c2fde30471622d920d05bb8f5de5a6",
+      "bytes": 715050,
+      "width": 960,
+      "height": 540,
+      "tag": "bar_resumed",
+      "luma": 68.211,
+      "nonblack_pct": 91.014,
+      "nearest": "058_bar_viewhand.png",
+      "nearest_score": 0.064599,
+      "published_b64": false
+    },
+    {
+      "file": "shots/057_post_round_pause.png",
+      "name": "057_post_round_pause.png",
+      "sha256": "b624cc75710a9b4d69880689045a3bd464452d14813de9b5087fe0f1402b18a8",
+      "bytes": 422589,
+      "width": 960,
+      "height": 540,
+      "tag": "post_round_pause",
+      "luma": 40.505,
+      "nonblack_pct": 86.374,
+      "nearest": "127_ingame_pause4.png",
+      "nearest_score": 0.005309,
+      "published_b64": false
+    },
+    {
+      "file": "shots/008_settings_general_b.png",
+      "name": "008_settings_general_b.png",
+      "sha256": "3a9d804ecb61a16f86d218931dc09f85a50422c26a7bed2dc2d5cac0cceecb65",
+      "bytes": 371742,
+      "width": 960,
+      "height": 540,
+      "tag": "settings_general_b",
+      "luma": 35.376,
+      "nonblack_pct": 72.886,
+      "nearest": "129_ingame_settings2.png",
+      "nearest_score": 0.034691,
+      "published_b64": false
+    },
+    {
+      "file": "shots/010_settings_language.png",
+      "name": "010_settings_language.png",
+      "sha256": "b036a4a67d2789eb10a3224b71e2a94e2448ede2c3aac53725e3e9f2673b9d13",
+      "bytes": 437733,
+      "width": 960,
+      "height": 540,
+      "tag": "settings_language",
+      "luma": 41.763,
+      "nonblack_pct": 91.872,
+      "nearest": "012_settings_language.png",
+      "nearest_score": 0.053302,
+      "published_b64": false
+    },
+    {
+      "file": "shots/024_drink_select.png",
+      "name": "024_drink_select.png",
+      "sha256": "9b85d97a774774afed880da429e2a3cb1ab49f756e65e946d6b9fe77ac2dd7a5",
+      "bytes": 752262,
+      "width": 960,
+      "height": 540,
+      "tag": "drink_select",
+      "luma": 55.304,
+      "nonblack_pct": 86.367,
+      "nearest": "086_drink_choose_mid.png",
+      "nearest_score": 0.069321,
+      "published_b64": false
+    },
+    {
+      "file": "shots/051_level_popup.png",
+      "name": "051_level_popup.png",
+      "sha256": "61ec609e7319d26db5d8e887beb1929e22680f3003d2b9635d33dc169eae6d98",
+      "bytes": 174067,
+      "width": 960,
+      "height": 540,
+      "tag": "level_popup",
+      "luma": 12.036,
+      "nonblack_pct": 26.526,
+      "nearest": "118_after_fade.png",
+      "nearest_score": 0.0,
+      "published_b64": false
+    },
+    {
+      "file": "shots/054_level_stats_screen_b.png",
+      "name": "054_level_stats_screen_b.png",
+      "sha256": "f3c64c477abfc2ab846bb71a0a3d648e80fc32e6096da4e188a20f1c04c69683",
+      "bytes": 225631,
+      "width": 960,
+      "height": 540,
+      "tag": "level_stats_screen_b",
+      "luma": 16.828,
+      "nonblack_pct": 40.454,
+      "nearest": "121_after_level_ok2.png",
+      "nearest_score": 0.0,
+      "published_b64": false
+    },
+    {
+      "file": "shots/055_post_round_explore.png",
+      "name": "055_post_round_explore.png",
+      "sha256": "4c8a0ec2369f7debca1a6b1f7cb67d63fe23e1fc4e60239f981df9a33522f187",
+      "bytes": 750894,
+      "width": 960,
+      "height": 540,
+      "tag": "post_round_explore",
+      "luma": 36.69,
+      "nonblack_pct": 85.111,
+      "nearest": "142_continue_load3.png",
+      "nearest_score": 0.230772,
+      "published_b64": false
+    },
+    {
+      "file": "shots/069_explore_deception.png",
+      "name": "069_explore_deception.png",
+      "sha256": "b6640753829b300814c883591c3c2156098d7a901376127036a1a0b0e5ffce58",
+      "bytes": 489097,
+      "width": 960,
+      "height": 540,
+      "tag": "explore_deception",
+      "luma": 36.548,
+      "nonblack_pct": 94.357,
+      "nearest": "144_deception_click_b.png",
+      "nearest_score": 0.00071,
+      "published_b64": false
+    },
+    {
+      "file": "shots/061_to_title_confirm.png",
+      "name": "061_to_title_confirm.png",
+      "sha256": "c1a1cfd6c79901c1b27768e43a7702f9917777b84ca33c9aaa92c6a735dc3fa2",
+      "bytes": 175671,
+      "width": 960,
+      "height": 540,
+      "tag": "to_title_confirm",
+      "luma": 11.94,
+      "nonblack_pct": 20.384,
+      "nearest": "137_to_title_dlg_b.png",
+      "nearest_score": 0.001019,
+      "published_b64": false
+    },
+    {
+      "file": "shots/064_title_after_autosave.png",
+      "name": "064_title_after_autosave.png",
+      "sha256": "85a5779185620c498c187c03724d5037502b6de4461b0ed64c51a7111a63b316",
+      "bytes": 541610,
+      "width": 960,
+      "height": 540,
+      "tag": "title_after_autosave",
+      "luma": 41.227,
+      "nonblack_pct": 94.371,
+      "nearest": "139_title_after_save_b.png",
+      "nearest_score": 0.078704,
+      "published_b64": false
+    },
+    {
+      "file": "shots/065_continue_explore.png",
+      "name": "065_continue_explore.png",
+      "sha256": "6f6f701b116aeb5c1d935029668c36284505152af7cdea62f7ecc669f10b3b78",
+      "bytes": 683830,
+      "width": 960,
+      "height": 540,
+      "tag": "continue_explore",
+      "luma": 37.166,
+      "nonblack_pct": 89.475,
+      "nearest": "142_continue_load3.png",
+      "nearest_score": 0.02071,
+      "published_b64": false
+    },
+    {
+      "file": "shots/073_explore_w2.png",
+      "name": "073_explore_w2.png",
+      "sha256": "6c70dee3adccd96e48050a87f85b60cded01641d8e7bfbb335841fc8dd934ef7",
+      "bytes": 735001,
+      "width": 960,
+      "height": 540,
+      "tag": "explore_w2",
+      "luma": 42.672,
+      "nonblack_pct": 86.92,
+      "nearest": "149_explore_w3.png",
+      "nearest_score": 0.027068,
+      "published_b64": false
+    },
+    {
+      "file": "shots/078_search_talk.png",
+      "name": "078_search_talk.png",
+      "sha256": "fa1e464bf74e4aeafeae0f429f961608d26dea1db4fb1a291e41f225ea88f942",
+      "bytes": 709211,
+      "width": 960,
+      "height": 540,
+      "tag": "search_talk",
+      "luma": 72.597,
+      "nonblack_pct": 91.71,
+      "nearest": "152_search_talk_d1.png",
+      "nearest_score": 0.07037,
+      "published_b64": false
+    },
+    {
+      "file": "shots/082_search_talk_c4.png",
+      "name": "082_search_talk_c4.png",
+      "sha256": "4e059209463d85349fdf61e630d60f8ebf563cd81c43d11ffd1be235cb5c34af",
+      "bytes": 687395,
+      "width": 960,
+      "height": 540,
+      "tag": "search_talk_c4",
+      "luma": 45.462,
+      "nonblack_pct": 90.001,
+      "nearest": "157_search_talk_c4.png",
+      "nearest_score": 0.017377,
+      "published_b64": false
+    },
+    {
+      "file": "shots/091_final_explore.png",
+      "name": "091_final_explore.png",
+      "sha256": "da6f140a900f51e102ce4b2d3e010712e82f22de64bbae8dc9aaf382b29849ff",
+      "bytes": 749586,
+      "width": 960,
+      "height": 540,
+      "tag": "final_explore",
+      "luma": 34.069,
+      "nonblack_pct": 82.729,
+      "nearest": "142_continue_load3.png",
+      "nearest_score": 0.069105,
+      "published_b64": false
+    }
+  ],
+  "coverage": [
+    {
+      "screen": "boot_to_title",
+      "evidence": [
+        {
+          "anchor": "title_continue",
+          "ok": true,
+          "file": "shots/002_title_continue.png",
+          "best_ref": "139_title_after_save_b.png",
+          "best_score": 0.08821
+        }
+      ],
+      "covered": true,
+      "note": "health notice -> splash -> title (Continue lit)"
+    },
+    {
+      "screen": "language_select",
+      "evidence": [],
+      "covered": false,
+      "note": "NOT in seeded route (SystemData.sav present); owned by fresh-launch helpers agent-19/51/21"
+    },
+    {
+      "screen": "new_game_menu_nav",
+      "evidence": [
+        {
+          "anchor": "title_continue",
+          "ok": true,
+          "file": "shots/002_title_continue.png",
+          "best_ref": "139_title_after_save_b.png",
+          "best_score": 0.08821
+        },
+        {
+          "anchor": "to_title_confirm",
+          "ok": true,
+          "file": "shots/061_to_title_confirm.png",
+          "best_ref": "137_to_title_dlg_b.png",
+          "best_score": 0.001019
+        },
+        {
+          "anchor": "deception_cards",
+          "ok": true,
+          "file": "shots/069_explore_deception.png",
+          "best_ref": "144_deception_click_b.png",
+          "best_score": 0.00071
+        }
+      ],
+      "covered": true,
+      "note": "seeded Continue + in-game pause/deception + Title confirm navigation"
+    },
+    {
+      "screen": "bar_round_drink",
+      "evidence": [
+        {
+          "anchor": "bar_round1_turn1",
+          "ok": true,
+          "file": "shots/014_bar_resumed.png",
+          "best_ref": "058_bar_viewhand.png",
+          "best_score": 0.064599
+        },
+        {
+          "anchor": "drink_select",
+          "ok": true,
+          "file": "shots/024_drink_select.png",
+          "best_ref": "086_drink_choose_mid.png",
+          "best_score": 0.069321
+        }
+      ],
+      "covered": true,
+      "note": "Level 1 Round 1 Turn 1 board + 3-glass drink choose"
+    },
+    {
+      "screen": "bar_round_skill_deck",
+      "evidence": [
+        {
+          "anchor": "bar_round1_turn1",
+          "ok": true,
+          "file": "shots/014_bar_resumed.png",
+          "best_ref": "058_bar_viewhand.png",
+          "best_score": 0.064599
+        }
+      ],
+      "covered": true,
+      "note": "Turn 2 board / View Hand skill card / Pick-a-Shot shots in trace tags"
+    },
+    {
+      "screen": "bar_round_fam",
+      "evidence": [],
+      "covered": false,
+      "note": "Fam Soule on bar board; dedicated Fam cut-in/trick owned by fresh-launch route"
+    },
+    {
+      "screen": "search_branch",
+      "evidence": [
+        {
+          "anchor": "search_talk",
+          "ok": true,
+          "file": "shots/078_search_talk.png",
+          "best_ref": "152_search_talk_d1.png",
+          "best_score": 0.07037
+        },
+        {
+          "anchor": "search_talk_c4",
+          "ok": true,
+          "file": "shots/082_search_talk_c4.png",
+          "best_ref": "157_search_talk_c4.png",
+          "best_score": 0.017377
+        }
+      ],
+      "covered": true,
+      "note": "E Talk dialogue ('Bottoms up.') + toast/search dialogue"
+    },
+    {
+      "screen": "result_screen",
+      "evidence": [
+        {
+          "anchor": "level_popup",
+          "ok": true,
+          "file": "shots/051_level_popup.png",
+          "best_ref": "118_after_fade.png",
+          "best_score": 0.0
+        },
+        {
+          "anchor": "level_stats_screen",
+          "ok": true,
+          "file": "shots/054_level_stats_screen_b.png",
+          "best_ref": "121_after_level_ok2.png",
+          "best_score": 0.0
+        }
+      ],
+      "covered": true,
+      "note": "LEVEL tutorial popup ('Autosave Complete') + LEVEL stats/OK"
+    },
+    {
+      "screen": "pause_settings",
+      "evidence": [
+        {
+          "anchor": "pause_menu",
+          "ok": true,
+          "file": "shots/057_post_round_pause.png",
+          "best_ref": "127_ingame_pause4.png",
+          "best_score": 0.005309
+        },
+        {
+          "anchor": "settings_general",
+          "ok": true,
+          "file": "shots/008_settings_general_b.png",
+          "best_ref": "129_ingame_settings2.png",
+          "best_score": 0.034691
+        },
+        {
+          "anchor": "settings_language",
+          "ok": true,
+          "file": "shots/010_settings_language.png",
+          "best_ref": "012_settings_language.png",
+          "best_score": 0.053302
+        }
+      ],
+      "covered": true,
+      "note": "in-round pause + settings General/Language; post-round pause/deception in trace"
+    },
+    {
+      "screen": "cutscene_video",
+      "evidence": [],
+      "covered": false,
+      "note": "opening/boot videos owned by fresh-launch helpers agent-19/51; seeded route has dialogue fades"
+    }
+  ],
+  "integrity_ok": true,
+  "full_run_ok": true,
+  "completeness_notes": [],
+  "problems": []
+}
