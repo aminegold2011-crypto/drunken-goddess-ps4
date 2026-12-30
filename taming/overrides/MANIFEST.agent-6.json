@@ -2,10 +2,10 @@
   "task": "tam02",
   "agent": "agent-6",
   "role": "helper",
-  "slice": "IL-recovery repair batch (incremental): Hstatus2Manager.cs, WRMY/Lobby/XwitterPage.cs; remaining assigned files in progress (DemoShowcase, LockerMiniGame/ChangingRoomManager, WRMY/Lobby/MeasureDatabasePage, WRMY/Lobby/MeasureDetailPage)",
+  "slice": "IL-recovery repair batch (incremental): Hstatus2Manager.cs, WRMY/Lobby/XwitterPage.cs, Hstatus1Manager.cs; remaining assigned files in progress (DemoShowcase, LockerMiniGame/ChangingRoomManager, WRMY/Lobby/MeasureDatabasePage, WRMY/Lobby/MeasureDetailPage)",
   "branch": "agent-6/help-tam02",
   "baseline": {
-    "description": "NEW IL-recovery export (Cpp2IL 1.0.11 + ILSpy 11.3) from GitHub Actions run 52768422933; integrated tree = owner checkpoint 3 (720b2fe) + merged helper overrides, 16,412 errors / 265 files (raw slice: Hstatus2 1 err, DemoShowcase 575, ChangingRoom 422, MeasureDatabase 126, MeasureDetail 394, Xwitter 57).",
+    "description": "NEW IL-recovery export (Cpp2IL 1.0.11 + ILSpy 11.3) from GitHub Actions run 52768422933; integrated tree = owner checkpoint 3 (720b2fe) + merged helper overrides, 16,412 errors / 265 files (raw slice: Hstatus2 1 err, Hstatus1 4, DemoShowcase 575, ChangingRoom 422, MeasureDatabase 126, MeasureDetail 394, Xwitter 57).",
     "run_id": 52768422933,
     "recovered_assembly": {
       "Assembly-CSharp.dll": 3724800,
@@ -19,11 +19,11 @@
     }
   },
   "integrated_after_agent6_overrides": {
-    "errors": 16354,
-    "files_with_errors": 263,
-    "delta_errors": -58,
-    "delta_files": -2,
-    "note": "Measured on integ3 = integ baseline + these overrides only (Hstatus2 -1, Xwitter -57)."
+    "errors": 16350,
+    "files_with_errors": 262,
+    "delta_errors": -62,
+    "delta_files": -3,
+    "note": "Measured on integ3 = integ baseline + these overrides only (Hstatus2 -1, Xwitter -57, Hstatus1 -4)."
   },
   "files": [
     {
@@ -106,6 +106,48 @@
       },
       "compile": {
         "errors_before": 57,
+        "errors_after": 0,
+        "warnings_after": 0,
+        "harness": "C:\\taming\\tools\\compile_acs.py on integrated tree copy (integ3), 388 files, 168 refs"
+      }
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/Hstatus1Manager.cs",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Hstatus1Manager.cs",
+      "action": "replace",
+      "bytes": 11837,
+      "sha256": "416d30079c98b5f3d1c0a79bf6ce2703a767e976cce8d8106c981d7b80ac1ac7",
+      "source_basis": "Reconstructed ILSpy-failed CollectRows (@06000165) and Cpp2IL-corrupted LastMasturbation (@06000166?) from raw Hstatus1Manager.il: real localized keys hstatus1.label.libido/last_masturbation/first_experience/sex_count/orgasm_count/creampie_count/oral_sex_count/oral_cum_count/cum_swallowing_count/anal_sex_count/anal_creampie_count/thoughts_on_sex/masturbation_count, hstatus1.libido_texts.0, hstatus1.sex_thought_texts.0, hstatus1.today_text/one_day_ago_text/days_ago_text/last_masturbation_format/experienced_text/virgin_text, hstatus1.masturbation_places.0/methods.0, status.times; real PlayerData fields (libidoLevel, masturbation, sexCount, orgasms, creampieCount, oralCount, oralCumCount, cumSwallowing, analExperience, analCumCount, sexThoughtStage, daysSinceArinArrived, lastMasturbationDay/Place/Method); clamp ranges, language fallback index 2, topGap 14/12 and local-function Add/Count semantics from IL. Rest of file unchanged from raw export (UpdateHstatus1/BuildRows). Fixed 4 compile errors (CS0161 CollectRows + 3 CS0030 casts).",
+      "hypotheses": [
+        "Add(label,value,paragraph,topGap) maps paragraph=true to StatusRowStyle.Stacked and false to StatusRowStyle.Inline; the struct initializer instructions were dropped by Cpp2IL so the exact style enum values are not present in IL.",
+        "Divider row between anal_creampie_count and thoughts_on_sex gets style=Divider and topGap=12f from surviving constants (ldc.i4 5 / float 12.0) preceding List<StatusRow>.Add.",
+        "LastMasturbation reads p.daysSinceArinArrived - p.lastMasturbationDay directly (the (nint)p < 0 flag is a Cpp2IL null-comparison artifact); today/one-day-ago/days-ago branches and place/method array clamping are per IL.",
+        "Language fallback: description/label arrays use [lang] if non-empty else [2]; Count(n) concatenates n.ToString() + StatusText.S(\"status.times\")[lang] (no fallback in Count IL).",
+        "CollectRows reads PlayerData directly from DataManager.instance.nowPlayer (IL shows ldsfld DataManager.instance -> ldfld nowPlayer with no visible null guard)."
+      ],
+      "raw_baseline": {
+        "path": "ExportedProject/Assets/Scripts/Assembly-CSharp/Hstatus1Manager.cs",
+        "bytes": 11939,
+        "sha256": "1f25128813621e4e1e395318b3703cc082fd60897c64158ca05babe00ed23bb9",
+        "recovery_markers": {
+          "dummy_class": 0,
+          "il_warn": 12,
+          "method_not_found": 0,
+          "note_decompiler_issue": 17,
+          "throw_null": 0,
+          "ilspy_failed": 1
+        }
+      },
+      "override_recovery_markers": {
+        "dummy_class": 0,
+        "il_warn": 4,
+        "method_not_found": 0,
+        "note_decompiler_issue": 6,
+        "throw_null": 0,
+        "ilspy_failed": 0
+      },
+      "compile": {
+        "errors_before": 4,
         "errors_after": 0,
         "warnings_after": 0,
         "harness": "C:\\taming\\tools\\compile_acs.py on integrated tree copy (integ3), 388 files, 168 refs"
