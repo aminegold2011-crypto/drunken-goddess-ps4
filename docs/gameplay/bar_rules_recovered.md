@@ -1413,7 +1413,10 @@ typed rank map (not export index order) is used. Localization keys `SYS_00TRK_*`
   cumulative hard `[0, 33, 71, 115, 165, 222, 286, 357, 436, 523, 619, 724, 838, 962, 1096, 1241, 1397, 1564, 1743, 1934]`. All recomputed by the model and asserted by the verifier.
 - **Typed rank maps cross-checked against model functions:** `DA_SkillItemV2_0001`, `DA_SkillItemV2_0003`, `DA_SkillItemV2_0004`, `DA_SkillItemV2_0005`, `DA_SkillItemV2_0006`, `DA_SkillItemV2_0007`, `DA_SkillItemV2_0008`, `DA_SkillItemV2_0009`.
 - **g01 generated include:** `python tools/gameplay/gen_bar_rules_data.py --check` reports
-  `up to date: src/gameplay/bar_rules_data.inc (64626 bytes, sha256 054251fc1f1d2df4ec3eee3e40a347849acfc50a64bc34b17e99d3a43a4c7917)`.
+  `up to date: src/gameplay/bar_rules_data.inc (64743 bytes, sha256 4877412047b17cd6436b841904e8d31162724515c527caf60d4f36885c3d0463)`
+  after the agent-21 typed rank-map source fix (10 header sources, including
+  `analysis/gameplay/bar_rules_blueprints.json`, sha256
+  `36a7d44326b37f25bee0f54087a6e9d8f1e45cc23fbfd20d3a05c85c83b5b320`).
   The generated include projects the same cooked data tables (`drinks`, `skill_items`, `fam_skills`,
   `main_game_rule`, `key_items`, `deck_templates`, `DT_PlayerLevelStatus`).
 
@@ -1472,7 +1475,7 @@ up to date: analysis/gameplay/bar_rule_vectors.json (119659 bytes, sha256 35c0c9
 up to date: analysis/gameplay/bar_rules_recovered.json (112216 bytes, sha256 8019f1124a2e1c5cb1165f2bad913bdc174a11a91af0f3a8c08d647e3b1beb39)
 PASS: units=24 resolved=6 partial=14 blocked=4 vectors=442 fns=64 signatures=66 blueprints=38 da_rank_maps=9 bp_sha256=36a7d44326b37f25
 unit vector counts: SKILL=32 U01=14 U04=23 U05=9 U06=43 U07=45 U08=11 U09=29 U11=13 U12=59 U13=12 U14=32 U15=6 U18=4 U19=26 U20=15 U21=19 U22=18 U23=26 U24=6
-up to date: src/gameplay/bar_rules_data.inc (64626 bytes, sha256 054251fc1f1d2df4ec3eee3e40a347849acfc50a64bc34b17e99d3a43a4c7917)
+up to date: src/gameplay/bar_rules_data.inc (64743 bytes, sha256 4877412047b17cd6436b841904e8d31162724515c527caf60d4f36885c3d0463)
 ~~~~
 
 `verify_bar_rules_recovered.py --check` also passes without `--exe` (structural/vector/data checks and

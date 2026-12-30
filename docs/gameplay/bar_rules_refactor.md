@@ -1,11 +1,14 @@
-# Host bar rules refactor (p71)
+# Host bar rules refactor (p71; p04-integrated status)
 
 Host-side bar/drink/skill rules for the wave-5 faithful port, covering
-`src/gameplay/bar_rules.{h,cpp}` and its runtime adapters. Clean-room
-`RuleHooks` are kept only where the original behavior is still unproven; every
-proven formula is a free function with a shipping-exe citation, a named
-evidence key, and vector tests. Every remaining hook and unknown is listed in
-the explicit blocker register (`unresolved_mechanics()` + `hook_registry()`).
+`src/gameplay/bar_rules.{h,cpp}` and its runtime adapters. Status at `edf747b`
+(p04 integrated): **18 unresolved mechanics** (U02, U03, U04, U05, U06, U07,
+U08, U09, U10, U12, U14, U16, U17, U18, U19, U20, U21, U24) and **6 resolved**
+(U01, U11, U13, U15, U22, U23). `RuleHooks` retains 11 `ActiveBlocked`
+bindings; 4 historical hooks were removed as `RemovedProven`. Every proven
+formula is a free function with a shipping-exe/Blueprint citation, a named
+evidence key, and vector tests; every remaining unknown is listed in
+`unresolved_mechanics()` + `hook_registry()`.
 
 ## Sources and verification chain
 
@@ -23,39 +26,60 @@ the explicit blocker register (`unresolved_mechanics()` + `hook_registry()`).
   `main_game_rule.json`, `key_items.json`, `deck_templates.json`,
   `tables/DT_PlayerLevelStatus.json`) and localized text under
   `analysis/gameplay/extracted/text/`.
-- Live fleet cross-check: p04/p05/p15/p39/p40 threads and DMs. At delivery
-  time only p39 had pushed a task branch (`agent-9/p39`). p07/p08 shared
-  provisional address notes in chat (player progression, Fam gauge/blessing
-  callbacks, drink asset offsets); these are **not** treated as delivered
-  evidence and do not change code or confidence.
+- p04 recovered rules and vectors (agent-3, branch `agent-3/p04`):
+  `analysis/gameplay/bar_rules_recovered.json` (112,216 B, sha256
+  `8019f1124a2e1c5cb1165f2bad913bdc174a11a91af0f3a8c08d647e3b1beb39`;
+  24 units = 6 resolved, 14 partial, 4 blocked) and
+  `analysis/gameplay/bar_rule_vectors.json` (119,659 B, sha256
+  `35c0c9b18b29d355dc94f8d65fa897aa6f91c22598fd3a09b342ade4995673f8`;
+  442 vectors = 159 p39 base + 283 p04 extension), 64 model functions,
+  66 exe signatures, 38 Blueprints, 9 `DA_SkillItemV2` rank maps.
+  Checked by `python tools\gameplay\verify_bar_rules_recovered.py --check`.
+- p05 recovered loop state machine (agent-16, task p05):
+  `analysis/gameplay/bar_state_machine_recovered.json` (328,429 B, sha256
+  `1608043810dbb0e3f57109af3b8605732d6ca0bdf855444eea49287619e34649`;
+  22 states, 42 transitions, Q1-Q8, 46 trace vectors, 870 validator checks).
+  Dossier: [`docs/gameplay/bar_state_machine_recovered.md`](bar_state_machine_recovered.md).
+- Delivered evidence integrated at `edf747b`: p39 (native base) and p04
+  (`bar_rules_recovered.json`, 442 vectors) drive this module; p05
+  (`bar_state_machine_recovered.json`) supersedes the legacy b05/b16 loop
+  labels in `session_controller.md` / `state_machine.md`. The p14 parity
+  corpus (agent-26 helper branch `agent-26/help-p15`:
+  `tools/gameplay/p15_bar_parity.py` + `tools/parity/goldens/p15/`, merge
+  pending) pins the p04/p05 vectors. Chat-only address notes remain
+  non-authoritative.
 
 The C++ test `bar_rules_p39_vectors_v001_v159` in `tests/test_bar_rules.cpp`
 hardcodes all 159 published input/output expectations (no runtime dependency on
 the p39 branch), and the implementation in `bar_rules.cpp` was cross-checked
-line-by-line against the p39 reference checker.
+line-by-line against the p39 reference checker. `bar_rules_p04_vector_parity`
+in `tests/test_bar_rule_vectors.cpp` executes the 442 committed p04 vectors
+against the C++ model functions.
 
 ## Hook model
 
 `RuleHooks` (in `src/gameplay/bar_rules.h`) is the narrow seam that remains for
 unproven behavior. `hook_registry()` classifies every member:
 
-- `ActiveBlocked` (12): still consulted at runtime because the full original
+- `ActiveBlocked` (11): still consulted at runtime because the full original
   behavior is not decoded. The binding names the owning `U` id and an evidence
   key that must be in that mechanic's `rule_ids`.
-- `RemovedProven` (3): historical clean-room hooks removed from `RuleHooks`;
+- `RemovedProven` (4): historical clean-room hooks removed from `RuleHooks`;
   the binding records the confirmed evidence key and the free function(s) that
   replaced them.
 
-`unresolved_mechanics()` holds the blocker register: 22 entries (U01-U10,
-U12, U14-U24). U11 and U13 were removed after their behavior was proven.
+`unresolved_mechanics()` holds the blocker register: 18 entries (U02-U10, U12,
+U14, U16-U21, U24). U01, U11, U13, U15, U22 and U23 are resolved and removed
+from the register.
 
-### Removed hooks (3)
+### Removed hooks (4)
 
 | Removed hook | Evidence key | Replaced by | Native evidence |
 |---|---|---|---|
+| `classify_drink` | `DRINK-CLASSIFY` | `drink_strength()`, `build_turn_glasses()`, `reference_resolve_transform()` | `InitDrinkDeckOption 0x144df1ff0`, predicate `0x144df2217` (`cmp dword [drink+0x4c],4; setge`); 12 drinks split 6 strong / 6 weak (p04 U01, 14 vectors) |
 | `divide_round` | `MULTIPLY-ALCO-EFFECT` | `multiply_alcohol_result()`, `random_percent_succeeds()` | `BP_DrinkResultEffect_MultiplyAlco` (`FTrunc(alcohol*0.5)` for `alcohol>0`, unchanged otherwise); `BP_SkillEffect_ReduceAlcoholResultRandom` roll 1..100, `RandomPercent >= roll` |
 | `clamp_intoxication` | `DRINKER-SET-CURRENT` | `clamp_intoxication()` | `SetCurrentAlcohol` tail `0x144dab010` (`edx>0 ? edx : 0`, `cmovg`); effect apply `0x144da9910` (`cmovs`) |
-| `femme_blessing_triggers` | `FEMME-TRIGGER` | `femme_trigger()`, `femme_blessing_record_update()`, `femme_bust()`, `femme_max_down()` | `BCS_FamSkillAbility_PlayerMaxDownUnlessStronger` `0x144dd55f0` (wrappers `0x144cf92b0` / `0x144cf96d0`); `AddMaxDownAndSetPlayerMax` `0x144deb260` |
+| `femme_blessing_triggers` | `FEMME-TRIGGER` | `femme_trigger()`, `femme_blessing_record_update()`, `femme_bust()`, `femme_max_down()` | `BCS_FamSkillAbility_PlayerMaxDownUnlessStronger` `0x144dd55f0` (wrappers `0x144dd5090` / `0x144dd50a0`); `AddMaxDownAndSetPlayerMax` `0x144deb260` |
 
 `femme_blessing_triggers` was the U11 hook. The proven comparator is
 `playerAcc <= famAcc` (tie and zero-zero inclusive), accumulated per epoch
@@ -66,9 +90,10 @@ available through `femme_blessing_record_update()`.
 
 ## Proven functions and rule -> evidence map
 
-All formulas below are transcribed from shipping-exe disassembly in p39's
-`bar_rules_functions.json` and covered by the 159 p39 vectors (V001-V159)
-unless noted.
+All formulas below are transcribed from shipping-exe/Blueprint evidence in
+p39 (`bar_rules_functions.json`, 159 base vectors V001-V159) and p04
+(`bar_rules_recovered.json`, 442 vectors total across 64 functions), unless
+noted; p04 vectors W001-W283 extend the base set.
 
 ### Drinker core (U05/U06/U13)
 
@@ -149,46 +174,58 @@ register. U20 remains for the unproven pieces: base max function
 `0x144e0a180`, the rule 0017 ability `+0x4e8` amount value (10 currently taken
 from localization) and max restore/reset callers.
 
-## Remaining blocker register (22 unresolved mechanics)
+### Resolved drink classification, rank payloads and levels (U01/U15/U22/U23)
+
+| Unit | Proven behavior | Evidence | Vectors |
+|---|---|---|---:|
+| U01 | strong iff `Alcohol >= 4`; `drink_strength()` | `InitDrinkDeckOption 0x144df1ff0`, predicate `0x144df2217` | 14 |
+| U15 | ClearCards rank 0..3 = 0/1/2/3 Check (`DA_SkillItemV2_0001`) copies | `BP_SkillEffect_ClearCards_C` Kismet + localization | 6 |
+| U22 | 0004 ranks 0..3 = 2/3/4/5 (rank0 CDO 2); 0008 = 100/50/25/10 (rank0 CDO 100) | typed rank maps + Kismet | 18 |
+| U23 | `CalcLevelForXP 0x144e07fb0`, cumulative thresholds from 20-row `DT_PlayerLevelStatus` | native + typed table | 26 |
+
+`classify_drink` no longer exists in `RuleHooks` and `build_turn_glasses()`
+uses the recovered `drink_strength()` directly (U01). U15/U22 typed rank
+defaults are emitted by `tools/gameplay/gen_bar_rules_data.py` and checked by
+the typed-data test `tests/gameplay/test_bar_rules_data_typed.py` (agent-21
+helper branch `agent-21/help-p15`) and the generated include drift check
+(`python tools\gameplay\gen_bar_rules_data.py --check`).
+
+## Remaining blocker register (18 unresolved mechanics)
 
 Every entry below is present in `unresolved_mechanics()` with evidence links;
-the next probe is recorded there and summarized here.
+the `p04 status` column reflects `analysis/gameplay/bar_rules_recovered.json`
+(4 blocked, 14 partial). The next probe is recorded there and summarized here.
 
-| U | Blocker | Active hook(s) | Reference policy still in code | Next probe |
-|---|---|---|---|---|
-| U01 | Strong/weak drink classification absent from typed data | `classify_drink` | deck build fails with `unresolved_id="U01"` when no hook | locate native/BP strong-weak determination; p08 chat notes dispute p39's `+0x48` interpretation (`bIsSpecial` vs strong bool), verify CDO/class defaults |
-| U02 | `RequiredFamAlcoholPercent=50` predicate | `fam_alcohol_percent_condition` | `fam_intox * 100 >= pct * fam_max` | disassemble `GA_FamSkillEffect_Astakila_C` / native Fam gate |
-| U03 | Transform RNG protocol, chaining, target unlock source | `resolve_transform` | catalog order, roll<rate, first wins, no chaining, target unlocked | trace draw transform step + writers of 0030/0040 unlock state |
-| U04 | Fam 0006 activation halving (Double-Fist halving is proven) | `fam_activation_halve` | `before / 2` | disassemble 0006 ability / check `MultiplyAlco` use |
-| U05 | Per-glass effect pipeline order (`0x144da9910` / `0x144cf5720`) | `resolve_alcohol_delta` | `pre_drink_delta*Fam multiplier + buffs`, 0013, halving | transcribe effect dispatch and compare ordering, esp. Water ignore flag and 0001/0002 |
-| U06 | Last Call reset/Overkill outcome mapping | `evaluate_bust` (only at proven `new>=max`) | 0014 reset `max-6`, Overkill at `new-max>=10` | trace `GA_MainGameState_Cheer`/`BustPlayer`/`BustBartender` and OverkillOnlyFinish |
-| U07 | Writers of `SoulSubsystem+0x2bc`, `MainGameSubsystem+0x47c/+0x488`; rule 0009 +20 hypothesis; PlayerProgress rank lookup | `effective_rank_thresholds` | +20 to Active skills when 0009 active | trace writers, disassemble `0x144e0b7f0` and `0x144dcefc0` |
-| U08 | Draw weight decay formula and Doping glass counter scope | `draw_weight` | `RandomDrawRate * 0.7^copies`; caller supplies `glasses_drunk` | disassemble draw weight function and `BP_SkillEffect_AddDrawCardByAlcoh_C` |
-| U09 | Hard-mode Fam combo weight semantics | `fam_rule_weight` | 1.0, or 2.0 for 0006 in hard combo pick | trace `SuggestChangeRules` / Fam selection |
-| U10 | Astaquila (`0120`) `bAlcoholFollowsBartender` sampling point | `resolve_base_abv` | `base = fam_intoxication` before multipliers | inspect `GA_FamSkillEffect_Astakila_C` and glass path |
-| U12 | Per-glass gauge steps/rule 0001 x2 caller, reset, blessing writer, cost inputs | `fam_rule_trigger` | `(0001 ? 2 : 1) * glasses`, threshold 3, remainder carry | decode `AddFamRuleGauge` callers, `ResetFamRuleGauge 0x144e106f0`, `SetFamDrinkBlessing 0x144df71b0`, cost helpers; provisional p08 chat leads: `OnBartenderDrinkedForFamRuleGauge 0x144df2fa0`, `OnBartenderDrinkedForBlessing 0x144df2f20` |
-| U14 | Glass sampling replacement/order/weights | `sample_drinks` | per-bucket weighted with replacement, strong slots first | trace `PlayDrinkToBoard` / shuffle |
-| U15 | Pukey Kiss 0009 ClearCards payload mismatch (raw 1/1/2/3 vs text 0/1/2/3) | none | `forced_check_cards` from localized text; `unresolved_id="U15"` | inspect `BP_SkillEffect_ClearCards_C` |
-| U16 | Unused main-rule features (search mode 4/5, self-destruct, disabled 0005/0016) | none | typed exposure only | trace `BCS_SearchModeSubsystem`, `GA_MainGameState_SearchMode`, asset enablement |
-| U17 | Buff card tick timing | none | `tick_buff_cards()` decrements by 1, caller chooses boundary | trace hand cleanup at turn boundaries |
-| U18 | Deck templates vs main-rule deck patterns | none | build uses `DrinkDeckPatterns`; templates lookup-only | find `DA_DeckTemplate00..03` references in `CustomDeck` |
-| U19 | Hand blocker targeting/cost (0012/0018/0019) | none | caller-supplied `HandBlockState` flags; precedence implemented | trace lock flags and Trick Tax cost |
-| U20 | Femme base max `0x144e0a180`, rule 0017 `+0x4e8` amount, max restore | none | `evaluate_femme_blessing()` applies `femme_max_down(max, 0, 10)` per call | decode `0x144e0a180`, read rule 0017 ability CDO, locate `Subsystem+0x644` writers |
-| U21 | Hard-mode `FamAlcoholMaxMultiplier` application; Last Call boundary/reset source | `evaluate_bust` | `new-max >= 10` Overkill, reset `max-6`; multiplier exposed to battle setup | trace `HardModifiers` reads, `IsFamOverkill` callers, `OverkillOnlyFinish` |
-| U22 | Zero-valued payload defaults for 0004 Lv.1 and 0008 Lv.1 | none | 0004 mult 2, 0008 speed 100%; `unresolved_id="U22"` | compare cooked effect subobject exports with blueprint CDO |
-| U23 | Level XP threshold accumulation and hard-mode column selection | none | `find_level_for_xp` assumes cumulative thresholds | trace `BCS_PlayerProgressSubsystem` level-up and hard column; p07 chat reports `CalcLevelForXP 0x144e07fb0` etc. (provisional) |
-| U24 | Hand-rewrite effects 0007/0015/0016 | none | flags only; no invented hand rewrite | trace `GA_FamSkillEffect_Hangover_C` / `ChangeAllTricksRandom` |
+| U | p04 status | Blocker | Active hook(s) | Reference policy still in code | Next probe |
+|---|---|---|---|---|---|
+| U02 | blocked | `RequiredFamAlcoholPercent=50` predicate | `fam_alcohol_percent_condition` | `fam_intox * 100 >= pct * fam_max` | Comparison/rounding code not located; find the `RequiredFamAlcoholPercent` consumer (Fam selection/activation, e.g. `SelectRandomFamSkillItem 0x144df6270` / `ApplyFamSkill` chain) and confirm which alcohol value is compared |
+| U03 | partial | Transform RNG protocol, chaining, target unlock source | `resolve_transform` | catalog order, roll<rate, first wins, no chaining, target unlocked | Roll site/RNG/order and min-rate/base-rate interaction; disassemble the consumer of `DrinkTransformRules`/`Modifier` and the unlock-drink writer |
+| U04 | partial | Fam 0006 activation halving (Double-Fist roll/multiply is proven: `ReduceAlcoholResultRandom`, `BP_DrinkResultEffect_MultiplyAlco`) | `fam_activation_halve` | `before / 2` | Disassemble 0006 ability / find callers of `GetApplyResultToAlcohol`; confirm whether `GA_FamSkillEffect_Astakila` applies `MultiplyAlco` during Fam drinks |
+| U05 | partial | Per-glass effect pipeline order (`0x144da9910` / `0x144cf5720`); `delta = clamp(trunc(f32(alcohol)*f32(mult)), -99, 99)` proven at `0x144daa870`/`0x144da9b50`, effect hook payload semantics open | `resolve_alcohol_delta` | `pre_drink_delta*Fam multiplier + buffs`, 0013, halving | Enumerate cooked `BCS_DrinkResultEffect` subclasses, match `status+0x50/+0x58` payloads to the dispatch at `0x144cf5720`, verify with CDO dumps |
+| U06 | partial | CanDrink/IsBustable/IsBusted/overflow/percent/WouldBust/state thresholds proven (`0x144cf6d30`, `0x144cf8d00`, `0x144cf8d30`, `0x144cf7770`, `0x144cf77a0`); Last Call reset/Overkill outcome mapping and effect hooks/TP mapping open | `evaluate_bust` (only at proven `new>=max`) | 0014 reset `max-6`, Overkill at `new-max>=10` | Decode `BCS_DrinkResultEffect` hook dispatch (+0x50/+0x58/transform 0x144cf5720), trace `GA_MainGameState_Cheer`/`BustPlayer`/`BustBartender` and `OverkillOnlyFinish` |
+| U07 | partial | `FillRankRequiredAlcohol 0x144dcfc10`, `GetEffectiveTrickRank 0x144dce5f0`, `GetEffectiveRequiredAlcohol 0x144dce860` proven; caller weights/base/offset and rule 0009 writer open | `effective_rank_thresholds` | +20 to Active skills when 0009 active | Trace callers of `0x144dcfc10` (`0x144ded680`, skill getters) and the `SoulSubsystem+0x2bc`/`MainGameSubsystem+0x47c/+0x488` writers |
+| U08 | partial | Doping 0007 first-update unbind + `BCS_DrawCardEffect_Random` resolved; draw-decay formula (`HandCountDrawDecay`/`RandomDrawRate`) and Doping glass counter/LastDrink reset scope open | `draw_weight` | `RandomDrawRate * 0.7^copies`; caller supplies `glasses_drunk` | Disassemble `DrinkerStatusComponent::GetLastDrink`/`Drink` and the draw-weight consumer of pool builder `0x144dee180` |
+| U09 | partial | Hard-mode Fam combo weight semantics; `FamWeightScale 0x144ded240` modes 0/1/2, chance gate `0x144df6558`, weighted picker `0x144df35a0` proven; selector construction/fallback open | `fam_rule_weight` | 1.0, or 2.0 for 0006 in hard combo pick | Disassemble selector construction (progress +0x138), `0x144df35a0`/`0x144df3e30`, enumerate `EBCS_FamSkillWeightScaling` and add chance-edge vectors |
+| U10 | blocked | Astaquila (`0120`) `bAlcoholFollowsBartender` sampling point | `resolve_base_abv` | `base = fam_intoxication` before multipliers | Find the native consumer of `bAlcoholFollowsBartender` and `RequiredFamAlcoholPercent`; verify whether the Fam snapshot occurs before/after halving |
+| U12 | partial | Per-glass gauge steps/rule 0001 x2 caller, reset, blessing writer, cost inputs; `fam_gauge_max/add`, blessing, `round_scaled_cost` formulas proven | `fam_rule_trigger` | `(0001 ? 2 : 1) * glasses`, threshold 3, remainder carry | Decode cooked BP effects referencing `FamRuleGauge` and the bartender-drink callbacks (`OnBartenderDrinkedForFamRuleGauge 0x144df2fa0`); add vectors against live deck ordering |
+| U14 | partial | Glass sampling replacement/order/weights; pattern filter/`RandRange 0x141ea8830`/strong-then-weak/cumulative pick/fallback proven; pool internals open | `sample_drinks` | per-bucket weighted with replacement, strong slots first | Disassemble `0x144dee180`, determine TMap bucket ordering and decode `0x144dea9a0` options-key builder |
+| U16 | blocked | Unused main-rule features (search mode 4/5, self-destruct, disabled 0005/0016) | none | typed exposure only | Search cooked assets/FNames for `SearchMode`/`SelfDestruct`/`TrickCancel`; inspect rule 0003 effect objects |
+| U17 | blocked | Buff card tick timing and expiry semantics | none | `tick_buff_cards()` decrements by 1, caller chooses boundary | Tail-resolve AddBuff/AddActive/Reset wrappers, disassemble impls, inspect callers of `ResetCurrentTurn 0x144d27360`/`End 0x144d1da30` |
+| U18 | partial | Deck templates vs main-rule deck patterns; `InitDrinkDeckTemplates 0x144df22f0` copies templates to MS+0x1c8; selection/sampling reader open | none | build uses `DrinkDeckPatterns`; templates lookup-only | Find readers of MS+0x1c8 and disassemble the template picker; compare with rule+0x1a8 pattern selection |
+| U19 | partial | Hand blocker targeting/cost (0012/0018/0019); `CanUseTrick 0x144ded680` reason ordering, `GetTrickUseCoinCost 0x144df1b70`, `SetTrickUseRestriction 0x144df76a0` proven; helper `0x144deed80` open | none | caller-supplied `HandBlockState` flags; precedence implemented | Disassemble `0x144deed80` and `0x144dce9d0`; map restriction fields (`bRequirePlayerAlcoholAtLeastBartender`, `bLockToFirstUsedSkillItemID`, `RequiredAlcoholAddition`, `TrickUseCoinCost`) into MS+0x478 |
+| U20 | partial | Femme base max `0x144e0a180`/`0x144e07e80` sum/cap, `femme_max_down 0x144deb260`, `FindPlayerProgress 0x144df17e0` proven; rule 0017 `+0x4e8` amount/writers open | none | `evaluate_femme_blessing()` applies `femme_max_down(max, 0, 10)` per call | Find xrefs writing player status +0x23c/+0x240 and progress +0x2b0/+0x248; read rule 0017 ability CDO; locate `Subsystem+0x644` writers |
+| U21 | partial | Hard-mode `FamAlcoholMaxMultiplier` application; `IsFamOverkill 0x144df26b0` conditions/threshold item `+0xec`, cost `0x144ded2b0` proven; Last Call boundary/reset source open | `evaluate_bust` | `new-max >= 10` Overkill, reset `max-6`; multiplier exposed to battle setup | Disassemble `0x144deb5f0`, find callers of `0x144ded2b0`, scan xrefs for `OverkillAlcoholMargin`/`OverkillCoinPerAlcohol`, decode rule 0014 / `OverkillOnlyFinish` cooked effects |
+| U24 | partial | Hand-rewrite effects 0007/0015/0016; `LockRandomTrickType 0x144dd2a20` gate `0x1448810c0`, lock id MS+0x528, seal `0x144df74b0`, Dedup MS+0x518 proven; helper internals open | none | flags only; no invented hand rewrite | Disassemble `0x144dd00d0` and `0x1448810c0`; xref wrapper `0x144cf83a0` and MS+0x528 writers; confirm `BCS_FamSkillAbility_LockRandomTrickType` ordering |
 
-### Active hooks (12)
+### Active hooks (11)
 
-`classify_drink` (U01, `DECK-DRAW`), `fam_alcohol_percent_condition` (U02,
-`FAM-ELIGIBILITY`), `resolve_transform` (U03, `TRANSFORM`),
-`fam_activation_halve` (U04, `FAM-ACTIVATE`), `resolve_alcohol_delta` (U05,
-`GLASS-DELTA`), `evaluate_bust` (U06, `BUST`), `effective_rank_thresholds`
-(U07, `SKILL-REQUIREMENT`), `draw_weight` (U08, `SKILL-DRAW`),
-`fam_rule_weight` (U09, `FAM-SELECT`), `resolve_base_abv` (U10,
-`GLASS-ABV`), `fam_rule_trigger` (U12, `FAM-GAUGE`), `sample_drinks` (U14,
-`DECK-DRAW`).
+`fam_alcohol_percent_condition` (U02, `FAM-ELIGIBILITY`),
+`resolve_transform` (U03, `TRANSFORM`), `fam_activation_halve` (U04,
+`FAM-ACTIVATE`), `resolve_alcohol_delta` (U05, `GLASS-DELTA`),
+`evaluate_bust` (U06/U21, `BUST`), `effective_rank_thresholds` (U07,
+`SKILL-REQUIREMENT`), `draw_weight` (U08, `SKILL-DRAW`), `fam_rule_weight`
+(U09, `FAM-SELECT`), `resolve_base_abv` (U10, `GLASS-ABV`), `fam_rule_trigger`
+(U12, `FAM-GAUGE`), `sample_drinks` (U14, `DECK-DRAW`).
 
 Hook tests in `bar_rules_evidence_and_transitions` enforce that each
 `ActiveBlocked` binding names an existing unresolved id and that its evidence
@@ -197,37 +234,57 @@ binding must point to a `Confirmed` evidence entry.
 
 ## Test coverage
 
-- `tests/test_bar_rules.cpp`: 18 test functions. New/expanded:
-  - `bar_rules_p39_vectors_v001_v159`: all 159 p39 vectors across 23 functions
-  - `bar_rules_femme_state_machine`: epoch reset, per-epoch latch (consumed
-    even when `playerAcc > famAcc`), saturating int32 accumulation, zero/tie
-    triggers, negative accumulation, cumulative max-down wiring
-  - updated blocker register counts (22 unresolved, 15 hook bindings: 12
-    active + 3 removed), removed-hook assertions
-  - expanded glass halving/buff/Water cases
-- `tests/test_bar_runtime.cpp`: hook pass-through updated from removed
-  `divide_round` to the remaining `fam_activation_halve` (rule 0006) hook;
-  U08/U10 and Femme runtime tests unchanged and passing.
+- `tests/test_bar_rules.cpp`: 18 `DG_TEST` functions at `edf747b`, plus
+  `tests/test_bar_rule_vectors.cpp` (1 `DG_TEST`), built together as
+  `dg_bar_rules_tests` (19 test cases; agent-38 independently observed 19/19
+  test cases PASS in helper report `reports/helpers/p15-agent-38.md` on branch
+  `agent-38/help-p15`). Covers 159 p39
+  vectors, p04 442 vectors across 64 functions, Femme state machine, blocker
+  register (18 unresolved / 15 hook bindings = 11 active + 4 removed),
+  removed-hook assertions (including `classify_drink`), U01 `Alcohol >= 4`
+  classification, U15 ClearCards payloads, U22 defaults, U23 XP thresholds.
+- `tests/test_bar_runtime.cpp`: 7 `DG_TEST` functions (`dg_bar_runtime_tests`,
+  7/7 per agent-38); hook pass-through uses remaining `fam_activation_halve`
+  (U04); U08/U10/Femme runtime tests.
+- p14 parity corpus (agent-26 helper branch `agent-26/help-p15`, merge
+  pending): `tools/parity/goldens/p15/` and `tools/gameplay/p15_bar_parity.py`
+  pin 442 bar-rule + 46 state-machine vectors; run
+  `python tools\gameplay\p15_bar_parity.py check` when merged.
+- Python recovered-model checks: `python tools\gameplay\verify_bar_rules_recovered.py --check`
+  (PASS: units=24 resolved=6 partial=14 blocked=4 vectors=442 fns=64
+  signatures=66 blueprints=38 da_rank_maps=9) and
+  `python tools\gameplay\bar_state_machine\validate_bar_state_machine.py`
+  (checks=870 failures=0 transitions=42 vectors=46/46 cites=153 anchors=30
+  scripts=29 commands=774).
 
 ## Handoff / next steps
 
-1. U12 is the highest-leverage remaining bar mechanic: decode callers of
-   `AddFamRuleGauge 0x144deb110` (including the rule 0001 x2 multiplier and
-   turn boundary) and `OnBartenderDrinkedForFamRuleGauge 0x144df2fa0`, then
-   replace the `advance_fam_rule_gauge()` reference remainder policy with
-   `fam_gauge_add()`/`fam_gauge_max()` and remove `fam_rule_trigger`.
-2. U05 ordering on `0x144da9910`/`0x144cf5720` is next for
-   `resolve_glass_intoxication()`; once the effect dispatch order is decoded,
-   remove `resolve_alcohol_delta`.
-3. U06/U21: callers of `IsFamOverkill 0x144df26b0`, `OverkillOnlyFinish`, and
-   `HardModifiers.FamAlcoholMaxMultiplier` will resolve Last Call reset and
-   enable `evaluate_bust` removal.
-4. U20 needs the rule 0017 ability CDO `+0x4e8` value and base max
+1. Remaining bar blockers are tracked in `analysis/gameplay/bar_rules_recovered.json`:
+   4 blocked (U02, U10, U16, U17) and 14 partial. Highest-leverage remaining
+   items: U12 call-site wiring (decode `AddFamRuleGauge`/`OnBartenderDrinkedForFamRuleGauge`
+   callers, wire `fam_gauge_add()`/`fam_gauge_max()`, remove `fam_rule_trigger`),
+   U05 effect dispatch ordering, and U06/U21 Last Call/Overkill callers.
+2. p04/p05 are delivered and p04 is integrated at `edf747b`; do not ask them
+   to publish. Track p05 blockers `B-Q3-EXTERNAL-CALLERS`,
+   `B-T29-BLUEPRINT-ENDING-TRIGGER`, `B-UFS-STARTSEARCHMODE-COMMAND` and
+   `B-HELPER-SYMBOLS` in `analysis/gameplay/bar_state_machine_recovered.json`.
+   p14 parity and agent-15/38 reports are separate evidence, not chat-only
+   leads.
+3. U20 needs the rule 0017 ability CDO `+0x4e8` value and base max
    `0x144e0a180`; then `evaluate_femme_blessing()` should use the cumulative
    `+0x644` state via `femme_blessing_record_update()` and
    `femme_max_down(base, cumulative, amount)` instead of per-call cumulative 0.
-5. p04/p05/p07/p08/p15/p40 should publish branches; re-check their delivered
-   JSON/dossiers and update U01/U02/U03/U08/U09/U10/U14/U23 and U12 leads when
-   evidence lands. Do not treat chat-only addresses as confirmed evidence.
-6. Re-run `ninja -C C:\dgps4-a19\build\r21-full dg_bar_rules_tests
-   dg_bar_runtime_tests` and both test executables after any change.
+4. Do not treat chat-only addresses as confirmed evidence; every change to a
+   proven formula updates the p04/p05 vector files through the committed
+   generators (`tools/gameplay/gen_bar_rules_*.py`).
+5. Re-run the host test and drift checks after any change:
+
+   ```powershell
+   cmake --build <build-dir> --target dg_bar_rules_tests dg_bar_runtime_tests dg_gameplay_session_tests
+   .\<build-dir>\bin\dg_bar_rules_tests.exe
+   .\<build-dir>\bin\dg_bar_runtime_tests.exe
+   python tools\gameplay\verify_bar_rules_recovered.py --check
+   python tools\gameplay\gen_bar_rules_data.py --check
+   python tools\gameplay\bar_state_machine\validate_bar_state_machine.py
+   python tests\gameplay\test_bar_state_machine.py
+   ```
