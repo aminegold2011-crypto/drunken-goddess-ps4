@@ -34,6 +34,33 @@ python -m py_compile tools/rev/p45_save_probe.py
 
 The probe checks 99 raw code-byte anchors, 34 string anchors and 14 vtable slots directly against the PE image; no external Python packages are needed.
 
+Independent 2026-12-30 live reproduction (fresh `%LOCALAPPDATA%\PUKEY_GODDESS_SHOT_TRICK`, shipping exe launched with the same `-nullrhi -nosound -windowed -ResX=640 -ResY=360 -unattended` flags, stopped after 16 s):
+
+```text
+GameUserSettings.ini: 1932 B sha256 f438d2f362ed80b8a241dd9f55c06b0f3bc50960372c22af940ad368450cdda7 (exact match)
+UINavigation.ini:     9060 B sha256 1ebb2aef795b99213497c0bf13880278651fdb5cf1a7bfc27205bd336dd1660d
+Engine.ini:           not written under Saved/Config
+```
+
+Folded engine-layer helper probe (`origin/agent-34/help-p45` @ `c25c681`, cherry-picked at `85cf7cd`):
+
+```text
+python tools/rev/p45_agent34_probe.py --check --ini tests/rev/p45_agent34_vectors/GameUserSettings.capture.ini
+p45_agent34_probe: exe_sha256=9c657b78... size=151393064 anchors=34 thunk_table=92 functions=14 checks=217/217 status=pass
+capture: raw_bytes=1860 raw_sha256=cbb62c6e... canonical_bytes=1932 canonical_sha256=f438d2f3...
+
+python -m unittest tests.rev.test_p45_agent34_engine_settings -v
+Ran 11 tests ... OK
+```
+
+Cooked config extraction used to close the Engine.ini class-name gap:
+
+```text
+python tools/extract_pak_oodle.py --out <temp dir>
+DefaultEngine.ini: 31594 bytes sha256=ac22925ab4df4e7d8af1da520c006d22429ddb55fe28f8a6248a4077972c98f8 entry=0x106a4
+line 79: GameUserSettingsClassName = /Script/Bacchus.BCS_GameUserSettings
+```
+
 ## 2. `GameUserSettings.ini` format and real runtime capture
 
 ### 2.1 Real capture (confirmed)
@@ -88,10 +115,12 @@ The 1280x720/no-resolution capture differs from 640x360 only at lines 35–38 (`
 - Static engine-bootstrap helper `0x142895750` reads `Version` through config helper `0x141285720` (call at `0x142895834`).
 - At `0x142895841`: `83 7c 24 54 05 0f 85 ...` = `cmp dword [rsp+0x54], 5; jne skip`. Only `Version == 5` proceeds to display-setting reads (`bUseDesktopResolution`, `FullscreenMode`, `ResolutionSizeX/Y`, `DisplayID`, `DisplayIndex`, `bUseHDRDisplayOutput`) and applies them via `0x14283dca0` / `0x143058c60` / `0x1430570b0` and GEngine vtable `+0x78`/`+0xe0`.
 - The probe's `version_newer_6.ini` and `version_missing.ini` vectors model this explicitly: values still parse, but the version gate is `skip` (`schema_status` `newer` / `missing`).
+- The section read by the bootstrap is resolved dynamically: it reads `[/Script/Engine.Engine] GameUserSettingsClassName` from the Engine config file, defaults to `/Script/Engine.GameUserSettings`, and then reads `Version` and the remaining keys from the GameUserSettings config file under that resolved class section. Cooked `Config/DefaultEngine.ini` line 79 sets `GameUserSettingsClassName = /Script/Bacchus.BCS_GameUserSettings` (`pak` entry `0x106a4`, 31594 B, SHA-256 `ac22925ab4df4e7d8af1da520c006d22429ddb55fe28f8a6248a4077972c98f8`), which is why the live capture stores `Version=5` inside `[/Script/Bacchus.BCS_GameUserSettings]`. See section 2.8.
 
 ### 2.3 Config globals, path and base `UGameUserSettings` (confirmed/partial)
 
-- Config globals init `0x141289590`: `lea` wide `GameUserSettings` at `0x141289923`; stores FString data pointer into `0x148842fd0` (length/flags at `0x148842fd8`/`0x148842fdc`). These are BSS runtime-initialized, not file initial bytes.
+- Config globals init `0x141289590`: `lea` wide `GameUserSettings` at `0x141289923`; stores FString data pointer into `0x148842fd0` (length/flags at `0x148842fd8`/`0x148842fdc`). The same init sets the Engine config name global `0x148842f10` from `Engine` (`0x146956128`) at `0x141289797..0x1412897cb`. These are BSS runtime-initialized, not file initial bytes.
+- Full path composition (confirmed in section 2.8): `<base>Saved[_<sanitized -saveddirsuffix>]/Config/Windows/GameUserSettings.ini`.
 - Base path/flush helpers: `0x1411947c0` (saved base dir), `0x1412c9030` (AppendBaseDir), `0x141457c90` (config load), `0x14145e770` (config flush), `0x141287620` / `0x141285720` / `0x141284ab0` (config string/int/bool-like accessors).
 - `UGameUserSettings` vtable `0x146f10d60`, size `0x1a8`, ctor `0x142869ff0`.
 - `LoadSettings` `0x142890ae0` (vtable `+0x2e0`): calls config load `0x141457c90` at `0x142890cad`; reads `r.FullScreenMode` (`0x14692e7d8`) at `0x142890d22`; path pieces include `Windows`, `/`, `GGameUserSettingsIni`, `.ini` (`0x146955e74`).
@@ -223,6 +252,55 @@ Result: `1933` bytes, changed lines `[17, 18, 24]`, SHA-256 `e85a2b64b8362d898ac
 | `no_final_crlf.ini` | last blank line/CRLF removed -> lossless round-trip, last line has no EOL |
 
 Important distinction: these strict rejections are **p45 verifier policy** for deterministic testing of writer-produced files, not proven original-loader behavior for hand-edited files. The shipping exe's tolerance for BOM/invalid UTF-8/`1|0`/noncanonical IntPoint remains a blocker (`p45-o1`).
+
+### 2.8 Engine-level `UGameUserSettings` INI/config layer (folded from agent-34)
+
+Source: `analysis/rev/p45_agent34_engine_settings.json` (66660 B, SHA-256 `9cb0dc1e6a4bf8a13b0922e1a2fb7ba55a84a18ea1ad64265f9d941e24968b02`), `docs/rev/p45_agent34_engine_settings.md`, `tools/rev/p45_agent34_probe.py`, `tests/rev/test_p45_agent34_engine_settings.py`, `tests/rev/p45_agent34_vectors/` (15 bootstrap + 8 path policy vectors + LF-normalized capture copy), `reports/helpers/p45-agent-34.md`. Helper commit `c25c681` was cherry-picked to owner branch commit `85cf7cd`.
+
+#### Class-name indirection and static bootstrap `0x142895750`
+
+`0x142895750` is a static engine-bootstrap helper (278 instructions), not a `UGameUserSettings` virtual. It has exactly one direct `E8` caller, `0x144469513` inside startup function `0x1444692fa` ("System settings and cvar init").
+
+1. Calls `0x14288fbd0(0)` for lazy config setup.
+2. Builds section string `/Script/Engine.Engine` (`0x146eec058`) and preloads default class name `/Script/Engine.GameUserSettings` (`0x146eec070`).
+3. Reads `GameUserSettingsClassName` (`0x146eec090`) from the Engine config global `0x148842f10` via `GetString 0x141287620` at `0x142895798`.
+4. Uses the resolved class-name string as the section for all subsequent reads from the GameUserSettings config global `0x148842fd0` (empty string if the class name is empty; repeated select at `0x1428957ec`/`0x142895801`).
+5. Reads `Version` (`0x146957c18`, default `0`, `GetInt 0x141285720` at `0x142895834`). Gate at `0x142895839`/`0x142895841`: `found && Version == 5`; otherwise skips all seven display-key reads.
+6. Post-gate reads in order, with initialized missing-key defaults:
+
+| Key | Literal VA | Getter | Missing default |
+|---|---|---|---:|
+| `bUseDesktopResolution` | `0x146f11708` | Bool | `false` |
+| `FullscreenMode` | `0x146f11738` | Int | `1` |
+| `ResolutionSizeX` | `0x146f11758` | Int | dword `[0x14891f288]` |
+| `ResolutionSizeY` | `0x146f11778` | Int | dword `[0x14891f28c]` |
+| `DisplayID` | `0x146f11798` | String | empty FString |
+| `DisplayIndex` | `0x146f117b0` | Int | `-1` |
+| `bUseHDRDisplayOutput` | `0x146f117d0` | Bool | `false` |
+
+7. `FullscreenMode` normalization (`0x1428958a5..0x1428958bb`): raw `0 -> 0`, `1 -> 1`, any other value `-> 2`.
+8. Desktop-resolution fallback condition (`0x142895966..0x14289598e`): taken iff `bUseDesktopResolution && ResolutionSizeX == 0 && ResolutionSizeY == 0 && normalized FullscreenMode != 2`. It enumerates displays via `0x1415b5ff0`/`0x1415aa060`, substitutes selected display rect (`+0x30`/`+0x34`) or primary rect when index is out of range, and frees the list with `0x14159e000`.
+9. After merge point `0x142895a44` (always executed): calls `0x1430c7c80`; if true, checks cached cvar `r.HDR.EnableHDROutput` (`0x146f11800`) via GameEngine vtable `+0xe0` and calls `0x141f7d680(..., 0x3000000, ...)`; resolves display metrics; optionally calls `0x14283dca0` when the original `cl` arg is set; calls `0x143058c60(display_index)` and `0x1430570b0(X, Y, normalizedMode)`; calls GameEngine (`0x148808418`, lazy `0x1411a80a0`) vtable `+0x78` and `+0xe0`.
+
+**Class-name value proven from cooked config:** `Config/DefaultEngine.ini` line 79 under `[/Script/Engine.Engine]` contains `GameUserSettingsClassName = /Script/Bacchus.BCS_GameUserSettings`. The cooked file was independently extracted from pak entry `0x106a4` with `tools/extract_pak_oodle.py` (31594 B, SHA-256 `ac22925ab4df4e7d8af1da520c006d22429ddb55fe28f8a6248a4077972c98f8`) and matches `analysis/metadata/engine.json` (`engine_settings`) and `analysis/gameplay/boot_sequence.json`. The fresh live run wrote no `Engine.ini` under `Saved/Config`; the class name is cooked pak config, not a runtime override. This resolves agent-34's Engine.ini capture gap.
+
+#### Path composition and suffix sanitization
+
+`LoadSettings 0x142890ae0` and `SaveSettings 0x14289afd0` build:
+
+```text
+<base>Saved[_<sanitized-suffix>]/Config/Windows/GameUserSettings.ini
+```
+
+- `ProjectSavedDir 0x1412d3fd0`: takes base from `0x1412d41b0` (cached override `0x1412c8230` if non-empty, fallback `0x14119ff30`), appends wide `Saved` (`0x146957be8`) via `0x141163df0`, parses wide `-saveddirsuffix=` (`0x14695b7c0`) from the command line (`0x1412842c0` -> `0x1412dccd0`), sanitizes each `wchar_t` against whitelist `_0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz` (`0x14695b740`) using `wcschr 0x1467d6565`, removes invalid characters in place via `0x141176ec0`, and appends `_` (`0x1469285e4`) + suffix only if non-empty. Appends `/` (`0x146939da4`).
+- `ConfigDir 0x1411947c0` (cached at `0x14880bc68`): calls `ProjectSavedDir` and appends `Config/` (`0x146939df0`).
+- Both Load and Save append `Windows` (`0x14693da20`), `/`, the GameUserSettings config FString global `0x148842fd0`, and `.ini` (`0x146955e74`). The config filename global is independent of the class-name section resolved from Engine config.
+
+#### Additional vtable/thunk facts
+
+- Parent vtable `0x146f10d60`: `+0x348 = 0x14288e8a0` is the `Version == 5` predicate (`cmp dword [rcx+0xec],5; sete al; ret`); `+0x350 = 0x1428a1d50` is the setter (`mov dword [rcx+0xec],5; ret`). Agent-34's probe checks 18 parent slot entries + 6 BCS slot entries (28 vtable checks); owner probe additionally anchors parent `+0x358 = 0x142883420` and 13 other slots. 92 entries of reflection thunk table `0x146f110c0` are decoded (including `LoadSettings 0x1425d71c0` -> `[+0x2e0]`, `SaveSettings 0x1425d7250` -> `[+0x2e8]`, `ValidateSettings 0x14263d370` -> `[+0x2d8]`, `SetToDefaults 0x1425de050` -> `[+0x318]`).
+- BCS vtable `0x147906290` overrides `+0x2a0 = 0x144d18570`, `+0x2a8 = 0x144db6f80`, `+0x2d8 = 0x144db8e50`, `+0x2e8 = 0x144d19b70`, `+0x358 = 0x144db75b0`; inherits `+0x2e0 = 0x142890ae0` LoadSettings and `+0x318 = 0x14289c640` SetToDefaults. `0x144d19b70` calls parent SaveSettings `0x14289afd0`; `0x144db8e50` calls parent ValidateSettings `0x1428a1f90`.
+- Helper probe passes 217/217 checks (exe 6, anchors 34, vtable 28, thunks 31, functions 73, flow 35, capture 10) and 11/11 unit tests.
 
 ## 3. GVAS container format
 
@@ -381,7 +459,16 @@ Adopted findings and independently re-verified anchors: `SaveDataVersion +0x28`,
 
 ### 6.4 Capture byte-preservation caveat
 
-The committed helper capture copy `analysis/rev/p45_agent53_capture/GameUserSettings.ini` on `origin/agent-53/help-p45` is a 1860-byte LF-normalized blob (SHA `cbb62c6e...`) because the root `.gitattributes` normalizes text files to LF, whereas the live capture and report hash are 1932 bytes CRLF SHA `f438d2f3...`. The p45 vector directory adds `tests/rev/p45_vectors/.gitattributes` with `* -text -eol`; the committed p45 `ini/real_GameUserSettings_640x360.ini` therefore preserves the exact 1932-byte CRLF bytes (verified by `git check-attr` and staged-blob checks).
+The committed helper capture copy `analysis/rev/p45_agent53_capture/GameUserSettings.ini` on `origin/agent-53/help-p45` is a 1860-byte LF-normalized blob (SHA `cbb62c6e...`) because the root `.gitattributes` normalizes text files to LF, whereas the live capture and report hash are 1932 bytes CRLF SHA `f438d2f3...`. The p45 vector directory adds `tests/rev/p45_vectors/.gitattributes` with `* -text -eol`; the committed p45 `ini/real_GameUserSettings_640x360.ini` therefore preserves the exact 1932-byte CRLF bytes (verified by `git check-attr` and staged-blob checks). A fresh 2026-12-30 live run reproduced the exact 1932-byte GameUserSettings.ini and 9060-byte UINavigation.ini hashes, confirming the capture is deterministic.
+
+### 6.5 Agent-34 engine-level INI helper (folded)
+
+Agent-34's slice was delivered on `origin/agent-34/help-p45` @ `c25c681` (7 new files only) and cherry-picked to owner branch at `85cf7cd`:
+
+- `analysis/rev/p45_agent34_engine_settings.json` (66660 B, SHA `9cb0dc1e...`) — 217/217 probe checks, schema `p45_agent34_engine_settings_v1`.
+- `docs/rev/p45_agent34_engine_settings.md` (23343 B, SHA `85aaf29b...`), `tools/rev/p45_agent34_probe.py` (48148 B), `tests/rev/test_p45_agent34_engine_settings.py` (11/11 OK), `tests/rev/p45_agent34_vectors/` (15 bootstrap + 8 path policy vectors + LF-normalized capture), `reports/helpers/p45-agent-34.md`.
+
+Adopted facts: static bootstrap `0x142895750` single caller `0x144469513`; Engine config class-name lookup from `0x148842f10` (default `/Script/Engine.GameUserSettings`) selects section in GameUserSettings config `0x148842fd0`; `found && Version==5` gate; 7 display keys/defaults; FullscreenMode normalization and desktop fallback; path/suffix sanitization; parent `+0x348`/`+0x350` Version predicate/setter; 92-entry reflection thunk table. Owner resolution: cooked `Config/DefaultEngine.ini` line 79 confirms `/Script/Bacchus.BCS_GameUserSettings`; fresh live run writes no `Engine.ini`.
 
 ## 7. Confirmed findings vs hypotheses/blockers
 
@@ -393,6 +480,7 @@ Confirmed:
 - `SaveDataVersion=19` writer stamps, lower-bound-only loader gates, no newer refusal.
 - GameData/ChallengeData slots (`BCS_SaveGame`), GameLevel check, DemoBuild stub false.
 - MySaveModule Windows path/migration behavior and guards.
+- Engine-level `UGameUserSettings` bootstrap/class-name/section/path rules (section 2.8): cooked `DefaultEngine.ini` line 79 resolves `GameUserSettingsClassName` to `/Script/Bacchus.BCS_GameUserSettings`; `Version==5` gate skips all display reads otherwise; FullscreenMode 0/1/other -> 0/1/2; desktop fallback condition; suffix sanitizer whitelist; `ConfigDir/ProjectSavedDir` path formula.
 - p12/p73 differential facts above.
 
 Hypotheses / partially decoded / blockers:
@@ -403,11 +491,11 @@ Hypotheses / partially decoded / blockers:
 4. **SaveDataVersion runtime field effects (open):** static branch proof only; no live single-step of values `-1,0,3,4,7,14,19,20`.
 5. **Host policy alignment (open):** p12/p73 strict `FileVersion==3`, `SaveDataVersion 0..3` policy and typed canonicalization diverge from exe evidence.
 6. **PS4 save root (console-PENDING):** Windows path/migration is exe-backed; PS4 mount/root is host policy.
-7. **Pending helpers (11/12/34/44):** not delivered at p45 completion time; agent-53 and agent-22 were incorporated.
+7. **Pending helpers (11/12/44/50/57):** agent-34 was folded at owner commit `85cf7cd` (217/217 probe, 11/11 tests) and its Engine.ini gap resolved from cooked `DefaultEngine.ini:79`; agent-53 and agent-22 were already incorporated. Helpers 11 (GVAS core), 12 (live perturbation), 44 (BCS thunks), 50 (SaveSettings body/p45-o2) and later-joining agent-57 (SystemSaveGame/UserSettingsSubsystem) had not delivered work commits at final cutoff.
 
 ## 8. Handoff / Next steps
 
-- **Integrator:** pick up owner files `analysis/rev/save_functions.json`, `docs/rev/save_dossier.md`, `tools/rev/p45_save_probe.py`, `tests/rev/p45_vectors/` (including nested `.gitattributes`) and report `reports/tasks/p45.md`. The vectors use byte-exact storage so `tests/rev/p45_vectors/ini/real_GameUserSettings_640x360.ini` keeps CRLF on any platform.
+- **Integrator:** pick up owner files `analysis/rev/save_functions.json`, `docs/rev/save_dossier.md`, `tools/rev/p45_save_probe.py`, `tests/rev/p45_vectors/` (including nested `.gitattributes`) and report `reports/tasks/p45.md`, plus the folded agent-34 helper files (`analysis/rev/p45_agent34_engine_settings.json`, `docs/rev/p45_agent34_engine_settings.md`, `tools/rev/p45_agent34_probe.py`, `tests/rev/test_p45_agent34_engine_settings.py`, `tests/rev/p45_agent34_vectors/`, `reports/helpers/p45-agent-34.md`). The vectors use byte-exact storage so `tests/rev/p45_vectors/ini/real_GameUserSettings_640x360.ini` keeps CRLF on any platform. Any later helper output from agents 11/12/44/50 should be reviewed under disjoint `p45_agentNN_*` paths and reconciled.
 - **p12 (agent-52) / p73 (agent-51):** document or revise host `SaveDataVersion` policy (exe writer stamps 19, loaders have only lower bounds), document strict-vs-tolerant FileVersion policy, and preserve leading byte/trailer on typed GVAS round-trips. Consider p73 `legacy_save_candidates` parity and verify `EBCS_Difficulty_*` spelling only if an actual call site is proven.
 - **p45-o1 next probe:** pre-seed edited INIs (BOM, invalid UTF-8, bool `1`/`0`, spaced/lowercase IntPoint) and launch the shipper under isolated `LOCALAPPDATA` with `-nullrhi -nosound -windowed -unattended`; observe rewrite/preserve/reject behavior.
 - **p45-o2/o3/o4 next probe:** trace/breakpoint `SaveSettings` and load/save paths with crafted GVAS leading-byte/trailer and SaveDataVersion values under isolated `LOCALAPPDATA`; confirm field outputs and resave canonicalization.

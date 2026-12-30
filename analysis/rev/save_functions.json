@@ -58,7 +58,8 @@
       "p12_agent_52": "GVAS/BCS_SaveGame tagged-property grammar, save slots and Python codec (origin/agent-52/p12 @ 44d88732056ee871a6e3350112b660eca55e849f).",
       "p73_agent_51": "Host C++ save codecs under src/save (origin/agent-51/p73 @ eb2366b15ef2adf6f247cbbcca55e03f253b241f).",
       "helper_agent_53": "Real GameUserSettings.ini capture and p12/p73 differential verification (origin/agent-53/help-p45 @ d91be4c).",
-      "helper_agent_22": "BCS_PlayerProgressSubsystem save/load orchestration, SaveDataVersion=19, ChallengeData class/GameLevel, MySaveModule path/migration (origin/agent-22/help-p45 @ 3fe145c)."
+      "helper_agent_22": "BCS_PlayerProgressSubsystem save/load orchestration, SaveDataVersion=19, ChallengeData class/GameLevel, MySaveModule path/migration (origin/agent-22/help-p45 @ 3fe145c).",
+      "helper_agent_34": "Engine-level UGameUserSettings INI/config layer: 0x142895750 static bootstrap, class-name resolution from Engine config, Version==5 gate, FullscreenMode normalization, path/suffix sanitization, vtable/thunks (origin/agent-34/help-p45 @ c25c681; cherry-picked into owner branch at 85cf7cd)."
     },
     "not_owned": [
       "Tagged-property wire grammar for non-empty GVAS property lists (p12/p73).",
@@ -73,7 +74,16 @@
       "base_config_section": "[/Script/Engine.GameUserSettings]",
       "bcs_section": "[/Script/Bacchus.BCS_GameUserSettings]",
       "confidence": "confirmed",
-      "evidence": "Original runtime capture produced by shipping exe (-nullrhi -nosound -windowed -ResX=640 -ResY=360 -unattended): 1932 B, SHA-256 f438d2f362ed80b8a241dd9f55c06b0f3bc50960372c22af940ad368450cdda7. Config globals init 0x141289590 at 0x141289923 loads wide 'GameUserSettings'; base SaveSettings uses AppendBaseDir 0x1412c9030 at 0x14289b0f4 and '.ini' 0x146955e74."
+      "evidence": "Original runtime capture produced by shipping exe (-nullrhi -nosound -windowed -ResX=640 -ResY=360 -unattended): 1932 B, SHA-256 f438d2f362ed80b8a241dd9f55c06b0f3bc50960372c22af940ad368450cdda7. Config globals init 0x141289590 at 0x141289923 loads wide 'GameUserSettings'; base SaveSettings uses AppendBaseDir 0x1412c9030 at 0x14289b0f4 and '.ini' 0x146955e74.",
+      "fresh_reproduction": {
+        "date": "2026-12-30",
+        "method": "Deleted %LOCALAPPDATA%\\PUKEY_GODDESS_SHOT_TRICK, launched original shipping exe with -nullrhi -nosound -windowed -ResX=640 -ResY=360 -unattended for 16 s, then stopped it.",
+        "game_user_settings": {"bytes": 1932, "sha256": "f438d2f362ed80b8a241dd9f55c06b0f3bc50960372c22af940ad368450cdda7", "matches_agent_53_capture": true},
+        "ui_navigation": {"bytes": 9060, "sha256": "1ebb2aef795b99213497c0bf13880278651fdb5cf1a7bfc27205bd336dd1660d"},
+        "engine_ini_written": false,
+        "note": "Fresh independent run reproduced the exact 1932 B GameUserSettings.ini and 9060 B UINavigation.ini. The run wrote no Engine.ini under Saved/Config; the Engine config class-name key lives in cooked Config/DefaultEngine.ini inside the pak (see engine_config_bootstrap).",
+        "confidence": "confirmed"
+      }
     },
     "config_globals_and_path": {
       "ini_globals_init": {
@@ -87,11 +97,35 @@
         "confidence": "confirmed",
         "note": "0x148842fd0 is in the BSS virtual tail: runtime-initialized, not a file initial value."
       },
+      "engine_config_name": {
+        "global": "0x148842f10",
+        "init_va": "0x141289590",
+        "literal": "Engine (wide/ANSI source 0x146956128)",
+        "role": "Engine.ini filename base read for [/Script/Engine.Engine] GameUserSettingsClassName.",
+        "confidence": "confirmed"
+      },
       "saved_base_dir": {
         "va": "0x1411947c0",
         "globals": ["0x14880bc68", "0x14880bc70", "0x14880bc78"],
-        "confidence": "confirmed_partial",
-        "role": "Engine saved-directory helper referenced by config path construction."
+        "confidence": "confirmed",
+        "role": "ConfigDir helper: calls ProjectSavedDir 0x1412d3fd0 and appends wide 'Config/' (0x146939df0); cached FString at 0x14880bc68.",
+        "project_saved_dir": {
+          "va": "0x1412d3fd0",
+          "base": "0x1412d41b0 fallback 0x14119ff30, override 0x1412c8230",
+          "saved_literal": "0x146957be8",
+          "suffix_arg": "0x14695b7c0 (-saveddirsuffix=)",
+          "suffix_whitelist": "_0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz (0x14695b740)",
+          "suffix_sanitizer": "wcschr whitelist; invalid wchar removed in place via 0x141176ec0; '_' (0x1469285e4) + sanitised suffix appended only if non-empty",
+          "formula": "<base>Saved[_<sanitized-suffix>]/"
+        }
+      },
+      "config_path_composition": {
+        "formula": "<base>Saved[_<sanitized -saveddirsuffix>]/Config/Windows/GameUserSettings.ini",
+        "parts": "ConfigDir + wide 'Windows' (0x14693da20) + '/' (0x146939da4) + global 0x148842fd0 ('GameUserSettings') + '.ini' (0x146955e74)",
+        "load_settings": "0x142890ae0 (vtable 0x146f10d60+0x2e0; inherited by BCS)",
+        "save_settings": "0x14289afd0 (vtable +0x2e8; BCS override 0x144d19b70 calls parent)",
+        "confidence": "confirmed",
+        "source": "agent-34 probe 217/217; see analysis/rev/p45_agent34_engine_settings.json functions ProjectSavedDir_0x1412d3fd0/ConfigDir_getter_0x1411947c0/LoadSettings/SaveSettings."
       },
       "helpers": [
         {"name": "config_get_string_like", "va": "0x141287620", "confidence": "confirmed_partial"},
@@ -134,14 +168,25 @@
     },
     "vtables": {
       "UGameUserSettings_0x146f10d60": [
+        {"slot": "0x2a0", "function": "0x142875ca0", "role": "ApplySettings", "confidence": "confirmed"},
+        {"slot": "0x2a8", "function": "0x1428751a0", "role": "ApplyNonResolutionSettings", "confidence": "confirmed"},
+        {"slot": "0x2b0", "function": "0x14288dbe0", "role": "IsDynamicResolutionEnabled", "confidence": "confirmed"},
+        {"slot": "0x2b8", "function": "0x1428791f0", "role": "ConfirmVideoMode", "confidence": "confirmed"},
+        {"slot": "0x2c0", "function": "0x14289ba50", "role": "SetOverallScalabilityLevel", "confidence": "confirmed"},
+        {"slot": "0x2c8", "function": "0x142884220", "role": "GetOverallScalabilityLevel", "confidence": "confirmed"},
+        {"slot": "0x2d0", "function": "0x14288daf0", "role": "IsDirty", "confidence": "confirmed"},
         {"slot": "0x2d8", "function": "0x1428a1f90", "role": "ValidateSettings", "confidence": "confirmed"},
         {"slot": "0x2e0", "function": "0x142890ae0", "role": "LoadSettings", "confidence": "confirmed"},
         {"slot": "0x2e8", "function": "0x14289afd0", "role": "SaveSettings", "confidence": "confirmed"},
-        {"slot": "0x2f0", "function": "0x14289a1d0", "role": "base settings hook (exact name unresolved)", "confidence": "confirmed"},
+        {"slot": "0x2f0", "function": "0x14289a1d0", "role": "ResetToCurrentSettings", "confidence": "confirmed"},
         {"slot": "0x318", "function": "0x14289c640", "role": "SetToDefaults", "confidence": "confirmed"},
-        {"slot": "0x348", "function": "0x14288e8a0", "role": "base settings hook called by ValidateSettings", "confidence": "confirmed"},
-        {"slot": "0x350", "function": "0x1428a1d50", "role": "base settings hook tail-jumped from ValidateSettings", "confidence": "confirmed"},
-        {"slot": "0x358", "function": "0x142883420", "role": "frame-rate/display query helper (used in 60.0f comparison)", "confidence": "confirmed"}
+        {"slot": "0x320", "function": "0x142883190", "role": "helper called from sync_resolution_pair/SetToDefaults", "confidence": "confirmed"},
+        {"slot": "0x330", "function": "0x14289acc0", "role": "RunHardwareBenchmark", "confidence": "confirmed"},
+        {"slot": "0x338", "function": "0x142875160", "role": "ApplyHardwareBenchmarkResults", "confidence": "confirmed"},
+        {"slot": "0x340", "function": "0x14113cb30", "role": "SupportsHDRDisplayOutput", "confidence": "confirmed"},
+        {"slot": "0x348", "function": "0x14288e8a0", "role": "Version==5 predicate (cmp dword [rcx+0xec],5; sete al; ret)", "confidence": "confirmed"},
+        {"slot": "0x350", "function": "0x1428a1d50", "role": "Set Version=5 setter (mov dword [rcx+0xec],5; ret) tail-jumped from ValidateSettings", "confidence": "confirmed"},
+        {"slot": "0x358", "function": "0x142883420", "role": "frame-rate/display query helper (used in 60.0f comparison)", "confidence": "confirmed", "note": "Owner probe anchors this slot; agent-34 probe checks the other 18 parent slots."}
       ],
       "BCS_GameUserSettings_0x147906290": [
         {"slot": "0x2a0", "function": "0x144d18570", "role": "BCS override entry; full body not decoded", "confidence": "confirmed_partial"},
@@ -310,15 +355,38 @@
       "bootstrap_display_helper": {
         "name": "static engine bootstrap display-settings helper (exact symbol unknown)",
         "va": "0x142895750",
-        "confidence": "confirmed_partial",
-        "caller": "0x144469513 inside 0x1444692fa (between 'System settings and cvar init' and 'InitScalabilitySystem')",
-        "behavior": [
-          "reads '/Script/Engine.Engine:GameUserSettingsClassName' and resolves config class",
-          "reads integer 'Version' via 0x141285720 (call at 0x142895834)",
-          "gate: cmp dword [rsp+0x54], 5; jne skip at 0x142895841 (only Version==5 proceeds)",
-          "reads bUseDesktopResolution, FullscreenMode (normalizes 0/1/2), ResolutionSizeX/Y, DisplayID, DisplayIndex, bUseHDRDisplayOutput",
-          "applies display mode through 0x14283dca0 / 0x143058c60 / 0x1430570b0 and GEngine vtable +0x78/+0xe0"
-        ],
+        "confidence": "confirmed",
+        "evidence": "Agent-34 probe (217/217 checks) decoded 278 instructions and all flow edges; folded at owner commit 85cf7cd. Owner probe independently checks Version gate bytes at 0x142895839/0x142895841 and runtime capture Version=5.",
+        "caller": "0x144469513 is the single direct E8 caller inside 0x1444692fa (startup 'System settings and cvar init').",
+        "class_name_resolution": {
+          "engine_config_global": "0x148842f10",
+          "section": "/Script/Engine.Engine (literal 0x146eec058)",
+          "key": "GameUserSettingsClassName (literal 0x146eec090)",
+          "default": "/Script/Engine.GameUserSettings (literal 0x146eec070)",
+          "getter": "GetString 0x141287620 at 0x142895798",
+          "cooked_value": "/Script/Bacchus.BCS_GameUserSettings",
+          "cooked_source": "Config/DefaultEngine.ini line 79 (pak entry 0x106a4, 31594 bytes, SHA-256 ac22925ab4df4e7d8af1da520c006d22429ddb55fe28f8a6248a4077972c98f8), independently extracted with tools/extract_pak_oodle.py; also recorded in analysis/metadata/engine.json and analysis/gameplay/boot_sequence.json.",
+          "confidence": "confirmed",
+          "note": "This closes agent-34's Engine.ini capture gap: the class name is cooked config in the pak, not a Saved/Config override written at runtime."
+        },
+        "key_reads": {
+          "config_global": "0x148842fd0",
+          "section": "resolved GameUserSettingsClassName if non-empty, else empty string (rdi/rcx selected at 0x1428957ec/0x142895801)",
+          "version": {"key": "Version (0x146957c18)", "getter": "GetInt 0x141285720 at 0x142895834", "default": 0},
+          "gate": "test al,al; je skip at 0x142895839 and cmp dword [rsp+0x54],5; jne skip at 0x142895841; all 7 remaining reads skip unless found && Version==5",
+          "order": [
+            {"key": "bUseDesktopResolution", "va": "0x146f11708", "type": "Bool", "missing_default": false},
+            {"key": "FullscreenMode", "va": "0x146f11738", "type": "Int", "missing_default": 1},
+            {"key": "ResolutionSizeX", "va": "0x146f11758", "type": "Int", "missing_default": "dword [0x14891f288]"},
+            {"key": "ResolutionSizeY", "va": "0x146f11778", "type": "Int", "missing_default": "dword [0x14891f28c]"},
+            {"key": "DisplayID", "va": "0x146f11798", "type": "String", "missing_default": "empty FString"},
+            {"key": "DisplayIndex", "va": "0x146f117b0", "type": "Int", "missing_default": -1},
+            {"key": "bUseHDRDisplayOutput", "va": "0x146f117d0", "type": "Bool", "missing_default": false}
+          ],
+          "fullscreen_mode_normalization": "0->0, 1->1, any other ->2 (0x1428958a5..0x1428958bb)",
+          "desktop_resolution_fallback": "bUseDesktopResolution && ResolutionSizeX==0 && ResolutionSizeY==0 && normalized FullscreenMode != 2; enumerates displays via 0x1415b5ff0/0x1415aa060 and substitutes selected/primary rect",
+          "apply_flow": "merge at 0x142895a44 always runs: 0x1430c7c80; if true checks cached r.HDR.EnableHDROutput cvar 0x146f11800 via GameEngine vtable +0xe0 and calls 0x141f7d680(...,0x3000000,...); resolves display metrics; 0x14283dca0 when arg cl set; 0x143058c60(display_index); 0x1430570b0(X,Y,normalizedMode); GameEngine 0x148808418 vtable +0x78/+0xe0"
+        },
         "key_strings": {
           "GameUserSettingsClassName": "0x146eec090",
           "Version": "0x146957c18",
@@ -810,6 +878,30 @@
         "reloaded_scalars.sav v3 provenance is p73 probe17 handcrafted fixture + generic serializer, not subsystem writer"
       ],
       "independently_reverified_in_p45_probe": ["SaveDataVersion stores 0x144e06242/0x144e06799/0x144e0fc19/0x144e10bb1/0x144e13740", "all nine lower-bound gates", "DemoBuild stub bytes", "path/migration strings and entries"]
+    },
+    "agent_34_engine_settings": {
+      "ref": "origin/agent-34/help-p45 @ c25c681 (cherry-picked to owner branch at 85cf7cd)",
+      "report": "reports/helpers/p45-agent-34.md",
+      "evidence_files": {
+        "analysis/rev/p45_agent34_engine_settings.json": {"bytes": 66660, "sha256": "9cb0dc1e6a4bf8a13b0922e1a2fb7ba55a84a18ea1ad64265f9d941e24968b02"},
+        "docs/rev/p45_agent34_engine_settings.md": {"bytes": 23343, "sha256": "85aaf29b47cce9082ddd893307d9cffee59bc4ddfacf5512096b8c87611d0823"},
+        "tools/rev/p45_agent34_probe.py": {"bytes": 48148, "sha256": "e383134482c872317d0e862a715b0eac01d432750be3c739b75e6b0842133563"},
+        "tests/rev/test_p45_agent34_engine_settings.py": {"bytes": 21159, "sha256": "9d69812f953d851eec768e30530b52235dca3292c7375b2710a0996172d5eebd"},
+        "tests/rev/p45_agent34_vectors/policy_vectors.json": {"bytes": 32926, "sha256": "320ee005057de5580b344dcb948efba505f29c6cc88ef80ad8cae85b1eab0e66"},
+        "reports/helpers/p45-agent-34.md": {"bytes": 15910, "sha256": "dde9ba1f7e92895399b4a0c4231b5f494c8505893eb7dde8d7bc673fcf0e5d9c"}
+      },
+      "probe_result": {"command": "python tools/rev/p45_agent34_probe.py --check --ini tests/rev/p45_agent34_vectors/GameUserSettings.capture.ini", "checks": 217, "passed": 217, "failed": 0, "status": "pass", "anchors": 34, "thunk_table": 92, "functions": 14},
+      "unit_tests": {"command": "python -m unittest tests.rev.test_p45_agent34_engine_settings -v", "tests": 11, "result": "OK"},
+      "findings_adopted": [
+        "0x142895750 static bootstrap has one direct E8 caller 0x144469513; resolves GameUserSettingsClassName from Engine config global 0x148842f10 (default /Script/Engine.GameUserSettings), reads Version and all remaining keys from GameUserSettings config global 0x148842fd0 under resolved class section",
+        "Version found && ==5 gate at 0x142895839/0x142895841 else skips all 7 display-setting reads",
+        "FullscreenMode normalizes 0->0, 1->1, other->2; desktop fallback iff bUseDesktopResolution && X==0 && Y==0 && normalizedMode!=2",
+        "Path formula <base>Saved[_<sanitized -saveddirsuffix>]/Config/Windows/GameUserSettings.ini; suffix whitelist _0-9A-Za-z, invalid chars deleted, underscore+suffix appended only if nonempty",
+        "Parent vtable 0x146f10d60 slots +0x348=Version==5 predicate 0x14288e8a0 and +0x350=set Version 5 0x1428a1d50; BCS vtable 0x147906290 overrides +0x2a0/+0x2a8/+0x2d8/+0x2e8/+0x358 and inherits +0x2e0 LoadSettings/+0x318 SetToDefaults",
+        "LoadSettings 0x142890ae0 and SaveSettings 0x14289afd0 build the same config path; SaveSettings writes WindowPositions FName and flushes flag 0x4000"
+      ],
+      "owner_resolution_of_open_gap": "Cooked Config/DefaultEngine.ini line 79 contains 'GameUserSettingsClassName = /Script/Bacchus.BCS_GameUserSettings' under [/Script/Engine.Engine]. Extracted from pak entry 0x106a4 (31594 B, SHA-256 ac22925ab4df4e7d8af1da520c006d22429ddb55fe28f8a6248a4077972c98f8) with tools/extract_pak_oodle.py; matches analysis/metadata/engine.json. Fresh live run confirms no Engine.ini is written under Saved/Config, so the pak config is the authoritative source.",
+      "confidence": "confirmed"
     }
   },
   "open_items": [
@@ -852,8 +944,8 @@
     {
       "id": "p45-o7",
       "severity": "helper-pending",
-      "item": "Other p45 helpers (11/12/34/44) had not delivered branches at p45 completion time; agent-53 and agent-22 were incorporated.",
-      "next_probe": "Integrator should merge or review any later helper output under disjoint paths and reconcile."
+      "item": "Agent-34 engine INI slice was folded (cherry-pick 85cf7cd, 7 files, 217/217 checks, 11/11 tests) and its Engine.ini class-name gap was resolved from cooked DefaultEngine.ini line 79. Helpers 11 (GVAS core), 12 (live perturbation), 44 (BCS thunks), 50 (SaveSettings body, p45-o2) and later-joining agent-57 (SystemSaveGame/UserSettingsSubsystem) had not delivered work commits at final cutoff; agent-53 and agent-22 were already incorporated.",
+      "next_probe": "Integrator should review any later helper output under disjoint p45_agentNN_* paths and reconcile with owner dossier; helper-50 targets p45-o2 and helper-11 targets p45-o3."
     }
   ]
 }
