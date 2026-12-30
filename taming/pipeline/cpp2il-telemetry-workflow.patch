@@ -1,0 +1,22 @@
+--- a/taming/pipeline/.github/workflows/taming-decompile.yml
++++ b/taming/pipeline/.github/workflows/taming-decompile.yml
+@@ -220,6 +220,12 @@
+           # per-method decompile errors. Also reports Cpp2IL IL-quality counters.
+           python3 "$GITHUB_WORKSPACE/scripts/taming/verify_recovered_scripts.py" \
+             output/taming/ExportedProject/Assets/Scripts
++          # Cpp2IL 1.0.11 recovery telemetry + recovered DLL diagnostic check.
++          mkdir -p dist
++          python3 "$GITHUB_WORKSPACE/scripts/taming/verify_cpp2il_recovery.py" \
++            --export-root output/taming \
++            --export-log export.log \
++            --json-out dist/cpp2il-recovery-report.json
+ 
+       - name: Summarize export
+         if: always()
+@@ -290,5 +296,6 @@
+             dist/summary.txt
+             dist/export-manifest.json
+             dist/arcli-build.log
++            dist/cpp2il-recovery-report.json
+           if-no-files-found: warn
+           retention-days: 14

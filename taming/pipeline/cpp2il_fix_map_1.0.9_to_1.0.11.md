@@ -157,9 +157,12 @@ accessors, `1044d704` overrides for public static interface implementations,
 
 ## 5. Delivered Cpp2IL-side artifacts (all text, no game binaries)
 
-1. `taming/pipeline/assetripper_overrides/AssetRipper.Import/Structure/Assembly/Managers/IL2CppManager.cs`
-   - Replacement for the file already listed in `apply_assetripper_overrides.py`
-     `EXPECTED_OVERRIDES` (`scripts/taming/assetripper_overrides/...` in the CI repo).
+1. `taming/pipeline/scripts/taming/assetripper_overrides/AssetRipper.Import/Structure/Assembly/Managers/IL2CppManager.cs`
+   - Matches the overlay path in owner agent-36's `agent-36/tam03 @ c70bce1`
+     (`taming/pipeline/scripts/taming/assetripper_overrides/...`), the file
+     listed in `apply_assetripper_overrides.py` `EXPECTED_OVERRIDES`. Replaces
+     the plain `c0f9f1e`/`c70bce1` override with the Cpp2IL 1.0.11 telemetry
+     version (same `NewArmV8InstructionSet` registration).
    - Keeps `NewArmV8InstructionSet` registration and `DefaultProcessingLayers`.
    - Logs the loaded `Cpp2IL.Core` assembly/version/commit; for
      `ScriptContentLevel.Level3` it **throws** if `Cpp2IL.Core < 1.0.11` and warns
@@ -185,40 +188,42 @@ accessors, `1044d704` overrides for public static interface implementations,
      telemetry, decompile warning/error counts, and ILSpy `Error decompiling`
      count.
    - Configurable thresholds (`--min-total-scripts`, `--min-real-scripts`,
-     `--max-dummy`, repeatable `--require-script`, `--max-il-diagnostics`,
-     `--max-dll-marker-literals`, `--max-decompile-warnings`,
-     `--max-decompile-errors`, `--max-ilspy-errors`), `--json-out` report.
-   - Defaults: strict 1.0.11 + override telemetry required; pass
-     `--no-require-override-telemetry` only if the IL2CppManager override is not
-     integrated (KFA + script + DLL checks still enforced).
-3. `taming/pipeline/scripts/taming/test_verify_cpp2il_recovery.py`
+     `--max-dummy`, `--max-empty`, repeatable `--require-script`,
+     `--max-il-diagnostics`, `--max-dll-marker-literals`,
+     `--max-decompile-warnings`, `--max-decompile-errors`,
+     `--max-ilspy-errors`), `--json-out` report.
+   - Defaults aligned with owner agent-36's hardened guard
+     (`verify_recovered_scripts.py`): `min_total_scripts=300`,
+     `min_real_scripts=300`, `max_dummy=0`, `max_empty=0`; strict 1.0.11 +
+     override telemetry required. Pass `--no-require-override-telemetry` only
+     if the `IL2CppManager` override is not integrated (KFA + script + DLL
+     checks still enforced).
+3. `taming/pipeline/tests/test_verify_cpp2il_recovery.py`
    - 8 stdlib `unittest` cases (synthetic passing 1.0.11 fixture, old 1.0.9
      failure fixture, missing log, telemetry toggle, ILSpy count vs sample cap,
-     DLL marker alignment/classification, log parser).
-4. `taming/pipeline/ci-repo.patch` (against CI repo `c0f9f1e`)
-   - Replaces the inline `PY_CHECK` script guard in
-     `.github/workflows/taming-decompile.yml` with a call to
-     `scripts/taming/verify_cpp2il_recovery.py`, writes
-     `cpp2il-recovery-report.json`, and uploads it in the scripts artifact.
-   - Integration requires copying `verify_cpp2il_recovery.py` to
-     `scripts/taming/` in the CI repo and copying the override file over
-     `scripts/taming/assetripper_overrides/AssetRipper.Import/Structure/Assembly/Managers/IL2CppManager.cs`
-     (the apply script already copies it into `AssetRipper.Import`).
+     DLL marker alignment/classification, log parser). Kept outside
+     `scripts/` so `apply_to_ci_repo.py` does not copy tests into the CI repo.
+4. `taming/pipeline/cpp2il-telemetry-workflow.patch` (against owner branch
+   `agent-36/tam03 @ c70bce1`'s overlay
+   `taming/pipeline/.github/workflows/taming-decompile.yml`)
+   - Keeps owner's `verify_recovered_scripts.py` call and adds a follow-up call
+     to `scripts/taming/verify_cpp2il_recovery.py --export-root output/taming
+     --export-log export.log --json-out dist/cpp2il-recovery-report.json`, and
+     adds `dist/cpp2il-recovery-report.json` to the `taming-scripts` upload
+     artifact list.
+   - Because the guard lives under `taming/pipeline/scripts/taming/` (the same
+     overlay tree as owner's guard), owner's `apply_to_ci_repo.py` copies it
+     into the CI repo automatically; the override replaces the plain
+     `c70bce1` `IL2CppManager.cs` at the same path.
 
-Suggested CI invocation (matches the thresholds that the old `c0f9f1e` inline
-check intended, plus required real scripts):
+CI invocation (defaults already strict; can run right after owner's
+`verify_recovered_scripts.py`):
 
 ```bash
 mkdir -p dist
-python3 scripts/taming/verify_cpp2il_recovery.py \
+python3 "$GITHUB_WORKSPACE/scripts/taming/verify_cpp2il_recovery.py" \
   --export-root output/taming \
   --export-log export.log \
-  --min-total-scripts 300 --min-real-scripts 150 --max-dummy 40 \
-  --require-script InteractionOptionButton.cs \
-  --require-script PoseChangeTalk.cs \
-  --require-script Hstatus1Manager.cs \
-  --require-script Hstatus2Manager.cs \
-  --require-script DemoShowcase.cs \
   --json-out dist/cpp2il-recovery-report.json
 ```
 
@@ -240,15 +245,30 @@ python3 scripts/taming/verify_cpp2il_recovery.py \
   - all 72 old DLLs: `assemblies=72 methods=78066 methods_with_diagnostics=4489
     methods_with_invalid_body=0 unmanaged_memory_load=17581 method_not_found=7207
     indirect_call=734 constructor_not_found=547 warnings=2314 other=2551 total=30934`.
-- `python test_verify_cpp2il_recovery.py`: **8 tests, OK**.
+- `python taming/pipeline/tests/test_verify_cpp2il_recovery.py`: **8 tests,
+  OK** (`Ran 8 tests in 1.547s`).
 - `python verify_cpp2il_recovery.py --export-root <old taming export>
-  --export-log <old export.log>`: **exit 1** as intended, failing:
-  `scripts.dummy` (295 > 40), `scripts.real` (34 < 150),
-  `scripts.static_const_field_bug` (`Letterbox16x9.cs`),
-  `log.cpp2il_1_0_11_kfa` (0 KFA lines), `log.cpp2il_assembly_version`
-  (missing), `log.cpp2il_diagnostics_summary` (missing),
+  --export-log <old export.log>` with strict defaults: **exit 1** as intended,
+  failing: `scripts.dummy` (295 > 0), `scripts.empty` (2 > 0),
+  `scripts.real` (34 < 300), `scripts.static_const_field_bug`
+  (`Letterbox16x9.cs`), `log.cpp2il_1_0_11_kfa` (0 KFA lines),
+  `log.cpp2il_assembly_version` (missing),
+  `log.cpp2il_diagnostics_summary` (missing),
   `log.cpp2il_output_format` (missing); `scripts.total` passed (331 >= 300).
-  Log parse found 3 ILSpy `Error decompiling` lines in the old `export.log`.
+  Log parse found 3 ILSpy `Error decompiling` lines in the old `export.log`;
+  DLL scan reported `literals=5789` across both alignments.
+- **Owner-overlay integration check:** created a detached worktree of
+  `agent-36/tam03 @ c70bce1`, applied
+  `cpp2il-telemetry-workflow.patch` via `git apply` (exit 0) and parsed the
+  workflow with PyYAML (`yaml ok steps 11 cpp2il_guard True owner_guard True`).
+  Copied our guard + override into the overlay and ran owner's
+  `apply_to_ci_repo.py` against a clean CI-repo `c0f9f1e` worktree: `Applied
+  tam03 pipeline overlay (17 files)`, copied
+  `scripts/taming/verify_cpp2il_recovery.py` and the override (SHA-256 matches
+  local built copy
+  `A80B47039EE78CCAD8498ECEAD14F428D4CE8F385CB38DDCADC79E8F8F549C99`), and
+  workflow lines 221/225/228/299 contain owner guard + our guard + report
+  upload.
 - Old `export.log`: exact exceptions were re-read (`Hstatus2Manager.CollectRows`
   `Sequence contains no elements`; `DemoShowcase...<NewTextButton>b__0`
   `Index was outside the bounds of the array`); 12 `Cpp2IL :` lines only.
@@ -262,18 +282,22 @@ python3 scripts/taming/verify_cpp2il_recovery.py \
   locally; the public artifacts only contain Cpp2IL 1.0.9 *output* DLLs.
   Agent-36's `C:\taming\work\arcli` build and `C:\taming\steam-demo` were
   checked; no usable original input was found there either at time of writing.
-- **Threshold calibration is PENDING**: `min_total_scripts=300`,
-  `min_real_scripts=150`, `max_dummy=40` come from the c0f9f1e inline guard and
-  are intentionally conservative until the first real 1.0.11 export log gives
-  actual counts for `warnings`, `errors`, `total` diagnostics and `Error
-  decompiling` lines. The guard CLI accepts overrides without code changes.
+- **Threshold calibration is PENDING**: script thresholds are aligned with
+  owner agent-36's hardened guard (`min_total=300`, `min_real=300`,
+  `max_dummy=0`, `max_empty=0`); Cpp2IL log budgets (`--max-il-diagnostics`,
+  `--max-decompile-warnings`, `--max-decompile-errors`, `--max-ilspy-errors`)
+  remain unset by default until the first real 1.0.11 export log gives actual
+  counts. The guard CLI accepts overrides without code changes.
 - **Residual Cpp2IL diagnostics are expected** in 1.0.11 (e.g. unresolved
   indirect calls/unmanaged loads); the guard budgets them rather than
   requiring zero. Do not set `--max-il-diagnostics 0`.
-- **ILSpy/Dummy fallback fix is out of this slice**; until the
-  `ScriptExportCollection` / ILSpy per-method fault isolation lands (agents
-  39/7), a single ILSpy method crash can still produce a Dummy-class wave. The
-  guard will fail on `scripts.dummy`/`scripts.real` until that side is fixed.
+- **ILSpy/Dummy fallback fix is out of this slice**: owner agent-36 delivered
+  it on `agent-36/tam03 @ c70bce1` (ILSpy 11.3.0.10298 + compatibility
+  overrides; patched script decompiler on the old 1.0.9 DLL gives 386 files,
+  0 Dummy, 0 empty, 7 per-method error comments). Our guard's strict
+  `max_dummy=0`/`max_empty=0`/`min_real=300` defaults match that guard; the
+  first real 1.0.11 run is still needed to confirm Cpp2IL telemetry lines and
+  calibrate the Cpp2IL log/DLL budgets.
 - Exact next command once input is available (local a47 build):
   ```powershell
   dotnet C:\taming\arcli47\artifacts\bin\AssetRipper.Tools.ExportRunner\Release\net10.0\AssetRipper.Tools.ExportRunner.dll `

@@ -290,6 +290,12 @@ def evaluate(args: argparse.Namespace) -> tuple[dict, int]:
         + (f" (samples: {', '.join(scripts['dummy_samples'][:6])})" if scripts["dummy"] else ""),
     )
     check(
+        "scripts.empty",
+        scripts["empty"] <= args.max_empty,
+        f"found {scripts['empty']} empty script files, allowed <= {args.max_empty}"
+        + (f" (samples: {', '.join(scripts['empty_samples'][:6])})" if scripts["empty"] else ""),
+    )
+    check(
         "scripts.real",
         scripts["real"] >= args.min_real_scripts,
         f"found {scripts['real']} real script files (total={scripts['total']}, "
@@ -419,8 +425,12 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--export-log", default="export.log", help="Path to export.log")
     parser.add_argument("--json-out", help="Write JSON report to this path")
     parser.add_argument("--min-total-scripts", type=int, default=300)
-    parser.add_argument("--min-real-scripts", type=int, default=150)
-    parser.add_argument("--max-dummy", type=int, default=40)
+    # Defaults match the hardened agent-36/tam03 guard (verify_recovered_scripts.py):
+    # old run 52746669712 had 295 Dummy + 2 empty / 34 real, fixed local output has
+    # 386 real / 0 Dummy / 0 empty.
+    parser.add_argument("--min-real-scripts", type=int, default=300)
+    parser.add_argument("--max-dummy", type=int, default=0)
+    parser.add_argument("--max-empty", type=int, default=0)
     parser.add_argument("--require-script", action="append", default=[], help="Script filename that must exist with a real body")
     parser.add_argument("--require-export-log", dest="require_export_log", action="store_true", default=True)
     parser.add_argument("--no-require-export-log", dest="require_export_log", action="store_false")

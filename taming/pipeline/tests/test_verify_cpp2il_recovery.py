@@ -11,7 +11,7 @@ import unittest
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-SCRIPT = HERE / "verify_cpp2il_recovery.py"
+SCRIPT = HERE.parent / "scripts" / "taming" / "verify_cpp2il_recovery.py"
 
 spec = importlib.util.spec_from_file_location("verify_cpp2il_recovery", SCRIPT)
 guard = importlib.util.module_from_spec(spec)
@@ -133,6 +133,7 @@ class GuardCliTests(unittest.TestCase):
             )
             self.assertEqual(proc.returncode, 1, proc.stdout + proc.stderr)
             self.assertIn("scripts.dummy", proc.stderr)
+            self.assertIn("scripts.empty", proc.stderr)
             self.assertIn("scripts.real", proc.stderr)
             self.assertIn("scripts.static_const_field_bug", proc.stderr)
             self.assertIn("log.cpp2il_1_0_11_kfa", proc.stderr)
