@@ -1055,8 +1055,7 @@ struct SkillRankParameters {
   std::vector<SkillEffectRef> effects;
 };
 
-SkillRankParameters rank_parameters(const RulesCatalog& catalog, int skill_id, int rank,
-                                    std::string_view* unresolved_id = nullptr);
+SkillRankParameters rank_parameters(const RulesCatalog& catalog, int skill_id, int rank);
 
 enum class SkillUseError : std::uint8_t {
   None = 0,

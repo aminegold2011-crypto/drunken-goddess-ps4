@@ -191,8 +191,7 @@ class BarRuntime {
 
   // --- skill items / hand / buff cards ---
   bar::CardRequirement evaluate_card_requirement(int skill_id) const;
-  bar::SkillRankParameters rank_parameters(int skill_id, int rank,
-                                           std::string_view* unresolved_id = nullptr) const;
+  bar::SkillRankParameters rank_parameters(int skill_id, int rank) const;
   bar::SkillUseOutcome resolve_skill_use(int skill_id, const bar::SkillUseContext& use_ctx,
                                          bar::RandomSource& rng);
   double skill_draw_weight(int skill_id, int copies_in_hand, int hand_size) const;

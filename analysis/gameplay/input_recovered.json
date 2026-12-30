@@ -709,11 +709,11 @@
     "trace": "canonical ASCII trace (HDR/FB/IN/LOG/EVT/TXN/RND/FE/END) hashed with SHA-256; expected_trace_hash is empty or 64 lowercase hex chars",
     "limits": {"max_frames": 1000000, "max_events_per_frame": 4096, "max_scenario_length": 128, "max_core_event_payload_bytes": 32},
     "golden": {
-      "scenario": "placeholder_demo",
-      "frames": 33,
-      "events": 54,
-      "event_counts": {"keyboard": 16, "gamepad": 3, "action_set": 2, "logical": 33, "core_event": 0},
-      "trace_hash": "9effc228382729f0a78446cf5cb8a55446559b3adfad7df335afb91e5db4dc93"
+      "scenario": "boot_flow",
+      "frames": 69,
+      "events": 109,
+      "event_counts": {"keyboard": 40, "gamepad": 3, "action_set": 2, "logical": 64, "core_event": 0},
+      "trace_hash": "daa948415a89410a5d9a5ca1af13f590fa7d80f85fa2da6bb19cd73e772fac6a"
     },
     "input_config": {
       "source": "src/input/mappings.hpp InputConfig f32 defaults (host policy)",
@@ -743,9 +743,9 @@
       "ctest": "5/5 passed (dg_replay_tests, dg_replay_cli_e2e, dg_regression_tests, dg_regression_runner_verify, dg_regression_cli_e2e) in 0.48 s",
       "test_script_checks": 359,
       "test_script_output": "PASS: 359 checks (input mapping + recovered UINav evidence + DGRP v1 CLI)",
-      "golden_trace_hash": "9effc228382729f0a78446cf5cb8a55446559b3adfad7df335afb91e5db4dc93",
+      "golden_trace_hash": "daa948415a89410a5d9a5ca1af13f590fa7d80f85fa2da6bb19cd73e772fac6a",
       "recorded_json_equals_golden": true,
-      "binary_layout_roundtrip": "recorded DGRP v1 binary independently parsed (header 18 fields, 33 frames, 54 events: keyboard=16 gamepad=3 action_set=2 logical=33 core_event=0, CRC-32 match, end marker DGRPEND\\0); replayed binary trace byte-identical to recorded trace",
+      "binary_layout_roundtrip": "recorded DGRP v1 binary independently parsed (header 18 fields, 69 frames, 109 events: keyboard=40 gamepad=3 action_set=2 logical=64 core_event=0, CRC-32 match, end marker DGRPEND\\0); replayed binary trace byte-identical to recorded trace",
       "negative_cases": [
         "binary version=2 -> exit 1 (unsupported version)",
         "binary body byte flip -> exit 1 (CRC-32 mismatch)",

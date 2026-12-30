@@ -421,10 +421,11 @@ game format.
   `repeat_interval_frames=4`, `stick_deadzone=0.2`, `stick_outer_deadzone=0.95`,
   `stick_as_dpad_threshold=0.5`, `trigger_deadzone=0.1` (same project-defined host
   values as `src/input/mappings.hpp`).
-- **Golden replay:** `tests/replay/golden/placeholder_demo.replay.json` — 33
-  frames, 54 events (logical 33, keyboard 16, gamepad 3, action_set 2, core_event
+- **Golden replay:** `tests/replay/golden/boot_flow.replay.json` — 69
+  frames, 109 events (logical 64, keyboard 40, gamepad 3, action_set 2, core_event
   0), expected trace hash
-  `9effc228382729f0a78446cf5cb8a55446559b3adfad7df335afb91e5db4dc93`.
+  `daa948415a89410a5d9a5ca1af13f590fa7d80f85fa2da6bb19cd73e772fac6a` (replaced the
+  former `placeholder_demo` scenario in p90).
 
 The original engine's replay infrastructure has no observed game binding; the
 DGRP v1 format is the only replay format consumed by host code/tests. Neither is
@@ -467,7 +468,7 @@ Observed results:
   - DGRP v1 spec (5 event kinds, 18 header fields, 6 JSON root keys, limits,
     golden counts/hash, input defaults);
   - real CLI run: record binary + JSON, recorded JSON equals golden, independent
-    binary parser verification (version/reserved/header/33 frames/54 events by
+    binary parser verification (version/reserved/header/69 frames/109 events by
     kind/CRC-32/end marker), replay both encodings, replayed trace byte-equal to
     recorded trace, `inspect`, custom scenario, synthetic all-5-event-kind JSON
     with core_event trace line;

@@ -3036,11 +3036,7 @@ void apply_hand_blockers(CardRequirement& requirement, const HandBlockState& blo
   }
 }
 
-SkillRankParameters rank_parameters(const RulesCatalog& catalog, int skill_id, int rank,
-                                    std::string_view* unresolved_id) {
-  if (unresolved_id != nullptr) {
-    *unresolved_id = std::string_view();
-  }
+SkillRankParameters rank_parameters(const RulesCatalog& catalog, int skill_id, int rank) {
   SkillRankParameters params;
   params.skill_id = skill_id;
   params.rank = rank;
@@ -3167,7 +3163,7 @@ SkillUseOutcome resolve_skill_use(const RulesCatalog& catalog, int skill_id,
     return out;
   }
 
-  const SkillRankParameters params = rank_parameters(catalog, skill_id, ctx.rank, nullptr);
+  const SkillRankParameters params = rank_parameters(catalog, skill_id, ctx.rank);
   out.ok = true;
   out.error = SkillUseError::None;
   out.proceeds_to_glass_selection = skill->force_move_to_select_glass;
