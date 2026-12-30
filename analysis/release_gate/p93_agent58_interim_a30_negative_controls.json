@@ -1,0 +1,85 @@
+{
+  "schema": "dgps4.p93.agent58-interim-a30-negative-controls/1",
+  "tool": "tools/ps4/release_gate/audit_interim_a30_agent58.py",
+  "all_controls_ok": true,
+  "results": [
+    {
+      "name": "control_pass_baseline",
+      "exit_code": 0,
+      "verdict": "INTERIM_TEST_ONLY_AUDIT_PASS",
+      "failed_checks": [],
+      "stdout": [
+        "verdict=INTERIM_TEST_ONLY_AUDIT_PASS exit=0 checks=77/77 failed=0",
+        "  release: 7/7 failed=0",
+        "  joined: 5/5 failed=0"
+      ]
+    },
+    {
+      "name": "control_tampered_staging_manifest",
+      "exit_code": 1,
+      "verdict": "INTERIM_TEST_ONLY_AUDIT_FAIL",
+      "failed_checks": [
+        "staging_manifest.equals_report_extras",
+        "staging_manifest.ui_nav_rules"
+      ],
+      "stdout": [
+        "verdict=INTERIM_TEST_ONLY_AUDIT_FAIL exit=1 checks=75/77 failed=2",
+        "  release: 7/7 failed=0",
+        "  joined: 5/5 failed=0"
+      ]
+    },
+    {
+      "name": "control_tampered_release_manifest",
+      "exit_code": 1,
+      "verdict": "INTERIM_TEST_ONLY_AUDIT_FAIL",
+      "failed_checks": [
+        "release.manifest_package",
+        "release.sha256sums"
+      ],
+      "stdout": [
+        "verdict=INTERIM_TEST_ONLY_AUDIT_FAIL exit=1 checks=75/77 failed=2",
+        "  release: 5/7 failed=2",
+        "  joined: 5/5 failed=0"
+      ]
+    },
+    {
+      "name": "control_wrong_elf",
+      "exit_code": 1,
+      "verdict": "INTERIM_TEST_ONLY_AUDIT_FAIL",
+      "failed_checks": [
+        "fself.elf_identity"
+      ],
+      "stdout": [
+        "verdict=INTERIM_TEST_ONLY_AUDIT_FAIL exit=1 checks=76/77 failed=1",
+        "  release: 7/7 failed=0",
+        "  joined: 5/5 failed=0"
+      ]
+    },
+    {
+      "name": "control_tampered_package_report",
+      "exit_code": 1,
+      "verdict": "INTERIM_TEST_ONLY_AUDIT_FAIL",
+      "failed_checks": [
+        "report.staging.counts"
+      ],
+      "stdout": [
+        "verdict=INTERIM_TEST_ONLY_AUDIT_FAIL exit=1 checks=76/77 failed=1",
+        "  release: 7/7 failed=0",
+        "  joined: 5/5 failed=0"
+      ]
+    },
+    {
+      "name": "control_tampered_fself_eboot",
+      "exit_code": 1,
+      "verdict": "INTERIM_TEST_ONLY_AUDIT_FAIL",
+      "failed_checks": [
+        "fself.repro_eboot"
+      ],
+      "stdout": [
+        "verdict=INTERIM_TEST_ONLY_AUDIT_FAIL exit=1 checks=76/77 failed=1",
+        "  release: 7/7 failed=0",
+        "  joined: 5/5 failed=0"
+      ]
+    }
+  ]
+}

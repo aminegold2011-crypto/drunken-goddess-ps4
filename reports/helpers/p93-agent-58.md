@@ -2,7 +2,7 @@
 
 ## Summary
 
-**Status: verifier slice COMPLETE and self-tested (including a full offline rehearsal preflight on the owner's 7-shader rehearsal package: PASS 253/253); live `ps4-fake-pkg-v2.1` acceptance PENDING / BLOCKED on publication.**
+**Status: verifier slice COMPLETE and self-tested (40 unit tests; v2.0 live negative control FAIL exit 1; old-ELF fixture OLD_RUNTIME exit 3; owner 7-shader rehearsal preflight PASS 253/253); resume slice COMPLETE - independent audit of agent-30's interim TEST-ONLY FPKG PASS 77/77 checks + 6 negative controls (10 more unit tests -> 50 tests OK); live `ps4-fake-pkg-v2.1` acceptance PENDING / BLOCKED on publication (draft release 504364633 stuck at 2/7 assets, owner VM unreachable, tag 404 at 19:02Z; user directive 19:02Z requires one full `.pkg` on a >3 GiB host, no split parts).**
 
 - Delivered an independent, stdlib-only, fail-closed acceptance verifier for the p93
   `ps4-fake-pkg-v2.1` release:
@@ -28,8 +28,20 @@
   verification has **not** been run and **v2.1 is NOT claimed PASS**.
 - Evidence committed under `analysis/release_gate/`:
   `p93_agent58_v20_negative_control.json`,
-  `p93_agent58_oldruntime_exit3.json`, and
-  `p93_agent58_rehearsal_7shader_preflight.json`.
+  `p93_agent58_oldruntime_exit3.json`,
+  `p93_agent58_rehearsal_7shader_preflight.json`,
+  `p93_agent58_interim_a30_audit.json`, and
+  `p93_agent58_interim_a30_negative_controls.json`.
+- Resume slice (19:00Z): independently audited agent-30's interim **TEST-ONLY**
+  FPKG (`TEST-INCOMPLETE-NOT-RELEASE`, 318 runtime extras: 181 analysis + 43 data +
+  86 movies + 7 shaders + 1 prepared manifest) from a fresh full download of its
+  split release (2 parts + 5 metadata files): `audit_interim_a30_agent58.py` ->
+  **INTERIM_TEST_ONLY_AUDIT_PASS, exit 0, 77/77 checks, 0 failures**; 5 tampered-input
+  negative controls all FAIL exit 1. This proves the runtime-complete packaging shape
+  and the exact full PKG sha256 `6c411665...` that user directive 19:02Z asks
+  agent-30 to upload as one file, but it is **not** a release: the embedded ELF
+  `d6942f9a...` is a48's p92 baseline, not the integrated final candidate
+  `be81fbd2...`, and it is not published to GitHub.
 
 ## Findings
 
@@ -128,6 +140,72 @@
      confirmed the p95+a15+p91 tree keeps `bundle-uniform720-v2` config hashes
      (`save_schema` `8b48817e...`, `replay_version` `68c9660a...`), so building the
      final ELF from the p95-based tree avoids the bundle/config divergence.
+9. **Interim TEST-ONLY FPKG (agent-30) independent audit: PASS 77/77.**
+   Fresh download of `C:\dgps4-a30\work\p93\interim_out\release` (7 files:
+   2 parts + release-manifest.json + SHA256SUMS.txt + package-report.json +
+   build-info.txt + reproduce.sh) to `work_p93/interim_live/release`; parts
+   re-hashed locally: part-aa 1,992,294,400 B `3ff530878d72...`, part-ab
+   790,953,984 B `50d031bc67fb...`; `release_split.py verify` OK; `join` ->
+   joined PKG 2,783,248,384 B sha256
+   `6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191` magic
+   `7f434e54`. PkgTool.Core (OpenOrbis v0.5.4, `DOTNET_ROLL_FORWARD=Major`)
+   `pkg_validate` rc0 **28 OK / 0 FAIL** (Hash 25, Limit 1, Signature 2);
+   `pkg_listentries` rc0 14 entries incl PARAM_SFO + ICON0_PNG; fresh
+   `pkg_extract` rc0 -> 419 files under `uroot`: 418/418 staged inner files
+   (420 `staging.files` minus `icon0.png`/`param.sfo` which live on the PKG
+   header) size+sha256 match, plus only `sce_sys/keystone` 96 B sha256
+   `d09eb8ab5f3b700164fc8ad85c54c2acbad71244e942aeedf7e3e7eb56408aac`; no
+   unexpected files. Staging accounting: 420 staged = 96 assets
+   (2,564,321,471 B: 10 packs + 85 loose movies + `assets/manifest.json` sha
+   `e74af7a2...`) + 318 extras (190,390,187 B) + 6 other files (6,620,133 B:
+   eboot.bin, 3 toolchain samples, icon0.png, param.sfo) = 2,761,331,791 B.
+   Extras: analysis 181 (47 font atlas pages 49,283,072 B +
+   `font_atlas_manifest.json` 4,096,679 B sha `85f200d7...` + UI nav rules
+   34,993 B sha `493e71ed...` + prepared manifest + p91 export), data 43
+   (7,366,096 B), movies 86 (85 `movies/movie_XX.mp4` + prepared manifest),
+   assets 8 (7 shaders 2,052 B + prepared manifest 165,744 B sha `1df0c144...`).
+   Agent-30's `interim_runtime_staging_manifest.json` (schema
+   `dgps4.p93.agent30-runtime-staging/1`, label `TEST-INCOMPLETE-NOT-RELEASE`,
+   source `origin/agent-23/p91 @6d4211a677f80b335d576c0be6a12a5e36df1bd3`)
+   equals the report extras 318/318 on path+bytes+sha256. Cross-checked against
+   the repo reference `analysis/bundle_v2/manifest.json` (file sha `e74af7a2...`,
+   2681 entries / 10 packs): 47/47 atlas pages raw sha256 == bundle entries
+   `textures/ui/font_atlas/font_atlas_NNN` (raw_size 1,048,576, pack ui, r8) and
+   == packaged font_atlas_manifest pages; 85/85 movies at both
+   `movies/movie_XX.mp4` and `assets/video/movie_XX.mp4` == 85 bundle loose
+   entries `video/movie_XX.mp4` (118,386,369 B); prepared manifest identical at
+   3 paths; 7/7 shader `.sb` hashes match (clear `be391a2b`, dg_2d.frag
+   `411de9fa`, dg_2d.vert `7a93aa8f`, dg_scene3d.frag `3bde9545`, dg_scene3d.vert
+   `78423400`, tri_static.frag `a85b5ac8`, tri_static.vert `dbc2c7f4`).
+   `reproduce.sh` embeds `PS4_EXTRA_FILES` with 310 rows (318 extras minus the
+   7 shaders + `assets/prepared_movies_manifest.json` auto-staged by the pipeline)
+   and `repo_commit_at_build='ff5790befac2ea1b86a73427115a0962c0cf34d8'`.
+10. **Interim is NOT the final v2.1 release.** The embedded ELF is a48's p92
+    baseline `d6942f9ad43896a168a41db8db8bab3c1f82e20825b71f91506e9ffea7538f35`
+    (7,950,664 B) on the old p28 chain, not the integrated final candidate
+    `be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8`
+    (8,424,520 B, `ef7b95f4` + 5 p28 GNM files). Local `create-fself` v0.5.4
+    with `-in=C:/dgps4-a30/work/p93/interim_out/drunken_goddess.elf --paid
+    0x3800000000000011` reproduced the extracted eboot `7922a2a2...`
+    (6,372,928 B) and oelf `8af1736d...` (8,180,424 B) byte-identical; the
+    extracted eboot embeds that path and no `final_cand2`. The `reproduce.sh`
+    commit `ff5790be...` still lacks the 5 p28 GNM source blobs and the
+    `--extra-file-list`/analysis+data staging patch exists only on agent-30's
+    work-dir copy, so this interim cannot be published as `ps4-fake-pkg-v2.1`.
+11. **Publication state at 19:02Z and user directive.** GitHub releases at
+    19:04Z still list only `ps4-fake-pkg-v2.0` (504042956), `bundle-uniform720-v2`
+    (504069780), `ps4-fake-pkg-v1.0`, `originals`; tag `ps4-fake-pkg-v2.1` is
+    absent. agent-30 reports draft release 504364633 (`ps4-fake-pkg-v2.1`,
+    draft=True, target `a8fc9f2a`) has only 2/7 assets uploaded
+    (build-info.txt + part-aa `038621cb...`), owner a51 SSH is unreachable, and
+    uploads fail with 422 `already_exists`. a40/a14/a30 audits flag that the
+    draft target lacks the 5 GNM blobs and runtime staging (8 extras only).
+    User directive 19:02Z: deliver the TEST package as **one full `.pkg`** on a
+    >3 GiB host (gofile/other), not split parts (GitHub Releases rejects single
+    assets >2 GiB); agent-30 is to upload the full interim PKG 2,783,248,384 B
+    sha256 `6c411665...` now, and future final v2.1 delivery must also be a
+    full-file host upload, never split parts. The 77/77 audit above applies
+    exactly to that full interim file.
 
 ## Changes
 
@@ -172,6 +250,23 @@ All files are additive on branch `agent-58/help-p93`; no owner packaging files,
   66,331 bytes) - owner rehearsal local-offline preflight result (253/253, exit 0,
   7 shaders, 8 extras, 108 inner staged, p30 artifact-mode 161/161); rehearsal
   metadata only, no game payload.
+- `tools/ps4/release_gate/audit_interim_a30_agent58.py` (55,846 bytes, 1045 lines;
+  sha256 `6e1e768d9f4dc3bdab52c1dd0fd227789778f05a0af6c41e46be3b18465ac193`) -
+  fail-closed independent audit of the interim TEST-ONLY FPKG (release/sums/join,
+  PkgTool logs, report+build-info consistency, 419-file extract compare, staging
+  manifest 318/318, bundle-v2 atlas/movies/prepared cross-checks, 7 shaders,
+  create-fself provenance, explicit NOT-RELEASE pins; exit 0/1/2).
+- `tests/ps4/test_audit_interim_a30_agent58.py` (4,591 bytes, 118 lines; sha256
+  `65a39c132c8cdf76af3ada7130cbad5bb559a476c3134d08d0fbf0f92e5b96e9`) - 10
+  unit tests for the audit parser/check helpers and fail-closed behavior.
+- `analysis/release_gate/p93_agent58_interim_a30_audit.json` (25,122 bytes; sha256
+  `e3a64ef87c5f4122cdbd99e8ac2fc8ddd078cada4866281d977279525a2c560c`) - full
+  interim audit result: `INTERIM_TEST_ONLY_AUDIT_PASS`, exit 0, 77/77 checks
+  (release 7, joined 5, pkgtool 4, report 15, build_info 10, extract 6,
+  staging_manifest 9, bundle_ref 12, fself 5, not_release 4).
+- `analysis/release_gate/p93_agent58_interim_a30_negative_controls.json` (2,505
+  bytes; sha256 `295e482347a4661c5b8cee79b6648d7e62f9cbb298e159dad770d398cb1c84ad`)
+  - baseline PASS + 5 tampered-input controls all FAIL exit 1.
 
 ## Verification
 
@@ -240,6 +335,59 @@ Environment: Windows, Python 3.12.10; OpenOrbis v0.5.4 toolchain at
    layout, but the rehearsal is not a published release and not the final p92 ELF.
 6. **v2.1 live acceptance: NOT YET RUN.** No `ps4-fake-pkg-v2.1` release exists
    and no final p92 ELF was published at the time of writing.
+7. **Interim TEST-ONLY FPKG audit (resume slice, real artifacts downloaded from
+   agent-30 and re-hashed locally).** Commands run from `C:\dgps4-a58\repo`:
+   ```
+   scp agent-30:C:/dgps4-a30/work/p93/interim_out/release/* work_p93/interim_live/release/
+   python scripts\ps4\release_split.py verify --release-dir work_p93\interim_live\release --json
+   python scripts\ps4\release_split.py join --release-dir work_p93\interim_live\release --out work_p93\interim_live\joined.pkg --json
+   $env:DOTNET_ROLL_FORWARD='Major'; $env:DOTNET_SYSTEM_GLOBALIZATION_INVARIANT='1'
+   PkgTool.Core.exe pkg_validate work_p93\interim_live\joined.pkg
+   PkgTool.Core.exe pkg_listentries work_p93\interim_live\joined.pkg
+   PkgTool.Core.exe pkg_extract --verbose work_p93\interim_live\joined.pkg work_p93\interim_live\extract
+   python tools\ps4\release_gate\audit_interim_a30_agent58.py \
+     --release-dir work_p93\interim_live\release --joined-pkg work_p93\interim_live\joined.pkg \
+     --extract-root work_p93\interim_live\extract\uroot \
+     --validate-log work_p93\interim_live\pkg_validate.log --listentries-log work_p93\interim_live\pkg_listentries.log \
+     --report work_p93\interim_live\release\package-report.json \
+     --build-info work_p93\interim_live\release\build-info.txt --reproduce work_p93\interim_live\release\reproduce.sh \
+     --staging-manifest work_p93\interim_audit\interim_runtime_staging_manifest.json \
+     --bundle-manifest analysis\bundle_v2\manifest.json \
+     --elf work_p93\interim_live\d6942f9a.elf --fself-dir work_p93\interim_live\fself \
+     --json-out work_p93\interim_live\audit_result.json --verbose
+   ```
+   Observed: `release_split verify` joined_sha256 `6c411665...` / 2 parts / 6 sums
+   entries; `join` joined 2,783,248,384 B sha256 `6c411665...` magic `7f434e54`;
+   `pkg_validate` 28 OK / 0 FAIL; `pkg_listentries` 14; `pkg_extract` rc0 419
+   uroot files; audit output:
+   `verdict=INTERIM_TEST_ONLY_AUDIT_PASS exit=0 checks=77/77 failed=0` with groups
+   release 7/7, joined 5/5, pkgtool 4/4, report 15/15, build_info 10/10, extract
+   6/6, staging_manifest 9/9, bundle_ref 12/12, fself 5/5, not_release 4/4.
+8. **Interim audit negative controls** (`work_p93/run_interim_neg_controls.py`,
+   all against copies/hardlinks of the same local inputs; results committed as
+   `p93_agent58_interim_a30_negative_controls.json`, `all_controls_ok=true`):
+   - baseline unmodified inputs -> exit 0 `INTERIM_TEST_ONLY_AUDIT_PASS`, 0 failed;
+   - tampered staging manifest (`ui_nav_rules.json` sha -> 64 zeros) -> exit 1,
+     failed `staging_manifest.equals_report_extras`, `staging_manifest.ui_nav_rules`;
+   - tampered release-manifest package sha -> exit 1, failed
+     `release.manifest_package`, `release.sha256sums`;
+   - wrong ELF (extracted eboot passed as `--elf`) -> exit 1, failed
+     `fself.elf_identity`;
+   - tampered package-report `extra_asset_file_count=317` -> exit 1, failed
+     `report.staging.counts`;
+   - tampered create-fself reproduction eboot (byte 100 XOR 0xFF) -> exit 1,
+     failed `fself.repro_eboot`.
+9. **Interim fSELF provenance reproduction (local, exact path).**
+   `create-fself.exe` OpenOrbis v0.5.4 (`OO_PS4_TOOLCHAIN` set, ELF
+   `d6942f9a...` staged locally at `C:\dgps4-a30\work\p93\interim_out\drunken_goddess.elf`)
+   with `-in=C:/dgps4-a30/work/p93/interim_out/drunken_goddess.elf -out=work_p93/interim_live/fself/repro.oelf -eboot=work_p93/interim_live/fself/repro.eboot.bin --paid 0x3800000000000011`
+   -> rc0; `repro.eboot.bin` 6,372,928 B sha256 `7922a2a2...` == extracted
+   `uroot/eboot.bin` == report app.eboot; `repro.oelf` 8,180,424 B sha256
+   `8af1736d...` == build-info oelf.
+10. **Unit tests (resume slice):**
+    `python -m py_compile tools\ps4\release_gate\audit_interim_a30_agent58.py tests\ps4\test_audit_interim_a30_agent58.py` -> rc0;
+    `python -m unittest tests.ps4.test_audit_interim_a30_agent58 tests.ps4.test_verify_v21_release_agent58`
+    -> `Ran 50 tests in 0.501s` / `OK` (10 new + 40 existing).
 
 ## Handoff / Next steps
 
@@ -277,3 +425,21 @@ Environment: Windows, Python 3.12.10; OpenOrbis v0.5.4 toolchain at
    audit, agent-25's claim ledger, and agent-40's bundle-v2 payload check; keep the
    final-ELF choice (p95-based tree vs old p28 chain, input-driven flow wiring)
    explicit in the owner report.
+5. **Interim TEST-ONLY full-file delivery (user directive 19:02Z):** once agent-30
+   posts the single-file host link (gofile/other >3 GiB), download the full PKG to
+   a fresh directory, re-hash it (must equal 2,783,248,384 B sha256
+   `6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191`), and re-run
+   `audit_interim_a30_agent58.py` (pass the downloaded file as `--joined-pkg` with
+   the same extracted metadata/tree or a fresh extract) to confirm the uploaded
+   bytes match the audited interim. Keep label `TEST-INCOMPLETE-NOT-RELEASE`; it
+   must never be presented as `ps4-fake-pkg-v2.1`.
+6. **Final v2.1 acceptance requirements after the 19:02Z directive:** single full
+   `.pkg` on a >3 GiB host (no split parts); tag/source target must include the 5
+   p28 GNM files (`scripts/ps4/ci/gnm_prepare.sh` `8958e4b7`, `build-ps4-runtime.sh`
+   `36b3823c`, `src/render/ps4/scripts/compile_shaders.py` `81b016a3`,
+   `src/render/ps4/shaders/dg_scene3d.{vert,frag}.glsl` `7c6532a6`/`92c9523e`),
+   runtime-complete staging in the 318-extra shape (analysis/data/movies + 7
+   shaders + prepared manifest), ELF `be81fbd2...` (not `d6942f9a`/`796913c1`),
+   `reports/tasks/p93.md`, and a clean release gate. Do not claim RELEASE_READY
+   while any of these remain open; re-run the independent verifier + audit on the
+   final full-file artifact when published.
