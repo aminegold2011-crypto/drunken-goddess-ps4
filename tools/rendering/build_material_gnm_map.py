@@ -940,6 +940,51 @@ def build_document():
     overall_summary = summarize_assets(game_assets)
 
     # ---- engine materials --------------------------------------------------
+    engine_by_path = {m["asset_path"]: m for m in engine_raw}
+    engine_eff_cache = {}
+
+    def engine_effective(path, stack=()):
+        if path in engine_eff_cache:
+            return engine_eff_cache[path]
+        if path in stack:
+            raise ValueError(f"engine MIC parent cycle: {' -> '.join(stack + (path,))}")
+        m = engine_by_path.get(path)
+        if m is None:
+            return None
+        if m["type"] == "Material":
+            eff = {
+                "domain": m.get("domain"),
+                "blend": m.get("blend"),
+                "shading": m.get("shading"),
+                "two_sided": bool(m.get("two_sided")),
+                "opacity_mask_clip": m.get("opacity_mask_clip"),
+            }
+        else:
+            parent = m.get("parent")
+            base = engine_effective(parent, stack + (path,)) if parent else None
+            eff = (
+                dict(base)
+                if base
+                else {
+                    "domain": None,
+                    "blend": None,
+                    "shading": None,
+                    "two_sided": False,
+                    "opacity_mask_clip": None,
+                }
+            )
+            bpo = m.get("base_property_overrides") or {}
+            if bpo.get("blend"):
+                eff["blend"] = bpo["blend"]
+            if bpo.get("shading"):
+                eff["shading"] = bpo["shading"]
+            if bpo.get("two_sided") is not None:
+                eff["two_sided"] = bool(bpo["two_sided"])
+            if bpo.get("opacity_mask_clip") is not None:
+                eff["opacity_mask_clip"] = bpo["opacity_mask_clip"]
+        engine_eff_cache[path] = eff
+        return eff
+
     engine_records = []
     for idx, m in enumerate(
         sorted(engine_raw, key=lambda x: (x["package"], x["name"] or ""))
@@ -957,6 +1002,7 @@ def build_document():
             "disable_depth_test": m.get("disable_depth_test"),
             "parent": m.get("parent"),
             "base_property_overrides": m.get("base_property_overrides"),
+            "effective": engine_effective(m["asset_path"]),
             "referenced_by_game_package_count": len(
                 m.get("referenced_by_game_packages") or []
             ),
@@ -982,9 +1028,18 @@ def build_document():
             "type": r["type"],
             "asset_path": r["asset_path"],
             "package": r["package"],
-            "domain": r["domain"],
-            "blend": r["blend"],
-            "shading": r["shading"],
+            "domain": r["effective"]["domain"] if r["effective"] else r["domain"],
+            "blend": r["effective"]["blend"] if r["effective"] else r["blend"],
+            "shading": r["effective"]["shading"] if r["effective"] else r["shading"],
+            "two_sided": r["effective"]["two_sided"] if r["effective"] else r["two_sided"],
+            "opacity_mask_clip": (
+                r["effective"]["opacity_mask_clip"]
+                if r["effective"]
+                else None
+            ),
+            "parent": r["parent"],
+            "base_property_overrides": r["base_property_overrides"],
+            "effective": r["effective"],
             "referenced_by_game_package_count": r["referenced_by_game_package_count"],
             "referenced_by_game_packages": r["referenced_by_game_packages"],
             "raw_reference_hits_all_packages": r["raw_reference_hits_all_packages"],

@@ -9,7 +9,7 @@ material states below.
 Companion machine-readable data:
 
 - `analysis/rendering/material_gnm_map.json` (schema `dgps4.material_gnm_map/1`,
-  3,110,094 bytes, SHA-256 `e948c3cf35c1e8f66d474ed8e2710ed8e2f53d6491f86c7d1656faa62f579076`)
+  3,124,300 bytes, SHA-256 `092cae85a9b905c6e2cdd67ca829b46101e79a37eee488f647d9f183969b1c27`)
   - every one of the 263 renderable game `Material`/`MIC` assets,
   16 categories, GNM state, texture table, UI/media/array/flipbook/postprocess
   cross-references and 14 verification invariants.
@@ -300,7 +300,7 @@ parameters, texture refs, functions and usage.
   sRGB decode, Normal, Metallic/Roughness/Specular/Emissive masks, opacity mask,
   dynamic lights + `MPC_LightColors` / `MPC_SRS_SelectedDirectionalLight`).
 - **Textures:** 39 unique / 66 refs (`DXT1` 27, `BC5` 10, `B8G8R8A8` 1, `DXT5` 1).
-  Slots: Base Texture 24 assets, Normal 10, Metallic 3; 11 unique functions
+  Slots: Base Texture 24 assets, Normal Texture 10, Metallic Texture 3; 11 unique functions
   including `ML_SRS_Master`, `SRS_MaterialAttributes`, `SRS_AttributeConverter`,
   `SRS_CameraAlignedTexture`, `SRS_MetallicShading`, `SRS_NormalStrength`.
 - **Fidelity/gaps:** state and slot wiring exact; exact stylized BRDF and
@@ -329,9 +329,11 @@ parameters, texture refs, functions and usage.
 - **UE:** `Surface`, `MSM_DefaultLit`, `TwoSided=false` on all; roots
   `M_Stylized_DefaultLit` (65 assets) and `M_Stylized_DefaultLit_Mask` (2 assets;
   `MI_Board01`). Blend: Opaque 65, Masked 2 (both `_Mask` family); clip `0.3333`
-  on 65 MICs, None on 2 roots. 0 zero-ref. Static switches show `Use Color Map` 61
-  assets, `Affect Shading` 60, `Use Object UVs Normal` 60, `Use Fake Outline` 58,
-  `Use Normal` 42, `Use Fake Reflection` 10, `Preview Gradient` 9, `Use Rim Light` 2.
+  on 65 MICs, None on 2 roots. 0 zero-ref. Static switches set true: `Use Color Map`
+  61 assets, `Affect Shading` 60, `Use Object UVs Normal` 60, `Use Fake Outline` 58,
+  `Use Normal` 41 (plus 1 explicit false), `Use Fake Reflection` 10, `Use Rim Light`
+  2, and single-asset `Use DF AO` / `Use Fake Directional Light` / `Use Gradient
+  Map` / `Use Procedural Gradient`; `Preview Gradient` is explicitly false on 9.
 - **GNM state:** 3D opaque pass (masked variants add PS discard); HDR RGBA16F +
   D24S8; depth `LESS`, write on; cull BACK (all false); blend off. VS `dg_mesh`
   (world pos/normal for triplanar); PS AdvStylized permutation: ColorMap sRGB,
@@ -369,8 +371,9 @@ parameters, texture refs, functions and usage.
   BACK; blend off. VS `dg_mesh`; PS unlit-opaque flow/noise/frost animation using
   time + scalar/vector params, no lighting.
 - **Textures:** 3 unique / 11 refs, all `DXT1`. Slots: FlowNoise 2 assets,
-  FrostTexture 1, NoiseTexture 1. Static switches: `UseCrystal`, `UseLiquidFlow`,
-  `UseRichLayers`, `UseWindow` (1 asset each).
+  FrostTexture 1, NoiseTexture 1. Static switches: `UseLiquidFlow` true 1,
+  `UseRichLayers` true 1; `UseCrystal` and `UseWindow` are explicit false on 1
+  asset each.
 - **Fidelity/gaps:** unlit state exact; noise/flow/frost math reconstructed
   (G-01..G-04, G-09).
 
@@ -396,7 +399,8 @@ parameters, texture refs, functions and usage.
 - **UE:** `Surface / BLEND_TranslucentGreyTransmittance / MSM_Unlit`;
   `TwoSided=true` 13, false 6; 9 roots include `BaseM_OverlayOutline_FocusGlow` 4,
   `BaseM_OverlayOutline_SoulGlow` 4, `M_EVE110_KeyFade` 3, `M_GodRay` 2,
-  `M_Mat_Circle` 2, `M_AuraEffect` 1 and 3 others. Clip `0.3333` on 10 MICs,
+  `M_Mat_Circle` 2, plus single-asset roots `M_AuraEffect`, `M_AuraEffectNoise`,
+  `M_BOTTLE_Aura`, `T_DrinkDeck_Smoke_Mat`. Clip `0.3333` on 10 MICs,
   absent on roots (translucent, unused). 0 zero-ref.
 - **GNM state:** 3D translucent pass sorted back-to-front; HDR RGBA16F + D24S8;
   depth `LESS` test, write off; cull NONE when two-sided else BACK; alpha blend
@@ -404,8 +408,9 @@ parameters, texture refs, functions and usage.
   * vertex/scalar colour * curve/gradient; optional CurveLinearColorAtlas lookup.
 - **Textures:** 9 unique / 27 refs (`DXT5` 5, `DXT1` 2, `FloatRGBA` 1
   [`CA_Default` CurveLinearColorAtlas], `G8` 1). Slots: `Texture` 5 assets,
-  `ColorCurve` 2. Static switches `UseFlicker/UseHalo/UsePulse/UseWave/
-  UseFimToneMapInverse` 2 assets each, `UseBurst`/`UseExit` 1.
+  `ColorCurve` 2. Static switches true: `UseFlicker` 2, `UseHalo` 2, `UsePulse` 2,
+  `UseFimToneMapInverse` 2, `UseBurst` 1, `UseExit` 1; `UseWave` is explicit false
+  on 2.
 - **Fidelity/gaps:** blend/depth/cull/wiring exact; additive-like glow falloff and
   curve atlas evaluation need shader authoring and visual match (G-01..G-04,
   G-08, G-09).
@@ -440,11 +445,12 @@ parameters, texture refs, functions and usage.
 
 ### 4.10 `paper2d_sprite_flipbook` - 4 (3 + 1) [high state + textures]
 
-- **UE:** `Surface / MSM_Unlit / TwoSided=true`; roots `BaseM_SpriteMaterial` (2
-  assets), `BaseM_SpriteMaterial_DisableDepthTest` (1),
-  `BaseM_SpriteMaterial_DisableDepthTest_CustomDepth` (1), MIC
-  `MI_SpriteMaterialMask` (Masked, clip `0.3333`). Three roots translucent; both
-  `DisableDepthTest` roots set `bDisableDepthTest=true`.
+- **UE:** `Surface / MSM_Unlit / TwoSided=true`; 3 root Materials
+  (`BaseM_SpriteMaterial`, `BaseM_SpriteMaterial_DisableDepthTest`,
+  `BaseM_SpriteMaterial_DisableDepthTest_CustomDepth`) plus 1 MIC
+  `MI_SpriteMaterialMask` (parent `BaseM_SpriteMaterial`; Masked, clip `0.3333`;
+  so the `BaseM_SpriteMaterial` root accounts for 2 assets). The 3 roots are
+  translucent; both `DisableDepthTest` roots set `bDisableDepthTest=true`.
 - **GNM state:** 3D world-space sprite/flipbook pass after opaque; HDR RGBA16F +
   D24S8; depth `LESS`, write off for translucent; overlay/DisableDepthTest uses
   `ALWAYS`, no depth write; CustomDepth variant writes custom depth; cull NONE
@@ -455,9 +461,11 @@ parameters, texture refs, functions and usage.
   `/Paper2D/PlaceholderTextures/DummySpriteTexture` (1 unique `DXT5`, 10
   slot/reference occurrences; placeholder, not content). Real content:
   - **527 `PaperSprite` records** each bind a real Texture2D (527 unique sprite
-    textures, all sRGB: `BC7` 342, `DXT5` 185; mostly 1920x1080 source sheets).
-    352 sprites use `MI_SpriteMaterialMask`, 175 use engine
-    `/Paper2D/TranslucentUnlitSpriteMaterial`.
+    textures, all sRGB: `BC7` 342, `DXT5` 185; 14 distinct dimensions: 256x256
+    105, 1116x1116 104, 1920x1080 84, 1280x720 56, 1000x1000 47, 700x700 36,
+    1200x1200 27, 1024x768 26, 720x720 17, 640x480 16, 384x384 6, plus
+    2560x1440 / 1280x960 / 340x340 1 each). 352 sprites use
+    `MI_SpriteMaterialMask`, 175 use engine `/Paper2D/TranslucentUnlitSpriteMaterial`.
   - **74 flipbooks** (74 manifest records): defaults 30
     `BaseM_SpriteMaterial_DisableDepthTest`, 11 `BaseM_SpriteMaterial`, 4
     `MI_SpriteMaterialMask`, 29 no default (component/actor override or inherited).
@@ -482,16 +490,19 @@ parameters, texture refs, functions and usage.
   chroma-key alpha (`Chroma_Key_Alpha` function family) and optional mouth overlay
   (`UseMouthOverlay` static switch 1 asset); discard or blend.
 - **Media refs (16 occurrences, 6 materials, 6 unique MediaTextures):**
-  `BaseM_ChromaKey` -> `MT_MainGame_Fam_00` + `MT_MainGame_Fam_01` (Texture00/01);
-  `MI_Fam_Movie` -> `MT_MainGame_Fam_00`; `BaseM_ChromaKeySimple` ->
-  `MP_MainGame_Runskill_Video`; `MI_Boot_Fam_ChromaKey` -> `MT_Boot_Fam`;
-  `M_EventScript` -> `MT_EventScript`; `MP_Logo_Video_Mat` -> `MP_Logo_Video`.
-  An additional `FILTER_FAM_Light` sRGB DXT5 and one DXT1 texture are referenced by
-  the chroma materials (8 unique total: 6 Media + 1 DXT5 + 1 DXT1, 21 refs).
-- **Blocker:** all 8 inventory MediaTextures (7 `/Game` + `/CommonUI/DefaultMediaTexture`;
-  6 referenced by game materials, 1 `/Game` `MT_Comic_Movie` not referenced by any
-  game material) have zero cooked pixels. Video decode + per-frame RGBA upload is
-  p60; chroma threshold/mouth math must be reconstructed (G-01, G-03, G-06, G-08).
+  `BaseM_ChromaKey` -> `MT_MainGame_Fam_00` + `MT_MainGame_Fam_01` (Texture00/01,
+  referenced_texture, referenced_default_texture); `MI_Fam_Movie` ->
+  `MT_MainGame_Fam_00` (Texture00) + `MT_MainGame_Fam_01` (referenced_default_texture);
+  `BaseM_ChromaKeySimple` -> `MP_MainGame_Runskill_Video`; `MI_Boot_Fam_ChromaKey`
+  -> `MT_Boot_Fam`; `M_EventScript` -> `MT_EventScript`; `MP_Logo_Video_Mat` ->
+  `MP_Logo_Video`. An additional `FILTER_FAM_Light` sRGB DXT5 and the engine
+  default `Black` DXT1 texture are referenced by the chroma materials (8 unique
+  total: 6 Media + `FILTER_FAM_Light` + `Black`, 21 refs).
+- **Blocker:** all 8 inventory MediaTextures (7 `/Game` + `/CommonUI/DefaultMediaTexture`)
+  have zero cooked pixels. 6 are referenced by game materials; the 2 unreferenced
+  ones are `/Game/.../MT_Comic_Movie` and `/CommonUI/DefaultMediaTexture`.
+  Video decode + per-frame RGBA upload is p60; chroma threshold/mouth math must
+  be reconstructed (G-01, G-03, G-06, G-08).
 
 ### 4.12 `t2darray_animation` - 2 (2 + 0) [BLOCKED on array upload]
 
@@ -563,8 +574,9 @@ parameters, texture refs, functions and usage.
   per family (LUT level-look, cel-outline edge detect + 14 gradient textures,
   drunk swirl/noise on `T2D_ColorNoise`, frost, nega-pulse, radial/DOF blur,
   gradient background, colour outline, fog, cel shader).
-- **Textures:** 21 unique / 119 refs (`B8G8R8A8` 10, `G8` 4, `DXT1` 3, `BC7` 2,
-  `DXT5` 1, `BC5` 1, `Texture2DArray` 1). `M_PP_SRSCelOutline` + its 2 MICs each
+- **Textures:** 21 unique / 119 refs (20 `Texture2D` + 1 `Texture2DArray`; `Texture2D`
+  formats `B8G8R8A8` 10, `G8` 4, `DXT1` 2, `BC7` 2, `DXT5` 1, `BC5` 1; the array is
+  `T2D_ColorNoise` 15-slice `DXT1`). `M_PP_SRSCelOutline` + its 2 MICs each
   carry 14 gradient slots (`SB/H/R/S/RB/HB/RS/RSB/MR/MRB/MS/MSB/MH/MHB Gradient`);
   LevelLook family has LUT_BG/LUT_Fam/Smoke/Smoke2/Grain/Blobs/Screen slots
   (7 slots on full variants). `M_PostProcess_Drunk` references `T2D_ColorNoise`.
@@ -609,7 +621,7 @@ parameters, texture refs, functions and usage.
   `M_SRS_Warning` has 3 direct refs; the other 4 assets have 0.
 - **GNM state:** fullscreen debug overlay (or final overlay) in HDR/LDR chain;
   depth ALWAYS/write off, cull NONE, blend off; VS `dg_postprocess`; PS samples
-  Warning Texture (3 assets, 1 slot) or scene light colour. 4 unique / 7 refs
+  the `Warning Texture` slot (3 assets) or scene light colour. 4 unique / 7 refs
   (`B8G8R8A8` 3, `DXT5` 1).
 - **Fidelity/gaps:** state known, debug-only, blocked on post-process inputs
   (G-01..G-03, G-05, G-09).
@@ -641,7 +653,7 @@ imply linear for BC5/G8/FloatRGBA; the three DXT1 engine defaults and the Paper2
 placeholder have no semantic flag and should not drive visual parity decisions.
 
 Texture slots by category (asset_count; top slots): SRS masked Base Texture 24 /
-Normal 10 / Metallic 3; SRS translucent Pattern+Base 2 each; AdvStylized Color Map
+Normal Texture 10 / Metallic Texture 3; SRS translucent Pattern Texture+Base Texture 2 each; AdvStylized Color Map
 67 / Normal Map 63; Fab PBR BaseColor 12 / Normal 12 / ORM 10; unlit opaque
 FlowNoise 2 / FrostTexture 1 / NoiseTexture 1; masked cutouts Texture 5; translucent
 unlit Texture 5 / ColorCurve 2; glass none; additive none; sprites SpriteTexture 3;
@@ -694,7 +706,9 @@ texture assets.
   pairs, 6 unique MediaTextures); mapping is listed in section 4.11.
 - Inventory has 8 `MediaTexture` assets (7 `/Game`, 1 `/CommonUI/DefaultMediaTexture`);
   all are `skipped` for extracted pixels because they have no cooked pixel data.
-  `MT_Comic_Movie` is `/Game` but not referenced by any game material.
+  6 are referenced by the 6 game materials above; the 2 unreferenced assets are
+  `/Game/Bacchus/Art/UI/Comic/MT_Comic_Movie` and
+  `/CommonUI/DefaultMediaTexture`.
 - `widget_inventory.media_inventory` has 12 entries mixing 4 `FileMediaSource`
   (external MP4 paths), 3 UI `MediaPlayer` (Boot, Comic, RunSkill), 2 external
   `MediaPlayer` (`MP_EventScript`, `MP_Logo`), and 3 UI `MediaTexture` entries
@@ -707,7 +721,8 @@ texture assets.
 
 ### 5.4 Texture2DArray animation materials
 
-9 game `Texture2DArray` assets (plus 3 engine arrays not used by game materials):
+9 game `Texture2DArray` assets (the inventory has 12 arrays total; the other 3 are
+engine `/Engine/...` arrays not referenced by any of the 263 game materials):
 
 | Asset | Size | Slices | Container | sRGB | Status |
 | --- | --- | ---: | --- | --- | --- |
@@ -735,10 +750,11 @@ uniform/vertex attribute + `dg_ui`/`dg_postprocess` sampling; PENDING p24/p23
   unique game assets), 14 engine `WorldGridMaterial` slots (on meshes whose
   material should be assigned at runtime or is a grid default), 2 empty slots.
 - **PaperSprites:** 527 total, 352 `MI_SpriteMaterialMask`, 175 engine
-  `TranslucentUnlitSpriteMaterial`; all 527 bind a resolved sRGB `Texture2D`
-  (342 BC7, 185 DXT5; 14 distinct dimensions from 256x256 and 1920x1080 up to
-  2560x1440). Sprite materials in the 263 table only carry the placeholder slot;
-  actual per-sprite texture binding is required at draw time.
+  `TranslucentUnlitSpriteMaterial`; all 527 bind 527 unique resolved sRGB
+  `Texture2D` assets (342 BC7, 185 DXT5; 14 distinct dimensions, largest
+  2560x1440, with 256x256 105, 1116x1116 104, 1920x1080 84 and 1280x720 56).
+  Sprite materials in the 263 table only carry the placeholder slot; actual
+  per-sprite texture binding is required at draw time.
 - **PaperFlipbooks:** 74 total; defaults and render hints are detailed in 4.10.
   Flipbook frames are pre-rasterised RGBA8 sRGB atlases (`flipbook_manifest.json`,
   1,762 frames per e09) and are not UE texture objects; upload via p24/p60 as
@@ -784,12 +800,17 @@ game packages (192 game-package reference entries / 252 raw hits):
 | `/Engine/BasicShapes/BasicShapeMaterial` | Material, Surface/Opaque/DefaultLit | 1 (`BP_Board`) | 2 | opaque DefaultLit mesh state (PBR fallback) |
 | `/Engine/EngineDebugMaterials/BlackUnlitMaterial` | Material, Surface/Opaque/Unlit | 1 (`LV_Sandbox_MainGame_Env.umap`) | 1 | opaque unlit black |
 | `/Engine/EngineMaterials/WorldGridMaterial` | Material, Surface/Opaque/DefaultLit | 14 (meshes incl. SM_BoardLiquid_Wave, SM_Relief*) | 72 | opaque DefaultLit grid/world fallback (should not be final art for game props) |
-| `/Paper2D/TranslucentUnlitSpriteMaterial` | MIC (no parent in dump; properties null) | 175 (PaperSprites) | 175 | unlit translucent sprite, alpha blend, cull NONE, no depth write (pixel shader uses per-sprite texture) |
+| `/Paper2D/TranslucentUnlitSpriteMaterial` | MIC; parent `/Paper2D/DefaultSpriteMaterial`; BPO blend Translucent, shading Unlit, two-sided, clip `0.3333`; effective Surface/Translucent/Unlit | 175 (PaperSprites) | 175 | unlit translucent sprite, alpha blend, cull NONE, no depth write (pixel shader uses per-sprite texture) |
 | `/Niagara/DefaultAssets/DefaultSpriteMaterial` | Material, Surface/Additive/Unlit | 1 (`NS_Firefly_Fam`) | 2 | additive unlit sprite particle |
 
-All 5 map onto the same GNM state rules as game assets with equal domain/blend/
-shading; they are recorded in `engine_materials` and `engine_materials_directly_
-referenced_by_game` but excluded from the 263 count. The duplicate engine package
+Engine MICs resolve properties from parent + `base_property_overrides`: e.g.
+`TranslucentUnlitSpriteMaterial` inherits parent `/Paper2D/DefaultSpriteMaterial`
+(Surface, Masked, Unlit, two-sided) then overrides blend to Translucent, giving
+effective Surface / Translucent / Unlit / two-sided / clip `0.3333`. All 5 map
+onto the same GNM state rules as game assets with equal domain/blend/shading;
+they are recorded in `engine_materials` and `engine_materials_directly_
+referenced_by_game` (with `effective` and raw `base_property_overrides`) but
+excluded from the 263 count. The duplicate engine package
 `/Engine/EditorMaterials/Dataflow/DataflowTwoSidedVertexMaterial` exports both
 `DataflowTwoSidedVertexMaterial` and `SculptMaterial`; it has zero game refs.
 
@@ -854,9 +875,11 @@ referenced_by_game` but excluded from the 263 count. The duplicate engine packag
 - Cooked MICs often store effective values rather than only explicit overrides;
   effective resolution uses the stored values and raw BPOs are preserved per asset
   for audit.
-- Engine `TranslucentUnlitSpriteMaterial` has no parent/properties in the raw dump
-  (engine MIC); its blend/shading are inferred from the material name and Paper2D
-  role and marked as engine fallback, not a game effective record.
+- Engine `TranslucentUnlitSpriteMaterial` is an engine MIC; its `effective`
+  state is resolved from parent `/Paper2D/DefaultSpriteMaterial` plus its
+  `base_property_overrides` (`blend=BLEND_TranslucentGreyTransmittance`,
+  `shading=MSM_Unlit`, `two_sided=true`, `opacity_mask_clip=0.3333`). It is an
+  engine fallback record, not one of the 263 game `effective` records.
 - `OpacityMaskClipValue` absence on roots is the UE default, not "no clipping";
   the builder substitutes `0.3333` in per-asset GNM alpha-test strings only.
 - Pixel-level deliverables (exact shader math, burn/chroma thresholds, blur kernels,

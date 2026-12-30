@@ -52,8 +52,8 @@
   },
   "builder": {
    "path": "tools/rendering/build_material_gnm_map.py",
-   "bytes": 88608,
-   "sha256": "007d09f62f4acf46b892e63263e6e265fbc487192a16735eae311235695bc21a"
+   "bytes": 90897,
+   "sha256": "ee6fd01f914d9a275e53fc52f2d53ee58d630cc46c2f452ed9641fda95946394"
   },
   "raw_extractor": {
    "path": "tools/rendering/extract_material_raw.py",
@@ -73769,6 +73769,13 @@
    "disable_depth_test": false,
    "parent": null,
    "base_property_overrides": null,
+   "effective": {
+    "domain": "Surface",
+    "blend": "Opaque",
+    "shading": "DefaultLit",
+    "two_sided": false,
+    "opacity_mask_clip": null
+   },
    "referenced_by_game_package_count": 1,
    "referenced_by_game_packages": [
     "Bacchus/Gameplay/MainGame/ScoreBoard/BP_Board.uasset"
@@ -73788,6 +73795,13 @@
    "disable_depth_test": false,
    "parent": null,
    "base_property_overrides": null,
+   "effective": {
+    "domain": "Surface",
+    "blend": "BLEND_TranslucentGreyTransmittance",
+    "shading": "MSM_Unlit",
+    "two_sided": false,
+    "opacity_mask_clip": null
+   },
    "referenced_by_game_package_count": 0,
    "referenced_by_game_packages": [],
    "raw_reference_hits_all_packages": 1
@@ -73812,6 +73826,13 @@
     "usage_flags": 4194320,
     "override_flags": []
    },
+   "effective": {
+    "domain": "Surface",
+    "blend": "BLEND_TranslucentGreyTransmittance",
+    "shading": "MSM_Unlit",
+    "two_sided": false,
+    "opacity_mask_clip": 0.3333
+   },
    "referenced_by_game_package_count": 0,
    "referenced_by_game_packages": [],
    "raw_reference_hits_all_packages": 0
@@ -73829,6 +73850,13 @@
    "disable_depth_test": false,
    "parent": null,
    "base_property_overrides": null,
+   "effective": {
+    "domain": "Surface",
+    "blend": "BLEND_TranslucentGreyTransmittance",
+    "shading": "MSM_Unlit",
+    "two_sided": false,
+    "opacity_mask_clip": null
+   },
    "referenced_by_game_package_count": 0,
    "referenced_by_game_packages": [],
    "raw_reference_hits_all_packages": 0
@@ -73846,6 +73874,13 @@
    "disable_depth_test": false,
    "parent": null,
    "base_property_overrides": null,
+   "effective": {
+    "domain": "Surface",
+    "blend": "Opaque",
+    "shading": "MSM_Unlit",
+    "two_sided": false,
+    "opacity_mask_clip": null
+   },
    "referenced_by_game_package_count": 0,
    "referenced_by_game_packages": [],
    "raw_reference_hits_all_packages": 0
@@ -73863,6 +73898,13 @@
    "disable_depth_test": false,
    "parent": null,
    "base_property_overrides": null,
+   "effective": {
+    "domain": "Surface",
+    "blend": "Opaque",
+    "shading": "MSM_Unlit",
+    "two_sided": false,
+    "opacity_mask_clip": null
+   },
    "referenced_by_game_package_count": 0,
    "referenced_by_game_packages": [],
    "raw_reference_hits_all_packages": 0
@@ -73880,6 +73922,13 @@
    "disable_depth_test": false,
    "parent": null,
    "base_property_overrides": null,
+   "effective": {
+    "domain": "Surface",
+    "blend": "BLEND_TranslucentGreyTransmittance",
+    "shading": "MSM_Unlit",
+    "two_sided": false,
+    "opacity_mask_clip": null
+   },
    "referenced_by_game_package_count": 0,
    "referenced_by_game_packages": [],
    "raw_reference_hits_all_packages": 1
@@ -73904,6 +73953,13 @@
     "usage_flags": 4194320,
     "override_flags": []
    },
+   "effective": {
+    "domain": "Surface",
+    "blend": "BLEND_TranslucentGreyTransmittance",
+    "shading": "MSM_Unlit",
+    "two_sided": false,
+    "opacity_mask_clip": 0.3333
+   },
    "referenced_by_game_package_count": 0,
    "referenced_by_game_packages": [],
    "raw_reference_hits_all_packages": 0
@@ -73921,6 +73977,13 @@
    "disable_depth_test": true,
    "parent": null,
    "base_property_overrides": null,
+   "effective": {
+    "domain": "Surface",
+    "blend": "BLEND_TranslucentGreyTransmittance",
+    "shading": "MSM_Unlit",
+    "two_sided": false,
+    "opacity_mask_clip": null
+   },
    "referenced_by_game_package_count": 0,
    "referenced_by_game_packages": [],
    "raw_reference_hits_all_packages": 2
@@ -73944,6 +74007,13 @@
     "opacity_mask_clip": 0.3333,
     "usage_flags": 4194320,
     "override_flags": []
+   },
+   "effective": {
+    "domain": "Surface",
+    "blend": "BLEND_TranslucentGreyTransmittance",
+    "shading": "MSM_Unlit",
+    "two_sided": false,
+    "opacity_mask_clip": 0.3333
    },
    "referenced_by_game_package_count": 0,
    "referenced_by_game_packages": [],
@@ -73969,6 +74039,13 @@
     "usage_flags": 4194320,
     "override_flags": []
    },
+   "effective": {
+    "domain": "Surface",
+    "blend": "BLEND_TranslucentGreyTransmittance",
+    "shading": "MSM_Unlit",
+    "two_sided": false,
+    "opacity_mask_clip": 0.3333
+   },
    "referenced_by_game_package_count": 0,
    "referenced_by_game_packages": [],
    "raw_reference_hits_all_packages": 0
@@ -73986,6 +74063,13 @@
    "disable_depth_test": false,
    "parent": null,
    "base_property_overrides": null,
+   "effective": {
+    "domain": "Surface",
+    "blend": "Opaque",
+    "shading": "MSM_Unlit",
+    "two_sided": true,
+    "opacity_mask_clip": null
+   },
    "referenced_by_game_package_count": 0,
    "referenced_by_game_packages": [],
    "raw_reference_hits_all_packages": 1
@@ -74003,6 +74087,13 @@
    "disable_depth_test": false,
    "parent": null,
    "base_property_overrides": null,
+   "effective": {
+    "domain": "Surface",
+    "blend": "Opaque",
+    "shading": "DefaultLit",
+    "two_sided": false,
+    "opacity_mask_clip": null
+   },
    "referenced_by_game_package_count": 0,
    "referenced_by_game_packages": [],
    "raw_reference_hits_all_packages": 1
@@ -74027,6 +74118,13 @@
     "usage_flags": 4194368,
     "override_flags": []
    },
+   "effective": {
+    "domain": "Surface",
+    "blend": "Opaque",
+    "shading": "DefaultLit",
+    "two_sided": false,
+    "opacity_mask_clip": 0.3333
+   },
    "referenced_by_game_package_count": 0,
    "referenced_by_game_packages": [],
    "raw_reference_hits_all_packages": 6
@@ -74044,6 +74142,13 @@
    "disable_depth_test": false,
    "parent": null,
    "base_property_overrides": null,
+   "effective": {
+    "domain": "Surface",
+    "blend": "Opaque",
+    "shading": "DefaultLit",
+    "two_sided": false,
+    "opacity_mask_clip": null
+   },
    "referenced_by_game_package_count": 0,
    "referenced_by_game_packages": [],
    "raw_reference_hits_all_packages": 0
@@ -74061,6 +74166,13 @@
    "disable_depth_test": false,
    "parent": null,
    "base_property_overrides": null,
+   "effective": {
+    "domain": "Surface",
+    "blend": "BLEND_Masked",
+    "shading": "DefaultLit",
+    "two_sided": true,
+    "opacity_mask_clip": null
+   },
    "referenced_by_game_package_count": 0,
    "referenced_by_game_packages": [],
    "raw_reference_hits_all_packages": 0
@@ -74078,6 +74190,13 @@
    "disable_depth_test": false,
    "parent": null,
    "base_property_overrides": null,
+   "effective": {
+    "domain": "Surface",
+    "blend": "BLEND_Masked",
+    "shading": "DefaultLit",
+    "two_sided": true,
+    "opacity_mask_clip": null
+   },
    "referenced_by_game_package_count": 0,
    "referenced_by_game_packages": [],
    "raw_reference_hits_all_packages": 0
@@ -74095,6 +74214,13 @@
    "disable_depth_test": false,
    "parent": null,
    "base_property_overrides": null,
+   "effective": {
+    "domain": "Surface",
+    "blend": "Opaque",
+    "shading": "DefaultLit",
+    "two_sided": true,
+    "opacity_mask_clip": null
+   },
    "referenced_by_game_package_count": 0,
    "referenced_by_game_packages": [],
    "raw_reference_hits_all_packages": 0
@@ -74112,6 +74238,13 @@
    "disable_depth_test": false,
    "parent": null,
    "base_property_overrides": null,
+   "effective": {
+    "domain": "Surface",
+    "blend": "Opaque",
+    "shading": "DefaultLit",
+    "two_sided": false,
+    "opacity_mask_clip": null
+   },
    "referenced_by_game_package_count": 0,
    "referenced_by_game_packages": [],
    "raw_reference_hits_all_packages": 0
@@ -74129,6 +74262,13 @@
    "disable_depth_test": true,
    "parent": null,
    "base_property_overrides": null,
+   "effective": {
+    "domain": "Surface",
+    "blend": "BLEND_TranslucentGreyTransmittance",
+    "shading": "MSM_Unlit",
+    "two_sided": false,
+    "opacity_mask_clip": null
+   },
    "referenced_by_game_package_count": 0,
    "referenced_by_game_packages": [],
    "raw_reference_hits_all_packages": 0
@@ -74146,6 +74286,13 @@
    "disable_depth_test": true,
    "parent": null,
    "base_property_overrides": null,
+   "effective": {
+    "domain": "Surface",
+    "blend": "BLEND_TranslucentGreyTransmittance",
+    "shading": "MSM_Unlit",
+    "two_sided": false,
+    "opacity_mask_clip": null
+   },
    "referenced_by_game_package_count": 0,
    "referenced_by_game_packages": [],
    "raw_reference_hits_all_packages": 0
@@ -74163,6 +74310,13 @@
    "disable_depth_test": false,
    "parent": null,
    "base_property_overrides": null,
+   "effective": {
+    "domain": "MD_LightFunction",
+    "blend": "Opaque",
+    "shading": "MSM_Unlit",
+    "two_sided": false,
+    "opacity_mask_clip": null
+   },
    "referenced_by_game_package_count": 0,
    "referenced_by_game_packages": [],
    "raw_reference_hits_all_packages": 0
@@ -74180,6 +74334,13 @@
    "disable_depth_test": true,
    "parent": null,
    "base_property_overrides": null,
+   "effective": {
+    "domain": "Surface",
+    "blend": "BLEND_TranslucentGreyTransmittance",
+    "shading": "MSM_Unlit",
+    "two_sided": true,
+    "opacity_mask_clip": 0.0
+   },
    "referenced_by_game_package_count": 0,
    "referenced_by_game_packages": [],
    "raw_reference_hits_all_packages": 0
@@ -74197,6 +74358,13 @@
    "disable_depth_test": false,
    "parent": null,
    "base_property_overrides": null,
+   "effective": {
+    "domain": "Surface",
+    "blend": "Opaque",
+    "shading": "MSM_Unlit",
+    "two_sided": false,
+    "opacity_mask_clip": null
+   },
    "referenced_by_game_package_count": 1,
    "referenced_by_game_packages": [
     "Bacchus/Maps/Sandbox/MainGame/LV_Sandbox_MainGame_Env.umap"
@@ -74216,6 +74384,13 @@
    "disable_depth_test": true,
    "parent": null,
    "base_property_overrides": null,
+   "effective": {
+    "domain": "Surface",
+    "blend": "Opaque",
+    "shading": "MSM_Unlit",
+    "two_sided": true,
+    "opacity_mask_clip": null
+   },
    "referenced_by_game_package_count": 0,
    "referenced_by_game_packages": [],
    "raw_reference_hits_all_packages": 0
@@ -74233,6 +74408,13 @@
    "disable_depth_test": false,
    "parent": null,
    "base_property_overrides": null,
+   "effective": {
+    "domain": "Surface",
+    "blend": "BLEND_TranslucentGreyTransmittance",
+    "shading": "MSM_Unlit",
+    "two_sided": true,
+    "opacity_mask_clip": null
+   },
    "referenced_by_game_package_count": 0,
    "referenced_by_game_packages": [],
    "raw_reference_hits_all_packages": 0
@@ -74250,6 +74432,13 @@
    "disable_depth_test": false,
    "parent": null,
    "base_property_overrides": null,
+   "effective": {
+    "domain": "Surface",
+    "blend": "BLEND_TranslucentGreyTransmittance",
+    "shading": "MSM_Unlit",
+    "two_sided": false,
+    "opacity_mask_clip": null
+   },
    "referenced_by_game_package_count": 0,
    "referenced_by_game_packages": [],
    "raw_reference_hits_all_packages": 0
@@ -74267,6 +74456,13 @@
    "disable_depth_test": false,
    "parent": null,
    "base_property_overrides": null,
+   "effective": {
+    "domain": "MD_PostProcess",
+    "blend": "Opaque",
+    "shading": "DefaultLit",
+    "two_sided": false,
+    "opacity_mask_clip": null
+   },
    "referenced_by_game_package_count": 0,
    "referenced_by_game_packages": [],
    "raw_reference_hits_all_packages": 0
@@ -74284,6 +74480,13 @@
    "disable_depth_test": false,
    "parent": null,
    "base_property_overrides": null,
+   "effective": {
+    "domain": "MD_DeferredDecal",
+    "blend": "BLEND_TranslucentGreyTransmittance",
+    "shading": "MSM_Unlit",
+    "two_sided": false,
+    "opacity_mask_clip": 0.33
+   },
    "referenced_by_game_package_count": 0,
    "referenced_by_game_packages": [],
    "raw_reference_hits_all_packages": 0
@@ -74301,6 +74504,13 @@
    "disable_depth_test": false,
    "parent": null,
    "base_property_overrides": null,
+   "effective": {
+    "domain": "MD_LightFunction",
+    "blend": "Opaque",
+    "shading": "MSM_Unlit",
+    "two_sided": false,
+    "opacity_mask_clip": null
+   },
    "referenced_by_game_package_count": 0,
    "referenced_by_game_packages": [],
    "raw_reference_hits_all_packages": 0
@@ -74318,6 +74528,13 @@
    "disable_depth_test": false,
    "parent": null,
    "base_property_overrides": null,
+   "effective": {
+    "domain": "Surface",
+    "blend": "Opaque",
+    "shading": "DefaultLit",
+    "two_sided": false,
+    "opacity_mask_clip": null
+   },
    "referenced_by_game_package_count": 0,
    "referenced_by_game_packages": [],
    "raw_reference_hits_all_packages": 3
@@ -74335,6 +74552,13 @@
    "disable_depth_test": false,
    "parent": null,
    "base_property_overrides": null,
+   "effective": {
+    "domain": "MD_PostProcess",
+    "blend": "Opaque",
+    "shading": "MSM_Unlit",
+    "two_sided": false,
+    "opacity_mask_clip": 0.33
+   },
    "referenced_by_game_package_count": 0,
    "referenced_by_game_packages": [],
    "raw_reference_hits_all_packages": 0
@@ -74352,6 +74576,13 @@
    "disable_depth_test": false,
    "parent": null,
    "base_property_overrides": null,
+   "effective": {
+    "domain": "Surface",
+    "blend": "BLEND_Masked",
+    "shading": "DefaultLit",
+    "two_sided": true,
+    "opacity_mask_clip": null
+   },
    "referenced_by_game_package_count": 0,
    "referenced_by_game_packages": [],
    "raw_reference_hits_all_packages": 0
@@ -74369,6 +74600,13 @@
    "disable_depth_test": false,
    "parent": null,
    "base_property_overrides": null,
+   "effective": {
+    "domain": "Surface",
+    "blend": "BLEND_Additive",
+    "shading": "MSM_Unlit",
+    "two_sided": true,
+    "opacity_mask_clip": null
+   },
    "referenced_by_game_package_count": 0,
    "referenced_by_game_packages": [],
    "raw_reference_hits_all_packages": 0
@@ -74386,6 +74624,13 @@
    "disable_depth_test": false,
    "parent": null,
    "base_property_overrides": null,
+   "effective": {
+    "domain": "Surface",
+    "blend": "Opaque",
+    "shading": "DefaultLit",
+    "two_sided": false,
+    "opacity_mask_clip": null
+   },
    "referenced_by_game_package_count": 0,
    "referenced_by_game_packages": [],
    "raw_reference_hits_all_packages": 0
@@ -74403,6 +74648,13 @@
    "disable_depth_test": false,
    "parent": null,
    "base_property_overrides": null,
+   "effective": {
+    "domain": "Surface",
+    "blend": "Opaque",
+    "shading": "DefaultLit",
+    "two_sided": false,
+    "opacity_mask_clip": null
+   },
    "referenced_by_game_package_count": 0,
    "referenced_by_game_packages": [],
    "raw_reference_hits_all_packages": 0
@@ -74420,6 +74672,13 @@
    "disable_depth_test": false,
    "parent": null,
    "base_property_overrides": null,
+   "effective": {
+    "domain": "Surface",
+    "blend": "Opaque",
+    "shading": "DefaultLit",
+    "two_sided": false,
+    "opacity_mask_clip": null
+   },
    "referenced_by_game_package_count": 0,
    "referenced_by_game_packages": [],
    "raw_reference_hits_all_packages": 0
@@ -74437,6 +74696,13 @@
    "disable_depth_test": false,
    "parent": null,
    "base_property_overrides": null,
+   "effective": {
+    "domain": "Surface",
+    "blend": "Opaque",
+    "shading": "MSM_Unlit",
+    "two_sided": true,
+    "opacity_mask_clip": null
+   },
    "referenced_by_game_package_count": 0,
    "referenced_by_game_packages": [],
    "raw_reference_hits_all_packages": 0
@@ -74454,6 +74720,13 @@
    "disable_depth_test": false,
    "parent": null,
    "base_property_overrides": null,
+   "effective": {
+    "domain": "Surface",
+    "blend": "Opaque",
+    "shading": "DefaultLit",
+    "two_sided": false,
+    "opacity_mask_clip": null
+   },
    "referenced_by_game_package_count": 0,
    "referenced_by_game_packages": [],
    "raw_reference_hits_all_packages": 0
@@ -74471,6 +74744,13 @@
    "disable_depth_test": false,
    "parent": null,
    "base_property_overrides": null,
+   "effective": {
+    "domain": "Surface",
+    "blend": "BLEND_Masked",
+    "shading": "DefaultLit",
+    "two_sided": true,
+    "opacity_mask_clip": null
+   },
    "referenced_by_game_package_count": 0,
    "referenced_by_game_packages": [],
    "raw_reference_hits_all_packages": 0
@@ -74488,6 +74768,13 @@
    "disable_depth_test": false,
    "parent": null,
    "base_property_overrides": null,
+   "effective": {
+    "domain": "MD_PostProcess",
+    "blend": "Opaque",
+    "shading": "MSM_Unlit",
+    "two_sided": false,
+    "opacity_mask_clip": null
+   },
    "referenced_by_game_package_count": 0,
    "referenced_by_game_packages": [],
    "raw_reference_hits_all_packages": 0
@@ -74505,6 +74792,13 @@
    "disable_depth_test": false,
    "parent": null,
    "base_property_overrides": null,
+   "effective": {
+    "domain": "MD_PostProcess",
+    "blend": "Opaque",
+    "shading": "MSM_Unlit",
+    "two_sided": false,
+    "opacity_mask_clip": null
+   },
    "referenced_by_game_package_count": 0,
    "referenced_by_game_packages": [],
    "raw_reference_hits_all_packages": 0
@@ -74522,6 +74816,13 @@
    "disable_depth_test": true,
    "parent": null,
    "base_property_overrides": null,
+   "effective": {
+    "domain": "Surface",
+    "blend": "BLEND_TranslucentGreyTransmittance",
+    "shading": "MSM_Unlit",
+    "two_sided": true,
+    "opacity_mask_clip": null
+   },
    "referenced_by_game_package_count": 0,
    "referenced_by_game_packages": [],
    "raw_reference_hits_all_packages": 0
@@ -74539,6 +74840,13 @@
    "disable_depth_test": false,
    "parent": null,
    "base_property_overrides": null,
+   "effective": {
+    "domain": "Surface",
+    "blend": "Opaque",
+    "shading": "MSM_Unlit",
+    "two_sided": false,
+    "opacity_mask_clip": null
+   },
    "referenced_by_game_package_count": 0,
    "referenced_by_game_packages": [],
    "raw_reference_hits_all_packages": 0
@@ -74556,6 +74864,13 @@
    "disable_depth_test": false,
    "parent": null,
    "base_property_overrides": null,
+   "effective": {
+    "domain": "Surface",
+    "blend": "BLEND_TranslucentGreyTransmittance",
+    "shading": "MSM_Unlit",
+    "two_sided": false,
+    "opacity_mask_clip": null
+   },
    "referenced_by_game_package_count": 0,
    "referenced_by_game_packages": [],
    "raw_reference_hits_all_packages": 3
@@ -74582,6 +74897,13 @@
      "bOverride_BlendMode",
      "bOverride_TwoSided"
     ]
+   },
+   "effective": {
+    "domain": "Surface",
+    "blend": "BLEND_Masked",
+    "shading": "MSM_Unlit",
+    "two_sided": true,
+    "opacity_mask_clip": 0.3333
    },
    "referenced_by_game_package_count": 0,
    "referenced_by_game_packages": [],
@@ -74610,6 +74932,13 @@
      "bOverride_TwoSided"
     ]
    },
+   "effective": {
+    "domain": "Surface",
+    "blend": "BLEND_Masked",
+    "shading": "MSM_Unlit",
+    "two_sided": true,
+    "opacity_mask_clip": 0.3333
+   },
    "referenced_by_game_package_count": 0,
    "referenced_by_game_packages": [],
    "raw_reference_hits_all_packages": 0
@@ -74636,6 +74965,13 @@
      "bOverride_BlendMode",
      "bOverride_TwoSided"
     ]
+   },
+   "effective": {
+    "domain": "Surface",
+    "blend": "BLEND_TranslucentGreyTransmittance",
+    "shading": "MSM_Unlit",
+    "two_sided": true,
+    "opacity_mask_clip": 0.3333
    },
    "referenced_by_game_package_count": 0,
    "referenced_by_game_packages": [],
@@ -74664,6 +75000,13 @@
      "bOverride_TwoSided"
     ]
    },
+   "effective": {
+    "domain": "Surface",
+    "blend": "BLEND_TranslucentGreyTransmittance",
+    "shading": "MSM_Unlit",
+    "two_sided": true,
+    "opacity_mask_clip": 0.3333
+   },
    "referenced_by_game_package_count": 0,
    "referenced_by_game_packages": [],
    "raw_reference_hits_all_packages": 0
@@ -74690,6 +75033,13 @@
      "bOverride_BlendMode",
      "bOverride_TwoSided"
     ]
+   },
+   "effective": {
+    "domain": "Surface",
+    "blend": "BLEND_TranslucentGreyTransmittance",
+    "shading": "MSM_Unlit",
+    "two_sided": true,
+    "opacity_mask_clip": 0.3333
    },
    "referenced_by_game_package_count": 0,
    "referenced_by_game_packages": [],
@@ -74718,6 +75068,13 @@
      "bOverride_TwoSided"
     ]
    },
+   "effective": {
+    "domain": "Surface",
+    "blend": "BLEND_TranslucentGreyTransmittance",
+    "shading": "MSM_Unlit",
+    "two_sided": true,
+    "opacity_mask_clip": 0.3333
+   },
    "referenced_by_game_package_count": 0,
    "referenced_by_game_packages": [],
    "raw_reference_hits_all_packages": 0
@@ -74735,6 +75092,13 @@
    "disable_depth_test": false,
    "parent": null,
    "base_property_overrides": null,
+   "effective": {
+    "domain": "Surface",
+    "blend": "Opaque",
+    "shading": "DefaultLit",
+    "two_sided": false,
+    "opacity_mask_clip": null
+   },
    "referenced_by_game_package_count": 14,
    "referenced_by_game_packages": [
     "Bacchus/Art/Enviroment/Prop/Mesh/SM_BoardLiquid_Wave.uasset",
@@ -74767,6 +75131,13 @@
    "disable_depth_test": false,
    "parent": null,
    "base_property_overrides": null,
+   "effective": {
+    "domain": "Surface",
+    "blend": "Opaque",
+    "shading": "DefaultLit",
+    "two_sided": false,
+    "opacity_mask_clip": null
+   },
    "referenced_by_game_package_count": 0,
    "referenced_by_game_packages": [],
    "raw_reference_hits_all_packages": 0
@@ -74784,6 +75155,13 @@
    "disable_depth_test": false,
    "parent": null,
    "base_property_overrides": null,
+   "effective": {
+    "domain": "Surface",
+    "blend": "Opaque",
+    "shading": "DefaultLit",
+    "two_sided": false,
+    "opacity_mask_clip": null
+   },
    "referenced_by_game_package_count": 0,
    "referenced_by_game_packages": [],
    "raw_reference_hits_all_packages": 0
@@ -74801,6 +75179,13 @@
    "disable_depth_test": true,
    "parent": null,
    "base_property_overrides": null,
+   "effective": {
+    "domain": "Surface",
+    "blend": "BLEND_TranslucentGreyTransmittance",
+    "shading": "MSM_Unlit",
+    "two_sided": true,
+    "opacity_mask_clip": null
+   },
    "referenced_by_game_package_count": 0,
    "referenced_by_game_packages": [],
    "raw_reference_hits_all_packages": 1
@@ -74818,6 +75203,13 @@
    "disable_depth_test": false,
    "parent": null,
    "base_property_overrides": null,
+   "effective": {
+    "domain": "Surface",
+    "blend": "BLEND_TranslucentGreyTransmittance",
+    "shading": "MSM_Unlit",
+    "two_sided": false,
+    "opacity_mask_clip": null
+   },
    "referenced_by_game_package_count": 0,
    "referenced_by_game_packages": [],
    "raw_reference_hits_all_packages": 1
@@ -74835,6 +75227,13 @@
    "disable_depth_test": false,
    "parent": null,
    "base_property_overrides": null,
+   "effective": {
+    "domain": "Surface",
+    "blend": "Opaque",
+    "shading": "MSM_Unlit",
+    "two_sided": false,
+    "opacity_mask_clip": null
+   },
    "referenced_by_game_package_count": 0,
    "referenced_by_game_packages": [],
    "raw_reference_hits_all_packages": 11
@@ -74859,6 +75258,13 @@
     "usage_flags": 12582912,
     "override_flags": []
    },
+   "effective": {
+    "domain": "Surface",
+    "blend": "Opaque",
+    "shading": "MSM_Unlit",
+    "two_sided": false,
+    "opacity_mask_clip": 0.3333
+   },
    "referenced_by_game_package_count": 0,
    "referenced_by_game_packages": [],
    "raw_reference_hits_all_packages": 0
@@ -74876,6 +75282,13 @@
    "disable_depth_test": true,
    "parent": null,
    "base_property_overrides": null,
+   "effective": {
+    "domain": "Surface",
+    "blend": "BLEND_TranslucentGreyTransmittance",
+    "shading": "MSM_Unlit",
+    "two_sided": false,
+    "opacity_mask_clip": null
+   },
    "referenced_by_game_package_count": 0,
    "referenced_by_game_packages": [],
    "raw_reference_hits_all_packages": 10
@@ -74900,6 +75313,13 @@
     "usage_flags": 12582912,
     "override_flags": []
    },
+   "effective": {
+    "domain": "Surface",
+    "blend": "BLEND_TranslucentGreyTransmittance",
+    "shading": "MSM_Unlit",
+    "two_sided": false,
+    "opacity_mask_clip": 0.3333
+   },
    "referenced_by_game_package_count": 0,
    "referenced_by_game_packages": [],
    "raw_reference_hits_all_packages": 1
@@ -74917,6 +75337,13 @@
    "disable_depth_test": false,
    "parent": null,
    "base_property_overrides": null,
+   "effective": {
+    "domain": "Surface",
+    "blend": "Opaque",
+    "shading": "DefaultLit",
+    "two_sided": false,
+    "opacity_mask_clip": null
+   },
    "referenced_by_game_package_count": 0,
    "referenced_by_game_packages": [],
    "raw_reference_hits_all_packages": 1
@@ -74934,6 +75361,13 @@
    "disable_depth_test": false,
    "parent": null,
    "base_property_overrides": null,
+   "effective": {
+    "domain": "Surface",
+    "blend": "BLEND_Masked",
+    "shading": "MSM_Unlit",
+    "two_sided": true,
+    "opacity_mask_clip": null
+   },
    "referenced_by_game_package_count": 0,
    "referenced_by_game_packages": [],
    "raw_reference_hits_all_packages": 3
@@ -74959,6 +75393,13 @@
     "override_flags": [
      "bOverride_BlendMode"
     ]
+   },
+   "effective": {
+    "domain": "Surface",
+    "blend": "BLEND_Masked",
+    "shading": "MSM_Unlit",
+    "two_sided": true,
+    "opacity_mask_clip": 0.3333
    },
    "referenced_by_game_package_count": 0,
    "referenced_by_game_packages": [],
@@ -74986,6 +75427,13 @@
      "bOverride_BlendMode"
     ]
    },
+   "effective": {
+    "domain": "Surface",
+    "blend": "BLEND_Masked",
+    "shading": "MSM_Unlit",
+    "two_sided": true,
+    "opacity_mask_clip": 0.3333
+   },
    "referenced_by_game_package_count": 0,
    "referenced_by_game_packages": [],
    "raw_reference_hits_all_packages": 0
@@ -75011,6 +75459,13 @@
     "override_flags": [
      "bOverride_BlendMode"
     ]
+   },
+   "effective": {
+    "domain": "Surface",
+    "blend": "BLEND_TranslucentGreyTransmittance",
+    "shading": "MSM_Unlit",
+    "two_sided": true,
+    "opacity_mask_clip": 0.3333
    },
    "referenced_by_game_package_count": 175,
    "referenced_by_game_packages": [
@@ -75205,6 +75660,13 @@
    "disable_depth_test": false,
    "parent": null,
    "base_property_overrides": null,
+   "effective": {
+    "domain": "Surface",
+    "blend": "Opaque",
+    "shading": "MSM_Unlit",
+    "two_sided": false,
+    "opacity_mask_clip": null
+   },
    "referenced_by_game_package_count": 0,
    "referenced_by_game_packages": [],
    "raw_reference_hits_all_packages": 1
@@ -75222,6 +75684,13 @@
    "disable_depth_test": true,
    "parent": null,
    "base_property_overrides": null,
+   "effective": {
+    "domain": "Surface",
+    "blend": "BLEND_TranslucentGreyTransmittance",
+    "shading": "MSM_Unlit",
+    "two_sided": false,
+    "opacity_mask_clip": null
+   },
    "referenced_by_game_package_count": 0,
    "referenced_by_game_packages": [],
    "raw_reference_hits_all_packages": 0
@@ -75239,6 +75708,13 @@
    "disable_depth_test": false,
    "parent": null,
    "base_property_overrides": null,
+   "effective": {
+    "domain": "Surface",
+    "blend": "BLEND_TranslucentGreyTransmittance",
+    "shading": "MSM_Unlit",
+    "two_sided": false,
+    "opacity_mask_clip": null
+   },
    "referenced_by_game_package_count": 0,
    "referenced_by_game_packages": [],
    "raw_reference_hits_all_packages": 0
@@ -75256,6 +75732,13 @@
    "disable_depth_test": true,
    "parent": null,
    "base_property_overrides": null,
+   "effective": {
+    "domain": "Surface",
+    "blend": "BLEND_TranslucentGreyTransmittance",
+    "shading": "MSM_Unlit",
+    "two_sided": true,
+    "opacity_mask_clip": null
+   },
    "referenced_by_game_package_count": 0,
    "referenced_by_game_packages": [],
    "raw_reference_hits_all_packages": 0
@@ -75273,6 +75756,13 @@
    "disable_depth_test": true,
    "parent": null,
    "base_property_overrides": null,
+   "effective": {
+    "domain": "Surface",
+    "blend": "BLEND_TranslucentGreyTransmittance",
+    "shading": "MSM_Unlit",
+    "two_sided": true,
+    "opacity_mask_clip": null
+   },
    "referenced_by_game_package_count": 0,
    "referenced_by_game_packages": [],
    "raw_reference_hits_all_packages": 0
@@ -75290,6 +75780,13 @@
    "disable_depth_test": false,
    "parent": null,
    "base_property_overrides": null,
+   "effective": {
+    "domain": "Surface",
+    "blend": "BLEND_Additive",
+    "shading": "MSM_Unlit",
+    "two_sided": true,
+    "opacity_mask_clip": 0.03
+   },
    "referenced_by_game_package_count": 1,
    "referenced_by_game_packages": [
     "Bacchus/Art/Effect/NS_Firefly_Fam.uasset"
@@ -75309,6 +75806,13 @@
    "disable_depth_test": false,
    "parent": null,
    "base_property_overrides": null,
+   "effective": {
+    "domain": "MD_UI",
+    "blend": "BLEND_TranslucentGreyTransmittance",
+    "shading": "DefaultLit",
+    "two_sided": false,
+    "opacity_mask_clip": null
+   },
    "referenced_by_game_package_count": 0,
    "referenced_by_game_packages": [],
    "raw_reference_hits_all_packages": 1
@@ -75326,6 +75830,13 @@
    "disable_depth_test": false,
    "parent": null,
    "base_property_overrides": null,
+   "effective": {
+    "domain": "MD_UI",
+    "blend": "BLEND_TranslucentGreyTransmittance",
+    "shading": "DefaultLit",
+    "two_sided": false,
+    "opacity_mask_clip": null
+   },
    "referenced_by_game_package_count": 0,
    "referenced_by_game_packages": [],
    "raw_reference_hits_all_packages": 1
@@ -75343,6 +75854,13 @@
    "disable_depth_test": false,
    "parent": null,
    "base_property_overrides": null,
+   "effective": {
+    "domain": "MD_UI",
+    "blend": "Opaque",
+    "shading": "MSM_Unlit",
+    "two_sided": false,
+    "opacity_mask_clip": null
+   },
    "referenced_by_game_package_count": 0,
    "referenced_by_game_packages": [],
    "raw_reference_hits_all_packages": 0
@@ -75360,6 +75878,13 @@
    "disable_depth_test": false,
    "parent": null,
    "base_property_overrides": null,
+   "effective": {
+    "domain": "Surface",
+    "blend": "Opaque",
+    "shading": "MSM_Unlit",
+    "two_sided": false,
+    "opacity_mask_clip": null
+   },
    "referenced_by_game_package_count": 0,
    "referenced_by_game_packages": [],
    "raw_reference_hits_all_packages": 0
@@ -75465,6 +75990,17 @@
    "domain": "Surface",
    "blend": "Opaque",
    "shading": "DefaultLit",
+   "two_sided": false,
+   "opacity_mask_clip": null,
+   "parent": null,
+   "base_property_overrides": null,
+   "effective": {
+    "domain": "Surface",
+    "blend": "Opaque",
+    "shading": "DefaultLit",
+    "two_sided": false,
+    "opacity_mask_clip": null
+   },
    "referenced_by_game_package_count": 1,
    "referenced_by_game_packages": [
     "Bacchus/Gameplay/MainGame/ScoreBoard/BP_Board.uasset"
@@ -75480,6 +76016,17 @@
    "domain": "Surface",
    "blend": "Opaque",
    "shading": "MSM_Unlit",
+   "two_sided": false,
+   "opacity_mask_clip": null,
+   "parent": null,
+   "base_property_overrides": null,
+   "effective": {
+    "domain": "Surface",
+    "blend": "Opaque",
+    "shading": "MSM_Unlit",
+    "two_sided": false,
+    "opacity_mask_clip": null
+   },
    "referenced_by_game_package_count": 1,
    "referenced_by_game_packages": [
     "Bacchus/Maps/Sandbox/MainGame/LV_Sandbox_MainGame_Env.umap"
@@ -75495,6 +76042,17 @@
    "domain": "Surface",
    "blend": "Opaque",
    "shading": "DefaultLit",
+   "two_sided": false,
+   "opacity_mask_clip": null,
+   "parent": null,
+   "base_property_overrides": null,
+   "effective": {
+    "domain": "Surface",
+    "blend": "Opaque",
+    "shading": "DefaultLit",
+    "two_sided": false,
+    "opacity_mask_clip": null
+   },
    "referenced_by_game_package_count": 14,
    "referenced_by_game_packages": [
     "Bacchus/Art/Enviroment/Prop/Mesh/SM_BoardLiquid_Wave.uasset",
@@ -75520,9 +76078,29 @@
    "type": "MaterialInstanceConstant",
    "asset_path": "/Paper2D/TranslucentUnlitSpriteMaterial",
    "package": "Engine/Plugins/2D/Paper2D/Content/TranslucentUnlitSpriteMaterial.uasset",
-   "domain": null,
-   "blend": null,
-   "shading": null,
+   "domain": "Surface",
+   "blend": "BLEND_TranslucentGreyTransmittance",
+   "shading": "MSM_Unlit",
+   "two_sided": true,
+   "opacity_mask_clip": 0.3333,
+   "parent": "/Paper2D/DefaultSpriteMaterial",
+   "base_property_overrides": {
+    "blend": "BLEND_TranslucentGreyTransmittance",
+    "shading": "MSM_Unlit",
+    "two_sided": true,
+    "opacity_mask_clip": 0.3333,
+    "usage_flags": 4195328,
+    "override_flags": [
+     "bOverride_BlendMode"
+    ]
+   },
+   "effective": {
+    "domain": "Surface",
+    "blend": "BLEND_TranslucentGreyTransmittance",
+    "shading": "MSM_Unlit",
+    "two_sided": true,
+    "opacity_mask_clip": 0.3333
+   },
    "referenced_by_game_package_count": 175,
    "referenced_by_game_packages": [
     "Bacchus/Art/Character/Fam/Texture/T_FAM_TRICK/DOUBLE/T_FAM_TRICK_TYPE-BOTTLE-BOTTLE/T_FAM_TRICK_TYPE-BOTTLE-BOTTLE06_Sprite.uasset",
@@ -75712,6 +76290,17 @@
    "domain": "Surface",
    "blend": "BLEND_Additive",
    "shading": "MSM_Unlit",
+   "two_sided": true,
+   "opacity_mask_clip": 0.03,
+   "parent": null,
+   "base_property_overrides": null,
+   "effective": {
+    "domain": "Surface",
+    "blend": "BLEND_Additive",
+    "shading": "MSM_Unlit",
+    "two_sided": true,
+    "opacity_mask_clip": 0.03
+   },
    "referenced_by_game_package_count": 1,
    "referenced_by_game_packages": [
     "Bacchus/Art/Effect/NS_Firefly_Fam.uasset"
