@@ -22,4 +22,12 @@ if(NOT DG_TARGET_PS4)
   add_test(NAME dg_runtime_cli_replay_golden COMMAND dg_runtime --verify-replay-golden)
   add_test(NAME dg_runtime_cli_bad_flag COMMAND dg_runtime --definitely-not-a-flag)
   set_tests_properties(dg_runtime_cli_bad_flag PROPERTIES WILL_FAIL TRUE)
+
+  # p51 parity trace contract/samples/schema tests (pure stdlib Python; the
+  # dg_runtime roundtrip subtest runs when the built binary is discoverable).
+  find_package(Python3 COMPONENTS Interpreter QUIET)
+  if(Python3_Interpreter_FOUND)
+    add_test(NAME dg_runtime_parity_trace_python_tests
+      COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tests/parity/test_trace_contract.py" -v)
+  endif()
 endif()

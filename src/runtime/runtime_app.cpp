@@ -26,6 +26,7 @@
 #include "dg/replay/replay_codec.hpp"
 #include "dg/replay/replay_types.hpp"
 #include "dg/replay/shell_adapter.hpp"
+#include "gameplay/bar_rules.h"
 #include "gameplay/boot_sequence.h"
 #include "input/input_manager.hpp"
 #include "input/raw_input.hpp"
@@ -40,6 +41,7 @@
 #include "runtime/app_window.h"
 #include "runtime/bcs_runtime.h"
 #include "runtime/input_script.h"
+#include "runtime/parity_trace.h"
 #include "runtime/sha256.h"
 #include "runtime/video_service.h"
 
@@ -751,12 +753,19 @@ RuntimeRunResult run_runtime_session(const AppOptions& options) {
 
   // 6. Input script.
   std::vector<dg::input::RawInputFrame> frames;
+  std::string script_sha256 = "-";
   if (!options.script_path.empty()) {
     InputScriptResult script = load_input_script_file(options.script_path);
     if (!script.ok) {
       return fail("input script error: " + script.error);
     }
     frames = std::move(script.frames);
+    std::string script_bytes;
+    std::string script_read_error;
+    if (!read_text_file(options.script_path, script_bytes, &script_read_error)) {
+      return fail("input script hash error: " + script_read_error);
+    }
+    script_sha256 = dg::runtime::sha256Hex(script_bytes);
   }
   dg::input::ScriptedInputBackend input_backend(std::move(frames));
   const std::size_t script_frames = input_backend.frame_count();
@@ -853,6 +862,34 @@ RuntimeRunResult run_runtime_session(const AppOptions& options) {
   dg::input::FrameState replay_last_logical = input.state();
   std::uint64_t recorded_frames = 0;
 
+  // Optional parity JSONL trace emitter (dg-parity-trace-v1). Attached before
+  // the first tick so every applied transition is observed. Probe RNG draws
+  // are pre-roll schema/plumbing records at tick 0 and are NOT gameplay RNG.
+  std::unique_ptr<ParityTraceEmitter> parity;
+  if (!options.jsonl_trace_path.empty()) {
+    ParityTraceHeader header;
+    header.scenario = options.scenario;
+    header.seed = options.seed;
+    header.fixed_dt = session_dt;
+    header.ticks_requested = effective_ticks;
+    header.width = options.width;
+    header.height = options.height;
+    header.backend = app_backend_name(options.backend);
+    header.input_script_sha256 = script_sha256;
+    header.input_script_frames = static_cast<std::uint64_t>(script_frames);
+    parity = std::make_unique<ParityTraceEmitter>(header);
+    sm.set_observer(parity.get());
+    if (options.rng_probe > 0) {
+      dg::gameplay::bar::DeterministicRng probe_rng(options.seed);
+      for (std::uint64_t draw = 1; draw <= options.rng_probe; ++draw) {
+        parity->record_rng_draw(0, "parity_probe", draw, probe_rng.next_u64());
+      }
+    }
+  }
+
+  dg::input::InputManager input(
+      replay_mode ? replay_data.header.input_config : dg::input::InputConfig{});
+
   // Deterministic trace header (no absolute paths, timestamps or host data).
   std::ostringstream trace;
   trace << "dg_runtime_trace_v1\n";
@@ -879,6 +916,8 @@ RuntimeRunResult run_runtime_session(const AppOptions& options) {
         << "\n";
 
   std::uint64_t prev_title_actions = 0;
+  std::uint64_t last_score = 0;
+  std::size_t boot_trace_cursor = 0;
   std::string failure;
   bool failed = false;
   bool replay_verify_failed = false;
@@ -1006,15 +1045,25 @@ RuntimeRunResult run_runtime_session(const AppOptions& options) {
         }
       }
     }
+    const std::uint64_t tick = t + 1;
+    if (parity) {
+      parity->record_input(tick, raw, input.state());
+    }
 
     std::uint64_t pushes = 0;
     if (input.action_just_pressed(dg::input::LogicalAction::Confirm)) {
       audio.playUiConfirm();
+      if (parity) {
+        parity->record_audio_cue(tick, "ui_confirm", "ui");
+      }
       sm.events().push(dg::gameplay::boot::boot_events::kConfirm);
       ++pushes;
     }
     if (input.action_just_pressed(dg::input::LogicalAction::Cancel)) {
       audio.playUiCancel();
+      if (parity) {
+        parity->record_audio_cue(tick, "ui_cancel", "ui");
+      }
       sm.events().push(dg::gameplay::boot::boot_events::kCancel);
       ++pushes;
     }
@@ -1046,6 +1095,18 @@ RuntimeRunResult run_runtime_session(const AppOptions& options) {
     }
 
     const dg::core::TickReport report = sm.step(session_dt);
+    if (parity) {
+      if (shared->score != last_score) {
+        const std::int64_t delta =
+            shared->score >= last_score
+                ? static_cast<std::int64_t>(shared->score - last_score)
+                : -static_cast<std::int64_t>(last_score - shared->score);
+        parity->record_score(tick, shared->score, delta);
+        last_score = shared->score;
+      }
+      boot_trace_cursor = parity->record_boot_entries(
+          boot.context()->trace, boot_trace_cursor, boot.context()->save_writes);
+    }
     const AudioTickResult audio_tick = audio.renderTick(session_dt);
 
     const std::string top = std::string(sm.top_name());
@@ -1366,6 +1427,66 @@ RuntimeRunResult run_runtime_session(const AppOptions& options) {
         (res.replay_expected_hash == res.replay_actual_hash);
   }
 
+  if (parity) {
+    ParityTraceSummary summary;
+    summary.ticks_run = res.ticks_run;
+    summary.ticks_requested = options.ticks;
+    summary.quit_requested = res.quit_requested;
+    summary.final_state = res.final_state;
+    summary.final_stack = res.final_stack;
+    summary.score = res.score;
+    summary.confirms = res.confirms;
+    summary.cancels = res.cancels;
+    summary.gameplay_ticks = res.gameplay_ticks;
+    summary.pause_opens = res.pause_opens;
+    summary.settings_opens = res.settings_opens;
+    summary.title_actions = res.title_actions;
+    summary.last_title_action = res.last_title_action;
+    summary.entered_gameplay = res.entered_gameplay;
+    summary.opened_pause = res.opened_pause;
+    summary.opened_settings = res.opened_settings;
+    summary.last_ui_event = res.last_ui_event;
+    summary.boot_phase = res.boot_phase;
+    summary.boot_title_reached = res.boot_title_reached;
+    summary.boot_flow_persisted = res.boot_flow_persisted;
+    summary.boot_save_writes = res.boot_save_writes;
+    summary.boot_trace_entries = res.boot_trace_entries;
+    summary.boot_trace_hash = res.boot_trace_hash;
+    summary.boot_error_code = res.boot_error_code;
+    summary.boot_error_detail = res.boot_error_detail;
+    summary.boot_active_language = res.boot_active_language;
+    summary.audio_blocks = res.audio_blocks;
+    summary.audio_nonzero_blocks = res.audio_nonzero_blocks;
+    summary.audio_frames = res.audio_frames;
+    summary.audio_one_shots = res.audio_one_shots;
+    summary.audio_voices_started = res.audio_voices_started;
+    summary.audio_voices_finished = res.audio_voices_finished;
+    summary.audio_peak = res.audio_peak;
+    summary.backend = res.backend;
+    summary.width = res.width;
+    summary.height = res.height;
+    summary.render_frames = res.render_frames;
+    summary.render_draw_calls = res.render_draw_calls;
+    summary.render_triangles = res.render_triangles;
+    summary.scene_frames = res.scene_frames;
+    summary.framebuffer_sha256 = res.framebuffer_sha256;
+    summary.framebuffer_width = res.framebuffer_width;
+    summary.framebuffer_height = res.framebuffer_height;
+    summary.persistence_disk = res.persistence_disk;
+    summary.save_store_loads = res.save_store_loads;
+    summary.save_store_saves = res.save_store_saves;
+    summary.last_save_detail = res.last_save_detail;
+    summary.video_manifest_checked = res.video_manifest_checked;
+    summary.video_manifest_ok = res.video_manifest_ok;
+    summary.video_manifest_videos = res.video_manifest_videos;
+    summary.video_manifest_sha256 = res.video_manifest_sha256;
+    summary.rng_draws = options.rng_probe;
+    summary.trace_text_sha256 = res.trace_sha256;
+    res.jsonl_trace_text = parity->finish(summary);
+    res.jsonl_trace_sha256 = dg::runtime::sha256Hex(res.jsonl_trace_text);
+    res.jsonl_records = parity->record_count();
+  }
+
   std::ostringstream golden;
   golden << "dg_runtime_golden_v1\n";
   golden << "trace_sha256=" << res.trace_sha256 << "\n";
@@ -1422,6 +1543,17 @@ RuntimeRunResult run_runtime_session(const AppOptions& options) {
       return res;
     }
     res.golden_written = true;
+  }
+  if (!options.jsonl_trace_path.empty()) {
+    std::string write_error;
+    if (!write_text_file(options.jsonl_trace_path, res.jsonl_trace_text,
+                         &write_error)) {
+      res.ok = false;
+      res.exit_code = 1;
+      res.error = "failed to write JSONL trace: " + write_error;
+      return res;
+    }
+    res.jsonl_trace_written = true;
   }
   if (!options.verify_golden_path.empty()) {
     std::string expected;

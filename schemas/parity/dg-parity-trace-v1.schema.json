@@ -1,0 +1,535 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://drunken-goddess.local/schemas/parity/dg-parity-trace-v1.schema.json",
+  "title": "dg-parity-trace-v1 JSONL record schema",
+  "description": "Shape of one parsed JSON object per line of a dg-parity-trace-v1 JSONL trace (both host-emitted and original/synthetic captures). Canonical text rules (sorted keys, compact separators, LF line endings, contiguous seq, non-decreasing ticks, header/summary placement, record accounting, tick-0 RNG pre-roll placement, summary/header cross-checks) are enforced by tools/parity/trace_contract.py and documented in docs/parity/trace_schema.md; a JSON Schema cannot express them all on a per-line basis.",
+  "oneOf": [
+    { "$ref": "#/$defs/header" },
+    { "$ref": "#/$defs/input" },
+    { "$ref": "#/$defs/state_transition" },
+    { "$ref": "#/$defs/screen" },
+    { "$ref": "#/$defs/score" },
+    { "$ref": "#/$defs/audio_cue" },
+    { "$ref": "#/$defs/video_cue" },
+    { "$ref": "#/$defs/save_event" },
+    { "$ref": "#/$defs/rng" },
+    { "$ref": "#/$defs/summary" }
+  ],
+  "$defs": {
+    "hex64": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "hex64OrDash": {
+      "type": "string",
+      "pattern": "^(-|[0-9a-f]{64})$"
+    },
+    "hex16": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{16}$"
+    },
+    "logicalAction": {
+      "type": "string",
+      "enum": [
+        "Up",
+        "Down",
+        "Left",
+        "Right",
+        "Confirm",
+        "Cancel",
+        "Menu",
+        "TabLeft",
+        "TabRight",
+        "CameraStick",
+        "MoveStick"
+      ]
+    },
+    "actionList": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/logicalAction" }
+    },
+    "recordType": {
+      "type": "string",
+      "enum": [
+        "header",
+        "input",
+        "state_transition",
+        "screen",
+        "score",
+        "audio_cue",
+        "video_cue",
+        "save_event",
+        "rng",
+        "summary"
+      ]
+    },
+    "header": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "seq",
+        "tick",
+        "type",
+        "backend",
+        "fixed_dt",
+        "height",
+        "input_script_frames",
+        "input_script_sha256",
+        "producer",
+        "scenario",
+        "seed",
+        "source",
+        "synthetic",
+        "ticks_requested",
+        "width"
+      ],
+      "properties": {
+        "schema": { "const": "dg-parity-trace-v1" },
+        "seq": { "const": 0 },
+        "tick": { "const": 0 },
+        "type": { "const": "header" },
+        "backend": { "type": "string", "minLength": 1 },
+        "fixed_dt": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+        "height": { "type": "integer", "minimum": 1, "maximum": 16384 },
+        "input_script_frames": { "type": "integer", "minimum": 0 },
+        "input_script_sha256": { "$ref": "#/$defs/hex64OrDash" },
+        "producer": { "type": "string", "minLength": 1 },
+        "scenario": { "type": "string", "pattern": "^[A-Za-z0-9._-]{1,64}$" },
+        "seed": { "type": "integer", "minimum": 0 },
+        "source": { "type": "string", "enum": ["host", "original", "synthetic"] },
+        "synthetic": { "type": "boolean" },
+        "ticks_requested": { "type": "integer", "minimum": 1 },
+        "width": { "type": "integer", "minimum": 1, "maximum": 16384 }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "source": { "const": "host" } }, "required": ["source"] },
+          "then": { "properties": { "synthetic": { "const": true } } }
+        },
+        {
+          "if": { "properties": { "source": { "const": "original" } }, "required": ["source"] },
+          "then": { "properties": { "synthetic": { "const": false } } }
+        },
+        {
+          "if": { "properties": { "source": { "const": "synthetic" } }, "required": ["source"] },
+          "then": { "properties": { "synthetic": { "const": true } } }
+        }
+      ]
+    },
+    "input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "seq",
+        "tick",
+        "type",
+        "action_set",
+        "camera_stick",
+        "connected",
+        "frame_index",
+        "held",
+        "just_pressed",
+        "just_released",
+        "keys",
+        "left_stick",
+        "move_stick",
+        "pad_buttons",
+        "repeated",
+        "right_stick",
+        "source",
+        "triggers"
+      ],
+      "properties": {
+        "schema": { "const": "dg-parity-trace-v1" },
+        "seq": { "type": "integer", "minimum": 0 },
+        "tick": { "type": "integer", "minimum": 1 },
+        "type": { "const": "input" },
+        "action_set": { "type": "string", "enum": ["GameControls", "SearchControls"] },
+        "camera_stick": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": { "type": "number" }
+        },
+        "connected": { "type": "boolean" },
+        "frame_index": { "type": "integer", "minimum": 1 },
+        "held": { "$ref": "#/$defs/actionList" },
+        "just_pressed": { "$ref": "#/$defs/actionList" },
+        "just_released": { "$ref": "#/$defs/actionList" },
+        "keys": { "type": "array", "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
+        "left_stick": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": { "type": "number", "minimum": -1, "maximum": 1 }
+        },
+        "move_stick": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": { "type": "number" }
+        },
+        "pad_buttons": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "cross",
+              "circle",
+              "square",
+              "triangle",
+              "dpad_up",
+              "dpad_down",
+              "dpad_right",
+              "dpad_left",
+              "l1",
+              "r1",
+              "options",
+              "back",
+              "l3",
+              "r3",
+              "guide"
+            ]
+          }
+        },
+        "repeated": { "$ref": "#/$defs/actionList" },
+        "right_stick": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": { "type": "number", "minimum": -1, "maximum": 1 }
+        },
+        "source": { "type": "string", "enum": ["none", "keyboard", "gamepad", "keyboard+gamepad"] },
+        "triggers": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": { "type": "number", "minimum": 0, "maximum": 1 }
+        }
+      }
+    },
+    "state_transition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "seq",
+        "tick",
+        "type",
+        "depth_after",
+        "depth_before",
+        "kind",
+        "rejected",
+        "replaced",
+        "stack",
+        "state",
+        "top"
+      ],
+      "properties": {
+        "schema": { "const": "dg-parity-trace-v1" },
+        "seq": { "type": "integer", "minimum": 0 },
+        "tick": { "type": "integer", "minimum": 1 },
+        "type": { "const": "state_transition" },
+        "depth_after": { "type": "integer", "minimum": 0 },
+        "depth_before": { "type": "integer", "minimum": 0 },
+        "kind": { "type": "string", "enum": ["push", "pop", "replace", "clear"] },
+        "rejected": { "type": "boolean" },
+        "replaced": { "type": "string", "minLength": 1 },
+        "stack": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "state": { "type": "string", "minLength": 1 },
+        "top": { "type": "string", "minLength": 1 }
+      }
+    },
+    "screen": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema", "seq", "tick", "type", "screen", "stack", "top"],
+      "properties": {
+        "schema": { "const": "dg-parity-trace-v1" },
+        "seq": { "type": "integer", "minimum": 0 },
+        "tick": { "type": "integer", "minimum": 1 },
+        "type": { "const": "screen" },
+        "screen": { "type": "string", "minLength": 1 },
+        "stack": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+        "top": { "type": "string", "minLength": 1 }
+      }
+    },
+    "score": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema", "seq", "tick", "type", "delta", "value"],
+      "properties": {
+        "schema": { "const": "dg-parity-trace-v1" },
+        "seq": { "type": "integer", "minimum": 0 },
+        "tick": { "type": "integer", "minimum": 1 },
+        "type": { "const": "score" },
+        "delta": { "type": "integer", "not": { "const": 0 } },
+        "value": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "audio_cue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema", "seq", "tick", "type", "channel", "cue"],
+      "properties": {
+        "schema": { "const": "dg-parity-trace-v1" },
+        "seq": { "type": "integer", "minimum": 0 },
+        "tick": { "type": "integer", "minimum": 1 },
+        "type": { "const": "audio_cue" },
+        "channel": { "type": "string", "minLength": 1 },
+        "cue": { "type": "string", "minLength": 1 }
+      }
+    },
+    "video_cue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema", "seq", "tick", "type", "action", "boot_seq", "detail", "state", "uri", "variant"],
+      "properties": {
+        "schema": { "const": "dg-parity-trace-v1" },
+        "seq": { "type": "integer", "minimum": 0 },
+        "tick": { "type": "integer", "minimum": 1 },
+        "type": { "const": "video_cue" },
+        "action": { "type": "string", "enum": ["play", "complete", "stop"] },
+        "boot_seq": { "type": "integer", "minimum": 1 },
+        "detail": { "type": "string" },
+        "state": { "type": "string", "minLength": 1 },
+        "uri": { "type": "string" },
+        "variant": { "type": "string" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "action": { "const": "play" } }, "required": ["action"] },
+          "then": { "properties": { "uri": { "minLength": 1 } } }
+        }
+      ]
+    },
+    "save_event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema", "seq", "tick", "type", "boot_seq", "detail", "save_writes", "scope", "slot", "state"],
+      "properties": {
+        "schema": { "const": "dg-parity-trace-v1" },
+        "seq": { "type": "integer", "minimum": 0 },
+        "tick": { "type": "integer", "minimum": 1 },
+        "type": { "const": "save_event" },
+        "boot_seq": { "type": "integer", "minimum": 1 },
+        "detail": { "type": "string" },
+        "save_writes": { "type": "integer", "minimum": 1 },
+        "scope": { "type": "string", "minLength": 1 },
+        "slot": { "type": "string", "minLength": 1 },
+        "state": { "type": "string", "minLength": 1 }
+      }
+    },
+    "rng": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema", "seq", "tick", "type", "draw", "stream", "value"],
+      "dependentRequired": {
+        "bound": ["result"],
+        "result": ["bound"]
+      },
+      "properties": {
+        "schema": { "const": "dg-parity-trace-v1" },
+        "seq": { "type": "integer", "minimum": 0 },
+        "tick": { "type": "integer", "minimum": 0 },
+        "type": { "const": "rng" },
+        "draw": { "type": "integer", "minimum": 1 },
+        "stream": { "type": "string", "minLength": 1 },
+        "value": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+        "bound": { "type": "integer", "minimum": 1 },
+        "result": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "seq",
+        "tick",
+        "type",
+        "audio",
+        "boot",
+        "counts",
+        "entered_gameplay",
+        "final_stack",
+        "final_state",
+        "hashes",
+        "last_title_action",
+        "last_ui_event",
+        "opened_pause",
+        "opened_settings",
+        "quit",
+        "record_counts",
+        "records_total",
+        "render",
+        "rng_draws",
+        "save",
+        "score",
+        "ticks_requested",
+        "ticks_run",
+        "video"
+      ],
+      "properties": {
+        "schema": { "const": "dg-parity-trace-v1" },
+        "seq": { "type": "integer", "minimum": 1 },
+        "tick": { "type": "integer", "minimum": 1 },
+        "type": { "const": "summary" },
+        "audio": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "blocks",
+            "frames",
+            "nonzero_blocks",
+            "one_shots",
+            "peak",
+            "voices_finished",
+            "voices_started"
+          ],
+          "properties": {
+            "blocks": { "type": "integer", "minimum": 0 },
+            "frames": { "type": "integer", "minimum": 0 },
+            "nonzero_blocks": { "type": "integer", "minimum": 0 },
+            "one_shots": { "type": "integer", "minimum": 0 },
+            "peak": { "type": "number", "minimum": 0 },
+            "voices_finished": { "type": "integer", "minimum": 0 },
+            "voices_started": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "boot": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "active_language",
+            "error_code",
+            "error_detail",
+            "flow_persisted",
+            "phase",
+            "save_writes",
+            "title_reached",
+            "trace_entries",
+            "trace_hash"
+          ],
+          "properties": {
+            "active_language": { "type": "string" },
+            "error_code": { "type": "string", "minLength": 1 },
+            "error_detail": { "type": "string" },
+            "flow_persisted": { "type": "boolean" },
+            "phase": { "type": "string", "minLength": 1 },
+            "save_writes": { "type": "integer", "minimum": 0 },
+            "title_reached": { "type": "boolean" },
+            "trace_entries": { "type": "integer", "minimum": 0 },
+            "trace_hash": { "$ref": "#/$defs/hex16" }
+          }
+        },
+        "counts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "cancels",
+            "confirms",
+            "gameplay_ticks",
+            "pause_opens",
+            "settings_opens",
+            "title_actions"
+          ],
+          "properties": {
+            "cancels": { "type": "integer", "minimum": 0 },
+            "confirms": { "type": "integer", "minimum": 0 },
+            "gameplay_ticks": { "type": "integer", "minimum": 0 },
+            "pause_opens": { "type": "integer", "minimum": 0 },
+            "settings_opens": { "type": "integer", "minimum": 0 },
+            "title_actions": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "entered_gameplay": { "type": "boolean" },
+        "final_stack": { "type": "string", "minLength": 1 },
+        "final_state": { "type": "string", "minLength": 1 },
+        "hashes": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["boot_trace_hash", "framebuffer_sha256", "trace_text_sha256"],
+          "properties": {
+            "boot_trace_hash": { "$ref": "#/$defs/hex16" },
+            "framebuffer_sha256": { "$ref": "#/$defs/hex64OrDash" },
+            "trace_text_sha256": { "$ref": "#/$defs/hex64" }
+          }
+        },
+        "last_title_action": { "type": "string" },
+        "last_ui_event": { "type": "string" },
+        "opened_pause": { "type": "boolean" },
+        "opened_settings": { "type": "boolean" },
+        "quit": { "type": "boolean" },
+        "record_counts": {
+          "type": "object",
+          "minProperties": 2,
+          "propertyNames": { "$ref": "#/$defs/recordType" },
+          "additionalProperties": { "type": "integer", "minimum": 1 }
+        },
+        "records_total": { "type": "integer", "minimum": 1 },
+        "render": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "backend",
+            "draw_calls",
+            "framebuffer_height",
+            "framebuffer_sha256",
+            "framebuffer_width",
+            "frames",
+            "height",
+            "scene_frames",
+            "triangles",
+            "width"
+          ],
+          "properties": {
+            "backend": { "type": "string", "minLength": 1 },
+            "draw_calls": { "type": "integer", "minimum": 0 },
+            "framebuffer_height": { "type": "integer", "minimum": 0 },
+            "framebuffer_sha256": { "$ref": "#/$defs/hex64OrDash" },
+            "framebuffer_width": { "type": "integer", "minimum": 0 },
+            "frames": { "type": "integer", "minimum": 0 },
+            "height": { "type": "integer", "minimum": 1 },
+            "scene_frames": { "type": "integer", "minimum": 0 },
+            "triangles": { "type": "integer", "minimum": 0 },
+            "width": { "type": "integer", "minimum": 1 }
+          }
+        },
+        "rng_draws": { "type": "integer", "minimum": 0 },
+        "save": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "last_detail", "loads", "saves"],
+          "properties": {
+            "kind": { "type": "string", "enum": ["memory", "disk"] },
+            "last_detail": { "type": "string" },
+            "loads": { "type": "integer", "minimum": 0 },
+            "saves": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "score": { "type": "integer", "minimum": 0 },
+        "ticks_requested": { "type": "integer", "minimum": 1 },
+        "ticks_run": { "type": "integer", "minimum": 1 },
+        "video": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["manifest_checked", "manifest_ok", "manifest_sha256", "videos"],
+          "properties": {
+            "manifest_checked": { "type": "boolean" },
+            "manifest_ok": { "type": "boolean" },
+            "manifest_sha256": {
+              "type": "string",
+              "pattern": "^(|[0-9a-f]{64})$"
+            },
+            "videos": { "type": "integer", "minimum": 0 }
+          }
+        }
+      }
+    }
+  }
+}

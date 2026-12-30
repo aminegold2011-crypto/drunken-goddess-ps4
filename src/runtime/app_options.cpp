@@ -121,8 +121,12 @@ std::string app_usage_text(const std::string& program_name) {
      << "simulation / artifacts:\n"
      << "  --ticks <n>                fixed ticks to run (default 120; alias --frames)\n"
      << "  --fixed-dt <seconds>       fixed timestep in (0, 1] (default 1/60)\n"
-     << "  --script <file>            input script (idle/keys/hold/press lines)\n"
+     << "  --script <file>            input script (idle/keys/hold/press/pad/stick/trigger)\n"
      << "  --trace <file>             write deterministic trace text (dg_runtime_trace_v1)\n"
+     << "  --jsonl-trace <file>       write parity JSONL trace (dg-parity-trace-v1)\n"
+     << "  --scenario <id>            parity trace scenario label (default adhoc)\n"
+     << "  --seed <u64>               parity RNG probe seed (default 0)\n"
+     << "  --rng-probe <n>            emit n seeded probe RNG draws (plumbing test only)\n"
      << "  --golden <file>            write canonical golden key=value manifest\n"
      << "  --verify-golden <file>     verify the run against a golden manifest (exit 3 on mismatch)\n"
      << "  --framebuffer <file>       save final framebuffer (.ppm/.png; software backend only)\n"
@@ -275,6 +279,36 @@ AppParseResult parse_app_options(const std::vector<std::string>& args) {
       if (!take_value(opt.script_path)) return result;
     } else if (arg == "--trace") {
       if (!take_value(opt.trace_path)) return result;
+    } else if (arg == "--jsonl-trace") {
+      if (!take_value(opt.jsonl_trace_path)) return result;
+    } else if (arg == "--scenario") {
+      if (!take_value(opt.scenario)) return result;
+      if (opt.scenario.empty() || opt.scenario.size() > 64) {
+        return fail("--scenario must be 1..64 characters");
+      }
+      for (char c : opt.scenario) {
+        const bool valid = (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') ||
+                           (c >= '0' && c <= '9') || c == '_' || c == '-' || c == '.';
+        if (!valid) {
+          return fail("--scenario may only contain [A-Za-z0-9._-]");
+        }
+      }
+    } else if (arg == "--seed") {
+      std::string value;
+      if (!take_value(value)) return result;
+      std::uint64_t parsed = 0;
+      if (!parse_u64(value, parsed)) {
+        return fail("invalid --seed value '" + value + "' (expected unsigned 64-bit integer)");
+      }
+      opt.seed = parsed;
+    } else if (arg == "--rng-probe") {
+      std::string value;
+      if (!take_value(value)) return result;
+      std::uint64_t parsed = 0;
+      if (!parse_u64(value, parsed) || parsed > 100000ull) {
+        return fail("invalid --rng-probe value '" + value + "' (expected 0..100000)");
+      }
+      opt.rng_probe = parsed;
     } else if (arg == "--golden") {
       if (!take_value(opt.golden_path)) return result;
     } else if (arg == "--verify-golden") {
@@ -407,6 +441,9 @@ AppParseResult parse_app_options(const std::vector<std::string>& args) {
   }
   if (opt.action == AppAction::VerifyReplayGolden && !opt.trace_path.empty()) {
     return fail("--verify-replay-golden cannot be combined with --trace");
+  }
+  if (opt.action == AppAction::VerifyReplayGolden && !opt.jsonl_trace_path.empty()) {
+    return fail("--verify-replay-golden cannot be combined with --jsonl-trace");
   }
   if (!opt.asset_probe.empty() && opt.assets_dir.empty()) {
     return fail("--asset-probe requires --assets");

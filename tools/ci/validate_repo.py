@@ -709,6 +709,14 @@ def check_input_manifest_unittest(ctx: Context) -> CheckResult:
     )
 
 
+def check_parity_trace_unittest(ctx: Context) -> CheckResult:
+    return _cmd_check(
+        ctx,
+        ["tests/parity/test_trace_contract.py", "-v"],
+        detail_fn=detail_unittest,
+    )
+
+
 def check_device_selftest(ctx: Context) -> CheckResult:
     return _cmd_check(
         ctx,
@@ -1395,6 +1403,7 @@ def build_checks() -> List[Check]:
         Check("decompress-probe-selftest", "python", "tools/ue5/decompress_probe.py self-test", check_decompress_probe_selftest),
         Check("input-manifest-unittest", "python", "tools/input/test_extract_manifest.py unittest", check_input_manifest_unittest),
         Check("ui-recovery-validate", "python", "tools/ui/validate_ui_recovery.py schema + coverage + determinism gate", check_ui_recovery),
+        Check("parity-trace-unittest", "python", "tests/parity/test_trace_contract.py contract/samples/schema tests", check_parity_trace_unittest),
         Check("device-helper-selftest", "python", "scripts/ps4/device/selftest.py loopback integration", check_device_selftest),
         Check("parity-harness-tests", "python", "tests/parity p14 schema/diff/golden/runner unit tests", check_parity_harness_tests),
         Check("parity-gate", "python", "tools/parity/run_parity.py gate synthetic seed corpus + manifest", check_parity_gate),
