@@ -53,6 +53,7 @@ class Ps4InputIntegration final : public RuntimeInput {
   bool start() override;
   void stop() override;
   bool poll() override;
+  bool poll(double dt_seconds) override;
   void set_action_set(ActionSetId set) override;
   void set_search_controls(bool enabled) override;
   ActionSetId action_set() const override;
@@ -77,6 +78,9 @@ class Ps4InputIntegration final : public RuntimeInput {
   const InputManager& input() const { return session_.input(); }
 
  private:
+  // Shared poll body. timed=false feeds the legacy frame-counted
+  // InputManager::update(raw) path; timed=true feeds update(raw, dt).
+  bool poll_impl(bool timed, double dt_seconds);
   // Resolves the user id once if needed, pushes it into the pad backend
   // config and starts the pad session. Returns true only when the pad handle
   // is open and ready.

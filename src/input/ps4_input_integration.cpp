@@ -35,8 +35,10 @@ void Ps4InputIntegration::stop() {
   // Feed one idle frame after closing the backend so held actions are
   // released deterministically for runtime consumers that stop input on
   // pause/teardown without polling again. ps4_input_core.cpp backend_.poll()
-  // returns an idle frame without touching the SDK while stopped.
-  session_.poll();
+  // returns an idle frame without touching the SDK while stopped. Use the
+  // timed overload with dt=0 so a release also clears the recovered timed
+  // repeat state/timer while still emitting the release edge.
+  session_.poll(0.0);
   user_resolver_.stop();
   started_ = false;
   user_ready_ = false;
@@ -44,7 +46,13 @@ void Ps4InputIntegration::stop() {
   user_retry_countdown_ = 0;
 }
 
-bool Ps4InputIntegration::poll() {
+bool Ps4InputIntegration::poll() { return poll_impl(false, 0.0); }
+
+bool Ps4InputIntegration::poll(double dt_seconds) {
+  return poll_impl(true, dt_seconds);
+}
+
+bool Ps4InputIntegration::poll_impl(bool timed, double dt_seconds) {
   ++stats_.polls;
   if (started_ && !user_ready_) {
     if (user_retry_countdown_ > 0) {
@@ -58,9 +66,9 @@ bool Ps4InputIntegration::poll() {
     }
   }
 
-  // Ps4InputSession::poll() always updates InputManager, including with an
+  // Ps4InputSession::poll always updates InputManager, including with an
   // idle frame while the backend is stopped or retrying.
-  const bool fresh = session_.poll();
+  const bool fresh = timed ? session_.poll(dt_seconds) : session_.poll();
   if (fresh) {
     ++stats_.fresh_frames;
   } else {

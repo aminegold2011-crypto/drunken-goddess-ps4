@@ -118,15 +118,20 @@ while (running) {
 input->stop();                             // closes pad, feeds idle frame, terminates if owned
 ```
 
-- `RuntimeInput` exposes `start()`, `stop()`, `poll()`, `set_action_set()`,
-  `set_search_controls()`, `action_set()`, `state()`, `connected()` and convenience
-  `action_held/just_pressed/just_released/repeated()`. `state()` returns the current
-  `dg::input::FrameState` (mapped logical actions).
+- `RuntimeInput` exposes `start()`, `stop()`, `poll()`, `poll(dt_seconds)`,
+  `set_action_set()`, `set_search_controls()`, `action_set()`, `state()`,
+  `connected()` and convenience `action_held/just_pressed/just_released/repeated()`.
+  `state()` returns the current `dg::input::FrameState` (mapped logical actions).
 - `poll()` always updates `InputManager` (including an idle frame while stopped, on
   disconnect or during retry backoff) and returns `true` only when a fresh hardware sample
-  was consumed.
+  was consumed. `poll(dt_seconds)` feeds the frame delta to
+  `InputManager::update(raw, dt)` so navigation repeat uses the recovered native
+  `UINavPCComponent` timing (0.5 s hold wait, 0.15 s chain; p46); `poll()` remains the
+  frame-counted 12/4 fallback. `Ps4RuntimePorts::stepFrame(deltaSeconds)` calls the timed
+  overload. The base `poll(dt_seconds)` forwards to `poll()` for frame-counted backends.
 - `stop()` is idempotent; after stopping the backend it feeds one idle frame through
-  `InputManager` so held actions release deterministically before teardown/pause.
+  `InputManager` (timed path with `dt=0`, clearing repeat state) so held actions release
+  deterministically before teardown/pause.
 - `Ps4RuntimeInput` (PS4-only) owns `make_sce_user_service_source()` and
   `make_sce_pad_source()`, and exposes `integration()` for diagnostics/configuration
   (stats, read-API fallback `backend().set_read_api(Ps4PadReadApi::Read)`, action-set

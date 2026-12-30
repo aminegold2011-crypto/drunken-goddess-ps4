@@ -162,4 +162,11 @@ bool Ps4InputSession::poll() {
   return fresh;
 }
 
+bool Ps4InputSession::poll(double dt_seconds) {
+  RawInputFrame raw;
+  const bool fresh = backend_.poll(raw);
+  input_.update(raw, dt_seconds);
+  return fresh;
+}
+
 }  // namespace dg::input

@@ -10,7 +10,9 @@
 //   * DS4 button/stick mapping through the integration adapter into InputManager
 //     in both GameControls and SearchControls.
 #include <cstdint>
+#include <cstring>
 #include <memory>
+#include <vector>
 
 #include "fake_sce_pad.hpp"
 #include "fake_sce_user_service.hpp"
@@ -76,6 +78,20 @@ OrbisPadData pad_data(std::uint32_t buttons = 0u) {
   data.rightStick.y = 128;
   data.connected = 1;
   return data;
+}
+
+std::uint32_t float_bits(float value) {
+  static_assert(sizeof(float) == sizeof(std::uint32_t),
+                "IEEE-754 float32 required");
+  std::uint32_t bits = 0;
+  std::memcpy(&bits, &value, sizeof(bits));
+  return bits;
+}
+
+float float_from_bits(std::uint32_t bits) {
+  float value = 0.0f;
+  std::memcpy(&value, &bits, sizeof(value));
+  return value;
 }
 
 }  // namespace
@@ -857,4 +873,196 @@ TEST(Ps4Integration, RuntimeHookCanRemapThroughPs4RuntimeInputAccessor) {
   runtime.stop();
   CHECK_EQ(pad.calls.close, 1);
   CHECK_EQ(user.calls.terminate, 1);
+}
+
+// ---------------------------------------------------------------------------
+// Recovered UINavPCComponent timed repeat through the PS4 runtime path (p46)
+// ---------------------------------------------------------------------------
+
+TEST(Ps4Integration, TimedPollMatchesRecoveredUinavFixtures) {
+  // p46 analysis/rev/input_vectors.json repeat_fixtures (7 dt cases, 103
+  // fires): UINavPCComponent::Tick float32 chain with InputHeldWaitTime
+  // 0.5 s (0x3f000000) and NavigationChainFrequency 0.15 s (0x3e19999a).
+  // Each expectation below is the fixture's fire tick and post-fire remainder
+  // timer bits (timer_after_hex), plus the final timer bits after `ticks`
+  // polls. The action is D-pad Up held on a DualShock 4 (0x10) polled through
+  // RuntimeInput -> Ps4RuntimeInput -> Ps4InputIntegration -> Ps4InputSession
+  // -> InputManager::update(raw, dt).
+  struct FireExpect {
+    int tick;
+    std::uint32_t timer_after_bits;
+  };
+  struct Fixture {
+    std::uint32_t dt_bits;
+    int ticks;
+    std::uint32_t final_timer_bits;
+    std::vector<FireExpect> fires;
+  };
+  const std::vector<Fixture> fixtures = {
+      {0x3c888889u, 120, 0x34400000u,
+       {{29, 0x34400000u}, {38, 0x34400000u}, {47, 0x34400000u},
+        {56, 0x34400000u}, {65, 0x34400000u}, {74, 0x34400000u},
+        {83, 0x34400000u}, {92, 0x34400000u}, {101, 0x34400000u},
+        {110, 0x34400000u}, {119, 0x34400000u}}},
+      {0x3ca3d70au, 120, 0x3dccccb0u,
+       {{24, 0x33800000u}, {32, 0x3c23d730u}, {39, 0x32800000u},
+        {47, 0x3c23d700u}, {55, 0x3ca3d6f8u}, {62, 0x3c23d6d0u},
+        {70, 0x3ca3d6e0u}, {77, 0x3c23d6a0u}, {85, 0x3ca3d6c8u},
+        {92, 0x3c23d670u}, {100, 0x3ca3d6b0u}, {107, 0x3c23d640u},
+        {115, 0x3ca3d698u}}},
+      {0x3c23d70au, 120, 0x3dccccb2u,
+       {{50, 0x3c23d640u}, {65, 0x3c23d640u}, {80, 0x3c23d640u},
+        {95, 0x3c23d640u}, {110, 0x3c23d640u}}},
+      {0x3d088889u, 120, 0x3d4ccccdu,
+       {{14, 0x00000000u}, {19, 0x3c888888u}, {23, 0x00000000u},
+        {28, 0x3c888888u}, {32, 0x00000000u}, {37, 0x3c888888u},
+        {41, 0x00000000u}, {46, 0x3c888888u}, {50, 0x00000000u},
+        {55, 0x3c888888u}, {59, 0x00000000u}, {64, 0x3c888888u},
+        {68, 0x00000000u}, {73, 0x3c888888u}, {77, 0x00000000u},
+        {82, 0x3c888888u}, {86, 0x00000000u}, {91, 0x3c888888u},
+        {95, 0x00000000u}, {100, 0x3c888888u}, {104, 0x00000000u},
+        {109, 0x3c888888u}, {113, 0x00000000u}, {118, 0x3c888888u}}},
+      {0x3d4ccccdu, 40, 0x33800000u,
+       {{9, 0x33800000u}, {12, 0x33800000u}, {15, 0x33800000u},
+        {18, 0x33800000u}, {21, 0x33800000u}, {24, 0x33800000u},
+        {27, 0x33800000u}, {30, 0x33800000u}, {33, 0x33800000u},
+        {36, 0x33800000u}, {39, 0x33800000u}}},
+      {0x3f000000u, 12, 0x40766664u,
+       {{0, 0x00000000u}, {1, 0x3eb33333u}, {2, 0x3f333334u},
+        {3, 0x3f866667u}, {4, 0x3fb33334u}, {5, 0x3fe00001u},
+        {6, 0x40066666u}, {7, 0x401cccccu}, {8, 0x40333332u},
+        {9, 0x40499998u}, {10, 0x405ffffeu}, {11, 0x40766664u}}},
+      {0x3e19999au, 30, 0x3dccccd0u,
+       {{3, 0x3dccccd0u}, {4, 0x3dccccd0u}, {5, 0x3dccccd0u},
+        {6, 0x3dccccd0u}, {7, 0x3dccccd0u}, {8, 0x3dccccd0u},
+        {9, 0x3dccccd0u}, {10, 0x3dccccd0u}, {11, 0x3dccccd0u},
+        {12, 0x3dccccd0u}, {13, 0x3dccccd0u}, {14, 0x3dccccd0u},
+        {15, 0x3dccccd0u}, {16, 0x3dccccd0u}, {17, 0x3dccccd0u},
+        {18, 0x3dccccd0u}, {19, 0x3dccccd0u}, {20, 0x3dccccd0u},
+        {21, 0x3dccccd0u}, {22, 0x3dccccd0u}, {23, 0x3dccccd0u},
+        {24, 0x3dccccd0u}, {25, 0x3dccccd0u}, {26, 0x3dccccd0u},
+        {27, 0x3dccccd0u}, {28, 0x3dccccd0u}, {29, 0x3dccccd0u}}},
+  };
+
+  for (const Fixture& fx : fixtures) {
+    fake_sce::reset();
+    fake_sce_user::reset();
+    fake_sce::State& pad = fake_sce::state();
+    fake_sce_user::State& user = fake_sce_user::state();
+    pad.open_rc = 17;
+    user.initial_user = 3;
+    pad.read_state_data = pad_data(ORBIS_PAD_BUTTON_UP);
+
+    Ps4RuntimeInput runtime;
+    RuntimeInput& iface = runtime;
+    CHECK(iface.start());
+    CHECK(iface.connected());
+
+    const double dt =
+        static_cast<double>(float_from_bits(fx.dt_bits));
+    std::vector<FireExpect> actual;
+    for (int tick = 0; tick < fx.ticks; ++tick) {
+      CHECK(iface.poll(dt));
+      const ActionState state =
+          iface.state().action(LogicalAction::Up);
+      CHECK(state.held);
+      CHECK_EQ(state.just_pressed, tick == 0);
+      if (state.repeated) {
+        CHECK_EQ(runtime.integration().input().repeat_state(
+                     LogicalAction::Up),
+                 std::uint8_t{2});
+        actual.push_back(
+            {tick, float_bits(runtime.integration().input()
+                                  .repeat_timer_seconds(LogicalAction::Up))});
+      }
+    }
+    CHECK_EQ(actual.size(), fx.fires.size());
+    for (std::size_t i = 0; i < actual.size() && i < fx.fires.size(); ++i) {
+      CHECK_EQ(actual[i].tick, fx.fires[i].tick);
+      CHECK_EQ(actual[i].timer_after_bits, fx.fires[i].timer_after_bits);
+    }
+    CHECK_EQ(runtime.integration().input().repeat_state(LogicalAction::Up),
+             std::uint8_t{2});
+    CHECK_EQ(float_bits(runtime.integration().input().repeat_timer_seconds(
+                 LogicalAction::Up)),
+             fx.final_timer_bits);
+    CHECK_EQ(runtime.integration().stats().polls,
+             static_cast<std::uint64_t>(fx.ticks));
+    CHECK_EQ(runtime.integration().stats().fresh_frames,
+             static_cast<std::uint64_t>(fx.ticks));
+
+    iface.stop();
+    CHECK(!runtime.connected());
+    CHECK(!iface.state().action(LogicalAction::Up).held);
+    CHECK_EQ(runtime.integration().input().repeat_state(LogicalAction::Up),
+             std::uint8_t{0});
+    CHECK_EQ(float_bits(runtime.integration().input().repeat_timer_seconds(
+                 LogicalAction::Up)),
+             std::uint32_t{0});
+  }
+}
+
+TEST(Ps4Integration, FramePollStaysLegacyWhileTimedPollUsesRecoveredChain) {
+  fake_sce::reset();
+  fake_sce_user::reset();
+  fake_sce::State& pad = fake_sce::state();
+  fake_sce_user::State& user = fake_sce_user::state();
+  pad.open_rc = 21;
+  user.initial_user = 2;
+  pad.read_state_data = pad_data(ORBIS_PAD_BUTTON_UP);
+
+  std::unique_ptr<Ps4PadSource> pad_source = make_sce_pad_source();
+  std::unique_ptr<Ps4UserServiceSource> user_source =
+      make_sce_user_service_source();
+  Ps4InputIntegration integration(*pad_source, *user_source);
+  CHECK(integration.start());
+
+  // Legacy frame-counted poll(): delay 12 frames, then every 4 frames
+  // (project-defined DGRP v1 replay behavior, unchanged).
+  std::vector<int> legacy_fires;
+  for (int tick = 0; tick < 40; ++tick) {
+    CHECK(integration.poll());
+    if (integration.action_repeated(LogicalAction::Up)) {
+      legacy_fires.push_back(tick);
+    }
+  }
+  const std::vector<int> expected_legacy = {12, 16, 20, 24, 28, 32, 36};
+  CHECK(legacy_fires == expected_legacy);
+
+  integration.stop();
+  CHECK_EQ(pad.calls.close, 1);
+  CHECK(!integration.action_held(LogicalAction::Up));
+  CHECK(integration.action_just_released(LogicalAction::Up));
+  CHECK_EQ(integration.input().repeat_state(LogicalAction::Up),
+           std::uint8_t{0});
+  CHECK_EQ(float_bits(integration.input().repeat_timer_seconds(
+               LogicalAction::Up)),
+           std::uint32_t{0});
+
+  // Restart and poll with the recovered timed path (1/60 s): first repeat at
+  // tick 29, 11 fires in 120 ticks, final timer 0x34400000 (p46 fixture).
+  CHECK(integration.start());
+  std::vector<int> timed_fires;
+  const double dt = static_cast<double>(float_from_bits(0x3c888889u));
+  for (int tick = 0; tick < 120; ++tick) {
+    CHECK(integration.poll(dt));
+    if (integration.action_repeated(LogicalAction::Up)) {
+      timed_fires.push_back(tick);
+    }
+  }
+  const std::vector<int> expected_timed = {29, 38,  47,  56,  65, 74, 83, 92,
+                                           101, 110, 119};
+  CHECK(timed_fires == expected_timed);
+  CHECK_EQ(integration.input().repeat_state(LogicalAction::Up),
+           std::uint8_t{2});
+  CHECK_EQ(float_bits(integration.input().repeat_timer_seconds(
+               LogicalAction::Up)),
+           0x34400000u);
+  CHECK_EQ(integration.stats().polls, 160u);
+  CHECK_EQ(integration.stats().fresh_frames, 160u);
+
+  integration.stop();
+  CHECK(!integration.action_held(LogicalAction::Up));
+  CHECK_EQ(integration.input().repeat_state(LogicalAction::Up),
+           std::uint8_t{0});
 }

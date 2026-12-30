@@ -17,6 +17,9 @@ Ps4RuntimeInput::~Ps4RuntimeInput() { stop(); }
 bool Ps4RuntimeInput::start() { return integration_.start(); }
 void Ps4RuntimeInput::stop() { integration_.stop(); }
 bool Ps4RuntimeInput::poll() { return integration_.poll(); }
+bool Ps4RuntimeInput::poll(double dt_seconds) {
+  return integration_.poll(dt_seconds);
+}
 void Ps4RuntimeInput::set_action_set(ActionSetId set) {
   integration_.set_action_set(set);
 }

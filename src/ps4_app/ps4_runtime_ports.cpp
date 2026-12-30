@@ -321,7 +321,9 @@ void Ps4RuntimePorts::stepFrame(double deltaSeconds) {
   const std::uint64_t step_start = dg::platform::monotonicNanos();
 
   if (impl_->input) {
-    (void)impl_->input->poll();
+    // Feed the frame delta into the recovered UINav repeating timing
+    // (0.5 s hold wait, 0.15 s chain; p46) instead of the legacy frame count.
+    (void)impl_->input->poll(deltaSeconds);
   }
   if (impl_->video) {
     (void)impl_->video->update(deltaSeconds);

@@ -29,6 +29,7 @@ class Ps4RuntimeInput final : public RuntimeInput {
   bool start() override;
   void stop() override;
   bool poll() override;
+  bool poll(double dt_seconds) override;
   void set_action_set(ActionSetId set) override;
   void set_search_controls(bool enabled) override;
   ActionSetId action_set() const override;

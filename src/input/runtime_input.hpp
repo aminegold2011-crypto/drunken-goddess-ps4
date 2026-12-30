@@ -23,8 +23,19 @@ class RuntimeInput {
 
   // Advance one simulation frame. Always updates state() with the returned
   // raw frame (idle on disconnect/retry) and returns true only when a fresh
-  // hardware sample was consumed.
+  // hardware sample was consumed. poll() keeps the legacy frame-counted
+  // InputManager::update(raw) path for callers that do not supply a delta.
   virtual bool poll() = 0;
+
+  // Advance one simulation frame with the elapsed seconds since the previous
+  // poll. Implementations that feed InputManager::update(raw, dt) use the
+  // recovered native UINavPCComponent repeat timing (0.5 s hold wait, 0.15 s
+  // chain; p46). The default forwards to poll() so existing frame-counted
+  // backends keep their behavior.
+  virtual bool poll(double dt_seconds) {
+    (void)dt_seconds;
+    return poll();
+  }
 
   virtual void set_action_set(ActionSetId set) = 0;
   virtual void set_search_controls(bool enabled) = 0;

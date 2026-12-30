@@ -204,7 +204,13 @@ class Ps4InputSession {
   // Polls the backend once and always updates InputManager with the returned
   // frame (an idle frame when the backend returns false), so releases fire on
   // disconnect. Returns backend.poll().
+  //
+  // poll() keeps the legacy frame-counted repeat path (DGRP v1 replay
+  // compatibility). poll(dt_seconds) feeds the recovered UINavPCComponent
+  // seconds-based float32 repeat chain (0.5 s hold wait, 0.15 s interval;
+  // p46) through InputManager::update(raw, dt).
   bool poll();
+  bool poll(double dt_seconds);
 
   Ps4InputBackend& backend() { return backend_; }
   const Ps4InputBackend& backend() const { return backend_; }
