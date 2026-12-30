@@ -600,6 +600,31 @@ def check_asset_pipeline_unittest(ctx: Context) -> CheckResult:
     )
 
 
+def check_eventscript_catalog_builder(ctx: Context) -> CheckResult:
+    return _cmd_check(
+        ctx,
+        ["tools/gameplay/build_eventscript_catalog.py", "--check"],
+        detail_fn=lambda out: _clip(_last_line(out), 220) or "catalog up to date",
+    )
+
+
+def check_eventscript_catalog_validator(ctx: Context) -> CheckResult:
+    return _cmd_check(
+        ctx,
+        ["tools/gameplay/validate_eventscript_catalog.py"],
+        detail_fn=lambda out: _clip(_last_line(out), 160) or "validator OK",
+    )
+
+
+def check_eventscript_catalog_unittest(ctx: Context) -> CheckResult:
+    return _cmd_check(
+        ctx,
+        ["tests/gameplay/test_eventscript_catalog.py", "-v"],
+        detail_fn=detail_unittest,
+        timeout=300,
+    )
+
+
 def check_dgpack_fixture(ctx: Context) -> CheckResult:
     return _cmd_check(
         ctx,
@@ -1245,6 +1270,9 @@ def build_checks() -> List[Check]:
         Check("manifest-builder-fixtures", "python", "tools/assets/check_manifest_builder_fixtures.py deterministic e11 fixtures", check_manifest_builder_fixtures),
         Check("repo-hygiene-tests", "python", "tools/ci/test_audit_repo.py audit unit + injected integration tests", check_repo_hygiene_tests),
         Check("repo-hygiene-audit", "python", "tools/ci/audit_repo.py tree + history hygiene audit", check_repo_hygiene_audit),
+        Check("eventscript-catalog-builder", "python", "tools/gameplay/build_eventscript_catalog.py --check", check_eventscript_catalog_builder),
+        Check("eventscript-catalog-validator", "python", "tools/gameplay/validate_eventscript_catalog.py independent 126-script validation", check_eventscript_catalog_validator),
+        Check("eventscript-catalog-unittest", "python", "tests/gameplay/test_eventscript_catalog.py catalog + validator tests", check_eventscript_catalog_unittest),
         Check("asset-manifest-selftest", "python", "tools/ps4/selftest_validate_asset_manifest.py (20 checks)", check_asset_manifest_selftest),
         Check("asset-manifest-example", "python", "tools/ps4/validate_asset_manifest.py example manifest", check_asset_manifest_example),
         Check("audio-nid-verify", "python", "tools/audio/verify_ps4_audio_nids.py NID vectors", check_audio_nid),

@@ -38,8 +38,8 @@ DECODED_PATH = REPO_ROOT / "analysis" / "gameplay" / "event_scripts_decoded.json
 BUILDER_PATH = TOOLS_GAMEPLAY / "build_eventscript_catalog.py"
 VALIDATOR_PATH = TOOLS_GAMEPLAY / "validate_eventscript_catalog.py"
 
-CATALOG_SHA256 = "2db4c5ec79d43262c58e00ae9118878d5fde192bf8d999dba87616bd80643762"
-DOCS_SHA256 = "bef4b269d5c54faa0df9a624409127ac54ac4f83482bdb342a0a337c576f0e7f"
+CATALOG_SHA256 = "d095c8ce26bb6ffb6b80d722bfbe68397e4f39d6d31dbc7ca2353be02d222d96"
+DOCS_SHA256 = "102d7407b1a20da8f304f1d643ccdb62bd5420baafdfbb9c7a755dce1efe693f"
 INVENTORY_SHA256 = "8ddfa40b39a76dd3b8d1e843cb7d64b1ec053c4fae9b189fd402b48ad3fbe69c"
 SCHEMA_SHA256 = "d53eb1efd5288e851e36fd23f90c570bae8dbea51630879dee8689a80b257ed2"
 DECODED_SHA256 = "4033434e0ee73f341e68dfb9763e86ad9f560c735302889e9608a86a394dd52c"
@@ -175,7 +175,12 @@ class CatalogBaselineTests(unittest.TestCase):
         self.assertEqual(s["condition_classes"], 41)
         self.assertEqual(s["condition_exports"], 367)
         self.assertEqual(s["schema_classes_total"], 215)
-        self.assertEqual(s["schema_properties"], 1074)
+        self.assertEqual(s["schema_properties"], 1098)
+        self.assertEqual(s["schema_class_properties"], 1074)
+        self.assertEqual(s["schema_struct_properties"], 24)
+        self.assertEqual(c["schema"], "dgps4.eventscript_catalog/1")
+        self.assertEqual(c["command_schema"]["schema_id"], "dgps4.event_command_schema/1")
+        self.assertEqual(c["command_schema"]["counts"]["properties"], 1098)
         self.assertEqual(s["command_families"], {
             "BCS": {"classes": 157, "exports": 2854},
             "BP": {"classes": 4, "exports": 17},
@@ -387,6 +392,67 @@ class CatalogBaselineTests(unittest.TestCase):
         self.assertIn("0x14448f210", ds["ctor_correction_note"])
         self.assertIn("0x14448f1b0", ds["ctor_correction_note"])
         self.assertEqual(len(ds["hide_comic_blackout_wait_true_exports"]), 4)
+        ctor_fields = {
+            (cc["class"], fld["property"]): fld
+            for cc in ds["native_ctor_defaults"] for fld in cc["fields"]
+        }
+        # Enum defaults compare by ordinal; raw struct dwords are explicitly uncomparable.
+        self.assertTrue(ctor_fields[("CBS_Command_Log", "Verbosity")]["default_comparison_supported"])
+        self.assertEqual(ctor_fields[("CBS_Command_Log", "Verbosity")]["explicit_present_equals_default"], 0)
+        self.assertTrue(ctor_fields[("CBS_Condition_ArgInt", "Op")]["default_comparison_supported"])
+        self.assertEqual(ctor_fields[("CBS_Condition_ArgInt", "Op")]["explicit_present_equals_default"], 0)
+        self.assertFalse(ctor_fields[("BCS_ChobiCommand_FadeOut", "Color")]["default_comparison_supported"])
+        self.assertIsNone(ctor_fields[("BCS_ChobiCommand_FadeOut", "Color")]["explicit_present_equals_default"])
+        self.assertTrue(all(
+            fld["omission_consistent_with_ctor_default"]
+            for cc in ds["native_ctor_defaults"] for fld in cc["fields"]
+        ))
+
+    def test_bp_bytecode_summary_and_switch_patterns(self):
+        c = self.catalog
+        unknown = {u["name"]: u for u in c["unknown_command_classes"]}
+        addcoin = unknown["BP_ChobiCommand_AddCoinBattleWin_C"]["bp_package"]
+        addcoin_funcs = {f["name"]: f for f in addcoin["functions"]}
+        self.assertEqual(addcoin_funcs["Execute"]["int_constants"], [182])
+        self.assertEqual(addcoin_funcs["Execute"]["execute_ubergraph_entry_offset"], 182)
+        self.assertIn("Class'BCS_PlayerProgressSubsystem:AddCoin'",
+                      addcoin_funcs["ExecuteUbergraph_BP_ChobiCommand_AddCoinBattleWin"]["calls"])
+        self.assertEqual(addcoin_funcs["ExecuteUbergraph_BP_ChobiCommand_AddCoinBattleWin"]
+                         ["local_virtual_calls"], ["Pop Coin UI"])
+        hide = unknown["BP_ChobiCommand_HideSelectGlassGuide_C"]["bp_package"]
+        hide_uber = hide["functions"][1]
+        self.assertEqual(hide_uber["local_virtual_calls"], ["StartOut"])
+        self.assertEqual(hide_uber["execute_ubergraph_entry_offset"], None)
+        self.assertEqual(hide_uber["instance_variable_refs"], [{
+            "property": "SelectGlassGuide",
+            "owner": "WidgetBlueprintGeneratedClass'WB_MainGame_C'",
+            "property_class": "WidgetBlueprintGeneratedClass'WB_MainGame_SelectGlassGuide_C'",
+        }])
+        self.assertEqual(
+            [f["name"] for f in unknown["BP_ChobiCommand_HideCoinUI_C"]["bp_package"]["functions"]],
+            ["Execute", "ExecuteUbergraph_BP_ChobiCommand_HideCoinUI"],
+        )
+        switches = c["anomalies"]["switch_case_anomalies"]
+        self.assertEqual(len(switches), 10)
+        by_key = {(sw["script"], sw["switch_export_index"]): sw for sw in switches}
+        self.assertEqual(
+            by_key[("Event/EVENT_220/CS_EVENT_220_00", 70)]["pattern"],
+            "result_index_with_default",
+        )
+        self.assertEqual(
+            by_key[("Search/CS_Search_FamTalk_Normal", 263)]["pattern"],
+            "other_conditions_with_default",
+        )
+        self.assertFalse(by_key[("Search/CS_Search_FamTalk_Normal", 263)]
+                         ["mixes_result_index_with_other_conditions"])
+        for idx in (265, 266, 267, 268):
+            sw = by_key[("Search/CS_Search_FamTalk_Normal", idx)]
+            self.assertEqual(sw["pattern"], "mixed_result_index_and_other_conditions")
+            self.assertTrue(sw["mixes_result_index_with_other_conditions"])
+        for idx in (269, 270):
+            sw = by_key[("Search/CS_Search_FamTalk_Normal", idx)]
+            self.assertEqual(sw["pattern"], "result_index_only")
+            self.assertFalse(sw["mixes_result_index_with_other_conditions"])
 
 
 class CatalogNegativeTests(unittest.TestCase):

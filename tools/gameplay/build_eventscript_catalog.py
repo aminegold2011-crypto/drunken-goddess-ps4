@@ -422,8 +422,10 @@ def summarize_bp_package(pkg: dict) -> dict:
         local_virtuals: List[str] = []
         object_consts: List[str] = []
         float_consts: List[float] = []
+        int_consts: List[int] = []
         local_vars: List[str] = []
         instance_vars: List[dict] = []
+        entry_offset: Optional[int] = None
         for node in walk_values(exp.get("bytecode", [])):
             if not isinstance(node, dict):
                 continue
@@ -434,12 +436,16 @@ def summarize_bp_package(pkg: dict) -> dict:
             fn = node.get("Function")
             if isinstance(fn, dict):
                 name = fn.get("ObjectName") or fn.get("ObjectPath")
-                if name and tok not in ("EX_LocalVirtualFunction",):
+                if name and tok in ("EX_FinalFunction", "EX_LocalFinalFunction", "EX_CallMath"):
                     calls.append(str(name))
+                    if tok == "EX_LocalFinalFunction" and entry_offset is None:
+                        for param in node.get("Parameters") or []:
+                            if isinstance(param, dict) and param.get("Token") == "EX_IntConst":
+                                val = param.get("Value")
+                                if isinstance(val, int) and not isinstance(val, bool):
+                                    entry_offset = val
             elif isinstance(fn, str) and tok in ("EX_LocalVirtualFunction", "EX_VirtualFunction"):
                 local_virtuals.append(fn)
-            if tok == "EX_LocalVirtualFunction" and isinstance(node.get("Function"), str):
-                local_virtuals.append(node["Function"])
             if tok == "EX_ObjectConst":
                 oc = node.get("Value") or {}
                 if isinstance(oc, dict) and isinstance(oc.get("ObjectName"), str):
@@ -448,6 +454,10 @@ def summarize_bp_package(pkg: dict) -> dict:
                 v = node.get("Value")
                 if isinstance(v, (int, float)) and not isinstance(v, bool):
                     float_consts.append(float(v))
+            if tok == "EX_IntConst":
+                v = node.get("Value")
+                if isinstance(v, int) and not isinstance(v, bool):
+                    int_consts.append(v)
             if tok == "EX_LocalVariable":
                 var = node.get("Variable")
                 if isinstance(var, dict):
@@ -460,10 +470,17 @@ def summarize_bp_package(pkg: dict) -> dict:
                     prop = var.get("Property") or {}
                     owner = var.get("Owner") or {}
                     if isinstance(prop, dict):
-                        instance_vars.append({
+                        rec = {
                             "property": prop.get("Name"),
                             "owner": owner.get("ObjectName") if isinstance(owner, dict) else owner,
-                        })
+                            "property_class": (
+                                (prop.get("PropertyClass") or {}).get("ObjectName")
+                                if isinstance(prop.get("PropertyClass"), dict)
+                                else prop.get("PropertyClass")
+                            ),
+                        }
+                        if rec not in instance_vars:
+                            instance_vars.append(rec)
         ff = exp.get("function_fields", {})
         children = ((ff.get("UStruct.ChildProperties") or {}).get("items") or [])
         functions.append({
@@ -474,7 +491,10 @@ def summarize_bp_package(pkg: dict) -> dict:
             "local_virtual_calls": sorted(set(local_virtuals)),
             "object_constants": sorted(set(object_consts)),
             "float_constants": sorted(set(float_consts)),
+            "int_constants": sorted(set(int_consts)),
+            "execute_ubergraph_entry_offset": entry_offset,
             "instance_variable_refs": instance_vars,
+            "local_variable_names": sorted(set(local_vars)),
             "child_properties": list(children),
             "function_flags": ff.get("UFunction.FunctionFlags"),
             "super_struct": ff.get("UStruct.SuperStruct"),
@@ -552,7 +572,6 @@ def build_catalog(repo: Path) -> Tuple[dict, Dict[str, Any]]:
     scripts_out: List[dict] = []
     all_run_script_refs: List[dict] = []
     all_unknown_exports: List[dict] = []
-    localization_by_script: Dict[str, dict] = {}
     missing_target_assets = None
     asset_paths = {a["asset_path"] for a in decoded_assets}
     # Bijection check storage: every non-root export referenced exactly once.
@@ -578,7 +597,6 @@ def build_catalog(repo: Path) -> Tuple[dict, Dict[str, Any]]:
 
         local_ref_counts: Counter = Counter()
         local_script_text_keys: set = set()
-        local_text_keys_list: List[str] = []
         local_text_occ = 0
         local_text_ste = 0
         local_text_base = 0
@@ -698,13 +716,11 @@ def build_catalog(repo: Path) -> Tuple[dict, Dict[str, Any]]:
                     prop_type_counts[ptype] += 1
                     if pname not in schema_props:
                         class_unknown_props[cls][pname] += 1
-                    is_present = True
-                    if is_present:
-                        prop_present[(cls, pname)] += 1
+                    prop_present[(cls, pname)] += 1
                     cval = canon(p["value"])
                     prop_obs[(cls, pname)][cval] += 1
-                    value_shape_counts[shape_of(p["value"])] += 1
                     sh = shape_of(p["value"])
+                    value_shape_counts[sh] += 1
                     prop_shapes[(cls, pname)][sh] += 1
                     for ref in iter_refs(p["value"]):
                         pidx = ref.get("package_index")
@@ -763,10 +779,6 @@ def build_catalog(repo: Path) -> Tuple[dict, Dict[str, Any]]:
                         else:
                             local_text_base += 1
                         text_occurrences += 1
-
-                    # Unknown-BP export records include property count (always 0).
-                    if cls in UNKNOWN_BP_CLASSES and pname == props[0]["name"]:
-                        pass
 
                 if cls in UNKNOWN_BP_CLASSES:
                     rec = {
@@ -851,8 +863,6 @@ def build_catalog(repo: Path) -> Tuple[dict, Dict[str, Any]]:
             "distinct_keys": len(local_script_text_keys),
             "keys": sorted(f"{t}:{k}" for t, k in local_script_text_keys),
         }
-        localization_by_script[rel] = loc_summary
-
         scripts_out.append({
             "asset_path": ap,
             "relative_path": rel,
@@ -1173,81 +1183,93 @@ def build_catalog(repo: Path) -> Tuple[dict, Dict[str, Any]]:
             "top_values": [{"value": clip(c, 120), "count": int(n)} for c, n in sorted(values.items(), key=lambda kv: (-kv[1], kv[0]))[:5]],
         }
 
-    def simple_default_match(val: Any, default_repr: Any) -> Optional[int]:
-        """Count observed values equal to a ctor default for simple representations."""
-        key = (cls_name, prop_name)
-        counter = prop_obs.get(key, Counter())
-        matches = 0
-        for cval, n in counter.items():
-            try:
-                decoded_val = json.loads(cval)
-            except Exception:
-                continue
-            ok = False
-            if isinstance(default_repr, (bool, int, float)) and not isinstance(default_repr, bool) or isinstance(default_repr, bool):
-                if isinstance(decoded_val, bool) == isinstance(default_repr, bool) and isinstance(decoded_val, (bool, int, float)):
-                    if isinstance(default_repr, float):
-                        ok = isinstance(decoded_val, (int, float)) and not isinstance(decoded_val, bool) and abs(float(decoded_val) - default_repr) < 1e-6
-                    else:
-                        ok = decoded_val == default_repr
-            elif isinstance(default_repr, str) and default_repr == "":
-                ok = decoded_val == ""
-            elif isinstance(default_repr, list) and default_repr == []:
-                ok = decoded_val == []
-            elif isinstance(default_repr, str) and "::" in default_repr:
-                short = default_repr.split("::", 1)[1].split("(", 1)[0]
-                ok = isinstance(decoded_val, str) and decoded_val.endswith("::" + short)
-            if ok:
-                matches += n
-        return matches
+    def enum_ordinal(enum_name: str, value: Any) -> Optional[int]:
+        entries = schema_enums.get(enum_name, {}).get("entries", [])
+        by_name = {e["name"]: int(e["value"]) for e in entries}
+        if isinstance(value, bool):
+            return None
+        if isinstance(value, int):
+            return value
+        if isinstance(value, str):
+            text = value
+            if "::" in text:
+                text = text.split("::", 1)[1]
+            if text.endswith(")") and "(" in text:
+                name_part, _, num_part = text[:-1].partition("(")
+                if name_part in by_name:
+                    return by_name[name_part]
+                try:
+                    return int(num_part)
+                except ValueError:
+                    return None
+            return by_name.get(text)
+        return None
+
+    def value_equals_default(schema_prop: Optional[dict], default_val: Any, decoded_val: Any) -> bool:
+        kind = (schema_prop or {}).get("type", {}).get("kind")
+        if kind == "EnumProperty":
+            enum_name = schema_prop["type"].get("enum")
+            a = enum_ordinal(enum_name, default_val) if enum_name else None
+            b = enum_ordinal(enum_name, decoded_val) if enum_name else None
+            return a is not None and b is not None and a == b
+        if kind == "BoolProperty":
+            return isinstance(default_val, bool) and isinstance(decoded_val, bool) and default_val == decoded_val
+        if kind == "FloatProperty":
+            if isinstance(default_val, bool) or isinstance(decoded_val, bool):
+                return False
+            if isinstance(default_val, (int, float)) and isinstance(decoded_val, (int, float)):
+                return abs(float(default_val) - float(decoded_val)) < 1e-6
+            return False
+        if kind == "IntProperty":
+            if isinstance(default_val, bool) or isinstance(decoded_val, bool):
+                return False
+            return isinstance(default_val, int) and isinstance(decoded_val, int) and default_val == decoded_val
+        if kind == "ArrayProperty":
+            return isinstance(default_val, list) and isinstance(decoded_val, list) and default_val == decoded_val
+        if kind in ("NameProperty", "StrProperty"):
+            return isinstance(default_val, str) and isinstance(decoded_val, str) and default_val == decoded_val
+        if kind in ("StructProperty", "ObjectProperty"):
+            return default_val is None and decoded_val is None
+        return default_val == decoded_val
 
     ctor_classes = []
     for cdef in exe_links.get("ctor_defaults", []):
         cls_name = cdef["class"]
+        schema_props = {p["name"]: p for p in schema_classes[cls_name]["properties"]}
         fields_out = []
         for f in cdef.get("fields", []):
             prop_name = f["property"]
             obs = observed_for(cls_name, prop_name)
+            default_val = f.get("value")
+            schema_prop = schema_props.get(prop_name)
+            comparable = True
+            if schema_prop is None:
+                comparable = False
+            elif schema_prop.get("type", {}).get("kind") == "StructProperty" and default_val is not None:
+                # Raw struct dwords (e.g. Color 0xff000000) have no decoded
+                # comparison representation; only assert consistency when no
+                # explicit value was serialized.
+                comparable = False
+            matches = 0
+            if comparable:
+                for cval, n in prop_obs.get((cls_name, prop_name), Counter()).items():
+                    try:
+                        dv = json.loads(cval)
+                    except Exception:
+                        continue
+                    if value_equals_default(schema_prop, default_val, dv):
+                        matches += n
+            else:
+                matches = None
             fld = dict(f)
             fld["observed"] = obs
-            fld["explicit_present_equals_default"] = simple_default_match(
-                f.get("value"), f.get("value")
-            ) if False else None
-            fields_out.append(fld)
-        # Recompute explicit matches with both class/property context.
-        for fld in fields_out:
-            prop_name = fld["property"]
-            default_val = fld.get("value")
-            matches = 0
-            for cval, n in prop_obs.get((cls_name, prop_name), Counter()).items():
-                try:
-                    dv = json.loads(cval)
-                except Exception:
-                    continue
-                ok = False
-                if isinstance(default_val, bool):
-                    ok = isinstance(dv, bool) and dv == default_val
-                elif isinstance(default_val, (int, float)):
-                    if isinstance(dv, (int, float)) and not isinstance(dv, bool):
-                        if isinstance(default_val, float):
-                            ok = abs(float(dv) - float(default_val)) < 1e-6
-                        else:
-                            ok = dv == default_val
-                elif isinstance(default_val, str) and "::" in default_val:
-                    short = default_val.split("::", 1)[1].split("(", 1)[0]
-                    ok = isinstance(dv, str) and dv.endswith("::" + short)
-                elif isinstance(default_val, str) and default_val == "":
-                    ok = dv == ""
-                elif isinstance(default_val, str) and default_val.startswith("empty TArray"):
-                    ok = isinstance(dv, list) and dv == []
-                elif default_val is None:
-                    ok = dv is None
-                if ok:
-                    matches += n
+            fld["default_comparison_supported"] = comparable
             fld["explicit_present_equals_default"] = matches
-            fld["omission_consistent_with_ctor_default"] = (
-                fld["observed"]["omitted"] > 0 and matches == 0
-            ) or (fld["observed"]["omitted"] == 0)
+            if comparable:
+                fld["omission_consistent_with_ctor_default"] = (matches == 0)
+            else:
+                fld["omission_consistent_with_ctor_default"] = (obs["present"] == 0)
+            fields_out.append(fld)
         ctor_classes.append({
             "class": cls_name,
             "ctor_va": cdef.get("ctor_va"),
@@ -1330,10 +1352,6 @@ def build_catalog(repo: Path) -> Tuple[dict, Dict[str, Any]]:
             "behavior": behavior,
         }
 
-    dialogue_wait_true = [
-        {"script": r["script"], "export_index": r["export_index"], "name": r["name"]}
-        for r in all_unknown_exports
-    ]
     wait_true_exports = []
     for a in decoded_assets:
         for e in a["exports"]:
@@ -1512,9 +1530,9 @@ def build_catalog(repo: Path) -> Tuple[dict, Dict[str, Any]]:
                 continue
             pm = {p["name"]: p["value"] for p in e["properties"]}
             cases_detail = []
-            mix_result_and_other = False
             has_result = False
-            has_default = False
+            has_other = False
+            default_case_indices = []
             for ref in pm.get("Cases", []):
                 ce = exps[ref["package_index"] - 1]
                 cd = case_condition_desc(asset, ce)
@@ -1523,16 +1541,28 @@ def build_catalog(repo: Path) -> Tuple[dict, Dict[str, Any]]:
                 if any("ResultIndex" in c for c in cls_names):
                     has_result = True
                 if any("ResultIndex" not in c for c in cls_names):
-                    mix_result_and_other = True
+                    has_other = True
                 if cd["condition_count"] == 0:
-                    has_default = True
+                    default_case_indices.append(ce["export_index"])
+            mixes = has_result and has_other
             is_special = (
                 (rel.endswith("CS_EVENT_220_00") and e["export_index"] == 70)
                 or (rel.endswith("CS_EVENT_230_00") and e["export_index"] == 131)
-                or ("FamTalk" in rel and mix_result_and_other)
+                or ("FamTalk" in rel and e["export_index"] in (263, 264, 265, 266, 267, 268, 269, 270))
+                or mixes
             )
             if not is_special:
                 continue
+            if has_result and has_other:
+                pattern = "mixed_result_index_and_other_conditions"
+            elif has_result and default_case_indices:
+                pattern = "result_index_with_default"
+            elif has_result:
+                pattern = "result_index_only"
+            elif has_other and default_case_indices:
+                pattern = "other_conditions_with_default"
+            else:
+                pattern = "other_conditions"
             switch_anomalies.append({
                 "script": rel,
                 "switch_export_index": e["export_index"],
@@ -1540,13 +1570,18 @@ def build_catalog(repo: Path) -> Tuple[dict, Dict[str, Any]]:
                 "outer_export_index": e["outer_export_index"],
                 "case_count": len(cases_detail),
                 "has_result_index_condition": has_result,
-                "has_default_case_without_conditions": has_default,
-                "mixes_result_index_with_other_conditions": mix_result_and_other,
+                "has_other_condition": has_other,
+                "has_default_case_without_conditions": bool(default_case_indices),
+                "default_case_export_indices": default_case_indices,
+                "mixes_result_index_with_other_conditions": mixes,
+                "pattern": pattern,
                 "cases": cases_detail,
                 "evidence_note": (
                     "Switch iterates Cases in authored order and invokes 0x14448e290 on each Case.Conditions; "
                     "r02 inferred 'first matching case wins, empty condition list = default' and these are the "
-                    "concrete scripts that exercise mixed ResultIndex + BCS conditions or ResultIndex + default."
+                    "concrete scripts that exercise mixed ResultIndex + BCS conditions, ResultIndex + default, "
+                    "or BCS-only multi-condition defaults. 0x14448e290 is not yet decompiled, so condition "
+                    "evaluation details remain inferred."
                 ),
             })
 
@@ -1598,7 +1633,9 @@ def build_catalog(repo: Path) -> Tuple[dict, Dict[str, Any]]:
         "schema_unmapped_classes": sum(1 for c in schema_classes.values() if not c.get("mapped")),
         "schema_structs": len(schema_structs),
         "schema_enums": len(schema_enums),
-        "schema_properties": sum(len(c.get("properties", [])) for c in schema_classes.values()),
+        "schema_properties": int(schema.get("counts", {}).get("properties", 0)),
+        "schema_class_properties": sum(len(c.get("properties", [])) for c in schema_classes.values()),
+        "schema_struct_properties": sum(len(s.get("properties", [])) for s in schema_structs.values()),
         "command_families": {f: {"classes": family_cmd[f], "exports": family_cmd_exports[f]} for f in sorted(family_cmd)},
         "condition_families": {f: {"classes": family_cond[f], "exports": family_cond_exports[f]} for f in sorted(family_cond)},
         "handler_status_classes": sorted_counter(handler_status_classes),
@@ -1621,6 +1658,9 @@ def build_catalog(repo: Path) -> Tuple[dict, Dict[str, Any]]:
         "scripts_with_unresolved_run_script": sum(1 for s in scripts_out if "contains_unresolved_run_script" in s["flags"]),
         "scripts_with_backward_jump": sum(1 for s in scripts_out if "contains_backward_jump" in s["flags"]),
     }
+    assert summary["schema_properties"] == (
+        summary["schema_class_properties"] + summary["schema_struct_properties"]
+    ), "schema.counts.properties must equal class + struct property totals"
 
     exe_evidence_section = {
         "sidecar": {
@@ -1951,7 +1991,7 @@ def render_markdown(catalog: dict) -> str:
     a(f"- Native behavior: {mt['native_missing_target_behavior']['behavior']} *Evidence:* {mt['native_missing_target_behavior']['evidence']}.")
     a(f"- Non-aliasing: {mt['non_aliasing_note']}")
     a(f"- Similar existing assets: {', '.join('`'+x+'`' for x in mt['similar_existing_assets'])}; referenced by: "
-      f"{', '.join('`'+x+'`' for x in mt['existing_existing_asset_referenced_by']) if 'existing_existing_asset_referenced_by' in mt else ', '.join('`'+x+'`' for x in mt.get('similar_existing_asset_referenced_by', []))}.")
+      f"{', '.join('`'+x+'`' for x in mt['similar_existing_asset_referenced_by'])}.")
     a("")
     a("## Defaults and omissions")
     a("")
@@ -1968,10 +2008,15 @@ def render_markdown(catalog: dict) -> str:
     for cc in ds["native_ctor_defaults"]:
         for fld in cc["fields"]:
             obs = fld["observed"]
+            match_txt = (
+                str(fld["explicit_present_equals_default"])
+                if fld.get("default_comparison_supported")
+                else "n/a (uncomparable; present=" + str(obs["present"]) + ")"
+            )
             a(
                 f"| `{cc['class']}` (`{cc['ctor_va']}`) | `{fld['property']}` | {fld['offset']} | "
                 f"`{json.dumps(fld['value'], ensure_ascii=False)}` | {fld['encoding']} | "
-                f"{obs['present']}/{obs['export_count']} present, {obs['omitted']} omitted | {fld['explicit_present_equals_default']} |"
+                f"{obs['present']}/{obs['export_count']} present, {obs['omitted']} omitted | {match_txt} |"
             )
     a("")
     a("### Case studies")
@@ -2013,8 +2058,9 @@ def render_markdown(catalog: dict) -> str:
     a("### Switch/Case patterns")
     a("")
     for sw in an["switch_case_anomalies"]:
-        a(f"- `{sw['script']}` Switch export {sw['switch_export_index']} (top level position {sw['top_level_order']}), "
-          f"{sw['case_count']} cases; result-index={sw['has_result_index_condition']}, "
+        a(f"- `{sw['script']}` Switch export {sw['switch_export_index']} (top level position {sw['top_level_order']}, "
+          f"outer export {sw['outer_export_index']}), pattern `{sw['pattern']}`, {sw['case_count']} cases; "
+          f"result-index={sw['has_result_index_condition']}, other-condition={sw['has_other_condition']}, "
           f"default-without-conditions={sw['has_default_case_without_conditions']}, "
           f"mixed-result+other={sw['mixes_result_index_with_other_conditions']}.")
         for cd in sw["cases"]:

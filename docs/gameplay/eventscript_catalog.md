@@ -806,7 +806,7 @@ Correction note: Interim p09 ctordump.txt labelled 0x14448f210 as Wait ctor. Age
 | `BCS_ChobiCommand_FadeIn` (`0x144d65ed0`) | `Duration` | 0x98 | `1.0` | float32 0x3f800000 | 240/247 present, 7 omitted | 0 |
 | `BCS_ChobiCommand_FadeIn` (`0x144d65ed0`) | `Wait` | 0x9c | `true` | byte 1 | 204/247 present, 43 omitted | 0 |
 | `BCS_ChobiCommand_FadeOut` (`0x144d661b0`) | `Duration` | 0x98 | `1.0` | float32 0x3f800000 | 65/74 present, 9 omitted | 0 |
-| `BCS_ChobiCommand_FadeOut` (`0x144d661b0`) | `Color` | 0x9c | `4278190080` | dword 0xff000000 copied from 0x146945604 (opaque black) | 0/74 present, 74 omitted | 0 |
+| `BCS_ChobiCommand_FadeOut` (`0x144d661b0`) | `Color` | 0x9c | `4278190080` | dword 0xff000000 copied from 0x146945604 (opaque black) | 0/74 present, 74 omitted | n/a (uncomparable; present=0) |
 | `BCS_ChobiCommand_FadeOut` (`0x144d661b0`) | `Wait` | 0xa0 | `true` | byte 1 | 2/74 present, 72 omitted | 0 |
 | `BCS_ChobiCommand_HideComicBlackOut` (`0x144d7eab0`) | `Duration` | 0x98 | `0.5` | float32 0x3f000000 | 10/11 present, 1 omitted | 0 |
 | `BCS_ChobiCommand_HideComicBlackOut` (`0x144d7eab0`) | `Wait` | 0x9c | `false` | byte 0 | 4/11 present, 7 omitted | 0 |
@@ -1120,25 +1120,25 @@ observed bNegate values are true).
 
 ### Switch/Case patterns
 
-- `Event/EVENT_220/CS_EVENT_220_00` Switch export 70 (top level position 19), 2 cases; result-index=True, default-without-conditions=True, mixed-result+other=False.
+- `Event/EVENT_220/CS_EVENT_220_00` Switch export 70 (top level position 19, outer export 79), pattern `result_index_with_default`, 2 cases; result-index=True, other-condition=False, default-without-conditions=True, mixed-result+other=False.
   - Case export 41: conditions=CBS_Condition_ResultIndex(Value=2); commands=7.
   - Case export 42: conditions=omitted/default; commands=41.
-- `Event/EVENT_230/CS_EVENT_230_00` Switch export 131 (top level position 97), 2 cases; result-index=True, default-without-conditions=True, mixed-result+other=False.
+- `Event/EVENT_230/CS_EVENT_230_00` Switch export 131 (top level position 97, outer export 141), pattern `result_index_with_default`, 2 cases; result-index=True, other-condition=False, default-without-conditions=True, mixed-result+other=False.
   - Case export 58: conditions=CBS_Condition_ResultIndex(Value=30); commands=16.
   - Case export 59: conditions=omitted/default; commands=9.
-- `Search/CS_Search_FamTalk_Normal` Switch export 263 (top level position 9), 5 cases; result-index=False, default-without-conditions=True, mixed-result+other=True.
+- `Search/CS_Search_FamTalk_Normal` Switch export 263 (top level position 9, outer export 320), pattern `other_conditions_with_default`, 5 cases; result-index=False, other-condition=True, default-without-conditions=True, mixed-result+other=False.
   - Case export 156: conditions=BCS_ChobiCondition_ChallengeBGMLevel(Value=4); commands=1.
   - Case export 157: conditions=BCS_ChobiCondition_ChallengeBGMLevel; BCS_ChobiCondition_ChallengeBGMLevel(Value=3 Op=ECBS_CompareOp::LessOrEqual); commands=1.
   - Case export 158: conditions=BCS_ChobiCondition_ChallengeMode; commands=1.
   - Case export 159: conditions=BCS_ChobiCondition_GameLevel(Value=4); commands=1.
   - Case export 160: conditions=omitted/default; commands=1.
-- `Search/CS_Search_FamTalk_Normal` Switch export 264 (top level position 15), 5 cases; result-index=False, default-without-conditions=True, mixed-result+other=True.
+- `Search/CS_Search_FamTalk_Normal` Switch export 264 (top level position 15, outer export 320), pattern `other_conditions_with_default`, 5 cases; result-index=False, other-condition=True, default-without-conditions=True, mixed-result+other=False.
   - Case export 161: conditions=BCS_ChobiCondition_ChallengeMode; BCS_ChobiCondition_ChallengeCanAdvance5; BCS_ChobiCondition_ChallengeCanAdvance10; commands=2.
   - Case export 169: conditions=BCS_ChobiCondition_ChallengeMode; BCS_ChobiCondition_ChallengeCanAdvance5; commands=2.
   - Case export 176: conditions=BCS_ChobiCondition_ChallengeMode; BCS_ChobiCondition_ChallengeCanAdvance10; commands=2.
   - Case export 183: conditions=BCS_ChobiCondition_ChallengeMode; commands=2.
   - Case export 189: conditions=omitted/default; commands=2.
-- `Search/CS_Search_FamTalk_Normal` Switch export 265 (top level position None), 7 cases; result-index=True, default-without-conditions=False, mixed-result+other=True.
+- `Search/CS_Search_FamTalk_Normal` Switch export 265 (top level position None, outer export 161), pattern `mixed_result_index_and_other_conditions`, 7 cases; result-index=True, other-condition=True, default-without-conditions=False, mixed-result+other=True.
   - Case export 162: conditions=CBS_Condition_ResultIndex; commands=6.
   - Case export 163: conditions=CBS_Condition_ResultIndex(Value=2); commands=7.
   - Case export 164: conditions=CBS_Condition_ResultIndex(Value=3); commands=7.
@@ -1146,26 +1146,36 @@ observed bNegate values are true).
   - Case export 166: conditions=CBS_Condition_ResultIndex(Value=5); BCS_ChobiCondition_BarDrinkUsed; commands=1.
   - Case export 167: conditions=CBS_Condition_ResultIndex(Value=5); commands=5.
   - Case export 168: conditions=CBS_Condition_ResultIndex(Value=6); commands=1.
-- `Search/CS_Search_FamTalk_Normal` Switch export 266 (top level position None), 6 cases; result-index=True, default-without-conditions=False, mixed-result+other=True.
+- `Search/CS_Search_FamTalk_Normal` Switch export 266 (top level position None, outer export 169), pattern `mixed_result_index_and_other_conditions`, 6 cases; result-index=True, other-condition=True, default-without-conditions=False, mixed-result+other=True.
   - Case export 170: conditions=CBS_Condition_ResultIndex; commands=6.
   - Case export 171: conditions=CBS_Condition_ResultIndex(Value=2); commands=7.
   - Case export 172: conditions=CBS_Condition_ResultIndex(Value=3); commands=10.
   - Case export 173: conditions=CBS_Condition_ResultIndex(Value=4); BCS_ChobiCondition_BarDrinkUsed; commands=1.
   - Case export 174: conditions=CBS_Condition_ResultIndex(Value=4); commands=5.
   - Case export 175: conditions=CBS_Condition_ResultIndex(Value=5); commands=1.
-- `Search/CS_Search_FamTalk_Normal` Switch export 267 (top level position None), 6 cases; result-index=True, default-without-conditions=False, mixed-result+other=True.
+- `Search/CS_Search_FamTalk_Normal` Switch export 267 (top level position None, outer export 176), pattern `mixed_result_index_and_other_conditions`, 6 cases; result-index=True, other-condition=True, default-without-conditions=False, mixed-result+other=True.
   - Case export 177: conditions=CBS_Condition_ResultIndex; commands=6.
   - Case export 178: conditions=CBS_Condition_ResultIndex(Value=2); commands=7.
   - Case export 179: conditions=CBS_Condition_ResultIndex(Value=3); commands=10.
   - Case export 180: conditions=CBS_Condition_ResultIndex(Value=4); BCS_ChobiCondition_BarDrinkUsed; commands=1.
   - Case export 181: conditions=CBS_Condition_ResultIndex(Value=4); commands=5.
   - Case export 182: conditions=CBS_Condition_ResultIndex(Value=5); commands=1.
-- `Search/CS_Search_FamTalk_Normal` Switch export 268 (top level position None), 5 cases; result-index=True, default-without-conditions=False, mixed-result+other=True.
+- `Search/CS_Search_FamTalk_Normal` Switch export 268 (top level position None, outer export 183), pattern `mixed_result_index_and_other_conditions`, 5 cases; result-index=True, other-condition=True, default-without-conditions=False, mixed-result+other=True.
   - Case export 184: conditions=CBS_Condition_ResultIndex; commands=6.
   - Case export 185: conditions=CBS_Condition_ResultIndex(Value=2); commands=10.
   - Case export 186: conditions=CBS_Condition_ResultIndex(Value=3); BCS_ChobiCondition_BarDrinkUsed; commands=1.
   - Case export 187: conditions=CBS_Condition_ResultIndex(Value=3); commands=5.
   - Case export 188: conditions=CBS_Condition_ResultIndex(Value=4); commands=1.
+- `Search/CS_Search_FamTalk_Normal` Switch export 269 (top level position None, outer export 189), pattern `result_index_only`, 3 cases; result-index=True, other-condition=False, default-without-conditions=False, mixed-result+other=False.
+  - Case export 190: conditions=CBS_Condition_ResultIndex; commands=6.
+  - Case export 191: conditions=CBS_Condition_ResultIndex(Value=2); commands=9.
+  - Case export 192: conditions=CBS_Condition_ResultIndex(Value=3); commands=5.
+- `Search/CS_Search_FamTalk_Normal` Switch export 270 (top level position 23, outer export 320), pattern `result_index_only`, 5 cases; result-index=True, other-condition=False, default-without-conditions=False, mixed-result+other=False.
+  - Case export 193: conditions=CBS_Condition_ResultIndex; commands=1.
+  - Case export 194: conditions=CBS_Condition_ResultIndex(Value=2); commands=1.
+  - Case export 195: conditions=CBS_Condition_ResultIndex(Value=3); commands=1.
+  - Case export 196: conditions=CBS_Condition_ResultIndex(Value=4); commands=1.
+  - Case export 197: conditions=CBS_Condition_ResultIndex(Value=5); commands=1.
 
 ### Backward jumps
 

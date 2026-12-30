@@ -527,3 +527,60 @@ consuming it lives in `src/gameplay/fam_manifest.cpp`,
 `src/gameplay/fam_runtime.{h,cpp}` (target `dg_fam_runtime`, alias
 `dg::gameplay::fam`) with host tests in `tests/test_fam_*.cpp`
 (`dg_fam_runtime_tests`).
+
+## EventScript opcode/handler catalog (task p54)
+
+Deterministic reference catalog for all 126 cooked `CBS_ScriptAsset` EventScript
+packages, generated solely from committed derived artifacts (no original binaries
+or raw media required):
+
+- `build_eventscript_catalog.py` - builds `analysis/gameplay/eventscript_catalog.json`
+  and `docs/gameplay/eventscript_catalog.md`; `--check` verifies byte-identical
+  output against the committed artifacts.
+- `validate_eventscript_catalog.py` - independent validator that re-decodes every
+  raw export payload from `analysis/gameplay/event_scripts.json` with
+  `event_script_decoder.py`, compares against the committed decoded oracle, and
+  checks all counts, classes, references, defaults, BP bytecode summaries,
+  anomalies, exe links and Markdown coverage. Exit codes: 0 pass, 1 validation
+  failure, 2 missing/malformed artifact or usage error; `--json` emits machine
+  output.
+- `build_eventscript_exe_links.py` - builds `analysis/gameplay/eventscript_exe_links.json`
+  from the p38 handler index, p09 interim vtables, `classes.json` and the original
+  shipping executable (255 native class links, 101,988 B, SHA-256
+  `653beb0fa505d78e24a702a87c0edf12ec6fdcb0e144c8efc9ee9f2e8eb24897`).
+- `tests/gameplay/test_eventscript_catalog.py` - stdlib unittest baseline,
+  CLI/exhaustive negative corruption tests and BP/switch-pattern assertions.
+
+Committed results:
+
+- `analysis/gameplay/eventscript_catalog.json` - schema
+  `dgps4.eventscript_catalog/1`, 3,283,013 B, SHA-256
+  `d095c8ce26bb6ffb6b80d722bfbe68397e4f39d6d31dbc7ca2353be02d222d96`.
+- `docs/gameplay/eventscript_catalog.md` - 153,129 B, SHA-256
+  `102d7407b1a20da8f304f1d643ccdb62bd5420baafdfbb9c7a755dce1efe693f`.
+- 126 scripts / 6,547 exports (126 roots + 6,054 commands + 367 conditions) /
+  6,541 serialized properties; 173 command classes (BCS 157, CBS 12, BP 4) and
+  41 condition classes (BCS 38, CBS 3); 6,421 resolved object references
+  (strict bijection over non-root exports); 1,108 `FText` occurrences (1,107
+  `StringTableEntry` + 1 `Base`) across 9 tables / 773 distinct `table:key`.
+- 4 unknown Blueprint command classes / 17 exports in 10 scripts (zero serialized
+  properties, no native handler); their K2 bytecode is in
+  `analysis/gameplay/event_bp_command_bytecode.json` (schema
+  `dgps4.bp_command_bytecode/1`, 6 packages, 12 functions, 121 expressions,
+  127,658 B, SHA-256
+  `ac288fc0b5abd1832ccd1461e27c5a348a4b1eeda0b19006a73db70229ea3031`).
+  2 unused cooked BP packages (`HideLetterBox`/`ShowLetterBox`).
+- 1 unresolved `RunScript` target (`Search/CS_Serach_ConfirmFinishSearch`
+  export 44 -> absent `/Game/Bacchus/EventScript/Event/EVENT_060/CS_EVENT_060_00`);
+  2 backward jumps in `Event/EVENT_230/CS_EVENT_230_00` (exports 126/127);
+  10 Switch/Case anomaly records (pattern-tagged: `result_index_with_default`,
+  `other_conditions_with_default`, `mixed_result_index_and_other_conditions`,
+  `result_index_only`).
+- 18 native constructor default records (Wait ctor `0x14448f1b0`, Weight ctor
+  `0x14448f210`), 11 case studies, 210 classes with never-serialized properties.
+
+```powershell
+python tools\gameplay\build_eventscript_catalog.py --check
+python tools\gameplay\validate_eventscript_catalog.py
+python -m unittest tests.gameplay.test_eventscript_catalog -v
+```

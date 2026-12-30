@@ -63,7 +63,9 @@
   "schema_unmapped_classes": 4,
   "schema_structs": 10,
   "schema_enums": 14,
-  "schema_properties": 1074,
+  "schema_properties": 1098,
+  "schema_class_properties": 1074,
+  "schema_struct_properties": 24,
   "command_families": {
    "BCS": {
     "classes": 157,
@@ -123005,7 +123007,12 @@
       "local_virtual_calls": [],
       "object_constants": [],
       "float_constants": [],
+      "int_constants": [
+       182
+      ],
+      "execute_ubergraph_entry_offset": 182,
       "instance_variable_refs": [],
+      "local_variable_names": [],
       "child_properties": [],
       "function_flags": "FUNC_Event, FUNC_Public, FUNC_BlueprintEvent",
       "super_struct": "Class'/Script/ChobiScript.CBS_Command:Execute'"
@@ -123062,7 +123069,20 @@
       "float_constants": [
        0.5
       ],
+      "int_constants": [
+       0,
+       1224517412
+      ],
+      "execute_ubergraph_entry_offset": null,
       "instance_variable_refs": [],
+      "local_variable_names": [
+       "CallFunc_Array_Get_Item",
+       "CallFunc_CalcVictoryCoinReward_ReturnValue",
+       "CallFunc_GetAllWidgetsOfClass_FoundWidgets",
+       "CallFunc_GetGameInstanceSubsystem_ReturnValue",
+       "CallFunc_GetWorldSubsystem_ReturnValue",
+       "EntryPoint"
+      ],
       "child_properties": [
        "EntryPoint",
        "CallFunc_GetAllWidgetsOfClass_FoundWidgets",
@@ -123155,7 +123175,12 @@
       "local_virtual_calls": [],
       "object_constants": [],
       "float_constants": [],
+      "int_constants": [
+       279
+      ],
+      "execute_ubergraph_entry_offset": 279,
       "instance_variable_refs": [],
+      "local_variable_names": [],
       "child_properties": [],
       "function_flags": "FUNC_Event, FUNC_Public, FUNC_BlueprintEvent",
       "super_struct": "Class'/Script/ChobiScript.CBS_Command:Execute'"
@@ -123197,7 +123222,17 @@
        "WidgetBlueprintGeneratedClass'WB_MainGame_C'"
       ],
       "float_constants": [],
+      "int_constants": [
+       0
+      ],
+      "execute_ubergraph_entry_offset": null,
       "instance_variable_refs": [],
+      "local_variable_names": [
+       "CallFunc_Array_Get_Item",
+       "CallFunc_Array_IsNotEmpty_ReturnValue",
+       "CallFunc_GetAllWidgetsOfClass_FoundWidgets",
+       "EntryPoint"
+      ],
       "child_properties": [
        "EntryPoint",
        "CallFunc_GetAllWidgetsOfClass_FoundWidgets",
@@ -123274,7 +123309,12 @@
       "local_virtual_calls": [],
       "object_constants": [],
       "float_constants": [],
+      "int_constants": [
+       301
+      ],
+      "execute_ubergraph_entry_offset": 301,
       "instance_variable_refs": [],
+      "local_variable_names": [],
       "child_properties": [],
       "function_flags": "FUNC_Event, FUNC_Public, FUNC_BlueprintEvent",
       "super_struct": "Class'/Script/ChobiScript.CBS_Command:Execute'"
@@ -123317,11 +123357,22 @@
        "WidgetBlueprintGeneratedClass'WB_MainGame_C'"
       ],
       "float_constants": [],
+      "int_constants": [
+       0
+      ],
+      "execute_ubergraph_entry_offset": null,
       "instance_variable_refs": [
        {
         "property": "SelectGlassGuide",
-        "owner": "WidgetBlueprintGeneratedClass'WB_MainGame_C'"
+        "owner": "WidgetBlueprintGeneratedClass'WB_MainGame_C'",
+        "property_class": "WidgetBlueprintGeneratedClass'WB_MainGame_SelectGlassGuide_C'"
        }
+      ],
+      "local_variable_names": [
+       "CallFunc_Array_Get_Item",
+       "CallFunc_Array_IsNotEmpty_ReturnValue",
+       "CallFunc_GetAllWidgetsOfClass_FoundWidgets",
+       "EntryPoint"
       ],
       "child_properties": [
        "EntryPoint",
@@ -123392,7 +123443,12 @@
       "local_virtual_calls": [],
       "object_constants": [],
       "float_constants": [],
+      "int_constants": [
+       301
+      ],
+      "execute_ubergraph_entry_offset": 301,
       "instance_variable_refs": [],
+      "local_variable_names": [],
       "child_properties": [],
       "function_flags": "FUNC_Event, FUNC_Public, FUNC_BlueprintEvent",
       "super_struct": "Class'/Script/ChobiScript.CBS_Command:Execute'"
@@ -123435,11 +123491,22 @@
        "WidgetBlueprintGeneratedClass'WB_MainGame_C'"
       ],
       "float_constants": [],
+      "int_constants": [
+       0
+      ],
+      "execute_ubergraph_entry_offset": null,
       "instance_variable_refs": [
        {
         "property": "SelectGlassGuide",
-        "owner": "WidgetBlueprintGeneratedClass'WB_MainGame_C'"
+        "owner": "WidgetBlueprintGeneratedClass'WB_MainGame_C'",
+        "property_class": "WidgetBlueprintGeneratedClass'WB_MainGame_SelectGlassGuide_C'"
        }
+      ],
+      "local_variable_names": [
+       "CallFunc_Array_Get_Item",
+       "CallFunc_Array_IsNotEmpty_ReturnValue",
+       "CallFunc_GetAllWidgetsOfClass_FoundWidgets",
+       "EntryPoint"
       ],
       "child_properties": [
        "EntryPoint",
@@ -123483,7 +123550,12 @@
       "local_virtual_calls": [],
       "object_constants": [],
       "float_constants": [],
+      "int_constants": [
+       262
+      ],
+      "execute_ubergraph_entry_offset": 262,
       "instance_variable_refs": [],
+      "local_variable_names": [],
       "child_properties": [],
       "function_flags": "FUNC_Event, FUNC_Public, FUNC_BlueprintEvent",
       "super_struct": "Class'/Script/ChobiScript.CBS_Command:Execute'"
@@ -123527,7 +123599,17 @@
        "WidgetBlueprintGeneratedClass'WB_SharedDialogue_C'"
       ],
       "float_constants": [],
+      "int_constants": [
+       0
+      ],
+      "execute_ubergraph_entry_offset": null,
       "instance_variable_refs": [],
+      "local_variable_names": [
+       "CallFunc_Array_Get_Item",
+       "CallFunc_Array_IsNotEmpty_ReturnValue",
+       "CallFunc_GetAllWidgetsOfClass_FoundWidgets",
+       "EntryPoint"
+      ],
       "child_properties": [
        "EntryPoint",
        "CallFunc_GetAllWidgetsOfClass_FoundWidgets",
@@ -123567,7 +123649,12 @@
       "local_virtual_calls": [],
       "object_constants": [],
       "float_constants": [],
+      "int_constants": [
+       262
+      ],
+      "execute_ubergraph_entry_offset": 262,
       "instance_variable_refs": [],
+      "local_variable_names": [],
       "child_properties": [],
       "function_flags": "FUNC_Event, FUNC_Public, FUNC_BlueprintEvent",
       "super_struct": "Class'/Script/ChobiScript.CBS_Command:Execute'"
@@ -123611,7 +123698,17 @@
        "WidgetBlueprintGeneratedClass'WB_SharedDialogue_C'"
       ],
       "float_constants": [],
+      "int_constants": [
+       0
+      ],
+      "execute_ubergraph_entry_offset": null,
       "instance_variable_refs": [],
+      "local_variable_names": [
+       "CallFunc_Array_Get_Item",
+       "CallFunc_Array_IsNotEmpty_ReturnValue",
+       "CallFunc_GetAllWidgetsOfClass_FoundWidgets",
+       "EntryPoint"
+      ],
       "child_properties": [
        "EntryPoint",
        "CallFunc_GetAllWidgetsOfClass_FoundWidgets",
@@ -123725,6 +123822,7 @@
         }
        ]
       },
+      "default_comparison_supported": true,
       "explicit_present_equals_default": 0,
       "omission_consistent_with_ctor_default": true
      }
@@ -123747,6 +123845,7 @@
        "distinct": 0,
        "top_values": []
       },
+      "default_comparison_supported": true,
       "explicit_present_equals_default": 0,
       "omission_consistent_with_ctor_default": true
      },
@@ -123783,6 +123882,7 @@
         }
        ]
       },
+      "default_comparison_supported": true,
       "explicit_present_equals_default": 0,
       "omission_consistent_with_ctor_default": true
      }
@@ -123826,6 +123926,7 @@
         }
        ]
       },
+      "default_comparison_supported": true,
       "explicit_present_equals_default": 0,
       "omission_consistent_with_ctor_default": true
      },
@@ -123862,6 +123963,7 @@
         }
        ]
       },
+      "default_comparison_supported": true,
       "explicit_present_equals_default": 0,
       "omission_consistent_with_ctor_default": true
      },
@@ -123882,6 +123984,7 @@
         }
        ]
       },
+      "default_comparison_supported": true,
       "explicit_present_equals_default": 0,
       "omission_consistent_with_ctor_default": true
      }
@@ -123925,6 +124028,7 @@
         }
        ]
       },
+      "default_comparison_supported": true,
       "explicit_present_equals_default": 0,
       "omission_consistent_with_ctor_default": true
      },
@@ -123961,6 +124065,7 @@
         }
        ]
       },
+      "default_comparison_supported": true,
       "explicit_present_equals_default": 0,
       "omission_consistent_with_ctor_default": true
      },
@@ -123997,6 +124102,7 @@
         }
        ]
       },
+      "default_comparison_supported": true,
       "explicit_present_equals_default": 0,
       "omission_consistent_with_ctor_default": true
      }
@@ -124040,6 +124146,7 @@
         }
        ]
       },
+      "default_comparison_supported": true,
       "explicit_present_equals_default": 0,
       "omission_consistent_with_ctor_default": true
      },
@@ -124055,6 +124162,7 @@
        "distinct": 0,
        "top_values": []
       },
+      "default_comparison_supported": true,
       "explicit_present_equals_default": 0,
       "omission_consistent_with_ctor_default": true
      }
@@ -124098,6 +124206,7 @@
         }
        ]
       },
+      "default_comparison_supported": true,
       "explicit_present_equals_default": 0,
       "omission_consistent_with_ctor_default": true
      },
@@ -124134,6 +124243,7 @@
         }
        ]
       },
+      "default_comparison_supported": true,
       "explicit_present_equals_default": 0,
       "omission_consistent_with_ctor_default": true
      }
@@ -124177,6 +124287,7 @@
         }
        ]
       },
+      "default_comparison_supported": true,
       "explicit_present_equals_default": 0,
       "omission_consistent_with_ctor_default": true
      },
@@ -124192,6 +124303,7 @@
        "distinct": 0,
        "top_values": []
       },
+      "default_comparison_supported": true,
       "explicit_present_equals_default": 0,
       "omission_consistent_with_ctor_default": true
      }
@@ -124235,6 +124347,7 @@
         }
        ]
       },
+      "default_comparison_supported": true,
       "explicit_present_equals_default": 0,
       "omission_consistent_with_ctor_default": true
      },
@@ -124250,6 +124363,7 @@
        "distinct": 0,
        "top_values": []
       },
+      "default_comparison_supported": true,
       "explicit_present_equals_default": 0,
       "omission_consistent_with_ctor_default": true
      }
@@ -124293,6 +124407,7 @@
         }
        ]
       },
+      "default_comparison_supported": true,
       "explicit_present_equals_default": 0,
       "omission_consistent_with_ctor_default": true
      },
@@ -124308,6 +124423,7 @@
        "distinct": 0,
        "top_values": []
       },
+      "default_comparison_supported": true,
       "explicit_present_equals_default": 0,
       "omission_consistent_with_ctor_default": true
      }
@@ -124351,6 +124467,7 @@
         }
        ]
       },
+      "default_comparison_supported": true,
       "explicit_present_equals_default": 0,
       "omission_consistent_with_ctor_default": true
      }
@@ -124373,6 +124490,7 @@
        "distinct": 0,
        "top_values": []
       },
+      "default_comparison_supported": true,
       "explicit_present_equals_default": 0,
       "omission_consistent_with_ctor_default": true
      }
@@ -124400,6 +124518,7 @@
         }
        ]
       },
+      "default_comparison_supported": true,
       "explicit_present_equals_default": 0,
       "omission_consistent_with_ctor_default": true
      }
@@ -124435,6 +124554,7 @@
         }
        ]
       },
+      "default_comparison_supported": true,
       "explicit_present_equals_default": 0,
       "omission_consistent_with_ctor_default": true
      },
@@ -124455,6 +124575,7 @@
         }
        ]
       },
+      "default_comparison_supported": true,
       "explicit_present_equals_default": 0,
       "omission_consistent_with_ctor_default": true
      },
@@ -124491,6 +124612,7 @@
         }
        ]
       },
+      "default_comparison_supported": true,
       "explicit_present_equals_default": 0,
       "omission_consistent_with_ctor_default": true
      }
@@ -124513,6 +124635,7 @@
        "distinct": 0,
        "top_values": []
       },
+      "default_comparison_supported": true,
       "explicit_present_equals_default": 0,
       "omission_consistent_with_ctor_default": true
      },
@@ -124549,6 +124672,7 @@
         }
        ]
       },
+      "default_comparison_supported": true,
       "explicit_present_equals_default": 0,
       "omission_consistent_with_ctor_default": true
      }
@@ -124592,6 +124716,7 @@
         }
        ]
       },
+      "default_comparison_supported": true,
       "explicit_present_equals_default": 0,
       "omission_consistent_with_ctor_default": true
      },
@@ -124612,6 +124737,7 @@
         }
        ]
       },
+      "default_comparison_supported": true,
       "explicit_present_equals_default": 0,
       "omission_consistent_with_ctor_default": true
      }
@@ -124655,6 +124781,7 @@
         }
        ]
       },
+      "default_comparison_supported": true,
       "explicit_present_equals_default": 0,
       "omission_consistent_with_ctor_default": true
      },
@@ -124670,7 +124797,8 @@
        "distinct": 0,
        "top_values": []
       },
-      "explicit_present_equals_default": 0,
+      "default_comparison_supported": false,
+      "explicit_present_equals_default": null,
       "omission_consistent_with_ctor_default": true
      },
      {
@@ -124690,6 +124818,7 @@
         }
        ]
       },
+      "default_comparison_supported": true,
       "explicit_present_equals_default": 0,
       "omission_consistent_with_ctor_default": true
      }
@@ -124725,6 +124854,7 @@
         }
        ]
       },
+      "default_comparison_supported": true,
       "explicit_present_equals_default": 0,
       "omission_consistent_with_ctor_default": true
      },
@@ -124745,6 +124875,7 @@
         }
        ]
       },
+      "default_comparison_supported": true,
       "explicit_present_equals_default": 0,
       "omission_consistent_with_ctor_default": true
      }
@@ -124784,6 +124915,7 @@
         }
        ]
       },
+      "default_comparison_supported": true,
       "explicit_present_equals_default": 0,
       "omission_consistent_with_ctor_default": true
      },
@@ -124812,6 +124944,7 @@
         }
        ]
       },
+      "default_comparison_supported": true,
       "explicit_present_equals_default": 0,
       "omission_consistent_with_ctor_default": true
      },
@@ -124832,6 +124965,7 @@
         }
        ]
       },
+      "default_comparison_supported": true,
       "explicit_present_equals_default": 0,
       "omission_consistent_with_ctor_default": true
      }
@@ -126934,8 +127068,13 @@
     "outer_export_index": 79,
     "case_count": 2,
     "has_result_index_condition": true,
+    "has_other_condition": false,
     "has_default_case_without_conditions": true,
+    "default_case_export_indices": [
+     42
+    ],
     "mixes_result_index_with_other_conditions": false,
+    "pattern": "result_index_with_default",
     "cases": [
      {
       "case_export_index": 41,
@@ -126962,7 +127101,7 @@
       "commands_count": 41
      }
     ],
-    "evidence_note": "Switch iterates Cases in authored order and invokes 0x14448e290 on each Case.Conditions; r02 inferred 'first matching case wins, empty condition list = default' and these are the concrete scripts that exercise mixed ResultIndex + BCS conditions or ResultIndex + default."
+    "evidence_note": "Switch iterates Cases in authored order and invokes 0x14448e290 on each Case.Conditions; r02 inferred 'first matching case wins, empty condition list = default' and these are the concrete scripts that exercise mixed ResultIndex + BCS conditions, ResultIndex + default, or BCS-only multi-condition defaults. 0x14448e290 is not yet decompiled, so condition evaluation details remain inferred."
    },
    {
     "script": "Event/EVENT_230/CS_EVENT_230_00",
@@ -126971,8 +127110,13 @@
     "outer_export_index": 141,
     "case_count": 2,
     "has_result_index_condition": true,
+    "has_other_condition": false,
     "has_default_case_without_conditions": true,
+    "default_case_export_indices": [
+     59
+    ],
     "mixes_result_index_with_other_conditions": false,
+    "pattern": "result_index_with_default",
     "cases": [
      {
       "case_export_index": 58,
@@ -126999,7 +127143,7 @@
       "commands_count": 9
      }
     ],
-    "evidence_note": "Switch iterates Cases in authored order and invokes 0x14448e290 on each Case.Conditions; r02 inferred 'first matching case wins, empty condition list = default' and these are the concrete scripts that exercise mixed ResultIndex + BCS conditions or ResultIndex + default."
+    "evidence_note": "Switch iterates Cases in authored order and invokes 0x14448e290 on each Case.Conditions; r02 inferred 'first matching case wins, empty condition list = default' and these are the concrete scripts that exercise mixed ResultIndex + BCS conditions, ResultIndex + default, or BCS-only multi-condition defaults. 0x14448e290 is not yet decompiled, so condition evaluation details remain inferred."
    },
    {
     "script": "Search/CS_Search_FamTalk_Normal",
@@ -127008,8 +127152,13 @@
     "outer_export_index": 320,
     "case_count": 5,
     "has_result_index_condition": false,
+    "has_other_condition": true,
     "has_default_case_without_conditions": true,
-    "mixes_result_index_with_other_conditions": true,
+    "default_case_export_indices": [
+     160
+    ],
+    "mixes_result_index_with_other_conditions": false,
+    "pattern": "other_conditions_with_default",
     "cases": [
      {
       "case_export_index": 156,
@@ -127090,7 +127239,7 @@
       "commands_count": 1
      }
     ],
-    "evidence_note": "Switch iterates Cases in authored order and invokes 0x14448e290 on each Case.Conditions; r02 inferred 'first matching case wins, empty condition list = default' and these are the concrete scripts that exercise mixed ResultIndex + BCS conditions or ResultIndex + default."
+    "evidence_note": "Switch iterates Cases in authored order and invokes 0x14448e290 on each Case.Conditions; r02 inferred 'first matching case wins, empty condition list = default' and these are the concrete scripts that exercise mixed ResultIndex + BCS conditions, ResultIndex + default, or BCS-only multi-condition defaults. 0x14448e290 is not yet decompiled, so condition evaluation details remain inferred."
    },
    {
     "script": "Search/CS_Search_FamTalk_Normal",
@@ -127099,8 +127248,13 @@
     "outer_export_index": 320,
     "case_count": 5,
     "has_result_index_condition": false,
+    "has_other_condition": true,
     "has_default_case_without_conditions": true,
-    "mixes_result_index_with_other_conditions": true,
+    "default_case_export_indices": [
+     189
+    ],
+    "mixes_result_index_with_other_conditions": false,
+    "pattern": "other_conditions_with_default",
     "cases": [
      {
       "case_export_index": 161,
@@ -127187,7 +127341,7 @@
       "commands_count": 2
      }
     ],
-    "evidence_note": "Switch iterates Cases in authored order and invokes 0x14448e290 on each Case.Conditions; r02 inferred 'first matching case wins, empty condition list = default' and these are the concrete scripts that exercise mixed ResultIndex + BCS conditions or ResultIndex + default."
+    "evidence_note": "Switch iterates Cases in authored order and invokes 0x14448e290 on each Case.Conditions; r02 inferred 'first matching case wins, empty condition list = default' and these are the concrete scripts that exercise mixed ResultIndex + BCS conditions, ResultIndex + default, or BCS-only multi-condition defaults. 0x14448e290 is not yet decompiled, so condition evaluation details remain inferred."
    },
    {
     "script": "Search/CS_Search_FamTalk_Normal",
@@ -127196,8 +127350,11 @@
     "outer_export_index": 161,
     "case_count": 7,
     "has_result_index_condition": true,
+    "has_other_condition": true,
     "has_default_case_without_conditions": false,
+    "default_case_export_indices": [],
     "mixes_result_index_with_other_conditions": true,
+    "pattern": "mixed_result_index_and_other_conditions",
     "cases": [
      {
       "case_export_index": 162,
@@ -127315,7 +127472,7 @@
       "commands_count": 1
      }
     ],
-    "evidence_note": "Switch iterates Cases in authored order and invokes 0x14448e290 on each Case.Conditions; r02 inferred 'first matching case wins, empty condition list = default' and these are the concrete scripts that exercise mixed ResultIndex + BCS conditions or ResultIndex + default."
+    "evidence_note": "Switch iterates Cases in authored order and invokes 0x14448e290 on each Case.Conditions; r02 inferred 'first matching case wins, empty condition list = default' and these are the concrete scripts that exercise mixed ResultIndex + BCS conditions, ResultIndex + default, or BCS-only multi-condition defaults. 0x14448e290 is not yet decompiled, so condition evaluation details remain inferred."
    },
    {
     "script": "Search/CS_Search_FamTalk_Normal",
@@ -127324,8 +127481,11 @@
     "outer_export_index": 169,
     "case_count": 6,
     "has_result_index_condition": true,
+    "has_other_condition": true,
     "has_default_case_without_conditions": false,
+    "default_case_export_indices": [],
     "mixes_result_index_with_other_conditions": true,
+    "pattern": "mixed_result_index_and_other_conditions",
     "cases": [
      {
       "case_export_index": 170,
@@ -127427,7 +127587,7 @@
       "commands_count": 1
      }
     ],
-    "evidence_note": "Switch iterates Cases in authored order and invokes 0x14448e290 on each Case.Conditions; r02 inferred 'first matching case wins, empty condition list = default' and these are the concrete scripts that exercise mixed ResultIndex + BCS conditions or ResultIndex + default."
+    "evidence_note": "Switch iterates Cases in authored order and invokes 0x14448e290 on each Case.Conditions; r02 inferred 'first matching case wins, empty condition list = default' and these are the concrete scripts that exercise mixed ResultIndex + BCS conditions, ResultIndex + default, or BCS-only multi-condition defaults. 0x14448e290 is not yet decompiled, so condition evaluation details remain inferred."
    },
    {
     "script": "Search/CS_Search_FamTalk_Normal",
@@ -127436,8 +127596,11 @@
     "outer_export_index": 176,
     "case_count": 6,
     "has_result_index_condition": true,
+    "has_other_condition": true,
     "has_default_case_without_conditions": false,
+    "default_case_export_indices": [],
     "mixes_result_index_with_other_conditions": true,
+    "pattern": "mixed_result_index_and_other_conditions",
     "cases": [
      {
       "case_export_index": 177,
@@ -127539,7 +127702,7 @@
       "commands_count": 1
      }
     ],
-    "evidence_note": "Switch iterates Cases in authored order and invokes 0x14448e290 on each Case.Conditions; r02 inferred 'first matching case wins, empty condition list = default' and these are the concrete scripts that exercise mixed ResultIndex + BCS conditions or ResultIndex + default."
+    "evidence_note": "Switch iterates Cases in authored order and invokes 0x14448e290 on each Case.Conditions; r02 inferred 'first matching case wins, empty condition list = default' and these are the concrete scripts that exercise mixed ResultIndex + BCS conditions, ResultIndex + default, or BCS-only multi-condition defaults. 0x14448e290 is not yet decompiled, so condition evaluation details remain inferred."
    },
    {
     "script": "Search/CS_Search_FamTalk_Normal",
@@ -127548,8 +127711,11 @@
     "outer_export_index": 183,
     "case_count": 5,
     "has_result_index_condition": true,
+    "has_other_condition": true,
     "has_default_case_without_conditions": false,
+    "default_case_export_indices": [],
     "mixes_result_index_with_other_conditions": true,
+    "pattern": "mixed_result_index_and_other_conditions",
     "cases": [
      {
       "case_export_index": 184,
@@ -127635,7 +127801,163 @@
       "commands_count": 1
      }
     ],
-    "evidence_note": "Switch iterates Cases in authored order and invokes 0x14448e290 on each Case.Conditions; r02 inferred 'first matching case wins, empty condition list = default' and these are the concrete scripts that exercise mixed ResultIndex + BCS conditions or ResultIndex + default."
+    "evidence_note": "Switch iterates Cases in authored order and invokes 0x14448e290 on each Case.Conditions; r02 inferred 'first matching case wins, empty condition list = default' and these are the concrete scripts that exercise mixed ResultIndex + BCS conditions, ResultIndex + default, or BCS-only multi-condition defaults. 0x14448e290 is not yet decompiled, so condition evaluation details remain inferred."
+   },
+   {
+    "script": "Search/CS_Search_FamTalk_Normal",
+    "switch_export_index": 269,
+    "top_level_order": null,
+    "outer_export_index": 189,
+    "case_count": 3,
+    "has_result_index_condition": true,
+    "has_other_condition": false,
+    "has_default_case_without_conditions": false,
+    "default_case_export_indices": [],
+    "mixes_result_index_with_other_conditions": false,
+    "pattern": "result_index_only",
+    "cases": [
+     {
+      "case_export_index": 190,
+      "conditions_present": true,
+      "condition_count": 1,
+      "conditions": [
+       {
+        "class_name": "CBS_Condition_ResultIndex",
+        "export_index": 312,
+        "properties": {}
+       }
+      ],
+      "commands_present": true,
+      "commands_count": 6
+     },
+     {
+      "case_export_index": 191,
+      "conditions_present": true,
+      "condition_count": 1,
+      "conditions": [
+       {
+        "class_name": "CBS_Condition_ResultIndex",
+        "export_index": 313,
+        "properties": {
+         "Value": 2
+        }
+       }
+      ],
+      "commands_present": true,
+      "commands_count": 9
+     },
+     {
+      "case_export_index": 192,
+      "conditions_present": true,
+      "condition_count": 1,
+      "conditions": [
+       {
+        "class_name": "CBS_Condition_ResultIndex",
+        "export_index": 314,
+        "properties": {
+         "Value": 3
+        }
+       }
+      ],
+      "commands_present": true,
+      "commands_count": 5
+     }
+    ],
+    "evidence_note": "Switch iterates Cases in authored order and invokes 0x14448e290 on each Case.Conditions; r02 inferred 'first matching case wins, empty condition list = default' and these are the concrete scripts that exercise mixed ResultIndex + BCS conditions, ResultIndex + default, or BCS-only multi-condition defaults. 0x14448e290 is not yet decompiled, so condition evaluation details remain inferred."
+   },
+   {
+    "script": "Search/CS_Search_FamTalk_Normal",
+    "switch_export_index": 270,
+    "top_level_order": 23,
+    "outer_export_index": 320,
+    "case_count": 5,
+    "has_result_index_condition": true,
+    "has_other_condition": false,
+    "has_default_case_without_conditions": false,
+    "default_case_export_indices": [],
+    "mixes_result_index_with_other_conditions": false,
+    "pattern": "result_index_only",
+    "cases": [
+     {
+      "case_export_index": 193,
+      "conditions_present": true,
+      "condition_count": 1,
+      "conditions": [
+       {
+        "class_name": "CBS_Condition_ResultIndex",
+        "export_index": 315,
+        "properties": {}
+       }
+      ],
+      "commands_present": true,
+      "commands_count": 1
+     },
+     {
+      "case_export_index": 194,
+      "conditions_present": true,
+      "condition_count": 1,
+      "conditions": [
+       {
+        "class_name": "CBS_Condition_ResultIndex",
+        "export_index": 316,
+        "properties": {
+         "Value": 2
+        }
+       }
+      ],
+      "commands_present": true,
+      "commands_count": 1
+     },
+     {
+      "case_export_index": 195,
+      "conditions_present": true,
+      "condition_count": 1,
+      "conditions": [
+       {
+        "class_name": "CBS_Condition_ResultIndex",
+        "export_index": 317,
+        "properties": {
+         "Value": 3
+        }
+       }
+      ],
+      "commands_present": true,
+      "commands_count": 1
+     },
+     {
+      "case_export_index": 196,
+      "conditions_present": true,
+      "condition_count": 1,
+      "conditions": [
+       {
+        "class_name": "CBS_Condition_ResultIndex",
+        "export_index": 318,
+        "properties": {
+         "Value": 4
+        }
+       }
+      ],
+      "commands_present": true,
+      "commands_count": 1
+     },
+     {
+      "case_export_index": 197,
+      "conditions_present": true,
+      "condition_count": 1,
+      "conditions": [
+       {
+        "class_name": "CBS_Condition_ResultIndex",
+        "export_index": 319,
+        "properties": {
+         "Value": 5
+        }
+       }
+      ],
+      "commands_present": true,
+      "commands_count": 1
+     }
+    ],
+    "evidence_note": "Switch iterates Cases in authored order and invokes 0x14448e290 on each Case.Conditions; r02 inferred 'first matching case wins, empty condition list = default' and these are the concrete scripts that exercise mixed ResultIndex + BCS conditions, ResultIndex + default, or BCS-only multi-condition defaults. 0x14448e290 is not yet decompiled, so condition evaluation details remain inferred."
    }
   ],
   "backward_jumps": [
