@@ -1,0 +1,279 @@
+{
+ "schema": "dgps4.agent26.p49_verification/1",
+ "generated_utc": "2026-12-30T12:00:51.133Z",
+ "bundle": "C:\\dgps4-a26\\repo\\analysis\\rev\\captures\\p49_agent26",
+ "ok": true,
+ "manifest_sha256": "e262ff9217e29419415e104eb9ca0a68581e1b9c2cc6905d9bb04851f63ecd93",
+ "curated_count": 11,
+ "distinct_states": 11,
+ "distinct_frame_sha256": 11,
+ "max_shot_bytes": 759107,
+ "total_png_bytes": 5590536,
+ "states": [
+  "deception_cards",
+  "explore_after_settings",
+  "explore_walk_spot",
+  "ingame_settings_general",
+  "ingame_settings_language",
+  "ingame_settings_sound",
+  "post_round_exploration",
+  "post_round_pause_menu",
+  "title_after_return",
+  "title_main_menu_continue_lit",
+  "to_title_confirm"
+ ],
+ "errors": [],
+ "shots": [
+  {
+   "name": "title_continue",
+   "ok": true,
+   "errors": [],
+   "nearest": "139_title_after_save_b.png",
+   "nearest_score": 0.090093,
+   "match": true,
+   "segments": "boot_title"
+  },
+  {
+   "name": "continue_explore",
+   "ok": true,
+   "errors": [],
+   "nearest": "142_continue_load3.png",
+   "nearest_score": 0.038981,
+   "match": true,
+   "segments": "search"
+  },
+  {
+   "name": "postround_pause",
+   "ok": true,
+   "errors": [],
+   "nearest": "127_ingame_pause4.png",
+   "nearest_score": 0.004938,
+   "match": true,
+   "segments": "pause_settings"
+  },
+  {
+   "name": "settings_general",
+   "ok": true,
+   "errors": [],
+   "nearest": "129_ingame_settings2.png",
+   "nearest_score": 0.01466,
+   "match": true,
+   "segments": "pause_settings"
+  },
+  {
+   "name": "settings_sound",
+   "ok": true,
+   "errors": [],
+   "nearest": "129_ingame_settings2.png",
+   "nearest_score": 0.0,
+   "match": null,
+   "segments": "pause_settings"
+  },
+  {
+   "name": "settings_language",
+   "ok": true,
+   "errors": [],
+   "nearest": "012_settings_language.png",
+   "nearest_score": 0.037809,
+   "match": true,
+   "segments": "pause_settings"
+  },
+  {
+   "name": "explore_after_settings",
+   "ok": true,
+   "errors": [],
+   "nearest": "142_continue_load3.png",
+   "nearest_score": 0.053364,
+   "match": true,
+   "segments": "search"
+  },
+  {
+   "name": "postround_deception_cards",
+   "ok": true,
+   "errors": [],
+   "nearest": "144_deception_click_b.png",
+   "nearest_score": 0.005617,
+   "match": true,
+   "segments": "pause_settings"
+  },
+  {
+   "name": "title_confirm",
+   "ok": true,
+   "errors": [],
+   "nearest": "137_to_title_dlg_b.png",
+   "nearest_score": 0.000926,
+   "match": true,
+   "segments": "pause_settings"
+  },
+  {
+   "name": "title_after_return",
+   "ok": true,
+   "errors": [],
+   "nearest": "139_title_after_save_b.png",
+   "nearest_score": 0.063827,
+   "match": true,
+   "segments": "title"
+  },
+  {
+   "name": "explore_walk_spot",
+   "ok": true,
+   "errors": [],
+   "nearest": "149_explore_w3.png",
+   "nearest_score": 0.015185,
+   "match": true,
+   "segments": "search"
+  }
+ ],
+ "checks": [
+  {
+   "check": "manifest_present",
+   "ok": true,
+   "detail": "C:\\dgps4-a26\\repo\\analysis\\rev\\captures\\p49_agent26\\manifest.json"
+  },
+  {
+   "check": "manifest_schema",
+   "ok": true,
+   "detail": "dgps4.agent26.p49_bundle/1"
+  },
+  {
+   "check": "no_raw_or_binary_assets",
+   "ok": true,
+   "detail": "files=32"
+  },
+  {
+   "check": "bundle_extensions_text_only",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "check": "trace_present",
+   "ok": true,
+   "detail": "trace.jsonl"
+  },
+  {
+   "check": "trace_sha256",
+   "ok": true,
+   "detail": "sha256=ff4b61e87664d212..."
+  },
+  {
+   "check": "trace_records_count",
+   "ok": true,
+   "detail": "actual=337 manifest=337"
+  },
+  {
+   "check": "trace_seq_contiguous",
+   "ok": true,
+   "detail": "first=1 last=337 n=337"
+  },
+  {
+   "check": "trace_session_start",
+   "ok": true,
+   "detail": "count=2"
+  },
+  {
+   "check": "trace_session_exe_sha",
+   "ok": true,
+   "detail": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+  },
+  {
+   "check": "trace_session_mode_interactive",
+   "ok": true,
+   "detail": "None,interactive"
+  },
+  {
+   "check": "trace_inputs_sendinput_only",
+   "ok": true,
+   "detail": "inputs=34 modes=['sendinput']"
+  },
+  {
+   "check": "trace_inputs_have_hwnd",
+   "ok": true,
+   "detail": "hwnds=[131702]"
+  },
+  {
+   "check": "trace_has_screenshots",
+   "ok": true,
+   "detail": "trace_shots=50 curated=11"
+  },
+  {
+   "check": "golden_refs_present",
+   "ok": true,
+   "detail": "golden_refs_p02_4x4.json"
+  },
+  {
+   "check": "golden_refs_count",
+   "ok": true,
+   "detail": "count=32 refs=32"
+  },
+  {
+   "check": "golden_refs_sha256",
+   "ok": true,
+   "detail": "golden_refs_p02_4x4.json"
+  },
+  {
+   "check": "golden_refs_sigs_valid",
+   "ok": true,
+   "detail": "valid=32"
+  },
+  {
+   "check": "all_shots_verified",
+   "ok": true,
+   "detail": "verified=11/11"
+  },
+  {
+   "check": "curated_count_ge_6",
+   "ok": true,
+   "detail": "curated=11"
+  },
+  {
+   "check": "distinct_states_ge_6",
+   "ok": true,
+   "detail": "states=11"
+  },
+  {
+   "check": "distinct_frames",
+   "ok": true,
+   "detail": "distinct=11/11"
+  },
+  {
+   "check": "manifest_counts_consistent",
+   "ok": true,
+   "detail": "curated_count=11"
+  },
+  {
+   "check": "required_states_covered",
+   "ok": true,
+   "detail": "states=11"
+  },
+  {
+   "check": "driver_log_present",
+   "ok": true,
+   "detail": "driver_log.jsonl"
+  },
+  {
+   "check": "driver_log_sha256",
+   "ok": true,
+   "detail": "sha256=438eb940fb4be669..."
+  },
+  {
+   "check": "driver_state_present",
+   "ok": true,
+   "detail": "driver_state.json"
+  },
+  {
+   "check": "driver_state_sha256",
+   "ok": true,
+   "detail": "sha256=7f0282c3d7e867e0..."
+  },
+  {
+   "check": "driver_state_curated_matches_manifest",
+   "ok": true,
+   "detail": "state_curated=11 manifest=11"
+  },
+  {
+   "check": "driver_state_status_ok",
+   "ok": true,
+   "detail": "status=ok error=None"
+  }
+ ]
+}

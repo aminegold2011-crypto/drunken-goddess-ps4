@@ -1,0 +1,585 @@
+{
+  "schema": "dgps4.agent26.p49_postround_state/1",
+  "created_utc": "2026-12-30T11:46:19.134Z",
+  "stages": {
+    "boot_title": {
+      "done_utc": "2026-12-30T11:50:58.677Z"
+    },
+    "continue_explore": {
+      "done_utc": "2026-12-30T11:51:23.973Z"
+    },
+    "pause_settings": {
+      "done_utc": "2026-12-30T11:53:37.039Z"
+    },
+    "title_roundtrip": {
+      "done_utc": "2026-12-30T11:56:37.072Z"
+    },
+    "search_approach": {
+      "done_utc": "2026-12-30T11:59:05.033Z"
+    }
+  },
+  "curated": [
+    {
+      "name": "title_continue",
+      "segment": "boot_title",
+      "state": "title_main_menu_continue_lit",
+      "description": "Title screen after boot with Continue enabled (post-round autosave present); golden 139_title_after_save_b",
+      "tag": "boot_wait_15",
+      "file": "shots/015_boot_wait_15.png",
+      "sha256": "20fc922e913c0350ac293b61273db0a93e4a7b322e5c2761c262d63394a7114e",
+      "bytes": 594184,
+      "width": 960,
+      "height": 540,
+      "stats": {
+        "mean_luma": 41.576,
+        "std_luma": 35.538,
+        "lit_ratio": 0.68546
+      },
+      "nearest": "139_title_after_save_b.png",
+      "nearest_score": 0.090093,
+      "grid_mad": 3.562,
+      "golden_reference": "139_title_after_save_b.png",
+      "match": true,
+      "top5": [
+        {
+          "ref": "139_title_after_save_b.png",
+          "score": 0.090093,
+          "mad": 3.562
+        },
+        {
+          "ref": "006_video_05.png",
+          "score": 0.113827,
+          "mad": 4.819
+        },
+        {
+          "ref": "144_deception_click_b.png",
+          "score": 0.464877,
+          "mad": 16.391
+        },
+        {
+          "ref": "127_ingame_pause4.png",
+          "score": 0.482191,
+          "mad": 21.637
+        },
+        {
+          "ref": "012_settings_language.png",
+          "score": 0.498519,
+          "mad": 18.952
+        }
+      ]
+    },
+    {
+      "name": "continue_explore",
+      "segment": "search",
+      "state": "post_round_exploration",
+      "description": "Continue from post-round autosave -> post-round exploration",
+      "tag": "continue_wait_2",
+      "file": "shots/017_continue_wait_2.png",
+      "sha256": "6124c5b3fc5c871167e979e7ad01ac5aa3970e85140a4edc6988385951bc4339",
+      "bytes": 693557,
+      "width": 960,
+      "height": 540,
+      "stats": {
+        "mean_luma": 38.351,
+        "std_luma": 50.106,
+        "lit_ratio": 0.41975
+      },
+      "nearest": "142_continue_load3.png",
+      "nearest_score": 0.038981,
+      "grid_mad": 3.958,
+      "golden_reference": "142_continue_load3.png",
+      "match": true,
+      "top5": [
+        {
+          "ref": "142_continue_load3.png",
+          "score": 0.038981,
+          "mad": 3.958
+        },
+        {
+          "ref": "005_after_splash_wait2.png",
+          "score": 0.501296,
+          "mad": 20.789
+        },
+        {
+          "ref": "149_explore_w3.png",
+          "score": 0.558148,
+          "mad": 21.603
+        },
+        {
+          "ref": "157_search_talk_c4.png",
+          "score": 0.574012,
+          "mad": 22.118
+        },
+        {
+          "ref": "006_video_05.png",
+          "score": 0.621296,
+          "mad": 27.503
+        }
+      ]
+    },
+    {
+      "name": "postround_pause",
+      "segment": "pause_settings",
+      "state": "post_round_pause_menu",
+      "description": "In-game pause menu opened from post-round exploration (Level 1 Round 2)",
+      "tag": "pause_open_wait_2",
+      "file": "shots/020_pause_open_wait_2.png",
+      "sha256": "bf13be6e561b79c69dafd2fbe85486b810d1b477f4cc0798afae03958d05e84b",
+      "bytes": 418818,
+      "width": 960,
+      "height": 540,
+      "stats": {
+        "mean_luma": 40.43,
+        "std_luma": 44.112,
+        "lit_ratio": 0.56943
+      },
+      "nearest": "127_ingame_pause4.png",
+      "nearest_score": 0.004938,
+      "grid_mad": 0.461,
+      "golden_reference": "127_ingame_pause4.png",
+      "match": true,
+      "top5": [
+        {
+          "ref": "127_ingame_pause4.png",
+          "score": 0.004938,
+          "mad": 0.461
+        },
+        {
+          "ref": "012_settings_language.png",
+          "score": 0.281265,
+          "mad": 18.427
+        },
+        {
+          "ref": "144_deception_click_b.png",
+          "score": 0.305309,
+          "mad": 13.549
+        },
+        {
+          "ref": "129_ingame_settings2.png",
+          "score": 0.378765,
+          "mad": 22.673
+        },
+        {
+          "ref": "010_settings_from_title.png",
+          "score": 0.393889,
+          "mad": 22.49
+        }
+      ]
+    },
+    {
+      "name": "settings_general",
+      "segment": "pause_settings",
+      "state": "ingame_settings_general",
+      "description": "In-game Settings General tab opened from post-round pause menu",
+      "tag": "settings_gen_1",
+      "file": "shots/021_settings_gen_1.png",
+      "sha256": "3379d8a6119f5cf3087eab717e46613756387bcf466a68f89e49055d85445cc4",
+      "bytes": 360321,
+      "width": 960,
+      "height": 540,
+      "stats": {
+        "mean_luma": 34.112,
+        "std_luma": 45.408,
+        "lit_ratio": 0.42646
+      },
+      "nearest": "129_ingame_settings2.png",
+      "nearest_score": 0.01466,
+      "grid_mad": 0.476,
+      "golden_reference": "129_ingame_settings2.png",
+      "match": true,
+      "top5": [
+        {
+          "ref": "129_ingame_settings2.png",
+          "score": 0.01466,
+          "mad": 0.476
+        },
+        {
+          "ref": "010_settings_from_title.png",
+          "score": 0.040123,
+          "mad": 1.349
+        },
+        {
+          "ref": "012_settings_language.png",
+          "score": 0.310093,
+          "mad": 9.893
+        },
+        {
+          "ref": "127_ingame_pause4.png",
+          "score": 0.370895,
+          "mad": 22.783
+        },
+        {
+          "ref": "121_after_level_ok2.png",
+          "score": 0.399414,
+          "mad": 19.847
+        }
+      ]
+    },
+    {
+      "name": "settings_sound",
+      "segment": "pause_settings",
+      "state": "ingame_settings_sound",
+      "description": "In-game Settings Sound tab (live-only frame; no curated p02 golden reference)",
+      "tag": "settings_sound",
+      "file": "shots/022_settings_sound.png",
+      "sha256": "27812c3b7ece73350830f2bd5acdb8c2ba2a6e566d3627acadd5055c2058fce1",
+      "bytes": 360529,
+      "width": 960,
+      "height": 540,
+      "stats": {
+        "mean_luma": 34.106,
+        "std_luma": 45.366,
+        "lit_ratio": 0.42645
+      },
+      "nearest": "129_ingame_settings2.png",
+      "nearest_score": 0.0,
+      "grid_mad": 0.163,
+      "golden_reference": null,
+      "match": null,
+      "top5": [
+        {
+          "ref": "129_ingame_settings2.png",
+          "score": 0.0,
+          "mad": 0.163
+        },
+        {
+          "ref": "010_settings_from_title.png",
+          "score": 0.054846,
+          "mad": 1.65
+        },
+        {
+          "ref": "012_settings_language.png",
+          "score": 0.316543,
+          "mad": 9.887
+        },
+        {
+          "ref": "127_ingame_pause4.png",
+          "score": 0.378889,
+          "mad": 22.717
+        },
+        {
+          "ref": "121_after_level_ok2.png",
+          "score": 0.396667,
+          "mad": 19.9
+        }
+      ]
+    },
+    {
+      "name": "settings_language",
+      "segment": "pause_settings",
+      "state": "ingame_settings_language",
+      "description": "In-game Settings Language tab (15 languages; English selected)",
+      "tag": "settings_lang_2",
+      "file": "shots/024_settings_lang_2.png",
+      "sha256": "25cd4c46997bcb30c94299bd67e4328cda6cfc14b3af2d9a05074b77d15d64b8",
+      "bytes": 428557,
+      "width": 960,
+      "height": 540,
+      "stats": {
+        "mean_luma": 40.816,
+        "std_luma": 39.785,
+        "lit_ratio": 0.59481
+      },
+      "nearest": "012_settings_language.png",
+      "nearest_score": 0.037809,
+      "grid_mad": 1.298,
+      "golden_reference": "012_settings_language.png",
+      "match": true,
+      "top5": [
+        {
+          "ref": "012_settings_language.png",
+          "score": 0.037809,
+          "mad": 1.298
+        },
+        {
+          "ref": "127_ingame_pause4.png",
+          "score": 0.258827,
+          "mad": 18.463
+        },
+        {
+          "ref": "129_ingame_settings2.png",
+          "score": 0.279136,
+          "mad": 9.213
+        },
+        {
+          "ref": "144_deception_click_b.png",
+          "score": 0.305586,
+          "mad": 11.297
+        },
+        {
+          "ref": "010_settings_from_title.png",
+          "score": 0.313426,
+          "mad": 10.043
+        }
+      ]
+    },
+    {
+      "name": "explore_after_settings",
+      "segment": "search",
+      "state": "explore_after_settings",
+      "description": "Post-round exploration resumed after closing pause/settings",
+      "tag": "pause_closed_2",
+      "file": "shots/027_pause_closed_2.png",
+      "sha256": "9360d7081ce473bb177fcf1d39e98776ac0417c33ded9cfae081ab10add0088a",
+      "bytes": 759107,
+      "width": 960,
+      "height": 540,
+      "stats": {
+        "mean_luma": 35.246,
+        "std_luma": 46.304,
+        "lit_ratio": 0.41519
+      },
+      "nearest": "142_continue_load3.png",
+      "nearest_score": 0.053364,
+      "grid_mad": 3.792,
+      "golden_reference": "142_continue_load3.png",
+      "match": true,
+      "top5": [
+        {
+          "ref": "142_continue_load3.png",
+          "score": 0.053364,
+          "mad": 3.792
+        },
+        {
+          "ref": "005_after_splash_wait2.png",
+          "score": 0.488796,
+          "mad": 18.498
+        },
+        {
+          "ref": "149_explore_w3.png",
+          "score": 0.525123,
+          "mad": 19.237
+        },
+        {
+          "ref": "157_search_talk_c4.png",
+          "score": 0.552469,
+          "mad": 21.089
+        },
+        {
+          "ref": "144_deception_click_b.png",
+          "score": 0.633735,
+          "mad": 19.895
+        }
+      ]
+    },
+    {
+      "name": "postround_deception_cards",
+      "segment": "pause_settings",
+      "state": "deception_cards",
+      "description": "Drunken Deception card collection opened from post-round pause menu",
+      "tag": "postround_deception_1",
+      "file": "shots/031_postround_deception_1.png",
+      "sha256": "0e242e0172a6f9ceb66bb524e1672e3ea95b7ad69058ba968c257683249b82ad",
+      "bytes": 490725,
+      "width": 960,
+      "height": 540,
+      "stats": {
+        "mean_luma": 36.817,
+        "std_luma": 28.033,
+        "lit_ratio": 0.59007
+      },
+      "nearest": "144_deception_click_b.png",
+      "nearest_score": 0.005617,
+      "grid_mad": 0.029,
+      "golden_reference": "144_deception_click_b.png",
+      "match": true,
+      "top5": [
+        {
+          "ref": "144_deception_click_b.png",
+          "score": 0.005617,
+          "mad": 0.029
+        },
+        {
+          "ref": "127_ingame_pause4.png",
+          "score": 0.3,
+          "mad": 13.375
+        },
+        {
+          "ref": "012_settings_language.png",
+          "score": 0.32034,
+          "mad": 11.596
+        },
+        {
+          "ref": "129_ingame_settings2.png",
+          "score": 0.407068,
+          "mad": 14.25
+        },
+        {
+          "ref": "010_settings_from_title.png",
+          "score": 0.423765,
+          "mad": 14.409
+        }
+      ]
+    },
+    {
+      "name": "title_confirm",
+      "segment": "pause_settings",
+      "state": "to_title_confirm",
+      "description": "Title Screen confirm dialog: Return to the title screen? The current round will not be saved",
+      "tag": "totitle_2",
+      "file": "shots/035_totitle_2.png",
+      "sha256": "b235910a2d2e3c6c011201ea8ae230d5b99f5c7c82fe977687cf2b2d62e9e202",
+      "bytes": 174261,
+      "width": 960,
+      "height": 540,
+      "stats": {
+        "mean_luma": 12.265,
+        "std_luma": 31.444,
+        "lit_ratio": 0.1113
+      },
+      "nearest": "137_to_title_dlg_b.png",
+      "nearest_score": 0.000926,
+      "grid_mad": 0.036,
+      "golden_reference": "137_to_title_dlg_b.png",
+      "match": true,
+      "top5": [
+        {
+          "ref": "137_to_title_dlg_b.png",
+          "score": 0.000926,
+          "mad": 0.036
+        },
+        {
+          "ref": "021_after_skip_story.png",
+          "score": 0.074784,
+          "mad": 3.473
+        },
+        {
+          "ref": "118_after_fade.png",
+          "score": 0.153333,
+          "mad": 7.724
+        },
+        {
+          "ref": "001_probe_01.png",
+          "score": 0.168086,
+          "mad": 12.408
+        },
+        {
+          "ref": "141_continue_load2.png",
+          "score": 0.178951,
+          "mad": 14.056
+        }
+      ]
+    },
+    {
+      "name": "title_after_return",
+      "segment": "title",
+      "state": "title_after_return",
+      "description": "Title after YES on return-to-title confirm; Continue lit (post-round autosave)",
+      "tag": "title_return_1",
+      "file": "shots/036_title_return_1.png",
+      "sha256": "760584c24ddb286ef1f6a3b57716d4a459eeb47736ddbf0714c604ce16466aa5",
+      "bytes": 554167,
+      "width": 960,
+      "height": 540,
+      "stats": {
+        "mean_luma": 39.961,
+        "std_luma": 34.048,
+        "lit_ratio": 0.68782
+      },
+      "nearest": "139_title_after_save_b.png",
+      "nearest_score": 0.063827,
+      "grid_mad": 3.087,
+      "golden_reference": "139_title_after_save_b.png",
+      "match": true,
+      "top5": [
+        {
+          "ref": "139_title_after_save_b.png",
+          "score": 0.063827,
+          "mad": 3.087
+        },
+        {
+          "ref": "006_video_05.png",
+          "score": 0.077253,
+          "mad": 3.526
+        },
+        {
+          "ref": "144_deception_click_b.png",
+          "score": 0.462531,
+          "mad": 15.574
+        },
+        {
+          "ref": "127_ingame_pause4.png",
+          "score": 0.480123,
+          "mad": 20.612
+        },
+        {
+          "ref": "012_settings_language.png",
+          "score": 0.483302,
+          "mad": 18.322
+        }
+      ]
+    },
+    {
+      "name": "explore_walk_spot",
+      "segment": "search",
+      "state": "explore_walk_spot",
+      "description": "Post-round exploration after W x3 holds: [E] Talk prompt at Fam Soule (search branch; E-Talk left to agent-11)",
+      "tag": "walk_w3_b",
+      "file": "shots/050_walk_w3_b.png",
+      "sha256": "8df475888d14788502d83cddbf38177239189f1f2205fe69c7de3a769cd55e09",
+      "bytes": 756310,
+      "width": 960,
+      "height": 540,
+      "stats": {
+        "mean_luma": 44.364,
+        "std_luma": 55.308,
+        "lit_ratio": 0.46748
+      },
+      "nearest": "149_explore_w3.png",
+      "nearest_score": 0.015185,
+      "grid_mad": 0.411,
+      "golden_reference": "149_explore_w3.png",
+      "match": true,
+      "top5": [
+        {
+          "ref": "149_explore_w3.png",
+          "score": 0.015185,
+          "mad": 0.411
+        },
+        {
+          "ref": "005_after_splash_wait2.png",
+          "score": 0.523364,
+          "mad": 26.378
+        },
+        {
+          "ref": "142_continue_load3.png",
+          "score": 0.557654,
+          "mad": 20.316
+        },
+        {
+          "ref": "157_search_talk_c4.png",
+          "score": 0.574259,
+          "mad": 23.323
+        },
+        {
+          "ref": "006_video_05.png",
+          "score": 0.644599,
+          "mad": 32.004
+        }
+      ]
+    }
+  ],
+  "updated_utc": "2026-12-30T11:59:05.038Z",
+  "events": 92,
+  "post_saves": {
+    "GameData.sav": {
+      "bytes": 3983,
+      "sha256": "17bdef2e6185837fb0a4d05f775d2462cf8ef8444b5d50f37957a9f65495f70c"
+    },
+    "SystemData.sav": {
+      "bytes": 1866,
+      "sha256": "7f28e2308ec9b68e2b4735bce0e1529629639698708b70d2e517e0a81c67bcb0"
+    }
+  },
+  "status": "ok",
+  "error": null,
+  "excluded_entries": [
+    "continue_explore_again",
+    "explore_deception_cards",
+    "explore_pause",
+    "pause_after_settings",
+    "postround_pause_after_deception",
+    "postround_pause_frame",
+    "resumed_explore"
+  ]
+}
