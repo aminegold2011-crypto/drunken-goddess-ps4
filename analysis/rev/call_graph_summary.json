@@ -1,0 +1,546 @@
+{
+ "schema": "dgps4.rev.call_graph_summary/1",
+ "counts": {
+  "functions_with_outgoing_edges": 265382,
+  "internal_call_edges": 975587,
+  "external_import_calls": 0,
+  "reflection_functions_with_graph_row": 12971,
+  "reflection_classes_with_graph_row": 1183,
+  "reflection_edges_callers_exec": 0,
+  "reflection_edges_callers_getter": 11,
+  "reflection_edges_callees": 47319,
+  "reflection_name_xrefs": 21165,
+  "reflection_rows_with_name_xrefs": 12353
+ },
+ "top_callees_by_direct_callers": [
+  {
+   "a": "0x1411c4430",
+   "name": null,
+   "callers_direct": 44533
+  },
+  {
+   "a": "0x14113f360",
+   "name": null,
+   "callers_direct": 28157
+  },
+  {
+   "a": "0x1467ca450",
+   "name": {
+    "a": "0x1467ca450",
+    "s": 30,
+    "n": "__security_check_cookie",
+    "nr": 1
+   },
+   "callers_direct": 22964
+  },
+  {
+   "a": "0x1467ca930",
+   "name": {
+    "a": "0x1467ca930",
+    "s": 23,
+    "n": "atexit"
+   },
+   "callers_direct": 18179
+  },
+  {
+   "a": "0x144d37810",
+   "name": null,
+   "callers_direct": 17484
+  },
+  {
+   "a": "0x141151540",
+   "name": null,
+   "callers_direct": 14890
+  },
+  {
+   "a": "0x1414ede10",
+   "name": null,
+   "callers_direct": 13142
+  },
+  {
+   "a": "0x144d37880",
+   "name": null,
+   "callers_direct": 12946
+  },
+  {
+   "a": "0x1467ca9fc",
+   "name": {
+    "a": "0x1467ca9fc",
+    "s": 105,
+    "n": "_Init_thread_footer"
+   },
+   "callers_direct": 10596
+  },
+  {
+   "a": "0x1467caa68",
+   "name": null,
+   "callers_direct": 10596
+  },
+  {
+   "a": "0x14141a2a0",
+   "name": {
+    "a": "0x14141a2a0",
+    "s": 5,
+    "n": "thunk_FUN_14141a2b0",
+    "t": 1
+   },
+   "callers_direct": 10477
+  },
+  {
+   "a": "0x1411400d0",
+   "name": null,
+   "callers_direct": 9922
+  },
+  {
+   "a": "0x1414ee0f0",
+   "name": null,
+   "callers_direct": 9486
+  },
+  {
+   "a": "0x1467d6535",
+   "name": {
+    "a": "0x1467d6535",
+    "s": 6,
+    "n": "memcpy",
+    "ns": "VCRUNTIME140.DLL",
+    "t": 1
+   },
+   "callers_direct": 9330
+  },
+  {
+   "a": "0x1414d5550",
+   "name": null,
+   "callers_direct": 9234
+  },
+  {
+   "a": "0x1414d5580",
+   "name": null,
+   "callers_direct": 9234
+  },
+  {
+   "a": "0x14115d520",
+   "name": null,
+   "callers_direct": 8201
+  },
+  {
+   "a": "0x1411a80a0",
+   "name": null,
+   "callers_direct": 7984
+  },
+  {
+   "a": "0x141173e50",
+   "name": null,
+   "callers_direct": 6396
+  },
+  {
+   "a": "0x1414cbe90",
+   "name": null,
+   "callers_direct": 6284
+  },
+  {
+   "a": "0x1467d653b",
+   "name": {
+    "a": "0x1467d653b",
+    "s": 6,
+    "n": "memmove",
+    "ns": "VCRUNTIME140.DLL",
+    "t": 1
+   },
+   "callers_direct": 6103
+  },
+  {
+   "a": "0x1414d0060",
+   "name": null,
+   "callers_direct": 5846
+  },
+  {
+   "a": "0x14113f800",
+   "name": null,
+   "callers_direct": 5374
+  },
+  {
+   "a": "0x141148e30",
+   "name": {
+    "a": "0x141148e30",
+    "s": 3,
+    "n": "caseD_1",
+    "ns": "switchD_144bb1efb"
+   },
+   "callers_direct": 5359
+  },
+  {
+   "a": "0x1414edc40",
+   "name": null,
+   "callers_direct": 5162
+  },
+  {
+   "a": "0x1413ec640",
+   "name": null,
+   "callers_direct": 5149
+  },
+  {
+   "a": "0x1467d6541",
+   "name": {
+    "a": "0x1467d6541",
+    "s": 6,
+    "n": "memset",
+    "ns": "VCRUNTIME140.DLL",
+    "t": 1
+   },
+   "callers_direct": 5016
+  },
+  {
+   "a": "0x141149f80",
+   "name": null,
+   "callers_direct": 4662
+  },
+  {
+   "a": "0x141304350",
+   "name": null,
+   "callers_direct": 4580
+  },
+  {
+   "a": "0x141504aa0",
+   "name": null,
+   "callers_direct": 4536
+  },
+  {
+   "a": "0x1467ca3f0",
+   "name": {
+    "a": "0x1467ca3f0",
+    "s": 78,
+    "n": "__chkstk"
+   },
+   "callers_direct": 4186
+  },
+  {
+   "a": "0x141179050",
+   "name": null,
+   "callers_direct": 3721
+  },
+  {
+   "a": "0x14115ec10",
+   "name": null,
+   "callers_direct": 3675
+  },
+  {
+   "a": "0x141166460",
+   "name": null,
+   "callers_direct": 3403
+  },
+  {
+   "a": "0x141502df0",
+   "name": null,
+   "callers_direct": 3122
+  },
+  {
+   "a": "0x143171460",
+   "name": null,
+   "callers_direct": 3046
+  },
+  {
+   "a": "0x1411430f0",
+   "name": null,
+   "callers_direct": 2903
+  },
+  {
+   "a": "0x14113fd70",
+   "name": null,
+   "callers_direct": 2879
+  },
+  {
+   "a": "0x14149e3e0",
+   "name": null,
+   "callers_direct": 2876
+  },
+  {
+   "a": "0x141b1f2e0",
+   "name": null,
+   "callers_direct": 2751
+  },
+  {
+   "a": "0x1411cd1c0",
+   "name": null,
+   "callers_direct": 2622
+  },
+  {
+   "a": "0x141151160",
+   "name": null,
+   "callers_direct": 2569
+  },
+  {
+   "a": "0x1413126a0",
+   "name": null,
+   "callers_direct": 2560
+  },
+  {
+   "a": "0x1411cdb90",
+   "name": null,
+   "callers_direct": 2514
+  },
+  {
+   "a": "0x141304720",
+   "name": null,
+   "callers_direct": 2388
+  },
+  {
+   "a": "0x1414bb700",
+   "name": null,
+   "callers_direct": 2282
+  },
+  {
+   "a": "0x1411756b0",
+   "name": null,
+   "callers_direct": 2254
+  },
+  {
+   "a": "0x1414cbdd0",
+   "name": null,
+   "callers_direct": 2198
+  }
+ ],
+ "top_callers_by_out_degree": [
+  {
+   "a": "0x143271340",
+   "name": null,
+   "callees": 371
+  },
+  {
+   "a": "0x1444679b0",
+   "name": null,
+   "callees": 199
+  },
+  {
+   "a": "0x142044850",
+   "name": null,
+   "callees": 186
+  },
+  {
+   "a": "0x14373dbb0",
+   "name": null,
+   "callees": 177
+  },
+  {
+   "a": "0x14201a660",
+   "name": null,
+   "callees": 168
+  },
+  {
+   "a": "0x1422ca290",
+   "name": null,
+   "callees": 168
+  },
+  {
+   "a": "0x1434b60d0",
+   "name": null,
+   "callees": 155
+  },
+  {
+   "a": "0x1418f5bd0",
+   "name": null,
+   "callees": 153
+  },
+  {
+   "a": "0x1416a36f0",
+   "name": null,
+   "callees": 151
+  },
+  {
+   "a": "0x146094ca0",
+   "name": null,
+   "callees": 145
+  },
+  {
+   "a": "0x1464103c0",
+   "name": null,
+   "callees": 143
+  },
+  {
+   "a": "0x14366a790",
+   "name": null,
+   "callees": 141
+  },
+  {
+   "a": "0x143946000",
+   "name": null,
+   "callees": 135
+  },
+  {
+   "a": "0x144efdf90",
+   "name": null,
+   "callees": 128
+  },
+  {
+   "a": "0x1437b0940",
+   "name": null,
+   "callees": 126
+  },
+  {
+   "a": "0x143840e70",
+   "name": null,
+   "callees": 119
+  },
+  {
+   "a": "0x144465c70",
+   "name": null,
+   "callees": 119
+  },
+  {
+   "a": "0x141935f80",
+   "name": null,
+   "callees": 109
+  },
+  {
+   "a": "0x1419248a0",
+   "name": null,
+   "callees": 108
+  },
+  {
+   "a": "0x1432ef070",
+   "name": null,
+   "callees": 102
+  },
+  {
+   "a": "0x142fc43d0",
+   "name": null,
+   "callees": 99
+  },
+  {
+   "a": "0x146028270",
+   "name": null,
+   "callees": 98
+  },
+  {
+   "a": "0x143bc0860",
+   "name": null,
+   "callees": 97
+  },
+  {
+   "a": "0x14446b0a0",
+   "name": null,
+   "callees": 97
+  },
+  {
+   "a": "0x14184f230",
+   "name": null,
+   "callees": 96
+  },
+  {
+   "a": "0x1427e49f0",
+   "name": null,
+   "callees": 96
+  },
+  {
+   "a": "0x1417beb70",
+   "name": null,
+   "callees": 95
+  },
+  {
+   "a": "0x1430515e0",
+   "name": null,
+   "callees": 95
+  },
+  {
+   "a": "0x14181c630",
+   "name": null,
+   "callees": 94
+  },
+  {
+   "a": "0x146595630",
+   "name": null,
+   "callees": 94
+  },
+  {
+   "a": "0x1418137b0",
+   "name": null,
+   "callees": 93
+  },
+  {
+   "a": "0x1417c10d0",
+   "name": null,
+   "callees": 92
+  },
+  {
+   "a": "0x1435a4bd0",
+   "name": null,
+   "callees": 91
+  },
+  {
+   "a": "0x1437ad3c0",
+   "name": null,
+   "callees": 91
+  },
+  {
+   "a": "0x14180b7a0",
+   "name": null,
+   "callees": 90
+  },
+  {
+   "a": "0x1418199a0",
+   "name": null,
+   "callees": 87
+  },
+  {
+   "a": "0x143f2f430",
+   "name": null,
+   "callees": 86
+  },
+  {
+   "a": "0x144eee710",
+   "name": null,
+   "callees": 86
+  },
+  {
+   "a": "0x1417bbb90",
+   "name": null,
+   "callees": 85
+  },
+  {
+   "a": "0x1467dae20",
+   "name": null,
+   "callees": 83
+  },
+  {
+   "a": "0x14236cc10",
+   "name": null,
+   "callees": 82
+  },
+  {
+   "a": "0x14344a570",
+   "name": null,
+   "callees": 81
+  },
+  {
+   "a": "0x143b40590",
+   "name": null,
+   "callees": 81
+  },
+  {
+   "a": "0x1435684e0",
+   "name": null,
+   "callees": 80
+  },
+  {
+   "a": "0x143921510",
+   "name": null,
+   "callees": 80
+  },
+  {
+   "a": "0x144f598b0",
+   "name": null,
+   "callees": 78
+  },
+  {
+   "a": "0x1451d6130",
+   "name": null,
+   "callees": 77
+  },
+  {
+   "a": "0x1418a2fb0",
+   "name": null,
+   "callees": 76
+  }
+ ],
+ "top_external_imports": [],
+ "reflection_graph_schema": "Rows sorted by (class.lower(), name, exec_va). callers/getter_callers/callees are arrays of [hex_va] or [hex_va, resolved_name]; ext lists external import names called by the exec thunk; name_refs lists direct code/data xrefs to the UFunction name string at nv."
+}

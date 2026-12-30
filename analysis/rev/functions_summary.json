@@ -1,0 +1,31 @@
+{
+ "schema": "dgps4.rev.functions_summary/1",
+ "counts": {
+  "functions_total": 292539,
+  "from_ghidra": 291499,
+  "pdata_only_fill": 9,
+  "reflection_only_fill": 1031,
+  "pdata_unique_ranges": 458625,
+  "pdata_primary_functions": 275393,
+  "pdata_chained_unwind_fragments": 183232,
+  "custom_named": 4442,
+  "default_named_implicit": 288097,
+  "thunks": 712,
+  "no_return": 38,
+  "with_namespace": 600
+ },
+ "ghidra_export_summary": {
+  "program": "PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+  "functions": 291499,
+  "thunks": 712,
+  "external_functions": 0,
+  "call_edges": 975587,
+  "functions_with_call_edges": 265382,
+  "strings": 163013,
+  "strings_with_refs": 106930,
+  "string_refs": 198102,
+  "elapsed_ms_export": 32806
+ },
+ "name_convention": "Records omit 'n' when the name is Ghidra's auto name; consumers must synthesize 'FUN_' + '0x' + a[2:]. Records with 'p'=1 are primary .pdata function starts (non-chained UNWIND_INFO) missing from Ghidra, with contiguous chained-unwind fragments merged into their size. MSVC chained-unwind fragments alone are not emitted as functions. Records with 'r'=1 are UE reflection exec/getter thunks missing from both Ghidra functions and .pdata; their 'n' is Class::Func (Class::get_Func for getters) and size is 0 (unknown).",
+ "address_convention": "All addresses are lowercase 0x-prefixed absolute virtual addresses in the PE image (image base 0x140000000)."
+}

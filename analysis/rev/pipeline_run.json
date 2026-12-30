@@ -1,0 +1,179 @@
+{
+  "schema": "dgps4.rev.pipeline_run/1",
+  "generated_utc": "2026-12-30T04:03:35Z",
+  "host": "runnervm4wwbs",
+  "repo_commit": "f0a1cc206fb9b31a02130ab4beb5a32957f2f0c0",
+  "analysis_reused": true,
+  "analysis_cache": {
+    "source": "C:\\dgps4-cache\\rev-work\\logs\\analyze_time.txt",
+    "started_utc": "2026-12-30T02:53:44.6274772Z",
+    "finished_utc": "2026-12-30T03:49:43.4688648Z",
+    "seconds": 3358.84
+  },
+  "inputs": {
+    "exe_path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "exe_size": 151393064,
+    "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "classes_json_sha256": "1eaae5b1b572f6af8754ac15df00aec944e850d3719b5c56dd2ac0bb40b21b36"
+  },
+  "tools": {
+    "java": {
+      "id": "jdk",
+      "version": "Temurin 25.0.5.1+2 (OpenJDK25U-jdk_x64_windows_hotspot_25.0.5.1_2)",
+      "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_x64_windows_hotspot_25.0.5.1_2.zip",
+      "archive": "OpenJDK25U-jdk_x64_windows_hotspot_25.0.5.1_2.zip",
+      "sha256": "849d380ab0a64d9098e7d3a2de28beb73841c3b255c8284f019ccd8748c5eb5b",
+      "verified": true,
+      "home": "C:\\dgps4-cache\\rev-tools\\jdk\\jdk-25.0.5.1+2",
+      "java_exe": "C:\\dgps4-cache\\rev-tools\\jdk\\jdk-25.0.5.1+2\\bin\\java.exe",
+      "java_version_output": "openjdk version \"25.0.5.1\" 2026-11-17 LTS"
+    },
+    "ghidra": {
+      "id": "ghidra",
+      "version": "Ghidra 12.2 PUBLIC build 20261016",
+      "url": "https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_12.2_build/ghidra_12.2_PUBLIC_20261016.zip",
+      "archive": "ghidra_12.2_PUBLIC_20261016.zip",
+      "sha256": "2c2cd776db3c1f6a097ba418922378ac3649cadd5e844a6f5f088ae628a7be67",
+      "verified": true,
+      "home": "C:\\dgps4-cache\\rev-tools\\ghidra\\ghidra_12.2_PUBLIC",
+      "analyze_headless": "C:\\dgps4-cache\\rev-tools\\ghidra\\ghidra_12.2_PUBLIC\\support\\analyzeHeadless.bat"
+    },
+    "ghidra_headless_maxmem": "12G",
+    "max_cpu": 4,
+    "analysis_timeout_per_file_seconds": 7200
+  },
+  "commands": {
+    "pe_meta": "python tools/rev/pe_meta.py --exe \"C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe\" --out-dir C:\\dgps4-a5\\repo\\analysis\\rev",
+    "native_reflection": "python tools/rev/native_reflection.py --exe \"C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe\" --classes C:\\dgps4-a5\\repo\\analysis\\gameplay\\classes.json --out C:\\dgps4-cache\\rev-work\\native_functions.jsonl --summary-out <out>/native_reflection_summary.json --tables-out <out>/ue_reflection_tables.json",
+    "ghidra_analyze_export": "C:\\dgps4-cache\\rev-tools\\ghidra\\ghidra_12.2_PUBLIC\\support\\analyzeHeadless.bat C:\\dgps4-cache\\rev-work\\ghidra_proj dg_p01 -import \"C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe\" -scriptPath tools/rev/ghidra_scripts -preScript PreAnalyzeConfig.java -postScript ExportDerived.java \"C:\\dgps4-cache\\rev-work\\raw\" -max-cpu 4 -analysisTimeoutPerFile 7200",
+    "ghidra_decompile_targets": "C:\\dgps4-cache\\rev-tools\\ghidra\\ghidra_12.2_PUBLIC\\support\\analyzeHeadless.bat C:\\dgps4-cache\\rev-work\\ghidra_proj dg_p01 -process PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe -noanalysis -scriptPath tools/rev/ghidra_scripts -postScript DecompileTargets.java \"C:\\dgps4-a5\\repo\\analysis\\rev\\decompiled\" \"C:\\dgps4-a5\\repo\\analysis\\rev\\decompile_targets.tsv\"",
+    "build_indexes": "python tools/rev/build_indexes.py --exe \"C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe\" --raw \"C:\\dgps4-cache\\rev-work\\raw\" --work \"C:\\dgps4-cache\\rev-work\" --out \"C:\\dgps4-a5\\repo\\analysis\\rev\" --classes \"C:\\dgps4-a5\\repo\\analysis\\gameplay\\classes.json\"",
+    "build_key_functions": "python tools/rev/build_key_functions.py --dir \"C:\\dgps4-a5\\repo\\analysis\\rev\" --spec \"C:\\dgps4-a5\\repo\\tools\\rev\\key_functions_spec.json\"",
+    "verify_indexes": "python tools/rev/verify_indexes.py --dir \"C:\\dgps4-a5\\repo\\analysis\\rev\""
+  },
+  "raw_export_summary": {
+    "program": "PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "functions": 291499,
+    "thunks": 712,
+    "external_functions": 0,
+    "call_edges": 975587,
+    "functions_with_call_edges": 265382,
+    "strings": 163013,
+    "strings_with_refs": 106930,
+    "string_refs": 198102,
+    "elapsed_ms_export": 32806
+  },
+  "raw_export_dir": "C:\\dgps4-cache\\rev-work\\raw",
+  "script_sha256": [
+    {
+      "path": "tools/rev/build_indexes.py",
+      "bytes": 32902,
+      "sha256": "bfac41e87b40cb95961a20d75c7981421988450102d1a4aa7662bfa659e46453"
+    },
+    {
+      "path": "tools/rev/build_key_functions.py",
+      "bytes": 23870,
+      "sha256": "2bf955f8ad9806309006637142d2725925cb28c6146f0f3f31103c6f30312363"
+    },
+    {
+      "path": "tools/rev/concat_index.py",
+      "bytes": 3314,
+      "sha256": "c3b0d7945b486508913ad1e3dbe598e9b00f7408c16e33b51b22d7d3f57800a3"
+    },
+    {
+      "path": "tools/rev/install_tools.ps1",
+      "bytes": 4850,
+      "sha256": "b09b0aeddb818b434ee0c9097ffe784c7386ec998bed12f9b2832f70143b6575"
+    },
+    {
+      "path": "tools/rev/key_functions_spec.json",
+      "bytes": 51012,
+      "sha256": "f81adb679852919fb1a8784f8c3f42b958d703e185d27a36d82549ceb21bb5f0"
+    },
+    {
+      "path": "tools/rev/native_reflection.py",
+      "bytes": 22096,
+      "sha256": "2a209e71f33ccfd49f2339beb2fbbbb2025a01620924fde9fd0dc50f150a21df"
+    },
+    {
+      "path": "tools/rev/pe_meta.py",
+      "bytes": 22076,
+      "sha256": "c183549833bfdc314d2dc731054a7d8fcadd3b8ae09f2bd62ae2bb2fc70f2c65"
+    },
+    {
+      "path": "tools/rev/run_pipeline.ps1",
+      "bytes": 17748,
+      "sha256": "2bce8f5dede8aa8896b120d50145dfe57f287dc3b0663109b6962ef78c9b6c3b"
+    },
+    {
+      "path": "tools/rev/verify_indexes.py",
+      "bytes": 10817,
+      "sha256": "15c075a3793e9cc95bfa40be4f48b57c1408652b25cc806fdcb04935819a0c53"
+    },
+    {
+      "path": "tools/rev/ghidra_scripts/DecompileTargets.java",
+      "bytes": 8386,
+      "sha256": "fa0fc256490f519e339005987b42ec84a6b3f788bb326b63040f72a7df0936fa"
+    },
+    {
+      "path": "tools/rev/ghidra_scripts/ExportDerived.java",
+      "bytes": 10304,
+      "sha256": "ca4b470260949d7eea4ddb65724e24fa0671bff3e9a5f728d500b585cf6d676a"
+    },
+    {
+      "path": "tools/rev/ghidra_scripts/PreAnalyzeConfig.java",
+      "bytes": 2143,
+      "sha256": "7cdfbce71ff7b3e8fd7f0990f95e2136234dda09924d4f8897ec88564903b20f"
+    }
+  ],
+  "steps": [
+    {
+      "step": "pe_meta",
+      "command": "python C:\\dgps4-a5\\repo\\tools\\rev\\pe_meta.py --exe C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe --out-dir C:\\dgps4-a5\\repo\\analysis\\rev",
+      "exit_code": 0,
+      "seconds": 2.41,
+      "log": "C:\\dgps4-cache\\rev-work\\logs\\pe_meta.log"
+    },
+    {
+      "step": "native_reflection",
+      "command": "python C:\\dgps4-a5\\repo\\tools\\rev\\native_reflection.py --exe C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe --classes C:\\dgps4-a5\\repo\\analysis\\gameplay\\classes.json --out C:\\dgps4-cache\\rev-work\\native_functions.jsonl --summary-out C:\\dgps4-a5\\repo\\analysis\\rev\\native_reflection_summary.json --tables-out C:\\dgps4-a5\\repo\\analysis\\rev\\ue_reflection_tables.json",
+      "exit_code": 0,
+      "seconds": 19.73,
+      "log": "C:\\dgps4-cache\\rev-work\\logs\\native_reflection.log"
+    },
+    {
+      "step": "ghidra_decompile_targets",
+      "command": "C:\\dgps4-cache\\rev-tools\\ghidra\\ghidra_12.2_PUBLIC\\support\\analyzeHeadless.bat C:\\dgps4-cache\\rev-work\\ghidra_proj dg_p01 -process PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe -noanalysis -scriptPath C:\\dgps4-a5\\repo\\tools\\rev\\ghidra_scripts -postScript DecompileTargets.java C:\\dgps4-a5\\repo\\analysis\\rev\\decompiled C:\\dgps4-a5\\repo\\analysis\\rev\\decompile_targets.tsv",
+      "exit_code": 0,
+      "seconds": 27.79,
+      "log": "C:\\dgps4-cache\\rev-work\\logs\\decompile_headless.log"
+    },
+    {
+      "step": "build_indexes",
+      "command": "python C:\\dgps4-a5\\repo\\tools\\rev\\build_indexes.py --exe C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe --raw C:\\dgps4-cache\\rev-work\\raw --work C:\\dgps4-cache\\rev-work --out C:\\dgps4-a5\\repo\\analysis\\rev --classes C:\\dgps4-a5\\repo\\analysis\\gameplay\\classes.json",
+      "exit_code": 0,
+      "seconds": 6.25,
+      "log": "C:\\dgps4-cache\\rev-work\\logs\\build_indexes.log"
+    },
+    {
+      "step": "build_key_functions",
+      "command": "python C:\\dgps4-a5\\repo\\tools\\rev\\build_key_functions.py --dir C:\\dgps4-a5\\repo\\analysis\\rev --spec C:\\dgps4-a5\\repo\\tools\\rev\\key_functions_spec.json",
+      "exit_code": 0,
+      "seconds": 0.88,
+      "log": "C:\\dgps4-cache\\rev-work\\logs\\build_key_functions.log"
+    },
+    {
+      "step": "verify_indexes",
+      "command": "python C:\\dgps4-a5\\repo\\tools\\rev\\verify_indexes.py --dir C:\\dgps4-a5\\repo\\analysis\\rev",
+      "exit_code": 0,
+      "seconds": 0.71,
+      "log": "C:\\dgps4-cache\\rev-work\\logs\\verify_indexes.log"
+    }
+  ],
+  "elapsed_seconds": 58.04,
+  "outputs": {
+    "index_manifest": "analysis/rev/index_manifest.json",
+    "key_functions": "analysis/rev/key_functions.json",
+    "decompiled_dir": "analysis/rev/decompiled"
+  }
+}

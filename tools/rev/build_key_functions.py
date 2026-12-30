@@ -242,6 +242,7 @@ def main(argv=None) -> int:
     decomp = load_decompile_manifest(base_dir)
     out_funcs: list[dict] = []
     warnings: list[str] = []
+    absent_on_demand: list[str] = []
     for va in sorted(wanted, key=lambda x: int(wanted[x]["address"], 16)):
         ent = wanted[va]
         canonical = hx(va)
@@ -299,7 +300,32 @@ def main(argv=None) -> int:
                           + (" reflection-only" if fr.get("r") else ""),
             })
         else:
-            warnings.append(f"{ent['id']} {canonical} absent from functions_index.jsonl")
+            dm_pre = decomp.get(va)
+            if (
+                dm_pre
+                and dm_pre.get("ok")
+                and parse_hex(dm_pre.get("entry")) == va
+                and (base_dir / "decompiled" / str(dm_pre.get("file", ""))).exists()
+            ):
+                # Ghidra auto-analysis can miss unreferenced code-pointer stubs
+                # (e.g. when Create Address Tables is disabled).  Accept the
+                # function only when DecompileTargets decompiled it at exactly
+                # this entry address and the pseudo-C file exists.
+                absent_on_demand.append(ent["id"])
+                entry["function_inventory"] = {
+                    "in_functions_index": False,
+                    "note": "Absent from Ghidra auto-analysis functions_index.jsonl; "
+                            "created on demand by DecompileTargets at this exact entry address "
+                            "and verified by the decompiled pseudo-C file.",
+                }
+                ev.append({
+                    "kind": "function_inventory_on_demand",
+                    "detail": f"not in functions_index.jsonl; function entry {canonical} created on demand "
+                              f"for targeted decompilation (decompile_manifest.jsonl ok, "
+                              f"created_on_demand={bool(dm_pre.get('created_on_demand'))})",
+                })
+            else:
+                warnings.append(f"{ent['id']} {canonical} absent from functions_index.jsonl")
 
         rows = reflection_by_addr.get(va, [])
         claimed = (ent.get("reflection_class"), ent.get("reflection_function"))
@@ -460,6 +486,10 @@ def main(argv=None) -> int:
             "decompiled": sum(1 for f in out_funcs if f.get("decompile", {}).get("sha256")),
             "with_reflection_rows": sum(1 for f in out_funcs if f.get("reflection_rows")),
             "with_reflection_duplicate_mapping": sum(1 for f in out_funcs if f.get("reflection_duplicate_mapping")),
+            "absent_from_functions_index": absent_on_demand,
+            "decompiled_created_on_demand": sum(
+                1 for f in out_funcs if f.get("decompile", {}).get("created_on_demand")
+            ),
         },
         "cross_references": {
             "cooked_export": cooked_facts(repo_root),
@@ -469,6 +499,7 @@ def main(argv=None) -> int:
             "Shipping exe is stripped: no PDB/public symbols; names come from UE reflection metadata and curated evidence.",
             "ProcessEvent is anchored structurally (UObject vtable 0x146978150 slot 74 -> 0x1414cf160 -> UFunction::Invoke 0x1413ee620 -> call [UFunction+0xd8]), not by a literal string, because ProcessEvent/ProcessInternal/ProcessLocalScriptFunction strings do not occur in the stripped exe. The ExecuteUbergraph-referencing entries remain supporting FName-registration/string-helper evidence only (p37 corrected 0x141304920 as UnrealNames.cpp hardcoded FName registration, not BP dispatch).",
             "Some exec-thunk addresses are shared by multiple UFunction metadata rows (e.g. 0x144c55110, 0x144481480); such entries carry reflection_duplicate_mapping and lower confidence.",
+            "Ghidra auto-analysis ran with Create Address Tables, x86 Constant Reference Analyzer and Decompiler Parameter ID disabled (memory/time on the 16 GB host). Unreferenced code-pointer stubs can therefore be absent from functions_index.jsonl; entries listed in counts.absent_from_functions_index were created on demand at their exact entry address by DecompileTargets and are documented with function_inventory.in_functions_index=false.",
             "Ghidra auto-analysis names are mostly FUN_*; decompiled C is pseudo-C for analysis, not buildable source.",
             "Evidence notes in the spec are curated from disassembly/inspection; the builder appends observed index lookup evidence so claims can be re-verified.",
         ],

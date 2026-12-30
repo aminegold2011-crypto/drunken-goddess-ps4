@@ -1,0 +1,14 @@
+{
+ "schema": "dgps4.rev.strings_summary/1",
+ "counts": {
+  "strings_defined": 163013,
+  "strings_with_xrefs": 106930,
+  "strings_without_xrefs_omitted": 56083,
+  "code_xrefs": 166713,
+  "data_xrefs": 31389,
+  "truncated_at_source": 0,
+  "encoding_ascii": 84753,
+  "encoding_wide": 78260
+ },
+ "notes": "Only strings with >=1 direct xref are indexed. 'r' holds xrefs whose from-address is inside .text; 'd' holds data/other xrefs. Non-ASCII/wide strings use e='w'. Xrefs come from Ghidra's reference manager on defined data."
+}

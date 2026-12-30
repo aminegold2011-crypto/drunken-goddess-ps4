@@ -191,15 +191,16 @@
    ]
   },
   {
-   "id": "p01_bp_ubergraph_accessor",
-   "name": "p01_bp_ubergraph_accessor",
+   "id": "p01_bp_property_name_switch",
+   "name": "p01_bp_property_name_switch",
    "category": "blueprint_dispatch",
-   "address": "0x14130e261",
+   "address": "0x14130dd90",
    "confidence": "low",
-   "role": "Tiny accessor returning the UTF-16 ExecuteUbergraph string pointer (supporting evidence only)",
+   "role": "Property/type-name switch function whose case block at 0x14130e261 returns the wide ExecuteUbergraph string (supporting evidence only; not a BP dispatcher)",
    "evidence": [
-    "target note: tiny lea accessor returning wide ExecuteUbergraph string 0x146962dc0",
-    "not a dispatcher; included to document why the wide ExecuteUbergraph string is not ProcessEvent"
+    "0x14130e261 is mid-function inside FUN_14130dd90 (0x14130dd90..0x14130e5e5, body 2,037 addresses): llvm-objdump shows lea rax,[0x146962dc0]; ret, a jump-table case block, not a function entry or standalone accessor",
+    "decompiled pseudo-C switches on an index (<0x2bf) and returns wide names such as None, ByteProperty, IntProperty, ObjectProperty, BoolProperty, NameProperty; case block returns L\"ExecuteUbergraph\"",
+    "included only to document why the wide ExecuteUbergraph string xref is not ProcessEvent; ProcessEvent is anchored separately at 0x1414cf160"
    ],
    "string_watch": [
     "ExecuteUbergraph"
@@ -227,10 +228,11 @@
    "category": "blueprint_dispatch",
    "address": "0x140f9cbc0",
    "confidence": "medium",
-   "role": "Wrapper loading the UTF-16 ExecuteUbergraph string and calling 0x141304720",
+   "role": "19-byte tail-jump stub loading the wide ExecuteUbergraph string (rdx) and destination buffer 0x1488f5aa0 (rcx), then jumping to 0x141304720 (supporting evidence only)",
    "evidence": [
-    "llvm-objdump: lea rdx,[0x146962dc0] (wide ExecuteUbergraph); lea rcx,[0x1488f5aa0]; jmp 0x141304720",
-    "also calls 0x1414d0060",
+    "llvm-objdump 0x140f9cbc0: lea rdx,[rip+0x59c61f9] -> 0x146962dc0 (wide ExecuteUbergraph); lea rcx,[rip+0x7958ed2] -> 0x1488f5aa0; jmp 0x141304720 (19 bytes, followed by int3 padding)",
+    "the call to 0x1414d0060 is in the separate next function at 0x140f9cbe0 after the int3 padding and is unrelated to this stub",
+    "Ghidra auto-analysis did not create a function at this unreferenced stub (Create Address Tables analyzer is disabled to avoid OOM); DecompileTargets created it on demand from the target address",
     "related to ExecuteUbergraph string handling; not directly demonstrated to be ProcessEvent"
    ],
    "string_watch": [
@@ -242,15 +244,18 @@
    "name": "p01_bp_ubergraph_dispatch",
    "category": "blueprint_dispatch",
    "address": "0x141304920",
-   "confidence": "hypothesis",
-   "role": "Candidate Blueprint/reflection dispatch routine containing an ASCII ExecuteUbergraph code xref (ProcessEvent not confirmed)",
+   "confidence": "medium",
+   "role": "UnrealNames.cpp hardcoded-FName registration block containing the ASCII ExecuteUbergraph literal (supporting evidence only; not a BP dispatcher)",
    "evidence": [
-    "ASCII string ExecuteUbergraph at 0x146963e80; code xref 0x1413069c0 lies inside this function (0x141304920..0x141307a76, 13,590 bytes)",
-    "function references 229 strings including property type names ByteProperty/IntProperty/etc.; calls helper 0x141312450; writes offsets 0x143b8/0x143bc/0x143c0(%rsi)",
-    "literal strings ProcessEvent, ProcessInternal and ProcessLocalScriptFunction do not occur in the exe; attribution to UE ProcessEvent is a hypothesis, not confirmed"
+    "ASCII string ExecuteUbergraph at 0x146963e80; code xref 0x1413069c0 lies inside this function (0x141304920..0x141307e36, body 13,590 addresses)",
+    "same function references D:\\build\\++UE5\\Sync\\Engine\\Source\\Runtime\\Core\\Private\\UObject\\UnrealNames.cpp (code xrefs 0x141302841, 0x14130298a) and wide FNamePool.DuplicateHardcodedName (code xref 0x141307e0e); p37 (agent-8) cross-check identified it as UnrealNames.cpp hardcoded FName registration, not Blueprint dispatch",
+    "references 229 strings including property type names ByteProperty/IntProperty/etc.; calls helper 0x141312450; writes offsets 0x143b8/0x143bc/0x143c0(%rsi)"
    ],
    "string_watch": [
     "ExecuteUbergraph"
+   ],
+   "cross_refs": [
+    "p37"
    ]
   },
   {

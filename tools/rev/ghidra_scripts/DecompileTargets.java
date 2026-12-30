@@ -132,6 +132,11 @@ public class DecompileTargets extends GhidraScript {
                 err = res == null ? "null result" : res.getErrorMessage();
             }
             long ms = System.currentTimeMillis() - t0;
+            if (c != null) {
+                // Ghidra's decompiler emits platform line endings; normalize to
+                // LF so committed .c bytes/hashes are identical on every OS.
+                c = c.replace("\r\n", "\n").replace('\r', '\n');
+            }
             if (c == null || c.isEmpty()) {
                 mw.write("{\"key\":" + jstr(key) + ",\"name\":" + jstr(name) + ",\"requested\":\"" + addrStr +
                          "\",\"entry\":\"0x" + Long.toHexString(f.getEntryPoint().getOffset()) +

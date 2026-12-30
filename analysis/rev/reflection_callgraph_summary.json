@@ -1,0 +1,256 @@
+{
+ "schema": "dgps4.rev.reflection_callgraph_summary/1",
+ "counts": {
+  "reflection_functions_with_graph_row": 12971,
+  "reflection_classes_with_graph_row": 1183,
+  "reflection_edges_callers_exec": 0,
+  "reflection_edges_callers_getter": 11,
+  "reflection_edges_callees": 47319,
+  "reflection_name_xrefs": 21165,
+  "reflection_rows_with_name_xrefs": 12353
+ },
+ "top_reflection_by_callers": [
+  {
+   "c": "BCS_InteractObject",
+   "n": "StartFocus",
+   "e": "0x144cd1a30",
+   "callers": 2
+  },
+  {
+   "c": "GeometryCollectionComponent",
+   "n": "SetUseStaticMeshCollisionForTraces",
+   "e": "0x1441769d0",
+   "callers": 2
+  },
+  {
+   "c": "IKRetargetFilterBoneController",
+   "n": "SetSettings",
+   "e": "0x145db67c0",
+   "callers": 2
+  },
+  {
+   "c": "BCS_ChobiContext",
+   "n": "GetSearchModeSubsystem",
+   "e": "0x144cf8220",
+   "callers": 1
+  },
+  {
+   "c": "CanvasPanelSlot",
+   "n": "SetZOrder",
+   "e": "0x143d59370",
+   "callers": 1
+  },
+  {
+   "c": "DataLayerInstance",
+   "n": "IsVisible",
+   "e": "0x1423a35f0",
+   "callers": 1
+  },
+  {
+   "c": "FGeometryCacheUpdateAnimation",
+   "n": "TickAtThisTime",
+   "e": "0x145722eb0",
+   "callers": 1
+  },
+  {
+   "c": "QuartzClockHandle",
+   "n": "UnsubscribeFromTimeDivision",
+   "e": "0x143cd1ed0",
+   "callers": 1
+  }
+ ],
+ "top_reflection_by_callees": [
+  {
+   "c": "ModularRigController",
+   "n": "ResetConfigValueInModule",
+   "e": "0x145189b40",
+   "callees": 40
+  },
+  {
+   "c": "AbilitySystemBlueprintLibrary",
+   "n": "BindEventWrapperToAnyOfGameplayTagContainerChanged",
+   "e": "0x144898c10",
+   "callees": 29
+  },
+  {
+   "c": "GeometryScriptLibrary_MeshPrimitiveFunctions",
+   "n": "AppendCapsuleWithCollision",
+   "e": "0x145d24280",
+   "callees": 29
+  },
+  {
+   "c": "ClusterUnionComponent",
+   "n": "HandleComponentPhysicsStateChangePostAddIntoClusterUnion",
+   "e": "0x142c21100",
+   "callees": 28
+  },
+  {
+   "c": "OptimusNodeGraph",
+   "n": "AddLink",
+   "e": "0x1459518c0",
+   "callees": 28
+  },
+  {
+   "c": "ClusterUnionComponent",
+   "n": "RemoveComponentBonesFromCluster",
+   "e": "0x142c219b0",
+   "callees": 27
+  },
+  {
+   "c": "GeometryScriptLibrary_MeshPrimitiveFunctions",
+   "n": "AppendSphereLatLongWithCollision",
+   "e": "0x145d2db10",
+   "callees": 27
+  },
+  {
+   "c": "MediaPlayer",
+   "n": "OpenFile",
+   "e": "0x143c37570",
+   "callees": 27
+  },
+  {
+   "c": "PaperZDAnimInstance",
+   "n": "K2_PlayAnimationOverride",
+   "e": "0x144c54bb0",
+   "callees": 27
+  },
+  {
+   "c": "ConstraintsScriptingLibrary",
+   "n": "RemoveConstraint",
+   "e": "0x14414a590",
+   "callees": 26
+  },
+  {
+   "c": "ConstraintsScriptingLibrary",
+   "n": "RemoveThisConstraint",
+   "e": "0x14414acf0",
+   "callees": 26
+  },
+  {
+   "c": "ControlRigPoseAsset",
+   "n": "PastePose",
+   "e": "0x14526b4f0",
+   "callees": 26
+  },
+  {
+   "c": "GeometryScriptLibrary_CollisionFunctions",
+   "n": "SetStaticMeshCollisionFromMesh",
+   "e": "0x145cda770",
+   "callees": 26
+  },
+  {
+   "c": "GeometryScriptLibrary_MeshPrimitiveFunctions",
+   "n": "AppendBoxWithCollision",
+   "e": "0x145d23050",
+   "callees": 26
+  },
+  {
+   "c": "GeometryScriptLibrary_SceneUtilityFunctions",
+   "n": "CopyCollisionMeshesFromObject",
+   "e": "0x145d68940",
+   "callees": 26
+  },
+  {
+   "c": "KismetMaterialLibrary",
+   "n": "SetScalarParameterValue",
+   "e": "0x1429dd820",
+   "callees": 26
+  },
+  {
+   "c": "AbilitySystemBlueprintLibrary",
+   "n": "BindEventWrapperToAnyOfGameplayTagsChanged",
+   "e": "0x144899240",
+   "callees": 25
+  },
+  {
+   "c": "AbilitySystemBlueprintLibrary",
+   "n": "BindEventWrapperToGameplayTagChanged",
+   "e": "0x144899810",
+   "callees": 25
+  },
+  {
+   "c": "ClusterUnionComponent",
+   "n": "RemoveComponentFromCluster",
+   "e": "0x142c22130",
+   "callees": 25
+  },
+  {
+   "c": "GameplayStatics",
+   "n": "PlaySound2D",
+   "e": "0x1428ae9d0",
+   "callees": 25
+  },
+  {
+   "c": "GeometryScriptLibrary_CollisionFunctions",
+   "n": "SetSimpleCollisionOfStaticMesh",
+   "e": "0x145cd9c10",
+   "callees": 25
+  },
+  {
+   "c": "GeometryScriptLibrary_MeshPrimitiveFunctions",
+   "n": "AppendDelaunayTriangulation2D",
+   "e": "0x145d25b70",
+   "callees": 25
+  },
+  {
+   "c": "GeometryScriptLibrary_MeshPrimitiveFunctions",
+   "n": "AppendOrientedBoxWithCollision",
+   "e": "0x145d277d0",
+   "callees": 25
+  },
+  {
+   "c": "KismetMaterialLibrary",
+   "n": "GetScalarParameterValue",
+   "e": "0x1429ae2d0",
+   "callees": 25
+  },
+  {
+   "c": "KismetMaterialLibrary",
+   "n": "GetVectorParameterValue",
+   "e": "0x1429b0900",
+   "callees": 25
+  },
+  {
+   "c": "KismetMaterialLibrary",
+   "n": "SetVectorParameterValue",
+   "e": "0x1429deb70",
+   "callees": 25
+  },
+  {
+   "c": "RigHierarchyController",
+   "n": "AddComponent",
+   "e": "0x1451f6a20",
+   "callees": 25
+  },
+  {
+   "c": "AIBlueprintHelperLibrary",
+   "n": "SimpleMoveToActor",
+   "e": "0x144a44550",
+   "callees": 24
+  },
+  {
+   "c": "GeometryScriptLibrary_MeshPrimitiveFunctions",
+   "n": "AppendSphereBoxWithCollision",
+   "e": "0x145d2c6f0",
+   "callees": 24
+  },
+  {
+   "c": "GeometryScriptLibrary_MeshPrimitiveFunctions",
+   "n": "AppendTriangulatedPolygon3D",
+   "e": "0x145d2ffc0",
+   "callees": 24
+  },
+  {
+   "c": "MovieSceneSectionExtensions",
+   "n": "GetAllChannels",
+   "e": "0x1460f24a0",
+   "callees": 24
+  },
+  {
+   "c": "PhysicsControlComponent",
+   "n": "CreateControlsAndBodyModifiersFromLimbBones",
+   "e": "0x1453ad400",
+   "callees": 24
+  }
+ ]
+}

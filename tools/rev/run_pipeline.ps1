@@ -9,22 +9,25 @@
     3. PE metadata: pe_meta.py -> analysis/rev/{pe_meta,imports,exports,vtables_rtti}.json
     4. UE reflection tables: native_reflection.py -> work/native_functions.jsonl,
        analysis/rev/{ue_reflection_tables,native_reflection_summary}.json
-    5. Full Ghidra headless auto-analysis (PreAnalyzeConfig.java disables the unnecessary
-       "Create Address Tables" analyzer, which OOMs on this 151 MB exe) + ExportDerived.java
-       raw export (cached in -WorkRoot) -> raw/{functions,call_edges,strings}.jsonl,
-       export_summary.json
+    5. Full Ghidra headless auto-analysis (PreAnalyzeConfig.java disables Create Address Tables,
+       x86 Constant Reference Analyzer and Decompiler Parameter ID, which OOM or thrash on this
+       151 MB exe on a 16 GB host) + ExportDerived.java raw export (cached in -WorkRoot) ->
+       raw/{functions,call_edges,strings}.jsonl, export_summary.json
     6. Decompile targeted key functions: DecompileTargets.java -> analysis/rev/decompiled/*.c
     7. Compact / split indexes: build_indexes.py -> analysis/rev/* (manifest: index_manifest.json)
     8. Key-function map: build_key_functions.py -> analysis/rev/key_functions.json
     9. Verify every dataset/part/hash/JSON line: verify_indexes.py
-   10. Write analysis/rev/pipeline_run.json (commands, versions, hashes, runtimes)
+   10. Write analysis/rev/pipeline_run.json (commands, versions, hashes, runtimes;
+       when -SkipAnalyze is used, analysis_cache records the earlier analysis start/end
+       timestamps from logs/analyze_time.txt)
 
   Raw outputs (project DB, raw JSONL, logs) live under -WorkRoot (default
   C:\dgps4-cache\rev-work) and are never committed.
 
 .PARAMETER SkipAnalyze
   Reuse an existing completed raw export (raw/export_summary.json) and project.
-  Fails if the export is missing.
+  Fails if the export is missing. DecompileTargets still runs unless -SkipDecompile
+  is also given.
 
 .PARAMETER ForceAnalyze
   Delete the cached Ghidra project/raw export and rerun full auto-analysis.
@@ -298,11 +301,39 @@ Get-ChildItem -LiteralPath $PSScriptRoot -File | Sort-Object Name | ForEach-Obje
 Get-ChildItem -LiteralPath $GhidraScriptDir -File | Sort-Object Name | ForEach-Object {
     $toolFiles += [ordered]@{ path = "tools/rev/ghidra_scripts/$($_.Name)"; bytes = $_.Length; sha256 = (Get-Sha256 $_.FullName) }
 }
+$analysisCache = $null
+$stampPath = Join-Path $LogDir 'analyze_time.txt'
+if (Test-Path -LiteralPath $stampPath) {
+    $stampLines = @(Get-Content -LiteralPath $stampPath)
+    $startLine = $stampLines | Where-Object { $_ -like 'START *' } | Select-Object -First 1
+    $endLine = $stampLines | Where-Object { $_ -like 'END *' } | Select-Object -First 1
+    if ($startLine -and $endLine) {
+        $sTxt = $startLine.Substring(6).Trim()
+        $eTxt = $endLine.Substring(4).Trim()
+        $secs = $null
+        try {
+            $sDt = [DateTimeOffset]::Parse($sTxt).UtcDateTime
+            $eDt = [DateTimeOffset]::Parse($eTxt).UtcDateTime
+            $secs = [math]::Round(($eDt - $sDt).TotalSeconds, 2)
+        } catch {
+            $secs = $null
+        }
+        $analysisCache = [ordered]@{
+            source = $stampPath
+            started_utc = $sTxt
+            finished_utc = $eTxt
+            seconds = $secs
+        }
+    }
+}
+
 $runDoc = [ordered]@{
     schema = 'dgps4.rev.pipeline_run/1'
     generated_utc = (Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ')
     host = $env:COMPUTERNAME
     repo_commit = $null
+    analysis_reused = [bool]$SkipAnalyze
+    analysis_cache = $analysisCache
     inputs = [ordered]@{
         exe_path = $Exe
         exe_size = $exeSize
@@ -338,5 +369,6 @@ $runDoc = [ordered]@{
 }
 $runDoc.repo_commit = (& git -C $RepoRoot rev-parse HEAD 2>$null | Select-Object -First 1)
 $runPath = Join-Path $OutDir 'pipeline_run.json'
-($runDoc | ConvertTo-Json -Depth 12) + "`n" | Set-Content -LiteralPath $runPath -Encoding utf8NoBOM
+$runText = (($runDoc | ConvertTo-Json -Depth 12) -replace "`r`n", "`n") + "`n"
+[System.IO.File]::WriteAllText($runPath, $runText, (New-Object System.Text.UTF8Encoding($false)))
 Write-Log "pipeline complete in $($runDoc.elapsed_seconds)s; wrote $runPath"

@@ -12,10 +12,10 @@ engine_preinit_poststartup	p01_engine_preinit_poststartup	0x144465c70	PreInitPos
 engine_init	p01_engine_init	0x144463a20	FEngineLoop::Init
 engine_tick	p01_engine_tick	0x14446b0a0	FEngineLoop::Tick candidate
 engine_exit	p01_engine_exit	0x144462f70	engine exit/cleanup candidate
-bp_string_wrapper	p01_bp_string_wrapper	0x140f9cbc0	wide ExecuteUbergraph string xref -> ProcessEvent-like helper
-bp_ubergraph_dispatch	p01_bp_ubergraph_dispatch	0x141304920	function containing ASCII ExecuteUbergraph xref 0x1413069c0
-bp_ubergraph_accessor	p01_bp_ubergraph_accessor	0x14130e261	tiny lea accessor returning wide ExecuteUbergraph string 0x146962dc0
-bp_static_string_helper	p01_bp_static_string_helper	0x141304720	helper called by 0x140f9cbc0 with wide ExecuteUbergraph string
+bp_string_wrapper	p01_bp_string_wrapper	0x140f9cbc0	19-byte tail-jump stub: wide ExecuteUbergraph + 0x1488f5aa0 -> jmp 0x141304720
+bp_ubergraph_dispatch	p01_bp_ubergraph_dispatch	0x141304920	UnrealNames.cpp hardcoded-FName registration with ASCII ExecuteUbergraph xref (supporting only)
+bp_property_name_switch	p01_bp_property_name_switch	0x14130dd90	property/type-name switch; case at 0x14130e261 returns wide ExecuteUbergraph (supporting only)
+bp_static_string_helper	p01_bp_static_string_helper	0x141304720	string helper called by 0x140f9cbc0 with wide ExecuteUbergraph at 0x146962dc0
 bp_process_event	p01_bp_process_event	0x1414cf160	UObject::ProcessEvent dispatcher (UObject vtable 0x146978150 slot 74)
 bp_u_function_invoke	p01_bp_u_function_invoke	0x1413ee620	UFunction::Invoke (calls [UFunction+0xd8])
 event_execute_event_script	p01_event_execute_event_script	0x144cf7320	BCS_EventScriptSubsystem::ExecuteEventScript

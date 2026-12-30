@@ -1,0 +1,188 @@
+{
+ "schema": "dgps4.rev.index_manifest/1",
+ "image_base": "0x140000000",
+ "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+ "split_policy": {
+  "trigger_bytes": 4194304,
+  "part_target_bytes": 4128768,
+  "max_part_bytes": 5242880,
+  "boundary": "LF line boundaries; concatenating parts in concat_order reproduces the logical file byte-for-byte (utf-8, LF).",
+  "concat": "python tools/rev/concat_index.py <logical_name> [--out <file>]"
+ },
+ "datasets": [
+  {
+   "logical_name": "functions_index.jsonl",
+   "schema": "dgps4.rev.functions_index/1",
+   "split": true,
+   "bytes": 8264076,
+   "lines": 292539,
+   "sha256": "3722bc53e3150d53061b73244c9ce609c9b9619873654a6e96fdcd4b2f305e3f",
+   "parts": [
+    {
+     "path": "functions_index.part-001.jsonl",
+     "bytes": 4128749,
+     "lines": 147362,
+     "sha256": "8734a788ed6a3ace33df43e6c52f36bba0abc500b910d6aaeeb4cb33026a4281"
+    },
+    {
+     "path": "functions_index.part-002.jsonl",
+     "bytes": 4128749,
+     "lines": 144935,
+     "sha256": "25ab3442b56aae4b903bf0c7d61b9fc1dfaad9af9a8a88ed6379db8a498f0922"
+    },
+    {
+     "path": "functions_index.part-003.jsonl",
+     "bytes": 6578,
+     "lines": 242,
+     "sha256": "e38243a5e0c854aa192b41d0bb6fca6cb27d5dfea0a41a729beae3ff676562b2"
+    }
+   ],
+   "concat_order": [
+    "functions_index.part-001.jsonl",
+    "functions_index.part-002.jsonl",
+    "functions_index.part-003.jsonl"
+   ],
+   "concat_command": "python tools/rev/concat_index.py functions_index.jsonl",
+   "notes": "Complete function inventory from Ghidra plus .pdata gap fill and UE reflection thunk fill. Fields: a=VA, s=size (0 unknown), n=custom name (implicit FUN_<a> if absent), ns=namespace, t=thunk, nr=no-return, p=pdata-only, r=reflection-only thunk."
+  },
+  {
+   "logical_name": "strings_xrefs.jsonl",
+   "schema": "dgps4.rev.strings_xrefs/1",
+   "split": true,
+   "bytes": 10746224,
+   "lines": 106930,
+   "sha256": "b238eca2a2db5c95ff9c6edf3da192a6bb952e8bbfd8cf02133c32b7aec02f56",
+   "parts": [
+    {
+     "path": "strings_xrefs.part-001.jsonl",
+     "bytes": 4128754,
+     "lines": 38535,
+     "sha256": "59473ea788340b3bd74987a42632a326818ff5e17ec3e747e3918bf32fbc7fee"
+    },
+    {
+     "path": "strings_xrefs.part-002.jsonl",
+     "bytes": 4128744,
+     "lines": 42319,
+     "sha256": "86de42ae0d84e0c44f4ecc872c31e3263a4bdf7de8f44b012b4a90ca5e5a5c1c"
+    },
+    {
+     "path": "strings_xrefs.part-003.jsonl",
+     "bytes": 2488726,
+     "lines": 26076,
+     "sha256": "aa1624e4604933881b1b2c7e119de915eb14dd21c09acd13f125a940c18f3f5a"
+    }
+   ],
+   "concat_order": [
+    "strings_xrefs.part-001.jsonl",
+    "strings_xrefs.part-002.jsonl",
+    "strings_xrefs.part-003.jsonl"
+   ],
+   "concat_command": "python tools/rev/concat_index.py strings_xrefs.jsonl",
+   "notes": "Referenced strings: a=VA, e=encoding (a=ascii/narrow, w=wide), v=value, r=code xref from-VAs, d=data xref from-VAs, tr=truncated at source."
+  },
+  {
+   "logical_name": "native_functions.jsonl",
+   "schema": "dgps4.rev.native_functions/1",
+   "split": false,
+   "bytes": 3208580,
+   "lines": 13801,
+   "sha256": "26c823bf9a4d48dadbcba41cf4c0a1cb1402953cb54c1be0a4637183294096a4",
+   "parts": [
+    {
+     "path": "native_functions.jsonl",
+     "bytes": 3208580,
+     "lines": 13801,
+     "sha256": "26c823bf9a4d48dadbcba41cf4c0a1cb1402953cb54c1be0a4637183294096a4"
+    }
+   ],
+   "concat_order": [
+    "native_functions.jsonl"
+   ],
+   "concat_command": "python tools/rev/concat_index.py native_functions.jsonl",
+   "notes": "One row per UFunction metadata/exec-table entry: c=class, n=name, e=exec thunk VA, g=getter thunk VA, t=exec table VA, gt=getter table VA, nv=name string VA, m=metadata VA, ctor=class registration VA, f1/f2=UFunction flags, p=param struct VA."
+  },
+  {
+   "logical_name": "reflection_callgraph.jsonl",
+   "schema": "dgps4.rev.reflection_callgraph/1",
+   "split": false,
+   "bytes": 3267179,
+   "lines": 12971,
+   "sha256": "6a0c4f147d23e9564dd05da19b65d6020dbbed59f6d9316a96261abb57177510",
+   "parts": [
+    {
+     "path": "reflection_callgraph.jsonl",
+     "bytes": 3267179,
+     "lines": 12971,
+     "sha256": "6a0c4f147d23e9564dd05da19b65d6020dbbed59f6d9316a96261abb57177510"
+    }
+   ],
+   "concat_order": [
+    "reflection_callgraph.jsonl"
+   ],
+   "concat_command": "python tools/rev/concat_index.py reflection_callgraph.jsonl",
+   "notes": "Native UFunction reflection rows with direct callers of exec/getter thunks, callees of exec thunks, and name_refs (xrefs to the UFunction name string at nv). Edge pairs are [va] or [va,name]; ext lists external imports."
+  }
+ ],
+ "auxiliary_json": [
+  {
+   "path": "pe_meta.json",
+   "bytes": 3571,
+   "sha256": "c4e4fc620a4b87f8b58509f2d4bfa718f8277c9444e858ea3ef59c18409c879c"
+  },
+  {
+   "path": "imports.json",
+   "bytes": 136534,
+   "sha256": "22f89007d6a059bfe36bb6e5a7f2c4d4b3cfc1610abfddd8a3cc704d7c0514cb"
+  },
+  {
+   "path": "exports.json",
+   "bytes": 11146,
+   "sha256": "fbbf5b811fae90affa1d92210546a0175276ebd387ade0ab406d464c8938fe98"
+  },
+  {
+   "path": "vtables_rtti.json",
+   "bytes": 441236,
+   "sha256": "0082c8998d007994e5f3b3cf7e670d4a04c96ed01e494acdd200fc06c0a402b6"
+  },
+  {
+   "path": "ue_reflection_tables.json",
+   "bytes": 862238,
+   "sha256": "04b2e3ee83b45f2283f5b1746d12411d26e4f72fe9ffa09b7ca1e71e1a2ad9a7"
+  },
+  {
+   "path": "native_reflection_summary.json",
+   "bytes": 2530,
+   "sha256": "4fac021265249b82f62d1ac97d05d8bcd4defc340cfd54c36a2607696a81c7d1"
+  },
+  {
+   "path": "functions_summary.json",
+   "bytes": 1412,
+   "sha256": "aeb0186e284e25a6d723eb84a35dc66fd65a7ca07f4299c01b1b0127f3868193"
+  },
+  {
+   "path": "strings_summary.json",
+   "bytes": 526,
+   "sha256": "a5d30f3db22804d48c34e399f757efa89ea7a709d15383b29c97bb07589ddc0d"
+  },
+  {
+   "path": "call_graph_summary.json",
+   "bytes": 8390,
+   "sha256": "d1f4de51c51d9ce62326b8ab5f517f82d94c3b99dac8e57e08c02687c33c99a3"
+  },
+  {
+   "path": "reflection_callgraph_summary.json",
+   "bytes": 5384,
+   "sha256": "67837c9085030b379df4b473a080dedf6f55406c701b4802def3c5a6a0dc7a1c"
+  },
+  {
+   "path": "ue_classes_index.json",
+   "bytes": 387465,
+   "sha256": "ea1926725b62a792d18e7fab995b159d8a1c98ccb358c30cc6cf10a1f160ad15"
+  },
+  {
+   "path": "ue_classes_summary.json",
+   "bytes": 540,
+   "sha256": "fe9e42d071a1586e15d10501a9a84e71f2b6a77ec33e01911491f4ae6d017ea9"
+  }
+ ]
+}

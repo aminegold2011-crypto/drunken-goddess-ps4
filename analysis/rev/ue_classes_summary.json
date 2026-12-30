@@ -1,0 +1,13 @@
+{
+ "schema": "dgps4.rev.ue_classes_index/1",
+ "counts": {
+  "classes": 533,
+  "classes_with_exec_table": 123,
+  "classes_with_getter_table": 65,
+  "classes_with_metadata": 171,
+  "functions_listed": 1125,
+  "functions_with_exec": 944,
+  "functions_with_getter": 762
+ },
+ "notes": "Game native classes from analysis/gameplay/classes.json joined to native UFunction metadata/tables by registration_func_va. wide_name_refs are direct xrefs to the UTF-16 class-name string; per-function name-string xrefs are in strings_xrefs.jsonl (nv VA)."
+}
