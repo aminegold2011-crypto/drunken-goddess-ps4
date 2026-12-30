@@ -11,7 +11,7 @@ and maps each finding to the recovered dossier (p06 search U01-U21, p07 scoring
 H1-H10/U01-U20, p08 Fam runtime/rule-0010/manifest-gaps/open-blockers).
 
 Baseline inventory: `analysis/gameplay/p16_agent57_cleanroom_inventory.json`
-(sha256 `0d37e095c465e229059f9e5c8b254785306ca905e161968d63b079e523b417ff`),
+(sha256 `73d15648c655d67acf71ecc3aea9526324c65b5f35e553241a13aede8f003b0a`),
 generated deterministically by `tools/gameplay/p16_agent57_cleanroom_audit.py`
 at baseline commit `0b1f53703fc81e9db1e57f6b3ee78656155089d7`
 (`origin/agent-60/p16`, 2026-12-30T11:02:01Z).
@@ -58,9 +58,13 @@ committed source files and the three committed recovered JSON dossiers.
   - `analysis/gameplay/search_rules_recovered.json`
     `00c27d5b6a7bb44ac7fb0a3acb575313924e042fb6a78c9d1bb71878550e2d03` (71,379 B)
   - `analysis/gameplay/scoring_recovered.json`
-    `935659d0ddd780cad7907e03053ae4f10e2132d5f15ba2060c87178f951b9f08` (76,622 B)
+    `a06b32c9ac99bd54738936fc1d3b3055efbad08af5fca97ea205782bb99892f5` (79,583 B)
+    (refreshed after agent-47 native p07 merge added H9_U10_120 -> 414 vectors)
   - `analysis/gameplay/fam_runtime_recovered.json`
-    `5d908cc6e22194e0b23206c1ae44cdd335c1ac5e1c55424189bef103108e196a` (135,823 B)
+    `eeeb9a50d289a86eb28467c1acb44d281eb4408c0d12c4510178395845afe8da` (136,636 B)
+    (refreshed after agent-32 native p08 CostScaler/GetCurrentFamAlcoholMax merge)
+  - Note: the target-file snapshot/findings remain the `0b1f537` baseline; only
+    these three recovered-dossier pins track the current merged recovered JSON.
 - Every target file's full sha256, byte size and line count is recorded under
   `targets` in the inventory JSON.
 
@@ -366,7 +370,7 @@ merged into `agent-60/p16`:
 Commands run at baseline `0b1f537`:
 
 - `python tools\gameplay\p16_agent57_cleanroom_audit.py --write-inventory` ->
-  `wrote analysis/gameplay/p16_agent57_cleanroom_inventory.json (findings=231, sha256=0d37e095c465e229059f9e5c8b254785306ca905e161968d63b079e523b417ff)`.
+  `wrote analysis/gameplay/p16_agent57_cleanroom_inventory.json (findings=231, sha256=73d15648c655d67acf71ecc3aea9526324c65b5f35e553241a13aede8f003b0a)`.
 - `python tools\gameplay\p16_agent57_cleanroom_audit.py --check` ->
   `OK: analysis/gameplay/p16_agent57_cleanroom_inventory.json matches current scan (findings=231, unclassified=0)`.
 - `python tools\gameplay\p16_agent57_cleanroom_audit.py --diff` ->
