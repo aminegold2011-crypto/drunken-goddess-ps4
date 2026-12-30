@@ -1,0 +1,2359 @@
+// Drunken Goddess Reflux PS4 port - clean-room main-game session controller.
+//
+// Evidence: analysis/gameplay/state_machine.json + docs/gameplay/state_machine.md
+// (task b05), pure rules from src/gameplay/bar_rules.* (g01) and
+// src/gameplay/scoring.* (g02).  Every transition in this file carries its b05
+// transition id (T01..T29, G06..G11) in the trace so a run can be replayed
+// against the evidence table.
+#include "gameplay/main_game_session.h"
+
+#include <algorithm>
+#include <iomanip>
+#include <optional>
+#include <sstream>
+#include <utility>
+
+namespace dg::gameplay::session {
+
+// ---------------------------------------------------------------------------
+// Names / evidence tables
+// ---------------------------------------------------------------------------
+
+std::string_view event_type_name(dg::core::EventType type) {
+    switch (type) {
+    case session_events::kShuffleStart: return "Shuffle.Start";
+    case session_events::kShuffleEnd: return "Shuffle.End";
+    case session_events::kSkillMovieEnd: return "Skill.Movie.End";
+    case session_events::kGlassSelected: return "Glass.Selected";
+    case session_events::kGlassSelectedFam: return "Glass.Selected.Fam";
+    case session_events::kGlassReturnToDeck: return "Glass.ReturnToDeck";
+    case session_events::kTurnEnd: return "Turn.End";
+    case session_events::kDrank: return "Drank";
+    case session_events::kCoinFlipFinish: return "CoinFlip.Finish";
+    case session_events::kCoolOffFinish: return "CoolOff.Finish";
+    case session_events::kSkillItemHovered: return "SkillItem.Hovered";
+    case session_events::kSkillItemUnHovered: return "SkillItem.UnHovered";
+    case session_events::kSkillItemSelected: return "SkillItem.Selected";
+    case session_events::kInputNext: return "Input.Next";
+    case session_events::kInputDown: return "Input.Down";
+    case session_events::kInputUp: return "Input.Up";
+    case session_events::kInputRight: return "Input.Right";
+    case session_events::kInputLeft: return "Input.Left";
+    case session_events::kInputInteract: return "Input.Interact";
+    case session_events::kGameOverRetry: return "GameOver.Retry";
+    case session_events::kGameOverTitle: return "GameOver.Title";
+    case session_events::kReroll: return "Reroll";
+    case dg::core::event_type::kAppQuit: return "App.Quit";
+    case dg::core::event_type::kMenuConfirm: return "Menu.Confirm";
+    case dg::core::event_type::kMenuCancel: return "Menu.Cancel";
+    case dg::core::event_type::kMenuPause: return "Menu.Pause";
+    default: return "Unknown";
+    }
+}
+
+const std::array<StateSpec, kStateCount>& state_specs() {
+    static const std::array<StateSpec, kStateCount> table = {{
+        {StateIndex::Start, "Start", "GA_MainGameState_Start.uasset", "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_Start.GA_MainGameState_Start_C", "ゲーム開始:", "GA_MainGameState_PlayDrinkToBoard_C", StateIndex::PlayDrinkToBoard, 1, GamePhase::MainGameEntry, StatusCheckPhase::None, false, false, false, "", 0, {}, -99, "Start CDO StateName/Next=PlayDrinkToBoard; K[62] @1752 RunScript(CS_Battle_Start); K[64] @1793 TransitionToNextState (T01)"},
+        {StateIndex::PlayDrinkToBoard, "PlayDrinkToBoard", "GA_MainGameState_PlayDrinkToBoard.uasset", "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_PlayDrinkToBoard.GA_MainGameState_PlayDrinkToBoard_C", "酒デッキを選択:", "GA_MainGameState_ShuffleDrinksOnBoard_C", StateIndex::ShuffleDrinksOnBoard, 2, GamePhase::MainGameTurn, StatusCheckPhase::None, false, false, false, "", 10, {"Bacchus.MainGame.State.PlayDrinkToBoard"}, -99, "CDO Next=ShuffleDrinksOnBoard RerollCost=10 tag PlayDrinkToBoard; K[106] Bottle_Wait_Select, K[61] Confirm, K[58] Cancel; K[203] @5991 TransitionToNextState (T02)"},
+        {StateIndex::ShuffleDrinksOnBoard, "ShuffleDrinksOnBoard", "GA_MainGameState_ShuffleDrinksOnBoard.uasset", "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_ShuffleDrinksOnBoard.GA_MainGameState_ShuffleDrinksOnBoard_C", "酒をシャッフル:", "GA_MainGameState_SelectTrickCard_C", StateIndex::SelectTrickCard, 3, GamePhase::MainGameTurn, StatusCheckPhase::None, false, false, false, "", 0, {}, -99, "CDO Next=SelectTrickCard; K[76] @2893 Shuffle.Start, K[5] @130 Shuffle.End, K[27] @1093 GiveAbilityAndActivateOnceOnDirector(SelectTrickCard) (T03)"},
+        {StateIndex::SelectTrickCard, "SelectTrickCard", "GA_MainGameState_SelectTrickCard.uasset", "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectTrickCard.GA_MainGameState_SelectTrickCard_C", "トリックカード選択:", "GA_MainGameState_SelectGlassPlayer_C", StateIndex::SelectGlassPlayer, 4, GamePhase::MainGameTurn, StatusCheckPhase::CardSelect, false, false, false, "", 0, {"Bacchus.MainGame.State.SelectTrickCard"}, -99, "CDO Next=SelectGlassPlayer StatusCheckPhase=CardSelect tag SelectTrickCard; K[73] Trick_Wait_Select, K[88]/K[91] Trick_Select_End, K[224] Skill.Movie.End, K[155] @4002 TransitionToNextState (T04)"},
+        {StateIndex::SelectGlassPlayer, "SelectGlassPlayer", "GA_MainGameState_SelectGlassPlayer.uasset", "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectGlassPlayer.GA_MainGameState_SelectGlassPlayer_C", "グラス選択 PL:", "", StateIndex::Count, 5, GamePhase::MainGameTurn, StatusCheckPhase::GlassSelect, false, false, false, "", 0, {"Bacchus.MainGame.State.PlayerSelectGlass", "Bacchus.MainGame.Camera.Mode.Near"}, -99, "CDO StatusCheckPhase=GlassSelect tags PlayerSelectGlass+Camera.Mode.Near; K[78] Glass_Wait_Select, K[34] Glass_Selected, K[61] @2256 Glass.Selected, K[44] SelectGlassBartender (T05), K[48] self (T06)"},
+        {StateIndex::SelectGlassBartender, "SelectGlassBartender", "GA_MainGameState_SelectGlassBartender.uasset", "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectGlassBartender.GA_MainGameState_SelectGlassBartender_C", "グラス選択 BT:", "", StateIndex::Count, 6, GamePhase::MainGameTurn, StatusCheckPhase::None, false, false, false, "", 0, {"Bacchus.MainGame.Camera.Mode.Near"}, -99, "CDO tag Camera.Mode.Near; K[37] GA_Fam_SelectGlass_C, K[28] @711 Glass.Selected.Fam, K[57] @1995 SelectedGlassBoth (T07), K[53] @1722 dynamic class (T08)"},
+        {StateIndex::SelectedGlassBoth, "SelectedGlassBoth", "GA_MainGameState_SelectedGlassBoth.uasset", "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectedGlassBoth.GA_MainGameState_SelectedGlassBoth_C", "両グラス選択後:", "GA_MainGameState_DrawCard_C", StateIndex::DrawCard, 7, GamePhase::MainGameTurn, StatusCheckPhase::None, false, false, false, "", 0, {"Bacchus.MainGame.Camera.Mode.Near"}, -99, "CDO Next=DrawCard tag Camera.Mode.Near; K[12] @219 WaitGameplayEvent(Turn.End), K[26] @536 Send(Turn.End), K[27] @729 TransitionToNextState (T09), K[103] @2961 Cheer (T10)"},
+        {StateIndex::DrawCard, "DrawCard", "GA_MainGameState_DrawCard.uasset", "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_DrawCard.GA_MainGameState_DrawCard_C", "ドローカード:", "GA_MainGameState_SuggestChangeRules_C", StateIndex::SuggestChangeRules, 8, GamePhase::MainGameTurn, StatusCheckPhase::None, true, true, false, "", 0, {}, -99, "CDO Next=SuggestChangeRules bBlocksGameMenu=true bEndsFamSkillOnBegin=true; K[134] Skill Item Datas, K[137] Finish, K[142] HideHandCards, K[140] @4074 TransitionToNextState (T11)"},
+        {StateIndex::SuggestChangeRules, "SuggestChangeRules", "GA_MainGameState_SuggestChangeRules.uasset", "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SuggestChangeRules.GA_MainGameState_SuggestChangeRules_C", "Fam ルール提案:", "GA_MainGameState_PlayDrinkToBoard_C", StateIndex::PlayDrinkToBoard, 9, GamePhase::MainGameTurn, StatusCheckPhase::None, false, false, false, "", 0, {"Bacchus.MainGame.State.SuggestChangeRules"}, -99, "CDO Next=PlayDrinkToBoard Fam Skill Data=DA_FamSkillItem_0001 tag SuggestChangeRules; K[9] @234 ResetFamRuleGauge+K[10] @266 (T12 fast); K[103] Idle, K[64] FamRule_CutIn, K[125] FamRule_Suggest, K[178] @5008 CoolOff.Finish, K[113] @2961 (T13 main)"},
+        {StateIndex::ChoiseSkillItem, "ChoiseSkillItem", "GA_MainGameState_ChoiseSkillItem.uasset", "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_ChoiseSkillItem.GA_MainGameState_ChoiseSkillItem_C", "LvUp報酬選択:", "GA_MainGameState_SuggestChangeRules_C", StateIndex::SuggestChangeRules, 10, GamePhase::MainGameReward, StatusCheckPhase::None, false, false, false, "", 0, {}, -99, "CDO Next=SuggestChangeRules; K[27] Wait SkillItem.Hovered, K[132] Wait SkillItem.Selected, K[80]/K[81] TotalTP==0, K[122]/K[123] ActiveSkills, K[94]/K[124]/K[129] TransitionToNextState (T14)"},
+        {StateIndex::ReduceAlcohol, "ReduceAlcohol", "GA_MainGameState_ReduceAlcohol.uasset", "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_ReduceAlcohol.GA_MainGameState_ReduceAlcohol_C", "酔い度減少:", "GA_MainGameState_PlayDrinkToBoard_C", StateIndex::PlayDrinkToBoard, 11, GamePhase::MainGameTurn, StatusCheckPhase::None, false, false, false, "", 0, {}, -99, "CDO Next=PlayDrinkToBoard; K[1] @10 TransitionToNextState (T15); secondary K[15] @302 AddCurrentTurn, K[17] @369 CoolOff.Finish when bIsFinished1stCheer"},
+        {StateIndex::CustomDeck, "CustomDeck", "GA_MainGameState_CustomDeck.uasset", "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_CustomDeck.GA_MainGameState_CustomDeck_C", "酒デッキカスタム:", "GA_MainGameState_1stCheers_C", StateIndex::FirstCheers, 12, GamePhase::MainGameTurn, StatusCheckPhase::None, false, false, false, "", 10, {}, -99, "CDO Next=1stCheers RerollCost=10; K[2] @40 SetupDrinkDeck, K[3] @72 TransitionToNextState (T16)"},
+        {StateIndex::FirstCheers, "1stCheers", "GA_MainGameState_1stCheers.uasset", "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_1stCheers.GA_MainGameState_1stCheers_C", "最初の乾杯:", "", StateIndex::Count, 13, GamePhase::MainGameFirstRound, StatusCheckPhase::None, false, false, false, "", 0, {"Bacchus.MainGame.Camera.Mode.Near"}, -99, "CDO CurrentIndex=-1 tag Camera.Mode.Near; K[84] @2400 SelectGlassBartender, K[85] @2590 K2_EndAbility (T17)"},
+        {StateIndex::CoinFlip, "CoinFlip", "GA_MainGameState_CoinFlip.uasset", "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_CoinFlip.GA_MainGameState_CoinFlip_C", "コインフリップ:", "", StateIndex::Count, 14, GamePhase::MainGameTurn, StatusCheckPhase::None, false, false, false, "", 0, {"Bacchus.MainGame.State.CoinFlip"}, -99, "CDO tag CoinFlip; K[69] @2182 CoinFlip.Finish, K[76] @2336 SelectGlassPlayer (T18), K[11] @188 dynamic class (T19)"},
+        {StateIndex::Cheer, "Cheer", "GA_MainGameState_Cheer.uasset", "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_Cheer.GA_MainGameState_Cheer_C", "乾杯:", "", StateIndex::Count, 15, GamePhase::MainGameTurn, StatusCheckPhase::None, true, false, false, "", 0, {}, -99, "CDO bBlocksGameMenu=true OnFinishCheer; K[217] CS_Battle_Cheers, K[337] CS_Battle_Judge_Start, K[25] Glass.ReturnToDeck, K[27] Drank; Busted K[12] @201 K2Node_Select -> BustPlayer/BustBartender/BustBoth (T20-T22)"},
+        {StateIndex::BustPlayer, "BustPlayer", "GA_MainGameState_BustPlayer.uasset", "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustPlayer.GA_MainGameState_BustPlayer_C", "嘔吐 PL :", "", StateIndex::Count, 16, GamePhase::MainGameResult, StatusCheckPhase::None, false, false, false, "FAM_LOSE", 0, {"Bacchus.MainGame.Camera.Mode.Near"}, -99, "CDO AchievementStatOnActivate=FAM_LOSE tag Camera.Mode.Near; K[139] GetLP, K[141] EqualEqual, K[36] GameOver (T23), K[145] SearchModeSubsystem:Start (T24); K[48] CS_EVENT_020_00, K[65] CS_Battle_Lose, K[108] @2857 Turn.End, K[110] ChoiseSkillItem (T25)"},
+        {StateIndex::BustBartender, "BustBartender", "GA_MainGameState_BustBartender.uasset", "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.GA_MainGameState_BustBartender_C", "嘔吐 BT :", "", StateIndex::Count, 17, GamePhase::MainGameResult, StatusCheckPhase::None, false, false, false, "FAM_WIN", 0, {"Bacchus.MainGame.Camera.Mode.Near"}, -99, "CDO AchievementStatOnActivate=FAM_WIN tag Camera.Mode.Near; CS_EVENT_010_00/CS_Battle_Win, CalcVictoryCoinReward/AddCoin/MarkFamWon; K[28] @875 Turn.End, K[30] @1088 ChoiseSkillItem (T26)"},
+        {StateIndex::BustBoth, "BustBoth", "GA_MainGameState_BustBoth.uasset", "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBoth.GA_MainGameState_BustBoth_C", "嘔吐 両者:", "", StateIndex::Count, 18, GamePhase::MainGameResult, StatusCheckPhase::None, false, false, true, "", 0, {"Bacchus.MainGame.Camera.Mode.Near"}, -99, "CDO terminal tag Camera.Mode.Near; K[4] @127 RunScriptAsync(CS_Battle_Draw), K[1] @10 K2_EndAbility (T27)"},
+        {StateIndex::GameOver, "GameOver", "GA_MainGameState_GameOver.uasset", "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_GameOver.GA_MainGameState_GameOver_C", "ゲームオーバー:", "", StateIndex::Count, 19, GamePhase::GameOver, StatusCheckPhase::None, false, false, true, "", 0, {}, -99, "CDO terminal; K[2] @108 RunScriptAsync(CS_Battle_GameOver), creates WB_GameOver_C; WB_GameOver K[9]-K[32] growth/AddBattleXP/AsyncSaveData, K[40]-K[47] Retry (G10), K[49] Title Boot From=Menu? (G11)"},
+        {StateIndex::Ending, "Ending", "GA_MainGameState_Ending.uasset", "/Game/Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending.GA_MainGameState_Ending_C", "", "", StateIndex::Count, 20, GamePhase::Ending, StatusCheckPhase::None, false, false, true, "", 0, {}, -1, "CDO Ending ID=-1; GetDisplayText formats Name/ID; no transition calls observed (abstract template, Q2)"},
+        {StateIndex::Ending_01, "Ending_01", "GA_MainGameState_Ending_01.uasset", "/Game/Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending_01.GA_MainGameState_Ending_01_C", "敗北", "", StateIndex::Count, 21, GamePhase::Ending, StatusCheckPhase::None, false, false, true, "", 0, {}, 1, "CDO Ending ID=1 Ending Name=Defeat; WB_Ending_Kari creates WB_GameOver, runs CS_Battle_GameOver, formats message, AchieveEnding, To GameOver (T28)"},
+        {StateIndex::Ending_02, "Ending_02", "GA_MainGameState_Ending_02.uasset", "/Game/Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending_02.GA_MainGameState_Ending_02_C", "通常勝利", "", StateIndex::Count, 22, GamePhase::Ending, StatusCheckPhase::None, false, false, true, "", 0, {}, 2, "CDO Ending ID=2 Ending Name=Normal victory; package data/CDO-only (2 exports); inherits ending family behavior (hypothesized, Q2)"},
+    }};
+    return table;
+}
+
+const StateSpec& state_spec(StateIndex index) {
+    const std::size_t i = static_cast<std::size_t>(index);
+    if (i >= kStateCount) {
+        return state_specs()[static_cast<std::size_t>(StateIndex::Start)];
+    }
+    return state_specs()[i];
+}
+
+const char* state_id(StateIndex index) {
+    const std::size_t i = static_cast<std::size_t>(index);
+    if (i >= kStateCount) {
+        return "Invalid";
+    }
+    return state_specs()[i].id.data();
+}
+
+const char* state_name(StateIndex index) {
+    switch (index) {
+    case StateIndex::Start: return "Start";
+    case StateIndex::PlayDrinkToBoard: return "PlayDrinkToBoard";
+    case StateIndex::ShuffleDrinksOnBoard: return "ShuffleDrinksOnBoard";
+    case StateIndex::SelectTrickCard: return "SelectTrickCard";
+    case StateIndex::SelectGlassPlayer: return "SelectGlassPlayer";
+    case StateIndex::SelectGlassBartender: return "SelectGlassBartender";
+    case StateIndex::SelectedGlassBoth: return "SelectedGlassBoth";
+    case StateIndex::DrawCard: return "DrawCard";
+    case StateIndex::SuggestChangeRules: return "SuggestChangeRules";
+    case StateIndex::ChoiseSkillItem: return "ChoiseSkillItem";
+    case StateIndex::ReduceAlcohol: return "ReduceAlcohol";
+    case StateIndex::CustomDeck: return "CustomDeck";
+    case StateIndex::FirstCheers: return "FirstCheers";
+    case StateIndex::CoinFlip: return "CoinFlip";
+    case StateIndex::Cheer: return "Cheer";
+    case StateIndex::BustPlayer: return "BustPlayer";
+    case StateIndex::BustBartender: return "BustBartender";
+    case StateIndex::BustBoth: return "BustBoth";
+    case StateIndex::GameOver: return "GameOver";
+    case StateIndex::Ending: return "Ending";
+    case StateIndex::Ending_01: return "Ending_01";
+    case StateIndex::Ending_02: return "Ending_02";
+    case StateIndex::Count: break;
+    }
+    return "Invalid";
+}
+
+StateIndex state_index_from_id(std::string_view id) {
+    if (id == "FirstCheers") {
+        return StateIndex::FirstCheers;
+    }
+    for (const StateSpec& spec : state_specs()) {
+        if (spec.id == id) {
+            return spec.index;
+        }
+    }
+    return StateIndex::Count;
+}
+
+const char* game_phase_name(GamePhase phase) {
+    switch (phase) {
+    case GamePhase::MainGameEntry: return "main_game_entry";
+    case GamePhase::MainGameTurn: return "main_game_turn";
+    case GamePhase::MainGameReward: return "main_game_reward";
+    case GamePhase::MainGameFirstRound: return "main_game_first_round";
+    case GamePhase::MainGameResult: return "main_game_result";
+    case GamePhase::GameOver: return "game_over";
+    case GamePhase::Ending: return "ending";
+    }
+    return "unknown";
+}
+
+const char* status_check_phase_name(StatusCheckPhase phase) {
+    switch (phase) {
+    case StatusCheckPhase::None: return "None";
+    case StatusCheckPhase::CardSelect: return "CardSelect";
+    case StatusCheckPhase::GlassSelect: return "GlassSelect";
+    case StatusCheckPhase::HandCheck: return "HandCheck";
+    }
+    return "None";
+}
+
+const char* transition_confidence_name(TransitionConfidence value) {
+    switch (value) {
+    case TransitionConfidence::Confirmed: return "confirmed";
+    case TransitionConfidence::ConfirmedCallHypothesizedCondition: return "confirmed_call/hypothesized_condition";
+    case TransitionConfidence::Hypothesized: return "hypothesized";
+    }
+    return "hypothesized";
+}
+
+const std::array<TransitionSpec, 42>& transition_specs() {
+    static const std::array<TransitionSpec, 42> table = {{
+        {"T01", "Start", "PlayDrinkToBoard", StateIndex::Start, StateIndex::PlayDrinkToBoard, TransitionConfidence::Confirmed, "Start ability init/run completes (CS_Battle_Start run)", "NextStateAbilityClass default = GA_MainGameState_PlayDrinkToBoard_C", "GA_MainGameState_Start ExecuteUbergraph K[62] @1752 RunScript(CS_Battle_Start); K[64] @1793 TransitionToNextState; CDO NextStateAbilityClass", "TransitionToNextState (NextStateAbilityClass)"},
+        {"T02", "PlayDrinkToBoard", "ShuffleDrinksOnBoard", StateIndex::PlayDrinkToBoard, StateIndex::ShuffleDrinksOnBoard, TransitionConfidence::Confirmed, "Drink placement/selection accepted", "NextStateAbilityClass default = GA_MainGameState_ShuffleDrinksOnBoard_C", "GA_MainGameState_PlayDrinkToBoard ExecuteUbergraph K[203] @5991 TransitionToNextState; K[106] @3263 RunScript(CS_Battle_Bottle_Wait_Select); K[58]/K[61] Cancel/Confirm scripts; CDO NextStateAbilityClass", "TransitionToNextState (Accept -> NextStateAbilityClass)"},
+        {"T03", "ShuffleDrinksOnBoard", "SelectTrickCard", StateIndex::ShuffleDrinksOnBoard, StateIndex::SelectTrickCard, TransitionConfidence::Confirmed, "Board shuffle animation/events finish", "Unconditional at end of shuffle flow", "GA_MainGameState_ShuffleDrinksOnBoard ExecuteUbergraph K[27] @1093 GiveAbilityAndActivateOnceOnDirector(GA_MainGameState_SelectTrickCard_C); K[22] @1004 K2_EndAbility; K[5]/K[76] SendGameplayEventToAll", "GiveAbilityAndActivateOnceOnDirector(SelectTrickCard)"},
+        {"T04", "SelectTrickCard", "SelectGlassPlayer", StateIndex::SelectTrickCard, StateIndex::SelectGlassPlayer, TransitionConfidence::Confirmed, "Trick card selection phase ends", "NextStateAbilityClass default = GA_MainGameState_SelectGlassPlayer_C", "GA_MainGameState_SelectTrickCard ExecuteUbergraph K[155] @4002 TransitionToNextState; K[88]/K[91] RunScript(CS_Battle_Trick_Select_End); K[73] RunScript(CS_Battle_Trick_Wait_Select); CDO NextStateAbilityClass", "TransitionToNextState (NextStateAbilityClass)"},
+        {"T05", "SelectGlassPlayer", "SelectGlassBartender", StateIndex::SelectGlassPlayer, StateIndex::SelectGlassBartender, TransitionConfidence::Confirmed, "Player glass selection resolved", "Standard player-select branch (alternative is self re-entry T06)", "GA_MainGameState_SelectGlassPlayer ExecuteUbergraph K[44] @1548 GiveAbilityAndActivateOnceWithEventData(GA_MainGameState_SelectGlassBartender_C); K[45] @1738 K2_EndAbility; K[61] @2256 SendGameplayEventToAll(Bacchus.Event.Glass.Selected)", "GiveAbilityAndActivateOnceWithEventData(SelectGlassBartender)"},
+        {"T06", "SelectGlassPlayer", "SelectGlassPlayer", StateIndex::SelectGlassPlayer, StateIndex::SelectGlassPlayer, TransitionConfidence::Hypothesized, "Repeated/alternate player glass selection", "Branch alternative to T05 (e.g. reverse glass select / second pick); exact predicate not decoded", "GA_MainGameState_SelectGlassPlayer ExecuteUbergraph K[48] @1773 GiveAbilityAndActivateOnceWithEventData(GA_MainGameState_SelectGlassPlayer_C); K[49] @1963 K2_EndAbility", "policy.player_glass_reselect"},
+        {"T07", "SelectGlassBartender", "SelectedGlassBoth", StateIndex::SelectGlassBartender, StateIndex::SelectedGlassBoth, TransitionConfidence::Confirmed, "Both player and bartender have selected", "IsSelectedByPlayerAndBartender (helper call observed in function flow)", "GA_MainGameState_SelectGlassBartender ExecuteUbergraph K[57] @1995 GiveAbilityAndActivateOnceWithEventData(GA_MainGameState_SelectedGlassBoth_C); K[37] @1076 GA_Fam_SelectGlass_C; K[28] @711 SendGameplayEventToAll(Bacchus.Event.Glass.Selected.Fam)", "GiveAbilityAndActivateOnceWithEventData (IsSelectedByPlayerAndBartender)"},
+        {"T08", "SelectGlassBartender", "SelectGlassPlayer", StateIndex::SelectGlassBartender, StateIndex::SelectGlassPlayer, TransitionConfidence::Hypothesized, "Only one side selected / re-open player selection", "Target class read from Temp_class_Variable; SelectGlassPlayer_C is the only other state class constant in function scope besides SelectedGlassBoth_C", "GA_MainGameState_SelectGlassBartender ExecuteUbergraph K[53] @1722 GiveAbilityAndActivateOnceWithEventData (no direct class const on line); class constants at K[37] GA_Fam_SelectGlass_C, K[48]/K[57] SelectedGlassBoth_C, K[51] SelectGlassPlayer_C; K[54] @1956 K2_EndAbility", "policy.both_glass_selected"},
+        {"T09", "SelectedGlassBoth", "DrawCard", StateIndex::SelectedGlassBoth, StateIndex::DrawCard, TransitionConfidence::Confirmed, "Bacchus.Event.Turn.End handled after post-selection choreography", "NextStateAbilityClass default = GA_MainGameState_DrawCard_C; WaitGameplayEvent Turn.End then re-Send Turn.End", "GA_MainGameState_SelectedGlassBoth ExecuteUbergraph K[12] @219 WaitGameplayEvent(Bacchus.Event.Turn.End); K[26] @536 SendGameplayEventToAll(Bacchus.Event.Turn.End); K[27] @729 TransitionToNextState; CDO NextStateAbilityClass", "TransitionToNextState (Wait Turn.End -> Send Turn.End)"},
+        {"T10", "SelectedGlassBoth", "Cheer", StateIndex::SelectedGlassBoth, StateIndex::Cheer, TransitionConfidence::ConfirmedCallHypothesizedCondition, "Glass return/cheer choreography point (After Cheer / Start Return Glass to Center / timeline callbacks)", "Exact branch condition not decoded; Cheer activation call is present in ubergraph", "GA_MainGameState_SelectedGlassBoth ExecuteUbergraph K[103] @2961 GiveAbilityAndActivateOnceWithEventData(GA_MainGameState_Cheer_C); entry points After Cheer @2315, Start Return Glass to Center @3041, ToEnd @3031, timeline callbacks @1558/@1975", "policy.should_launch_cheer"},
+        {"T11", "DrawCard", "SuggestChangeRules", StateIndex::DrawCard, StateIndex::SuggestChangeRules, TransitionConfidence::Confirmed, "Card draw/discard finished and skill-item loop drained", "NextStateAbilityClass default = GA_MainGameState_SuggestChangeRules_C; bBlocksGameMenu=true, bEndsFamSkillOnBegin=true during DrawCard", "GA_MainGameState_DrawCard ExecuteUbergraph K[140] @4074 TransitionToNextState; K[134] @3988 Array_IsNotEmpty(Skill Item Datas); K[137] @4058 Finish; K[142] @4085 HideHandCards; CDO NextStateAbilityClass", "TransitionToNextState (NextStateAbilityClass)"},
+        {"T12", "SuggestChangeRules", "PlayDrinkToBoard", StateIndex::SuggestChangeRules, StateIndex::PlayDrinkToBoard, TransitionConfidence::Confirmed, "Fast path: no rule suggestion needed / gauge reset path", "Path containing ResetFamRuleGauge at K[9]; predicate not fully decoded", "GA_MainGameState_SuggestChangeRules ExecuteUbergraph K[9] @234 ResetFamRuleGauge; K[10] @266 TransitionToNextState; CDO NextStateAbilityClass=GA_MainGameState_PlayDrinkToBoard_C", "policy.suggest_rules_fast_path"},
+        {"T13", "SuggestChangeRules", "PlayDrinkToBoard", StateIndex::SuggestChangeRules, StateIndex::PlayDrinkToBoard, TransitionConfidence::Confirmed, "Fam rule proposal flow completes (cut-in / suggest / idle animation)", "Main path containing PlayFamAnimaiton Idle, CS_Battle_FamRule_CutIn, CS_Battle_FamRule_Suggest, SendGameplayEventToAll(CoolOff.Finish)", "GA_MainGameState_SuggestChangeRules ExecuteUbergraph K[103] @2641 PlayFamAnimaiton(Idle); K[113] @2961 TransitionToNextState; K[64] @1740 RunScriptAsync(CS_Battle_FamRule_CutIn); K[125] @3354 RunScript(CS_Battle_FamRule_Suggest); K[178] @5008 SendGameplayEventToAll(CoolOff.Finish)", "policy.suggest_rules_fast_path + policy.accept_fam_rule_suggestion"},
+        {"T14", "ChoiseSkillItem", "SuggestChangeRules", StateIndex::ChoiseSkillItem, StateIndex::SuggestChangeRules, TransitionConfidence::Confirmed, "Reward/skill item selection finished (or wait-delay/loop exit)", "Three call sites: after WaitDelay (K[94]), after skill-card loop (K[124]), break path (K[129]); NextStateAbilityClass = SuggestChangeRules", "GA_MainGameState_ChoiseSkillItem ExecuteUbergraph K[94] @2441, K[124] @3284, K[129] @3316 TransitionToNextState; K[80]/K[81] TotalTP==0 check; K[122]/K[123] ActiveSkills; CDO NextStateAbilityClass", "TransitionToNextState (3 call sites)"},
+        {"T15", "ReduceAlcohol", "PlayDrinkToBoard", StateIndex::ReduceAlcohol, StateIndex::PlayDrinkToBoard, TransitionConfidence::Confirmed, "State entry", "Immediate call at entry; secondary flow sends CoolOff.Finish when bIsFinished1stCheer", "GA_MainGameState_ReduceAlcohol ExecuteUbergraph K[1] @10 TransitionToNextState; K[15] @302 AddCurrentTurn; K[17] @369 SendGameplayEventToAll(Bacchus.Event.CoolOff.Finish); CDO NextStateAbilityClass", "TransitionToNextState (K[1] @10)"},
+        {"T16", "CustomDeck", "1stCheers", StateIndex::CustomDeck, StateIndex::FirstCheers, TransitionConfidence::Confirmed, "State entry / deck setup", "SetupDrinkDeck on BCS_MainGameSubsystem immediately before transition; only 6 bytecode statements in ubergraph", "GA_MainGameState_CustomDeck ExecuteUbergraph K[2] @40 SetupDrinkDeck; K[3] @72 TransitionToNextState; CDO NextStateAbilityClass=GA_MainGameState_1stCheers_C", "TransitionToNextState (NextStateAbilityClass=1stCheers)"},
+        {"T17", "1stCheers", "SelectGlassBartender", StateIndex::FirstCheers, StateIndex::SelectGlassBartender, TransitionConfidence::Confirmed, "First-cheers glass selection made", "Unconditional in the observed select branch; CurrentIndex=-1 field on CDO", "GA_MainGameState_1stCheers ExecuteUbergraph K[84] @2400 GiveAbilityAndActivateOnceWithEventData(GA_MainGameState_SelectGlassBartender_C); K[85] @2590 K2_EndAbility; K[88] @2610 K2_OnEndAbility", "GiveAbilityAndActivateOnceWithEventData (K[84])"},
+        {"T18", "CoinFlip", "SelectGlassPlayer", StateIndex::CoinFlip, StateIndex::SelectGlassPlayer, TransitionConfidence::Confirmed, "Coin flip finished (Bacchus.Event.CoinFlip.Finish sent)", "Flow following CoinFlip.Finish K[69]", "GA_MainGameState_CoinFlip ExecuteUbergraph K[69] @2182 SendGameplayEventToAll(Bacchus.Event.CoinFlip.Finish); K[76] @2336 GiveAbilityAndActivateOnceWithEventData(GA_MainGameState_SelectGlassPlayer_C); K[77] @2526 K2_EndAbility", "GiveAbilityAndActivateOnceWithEventData (K[76])"},
+        {"T19", "CoinFlip", "SelectGlassBartender", StateIndex::CoinFlip, StateIndex::SelectGlassBartender, TransitionConfidence::Hypothesized, "Dynamic coin-result branch at state start / result", "Class selected at runtime; constants nearby include SelectGlassPlayer_C and SelectGlassBartender_C; exact result mapping not decoded", "GA_MainGameState_CoinFlip ExecuteUbergraph K[11] @188 GiveAbilityAndActivateOnceWithEventData (no direct class const on line); K[12] @422 K2_EndAbility; WB_CoinFlip/WB_CoinFlipResult object constants in package", "policy.coin_flip_bartender_first"},
+        {"T20", "Cheer", "BustPlayer", StateIndex::Cheer, StateIndex::BustPlayer, TransitionConfidence::Confirmed, "Judge result: only player busted (IsBustedPlayer true, IsBustedBartender false)", "Busted function selector; PlayScript(Judge_Start) drives the verdict", "GA_MainGameState_Cheer Busted K[12] @201 GiveAbilityAndActivateOnceWithEventData; K2Node_Select among GA_MainGameState_BustBoth_C / BustPlayer_C / BustBartender_C using IsBustedPlayer / IsBustedBartender; ExecuteUbergraph K[103] @3082 vcall Busted; K[337] @10199 RunScript(CS_Battle_Judge_Start)", "K2Node_Select(Busted) -> GiveAbilityAndActivateOnceWithEventData"},
+        {"T21", "Cheer", "BustBartender", StateIndex::Cheer, StateIndex::BustBartender, TransitionConfidence::Confirmed, "Judge result: only bartender busted (IsBustedBartender true, IsBustedPlayer false)", "Busted function selector", "Same Busted selector evidence as T20 (GA_MainGameState_Cheer Busted K[12] @201)", "K2Node_Select(Busted) -> GiveAbilityAndActivateOnceWithEventData"},
+        {"T22", "Cheer", "BustBoth", StateIndex::Cheer, StateIndex::BustBoth, TransitionConfidence::Confirmed, "Judge result: both player and bartender busted", "Busted function selector", "Same Busted selector evidence as T20 (GA_MainGameState_Cheer Busted K[12] @201)", "K2Node_Select(Busted) -> GiveAbilityAndActivateOnceWithEventData"},
+        {"T23", "BustPlayer", "GameOver", StateIndex::BustPlayer, StateIndex::GameOver, TransitionConfidence::ConfirmedCallHypothesizedCondition, "Player has no remaining LP on bust", "Bust entry reads BCS_PlayerProgressSubsystem:GetLP then EqualEqual_IntInt and branches; GameOver call is at K[36] @633 (also K[9] @100 in callback entry). Compared constant assumed 0.", "GA_MainGameState_BustPlayer ExecuteUbergraph K[139] @3704 GetLP -> K[141] EqualEqual_IntInt -> K[142] JumpIfNot -> K[143] Jump @567; K[36] @633 GiveAbilityAndActivateOnceWithEventData(GA_MainGameState_GameOver_C); K[9] @100 same call in script-callback path; b05_bust_entries.txt", "policy.bust_player_decision (LP==0 hypothesized)"},
+        {"T24", "BustPlayer", "SearchMode (subsystem sub-loop)", StateIndex::BustPlayer, StateIndex::Count, TransitionConfidence::ConfirmedCallHypothesizedCondition, "Player bust with LP remaining / search-mode branch", "Other side of the LP equality branch in Bust entry (K[145] @3867 Start; K[146] Jump @1988 K2_EndAbility); player controller also calls SearchModeSubsystem:Start(true,false) before StartGamePhase and Start(false,false) separately", "GA_MainGameState_BustPlayer ExecuteUbergraph K[144] @3837 GetWorldSubsystem; K[145] @3867 BCS_SearchModeSubsystem:Start; K[146] @3901 Jump 1988; K[78] @1988 K2_EndAbility; BP_PlayerController_MainGame K[101] @2344 / K[166] @3253 SearchModeSubsystem:Start", "policy.bust_player_decision + SearchModeService::start"},
+        {"T25", "BustPlayer", "ChoiseSkillItem", StateIndex::BustPlayer, StateIndex::ChoiseSkillItem, TransitionConfidence::ConfirmedCallHypothesizedCondition, "Player bust result flow reaches reward selection (after Turn.End)", "Observed in ubergraph after glass restart loop: K[108] Turn.End, K[110] ChoiseSkillItem, K[111] K2_EndAbility. Relationship to the Bust-entry LP branch/T24 is not fully traced.", "GA_MainGameState_BustPlayer ExecuteUbergraph K[65] @1615 RunScriptAsync(CS_Battle_Lose); K[108] @2857 SendGameplayEventToAll(Bacchus.Event.Turn.End); K[110] @3070 GiveAbilityAndActivateOnceWithEventData(GA_MainGameState_ChoiseSkillItem_C); K[111] @3260 K2_EndAbility", "policy.bust_player_decision"},
+        {"T26", "BustBartender", "ChoiseSkillItem", StateIndex::BustBartender, StateIndex::ChoiseSkillItem, TransitionConfidence::Confirmed, "Bartender-bust (win) result flow", "Unconditional in observed ubergraph block; reward UI/coin handling also runs in this package", "GA_MainGameState_BustBartender ExecuteUbergraph K[28] @875 SendGameplayEventToAll(Bacchus.Event.Turn.End); K[30] @1088 GiveAbilityAndActivateOnceWithEventData(GA_MainGameState_ChoiseSkillItem_C); K[31] @1278 K2_EndAbility; K[155] @4546 RunScriptAsync", "GiveAbilityAndActivateOnceWithEventData (K[30])"},
+        {"T27", "BustBoth", "Terminal (CS_Battle_Draw)", StateIndex::BustBoth, StateIndex::Count, TransitionConfidence::ConfirmedCallHypothesizedCondition, "Double bust result", "No successor state activation or TransitionToNextState observed in package", "GA_MainGameState_BustBoth ExecuteUbergraph K[4] @127 RunScriptAsync(CS_Battle_Draw); K[1] @10 K2_EndAbility", "terminal (Q3 resume hook: enter_state)"},
+        {"T28", "Ending_01", "WB_GameOver (UI)", StateIndex::Ending_01, StateIndex::Count, TransitionConfidence::Confirmed, "Ending screen choreography complete (after AchieveEnding)", "Ending ID formatted into Message text; Delay before AchieveEnding/To GameOver; WB_Ending_Kari also runs CS_Battle_GameOver", "WB_Ending_Kari (33 exprs): Create WB_GameOver_C + AddToPlayerScreen; RunScript(CS_Battle_GameOver); KismetTextLibrary:Format stringtable A277EB524F4944BE08AEC28EB59328A1; BCS_PlayerProgressSubsystem:AchieveEnding; vcall To GameOver | GA_MainGameState_Ending_01 K2_ActivateAbility -> ubergraph: Create(WB_Ending_Kari_C), SetIntPropertyByName Ending ID, SetTextPropertyByName Message, AddToPlayerScreen", "WB_Ending_Kari To GameOver"},
+        {"T29", "Ending trigger (unobserved)", "Ending_01 / Ending_02", StateIndex::Count, StateIndex::Count, TransitionConfidence::Hypothesized, "Reaching an ending (Ending ID 1 = 敗北/Defeat, Ending ID 2 = 通常勝利/Normal victory)", "No BlueprintGeneratedClass reference to GA_MainGameState_Ending_01_C / Ending_02_C was found in the 32 state/system packages or 5 flow-probe packages", "GA_MainGameState_Ending_01 CDO Ending ID=1 Ending Name=敗北 | GA_MainGameState_Ending_02 CDO Ending ID=2 Ending Name=通常勝利 (no functions) | Cross-package class reference scan over b05_state_probe_k.json + b05_flow_probe_k.json", "MainGameSession::enter_ending (Q2)"},
+        {"G01", "Boot.umap (BP_GameMode_Boot / BP_PlayerController_Boot)", "Title (WB_Title)", StateIndex::Count, StateIndex::Count, TransitionConfidence::Confirmed, "Boot level BeginPlay; language select finished; logo movie finished / WB_Boot.OnFinishFadeOut", "Game default map Boot.umap (127 ubergraph exprs)", "Boot.umap ExecuteUbergraph: Create WB_Boot/WB_Title + AddToPlayerScreen; BCS_AsyncAction_FirstLanguageSelect:ShowFirstLanguageSelectIfNeeded(WB_LanguageSelect, 10000) K[27]; WB_Boot.Play LogoMovie K[40]; Show Title K[88]; WB_Boot.OnFinishFadeOut delegate", "boot flow (dg_boot_sequence)"},
+        {"G02", "Title (WB_Title)", "LV_Sandbox_MainGame", StateIndex::Count, StateIndex::Count, TransitionConfidence::Confirmed, "New Game confirmed and difficulty selected", "NewGame flow; existing save triggers overwrite confirm first", "WB_Title ExecuteUbergraph K[84] @2372 DoesSaveDataExist; K[85]/K[86] @2428 OpenConfirmDialog(WB_Setting_Confirm_C, NewGame); K[88] @2475 OpenDifficultySelect(WB_DifficultySelect_C); K[297]/K[299] confirm request NewGame -> OpenDifficultySelect; K[311] @8215 StartNewGameWithDifficulty; K[61] @1935 OpenLevelBySoftObjectPtr(LV_Sandbox_MainGame, \"From=NewGame?\")", "r11 title flow (BootFlow)"},
+        {"G03", "Title (WB_Title)", "LV_Sandbox_MainGame", StateIndex::Count, StateIndex::Count, TransitionConfidence::Confirmed, "Continue selected with existing save", "Button_Continue enabled iff DoesSaveDataExist; challenge save opens WB_ChoiseSimple challenge choice", "WB_Title ExecuteUbergraph K[144] @3968 PrepareNormalContinueFromTitle (K[143] @3938 GetGameInstanceSubsystem(BCS_PlayerProgressSubsystem)); K[70] @2120 OpenLevelBySoftObjectPtr(LV_Sandbox_MainGame, \"From=Continue?\") | K[157] @4306 PrepareChallengeContinueFromTitle (K[156] @4276 GetGameInstanceSubsystem); K[170] @4695 OpenChoiceDialog(WB_ChoiseSimple_C, ChallengeChoice); K[168] @4572 GetChallengeContinueLabel; K[169] @4622 challenge choice array = GetChallengeContinueLabel + SYS_05BTN_TTL_000; K[277] @7583 SetIsEnabled(Button_Continue, DoesSaveDataExist)", "r11 title flow (BootFlow)"},
+        {"G04", "Title (WB_Title)", "LV_Sandbox_MainGame", StateIndex::Count, StateIndex::Count, TransitionConfidence::Confirmed, "Challenge start from title", "Challenge mode button / RequestId ChallengeNewGame or ChallengeChoice", "WB_Title ExecuteUbergraph K[119] @3375 StartChallengeFromTitle; K[138] @3768 GetChallengeStartMapOptions; K[139] @3818 OpenLevelBySoftObjectPtr; K[295] @7992 StartChallengeNewGame; K[326] @8529 StartChallengeContinue", "r11 title flow (BootFlow)"},
+        {"G05", "Title (WB_Title)", "Quit", StateIndex::Count, StateIndex::Count, TransitionConfidence::Confirmed, "Exit confirmed", "Exit confirm request id Exit; CS_Title_Exit RunScriptAsync also runs on exit button", "WB_Title ExecuteUbergraph K[43] @1503 RunScriptAsync(CS_Title_Exit); K[249] @6696 OpenConfirmDialog(WB_Setting_Confirm_C, ExitConfirmMessage, request Exit); K[301] @8088 EqualEqual_NameName(RequestId, Exit); K[303] @8144 vcall Start Quit; K[79] @2306 QuitGame", "r11 title flow (BootFlow)"},
+        {"G06", "LV_Sandbox_MainGame (LevelScriptActor)", "CS_EVENT_000_00 (NewGame intro)", StateIndex::Count, StateIndex::Count, TransitionConfidence::Confirmed, "Map option From == NewGame", "Launch string \"From=NewGame?\" supplied by WB_Title K[61] @1935; switch falls into the NewGame branch when From == \"NewGame\" (NotEqual false -> JumpIfNot @225 jumps to @369), skipping the Continue check and the else StartGamePhase block", "LV_Sandbox_MainGame.umap ExecuteUbergraph K[8] @122 ParseOption(\"From\"); K[9] @187 NotEqual_StriStri(From, \"NewGame\"); K[10] @225 JumpIfNot -> 369; K[17] @467 RunScriptAsync(CS_EVENT_000_00); K[18]-K[28] IsValid, bind OnStarted/OnCompleted/OnAborted/OnFailed delegates, Activate; K[29] @839 PopExecutionFlow | OnCompleted_D8373AFC457010D7C93FC699316D542B entry @1019 -> K[37] @1019 copy param; K[38] @1038 GetGameInstanceSubsystem(BCS_PlayerProgressSubsystem); K[39] @1068 bStartNewGame=false; K[40] @1101 PopExecutionFlow; OnStarted entry @1102, OnAborted @999, OnFailed @979 copy param only | WB_Title K[61] @1935 passes \"From=NewGame?\"", "enter_from_map (From=NewGame)"},
+        {"G07", "LV_Sandbox_MainGame (LevelScriptActor)", "CS_Search_Continue (continue script)", StateIndex::Count, StateIndex::Count, TransitionConfidence::Confirmed, "Map option From == Continue", "Launch string \"From=Continue?\" supplied by WB_Title K[70] @2120; switch falls into the Continue branch when From == \"Continue\" (NotEqual false -> JumpIfNot @278 jumps to @840)", "LV_Sandbox_MainGame.umap ExecuteUbergraph K[11] @239 NotEqual_StriStri(From, \"Continue\"); K[12] @278 JumpIfNot -> 840; K[30] @840 CS_ScriptArgs; K[31] @938 RunScript(CS_Search_Continue); K[32] @978 PopExecutionFlow | WB_Title K[70] @2120 passes \"From=Continue?\"", "enter_from_map (From=Continue)"},
+        {"G08", "LV_Sandbox_MainGame (LevelScriptActor)", "BCS_MainGameSubsystem:StartGamePhase", StateIndex::Count, StateIndex::Count, TransitionConfidence::Confirmed, "Map option From is neither NewGame nor Continue (or absent)", "From differs from both \"NewGame\" and \"Continue\" (or is absent): neither JumpIfNot target (369 for NewGame, 840 for Continue) is taken. Separately, the ReceiveBeginPlay entry path (entry @1396 -> K[52] Jump 1223) pushes flow 1346, calls StartCameraFade, creates WB_SharedDialogue_C + AddToPlayerScreen(0), pops to 1346 and calls DelayUntilNextTick; the periodic check is K[4] IsAnyScriptRunning / K[5] JumpIfNot -> 101. OnCompleted of CS_EVENT_000_00 clears bStartNewGame (K[39] @1068).", "LV_Sandbox_MainGame.umap ExecuteUbergraph K[10] @225 JumpIfNot(..., 369); K[12] @278 JumpIfNot(..., 840); K[13] @292 LetObj GetWorldSubsystem(BCS_MainGameSubsystem); K[14] @322 LetBool Context(vcall StartGamePhase); K[15] @368 PopExecutionFlow | BeginPlay path: ReceiveBeginPlay entry @1396 -> K[52] Jump 1223; K[46] @1223 PushExecutionFlow 1346; K[47] GetPlayerCameraManager; K[48] @1254 StartCameraFade(1,1,0.016667,LinearColor(0,0,0,0),false,true); K[49] Jump 1122; K[43] @1122 Create(WB_SharedDialogue_C); K[44] @1175 AddToPlayerScreen(0); K[45] @1222 Pop -> 1346; K[50] @1346 DelayUntilNextTick (SkipOffset 15); K[51] @1395 Pop -> 1401; K[2] @15 DelayUntilNextTick (SkipOffset 65); K[4] @65 IsAnyScriptRunning; K[5] @86 JumpIfNot -> 101; strings parsed: \"From\", \"NewGame\", \"Continue\" | bStartNewGame=false is K[39] @1068 inside CS_EVENT_000_00's OnCompleted handler (entry @1019), not the fall-through branch (K[14] @322 is the StartGamePhase vcall)", "enter_from_map (other/absent)"},
+        {"G09", "BCS_MainGameSubsystem:StartGamePhase", "GA_MainGameState_Start", StateIndex::Count, StateIndex::Count, TransitionConfidence::Hypothesized, "Main game phase starts after map load / intro script", "Inferred because no Blueprint in the probed set references GA_MainGameState_Start_C except its own package; all other states are referenced from other states or native subsystem", "BP_PlayerController_MainGame ExecuteUbergraph K[3] @45 and K[104] @2409 vcall StartGamePhase; K[101] @2344 SearchModeSubsystem:Start(true,false) before K[104]; LV_Sandbox_MainGame K[13] @292 StartGamePhase | No external BlueprintGeneratedClass reference to GA_MainGameState_Start found in cross-package scan", "policy.start_game_phase (Q1)"},
+        {"G10", "WB_GameOver", "LV_Sandbox_MainGame (Retry)", StateIndex::Count, StateIndex::Count, TransitionConfidence::Confirmed, "Retry / New Game pressed on GameOver screen", "bChallengeChoiceOnly / bStartNewGame handling; WB_Choise UseMoney property; retry button label ResolveRetryButtonText(SYS_05BTN_TTL_000)", "WB_GameOver ExecuteUbergraph: K[96] @2771 Create(WB_Choise_C); K[97] @2824 SYS_05BTN_END_000; K[99] @2936 SYS_05BTN_TTL_000; K[100] @3017 ResolveRetryButtonText; K[101] @3054 SetTextPropertyByName Text_Right; K[102] @3095 SetBoolPropertyByName UseMoney; K[104] @3147 bind On Title + K[105] AddMulticastDelegate OnPressedLeftFast; K[106] @3211 bind On Retry + K[107] AddMulticastDelegate OnPressedRightFast; K[108] @3275 AddToPlayerScreen(0) | On Retry entry @3956 -> K[126] @3956 widget animation; Finished_831C0AB5426E5F91AFD42098EAB7C41C entry @4276 -> K[138] @4276 Fade Out + K[139] @4312 Delay 0.6 (SkipOffset 1222) -> K[40] @1252 ResetProgressForNewGame; K[42] @1324 AsyncSaveData; K[44] @1396 Not_PreBool(bChallengeChoiceOnly); K[45] @1425 set bStartNewGame; K[46] @1466 GetRetryOpenLevelOptions; K[47] @1494 OpenLevelBySoftObjectPtr(LV_Sandbox_MainGame, options); K[48] @1593 PopExecutionFlow", "policy.retry_open_level_options"},
+        {"G11", "WB_GameOver", "Boot.umap (Title)", StateIndex::Count, StateIndex::Count, TransitionConfidence::Confirmed, "Title pressed on GameOver screen", "On Title delegate", "WB_GameOver ExecuteUbergraph K[104] @3147 bind On Title -> OnPressedLeftFast; K[106] @3211 bind On Retry -> OnPressedRightFast; On Title entry @4116 -> K[132] @4116 widget animation; Finished_3688DF84445D0B92C70D4382005C1FFA entry @1710 -> K[57] @1710 Fade Out + K[58] @1746 Delay 0.6 (SkipOffset 1594) -> K[49] @1594 OpenLevelBySoftObjectPtr(\"/Game/Bacchus/Maps/Boot.Boot\", \"From=Menu?\"); K[50] @1649 PopExecutionFlow", "OpenLevelBySoftObjectPtr(Boot, From=Menu?)"},
+        {"G12", "WB_Title button", "WB_DifficultySelect / WB_Confirm", StateIndex::Count, StateIndex::Count, TransitionConfidence::Confirmed, "New Game pressed", "Existing save requires overwrite confirmation; OnDifficultySelected event carries difficulty -> StartNewGameWithDifficulty", "WB_Title ExecuteUbergraph K[84]-K[88]; K[297]-K[299]; OnDifficultySelected handler K[310]/K[311]", "r11 title flow (BootFlow)"},
+        {"G13", "Boot.umap", "LV_Sandbox_MainGame", StateIndex::Count, StateIndex::Count, TransitionConfidence::Hypothesized, "Possible developer/test shortcut key (InpActEvt_AnyKey/F/One/Two)", "Condition not decoded; key functions adjacent in Boot ubergraph; likely debug/quick-start, not used by normal Title flow", "Boot.umap ExecuteUbergraph K[12] LoadAsset(LV_Sandbox_MainGame) and K[17] OpenLevelBySoftObjectPtr(LV_Sandbox_MainGame, true, \"\"); input-key functions InpActEvt_AnyKey/F/One/Two present in Boot package", "not wired (Q7 unverified shortcut)"},
+    }};
+    return table;
+}
+
+const TransitionSpec* find_transition(std::string_view id) {
+    for (const TransitionSpec& spec : transition_specs()) {
+        if (spec.id == id) {
+            return &spec;
+        }
+    }
+    return nullptr;
+}
+
+const char* map_entry_mode_name(MapEntryMode mode) {
+    switch (mode) {
+    case MapEntryMode::NewGame: return "NewGame";
+    case MapEntryMode::Continue: return "Continue";
+    case MapEntryMode::Direct: return "Direct/StartGamePhase";
+    }
+    return "Direct/StartGamePhase";
+}
+
+const char* bust_player_decision_name(BustPlayerDecision decision) {
+    switch (decision) {
+    case BustPlayerDecision::GameOver: return "GameOver";
+    case BustPlayerDecision::SearchMode: return "SearchMode";
+    case BustPlayerDecision::ChoiceSkillItem: return "ChoiceSkillItem";
+    }
+    return "GameOver";
+}
+
+namespace {
+
+std::string lowered(std::string_view text) {
+    std::string out;
+    out.reserve(text.size());
+    for (const char ch : text) {
+        if (ch >= 'A' && ch <= 'Z') {
+            out.push_back(static_cast<char>(ch - 'A' + 'a'));
+        } else {
+            out.push_back(ch);
+        }
+    }
+    return out;
+}
+
+} // namespace
+
+MapEntryPlan parse_map_entry_options(std::string_view options_string) {
+    MapEntryPlan plan;
+    // UGameplayStatics-style ParseOption("From"): keys are case-insensitive,
+    // values end at '?' (the launch string from WB_Title is "From=NewGame?").
+    std::string text(options_string);
+    std::size_t pos = 0;
+    while (pos < text.size()) {
+        while (pos < text.size() && (text[pos] == '?' || text[pos] == ' ')) {
+            ++pos;
+        }
+        std::size_t end = pos;
+        while (end < text.size() && text[end] != '?') {
+            ++end;
+        }
+        const std::string token = text.substr(pos, end - pos);
+        const std::size_t eq = token.find('=');
+        if (eq != std::string::npos) {
+            const std::string key = lowered(std::string_view(token).substr(0, eq));
+            if (key == "from") {
+                plan.from_option = token.substr(eq + 1);
+                break;
+            }
+        }
+        pos = end;
+    }
+
+    // b05 G06/G07 compare with NotEqual_StriStri (case-insensitive), so the
+    // option value is matched case-insensitively as well.
+    const std::string from_value = lowered(plan.from_option);
+    if (from_value == "newgame") {
+        plan.mode = MapEntryMode::NewGame;
+        plan.script = "CS_EVENT_000_00";
+        plan.script_async = true;
+    } else if (from_value == "continue") {
+        plan.mode = MapEntryMode::Continue;
+        plan.script = "CS_Search_Continue";
+        plan.script_async = false;
+    } else {
+        plan.mode = MapEntryMode::Direct;
+    }
+    return plan;
+}
+
+// ---------------------------------------------------------------------------
+// Memory services
+// ---------------------------------------------------------------------------
+
+void MemoryScriptRunner::run_script(std::string_view script_id, bool async, ScriptDone done) {
+    calls_.push_back(Call{std::string(script_id), async});
+    if (async && !complete_immediately_) {
+        pending_.push_back(Pending{std::string(script_id), std::move(done)});
+        return;
+    }
+    completed_.push_back(std::string(script_id));
+    if (done) {
+        done();
+    }
+}
+
+void MemoryScriptRunner::pump() {
+    std::vector<Pending> pending = std::move(pending_);
+    pending_.clear();
+    for (Pending& item : pending) {
+        completed_.push_back(item.script);
+        if (item.done) {
+            item.done();
+        }
+    }
+}
+
+bool MemoryScriptRunner::has_call(std::string_view script_id) const {
+    for (const Call& call : calls_) {
+        if (call.script == script_id) {
+            return true;
+        }
+    }
+    return false;
+}
+
+int MemoryProgressService::add_battle_xp(int amount) {
+    snapshot_.total_xp += amount;
+    snapshot_.player_level =
+        scoring::player_level_for_total_xp(snapshot_.difficulty, snapshot_.total_xp);
+    return snapshot_.total_xp;
+}
+
+void MemoryProgressService::achieve_ending(int ending_id) {
+    if (std::find(snapshot_.achieved_endings.begin(), snapshot_.achieved_endings.end(),
+                  ending_id) == snapshot_.achieved_endings.end()) {
+        snapshot_.achieved_endings.push_back(ending_id);
+    }
+}
+
+void MemoryProgressService::reset_progress_for_new_game() {
+    snapshot_.lp = snapshot_.initial_lp;
+    snapshot_.run_alcohol_consumed = 0;
+    snapshot_.fam_won = false;
+    ++reset_count_;
+}
+
+void MemoryProgressService::start_new_game_with_difficulty(scoring::Difficulty difficulty) {
+    snapshot_.difficulty = difficulty;
+    snapshot_.start_new_game = true;
+    snapshot_.lp = snapshot_.initial_lp;
+    snapshot_.run_alcohol_consumed = 0;
+    snapshot_.fam_won = false;
+    ++new_game_count_;
+}
+
+void MemoryProgressService::prepare_normal_continue_from_title() {
+    snapshot_.difficulty = scoring::Difficulty::Normal;
+    snapshot_.start_new_game = false;
+    ++continue_count_;
+}
+
+namespace {
+
+std::string choice_dialog_detail(const scoring::ChoiceDialogModel& dialog) {
+    return "left=" + dialog.left_text_key + " right=" + dialog.right_text_key +
+           " use_money=" + (dialog.use_money ? "true" : "false") +
+           " retry_text_resolved=" + (dialog.retry_text_resolved ? "true" : "false");
+}
+
+} // namespace
+
+void MemoryPresentationService::push(std::string kind, std::string detail) {
+    events_.push_back(Event{std::move(kind), std::move(detail)});
+}
+
+void MemoryPresentationService::show_widget(std::string_view widget) {
+    push("show_widget", std::string(widget));
+}
+
+void MemoryPresentationService::hide_widget(std::string_view widget) {
+    push("hide_widget", std::string(widget));
+}
+
+void MemoryPresentationService::set_text(std::string_view target, std::string_view value) {
+    push("set_text", std::string(target) + "=" + std::string(value));
+}
+
+void MemoryPresentationService::play_audio(std::string_view cue) {
+    push("audio", std::string(cue));
+}
+
+void MemoryPresentationService::play_sequence(std::string_view sequence) {
+    push("sequence", std::string(sequence));
+}
+
+void MemoryPresentationService::set_camera_mode(std::string_view mode) {
+    push("camera_mode", std::string(mode));
+}
+
+void MemoryPresentationService::start_camera_fade(double seconds) {
+    std::ostringstream oss;
+    oss << std::fixed << std::setprecision(2) << seconds;
+    push("camera_fade", oss.str());
+}
+
+void MemoryPresentationService::show_choice_dialog(const scoring::ChoiceDialogModel& dialog) {
+    push("choice_dialog", choice_dialog_detail(dialog));
+}
+
+void MemoryPresentationService::update_coin_display(int old_coin, int new_coin) {
+    push("coin_display", "old=" + std::to_string(old_coin) + " new=" + std::to_string(new_coin));
+}
+
+void MemoryPresentationService::set_draw_cards(int count) {
+    push("draw_cards", std::to_string(count));
+}
+
+int MemoryPresentationService::count(std::string_view kind) const {
+    int n = 0;
+    for (const Event& event : events_) {
+        if (event.kind == kind) {
+            ++n;
+        }
+    }
+    return n;
+}
+
+bool MemoryPresentationService::has(std::string_view kind, std::string_view detail_substring) const {
+    for (const Event& event : events_) {
+        if (event.kind == kind && event.detail.find(detail_substring) != std::string::npos) {
+            return true;
+        }
+    }
+    return false;
+}
+
+void MemoryMapNavigationService::open_level_by_soft_object_ptr(std::string_view map_path,
+                                                               bool absolute,
+                                                               std::string_view options) {
+    requests_.push_back(Request{std::string(map_path), absolute, std::string(options)});
+}
+
+// ---------------------------------------------------------------------------
+// Default policies
+// ---------------------------------------------------------------------------
+
+SessionPolicies default_session_policies() {
+    SessionPolicies policies;
+    // T10: Cheer is activated once per SelectedGlassBoth entry (condition
+    // hypothesized in b05; call confirmed at K[103] @2961).
+    policies.should_launch_cheer = [](const SessionContext&) { return true; };
+    // T06: standard player selection goes T05 SelectGlassBartender.
+    policies.player_glass_reselect = [](const SessionContext&) { return false; };
+    // T07/T08: IsSelectedByPlayerAndBartender default true -> SelectedGlassBoth.
+    policies.both_glass_selected = [](const SessionContext&) { return true; };
+    // T18/T19: CoinFlip.Finish default confirmed branch -> SelectGlassPlayer.
+    policies.coin_flip_bartender_first = [](const SessionContext&) { return false; };
+    // T23/T24/T25: LP==0 -> GameOver (constant 0 hypothesized); otherwise the
+    // confirmed K[108]->K[110] Turn.End -> ChoiseSkillItem path, unless the
+    // host opts into the T24 search-mode branch.
+    policies.bust_player_decision = [](const SessionContext& ctx) {
+        if (ctx.progress && ctx.progress->get_lp() <= 0) {
+            return BustPlayerDecision::GameOver;
+        }
+        if (ctx.bust_player_search_mode) {
+            return BustPlayerDecision::SearchMode;
+        }
+        return BustPlayerDecision::ChoiceSkillItem;
+    };
+    // T12/T13: the native predicate choosing the fast path is not decoded (b05
+    // T12 condition). The host reference default always takes the main path
+    // (T13); hosts may opt into T12 from the policy. A naive "gauge not due ->
+    // T12" rule cannot accumulate gauge progress because the confirmed T12
+    // bytecode calls ResetFamRuleGauge (K[9] @234).
+    policies.suggest_rules_fast_path = [](const SessionContext&) { return false; };
+    // T13 main path accepts the randomly selected rule when one is eligible.
+    policies.accept_fam_rule_suggestion = [](const SessionContext&, int suggested_rule_id) {
+        return suggested_rule_id > 0;
+    };
+    // G10 GetRetryOpenLevelOptions native body is unresolved -> empty options.
+    policies.retry_open_level_options = [](const SessionContext&) { return std::string(); };
+    // U16 ResolveRetryButtonText override: empty -> scoring reference key.
+    policies.retry_text_override_key = [](const SessionContext&) { return std::string(); };
+    // G09 policy.start_game_phase intentionally empty: maybe_start_game_phase
+    // uses the default deferred replace with GA_MainGameState_Start.
+    return policies;
+}
+
+// ---------------------------------------------------------------------------
+// SessionContext
+// ---------------------------------------------------------------------------
+
+namespace {
+
+std::string_view active_trace_name(const SessionContext& ctx) {
+    if (ctx.active_state < StateIndex::Count) {
+        return state_id(ctx.active_state);
+    }
+    return kMapEntryStateName;
+}
+
+} // namespace
+
+SessionContext::SessionContext() : rng(rng_seed) {}
+
+const bar::RulesCatalog& SessionContext::rules_catalog() const {
+    return bar_catalog_override != nullptr ? *bar_catalog_override : bar::default_catalog();
+}
+
+const scoring::ScoringCatalog& SessionContext::scoring_catalog() const {
+    return scoring_catalog_override != nullptr ? *scoring_catalog_override
+                                               : scoring::default_catalog();
+}
+
+void SessionContext::record(std::string_view action, std::string_view state_name_value,
+                            std::uint64_t tick, std::string detail) {
+    SessionTraceEntry entry;
+    entry.tick = tick;
+    entry.sequence = ++trace_sequence;
+    entry.action = std::string(action);
+    entry.state = std::string(state_name_value);
+    entry.detail = std::move(detail);
+    trace.push_back(std::move(entry));
+}
+
+void SessionContext::record_active(std::string_view action, std::uint64_t tick,
+                                   std::string detail) {
+    record(action, active_trace_name(*this), tick, std::move(detail));
+}
+
+void SessionContext::run_script(std::string_view script_id, bool async, ScriptDone on_complete) {
+    if (!scripts) {
+        return;
+    }
+    last_script = std::string(script_id);
+    ++running_scripts;
+    record("script", active_trace_name(*this), current_tick,
+           std::string(script_id) + (async ? " async" : " sync"));
+    std::string script_copy(script_id);
+    scripts->run_script(script_id, async,
+                        [this, script_copy, cb = std::move(on_complete)]() {
+                            if (running_scripts > 0) {
+                                --running_scripts;
+                            }
+                            last_script_completed = script_copy;
+                            record("script_completed", active_trace_name(*this), current_tick,
+                                   script_copy);
+                            if (cb) {
+                                cb();
+                            }
+                        });
+}
+
+// ---------------------------------------------------------------------------
+// State implementation helpers
+// ---------------------------------------------------------------------------
+
+namespace {
+
+using dg::core::Event;
+using dg::core::EventResult;
+using dg::core::EventType;
+using dg::core::State;
+using dg::core::StateMachine;
+using dg::core::TickContext;
+
+std::string bool_text(bool value) { return value ? "true" : "false"; }
+
+// SendGameplayEventToAll broadcasts carry a marker payload so the session's
+// own input handlers never mistake a re-broadcast tag (for example
+// Glass.Selected sent by SelectGlassPlayer K[61]) for a fresh external input.
+struct BroadcastEchoTag {
+    std::uint32_t magic = 0x44474543u; // 'DGEC'
+};
+constexpr std::uint32_t kBroadcastEchoMagic = 0x44474543u;
+
+bool is_broadcast_echo(const Event& event) {
+    return event.holds<BroadcastEchoTag>() &&
+           event.as<BroadcastEchoTag>().magic == kBroadcastEchoMagic;
+}
+
+std::unique_ptr<State> make_state_impl(StateIndex index, std::shared_ptr<SessionContext> context);
+
+class SessionStateBase : public State {
+public:
+    SessionStateBase(std::shared_ptr<SessionContext> ctx, StateIndex index)
+        : ctx_(std::move(ctx)), index_(index) {}
+
+    std::string_view name() const override { return state_id(index_); }
+
+    EventResult handle_event(StateMachine& sm, const Event& event) final {
+        SessionContext& ctx = *ctx_;
+        ctx.current_tick = sm.tick_index();
+        if (is_broadcast_echo(event)) {
+            return EventResult::Consumed; // own SendGameplayEventToAll tag
+        }
+        if (event.type == session_events::kPause) {
+            if (ctx.menu_blocked) {
+                ctx.record("menu_blocked", name(), sm.tick_index(),
+                           "bBlocksGameMenu=true pause_ignored");
+            } else {
+                ctx.record("open_game_menu", name(), sm.tick_index(), "game_menu");
+                if (ctx.game_menu) {
+                    ctx.game_menu->open_game_menu();
+                }
+            }
+            return EventResult::Consumed;
+        }
+        return handle_game_event(sm, event);
+    }
+
+    // Restores the CDO-driven context fields when a state below a popped
+    // overlay becomes active again (for example SelectedGlassBoth after Cheer).
+    void on_resume(StateMachine& sm) override { restore_active_context(sm); }
+
+protected:
+    void restore_active_context(StateMachine& sm) {
+        SessionContext& ctx = *ctx_;
+        ctx.current_tick = sm.tick_index();
+        const StateSpec& spec = state_spec(index_);
+        ctx.active_state = index_;
+        ctx.current_phase = spec.phase;
+        ctx.menu_blocked = spec.blocks_game_menu;
+    }
+
+    virtual EventResult handle_game_event(StateMachine& sm, const Event& event) {
+        (void)sm;
+        (void)event;
+        return EventResult::PassThrough;
+    }
+
+    std::shared_ptr<SessionContext> ctx_;
+    StateIndex index_;
+};
+
+void begin_gameplay_state(SessionContext& ctx, StateIndex index, StateMachine& sm) {
+    const StateSpec& spec = state_spec(index);
+    ctx.active_state = index;
+    ctx.current_phase = spec.phase;
+    ctx.menu_blocked = spec.blocks_game_menu;
+    ctx.last_achievement_stat.clear();
+    ctx.record("enter", spec.id, sm.tick_index());
+    if (spec.blocks_game_menu) {
+        ctx.record("menu_block", spec.id, sm.tick_index(), "bBlocksGameMenu=true");
+    }
+    if (spec.ends_fam_skill_on_begin) {
+        ctx.record("fam_skill_end", spec.id, sm.tick_index(), "bEndsFamSkillOnBegin=true");
+    }
+    if (!spec.achievement_stat.empty()) {
+        ctx.last_achievement_stat = std::string(spec.achievement_stat);
+        ctx.record("achievement_stat", spec.id, sm.tick_index(),
+                   std::string(spec.achievement_stat));
+    }
+    bool camera_near = false;
+    for (const std::string_view tag : spec.owned_tags) {
+        ctx.record("tag", spec.id, sm.tick_index(), std::string(tag));
+        if (tag == "Bacchus.MainGame.Camera.Mode.Near") {
+            camera_near = true;
+        }
+    }
+    if (camera_near) {
+        if (ctx.presentation) {
+            ctx.presentation->set_camera_mode("Near");
+        }
+        ctx.record("camera_mode", spec.id, sm.tick_index(), "Near");
+    }
+    if (ctx.policies.on_state_entered) {
+        ctx.policies.on_state_entered(ctx, index);
+    }
+}
+
+void replace_with(StateMachine& sm, const std::shared_ptr<SessionContext>& ctx, StateIndex from,
+                  StateIndex to, std::string_view tid, std::string_view suffix = {}) {
+    std::string detail = "to=" + std::string(state_id(to)) + " " + std::string(tid);
+    if (!suffix.empty()) {
+        detail += " " + std::string(suffix);
+    }
+    ctx->record("transition", state_id(from), sm.tick_index(), std::move(detail));
+    sm.request_replace(make_state_impl(to, ctx));
+}
+
+void broadcast(StateMachine& sm, SessionContext& ctx, std::string_view state,
+               EventType type, std::string_view detail = {}) {
+    std::string text(event_type_name(type));
+    if (!detail.empty()) {
+        text += " " + std::string(detail);
+    }
+    ctx.record("send_event", state, sm.tick_index(), std::move(text));
+    (void)sm.events().push(Event::make(type, BroadcastEchoTag{}));
+}
+
+bar::RuleContext make_rule_context(const SessionContext& ctx) {
+    bar::RuleContext rc;
+    rc.hard_mode = ctx.progress && ctx.progress->difficulty() == scoring::Difficulty::Hard;
+    rc.player_intoxication = ctx.player_intoxication;
+    rc.player_alcohol_max = ctx.player_alcohol_max;
+    rc.fam_intoxication = ctx.fam_intoxication;
+    rc.fam_alcohol_max = ctx.fam_alcohol_max;
+    rc.unlocked_drinks = ctx.unlocked_drinks;
+    rc.combo_pick = false;
+    return rc;
+}
+
+void setup_drink_deck(SessionContext& ctx, StateMachine& sm, std::string_view state) {
+    const bar::RulesCatalog& catalog = ctx.rules_catalog();
+    bar::DeckBuildResult res = bar::build_turn_glasses(catalog, make_rule_context(ctx),
+                                                       ctx.active_fam_rule_id, ctx.rng,
+                                                       ctx.rule_hooks);
+    if (res.ok) {
+        ctx.board_glasses = res.glasses;
+        ctx.board_glass_count = static_cast<int>(res.glasses.size());
+        ctx.record("setup_drink_deck", state, sm.tick_index(),
+                   "ok=true pattern=" + std::to_string(res.pattern_index) +
+                       " glasses=" + std::to_string(res.glasses.size()));
+    } else {
+        ctx.board_glasses.clear();
+        ctx.board_glass_count = 0;
+        std::string unresolved(res.unresolved_id);
+        if (unresolved.empty()) {
+            unresolved = res.error.empty() ? "unknown" : res.error;
+        }
+        ctx.record("setup_drink_deck", state, sm.tick_index(),
+                   "ok=false unresolved=" + unresolved + " glasses=0");
+    }
+}
+
+bool is_bust_outcome(bar::BustOutcome outcome) {
+    return outcome == bar::BustOutcome::Busted || outcome == bar::BustOutcome::OverkillBusted;
+}
+
+bool handle_reroll(SessionContext& ctx, StateMachine& sm, std::string_view state) {
+    const int cost =
+        bar::adjust_coin_amount(ctx.rules_catalog(), ctx.reroll_cost, ctx.active_fam_rule_id);
+    if (ctx.progress->coin() < cost) {
+        ctx.record("reroll_rejected", state, sm.tick_index(),
+                   "cost=" + std::to_string(cost) +
+                       " coin=" + std::to_string(ctx.progress->coin()));
+        return true;
+    }
+    const int before_coin = ctx.progress->coin();
+    ctx.progress->add_coin(-cost);
+    const int after_coin = ctx.progress->coin();
+    if (ctx.presentation) {
+        ctx.presentation->update_coin_display(before_coin, after_coin);
+    }
+    ctx.last_coin_delta = -cost;
+    ++ctx.reroll_count;
+    ctx.record("reroll", state, sm.tick_index(),
+               "cost=" + std::to_string(cost) + " coin=" + std::to_string(before_coin) +
+                   "->" + std::to_string(after_coin) +
+                   " count=" + std::to_string(ctx.reroll_count));
+    return true;
+}
+
+// ---------------------------------------------------------------------------
+// MapEntry (LV_Sandbox_MainGame LevelScriptActor: G06/G07/G08)
+// ---------------------------------------------------------------------------
+
+class MapEntryState final : public SessionStateBase {
+public:
+    MapEntryState(std::shared_ptr<SessionContext> ctx, std::string options)
+        : SessionStateBase(std::move(ctx), StateIndex::Count), options_(std::move(options)) {}
+
+    std::string_view name() const override { return kMapEntryStateName; }
+
+    void on_enter(StateMachine& sm) override {
+        SessionContext& ctx = *ctx_;
+        ctx.current_tick = sm.tick_index();
+        ctx.map_active = true;
+        ctx.map_entered = true;
+        ctx.map_options = options_;
+        ctx.level_exited = false;
+        ctx.start_game_phase_started = false;
+        ctx.awaiting_start_game_phase = true;
+        ctx.active_state = StateIndex::Count;
+        ctx.menu_blocked = false;
+        ctx.record("map_enter", kMapEntryStateName, sm.tick_index(),
+                   "options=" + (options_.empty() ? std::string("<none>") : options_));
+
+        // ReceiveBeginPlay: StartCameraFade + WB_SharedDialogue_C added to screen (0).
+        if (ctx.presentation) {
+            ctx.presentation->start_camera_fade(1.0);
+            ctx.presentation->show_widget("WB_SharedDialogue");
+        }
+        ctx.record("begin_play", kMapEntryStateName, sm.tick_index(),
+                   "StartCameraFade+WB_SharedDialogue");
+
+        const MapEntryPlan plan = parse_map_entry_options(options_);
+        ctx.entry_mode = plan.mode;
+        ctx.record("from_option", kMapEntryStateName, sm.tick_index(),
+                   "From=" + (plan.from_option.empty() ? std::string("<absent>")
+                                                        : plan.from_option) +
+                       " branch=" + map_entry_mode_name(plan.mode));
+
+        const std::shared_ptr<SessionContext> self = ctx_;
+        if (plan.mode == MapEntryMode::NewGame) {
+            // G06: From=="NewGame" -> RunScriptAsync(CS_EVENT_000_00); OnCompleted K[39] @1068
+            // clears bStartNewGame.
+            ctx.b_is_event_scene = true;
+            ctx.run_script(plan.script, true, [self]() {
+                self->progress->set_b_start_new_game(false);
+                self->record("clear_start_new_game", kMapEntryStateName, self->current_tick,
+                             "OnCompleted CS_EVENT_000_00 bStartNewGame=false");
+            });
+        } else if (plan.mode == MapEntryMode::Continue) {
+            // G07: From=="Continue" -> RunScript(CS_Search_Continue).
+            ctx.b_is_event_scene = false;
+            ctx.run_script(plan.script, false);
+        } else {
+            // G08: otherwise GetWorldSubsystem(BCS_MainGameSubsystem) + StartGamePhase.
+            ctx.b_is_event_scene = false;
+            ctx.record("direct_entry", kMapEntryStateName, sm.tick_index(),
+                       "From absent/other -> StartGamePhase");
+        }
+        maybe_start_game_phase(ctx, sm, self);
+    }
+
+    void on_exit(StateMachine& sm) override {
+        (void)sm;
+        ctx_->awaiting_start_game_phase = false;
+    }
+
+private:
+    std::string options_;
+};
+
+// ---------------------------------------------------------------------------
+// Start (T01)
+// ---------------------------------------------------------------------------
+
+class StartState final : public SessionStateBase {
+public:
+    explicit StartState(std::shared_ptr<SessionContext> ctx)
+        : SessionStateBase(std::move(ctx), StateIndex::Start) {}
+
+    void on_enter(StateMachine& sm) override {
+        SessionContext& ctx = *ctx_;
+        ctx.current_tick = sm.tick_index();
+        begin_gameplay_state(ctx, StateIndex::Start, sm);
+        ctx.round_index += 1;
+        if (ctx.presentation) {
+            ctx.presentation->show_widget("WB_MainGame");
+        }
+        ctx.record("init", name(), sm.tick_index(),
+                   "round_index=" + std::to_string(ctx.round_index) +
+                       " max_alcohol=" + std::to_string(ctx.player_alcohol_max) +
+                       " event_scene=" + bool_text(ctx.b_is_event_scene));
+        ctx.record("activate_effect", name(), sm.tick_index(), "GA_MainGame_UpdateDrunkEffect");
+        if (ctx.b_is_event_scene) {
+            ctx.record("run_by_event", name(), sm.tick_index(), "bIsEventScene=true");
+        } else {
+            ctx.record("run", name(), sm.tick_index(), "bIsEventScene=false");
+        }
+        ctx.run_script("CS_Battle_Start", false);
+        replace_with(sm, ctx_, StateIndex::Start, StateIndex::PlayDrinkToBoard, "T01");
+    }
+};
+
+// ---------------------------------------------------------------------------
+// PlayDrinkToBoard (T02)
+// ---------------------------------------------------------------------------
+
+class PlayDrinkToBoardState final : public SessionStateBase {
+public:
+    explicit PlayDrinkToBoardState(std::shared_ptr<SessionContext> ctx)
+        : SessionStateBase(std::move(ctx), StateIndex::PlayDrinkToBoard) {}
+
+    void on_enter(StateMachine& sm) override {
+        SessionContext& ctx = *ctx_;
+        ctx.current_tick = sm.tick_index();
+        begin_gameplay_state(ctx, StateIndex::PlayDrinkToBoard, sm);
+        ctx.reroll_cost = state_spec(StateIndex::PlayDrinkToBoard).reroll_cost;
+        ctx.reroll_count = 0;
+        ctx.record("variable", name(), sm.tick_index(),
+                   "RerollCost=" + std::to_string(ctx.reroll_cost));
+        ctx.run_script("CS_Battle_Bottle_Wait_Select", false);
+        ctx.record("wait", name(), sm.tick_index(),
+                   "bottle_select Accept=Menu.Confirm Cancel=Menu.Cancel Reroll=Reroll");
+    }
+
+protected:
+    EventResult handle_game_event(StateMachine& sm, const Event& event) override {
+        SessionContext& ctx = *ctx_;
+        if (event.type == session_events::kConfirm) {
+            ctx.record("action", name(), sm.tick_index(), "Accept");
+            ctx.run_script("CS_Battle_Bottle_Confirm", false);
+            replace_with(sm, ctx_, StateIndex::PlayDrinkToBoard,
+                         StateIndex::ShuffleDrinksOnBoard, "T02",
+                         "bIsFinished1stCheer=" + bool_text(ctx.b_is_finished_1st_cheer));
+            return EventResult::Consumed;
+        }
+        if (event.type == session_events::kCancel) {
+            ctx.record("action", name(), sm.tick_index(), "Cancel");
+            ctx.run_script("CS_Battle_Bottle_Cancel", false);
+            return EventResult::Consumed;
+        }
+        if (event.type == session_events::kReroll) {
+            handle_reroll(ctx, sm, name());
+            return EventResult::Consumed;
+        }
+        return EventResult::PassThrough;
+    }
+};
+
+// ---------------------------------------------------------------------------
+// ShuffleDrinksOnBoard (T03)
+// ---------------------------------------------------------------------------
+
+class ShuffleDrinksOnBoardState final : public SessionStateBase {
+public:
+    explicit ShuffleDrinksOnBoardState(std::shared_ptr<SessionContext> ctx)
+        : SessionStateBase(std::move(ctx), StateIndex::ShuffleDrinksOnBoard) {}
+
+    void on_enter(StateMachine& sm) override {
+        SessionContext& ctx = *ctx_;
+        ctx.current_tick = sm.tick_index();
+        begin_gameplay_state(ctx, StateIndex::ShuffleDrinksOnBoard, sm);
+        broadcast(sm, ctx, name(), session_events::kShuffleStart);
+        setup_drink_deck(ctx, sm, name());
+        broadcast(sm, ctx, name(), session_events::kShuffleEnd);
+        if (ctx.presentation) {
+            ctx.presentation->play_sequence("LS_GlassShuffle");
+        }
+        ctx.record("sequence", name(), sm.tick_index(), "LS_GlassShuffle");
+        ctx.record("activate_on_director", name(), sm.tick_index(),
+                   "GA_MainGameState_SelectTrickCard_C");
+        replace_with(sm, ctx_, StateIndex::ShuffleDrinksOnBoard, StateIndex::SelectTrickCard, "T03");
+    }
+};
+
+// ---------------------------------------------------------------------------
+// SelectTrickCard (T04)
+// ---------------------------------------------------------------------------
+
+class SelectTrickCardState final : public SessionStateBase {
+public:
+    explicit SelectTrickCardState(std::shared_ptr<SessionContext> ctx)
+        : SessionStateBase(std::move(ctx), StateIndex::SelectTrickCard) {}
+
+    void on_enter(StateMachine& sm) override {
+        SessionContext& ctx = *ctx_;
+        ctx.current_tick = sm.tick_index();
+        begin_gameplay_state(ctx, StateIndex::SelectTrickCard, sm);
+        ctx.run_script("CS_Battle_Trick_Wait_Select", false);
+        ctx.record("wait", name(), sm.tick_index(),
+                   "trick_card_select SkillItem.Selected|Menu.Confirm");
+    }
+
+protected:
+    EventResult handle_game_event(StateMachine& sm, const Event& event) override {
+        SessionContext& ctx = *ctx_;
+        if (event.type == session_events::kSkillItemSelected) {
+            const int skill = event.holds<int>() ? event.as<int>() : ctx.default_skill_item;
+            ctx.selected_trick_skill_id = skill;
+            ctx.record("select_trick_card", name(), sm.tick_index(),
+                       "skill=" + std::to_string(skill));
+        } else if (event.type == session_events::kConfirm) {
+            ctx.selected_trick_skill_id = 0;
+            ctx.record("finish_trick_card", name(), sm.tick_index(), "confirm_no_card");
+        } else {
+            return EventResult::PassThrough;
+        }
+        ctx.run_script("CS_Battle_Trick_Select_End", false);
+        broadcast(sm, ctx, name(), session_events::kSkillMovieEnd);
+        replace_with(sm, ctx_, StateIndex::SelectTrickCard, StateIndex::SelectGlassPlayer, "T04");
+        return EventResult::Consumed;
+    }
+};
+
+// ---------------------------------------------------------------------------
+// SelectGlassPlayer (T05 / T06)
+// ---------------------------------------------------------------------------
+
+class SelectGlassPlayerState final : public SessionStateBase {
+public:
+    explicit SelectGlassPlayerState(std::shared_ptr<SessionContext> ctx)
+        : SessionStateBase(std::move(ctx), StateIndex::SelectGlassPlayer) {}
+
+    void on_enter(StateMachine& sm) override {
+        SessionContext& ctx = *ctx_;
+        ctx.current_tick = sm.tick_index();
+        begin_gameplay_state(ctx, StateIndex::SelectGlassPlayer, sm);
+        ctx.run_script("CS_Battle_Glass_Wait_Select", false);
+        ctx.record("activate_ability", name(), sm.tick_index(), "GA_Fam_WaitPlayerAction");
+        ctx.record("wait", name(), sm.tick_index(), "Glass.Selected");
+    }
+
+protected:
+    EventResult handle_game_event(StateMachine& sm, const Event& event) override {
+        SessionContext& ctx = *ctx_;
+        if (event.type != session_events::kGlassSelected) {
+            return EventResult::PassThrough;
+        }
+        GlassSelection pick;
+        if (event.holds<GlassSelection>()) {
+            pick = event.as<GlassSelection>();
+        } else {
+            pick = GlassSelection{0, ctx.player_drink_id};
+        }
+        ctx.player_glass_slot = pick.slot;
+        ctx.player_drink_id = pick.drink_id;
+        ctx.record("glass_selected", name(), sm.tick_index(),
+                   "slot=" + std::to_string(pick.slot) + " drink=" + std::to_string(pick.drink_id));
+        ctx.run_script("CS_Battle_Glass_Selected", false);
+        broadcast(sm, ctx, name(), session_events::kGlassSelected,
+                  "slot=" + std::to_string(pick.slot) + " drink=" + std::to_string(pick.drink_id));
+        const bool reselect = ctx.policies.player_glass_reselect &&
+                              ctx.policies.player_glass_reselect(ctx);
+        if (reselect) {
+            ctx.b_is_reverse_glass_select = true;
+            ctx.record("reactivate_self", name(), sm.tick_index(), "reverse_glass_select=true");
+            replace_with(sm, ctx_, StateIndex::SelectGlassPlayer, StateIndex::SelectGlassPlayer,
+                         "T06", "bIsReverseGlassSelect=true");
+        } else {
+            ctx.b_is_reverse_glass_select = false;
+            replace_with(sm, ctx_, StateIndex::SelectGlassPlayer, StateIndex::SelectGlassBartender,
+                         "T05");
+        }
+        return EventResult::Consumed;
+    }
+};
+
+// ---------------------------------------------------------------------------
+// SelectGlassBartender (T07 / T08)
+// ---------------------------------------------------------------------------
+
+class SelectGlassBartenderState final : public SessionStateBase {
+public:
+    explicit SelectGlassBartenderState(std::shared_ptr<SessionContext> ctx)
+        : SessionStateBase(std::move(ctx), StateIndex::SelectGlassBartender) {}
+
+    void on_enter(StateMachine& sm) override {
+        SessionContext& ctx = *ctx_;
+        ctx.current_tick = sm.tick_index();
+        begin_gameplay_state(ctx, StateIndex::SelectGlassBartender, sm);
+        ctx.fam_glass_selected = false;
+        ctx.record("activate_ability", name(), sm.tick_index(), "GA_Fam_SelectGlass");
+        ctx.record("wait", name(), sm.tick_index(), "Glass.Selected.Fam");
+    }
+
+protected:
+    EventResult handle_game_event(StateMachine& sm, const Event& event) override {
+        SessionContext& ctx = *ctx_;
+        if (event.type != session_events::kGlassSelectedFam) {
+            return EventResult::PassThrough;
+        }
+        GlassSelection pick;
+        if (event.holds<GlassSelection>()) {
+            pick = event.as<GlassSelection>();
+        } else {
+            pick = GlassSelection{1, ctx.fam_drink_id};
+        }
+        ctx.fam_glass_slot = pick.slot;
+        ctx.fam_drink_id = pick.drink_id;
+        ctx.fam_glass_selected = true;
+        ctx.record("glass_selected_fam", name(), sm.tick_index(),
+                   "slot=" + std::to_string(pick.slot) + " drink=" + std::to_string(pick.drink_id));
+        broadcast(sm, ctx, name(), session_events::kGlassSelectedFam,
+                  "slot=" + std::to_string(pick.slot) + " drink=" + std::to_string(pick.drink_id));
+        const bool both = !ctx.policies.both_glass_selected || ctx.policies.both_glass_selected(ctx);
+        if (both) {
+            ctx.both_glass_slot = pick.slot;
+            replace_with(sm, ctx_, StateIndex::SelectGlassBartender, StateIndex::SelectedGlassBoth,
+                         "T07", "IsSelectedByPlayerAndBartender=true");
+        } else {
+            replace_with(sm, ctx_, StateIndex::SelectGlassBartender, StateIndex::SelectGlassPlayer,
+                         "T08", "dynamic_class=SelectGlassPlayer_C (hypothesized)");
+        }
+        return EventResult::Consumed;
+    }
+};
+
+// ---------------------------------------------------------------------------
+// SelectedGlassBoth (T09 / T10)
+// ---------------------------------------------------------------------------
+
+class SelectedGlassBothState final : public SessionStateBase {
+public:
+    explicit SelectedGlassBothState(std::shared_ptr<SessionContext> ctx)
+        : SessionStateBase(std::move(ctx), StateIndex::SelectedGlassBoth) {}
+
+    void on_enter(StateMachine& sm) override {
+        SessionContext& ctx = *ctx_;
+        ctx.current_tick = sm.tick_index();
+        begin_gameplay_state(ctx, StateIndex::SelectedGlassBoth, sm);
+        forwarded_ = false;
+        ctx.cheer_launched = false;
+        ctx.waiting_for_turn_end = true;
+        if (ctx.presentation) {
+            ctx.presentation->play_sequence("GlassToCenter");
+        }
+        ctx.record("choreography", name(), sm.tick_index(), "glass_to_center_timeline");
+        const bool launch = ctx.policies.should_launch_cheer && ctx.policies.should_launch_cheer(ctx);
+        if (launch) {
+            ctx.cheer_launched = true;
+            ctx.record("transition", name(), sm.tick_index(),
+                       "to=Cheer T10 (GiveAbilityAndActivateOnceWithEventData)");
+            sm.request_push(make_state_impl(StateIndex::Cheer, ctx_));
+        } else {
+            ctx.record("branch", name(), sm.tick_index(), "skip_cheer T10 policy=false");
+        }
+        ctx.record("wait", name(), sm.tick_index(), "Turn.End (K[12] @219; source unresolved Q3)");
+    }
+
+    void on_pause(StateMachine& sm) override {
+        ctx_->current_tick = sm.tick_index();
+        ctx_->record("pause", name(), sm.tick_index(),
+                     "cheer_launched=" + bool_text(ctx_->cheer_launched));
+    }
+
+    void on_resume(StateMachine& sm) override {
+        // Cheer safe path pops back here (K[462] K2_EndAbility).
+        restore_active_context(sm);
+        ctx_->record("resume", name(), sm.tick_index(),
+                     "waiting_for_turn_end=" + bool_text(ctx_->waiting_for_turn_end));
+    }
+
+protected:
+    EventResult handle_game_event(StateMachine& sm, const Event& event) override {
+        SessionContext& ctx = *ctx_;
+        if (event.type != session_events::kTurnEnd) {
+            return EventResult::PassThrough;
+        }
+        if (forwarded_) {
+            // Echo of our own K[26] SendGameplayEventToAll(Turn.End).
+            return EventResult::Consumed;
+        }
+        if (!ctx.waiting_for_turn_end) {
+            return EventResult::PassThrough;
+        }
+        ctx.record("receive_event", name(), sm.tick_index(), "Turn.End");
+        forwarded_ = true;
+        ctx.waiting_for_turn_end = false;
+        // K[26] @536 forwards Turn.End to all listeners before K[27] transition.
+        broadcast(sm, ctx, name(), session_events::kTurnEnd);
+        replace_with(sm, ctx_, StateIndex::SelectedGlassBoth, StateIndex::DrawCard, "T09");
+        return EventResult::Consumed;
+    }
+
+private:
+    bool forwarded_ = false;
+};
+
+// ---------------------------------------------------------------------------
+// DrawCard (T11)
+// ---------------------------------------------------------------------------
+
+class DrawCardState final : public SessionStateBase {
+public:
+    explicit DrawCardState(std::shared_ptr<SessionContext> ctx)
+        : SessionStateBase(std::move(ctx), StateIndex::DrawCard) {}
+
+    void on_enter(StateMachine& sm) override {
+        SessionContext& ctx = *ctx_;
+        ctx.current_tick = sm.tick_index();
+        begin_gameplay_state(ctx, StateIndex::DrawCard, sm);
+        // bEndsFamSkillOnBegin=true: the active Fam skill ends at state begin.
+        if (ctx.current_fam_skill != 0) {
+            ctx.record("clear_current_fam_skill", name(), sm.tick_index(),
+                       "was=" + std::to_string(ctx.current_fam_skill));
+        }
+        ctx.current_fam_skill = 0;
+        ctx.pending_next_fam_skill = 0;
+        if (ctx.presentation) {
+            ctx.presentation->show_widget("WB_MainGame_BeforeStart_V2");
+            ctx.presentation->show_widget("WB_MainGame_DrawCard");
+            ctx.presentation->set_draw_cards(ctx.draw_card_count);
+        }
+        ctx.record("draw_card", name(), sm.tick_index(),
+                   "count=" + std::to_string(ctx.draw_card_count) + " EnterDiscardMode=true");
+        ctx.record("hide_hand_cards", name(), sm.tick_index(), "K[142] HideHandCards");
+        replace_with(sm, ctx_, StateIndex::DrawCard, StateIndex::SuggestChangeRules, "T11");
+    }
+};
+
+// ---------------------------------------------------------------------------
+// SuggestChangeRules (T12 fast / T13 main)
+// ---------------------------------------------------------------------------
+
+class SuggestChangeRulesState final : public SessionStateBase {
+public:
+    explicit SuggestChangeRulesState(std::shared_ptr<SessionContext> ctx)
+        : SessionStateBase(std::move(ctx), StateIndex::SuggestChangeRules) {}
+
+    void on_enter(StateMachine& sm) override {
+        SessionContext& ctx = *ctx_;
+        ctx.current_tick = sm.tick_index();
+        begin_gameplay_state(ctx, StateIndex::SuggestChangeRules, sm);
+        const bool fast = ctx.policies.suggest_rules_fast_path &&
+                          ctx.policies.suggest_rules_fast_path(ctx);
+        if (fast) {
+            // T12: ResetFamRuleGauge (K[9] @234) -> TransitionToNextState (K[10] @266).
+            ctx.fam_rule_gauge = 0;
+            ctx.fam_rule_gauge_trigger_due = false;
+            ctx.forced_next_turn = false;
+            ctx.record("reset_fam_rule_gauge", name(), sm.tick_index(), "K[9] @234 fast_path");
+            replace_with(sm, ctx_, StateIndex::SuggestChangeRules, StateIndex::PlayDrinkToBoard,
+                         "T12");
+            return;
+        }
+
+        // T13 main path: Fam Idle -> SelectRandomFamSkillItem -> CutIn/Suggest
+        // -> Pay/IsFull logic -> AddCurrentTurn -> CoolOff.Finish -> NextState.
+        if (ctx.presentation) {
+            ctx.presentation->play_sequence("Fam_Idle");
+        }
+        ctx.record("play_sequence", name(), sm.tick_index(), "Fam_Idle (PlayFamAnimaiton)");
+        const bar::RulesCatalog& catalog = ctx.rules_catalog();
+        const bar::RuleContext rc = make_rule_context(ctx);
+        const bar::FamRuleSelection selection =
+            bar::select_fam_rule(catalog, rc, ctx.rng, ctx.rule_hooks);
+        if (selection.ok) {
+            ctx.pending_next_fam_skill = selection.rule_id;
+            ctx.record("select_random_fam_skill", name(), sm.tick_index(),
+                       "rule=" + std::to_string(selection.rule_id));
+        } else {
+            ctx.pending_next_fam_skill = 0;
+            ctx.record("select_random_fam_skill", name(), sm.tick_index(),
+                       "none (" +
+                           (selection.error.empty() ? std::string("no_eligible_rule")
+                                                    : selection.error) +
+                           ")");
+        }
+        ctx.run_script("CS_Battle_FamRule_CutIn", true); // K[64] RunScriptAsync
+        ctx.run_script("CS_Battle_FamRule_Suggest", false); // K[125] RunScript
+
+        // PayFamRuleChangeCost / IsFamRuleGaugeFull predicate is hypothesized
+        // (T13); the accept/reject decision is isolated in the policy.
+        const bool accept =
+            selection.ok && (!ctx.policies.accept_fam_rule_suggestion ||
+                             ctx.policies.accept_fam_rule_suggestion(ctx, selection.rule_id));
+        if (accept) {
+            const int rule_id = selection.rule_id;
+            const bar::FamActivationResult activation =
+                bar::apply_fam_rule_activation(catalog, rule_id, ctx.fam_intoxication,
+                                               ctx.rule_hooks);
+            ctx.fam_intoxication = activation.fam_intoxication_after;
+            ctx.active_fam_rule_id = rule_id;
+            ctx.current_fam_skill = rule_id;
+            ctx.pending_next_fam_skill = 0;
+            ctx.record("fam_rule_activated", name(), sm.tick_index(),
+                       "rule=" + std::to_string(rule_id) +
+                           " fam_intoxication=" + std::to_string(ctx.fam_intoxication));
+        } else {
+            ctx.record("fam_rule_rejected", name(), sm.tick_index(),
+                       selection.ok ? "rule=" + std::to_string(selection.rule_id)
+                                    : std::string("no_rule"));
+        }
+        // Host mirror: b05 only proves ResetFamRuleGauge on the T12 fast path
+        // (K[9] @234); gauge reset after a main-path suggestion is assumed.
+        ctx.fam_rule_gauge = 0;
+        ctx.fam_rule_gauge_trigger_due = false;
+        ctx.forced_next_turn = false;
+        ctx.record("reset_fam_rule_gauge", name(), sm.tick_index(),
+                   "after_pay_or_reject (host assumption; K[9] only proven on T12)");
+        ctx.current_turn += 1;
+        ctx.record("add_current_turn", name(), sm.tick_index(),
+                   "current_turn=" + std::to_string(ctx.current_turn));
+        broadcast(sm, ctx, name(), session_events::kCoolOffFinish);
+        replace_with(sm, ctx_, StateIndex::SuggestChangeRules, StateIndex::PlayDrinkToBoard, "T13");
+    }
+};
+
+// ---------------------------------------------------------------------------
+// ChoiseSkillItem (T14)
+// ---------------------------------------------------------------------------
+
+class ChoiseSkillItemState final : public SessionStateBase {
+public:
+    explicit ChoiseSkillItemState(std::shared_ptr<SessionContext> ctx)
+        : SessionStateBase(std::move(ctx), StateIndex::ChoiseSkillItem) {}
+
+    void on_enter(StateMachine& sm) override {
+        SessionContext& ctx = *ctx_;
+        ctx.current_tick = sm.tick_index();
+        begin_gameplay_state(ctx, StateIndex::ChoiseSkillItem, sm);
+        if (ctx.presentation) {
+            ctx.presentation->show_widget("WB_MainGame_SelectSkillItem");
+        }
+        ctx.record("setup_skill_item_options", name(), sm.tick_index(), "SelectSkillCard");
+        if (ctx.total_tp == 0) {
+            // K[80]/K[81] EqualEqual_IntInt(TotalTP, 0) -> SetTotalTP + vcall Start.
+            ctx.total_tp = 1; // host default (exact native value unresolved)
+            ctx.record("start_select_skill_item", name(), sm.tick_index(),
+                       "TotalTP==0 -> SetTotalTP=1 Start");
+        }
+        ctx.record("wait", name(), sm.tick_index(), "SkillItem.Hovered|SkillItem.Selected");
+    }
+
+protected:
+    EventResult handle_game_event(StateMachine& sm, const Event& event) override {
+        SessionContext& ctx = *ctx_;
+        if (event.type == session_events::kSkillItemHovered) {
+            const int skill = event.holds<int>() ? event.as<int>() : ctx.default_skill_item;
+            ctx.hovered_skill_item = skill;
+            ctx.record("hover_skill_item", name(), sm.tick_index(),
+                       "skill=" + std::to_string(skill));
+            return EventResult::Consumed;
+        }
+        if (event.type == session_events::kSkillItemSelected) {
+            const int skill = event.holds<int>() ? event.as<int>() : ctx.default_skill_item;
+            ctx.selected_skill_item = skill;
+            ctx.record("select_skill_item", name(), sm.tick_index(),
+                       "skill=" + std::to_string(skill));
+            ctx.record("activate_skill", name(), sm.tick_index(),
+                       "skill=" + std::to_string(skill) + " ActiveSkills=true");
+            replace_with(sm, ctx_, StateIndex::ChoiseSkillItem, StateIndex::SuggestChangeRules,
+                         "T14", "K[124] loop_exit");
+            return EventResult::Consumed;
+        }
+        if (event.type == session_events::kConfirm) {
+            ctx.record("break_skill_select", name(), sm.tick_index(), "K[129] break_path");
+            replace_with(sm, ctx_, StateIndex::ChoiseSkillItem, StateIndex::SuggestChangeRules,
+                         "T14", "K[129] break_path");
+            return EventResult::Consumed;
+        }
+        return EventResult::PassThrough;
+    }
+};
+
+// ---------------------------------------------------------------------------
+// ReduceAlcohol (T15)
+// ---------------------------------------------------------------------------
+
+class ReduceAlcoholState final : public SessionStateBase {
+public:
+    explicit ReduceAlcoholState(std::shared_ptr<SessionContext> ctx)
+        : SessionStateBase(std::move(ctx), StateIndex::ReduceAlcohol) {}
+
+    void on_enter(StateMachine& sm) override {
+        SessionContext& ctx = *ctx_;
+        ctx.current_tick = sm.tick_index();
+        begin_gameplay_state(ctx, StateIndex::ReduceAlcohol, sm);
+        // Secondary flow (K[3] WaitDelay): only when bIsFinished1stCheer,
+        // AddCurrentTurn (K[15] @302) + SendGameplayEventToAll(CoolOff.Finish) (K[17] @369).
+        if (ctx.b_is_finished_1st_cheer) {
+            ctx.current_turn += 1;
+            ctx.record("add_current_turn", name(), sm.tick_index(),
+                       "bIsFinished1stCheer=true current_turn=" +
+                           std::to_string(ctx.current_turn));
+            broadcast(sm, ctx, name(), session_events::kCoolOffFinish);
+        } else {
+            ctx.record("skip_secondary_flow", name(), sm.tick_index(),
+                       "bIsFinished1stCheer=false -> no AddCurrentTurn/CoolOff.Finish");
+        }
+        // K[1] @10 TransitionToNextState.
+        replace_with(sm, ctx_, StateIndex::ReduceAlcohol, StateIndex::PlayDrinkToBoard, "T15");
+    }
+};
+
+// ---------------------------------------------------------------------------
+// CustomDeck (T16)
+// ---------------------------------------------------------------------------
+
+class CustomDeckState final : public SessionStateBase {
+public:
+    explicit CustomDeckState(std::shared_ptr<SessionContext> ctx)
+        : SessionStateBase(std::move(ctx), StateIndex::CustomDeck) {}
+
+    void on_enter(StateMachine& sm) override {
+        SessionContext& ctx = *ctx_;
+        ctx.current_tick = sm.tick_index();
+        begin_gameplay_state(ctx, StateIndex::CustomDeck, sm);
+        ctx.reroll_cost = state_spec(StateIndex::CustomDeck).reroll_cost;
+        ctx.record("variable", name(), sm.tick_index(),
+                   "RerollCost=" + std::to_string(ctx.reroll_cost));
+        setup_drink_deck(ctx, sm, name()); // K[2] @40 SetupDrinkDeck
+        replace_with(sm, ctx_, StateIndex::CustomDeck, StateIndex::FirstCheers, "T16");
+    }
+
+protected:
+    EventResult handle_game_event(StateMachine& sm, const Event& event) override {
+        if (event.type == session_events::kReroll) {
+            handle_reroll(*ctx_, sm, name());
+            return EventResult::Consumed;
+        }
+        return EventResult::PassThrough;
+    }
+};
+
+// ---------------------------------------------------------------------------
+// 1stCheers (T17)
+// ---------------------------------------------------------------------------
+
+class FirstCheersState final : public SessionStateBase {
+public:
+    explicit FirstCheersState(std::shared_ptr<SessionContext> ctx)
+        : SessionStateBase(std::move(ctx), StateIndex::FirstCheers) {}
+
+    void on_enter(StateMachine& sm) override {
+        SessionContext& ctx = *ctx_;
+        ctx.current_tick = sm.tick_index();
+        begin_gameplay_state(ctx, StateIndex::FirstCheers, sm);
+        ctx.record("shuffle_drink_deck", name(), sm.tick_index(), "ShuffleDrinkDeck");
+        ctx.record("add_glass_to_board", name(), sm.tick_index(), "AddGlassToBoard");
+        if (ctx.presentation) {
+            ctx.presentation->play_sequence("WB_PlayerAnimation");
+        }
+        ctx.record("sequence", name(), sm.tick_index(), "WB_PlayerAnimation");
+        ctx.first_cheers_index = -1;
+        ctx.record("watch_input", name(), sm.tick_index(), "CurrentIndex=-1");
+        ctx.record("wait", name(), sm.tick_index(), "Glass.Selected|Menu.Confirm");
+    }
+
+protected:
+    EventResult handle_game_event(StateMachine& sm, const Event& event) override {
+        SessionContext& ctx = *ctx_;
+        if (event.type != session_events::kGlassSelected &&
+            event.type != session_events::kConfirm) {
+            return EventResult::PassThrough;
+        }
+        GlassSelection pick;
+        if (event.type == session_events::kGlassSelected && event.holds<GlassSelection>()) {
+            pick = event.as<GlassSelection>();
+        } else {
+            pick = GlassSelection{0, 10};
+        }
+        ctx.first_cheers_index = pick.slot;
+        ctx.b_is_finished_1st_cheer = true;
+        ctx.record("select_glass", name(), sm.tick_index(),
+                   "slot=" + std::to_string(pick.slot) + " CurrentIndex=" +
+                       std::to_string(ctx.first_cheers_index) +
+                       " bIsFinished1stCheer=true");
+        replace_with(sm, ctx_, StateIndex::FirstCheers, StateIndex::SelectGlassBartender, "T17");
+        return EventResult::Consumed;
+    }
+};
+
+// ---------------------------------------------------------------------------
+// CoinFlip (T18 / T19)
+// ---------------------------------------------------------------------------
+
+class CoinFlipState final : public SessionStateBase {
+public:
+    explicit CoinFlipState(std::shared_ptr<SessionContext> ctx)
+        : SessionStateBase(std::move(ctx), StateIndex::CoinFlip) {}
+
+    void on_enter(StateMachine& sm) override {
+        SessionContext& ctx = *ctx_;
+        ctx.current_tick = sm.tick_index();
+        begin_gameplay_state(ctx, StateIndex::CoinFlip, sm);
+        if (ctx.presentation) {
+            ctx.presentation->show_widget("WB_CoinFlip");
+            ctx.presentation->show_widget("WB_CoinFlipResult");
+            ctx.presentation->play_sequence("Start CoinFlip");
+        }
+        ctx.record("coin_flip", name(), sm.tick_index(), "Start CoinFlip");
+        broadcast(sm, ctx, name(), session_events::kCoinFlipFinish);
+        const bool bartender_first = ctx.policies.coin_flip_bartender_first &&
+                                     ctx.policies.coin_flip_bartender_first(ctx);
+        if (bartender_first) {
+            replace_with(sm, ctx_, StateIndex::CoinFlip, StateIndex::SelectGlassBartender, "T19",
+                         "dynamic_class=SelectGlassBartender_C (hypothesized)");
+        } else {
+            replace_with(sm, ctx_, StateIndex::CoinFlip, StateIndex::SelectGlassPlayer, "T18");
+        }
+    }
+};
+
+// ---------------------------------------------------------------------------
+// Cheer (T20 / T21 / T22)
+// ---------------------------------------------------------------------------
+
+class CheerState final : public SessionStateBase {
+public:
+    explicit CheerState(std::shared_ptr<SessionContext> ctx)
+        : SessionStateBase(std::move(ctx), StateIndex::Cheer) {}
+
+    void on_enter(StateMachine& sm) override {
+        SessionContext& ctx = *ctx_;
+        ctx.current_tick = sm.tick_index();
+        begin_gameplay_state(ctx, StateIndex::Cheer, sm);
+        ctx.run_script("CS_Battle_Cheers", false); // K[217] @6248
+        if (ctx.presentation) {
+            ctx.presentation->show_widget("WB_MainGame_DrinkResult");
+        }
+        ctx.run_script("CS_Battle_Judge_Start", false); // K[337] @10199 PlayScript(Judge_Start)
+
+        const bar::RulesCatalog& catalog = ctx.rules_catalog();
+        const bar::RuleHooks& hooks = ctx.rule_hooks;
+        const int player_drink = ctx.player_drink_id;
+        const int fam_drink = ctx.fam_drink_id;
+        const bar::RuleContext rc = make_rule_context(ctx);
+        bar::GlassResolutionInput pin;
+        pin.drink_id = player_drink;
+        pin.actor = bar::Actor::Player;
+        pin.active_fam_rule_id = ctx.active_fam_rule_id;
+        bar::GlassResolutionInput fin;
+        fin.drink_id = fam_drink;
+        fin.actor = bar::Actor::Fam;
+        fin.active_fam_rule_id = ctx.active_fam_rule_id;
+        const bar::GlassResolution player_res =
+            bar::resolve_glass_intoxication(catalog, pin, rc, hooks);
+        const bar::GlassResolution fam_res =
+            bar::resolve_glass_intoxication(catalog, fin, rc, hooks);
+
+        const bar::FemmeBlessingResult blessing = bar::evaluate_femme_blessing(
+            catalog, ctx.active_fam_rule_id, player_res.abv_after_multipliers,
+            fam_res.abv_after_multipliers, ctx.player_alcohol_max, hooks);
+        if (blessing.triggered) {
+            ctx.player_alcohol_max = blessing.player_alcohol_max_after;
+            ctx.record("femme_blessing", name(), sm.tick_index(),
+                       "player_alcohol_max=" + std::to_string(ctx.player_alcohol_max));
+        }
+
+        bar::IntoxicationState state;
+        state.player_intoxication = ctx.player_intoxication;
+        state.player_alcohol_max = ctx.player_alcohol_max;
+        state.fam_intoxication = ctx.fam_intoxication;
+        state.fam_alcohol_max = ctx.fam_alcohol_max;
+        const bar::DrinkApplication player_app = bar::apply_intoxication_delta(
+            catalog, state, bar::Actor::Player, player_res.delta, ctx.active_fam_rule_id, hooks);
+        const bar::DrinkApplication fam_app = bar::apply_intoxication_delta(
+            catalog, player_app.state, bar::Actor::Fam, fam_res.delta, ctx.active_fam_rule_id,
+            hooks);
+        ctx.player_intoxication = fam_app.state.player_intoxication;
+        ctx.player_alcohol_max = fam_app.state.player_alcohol_max;
+        ctx.fam_intoxication = fam_app.state.fam_intoxication;
+        ctx.fam_alcohol_max = fam_app.state.fam_alcohol_max;
+        ctx.record("drink", name(), sm.tick_index(),
+                   "actor=Player drink=" + std::to_string(player_drink) +
+                       " delta=" + std::to_string(player_res.delta) +
+                       " outcome=" + bar::bust_outcome_name(player_app.outcome) +
+                       " intoxication=" + std::to_string(ctx.player_intoxication) + "/" +
+                       std::to_string(ctx.player_alcohol_max));
+        ctx.record("drink", name(), sm.tick_index(),
+                   "actor=Fam drink=" + std::to_string(fam_drink) +
+                       " delta=" + std::to_string(fam_res.delta) +
+                       " outcome=" + bar::bust_outcome_name(fam_app.outcome) +
+                       " intoxication=" + std::to_string(ctx.fam_intoxication) + "/" +
+                       std::to_string(ctx.fam_alcohol_max));
+
+        const bar::FamGaugeResult gauge =
+            bar::advance_fam_rule_gauge(catalog, ctx.fam_rule_gauge, 1,
+                                        ctx.active_fam_rule_id, hooks);
+        ctx.fam_rule_gauge = gauge.progress_after;
+        ctx.fam_rule_gauge_trigger_due = gauge.trigger_due;
+        ctx.forced_next_turn = gauge.forced_next_turn;
+        ctx.record("fam_rule_gauge", name(), sm.tick_index(),
+                   "progress=" + std::to_string(ctx.fam_rule_gauge) +
+                       " trigger_due=" + bool_text(ctx.fam_rule_gauge_trigger_due) +
+                       " forced_next_turn=" + bool_text(ctx.forced_next_turn));
+
+        // K[25] @881 Glass.ReturnToDeck then K[27] @979 Drank.
+        broadcast(sm, ctx, name(), session_events::kGlassReturnToDeck);
+        broadcast(sm, ctx, name(), session_events::kDrank);
+
+        if (!ctx.b_is_finished_1st_cheer) {
+            ctx.b_is_finished_1st_cheer = true;
+            ctx.record("variable", name(), sm.tick_index(), "bIsFinished1stCheer=true");
+        }
+        ctx.cheer_count += 1;
+        const bool player_busted = is_bust_outcome(player_app.outcome);
+        const bool fam_busted = is_bust_outcome(fam_app.outcome);
+        ctx.last_player_busted = player_busted;
+        ctx.last_fam_busted = fam_busted;
+        ctx.record("busted_select", name(), sm.tick_index(),
+                   "isBustedPlayer=" + bool_text(player_busted) +
+                       " isBustedBartender=" + bool_text(fam_busted));
+
+        if (!player_busted && !fam_busted) {
+            ctx.last_bust_outcome = "None";
+            ctx.cheer_safe = true;
+            ctx.record("cheer_safe", name(), sm.tick_index(),
+                       "Busted=None K[462] K2_EndAbility -> pop to SelectedGlassBoth");
+            sm.request_pop();
+            return;
+        }
+
+        StateIndex bust = StateIndex::BustBoth;
+        const char* tid = "T22";
+        const char* label = "BustBoth";
+        if (player_busted && !fam_busted) {
+            bust = StateIndex::BustPlayer;
+            tid = "T20";
+            label = "BustPlayer";
+        } else if (!player_busted && fam_busted) {
+            bust = StateIndex::BustBartender;
+            tid = "T21";
+            label = "BustBartender";
+        }
+        ctx.last_bust_outcome = label;
+        ctx.cheer_safe = false;
+        // Busted K[12] @201 GiveAbilityAndActivateOnceWithEventData replaces the
+        // running Cheer overlay and the underlying SelectedGlassBoth (clear+push).
+        ctx.record("transition", name(), sm.tick_index(),
+                   "to=" + std::string(label) + " " + tid + " (K2Node_Select Busted)");
+        sm.request_clear();
+        sm.request_push(make_state_impl(bust, ctx_));
+    }
+};
+
+// ---------------------------------------------------------------------------
+// BustPlayer (T23 / T24 / T25)
+// ---------------------------------------------------------------------------
+
+class BustPlayerState final : public SessionStateBase {
+public:
+    explicit BustPlayerState(std::shared_ptr<SessionContext> ctx)
+        : SessionStateBase(std::move(ctx), StateIndex::BustPlayer) {}
+
+    void on_enter(StateMachine& sm) override {
+        SessionContext& ctx = *ctx_;
+        ctx.current_tick = sm.tick_index();
+        begin_gameplay_state(ctx, StateIndex::BustPlayer, sm);
+        ctx.last_bust_outcome = "BustPlayer";
+        ctx.run_script("CS_EVENT_020_00", true); // K[48] RunScriptAsync
+        ctx.run_script("CS_Battle_Lose", true);  // K[65] RunScriptAsync
+        ctx.record("restart_glasses", name(), sm.tick_index(), "RestartGlassLoop");
+        broadcast(sm, ctx, name(), session_events::kTurnEnd); // K[108] @2857
+
+        const int lp = ctx.progress->get_lp();
+        const bool lp_exhausted = lp <= 0;
+        ctx.record("lp_check", name(), sm.tick_index(),
+                   "GetLP=" + std::to_string(lp) +
+                       " EqualEqual_IntInt(0)=" + bool_text(lp_exhausted) +
+                       " (constant 0 hypothesized, T23)");
+        const BustPlayerDecision decision =
+            ctx.policies.bust_player_decision
+                ? ctx.policies.bust_player_decision(ctx)
+                : (lp_exhausted ? BustPlayerDecision::GameOver
+                                : (ctx.bust_player_search_mode
+                                       ? BustPlayerDecision::SearchMode
+                                       : BustPlayerDecision::ChoiceSkillItem));
+        ctx.record("bust_player_decision", name(), sm.tick_index(),
+                   bust_player_decision_name(decision));
+        if (decision == BustPlayerDecision::GameOver) {
+            ctx.last_bust_transition = "T23";
+            replace_with(sm, ctx_, StateIndex::BustPlayer, StateIndex::GameOver, "T23",
+                         "GiveAbilityAndActivateOnceWithEventData(GA_MainGameState_GameOver_C)");
+        } else if (decision == BustPlayerDecision::SearchMode) {
+            ctx.last_bust_transition = "T24";
+            ctx.record("transition", name(), sm.tick_index(),
+                       "to=SearchMode T24 (subsystem sub-loop)");
+            ctx.record("search_mode_start", name(), sm.tick_index(), "Start(true,false)");
+            if (ctx.search_mode) {
+                ctx.search_mode->start(true, false);
+            }
+            ctx.record("end_ability", name(), sm.tick_index(), "K[78] K2_EndAbility");
+            sm.request_pop();
+        } else {
+            ctx.last_bust_transition = "T25";
+            replace_with(sm, ctx_, StateIndex::BustPlayer, StateIndex::ChoiseSkillItem, "T25",
+                         "K[110] after Turn.End");
+        }
+    }
+};
+
+// ---------------------------------------------------------------------------
+// BustBartender (T26)
+// ---------------------------------------------------------------------------
+
+class BustBartenderState final : public SessionStateBase {
+public:
+    explicit BustBartenderState(std::shared_ptr<SessionContext> ctx)
+        : SessionStateBase(std::move(ctx), StateIndex::BustBartender) {}
+
+    void on_enter(StateMachine& sm) override {
+        SessionContext& ctx = *ctx_;
+        ctx.current_tick = sm.tick_index();
+        begin_gameplay_state(ctx, StateIndex::BustBartender, sm);
+        ctx.last_bust_outcome = "BustBartender";
+        ctx.run_script("CS_EVENT_010_00", true);
+        ctx.run_script("CS_Battle_Win", false);
+
+        scoring::VictoryCoinInput input;
+        input.alcohol_score = ctx.battle_alcohol_score;
+        input.game_level_index = ctx.game_level_index;
+        input.player_level = ctx.progress->player_level();
+        input.overkill_excess = ctx.overkill_excess;
+        input.difficulty = ctx.progress->difficulty();
+        input.fam_rule_coin_multiplier =
+            bar::describe_fam_rule(ctx.rules_catalog(), ctx.active_fam_rule_id).coin_multiplier;
+        input.has_miser_soul = ctx.has_miser_soul;
+        const scoring::VictoryCoinReward reward =
+            scoring::evaluate_victory_coin_reward(input, ctx.scoring_hooks);
+        ctx.record("victory_coin", name(), sm.tick_index(),
+                   "base=" + std::to_string(reward.coins_before_multipliers) +
+                       " coins=" + std::to_string(reward.coins) +
+                       " resolved=" + bool_text(reward.resolved) +
+                       " unresolved=" + std::string(reward.unresolved_id));
+        const int before_coin = ctx.progress->coin();
+        if (reward.coins != 0) {
+            ctx.progress->add_coin(reward.coins);
+        }
+        const int after_coin = ctx.progress->coin();
+        ctx.last_coin_delta = reward.coins;
+        ctx.record("add_coin", name(), sm.tick_index(),
+                   "amount=" + std::to_string(reward.coins) +
+                       " coin=" + std::to_string(before_coin) + "->" +
+                       std::to_string(after_coin));
+        if (ctx.presentation) {
+            ctx.presentation->update_coin_display(before_coin, after_coin);
+            ctx.presentation->play_sequence("CurveFloat_WinItemDrop");
+        }
+        ctx.progress->mark_fam_won();
+        ctx.record("mark_fam_won", name(), sm.tick_index(), "fam_won=true");
+        broadcast(sm, ctx, name(), session_events::kTurnEnd); // K[28] @875
+        ctx.last_bust_transition = "T26";
+        replace_with(sm, ctx_, StateIndex::BustBartender, StateIndex::ChoiseSkillItem, "T26");
+    }
+};
+
+// ---------------------------------------------------------------------------
+// BustBoth (T27 terminal)
+// ---------------------------------------------------------------------------
+
+class BustBothState final : public SessionStateBase {
+public:
+    explicit BustBothState(std::shared_ptr<SessionContext> ctx)
+        : SessionStateBase(std::move(ctx), StateIndex::BustBoth) {}
+
+    void on_enter(StateMachine& sm) override {
+        SessionContext& ctx = *ctx_;
+        ctx.current_tick = sm.tick_index();
+        begin_gameplay_state(ctx, StateIndex::BustBoth, sm);
+        ctx.last_bust_outcome = "BustBoth";
+        ctx.run_script("CS_Battle_Draw", true); // K[4] @127 RunScriptAsync
+        ctx.record("terminal", name(), sm.tick_index(),
+                   "no successor activation or TransitionToNextState observed (T27; resume Q3)");
+        ctx.record("end_ability", name(), sm.tick_index(), "K[1] @10 K2_EndAbility");
+    }
+};
+
+// ---------------------------------------------------------------------------
+// GameOver (G10 Retry / G11 Title)
+// ---------------------------------------------------------------------------
+
+class GameOverState final : public SessionStateBase {
+public:
+    explicit GameOverState(std::shared_ptr<SessionContext> ctx)
+        : SessionStateBase(std::move(ctx), StateIndex::GameOver) {}
+
+    void on_enter(StateMachine& sm) override {
+        SessionContext& ctx = *ctx_;
+        ctx.current_tick = sm.tick_index();
+        begin_gameplay_state(ctx, StateIndex::GameOver, sm);
+        ctx.run_script("CS_Battle_GameOver", true); // K[2] @108 RunScriptAsync
+        if (ctx.presentation) {
+            ctx.presentation->show_widget("WB_GameOver");
+        }
+        const scoring::ScoringCatalog& catalog = ctx.scoring_catalog();
+        const scoring::ResultScreenLayout layout =
+            scoring::result_screen_layout(ctx.challenge_choice_only);
+        scoring::GrowthTransitionInput input;
+        input.difficulty = ctx.progress->difficulty();
+        input.total_xp_before = ctx.progress->total_xp();
+        input.player_level_before = ctx.progress->player_level();
+        input.run_alcohol_consumed = ctx.progress->get_run_alcohol_consumed();
+        input.skip = false;
+        input.challenge_choice_only = ctx.challenge_choice_only;
+        if (ctx.policies.retry_text_override_key) {
+            input.retry_text_override_key = ctx.policies.retry_text_override_key(ctx);
+        }
+        const scoring::GrowthTransitionResult growth =
+            scoring::simulate_growth_transition(catalog, input, ctx.scoring_hooks);
+        if (growth.ok) {
+            const int new_total = ctx.progress->add_battle_xp(growth.battle_xp.xp_granted);
+            ctx.last_xp_granted = growth.battle_xp.xp_granted;
+            ctx.record("growth_transition", name(), sm.tick_index(),
+                       "xp_granted=" + std::to_string(growth.battle_xp.xp_granted) +
+                           " total_xp=" + std::to_string(growth.battle_xp.total_xp_before) +
+                           "->" + std::to_string(growth.battle_xp.total_xp_after) +
+                           " level=" + std::to_string(growth.battle_xp.level_before) + "->" +
+                           std::to_string(growth.battle_xp.level_after) +
+                           " ticks=" + std::to_string(growth.ticks_executed) +
+                           " finished=" + bool_text(growth.finished));
+            ctx.record("add_battle_xp", name(), sm.tick_index(),
+                       "xp=" + std::to_string(growth.battle_xp.xp_granted) +
+                           " total_xp=" + std::to_string(new_total) +
+                           " level=" + std::to_string(ctx.progress->player_level()));
+            if (ctx.presentation) {
+                ctx.presentation->show_choice_dialog(growth.choice);
+            }
+            ctx.record("choice_dialog", name(), sm.tick_index(),
+                       choice_dialog_detail(growth.choice));
+        } else {
+            ctx.record("growth_failed", name(), sm.tick_index(), growth.error);
+        }
+        ctx.record("growth_layout", name(), sm.tick_index(),
+                   "retry_map=" + std::string(layout.retry_map) +
+                       " title_map=" + std::string(layout.title_map) +
+                       " title_option=" + std::string(layout.title_option) +
+                       " fade_out_delay=" + std::to_string(layout.fade_out_delay_seconds));
+        ctx.progress->async_save_data();
+        ctx.record("async_save_data", name(), sm.tick_index(), "K[32] AsyncSaveData");
+    }
+
+protected:
+    EventResult handle_game_event(StateMachine& sm, const Event& event) override {
+        SessionContext& ctx = *ctx_;
+        const bool retry = event.type == session_events::kGameOverRetry;
+        const bool title = event.type == session_events::kGameOverTitle;
+        if (!retry && !title) {
+            return EventResult::PassThrough;
+        }
+        const scoring::ResultScreenLayout layout =
+            scoring::result_screen_layout(ctx.challenge_choice_only);
+        if (ctx.presentation) {
+            ctx.presentation->start_camera_fade(layout.fade_out_delay_seconds);
+        }
+        if (retry) {
+            // WB_GameOver On Retry: fade + 0.6s Delay -> ResetProgressForNewGame ->
+            // AsyncSaveData -> GetRetryOpenLevelOptions -> OpenLevelBySoftObjectPtr.
+            ctx.record("gameover_retry", name(), sm.tick_index(),
+                       "On Retry WB_Choise right button fade_out_delay=" +
+                           std::to_string(layout.fade_out_delay_seconds));
+            ctx.progress->reset_progress_for_new_game();
+            ctx.record("reset_progress_for_new_game", name(), sm.tick_index(),
+                       "K[40] @1252 lp=" + std::to_string(ctx.progress->get_lp()));
+            ctx.progress->async_save_data();
+            ctx.record("async_save_data", name(), sm.tick_index(), "K[42] @1324 AsyncSaveData");
+            // K[44] Not_PreBool(bChallengeChoiceOnly) -> K[45] set bStartNewGame.
+            const bool start_new_game = !ctx.challenge_choice_only;
+            ctx.progress->set_b_start_new_game(start_new_game);
+            ctx.record("set_b_start_new_game", name(), sm.tick_index(),
+                       "value=" + bool_text(start_new_game) +
+                           " K[44]-K[45] Not_PreBool(bChallengeChoiceOnly)");
+            std::string options;
+            if (ctx.policies.retry_open_level_options) {
+                options = ctx.policies.retry_open_level_options(ctx);
+            }
+            ctx.record("transition", name(), sm.tick_index(),
+                       "to=LV_Sandbox_MainGame G10 options=" +
+                           (options.empty() ? std::string("<empty>") : options));
+            if (ctx.navigation) {
+                ctx.navigation->open_level_by_soft_object_ptr(layout.retry_map, true, options);
+            }
+            ctx.level_exited = true;
+            sm.request_clear();
+        } else {
+            // WB_GameOver On Title: fade + 0.6s Delay -> OpenLevelBySoftObjectPtr(Boot, "From=Menu?").
+            ctx.record("gameover_title", name(), sm.tick_index(),
+                       "On Title WB_Choise left button fade_out_delay=" +
+                           std::to_string(layout.fade_out_delay_seconds));
+            ctx.record("transition", name(), sm.tick_index(),
+                       "to=Boot G11 options=" + std::string(layout.title_option));
+            if (ctx.navigation) {
+                ctx.navigation->open_level_by_soft_object_ptr(layout.title_map, true,
+                                                              layout.title_option);
+            }
+            ctx.level_exited = true;
+            sm.request_clear();
+        }
+        return EventResult::Consumed;
+    }
+};
+
+// ---------------------------------------------------------------------------
+// Ending family (Q2: ending trigger/selection unobserved)
+// ---------------------------------------------------------------------------
+
+class EndingState final : public SessionStateBase {
+public:
+    explicit EndingState(std::shared_ptr<SessionContext> ctx)
+        : SessionStateBase(std::move(ctx), StateIndex::Ending) {}
+
+    void on_enter(StateMachine& sm) override {
+        SessionContext& ctx = *ctx_;
+        ctx.current_tick = sm.tick_index();
+        begin_gameplay_state(ctx, StateIndex::Ending, sm);
+        ctx.last_ending_id = state_spec(StateIndex::Ending).ending_id; // -1
+        ctx.record("ending_template", name(), sm.tick_index(),
+                   "Ending ID=-1 GetDisplayText formats Name/ID; no transition observed (Q2)");
+    }
+};
+
+void run_ending_family(StateMachine& sm, const std::shared_ptr<SessionContext>& ctx_ptr,
+                       StateIndex index, int ending_id, std::string_view note) {
+    SessionContext& ctx = *ctx_ptr;
+    const std::string_view trace_state = state_id(index);
+    ctx.last_ending_id = ending_id;
+    if (ctx.presentation) {
+        ctx.presentation->show_widget("WB_Ending_Kari");
+    }
+    ctx.ending_message = "Ending ID " + std::to_string(ending_id);
+    if (ctx.presentation) {
+        ctx.presentation->set_text("WB_Ending_Kari.Message", ctx.ending_message);
+    }
+    ctx.record("ending_message", trace_state, sm.tick_index(), ctx.ending_message);
+    const scoring::EndingPresentation presentation =
+        scoring::resolve_ending_presentation(ctx.scoring_catalog(), ending_id);
+    ctx.record("ending_presentation", trace_state, sm.tick_index(),
+               "ending_id=" + std::to_string(ending_id) +
+                   " growth_screen=" + bool_text(presentation.show_growth_screen) +
+                   " growth_left_only=" + bool_text(presentation.growth_left_only) +
+                   " growth_retry_key=" + std::string(presentation.growth_retry_text_key) +
+                   " command_none=" + bool_text(presentation.growth_command_none));
+    // WB_Ending_Kari: Create WB_GameOver_C + AddToPlayerScreen; RunScript(CS_Battle_GameOver);
+    // Format message; Delay; AchieveEnding; vcall To GameOver.
+    ctx.run_script("CS_Battle_GameOver", false);
+    if (ctx.presentation) {
+        ctx.presentation->show_widget("WB_GameOver");
+    }
+    ctx.record("delay", trace_state, sm.tick_index(), "WB_Ending_Kari Delay before AchieveEnding");
+    ctx.progress->achieve_ending(ending_id);
+    ctx.record("achieve_ending", trace_state, sm.tick_index(),
+               "ending_id=" + std::to_string(ending_id));
+    std::string detail = "to=GameOver T28";
+    if (!note.empty()) {
+        detail += " " + std::string(note);
+    }
+    ctx.record("transition", trace_state, sm.tick_index(), std::move(detail));
+    sm.request_replace(make_state_impl(StateIndex::GameOver, ctx_ptr));
+}
+
+class Ending01State final : public SessionStateBase {
+public:
+    explicit Ending01State(std::shared_ptr<SessionContext> ctx)
+        : SessionStateBase(std::move(ctx), StateIndex::Ending_01) {}
+
+    void on_enter(StateMachine& sm) override {
+        ctx_->current_tick = sm.tick_index();
+        begin_gameplay_state(*ctx_, StateIndex::Ending_01, sm);
+        run_ending_family(sm, ctx_, StateIndex::Ending_01, 1, "WB_Ending_Kari To GameOver");
+    }
+};
+
+class Ending02State final : public SessionStateBase {
+public:
+    explicit Ending02State(std::shared_ptr<SessionContext> ctx)
+        : SessionStateBase(std::move(ctx), StateIndex::Ending_02) {}
+
+    void on_enter(StateMachine& sm) override {
+        ctx_->current_tick = sm.tick_index();
+        begin_gameplay_state(*ctx_, StateIndex::Ending_02, sm);
+        // Ending_02 is a CDO-only package (2 exports); inherited ending-family
+        // behavior is hypothesized in b05 (Q2).
+        run_ending_family(sm, ctx_, StateIndex::Ending_02, 2,
+                          "hypothesized inherited ending family behavior (Q2)");
+    }
+};
+
+std::unique_ptr<State> make_state_impl(StateIndex index, std::shared_ptr<SessionContext> context) {
+    switch (index) {
+    case StateIndex::Start:
+        return std::make_unique<StartState>(std::move(context));
+    case StateIndex::PlayDrinkToBoard:
+        return std::make_unique<PlayDrinkToBoardState>(std::move(context));
+    case StateIndex::ShuffleDrinksOnBoard:
+        return std::make_unique<ShuffleDrinksOnBoardState>(std::move(context));
+    case StateIndex::SelectTrickCard:
+        return std::make_unique<SelectTrickCardState>(std::move(context));
+    case StateIndex::SelectGlassPlayer:
+        return std::make_unique<SelectGlassPlayerState>(std::move(context));
+    case StateIndex::SelectGlassBartender:
+        return std::make_unique<SelectGlassBartenderState>(std::move(context));
+    case StateIndex::SelectedGlassBoth:
+        return std::make_unique<SelectedGlassBothState>(std::move(context));
+    case StateIndex::DrawCard:
+        return std::make_unique<DrawCardState>(std::move(context));
+    case StateIndex::SuggestChangeRules:
+        return std::make_unique<SuggestChangeRulesState>(std::move(context));
+    case StateIndex::ChoiseSkillItem:
+        return std::make_unique<ChoiseSkillItemState>(std::move(context));
+    case StateIndex::ReduceAlcohol:
+        return std::make_unique<ReduceAlcoholState>(std::move(context));
+    case StateIndex::CustomDeck:
+        return std::make_unique<CustomDeckState>(std::move(context));
+    case StateIndex::FirstCheers:
+        return std::make_unique<FirstCheersState>(std::move(context));
+    case StateIndex::CoinFlip:
+        return std::make_unique<CoinFlipState>(std::move(context));
+    case StateIndex::Cheer:
+        return std::make_unique<CheerState>(std::move(context));
+    case StateIndex::BustPlayer:
+        return std::make_unique<BustPlayerState>(std::move(context));
+    case StateIndex::BustBartender:
+        return std::make_unique<BustBartenderState>(std::move(context));
+    case StateIndex::BustBoth:
+        return std::make_unique<BustBothState>(std::move(context));
+    case StateIndex::GameOver:
+        return std::make_unique<GameOverState>(std::move(context));
+    case StateIndex::Ending:
+        return std::make_unique<EndingState>(std::move(context));
+    case StateIndex::Ending_01:
+        return std::make_unique<Ending01State>(std::move(context));
+    case StateIndex::Ending_02:
+        return std::make_unique<Ending02State>(std::move(context));
+    case StateIndex::Count:
+        break;
+    }
+    return nullptr;
+}
+
+} // namespace
+
+std::unique_ptr<dg::core::State> make_state(StateIndex index,
+                                            std::shared_ptr<SessionContext> context) {
+    return make_state_impl(index, std::move(context));
+}
+
+std::unique_ptr<dg::core::State> make_map_entry_state(std::shared_ptr<SessionContext> context,
+                                                      std::string options_string) {
+    return std::make_unique<MapEntryState>(std::move(context), std::move(options_string));
+}
+
+void maybe_start_game_phase(SessionContext& context, dg::core::StateMachine& machine,
+                            const std::shared_ptr<SessionContext>& self) {
+    if (!context.awaiting_start_game_phase || context.running_scripts > 0 ||
+        context.start_game_phase_started) {
+        return;
+    }
+    context.awaiting_start_game_phase = false;
+    context.start_game_phase_started = true;
+    context.record("start_game_phase", kMapEntryStateName, machine.tick_index(),
+                   context.policies.start_game_phase ? "G09 custom policy"
+                                                     : "G09 -> Start (hypothesized native body)");
+    if (context.policies.start_game_phase) {
+        context.policies.start_game_phase(context, machine);
+        return;
+    }
+    machine.request_replace(make_state_impl(StateIndex::Start, self));
+}
+
+std::string begin_new_game_from_title(SessionContext& context, scoring::Difficulty difficulty) {
+    context.progress->start_new_game_with_difficulty(difficulty);
+    context.progress->set_b_start_new_game(true);
+    context.record("title_new_game", "Title", context.current_tick,
+                   std::string("StartNewGameWithDifficulty difficulty=") +
+                       (difficulty == scoring::Difficulty::Hard ? "Hard" : "Normal") +
+                       " bStartNewGame=true");
+    return "From=NewGame?";
+}
+
+std::string begin_continue_from_title(SessionContext& context) {
+    context.progress->prepare_normal_continue_from_title();
+    context.record("title_continue", "Title", context.current_tick,
+                   "PrepareNormalContinueFromTitle");
+    return "From=Continue?";
+}
+
+// ---------------------------------------------------------------------------
+// MainGameSession
+// ---------------------------------------------------------------------------
+
+MainGameSession::MainGameSession(SessionDependencies dependencies) {
+    context_ = std::make_shared<SessionContext>();
+    context_->rng_seed = dependencies.rng_seed;
+    context_->rng = bar::DeterministicRng(dependencies.rng_seed);
+    context_->bar_catalog_override = dependencies.bar_catalog;
+    context_->scoring_catalog_override = dependencies.scoring_catalog;
+    context_->rule_hooks = std::move(dependencies.rule_hooks);
+    context_->scoring_hooks = std::move(dependencies.scoring_hooks);
+
+    // Merge policy overrides onto the defaults.
+    const SessionPolicies defaults = default_session_policies();
+    SessionPolicies& p = context_->policies;
+    p = std::move(dependencies.policies);
+    if (!p.should_launch_cheer) p.should_launch_cheer = defaults.should_launch_cheer;
+    if (!p.player_glass_reselect) p.player_glass_reselect = defaults.player_glass_reselect;
+    if (!p.both_glass_selected) p.both_glass_selected = defaults.both_glass_selected;
+    if (!p.coin_flip_bartender_first) p.coin_flip_bartender_first = defaults.coin_flip_bartender_first;
+    if (!p.bust_player_decision) p.bust_player_decision = defaults.bust_player_decision;
+    if (!p.suggest_rules_fast_path) p.suggest_rules_fast_path = defaults.suggest_rules_fast_path;
+    if (!p.accept_fam_rule_suggestion) {
+        p.accept_fam_rule_suggestion = defaults.accept_fam_rule_suggestion;
+    }
+    if (!p.retry_open_level_options) p.retry_open_level_options = defaults.retry_open_level_options;
+    if (!p.retry_text_override_key) p.retry_text_override_key = defaults.retry_text_override_key;
+
+    // Services: caller adapters win, deterministic memory adapters otherwise.
+    if (dependencies.scripts) {
+        context_->scripts = std::move(dependencies.scripts);
+    } else {
+        context_->scripts =
+            std::make_shared<MemoryScriptRunner>(dependencies.complete_async_scripts_immediately);
+    }
+    context_->progress = dependencies.progress
+                             ? std::move(dependencies.progress)
+                             : std::make_shared<MemoryProgressService>();
+    context_->presentation = dependencies.presentation
+                                 ? std::move(dependencies.presentation)
+                                 : std::make_shared<MemoryPresentationService>();
+    context_->search_mode = dependencies.search_mode
+                                ? std::move(dependencies.search_mode)
+                                : std::make_shared<MemorySearchModeService>();
+    context_->navigation = dependencies.navigation
+                               ? std::move(dependencies.navigation)
+                               : std::make_shared<MemoryMapNavigationService>();
+    context_->game_menu = dependencies.game_menu
+                              ? std::move(dependencies.game_menu)
+                              : std::make_shared<MemoryGameMenuService>();
+
+    if (context_->unlocked_drinks.empty()) {
+        context_->unlocked_drinks =
+            scoring::initial_unlocked_drinks(context_->scoring_catalog());
+    }
+}
+
+MainGameSession::~MainGameSession() = default;
+
+void MainGameSession::enter_from_map(dg::core::StateMachine& machine,
+                                     std::string_view options_string) {
+    context_->active_state = StateIndex::Count;
+    machine.request_push(make_map_entry_state(context_, std::string(options_string)));
+    installed_ = true;
+}
+
+void MainGameSession::install(dg::core::StateMachine& machine) {
+    context_->map_active = true;
+    context_->start_game_phase_started = true;
+    context_->awaiting_start_game_phase = false;
+    machine.request_push(make_state_impl(StateIndex::Start, context_));
+    installed_ = true;
+}
+
+void MainGameSession::enter_ending(dg::core::StateMachine& machine, int ending_id) {
+    StateIndex index = StateIndex::Ending;
+    if (ending_id == 1) {
+        index = StateIndex::Ending_01;
+    } else if (ending_id == 2) {
+        index = StateIndex::Ending_02;
+    }
+    context_->current_tick = machine.tick_index();
+    context_->record("ending_trigger", "Ending",
+                     machine.tick_index(),
+                     "ending_id=" + std::to_string(ending_id) + " -> " + state_id(index) +
+                         " T29 (trigger unobserved, Q2)");
+    machine.request_push(make_state_impl(index, context_));
+    installed_ = true;
+}
+
+void MainGameSession::enter_state(dg::core::StateMachine& machine, StateIndex index) {
+    machine.request_push(make_state_impl(index, context_));
+    installed_ = true;
+}
+
+void MainGameSession::pump(dg::core::StateMachine& machine) {
+    context_->current_tick = machine.tick_index();
+    if (context_->scripts) {
+        context_->scripts->pump();
+    }
+    maybe_start_game_phase(*context_, machine, context_);
+}
+
+std::string MainGameSession::format_trace(const std::vector<SessionTraceEntry>& trace) {
+    std::string out;
+    for (const SessionTraceEntry& entry : trace) {
+        if (!out.empty()) {
+            out.push_back('\n');
+        }
+        out += std::to_string(entry.sequence);
+        out.push_back('|');
+        out += std::to_string(entry.tick);
+        out.push_back('|');
+        out += entry.action;
+        out.push_back('|');
+        out += entry.state;
+        if (!entry.detail.empty()) {
+            out.push_back('|');
+            out += entry.detail;
+        }
+    }
+    return out;
+}
+
+std::string MainGameSession::hash_trace(const std::vector<SessionTraceEntry>& trace) {
+    const std::string text = format_trace(trace);
+    std::uint64_t hash = 14695981039346656037ULL;
+    for (const unsigned char ch : text) {
+        hash ^= static_cast<std::uint64_t>(ch);
+        hash *= 1099511628211ULL;
+    }
+    std::ostringstream oss;
+    oss << std::hex << std::setw(16) << std::setfill('0') << hash;
+    return oss.str();
+}
+
+// ---------------------------------------------------------------------------
+// Deterministic full-round headless scenario
+// ---------------------------------------------------------------------------
+
+namespace {
+
+class ScenarioDriver {
+public:
+    ScenarioDriver(std::uint64_t seed, SessionDependencies deps)
+        : deps_(std::move(deps)), machine_(), session_(make_session(seed, deps_)) {}
+
+    SessionContext& ctx() { return *session_.context(); }
+    std::shared_ptr<SessionContext> ctx_ptr() const { return session_.context(); }
+    dg::core::StateMachine& machine() { return machine_; }
+    MainGameSession& session() { return session_; }
+    std::uint64_t ticks() const { return ticks_; }
+
+    void step(int count = 1) {
+        for (int i = 0; i < count; ++i) {
+            machine_.step(1.0 / 60.0);
+            ++ticks_;
+        }
+    }
+
+    void push(dg::core::EventType type) { (void)machine_.events().push(type); }
+
+    template <typename T>
+    void push_payload(dg::core::EventType type, const T& payload) {
+        (void)machine_.events().push(dg::core::Event::make(type, payload));
+    }
+
+private:
+    static MainGameSession make_session(std::uint64_t seed, SessionDependencies& deps) {
+        deps.rng_seed = seed;
+        return MainGameSession(std::move(deps));
+    }
+
+    SessionDependencies deps_;
+    dg::core::StateMachine machine_;
+    MainGameSession session_;
+    std::uint64_t ticks_ = 0;
+};
+
+} // namespace
+
+ScenarioResult run_full_round_scenario(std::uint64_t rng_seed) {
+    using namespace session_events;
+
+    SessionDependencies deps;
+    auto progress = std::make_shared<MemoryProgressService>();
+    progress->set_lp(1); // LP remains for the first player bust; set to 0 before the final one.
+    deps.progress = progress;
+    deps.scripts = std::make_shared<MemoryScriptRunner>(true);
+    deps.presentation = std::make_shared<MemoryPresentationService>();
+    deps.search_mode = std::make_shared<MemorySearchModeService>();
+    deps.navigation = std::make_shared<MemoryMapNavigationService>();
+    deps.game_menu = std::make_shared<MemoryGameMenuService>();
+
+    // Host policy for U01 (strong/weak classification is unresolved in b05/g01):
+    // identical synthetic test policy to tests/test_bar_rules.cpp (10/30 weak,
+    // everything else strong). Not claimed to be the original game mapping.
+    deps.rule_hooks.classify_drink = [](int drink_id) {
+        return (drink_id == 10 || drink_id == 30) ? bar::DrinkStrength::Weak
+                                                  : bar::DrinkStrength::Strong;
+    };
+    // Host policy for U08 (victory coin base unresolved): 100 coins base so the
+    // BustBartender reward path produces a deterministic, visible coin change.
+    deps.scoring_hooks.victory_coin_reward = [](const scoring::VictoryCoinInput&)
+        -> std::optional<int> { return 100; };
+    // Host policy for the unresolved T12/T13 predicate: suggest a Fam rule
+    // change (T13 main path) on every third completed Cheer, fast path (T12)
+    // otherwise. See default_session_policies() for the ResetFamRuleGauge note.
+    deps.policies.suggest_rules_fast_path = [](const SessionContext& ctx) {
+        return ctx.cheer_count % 3 != 0;
+    };
+
+    ScenarioDriver driver(rng_seed, std::move(deps));
+    MainGameSession& session = driver.session();
+    SessionContext& ctx = driver.ctx();
+    auto accept_bottles = [&]() {
+        driver.push(kConfirm); // PlayDrinkToBoard Accept -> Shuffle -> SelectTrickCard
+        driver.step();
+    };
+    auto pick_trick = [&]() {
+        driver.push_payload(kSkillItemSelected, 1);
+        driver.step();
+    };
+    auto pick_player_glass = [&](int slot, int drink) {
+        driver.push_payload(kGlassSelected, GlassSelection{slot, drink});
+        driver.step();
+    };
+    auto pick_fam_glass = [&](int slot, int drink) {
+        driver.push_payload(kGlassSelectedFam, GlassSelection{slot, drink});
+        driver.step();
+    };
+    auto forward_turn_end = [&]() {
+        driver.push(kTurnEnd); // Q3: external source of the Turn.End awaited by SelectedGlassBoth.
+        driver.step();
+    };
+
+    // Map entry G06 (From=NewGame): CS_EVENT_000_00 -> StartGamePhase -> Start -> PlayDrinkToBoard.
+    session.enter_from_map(driver.machine(), "From=NewGame?");
+    driver.step();
+
+    // ---- Turn 1-3: safe rounds, drinking the weak 10 (alcohol 1) on both sides. ----
+    for (int turn = 0; turn < 3; ++turn) {
+        accept_bottles();
+        pick_trick();
+        pick_player_glass(0, 10);
+        pick_fam_glass(1, 10);
+        forward_turn_end();
+    }
+    // Turn 1/2 SuggestChangeRules take the T12 fast path; after the third Cheer
+    // the scenario policy selects the T13 main path (Fam rule suggestion +
+    // activation) before returning to PlayDrinkToBoard.
+
+    // ---- Turn 4: BustBartender (Fam busted, Player safe) -> ChoiseSkillItem. ----
+    ctx.fam_intoxication = 100; // host setup: put Fam near bust to exercise T21/T26 deterministically
+    ctx.fam_alcohol_max = 14;
+    ctx.player_intoxication = 0;
+    accept_bottles();
+    pick_trick();
+    pick_player_glass(0, 10);
+    pick_fam_glass(1, 40); // strong drink (alcohol 9) busts Fam; lands on ChoiseSkillItem
+    driver.push_payload(kSkillItemHovered, 1);
+    driver.step();
+    driver.push_payload(kSkillItemSelected, 1);
+    driver.step(); // T14 -> SuggestChangeRules (fast) -> PlayDrinkToBoard
+
+    // ---- Turn 5: BustPlayer with LP remaining -> ChoiseSkillItem (T25). ----
+    progress->set_lp(1);
+    ctx.player_intoxication = 100;
+    ctx.player_alcohol_max = 14;
+    ctx.fam_intoxication = 0;
+    ctx.fam_alcohol_max = 14;
+    accept_bottles();
+    pick_trick();
+    pick_player_glass(0, 40); // strong drink busts Player
+    pick_fam_glass(1, 10);
+    driver.push(kConfirm); // ChoiseSkillItem break path (K[129]) -> T14 -> fast T12
+    driver.step();
+
+    // ---- Turn 6: BustPlayer with LP exhausted -> GameOver (T23) -> Retry (G10). ----
+    progress->set_lp(0);
+    ctx.player_intoxication = 100;
+    ctx.player_alcohol_max = 14;
+    ctx.fam_intoxication = 0;
+    ctx.fam_alcohol_max = 14;
+    accept_bottles();
+    pick_trick();
+    pick_player_glass(0, 40);
+    pick_fam_glass(1, 10); // BustPlayer LP==0 -> GameOver growth/choice/save
+    driver.push(kGameOverRetry); // WB_GameOver Retry -> reset/save/OpenLevel(LV_Sandbox_MainGame)
+    driver.step();
+
+    ScenarioResult result;
+    result.name = "full_round";
+    result.trace = ctx.trace;
+    result.trace_text = MainGameSession::format_trace(result.trace);
+    result.trace_hash = MainGameSession::hash_trace(result.trace);
+    result.ticks = driver.ticks();
+    for (const SessionTraceEntry& entry : result.trace) {
+        if (entry.action != "enter" && entry.action != "map_enter") {
+            continue;
+        }
+        if (std::find(result.visited_states.begin(), result.visited_states.end(), entry.state) ==
+            result.visited_states.end()) {
+            result.visited_states.push_back(entry.state);
+        }
+    }
+    return result;
+}
+
+} // namespace dg::gameplay::session
