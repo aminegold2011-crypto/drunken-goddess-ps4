@@ -1,0 +1,4289 @@
+{
+  "agent": 19,
+  "audit_kind": "independent per-subsystem register/source/citation audit",
+  "base_main": {
+    "commit": "b4cdd43c996259a14821763893b747446bc8d85f",
+    "ref": "origin/main",
+    "subject": "fleet: enforce 1 helper cap per DG task even with explicit help; Taming tamXX cap 10",
+    "wave5_reports_on_main": 0
+  },
+  "branch_facts": {
+    "origin/agent-1/p06": {
+      "changed_files": 8,
+      "commit": "160112abbacf0692dd189cd10f8ffcb3cf9d8526",
+      "commits_ahead_main": 1,
+      "exists": true,
+      "owner_task": "p06",
+      "report_bytes": 26701,
+      "report_exists": true,
+      "report_path": "reports/tasks/p06.md",
+      "report_sha256": "c3e356d4cee15f39391807ddda39c584a6a50be73c48c89d5a5bfbbd1e74d6aa",
+      "subject": "p06: recover U01-U21 search/collection rules, missing-event proofs, 267 vectors, raw-PE probe, 40 tests, docs/json/report"
+    },
+    "origin/agent-10/p03": {
+      "changed_files": 38,
+      "commit": "ad71cb200fab957a4ca91ad56b45d71ddda80962",
+      "commits_ahead_main": 1,
+      "exists": true,
+      "owner_task": "p03",
+      "report_bytes": 17203,
+      "report_exists": true,
+      "report_path": "reports/tasks/p03.md",
+      "report_sha256": "1ebfa545a8a33023bd0578b19d19e85ff8e1f20c7fbbca1bb4ad0f5a90d51323",
+      "subject": "p03: recover boot/title/screen flow model, schema, probe, simulator, traces, tests, docs and report"
+    },
+    "origin/agent-11/p25": {
+      "changed_files": 22,
+      "commit": "661f7b8c8f0e22b21da21c4190b26cf52dcc1035",
+      "commits_ahead_main": 1,
+      "exists": true,
+      "owner_task": "p25",
+      "report_bytes": 12048,
+      "report_exists": true,
+      "report_path": "reports/tasks/p25.md",
+      "report_sha256": "732c3fd24de06d01ac16b092cfc974a7f3ab5d5412236ade1a8374d007997dcc",
+      "subject": "p25: real PS4 video playback - OpenH264 v2.6.0 subset + MP4 demuxer, VideoOut presenter + audio-clock sync, all 85 uniform720 movies validated, PS4 smoke ELF/PKG, docs/ps4/video_backend_v2.md"
+    },
+    "origin/agent-12/p10": {
+      "changed_files": 33,
+      "commit": "2fc56ff88268c9afb8f745ee97dae832d064682d",
+      "commits_ahead_main": 2,
+      "exists": true,
+      "owner_task": "p10",
+      "report_bytes": 19328,
+      "report_exists": true,
+      "report_path": "reports/tasks/p10.md",
+      "report_sha256": "97cae7f874834cda499e33d3341fb4a12f28c96da31a53d4d6e24e0d50eaa81f",
+      "subject": "Correct dataset canonical hash semantics; add dependency-free validator and 24 tests"
+    },
+    "origin/agent-12/p19": {
+      "changed_files": 131,
+      "commit": "0c0719e0f1e9b30a403265d6ffa33ecd7b80dac4",
+      "commits_ahead_main": 1,
+      "exists": true,
+      "owner_task": "p19",
+      "report_bytes": 16368,
+      "report_exists": true,
+      "report_path": "reports/tasks/p19.md",
+      "report_sha256": "cd3b66115d492eca453708619b13cb873497ba55260571d067c11525a451be34",
+      "subject": "p19: wire recovered BCS save/settings, UINav repeat, audio cue runtime and DGRP replay into host runtime"
+    },
+    "origin/agent-13/p28": {
+      "changed_files": 541,
+      "commit": "20ad5406c69a530dd7d48cb55086854796d623eb",
+      "commits_ahead_main": 1,
+      "exists": true,
+      "owner_task": "p28",
+      "report_exists": false,
+      "report_path": "reports/tasks/p28.md",
+      "subject": "wip(p28): integrate wave-5 runtime modules, helper slices, real-flow telemetry + GNM presenter"
+    },
+    "origin/agent-13/p58": {
+      "changed_files": 11,
+      "commit": "483f654031c43e15f09195fca5950dd19c489062",
+      "commits_ahead_main": 1,
+      "exists": true,
+      "owner_task": "p58",
+      "report_bytes": 14925,
+      "report_exists": true,
+      "report_path": "reports/tasks/p58.md",
+      "report_sha256": "f75ea76d7394ce841d469a86e2bdf328315e0120d11c9eceeb2b0b7cb0d3b289",
+      "subject": "Gameplay DataAsset catalog + schema/cross-link verifier (p58)"
+    },
+    "origin/agent-13/p79": {
+      "changed_files": 7,
+      "commit": "3eeae39fba902e3076c1c6a6045454df53dcdb38",
+      "commits_ahead_main": 4,
+      "exists": true,
+      "owner_task": "p79",
+      "report_bytes": 21554,
+      "report_exists": true,
+      "report_path": "reports/tasks/p79.md",
+      "report_sha256": "e84d224004c499a0be8e132b9ac94a3b359708b36031c5e43f7e45826b5b46b3",
+      "subject": "p79: record follow-up refinement commit and final hashes in report"
+    },
+    "origin/agent-14/p56": {
+      "changed_files": 6,
+      "commit": "7a94c9beb3af6e2d469e20bfcbf6a2b50b784c18",
+      "commits_ahead_main": 1,
+      "exists": true,
+      "owner_task": "p56",
+      "report_bytes": 11904,
+      "report_exists": true,
+      "report_path": "reports/tasks/p56.md",
+      "report_sha256": "67f302a437fb851ecc2cc93beb53d85ed6249c79914d3f024d24b75ab894c3b2",
+      "subject": "Audio/video asset inventory (898 WAV, 85 MP4, 74 flipbooks) + 1,726-cue map, docs and deterministic validator"
+    },
+    "origin/agent-15/p05": {
+      "changed_files": 7,
+      "commit": "03f6fa4b60d60347b5cf70cac590d538b62606a1",
+      "commits_ahead_main": 1,
+      "exists": true,
+      "owner_task": "p05",
+      "report_bytes": 11395,
+      "report_exists": true,
+      "report_path": "reports/tasks/p05.md",
+      "report_sha256": "4da56fc3692317a0a4ff41f5aa69c026f686b3b8aac32443d6bbc6c8220eed6d",
+      "subject": "p05: recover bar-loop state machine (42 transitions, Q1-Q8), simulator/trace tests, CI validator, corrections"
+    },
+    "origin/agent-17/p14": {
+      "changed_files": 26,
+      "commit": "99ff3779f67166f948140ed3be3b3d2b92ff76f5",
+      "commits_ahead_main": 1,
+      "exists": true,
+      "owner_task": "p14",
+      "report_bytes": 13421,
+      "report_exists": true,
+      "report_path": "reports/tasks/p14.md",
+      "report_sha256": "391b152bfad436bec9439def86cf2e5a3fcc43b8fb8412d080342c95b3c0724c",
+      "subject": "p14: golden trace parity harness (schema, diff/tolerance, golden loader, replay runner, CLI, synthetic seed corpus, 54 tests, CI wiring, docs)"
+    },
+    "origin/agent-18/p23": {
+      "changed_files": 48,
+      "commit": "e308b64c5c88df300d0a302e86d91ff12de7f9d5",
+      "commits_ahead_main": 1,
+      "exists": true,
+      "owner_task": "p23",
+      "report_bytes": 20598,
+      "report_exists": true,
+      "report_path": "reports/tasks/p23.md",
+      "report_sha256": "607ce09ff95568b09909f80aef355499a110274557caae6a7e9182a9da49659d",
+      "subject": "p23: real-asset GNM 3D scene renderer, plan/sink, PSBC shaders, captures, parity + report"
+    },
+    "origin/agent-19/p71": {
+      "changed_files": 6,
+      "commit": "58b146c440c8e1be3ba1573f1bc11a0502c1b013",
+      "commits_ahead_main": 1,
+      "exists": true,
+      "owner_task": "p71",
+      "report_bytes": 10749,
+      "report_exists": true,
+      "report_path": "reports/tasks/p71.md",
+      "report_sha256": "4b0bbfb82654d66d320e6217983cda2546615ec52ad321a12421f875d3e68499",
+      "subject": "p71: implement proven bar/drink/skill formulas from p39, remove proven RuleHooks (incl. U11), add 159 vectors + state tests, blocker register and docs"
+    },
+    "origin/agent-2/p85": {
+      "changed_files": 58,
+      "commit": "21941ba2f35aac351bf7cf1c9632696402fa1878",
+      "commits_ahead_main": 26,
+      "exists": true,
+      "owner_task": "p85",
+      "report_exists": false,
+      "report_path": "reports/tasks/p85.md",
+      "subject": "p85 owner: release_gate.py fail-closed orchestrator + README (selftest 14/14)"
+    },
+    "origin/agent-23/p08": {
+      "changed_files": 6,
+      "commit": "81eb9d0f65635313f2b3f5d9c8555adfbe09d5ff",
+      "commits_ahead_main": 1,
+      "exists": true,
+      "owner_task": "p08",
+      "report_bytes": 12600,
+      "report_exists": true,
+      "report_path": "reports/tasks/p08.md",
+      "report_sha256": "d3d95fdeba17b43c06d83bb9c53536c887a6ed00253a9c22a2927c18beac4cb4",
+      "subject": "p08: recover Fam/skill runtime, rule 0010, legacy skills, 20 b17 gaps, trigger map, 136 vectors"
+    },
+    "origin/agent-24/p22": {
+      "changed_files": 47,
+      "commit": "9cd942365f386d35d822e46ac8401bc6a0e6be54",
+      "commits_ahead_main": 2,
+      "exists": true,
+      "owner_task": "p22",
+      "report_bytes": 17342,
+      "report_exists": true,
+      "report_path": "reports/tasks/p22.md",
+      "report_sha256": "ccdc26acf6ed17a307e4d25903ced04e4a1d27f0af3bd9ddc4ca5a07efb3bc34",
+      "subject": "p22: refresh scoring_ui hash snapshots after FText localization; record ctest 141/141, widget/backend audit sweeps and p67 shader-bank ABI handoff"
+    },
+    "origin/agent-25/p07": {
+      "changed_files": 7,
+      "commit": "ec3fbebea0ce470f59e3819b72a737a0596b7d60",
+      "commits_ahead_main": 1,
+      "exists": true,
+      "owner_task": "p07",
+      "report_bytes": 17029,
+      "report_exists": true,
+      "report_path": "reports/tasks/p07.md",
+      "report_sha256": "da03eeebbc33b85b6a1a5840c4ebbeacb5c151efbab6f3f4b7421df61b4e7647",
+      "subject": "recover scoring/difficulty/rank/result logic with model, 408 vectors, validator, dossier and recovered docs"
+    },
+    "origin/agent-27/p50": {
+      "changed_files": 12,
+      "commit": "b49079f18ecb7db3ad6e415b6d25f7e51a813607",
+      "commits_ahead_main": 2,
+      "exists": true,
+      "owner_task": "p50",
+      "report_bytes": 13370,
+      "report_exists": true,
+      "report_path": "reports/tasks/p50.md",
+      "report_sha256": "d611e9a009e80b9c7613ac223cc77efc3b5d7be309f66ee1b3f20936fe7ca1fa",
+      "subject": "add live bar/search gameplay snapshots (walk-in + Round 1 TURN 1) and docs"
+    },
+    "origin/agent-29/p52": {
+      "changed_files": 10,
+      "commit": "6095b02fd751be827c0d37f005ff0caf634fa07f",
+      "commits_ahead_main": 1,
+      "exists": true,
+      "owner_task": "p52",
+      "report_bytes": 19894,
+      "report_exists": true,
+      "report_path": "reports/tasks/p52.md",
+      "report_sha256": "a88bcc12b8fa4a4823fa01958968a1b07a5d47c0b7f41c388dc4937b8a87c6dd",
+      "subject": "screenshot capture + perceptual/layout diff comparator: pure-stdlib tools/parity (imgdiff, dgimage, capture, fixtures, sample), 46 tests, docs/parity/screenshot_diff.md, 19-pair calibration sample_report.json"
+    },
+    "origin/agent-3/p04": {
+      "changed_files": 12,
+      "commit": "15651517bdc001a51b6b1b68bf377aaceb4c9e0a",
+      "commits_ahead_main": 1,
+      "exists": true,
+      "owner_task": "p04",
+      "report_bytes": 17596,
+      "report_exists": true,
+      "report_path": "reports/tasks/p04.md",
+      "report_sha256": "d7759fbd31b1ab879473e10508b59d6b1ef45821759a78a70eed5c305374c687",
+      "subject": "Recover U01-U24 bar/drink/skill rules + BP rank payloads, 442 vectors, exe signatures, validator and docs"
+    },
+    "origin/agent-3/p17": {
+      "changed_files": 95,
+      "commit": "620561e21642b55c5167a31a0f83ba8268030353",
+      "commits_ahead_main": 10,
+      "exists": true,
+      "owner_task": "p17",
+      "report_bytes": 13786,
+      "report_exists": true,
+      "report_path": "reports/tasks/p17.md",
+      "report_sha256": "d247472aea57bc35640751ada8e1fcacddead63a7c9940c050a8b62284c63f37",
+      "subject": "p17 final: exact p09 EventScript VM handlers, 4 recovered BP commands, 126-script deterministic suite, missing-target contract, gate 20 PASS/0 FAIL/1 WARN"
+    },
+    "origin/agent-30/p33": {
+      "changed_files": 18,
+      "commit": "b1cedfce8489c364e52fe77a8e4fbac804283d57",
+      "commits_ahead_main": 1,
+      "exists": true,
+      "owner_task": "p33",
+      "report_bytes": 15201,
+      "report_exists": true,
+      "report_path": "reports/tasks/p33.md",
+      "report_sha256": "5cfbdf612b071ef46eee5c228ced0d64e37b373199dc6f365d38d6b276a75fc8",
+      "subject": "docs: reconcile wave-5 status, release notes and PENDING signoff"
+    },
+    "origin/agent-30/p57": {
+      "changed_files": 7,
+      "commit": "4f64772be1887db132aa5b4a41de655d68c32b3d",
+      "commits_ahead_main": 1,
+      "exists": true,
+      "owner_task": "p57",
+      "report_bytes": 15940,
+      "report_exists": true,
+      "report_path": "reports/tasks/p57.md",
+      "report_sha256": "f71c8e2190187b2ec0f4620bcc5d06677ec0962b16d7313d658dd538c12db863",
+      "subject": "p57: WAVE-5 3D content inventory JSON/doc + deterministic builder/validator/doc generator + offline tests"
+    },
+    "origin/agent-31/p66": {
+      "changed_files": 11,
+      "commit": "3cef87212ba3789496efa2f8ed0afff81c927991",
+      "commits_ahead_main": 1,
+      "exists": true,
+      "owner_task": "p66",
+      "report_bytes": 20364,
+      "report_exists": true,
+      "report_path": "reports/tasks/p66.md",
+      "report_sha256": "60adb7a08297654559c5bfc68f5e2dc64a6de3928fa6104dac0dead68310e0ab",
+      "subject": "p66: PKG v2 packaging tooling - split-release harness, versioned bundle-v2 reference, extra staging, reproduce generator, tests + docs"
+    },
+    "origin/agent-32/p18": {
+      "changed_files": 177,
+      "commit": "afb9a2426c072a0dc68d722a1c22726fbf1fdd14",
+      "commits_ahead_main": 3,
+      "exists": true,
+      "owner_task": "p18",
+      "report_bytes": 31239,
+      "report_exists": true,
+      "report_path": "reports/tasks/p18.md",
+      "report_sha256": "ee3a15d15af7f4381e60dd363ff82b9e86294b9bd76a38308529bbe2218acdeb",
+      "subject": "p18: real UI flow runtime/renderer with real layouts, textures, fonts + 11 integrated helper slices; 116/116 C++ tests, 177 Python tests OK; p02 parity + docs/report"
+    },
+    "origin/agent-32/p82": {
+      "changed_files": 5,
+      "commit": "26ee996267f1d6571ad7a3ce171b3bd4a851409f",
+      "commits_ahead_main": 1,
+      "exists": true,
+      "owner_task": "p82",
+      "report_bytes": 13036,
+      "report_exists": true,
+      "report_path": "reports/tasks/p82.md",
+      "report_sha256": "7996a875941ca025a25d2660e3e26abbddb6bad8bb31f030b23cb6c6e7850a28",
+      "subject": "p82: wave-5 device marker contract spec, validator, 118-check selftest, docs and report"
+    },
+    "origin/agent-34/p24": {
+      "changed_files": 21,
+      "commit": "20ddf2c14138f71224694dab774f090882c0269c",
+      "commits_ahead_main": 1,
+      "exists": true,
+      "owner_task": "p24",
+      "report_bytes": 13066,
+      "report_exists": true,
+      "report_path": "reports/tasks/p24.md",
+      "report_sha256": "0eeb048d89e6efacb421a6a155745a0feadcf970839279f8fa58743bbc776a1c",
+      "subject": "p24: PS4 GNM texture upload pipeline for all 8 formats with golden/corpus evidence"
+    },
+    "origin/agent-35/p51": {
+      "changed_files": 29,
+      "commit": "72a234d92114b8fa9a31c7be6281f78e22ab44f8",
+      "commits_ahead_main": 1,
+      "exists": true,
+      "owner_task": "p51",
+      "report_bytes": 12678,
+      "report_exists": true,
+      "report_path": "reports/tasks/p51.md",
+      "report_sha256": "416f638df61d0e5b190ddabf2ec06056a28fdc708541a654dfb8e81590411e26",
+      "subject": "p51: host input replay runner, dg-parity-trace-v1 JSONL emitter, schema/docs, synthetic samples + tests"
+    },
+    "origin/agent-36/p47": {
+      "changed_files": 13,
+      "commit": "d2e0ffae296c645f20f2a9a83ce98dc62ef0068d",
+      "commits_ahead_main": 1,
+      "exists": true,
+      "owner_task": "p47",
+      "report_bytes": 14471,
+      "report_exists": true,
+      "report_path": "reports/tasks/p47.md",
+      "report_sha256": "0fc9c0c891ec629a7a2ca019e43fbf8c42273d96af6ed2517ecefd05965766b0",
+      "subject": "p47: original-exe A/V cue function dossier (23 commands/147 funcs/1328 events/755 assets/107 vectors/774 exe checks/6 blockers), tools, tests, report"
+    },
+    "origin/agent-37/p49": {
+      "changed_files": 93,
+      "commit": "16c13798c16ec39264b3c731be90352e539b24d2",
+      "commits_ahead_main": 1,
+      "exists": true,
+      "owner_task": "p49",
+      "report_bytes": 11784,
+      "report_exists": true,
+      "report_path": "reports/tasks/p49.md",
+      "report_sha256": "298401e654ae8353558ef811b0589481156cdf165f6762647cffc36a10f4c563",
+      "subject": "p49 owner: WARP capture automation + verified compact evidence bundles (boot_title 13 shots, late_flow 21 shots) + tools + report"
+    },
+    "origin/agent-4/p09": {
+      "changed_files": 13,
+      "commit": "66965d51a37f438dd0b2acdfa183459f1ee21b24",
+      "commits_ahead_main": 1,
+      "exists": true,
+      "owner_task": "p09",
+      "report_bytes": 11549,
+      "report_exists": true,
+      "report_path": "reports/tasks/p09.md",
+      "report_sha256": "ec81c59ea47623cfd7b439442536aa42e2780106383c3fefe34f069bac12ae7d",
+      "subject": "p09: recover EventScript VM + handler semantics, 126/126 scripts validated, 481 vectors/tests"
+    },
+    "origin/agent-4/p30": {
+      "changed_files": 21,
+      "commit": "75e58829e1b0ba9230b0bef297bdadaef59a6fe2",
+      "commits_ahead_main": 6,
+      "exists": true,
+      "owner_task": "p30",
+      "report_bytes": 25201,
+      "report_exists": true,
+      "report_path": "reports/tasks/p30.md",
+      "report_sha256": "51ae2e923903a118dc77f1aef28e2753529cfb11dbb76cd27eb42d45eeffe7c3",
+      "subject": "p30: report real bundle v2, GNM-ON full fake PKG v2, published release evidence"
+    },
+    "origin/agent-40/p59": {
+      "changed_files": 4,
+      "commit": "a00be0fe7c7cb6d20faf8072e14f8cfc1cfc15da",
+      "commits_ahead_main": 1,
+      "exists": true,
+      "owner_task": "p59",
+      "report_bytes": 19896,
+      "report_exists": true,
+      "report_path": "reports/tasks/p59.md",
+      "report_sha256": "43e2856748b8caa3ac837a21980a679c8ac67a917b1c2c7a28cd8875810866de",
+      "subject": "p59: deterministic asset gap audit tool + JSON evidence + docs + report"
+    },
+    "origin/agent-41/p53": {
+      "changed_files": 13,
+      "commit": "9dc0cd988774e4a124ab609652f15314f00f2cde",
+      "commits_ahead_main": 1,
+      "exists": true,
+      "owner_task": "p53",
+      "report_bytes": 12817,
+      "report_exists": true,
+      "report_path": "reports/tasks/p53.md",
+      "report_sha256": "f65ed18bb2fe59357f482544f2d0ab4699712f8ffb9a672522543bb7e0f10c76",
+      "subject": "p53: recover cooked UMG widget trees, slots, animations, bindings and hashed UI asset map"
+    },
+    "origin/agent-42/p72": {
+      "changed_files": 25,
+      "commit": "90a13236d5dce6fe9e8ba1992eed46bb1756e5b2",
+      "commits_ahead_main": 1,
+      "exists": true,
+      "owner_task": "p72",
+      "report_bytes": 12692,
+      "report_exists": true,
+      "report_path": "reports/tasks/p72.md",
+      "report_sha256": "83e7e9385742f192a5495f5a2bc4c08577c945788dadcf476c0952397407ea09",
+      "subject": "p72: native Fam cut-in + scoring U01/U02 rules, 49-entry contract, deterministic vectors; 142/142 host tests"
+    },
+    "origin/agent-45/p11": {
+      "changed_files": 4,
+      "commit": "d2e5d41333568aea5378f87f7f758716b53d7ab7",
+      "commits_ahead_main": 1,
+      "exists": true,
+      "owner_task": "p11",
+      "report_bytes": 15610,
+      "report_exists": true,
+      "report_path": "reports/tasks/p11.md",
+      "report_sha256": "a806cf5f060cee72459f53c511c593eacd5d6b073aa07f2e3fa581956c39edeb",
+      "subject": "p11: recovered input mapping, UINav repeat timers, pause/hotkeys, replay semantics"
+    },
+    "origin/agent-46/p65": {
+      "changed_files": 13,
+      "commit": "b4dfab63b871d861b03da33de830680e04618e3f",
+      "commits_ahead_main": 1,
+      "exists": true,
+      "owner_task": "p65",
+      "report_bytes": 12783,
+      "report_exists": true,
+      "report_path": "reports/tasks/p65.md",
+      "report_sha256": "e3b06d253df2d53ad7b4e62581584e0dadef575e166fb50fa8a7f500a3a6bb72",
+      "subject": "PS4 input/save smoke: DS4 mapping self-test, live scePad probe, save-root persistence smoke, ELF/OELF/eboot+PKG CI, docs/report"
+    },
+    "origin/agent-46/p84": {
+      "changed_files": 4,
+      "commit": "9d7bd1046979198cdb2e4686ef6be3710148953b",
+      "commits_ahead_main": 1,
+      "exists": true,
+      "owner_task": "p84",
+      "report_bytes": 19054,
+      "report_exists": true,
+      "report_path": "reports/tasks/p84.md",
+      "report_sha256": "695de1bf70f9f4b0d1ef78082fce610412572474224349d69ff690249b3ac1c1",
+      "subject": "p84: bundle v2 plan, verifier, delta analysis, projections and p30/p66 handoff"
+    },
+    "origin/agent-48/p69": {
+      "changed_files": 45,
+      "commit": "de9ee5d9474d5a7ee26bf1f0c4970f1004e5148d",
+      "commits_ahead_main": 1,
+      "exists": true,
+      "owner_task": "p69",
+      "report_bytes": 16803,
+      "report_exists": true,
+      "report_path": "reports/tasks/p69.md",
+      "report_sha256": "51b461ffcd87d40a00fd758b30f2e79133e63ddac35a713e6314dd92200d26c7",
+      "subject": "p69: host UI screen harness with real layouts, textures and fonts (44 frames, 8 screens, 13 tests, docs, committed PPM sample set)"
+    },
+    "origin/agent-49/p27": {
+      "changed_files": 46,
+      "commit": "24aa9d0dd16b9839735e772e21cbe4d40cf55403",
+      "commits_ahead_main": 1,
+      "exists": true,
+      "owner_task": "p27",
+      "report_bytes": 12129,
+      "report_exists": true,
+      "report_path": "reports/tasks/p27.md",
+      "report_sha256": "7854cb1b7aaf3f340409479d44f30ac30d14339b0d956635232dc0c60800db3d",
+      "subject": "Real PS4 save root /data/DrunkenGoddessReflux + sceKernel save IO, OpenOrbis window backend, replay input, tests/smoke/docs"
+    },
+    "origin/agent-5/p01": {
+      "changed_files": 171,
+      "commit": "3fff1582230b2c4e50694b9272b718f173cbb14e",
+      "commits_ahead_main": 3,
+      "exists": true,
+      "owner_task": "p01",
+      "report_bytes": 17842,
+      "report_exists": true,
+      "report_path": "reports/tasks/p01.md",
+      "report_sha256": "1ee7c0ad65006260dd742accf5dd133979fd0fe2070a5458e027028b46b077e0",
+      "subject": "p01: complete rev decompilation pipeline, derived indexes (292k functions, 107k strings, 13.8k reflection rows), 132 decompiled targets, 77-function key map and docs/rev/README.md"
+    },
+    "origin/agent-50/p55": {
+      "changed_files": 7,
+      "commit": "dcd7a121c5b2b5651e92161e4ab8e6c57bd2c515",
+      "commits_ahead_main": 1,
+      "exists": true,
+      "owner_task": "p55",
+      "report_bytes": 17614,
+      "report_exists": true,
+      "report_path": "reports/tasks/p55.md",
+      "report_sha256": "1b10d97524b8d16c830b0a3e5090263210758cf88785e8eada2e5acc5e73fc59",
+      "subject": "p55: localization/text/font-stack parity data + line-wrap/fit-text policy"
+    },
+    "origin/agent-51/p73": {
+      "changed_files": 29,
+      "commit": "eb2366b15ef2adf6f247cbbcca55e03f253b241f",
+      "commits_ahead_main": 1,
+      "exists": true,
+      "owner_task": "p73",
+      "report_bytes": 13960,
+      "report_exists": true,
+      "report_path": "reports/tasks/p73.md",
+      "report_sha256": "beb2b7f1f2d2e21b0445bf968ae2fbc5773b9758c8acc43f02bbaefb6f00ae23",
+      "subject": "p73: host GVAS/BCS save format loader-serializer, lossless GameUserSettings.ini, paths, 14 pinned fixtures, 16 test cases/693 checks, docs+report"
+    },
+    "origin/agent-53/p70": {
+      "changed_files": 11,
+      "commit": "95300e01d01bb222e5ba59efb7dbfcef539b66e1",
+      "commits_ahead_main": 1,
+      "exists": true,
+      "owner_task": "p70",
+      "report_bytes": 16100,
+      "report_exists": true,
+      "report_path": "reports/tasks/p70.md",
+      "report_sha256": "87e87a0a680edd318a15e122cdf4886354fdadc2be0a2eacb8acfcd70a66d792",
+      "subject": "Host EventScript VM unknown-command contract, 126-script JSONL trace harness, CLI, tests, docs and report"
+    },
+    "origin/agent-54/p36": {
+      "changed_files": 6,
+      "commit": "3a01b23e63414e4b3dbb3812c631b395b60b9647",
+      "commits_ahead_main": 3,
+      "exists": true,
+      "owner_task": "p36",
+      "report_bytes": 24891,
+      "report_exists": true,
+      "report_path": "reports/tasks/p36.md",
+      "report_sha256": "2f4b933b9409aae1068aeb53a271728ffb94528864c63926911295221ac8b920",
+      "subject": "p36: record agent-16 independent verification (FIXED 18/18) and p82 STALE-15 anchor note"
+    },
+    "origin/agent-55/p26": {
+      "changed_files": 11,
+      "commit": "c937c2d83a9b0a2b4ea792dac7b506a315ac6fa5",
+      "commits_ahead_main": 1,
+      "exists": true,
+      "owner_task": "p26",
+      "report_bytes": 12123,
+      "report_exists": true,
+      "report_path": "reports/tasks/p26.md",
+      "report_sha256": "c8f4ac3dc2cd9c2c8fe7b01fdb3f381298aa5dfba6c00cc33211dc9892366a8a",
+      "subject": "p26: PS4 audio session wiring, mixing, A/V clock, cue driver, smoke+markers, docs+report"
+    },
+    "origin/agent-56/p67": {
+      "changed_files": 23,
+      "commit": "44725e048ef670dcac1c8795a683a32e0df57878",
+      "commits_ahead_main": 1,
+      "exists": true,
+      "owner_task": "p67",
+      "report_bytes": 15306,
+      "report_exists": true,
+      "report_path": "reports/tasks/p67.md",
+      "report_sha256": "53d8408a1790830047a42ba8927818e0f06d0d1cf49be3f85ed6584e26eee494",
+      "subject": "p67: 37-shader GNM bank, patched PSBC, validator + manifest, CI staging"
+    },
+    "origin/agent-57/p35": {
+      "changed_files": 64,
+      "commit": "42561c05be7b5ec77bc179f01f70313192d04540",
+      "commits_ahead_main": 1,
+      "exists": true,
+      "owner_task": "p35",
+      "report_bytes": 16648,
+      "report_exists": true,
+      "report_path": "reports/tasks/p35.md",
+      "report_sha256": "2ddbb6e386c5c67e40735d1607eaa5f92702f0f079a2099debb729824401d17b",
+      "subject": "p35: text renderer/font-stack parity (remove 5x7 fallback, composite replacement policy incl .notdef, recovered BCS_FitTextBlock solver + runtime wiring, build-time fixture fonts, regenerated goldens, audit superseded-hash support, tests, report)"
+    },
+    "origin/agent-57/p68": {
+      "changed_files": 34,
+      "commit": "49ae64b50a869af55262f8b89faadc1be13dceb9",
+      "commits_ahead_main": 1,
+      "exists": true,
+      "owner_task": "p68",
+      "report_bytes": 13625,
+      "report_exists": true,
+      "report_path": "reports/tasks/p68.md",
+      "report_sha256": "6c612e792f43fadc28773c8117de1b9de0c22913f827561f574c5a9bb3aad96b",
+      "subject": "p68: emulator feasibility evidence (fpPS4/shadPS4) + GoldHEN hardware harness/docs"
+    },
+    "origin/agent-59/p75": {
+      "changed_files": 16,
+      "commit": "a5fe1a2b15085f23464cf3c9d2d7569f70cd3166",
+      "commits_ahead_main": 1,
+      "exists": true,
+      "owner_task": "p75",
+      "report_bytes": 15402,
+      "report_exists": true,
+      "report_path": "reports/tasks/p75.md",
+      "report_sha256": "a8c52c928ca195a1e60ccd99aad6ce980e17e8d23107afad0ee25c1a25f011e8",
+      "subject": "p75: host boot/title/menu state-flow harness over real data with traces, snapshots, goldens, tests and docs"
+    },
+    "origin/agent-6/p02": {
+      "changed_files": 45,
+      "commit": "cd65c4ac595ba5c4a741fbc042bd1a9d554f4f44",
+      "commits_ahead_main": 2,
+      "exists": true,
+      "owner_task": "p02",
+      "report_bytes": 10889,
+      "report_exists": true,
+      "report_path": "reports/tasks/p02.md",
+      "report_sha256": "7b3cc73c4f8a519ff968ae63be5aecd125766fd3c434597b7b8166f8672e3b17",
+      "subject": "p02: add 32 curated golden capture screenshots (derived PNGs <=1 MiB each)"
+    },
+    "origin/agent-60/p76": {
+      "changed_files": 9,
+      "commit": "b19aac20fdd2df8553e2ab28b794eeb7fd17bb4c",
+      "commits_ahead_main": 1,
+      "exists": true,
+      "owner_task": "p76",
+      "report_bytes": 12356,
+      "report_exists": true,
+      "report_path": "reports/tasks/p76.md",
+      "report_sha256": "23a0840751d8bbca070695aaff9272f357488dbf4f862e2484eb272b2433d85b",
+      "subject": "p76: evidence ledger schema v1, stdlib validator/report checker, 39 tests, sample ledger, baseline scan, CI checks, docs"
+    },
+    "origin/agent-60/p81": {
+      "changed_files": 25,
+      "commit": "20aea92fff9aaf5d175dee34f587460debdb792d",
+      "commits_ahead_main": 1,
+      "exists": true,
+      "owner_task": "p81",
+      "report_bytes": 17999,
+      "report_exists": true,
+      "report_path": "reports/tasks/p81.md",
+      "report_sha256": "76a0f10c89a64834c073d76a1b94811973d856024aa89f5aa43fba368a04a1df",
+      "subject": "p81: perf/memory telemetry harness, host baselines, memory model, PS4 build-path evidence, docs+report"
+    },
+    "origin/agent-7/p31": {
+      "changed_files": 10,
+      "commit": "58e74e593261ee232b434716f025b18799656b57",
+      "commits_ahead_main": 1,
+      "exists": true,
+      "owner_task": "p31",
+      "report_bytes": 19262,
+      "report_exists": true,
+      "report_path": "reports/tasks/p31.md",
+      "report_sha256": "0fdf631cfac6f5160a4ccc894a1f146e44bdaeebac75f3ee189bbb0818d93db1",
+      "subject": "p31: blocked 12-gate hardware validation attempt - reachability scan, run-dir manifest/evaluate/signoff, fpPS4 host-only logs, full console runbook"
+    },
+    "origin/agent-9/p77": {
+      "changed_files": 6,
+      "commit": "19a454afdb91c10483fef2ee384a68323d0e431e",
+      "commits_ahead_main": 1,
+      "exists": true,
+      "owner_task": "p77",
+      "report_bytes": 16845,
+      "report_exists": true,
+      "report_path": "reports/tasks/p77.md",
+      "report_sha256": "84cf974f7ce250fca9e6a1ca4a774fa5fe646d442badbb69e7f9f2d49e8132a6",
+      "subject": "p77: placeholder/stub/hypothesis scanner, baseline and no-placeholder CI gate"
+    }
+  },
+  "checks": [
+    {
+      "expected": 716,
+      "id": "SRC-P77-COUNT",
+      "observed": {
+        "baseline": 716,
+        "owner": 716
+      },
+      "ok": true
+    },
+    {
+      "id": "SRC-P77-EXACT-KEYS",
+      "observed": {
+        "duplicate_keys": 0,
+        "extra": 0,
+        "missing": 0
+      },
+      "ok": true
+    },
+    {
+      "expected": 0,
+      "id": "SRC-P77-EXACT-FIELDS",
+      "observed": {
+        "field_mismatches": 0
+      },
+      "ok": true
+    },
+    {
+      "expected": {
+        "by_severity": {
+          "blocker": 137,
+          "high": 525,
+          "medium": 54
+        },
+        "files_scanned": 520,
+        "findings": 716,
+        "suppressed_benign": 136
+      },
+      "id": "SRC-P77-BASELINE-COUNTS",
+      "observed": {
+        "allowlist_entries": 10,
+        "by_category": {
+          "clean-room-reimplementation": 25,
+          "clean-room-rulehook": 245,
+          "decode-stub": 17,
+          "diagnostic-continue": 40,
+          "fallback-glyph": 44,
+          "hashed-placeholder-block": 20,
+          "hypothesis": 102,
+          "placeholder": 31,
+          "placeholder-flow": 119,
+          "renderer-stub": 47,
+          "runtime-shell-stub": 3,
+          "todo-placeholder": 5,
+          "unchecked-claim": 18
+        },
+        "by_rule": {
+          "CLAIM-UNVERIFIED": 18,
+          "GAME-CLEANROOM-MARKER": 25,
+          "GAME-DIAGNOSTIC-CONTINUE": 40,
+          "GAME-HYPOTHESIS": 102,
+          "GAME-RULEHOOK": 245,
+          "PH-5X7-FALLBACK-GLYPH": 44,
+          "PH-GENERIC-PLACEHOLDER": 31,
+          "PH-HASHED-BLOCK": 20,
+          "PH-PLACEHOLDER-STATE": 119,
+          "STUB-BLACK-FRAME-SHELL": 3,
+          "STUB-DECODE-HOOK": 15,
+          "STUB-PS4-BUILD-GNM-OFF": 8,
+          "STUB-RENDER-BACKEND": 39,
+          "STUB-TODO-MARKER": 5,
+          "STUB-VIDEO-FFMPEG-DEFAULT-OFF": 2
+        },
+        "by_severity": {
+          "blocker": 137,
+          "high": 525,
+          "medium": 54
+        },
+        "files_scanned": 520,
+        "findings": 716,
+        "rules": 15,
+        "suppressed_benign": 136,
+        "suppressed_by_allowlist": {
+          "AL-01": 115,
+          "AL-02": 1,
+          "AL-03": 6,
+          "AL-04": 6,
+          "AL-05": 1,
+          "AL-06": 1,
+          "AL-07": 1,
+          "AL-08": 3,
+          "AL-09": 1,
+          "AL-10": 1
+        },
+        "suppressed_by_rule": {
+          "PH-GENERIC-PLACEHOLDER": 133,
+          "PH-PLACEHOLDER-STATE": 1,
+          "STUB-DECODE-HOOK": 1,
+          "STUB-RENDER-BACKEND": 1
+        }
+      },
+      "ok": true
+    },
+    {
+      "expected": 85,
+      "id": "SRC-GATE-COUNT",
+      "observed": {
+        "baseline": 85,
+        "owner": 85
+      },
+      "ok": true
+    },
+    {
+      "id": "SRC-GATE-EXACT-FINDINGS",
+      "observed": {
+        "extra": 0,
+        "missing": 0
+      },
+      "ok": true
+    },
+    {
+      "expected": 0,
+      "id": "SRC-GATE-REMEDIATION",
+      "observed": {
+        "mismatches": 0
+      },
+      "ok": true
+    },
+    {
+      "id": "SRC-GATE-SUMMARY",
+      "observed": {
+        "blockers": 44,
+        "files_scanned": 211,
+        "findings": 85,
+        "rules": 10,
+        "rules_triggered": 10,
+        "status": "FAIL",
+        "strict": false,
+        "warnings": 41
+      },
+      "ok": true
+    },
+    {
+      "expected": {
+        "findings": 716,
+        "sha256": "2118ddf349e6cf4e31ab351165406d51511bcea89c28b81afb2b1d4d7cc45214",
+        "suppressed_benign": 136
+      },
+      "id": "RERUN-P77-IDENTICAL",
+      "observed": {
+        "findings": 716,
+        "sha256": "2118ddf349e6cf4e31ab351165406d51511bcea89c28b81afb2b1d4d7cc45214",
+        "suppressed_benign": 136
+      },
+      "ok": true
+    },
+    {
+      "expected": {
+        "sha256": "751b4b22665b6e600cd5a62385cd2d118f2a73d2f2217756bcf2de70c08a1419",
+        "summary": {
+          "blockers": 44,
+          "files_scanned": 211,
+          "findings": 85,
+          "rules": 10,
+          "rules_triggered": 10,
+          "status": "FAIL",
+          "strict": false,
+          "warnings": 41
+        }
+      },
+      "id": "RERUN-GATE-IDENTICAL",
+      "observed": {
+        "sha256": "751b4b22665b6e600cd5a62385cd2d118f2a73d2f2217756bcf2de70c08a1419",
+        "summary": {
+          "blockers": 44,
+          "files_scanned": 211,
+          "findings": 85,
+          "rules": 10,
+          "rules_triggered": 10,
+          "status": "FAIL",
+          "strict": false,
+          "warnings": 41
+        }
+      },
+      "ok": true
+    },
+    {
+      "id": "HASH-P77-BASELINE",
+      "observed": "2118ddf349e6cf4e31ab351165406d51511bcea89c28b81afb2b1d4d7cc45214",
+      "ok": true
+    },
+    {
+      "id": "HASH-GATE-MAIN",
+      "observed": "751b4b22665b6e600cd5a62385cd2d118f2a73d2f2217756bcf2de70c08a1419",
+      "ok": true
+    },
+    {
+      "expected": {
+        "bar": 24,
+        "scoring": 20,
+        "search": 21
+      },
+      "id": "SRC-MAIN-UNRES-COUNT",
+      "observed": {
+        "by_table": {
+          "bar": 24,
+          "scoring": 20,
+          "search": 21
+        },
+        "owner": 65,
+        "parsed": 65
+      },
+      "ok": true
+    },
+    {
+      "id": "SRC-MAIN-UNRES-EXACT",
+      "observed": {
+        "extra": [],
+        "mismatch": [],
+        "missing": []
+      },
+      "ok": true
+    },
+    {
+      "expected": {
+        "bar": 24,
+        "scoring": 20,
+        "search": 21
+      },
+      "id": "SRC-MAIN-UNRES-COUNTS",
+      "observed": {
+        "bar": 24,
+        "scoring": 20,
+        "search": 21
+      },
+      "ok": true
+    },
+    {
+      "expected": 61,
+      "id": "SRC-BRANCH-UNRES-COUNT",
+      "observed": 61,
+      "ok": true
+    },
+    {
+      "id": "SRC-BRANCH-UNRES-EXACT",
+      "observed": {
+        "mismatch": [],
+        "missing": []
+      },
+      "ok": true
+    },
+    {
+      "expected": [
+        [
+          "p71",
+          "BAR",
+          22
+        ],
+        [
+          "p72",
+          "SCORING",
+          18
+        ],
+        [
+          "p72",
+          "SEARCH",
+          21
+        ]
+      ],
+      "id": "SRC-BRANCH-UNRES-COUNTS",
+      "observed": [
+        [
+          "p71",
+          "BAR",
+          22
+        ],
+        [
+          "p72",
+          "SCORING",
+          18
+        ],
+        [
+          "p72",
+          "SEARCH",
+          21
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "expected": {
+        "checked": 927,
+        "gate_bad": 0,
+        "p77_bad": 0,
+        "unresolved_bad": 0
+      },
+      "id": "REMAINING-ITEMS-SOURCE-LINES",
+      "observed": {
+        "checked": 927,
+        "gate_bad": 0,
+        "gate_bad_examples": [],
+        "p77_bad": 0,
+        "p77_bad_examples": [],
+        "unresolved_bad": 0,
+        "unresolved_bad_examples": []
+      },
+      "ok": true
+    },
+    {
+      "id": "EVIDENCE-CITATIONS-RESOLVE",
+      "observed": {
+        "mismatches": 0,
+        "path_line_resolved": 511,
+        "total": 511
+      },
+      "ok": true
+    },
+    {
+      "expected": {
+        "stale_tip": 19
+      },
+      "id": "EVIDENCE-QUOTES-CURRENT-TIP",
+      "observed": {
+        "matched_current_tip": 492,
+        "stale_tip_but_snapshot_matched": 19,
+        "total": 511,
+        "unresolved": 0
+      },
+      "ok": true
+    },
+    {
+      "expected": {
+        "stale": 19
+      },
+      "id": "EVIDENCE-P36-SNAPSHOT-MATCH",
+      "observed": {
+        "snapshot_commit": "f0f58b2d7db7bf28cfb1e157ff0c83c62a4bb691",
+        "stale": 19
+      },
+      "ok": true
+    },
+    {
+      "expected": {
+        "total": 927,
+        "unique": 927
+      },
+      "id": "IDS-REMAINING-UNIQUE",
+      "observed": {
+        "total": 927,
+        "unique": 927
+      },
+      "ok": true
+    },
+    {
+      "expected": {
+        "open": 927
+      },
+      "id": "REMAINING-ALL-OPEN",
+      "observed": {
+        "open": 927
+      },
+      "ok": true
+    },
+    {
+      "expected": {
+        "total": 79,
+        "unique": 79
+      },
+      "id": "IDS-BRANCH-GAPS-UNIQUE",
+      "observed": {
+        "total": 79,
+        "unique": 79
+      },
+      "ok": true
+    },
+    {
+      "id": "BRANCH-GAPS-FIELDS-COMPLETE",
+      "observed": [],
+      "ok": true
+    },
+    {
+      "id": "PARITY-EVIDENCE-15-UNIQUE-STATUSES",
+      "observed": [
+        "captured_not_replayable",
+        "failed_original_requirement",
+        "failed_parity",
+        "host_budget_only",
+        "host_only_pass",
+        "host_rendered_approximations",
+        "ledger_tooling_warnings",
+        "live_snapshot_partial",
+        "marker_tooling_pass_emitters_fail",
+        "metadata_plan_only",
+        "pending_no_console",
+        "stale_ui_artifacts",
+        "synthetic_fixture_only",
+        "verified_identity",
+        "verified_reference_captures"
+      ],
+      "ok": true
+    },
+    {
+      "expected": [
+        "boot_title",
+        "localization_fonts",
+        "audio",
+        "video",
+        "ui_screens",
+        "gameplay_rules",
+        "search",
+        "scoring_result",
+        "fam_tricks",
+        "eventscript_flows",
+        "saves_settings",
+        "input",
+        "renderer",
+        "packaging",
+        "telemetry"
+      ],
+      "id": "SUBSYSTEM-ORDER",
+      "observed": [
+        "boot_title",
+        "localization_fonts",
+        "audio",
+        "video",
+        "ui_screens",
+        "gameplay_rules",
+        "search",
+        "scoring_result",
+        "fam_tricks",
+        "eventscript_flows",
+        "saves_settings",
+        "input",
+        "renderer",
+        "packaging",
+        "telemetry"
+      ],
+      "ok": true
+    },
+    {
+      "expected": {
+        "partial": 15
+      },
+      "id": "SUBSYSTEM-STATUS-15-PARTIAL",
+      "observed": {
+        "partial": 15
+      },
+      "ok": true
+    },
+    {
+      "id": "REMAINING-BY-SOURCE",
+      "observed": {
+        "branch_unresolved_mechanic": 61,
+        "main_unresolved_mechanic": 65,
+        "p77_placeholder_scan_main": 716,
+        "wave5_gate_main": 85
+      },
+      "ok": true
+    },
+    {
+      "expected": {
+        "audio": 1,
+        "boot_title": 64,
+        "eventscript_flows": 71,
+        "fam_tricks": 4,
+        "gameplay_rules": 205,
+        "input": 67,
+        "localization_fonts": 0,
+        "packaging": 9,
+        "renderer": 54,
+        "saves_settings": 1,
+        "scoring_result": 181,
+        "search": 99,
+        "telemetry": 7,
+        "ui_screens": 135,
+        "video": 29
+      },
+      "id": "REMAINING-BY-SUBSYSTEM",
+      "observed": {
+        "nonzero": {
+          "audio": 1,
+          "boot_title": 64,
+          "eventscript_flows": 71,
+          "fam_tricks": 4,
+          "gameplay_rules": 205,
+          "input": 67,
+          "packaging": 9,
+          "renderer": 54,
+          "saves_settings": 1,
+          "scoring_result": 181,
+          "search": 99,
+          "telemetry": 7,
+          "ui_screens": 135,
+          "video": 29
+        },
+        "owner_missing_zero_keys": [
+          "localization_fonts"
+        ],
+        "with_zero_subsystems": {
+          "audio": 1,
+          "boot_title": 64,
+          "eventscript_flows": 71,
+          "fam_tricks": 4,
+          "gameplay_rules": 205,
+          "input": 67,
+          "localization_fonts": 0,
+          "packaging": 9,
+          "renderer": 54,
+          "saves_settings": 1,
+          "scoring_result": 181,
+          "search": 99,
+          "telemetry": 7,
+          "ui_screens": 135,
+          "video": 29
+        }
+      },
+      "ok": true
+    },
+    {
+      "id": "BRANCH-GAPS-BY-KIND",
+      "observed": {
+        "approximation": 1,
+        "blocker": 11,
+        "capture_gap": 6,
+        "hypothesis": 4,
+        "parity_gap": 2,
+        "pending_hardware": 5,
+        "stale_claim": 4,
+        "unresolved": 46
+      },
+      "ok": true
+    },
+    {
+      "id": "BRANCH-GAPS-BY-SUBSYSTEM",
+      "observed": {
+        "audio": 5,
+        "boot_title": 5,
+        "eventscript_flows": 5,
+        "fam_tricks": 5,
+        "gameplay_rules": 8,
+        "input": 4,
+        "localization_fonts": 5,
+        "packaging": 8,
+        "renderer": 6,
+        "saves_settings": 4,
+        "scoring_result": 3,
+        "search": 2,
+        "telemetry": 5,
+        "ui_screens": 9,
+        "video": 5
+      },
+      "ok": true
+    },
+    {
+      "id": "SUBSYSTEM-NESTED-IDS",
+      "observed": [],
+      "ok": true
+    },
+    {
+      "expected": {
+        "parity": 15,
+        "proven": 10,
+        "rejected": 17
+      },
+      "id": "COUNTS-PARITY-PROVEN-REJECTED",
+      "observed": {
+        "parity": 15,
+        "proven": 10,
+        "rejected": 17
+      },
+      "ok": true
+    },
+    {
+      "expected": {
+        "device_subsystems": {
+          "PENDING": 10
+        },
+        "gates": {
+          "PENDING": 12
+        },
+        "preconditions": {
+          "PENDING": 4
+        }
+      },
+      "id": "HARDWARE-ALL-PENDING",
+      "observed": {
+        "device_subsystems": {
+          "PENDING": 10
+        },
+        "gates": {
+          "PENDING": 12
+        },
+        "preconditions": {
+          "PENDING": 4
+        }
+      },
+      "ok": true
+    },
+    {
+      "expected": 0,
+      "id": "MAIN-NO-WAVE5-REPORTS",
+      "observed": {
+        "wave5_p_reports_on_main": 0
+      },
+      "ok": true
+    },
+    {
+      "id": "MAIN-BASE-UNCHANGED",
+      "observed": {
+        "main_commit": "b4cdd43c996259a14821763893b747446bc8d85f",
+        "owner_base_commit": "b4cdd43c996259a14821763893b747446bc8d85f"
+      },
+      "ok": true
+    },
+    {
+      "expected": {
+        "partial": 15,
+        "statuses": {
+          "partial": 15
+        },
+        "total": 15
+      },
+      "id": "SUBSYSTEMS-INDEPENDENT-PARTIAL",
+      "observed": {
+        "partial": 15,
+        "statuses": {
+          "partial": 15
+        },
+        "total": 15
+      },
+      "ok": true
+    }
+  ],
+  "checks_summary": {
+    "failed": 0,
+    "passed": 39,
+    "total": 39
+  },
+  "citation_verification": {
+    "branch_scope": 461,
+    "current_branch_tips": {
+      "origin/agent-1/p06": "160112abbacf0692dd189cd10f8ffcb3cf9d8526",
+      "origin/agent-10/p03": "ad71cb200fab957a4ca91ad56b45d71ddda80962",
+      "origin/agent-11/p25": "661f7b8c8f0e22b21da21c4190b26cf52dcc1035",
+      "origin/agent-12/p10": "2fc56ff88268c9afb8f745ee97dae832d064682d",
+      "origin/agent-12/p19": "0c0719e0f1e9b30a403265d6ffa33ecd7b80dac4",
+      "origin/agent-13/p28": "20ad5406c69a530dd7d48cb55086854796d623eb",
+      "origin/agent-13/p58": "483f654031c43e15f09195fca5950dd19c489062",
+      "origin/agent-13/p79": "3eeae39fba902e3076c1c6a6045454df53dcdb38",
+      "origin/agent-14/p56": "7a94c9beb3af6e2d469e20bfcbf6a2b50b784c18",
+      "origin/agent-15/p05": "03f6fa4b60d60347b5cf70cac590d538b62606a1",
+      "origin/agent-17/p14": "99ff3779f67166f948140ed3be3b3d2b92ff76f5",
+      "origin/agent-18/p23": "e308b64c5c88df300d0a302e86d91ff12de7f9d5",
+      "origin/agent-19/p71": "58b146c440c8e1be3ba1573f1bc11a0502c1b013",
+      "origin/agent-2/p85": "21941ba2f35aac351bf7cf1c9632696402fa1878",
+      "origin/agent-23/p08": "81eb9d0f65635313f2b3f5d9c8555adfbe09d5ff",
+      "origin/agent-24/p22": "9cd942365f386d35d822e46ac8401bc6a0e6be54",
+      "origin/agent-25/p07": "ec3fbebea0ce470f59e3819b72a737a0596b7d60",
+      "origin/agent-27/p50": "b49079f18ecb7db3ad6e415b6d25f7e51a813607",
+      "origin/agent-29/p52": "6095b02fd751be827c0d37f005ff0caf634fa07f",
+      "origin/agent-3/p04": "15651517bdc001a51b6b1b68bf377aaceb4c9e0a",
+      "origin/agent-3/p17": "620561e21642b55c5167a31a0f83ba8268030353",
+      "origin/agent-30/p33": "b1cedfce8489c364e52fe77a8e4fbac804283d57",
+      "origin/agent-30/p57": "4f64772be1887db132aa5b4a41de655d68c32b3d",
+      "origin/agent-31/p66": "3cef87212ba3789496efa2f8ed0afff81c927991",
+      "origin/agent-32/p18": "afb9a2426c072a0dc68d722a1c22726fbf1fdd14",
+      "origin/agent-32/p82": "26ee996267f1d6571ad7a3ce171b3bd4a851409f",
+      "origin/agent-34/p24": "20ddf2c14138f71224694dab774f090882c0269c",
+      "origin/agent-35/p51": "72a234d92114b8fa9a31c7be6281f78e22ab44f8",
+      "origin/agent-36/p47": "d2e0ffae296c645f20f2a9a83ce98dc62ef0068d",
+      "origin/agent-37/p49": "16c13798c16ec39264b3c731be90352e539b24d2",
+      "origin/agent-4/p09": "66965d51a37f438dd0b2acdfa183459f1ee21b24",
+      "origin/agent-4/p30": "75e58829e1b0ba9230b0bef297bdadaef59a6fe2",
+      "origin/agent-40/p59": "a00be0fe7c7cb6d20faf8072e14f8cfc1cfc15da",
+      "origin/agent-41/p53": "9dc0cd988774e4a124ab609652f15314f00f2cde",
+      "origin/agent-42/p72": "90a13236d5dce6fe9e8ba1992eed46bb1756e5b2",
+      "origin/agent-45/p11": "d2e5d41333568aea5378f87f7f758716b53d7ab7",
+      "origin/agent-46/p65": "b4dfab63b871d861b03da33de830680e04618e3f",
+      "origin/agent-46/p84": "9d7bd1046979198cdb2e4686ef6be3710148953b",
+      "origin/agent-48/p69": "de9ee5d9474d5a7ee26bf1f0c4970f1004e5148d",
+      "origin/agent-49/p27": "24aa9d0dd16b9839735e772e21cbe4d40cf55403",
+      "origin/agent-5/p01": "3fff1582230b2c4e50694b9272b718f173cbb14e",
+      "origin/agent-50/p55": "dcd7a121c5b2b5651e92161e4ab8e6c57bd2c515",
+      "origin/agent-51/p73": "eb2366b15ef2adf6f247cbbcca55e03f253b241f",
+      "origin/agent-53/p70": "95300e01d01bb222e5ba59efb7dbfcef539b66e1",
+      "origin/agent-54/p36": "3a01b23e63414e4b3dbb3812c631b395b60b9647",
+      "origin/agent-55/p26": "c937c2d83a9b0a2b4ea792dac7b506a315ac6fa5",
+      "origin/agent-56/p67": "44725e048ef670dcac1c8795a683a32e0df57878",
+      "origin/agent-57/p35": "42561c05be7b5ec77bc179f01f70313192d04540",
+      "origin/agent-57/p68": "49ae64b50a869af55262f8b89faadc1be13dceb9",
+      "origin/agent-59/p75": "a5fe1a2b15085f23464cf3c9d2d7569f70cd3166",
+      "origin/agent-6/p02": "cd65c4ac595ba5c4a741fbc042bd1a9d554f4f44",
+      "origin/agent-60/p76": "b19aac20fdd2df8553e2ab28b794eeb7fd17bb4c",
+      "origin/agent-60/p81": "20aea92fff9aaf5d175dee34f587460debdb792d",
+      "origin/agent-7/p31": "58e74e593261ee232b434716f025b18799656b57",
+      "origin/agent-9/p77": "19a454afdb91c10483fef2ee384a68323d0e431e",
+      "origin/main": "b4cdd43c996259a14821763893b747446bc8d85f"
+    },
+    "main_scope": 50,
+    "owner_claim": {
+      "branch_evidence_mismatches": 0,
+      "branch_evidence_verified": 461,
+      "evidence_objects_total": 511,
+      "main_origin_verified": 50,
+      "note": "origin/main evidence checked against the working tree at b4cdd43; branch evidence checked against fetched branch tips, with origin/agent-54/p36 pinned to snapshot SHA f0f58b2d because the branch advanced to 3a01b23e after the snapshot."
+    },
+    "p36_snapshot_commit": "f0f58b2d7db7bf28cfb1e157ff0c83c62a4bb691",
+    "p36_snapshot_short": "f0f58b2d",
+    "path_line_resolved": 511,
+    "quote_exact_current_tip": 492,
+    "quote_matched_current_tip_total": 492,
+    "quote_normalized_current_tip": 0,
+    "quote_stale_on_current_tip": 19,
+    "quote_unresolved": 0,
+    "stale_details": [
+      {
+        "actual_tip_line": "| 8 | Telemetry and fatal path (`telemetry_fatal`) | **PENDING** | No clean console telemetry or `logs/fatal_injection.log` `[FATAL] crash: FATAL message=`; MEM",
+        "branch": "origin/agent-54/p36",
+        "line": 100,
+        "loc": "/branch_report_gaps[4]/evidence[1]",
+        "matches_snapshot": true,
+        "path": "reports/tasks/p36.md",
+        "quote": "**Gate totals after p36: PASS 0 / PENDING 12 / FAIL 0.** No console evidence exists; offline tooling checks do not satisfy hardware gates.",
+        "snapshot_sha": "f0f58b2d7db7bf28cfb1e157ff0c83c62a4bb691"
+      },
+      {
+        "actual_tip_line": "  - `scripts/ps4/device/selftest.py` `a873cde640341eb6ae79afe217548cdcb863edb2a06e740ee15f5ff3bafaa822`",
+        "branch": "origin/agent-54/p36",
+        "line": 87,
+        "loc": "/branch_report_gaps[4]/evidence[2]",
+        "matches_snapshot": true,
+        "path": "reports/tasks/p36.md",
+        "quote": "| 1 | Boot / startup milestones (`boot`) | **PENDING** | No PS4 console reachable (`0/32744` endpoints); no `logs/telemetry.log`/`klog.log` from hardware. Offli",
+        "snapshot_sha": "f0f58b2d7db7bf28cfb1e157ff0c83c62a4bb691"
+      },
+      {
+        "actual_tip_line": "",
+        "branch": "origin/agent-54/p36",
+        "line": 90,
+        "loc": "/branch_report_gaps[14]/evidence[0]",
+        "matches_snapshot": true,
+        "path": "reports/tasks/p36.md",
+        "quote": "| 4 | Audio output (`audio`) | **PENDING** | No console audio keys (`open=true running=true sampleRate=48000 channels=2 deviceErrors=0`); no hardware run. |",
+        "snapshot_sha": "f0f58b2d7db7bf28cfb1e157ff0c83c62a4bb691"
+      },
+      {
+        "actual_tip_line": "| 1 | Boot / startup milestones (`boot`) | **PENDING** | No PS4 console reachable (`0/32744` endpoints); no `logs/telemetry.log`/`klog.log` from hardware. Offli",
+        "branch": "origin/agent-54/p36",
+        "line": 93,
+        "loc": "/branch_report_gaps[54]/evidence[2]",
+        "matches_snapshot": true,
+        "path": "reports/tasks/p36.md",
+        "quote": "| 7 | Saves (`saves`) | **PENDING** | No `saves: RESULT PASS`; emitter and save-root drift (`/data/DGR-PS4` vs `/data/DrunkenGoddessReflux`) pending p29/runtime",
+        "snapshot_sha": "f0f58b2d7db7bf28cfb1e157ff0c83c62a4bb691"
+      },
+      {
+        "actual_tip_line": "| --- | --- | --- | --- |",
+        "branch": "origin/agent-54/p36",
+        "line": 92,
+        "loc": "/branch_report_gaps[58]/evidence[0]",
+        "matches_snapshot": true,
+        "path": "reports/tasks/p36.md",
+        "quote": "| 6 | DualShock 4 input (`pad`) | **PENDING** | No console `pad: RESULT PASS` physical mapping check. |",
+        "snapshot_sha": "f0f58b2d7db7bf28cfb1e157ff0c83c62a4bb691"
+      },
+      {
+        "actual_tip_line": "  - `scripts/ps4/device/selftest.py` `a873cde640341eb6ae79afe217548cdcb863edb2a06e740ee15f5ff3bafaa822`",
+        "branch": "origin/agent-54/p36",
+        "line": 87,
+        "loc": "/branch_report_gaps[58]/evidence[1]",
+        "matches_snapshot": true,
+        "path": "reports/tasks/p36.md",
+        "quote": "| 1 | Boot / startup milestones (`boot`) | **PENDING** | No PS4 console reachable (`0/32744` endpoints); no `logs/telemetry.log`/`klog.log` from hardware. Offli",
+        "snapshot_sha": "f0f58b2d7db7bf28cfb1e157ff0c83c62a4bb691"
+      },
+      {
+        "actual_tip_line": "| 8 | Telemetry and fatal path (`telemetry_fatal`) | **PENDING** | No clean console telemetry or `logs/fatal_injection.log` `[FATAL] crash: FATAL message=`; MEM",
+        "branch": "origin/agent-54/p36",
+        "line": 100,
+        "loc": "/branch_report_gaps[72]/evidence[1]",
+        "matches_snapshot": true,
+        "path": "reports/tasks/p36.md",
+        "quote": "**Gate totals after p36: PASS 0 / PENDING 12 / FAIL 0.** No console evidence exists; offline tooling checks do not satisfy hardware gates.",
+        "snapshot_sha": "f0f58b2d7db7bf28cfb1e157ff0c83c62a4bb691"
+      },
+      {
+        "actual_tip_line": "```",
+        "branch": "origin/agent-54/p36",
+        "line": 70,
+        "loc": "/branch_report_gaps[75]/evidence[1]",
+        "matches_snapshot": true,
+        "path": "reports/tasks/p36.md",
+        "quote": "- `python scripts/ps4/device/selftest.py` → **`SELFTEST 116/116 checks passed`**, exit 0 (baseline 90/90; +26 hardening checks, 0 FAIL). New checks cover signof",
+        "snapshot_sha": "f0f58b2d7db7bf28cfb1e157ff0c83c62a4bb691"
+      },
+      {
+        "actual_tip_line": "| 8 | Telemetry and fatal path (`telemetry_fatal`) | **PENDING** | No clean console telemetry or `logs/fatal_injection.log` `[FATAL] crash: FATAL message=`; MEM",
+        "branch": "origin/agent-54/p36",
+        "line": 100,
+        "loc": "/branch_report_gaps[75]/evidence[2]",
+        "matches_snapshot": true,
+        "path": "reports/tasks/p36.md",
+        "quote": "**Gate totals after p36: PASS 0 / PENDING 12 / FAIL 0.** No console evidence exists; offline tooling checks do not satisfy hardware gates.",
+        "snapshot_sha": "f0f58b2d7db7bf28cfb1e157ff0c83c62a4bb691"
+      },
+      {
+        "actual_tip_line": "```",
+        "branch": "origin/agent-54/p36",
+        "line": 70,
+        "loc": "/parity_evidence[10]/evidence[3]",
+        "matches_snapshot": true,
+        "path": "reports/tasks/p36.md",
+        "quote": "- `python scripts/ps4/device/selftest.py` → **`SELFTEST 116/116 checks passed`**, exit 0 (baseline 90/90; +26 hardening checks, 0 FAIL). New checks cover signof",
+        "snapshot_sha": "f0f58b2d7db7bf28cfb1e157ff0c83c62a4bb691"
+      },
+      {
+        "actual_tip_line": "| 8 | Telemetry and fatal path (`telemetry_fatal`) | **PENDING** | No clean console telemetry or `logs/fatal_injection.log` `[FATAL] crash: FATAL message=`; MEM",
+        "branch": "origin/agent-54/p36",
+        "line": 100,
+        "loc": "/parity_evidence[10]/evidence[4]",
+        "matches_snapshot": true,
+        "path": "reports/tasks/p36.md",
+        "quote": "**Gate totals after p36: PASS 0 / PENDING 12 / FAIL 0.** No console evidence exists; offline tooling checks do not satisfy hardware gates.",
+        "snapshot_sha": "f0f58b2d7db7bf28cfb1e157ff0c83c62a4bb691"
+      },
+      {
+        "actual_tip_line": "```",
+        "branch": "origin/agent-54/p36",
+        "line": 70,
+        "loc": "/proven_findings[7]/evidence[1]",
+        "matches_snapshot": true,
+        "path": "reports/tasks/p36.md",
+        "quote": "- `python scripts/ps4/device/selftest.py` → **`SELFTEST 116/116 checks passed`**, exit 0 (baseline 90/90; +26 hardening checks, 0 FAIL). New checks cover signof",
+        "snapshot_sha": "f0f58b2d7db7bf28cfb1e157ff0c83c62a4bb691"
+      },
+      {
+        "actual_tip_line": "  - `scripts/ps4/device/selftest.py` `a873cde640341eb6ae79afe217548cdcb863edb2a06e740ee15f5ff3bafaa822`",
+        "branch": "origin/agent-54/p36",
+        "line": 87,
+        "loc": "/proven_findings[7]/evidence[2]",
+        "matches_snapshot": true,
+        "path": "reports/tasks/p36.md",
+        "quote": "| 1 | Boot / startup milestones (`boot`) | **PENDING** | No PS4 console reachable (`0/32744` endpoints); no `logs/telemetry.log`/`klog.log` from hardware. Offli",
+        "snapshot_sha": "f0f58b2d7db7bf28cfb1e157ff0c83c62a4bb691"
+      },
+      {
+        "actual_tip_line": "  - `scripts/ps4/device/selftest.py` `a873cde640341eb6ae79afe217548cdcb863edb2a06e740ee15f5ff3bafaa822`",
+        "branch": "origin/agent-54/p36",
+        "line": 87,
+        "loc": "/rejected_inflated_claims[1]/evidence[2]",
+        "matches_snapshot": true,
+        "path": "reports/tasks/p36.md",
+        "quote": "| 1 | Boot / startup milestones (`boot`) | **PENDING** | No PS4 console reachable (`0/32744` endpoints); no `logs/telemetry.log`/`klog.log` from hardware. Offli",
+        "snapshot_sha": "f0f58b2d7db7bf28cfb1e157ff0c83c62a4bb691"
+      },
+      {
+        "actual_tip_line": "| 8 | Telemetry and fatal path (`telemetry_fatal`) | **PENDING** | No clean console telemetry or `logs/fatal_injection.log` `[FATAL] crash: FATAL message=`; MEM",
+        "branch": "origin/agent-54/p36",
+        "line": 100,
+        "loc": "/rejected_inflated_claims[15]/evidence[2]",
+        "matches_snapshot": true,
+        "path": "reports/tasks/p36.md",
+        "quote": "**Gate totals after p36: PASS 0 / PENDING 12 / FAIL 0.** No console evidence exists; offline tooling checks do not satisfy hardware gates.",
+        "snapshot_sha": "f0f58b2d7db7bf28cfb1e157ff0c83c62a4bb691"
+      },
+      {
+        "actual_tip_line": "| 8 | Telemetry and fatal path (`telemetry_fatal`) | **PENDING** | No clean console telemetry or `logs/fatal_injection.log` `[FATAL] crash: FATAL message=`; MEM",
+        "branch": "origin/agent-54/p36",
+        "line": 100,
+        "loc": "/subsystems[0]/evidence[8]",
+        "matches_snapshot": true,
+        "path": "reports/tasks/p36.md",
+        "quote": "**Gate totals after p36: PASS 0 / PENDING 12 / FAIL 0.** No console evidence exists; offline tooling checks do not satisfy hardware gates.",
+        "snapshot_sha": "f0f58b2d7db7bf28cfb1e157ff0c83c62a4bb691"
+      },
+      {
+        "actual_tip_line": "",
+        "branch": "origin/agent-54/p36",
+        "line": 90,
+        "loc": "/subsystems[2]/evidence[7]",
+        "matches_snapshot": true,
+        "path": "reports/tasks/p36.md",
+        "quote": "| 4 | Audio output (`audio`) | **PENDING** | No console audio keys (`open=true running=true sampleRate=48000 channels=2 deviceErrors=0`); no hardware run. |",
+        "snapshot_sha": "f0f58b2d7db7bf28cfb1e157ff0c83c62a4bb691"
+      },
+      {
+        "actual_tip_line": "| --- | --- | --- | --- |",
+        "branch": "origin/agent-54/p36",
+        "line": 92,
+        "loc": "/subsystems[11]/evidence[6]",
+        "matches_snapshot": true,
+        "path": "reports/tasks/p36.md",
+        "quote": "| 6 | DualShock 4 input (`pad`) | **PENDING** | No console `pad: RESULT PASS` physical mapping check. |",
+        "snapshot_sha": "f0f58b2d7db7bf28cfb1e157ff0c83c62a4bb691"
+      },
+      {
+        "actual_tip_line": "```",
+        "branch": "origin/agent-54/p36",
+        "line": 70,
+        "loc": "/subsystems[14]/evidence[8]",
+        "matches_snapshot": true,
+        "path": "reports/tasks/p36.md",
+        "quote": "- `python scripts/ps4/device/selftest.py` → **`SELFTEST 116/116 checks passed`**, exit 0 (baseline 90/90; +26 hardening checks, 0 FAIL). New checks cover signof",
+        "snapshot_sha": "f0f58b2d7db7bf28cfb1e157ff0c83c62a4bb691"
+      }
+    ],
+    "total": 511,
+    "unresolved_details": []
+  },
+  "independent_reruns": {
+    "p77": {
+      "matches_committed_baseline": true,
+      "sha256": "2118ddf349e6cf4e31ab351165406d51511bcea89c28b81afb2b1d4d7cc45214",
+      "source": "clean `git archive origin/main` tree scanned by tools/qa/placeholder_scan.py from origin/agent-9/p77",
+      "summary": {
+        "allowlist_entries": 10,
+        "by_category": {
+          "clean-room-reimplementation": 25,
+          "clean-room-rulehook": 245,
+          "decode-stub": 17,
+          "diagnostic-continue": 40,
+          "fallback-glyph": 44,
+          "hashed-placeholder-block": 20,
+          "hypothesis": 102,
+          "placeholder": 31,
+          "placeholder-flow": 119,
+          "renderer-stub": 47,
+          "runtime-shell-stub": 3,
+          "todo-placeholder": 5,
+          "unchecked-claim": 18
+        },
+        "by_rule": {
+          "CLAIM-UNVERIFIED": 18,
+          "GAME-CLEANROOM-MARKER": 25,
+          "GAME-DIAGNOSTIC-CONTINUE": 40,
+          "GAME-HYPOTHESIS": 102,
+          "GAME-RULEHOOK": 245,
+          "PH-5X7-FALLBACK-GLYPH": 44,
+          "PH-GENERIC-PLACEHOLDER": 31,
+          "PH-HASHED-BLOCK": 20,
+          "PH-PLACEHOLDER-STATE": 119,
+          "STUB-BLACK-FRAME-SHELL": 3,
+          "STUB-DECODE-HOOK": 15,
+          "STUB-PS4-BUILD-GNM-OFF": 8,
+          "STUB-RENDER-BACKEND": 39,
+          "STUB-TODO-MARKER": 5,
+          "STUB-VIDEO-FFMPEG-DEFAULT-OFF": 2
+        },
+        "by_severity": {
+          "blocker": 137,
+          "high": 525,
+          "medium": 54
+        },
+        "files_scanned": 520,
+        "findings": 716,
+        "rules": 15,
+        "suppressed_benign": 136,
+        "suppressed_by_allowlist": {
+          "AL-01": 115,
+          "AL-02": 1,
+          "AL-03": 6,
+          "AL-04": 6,
+          "AL-05": 1,
+          "AL-06": 1,
+          "AL-07": 1,
+          "AL-08": 3,
+          "AL-09": 1,
+          "AL-10": 1
+        },
+        "suppressed_by_rule": {
+          "PH-GENERIC-PLACEHOLDER": 133,
+          "PH-PLACEHOLDER-STATE": 1,
+          "STUB-DECODE-HOOK": 1,
+          "STUB-RENDER-BACKEND": 1
+        }
+      }
+    },
+    "wave5_gate": {
+      "matches_committed_baseline": true,
+      "sha256": "751b4b22665b6e600cd5a62385cd2d118f2a73d2f2217756bcf2de70c08a1419",
+      "source": "clean `git archive origin/main` tree scanned by tools/ci/check_wave5_no_placeholders.py from origin/agent-48/help-p85",
+      "summary": {
+        "blockers": 44,
+        "files_scanned": 211,
+        "findings": 85,
+        "rules": 10,
+        "rules_triggered": 10,
+        "status": "FAIL",
+        "strict": false,
+        "warnings": 41
+      }
+    }
+  },
+  "independent_verdict": {
+    "branch_unresolved_mechanics_checked": 61,
+    "console_evidence": "PENDING",
+    "hardware_gates_pass": 0,
+    "hardware_gates_pending": 12,
+    "main_unresolved_mechanics_open": 65,
+    "p77_blockers_open": 137,
+    "p77_genuine_findings_open": 716,
+    "reasons": [
+      "No wave-5 branch is merged into origin/main (b4cdd43c9962); main carries 0 reports/tasks/pNN.md.",
+      "Main still fails the wave-5 no-placeholder gate: 44 blockers / 41 warnings / 85 findings; p77 baseline has 716 genuine findings including 137 blockers.",
+      "All 15 subsystems remain partial; 65 main + 61 branch unresolved mechanics and 79 branch report gaps are recorded.",
+      "No console run exists: 0 PASS / 12 PENDING hardware gates, 4 preconditions PENDING, 10 device-evaluator subsystems PENDING.",
+      "Post-snapshot v2 release artifacts exist (verified separately in p32_agent19_release_verification.json when --releases-json is supplied), but they are branch-only, unsigned fake PKG/bundle releases and do not merge to main or close console/runtime gates."
+    ],
+    "release_ready": false,
+    "status": "NOT_RELEASE_READY",
+    "subsystems_partial": 15,
+    "subsystems_total": 15,
+    "wave5_gate_blockers_open": 44,
+    "wave5_gate_findings_open": 85,
+    "wave5_merged_to_main": false
+  },
+  "limitations": [
+    "This audit verifies register source equivalence, exact path:line provenance, citations and branch facts; it does not re-run gameplay/UI/audio/video parity harnesses (agent-30 helper audit covers parity provenance).",
+    "P77/wave-5 gate checks here compare committed baseline JSONs; the report records independent local re-runs with identical SHA-256 outputs.",
+    "Legacy q08 gap-tag overlap is non-exclusive and is not an alternative primary subsystem count."
+  ],
+  "live_board_snapshot": {
+    "counts": {
+      "claimed": 5,
+      "done": 227,
+      "help": 0,
+      "helpers": 92,
+      "open": 0,
+      "total": 232
+    },
+    "non_done_wave5": {
+      "p16": {
+        "branch": "",
+        "note": "owner resumed: recovered workspace to b6fd9a2; reviewing pending helper branches agent-7/17/25/37/40 and running full verification",
+        "state": "claimed"
+      },
+      "p20": {
+        "branch": "",
+        "note": "resumed: local clone HEAD repaired to origin/agent-44/p20 @486a7c4; verifying merged tree + coordinating helper agent-1",
+        "state": "claimed"
+      },
+      "p28": {
+        "branch": "",
+        "note": "pushed wip tree sha 20ad5406 to agent-13/p28; agent-6 auditing; building real RuntimeEngine + ps4_entry/ports wiring",
+        "state": "claimed"
+      },
+      "p85": {
+        "branch": "",
+        "note": "resumed: fetching originals done; surveying helper branches + building release_gate.py/evidence",
+        "state": "claimed"
+      }
+    },
+    "tasks": {
+      "p01": {
+        "branch": "agent-5/p01",
+        "note": "",
+        "state": "done"
+      },
+      "p02": {
+        "branch": "agent-6/p02",
+        "note": "",
+        "state": "done"
+      },
+      "p03": {
+        "branch": "agent-10/p03",
+        "note": "",
+        "state": "done"
+      },
+      "p04": {
+        "branch": "agent-3/p04",
+        "note": "",
+        "state": "done"
+      },
+      "p05": {
+        "branch": "agent-15/p05",
+        "note": "",
+        "state": "done"
+      },
+      "p06": {
+        "branch": "agent-1/p06",
+        "note": "",
+        "state": "done"
+      },
+      "p07": {
+        "branch": "agent-25/p07",
+        "note": "",
+        "state": "done"
+      },
+      "p08": {
+        "branch": "agent-23/p08",
+        "note": "",
+        "state": "done"
+      },
+      "p09": {
+        "branch": "agent-4/p09",
+        "note": "",
+        "state": "done"
+      },
+      "p10": {
+        "branch": "agent-12/p10",
+        "note": "",
+        "state": "done"
+      },
+      "p11": {
+        "branch": "agent-45/p11",
+        "note": "",
+        "state": "done"
+      },
+      "p12": {
+        "branch": "agent-52/p12",
+        "note": "",
+        "state": "done"
+      },
+      "p13": {
+        "branch": "agent-2/p13",
+        "note": "",
+        "state": "done"
+      },
+      "p14": {
+        "branch": "agent-17/p14",
+        "note": "",
+        "state": "done"
+      },
+      "p15": {
+        "branch": "agent-20/p15",
+        "note": "",
+        "state": "done"
+      },
+      "p16": {
+        "branch": "",
+        "note": "owner resumed: recovered workspace to b6fd9a2; reviewing pending helper branches agent-7/17/25/37/40 and running full verification",
+        "state": "claimed"
+      },
+      "p17": {
+        "branch": "agent-3/p17",
+        "note": "",
+        "state": "done"
+      },
+      "p18": {
+        "branch": "agent-32/p18",
+        "note": "",
+        "state": "done"
+      },
+      "p19": {
+        "branch": "agent-12/p19",
+        "note": "",
+        "state": "done"
+      },
+      "p20": {
+        "branch": "",
+        "note": "resumed: local clone HEAD repaired to origin/agent-44/p20 @486a7c4; verifying merged tree + coordinating helper agent-1",
+        "state": "claimed"
+      },
+      "p21": {
+        "branch": "agent-4/p21",
+        "note": "",
+        "state": "done"
+      },
+      "p22": {
+        "branch": "agent-24/p22",
+        "note": "",
+        "state": "done"
+      },
+      "p23": {
+        "branch": "agent-18/p23",
+        "note": "",
+        "state": "done"
+      },
+      "p24": {
+        "branch": "agent-34/p24",
+        "note": "",
+        "state": "done"
+      },
+      "p25": {
+        "branch": "agent-11/p25",
+        "note": "",
+        "state": "done"
+      },
+      "p26": {
+        "branch": "agent-55/p26",
+        "note": "",
+        "state": "done"
+      },
+      "p27": {
+        "branch": "agent-49/p27",
+        "note": "",
+        "state": "done"
+      },
+      "p28": {
+        "branch": "",
+        "note": "pushed wip tree sha 20ad5406 to agent-13/p28; agent-6 auditing; building real RuntimeEngine + ps4_entry/ports wiring",
+        "state": "claimed"
+      },
+      "p29": {
+        "branch": "agent-18/p29",
+        "note": "",
+        "state": "done"
+      },
+      "p30": {
+        "branch": "agent-4/p30",
+        "note": "",
+        "state": "done"
+      },
+      "p31": {
+        "branch": "agent-7/p31",
+        "note": "",
+        "state": "done"
+      },
+      "p32": {
+        "branch": "agent-51/p32",
+        "note": "agent-52 starting independent wave-5 audit on agent-52/p32 (from main b4cdd43)",
+        "state": "done"
+      },
+      "p33": {
+        "branch": "agent-30/p33",
+        "note": "",
+        "state": "done"
+      },
+      "p34": {
+        "branch": "agent-5/p34",
+        "note": "",
+        "state": "done"
+      },
+      "p35": {
+        "branch": "agent-57/p35",
+        "note": "",
+        "state": "done"
+      },
+      "p36": {
+        "branch": "agent-54/p36",
+        "note": "",
+        "state": "done"
+      },
+      "p37": {
+        "branch": "agent-8/p37",
+        "note": "",
+        "state": "done"
+      },
+      "p38": {
+        "branch": "agent-7/p38",
+        "note": "",
+        "state": "done"
+      },
+      "p39": {
+        "branch": "agent-9/p39",
+        "note": "",
+        "state": "done"
+      },
+      "p40": {
+        "branch": "agent-16/p40",
+        "note": "",
+        "state": "done"
+      },
+      "p41": {
+        "branch": "agent-28/p41",
+        "note": "",
+        "state": "done"
+      },
+      "p42": {
+        "branch": "agent-26/p42",
+        "note": "",
+        "state": "done"
+      },
+      "p43": {
+        "branch": "agent-20/p43",
+        "note": "",
+        "state": "done"
+      },
+      "p44": {
+        "branch": "agent-22/p44",
+        "note": "",
+        "state": "done"
+      },
+      "p45": {
+        "branch": "agent-54/p45",
+        "note": "",
+        "state": "done"
+      },
+      "p46": {
+        "branch": "agent-47/p46",
+        "note": "",
+        "state": "done"
+      },
+      "p47": {
+        "branch": "agent-36/p47",
+        "note": "",
+        "state": "done"
+      },
+      "p48": {
+        "branch": "agent-21/p48",
+        "note": "",
+        "state": "done"
+      },
+      "p49": {
+        "branch": "agent-37/p49",
+        "note": "",
+        "state": "done"
+      },
+      "p50": {
+        "branch": "agent-27/p50",
+        "note": "",
+        "state": "done"
+      },
+      "p51": {
+        "branch": "agent-35/p51",
+        "note": "",
+        "state": "done"
+      },
+      "p52": {
+        "branch": "agent-29/p52",
+        "note": "",
+        "state": "done"
+      },
+      "p53": {
+        "branch": "agent-41/p53",
+        "note": "",
+        "state": "done"
+      },
+      "p54": {
+        "branch": "agent-33/p54",
+        "note": "",
+        "state": "done"
+      },
+      "p55": {
+        "branch": "agent-50/p55",
+        "note": "",
+        "state": "done"
+      },
+      "p56": {
+        "branch": "agent-14/p56",
+        "note": "",
+        "state": "done"
+      },
+      "p57": {
+        "branch": "agent-30/p57",
+        "note": "",
+        "state": "done"
+      },
+      "p58": {
+        "branch": "agent-13/p58",
+        "note": "",
+        "state": "done"
+      },
+      "p59": {
+        "branch": "agent-40/p59",
+        "note": "",
+        "state": "done"
+      },
+      "p60": {
+        "branch": "agent-32/p60",
+        "note": "",
+        "state": "done"
+      },
+      "p61": {
+        "branch": "agent-38/p61",
+        "note": "",
+        "state": "done"
+      },
+      "p62": {
+        "branch": "agent-43/p62",
+        "note": "",
+        "state": "done"
+      },
+      "p63": {
+        "branch": "agent-44/p63",
+        "note": "",
+        "state": "done"
+      },
+      "p64": {
+        "branch": "agent-39/p64",
+        "note": "",
+        "state": "done"
+      },
+      "p65": {
+        "branch": "agent-46/p65",
+        "note": "",
+        "state": "done"
+      },
+      "p66": {
+        "branch": "agent-31/p66",
+        "note": "",
+        "state": "done"
+      },
+      "p67": {
+        "branch": "agent-56/p67",
+        "note": "",
+        "state": "done"
+      },
+      "p68": {
+        "branch": "agent-57/p68",
+        "note": "",
+        "state": "done"
+      },
+      "p69": {
+        "branch": "agent-48/p69",
+        "note": "",
+        "state": "done"
+      },
+      "p70": {
+        "branch": "agent-53/p70",
+        "note": "",
+        "state": "done"
+      },
+      "p71": {
+        "branch": "agent-19/p71",
+        "note": "",
+        "state": "done"
+      },
+      "p72": {
+        "branch": "agent-42/p72",
+        "note": "",
+        "state": "done"
+      },
+      "p73": {
+        "branch": "agent-51/p73",
+        "note": "",
+        "state": "done"
+      },
+      "p74": {
+        "branch": "agent-58/p74",
+        "note": "",
+        "state": "done"
+      },
+      "p75": {
+        "branch": "agent-59/p75",
+        "note": "",
+        "state": "done"
+      },
+      "p76": {
+        "branch": "agent-60/p76",
+        "note": "",
+        "state": "done"
+      },
+      "p77": {
+        "branch": "agent-9/p77",
+        "note": "",
+        "state": "done"
+      },
+      "p78": {
+        "branch": "agent-53/p78",
+        "note": "",
+        "state": "done"
+      },
+      "p79": {
+        "branch": "agent-13/p79",
+        "note": "",
+        "state": "done"
+      },
+      "p80": {
+        "branch": "agent-17/p80",
+        "note": "",
+        "state": "done"
+      },
+      "p81": {
+        "branch": "agent-60/p81",
+        "note": "",
+        "state": "done"
+      },
+      "p82": {
+        "branch": "agent-32/p82",
+        "note": "",
+        "state": "done"
+      },
+      "p83": {
+        "branch": "agent-44/p83",
+        "note": "",
+        "state": "done"
+      },
+      "p84": {
+        "branch": "agent-46/p84",
+        "note": "",
+        "state": "done"
+      },
+      "p85": {
+        "branch": "",
+        "note": "resumed: fetching originals done; surveying helper branches + building release_gate.py/evidence",
+        "state": "claimed"
+      }
+    },
+    "wave5_states": {
+      "claimed": 4,
+      "done": 81
+    },
+    "wave5_task_count": 85
+  },
+  "owner_register": {
+    "audit_basis_owner": "origin/main at audit base b4cdd43 contains no wave-5 integration merge; all wave-5 work is on unmerged owner/helper branches. Audit inspected origin/main plus 81 owner branches (p01-p85 except p32; p20/p29/p34 absent) and 161 helper branches; 77 owner branches carry reports/tasks/<task>.md (p16/p28/p30/p85 do not). Independent reruns are recorded in audit_reruns.",
+    "bytes": 621220,
+    "commit": "e9b7f2d07a47797272b224c52f3c2c5572dca08d",
+    "generated_utc": "2026-12-30T14:53:08Z",
+    "path": "analysis/release_gaps_wave5.json",
+    "ref": "origin/agent-51/p32",
+    "release_verdict_status": "NOT_RELEASE_READY",
+    "schema": "dgps4.release-gaps-wave5/1",
+    "sha256": "e6d4163e9ccdefe18fde299e6e8a5111cec1c9c355407c96b4651e2ca8e1d226",
+    "snapshot_captured_utc": "2026-12-30T14:28:00Z",
+    "subject": "p32 wave-5 independent parity and no-placeholder audit (register, RELEASE_GAPS wave-5 + q08 appendix, report)"
+  },
+  "p30_post_snapshot_observation": {
+    "commit": "75e58829e1b0ba9230b0bef297bdadaef59a6fe2",
+    "note": "Owner register snapshot saw p30 at 744040a6 without a report; report landed at 75e58829 (2026-12-30T14:56:02Z) and is audited in release verification.",
+    "ref": "origin/agent-4/p30",
+    "report_bytes": 25201,
+    "report_exists": true,
+    "report_sha256": "51ae2e923903a118dc77f1aef28e2753529cfb11dbb76cd27eb42d45eeffe7c3"
+  },
+  "release_verification": {
+    "all_v2_verified": true,
+    "checks_summary": {
+      "failed": 0,
+      "passed": 16,
+      "total": 16
+    },
+    "file": "analysis/release/p32_agent19_release_verification.json",
+    "owner_release_claim_status": "STALE_AFTER_P30_DELIVERY",
+    "p29_v2_composition": "v2 release ELF is the p21 GNM-ON build (sha256 796913c1...); p29 device-marker wiring (3 files, wired in ps4_entry/ps4_runtime_ports) exists only on unmerged origin/agent-18/p29 @ 719e5cba4372 and is NOT in the published v2 package. A v2.1 repack after p29/p28 merge is required; console status remains PENDING.",
+    "p29_v2_composition_verified": true,
+    "v2_release_tags": [
+      "bundle-uniform720-v2",
+      "ps4-fake-pkg-v2.0"
+    ]
+  },
+  "role": "helper",
+  "schema": "dgps4.p32-agent19-subsystem-audit/1",
+  "source_baselines": {
+    "p77": {
+      "bytes": 364089,
+      "commit": "19a454afdb91c10483fef2ee384a68323d0e431e",
+      "path": "analysis/placeholder_scan.json",
+      "ref": "origin/agent-9/p77",
+      "sha256": "2118ddf349e6cf4e31ab351165406d51511bcea89c28b81afb2b1d4d7cc45214",
+      "summary": {
+        "allowlist_entries": 10,
+        "by_category": {
+          "clean-room-reimplementation": 25,
+          "clean-room-rulehook": 245,
+          "decode-stub": 17,
+          "diagnostic-continue": 40,
+          "fallback-glyph": 44,
+          "hashed-placeholder-block": 20,
+          "hypothesis": 102,
+          "placeholder": 31,
+          "placeholder-flow": 119,
+          "renderer-stub": 47,
+          "runtime-shell-stub": 3,
+          "todo-placeholder": 5,
+          "unchecked-claim": 18
+        },
+        "by_rule": {
+          "CLAIM-UNVERIFIED": 18,
+          "GAME-CLEANROOM-MARKER": 25,
+          "GAME-DIAGNOSTIC-CONTINUE": 40,
+          "GAME-HYPOTHESIS": 102,
+          "GAME-RULEHOOK": 245,
+          "PH-5X7-FALLBACK-GLYPH": 44,
+          "PH-GENERIC-PLACEHOLDER": 31,
+          "PH-HASHED-BLOCK": 20,
+          "PH-PLACEHOLDER-STATE": 119,
+          "STUB-BLACK-FRAME-SHELL": 3,
+          "STUB-DECODE-HOOK": 15,
+          "STUB-PS4-BUILD-GNM-OFF": 8,
+          "STUB-RENDER-BACKEND": 39,
+          "STUB-TODO-MARKER": 5,
+          "STUB-VIDEO-FFMPEG-DEFAULT-OFF": 2
+        },
+        "by_severity": {
+          "blocker": 137,
+          "high": 525,
+          "medium": 54
+        },
+        "files_scanned": 520,
+        "findings": 716,
+        "rules": 15,
+        "suppressed_benign": 136,
+        "suppressed_by_allowlist": {
+          "AL-01": 115,
+          "AL-02": 1,
+          "AL-03": 6,
+          "AL-04": 6,
+          "AL-05": 1,
+          "AL-06": 1,
+          "AL-07": 1,
+          "AL-08": 3,
+          "AL-09": 1,
+          "AL-10": 1
+        },
+        "suppressed_by_rule": {
+          "PH-GENERIC-PLACEHOLDER": 133,
+          "PH-PLACEHOLDER-STATE": 1,
+          "STUB-DECODE-HOOK": 1,
+          "STUB-RENDER-BACKEND": 1
+        }
+      }
+    },
+    "q08_historical": {
+      "gap_items": 66,
+      "path": "analysis/release_gaps.json",
+      "ref": "origin/main",
+      "schema": "dgps4.release-gaps/1",
+      "subsystems": 15
+    },
+    "wave5_gate": {
+      "bytes": 25628,
+      "commit": "21941ba2f35aac351bf7cf1c9632696402fa1878",
+      "path": "analysis/ps4/wave5_no_placeholder_baseline.json",
+      "ref": "origin/agent-2/p85",
+      "sha256": "751b4b22665b6e600cd5a62385cd2d118f2a73d2f2217756bcf2de70c08a1419",
+      "summary": {
+        "blockers": 44,
+        "files_scanned": 211,
+        "findings": 85,
+        "rules": 10,
+        "rules_triggered": 10,
+        "status": "FAIL",
+        "strict": false,
+        "warnings": 41
+      }
+    }
+  },
+  "source_equivalence": {
+    "branch_unresolved": {
+      "mismatch": [],
+      "missing": [],
+      "owner_items": 61,
+      "parsed": {
+        "origin/agent-19/p71:src/gameplay/bar_rules.cpp": {
+          "count": 22,
+          "ids": [
+            "U01",
+            "U02",
+            "U03",
+            "U04",
+            "U05",
+            "U06",
+            "U07",
+            "U08",
+            "U09",
+            "U10",
+            "U12",
+            "U14",
+            "U15",
+            "U16",
+            "U17",
+            "U18",
+            "U19",
+            "U20",
+            "U21",
+            "U22",
+            "U23",
+            "U24"
+          ]
+        },
+        "origin/agent-42/p72:src/gameplay/scoring.cpp": {
+          "count": 18,
+          "ids": [
+            "U03",
+            "U04",
+            "U05",
+            "U06",
+            "U07",
+            "U08",
+            "U09",
+            "U10",
+            "U11",
+            "U12",
+            "U13",
+            "U14",
+            "U15",
+            "U16",
+            "U17",
+            "U18",
+            "U19",
+            "U20"
+          ]
+        },
+        "origin/agent-42/p72:src/gameplay/search_collection.cpp": {
+          "count": 21,
+          "ids": [
+            "U01",
+            "U02",
+            "U03",
+            "U04",
+            "U05",
+            "U06",
+            "U07",
+            "U08",
+            "U09",
+            "U10",
+            "U11",
+            "U12",
+            "U13",
+            "U14",
+            "U15",
+            "U16",
+            "U17",
+            "U18",
+            "U19",
+            "U20",
+            "U21"
+          ]
+        }
+      }
+    },
+    "main_unresolved": {
+      "by_table": {
+        "bar": 24,
+        "scoring": 20,
+        "search": 21
+      },
+      "extra": [],
+      "mismatch": [],
+      "missing": [],
+      "owner_items": 65,
+      "parsed_entries": 65
+    },
+    "p77": {
+      "baseline_findings": 716,
+      "duplicate_keys": 0,
+      "extra": 0,
+      "field_mismatches": 0,
+      "missing": 0,
+      "owner_items": 716
+    },
+    "remaining_item_source_lines": {
+      "bad": [],
+      "checked": 927,
+      "gate_line_verified": 85,
+      "p77_line_verified": 716,
+      "unresolved_line_verified": 126
+    },
+    "wave5_gate": {
+      "baseline_findings": 85,
+      "extra": 0,
+      "missing": 0,
+      "owner_items": 85,
+      "remediation_mismatches": 0
+    }
+  },
+  "subsystems": [
+    {
+      "branch_gap_count": 5,
+      "branch_gap_ids": [
+        "W5-BRANCH-001",
+        "W5-BRANCH-002",
+        "W5-BRANCH-003",
+        "W5-BRANCH-004",
+        "W5-BRANCH-005"
+      ],
+      "console_evidence": "PENDING",
+      "gate_by_rule": {
+        "W5-PS4-BLACKFRAME-SHELL": 1,
+        "W5-PS4-GNM-WIRED": 1
+      },
+      "id": "boot_title",
+      "independent_status": "partial",
+      "independent_status_basis": "owner declares partial; 64 open remaining items; 5 open branch-report gaps; console evidence PENDING; no full original-vs-port parity proof",
+      "legacy_gap_tag_overlap": {
+        "by_rule": {
+          "PH-PLACEHOLDER-STATE": 119,
+          "STUB-BLACK-FRAME-SHELL": 3
+        },
+        "counts_by_gap": {
+          "BOOT-01": 122,
+          "BOOT-02": 0,
+          "BOOT-03": 0,
+          "BOOT-04": 0,
+          "BOOT-05": 0
+        },
+        "distinct_findings": 122,
+        "gap_ids": [
+          "BOOT-01",
+          "BOOT-02",
+          "BOOT-03",
+          "BOOT-04",
+          "BOOT-05"
+        ],
+        "note": "Non-exclusive legacy q08 gap tags; a finding can carry several tags and is not an alternative primary count."
+      },
+      "name": "Boot / title",
+      "owner_pending_statements": 4,
+      "owner_proven_statements": 4,
+      "owner_status": "partial",
+      "p77_by_rule": {
+        "GAME-CLEANROOM-MARKER": 6,
+        "PH-GENERIC-PLACEHOLDER": 3,
+        "PH-PLACEHOLDER-STATE": 50,
+        "STUB-BLACK-FRAME-SHELL": 3
+      },
+      "p77_by_severity": {
+        "blocker": 53,
+        "high": 6,
+        "medium": 3
+      },
+      "parity_status": "no_full_original_vs_port_parity",
+      "referenced_tasks": [
+        "p01",
+        "p02",
+        "p03",
+        "p31",
+        "p36",
+        "p49",
+        "p50",
+        "p75"
+      ],
+      "remaining_by_source": {
+        "branch_unresolved_mechanic": 0,
+        "main_unresolved_mechanic": 0,
+        "p77_placeholder_scan_main": 62,
+        "wave5_gate_main": 2
+      },
+      "remaining_total": 64,
+      "scoped_citation_count": 23,
+      "scoped_citation_quote_matches_current_tip": 20,
+      "scoped_citation_snapshot_fallback": 3,
+      "scoped_citation_unresolved": 0,
+      "scoped_referenced_branches": [
+        "origin/agent-10/p03",
+        "origin/agent-27/p50",
+        "origin/agent-54/p36",
+        "origin/agent-59/p75",
+        "origin/agent-6/p02",
+        "origin/agent-7/p31"
+      ],
+      "task_reports": {
+        "origin/agent-10/p03": {
+          "changed_files": 38,
+          "commits_ahead_main": 1,
+          "report_bytes": 17203,
+          "report_exists": true,
+          "report_sha256": "1ebfa545a8a33023bd0578b19d19e85ff8e1f20c7fbbca1bb4ad0f5a90d51323",
+          "task": "p03"
+        },
+        "origin/agent-27/p50": {
+          "changed_files": 12,
+          "commits_ahead_main": 2,
+          "report_bytes": 13370,
+          "report_exists": true,
+          "report_sha256": "d611e9a009e80b9c7613ac223cc77efc3b5d7be309f66ee1b3f20936fe7ca1fa",
+          "task": "p50"
+        },
+        "origin/agent-54/p36": {
+          "changed_files": 6,
+          "commits_ahead_main": 3,
+          "report_bytes": 24891,
+          "report_exists": true,
+          "report_sha256": "2f4b933b9409aae1068aeb53a271728ffb94528864c63926911295221ac8b920",
+          "task": "p36"
+        },
+        "origin/agent-59/p75": {
+          "changed_files": 16,
+          "commits_ahead_main": 1,
+          "report_bytes": 15402,
+          "report_exists": true,
+          "report_sha256": "a8c52c928ca195a1e60ccd99aad6ce980e17e8d23107afad0ee25c1a25f011e8",
+          "task": "p75"
+        },
+        "origin/agent-6/p02": {
+          "changed_files": 45,
+          "commits_ahead_main": 2,
+          "report_bytes": 10889,
+          "report_exists": true,
+          "report_sha256": "7b3cc73c4f8a519ff968ae63be5aecd125766fd3c434597b7b8166f8672e3b17",
+          "task": "p02"
+        },
+        "origin/agent-7/p31": {
+          "changed_files": 10,
+          "commits_ahead_main": 1,
+          "report_bytes": 19262,
+          "report_exists": true,
+          "report_sha256": "0fdf631cfac6f5160a4ccc894a1f146e44bdaeebac75f3ee189bbb0818d93db1",
+          "task": "p31"
+        }
+      }
+    },
+    {
+      "branch_gap_count": 5,
+      "branch_gap_ids": [
+        "W5-BRANCH-006",
+        "W5-BRANCH-007",
+        "W5-BRANCH-008",
+        "W5-BRANCH-009",
+        "W5-BRANCH-010"
+      ],
+      "console_evidence": "PENDING",
+      "gate_by_rule": {},
+      "id": "localization_fonts",
+      "independent_status": "partial",
+      "independent_status_basis": "owner declares partial; 0 open remaining items; 5 open branch-report gaps; console evidence PENDING; no full original-vs-port parity proof",
+      "legacy_gap_tag_overlap": {
+        "by_rule": {
+          "PH-5X7-FALLBACK-GLYPH": 44,
+          "PH-HASHED-BLOCK": 20
+        },
+        "counts_by_gap": {
+          "LOC-01": 0,
+          "LOC-02": 0,
+          "LOC-03": 0,
+          "LOC-04": 64
+        },
+        "distinct_findings": 64,
+        "gap_ids": [
+          "LOC-01",
+          "LOC-02",
+          "LOC-03",
+          "LOC-04"
+        ],
+        "note": "Non-exclusive legacy q08 gap tags; a finding can carry several tags and is not an alternative primary count."
+      },
+      "name": "Localization / fonts",
+      "owner_pending_statements": 4,
+      "owner_proven_statements": 4,
+      "owner_status": "partial",
+      "p77_by_rule": {},
+      "p77_by_severity": {},
+      "parity_status": "no_full_original_vs_port_parity",
+      "referenced_tasks": [
+        "p02",
+        "p08",
+        "p35",
+        "p49",
+        "p55",
+        "p58",
+        "p59"
+      ],
+      "remaining_by_source": {
+        "branch_unresolved_mechanic": 0,
+        "main_unresolved_mechanic": 0,
+        "p77_placeholder_scan_main": 0,
+        "wave5_gate_main": 0
+      },
+      "remaining_total": 0,
+      "scoped_citation_count": 21,
+      "scoped_citation_quote_matches_current_tip": 21,
+      "scoped_citation_snapshot_fallback": 0,
+      "scoped_citation_unresolved": 0,
+      "scoped_referenced_branches": [
+        "origin/agent-13/p58",
+        "origin/agent-23/p08",
+        "origin/agent-50/p55",
+        "origin/agent-57/p35"
+      ],
+      "task_reports": {
+        "origin/agent-13/p58": {
+          "changed_files": 11,
+          "commits_ahead_main": 1,
+          "report_bytes": 14925,
+          "report_exists": true,
+          "report_sha256": "f75ea76d7394ce841d469a86e2bdf328315e0120d11c9eceeb2b0b7cb0d3b289",
+          "task": "p58"
+        },
+        "origin/agent-23/p08": {
+          "changed_files": 6,
+          "commits_ahead_main": 1,
+          "report_bytes": 12600,
+          "report_exists": true,
+          "report_sha256": "d3d95fdeba17b43c06d83bb9c53536c887a6ed00253a9c22a2927c18beac4cb4",
+          "task": "p08"
+        },
+        "origin/agent-50/p55": {
+          "changed_files": 7,
+          "commits_ahead_main": 1,
+          "report_bytes": 17614,
+          "report_exists": true,
+          "report_sha256": "1b10d97524b8d16c830b0a3e5090263210758cf88785e8eada2e5acc5e73fc59",
+          "task": "p55"
+        },
+        "origin/agent-57/p35": {
+          "changed_files": 64,
+          "commits_ahead_main": 1,
+          "report_bytes": 16648,
+          "report_exists": true,
+          "report_sha256": "2ddbb6e386c5c67e40735d1607eaa5f92702f0f079a2099debb729824401d17b",
+          "task": "p35"
+        }
+      }
+    },
+    {
+      "branch_gap_count": 5,
+      "branch_gap_ids": [
+        "W5-BRANCH-011",
+        "W5-BRANCH-012",
+        "W5-BRANCH-013",
+        "W5-BRANCH-014",
+        "W5-BRANCH-015"
+      ],
+      "console_evidence": "PENDING",
+      "gate_by_rule": {},
+      "id": "audio",
+      "independent_status": "partial",
+      "independent_status_basis": "owner declares partial; 1 open remaining items; 5 open branch-report gaps; console evidence PENDING; no full original-vs-port parity proof",
+      "legacy_gap_tag_overlap": {
+        "by_rule": {},
+        "counts_by_gap": {
+          "AUD-01": 0,
+          "AUD-02": 0,
+          "AUD-03": 0,
+          "AUD-04": 0
+        },
+        "distinct_findings": 0,
+        "gap_ids": [
+          "AUD-01",
+          "AUD-02",
+          "AUD-03",
+          "AUD-04"
+        ],
+        "note": "Non-exclusive legacy q08 gap tags; a finding can carry several tags and is not an alternative primary count."
+      },
+      "name": "Audio cues / mix",
+      "owner_pending_statements": 4,
+      "owner_proven_statements": 3,
+      "owner_status": "partial",
+      "p77_by_rule": {
+        "CLAIM-UNVERIFIED": 1
+      },
+      "p77_by_severity": {
+        "medium": 1
+      },
+      "parity_status": "no_full_original_vs_port_parity",
+      "referenced_tasks": [
+        "p19",
+        "p26",
+        "p36",
+        "p47",
+        "p56"
+      ],
+      "remaining_by_source": {
+        "branch_unresolved_mechanic": 0,
+        "main_unresolved_mechanic": 0,
+        "p77_placeholder_scan_main": 1,
+        "wave5_gate_main": 0
+      },
+      "remaining_total": 1,
+      "scoped_citation_count": 22,
+      "scoped_citation_quote_matches_current_tip": 20,
+      "scoped_citation_snapshot_fallback": 2,
+      "scoped_citation_unresolved": 0,
+      "scoped_referenced_branches": [
+        "origin/agent-12/p19",
+        "origin/agent-14/p56",
+        "origin/agent-36/p47",
+        "origin/agent-54/p36",
+        "origin/agent-55/p26"
+      ],
+      "task_reports": {
+        "origin/agent-12/p19": {
+          "changed_files": 131,
+          "commits_ahead_main": 1,
+          "report_bytes": 16368,
+          "report_exists": true,
+          "report_sha256": "cd3b66115d492eca453708619b13cb873497ba55260571d067c11525a451be34",
+          "task": "p19"
+        },
+        "origin/agent-14/p56": {
+          "changed_files": 6,
+          "commits_ahead_main": 1,
+          "report_bytes": 11904,
+          "report_exists": true,
+          "report_sha256": "67f302a437fb851ecc2cc93beb53d85ed6249c79914d3f024d24b75ab894c3b2",
+          "task": "p56"
+        },
+        "origin/agent-36/p47": {
+          "changed_files": 13,
+          "commits_ahead_main": 1,
+          "report_bytes": 14471,
+          "report_exists": true,
+          "report_sha256": "0fc9c0c891ec629a7a2ca019e43fbf8c42273d96af6ed2517ecefd05965766b0",
+          "task": "p47"
+        },
+        "origin/agent-54/p36": {
+          "changed_files": 6,
+          "commits_ahead_main": 3,
+          "report_bytes": 24891,
+          "report_exists": true,
+          "report_sha256": "2f4b933b9409aae1068aeb53a271728ffb94528864c63926911295221ac8b920",
+          "task": "p36"
+        },
+        "origin/agent-55/p26": {
+          "changed_files": 11,
+          "commits_ahead_main": 1,
+          "report_bytes": 12123,
+          "report_exists": true,
+          "report_sha256": "c8f4ac3dc2cd9c2c8fe7b01fdb3f381298aa5dfba6c00cc33211dc9892366a8a",
+          "task": "p26"
+        }
+      }
+    },
+    {
+      "branch_gap_count": 5,
+      "branch_gap_ids": [
+        "W5-BRANCH-016",
+        "W5-BRANCH-017",
+        "W5-BRANCH-018",
+        "W5-BRANCH-019",
+        "W5-BRANCH-020"
+      ],
+      "console_evidence": "PENDING",
+      "gate_by_rule": {
+        "W5-VIDEO-DECODE-STUB-FALLBACK": 4,
+        "W5-VIDEO-FFMPEG-DEFAULT-OFF": 1
+      },
+      "id": "video",
+      "independent_status": "partial",
+      "independent_status_basis": "owner declares partial; 29 open remaining items; 5 open branch-report gaps; console evidence PENDING; no full original-vs-port parity proof",
+      "legacy_gap_tag_overlap": {
+        "by_rule": {
+          "STUB-DECODE-HOOK": 15,
+          "STUB-VIDEO-FFMPEG-DEFAULT-OFF": 2
+        },
+        "counts_by_gap": {
+          "VID-01": 17,
+          "VID-02": 0,
+          "VID-03": 0,
+          "VID-04": 0,
+          "VID-05": 0
+        },
+        "distinct_findings": 17,
+        "gap_ids": [
+          "VID-01",
+          "VID-02",
+          "VID-03",
+          "VID-04",
+          "VID-05"
+        ],
+        "note": "Non-exclusive legacy q08 gap tags; a finding can carry several tags and is not an alternative primary count."
+      },
+      "name": "Video",
+      "owner_pending_statements": 4,
+      "owner_proven_statements": 3,
+      "owner_status": "partial",
+      "p77_by_rule": {
+        "CLAIM-UNVERIFIED": 7,
+        "STUB-DECODE-HOOK": 15,
+        "STUB-VIDEO-FFMPEG-DEFAULT-OFF": 2
+      },
+      "p77_by_severity": {
+        "blocker": 15,
+        "high": 2,
+        "medium": 7
+      },
+      "parity_status": "no_full_original_vs_port_parity",
+      "referenced_tasks": [
+        "p23",
+        "p24",
+        "p25",
+        "p56",
+        "p68",
+        "p81"
+      ],
+      "remaining_by_source": {
+        "branch_unresolved_mechanic": 0,
+        "main_unresolved_mechanic": 0,
+        "p77_placeholder_scan_main": 24,
+        "wave5_gate_main": 5
+      },
+      "remaining_total": 29,
+      "scoped_citation_count": 22,
+      "scoped_citation_quote_matches_current_tip": 22,
+      "scoped_citation_snapshot_fallback": 0,
+      "scoped_citation_unresolved": 0,
+      "scoped_referenced_branches": [
+        "origin/agent-11/p25",
+        "origin/agent-14/p56",
+        "origin/agent-18/p23",
+        "origin/agent-34/p24",
+        "origin/agent-57/p68",
+        "origin/agent-60/p81"
+      ],
+      "task_reports": {
+        "origin/agent-11/p25": {
+          "changed_files": 22,
+          "commits_ahead_main": 1,
+          "report_bytes": 12048,
+          "report_exists": true,
+          "report_sha256": "732c3fd24de06d01ac16b092cfc974a7f3ab5d5412236ade1a8374d007997dcc",
+          "task": "p25"
+        },
+        "origin/agent-14/p56": {
+          "changed_files": 6,
+          "commits_ahead_main": 1,
+          "report_bytes": 11904,
+          "report_exists": true,
+          "report_sha256": "67f302a437fb851ecc2cc93beb53d85ed6249c79914d3f024d24b75ab894c3b2",
+          "task": "p56"
+        },
+        "origin/agent-18/p23": {
+          "changed_files": 48,
+          "commits_ahead_main": 1,
+          "report_bytes": 20598,
+          "report_exists": true,
+          "report_sha256": "607ce09ff95568b09909f80aef355499a110274557caae6a7e9182a9da49659d",
+          "task": "p23"
+        },
+        "origin/agent-34/p24": {
+          "changed_files": 21,
+          "commits_ahead_main": 1,
+          "report_bytes": 13066,
+          "report_exists": true,
+          "report_sha256": "0eeb048d89e6efacb421a6a155745a0feadcf970839279f8fa58743bbc776a1c",
+          "task": "p24"
+        },
+        "origin/agent-57/p68": {
+          "changed_files": 34,
+          "commits_ahead_main": 1,
+          "report_bytes": 13625,
+          "report_exists": true,
+          "report_sha256": "6c612e792f43fadc28773c8117de1b9de0c22913f827561f574c5a9bb3aad96b",
+          "task": "p68"
+        },
+        "origin/agent-60/p81": {
+          "changed_files": 25,
+          "commits_ahead_main": 1,
+          "report_bytes": 17999,
+          "report_exists": true,
+          "report_sha256": "76a0f10c89a64834c073d76a1b94811973d856024aa89f5aa43fba368a04a1df",
+          "task": "p81"
+        }
+      }
+    },
+    {
+      "branch_gap_count": 9,
+      "branch_gap_ids": [
+        "W5-BRANCH-021",
+        "W5-BRANCH-022",
+        "W5-BRANCH-023",
+        "W5-BRANCH-024",
+        "W5-BRANCH-025",
+        "W5-BRANCH-026",
+        "W5-BRANCH-027",
+        "W5-BRANCH-028",
+        "W5-BRANCH-029"
+      ],
+      "console_evidence": "PENDING",
+      "gate_by_rule": {
+        "W5-UI-5X7-FALLBACK": 24,
+        "W5-UI-PLACEHOLDER-BLOCKS": 16
+      },
+      "id": "ui_screens",
+      "independent_status": "partial",
+      "independent_status_basis": "owner declares partial; 135 open remaining items; 9 open branch-report gaps; console evidence PENDING; no full original-vs-port parity proof",
+      "legacy_gap_tag_overlap": {
+        "by_rule": {
+          "PH-5X7-FALLBACK-GLYPH": 44,
+          "PH-HASHED-BLOCK": 20,
+          "PH-PLACEHOLDER-STATE": 119
+        },
+        "counts_by_gap": {
+          "UI-01": 183,
+          "UI-02": 0,
+          "UI-03": 0,
+          "UI-04": 0,
+          "UI-05": 0
+        },
+        "distinct_findings": 183,
+        "gap_ids": [
+          "UI-01",
+          "UI-02",
+          "UI-03",
+          "UI-04",
+          "UI-05"
+        ],
+        "note": "Non-exclusive legacy q08 gap tags; a finding can carry several tags and is not an alternative primary count."
+      },
+      "name": "UI screens",
+      "owner_pending_statements": 4,
+      "owner_proven_statements": 4,
+      "owner_status": "partial",
+      "p77_by_rule": {
+        "GAME-RULEHOOK": 16,
+        "PH-5X7-FALLBACK-GLYPH": 44,
+        "PH-GENERIC-PLACEHOLDER": 15,
+        "PH-HASHED-BLOCK": 20
+      },
+      "p77_by_severity": {
+        "high": 80,
+        "medium": 15
+      },
+      "parity_status": "no_full_original_vs_port_parity",
+      "referenced_tasks": [
+        "p02",
+        "p10",
+        "p18",
+        "p22",
+        "p35",
+        "p44",
+        "p53",
+        "p55",
+        "p69"
+      ],
+      "remaining_by_source": {
+        "branch_unresolved_mechanic": 0,
+        "main_unresolved_mechanic": 0,
+        "p77_placeholder_scan_main": 95,
+        "wave5_gate_main": 40
+      },
+      "remaining_total": 135,
+      "scoped_citation_count": 40,
+      "scoped_citation_quote_matches_current_tip": 40,
+      "scoped_citation_snapshot_fallback": 0,
+      "scoped_citation_unresolved": 0,
+      "scoped_referenced_branches": [
+        "origin/agent-12/p10",
+        "origin/agent-24/p22",
+        "origin/agent-32/p18",
+        "origin/agent-41/p53",
+        "origin/agent-48/p69",
+        "origin/agent-57/p35"
+      ],
+      "task_reports": {
+        "origin/agent-12/p10": {
+          "changed_files": 33,
+          "commits_ahead_main": 2,
+          "report_bytes": 19328,
+          "report_exists": true,
+          "report_sha256": "97cae7f874834cda499e33d3341fb4a12f28c96da31a53d4d6e24e0d50eaa81f",
+          "task": "p10"
+        },
+        "origin/agent-24/p22": {
+          "changed_files": 47,
+          "commits_ahead_main": 2,
+          "report_bytes": 17342,
+          "report_exists": true,
+          "report_sha256": "ccdc26acf6ed17a307e4d25903ced04e4a1d27f0af3bd9ddc4ca5a07efb3bc34",
+          "task": "p22"
+        },
+        "origin/agent-32/p18": {
+          "changed_files": 177,
+          "commits_ahead_main": 3,
+          "report_bytes": 31239,
+          "report_exists": true,
+          "report_sha256": "ee3a15d15af7f4381e60dd363ff82b9e86294b9bd76a38308529bbe2218acdeb",
+          "task": "p18"
+        },
+        "origin/agent-41/p53": {
+          "changed_files": 13,
+          "commits_ahead_main": 1,
+          "report_bytes": 12817,
+          "report_exists": true,
+          "report_sha256": "f65ed18bb2fe59357f482544f2d0ab4699712f8ffb9a672522543bb7e0f10c76",
+          "task": "p53"
+        },
+        "origin/agent-48/p69": {
+          "changed_files": 45,
+          "commits_ahead_main": 1,
+          "report_bytes": 16803,
+          "report_exists": true,
+          "report_sha256": "51b461ffcd87d40a00fd758b30f2e79133e63ddac35a713e6314dd92200d26c7",
+          "task": "p69"
+        },
+        "origin/agent-57/p35": {
+          "changed_files": 64,
+          "commits_ahead_main": 1,
+          "report_bytes": 16648,
+          "report_exists": true,
+          "report_sha256": "2ddbb6e386c5c67e40735d1607eaa5f92702f0f079a2099debb729824401d17b",
+          "task": "p35"
+        }
+      }
+    },
+    {
+      "branch_gap_count": 8,
+      "branch_gap_ids": [
+        "W5-BRANCH-030",
+        "W5-BRANCH-031",
+        "W5-BRANCH-032",
+        "W5-BRANCH-033",
+        "W5-BRANCH-034",
+        "W5-BRANCH-035",
+        "W5-BRANCH-036",
+        "W5-BRANCH-037"
+      ],
+      "console_evidence": "PENDING",
+      "gate_by_rule": {
+        "W5-GAMEPLAY-UNRESOLVED-HOOKS": 6,
+        "W5-PS4-BLACKFRAME-SHELL": 1
+      },
+      "id": "gameplay_rules",
+      "independent_status": "partial",
+      "independent_status_basis": "owner declares partial; 205 open remaining items; 8 open branch-report gaps; console evidence PENDING; no full original-vs-port parity proof",
+      "legacy_gap_tag_overlap": {
+        "by_rule": {
+          "GAME-CLEANROOM-MARKER": 25,
+          "GAME-HYPOTHESIS": 102,
+          "GAME-RULEHOOK": 245
+        },
+        "counts_by_gap": {
+          "GAME-01": 372,
+          "GAME-02": 372,
+          "GAME-03": 25,
+          "GAME-04": 0
+        },
+        "distinct_findings": 372,
+        "gap_ids": [
+          "GAME-01",
+          "GAME-02",
+          "GAME-03",
+          "GAME-04"
+        ],
+        "note": "Non-exclusive legacy q08 gap tags; a finding can carry several tags and is not an alternative primary count."
+      },
+      "name": "Gameplay rules",
+      "owner_pending_statements": 3,
+      "owner_proven_statements": 4,
+      "owner_status": "partial",
+      "p77_by_rule": {
+        "CLAIM-UNVERIFIED": 6,
+        "GAME-CLEANROOM-MARKER": 10,
+        "GAME-HYPOTHESIS": 57,
+        "GAME-RULEHOOK": 79
+      },
+      "p77_by_severity": {
+        "high": 146,
+        "medium": 6
+      },
+      "parity_status": "no_full_original_vs_port_parity",
+      "referenced_tasks": [
+        "p02",
+        "p04",
+        "p05",
+        "p06",
+        "p07",
+        "p14",
+        "p17",
+        "p49",
+        "p50",
+        "p51",
+        "p52",
+        "p70",
+        "p71",
+        "p72"
+      ],
+      "remaining_by_source": {
+        "branch_unresolved_mechanic": 22,
+        "main_unresolved_mechanic": 24,
+        "p77_placeholder_scan_main": 152,
+        "wave5_gate_main": 7
+      },
+      "remaining_total": 205,
+      "scoped_citation_count": 37,
+      "scoped_citation_quote_matches_current_tip": 37,
+      "scoped_citation_snapshot_fallback": 0,
+      "scoped_citation_unresolved": 0,
+      "scoped_referenced_branches": [
+        "origin/agent-1/p06",
+        "origin/agent-15/p05",
+        "origin/agent-17/p14",
+        "origin/agent-19/p71",
+        "origin/agent-25/p07",
+        "origin/agent-29/p52",
+        "origin/agent-3/p04",
+        "origin/agent-3/p17",
+        "origin/agent-42/p72",
+        "origin/agent-53/p70"
+      ],
+      "task_reports": {
+        "origin/agent-1/p06": {
+          "changed_files": 8,
+          "commits_ahead_main": 1,
+          "report_bytes": 26701,
+          "report_exists": true,
+          "report_sha256": "c3e356d4cee15f39391807ddda39c584a6a50be73c48c89d5a5bfbbd1e74d6aa",
+          "task": "p06"
+        },
+        "origin/agent-15/p05": {
+          "changed_files": 7,
+          "commits_ahead_main": 1,
+          "report_bytes": 11395,
+          "report_exists": true,
+          "report_sha256": "4da56fc3692317a0a4ff41f5aa69c026f686b3b8aac32443d6bbc6c8220eed6d",
+          "task": "p05"
+        },
+        "origin/agent-17/p14": {
+          "changed_files": 26,
+          "commits_ahead_main": 1,
+          "report_bytes": 13421,
+          "report_exists": true,
+          "report_sha256": "391b152bfad436bec9439def86cf2e5a3fcc43b8fb8412d080342c95b3c0724c",
+          "task": "p14"
+        },
+        "origin/agent-19/p71": {
+          "changed_files": 6,
+          "commits_ahead_main": 1,
+          "report_bytes": 10749,
+          "report_exists": true,
+          "report_sha256": "4b0bbfb82654d66d320e6217983cda2546615ec52ad321a12421f875d3e68499",
+          "task": "p71"
+        },
+        "origin/agent-25/p07": {
+          "changed_files": 7,
+          "commits_ahead_main": 1,
+          "report_bytes": 17029,
+          "report_exists": true,
+          "report_sha256": "da03eeebbc33b85b6a1a5840c4ebbeacb5c151efbab6f3f4b7421df61b4e7647",
+          "task": "p07"
+        },
+        "origin/agent-29/p52": {
+          "changed_files": 10,
+          "commits_ahead_main": 1,
+          "report_bytes": 19894,
+          "report_exists": true,
+          "report_sha256": "a88bcc12b8fa4a4823fa01958968a1b07a5d47c0b7f41c388dc4937b8a87c6dd",
+          "task": "p52"
+        },
+        "origin/agent-3/p04": {
+          "changed_files": 12,
+          "commits_ahead_main": 1,
+          "report_bytes": 17596,
+          "report_exists": true,
+          "report_sha256": "d7759fbd31b1ab879473e10508b59d6b1ef45821759a78a70eed5c305374c687",
+          "task": "p04"
+        },
+        "origin/agent-3/p17": {
+          "changed_files": 95,
+          "commits_ahead_main": 10,
+          "report_bytes": 13786,
+          "report_exists": true,
+          "report_sha256": "d247472aea57bc35640751ada8e1fcacddead63a7c9940c050a8b62284c63f37",
+          "task": "p17"
+        },
+        "origin/agent-42/p72": {
+          "changed_files": 25,
+          "commits_ahead_main": 1,
+          "report_bytes": 12692,
+          "report_exists": true,
+          "report_sha256": "83e7e9385742f192a5495f5a2bc4c08577c945788dadcf476c0952397407ea09",
+          "task": "p72"
+        },
+        "origin/agent-53/p70": {
+          "changed_files": 11,
+          "commits_ahead_main": 1,
+          "report_bytes": 16100,
+          "report_exists": true,
+          "report_sha256": "87e87a0a680edd318a15e122cdf4886354fdadc2be0a2eacb8acfcd70a66d792",
+          "task": "p70"
+        }
+      }
+    },
+    {
+      "branch_gap_count": 2,
+      "branch_gap_ids": [
+        "W5-BRANCH-038",
+        "W5-BRANCH-039"
+      ],
+      "console_evidence": "PENDING",
+      "gate_by_rule": {},
+      "id": "search",
+      "independent_status": "partial",
+      "independent_status_basis": "owner declares partial; 99 open remaining items; 2 open branch-report gaps; console evidence PENDING; no full original-vs-port parity proof",
+      "legacy_gap_tag_overlap": {
+        "by_rule": {
+          "GAME-RULEHOOK": 245
+        },
+        "counts_by_gap": {
+          "SEARCH-01": 245,
+          "SEARCH-02": 0,
+          "SEARCH-03": 245,
+          "SEARCH-04": 0
+        },
+        "distinct_findings": 245,
+        "gap_ids": [
+          "SEARCH-01",
+          "SEARCH-02",
+          "SEARCH-03",
+          "SEARCH-04"
+        ],
+        "note": "Non-exclusive legacy q08 gap tags; a finding can carry several tags and is not an alternative primary count."
+      },
+      "name": "Search",
+      "owner_pending_statements": 3,
+      "owner_proven_statements": 3,
+      "owner_status": "partial",
+      "p77_by_rule": {
+        "CLAIM-UNVERIFIED": 1,
+        "GAME-CLEANROOM-MARKER": 3,
+        "GAME-HYPOTHESIS": 3,
+        "GAME-RULEHOOK": 47,
+        "PH-GENERIC-PLACEHOLDER": 3
+      },
+      "p77_by_severity": {
+        "high": 53,
+        "medium": 4
+      },
+      "parity_status": "no_full_original_vs_port_parity",
+      "referenced_tasks": [
+        "p18",
+        "p22",
+        "p49",
+        "p72"
+      ],
+      "remaining_by_source": {
+        "branch_unresolved_mechanic": 21,
+        "main_unresolved_mechanic": 21,
+        "p77_placeholder_scan_main": 57,
+        "wave5_gate_main": 0
+      },
+      "remaining_total": 99,
+      "scoped_citation_count": 13,
+      "scoped_citation_quote_matches_current_tip": 13,
+      "scoped_citation_snapshot_fallback": 0,
+      "scoped_citation_unresolved": 0,
+      "scoped_referenced_branches": [
+        "origin/agent-24/p22",
+        "origin/agent-32/p18",
+        "origin/agent-37/p49",
+        "origin/agent-42/p72"
+      ],
+      "task_reports": {
+        "origin/agent-24/p22": {
+          "changed_files": 47,
+          "commits_ahead_main": 2,
+          "report_bytes": 17342,
+          "report_exists": true,
+          "report_sha256": "ccdc26acf6ed17a307e4d25903ced04e4a1d27f0af3bd9ddc4ca5a07efb3bc34",
+          "task": "p22"
+        },
+        "origin/agent-32/p18": {
+          "changed_files": 177,
+          "commits_ahead_main": 3,
+          "report_bytes": 31239,
+          "report_exists": true,
+          "report_sha256": "ee3a15d15af7f4381e60dd363ff82b9e86294b9bd76a38308529bbe2218acdeb",
+          "task": "p18"
+        },
+        "origin/agent-37/p49": {
+          "changed_files": 93,
+          "commits_ahead_main": 1,
+          "report_bytes": 11784,
+          "report_exists": true,
+          "report_sha256": "298401e654ae8353558ef811b0589481156cdf165f6762647cffc36a10f4c563",
+          "task": "p49"
+        },
+        "origin/agent-42/p72": {
+          "changed_files": 25,
+          "commits_ahead_main": 1,
+          "report_bytes": 12692,
+          "report_exists": true,
+          "report_sha256": "83e7e9385742f192a5495f5a2bc4c08577c945788dadcf476c0952397407ea09",
+          "task": "p72"
+        }
+      }
+    },
+    {
+      "branch_gap_count": 3,
+      "branch_gap_ids": [
+        "W5-BRANCH-040",
+        "W5-BRANCH-041",
+        "W5-BRANCH-042"
+      ],
+      "console_evidence": "PENDING",
+      "gate_by_rule": {},
+      "id": "scoring_result",
+      "independent_status": "partial",
+      "independent_status_basis": "owner declares partial; 181 open remaining items; 3 open branch-report gaps; console evidence PENDING; no full original-vs-port parity proof",
+      "legacy_gap_tag_overlap": {
+        "by_rule": {
+          "GAME-HYPOTHESIS": 102,
+          "GAME-RULEHOOK": 245
+        },
+        "counts_by_gap": {
+          "SCORE-01": 347,
+          "SCORE-02": 0,
+          "SCORE-03": 0,
+          "SCORE-04": 0
+        },
+        "distinct_findings": 347,
+        "gap_ids": [
+          "SCORE-01",
+          "SCORE-02",
+          "SCORE-03",
+          "SCORE-04"
+        ],
+        "note": "Non-exclusive legacy q08 gap tags; a finding can carry several tags and is not an alternative primary count."
+      },
+      "name": "Scoring / result",
+      "owner_pending_statements": 3,
+      "owner_proven_statements": 3,
+      "owner_status": "partial",
+      "p77_by_rule": {
+        "GAME-CLEANROOM-MARKER": 2,
+        "GAME-HYPOTHESIS": 41,
+        "GAME-RULEHOOK": 100
+      },
+      "p77_by_severity": {
+        "high": 143
+      },
+      "parity_status": "no_full_original_vs_port_parity",
+      "referenced_tasks": [
+        "p04",
+        "p18",
+        "p49",
+        "p50",
+        "p52",
+        "p72"
+      ],
+      "remaining_by_source": {
+        "branch_unresolved_mechanic": 18,
+        "main_unresolved_mechanic": 20,
+        "p77_placeholder_scan_main": 143,
+        "wave5_gate_main": 0
+      },
+      "remaining_total": 181,
+      "scoped_citation_count": 14,
+      "scoped_citation_quote_matches_current_tip": 14,
+      "scoped_citation_snapshot_fallback": 0,
+      "scoped_citation_unresolved": 0,
+      "scoped_referenced_branches": [
+        "origin/agent-27/p50",
+        "origin/agent-29/p52",
+        "origin/agent-3/p04",
+        "origin/agent-32/p18",
+        "origin/agent-42/p72"
+      ],
+      "task_reports": {
+        "origin/agent-27/p50": {
+          "changed_files": 12,
+          "commits_ahead_main": 2,
+          "report_bytes": 13370,
+          "report_exists": true,
+          "report_sha256": "d611e9a009e80b9c7613ac223cc77efc3b5d7be309f66ee1b3f20936fe7ca1fa",
+          "task": "p50"
+        },
+        "origin/agent-29/p52": {
+          "changed_files": 10,
+          "commits_ahead_main": 1,
+          "report_bytes": 19894,
+          "report_exists": true,
+          "report_sha256": "a88bcc12b8fa4a4823fa01958968a1b07a5d47c0b7f41c388dc4937b8a87c6dd",
+          "task": "p52"
+        },
+        "origin/agent-3/p04": {
+          "changed_files": 12,
+          "commits_ahead_main": 1,
+          "report_bytes": 17596,
+          "report_exists": true,
+          "report_sha256": "d7759fbd31b1ab879473e10508b59d6b1ef45821759a78a70eed5c305374c687",
+          "task": "p04"
+        },
+        "origin/agent-32/p18": {
+          "changed_files": 177,
+          "commits_ahead_main": 3,
+          "report_bytes": 31239,
+          "report_exists": true,
+          "report_sha256": "ee3a15d15af7f4381e60dd363ff82b9e86294b9bd76a38308529bbe2218acdeb",
+          "task": "p18"
+        },
+        "origin/agent-42/p72": {
+          "changed_files": 25,
+          "commits_ahead_main": 1,
+          "report_bytes": 12692,
+          "report_exists": true,
+          "report_sha256": "83e7e9385742f192a5495f5a2bc4c08577c945788dadcf476c0952397407ea09",
+          "task": "p72"
+        }
+      }
+    },
+    {
+      "branch_gap_count": 5,
+      "branch_gap_ids": [
+        "W5-BRANCH-043",
+        "W5-BRANCH-044",
+        "W5-BRANCH-045",
+        "W5-BRANCH-046",
+        "W5-BRANCH-047"
+      ],
+      "console_evidence": "PENDING",
+      "gate_by_rule": {},
+      "id": "fam_tricks",
+      "independent_status": "partial",
+      "independent_status_basis": "owner declares partial; 4 open remaining items; 5 open branch-report gaps; console evidence PENDING; no full original-vs-port parity proof",
+      "legacy_gap_tag_overlap": {
+        "by_rule": {},
+        "counts_by_gap": {
+          "FAM-01": 0,
+          "FAM-02": 0,
+          "FAM-03": 0,
+          "FAM-04": 0
+        },
+        "distinct_findings": 0,
+        "gap_ids": [
+          "FAM-01",
+          "FAM-02",
+          "FAM-03",
+          "FAM-04"
+        ],
+        "note": "Non-exclusive legacy q08 gap tags; a finding can carry several tags and is not an alternative primary count."
+      },
+      "name": "Fam / tricks",
+      "owner_pending_statements": 4,
+      "owner_proven_statements": 4,
+      "owner_status": "partial",
+      "p77_by_rule": {
+        "GAME-CLEANROOM-MARKER": 4
+      },
+      "p77_by_severity": {
+        "high": 4
+      },
+      "parity_status": "no_full_original_vs_port_parity",
+      "referenced_tasks": [
+        "p04",
+        "p07",
+        "p08",
+        "p53",
+        "p57",
+        "p58",
+        "p59",
+        "p77"
+      ],
+      "remaining_by_source": {
+        "branch_unresolved_mechanic": 0,
+        "main_unresolved_mechanic": 0,
+        "p77_placeholder_scan_main": 4,
+        "wave5_gate_main": 0
+      },
+      "remaining_total": 4,
+      "scoped_citation_count": 26,
+      "scoped_citation_quote_matches_current_tip": 26,
+      "scoped_citation_snapshot_fallback": 0,
+      "scoped_citation_unresolved": 0,
+      "scoped_referenced_branches": [
+        "origin/agent-13/p58",
+        "origin/agent-23/p08",
+        "origin/agent-25/p07",
+        "origin/agent-3/p04",
+        "origin/agent-30/p57",
+        "origin/agent-40/p59",
+        "origin/agent-41/p53"
+      ],
+      "task_reports": {
+        "origin/agent-13/p58": {
+          "changed_files": 11,
+          "commits_ahead_main": 1,
+          "report_bytes": 14925,
+          "report_exists": true,
+          "report_sha256": "f75ea76d7394ce841d469a86e2bdf328315e0120d11c9eceeb2b0b7cb0d3b289",
+          "task": "p58"
+        },
+        "origin/agent-23/p08": {
+          "changed_files": 6,
+          "commits_ahead_main": 1,
+          "report_bytes": 12600,
+          "report_exists": true,
+          "report_sha256": "d3d95fdeba17b43c06d83bb9c53536c887a6ed00253a9c22a2927c18beac4cb4",
+          "task": "p08"
+        },
+        "origin/agent-25/p07": {
+          "changed_files": 7,
+          "commits_ahead_main": 1,
+          "report_bytes": 17029,
+          "report_exists": true,
+          "report_sha256": "da03eeebbc33b85b6a1a5840c4ebbeacb5c151efbab6f3f4b7421df61b4e7647",
+          "task": "p07"
+        },
+        "origin/agent-3/p04": {
+          "changed_files": 12,
+          "commits_ahead_main": 1,
+          "report_bytes": 17596,
+          "report_exists": true,
+          "report_sha256": "d7759fbd31b1ab879473e10508b59d6b1ef45821759a78a70eed5c305374c687",
+          "task": "p04"
+        },
+        "origin/agent-30/p57": {
+          "changed_files": 7,
+          "commits_ahead_main": 1,
+          "report_bytes": 15940,
+          "report_exists": true,
+          "report_sha256": "f71c8e2190187b2ec0f4620bcc5d06677ec0962b16d7313d658dd538c12db863",
+          "task": "p57"
+        },
+        "origin/agent-40/p59": {
+          "changed_files": 4,
+          "commits_ahead_main": 1,
+          "report_bytes": 19896,
+          "report_exists": true,
+          "report_sha256": "43e2856748b8caa3ac837a21980a679c8ac67a917b1c2c7a28cd8875810866de",
+          "task": "p59"
+        },
+        "origin/agent-41/p53": {
+          "changed_files": 13,
+          "commits_ahead_main": 1,
+          "report_bytes": 12817,
+          "report_exists": true,
+          "report_sha256": "f65ed18bb2fe59357f482544f2d0ab4699712f8ffb9a672522543bb7e0f10c76",
+          "task": "p53"
+        }
+      }
+    },
+    {
+      "branch_gap_count": 5,
+      "branch_gap_ids": [
+        "W5-BRANCH-048",
+        "W5-BRANCH-049",
+        "W5-BRANCH-050",
+        "W5-BRANCH-051",
+        "W5-BRANCH-052"
+      ],
+      "console_evidence": "PENDING",
+      "gate_by_rule": {},
+      "id": "eventscript_flows",
+      "independent_status": "partial",
+      "independent_status_basis": "owner declares partial; 71 open remaining items; 5 open branch-report gaps; console evidence PENDING; no full original-vs-port parity proof",
+      "legacy_gap_tag_overlap": {
+        "by_rule": {
+          "GAME-DIAGNOSTIC-CONTINUE": 40,
+          "GAME-HYPOTHESIS": 102
+        },
+        "counts_by_gap": {
+          "EVT-01": 40,
+          "EVT-02": 40,
+          "EVT-03": 142,
+          "EVT-04": 0
+        },
+        "distinct_findings": 142,
+        "gap_ids": [
+          "EVT-01",
+          "EVT-02",
+          "EVT-03",
+          "EVT-04"
+        ],
+        "note": "Non-exclusive legacy q08 gap tags; a finding can carry several tags and is not an alternative primary count."
+      },
+      "name": "EventScript flows",
+      "owner_pending_statements": 3,
+      "owner_proven_statements": 4,
+      "owner_status": "partial",
+      "p77_by_rule": {
+        "GAME-DIAGNOSTIC-CONTINUE": 40,
+        "GAME-HYPOTHESIS": 1,
+        "GAME-RULEHOOK": 3,
+        "PH-GENERIC-PLACEHOLDER": 1,
+        "PH-PLACEHOLDER-STATE": 26
+      },
+      "p77_by_severity": {
+        "blocker": 26,
+        "high": 44,
+        "medium": 1
+      },
+      "parity_status": "no_full_original_vs_port_parity",
+      "referenced_tasks": [
+        "p06",
+        "p09",
+        "p17",
+        "p19",
+        "p26",
+        "p59",
+        "p70"
+      ],
+      "remaining_by_source": {
+        "branch_unresolved_mechanic": 0,
+        "main_unresolved_mechanic": 0,
+        "p77_placeholder_scan_main": 71,
+        "wave5_gate_main": 0
+      },
+      "remaining_total": 71,
+      "scoped_citation_count": 27,
+      "scoped_citation_quote_matches_current_tip": 27,
+      "scoped_citation_snapshot_fallback": 0,
+      "scoped_citation_unresolved": 0,
+      "scoped_referenced_branches": [
+        "origin/agent-12/p19",
+        "origin/agent-3/p17",
+        "origin/agent-4/p09",
+        "origin/agent-53/p70",
+        "origin/agent-55/p26"
+      ],
+      "task_reports": {
+        "origin/agent-12/p19": {
+          "changed_files": 131,
+          "commits_ahead_main": 1,
+          "report_bytes": 16368,
+          "report_exists": true,
+          "report_sha256": "cd3b66115d492eca453708619b13cb873497ba55260571d067c11525a451be34",
+          "task": "p19"
+        },
+        "origin/agent-3/p17": {
+          "changed_files": 95,
+          "commits_ahead_main": 10,
+          "report_bytes": 13786,
+          "report_exists": true,
+          "report_sha256": "d247472aea57bc35640751ada8e1fcacddead63a7c9940c050a8b62284c63f37",
+          "task": "p17"
+        },
+        "origin/agent-4/p09": {
+          "changed_files": 13,
+          "commits_ahead_main": 1,
+          "report_bytes": 11549,
+          "report_exists": true,
+          "report_sha256": "ec81c59ea47623cfd7b439442536aa42e2780106383c3fefe34f069bac12ae7d",
+          "task": "p09"
+        },
+        "origin/agent-53/p70": {
+          "changed_files": 11,
+          "commits_ahead_main": 1,
+          "report_bytes": 16100,
+          "report_exists": true,
+          "report_sha256": "87e87a0a680edd318a15e122cdf4886354fdadc2be0a2eacb8acfcd70a66d792",
+          "task": "p70"
+        },
+        "origin/agent-55/p26": {
+          "changed_files": 11,
+          "commits_ahead_main": 1,
+          "report_bytes": 12123,
+          "report_exists": true,
+          "report_sha256": "c8f4ac3dc2cd9c2c8fe7b01fdb3f381298aa5dfba6c00cc33211dc9892366a8a",
+          "task": "p26"
+        }
+      }
+    },
+    {
+      "branch_gap_count": 4,
+      "branch_gap_ids": [
+        "W5-BRANCH-053",
+        "W5-BRANCH-054",
+        "W5-BRANCH-055",
+        "W5-BRANCH-056"
+      ],
+      "console_evidence": "PENDING",
+      "gate_by_rule": {},
+      "id": "saves_settings",
+      "independent_status": "partial",
+      "independent_status_basis": "owner declares partial; 1 open remaining items; 4 open branch-report gaps; console evidence PENDING; no full original-vs-port parity proof",
+      "legacy_gap_tag_overlap": {
+        "by_rule": {},
+        "counts_by_gap": {
+          "SAVE-01": 0,
+          "SAVE-02": 0,
+          "SAVE-03": 0,
+          "SAVE-04": 0,
+          "SAVE-05": 0
+        },
+        "distinct_findings": 0,
+        "gap_ids": [
+          "SAVE-01",
+          "SAVE-02",
+          "SAVE-03",
+          "SAVE-04",
+          "SAVE-05"
+        ],
+        "note": "Non-exclusive legacy q08 gap tags; a finding can carry several tags and is not an alternative primary count."
+      },
+      "name": "Saves / settings",
+      "owner_pending_statements": 3,
+      "owner_proven_statements": 3,
+      "owner_status": "partial",
+      "p77_by_rule": {
+        "CLAIM-UNVERIFIED": 1
+      },
+      "p77_by_severity": {
+        "medium": 1
+      },
+      "parity_status": "no_full_original_vs_port_parity",
+      "referenced_tasks": [
+        "p11",
+        "p27",
+        "p28",
+        "p29",
+        "p36",
+        "p65",
+        "p73",
+        "p82"
+      ],
+      "remaining_by_source": {
+        "branch_unresolved_mechanic": 0,
+        "main_unresolved_mechanic": 0,
+        "p77_placeholder_scan_main": 1,
+        "wave5_gate_main": 0
+      },
+      "remaining_total": 1,
+      "scoped_citation_count": 17,
+      "scoped_citation_quote_matches_current_tip": 16,
+      "scoped_citation_snapshot_fallback": 1,
+      "scoped_citation_unresolved": 0,
+      "scoped_referenced_branches": [
+        "origin/agent-32/p82",
+        "origin/agent-46/p65",
+        "origin/agent-51/p73",
+        "origin/agent-54/p36"
+      ],
+      "task_reports": {
+        "origin/agent-32/p82": {
+          "changed_files": 5,
+          "commits_ahead_main": 1,
+          "report_bytes": 13036,
+          "report_exists": true,
+          "report_sha256": "7996a875941ca025a25d2660e3e26abbddb6bad8bb31f030b23cb6c6e7850a28",
+          "task": "p82"
+        },
+        "origin/agent-46/p65": {
+          "changed_files": 13,
+          "commits_ahead_main": 1,
+          "report_bytes": 12783,
+          "report_exists": true,
+          "report_sha256": "e3b06d253df2d53ad7b4e62581584e0dadef575e166fb50fa8a7f500a3a6bb72",
+          "task": "p65"
+        },
+        "origin/agent-51/p73": {
+          "changed_files": 29,
+          "commits_ahead_main": 1,
+          "report_bytes": 13960,
+          "report_exists": true,
+          "report_sha256": "beb2b7f1f2d2e21b0445bf968ae2fbc5773b9758c8acc43f02bbaefb6f00ae23",
+          "task": "p73"
+        },
+        "origin/agent-54/p36": {
+          "changed_files": 6,
+          "commits_ahead_main": 3,
+          "report_bytes": 24891,
+          "report_exists": true,
+          "report_sha256": "2f4b933b9409aae1068aeb53a271728ffb94528864c63926911295221ac8b920",
+          "task": "p36"
+        }
+      }
+    },
+    {
+      "branch_gap_count": 4,
+      "branch_gap_ids": [
+        "W5-BRANCH-057",
+        "W5-BRANCH-058",
+        "W5-BRANCH-059",
+        "W5-BRANCH-060"
+      ],
+      "console_evidence": "PENDING",
+      "gate_by_rule": {
+        "W5-REPLAY-PLACEHOLDER-DEMO": 21
+      },
+      "id": "input",
+      "independent_status": "partial",
+      "independent_status_basis": "owner declares partial; 67 open remaining items; 4 open branch-report gaps; console evidence PENDING; no full original-vs-port parity proof",
+      "legacy_gap_tag_overlap": {
+        "by_rule": {
+          "PH-PLACEHOLDER-STATE": 119,
+          "STUB-RENDER-BACKEND": 39
+        },
+        "counts_by_gap": {
+          "INPUT-01": 119,
+          "INPUT-02": 0,
+          "INPUT-03": 39,
+          "INPUT-04": 0
+        },
+        "distinct_findings": 158,
+        "gap_ids": [
+          "INPUT-01",
+          "INPUT-02",
+          "INPUT-03",
+          "INPUT-04"
+        ],
+        "note": "Non-exclusive legacy q08 gap tags; a finding can carry several tags and is not an alternative primary count."
+      },
+      "name": "Input",
+      "owner_pending_statements": 3,
+      "owner_proven_statements": 3,
+      "owner_status": "partial",
+      "p77_by_rule": {
+        "PH-GENERIC-PLACEHOLDER": 8,
+        "PH-PLACEHOLDER-STATE": 38
+      },
+      "p77_by_severity": {
+        "blocker": 38,
+        "medium": 8
+      },
+      "parity_status": "no_full_original_vs_port_parity",
+      "referenced_tasks": [
+        "p02",
+        "p11",
+        "p12",
+        "p27",
+        "p36",
+        "p45",
+        "p51",
+        "p73"
+      ],
+      "remaining_by_source": {
+        "branch_unresolved_mechanic": 0,
+        "main_unresolved_mechanic": 0,
+        "p77_placeholder_scan_main": 46,
+        "wave5_gate_main": 21
+      },
+      "remaining_total": 67,
+      "scoped_citation_count": 19,
+      "scoped_citation_quote_matches_current_tip": 16,
+      "scoped_citation_snapshot_fallback": 3,
+      "scoped_citation_unresolved": 0,
+      "scoped_referenced_branches": [
+        "origin/agent-35/p51",
+        "origin/agent-45/p11",
+        "origin/agent-49/p27",
+        "origin/agent-54/p36"
+      ],
+      "task_reports": {
+        "origin/agent-35/p51": {
+          "changed_files": 29,
+          "commits_ahead_main": 1,
+          "report_bytes": 12678,
+          "report_exists": true,
+          "report_sha256": "416f638df61d0e5b190ddabf2ec06056a28fdc708541a654dfb8e81590411e26",
+          "task": "p51"
+        },
+        "origin/agent-45/p11": {
+          "changed_files": 4,
+          "commits_ahead_main": 1,
+          "report_bytes": 15610,
+          "report_exists": true,
+          "report_sha256": "a806cf5f060cee72459f53c511c593eacd5d6b073aa07f2e3fa581956c39edeb",
+          "task": "p11"
+        },
+        "origin/agent-49/p27": {
+          "changed_files": 46,
+          "commits_ahead_main": 1,
+          "report_bytes": 12129,
+          "report_exists": true,
+          "report_sha256": "7854cb1b7aaf3f340409479d44f30ac30d14339b0d956635232dc0c60800db3d",
+          "task": "p27"
+        },
+        "origin/agent-54/p36": {
+          "changed_files": 6,
+          "commits_ahead_main": 3,
+          "report_bytes": 24891,
+          "report_exists": true,
+          "report_sha256": "2f4b933b9409aae1068aeb53a271728ffb94528864c63926911295221ac8b920",
+          "task": "p36"
+        }
+      }
+    },
+    {
+      "branch_gap_count": 6,
+      "branch_gap_ids": [
+        "W5-BRANCH-061",
+        "W5-BRANCH-062",
+        "W5-BRANCH-063",
+        "W5-BRANCH-064",
+        "W5-BRANCH-065",
+        "W5-BRANCH-066"
+      ],
+      "console_evidence": "PENDING",
+      "gate_by_rule": {
+        "W5-PLATFORM-WINDOW-STUB": 4,
+        "W5-RENDER-STUB-PROTOTYPES": 6
+      },
+      "id": "renderer",
+      "independent_status": "partial",
+      "independent_status_basis": "owner declares partial; 54 open remaining items; 6 open branch-report gaps; console evidence PENDING; no full original-vs-port parity proof",
+      "legacy_gap_tag_overlap": {
+        "by_rule": {
+          "STUB-PS4-BUILD-GNM-OFF": 8,
+          "STUB-RENDER-BACKEND": 39
+        },
+        "counts_by_gap": {
+          "REND-01": 39,
+          "REND-02": 47,
+          "REND-03": 39,
+          "REND-04": 0
+        },
+        "distinct_findings": 47,
+        "gap_ids": [
+          "REND-01",
+          "REND-02",
+          "REND-03",
+          "REND-04"
+        ],
+        "note": "Non-exclusive legacy q08 gap tags; a finding can carry several tags and is not an alternative primary count."
+      },
+      "name": "Renderer",
+      "owner_pending_statements": 4,
+      "owner_proven_statements": 4,
+      "owner_status": "partial",
+      "p77_by_rule": {
+        "STUB-RENDER-BACKEND": 39,
+        "STUB-TODO-MARKER": 5
+      },
+      "p77_by_severity": {
+        "high": 39,
+        "medium": 5
+      },
+      "parity_status": "no_full_original_vs_port_parity",
+      "referenced_tasks": [
+        "p23",
+        "p24",
+        "p27",
+        "p28",
+        "p60",
+        "p67",
+        "p79",
+        "p81"
+      ],
+      "remaining_by_source": {
+        "branch_unresolved_mechanic": 0,
+        "main_unresolved_mechanic": 0,
+        "p77_placeholder_scan_main": 44,
+        "wave5_gate_main": 10
+      },
+      "remaining_total": 54,
+      "scoped_citation_count": 34,
+      "scoped_citation_quote_matches_current_tip": 34,
+      "scoped_citation_snapshot_fallback": 0,
+      "scoped_citation_unresolved": 0,
+      "scoped_referenced_branches": [
+        "origin/agent-13/p28",
+        "origin/agent-13/p79",
+        "origin/agent-18/p23",
+        "origin/agent-49/p27",
+        "origin/agent-56/p67",
+        "origin/agent-60/p81"
+      ],
+      "task_reports": {
+        "origin/agent-13/p28": {
+          "changed_files": 541,
+          "commits_ahead_main": 1,
+          "report_bytes": null,
+          "report_exists": false,
+          "report_sha256": null,
+          "task": "p28"
+        },
+        "origin/agent-13/p79": {
+          "changed_files": 7,
+          "commits_ahead_main": 4,
+          "report_bytes": 21554,
+          "report_exists": true,
+          "report_sha256": "e84d224004c499a0be8e132b9ac94a3b359708b36031c5e43f7e45826b5b46b3",
+          "task": "p79"
+        },
+        "origin/agent-18/p23": {
+          "changed_files": 48,
+          "commits_ahead_main": 1,
+          "report_bytes": 20598,
+          "report_exists": true,
+          "report_sha256": "607ce09ff95568b09909f80aef355499a110274557caae6a7e9182a9da49659d",
+          "task": "p23"
+        },
+        "origin/agent-49/p27": {
+          "changed_files": 46,
+          "commits_ahead_main": 1,
+          "report_bytes": 12129,
+          "report_exists": true,
+          "report_sha256": "7854cb1b7aaf3f340409479d44f30ac30d14339b0d956635232dc0c60800db3d",
+          "task": "p27"
+        },
+        "origin/agent-56/p67": {
+          "changed_files": 23,
+          "commits_ahead_main": 1,
+          "report_bytes": 15306,
+          "report_exists": true,
+          "report_sha256": "53d8408a1790830047a42ba8927818e0f06d0d1cf49be3f85ed6584e26eee494",
+          "task": "p67"
+        },
+        "origin/agent-60/p81": {
+          "changed_files": 25,
+          "commits_ahead_main": 1,
+          "report_bytes": 17999,
+          "report_exists": true,
+          "report_sha256": "76a0f10c89a64834c073d76a1b94811973d856024aa89f5aa43fba368a04a1df",
+          "task": "p81"
+        }
+      }
+    },
+    {
+      "branch_gap_count": 8,
+      "branch_gap_ids": [
+        "W5-BRANCH-067",
+        "W5-BRANCH-068",
+        "W5-BRANCH-069",
+        "W5-BRANCH-070",
+        "W5-BRANCH-071",
+        "W5-BRANCH-072",
+        "W5-BRANCH-073",
+        "W5-BRANCH-074"
+      ],
+      "console_evidence": "PENDING",
+      "gate_by_rule": {},
+      "id": "packaging",
+      "independent_status": "partial",
+      "independent_status_basis": "owner declares partial; 9 open remaining items; 8 open branch-report gaps; console evidence PENDING; no full original-vs-port parity proof",
+      "legacy_gap_tag_overlap": {
+        "by_rule": {
+          "STUB-PS4-BUILD-GNM-OFF": 8
+        },
+        "counts_by_gap": {
+          "PKG-01": 0,
+          "PKG-02": 0,
+          "PKG-03": 0,
+          "PKG-04": 0,
+          "PKG-05": 8
+        },
+        "distinct_findings": 8,
+        "gap_ids": [
+          "PKG-01",
+          "PKG-02",
+          "PKG-03",
+          "PKG-04",
+          "PKG-05"
+        ],
+        "note": "Non-exclusive legacy q08 gap tags; a finding can carry several tags and is not an alternative primary count."
+      },
+      "name": "Packaging",
+      "owner_pending_statements": 3,
+      "owner_proven_statements": 4,
+      "owner_status": "partial",
+      "p77_by_rule": {
+        "PH-PLACEHOLDER-STATE": 1,
+        "STUB-PS4-BUILD-GNM-OFF": 8
+      },
+      "p77_by_severity": {
+        "blocker": 1,
+        "high": 8
+      },
+      "parity_status": "no_full_original_vs_port_parity",
+      "referenced_tasks": [
+        "p28",
+        "p29",
+        "p30",
+        "p31",
+        "p33",
+        "p36",
+        "p57",
+        "p66",
+        "p82",
+        "p84",
+        "p85"
+      ],
+      "remaining_by_source": {
+        "branch_unresolved_mechanic": 0,
+        "main_unresolved_mechanic": 0,
+        "p77_placeholder_scan_main": 9,
+        "wave5_gate_main": 0
+      },
+      "remaining_total": 9,
+      "scoped_citation_count": 36,
+      "scoped_citation_quote_matches_current_tip": 35,
+      "scoped_citation_snapshot_fallback": 1,
+      "scoped_citation_unresolved": 0,
+      "scoped_referenced_branches": [
+        "origin/agent-2/p85",
+        "origin/agent-30/p33",
+        "origin/agent-31/p66",
+        "origin/agent-32/p82",
+        "origin/agent-4/p30",
+        "origin/agent-46/p84",
+        "origin/agent-54/p36",
+        "origin/agent-7/p31"
+      ],
+      "task_reports": {
+        "origin/agent-2/p85": {
+          "changed_files": 58,
+          "commits_ahead_main": 26,
+          "report_bytes": null,
+          "report_exists": false,
+          "report_sha256": null,
+          "task": "p85"
+        },
+        "origin/agent-30/p33": {
+          "changed_files": 18,
+          "commits_ahead_main": 1,
+          "report_bytes": 15201,
+          "report_exists": true,
+          "report_sha256": "5cfbdf612b071ef46eee5c228ced0d64e37b373199dc6f365d38d6b276a75fc8",
+          "task": "p33"
+        },
+        "origin/agent-31/p66": {
+          "changed_files": 11,
+          "commits_ahead_main": 1,
+          "report_bytes": 20364,
+          "report_exists": true,
+          "report_sha256": "60adb7a08297654559c5bfc68f5e2dc64a6de3928fa6104dac0dead68310e0ab",
+          "task": "p66"
+        },
+        "origin/agent-32/p82": {
+          "changed_files": 5,
+          "commits_ahead_main": 1,
+          "report_bytes": 13036,
+          "report_exists": true,
+          "report_sha256": "7996a875941ca025a25d2660e3e26abbddb6bad8bb31f030b23cb6c6e7850a28",
+          "task": "p82"
+        },
+        "origin/agent-4/p30": {
+          "changed_files": 21,
+          "commits_ahead_main": 6,
+          "report_bytes": 25201,
+          "report_exists": true,
+          "report_sha256": "51ae2e923903a118dc77f1aef28e2753529cfb11dbb76cd27eb42d45eeffe7c3",
+          "task": "p30"
+        },
+        "origin/agent-46/p84": {
+          "changed_files": 4,
+          "commits_ahead_main": 1,
+          "report_bytes": 19054,
+          "report_exists": true,
+          "report_sha256": "695de1bf70f9f4b0d1ef78082fce610412572474224349d69ff690249b3ac1c1",
+          "task": "p84"
+        },
+        "origin/agent-54/p36": {
+          "changed_files": 6,
+          "commits_ahead_main": 3,
+          "report_bytes": 24891,
+          "report_exists": true,
+          "report_sha256": "2f4b933b9409aae1068aeb53a271728ffb94528864c63926911295221ac8b920",
+          "task": "p36"
+        },
+        "origin/agent-7/p31": {
+          "changed_files": 10,
+          "commits_ahead_main": 1,
+          "report_bytes": 19262,
+          "report_exists": true,
+          "report_sha256": "0fdf631cfac6f5160a4ccc894a1f146e44bdaeebac75f3ee189bbb0818d93db1",
+          "task": "p31"
+        }
+      }
+    },
+    {
+      "branch_gap_count": 5,
+      "branch_gap_ids": [
+        "W5-BRANCH-075",
+        "W5-BRANCH-076",
+        "W5-BRANCH-077",
+        "W5-BRANCH-078",
+        "W5-BRANCH-079"
+      ],
+      "console_evidence": "PENDING",
+      "gate_by_rule": {},
+      "id": "telemetry",
+      "independent_status": "partial",
+      "independent_status_basis": "owner declares partial; 7 open remaining items; 5 open branch-report gaps; console evidence PENDING; no full original-vs-port parity proof",
+      "legacy_gap_tag_overlap": {
+        "by_rule": {},
+        "counts_by_gap": {
+          "TELE-01": 0,
+          "TELE-02": 0,
+          "TELE-03": 0,
+          "TELE-04": 0,
+          "TELE-05": 0
+        },
+        "distinct_findings": 0,
+        "gap_ids": [
+          "TELE-01",
+          "TELE-02",
+          "TELE-03",
+          "TELE-04",
+          "TELE-05"
+        ],
+        "note": "Non-exclusive legacy q08 gap tags; a finding can carry several tags and is not an alternative primary count."
+      },
+      "name": "Telemetry",
+      "owner_pending_statements": 4,
+      "owner_proven_statements": 4,
+      "owner_status": "partial",
+      "p77_by_rule": {
+        "CLAIM-UNVERIFIED": 2,
+        "PH-GENERIC-PLACEHOLDER": 1,
+        "PH-PLACEHOLDER-STATE": 4
+      },
+      "p77_by_severity": {
+        "blocker": 4,
+        "medium": 3
+      },
+      "parity_status": "no_full_original_vs_port_parity",
+      "referenced_tasks": [
+        "p02",
+        "p31",
+        "p36",
+        "p50",
+        "p82"
+      ],
+      "remaining_by_source": {
+        "branch_unresolved_mechanic": 0,
+        "main_unresolved_mechanic": 0,
+        "p77_placeholder_scan_main": 7,
+        "wave5_gate_main": 0
+      },
+      "remaining_total": 7,
+      "scoped_citation_count": 26,
+      "scoped_citation_quote_matches_current_tip": 23,
+      "scoped_citation_snapshot_fallback": 3,
+      "scoped_citation_unresolved": 0,
+      "scoped_referenced_branches": [
+        "origin/agent-27/p50",
+        "origin/agent-32/p82",
+        "origin/agent-54/p36",
+        "origin/agent-6/p02",
+        "origin/agent-7/p31"
+      ],
+      "task_reports": {
+        "origin/agent-27/p50": {
+          "changed_files": 12,
+          "commits_ahead_main": 2,
+          "report_bytes": 13370,
+          "report_exists": true,
+          "report_sha256": "d611e9a009e80b9c7613ac223cc77efc3b5d7be309f66ee1b3f20936fe7ca1fa",
+          "task": "p50"
+        },
+        "origin/agent-32/p82": {
+          "changed_files": 5,
+          "commits_ahead_main": 1,
+          "report_bytes": 13036,
+          "report_exists": true,
+          "report_sha256": "7996a875941ca025a25d2660e3e26abbddb6bad8bb31f030b23cb6c6e7850a28",
+          "task": "p82"
+        },
+        "origin/agent-54/p36": {
+          "changed_files": 6,
+          "commits_ahead_main": 3,
+          "report_bytes": 24891,
+          "report_exists": true,
+          "report_sha256": "2f4b933b9409aae1068aeb53a271728ffb94528864c63926911295221ac8b920",
+          "task": "p36"
+        },
+        "origin/agent-6/p02": {
+          "changed_files": 45,
+          "commits_ahead_main": 2,
+          "report_bytes": 10889,
+          "report_exists": true,
+          "report_sha256": "7b3cc73c4f8a519ff968ae63be5aecd125766fd3c434597b7b8166f8672e3b17",
+          "task": "p02"
+        },
+        "origin/agent-7/p31": {
+          "changed_files": 10,
+          "commits_ahead_main": 1,
+          "report_bytes": 19262,
+          "report_exists": true,
+          "report_sha256": "0fdf631cfac6f5160a4ccc894a1f146e44bdaeebac75f3ee189bbb0818d93db1",
+          "task": "p31"
+        }
+      }
+    }
+  ],
+  "task": "p32"
+}

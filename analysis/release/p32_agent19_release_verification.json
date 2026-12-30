@@ -1,0 +1,758 @@
+{
+  "agent": 19,
+  "checks": [
+    {
+      "id": "REL-API-IS-LIST",
+      "observed": 6,
+      "ok": true
+    },
+    {
+      "expected": {
+        "assets": 7,
+        "bytes": 2574936406,
+        "published_at": "2026-12-30T14:24:03Z"
+      },
+      "id": "REL-ps4-fake-pkg-v2.0-VERIFIED",
+      "observed": {
+        "assets": 7,
+        "bytes": 2574936406,
+        "published_at": "2026-12-30T14:24:03Z"
+      },
+      "ok": true
+    },
+    {
+      "expected": {
+        "assets": 102,
+        "bytes": 2564463802,
+        "published_at": "2026-12-30T14:44:14Z"
+      },
+      "id": "REL-bundle-uniform720-v2-VERIFIED",
+      "observed": {
+        "assets": 102,
+        "bytes": 2564463802,
+        "published_at": "2026-12-30T14:44:14Z"
+      },
+      "ok": true
+    },
+    {
+      "id": "P30-REPORT-EXISTS",
+      "observed": {
+        "bytes": 25201,
+        "commit": "75e58829e1b0ba9230b0bef297bdadaef59a6fe2",
+        "sha256": "51ae2e923903a118dc77f1aef28e2753529cfb11dbb76cd27eb42d45eeffe7c3"
+      },
+      "ok": true
+    },
+    {
+      "expected": "ancestor of origin/agent-4/p30",
+      "id": "P30-BUILD-COMMIT-ANCESTOR",
+      "observed": "744040a64907f18900d57cb252c30f858677607b",
+      "ok": true
+    },
+    {
+      "expected": "ancestor of origin/agent-4/p30",
+      "id": "P30-REPORT-COMMIT-ANCESTOR",
+      "observed": "75e58829e1b0ba9230b0bef297bdadaef59a6fe2",
+      "ok": true
+    },
+    {
+      "expected": 5,
+      "id": "P30-BUNDLE-V2-ARTIFACTS",
+      "observed": 5,
+      "ok": true
+    },
+    {
+      "expected": {
+        "published_before_owner_generated": [
+          "bundle-uniform720-v2",
+          "ps4-fake-pkg-v2.0"
+        ],
+        "published_before_owner_snapshot": [
+          "ps4-fake-pkg-v2.0"
+        ]
+      },
+      "id": "REL-OWNER-NO-V2-CLAIM-STALE",
+      "observed": {
+        "published_before_owner_generated": [
+          "ps4-fake-pkg-v2.0",
+          "bundle-uniform720-v2"
+        ],
+        "published_before_owner_snapshot": [
+          "ps4-fake-pkg-v2.0"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "expected": {
+        "elf_sha256": "796913c1cd43c978765925d1bd8e4a6f176817a3401493d58fce56aed5aca92c",
+        "render_ps4_gnm": "ON",
+        "sha256": "be70f050a2b2e36d831d43dc3ab23559642fb3327057abe48584dd5db5fd793c"
+      },
+      "id": "P30-BUILD-INFO-P21-ELF",
+      "observed": {
+        "api_digest_ok": true,
+        "elf_sha256": "796913c1cd43c978765925d1bd8e4a6f176817a3401493d58fce56aed5aca92c",
+        "render_ps4_gnm": "ON",
+        "sha256": "be70f050a2b2e36d831d43dc3ab23559642fb3327057abe48584dd5db5fd793c",
+        "shader_dir": "C:/dgps4-cache/build/p21_runtime_out/app0/assets/shaders"
+      },
+      "ok": true
+    },
+    {
+      "expected": {
+        "device_marker_files": [
+          "src/ps4_app/device_markers.cpp",
+          "src/ps4_app/device_markers.h",
+          "tests/ps4_app/test_device_markers.cpp"
+        ]
+      },
+      "id": "P29-DEVICE-MARKERS-BRANCH",
+      "observed": {
+        "commit": "719e5cba4372972d73d987e848b837a8956d6f7c",
+        "device_marker_files": [
+          "src/ps4_app/device_markers.cpp",
+          "src/ps4_app/device_markers.h",
+          "tests/ps4_app/test_device_markers.cpp"
+        ],
+        "entry_includes_header": true,
+        "ports_includes_header": true
+      },
+      "ok": true
+    },
+    {
+      "expected": {
+        "device_marker_files": []
+      },
+      "id": "P21-NO-DEVICE-MARKERS",
+      "observed": {
+        "commit": "b86008d68224a806292880d153fd77a9ef7798f4",
+        "device_marker_files": [],
+        "entry_mentions_markers": false,
+        "ports_mentions_markers": false
+      },
+      "ok": true
+    },
+    {
+      "expected": {
+        "disclaims_console_pass": true,
+        "mentions_pending": true
+      },
+      "id": "P29-CONSOLE-PENDING-REPORT",
+      "observed": {
+        "disclaims_console_pass": true,
+        "mentions_pending": true,
+        "report_bytes": 15929
+      },
+      "ok": true
+    },
+    {
+      "expected": {
+        "disclaims_console_pass": true,
+        "mentions_p29": true,
+        "mentions_v2_1": true
+      },
+      "id": "P30-REPORT-NOTES-NO-P29",
+      "observed": {
+        "disclaims_console_pass": true,
+        "mentions_p29": true,
+        "mentions_v2_1": true
+      },
+      "ok": true
+    },
+    {
+      "id": "V2-COMPOSITION-EXCLUDES-P29",
+      "observed": {
+        "build_info_checked": true,
+        "p21_markers": 0,
+        "p29_markers": 3
+      },
+      "ok": true
+    },
+    {
+      "expected": "744040a64907f18900d57cb252c30f858677607b",
+      "id": "TAG-ps4-fake-pkg-v2.0-REF",
+      "observed": "744040a64907f18900d57cb252c30f858677607b",
+      "ok": true
+    },
+    {
+      "expected": "744040a64907f18900d57cb252c30f858677607b",
+      "id": "TAG-bundle-uniform720-v2-REF",
+      "observed": "744040a64907f18900d57cb252c30f858677607b",
+      "ok": true
+    }
+  ],
+  "checks_summary": {
+    "failed": 0,
+    "passed": 16,
+    "total": 16
+  },
+  "observed_releases": [
+    {
+      "all_uploaded_with_sha256": true,
+      "asset_count": 698,
+      "draft": false,
+      "id": 502207801,
+      "prerelease": true,
+      "published_at": "2026-12-29T10:18:58Z",
+      "tag": "agent-state",
+      "target_commitish": "main",
+      "total_bytes": 11513914957
+    },
+    {
+      "all_uploaded_with_sha256": true,
+      "asset_count": 102,
+      "draft": false,
+      "id": 503116286,
+      "prerelease": true,
+      "published_at": "2026-12-29T22:31:25Z",
+      "tag": "bundle-uniform720-v1",
+      "target_commitish": "main",
+      "total_bytes": 2544510426
+    },
+    {
+      "all_uploaded_with_sha256": true,
+      "asset_count": 102,
+      "draft": false,
+      "id": 504069780,
+      "prerelease": true,
+      "published_at": "2026-12-30T14:44:14Z",
+      "tag": "bundle-uniform720-v2",
+      "target_commitish": "744040a64907f18900d57cb252c30f858677607b",
+      "total_bytes": 2564463802
+    },
+    {
+      "all_uploaded_with_sha256": true,
+      "asset_count": 1,
+      "draft": false,
+      "id": 502156281,
+      "prerelease": true,
+      "published_at": "2026-12-29T09:35:22Z",
+      "tag": "originals",
+      "target_commitish": "main",
+      "total_bytes": 1195412703
+    },
+    {
+      "all_uploaded_with_sha256": true,
+      "asset_count": 5,
+      "draft": false,
+      "id": 503120779,
+      "prerelease": true,
+      "published_at": "2026-12-29T22:36:33Z",
+      "tag": "ps4-fake-pkg-v1.0",
+      "target_commitish": "main",
+      "total_bytes": 2554215341
+    },
+    {
+      "all_uploaded_with_sha256": true,
+      "asset_count": 7,
+      "draft": false,
+      "id": 504042956,
+      "prerelease": true,
+      "published_at": "2026-12-30T14:24:03Z",
+      "tag": "ps4-fake-pkg-v2.0",
+      "target_commitish": "744040a64907f18900d57cb252c30f858677607b",
+      "total_bytes": 2574936406
+    }
+  ],
+  "owner_register_stale_claims": {
+    "claim_w5_reject_01": {
+      "claim": "Wave-5 real port is merged to main and release-ready.",
+      "evidence": [
+        {
+          "branch": "origin/main",
+          "line": 331,
+          "path": "src/ps4_app/ps4_runtime_ports.cpp",
+          "quote": "if (!impl_->renderer.beginFrame(dg::render::Color::black(),"
+        },
+        {
+          "branch": "origin/agent-30/p33",
+          "line": 18,
+          "path": "reports/tasks/p33.md",
+          "quote": "- **No v2 release exists.** GitHub Releases has only `originals`,"
+        },
+        {
+          "branch": "origin/agent-7/p31",
+          "line": 5,
+          "path": "reports/tasks/p31.md",
+          "quote": "**Outcome: BLOCKED — no PS4 hardware available; 0 PASS / 12 PENDING / 0 FAIL release gates. No gate is claimed as PASS.**"
+        }
+      ],
+      "id": "W5-REJECT-01",
+      "reason": "origin/main b4cdd43 contains no wave-5 integration merge; gate finds 44 blockers/85 findings, p77 716 findings, no v2 release, no console evidence.",
+      "verdict": "REJECTED"
+    },
+    "claim_w5_reject_06": {
+      "claim": "p84/p30 means v2 bundle and wave-5 PKG are released.",
+      "evidence": [
+        {
+          "branch": "origin/agent-46/p84",
+          "line": 14,
+          "path": "reports/tasks/p84.md",
+          "quote": "Status is `PLAN_ONLY_NO_PAYLOAD_BUILD_ON_THIS_VM`: this VM has the extracted UE5 core at `C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK` but no `C:\\dgps4-cache\\analysis` payload caches, so the real pack build is p30's job on a cache VM. The plan validates t"
+        },
+        {
+          "branch": "origin/agent-46/p84",
+          "line": 111,
+          "path": "reports/tasks/p84.md",
+          "quote": "- **No release was published** and no p30/p66/p57 artifacts were modified by p84."
+        },
+        {
+          "branch": "origin/agent-4/p30",
+          "line": 3,
+          "path": "analysis/bundle_v2/reference.json",
+          "quote": "\"build_id\": \"game-bundle-v2\","
+        },
+        {
+          "branch": "origin/agent-30/p33",
+          "line": 18,
+          "path": "reports/tasks/p33.md",
+          "quote": "- **No v2 release exists.** GitHub Releases has only `originals`,"
+        }
+      ],
+      "id": "W5-REJECT-06",
+      "reason": "p84 is PLAN_ONLY; p30 branch has metadata only, no report, no payload/release evidence; p33 confirms no v2 release.",
+      "verdict": "REJECTED"
+    },
+    "observed_correction": "p30 delivered reports/tasks/p30.md at 75e58829 and published ps4-fake-pkg-v2.0 (2026-12-30T14:24:03Z) and bundle-uniform720-v2 (2026-12-30T14:44:14Z) targeting 744040a6; both releases are uploaded and digest-verified. The overall NOT_RELEASE_READY verdict is unchanged because wave-5 is still unmerged on main, gate/p77 blockers remain, fake PKG is unsigned/unbooted, and all 12 hardware gates are PENDING.",
+    "register_release_verdict_reasons": [
+      "No wave-5 integration merge on origin/main b4cdd43; all wave-5 work is on unmerged branches.",
+      "Main gate FAIL: 44 blockers / 41 warnings / 85 findings; p77 baseline 716 genuine findings (137 blocker/525 high/54 medium).",
+      "65 main unresolved mechanics (bar 24/search 21/scoring 20) plus 61 branch unresolved entries; rule_contract 42/49 unresolved.",
+      "UI full-frame parity 0/15 PASS; p02 parity 0/10; p14 original=0; p52 synthetic 7/19 pass; p53 self-check fails (stale UI artifacts).",
+      "Renderer/video not console-proven: GNM stubs/black-frame on main, FFmpeg OFF, p67 baseline shaders not UE material graph, p25 GNM build not run end-to-end.",
+      "Bundle v2 is plan/metadata only (p84 PLAN_ONLY; p30 metadata no report); p66 synthetic fixture only; no real v2 PKG/release.",
+      "No physical PS4 console: 12/12 hardware gates PENDING, 4/4 preconditions PENDING, 10/10 device evaluator subsystems PENDING; p31 BLOCKED 0/12.",
+      "Owner delivery gaps: p20/p29/p34 branches absent; p16/p28/p30/p85 lack reports/tasks reports; 161 helper branches unmerged."
+    ]
+  },
+  "p29_v2_composition": {
+    "conclusion": "v2 release ELF is the p21 GNM-ON build (sha256 796913c1...); p29 device-marker wiring (3 files, wired in ps4_entry/ps4_runtime_ports) exists only on unmerged origin/agent-18/p29 @ 719e5cba4372 and is NOT in the published v2 package. A v2.1 repack after p29/p28 merge is required; console status remains PENDING.",
+    "p21_commit": "b86008d68224a806292880d153fd77a9ef7798f4",
+    "p21_device_marker_files": [],
+    "p21_ref": "origin/agent-4/p21",
+    "p21_sources_mention_device_markers": false,
+    "p29_commit": "719e5cba4372972d73d987e848b837a8956d6f7c",
+    "p29_console_status": "PENDING",
+    "p29_device_marker_files": [
+      "src/ps4_app/device_markers.cpp",
+      "src/ps4_app/device_markers.h",
+      "tests/ps4_app/test_device_markers.cpp"
+    ],
+    "p29_ref": "origin/agent-18/p29",
+    "p29_wiring_verified": true,
+    "p30_build_info": {
+      "api_digest_matches": true,
+      "bytes": 2614,
+      "elf_is_p21_gnm_on": true,
+      "parsed_selected": {
+        "bundle_reference_label": "bundle-uniform720-v2",
+        "eboot_sha256": "b4efa12f3dc7eddf13aa18c9a9916a840e7425069c28c1559339455fba41353f",
+        "elf_bytes": "4212768",
+        "elf_sha256": "796913c1cd43c978765925d1bd8e4a6f176817a3401493d58fce56aed5aca92c",
+        "pkg_bytes": "2574843904",
+        "pkg_extract_checked_files": "106",
+        "pkg_extract_matched_files": "106",
+        "pkg_sha256": "9fa31ab52e22639e3ba320b28d2e3f486b3faf64b1975ae69367c6b661994866",
+        "pkg_validate_fail_checks": "0",
+        "pkg_validate_ok_checks": "28",
+        "render_ps4_gnm": "ON",
+        "shader_dir": "C:/dgps4-cache/build/p21_runtime_out/app0/assets/shaders"
+      },
+      "path": "ps4-fake-pkg-v2.0/build-info.txt",
+      "sha256": "be70f050a2b2e36d831d43dc3ab23559642fb3327057abe48584dd5db5fd793c",
+      "supplied": true
+    }
+  },
+  "p30_branch": {
+    "commit": "75e58829e1b0ba9230b0bef297bdadaef59a6fe2",
+    "ref": "origin/agent-4/p30",
+    "report_bytes": 25201,
+    "report_path": "reports/tasks/p30.md",
+    "report_sha256": "51ae2e923903a118dc77f1aef28e2753529cfb11dbb76cd27eb42d45eeffe7c3"
+  },
+  "p30_bundle_v2_artifacts": [
+    {
+      "expected": {
+        "bytes": 8165,
+        "sha256": "294a0307752bc906f81f00baae9dc53af5aa7ec97d5867aa44f56832cffcc9c8"
+      },
+      "observed": {
+        "bytes": 8165,
+        "sha256": "294a0307752bc906f81f00baae9dc53af5aa7ec97d5867aa44f56832cffcc9c8"
+      },
+      "ok": true,
+      "path": "analysis/bundle_v2/SHA256SUMS"
+    },
+    {
+      "expected": {
+        "bytes": 21630,
+        "sha256": "f5ca5af289f41f8de6fe01d42ed9aab4cc57afa0f137ca62e98798b58aaf6e43"
+      },
+      "observed": {
+        "bytes": 21630,
+        "sha256": "f5ca5af289f41f8de6fe01d42ed9aab4cc57afa0f137ca62e98798b58aaf6e43"
+      },
+      "ok": true,
+      "path": "analysis/bundle_v2/bundle_lock.json"
+    },
+    {
+      "expected": {
+        "bytes": 1131680,
+        "sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953"
+      },
+      "observed": {
+        "bytes": 1131680,
+        "sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953"
+      },
+      "ok": true,
+      "path": "analysis/bundle_v2/manifest.json"
+    },
+    {
+      "expected": {
+        "bytes": 1259,
+        "sha256": "11333767ea300b7153ba3d2e4272a03c6361a99ac2940fad1591114e7036c85c"
+      },
+      "observed": {
+        "bytes": 1259,
+        "sha256": "11333767ea300b7153ba3d2e4272a03c6361a99ac2940fad1591114e7036c85c"
+      },
+      "ok": true,
+      "path": "analysis/bundle_v2/reference.json"
+    },
+    {
+      "expected": {
+        "bytes": 15061,
+        "sha256": "aa97b981106b203aed1f30e4fca42e9a9d2f28d864cab768aa591726f31b40e6"
+      },
+      "observed": {
+        "bytes": 15061,
+        "sha256": "aa97b981106b203aed1f30e4fca42e9a9d2f28d864cab768aa591726f31b40e6"
+      },
+      "ok": true,
+      "path": "analysis/bundle_v2/sha256_index.json"
+    }
+  ],
+  "remote_tag_refs": {
+    "bundle-uniform720-v2": "744040a64907f18900d57cb252c30f858677607b",
+    "ps4-fake-pkg-v2.0": "744040a64907f18900d57cb252c30f858677607b"
+  },
+  "role": "helper",
+  "schema": "dgps4.p32-agent19-release-verification/1",
+  "source": "GitHub Releases API /repos/aminegold2011-crypto/drunken-goddess-ps4/releases (saved locally; no token stored)",
+  "task": "p32",
+  "v2_releases_verified": {
+    "bundle-uniform720-v2": {
+      "asset_checks": [
+        {
+          "expected": {
+            "digest": "sha256:294a0307752bc906f81f00baae9dc53af5aa7ec97d5867aa44f56832cffcc9c8",
+            "size": 8165,
+            "state": "uploaded"
+          },
+          "name": "SHA256SUMS",
+          "observed": {
+            "digest": "sha256:294a0307752bc906f81f00baae9dc53af5aa7ec97d5867aa44f56832cffcc9c8",
+            "size": 8165,
+            "state": "uploaded"
+          },
+          "ok": true
+        },
+        {
+          "expected": {
+            "digest": "sha256:63cbb2a7abc58c3bd3e38dbf0fad709f2145c66943a79553cb8ed73643aa5455",
+            "size": 22906,
+            "state": "uploaded"
+          },
+          "name": "budget_report.json",
+          "observed": {
+            "digest": "sha256:63cbb2a7abc58c3bd3e38dbf0fad709f2145c66943a79553cb8ed73643aa5455",
+            "size": 22906,
+            "state": "uploaded"
+          },
+          "ok": true
+        },
+        {
+          "expected": {
+            "digest": "sha256:7613f77d9a6d2c1c4ebbf0faad2bd646ff8fffbde75172662053692aabb7c3ac",
+            "size": 13139,
+            "state": "uploaded"
+          },
+          "name": "budget_report.md",
+          "observed": {
+            "digest": "sha256:7613f77d9a6d2c1c4ebbf0faad2bd646ff8fffbde75172662053692aabb7c3ac",
+            "size": 13139,
+            "state": "uploaded"
+          },
+          "ok": true
+        },
+        {
+          "expected": {
+            "digest": "sha256:f5ca5af289f41f8de6fe01d42ed9aab4cc57afa0f137ca62e98798b58aaf6e43",
+            "size": 21630,
+            "state": "uploaded"
+          },
+          "name": "bundle_lock.json",
+          "observed": {
+            "digest": "sha256:f5ca5af289f41f8de6fe01d42ed9aab4cc57afa0f137ca62e98798b58aaf6e43",
+            "size": 21630,
+            "state": "uploaded"
+          },
+          "ok": true
+        },
+        {
+          "expected": {
+            "digest": "sha256:38900fe2af66813999752c09156ec50c975768052b0d5065de7cd7d24c21c665",
+            "size": 61430,
+            "state": "uploaded"
+          },
+          "name": "bundle_report.json",
+          "observed": {
+            "digest": "sha256:38900fe2af66813999752c09156ec50c975768052b0d5065de7cd7d24c21c665",
+            "size": 61430,
+            "state": "uploaded"
+          },
+          "ok": true
+        },
+        {
+          "expected": {
+            "digest": "sha256:e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953",
+            "size": 1131680,
+            "state": "uploaded"
+          },
+          "name": "manifest.json",
+          "observed": {
+            "digest": "sha256:e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953",
+            "size": 1131680,
+            "state": "uploaded"
+          },
+          "ok": true
+        },
+        {
+          "expected": {
+            "digest": "sha256:aa97b981106b203aed1f30e4fca42e9a9d2f28d864cab768aa591726f31b40e6",
+            "size": 15061,
+            "state": "uploaded"
+          },
+          "name": "sha256_index.json",
+          "observed": {
+            "digest": "sha256:aa97b981106b203aed1f30e4fca42e9a9d2f28d864cab768aa591726f31b40e6",
+            "size": 15061,
+            "state": "uploaded"
+          },
+          "ok": true
+        }
+      ],
+      "checks": [
+        {
+          "expected": 504069780,
+          "id": "id",
+          "observed": 504069780,
+          "ok": true
+        },
+        {
+          "expected": "2026-12-30T14:44:14Z",
+          "id": "published_at",
+          "observed": "2026-12-30T14:44:14Z",
+          "ok": true
+        },
+        {
+          "expected": false,
+          "id": "draft",
+          "observed": false,
+          "ok": true
+        },
+        {
+          "expected": true,
+          "id": "prerelease",
+          "observed": true,
+          "ok": true
+        },
+        {
+          "expected": "744040a64907f18900d57cb252c30f858677607b",
+          "id": "target_commitish",
+          "observed": "744040a64907f18900d57cb252c30f858677607b",
+          "ok": true
+        },
+        {
+          "expected": 102,
+          "id": "asset_count",
+          "observed": 102,
+          "ok": true
+        },
+        {
+          "expected": 2564463802,
+          "id": "total_bytes",
+          "observed": 2564463802,
+          "ok": true
+        },
+        {
+          "expected": true,
+          "id": "all_uploaded_and_digest",
+          "observed": true,
+          "ok": true
+        }
+      ],
+      "expected_target_commit": "744040a64907f18900d57cb252c30f858677607b",
+      "ok": true,
+      "published_before_owner_generated_utc": true,
+      "published_before_owner_snapshot_utc": false
+    },
+    "ps4-fake-pkg-v2.0": {
+      "asset_checks": [
+        {
+          "expected": {
+            "digest": "sha256:56a2f7d0763aee9d23638ea67e7a0f578b08d30b49daef9b38709e74d1685a74",
+            "size": 1992294400,
+            "state": "uploaded"
+          },
+          "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg.part-aa",
+          "observed": {
+            "digest": "sha256:56a2f7d0763aee9d23638ea67e7a0f578b08d30b49daef9b38709e74d1685a74",
+            "size": 1992294400,
+            "state": "uploaded"
+          },
+          "ok": true
+        },
+        {
+          "expected": {
+            "digest": "sha256:350c8e502de3b97ac7fa7afdcfa03963dc60fd993e03d5a49d05733a715f1aa7",
+            "size": 582549504,
+            "state": "uploaded"
+          },
+          "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg.part-ab",
+          "observed": {
+            "digest": "sha256:350c8e502de3b97ac7fa7afdcfa03963dc60fd993e03d5a49d05733a715f1aa7",
+            "size": 582549504,
+            "state": "uploaded"
+          },
+          "ok": true
+        },
+        {
+          "expected": {
+            "digest": "sha256:2f583690f22cd24525cc0c0f60b66e6cd889c9dc385aaca33ddb24109196d6ab",
+            "size": 800,
+            "state": "uploaded"
+          },
+          "name": "SHA256SUMS.txt",
+          "observed": {
+            "digest": "sha256:2f583690f22cd24525cc0c0f60b66e6cd889c9dc385aaca33ddb24109196d6ab",
+            "size": 800,
+            "state": "uploaded"
+          },
+          "ok": true
+        },
+        {
+          "expected": {
+            "digest": "sha256:be70f050a2b2e36d831d43dc3ab23559642fb3327057abe48584dd5db5fd793c",
+            "size": 2614,
+            "state": "uploaded"
+          },
+          "name": "build-info.txt",
+          "observed": {
+            "digest": "sha256:be70f050a2b2e36d831d43dc3ab23559642fb3327057abe48584dd5db5fd793c",
+            "size": 2614,
+            "state": "uploaded"
+          },
+          "ok": true
+        },
+        {
+          "expected": {
+            "digest": "sha256:948fb418ab2d6b4c3d71688d4cf99a7bf9fa4ada912dc8185298f9799029b996",
+            "size": 82266,
+            "state": "uploaded"
+          },
+          "name": "package-report.json",
+          "observed": {
+            "digest": "sha256:948fb418ab2d6b4c3d71688d4cf99a7bf9fa4ada912dc8185298f9799029b996",
+            "size": 82266,
+            "state": "uploaded"
+          },
+          "ok": true
+        },
+        {
+          "expected": {
+            "digest": "sha256:c1408dc7a789063d19b47a0977a3c145a8404d2e8b4e8977640359aff2358203",
+            "size": 1758,
+            "state": "uploaded"
+          },
+          "name": "release-manifest.json",
+          "observed": {
+            "digest": "sha256:c1408dc7a789063d19b47a0977a3c145a8404d2e8b4e8977640359aff2358203",
+            "size": 1758,
+            "state": "uploaded"
+          },
+          "ok": true
+        },
+        {
+          "expected": {
+            "digest": "sha256:38c18d39a33616eb1bcb8e341b0b7341922d6253d25673aa694239a2591a5f33",
+            "size": 5064,
+            "state": "uploaded"
+          },
+          "name": "reproduce.sh",
+          "observed": {
+            "digest": "sha256:38c18d39a33616eb1bcb8e341b0b7341922d6253d25673aa694239a2591a5f33",
+            "size": 5064,
+            "state": "uploaded"
+          },
+          "ok": true
+        }
+      ],
+      "checks": [
+        {
+          "expected": 504042956,
+          "id": "id",
+          "observed": 504042956,
+          "ok": true
+        },
+        {
+          "expected": "2026-12-30T14:24:03Z",
+          "id": "published_at",
+          "observed": "2026-12-30T14:24:03Z",
+          "ok": true
+        },
+        {
+          "expected": false,
+          "id": "draft",
+          "observed": false,
+          "ok": true
+        },
+        {
+          "expected": true,
+          "id": "prerelease",
+          "observed": true,
+          "ok": true
+        },
+        {
+          "expected": "744040a64907f18900d57cb252c30f858677607b",
+          "id": "target_commitish",
+          "observed": "744040a64907f18900d57cb252c30f858677607b",
+          "ok": true
+        },
+        {
+          "expected": 7,
+          "id": "asset_count",
+          "observed": 7,
+          "ok": true
+        },
+        {
+          "expected": 2574936406,
+          "id": "total_bytes",
+          "observed": 2574936406,
+          "ok": true
+        },
+        {
+          "expected": true,
+          "id": "all_uploaded_and_digest",
+          "observed": true,
+          "ok": true
+        }
+      ],
+      "expected_target_commit": "744040a64907f18900d57cb252c30f858677607b",
+      "ok": true,
+      "published_before_owner_generated_utc": true,
+      "published_before_owner_snapshot_utc": true
+    }
+  }
+}
