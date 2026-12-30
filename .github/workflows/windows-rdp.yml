@@ -18,6 +18,14 @@ on:
         description: Windows RDP password (falls back to the RDP_PASSWORD repository secret)
         required: false
         default: ""
+      runner_os:
+        description: "Runner image (windows-2022 = Windows 10 gen default; windows-2025 = Windows 11 gen fallback when windows-2022 is busy)"
+        required: false
+        default: "windows-2022"
+        type: choice
+        options:
+          - windows-2022
+          - windows-2025
 
 permissions:
   contents: write
@@ -26,7 +34,7 @@ permissions:
 
 jobs:
   windows:
-    runs-on: windows-2022
+    runs-on: ${{ (inputs.runner_os == 'windows-2025') && 'windows-2025' || 'windows-2022' }}
     timeout-minutes: 350
 
     steps:
@@ -34,6 +42,7 @@ jobs:
         shell: pwsh
         env:
           AGENT_NUMBER: ${{ inputs.agent }}
+          RUNNER_OS_REQUEST: ${{ inputs.runner_os }}
         run: |
           $raw = "$env:AGENT_NUMBER".Trim()
           if (-not $raw) { $raw = "41" }
@@ -43,7 +52,7 @@ jobs:
           }
           "DG_AGENT_NUMBER=$n" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
           "DG_WORK_DIR=C:\dgps4-a$n" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
-          Write-Host "Agent: agent-$n  workspace: C:\dgps4-a$n"
+          Write-Host "Agent: agent-$n  workspace: C:\dgps4-a$n  runner-image: $env:ImageOS/$env:ImageVersion (requested=$env:RUNNER_OS_REQUEST)"
 
       - name: Checkout runner repository (workflow)
         uses: actions/checkout@v4
