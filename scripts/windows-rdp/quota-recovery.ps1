@@ -1,0 +1,1278 @@
+param([switch]$FunctionsOnly)
+
+# Drunken Goddess Reflux PS4 fleet watchdog (agents 1-60, shared git task board).
+# - Ensures the runner has a cloned canonical repo and asks board/tasks.json for work
+#   via `fleet-board.py next` (auto-claims an open task or offers HELP on a peer request).
+# - Always opens a fresh OpenCode session per assignment (TASK.md written from board JSON).
+# - On idle: validates the pushed branch/report; if valid records done/helper-done and
+#   moves to the next board task; otherwise nudges the agent with exact validation errors.
+# - Periodically checkpoints workspace + OpenCode DB to the runner repo release agent-state.
+# - On free-limit: sends "complete", checkpoints, dispatches a replacement RDP run for the
+#   same agent number, then shuts this run down (storm guard 2 replacements / 30 min).
+# - Before the 350-minute workflow limit, checkpoints + dispatches replacement + shuts down.
+# - When no work exists yet, waits on standby and polls the board so new tasks are picked up.
+# - When every board task is done, shuts down cleanly. Never deletes OpenCode sessions.
+
+$ErrorActionPreference = "Continue"
+$ProgressPreference = "SilentlyContinue"
+
+$script:ProgramDataDir = "C:\ProgramData\opencode"
+$script:ConfigPath = Join-Path $script:ProgramDataDir "runner-config.json"
+$script:LogPath = Join-Path $script:ProgramDataDir "quota-recovery.log"
+$script:ShutdownRequestPath = Join-Path $script:ProgramDataDir "shutdown-request.json"
+$script:WatchdogVersion = "2026-12-29-dgps4-board-v1"
+$script:PollSeconds = 8
+$script:ProbeWaitSeconds = 18
+$script:CheckpointIntervalSeconds = 120
+$script:BoardPollSeconds = 12
+$script:WorkDir = "C:\dgps4-a1"
+$script:RepoDir = "C:\dgps4-a1\repo"
+$script:BinDir = "C:\dgps4-a1\bin"
+$script:AgentDir = "C:\dgps4-a1\.agent"
+$script:StatePath = Join-Path $script:AgentDir "watchdog-state.json"
+$script:CurrentTaskPath = Join-Path $script:AgentDir "current-task.json"
+$script:SessionPath = Join-Path $script:AgentDir "session.json"
+$script:BoardScript = Join-Path $script:BinDir "fleet-board.py"
+$script:GitScript = Join-Path $script:BinDir "ps4-git.py"
+$script:FetchScript = Join-Path $script:BinDir "ps4-fetch.py"
+
+function Set-WorkPaths {
+  param([string]$WorkDir)
+  $script:WorkDir = $WorkDir
+  $script:RepoDir = Join-Path $WorkDir "repo"
+  $script:BinDir = Join-Path $WorkDir "bin"
+  $script:AgentDir = Join-Path $WorkDir ".agent"
+  $script:StatePath = Join-Path $script:AgentDir "watchdog-state.json"
+  $script:CurrentTaskPath = Join-Path $script:AgentDir "current-task.json"
+  $script:SessionPath = Join-Path $script:AgentDir "session.json"
+  $script:BoardScript = Join-Path $script:BinDir "fleet-board.py"
+  $script:GitScript = Join-Path $script:BinDir "ps4-git.py"
+  $script:FetchScript = Join-Path $script:BinDir "ps4-fetch.py"
+}
+
+try { New-Item -ItemType Directory -Force -Path $script:ProgramDataDir, "C:\runner-tools" | Out-Null } catch {}
+
+
+function Write-Log {
+  param([string]$Message)
+  try {
+    $line = "$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') $Message"
+    Add-Content -LiteralPath $script:LogPath -Value $line -Encoding UTF8
+    Write-Host $line
+  } catch {}
+}
+
+function ConvertTo-Hashtable {
+  param($Object)
+  if ($null -eq $Object) { return $null }
+  if ($Object -is [System.Collections.IDictionary]) { return $Object }
+  if ($Object -is [pscustomobject]) {
+    $h = @{}
+    foreach ($p in $Object.PSObject.Properties) { $h[$p.Name] = ConvertTo-Hashtable $p.Value }
+    return $h
+  }
+  if (($Object -is [System.Collections.IEnumerable]) -and -not ($Object -is [string])) {
+    $list = @()
+    foreach ($v in $Object) { $list += ,(ConvertTo-Hashtable $v) }
+    # Unary comma: keep single-element arrays as arrays (a plain `return $list` unrolls them
+    # into a scalar, which reset replacementTimes to [] on every restore and re-armed the storm).
+    return ,$list
+  }
+  return $Object
+}
+
+function Read-JsonFile {
+  param([string]$Path)
+  if (-not (Test-Path -LiteralPath $Path)) { return $null }
+  try {
+    $raw = Get-Content -Raw -LiteralPath $Path -ErrorAction Stop
+    if (-not $raw) { return $null }
+    return (ConvertTo-Hashtable ($raw | ConvertFrom-Json))
+  } catch {
+    Write-Log "JSON read error ${Path}: $($_.Exception.Message)"
+    return $null
+  }
+}
+
+function Write-JsonFile {
+  param([string]$Path, $Object)
+  try {
+    $dir = Split-Path -Parent $Path
+    if ($dir -and -not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Force -Path $dir | Out-Null }
+    $json = $Object | ConvertTo-Json -Depth 16
+    [IO.File]::WriteAllText($Path, $json, (New-Object System.Text.UTF8Encoding -ArgumentList $false))
+    return $true
+  } catch {
+    Write-Log "JSON write error ${Path}: $($_.Exception.Message)"
+    return $false
+  }
+}
+
+function Get-WatchdogConfig {
+  $cfg = Read-JsonFile -Path $script:ConfigPath
+  if (-not $cfg) { throw "Runner config missing: $($script:ConfigPath)" }
+  foreach ($k in @("agent", "agentName", "repo", "runId", "runNumber", "token", "projectRepo", "projectToken", "pythonExe", "checkpointScript", "checkpointStateDir", "opencodeDb", "downloadsDir", "workDir")) {
+    if (-not $cfg.ContainsKey($k) -or -not $cfg[$k]) { throw "Runner config missing key: $k" }
+  }
+  return $cfg
+}
+
+function New-WatchdogState {
+  return @{
+    handledErrors = @{}
+    handledCompletions = @{}
+    shutdownRequested = $false
+  }
+}
+
+function Load-WatchdogState {
+  $state = $null
+  try {
+    if (Test-Path -LiteralPath $script:StatePath) {
+      $raw = Get-Content -Raw -LiteralPath $script:StatePath -ErrorAction Stop
+      if ($raw) { $state = ConvertTo-Hashtable ($raw | ConvertFrom-Json) }
+    }
+  } catch {
+    Write-Log "State load error: $($_.Exception.Message)"
+  }
+  if (-not $state -or -not ($state -is [System.Collections.IDictionary])) { $state = New-WatchdogState }
+  foreach ($key in @("handledErrors", "handledCompletions")) {
+    if (-not $state.ContainsKey($key) -or -not ($state[$key] -is [System.Collections.IDictionary])) { $state[$key] = @{} }
+  }
+  if (-not $state.ContainsKey("shutdownRequested")) { $state["shutdownRequested"] = $false }
+  $rt = $state["replacementTimes"]
+  if ($rt -is [string]) {
+    # Single-element JSON arrays arrive here as a scalar string; keep the timestamp.
+    if ($rt) { $state["replacementTimes"] = @([string]$rt) } else { $state["replacementTimes"] = @() }
+  } elseif (-not $rt -or -not ($rt -is [System.Collections.IEnumerable])) {
+    $state["replacementTimes"] = @()
+  }
+  return $state
+}
+
+function Save-WatchdogState {
+  param($State)
+  [void](Write-JsonFile -Path $script:StatePath -Object $State)
+}
+
+function Get-OpenCodeService {
+  $files = @(Get-ChildItem -Path "C:\Users\*\.local\state\opencode\service.json" -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending)
+  foreach ($f in $files) {
+    try {
+      $j = Get-Content -Raw -LiteralPath $f.FullName -ErrorAction Stop | ConvertFrom-Json
+      if (-not $j.url -or -not $j.password) { continue }
+      $token = [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes("opencode:" + [string]$j.password))
+      $headers = @{ Authorization = "Basic $token" }
+      $null = Invoke-RestMethod -Uri ([string]$j.url + "/api/session?order=desc&limit=1") -Headers $headers -TimeoutSec 5
+      return @{ Url = [string]$j.url; Headers = $headers; File = $f.FullName }
+    } catch {}
+  }
+  return $null
+}
+
+function Invoke-OpenCodeApi {
+  param($Svc, [string]$Path, [string]$Method = "Get", $Body = $null, [int]$TimeoutSec = 15)
+  $params = @{
+    Uri = ($Svc.Url + $Path)
+    Headers = $Svc.Headers
+    Method = $Method
+    TimeoutSec = $TimeoutSec
+    ErrorAction = "Stop"
+  }
+  if ($null -ne $Body) {
+    $json = $Body | ConvertTo-Json -Depth 12 -Compress
+    $params.ContentType = "application/json"
+    $params.Body = [Text.Encoding]::UTF8.GetBytes($json)
+  }
+  return Invoke-RestMethod @params
+}
+
+function Get-OpenCodeSessions {
+  param($Svc, [int]$Limit = 12)
+  try {
+    $r = Invoke-OpenCodeApi -Svc $Svc -Path "/api/session?order=desc&limit=$Limit" -TimeoutSec 8
+    return @($r.data)
+  } catch {
+    return @()
+  }
+}
+
+function Test-SessionExists {
+  param($Svc, [string]$SessionId)
+  if (-not $SessionId) { return $false }
+  try {
+    $null = Invoke-OpenCodeApi -Svc $Svc -Path ("/api/session/" + $SessionId + "/message?order=desc&limit=1") -TimeoutSec 8
+    return $true
+  } catch {
+    return $false
+  }
+}
+
+function Approve-PendingPermissions {
+  param($Svc, $Sessions)
+  foreach ($s in @($Sessions)) {
+    if (-not $s -or -not $s.id) { continue }
+    try {
+      $r = Invoke-OpenCodeApi -Svc $Svc -Path ("/api/session/" + [string]$s.id + "/permission") -TimeoutSec 5
+      foreach ($p in @($r.data)) {
+        if (-not $p -or -not $p.id) { continue }
+        $body = @{ decision = "always" }
+        $null = Invoke-OpenCodeApi -Svc $Svc -Path ("/api/session/" + [string]$s.id + "/permission/" + [string]$p.id + "/reply") -Method "Post" -Body $body -TimeoutSec 5
+        Write-Log "Auto-approved pending permission request $($p.id) session=$($s.id) action=$($p.action)"
+      }
+    } catch {}
+  }
+}
+
+function Send-OpenCodePrompt {
+  param($Svc, [string]$SessionId, [string]$Text)
+  $body = @{ text = $Text }
+  return Invoke-OpenCodeApi -Svc $Svc -Path ("/api/session/" + $SessionId + "/prompt") -Method "Post" -Body $body -TimeoutSec 20
+}
+
+function New-OpenCodeSession {
+  param($Svc, [string]$AgentMode = "build")
+  $mode = "build"
+  if ($AgentMode -and ($AgentMode.ToLowerInvariant() -eq "plan")) { $mode = "plan" }
+  $body = @{
+    location = @{ directory = $script:WorkDir }
+    agent = $mode
+    model = @{ id = "deepseek-v4.1-flash-free"; providerID = "opencode"; variant = "max" }
+  }
+  $r = Invoke-OpenCodeApi -Svc $Svc -Path "/api/session" -Method "Post" -Body $body -TimeoutSec 20
+  if (-not $r -or -not $r.data -or -not $r.data.id) { throw "Session create returned no data.id" }
+  return $r.data
+}
+
+function Test-SessionReply {
+  param($Svc, [string]$SessionId, [int]$TimeoutSeconds = 18)
+  $deadline = (Get-Date).AddSeconds($TimeoutSeconds)
+  while ((Get-Date) -lt $deadline) {
+    Start-Sleep -Seconds 3
+    try {
+      Approve-PendingPermissions -Svc $Svc -Sessions @(@{ id = $SessionId })
+      $r = Invoke-OpenCodeApi -Svc $Svc -Path ("/api/session/" + $SessionId + "/message?order=desc&limit=8") -TimeoutSec 10
+      foreach ($m in @($r.data)) {
+        if (-not $m) { continue }
+        if ($m.type -eq "user") { break }
+        if ($m.error) {
+          $errJson = $m.error | ConvertTo-Json -Compress -Depth 6
+          $retryAfterMs = [long]0
+          try { if ($m.error.retryAfterMs) { $retryAfterMs = [long]$m.error.retryAfterMs } } catch {}
+          if ($errJson -match "free-limit|FreeUsageLimit|Free usage limit|usage limit reached|QuotaExceeded") {
+            return @{ Status = "free_limit"; MessageId = [string]$m.id; Error = $errJson; RetryAfterMs = $retryAfterMs }
+          }
+          return @{ Status = "other_error"; MessageId = [string]$m.id; Error = $errJson; RetryAfterMs = $retryAfterMs }
+        }
+        if ($m.type -eq "assistant" -or $m.type -eq "synthetic" -or $m.type -eq "shell") {
+          return @{ Status = "ok"; MessageId = [string]$m.id; Error = ""; RetryAfterMs = [long]0 }
+        }
+        if ($m.type -eq "idle" -and [string]$m.outcome -eq "succeeded") {
+          return @{ Status = "ok"; MessageId = [string]$m.id; Error = ""; RetryAfterMs = [long]0 }
+        }
+      }
+    } catch {
+      Write-Log "Polling session ${SessionId} failed: $($_.Exception.Message)"
+    }
+  }
+  return @{ Status = "pending"; MessageId = ""; Error = ""; RetryAfterMs = [long]0 }
+}
+
+function Invoke-CheckpointSave {
+  param([string]$Reason, [int]$Retries = 2)
+  $cfg = $script:Cfg
+  $env:DG_REPO = [string]$cfg.repo
+  $env:DG_CHECKPOINT_TOKEN = [string]$cfg.token
+  $env:DG_RUN_ID = [string]$cfg.runId
+  $env:DG_RUN_NUMBER = [string]$cfg.runNumber
+  $env:DG_CHECKPOINT_STATE_DIR = [string]$cfg.checkpointStateDir
+  $env:DG_OPENCODE_DB = [string]$cfg.opencodeDb
+  $env:DG_DOWNLOADS_DIR = [string]$cfg.downloadsDir
+  $python = [string]$cfg.pythonExe
+  $scriptPath = [string]$cfg.checkpointScript
+  $unit = ""
+  $task = Get-CurrentTask
+  if ($task -and $task.taskId) { $unit = [string]$task.taskId }
+  for ($attempt = 1; $attempt -le $Retries; $attempt++) {
+    try {
+      # PowerShell 5 drops an empty native-command argument, so omit --unit when unknown.
+      $cliArgs = @($scriptPath, "save", "--work", $script:WorkDir, "--agent", $script:AgentName)
+      if ($unit) { $cliArgs += @("--unit", $unit) }
+      $cliArgs += "--final"
+      $out = (& $python @cliArgs 2>&1 | Out-String).Trim()
+      if ($LASTEXITCODE -eq 0) {
+        Write-Log "Checkpoint saved ($Reason, attempt $attempt): $out"
+        return $true
+      }
+      Write-Log "Checkpoint save failed ($Reason, attempt $attempt) rc=${LASTEXITCODE}: $out"
+    } catch {
+      Write-Log "Checkpoint save error ($Reason, attempt $attempt): $($_.Exception.Message)"
+    }
+    Start-Sleep -Seconds 4
+  }
+  return $false
+}
+
+function Get-GitHubHeaders {
+  return @{
+    Authorization = "Bearer $([string]$script:Cfg.token)"
+    Accept = "application/vnd.github+json"
+    "X-GitHub-Api-Version" = "2022-11-28"
+    "User-Agent" = "dgps4-fleet-watchdog"
+  }
+}
+
+function Get-ActiveRunsForAgent {
+  param([int]$AgentNum, [string]$ExcludeRunId = "")
+  $runs = @()
+  try {
+    $resp = Invoke-RestMethod -Headers (Get-GitHubHeaders) -Uri "https://api.github.com/repos/$([string]$script:Cfg.repo)/actions/workflows/windows-rdp.yml/runs?per_page=50" -TimeoutSec 20
+    $runs = @($resp.workflow_runs)
+  } catch {
+    Write-Log "Run list check failed: $($_.Exception.Message)"
+    return @()
+  }
+  $out = @()
+  foreach ($r in $runs) {
+    if (-not $r) { continue }
+    $id = [string]$r.id
+    if ($ExcludeRunId -and ($id -eq $ExcludeRunId)) { continue }
+    $st = [string]$r.status
+    if ($st -notin @("queued", "in_progress", "waiting", "pending", "requested")) { continue }
+    $title = [string]$r.display_title
+    if ($title -match ("agent-" + $AgentNum + "\b")) { $out += $r }
+  }
+  return $out
+}
+
+function Request-ReplacementRun {
+  $exclude = [string]$script:Cfg.runId
+  $existing = @(Get-ActiveRunsForAgent -AgentNum $script:AgentNumber -ExcludeRunId $exclude)
+  if ($existing.Count -gt 0) {
+    Write-Log "Replacement already active/queued for agent-$($script:AgentNumber): run $($existing[0].id) ($($existing[0].status))"
+    return $true
+  }
+  try {
+    $body = @{ ref = "main"; inputs = @{ agent = [string]$script:AgentNumber } } | ConvertTo-Json -Depth 5 -Compress
+    $headers = Get-GitHubHeaders
+    $headers["Content-Type"] = "application/json"
+    $null = Invoke-RestMethod -Method Post -Headers $headers -Uri "https://api.github.com/repos/$([string]$script:Cfg.repo)/actions/workflows/windows-rdp.yml/dispatches" -Body ([Text.Encoding]::UTF8.GetBytes($body)) -TimeoutSec 25
+    Write-Log "Dispatched replacement windows-rdp run for agent-$($script:AgentNumber)."
+    return $true
+  } catch {
+    Write-Log "Replacement dispatch failed: $($_.Exception.Message)"
+    return $false
+  }
+}
+
+function Request-Shutdown {
+  param([string]$Reason)
+  $doc = @{
+    reason = $Reason
+    agent = $script:AgentNumber
+    agentName = $script:AgentName
+    runId = [string]$script:Cfg.runId
+    at = (Get-Date).ToUniversalTime().ToString("o")
+  }
+  [void](Write-JsonFile -Path $script:ShutdownRequestPath -Object $doc)
+  Write-Log "Shutdown requested for agent-$($script:AgentNumber): $Reason"
+}
+
+function Get-MessageList {
+  param($Svc, [string]$SessionId, [int]$Limit = 8)
+  try {
+    $r = Invoke-OpenCodeApi -Svc $Svc -Path ("/api/session/" + $SessionId + "/message?order=desc&limit=$Limit") -TimeoutSec 8
+    return @($r.data)
+  } catch {
+    return @()
+  }
+}
+
+function Test-LimitErrorText {
+  param([string]$Text)
+  return ($Text -match "free-limit|FreeUsageLimit|Free usage limit|usage limit reached|QuotaExceeded")
+}
+
+function Mark-PreexistingEventsHandled {
+  param($Svc, [string]$SessionId, $State)
+  foreach ($m in @(Get-MessageList -Svc $Svc -SessionId $SessionId -Limit 8)) {
+    if (-not $m) { continue }
+    if ($m.type -eq "user") { break }
+    $fp = $SessionId + "|" + [string]$m.id
+    if ($m.error) {
+      $errJson = $m.error | ConvertTo-Json -Compress -Depth 6
+      if (Test-LimitErrorText -Text $errJson) {
+        $State.handledErrors[$fp] = @{ status = "pre_runner"; session = $SessionId; message = [string]$m.id; at = (Get-Date).ToUniversalTime().ToString("o") }
+      }
+    }
+    if ([string]$m.type -eq "idle" -and [string]$m.outcome -eq "succeeded" -and -not $m.error) {
+      $State.handledCompletions[$fp] = @{ status = "pre_runner"; session = $SessionId; at = (Get-Date).ToUniversalTime().ToString("o") }
+    }
+  }
+  Save-WatchdogState -State $State
+}
+
+function Get-ActiveSessionIds {
+  param($Svc)
+  $ids = @()
+  try {
+    $r = Invoke-OpenCodeApi -Svc $Svc -Path "/api/session/active" -TimeoutSec 8
+    if ($r -and $r.data) {
+      foreach ($p in $r.data.PSObject.Properties) { $ids += [string]$p.Name }
+    }
+  } catch {}
+  return $ids
+}
+
+function Get-ActiveLimitEvent {
+  param($Svc, $Sessions, $State)
+  foreach ($s in @($Sessions)) {
+    if (-not $s -or -not $s.id) { continue }
+    $sid = [string]$s.id
+    foreach ($m in @(Get-MessageList -Svc $Svc -SessionId $sid -Limit 4)) {
+      if (-not $m) { continue }
+      if ($m.type -eq "user") { break }
+      if (-not $m.error) { continue }
+      if ($m.type -ne "idle" -and $m.type -ne "assistant") { continue }
+      $errJson = $m.error | ConvertTo-Json -Compress -Depth 6
+      if (Test-LimitErrorText -Text $errJson) {
+        $fp = $sid + "|" + [string]$m.id
+        if ($State.handledErrors.ContainsKey($fp)) {
+          $st = [string]$State.handledErrors[$fp].status
+          if ($st -in @("recovered", "superseded", "shutdown_requested", "pre_runner")) { break }
+        }
+        return @{ Session = $s; Message = $m; Fingerprint = $fp }
+      }
+    }
+  }
+  return $null
+}
+
+function Get-LimitRetryAfterMs {
+  param($Check, $Event)
+  $ms = [long]0
+  try { if ($Check -and $Check.RetryAfterMs) { $ms = [long]$Check.RetryAfterMs } } catch {}
+  if ($ms -le 0) {
+    try { if ($Event -and $Event.Message -and $Event.Message.error -and $Event.Message.error.retryAfterMs) { $ms = [long]$Event.Message.error.retryAfterMs } } catch {}
+  }
+  return $ms
+}
+
+function Invoke-TokenLimitShutdown {
+  param($Svc, $Event, $State)
+  $sid = [string]$Event.Session.id
+  $fp = [string]$Event.Fingerprint
+  $entry = $null
+  if ($State.handledErrors.ContainsKey($fp)) { $entry = $State.handledErrors[$fp] }
+  if (-not $entry) {
+    $task = Get-CurrentTask
+    $entry = @{ status = "detected"; session = $sid; message = [string]$Event.Message.id; at = (Get-Date).ToUniversalTime().ToString("o") }
+    if ($task) { $entry.taskId = [string]$task.taskId }
+    $State.handledErrors[$fp] = $entry
+    Save-WatchdogState -State $State
+    Write-Log "Free-limit detected: session=$sid message=$fp task=$($entry.taskId)"
+  }
+  if ([string]$entry.status -eq "shutdown_requested") { return }
+  if ([string]$entry.status -eq "recovered") { return }
+  if ([string]$entry.status -eq "waiting_limit") {
+    # Checkpoint restored from the old wait-in-runner watchdog: proceed straight to
+    # checkpoint + replacement RDP instead of returning and staying parked.
+    $entry.status = "checkpointing"
+    $State.handledErrors[$fp] = $entry
+    Save-WatchdogState -State $State
+  }
+  $limitRetryAfterMs = [long]0
+
+  if ([string]$entry.status -eq "detected") {
+    # Capture diagnostics into the workspace so they are uploaded with the checkpoint.
+    try {
+      $diagDir = Join-Path $script:AgentDir "diag"
+      New-Item -ItemType Directory -Force -Path $diagDir | Out-Null
+      $Event.Message | ConvertTo-Json -Depth 14 | Out-File -LiteralPath (Join-Path $diagDir "limit-message.json") -Encoding utf8
+      $sessMsgs = @(Get-MessageList -Svc $Svc -SessionId $sid -Limit 6)
+      ($sessMsgs | ConvertTo-Json -Depth 14) | Out-File -LiteralPath (Join-Path $diagDir "session-messages.json") -Encoding utf8
+      if (Test-Path -LiteralPath $script:LogPath) { Copy-Item -LiteralPath $script:LogPath -Destination (Join-Path $diagDir "quota-recovery.log") -Force }
+      $rdpCfg = "C:\Users\RDP\.config\opencode\opencode.json"
+      if (Test-Path -LiteralPath $rdpCfg) { Copy-Item -LiteralPath $rdpCfg -Destination (Join-Path $diagDir "rdp-opencode.json") -Force }
+      $rdpCli = "C:\Users\RDP\.config\opencode\cli.json"
+      if (Test-Path -LiteralPath $rdpCli) { Copy-Item -LiteralPath $rdpCli -Destination (Join-Path $diagDir "rdp-cli.json") -Force }
+      $rdpLogs = "C:\Users\RDP\.local\share\opencode\log"
+      if (Test-Path -LiteralPath $rdpLogs) { Copy-Item -Path (Join-Path $rdpLogs "*.log") -Destination (Join-Path $diagDir "rdp-opencode.log") -Force -ErrorAction SilentlyContinue }
+      $svcLog = "C:\ProgramData\opencode\service-start.log"
+      if (Test-Path -LiteralPath $svcLog) { Copy-Item -LiteralPath $svcLog -Destination (Join-Path $diagDir "service-start.log") -Force }
+      $svcInfo = Get-ChildItem -Path "C:\Users\RDP\.local\state\opencode\service.json" -ErrorAction SilentlyContinue | ForEach-Object { Get-Content -Raw -LiteralPath $_.FullName }
+      ($svcInfo | Out-String) | Out-File -LiteralPath (Join-Path $diagDir "service.json.txt") -Encoding utf8
+      $dbInfo = @()
+      foreach ($p in @("C:\Users\RDP\.local\share\opencode\opencode.db", "C:\Users\RDP\.local\share\opencode\opencode.db-wal")) { if (Test-Path -LiteralPath $p) { $fi = Get-Item -LiteralPath $p; $dbInfo += "$($fi.FullName) size=$($fi.Length)" } else { $dbInfo += "$p MISSING" } }
+      ($dbInfo | Out-String) | Out-File -LiteralPath (Join-Path $diagDir "db-info.txt") -Encoding utf8
+    } catch {
+      Write-Log "Diag capture error: $($_.Exception.Message)"
+    }
+    # Rule: never delete a session without first sending "complete".
+    try {
+      $null = Send-OpenCodePrompt -Svc $Svc -SessionId $sid -Text "complete"
+      Write-Log "Sent 'complete' to limited session $sid before checkpoint/shutdown"
+    } catch {
+      Write-Log "Sending 'complete' to limited session $sid failed: $($_.Exception.Message)"
+    }
+    $check = Test-SessionReply -Svc $Svc -SessionId $sid -TimeoutSeconds $script:ProbeWaitSeconds
+    if ($check.Status -eq "ok" -or $check.Status -eq "pending") {
+      $entry.status = "recovered"
+      $entry.recoveredAt = (Get-Date).ToUniversalTime().ToString("o")
+      $State.handledErrors[$fp] = $entry
+      Save-WatchdogState -State $State
+      Write-Log "Free-limit recovered for session $sid after 'complete' (status=$($check.Status)); no shutdown."
+      return
+    }
+    $entry.status = "checkpointing"
+    $entry.limitStatus = [string]$check.Status
+    $State.handledErrors[$fp] = $entry
+    Save-WatchdogState -State $State
+    Write-Log "Session $sid still limited (status=$($check.Status)); saving final checkpoint before replacement."
+    $limitRetryAfterMs = Get-LimitRetryAfterMs -Check $check -Event $Event
+  }
+
+  # Free-limit -> new RDP (user directive 2026-12-27): do NOT sit waiting in this
+  # runner for retryAfterMs (~60 min) while the agent appears removed from the fleet.
+  # Save the checkpoint and dispatch a replacement windows-rdp run for this agent right
+  # away; the replacement opens a FRESH OpenCode session on a new RDP and continues the
+  # same task. (The previous wait-in-runner change left all 8 active wave-4 agents
+  # parked in "limit" for ~1 hour.)
+  Write-Log "Free-limit persists on session $sid (retryAfterMs=$limitRetryAfterMs); saving checkpoint and dispatching replacement RDP now."
+
+  # Replacement storm guard: on 2026-12-26 the free gateway rejected fresh runners
+  # immediately, and each replacement spawned another replacement. Allow at most
+  # 2 automatic replacements per agent per 30 minutes; after that just stop and
+  # let the phone-side dispatcher decide when to retry. The counter is written
+  # BEFORE the checkpoint so the next runner restores it.
+  $nowUtc = (Get-Date).ToUniversalTime()
+  $cutoff = $nowUtc.AddMinutes(-30)
+  $recent = @()
+  foreach ($t in @($State["replacementTimes"])) {
+    if (-not $t) { continue }
+    try {
+      $dt = [datetime]::Parse([string]$t).ToUniversalTime()
+      if ($dt -gt $cutoff) { $recent += $dt.ToString("o") }
+    } catch {}
+  }
+  $allowReplace = ($recent.Count -lt 2)
+  if ($allowReplace) { $recent += $nowUtc.ToString("o") }
+  $State["replacementTimes"] = $recent
+  Save-WatchdogState -State $State
+
+  $saved = Invoke-CheckpointSave -Reason "token_limit" -Retries 3
+  if (-not $saved) {
+    Write-Log "Final checkpoint failed after retries; dispatching replacement anyway so the limited runner is not left stranded."
+  }
+
+  if ($allowReplace) {
+    [void](Request-ReplacementRun)
+  } else {
+    Write-Log "Replacement storm guard: $($recent.Count) automatic replacements for agent-$($script:AgentNumber) in last 30m; NOT dispatching another."
+  }
+  $entry.status = "shutdown_requested"
+  $entry.shutdownAt = (Get-Date).ToUniversalTime().ToString("o")
+  $State.handledErrors[$fp] = $entry
+  $State.shutdownRequested = $true
+  Save-WatchdogState -State $State
+  Request-Shutdown -Reason "token_limit"
+  $script:StopWatchdog = $true
+}
+
+function Get-CompletedIdleEvent {
+  param($Svc, $State, [string[]]$ActiveIds = @(), [string]$OnlySessionId = "")
+  $sessions = @(Get-OpenCodeSessions -Svc $Svc -Limit 12)
+  foreach ($s in $sessions) {
+    if (-not $s -or -not $s.id) { continue }
+    $sid = [string]$s.id
+    if ($OnlySessionId -and ($sid -ne $OnlySessionId)) { continue }
+    if ($ActiveIds -contains $sid) { continue }
+    $msgs = @(Get-MessageList -Svc $Svc -SessionId $sid -Limit 8)
+    if ($msgs.Count -eq 0) { continue }
+    $m = $msgs[0]
+    if (-not $m) { continue }
+    if ([string]$m.type -ne "idle") { continue }
+    if ([string]$m.outcome -ne "succeeded") { continue }
+    if ($m.error) { continue }
+    $fp = $sid + "|" + [string]$m.id
+    if ($State.handledCompletions.ContainsKey($fp)) { continue }
+    return @{ Session = $s; IdleMessage = $m; Fingerprint = $fp }
+  }
+  return $null
+}
+
+function Invoke-PyTool {
+  param([string]$ScriptPath, [string[]]$ScriptArgs = @(), [int]$TimeoutSec = 300)
+  $python = [string]$script:Cfg.pythonExe
+  $old = @{
+    PROJECT_TOKEN = $env:PROJECT_TOKEN
+    DG_PROJECT_REPO = $env:DG_PROJECT_REPO
+    DG_REPO_DIR = $env:DG_REPO_DIR
+    DG_AGENT_NUMBER = $env:DG_AGENT_NUMBER
+    PYTHONIOENCODING = $env:PYTHONIOENCODING
+    GIT_TERMINAL_PROMPT = $env:GIT_TERMINAL_PROMPT
+  }
+  try {
+    $env:PROJECT_TOKEN = [string]$script:Cfg.projectToken
+    $env:DG_PROJECT_REPO = [string]$script:Cfg.projectRepo
+    $env:DG_REPO_DIR = $script:RepoDir
+    $env:DG_AGENT_NUMBER = [string]$script:AgentNumber
+    $env:PYTHONIOENCODING = "utf-8"
+    $env:GIT_TERMINAL_PROMPT = "0"
+    $out = (& $python $ScriptPath @ScriptArgs 2>&1 | Out-String).Trim()
+    $rc = $LASTEXITCODE
+    return @{ ExitCode = $rc; Output = $out }
+  } catch {
+    return @{ ExitCode = 1; Output = $_.Exception.Message }
+  } finally {
+    foreach ($k in @($old.Keys)) {
+      if ($null -eq $old[$k]) {
+        Remove-Item -Path ("Env:" + $k) -ErrorAction SilentlyContinue
+      } else {
+        Set-Item -Path ("Env:" + $k) -Value $old[$k] -ErrorAction SilentlyContinue
+      }
+    }
+  }
+}
+
+function Invoke-Board {
+  param([string[]]$BoardArgs = @())
+  return Invoke-PyTool -ScriptPath $script:BoardScript -ScriptArgs $BoardArgs -TimeoutSec 180
+}
+
+function Get-JsonObjectFromText {
+  param([string]$Text)
+  if (-not $Text) { return $null }
+  $a = $Text.IndexOf('{')
+  $b = $Text.LastIndexOf('}')
+  if ($a -lt 0 -or $b -le $a) { return $null }
+  try {
+    $raw = $Text.Substring($a, $b - $a + 1)
+    return (ConvertTo-Hashtable ($raw | ConvertFrom-Json))
+  } catch {
+    return $null
+  }
+}
+
+function Initialize-BoardRepo {
+  $r = Invoke-PyTool -ScriptPath $script:GitScript -ScriptArgs @("ensure-clone") -TimeoutSec 300
+  if ($r.ExitCode -eq 0) {
+    Write-Log "Canonical repo ready at $($script:RepoDir) ($($r.Output -replace "`r?`n", " | "))"
+    return $true
+  }
+  Write-Log "ensure-clone failed rc=$($r.ExitCode): $($r.Output)"
+  return $false
+}
+
+function Get-BoardNext {
+  $r = Invoke-Board -BoardArgs @("next", "--agent", [string]$script:AgentNumber, "--json")
+  $obj = Get-JsonObjectFromText -Text $r.Output
+  if (($r.ExitCode -eq 0) -and $obj -and $obj.action -and $obj.task) {
+    return @{ Found = $true; Action = [string]$obj.action; Task = $obj.task; Raw = $obj }
+  }
+  return @{ Found = $false; ExitCode = $r.ExitCode; Output = $r.Output }
+}
+
+function Get-BoardMy {
+  $r = Invoke-Board -BoardArgs @("my", "--agent", [string]$script:AgentNumber, "--json")
+  $obj = Get-JsonObjectFromText -Text $r.Output
+  if (($r.ExitCode -eq 0) -and $obj) { return $obj }
+  return $null
+}
+
+function Get-BoardTaskInfo {
+  param([string]$TaskId)
+  $r = Invoke-Board -BoardArgs @("show", $TaskId, "--json")
+  $obj = Get-JsonObjectFromText -Text $r.Output
+  if (($r.ExitCode -eq 0) -and $obj) { return $obj }
+  return $null
+}
+
+function Test-BoardTaskOwned {
+  param([string]$TaskId, [bool]$Helper = $false)
+  $my = Get-BoardMy
+  if (-not $my) { return $false }
+  if ($Helper) {
+    foreach ($h in @($my.helpers)) {
+      if ($h -and ([string]$h.task -eq $TaskId)) { return $true }
+    }
+  } else {
+    foreach ($c in @($my.claims)) {
+      if ($c -and ([string]$c.task -eq $TaskId)) { return $true }
+    }
+  }
+  return $false
+}
+
+function Get-TaskReportPath {
+  param([string]$TaskId, [bool]$Helper = $false, [string]$TaskReport = "")
+  if ($Helper) { return "reports/helpers/$TaskId-agent-$($script:AgentNumber).md" }
+  if ($TaskReport) { return $TaskReport }
+  return "reports/tasks/$TaskId.md"
+}
+
+function Get-TaskBranchName {
+  param([string]$TaskId, [bool]$Helper = $false)
+  if ($Helper) { return "agent-$($script:AgentNumber)/help-$TaskId" }
+  return "agent-$($script:AgentNumber)/$TaskId"
+}
+
+function New-BoardTaskRecord {
+  param($TaskObj, [string]$Action)
+  $id = [string]$TaskObj.id
+  $isHelper = $Action -in @("resume-helper", "offered-help")
+  $now = (Get-Date).ToUniversalTime().ToString("o")
+  return @{
+    agent = $script:AgentNumber
+    taskId = $id
+    title = [string]$TaskObj.title
+    area = [string]$TaskObj.area
+    brief = [string]$TaskObj.brief
+    acceptance = [string]$TaskObj.acceptance
+    report = (Get-TaskReportPath -TaskId $id -Helper $isHelper -TaskReport ([string]$TaskObj.report))
+    branch = (Get-TaskBranchName -TaskId $id -Helper $isHelper)
+    helper = $isHelper
+    mode = $(if ($TaskObj.mode) { ([string]$TaskObj.mode).ToLowerInvariant() } else { "build" })
+    action = $Action
+    assignedAt = $now
+    status = "assigned"
+    sessionId = ""
+  }
+}
+
+function Save-CurrentTask {
+  param($Task)
+  if (-not $Task) { return }
+  $Task.updatedAt = (Get-Date).ToUniversalTime().ToString("o")
+  [void](Write-JsonFile -Path $script:CurrentTaskPath -Object $Task)
+}
+
+function Get-CurrentTask {
+  $task = Read-JsonFile -Path $script:CurrentTaskPath
+  if (-not $task) { return $null }
+  if (-not $task.taskId) { return $null }
+  if (-not $task.ContainsKey("status") -or -not $task.status) { $task.status = "assigned" }
+  if (-not $task.ContainsKey("sessionId")) { $task.sessionId = "" }
+  if ($task.ContainsKey("helper")) { $task.helper = [bool]$task.helper } else { $task.helper = $false }
+  $task.taskId = [string]$task.taskId
+  $task.branch = Get-TaskBranchName -TaskId $task.taskId -Helper ([bool]$task.helper)
+  $task.report = Get-TaskReportPath -TaskId $task.taskId -Helper ([bool]$task.helper) -TaskReport ([string]$task.report)
+  return $task
+}
+
+function Clear-CurrentTask {
+  try { Remove-Item -LiteralPath $script:CurrentTaskPath -Force -ErrorAction SilentlyContinue } catch {}
+  try { Remove-Item -LiteralPath $script:SessionPath -Force -ErrorAction SilentlyContinue } catch {}
+  $script:CurrentSessionId = ""
+  $script:CurrentTask = $null
+}
+
+function Write-TaskMarkdown {
+  param($Task)
+  $helper = [bool]$Task.helper
+  $id = [string]$Task.taskId
+  $agent = $script:AgentNumber
+  if ($helper) {
+    $assignment = "HELPER on $id (agent-$agent)"
+    $branchCmd = "python bin\ps4-git.py start-task $agent $id --helper"
+    $headings = '`## Summary`, `## Changes`, `## Verification`'
+    $headingsNote = '(helper assignment)'
+    $minBytes = 400
+    $validateCmd = "validate $id --agent $agent --helper"
+    $finishCmd = "helper-done"
+  } else {
+    $assignment = "OWNER of $id (agent-$agent)"
+    $branchCmd = "python bin\ps4-git.py start-task $agent $id"
+    $headings = '`## Summary`, `## Findings`, `## Changes`, `## Verification`, `## Handoff / Next steps`'
+    $headingsNote = '(owner assignment)'
+    $minBytes = 900
+    $validateCmd = "validate $id --agent $agent"
+    $finishCmd = "done"
+  }
+  $template = @'
+# Task {{ID}} - {{TITLE}}
+
+**Assignment:** {{ASSIGNMENT}}
+
+- Area: {{AREA}}
+- Branch: `{{BRANCH}}`
+- Report file (inside `repo\`): `{{REPORT}}`
+- Workspace: `{{WORKDIR}}`; canonical clone: `{{REPO}}`; original cache: `C:\dgps4-cache\original`
+
+## Brief
+
+{{BRIEF}}
+
+## Acceptance
+
+{{ACCEPTANCE}}
+
+## Required workflow for this assignment
+
+1. Read this file and `AGENTS.md`. Check the board record with `python bin\fleet-board.py show {{ID}}`.
+2. Run `python bin\ps4-git.py ensure-clone` and create/checkout your branch:
+   `{{BRANCH_CMD}}`  (branch `{{BRANCH}}`)
+3. Fetch the original game cache if needed: `python bin\ps4-fetch.py ensure` (populates `C:\dgps4-cache\original`; never commit originals).
+4. Do the work inside `repo\`. Commit only source/scripts/docs/small derived manifests - never game binaries/media, tokens, or iOS-port artifacts.
+5. Write the report at `repo\{{REPORT}}`. It MUST contain the headings {{HEADINGS}} {{HEADINGS_NOTE}}, at least {{MIN_BYTES}} bytes, and no unchecked `- [ ]` boxes. Include real commands, counts, hashes and failures.
+6. Push your branch: `python bin\ps4-git.py deliver {{AGENT}} {{ID}} "<short description>"`.
+7. Validate and finish: `python bin\fleet-board.py {{VALIDATE_CMD}}` then `python bin\fleet-board.py {{FINISH_CMD}} {{ID}} --agent {{AGENT}} --note "<outcome>"`.
+8. Update progress at meaningful milestones: `python bin\fleet-board.py progress {{ID}} <pct> --agent {{AGENT}} --note "..."`. To request peer help: `python bin\fleet-board.py request-help {{ID}} --agent {{AGENT}} --note "<specific need>"`.
+9. End your turn after `{{FINISH_CMD}}` succeeds; the watchdog checkpoints and assigns your next board task/HELP request. If delivery validation fails, fix and retry - the watchdog will nudge you with exact errors.
+
+## Team rules
+
+- WAVE 5: this is the REAL faithful reverse-engineered PS4 port using the original game assets and recovered original logic. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md. No clean-room guesses, placeholders, stub assets or invented formulas presented as complete.
+- You own your Windows RDP: full local admin control. Install and use any tool or app you want (Ghidra, IDA, Binary Ninja, r2, x64dbg, WinDbg, dnSpy, LLVM, Python/pip, Node/npm, Cargo, Java, ffmpeg, emulators, winget/choco/scoop, downloads, etc.) without asking permission; report exact versions/commands. Only limits: no iOS port, no original binaries/raw media or secrets in git, no main/force-push, no new repos/PRs.
+- Self-organize: pick your role from the role catalog, introduce yourself in fleet chat (python bin\fleet-talk.py say "role/status" --thread roster), read chat and DMs at start and between milestones (read --to-me), talk to peers in task threads or by DM, request/offer help, propose/split tasks. Use ssh agent-<M> for live peer help if needed.
+- Never use or fetch the iOS port or its artifacts. Original UE5 files + public tooling only.
+- Never push to main or force-push. Only the assigned branch; integrators merge to main.
+- Never print, log or commit tokens/keys. Never create repos/PRs/uploads.
+- Report evidence honestly (confirmed vs hypothesis vs blocker); no placeholders presented as complete.
+'@
+  $text = $template
+  $text = $text.Replace('{{ID}}', $id)
+  $text = $text.Replace('{{TITLE}}', [string]$Task.title)
+  $text = $text.Replace('{{ASSIGNMENT}}', $assignment)
+  $text = $text.Replace('{{AREA}}', [string]$Task.area)
+  $text = $text.Replace('{{BRANCH}}', [string]$Task.branch)
+  $text = $text.Replace('{{REPORT}}', [string]$Task.report)
+  $text = $text.Replace('{{WORKDIR}}', $script:WorkDir)
+  $text = $text.Replace('{{REPO}}', $script:RepoDir)
+  $text = $text.Replace('{{BRIEF}}', [string]$Task.brief)
+  $text = $text.Replace('{{ACCEPTANCE}}', [string]$Task.acceptance)
+  $text = $text.Replace('{{BRANCH_CMD}}', $branchCmd)
+  $text = $text.Replace('{{HEADINGS}}', $headings)
+  $text = $text.Replace('{{HEADINGS_NOTE}}', $headingsNote)
+  $text = $text.Replace('{{MIN_BYTES}}', [string]$minBytes)
+  $text = $text.Replace('{{VALIDATE_CMD}}', $validateCmd)
+  $text = $text.Replace('{{FINISH_CMD}}', $finishCmd)
+  $text = $text.Replace('{{AGENT}}', [string]$agent)
+  $path = Join-Path $script:WorkDir "TASK.md"
+  try {
+    [IO.File]::WriteAllText($path, $text, (New-Object System.Text.UTF8Encoding -ArgumentList $false))
+    return $true
+  } catch {
+    Write-Log "Could not write TASK.md: $($_.Exception.Message)"
+    return $false
+  }
+}
+
+function Start-BoardTaskSession {
+  param($Svc, $State, $Task)
+  if (-not (Write-TaskMarkdown -Task $Task)) { return "retry" }
+  $Task.status = "assigned"
+  $Task.sessionId = ""
+  Save-CurrentTask -Task $Task
+  try { Remove-Item -LiteralPath $script:SessionPath -Force -ErrorAction SilentlyContinue } catch {}
+  $mode = "build"
+  if ($Task.mode -and (([string]$Task.mode).ToLowerInvariant() -eq "plan")) { $mode = "plan" }
+  $sid = ""
+  try {
+    $newSession = New-OpenCodeSession -Svc $Svc -AgentMode $mode
+    $sid = [string]$newSession.id
+    Write-Log "Created fresh OpenCode session $sid (agent-$($script:AgentNumber), task=$($Task.taskId), helper=$([bool]$Task.helper), mode=$mode)"
+    [void](Write-JsonFile -Path $script:SessionPath -Object @{ sessionId = $sid; createdAt = (Get-Date).ToUniversalTime().ToString("o"); runId = [string]$script:Cfg.runId; model = "opencode/deepseek-v4.1-flash-free#max"; agent = $mode; taskId = [string]$Task.taskId })
+  } catch {
+    Write-Log "Session create failed: $($_.Exception.Message)"
+    return "retry"
+  }
+  Mark-PreexistingEventsHandled -Svc $Svc -SessionId $sid -State $State
+  $teamNote = " WAVE 5 real faithful reverse-engineered port: read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md. You own your RDP with full local admin control - install/use any tool or app you want; you also control peer RDPs over Tailscale SSH (ssh agent-<M> or ssh RDP@agent-<M>, key/config in C:\ProgramData\opencode\fleet) for parallel runs/tests/debugging. Pick your role and talk to peers: python bin\fleet-talk.py say `"role/status`" --thread roster ; python bin\fleet-talk.py read --to-me --limit 20 ; task threads/DMs; request/offer help. If no open task is ready, fleet-board.py next auto-joins you as HELPER on an active task (owners: use request-help and split concrete subtasks). No clean-room guesses, placeholders or fake assets."
+  if ([bool]$Task.helper) {
+    $prompt = "You are agent-$($script:AgentNumber) assigned as HELPER on task $($Task.taskId) - $($Task.title). Read TASK.md in $($script:WorkDir) first, follow AGENTS.md, create branch $($Task.branch) with ps4-git.py start-task $($script:AgentNumber) $($Task.taskId) --helper, do the work in repo\, write $($Task.report), push with ps4-git.py deliver, then run fleet-board.py helper-done $($Task.taskId) --agent $($script:AgentNumber) after validation passes. Do not modify main or other agents' work." + $teamNote
+  } else {
+    $prompt = "You are agent-$($script:AgentNumber) assigned OWNER of task $($Task.taskId) - $($Task.title). Read TASK.md in $($script:WorkDir) first, follow AGENTS.md, create/checkout branch $($Task.branch) with ps4-git.py start-task $($script:AgentNumber) $($Task.taskId), do the work in repo\, write final report $($Task.report), push with ps4-git.py deliver, then run fleet-board.py done $($Task.taskId) --agent $($script:AgentNumber) after validation passes. Work autonomously, verify with real commands, and do not stop until done is recorded (or report a concrete blocker with request-help)." + $teamNote
+  }
+  try {
+    $null = Send-OpenCodePrompt -Svc $Svc -SessionId $sid -Text $prompt
+    Write-Log "Sent task prompt to session $sid (task=$($Task.taskId), helper=$([bool]$Task.helper), branch=$($Task.branch))"
+  } catch {
+    Write-Log "Sending task prompt to session $sid failed: $($_.Exception.Message)"
+    return "retry"
+  }
+  $Task.sessionId = $sid
+  Save-CurrentTask -Task $Task
+  $script:CurrentSessionId = $sid
+  $script:CurrentTask = $Task
+  return "started"
+}
+
+function Initialize-BoardSession {
+  param($Svc, $State)
+  $task = Get-CurrentTask
+  if ($task) {
+    $id = [string]$task.taskId
+    $isHelper = [bool]$task.helper
+    $owned = Test-BoardTaskOwned -TaskId $id -Helper $isHelper
+    $info = Get-BoardTaskInfo -TaskId $id
+    $recordedDone = $false
+    if ($info) {
+      if ($isHelper) {
+        if ($info.helpers) {
+          $h = $info.helpers."agent-$($script:AgentNumber)"
+          if ($h -and ([string]$h.status -eq "done")) { $recordedDone = $true }
+        }
+      } elseif ([string]$info.state -eq "done") {
+        $recordedDone = $true
+      }
+    }
+    if ($recordedDone) {
+      Write-Log "Stored task $id is already recorded done on the board; clearing local state and advancing"
+      Clear-CurrentTask
+      [void](Invoke-CheckpointSave -Reason "startup_done:$id" -Retries 1)
+    } elseif ($owned -and $info -and $info.task) {
+      $t = $info.task
+      $task.title = [string]$t.title
+      $task.area = [string]$t.area
+      $task.brief = [string]$t.brief
+      $task.acceptance = [string]$t.acceptance
+      $task.branch = Get-TaskBranchName -TaskId $id -Helper $isHelper
+      $task.report = Get-TaskReportPath -TaskId $id -Helper $isHelper -TaskReport ([string]$t.report)
+      if (-not $task.assignedAt) { $task.assignedAt = (Get-Date).ToUniversalTime().ToString("o") }
+      Write-Log "Resuming owned task $id (helper=$isHelper, branch=$($task.branch)) with a fresh session"
+      if ($task.status -ne "assigned") { $task.status = "assigned" }
+      return (Start-BoardTaskSession -Svc $Svc -State $State -Task $task)
+    } else {
+      Write-Log "Stored task $id is no longer active/owned; clearing local current task"
+      Clear-CurrentTask
+    }
+  }
+  $n = Get-BoardNext
+  if (-not $n.Found) {
+    if ($n.ExitCode -ne 2) { Write-Log "Board next returned rc=$($n.ExitCode): $($n.Output)" }
+    return "wait"
+  }
+  $newTask = New-BoardTaskRecord -TaskObj $n.Task -Action $n.Action
+  Write-Log "Board assigned task $($newTask.taskId) to agent-$($script:AgentNumber) (action=$($n.Action), helper=$([bool]$newTask.helper), branch=$($newTask.branch))"
+  return (Start-BoardTaskSession -Svc $Svc -State $State -Task $newTask)
+}
+
+function Get-BoardAllDone {
+  $r = Invoke-Board -BoardArgs @("watchdog-info", "--agent", [string]$script:AgentNumber)
+  $info = Get-JsonObjectFromText -Text $r.Output
+  if ($info -and ([string]$info.action -eq "all_done")) { return $true }
+  return $false
+}
+
+function Try-AdoptBoardWork {
+  param($Svc, $State)
+  $n = Get-BoardNext
+  if ($n.Found) {
+    $newTask = New-BoardTaskRecord -TaskObj $n.Task -Action $n.Action
+    Write-Log "Standby picked up task $($newTask.taskId) (action=$($n.Action), helper=$([bool]$newTask.helper))"
+    $res = Start-BoardTaskSession -Svc $Svc -State $State -Task $newTask
+    if ($res -eq "started") { return "started" }
+    return "wait"
+  }
+  if (Get-BoardAllDone) {
+    Write-Log "All board tasks are done and no help requests remain; requesting shutdown."
+    $State.shutdownRequested = $true
+    Save-WatchdogState -State $State
+    Request-Shutdown -Reason "all_tasks_done"
+    return "stop"
+  }
+  return "wait"
+}
+
+function Send-TaskNudge {
+  param($Svc, [string]$SessionId, $Task, [string]$Reason)
+  $helper = [bool]$Task.helper
+  $cmd = if ($helper) { "helper-done" } else { "done" }
+  $valArgs = if ($helper) { "validate $($Task.taskId) --agent $($script:AgentNumber) --helper" } else { "validate $($Task.taskId) --agent $($script:AgentNumber)" }
+  $startHelp = if ($helper) { " --helper" } else { "" }
+  $heading = "## Summary`n## Findings`n## Changes`n## Verification`n## Handoff / Next steps"
+  if ($helper) { $heading = "## Summary`n## Changes`n## Verification" }
+  $nudge = "Task $($Task.taskId) is NOT delivered yet. $Reason`nContinue the task now in $($script:WorkDir):`n1. Work on branch $($Task.branch) (python bin\ps4-git.py start-task $($script:AgentNumber) $($Task.taskId)$startHelp).`n2. Write the final report at repo\$($Task.report) with headings:`n$heading`nNo unchecked '- [ ]' boxes; include real commands/results.`n3. Commit and push: python bin\ps4-git.py deliver $($script:AgentNumber) $($Task.taskId) `"describe completed work`"`n4. Validate: python bin\fleet-board.py $valArgs (must print VALID).`n5. Finish: python bin\fleet-board.py $cmd $($Task.taskId) --agent $($script:AgentNumber) --note `"outcome`"`nEnd your turn only after $cmd succeeds."
+  try {
+    $null = Send-OpenCodePrompt -Svc $Svc -SessionId $SessionId -Text $nudge
+    Write-Log "Sent delivery nudge to session $SessionId for task $($Task.taskId): $Reason"
+  } catch {
+    Write-Log "Delivery nudge failed for task $($Task.taskId): $($_.Exception.Message)"
+  }
+}
+
+function Advance-AfterTask {
+  param($Svc, $State, [string]$CompletedTaskId)
+  [void](Invoke-CheckpointSave -Reason "task_complete:$CompletedTaskId" -Retries 2)
+  Clear-CurrentTask
+  $n = Get-BoardNext
+  if ($n.Found) {
+    $newTask = New-BoardTaskRecord -TaskObj $n.Task -Action $n.Action
+    Write-Log "Advancing to next board task $($newTask.taskId) (action=$($n.Action), helper=$([bool]$newTask.helper))"
+    $res = Start-BoardTaskSession -Svc $Svc -State $State -Task $newTask
+    if ($res -eq "started") {
+      $script:WaitingForWork = $false
+    } else {
+      $script:WaitingForWork = $true
+      $script:LastBoardPoll = Get-Date
+    }
+    return
+  }
+  $script:WaitingForWork = $true
+  $script:LastBoardPoll = Get-Date
+  if (Get-BoardAllDone) {
+    Write-Log "All board tasks are done; requesting shutdown."
+    $State.shutdownRequested = $true
+    Save-WatchdogState -State $State
+    Request-Shutdown -Reason "all_tasks_done"
+    $script:StopWatchdog = $true
+  } else {
+    Write-Log "No board work available right now; entering standby and polling every $($script:BoardPollSeconds)s."
+  }
+}
+
+function Invoke-TaskCompletionCheck {
+  param($Svc, $State)
+  $task = Get-CurrentTask
+  if (-not $task) { return }
+  if ([string]$task.status -ne "assigned") { return }
+  $active = @(Get-ActiveSessionIds -Svc $Svc)
+  $only = [string]$script:CurrentSessionId
+  $evt = Get-CompletedIdleEvent -Svc $Svc -State $State -ActiveIds $active -OnlySessionId $only
+  if (-not $evt) { return }
+  $sid = [string]$evt.Session.id
+  $fp = [string]$evt.Fingerprint
+  if ($State.handledCompletions.ContainsKey($fp)) { return }
+
+  $id = [string]$task.taskId
+  $helper = [bool]$task.helper
+  $info = Get-BoardTaskInfo -TaskId $id
+  if ($helper) {
+    $helperDone = $false
+    $helperActive = $false
+    if ($info -and $info.helpers) {
+      $h = $info.helpers."agent-$($script:AgentNumber)"
+      if ($h) {
+        if ([string]$h.status -eq "done") { $helperDone = $true } else { $helperActive = $true }
+      }
+    }
+    if ($helperDone) {
+      $State.handledCompletions[$fp] = @{ status = "completed"; task = $id; helper = $true; session = $sid; at = (Get-Date).ToUniversalTime().ToString("o") }
+      Save-WatchdogState -State $State
+      Write-Log "Task complete (helper ref already done): task=$id session=$sid"
+      $task.status = "completed"; $task.completedAt = (Get-Date).ToUniversalTime().ToString("o"); Save-CurrentTask -Task $task
+      Advance-AfterTask -Svc $Svc -State $State -CompletedTaskId $id
+      return
+    }
+    if (-not $helperActive) {
+      $State.handledCompletions[$fp] = @{ status = "reassigned"; task = $id; helper = $true; session = $sid; at = (Get-Date).ToUniversalTime().ToString("o") }
+      Save-WatchdogState -State $State
+      Write-Log "Helper claim for $id is no longer active; moving to next board work"
+      Clear-CurrentTask
+      Advance-AfterTask -Svc $Svc -State $State -CompletedTaskId $id
+      return
+    }
+  } else {
+    $taskState = ""
+    if ($info -and $info.state) { $taskState = [string]$info.state }
+    if ($taskState -eq "done") {
+      $State.handledCompletions[$fp] = @{ status = "completed"; task = $id; session = $sid; at = (Get-Date).ToUniversalTime().ToString("o") }
+      Save-WatchdogState -State $State
+      Write-Log "Task complete (done ref already recorded): task=$id session=$sid"
+      $task.status = "completed"; $task.completedAt = (Get-Date).ToUniversalTime().ToString("o"); Save-CurrentTask -Task $task
+      Advance-AfterTask -Svc $Svc -State $State -CompletedTaskId $id
+      return
+    }
+    if ($taskState -ne "claimed" -or -not (Test-BoardTaskOwned -TaskId $id -Helper $false)) {
+      $State.handledCompletions[$fp] = @{ status = "reassigned"; task = $id; session = $sid; at = (Get-Date).ToUniversalTime().ToString("o") }
+      Save-WatchdogState -State $State
+      Write-Log "Claim for task $id is no longer held by agent-$($script:AgentNumber) (state=$taskState); moving to next board work"
+      Clear-CurrentTask
+      Advance-AfterTask -Svc $Svc -State $State -CompletedTaskId $id
+      return
+    }
+  }
+
+  # Still ours: validate the pushed branch + report. If valid, record done/helper-done autonomously.
+  $vArgs = @("validate", $id, "--agent", [string]$script:AgentNumber, "--json")
+  if ($helper) { $vArgs += "--helper" }
+  $vr = Invoke-Board -BoardArgs $vArgs
+  $vObj = Get-JsonObjectFromText -Text $vr.Output
+  if ($vr.ExitCode -eq 0 -and $vObj -and [bool]$vObj.ok) {
+    $doneArgs = if ($helper) { @("helper-done", $id, "--agent", [string]$script:AgentNumber, "--note", "auto: validated idle delivery") } else { @("done", $id, "--agent", [string]$script:AgentNumber, "--note", "auto: validated idle delivery") }
+    $dr = Invoke-Board -BoardArgs $doneArgs
+    if ($dr.ExitCode -eq 0) {
+      $State.handledCompletions[$fp] = @{ status = "completed"; task = $id; helper = $helper; session = $sid; at = (Get-Date).ToUniversalTime().ToString("o") }
+      Save-WatchdogState -State $State
+      $task.status = "completed"; $task.completedAt = (Get-Date).ToUniversalTime().ToString("o"); Save-CurrentTask -Task $task
+      Write-Log "Task complete: task=$id helper=$helper session=$sid ($($dr.Output -replace "`r?`n", " | "))"
+      Advance-AfterTask -Svc $Svc -State $State -CompletedTaskId $id
+      return
+    }
+    $reason = "Branch/report validated but $($doneArgs[0]) failed: $(($dr.Output -replace "`r?`n", " | "))"
+  } else {
+    $errs = @()
+    if ($vObj -and $vObj.errors) { $errs = @($vObj.errors | ForEach-Object { [string]$_ }) }
+    if ($errs.Count -eq 0) { $errs = @($vr.Output -replace "`r?`n", " | ") }
+    $reason = "Delivery validation failed: " + ($errs -join "; ")
+  }
+  $State.handledCompletions[$fp] = @{ status = "nudged"; task = $id; helper = $helper; session = $sid; reason = $reason; at = (Get-Date).ToUniversalTime().ToString("o") }
+  Save-WatchdogState -State $State
+  Write-Log "Task $id not delivered after idle turn: $reason"
+  Send-TaskNudge -Svc $Svc -SessionId $sid -Task $task -Reason $reason
+}
+
+if ($FunctionsOnly) { return }
+
+# ---------------------------------------------------------------- main loop
+$script:Cfg = Get-WatchdogConfig
+$script:AgentNumber = [int]$script:Cfg.agent
+$script:AgentName = "agent-$($script:AgentNumber)"
+if ($script:Cfg.workDir) { Set-WorkPaths -WorkDir ([string]$script:Cfg.workDir) }
+$script:CurrentSessionId = ""
+$script:StopWatchdog = $false
+$script:Initialized = $false
+$script:WaitingForWork = $false
+$script:LastBoardPoll = [DateTime]::MinValue
+$script:StartedAt = Get-Date
+$script:JobLimitMinutes = 350
+$script:JobLimitMarginMinutes = 12
+$script:RepoReady = $false
+
+if (-not (Test-Path -LiteralPath $script:AgentDir)) {
+  New-Item -ItemType Directory -Force -Path $script:AgentDir | Out-Null
+  try { & icacls.exe $script:AgentDir /grant "*S-1-5-11:(OI)(CI)M" /T /Q | Out-Null } catch {}
+}
+
+if (Test-Path -LiteralPath $script:ShutdownRequestPath) {
+  try {
+    Remove-Item -LiteralPath $script:ShutdownRequestPath -Force -ErrorAction Stop
+    Write-Log "Removed stale shutdown-request.json at watchdog startup."
+  } catch {
+    Write-Log "Could not remove stale shutdown-request.json: $($_.Exception.Message)"
+  }
+}
+$state = Load-WatchdogState
+Write-Log "Agent watchdog started (pid=$PID, version=$($script:WatchdogVersion), $($script:AgentName), model=opencode/deepseek-v4.1-flash-free#max, run=$($script:Cfg.runId), workDir=$($script:WorkDir), repo=$($script:Cfg.projectRepo))."
+
+function Start-OpenCodeServiceTask {
+  try {
+    $task = Get-ScheduledTask -TaskName "OpenCodeServiceStart" -ErrorAction SilentlyContinue
+    if (-not $task) { return $false }
+    Start-ScheduledTask -TaskName "OpenCodeServiceStart" -ErrorAction Stop
+    Write-Log "Triggered scheduled task OpenCodeServiceStart (user=$($task.Principal.UserId))."
+    return $true
+  } catch {
+    Write-Log "Could not trigger OpenCodeServiceStart: $($_.Exception.Message)"
+    return $false
+  }
+}
+
+$lastCheckpoint = Get-Date
+$serviceMissingSince = $null
+$lastServiceStartTry = [DateTime]::MinValue
+
+while (-not $script:StopWatchdog) {
+  try {
+    if (Test-Path -LiteralPath $script:ShutdownRequestPath) {
+      Start-Sleep -Seconds 5
+      continue
+    }
+    if (((Get-Date) - $script:StartedAt).TotalMinutes -ge ($script:JobLimitMinutes - $script:JobLimitMarginMinutes)) {
+      Write-Log "Approaching job time limit ($($script:JobLimitMinutes)m); saving checkpoint and dispatching replacement RDP for agent-$($script:AgentNumber)."
+      [void](Invoke-CheckpointSave -Reason "job_time_limit" -Retries 2)
+      [void](Request-ReplacementRun)
+      Request-Shutdown -Reason "job_time_limit"
+      $script:StopWatchdog = $true
+      break
+    }
+    if (-not $script:RepoReady) {
+      $script:RepoReady = Initialize-BoardRepo
+      if (-not $script:RepoReady) {
+        Start-Sleep -Seconds $script:PollSeconds
+        continue
+      }
+    }
+    $svc = Get-OpenCodeService
+    if (-not $svc) {
+      $now = Get-Date
+      if (-not $serviceMissingSince) {
+        $serviceMissingSince = $now
+        Write-Log "OpenCode service not found yet; waiting..."
+      } elseif (($now - $serviceMissingSince).TotalSeconds -ge 240) {
+        Write-Log "OpenCode service missing for 240s; requesting shutdown for replacement."
+        Request-Shutdown -Reason "service_missing"
+        $script:StopWatchdog = $true
+        break
+      }
+      if (($now - $lastServiceStartTry).TotalSeconds -ge 25) {
+        $lastServiceStartTry = $now
+        [void](Start-OpenCodeServiceTask)
+      }
+      Start-Sleep -Seconds $script:PollSeconds
+      continue
+    }
+    $serviceMissingSince = $null
+
+    $sessions = @(Get-OpenCodeSessions -Svc $svc -Limit 12)
+    Approve-PendingPermissions -Svc $svc -Sessions $sessions
+
+    if (-not $script:Initialized) {
+      $res = Initialize-BoardSession -Svc $svc -State $state
+      if ($res -eq "wait") {
+        $script:Initialized = $true
+        $script:WaitingForWork = $true
+        $script:LastBoardPoll = Get-Date
+        Write-Log "Watchdog initialized on standby: no board work available yet."
+      } elseif ($res -eq "started") {
+        $script:Initialized = $true
+        $script:WaitingForWork = $false
+        $lastCheckpoint = Get-Date
+        Write-Log "Watchdog initialized with active task."
+      } else {
+        Start-Sleep -Seconds $script:PollSeconds
+        continue
+      }
+    }
+
+    if ($script:WaitingForWork) {
+      if (((Get-Date) - $script:LastBoardPoll).TotalSeconds -ge $script:BoardPollSeconds) {
+        $script:LastBoardPoll = Get-Date
+        $wr = Try-AdoptBoardWork -Svc $svc -State $state
+        if ($wr -eq "started") {
+          $script:WaitingForWork = $false
+          $lastCheckpoint = Get-Date
+        } elseif ($wr -eq "stop") {
+          break
+        }
+      }
+      if (((Get-Date) - $lastCheckpoint).TotalSeconds -ge $script:CheckpointIntervalSeconds) {
+        [void](Invoke-CheckpointSave -Reason "periodic_standby" -Retries 1)
+        $lastCheckpoint = Get-Date
+      }
+      Start-Sleep -Seconds $script:PollSeconds
+      continue
+    }
+
+    $activeIds = @(Get-ActiveSessionIds -Svc $svc)
+    if ($activeIds.Count -eq 0) {
+      $limitEvent = Get-ActiveLimitEvent -Svc $svc -Sessions $sessions -State $state
+      if ($limitEvent) {
+        Invoke-TokenLimitShutdown -Svc $svc -Event $limitEvent -State $state
+        if ($script:StopWatchdog) { break }
+      }
+    }
+
+    Invoke-TaskCompletionCheck -Svc $svc -State $state
+
+    if (((Get-Date) - $lastCheckpoint).TotalSeconds -ge $script:CheckpointIntervalSeconds) {
+      [void](Invoke-CheckpointSave -Reason "periodic" -Retries 1)
+      $lastCheckpoint = Get-Date
+    }
+
+    foreach ($dictName in @("handledErrors", "handledCompletions")) {
+      $dict = $state[$dictName]
+      if ($dict -and $dict.Count -gt 80) {
+        $keep = @{}
+        foreach ($k in @($dict.Keys | Select-Object -Last 50)) { $keep[$k] = $dict[$k] }
+        $state[$dictName] = $keep
+        Save-WatchdogState -State $state
+      }
+    }
+  } catch {
+    Write-Log "Watchdog loop error: $($_.Exception.Message)"
+  }
+  Start-Sleep -Seconds $script:PollSeconds
+}
+
