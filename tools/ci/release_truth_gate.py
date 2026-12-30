@@ -47,6 +47,7 @@ import argparse
 import hashlib
 import json
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -452,14 +453,46 @@ def inspect_run_dir(run_dir: Path, root: Path, python: str) -> dict[str, Any]:
         with tempfile.TemporaryDirectory(prefix="dg_truth_gate_") as tmp:
             tmp_dir = Path(tmp)
             out_path = tmp_dir / "signoff.md"
-            signoff_target = str(run_dir)
-            if isinstance(payload, dict):
+            # Hardened p36 signoff re-evaluates the run directory in place and
+            # writes only --out (temp), so point it at the full evidence tree.
+            # If no run_record.json exists yet, mirror the evidence tree into a
+            # temp dir and pair it with the fresh evaluation payload; a
+            # run_record-only copy would fail p36 fresh re-verification.
+            rec_path = run_dir / "run_record.json"
+            use_direct = False
+            if rec_path.is_file() and isinstance(payload, dict):
+                try:
+                    existing = json.loads(rec_path.read_text(encoding="utf-8", errors="replace"))
+                except (OSError, json.JSONDecodeError):
+                    existing = None
+                if isinstance(existing, dict):
+                    old_status = {
+                        str(k): str((v or {}).get("status", ""))
+                        for k, v in (existing.get("subsystems") or {}).items()
+                    }
+                    new_status = {
+                        str(k): str((v or {}).get("status", ""))
+                        for k, v in (payload.get("subsystems") or {}).items()
+                    }
+                    use_direct = (
+                        str(existing.get("overall", "")).lower()
+                        == str(payload.get("overall", "")).lower()
+                        and existing.get("summary") == payload.get("summary")
+                        and (existing.get("manifest") or {}).get("sha256")
+                        == (payload.get("manifest") or {}).get("sha256")
+                        and old_status == new_status
+                    )
+            if use_direct:
+                signoff_target = str(run_dir)
+            elif isinstance(payload, dict):
                 rec_dir = tmp_dir / "run"
-                rec_dir.mkdir()
+                shutil.copytree(run_dir, rec_dir)
                 (rec_dir / "run_record.json").write_text(
                     json.dumps(payload, indent=2) + "\n", encoding="utf-8", newline="\n"
                 )
                 signoff_target = str(rec_dir)
+            else:
+                signoff_target = str(run_dir)
             res3 = _run_cmd(
                 [
                     python,

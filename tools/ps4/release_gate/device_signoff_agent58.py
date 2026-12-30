@@ -23,9 +23,11 @@ import os
 import platform
 import re
 import shutil
+import struct
 import subprocess
 import sys
 import tempfile
+import zlib
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -58,7 +60,18 @@ TOOL_FILES = [
     "docs/ps4/release_signoff.md",
 ]
 
-PNG_MAGIC = b"\x89PNG\r\n\x1a\n" + b"\x00" * 16
+def _make_png(width: int = 2, height: int = 2) -> bytes:
+    """Structurally valid 2x2 RGB PNG (CRCs + zlib IDAT) for hardened p36 capture validation."""
+    def chunk(tag: bytes, payload: bytes) -> bytes:
+        crc = zlib.crc32(tag + payload) & 0xFFFFFFFF
+        return struct.pack(">I", len(payload)) + tag + payload + struct.pack(">I", crc)
+
+    ihdr = struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0)
+    raw = b"".join(b"\x00" + b"\x20\x40\x60" * width for _ in range(height))
+    return b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", ihdr) + chunk(b"IDAT", zlib.compress(raw)) + chunk(b"IEND", b"")
+
+
+PNG_MAGIC = _make_png()
 SYNTHETIC_NOTE = "p85 agent-58 synthetic evaluator check (NOT hardware evidence)"
 
 

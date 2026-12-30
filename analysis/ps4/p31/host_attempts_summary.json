@@ -1,0 +1,135 @@
+{
+  "schema": "dgps4.p31_host_attempts.v1",
+  "generated_at": "2026-12-30T13:45:14Z",
+  "task": "p31",
+  "host_only": true,
+  "hardware_evidence": false,
+  "role": "Pre-console feasibility and reachability attempts executed on the agent-7 Windows RDP workstation. None of this is PS4 hardware evidence; the 10 on-console subsystem gates remain PENDING.",
+  "workstation": {
+    "os": "Microsoft Windows Server 2022 Datacenter 10.0.20348",
+    "cpu": "AMD EPYC 9V74 80-Core Processor (4 logical processors exposed)",
+    "gpu": "Microsoft Hyper-V Video (no hardware Vulkan/GPU adapter)",
+    "python": "3.12.10"
+  },
+  "console_reachability": {
+    "file": "console_reachability.json",
+    "tool": "tools/ps4/p31_console_reachability.py",
+    "method": "TCP connect-only; no bytes sent; no authentication attempted",
+    "cidrs": ["10.1.0.0/20", "172.20.0.0/20"],
+    "ports": [2121, 9090, 3232, 744],
+    "hosts_scanned": 8186,
+    "connect_attempts": 32744,
+    "open_endpoints": [],
+    "console_reachable": false,
+    "duration_s": 23.49,
+    "scan_started_at": "2026-12-30T13:41:22Z",
+    "scan_finished_at": "2026-12-30T13:41:45Z"
+  },
+  "ci_artifacts_used": {
+    "workflow_run": 52607217864,
+    "base_main": "1a767a9",
+    "note": "Wave-5 CI cross-build artifacts downloaded from the GitHub Actions artifacts API; all SHA256SUMS.txt entries verified locally (13/13 runtime, 51/51 gnm, 19/19 full-package). These are pre-p29/p30 artifacts, used only for the host emulator feasibility attempt.",
+    "zip_archives": {
+      "ps4-runtime-52607217864-1.zip": {"bytes": 9651862, "sha256": "4fda9814256c9e08c4657e8da7710c0f39329d83760c6e848b7e235d96169ba5"},
+      "ps4-gnm-52607217864-1.zip": {"bytes": 22921779, "sha256": "4137469a635426300056668daa31102395c6a1c50128ea07229284ec90a6a92f"},
+      "ps4-full-package-52607217864-1.zip": {"bytes": 9660447, "sha256": "0d9e9f15c339bf3360a28184a8e9e706d17c9f53c0beb50464755948e6f70ac5"}
+    },
+    "inputs": {
+      "drunken_goddess.eboot.bin": {"bytes": 2991904, "sha256": "6c87d559044c25bc99a0ee08ecd9c04981b728c7f82e2a7782265fe80150d8d1"},
+      "drunken_goddess.elf": {"bytes": 4033008, "sha256": "9dcf76946daee925efc0b4ef94ecacc87b617d42ab53e34970b0d19351774bfa"},
+      "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg": {"bytes": 6619136, "sha256": "0446fb1afe7c90780eea779f462004971e9dac8882f7ebabe8c9de27cfa2ec0a"},
+      "dg_ps4_firstlight.eboot.bin": {"bytes": 1429120, "sha256": "601153eb77d985a21157b46b1550a1d92d604f8a60685a89d0387cea1d54bc92"},
+      "dg_ps4_ui2d.eboot.bin": {"bytes": 1544992, "sha256": "7a1b83221f9878631c63f758e8c358aaefd1ebe6f59557986387cb7c50cb958c"},
+      "dg_ps4_video_smoke.eboot.bin": {"bytes": 1463648, "sha256": "56bc1200b2dd81cd46d26ee7a446cbae56eaba2be961afd5d2a62f2a62ed1c52"}
+    }
+  },
+  "emulator": {
+    "name": "fpPS4",
+    "version": "v0.0.1 (release zip; source tag inspected at commit 04cefd43e6fddd1ab033e7980cd356d14c964905)",
+    "release_zip": {"name": "fpPS4_v0.0.1.zip", "bytes": 3540759, "sha256": "bb5bf5a8b2112e357e2defc733c8e2c9e2ed8542830a0ff4cefb08e0b61e07ea"},
+    "fpPS4.exe": {"bytes": 10819584, "sha256": "ba25f9b0b410037e9aa1d43ec25450b6ad7ec43582ddb8a45974c3b88b28d8a5"},
+    "support_dlls": {
+      "xinput1_3.dll": {"bytes": 107368, "sha256": "756cad002e1553cfa1a91ebe8c1b9380ffabe0b4b1916c4a4db802396ddfbef8", "source": "DirectX Jun 2010 redistributable (directx_Jun2010_redist.exe sha256 053f76dcbb28802e23341b6a787e3b0791c0fa5c8d4d011b1044172dbf89c73b), APR2007_xinput_x64.cab"},
+      "vulkan-1.dll": {"bytes": 1657784, "sha256": "9498883131ff5cf0519700bdcda52713c917b2355cc277af8fade5fd2fe45969", "source": "LunarG VulkanRT 1.4.370.0 (vulkan-runtime-components.zip sha256 c6da9e9a9cd77302e93fa4d1c5e1bbe7587abad80108d5dbebebe0d9ee9dd82f)"},
+      "vulkan_lvp.dll": {"bytes": 55962112, "sha256": "ed45681aac43c34082c5df6c700c24e0b9482e8a7c7c960328e9608f6ab808dd", "source": "Mesa 26.3.3 release-msvc (mesa3d-26.3.3-release-msvc.7z sha256 13e1eac06eae95235d9fc539479e76249aae620073db2a9f3724c25a4d92f48c)"},
+      "lvp_icd.x86_64.json": {"bytes": 173, "sha256": "88e3d37e12ed0947950ee39416f3395bd17cd86d3e18f69d4f834bb0716b082b"}
+    },
+    "env": {
+      "VK_ICD_FILENAMES": "C:\\dgps4-cache\\p31\\vulkan\\lvp_icd.x86_64.json",
+      "VK_DRIVER_FILES": "C:\\dgps4-cache\\p31\\vulkan\\lvp_icd.x86_64.json"
+    },
+    "logs_location": "C:\\dgps4-cache\\device-evidence\\p31-emulator\\ (outside the run directory so the device_run.py evaluator never parses emulator output as device evidence)",
+    "attempts": [
+      {
+        "id": "runtime_v001",
+        "argv": ["fpPS4.exe", "-f", "C:\\dgps4-cache\\p31\\fpps4\\apps\\runtime"],
+        "timeout_s": 20.0, "timed_out": false, "exit_code": 0, "exit_code_hex": "0x0", "duration_s": 0.03,
+        "stdout": {"bytes": 671, "sha256": "12de5ec1028f4833ebddb672ddaa6937a74ed743428a084c5cb56d85d2962a77"},
+        "stderr": {"bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},
+        "observation": "No -e argument: prints fpPS4 usage text and exits 0."
+      },
+      {
+        "id": "runtime_v001b",
+        "argv": ["fpPS4.exe", "-e", "C:\\dgps4-cache\\p31\\fpps4\\apps\\runtime\\eboot.bin", "-f", "C:\\dgps4-cache\\p31\\fpps4\\apps\\runtime"],
+        "timeout_s": 20.0, "timed_out": false, "exit_code": 3762704451, "exit_code_hex": "0xe0465043", "duration_s": 0.09,
+        "stdout": {"bytes": 3486, "sha256": "2de57971c471054792a28699a9037f3ad27c30b70327a2e93290d2458ba107cb"},
+        "stderr": {"bytes": 2133, "sha256": "16f631929a83ba65a32ac3691402cd728b7ce1857728eb3e3d2551f8f43457f9"},
+        "observation": "SELF parsed (8 segments, e_entry 0xB5B68), entry reached; app logs telemetry milestones process_start, platform_ready, package_ready, title_ready and 'interactive ready' on software 1280x720; warnings: /temp0 and /data mkdir EACCES 0x8002000D, /app0/assets/manifest.json not found, Pa_GetErrorText:paDeviceUnavailable; then exits with FPC exception code 0xE0465043. No RESULT markers, no frames."
+      },
+      {
+        "id": "runtime_retry1",
+        "argv": ["fpPS4.exe", "-e", "C:\\dgps4-cache\\p31\\fpps4\\apps\\runtime\\eboot.bin", "-f", "C:\\dgps4-cache\\p31\\fpps4\\apps\\runtime"],
+        "timeout_s": 25.0, "timed_out": false, "exit_code": 3762704451, "exit_code_hex": "0xe0465043", "duration_s": 0.03,
+        "stdout": {"bytes": 3213, "sha256": "8772eaeaf933b617cae501189d5e700defe99af6ec9255d3cc50fd367ae29611"},
+        "stderr": {"bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},
+        "observation": "Same command; exited 0xE0465043 after BeginThread before app stderr was flushed (non-deterministic output timing)."
+      },
+      {
+        "id": "runtime_retry2",
+        "argv": ["fpPS4.exe", "-e", "C:\\dgps4-cache\\p31\\fpps4\\apps\\runtime\\eboot.bin", "-f", "C:\\dgps4-cache\\p31\\fpps4\\apps\\runtime"],
+        "timeout_s": 25.0, "timed_out": false, "exit_code": 3762704451, "exit_code_hex": "0xe0465043", "duration_s": 0.03,
+        "stdout": {"bytes": 3486, "sha256": "2de57971c471054792a28699a9037f3ad27c30b70327a2e93290d2458ba107cb"},
+        "stderr": {"bytes": 1872, "sha256": "9485ce67e7e7ed944d6b3817a355e6bfad3ae4d8a642d271e5d044e8330f3d2c"},
+        "observation": "Same command; reached process_start/platform_ready/package_ready, software renderer, audio device unavailable, input ready, video idle; then exited 0xE0465043 without reaching title_ready/interactive ready."
+      },
+      {
+        "id": "firstlight_v001",
+        "argv": ["fpPS4.exe", "-e", "C:\\dgps4-cache\\p31\\fpps4\\apps\\firstlight\\eboot.bin", "-f", "C:\\dgps4-cache\\p31\\fpps4\\apps\\firstlight"],
+        "timeout_s": 25.0, "timed_out": false, "exit_code": 3762704451, "exit_code_hex": "0xe0465043", "duration_s": 0.03,
+        "stdout": {"bytes": 2574, "sha256": "40562ced79a236b2f34cf3f72f860b291cd5a0bc35252e43ad5c418fab3800a7"},
+        "stderr": {"bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},
+        "observation": "Firstlight eboot parsed and main thread started, then exited 0xE0465043 before any app log output (a repeat produced the identical stdout sha256 40562ced... and empty stderr). No first-light RESULT marker."
+      },
+      {
+        "id": "ui2d_v001",
+        "argv": ["fpPS4.exe", "-e", "C:\\dgps4-cache\\p31\\fpps4\\apps\\ui2d\\eboot.bin", "-f", "C:\\dgps4-cache\\p31\\fpps4\\apps\\ui2d"],
+        "timeout_s": 20.0, "timed_out": false, "exit_code": 3221225477, "exit_code_hex": "0xc0000005", "duration_s": 0.3,
+        "stdout": {"bytes": 2905, "sha256": "17a9fbc77e4549597c09764c57b296cfac50c79b3d82c380e1494289ecdaadc6"},
+        "stderr": {"bytes": 83, "sha256": "38ab505ab68db3bda7832c7810e8e02a156556faea5489f4a1203a0f948a6803"},
+        "observation": "stderr: vkCreateInstance:VK_ERROR_INCOMPATIBLE_DRIVER + Error open:/app0/sce_sys/param.sfo; access violation 0xC0000005. No ui_2d RESULT marker."
+      },
+      {
+        "id": "video_smoke_v001",
+        "argv": ["fpPS4.exe", "-e", "C:\\dgps4-cache\\p31\\fpps4\\apps\\video_smoke\\eboot.bin", "-f", "C:\\dgps4-cache\\p31\\fpps4\\apps\\video_smoke"],
+        "timeout_s": 20.0, "timed_out": false, "exit_code": 3221225477, "exit_code_hex": "0xc0000005", "duration_s": 0.07,
+        "stdout": {"bytes": 2919, "sha256": "9040aac4c4ab9e61844594373a960e3240328233433607311ed0efd12d99aa48"},
+        "stderr": {"bytes": 83, "sha256": "38ab505ab68db3bda7832c7810e8e02a156556faea5489f4a1203a0f948a6803"},
+        "observation": "Same VK_ERROR_INCOMPATIBLE_DRIVER / missing param.sfo stderr; access violation 0xC0000005. No video RESULT marker."
+      },
+      {
+        "id": "pkg_direct",
+        "argv": ["fpPS4.exe", "-e", "C:\\dgps4-cache\\p31\\artifacts\\ps4-runtime-52607217864-1\\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg"],
+        "timeout_s": 15.0, "timed_out": false, "exit_code": 217, "exit_code_hex": "0xd9", "duration_s": 0.02,
+        "stdout": {"bytes": 243, "sha256": "95d7d1f4767d650891b3b7ed874d609691a59a2629f693fb5e5051e5b7109598"},
+        "stderr": {"bytes": 126, "sha256": "c188a7a8da0ce4b36c421c413fb2cf48af4877833d8558f1f003cf979e74897b"},
+        "observation": "fpPS4 v0.0.1 does not accept a fake PKG: 'is unknow file type:544E437F' / 'program not loaded! (fpPS4.lpr, line 458)'. A PS4 PKG installer/launch path requires a real console (or a different emulator, out of scope/p68 found shadPS4 unusable on this host)."
+      }
+    ],
+    "exit_code_notes": {
+      "3762704451": "0xE0465043 = FPC_EXCEPTION_CODE in fpPS4 rtl/seh64.pas line 409 (source at commit 04cefd43e6fddd1ab033e7980cd356d14c964905); the emulated program terminated via fpPS4's unhandled-exception path.",
+      "3221225477": "0xC0000005 Windows access violation in fpPS4.",
+      "217": "0xD9 fpPS4 usage/assertion exit code."
+    },
+    "conclusion": "Stock fpPS4 v0.0.1 on a GPU-less Windows RDP (lavapipe) is not a usable substitute for PS4 hardware for the 12-gate run: it cannot install a fake PKG, and per-ELF it either crashes with 0xE0465043 after partial startup telemetry or 0xC0000005 with a Vulkan driver error. No device markers (RESULT PASS lines), no captures, and no telemetry with real milestones/frames are produced; even if they were, emulator output is host-only and would not be accepted as hardware gate evidence. This matches p68's independent finding that stock emulators are unusable on this fleet's RDP VMs."
+  }
+}

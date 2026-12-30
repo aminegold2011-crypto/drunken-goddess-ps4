@@ -61,6 +61,7 @@ set(_dg_runtime_app_deps
   dg_event_runtime
   dg_bar_runtime
   dg_search_runtime
+  dg_perf
 )
 set(_dg_runtime_app_have_deps TRUE)
 foreach(_dg_dep IN LISTS _dg_runtime_app_deps)

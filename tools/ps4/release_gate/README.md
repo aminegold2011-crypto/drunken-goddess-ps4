@@ -58,18 +58,37 @@ console_pending[], advisories[]}`.
   `p28_runtime`, `p29_device_markers`, `p30_release`, `p31_hardware_attempt`,
   `p34_performance`, `docs_claims`.
 
-* Hash anchoring is **mandatory** for any verdict above `BLOCKED`:
-  `evidence_manifest.json` (`schema: dgps4.p85.evidence-manifest.v1`,
-  `files: [{path, bytes, sha256}]`) and/or `components.json.evidence_files`.
-  Paths must be relative, contain no `..`/drive prefix and resolve inside the
-  evidence directory; every listed file must exist with the exact bytes/SHA-256.
-  Per-component `evidence` entries or `evidence_sha256` maps may pin extra
-  hashes. Mismatch/missing/traversal -> `evidence_integrity` `BLOCKED`.
+* Hash anchoring is **mandatory** and must cover at least one real file for
+  any verdict above `BLOCKED`: `evidence_manifest.json`
+  (`schema: dgps4.p85.evidence-manifest.v1`, `files: [{path, bytes, sha256}]`)
+  and/or `components.json.evidence_files` (non-empty list/mapping). Paths must
+  be relative, contain no `..`/drive prefix and resolve inside the evidence
+  directory; every listed file must exist with the exact bytes/SHA-256.
+  Every per-component `evidence` path (string or `{path, sha256}` object) and
+  `evidence_sha256` map key must exist inside the evidence directory and be
+  covered by the verified hash anchor; optional pinned hashes must match.
+  Empty anchors, missing/unsafe paths, uncovered component evidence, wrong
+  manifest schema or hash mismatches -> `evidence_integrity` `BLOCKED`.
 * The orchestrator also parses `docs/ps4/release_signoff.md` directly (12
   canonical gates + record) and, for any `PASS` row, verifies `--run-dir` with a
-  hardened manifest check (rejects `../`/absolute entries, missing, mismatched
-  and unlisted extra files) and `run_record.json` (overall pass, 10/10
-  subsystems pass, manifest ok, `full_startup: true`, manifest SHA match).
+  hardened manifest check: the manifest schema must be `dgps4.evidence.v1`,
+  `run_id` must be present and equal `run_record.run_id`, at least one evidence
+  file must be hashed (`file_count > 0`), `../`/absolute entries, missing,
+  mismatched and unlisted extra files are rejected. `run_record.json` must have
+  `overall: pass`, `summary {pass: 10, fail: 0, pending: 0, total: 10}` with
+  exactly the 10 canonical subsystems all `pass` (unknown extra subsystems are
+  rejected), `full_startup: true`, manifest status `ok`, and a 64-hex
+  `manifest.sha256` matching the on-disk `evidence_manifest.json` SHA-256.
+* When any gate row is `PASS`, every `PASS` row's
+  `Verified run / manifest SHA-256` column must contain the verified run
+  manifest SHA-256 (placeholder/`-` is rejected), and where filled the
+  sign-off record's `Evidence manifest SHA-256` and `Run ID` must equal the
+  verified run's manifest SHA-256 and `run_record.run_id`.
+* Record completeness requires all 12 canonical fields from
+  `docs/ps4/release_signoff.md`: the PKG SHA-256 (and ELF SHA-256 unless
+  `n/a`/`not used`) must be 64-hex, `Startup profile` must be `full-startup`,
+  `device_run.py evaluate overall` must state PASS and
+  `device_run.py signoff --strict` must state exit 0.
 
 ### Independent evidence / verifier helpers in this directory
 

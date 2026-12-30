@@ -110,9 +110,22 @@ def build_passing_run(root: Path, run_id: str = "synthetic-pass") -> Path:
         + "\n",
         encoding="utf-8",
     )
-    png_magic = b"\x89PNG\r\n\x1a\n" + b"\x00" * 16
+    # Structurally valid 2x2 RGB PNG (hardened p36/HARDEN-3 capture validation).
+    import struct as _struct
+    import zlib as _zlib
+
+    def _chunk(tag: bytes, payload: bytes) -> bytes:
+        crc = _zlib.crc32(tag + payload) & 0xFFFFFFFF
+        return _struct.pack(">I", len(payload)) + tag + payload + _struct.pack(">I", crc)
+
+    _ihdr = _struct.pack(">IIBBBBB", 2, 2, 8, 2, 0, 0, 0)
+    _raw = b"".join(b"\x00" + b"\x20\x40\x60" * 2 for _ in range(2))
+    png_bytes = (
+        b"\x89PNG\r\n\x1a\n" + _chunk(b"IHDR", _ihdr)
+        + _chunk(b"IDAT", _zlib.compress(_raw)) + _chunk(b"IEND", b"")
+    )
     for name in ("gnm_firstlight.png", "ui_2d.png", "video.png"):
-        (run_dir / "captures" / name).write_bytes(png_magic)
+        (run_dir / "captures" / name).write_bytes(png_bytes)
     (run_dir / "logs" / "ui2d.log").write_text("ui_2d: RESULT PASS\n", encoding="utf-8")
     (run_dir / "logs" / "audio.log").write_text(
         "2026-12-29T12:00:00Z [INFO ] audio: ps4_audio open=true running=true sampleRate=48000 channels=2 deviceErrors=0\n",

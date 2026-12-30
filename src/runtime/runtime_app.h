@@ -22,6 +22,10 @@
 #include "core/selftest.h"
 #include "runtime/app_options.h"
 
+namespace dg::core {
+class Telemetry;
+}
+
 namespace dg::app {
 
 struct RuntimeRunResult {
@@ -126,7 +130,11 @@ struct RuntimeRunResult {
 
 // Runs one deterministic session with the supplied parsed options. No global
 // logger/telemetry setup is performed here; the process entry does that.
-RuntimeRunResult run_runtime_session(const AppOptions& options);
+// When options.perf_enabled is set and a telemetry sink is supplied, the
+// session emits PERF_* records (p81); telemetry and trace output are never
+// mixed, so deterministic traces/goldens are unchanged by --perf.
+RuntimeRunResult run_runtime_session(const AppOptions& options,
+                                     dg::core::Telemetry* telemetry = nullptr);
 
 // Returns an empty string when the two golden manifests are canonically equal
 // (LF-normalized header + key=value lines); otherwise a single-line human

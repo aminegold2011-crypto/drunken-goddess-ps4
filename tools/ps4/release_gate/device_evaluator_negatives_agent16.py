@@ -72,8 +72,18 @@ def png_bytes(w: int = 2, h: int = 2) -> bytes:
 
 
 def mp4_bytes() -> bytes:
-    """Minimal ISO-BMFF ftyp box (8-byte size + ftyp + brand + minor + compat)."""
-    return struct.pack(">I", 24) + b"ftypisom" + b"\x00\x00\x02\x00" + b"isomiso2"
+    """Minimal ISO-BMFF fixture: ftyp + non-empty moov + non-empty mdat.
+
+    The hardened p36 capture validator (HARDEN-3) requires moov/mdat payloads,
+    not just an ftyp header.
+    """
+    def box(tag: bytes, payload: bytes) -> bytes:
+        return struct.pack(">I", len(payload) + 8) + tag + payload
+
+    ftyp = box(b"ftyp", b"isom" + struct.pack(">I", 0x200) + b"isomiso2")
+    moov = box(b"moov", box(b"free", b""))
+    mdat = box(b"mdat", b"\x00" * 16)
+    return ftyp + moov + mdat
 
 
 def tline(sec: int, msg: str, level: str = "INFO ") -> str:

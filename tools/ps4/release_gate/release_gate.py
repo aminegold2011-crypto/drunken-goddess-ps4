@@ -107,8 +107,12 @@ RECORD_FIELD_EXPECTED = [
     "Date (UTC)",
     "Console model / firmware",
     "GoldHEN build / exploit entry",
+    "Artifact IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg SHA-256",
+    "Artifact drunken_goddess.elf SHA-256 (if used)",
     "Evidence manifest SHA-256",
     "Startup profile",
+    "device_run.py evaluate overall",
+    "device_run.py signoff --strict",
     "Open risks / follow-ups",
     "Signed off by",
 ]
@@ -206,6 +210,20 @@ def _strip_md(text: str) -> str:
     return text.replace("**", "").replace("`", "").strip()
 
 
+def _is_placeholder_cell(value: str) -> bool:
+    clean = _strip_md(str(value)).strip()
+    low = clean.lower()
+    if not clean or clean in ("-", "—", "–", "--"):
+        return True
+    if clean.startswith("<") or "<...>" in clean:
+        return True
+    return low in ("pending", "todo", "tbd", "n/a", "na", "placeholder")
+
+
+def _is_sha256_text(value: str) -> bool:
+    return re.match(r"^[0-9a-fA-F]{64}$", _strip_md(str(value)).strip()) is not None
+
+
 def parse_signoff(path: Path):
     result = {
         "path": str(path),
@@ -216,6 +234,7 @@ def parse_signoff(path: Path):
         "record_fields": {},
         "record_complete": False,
         "record_placeholder_fields": [],
+        "record_invalid_fields": [],
     }
     errors = result["truth_errors"]
     if not path.is_file():
@@ -272,6 +291,7 @@ def parse_signoff(path: Path):
                     "gate": _strip_md(gate_cell),
                     "key": key,
                     "status": status,
+                    "verified_ref": cells[4].strip() if len(cells) >= 5 else "",
                     "line": idx + 1,
                 })
             idx += 1
@@ -287,6 +307,11 @@ def parse_signoff(path: Path):
         if row["status"] not in ("PASS", "PENDING", "FAIL"):
             errors.append(
                 f"gate {row['number']} ({row['key']}) has invalid status {row['status']!r}"
+            )
+        if row["status"] == "PASS" and _is_placeholder_cell(row.get("verified_ref", "")):
+            errors.append(
+                f"gate {row['number']} ({row['key']}) is PASS but its "
+                "'Verified run / manifest SHA-256' column is empty/placeholder"
             )
 
     # --- hardware release sign-off record table
@@ -306,20 +331,45 @@ def parse_signoff(path: Path):
                 break
             if line.lstrip().startswith("|"):
                 cells = [c.strip() for c in line.strip().strip("|").split("|")]
-                if len(cells) >= 2 and cells[0] and cells[0].lower() not in ("field", "---") \
-                        and not re.match(r"^[\s:\-]+$", cells[0]):
-                    fields[cells[0]] = cells[1]
+                key = _strip_md(cells[0]).strip() if cells else ""
+                if len(cells) >= 2 and key and key.lower() not in ("field", "---") \
+                        and not re.match(r"^[\s:\-]+$", key):
+                    fields[key] = cells[1]
             idx += 1
         placeholders = []
         for field, value in fields.items():
-            clean = _strip_md(value).strip()
-            if (not clean or clean == "-" or re.match(r"^<[^>]*>", clean)
-                    or "<...>" in clean or clean.startswith("<")):
+            if _is_placeholder_cell(value):
                 placeholders.append(field)
+        invalid_fields = []
+        for field in RECORD_FIELD_EXPECTED:
+            if field not in fields or field in placeholders:
+                continue
+            value = _strip_md(fields[field]).strip()
+            if field == "Artifact IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg SHA-256":
+                if not _is_sha256_text(value):
+                    invalid_fields.append(field)
+            elif field == "Artifact drunken_goddess.elf SHA-256 (if used)":
+                if not _is_sha256_text(value) and not re.match(r"^(n/a|not used)\b", value, re.I):
+                    invalid_fields.append(field)
+            elif field == "Evidence manifest SHA-256":
+                if not _is_sha256_text(value):
+                    invalid_fields.append(field)
+            elif field == "Startup profile":
+                if "full-startup" not in value.lower().replace("_", "-"):
+                    invalid_fields.append(field)
+            elif field == "device_run.py evaluate overall":
+                if "pass" not in value.lower():
+                    invalid_fields.append(field)
+            elif field == "device_run.py signoff --strict":
+                if not re.search(r"(exit\s*0\b|^0\b)", value, re.I):
+                    invalid_fields.append(field)
         result["record_fields"] = fields
         result["record_placeholder_fields"] = placeholders
+        result["record_invalid_fields"] = invalid_fields
         missing_fields = [f for f in RECORD_FIELD_EXPECTED if f not in fields]
-        result["record_complete"] = bool(fields) and not placeholders and not missing_fields
+        result["record_complete"] = (
+            bool(fields) and not placeholders and not missing_fields and not invalid_fields
+        )
         if missing_fields:
             result["record_missing_fields"] = missing_fields
     return result
@@ -422,6 +472,11 @@ def verify_device_run(run_dir: Path):
     res["manifest_checked"] = ver["checked"]
     res["errors"].extend(ver["errors"])
     res["manifest_sha256"] = sha256_file(manifest_path)
+    if ver["checked"] <= 0:
+        res["errors"].append("evidence manifest lists no verifiable evidence files (0 checked)")
+    manifest_run_id = str(manifest.get("run_id") or "")
+    if not manifest_run_id:
+        res["errors"].append("evidence manifest run_id is missing")
 
     record_path = run_dir / "run_record.json"
     record, err = load_json(record_path)
@@ -433,17 +488,31 @@ def verify_device_run(run_dir: Path):
         return res
     res["run_id"] = str(record.get("run_id", ""))
     res["overall"] = str(record.get("overall", ""))
+    if not res["run_id"]:
+        res["errors"].append("run_record run_id is missing")
+    if manifest_run_id and res["run_id"] and manifest_run_id != res["run_id"]:
+        res["errors"].append(
+            f"manifest run_id {manifest_run_id!r} != run_record run_id {res['run_id']!r}"
+        )
     summary = record.get("summary") if isinstance(record.get("summary"), dict) else {}
     res["summary"] = summary
     if record.get("overall") != "pass":
         res["errors"].append(f"run_record overall is {record.get('overall')!r}, not 'pass'")
-    if summary.get("pass") != len(DEVICE_SUBSYSTEMS):
-        res["errors"].append(f"run_record pass count is {summary.get('pass')!r}, expected {len(DEVICE_SUBSYSTEMS)}")
-    if summary.get("fail") not in (0, None) or summary.get("pending") not in (0, None):
+    expected_total = len(DEVICE_SUBSYSTEMS)
+    if summary.get("pass") != expected_total:
+        res["errors"].append(f"run_record pass count is {summary.get('pass')!r}, expected {expected_total}")
+    if summary.get("fail") != 0 or summary.get("pending") != 0:
         res["errors"].append("run_record has failing or pending subsystems")
+    if summary.get("total") != expected_total:
+        res["errors"].append(
+            f"run_record summary total is {summary.get('total')!r}, expected {expected_total}"
+        )
     if record.get("full_startup") is not True:
         res["errors"].append("run_record full_startup is not true")
     subsystems = record.get("subsystems") if isinstance(record.get("subsystems"), dict) else {}
+    extra_subsystems = sorted(set(subsystems) - set(DEVICE_SUBSYSTEMS))
+    if extra_subsystems:
+        res["errors"].append("run_record has unexpected subsystem(s): " + ", ".join(extra_subsystems))
     for name in DEVICE_SUBSYSTEMS:
         entry = subsystems.get(name)
         if not isinstance(entry, dict) or entry.get("status") != "pass":
@@ -452,10 +521,10 @@ def verify_device_run(run_dir: Path):
     if manifest_rec.get("status") != "ok":
         res["errors"].append("run_record manifest status is not ok")
     rec_manifest_sha = manifest_rec.get("sha256")
-    if rec_manifest_sha and rec_manifest_sha.lower() != (res["manifest_sha256"] or "").lower():
+    if not isinstance(rec_manifest_sha, str) or not re.match(r"^[0-9a-fA-F]{64}$", rec_manifest_sha):
+        res["errors"].append("run_record manifest sha256 is missing or not a 64-hex SHA-256")
+    elif rec_manifest_sha.lower() != (res["manifest_sha256"] or "").lower():
         res["errors"].append("run_record manifest sha256 does not match evidence_manifest.json")
-    if not rec_manifest_sha:
-        res["hardening_notes"].append("run_record.manifest.sha256 absent; compared by hash only against file on disk")
     res["ok"] = not res["errors"]
     return res
 
@@ -502,7 +571,6 @@ def verify_evidence_bundle(evidence_dir: Path):
     # Anchor 1: top-level evidence_files list in components.json
     ev_files = comp_data.get("evidence_files")
     if ev_files is not None:
-        out["anchored"] = True
         entries = []
         if isinstance(ev_files, dict):
             for rel, sha in ev_files.items():
@@ -512,20 +580,28 @@ def verify_evidence_bundle(evidence_dir: Path):
         else:
             errors.append("components.json evidence_files must be a list or mapping")
         if isinstance(ev_files, (list, dict)):
-            ver = verify_file_list(evidence_dir, entries, reject_extra=False)
-            out["verified_files"].update(ver["hashes"])
-            for e in ver["errors"]:
-                errors.append("evidence_files: " + e)
+            if not entries:
+                errors.append("components.json evidence_files is empty (no hashed files)")
+            else:
+                out["anchored"] = True
+                ver = verify_file_list(evidence_dir, entries, reject_extra=False)
+                out["verified_files"].update(ver["hashes"])
+                for e in ver["errors"]:
+                    errors.append("evidence_files: " + e)
 
     # Anchor 2: separate evidence_manifest.json in evidence dir
     manifest_path = evidence_dir / "evidence_manifest.json"
     if manifest_path.is_file():
-        out["anchored"] = True
         out["manifest_sha256"] = sha256_file(manifest_path)
         mdata, err = load_json(manifest_path)
         if err:
             errors.append(f"evidence_manifest.json: {err}")
         elif isinstance(mdata, dict):
+            schema_ok = mdata.get("schema") == EVIDENCE_MANIFEST_SCHEMA
+            if not schema_ok:
+                errors.append(
+                    f"evidence_manifest.json schema must be {EVIDENCE_MANIFEST_SCHEMA}"
+                )
             files = mdata.get("files")
             if isinstance(files, list):
                 entries = files
@@ -535,7 +611,11 @@ def verify_evidence_bundle(evidence_dir: Path):
                 entries = None
             if entries is None:
                 errors.append("evidence_manifest.json has no files list/mapping")
+            elif not entries:
+                errors.append("evidence_manifest.json has no files (empty hash anchor)")
             else:
+                if schema_ok:
+                    out["anchored"] = True
                 if mdata.get("file_count") is not None and mdata.get("file_count") != len(entries):
                     errors.append("evidence_manifest.json file_count mismatch")
                 ver = verify_file_list(evidence_dir, entries, reject_extra=False,
@@ -551,8 +631,10 @@ def verify_evidence_bundle(evidence_dir: Path):
             "no evidence hash anchoring found (need evidence_manifest.json or "
             "components.json evidence_files); fail-closed"
         )
+    elif not out["verified_files"]:
+        errors.append("hash anchor verified zero files; fail-closed")
 
-    # Normalise components and verify optional per-component evidence sha256.
+    # Normalise components and validate every evidence path + optional sha256.
     norm = []
     for idx, comp in enumerate(comps):
         if not isinstance(comp, dict):
@@ -573,20 +655,28 @@ def verify_evidence_bundle(evidence_dir: Path):
             ev = []
         paths = []
         for item in ev:
+            sha_expected = None
             if isinstance(item, str):
-                paths.append(item)
+                rel = item
             elif isinstance(item, dict) and isinstance(item.get("path"), str):
-                paths.append(item["path"])
-                if "sha256" in item:
-                    target = contained_path(evidence_dir, item["path"])
-                    if target is None or not target.is_file():
-                        errors.append(f"component {cid} evidence missing/unsafe: {item['path']}")
-                    else:
-                        actual = sha256_file(target)
-                        if actual != str(item["sha256"]).lower():
-                            errors.append(
-                                f"component {cid} evidence sha256 mismatch for {item['path']}: "
-                                f"expected {item['sha256']}, actual {actual}")
+                rel = item["path"]
+                sha_expected = item.get("sha256")
+            else:
+                errors.append(f"component {cid} has malformed evidence entry")
+                continue
+            paths.append(rel)
+            target = contained_path(evidence_dir, rel)
+            if target is None or not target.is_file():
+                errors.append(f"component {cid} evidence missing/unsafe: {rel}")
+                continue
+            actual = sha256_file(target)
+            if sha_expected is not None:
+                if not isinstance(sha_expected, str) or actual != sha_expected.lower():
+                    errors.append(
+                        f"component {cid} evidence sha256 mismatch for {rel}: "
+                        f"expected {sha_expected}, actual {actual}")
+            if rel not in out["verified_files"]:
+                errors.append(f"component {cid} evidence path not covered by hash anchor: {rel}")
         sha_map = comp.get("evidence_sha256")
         if isinstance(sha_map, dict):
             for rel, expected in sha_map.items():
@@ -595,7 +685,7 @@ def verify_evidence_bundle(evidence_dir: Path):
                     errors.append(f"component {cid} evidence missing/unsafe: {rel}")
                 else:
                     actual = sha256_file(target)
-                    if actual != str(expected).lower():
+                    if not isinstance(expected, str) or actual != expected.lower():
                         errors.append(
                             f"component {cid} evidence sha256 mismatch for {rel}: "
                             f"expected {expected}, actual {actual}")
@@ -671,7 +761,7 @@ def evaluate(root: Path, evidence_dir: Path, *, artifact_dir=None, bundle_dir=No
     if gates_pass == 12 and run_check["ok"] and not signoff["record_complete"]:
         truth_errors.append(
             "all 12 gates PASS but hardware sign-off record is incomplete "
-            f"(placeholder/missing fields: {signoff.get('record_placeholder_fields') or signoff.get('record_missing_fields')})"
+            f"(placeholder/missing/invalid fields: {signoff.get('record_placeholder_fields') or signoff.get('record_missing_fields') or signoff.get('record_invalid_fields')})"
         )
     if gates_pass == 12 and not run_check["ok"] and not truth_errors:
         truth_errors.append("all 12 gates PASS without a verified device run directory")
@@ -679,6 +769,38 @@ def evaluate(root: Path, evidence_dir: Path, *, artifact_dir=None, bundle_dir=No
         advisories.append(
             f"verified passing run-dir present but {gates_pending} sign-off row(s) remain PENDING"
         )
+
+    # --- cross-check PASS claims against the verified run directory
+    if gates_pass > 0 and run_check["ok"]:
+        verified_manifest_sha = (run_check.get("manifest_sha256") or "").lower()
+        verified_run_id = str(run_check.get("run_id") or "")
+        rec_fields = signoff.get("record_fields") or {}
+        if verified_manifest_sha:
+            for row in rows:
+                if row["status"] != "PASS":
+                    continue
+                ref_raw = row.get("verified_ref", "")
+                ref_clean = _strip_md(ref_raw).strip()
+                if _is_placeholder_cell(ref_clean) or verified_manifest_sha not in ref_clean.lower():
+                    truth_errors.append(
+                        f"gate {row['number']} ({row['key']}) is PASS but its "
+                        "'Verified run / manifest SHA-256' column does not contain the "
+                        f"verified manifest SHA-256 {verified_manifest_sha}"
+                    )
+        rec_manifest = _strip_md(rec_fields.get("Evidence manifest SHA-256", "")).strip()
+        if rec_manifest and not _is_placeholder_cell(rec_manifest):
+            if verified_manifest_sha and rec_manifest.lower() != verified_manifest_sha:
+                truth_errors.append(
+                    "sign-off record 'Evidence manifest SHA-256' does not match the "
+                    f"verified run evidence_manifest.json SHA-256 ({verified_manifest_sha})"
+                )
+        rec_run_id = _strip_md(rec_fields.get("Run ID", "")).strip()
+        if rec_run_id and not _is_placeholder_cell(rec_run_id):
+            if verified_run_id and rec_run_id != verified_run_id:
+                truth_errors.append(
+                    "sign-off record 'Run ID' does not match the verified run_record.json "
+                    f"run_id ({verified_run_id})"
+                )
 
     # --- host evidence bundle
     bundle = verify_evidence_bundle(evidence_dir)
@@ -871,24 +993,6 @@ _PENDING_TABLE = """# PS4 hardware release sign-off (selftest fixture)
 | 2026-12-30 | p85 | selftest fixture |
 """
 
-_COMPLETE_RECORD = """
-
-## Hardware release sign-off record (fill on completion)
-
-| Field | Value |
-| --- | --- |
-""" + "\n".join(
-    f"| {f} | value-{i} |" for i, f in enumerate(RECORD_FIELD_EXPECTED)
-) + """
-
-## Change log
-
-| Date | Task | Change |
-| --- | --- | --- |
-| 2026-12-30 | p85 | selftest fixture |
-"""
-
-
 def _make_fixture(base: Path, *, table_status: str = "PENDING",
                   complete_record: bool = False, with_anchor: bool = True,
                   failing_component: bool = False, omit_component: bool = False,
@@ -900,6 +1004,50 @@ def _make_fixture(base: Path, *, table_status: str = "PENDING",
     (root / "docs" / "ps4").mkdir(parents=True, exist_ok=True)
     ev.mkdir(parents=True, exist_ok=True)
 
+    # passing device run directory fixture (used when PASS rows claim evidence)
+    run_dir = base / "run"
+    manifest_sha = "c" * 64
+    run_id = "selftest-run"
+    if pass_run or partial_pass:
+        (run_dir / "logs").mkdir(parents=True, exist_ok=True)
+        telemetry = run_dir / "logs" / "telemetry.log"
+        telemetry.write_text(
+            "2026-12-30T00:00:00Z [INFO] boot: fixture line\n", encoding="utf-8", newline="\n")
+        files = [{"path": "logs/telemetry.log", "bytes": telemetry.stat().st_size,
+                  "sha256": sha256_file(telemetry)}]
+        if bad_manifest_path:
+            files.append({"path": "../outside.txt", "bytes": 1, "sha256": "0" * 64})
+        manifest = {
+            "schema": DEVICE_MANIFEST_SCHEMA,
+            "generated_at": "2026-12-30T00:00:00Z",
+            "run_id": run_id,
+            "note": "synthetic selftest fixture",
+            "root_name": "run",
+            "file_count": len(files),
+            "total_bytes": sum(f["bytes"] for f in files),
+            "files": files,
+        }
+        mpath = run_dir / "evidence_manifest.json"
+        write_json(mpath, manifest)
+        manifest_sha = sha256_file(mpath)
+        subsystems = {name: {"status": "pass"} for name in DEVICE_SUBSYSTEMS}
+        record_json = {
+            "schema": RUN_SCHEMA,
+            "run_id": run_id,
+            "host": "fixture",
+            "created_at": "2026-12-30T00:00:00Z",
+            "evaluated_at": "2026-12-30T00:00:00Z",
+            "full_startup": True,
+            "overall": "pass",
+            "summary": {"pass": 10, "fail": 0, "pending": 0, "total": 10},
+            "manifest": {"status": "ok", "checked": len(files), "missing": 0,
+                         "mismatched": 0, "extra": 0, "sha256": manifest_sha},
+            "telemetry_file": "logs/telemetry.log",
+            "subsystems": subsystems,
+            "notes": "synthetic selftest fixture",
+        }
+        write_json(run_dir / "run_record.json", record_json)
+
     rows = []
     for i, key in enumerate(GATE_KEYS):
         if table_status == "PASS":
@@ -910,8 +1058,38 @@ def _make_fixture(base: Path, *, table_status: str = "PENDING",
             st = "PASS"
         else:
             st = "PENDING"
-        rows.append(f"| {i + 1} | Gate {i + 1} (`{key}`) | {st} | x | fixture |")
-    record = _COMPLETE_RECORD if complete_record else """
+        verified_ref = manifest_sha if st == "PASS" else "-"
+        rows.append(f"| {i + 1} | Gate {i + 1} (`{key}`) | {st} | x | {verified_ref} |")
+    if complete_record:
+        complete_values = {
+            "Run ID": run_id,
+            "Date (UTC)": "2026-12-30T00:00:00Z",
+            "Console model / firmware": "CUH-1215A / FW 11.00",
+            "GoldHEN build / exploit entry": "GoldHEN 2.4b18.2",
+            "Artifact IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg SHA-256": "a" * 64,
+            "Artifact drunken_goddess.elf SHA-256 (if used)": "b" * 64,
+            "Evidence manifest SHA-256": manifest_sha,
+            "Startup profile": "full-startup",
+            "device_run.py evaluate overall": "PASS (exit 0)",
+            "device_run.py signoff --strict": "exit 0",
+            "Open risks / follow-ups": "none",
+            "Signed off by": "selftest operator",
+        }
+        record = """
+## Hardware release sign-off record (fill on completion)
+
+| Field | Value |
+| --- | --- |
+""" + "\n".join(f"| {f} | {complete_values[f]} |" for f in RECORD_FIELD_EXPECTED) + """
+
+## Change log
+
+| Date | Task | Change |
+| --- | --- | --- |
+| 2026-12-30 | p85 | selftest fixture |
+"""
+    else:
+        record = """
 ## Hardware release sign-off record (fill on completion)
 
 | Field | Value |
@@ -930,47 +1108,6 @@ def _make_fixture(base: Path, *, table_status: str = "PENDING",
         "| --- | --- | --- | --- | --- |\n" + "\n".join(rows) + "\n" + record
     )
     (root / "docs" / "ps4" / "release_signoff.md").write_text(signoff, encoding="utf-8", newline="\n")
-
-    # passing device run directory fixture (used when PASS rows claim evidence)
-    run_dir = base / "run"
-    if pass_run or partial_pass:
-        (run_dir / "logs").mkdir(parents=True, exist_ok=True)
-        telemetry = run_dir / "logs" / "telemetry.log"
-        telemetry.write_text(
-            "2026-12-30T00:00:00Z [INFO] boot: fixture line\n", encoding="utf-8", newline="\n")
-        files = [{"path": "logs/telemetry.log", "bytes": telemetry.stat().st_size,
-                  "sha256": sha256_file(telemetry)}]
-        if bad_manifest_path:
-            files.append({"path": "../outside.txt", "bytes": 1, "sha256": "0" * 64})
-        manifest = {
-            "schema": DEVICE_MANIFEST_SCHEMA,
-            "generated_at": "2026-12-30T00:00:00Z",
-            "run_id": "selftest-run",
-            "note": "synthetic selftest fixture",
-            "root_name": "run",
-            "file_count": len(files),
-            "total_bytes": sum(f["bytes"] for f in files),
-            "files": files,
-        }
-        mpath = run_dir / "evidence_manifest.json"
-        write_json(mpath, manifest)
-        subsystems = {name: {"status": "pass"} for name in DEVICE_SUBSYSTEMS}
-        record_json = {
-            "schema": RUN_SCHEMA,
-            "run_id": "selftest-run",
-            "host": "fixture",
-            "created_at": "2026-12-30T00:00:00Z",
-            "evaluated_at": "2026-12-30T00:00:00Z",
-            "full_startup": True,
-            "overall": "pass",
-            "summary": {"pass": 10, "fail": 0, "pending": 0, "total": 10},
-            "manifest": {"status": "ok", "checked": len(files), "missing": 0,
-                         "mismatched": 0, "extra": 0, "sha256": sha256_file(mpath)},
-            "telemetry_file": "logs/telemetry.log",
-            "subsystems": subsystems,
-            "notes": "synthetic selftest fixture",
-        }
-        write_json(run_dir / "run_record.json", record_json)
 
     # evidence bundle
     evidence_files = []
@@ -1091,6 +1228,177 @@ def selftest() -> int:
         f14 = _make_fixture(base / "c14")
         (f14[1] / "README.txt").write_text("extra note", encoding="utf-8")
         run_case("extra_evidence_file_allowed", f14, 3, "PENDING_CONSOLE")
+
+        def _rewrite_signoff(fixture, transform):
+            root = fixture[0]
+            p = root / "docs" / "ps4" / "release_signoff.md"
+            p.write_text(transform(p.read_text(encoding="utf-8")), encoding="utf-8", newline="\n")
+
+        def _replace_record_field(text, field, value):
+            out = []
+            for line in text.splitlines():
+                if line.startswith(f"| {field} | "):
+                    out.append(f"| {field} | {value} |")
+                else:
+                    out.append(line)
+            return "\n".join(out) + "\n"
+
+        # 15. empty components.json evidence_files anchor -> BLOCKED
+        f15 = _make_fixture(base / "c15")
+        doc = json.loads((f15[1] / "components.json").read_text(encoding="utf-8"))
+        doc["evidence_files"] = []
+        write_json(f15[1] / "components.json", doc)
+        (f15[1] / "evidence_manifest.json").unlink()
+        run_case("empty_components_evidence_files", f15, 2, "BLOCKED")
+
+        # 16. empty evidence_manifest.json anchor -> BLOCKED
+        f16 = _make_fixture(base / "c16")
+        doc = json.loads((f16[1] / "components.json").read_text(encoding="utf-8"))
+        doc.pop("evidence_files", None)
+        write_json(f16[1] / "components.json", doc)
+        write_json(f16[1] / "evidence_manifest.json", {
+            "schema": EVIDENCE_MANIFEST_SCHEMA,
+            "generated_at": "2026-12-30T00:00:00Z",
+            "file_count": 0,
+            "files": [],
+        })
+        run_case("empty_evidence_manifest_anchor", f16, 2, "BLOCKED")
+
+        # 17. zero-file device run dir with matching hand-written record -> BLOCKED
+        f17 = _make_fixture(base / "c17", table_status="PASS", complete_record=True,
+                            pass_run=False)
+        root17, ev17, _ = f17
+        zero_run = base / "c17" / "zero_run"
+        zero_run.mkdir(parents=True, exist_ok=True)
+        zero_manifest = {
+            "schema": DEVICE_MANIFEST_SCHEMA,
+            "generated_at": "2026-12-30T00:00:00Z",
+            "run_id": "selftest-run",
+            "note": "zero-file fixture",
+            "root_name": "zero_run",
+            "file_count": 0,
+            "total_bytes": 0,
+            "files": [],
+        }
+        write_json(zero_run / "evidence_manifest.json", zero_manifest)
+        zero_sha = sha256_file(zero_run / "evidence_manifest.json")
+        write_json(zero_run / "run_record.json", {
+            "schema": RUN_SCHEMA,
+            "run_id": "selftest-run",
+            "host": "fixture",
+            "created_at": "2026-12-30T00:00:00Z",
+            "evaluated_at": "2026-12-30T00:00:00Z",
+            "full_startup": True,
+            "overall": "pass",
+            "summary": {"pass": 10, "fail": 0, "pending": 0, "total": 10},
+            "manifest": {"status": "ok", "checked": 0, "missing": 0,
+                         "mismatched": 0, "extra": 0, "sha256": zero_sha},
+            "subsystems": {name: {"status": "pass"} for name in DEVICE_SUBSYSTEMS},
+        })
+        _rewrite_signoff(f17, lambda t: t.replace("c" * 64, zero_sha))
+        v17 = run_case("zero_file_device_run", f17, 2, "BLOCKED",
+                       run_dir_override=zero_run)
+        checks.append({
+            "name": "zero_file_device_run_run_dir_unverified",
+            "ok": v17["console_gates"]["run_dir_verified"] is False,
+            "got": str(v17["console_gates"]["run_dir_verified"]),
+            "expected": "False",
+        })
+
+        # 18. complete record missing the 4 canonical pkg/elf/evaluate/signoff fields -> BLOCKED
+        f18 = _make_fixture(base / "c18", table_status="PASS", complete_record=True,
+                            pass_run=True)
+        drop_fields = (
+            "Artifact IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg SHA-256",
+            "Artifact drunken_goddess.elf SHA-256 (if used)",
+            "device_run.py evaluate overall",
+            "device_run.py signoff --strict",
+        )
+        _rewrite_signoff(
+            f18,
+            lambda t: "\n".join(
+                line for line in t.splitlines()
+                if not any(line.startswith(f"| {field} | ") for field in drop_fields)
+            ) + "\n",
+        )
+        run_case("record_missing_canonical_fields", f18, 2, "BLOCKED")
+
+        # 19. record Evidence manifest SHA-256 mismatch -> BLOCKED
+        f19 = _make_fixture(base / "c19", table_status="PASS", complete_record=True,
+                            pass_run=True)
+        _rewrite_signoff(f19, lambda t: _replace_record_field(
+            t, "Evidence manifest SHA-256", "f" * 64))
+        run_case("record_manifest_sha_mismatch", f19, 2, "BLOCKED")
+
+        # 20. record Run ID mismatch -> BLOCKED
+        f20 = _make_fixture(base / "c20", table_status="PASS", complete_record=True,
+                            pass_run=True)
+        _rewrite_signoff(f20, lambda t: _replace_record_field(t, "Run ID", "other-run"))
+        run_case("record_run_id_mismatch", f20, 2, "BLOCKED")
+
+        # 21. PASS row with '-' in verified run/manifest SHA column -> BLOCKED
+        f21 = _make_fixture(base / "c21", table_status="PASS", complete_record=True,
+                            pass_run=True)
+
+        def _clear_first_row_ref(text):
+            lines = text.splitlines()
+            for i, line in enumerate(lines):
+                if line.startswith("| 1 | "):
+                    cells = line.strip().strip("|").split("|")
+                    cells[-1] = " - "
+                    lines[i] = "|" + "|".join(cells) + "|"
+                    break
+            return "\n".join(lines) + "\n"
+
+        _rewrite_signoff(f21, _clear_first_row_ref)
+        run_case("pass_row_without_manifest_sha", f21, 2, "BLOCKED")
+
+        # 22. extra non-canonical subsystem in run_record -> BLOCKED
+        f22 = _make_fixture(base / "c22", table_status="PASS", complete_record=True,
+                            pass_run=True)
+        run_dir22 = f22[2]
+        rec22 = json.loads((run_dir22 / "run_record.json").read_text(encoding="utf-8"))
+        rec22["subsystems"]["rogue_gate"] = {"status": "fail"}
+        write_json(run_dir22 / "run_record.json", rec22)
+        run_case("run_record_extra_subsystem", f22, 2, "BLOCKED")
+
+        # 23. run_record summary.total mismatch -> BLOCKED
+        f23 = _make_fixture(base / "c23", table_status="PASS", complete_record=True,
+                            pass_run=True)
+        run_dir23 = f23[2]
+        rec23 = json.loads((run_dir23 / "run_record.json").read_text(encoding="utf-8"))
+        rec23["summary"]["total"] = 99
+        write_json(run_dir23 / "run_record.json", rec23)
+        run_case("run_record_summary_total_mismatch", f23, 2, "BLOCKED")
+
+        # 24. manifest.run_id != run_record.run_id with otherwise matching hashes -> BLOCKED
+        f24 = _make_fixture(base / "c24", table_status="PASS", complete_record=True,
+                            pass_run=True)
+        run_dir24 = f24[2]
+        old_sha = sha256_file(run_dir24 / "evidence_manifest.json")
+        man24 = json.loads((run_dir24 / "evidence_manifest.json").read_text(encoding="utf-8"))
+        man24["run_id"] = "other-manifest-run"
+        write_json(run_dir24 / "evidence_manifest.json", man24)
+        new_sha = sha256_file(run_dir24 / "evidence_manifest.json")
+        rec24 = json.loads((run_dir24 / "run_record.json").read_text(encoding="utf-8"))
+        rec24["manifest"]["sha256"] = new_sha
+        write_json(run_dir24 / "run_record.json", rec24)
+        _rewrite_signoff(f24, lambda t: t.replace(old_sha, new_sha))
+        run_case("manifest_run_id_mismatch", f24, 2, "BLOCKED")
+
+        # 25. component evidence ghost path not covered by anchor -> BLOCKED
+        f25 = _make_fixture(base / "c25")
+        doc = json.loads((f25[1] / "components.json").read_text(encoding="utf-8"))
+        doc["components"][0]["evidence"] = ["components/ghost.json"]
+        write_json(f25[1] / "components.json", doc)
+        run_case("component_evidence_ghost_path", f25, 2, "BLOCKED")
+
+        # 26. evidence_manifest wrong schema -> BLOCKED
+        f26 = _make_fixture(base / "c26")
+        man26 = json.loads((f26[1] / "evidence_manifest.json").read_text(encoding="utf-8"))
+        man26["schema"] = "wrong.schema/1"
+        write_json(f26[1] / "evidence_manifest.json", man26)
+        run_case("evidence_manifest_wrong_schema", f26, 2, "BLOCKED")
 
     passed = sum(1 for c in checks if c["ok"])
     for c in checks:

@@ -86,7 +86,13 @@ TINY_PNG = base64.b64decode(
     "YPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=="
 )
 # Minimal JPEG-looking payload accepted by device_run.capture_magic_status (magic only).
-TINY_JPG = b"\xff\xd8\xff\xe0\x00\x10JFIF\x00" + b"\x00" * 16
+# Structurally valid 1x1 baseline JPEG (SOI/APP0/DQT/SOF0/DHT?/SOS/EOI) so the
+# hardened capture validator on p36 (HARDEN-3) accepts it. Replaces the former
+# magic-only blob which structural validation correctly rejects.
+TINY_JPG = bytes.fromhex(
+    "ffd8ffe000104a46494600010100000100010000ffc0000b080001000101011100"
+    "ffda0008010100003f001234ffd9"
+)
 
 FULL_TELEMETRY = "\n".join(
     [

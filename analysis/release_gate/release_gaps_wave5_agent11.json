@@ -1,0 +1,3290 @@
+{
+  "agent": "agent-11",
+  "baseline_verification": {
+    "files": {
+      "analysis/release_gaps.json": {
+        "actual_bytes": 74360,
+        "actual_sha256": "d49d1d5cb1fc39daf3bca180ff1723c3e09a84a91dcee4295702af4cc7494b03",
+        "ok": true,
+        "pinned_bytes": 74360,
+        "pinned_sha256": "d49d1d5cb1fc39daf3bca180ff1723c3e09a84a91dcee4295702af4cc7494b03"
+      },
+      "docs/RELEASE_GAPS.md": {
+        "actual_bytes": 150047,
+        "actual_sha256": "8cbd26f20f9066984e4cd973c3a0e569d8ccaf71b757ef3415d5d20abee4af06",
+        "ok": true,
+        "pinned_bytes": 150047,
+        "pinned_sha256": "8cbd26f20f9066984e4cd973c3a0e569d8ccaf71b757ef3415d5d20abee4af06"
+      },
+      "docs/ps4/release_signoff.md": {
+        "actual_bytes": 14962,
+        "actual_sha256": "51a2934c25967dd5d8858ea5f0f61b80b8ccaa29b22cb0fa0ecf0a0124816b15",
+        "ok": true,
+        "pinned_bytes": 14962,
+        "pinned_sha256": "51a2934c25967dd5d8858ea5f0f61b80b8ccaa29b22cb0fa0ecf0a0124816b15"
+      },
+      "tools/ci/check_release_gaps.py": {
+        "actual_bytes": 26350,
+        "actual_sha256": "cbbb2ad82ec223aeb8dd988b1b0a84177bc22d21433eb690ebc594bfde2edf49",
+        "ok": true,
+        "pinned_bytes": 26350,
+        "pinned_sha256": "cbbb2ad82ec223aeb8dd988b1b0a84177bc22d21433eb690ebc594bfde2edf49"
+      }
+    },
+    "pins_ok": true
+  },
+  "coverage": {
+    "blockers_expected": 8,
+    "blockers_reconciled": 8,
+    "claimed_tasks": 6,
+    "done_tasks_cited": 66,
+    "done_tasks_evidence": 79,
+    "done_tasks_not_cited": [
+      "p01",
+      "p02",
+      "p14",
+      "p39",
+      "p49",
+      "p50",
+      "p52",
+      "p58",
+      "p76",
+      "p78",
+      "p79",
+      "p80",
+      "p83"
+    ],
+    "evidence_task_refs_valid": true,
+    "items_expected": 66,
+    "items_reconciled": 66,
+    "subsystems_expected": 15,
+    "subsystems_reconciled": 15
+  },
+  "disposition_vocabulary": [
+    {
+      "id": "resolved_on_branch",
+      "meaning": "Wave-5 task branch implements or recovers the mechanism that the wave-4 gap described; the branch is NOT merged to main and NOT console-verified."
+    },
+    {
+      "id": "partially_addressed_on_branch",
+      "meaning": "Wave-5 branch work narrows or replaces part of the gap; explicit residual defects, unknowns or integration work remain."
+    },
+    {
+      "id": "verified_documented_limitation",
+      "meaning": "Wave-5 evidence proves the property is a characteristic of the shipped original data/scope (dead ref, disabled placeholder, unused feature, intentional migration exclusion), so no port placeholder must be invented."
+    },
+    {
+      "id": "hardware_pending",
+      "meaning": "Host/branch implementation or measurement exists, but acceptance requires a physical PS4 console run that has never happened; 12/12 gates PENDING."
+    },
+    {
+      "id": "still_open",
+      "meaning": "No wave-5 branch closes the gap; the wave-4 defect remains on the tree (for example PS4 ELF entry wiring, whose p28 branch is still WIP)."
+    }
+  ],
+  "hardware_pending_items": [
+    {
+      "evidence_tasks": [
+        "p22",
+        "p24",
+        "p35"
+      ],
+      "id": "LOC-03",
+      "rationale": "p22 implements real GNM 2D texture/atlas upload and glyph rendering (PS4 target links dg_ps4_ui2d/real-UI demo) and p24 completes texture upload planning; on-console atlas upload/glyph rendering is explicitly console-PENDING.",
+      "subsystem": "localization_fonts"
+    },
+    {
+      "evidence_tasks": [
+        "p26",
+        "p64"
+      ],
+      "id": "AUD-01",
+      "rationale": "p26 implements the session/mixer/marker path and reports console-PENDING for sceAudioOutOutput blocking cadence, drain/underrun semantics and hardware volume; p64 is the lower-level smoke only.",
+      "subsystem": "audio"
+    },
+    {
+      "evidence_tasks": [
+        "p25",
+        "p63"
+      ],
+      "id": "VID-02",
+      "rationale": "p25 explicitly reports on-console decode/VideoOut/color-range/triple-buffer behavior as PENDING; no PS4 hardware is available and p63 remains a harness.",
+      "subsystem": "video"
+    },
+    {
+      "evidence_tasks": [
+        "p11",
+        "p27",
+        "p82",
+        "p29"
+      ],
+      "id": "INPUT-02",
+      "rationale": "p11 recovered concrete DS4 mapping/navigation/repeat defaults and p27 wires real input polling; physical DS4 deadzone/repeat verification and the pad marker require console hardware (p29 branch wires the marker).",
+      "subsystem": "input"
+    },
+    {
+      "evidence_tasks": [
+        "p81",
+        "p34"
+      ],
+      "id": "TELE-01",
+      "rationale": "p81 provides host perf/memory baselines and p34 measures host speedups/memory budgets (PS4 build path confirmed), but the startup budget values and 2,496 MiB video memory hard cap remain planning assumptions until measured on console.",
+      "subsystem": "telemetry"
+    },
+    {
+      "evidence_tasks": [
+        "p31",
+        "p68",
+        "p36"
+      ],
+      "id": "TELE-03",
+      "rationale": "p31 attempted hardware validation: 8,186 hosts x 4 ports = 32,744 attempts, 0 open endpoints, 0 PASS / 12 PENDING / 0 FAIL; p36 recheck also 0 endpoints; p68 emulator attempts are host-only and explicitly not hardware evidence.",
+      "subsystem": "telemetry"
+    }
+  ],
+  "hardware_truth": {
+    "console_reachable": false,
+    "hardware_evidence_observed": false,
+    "note": "p31: 8,186 hosts x 4 ports = 32,744 attempts, 0 open endpoints; 0 PASS / 12 PENDING / 0 FAIL; no verified run dir exists on the tree or in the fleet.",
+    "signoff_gates_fail": 0,
+    "signoff_gates_pass": 0,
+    "signoff_gates_pending": 12,
+    "signoff_gates_total": 12,
+    "source_tasks": [
+      "p31",
+      "p68",
+      "p36"
+    ]
+  },
+  "human_doc": "docs/ps4/release_gaps_wave5_reconciliation.md",
+  "inputs": {
+    "evidence_map": {
+      "bytes": 88480,
+      "path": "analysis/release_gate/release_gaps_wave5_evidence_agent11.json",
+      "schema": "dgps4.p85.release-gaps-wave5-evidence.v1",
+      "sha256": "14f3d48b5fb05301df209e29d2462052ece111df60245fe7e4c9134935e0ddf0"
+    },
+    "hardware_signoff_parse": {
+      "all_pending": true,
+      "fail": 0,
+      "gates_total": 12,
+      "pass": 0,
+      "pending": 12,
+      "record_complete": false,
+      "record_placeholder_rows": 11,
+      "record_rows": 12
+    },
+    "register": {
+      "bytes": 74360,
+      "historical_baseline_unmodified": true,
+      "path": "analysis/release_gaps.json",
+      "schema": "dgps4.release-gaps/1",
+      "sha256": "d49d1d5cb1fc39daf3bca180ff1723c3e09a84a91dcee4295702af4cc7494b03"
+    },
+    "register_doc": {
+      "bytes": 150047,
+      "historical_baseline_unmodified": true,
+      "path": "docs/RELEASE_GAPS.md",
+      "sha256": "8cbd26f20f9066984e4cd973c3a0e569d8ccaf71b757ef3415d5d20abee4af06"
+    },
+    "register_validator": {
+      "bytes": 26350,
+      "path": "tools/ci/check_release_gaps.py",
+      "sha256": "cbbb2ad82ec223aeb8dd988b1b0a84177bc22d21433eb690ebc594bfde2edf49"
+    },
+    "signoff_doc": {
+      "bytes": 14962,
+      "path": "docs/ps4/release_signoff.md",
+      "sha256": "51a2934c25967dd5d8858ea5f0f61b80b8ccaa29b22cb0fa0ecf0a0124816b15"
+    }
+  },
+  "items_by_disposition": {
+    "hardware_pending": [
+      "LOC-03",
+      "AUD-01",
+      "VID-02",
+      "INPUT-02",
+      "TELE-01",
+      "TELE-03"
+    ],
+    "partially_addressed_on_branch": [
+      "BOOT-02",
+      "BOOT-03",
+      "BOOT-04",
+      "LOC-02",
+      "AUD-03",
+      "AUD-04",
+      "VID-03",
+      "VID-04",
+      "UI-02",
+      "UI-03",
+      "UI-04",
+      "UI-05",
+      "GAME-01",
+      "GAME-02",
+      "SEARCH-01",
+      "SEARCH-03",
+      "SCORE-01",
+      "SCORE-02",
+      "SCORE-03",
+      "SCORE-04",
+      "FAM-01",
+      "FAM-03",
+      "FAM-04",
+      "EVT-03",
+      "SAVE-02",
+      "SAVE-04",
+      "SAVE-05",
+      "INPUT-01",
+      "REND-01",
+      "REND-03",
+      "REND-04",
+      "PKG-01",
+      "PKG-02",
+      "PKG-04",
+      "PKG-05",
+      "TELE-02",
+      "TELE-05"
+    ],
+    "resolved_on_branch": [
+      "LOC-04",
+      "VID-01",
+      "VID-05",
+      "UI-01",
+      "FAM-02",
+      "EVT-01",
+      "SAVE-01",
+      "INPUT-03",
+      "REND-02"
+    ],
+    "still_open": [
+      "BOOT-01",
+      "BOOT-05",
+      "AUD-02",
+      "GAME-04",
+      "SEARCH-04",
+      "EVT-04",
+      "TELE-04"
+    ],
+    "verified_documented_limitation": [
+      "LOC-01",
+      "GAME-03",
+      "SEARCH-02",
+      "EVT-02",
+      "SAVE-03",
+      "INPUT-04",
+      "PKG-03"
+    ]
+  },
+  "origin_main": {
+    "head_sha": "b4cdd43c996259a14821763893b747446bc8d85f",
+    "note": "origin/main contains 0 reports/tasks/p*.md wave-5 reports and no wave-5 integration; all wave-5 deliverables cited here exist only on task branches.",
+    "wave5_merges_on_main": false,
+    "wave5_reports_merged": 0
+  },
+  "release_publication_truth": {
+    "api_note": "GitHub Releases API https://api.github.com/repos/aminegold2011-crypto/drunken-goddess-ps4/releases; authoritative asset enumeration used per-release assets_url pagination (?per_page=100&page=1..2) because the embedded assets array lagged/was capped at 100 entries during upload (observed 100 embedded / 101 paged at 14:49:29Z). Expected bundle-uniform720-v2 asset count = 10 packs + 85 loose movies + 7 metadata = 102 (metadata: bundle_lock.json, budget_report.json, budget_report.md, bundle_report.json, manifest.json, sha256_index.json, SHA256SUMS). At 14:53:49Z both releases listed all expected assets.",
+    "bundle_v2_metadata_on_p30_branch": {
+      "SHA256SUMS": {
+        "bytes": 8165,
+        "sha256": "294a0307752bc906f81f00baae9dc53af5aa7ec97d5867aa44f56832cffcc9c8"
+      },
+      "bundle_lock.json": {
+        "bytes": 21630,
+        "sha256": "f5ca5af289f41f8de6fe01d42ed9aab4cc57afa0f137ca62e98798b58aaf6e43"
+      },
+      "manifest.json": {
+        "bytes": 1131680,
+        "sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953"
+      },
+      "reference.json": {
+        "bytes": 1259,
+        "sha256": "11333767ea300b7153ba3d2e4272a03c6361a99ac2940fad1591114e7036c85c"
+      },
+      "sha256_index.json": {
+        "bytes": 15061,
+        "sha256": "aa97b981106b203aed1f30e4fca42e9a9d2f28d864cab768aa591726f31b40e6"
+      }
+    },
+    "observed_utc": "2026-12-30T14:53:49Z",
+    "p30_local_final_artifacts_reported": {
+      "checks": {
+        "pkg_extract": "106/106",
+        "pkg_validate": "28 OK / 0 FAIL",
+        "verify_p30_release": "PASS 161/161"
+      },
+      "commit": "744040a64907f18900d57cb252c30f858677607b",
+      "eboot": {
+        "bytes": 3142016,
+        "sha256": "b4efa12f"
+      },
+      "elf": {
+        "bytes": 4212768,
+        "sha256": "796913c1cd43c978765925d1bd8e4a6f176817a3401493d58fce56aed5aca92c",
+        "source": "p21 GNM-ON runtime ELF"
+      },
+      "parts": [
+        {
+          "bytes": 1992294400,
+          "name": "part-aa",
+          "sha256": "56a2f7d0763aee9d23638ea67e7a0f578b08d30b49daef9b38709e74d1685a74"
+        },
+        {
+          "bytes": 582549504,
+          "name": "part-ab",
+          "sha256": "350c8e502de3b97ac7fa7afdcfa03963dc60fd993e03d5a49d05733a715f1aa7"
+        }
+      ],
+      "pkg": {
+        "bytes": 2574843904,
+        "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+        "sha256": "9fa31ab52e22639e3ba320b28d2e3f486b3faf64b1975ae69367c6b661994866"
+      },
+      "source": "p30 owner agent-4 chat 2026-12-30T14:24:26Z + branch agent-4/p30 @744040a64907f18900d57cb252c30f858677607b metadata",
+      "source_verification_note": "local artifact hashes reported by p30 owner and rehearsal; remote release assets were uploading at snapshot and not yet independently re-downloaded/verified.",
+      "source_verified": false
+    },
+    "publication_note": "At 14:53:49Z both v2 GitHub releases listed all expected assets: ps4-fake-pkg-v2.0 7/7 assets (2,574,936,406 B) and bundle-uniform720-v2 102/102 assets (2,564,463,802 B = 2,563,189,791 B payload + 1,274,011 B metadata; arithmetic matches p30 reference exactly). The bundle upload completed between 14:49:29Z (101/102, ui.dgpack missing) and 14:53:49Z. Neither release's remote asset bytes/hashes were re-downloaded and hash-verified by agent-11 at snapshot; local artifact hashes below are as reported by p30 owner/branch metadata. Both releases are publication channels, not console evidence.",
+    "source": "GitHub Releases API https://api.github.com/repos/aminegold2011-crypto/drunken-goddess-ps4/releases (anonymous read) plus per-release assets_url pagination (?per_page=100&page=1..2)",
+    "v2_releases": [
+      {
+        "assets": [
+          "build-info.txt",
+          "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg.part-aa",
+          "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg.part-ab",
+          "package-report.json",
+          "release-manifest.json",
+          "reproduce.sh",
+          "SHA256SUMS.txt"
+        ],
+        "assets_expected": 7,
+        "assets_uploaded_observed": 7,
+        "publication_complete_observed": true,
+        "published_at": "2026-12-30T14:24:03Z",
+        "remote_hashes_verified_by_agent11": false,
+        "tag": "ps4-fake-pkg-v2.0",
+        "target_commitish": "744040a64907f18900d57cb252c30f858677607b",
+        "total_bytes_observed": 2574936406
+      },
+      {
+        "assets_expected": 102,
+        "assets_uploaded_observed": 102,
+        "bytes_arithmetic_note": "2,564,463,802 listed bytes = 2,563,189,791 payload (reference.json totals.total_bytes) + 1,274,011 metadata bytes, matching 10 packs (2,444,803,422 B) + 85 loose movies (118,386,369 B) + 7 metadata files exactly; packs/ui.dgpack (92,409,984 B) appeared between 14:49:29Z and 14:53:49Z (observed 101/102 at 14:49:29Z, 102/102 at 14:53:49Z).",
+        "bytes_arithmetic_ok": true,
+        "expected_total_bytes_from_p30_reference_plus_metadata": 2564463802,
+        "missing_assets": [],
+        "publication_complete_observed": true,
+        "publication_history_observed_by_agent11": [
+          {
+            "assets_observed": 2,
+            "note": "release published 14:44:14Z; 2 assets listed in embedded release object",
+            "observed_utc": "2026-12-30T14:45:06Z"
+          },
+          {
+            "assets_observed": 101,
+            "note": "101/102 listed via assets_url pagination; packs/ui.dgpack (92,409,984 B) still missing",
+            "observed_utc": "2026-12-30T14:49:29Z"
+          },
+          {
+            "assets_observed": 102,
+            "note": "all 102/102 expected assets listed; total bytes match reference+metadata exactly; embedded release.assets also showed 102",
+            "observed_utc": "2026-12-30T14:53:49Z"
+          }
+        ],
+        "published_at": "2026-12-30T14:44:14Z",
+        "remote_hashes_verified_by_agent11": false,
+        "tag": "bundle-uniform720-v2",
+        "target_commitish": "744040a64907f18900d57cb252c30f858677607b",
+        "total_bytes_listed_observed": 2564463802,
+        "total_bytes_observed": 2564463802
+      }
+    ]
+  },
+  "schema": "dgps4.p85.release-gaps-reconciliation.v1",
+  "slice": "S4 release-gap reconciliation",
+  "snapshot_utc": "2026-12-30T14:53:49Z",
+  "source_tree": {
+    "base_main": "b4cdd43c996259a14821763893b747446bc8d85f",
+    "note": "origin/main contains 0 reports/tasks/p*.md wave-5 reports and no wave-5 integration; all wave-5 deliverables cited here exist only on task branches.",
+    "prepared_branch": "agent-11/help-p85",
+    "wave5_branches_merged_to_main": false,
+    "wave5_reports_merged_to_main": 0
+  },
+  "still_open_items": [
+    {
+      "evidence_tasks": [
+        "p75",
+        "p28"
+      ],
+      "id": "BOOT-01",
+      "rationale": "Origin main still runs the RuntimePorts/RuntimeFacade service shell. p75 is a host-only harness; p28 WIP branch 20ad5406 is explicitly not final and RuntimeEngine/ps4_entry wiring is not pushed. PS4 black-frame shell removal is not delivered.",
+      "subsystem": "boot_title"
+    },
+    {
+      "evidence_tasks": [
+        "p82",
+        "p33",
+        "p29"
+      ],
+      "id": "BOOT-05",
+      "rationale": "docs/ps4/device_testing.md is not updated on main or on p33; p82 lists the stale wave-4 expectations (STALE-01..16). p29 branch fixes docs/ps4/device_testing.md (+201/-87 lines) and is unmerged, so the drift remains on the tree.",
+      "subsystem": "boot_title"
+    },
+    {
+      "evidence_tasks": [
+        "p13",
+        "p56",
+        "p26"
+      ],
+      "id": "AUD-02",
+      "rationale": "data/audio/audio_cue_manifest.json (sha256 2d0a4858e2355180...) is unchanged on main and on wave-5 branches p13/p26/p56: unresolved.pending_conversion still states converted=0, pending=890, 'No audio conversion pipeline output exists yet'. p13/p56 recover authoritative AV cue data separately and p26/p74 play the real audio packs, but the manifest drift itself is not fixed on a branch.",
+      "subsystem": "audio"
+    },
+    {
+      "evidence_tasks": [
+        "p15",
+        "p71",
+        "p28"
+      ],
+      "id": "GAME-04",
+      "rationale": "Gameplay rules/session are still not driven by the PS4 ELF: p28 is a WIP branch without final RuntimeEngine/ps4_entry wiring, and the b16 follow-up has no wave-5 report.",
+      "subsystem": "gameplay_rules"
+    },
+    {
+      "evidence_tasks": [
+        "p28",
+        "p06"
+      ],
+      "id": "SEARCH-04",
+      "rationale": "Search runtime is not wired into the PS4 ELF; p28 is WIP and unmerged, so the PS4 entry cannot yet run search.",
+      "subsystem": "search"
+    },
+    {
+      "evidence_tasks": [
+        "p17",
+        "p28"
+      ],
+      "id": "EVT-04",
+      "rationale": "EventScript VM/router is still not wired into the PS4 ELF entry; p28 is a WIP branch and p29 only adds markers, so the PS4 entry cannot run EventScript yet.",
+      "subsystem": "eventscript_flows"
+    },
+    {
+      "evidence_tasks": [
+        "p82",
+        "p36",
+        "p33",
+        "p29"
+      ],
+      "id": "TELE-04",
+      "rationale": "docs/ps4/device_testing.md still describes the stale 3-milestone shell on main and is untouched by p33; p82 recorded STALE-01..16 and p29's branch fixes are unmerged, so the drift remains on the tree.",
+      "subsystem": "telemetry"
+    }
+  ],
+  "subsystems": [
+    {
+      "counts_by_disposition": {
+        "hardware_pending": 0,
+        "partially_addressed_on_branch": 3,
+        "resolved_on_branch": 0,
+        "still_open": 2,
+        "verified_documented_limitation": 0
+      },
+      "evidence_tasks": [
+        "p03",
+        "p48",
+        "p75",
+        "p28",
+        "p29"
+      ],
+      "id": "boot_title",
+      "items": [
+        {
+          "disposition": "still_open",
+          "evidence_task_states": {
+            "p28": "claimed_wip_branch_pushed_not_done",
+            "p75": "done_report_verified"
+          },
+          "evidence_tasks": [
+            "p75",
+            "p28"
+          ],
+          "id": "BOOT-01",
+          "rationale": "Origin main still runs the RuntimePorts/RuntimeFacade service shell. p75 is a host-only harness; p28 WIP branch 20ad5406 is explicitly not final and RuntimeEngine/ps4_entry wiring is not pushed. PS4 black-frame shell removal is not delivered.",
+          "register_kind": "unwired"
+        },
+        {
+          "disposition": "partially_addressed_on_branch",
+          "evidence_task_states": {
+            "p03": "done_report_verified",
+            "p48": "done_report_verified",
+            "p75": "done_report_verified"
+          },
+          "evidence_tasks": [
+            "p03",
+            "p48",
+            "p75"
+          ],
+          "id": "BOOT-02",
+          "rationale": "p03 recovered the boot-flow model (17 states/38 transitions/9 open items) and p48 dossier facts; notice hold timing conflict (0.75 s config vs 4.5 s timeline vs 5.0 s CDO) remains open and p75 marks timings synthetic. CDO floats are not closed.",
+          "register_kind": "unknown"
+        },
+        {
+          "disposition": "partially_addressed_on_branch",
+          "evidence_task_states": {
+            "p03": "done_report_verified",
+            "p12": "done_report_verified",
+            "p73": "done_report_verified"
+          },
+          "evidence_tasks": [
+            "p12",
+            "p73",
+            "p03"
+          ],
+          "id": "BOOT-03",
+          "rationale": "p12 recovered the GVAS/INI save format and p73 implements typed codecs including BCS_SystemSaveGame; boot-flow persisted keys (NoLanguageSelect / SkipBootFlow / system slot details) remain listed as open probes in p03.",
+          "register_kind": "unknown"
+        },
+        {
+          "disposition": "partially_addressed_on_branch",
+          "evidence_task_states": {
+            "p03": "done_report_verified",
+            "p48": "done_report_verified"
+          },
+          "evidence_tasks": [
+            "p03",
+            "p48"
+          ],
+          "id": "BOOT-04",
+          "rationale": "p03 recovered conditional branches and explicitly warns not to assume BootNoticeAutoAdvance=true; resolving UserSettings defaults and culture-switch/second-run edges remains open in p03 next probes.",
+          "register_kind": "assumption"
+        },
+        {
+          "disposition": "still_open",
+          "evidence_task_states": {
+            "p29": "done_report_verified",
+            "p33": "done_report_verified",
+            "p82": "done_report_verified"
+          },
+          "evidence_tasks": [
+            "p82",
+            "p33",
+            "p29"
+          ],
+          "id": "BOOT-05",
+          "rationale": "docs/ps4/device_testing.md is not updated on main or on p33; p82 lists the stale wave-4 expectations (STALE-01..16). p29 branch fixes docs/ps4/device_testing.md (+201/-87 lines) and is unmerged, so the drift remains on the tree.",
+          "register_kind": "drift"
+        }
+      ],
+      "name": "Boot / title",
+      "wave5_summary": "Wave-5 recovered the boot/title model (p03) and built a host boot/title harness (p75); the PS4 entry wiring (p28) is still a WIP branch and the device-marker/docs slice was delivered on branch p29. No console run exists."
+    },
+    {
+      "counts_by_disposition": {
+        "hardware_pending": 1,
+        "partially_addressed_on_branch": 1,
+        "resolved_on_branch": 1,
+        "still_open": 0,
+        "verified_documented_limitation": 1
+      },
+      "evidence_tasks": [
+        "p35",
+        "p55",
+        "p18",
+        "p22",
+        "p69"
+      ],
+      "id": "localization_fonts",
+      "items": [
+        {
+          "disposition": "verified_documented_limitation",
+          "evidence_task_states": {
+            "p35": "done_report_verified",
+            "p55": "done_report_verified"
+          },
+          "evidence_tasks": [
+            "p55",
+            "p35"
+          ],
+          "id": "LOC-01",
+          "rationale": "p55 recovered 15 locales / 17 tables / 1,447 keys and confirms shipped data uses only positional {0}-style placeholders; the named-placeholder limitation is a verified property of the shipped dataset, not a port defect.",
+          "register_kind": "limitation"
+        },
+        {
+          "disposition": "partially_addressed_on_branch",
+          "evidence_task_states": {
+            "p18": "done_report_verified",
+            "p22": "done_report_verified",
+            "p35": "done_report_verified",
+            "p55": "done_report_verified"
+          },
+          "evidence_tasks": [
+            "p35",
+            "p55",
+            "p18",
+            "p22"
+          ],
+          "id": "LOC-02",
+          "rationale": "p18/p22 render the prebaked 47-page R8 atlas (92,157 glyph records, 0 missing glyphs in 28 scenarios) and p35 removed fallback fonts, but p35 still lists original fonts/atlas not wired into the runtime and p55/p35 retain unbaked-face gaps.",
+          "register_kind": "limitation"
+        },
+        {
+          "disposition": "hardware_pending",
+          "evidence_task_states": {
+            "p22": "done_report_verified",
+            "p24": "done_report_verified",
+            "p35": "done_report_verified"
+          },
+          "evidence_tasks": [
+            "p22",
+            "p24",
+            "p35"
+          ],
+          "id": "LOC-03",
+          "rationale": "p22 implements real GNM 2D texture/atlas upload and glyph rendering (PS4 target links dg_ps4_ui2d/real-UI demo) and p24 completes texture upload planning; on-console atlas upload/glyph rendering is explicitly console-PENDING.",
+          "register_kind": "unwired"
+        },
+        {
+          "disposition": "resolved_on_branch",
+          "evidence_task_states": {
+            "p18": "done_report_verified",
+            "p35": "done_report_verified",
+            "p69": "done_report_verified"
+          },
+          "evidence_tasks": [
+            "p35",
+            "p18",
+            "p69"
+          ],
+          "id": "LOC-04",
+          "rationale": "p35 removed the clean-room 5x7 bitmap fallback font completely (src/ui/bitmap_fallback_font.*, test_bitmap_font.cpp); p18 real-asset flow and p69 host UI harness report placeholders=0 with real atlas glyphs.",
+          "register_kind": "placeholder"
+        }
+      ],
+      "name": "Localization / fonts",
+      "wave5_summary": "p55/p35 recovered localization/text parity and removed the 5x7 fallback; p18/p22/p69 render real layouts with the 47-page atlas on host and cross-compile the GNM 2D path; original font wiring and console validation remain open."
+    },
+    {
+      "counts_by_disposition": {
+        "hardware_pending": 1,
+        "partially_addressed_on_branch": 2,
+        "resolved_on_branch": 0,
+        "still_open": 1,
+        "verified_documented_limitation": 0
+      },
+      "evidence_tasks": [
+        "p26",
+        "p74",
+        "p13",
+        "p56",
+        "p64",
+        "p29"
+      ],
+      "id": "audio",
+      "items": [
+        {
+          "disposition": "hardware_pending",
+          "evidence_task_states": {
+            "p26": "done_report_verified",
+            "p64": "done_report_verified"
+          },
+          "evidence_tasks": [
+            "p26",
+            "p64"
+          ],
+          "id": "AUD-01",
+          "rationale": "p26 implements the session/mixer/marker path and reports console-PENDING for sceAudioOutOutput blocking cadence, drain/underrun semantics and hardware volume; p64 is the lower-level smoke only.",
+          "register_kind": "unknown"
+        },
+        {
+          "disposition": "still_open",
+          "evidence_task_states": {
+            "p13": "done_report_verified",
+            "p26": "done_report_verified",
+            "p56": "done_report_verified"
+          },
+          "evidence_tasks": [
+            "p13",
+            "p56",
+            "p26"
+          ],
+          "id": "AUD-02",
+          "rationale": "data/audio/audio_cue_manifest.json (sha256 2d0a4858e2355180...) is unchanged on main and on wave-5 branches p13/p26/p56: unresolved.pending_conversion still states converted=0, pending=890, 'No audio conversion pipeline output exists yet'. p13/p56 recover authoritative AV cue data separately and p26/p74 play the real audio packs, but the manifest drift itself is not fixed on a branch.",
+          "register_kind": "drift"
+        },
+        {
+          "disposition": "partially_addressed_on_branch",
+          "evidence_task_states": {
+            "p13": "done_report_verified",
+            "p47": "done_report_verified",
+            "p56": "done_report_verified"
+          },
+          "evidence_tasks": [
+            "p13",
+            "p56",
+            "p47"
+          ],
+          "id": "AUD-03",
+          "rationale": "p13 recovered 42 AV commands / 126 scripts / 1,782 cue events / 769 audio waves / 663-key voice map and p56 inventoried 1,057 AV assets with explicit unresolved probes; 100 unmapped waves and remaining semantic blockers are not fully closed.",
+          "register_kind": "unknown"
+        },
+        {
+          "disposition": "partially_addressed_on_branch",
+          "evidence_task_states": {
+            "p26": "done_report_verified",
+            "p29": "done_report_verified",
+            "p64": "done_report_verified",
+            "p82": "done_report_verified"
+          },
+          "evidence_tasks": [
+            "p26",
+            "p64",
+            "p82",
+            "p29"
+          ],
+          "id": "AUD-04",
+          "rationale": "p26 adds canonical device_run audio markers to the host/smoke session path; p29 branch wires audio marker emission into ps4_entry/ports; the app-ELF change is unmerged and no console run exists.",
+          "register_kind": "unwired"
+        }
+      ],
+      "name": "Audio cues / mix",
+      "wave5_summary": "p26 added dg_audio_session over the real audio packs and Ps4AudioRuntime path with host tests and smoke logs; p74 added real host A/V playback; p13/p56 recovered AV cue semantics. Console execution and full app-ELF marker wiring are not final."
+    },
+    {
+      "counts_by_disposition": {
+        "hardware_pending": 1,
+        "partially_addressed_on_branch": 2,
+        "resolved_on_branch": 2,
+        "still_open": 0,
+        "verified_documented_limitation": 0
+      },
+      "evidence_tasks": [
+        "p25",
+        "p63",
+        "p74",
+        "p13",
+        "p29"
+      ],
+      "id": "video",
+      "items": [
+        {
+          "disposition": "resolved_on_branch",
+          "evidence_task_states": {
+            "p25": "done_report_verified",
+            "p74": "done_report_verified"
+          },
+          "evidence_tasks": [
+            "p25",
+            "p74"
+          ],
+          "id": "VID-01",
+          "rationale": "p25 replaced the stub decode hook with a real pinned OpenH264 v2.6.0 subset + ISO-BMFF MP4 demuxer wired to VideoPlayer/Presenter/AudioOut clock; p74 separately verifies real host MP4 decode with 326 checks.",
+          "register_kind": "placeholder"
+        },
+        {
+          "disposition": "hardware_pending",
+          "evidence_task_states": {
+            "p25": "done_report_verified",
+            "p63": "done_report_verified"
+          },
+          "evidence_tasks": [
+            "p25",
+            "p63"
+          ],
+          "id": "VID-02",
+          "rationale": "p25 explicitly reports on-console decode/VideoOut/color-range/triple-buffer behavior as PENDING; no PS4 hardware is available and p63 remains a harness.",
+          "register_kind": "unknown"
+        },
+        {
+          "disposition": "partially_addressed_on_branch",
+          "evidence_task_states": {
+            "p25": "done_report_verified",
+            "p29": "done_report_verified",
+            "p63": "done_report_verified",
+            "p82": "done_report_verified"
+          },
+          "evidence_tasks": [
+            "p25",
+            "p63",
+            "p82",
+            "p29"
+          ],
+          "id": "VID-03",
+          "rationale": "p25 built and inspected the dg_ps4_video_smoke ELF/OELF/eboot/fake PKG (DGOD00004); p29 branch wires canonical video: markers into the app ELF; smoke execution on console never happened and the branch is unmerged.",
+          "register_kind": "unwired"
+        },
+        {
+          "disposition": "partially_addressed_on_branch",
+          "evidence_task_states": {
+            "p25": "done_report_verified",
+            "p30": "claimed_artifacts_built_publication_in_progress",
+            "p84": "done_report_verified"
+          },
+          "evidence_tasks": [
+            "p25",
+            "p84",
+            "p30"
+          ],
+          "id": "VID-04",
+          "rationale": "p84/p30 bundle v2 includes the 85 prepared uniform720 movies and p25 wires the prepared-movie path, but the real /app0 app-service path and VideoOut upload remain unproven on console and p30 publication was still uploading at snapshot.",
+          "register_kind": "unknown"
+        },
+        {
+          "disposition": "resolved_on_branch",
+          "evidence_task_states": {
+            "p25": "done_report_verified",
+            "p74": "done_report_verified"
+          },
+          "evidence_tasks": [
+            "p25",
+            "p74"
+          ],
+          "id": "VID-05",
+          "rationale": "p25 host-verified all 85 prepared uniform720 movies (8,811 frames, 0 failures) and p74 replaced synthetic-clip-only tests with real converted H.264/AAC decode tests (326 checks, 0 failures).",
+          "register_kind": "placeholder"
+        }
+      ],
+      "name": "Video",
+      "wave5_summary": "p25 replaced the stub decoder with a real software H.264 decode + MP4 demux path verified on all 85 movies (host) and built/inspected the PS4 video smoke; p74 verified real host playback; console VideoOut and app integration remain pending."
+    },
+    {
+      "counts_by_disposition": {
+        "hardware_pending": 0,
+        "partially_addressed_on_branch": 4,
+        "resolved_on_branch": 1,
+        "still_open": 0,
+        "verified_documented_limitation": 0
+      },
+      "evidence_tasks": [
+        "p18",
+        "p22",
+        "p35",
+        "p10",
+        "p44",
+        "p53",
+        "p69"
+      ],
+      "id": "ui_screens",
+      "items": [
+        {
+          "disposition": "resolved_on_branch",
+          "evidence_task_states": {
+            "p18": "done_report_verified",
+            "p35": "done_report_verified",
+            "p69": "done_report_verified",
+            "p77": "done_report_verified"
+          },
+          "evidence_tasks": [
+            "p18",
+            "p35",
+            "p69",
+            "p77"
+          ],
+          "id": "UI-01",
+          "rationale": "p18 renders 101 decoded layout documents with 204 resolved Texture2D brush occurrences through the real 47-page atlas (92,157 glyph records) and reports placeholders=0 / unresolved=0 across 28 scenarios; p35 removes the 5x7 bitmap fallback font; p69 delivers the host UI harness. Caveat: p77 source-scanner baseline (agent-9/p77) still records 716 genuine placeholder/stub/hypothesis lines in src/ and scripts/ps4/ (137 blocker / 525 high / 54 medium; gate is a no-new-findings ratchet, --fail-on-any reserved for zero), so placeholder-free is scoped to the rendered scenarios, not the whole source tree.",
+          "register_kind": "placeholder"
+        },
+        {
+          "disposition": "partially_addressed_on_branch",
+          "evidence_task_states": {
+            "p10": "done_report_verified",
+            "p18": "done_report_verified",
+            "p44": "done_report_verified",
+            "p53": "done_report_verified"
+          },
+          "evidence_tasks": [
+            "p10",
+            "p18",
+            "p44",
+            "p53"
+          ],
+          "id": "UI-02",
+          "rationale": "p10 resolves the r17 WB_Choise/HandCheckButton placeholder to the real cooked package and records 7 partial unknowns; p18 implements 14 navigation rules, and p44/p53 dossiers narrow widget behavior, but remaining unknown widgets/skipped defaults are still documented.",
+          "register_kind": "unknown"
+        },
+        {
+          "disposition": "partially_addressed_on_branch",
+          "evidence_task_states": {
+            "p10": "done_report_verified",
+            "p18": "done_report_verified",
+            "p53": "done_report_verified",
+            "p59": "done_report_verified"
+          },
+          "evidence_tasks": [
+            "p18",
+            "p10",
+            "p53",
+            "p59"
+          ],
+          "id": "UI-03",
+          "rationale": "p10/p18 (with agent-45 slice) implement the native WB_OverkillBonus 4-node layout with a real texture quad and p53 confirms the empty cooked tree is native-rooted; p59 still lists deck gaps (4/16 blocked) and the '+28' placeholder handling is not fully closed.",
+          "register_kind": "placeholder"
+        },
+        {
+          "disposition": "partially_addressed_on_branch",
+          "evidence_task_states": {
+            "p10": "done_report_verified",
+            "p18": "done_report_verified",
+            "p20": "claimed_wip_branch_pushed_not_done",
+            "p44": "done_report_verified"
+          },
+          "evidence_tasks": [
+            "p44",
+            "p10",
+            "p18",
+            "p20"
+          ],
+          "id": "UI-04",
+          "rationale": "p44/p10 recover widget/adapter conventions and p18 renders the recovered screens; result-screen composition and end-to-end host playthrough (p20 WIP branch 486a7c4) are not closed.",
+          "register_kind": "unknown"
+        },
+        {
+          "disposition": "partially_addressed_on_branch",
+          "evidence_task_states": {
+            "p22": "done_report_verified",
+            "p29": "done_report_verified",
+            "p82": "done_report_verified"
+          },
+          "evidence_tasks": [
+            "p22",
+            "p82",
+            "p29"
+          ],
+          "id": "UI-05",
+          "rationale": "p22 implements the GNM 2D real-UI renderer and cross-compiles PS4 demos; p29 branch wires the canonical ui_2d marker into ps4_entry; no console frame/marker PASS exists and the branch is unmerged.",
+          "register_kind": "unwired"
+        }
+      ],
+      "name": "UI screens",
+      "wave5_summary": "p18 rebuilds the host UI flow with real layouts/textures/atlas (28 scenarios, placeholders=0), p22 adds the GNM 2D real-asset renderer, p35 removes 5x7 fallback and p10/p44/p53 supply recovered UI data. Result composition conventions and console rendering/markers remain open."
+    },
+    {
+      "counts_by_disposition": {
+        "hardware_pending": 0,
+        "partially_addressed_on_branch": 2,
+        "resolved_on_branch": 0,
+        "still_open": 1,
+        "verified_documented_limitation": 1
+      },
+      "evidence_tasks": [
+        "p15",
+        "p71",
+        "p04",
+        "p05",
+        "p72",
+        "p16",
+        "p28"
+      ],
+      "id": "gameplay_rules",
+      "items": [
+        {
+          "disposition": "partially_addressed_on_branch",
+          "evidence_task_states": {
+            "p04": "done_report_verified",
+            "p15": "done_report_verified",
+            "p71": "done_report_verified",
+            "p72": "done_report_verified"
+          },
+          "evidence_tasks": [
+            "p04",
+            "p15",
+            "p71",
+            "p72"
+          ],
+          "id": "GAME-01",
+          "rationale": "p04 classifies U01-U24 (6 resolved, 14 partial); p15 promotes U02/U10 and keeps 16 explicit unresolved entries; p71 removes proven RuleHooks and keeps a 22-entry blocker register with 159 vectors. Unresolved mechanics remain behind hooks.",
+          "register_kind": "unknown"
+        },
+        {
+          "disposition": "partially_addressed_on_branch",
+          "evidence_task_states": {
+            "p05": "done_report_verified",
+            "p15": "done_report_verified",
+            "p40": "done_report_verified"
+          },
+          "evidence_tasks": [
+            "p05",
+            "p15",
+            "p40"
+          ],
+          "id": "GAME-02",
+          "rationale": "p05 recovered 22 states / 42 transitions / 8 answered Qs / 4 explicit blockers; p15 session controller consumes recovered transitions instead of hypotheses; four blockers (T29/orphan entry callers) remain documented.",
+          "register_kind": "unknown"
+        },
+        {
+          "disposition": "verified_documented_limitation",
+          "evidence_task_states": {
+            "p08": "done_report_verified",
+            "p59": "done_report_verified"
+          },
+          "evidence_tasks": [
+            "p59",
+            "p08"
+          ],
+          "id": "GAME-03",
+          "rationale": "p59 proves Fam rule 0010 is a disabled content-less placeholder with no localization anywhere and legacy DA_SkillItem_0006..0008 are disabled placeholders replaced by real DA_KeyItem assets; handling is to exclude them without inventing keys (no port placeholder remains as a target defect).",
+          "register_kind": "placeholder"
+        },
+        {
+          "disposition": "still_open",
+          "evidence_task_states": {
+            "p15": "done_report_verified",
+            "p28": "claimed_wip_branch_pushed_not_done",
+            "p71": "done_report_verified"
+          },
+          "evidence_tasks": [
+            "p15",
+            "p71",
+            "p28"
+          ],
+          "id": "GAME-04",
+          "rationale": "Gameplay rules/session are still not driven by the PS4 ELF: p28 is a WIP branch without final RuntimeEngine/ps4_entry wiring, and the b16 follow-up has no wave-5 report.",
+          "register_kind": "unwired"
+        }
+      ],
+      "name": "Gameplay rules",
+      "wave5_summary": "p04/p05 recovered the rules/state machine; p15/p71 refactored host bar rules and removed hooks for proven items while keeping an explicit blocker register; p16 WIP branch carries search/scoring/Fam integration. No PS4 ELF wiring is final."
+    },
+    {
+      "counts_by_disposition": {
+        "hardware_pending": 0,
+        "partially_addressed_on_branch": 2,
+        "resolved_on_branch": 0,
+        "still_open": 1,
+        "verified_documented_limitation": 1
+      },
+      "evidence_tasks": [
+        "p06",
+        "p59",
+        "p72",
+        "p41",
+        "p16",
+        "p28"
+      ],
+      "id": "search",
+      "items": [
+        {
+          "disposition": "partially_addressed_on_branch",
+          "evidence_task_states": {
+            "p06": "done_report_verified",
+            "p16": "claimed_wip_branch_pushed_not_done",
+            "p41": "done_report_verified",
+            "p72": "done_report_verified"
+          },
+          "evidence_tasks": [
+            "p06",
+            "p72",
+            "p41",
+            "p16"
+          ],
+          "id": "SEARCH-01",
+          "rationale": "p06 recovers U01-U21 formulas/vectors (U07 remains data-driven pending); p72 reports search rules still behind existing RuleHooks at delivery and p16 WIP branch integrates further search work; unresolved Base FText placeholders remain.",
+          "register_kind": "unknown"
+        },
+        {
+          "disposition": "verified_documented_limitation",
+          "evidence_task_states": {
+            "p06": "done_report_verified",
+            "p59": "done_report_verified"
+          },
+          "evidence_tasks": [
+            "p59",
+            "p06"
+          ],
+          "id": "SEARCH-02",
+          "rationale": "p59 proves CS_EVENT_060_00 is an unreachable dead reference and T_SRS_G_NoGradient is a real shipped texture; p06 confirms no alias/invention and requires binding the real texture. The 'missing' classification is corrected rather than patched with invented content.",
+          "register_kind": "missing"
+        },
+        {
+          "disposition": "partially_addressed_on_branch",
+          "evidence_task_states": {
+            "p06": "done_report_verified",
+            "p16": "claimed_wip_branch_pushed_not_done",
+            "p41": "done_report_verified"
+          },
+          "evidence_tasks": [
+            "p06",
+            "p41",
+            "p16"
+          ],
+          "id": "SEARCH-03",
+          "rationale": "p06 recovers assignment-generation rules and vectors with explicit remaining probes (U04/U07 etc.); p41 dossier and p16 WIP branch add evidence; native policies are still not claimed fully verified.",
+          "register_kind": "unknown"
+        },
+        {
+          "disposition": "still_open",
+          "evidence_task_states": {
+            "p06": "done_report_verified",
+            "p28": "claimed_wip_branch_pushed_not_done"
+          },
+          "evidence_tasks": [
+            "p28",
+            "p06"
+          ],
+          "id": "SEARCH-04",
+          "rationale": "Search runtime is not wired into the PS4 ELF; p28 is WIP and unmerged, so the PS4 entry cannot yet run search.",
+          "register_kind": "unwired"
+        }
+      ],
+      "name": "Search",
+      "wave5_summary": "p06 recovered search rules U01-U21 from the exe; p59 classified the missing-asset gaps; p72/p16 carry host integration work. Search remains behind hooks partly and is not wired into the PS4 ELF."
+    },
+    {
+      "counts_by_disposition": {
+        "hardware_pending": 0,
+        "partially_addressed_on_branch": 4,
+        "resolved_on_branch": 0,
+        "still_open": 0,
+        "verified_documented_limitation": 0
+      },
+      "evidence_tasks": [
+        "p07",
+        "p72",
+        "p42",
+        "p16",
+        "p18"
+      ],
+      "id": "scoring_result",
+      "items": [
+        {
+          "disposition": "partially_addressed_on_branch",
+          "evidence_task_states": {
+            "p07": "done_report_verified",
+            "p16": "claimed_wip_branch_pushed_not_done",
+            "p42": "done_report_verified",
+            "p72": "done_report_verified"
+          },
+          "evidence_tasks": [
+            "p07",
+            "p72",
+            "p42",
+            "p16"
+          ],
+          "id": "SCORE-01",
+          "rationale": "p07 classifies H1-H10/U01-U20 (15 resolved, 15 partial) and p72 implements proven U01/U02 with a 49-entry rule contract while leaving remaining Scoring U03-U20 behind ScoringHooks; p16 WIP continues integration.",
+          "register_kind": "unknown"
+        },
+        {
+          "disposition": "partially_addressed_on_branch",
+          "evidence_task_states": {
+            "p18": "done_report_verified",
+            "p42": "done_report_verified",
+            "p59": "done_report_verified"
+          },
+          "evidence_tasks": [
+            "p18",
+            "p42",
+            "p59"
+          ],
+          "id": "SCORE-02",
+          "rationale": "p18/agent-45 implement the native WB_OverkillBonus 4-node renderer using a real texture and p42 narrows H9, but p59 still records deck gaps (4/16 blocked) and the '+28' placeholder/Layout closure is not fully evidenced.",
+          "register_kind": "placeholder"
+        },
+        {
+          "disposition": "partially_addressed_on_branch",
+          "evidence_task_states": {
+            "p10": "done_report_verified",
+            "p42": "done_report_verified"
+          },
+          "evidence_tasks": [
+            "p10",
+            "p42"
+          ],
+          "id": "SCORE-03",
+          "rationale": "p10 resolves WB_Choise/HandCheckButton to the real cooked package and p42 locates native HandCheckButton handlers; adapter conventions/result composition remain partly unconfirmed.",
+          "register_kind": "placeholder"
+        },
+        {
+          "disposition": "partially_addressed_on_branch",
+          "evidence_task_states": {
+            "p07": "done_report_verified",
+            "p20": "claimed_wip_branch_pushed_not_done",
+            "p42": "done_report_verified"
+          },
+          "evidence_tasks": [
+            "p07",
+            "p42",
+            "p20"
+          ],
+          "id": "SCORE-04",
+          "rationale": "p07 recovers result-screen logic and p42 supplies the dossier; p20 full host playthrough is a WIP branch (486a7c4) without a final report, and console verification is absent.",
+          "register_kind": "unknown"
+        }
+      ],
+      "name": "Scoring / result",
+      "wave5_summary": "p07 recovered scoring/difficulty/result logic (15 resolved, 15 partial, 408 vectors); p72 implemented proven scoring U01/U02; p16 WIP integrates the remaining modules; result composition and PS4 wiring stay open."
+    },
+    {
+      "counts_by_disposition": {
+        "hardware_pending": 0,
+        "partially_addressed_on_branch": 3,
+        "resolved_on_branch": 1,
+        "still_open": 0,
+        "verified_documented_limitation": 0
+      },
+      "evidence_tasks": [
+        "p08",
+        "p59",
+        "p43",
+        "p72",
+        "p23",
+        "p57",
+        "p24"
+      ],
+      "id": "fam_tricks",
+      "items": [
+        {
+          "disposition": "partially_addressed_on_branch",
+          "evidence_task_states": {
+            "p08": "done_report_verified",
+            "p43": "done_report_verified",
+            "p59": "done_report_verified"
+          },
+          "evidence_tasks": [
+            "p59",
+            "p43",
+            "p08"
+          ],
+          "id": "FAM-01",
+          "rationale": "p59 classifies all 20 fam_runtime_manifest gaps individually with handling/probes and p43/p08 add recovered evidence; BP bytecode gaps and engine/plugin runtime parity remain open.",
+          "register_kind": "unknown"
+        },
+        {
+          "disposition": "resolved_on_branch",
+          "evidence_task_states": {
+            "p08": "done_report_verified",
+            "p43": "done_report_verified",
+            "p59": "done_report_verified",
+            "p72": "done_report_verified"
+          },
+          "evidence_tasks": [
+            "p08",
+            "p59",
+            "p72",
+            "p43"
+          ],
+          "id": "FAM-02",
+          "rationale": "p08 recovered the FamTrickCutIn entry condition (serialized entry condition FamTrickCutIn == None); p59 confirms the ctor default [rbx+0x38]=0 Equal/None polarity; p72 implements the recovered condition mapping.",
+          "register_kind": "unknown"
+        },
+        {
+          "disposition": "partially_addressed_on_branch",
+          "evidence_task_states": {
+            "p08": "done_report_verified",
+            "p43": "done_report_verified",
+            "p59": "done_report_verified"
+          },
+          "evidence_tasks": [
+            "p59",
+            "p43",
+            "p08"
+          ],
+          "id": "FAM-03",
+          "rationale": "p59/p43 classify the loop distribution (MediaPlayer enabled 36, UseMediaPlayerSetting 23 default loop=false with per-play override, Disabled 3; flipbook true/false 4/6); the media_player_setting_unresolved runtime default remains documented, not resolved.",
+          "register_kind": "assumption"
+        },
+        {
+          "disposition": "partially_addressed_on_branch",
+          "evidence_task_states": {
+            "p23": "done_report_verified",
+            "p24": "done_report_verified",
+            "p57": "done_report_verified",
+            "p61": "done_report_verified"
+          },
+          "evidence_tasks": [
+            "p23",
+            "p57",
+            "p24",
+            "p61"
+          ],
+          "id": "FAM-04",
+          "rationale": "p23 implements a real-asset 3D path (GLB loader, material library, flipbook resolver, CPU reference rasterizer, GNM 3D sink + PS4 driver) with p61/p57 supporting evidence and p24 texture upload; full runtime integration and console execution remain pending.",
+          "register_kind": "missing"
+        }
+      ],
+      "name": "Fam / tricks",
+      "wave5_summary": "p08 recovered the Fam runtime/cut-in model, p59 classified all 20 manifest gaps, p72 implemented proven Fam cut-in rules, and p23 adds a real-asset 3D flipbook/cut-in renderer on host with PS4 driver. Runtime wiring and console validation remain open."
+    },
+    {
+      "counts_by_disposition": {
+        "hardware_pending": 0,
+        "partially_addressed_on_branch": 1,
+        "resolved_on_branch": 1,
+        "still_open": 1,
+        "verified_documented_limitation": 1
+      },
+      "evidence_tasks": [
+        "p09",
+        "p17",
+        "p59",
+        "p54",
+        "p70",
+        "p28"
+      ],
+      "id": "eventscript_flows",
+      "items": [
+        {
+          "disposition": "resolved_on_branch",
+          "evidence_task_states": {
+            "p09": "done_report_verified",
+            "p17": "done_report_verified",
+            "p54": "done_report_verified"
+          },
+          "evidence_tasks": [
+            "p09",
+            "p17",
+            "p54"
+          ],
+          "id": "EVT-01",
+          "rationale": "p09 recovered the 173 EventScript command classes (12 CBS, 157 BCS, 4 BP) and p17 dispatches all 173 classes including the four previously generic Blueprint command classes decoded from cooked Kismet bytecode (4 BP programs), executing all 126 decoded scripts on host. Residual: 4 stale generic BP catalog rows remain as a non-failing p17 gate WARN, not a dispatch fallback.",
+          "register_kind": "unknown"
+        },
+        {
+          "disposition": "verified_documented_limitation",
+          "evidence_task_states": {
+            "p09": "done_report_verified",
+            "p17": "done_report_verified",
+            "p59": "done_report_verified"
+          },
+          "evidence_tasks": [
+            "p59",
+            "p09",
+            "p17"
+          ],
+          "id": "EVT-02",
+          "rationale": "p59 proves CS_EVENT_060_00 is an unreachable dead reference; p09/p17 keep it unresolved without alias, honor the DemoBuild false short-circuit, and remove the default diagnostic+continue assumption for this path.",
+          "register_kind": "missing"
+        },
+        {
+          "disposition": "partially_addressed_on_branch",
+          "evidence_task_states": {
+            "p09": "done_report_verified",
+            "p17": "done_report_verified",
+            "p38": "done_report_verified"
+          },
+          "evidence_tasks": [
+            "p09",
+            "p17",
+            "p38"
+          ],
+          "id": "EVT-03",
+          "rationale": "p09/p17 recover Jump label/index handling and condition evaluation; p17 still lists residual stale generic BP catalog rows and catalog-only classes as follow-ups, so generic routing is not fully proven for every class.",
+          "register_kind": "assumption"
+        },
+        {
+          "disposition": "still_open",
+          "evidence_task_states": {
+            "p17": "done_report_verified",
+            "p28": "claimed_wip_branch_pushed_not_done"
+          },
+          "evidence_tasks": [
+            "p17",
+            "p28"
+          ],
+          "id": "EVT-04",
+          "rationale": "EventScript VM/router is still not wired into the PS4 ELF entry; p28 is a WIP branch and p29 only adds markers, so the PS4 entry cannot run EventScript yet.",
+          "register_kind": "unwired"
+        }
+      ],
+      "name": "EventScript flows",
+      "wave5_summary": "p09/p17 recovered and implemented the EventScript VM (173 command classes, 53 conditions, 4 BP programs) and execute all 126 decoded scripts on host; p59 resolves the missing target semantics. PS4 ELF wiring is not delivered."
+    },
+    {
+      "counts_by_disposition": {
+        "hardware_pending": 0,
+        "partially_addressed_on_branch": 3,
+        "resolved_on_branch": 1,
+        "still_open": 0,
+        "verified_documented_limitation": 1
+      },
+      "evidence_tasks": [
+        "p12",
+        "p73",
+        "p27",
+        "p45",
+        "p19",
+        "p65",
+        "p29"
+      ],
+      "id": "saves_settings",
+      "items": [
+        {
+          "disposition": "resolved_on_branch",
+          "evidence_task_states": {
+            "p12": "done_report_verified",
+            "p45": "done_report_verified",
+            "p73": "done_report_verified"
+          },
+          "evidence_tasks": [
+            "p12",
+            "p73",
+            "p45"
+          ],
+          "id": "SAVE-01",
+          "rationale": "p12 recovered the six typed BCS schemas with CDO-verified defaults (PlayerLevel=1, Difficulty Normal, etc.) and INI key/value forms; p73 implements typed codecs for BCS_GameUserSettings (18 props) and BCS_SaveGame (46 props), replacing clean-room guesses and string-token save types on the branch.",
+          "register_kind": "assumption"
+        },
+        {
+          "disposition": "partially_addressed_on_branch",
+          "evidence_task_states": {
+            "p12": "done_report_verified",
+            "p45": "done_report_verified",
+            "p73": "done_report_verified"
+          },
+          "evidence_tasks": [
+            "p73",
+            "p12",
+            "p45"
+          ],
+          "id": "SAVE-02",
+          "rationale": "p73 implements typed BCS_SystemSaveGame (2 props) and full GVAS tagged-property grammar; AchievementPending_EOS.sav and keyMappings/keySwaps semantics are not shown recovered in wave-5 reports and remain open.",
+          "register_kind": "unknown"
+        },
+        {
+          "disposition": "verified_documented_limitation",
+          "evidence_task_states": {
+            "p12": "done_report_verified",
+            "p27": "done_report_verified",
+            "p73": "done_report_verified"
+          },
+          "evidence_tasks": [
+            "p73",
+            "p12",
+            "p27"
+          ],
+          "id": "SAVE-03",
+          "rationale": "Wave-5 p12/p73 implement the real native GVAS/INI save format layer (typed BCS_SaveGame 46 props, BCS_SearchSaveState 12, BCS_SystemSaveGame 2, BCS_GameUserSettings 18; 20 pinned GVAS vectors; 73 tests), replacing the clean-room JSON slot format; no wave-5 report defines migration of obsolete clean-room host slots as a shipped-game requirement, so this is a clean-room-format artifact rather than a port defect (old wave-4 host saves are not migrated).",
+          "register_kind": "limitation"
+        },
+        {
+          "disposition": "partially_addressed_on_branch",
+          "evidence_task_states": {
+            "p27": "done_report_verified",
+            "p29": "done_report_verified",
+            "p65": "done_report_verified",
+            "p82": "done_report_verified"
+          },
+          "evidence_tasks": [
+            "p27",
+            "p65",
+            "p82",
+            "p29"
+          ],
+          "id": "SAVE-04",
+          "rationale": "p27 fixes the canonical save root to /data/DrunkenGoddessReflux (removing the doubled save/save level), adds Orbis sceKernel* I/O with atomic .tmp+fsync+rename, and p29 branch wires saves markers; console verification and branch integration are still pending.",
+          "register_kind": "unknown"
+        },
+        {
+          "disposition": "partially_addressed_on_branch",
+          "evidence_task_states": {
+            "p12": "done_report_verified",
+            "p45": "done_report_verified",
+            "p73": "done_report_verified"
+          },
+          "evidence_tasks": [
+            "p73",
+            "p12",
+            "p45"
+          ],
+          "id": "SAVE-05",
+          "rationale": "p73 implements typed codecs for BCS_SaveGame (46), BCS_SearchSaveState (12), BCS_SystemSaveGame (2) and BCS_GameUserSettings (18) with recovered defaults, plus p45/p12 dossiers; residual probe-level schema questions remain documented.",
+          "register_kind": "unknown"
+        }
+      ],
+      "name": "Saves / settings",
+      "wave5_summary": "p12/p45/p73 recovered and implemented the real GVAS/BCS save and INI settings codecs with typed defaults; p27 fixed the PS4 save root and atomic Orbis I/O. Console save validation and device markers remain pending."
+    },
+    {
+      "counts_by_disposition": {
+        "hardware_pending": 1,
+        "partially_addressed_on_branch": 1,
+        "resolved_on_branch": 1,
+        "still_open": 0,
+        "verified_documented_limitation": 1
+      },
+      "evidence_tasks": [
+        "p11",
+        "p27",
+        "p51",
+        "p19",
+        "p65",
+        "p29"
+      ],
+      "id": "input",
+      "items": [
+        {
+          "disposition": "partially_addressed_on_branch",
+          "evidence_task_states": {
+            "p11": "done_report_verified",
+            "p19": "done_report_verified",
+            "p27": "done_report_verified",
+            "p51": "done_report_verified"
+          },
+          "evidence_tasks": [
+            "p51",
+            "p19",
+            "p27",
+            "p11"
+          ],
+          "id": "INPUT-01",
+          "rationale": "p51 delivers the host replay runner/JSONL emitter, p19 wires DGRP v1 record/replay and p27 adds ReplayRuntimeInput --replay; a real captured game-input corpus is still not evidenced (only placeholder_demo/synthetic fixtures).",
+          "register_kind": "placeholder"
+        },
+        {
+          "disposition": "hardware_pending",
+          "evidence_task_states": {
+            "p11": "done_report_verified",
+            "p27": "done_report_verified",
+            "p29": "done_report_verified",
+            "p82": "done_report_verified"
+          },
+          "evidence_tasks": [
+            "p11",
+            "p27",
+            "p82",
+            "p29"
+          ],
+          "id": "INPUT-02",
+          "rationale": "p11 recovered concrete DS4 mapping/navigation/repeat defaults and p27 wires real input polling; physical DS4 deadzone/repeat verification and the pad marker require console hardware (p29 branch wires the marker).",
+          "register_kind": "unknown"
+        },
+        {
+          "disposition": "resolved_on_branch",
+          "evidence_task_states": {
+            "p27": "done_report_verified"
+          },
+          "evidence_tasks": [
+            "p27"
+          ],
+          "id": "INPUT-03",
+          "rationale": "p27 replaced the src/platform/window_ps4.cpp boundary stub with a real PS4 window backend.",
+          "register_kind": "placeholder"
+        },
+        {
+          "disposition": "verified_documented_limitation",
+          "evidence_task_states": {
+            "p11": "done_report_verified",
+            "p46": "done_report_verified"
+          },
+          "evidence_tasks": [
+            "p11",
+            "p46"
+          ],
+          "id": "INPUT-04",
+          "rationale": "Vibration, light bar, multi-pad, touchpad gestures, gyro and PS button remain explicitly out of scope in p11/p46; no wave-5 branch claims them.",
+          "register_kind": "limitation"
+        }
+      ],
+      "name": "Input",
+      "wave5_summary": "p11 recovered input mapping/navigation/replay; p27 adds ReplayRuntimeInput and replaces the window_ps4 stub; p19 adopts recovered navigation timing; p51 adds the replay runner. Captured corpus and hardware validation remain pending."
+    },
+    {
+      "counts_by_disposition": {
+        "hardware_pending": 0,
+        "partially_addressed_on_branch": 3,
+        "resolved_on_branch": 1,
+        "still_open": 0,
+        "verified_documented_limitation": 0
+      },
+      "evidence_tasks": [
+        "p21",
+        "p22",
+        "p23",
+        "p24",
+        "p27",
+        "p67",
+        "p60",
+        "p61"
+      ],
+      "id": "renderer",
+      "items": [
+        {
+          "disposition": "partially_addressed_on_branch",
+          "evidence_task_states": {
+            "p23": "done_report_verified",
+            "p24": "done_report_verified",
+            "p61": "done_report_verified",
+            "p62": "done_report_verified"
+          },
+          "evidence_tasks": [
+            "p23",
+            "p24",
+            "p62",
+            "p61"
+          ],
+          "id": "REND-01",
+          "rationale": "p23 adds a real-asset 3D pipeline (meshes/materials/flipbooks/GNM 3D sink) and p24 implements compressed BCn texture upload planning/backend; lighting/postprocess/particles and full runtime integration remain open and console validation is pending.",
+          "register_kind": "missing"
+        },
+        {
+          "disposition": "resolved_on_branch",
+          "evidence_task_states": {
+            "p21": "done_report_verified",
+            "p30": "claimed_artifacts_built_publication_in_progress",
+            "p67": "done_report_verified"
+          },
+          "evidence_tasks": [
+            "p21",
+            "p67",
+            "p30"
+          ],
+          "id": "REND-02",
+          "rationale": "p21 built and validated 5 real GNM .sb shaders (validate_sb 5/5, manifest 604c4ca8...) and switched runtime/full-package scripts to DG_RENDER_PS4_GNM=ON default; p67 extends the shader bank and p30 build-info records render_ps4_gnm=ON.",
+          "register_kind": "placeholder"
+        },
+        {
+          "disposition": "partially_addressed_on_branch",
+          "evidence_task_states": {
+            "p22": "done_report_verified",
+            "p27": "done_report_verified",
+            "p30": "claimed_artifacts_built_publication_in_progress",
+            "p60": "done_report_verified",
+            "p61": "done_report_verified"
+          },
+          "evidence_tasks": [
+            "p27",
+            "p22",
+            "p60",
+            "p61",
+            "p30"
+          ],
+          "id": "REND-03",
+          "rationale": "p27 replaced the window_ps4.cpp stub; p22/p23/p60/p61 build GNM PS4 targets (demo ELFs, 3D driver) and p30 packages a GNM-ON ELF, but no on-console frame has ever been presented.",
+          "register_kind": "placeholder"
+        },
+        {
+          "disposition": "partially_addressed_on_branch",
+          "evidence_task_states": {
+            "p21": "done_report_verified",
+            "p22": "done_report_verified",
+            "p25": "done_report_verified",
+            "p67": "done_report_verified"
+          },
+          "evidence_tasks": [
+            "p21",
+            "p22",
+            "p67",
+            "p25"
+          ],
+          "id": "REND-04",
+          "rationale": "p21 locally built/validated the .sb binaries and GNM ELFs/PKGs (no hosted CI re-run observed on Windows agents); console execution of firstlight/2D/3D demos remains unexecuted.",
+          "register_kind": "unknown"
+        }
+      ],
+      "name": "Renderer",
+      "wave5_summary": "p21 enabled GNM ON by default with 5 validated .sb shaders; p22/p23/p24 deliver real-asset 2D, 3D and texture-upload paths; p27 replaces the window stub. No console frame has been presented and lighting/postprocess/particles remain open."
+    },
+    {
+      "counts_by_disposition": {
+        "hardware_pending": 0,
+        "partially_addressed_on_branch": 4,
+        "resolved_on_branch": 0,
+        "still_open": 0,
+        "verified_documented_limitation": 1
+      },
+      "evidence_tasks": [
+        "p30",
+        "p66",
+        "p84",
+        "p21",
+        "p37",
+        "p63"
+      ],
+      "id": "packaging",
+      "items": [
+        {
+          "disposition": "partially_addressed_on_branch",
+          "evidence_task_states": {
+            "p30": "claimed_artifacts_built_publication_in_progress",
+            "p37": "done_report_verified",
+            "p66": "done_report_verified",
+            "p84": "done_report_verified"
+          },
+          "evidence_tasks": [
+            "p30",
+            "p66",
+            "p84",
+            "p37"
+          ],
+          "id": "PKG-01",
+          "rationale": "p30 reports final local full-mode PKG v2 (2,574,843,904 B, sha256 9fa31ab5..., 2 parts, pkg_validate 28/0, extract 106/106, verifier 161/161) and bundle v2 metadata on 744040a; at 14:53:49Z GitHub ps4-fake-pkg-v2.0 listed 7/7 assets (2,574,936,406 B) and bundle-uniform720-v2 listed 102/102 expected assets (2,564,463,802 B, exact payload+metadata arithmetic), but remote hashes were not re-downloaded by agent-11 and p30 is claimed/unmerged with no report on branch.",
+          "register_kind": "unknown"
+        },
+        {
+          "disposition": "partially_addressed_on_branch",
+          "evidence_task_states": {
+            "p30": "claimed_artifacts_built_publication_in_progress",
+            "p37": "done_report_verified",
+            "p66": "done_report_verified",
+            "p84": "done_report_verified"
+          },
+          "evidence_tasks": [
+            "p84",
+            "p30",
+            "p37",
+            "p66"
+          ],
+          "id": "PKG-02",
+          "rationale": "p84 plan and p30 branch commit bundle-v2 metadata (lock 21,630 B f5ca5af2..., manifest e74af7a2..., index aa97b981..., SHA256SUMS 294a0307...; reference totals 2,563,189,791 B) independently reproduced by agent-37; old analysis/bundle lock/budget drift files are not rewritten by p30 and excluded asset classes remain per p84.",
+          "register_kind": "drift"
+        },
+        {
+          "disposition": "verified_documented_limitation",
+          "evidence_task_states": {
+            "p30": "claimed_artifacts_built_publication_in_progress",
+            "p84": "done_report_verified"
+          },
+          "evidence_tasks": [
+            "p84",
+            "p30"
+          ],
+          "id": "PKG-03",
+          "rationale": "p84/p30 bundle v2 uniform720 totals 2,563,189,791 B within the 2,684,354,560 B budget (headroom 121,164,769 B); the action video variant remains over budget by design (117,301,867 B over), so only uniform720 is packaged.",
+          "register_kind": "limitation"
+        },
+        {
+          "disposition": "partially_addressed_on_branch",
+          "evidence_task_states": {
+            "p21": "done_report_verified",
+            "p25": "done_report_verified",
+            "p33": "done_report_verified",
+            "p63": "done_report_verified"
+          },
+          "evidence_tasks": [
+            "p21",
+            "p25",
+            "p63",
+            "p33"
+          ],
+          "id": "PKG-04",
+          "rationale": "p21/p25/p63 locally built GNM apps and the dg_ps4_video_smoke ELF/PKG; hosted build-ps4.yml jobs/artifacts were still not observed by Windows agents (p21 handoff), and s15 probe build is not evidenced in wave-5 reports.",
+          "register_kind": "unknown"
+        },
+        {
+          "disposition": "partially_addressed_on_branch",
+          "evidence_task_states": {
+            "p21": "done_report_verified",
+            "p25": "done_report_verified",
+            "p30": "claimed_artifacts_built_publication_in_progress",
+            "p33": "done_report_verified"
+          },
+          "evidence_tasks": [
+            "p21",
+            "p30",
+            "p25",
+            "p33"
+          ],
+          "id": "PKG-05",
+          "rationale": "p21 switched build scripts to GNM ON default and p30's build-info records render_ps4_gnm=ON with 5 staged .sb; package icon0 for the runtime v2 PKG is not evidenced as derived from real original art (p25 only generated a procedural 512x512 icon0 for the video smoke).",
+          "register_kind": "placeholder"
+        }
+      ],
+      "name": "Packaging",
+      "wave5_summary": "p21/p66/p84/p30 built the GNM-ON full-mode wave-5 toolchain and final local PKG v2/bundle-v2 metadata (2,681 entries, 2,574,843,904 B PKG verified 161/161). GitHub v2 releases were still uploading at snapshot and p30 is not merged/done."
+    },
+    {
+      "counts_by_disposition": {
+        "hardware_pending": 2,
+        "partially_addressed_on_branch": 2,
+        "resolved_on_branch": 0,
+        "still_open": 1,
+        "verified_documented_limitation": 0
+      },
+      "evidence_tasks": [
+        "p82",
+        "p36",
+        "p31",
+        "p29",
+        "p68",
+        "p81",
+        "p34"
+      ],
+      "id": "telemetry",
+      "items": [
+        {
+          "disposition": "hardware_pending",
+          "evidence_task_states": {
+            "p34": "done_report_verified",
+            "p81": "done_report_verified"
+          },
+          "evidence_tasks": [
+            "p81",
+            "p34"
+          ],
+          "id": "TELE-01",
+          "rationale": "p81 provides host perf/memory baselines and p34 measures host speedups/memory budgets (PS4 build path confirmed), but the startup budget values and 2,496 MiB video memory hard cap remain planning assumptions until measured on console.",
+          "register_kind": "assumption"
+        },
+        {
+          "disposition": "partially_addressed_on_branch",
+          "evidence_task_states": {
+            "p26": "done_report_verified",
+            "p29": "done_report_verified",
+            "p36": "done_report_verified",
+            "p82": "done_report_verified"
+          },
+          "evidence_tasks": [
+            "p82",
+            "p36",
+            "p26",
+            "p29"
+          ],
+          "id": "TELE-02",
+          "rationale": "p82 froze 12 gates/48 markers and stale expectations; p36 hardened manifest/capture/signoff checks (selftest 116/116); p29 branch adds canonical emitters (audio/pad/video/saves/console_commands/cleanup/MEMORY/fatal) in ps4_entry/ports, but p29 is unmerged and no console run exists.",
+          "register_kind": "unwired"
+        },
+        {
+          "disposition": "hardware_pending",
+          "evidence_task_states": {
+            "p31": "done_report_verified",
+            "p36": "done_report_verified",
+            "p68": "done_report_verified"
+          },
+          "evidence_tasks": [
+            "p31",
+            "p68",
+            "p36"
+          ],
+          "id": "TELE-03",
+          "rationale": "p31 attempted hardware validation: 8,186 hosts x 4 ports = 32,744 attempts, 0 open endpoints, 0 PASS / 12 PENDING / 0 FAIL; p36 recheck also 0 endpoints; p68 emulator attempts are host-only and explicitly not hardware evidence.",
+          "register_kind": "unknown"
+        },
+        {
+          "disposition": "still_open",
+          "evidence_task_states": {
+            "p29": "done_report_verified",
+            "p33": "done_report_verified",
+            "p36": "done_report_verified",
+            "p82": "done_report_verified"
+          },
+          "evidence_tasks": [
+            "p82",
+            "p36",
+            "p33",
+            "p29"
+          ],
+          "id": "TELE-04",
+          "rationale": "docs/ps4/device_testing.md still describes the stale 3-milestone shell on main and is untouched by p33; p82 recorded STALE-01..16 and p29's branch fixes are unmerged, so the drift remains on the tree.",
+          "register_kind": "drift"
+        },
+        {
+          "disposition": "partially_addressed_on_branch",
+          "evidence_task_states": {
+            "p27": "done_report_verified",
+            "p31": "done_report_verified",
+            "p65": "done_report_verified"
+          },
+          "evidence_tasks": [
+            "p27",
+            "p65",
+            "p31"
+          ],
+          "id": "TELE-05",
+          "rationale": "p27 implements atomic save I/O with fsync+rename and the canonical PS4 save root; telemetry single-writer append and no-fsync flush assumptions remain unvalidated on hardware (p31 blocked).",
+          "register_kind": "unknown"
+        }
+      ],
+      "name": "Telemetry",
+      "wave5_summary": "p82 froze the 12-gate/48-marker contract, p36 hardened device scripts (selftest 116/116), p29 branch wires canonical markers into ps4_entry, p31 attempted hardware validation (0 consoles, 0 PASS/12 PENDING). No console evidence exists."
+    }
+  ],
+  "summary": {
+    "blockers_by_disposition": {
+      "hardware_pending": 1,
+      "partially_addressed_on_branch": 6,
+      "resolved_on_branch": 0,
+      "still_open": 1,
+      "verified_documented_limitation": 0
+    },
+    "claimed_tasks": 6,
+    "done_tasks_cited": 66,
+    "done_tasks_evidence": 79,
+    "done_tasks_not_cited": [
+      "p01",
+      "p02",
+      "p14",
+      "p39",
+      "p49",
+      "p50",
+      "p52",
+      "p58",
+      "p76",
+      "p78",
+      "p79",
+      "p80",
+      "p83"
+    ],
+    "hardware": {
+      "console_reachable": false,
+      "hardware_evidence_observed": false,
+      "signoff_gates_fail": 0,
+      "signoff_gates_pass": 0,
+      "signoff_gates_pending": 12,
+      "signoff_gates_total": 12,
+      "signoff_record_complete": false
+    },
+    "items_by_disposition": {
+      "hardware_pending": 6,
+      "partially_addressed_on_branch": 37,
+      "resolved_on_branch": 9,
+      "still_open": 7,
+      "verified_documented_limitation": 7
+    },
+    "items_by_disposition_ids": {
+      "hardware_pending": [
+        "LOC-03",
+        "AUD-01",
+        "VID-02",
+        "INPUT-02",
+        "TELE-01",
+        "TELE-03"
+      ],
+      "partially_addressed_on_branch": [
+        "BOOT-02",
+        "BOOT-03",
+        "BOOT-04",
+        "LOC-02",
+        "AUD-03",
+        "AUD-04",
+        "VID-03",
+        "VID-04",
+        "UI-02",
+        "UI-03",
+        "UI-04",
+        "UI-05",
+        "GAME-01",
+        "GAME-02",
+        "SEARCH-01",
+        "SEARCH-03",
+        "SCORE-01",
+        "SCORE-02",
+        "SCORE-03",
+        "SCORE-04",
+        "FAM-01",
+        "FAM-03",
+        "FAM-04",
+        "EVT-03",
+        "SAVE-02",
+        "SAVE-04",
+        "SAVE-05",
+        "INPUT-01",
+        "REND-01",
+        "REND-03",
+        "REND-04",
+        "PKG-01",
+        "PKG-02",
+        "PKG-04",
+        "PKG-05",
+        "TELE-02",
+        "TELE-05"
+      ],
+      "resolved_on_branch": [
+        "LOC-04",
+        "VID-01",
+        "VID-05",
+        "UI-01",
+        "FAM-02",
+        "EVT-01",
+        "SAVE-01",
+        "INPUT-03",
+        "REND-02"
+      ],
+      "still_open": [
+        "BOOT-01",
+        "BOOT-05",
+        "AUD-02",
+        "GAME-04",
+        "SEARCH-04",
+        "EVT-04",
+        "TELE-04"
+      ],
+      "verified_documented_limitation": [
+        "LOC-01",
+        "GAME-03",
+        "SEARCH-02",
+        "EVT-02",
+        "SAVE-03",
+        "INPUT-04",
+        "PKG-03"
+      ]
+    },
+    "items_by_subsystem": {
+      "audio": {
+        "hardware_pending": 1,
+        "partially_addressed_on_branch": 2,
+        "resolved_on_branch": 0,
+        "still_open": 1,
+        "verified_documented_limitation": 0
+      },
+      "boot_title": {
+        "hardware_pending": 0,
+        "partially_addressed_on_branch": 3,
+        "resolved_on_branch": 0,
+        "still_open": 2,
+        "verified_documented_limitation": 0
+      },
+      "eventscript_flows": {
+        "hardware_pending": 0,
+        "partially_addressed_on_branch": 1,
+        "resolved_on_branch": 1,
+        "still_open": 1,
+        "verified_documented_limitation": 1
+      },
+      "fam_tricks": {
+        "hardware_pending": 0,
+        "partially_addressed_on_branch": 3,
+        "resolved_on_branch": 1,
+        "still_open": 0,
+        "verified_documented_limitation": 0
+      },
+      "gameplay_rules": {
+        "hardware_pending": 0,
+        "partially_addressed_on_branch": 2,
+        "resolved_on_branch": 0,
+        "still_open": 1,
+        "verified_documented_limitation": 1
+      },
+      "input": {
+        "hardware_pending": 1,
+        "partially_addressed_on_branch": 1,
+        "resolved_on_branch": 1,
+        "still_open": 0,
+        "verified_documented_limitation": 1
+      },
+      "localization_fonts": {
+        "hardware_pending": 1,
+        "partially_addressed_on_branch": 1,
+        "resolved_on_branch": 1,
+        "still_open": 0,
+        "verified_documented_limitation": 1
+      },
+      "packaging": {
+        "hardware_pending": 0,
+        "partially_addressed_on_branch": 4,
+        "resolved_on_branch": 0,
+        "still_open": 0,
+        "verified_documented_limitation": 1
+      },
+      "renderer": {
+        "hardware_pending": 0,
+        "partially_addressed_on_branch": 3,
+        "resolved_on_branch": 1,
+        "still_open": 0,
+        "verified_documented_limitation": 0
+      },
+      "saves_settings": {
+        "hardware_pending": 0,
+        "partially_addressed_on_branch": 3,
+        "resolved_on_branch": 1,
+        "still_open": 0,
+        "verified_documented_limitation": 1
+      },
+      "scoring_result": {
+        "hardware_pending": 0,
+        "partially_addressed_on_branch": 4,
+        "resolved_on_branch": 0,
+        "still_open": 0,
+        "verified_documented_limitation": 0
+      },
+      "search": {
+        "hardware_pending": 0,
+        "partially_addressed_on_branch": 2,
+        "resolved_on_branch": 0,
+        "still_open": 1,
+        "verified_documented_limitation": 1
+      },
+      "telemetry": {
+        "hardware_pending": 2,
+        "partially_addressed_on_branch": 2,
+        "resolved_on_branch": 0,
+        "still_open": 1,
+        "verified_documented_limitation": 0
+      },
+      "ui_screens": {
+        "hardware_pending": 0,
+        "partially_addressed_on_branch": 4,
+        "resolved_on_branch": 1,
+        "still_open": 0,
+        "verified_documented_limitation": 0
+      },
+      "video": {
+        "hardware_pending": 1,
+        "partially_addressed_on_branch": 2,
+        "resolved_on_branch": 2,
+        "still_open": 0,
+        "verified_documented_limitation": 0
+      }
+    },
+    "items_by_subsystem_ids": {
+      "audio": {
+        "hardware_pending": [
+          "AUD-01"
+        ],
+        "partially_addressed_on_branch": [
+          "AUD-03",
+          "AUD-04"
+        ],
+        "resolved_on_branch": [],
+        "still_open": [
+          "AUD-02"
+        ],
+        "verified_documented_limitation": []
+      },
+      "boot_title": {
+        "hardware_pending": [],
+        "partially_addressed_on_branch": [
+          "BOOT-02",
+          "BOOT-03",
+          "BOOT-04"
+        ],
+        "resolved_on_branch": [],
+        "still_open": [
+          "BOOT-01",
+          "BOOT-05"
+        ],
+        "verified_documented_limitation": []
+      },
+      "eventscript_flows": {
+        "hardware_pending": [],
+        "partially_addressed_on_branch": [
+          "EVT-03"
+        ],
+        "resolved_on_branch": [
+          "EVT-01"
+        ],
+        "still_open": [
+          "EVT-04"
+        ],
+        "verified_documented_limitation": [
+          "EVT-02"
+        ]
+      },
+      "fam_tricks": {
+        "hardware_pending": [],
+        "partially_addressed_on_branch": [
+          "FAM-01",
+          "FAM-03",
+          "FAM-04"
+        ],
+        "resolved_on_branch": [
+          "FAM-02"
+        ],
+        "still_open": [],
+        "verified_documented_limitation": []
+      },
+      "gameplay_rules": {
+        "hardware_pending": [],
+        "partially_addressed_on_branch": [
+          "GAME-01",
+          "GAME-02"
+        ],
+        "resolved_on_branch": [],
+        "still_open": [
+          "GAME-04"
+        ],
+        "verified_documented_limitation": [
+          "GAME-03"
+        ]
+      },
+      "input": {
+        "hardware_pending": [
+          "INPUT-02"
+        ],
+        "partially_addressed_on_branch": [
+          "INPUT-01"
+        ],
+        "resolved_on_branch": [
+          "INPUT-03"
+        ],
+        "still_open": [],
+        "verified_documented_limitation": [
+          "INPUT-04"
+        ]
+      },
+      "localization_fonts": {
+        "hardware_pending": [
+          "LOC-03"
+        ],
+        "partially_addressed_on_branch": [
+          "LOC-02"
+        ],
+        "resolved_on_branch": [
+          "LOC-04"
+        ],
+        "still_open": [],
+        "verified_documented_limitation": [
+          "LOC-01"
+        ]
+      },
+      "packaging": {
+        "hardware_pending": [],
+        "partially_addressed_on_branch": [
+          "PKG-01",
+          "PKG-02",
+          "PKG-04",
+          "PKG-05"
+        ],
+        "resolved_on_branch": [],
+        "still_open": [],
+        "verified_documented_limitation": [
+          "PKG-03"
+        ]
+      },
+      "renderer": {
+        "hardware_pending": [],
+        "partially_addressed_on_branch": [
+          "REND-01",
+          "REND-03",
+          "REND-04"
+        ],
+        "resolved_on_branch": [
+          "REND-02"
+        ],
+        "still_open": [],
+        "verified_documented_limitation": []
+      },
+      "saves_settings": {
+        "hardware_pending": [],
+        "partially_addressed_on_branch": [
+          "SAVE-02",
+          "SAVE-04",
+          "SAVE-05"
+        ],
+        "resolved_on_branch": [
+          "SAVE-01"
+        ],
+        "still_open": [],
+        "verified_documented_limitation": [
+          "SAVE-03"
+        ]
+      },
+      "scoring_result": {
+        "hardware_pending": [],
+        "partially_addressed_on_branch": [
+          "SCORE-01",
+          "SCORE-02",
+          "SCORE-03",
+          "SCORE-04"
+        ],
+        "resolved_on_branch": [],
+        "still_open": [],
+        "verified_documented_limitation": []
+      },
+      "search": {
+        "hardware_pending": [],
+        "partially_addressed_on_branch": [
+          "SEARCH-01",
+          "SEARCH-03"
+        ],
+        "resolved_on_branch": [],
+        "still_open": [
+          "SEARCH-04"
+        ],
+        "verified_documented_limitation": [
+          "SEARCH-02"
+        ]
+      },
+      "telemetry": {
+        "hardware_pending": [
+          "TELE-01",
+          "TELE-03"
+        ],
+        "partially_addressed_on_branch": [
+          "TELE-02",
+          "TELE-05"
+        ],
+        "resolved_on_branch": [],
+        "still_open": [
+          "TELE-04"
+        ],
+        "verified_documented_limitation": []
+      },
+      "ui_screens": {
+        "hardware_pending": [],
+        "partially_addressed_on_branch": [
+          "UI-02",
+          "UI-03",
+          "UI-04",
+          "UI-05"
+        ],
+        "resolved_on_branch": [
+          "UI-01"
+        ],
+        "still_open": [],
+        "verified_documented_limitation": []
+      },
+      "video": {
+        "hardware_pending": [
+          "VID-02"
+        ],
+        "partially_addressed_on_branch": [
+          "VID-03",
+          "VID-04"
+        ],
+        "resolved_on_branch": [
+          "VID-01",
+          "VID-05"
+        ],
+        "still_open": [],
+        "verified_documented_limitation": []
+      }
+    },
+    "items_total": 66,
+    "subsystems_total": 15,
+    "top_blockers_total": 8
+  },
+  "task": "p85",
+  "task_inventory": {
+    "claimed": {
+      "p16": {
+        "branch": "agent-60/p16",
+        "head_sha": "b6fd9a2fa41c34737db946899b5e10552dcc1b32",
+        "note": "Board state claimed (86%); branch tree contains recovered search/scoring/Fam work integrated on top of wave-5 modules; no reports/tasks/p16.md at snapshot; 237 files changed vs main.",
+        "state": "claimed_wip_branch_pushed_not_done",
+        "task": "p16"
+      },
+      "p20": {
+        "branch": "agent-44/p20",
+        "head_sha": "486a7c44314e754d20c3406ea93e0ad42ccf90a0",
+        "note": "Board state claimed (25%); branch merges p02/p15..p78 trees and is verifying full host playthrough; no reports/tasks/p20.md at snapshot; 900 files changed vs main.",
+        "state": "claimed_wip_branch_pushed_not_done",
+        "task": "p20"
+      },
+      "p28": {
+        "branch": "agent-13/p28",
+        "head_sha": "20ad5406c69a530dd7d48cb55086854796d623eb",
+        "note": "Board state claimed (25%); owner calls 20ad5406 a WIP snapshot (integrated wave-5 tree) and is still building RuntimeEngine/ps4_entry/ports wiring; no reports/tasks/p28.md at snapshot; PS4 entry on main is still the service shell.",
+        "state": "claimed_wip_branch_pushed_not_done",
+        "task": "p28"
+      },
+      "p30": {
+        "branch": "agent-4/p30",
+        "head_sha": "744040a64907f18900d57cb252c30f858677607b",
+        "note": "Board state claimed (35%); branch 744040a commits bundle-v2 metadata (analysis/bundle_v2) and build tooling; owner reports final local full-mode PKG v2 built and verified 161/161. At 14:53:49Z GitHub releases listed all expected assets: ps4-fake-pkg-v2.0 7/7 (2,574,936,406 B), bundle-uniform720-v2 102/102 (2,564,463,802 B; upload progressed from 101/102 at 14:49:29Z when packs/ui.dgpack was still missing). No reports/tasks/p30.md at snapshot; remote asset hashes not re-downloaded by agent-11.",
+        "state": "claimed_artifacts_built_publication_in_progress",
+        "task": "p30"
+      },
+      "p32": {
+        "branch": null,
+        "head_sha": null,
+        "note": "Board state claimed (10%); p32 owns the canonical wave-5 register update (docs/RELEASE_GAPS.md + analysis/release_gaps_wave5.json) and independent audit; no owner branch pushed at snapshot (helper branch agent-30/help-p32 @13ec9ee2469936f24d32c440c6cf23d15eed37b8 exists).",
+        "state": "claimed_no_branch_at_snapshot",
+        "task": "p32"
+      },
+      "p85": {
+        "branch": "agent-2/p85",
+        "head_sha": "21941ba2f35aac351bf7cf1c9632696402fa1878",
+        "note": "Owner release_gate.py + README + helper evidence JSONs pushed at 21941ba; final analysis/release_gate/final/components.json + evidence_manifest.json not yet assembled at snapshot.",
+        "state": "claimed_owner_gate_scripts_pushed_evidence_bundle_not_assembled",
+        "task": "p85"
+      }
+    },
+    "done": {
+      "p01": {
+        "branch": "agent-5/p01",
+        "head_sha": "3fff1582230b2c4e50694b9272b718f173cbb14e",
+        "report_bytes": 17842,
+        "report_path": "reports/tasks/p01.md",
+        "report_sha256": "1ee7c0ad65006260dd742accf5dd133979fd0fe2070a5458e027028b46b077e0",
+        "state": "done_report_verified",
+        "task": "p01",
+        "title": "Exe decompilation pipeline, derived indexes and key-function map"
+      },
+      "p02": {
+        "branch": "agent-6/p02",
+        "head_sha": "cd65c4ac595ba5c4a741fbc042bd1a9d554f4f44",
+        "report_bytes": 10889,
+        "report_path": "reports/tasks/p02.md",
+        "report_sha256": "7b3cc73c4f8a519ff968ae63be5aecd125766fd3c434597b7b8166f8672e3b17",
+        "state": "done_report_verified",
+        "task": "p02",
+        "title": "Original game reference capture harness (golden traces and screenshots)"
+      },
+      "p03": {
+        "branch": "agent-10/p03",
+        "head_sha": "ad71cb200fab957a4ca91ad56b45d71ddda80962",
+        "report_bytes": 17203,
+        "report_path": "reports/tasks/p03.md",
+        "report_sha256": "1ebfa545a8a33023bd0578b19d19e85ff8e1f20c7fbbca1bb4ad0f5a90d51323",
+        "state": "done_report_verified",
+        "task": "p03",
+        "title": "Recover exact boot/title/screen flow from the shipping exe"
+      },
+      "p04": {
+        "branch": "agent-3/p04",
+        "head_sha": "15651517bdc001a51b6b1b68bf377aaceb4c9e0a",
+        "report_bytes": 17596,
+        "report_path": "reports/tasks/p04.md",
+        "report_sha256": "d7759fbd31b1ab879473e10508b59d6b1ef45821759a78a70eed5c305374c687",
+        "state": "done_report_verified",
+        "task": "p04",
+        "title": "Recover exact bar, drink and skill-item rules from the shipping exe"
+      },
+      "p05": {
+        "branch": "agent-15/p05",
+        "head_sha": "03f6fa4b60d60347b5cf70cac590d538b62606a1",
+        "report_bytes": 11395,
+        "report_path": "reports/tasks/p05.md",
+        "report_sha256": "4da56fc3692317a0a4ff41f5aa69c026f686b3b8aac32443d6bbc6c8220eed6d",
+        "state": "done_report_verified",
+        "task": "p05",
+        "title": "Recover exact bar state machine (T01ΓÇôT29, Q1ΓÇôQ8, b16 answers)"
+      },
+      "p06": {
+        "branch": "agent-1/p06",
+        "head_sha": "160112abbacf0692dd189cd10f8ffcb3cf9d8526",
+        "report_bytes": 26701,
+        "report_path": "reports/tasks/p06.md",
+        "report_sha256": "c3e356d4cee15f39391807ddda39c584a6a50be73c48c89d5a5bfbbd1e74d6aa",
+        "state": "done_report_verified",
+        "task": "p06",
+        "title": "Recover exact search/collection rules and missing-event behavior"
+      },
+      "p07": {
+        "branch": "agent-25/p07",
+        "head_sha": "ec3fbebea0ce470f59e3819b72a737a0596b7d60",
+        "report_bytes": 17029,
+        "report_path": "reports/tasks/p07.md",
+        "report_sha256": "da03eeebbc33b85b6a1a5840c4ebbeacb5c151efbab6f3f4b7421df61b4e7647",
+        "state": "done_report_verified",
+        "task": "p07",
+        "title": "Recover exact scoring, difficulty, rank and result-screen logic"
+      },
+      "p08": {
+        "branch": "agent-23/p08",
+        "head_sha": "81eb9d0f65635313f2b3f5d9c8555adfbe09d5ff",
+        "report_bytes": 12600,
+        "report_path": "reports/tasks/p08.md",
+        "report_sha256": "d3d95fdeba17b43c06d83bb9c53536c887a6ed00253a9c22a2927c18beac4cb4",
+        "state": "done_report_verified",
+        "task": "p08",
+        "title": "Recover exact Fam/skill runtime and cut-in/trick flow"
+      },
+      "p09": {
+        "branch": "agent-4/p09",
+        "head_sha": "66965d51a37f438dd0b2acdfa183459f1ee21b24",
+        "report_bytes": 11549,
+        "report_path": "reports/tasks/p09.md",
+        "report_sha256": "ec81c59ea47623cfd7b439442536aa42e2780106383c3fefe34f069bac12ae7d",
+        "state": "done_report_verified",
+        "task": "p09",
+        "title": "Recover exact EventScript VM and all command handler semantics"
+      },
+      "p10": {
+        "branch": "agent-12/p10",
+        "head_sha": "2fc56ff88268c9afb8f745ee97dae832d064682d",
+        "report_bytes": 19328,
+        "report_path": "reports/tasks/p10.md",
+        "report_sha256": "97cae7f874834cda499e33d3341fb4a12f28c96da31a53d4d6e24e0d50eaa81f",
+        "state": "done_report_verified",
+        "task": "p10",
+        "title": "Recover real UI/UMG screen flow, widgets and asset references"
+      },
+      "p11": {
+        "branch": "agent-45/p11",
+        "head_sha": "d2e5d41333568aea5378f87f7f758716b53d7ab7",
+        "report_bytes": 15610,
+        "report_path": "reports/tasks/p11.md",
+        "report_sha256": "a806cf5f060cee72459f53c511c593eacd5d6b073aa07f2e3fa581956c39edeb",
+        "state": "done_report_verified",
+        "task": "p11",
+        "title": "Recover exact input mapping, navigation and replay behavior"
+      },
+      "p12": {
+        "branch": "agent-52/p12",
+        "head_sha": "44d88732056ee871a6e3350112b660eca55e849f",
+        "report_bytes": 15098,
+        "report_path": "reports/tasks/p12.md",
+        "report_sha256": "b28e9eb846a87257c7da979007854f994788f56d1144c772ca29b7460684632f",
+        "state": "done_report_verified",
+        "task": "p12",
+        "title": "Recover exact save/profile/settings format and behavior"
+      },
+      "p13": {
+        "branch": "agent-2/p13",
+        "head_sha": "e96359cb0e878266afb793b4c0c3e1fecb5bd80a",
+        "report_bytes": 20499,
+        "report_path": "reports/tasks/p13.md",
+        "report_sha256": "903f7c24f1806bb6bcf7d15f3a63e4950bece5bc452a3ba96b8fc6d1b58a4da5",
+        "state": "done_report_verified",
+        "task": "p13",
+        "title": "Recover exact audio/video cue semantics and trigger tables"
+      },
+      "p14": {
+        "branch": "agent-17/p14",
+        "head_sha": "99ff3779f67166f948140ed3be3b3d2b92ff76f5",
+        "report_bytes": 13421,
+        "report_path": "reports/tasks/p14.md",
+        "report_sha256": "391b152bfad436bec9439def86cf2e5a3fcc43b8fb8412d080342c95b3c0724c",
+        "state": "done_report_verified",
+        "task": "p14",
+        "title": "Golden trace parity harness (original vs port)"
+      },
+      "p15": {
+        "branch": "agent-20/p15",
+        "head_sha": "8deae2f60de15b85e1628ba08687b407762c0c8a",
+        "report_bytes": 12806,
+        "report_path": "reports/tasks/p15.md",
+        "report_sha256": "085e9a386ff552a8a3d7e7e8de446f092f17a29fe1609c4e08802263111240f0",
+        "state": "done_report_verified",
+        "task": "p15",
+        "title": "Replace clean-room bar rules/state machine with exact recovered logic"
+      },
+      "p17": {
+        "branch": "agent-3/p17",
+        "head_sha": "620561e21642b55c5167a31a0f83ba8268030353",
+        "report_bytes": 13786,
+        "report_path": "reports/tasks/p17.md",
+        "report_sha256": "d247472aea57bc35640751ada8e1fcacddead63a7c9940c050a8b62284c63f37",
+        "state": "done_report_verified",
+        "task": "p17",
+        "title": "Implement exact EventScript VM handlers and execute all 126 scripts"
+      },
+      "p18": {
+        "branch": "agent-32/p18",
+        "head_sha": "afb9a2426c072a0dc68d722a1c22726fbf1fdd14",
+        "report_bytes": 31239,
+        "report_path": "reports/tasks/p18.md",
+        "report_sha256": "ee3a15d15af7f4381e60dd363ff82b9e86294b9bd76a38308529bbe2218acdeb",
+        "state": "done_report_verified",
+        "task": "p18",
+        "title": "Implement real UI screen/widget flow with real layouts, textures and fonts"
+      },
+      "p19": {
+        "branch": "agent-12/p19",
+        "head_sha": "0c0719e0f1e9b30a403265d6ffa33ecd7b80dac4",
+        "report_bytes": 16368,
+        "report_path": "reports/tasks/p19.md",
+        "report_sha256": "cd3b66115d492eca453708619b13cb873497ba55260571d067c11525a451be34",
+        "state": "done_report_verified",
+        "task": "p19",
+        "title": "Wire exact save, input, audio and video cue runtime behavior"
+      },
+      "p21": {
+        "branch": "agent-4/p21",
+        "head_sha": "b86008d68224a806292880d153fd77a9ef7798f4",
+        "report_bytes": 15719,
+        "report_path": "reports/tasks/p21.md",
+        "report_sha256": "6d7d11a94ce022e6962cab34a80ff46395c307bcf85379d34508c919e55c93dd",
+        "state": "done_report_verified",
+        "task": "p21",
+        "title": "Activate real GNM shader pipeline (.sb) and first-light ELF/PKG"
+      },
+      "p22": {
+        "branch": "agent-24/p22",
+        "head_sha": "9cd942365f386d35d822e46ac8401bc6a0e6be54",
+        "report_bytes": 17342,
+        "report_path": "reports/tasks/p22.md",
+        "report_sha256": "ccdc26acf6ed17a307e4d25903ced04e4a1d27f0af3bd9ddc4ca5a07efb3bc34",
+        "state": "done_report_verified",
+        "task": "p22",
+        "title": "GNM 2D renderer with real UI textures, atlases and fonts"
+      },
+      "p23": {
+        "branch": "agent-18/p23",
+        "head_sha": "e308b64c5c88df300d0a302e86d91ff12de7f9d5",
+        "report_bytes": 20598,
+        "report_path": "reports/tasks/p23.md",
+        "report_sha256": "607ce09ff95568b09909f80aef355499a110274557caae6a7e9182a9da49659d",
+        "state": "done_report_verified",
+        "task": "p23",
+        "title": "GNM 3D renderer: models, skeletal animation, materials, flipbooks, cut-ins"
+      },
+      "p24": {
+        "branch": "agent-34/p24",
+        "head_sha": "20ddf2c14138f71224694dab774f090882c0269c",
+        "report_bytes": 13066,
+        "report_path": "reports/tasks/p24.md",
+        "report_sha256": "0eeb048d89e6efacb421a6a155745a0feadcf970839279f8fa58743bbc776a1c",
+        "state": "done_report_verified",
+        "task": "p24",
+        "title": "PS4 texture format and GPU upload pipeline"
+      },
+      "p25": {
+        "branch": "agent-11/p25",
+        "head_sha": "661f7b8c8f0e22b21da21c4190b26cf52dcc1035",
+        "report_bytes": 12048,
+        "report_path": "reports/tasks/p25.md",
+        "report_sha256": "732c3fd24de06d01ac16b092cfc974a7f3ab5d5412236ade1a8374d007997dcc",
+        "state": "done_report_verified",
+        "task": "p25",
+        "title": "Real PS4 video playback (decoder + VideoOut + A/V sync)"
+      },
+      "p26": {
+        "branch": "agent-55/p26",
+        "head_sha": "c937c2d83a9b0a2b4ea792dac7b506a315ac6fa5",
+        "report_bytes": 12123,
+        "report_path": "reports/tasks/p26.md",
+        "report_sha256": "c8f4ac3dc2cd9c2c8fe7b01fdb3f381298aa5dfba6c00cc33211dc9892366a8a",
+        "state": "done_report_verified",
+        "task": "p26",
+        "title": "Real PS4 audio output and mixing"
+      },
+      "p27": {
+        "branch": "agent-49/p27",
+        "head_sha": "24aa9d0dd16b9839735e772e21cbe4d40cf55403",
+        "report_bytes": 12129,
+        "report_path": "reports/tasks/p27.md",
+        "report_sha256": "7854cb1b7aaf3f340409479d44f30ac30d14339b0d956635232dc0c60800db3d",
+        "state": "done_report_verified",
+        "task": "p27",
+        "title": "Real PS4 input, save and persistence paths"
+      },
+      "p29": {
+        "branch": "agent-18/p29",
+        "head_sha": "719e5cba4372972d73d987e848b837a8956d6f7c",
+        "report_bytes": 15973,
+        "report_path": "reports/tasks/p29.md",
+        "report_sha256": "446fc84bba10fb0cb3cc14a8aba01a0b114e0002ce75c4ee662389192ea09ed4",
+        "state": "done_report_verified",
+        "task": "p29",
+        "title": "Device markers, telemetry and 12-gate signoff wiring"
+      },
+      "p31": {
+        "branch": "agent-7/p31",
+        "head_sha": "58e74e593261ee232b434716f025b18799656b57",
+        "report_bytes": 19262,
+        "report_path": "reports/tasks/p31.md",
+        "report_sha256": "0fdf631cfac6f5160a4ccc894a1f146e44bdaeebac75f3ee189bbb0818d93db1",
+        "state": "done_report_verified",
+        "task": "p31",
+        "title": "PS4 hardware validation run (12-gate evidence)"
+      },
+      "p33": {
+        "branch": "agent-30/p33",
+        "head_sha": "b1cedfce8489c364e52fe77a8e4fbac804283d57",
+        "report_bytes": 15201,
+        "report_path": "reports/tasks/p33.md",
+        "report_sha256": "5cfbdf612b071ef46eee5c228ced0d64e37b373199dc6f365d38d6b276a75fc8",
+        "state": "done_report_verified",
+        "task": "p33",
+        "title": "Final truthful docs, release notes and signoff reconciliation"
+      },
+      "p34": {
+        "branch": "agent-5/p34",
+        "head_sha": "238474f626198309699bc87030d925ca5efc8199",
+        "report_bytes": 18541,
+        "report_path": "reports/tasks/p34.md",
+        "report_sha256": "33ada5fc2f9c850ff920d6ef4b11ee29169e4828ea36d6572d7c32881d627466",
+        "state": "done_report_verified",
+        "task": "p34",
+        "title": "PS4 performance and memory tuning"
+      },
+      "p35": {
+        "branch": "agent-57/p35",
+        "head_sha": "42561c05be7b5ec77bc179f01f70313192d04540",
+        "report_bytes": 16648,
+        "report_path": "reports/tasks/p35.md",
+        "report_sha256": "2ddbb6e386c5c67e40735d1607eaa5f92702f0f079a2099debb729824401d17b",
+        "state": "done_report_verified",
+        "task": "p35",
+        "title": "Recover and verify localization, text formatting and font stack parity"
+      },
+      "p36": {
+        "branch": "agent-54/p36",
+        "head_sha": "3a01b23e63414e4b3dbb3812c631b395b60b9647",
+        "report_bytes": 24891,
+        "report_path": "reports/tasks/p36.md",
+        "report_sha256": "2f4b933b9409aae1068aeb53a271728ffb94528864c63926911295221ac8b920",
+        "state": "done_report_verified",
+        "task": "p36",
+        "title": "Hardware validation bugfix follow-ups"
+      },
+      "p37": {
+        "branch": "agent-8/p37",
+        "head_sha": "a9ae0a0bf7a7613f2aadfe07a2fbb010b05beb56",
+        "report_bytes": 15137,
+        "report_path": "reports/tasks/p37.md",
+        "report_sha256": "f74c792cf161b7beb22476bff9b8c0bcd70b5a6ce6c3389679ec6d563ad62498",
+        "state": "done_report_verified",
+        "task": "p37",
+        "title": "RE squad: UE5.8 runtime and reflection anchor map (ProcessEvent, FName, UObject, UMG)"
+      },
+      "p38": {
+        "branch": "agent-7/p38",
+        "head_sha": "8210cc07e1f894e405fc3dc48fdc2de1ecb5bdcc",
+        "report_bytes": 12108,
+        "report_path": "reports/tasks/p38.md",
+        "report_sha256": "ad3fb2016a9d1d73c133ed1f8867949136c273f01ac00e1448226a5a6d70c3a1",
+        "state": "done_report_verified",
+        "task": "p38",
+        "title": "RE squad: EventScript VM and command dispatch decompilation dossier"
+      },
+      "p39": {
+        "branch": "agent-9/p39",
+        "head_sha": "f58d43e4339d9383c0199fa5023622de81e09c36",
+        "report_bytes": 13759,
+        "report_path": "reports/tasks/p39.md",
+        "report_sha256": "4c1065f1c6338c8edae6bac2713d5d07aa35de0ad1268eb04099cf3386f5eff7",
+        "state": "done_report_verified",
+        "task": "p39",
+        "title": "RE squad: bar, drink and skill-item rule functions dossier"
+      },
+      "p40": {
+        "branch": "agent-16/p40",
+        "head_sha": "28f0cb1ea51647056b9b68edfb20375346ffce79",
+        "report_bytes": 17232,
+        "report_path": "reports/tasks/p40.md",
+        "report_sha256": "ea6f8751025cff352069081f872d01c90f33c5df998eab990a3ae8657d9e1396",
+        "state": "done_report_verified",
+        "task": "p40",
+        "title": "RE squad: bar state machine (T01-T29, Q1-Q8) function dossier"
+      },
+      "p41": {
+        "branch": "agent-28/p41",
+        "head_sha": "9ec5ee7748d9ca4eb0e325bd9a7585d78badc636",
+        "report_bytes": 19474,
+        "report_path": "reports/tasks/p41.md",
+        "report_sha256": "2fc3e8128f64892076b0937ebdd38845b3a6333ca9474730a897eed04c07423f",
+        "state": "done_report_verified",
+        "task": "p41",
+        "title": "RE squad: search and collection function dossier"
+      },
+      "p42": {
+        "branch": "agent-26/p42",
+        "head_sha": "a774b9d3da2980348c61d77ff65bda9c4fbae887",
+        "report_bytes": 11456,
+        "report_path": "reports/tasks/p42.md",
+        "report_sha256": "fbef1ebc56e5260d55a26a4eceebeabd5382a168d1c15249b8b941520a5e8904",
+        "state": "done_report_verified",
+        "task": "p42",
+        "title": "RE squad: scoring, rank and result-screen function dossier"
+      },
+      "p43": {
+        "branch": "agent-20/p43",
+        "head_sha": "960ec710bbeeb807771454fdd703bc9b57ec8f0e",
+        "report_bytes": 22647,
+        "report_path": "reports/tasks/p43.md",
+        "report_sha256": "823033a2aabee20b3aa4668cc29725c25d3834b1b6d46e22ed5e3724c0b55168",
+        "state": "done_report_verified",
+        "task": "p43",
+        "title": "RE squad: Fam, skill runtime and cut-in/trick flow dossier"
+      },
+      "p44": {
+        "branch": "agent-22/p44",
+        "head_sha": "45d43926168340da1addcfb7bc9e6d1c553f37c4",
+        "report_bytes": 25164,
+        "report_path": "reports/tasks/p44.md",
+        "report_sha256": "46a907d0a9c67207441094b2e46c621343361547b193007413dec46c3ae622e6",
+        "state": "done_report_verified",
+        "task": "p44",
+        "title": "RE squad: UMG/UI screen-flow and widget behavior dossier"
+      },
+      "p45": {
+        "branch": "agent-54/p45",
+        "head_sha": "96de3f3438f071ac7585a7ff013eea499d9b97ad",
+        "report_bytes": 21698,
+        "report_path": "reports/tasks/p45.md",
+        "report_sha256": "eadd0430d3d919dd321fbe9bb2777646d7c0a92d8f74f1ac44d484ffcf24558b",
+        "state": "done_report_verified",
+        "task": "p45",
+        "title": "RE squad: save, profile and settings serialization dossier"
+      },
+      "p46": {
+        "branch": "agent-47/p46",
+        "head_sha": "bc80fc097082b5bf8739a7ddfbb032b28305f089",
+        "report_bytes": 12617,
+        "report_path": "reports/tasks/p46.md",
+        "report_sha256": "51b7fe8118403f7d4bb433e29ca1f8b84e7e6c4db6a00e55f937b8061be7cac6",
+        "state": "done_report_verified",
+        "task": "p46",
+        "title": "RE squad: input, navigation and replay dossier"
+      },
+      "p47": {
+        "branch": "agent-36/p47",
+        "head_sha": "d2e0ffae296c645f20f2a9a83ce98dc62ef0068d",
+        "report_bytes": 14471,
+        "report_path": "reports/tasks/p47.md",
+        "report_sha256": "0fc9c0c891ec629a7a2ca019e43fbf8c42273d96af6ed2517ecefd05965766b0",
+        "state": "done_report_verified",
+        "task": "p47",
+        "title": "RE squad: audio and video cue/playback function dossier"
+      },
+      "p48": {
+        "branch": "agent-21/p48",
+        "head_sha": "a12b6a99c443401282b88d4422f0a2e58792d2c3",
+        "report_bytes": 15813,
+        "report_path": "reports/tasks/p48.md",
+        "report_sha256": "c399b818c2fa27f98a4a8452c7101e1ab53fe9b433ea948b59b92585799a2596",
+        "state": "done_report_verified",
+        "task": "p48",
+        "title": "RE squad: boot, title and startup sequence dossier"
+      },
+      "p49": {
+        "branch": "agent-37/p49",
+        "head_sha": "16c13798c16ec39264b3c731be90352e539b24d2",
+        "report_bytes": 11784,
+        "report_path": "reports/tasks/p49.md",
+        "report_sha256": "298401e654ae8353558ef811b0589481156cdf165f6762647cffc36a10f4c563",
+        "state": "done_report_verified",
+        "task": "p49",
+        "title": "Original runtime capture automation for menus, bar, search, result, settings"
+      },
+      "p50": {
+        "branch": "agent-27/p50",
+        "head_sha": "b49079f18ecb7db3ad6e415b6d25f7e51a813607",
+        "report_bytes": 13370,
+        "report_path": "reports/tasks/p50.md",
+        "report_sha256": "d611e9a009e80b9c7613ac223cc77efc3b5d7be309f66ee1b3f20936fe7ca1fa",
+        "state": "done_report_verified",
+        "task": "p50",
+        "title": "Original runtime live introspection tooling (reflection/UObject/log/memory dumps)"
+      },
+      "p51": {
+        "branch": "agent-35/p51",
+        "head_sha": "72a234d92114b8fa9a31c7be6281f78e22ab44f8",
+        "report_bytes": 12678,
+        "report_path": "reports/tasks/p51.md",
+        "report_sha256": "416f638df61d0e5b190ddabf2ec06056a28fdc708541a654dfb8e81590411e26",
+        "state": "done_report_verified",
+        "task": "p51",
+        "title": "Parity: host input replay runner and JSONL trace emitter"
+      },
+      "p52": {
+        "branch": "agent-29/p52",
+        "head_sha": "6095b02fd751be827c0d37f005ff0caf634fa07f",
+        "report_bytes": 19894,
+        "report_path": "reports/tasks/p52.md",
+        "report_sha256": "a88bcc12b8fa4a4823fa01958968a1b07a5d47c0b7f41c388dc4937b8a87c6dd",
+        "state": "done_report_verified",
+        "task": "p52",
+        "title": "Parity: screenshot capture and perceptual/layout diff comparator"
+      },
+      "p53": {
+        "branch": "agent-41/p53",
+        "head_sha": "9dc0cd988774e4a124ab609652f15314f00f2cde",
+        "report_bytes": 12817,
+        "report_path": "reports/tasks/p53.md",
+        "report_sha256": "f65ed18bb2fe59357f482544f2d0ab4699712f8ffb9a672522543bb7e0f10c76",
+        "state": "done_report_verified",
+        "task": "p53",
+        "title": "Cooked UMG/UI widget tree, slots, animations and real asset map"
+      },
+      "p54": {
+        "branch": "agent-33/p54",
+        "head_sha": "3f1dbb8b328a67fec0b2d5b0ed7b8ed031d43b7d",
+        "report_bytes": 16216,
+        "report_path": "reports/tasks/p54.md",
+        "report_sha256": "47b39cfa7a10f1df8f6847cc864943407ce6b82e52164e590fcc7a24c90faef7",
+        "state": "done_report_verified",
+        "task": "p54",
+        "title": "EventScript opcode/handler catalog and 126-script decoded reference"
+      },
+      "p55": {
+        "branch": "agent-50/p55",
+        "head_sha": "dcd7a121c5b2b5651e92161e4ab8e6c57bd2c515",
+        "report_bytes": 17614,
+        "report_path": "reports/tasks/p55.md",
+        "report_sha256": "1b10d97524b8d16c830b0a3e5090263210758cf88785e8eada2e5acc5e73fc59",
+        "state": "done_report_verified",
+        "task": "p55",
+        "title": "Localization, text formatting and font-stack parity data"
+      },
+      "p56": {
+        "branch": "agent-14/p56",
+        "head_sha": "7a94c9beb3af6e2d469e20bfcbf6a2b50b784c18",
+        "report_bytes": 11904,
+        "report_path": "reports/tasks/p56.md",
+        "report_sha256": "67f302a437fb851ecc2cc93beb53d85ed6249c79914d3f024d24b75ab894c3b2",
+        "state": "done_report_verified",
+        "task": "p56",
+        "title": "Audio/video asset inventory and cue map from scripts/data"
+      },
+      "p57": {
+        "branch": "agent-30/p57",
+        "head_sha": "4f64772be1887db132aa5b4a41de655d68c32b3d",
+        "report_bytes": 15940,
+        "report_path": "reports/tasks/p57.md",
+        "report_sha256": "f71c8e2190187b2ec0f4620bcc5d06677ec0962b16d7313d658dd538c12db863",
+        "state": "done_report_verified",
+        "task": "p57",
+        "title": "3D content inventory: meshes, skeletons, animations, materials, flipbooks, cut-ins, scene composition"
+      },
+      "p58": {
+        "branch": "agent-13/p58",
+        "head_sha": "483f654031c43e15f09195fca5950dd19c489062",
+        "report_bytes": 14925,
+        "report_path": "reports/tasks/p58.md",
+        "report_sha256": "f75ea76d7394ce841d469a86e2bdf328315e0120d11c9eceeb2b0b7cb0d3b289",
+        "state": "done_report_verified",
+        "task": "p58",
+        "title": "DataAsset field catalog and cross-links (bar, scoring, fam, deck, key items)"
+      },
+      "p59": {
+        "branch": "agent-40/p59",
+        "head_sha": "a00be0fe7c7cb6d20faf8072e14f8cfc1cfc15da",
+        "report_bytes": 19896,
+        "report_path": "reports/tasks/p59.md",
+        "report_sha256": "43e2856748b8caa3ac837a21980a679c8ac67a917b1c2c7a28cd8875810866de",
+        "state": "done_report_verified",
+        "task": "p59",
+        "title": "Asset gap audit: CS_EVENT_060_00, T_SRS_G_NoGradient, 20 Fam manifest gaps"
+      },
+      "p60": {
+        "branch": "agent-32/p60",
+        "head_sha": "9ae4dac360c032f7ef72ea34862e826576e3e519",
+        "report_bytes": 18096,
+        "report_path": "reports/tasks/p60.md",
+        "report_sha256": "c1e464f0b4bad75807d3a8bf5b9b36ccf486cd7e7d90b5efe4b27b0998bd34ae",
+        "state": "done_report_verified",
+        "task": "p60",
+        "title": "PS4 GNM spike: textured 2D quad and font atlas sample ELF"
+      },
+      "p61": {
+        "branch": "agent-38/p61",
+        "head_sha": "ba63888f68c77c73b83ef8a7fc040bac422f2f06",
+        "report_bytes": 18829,
+        "report_path": "reports/tasks/p61.md",
+        "report_sha256": "6cd1a5f7e3b91274581681864d0099c4a3653541a5431ef3591129a7fda2245a",
+        "state": "done_report_verified",
+        "task": "p61",
+        "title": "PS4 GNM spike: textured 3D mesh and skeletal skinning sample ELF"
+      },
+      "p62": {
+        "branch": "agent-43/p62",
+        "head_sha": "ce2e0e84812983638d1f223a109700df8470bd80",
+        "report_bytes": 19546,
+        "report_path": "reports/tasks/p62.md",
+        "report_sha256": "e48ac227f90eb0ab09a0a804e3d59eabfe4db9e8b311296d1ba0b8b803720ee2",
+        "state": "done_report_verified",
+        "task": "p62",
+        "title": "PS4 texture pipeline: validate all converted BCn formats and GNM upload metadata"
+      },
+      "p63": {
+        "branch": "agent-44/p63",
+        "head_sha": "745232c745a3c34680abb4f3cc03cc6774b65966",
+        "report_bytes": 14886,
+        "report_path": "reports/tasks/p63.md",
+        "report_sha256": "4dfbf18740c82d8dc0f418785800b324053c0ba39e4c44476f1ae48b71de484c",
+        "state": "done_report_verified",
+        "task": "p63",
+        "title": "PS4 video smoke: software H.264 decoder + VideoOut build/run harness"
+      },
+      "p64": {
+        "branch": "agent-39/p64",
+        "head_sha": "99974f3d35e15ca26bb6972773be81eceacfac61",
+        "report_bytes": 15556,
+        "report_path": "reports/tasks/p64.md",
+        "report_sha256": "ecbd3d15d213c79edab7324c3b614808ab29ae3fad39d3a5b80dec06eacc4c78",
+        "state": "done_report_verified",
+        "task": "p64",
+        "title": "PS4 audio smoke: sceAudioOut backend, mixing and cue playback sample"
+      },
+      "p65": {
+        "branch": "agent-46/p65",
+        "head_sha": "b4dfab63b871d861b03da33de830680e04618e3f",
+        "report_bytes": 12783,
+        "report_path": "reports/tasks/p65.md",
+        "report_sha256": "e3b06d253df2d53ad7b4e62581584e0dadef575e166fb50fa8a7f500a3a6bb72",
+        "state": "done_report_verified",
+        "task": "p65",
+        "title": "PS4 input/save smoke: scePad mapping and save-root persistence sample"
+      },
+      "p66": {
+        "branch": "agent-31/p66",
+        "head_sha": "3cef87212ba3789496efa2f8ed0afff81c927991",
+        "report_bytes": 20364,
+        "report_path": "reports/tasks/p66.md",
+        "report_sha256": "60adb7a08297654559c5bfc68f5e2dc64a6de3928fa6104dac0dead68310e0ab",
+        "state": "done_report_verified",
+        "task": "p66",
+        "title": "PKG v2 packaging tooling: build, validate, extract and split-release harness"
+      },
+      "p67": {
+        "branch": "agent-56/p67",
+        "head_sha": "44725e048ef670dcac1c8795a683a32e0df57878",
+        "report_bytes": 15306,
+        "report_path": "reports/tasks/p67.md",
+        "report_sha256": "53d8408a1790830047a42ba8927818e0f06d0d1cf49be3f85ed6584e26eee494",
+        "state": "done_report_verified",
+        "task": "p67",
+        "title": "GNM shader bank: compile .sb for UI, text, 3D, skinning, flipbook and postprocess"
+      },
+      "p68": {
+        "branch": "agent-57/p68",
+        "head_sha": "49ae64b50a869af55262f8b89faadc1be13dceb9",
+        "report_bytes": 13625,
+        "report_path": "reports/tasks/p68.md",
+        "report_sha256": "6c612e792f43fadc28773c8117de1b9de0c22913f827561f574c5a9bb3aad96b",
+        "state": "done_report_verified",
+        "task": "p68",
+        "title": "fpPS4/emulator feasibility and hardware validation harness prep"
+      },
+      "p69": {
+        "branch": "agent-48/p69",
+        "head_sha": "de9ee5d9474d5a7ee26bf1f0c4970f1004e5148d",
+        "report_bytes": 16803,
+        "report_path": "reports/tasks/p69.md",
+        "report_sha256": "51b461ffcd87d40a00fd758b30f2e79133e63ddac35a713e6314dd92200d26c7",
+        "state": "done_report_verified",
+        "task": "p69",
+        "title": "Host UI screen harness with real layouts, textures and fonts (no placeholders)"
+      },
+      "p70": {
+        "branch": "agent-53/p70",
+        "head_sha": "95300e01d01bb222e5ba59efb7dbfcef539b66e1",
+        "report_bytes": 16100,
+        "report_path": "reports/tasks/p70.md",
+        "report_sha256": "87e87a0a680edd318a15e122cdf4886354fdadc2be0a2eacb8acfcd70a66d792",
+        "state": "done_report_verified",
+        "task": "p70",
+        "title": "Host EventScript VM interpreter scaffold and 126-script execution harness"
+      },
+      "p71": {
+        "branch": "agent-19/p71",
+        "head_sha": "58b146c440c8e1be3ba1573f1bc11a0502c1b013",
+        "report_bytes": 10749,
+        "report_path": "reports/tasks/p71.md",
+        "report_sha256": "4b0bbfb82654d66d320e6217983cda2546615ec52ad321a12421f875d3e68499",
+        "state": "done_report_verified",
+        "task": "p71",
+        "title": "Host bar rules refactor: remove RuleHooks for proven rules"
+      },
+      "p72": {
+        "branch": "agent-42/p72",
+        "head_sha": "90a13236d5dce6fe9e8ba1992eed46bb1756e5b2",
+        "report_bytes": 12692,
+        "report_path": "reports/tasks/p72.md",
+        "report_sha256": "83e7e9385742f192a5495f5a2bc4c08577c945788dadcf476c0952397407ea09",
+        "state": "done_report_verified",
+        "task": "p72",
+        "title": "Host search/scoring/Fam module refactor and vector harness"
+      },
+      "p73": {
+        "branch": "agent-51/p73",
+        "head_sha": "eb2366b15ef2adf6f247cbbcca55e03f253b241f",
+        "report_bytes": 13960,
+        "report_path": "reports/tasks/p73.md",
+        "report_sha256": "beb2b7f1f2d2e21b0445bf968ae2fbc5773b9758c8acc43f02bbaefb6f00ae23",
+        "state": "done_report_verified",
+        "task": "p73",
+        "title": "Host save format loader/serializer tests and fixtures"
+      },
+      "p74": {
+        "branch": "agent-58/p74",
+        "head_sha": "016f9797b78e0016e0a8850266eab1a8d5ed05a8",
+        "report_bytes": 20560,
+        "report_path": "reports/tasks/p74.md",
+        "report_sha256": "4af77f9697c36c2c57b4ded6c24030c6b41508f9fb132a211e9d924fa666d43b",
+        "state": "done_report_verified",
+        "task": "p74",
+        "title": "Host real audio/video playback path with tests"
+      },
+      "p75": {
+        "branch": "agent-59/p75",
+        "head_sha": "a5fe1a2b15085f23464cf3c9d2d7569f70cd3166",
+        "report_bytes": 15402,
+        "report_path": "reports/tasks/p75.md",
+        "report_sha256": "a8c52c928ca195a1e60ccd99aad6ce980e17e8d23107afad0ee25c1a25f011e8",
+        "state": "done_report_verified",
+        "task": "p75",
+        "title": "Host boot/title/menu state-flow harness driven by real data"
+      },
+      "p76": {
+        "branch": "agent-60/p76",
+        "head_sha": "b19aac20fdd2df8553e2ab28b794eeb7fd17bb4c",
+        "report_bytes": 12356,
+        "report_path": "reports/tasks/p76.md",
+        "report_sha256": "23a0840751d8bbca070695aaff9272f357488dbf4f862e2484eb272b2433d85b",
+        "state": "done_report_verified",
+        "task": "p76",
+        "title": "Evidence validator: citation schema and report evidence checker"
+      },
+      "p77": {
+        "branch": "agent-9/p77",
+        "head_sha": "19a454afdb91c10483fef2ee384a68323d0e431e",
+        "report_bytes": 16845,
+        "report_path": "reports/tasks/p77.md",
+        "report_sha256": "84cf974f7ce250fca9e6a1ca4a774fa5fe646d442badbb69e7f9f2d49e8132a6",
+        "state": "done_report_verified",
+        "task": "p77",
+        "title": "Placeholder/stub/hypothesis scanner and no-placeholder gate"
+      },
+      "p78": {
+        "branch": "agent-53/p78",
+        "head_sha": "5aac8940662d3c9e711dcf1a40248fe3601b5d01",
+        "report_bytes": 12276,
+        "report_path": "reports/tasks/p78.md",
+        "report_sha256": "b1fd4eece194d744f24e5731c2d16f702e8c51ea83bf4b6e0c2f6c3eb41f510c",
+        "state": "done_report_verified",
+        "task": "p78",
+        "title": "CI integration: wave-5 host/RE validation workflow wiring"
+      },
+      "p79": {
+        "branch": "agent-13/p79",
+        "head_sha": "3eeae39fba902e3076c1c6a6045454df53dcdb38",
+        "report_bytes": 21554,
+        "report_path": "reports/tasks/p79.md",
+        "report_sha256": "e84d224004c499a0be8e132b9ac94a3b359708b36031c5e43f7e45826b5b46b3",
+        "state": "done_report_verified",
+        "task": "p79",
+        "title": "Research: UE5.8 material/shader to GNM mapping study"
+      },
+      "p80": {
+        "branch": "agent-17/p80",
+        "head_sha": "c54b950342fffc120bd14b24534c615e51c688f4",
+        "report_bytes": 13178,
+        "report_path": "reports/tasks/p80.md",
+        "report_sha256": "004f7d2fc6d4de6eb4cb289f654f0649100e187f6aa12aaafd042106309d481c",
+        "state": "done_report_verified",
+        "task": "p80",
+        "title": "Research: OpenGNM/PS4 API patterns for 2D, 3D, texture, video, audio, input, save"
+      },
+      "p81": {
+        "branch": "agent-60/p81",
+        "head_sha": "20aea92fff9aaf5d175dee34f587460debdb792d",
+        "report_bytes": 17999,
+        "report_path": "reports/tasks/p81.md",
+        "report_sha256": "76a0f10c89a64834c073d76a1b94811973d856024aa89f5aa43fba368a04a1df",
+        "state": "done_report_verified",
+        "task": "p81",
+        "title": "Performance and memory harness baselines for host and PS4 build paths"
+      },
+      "p82": {
+        "branch": "agent-32/p82",
+        "head_sha": "26ee996267f1d6571ad7a3ce171b3bd4a851409f",
+        "report_bytes": 13036,
+        "report_path": "reports/tasks/p82.md",
+        "report_sha256": "7996a875941ca025a25d2660e3e26abbddb6bad8bb31f030b23cb6c6e7850a28",
+        "state": "done_report_verified",
+        "task": "p82",
+        "title": "Device markers and telemetry spec reconciliation with device_run.py"
+      },
+      "p83": {
+        "branch": "agent-44/p83",
+        "head_sha": "a27cd4b42a84db5267a5233667906f98160913e6",
+        "report_bytes": 9763,
+        "report_path": "reports/tasks/p83.md",
+        "report_sha256": "5c34534820527197178f7c42ba1532adfccedcbab0cf74dfe34fa48d152185f2",
+        "state": "done_report_verified",
+        "task": "p83",
+        "title": "RDP tool doctor: verify and report installed RE/build tools per agent"
+      },
+      "p84": {
+        "branch": "agent-46/p84",
+        "head_sha": "9d7bd1046979198cdb2e4686ef6be3710148953b",
+        "report_bytes": 19054,
+        "report_path": "reports/tasks/p84.md",
+        "report_sha256": "695de1bf70f9f4b0d1ef78082fce610412572474224349d69ff690249b3ac1c1",
+        "state": "done_report_verified",
+        "task": "p84",
+        "title": "Asset bundle v2 planning: manifest delta, verification script and size budget"
+      }
+    }
+  },
+  "tool": "tools/ps4/release_gate/reconcile_release_gaps_agent11.py",
+  "top_blockers": [
+    {
+      "disposition": "hardware_pending",
+      "evidence_tasks": [
+        "p31",
+        "p36",
+        "p68"
+      ],
+      "id": "BLK-HW-01",
+      "rationale": "No PS4 console reachable (p31: 32,744 connect attempts, 0 endpoints; p36 recheck 0); 0 PASS / 12 PENDING gates; no on-console evidence exists."
+    },
+    {
+      "disposition": "still_open",
+      "evidence_tasks": [
+        "p28"
+      ],
+      "id": "BLK-ARCH-02",
+      "rationale": "PS4 entry on main is still the RuntimePorts/RuntimeFacade service shell; p28 WIP branch 20ad5406 has not delivered the final RuntimeEngine/ps4_entry wiring and is unmerged."
+    },
+    {
+      "disposition": "partially_addressed_on_branch",
+      "evidence_tasks": [
+        "p21",
+        "p22",
+        "p23",
+        "p24",
+        "p67"
+      ],
+      "id": "BLK-REND-03",
+      "rationale": "p21 produces 5 validated GNM .sb with GNM ON default; p22/p23/p24 add real 2D/3D/texture paths; no console frame presented, lighting/postprocess/particles and full runtime wiring remain pending."
+    },
+    {
+      "disposition": "partially_addressed_on_branch",
+      "evidence_tasks": [
+        "p25",
+        "p63",
+        "p74"
+      ],
+      "id": "BLK-VID-04",
+      "rationale": "p25 implements real H.264/MP4 decode and builds dg_ps4_video_smoke; p74 verifies host playback; real Orbis VideoOut decode/presentation is still console-PENDING."
+    },
+    {
+      "disposition": "partially_addressed_on_branch",
+      "evidence_tasks": [
+        "p30",
+        "p66",
+        "p84",
+        "p37"
+      ],
+      "id": "BLK-PKG-05",
+      "rationale": "p30 built and verified the local full-mode PKG v2 + bundle v2 and published GitHub ps4-fake-pkg-v2.0 (7/7 assets, 2,574,936,406 B) and bundle-uniform720-v2 (102/102 assets, 2,564,463,802 B at 14:53:49Z); p30 is still claimed/unmerged with no report on branch, remote asset hashes were not re-downloaded by agent-11, and hosted build-ps4.yml jobs were not observed."
+    },
+    {
+      "disposition": "partially_addressed_on_branch",
+      "evidence_tasks": [
+        "p04",
+        "p06",
+        "p07",
+        "p15",
+        "p71",
+        "p72",
+        "p16",
+        "p77"
+      ],
+      "id": "BLK-GAME-06",
+      "rationale": "p04/p06/p07 recovered rules and p15/p71/p72 removed hooks for proven items; unresolved mechanics, partial handlers and p16 WIP integration remain; no PS4 entry wiring. p77 baseline still records 245 GAME-RULEHOOK and 102 GAME-HYPOTHESIS lines across the source tree."
+    },
+    {
+      "disposition": "partially_addressed_on_branch",
+      "evidence_tasks": [
+        "p10",
+        "p18",
+        "p22",
+        "p35",
+        "p69",
+        "p77"
+      ],
+      "id": "BLK-UI-07",
+      "rationale": "p18/p22/p35/p69 render real layouts/textures/atlas with placeholders=0 on host; p10 resolves the r17 widget placeholders; remaining unknowns, no PS4 UI wiring/marker PASS and no console frame. p77 source-scanner baseline still records 716 genuine findings across the source tree (137 blocker / 525 high / 54 medium) as a ratchet, not zero."
+    },
+    {
+      "disposition": "partially_addressed_on_branch",
+      "evidence_tasks": [
+        "p82",
+        "p36",
+        "p29",
+        "p31"
+      ],
+      "id": "BLK-DEV-08",
+      "rationale": "p82 frozen marker contract and p36 hardened scripts; p29 branch wires canonical markers into ps4_entry but is unmerged; device_testing.md is stale on main; budgets/save paths remain unvalidated on hardware."
+    }
+  ],
+  "verdict_inputs": {
+    "advisories": [
+      "This component covers the p85 S4 gap-reconciliation slice only; owner agent-2 still has to assemble components.json + evidence_manifest.json for all 13 required components and enforce hash anchoring.",
+      "Resolved_on_branch items are branch-level implementation/recovery claims verified from task reports and branch metadata, not from a merged tree, PS4 build, or console run; re-run this tool on the merged candidate tree before upgrading any status.",
+      "Baseline files analysis/release_gaps.json and docs/RELEASE_GAPS.md are intentionally left unmodified by agent-11 to avoid colliding with p32 (canonical wave-5 register rewrite) and p33 (historical banner)."
+    ],
+    "blockers": [
+      "0 wave-5 task branches are merged to origin/main @ b4cdd43c996259a14821763893b747446bc8d85f; all 79 done task branches and 6 claimed tasks cited here exist only on unmerged branches.",
+      "Canonical wave-5 docs/register updates are not on main: p33 docs reconciliation (agent-30/p33 @ b1cedfce), p29 docs fix (agent-18/p29 @ 719e5cba) and the p32 register rewrite (claimed, no owner branch at snapshot) are unmerged; docs/RELEASE_GAPS.md + analysis/release_gaps.json remain the historical wave-4 q08 register and main docs retain stale claims (agent-8 audit: 19 stale claims).",
+      "Hardware truth: 0/12 sign-off gates PASS, 12/12 PENDING, 0 FAIL; console_reachable=false; no verified device run dir exists (p31: 32,744 connection attempts / 0 endpoints; p36 recheck 0).",
+      "66 register items reconcile to 9 resolved_on_branch (branch-only), 37 partially_addressed_on_branch, 7 verified_documented_limitation, 6 hardware_pending, 7 still_open; 8 top blockers: 6 partially addressed, 1 hardware_pending, 1 still_open, 0 resolved.",
+      "p30 release is published at snapshot but not finalized in git: both GitHub v2 releases listed all expected assets at snapshot (ps4-fake-pkg-v2.0 7/7 assets, 2574936406 B; bundle-uniform720-v2 102/102 assets, 2564463802 B, exact payload+metadata arithmetic); p30 is still claimed/unmerged with no reports/tasks/p30.md on branch; remote asset hashes were not re-downloaded by agent-11; hosted build-ps4.yml jobs were not observed."
+    ],
+    "console_gates_fail": 0,
+    "console_gates_pass": 0,
+    "console_gates_pending": 12,
+    "docs_claims_component_status": "BLOCKED",
+    "expected_release_gate_exit_code_if_assembled_truthfully": 2,
+    "expected_release_gate_status": "BLOCKED",
+    "hardware_signed_off": false,
+    "release_ready": false,
+    "why_not_pending_console": "PENDING_CONSOLE (exit 3) requires every required host-side component to be PASS with verified evidence hashes; docs_claims is BLOCKED because the wave-5 docs/register updates are unmerged and p30 is claimed/unmerged with no report on branch, so the fail-closed gate must return BLOCKED (exit 2)."
+  }
+}

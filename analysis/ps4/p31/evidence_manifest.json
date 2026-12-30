@@ -1,0 +1,26 @@
+{
+  "schema": "dgps4.evidence.v1",
+  "generated_at": "2026-12-30T13:45:57Z",
+  "run_id": "p31-20261230",
+  "note": "p31 2026-12-30 blocked attempt: no console reachable; console_reachability/plan/host_attempts_summary only; no on-console logs or captures",
+  "root_name": "run-p31-20261230",
+  "file_count": 3,
+  "total_bytes": 23845,
+  "files": [
+    {
+      "path": "console_plan.json",
+      "bytes": 11728,
+      "sha256": "06c1f4f961716bfbc766d08b184864d77e08d80dd50582a386c51d7c090ed202"
+    },
+    {
+      "path": "console_reachability.json",
+      "bytes": 671,
+      "sha256": "9a46eaae7473620b324db9cfa39fa09020ab0b87d909b6bf1d4b64cdc8eda4e2"
+    },
+    {
+      "path": "host_attempts_summary.json",
+      "bytes": 11446,
+      "sha256": "8d3168ce9c64da18ad3f76407bc653636a2defe58fd52dd6da79317dff1ca8c6"
+    }
+  ]
+}

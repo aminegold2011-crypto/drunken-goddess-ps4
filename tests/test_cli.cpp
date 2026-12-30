@@ -1,3 +1,4 @@
+#include <cstdint>
 #include <string>
 #include <vector>
 
@@ -127,6 +128,58 @@ TEST_CASE("cli.telemetry_options") {
   const std::string usage = usage_text("drunken_goddess");
   CHECK(usage.find("--telemetry-file") != std::string::npos);
   CHECK(usage.find("--no-telemetry") != std::string::npos);
+}
+
+TEST_CASE("cli.device_harness_options") {
+  const auto defaults = parse_cli({});
+  REQUIRE(defaults.ok);
+  CHECK(!defaults.options.simulate_fatal);
+  CHECK(!defaults.options.console_commands_check);
+  CHECK_EQ(defaults.options.max_frames, static_cast<std::uint64_t>(0));
+
+  const auto fatal = parse_cli({"--simulate-fatal", "--telemetry-file", "f.log"});
+  REQUIRE(fatal.ok);
+  CHECK(fatal.options.simulate_fatal);
+  CHECK(!fatal.options.console_commands_check);
+  CHECK_EQ(fatal.options.telemetry_file, "f.log");
+
+  const auto console = parse_cli({"--console-commands-check", "--log-file", "c.log"});
+  REQUIRE(console.ok);
+  CHECK(console.options.console_commands_check);
+  CHECK(!console.options.simulate_fatal);
+  CHECK_EQ(console.options.log_file, "c.log");
+
+  const auto max_space = parse_cli({"--max-frames", "600"});
+  REQUIRE(max_space.ok);
+  CHECK_EQ(max_space.options.max_frames, static_cast<std::uint64_t>(600));
+
+  const auto max_eq = parse_cli({"--max-frames=60"});
+  REQUIRE(max_eq.ok);
+  CHECK_EQ(max_eq.options.max_frames, static_cast<std::uint64_t>(60));
+
+  const auto max_missing = parse_cli({"--max-frames"});
+  CHECK(!max_missing.ok);
+  CHECK(max_missing.error.find("missing value") != std::string::npos);
+
+  const auto max_zero = parse_cli({"--max-frames=0"});
+  CHECK(!max_zero.ok);
+  CHECK(max_zero.error.find("invalid --max-frames") != std::string::npos);
+
+  const auto max_bad = parse_cli({"--max-frames", "12x"});
+  CHECK(!max_bad.ok);
+  CHECK(max_bad.error.find("invalid --max-frames") != std::string::npos);
+
+  const auto conflict =
+      parse_cli({"--console-commands-check", "--simulate-fatal"});
+  CHECK(!conflict.ok);
+  CHECK(conflict.error.find("conflicting") != std::string::npos);
+
+  const std::string usage = usage_text("drunken_goddess");
+  CHECK(usage.find("wave-5") != std::string::npos);
+  CHECK(usage.find("clean-room") == std::string::npos);
+  CHECK(usage.find("--simulate-fatal") != std::string::npos);
+  CHECK(usage.find("--console-commands-check") != std::string::npos);
+  CHECK(usage.find("--max-frames") != std::string::npos);
 }
 
 TEST_CASE("cli.errors_and_passthrough") {

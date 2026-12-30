@@ -71,6 +71,10 @@ struct AppOptions {
   bool telemetry_enabled = true;
   std::string telemetry_file;
   bool verbose = false;
+
+  // p81 performance harness: emit PERF_* records through the runtime telemetry
+  // stream (frame stage breakdown, draw counters, memory/load summary).
+  bool perf_enabled = false;
 };
 
 struct AppParseResult {

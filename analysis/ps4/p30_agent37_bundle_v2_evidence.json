@@ -1,0 +1,615 @@
+{
+  "base_main_commit": "b4cdd43c996259a14821763893b747446bc8d85f",
+  "blockers": [
+    "p28 (agent-13) and p29 (agent-18) final real runtime branches were not on origin as of 2026-12-30T14:19Z; p30 final v2 release uses the real p21 GNM-ON runtime ELF (sha256 796913c1cd43c978765925d1bd8e4a6f176817a3401493d58fce56aed5aca92c). Any later p28/p29 repack is a separate follow-up variant.",
+    "GitHub release ps4-fake-pkg-v2.0 was published at 2026-12-30T14:24:03Z with build-info.txt uploaded; part-aa (1,992,294,400 B) hit HTTP 408 upload retry on agent-4; the remaining assets + bundle-uniform720-v2 release were still uploading when this evidence was finalized. Remote-download verification of the GitHub-hosted asset bytes is tracked separately in the report handoff; the local final copy (identical bytes to package_v2/out/release) passed all checks.",
+    "No PS4 console hardware; on-console boot/rendering remains PENDING (p31)."
+  ],
+  "bundle_v2_build": {
+    "budget_bytes": 2684354560,
+    "budget_compliant": true,
+    "build_id": "game-bundle-v2",
+    "command": "python tools\\assets\\build_game_bundle.py --out build\\assets\\bundle_uniform720 --build-id game-bundle-v2 --generated-utc 2026-01-01T00:00:00Z --video-variant uniform720 --fragment-overlay build\\assets\\v2_overlay --extra-fragment analysis\\fonts\\font_atlas_fragment.json --check-determinism --json",
+    "complete": true,
+    "entries": 2681,
+    "exit_code": 0,
+    "gaps": {
+      "budget_overage_bytes": 0,
+      "complete": true,
+      "missing_fragments": [],
+      "missing_payloads": {}
+    },
+    "generated_utc": "2026-01-01T00:00:00Z",
+    "headroom_bytes": 121164769,
+    "loose_bytes": 118386369,
+    "matches_owner_744040a": true,
+    "metadata_files": {
+      "SHA256SUMS": {
+        "bytes": 8165,
+        "sha256": "294a0307752bc906f81f00baae9dc53af5aa7ec97d5867aa44f56832cffcc9c8"
+      },
+      "bundle_lock.json": {
+        "bytes": 21630,
+        "sha256": "f5ca5af289f41f8de6fe01d42ed9aab4cc57afa0f137ca62e98798b58aaf6e43"
+      },
+      "manifest.json": {
+        "bytes": 1131680,
+        "sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953"
+      },
+      "sha256_index.json": {
+        "bytes": 15061,
+        "sha256": "aa97b981106b203aed1f30e4fca42e9a9d2f28d864cab768aa591726f31b40e6"
+      }
+    },
+    "observed_duration_seconds": 363,
+    "ok": true,
+    "pack_bytes": 2444803422,
+    "packs": [
+      {
+        "bytes": 952163,
+        "entries": 6,
+        "id": "core",
+        "sha256": "c8d12d878005567719495de78ebcedc6ab66bdc3459006d3c04dd8c621141940"
+      },
+      {
+        "bytes": 3393121,
+        "entries": 371,
+        "id": "data",
+        "sha256": "504df306c3503dcd8bc285e1636442338d4c8d1e3011cbdb39866a4f08c9ec89"
+      },
+      {
+        "bytes": 41789450,
+        "entries": 15,
+        "id": "fonts",
+        "sha256": "fe50a97bad93d036ef6a0a1578c653825cd39edf2fbe916aeab3ca36016d600e"
+      },
+      {
+        "bytes": 92409984,
+        "entries": 178,
+        "id": "ui",
+        "sha256": "b4ed9ca442f781261eafcf3930ec756920da10e095184123a0d53748bce73662"
+      },
+      {
+        "bytes": 5059540,
+        "entries": 6,
+        "id": "audio",
+        "sha256": "cb812ca77c894fc3525578a0a7b2d17a96c6a6a5e5135c81b88bbdd3c6240fc6"
+      },
+      {
+        "bytes": 566989288,
+        "entries": 31,
+        "id": "audio_bgm",
+        "sha256": "c3efdc891d4a4c15148b5487419d802f7d66fe2dba69840fd67f4dc3a4d8c378"
+      },
+      {
+        "bytes": 59436256,
+        "entries": 144,
+        "id": "audio_se",
+        "sha256": "c742602eee4fd0e4bc6a0420fbaf94dafe388a83200af3d543b3e5186c9d2b48"
+      },
+      {
+        "bytes": 358782048,
+        "entries": 709,
+        "id": "audio_voice",
+        "sha256": "fa7deddff917ab4554c27e6ef12089dfa5fca0b8acf1e8151772e3777296f3db"
+      },
+      {
+        "bytes": 1064824576,
+        "entries": 1047,
+        "id": "textures",
+        "sha256": "7806707ccba4a0076285041f707e539558ae687fa253d006a15d9fd16035de94"
+      },
+      {
+        "bytes": 251166996,
+        "entries": 89,
+        "id": "misc",
+        "sha256": "a898b9b9a1f837555318dadc9edb94b3657593e9fcc5445219194b3f48d4893a"
+      }
+    ],
+    "total_bytes": 2563189791,
+    "verification": {
+      "cpp_probe": "PASS",
+      "determinism": true,
+      "dgpack_cli_verify": true,
+      "errors": [],
+      "manifest_validator": true
+    }
+  },
+  "environment": {
+    "fonttools": "4.69.1",
+    "freetype": "2.13.2",
+    "freetype_py": "2.5.1",
+    "git": "2.56.1.windows.2",
+    "host": "agent-37",
+    "jsonschema": "4.26.0",
+    "openorbis_create_gp4_sha256": "0e55f19221599db0f3456f0e15d5c6e484778a62cc590ff3099af7e90b035001",
+    "openorbis_pkgtool_sha256": "0e689d8f03f45a9bdeceb832398c278e4f0989a0776fcf0e240e8a86ca8d1a65",
+    "python": "3.12.10"
+  },
+  "final_release_verification_local_copy": {
+    "build_info": {
+      "bundle_budget_headroom": 121164769,
+      "bundle_entries": 2681,
+      "bundle_loose_bytes": 118386369,
+      "bundle_loose_entries": 85,
+      "bundle_manifest_sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953",
+      "bundle_pack_bytes": 2444803422,
+      "bundle_packs": 10,
+      "bundle_reference_label": "bundle-uniform720-v2",
+      "bundle_reference_verified": "true",
+      "bundle_total_bytes": 2563189791,
+      "eboot_bytes": 3142016,
+      "eboot_sha256": "b4efa12f3dc7eddf13aa18c9a9916a840e7425069c28c1559339455fba41353f",
+      "elf_bytes": 4212768,
+      "elf_sha256": "796913c1cd43c978765925d1bd8e4a6f176817a3401493d58fce56aed5aca92c",
+      "oelf_bytes": 4330944,
+      "oelf_sha256": "400ca114bf729ead21a70004052092bd959f4ae7161658d75a9fa987d392f161",
+      "openorbis_sha256": "3c7cd5bb593ca74fa1c13fd59f3938dc0fc07985167f7275063019e63abe4526",
+      "openorbis_version": "v0.5.4",
+      "package_mode": "full",
+      "pkg_bytes": 2574843904,
+      "pkg_extract_checked_files": 106,
+      "pkg_extract_matched_files": 106,
+      "pkg_sha256": "9fa31ab52e22639e3ba320b28d2e3f486b3faf64b1975ae69367c6b661994866",
+      "pkg_validate_fail_checks": 0,
+      "pkg_validate_ok_checks": 28,
+      "render_ps4_gnm": "ON"
+    },
+    "dir": "C:\\dgps4-cache\\release\\ps4-fake-pkg-v2.0_a4local",
+    "files": {
+      "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg.part-aa": {
+        "bytes": 1992294400,
+        "sha256": "56a2f7d0763aee9d23638ea67e7a0f578b08d30b49daef9b38709e74d1685a74"
+      },
+      "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg.part-ab": {
+        "bytes": 582549504,
+        "sha256": "350c8e502de3b97ac7fa7afdcfa03963dc60fd993e03d5a49d05733a715f1aa7"
+      },
+      "SHA256SUMS.txt": {
+        "bytes": 800,
+        "sha256": "2f583690f22cd24525cc0c0f60b66e6cd889c9dc385aaca33ddb24109196d6ab"
+      },
+      "build-info.txt": {
+        "bytes": 2614,
+        "sha256": "be70f050a2b2e36d831d43dc3ab23559642fb3327057abe48584dd5db5fd793c"
+      },
+      "package-report.json": {
+        "bytes": 82266,
+        "sha256": "948fb418ab2d6b4c3d71688d4cf99a7bf9fa4ada912dc8185298f9799029b996"
+      },
+      "release-manifest.json": {
+        "bytes": 1758,
+        "sha256": "c1408dc7a789063d19b47a0977a3c145a8404d2e8b4e8977640359aff2358203"
+      },
+      "reproduce.sh": {
+        "bytes": 5064,
+        "sha256": "38c18d39a33616eb1bcb8e341b0b7341922d6253d25673aa694239a2591a5f33"
+      }
+    },
+    "joined_full_pkg": {
+      "bytes": 2574843904,
+      "matches_build_info": true,
+      "matches_package_report": true,
+      "matches_release_manifest": true,
+      "path": "C:\\dgps4-cache\\release\\joined_v2\\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+      "sha256": "9fa31ab52e22639e3ba320b28d2e3f486b3faf64b1975ae69367c6b661994866"
+    },
+    "label": "Final p30 release artifacts (same bytes as a4 C:/dgps4-cache/package_v2/out/release and the GitHub ps4-fake-pkg-v2.0 assets), verified independently on agent-37",
+    "p85_verifier": {
+      "errors": [],
+      "mode": "release",
+      "note": "verify_p30_release.py @ origin/agent-23/help-p85 e0b24da, invoked with --release-dir <local final copy> --reference-dir build\\owner_ref_744040a --full-pkg <joined> --expected-sha256 9fa31ab5... --expected-bytes 2574843904 --expected-* anchors",
+      "ok": true,
+      "raw_result_copy": "analysis/ps4/p30_agent37_final_release_verify.json",
+      "release_mode_with_reference_dir_owner_744040a": {
+        "failed": 0,
+        "passed": 173,
+        "total": 173
+      },
+      "release_mode_without_reference_dir": {
+        "failed": 0,
+        "passed": 124,
+        "total": 124
+      },
+      "warnings": []
+    },
+    "package_report": {
+      "generated_utc": "2026-12-30T14:18:51Z",
+      "mode": "full",
+      "reference_dir": "C:\\dgps4-a4\\repo\\analysis\\bundle_v2",
+      "reference_file_sha256": "11333767ea300b7153ba3d2e4272a03c6361a99ac2940fad1591114e7036c85c",
+      "reference_kind": "versioned-reference-json",
+      "reference_label": "bundle-uniform720-v2",
+      "reference_verified": true,
+      "sha256": "948fb418ab2d6b4c3d71688d4cf99a7bf9fa4ada912dc8185298f9799029b996",
+      "status": "ok"
+    },
+    "pkg_extract": {
+      "command": "PkgTool.Core.exe pkg_extract --verbose <joined pkg> <extract dir>",
+      "eboot_bytes": 3142016,
+      "eboot_matches_build_info": true,
+      "eboot_sha256": "b4efa12f3dc7eddf13aa18c9a9916a840e7425069c28c1559339455fba41353f",
+      "exit_code": 0,
+      "mismatches": 0,
+      "staged_files_checked": 106,
+      "staged_files_matched": 106,
+      "uroot_files_on_disk": 107,
+      "uroot_total_bytes": 2567839167
+    },
+    "pkg_validate": {
+      "command": "PkgTool.Core.exe pkg_validate <joined pkg>",
+      "exit_code": 0,
+      "fail_lines": 0,
+      "ok_lines": 28
+    },
+    "release_split_join": {
+      "chunk_bytes": 1992294400,
+      "files_verified": [
+        "build-info.txt",
+        "package-report.json",
+        "reproduce.sh"
+      ],
+      "full_pkg_verified": null,
+      "joined_bytes": 2574843904,
+      "joined_path": "C:\\dgps4-cache\\release\\joined_v2\\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+      "joined_sha256": "9fa31ab52e22639e3ba320b28d2e3f486b3faf64b1975ae69367c6b661994866",
+      "package": {
+        "bytes": 2574843904,
+        "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+        "sha256": "9fa31ab52e22639e3ba320b28d2e3f486b3faf64b1975ae69367c6b661994866"
+      },
+      "parts": 2,
+      "release_dir": "C:\\dgps4-cache\\release\\ps4-fake-pkg-v2.0_a4local",
+      "schema": "dg.ps4-release-split/1",
+      "sums_entries": 6,
+      "total_bytes": 2574843904
+    },
+    "release_split_verify": {
+      "chunk_bytes": 1992294400,
+      "files_verified": [
+        "build-info.txt",
+        "package-report.json",
+        "reproduce.sh"
+      ],
+      "full_pkg_verified": null,
+      "joined_sha256": "9fa31ab52e22639e3ba320b28d2e3f486b3faf64b1975ae69367c6b661994866",
+      "package": {
+        "bytes": 2574843904,
+        "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+        "sha256": "9fa31ab52e22639e3ba320b28d2e3f486b3faf64b1975ae69367c6b661994866"
+      },
+      "parts": 2,
+      "release_dir": "C:\\dgps4-cache\\release\\ps4-fake-pkg-v2.0_a4local",
+      "schema": "dg.ps4-release-split/1",
+      "sums_entries": 6,
+      "total_bytes": 2574843904
+    },
+    "release_split_verify_full_pkg": {
+      "chunk_bytes": 1992294400,
+      "files_verified": [
+        "build-info.txt",
+        "package-report.json",
+        "reproduce.sh"
+      ],
+      "full_pkg_verified": "C:\\dgps4-cache\\release\\joined_v2\\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+      "joined_sha256": "9fa31ab52e22639e3ba320b28d2e3f486b3faf64b1975ae69367c6b661994866",
+      "package": {
+        "bytes": 2574843904,
+        "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+        "sha256": "9fa31ab52e22639e3ba320b28d2e3f486b3faf64b1975ae69367c6b661994866"
+      },
+      "parts": 2,
+      "release_dir": "C:\\dgps4-cache\\release\\ps4-fake-pkg-v2.0_a4local",
+      "schema": "dg.ps4-release-split/1",
+      "sums_entries": 6,
+      "total_bytes": 2574843904
+    },
+    "sha256sums_txt": {
+      "bytes": 800,
+      "entries_checked": 6,
+      "full_package_comment": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg bytes=2574843904 sha256=9fa31ab52e22639e3ba320b28d2e3f486b3faf64b1975ae69367c6b661994866",
+      "mismatches": 0,
+      "sha256": "2f583690f22cd24525cc0c0f60b66e6cd889c9dc385aaca33ddb24109196d6ab"
+    },
+    "source_copy": "ssh tar from agent-4 C:/dgps4-cache/package_v2/out/release -> C:\\dgps4-cache\\release\\ps4-fake-pkg-v2.0_a4local (2,574,950,400 tar bytes in 66 s; 7 files, 2,574,936,406 B)"
+  },
+  "generated_utc": "2026-12-30T14:35:54Z",
+  "helper": "agent-37",
+  "manifest_delta_v1_to_v2": {
+    "added": 48,
+    "added_sample": [
+      "data/ui/font_atlas",
+      "textures/ui/font_atlas/font_atlas_000",
+      "textures/ui/font_atlas/font_atlas_001",
+      "...",
+      "textures/ui/font_atlas/font_atlas_045",
+      "textures/ui/font_atlas/font_atlas_046"
+    ],
+    "changed_meta_only": [
+      "audio/se/eve_end09_se_noise",
+      "audio/se/footstep_outside",
+      "audio/se/t_prerender_painful",
+      "audio/se/texttype_soul"
+    ],
+    "changed_records": 511,
+    "changed_sha256": [
+      "data/config/boot_config",
+      "data/config/input_map",
+      "data/config/replay_version",
+      "data/config/save_schema"
+    ],
+    "offset_only_changed": 503,
+    "pack_entry_counts_v2": {
+      "audio": 6,
+      "audio_bgm": 31,
+      "audio_se": 144,
+      "audio_voice": 709,
+      "core": 6,
+      "data": 371,
+      "fonts": 15,
+      "misc": 89,
+      "textures": 1047,
+      "ui": 178
+    },
+    "removed": 0,
+    "v1_entries": 2633,
+    "v2_entries": 2681
+  },
+  "manifest_validation": {
+    "command": "python tools\\ps4\\validate_asset_manifest.py build\\assets\\bundle_uniform720\\manifest.json --root build\\assets\\bundle_uniform720 --verify-payloads",
+    "exit_code": 0,
+    "observed_duration_seconds": 18,
+    "output": "OK build\\assets\\bundle_uniform720\\manifest.json: schema=dg.asset-manifest/1 packs=10 entries=2681 pack_bytes=2444803422 validator=jsonschema+draft2020-12 root_checked=build\\assets\\bundle_uniform720 payloads=verified",
+    "payloads": "verified",
+    "validator_mode": "jsonschema+draft2020-12"
+  },
+  "owner_branch": {
+    "analysis_bundle_v2_files": {
+      "SHA256SUMS": {
+        "bytes": 8165,
+        "sha256": "294a0307752bc906f81f00baae9dc53af5aa7ec97d5867aa44f56832cffcc9c8"
+      },
+      "bundle_lock.json": {
+        "bytes": 21630,
+        "sha256": "f5ca5af289f41f8de6fe01d42ed9aab4cc57afa0f137ca62e98798b58aaf6e43"
+      },
+      "manifest.json": {
+        "bytes": 1131680,
+        "sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953"
+      },
+      "reference.json": {
+        "bytes": 1259,
+        "sha256": "11333767ea300b7153ba3d2e4272a03c6361a99ac2940fad1591114e7036c85c"
+      },
+      "sha256_index.json": {
+        "bytes": 15061,
+        "sha256": "aa97b981106b203aed1f30e4fca42e9a9d2f28d864cab768aa591726f31b40e6"
+      }
+    },
+    "branch": "origin/agent-4/p30",
+    "commit": "744040a64907f18900d57cb252c30f858677607b"
+  },
+  "owner_rehearsal_precheck": {
+    "label": "NOT A PUBLISHED RELEASE - pre-check of agent-4 local full-mode rehearsal only",
+    "pkg": {
+      "bytes": 2574843904,
+      "magic": "7f434e54",
+      "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+      "sha256": "6affea0b2ad9ea40ef65b29a68c85f65eee25de7d82feae78d22929f3956a4e9"
+    },
+    "release_manifest_generated_utc": "2026-12-30T14:10:38Z",
+    "release_manifest_metadata_files": [
+      {
+        "bytes": 82308,
+        "name": "package-report.json",
+        "sha256": "83da77b90ea154c6a9dc1141bed5cb3fceac6d9a2f2f36bc16a30b6897f55383"
+      },
+      {
+        "bytes": 2559,
+        "name": "build-info.txt",
+        "sha256": "0ad7ac9feef218f07337fbd649387a3d2133ded22438b96b02fde0cb5409a899"
+      },
+      {
+        "bytes": 5008,
+        "name": "reproduce.sh",
+        "sha256": "10228b826600f4029b3b5118b315606a170001b0eaf06114c1a9567b78bf1200"
+      }
+    ],
+    "report": {
+      "eboot_bytes": 3142016,
+      "eboot_sha256": "d216d6c6b17733d452c6d4b1b0475fc0d4c38d7cee9912b00e131af7b129a148",
+      "elf_bytes": 4212768,
+      "elf_sha256": "796913c1cd43c978765925d1bd8e4a6f176817a3401493d58fce56aed5aca92c",
+      "mode": "full",
+      "pkg_extract_checked": 106,
+      "pkg_extract_matched": 106,
+      "pkg_validate_fail": 0,
+      "pkg_validate_ok": 28,
+      "reference_file_sha256": "11333767ea300b7153ba3d2e4272a03c6361a99ac2940fad1591114e7036c85c",
+      "reference_kind": "versioned-reference-json",
+      "reference_label": "bundle-uniform720-v2",
+      "reference_verified": true,
+      "status": "ok"
+    },
+    "report_generated_utc": "2026-12-30T14:07:35Z",
+    "source": "C:\\dgps4-cache\\package_rehearsal\\out on agent-4",
+    "split": {
+      "chunk_bytes": 1992294400,
+      "joined_bytes": 2574843904,
+      "joined_sha256": "6affea0b2ad9ea40ef65b29a68c85f65eee25de7d82feae78d22929f3956a4e9",
+      "manifest_sha256": "cf3edb5fd699f0c84fdb54c9565160c07355af13b74215886201d7afc835a2c0",
+      "part_count": 2,
+      "parts": [
+        {
+          "actual_bytes": 1992294400,
+          "actual_sha256": "8e30ff38da48955061159596f3879112375b05d4828d569b51bd6c6c3095e8f0",
+          "manifest_bytes": 1992294400,
+          "manifest_sha256": "8e30ff38da48955061159596f3879112375b05d4828d569b51bd6c6c3095e8f0",
+          "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg.part-aa"
+        },
+        {
+          "actual_bytes": 582549504,
+          "actual_sha256": "350c8e502de3b97ac7fa7afdcfa03963dc60fd993e03d5a49d05733a715f1aa7",
+          "manifest_bytes": 582549504,
+          "manifest_sha256": "350c8e502de3b97ac7fa7afdcfa03963dc60fd993e03d5a49d05733a715f1aa7",
+          "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg.part-ab"
+        }
+      ]
+    },
+    "verifier_counts": {
+      "failed": 0,
+      "passed": 173,
+      "total": 173
+    },
+    "verifier_mode": "release",
+    "verifier_ok": true
+  },
+  "p84_overlay": {
+    "bytes": 509100,
+    "command": "python tools\\assets\\bundle_v2_plan.py --emit-overlay build\\assets\\v2_overlay",
+    "entries": 890,
+    "expected_sha256": "002a1f52d32f5721a4206d771f04b0b3eaff4c8e80314a74d294c9319fc34d2e",
+    "loop_true": 37,
+    "matches_p84_anchor": true,
+    "sha256": "002a1f52d32f5721a4206d771f04b0b3eaff4c8e80314a74d294c9319fc34d2e"
+  },
+  "p85_verifier_reference_only": {
+    "command": "python verify_p30_release.py --reference-dir build\\owner_ref_744040a --expected-label bundle-uniform720-v2 --expected-bundle-packs 10 --expected-bundle-entries 2681 --expected-bundle-loose 85 --expected-bundle-pack-bytes 2444803422 --expected-bundle-loose-bytes 118386369 --expected-bundle-total-bytes 2563189791 --json-out ... --verbose",
+    "counts": {
+      "failed": 0,
+      "passed": 43,
+      "total": 43
+    },
+    "errors": [],
+    "mode": "reference",
+    "ok": true,
+    "raw_result_copy": "analysis/ps4/p30_agent37_reference_verify.json",
+    "target": "metadata files extracted from origin/agent-4/p30:analysis/bundle_v2 at 744040a (byte-identical to git blobs)",
+    "tool": "tools/ps4/release_gate/verify_p30_release.py (from origin/agent-23/help-p85 e0b24da, run from temp copy)",
+    "warnings": []
+  },
+  "reference_metadata": {
+    "agent37_reference_files": {
+      "SHA256SUMS": {
+        "bytes": 8165,
+        "sha256": "294a0307752bc906f81f00baae9dc53af5aa7ec97d5867aa44f56832cffcc9c8"
+      },
+      "bundle_lock.json": {
+        "bytes": 21630,
+        "sha256": "f5ca5af289f41f8de6fe01d42ed9aab4cc57afa0f137ca62e98798b58aaf6e43"
+      },
+      "manifest.json": {
+        "bytes": 1131680,
+        "sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953"
+      },
+      "reference.json": {
+        "bytes": 1282,
+        "sha256": "fabb934fc21ce70f5f6c93f6896d2b380a3f9bcb8b9bc5b1659f9bddb8b06bd8"
+      },
+      "sha256_index.json": {
+        "bytes": 15061,
+        "sha256": "aa97b981106b203aed1f30e4fca42e9a9d2f28d864cab768aa591726f31b40e6"
+      }
+    },
+    "agent37_reference_json_sha256": "fabb934fc21ce70f5f6c93f6896d2b380a3f9bcb8b9bc5b1659f9bddb8b06bd8",
+    "create_command": "python scripts\\ps4\\bundle_reference.py create --bundle-dir build\\assets\\bundle_uniform720 --out build\\assets\\bundle_reference_v2_agent37 --label bundle-uniform720-v2 --generated-utc 2026-01-01T00:00:00Z --json",
+    "create_exit_code": 0,
+    "created_dir": "C:\\dgps4-a37\\work\\w30\\build\\assets\\bundle_reference_v2_agent37",
+    "four_metadata_files_identical": true,
+    "note": "reference.json is not host-independent: validator_line embeds the absolute bundle path and validator mode ('builtin-only' on agent-4 before jsonschema install; 'jsonschema+draft2020-12' on agent-37). The four metadata blobs are byte-identical. Keep owner commit 744040a analysis/bundle_v2 (reference.json sha 11333767...) as canonical; do not commit a competing analysis/bundle_v2.",
+    "observed_duration_seconds": 36,
+    "owner_744040a_reference_files": {
+      "SHA256SUMS": {
+        "bytes": 8165,
+        "sha256": "294a0307752bc906f81f00baae9dc53af5aa7ec97d5867aa44f56832cffcc9c8"
+      },
+      "bundle_lock.json": {
+        "bytes": 21630,
+        "sha256": "f5ca5af289f41f8de6fe01d42ed9aab4cc57afa0f137ca62e98798b58aaf6e43"
+      },
+      "manifest.json": {
+        "bytes": 1131680,
+        "sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953"
+      },
+      "reference.json": {
+        "bytes": 1259,
+        "sha256": "11333767ea300b7153ba3d2e4272a03c6361a99ac2940fad1591114e7036c85c"
+      },
+      "sha256_index.json": {
+        "bytes": 15061,
+        "sha256": "aa97b981106b203aed1f30e4fca42e9a9d2f28d864cab768aa591726f31b40e6"
+      }
+    },
+    "owner_reference_json_sha256": "11333767ea300b7153ba3d2e4272a03c6361a99ac2940fad1591114e7036c85c",
+    "reference_json_diff_fields": {
+      "validator_line": {
+        "agent37_rebuild": "OK C:\\dgps4-a37\\work\\w30\\build\\assets\\bundle_uniform720\\manifest.json: schema=dg.asset-manifest/1 packs=10 entries=2681 pack_bytes=2444803422 validator=jsonschema+draft2020-12 root_checked=C:\\dgps4-a37\\work\\w30\\build\\assets\\bundle_uniform720 payloads=verified",
+        "owner_744040a": "OK C:\\dgps4-a4\\repo\\build\\assets\\bundle_uniform720\\manifest.json: schema=dg.asset-manifest/1 packs=10 entries=2681 pack_bytes=2444803422 validator=builtin-only root_checked=C:\\dgps4-a4\\repo\\build\\assets\\bundle_uniform720 payloads=verified"
+      }
+    }
+  },
+  "schema": "dg.ps4-p30-helper-evidence/1",
+  "scope": "independent real bundle v2 rebuild + x13 atlas re-bake + versioned reference comparison + p30 pre-release verification",
+  "scratch_branch": "helper-37/p30-scratch (local only, not pushed)",
+  "scratch_head_commit": "343531e4f7e88cc11d19eca7821993154a391b59",
+  "scratch_merged_prerequisites": {
+    "agent-31/p66": "3cef87212ba3789496efa2f8ed0afff81c927991",
+    "agent-46/p84": "9d7bd1046979198cdb2e4686ef6be3710148953b"
+  },
+  "scratch_worktree": "C:\\dgps4-a37\\work\\w30",
+  "task": "p30",
+  "v1_release_input": {
+    "dir": "C:\\dgps4-cache\\release\\bundle-uniform720-v1",
+    "file_count": 102,
+    "manifest_sha256": "2e4720f653ec92861d2d9f07afed606812882a5b48cb08c47b95482b79afd4c8",
+    "origin_note": "published real bundle-uniform720-v1 release assets copied from agent-4 cache (flat GitHub release asset layout)",
+    "sha256sums_entries_checked": 96,
+    "sha256sums_mapping": "packs/<name>.dgpack -> <name>.dgpack; video/<name>.mp4 -> <name>.mp4; manifest.json -> manifest.json",
+    "sha256sums_mismatches": 0,
+    "total_bytes": 2544510426
+  },
+  "x13_font_atlas_rebake": {
+    "all_ok": true,
+    "check_command": "python tools\\assets\\bake_font_atlas.py --check --json",
+    "check_compared_files": 51,
+    "check_mismatch_count": 0,
+    "check_ok": true,
+    "command": "python tools\\assets\\bake_font_atlas.py --json",
+    "committed_files_match": true,
+    "coverage": {
+      "bytes": 51827,
+      "sha256": "be1c8e82bc13f62fe4b24d144737957aa2ecc756b9d547c41917e9e662be45aa"
+    },
+    "faces_baked": 15,
+    "faces_selected": 17,
+    "faces_unbaked": [
+      "noto_emoji",
+      "noto_serif_tibetan"
+    ],
+    "fragment": {
+      "bytes": 32509,
+      "sha256": "6790d7488b66bc095031d5c0ebeacb352ae0d770aaae9a91664694d0da7d9aa8"
+    },
+    "glyph_records": 92157,
+    "kerning_pairs": 11595,
+    "manifest": {
+      "bytes": 4096679,
+      "sha256": "85f200d7a74f738e80521fa01b5c737e90313b645600d1e8cbf8f94a0a818a7f"
+    },
+    "nonempty_glyphs": 92011,
+    "ok": true,
+    "page_bytes": 49283072,
+    "page_size": 1024,
+    "pages": 47,
+    "pages_dir": "C:\\dgps4-cache\\analysis\\fonts\\atlas",
+    "pages_files_on_disk": 47,
+    "pixel_format": "r8",
+    "rebake_pages_sha256_vs_agent4_synced_pages": "48/48 identical (47 pages + atlas manifest compared via Get-FileHash)",
+    "size_records": 145,
+    "toolchain": {
+      "fonttools": "4.69.1",
+      "freetype": "2.13.2"
+    },
+    "unexplained_misses": 0
+  }
+}

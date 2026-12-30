@@ -1,0 +1,524 @@
+{
+  "schema": "dg.ps4-release-pipeline-preflight/1",
+  "task": "p85",
+  "helper": "agent-57",
+  "slice": "S7 p84/p66 release-pipeline fixture preflight",
+  "generated_utc": "2026-12-30T13:42:51Z",
+  "base": {
+    "main_commit": "1a767a9f540716248a88ca96141c12643216caa7",
+    "branches": {
+      "p66": {
+        "ref": "origin/agent-31/p66",
+        "commit": "3cef87212ba3789496efa2f8ed0afff81c927991",
+        "subject": "p66: PKG v2 packaging tooling - split-release harness, versioned bundle-v2 reference, extra staging, reproduce generator, tests + docs",
+        "merged_into_preflight_worktree": true
+      },
+      "p84": {
+        "ref": "origin/agent-46/p84",
+        "commit": "9d7bd1046979198cdb2e4686ef6be3710148953b",
+        "subject": "p84: bundle v2 plan, verifier, delta analysis, projections and p30/p66 handoff",
+        "merged_into_preflight_worktree": true
+      }
+    },
+    "integration_worktree_commit": "1a32499a2ceb8e840c2ea9cd5efd0725bb89c281",
+    "merge_result": "clean; both merges applied without conflicts on main 1a767a9",
+    "ancestor_checks": {
+      "p66_in_preflight_head": true,
+      "p84_in_preflight_head": true
+    },
+    "note": "The preflight worktree commit is a local temporary merge used only for execution; it is not pushed to main or to the helper branch. The helper branch carries only this evidence JSON and reports/helpers/p85-agent-57.md on top of main 1a767a9."
+  },
+  "environment": {
+    "host": "agent-57 (Windows RDP)",
+    "python": "3.12.10",
+    "cmake": "3.31.6",
+    "llvm_clang_lld": "20.1.8",
+    "openorbis_version": "v0.5.4",
+    "openorbis_asset": "toolchain-llvm-18.tar.gz",
+    "openorbis_archive_bytes": 158688666,
+    "openorbis_archive_sha256": "3c7cd5bb593ca74fa1c13fd59f3938dc0fc07985167f7275063019e63abe4526",
+    "pkgtool": "PkgTool (c) 2020 Maxton / LibOrbisPkg 0.2.231.0 / PkgTool 0.2.231.0",
+    "dotnet": "DOTNET_ROLL_FORWARD=Major, DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1",
+    "shell": "Git Bash (MINGW64) on Windows",
+    "original_cache_present": false,
+    "note": "No C:\\dgps4-cache original payload cache existed on agent-57 at run time. All pipeline runs used the synthetic committed x12 fixture bundle only; no original game data and no real 2.5 GiB bundle payloads were read or written."
+  },
+  "verdict": {
+    "status": "PREFLIGHT_PASS_REAL_V2_RELEASE_PENDING",
+    "summary": "p84 bundle-v2 planner/verifier and p66 packaging/release-split tooling merge cleanly on main 1a767a9 and pass unit tests plus fixture-mode, full-mode-versioned-reference, split verify/join, reproduce replay and tamper-negative preflight on agent-57. This validates the p30 release toolchain at synthetic fixture scale only; the real wave-5 runtime ELF, real bundle-uniform720-v2 payloads and full-mode PKG v2 have NOT been built or published yet (p28/p29/p30 in progress), so final artifact hash/console gates remain PENDING.",
+    "pipeline_preflight_passed": true,
+    "real_v2_bundle_built_here": false,
+    "real_v2_pkg_built_here": false,
+    "final_release_gate_status": "PENDING (p30 real bundle v2 + final ELF + full-mode PKG v2 not yet produced on main 1a767a9; no PS4 hardware)",
+    "blockers": [
+      "p30 real bundle-uniform720-v2 payload rebuild (~2.56 GB) requires a cache VM with x01-x11 payload caches and x13 font-atlas cache pages; not present on agent-57.",
+      "Final wave-5 runtime ELF depends on p28/p29 and is not yet on main 1a767a9.",
+      "Full-mode PKG v2 with the real bundle and final ELF, split release parts, SHA256SUMS and p30 report are not yet published.",
+      "No physical PS4 hardware is available; all 12 hardware sign-off gates remain PENDING, never PASS."
+    ]
+  },
+  "checks": [
+    {
+      "id": "p66-unit-release-split",
+      "status": "PASS",
+      "command": "python tests/ps4/test_release_split.py",
+      "result": "Ran 17 tests in 1.307s; OK",
+      "exit_code": 0
+    },
+    {
+      "id": "p66-unit-bundle-reference",
+      "status": "PASS",
+      "command": "python tests/ps4/test_bundle_reference.py",
+      "result": "Ran 15 tests in 4.321s; OK",
+      "exit_code": 0
+    },
+    {
+      "id": "p84-bundle-v2-plan-check",
+      "status": "PASS",
+      "command": "python tools/assets/bundle_v2_plan.py --check",
+      "result": "bundle_v2_plan: OK; committed artifacts byte-identical",
+      "exit_code": 0,
+      "details": {
+        "status_line": "PLAN_ONLY_NO_PAYLOAD_BUILD_ON_THIS_VM",
+        "baseline_manifest_bytes": 1111625,
+        "baseline_entries": 2633,
+        "baseline_packs": 10,
+        "baseline_layouts_match": "10/10",
+        "v1_totals_bytes": {
+          "pack": 2424889454,
+          "loose": 118386369,
+          "total": 2543275823,
+          "headroom": 141078737
+        },
+        "delta": {
+          "additions": 48,
+          "updates": 4,
+          "meta_patches": 4,
+          "removals": 0,
+          "entries_before": 2633,
+          "entries_after": 2681
+        },
+        "v2_anchored_totals_bytes": {
+          "pack": 2444803422,
+          "loose": 118386369,
+          "total": 2563189791,
+          "delta": 19913968,
+          "headroom": 121164769,
+          "budget_fraction": 95.4863
+        },
+        "v2_rule_only_bounds_bytes": {
+          "min_total": 2544399391,
+          "max_total": 2588753951,
+          "min_headroom": 95600609
+        },
+        "overlay": {
+          "bytes": 509100,
+          "sha256": "002a1f52d32f5721a4206d771f04b0b3eaff4c8e80314a74d294c9319fc34d2e",
+          "loop_true": 37
+        },
+        "plan_json": {
+          "path": "analysis/bundle/bundle_v2_plan.json",
+          "bytes": 117860,
+          "sha256": "06f64f63963a9d0bfd77cb6f24a0fc4b9fefc2c0acc018b3b79ea8ba17089023"
+        },
+        "plan_markdown": {
+          "path": "docs/assets/bundle_v2_plan.md",
+          "bytes": 40642,
+          "sha256": "2f5ebcd50a40b5a8f457936c5f5df53108f0c363f7bb4d94abda50a2c7bcdef1"
+        }
+      }
+    },
+    {
+      "id": "fixture-mode-full-wrapper",
+      "status": "PASS",
+      "command": "OO_PS4_TOOLCHAIN=<openorbis-v0.5.4> PS4_PACKAGE_MODE=fixture PS4_PACKAGE_DRY_RUN=0 PS4_SPLIT_RELEASE=1 PS4_SPLIT_CHUNK_BYTES=3000000 PS4_SHADER_DIR=<synthetic-shaders> PS4_PREPARED_MOVIES_MANIFEST=<synthetic-manifest> PS4_EXTRA_FILES='<extra_movie.bin>\\tmovies/extra_movie.bin' DOTNET_ROLL_FORWARD=Major bash scripts/ps4/ci/build-ps4-full-package.sh",
+      "result": "exit 0; mode=fixture; 28 pkg_validate checks OK; extract hashes verified; split release verified; checksums written",
+      "exit_code": 0,
+      "log": {
+        "file": "fixture-run.log (kept on agent-57 at C:/Users/RDP/AppData/Local/Temp/opencode/p85-slice/fixture-run.log, not committed)",
+        "bytes": 26411,
+        "sha256": "a047e87ae801766664e3a631ae9e197109385502f901fa8cef79634986c14b74"
+      }
+    },
+    {
+      "id": "full-mode-versioned-reference-wrapper",
+      "status": "PASS",
+      "command": "python scripts/ps4/ci/make_fixture_bundle.py --out <bundle> --json; python scripts/ps4/bundle_reference.py create --bundle-dir <bundle> --out <ref> --label fixture-v2-pipeline-test --generated-utc 2026-01-01T00:00:00Z; python scripts/ps4/bundle_reference.py verify --reference-dir <ref>; PS4_PACKAGE_MODE=full PS4_BUNDLE_DIR=<bundle> PS4_REFERENCE_DIR=<ref> PS4_SPLIT_RELEASE=1 PS4_SHADER_DIR=<synthetic-shaders> PS4_PREPARED_MOVIES_MANIFEST=<synthetic-manifest> PS4_EXTRA_FILES='<extra_movie.bin>\\tmovies/extra_movie.bin' bash scripts/ps4/ci/build-ps4-full-package.sh",
+      "result": "exit 0; status=ok mode=full; reference_verified=true reference_kind=versioned-reference-json; pkg_validate 28 OK / 0 FAIL; pkg_extract 19/19; split release verified; checksums written",
+      "exit_code": 0,
+      "log": {
+        "file": "fullmode-run.log (kept on agent-57 at C:/Users/RDP/AppData/Local/Temp/opencode/p85-slice/fullmode-run.log, not committed)",
+        "bytes": 26199,
+        "sha256": "e37875861f618f5cba11e9273ac1d9222d5307f0148acd79835160f814a9f993"
+      }
+    },
+    {
+      "id": "reproduce-sh-full-mode-replay",
+      "status": "PASS",
+      "command": "PS4_OUT_DIR=<fresh-out> PS4_BUILD_ROOT=<fresh-build> PS4_BUNDLE_DIR=<bundle> bash <out-full>/reproduce.sh",
+      "result": "exit 0; status=ok mode=full; reference_verified=true; pkg_validate 28 OK / 0 FAIL; extract 19/19; release_split verify OK",
+      "exit_code": 0,
+      "deterministic_fields_identical_to_first_run": true,
+      "expected_timestamp_dependent_difference": "PKG sha256 differs (2a31ef31... first run vs e121e4dd... replay) because create-gp4/PkgTool embed volume_ts/PUBTOOLINFO c_date; bundle manifest/counts/totals, ELF hash, staging/extract counts, pkg_validate 28/0 and split part count are identical.",
+      "log": {
+        "file": "reproduce-replay.log (kept on agent-57 at C:/Users/RDP/AppData/Local/Temp/opencode/p85-slice/reproduce-replay.log, not committed)",
+        "bytes": 26553,
+        "sha256": "a7c050c0bfe5f79f74742c3c775967b99901b2dca2a5ef37a49d06ead7ddbf70"
+      }
+    },
+    {
+      "id": "release-split-independent-verify-and-join",
+      "status": "PASS",
+      "command": "python scripts/ps4/release_split.py verify --release-dir <out-full>/release --full-pkg <out-full>/IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg; python scripts/ps4/release_split.py join --release-dir <out-full>/release --out <join>/joined.pkg",
+      "result": "verify exit 0 (parts=3, joined_sha256 == full PKG sha256 2a31ef31...); join exit 0, joined bytes=6619136 sha256 identical to original PKG",
+      "exit_code": 0,
+      "joined_sha256": "2a31ef3175a7eb13ec1d02150f9fd710eb0a75350993dd6ff851c1149c0d312e"
+    },
+    {
+      "id": "release-split-tamper-negative",
+      "status": "PASS",
+      "command": "copy release; flip 1 byte at offset 100 of *.pkg.part-ab; python scripts/ps4/release_split.py verify --release-dir <tampered> --full-pkg <pkg>; python scripts/ps4/release_split.py join --release-dir <tampered> --out <x>",
+      "result": "verify exit 1 with 'release part ...part-ab sha256 67810c61... != manifest 2ad735af...'; join exit 1 with same hash mismatch error",
+      "exit_code": 1,
+      "error": "release-split: error: release part IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg.part-ab sha256 67810c61a0979dd3eeb24542ec7559ec8f01480efdfb26e2964c825d69406b16 != manifest 2ad735af420464ebec6053a8b32a45417cc0095be13f708a8bcf2a711fabe211"
+    }
+  ],
+  "fixture_bundle": {
+    "script": "scripts/ps4/ci/make_fixture_bundle.py --out <bundle> --json",
+    "build_id": "ps4-fixture-bundle-v1",
+    "packs": 9,
+    "entries": 18,
+    "packed_entries": 17,
+    "loose_entries": 1,
+    "pack_bytes": 16494,
+    "loose_bytes": 1503,
+    "total_bytes": 17997,
+    "budget_bytes": 2684354560,
+    "manifest": {
+      "bytes": 8269,
+      "sha256": "0d811c69aea707ebce8568f771b600eef8ad0fc1ae6f1b67500663cbec3725ca"
+    },
+    "bundle_lock": {
+      "bytes": 8130,
+      "sha256": "82330a031ba56e8a77ad62207e47eb7f7fa34cb269ea34683ac4a1314a793163"
+    },
+    "sha256_index": {
+      "bytes": 1819,
+      "sha256": "bfa802aa6a28f25d193d6234a2632e2c19611390bb35694a817b2baa1060bcef"
+    },
+    "SHA256SUMS": {
+      "bytes": 937,
+      "sha256": "10d3d134a2cf49e4b27fe03a9eda416991726e16d38a19d008d3fb3b4a8cb8e7"
+    },
+    "synthetic_note": "Committed synthetic x12 fixture only (17,997 B); NOT game data and NOT a shippable bundle."
+  },
+  "synthetic_extra_inputs": {
+    "note": "Plain-text synthetic test fixtures only; NOT real GNM shaders or real prepared-movie manifests.",
+    "files": [
+      {
+        "stage_path": "assets/shaders/dg_ui2d.frag.sb",
+        "bytes": 51,
+        "sha256": "db97bd981b220a622f051bf0ac69069abf9d8dd29ee83a1680443a68b5edf25c",
+        "kind": "shader"
+      },
+      {
+        "stage_path": "assets/shaders/dg_ui2d.vert.sb",
+        "bytes": 56,
+        "sha256": "6455f6529cc1433868b426860b5dcc63e3490704fd9c7726532dbce14011267a",
+        "kind": "shader"
+      },
+      {
+        "stage_path": "assets/prepared_movies_manifest.json",
+        "bytes": 77,
+        "sha256": "16268d270e70555c4e68246651d670d0d1db12daf59db0228ba447c8488a4f8b",
+        "kind": "extra"
+      },
+      {
+        "stage_path": "movies/extra_movie.bin",
+        "bytes": 33,
+        "sha256": "70cef5d89e45706e4aef2b0051d2e4120258f26a3db4dab68a216836231bbc8f",
+        "kind": "extra"
+      }
+    ]
+  },
+  "runs": {
+    "fixture_mode": {
+      "mode": "fixture",
+      "status": "ok",
+      "generated_utc": "2026-12-30T13:39:23Z",
+      "reference_verified": false,
+      "staging_files": 21,
+      "staging_total_bytes": 3281832,
+      "extra_asset_file_count": 4,
+      "extra_asset_total_bytes": 217,
+      "pkg_validate": {
+        "ok_checks": 28,
+        "fail_checks": 0,
+        "ok_types": {
+          "Hash": 25,
+          "Limit": 1,
+          "Signature": 2
+        }
+      },
+      "pkg_extract": {
+        "checked_files": 19,
+        "matched_files": 19
+      },
+      "pkg_listentries": 14,
+      "pkg": {
+        "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+        "bytes": 6619136,
+        "sha256": "d282b4ea3ab95497dbafb812224588f8c270a6531ee56310cde84877e5a986eb",
+        "magic": "7f434e54"
+      },
+      "app": {
+        "elf": {
+          "bytes": 4051960,
+          "sha256": "71471b857c6079d3b1ba3669a68dfb1943b8d10cd369888d716468bd12470826",
+          "magic": "7f454c46"
+        },
+        "eboot": {
+          "bytes": 3008144,
+          "sha256": "ab56ed5d07230db8a1b8fdefdc1636c8d3a01c35e294219ef75e1ecc86bdc934",
+          "magic": "4f153d1d"
+        },
+        "fself": "created-from-elf"
+      },
+      "split_parts": [
+        {
+          "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg.part-aa",
+          "bytes": 3000000
+        },
+        {
+          "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg.part-ab",
+          "bytes": 3000000
+        },
+        {
+          "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg.part-ac",
+          "bytes": 619136
+        }
+      ],
+      "note": "Synthetic fixture evidence only; the compiled fixture ELF is the existing main-tree shell target, not the final wave-5 runtime."
+    },
+    "full_mode_versioned_reference": {
+      "mode": "full",
+      "status": "ok",
+      "generated_utc": "2026-12-30T13:40:01Z",
+      "bundle_reference": {
+        "label": "fixture-v2-pipeline-test",
+        "schema": "dg.ps4-bundle-reference/1",
+        "reference_json": {
+          "bytes": 1279,
+          "sha256": "910e7184dfa35bacc10f68199b8657e550470b0a249f5fe0d7c29344865eeb26"
+        },
+        "reference_kind": "versioned-reference-json",
+        "reference_verified": true,
+        "allow_nonreference": false,
+        "create_exit_code": 0,
+        "verify_exit_code": 0
+      },
+      "staging_files": 21,
+      "staging_total_bytes": 3281832,
+      "extra_asset_file_count": 4,
+      "extra_asset_total_bytes": 217,
+      "pkg_validate": {
+        "ok_checks": 28,
+        "fail_checks": 0,
+        "ok_types": {
+          "Hash": 25,
+          "Limit": 1,
+          "Signature": 2
+        }
+      },
+      "pkg_extract": {
+        "checked_files": 19,
+        "matched_files": 19
+      },
+      "pkg_listentries": 14,
+      "pkg": {
+        "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+        "bytes": 6619136,
+        "sha256": "2a31ef3175a7eb13ec1d02150f9fd710eb0a75350993dd6ff851c1149c0d312e",
+        "magic": "7f434e54"
+      },
+      "app": {
+        "elf": {
+          "bytes": 4051960,
+          "sha256": "71471b857c6079d3b1ba3669a68dfb1943b8d10cd369888d716468bd12470826",
+          "magic": "7f454c46"
+        },
+        "eboot": {
+          "bytes": 3008144,
+          "sha256": "570531a08b089f52b14c1a89f1476c601b23bafd9e453ba9d42605f7e2f864d4",
+          "magic": "4f153d1d"
+        },
+        "fself": "created-from-elf"
+      },
+      "metadata": {
+        "content_id": "IV0000-DGOD00001_00-DRUNKENGODDESS00",
+        "title_id": "DGOD00001",
+        "title": "Drunken Goddess Reflux",
+        "version": "1.00",
+        "category": "gd",
+        "app_type": 1
+      },
+      "release_dir": {
+        "release_manifest": {
+          "bytes": 1929,
+          "sha256": "67d8e55e81cfdef1ff5bf77927c062d2a7b4394df17a0ac31b13244ad0319ab5"
+        },
+        "SHA256SUMS.txt": {
+          "bytes": 912,
+          "sha256": "587fe0b30e27e02c8a5e50ee3c1d2f0d8292d25e9a5c979e280b382126a86219"
+        },
+        "package_report": {
+          "bytes": 20887,
+          "sha256": "e830369c08b501ddfe45776db800f59ca6e137ec8003391a5c65185c4c860403"
+        },
+        "build_info": {
+          "bytes": 2866,
+          "sha256": "bb663a222f1906ed1ac933dbb9ae8719aa701da451278951011e0c933c13c93a"
+        },
+        "reproduce_sh": {
+          "bytes": 5565,
+          "sha256": "c50637e1f69ec342a1aa4b6859350ac5510c60a3d1f5da904506193e8c4ff322"
+        },
+        "parts": [
+          {
+            "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg.part-aa",
+            "bytes": 3000000,
+            "sha256": "235f434dfb65f0b90730e04e67bfe3be5635c3e4f8fa62273842788539d46f1f"
+          },
+          {
+            "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg.part-ab",
+            "bytes": 3000000,
+            "sha256": "2ad735af420464ebec6053a8b32a45417cc0095be13f708a8bcf2a711fabe211"
+          },
+          {
+            "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg.part-ac",
+            "bytes": 619136,
+            "sha256": "45b2910c5f378b731f68e0bfe68d0b772e1152bfa59dfeb20d96d62de82aafef"
+          }
+        ]
+      },
+      "note": "Synthetic fixture evidence only; validates the full-mode versioned-reference path that p30 must run with the real bundle v2 and final ELF."
+    },
+    "reproduce_replay": {
+      "mode": "full",
+      "status": "ok",
+      "generated_utc": "2026-12-30T13:40:49Z",
+      "reference_verified": true,
+      "pkg_validate": {
+        "ok_checks": 28,
+        "fail_checks": 0
+      },
+      "pkg_extract": {
+        "checked_files": 19,
+        "matched_files": 19
+      },
+      "pkg": {
+        "bytes": 6619136,
+        "sha256": "e121e4ddc01e6de51ec5e60f0ace2a742b50e81823f20077da06df85a8f0fe34"
+      },
+      "split_verify_exit_code": 0,
+      "split_parts": 3,
+      "deterministic_checks": {
+        "bundle_manifest_sha256": "0d811c69aea707ebce8568f771b600eef8ad0fc1ae6f1b67500663cbec3725ca",
+        "bundle_build_id": "ps4-fixture-bundle-v1",
+        "bundle_packs": 9,
+        "bundle_entries": 18,
+        "bundle_loose_entries": 1,
+        "bundle_total_bytes": 17997,
+        "elf_sha256": "71471b857c6079d3b1ba3669a68dfb1943b8d10cd369888d716468bd12470826",
+        "all_match_first_run": true
+      }
+    }
+  },
+  "findings": [
+    {
+      "id": "REPORT-JSON-PATH-DRIFT",
+      "severity": "doc-contract-drift",
+      "status": "OPEN_FOR_P30_P66_DOC_FIX",
+      "summary": "docs/ps4/packaging.md section 9.6 step 4 (p66 branch) names package-report.json fields as top-level keys (reference_verified, reference_kind, reference_label, pkg_validate.fail_checks/ok_checks, pkg_extract.matched_files/checked_files). The actual report schema dg.ps4-package-report/1 nests them under bundle.reference, validation and package. p30/p66 verification snippets must use the real paths below.",
+      "observed_report_schema": "dg.ps4-package-report/1",
+      "actual_paths": {
+        "status": "status",
+        "mode": "mode",
+        "dry_run": "dry_run",
+        "bundle_reference_verified": "bundle.reference.reference_verified",
+        "bundle_reference_kind": "bundle.reference.reference_kind",
+        "bundle_reference_label": "bundle.reference.reference_label",
+        "bundle_reference_file_sha256": "bundle.reference.reference_meta.reference_file_sha256",
+        "validation_reference_verified": "validation.reference_verified",
+        "pkg_validate_ok_checks": "validation.pkg_validate.ok_checks",
+        "pkg_validate_fail_checks": "validation.pkg_validate.fail_checks",
+        "pkg_validate_ok_types": "validation.pkg_validate.ok_types",
+        "pkg_extract_checked_files": "validation.pkg_extract.checked_files",
+        "pkg_extract_matched_files": "validation.pkg_extract.matched_files",
+        "pkg_extract_mismatches": "validation.pkg_extract.mismatches",
+        "pkg_listentries_entries": "validation.pkg_listentries.entries",
+        "package_name": "package.name",
+        "package_bytes": "package.bytes",
+        "package_sha256": "package.sha256",
+        "package_magic": "package.magic",
+        "bundle_counts": "bundle.counts",
+        "bundle_totals": "bundle.totals",
+        "staging_files": "staging.file_count",
+        "staging_total_bytes": "staging.total_bytes",
+        "extra_asset_file_count": "staging.extra_asset_file_count",
+        "extra_asset_total_bytes": "staging.extra_asset_total_bytes",
+        "extras": "staging.extras[]",
+        "app_elf_eboot": "app.elf / app.eboot",
+        "metadata": "metadata",
+        "generated_utc": "generated_utc"
+      },
+      "verified_values_first_fullmode_run": {
+        "status": "ok",
+        "mode": "full",
+        "dry_run": false,
+        "validation.reference_verified": true,
+        "bundle.reference.reference_kind": "versioned-reference-json",
+        "bundle.reference.reference_label": "fixture-v2-pipeline-test",
+        "bundle.reference.reference_meta.reference_file_sha256": "910e7184dfa35bacc10f68199b8657e550470b0a249f5fe0d7c29344865eeb26",
+        "validation.pkg_validate.ok_checks": 28,
+        "validation.pkg_validate.fail_checks": 0,
+        "validation.pkg_extract.checked_files": 19,
+        "validation.pkg_extract.matched_files": 19,
+        "package.sha256": "2a31ef3175a7eb13ec1d02150f9fd710eb0a75350993dd6ff851c1149c0d312e",
+        "package.bytes": 6619136
+      },
+      "suggested_doc_replacement_section_9_6_step_4": "4. Verify `package-report.json`: `status == \"ok\"`, `mode == \"full\"`, `validation.reference_verified == true`, `bundle.reference.reference_kind == \"versioned-reference-json\"`, `bundle.reference.reference_label` matches the v2 label (`bundle.reference.reference_meta.reference_file_sha256` equals `analysis/bundle_v2/reference.json` SHA-256), `validation.pkg_validate.ok_checks == 28`, `validation.pkg_validate.fail_checks == 0`, `validation.pkg_extract.matched_files == validation.pkg_extract.checked_files`, and `package.sha256`/`package.bytes` match the built PKG (also recorded in `build-info.txt` and `release/release-manifest.json`).",
+      "suggested_verify_snippet": "python -c \"import json,sys; r=json.load(open(sys.argv[1])); assert r['status']=='ok' and r['mode']=='full'; assert r['validation']['reference_verified'] is True; ref=r['bundle']['reference']; assert ref['reference_kind']=='versioned-reference-json'; assert ref['reference_label']==sys.argv[2]; v=r['validation']; assert v['pkg_validate']['ok_checks']==28 and v['pkg_validate']['fail_checks']==0; assert v['pkg_extract']['matched_files']==v['pkg_extract']['checked_files'] and v['pkg_extract']['checked_files']>0; print(r['package']['name'], r['package']['bytes'], r['package']['sha256'])\" <out>/package-report.json bundle-uniform720-v2"
+    },
+    {
+      "id": "RELEASE-SPLIT-CONTRACT-SOUND",
+      "severity": "info",
+      "status": "VERIFIED",
+      "summary": "release_split.py rejects a 1-byte tamper in part-ab at both verify and join (exit 1, hash mismatch reported against release-manifest.json) and joins valid 3-part release back to byte-identical PKG sha256. Split part sizes strictly below 2 GiB enforced by design/default 1,900 MiB chunk."
+    },
+    {
+      "id": "BUNDLE-V2-PLAN-CONSISTENT",
+      "severity": "info",
+      "status": "VERIFIED",
+      "summary": "bundle_v2_plan.py --check recomputes and byte-matches committed plan JSON/doc, validates v1 metadata (2633 entries/10 packs/2,543,275,823 B), projects v2 anchored total 2,563,189,791 B (2,681 entries, +19,913,968 B, 121,164,769 B headroom; rule-only worst case 2,588,753,951 B still under 2.5 GiB budget), and emits deterministic 37-loop audio overlay sha256 002a1f52.... Real v2 payload pack hashes remain to be measured by p30."
+    }
+  ],
+  "limitations": [
+    "Synthetic fixture-scale preflight only: the bundle is the committed 17,997 B x12 fixture and the extras are plain-text synthetic files, not real GNM .sb shaders or prepared-movie manifests.",
+    "No real bundle-uniform720-v2 payload build was performed here (no C:/dgps4-cache payload caches on agent-57); real v2 pack SHA-256 values and final split part count must come from p30's measured build.",
+    "The compiled ELF in this preflight is the existing main-tree fixture target (4,051,960 B, sha256 71471b85...), not the final wave-5 runtime ELF from p28/p29.",
+    "No PS4 hardware; no console install/launch/frame/audio/video/pad/save run. All hardware sign-off gates remain PENDING.",
+    "Run logs and output trees remain outside git on agent-57 under C:/Users/RDP/AppData/Local/Temp/opencode/p85-slice (only hashes/sizes recorded here); the temporary integration worktree is C:/Users/RDP/AppData/Local/Temp/opencode/p85-wt at local merge commit 1a32499a2ceb8e840c2ea9cd5efd0725bb89c281."
+  ],
+  "handoff": {
+    "owner_agent_2": "Use this JSON as S7 evidence in the p85 final gate; overall preflight PASS, real v2 artifacts PENDING.",
+    "p30_owner_agent_4_and_helper_agent_37": [
+      "Merge order: merge p66 (origin/agent-31/p66 @3cef872) and p84 (origin/agent-46/p84 @9d7bd10) before running p30; both merge cleanly on main 1a767a9 with no conflicts.",
+      "Use the corrected package-report.json paths in findings[REPORT-JSON-PATH-DRIFT] when validating the real PKG v2 run; include the exact report fields/hashes in the p30 report.",
+      "Run bundle_reference.py create --out analysis/bundle_v2 --label bundle-uniform720-v2 then verify before full-mode packaging; set PS4_REFERENCE_DIR to that committed reference dir.",
+      "Run release_split.py verify --full-pkg and join independently on the real release; record full PKG + each part size/sha256 + joined sha256 + reproduce.sh replay result.",
+      "Apply the suggested docs/ps4/packaging.md section 9.6 step 4 correction when p66 lands (or note the corrected paths in the p30 report)."
+    ],
+    "p85_verifier_agents": "Agent-32/19 artifact verifier and agent-23 p30 verifier should expect the report schema paths above and require real v2 release parts/report before marking artifact gates PASS; fixture preflight alone must remain labeled preflight-only."
+  }
+}

@@ -51,8 +51,10 @@ class NegativeControlsTest(unittest.TestCase):
             self.assertEqual(failed, [])
             gaps = {g["id"]: g for g in data["gaps"]}
             self.assertEqual(set(gaps), EXPECTED_GAPS)
+            # p85 integrated p36 (HARDEN-1/2/3): all three original fail-open gaps
+            # must now be observed as closed (found=False) on this tree.
             for gap in gaps.values():
-                self.assertTrue(gap["found"], msg=f"expected gap not observed: {gap['id']}")
+                self.assertFalse(gap["found"], msg=f"gap still open after p36 hardening: {gap['id']}")
             inv = data["inventory"]
             self.assertEqual(inv["real_evidence_manifests_in_repo"], [])
             self.assertEqual(inv["real_run_records_in_repo"], [])
