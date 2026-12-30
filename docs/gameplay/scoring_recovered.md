@@ -27,7 +27,7 @@ presented as recovered.
 | `key_items.json` | `21b4458288c3a0c121668b9f67ad187f0d654e011d92ae7d6fba69e8d8cbc39e` |
 
 The exe checks in `p07_validate.py --exe` verify SHA-256, size, PE image base,
-all 81 `FUNCTION_FINGERPRINTS` entry bytes, and all 14 `EXE_DATA_CHECKS` rodata
+all 88 `FUNCTION_FINGERPRINTS` entry bytes, and all 14 `EXE_DATA_CHECKS` rodata
 ranges directly against the shipping binary.
 
 Helper evidence folded into this deliverable (all on origin, done):
@@ -57,9 +57,9 @@ Latest run result (observed):
 ```text
 [data]     hashes 5/5 PASS
 [vectors]  414/414 PASS units=30
-[dossier]  items 30/30 resolved=16 partial=14 blocked=0 referenced_vectors=414 PASS
+[dossier]  items 30/30 resolved=18 partial=12 blocked=0 referenced_vectors=414 PASS
 [constants] 111/111 PASS
-[exe]      sha256/size + image_base + fingerprints 81/81 + data_checks 14/14 PASS
+[exe]      sha256/size + image_base + fingerprints 88/88 + data_checks 14/14 PASS
 OVERALL PASS
 
 # independent native-exe probe (static + capstone + optional Unicorn emulation)
@@ -160,19 +160,35 @@ key, JP fallback), `OldValue +0x20`, `NewValue +0x24`. `SoulCapacity`,
 
 Vectors: `H4_U04_001..007` (7) + shared U04 vectors (8 total).
 
-### H5 — LP column interpretation (partial; blocker `B_LP_START`)
+### H5 — LP column interpretation (static recovery complete; runtime capture pending `B_RUNTIME_CAPTURE`)
 
-`ApplyLevelRow` `0x144e05e50` copies `row.LP` into both MaxLP (`+0x248`) and current LP
-(`+0x244`); TrickCount clamped `[0,5]`; HandLimit `max(0, ...)`; AlcoholMax
-`max(0, min(rule+0xf8 MaxAlcoholMax or INT_MAX, row.AlcoholMax))`; SoulCapacity/Variety
-raw. Level-up carry adds only the max-LP gain (see H3). Real LP column: rows 1–2 = 0,
-row 3 = 1, …, row 20 = 3.
+`ApplyLevelRow` `0x144e05e50` copies `row.LP` (`row+0x1c`) directly into both MaxLP
+(`+0x248`) and current LP (`+0x244`); TrickCount clamped `[0,5]`; HandLimit
+`max(0, ...)`; AlcoholMax `max(0, min(rule+0xf8 MaxAlcoholMax or INT_MAX,
+row.AlcoholMax))`; SoulCapacity/Variety raw. Level-up carry adds only the max-LP gain
+(see H3). Real LP column: rows 1–2 = 0, row 3 = 1, …, row 20 = 3.
 
-Unresolved: `StartNewGameWithDifficulty` was not decompiled, so whether fresh-save LP
-starts at 0 or a native base constant exists is not confirmed. Next probe: decompile
-`StartNewGameWithDifficulty` and capture LP in a fresh live save.
+Initial LP (`B_LP_START`, recovered by agent-10 from
+`analysis/gameplay/p16_agent10_lp_start_evidence.json`): UFunction exec thunk
+`0x144d2a650` calls `0x144e13350`, which stores difficulty `+0x254` and calls the
+reset/transition core `0x144e106f0`. On a freshly constructed subsystem (ctor
+`0x144d11460` via registration thunk `0x144d0f5c0`: level `+0x24c=1`, XP `+0x250=0`,
+LP `+0x244=0`, MaxLP `+0x248=0`, difficulty `+0x254=0`, `+0x1b4=0`, `+0x3f0=0`,
+`+0x418..+0x41b=0`) the core takes the reset path `0x144e10ca9`: XP = max(0,0) = 0,
+`GetEffectiveTotalXP 0x144e0ad70 -> 0x144e07f00` threshold = 0,
+`CalcLevelForXP 0x144e07fb0(0, difficulty)` = 1 for Normal and Hard (row 1 cumulative
+0 is not > 0; row 2 cumulative 30/33 is), `GetMaxPlayerLevel 0x144e0b670` = 20,
+new level = max(1, min(20, 1)) = 1, `GetLevelRow 0x144e0b130(1)` = row 1, then
+`ApplyLevelRow` sets LP = MaxLP = row 1 LP = 0. If the DataTable is not yet loaded
+(`+0x2d8=0`), level falls back to old `+0x24c=1` and `ApplyLevelRow` is skipped,
+leaving constructor LP = MaxLP = 0. No additive base LP constant exists anywhere in
+the `StartNewGameWithDifficulty` path.
 
-Vectors: `H5_U05_001..005` (5).
+Remaining caveat: static recovery only. Live capture should confirm no external
+gameplay code calls `SetLP 0x144e12ae0` after new-game creation (`B_RUNTIME_CAPTURE`).
+
+Vectors: `H5_U05_001..005` (5) + agent-10 fresh/level/table vectors in
+`p16_agent10_lp_start_evidence.json`.
 
 ### H6 — Difficulty effect scope (partial; blockers `B_RULE_UNSERIALIZED`, `B_DIFFICULTY_FINAL_LEVEL`, `B_DIFFICULTY_SAVE`)
 
@@ -326,7 +342,7 @@ Vectors: `H10_U14_001..013` (13) + shared H10 vectors (14 total).
 | U02 | resolved | 1-based indexing, max level 20 / override `rule+0x180`, `CalcLevelForXP` boundaries | 26 | — |
 | U03 | resolved | `AddBattleXP` full control flow, run-alcohol consume, LP carry, CDO XP multiplier 1.0 | 28 | `B_DIFFICULTY_FINAL_LEVEL`, `B_RUNTIME_CAPTURE` |
 | U04 | resolved | Descriptor table `0x14793c9e0` (4×`0x18`-byte records; LP fallback `0x14793caf0`) and preview 12-int layout | 8 | — |
-| U05 | partial | `ApplyLevelRow` writes `LP` to current/max LP; fresh-save base LP unresolved | 5 | `B_LP_START`, `B_RUNTIME_CAPTURE` |
+| U05 | resolved (static) | `ApplyLevelRow` writes raw row.LP to current/max LP; `StartNewGameWithDifficulty` fresh reset -> level 1, LP = MaxLP = row1.LP = 0, no base constant | 5 + agent-10 vectors | `B_RUNTIME_CAPTURE` |
 | U06 | resolved | `GetDifficultyPreview` layout + raw enum fallback Normal | 18 | — |
 | U07 | resolved | `GetDefaultDifficultyModifiers` block: 3 empty TArrays + 7×`1.0f`; shipped HardModifiers serialized fields | 2 | `B_RULE_UNSERIALIZED` |
 | U08 | resolved | Victory coin reward + `ApplyCoinGainedMultiplier`; per-level field missing → 2 | 21 | `B_LEVEL_MULT_RUNTIME`, `B_OVERKILL_RUNTIME`, `B_RUNTIME_CAPTURE` |
@@ -420,7 +436,7 @@ Additional recovered detail:
   `+0x338 == 3` → `OpenHandCheck` `0x144e8d6a0`, else `OpenStatusCheck` `0x144e8e1b0`;
   `IsHandCheckAvailable` `0x144e8d380`.
 
-## Open blockers (16) and next probes
+## Open blockers (15) and next probes
 
 The JSON dossier embeds the full catalog with `title` and `next_probe` matching
 `p07_scoring_model.BLOCKERS`. Summary:
@@ -441,8 +457,13 @@ The JSON dossier embeds the full catalog with `title` and `next_probe` matching
 | `B_RETRY_OPTION_BYTES` | U16 | Xref writers to subsystem `+0x1b7/+0x1d4/+0x1b5` and log at each result |
 | `B_BUST_BRANCH` | H10/U14 | Decode `GA_MainGameState_BustPlayer` @3285..@3921 and correlate RandomBool outcomes |
 | `B_DIFFICULTY_SAVE` | H6/U17 | Decompile save/load writer; diff live save after Normal→Hard switch |
-| `B_LP_START` | H5/U05 | Decompile `StartNewGameWithDifficulty`; capture fresh-save LP |
 | `B_COIN_END_SEMANTIC` | U12 | Trigger coin change live; record `WB_Coin` PingPong End visibility |
+
+
+Resolved statically since the earlier draft: `B_LP_START` (H5/U05) —
+`StartNewGameWithDifficulty` fresh reset yields level 1, LP = MaxLP = row 1 LP = 0
+(`analysis/gameplay/p16_agent10_lp_start_evidence.json`); the remaining live check is
+folded into `B_RUNTIME_CAPTURE`.
 
 Runtime/console PASS is **not** claimed for any item above; all statements are
 static exe/data evidence plus deterministic model vectors unless explicitly labeled

@@ -32,10 +32,6 @@
    "next_probe": "Breakpoint 0x144ded330 on a live battle win and log eax (should be 2 for each level 1..5).",
    "title": "VictoryCoinMultiplier (+0x54) CDO=2 is static/reflection-confirmed; no shipped level overrides it"
   },
-  "B_LP_START": {
-   "next_probe": "Decompile StartNewGameWithDifficulty and capture LP in a fresh save on a live run; confirm whether starting LP equals DT_PlayerLevelStatus row 1 LP (0) or includes a base.",
-   "title": "Initial LP assignment in StartNewGameWithDifficulty not decompiled"
-  },
   "B_OVERKILL_RUNTIME": {
    "next_probe": "Breakpoint Overkill_ShowStart 0x144e762c0 during CS_EVENT_110_00 and capture the rendered band + Tick timeline on a live overkill win.",
    "title": "WB_OverkillBonus runtime visibility/animation not captured live (static core resolved)"
@@ -74,7 +70,6 @@
   "B_DIFFICULTY_FINAL_LEVEL",
   "B_DIFFICULTY_SAVE",
   "B_LEVEL_MULT_RUNTIME",
-  "B_LP_START",
   "B_OVERKILL_RUNTIME",
   "B_RANK_HELPER",
   "B_RANK_PERCENT_BRANCH",
@@ -333,7 +328,7 @@
    ],
    "id": "H4",
    "native_functions": {},
-   "recovered": "MakeLevelParamsFromRow 0x144e03bd0 (flag=0, all 4 descriptors, old==new) and MakeLevelUpParamDiff 0x144e03bf0 -> raw builder 0x144e03c10 (flag=1, only descriptors whose old != new) iterate the 4-entry descriptor table at 0x14793c9e0 (4 records x 0x18 bytes = 0x60: fallback TCHAR* +0x00, key TCHAR* +0x08, row offset uint32 +0x10, pad +0x14): AlcoholMax row+0x10/key SYS_05BTN_MNU_020, LP row+0x1c/key SYS_05BTN_MNU_021, TrickCount row+0x14/key SYS_05BTN_MNU_022, HandLimit row+0x18/key SYS_05BTN_MNU_023. Element fields: ParameterName +0x00 (JP fallback), DisplayName +0x10 (localized key, JP fallback), OldValue +0x20, NewValue +0x24. SoulCapacity/SoulVariety/XP are NOT emitted. GetLevelParams 0x144e0b060 and GetLevelUpParamDiff 0x144e0b1c0 wrap the builders; GetDifficultyPreview 0x144e0abb0 emits 12 int32: level, max_level, effective_xp, coin, clamped AlcoholMax, raw LP, raw TrickCount (unclamped, observed 9 in synthetic vector), max(0,HandLimit), then 4 clamped bonuses = preview[4..7] - level-1 row values. Descriptor table qword @0x14793ca28 (entry 4 fallback) = 0x14793caf0 (JP fallback 残機（ロウソクの数）); 0x14793cae0 is the interior of HandLimit key SYS_05BTN_MNU_023 (\"U_023\"), not a fallback pointer.",
+   "recovered": "MakeLevelParamsFromRow 0x144e03bd0 (flag=0, all 4 descriptors, old==new) and MakeLevelUpParamDiff 0x144e03bf0 -> raw builder 0x144e03c10 (flag=1, only descriptors whose old != new) iterate the 4-entry descriptor table at 0x14793c9e0 (4 records x 0x18 bytes = 0x60: fallback TCHAR* +0x00, key TCHAR* +0x08, row offset uint32 +0x10, pad +0x14): AlcoholMax row+0x10/key SYS_05BTN_MNU_020, LP row+0x1c/key SYS_05BTN_MNU_021, TrickCount row+0x14/key SYS_05BTN_MNU_022, HandLimit row+0x18/key SYS_05BTN_MNU_023. Element fields: ParameterName +0x00 (JP fallback), DisplayName +0x10 (localized key, JP fallback), OldValue +0x20, NewValue +0x24. SoulCapacity/SoulVariety/XP are NOT emitted. GetLevelParams 0x144e0b060 and GetLevelUpParamDiff 0x144e0b1c0 wrap the builders; GetDifficultyPreview 0x144e0abb0 emits 12 int32: level, max_level, effective_xp, coin, clamped AlcoholMax, raw LP, raw TrickCount (unclamped, observed 9 in synthetic vector), max(0,HandLimit), then 4 clamped bonuses = preview[4..7] - level-1 row values. Descriptor table qword @0x14793ca28 (entry 4 fallback) = 0x14793caf0 (JP fallback \u6b8b\u6a5f\uff08\u30ed\u30a6\u30bd\u30af\u306e\u6570\uff09); 0x14793cae0 is the interior of HandLimit key SYS_05BTN_MNU_023 (\"U_023\"), not a fallback pointer.",
    "status": "resolved",
    "title": "GetLevelParams / GetLevelUpParamDiff descriptor semantics",
    "vectors": [
@@ -348,7 +343,6 @@
   },
   "H5": {
    "blockers": [
-    "B_LP_START",
     "B_RUNTIME_CAPTURE"
    ],
    "confidence": "medium-high",
@@ -356,7 +350,11 @@
     "ApplyLevelRow 0x144e05e50",
     "AddBattleXP 0x144e05570 LP-carry sequence",
     "DT_PlayerLevelStatus.json LP column",
-    "analysis/gameplay/scoring_vectors.json H5/U05"
+    "analysis/gameplay/scoring_vectors.json H5/U05",
+    "p16_agent10_lp_start_evidence.json",
+    "StartNewGameWithDifficulty 0x144d2a650/0x144e13350",
+    "ResetOrTransitionCore 0x144e106f0",
+    "PlayerProgressSubsystem ctor 0x144d11460"
    ],
    "functions": [
     "apply_level_row",
@@ -368,8 +366,8 @@
    ],
    "id": "H5",
    "native_functions": {},
-   "recovered": "ApplyLevelRow 0x144e05e50 copies row.LP into BOTH MaxLP (+0x248) and current LP (+0x244) directly (no additive base in this function); TrickCount is clamped [0,5]; HandLimit=max(0,row.HandLimit); AlcoholMax=max(0,min(rule+0xf8 MaxAlcoholMax or INT_MAX,row.AlcoholMax)); SoulCapacity/SoulVariety copied raw. On multi-level jump in AddBattleXP the caller preserves old LP by adding the gain in max LP: new_lp=max(0,min(new_max_lp, old_lp+max(0,new_max_lp-old_max_lp))). Real table LP column: rows 1-2=0, row 3=1, ..., row 20=3. Because fresh-save LP is 0 at row 1 and lives presumably need a base or the row is a capacity, the initial-LP initialization is not yet decompiled (StartNewGameWithDifficulty), so the absolute-life interpretation remains blocked.",
-   "status": "partial",
+   "recovered": "ApplyLevelRow 0x144e05e50 copies row.LP raw to MaxLP(+0x248) and LP(+0x244); startup path StartNewGameWithDifficulty 0x144d2a650 -> 0x144e13350 -> reset core 0x144e106f0: fresh ctor (0x144d11460) level=1, XP=0, LP=MaxLP=0, difficulty=0, pending flag +0x1b4=0, mode +0x3f0=0; reset sets XP=max(0,0)=0, CalcLevelForXP 0x144e07fb0(threshold 0, difficulty)=1 (Normal and Hard), level=1, ApplyLevelRow row 1 => LP=MaxLP=0. DataTable-null fallback: old level=1, no ApplyLevelRow, LP=MaxLP=0. No additive base LP in this path. Static only; live capture pending.",
+   "status": "resolved",
    "title": "LP column interpretation and level-up carry",
    "vectors": [
     "H5_U05_001_apply_row1_lp0",
@@ -735,7 +733,7 @@
    ],
    "id": "U04",
    "native_functions": {},
-   "recovered": "Descriptor table 0x14793c9e0 (4 records x 0x18 bytes = 0x60: fallback TCHAR* +0x00, key TCHAR* +0x08, row offset uint32 +0x10, pad +0x14): AlcoholMax (+0x10, key SYS_05BTN_MNU_020), TrickCount (+0x14, key SYS_05BTN_MNU_022), HandLimit (+0x18, key SYS_05BTN_MNU_023), LP (+0x1c, key SYS_05BTN_MNU_021). Element layout: ParameterName +0x00, DisplayName +0x10 (localized key, JP fallback), OldValue +0x20, NewValue +0x24. No XP/SoulCapacity/SoulVariety entries. MakeLevelParamsFromRow emits all 4 with old==new; MakeLevelUpParamDiff emits only changed values; GetDifficultyPreview returns 12 int32 including raw TrickCount. LP fallback pointer raw qword @0x14793ca28 = 0x14793caf0 (\"残機（ロウソクの数）\"); 0x14793cae0 is not a pointer target (it decodes to \"U_023\", interior of key SYS_05BTN_MNU_023).",
+   "recovered": "Descriptor table 0x14793c9e0 (4 records x 0x18 bytes = 0x60: fallback TCHAR* +0x00, key TCHAR* +0x08, row offset uint32 +0x10, pad +0x14): AlcoholMax (+0x10, key SYS_05BTN_MNU_020), TrickCount (+0x14, key SYS_05BTN_MNU_022), HandLimit (+0x18, key SYS_05BTN_MNU_023), LP (+0x1c, key SYS_05BTN_MNU_021). Element layout: ParameterName +0x00, DisplayName +0x10 (localized key, JP fallback), OldValue +0x20, NewValue +0x24. No XP/SoulCapacity/SoulVariety entries. MakeLevelParamsFromRow emits all 4 with old==new; MakeLevelUpParamDiff emits only changed values; GetDifficultyPreview returns 12 int32 including raw TrickCount. LP fallback pointer raw qword @0x14793ca28 = 0x14793caf0 (\"\u6b8b\u6a5f\uff08\u30ed\u30a6\u30bd\u30af\u306e\u6570\uff09\"); 0x14793cae0 is not a pointer target (it decodes to \"U_023\", interior of key SYS_05BTN_MNU_023).",
    "status": "resolved",
    "title": "GetLevelParams / GetLevelUpParamDiff row + display key contents",
    "vectors": [
@@ -751,7 +749,6 @@
   },
   "U05": {
    "blockers": [
-    "B_LP_START",
     "B_RUNTIME_CAPTURE"
    ],
    "confidence": "medium",
@@ -769,8 +766,8 @@
    ],
    "id": "U05",
    "native_functions": {},
-   "recovered": "ApplyLevelRow 0x144e05e50 stores row.LP into both current LP (+0x244) and MaxLP (+0x248); AddBattleXP carries old LP across level-up by adding only the max-LP gain (max(0,new_max-old_max)) clamped to new_max. Table values rows 1-2 =0, row 3=1, ... row 20=3. StartNewGameWithDifficulty LP initialization was not decompiled, so whether a base life constant exists outside this column is unresolved.",
-   "status": "partial",
+   "recovered": "LP column is the raw life capacity: ApplyLevelRow writes row.LP into both MaxLP and current LP; fresh new game level 1 => LP=MaxLP=0 (agent-10 decompile); rows 1-2=0, 3-5=1, 6-9=2, 10-20=3.",
+   "status": "resolved",
    "title": "LP column interpretation (0/1/2/3 vs base lives delta)",
    "vectors": [
     "H5_U05_001_apply_row1_lp0",
@@ -1598,10 +1595,10 @@
  },
  "summary": {
   "blocked": 0,
-  "blockers": 16,
+  "blockers": 15,
   "items": 30,
-  "partial": 14,
-  "resolved": 16,
+  "partial": 12,
+  "resolved": 18,
   "vectors": 414,
   "vectors_referenced": 414
  },

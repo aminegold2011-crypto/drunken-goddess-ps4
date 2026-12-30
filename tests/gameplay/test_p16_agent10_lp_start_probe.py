@@ -14,6 +14,7 @@ from __future__ import annotations
 import importlib.util
 import json
 import os
+import sys
 import unittest
 from pathlib import Path
 
@@ -126,13 +127,13 @@ class LpStartEvidenceTests(unittest.TestCase):
         # Null DataTable short-circuits to level 1.
         self.assertEqual(calc(999, 0, None), 1)
 
-    def test_effective_total_xp_round_nearest_even_and_fresh_zero(self) -> None:
+    def test_effective_total_xp_floor_and_fresh_zero(self) -> None:
         fn = self.probe.get_effective_total_xp
         self.assertEqual(fn(0, 1.0), 0)
         self.assertEqual(fn(0, 1.5), 0)
-        # roundpd imm8=1 is round-to-nearest-even, not floor.
-        self.assertEqual(fn(29, 1.5), 44)   # 43.5 -> 44 (even)
-        self.assertEqual(fn(31, 1.5), 46)   # 46.5 -> 46 (even)
+        # roundpd imm8[1:0]=01 is round toward -infinity (floor), not nearest-even.
+        self.assertEqual(fn(29, 1.5), 43)   # 43.5 -> 43 (floor)
+        self.assertEqual(fn(31, 1.5), 46)   # 46.5 -> 46 (floor)
         # Non-finite/negative multiplier falls back to 1.0f.
         self.assertEqual(fn(29, float("nan")), 29)
         self.assertEqual(fn(29, -2.0), 29)
@@ -153,11 +154,29 @@ class LpStartEvidenceTests(unittest.TestCase):
         model = updates["tools/gameplay/p07_scoring_model.py"]
         self.assertIn("StartNewGameWithDifficulty_exec", model["FUNCTION_FINGERPRINTS"])
         self.assertIn("No additive base exists in this path.", model["BLOCKERS.B_LP_START"]["replacement"]["detail"])
+        # Owner applied the proposed p07 updates: B_LP_START removed, H5/U05 resolved.
+        model_path = REPO_ROOT / "tools" / "gameplay" / "p07_scoring_model.py"
+        spec = importlib.util.spec_from_file_location("p07_scoring_model", model_path)
+        mod = importlib.util.module_from_spec(spec)
+        assert spec.loader is not None
+        sys.modules.setdefault("p07_scoring_model", mod)
+        spec.loader.exec_module(mod)
+        self.assertNotIn("B_LP_START", mod.BLOCKERS)
+        self.assertIn("StartNewGameWithDifficulty_exec", mod.FUNCTION_FINGERPRINTS)
+        dossier = json.loads((REPO_ROOT / "analysis" / "gameplay" / "scoring_recovered.json").read_text(encoding="utf-8"))
+        self.assertNotIn("B_LP_START", dossier["blocker_catalog"])
+        self.assertNotIn("B_LP_START", dossier["global_blockers"])
+        self.assertEqual(dossier["items"]["H5"]["status"], "resolved")
+        self.assertEqual(dossier["items"]["U05"]["status"], "resolved")
 
     def test_adjacent_rounding_observation(self) -> None:
         obs = self.evidence["adjacent_observations"]["GetEffectiveTotalXP_rounding_observation"]
         self.assertEqual(obs["bytes"], "660f3a09da01")
-        self.assertIn("round-to-nearest-even", obs["semantics"])
+        self.assertIn("floor", obs["semantics"])
+        self.assertEqual(obs["examples_with_hard_multiplier_1_5"], {
+            "xp_29_x_1_5 = 43.5 -> floor": 43,
+            "xp_31_x_1_5 = 46.5 -> floor": 46,
+        })
 
     def test_native_exe_probe_when_available(self) -> None:
         exe = Path(os.environ.get("DG_P16_AGENT10_EXE", str(self.probe.DEFAULT_EXE)))

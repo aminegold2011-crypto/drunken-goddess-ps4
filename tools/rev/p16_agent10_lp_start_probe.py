@@ -122,7 +122,7 @@ INSTRUCTION_ANCHORS: List[Dict[str, Any]] = [
     {"name": "threshold_loads_xp_250", "va": 0x144E07F44, "bytes": "8b9f50020000"},
     {"name": "threshold_loads_multiplier_rule44", "va": 0x144E07F4C, "bytes": "f30f107044"},
     {"name": "threshold_fallback_movss_one", "va": 0x144E07F69, "bytes": "f30f1035c7e3b101"},
-    {"name": "threshold_round_nearest_even", "va": 0x144E07F91, "bytes": "660f3a09da01"},
+    {"name": "threshold_round_floor", "va": 0x144E07F91, "bytes": "660f3a09da01"},
     {"name": "threshold_minsd_intmax", "va": 0x144E07F97, "bytes": "f20f5d1df121b501", "rel_target": 0x14695A190},
     {"name": "threshold_maxsd_zero", "va": 0x144E07F9F, "bytes": "f20f5fd8"},
     {"name": "threshold_cvttsd2si", "va": 0x144E07FA3, "bytes": "f20f2cc3"},
@@ -281,7 +281,7 @@ PSEUDOCODE: Dict[str, Any] = {
         "impl(this, dl):",
         "  if dl == 1 and qword[+0x2d0] != 0: rule = [+0x2d0] + 0x40 else rule = GetDefaultDifficultyModifiers_0x144de61c0()",
         "  xp = max(0, dword[+0x250]); mult = float[rule+0x44]; if invalid/negative mult: mult = 1.0f",
-        "  return clamp(round_nearest_even(double(xp) * double(mult)), 0.0, 2147483647.0)",
+        "  return clamp(floor(double(xp) * double(mult)), 0.0, 2147483647.0)",
     ],
 }
 
@@ -376,7 +376,7 @@ def get_max_player_level(row_count: int, rule_max_override: int = 0) -> int:
 
 
 def get_effective_total_xp(xp: int, multiplier: float = 1.0, demo_flag: bool = False) -> int:
-    """GetEffectiveTotalXP_impl 0x144e07f00 (roundpd imm=1 = round to nearest even)."""
+    """GetEffectiveTotalXP_impl 0x144e07f00 (roundpd imm8[1:0]=01 = round toward -inf / floor)."""
     if demo_flag:
         multiplier = 1.0  # demo flag forces Normal (default) rule; default rule+0x44 = 1.0f
     if not math.isfinite(multiplier) or multiplier < 0.0:
@@ -385,7 +385,7 @@ def get_effective_total_xp(xp: int, multiplier: float = 1.0, demo_flag: bool = F
     product = float(ebx) * float(multiplier)
     if not math.isfinite(product):
         product = 0.0
-    rounded = float(round(product))  # ties to even, matching ROUNDPD imm8=1
+    rounded = float(math.floor(product))  # ROUNDPD imm8=1 selects round toward -inf (floor)
     clamped = min(rounded, 2147483647.0)
     clamped = max(clamped, 0.0)
     return int(clamped)
@@ -488,10 +488,10 @@ def derive_vectors(rows: Optional[Dict[str, Dict[str, int]]]) -> Dict[str, Any]:
         "hard": [{"xp": x, "level": calc_level_for_xp(x, 1, rows)} for x in hard_checks],
     }
     threshold_vectors = {
-        "xp_0_normal_round_nearest_even": get_effective_total_xp(0, 1.0),
-        "xp_0_hard_mult_1_5_round_nearest_even": get_effective_total_xp(0, 1.5),
-        "adjacent_xp_29_mult_1_5": get_effective_total_xp(29, 1.5),
-        "adjacent_xp_31_mult_1_5": get_effective_total_xp(31, 1.5),
+        "xp_0_normal_floor": get_effective_total_xp(0, 1.0),
+        "xp_0_hard_mult_1_5_floor": get_effective_total_xp(0, 1.5),
+        "adjacent_xp_29_mult_1_5_floor": get_effective_total_xp(29, 1.5),
+        "adjacent_xp_31_mult_1_5_floor": get_effective_total_xp(31, 1.5),
     }
     return {
         "fresh_new_game": fresh_vectors,
@@ -633,14 +633,14 @@ def build_evidence(
             "va": "0x144e07f91",
             "instruction": "roundpd xmm3, xmm2, 1",
             "bytes": "660f3a09da01",
-            "semantics": "imm8=1 is round-to-nearest-even (not floor); followed by minsd INT_MAX 2147483647.0, "
-                         "maxsd 0.0, cvttsd2si.",
+            "semantics": "imm8[1:0]=01 is round toward -infinity (floor), not nearest-even; followed by "
+                         "minsd INT_MAX 2147483647.0, maxsd 0.0, cvttsd2si.",
             "examples_with_hard_multiplier_1_5": {
-                "xp_29_x_1_5 = 43.5 -> nearest_even": 44,
-                "xp_31_x_1_5 = 46.5 -> nearest_even": 46,
+                "xp_29_x_1_5 = 43.5 -> floor": 43,
+                "xp_31_x_1_5 = 46.5 -> floor": 46,
             },
-            "note": "Scoring dossier/model text currently says floor; flagged for owner/other helpers (outside "
-                    "B_LP_START; fresh XP=0 is unaffected).",
+            "note": "Corrects agent-10's initial note: p07 floor model is correct. Fresh XP=0 is "
+                    "unaffected by the rounding mode; this adjacent observation is outside B_LP_START.",
         }
     }
     anchors_out = []
@@ -826,9 +826,9 @@ def run_checks(exe_path: Path, dt_path: Path = DEFAULT_DT, quiet: bool = False) 
         fail(f"normal CalcLevelForXP boundaries mismatch: {vectors['calc_level_for_xp_boundaries']['normal']}")
     if vectors["calc_level_for_xp_boundaries"]["hard"] != expected_hard:
         fail(f"hard CalcLevelForXP boundaries mismatch: {vectors['calc_level_for_xp_boundaries']['hard']}")
-    if vectors["fresh_thresholds"]["xp_0_normal_round_nearest_even"] != 0:
+    if vectors["fresh_thresholds"]["xp_0_normal_floor"] != 0:
         fail("fresh threshold normal != 0")
-    if vectors["fresh_thresholds"]["xp_0_hard_mult_1_5_round_nearest_even"] != 0:
+    if vectors["fresh_thresholds"]["xp_0_hard_mult_1_5_floor"] != 0:
         fail("fresh threshold hard != 0")
 
     evidence = build_evidence(exe_path, pe, exe_sha, dt_path, dt_doc, dt_sha)

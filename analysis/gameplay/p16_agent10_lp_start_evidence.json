@@ -3,12 +3,12 @@
   "GetEffectiveTotalXP_rounding_observation": {
    "bytes": "660f3a09da01",
    "examples_with_hard_multiplier_1_5": {
-    "xp_29_x_1_5 = 43.5 -> nearest_even": 44,
-    "xp_31_x_1_5 = 46.5 -> nearest_even": 46
+    "xp_29_x_1_5 = 43.5 -> floor": 43,
+    "xp_31_x_1_5 = 46.5 -> floor": 46
    },
    "instruction": "roundpd xmm3, xmm2, 1",
-   "note": "Scoring dossier/model text currently says floor; flagged for owner/other helpers (outside B_LP_START; fresh XP=0 is unaffected).",
-   "semantics": "imm8=1 is round-to-nearest-even (not floor); followed by minsd INT_MAX 2147483647.0, maxsd 0.0, cvttsd2si.",
+   "note": "Corrects agent-10's initial note: p07 floor model is correct. Fresh XP=0 is unaffected by the rounding mode; this adjacent observation is outside B_LP_START.",
+   "semantics": "imm8[1:0]=01 is round toward -infinity (floor), not nearest-even; followed by minsd INT_MAX 2147483647.0, maxsd 0.0, cvttsd2si.",
    "va": "0x144e07f91"
   }
  },
@@ -574,7 +574,7 @@
   },
   {
    "bytes": "660f3a09da01",
-   "name": "threshold_round_nearest_even",
+   "name": "threshold_round_floor",
    "rel_target": null,
    "va": "0x144e07f91"
   },
@@ -791,7 +791,7 @@
    "impl(this, dl):",
    "  if dl == 1 and qword[+0x2d0] != 0: rule = [+0x2d0] + 0x40 else rule = GetDefaultDifficultyModifiers_0x144de61c0()",
    "  xp = max(0, dword[+0x250]); mult = float[rule+0x44]; if invalid/negative mult: mult = 1.0f",
-   "  return clamp(round_nearest_even(double(xp) * double(mult)), 0.0, 2147483647.0)"
+   "  return clamp(floor(double(xp) * double(mult)), 0.0, 2147483647.0)"
   ],
   "PlayerProgressSubsystem_ctor_0x144d0f5c0_to_0x144d11460": [
    "thunk(rcx=&FObjectInitializer): obj = [rcx]; if obj: jmp ctor(obj, rcx)",
@@ -972,10 +972,10 @@
    }
   ],
   "fresh_thresholds": {
-   "adjacent_xp_29_mult_1_5": 44,
-   "adjacent_xp_31_mult_1_5": 46,
-   "xp_0_hard_mult_1_5_round_nearest_even": 0,
-   "xp_0_normal_round_nearest_even": 0
+   "adjacent_xp_29_mult_1_5_floor": 43,
+   "adjacent_xp_31_mult_1_5_floor": 46,
+   "xp_0_hard_mult_1_5_floor": 0,
+   "xp_0_normal_floor": 0
   },
   "lp_bands": {
    "0": [

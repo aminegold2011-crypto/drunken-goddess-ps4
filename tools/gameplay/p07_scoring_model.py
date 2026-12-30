@@ -258,6 +258,13 @@ FUNCTION_FINGERPRINTS: Dict[str, Dict[str, Any]] = {
     "GetChallengeBGMGameLevel": {"va": 0x144E0A460, "entry16": "40534883ec20488bd9e8126267ff84c0"},
     "RemoveKeyItem": {"va": 0x144E342A0, "entry16": "4c8bdc49894b08534883ec50486381d0"},
     "ApproveLevelAdvance": {"va": 0x144E29B80, "entry16": "c6811a03000001c3cccccccccccccccc"},
+    "StartNewGameWithDifficulty_exec": {"va": 0x144D2A650, "entry16": "48895c24084889742418574883ec2049"},
+    "StartNewGameWithDifficulty_impl": {"va": 0x144E13350, "entry16": "48895c2418564883ec2080b918040000"},
+    "PlayerProgressSubsystem_ctor_thunk": {"va": 0x144D0F5C0, "entry16": "488b014885c0740b488bd1488bc8e98d"},
+    "PlayerProgressSubsystem_ctor": {"va": 0x144D11460, "entry16": "48895c2408574883ec20488bd9e8fefa"},
+    "ResetOrTransitionCore": {"va": 0x144E106F0, "entry16": "40555657488d6c24d04881ec30010000"},
+    "NotifyHelper_0x144e124c0": {"va": 0x144E124C0, "entry16": "4885c90f848c000000574883ec20488b"},
+    "DeleteOldSave_0x144e11540": {"va": 0x144E11540, "entry16": "48895c240848897c241055488bec4883"},
 }
 
 # Key .rdata constants checked against the exe by the validator (--exe):
@@ -419,15 +426,6 @@ BLOCKERS: Dict[str, Dict[str, str]] = {
         "next_probe": "Decompile the BCS_PlayerProgressSubsystem save/load writer (WriteToSaveData/"
                       "ReadFromSaveData) and diff a live save before/after switching Normal->Hard; "
                       "confirm the Difficulty property name/offset and round-trip value.",
-    },
-    "B_LP_START": {
-        "title": "Initial LP assignment in StartNewGameWithDifficulty not decompiled",
-        "detail": "ApplyLevelRow 0x144e05e50 stores row.LP directly into state+0x244 (LP) and +0x248 "
-                  "(MaxLP); AddBattleXP carries old LP upward by max(0, newMaxLP-oldMaxLP) clamped to "
-                  "newMaxLP. GetLevelParams exposes row.LP raw. The starting-LP write from "
-                  "StartNewGameWithDifficulty / save load was not part of the scoring function slice.",
-        "next_probe": "Decompile StartNewGameWithDifficulty and capture LP in a fresh save on a live run; "
-                      "confirm whether starting LP equals DT_PlayerLevelStatus row 1 LP (0) or includes a base.",
     },
     "B_COIN_END_SEMANTIC": {
         "title": "WB_Coin End animation replays In (PingPong, 2x) instead of Out; visual intent unverified live",
