@@ -1,7 +1,7 @@
 {
   "agent": 46,
   "task": "tam02",
-  "timestamp_utc": "2026-12-30T16:04:22.738765Z",
+  "timestamp_utc": "2026-12-30T16:10:48.017964Z",
   "baseline": {
     "files": 388,
     "refs": 168,
@@ -11,15 +11,34 @@
   "with_overrides": {
     "files": 388,
     "refs": 168,
-    "errors": 16902,
-    "files_with_errors": 273,
+    "errors": 16843,
+    "files_with_errors": 270,
     "exit_code": 1
   },
   "delta": {
-    "errors_fixed": 129,
-    "files_cleared": 9
+    "errors_fixed": 188,
+    "files_cleared": 12
   },
+  "override_count": 12,
   "per_file": [
+    {
+      "file": "PlayerManager.cs",
+      "baseline_errors": 19,
+      "after_errors": 0,
+      "sha256": "f8f33bb1d4950d34a8fdcf41d48600d5c06be7687656a3e7d6ae1ef35f6103b1"
+    },
+    {
+      "file": "PointerOver3.cs",
+      "baseline_errors": 22,
+      "after_errors": 0,
+      "sha256": "d8f64660787e2bdd78dcc3f11b0e20c343ad2abdc391ed8361a504e291f3f8c9"
+    },
+    {
+      "file": "PussyCutNarration.cs",
+      "baseline_errors": 18,
+      "after_errors": 0,
+      "sha256": "cfc7b8aed408db9af17f5ed2abed22b87fc2de464eee843deb66f7847507bab8"
+    },
     {
       "file": "Reception/Data/GameState.cs",
       "baseline_errors": 17,
@@ -39,16 +58,16 @@
       "sha256": "c58202e41b5f7d98049a55aa05fa1545ce22a68939e43da3d7ff5d4ebfd2375a"
     },
     {
-      "file": "WRMY/Lobby/LockedHint.cs",
-      "baseline_errors": 20,
-      "after_errors": 0,
-      "sha256": "1e187ef99ee0a106fce79c1f19304f3f75dcf41f8fcfe5f866e0e1d71a823b4c"
-    },
-    {
       "file": "WRMY/Lobby/BlockedSpot.cs",
       "baseline_errors": 24,
       "after_errors": 0,
       "sha256": "bc974614802279b07da1c1aa11a4d63fdd8a1afaef29f4bc8ccbf975af2cb5b5"
+    },
+    {
+      "file": "WRMY/Lobby/LockedHint.cs",
+      "baseline_errors": 20,
+      "after_errors": 0,
+      "sha256": "1e187ef99ee0a106fce79c1f19304f3f75dcf41f8fcfe5f866e0e1d71a823b4c"
     }
   ]
 }

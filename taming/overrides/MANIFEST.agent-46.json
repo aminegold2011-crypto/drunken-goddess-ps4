@@ -17,7 +17,7 @@
     "plugins": "C:\\taming\\scripts\\inner\\Assets\\Plugins",
     "aux_assemblies": "C:\\taming\\export\\extracted\\taming\\AuxiliaryFiles\\GameAssemblies",
     "il": "C:\\taming\\work\\il\\Assembly-CSharp.il (Cpp2IL dump)",
-    "note": "local full-tree compile of newpass7 with overrides overlaid: 16993 errors / 278 files (warnings CS0436 ignored)"
+    "note": "local full-tree compile of newpass7 with overrides overlaid: 16843 errors / 270 files (warnings CS0436 ignored)"
   },
   "override_root": "taming/overrides/Assets/Scripts/Assembly-CSharp",
   "overrides": [
@@ -173,6 +173,60 @@
       "target_path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/BlockedSpot.cs",
       "sha256": "bc974614802279b07da1c1aa11a4d63fdd8a1afaef29f4bc8ccbf975af2cb5b5",
       "bytes": 2137
+    },
+    {
+      "file": "PointerOver3.cs",
+      "baseline_errors": 22,
+      "after_errors": 0,
+      "confidence": "medium",
+      "methods": [
+        "Awake",
+        "OnPointerEnter",
+        "OnPointerExit",
+        "OnDisable",
+        "Start"
+      ],
+      "summary": "Awake builds targetObjects (defaults to own transform when list empty) and captures original localScales; OnPointerEnter scales to originalScale*hoverScale (HYPOTHESIS: Vector3 op_Multiply lost in Cpp2IL; hoverScale field unused in IL); OnPointerExit/OnDisable restore original scale; Start sets alphaHitTestMinimumThreshold=0.01f when sprite texture is readable.",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/PointerOver3.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/PointerOver3.cs",
+      "sha256": "d8f64660787e2bdd78dcc3f11b0e20c343ad2abdc391ed8361a504e291f3f8c9",
+      "bytes": 1997
+    },
+    {
+      "file": "PussyCutNarration.cs",
+      "baseline_errors": 18,
+      "after_errors": 0,
+      "confidence": "medium",
+      "methods": [
+        "Update",
+        "Build",
+        "RefreshText",
+        "ResolveState"
+      ],
+      "summary": "Build creates the narration Text child under arinText.rectTransform (GameObject 'PussyNarration' with RectTransform/CanvasGroup/Text), copies fontSize/alignment/richText/wrap/color, raycastTarget=false; Update fades CanvasGroup alpha via MoveTowards step Time.deltaTime*6 (HYPOTHESIS for lost compare @181F44CD0), target 1 when PussyShown && ArinText empty && !RageReaction.IsPlaying && !IsChangingPose; RefreshText uses fontSize*0.8f size tag around italic title (HYPOTHESIS lost call @1803EDE40); ResolveState uses public PartCondition.AnyInPain and state.lastActionRejected/rageCount/relaxation thresholds -> angry/flinch/wet2/wet1/relaxed/dry.",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/PussyCutNarration.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/PussyCutNarration.cs",
+      "sha256": "cfc7b8aed408db9af17f5ed2abed22b87fc2de464eee843deb66f7847507bab8",
+      "bytes": 5010
+    },
+    {
+      "file": "PlayerManager.cs",
+      "baseline_errors": 19,
+      "after_errors": 0,
+      "confidence": "medium-high",
+      "methods": [
+        "Start",
+        "InitializePlayers",
+        "ShowPlayer",
+        "WaitUntilArrived",
+        "FinishFade",
+        "FadeTransition"
+      ],
+      "summary": "InitializePlayers loops playerList into players dict by key (playerImage, SetActive(true)); ShowPlayer holds MapClickGuard for fadeDuration+0.05s, stops pending fade via FinishFade, plays SE and starts FadeTransition when key exists; FadeTransition crossfades alpha (Color fields lost by Cpp2IL; white default for no active player, 1f-t / t hypothesis); FinishFade snaps old alpha 0 / new alpha 1 (hypothesis for lost literals); WaitUntilArrived yields until currentFadeCoroutine null.",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/PlayerManager.cs",
+      "target_path": "Assets/Scripts/Assembly-CSharp/PlayerManager.cs",
+      "sha256": "f8f33bb1d4950d34a8fdcf41d48600d5c06be7687656a3e7d6ae1ef35f6103b1",
+      "bytes": 4824
     }
   ]
 }
