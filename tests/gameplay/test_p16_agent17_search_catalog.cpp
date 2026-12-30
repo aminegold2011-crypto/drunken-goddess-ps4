@@ -3,11 +3,12 @@
 //
 // Source vectors: analysis/gameplay/p06_search_rules_vectors.json
 //   U06   4  propertyless SetFamInRoom/SetPlayerInFamRoom semantics
-//   U10  12  challenge skip table, CanAdvanceChallenge, AdvanceChallengeRounds
+//   U10  26  challenge skip table, CanAdvanceChallenge, AdvanceChallengeRounds
+//            (success, cost mismatch, and every inline gate reject)
 //   U13  23  Data_PlayerSearch quantizer + float32 MaxWalkSpeed form
 //   U16  10  condition defaults (GameLevel/RemainLife/ChallengeBGMLevel)
 //   U17  35  compare_op 0..5 + ResultIndex/GameLevel defaults
-// = 84 oracle vectors, plus catalog/flow assertions for the generated data.
+// = 98 oracle vectors, plus catalog/flow assertions for the generated data.
 #include <cmath>
 #include <cstdint>
 #include <cstring>
@@ -185,12 +186,18 @@ DG_TEST(p16_agent17_p06_oracle_vectors_84) {
             DG_CHECK_EQ(native_can_advance_challenge(player, &data, jint(*input, "N")),
                         expected->as_bool());
         } else if (rule == "advance_challenge_rounds") {
-            const NativeChallengeData data = parse_challenge_data(*input->find("data"));
+            NativeChallengeData data;
+            const NativeChallengeData* data_ptr = nullptr;
+            const JsonValue* data_value = input->find("data");
+            if (data_value != nullptr && !data_value->is_null()) {
+                data = parse_challenge_data(*data_value);
+                data_ptr = &data;
+            }
             NativeChallengePlayer player = parse_challenge_player(*input->find("player"));
             const int n = jint(*input, "N");
             const int cost_arg = jint(*input, "cost_arg");
             const NativeAdvanceRoundsOutcome out =
-                native_advance_challenge_rounds(player, &data, n, cost_arg);
+                native_advance_challenge_rounds(player, data_ptr, n, cost_arg);
             const JsonValue* result = expected->find("result");
             const JsonValue* after = expected->find("after");
             DG_CHECK(result != nullptr && after != nullptr);
@@ -256,9 +263,9 @@ DG_TEST(p16_agent17_p06_oracle_vectors_84) {
             DG_CHECK(false);
         }
     }
-    DG_CHECK_EQ(matched_vectors, 84);
+    DG_CHECK_EQ(matched_vectors, 98);
     DG_CHECK_EQ(per_unit["U06"], 4);
-    DG_CHECK_EQ(per_unit["U10"], 12);
+    DG_CHECK_EQ(per_unit["U10"], 26);
     DG_CHECK_EQ(per_unit["U13"], 23);
     DG_CHECK_EQ(per_unit["U16"], 10);
     DG_CHECK_EQ(per_unit["U17"], 35);

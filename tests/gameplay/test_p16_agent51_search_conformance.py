@@ -39,8 +39,8 @@ class SearchConformanceToolTests(unittest.TestCase):
         self.assertTrue(result["ok"], result["failures"])
         stats = result["stats"]
         self.assertEqual(stats["sha256"], self.tool.P06_DISK_SHA256)
-        self.assertEqual(stats["vector_count"], 267)
-        self.assertEqual(stats["unique_ids"], 267)
+        self.assertEqual(stats["vector_count"], 281)
+        self.assertEqual(stats["unique_ids"], 281)
         self.assertEqual(stats["rule_count"], 51)
         self.assertEqual(stats["unit_count"], 20)
         self.assertEqual(stats["oracle_re_derivation"], "canonical-match")

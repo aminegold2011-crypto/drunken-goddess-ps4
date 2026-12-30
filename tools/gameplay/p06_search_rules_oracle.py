@@ -441,8 +441,16 @@ def propertyless_bool_default() -> bool:
 
 
 def set_fam_in_room(prev: bool, new: bool) -> dict:
+    """0x144e12aa0: cmp byte[rcx+0x25c], dl; je ret at 0x144e12aaa.
+
+    Unchanged values return before any write, +0x41a mark, or +0xb0 broadcast.
+    On change the byte is written regardless of +0x41a; only when
+    byte[rcx+0x41a] == 0 does it set +0x41a = 1 and broadcast
+    0x142302eb0(rcx+0xb0, &{1}). Single-call model from a clean (+0x41a == 0)
+    state: changed -> mark_dirty/broadcast true; unchanged -> both false.
+    """
     changed = bool(prev) != bool(new)
-    return {"value": bool(new), "broadcast": changed, "mark_dirty": True}
+    return {"value": bool(new), "broadcast": changed, "mark_dirty": changed}
 
 
 def set_player_in_fam_room(new: bool) -> dict:
@@ -601,20 +609,69 @@ def can_advance_challenge(player: dict, data: dict, N: int) -> bool:
     return True
 
 
-def advance_challenge_rounds(player: dict, data: dict, N: int, cost_arg: int) -> dict:
-    """0x144e13590: verifies lookup(N) == cost_arg, then deducts cost and adds N wins.
+def _i32(value: int) -> int:
+    v = int(value) & 0xFFFFFFFF
+    return v - 0x100000000 if v >= 0x80000000 else v
 
-    Script conditions ChallengeCanAdvance5/10 call CanAdvanceChallenge separately;
-    this command body itself only performs the lookup check and mutation (plus
-    clearing +0x1dc/+0x1e0 and marking +0x41a = 1).
+
+def advance_challenge_rounds(player: dict, data: dict, N: int, cost_arg: int) -> dict:
+    """0x144e13590: inlines the full challenge gates, then mutates.
+
+    Gate order from raw x86-64 (all failures return al=0 with no mutation):
+      0x144e135ad call 0x144480680 (xor al,al; ret) -> never blocks
+      0x144e135ba data [progress+0x2d0] != null
+      0x144e135ca data.max_level [data+0x120] > 1
+      0x144e135d9 player.level [progress+0x19c] == max_level
+      0x144e135ea level record lookup (0x144e0aec0) non-null
+      0x144e135fb record+0x90 enabled != 0
+      0x144e1360d GetSkipCost(level, N) (0x144e0a690, -1 if missing) == cost_arg
+      0x144e1362b win [progress+0x274] + 1 >= 1 (32-bit inc; INT_MAX wraps < 1)
+      0x144e13633 N > 0
+      0x144e13637 costArg >= 0
+      0x144e1363c coins [progress+0x238] >= costArg
+      0x144e13647 required_wins [record+0xa8] > 0
+      0x144e1364f (win + 1) + N <= required_wins (64-bit compare)
+
+    Only after all gates: coins -= costArg, SetLevelWinCount(win + N)
+    (0x144e12a30), clear +0x1dc dword / +0x1e0 byte, and mark/broadcast +0x41a
+    via 0x144e0d290 (no-op when already dirty). Returns al=1.
     """
-    rec = data.get("records", {}).get(str(data.get("max_level", 0))) if data else None
-    opts = (rec or {}).get("skip_options", DEFAULT_SKIP_OPTIONS)
-    cost = opts.get(str(N), opts.get(N)) if rec else None
-    if cost is None or int(cost) != int(cost_arg):
+    if not data:
+        return {"ok": False, "reason": "no_data"}
+    max_level = int(data.get("max_level", 0))
+    if max_level <= 1:
+        return {"ok": False, "reason": "max_level_le_1"}
+    level = int(player.get("level", 0))
+    if level != max_level:
+        return {"ok": False, "reason": "not_max_level"}
+    rec = data.get("records", {}).get(str(level))
+    if rec is None:
+        return {"ok": False, "reason": "record_missing"}
+    if not rec.get("enabled", False):
+        return {"ok": False, "reason": "disabled"}
+    opts = rec.get("skip_options", DEFAULT_SKIP_OPTIONS)
+    lookup = opts.get(str(N), opts.get(N, -1))
+    if lookup is None:
+        lookup = -1
+    if int(lookup) != int(cost_arg):
         return {"ok": False, "reason": "cost_mismatch"}
-    player["coins"] = int(player["coins"]) - int(cost)
-    player["win_count"] = int(player["win_count"]) + int(N)
+    win = int(player["win_count"])
+    win_plus_one = _i32(win + 1)  # 32-bit inc at progress+0x274
+    if win_plus_one < 1:
+        return {"ok": False, "reason": "win_plus_one_nonpositive"}
+    if int(N) <= 0:
+        return {"ok": False, "reason": "nonpositive_rounds"}
+    if int(cost_arg) < 0:
+        return {"ok": False, "reason": "negative_cost"}
+    if int(player["coins"]) < int(cost_arg):
+        return {"ok": False, "reason": "insufficient_coins"}
+    required_wins = int(rec.get("required_wins", 0))
+    if required_wins <= 0:
+        return {"ok": False, "reason": "required_wins_nonpositive"}
+    if win_plus_one + int(N) > required_wins:
+        return {"ok": False, "reason": "exceeds_required_wins"}
+    player["coins"] = int(player["coins"]) - int(cost_arg)
+    player["win_count"] = win + int(N)
     player["cleared_1dc"] = 0
     player["cleared_1e0"] = 0
     player["touched_41a"] = 1
@@ -778,9 +835,9 @@ def cond_game_level(current_level: int, op: int | None = None, value: int | None
 def cond_result_index(current_index: int, op: int | None = None, value: int | None = None) -> bool:
     """CBS_Condition_ResultIndex: compare 1-based choice/result index to Value.
 
-    Explicit Value=2/3 is proven from serialized assets; omitted Value -> 1 is a
-    high-confidence inference from serialization order (ctor 0x144479600 not
-    disassembled; tracked as a p06 caveat).
+    Ctor 0x14448f6f0 writes Op byte[+0x38]=0 (c6433800) and Value dword[+0x3c]=1
+    (c7433c01000000), so omitted Op/Value default to 0/1; explicit Value=2/3 is
+    proven from serialized assets. 0x144479600 is the UClass registration thunk.
     """
     return cond_default_compare(current_index, op, value)
 
@@ -1572,10 +1629,40 @@ def build_vectors() -> list[dict]:
     ]:
         pl = {"coins": coins, "win_count": win, "level": lvl}
         vs.append(_v("U10_can_advance_" + name, "U10", "can_advance_challenge", {"player": pl, "data": l5, "N": N}, can_advance_challenge(pl, l5, N)))
+    def _advance_vector(name, player, data, n, cost_arg):
+        pl = dict(player)
+        res = advance_challenge_rounds(pl, data, n, cost_arg)
+        vs.append(_v("U10_advance_" + name, "U10", "advance_challenge_rounds",
+                     {"player": dict(player), "data": data, "N": n, "cost_arg": cost_arg},
+                     {"result": res, "after": pl}))
+
+    # AdvanceChallengeRounds 0x144e13590 inlines every gate before mutating;
+    # these vectors pin each reject reason and the no-mutation guarantee.
     for name, cost_arg in [("ok", 400), ("wrong_cost", 500)]:
-        pl = {"coins": 1000, "win_count": 5, "level": 5}
-        res = advance_challenge_rounds(pl, l5, 5, cost_arg)
-        vs.append(_v("U10_advance_" + name, "U10", "advance_challenge_rounds", {"player": {"coins": 1000, "win_count": 5, "level": 5}, "data": l5, "N": 5, "cost_arg": cost_arg}, {"result": res, "after": pl}))
+        _advance_vector(name, {"coins": 1000, "win_count": 5, "level": 5}, l5, 5, cost_arg)
+    _advance_vector("no_data", {"coins": 1000, "win_count": 5, "level": 5}, None, 5, 400)
+    _advance_vector("max_level_le_1", {"coins": 1000, "win_count": 0, "level": 1},
+                    {"max_level": 1, "records": {"1": {"enabled": True, "required_wins": 99}}}, 5, 400)
+    _advance_vector("not_max_level", {"coins": 1000, "win_count": 5, "level": 4}, l5, 5, 400)
+    _advance_vector("record_missing", {"coins": 1000, "win_count": 5, "level": 5},
+                    {"max_level": 5, "records": {}}, 5, 400)
+    _advance_vector("disabled", {"coins": 1000, "win_count": 5, "level": 5},
+                    {"max_level": 5, "records": {"5": {"enabled": False, "required_wins": 99}}}, 5, 400)
+    _advance_vector("insufficient_coins", {"coins": 300, "win_count": 5, "level": 5}, l5, 5, 400)
+    _advance_vector("exceeds_required_wins", {"coins": 1000, "win_count": 95, "level": 5}, l5, 5, 400)
+    _advance_vector("boundary_required_wins", {"coins": 1000, "win_count": 93, "level": 5}, l5, 5, 400)
+    _advance_vector("win_plus_one_nonpositive", {"coins": 1000, "win_count": -1, "level": 5}, l5, 5, 400)
+    _advance_vector("nonpositive_rounds", {"coins": 1000, "win_count": 5, "level": 5},
+                    {"max_level": 5, "records": {"5": {"enabled": True, "required_wins": 99,
+                                                       "skip_options": {"0": 0}}}}, 0, 0)
+    _advance_vector("negative_cost", {"coins": 1000, "win_count": 5, "level": 5},
+                    {"max_level": 5, "records": {"5": {"enabled": True, "required_wins": 99,
+                                                       "skip_options": {"5": -5}}}}, 5, -5)
+    _advance_vector("required_wins_nonpositive", {"coins": 1000, "win_count": 5, "level": 5},
+                    {"max_level": 5, "records": {"5": {"enabled": True, "required_wins": 0}}}, 5, 400)
+    _advance_vector("missing_skip_negative_cost", {"coins": 1000, "win_count": 5, "level": 5}, l5, 7, -1)
+    _advance_vector("integer_overflow_win_plus_one", {"coins": 1000, "win_count": 2147483647, "level": 5},
+                    {"max_level": 5, "records": {"5": {"enabled": True, "required_wins": 2147483647}}}, 5, 400)
 
     # U11
     vs.append(_v("U11_endures_recall_true", "U11", "soul_endures_recall", {"current_keys": ["KEY_SILVER", "KEY_GODDESS_FRAGMENT"]}, True))
@@ -1663,7 +1750,7 @@ def build_vectors() -> list[dict]:
             vs.append(_v("U16_%s_default_%d" % (kind.lower(), cur), "U16", "cond_default_compare", {"kind": kind, "current": cur}, cond_default_compare(cur)))
     vs.append(_v("U16_challengebgm_explicit_ge4_on4", "U16", "cond_default_compare", {"kind": "ChallengeBGMLevel", "current": 4, "op": 5, "value": 4}, cond_default_compare(4, 5, 4)))
 
-    # U17 compare helper + ResultIndex condition (default Value=1 inferred)
+    # U17 compare helper + ResultIndex condition (Op=0/Value=1 confirmed by ctor 0x14448f6f0)
     for op in range(7):
         for a, b in [(1, 1), (1, 2), (2, 1), (-1, 0)]:
             vs.append(_v("U17_compare_op%d_%d_%d" % (op, a, b), "U17", "compare_op", {"op": op, "a": a, "b": b}, compare_op(op, a, b)))
