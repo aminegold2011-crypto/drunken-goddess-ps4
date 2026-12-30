@@ -1,0 +1,112 @@
+{
+  "agent": 42,
+  "task": "tam02",
+  "role": "helper",
+  "branch": "agent-42/help-tam02",
+  "captured_utc": "2026-12-30",
+  "sources": {
+    "recovered_dll": "C:\\taming\\new-export\\extracted\\taming\\AuxiliaryFiles\\GameAssemblies\\Assembly-CSharp.dll",
+    "recovered_dll_bytes": 3724800,
+    "recovered_dll_sha256": "2B28D3016B0C2FDFA91C6BE8B4D6A93BD07C0222724F1FC929C0A7995C6C3F8D",
+    "il_dump": "C:\\taming\\Assembly-CSharp.il",
+    "il_dump_bytes": 27209023,
+    "class_il_extract": "C:\\taming\\Letterbox16x9.il",
+    "class_methods": [
+      "Boot (RVA 0xce10, code size 201)",
+      "ContentRoot (RVA 0xcee8, code size 383)",
+      "MainCanvas (RVA 0xd074, code size 504)",
+      "LateUpdate (RVA 0xd278, code size 1305)",
+      "Scan (RVA 0xd7a0, code size 584)",
+      "Wrap (RVA 0xd9f4, code size 1436)",
+      "MoveChildren (RVA 0xdf9c, code size 1063)",
+      "Fit (RVA 0xe3d0, code size 698)",
+      "UpdateViewport (RVA 0xe698, code size 504)",
+      "BuildBars (RVA 0xe89c, code size 1079)",
+      "NewBar (RVA 0xece0, code size 1010)",
+      ".ctor (RVA 0xf0e0, code size 110)"
+    ],
+    "nested_compiler_type": "Letterbox16x9/<>c (<>9__11_0 sceneLoaded lambda -> instance.Scan(); <>9__14_0 predicate c == null)"
+  },
+  "harness": {
+    "script": "C:\\taming\\tools\\compile_acs.py",
+    "compiler": "C:\\Program Files\\dotnet\\sdk\\10.0.405\\Roslyn\\bincore\\csc.dll",
+    "langversion": "9.0",
+    "unity_refs": "C:\\Unity6000\\Editor\\Data\\Managed (Unity 6000.0.85f1)",
+    "plugins": "C:\\taming\\new-scripts\\inner\\Assets\\Plugins",
+    "aux": "C:\\taming\\new-export\\extracted\\taming\\AuxiliaryFiles\\GameAssemblies",
+    "extra_refs": "C:\\taming\\refs\\System.Runtime.CompilerServices.Unsafe.dll",
+    "command": "python C:\\taming\\tools\\compile_acs.py --src <tree> --out <json> --log <log>"
+  },
+  "baseline": {
+    "src": "C:\\taming\\newpass7",
+    "json": "C:\\taming\\baseline.json",
+    "log": "C:\\taming\\baseline.log",
+    "files": 388,
+    "refs": 168,
+    "exit_code": 1,
+    "errors": 17031,
+    "files_with_errors": 282,
+    "seconds": 12.77,
+    "letterbox16x9": {
+      "baseline_errors": 106,
+      "codes": {
+        "CS0030": 58,
+        "CS0266": 12,
+        "CS0019": 7,
+        "CS1061": 6,
+        "CS0037": 6,
+        "CS0029": 5,
+        "CS0023": 3,
+        "CS1661": 2,
+        "CS1678": 2,
+        "CS1510": 2,
+        "CS0234": 1,
+        "CS0165": 1,
+        "CS0122": 1
+      },
+      "sha256": "255C0CBF99843F8ACC8D0E50A36BE1411EF4E12B7CCC0EBDFB0162125E7E2DC7",
+      "bytes": 33077,
+      "marker_lines": 0
+    }
+  },
+  "after": {
+    "src": "C:\\taming\\work42\\clean (newpass7 + Letterbox16x9.cs override only)",
+    "json": "C:\\taming\\work42\\letterbox_only.json",
+    "log": "C:\\taming\\work42\\letterbox_only.log",
+    "log_sha256": "6C56126150C2DC40D690A141164043C2AF22BF04FE0914D0917C95AB4EEE05BB",
+    "json_sha256": "EB439C2DC968FD484D2E23F7C8723A7DE07A3E45BA29FC9DB01984190A0E68C7",
+    "files": 388,
+    "refs": 168,
+    "exit_code": 1,
+    "errors": 16925,
+    "files_with_errors": 281,
+    "seconds": 7.4,
+    "delta_errors": -106,
+    "delta_files_with_errors": -1,
+    "diagnostic_lines_for_Letterbox16x9": 0,
+    "letterbox16x9_after_errors": 0,
+    "changed_files_vs_baseline": [
+      "Letterbox16x9.cs"
+    ],
+    "override_sha256": "7A60ABBB0DFF59F0778B1F56525DDCD7CC7ADD3C3A4A7F53E95CFEE43721E246",
+    "override_bytes": 8011,
+    "markers_in_override": 0,
+    "note": "exit_code=1 is expected because 281 unrelated legacy/Cpp2IL-mangled files still have errors; only Letterbox16x9.cs changed status (106 -> 0)."
+  },
+  "combined_scratch_check": {
+    "src": "C:\\taming\\work42\\src (newpass7 + Letterbox16x9.cs + independently reconstructed GuestInfoTable.cs)",
+    "json": "C:\\taming\\work42\\step4.json",
+    "errors": 16920,
+    "files_with_errors": 280,
+    "delta_errors": -111,
+    "delta_files_with_errors": -2,
+    "diagnostic_lines_for_Letterbox16x9_or_GuestInfoTable": 0,
+    "note": "GuestInfoTable.cs was already delivered on origin/agent-37/help-tam02 and is not duplicated in this branch."
+  },
+  "verification_checks": {
+    "override_marker_scan": "Select-String -Path taming/overrides/Assets/Scripts/Assembly-CSharp/Letterbox16x9.cs -Pattern 'NoteDecompilerIssue|//IL_|callsite|Method not found|Unmanaged memory' => 0 matches",
+    "roslyn_file_errors": "0 diagnostics matching Letterbox16x9 in C:\\taming\\work42\\letterbox_only.log",
+    "per_file_delta_check": "Only Letterbox16x9.cs differs between baseline.per_file and letterbox_only.per_file (106 -> absent/0).",
+    "guest_info_table_verified": "C:\\taming\\work42\\step1.json: 17031/282 -> 17026/281 (-5 errors, -1 file) with zero diagnostics for Reception/UI/GuestInfoTable.cs."
+  }
+}
