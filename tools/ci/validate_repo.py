@@ -600,6 +600,14 @@ def check_asset_pipeline_unittest(ctx: Context) -> CheckResult:
     )
 
 
+def check_texture_upload_validate(ctx: Context) -> CheckResult:
+    return _cmd_check(
+        ctx,
+        ["tests/ps4/test_texture_upload_validate.py", "-v"],
+        detail_fn=detail_unittest,
+    )
+
+
 def check_dgpack_fixture(ctx: Context) -> CheckResult:
     return _cmd_check(
         ctx,
@@ -1237,6 +1245,7 @@ def build_checks() -> List[Check]:
         # Python checkers / self-tests
         Check("asset-pipeline-gate", "python", "tools/assets/check_asset_pipeline.py metadata + determinism + reader gate", check_asset_pipeline_gate),
         Check("asset-pipeline-unittest", "python", "tests/assets/test_check_asset_pipeline.py gate metadata checks", check_asset_pipeline_unittest),
+        Check("texture-upload-validate", "python", "tests/ps4/test_texture_upload_validate.py texture GNM plans/golden/payload gate", check_texture_upload_validate),
         Check("build-manifest-unittest", "python", "tests/assets/test_build_manifest.py synthetic builder tests", check_build_manifest_unittest),
         Check("build-game-bundle-unittest", "python", "tests/assets/test_build_game_bundle.py orchestrator tests", check_build_game_bundle_unittest),
         Check("dgpack-unittest", "python", "tools/assets/test_dgpack.py unit + fixture tests", check_dgpack_unittest),

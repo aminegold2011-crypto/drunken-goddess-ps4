@@ -423,8 +423,15 @@ bundle packs.
    ```
 
    Observed: `Ran 29 tests ... OK` with both env vars set (no skips). Without
-   them: `Ran 29 tests ... OK (skipped=3)` (the 2 native-probe tests and the
-   real-bundle sample test skip; all metadata/golden/synthetic tests run).
+   them: `Ran 29 tests ... OK (skipped=2)` (the native-probe plan test and the
+   native stage/real-payload test skip; all metadata/golden/synthetic/real-bundle
+   payload tests run).
+
+   The suite is registered in the unified CI gate as
+   `texture-upload-validate` in `tools/ci/validate_repo.py`
+   (`python tools/ci/validate_repo.py --list`); it runs the tests directly with
+   no env vars and observed `[PASS] texture-upload-validate 29 tests OK
+   (2 skipped)`.
 
 ## 9. Console / hardware status and next steps
 
