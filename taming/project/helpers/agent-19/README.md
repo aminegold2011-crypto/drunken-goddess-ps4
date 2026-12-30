@@ -30,7 +30,7 @@ binary/game files committed.
 | `evidence/after_agent19_patch_full_audit.json` | Full audit after applying the agent-19 patch (version + buildlist PASS; remaining errors are other owners' slices). |
 | `evidence/apply_result_positive.json` | Before/after sha256 and byte counts from `apply_agent19_patch.py`. |
 | `evidence/ci_crosscheck.json` | Output of `crosscheck_ci.py` (0 errors, 4 notes). |
-| `evidence/negative_tests.log` | Negative tests proving the audit fails on wrong version / stale or disabled build-list / duplicate meta GUID / unresolved prefab GUID and the patch refuses wrong Unity versions. |
+| `evidence/negative_tests.txt` | Negative tests proving the audit fails on wrong version / stale or disabled build-list / duplicate meta GUID / unresolved prefab GUID and the patch refuses wrong Unity versions. |
 
 ## Usage
 

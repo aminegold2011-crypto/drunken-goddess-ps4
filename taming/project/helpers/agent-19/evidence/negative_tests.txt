@@ -1,0 +1,61 @@
+=== NEG1 wrong Unity version: audit must fail ===
+$ python C:\dgps4-a19\repo\taming\project\helpers\agent-19\audit_tam04_config.py C:\taming\UnityProject-negative --only version --strict
+[agent19-audit] version     FAIL errors=2 warnings=0
+  FAIL: m_EditorVersion is '2022.3.0f1', expected '6000.0.85f1'
+  FAIL: missing 'm_EditorVersionWithRevision: 6000.0.85f1 (ee7790f1426a)' line (Unity writes both lines in ProjectVersion.txt)
+[agent19-audit] TOTAL categories=1 errors=2 warnings=0
+exit=1
+=== NEG1 wrong Unity version: patch must refuse ===
+$ python C:\dgps4-a19\repo\taming\project\helpers\agent-19\apply_agent19_patch.py C:\taming\UnityProject-negative --check
+
+STDERR: ERROR: ProjectSettings/ProjectVersion.txt m_EditorVersion is '2022.3.0f1', expected 6000.0.85f1; refusing to patch another Unity version
+exit=2
+=== NEG2 buildlist drift (guid + enabled): audit must fail ===
+$ python C:\dgps4-a19\repo\taming\project\helpers\agent-19\audit_tam04_config.py C:\taming\UnityProject-negative --only buildlist --strict
+[agent19-audit] buildlist   FAIL errors=2 warnings=0
+  FAIL: scene[0] Assets/Scenes/OpeningTitle.unity EditorBuildSettings guid 01866990987eef34983fafeec4bb09c9 != .meta guid 81866990987eef34983fafeec4bb09c9
+  FAIL: scene[1] Assets/Scenes/StartMenu.unity enabled=0 (expected 1)
+[agent19-audit] TOTAL categories=1 errors=2 warnings=0
+exit=1
+=== NEG2 buildlist drift: patch repairs ===
+$ python C:\dgps4-a19\repo\taming\project\helpers\agent-19\apply_agent19_patch.py C:\taming\UnityProject-negative --check
+[agent19-patch] ProjectSettings/ProjectVersion.txt         CHANGED 727158df9c30d6c5 -> 5ac6eeaa4a7e16dd
+  note: appended m_EditorVersionWithRevision line
+[agent19-patch] ProjectSettings/EditorBuildSettings.asset  CHANGED 596ec3651e9de130 -> 8cd31ec1dd8269dc
+  fix: Assets/Scenes/OpeningTitle.unity enabled 1->1 guid 01866990987eef34983fafeec4bb09c9->81866990987eef34983fafeec4bb09c9
+  fix: Assets/Scenes/StartMenu.unity enabled 0->1 guid f270e98193abc294a9070f59b629fbed->f270e98193abc294a9070f59b629fbed
+[agent19-patch] changed=True (check=True)
+exit=1
+=== NEG2 after apply (dry-run only above; now real apply) ===
+$ python C:\dgps4-a19\repo\taming\project\helpers\agent-19\apply_agent19_patch.py C:\taming\UnityProject-negative
+[agent19-patch] ProjectSettings/ProjectVersion.txt         CHANGED 727158df9c30d6c5 -> 5ac6eeaa4a7e16dd
+  note: appended m_EditorVersionWithRevision line
+[agent19-patch] ProjectSettings/EditorBuildSettings.asset  CHANGED 596ec3651e9de130 -> 8cd31ec1dd8269dc
+  fix: Assets/Scenes/OpeningTitle.unity enabled 1->1 guid 01866990987eef34983fafeec4bb09c9->81866990987eef34983fafeec4bb09c9
+  fix: Assets/Scenes/StartMenu.unity enabled 0->1 guid f270e98193abc294a9070f59b629fbed->f270e98193abc294a9070f59b629fbed
+[agent19-patch] changed=True (check=False)
+exit=0
+=== NEG2 after patch: audit passes ===
+$ python C:\dgps4-a19\repo\taming\project\helpers\agent-19\audit_tam04_config.py C:\taming\UnityProject-negative --only version,buildlist --strict
+[agent19-audit] version     PASS errors=0 warnings=0
+[agent19-audit] buildlist   PASS errors=0 warnings=0
+[agent19-audit] TOTAL categories=2 errors=0 warnings=0
+exit=0
+=== NEG3 duplicate meta GUID: audit fails ===
+$ python C:\dgps4-a19\repo\taming\project\helpers\agent-19\audit_tam04_config.py C:\taming\UnityProject-negative --only metas --strict
+[agent19-audit] metas       FAIL errors=1 warnings=1
+  FAIL: duplicate .meta GUID dd5ad5bee51939345b48618922a3b788 -> ['Assets/Scenes/DuplicateProbe.unity', 'Assets/Scenes/Opening.unity']
+  WARN: 67 .cs files have no .cs.meta (owned by agent-34 / owner): Counter({'Assembly-CSharp': 64, 'Assembly-CSharp-firstpass': 2, 'Editor': 1})
+[agent19-audit] TOTAL categories=1 errors=1 warnings=1
+exit=1
+=== NEG4 unresolved non-scene asset GUID: audit fails ===
+$ python C:\dgps4-a19\repo\taming\project\helpers\agent-19\audit_tam04_config.py C:\taming\UnityProject-negative --only scenes --strict
+[agent19-audit] scenes      FAIL errors=6 warnings=0
+  FAIL: Assets/Scenes/MassageRoom.unity: m_Script_unresolved_guid doc &1108 (114:MonoBehaviour GameObject &71 'ActionOrder') guid dbbf95a7d8276e45c738f588a71798c2
+  FAIL: Assets/Scenes/MassageRoom.unity: m_Script_fileID_0 doc &1209 (114:MonoBehaviour GameObject &157 'Text_Rage (1)')
+  FAIL: Assets/Scenes/MassageRoom.unity: m_Script_fileID_0 doc &1333 (114:MonoBehaviour GameObject &268 'Text_Rage')
+  FAIL: Assets/Scenes/MassageRoom.unity: m_Script_unresolved_guid doc &1388 (114:MonoBehaviour GameObject &308 'Debug') guid b59dea4edaf6998877c99268e575505e
+  FAIL: Assets/Scenes/MassageRoom.unity: m_Script_fileID_0 doc &1412 (114:MonoBehaviour GameObject &330 'Text_Rage (1)')
+  FAIL: non-scene asset Assets/GameObject/DebugUIBitField.prefab references unresolved GUID deadbeefdeadbeefdeadbeefdeadbeef (1 refs)
+[agent19-audit] TOTAL categories=1 errors=6 warnings=0
+exit=1

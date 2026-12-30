@@ -245,7 +245,7 @@ All new files (text only, no binaries/game assets), under
 * `evidence/after_agent19_patch_full_audit.json` — audit after agent-19 patch.
 * `evidence/apply_result_positive.json` — before/after sha256 + byte counts.
 * `evidence/ci_crosscheck.json` — cross-check output.
-* `evidence/negative_tests.log` — negative-test transcript.
+* `evidence/negative_tests.txt` — negative-test transcript (renamed from `.log` because `.gitignore` ignores `*.log`).
 * `reports/helpers/tam04-agent-19.md` — this report.
 
 Nothing outside `taming/project/helpers/agent-19/` and `reports/helpers/` was
@@ -289,7 +289,7 @@ on copy `C:\taming\UnityProject-agent19`, negative tests on copy
    Full post-patch audit saved to `evidence/after_agent19_patch_full_audit.json`:
    `version PASS`, `buildlist PASS`, `metas PASS` (warning 67 missing cs meta),
    `iossettings FAIL 20`, `scenes FAIL 5` (unchanged other-owner items).
-4. Negative tests (`C:\taming\negative_tests.log` → `evidence/negative_tests.log`):
+4. Negative tests (`C:\taming\negative_tests.log` → `evidence/negative_tests.txt`):
    * NEG1 wrong Unity version (`2022.3.0f1`): audit `version FAIL errors=2`, exit 1;
      applier refuses with exit 2 (`refusing to patch another Unity version`).
    * NEG2 build-list drift (OpeningTitle guid changed, StartMenu `enabled: 0`):
