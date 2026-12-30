@@ -1,0 +1,297 @@
+{
+ "schema": "dgps4.p49_agent33_manifest/1",
+ "task": "p49",
+ "agent": 33,
+ "role": "helper",
+ "bundle": "analysis/rev/captures/p49_agent33",
+ "source_commits": {
+  "refs_origin": "origin/agent-6/p02",
+  "p02_notes": "golden frames curated in p02 (analysis/rev/captures/shots/*.png); raw PNGs are NOT in this bundle"
+ },
+ "constants": {
+  "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "exe_bytes": 151393064,
+  "seed_game_sha256": "03258026aa95d6279052c046d9e54fd169d243c592f564df1a4900935fae9193",
+  "seed_game_bytes": 2190,
+  "seed_system_sha256": "7f28e2308ec9b68e2b4735bce0e1529629639698708b70d2e517e0a81c67bcb0",
+  "seed_system_bytes": 1866,
+  "game_args": "-windowed -ResX=960 -ResY=540 -d3d11 -AllowSoftwareRendering -nosplash",
+  "max_shot_bytes": 1048576
+ },
+ "refs": {
+  "path": "refs_p02_4x4.json",
+  "schema": "dgps4.p49_agent33_refs/1",
+  "count": 32,
+  "block": 4,
+  "diff_luma": 12,
+  "sha256": "cb01e51ec563a536c0bb2a63fee6b2e55de3ea0300b68887dd571820b7c54a94"
+ },
+ "runs": [
+  {
+   "prefix": "run1",
+   "summary_file": "run1/summary.json",
+   "summary_schema": "dgps4.p49_agent33_run_summary/1",
+   "trace_file": "run1/trace.jsonl",
+   "trace_sha256": "89e22147823ce1837ecdcd951c333c725d2e69e78c4d673c2f95b498ec58b962",
+   "trace_records": 881,
+   "duration_ms": 3220516,
+   "shot_count": 112,
+   "input_count": 72,
+   "click_count": 61,
+   "key_event_count": 8,
+   "hold_event_count": 3,
+   "all_inputs_sendinput": true,
+   "max_shot_bytes": 879890,
+   "max_allowed_shot_bytes": 1048576,
+   "anchors_ok_count": 17,
+   "anchors_total": 17,
+   "anchors_ok": [
+    "title_continue",
+    "bar_round1_turn1",
+    "pause_menu",
+    "settings_general",
+    "settings_language",
+    "drink_select",
+    "level_popup",
+    "level_stats_screen",
+    "post_round_explore",
+    "deception_cards",
+    "to_title_confirm",
+    "title_after_autosave",
+    "continue_explore",
+    "explore_walk",
+    "search_talk",
+    "search_talk_c4",
+    "final_explore"
+   ],
+   "anchors_failed": [],
+   "distinct_anchor_refs": [
+    "012_settings_language.png",
+    "057_bar_idle_1.png",
+    "086_drink_choose_mid.png",
+    "118_after_fade.png",
+    "121_after_level_ok2.png",
+    "127_ingame_pause4.png",
+    "129_ingame_settings2.png",
+    "137_to_title_dlg_b.png",
+    "139_title_after_save_b.png",
+    "142_continue_load3.png",
+    "144_deception_click_b.png",
+    "149_explore_w3.png",
+    "152_search_talk_d1.png",
+    "157_search_talk_c4.png"
+   ],
+   "anchors": [
+    {
+     "anchor": "title_continue",
+     "ok": true,
+     "best_ref": "139_title_after_save_b.png",
+     "best_score": 0.043117,
+     "threshold": 0.15,
+     "shot_file": "shots/085_title_after_save_b.png",
+     "shot_tag": "title_after_save_b",
+     "matching_shot_count": 4
+    },
+    {
+     "anchor": "bar_round1_turn1",
+     "ok": true,
+     "best_ref": "057_bar_idle_1.png",
+     "best_score": 0.033364,
+     "threshold": 0.22,
+     "shot_file": "shots/026_bar_change_click.png",
+     "shot_tag": "bar_change_click",
+     "matching_shot_count": 16
+    },
+    {
+     "anchor": "pause_menu",
+     "ok": true,
+     "best_ref": "127_ingame_pause4.png",
+     "best_score": 0.005648,
+     "threshold": 0.12,
+     "shot_file": "shots/078_post_pause2.png",
+     "shot_tag": "post_pause2",
+     "matching_shot_count": 5
+    },
+    {
+     "anchor": "settings_general",
+     "ok": true,
+     "best_ref": "129_ingame_settings2.png",
+     "best_score": 0.03466,
+     "threshold": 0.12,
+     "shot_file": "shots/016_settings_general.png",
+     "shot_tag": "settings_general",
+     "matching_shot_count": 2
+    },
+    {
+     "anchor": "settings_language",
+     "ok": true,
+     "best_ref": "012_settings_language.png",
+     "best_score": 0.052346,
+     "threshold": 0.12,
+     "shot_file": "shots/020_settings_language_b.png",
+     "shot_tag": "settings_language_b",
+     "matching_shot_count": 2
+    },
+    {
+     "anchor": "drink_select",
+     "ok": true,
+     "best_ref": "086_drink_choose_mid.png",
+     "best_score": 0.061204,
+     "threshold": 0.18,
+     "shot_file": "shots/037_drink_back.png",
+     "shot_tag": "drink_back",
+     "matching_shot_count": 3
+    },
+    {
+     "anchor": "level_popup",
+     "ok": true,
+     "best_ref": "118_after_fade.png",
+     "best_score": 0.0,
+     "threshold": 0.06,
+     "shot_file": "shots/072_after_fade2b.png",
+     "shot_tag": "after_fade2b",
+     "matching_shot_count": 2
+    },
+    {
+     "anchor": "level_stats_screen",
+     "ok": true,
+     "best_ref": "121_after_level_ok2.png",
+     "best_score": 0.001204,
+     "threshold": 0.06,
+     "shot_file": "shots/073_after_level_ok1.png",
+     "shot_tag": "after_level_ok1",
+     "matching_shot_count": 2
+    },
+    {
+     "anchor": "post_round_explore",
+     "ok": true,
+     "best_ref": "149_explore_w3.png",
+     "best_score": 0.00966,
+     "threshold": 0.18,
+     "shot_file": "shots/096_explore_w2.png",
+     "shot_tag": "explore_w2",
+     "matching_shot_count": 10
+    },
+    {
+     "anchor": "deception_cards",
+     "ok": true,
+     "best_ref": "144_deception_click_b.png",
+     "best_score": 0.0,
+     "threshold": 0.06,
+     "shot_file": "shots/080_deception_click_b.png",
+     "shot_tag": "deception_click_b",
+     "matching_shot_count": 4
+    },
+    {
+     "anchor": "to_title_confirm",
+     "ok": true,
+     "best_ref": "137_to_title_dlg_b.png",
+     "best_score": 0.000463,
+     "threshold": 0.06,
+     "shot_file": "shots/082_to_title_dlg.png",
+     "shot_tag": "to_title_dlg",
+     "matching_shot_count": 2
+    },
+    {
+     "anchor": "title_after_autosave",
+     "ok": true,
+     "best_ref": "139_title_after_save_b.png",
+     "best_score": 0.043117,
+     "threshold": 0.15,
+     "shot_file": "shots/085_title_after_save_b.png",
+     "shot_tag": "title_after_save_b",
+     "matching_shot_count": 4
+    },
+    {
+     "anchor": "continue_explore",
+     "ok": true,
+     "best_ref": "142_continue_load3.png",
+     "best_score": 0.016883,
+     "threshold": 0.12,
+     "shot_file": "shots/088_continue_load3.png",
+     "shot_tag": "continue_load3",
+     "matching_shot_count": 6
+    },
+    {
+     "anchor": "explore_walk",
+     "ok": true,
+     "best_ref": "149_explore_w3.png",
+     "best_score": 0.00966,
+     "threshold": 0.15,
+     "shot_file": "shots/096_explore_w2.png",
+     "shot_tag": "explore_w2",
+     "matching_shot_count": 3
+    },
+    {
+     "anchor": "search_talk",
+     "ok": true,
+     "best_ref": "152_search_talk_d1.png",
+     "best_score": 0.074074,
+     "threshold": 0.15,
+     "shot_file": "shots/104_search_talk_c2.png",
+     "shot_tag": "search_talk_c2",
+     "matching_shot_count": 7
+    },
+    {
+     "anchor": "search_talk_c4",
+     "ok": true,
+     "best_ref": "157_search_talk_c4.png",
+     "best_score": 0.012685,
+     "threshold": 0.1,
+     "shot_file": "shots/106_search_talk_c4.png",
+     "shot_tag": "search_talk_c4",
+     "matching_shot_count": 1
+    },
+    {
+     "anchor": "final_explore",
+     "ok": true,
+     "best_ref": "149_explore_w3.png",
+     "best_score": 0.00966,
+     "threshold": 0.18,
+     "shot_file": "shots/096_explore_w2.png",
+     "shot_tag": "explore_w2",
+     "matching_shot_count": 10
+    }
+   ]
+  }
+ ],
+ "file_count": 7,
+ "total_bytes": 1496329,
+ "files": [
+  {
+   "path": "README.md",
+   "bytes": 7542,
+   "sha256": "6b3fd8e43921e964b7ae8a7f3df40d4ee64b0605d0b66e6e199dfb2fb4c90128"
+  },
+  {
+   "path": "refs_p02_4x4.json",
+   "bytes": 703748,
+   "sha256": "cb01e51ec563a536c0bb2a63fee6b2e55de3ea0300b68887dd571820b7c54a94"
+  },
+  {
+   "path": "run1/ctl_steps.json",
+   "bytes": 14976,
+   "sha256": "72422d29335549fed3d1fb8647141f4750e32ea259a96e2e5ba320bf7371be43"
+  },
+  {
+   "path": "run1/env.json",
+   "bytes": 1312,
+   "sha256": "470348354e6d95cef55788d2e50a4c09ea2855ff0afe4521f5d0fbda8b195a47"
+  },
+  {
+   "path": "run1/shots.sha256",
+   "bytes": 10570,
+   "sha256": "94362a031b178f8ef0705ead69badfe3f64147e04612f9d321306b1fc4ea787d"
+  },
+  {
+   "path": "run1/summary.json",
+   "bytes": 551100,
+   "sha256": "340aae12e02ddef3ee116b4b40560063fc3c778f804826608089c2649332bc37"
+  },
+  {
+   "path": "run1/trace.jsonl",
+   "bytes": 207081,
+   "sha256": "89e22147823ce1837ecdcd951c333c725d2e69e78c4d673c2f95b498ec58b962"
+  }
+ ]
+}
