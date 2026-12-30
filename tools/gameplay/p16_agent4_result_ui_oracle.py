@@ -149,13 +149,15 @@ OVERKILL_CONSTRUCTOR_CONTRACT = {
     "native_tree_built_only_when_root_null": True,
     "extracted_widget_tree_empty_by_design": True,
     "defaults": {
-        "SlideInDuration": 0.15,
+        # Native fields are float32; keep the numeric value f32-rounded and the
+        # raw immediate bits alongside so cross-checks compare exact values.
+        "SlideInDuration": f32(0.15),
         "SlideInDuration_offset": "0x470",
         "SlideInDuration_bits": "0x3e19999a",
         "SlideInOffsetX": -120.0,
         "SlideInOffsetX_offset": "0x474",
         "SlideInOffsetX_bits": "0xc2f00000",
-        "FadeOutDuration": 0.2,
+        "FadeOutDuration": f32(0.2),
         "FadeOutDuration_offset": "0x478",
         "FadeOutDuration_bits": "0x3e4ccccd",
         "BandPosition": [24.0, 200.0],
@@ -299,7 +301,10 @@ RESULT_FLOW_CONTRACT = {
     },
     "CS_EVENT_CHALLENGE_100_00": {"exec_order": [74], "commands": ["ShowGrowthScreenLeftOnly"]},
     "CS_EVENT_END10_00": {"exec_order": [105], "commands": ["ShowGrowthScreenLeftOnly"]},
-    "CS_EVENT_END03_END09": {
+    # Exact p07 RESULT_FLOW.event_scripts label grouping six END scripts
+    # (actual event_scripts_decoded.json entries are the six separate
+    # CS_EVENT_END03_00 / END05_00 / END06_00 / END07_01 / END08_00 / END09_00).
+    "CS_EVENT_END03_00/END05_00/END06_00/END07_01/END08_00/END09_00": {
         "commands": ["ShowGrowthScreen(RetryText=SYS_05BTN_END_020)"],
     },
 }
@@ -644,7 +649,11 @@ def wb_coin_is_lose(current: int, goal: int) -> bool:
 def board_count_up_play_rate(
     count_up_length: int, end_time: float, duration: float
 ) -> float:
-    """Recovered U13 algebra; B_BOARD_DURATION leaves Duration source unmapped."""
+    """Recovered U13 algebra; B_BOARD_DURATION leaves Duration source unmapped.
+
+    Modelled with float32 Blueprint arithmetic (UMG PlayRate is float; exact
+    WB_MainGame_Board_Score bytecode precision was not re-disassembled here).
+    """
     duration = f32(duration)
     if duration <= 0.0:
         return 1.0

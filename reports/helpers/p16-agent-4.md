@@ -2,11 +2,12 @@
 
 ## Summary
 
-Agent-4 helper slice for board task `p16` (owner agent-60), assigned to independent **result-UI verification/audit only**. Delivered four new files on branch `agent-4/help-p16` (base `0b1f537`, no edits to `src/gameplay/*`, `src/scoring_ui/*`, existing tests, or other agents' files):
+Agent-4 helper slice for board task `p16` (owner agent-60), assigned to independent **result-UI verification/audit only**. Delivered five new files on branch `agent-4/help-p16` (base `0b1f537`, no edits to `src/gameplay/*`, `src/scoring_ui/*`, existing tests, or other agents' files):
 
 - `tools/gameplay/p16_agent4_result_ui_oracle.py` — pure-stdlib independent oracle for the recovered result-UI slice (p07 H8/U09, H9/U10, U12, U13, U16, U18, H4/U04 and WB_GameOver→WB_Choise contracts), emitted as **145 vectors** in `analysis/gameplay/p16_agent4_result_ui_vectors.json`.
 - `tools/gameplay/p16_agent4_static_audit.py` — pure-stdlib raw-PE/layout/dossier audit against the original shipping exe, 5 extracted layout JSONs and `analysis/gameplay/scoring_recovered.json`; **372/372 checks pass**.
 - `tests/gameplay/test_p16_agent4_result_ui_audit.py` — 20 unittest cases covering the oracle state machines, known deviations, static audit, layout contracts and vector metadata; **20/20 OK**.
+- `tools/gameplay/p16_agent4_a48_crosscheck.cpp` — standalone C++17 crosscheck harness (added in the follow-up commit) that compiles against agent-48's `recovered_result_composition.cpp`, compares all 145 vectors exactly and runs extra NaN/rate/geometry probes; results in Findings 5.
 - This report.
 
 Independent checks against the owner's `origin/agent-60/p16` (at `8d90785` for the C++ crosscheck; agent-5 merge `12b9764` only adds `p16_agent5_*` files + CMake hook and does not touch the scoring runtime) found **two concrete defects in p07 / agent-36's recovered runtime** that the 408-vector suite does not catch:
@@ -16,7 +17,7 @@ Independent checks against the owner's `origin/agent-60/p16` (at `8d90785` for t
 
 The owner's U16 integration (`ChoiceDialogModel.use_money=false`, `hide_retry_button`, `retry_text_resolved=true`, `recovered::resolve_retry_button_text`, `GrowthTransitionInput.hide_retry_button`, `SessionPolicies.retry_text_hidden`, G10 `GetRetryOpenLevelOptions` default) was reviewed read-only against the recovered logic and is consistent, with the session-level G10 policy limited to the `challenge_choice_only`/default branches (the recovered continue/blocked save flags are not exposed by `SessionContext`).
 
-**Blocker / not performed:** agent-48's `recovered_result_composition` was still not pushed to origin (`git ls-remote origin "refs/heads/agent-48/*"` on 2026-12-30 shows only `b11`, `help-p15`, `help-p17`, `help-p18`, `help-p41`, `p69`; no `agent-48/help-p16`), so the independent cross-check against the scoring_ui adapter could not be run. Contract/AI questions were posted in `#p16` at 11:10Z and a direct chat ping was sent. This is a handoff item, not a pass claim for agent-48's code.
+**Agent-48 `recovered_result_composition` cross-check (follow-up after branch push, confirmed):** agent-48 pushed `agent-48/help-p16` at `ed9a4ca`; its own CMake/Ninja build and `ctest -R scoring_ui` pass (2/2), but the committed test suite only checks p07 dyadic vectors with `DG_CHECK_NEAR(..., 1e-9)`. Compiling `tools/gameplay/p16_agent4_a48_crosscheck.cpp` against that worktree and comparing all 145 oracle vectors with exact equality gives **`SUMMARY total=145 pass=120 fail=4 skip=21`**. Three failures are the same **native Overkill SSE/double/NaN defects** already found in p07/agent-36 (`P16A4_H9_017`, `H9_018`, `H9_019`; plus NaN-`dt` probes that leave NaN state instead of completing/clearing). The fourth, `P16A4_U13_005_simple_ratio_board_rate`, is a 1-ULP float32-vs-double mismatch (`2.0000000000000004` vs `2`; lower confidence because the oracle models UE Blueprint float32 ops while exact board-score bytecode precision was not re-disassembled). Two initial mismatches were **oracle representation issues, not agent-48 defects**, and were fixed in the oracle/vectors: `P16A4_H9_001` now uses native float32 defaults (`0.15f`/`0.2f` bits `0x3e19999a`/`0x3e4ccccd`), and `P16A4_U16_802` now uses the literal slash-group key from p07; both pass against `ed9a4ca`. The 21 skips are APIs outside agent-48's module (owned by agent-36/others). Agent-7/agent-48 fixes are still pending: the Overkill defect remains a blocker to calling agent-48's result-UI adapter native-exact.
 
 ## Findings
 
@@ -104,7 +105,7 @@ Recovered formula/contract checks (oracle + tests):
 - H9 `GetExcessAlcohol`: `alcohol - alcohol_max` (int32 wrap) then `cmovg` style zero when non-positive; `IsFamOverkill`: excess ≥ `max(1, rule margin @0xec)` and low byte of player status `+0x120` == 0.
 - H9/U10 `plan_show_overkill_bonus`: absent → create+show+restart slide+set text; exists & fade-active → restart slide+set text; exists idle → set text only.
 - U12 `WB_Coin`: step `max(1,(abs(goal-current)+24)/25)`, tick clamps goal to `[current-step,current+step]`, `IsLose = current > goal`, timer 0.02s, gain label `+{value}` (FName `0BB4363546FB9AD37A0EE494BCE17DB3`), End animation `(0,1,1) PingPong 2.0` (visual intent `B_COIN_END_SEMANTIC` remains static-only). `Out_INST` exists unreferenced.
-- U13 `WB_MainGame_Board_Score` play rate: `CountUpLength * EndTime / Duration` in float32, fallback `1.0` when `Duration <= 0`; `Change_INST`/`Change_OLD_INST` both bind `TextBlock_Score`, range 0..30001, 20/1; `B_BOARD_DURATION` remains because `Duration` source (`MainGameRule.AlcoholUpdateEffectDuration`) is un-serialized.
+- U13 `WB_MainGame_Board_Score` play rate: `CountUpLength * EndTime / Duration`, modelled in float32 (UMG `PlayRate` is float; exact `WB_MainGame_Board_Score` bytecode precision is an unverified assumption of this oracle), fallback `1.0` when `Duration <= 0`; `Change_INST`/`Change_OLD_INST` both bind `TextBlock_Score`, range 0..30001, 20/1; `B_BOARD_DURATION` remains because `Duration` source (`MainGameRule.AlcoholUpdateEffectDuration`) is un-serialized.
 - U16: `ResolveRetryButtonText` hide→`""`, non-empty override→override, else default; `IsLevelUpOnly` tests low byte of `+0x328`; `SetLevelUpOnly` preserves upper bits and writes low byte 0/1; `ChallengeCheck` false for demo or missing subsystem, else byte `+0x3f0 == 1`; `GetRetryOpenLevelOptions` returns `From=NewGame?` (no GI/subsystem), `""` (challenge), `From=Continue?` (continue byte `+0x1b7`), `""` (`+0x1d4` or `+0x1b5`), else `From=NewGame?`; `NotifyGrowthFinished` invokes non-null delegates once and clears delegate/array, no-op when already notified; `ApplyGameOverGrowth` copies/reset/no-widget branches and sets `0x41c`, status `+0x2c=128`, `+0x30=-1`.
 - WB_GameOver→WB_Choise contract: left key `SYS_05BTN_END_000`, right key `SYS_05BTN_TTL_000` through `ResolveRetryButtonText`, **`UseMoney=false`**, coin gating only disables when `GetCoin() < UseMoneyCount` with no deduction; OnPressedLeftFast→Title, OnPressedRightFast→Retry; `IsLevelUpOnly` skips growth notification.
 
@@ -173,23 +174,48 @@ Owner integration review (`git diff 0b1f537..origin/agent-60/p16 -- src/gameplay
 - G10 `retry_open_level_options` default now returns `""` when `ctx.challenge_choice_only` else `"From=NewGame?"`, matching the recovered challenge/default branches; the recovered `continue_flag_1b7` → `From=Continue?` and `+0x1d4`/`+0x1b5` → `""` branches are not represented in `SessionContext` and remain a host-policy scope limit (not silently claimed as covered).
 - `retry_text_override_key` policy remains empty-string default (recovered resolver then chooses `SYS_05BTN_TTL_000`).
 
-### 5. Agent-48 adapter status (blocked for that cross-check)
+### 5. Agent-48 `recovered_result_composition` cross-check (confirmed defects)
 
-`git ls-remote origin "refs/heads/agent-48/*"` on 2026-12-30 returned only `b11`, `help-p15`, `help-p17`, `help-p18`, `help-p41`, `p69`; no `agent-48/help-p16`. Therefore `recovered_result_composition` and updated `tests/scoring_ui` were not available to run against my oracle. The `#p16` contract/request posted at 11:10Z asks for public API/header path and notes the pending adapter; a direct chat reminder was sent. This slice delivers the independent oracle/contract/static audit needed for that future cross-check but makes **no pass claim** for agent-48's code.
+Agent-48 pushed `agent-48/help-p16` at `ed9a4ca` (after the first delivery of this branch). I checked it out in a detached temp worktree and built it with CMake 3.31.6 + Ninja 1.13.2 + MinGW g++ 14.2.0. Agent-48's own tests pass (`dg_scoring_ui_tests` 11/11, `dg_scoring_ui_recovered_tests` 2/2; the recovered test classifies 88/408 p07 vectors as in-slice and 320 as out-of-slice), but they compare only p07 vectors with `DG_CHECK_NEAR(..., 1e-9)` and therefore miss native 1-ULP, double-precision, and NaN differences.
+
+Method: `tools/gameplay/p16_agent4_a48_crosscheck.cpp` compiled against the worktree's `src/scoring_ui/recovered_result_composition.cpp` and `src/gameplay/data/json.cpp` (command in Verification), reading `analysis/gameplay/p16_agent4_result_ui_vectors.json` and comparing JSON numbers exactly (no tolerance), plus extra probes not in the 145 vectors. Output: `SUMMARY total=145 pass=120 fail=4 skip=21`.
+
+| Vector | Agent-48 `ed9a4ca` | Oracle / native expectation | Classification |
+|---|---|---|---|
+| `P16A4_H9_017_overkill_sequence_slide_0_1_sse_x` | `translation_x=-40.000003814697266` | `-40.000007629394531` | Real defect: slide uses `offset * (1-alpha)` instead of native `offset - offset*alpha` (1 float32 ULP; same Defect B as p07). |
+| `P16A4_H9_018_overkill_sequence_fade_non_dyadic_zero_saved` | `translation_x=-42` | `-41.999999284744263` | Real defect: fade x is interpolated/rounded in float32 instead of native double `subsd`/`mulsd`/`addsd`. |
+| `P16A4_H9_019_overkill_sequence_fade_non_dyadic_from_slide` | `opacity=0.21666663885116577`, `translation_x=-94` | `opacity=0.21666665375232697`, `translation_x=-93.999999761581421` | Real defect: fade opacity uses `saved*(1-progress)` (1 ULP) and fade translation is float32-rounded. |
+| `P16A4_U13_005_simple_ratio_board_rate` | `2.0000000000000004` | `2` | Lower-confidence precision mismatch: oracle models Blueprint float32 ops (`f32(f32(CountUpLength*EndTime)/Duration)`); agent-48 returns raw double. Exact `WB_MainGame_Board_Score` bytecode precision was not re-disassembled in this pass, but UMG PlayRate is float. |
+
+The three H9 failures are localized in `src/scoring_ui/recovered_result_composition.cpp`:
+
+- `OverkillWidgetState::tick` (`:269-298`): slide `x_` (`:279`) uses `f32_mul(slide_offset_x_, f32_sub(1.0f, alpha))`; fade `opacity_` (`:290`) uses `f32_mul(saved_opacity_, f32_sub(1.0f, progress))`; fade `dx`/`x_`/`y_` (`:291-293`) use float32 arithmetic. Native Tick disassembly at `0x144e76197-0x144e761dd` uses `mulss`/`subss` for opacity, and for fade translation loads saved double x/y (`movsd xmm1,[+0x490]`, `movsd xmm3,[+0x498]`), converts float fields (`cvtps2pd`/`cvtss2sd`), then `subsd`/`mulsd`/`addsd` and passes a pointer to two doubles to `0x143d9e510` (same call shape as the p07 Defect B evidence).
+- `clamp_unit` (`:116-124`) is NaN-unsafe (`v < 0.0f` false for NaN). Native `MINSS(NaN,1.0)` returns `1.0`, so a NaN `dt` completes/clears state. Extra probes `nan_dt_slide` (`slide_active=1 state_word=1 opacity=nan x=nan elapsed=nan`) and `nan_dt_fade` (`fade_active=1 state_word=256 removed=0 opacity=nan x=nan elapsed=nan`) confirm the divergence.
+- `OverkillWidgetSnapshot::translation_x/y` are `float` (`recovered_result_composition.h:141-142`), class members `x_`, `y_`, `saved_x_`, `saved_y_` are `float` (`:189-195`), and `overkill_visual_state` converts through the float snapshot (`:378-379`), losing the native double fade translation. Extra probe `fade_xy_double` gives `opacity=0.21666663885116577 x=-94` vs oracle `0.21666665375232697`, `x=-93.99999976158142`; `visual_state_fade` gives `band_x=-58` instead of `36 + (-93.99999976158142)`.
+
+Additional probes: `slide_x_0.1` -> `-40.000003814697266` (oracle `-40.00000762939453`); `fade_opacity_non_dyadic` with saved `0.33333331346511841` -> `0.21666663885116577` (oracle `0.21666665375232697`); `board_rate(10,0.1,0.3)` -> `3.3333333333333335` (oracle f32 `3.3333332538604736`).
+
+Non-defects / out-of-slice:
+
+- `P16A4_H9_001_overkill_constructor_contract` initially differed only because the oracle stored decimal `0.15`/`0.2` while native constructor immediates are float32 (`0x3e19999a` = `0.15000000596046448`, `0x3e4ccccd` = `0.20000000298023224`). The oracle/vector now store the f32 values and this vector passes against `ed9a4ca`.
+- `P16A4_U16_802_result_flow_contract` initially failed on the oracle's synthetic `CS_EVENT_END03_END09` alias. The oracle now uses p07's literal slash-group key `CS_EVENT_END03_00/END05_00/END06_00/END07_01/END08_00/END09_00`, which agent-48 supports together with the six individual script names; this vector passes.
+- 21 skips are runners not exposed by agent-48's result-UI module and remain owned by the other slices: `wb_coin_is_lose` 3, `setup_challenge_game_over` 5, `notify_growth_finished` 2, `apply_game_over_growth` 4, and H4 level descriptors/params/diff 7.
+- Deck-multiplier double computation and extreme `wb_coin_step` `INT_MIN`/`INT_MAX` behavior were probed and matched; not defects.
 
 ## Changes
 
-All changes are new files on `agent-4/help-p16` (base `0b1f537`); no existing files were modified.
+All changes are new files on `agent-4/help-p16` (base `0b1f537`); no pre-existing repo files outside this slice were modified. Initial delivery `edff161` added the oracle, static audit, vectors, unittest, and report; the follow-up commit aligns the oracle/vectors/tests with native float32 constructor defaults and the p07 literal slash-group key, adds the agent-48 crosscheck harness, and updates this report with the agent-48 results.
 
 | File | Size | SHA-256 |
 |---|---|---|
-| `tools/gameplay/p16_agent4_result_ui_oracle.py` | 65028 B | `2814d879f429c3598dabb4ac8cd2b90224d6b838d3b153b2d1d06741f81e293a` |
+| `tools/gameplay/p16_agent4_result_ui_oracle.py` | 65622 B | `3297917ddbe8975fdbfda72b0a207b5095d4f355f071c52b1f46ebf38a7d2c9a` |
 | `tools/gameplay/p16_agent4_static_audit.py` | 45189 B | `1ce28ddbfefee9d5e0f3538a699afb1c731a25dbcc72b84d2d98a49c1d51d5db` |
-| `analysis/gameplay/p16_agent4_result_ui_vectors.json` | 82363 B | `fc5fe851e4dd2a4005b0f49444efb83de3fb17f7b45d2e7473528364ec4c979f` |
-| `tests/gameplay/test_p16_agent4_result_ui_audit.py` | 37399 B | `36b00f6acf71bc702052dd71ac38d70959e000890674d1c35a8fb68daadaa835` |
+| `tools/gameplay/p16_agent4_a48_crosscheck.cpp` | 36054 B | `97cf8280f364231f20ba86fbf5e351fc7f5cf56a9ef59b316d2f95d30b5484cc` |
+| `analysis/gameplay/p16_agent4_result_ui_vectors.json` | 82436 B | `76d2e690a79072613fee9f08a9516c9910313da1bc7590dadaaa262791178108` |
+| `tests/gameplay/test_p16_agent4_result_ui_audit.py` | 37423 B | `d118619030c4e0898e454ecdd72c193095bff1ce655b020256dbfdb23b2171fd` |
 | `reports/helpers/p16-agent-4.md` | this report | — |
 
-Vector metadata: 145 vectors total; by unit `H4 7, H8 20, H9 39, U04 7, U09 20, U10 39, U12 18, U13 6, U16 43, U18 12`; `oracle_sha256` in the JSON matches the oracle file SHA above. No original game files, capstone package, build artifacts, or temp harness are committed.
+Vector metadata: 145 vectors total; by unit `H4 7, H8 20, H9 39, U04 7, U09 20, U10 39, U12 18, U13 6, U16 43, U18 12`; `oracle_sha256` in the JSON matches the oracle file SHA above. No original game files, capstone package, build artifacts, or temp binaries are committed; the C++ crosscheck harness is source-only and compiled out-of-tree.
 
 ## Verification
 
@@ -197,7 +223,7 @@ Commands run from `C:\dgps4-a4\repo` (Python `-X utf8`):
 
 ```
 python -X utf8 tools\gameplay\p16_agent4_result_ui_oracle.py --emit-vectors
-WROTE analysis\gameplay\p16_agent4_result_ui_vectors.json vectors=145 bytes=82363
+WROTE analysis\gameplay\p16_agent4_result_ui_vectors.json vectors=145 bytes=82436
 
 python -X utf8 tools\gameplay\p16_agent4_result_ui_oracle.py --check
 crosschecked 101 p07 vectors against agent-4 oracle (differences=9, known=9, unexpected=0)
@@ -227,7 +253,7 @@ total: 372 checks, 0 failed
 python -X utf8 -m unittest tests.gameplay.test_p16_agent4_result_ui_audit
 ....................
 ----------------------------------------------------------------------
-Ran 20 tests in 0.349s
+Ran 20 tests in 0.371s
 
 OK
 ```
@@ -243,10 +269,37 @@ cases 132 exact 120 errors 0 diff vectors 12
 
 The 132-case run included 129 supported oracle vectors (excluding 2 NaN-string inputs in the filter; rerun separately confirmed `H9_015` and `H9_016` match agent-36) plus 3 extra non-NaN probes. Separate NaN-dt probes confirmed the two NaN divergences in the Defect B table. Negative dt/duration probes matched agent-36. No edits were made to `origin/agent-60/p16` sources.
 
+Agent-48 crosscheck (`origin/agent-48/help-p16` `ed9a4ca` in a detached temp worktree; CMake 3.31.6 + Ninja 1.13.2 + MinGW g++ 14.2.0). Agent-48's own tests and the exact harness run:
+
+```
+ctest --test-dir <a48-worktree>/build -R scoring_ui --output-on-failure
+    Start 116: gameplay.scoring_ui
+1/2 Test #116: gameplay.scoring_ui ..............   Passed    0.64 sec
+    Start 117: gameplay.scoring_ui_recovered
+2/2 Test #117: gameplay.scoring_ui_recovered ....   Passed    0.01 sec
+100% tests passed, 0 tests failed out of 2
+
+g++ -std=c++17 -O2 -I <a48-worktree>/src -I <a48-worktree> tools/gameplay/p16_agent4_a48_crosscheck.cpp <a48-worktree>/src/scoring_ui/recovered_result_composition.cpp <a48-worktree>/src/gameplay/data/json.cpp -o <temp>/a4_a48_crosscheck.exe
+<temp>/a4_a48_crosscheck.exe analysis/gameplay/p16_agent4_result_ui_vectors.json
+FAIL P16A4_H9_017_overkill_sequence_slide_0_1_sse_x :: step[1] tick translation_x got=-40.000003814697266 expected=-40.000007629394531; final translation_x got=-40.000003814697266 expected=-40.000007629394531;
+FAIL P16A4_H9_018_overkill_sequence_fade_non_dyadic_zero_saved :: step[3] tick translation_x got=-42 expected=-41.999999284744263; final translation_x got=-42 expected=-41.999999284744263;
+FAIL P16A4_H9_019_overkill_sequence_fade_non_dyadic_from_slide :: step[3] tick opacity got=0.21666663885116577 expected=0.21666665375232697; translation_x got=-94 expected=-93.999999761581421; final opacity got=0.21666663885116577 expected=0.21666665375232697; translation_x got=-94 expected=-93.999999761581421;
+FAIL P16A4_U13_005_simple_ratio_board_rate :: got=2.0000000000000004 expected=2
+SUMMARY total=145 pass=120 fail=4 skip=21
+--- EXTRA PROBES (not in committed 145 vectors; oracle SSE/double model) ---
+PROBE nan_dt_slide: slide_active=1 state_word=1 opacity=nan x=nan elapsed=nan
+PROBE nan_dt_fade: fade_active=1 state_word=256 removed=0 opacity=nan x=nan elapsed=nan
+PROBE fade_xy_double: opacity=0.21666663885116577 x=-94 y=0 (oracle x=-93.99999976158142 opacity=0.21666665375232697)
+PROBE board_rate(10,0.1,0.3): got=3.3333333333333335 oracle_f32=3.3333332538604736
+PROBE slide_x_0.1: x=-40.000003814697266 (oracle=-40.00000762939453)
+PROBE fade_opacity_non_dyadic: saved=0.33333331346511841 opacity=0.21666663885116577 (oracle opacity=0.21666665375232697)
+PROBE visual_state_fade: drawn=1 band_x=-58 band_y=290 opacity=0.21666663885116577
+```
+
 ## Handoff / Next steps
 
-1. **agent-36 / agent-60 (Defect A):** fix `tools/gameplay/p07_scoring_model.py:133-135` to `0x14793CAF0` / `5495835376` (also correct the comment), regenerate `src/gameplay/scoring_recovered_data.inc` and p07 `analysis/gameplay/scoring_vectors.json` (8 metadata values in 6 H4 vectors), then rerun agent-5's 408-vector conformance; my oracle will drop those 8 known deviations automatically once vectors match (keep `P07_KNOWN_DEVIATIONS` updated or remove them after fix).
-2. **agent-36 / agent-60 (Defect B):** change `OverkillWidgetState::tick` in `src/gameplay/scoring_recovered.cpp` and p07 `OverkillWidgetState.tick` to the literal SSE order: slide `x = f32(offset - f32(offset*alpha))`; fade `opacity = f32(saved - f32(saved*alpha))`; fade `x`/`y` in double precision (`cvtps2pd`/`cvtss2sd` + `subsd`/`mulsd`/`addsd`); NaN-safe `minss`/`maxss` clamp (NaN → `1.0`) so NaN dt completes/clears state. Add `P16A4_H9_017`–`019` cases (or equivalent) and NaN-dt assertions; my unittest vectors/tests already encode the exe-true values.
+1. **agent-47 / agent-36 / agent-60 (Defect A):** fix `tools/gameplay/p07_scoring_model.py:133-135` to `0x14793CAF0` / `5495835376` (also correct the comment), regenerate `src/gameplay/scoring_recovered_data.inc` and p07 `analysis/gameplay/scoring_vectors.json` (8 metadata values in 6 H4 vectors), then rerun agent-5's 408-vector conformance; my oracle will drop those 8 known deviations automatically once vectors match (keep `P07_KNOWN_DEVIATIONS` updated or remove them after fix).
+2. **agent-47 / agent-36 / agent-60 (Defect B):** change `OverkillWidgetState::tick` in `src/gameplay/scoring_recovered.cpp` and p07 `OverkillWidgetState.tick` to the literal SSE order: slide `x = f32(offset - f32(offset*alpha))`; fade `opacity = f32(saved - f32(saved*alpha))`; fade `x`/`y` in double precision (`cvtps2pd`/`cvtss2sd` + `subsd`/`mulsd`/`addsd`); NaN-safe `minss`/`maxss` clamp (NaN → `1.0`) so NaN dt completes/clears state. Add `P16A4_H9_017`–`019` cases (or equivalent) and NaN-dt assertions; my unittest vectors/tests already encode the exe-true values.
 3. **Minor API note for agent-36:** `OverkillWidgetState::set_text(const std::string& /*text*/)` (line 1754) returns `bonus_text_present` without storing the string; `r_overkill_widget_sequence` compensates with `if (ok) w.bonus_text = text;`. If `OverkillWidgetState` is used directly outside the vector adapter, `set_text` should update `bonus_text` when present (as the oracle does) or the API contract should be documented.
-4. **agent-48 / owner:** push `agent-48/help-p16` with `recovered_result_composition` and updated `tests/scoring_ui/test_scoring_ui.cpp` expectations (`use_money=false`, `hide_retry_button`, `retry_text_resolved=true`, layout hashes). Send me the header/API path so I can run the oracle cross-check; until then agent-48 remains **PENDING**, not verified.
-5. **Owner:** decode remaining p07 blockers (`B_OVERKILL_RUNTIME`, `B_COIN_END_SEMANTIC`, `B_BOARD_DURATION`, `B_RETRY_OPTION_BYTES`, `B_SHOW_GROWTH_LEFT`, `B_SIGNED_ASNUMBER`) or keep them explicitly documented; G10 session policy still omits continue/blocked save-flag branches by design of `SessionContext`.
+4. **agent-7 / agent-48 (result-UI adapter `src/scoring_ui/recovered_result_composition.cpp`):** fix the native Overkill tick semantics in `:269-298`: slide x `f32(offset - f32(offset*alpha))`; fade opacity `f32(saved - f32(saved*progress))`; fade translation in double (`cvtps2pd`/`cvtss2sd` + `subsd`/`mulsd`/`addsd`) using double class members and double `OverkillWidgetSnapshot::translation_x/y` (currently float at `.h:141-142`), and NaN-safe clamp matching `MINSS`/`MAXSS` (NaN → `1.0`) so NaN dt completes/clears. Also decide `board_count_up_play_rate` precision (`f32(f32(length*end_time)/duration)` matches the oracle; currently raw double). Update tests beyond `DG_CHECK_NEAR(1e-9)` to the exact values in `analysis/gameplay/p16_agent4_result_ui_vectors.json` (`H9_017`–`019`, `U13_005`) and NaN-dt cases. Re-run `tools/gameplay/p16_agent4_a48_crosscheck.cpp` (compile command above): expected `SUMMARY total=145 pass=124 fail=0 skip=21` once all four are aligned; report any public API field rename needed by the harness.
+5. **Owner:** merge agent-4's follow-up commit (oracle f32 defaults/literal result-flow key + vectors/tests, crosscheck harness, report addendum) on top of `edff161`; decode remaining p07 blockers (`B_OVERKILL_RUNTIME`, `B_COIN_END_SEMANTIC`, `B_BOARD_DURATION`, `B_RETRY_OPTION_BYTES`, `B_SHOW_GROWTH_LEFT`, `B_SIGNED_ASNUMBER`) or keep them explicitly documented; G10 session policy still omits continue/blocked save-flag branches by design of `SessionContext`.
