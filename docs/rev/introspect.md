@@ -13,7 +13,7 @@ GPU-less Windows Server 2022 runner (D3D11 WARP); no clean-room values are used.
 | Question | Result | Evidence |
 |---|---|---|
 | Does the original exe run without a GPU? | Yes, under D3D11 WARP in interactive session 2 | `d3d10warp.dll` loaded (95 modules), process PID 4820 alive at `info`, window `UnrealWindow` 960x540 client, title `Drunken Goddess Reflux` |
-| Can we read UObjects/FNames/UMG from outside the process? | Yes, with `OpenProcess(0x410)` + `ReadProcessMemory` only | 41,009-41,982 UObject slots enumerated per snapshot; 5,587-5,806 FNames resolved; 13-304 widget nodes per root; 23-24 state objects |
+| Can we read UObjects/FNames/UMG from outside the process? | Yes, with `OpenProcess(0x410)` + `ReadProcessMemory` only | 41,009-45,734 UObject slots enumerated per snapshot; 5,587-5,927 FNames resolved; 13-304 widget nodes per root (up to 391 across roots); 23-27 state objects |
 | Is the executable packed or protected against memory reads? | No anti-cheat/packer observed in the loaded module list | `protection_audit.anti_cheat_hits == []`, `module_count == 95`; only `steam_api64.dll` + Windows/renderer/media DLLs |
 | Are there debug symbols / logs? | No symbols; no `Saved/Logs` output on the shipping build | `log_file: null`; logging is absent, so state changes are captured by reflection polling (`watch`) rather than log tailing |
 | Does it work cross-session (SSH/session 0 -> session 2 game)? | Yes | Tool ran from the agent shell as `runnervm4wwbs\rdp` against the game launched by Task Scheduler as `runneradmin` in session 2 |
@@ -70,7 +70,7 @@ active underneath modals, so it has the lowest priority).
 - Only third-party runtime DLL is `steam_api64.dll` (Steamworks); no Steam
   overlay or game-guard driver module was loaded in this environment.
 - No process mitigation blocked `OpenProcess(0x410)` + `ReadProcessMemory`; no
-  crash, dialog or anti-tamper reaction occurred across ~35 minutes of repeated
+  crash, dialog or anti-tamper reaction occurred across ~45 minutes of repeated
   snapshots, `widgets` and `watch` polling on the same process.
 - Scope: this is an observation of the loaded module list and read success at
   snapshot time, not a proof about unloaded components or server-side checks.
@@ -201,6 +201,8 @@ All under `analysis/rev/snapshots/`, captured live from the original exe
 | `title.jsonl` | title | 03:01:20Z | `WB_Title_C` | 87 | 24 | 99,281 | `1b45c213ac6925d7e48b52e3c537e2f964dc77c3ea497245ddc199c43c8e8b79` |
 | `settings.jsonl` | settings | 03:03:45Z | `WB_Setting_C`, `WB_Title_C` | 391 | 24 | 157,992 | `4611bb8b91483209d8f36f5729b0ef6ed0f739527609b026ba0d0e1c6acc158f` |
 | `difficulty.jsonl` | difficulty | 03:11:16Z | `WB_DifficultySelect_C`, `WB_Title_C` | 201 | 24 | 121,696 | `2f528957c54b4b71f5d327cf9c138a334b0d5b2acb4f653379d119b9fc05f3b9` |
+| `bar_walk.jsonl` | bar/search walk-in | 03:19:58Z | `WB_MainGame_C`, `WB_SearchMode_C`, `WB_SharedDialogue_C`, `WB_MainGame_Board_C`, `WB_MainGame_Board_Back_C`, `WB_InteractInputButton_C` | 174 | 27 | 120,348 | `fbf6aabdb2d3bd5b0aed6d6a5cd4ecd3150de89597ffcfa348ad838c9879ee4e` |
+| `bar_round.jsonl` | bar (Round 1 TURN 1) | 03:29:28Z | `WB_Choise_C`, `WB_MainGame_C`, `WB_MainGame_Board_C`, `WB_MainGame_Board_Back_C`, `WB_MainGame_DrinkDeckBonus_C`, `WB_SearchMode_C`, `WB_SharedDialogue_C`, `WB_TutorialDialog_C` | 299 | 26 | 145,735 | `67ab2499d1afad220ddb9859e70a5ff483917437076cc1977e39a95f44738e7e` |
 | `events_title_to_bar.jsonl` | watch events | 02:30:44Z-02:31:12Z | title, then title+difficulty | - | - | 658 | `03c26bb45c513c063b0a7a004137dcb16af7be2453831efb3f35ad4d2ba21cf5` |
 
 Note: `events_title_to_bar.jsonl` is a 2-event watch stream from an earlier
@@ -208,7 +210,11 @@ session (`watch_start` at title, then `screen_change` when
 `WB_DifficultySelect_C` appeared); its filename reflects the planned
 title->bar drive and its `inferred_screen` field was produced before the
 `WB_DifficultySelect` hint was added (fixed in this branch). `title.jsonl` and
-`settings.jsonl` were re-captured fresh for the table above.
+`settings.jsonl` were re-captured fresh for the table above. The two bar
+snapshots carry `screen=bar` plus `inferred_screen=search` because
+`WB_SearchMode_C` stays active alongside `WB_MainGame_C` for the bar/tutorial
+sequence; the explicit `screen` label is authoritative and inference is only a
+heuristic cross-check.
 
 ### 5.1 Confirmed content of the snapshots
 
@@ -232,6 +238,36 @@ title->bar drive and its `inferred_screen` field was produced before the
   Intoxication 15`, `Lives (number of candles) 0`, `Starting Hand Size 0`, `Max
   Hand Size 2`, `[Straight]`, `[Strong]`, `Confirm`, `Back`; title root remains
   active underneath.
+- **bar/search walk-in** (`bar_walk.jsonl`): first-person bar exploration
+  right after skipping the opening event scenes; 174 nodes across 6 active
+  roots. `WB_InteractInputButton_C` shows tutorial text `Move`;
+  `WB_SearchMode_C`/`WB_SharedDialogue_C` show `This way.`;
+  `WB_MainGame_C` exposes `TURN`, `Choose`, `View Status`; `WB_MainGame_Board_C`
+  has `FEMME`/`YOU` and `WB_MainGame_Board_Back_C` shows `Hellspirytus`.
+  `BCS_AudioSubsystem.CurrentBGMSound` = `bgm070`;
+  `BCS_MainGameSubsystem` reports `Player` = `BP_Drinker_Player_C` (`BP_PL0000_C_0`),
+  `Bartender` = `BP_BT0000_C`, `DrinkPlacementHandler`, `GlassPlacementHandler`,
+  `Board` = `BP_Board_C`, `CurrentTurn` 0; `BCS_SearchModeSubsystem` has 6 props
+  (`MaxSearchCount` 3, `CurrentCanSearchCount` 1); 27 state objects including
+  `LV_Sandbox_SearchMode_Fam` world context and `BP_GameMode_MainGame_C`.
+- **bar Round 1 TURN 1** (`bar_round.jsonl`): actual bar round board behind the
+  tutorial dialog; 299 nodes across 8 active roots. `WB_Choise_C` (90 nodes)
+  contains `Change`/`Lock In`/`View Hand`; `WB_MainGame_DrinkDeckBonus_C` (26
+  nodes) shows `Challenge Bonus`; `WB_TutorialDialog_C` (15 nodes) shows
+  `Femme's Deception` / `Russian Roulette: Drink to Survive` / `OK`;
+  `WB_MainGame_Board_C` has 25 nodes, `WB_MainGame_C` 79 nodes. State (26
+  objects): `BCS_MainGameSubsystem` `bIsGamePhase=true`, `CurrentPhase=0`,
+  `CurrentTurn=0`, `MainGameDirector`=`BP_MainGameDirector_C`,
+  `MainGameRule`=`BCS_MainGameRuleDataAsset_2147481358`, `bWonCoinFlip=false`,
+  `CoinGainedMultiplier`/`CoinUsedMultiplier`/`FamCoinGainedMultiplier` 1.0,
+  `FamRuleGauge=0`, `FirstUsedTrickSkillItemID=-1`; `BCS_PlayerProgressSubsystem`
+  `CurrentGameLevel=1`, `CurrentRound=1`, `ClearedRound=0`, `CurrentCoins=100`,
+  `CurrentAlcoholMax=15`, `BaseHandLimit=2`, `CurrentPlayerLevel=1`,
+  `CurrentRunAlcoholConsumed=0`, `CurrentSoulCapacity=3`, `CurrentSoulVariety=7`,
+  `CurrentLP=0`/`CurrentMaxLP=0`, `SaveData`=`BCS_SaveGame`, `MainGameRule`=
+  `DA_MainGameRule`, `PlayerLevelDataTable`=`DT_PlayerLevelStatus`;
+  `BCS_DialogueSubsystem.CurrentDialogueText="Think you'll like it?"`;
+  `BCS_AudioSubsystem.CurrentBGMSound="bgm020-1"`.
 - **State across boot/title/settings/difficulty**: 23-24 objects including
   `BCS_PlayerProgressSubsystem` (22 props: `CurrentGameLevel`,
   `CurrentCoins`, `CurrentAlcoholMax`, `CurrentLP`, `BaseHandLimit`, ...),
@@ -240,10 +276,11 @@ title->bar drive and its `inferred_screen` field was produced before the
   `BCS_UserSettingsSubsystem` (5-6), and `World` contexts for the persistent
   Boot map and the `LV_Sandbox_MainGame*` sandbox maps.
 - **Scale**: 41,009 UObjects at boot/title, 41,764 at settings, 41,982 at
-  difficulty (parsed 40,770-41,747; unresolved slots are non-UObject/garbage
-  entries skipped safely). 120 game classes and 644+ classes with instances.
-  Snapshot cost ~35-40 s wall clock on WARP (600k+ `ReadProcessMemory` calls
-  during full UMG/state collection); `info` alone takes ~4 s.
+  difficulty/bar walk-in, 45,734 at the bar round (parsed 40,770-44,484;
+  unresolved slots are non-UObject/garbage entries skipped safely). 120 game
+  classes and 644+ classes with instances. Snapshot cost ~35-40 s wall clock on
+  WARP (600k+ `ReadProcessMemory` calls during full UMG/state collection);
+  `info` alone takes ~4 s.
 
 ## 6. Limitations and honest gaps
 
@@ -254,16 +291,19 @@ title->bar drive and its `inferred_screen` field was produced before the
   that hooking is impossible.
 - **No log/ETW source**: the shipping build writes no `Saved/Logs` and has no
   symbols; all semantics come from live UObject/UMG reflection.
-- **Bar/search/result snapshots**: screens reachable only after the full
-  New Game cutscene/tutorial sequence were not captured by this tool run; the
-  tool's screen inference already recognizes `WB_MainGame`/`WB_CoinFlip` (bar),
-  `WB_SearchMode`/`WB_SearchLevelRoundBanner` (search),
-  `WB_CoinFlipResult`/`WB_Reward`/`WB_GameOver` (result) so those labels attach
-  automatically once `snapshot --screen auto` is run on those screens. See
-  `reports/tasks/p50.md` for the state of this effort.
+- **Result/level snapshots**: the bar round and first-person bar/search walk-in
+  were captured, but the post-round result/level screen (`WB_Reward`/
+  `WB_CoinFlipResult`/`WB_GameOver`) was not reached in this run (it requires
+  finishing the full round, ~15+ more minutes of scripted play). Screen
+  inference already maps those classes to `result` so `snapshot --screen auto`
+  labels it automatically once reached.
+- **Screen inference is heuristic**: `WB_SearchMode_C` remains an active root
+  during the bar round, so inference labels those snapshots `search` even
+  though the explicit `screen` is `bar`; the `screen` field is authoritative.
 - **FText edge cases**: dynamic/localized FTexts backed by unusual helper types
   can mis-resolve (e.g. one difficulty-screen label rendered as `륮ɛ` instead of
-  a numeric/icon value). Static labels listed above resolve cleanly.
+  a numeric/icon value, and a bonus-panel glyph as `᠆`). Static labels listed
+  above resolve cleanly.
 - **State coverage**: `state` captures only reflected properties on the
   allow-listed classes; components, actors and array/container internals are
   not expanded. Object pointers can be stale across context switches — call
