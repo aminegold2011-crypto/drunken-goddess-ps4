@@ -1,0 +1,44 @@
+{
+  "schema": "dg.asset-fragment/1",
+  "producer": "e08-gameplay/1.0",
+  "notes": "synthetic fixture gameplay data (not game content)",
+  "entries": [
+    {
+      "path": "data/boot_config",
+      "type": "data",
+      "format": "json",
+      "source": "../source/data/boot_config.json",
+      "residency": "resident",
+      "priority": 0,
+      "meta": {
+        "dataset": "boot_config",
+        "encoding": "utf-8",
+        "schema": "config.v1"
+      }
+    },
+    {
+      "path": "data/gameplay_tables",
+      "type": "data",
+      "format": "json",
+      "source": "../source/data/gameplay_tables.json",
+      "residency": "preload",
+      "priority": 20,
+      "meta": {
+        "dataset": "gameplay_tables",
+        "encoding": "utf-8",
+        "schema": "tables.v1"
+      }
+    },
+    {
+      "path": "data/raw_probe",
+      "type": "raw",
+      "format": "bin",
+      "source": "../source/data/raw_probe.bin",
+      "residency": "ondemand",
+      "priority": 210,
+      "meta": {
+        "category": "probe"
+      }
+    }
+  ]
+}
