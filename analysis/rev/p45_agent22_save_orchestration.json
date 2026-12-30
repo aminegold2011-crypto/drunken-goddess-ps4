@@ -1,0 +1,2858 @@
+{
+  "schema": "p45_agent22_save_orchestration_v1",
+  "task": "p45",
+  "agent": 22,
+  "role": "helper",
+  "slice": "BCS_PlayerProgressSubsystem save/load orchestration + MySaveModule path/migration (independent exe verification)",
+  "target": {
+    "exe_name": "PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "size": 151393064,
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "image_base": "0x140000000",
+    "pe_sections": [
+      {
+        "name": ".text",
+        "rva": "0x1000",
+        "vsize": 110033836,
+        "raw_ptr": 1536,
+        "raw_size": 110033920
+      },
+      {
+        "name": ".rdata",
+        "rva": "0x68f1000",
+        "vsize": 30649836,
+        "raw_ptr": 110035456,
+        "raw_size": 30649856
+      },
+      {
+        "name": ".data",
+        "rva": "0x862c000",
+        "vsize": 5535976,
+        "raw_ptr": 140685312,
+        "raw_size": 1881600
+      }
+    ]
+  },
+  "verification": {
+    "anchors_checked": 119,
+    "strings_checked": 13,
+    "all_anchor_bytes_match": true,
+    "all_relative_targets_match": true,
+    "descriptor_checks": true,
+    "policy_matrix_checks": [
+      {
+        "name": "v19_writer_value_enables_ge19",
+        "passed": true
+      },
+      {
+        "name": "v20_same_gate_row_as_v19",
+        "passed": true
+      },
+      {
+        "name": "v100_same_gate_row_as_v19",
+        "passed": true
+      },
+      {
+        "name": "intmax_same_gate_row_as_v19",
+        "passed": true
+      },
+      {
+        "name": "v19_v20_v100_intmax_not_rejected",
+        "passed": true
+      },
+      {
+        "name": "v4_not_refused_and_legacy_migration_branch",
+        "passed": true
+      },
+      {
+        "name": "v3_no_upper_bound_gate",
+        "passed": true
+      },
+      {
+        "name": "v0_legacy_defaults",
+        "passed": true
+      },
+      {
+        "name": "neg1_legacy_defaults",
+        "passed": true
+      },
+      {
+        "name": "intmin_legacy_defaults",
+        "passed": true
+      },
+      {
+        "name": "v7_search_state_preserved",
+        "passed": true
+      },
+      {
+        "name": "v13_legacy_vs_v14_modern_search_fields",
+        "passed": true
+      }
+    ]
+  },
+  "headline_findings": [
+    "BCS_SaveGame.SaveDataVersion is IntProperty UPROPERTY +0x28 (descriptor 0x1478de9e0 in reflection array 0x1478e0598, duplicate descriptor 0x1479273c0).",
+    "All five shipping BCS_PlayerProgressSubsystem populate/write paths stamp SaveDataVersion=19 (0x13): 0x144e06242, 0x144e06799 (save entry 0x144e06510), 0x144e0fc19, 0x144e10bb1, 0x144e13740.",
+    "Subsystem loaders/ApplyLoadedSave only perform signed lower-bound compares against SaveDataVersion (1,2,3,5,7,14,19); there is no upper-bound compare or newer-version refusal branch. Values >=19 take the latest branch, negatives take legacy branches.",
+    "p12/p73 typed host policy 'valid 0..3; >3 refused UNSUPPORTED_VERSION' is host policy, not exe behavior, for BCS_SaveGame. p73 explicitly marks SaveDataVersion>3 as not probed.",
+    "ChallengeData slot +0x408 uses BCS_SaveGame::StaticClass(0) at 0x144e0df9e (BCS_SaveGame, not a challenge-specific class), rejects GameLevel mismatch at 0x144e0dfd0, then applies via 0x144e13420(this,1,obj).",
+    "DemoBuild stub 0x144480680 is 32 c0 c3 cc (xor al,al; ret = false) reached by jmp 0x144d90f80; shipping does not take the DemoBuild early-return path.",
+    "No checksum or compression envelope is present in slot writes: SaveGameData 0x144e0d150 calls 0x14289af20 -> SaveGameToMemory 0x14289ad60 then raw slot write; generic loader checks magic 0x53415647 ('GVAS') and only compares FileVersion <3 (no upper bound)."
+  ],
+  "anchors": {
+    "ctor_vptr_lea": {
+      "va": "0x144d1147e",
+      "bytes": "488d053b9fbf02",
+      "note": "ctor: lea rax,[rip+..] -> vtable 0x14790b3c0",
+      "rel_kind": "rip",
+      "rel_target": "0x14790b3c0"
+    },
+    "ctor_gamedata_slot_lea": {
+      "va": "0x144d116a3",
+      "bytes": "488d8bf8030000",
+      "note": "ctor: lea rcx,[rbx+0x3f8] (GameData slot FString member)"
+    },
+    "ctor_gamedata_name_lea": {
+      "va": "0x144d116b1",
+      "bytes": "488d15509bc101",
+      "note": "ctor: lea rdx,[rip+..] -> W:GameData",
+      "rel_kind": "rip",
+      "rel_target": "0x14692b208"
+    },
+    "ctor_zero_3d8": {
+      "va": "0x144d1180d",
+      "bytes": "4889bbd8030000",
+      "note": "ctor: mov [rbx+0x3d8],rdi (null default SaveGame ptr)"
+    },
+    "ctor_zero_3e0": {
+      "va": "0x144d11814",
+      "bytes": "4889bbe0030000",
+      "note": "ctor: mov [rbx+0x3e0],rdi (null GameData object ptr)"
+    },
+    "ctor_zero_3e8": {
+      "va": "0x144d1181b",
+      "bytes": "4889bbe8030000",
+      "note": "ctor: mov [rbx+0x3e8],rdi (null ChallengeData object ptr)"
+    },
+    "ctor_zero_3f0": {
+      "va": "0x144d11822",
+      "bytes": "4088bbf0030000",
+      "note": "ctor: mov byte [rbx+0x3f0],dil=0 (slot mode 0=GameData)"
+    },
+    "ctor_challenge_slot_lea": {
+      "va": "0x144d1182e",
+      "bytes": "488d8b08040000",
+      "note": "ctor: lea rcx,[rbx+0x408] (ChallengeData slot FString member)"
+    },
+    "ctor_challenge_name_lea": {
+      "va": "0x144d11835",
+      "bytes": "488d15cc83c002",
+      "note": "ctor: lea rdx,[rip+..] -> W:ChallengeData",
+      "rel_kind": "rip",
+      "rel_target": "0x147919c08"
+    },
+    "class_staticclass_entry": {
+      "va": "0x144d0b220",
+      "bytes": "4c8bdc4883ec7884c90f85a3000000",
+      "note": "BCS_SaveGame::StaticClass builder (cl=0 builds /Script/Bacchus.BCS_SaveGame; cl!=0 returns global 0x148afde20)"
+    },
+    "save_entry_head": {
+      "va": "0x144e06510",
+      "bytes": "48895c2420555741574883ec30488b81d803000033ed440f",
+      "note": "save entry: checks [rcx+0x3d8] first"
+    },
+    "save_entry_staticclass_call": {
+      "va": "0x144e06538",
+      "bytes": "e8e34cf0ff",
+      "note": "save entry: call BCS_SaveGame::StaticClass(0) when +0x3d8 null",
+      "rel_kind": "call",
+      "rel_target": "0x144d0b220"
+    },
+    "save_entry_newobject_call": {
+      "va": "0x144e0655d",
+      "bytes": "e88e4ca7fd",
+      "note": "save entry: call NewObject 0x14287b1f0",
+      "rel_kind": "call",
+      "rel_target": "0x14287b1f0"
+    },
+    "save_entry_cast_call": {
+      "va": "0x144e0656c",
+      "bytes": "e8af4cf0ff",
+      "note": "save entry: cast check 0x144d0b220 on new object",
+      "rel_kind": "call",
+      "rel_target": "0x144d0b220"
+    },
+    "save_entry_store_3d8": {
+      "va": "0x144e065a8",
+      "bytes": "4889bbd8030000",
+      "note": "save entry: mov [rbx+0x3d8],rdi (default SaveGame object)"
+    },
+    "save_entry_mode_cmp": {
+      "va": "0x144e065af",
+      "bytes": "4038abf0030000",
+      "note": "save entry: cmp byte [rbx+0x3f0],bpl (selects +0x3e0 vs +0x3e8)"
+    },
+    "save_entry_store_3e0": {
+      "va": "0x144e065d5",
+      "bytes": "488983e0030000",
+      "note": "save entry: mov [rbx+0x3e0],rax (mode 0 active GameData object)"
+    },
+    "save_entry_store_3e8": {
+      "va": "0x144e065fb",
+      "bytes": "488983e8030000",
+      "note": "save entry: mov [rbx+0x3e8],rax (mode 1 active ChallengeData object)"
+    },
+    "save_entry_populate_1b4_call": {
+      "va": "0x144e06779",
+      "bytes": "e8f2340000",
+      "note": "save entry: call 0x144e09c70 (populate OneNightCount +0x1b4 from +0x260)",
+      "rel_kind": "call",
+      "rel_target": "0x144e09c70"
+    },
+    "save_entry_stamp_19": {
+      "va": "0x144e06799",
+      "bytes": "c7402813000000",
+      "note": "save entry: mov dword [rax+0x28],0x13 (SaveDataVersion=19)"
+    },
+    "save_entry_post_call": {
+      "va": "0x144e067a0",
+      "bytes": "e8cb500000",
+      "note": "save entry: call 0x144e0b870",
+      "rel_kind": "call",
+      "rel_target": "0x144e0b870"
+    },
+    "save_entry_serialize_call": {
+      "va": "0x144e067b4",
+      "bytes": "e8d7f60200",
+      "note": "save entry: call 0x144e35e90",
+      "rel_kind": "call",
+      "rel_target": "0x144e35e90"
+    },
+    "save_entry_listener_mode_cmp": {
+      "va": "0x144e069af",
+      "bytes": "80bbf003000001",
+      "note": "save entry: cmp byte [rbx+0x3f0],1 (select +0x408 vs +0x3f8 for listener)"
+    },
+    "save_entry_listener_call1": {
+      "va": "0x144e069d6",
+      "bytes": "e8c57c0000",
+      "note": "save entry: call listener 0x144e0e6a0",
+      "rel_kind": "call",
+      "rel_target": "0x144e0e6a0"
+    },
+    "save_entry_listener_call2": {
+      "va": "0x144e06a01",
+      "bytes": "e89a7c0000",
+      "note": "save entry: call listener 0x144e0e6a0 (mode 0 path)",
+      "rel_kind": "call",
+      "rel_target": "0x144e0e6a0"
+    },
+    "save_entry_tail_call": {
+      "va": "0x144e06a09",
+      "bytes": "e8e2790000",
+      "note": "save entry: call tail helper 0x144e0e3f0",
+      "rel_kind": "call",
+      "rel_target": "0x144e0e3f0"
+    },
+    "writer_stamp_0608a": {
+      "va": "0x144e06242",
+      "bytes": "c7402813000000",
+      "note": "func 0x144e0608a: mov dword [rax+0x28],0x13"
+    },
+    "writer_stamp_f912": {
+      "va": "0x144e0fc19",
+      "bytes": "c7402813000000",
+      "note": "func 0x144e0f912: mov dword [rax+0x28],0x13"
+    },
+    "writer_stamp_10844": {
+      "va": "0x144e10bb1",
+      "bytes": "c7402813000000",
+      "note": "func 0x144e10844: mov dword [rax+0x28],0x13"
+    },
+    "writer_stamp_13730": {
+      "va": "0x144e13740",
+      "bytes": "c7422813000000",
+      "note": "func 0x144e13730: mov dword [rdx+0x28],0x13 (copies subsystem state into save object)"
+    },
+    "caller_reset_new": {
+      "va": "0x144e094d3",
+      "bytes": "e838d0ffff",
+      "note": "func 0x144e09390 (new/reset): call save entry 0x144e06510",
+      "rel_kind": "call",
+      "rel_target": "0x144e06510"
+    },
+    "caller_save_after_mutation": {
+      "va": "0x144e0de47",
+      "bytes": "e8c486ffff",
+      "note": "func 0x144e0dd60 (save after mutation): call save entry 0x144e06510",
+      "rel_kind": "call",
+      "rel_target": "0x144e06510"
+    },
+    "caller_challenge_save": {
+      "va": "0x144e0e063",
+      "bytes": "e8a884ffff",
+      "note": "func 0x144e0e010 (challenge save): call save entry 0x144e06510",
+      "rel_kind": "call",
+      "rel_target": "0x144e06510"
+    },
+    "caller_f912_tail": {
+      "va": "0x144e0fccb",
+      "bytes": "e94068ffff",
+      "note": "func 0x144e0f912 tail jmp save entry 0x144e06510",
+      "rel_kind": "jmp",
+      "rel_target": "0x144e06510"
+    },
+    "demobuild_stub": {
+      "va": "0x144480680",
+      "bytes": "32c0c3cc",
+      "note": "DemoBuild stub: xor al,al; ret; jmp 0x144d90f80 -> here => false in shipping"
+    },
+    "demobuild_cond_jmp": {
+      "va": "0x144d90f80",
+      "bytes": "e9fbf66eff",
+      "note": "DemoBuild cond: jmp 0x144480680 (resolves false)",
+      "rel_kind": "jmp",
+      "rel_target": "0x144480680"
+    },
+    "gamedata_loader_demobuild_call": {
+      "va": "0x144e0e30d",
+      "bytes": "e86e2367ff",
+      "note": "GameData loader: call DemoBuild stub; jne 0x144e0e3d7",
+      "rel_kind": "call",
+      "rel_target": "0x144480680"
+    },
+    "gamedata_guard": {
+      "va": "0x144e0e31a",
+      "bytes": "388319040000",
+      "note": "GameData loader: cmp byte [rbx+0x419],al(0); jne fail"
+    },
+    "gamedata_mode_cmp": {
+      "va": "0x144e0e326",
+      "bytes": "3883f0030000",
+      "note": "GameData loader: cmp byte [rbx+0x3f0],al(0); je return true (nothing to load in mode 0)"
+    },
+    "gamedata_active_ptr_cmp": {
+      "va": "0x144e0e332",
+      "bytes": "4883bbe003000000",
+      "note": "GameData loader: cmp qword [rbx+0x3e0],0; jne reuse/apply"
+    },
+    "gamedata_slot_lea": {
+      "va": "0x144e0e33c",
+      "bytes": "488d8bf8030000",
+      "note": "GameData loader: lea rcx,[rbx+0x3f8] (GameData slot)"
+    },
+    "gamedata_load_call": {
+      "va": "0x144e0e345",
+      "bytes": "e86622a8fd",
+      "note": "GameData loader: call LoadGameFromSlot 0x1428905b0(&+0x3f8,0)",
+      "rel_kind": "call",
+      "rel_target": "0x1428905b0"
+    },
+    "gamedata_staticclass_call": {
+      "va": "0x144e0e354",
+      "bytes": "e8c7ceefff",
+      "note": "GameData loader: call BCS_SaveGame::StaticClass(0) for cast",
+      "rel_kind": "call",
+      "rel_target": "0x144d0b220"
+    },
+    "gamedata_reset_call": {
+      "va": "0x144e0e3aa",
+      "bytes": "e8c1faffff",
+      "note": "GameData loader: call reset helper 0x144e0de70(save)",
+      "rel_kind": "call",
+      "rel_target": "0x144e0de70"
+    },
+    "gamedata_apply_jmp": {
+      "va": "0x144e0e3c5",
+      "bytes": "e956500000",
+      "note": "GameData loader tail: jmp SetActiveSave 0x144e13420(this,0,obj)",
+      "rel_kind": "jmp",
+      "rel_target": "0x144e13420"
+    },
+    "challenge_loader_ending_gate_call": {
+      "va": "0x144e0df2d",
+      "bytes": "e86ee4ffff",
+      "note": "ChallengeData loader: call 0x144e0c3a0 (ending/selection gate); fail -> false",
+      "rel_kind": "call",
+      "rel_target": "0x144e0c3a0"
+    },
+    "challenge_loader_guard": {
+      "va": "0x144e0df3a",
+      "bytes": "80bb1904000000",
+      "note": "ChallengeData loader: cmp byte [rbx+0x419],0; jne fail"
+    },
+    "challenge_loader_mode_cmp": {
+      "va": "0x144e0df47",
+      "bytes": "80bbf003000001",
+      "note": "ChallengeData loader: cmp byte [rbx+0x3f0],1; if mode already 1 -> +0x232=1 return true"
+    },
+    "challenge_loader_set232": {
+      "va": "0x144e0df50",
+      "bytes": "c6833202000001",
+      "note": "ChallengeData loader: mov byte [rbx+0x232],1 (success flag)"
+    },
+    "challenge_loader_cached_ptr_cmp": {
+      "va": "0x144e0df64",
+      "bytes": "4883bbe803000000",
+      "note": "ChallengeData loader: cmp qword [rbx+0x3e8],0; jne reuse"
+    },
+    "challenge_loader_slot_exists_call": {
+      "va": "0x144e0df71",
+      "bytes": "e8babbffff",
+      "note": "ChallengeData loader: call 0x144e09b30 slot-exists when +0x3e8 null",
+      "rel_kind": "call",
+      "rel_target": "0x144e09b30"
+    },
+    "challenge_loader_slot_lea": {
+      "va": "0x144e0df86",
+      "bytes": "488d8b08040000",
+      "note": "ChallengeData loader: lea rcx,[rbx+0x408] (ChallengeData slot)"
+    },
+    "challenge_loader_load_call": {
+      "va": "0x144e0df8f",
+      "bytes": "e81c26a8fd",
+      "note": "ChallengeData loader: call LoadGameFromSlot 0x1428905b0(&+0x408,0)",
+      "rel_kind": "call",
+      "rel_target": "0x1428905b0"
+    },
+    "challenge_loader_staticclass_arg": {
+      "va": "0x144e0df9c",
+      "bytes": "33c9",
+      "note": "ChallengeData loader: xor ecx,ecx (StaticClass(0) -> BCS_SaveGame)"
+    },
+    "challenge_loader_staticclass_call": {
+      "va": "0x144e0df9e",
+      "bytes": "e87dd2efff",
+      "note": "ChallengeData loader: call BCS_SaveGame::StaticClass(0) cast",
+      "rel_kind": "call",
+      "rel_target": "0x144d0b220"
+    },
+    "challenge_loader_gamelevel_call": {
+      "va": "0x144e0dfcb",
+      "bytes": "e870d6ffff",
+      "note": "ChallengeData loader: call 0x144e0b640 -> max(1,manager+0x120)",
+      "rel_kind": "call",
+      "rel_target": "0x144e0b640"
+    },
+    "challenge_loader_gamelevel_cmp": {
+      "va": "0x144e0dfd0",
+      "bytes": "3947307520",
+      "note": "ChallengeData loader: cmp [rdi+0x30],eax (GameLevel); jne fail"
+    },
+    "challenge_loader_reset_call": {
+      "va": "0x144e0dfdb",
+      "bytes": "e890feffff",
+      "note": "ChallengeData loader: call reset helper 0x144e0de70(save)",
+      "rel_kind": "call",
+      "rel_target": "0x144e0de70"
+    },
+    "challenge_loader_apply_call": {
+      "va": "0x144e0dfe8",
+      "bytes": "e833540000",
+      "note": "ChallengeData loader: call SetActiveSave 0x144e13420(this,1,obj)",
+      "rel_kind": "call",
+      "rel_target": "0x144e13420"
+    },
+    "challenge_loader_fail": {
+      "va": "0x144e0dff5",
+      "bytes": "488b5c243032c0",
+      "note": "ChallengeData loader fail path: return false (does not set +0x232)"
+    },
+    "set_active_guard": {
+      "va": "0x144e13428",
+      "bytes": "80b91904000000",
+      "note": "SetActiveSave: cmp byte [rcx+0x419],0 -> return false"
+    },
+    "set_active_mode_cmp": {
+      "va": "0x144e13444",
+      "bytes": "0fb681f0030000",
+      "note": "SetActiveSave: movzx eax, byte [rcx+0x3f0]"
+    },
+    "set_active_mode_cmp2": {
+      "va": "0x144e1344b",
+      "bytes": "403ac5",
+      "note": "SetActiveSave: cmp al,bpl (mode); je return true if already active mode"
+    },
+    "set_active_slot_clear_call": {
+      "va": "0x144e13481",
+      "bytes": "e83a37ceff",
+      "note": "SetActiveSave: call 0x144af6bc0 (clear old slot object)",
+      "rel_kind": "call",
+      "rel_target": "0x144af6bc0"
+    },
+    "set_active_apply_call": {
+      "va": "0x144e13544",
+      "bytes": "e817e5ffff",
+      "note": "SetActiveSave: call ApplyLoadedSave 0x144e11a60(this,1) when +0x3d8!=0",
+      "rel_kind": "call",
+      "rel_target": "0x144e11a60"
+    },
+    "set_active_copy_260": {
+      "va": "0x144e13556",
+      "bytes": "3883f0030000",
+      "note": "SetActiveSave: cmp byte [rbx+0x3f0],al(0) around +0x260 copy"
+    },
+    "set_active_store_260": {
+      "va": "0x144e13570",
+      "bytes": "898360020000",
+      "note": "SetActiveSave: mov [rbx+0x260],eax (OneNightCount copy)"
+    },
+    "set_active_clear_232": {
+      "va": "0x144e13576",
+      "bytes": "c6833202000000",
+      "note": "SetActiveSave tail: mov byte [rbx+0x232],0; return true"
+    },
+    "applysave_ptr_required": {
+      "va": "0x144e11a71",
+      "bytes": "4883b9d803000000",
+      "note": "ApplyLoadedSave: cmp qword [rcx+0x3d8],0; requires non-null SaveGame"
+    },
+    "applysave_gate_v2": {
+      "va": "0x144e11acf",
+      "bytes": "837828027d09",
+      "note": "ApplyLoadedSave: cmp dword [rax+0x28],2; jge latest (v<2 legacy)"
+    },
+    "applysave_gate_v3": {
+      "va": "0x144e11bcb",
+      "bytes": "837828037c08",
+      "note": "ApplyLoadedSave: cmp dword [rax+0x28],3; jl legacy (v>=3 uses +0x1c0)"
+    },
+    "applysave_gate_v19": {
+      "va": "0x144e11c06",
+      "bytes": "837a28137c06",
+      "note": "ApplyLoadedSave: cmp dword [rdx+0x28],0x13; jl (v>=19 enables post19 branch when sil)"
+    },
+    "applysave_gate_v1": {
+      "va": "0x144e11c44",
+      "bytes": "44397a287d",
+      "note": "ApplyLoadedSave: cmp dword [rdx+0x28],r15d(1); jge latest (v<1 legacy defaults)"
+    },
+    "applysave_gate_v5": {
+      "va": "0x144e12123",
+      "bytes": "837828057d0f",
+      "note": "ApplyLoadedSave: cmp dword [rax+0x28],5; jge skip legacy migration"
+    },
+    "applysave_v5_migration_call": {
+      "va": "0x144e1212c",
+      "bytes": "e8ffaeffff",
+      "note": "ApplyLoadedSave: v<5 call 0x144e0d030",
+      "rel_kind": "call",
+      "rel_target": "0x144e0d030"
+    },
+    "applysave_v5_legacy_flag": {
+      "va": "0x144e12131",
+      "bytes": "c6831b04000001",
+      "note": "ApplyLoadedSave: v<5 mov byte [rbx+0x41b],1"
+    },
+    "applysave_after_v5_call": {
+      "va": "0x144e1213b",
+      "bytes": "e8f0f4ffff",
+      "note": "ApplyLoadedSave: call 0x144e11630",
+      "rel_kind": "call",
+      "rel_target": "0x144e11630"
+    },
+    "reset_helper_head": {
+      "va": "0x144e0de70",
+      "bytes": "4885d2747f55488bec",
+      "note": "BCS_SaveGame reset helper 0x144e0de70: test rdx,rdx; je ret; prologue"
+    },
+    "reset_helper_gate_v7": {
+      "va": "0x144e0de7d",
+      "bytes": "837a28077d6c",
+      "note": "reset helper: cmp dword [rdx+0x28],7; jge skip; v<7 resets +0x280 SearchState"
+    },
+    "reset_helper_template_call": {
+      "va": "0x144e0dece",
+      "bytes": "e8ed6cffff",
+      "note": "reset helper: call 0x144e04bc0(obj+0x280, template)",
+      "rel_kind": "call",
+      "rel_target": "0x144e04bc0"
+    },
+    "gamelevel_helper_head": {
+      "va": "0x144e0b640",
+      "bytes": "488b81d0020000",
+      "note": "0x144e0b640: rax=[rcx+0x2d0] (manager)"
+    },
+    "gamelevel_helper_ret": {
+      "va": "0x144e0b64c",
+      "bytes": "8b8020010000",
+      "note": "0x144e0b640: eax=[rax+0x120]; max(1,eax) via cmovl"
+    },
+    "search_gate_getter_v7": {
+      "va": "0x144e181ba",
+      "bytes": "837828077c10",
+      "note": "func 0x144e181a0: cmp [rax+0x28],7; jl false; requires byte [save+0x280]!=0"
+    },
+    "search_gate_consumer_v7": {
+      "va": "0x144e1e070",
+      "bytes": "837828070f8c09040000",
+      "note": "func 0x144e1e040: cmp [rax+0x28],7; jl early (legacy)"
+    },
+    "search_gate_consumer_v14": {
+      "va": "0x144e16c20",
+      "bytes": "837e280e4c8be00f8c",
+      "note": "func 0x144e16bdb: cmp [rsi+0x28],0x0e; jl legacy; v>=14 uses +0x2a8/+0x2c0 search fields"
+    },
+    "reset_clear_3e8": {
+      "va": "0x144e09709",
+      "bytes": "4889abe8030000",
+      "note": "reset/delete: mov [rbx+0x3e8],rbp=0"
+    },
+    "reset_gamedata_slot_lea": {
+      "va": "0x144e09710",
+      "bytes": "488d8bf8030000",
+      "note": "reset/delete: lea rcx,[rbx+0x3f8] (GameData slot)"
+    },
+    "reset_gamedata_slot_exists_call": {
+      "va": "0x144e09717",
+      "bytes": "e8442ba7fd",
+      "note": "reset/delete: call 0x14287c260 slot-exists(&+0x3f8,0)",
+      "rel_kind": "call",
+      "rel_target": "0x14287c260"
+    },
+    "reset_gamedata_reset_call": {
+      "va": "0x144e09723",
+      "bytes": "e8187e0000",
+      "note": "reset/delete: call 0x144e11540",
+      "rel_kind": "call",
+      "rel_target": "0x144e11540"
+    },
+    "reset_gamedata_delete_call": {
+      "va": "0x144e09752",
+      "bytes": "e8c91fa7fd",
+      "note": "reset/delete: call 0x14287b720 delete slot(&+0x3f8,0)",
+      "rel_kind": "call",
+      "rel_target": "0x14287b720"
+    },
+    "reset_challenge_slot_lea": {
+      "va": "0x144e096d7",
+      "bytes": "488d8b08040000",
+      "note": "reset/delete: lea rcx,[rbx+0x408] (ChallengeData slot)"
+    },
+    "reset_challenge_slot_exists_call": {
+      "va": "0x144e096de",
+      "bytes": "e87d2ba7fd",
+      "note": "reset/delete: call 0x14287c260 slot-exists(&+0x408,0)",
+      "rel_kind": "call",
+      "rel_target": "0x14287c260"
+    },
+    "reset_challenge_delete_call": {
+      "va": "0x144e096f3",
+      "bytes": "e82820a7fd",
+      "note": "reset/delete: call 0x14287b720 delete slot(&+0x408,0)",
+      "rel_kind": "call",
+      "rel_target": "0x14287b720"
+    },
+    "generic_loader_magic_cmp": {
+      "va": "0x142890768",
+      "bytes": "817c2460475641537411",
+      "note": "generic loader: cmp dword [rsp+0x60],0x53415647 ('GVAS'); je"
+    },
+    "generic_loader_fileversion_cmp": {
+      "va": "0x1428902f1",
+      "bytes": "837c2454037c10",
+      "note": "generic loader: cmp dword [rsp+0x54],3; jl legacy; no upper-bound refusal"
+    },
+    "generic_save_core_call": {
+      "va": "0x14289af46",
+      "bytes": "e815feffff",
+      "note": "SaveGameToSlot helper 0x14289af20: call SaveGameToMemory 0x14289ad60",
+      "rel_kind": "call",
+      "rel_target": "0x14289ad60"
+    },
+    "gamedata_save_direct_call": {
+      "va": "0x144e0d1f7",
+      "bytes": "e824dda8fd",
+      "note": "SaveGameData 0x144e0d150: call 0x14289af20(obj,&+0x3f8,0)",
+      "rel_kind": "call",
+      "rel_target": "0x14289af20"
+    },
+    "savegame_slot_direct_call": {
+      "va": "0x144e0d1fc",
+      "bytes": "84c0752680",
+      "note": "SaveGameData: test al,al; jne ... (fallthrough on raw slot write failure)"
+    },
+    "path_env_lea": {
+      "va": "0x1461b10b9",
+      "bytes": "488d15b8693101",
+      "note": "path builder: lea rdx,[rip+..] -> W:LOCALAPPDATA",
+      "rel_kind": "rip",
+      "rel_target": "0x1474c7a78"
+    },
+    "path_env_read_call": {
+      "va": "0x1461b10c3",
+      "bytes": "e8289c16fb",
+      "note": "path builder: call 0x14131acf0(env var)",
+      "rel_kind": "call",
+      "rel_target": "0x14131acf0"
+    },
+    "path_empty_lea": {
+      "va": "0x1461b10d3",
+      "bytes": "488d0d46197700",
+      "note": "path builder: lea rcx -> empty FString 0x146922a20 when env empty",
+      "rel_kind": "rip",
+      "rel_target": "0x146922a20"
+    },
+    "path_seg_dotdot_lea": {
+      "va": "0x1461b10fc",
+      "bytes": "488d05a58c7800",
+      "note": "path builder segment[1]: W:..",
+      "rel_kind": "rip",
+      "rel_target": "0x146939da8"
+    },
+    "path_seg_locallow_lea": {
+      "va": "0x1461b1112",
+      "bytes": "488d05b7693101",
+      "note": "path builder segment[2]: W:LocalLow",
+      "rel_kind": "rip",
+      "rel_target": "0x1474c7ad0"
+    },
+    "path_seg_alliance_lea": {
+      "va": "0x1461b112a",
+      "bytes": "488d0537a27801",
+      "note": "path builder segment[3]: W:AllianceArts",
+      "rel_kind": "rip",
+      "rel_target": "0x14793b368"
+    },
+    "path_seg_game_lea": {
+      "va": "0x1461b113c",
+      "bytes": "488d05ed587801",
+      "note": "path builder segment[4]: W:PUKEY_GODDESS_SHOT_TRICK",
+      "rel_kind": "rip",
+      "rel_target": "0x147936a30"
+    },
+    "path_join_call1": {
+      "va": "0x1461b114e",
+      "bytes": "e83d5111fb",
+      "note": "path builder: call join(5 segments) 0x1412c6290",
+      "rel_kind": "call",
+      "rel_target": "0x1412c6290"
+    },
+    "path_format_lea": {
+      "va": "0x1461b1156",
+      "bytes": "488d15b3c0c901",
+      "note": "path builder: lea rdx -> W:%s.sav",
+      "rel_kind": "rip",
+      "rel_target": "0x147e4d210"
+    },
+    "path_format_call": {
+      "va": "0x1461b1161",
+      "bytes": "e84a45fcfa",
+      "note": "path builder: call format 0x1411756b0('%s.sav', slot)",
+      "rel_kind": "call",
+      "rel_target": "0x1411756b0"
+    },
+    "path_join_call2": {
+      "va": "0x1461b11a1",
+      "bytes": "e8ea5011fb",
+      "note": "path builder: call join(activeDir, filename) 0x1412c6290",
+      "rel_kind": "call",
+      "rel_target": "0x1412c6290"
+    },
+    "path_migration_call": {
+      "va": "0x1461b1246",
+      "bytes": "e8a5faffff",
+      "note": "path builder: call migration helper 0x1461b0cf0 under critical section",
+      "rel_kind": "call",
+      "rel_target": "0x1461b0cf0"
+    },
+    "path_migration_store": {
+      "va": "0x1461b1252",
+      "bytes": "88052c6a9802",
+      "note": "path builder: mov [0x148b37c84],al (migration result bool)"
+    },
+    "legacy_scan_glob_lea": {
+      "va": "0x1461b0e74",
+      "bytes": "488d0555ecea00",
+      "note": "migration helper: lea rax -> W:*.sav",
+      "rel_kind": "rip",
+      "rel_target": "0x14705fad0"
+    },
+    "legacy_vtable_78": {
+      "va": "0x1461b0e7f",
+      "bytes": "488b5978",
+      "note": "migration helper: mov rbx,[rcx+0x78] (file enumeration vtable slot)"
+    },
+    "legacy_enum_call": {
+      "va": "0x1461b0e5c",
+      "bytes": "e89ff8fffa",
+      "note": "migration helper: call 0x1411b0700 (file API)",
+      "rel_kind": "call",
+      "rel_target": "0x1411b0700"
+    },
+    "legacy_join_call1": {
+      "va": "0x1461b0df0",
+      "bytes": "e89b5411fb",
+      "note": "migration helper: call join 0x1412c6290",
+      "rel_kind": "call",
+      "rel_target": "0x1412c6290"
+    },
+    "legacy_active_exists_call": {
+      "va": "0x1461b0e08",
+      "bytes": "ff9018010000",
+      "note": "migration helper: call [rax+0x118] (activeDir exists)"
+    },
+    "legacy_copy_call": {
+      "va": "0x1461b0fc2",
+      "bytes": "ff9008020000",
+      "note": "migration helper: call [rax+0x208] (copy/move file to activeDir)"
+    },
+    "legacy_fail_report": {
+      "va": "0x1461b101e",
+      "bytes": "41ffd0",
+      "note": "migration helper: call r8 = [rax+0x1f8] (report failure on activeDir)"
+    },
+    "legacy_ret_true": {
+      "va": "0x1461b106d",
+      "bytes": "b001",
+      "note": "migration helper: mov al,1"
+    }
+  },
+  "strings": [
+    {
+      "name": "GameData",
+      "va": "0x14692b208",
+      "text": "GameData",
+      "encoding": "u16",
+      "raw_hex": "470061006d00650044006100740061000000",
+      "note": "slot name in ctor (+0x3f8)"
+    },
+    {
+      "name": "ChallengeData",
+      "va": "0x147919c08",
+      "text": "ChallengeData",
+      "encoding": "u16",
+      "raw_hex": "4300680061006c006c0065006e006700650044006100740061000000",
+      "note": "slot name in ctor (+0x408)"
+    },
+    {
+      "name": "BCS_SaveGame",
+      "va": "0x14791a4e8",
+      "text": "BCS_SaveGame",
+      "encoding": "u16",
+      "raw_hex": "4200430053005f005300610076006500470061006d0065000000",
+      "note": "class name used by StaticClass builder 0x144d0b220"
+    },
+    {
+      "name": "Script_Bacchus",
+      "va": "0x1478458c0",
+      "text": "/Script/Bacchus",
+      "encoding": "u16",
+      "raw_hex": "2f005300630072006900700074002f0042006100630063006800750073000000",
+      "note": "package path for BCS_SaveGame class builder"
+    },
+    {
+      "name": "LOCALAPPDATA",
+      "va": "0x1474c7a78",
+      "text": "LOCALAPPDATA",
+      "encoding": "u16",
+      "raw_hex": "4c004f00430041004c0041005000500044004100540041000000",
+      "note": "environment variable name in path builder 0x1461b10b9"
+    },
+    {
+      "name": "LocalLow",
+      "va": "0x1474c7ad0",
+      "text": "LocalLow",
+      "encoding": "u16",
+      "raw_hex": "4c006f00630061006c004c006f0077000000",
+      "note": "path segment"
+    },
+    {
+      "name": "AllianceArts",
+      "va": "0x14793b368",
+      "text": "AllianceArts",
+      "encoding": "u16",
+      "raw_hex": "41006c006c00690061006e006300650041007200740073000000",
+      "note": "path segment"
+    },
+    {
+      "name": "PUKEY_GODDESS_SHOT_TRICK",
+      "va": "0x147936a30",
+      "text": "PUKEY_GODDESS_SHOT_TRICK",
+      "encoding": "u16",
+      "raw_hex": "500055004b00450059005f0047004f00440044004500530053005f00530048004f0054005f0054005200490043004b000000",
+      "note": "active path segment"
+    },
+    {
+      "name": "dotdot",
+      "va": "0x146939da8",
+      "text": "..",
+      "encoding": "u16",
+      "raw_hex": "2e002e000000",
+      "note": "path segment"
+    },
+    {
+      "name": "sav_format",
+      "va": "0x147e4d210",
+      "text": "%s.sav",
+      "encoding": "u16",
+      "raw_hex": "250073002e007300610076000000",
+      "note": "filename format"
+    },
+    {
+      "name": "DrunkenGoddessReflux",
+      "va": "0x147e4d1e0",
+      "text": "DrunkenGoddessReflux",
+      "encoding": "u16",
+      "raw_hex": "4400720075006e006b0065006e0047006f00640064006500730073005200650066006c00750078000000",
+      "note": "legacy migration directory name (also passed to migration helper)"
+    },
+    {
+      "name": "sav_glob",
+      "va": "0x14705fad0",
+      "text": "*.sav",
+      "encoding": "u16",
+      "raw_hex": "2a002e007300610076000000",
+      "note": "migration scan glob"
+    },
+    {
+      "name": "SaveDataVersion_name",
+      "va": "0x1478e1480",
+      "text": "SaveDataVersion",
+      "encoding": "ascii",
+      "raw_hex": "536176654461746156657273696f6e00",
+      "note": "FProperty name string pointed to by descriptors 0x1478de9e0 / 0x1479273c0"
+    }
+  ],
+  "bcs_savegame_class": {
+    "name": "BCS_SaveGame",
+    "class_path": "/Script/Bacchus.BCS_SaveGame",
+    "staticclass_builder_va": "0x144d0b220",
+    "class_size": "0x2d0",
+    "alignment": 8,
+    "class_flags": "0x10000000",
+    "class_name_string_va": "0x14791a4e8",
+    "package_string_va": "0x1478458c0",
+    "global_class_holder_va": "0x148afde20",
+    "new_object_va": "0x14287b1f0",
+    "cast_check_va": "0x14287b720",
+    "slot_exists_va": "0x14287c260",
+    "source": "BCS_SaveGame::StaticClass builder 0x144d0b220 verified by anchor class_staticclass_entry + string anchors; class size/flags from builder immediates noted in prior agent-22 disassembly"
+  },
+  "property_layout": {
+    "property_array_va": "0x1478e0598",
+    "entry0_method_va": "0x144d0b1b0",
+    "entry_count": 69,
+    "descriptor_count": 68,
+    "top_level_count": 48,
+    "template_descriptor_count": 20,
+    "descriptor_bytes_note": "name_ptr@+0x00, flags u64@+0x10, type_id u32@+0x18, dim u16@+0x30, offset_raw u16@+0x32, field_u34 u16@+0x34, field_u38 u32@+0x38; RAF aa",
+    "save_data_version": {
+      "descriptor_va": "0x1478de9e0",
+      "duplicate_descriptor_va": "0x1479273c0",
+      "duplicate_descriptor": {
+        "descriptor_va": "0x1479273c0",
+        "name_ptr": "0x1478e1480",
+        "name": "SaveDataVersion",
+        "flags": "0x0010000001000014",
+        "type_id": 3,
+        "type_name": "IntProperty",
+        "dim": 1,
+        "offset_raw": 40,
+        "field_u34": 0,
+        "field_u38": 1200228336
+      },
+      "type_id": 3,
+      "type_name": "IntProperty",
+      "dim": 1,
+      "uproperty_offset": "0x28",
+      "offset_raw": 40,
+      "flags_primary": "0x0010000001000004",
+      "flags_duplicate": "0x0010000001000014",
+      "encoding": "int32 little-endian at BCS_SaveGame+0x28"
+    },
+    "top_level_properties": [
+      {
+        "descriptor_va": "0x1478e0460",
+        "name_ptr": "0x1478e08f8",
+        "name": "bWillBust",
+        "flags": "0x0010000000000080",
+        "type_id": 76,
+        "type_name": "BoolProperty",
+        "dim": 1,
+        "offset_raw": 1,
+        "field_u34": 8,
+        "field_u38": 1145544352,
+        "array_index": 1,
+        "is_template_descriptor": false
+      },
+      {
+        "descriptor_va": "0x1478e0518",
+        "name_ptr": "0x1469732a8",
+        "name": "ReturnValue",
+        "flags": "0x0010000000000580",
+        "type_id": 10,
+        "type_name": "Type0x0a",
+        "dim": 1,
+        "offset_raw": 4,
+        "field_u34": 0,
+        "field_u38": 1200489632,
+        "array_index": 2,
+        "is_template_descriptor": false
+      },
+      {
+        "descriptor_va": "0x1478de9e0",
+        "name_ptr": "0x1478e1480",
+        "name": "SaveDataVersion",
+        "flags": "0x0010000001000004",
+        "type_id": 3,
+        "type_name": "IntProperty",
+        "dim": 1,
+        "offset_raw": 40,
+        "field_u34": 0,
+        "field_u38": 0,
+        "array_index": 3,
+        "is_template_descriptor": false
+      },
+      {
+        "descriptor_va": "0x1478dea60",
+        "name_ptr": "0x1478e1548",
+        "name": "ClearRoundIndex",
+        "flags": "0x0010000001000000",
+        "type_id": 3,
+        "type_name": "IntProperty",
+        "dim": 1,
+        "offset_raw": 44,
+        "field_u34": 0,
+        "field_u38": 4325461,
+        "array_index": 4,
+        "is_template_descriptor": false
+      },
+      {
+        "descriptor_va": "0x1478deb28",
+        "name_ptr": "0x14784e120",
+        "name": "GameLevel",
+        "flags": "0x0010000001000004",
+        "type_id": 3,
+        "type_name": "IntProperty",
+        "dim": 1,
+        "offset_raw": 48,
+        "field_u34": 0,
+        "field_u38": 1184382352,
+        "array_index": 5,
+        "is_template_descriptor": false
+      },
+      {
+        "descriptor_va": "0x1478deba0",
+        "name_ptr": "0x1478e8d98",
+        "name": "LevelWinCount",
+        "flags": "0x0010000001000004",
+        "type_id": 3,
+        "type_name": "IntProperty",
+        "dim": 1,
+        "offset_raw": 52,
+        "field_u34": 0,
+        "field_u38": 0,
+        "array_index": 6,
+        "is_template_descriptor": false
+      },
+      {
+        "descriptor_va": "0x1478dec20",
+        "name_ptr": "0x1478e1808",
+        "name": "ChallengeMaxStartedInternalLevel",
+        "flags": "0x0010000001000000",
+        "type_id": 3,
+        "type_name": "IntProperty",
+        "dim": 1,
+        "offset_raw": 56,
+        "field_u34": 0,
+        "field_u38": 1200494848,
+        "array_index": 7,
+        "is_template_descriptor": false
+      },
+      {
+        "descriptor_va": "0x1478dec58",
+        "name_ptr": "0x1478e1900",
+        "name": "ChallengeBattleRound",
+        "flags": "0x0010000001000000",
+        "type_id": 3,
+        "type_name": "IntProperty",
+        "dim": 1,
+        "offset_raw": 60,
+        "field_u34": 0,
+        "field_u38": 1200487024,
+        "array_index": 8,
+        "is_template_descriptor": false
+      },
+      {
+        "descriptor_va": "0x1478ded10",
+        "name_ptr": "0x1478e1aa0",
+        "name": "bChallengeBattleUsesLevel4",
+        "flags": "0x0010000001000000",
+        "type_id": 76,
+        "type_name": "BoolProperty",
+        "dim": 1,
+        "offset_raw": 1,
+        "field_u34": 720,
+        "field_u38": 1152458384,
+        "array_index": 9,
+        "is_template_descriptor": false
+      },
+      {
+        "descriptor_va": "0x1478ded90",
+        "name_ptr": "0x1478e1b08",
+        "name": "ChallengeBGMGameLevel",
+        "flags": "0x0010000001000000",
+        "type_id": 3,
+        "type_name": "IntProperty",
+        "dim": 1,
+        "offset_raw": 68,
+        "field_u34": 0,
+        "field_u38": 1200487136,
+        "array_index": 10,
+        "is_template_descriptor": false
+      },
+      {
+        "descriptor_va": "0x1478deef0",
+        "name_ptr": "0x1478e1be0",
+        "name": "EachRoundWinCounts",
+        "flags": "0x0010000001000000",
+        "type_id": 23,
+        "type_name": "MapProperty",
+        "dim": 1,
+        "offset_raw": 72,
+        "field_u34": 0,
+        "field_u38": 1200495728,
+        "array_index": 13,
+        "is_template_descriptor": false
+      },
+      {
+        "descriptor_va": "0x1478def98",
+        "name_ptr": "0x1478e1c70",
+        "name": "UnlockedDrinkIDs",
+        "flags": "0x0010000001000000",
+        "type_id": 22,
+        "type_name": "ArrayProperty",
+        "dim": 1,
+        "offset_raw": 152,
+        "field_u34": 0,
+        "field_u38": 1184314024,
+        "array_index": 15,
+        "is_template_descriptor": false
+      },
+      {
+        "descriptor_va": "0x1478df050",
+        "name_ptr": "0x1478e1c88",
+        "name": "CurrentSkillItemIDs",
+        "flags": "0x0010000001000000",
+        "type_id": 22,
+        "type_name": "ArrayProperty",
+        "dim": 1,
+        "offset_raw": 168,
+        "field_u34": 0,
+        "field_u38": 1200592320,
+        "array_index": 17,
+        "is_template_descriptor": false
+      },
+      {
+        "descriptor_va": "0x1478df140",
+        "name_ptr": "0x1478f95c0",
+        "name": "SkillItemRanks",
+        "flags": "0x0010000001000000",
+        "type_id": 23,
+        "type_name": "MapProperty",
+        "dim": 1,
+        "offset_raw": 184,
+        "field_u34": 0,
+        "field_u38": 1200592576,
+        "array_index": 20,
+        "is_template_descriptor": false
+      },
+      {
+        "descriptor_va": "0x1478df220",
+        "name_ptr": "0x1478f96c0",
+        "name": "SeenSkillRanks",
+        "flags": "0x0010000001000004",
+        "type_id": 23,
+        "type_name": "MapProperty",
+        "dim": 1,
+        "offset_raw": 264,
+        "field_u34": 0,
+        "field_u38": 1154525504,
+        "array_index": 23,
+        "is_template_descriptor": false
+      },
+      {
+        "descriptor_va": "0x1478df2b0",
+        "name_ptr": "0x1478e1e88",
+        "name": "AchievedEndingIDs",
+        "flags": "0x0010000001000000",
+        "type_id": 22,
+        "type_name": "ArrayProperty",
+        "dim": 1,
+        "offset_raw": 344,
+        "field_u34": 0,
+        "field_u38": 4325461,
+        "array_index": 25,
+        "is_template_descriptor": false
+      },
+      {
+        "descriptor_va": "0x1478df358",
+        "name_ptr": "0x1478e1ea0",
+        "name": "EndingIDsReachedThisRun",
+        "flags": "0x0010000001000000",
+        "type_id": 22,
+        "type_name": "ArrayProperty",
+        "dim": 1,
+        "offset_raw": 360,
+        "field_u34": 0,
+        "field_u38": 0,
+        "array_index": 27,
+        "is_template_descriptor": false
+      },
+      {
+        "descriptor_va": "0x1478df3a0",
+        "name_ptr": "0x1478e1fb0",
+        "name": "bHasSeenFamRuleSuggest",
+        "flags": "0x0010000001000000",
+        "type_id": 76,
+        "type_name": "BoolProperty",
+        "dim": 1,
+        "offset_raw": 1,
+        "field_u34": 720,
+        "field_u38": 1154494816,
+        "array_index": 28,
+        "is_template_descriptor": false
+      },
+      {
+        "descriptor_va": "0x1478df420",
+        "name_ptr": "0x1478e2048",
+        "name": "bHasSeenDrinkDeckHelp",
+        "flags": "0x0010000001000000",
+        "type_id": 76,
+        "type_name": "BoolProperty",
+        "dim": 1,
+        "offset_raw": 1,
+        "field_u34": 720,
+        "field_u38": 1154494832,
+        "array_index": 29,
+        "is_template_descriptor": false
+      },
+      {
+        "descriptor_va": "0x1478df520",
+        "name_ptr": "0x1478e20d0",
+        "name": "bHasSeenFirstPlayHelp",
+        "flags": "0x0010000001000000",
+        "type_id": 76,
+        "type_name": "BoolProperty",
+        "dim": 1,
+        "offset_raw": 1,
+        "field_u34": 720,
+        "field_u38": 1154494848,
+        "array_index": 30,
+        "is_template_descriptor": false
+      },
+      {
+        "descriptor_va": "0x1478df600",
+        "name_ptr": "0x1478e2120",
+        "name": "bHasSeenLevelHelp",
+        "flags": "0x0010000001000000",
+        "type_id": 76,
+        "type_name": "BoolProperty",
+        "dim": 1,
+        "offset_raw": 1,
+        "field_u34": 720,
+        "field_u38": 1154494864,
+        "array_index": 31,
+        "is_template_descriptor": false
+      },
+      {
+        "descriptor_va": "0x1478df6f0",
+        "name_ptr": "0x1478e21b8",
+        "name": "bHasSeenFamTrickHelp",
+        "flags": "0x0010000001000000",
+        "type_id": 76,
+        "type_name": "BoolProperty",
+        "dim": 1,
+        "offset_raw": 1,
+        "field_u34": 720,
+        "field_u38": 1154494880,
+        "array_index": 32,
+        "is_template_descriptor": false
+      },
+      {
+        "descriptor_va": "0x1478df800",
+        "name_ptr": "0x1478e2260",
+        "name": "bHasAcquiredRabbitMemo",
+        "flags": "0x0010000001000014",
+        "type_id": 76,
+        "type_name": "BoolProperty",
+        "dim": 1,
+        "offset_raw": 1,
+        "field_u34": 720,
+        "field_u38": 1154494896,
+        "array_index": 33,
+        "is_template_descriptor": false
+      },
+      {
+        "descriptor_va": "0x1478df8f0",
+        "name_ptr": "0x1478e22c0",
+        "name": "AcquiredTipIDs",
+        "flags": "0x0010000001000014",
+        "type_id": 22,
+        "type_name": "ArrayProperty",
+        "dim": 1,
+        "offset_raw": 384,
+        "field_u34": 0,
+        "field_u38": 1349805383,
+        "array_index": 35,
+        "is_template_descriptor": false
+      },
+      {
+        "descriptor_va": "0x1478df978",
+        "name_ptr": "0x1478e2318",
+        "name": "ReadTipIDs",
+        "flags": "0x0010000001000014",
+        "type_id": 22,
+        "type_name": "ArrayProperty",
+        "dim": 1,
+        "offset_raw": 400,
+        "field_u34": 0,
+        "field_u38": 1154487088,
+        "array_index": 37,
+        "is_template_descriptor": false
+      },
+      {
+        "descriptor_va": "0x1478dfa08",
+        "name_ptr": "0x1478e23c0",
+        "name": "SeenPaintingIDs",
+        "flags": "0x0010000001000014",
+        "type_id": 22,
+        "type_name": "ArrayProperty",
+        "dim": 1,
+        "offset_raw": 416,
+        "field_u34": 0,
+        "field_u38": 4325441,
+        "array_index": 39,
+        "is_template_descriptor": false
+      },
+      {
+        "descriptor_va": "0x1478dfaa0",
+        "name_ptr": "0x1478e24d8",
+        "name": "bHasPressedChallengeButton",
+        "flags": "0x0010000001000014",
+        "type_id": 76,
+        "type_name": "BoolProperty",
+        "dim": 1,
+        "offset_raw": 1,
+        "field_u34": 720,
+        "field_u38": 1154495248,
+        "array_index": 40,
+        "is_template_descriptor": false
+      },
+      {
+        "descriptor_va": "0x1478dfb00",
+        "name_ptr": "0x1478e2510",
+        "name": "bFamInRoom",
+        "flags": "0x0010000001000014",
+        "type_id": 76,
+        "type_name": "BoolProperty",
+        "dim": 1,
+        "offset_raw": 1,
+        "field_u34": 720,
+        "field_u38": 1154495264,
+        "array_index": 41,
+        "is_template_descriptor": false
+      },
+      {
+        "descriptor_va": "0x1478dfc10",
+        "name_ptr": "0x1478e2568",
+        "name": "bFamRoomMorningTalkPending",
+        "flags": "0x0010000001000014",
+        "type_id": 76,
+        "type_name": "BoolProperty",
+        "dim": 1,
+        "offset_raw": 1,
+        "field_u34": 720,
+        "field_u38": 1154495280,
+        "array_index": 42,
+        "is_template_descriptor": false
+      },
+      {
+        "descriptor_va": "0x1478dfc50",
+        "name_ptr": "0x1478e25e8",
+        "name": "OneNightCount",
+        "flags": "0x0010000001000014",
+        "type_id": 3,
+        "type_name": "IntProperty",
+        "dim": 1,
+        "offset_raw": 436,
+        "field_u34": 0,
+        "field_u38": 1699966543,
+        "array_index": 43,
+        "is_template_descriptor": false
+      },
+      {
+        "descriptor_va": "0x1478dfcd0",
+        "name_ptr": "0x1478e26d0",
+        "name": "bHasWonAgainstFam",
+        "flags": "0x0010000001000000",
+        "type_id": 76,
+        "type_name": "BoolProperty",
+        "dim": 1,
+        "offset_raw": 1,
+        "field_u34": 720,
+        "field_u38": 1154495296,
+        "array_index": 44,
+        "is_template_descriptor": false
+      },
+      {
+        "descriptor_va": "0x1478dfd28",
+        "name_ptr": "0x1478a0ad0",
+        "name": "AlcoholMax",
+        "flags": "0x0010000001000000",
+        "type_id": 3,
+        "type_name": "IntProperty",
+        "dim": 1,
+        "offset_raw": 444,
+        "field_u34": 0,
+        "field_u38": 1200590224,
+        "array_index": 45,
+        "is_template_descriptor": false
+      },
+      {
+        "descriptor_va": "0x1478dfd60",
+        "name_ptr": "0x1478f8d90",
+        "name": "PersistentAlcoholMaxBonus",
+        "flags": "0x0010000001000000",
+        "type_id": 3,
+        "type_name": "IntProperty",
+        "dim": 1,
+        "offset_raw": 448,
+        "field_u34": 0,
+        "field_u38": 1200498664,
+        "array_index": 46,
+        "is_template_descriptor": false
+      },
+      {
+        "descriptor_va": "0x1478dfd98",
+        "name_ptr": "0x1478e27e8",
+        "name": "Coins",
+        "flags": "0x0010000001000000",
+        "type_id": 3,
+        "type_name": "IntProperty",
+        "dim": 1,
+        "offset_raw": 452,
+        "field_u34": 0,
+        "field_u38": 1200229416,
+        "array_index": 47,
+        "is_template_descriptor": false
+      },
+      {
+        "descriptor_va": "0x1478dfdd0",
+        "name_ptr": "0x1478a0c28",
+        "name": "LP",
+        "flags": "0x0010000001000000",
+        "type_id": 3,
+        "type_name": "IntProperty",
+        "dim": 1,
+        "offset_raw": 456,
+        "field_u34": 0,
+        "field_u38": 1200591080,
+        "array_index": 48,
+        "is_template_descriptor": false
+      },
+      {
+        "descriptor_va": "0x1478dfe08",
+        "name_ptr": "0x1478f90e8",
+        "name": "InitialActiveTrickCount",
+        "flags": "0x0010000001000000",
+        "type_id": 3,
+        "type_name": "IntProperty",
+        "dim": 1,
+        "offset_raw": 460,
+        "field_u34": 0,
+        "field_u38": 1818326597,
+        "array_index": 49,
+        "is_template_descriptor": false
+      },
+      {
+        "descriptor_va": "0x1478dfe50",
+        "name_ptr": "0x1478e29a0",
+        "name": "PlayerLevel",
+        "flags": "0x0010000001000000",
+        "type_id": 3,
+        "type_name": "IntProperty",
+        "dim": 1,
+        "offset_raw": 464,
+        "field_u34": 0,
+        "field_u38": 0,
+        "array_index": 50,
+        "is_template_descriptor": false
+      },
+      {
+        "descriptor_va": "0x1478dfed0",
+        "name_ptr": "0x1478e2a00",
+        "name": "TotalXP",
+        "flags": "0x0010000001000000",
+        "type_id": 3,
+        "type_name": "IntProperty",
+        "dim": 1,
+        "offset_raw": 468,
+        "field_u34": 0,
+        "field_u38": 1184314024,
+        "array_index": 51,
+        "is_template_descriptor": false
+      },
+      {
+        "descriptor_va": "0x1478dffb0",
+        "name_ptr": "0x14789d190",
+        "name": "Difficulty",
+        "flags": "0x0010000001000014",
+        "type_id": 30,
+        "type_name": "EnumProperty",
+        "dim": 1,
+        "offset_raw": 472,
+        "field_u34": 0,
+        "field_u38": 1154409456,
+        "array_index": 53,
+        "is_template_descriptor": false
+      },
+      {
+        "descriptor_va": "0x1478dfff0",
+        "name_ptr": "0x1478e2b48",
+        "name": "RunAlcoholConsumed",
+        "flags": "0x0010000001000000",
+        "type_id": 3,
+        "type_name": "IntProperty",
+        "dim": 1,
+        "offset_raw": 476,
+        "field_u34": 0,
+        "field_u38": 0,
+        "array_index": 54,
+        "is_template_descriptor": false
+      },
+      {
+        "descriptor_va": "0x1478e00c0",
+        "name_ptr": "0x1478e2be8",
+        "name": "bBarDrinkBonusPending",
+        "flags": "0x0010000001000000",
+        "type_id": 76,
+        "type_name": "BoolProperty",
+        "dim": 1,
+        "offset_raw": 1,
+        "field_u34": 720,
+        "field_u38": 1154495552,
+        "array_index": 55,
+        "is_template_descriptor": false
+      },
+      {
+        "descriptor_va": "0x1478e0110",
+        "name_ptr": "0x1478e2cc8",
+        "name": "LastSavedTime",
+        "flags": "0x0010000001000000",
+        "type_id": 25,
+        "type_name": "StructProperty",
+        "dim": 1,
+        "offset_raw": 488,
+        "field_u34": 0,
+        "field_u38": 1095035088,
+        "array_index": 56,
+        "is_template_descriptor": false
+      },
+      {
+        "descriptor_va": "0x1478e01c0",
+        "name_ptr": "0x1478e2cf0",
+        "name": "AcquiredSoulCounts",
+        "flags": "0x0010000001000000",
+        "type_id": 23,
+        "type_name": "MapProperty",
+        "dim": 1,
+        "offset_raw": 496,
+        "field_u34": 0,
+        "field_u38": 0,
+        "array_index": 59,
+        "is_template_descriptor": false
+      },
+      {
+        "descriptor_va": "0x1478e02c0",
+        "name_ptr": "0x1478e2dd8",
+        "name": "OwnedKeyItemIDs",
+        "flags": "0x0010000001000000",
+        "type_id": 22,
+        "type_name": "ArrayProperty",
+        "dim": 1,
+        "offset_raw": 576,
+        "field_u34": 0,
+        "field_u38": 1200500368,
+        "array_index": 61,
+        "is_template_descriptor": false
+      },
+      {
+        "descriptor_va": "0x1478e0340",
+        "name_ptr": "0x1478e2e90",
+        "name": "EverAcquiredKeyItemIDs",
+        "flags": "0x0010000001000000",
+        "type_id": 22,
+        "type_name": "ArrayProperty",
+        "dim": 1,
+        "offset_raw": 592,
+        "field_u34": 0,
+        "field_u38": 1200500536,
+        "array_index": 63,
+        "is_template_descriptor": false
+      },
+      {
+        "descriptor_va": "0x1478e03f0",
+        "name_ptr": "0x1478e2f38",
+        "name": "PendingNextRoundSoulIDs",
+        "flags": "0x0010000001000000",
+        "type_id": 22,
+        "type_name": "ArrayProperty",
+        "dim": 1,
+        "offset_raw": 608,
+        "field_u34": 0,
+        "field_u38": 1200500704,
+        "array_index": 65,
+        "is_template_descriptor": false
+      },
+      {
+        "descriptor_va": "0x1478e04e0",
+        "name_ptr": "0x1478e2fe0",
+        "name": "RecentAcquiredSoulIDs",
+        "flags": "0x0010000001000004",
+        "type_id": 22,
+        "type_name": "ArrayProperty",
+        "dim": 1,
+        "offset_raw": 624,
+        "field_u34": 0,
+        "field_u38": 1184314024,
+        "array_index": 67,
+        "is_template_descriptor": false
+      },
+      {
+        "descriptor_va": "0x1478e0560",
+        "name_ptr": "0x1478e30d8",
+        "name": "SearchState",
+        "flags": "0x0010000001000014",
+        "type_id": 25,
+        "type_name": "StructProperty",
+        "dim": 1,
+        "offset_raw": 640,
+        "field_u34": 0,
+        "field_u38": 1154527664,
+        "array_index": 68,
+        "is_template_descriptor": false
+      }
+    ],
+    "template_descriptors": [
+      {
+        "descriptor_va": "0x1478dee00",
+        "name_ptr": "0x1478e1be0",
+        "name": "EachRoundWinCounts",
+        "flags": "0x0000000000000000",
+        "type_id": 3,
+        "type_name": "IntProperty",
+        "dim": 1,
+        "offset_raw": 1,
+        "field_u34": 0,
+        "field_u38": 1818326597,
+        "array_index": 11,
+        "is_template_descriptor": true
+      },
+      {
+        "descriptor_va": "0x1478deea0",
+        "name_ptr": "0x1478e1bf8",
+        "name": "EachRoundWinCounts_Key",
+        "flags": "0x0000000000000000",
+        "type_id": 3,
+        "type_name": "IntProperty",
+        "dim": 1,
+        "offset_raw": 0,
+        "field_u34": 0,
+        "field_u38": 1684955464,
+        "array_index": 12,
+        "is_template_descriptor": true
+      },
+      {
+        "descriptor_va": "0x1478def28",
+        "name_ptr": "0x1478e1c70",
+        "name": "UnlockedDrinkIDs",
+        "flags": "0x0000000000000000",
+        "type_id": 3,
+        "type_name": "IntProperty",
+        "dim": 1,
+        "offset_raw": 0,
+        "field_u34": 0,
+        "field_u38": 1199886576,
+        "array_index": 14,
+        "is_template_descriptor": true
+      },
+      {
+        "descriptor_va": "0x1478df008",
+        "name_ptr": "0x1478e1c88",
+        "name": "CurrentSkillItemIDs",
+        "flags": "0x0000000000000000",
+        "type_id": 3,
+        "type_name": "IntProperty",
+        "dim": 1,
+        "offset_raw": 0,
+        "field_u34": 0,
+        "field_u38": 1200484192,
+        "array_index": 16,
+        "is_template_descriptor": true
+      },
+      {
+        "descriptor_va": "0x1478df088",
+        "name_ptr": "0x1478f95c0",
+        "name": "SkillItemRanks",
+        "flags": "0x0000000000000000",
+        "type_id": 3,
+        "type_name": "IntProperty",
+        "dim": 1,
+        "offset_raw": 1,
+        "field_u34": 0,
+        "field_u38": 1184314024,
+        "array_index": 18,
+        "is_template_descriptor": true
+      },
+      {
+        "descriptor_va": "0x1478df100",
+        "name_ptr": "0x1478f95f8",
+        "name": "SkillItemRanks_Key",
+        "flags": "0x0000000000000000",
+        "type_id": 3,
+        "type_name": "IntProperty",
+        "dim": 1,
+        "offset_raw": 0,
+        "field_u34": 0,
+        "field_u38": 1200484544,
+        "array_index": 19,
+        "is_template_descriptor": true
+      },
+      {
+        "descriptor_va": "0x1478df178",
+        "name_ptr": "0x1478f96c0",
+        "name": "SeenSkillRanks",
+        "flags": "0x0000000000000000",
+        "type_id": 3,
+        "type_name": "IntProperty",
+        "dim": 1,
+        "offset_raw": 1,
+        "field_u34": 0,
+        "field_u38": 1701536084,
+        "array_index": 21,
+        "is_template_descriptor": true
+      },
+      {
+        "descriptor_va": "0x1478df1c8",
+        "name_ptr": "0x1478f9738",
+        "name": "SeenSkillRanks_Key",
+        "flags": "0x0000000000000000",
+        "type_id": 3,
+        "type_name": "IntProperty",
+        "dim": 1,
+        "offset_raw": 0,
+        "field_u34": 0,
+        "field_u38": 1802658125,
+        "array_index": 22,
+        "is_template_descriptor": true
+      },
+      {
+        "descriptor_va": "0x1478df278",
+        "name_ptr": "0x1478e1e88",
+        "name": "AchievedEndingIDs",
+        "flags": "0x0000000000000000",
+        "type_id": 3,
+        "type_name": "IntProperty",
+        "dim": 1,
+        "offset_raw": 0,
+        "field_u34": 0,
+        "field_u38": 1200496264,
+        "array_index": 24,
+        "is_template_descriptor": true
+      },
+      {
+        "descriptor_va": "0x1478df320",
+        "name_ptr": "0x1478e1ea0",
+        "name": "EndingIDsReachedThisRun",
+        "flags": "0x0000000000000000",
+        "type_id": 3,
+        "type_name": "IntProperty",
+        "dim": 1,
+        "offset_raw": 0,
+        "field_u34": 0,
+        "field_u38": 1200496288,
+        "array_index": 26,
+        "is_template_descriptor": true
+      },
+      {
+        "descriptor_va": "0x1478df880",
+        "name_ptr": "0x1478e22c0",
+        "name": "AcquiredTipIDs",
+        "flags": "0x0000000000000000",
+        "type_id": 20,
+        "type_name": "SetProperty",
+        "dim": 1,
+        "offset_raw": 0,
+        "field_u34": 0,
+        "field_u38": 7209039,
+        "array_index": 34,
+        "is_template_descriptor": true
+      },
+      {
+        "descriptor_va": "0x1478df940",
+        "name_ptr": "0x1478e2318",
+        "name": "ReadTipIDs",
+        "flags": "0x0000000000000000",
+        "type_id": 20,
+        "type_name": "SetProperty",
+        "dim": 1,
+        "offset_raw": 0,
+        "field_u34": 0,
+        "field_u38": 1200497432,
+        "array_index": 36,
+        "is_template_descriptor": true
+      },
+      {
+        "descriptor_va": "0x1478df9d0",
+        "name_ptr": "0x1478e23c0",
+        "name": "SeenPaintingIDs",
+        "flags": "0x0000000000000000",
+        "type_id": 20,
+        "type_name": "SetProperty",
+        "dim": 1,
+        "offset_raw": 0,
+        "field_u34": 0,
+        "field_u38": 1200497600,
+        "array_index": 38,
+        "is_template_descriptor": true
+      },
+      {
+        "descriptor_va": "0x1478dff60",
+        "name_ptr": "0x146983d90",
+        "name": "UnderlyingType",
+        "flags": "0x0000000000000000",
+        "type_id": 0,
+        "type_name": "Type0x00",
+        "dim": 1,
+        "offset_raw": 0,
+        "field_u34": 0,
+        "field_u38": 0,
+        "array_index": 52,
+        "is_template_descriptor": true
+      },
+      {
+        "descriptor_va": "0x1478e0150",
+        "name_ptr": "0x1478e2cf0",
+        "name": "AcquiredSoulCounts",
+        "flags": "0x0000000000000000",
+        "type_id": 3,
+        "type_name": "IntProperty",
+        "dim": 1,
+        "offset_raw": 1,
+        "field_u34": 0,
+        "field_u38": 1200500016,
+        "array_index": 57,
+        "is_template_descriptor": true
+      },
+      {
+        "descriptor_va": "0x1478e0188",
+        "name_ptr": "0x1478e2d30",
+        "name": "AcquiredSoulCounts_Key",
+        "flags": "0x0000000000000000",
+        "type_id": 20,
+        "type_name": "SetProperty",
+        "dim": 1,
+        "offset_raw": 0,
+        "field_u34": 0,
+        "field_u38": 1200499952,
+        "array_index": 58,
+        "is_template_descriptor": true
+      },
+      {
+        "descriptor_va": "0x1478e0278",
+        "name_ptr": "0x1478e2dd8",
+        "name": "OwnedKeyItemIDs",
+        "flags": "0x0000000000000000",
+        "type_id": 20,
+        "type_name": "SetProperty",
+        "dim": 1,
+        "offset_raw": 0,
+        "field_u34": 0,
+        "field_u38": 1200488960,
+        "array_index": 60,
+        "is_template_descriptor": true
+      },
+      {
+        "descriptor_va": "0x1478e02f8",
+        "name_ptr": "0x1478e2e90",
+        "name": "EverAcquiredKeyItemIDs",
+        "flags": "0x0000000000000000",
+        "type_id": 20,
+        "type_name": "SetProperty",
+        "dim": 1,
+        "offset_raw": 0,
+        "field_u34": 0,
+        "field_u38": 1684955464,
+        "array_index": 62,
+        "is_template_descriptor": true
+      },
+      {
+        "descriptor_va": "0x1478e0378",
+        "name_ptr": "0x1478e2f38",
+        "name": "PendingNextRoundSoulIDs",
+        "flags": "0x0000000000000000",
+        "type_id": 20,
+        "type_name": "SetProperty",
+        "dim": 1,
+        "offset_raw": 0,
+        "field_u34": 0,
+        "field_u38": 1154463488,
+        "array_index": 64,
+        "is_template_descriptor": true
+      },
+      {
+        "descriptor_va": "0x1478e0428",
+        "name_ptr": "0x1478e2fe0",
+        "name": "RecentAcquiredSoulIDs",
+        "flags": "0x0000000000000000",
+        "type_id": 20,
+        "type_name": "SetProperty",
+        "dim": 1,
+        "offset_raw": 0,
+        "field_u34": 0,
+        "field_u38": 1200490744,
+        "array_index": 66,
+        "is_template_descriptor": true
+      }
+    ],
+    "notes": [
+      "Reflection descriptor array order is recorded as-is; it is not proven here to equal GVAS serialized tag order.",
+      "For IntProperty descriptors offset_raw (+0x32) equals the UPROPERTY offset (SaveDataVersion=0x28). BoolProperty descriptors show offset_raw=0x0001 and a separate u16 field_u34 (e.g. 0x02d0); bool storage encoding is not decoded in this slice.",
+      "p12/p73 cite 46 BCS_SaveGame properties from usmap; this reflection array has 48 non-template descriptors including duplicate/type-0x0a entries (ReturnValue and the duplicate SaveDataVersion registration). Difference not reconciled here."
+    ]
+  },
+  "version_model": {
+    "field": "BCS_SaveGame+0x28 (int32, SaveDataVersion)",
+    "writer_value": 19,
+    "writer_stamps": [
+      {
+        "function": "0x144e0608a",
+        "function_va": "0x144e0608a",
+        "store_va": "0x144e06242",
+        "anchor": "writer_stamp_0608a",
+        "value": 19,
+        "value_hex": "0x13"
+      },
+      {
+        "function": "0x144e06510 (cold part 0x144e06618)",
+        "function_va": "0x144e06510",
+        "store_va": "0x144e06799",
+        "anchor": "save_entry_stamp_19",
+        "value": 19,
+        "value_hex": "0x13"
+      },
+      {
+        "function": "0x144e0f912",
+        "function_va": "0x144e0f912",
+        "store_va": "0x144e0fc19",
+        "anchor": "writer_stamp_f912",
+        "value": 19,
+        "value_hex": "0x13"
+      },
+      {
+        "function": "0x144e10844",
+        "function_va": "0x144e10844",
+        "store_va": "0x144e10bb1",
+        "anchor": "writer_stamp_10844",
+        "value": 19,
+        "value_hex": "0x13"
+      },
+      {
+        "function": "0x144e13730",
+        "function_va": "0x144e13730",
+        "store_va": "0x144e13740",
+        "anchor": "writer_stamp_13730",
+        "value": 19,
+        "value_hex": "0x13"
+      }
+    ],
+    "gates": [
+      {
+        "id": "applysave_v_lt_1",
+        "va": "0x144e11c44",
+        "threshold": 1,
+        "anchor": "applysave_gate_v1",
+        "function": "ApplyLoadedSave 0x144e11a60",
+        "compare": "cmp dword [rdx+0x28], r15d (1); jge latest",
+        "branch_if_lt_or_ge": "v<1 legacy defaults: +0x19c=1; qword +0x1d8=1; +0x1e0=0; +0x274=max(0,[save+0x2c]); +0x1e4=0. v>=1 reads GameLevel +0x30, LevelWinCount +0x34, ChallengeMaxStartedInternalLevel +0x38, ChallengeBattleRound +0x3c, byte +0x40, ChallengeBGMGameLevel +0x44."
+      },
+      {
+        "id": "applysave_v_lt_2",
+        "va": "0x144e11acf",
+        "threshold": 2,
+        "anchor": "applysave_gate_v2",
+        "function": "ApplyLoadedSave 0x144e11a60",
+        "compare": "cmp dword [rax+0x28], 2; jge latest",
+        "branch_if_lt_or_ge": "v<2 only caps +0x238 when [save+0x1c4] (Coins) > 0; v>=2 always clamps +0x238=max(0,min([save+0x1c4], manager+0xe4 or 0x7fffffff))."
+      },
+      {
+        "id": "applysave_v_lt_3",
+        "va": "0x144e11bcb",
+        "threshold": 3,
+        "anchor": "applysave_gate_v3",
+        "function": "ApplyLoadedSave 0x144e11a60",
+        "compare": "cmp dword [rax+0x28], 3; jl legacy",
+        "branch_if_lt_or_ge": "v<3 derives +0x240 from max(0,[save+0x1bc]-[this+0x23c]); v>=3 reads [save+0x1c0] (PersistentAlcoholMaxBonus) directly."
+      },
+      {
+        "id": "applysave_v_lt_5",
+        "va": "0x144e12123",
+        "threshold": 5,
+        "anchor": "applysave_gate_v5",
+        "function": "ApplyLoadedSave 0x144e11a60",
+        "compare": "cmp dword [rax+0x28], 5; jge skip",
+        "branch_if_lt_or_ge": "v<5 calls 0x144e0d030 and sets byte [this+0x41b]=1; v>=5 skips."
+      },
+      {
+        "id": "reset_legacy_v_lt_7",
+        "va": "0x144e0de7d",
+        "threshold": 7,
+        "anchor": "reset_helper_gate_v7",
+        "function": "SaveGame reset helper 0x144e0de70",
+        "compare": "cmp dword [rdx+0x28], 7; jge skip",
+        "branch_if_lt_or_ge": "v<7 resets 0x50-byte SearchState at save+0x280 via 0x144e04bc0(template byte0=0,byte1=1); v>=7 keeps serialized SearchState."
+      },
+      {
+        "id": "search_getter_v_lt_7",
+        "va": "0x144e181ba",
+        "threshold": 7,
+        "anchor": "search_gate_getter_v7",
+        "function": "func 0x144e181a0",
+        "compare": "cmp dword [rax+0x28], 7; jl false",
+        "branch_if_lt_or_ge": "returns true iff subsystem+0x3d8!=null, version>=7 and byte [save+0x280]!=0; v<7 returns false."
+      },
+      {
+        "id": "search_restore_v_lt_7",
+        "va": "0x144e1e070",
+        "threshold": 7,
+        "anchor": "search_gate_consumer_v7",
+        "function": "func 0x144e1e040",
+        "compare": "cmp dword [rax+0x28], 7; jl early",
+        "branch_if_lt_or_ge": "v<7 takes legacy early path; v>=7 additionally requires byte [save+0x280]!=0 and (vtable+0x2e8)==0."
+      },
+      {
+        "id": "search_fields_v_lt_14",
+        "va": "0x144e16c20",
+        "threshold": 14,
+        "anchor": "search_gate_consumer_v14",
+        "function": "func 0x144e16bdb",
+        "compare": "cmp dword [rsi+0x28], 0x0e; jl legacy",
+        "branch_if_lt_or_ge": "v<14 uses legacy branch at 0x144e16cb2; v>=14 reads search fields at save+0x2b8/+0x2c0."
+      },
+      {
+        "id": "applysave_v_ge_19",
+        "va": "0x144e11c06",
+        "threshold": 19,
+        "anchor": "applysave_gate_v19",
+        "function": "ApplyLoadedSave 0x144e11a60",
+        "compare": "cmp dword [rdx+0x28], 0x13; jl skip",
+        "branch_if_lt_or_ge": "when sil!=0 and v>=19 sets cl=1, enabling +0x244 clamp even when [save+0x1c8] (LP) <= 0; v<19 only clamps when [save+0x1c8]>0. No upper-bound compare exists after this gate."
+      }
+    ],
+    "upper_bound_refusal_found": false,
+    "checksum_validation_found": false,
+    "policy_matrix": [
+      {
+        "save_data_version": -2147483648,
+        "writer_populate_stamps_19": true,
+        "gates": {
+          "applysave_v_lt_1": true,
+          "applysave_v_lt_2": true,
+          "applysave_v_lt_3": true,
+          "applysave_v_lt_5": true,
+          "reset_legacy_v_lt_7": true,
+          "search_getter_v_lt_7": true,
+          "search_restore_v_lt_7": true,
+          "search_fields_v_lt_14": true,
+          "applysave_v_ge_19": false
+        },
+        "legacy_defaults_branch": true,
+        "legacy_caps_branch": true,
+        "legacy_alcohol_branch": true,
+        "legacy_migration_flag_branch": true,
+        "search_state_reset_branch": true,
+        "search_state_getter_returns_true_possible": false,
+        "search_fields_modern_branch": false,
+        "post19_clamp_enabled_when_sil_true": false,
+        "exe_rejects_newer_version": false,
+        "exe_rejects_negative_or_old_version": false
+      },
+      {
+        "save_data_version": -1,
+        "writer_populate_stamps_19": true,
+        "gates": {
+          "applysave_v_lt_1": true,
+          "applysave_v_lt_2": true,
+          "applysave_v_lt_3": true,
+          "applysave_v_lt_5": true,
+          "reset_legacy_v_lt_7": true,
+          "search_getter_v_lt_7": true,
+          "search_restore_v_lt_7": true,
+          "search_fields_v_lt_14": true,
+          "applysave_v_ge_19": false
+        },
+        "legacy_defaults_branch": true,
+        "legacy_caps_branch": true,
+        "legacy_alcohol_branch": true,
+        "legacy_migration_flag_branch": true,
+        "search_state_reset_branch": true,
+        "search_state_getter_returns_true_possible": false,
+        "search_fields_modern_branch": false,
+        "post19_clamp_enabled_when_sil_true": false,
+        "exe_rejects_newer_version": false,
+        "exe_rejects_negative_or_old_version": false
+      },
+      {
+        "save_data_version": 0,
+        "writer_populate_stamps_19": true,
+        "gates": {
+          "applysave_v_lt_1": true,
+          "applysave_v_lt_2": true,
+          "applysave_v_lt_3": true,
+          "applysave_v_lt_5": true,
+          "reset_legacy_v_lt_7": true,
+          "search_getter_v_lt_7": true,
+          "search_restore_v_lt_7": true,
+          "search_fields_v_lt_14": true,
+          "applysave_v_ge_19": false
+        },
+        "legacy_defaults_branch": true,
+        "legacy_caps_branch": true,
+        "legacy_alcohol_branch": true,
+        "legacy_migration_flag_branch": true,
+        "search_state_reset_branch": true,
+        "search_state_getter_returns_true_possible": false,
+        "search_fields_modern_branch": false,
+        "post19_clamp_enabled_when_sil_true": false,
+        "exe_rejects_newer_version": false,
+        "exe_rejects_negative_or_old_version": false
+      },
+      {
+        "save_data_version": 1,
+        "writer_populate_stamps_19": true,
+        "gates": {
+          "applysave_v_lt_1": false,
+          "applysave_v_lt_2": true,
+          "applysave_v_lt_3": true,
+          "applysave_v_lt_5": true,
+          "reset_legacy_v_lt_7": true,
+          "search_getter_v_lt_7": true,
+          "search_restore_v_lt_7": true,
+          "search_fields_v_lt_14": true,
+          "applysave_v_ge_19": false
+        },
+        "legacy_defaults_branch": false,
+        "legacy_caps_branch": true,
+        "legacy_alcohol_branch": true,
+        "legacy_migration_flag_branch": true,
+        "search_state_reset_branch": true,
+        "search_state_getter_returns_true_possible": false,
+        "search_fields_modern_branch": false,
+        "post19_clamp_enabled_when_sil_true": false,
+        "exe_rejects_newer_version": false,
+        "exe_rejects_negative_or_old_version": false
+      },
+      {
+        "save_data_version": 2,
+        "writer_populate_stamps_19": true,
+        "gates": {
+          "applysave_v_lt_1": false,
+          "applysave_v_lt_2": false,
+          "applysave_v_lt_3": true,
+          "applysave_v_lt_5": true,
+          "reset_legacy_v_lt_7": true,
+          "search_getter_v_lt_7": true,
+          "search_restore_v_lt_7": true,
+          "search_fields_v_lt_14": true,
+          "applysave_v_ge_19": false
+        },
+        "legacy_defaults_branch": false,
+        "legacy_caps_branch": false,
+        "legacy_alcohol_branch": true,
+        "legacy_migration_flag_branch": true,
+        "search_state_reset_branch": true,
+        "search_state_getter_returns_true_possible": false,
+        "search_fields_modern_branch": false,
+        "post19_clamp_enabled_when_sil_true": false,
+        "exe_rejects_newer_version": false,
+        "exe_rejects_negative_or_old_version": false
+      },
+      {
+        "save_data_version": 3,
+        "writer_populate_stamps_19": true,
+        "gates": {
+          "applysave_v_lt_1": false,
+          "applysave_v_lt_2": false,
+          "applysave_v_lt_3": false,
+          "applysave_v_lt_5": true,
+          "reset_legacy_v_lt_7": true,
+          "search_getter_v_lt_7": true,
+          "search_restore_v_lt_7": true,
+          "search_fields_v_lt_14": true,
+          "applysave_v_ge_19": false
+        },
+        "legacy_defaults_branch": false,
+        "legacy_caps_branch": false,
+        "legacy_alcohol_branch": false,
+        "legacy_migration_flag_branch": true,
+        "search_state_reset_branch": true,
+        "search_state_getter_returns_true_possible": false,
+        "search_fields_modern_branch": false,
+        "post19_clamp_enabled_when_sil_true": false,
+        "exe_rejects_newer_version": false,
+        "exe_rejects_negative_or_old_version": false
+      },
+      {
+        "save_data_version": 4,
+        "writer_populate_stamps_19": true,
+        "gates": {
+          "applysave_v_lt_1": false,
+          "applysave_v_lt_2": false,
+          "applysave_v_lt_3": false,
+          "applysave_v_lt_5": true,
+          "reset_legacy_v_lt_7": true,
+          "search_getter_v_lt_7": true,
+          "search_restore_v_lt_7": true,
+          "search_fields_v_lt_14": true,
+          "applysave_v_ge_19": false
+        },
+        "legacy_defaults_branch": false,
+        "legacy_caps_branch": false,
+        "legacy_alcohol_branch": false,
+        "legacy_migration_flag_branch": true,
+        "search_state_reset_branch": true,
+        "search_state_getter_returns_true_possible": false,
+        "search_fields_modern_branch": false,
+        "post19_clamp_enabled_when_sil_true": false,
+        "exe_rejects_newer_version": false,
+        "exe_rejects_negative_or_old_version": false
+      },
+      {
+        "save_data_version": 5,
+        "writer_populate_stamps_19": true,
+        "gates": {
+          "applysave_v_lt_1": false,
+          "applysave_v_lt_2": false,
+          "applysave_v_lt_3": false,
+          "applysave_v_lt_5": false,
+          "reset_legacy_v_lt_7": true,
+          "search_getter_v_lt_7": true,
+          "search_restore_v_lt_7": true,
+          "search_fields_v_lt_14": true,
+          "applysave_v_ge_19": false
+        },
+        "legacy_defaults_branch": false,
+        "legacy_caps_branch": false,
+        "legacy_alcohol_branch": false,
+        "legacy_migration_flag_branch": false,
+        "search_state_reset_branch": true,
+        "search_state_getter_returns_true_possible": false,
+        "search_fields_modern_branch": false,
+        "post19_clamp_enabled_when_sil_true": false,
+        "exe_rejects_newer_version": false,
+        "exe_rejects_negative_or_old_version": false
+      },
+      {
+        "save_data_version": 6,
+        "writer_populate_stamps_19": true,
+        "gates": {
+          "applysave_v_lt_1": false,
+          "applysave_v_lt_2": false,
+          "applysave_v_lt_3": false,
+          "applysave_v_lt_5": false,
+          "reset_legacy_v_lt_7": true,
+          "search_getter_v_lt_7": true,
+          "search_restore_v_lt_7": true,
+          "search_fields_v_lt_14": true,
+          "applysave_v_ge_19": false
+        },
+        "legacy_defaults_branch": false,
+        "legacy_caps_branch": false,
+        "legacy_alcohol_branch": false,
+        "legacy_migration_flag_branch": false,
+        "search_state_reset_branch": true,
+        "search_state_getter_returns_true_possible": false,
+        "search_fields_modern_branch": false,
+        "post19_clamp_enabled_when_sil_true": false,
+        "exe_rejects_newer_version": false,
+        "exe_rejects_negative_or_old_version": false
+      },
+      {
+        "save_data_version": 7,
+        "writer_populate_stamps_19": true,
+        "gates": {
+          "applysave_v_lt_1": false,
+          "applysave_v_lt_2": false,
+          "applysave_v_lt_3": false,
+          "applysave_v_lt_5": false,
+          "reset_legacy_v_lt_7": false,
+          "search_getter_v_lt_7": false,
+          "search_restore_v_lt_7": false,
+          "search_fields_v_lt_14": true,
+          "applysave_v_ge_19": false
+        },
+        "legacy_defaults_branch": false,
+        "legacy_caps_branch": false,
+        "legacy_alcohol_branch": false,
+        "legacy_migration_flag_branch": false,
+        "search_state_reset_branch": false,
+        "search_state_getter_returns_true_possible": true,
+        "search_fields_modern_branch": false,
+        "post19_clamp_enabled_when_sil_true": false,
+        "exe_rejects_newer_version": false,
+        "exe_rejects_negative_or_old_version": false
+      },
+      {
+        "save_data_version": 13,
+        "writer_populate_stamps_19": true,
+        "gates": {
+          "applysave_v_lt_1": false,
+          "applysave_v_lt_2": false,
+          "applysave_v_lt_3": false,
+          "applysave_v_lt_5": false,
+          "reset_legacy_v_lt_7": false,
+          "search_getter_v_lt_7": false,
+          "search_restore_v_lt_7": false,
+          "search_fields_v_lt_14": true,
+          "applysave_v_ge_19": false
+        },
+        "legacy_defaults_branch": false,
+        "legacy_caps_branch": false,
+        "legacy_alcohol_branch": false,
+        "legacy_migration_flag_branch": false,
+        "search_state_reset_branch": false,
+        "search_state_getter_returns_true_possible": true,
+        "search_fields_modern_branch": false,
+        "post19_clamp_enabled_when_sil_true": false,
+        "exe_rejects_newer_version": false,
+        "exe_rejects_negative_or_old_version": false
+      },
+      {
+        "save_data_version": 14,
+        "writer_populate_stamps_19": true,
+        "gates": {
+          "applysave_v_lt_1": false,
+          "applysave_v_lt_2": false,
+          "applysave_v_lt_3": false,
+          "applysave_v_lt_5": false,
+          "reset_legacy_v_lt_7": false,
+          "search_getter_v_lt_7": false,
+          "search_restore_v_lt_7": false,
+          "search_fields_v_lt_14": false,
+          "applysave_v_ge_19": false
+        },
+        "legacy_defaults_branch": false,
+        "legacy_caps_branch": false,
+        "legacy_alcohol_branch": false,
+        "legacy_migration_flag_branch": false,
+        "search_state_reset_branch": false,
+        "search_state_getter_returns_true_possible": true,
+        "search_fields_modern_branch": true,
+        "post19_clamp_enabled_when_sil_true": false,
+        "exe_rejects_newer_version": false,
+        "exe_rejects_negative_or_old_version": false
+      },
+      {
+        "save_data_version": 18,
+        "writer_populate_stamps_19": true,
+        "gates": {
+          "applysave_v_lt_1": false,
+          "applysave_v_lt_2": false,
+          "applysave_v_lt_3": false,
+          "applysave_v_lt_5": false,
+          "reset_legacy_v_lt_7": false,
+          "search_getter_v_lt_7": false,
+          "search_restore_v_lt_7": false,
+          "search_fields_v_lt_14": false,
+          "applysave_v_ge_19": false
+        },
+        "legacy_defaults_branch": false,
+        "legacy_caps_branch": false,
+        "legacy_alcohol_branch": false,
+        "legacy_migration_flag_branch": false,
+        "search_state_reset_branch": false,
+        "search_state_getter_returns_true_possible": true,
+        "search_fields_modern_branch": true,
+        "post19_clamp_enabled_when_sil_true": false,
+        "exe_rejects_newer_version": false,
+        "exe_rejects_negative_or_old_version": false
+      },
+      {
+        "save_data_version": 19,
+        "writer_populate_stamps_19": true,
+        "gates": {
+          "applysave_v_lt_1": false,
+          "applysave_v_lt_2": false,
+          "applysave_v_lt_3": false,
+          "applysave_v_lt_5": false,
+          "reset_legacy_v_lt_7": false,
+          "search_getter_v_lt_7": false,
+          "search_restore_v_lt_7": false,
+          "search_fields_v_lt_14": false,
+          "applysave_v_ge_19": true
+        },
+        "legacy_defaults_branch": false,
+        "legacy_caps_branch": false,
+        "legacy_alcohol_branch": false,
+        "legacy_migration_flag_branch": false,
+        "search_state_reset_branch": false,
+        "search_state_getter_returns_true_possible": true,
+        "search_fields_modern_branch": true,
+        "post19_clamp_enabled_when_sil_true": true,
+        "exe_rejects_newer_version": false,
+        "exe_rejects_negative_or_old_version": false
+      },
+      {
+        "save_data_version": 20,
+        "writer_populate_stamps_19": true,
+        "gates": {
+          "applysave_v_lt_1": false,
+          "applysave_v_lt_2": false,
+          "applysave_v_lt_3": false,
+          "applysave_v_lt_5": false,
+          "reset_legacy_v_lt_7": false,
+          "search_getter_v_lt_7": false,
+          "search_restore_v_lt_7": false,
+          "search_fields_v_lt_14": false,
+          "applysave_v_ge_19": true
+        },
+        "legacy_defaults_branch": false,
+        "legacy_caps_branch": false,
+        "legacy_alcohol_branch": false,
+        "legacy_migration_flag_branch": false,
+        "search_state_reset_branch": false,
+        "search_state_getter_returns_true_possible": true,
+        "search_fields_modern_branch": true,
+        "post19_clamp_enabled_when_sil_true": true,
+        "exe_rejects_newer_version": false,
+        "exe_rejects_negative_or_old_version": false
+      },
+      {
+        "save_data_version": 100,
+        "writer_populate_stamps_19": true,
+        "gates": {
+          "applysave_v_lt_1": false,
+          "applysave_v_lt_2": false,
+          "applysave_v_lt_3": false,
+          "applysave_v_lt_5": false,
+          "reset_legacy_v_lt_7": false,
+          "search_getter_v_lt_7": false,
+          "search_restore_v_lt_7": false,
+          "search_fields_v_lt_14": false,
+          "applysave_v_ge_19": true
+        },
+        "legacy_defaults_branch": false,
+        "legacy_caps_branch": false,
+        "legacy_alcohol_branch": false,
+        "legacy_migration_flag_branch": false,
+        "search_state_reset_branch": false,
+        "search_state_getter_returns_true_possible": true,
+        "search_fields_modern_branch": true,
+        "post19_clamp_enabled_when_sil_true": true,
+        "exe_rejects_newer_version": false,
+        "exe_rejects_negative_or_old_version": false
+      },
+      {
+        "save_data_version": 2147483647,
+        "writer_populate_stamps_19": true,
+        "gates": {
+          "applysave_v_lt_1": false,
+          "applysave_v_lt_2": false,
+          "applysave_v_lt_3": false,
+          "applysave_v_lt_5": false,
+          "reset_legacy_v_lt_7": false,
+          "search_getter_v_lt_7": false,
+          "search_restore_v_lt_7": false,
+          "search_fields_v_lt_14": false,
+          "applysave_v_ge_19": true
+        },
+        "legacy_defaults_branch": false,
+        "legacy_caps_branch": false,
+        "legacy_alcohol_branch": false,
+        "legacy_migration_flag_branch": false,
+        "search_state_reset_branch": false,
+        "search_state_getter_returns_true_possible": true,
+        "search_fields_modern_branch": true,
+        "post19_clamp_enabled_when_sil_true": true,
+        "exe_rejects_newer_version": false,
+        "exe_rejects_negative_or_old_version": false
+      }
+    ],
+    "policy_model_note": "Policy matrix transcribes static compare/branch bytes listed in gates[]; it models branch selection, not a full runtime execution. Signed comparisons: jge/jl on int32 at +0x28."
+  },
+  "orchestration": {
+    "subsystem": {
+      "class": "BCS_PlayerProgressSubsystem (vtable 0x14790b3c0, ctor 0x144d11460, size 0x4de)",
+      "members": {
+        "+0x232": "challenge data active/loaded flag (set to 1 by ChallengeData loader success and mode==1 early return; cleared to 0 by SetActiveSave tail)",
+        "+0x260": "OneNightCount mirror (copied from save+0x1b4 via 0x144e09c70 in save entry; copied back in SetActiveSave)",
+        "+0x3d8": "default SaveGame object pointer (created by save entry if null)",
+        "+0x3e0": "active GameData object pointer",
+        "+0x3e8": "active ChallengeData object pointer",
+        "+0x3f0": "current slot mode byte (0=GameData, 1=ChallengeData)",
+        "+0x3f8": "FString slot name 'GameData' (ctor lea @0x144d116a3; name W:GameData @0x144d116b1)",
+        "+0x408": "FString slot name 'ChallengeData' (ctor lea @0x144d1182e; name W:ChallengeData @0x144d11835)",
+        "+0x418": "guard byte checked by SaveGameData/async refresh",
+        "+0x419": "guard byte: loaders/SetActiveSave return false when non-zero",
+        "+0x41b": "legacy flag set to 1 by ApplyLoadedSave when SaveDataVersion < 5"
+      },
+      "ctor_evidence": [
+        "ctor_vptr_lea",
+        "ctor_gamedata_slot_lea",
+        "ctor_gamedata_name_lea",
+        "ctor_zero_3d8",
+        "ctor_zero_3e0",
+        "ctor_zero_3e8",
+        "ctor_zero_3f0",
+        "ctor_challenge_slot_lea",
+        "ctor_challenge_name_lea"
+      ]
+    },
+    "save_flow": {
+      "triggers": [
+        {
+          "function": "0x144e09390",
+          "role": "new/reset save",
+          "call_site": "0x144e094d3",
+          "anchor": "caller_reset_new"
+        },
+        {
+          "function": "0x144e0dd60",
+          "role": "save after state mutation",
+          "call_site": "0x144e0de47",
+          "anchor": "caller_save_after_mutation"
+        },
+        {
+          "function": "0x144e0e010",
+          "role": "challenge save",
+          "call_site": "0x144e0e063",
+          "anchor": "caller_challenge_save"
+        },
+        {
+          "function": "0x144e0f912",
+          "role": "save + tail jump",
+          "call_site": "0x144e0fccb",
+          "anchor": "caller_f912_tail"
+        }
+      ],
+      "entry_0x144e06510": {
+        "object_creation": "if [this+0x3d8]==null: BCS_SaveGame::StaticClass(0) @0x144e06538 -> NewObject 0x14287b1f0 @0x144e0655d -> cast 0x144d0b220 @0x144e0656c -> store [this+0x3d8] @0x144e065a8",
+        "mode_routing": "cmp byte [this+0x3f0],0 @0x144e065af: mode 0 stores new object at +0x3e0 @0x144e065d5; mode 1 stores it at +0x3e8 @0x144e065fb",
+        "populate_order_observed": "state fields copied into object at +0x3d8; 0x144e09c70 copies OneNightCount +0x1b4 from subsystem+0x260 @0x144e06779; then SaveDataVersion=19 stamped @0x144e06799; then 0x144e0b870 @0x144e067a0 and 0x144e35e90 @0x144e067b4",
+        "field_copy_map_from_disassembly": {
+          "save+0x1b1": "subsystem+0x25c (byte)",
+          "save+0x1b2": "subsystem+0x25d (byte)",
+          "save+0x1b4": "subsystem+0x260 via 0x144e09c70",
+          "save+0x1bc": "clamp(subsystem+0x23c + subsystem+0x240)",
+          "save+0x1c0": "subsystem+0x240",
+          "save+0x1c4": "subsystem+0x238",
+          "save+0x1c8": "subsystem+0x244",
+          "save+0x28": "19 (0x13)",
+          "save+0x2c": "subsystem+0x270",
+          "save+0x30": "subsystem+0x19c",
+          "save+0x34": "subsystem+0x274",
+          "save+0x38": "subsystem+0x1d8",
+          "save+0x3c": "subsystem+0x1dc",
+          "save+0x40": "subsystem+0x1e0 (byte)",
+          "save+0x44": "subsystem+0x1e4"
+        },
+        "listeners": "mode==1 selects slot +0x408 else +0x3f8 @0x144e069af; listener 0x144e0e6a0 called @0x144e069d6 / @0x144e06a01; tail helper 0x144e0e3f0 @0x144e06a09"
+      },
+      "save_data_0x144e0d150": {
+        "object_choice": "[this+0x3e0] else (mode byte +0x3f0==0 ? [this+0x3d8] : null)",
+        "preconditions": "0x144e0c3a0(this)==true; object non-null; byte [obj+0x1b0]==0 (then sets [obj+0x1b0]=1)",
+        "raw_slot_write": "if guards +0x419==0, +0x418==0, +0x1f8==0: call 0x14289af20(obj,&this+0x3f8,0) @0x144e0d1f7; otherwise fallback listener 0x144e0e6a0 + 0x144e0e3f0; slot always +0x3f8 (GameData)",
+        "tail_0x14289af20": "calls SaveGameToMemory 0x14289ad60 into a TArray @0x14289af46, gets save system, invokes vtable+0x28(saveSystem, 0, slotFString, userIndex, buffer) raw slot write"
+      }
+    },
+    "load_flow": {
+      "ending_selection_gate_0x144e0c3a0": {
+        "condition": "returns true iff manager=[this+0x2d0] non-null, int [manager+0x248] != 0, and that int value is present in save.AchievedEndingIDs array (+0x158 data, +0x160 count); if called while +0x3e0 null and mode +0x3f0 != 0 returns false; mode 0/null-object checks apply before array lookup",
+        "callers": [
+          "SaveGameData 0x144e0d150",
+          "ChallengeData loader 0x144e0df20 start"
+        ]
+      },
+      "gamedata_loader_0x144e0e300": {
+        "steps": [
+          "call DemoBuild stub 0x144480680 @0x144e0e30d: returns false (32 c0 c3 cc); jne 0x144e0e3d7 early-return-true is NOT taken in shipping",
+          "if byte [this+0x419]!=0 return false @0x144e0e31a",
+          "if byte [this+0x3f0]==0 return true without loading @0x144e0e326 (mode is not GameData)",
+          "if [this+0x3e0]!=0 skip slot load and apply existing pointer @0x144e0e332",
+          "call LoadGameFromSlot 0x1428905b0(&this+0x3f8, 0) @0x144e0e345 -> null => failure/return false (0x144e0e377 clears rdi, 0x144e0e3ca returns false; +0x3e0 stored null)",
+          "call BCS_SaveGame::StaticClass(0) @0x144e0e354 and compare object class; mismatch clears rdi=null @0x144e0e377",
+          "store [this+0x3e0]=obj, call reset helper 0x144e0de70(this,obj) @0x144e0e3aa",
+          "tail jmp SetActiveSave 0x144e13420(this, 0, obj) @0x144e0e3c5"
+        ]
+      },
+      "challenge_loader_0x144e0df20": {
+        "steps": [
+          "call 0x144e0c3a0 @0x144e0df2d; false => return false",
+          "if byte [this+0x419]!=0 return false @0x144e0df3a",
+          "if byte [this+0x3f0]==1: set byte [this+0x232]=1 and return true @0x144e0df47/0x144e0df50 (already in ChallengeData mode)",
+          "if [this+0x3e8]==null: call 0x144e09b30 slot-exists; false => fail @0x144e0df64..0x144e0df71",
+          "reuse [this+0x3e8] if non-null, else LoadGameFromSlot 0x1428905b0(&this+0x408, 0) @0x144e0df8f",
+          "cast via BCS_SaveGame::StaticClass(0) (xor ecx,ecx @0x144e0df9c; call @0x144e0df9e); null/wrong class => fail",
+          "call 0x144e0b640 (max(1, [manager+0x120])) @0x144e0dfcb; cmp [obj+0x30],eax @0x144e0dfd0; GameLevel mismatch => fail",
+          "call reset helper 0x144e0de70(this,obj) @0x144e0dfdb",
+          "call SetActiveSave 0x144e13420(this, 1, obj) @0x144e0dfe8; if true falls through to set +0x232=1 @0x144e0df50; any failure returns false without setting +0x232 @0x144e0dff5"
+        ],
+        "resolves_p12_open_item": "ChallengeData slot +0x408 is loaded as BCS_SaveGame (StaticClass 0 at 0x144e0df9e), not a challenge-specific class"
+      },
+      "set_active_0x144e13420": {
+        "steps": [
+          "if byte [this+0x419]!=0 return false @0x144e13428",
+          "if byte [this+0x3f0]==mode (bpl) return true @0x144e13444/0x144e1344b",
+          "clear/move old +0x3e0/+0x3e8 slots via refcount helpers 0x144af6bc0 / 0x14141a2a0; set +0x3f0=mode; +0x3d8=obj; store +0x3e0 (mode 0) or +0x3e8 (mode 1)",
+          "if [this+0x3d8]!=0 call ApplyLoadedSave 0x144e11a60(this, sil=1) @0x144e13544",
+          "copy save/current +0x1b4 -> this+0x260 @0x144e13570; clear byte [this+0x232]=0 @0x144e13576; return true"
+        ]
+      },
+      "apply_loaded_save_0x144e11a60": {
+        "precondition": "requires [this+0x3d8]!=null (cmp @0x144e11a71; else return)",
+        "version_gates": "see version_model.gates; all gates are signed lower-bound compares on [save+0x28]",
+        "final": "no upper-bound check; after gate work clamps +0x27c, clears byte [this+0x1ec]=0, fires event 0x142302eb0 on subsystem+0xa0 with old/new ending id if changed"
+      },
+      "reset_helper_0x144e0de70": "null-safe (test rdx,rdx @0x144e0de70); if SaveDataVersion < 7 (@0x144e0de7d) resets 0x50-byte SearchState at save+0x280 via 0x144e04bc0(template byte0=0,byte1=1) @0x144e0dece; called by both loaders and from 0x144e0c82d/0x144e0dfdb/0x144e0e3aa",
+      "delete_reset_0x144e09660": {
+        "steps": [
+          "clears subsystem +0x1b0, +0x1b8, +0x1c0, +0x1c8, +0x1d4",
+          "requires +0x418==0 and +0x419==0",
+          "if mode +0x3f0==1 calls GameData loader 0x144e0e300; failure => return false",
+          "if not DemoBuild and slotExists(&+0x408)==true: delete slot(&+0x408) @0x144e096f3; clear [this+0x3e8] @0x144e09709",
+          "slotExists(&+0x3f8) @0x144e09717: delete slot(&+0x3f8) @0x144e09752 and call 0x144e11540 @0x144e09723/0x144e0975e; returns true only if deletes succeed"
+        ]
+      },
+      "async_refresh_0x144e13350": "guards +0x418/+0x419; if mode +0x3f0==1 calls GameData loader 0x144e0e300; caches/restores subsystem+0x254 around 0x144e106f0; success calls 0x142f057b0 -> 0x144e124c0 (not fully mapped in this slice)"
+    },
+    "derived_notes": [
+      "All save entry stamps write 19 regardless of previous object contents; any input/probe value at +0x28 is overwritten on subsystem populate paths 0x144e0608a/0x144e06510/0x144e0f912/0x144e10844/0x144e13730.",
+      "0x144e13730 copies subsystem fields into an existing save object and stamps +0x28=19 (callers 0x144e082c7, 0x144e0fd70; from prior agent-22 disassembly).",
+      "Not fully mapped in this slice: SaveGameData continuation past 0x144e0d290, internals of listener 0x144e0e6a0, exact field semantics of +0x2a8/+0x2c0 in 0x144e16bdb beyond version gate, and non-critical helper internals."
+    ]
+  },
+  "corrupt_and_default_rules": [
+    {
+      "case": "no checksum or compression envelope",
+      "exe_evidence": "slot write path 0x14289af20 -> SaveGameToMemory 0x14289ad60 -> raw save-system vtable+0x28 write; loader magic check at 0x142890768 expects 0x53415647 ('GVAS') and p73 probe31 files are raw GVAS",
+      "behavior": "no hash/CRC/checksum field or validation routine found in this slice; desktop .sav is raw GVAS bytes",
+      "confidence": "confirmed for inspected writer/loader path; not a proof that no other subsystem checks file size or external metadata"
+    },
+    {
+      "case": "bad magic / corrupt container",
+      "exe_evidence": "cmp dword [rsp+0x60],0x53415647 at 0x142890768; mismatch goes to failure/null return; p73 probe31 bad-magic case rejected by original",
+      "behavior": "LoadGameFromSlot 0x1428905b0 returns null; GameData loader returns false with +0x3e0 null; ChallengeData loader returns false with +0x232 unset",
+      "confidence": "confirmed (disassembly + p73 live probe31 observation)"
+    },
+    {
+      "case": "null, truncated or unparsable slot",
+      "exe_evidence": "GameData loader test rax,rax @0x144e0e34d then je @0x144e0e377 clears object and returns false; ChallengeData loader test rax,rax @0x144e0df97 then fail path @0x144e0dfc1/0x144e0dff5",
+      "behavior": "load returns false; no default object is substituted on load failure; +0x232 not set for ChallengeData",
+      "confidence": "confirmed; p73 probe31 truncation rejected by original"
+    },
+    {
+      "case": "wrong class in GVAS header",
+      "exe_evidence": "BCS_SaveGame::StaticClass(0) @0x144e0e354 (GameData) and @0x144e0df9e (ChallengeData) then class hierarchy/qword compare; mismatch sets object pointer null and fails",
+      "behavior": "reject as load failure; p73 probe31 wrong-class rejected by original; BCS_SystemSaveGame is a separate class with separate loading path",
+      "confidence": "confirmed (disassembly + p73 probe31); exact class-check helper semantics not renamed"
+    },
+    {
+      "case": "GVAS FileVersion < 3 (legacy header)",
+      "exe_evidence": "cmp dword [rsp+0x54],3; jl legacy @0x1428902f1",
+      "behavior": "takes legacy branch; p73 probe31 observed FileVersion=2 rejected by original and FileVersion=4 accepted",
+      "confidence": "confirmed disassembly; live observation from p73 probe31"
+    },
+    {
+      "case": "GVAS FileVersion > 3 (newer header)",
+      "exe_evidence": "only cmp <3 at 0x1428902f1; no upper-bound compare in inspected loader header path",
+      "behavior": "accepted and parsed with v3 layout (p73 probe31 FileVersion=4 accepted); host p12/p73 strict refusal is host policy",
+      "confidence": "confirmed (disassembly + p73 live probe)"
+    },
+    {
+      "case": "SaveDataVersion negative or old (0..18)",
+      "exe_evidence": "signed gates at 0x144e11acf/0x144e11bcb/0x144e11c44/0x144e12123, 0x144e0de7d, 0x144e181ba, 0x144e1e070, 0x144e16c20; see version_model",
+      "behavior": "not refused; v<1/2/3/5/7/14 select legacy/migration branches; negative int32 takes all legacy branches",
+      "confidence": "confirmed branch bytes; runtime behavior of every legacy path not executed here"
+    },
+    {
+      "case": "SaveDataVersion newer (>3, including 19 and above)",
+      "exe_evidence": "only signed lower-bound compares; latest gate cmp [rdx+0x28],0x13; jl @0x144e11c06 (v>=19 enables same branch); no compare >19 or refusal branch found",
+      "behavior": "not refused by subsystem loader/ApplyLoadedSave; values 19, 20, 100, 0x7fffffff follow identical static branch rows",
+      "confidence": "confirmed for the nine listed gates in this slice; not a whole-binary proof against checks in other functions"
+    },
+    {
+      "case": "ChallengeData GameLevel mismatch",
+      "exe_evidence": "call 0x144e0b640 @0x144e0dfcb -> max(1,[manager+0x120]); cmp [obj+0x30],eax; jne fail @0x144e0dfd0",
+      "behavior": "reject ChallengeData slot; return false without setting +0x232",
+      "confidence": "confirmed disassembly; live probe not performed by agent-22"
+    },
+    {
+      "case": "ChallengeData ending selection gate",
+      "exe_evidence": "call 0x144e0c3a0 @0x144e0df2d; requires manager+0x2d0, [manager+0x248]!=0, id present in AchievedEndingIDs (+0x158/+0x160)",
+      "behavior": "if gate false, ChallengeData loader returns false before touching slot; exact meaning of manager+0x248 not named in this slice",
+      "confidence": "confirmed bytes; field naming hypothesis"
+    },
+    {
+      "case": "default SaveGame object creation",
+      "exe_evidence": "save entry 0x144e06510: if [this+0x3d8]==null calls StaticClass(0), NewObject 0x14287b1f0, cast, stores +0x3d8, then stores +0x3e0 (mode 0) or +0x3e8 (mode 1), populates state and stamps 19",
+      "behavior": "first save creates a default BCS_SaveGame object; mode controls which active pointer receives it; stored save always has SaveDataVersion=19",
+      "confidence": "confirmed disassembly and anchors; CDO default at +0x28 not read here"
+    },
+    {
+      "case": "save entry with existing +0x3d8 object",
+      "exe_evidence": "0x144e06510 loads [rcx+0x3d8]; if non-null skips allocation, reuses object, re-populates fields and restamps +0x28=19",
+      "behavior": "existing/default object is overwritten by subsystem state; any previous SaveDataVersion is replaced with 19",
+      "confidence": "confirmed disassembly"
+    }
+  ],
+  "paths": {
+    "active_path_builder": {
+      "va": "0x1461b1090",
+      "signature": "(this, outFString, slotFString)",
+      "env_var": {
+        "name": "LOCALAPPDATA",
+        "string_va": "0x1474c7a78",
+        "read_call": "0x14131acf0 @0x1461b10c3"
+      },
+      "empty_env_fallback": {
+        "string_va": "0x146922a20",
+        "note": "empty FString selected when env length at [rbp-0x49]==0"
+      },
+      "segment_array": [
+        {
+          "index": 0,
+          "value": "%LOCALAPPDATA% (env value or empty)",
+          "note": "at [rbp-0x19], length [rbp-0x11]"
+        },
+        {
+          "index": 1,
+          "value": "..",
+          "string_va": "0x146939da8"
+        },
+        {
+          "index": 2,
+          "value": "LocalLow",
+          "string_va": "0x1474c7ad0"
+        },
+        {
+          "index": 3,
+          "value": "AllianceArts",
+          "string_va": "0x14793b368"
+        },
+        {
+          "index": 4,
+          "value": "PUKEY_GODDESS_SHOT_TRICK",
+          "string_va": "0x147936a30"
+        }
+      ],
+      "join_helper": "0x1412c6290 (called @0x1461b114e with 5 segments, then @0x1461b11a1 with activeDir+filename; helper 0x141174930 handles '/'/'\\' separators)",
+      "filename_format": {
+        "value": "%s.sav",
+        "string_va": "0x147e4d210",
+        "format_call": "0x1411756b0 @0x1461b1161"
+      },
+      "result_for_slots": {
+        "GameData": "%LOCALAPPDATA%\\..\\LocalLow\\AllianceArts\\PUKEY_GODDESS_SHOT_TRICK\\GameData.sav",
+        "ChallengeData": "%LOCALAPPDATA%\\..\\LocalLow\\AllianceArts\\PUKEY_GODDESS_SHOT_TRICK\\ChallengeData.sav"
+      },
+      "migration_invocation": "always calls migration helper 0x1461b0cf0 @0x1461b1246 under critical section 0x148b37c88; stores bool result at 0x148b37c84 @0x1461b1252"
+    },
+    "legacy_migration_helper": {
+      "va": "0x1461b0cf0",
+      "signature": "(struct {*activeDir, *localAppDataEnv, *legacyGameDirName}, ...)",
+      "legacy_segments": [
+        "%LOCALAPPDATA%",
+        "..",
+        "LocalLow",
+        "AllianceArts",
+        "DrunkenGoddessReflux"
+      ],
+      "legacy_game_dir_string_va": "0x147e4d1e0",
+      "logic": [
+        "if activeDir exists (platform file API vtable+0x118 @0x1461b0e08) return true (skip migration)",
+        "build legacyDir from env base + [.., LocalLow, AllianceArts, legacyGameDirName (DrunkenGoddessReflux)] via 0x1412c6290",
+        "if legacyDir does not exist return true",
+        "enumerate legacyDir\\*.sav (glob string 0x14705fad0 @0x1461b0e74; helper 0x1411b0700 @0x1461b0e5c; vtable+0x78 @0x1461b0e7f)",
+        "for each FString entry call platform vtable+0x208(file, activeDir) @0x1461b0fc2 to copy/move to activeDir",
+        "count failures; if >0 call platform vtable+0x1f8(activeDir) @0x1461b101e to report",
+        "return true (al=1 @0x1461b106d) after cleanup"
+      ],
+      "source_strings": [
+        "LOCALAPPDATA",
+        "dotdot",
+        "LocalLow",
+        "AllianceArts",
+        "DrunkenGoddessReflux",
+        "sav_glob"
+      ]
+    },
+    "notes": [
+      "Active .sav directory is %LOCALAPPDATA%\\..\\LocalLow\\AllianceArts\\PUKEY_GODDESS_SHOT_TRICK (not the Saved/Config INI directory).",
+      "Migration only copies .sav files; it does not rename the legacy directory or touch INI files.",
+      "This is Windows desktop original behavior; no PS4/Orbis path exists in these functions - console root remains host policy and console-PENDING."
+    ]
+  },
+  "cross_check": {
+    "scoped_to": "BCS_SaveGame writes through BCS_PlayerProgressSubsystem populate/write paths; BCS_SystemSaveGame and BCS_GameUserSettings are separate classes and out of this scan",
+    "p12_p73_save_data_version_policy": {
+      "claims": {
+        "p12": "docs/gameplay/save_format_recovered.md: typed SaveDataVersion valid 0..3; >3 is UNSUPPORTED_VERSION; <0 VALIDATION_FAILED (also notes FileVersion has no upper bound)",
+        "p73": "docs/gameplay/save_format_host.md: host supports 0..3 and refuses >3; table marks SaveDataVersion >3 as 'not probed' by original"
+      },
+      "exe_counter_evidence": "BCS_SaveGame.SaveDataVersion is +0x28; all five subsystem writer/populate paths stamp 19; loaders only compare signed lower bounds (1,2,3,5,7,14,19) with no upper-bound compare/refusal",
+      "verdict": "For BCS_SaveGame, host 'valid 0..3 / >3 refused' is host policy, not recovered exe behavior. Original writer emits 19 for subsystem-populated saves and original loader does not refuse newer values (>3). Host codecs should document this divergence; typed refusal of >3 cannot be presented as faithful original validation.",
+      "p12_negative_policy": "p12 VALIDATION_FAILED for <0 also has no exe refusal branch; negative int32 follows legacy v<1 branches."
+    },
+    "v3_capture_provenance": {
+      "scan": "agent-22 scanned 73 C:\\dgps4-a51\\probe_out\\*.sav over SSH: only 4 files contain a SaveDataVersion property tag (2 identical BCS_SaveGame files, 2 identical BCS_SystemSaveGame files)",
+      "bcs_savegame_v3_files": [
+        {
+          "name": "reloaded_scalars.sav",
+          "size": 2327,
+          "sha256_prefix": "1b01c3b0",
+          "SaveDataVersion": 3,
+          "class": "/Script/Bacchus.BCS_SaveGame"
+        },
+        {
+          "name": "bcs_savegame_scalars.sav",
+          "size": 2327,
+          "sha256_prefix": "1b01c3b0",
+          "SaveDataVersion": 3,
+          "class": "/Script/Bacchus.BCS_SaveGame"
+        }
+      ],
+      "provenance": "C:\\dgps4-a51\\tools_tmp\\probe17.js defines saveObj() calling generic SaveGameToMemory 0x14289ad60; at the end it loads a hardcoded GVAS hex via 0x142890130 into an object, mutates fields in memory, then calls saveObj(obj, 'reloaded_scalars'). The v3 value therefore came from the hand-built input fixture and was preserved by the generic serializer; the probe bypasses the subsystem populate paths that stamp 19.",
+      "confidence": "confirmed from probe17.js source and output hash; explains why this capture must not be used to infer the subsystem SaveDataVersion",
+      "default_captures": "35 bcs_savegame_default captures (sha f447f99c...) carry zero properties/tags; consistent with never-populated default object, give no SaveDataVersion evidence",
+      "system_class": "p31_i_system_class.sav / systemsave_culture.sav (sha d007c2b8..., 1869 B) are BCS_SystemSaveGame with SaveDataVersion=3; separate class, writer not inspected by agent-22, do not generalize either value to it without its own writer evidence"
+    },
+    "challenge_data_class": {
+      "p12_open_item": "p12 listed ChallengeData target class as open",
+      "resolution": "Challenge loader 0x144e0df20 casts via BCS_SaveGame::StaticClass(0) (xor ecx,ecx @0x144e0df9c, call 0x144d0b220 @0x144e0df9e) => class /Script/Bacchus.BCS_SaveGame; then rejects GameLevel mismatch ([obj+0x30] vs max(1,[manager+0x120]) @0x144e0dfcb/0x144e0dfd0)",
+      "status": "exe-confirmed"
+    },
+    "demobuild_claim": {
+      "correction": "DemoBuild stub 0x144480680 bytes are 32 c0 c3 cc (xor al,al; ret => false), reached by jmp 0x144d90f80. In GameData loader 0x144e0e300 test al; jne early-return-true is NOT taken in shipping. Any note saying DemoBuild stub returns true is wrong.",
+      "impact": "Shipping GameData loader proceeds to +0x419/+0x3f0 checks and loads slot +0x3f8; it does not short-circuit."
+    },
+    "file_version": {
+      "finding": "generic loader cmp dword [rsp+0x54],3; jl @0x1428902f1 (no upper bound); matches p12/p73 probe31 observation FileVersion=4 accepted, FileVersion=2 rejected; host strict refusal is host policy"
+    },
+    "property_count": {
+      "finding": "reflection descriptor array 0x1478e0598 has 69 entries (method pointer + 68 descriptors: 48 non-template, 20 template); p73/p12 cite 46 BCS_SaveGame properties from usmap; not reconciled in this slice",
+      "impact": "none for SaveDataVersion offset (descriptor + raw store bytes agree); may reflect transient/deprecated/duplicate registration entries"
+    },
+    "cross_check_with_tools_save": "agent-22 did not modify tools/save or tests/persistence; the p45 owner can fold the BCS_SaveGame writer value 19 / no-upper-bound rule into analysis/rev/save_functions.json and docs/rev/save_dossier.md. Existing p73 fixtures bcs_savegame_scalars.sav and bcs_savegame_search_state.sav encode SaveDataVersion=3 from the probe generator; they remain valid syntax/format fixtures but are not faithful subsystem-writer value fixtures."
+  },
+  "open_items": [
+    "No live runtime execution of ApplyLoadedSave per SaveDataVersion was performed by agent-22; branch-level exe proof only. Next probe: isolated LOCALAPPDATA or in-process load of crafted BCS_SaveGame GVAS with SaveDataVersion in {-1,0,3,4,7,14,19,20} through 0x144e0e300/0x144e13420, then observe subsystem fields and whether a subsequent save restamps 19.",
+    "SaveGameData 0x144e0d150 continuation past 0x144e0d290 (separate branch creating NewObject) and listener 0x144e0e6a0 internals were not fully mapped in this slice.",
+    "BCS_SystemSaveGame writer (capture value 3) and BCS_GameUserSettings INI serialization are separate classes and out of agent-22 scope; do not generalize the BCS_SaveGame=19 result to them without direct writer evidence.",
+    "BCS_SaveGame CDO default at +0x28 was not read; irrelevant to populated subsystem writes (always stamped 19), but relevant to any raw NewObject + generic SaveGameToSlot path.",
+    "Reflection count 48 non-template descriptors vs p73/p12 usmap 46 properties not reconciled.",
+    "ChallengeData ending-selection gate 0x144e0c3a0 field [manager+0x248] is only described by data flow; semantic name is a hypothesis.",
+    "Windows active path and migration helper are exe-confirmed; PS4 save root is host policy (console-PENDING)."
+  ]
+}
