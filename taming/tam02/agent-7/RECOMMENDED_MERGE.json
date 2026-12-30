@@ -1,0 +1,554 @@
+{
+  "generated_at": "2026-12-30T16:03:18Z",
+  "snapshot_branches": 25,
+  "snapshot_branch_shas": {
+    "origin/agent-36/help-tam02": "4d35f64eb05ff5641e4c92a6b36c78d3d27cbecb",
+    "origin/agent-33/help-tam02": "4671bd2f81fdae1ac390c123a02e0c3b3de89ecf",
+    "origin/agent-34/help-tam02": "ce25d6cd6b074fa8515ac5fe6281e67aa201cbee",
+    "origin/agent-25/help-tam02": "a14fb8f771f2e87907fa0172daa196c430f80635",
+    "origin/agent-16/help-tam02": "b1b93640989481f9b6daaaaf20005bba0c59fc79",
+    "origin/agent-26/help-tam02": "c734cfa28f56c87dc0c2c66fdbd9bcf1a4ee32e3",
+    "origin/agent-37/help-tam02": "37ab9df2a1894b6f9743ca6e6f8a98e647405527",
+    "origin/agent-45/help-tam02": "c90b98eb10d69e37a6ff2e43849a79eec8d46340",
+    "origin/agent-1/help-tam02": "1d4580bfe1810c7139f5a5dc47186656ba26623c",
+    "origin/agent-21/help-tam02": "65054cc295347a321bf6c1a2491e0e436688206a",
+    "origin/agent-4/help-tam02": "1ebbe2d112e1b5f0228446873f43d01fabb1a800",
+    "origin/agent-52/help-tam02": "8d7701e1e920b908ca8249b9b70c2d465dcb40bc",
+    "origin/agent-43/help-tam02": "c4e599c41bc37adb7e7c223488a92179c982f100",
+    "origin/agent-12/help-tam02": "9dac633f906b64c4b97cc371cb2612a2bae58afd",
+    "origin/agent-10/help-tam02": "99915d61f270059b40e47f0bfd8bbf360ba18dfc",
+    "origin/agent-56/help-tam02": "0d15f37a42dbbe8394ce55867c5970ac2b2cb9c7",
+    "origin/agent-38/help-tam02": "9214e94a53e109f6d8ba634da7d0843e0647a785",
+    "origin/agent-27/help-tam02": "ae368785ca07df1d24c7403aff544a8a8ec969ff",
+    "origin/agent-6/help-tam02": "7b756e7ae4e5fd501d2f0f0d708b6fd7e0d5bd53",
+    "origin/agent-46/help-tam02": "5f31728e6124aa91ee39591527facf81cc67b1ba",
+    "origin/agent-11/help-tam02": "6647ae4a27e0c55b42ca5cb64e992a18b944b921",
+    "origin/agent-47/help-tam02": "660ea8ff7b1bd2ecd32f1669d81ffea55edaf3e9",
+    "origin/agent-29/help-tam02": "5af80af555b14f79306fe370853df8b759c593dd",
+    "origin/agent-24/help-tam02": "faeef7c86748a63211058cda6f2ee04f96ab5171",
+    "origin/agent-22/help-tam02": "9fee1ee851473a42b7f6652c4b6737dc8374231d"
+  },
+  "baseline": "newpass7 (17031 errors / 282 error files / 388 sources, 106 zero-error files)",
+  "all_pushed_branches": 25,
+  "all_overrides_in_branches": 233,
+  "baseline_identical_copies_skipped": 106,
+  "baseline_identical_copy_branches": [
+    {
+      "branch": "origin/agent-21/help-tam02",
+      "count": 106,
+      "files": [
+        "AlphaFade.cs",
+        "ArinBlinkController.cs",
+        "ArinBlinkControllerSC.cs",
+        "ArinTolerance.cs",
+        "Cpp2ILInjected/Cpp2ILHelpers.cs",
+        "CustomerSlot.cs",
+        "DateSkipDebug.cs",
+        "Dialogue.cs",
+        "DoorOpen.cs",
+        "DropdownSample.cs",
+        "Fetish.cs",
+        "HoverTooltip.cs",
+        "LanguageDefault.cs",
+        "LanguageSetting.cs",
+        "LanguageSprite.cs",
+        "LinkManager.cs",
+        "LoadingType.cs",
+        "LocalizationFonts.cs",
+        "LocalizedFont.cs",
+        "LockerData.cs",
+        "LockerMiniGame/LockerHotspotKind.cs",
+        "LockerMiniGame/LockerResult.cs",
+        "LockerMiniGame/LockerReturn.cs",
+        "LockerMiniGame/LockerSkill.cs",
+        "LockerMiniGame/LockerText.cs",
+        "LockerMiniGame/RoomPhase.cs",
+        "LockerMiniGame/ScrewView.cs",
+        "LockerMiniGame/SkillPathSet.cs",
+        "LockerType.cs",
+        "MapPlayerData.cs",
+        "MassageActionInfo.cs",
+        "MassagePartProgress.cs",
+        "PCManager.cs",
+        "PartNeglect.cs",
+        "Properties/AssemblyInfo.cs",
+        "Reception/Controllers/DanaBikuBlink.cs",
+        "Reception/Controllers/EndReason.cs",
+        "Reception/Controllers/ExpressionRotationMode.cs",
+        "Reception/Controllers/GuestSpawnInfo.cs",
+        "Reception/Controllers/PoseOutfitMapper.cs",
+        "Reception/Controllers/SfxManager.cs",
+        "Reception/Data/ArousalLevel.cs",
+        "Reception/Data/B2Context.cs",
+        "Reception/Data/BodyArmGroup.cs",
+        "Reception/Data/CommandCategory.cs",
+        "Reception/Data/CommandDefinition.cs",
+        "Reception/Data/DanaPose.cs",
+        "Reception/Data/DanaPoseState.cs",
+        "Reception/Data/ExpressionCategory.cs",
+        "Reception/Data/GuestActionState.cs",
+        "Reception/Data/GuestFace1State.cs",
+        "Reception/Data/GuestGameState.cs",
+        "Reception/Data/GuestGender.cs",
+        "Reception/Data/GuestRoute1Status.cs",
+        "Reception/Data/GuestServiceContext.cs",
+        "Reception/Data/GuestSlotState.cs",
+        "Reception/Data/GuestStep.cs",
+        "Reception/Data/LangCode.cs",
+        "Reception/Data/MasturbationType.cs",
+        "Reception/Data/MenuDefinition.cs",
+        "Reception/Data/MenuEntry.cs",
+        "Reception/Data/ObedienceCategory.cs",
+        "Reception/Data/ObedienceTier.cs",
+        "Reception/Data/OrgasmStage.cs",
+        "Reception/Data/OutfitState.cs",
+        "Reception/Data/PoseGroup.cs",
+        "Reception/Data/Reaction.cs",
+        "Reception/Data/ReactionThreshold.cs",
+        "Reception/Data/Route1Outcome.cs",
+        "Reception/Data/SexTempo.cs",
+        "Reception/Data/SubmissionLevel.cs",
+        "Reception/Data/TimeOption.cs",
+        "Reception/Data/TouchCategory.cs",
+        "Reception/Data/TouchEffect.cs",
+        "Reception/Data/TouchEffectTable.cs",
+        "Reception/Data/TouchPermission.cs",
+        "Reception/Data/TouchPermissionTable.cs",
+        "Reception/Data/TouchPoseInfo.cs",
+        "Reception/Data/TouchPoseTable.cs",
+        "Reception/UI/ChoiceItem.cs",
+        "Reception/UI/FirstVisitGuideUI.cs",
+        "Reception/UI/StatusHeartsUI.cs",
+        "SetActive.cs",
+        "SleepCutAction.cs",
+        "SleepCutActionMode.cs",
+        "StartManager.cs",
+        "StatusPageOptions.cs",
+        "StatusRow.cs",
+        "StatusRowStyle.cs",
+        "TMPro/Examples/SimpleScript.cs",
+        "TMPro/Examples/TMP_TextEventCheck.cs",
+        "TMPro/Examples/TMP_TextInfoDebugTool.cs",
+        "TMPro/TMP_PhoneNumberValidator.cs",
+        "WRMY/GameVersion.cs",
+        "WRMY/IAchievementBackend.cs",
+        "WRMY/Legal/LicenseButtonHover.cs",
+        "WRMY/Lobby/ChatEntry.cs",
+        "WRMY/Lobby/ChatStageCast.cs",
+        "WRMY/Lobby/ChatStageSettings.cs",
+        "WRMY/Lobby/ChatState.cs",
+        "WRMY/Lobby/PCDebugUnlock.cs",
+        "WRMY/Lobby/PropHover.cs",
+        "WRMY/Lobby/ShopStateVisibility.cs",
+        "WRMY/Lobby/UITextLabel.cs",
+        "WRMY/Lobby/XwitterPost.cs",
+        "_PrivateImplementationDetails_.cs"
+      ]
+    }
+  ],
+  "recommended_overrides_applied": 107,
+  "all_non_identical_overrides_applied": 114,
+  "all_non_identical_result": {
+    "errors": 15792,
+    "files_with_errors": 177,
+    "zero_error_files": 211,
+    "file_count": 388,
+    "source_tree_sha256": "48f8a18fb27205846584d830f4f5725433cd618b36b0c4e521bc09036ae364f7",
+    "delta_errors": -1239,
+    "delta_error_files": -105,
+    "regressions": 1,
+    "residual_error_overrides": [
+      [
+        "ConfirmWindowManager.cs",
+        5
+      ],
+      [
+        "LockerMiniGame/LockerHotspot.cs",
+        14
+      ],
+      [
+        "MenuButton.cs",
+        9
+      ],
+      [
+        "Reception/Utils/SequenceDemo.cs",
+        13
+      ]
+    ],
+    "strict_marker_overrides": [
+      [
+        "ArinIdleTalk.cs",
+        34
+      ],
+      [
+        "ConfirmWindowManager.cs",
+        5
+      ],
+      [
+        "Hstatus2Manager.cs",
+        4
+      ],
+      [
+        "LocalizedText.cs",
+        2
+      ],
+      [
+        "Reception/Controllers/OngoingCommandRunner.cs",
+        2
+      ],
+      [
+        "Reception/Controllers/OrderMenuBuilder.cs",
+        29
+      ],
+      [
+        "Reception/Controllers/TurnManager.cs",
+        58
+      ],
+      [
+        "Reception/Utils/DanaVoiceManager.cs",
+        9
+      ],
+      [
+        "Reception/Utils/ReceptionSfxManager.cs",
+        21
+      ],
+      [
+        "Reception/Utils/TurnManagerDebugUI.cs",
+        17
+      ]
+    ],
+    "deterministic": true
+  },
+  "recommended_result": {
+    "errors": 15810,
+    "files_with_errors": 180,
+    "zero_error_files": 208,
+    "delta_errors": -1221,
+    "delta_error_files": -102,
+    "determinism_two_runs_identical": true,
+    "regressions": 0,
+    "residual_error_overrides": 0,
+    "overrides_with_strict_markers": [
+      {
+        "rel": "Hstatus2Manager.cs",
+        "strict_markers": 4,
+        "markers": {
+          "il_comment_lines": 4,
+          "note_decompiler_issue_calls": 0,
+          "method_not_found": 0,
+          "ilspy_mentions": 0,
+          "other_stub_markers": 0
+        }
+      },
+      {
+        "rel": "Reception/Controllers/OngoingCommandRunner.cs",
+        "strict_markers": 2,
+        "markers": {
+          "il_comment_lines": 2,
+          "note_decompiler_issue_calls": 0,
+          "method_not_found": 0,
+          "ilspy_mentions": 1,
+          "other_stub_markers": 0
+        }
+      }
+    ],
+    "api_surface_matched": 107,
+    "source_tree_sha256": "c9fe39464beeb969c63418605b1b7b9f3f3b684630a4b0e62f1aaa9594e344f9"
+  },
+  "excluded_overrides": [
+    {
+      "branch": "origin/agent-45/help-tam02",
+      "rel": "ArinIdleTalk.cs",
+      "sha256": "b646b96d5e92204024f03872e77408d7d6e038e512f4712f7e686e387845025a",
+      "reason": "compile 2->0 but retains 18 Cpp2ILHelpers.NoteDecompilerIssue calls (11 Method-not-found + 7 Unmanaged-memory) and 5 //IL_ comment lines (34 strict marker hits, unchanged from baseline)"
+    },
+    {
+      "branch": "origin/agent-45/help-tam02",
+      "rel": "Reception/Controllers/OrderMenuBuilder.cs",
+      "sha256": "06acf17a68e03d3634c64ce259b56dc93ffcfba74d589ba2a8f1779b3d4b95f6",
+      "reason": "compile 3->0 but retains 16 Cpp2ILHelpers.NoteDecompilerIssue calls and 13 //IL_ comment lines (29 marker hits, unchanged from baseline): not a marker-clean recovery"
+    },
+    {
+      "branch": "origin/agent-21/help-tam02",
+      "rel": "ConfirmWindowManager.cs",
+      "sha256": "eb3ba862a6e2580a0149955fac6f1a6841d4982a2aec05a787dd266857ebd7b0",
+      "reason": "stale WIP partial copy: 11->5 errors, still 5 strict markers (4 NoteDecompilerIssue + 1 //IL_ comment)"
+    },
+    {
+      "branch": "origin/agent-21/help-tam02",
+      "rel": "LocalizedText.cs",
+      "sha256": "44b369ab0cebccf4863fe6d99e32fd1c50df943abbb322ded885a7dba04fd6ea",
+      "reason": "partial visibility tweak only (private->public textKey/suffix); still has 2 NoteDecompilerIssue placeholder calls; agent-12 provides the clean root LocalizedText reconstruction"
+    },
+    {
+      "branch": "origin/agent-21/help-tam02",
+      "rel": "LockerMiniGame/LockerHotspot.cs",
+      "sha256": "829ec24217a1ef1789c2c3c243b98fb8fac1fa5947680b66aa6f2f2787626d62",
+      "reason": "stale WIP copy: regresses 12->14 errors (CS0122) vs baseline"
+    },
+    {
+      "branch": "origin/agent-21/help-tam02",
+      "rel": "MenuButton.cs",
+      "sha256": "e34d49e261b35e33ceba00f63344b76c3c91f867874a497faa510b84adeab287",
+      "reason": "stale WIP partial copy: 11->9 errors (still broken), not a clean repair"
+    },
+    {
+      "branch": "origin/agent-46/help-tam02",
+      "rel": "Reception/Controllers/TurnManager.cs",
+      "sha256": "fff2df114f71722cf627ba3316eaae0ff4bf857c9910a98b45804485915e2f61",
+      "reason": "WIP partial: 11->0 errors but retains 38 NoteDecompilerIssue calls + 20 //IL_ comment lines (58 strict markers, baseline 101); excluding lets agent-24 clean version apply (11->0 errors, 101->0 markers)"
+    },
+    {
+      "branch": "origin/agent-46/help-tam02",
+      "rel": "Reception/Utils/DanaVoiceManager.cs",
+      "sha256": "9f78ba204bb101b58ecb7bf78e2a58b4e887ad5cc8ee33e9f1cee06e5d89a770",
+      "reason": "WIP partial: 8->0 errors but retains 1 NoteDecompilerIssue call + 8 //IL_ comment lines (9 strict markers, baseline 23)"
+    },
+    {
+      "branch": "origin/agent-46/help-tam02",
+      "rel": "Reception/Utils/ReceptionSfxManager.cs",
+      "sha256": "9917e655b2695a6d596008ac5872ab76e85157802823d35d8046a4b49b726c84",
+      "reason": "WIP partial: 11->0 errors but retains 5 NoteDecompilerIssue calls (incl 4 Method-not-found) + 12 //IL_ lines (21 strict markers, unchanged from baseline); excluding lets agent-11 clean version apply (11->0 errors, 21->0 markers)"
+    },
+    {
+      "branch": "origin/agent-46/help-tam02",
+      "rel": "Reception/Utils/TurnManagerDebugUI.cs",
+      "sha256": "3f415c92edeff8179ffb725d01ab8a67c607cf8484233b3390ba0709bd2bd59d",
+      "reason": "WIP partial: 8->0 errors but retains 17 //IL_ comment lines (17 strict markers, baseline 27); excluding lets agent-24 clean version apply (8->0 errors, 27->0 markers)"
+    },
+    {
+      "branch": "origin/agent-24/help-tam02",
+      "rel": "Reception/Utils/SequenceDemo.cs",
+      "sha256": "b1541f6c8d177d47b8f8e917fdb927c6a9a20500c629b2fa5af80b71786af43c",
+      "reason": "partial marker-clearing only (14 markers->0) but still 13 compile errors (baseline 14); not compile-clean"
+    }
+  ],
+  "conflicts": [
+    {
+      "rel": "ChapterTitle.cs",
+      "kept": "origin/agent-26/help-tam02",
+      "dropped": "origin/agent-21/help-tam02",
+      "kept_sha": "c734cfa28f56c87dc0c2c66fdbd9bcf1a4ee32e3",
+      "dropped_sha": "71f25197162f8e3afc2d3f7c6ea5e9af99bddce27c5e3741ac1208dcf7358b57"
+    },
+    {
+      "rel": "LobbyMenuButton.cs",
+      "kept": "origin/agent-26/help-tam02",
+      "dropped": "origin/agent-21/help-tam02",
+      "kept_sha": "c734cfa28f56c87dc0c2c66fdbd9bcf1a4ee32e3",
+      "dropped_sha": "466610c52dbff52697a2279022dcc0a3031e79df8cf105981fba43c618cf59d5"
+    },
+    {
+      "rel": "PlayerData.cs",
+      "kept": "origin/agent-26/help-tam02",
+      "dropped": "origin/agent-21/help-tam02",
+      "kept_sha": "c734cfa28f56c87dc0c2c66fdbd9bcf1a4ee32e3",
+      "dropped_sha": "2ced43755b184a20599de31f087f19f4ad37d8331fed059bcf7200a73792a43d"
+    },
+    {
+      "rel": "Reception/Utils/BlinkLoop.cs",
+      "kept": "origin/agent-43/help-tam02",
+      "dropped": "origin/agent-56/help-tam02",
+      "kept_sha": "c4e599c41bc37adb7e7c223488a92179c982f100",
+      "dropped_sha": "08976bbdd220608d000f6ad2ecf1906d71cba39279031f690277592b0aaa8f30"
+    },
+    {
+      "rel": "Reception/Controllers/ReceptionDebugInitializer.cs",
+      "kept": "origin/agent-56/help-tam02",
+      "dropped": "origin/agent-38/help-tam02",
+      "kept_sha": "0d15f37a42dbbe8394ce55867c5970ac2b2cb9c7",
+      "dropped_sha": "260611264bef1fa0921ad7fcf9c04cd8f4e6eb79f482a1d68e742e1ccb6a3257"
+    },
+    {
+      "rel": "Reception/Controllers/ReceptionDebugInitializer.cs",
+      "kept": "origin/agent-56/help-tam02",
+      "dropped": "origin/agent-27/help-tam02",
+      "kept_sha": "0d15f37a42dbbe8394ce55867c5970ac2b2cb9c7",
+      "dropped_sha": "332da3dba9238cc7be9af4dffd3da97de44f2c19c49790ea64e7827ffbc43179"
+    },
+    {
+      "rel": "Reception/Utils/ReceptionSfxManager.cs",
+      "kept": "origin/agent-11/help-tam02",
+      "dropped": "origin/agent-24/help-tam02",
+      "kept_sha": "6647ae4a27e0c55b42ca5cb64e992a18b944b921",
+      "dropped_sha": "09bdc40307ef3fe6e05e58e70f532f4aeedb58840956196d5ea58196152584fa"
+    }
+  ],
+  "branch_applied_counts": {
+    "origin/agent-36/help-tam02": {
+      "sha": "4d35f64eb05ff5641e4c92a6b36c78d3d27cbecb",
+      "overrides": 1,
+      "applied": 1,
+      "baseline_copies_skipped": 0,
+      "conflicts_dropped": 0
+    },
+    "origin/agent-33/help-tam02": {
+      "sha": "4671bd2f81fdae1ac390c123a02e0c3b3de89ecf",
+      "overrides": 1,
+      "applied": 1,
+      "baseline_copies_skipped": 0,
+      "conflicts_dropped": 0
+    },
+    "origin/agent-34/help-tam02": {
+      "sha": "ce25d6cd6b074fa8515ac5fe6281e67aa201cbee",
+      "overrides": 4,
+      "applied": 4,
+      "baseline_copies_skipped": 0,
+      "conflicts_dropped": 0
+    },
+    "origin/agent-25/help-tam02": {
+      "sha": "a14fb8f771f2e87907fa0172daa196c430f80635",
+      "overrides": 9,
+      "applied": 9,
+      "baseline_copies_skipped": 0,
+      "conflicts_dropped": 0
+    },
+    "origin/agent-16/help-tam02": {
+      "sha": "b1b93640989481f9b6daaaaf20005bba0c59fc79",
+      "overrides": 3,
+      "applied": 3,
+      "baseline_copies_skipped": 0,
+      "conflicts_dropped": 0
+    },
+    "origin/agent-26/help-tam02": {
+      "sha": "c734cfa28f56c87dc0c2c66fdbd9bcf1a4ee32e3",
+      "overrides": 8,
+      "applied": 8,
+      "baseline_copies_skipped": 0,
+      "conflicts_dropped": 0
+    },
+    "origin/agent-37/help-tam02": {
+      "sha": "37ab9df2a1894b6f9743ca6e6f8a98e647405527",
+      "overrides": 23,
+      "applied": 23,
+      "baseline_copies_skipped": 0,
+      "conflicts_dropped": 0
+    },
+    "origin/agent-45/help-tam02": {
+      "sha": "c90b98eb10d69e37a6ff2e43849a79eec8d46340",
+      "overrides": 3,
+      "applied": 1,
+      "baseline_copies_skipped": 0,
+      "conflicts_dropped": 0
+    },
+    "origin/agent-1/help-tam02": {
+      "sha": "1d4580bfe1810c7139f5a5dc47186656ba26623c",
+      "overrides": 4,
+      "applied": 4,
+      "baseline_copies_skipped": 0,
+      "conflicts_dropped": 0
+    },
+    "origin/agent-21/help-tam02": {
+      "sha": "65054cc295347a321bf6c1a2491e0e436688206a",
+      "overrides": 135,
+      "applied": 22,
+      "baseline_copies_skipped": 106,
+      "conflicts_dropped": 3
+    },
+    "origin/agent-4/help-tam02": {
+      "sha": "1ebbe2d112e1b5f0228446873f43d01fabb1a800",
+      "overrides": 11,
+      "applied": 11,
+      "baseline_copies_skipped": 0,
+      "conflicts_dropped": 0
+    },
+    "origin/agent-52/help-tam02": {
+      "sha": "8d7701e1e920b908ca8249b9b70c2d465dcb40bc",
+      "overrides": 1,
+      "applied": 1,
+      "baseline_copies_skipped": 0,
+      "conflicts_dropped": 0
+    },
+    "origin/agent-43/help-tam02": {
+      "sha": "c4e599c41bc37adb7e7c223488a92179c982f100",
+      "overrides": 2,
+      "applied": 2,
+      "baseline_copies_skipped": 0,
+      "conflicts_dropped": 0
+    },
+    "origin/agent-12/help-tam02": {
+      "sha": "9dac633f906b64c4b97cc371cb2612a2bae58afd",
+      "overrides": 7,
+      "applied": 7,
+      "baseline_copies_skipped": 0,
+      "conflicts_dropped": 0
+    },
+    "origin/agent-10/help-tam02": {
+      "sha": "99915d61f270059b40e47f0bfd8bbf360ba18dfc",
+      "overrides": 1,
+      "applied": 1,
+      "baseline_copies_skipped": 0,
+      "conflicts_dropped": 0
+    },
+    "origin/agent-56/help-tam02": {
+      "sha": "0d15f37a42dbbe8394ce55867c5970ac2b2cb9c7",
+      "overrides": 2,
+      "applied": 1,
+      "baseline_copies_skipped": 0,
+      "conflicts_dropped": 1
+    },
+    "origin/agent-38/help-tam02": {
+      "sha": "9214e94a53e109f6d8ba634da7d0843e0647a785",
+      "overrides": 2,
+      "applied": 1,
+      "baseline_copies_skipped": 0,
+      "conflicts_dropped": 1
+    },
+    "origin/agent-27/help-tam02": {
+      "sha": "ae368785ca07df1d24c7403aff544a8a8ec969ff",
+      "overrides": 2,
+      "applied": 1,
+      "baseline_copies_skipped": 0,
+      "conflicts_dropped": 1
+    },
+    "origin/agent-6/help-tam02": {
+      "sha": "7b756e7ae4e5fd501d2f0f0d708b6fd7e0d5bd53",
+      "overrides": 2,
+      "applied": 2,
+      "baseline_copies_skipped": 0,
+      "conflicts_dropped": 0
+    },
+    "origin/agent-46/help-tam02": {
+      "sha": "5f31728e6124aa91ee39591527facf81cc67b1ba",
+      "overrides": 4,
+      "applied": 0,
+      "baseline_copies_skipped": 0,
+      "conflicts_dropped": 0
+    },
+    "origin/agent-11/help-tam02": {
+      "sha": "6647ae4a27e0c55b42ca5cb64e992a18b944b921",
+      "overrides": 1,
+      "applied": 1,
+      "baseline_copies_skipped": 0,
+      "conflicts_dropped": 0
+    },
+    "origin/agent-47/help-tam02": {
+      "sha": "660ea8ff7b1bd2ecd32f1669d81ffea55edaf3e9",
+      "overrides": 1,
+      "applied": 1,
+      "baseline_copies_skipped": 0,
+      "conflicts_dropped": 0
+    },
+    "origin/agent-29/help-tam02": {
+      "sha": "5af80af555b14f79306fe370853df8b759c593dd",
+      "overrides": 1,
+      "applied": 1,
+      "baseline_copies_skipped": 0,
+      "conflicts_dropped": 0
+    },
+    "origin/agent-24/help-tam02": {
+      "sha": "faeef7c86748a63211058cda6f2ee04f96ab5171",
+      "overrides": 4,
+      "applied": 2,
+      "baseline_copies_skipped": 0,
+      "conflicts_dropped": 1
+    },
+    "origin/agent-22/help-tam02": {
+      "sha": "9fee1ee851473a42b7f6652c4b6737dc8374231d",
+      "overrides": 1,
+      "applied": 1,
+      "baseline_copies_skipped": 0,
+      "conflicts_dropped": 0
+    }
+  }
+}
