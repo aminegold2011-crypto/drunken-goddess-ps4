@@ -1,0 +1,114 @@
+{
+ "probed_at_utc": "2026-12-30T15:29:53+00:00",
+ "paths": {
+  "C:\\Program Files\\Unity Hub": {
+   "exists": true,
+   "entries": [
+    "LICENSE",
+    "LICENSES.chromium.html",
+    "Uninstall Unity Hub.exe",
+    "Unity Hub.exe",
+    "UnityLicensingClient_V1",
+    "chrome_100_percent.pak",
+    "chrome_200_percent.pak",
+    "d3dcompiler_47.dll",
+    "dxcompiler.dll",
+    "dxil.dll",
+    "ffmpeg.dll",
+    "icudtl.dat"
+   ]
+  },
+  "C:\\Program Files\\Unity Hub\\version": {
+   "exists": true
+  },
+  "C:\\Program Files\\Unity": {
+   "exists": false
+  },
+  "C:\\Program Files\\Unity 6000.0.85f1": {
+   "exists": false
+  },
+  "C:\\Unity6000": {
+   "exists": false
+  },
+  "C:\\Unity6000\\Editor\\Unity.exe": {
+   "exists": false
+  },
+  "C:\\Unity6000\\Editor\\Data": {
+   "exists": false
+  },
+  "C:\\taming\\unity": {
+   "exists": false
+  },
+  "C:\\taming\\unity\\editor": {
+   "exists": false
+  },
+  "C:\\ProgramData\\Unity": {
+   "exists": false
+  }
+ },
+ "hub_version": "44.10.0",
+ "hub_log_dir": "C:\\Users\\RDP\\AppData\\Roaming\\UnityHub\\logs",
+ "hub_logs": {
+  "cli-log.json": {
+   "bytes": 1214,
+   "line_count": 8,
+   "selected_lines": [
+    "{\"level\":\"info\",\"time\":\"2026-12-30T15:14:26.578Z\",\"pid\":2524,\"moduleName\":\"CLI\",\"msg\":\"CLI invocation started\",\"context\":{\"command\":\"self-install\",\"args\":\"self-install --print-target --format json\"}}"
+   ]
+  },
+  "info-log.json": {
+   "bytes": 27878,
+   "line_count": 150,
+   "selected_lines": [
+    "{\"level\":\"info\",\"time\":\"2026-12-30T15:14:14.577Z\",\"pid\":8428,\"moduleName\":\"ArgumentParser\",\"msg\":\"Process arguments: --headless editors --installed\"}",
+    "{\"level\":\"info\",\"time\":\"2026-12-30T15:14:15.659Z\",\"pid\":8428,\"moduleName\":\"HubSettings\",\"msg\":\"{ checkForUpdateInterval: 43200000, cloudEnvironment: 'production', downloadClusterInterval: 1000, downloadEditorInterval: 1000, downloadRequestTimeout: 30000, hubConfigInterval: 3600000, maxSizeForAnalyticsQueue: 500, recentProjectInterval: 60000, refreshTokenValidity: 2592000000, releasesRefreshInterval: 3600000, sendAnalyticsEventsInterval: 60000, servicesConfigBaseUrl: 'https://public-cdn.cloud.unity3d.com/config/', servicesUrlInterval: 900000, globalConfigFolder: 'C:\\\\\\\\ProgramData\\\\\\\\Unity\\\\\\\\config' }\"}",
+    "{\"level\":\"info\",\"time\":\"2026-12-30T15:14:17.320Z\",\"pid\":8428,\"moduleName\":\"CLI\",\"msg\":\"CLI start [Object: null prototype] { headless: 'editors', installed: true, architecture: 'unknown', childModules: false, cm: false, useBundledLicensing: false, errors: false, bugReporter: false, debugMode: false, logLevel: 'info', silent: false }\"}",
+    "{\"level\":\"info\",\"time\":\"2026-12-30T15:14:22.122Z\",\"pid\":8428,\"moduleName\":\"LicensingSdk\",\"msg\":\"Trying to connect on pipe Unity-LicenseClient-RDP\"}",
+    "{\"level\":\"info\",\"time\":\"2026-12-30T15:14:22.195Z\",\"pid\":8428,\"moduleName\":\"LicensingSdk\",\"msg\":\"Launching on pipe: 'Unity-LicenseClient-RDP' in environment: 'production'\"}",
+    "{\"level\":\"info\",\"time\":\"2026-12-30T15:14:28.939Z\",\"pid\":8428,\"moduleName\":\"LicensingSdk\",\"msg\":\"Trying to connect on pipe Unity-LicenseClient-RDP\"}",
+    "{\"level\":\"info\",\"time\":\"2026-12-30T15:14:29.951Z\",\"pid\":8428,\"moduleName\":\"LicensingSdk\",\"msg\":\"Trying to connect to notification channel on pipe Unity-LicenseClient-RDP-notifications\"}",
+    "{\"level\":\"info\",\"time\":\"2026-12-30T15:14:29.951Z\",\"pid\":8428,\"moduleName\":\"LicensingSdk\",\"msg\":\"Registering callback method for 'onLicenseUpdate' notification\"}",
+    "{\"level\":\"info\",\"time\":\"2026-12-30T15:14:29.951Z\",\"pid\":8428,\"moduleName\":\"LicensingSdk\",\"msg\":\"Registering callback method for 'onLicenseExpired' notification\"}",
+    "{\"level\":\"info\",\"time\":\"2026-12-30T15:14:29.962Z\",\"pid\":8428,\"moduleName\":\"EditorAppFactory\",\"msg\":\"Init\"}",
+    "{\"level\":\"info\",\"time\":\"2026-12-30T15:14:29.993Z\",\"pid\":8428,\"moduleName\":\"IdentityProvider\",\"msg\":\"First time user check: { hasEditors: false, hasProjects: false, hideGetSetUp: false, hasSeenGetSetUp: false, firstTimeUser: true }\"}",
+    "{\"level\":\"info\",\"time\":\"2026-12-30T15:14:30.110Z\",\"pid\":8428,\"moduleName\":\"EditorManager\",\"msg\":\"Init\"}"
+   ]
+  }
+ },
+ "first_time_settings": {
+  "hubLicenseEulaAcceptedAt": null,
+  "showLicenseProvisioning": true,
+  "showEditorRecommendation": true,
+  "showLearnTemplates": true,
+  "showPersonalLicenseEulaFirstTimeModal": true,
+  "hasSeenGetSetUp": false,
+  "hasSeenUnityCliAnnouncement": false
+ },
+ "licenses_dir": {
+  "path": "C:\\Users\\RDP\\AppData\\Local\\Unity\\licenses",
+  "exists": true,
+  "files": [
+   "packages\\packageAccessControlList.etag",
+   "packages\\packageAccessControlList.xml"
+  ]
+ },
+ "licensing_log": {
+  "path": "C:\\Users\\RDP\\AppData\\Local\\Unity\\Unity.Licensing.Client.log",
+  "exists": true,
+  "bytes": 13724,
+  "line_count": 74,
+  "selected_lines": [
+   "2026-12-30 15:14:28.634 - [  2260] - [    12] - WARN  - [Unity.Licensing.Client.Services.Licensing.LicensingServiceConfiguration] Floating license server is not configured",
+   "2026-12-30 15:14:28.746 - [  2260] - [    12] - WARN  - [Unity.Licensing.Client.Services.LicensingOrchestrator] Unable to find valid licenses and remote licensing service is not configured"
+  ]
+ },
+ "c_free_bytes": 79797882880,
+ "c_total_bytes": 274284392448,
+ "installer_head": {
+  "url": "https://download.unity3d.com/download_unity/ee7790f1426a/Windows64EditorInstaller/UnitySetup64-6000.0.85f1.exe",
+  "status": 200,
+  "content_length": "4027370920",
+  "last_modified": "Wed, 07 Oct 2026 08:16:08 GMT",
+  "final_url": "https://download.unity3d.com/download_unity/ee7790f1426a/Windows64EditorInstaller/UnitySetup64-6000.0.85f1.exe"
+ }
+}
