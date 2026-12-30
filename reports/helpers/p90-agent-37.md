@@ -24,6 +24,62 @@ asserts structural stats + in-process/independent-runtime repeatability (no cros
 pixel hash pin), and the byte-exact compare against the historical 5x7-font
 `r06_title_golden.ppm` was retired.
 
+### Final integration verification (owner candidate `origin/agent-12/p90` @ `6fe4e857`)
+
+Local `agent-37/help-p90` merged `origin/agent-29/help-p90` (`a22691d2`, commit
+`683f6be8`) so the branch alone is strict **3 findings, owner PS4 only** (0 UI/5x7).
+Owner agent-12 then pushed the integrated candidate
+`origin/agent-12/p90` @ `6fe4e8579eaf620df0ff08262c17b14e09844aa1` (includes the UI
+slices, a29/a32 fixes, PS4 runtime ports/main, scoring_ui real-font tests, a55
+runtime_app pins and a37's `cac38f38`). On a clean detached worktree at that commit:
+
+- `check_wave5_no_placeholders.py --root . --strict --json-out strict_a37.json`:
+  **exit 0, PASS** — `status=PASS blockers=0 warnings=0 findings=0 rules_triggered=0/10
+  files_scanned=273 strict=True`; all 10 rule counts 0.
+- Full host build (MinGW g++ 14.2.0, Ninja, Release, 480 targets) and
+  `ctest --output-on-failure -j 4`: **184/184 tests passed, 0 failed**
+  (`100% tests passed, 0 tests failed out of 184`).
+- `dg_ui_tests.exe --out-dir <dir>`: **passed=114 failed=0 skipped=0 total=114**;
+  r06 real-host-font deterministic render notes `WB_Title host-font frame
+  text_quads=119 fnv1a64=0x180A75B26C6FA71F` (note only, not pinned).
+- `dg_scoring_ui_tests.exe`: **11/11 tests passed, 0 failed checks** (real host sfnt
+  faces, structural/determinism checks instead of cross-host hash pins);
+  `dg_runtime_app_tests.exe`: **26/26 tests passed, 0 failed checks**.
+- `drunken_goddess.exe` default run (no args, temp `DG_CACHE_DIR`): exit 0, log shows
+  `runtime session ticks=120 final_state=boot_logo boot_title_reached=0 score=0
+  framebuffer_sha256=6eb8a5a28bfc265cae18371d38f0da40d99625dd6ed813846a555ab74aaa28ba`
+  — i.e. the real recovered host runtime session, not the old skeleton log.
+- Strict base comparison (`15c9459a` -> `6fe4e857`): base 21 findings removed, 0 added;
+  base counts: `W5-UI-PLACEHOLDER-BLOCKS` 17, `W5-PS4-BLACKFRAME-SHELL` 2,
+  `W5-UI-5X7-FALLBACK` 1, `W5-PS4-GNM-WIRED` 1.
+- Protected QA/CI files (`check_wave5_no_placeholders.py`, `placeholder_scan.py`,
+  `analysis/placeholder_scan.json`, `analysis/ps4/wave5_no_placeholder_baseline.json`)
+  are unchanged vs `15c9459a`. Checker unit tests: `test_wave5_no_placeholders.py`
+  10/10 OK, `test_placeholder_scan.py` 35/35 OK.
+- PS4 slice audit (`6fe4e857` vs base): `src/main.cpp` calls
+  `dg::app::run_runtime_session`; `src/ps4_app/ps4_runtime_ports.{h,cpp}` select
+  `BackendKind::Ps4Gcm`, fail fast without `DG_PS4_GNM`, reject Software/Null, and drive
+  `Ps4VideoPresentation`/`Ps4VideoPresenter` instead of `beginFrame(Color::black())`.
+  Host syntax-only compile of `ps4_runtime_ports.cpp` and `ps4_entry.cpp` with
+  `-DDG_TARGET_PS4=1 -DDG_PS4_GNM=1` against the host include set passed
+  (`g++ -std=c++20 -fsyntax-only`, rc 0). **Not verified on PS4 hardware/cross-link**
+  (OpenOrbis/OpenGNM toolchain + console are PENDING; host build does not compile
+  `DG_TARGET_PS4` code).
+- p77 scanner/ratchet on `6fe4e857`: current **554 findings / 627 files** vs baseline
+  **716** (new=74, stale=236, suppressed benign=136); all 74 new findings are outside
+  the p90 changed files (0 in p90-changed files), and
+  `tools/qa/p90_ratchet_audit.py --before analysis/placeholder_scan.json --after
+  p77_a37.json` reports **PASS** (delta -162, unexplained_new_rules=0; new split
+  56 same_path_rule_changed_line + 18 rule_exists_other_path). The committed baseline
+  is still the stale `15c9459a` snapshot, so `placeholder_scan.py --gate` exits 1
+  pending the final-tree baseline refresh (a7/owner); a deterministic trial baseline
+  regenerated in temp produced the identical sha256 on two runs and a trial
+  `--gate --strict-stale` PASS (554/0/0), without touching the repo baseline.
+- Caveat observed once: `dg_ui_tests.exe --out-dir <nonexistent dir>` failed one
+  `test_d04_render_sink.cpp:268 saveScreenshot` check (113/1); with the out-dir
+  created first it passed 114/114 on repeated runs and in CTest. `test_d04_render_sink.cpp`
+  is unchanged vs base, so this is not a p90 regression.
+
 ## Findings
 
 - Confirmed base strict state @ `15c9459a` (clean detached worktree):
@@ -268,15 +324,18 @@ texture/atlas stats; only the removed synthetic placeholder counter was dropped.
 
 ## Handoff / Next steps
 
-- **Owner agent-12:** integrate `agent-37/help-p90` (effective tree diff vs `15c9459a` is
-  17 files total, including the follow-up commit and this report). The delivered branch
-  includes an ours-style merge commit of superseded `b85078f` solely to fast-forward the
-  old helper ref; cherry-pick the tree changes or merge normally. Cherry-pick/merge the
-  follow-up commit after `053b53ce` so the r06 test/CTest fix is included.
-- **Remaining strict findings (not my slice):** `src/ui/runtime/ui_screen_runtime.h:59`
-  5x7 comment (agent-29 commit `d72ba772`), and owner `src/main.cpp:139` /
-  `src/ps4_app/ps4_runtime_ports.cpp` blackframe+GNM findings. After they land, rerun
-  strict for 0 findings.
+- **Owner agent-12 / integrator:** the pushed owner candidate `6fe4e857` already
+  includes this helper slice (and the a29 merge) and passes strict 0/0, 184/184 CTest,
+  114/114 `dg_ui_tests` and the p77 ratchet audit. Keep this local merge commit
+  `683f6be8` (`origin/agent-29/help-p90` into `agent-37/help-p90`) only as helper-branch
+  history; no further owner action is required for the strict cleanup unless the tree
+  changes again.
+- **Remaining items before declaring p90 done (owner/integrator):**
+  refresh `analysis/placeholder_scan.json` on the final p90 tree (agent-7/owner) so the
+  p77 `--gate` passes with 554 findings / 0 new; keep the documented PS4 hardware/cross-link
+  check (OpenGNM/OpenOrbis + console) as PENDING until real device evidence exists; note
+  the historical `docs/artifacts/r06_title_golden.ppm` and `reports/tasks/r06.md` wording
+  in release docs if needed.
 - **r06 WB_Title golden follow-up (resolved on this branch):** the render test now uses a
   real host sfnt primary font and checks structural stats + repeatability + independent
   runtime parity; no cross-host hash is pinned. `dg_ui_title_golden_match` was removed
