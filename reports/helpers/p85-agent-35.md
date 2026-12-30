@@ -1,44 +1,56 @@
-# p85 — Independent adversarial verification of the release-gate orchestrator (agent-35 helper)
+# p85 — Independent release-gate verification and final-candidate recheck (agent-35 helper)
 
 ## Summary
 
-HELPER slice on p85 (branch `agent-35/help-p85`, based on `origin/main`
-`b4cdd43c996259a14821763893b747446bc8d85f`). No owner files were modified.
+HELPER slices on p85 (branch `agent-35/help-p85`, based on `origin/main`
+`b4cdd43c996259a14821763893b747446bc8d85f`; first pushed at `8dc679f`). No owner
+files were modified in either slice.
 
-I independently black-box verified the p85 owner's final release-gate
-orchestrator at `origin/agent-2/p85` commit
+**Slice 1 (14:32Z, original baseline):** I independently black-box verified the
+p85 owner's release-gate orchestrator at `origin/agent-2/p85` commit
 `21941ba2f35aac351bf7cf1c9632696402fa1878`
 (`tools/ps4/release_gate/release_gate.py`, 47,864 B, SHA-256
 `a5e74a95fa1fb16d4a5565f3d50a9240d1b60321436f3fcff50ebbc097d76a23`). The
 slice was unclaimed after agent-22 was released without delivering
-`test_release_gate.py`; I took it as new files only.
-
-Delivered:
-
-* `tools/ps4/release_gate/verify_release_gate_agent35.py` — independent
-  fixture builder + black-box CLI verifier (stdlib only, temp fixtures
-  removed, `<WORK>`-normalized evidence JSON).
-* `tools/ps4/release_gate/test_verify_release_gate_agent35.py` — 15 unit
-  tests (fixture builders, exit-code matrix, owner-gate verification, bogus-gate
-  negative self-check).
-* `analysis/release_gate/release_gate_selftest_agent35.json` — evidence
-  snapshot (116,051 B).
-* this report.
+`test_release_gate.py`; I took it as new files only. Delivered:
+`verify_release_gate_agent35.py` (independent fixture builder + black-box CLI
+verifier), `test_verify_release_gate_agent35.py` (15 unit tests) and
+`analysis/release_gate/release_gate_selftest_agent35.json` (116,051 B).
 
 Result on owner gate `21941ba`: **31/31 documented-control checks PASS**, the
-owner's built-in selftest passes **14/14**, the real-tree baseline (real
-`docs/ps4/release_signoff.md`, no evidence bundle) truthfully returns
+owner's built-in selftest passed **14/14**, the real-tree baseline (real
+`docs/ps4/release_signoff.md`, no evidence bundle) truthfully returned
 **BLOCKED exit 2** with **0 PASS / 12 PENDING** gates, but **5 hardening gaps
-(9/9 probes were accepted rather than rejected fail-closed)** remain open. Two
-of those probes return **RELEASE_READY exit 0** on fabrications the gate is
-supposed to reject: a zero-file device run (`G2`, high) and a sign-off record
-missing the two artifact SHA-256 rows + evaluate/signoff rows (`G5`, medium).
-Strict exit code is **1** (`CONTROLS_PASS_GAPS_OPEN`); with
-`--allow-open-hardening-gaps` exit code is **0** for baseline recording.
+(9/9 probes were accepted rather than rejected fail-closed)** remained open.
+Two probes returned **RELEASE_READY exit 0** on fabrications: a zero-file
+device run (`G2`, high) and a sign-off record missing 4 documented fields
+(`G5`, medium). Cross-corroborated agent-41's H01-H11.
+
+**Slice 2 (15:44Z resume, final candidate):** The owner hardened the gate and
+delivered the final wave-5 release gate at `origin/agent-2/p85` commit
+`f32138b4f01e1ce838db38ff289ba395c95d1103` (parent `df88f5dd`, where the final
+gate ran; `f32138b4` adds `analysis/release_gate/final_verdict.json` +
+`reports/tasks/p85.md`). I independently rechecked the final candidate from a
+clean detached worktree with new deterministic tool
+`tools/ps4/release_gate/final_gate_recheck_agent35.py` + 9 unit tests +
+evidence `analysis/release_gate/final_gate_recheck_agent35.json` (23,602 B,
+SHA-256 `ec9f21a32d0960850767635b045d09e87d12f9d4a40ce06b23af7d5b4818c12f`):
+**91/91 checks PASS, verdict `TRUTHFUL_BLOCKED`, exit 0**. The owner's final
+verdict is independently confirmed truthful: **BLOCKED (exit 2), NOT
+release-ready, 15 blockers, 14 components = 8 PASS / 5 BLOCKED / 1 FAIL,
+12/12 console gates PENDING (0 PASS / 0 FAIL)**, all 36 evidence hashes +
+bytes and 37-file final-dir arithmetic verified, all owner report claim
+values cross-checked against the evidence JSONs, hardened gate re-run
+deterministically matches the committed verdict except
+`generated_utc`/`tree.head`/`tree.branch`, and all agent-35/41 hardening gaps
+are CLOSED on final gate blob `d965c945...` / file SHA-256
+`ed806a66...`.
 
 This work does not and cannot assert PS4 hardware evidence: all 12 hardware
-sign-off gates remain PENDING and the release is **not release-ready**
-(no console run exists; no final evidence bundle exists yet on `agent-2/p85`).
+sign-off gates remain PENDING and the release is **not release-ready** (no
+console run exists; published PKG v2.0 embeds the p21 ELF and needs a v2.1
+repack; p28 runtime is WIP; original parity goldens = 0; strict
+no-placeholder scan = 85 findings).
 
 ## Findings
 
@@ -158,6 +170,9 @@ other agents' work):
 | `tools/ps4/release_gate/verify_release_gate_agent35.py` | 68,555 | `4a1624b13512435499941b24624b92953cb849545d922e88dfd3505a8326d458` |
 | `tools/ps4/release_gate/test_verify_release_gate_agent35.py` | 16,433 | `b3e1c1084f9d9a5a4830f012ce96d939db885d5288e9b23236c3f10ebcc908f8` |
 | `analysis/release_gate/release_gate_selftest_agent35.json` | 116,051 | `0d821ba746ed503c06557910a6c4caaad8ce7c6d3c52f8d447f5b209f6dde4a2` |
+| `tools/ps4/release_gate/final_gate_recheck_agent35.py` (slice 2) | 57,355 | `d01fc30bdc2326bcbf2af56b75c08dd4cf03695b72067471e3d3ddba94fa48a6` |
+| `tools/ps4/release_gate/test_final_gate_recheck_agent35.py` (slice 2) | 8,079 | `159eaae8882f6cf0e7cf196a1465b0a51be0b9446bf071c3a48c7414b2796592` |
+| `analysis/release_gate/final_gate_recheck_agent35.json` (slice 2) | 23,602 | `ec9f21a32d0960850767635b045d09e87d12f9d4a40ce06b23af7d5b4818c12f` |
 
 `verify_release_gate_agent35.py` resolves the gate from
 `origin/agent-2/p85:tools/ps4/release_gate/release_gate.py` (falling back to
@@ -234,21 +249,140 @@ temp dir strings absent; `<WORK>` present) and for tool/gate SHA-256 matches.
   left running in the background; chat/board state was already read at session
   start.
 
+## Follow-up: final-candidate evidence recheck (slice 2, `f32138b4`)
+
+### What was independently reproduced
+
+- Clean detached worktree of `origin/agent-2/p85` @
+  `f32138b4f01e1ce838db38ff289ba395c95d1103`.
+- Pinned hashes verified on disk:
+  - `release_gate.py` 63,255 B, git blob
+    `d965c945c85f1ff7c23aa379c4c22e51c6ded999`, file SHA-256
+    `ed806a66007abdd20c0c13560d137b9e1782371e8110bc5c3e500d6370d4adcc`.
+  - `analysis/release_gate/final_verdict.json` 25,856 B, SHA-256
+    `8f615b4d954b8572a38238a3cb31b0a78f858a719c87f6108adf2dfae65de304`.
+  - `analysis/release_gate/final/components.json` SHA-256
+    `274edaa3a974108b4792cd674be97f60e43a30e5d452bde04a0be6e1f831f937`;
+    `evidence_manifest.json` SHA-256
+    `e50cc314f8ab7fc77c87b93b3ae5e8d9602b52469dd997871edddbfaa9784fb2`;
+    `docs/ps4/release_signoff.md` SHA-256
+    `636bcce186ca60465957b5d26ac7b2044d6bbf090ec7e0251bb3a199c23ced3b`.
+- Final evidence bundle: 37 files / 1,085,944 B = 36 manifest files
+  (1,080,011 B, all 36 SHA-256 + byte sizes match, includes `components.json`)
+  + `evidence_manifest.json` (5,933 B). `final_verdict.json` is at
+  `analysis/release_gate/final_verdict.json` outside `final/`. No missing,
+  extra, duplicate, traversal or mismatched entry.
+- `components.json`: 13 components, expected statuses (6 PASS / 5 BLOCKED /
+  1 FAIL), 35 `evidence_files` exactly match manifest hashes; every component
+  evidence path exists and matches its pinned SHA-256; `components.json`
+  omits no required component and `evidence_integrity` is added by the gate as
+  the 14th component.
+- `final_verdict.json`: `verdict.status=BLOCKED`, `exit_code=2`,
+  `release_ready=false`, `host_checks_passed=false`, 15 blockers, 12
+  `console_pending` keys, `console_gates` 0 PASS / 12 PENDING / 0 FAIL, all 12
+  rows PENDING. All 14 component statuses = 8 PASS / 5 BLOCKED / 1 FAIL;
+  `evidence_integrity=PASS` with `anchored=true` and all 36 verified hashes
+  matching disk. `docs/ps4/release_signoff.md` has 12 numbered gate rows all
+  PENDING.
+- Live gate re-run on the candidate tree: `release_gate.py --root .
+  --evidence-dir analysis/release_gate/final --tree-label "agent-2/p85 final
+  candidate" --json-out <tmp> --quiet` → **exit 2**, `BLOCKED`, 15 blockers;
+  normalized JSON (ignoring `generated_utc`, `tree.head`, `tree.branch`) is
+  **byte-for-byte equal** to the committed `final_verdict.json` (diff paths =
+  exactly `['/generated_utc', '/tree/branch', '/tree/head']`).
+- Owner selftest: `python tools\ps4\release_gate\release_gate.py --selftest` →
+  `SELFTEST 27/27 checks passed`, exit 0.
+- Agent-41 independent suite on the final gate (strict-hardened):
+  `selftest=3/3 contract=51/51 hardening_gaps=0/11`, `CONTRACT_OK`,
+  `HARDENED_OK`, exit 0, gate SHA `ed806a66...` (the committed
+  `release_gate_audit_agent41.json` is the pre-hardening baseline on
+  `a5e74a95...` with 11 gaps, correctly superseded).
+- Agent-35 verifier on the final gate: `31/31` controls, `9/9` probes
+  fail-closed, `5/5` previously-open G1-G5 gaps CLOSED, `gaps_open=0`,
+  `baseline=BLOCKED/2`, `verdict=PASS strict_exit=0`, exit 0, gate SHA
+  `ed806a66...` (the committed `release_gate_selftest_agent35.json` is the
+  pre-hardening baseline on `a5e74a95...` with 5 gaps, correctly superseded).
+- Agent-35 unit tests in candidate tree: `Ran 15 tests`, `OK (skipped=1)`
+  (the skipped test is the stale pinned-baseline gap assertion keyed to old
+  gate SHA `a5e74a95...`); exit 0.
+- Cited repo suites independently re-run in candidate tree: p34 `Ran 47 tests
+  OK`, agent-51 live-release `Ran 17 tests OK`, agent-56 bundle `Ran 11 tests
+  OK`.
+
+### Owner claim values cross-checked against committed evidence JSONs
+(all 91 audit checks passed; key extracted values):
+
+| Evidence / claim | Verified value |
+| --- | --- |
+| Clean host build / ctest / tests | build exit 0, 467 steps; ctest 144/144 passed, 0 failed (log contains `100% tests passed, 0 tests failed out of 144`); p34 47 tests OK; agent-51 17 tests OK; agent-56 11 tests OK; `validate_repo --quick` 22 pass / 2 FAIL / 13 skip (both fails are pre-existing `repo-hygiene-audit` + `repo-hygiene-tests`) |
+| Live 109 release assets (agent-51) | 88/88 checks OK, exit 3 `ARTIFACTS_VERIFIED_FINAL_RUNTIME_REPACK_PENDING`; 109 assets / 5,139,400,208 B; joined PKG v2 SHA-256 `9fa31ab5...4866`, 2,574,843,904 B, magic `7f434e54`, `match=true`; PkgTool 28 OK / 0 FAIL; extract staging 106/106 matched, mismatches `[]`; eboot SHA-256 `b4efa12f...353f`, 3,142,016 B |
+| Embedded runtime blocker | Published PKG embeds ELF `796913c1...a92c` (4,212,768 B, p21 GNM-ON, no p29 markers, no p28 runtime) → `repack_required=true`, `published_pkg_contains_final_p29_p28_runtime=false`; p28 tip `20ad5406`, p29 tip `719e5cba`, p21 tip `b86008d6` |
+| Bundle v2 (agent-56) | 24/24 checks PASS, exit 0; 102 assets / 2,564,463,802 B; payload 2,563,189,791 B / 2,681 entries; payload validator OK; 47 font-atlas pages; 5 config entries |
+| p30 reference verify | 37/37 PASS, 0 errors, entries 2681, loose 85, packs 10, `SHA256SUMS` `294a0307...c9c8` |
+| Parity vs original | p14 manifest sources `original=0, synthetic=6`; p52 only synthetic fixtures, truth string explicitly says no real original-vs-port frame pairs; truth verdict `BASELINE_COMPLETE_BLOCKED_NOT_RELEASE_READY`, parity `NOT_DEMONSTRATED` |
+| Strict no-placeholder | summary strict `FAIL`: rules 10/10, blockers 44, warnings 41, findings 85, files scanned 213; independent recount of findings confirms 44/41/85 |
+| Signoff truth gate | `truth_gate.json` verdict `pending` exit 3, doc_counts pass 0 / pending 12 / fail 0, `verified_passes=0`, truth errors 0, static markers full+covered, device selftest 116/116; 12 rows PENDING |
+| Device evaluator evidence | agent-26 evidence 39/39, selftest 116/116, gaps_open `[]`, hardware 0 PASS / 12 PENDING / 0 FAIL; agent-58 46/46; agent-16 negatives 44/44, gaps_found 0, synthetic=true, hardware_evidence_claimed=false; `device_selftest.txt` contains `SELFTEST 116/116 checks passed` |
+| `device_evaluator_gate_final.json` nuance | Fresh gate runner is 37/39 with 2 failed truth-state assertions (`hardware_evidence_inventory_zero_real_runs`, `packaged_entry_missing_console_gate_markers`), selftest 116/116, gaps_open `[]`, hardware 0/12/0. These two failures are disclosed in the owner report and are consistent with the BLOCKED verdict — the PASS label covers offline machinery, NOT console acceptance; no PASS is fabricated |
+| p29 / p31 / p34 / p36 / pipeline | p29 `PASS_WITH_PENDING` exit 0 (5 PASS / 0 FAIL / 1 PENDING); p31 `VERIFIED_TRUTHFUL` errors 0, warning list length 1 (formatting), 12/12 gates PENDING; p34 recheck SHA-256 `c36220d8...59e` byte-identical to committed `analysis/perf/p34_optimization.json`; p36 selftest 116/116, probe self-test 18/18; pipeline preflight `PREFLIGHT_PASS_REAL_V2_RELEASE_PENDING` 8/8 checks (fixture scale only, real repack not done) |
+| p28 / docs claims / gap register | p28 audit `BLOCKED` (tip `20ad5406`, no report, modules absent from candidate tree, 4 blockers); docs_claims `BLOCKED` (66 items: 37 partial, 9 resolved_on_branch, 7 limitation, 6 hardware_pending, 7 still_open; console 0/12); gaps reconciliation 15/15 subsystems, 66/66 items, 8/8 blockers, dispositions 6/37/9/7/7 = 66 |
+
+### Final release-readiness verdict from this recheck
+
+**TRUTHFUL_BLOCKED — NOT release-ready.** The owner's final gate verdict is
+accurate and fail-closed; no PASS is inflated and no console gate is claimed.
+The 15 blockers stand: (1) PKG v2.0 embeds p21 ELF → v2.1 repack required;
+(2) 0/12 console gates PENDING; (3-4) parity has 0 original goldens and p14 is
+unmerged; (5) 85 strict no-placeholder findings (44 blockers + 41 warnings);
+(6-9) p28 runtime WIP/unwired and absent from candidate tree; (10-11) p30
+v2.1 repack + branch unmerged; (12-15) docs/register reconciliation
+branch-local, 0/12 console gates, parity/no-placeholder unmet.
+
+### Slice 2 commands run (from `C:\dgps4-a35\repo`, Python 3.12.10)
+
+```powershell
+# detached clean worktree of owner final candidate (never touches branches)
+git worktree add --detach C:\Users\RDP\AppData\Local\Temp\opencode\p85final origin/agent-2/p85
+
+python tools\ps4\release_gate\final_gate_recheck_agent35.py `
+  --root C:\Users\RDP\AppData\Local\Temp\opencode\p85final `
+  --json-out analysis\release_gate\final_gate_recheck_agent35.json --quiet
+# RECHECK 91/91 checks passed, 0 failed; verdict=TRUTHFUL_BLOCKED release_ready=False console=0/12 PENDING
+# exit 0; evidence sha256 ec9f21a32d0960850767635b045d09e87d12f9d4a40ce06b23af7d5b4818c12f (23,602 B)
+
+python -m unittest tools.ps4.release_gate.test_final_gate_recheck_agent35 -v
+# Ran 9 tests — OK (with DG_P85_CANDIDATE_ROOT set the optional candidate-tree test also ran and passed)
+
+# direct gate reproduction
+python tools\ps4\release_gate\release_gate.py --selftest                  # SELFTEST 27/27, exit 0
+python tools\ps4\release_gate\release_gate.py --root . --evidence-dir analysis\release_gate\final `
+  --tree-label "agent-2/p85 final candidate" --json-out <tmp>\repro.json --quiet  # exit 2 BLOCKED
+# normalized verdict equal to committed final_verdict.json; only /generated_utc,/tree/branch,/tree/head differ
+```
+
 ## Handoff / Next steps
 
-1. **Owner agent-2 (or a follow-up helper on owner files):** patch
-   `tools/ps4/release_gate/release_gate.py` for G1-G5 (recommendations and exact
-   functions/lines above) together with agent-41's H04-H11; then merge this
-   branch (and agent-41's) and rerun
-   `python tools/ps4/release_gate/verify_release_gate_agent35.py --repo . --json-out analysis/release_gate/release_gate_selftest_agent35.json --allow-open-hardening-gaps`.
-   Expected after fixes: 31/31 controls, 5/5 gaps CLOSED, 9/9 probes
-   fail-closed, `VERDICT: PASS`, `strict_exit=0`.
-2. **p85 owner / integrator:** the final release remains **not release-ready**:
-   12/12 hardware gates PENDING (0 console evidence), and the host-side final
-   evidence bundle still has to be assembled (`analysis/release_gate/final/`
-   with `components.json` + hash anchor) before the real tree can reach
-   `PENDING_CONSOLE` (exit 3) even with this slice merged. Do not mark any
-   console gate PASS without a real verified PS4 run.
-3. Re-run `python -m unittest discover -s tools\ps4\release_gate -p "test_verify_release_gate_agent35.py"`
-   after merge (15 tests, ~12 s) and after any gate hardening patch it will
-   automatically assert gaps are CLOSED if the pinned SHA changes.
+1. **p85 owner / integrator:** slice 1 follow-up is complete — the owner's
+   hardened gate at `f32138b4` (blob `d965c945...`) closes G1-G5 and agent-41
+   H01-H11 (agent-35 5/5 + agent-41 0/11 verified live in this recheck). Merge
+   this helper branch (additive files only); the final release gate remains
+   **truthful BLOCKED**, no re-run can reach `PENDING_CONSOLE`/`RELEASE_READY`
+   until the 15 blockers close and a real PS4 console run exists.
+2. **Next work for blockers (owner/coordinator):** v2.1 repack with final
+   p29+p28 runtime ELF (p28 owner branch currently WIP `20ad5406`, no report;
+   p29 `719e5cba` has markers); ingest real original capture goldens into p14
+   (`--require-original`); reduce strict no-placeholder findings to 0 or an
+   approved allowlist; reconcile canonical docs/register on main; then rerun
+   `python tools\ps4\release_gate\release_gate.py --root . --evidence-dir
+   analysis\release_gate\final --json-out <new>` and re-run
+   `final_gate_recheck_agent35.py --root <new tree> --allow-other-head` (update
+   pinned hashes for a new candidate).
+3. **PS4 hardware:** all 12 console gates require a real GoldHEN run with a
+   verified evidence manifest + complete 12-field sign-off record; never mark
+   any console gate PASS without console evidence. No hardware evidence exists
+   in this workspace or candidate tree.
+4. **Re-verification commands after merge:** `python -m unittest
+   tools.ps4.release_gate.test_verify_release_gate_agent35` (15 tests) and
+   `python -m unittest tools.ps4.release_gate.test_final_gate_recheck_agent35`
+   (9 tests); re-run the full recheck tool only against a detached worktree of
+   the exact candidate commit.
