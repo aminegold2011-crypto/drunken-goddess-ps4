@@ -1,0 +1,1831 @@
+{
+ "fonts": [
+  {
+   "bytes": 42376,
+   "guid": "44b17af7fb000af4caca372f519be57e",
+   "path": "Font/Anton.ttf",
+   "referenced_by": [
+    "Resources/fonts & materials/Anton SDF.asset"
+   ],
+   "sha256": "d86f6a6f364ab85b0ab275f770355d9847bbe5feff040b55bb392e825c50b4bc",
+   "used_as_tmp_source": [
+    "Resources/fonts & materials/Anton SDF.asset"
+   ]
+  },
+  {
+   "bytes": 39676,
+   "guid": "4e170fc277575ec4db2fb4bbe4129a00",
+   "path": "Font/Bangers.ttf",
+   "referenced_by": [
+    "Resources/fonts & materials/Bangers SDF.asset"
+   ],
+   "sha256": "321ffd247939d12810b05472fb87e2bdac3fb8fcb430d1817b934b3ad55caf40",
+   "used_as_tmp_source": [
+    "Resources/fonts & materials/Bangers SDF.asset"
+   ]
+  },
+  {
+   "bytes": 73060,
+   "guid": "eb2bef930a8fb68478a25efa15ad4f95",
+   "path": "Font/Electronic Highway Sign.ttf",
+   "referenced_by": [
+    "Resources/fonts & materials/Electronic Highway Sign SDF.asset"
+   ],
+   "sha256": "09c9c0e13ed67bf202a61057afb0b6e4feb4241e74561624a2ed6cf03307ec3c",
+   "used_as_tmp_source": [
+    "Resources/fonts & materials/Electronic Highway Sign SDF.asset"
+   ]
+  },
+  {
+   "bytes": 15988348,
+   "guid": "023db95928d13004a9c6391739687123",
+   "path": "Font/GenSenRounded2TW-M.otf",
+   "referenced_by": [
+    "Resources/localization/LocalizationFonts.asset",
+    "Scenes/DateSkip.unity",
+    "Scenes/Lobby.unity"
+   ],
+   "sha256": "b8286a42c534d31ca136c377ab3a3add7cf63058c67de8fec78e784ab26ec077",
+   "used_as_tmp_source": []
+  },
+  {
+   "bytes": 350200,
+   "guid": "363d7ac0e817d8c49b5ef0b9ea8113a3",
+   "path": "Font/LiberationSans.ttf",
+   "referenced_by": [
+    "Resources/fonts & materials/LiberationSans SDF - Fallback.asset"
+   ],
+   "sha256": "e5b0af421ea2bfbc1ac8d251d647268087ae82786234c57f757d1f0b90fa8b49",
+   "used_as_tmp_source": [
+    "Resources/fonts & materials/LiberationSans SDF - Fallback.asset"
+   ]
+  },
+  {
+   "bytes": 7819768,
+   "guid": "05db6565da3e9f243b35c005533f288a",
+   "path": "Font/MOBO-SemiBold.otf",
+   "referenced_by": [
+    "LockerMiniGame/Scenes/LockerMiniGame.unity",
+    "MonoBehaviour/Lang_ChineseTraditional.asset",
+    "MonoBehaviour/Lang_Japanese.asset",
+    "Resources/localization/LocalizationFonts.asset",
+    "Scenes/DateSkip.unity",
+    "Scenes/Lobby.unity",
+    "Scenes/MassageRoom.unity",
+    "Scenes/Reception.unity",
+    "Scenes/StartMenu.unity"
+   ],
+   "sha256": "403a9de053319941e76a40651329ac074043e000bc2c6613f2e31a7d3e3229ec",
+   "used_as_tmp_source": []
+  },
+  {
+   "bytes": 1049796,
+   "guid": "0f9159a9b76fa5f4eabf1367721d5246",
+   "path": "Font/Moneygraphy-Rounded.ttf",
+   "referenced_by": [
+    "GameObject/LogText.prefab",
+    "GameObject/MenuOption.prefab",
+    "GameObject/SaveLoadWindow.prefab",
+    "GameObject/SaveSlot.prefab",
+    "LockerMiniGame/ChangingRoom/Scenes/ChangingRoomMiniGame.unity",
+    "MonoBehaviour/Lang_English.asset",
+    "MonoBehaviour/Lang_Korean.asset",
+    "MonoBehaviour/Moneygraphy-Rounded SDF.asset",
+    "Resources/localization/LocalizationFonts.asset",
+    "Scenes/DateSkip.unity",
+    "Scenes/Lobby.unity",
+    "Scenes/MassageRoom.unity",
+    "Scenes/Opening.unity",
+    "Scenes/Reception.unity",
+    "Scenes/StartMenu.unity"
+   ],
+   "sha256": "fd85307083134f10d560c5487d8af852a4c7e27dc348bf4ef09662e3fc24841b",
+   "used_as_tmp_source": [
+    "MonoBehaviour/Moneygraphy-Rounded SDF.asset"
+   ]
+  },
+  {
+   "bytes": 53056,
+   "guid": "1a4b2c06cc9f61c4bb3d629298b6dc90",
+   "path": "Font/Oswald-Bold.ttf",
+   "referenced_by": [
+    "Resources/fonts & materials/Oswald Bold SDF.asset"
+   ],
+   "sha256": "fddd19f5a6d8e9f5ccf42fa3cb4542db815b05ba14c0b1cd00f484e6c1c431a1",
+   "used_as_tmp_source": [
+    "Resources/fonts & materials/Oswald Bold SDF.asset"
+   ]
+  },
+  {
+   "bytes": 81192,
+   "guid": "83f3b2e838770c14e98b0909a2bc1daa",
+   "path": "Font/PerfectDOSVGA437.ttf",
+   "referenced_by": [
+    "GameObject/DebugUIBitField.prefab",
+    "GameObject/DebugUIButton.prefab",
+    "GameObject/DebugUIColor.prefab",
+    "GameObject/DebugUIEnumField.prefab",
+    "GameObject/DebugUIEnumHistory.prefab",
+    "GameObject/DebugUIFloatField.prefab",
+    "GameObject/DebugUIFoldout.prefab",
+    "GameObject/DebugUIGroup.prefab",
+    "GameObject/DebugUIHandlerRenderingLayerField.prefab",
+    "GameObject/DebugUIIntField.prefab",
+    "GameObject/DebugUIMessageBox.prefab",
+    "GameObject/DebugUIObject.prefab",
+    "GameObject/DebugUIObjectList.prefab",
+    "GameObject/DebugUIObjectPopupField.prefab",
+    "GameObject/DebugUIPanel.prefab",
+    "GameObject/DebugUIProgressBar.prefab",
+    "GameObject/DebugUIRow.prefab",
+    "GameObject/DebugUIToggle.prefab",
+    "GameObject/DebugUIToggleHistory.prefab",
+    "GameObject/DebugUIUIntField.prefab",
+    "GameObject/DebugUIValue.prefab",
+    "GameObject/DebugUIValuePersistent.prefab",
+    "GameObject/DebugUIValueTuple.prefab",
+    "GameObject/DebugUIVector2.prefab",
+    "GameObject/DebugUIVector3.prefab",
+    "GameObject/DebugUIVector4.prefab"
+   ],
+   "sha256": "ab5f7798ce9d05aa09380fce2142b11690ba3216a73208954f87c6c63a035102",
+   "used_as_tmp_source": []
+  },
+  {
+   "bytes": 170760,
+   "guid": "545684751e7f174489ed3fa32a6d59c8",
+   "path": "Font/Roboto-Bold.ttf",
+   "referenced_by": [
+    "Resources/fonts & materials/Roboto-Bold SDF.asset"
+   ],
+   "sha256": "7d0b991ee3e0be7af01ad7ea8cd2beea6c00a25e679a0226b6737f079aafff86",
+   "used_as_tmp_source": [
+    "Resources/fonts & materials/Roboto-Bold SDF.asset"
+   ]
+  },
+  {
+   "bytes": 8345780,
+   "guid": "06ef515660dc8f14ba099bee3079b53c",
+   "path": "Font/SourceHanSansCN-Medium.otf",
+   "referenced_by": [
+    "Scenes/StartMenu.unity"
+   ],
+   "sha256": "f1c5928559cdd5c095122b63260e7d81ac104e5343eaf0bd30ff447c3996205c",
+   "used_as_tmp_source": []
+  },
+  {
+   "bytes": 15044442,
+   "guid": "ad9ed0a2ead7bde43b65f6e9cbe4bdee",
+   "path": "Font/chinese.msyh.ttf",
+   "referenced_by": [
+    "MonoBehaviour/Lang_ChineseSimplified.asset"
+   ],
+   "sha256": "a98e769afeb5c9fcb1fa608a397f1a7549ede8d3a256935290b5f83ecae9da36",
+   "used_as_tmp_source": []
+  }
+ ],
+ "issues": {
+  "ERR_MATERIAL_SHADER_DUMMY_STUB": {
+   "count": 54,
+   "samples": [
+    {
+     "path": "Material/HeartObedience_Mat.mat",
+     "shader": "Shader/UI_HeartSaturation.shader"
+    },
+    {
+     "path": "Material/Moneygraphy-Rounded Atlas Material.mat",
+     "shader": "Shader/TextMeshPro_Distance Field.shader"
+    },
+    {
+     "path": "Material/MultiplyMaterial.mat",
+     "shader": "Shader/UI_Multiply.shader"
+    },
+    {
+     "path": "Material/Onani_Material.mat",
+     "shader": "Shader/Spine_Skeleton.shader"
+    },
+    {
+     "path": "Material/SkeletonGraphicAdditive.mat",
+     "shader": "Shader/Spine_SkeletonGraphic Additive.shader"
+    },
+    {
+     "path": "Material/SkeletonGraphicDefault.mat",
+     "shader": "Shader/Spine_SkeletonGraphic.shader"
+    },
+    {
+     "path": "Material/SkeletonGraphicMultiply.mat",
+     "shader": "Shader/Spine_SkeletonGraphic Multiply.shader"
+    },
+    {
+     "path": "Material/SkeletonGraphicScreen.mat",
+     "shader": "Shader/Spine_SkeletonGraphic Screen.shader"
+    },
+    {
+     "path": "Material/Sleep_Body1_Material.mat",
+     "shader": "Shader/Spine_Skeleton.shader"
+    },
+    {
+     "path": "Material/Sleep_Body2-1_Boobs_Material.mat",
+     "shader": "Shader/Spine_Skeleton.shader"
+    },
+    {
+     "path": "Material/Sleep_Body2-1_Face_Material.mat",
+     "shader": "Shader/Spine_Skeleton.shader"
+    },
+    {
+     "path": "Material/Sprite-Lit-Default.mat",
+     "shader": "Shader/Universal Render Pipeline_2D_Sprite-Lit-Default.shader"
+    }
+   ]
+  },
+  "ERR_MISSING_SCRIPT_GUID": {
+   "count": 2,
+   "items": [
+    {
+     "component_fileID": 1108,
+     "extra_field_count": 0,
+     "extra_fields": [],
+     "file": "Scenes/MassageRoom.unity",
+     "go_class_id": 1,
+     "go_fileID": 71,
+     "go_has_component_ref": true,
+     "go_name": "ActionOrder",
+     "line": 20180,
+     "missing_guid": "dbbf95a7d8276e45c738f588a71798c2",
+     "script_fileID": 11500000,
+     "script_guid": "dbbf95a7d8276e45c738f588a71798c2"
+    },
+    {
+     "component_fileID": 1388,
+     "extra_field_count": 0,
+     "extra_fields": [],
+     "file": "Scenes/MassageRoom.unity",
+     "go_class_id": 1,
+     "go_fileID": 308,
+     "go_has_component_ref": true,
+     "go_name": "Debug",
+     "line": 28459,
+     "missing_guid": "b59dea4edaf6998877c99268e575505e",
+     "script_fileID": 11500000,
+     "script_guid": "b59dea4edaf6998877c99268e575505e"
+    }
+   ]
+  },
+  "ERR_SHADER_DUMMY_STUB": {
+   "count": 59,
+   "samples": [
+    {
+     "guid": "e468001ec36164d4f85426e6c4bfd39a",
+     "name": "Hidden/CoreSRP/CoreCopy",
+     "path": "Shader/Hidden_CoreSRP_CoreCopy.shader"
+    },
+    {
+     "guid": "dceaea6f9ddace345b3a77e021d486fc",
+     "name": "Hidden/Core/FallbackError",
+     "path": "Shader/Hidden_Core_FallbackError.shader"
+    },
+    {
+     "guid": "e435bf02688dbb34591d83b42711530e",
+     "name": "Hidden/Light2D",
+     "path": "Shader/Hidden_Light2D.shader"
+    },
+    {
+     "guid": "0a639398fe0050f4288ebb4fab85fedd",
+     "name": "Hidden/Shader Graph/FallbackError",
+     "path": "Shader/Hidden_Shader Graph_FallbackError.shader"
+    },
+    {
+     "guid": "185ea78e8e6d1a5429cc656ea62bd23b",
+     "name": "Hidden/Shadow2DShadowGeometry",
+     "path": "Shader/Hidden_Shadow2DShadowGeometry.shader"
+    },
+    {
+     "guid": "4db26a5ed1cc2d14ea7e6786acca6e2e",
+     "name": "Hidden/Shadow2DShadowSprite",
+     "path": "Shader/Hidden_Shadow2DShadowSprite.shader"
+    },
+    {
+     "guid": "9f70de3cdc843a14496e1144fc5e8d65",
+     "name": "Hidden/Shadow2DUnshadowGeometry",
+     "path": "Shader/Hidden_Shadow2DUnshadowGeometry.shader"
+    },
+    {
+     "guid": "9a68881d2ae51bd4db08b441a8b5e59a",
+     "name": "Hidden/Shadow2DUnshadowSprite",
+     "path": "Shader/Hidden_Shadow2DUnshadowSprite.shader"
+    },
+    {
+     "guid": "731757464d43e2f4c8e5a9d0df14029f",
+     "name": "Hidden/ShadowProjected2D",
+     "path": "Shader/Hidden_ShadowProjected2D.shader"
+    },
+    {
+     "guid": "d21dc11447de2b64caa3cf95ca723efa",
+     "name": "Hidden/TerrainEngine/Details/UniversalPipeline/BillboardWavingDoublePass",
+     "path": "Shader/Hidden_TerrainEngine_Details_UniversalPipeline_BillboardWavingDoublePass.shader"
+    },
+    {
+     "guid": "47954a17e680fc641878855f5bcc4d3f",
+     "name": "Hidden/TerrainEngine/Details/UniversalPipeline/Vertexlit",
+     "path": "Shader/Hidden_TerrainEngine_Details_UniversalPipeline_Vertexlit.shader"
+    },
+    {
+     "guid": "8511d6c1dbf1dcb4995703be7aee470f",
+     "name": "Hidden/TerrainEngine/Details/UniversalPipeline/WavingDoublePass",
+     "path": "Shader/Hidden_TerrainEngine_Details_UniversalPipeline_WavingDoublePass.shader"
+    }
+   ]
+  },
+  "ERR_UNRESOLVED_GUID": {
+   "count": 2,
+   "items": [
+    {
+     "guid": "dbbf95a7d8276e45c738f588a71798c2",
+     "locations": [
+      {
+       "doc_class": 114,
+       "doc_fileID": 1108,
+       "field": "m_Script",
+       "file": "Scenes/MassageRoom.unity",
+       "fileID": 11500000,
+       "line": 20189,
+       "type": 3
+      }
+     ],
+     "occurrences": 1
+    },
+    {
+     "guid": "b59dea4edaf6998877c99268e575505e",
+     "locations": [
+      {
+       "doc_class": 114,
+       "doc_fileID": 1388,
+       "field": "m_Script",
+       "file": "Scenes/MassageRoom.unity",
+       "fileID": 11500000,
+       "line": 28468,
+       "type": 3
+      }
+     ],
+     "occurrences": 1
+    }
+   ]
+  },
+  "INFO_DYNAMIC_ATLAS_CLEARED_ON_BUILD": {
+   "count": 7,
+   "samples": [
+    {
+     "name": "Moneygraphy-Rounded SDF",
+     "path": "MonoBehaviour/Moneygraphy-Rounded SDF.asset"
+    },
+    {
+     "name": "Anton SDF",
+     "path": "Resources/fonts & materials/Anton SDF.asset"
+    },
+    {
+     "name": "Bangers SDF",
+     "path": "Resources/fonts & materials/Bangers SDF.asset"
+    },
+    {
+     "name": "Electronic Highway Sign SDF",
+     "path": "Resources/fonts & materials/Electronic Highway Sign SDF.asset"
+    },
+    {
+     "name": "LiberationSans SDF - Fallback",
+     "path": "Resources/fonts & materials/LiberationSans SDF - Fallback.asset"
+    },
+    {
+     "name": "Oswald Bold SDF",
+     "path": "Resources/fonts & materials/Oswald Bold SDF.asset"
+    },
+    {
+     "name": "Roboto-Bold SDF",
+     "path": "Resources/fonts & materials/Roboto-Bold SDF.asset"
+    }
+   ]
+  },
+  "INFO_MATERIAL_REF_DYNAMIC_CLEARED_TMP_ATLAS": {
+   "count": 20,
+   "samples": [
+    {
+     "path": "Material/Moneygraphy-Rounded Atlas Material.mat",
+     "property": "_MainTex",
+     "target": "Texture2D/Moneygraphy-Rounded Atlas.png"
+    },
+    {
+     "path": "Resources/fonts & materials/Anton SDF - Drop Shadow.mat",
+     "property": "_MainTex",
+     "target": "Resources/fonts & materials/Anton SDF Atlas.png"
+    },
+    {
+     "path": "Resources/fonts & materials/Anton SDF - Outline.mat",
+     "property": "_MainTex",
+     "target": "Resources/fonts & materials/Anton SDF Atlas.png"
+    },
+    {
+     "path": "Resources/fonts & materials/Anton SDF - Sunny Days.mat",
+     "property": "_MainTex",
+     "target": "Resources/fonts & materials/Anton SDF Atlas.png"
+    },
+    {
+     "path": "Resources/fonts & materials/Anton SDF Material.mat",
+     "property": "_MainTex",
+     "target": "Resources/fonts & materials/Anton SDF Atlas.png"
+    },
+    {
+     "path": "Resources/fonts & materials/Bangers SDF - Drop Shadow - 2 Pass.mat",
+     "property": "_MainTex",
+     "target": "Resources/fonts & materials/Bangers SDF Atlas.png"
+    },
+    {
+     "path": "Resources/fonts & materials/Bangers SDF - Drop Shadow.mat",
+     "property": "_MainTex",
+     "target": "Resources/fonts & materials/Bangers SDF Atlas.png"
+    },
+    {
+     "path": "Resources/fonts & materials/Bangers SDF - Outline.mat",
+     "property": "_MainTex",
+     "target": "Resources/fonts & materials/Bangers SDF Atlas.png"
+    },
+    {
+     "path": "Resources/fonts & materials/Bangers SDF Glow.mat",
+     "property": "_MainTex",
+     "target": "Resources/fonts & materials/Bangers SDF Atlas.png"
+    },
+    {
+     "path": "Resources/fonts & materials/Bangers SDF Logo - URP.mat",
+     "property": "_MainTex",
+     "target": "Resources/fonts & materials/Bangers SDF Atlas.png"
+    },
+    {
+     "path": "Resources/fonts & materials/Bangers SDF Logo.mat",
+     "property": "_MainTex",
+     "target": "Resources/fonts & materials/Bangers SDF Atlas.png"
+    },
+    {
+     "path": "Resources/fonts & materials/Bangers SDF Material.mat",
+     "property": "_MainTex",
+     "target": "Resources/fonts & materials/Bangers SDF Atlas.png"
+    }
+   ]
+  },
+  "INFO_SOURCE_SCRIPT_WITHOUT_META": {
+   "count": 11,
+   "samples": [
+    {
+     "asset": "Editor/iOSBuild.cs"
+    },
+    {
+     "asset": "Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenCYInstruction.cs"
+    },
+    {
+     "asset": "Scripts/Assembly-CSharp/ArinTolerance.cs"
+    },
+    {
+     "asset": "Scripts/Assembly-CSharp/CustomerSlot.cs"
+    },
+    {
+     "asset": "Scripts/Assembly-CSharp/Dialogue.cs"
+    },
+    {
+     "asset": "Scripts/Assembly-CSharp/LoadingType.cs"
+    },
+    {
+     "asset": "Scripts/Assembly-CSharp/LockerData.cs"
+    },
+    {
+     "asset": "Scripts/Assembly-CSharp/LockerType.cs"
+    },
+    {
+     "asset": "Scripts/Assembly-CSharp/MassagePartProgress.cs"
+    },
+    {
+     "asset": "Scripts/Assembly-CSharp/PartNeglect.cs"
+    },
+    {
+     "asset": "Scripts/Assembly-CSharp/PlayerData.cs"
+    }
+   ]
+  },
+  "INFO_TMP_CREATION_REFERENCED_FONT_GUID_STALE": {
+   "count": 7,
+   "samples": [
+    {
+     "name": "Anton SDF",
+     "path": "Resources/fonts & materials/Anton SDF.asset"
+    },
+    {
+     "name": "Bangers SDF",
+     "path": "Resources/fonts & materials/Bangers SDF.asset"
+    },
+    {
+     "name": "Electronic Highway Sign SDF",
+     "path": "Resources/fonts & materials/Electronic Highway Sign SDF.asset"
+    },
+    {
+     "name": "LiberationSans SDF - Fallback",
+     "path": "Resources/fonts & materials/LiberationSans SDF - Fallback.asset"
+    },
+    {
+     "name": "LiberationSans SDF",
+     "path": "Resources/fonts & materials/LiberationSans SDF.asset"
+    },
+    {
+     "name": "Oswald Bold SDF",
+     "path": "Resources/fonts & materials/Oswald Bold SDF.asset"
+    },
+    {
+     "name": "Roboto-Bold SDF",
+     "path": "Resources/fonts & materials/Roboto-Bold SDF.asset"
+    }
+   ]
+  },
+  "WARN_SCRIPTLESS_MONOBEHAVIOUR": {
+   "count": 3,
+   "items": [
+    {
+     "component_fileID": 1209,
+     "extra_field_count": 0,
+     "extra_fields": [],
+     "file": "Scenes/MassageRoom.unity",
+     "go_class_id": 1,
+     "go_fileID": 157,
+     "go_has_component_ref": true,
+     "go_name": "Text_Rage (1)",
+     "line": 23211,
+     "script_fileID": 0,
+     "script_guid": null
+    },
+    {
+     "component_fileID": 1333,
+     "extra_field_count": 0,
+     "extra_fields": [],
+     "file": "Scenes/MassageRoom.unity",
+     "go_class_id": 1,
+     "go_fileID": 268,
+     "go_has_component_ref": true,
+     "go_name": "Text_Rage",
+     "line": 26760,
+     "script_fileID": 0,
+     "script_guid": null
+    },
+    {
+     "component_fileID": 1412,
+     "extra_field_count": 0,
+     "extra_fields": [],
+     "file": "Scenes/MassageRoom.unity",
+     "go_class_id": 1,
+     "go_fileID": 330,
+     "go_has_component_ref": true,
+     "go_name": "Text_Rage (1)",
+     "line": 29166,
+     "script_fileID": 0,
+     "script_guid": null
+    }
+   ]
+  },
+  "WARN_TMP_CREATION_SOURCE_FONT_GUID_MISMATCH": {
+   "count": 7,
+   "samples": [
+    {
+     "name": "Moneygraphy-Rounded SDF",
+     "path": "MonoBehaviour/Moneygraphy-Rounded SDF.asset"
+    },
+    {
+     "name": "Anton SDF",
+     "path": "Resources/fonts & materials/Anton SDF.asset"
+    },
+    {
+     "name": "Bangers SDF",
+     "path": "Resources/fonts & materials/Bangers SDF.asset"
+    },
+    {
+     "name": "Electronic Highway Sign SDF",
+     "path": "Resources/fonts & materials/Electronic Highway Sign SDF.asset"
+    },
+    {
+     "name": "LiberationSans SDF - Fallback",
+     "path": "Resources/fonts & materials/LiberationSans SDF - Fallback.asset"
+    },
+    {
+     "name": "Oswald Bold SDF",
+     "path": "Resources/fonts & materials/Oswald Bold SDF.asset"
+    },
+    {
+     "name": "Roboto-Bold SDF",
+     "path": "Resources/fonts & materials/Roboto-Bold SDF.asset"
+    }
+   ]
+  },
+  "WARN_TMP_SOURCE_FONT_GUID_MISMATCH": {
+   "count": 7,
+   "samples": [
+    {
+     "name": "Moneygraphy-Rounded SDF",
+     "path": "MonoBehaviour/Moneygraphy-Rounded SDF.asset"
+    },
+    {
+     "name": "Anton SDF",
+     "path": "Resources/fonts & materials/Anton SDF.asset"
+    },
+    {
+     "name": "Bangers SDF",
+     "path": "Resources/fonts & materials/Bangers SDF.asset"
+    },
+    {
+     "name": "Electronic Highway Sign SDF",
+     "path": "Resources/fonts & materials/Electronic Highway Sign SDF.asset"
+    },
+    {
+     "name": "LiberationSans SDF - Fallback",
+     "path": "Resources/fonts & materials/LiberationSans SDF - Fallback.asset"
+    },
+    {
+     "name": "Oswald Bold SDF",
+     "path": "Resources/fonts & materials/Oswald Bold SDF.asset"
+    },
+    {
+     "name": "Roboto-Bold SDF",
+     "path": "Resources/fonts & materials/Roboto-Bold SDF.asset"
+    }
+   ]
+  }
+ },
+ "missing_scripts": [
+  {
+   "component_fileID": 1108,
+   "extra_field_count": 0,
+   "extra_fields": [],
+   "file": "Scenes/MassageRoom.unity",
+   "go_class_id": 1,
+   "go_fileID": 71,
+   "go_has_component_ref": true,
+   "go_name": "ActionOrder",
+   "line": 20180,
+   "missing_guid": "dbbf95a7d8276e45c738f588a71798c2",
+   "script_fileID": 11500000,
+   "script_guid": "dbbf95a7d8276e45c738f588a71798c2"
+  },
+  {
+   "component_fileID": 1388,
+   "extra_field_count": 0,
+   "extra_fields": [],
+   "file": "Scenes/MassageRoom.unity",
+   "go_class_id": 1,
+   "go_fileID": 308,
+   "go_has_component_ref": true,
+   "go_name": "Debug",
+   "line": 28459,
+   "missing_guid": "b59dea4edaf6998877c99268e575505e",
+   "script_fileID": 11500000,
+   "script_guid": "b59dea4edaf6998877c99268e575505e"
+  }
+ ],
+ "placeholder_pngs": [
+  {
+   "bytes": 90,
+   "classification": "TMP_dynamic_font_cleared_atlas",
+   "guid": "17571e21b5e2be543a946d08cef1aa2a",
+   "height": 1,
+   "path": "Resources/fonts & materials/Anton SDF Atlas.png",
+   "pixel": {
+    "alpha": 0,
+    "bit_depth": 8,
+    "color_type": 6,
+    "filter": 0,
+    "opaque_white": false,
+    "pixel_hex": "00000000",
+    "rgb": [
+     0,
+     0,
+     0
+    ]
+   },
+   "referenced_by": [
+    "Resources/fonts & materials/Anton SDF - Drop Shadow.mat",
+    "Resources/fonts & materials/Anton SDF - Outline.mat",
+    "Resources/fonts & materials/Anton SDF - Sunny Days.mat",
+    "Resources/fonts & materials/Anton SDF Material.mat",
+    "Resources/fonts & materials/Anton SDF.asset"
+   ],
+   "sha256": "44cf8f7b2968cdbfa7a051b398c9930df4be8d961d79a5520337d67941d9ea3b",
+   "sprite_referrers": [],
+   "used_by_tmp_fonts": [
+    {
+     "dynamic_cleared_on_build": true,
+     "issues": [
+      "INFO_DYNAMIC_ATLAS_CLEARED_ON_BUILD",
+      "INFO_TMP_CREATION_REFERENCED_FONT_GUID_STALE",
+      "WARN_TMP_CREATION_SOURCE_FONT_GUID_MISMATCH",
+      "WARN_TMP_SOURCE_FONT_GUID_MISMATCH"
+     ],
+     "kind": "TMP_FontAsset",
+     "path": "Resources/fonts & materials/Anton SDF.asset"
+    }
+   ],
+   "width": 1
+  },
+  {
+   "bytes": 90,
+   "classification": "TMP_dynamic_font_cleared_atlas",
+   "guid": "e13ef7a6524652a4f9a0619affc87653",
+   "height": 1,
+   "path": "Resources/fonts & materials/Bangers SDF Atlas.png",
+   "pixel": {
+    "alpha": 0,
+    "bit_depth": 8,
+    "color_type": 6,
+    "filter": 0,
+    "opaque_white": false,
+    "pixel_hex": "00000000",
+    "rgb": [
+     0,
+     0,
+     0
+    ]
+   },
+   "referenced_by": [
+    "Resources/fonts & materials/Bangers SDF - Drop Shadow - 2 Pass.mat",
+    "Resources/fonts & materials/Bangers SDF - Drop Shadow.mat",
+    "Resources/fonts & materials/Bangers SDF - Outline.mat",
+    "Resources/fonts & materials/Bangers SDF Glow.mat",
+    "Resources/fonts & materials/Bangers SDF Logo - URP.mat",
+    "Resources/fonts & materials/Bangers SDF Logo.mat",
+    "Resources/fonts & materials/Bangers SDF Material.mat",
+    "Resources/fonts & materials/Bangers SDF.asset"
+   ],
+   "sha256": "44cf8f7b2968cdbfa7a051b398c9930df4be8d961d79a5520337d67941d9ea3b",
+   "sprite_referrers": [],
+   "used_by_tmp_fonts": [
+    {
+     "dynamic_cleared_on_build": true,
+     "issues": [
+      "INFO_DYNAMIC_ATLAS_CLEARED_ON_BUILD",
+      "INFO_TMP_CREATION_REFERENCED_FONT_GUID_STALE",
+      "WARN_TMP_CREATION_SOURCE_FONT_GUID_MISMATCH",
+      "WARN_TMP_SOURCE_FONT_GUID_MISMATCH"
+     ],
+     "kind": "TMP_FontAsset",
+     "path": "Resources/fonts & materials/Bangers SDF.asset"
+    }
+   ],
+   "width": 1
+  },
+  {
+   "bytes": 90,
+   "classification": "TMP_dynamic_font_cleared_atlas",
+   "guid": "f719c5e9c0b85544abf88d527a723741",
+   "height": 1,
+   "path": "Resources/fonts & materials/Electronic Highway Sign SDF Atlas.png",
+   "pixel": {
+    "alpha": 0,
+    "bit_depth": 8,
+    "color_type": 6,
+    "filter": 0,
+    "opaque_white": false,
+    "pixel_hex": "00000000",
+    "rgb": [
+     0,
+     0,
+     0
+    ]
+   },
+   "referenced_by": [
+    "Resources/fonts & materials/Electronic Highway Sign SDF Material.mat",
+    "Resources/fonts & materials/Electronic Highway Sign SDF.asset"
+   ],
+   "sha256": "44cf8f7b2968cdbfa7a051b398c9930df4be8d961d79a5520337d67941d9ea3b",
+   "sprite_referrers": [],
+   "used_by_tmp_fonts": [
+    {
+     "dynamic_cleared_on_build": true,
+     "issues": [
+      "INFO_DYNAMIC_ATLAS_CLEARED_ON_BUILD",
+      "INFO_TMP_CREATION_REFERENCED_FONT_GUID_STALE",
+      "WARN_TMP_CREATION_SOURCE_FONT_GUID_MISMATCH",
+      "WARN_TMP_SOURCE_FONT_GUID_MISMATCH"
+     ],
+     "kind": "TMP_FontAsset",
+     "path": "Resources/fonts & materials/Electronic Highway Sign SDF.asset"
+    }
+   ],
+   "width": 1
+  },
+  {
+   "bytes": 90,
+   "classification": "TMP_dynamic_font_cleared_atlas",
+   "guid": "67d07ac04d84638498218074cecd1c62",
+   "height": 1,
+   "path": "Resources/fonts & materials/LiberationSans SDF Atlas.png",
+   "pixel": {
+    "alpha": 0,
+    "bit_depth": 8,
+    "color_type": 6,
+    "filter": 0,
+    "opaque_white": false,
+    "pixel_hex": "00000000",
+    "rgb": [
+     0,
+     0,
+     0
+    ]
+   },
+   "referenced_by": [
+    "Resources/fonts & materials/LiberationSans SDF - Fallback.asset",
+    "Resources/fonts & materials/LiberationSans SDF Material.mat"
+   ],
+   "sha256": "44cf8f7b2968cdbfa7a051b398c9930df4be8d961d79a5520337d67941d9ea3b",
+   "sprite_referrers": [],
+   "used_by_tmp_fonts": [
+    {
+     "dynamic_cleared_on_build": true,
+     "issues": [
+      "INFO_DYNAMIC_ATLAS_CLEARED_ON_BUILD",
+      "INFO_TMP_CREATION_REFERENCED_FONT_GUID_STALE",
+      "WARN_TMP_CREATION_SOURCE_FONT_GUID_MISMATCH",
+      "WARN_TMP_SOURCE_FONT_GUID_MISMATCH"
+     ],
+     "kind": "TMP_FontAsset",
+     "path": "Resources/fonts & materials/LiberationSans SDF - Fallback.asset"
+    }
+   ],
+   "width": 1
+  },
+  {
+   "bytes": 90,
+   "classification": "TMP_dynamic_font_cleared_atlas",
+   "guid": "02955fdf05863ed43877d46dc159370e",
+   "height": 1,
+   "path": "Resources/fonts & materials/Oswald Bold SDF Atlas.png",
+   "pixel": {
+    "alpha": 0,
+    "bit_depth": 8,
+    "color_type": 6,
+    "filter": 0,
+    "opaque_white": false,
+    "pixel_hex": "00000000",
+    "rgb": [
+     0,
+     0,
+     0
+    ]
+   },
+   "referenced_by": [
+    "Resources/fonts & materials/Oswald Bold SDF Material.mat",
+    "Resources/fonts & materials/Oswald Bold SDF.asset"
+   ],
+   "sha256": "44cf8f7b2968cdbfa7a051b398c9930df4be8d961d79a5520337d67941d9ea3b",
+   "sprite_referrers": [],
+   "used_by_tmp_fonts": [
+    {
+     "dynamic_cleared_on_build": true,
+     "issues": [
+      "INFO_DYNAMIC_ATLAS_CLEARED_ON_BUILD",
+      "INFO_TMP_CREATION_REFERENCED_FONT_GUID_STALE",
+      "WARN_TMP_CREATION_SOURCE_FONT_GUID_MISMATCH",
+      "WARN_TMP_SOURCE_FONT_GUID_MISMATCH"
+     ],
+     "kind": "TMP_FontAsset",
+     "path": "Resources/fonts & materials/Oswald Bold SDF.asset"
+    }
+   ],
+   "width": 1
+  },
+  {
+   "bytes": 90,
+   "classification": "TMP_dynamic_font_cleared_atlas",
+   "guid": "11cdb4761fcac234ea95e06f9c108faa",
+   "height": 1,
+   "path": "Resources/fonts & materials/Roboto-Bold SDF Atlas.png",
+   "pixel": {
+    "alpha": 0,
+    "bit_depth": 8,
+    "color_type": 6,
+    "filter": 0,
+    "opaque_white": false,
+    "pixel_hex": "00000000",
+    "rgb": [
+     0,
+     0,
+     0
+    ]
+   },
+   "referenced_by": [
+    "Resources/fonts & materials/Roboto-Bold SDF - Drop Shadow.mat",
+    "Resources/fonts & materials/Roboto-Bold SDF - HDRP Unlit.mat",
+    "Resources/fonts & materials/Roboto-Bold SDF - Surface.mat",
+    "Resources/fonts & materials/Roboto-Bold SDF - URP.mat",
+    "Resources/fonts & materials/Roboto-Bold SDF Material.mat",
+    "Resources/fonts & materials/Roboto-Bold SDF.asset"
+   ],
+   "sha256": "44cf8f7b2968cdbfa7a051b398c9930df4be8d961d79a5520337d67941d9ea3b",
+   "sprite_referrers": [],
+   "used_by_tmp_fonts": [
+    {
+     "dynamic_cleared_on_build": true,
+     "issues": [
+      "INFO_DYNAMIC_ATLAS_CLEARED_ON_BUILD",
+      "INFO_TMP_CREATION_REFERENCED_FONT_GUID_STALE",
+      "WARN_TMP_CREATION_SOURCE_FONT_GUID_MISMATCH",
+      "WARN_TMP_SOURCE_FONT_GUID_MISMATCH"
+     ],
+     "kind": "TMP_FontAsset",
+     "path": "Resources/fonts & materials/Roboto-Bold SDF.asset"
+    }
+   ],
+   "width": 1
+  },
+  {
+   "bytes": 90,
+   "classification": "TMP_dynamic_font_cleared_atlas",
+   "guid": "408f5fc0d030a27429d3b3d9bb89d255",
+   "height": 1,
+   "path": "Texture2D/Moneygraphy-Rounded Atlas.png",
+   "pixel": {
+    "alpha": 0,
+    "bit_depth": 8,
+    "color_type": 6,
+    "filter": 0,
+    "opaque_white": false,
+    "pixel_hex": "00000000",
+    "rgb": [
+     0,
+     0,
+     0
+    ]
+   },
+   "referenced_by": [
+    "Material/Moneygraphy-Rounded Atlas Material.mat",
+    "MonoBehaviour/Moneygraphy-Rounded SDF.asset"
+   ],
+   "sha256": "44cf8f7b2968cdbfa7a051b398c9930df4be8d961d79a5520337d67941d9ea3b",
+   "sprite_referrers": [],
+   "used_by_tmp_fonts": [
+    {
+     "dynamic_cleared_on_build": true,
+     "issues": [
+      "INFO_DYNAMIC_ATLAS_CLEARED_ON_BUILD",
+      "WARN_TMP_CREATION_SOURCE_FONT_GUID_MISMATCH",
+      "WARN_TMP_SOURCE_FONT_GUID_MISMATCH"
+     ],
+     "kind": "TMP_FontAsset",
+     "path": "MonoBehaviour/Moneygraphy-Rounded SDF.asset"
+    }
+   ],
+   "width": 1
+  },
+  {
+   "bytes": 89,
+   "classification": "intentional_1x1_opaque_white_sprite",
+   "guid": "5cfb6c2b1389c5a4b8260c43ca0f5f83",
+   "height": 1,
+   "path": "Texture2D/White1px.png",
+   "pixel": {
+    "alpha": 255,
+    "bit_depth": 8,
+    "color_type": 2,
+    "filter": 0,
+    "opaque_white": true,
+    "pixel_hex": "ffffff",
+    "rgb": [
+     255,
+     255,
+     255
+    ]
+   },
+   "referenced_by": [
+    "Sprite/White1px.asset"
+   ],
+   "sha256": "aad257a7c7c10fd6fed18b1c1a1abe3ed1c7fe5aaf2291a2abb0f3b8fd64aa5a",
+   "sprite_referrers": [
+    "Sprite/White1px.asset"
+   ],
+   "used_by_tmp_fonts": [],
+   "width": 1
+  }
+ ],
+ "render_ref_fields": {
+  "m_Font": {
+   "by_status": {
+    "builtin": 19,
+    "resolved": 798
+   },
+   "by_target": {
+    "builtin:builtin:unity_builtin_extra:fileID=10102": 19,
+    "font:Font/MOBO-SemiBold.otf": 96,
+    "font:Font/Moneygraphy-Rounded.ttf": 553,
+    "font:Font/PerfectDOSVGA437.ttf": 149
+   },
+   "total": 817,
+   "unresolved": []
+  },
+  "m_LightingDataAsset": {
+   "by_status": {
+    "builtin": 9
+   },
+   "by_target": {
+    "builtin:builtin:unity_default_resources:fileID=20201": 9
+   },
+   "total": 9,
+   "unresolved": []
+  },
+  "m_LightingSettings": {
+   "by_status": {
+    "null_reference": 9
+   },
+   "by_target": {},
+   "total": 9,
+   "unresolved": []
+  }
+ },
+ "schema": "taming-tam05-agent25-render-audit-v3",
+ "scriptless_monobehaviours": [
+  {
+   "component_fileID": 1209,
+   "extra_field_count": 0,
+   "extra_fields": [],
+   "file": "Scenes/MassageRoom.unity",
+   "go_class_id": 1,
+   "go_fileID": 157,
+   "go_has_component_ref": true,
+   "go_name": "Text_Rage (1)",
+   "line": 23211,
+   "script_fileID": 0,
+   "script_guid": null
+  },
+  {
+   "component_fileID": 1333,
+   "extra_field_count": 0,
+   "extra_fields": [],
+   "file": "Scenes/MassageRoom.unity",
+   "go_class_id": 1,
+   "go_fileID": 268,
+   "go_has_component_ref": true,
+   "go_name": "Text_Rage",
+   "line": 26760,
+   "script_fileID": 0,
+   "script_guid": null
+  },
+  {
+   "component_fileID": 1412,
+   "extra_field_count": 0,
+   "extra_fields": [],
+   "file": "Scenes/MassageRoom.unity",
+   "go_class_id": 1,
+   "go_fileID": 330,
+   "go_has_component_ref": true,
+   "go_name": "Text_Rage (1)",
+   "line": 29166,
+   "script_fileID": 0,
+   "script_guid": null
+  }
+ ],
+ "shader_stub_names": [
+  "Hidden/Core/FallbackError",
+  "Hidden/CoreSRP/CoreCopy",
+  "Hidden/Light2D",
+  "Hidden/Shader Graph/FallbackError",
+  "Hidden/Shadow2DShadowGeometry",
+  "Hidden/Shadow2DShadowSprite",
+  "Hidden/Shadow2DUnshadowGeometry",
+  "Hidden/Shadow2DUnshadowSprite",
+  "Hidden/ShadowProjected2D",
+  "Hidden/TerrainEngine/Details/UniversalPipeline/BillboardWavingDoublePass",
+  "Hidden/TerrainEngine/Details/UniversalPipeline/Vertexlit",
+  "Hidden/TerrainEngine/Details/UniversalPipeline/WavingDoublePass",
+  "Hidden/Universal Render Pipeline/Bloom",
+  "Hidden/Universal Render Pipeline/BokehDepthOfField",
+  "Hidden/Universal Render Pipeline/CameraMotionBlur",
+  "Hidden/Universal Render Pipeline/CopyDepth",
+  "Hidden/Universal Render Pipeline/Debug/DebugReplacement",
+  "Hidden/Universal Render Pipeline/Edge Adaptive Spatial Upsampling",
+  "Hidden/Universal Render Pipeline/FallbackError",
+  "Hidden/Universal Render Pipeline/FinalPost",
+  "Hidden/Universal Render Pipeline/GaussianDepthOfField",
+  "Hidden/Universal Render Pipeline/LensFlareDataDriven",
+  "Hidden/Universal Render Pipeline/LensFlareScreenSpace",
+  "Hidden/Universal Render Pipeline/LutBuilderHdr",
+  "Hidden/Universal Render Pipeline/LutBuilderLdr",
+  "Hidden/Universal Render Pipeline/PaniniProjection",
+  "Hidden/Universal Render Pipeline/Sampling",
+  "Hidden/Universal Render Pipeline/Scaling Setup",
+  "Hidden/Universal Render Pipeline/Stop NaN",
+  "Hidden/Universal Render Pipeline/SubpixelMorphologicalAntialiasing",
+  "Hidden/Universal Render Pipeline/TemporalAA",
+  "Hidden/Universal Render Pipeline/UberPost",
+  "Hidden/Universal Render Pipeline/XR/XRMirrorView",
+  "Hidden/Universal Render Pipeline/XR/XRMotionVector",
+  "Hidden/Universal Render Pipeline/XR/XROcclusionMesh",
+  "Hidden/Universal/BlitHDROverlay",
+  "Hidden/Universal/CoreBlit",
+  "Hidden/Universal/CoreBlitColorAndDepth",
+  "Hidden/Universal/HDRDebugView",
+  "Spine/Blend Modes/Skeleton PMA Multiply",
+  "Spine/Skeleton",
+  "Spine/SkeletonGraphic",
+  "Spine/SkeletonGraphic Additive",
+  "Spine/SkeletonGraphic Multiply",
+  "Spine/SkeletonGraphic Screen",
+  "TextMeshPro/Distance Field",
+  "TextMeshPro/Distance Field (Surface)",
+  "TextMeshPro/Mobile/Distance Field",
+  "TextMeshPro/Mobile/Distance Field (Surface)",
+  "TextMeshPro/Mobile/Distance Field - 2 Pass",
+  "TextMeshPro/Mobile/Distance Field - Masking",
+  "TextMeshPro/Mobile/Distance Field Overlay",
+  "TextMeshPro/SRP/TMP_SDF-HDRP LIT",
+  "TextMeshPro/SRP/TMP_SDF-HDRP UNLIT",
+  "TextMeshPro/SRP/TMP_SDF-URP Lit",
+  "TextMeshPro/Sprite",
+  "UI/HeartSaturation",
+  "UI/Multiply",
+  "Universal Render Pipeline/2D/Sprite-Lit-Default"
+ ],
+ "summary": {
+  "assets_total": 3563,
+  "duplicate_guid_count": 0,
+  "external_guid_ref_total": 9317,
+  "folder_metas": 0,
+  "fonts_total": 12,
+  "issues_summary": {
+   "errors": 117,
+   "infos": 45,
+   "warnings": 17
+  },
+  "materials_shader_dummy_stub": 54,
+  "materials_shader_resolved": 54,
+  "materials_texture_refs_cleared_tmp_atlas": 20,
+  "materials_texture_refs_placeholder": 20,
+  "materials_texture_refs_total": 58,
+  "materials_texture_refs_unresolved": 0,
+  "materials_total": 54,
+  "meta_guids_unique": 3552,
+  "metas_total": 3552,
+  "missing_meta_count": 11,
+  "missing_meta_cs_scripts": 11,
+  "missing_meta_other": 0,
+  "missing_script_guid_docs": 2,
+  "monobehaviour_docs_scanned": 3339,
+  "orphan_or_bad_meta_count": 0,
+  "placeholder_1x1_classified_intentional_sprite": 1,
+  "placeholder_1x1_classified_tmp_cleared": 7,
+  "placeholder_1x1_png_total": 8,
+  "placeholder_1x1_unclassified": 0,
+  "png_total": 898,
+  "render_ref_fields": {
+   "m_Font": {
+    "builtin": 19,
+    "resolved": 798
+   },
+   "m_LightingDataAsset": {
+    "builtin": 9
+   },
+   "m_LightingSettings": {
+    "null_reference": 9
+   }
+  },
+  "scriptless_monobehaviour_docs": 3,
+  "shaders_dummy_stub": 59,
+  "shaders_real": 0,
+  "shaders_total": 59,
+  "text_assets_scanned": 1689,
+  "tmp_font_assets_creation_guid_mismatch": 7,
+  "tmp_font_assets_creation_referenced_guid_stale": 7,
+  "tmp_font_assets_dynamic": 7,
+  "tmp_font_assets_dynamic_cleared_1x1": 7,
+  "tmp_font_assets_dynamic_source_ref_resolved": 7,
+  "tmp_font_assets_source_guid_mismatch": 7,
+  "tmp_font_assets_static": 2,
+  "tmp_font_assets_static_with_glyphs": 2,
+  "tmp_font_assets_total": 9,
+  "tmp_settings_resolved": true,
+  "tmp_sprite_assets_total": 3,
+  "tmp_sprite_assets_with_entries": 3,
+  "unresolved_guid_occurrences": 2,
+  "unresolved_guid_unique": 2
+ },
+ "tmp_font_assets": [
+  {
+   "atlas_height": 1024,
+   "atlas_population_mode": 1,
+   "atlas_width": 1024,
+   "atlases": [
+    {
+     "guid": "408f5fc0d030a27429d3b3d9bb89d255",
+     "isReadable": 1,
+     "placeholder_1x1": true,
+     "png": {
+      "bit_depth": 8,
+      "bytes": 90,
+      "color_type": 6,
+      "height": 1,
+      "valid_png": true,
+      "width": 1
+     },
+     "resolved": true,
+     "target": "Texture2D/Moneygraphy-Rounded Atlas.png"
+    }
+   ],
+   "character_count": 0,
+   "clear_dynamic_data_on_build": 1,
+   "creation_matches_ref": false,
+   "creation_source_font_guid": "7e803dbde73d2544aadadd6ce1f277d5",
+   "fallbacks": [],
+   "glyph_count": 0,
+   "guid": "88c9794e8788c4b42985dbbc9e09adb1",
+   "issues": [
+    "INFO_DYNAMIC_ATLAS_CLEARED_ON_BUILD",
+    "WARN_TMP_CREATION_SOURCE_FONT_GUID_MISMATCH",
+    "WARN_TMP_SOURCE_FONT_GUID_MISMATCH"
+   ],
+   "material": {
+    "guid": "1bdf56eaa2a2f884caf28a155456bea2",
+    "resolved": true,
+    "target": "Material/Moneygraphy-Rounded Atlas Material.mat"
+   },
+   "mode": "Dynamic",
+   "name": "Moneygraphy-Rounded SDF",
+   "path": "MonoBehaviour/Moneygraphy-Rounded SDF.asset",
+   "referenced_font_asset_guid": "",
+   "referenced_font_asset_guid_resolves": null,
+   "source_font_ref": {
+    "fileID": 12800000,
+    "guid": "0f9159a9b76fa5f4eabf1367721d5246",
+    "resolved": true,
+    "target": "Font/Moneygraphy-Rounded.ttf",
+    "target_bytes": 1049796,
+    "type": 3
+   },
+   "stored_matches_ref": false,
+   "stored_source_font_guid": "7e803dbde73d2544aadadd6ce1f277d5"
+  },
+  {
+   "atlas_height": 1024,
+   "atlas_population_mode": 1,
+   "atlas_width": 1024,
+   "atlases": [
+    {
+     "guid": "17571e21b5e2be543a946d08cef1aa2a",
+     "isReadable": 1,
+     "placeholder_1x1": true,
+     "png": {
+      "bit_depth": 8,
+      "bytes": 90,
+      "color_type": 6,
+      "height": 1,
+      "valid_png": true,
+      "width": 1
+     },
+     "resolved": true,
+     "target": "Resources/fonts & materials/Anton SDF Atlas.png"
+    }
+   ],
+   "character_count": 0,
+   "clear_dynamic_data_on_build": 1,
+   "creation_matches_ref": false,
+   "creation_source_font_guid": "997a43b767814dd0a7642ec9b78cba41",
+   "fallbacks": [],
+   "glyph_count": 0,
+   "guid": "8d630c07a837c1e469e5bcff5549b9fd",
+   "issues": [
+    "INFO_DYNAMIC_ATLAS_CLEARED_ON_BUILD",
+    "INFO_TMP_CREATION_REFERENCED_FONT_GUID_STALE",
+    "WARN_TMP_CREATION_SOURCE_FONT_GUID_MISMATCH",
+    "WARN_TMP_SOURCE_FONT_GUID_MISMATCH"
+   ],
+   "material": {
+    "guid": "4bcb229551f992d4e86743da0d9ad320",
+    "resolved": true,
+    "target": "Resources/fonts & materials/Anton SDF Material.mat"
+   },
+   "mode": "Dynamic",
+   "name": "Anton SDF",
+   "path": "Resources/fonts & materials/Anton SDF.asset",
+   "referenced_font_asset_guid": "8a89fa14b10d46a99122fd4f73fca9a2",
+   "referenced_font_asset_guid_resolves": false,
+   "source_font_ref": {
+    "fileID": 12800000,
+    "guid": "44b17af7fb000af4caca372f519be57e",
+    "resolved": true,
+    "target": "Font/Anton.ttf",
+    "target_bytes": 42376,
+    "type": 3
+   },
+   "stored_matches_ref": false,
+   "stored_source_font_guid": "997a43b767814dd0a7642ec9b78cba41"
+  },
+  {
+   "atlas_height": 1024,
+   "atlas_population_mode": 1,
+   "atlas_width": 1024,
+   "atlases": [
+    {
+     "guid": "e13ef7a6524652a4f9a0619affc87653",
+     "isReadable": 1,
+     "placeholder_1x1": true,
+     "png": {
+      "bit_depth": 8,
+      "bytes": 90,
+      "color_type": 6,
+      "height": 1,
+      "valid_png": true,
+      "width": 1
+     },
+     "resolved": true,
+     "target": "Resources/fonts & materials/Bangers SDF Atlas.png"
+    }
+   ],
+   "character_count": 0,
+   "clear_dynamic_data_on_build": 1,
+   "creation_matches_ref": false,
+   "creation_source_font_guid": "5dd49b3eacc540408c98eee0de38e0f1",
+   "fallbacks": [],
+   "glyph_count": 0,
+   "guid": "4970cc217bf027d40a361dbafe021d69",
+   "issues": [
+    "INFO_DYNAMIC_ATLAS_CLEARED_ON_BUILD",
+    "INFO_TMP_CREATION_REFERENCED_FONT_GUID_STALE",
+    "WARN_TMP_CREATION_SOURCE_FONT_GUID_MISMATCH",
+    "WARN_TMP_SOURCE_FONT_GUID_MISMATCH"
+   ],
+   "material": {
+    "guid": "9697087a9e6ad0e4c9f8c25dc5b9d263",
+    "resolved": true,
+    "target": "Resources/fonts & materials/Bangers SDF Material.mat"
+   },
+   "mode": "Dynamic",
+   "name": "Bangers SDF",
+   "path": "Resources/fonts & materials/Bangers SDF.asset",
+   "referenced_font_asset_guid": "125cb55b44b24c4393181402bc6200e6",
+   "referenced_font_asset_guid_resolves": false,
+   "source_font_ref": {
+    "fileID": 12800000,
+    "guid": "4e170fc277575ec4db2fb4bbe4129a00",
+    "resolved": true,
+    "target": "Font/Bangers.ttf",
+    "target_bytes": 39676,
+    "type": 3
+   },
+   "stored_matches_ref": false,
+   "stored_source_font_guid": "5dd49b3eacc540408c98eee0de38e0f1"
+  },
+  {
+   "atlas_height": 1024,
+   "atlas_population_mode": 1,
+   "atlas_width": 1024,
+   "atlases": [
+    {
+     "guid": "f719c5e9c0b85544abf88d527a723741",
+     "isReadable": 1,
+     "placeholder_1x1": true,
+     "png": {
+      "bit_depth": 8,
+      "bytes": 90,
+      "color_type": 6,
+      "height": 1,
+      "valid_png": true,
+      "width": 1
+     },
+     "resolved": true,
+     "target": "Resources/fonts & materials/Electronic Highway Sign SDF Atlas.png"
+    }
+   ],
+   "character_count": 0,
+   "clear_dynamic_data_on_build": 1,
+   "creation_matches_ref": false,
+   "creation_source_font_guid": "8a2b9e2a607dd2143b58c44bc32410b4",
+   "fallbacks": [],
+   "glyph_count": 0,
+   "guid": "0f638ad6496c2404db86d7e41bf0c40b",
+   "issues": [
+    "INFO_DYNAMIC_ATLAS_CLEARED_ON_BUILD",
+    "INFO_TMP_CREATION_REFERENCED_FONT_GUID_STALE",
+    "WARN_TMP_CREATION_SOURCE_FONT_GUID_MISMATCH",
+    "WARN_TMP_SOURCE_FONT_GUID_MISMATCH"
+   ],
+   "material": {
+    "guid": "f0dd82212d269ec40899e5e3a2b65ac7",
+    "resolved": true,
+    "target": "Resources/fonts & materials/Electronic Highway Sign SDF Material.mat"
+   },
+   "mode": "Dynamic",
+   "name": "Electronic Highway Sign SDF",
+   "path": "Resources/fonts & materials/Electronic Highway Sign SDF.asset",
+   "referenced_font_asset_guid": "8f586378b4e144a9851e7b34d9b748ee",
+   "referenced_font_asset_guid_resolves": false,
+   "source_font_ref": {
+    "fileID": 12800000,
+    "guid": "eb2bef930a8fb68478a25efa15ad4f95",
+    "resolved": true,
+    "target": "Font/Electronic Highway Sign.ttf",
+    "target_bytes": 73060,
+    "type": 3
+   },
+   "stored_matches_ref": false,
+   "stored_source_font_guid": "8a2b9e2a607dd2143b58c44bc32410b4"
+  },
+  {
+   "atlas_height": 512,
+   "atlas_population_mode": 1,
+   "atlas_width": 512,
+   "atlases": [
+    {
+     "guid": "67d07ac04d84638498218074cecd1c62",
+     "isReadable": 1,
+     "placeholder_1x1": true,
+     "png": {
+      "bit_depth": 8,
+      "bytes": 90,
+      "color_type": 6,
+      "height": 1,
+      "valid_png": true,
+      "width": 1
+     },
+     "resolved": true,
+     "target": "Resources/fonts & materials/LiberationSans SDF Atlas.png"
+    }
+   ],
+   "character_count": 0,
+   "clear_dynamic_data_on_build": 1,
+   "creation_matches_ref": false,
+   "creation_source_font_guid": "e3265ab4bf004d28a9537516768c1c75",
+   "fallbacks": [],
+   "glyph_count": 0,
+   "guid": "122a5b7327326e3439dca3d87d311aeb",
+   "issues": [
+    "INFO_DYNAMIC_ATLAS_CLEARED_ON_BUILD",
+    "INFO_TMP_CREATION_REFERENCED_FONT_GUID_STALE",
+    "WARN_TMP_CREATION_SOURCE_FONT_GUID_MISMATCH",
+    "WARN_TMP_SOURCE_FONT_GUID_MISMATCH"
+   ],
+   "material": {
+    "guid": "506208067cdb555409b7a1c44d39976b",
+    "resolved": true,
+    "target": "Resources/fonts & materials/LiberationSans SDF Material.mat"
+   },
+   "mode": "Dynamic",
+   "name": "LiberationSans SDF - Fallback",
+   "path": "Resources/fonts & materials/LiberationSans SDF - Fallback.asset",
+   "referenced_font_asset_guid": "8f586378b4e144a9851e7b34d9b748ee",
+   "referenced_font_asset_guid_resolves": false,
+   "source_font_ref": {
+    "fileID": 12800000,
+    "guid": "363d7ac0e817d8c49b5ef0b9ea8113a3",
+    "resolved": true,
+    "target": "Font/LiberationSans.ttf",
+    "target_bytes": 350200,
+    "type": 3
+   },
+   "stored_matches_ref": false,
+   "stored_source_font_guid": "e3265ab4bf004d28a9537516768c1c75"
+  },
+  {
+   "atlas_height": 1024,
+   "atlas_population_mode": 0,
+   "atlas_width": 1024,
+   "atlases": [
+    {
+     "guid": "f4f3cce3118451745aff78fc59bd42b1",
+     "isReadable": 0,
+     "placeholder_1x1": false,
+     "png": {
+      "bit_depth": 8,
+      "bytes": 765546,
+      "color_type": 6,
+      "height": 1024,
+      "valid_png": true,
+      "width": 1024
+     },
+     "resolved": true,
+     "target": "Resources/fonts & materials/LiberationSans SDF Atlas_0.png"
+    }
+   ],
+   "character_count": 250,
+   "clear_dynamic_data_on_build": 0,
+   "creation_matches_ref": false,
+   "creation_source_font_guid": "e3265ab4bf004d28a9537516768c1c75",
+   "fallbacks": [
+    {
+     "guid": "122a5b7327326e3439dca3d87d311aeb",
+     "resolved": true,
+     "target": "Resources/fonts & materials/LiberationSans SDF - Fallback.asset"
+    }
+   ],
+   "glyph_count": 250,
+   "guid": "af8e43fa86b770c4d880b187df195b23",
+   "issues": [
+    "INFO_TMP_CREATION_REFERENCED_FONT_GUID_STALE"
+   ],
+   "material": {
+    "guid": "638b8bea74a229a44bfe1563f9e26bd6",
+    "resolved": true,
+    "target": "Resources/fonts & materials/LiberationSans SDF Material_0.mat"
+   },
+   "mode": "Static",
+   "name": "LiberationSans SDF",
+   "path": "Resources/fonts & materials/LiberationSans SDF.asset",
+   "referenced_font_asset_guid": "8f586378b4e144a9851e7b34d9b748ee",
+   "referenced_font_asset_guid_resolves": false,
+   "source_font_ref": null,
+   "stored_matches_ref": false,
+   "stored_source_font_guid": "e3265ab4bf004d28a9537516768c1c75"
+  },
+  {
+   "atlas_height": 1024,
+   "atlas_population_mode": 1,
+   "atlas_width": 1024,
+   "atlases": [
+    {
+     "guid": "02955fdf05863ed43877d46dc159370e",
+     "isReadable": 1,
+     "placeholder_1x1": true,
+     "png": {
+      "bit_depth": 8,
+      "bytes": 90,
+      "color_type": 6,
+      "height": 1,
+      "valid_png": true,
+      "width": 1
+     },
+     "resolved": true,
+     "target": "Resources/fonts & materials/Oswald Bold SDF Atlas.png"
+    }
+   ],
+   "character_count": 0,
+   "clear_dynamic_data_on_build": 1,
+   "creation_matches_ref": false,
+   "creation_source_font_guid": "c9f6d0e7bc8541498c9a4799ba184ede",
+   "fallbacks": [],
+   "glyph_count": 0,
+   "guid": "d90c86b4423350444b17789f276d0632",
+   "issues": [
+    "INFO_DYNAMIC_ATLAS_CLEARED_ON_BUILD",
+    "INFO_TMP_CREATION_REFERENCED_FONT_GUID_STALE",
+    "WARN_TMP_CREATION_SOURCE_FONT_GUID_MISMATCH",
+    "WARN_TMP_SOURCE_FONT_GUID_MISMATCH"
+   ],
+   "material": {
+    "guid": "74f2571ce6168fe469aad84b2a9ec541",
+    "resolved": true,
+    "target": "Resources/fonts & materials/Oswald Bold SDF Material.mat"
+   },
+   "mode": "Dynamic",
+   "name": "Oswald Bold SDF",
+   "path": "Resources/fonts & materials/Oswald Bold SDF.asset",
+   "referenced_font_asset_guid": "0161d805a3764c089bef00bfe00793f5",
+   "referenced_font_asset_guid_resolves": false,
+   "source_font_ref": {
+    "fileID": 12800000,
+    "guid": "1a4b2c06cc9f61c4bb3d629298b6dc90",
+    "resolved": true,
+    "target": "Font/Oswald-Bold.ttf",
+    "target_bytes": 53056,
+    "type": 3
+   },
+   "stored_matches_ref": false,
+   "stored_source_font_guid": "c9f6d0e7bc8541498c9a4799ba184ede"
+  },
+  {
+   "atlas_height": 1024,
+   "atlas_population_mode": 1,
+   "atlas_width": 1024,
+   "atlases": [
+    {
+     "guid": "11cdb4761fcac234ea95e06f9c108faa",
+     "isReadable": 1,
+     "placeholder_1x1": true,
+     "png": {
+      "bit_depth": 8,
+      "bytes": 90,
+      "color_type": 6,
+      "height": 1,
+      "valid_png": true,
+      "width": 1
+     },
+     "resolved": true,
+     "target": "Resources/fonts & materials/Roboto-Bold SDF Atlas.png"
+    }
+   ],
+   "character_count": 0,
+   "clear_dynamic_data_on_build": 1,
+   "creation_matches_ref": false,
+   "creation_source_font_guid": "4beb055f07aaff244873dec698d0363e",
+   "fallbacks": [],
+   "glyph_count": 0,
+   "guid": "f9249823b3e61fa4189e220b1e38a4cc",
+   "issues": [
+    "INFO_DYNAMIC_ATLAS_CLEARED_ON_BUILD",
+    "INFO_TMP_CREATION_REFERENCED_FONT_GUID_STALE",
+    "WARN_TMP_CREATION_SOURCE_FONT_GUID_MISMATCH",
+    "WARN_TMP_SOURCE_FONT_GUID_MISMATCH"
+   ],
+   "material": {
+    "guid": "5d1cac754b098744eb6edb4525926ac1",
+    "resolved": true,
+    "target": "Resources/fonts & materials/Roboto-Bold SDF Material.mat"
+   },
+   "mode": "Dynamic",
+   "name": "Roboto-Bold SDF",
+   "path": "Resources/fonts & materials/Roboto-Bold SDF.asset",
+   "referenced_font_asset_guid": "5302535af1044152a457ed104f1f4b91",
+   "referenced_font_asset_guid_resolves": false,
+   "source_font_ref": {
+    "fileID": 12800000,
+    "guid": "545684751e7f174489ed3fa32a6d59c8",
+    "resolved": true,
+    "target": "Font/Roboto-Bold.ttf",
+    "target_bytes": 170760,
+    "type": 3
+   },
+   "stored_matches_ref": false,
+   "stored_source_font_guid": "4beb055f07aaff244873dec698d0363e"
+  },
+  {
+   "atlas_height": 1024,
+   "atlas_population_mode": 0,
+   "atlas_width": 1024,
+   "atlases": [
+    {
+     "guid": "7697e0c17dc426e49aab21e1f6071803",
+     "isReadable": 0,
+     "placeholder_1x1": false,
+     "png": {
+      "bit_depth": 8,
+      "bytes": 39365,
+      "color_type": 6,
+      "height": 1024,
+      "valid_png": true,
+      "width": 1024
+     },
+     "resolved": true,
+     "target": "Resources/fonts & materials/Unity Atlas.png"
+    }
+   ],
+   "character_count": 1,
+   "clear_dynamic_data_on_build": 0,
+   "creation_matches_ref": false,
+   "creation_source_font_guid": "f4eec857a4fdf2f43be0e9f3d1a984e7",
+   "fallbacks": [],
+   "glyph_count": 1,
+   "guid": "204f003daa9006e4fb59b4d46ae658ff",
+   "issues": [],
+   "material": {
+    "guid": "d343e65f794ca2f4c9712b0606d7d371",
+    "resolved": true,
+    "target": "Resources/fonts & materials/Unity Atlas Material.mat"
+   },
+   "mode": "Static",
+   "name": "Unity SDF",
+   "path": "Resources/fonts & materials/Unity SDF.asset",
+   "referenced_font_asset_guid": "",
+   "referenced_font_asset_guid_resolves": null,
+   "source_font_ref": null,
+   "stored_matches_ref": false,
+   "stored_source_font_guid": "f4eec857a4fdf2f43be0e9f3d1a984e7"
+  }
+ ],
+ "tmp_settings": {
+  "all_resolved": true,
+  "path": "Resources/TMP Settings.asset",
+  "refs": {
+   "m_Script": {
+    "guid": "67dfb1fdfb2b407222eda8e23ac8b724",
+    "resolved": true,
+    "target": "Plugins/Unity.TextMeshPro.dll"
+   },
+   "m_defaultFontAsset": {
+    "guid": "af8e43fa86b770c4d880b187df195b23",
+    "resolved": true,
+    "target": "Resources/fonts & materials/LiberationSans SDF.asset"
+   },
+   "m_defaultSpriteAsset": {
+    "guid": "ab8a4975514521a4c8042872c765b129",
+    "resolved": true,
+    "target": "Resources/sprite assets/EmojiOne.asset"
+   },
+   "m_defaultStyleSheet": {
+    "guid": "bdc3e4eb2dde11349ba43dc225340e9b",
+    "resolved": true,
+    "target": "Resources/style sheets/Default Style Sheet.asset"
+   },
+   "m_followingCharacters": {
+    "guid": "b94c79f593e99774cb508c8068b8413c",
+    "resolved": true,
+    "target": "Resources/LineBreaking Following Characters.txt"
+   },
+   "m_leadingCharacters": {
+    "guid": "030b56693fc99f445aff5d391f31d815",
+    "resolved": true,
+    "target": "Resources/LineBreaking Leading Characters.txt"
+   }
+  },
+  "sha256": "5e86bec456627eadd654722e2bc13260cfd512c2dcdf83c8e1a066c04bfce0ec"
+ },
+ "tmp_sprite_assets": [
+  {
+   "guid": "25baf473d6961a34b9e0ed74d68b7a8e",
+   "issues": [],
+   "material": {
+    "guid": "52618011ca66d6f42a724581ac1768f5",
+    "resolved": true,
+    "target": "Material/TMPro_Sprite.mat"
+   },
+   "name": "Default Sprite Asset",
+   "path": "Resources/sprite assets/Default Sprite Asset.asset",
+   "sha256": "4e80def6d37a93ea60ffc559199686b4ece6fbd9a4eca3efd8591d9b86ebf648",
+   "sprite_character_count": 14,
+   "sprite_glyph_count": 14,
+   "sprite_sheet": {
+    "guid": "7df69d45255e5b744859ec107dd5e53a",
+    "png": {
+     "bit_depth": 8,
+     "bytes": 242247,
+     "color_type": 6,
+     "height": 512,
+     "valid_png": true,
+     "width": 512
+    },
+    "resolved": true,
+    "target": "Texture2D/Default Sprites.png"
+   }
+  },
+  {
+   "guid": "949d8527781914f47a2eecc508bd0f2e",
+   "issues": [],
+   "material": {
+    "guid": "46ebc36eb6a21bb4eada195b7c7600bd",
+    "resolved": true,
+    "target": "Material/TextMeshPro_Sprite_0.mat"
+   },
+   "name": "DropCap Numbers",
+   "path": "Resources/sprite assets/DropCap Numbers.asset",
+   "sha256": "e9db534152219fbb67aa4b223fc0567e75cda40a322e80f1b2d75b37221762e0",
+   "sprite_character_count": 14,
+   "sprite_glyph_count": 14,
+   "sprite_sheet": {
+    "guid": "45b2f145219e44f459ee71d242ec165c",
+    "png": {
+     "bit_depth": 8,
+     "bytes": 53926,
+     "color_type": 6,
+     "height": 512,
+     "valid_png": true,
+     "width": 512
+    },
+    "resolved": true,
+    "target": "Texture2D/DropCap Numbers.png"
+   }
+  },
+  {
+   "guid": "ab8a4975514521a4c8042872c765b129",
+   "issues": [],
+   "material": {
+    "guid": "dd032240dade25f42be14ffc759476f7",
+    "resolved": true,
+    "target": "Material/TextMeshPro_Sprite.mat"
+   },
+   "name": "EmojiOne",
+   "path": "Resources/sprite assets/EmojiOne.asset",
+   "sha256": "cb963638215e48794e3216e36759af00b5d88bda896a5a4529635012a46a4925",
+   "sprite_character_count": 16,
+   "sprite_glyph_count": 16,
+   "sprite_sheet": {
+    "guid": "b65968a9dc0ac7245a871d88956f645c",
+    "png": {
+     "bit_depth": 8,
+     "bytes": 166706,
+     "color_type": 6,
+     "height": 512,
+     "valid_png": true,
+     "width": 512
+    },
+    "resolved": true,
+    "target": "Texture2D/EmojiOne.png"
+   }
+  }
+ ],
+ "unresolved_guid_locations": {
+  "b59dea4edaf6998877c99268e575505e": [
+   {
+    "doc_class": 114,
+    "doc_fileID": 1388,
+    "field": "m_Script",
+    "file": "Scenes/MassageRoom.unity",
+    "fileID": 11500000,
+    "line": 28468,
+    "type": 3
+   }
+  ],
+  "dbbf95a7d8276e45c738f588a71798c2": [
+   {
+    "doc_class": 114,
+    "doc_fileID": 1108,
+    "field": "m_Script",
+    "file": "Scenes/MassageRoom.unity",
+    "fileID": 11500000,
+    "line": 20189,
+    "type": 3
+   }
+  ]
+ }
+}

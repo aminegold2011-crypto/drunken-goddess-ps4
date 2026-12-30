@@ -1,0 +1,30 @@
+{
+ "errors": [],
+ "removed_component_ref_count": 0,
+ "removed_doc_count": 0,
+ "removed_line_count": 0,
+ "removed_lines": [],
+ "scene": "Assets/Scenes/MassageRoom.unity",
+ "scene_sha256_after": "1aff2de2583932429017ff98372be5d4d83e30d0f8dc13332dbf27e1dae086d0",
+ "scene_sha256_before": "1aff2de2583932429017ff98372be5d4d83e30d0f8dc13332dbf27e1dae086d0",
+ "schema": "taming-tam05-agent25-massageroom-prune-v1",
+ "state": "already_pruned",
+ "targets": [
+  {
+   "class_name": "MassageDebugTool",
+   "component_fileID": 1108,
+   "go_fileID": 71,
+   "go_name": "ActionOrder",
+   "present": false,
+   "script_guid": "dbbf95a7d8276e45c738f588a71798c2"
+  },
+  {
+   "class_name": "LanguageDebugSwitcher",
+   "component_fileID": 1388,
+   "go_fileID": 308,
+   "go_name": "Debug",
+   "present": false,
+   "script_guid": "b59dea4edaf6998877c99268e575505e"
+  }
+ ]
+}
