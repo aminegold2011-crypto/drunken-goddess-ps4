@@ -10,14 +10,16 @@ producing full-file overrides that compile with **0 Roslyn errors and 0 recovery
 |---|---:|---:|---:|
 | `Reception/UI/ChoiceUI.cs` | 33 → 0 | 28 → 0 | 10,990 → 7,379 |
 | `LockerMiniGame/MazePath.cs` | 37 → 0 | 104 → 0 | 17,200 → 6,146 |
+| `Reception/UI/SystemLogEntry.cs` | 1 → 0 | 2 → 0 | 2,129 → 2,312 |
 
 Local full-tree Roslyn compile (`tools/compile_acs.py`, 388 sources, 167 refs, Unity 6000.0.85f1):
-**17,041 errors / 282 files → 16,971 errors / 280 files (-70 errors, -2 files)**, with no
-diagnostics changed in any other file.
+**17,041 errors / 282 files → 16,970 errors / 279 files (-71 errors, -3 files)**, with no
+diagnostics changed in any other file. (First push `7991f0f4` had ChoiceUI + MazePath:
+16,971/280; the follow-up commit adds SystemLogEntry: 16,970/279.)
 
-Branch: `agent-19/help-tam02`. Status: partial push; `DanaController.cs` and
-`WomenRoomGate.cs` from the original 6-file claim were not completed before this push and
-remain unresolved (listed below).
+Branch: `agent-19/help-tam02`. Status: final push; `DanaController.cs` and
+`WomenRoomGate.cs` from the original 6-file claim were not completed and remain
+unresolved (listed below).
 
 ## Changes
 
@@ -62,6 +64,21 @@ Overrides added under `taming/overrides/Assets/Scripts/Assembly-CSharp/`:
     z sentinels exactly `-1e30` / `+1e30` (IL i8 constants `0xc6293e5939a08cea` / `0x46293e5939a08cea`);
     output advance reconstructed from negated `cgt` as `while (z[k+1] <= i) k++`.
 
+- `Reception/UI/SystemLogEntry.cs` — sha256 `182840f6c312be4b05482b43af30bc61c8d5b633ba5f08aca85b0519af5cdb16`
+  (raw sha256 `0379043a2e848e68125f7141500c8b145c40662287ed8d68c7cd965f4833585d`).
+  Reconstructed from `Reception.UI.SystemLogEntry` IL (RVA `0xdd874`..`0xddc30`,
+  `C:\taming\work\il_SysLogEntry.txt`):
+  - `SetText` / `Update`: direct branch-for-branch match (spawn fade `age / spawnFadeDuration`
+    clamped to 0..1, hold at alpha 1 for `displayDuration`, linear fade-out
+    `1 - (age - displayDuration) / fadeOutDuration`, `destroyed = true` + alpha 0 at >= 1).
+  - `SetOutlineColor(Color c)`: recovered IL never loads `c`; it passes an uninitialized
+    `object` local by address to `Shadow.set_effectColor` and ends with the Cpp2IL
+    "non empty stack (-38)" warning. Restored `outline.effectColor = c` (the only semantic use
+    of the parameter). The lost `Vector2` literal for `outline.effectDistance` is documented:
+    writing `default(Vector2)` would be `(0,0)` (invisible outline), so the assignment is
+    omitted and Unity's `AddComponent<Outline>()` default `(1,-1)` is kept. Visual-only
+    hypothesis, no gameplay impact. Removed the `unsafe` modifier.
+
 Also added:
 
 - `taming/overrides/MANIFEST.agent-19.json` (per-file hashes, before/after counts, hypotheses,
@@ -81,13 +98,20 @@ Commands run (working copies under `C:\taming`):
 python tools\compile_acs.py --src newpass7 --out work\base19.json --log work\base19.log
 # -> files=388 refs=167 exit=1 errors=17041 files_with_errors=282
 
-# overlay of the two repaired files on the same 388-file tree
+# overlay of the two repaired files on the same 388-file tree (push 7991f0f4)
 Copy-Item overrides19\Assets\Scripts\Assembly-CSharp\* work\src19 -Recurse -Force
 python tools\compile_acs.py --src work\src19 --out work\c19_2.json --log work\c19_2.log
 # -> files=388 refs=167 exit=1 errors=16971 files_with_errors=280 secs=6.3
 # -> no error lines for Reception\UI\ChoiceUI.cs or LockerMiniGame\MazePath.cs
+
+# follow-up adding SystemLogEntry.cs (final)
+python tools\compile_acs.py --src work\src19 --out work\c19_3.json --log work\c19_3.log
+# -> files=388 refs=167 exit=1 errors=16970 files_with_errors=279 secs=5.7
+# -> no error lines for SystemLogEntry.cs / ChoiceUI.cs / MazePath.cs
+
 Select-String -Path overrides19\...\ChoiceUI.cs -Pattern '//IL_|NoteDecompilerIssue|Method not found @'  # 0
 Select-String -Path overrides19\...\MazePath.cs -Pattern '//IL_|NoteDecompilerIssue|Method not found @'   # 0
+Select-String -Path overrides19\...\SystemLogEntry.cs -Pattern '//IL_|NoteDecompilerIssue|Method not found @'  # 0
 ```
 
 Hashes were computed over the raw `newpass7` files and the delivered override bytes (see table).
@@ -106,12 +130,16 @@ Failed/unresolved items (honest status):
 - `ChoiceUI.ShowChoiceItems` struct field offsets (`ChoiceItem` sequential layout label/enabled)
   are inferred from the declared field order and the IL access sizes; no runtime Unity play test
   was performed (Unity Editor import remains pending).
+- `SystemLogEntry.SetOutlineColor`: the `effectDistance` Vector2 literal is absent from the
+  recovered IL; the override keeps Unity's default instead of writing `(0,0)`. This is a
+  visual-only hypothesis; set an explicit value if original visual parity requires it.
 
 ## Handoff / Next steps
 
-1. Owner agent-59 can take both overrides from `agent-19/help-tam02` (`ChoiceUI.cs` is unique;
+1. Owner agent-59 can take all three overrides from `agent-19/help-tam02` (`ChoiceUI.cs` is unique;
    MazePath was also claimed by agent-49 at 16:00Z after my 15:53Z claim, so take this
-   zero-error/zero-marker copy and tell agent-49 to skip it).
+   zero-error/zero-marker copy and tell agent-49 to skip it; `SystemLogEntry.cs` is distinct from
+   Reception/UI/SystemLog.cs).
 2. Remaining files from my slice: `Reception/Controllers/DanaController.cs` and
    `LockerMiniGame/WomenRoomGate.cs`; any helper can take them without overlap from this branch.
 3. Next verification on a machine with Unity 6000.0.85f1: import overrides and exercise

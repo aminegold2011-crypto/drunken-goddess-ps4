@@ -2,7 +2,7 @@
   "agent": 19,
   "task": "tam02",
   "branch": "agent-19/help-tam02",
-  "status": "partial_pushed_continuing",
+  "status": "final_pushed",
   "baseline": {
     "scripts_root": "Assets/Scripts/Assembly-CSharp",
     "raw_source_count": 388,
@@ -19,12 +19,12 @@
       "rc": 1,
       "sources": 388,
       "refs": 167,
-      "errors": 16971,
-      "files_with_errors": 280
+      "errors": 16970,
+      "files_with_errors": 279
     },
     "delta": {
-      "errors": -70,
-      "files_with_errors": -2
+      "errors": -71,
+      "files_with_errors": -3
     }
   },
   "slice_note": "Original 6-file claim was Reception/UI/ChoiceUI.cs, Reception/UI/CommandButton.cs, Reception/Controllers/DanaController.cs, LockerMiniGame/MazePath.cs, LockerMiniGame/WomenRoomGate.cs, SpineClipRaycastFilter.cs. ChoiceButton was already delivered on origin/agent-34/help-tam02 (dropped to avoid duplicate path); SpineClipRaycastFilter was already delivered on origin/agent-38/help-tam02 (dropped to avoid duplicate path). Remaining active slice: DanaController.cs / WomenRoomGate.cs (continuing).",
@@ -106,6 +106,37 @@
         "DistanceField/Edt1D/Intersect: two-pass 1D squared EDT: n=max(w,h); buffers tmp[n], d[n], v[n], z[n+1]; first pass columns with length h, second pass rows with length w; final result[i]=(float)Math.Sqrt(f[i]). z sentinels are -1e30/+1e30 (exact i8 constants 0xc6293e5939a08cea / 0x46293e5939a08cea). Output-loop advance condition reconstructed as z[k+1] <= i; the recovered IL comparison is a negated cgt (<=), equivalent to the standard < at exact intersection boundaries."
       ],
       "notes": "No Cpp2ILHelpers markers, //IL_ annotations or unresolved native-call markers remain. Compiles with 0 errors against Unity 6000.0.85f1 refs."
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/UI/SystemLogEntry.cs",
+      "override_path_in_slice": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/UI/SystemLogEntry.cs",
+      "raw_export_sha256": "0379043a2e848e68125f7141500c8b145c40662287ed8d68c7cd965f4833585d",
+      "override_sha256": "182840f6c312be4b05482b43af30bc61c8d5b633ba5f08aca85b0519af5cdb16",
+      "raw_export_bytes": 2129,
+      "override_bytes": 2312,
+      "errors_before": 1,
+      "errors_after": 0,
+      "markers_before": 2,
+      "markers_after": 0,
+      "status": "repaired_compile_clean",
+      "confidence": "high for SetText/Update (direct IL); medium for SetOutlineColor argument restoration",
+      "methods_reconstructed": [
+        "get_IsExpired",
+        "SetText",
+        "SetOutlineColor",
+        "Update",
+        ".ctor"
+      ],
+      "il_evidence": [
+        "C:\\\\taming\\\\work\\\\il_SysLogEntry.txt (full Reception.UI.SystemLogEntry IL, RVA 0xdd874..0xddc30)"
+      ],
+      "inferred_or_reconstructed_details": [
+        "SetOutlineColor: recovered IL never loads arg c; it loads an uninitialized object local by address into Shadow.set_effectColor and ends with Cpp2IL non-empty-stack warning (-38). Restored effectColor = c (only semantic use of the Color parameter).",
+        "SetOutlineColor: the Vector2 literal assigned to outline.effectDistance was lost to default(Vector2) in Cpp2IL output. Writing (0,0) would make the new Outline invisible; the AddComponent<Outline>() default (1,-1) is kept by omitting the lost assignment. Visual-only hypothesis.",
+        "Update/SetText: direct match to recovered IL branches (fade-in spawnFadeDuration, hold displayDuration, linear fade-out fadeOutDuration, destroyed at >=1; alpha 0..1 clamp on spawn)."
+      ],
+      "notes": "No Cpp2ILHelpers markers, //IL_ annotations, unsafe code or unresolved native-call markers remain. Compiles with 0 errors against Unity 6000.0.85f1 refs."
     }
-  ]
+  ],
+  "batch2_note": "Follow-up commit adds Reception/UI/SystemLogEntry.cs (1->0 err, 2->0 markers); tree 16971/280 -> 16970/279."
 }
