@@ -66,6 +66,15 @@ target_compile_definitions(dg_search_p16_agent46_vectors_tests PRIVATE
 target_link_libraries(dg_search_p16_agent46_vectors_tests PRIVATE
   dg_search_collection dg_gameplay_data dg_warnings)
 
+# p16 agent-17 recovered search catalog slices: 84 p06 oracle vectors covering
+# U06 (4), U10 (12), U13 (23), U16 (10), U17 (35) plus catalog/flow checks.
+add_executable(dg_search_p16_agent17_tests test_p16_agent17_search_catalog.cpp)
+target_include_directories(dg_search_p16_agent17_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/..")
+target_compile_definitions(dg_search_p16_agent17_tests PRIVATE
+  "DG_P16_AGENT17_VECTORS_PATH=\"${CMAKE_CURRENT_SOURCE_DIR}/../../analysis/gameplay/p06_search_rules_vectors.json\"")
+target_link_libraries(dg_search_p16_agent17_tests PRIVATE
+  dg_search_collection dg_gameplay_data dg_warnings)
+
 # r18 search-mode/collection runtime adapter tests (requires dg_save from root).
 if(TARGET dg_search_runtime)
   add_executable(dg_search_runtime_tests test_search_runtime.cpp)
@@ -274,6 +283,7 @@ if(NOT DG_TARGET_PS4)
   add_test(NAME gameplay.search_collection COMMAND dg_search_collection_tests)
   add_test(NAME gameplay.search_p06_vectors COMMAND dg_search_p06_vectors_tests)
   add_test(NAME gameplay.search_p16_agent46_vectors COMMAND dg_search_p16_agent46_vectors_tests)
+  add_test(NAME gameplay.p16_agent17_search_catalog COMMAND dg_search_p16_agent17_tests)
   if(TARGET dg_p16_agent53_count_drinks_tests)
     add_test(NAME gameplay.p16_agent53_count_drinks_tests
       COMMAND dg_p16_agent53_count_drinks_tests)

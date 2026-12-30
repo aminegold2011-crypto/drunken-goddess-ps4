@@ -1444,7 +1444,7 @@ bool native_cond_remain_life(int current, int op, int value) {
 
 bool native_cond_result_index(int current_index, int op, int value) {
   // 0x14448f730 Execute compares 1-based index via 0x14448d300; default Value=1
-  // is inferred (C03: ctor 0x144479600 not disassembled; explicit 2/3 proven).
+  // is the open C03 item (ctor 0x144479600 pending; explicit 2/3 proven).
   return native_cond_default_compare(current_index, op, value);
 }
 
@@ -2789,7 +2789,7 @@ FamTalkChoiceResult execute_fam_talk_choice(const Catalog& catalog, SearchState&
     // U10: the recovered BCS_GameLevelDataAsset ctor skip table (5 -> 400,
     // 10 -> 800) supplies the reference cost; AdvanceChallengeRounds verifies
     // GetSkipCost(N) == costArg and performs the mutation. RuleHooks::
-    // challenge_advance still replaces the reference policy when set.
+    // challenge_advance hook still overrides the default policy when set.
     ChallengeAdvancePolicy reference;
     reference.rounds = requested_rounds;  // 0 for next-round hand-off
     if (requested_rounds == 5 || requested_rounds == 10) {

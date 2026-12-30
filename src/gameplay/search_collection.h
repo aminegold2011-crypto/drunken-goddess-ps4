@@ -864,7 +864,7 @@ struct NativeSkipOption {
 struct NativeChallengeRecord {
   bool enabled = false;
   int required_wins = 0;
-  bool has_skip_options = false; // false -> ctor hard-coded (5,400),(10,800)
+  bool has_skip_options = false; // false -> ctor-injected (5,400),(10,800)
   std::vector<NativeSkipOption> skip_options;
 };
 struct NativeChallengeData {
@@ -1089,7 +1089,7 @@ struct RuleHooks {
   std::function<bool(const SearchState& state, bool reference)> can_resume_search;
 
   // U10: AdvanceChallengeRounds policy override. rounds_requested is 0 for
-  // "next round", 5/10 for the advance branches; the reference policy uses the
+  // "next round", 5/10 for the advance branches; the default policy uses the
   // recovered ctor skip table (5 -> 400, 10 -> 800) and native mutation.
   std::function<ChallengeAdvancePolicy(const SearchState& state, int rounds_requested,
                                        const ChallengeAdvancePolicy& reference)>
