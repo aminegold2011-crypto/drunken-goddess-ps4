@@ -414,9 +414,9 @@ for name in dg_ps4_firstlight dg_ps4_ui2d dg_ps4_video_smoke; do
         grep -aq "$marker" "$elf" || die "$name ELF is missing runtime shader name string: $marker"
     done
     if [[ "$name" == dg_ps4_ui2d ]]; then
-        grep -aq 'ui2d: RESULT PASS' "$elf" || die "$name ELF is missing UI2D driver marker"
+        grep -aq 'ui_2d: RESULT PASS' "$elf" || die "$name ELF is missing UI2D driver marker"
     elif [[ "$name" == dg_ps4_video_smoke ]]; then
-        grep -aq 'video-smoke: RESULT PASS' "$elf" || die "$name ELF is missing video smoke driver marker"
+        grep -aq 'video: RESULT PASS' "$elf" || die "$name ELF is missing video smoke driver marker"
     else
         grep -aq 'first-light: RESULT PASS' "$elf" || die "$name ELF is missing firstlight driver marker"
     fi
