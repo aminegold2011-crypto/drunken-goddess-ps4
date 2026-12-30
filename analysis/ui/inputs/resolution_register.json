@@ -1,0 +1,338 @@
+{
+ "schema": "dgps4.ui_resolution_register/1",
+ "r13_unknown_items": [
+  {
+   "id": "nav.rules_not_serialized",
+   "category": "navigation",
+   "status_before": "WidgetNavigation exists on 14 widgets but rules_extracted=false; no directional focus rules.",
+   "status_after": "resolved",
+   "resolution": "serialized_and_runtime_rules_recovered",
+   "evidence": [
+    "analysis/ui/inputs/p44/ui_nav_rules.json: 14 navigation owners in 3 packages (WB_MainGame_BeforeStart_V2 2, WB_Setting 4, WB_Title 8); 13 with serialized directions, 1 owner-only (WB_Setting.LanguageButtonPanel)",
+    "22 configured directions, 34 unset; kinds Custom 4, Explicit 13, Stop 1, Wrap 4; 18 explicit edges = 13 serialized + 5 runtime SetNavigationRuleExplicit (WB_MainGame_BeforeStart_V2 @3802/@4217/@4370/...); diagnostics 0",
+    "raw WidgetNavigation export indices and outer paths included for each owner in recovered_ui_flow.json navigation.rules"
+   ],
+   "remaining_gap": "",
+   "next_probe": ""
+  },
+  {
+   "id": "nav.focus_order_policy",
+   "category": "policy",
+   "status_before": "r13 used declaration-order traversal; no extracted UI_NAV rules.",
+   "status_after": "partial",
+   "resolution": "serialized_rules_known_native_traversal_not_fully_modeled",
+   "evidence": [
+    "ui_nav_rules.json supplies explicit/custom/wrap/stop edges for 14 owners",
+    "UINavPCComponent has 67 functions, UINavWidget 45 functions in inputs/p44/ui_functions.json; unset-direction fallback lives in engine plugin native code"
+   ],
+   "remaining_gap": "Unset directions (34) and focus traversal across non-navigation widgets still rely on UINav* runtime semantics; declaration-order fallback is only exact for unset directions not observed at runtime.",
+   "next_probe": "Disassemble UINavWidget::OnNavigate/GoToWidget and UINavPCComponent move-selector path or capture runtime focus trace."
+  },
+  {
+   "id": "layout.game_menu_quit_dialogue_incomplete",
+   "category": "layout",
+   "status_before": "WB_GameMenu_QuitDialogue has only Root + WB_MainGame_DialogueText (2 widgets, 0 texts, 0 asset refs).",
+   "status_after": "resolved",
+   "resolution": "cooked_minimal_overlay_complete",
+   "evidence": [
+    "WB_GameMenu_QuitDialogue package has 6 exports / 2 widgets and no unreachable exports; root CanvasPanel -> WB_MainGame_DialogueText (BCS_DialogueTextWidget) with CanvasPanelSlot offsets top=150, anchors (0,0)-(1,0)",
+    "WB_GameMenu defaults bind QuitDialogueWidgetClass=WB_GameMenu_QuitDialogue_C, ConfirmDialogClass=WB_Setting_Confirm_C, QuitScript=CS_Menu_Exit (/Game/Bacchus/EventScript/Menu/CS_Menu_Exit), ConfirmTitleMessage=SYS_05BTN_MNU_040, ConfirmQuitMessage=SYS_05BTN_MNU_041",
+    "missing children are not a decoding gap: package has only those 2 widget exports; the overlay is a dialogue-text wrapper, while Yes/No confirmation is WB_Setting_Confirm via native OpenConfirmDialog"
+   ],
+   "remaining_gap": "Runtime assignment of ConfirmQuitMessage into WB_MainGame_DialogueText and the exact QuitScript launch remain inferred from defaults/native calls (tracked under #5).",
+   "next_probe": ""
+  },
+  {
+   "id": "flow.game_over_choice_runtime_created",
+   "category": "flow",
+   "status_before": "WB_GameOver has 7 widgets and no Retry/Title buttons; WB_Choise is created at runtime.",
+   "status_after": "resolved",
+   "resolution": "confirmed_wb_choice_runtime_overlay",
+   "evidence": [
+    "WB_GameOver ExecuteUbergraph @2771 Create(self, WB_Choise_C, NoObject); @3275 AddToPlayerScreen(0); @2385/@2423 collapse VerticalBox_67 and SkipButton; @3595 Create WB_GameOver_StatusUp_C rows",
+    "WB_GameOver sets WB_Choise Text_Left from SYS_05BTN_END_000 (Title Screen) and Text_Right from ResolveRetryButtonText(SYS_05BTN_TTL_000); see bytecode lift WB_GameOver summary"
+   ],
+   "remaining_gap": "",
+   "next_probe": ""
+  },
+  {
+   "id": "flow.game_menu_bindings_unresolved",
+   "category": "flow",
+   "status_before": "WB_GameMenu has 5 focusable buttons, no dynamic delegates; button->handler mapping and PlayExitAnimation/OpenLevel targets unresolved.",
+   "status_after": "partial",
+   "resolution": "native_hooks_and_defaults_partially_resolved",
+   "evidence": [
+    "WB_GameMenu layout: 83 widgets, parent BCS_GameMenuWidget; 3 Kismet functions (Construct, ExecuteUbergraph calls RunGameMenuScript(CS_Battle_Pose)/PlayManagedSE(OpenMenu)/PlayAnimation, PlayExitAnimation)",
+    "BCS_GameMenuWidget::OpenTrickList 0x144d260e0 -> 0x144e60d70 registers BCS_TrickListWidget and calls UINavWidget::GoToBuiltWidget; HandleOutAnimationFinished 0x144e60320",
+    "BCS_GameMenuOpenButton::HandleOpenButtonClicked/OpenGameMenu 0x144d226f0 -> 0x144e5dcd0 -> BCS_UserSettingsSubsystem::OpenGameMenu 0x144dc0aa0; OpenSettingMenu 0x144dc0e80; RunGameMenuScript 0x144dc1330; RunSettingMenuScript 0x144dc1620",
+    "WB_GameMenu CDO defaults: TrickListWidgetClass=WB_TrickList_C, ConfirmDialogClass=WB_Setting_Confirm_C, QuitDialogueWidgetClass=WB_GameMenu_QuitDialogue_C, QuitScript=CS_Menu_Exit, ConfirmTitleMessage=SYS_05BTN_MNU_040, ConfirmQuitMessage=SYS_05BTN_MNU_041"
+   ],
+   "remaining_gap": "Exact serialized button->function delegates are absent; Setting button uses BCS_GameMenuOpenButton native path; Title/Quit exact opener and OpenLevel target strings were not fully traced (ConfirmQuit/QuitScript defaults are known).",
+   "next_probe": "Disassemble WB_GameMenu native OnClicked handler table or BCS_GameMenuWidget vtable; trace BCS_UserSettingsSubsystem::OpenGameMenu/OpenSettingMenu parameter passing."
+  },
+  {
+   "id": "flow.confirm_dialog_reuse",
+   "category": "flow",
+   "status_before": "WB_Setting_Confirm reused through OpenConfirmDialog; per-request overrides inferred.",
+   "status_after": "resolved",
+   "resolution": "native_shared_confirmation_dialog_confirmed",
+   "evidence": [
+    "BCS_MenuRootWidget::OpenConfirmDialog 0x144e3b0a0 (450 B, 107 insns) shared native dialog; BC_MenuRootWidget::OpenChoiceDialog 0x144e3ae00, OpenCreditsDialog 0x144e3b270, OpenDifficultySelect 0x144e3b2f0",
+    "WB_Title calls OpenConfirmDialog with WB_Setting_Confirm_C and request ids NewGame @2428, Exit @6696, DeleteSaveData @6912, ChallengeNewGame @8669; message overrides DeleteSaveConfirmMessage=SYS_05BTN_TTL_071, NewGameConfirmMessage=SYS_05BTN_TTL_080, ExitConfirmMessage=SYS_05BTN_TTL_090",
+    "WB_GameMenu defaults ConfirmTitleMessage=SYS_05BTN_MNU_040, ConfirmQuitMessage=SYS_05BTN_MNU_041, ConfirmDialogClass=WB_Setting_Confirm_C",
+    "BCS_SettingConfirmDialog::SetMessage 0x144e7b100 (26 insns), SubmitAnswer 0x144e7b4d0 (225 insns)"
+   ],
+   "remaining_gap": "",
+   "next_probe": ""
+  },
+  {
+   "id": "flow.settings_option_domains",
+   "category": "flow",
+   "status_before": "Option domains/defaults/language buttons not extracted; r13 toggled rows 0/1.",
+   "status_after": "resolved",
+   "resolution": "native_viewmodel_option_tables_decoded",
+   "evidence": [
+    "BCS_ViewModel_Setting::GetOptionTexts 0x144e96200 (405 insns, 1696 B) switches on EBCS_SettingItem index 0..13 via jump table and builds localized option arrays",
+    "GetValueText 0x144e96f30: item==15 formats \"%d%%\"; other items return selected option text; GetSelectedIndex 0x144e96bf0; SetSelectedIndex 0x144e97dd0; StepSelectedIndex 0x144e98050; HasPendingChanges 0x144e971d0",
+    "Option lists: GetScreenResolutionOptions 0x144e96a70 7 entries (854x480, 1280x720, 1600x900, 1920x1080, 2560x1440, 3200x1800, 3840x2160); GetTextSpeedOptions 0x144e96e20 Slow/Normal/Fast; GetFramerateOptions 0x144e960a0 30FPS/60FPS; GetWindowModeOptions 0x144e970e0 WINDOWED/BORDERLESS/FULLSCREEN",
+    "WB_Setting layout has 44 widgets, tabs TabBasic/TabSound/TabLanguage with keys SYS_05BTN_SET_010..012, row Items EBCS_SettingItem::WindowMode/Resolution/FrameRate/...; OnChangedFramerate/WindowMode/TextSpeed/ScreenResolution funcs write BCS_GameUserSettings"
+   ],
+   "remaining_gap": "Per-item default indices come from BCS_GameUserSettings at runtime and are not all enumerated statically; option domains themselves are resolved.",
+   "next_probe": ""
+  },
+  {
+   "id": "flow.settings_confirm_apply_semantics",
+   "category": "flow",
+   "status_before": "Applying settings (confirm Yes) modelled as settings_applied=1 and closing both dialogs; inferred.",
+   "status_after": "resolved",
+   "resolution": "commit_discard_apply_path_confirmed",
+   "evidence": [
+    "BCS_SettingConfirmDialog::SubmitAnswer 0x144e7b4d0 (894 B, 225 insns); handler 0x144e78080: loads viewmodel [rcx+0x5d8]; if dl!=0 calls ViewModel::Commit 0x144e95880 else Discard 0x144e95d20; sets byte [rbx+0x650]=1; then delegate dispatch",
+    "BCS_SettingMenuWidget::Decide 0x144d1d860 -> 0x144e77a60 (17 B) tail-jumps Commit on [rcx+0x5d8]",
+    "BCS_ViewModel_Setting::Commit 0x144e95880 (7 B tail-jump apply path) / Discard 0x144e95d20 (185 B, calls ApplySoundVolumes); OnApplySettings 0x144e973a0; RequestClose 0x144e7ac70 (604 B, 136 insns)",
+    "BCS_SettingMenuWidget::HandlePendingChanged 0x144e78650, ResetCurrentTabToDefaults 0x144e7aed0; BCS_UserSettingsSubsystem::ApplySoundVolumes 0x144dbd280"
+   ],
+   "remaining_gap": "Exact close animation chain after apply (RequestClose callback to game menu) still depends on UINav return target; apply/discard decision itself is confirmed.",
+   "next_probe": ""
+  },
+  {
+   "id": "flow.challenge_options_unresolved",
+   "category": "flow",
+   "status_before": "Challenge map options and continue label not extracted; synthetic policy label used.",
+   "status_after": "partial",
+   "resolution": "title_challenge_flow_calls_known_strings_runtime_dynamic",
+   "evidence": [
+    "WB_Title handlers include GetChallengeStartMapOptions, GetChallengeContinueLabel, StartChallengeNewGame, StartChallengeFromTitle, StartChallengeContinue, PrepareChallengeContinueFromTitle, RefreshChallengeButton",
+    "WB_Title OpenChoiceDialog(WB_ChoiseSimple_C, ..., ChallengeChoice, 120) @4695; RefreshChallengeButton gates on IsChallengeUnlocked/IsChallengeNew/IsChallengeSeen; ChallengeNewBadge @210 visibility 3",
+    "WB_Title button Overlay_Issue @175 and Box_StreamGuide @213 hidden; Button_Challenge locked @253 / unlocked @86 visibility 4"
+   ],
+   "remaining_gap": "Option strings come from gameplay progression APIs (GetChallengeStartMapOptions/GetChallengeContinueLabel) whose return values are not statically stored in WB_Title layout/CDO; runtime value still required.",
+   "next_probe": "Probe BCS_PlayerProgressSubsystem GetChallengeStartMapOptions/GetChallengeContinueLabel and persistent challenge save fields."
+  },
+  {
+   "id": "flow.social_urls_unresolved",
+   "category": "flow",
+   "status_before": "LaunchURL targets for Discord/X/Issue/StreamGuide not in committed data.",
+   "status_after": "resolved",
+   "resolution": "four_url_literals_recovered",
+   "evidence": [
+    "WB_Title ExecuteUbergraph LaunchURL @6743 https://alliance-arts.co.jp/redirect/whoyou_discord/ (raw literal has trailing space) = Discord",
+    "@6809 https://x.com/pukeygoddess = X/Twitter; @6848 https://steamcommunity.com/app/4150720/discussions/ = Steam discussions/issue; @8716 https://alliance-arts.co.jp/news-detail/2793/ = news/stream-guide",
+    "analysis/ui/inputs/p44/ui_blueprint_behavior.json urls[]"
+   ],
+   "remaining_gap": "",
+   "next_probe": ""
+  },
+  {
+   "id": "flow.ending_trigger_unresolved",
+   "category": "flow",
+   "status_before": "Ending activation/advance unresolved; WB_Ending and WB_Ending_Kari have no focusables.",
+   "status_after": "partial",
+   "resolution": "ending_kari_to_gameover_confirmed_entry_still_gameplay_driven",
+   "evidence": [
+    "WB_Ending_Kari @15 RemoveFromParent, @45 Create(WB_GameOver_C), @98 AddToPlayerScreen(0): Ending_01 -> GameOver confirmed",
+    "GA_MainGameState_Ending and Ending_01 exist in gameplay/BP bytecode corpus; WB_Ending has 12 widgets, WB_Ending_Kari 6 widgets",
+    "WB_Ending_Kari contains literal FText \"Ending ID {ID}\" (key A277EB524F4944BE08AEC28EB59328A1)"
+   ],
+   "remaining_gap": "What gameplay state selects Ending_01/Ending_02 and when WB_Ending advances is owned by gameplay state classes, not a button in UI layouts.",
+   "next_probe": "Probe GA_MainGameState_Ending/Ending_01 and BP_PlayerController_MainGame ending activation calls (out of UI layout scope)."
+  },
+  {
+   "id": "flow.tips_entry_unresolved",
+   "category": "flow",
+   "status_before": "No caller opens WB_TipsList; page count 2 inferred from literal 1 / 2.",
+   "status_after": "resolved",
+   "resolution": "event_script_command_and_native_tips_widget_recovered",
+   "evidence": [
+    "CS_Search_Tips event script (/Game/Bacchus/EventScript/Search/CS_Search_Tips) contains BCS_ChobiCommand_ShowTipsList with WidgetClass=/Game/Bacchus/Art/UI/Tips/WB_TipsList.WB_TipsList_C",
+    "BCS_ChobiCommand_ShowTipsList::HandleCloseRequested 0x144d8b5b0 (79 B); BCS_TipsListWidget::OnReadClosed 0x144d35e20 -> 0x144e94080 (278 B) looks up delegate OnReadClosed at [this+0x600]+0x570 and removes array index",
+    "WB_TipsList defaults TipsData=DA_Tips (BCS_TipsDataAsset), EntryClass=WB_TipsList_Entry_C, ColumnCount=3, EntriesPerPage=18, ReturnSound=CancelSelected, LockedSound=Error, OpenEntrySound=Memo_Open, bBlocksGameMenu=true",
+    "BCS_TipsEntryButton::SetEntry 0x144e941b0 (FText +0x910, acquired bool +0x918, text widget +0x900), GetTipID 0x144e94d50, IsAcquired +0x918, IsNew +0x919, SetNew 0x144e94260",
+    "Extracted DA_Tips dataset (analysis/gameplay/extracted/data/tips.json) contains 17 Entries (14 TextTable None + 3 PaintingMemo); with EntriesPerPage=18 the pager page count is ceil(17/18)=1, superseding the r13 baseline constant 2",
+    "data/gameplay/tips.json records counts.entries=17 and unresolvedTextKeys=17 because each TextKey has TextTable=None; the UI localization tables do contain SYS_MEMO.*_TITLE/_TEXT entries (e.g. SYS_MEMO_000_TITLE en=\"Someone's Notes\" ja=\"ダレカのメモ\")"
+   ],
+   "remaining_gap": "UI pager inputs are complete (17 rows, EntriesPerPage=18, ColumnCount=3 => 1 page); gameplay data file data/gameplay/tips.json leaves all 17 TextKeys unresolved (TextTable=None), which is a gameplay-data issue outside the UI layout.",
+   "next_probe": "Decode DA_Tips row count and feed ceil(rows/18) into tips pager."
+  },
+  {
+   "id": "flow.comic_skip_semantics",
+   "category": "flow",
+   "status_before": "Skip button non-focusable; skip-confirm behaviour inferred; only subsystem VAs listed.",
+   "status_after": "partial",
+   "resolution": "skip_subsystem_control_flow_decoded_ui_binding_still_partial",
+   "evidence": [
+    "BCS_ChobiComicSkipSubsystem::RequestSkip 0x144d56180 (177 B): guards [this+0x60]==0, [this+0x64]==0, target state [rax+0x110] in {1,2}; sets byte [this+0x60]=1; plays SoundWave \"Skip\"; calls 0x14448aef0(world,1); returns true",
+    "0x14448aef0 checks byte [rcx+0x110], early-outs if state in {3,4}, sets byte [rcx+0x135]=dl, then virtual-calls [vtable+0x2b0] on [rcx+0xc8] when dl=1",
+    "CanSkip 0x144d55d60 (66 B), Get 0x144d55f90 (165 B), IsSkipping inline 0x144ccf7b0 (67 B), NotifyComicStarted 0x144d560c0 (130 B), NotifyComicEnded 0x144d56080 (56 B)",
+    "Chobi commands StartComic, StartComicNoSkip, EndComic; WB_ComicEvent 20 Kismet funcs toggle Image/ImageFull visibility @78/@226/@315 and RemoveFromParent @1119",
+    "WB_ComicEvent layout child CanvasPanel_0/SkipButton is WB_Common_SkipButton_C (package WB_Common_SkipButton: SizeBox RootSize -> Button RootSize/SkipButton -> TextBlock RootSize/SkipButton/LabelText with Base literal key D651668342C85F92565DEB8F88AE0DA8 = \"スキップ\" after cp437 repair; Button style sounds ClickButton/FocusButton, Font_Main); SkipButton is non-focusable (focusable=false, source=class_default); sibling CanvasPanel_0/SkipConfirmDim (Image) is Collapsed",
+    "BCS_SkipButton::HandleButtonClicked 0x144e59d40 (43 B) reads input type \"Mouse\" (call 0x141304720) and calls BCS_SkipButton::RequestSkip 0x144e5b990 (343 B); RequestSkip guards [this+0x710]/[this+0x712], sets [this+0x712]=1, calls helper 0x144e5bdc0, then walks bound targets array [this+0x330] invoking vtable slots [rax+0x50]/[rax+0x28]; IsSkipAvailable/IsSkipPressed read [this+0x20]; SetSkipAvailable 0x144e5bca0 writes [this+0x710]/[this+0x711]/[this+0x713]/[this+0x714]",
+    "WB_ComicEvent CDO defaults: SkipConfirmDialogClass=WB_Setting_Confirm_C (/Game/Bacchus/Art/UI/Setting/WB_Setting_Confirm), SkipConfirmMessage=SYS_CONTINUE_EVE_SKIP_NORMAL (localized en \"Skip the event scenes?\", ja \"イベントシーンをスキップしますか？\"); WB_ComicEvent Kismet has no handler line that creates the confirm dialog or calls BCS_ChobiComicSkipSubsystem::RequestSkip (significant handlers: ExecuteUbergraph_WB_ComicEvent, Update Display Image)",
+    "WB_GameOver uses the same child class at CanvasPanel_19/SkipButton and calls SetSkipAvailable(true/false) at @1114/@2338/@4367 plus SkipGrowth -> SetSkipAvailable(false) @36; WB_Boot (Root/SkipButton) and WB_MainGame_RunSkill (Overlay_18/SkipButton) also embed WB_Common_SkipButton_C"
+   ],
+   "remaining_gap": "The link from BCS_SkipButton::RequestSkip (helper 0x144e5bdc0, target array +0x330) to BCS_ChobiComicSkipSubsystem::RequestSkip 0x144d56180 is not resolved, and the call site that instantiates SkipConfirmDialogClass / updates SkipConfirmDim from native WB_ComicEvent/SkipButton code is not identified; no UMG handler in the 82-package bytecode corpus calls BCS_ChobiComicSkipSubsystem::RequestSkip.",
+   "next_probe": "Disassemble helper 0x144e5bdc0 and find writers of BCS_SkipButton +0x330 targets; probe BCS_ComicEventWidget native methods (related class of WB_ComicEvent); capture a runtime click on WB_ComicEvent CanvasPanel_0/SkipButton to confirm the confirm-dialog path."
+  },
+  {
+   "id": "layout.native_rooted_overkill_bonus",
+   "category": "layout",
+   "status_before": "WB_OverkillBonus native_rooted, 0 widgets/texts; cannot instantiate from layout.",
+   "status_after": "resolved_data_only",
+   "resolution": "confirmed_data_only_native_class_cdo",
+   "evidence": [
+    "WB_OverkillBonus package: 3 exports, 0 widgets, 0 texts, 0 slots, 2 asset_refs; class WB_OverkillBonus_C -> BCS_OverkillBonusWidget -> UserWidget; parent BCS_OverkillBonusWidget is a 0-function reflected class",
+    "CDO defaults carry BandBrush Texture2D /Game/Bacchus/Art/UI/Daialogue/Bacchus_GUI_01_DaialogueBASE-02_psd/Bacchus_GUI_01_DaialogueBASE-02_Fam_Obi (ImageSize 430x34), TextFont Font_Heading size 20, BandPosition (36,290), BandSize (430x34), bCanCallInitializedWithoutPlayerContext=true",
+    "Event scripts reference BCS_ChobiCommand_ShowOverkillBonus and BCS_ChobiCommand_HideOverkillBonus; label key SYS_05BTN_ING_070 = \"Overkill Bonus\"",
+    "r17 bind_overkill returns data-only; no hidden layout children exist in cooked package"
+   ],
+   "remaining_gap": "Native drawing/attribute use of BandBrush/BandPosition is implied by CDO (no method bytecode to inspect); PS4 renderer should reproduce a 430x34 band at (36,290) with Font_Heading 20 and localized SYS_05BTN_ING_070 text.",
+   "next_probe": ""
+  },
+  {
+   "id": "layout.runtime_text_overrides",
+   "category": "layout",
+   "status_before": "WB_Choise/WB_ChoiseSimpleButton placeholder literals; real labels set at runtime.",
+   "status_after": "resolved",
+   "resolution": "runtime_text_census_fully_resolved",
+   "evidence": [
+    "Static layout text corpus: 279 text sites = 202 distinct keys; 91 StringTableEntry keys resolve in localization (15 languages), 111 Base literal keys carry direct source strings; bundle texts are cp437-repaired and match layout texts after repair (checked for all 279 sites)",
+    "Runtime key census: 35 distinct keys in ui_blueprint_behavior.text_keys (36 keyed TextConst lines in handler bytecode): 21 SYS_* keys resolve in localization across all 15 languages; 14 GUID-shaped Base FText literals resolve to source templates",
+    "11 GUID literals captured in native/runtime_key_literals.json: 8 have source_strings_before_key (0BB4363546FB9AD37A0EE494BCE17DB3 \"+{vale}\", 86CAA3194B7639DFB63D43A8BB26DE07 \" : {Value}\", A87E60C44812BA0532082DA48C3AE5A4 \"{Name} {Level}\" and 5 more)",
+    "3 GUIDs with empty source_strings_before_key recovered from ui_blueprint_behavior TextConst lines (cp437->utf8 repair): 19CA362E47597335E71542A27BE86C91 WB_CommonDialogue = \"発見\"; 4A7511C3424563C9E14C2E980FFC42A3 WB_MainGame_DrinkDeckBonus = \"× 2\"; B77C79A44B00D53D3382C4B8DFE15004 WB_MainGame_DrinkDeckBonus = \"× 1.5\"",
+    "3 GUIDs absent from runtime_key_literals.json recovered from GA_* TextConst lines: 329DBDA24EFFB978F1DAADAC51F23AA6 GA_MainGameState_CoinFlip = \"ダイスの目：{Rand}\"; 976ECF63436FBECE0BE87BA4FB1E4DC1 GA_MainGameState_Ending = \"ED:{ID}-{Name}\"; D7C4F3C04187C6B2839848BE2A35306E GA_MainGameState_Ending_01 = \"アハハハハ！　死は救い！　死は救い！\\nまったくもって、死は救いだねえ！\"",
+    "Outputs: analysis/ui/recovered_ui_flow.json runtime_text_keys (35/35 resolved with package/function/offset/references) and analysis/ui/widget_assets_map.json nodes[].texts + default_texts"
+   ],
+   "remaining_gap": "",
+   "next_probe": ""
+  },
+  {
+   "id": "text.runtime_only_keys",
+   "category": "text",
+   "status_before": "SYS_05BTN_END_000 exists in localization but absent from x07 layout text keys; runtime-only keys flagged.",
+   "status_after": "resolved",
+   "resolution": "runtime_only_key_table_fully_resolved",
+   "evidence": [
+    "SYS_05BTN_END_000 resolves to en=\"Title Screen\", ja=\"タイトル\" (UI namespace SYS_05BTN_END); all 21 SYS_* runtime keys resolve in repo/data/localization/localization.json across 15 languages (en/ja/zh-hans/zh-hant/ko/ru/fr/de/es/es-419/it/pt-br/pl/tr/th)",
+    "14 GUID-shaped runtime keys are not StringTable entries (absent from analysis/text/localization_map.json key_index and localization.json); they are Base FText literals and all 14 source strings are recovered (11 native/runtime_key_literals.json + 3 GA_* TextConst lines) - see layout.runtime_text_overrides",
+    "Static layout keys remain 202 distinct (91 StringTableEntry + 111 Base literal), disjoint from the 35 runtime-only keys"
+   ],
+   "remaining_gap": "",
+   "next_probe": ""
+  },
+  {
+   "id": "flow.difficulty_default_selection",
+   "category": "flow",
+   "status_before": "No dynamic bindings; default selected card inferred/policy Normal.",
+   "status_after": "resolved",
+   "resolution": "native_selection_logic_and_card_defaults_recovered",
+   "evidence": [
+    "BCS_DifficultySelectDialog::GetSelectedDifficulty 0x144cf82d0 -> 0x144cf8346 (46 B, tail-jump 0x144e6a6c0); SelectDifficulty 0x144e5d900 (459 B) sets byte +0x5f0=(arg==1) and toggles +0x5c0/+0x5c8 card flags",
+    "BCS_DifficultyCard::SetCardSelected 0x144e5d0b0 (158 B) writes bool +0x978, style/visibility +0x950/+0x958, opacity +0x970; default +0x948; IsCardSelected 0x144cf8de6",
+    "WB_DifficultySelect layout: 41 widgets, Card_Normal has no Difficulty override (default enum Normal), Card_Hard Difficulty=EBCS_Difficulty::Hard; YesButton key SYS_05BTN_SET_051 (Confirm), NoButton SYS_05BTN_SET_052 (Back); OpenSound=Opendialog; bModalWhileOpen=true, bSimpleButtonHighlight=true",
+    "r13 policy preselect Card_Normal matches the Normal=0 default card; runtime constructor call of SelectDifficulty(0) at dialog open is inferred from GetSelectedDifficulty default value 0."
+   ],
+   "remaining_gap": "",
+   "next_probe": ""
+  },
+  {
+   "id": "flow.modal_back_policy",
+   "category": "flow",
+   "status_before": "Back/cancel behavior mostly policy; no generic Back on title/difficulty/choice.",
+   "status_after": "partial",
+   "resolution": "input_lock_and_dialog_result_native_paths_known",
+   "evidence": [
+    "BCS_MenuRootWidget::HandleChoiceDialogResult 0x144e39df0, HandleInputTypeChanged 0x144e39f80, IsMenuInputLocked 0x144e3a570, SetMenuInputLocked 0x144e3bee0 (943 B, field +0x519, string \"MenuLocked\")",
+    "BCS_SettingMenuWidget::RequestClose 0x144e7ac70 (604 B) routes pending-change confirm; ConfirmDialog Back behaves as No through SubmitAnswer 0x144e7b4d0; BCS_TipsListWidget::OnReadClosed handles CloseRequested",
+    "BP_PlayerController_Boot SetInputMode_GameAndUIEx @347 / SetInputMode_GameOnly @461; BP_PlayerController_MainGame 27 graph funcs",
+    "UINavWidget has OnReturn/OnPrevious/OnSectionButtonPressed1..10/OnNext/OnPrevious native handlers (45 funcs)"
+   ],
+   "remaining_gap": "Universal controller Back mapping per screen still relies on UINavWidget native input handler semantics; exact per-screen back behavior is partially native engine code not reversed.",
+   "next_probe": "Disassemble UINavWidget::OnReturn/OnPrevious and UINavPCComponent input action mapping."
+  },
+  {
+   "id": "flow.level_screen_grouping_inferred",
+   "category": "flow",
+   "status_before": "x07 level_ui_screen_groups and map entry transitions inferred from names.",
+   "status_after": "partial",
+   "resolution": "banner_widget_and_native_methods_resolved_screen_grouping_still_inferred",
+   "evidence": [
+    "BCS_LevelRoundBannerWidget::ShowBanner 0x144e755c0 (1203 B), GetLevelLabelText 0x144e75120 (370 B), HandleSearchEnded/HideBannerNow 0x144e752a0 (12 B)",
+    "WB_SearchLevelRoundBanner defaults LevelFormat=SYS_05BTN_TURN_000 / RoundFormat=SYS_05BTN_TURN_010, literal templates \"Level {0}\"/\"Round {0}\"; layout animations In/Out",
+    "Search-mode packages: BP_Player_Search creates/adds WB_SearchMode @256/@328; GA_SearchMode_Player_SearchInteractObject creates WB_InteractInputButton @594 adds @666; BP_InteractObjectReward creates WB_CommonDialogue_ForSearch @4591 and WB_Choise @4774"
+   ],
+   "remaining_gap": "Which gameplay/map levels mount each UI screen group is not serialized in UI assets; x07 grouping remains name/path inferred. Native ShowBanner call sites live outside the 101 cooked UI packages.",
+   "next_probe": "Cross-check level LevelScriptActor / GameMode UI creation sites in gameplay bytecode or runtime trace."
+  }
+ ],
+ "r17_resolutions": [
+  {
+   "id": "WB_OverkillBonus",
+   "status_before": "no widget tree / data-only",
+   "status_after": "resolved_data_only",
+   "resolution": "native-rooted 0-widget class; CDO supplies band brush, font, position and size; label SYS_05BTN_ING_070 = \"Overkill Bonus\"; Show/Hide commands in event scripts",
+   "evidence": [
+    "layout WB_OverkillBonus.json: 3 exports, 0 widgets, 2 asset_refs (BandBrush texture, Font_Heading font)",
+    "CDO BandPosition {36,290}, BandSize {430,34}, BandBrush ImageSize {430,34}, TextFont Font_Heading size 20",
+    "BCS_OverkillBonusWidget has 0 functions; event commands BCS_ChobiCommand_ShowOverkillBonus/HideOverkillBonus",
+    "layout label key SYS_05BTN_ING_070 translates to Overkill Bonus"
+   ],
+   "remaining": "No native method body exists to confirm exact draw code; renderer contract is CDO band at (36,290) 430x34 with heading font 20."
+  },
+  {
+   "id": "WB_Choise/HandCheckButton",
+   "status_before": "embedded placeholder with no child nodes",
+   "status_after": "resolved_real_package",
+   "resolution": "embedded widget class WB_MainGame_HandCheckButton_C resolves to full cooked package /Game/Bacchus/Art/UI/MainGame/StatusCheck/WB_MainGame_HandCheckButton (12 exports, 5 widgets, 7 asset_refs, 1 text key SYS_05BTN_ING_091)",
+   "evidence": [
+    "widgets: SizeBox_Root -> Overlay_Root -> Image_Backplate (Texture T_StatusCheckButton_Fill, tint hex 8C000000, 532x112) and OpenButton (WB_UINavButton style textures title03_Button_Normal_/Hovered_/Pressed_, ClickButton SoundWave) -> Label (SYS_05BTN_ING_091)",
+    "class chain WB_HandCheckButton_C -> BCS_StatusCheckButton -> UserWidget; parent WB_MainGame_HandCheck_C -> BCS_HandCheckWidget -> BCS_StatusCheckWidget -> BCS_MenuRootWidget -> UINavWidget",
+    "defaults Phase=EBCS_StatusCheckPhase::HandCheck, ScreenClass=WB_MainGame_HandCheck_C, BattleHandClass=WB_MainGame_BeforeStart_V2, CardClass=WB_MainGame_SkillCard_C, DialogueClass=WB_CommonDialogue_C",
+    "BCS_StatusCheckButton::HandleClicked 0x144d35400->0x144e88f00 (167 B), SetProxyHighlighted 0x144e89bd0"
+   ],
+   "remaining": ""
+  },
+  {
+   "id": "deck_bonus_plus28",
+   "status_before": "layout TextBlock_CoinBonus literal \"+28\" placeholder; U09 OutBonusResult unresolved",
+   "status_after": "resolved_native_formula_and_umg_pipeline",
+   "resolution": "CalcDrinkDeckBonus (BCS_MainGameSubsystem thunk 0x144d1c8c0 -> impl 0x144decde0, 1119 B) computes SumAlcohol, SpecialCount, max same-alcohol multiplicity, and OutBonusResult; WB_MainGame_DrinkDeckBonus formats Base Score/House Special/Type Bonus rows and sets TextBlock_CoinBonus via MakeSignedNumberText(OutBonusResult,true), replacing the \"+28\" placeholder",
+   "evidence": [
+    "impl iterates drink array [this+0xc8]/count [this+0xd0]; SumAlcohol += [item+0x4c]; SpecialCount += (byte[item+0x48]!=0); same-value multiplicity map -> OutSameAlcoholCount = max count",
+    "raw = SumAlcohol + 5*SpecialCount; if SameCount==2 raw=trunc(raw*1.5 double 0x1469fbcd0); if SameCount==3 raw*=2; if raw>0 multiply by float[this+0x398] and float[this+0x3a0] (each fallback 1.0 if invalid/negative), floor, clamp 0..2147483647; else 0",
+    "UMG lift: TextBlock_Basic = \"Base Score : OutSumAlcohol\"; TextBlock_Special = \"House Special : OutSpecialDrinkCount*5\"; TextBlock_SameAlcohol = \"Type Bonus : rate switch (0/1=>0, 2=>× 1.5, 3=>× 2)\"; TextBlock_CoinBonus = MakeSignedNumberText(OutBonusResult,true); if SameCount==3 play SoundWave ChallengeBonus; FadeIn/OpenInfoPanel/FadeOut->RemoveFromParent",
+    "layout text key 396FFAF6495AB0CD11CEBD8431B0F68F Base literal \"+28\" is a placeholder and never shown after binding"
+   ],
+   "remaining": "Symbolic names and CDO initial values of subsystem float fields +0x398/+0x3a0 are not identified; both use 1.0 fallback if invalid, so with default 1.0 the formula above is complete."
+  },
+  {
+   "id": "r17_U10_fam_overkill_predicate",
+   "status_before": "reference threshold excess > 10",
+   "status_after": "resolved_native_predicate_shape",
+   "resolution": "IsFamOverkill impl 0x144df26b0 computes r = 0x144daa4d0([this+0xb8][0x340]); threshold = max(1,[this+0x2d0][0xec]) or 10 when null; flag=([this+0xb0][0x340][0x120]!=0); returns r >= threshold && !flag",
+   "evidence": [
+    "native_is_fam_overkill_impl_dump; BCS_MainGameSubsystem method in function table 0x147915790"
+   ],
+   "remaining": "Exact semantic unit of 0x144daa4d0 result and object fields +0xb0/+0xb8/+0x2d0 are not named; fallback threshold 10 matches r17 reference."
+  }
+ ]
+}

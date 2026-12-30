@@ -61,6 +61,12 @@ public:
     FontStack& fonts() { return fonts_; }
     const FontStack& fonts() const { return fonts_; }
     TextRenderer& text_renderer() { return text_renderer_; }
+    // Optional real-font text measurement callback (design-space pixels) used
+    // by the wave-5 real-asset renderer so layout uses the prebaked font atlas
+    // metrics. When unset, the legacy TextRenderer/FontStack measure is used.
+    // Call before load_* (or call refresh() afterwards) for it to affect layout.
+    void set_text_measure(TextMeasureFn fn) { text_measure_ = std::move(fn); }
+    bool has_text_measure() const { return static_cast<bool>(text_measure_); }
     // Releases TextRenderer atlas textures created on `sink`; call before the
     // sink or runtime is destroyed.
     void release_textures(RenderSink& sink);
@@ -81,7 +87,23 @@ public:
     bool set_percent(const std::string& path, float percent);
     bool clear_percent(const std::string& path);
     bool set_switcher_index(const std::string& path, int index);
+    // Animation overrides (wave-5 flow runtime): multiplicative opacity scale
+    // on top of the model's RenderOpacity and a full RenderTransform override.
+    // Both are saved/restored like the other runtime overrides.
+    bool set_opacity_scale(const std::string& path, float scale);
+    bool clear_opacity_scale(const std::string& path);
+    bool set_render_transform(const std::string& path, const RenderTransformData& transform);
+    bool clear_render_transform(const std::string& path);
     void refresh();
+    // Batching: coalesce recompute() while applying a set of animation
+    // overrides; end_update() recomputes once when nesting returns to zero.
+    void begin_update() { ++update_depth_; }
+    void end_update()
+    {
+        if (update_depth_ > 0 && --update_depth_ == 0) {
+            recompute();
+        }
+    }
 
     // ---- Dynamic child subtrees ------------------------------------------
     // Instantiates an extracted widget and appends the whole subtree as a
@@ -134,6 +156,12 @@ public:
 private:
     void reset_transient_state();
     void recompute();
+    void request_recompute()
+    {
+        if (update_depth_ == 0) {
+            recompute();
+        }
+    }
     void recompute_view();
     int active_switcher_child(const WidgetNode& node) const;
     int resolve_pointer_target(int hit) const;
@@ -144,6 +172,7 @@ private:
     ScreenModel model_;
     FontStack fonts_;
     TextRenderer text_renderer_;
+    TextMeasureFn text_measure_;
     float viewport_w_ = 1920.0f;
     float viewport_h_ = 1080.0f;
     ScaleMode scale_mode_ = ScaleMode::Fit;
@@ -154,6 +183,8 @@ private:
     std::unordered_map<int, std::string> original_text_;
     std::unordered_map<int, Visibility> original_visibility_;
     std::unordered_map<int, float> original_percent_;
+    std::unordered_map<int, float> opacity_scale_;
+    std::unordered_map<int, RenderTransformData> original_transform_;
     std::unordered_map<int, std::vector<std::pair<int, int>>> appended_ranges_;
     std::vector<int> paint_order_;
     int focused_ = -1;
@@ -162,6 +193,7 @@ private:
     PointerButton pressed_button_ = PointerButton::Primary;
     std::vector<ClickEvent> clicks_;
     std::vector<std::string> actions_;
+    int update_depth_ = 0;
 };
 
 }  // namespace dg::ui

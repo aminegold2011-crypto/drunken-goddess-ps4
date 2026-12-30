@@ -63,8 +63,18 @@ public:
                              const std::vector<std::string>& tables,
                              std::string* error = nullptr);
 
+    // Loads the combined localization table (`data/localization/localization.json`:
+    // entries keyed "TABLE.KEY" -> {locale: text}). Existing entries from the
+    // per-table files are preserved (emplace) so the extracted tables stay
+    // authoritative; this fills in namespaces that only exist in the combined
+    // artifact (SYS_05BTN_SET, SYS_VERSION, SYS_05TRK, ...).
+    bool load_combined_file(const std::string& path, std::string* error = nullptr);
+
     // Exact locale match, falling back to "en" when the requested locale is
-    // missing. Returns an empty string when table/key/text are absent.
+    // missing. Returns an empty string when table/key/text are absent. If the
+    // exact table has no such key, all loaded tables are searched by key so
+    // widgets whose FText table path is generic (DA_LocalizeTextData_UI) still
+    // find their namespace entry (e.g. SYS_05BTN_SET_000 -> "SETTINGS").
     std::string resolve(const std::string& table, const std::string& key,
                         const std::string& language) const;
 

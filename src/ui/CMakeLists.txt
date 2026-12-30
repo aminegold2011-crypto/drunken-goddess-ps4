@@ -64,6 +64,7 @@ set(DG_UI_SOURCES
     runtime/ui_layout_engine.cpp
     runtime/ui_screen_runtime.cpp
     runtime/ui_screen_renderer.cpp
+    flow/ui_animation.cpp
     screens/x07_bundle.cpp
     screens/ui_bindings.cpp
     screens/screen_manager.cpp
@@ -75,6 +76,31 @@ if(NOT DG_UI_TARGET_PS4)
 endif()
 if(DG_UI_D04_AVAILABLE)
     list(APPEND DG_UI_SOURCES d04_render_sink.cpp ui2d_scene.cpp)
+endif()
+
+# Wave-5 real-asset renderer: dgpack texture library, prebaked font atlas
+# runtime and real ScreenRuntime traversal. Requires dg_render's texture
+# decoders (DG_UI_D04_AVAILABLE) and the dgpack reader target.
+set(DG_UI_REAL_ASSETS_AVAILABLE OFF)
+if(DG_UI_D04_AVAILABLE)
+    if(TARGET dgpack)
+        set(DG_UI_REAL_ASSETS_AVAILABLE ON)
+    elseif(DG_UI_STANDALONE_BUILD AND EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/../assets/dgpack.h")
+        add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/../assets"
+                         "${CMAKE_CURRENT_BINARY_DIR}/dgpack")
+        if(TARGET dgpack)
+            set(DG_UI_REAL_ASSETS_AVAILABLE ON)
+        endif()
+    endif()
+endif()
+if(DG_UI_REAL_ASSETS_AVAILABLE)
+    list(APPEND DG_UI_SOURCES
+        real/ui_texture_index.cpp
+        real/dg_texture_library.cpp
+        real/font_atlas_manifest.cpp
+        real/font_atlas_runtime.cpp
+        real/real_screen_renderer.cpp
+    )
 endif()
 
 add_library(dg_ui STATIC ${DG_UI_SOURCES})
@@ -99,6 +125,14 @@ if(DG_UI_D04_AVAILABLE)
     message(STATUS "dg_ui: d04 renderer adapter enabled (${DG_UI_D04_SOURCE_DIR})")
 else()
     message(STATUS "dg_ui: d04 renderer adapter disabled (dg_render target / renderer.h not found)")
+endif()
+
+if(DG_UI_REAL_ASSETS_AVAILABLE)
+    target_link_libraries(dg_ui PRIVATE dgpack)
+    target_compile_definitions(dg_ui PUBLIC DG_UI_HAVE_REAL_ASSETS=1)
+    message(STATUS "dg_ui: wave-5 real-asset renderer enabled (dgpack + font atlas)")
+else()
+    message(STATUS "dg_ui: wave-5 real-asset renderer disabled (needs dg_render + dgpack)")
 endif()
 
 # PS4 UI 2D smoke test: built only when the PS4 GNM backend executable target

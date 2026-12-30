@@ -23,6 +23,7 @@
 #include "render/ps4/ps4_gnm_backend.h"
 #include "render/ps4/ps4_gnm_device.h"
 #include "render/ps4/ps4_gnm_device_ps4.h"
+#include "render/texture_decode.h"
 
 using namespace dg::render;
 
@@ -59,6 +60,8 @@ bool near(float a, float b, float eps = 1e-5f) {
 struct FakeTexture {
   std::uint32_t width = 0;
   std::uint32_t height = 0;
+  TextureFormat format = TextureFormat::RGBA8;
+  // Packed payload in `format` (named rgba for historical RGBA8 assertions).
   std::vector<std::uint8_t> rgba;
 };
 
@@ -150,7 +153,8 @@ class FakeGnmDevice final : public Ps4GnmDevice {
       set_error(error, "fake texture create failed");
       return false;
     }
-    if (upload.rgba8 == nullptr || upload.size != std::size_t(upload.width) * upload.height * 4u) {
+    const std::uint64_t expected = texture_storage_size(upload.width, upload.height, upload.format);
+    if (expected == 0 || upload.rgba8 == nullptr || upload.size != expected) {
       set_error(error, "fake device received malformed upload");
       return false;
     }
@@ -162,6 +166,7 @@ class FakeGnmDevice final : public Ps4GnmDevice {
     FakeTexture tex;
     tex.width = upload.width;
     tex.height = upload.height;
+    tex.format = upload.format;
     tex.rgba.assign(upload.rgba8, upload.rgba8 + upload.size);
     textures[handle] = std::move(tex);
     *out_handle = handle;
@@ -180,7 +185,10 @@ class FakeGnmDevice final : public Ps4GnmDevice {
       set_error(error, "fake update of unknown handle");
       return false;
     }
-    if (upload.rgba8 == nullptr || upload.size != it->second.width * it->second.height * 4u) {
+    const std::uint64_t expected =
+        texture_storage_size(it->second.width, it->second.height, it->second.format);
+    if (upload.format != it->second.format || upload.rgba8 == nullptr ||
+        upload.size != expected) {
       set_error(error, "fake update received malformed upload");
       return false;
     }
@@ -1097,6 +1105,133 @@ void test_gnm_backend_frames_draws_and_resize() {
   CHECK_EQ(f.fake->begin_calls, 5);
 }
 
+void test_gnm_native_texture_formats() {
+  std::cout << "[test] GNM native texture formats (BGRA8/R8/BC1/BC3/BC7)\n";
+
+  // Packed storage sizes: BCn blocks round dimensions up to 4x4 blocks.
+  CHECK_EQ(texture_storage_size(5, 5, TextureFormat::BC1), 32);
+  CHECK_EQ(texture_storage_size(5, 5, TextureFormat::BC3), 64);
+  CHECK_EQ(texture_storage_size(5, 5, TextureFormat::BC7), 64);
+  CHECK_EQ(texture_storage_size(4, 4, TextureFormat::BC1), 8);
+  CHECK_EQ(texture_storage_size(4, 4, TextureFormat::BC3), 16);
+  CHECK_EQ(texture_storage_size(4, 4, TextureFormat::BC7), 16);
+  CHECK_EQ(texture_storage_size(5, 5, TextureFormat::BGRA8), 100);
+  CHECK_EQ(texture_storage_size(5, 5, TextureFormat::R8), 25);
+  CHECK_EQ(gnm_required_texture_bytes(5, 5, TextureFormat::BC7), 64);
+  CHECK_EQ(gnm_required_texture_bytes(0, 5, TextureFormat::BC7), 0);
+  CHECK_EQ(gnm_required_texture_bytes(5, 5, static_cast<TextureFormat>(9)), 0);
+
+  // GPU-direct native formats vs CPU-normalized legacy RGBA8/RGB8.
+  CHECK(!gnm_texture_gpu_direct(TextureFormat::RGBA8));
+  CHECK(!gnm_texture_gpu_direct(TextureFormat::RGB8));
+  CHECK(gnm_texture_gpu_direct(TextureFormat::BGRA8));
+  CHECK(gnm_texture_gpu_direct(TextureFormat::R8));
+  CHECK(gnm_texture_gpu_direct(TextureFormat::BC1));
+  CHECK(gnm_texture_gpu_direct(TextureFormat::BC3));
+  CHECK(gnm_texture_gpu_direct(TextureFormat::BC7));
+  CHECK(!gnm_texture_gpu_direct(static_cast<TextureFormat>(9)));
+
+  Fixture f = make_backend();
+  std::string err;
+  CHECK(f.backend->initialize(test_config(64, 64), &err));
+
+  // BGRA8 2x2: native payload reaches the device verbatim in BGRA8 format.
+  const std::uint8_t bgra[16] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16};
+  TextureDesc d;
+  d.width = 2;
+  d.height = 2;
+  d.format = TextureFormat::BGRA8;
+  d.pixels = bgra;
+  d.pixels_size = sizeof(bgra);
+  const TextureId bgra_id = f.backend->createTexture(d, &err);
+  CHECK(bgra_id != kInvalidTexture);
+  CHECK_EQ(f.fake->create_texture_calls, 1);
+  CHECK(f.fake->textures.count(0x100) == 1);
+  CHECK(f.fake->textures[0x100].format == TextureFormat::BGRA8);
+  CHECK(f.fake->textures[0x100].rgba == std::vector<std::uint8_t>(bgra, bgra + 16));
+
+  const std::uint8_t bgra2[16] = {16, 15, 14, 13, 12, 11, 10, 9,
+                                  8,  7,  6,  5,  4,  3,  2,  1};
+  CHECK(!f.backend->updateTexture(bgra_id, bgra2, sizeof(bgra2) - 1, &err));
+  CHECK(err.find("null or too small") != std::string::npos);
+  CHECK(f.backend->updateTexture(bgra_id, bgra2, sizeof(bgra2), &err));
+  CHECK_EQ(f.fake->update_texture_calls, 1);
+  CHECK(f.fake->textures[0x100].rgba == std::vector<std::uint8_t>(bgra2, bgra2 + 16));
+  CHECK(f.fake->textures[0x100].rgba[0] == 16 && f.fake->textures[0x100].rgba[3] == 13);
+
+  // R8 5x3 coverage payload: width*height bytes, R8 format.
+  std::vector<std::uint8_t> r8(15);
+  for (std::size_t i = 0; i < r8.size(); ++i) r8[i] = static_cast<std::uint8_t>(i * 17u);
+  d = TextureDesc{};
+  d.width = 5;
+  d.height = 3;
+  d.format = TextureFormat::R8;
+  d.pixels = r8.data();
+  d.pixels_size = r8.size();
+  const TextureId r8_id = f.backend->createTexture(d, &err);
+  CHECK(r8_id != kInvalidTexture);
+  CHECK(f.fake->textures[0x101].format == TextureFormat::R8);
+  CHECK(f.fake->textures[0x101].rgba == r8);
+  d.pixels_size = r8.size() - 1;
+  CHECK(f.backend->createTexture(d, &err) == kInvalidTexture);
+  CHECK(err.find("smaller than width*height*bpp") != std::string::npos);
+
+  // BC1 5x5 = 2x2 blocks * 8 = 32 bytes. Trailing mip bytes in the converted
+  // pack payload are ignored (top mip only is uploaded).
+  std::vector<std::uint8_t> bc1(32 + 12);
+  for (std::size_t i = 0; i < bc1.size(); ++i) bc1[i] = static_cast<std::uint8_t>(0xA0u + i);
+  d = TextureDesc{};
+  d.width = 5;
+  d.height = 5;
+  d.format = TextureFormat::BC1;
+  d.pixels = bc1.data();
+  d.pixels_size = bc1.size();
+  const TextureId bc1_id = f.backend->createTexture(d, &err);
+  CHECK(bc1_id != kInvalidTexture);
+  CHECK(f.fake->textures[0x102].format == TextureFormat::BC1);
+  CHECK_EQ(f.fake->textures[0x102].rgba.size(), 32);
+  CHECK(std::memcmp(f.fake->textures[0x102].rgba.data(), bc1.data(), 32) == 0);
+  d.pixels_size = 31;
+  CHECK(f.backend->createTexture(d, &err) == kInvalidTexture);
+
+  // BC3 3x3 = 1 block * 16 bytes.
+  std::vector<std::uint8_t> bc3(16);
+  for (std::size_t i = 0; i < bc3.size(); ++i) bc3[i] = static_cast<std::uint8_t>(0x30u + i);
+  d = TextureDesc{};
+  d.width = 3;
+  d.height = 3;
+  d.format = TextureFormat::BC3;
+  d.pixels = bc3.data();
+  d.pixels_size = bc3.size();
+  const TextureId bc3_id = f.backend->createTexture(d, &err);
+  CHECK(bc3_id != kInvalidTexture);
+  CHECK(f.fake->textures[0x103].format == TextureFormat::BC3);
+  CHECK(f.fake->textures[0x103].rgba == bc3);
+
+  // BC7 2x1 = 1 block * 16 bytes; update path keeps the BC7 format.
+  std::vector<std::uint8_t> bc7(16, 0x5Au);
+  d = TextureDesc{};
+  d.width = 2;
+  d.height = 1;
+  d.format = TextureFormat::BC7;
+  d.pixels = bc7.data();
+  d.pixels_size = bc7.size();
+  const TextureId bc7_id = f.backend->createTexture(d, &err);
+  CHECK(bc7_id != kInvalidTexture);
+  CHECK(f.fake->textures[0x104].format == TextureFormat::BC7);
+  CHECK(f.fake->textures[0x104].rgba == bc7);
+  std::vector<std::uint8_t> bc7_new(16, 0x77u);
+  CHECK(f.backend->updateTexture(bc7_id, bc7_new.data(), bc7_new.size(), &err));
+  CHECK(f.fake->textures[0x104].rgba == bc7_new);
+  CHECK(f.fake->textures[0x104].format == TextureFormat::BC7);
+
+  RenderStats st = f.backend->stats();
+  CHECK_EQ(st.texture_creates, 5);
+  CHECK_EQ(st.live_textures, 5);
+  CHECK(f.backend->destroyTexture(bc7_id, &err));
+  CHECK_EQ(f.fake->destroy_texture_calls, 1);
+}
+
 }  // namespace
 
 int main() {
@@ -1105,6 +1240,7 @@ int main() {
   test_gnm_shader_dir();
   test_gnm_backend_basics_and_init();
   test_gnm_backend_textures_pipelines();
+  test_gnm_native_texture_formats();
   test_gnm_backend_frames_draws_and_resize();
 
   std::cout << "\nSummary: " << g_checks << " checks, " << g_failures << " failures\n";

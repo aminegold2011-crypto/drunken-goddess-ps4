@@ -217,6 +217,29 @@ void apply_extracted_properties(WidgetNode& node, const JsonValue& props,
             }
         }
     }
+    // Promoted FText parameters on UserWidget instances (e.g.
+    // WB_Setting.WB_Common_Frame.HeadingText = SYS_05BTN_SET_000, tab buttons
+    // LabelText = SYS_05BTN_SET_010, WB_Title Version, dialogue TitleText).
+    // The embedded widget document only carries design-time defaults, so
+    // expansion needs the outer binding to replace the inner TextBlock value
+    // with the localized parameter string. Only harvested from widget
+    // instances ("_C") so plain TextBlocks keep their own Text/ComponentText.
+    if (!node.text.present && ends_with(node.class_name, "_C")) {
+        static const char* const kPromotedTextProps[] = {
+            "LabelText",       "HeadingText",  "HeadingSerifText", "TitleText",
+            "DescriptionText", "Text_Right",   "In Text",          "PreviewDialogueText",
+        };
+        for (const char* prop : kPromotedTextProps) {
+            const JsonValue* text = props.find(prop);
+            if (text != nullptr && text->is_object()) {
+                detail::parse_ftext_object(*text, &node.text);
+                if (node.text.present) {
+                    node.promoted_text_property = prop;
+                    break;
+                }
+            }
+        }
+    }
 
     if (node.kind == WidgetKind::SizeBox || ends_with(node.class_name, "_C")) {
         const JsonValue* w = props.find("WidthOverride");
@@ -295,6 +318,12 @@ void apply_extracted_properties(WidgetNode& node, const JsonValue& props,
                     node.brush_hovered = detail::parse_brush(*fill);
                 }
             }
+        }
+        // Slate multiplies the fill image by FillColorAndOpacity (FLinearColor
+        // stored directly as r/g/b/a), e.g. WB_GameOver_Gauge EXPbar fill.
+        if (detail::parse_color_field(props, "FillColorAndOpacity", &c, &has) && has) {
+            node.brush_hovered.has_tint = true;
+            node.brush_hovered.tint = c;
         }
     }
     if (node.kind == WidgetKind::Slider) {
@@ -500,6 +529,76 @@ bool parse_widget_document_flat(const JsonValue& doc, const std::string& asset_n
     *root_index = root_it->second;
     model->initial_state.clear();
     return true;
+}
+
+// Extracts the class-default `Button Style` brushes recorded in a widget
+// document's `asset_refs` (`default:Default__<Class>_C.Button Style.<State>.
+// ResourceObject`). UINav user widgets carry their real runtime button art in
+// the class defaults (e.g. WB_UINavButton_Text_C -> Base_Button_Normal_/
+// Hovered_/Pressed_), while the design-time tree's embedded NavButton still
+// holds a designer placeholder WidgetStyle. Instances without their own
+// `Button Style` override must use these class defaults, not the placeholder.
+struct ClassDefaultButtonBrushes {
+    Brush normal;
+    Brush hovered;
+    Brush pressed;
+    Brush disabled;
+};
+
+ClassDefaultButtonBrushes class_default_button_brushes(const JsonValue& child_doc,
+                                                       const std::string& base)
+{
+    ClassDefaultButtonBrushes out;
+    const JsonValue* refs = child_doc.find("asset_refs");
+    if (refs == nullptr || !refs->is_array()) {
+        return out;
+    }
+    const std::string prefix = "default:Default__" + base + "_C.Button Style.";
+    const std::string suffix = ".ResourceObject";
+    for (const JsonValue& ref : refs->array_items) {
+        if (!ref.is_object()) {
+            continue;
+        }
+        const std::string name = ref.get_string("name");
+        const std::string path = ref.get_string("path", name);
+        if (name.empty() && path.empty()) {
+            continue;
+        }
+        const JsonValue* by = ref.find("referenced_by");
+        if (by == nullptr || !by->is_array()) {
+            continue;
+        }
+        for (const JsonValue& item : by->array_items) {
+            if (!item.is_string()) {
+                continue;
+            }
+            const std::string& loc = item.string_value;
+            if (loc.size() <= prefix.size() + suffix.size() ||
+                loc.compare(0, prefix.size(), prefix) != 0 ||
+                loc.compare(loc.size() - suffix.size(), suffix.size(), suffix) != 0) {
+                continue;
+            }
+            const std::string state =
+                loc.substr(prefix.size(), loc.size() - prefix.size() - suffix.size());
+            Brush* target = nullptr;
+            if (state == "Normal") {
+                target = &out.normal;
+            } else if (state == "Hovered") {
+                target = &out.hovered;
+            } else if (state == "Pressed") {
+                target = &out.pressed;
+            } else if (state == "Disabled") {
+                target = &out.disabled;
+            }
+            if (target != nullptr) {
+                target->resource_name = name;
+                target->resource_path = path;
+                target->resource_class = ref.get_string("class");
+                target->has_resource = !path.empty() || !name.empty();
+            }
+        }
+    }
+    return out;
 }
 
 std::string unique_model_path(ScreenModel& model, const std::string& base)
@@ -714,10 +813,16 @@ void expand_embedded_widgets(WidgetCatalog& catalog, ScreenModel& model,
                 root_now.height_override = outer.height_override;
             }
         }
+        const ClassDefaultButtonBrushes class_style =
+            class_default_button_brushes(*child_doc, base);
         const bool outer_has_style = brush_defined(outer.brush) ||
                                      brush_defined(outer.brush_hovered) ||
                                      brush_defined(outer.brush_pressed) ||
                                      brush_defined(outer.brush_disabled);
+        const bool class_has_style = brush_defined(class_style.normal) ||
+                                     brush_defined(class_style.hovered) ||
+                                     brush_defined(class_style.pressed) ||
+                                     brush_defined(class_style.disabled);
         int first_button = -1;
         int text_target = -1;
         int first_text = -1;
@@ -735,13 +840,59 @@ void expand_embedded_widgets(WidgetCatalog& catalog, ScreenModel& model,
                 }
             }
         }
+        // Prefer the inner TextBlock whose name matches the promoted parameter
+        // (HeadingText -> HeadingTextBlock, HeadingSerifText ->
+        // HeadingSerifTextBlock, TitleText -> TitleTextBlock, ...).
+        if (!outer.promoted_text_property.empty()) {
+            std::string stem = lower_ascii(outer.promoted_text_property);
+            if (!stem.empty() && stem.back() == '_') {
+                stem.pop_back();
+            }
+            if (ends_with(stem, "text")) {
+                stem = stem.substr(0, stem.size() - 4);
+            }
+            while (!stem.empty() && (stem.back() == '_' || stem.back() == ' ')) {
+                stem.pop_back();
+            }
+            if (!stem.empty()) {
+                for (int idx : candidates) {
+                    const WidgetNode& n = model.nodes[static_cast<std::size_t>(idx)];
+                    if (n.kind != WidgetKind::TextBlock) {
+                        continue;
+                    }
+                    if (lower_ascii(n.name).find(stem) != std::string::npos) {
+                        text_target = idx;
+                        break;
+                    }
+                }
+            }
+        }
         if (first_button >= 0) {
             WidgetNode& btn = model.nodes[static_cast<std::size_t>(first_button)];
-            if (outer_has_style) {
-                if (brush_defined(outer.brush)) btn.brush = outer.brush;
-                if (brush_defined(outer.brush_hovered)) btn.brush_hovered = outer.brush_hovered;
-                if (brush_defined(outer.brush_pressed)) btn.brush_pressed = outer.brush_pressed;
-                if (brush_defined(outer.brush_disabled)) btn.brush_disabled = outer.brush_disabled;
+            if (outer_has_style || class_has_style) {
+                // Instance Button Style wins per state; states the instance
+                // does not override fall back to the class-default Button
+                // Style recorded on the embedded widget document.
+                if (brush_defined(outer.brush)) {
+                    btn.brush = outer.brush;
+                } else if (brush_defined(class_style.normal)) {
+                    btn.brush = class_style.normal;
+                }
+                if (brush_defined(outer.brush_hovered)) {
+                    btn.brush_hovered = outer.brush_hovered;
+                } else if (brush_defined(class_style.hovered)) {
+                    btn.brush_hovered = class_style.hovered;
+                }
+                if (brush_defined(outer.brush_pressed)) {
+                    btn.brush_pressed = outer.brush_pressed;
+                } else if (brush_defined(class_style.pressed)) {
+                    btn.brush_pressed = class_style.pressed;
+                }
+                if (brush_defined(outer.brush_disabled)) {
+                    btn.brush_disabled = outer.brush_disabled;
+                } else if (brush_defined(class_style.disabled)) {
+                    btn.brush_disabled = class_style.disabled;
+                }
             }
             if (outer.has_text_default_color) {
                 btn.has_text_default_color = true;
@@ -762,6 +913,25 @@ void expand_embedded_widgets(WidgetCatalog& catalog, ScreenModel& model,
             if (!had_color && outer.has_text_default_color) {
                 target.text.color = outer.text_default_color;
                 target.text.has_color = true;
+            }
+            // A supplied text parameter makes the inner text block (and any
+            // design-time-collapsed wrapper such as WB_Common_Frame's
+            // HeadingRoot) visible in the live widget.
+            if (has_own_text(outer.text)) {
+                if (target.visibility == Visibility::Collapsed) {
+                    target.visibility = Visibility::Visible;
+                }
+                for (int p = target.parent; p >= 0 && p != static_cast<int>(i) &&
+                                      p < static_cast<int>(model.nodes.size());
+                     p = model.nodes[static_cast<std::size_t>(p)].parent) {
+                    WidgetNode& anc = model.nodes[static_cast<std::size_t>(p)];
+                    if (anc.visibility == Visibility::Collapsed) {
+                        anc.visibility = Visibility::Visible;
+                    }
+                    if (anc.parent == p) {
+                        break;
+                    }
+                }
             }
         }
     }
