@@ -527,3 +527,44 @@ consuming it lives in `src/gameplay/fam_manifest.cpp`,
 `src/gameplay/fam_runtime.{h,cpp}` (target `dg_fam_runtime`, alias
 `dg::gameplay::fam`) with host tests in `tests/test_fam_*.cpp`
 (`dg_fam_runtime_tests`).
+
+## DataAsset field catalog (task p58)
+
+- `schema_dump/` - `net10.0` CUE4Parse `1.2.2.202612` console tool that either
+  builds a `.usmap` from the shipping executable or accepts `--mappings <file>`,
+  then emits the gameplay schema closure (`BCS_`/`EBCS_`/`FBCS_`/`UBCS_`/`ABCS_`
+  seeds plus referenced structs/enums) to `analysis/gameplay/dataasset_schema.json`
+  (674 types, 66 enums, 0 missing refs). Build outputs (`schema_dump/bin`, `obj`)
+  are git-ignored and never committed.
+- `build_dataasset_catalog.py` + `dataasset_semantics.py` - deterministic
+  generator for `analysis/gameplay/dataasset_catalog.json` and
+  `docs/gameplay/dataasset_catalog.md`: 25 DataAsset classes (24 extracted,
+  1 schema-only), 235 extracted assets, 3 DataTables (1,384 rows), 283
+  class-field entries (159 serialized observed, 124 never serialized;
+  48 confirmed / 95 partial / 3 hypothesis / 137 unknown semantics), and
+  cross-links for 379 FText refs (376 resolved), 760 asset refs (759 resolved)
+  and 44 EventScript refs. `--check` verifies the committed outputs reproduce
+  byte-for-byte. `analysis/gameplay/dataasset_native_anchors.json` holds
+  peer-reported provisional exe anchors and field offsets (p39/p07/p08/p72/p41)
+  that were not independently re-disassembled by p58: 53 field-offset claims
+  (29 class, 24 struct), 22 unclassified helper VAs, 6 function tables,
+  5 table-VA-only entries, 7 vtable overrides and 4 rule notes.
+- `verify_dataasset_catalog.py` - independent 169-check verifier (schema
+  membership, field counts, observed value ranges, defaults policy, table
+  rows/hashes, FText/asset/EventScript resolution, unknown probes) plus a
+  generator `--check`.
+
+```powershell
+# schema (usmap SHA-256 D43AF4F51953947968EFC9240A9EB132E35E58495910D6EB671F879FC08AD0DE)
+dotnet run --project tools\gameplay\schema_dump\SchemaDump.csproj -c Release -- `
+  --mappings C:\Users\RDP\AppData\Local\Temp\dgps4_b02_data_asset_dump.usmap `
+  --out analysis\gameplay\dataasset_schema.json
+python tools\gameplay\build_dataasset_catalog.py
+python tools\gameplay\build_dataasset_catalog.py --check
+python tools\gameplay\verify_dataasset_catalog.py
+```
+
+Committed output hashes: `dataasset_catalog.json` 1,936,766 bytes SHA-256
+`c62f6b73bf7d238a6383014b4abccb4d2f9592e51644bfc771baef234ec208bc`;
+`dataasset_catalog.md` 284,989 bytes SHA-256
+`a5b186302b88bcb951c82bd563b3c45cf335a0430593a6fe3420333f100b78e4`.

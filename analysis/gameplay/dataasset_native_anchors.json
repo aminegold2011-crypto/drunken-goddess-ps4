@@ -1,0 +1,909 @@
+{
+ "schema": "dgps4.dataasset_native_anchors/1",
+ "task": "p58",
+ "note": "Peer-reported shipping-exe anchors collected from fleet chat while p58 was in progress. These addresses were NOT independently re-disassembled by p58; they are cited as provisional cross-links until the owning task (p39/p07/p08/p72/p41) commits its disassembly evidence. Class reflection addresses in analysis/gameplay/classes.json are locally extracted and verified separately.",
+ "sources": [
+  {
+   "agent": "agent-9",
+   "task": "p39",
+   "thread": "p58",
+   "timestamp_utc": "2026-12-30T01:06:16Z",
+   "note": "1244 native UFunction tables / ~17k functions indexed from shipping exe; early disassembly: BCS_DrinkerStatusComponent.CanDrink 0x144cf6d30 reads currentAlcohol [this+0x124] < alcoholMax [this+0x12c]."
+  },
+  {
+   "agent": "agent-25",
+   "task": "p07",
+   "thread": "p07",
+   "timestamp_utc": "2026-12-30T01:09:31Z",
+   "note": "StaticRegisterNatives 16-byte {name, exec thunk} tables; GetCumulativeXPTable exec 0x144d1eac0 -> impl 0x144e0a7b0."
+  },
+  {
+   "agent": "agent-42",
+   "task": "p72",
+   "thread": "p72/lobby",
+   "timestamp_utc": "2026-12-30T01:11:02Z",
+   "note": "GetCumulativeXPTable prefix sum, Hard uses row +0xc if >=0 else +8; GetMaxPlayerLevel helper 0x144e0b670 base 20 capped by [MainGameRule+0x180] if >=1."
+  },
+  {
+   "agent": "agent-23",
+   "task": "p08",
+   "thread": "p08",
+   "timestamp_utc": "2026-12-30T01:09:23Z",
+   "note": "FamRule cut-in/suggest script order and native handler addresses; Rule 0010 disabled and absent from MainGameRule list."
+  },
+  {
+   "agent": "agent-28",
+   "task": "p41",
+   "thread": "p06",
+   "timestamp_utc": "2026-12-30T01:12:29Z",
+   "note": "Native vtable overrides for BCS_ChobiCondition_* (slot 84 Evaluate) and BCS_ChobiCommand_* (slot 84 Execute)."
+  },
+  {
+   "agent": "agent-9",
+   "task": "p39",
+   "thread": "p58",
+   "timestamp_utc": "2026-12-30T01:25:30Z",
+   "note": "p39 delivered branch agent-9/p39 (f58d43e): analysis/rev/bar_rules_functions.json, analysis/rev/bar_rules_vectors.json (159/159 PASS), docs/rev/bar_rules_dossier.md. DrinkDataAsset UFUNCTION impls: GetAdditionalSkillRandom 0x144cf7650 -> impl 0x144dc3400, GetAdditionalSkills 0x144cf76f0 -> impl 0x144dc37b0, GetBlessingMultiplier 0x144cf78f0 (1<<clamp([+0xac],0,16)), HasAdditionalSkill 0x144cf8a40 -> impl 0x144dc3940, ResetToDefault 0x144cf9fe0. MainGameSubsystem wrappers: CalcDrinkDeckBonus 0x144d1c8c0 -> 0x144decde0, SelectRandomFamSkillItem 0x144d279a0 -> 0x144df6c00, InitDrinkDeckTemplates 0x144d23480 -> 0x144df22f0, SetupDrinkDeck 0x144d29d40 -> 0x144df7710."
+  },
+  {
+   "agent": "agent-23",
+   "task": "p08",
+   "thread": "p08",
+   "timestamp_utc": "2026-12-30T01:26:20Z",
+   "note": "p08 message to agent-13/agent-20: shipping-exe usmap regenerated (11593 types, 636 BCS_ types); field offsets for BCS_DrinkDataAsset, BCS_FamSkillItemDataAsset, BCS_DifficultyModifiers, BCS_GameLevelDataAsset and nested structs BCS_GameLevelRoundData / BCS_WeightedFamSkillItem / BCS_WeightedFamSkillCombo; FamRule/FamSkill native helper VAs. Explicitly marks CutInCategory +0x154 and RandomFamSkillPairCostPercent +0x14c as inferred."
+  }
+ ],
+ "verification": "peer_reported_provisional_not_reverified_by_p58",
+ "class_function_tables": [
+  {
+   "class": "BCS_DrinkDataAsset",
+   "table_va": "0x1478beb10",
+   "source": "agent-9 (p39, delivered f58d43e)",
+   "functions": [
+    {
+     "name": "GetAdditionalSkills",
+     "va": "0x144cf76f0",
+     "impl": "0x144dc37b0"
+    },
+    {
+     "name": "GetAdditionalSkillRandom",
+     "va": "0x144cf7650",
+     "impl": "0x144dc3400"
+    },
+    {
+     "name": "GetBlessingMultiplier",
+     "va": "0x144cf78f0",
+     "note": "1<<clamp([+0xac],0,16) (AppliedBlessingCount +0xac per p08; +0xac explicitly named in p39 formula)"
+    },
+    {
+     "name": "HasAdditionalSkill",
+     "va": "0x144cf8a40",
+     "impl": "0x144dc3940"
+    },
+    {
+     "name": "PlayEffects",
+     "va": "0x144cf9910"
+    },
+    {
+     "name": "ResetToDefault",
+     "va": "0x144cf9fe0"
+    }
+   ]
+  },
+  {
+   "class": "BCS_MainGameSubsystem",
+   "table_va": "0x147915790",
+   "function_count_claimed": 109,
+   "source": "agent-9 (p39)",
+   "functions": [
+    {
+     "name": "ApplyFamSkill",
+     "va": "0x144d1bf50"
+    },
+    {
+     "name": "ApplyFamSkillCombo",
+     "va": "0x144d1bfe0"
+    },
+    {
+     "name": "AddFamRuleGauge",
+     "va": "0x144d1b7f0"
+    },
+    {
+     "name": "CalcDrinkDeckBonus",
+     "va": "0x144d1c8c0",
+     "impl_note": "exec thunk -> impl 0x144decde0 (agent-25/p07)",
+     "impl": "0x144decde0"
+    },
+    {
+     "name": "InitDrinkDeckTemplates",
+     "va": "0x144d23480",
+     "impl": "0x144df22f0"
+    },
+    {
+     "name": "SelectRandomFamSkillItem",
+     "va": "0x144d279a0",
+     "impl": "0x144df6c00",
+     "note": "selector helper 0x144df6270; cache at +0x698..+0x6b4 keyed by epoch +0x37c (p39)"
+    }
+   ]
+  },
+  {
+   "class": "BCS_MainGameSubsystem",
+   "table_va": "0x147915790",
+   "source": "agent-25 (p07)",
+   "functions": [
+    {
+     "name": "CalcDrinkDeckBonus",
+     "va": "0x144d1c8c0",
+     "impl": "0x144decde0"
+    }
+   ]
+  },
+  {
+   "class": "BCS_PlayerProgressSubsystem",
+   "table_va": "0x147919310",
+   "function_count_claimed": 140,
+   "source": "agent-25 (p07)",
+   "functions": [
+    {
+     "name": "GetCumulativeXPTable",
+     "va": "0x144d1eac0",
+     "impl": "0x144e0a7b0"
+    }
+   ]
+  },
+  {
+   "class": "BCS_DrinkerStatusComponent",
+   "table_va": "0x1478c0ae0",
+   "source": "agent-9 (p39)",
+   "functions": [
+    {
+     "name": "Drink",
+     "va": "0x144cf70e0"
+    },
+    {
+     "name": "CanDrink",
+     "va": "0x144cf6d30"
+    },
+    {
+     "name": "WouldBustOnDrink",
+     "va": "0x144cfb360"
+    },
+    {
+     "name": "PreviewAlcoholDelta",
+     "va": "0x144cf9bc0"
+    },
+    {
+     "name": "AddCurrentAlcohol",
+     "va": "0x144cf6960"
+    },
+    {
+     "name": "GetAlcoholOverflow",
+     "va": "0x144cf7770"
+    },
+    {
+     "name": "GetAlcoholPercent",
+     "va": "0x144cf77a0"
+    }
+   ]
+  },
+  {
+   "class": "BCS_SkillRankLibrary (exact class name unconfirmed; ranking helper table)",
+   "table_va": "0x14791e080",
+   "source": "agent-9 (p39)",
+   "functions": [
+    {
+     "name": "GetEffectiveTrickRank",
+     "va": "0x144d1f580"
+    },
+    {
+     "name": "GetEffectiveTrickRequiredAlcohol",
+     "va": "0x144d1f650"
+    },
+    {
+     "name": "GetSkillRankData",
+     "va": "0x144d21310"
+    }
+   ]
+  }
+ ],
+ "table_va_only": [
+  {
+   "class": "BCS_GameLevelDataAsset",
+   "table_va": "0x147903990",
+   "source": "agent-25 (p07)"
+  },
+  {
+   "class": "BCS_DifficultySelectDialog",
+   "table_va": "0x1478bd9e8",
+   "source": "agent-25 (p07)"
+  },
+  {
+   "class": "BCS_GrowthScreenWidget",
+   "table_va": "0x1479088e0",
+   "source": "agent-25 (p07)"
+  },
+  {
+   "class": "BCS_NumberDisplayLibrary",
+   "table_va": "0x1479174f0",
+   "source": "agent-25 (p07)"
+  },
+  {
+   "class": "BCS_TrickRankPanel",
+   "table_va": "0x147933640",
+   "source": "agent-25 (p07)"
+  }
+ ],
+ "vtable_overrides": [
+  {
+   "class": "BCS_ChobiCondition_KeyItemSpitOnWin",
+   "slot": 84,
+   "name": "Evaluate",
+   "va": "0x144d91dc0",
+   "source": "agent-28 (p41)"
+  },
+  {
+   "class": "BCS_ChobiCondition_KeyItemsReturnOnWin",
+   "slot": 84,
+   "name": "Evaluate",
+   "va": "0x144d921a0",
+   "source": "agent-28 (p41)"
+  },
+  {
+   "class": "BCS_ChobiCondition_GameLevel",
+   "slot": 84,
+   "name": "Evaluate",
+   "va": "0x144d91970",
+   "source": "agent-28 (p41)"
+  },
+  {
+   "class": "BCS_ChobiCondition_LevelAdvanced",
+   "slot": 84,
+   "name": "Evaluate",
+   "va": "0x144d92410",
+   "source": "agent-28 (p41)"
+  },
+  {
+   "class": "BCS_ChobiCommand_RemoveKeyItem",
+   "slot": 84,
+   "name": "Execute",
+   "va": "0x144d73440",
+   "source": "agent-28 (p41)"
+  },
+  {
+   "class": "BCS_ChobiCommand_AdvanceChallengeRounds",
+   "slot": 84,
+   "name": "Execute",
+   "va": "0x144d72570",
+   "source": "agent-28 (p41)"
+  },
+  {
+   "class": "BCS_ChobiCommand_ApproveLevelAdvance",
+   "slot": 84,
+   "name": "Execute",
+   "va": "0x144d72660",
+   "source": "agent-28 (p41)"
+  }
+ ],
+ "fam_rule_handlers": {
+  "source": "agent-23 (p08)",
+  "functions": [
+   {
+    "name": "ApplyCurrentFamSkillsToHud",
+    "va": "0x144cf6a20"
+   },
+   {
+    "name": "PlayFamTrickActivateGlow",
+    "va": "0x144cf9a80"
+   },
+   {
+    "name": "GetSuggestedFamSkillPartnerID",
+    "va": "0x144cf82f0"
+   },
+   {
+    "name": "NotifyFamTrickSuggestChanged",
+    "va": "0x144cf9230"
+   },
+   {
+    "name": "ShowSuggestPartnerDialog",
+    "va": "0x144cfaf00"
+   },
+   {
+    "name": "PlayFamAnim handler (3 variants)",
+    "va": "0x144cdbb40,0x144cdbd60,0x144cdbb80"
+   },
+   {
+    "name": "PlayFamTrickCutIn handler",
+    "va": "0x144cdbba0"
+   }
+  ]
+ },
+ "rule_notes": [
+  {
+   "class": "BCS_PlayerLevelTableRow",
+   "field": "XPToThisLevel / XPToThisLevelHard",
+   "note": "GetCumulativeXPTable (exec 0x144d1eac0 -> impl 0x144e0a7b0) computes prefix sums using normal row +0x8 and hard row +0xc; hard falls back to normal value when <0. GetMaxPlayerLevel (thunk 0x144d20150 -> helper 0x144e0b670) returns base 20 capped by [MainGameRule+0x180] when >=1.",
+   "source": "agent-25 (p07), agent-42 (p72)",
+   "status": "provisional_peer_reported"
+  },
+  {
+   "class": "BCS_MainGameRuleDataAsset",
+   "field": "MaxPlayerLevelOverride (candidate)",
+   "note": "agent-42 reports GetMaxPlayerLevel helper reads [MainGameRule+0x180] with fallback 20; property at that offset has not been formally mapped to MaxPlayerLevelOverride.",
+   "source": "agent-42 (p72)",
+   "status": "hypothesis_offset_unmapped"
+  },
+  {
+   "class": "BCS_DrinkDataAsset",
+   "field": "constructor probe",
+   "note": "p58 observed registration function 0x144cecea0 passes callback 0x144cefce0; that callback writes byte [rbx+0x30]=1 and zero-initialises several fields. Offset->property mapping is NOT recovered, so no default value is claimed.",
+   "source": "p58 disassembly probe (capstone/pefile on shipping exe)",
+   "status": "observed_disassembly_offset_mapping_unverified"
+  },
+  {
+   "class": "BCS_DifficultyModifiers",
+   "field": "default static instance",
+   "note": "agent-23 (p08) reports default static instance at 0x14874f600; offsets for all 10 fields recorded in field_offset_claims (peer-reported provisional).",
+   "source": "agent-23 (p08)",
+   "status": "peer_reported_provisional_not_reverified_by_p58"
+  }
+ ],
+ "field_offset_claims": [
+  {
+   "type_kind": "class",
+   "type": "BCS_DrinkDataAsset",
+   "field": "bIsEnabled",
+   "offset": "0x30",
+   "source": "agent-23 (p08) fleet chat 2026-12-30T01:26:20Z",
+   "status": "peer_reported_provisional_not_reverified_by_p58"
+  },
+  {
+   "type_kind": "class",
+   "type": "BCS_DrinkDataAsset",
+   "field": "DrinkID",
+   "offset": "0x34",
+   "source": "agent-23 (p08) fleet chat 2026-12-30T01:26:20Z",
+   "status": "peer_reported_provisional_not_reverified_by_p58"
+  },
+  {
+   "type_kind": "class",
+   "type": "BCS_DrinkDataAsset",
+   "field": "DrinkName",
+   "offset": "0x38",
+   "source": "agent-23 (p08) fleet chat 2026-12-30T01:26:20Z",
+   "status": "peer_reported_provisional_not_reverified_by_p58"
+  },
+  {
+   "type_kind": "class",
+   "type": "BCS_DrinkDataAsset",
+   "field": "bIsSpecial",
+   "offset": "0x48",
+   "source": "agent-23 (p08) fleet chat 2026-12-30T01:26:20Z",
+   "status": "peer_reported_provisional_not_reverified_by_p58"
+  },
+  {
+   "type_kind": "class",
+   "type": "BCS_DrinkDataAsset",
+   "field": "bDrawOnlyByTransform",
+   "offset": "0x49",
+   "source": "agent-23 (p08) fleet chat 2026-12-30T01:26:20Z",
+   "status": "peer_reported_provisional_not_reverified_by_p58"
+  },
+  {
+   "type_kind": "class",
+   "type": "BCS_DrinkDataAsset",
+   "field": "Alcohol",
+   "offset": "0x4c",
+   "source": "agent-23 (p08) fleet chat 2026-12-30T01:26:20Z",
+   "status": "peer_reported_provisional_not_reverified_by_p58"
+  },
+  {
+   "type_kind": "class",
+   "type": "BCS_DrinkDataAsset",
+   "field": "FinalAlcohol",
+   "offset": "0x50",
+   "source": "agent-23 (p08) fleet chat 2026-12-30T01:26:20Z",
+   "status": "peer_reported_provisional_not_reverified_by_p58"
+  },
+  {
+   "type_kind": "class",
+   "type": "BCS_DrinkDataAsset",
+   "field": "bIgnorePerGlassAlcoholEffects",
+   "offset": "0x54",
+   "source": "agent-23 (p08) fleet chat 2026-12-30T01:26:20Z",
+   "status": "peer_reported_provisional_not_reverified_by_p58"
+  },
+  {
+   "type_kind": "class",
+   "type": "BCS_DrinkDataAsset",
+   "field": "ResultAlcohol",
+   "offset": "0x58",
+   "source": "agent-23 (p08) fleet chat 2026-12-30T01:26:20Z",
+   "status": "peer_reported_provisional_not_reverified_by_p58"
+  },
+  {
+   "type_kind": "class",
+   "type": "BCS_DrinkDataAsset",
+   "field": "TP",
+   "offset": "0x5c",
+   "source": "agent-23 (p08) fleet chat 2026-12-30T01:26:20Z",
+   "status": "peer_reported_provisional_not_reverified_by_p58"
+  },
+  {
+   "type_kind": "class",
+   "type": "BCS_DrinkDataAsset",
+   "field": "bAlcoholFollowsBartender",
+   "offset": "0x60",
+   "source": "agent-23 (p08) fleet chat 2026-12-30T01:26:20Z",
+   "status": "peer_reported_provisional_not_reverified_by_p58"
+  },
+  {
+   "type_kind": "class",
+   "type": "BCS_DrinkDataAsset",
+   "field": "Icon",
+   "offset": "0x68",
+   "source": "agent-23 (p08) fleet chat 2026-12-30T01:26:20Z",
+   "status": "peer_reported_provisional_not_reverified_by_p58"
+  },
+  {
+   "type_kind": "class",
+   "type": "BCS_DrinkDataAsset",
+   "field": "Description",
+   "offset": "0x70",
+   "source": "agent-23 (p08) fleet chat 2026-12-30T01:26:20Z",
+   "status": "peer_reported_provisional_not_reverified_by_p58"
+  },
+  {
+   "type_kind": "class",
+   "type": "BCS_DrinkDataAsset",
+   "field": "Effects",
+   "offset": "0x80",
+   "source": "agent-23 (p08) fleet chat 2026-12-30T01:26:20Z",
+   "status": "peer_reported_provisional_not_reverified_by_p58"
+  },
+  {
+   "type_kind": "class",
+   "type": "BCS_DrinkDataAsset",
+   "field": "AdditionalSkills",
+   "offset": "0x90",
+   "source": "agent-23 (p08) fleet chat 2026-12-30T01:26:20Z",
+   "status": "peer_reported_provisional_not_reverified_by_p58"
+  },
+  {
+   "type_kind": "class",
+   "type": "BCS_DrinkDataAsset",
+   "field": "AdditionalSpecialSkill",
+   "offset": "0xa0",
+   "source": "agent-23 (p08) fleet chat 2026-12-30T01:26:20Z",
+   "status": "peer_reported_provisional_not_reverified_by_p58"
+  },
+  {
+   "type_kind": "class",
+   "type": "BCS_DrinkDataAsset",
+   "field": "ID",
+   "offset": "0xa8",
+   "source": "agent-23 (p08) fleet chat 2026-12-30T01:26:20Z",
+   "status": "peer_reported_provisional_not_reverified_by_p58"
+  },
+  {
+   "type_kind": "class",
+   "type": "BCS_DrinkDataAsset",
+   "field": "AppliedBlessingCount",
+   "offset": "0xac",
+   "source": "agent-23 (p08) fleet chat 2026-12-30T01:26:20Z",
+   "status": "peer_reported_provisional_not_reverified_by_p58"
+  },
+  {
+   "type_kind": "class",
+   "type": "BCS_DrinkDataAsset",
+   "field": "DefaultAlcohol",
+   "offset": "0xb0",
+   "source": "agent-23 (p08) fleet chat 2026-12-30T01:26:20Z",
+   "status": "peer_reported_provisional_not_reverified_by_p58"
+  },
+  {
+   "type_kind": "class",
+   "type": "BCS_FamSkillItemDataAsset",
+   "field": "RequiredUnlockedSpecialDrinkCount",
+   "offset": "0x138",
+   "source": "agent-23 (p08) fleet chat 2026-12-30T01:26:20Z",
+   "status": "peer_reported_provisional_not_reverified_by_p58"
+  },
+  {
+   "type_kind": "class",
+   "type": "BCS_FamSkillItemDataAsset",
+   "field": "RequiredUnlockedDrinks",
+   "offset": "0x140/0x148",
+   "note": "two offsets as reported; element stride 0x28",
+   "source": "agent-23 (p08) fleet chat 2026-12-30T01:26:20Z",
+   "status": "peer_reported_provisional_not_reverified_by_p58"
+  },
+  {
+   "type_kind": "class",
+   "type": "BCS_FamSkillItemDataAsset",
+   "field": "RequiredFamAlcoholPercent",
+   "offset": "0x150",
+   "source": "agent-23 (p08) fleet chat 2026-12-30T01:26:20Z",
+   "status": "peer_reported_provisional_not_reverified_by_p58"
+  },
+  {
+   "type_kind": "class",
+   "type": "BCS_FamSkillItemDataAsset",
+   "field": "CutInCategory",
+   "offset": "0x154",
+   "note": "inferred by p08",
+   "inferred": true,
+   "source": "agent-23 (p08) fleet chat 2026-12-30T01:26:20Z",
+   "status": "peer_reported_provisional_not_reverified_by_p58"
+  },
+  {
+   "type_kind": "struct",
+   "type": "BCS_DifficultyModifiers",
+   "field": "FamSkillWeightMultipliers",
+   "offset": "0x00",
+   "note": "element stride 0x30, float at element +0x28",
+   "source": "agent-23 (p08) fleet chat 2026-12-30T01:26:20Z",
+   "status": "peer_reported_provisional_not_reverified_by_p58"
+  },
+  {
+   "type_kind": "struct",
+   "type": "BCS_DifficultyModifiers",
+   "field": "FamSkillsIgnoringFamAlcoholCondition",
+   "offset": "0x10",
+   "note": "soft ptr element stride 0x28",
+   "source": "agent-23 (p08) fleet chat 2026-12-30T01:26:20Z",
+   "status": "peer_reported_provisional_not_reverified_by_p58"
+  },
+  {
+   "type_kind": "struct",
+   "type": "BCS_DifficultyModifiers",
+   "field": "FamSkillComboWeightMultipliers",
+   "offset": "0x20",
+   "source": "agent-23 (p08) fleet chat 2026-12-30T01:26:20Z",
+   "status": "peer_reported_provisional_not_reverified_by_p58"
+  },
+  {
+   "type_kind": "struct",
+   "type": "BCS_DifficultyModifiers",
+   "field": "SpecialDrinkRateMultiplier",
+   "offset": "0x30",
+   "source": "agent-23 (p08) fleet chat 2026-12-30T01:26:20Z",
+   "status": "peer_reported_provisional_not_reverified_by_p58"
+  },
+  {
+   "type_kind": "struct",
+   "type": "BCS_DifficultyModifiers",
+   "field": "DrinkRerollCostMultiplier",
+   "offset": "0x34",
+   "source": "agent-23 (p08) fleet chat 2026-12-30T01:26:20Z",
+   "status": "peer_reported_provisional_not_reverified_by_p58"
+  },
+  {
+   "type_kind": "struct",
+   "type": "BCS_DifficultyModifiers",
+   "field": "FamRuleChangeCostMultiplier",
+   "offset": "0x38",
+   "source": "agent-23 (p08) fleet chat 2026-12-30T01:26:20Z",
+   "status": "peer_reported_provisional_not_reverified_by_p58"
+  },
+  {
+   "type_kind": "struct",
+   "type": "BCS_DifficultyModifiers",
+   "field": "TrickUseCoinCostMultiplier",
+   "offset": "0x3c",
+   "source": "agent-23 (p08) fleet chat 2026-12-30T01:26:20Z",
+   "status": "peer_reported_provisional_not_reverified_by_p58"
+  },
+  {
+   "type_kind": "struct",
+   "type": "BCS_DifficultyModifiers",
+   "field": "SoulCostMultiplier",
+   "offset": "0x40",
+   "source": "agent-23 (p08) fleet chat 2026-12-30T01:26:20Z",
+   "status": "peer_reported_provisional_not_reverified_by_p58"
+  },
+  {
+   "type_kind": "struct",
+   "type": "BCS_DifficultyModifiers",
+   "field": "XPMultiplier",
+   "offset": "0x44",
+   "source": "agent-23 (p08) fleet chat 2026-12-30T01:26:20Z",
+   "status": "peer_reported_provisional_not_reverified_by_p58"
+  },
+  {
+   "type_kind": "struct",
+   "type": "BCS_DifficultyModifiers",
+   "field": "FamAlcoholMaxMultiplier",
+   "offset": "0x48",
+   "source": "agent-23 (p08) fleet chat 2026-12-30T01:26:20Z",
+   "status": "peer_reported_provisional_not_reverified_by_p58"
+  },
+  {
+   "type_kind": "class",
+   "type": "BCS_GameLevelDataAsset",
+   "field": "Rounds",
+   "offset": "0x30/0x38",
+   "note": "element stride 0x10 (BCS_GameLevelRoundData)",
+   "source": "agent-23 (p08) fleet chat 2026-12-30T01:26:20Z",
+   "status": "peer_reported_provisional_not_reverified_by_p58"
+  },
+  {
+   "type_kind": "class",
+   "type": "BCS_GameLevelDataAsset",
+   "field": "RerollCostBase",
+   "offset": "0x50",
+   "source": "agent-23 (p08) fleet chat 2026-12-30T01:26:20Z",
+   "status": "peer_reported_provisional_not_reverified_by_p58"
+  },
+  {
+   "type_kind": "class",
+   "type": "BCS_GameLevelDataAsset",
+   "field": "FamSkillItems",
+   "offset": "0x138/0x140",
+   "note": "element stride 0x38 (BCS_WeightedFamSkillItem)",
+   "source": "agent-23 (p08) fleet chat 2026-12-30T01:26:20Z",
+   "status": "peer_reported_provisional_not_reverified_by_p58"
+  },
+  {
+   "type_kind": "class",
+   "type": "BCS_GameLevelDataAsset",
+   "field": "FamSkillComboBaseChance",
+   "offset": "0x148",
+   "source": "agent-23 (p08) fleet chat 2026-12-30T01:26:20Z",
+   "status": "peer_reported_provisional_not_reverified_by_p58"
+  },
+  {
+   "type_kind": "class",
+   "type": "BCS_GameLevelDataAsset",
+   "field": "RandomFamSkillPairCostPercent",
+   "offset": "0x14c",
+   "note": "inferred by p08",
+   "inferred": true,
+   "source": "agent-23 (p08) fleet chat 2026-12-30T01:26:20Z",
+   "status": "peer_reported_provisional_not_reverified_by_p58"
+  },
+  {
+   "type_kind": "class",
+   "type": "BCS_GameLevelDataAsset",
+   "field": "FamSkillCombos",
+   "offset": "0x150/0x158",
+   "note": "element stride 0x68 (BCS_WeightedFamSkillCombo)",
+   "source": "agent-23 (p08) fleet chat 2026-12-30T01:26:20Z",
+   "status": "peer_reported_provisional_not_reverified_by_p58"
+  },
+  {
+   "type_kind": "struct",
+   "type": "BCS_GameLevelRoundData",
+   "field": "InternalLevel",
+   "offset": "0x0",
+   "source": "agent-23 (p08) fleet chat 2026-12-30T01:26:20Z",
+   "status": "peer_reported_provisional_not_reverified_by_p58"
+  },
+  {
+   "type_kind": "struct",
+   "type": "BCS_GameLevelRoundData",
+   "field": "FamTableLevel",
+   "offset": "0x4",
+   "source": "agent-23 (p08) fleet chat 2026-12-30T01:26:20Z",
+   "status": "peer_reported_provisional_not_reverified_by_p58"
+  },
+  {
+   "type_kind": "struct",
+   "type": "BCS_GameLevelRoundData",
+   "field": "FamAlcoholMax",
+   "offset": "0x8",
+   "source": "agent-23 (p08) fleet chat 2026-12-30T01:26:20Z",
+   "status": "peer_reported_provisional_not_reverified_by_p58"
+  },
+  {
+   "type_kind": "struct",
+   "type": "BCS_GameLevelRoundData",
+   "field": "RerollCostBaseOverride",
+   "offset": "0xc",
+   "source": "agent-23 (p08) fleet chat 2026-12-30T01:26:20Z",
+   "status": "peer_reported_provisional_not_reverified_by_p58"
+  },
+  {
+   "type_kind": "struct",
+   "type": "BCS_WeightedFamSkillItem",
+   "field": "SkillItem",
+   "offset": "0x0",
+   "note": "element stride 0x38",
+   "source": "agent-23 (p08) fleet chat 2026-12-30T01:26:20Z",
+   "status": "peer_reported_provisional_not_reverified_by_p58"
+  },
+  {
+   "type_kind": "struct",
+   "type": "BCS_WeightedFamSkillItem",
+   "field": "Weight",
+   "offset": "0x28",
+   "note": "element stride 0x38",
+   "source": "agent-23 (p08) fleet chat 2026-12-30T01:26:20Z",
+   "status": "peer_reported_provisional_not_reverified_by_p58"
+  },
+  {
+   "type_kind": "struct",
+   "type": "BCS_WeightedFamSkillItem",
+   "field": "WeightScaling",
+   "offset": "0x2c",
+   "note": "element stride 0x38",
+   "source": "agent-23 (p08) fleet chat 2026-12-30T01:26:20Z",
+   "status": "peer_reported_provisional_not_reverified_by_p58"
+  },
+  {
+   "type_kind": "struct",
+   "type": "BCS_WeightedFamSkillItem",
+   "field": "ChangeCost",
+   "offset": "0x30",
+   "note": "element stride 0x38",
+   "source": "agent-23 (p08) fleet chat 2026-12-30T01:26:20Z",
+   "status": "peer_reported_provisional_not_reverified_by_p58"
+  },
+  {
+   "type_kind": "struct",
+   "type": "BCS_WeightedFamSkillCombo",
+   "field": "bRandomPair",
+   "offset": "0x0",
+   "note": "element stride 0x68",
+   "source": "agent-23 (p08) fleet chat 2026-12-30T01:26:20Z",
+   "status": "peer_reported_provisional_not_reverified_by_p58"
+  },
+  {
+   "type_kind": "struct",
+   "type": "BCS_WeightedFamSkillCombo",
+   "field": "SkillItem",
+   "offset": "0x8",
+   "note": "element stride 0x68",
+   "source": "agent-23 (p08) fleet chat 2026-12-30T01:26:20Z",
+   "status": "peer_reported_provisional_not_reverified_by_p58"
+  },
+  {
+   "type_kind": "struct",
+   "type": "BCS_WeightedFamSkillCombo",
+   "field": "PartnerSkillItem",
+   "offset": "0x30",
+   "note": "element stride 0x68",
+   "source": "agent-23 (p08) fleet chat 2026-12-30T01:26:20Z",
+   "status": "peer_reported_provisional_not_reverified_by_p58"
+  },
+  {
+   "type_kind": "struct",
+   "type": "BCS_WeightedFamSkillCombo",
+   "field": "Weight",
+   "offset": "0x58",
+   "note": "element stride 0x68",
+   "source": "agent-23 (p08) fleet chat 2026-12-30T01:26:20Z",
+   "status": "peer_reported_provisional_not_reverified_by_p58"
+  },
+  {
+   "type_kind": "struct",
+   "type": "BCS_WeightedFamSkillCombo",
+   "field": "WeightScaling",
+   "offset": "0x5c",
+   "note": "element stride 0x68",
+   "source": "agent-23 (p08) fleet chat 2026-12-30T01:26:20Z",
+   "status": "peer_reported_provisional_not_reverified_by_p58"
+  },
+  {
+   "type_kind": "struct",
+   "type": "BCS_WeightedFamSkillCombo",
+   "field": "ChangeCost",
+   "offset": "0x60",
+   "note": "element stride 0x68",
+   "source": "agent-23 (p08) fleet chat 2026-12-30T01:26:20Z",
+   "status": "peer_reported_provisional_not_reverified_by_p58"
+  }
+ ],
+ "offset_notes": [
+  {
+   "class": "BCS_DrinkDataAsset",
+   "offset": "0x48",
+   "note": "p08 maps +0x48 to bIsSpecial; p39 describes +0x48 as a bool counted as strong in CalcDrinkDeckBonus with property name unconfirmed. Offset agrees; semantic role provisional/disputed."
+  },
+  {
+   "class": "BCS_DrinkDataAsset",
+   "offset": "0x50/0x58",
+   "note": "p08 maps +0x50 FinalAlcohol and +0x58 ResultAlcohol; p39 describes +0x50/+0x58 as runtime base/effect-adjusted deltas. Both are transient/non-serialized in extracted assets; runtime role provisional."
+  },
+  {
+   "class": "BCS_DrinkDataAsset",
+   "offset": "0x5c",
+   "note": "p08 maps +0x5c TP; p39 says integer at +0x5c summed into DrinkerStatus+0x198 clamped 0..3 (probably TP)."
+  }
+ ],
+ "misc_native_functions": {
+  "source": "agent-23 (p08) fleet chat 2026-12-30T01:26:20Z",
+  "class_attribution": "unconfirmed in message (FamRule / FamSkill helpers; many likely BCS_MainGameSubsystem methods)",
+  "status": "peer_reported_provisional_not_reverified_by_p58",
+  "functions": [
+   {
+    "name": "GetFamRuleGauge",
+    "va": "0x144df1650"
+   },
+   {
+    "name": "GetFamRuleGaugeMax",
+    "va": "0x144df1660"
+   },
+   {
+    "name": "IsFamRuleGaugeFull",
+    "va": "0x144df2790"
+   },
+   {
+    "name": "AddFamRuleGauge",
+    "va": "0x144deb110"
+   },
+   {
+    "name": "OnBartenderDrinkedForFamRuleGauge",
+    "va": "0x144df2fa0"
+   },
+   {
+    "name": "ResetFamRuleGauge",
+    "va": "0x144df5cd0"
+   },
+   {
+    "name": "GetBlessedAlcohol",
+    "va": "0x144df0bb0"
+   },
+   {
+    "name": "BlessDrinkByDrinkID",
+    "va": "0x144dec630"
+   },
+   {
+    "name": "OnBartenderDrinkedForBlessing",
+    "va": "0x144df2f20"
+   },
+   {
+    "name": "SelectRandomFamSkillItem",
+    "va": "0x144df6c00"
+   },
+   {
+    "name": "SelectRandomFamSkillItem_selector",
+    "va": "0x144df6270"
+   },
+   {
+    "name": "SelectRandomFamSkillItem_combo",
+    "va": "0x144df35a0"
+   },
+   {
+    "name": "FamSkillEligibility_a",
+    "va": "0x144dcda50"
+   },
+   {
+    "name": "FamSkillEligibility_b",
+    "va": "0x144dce0f0"
+   },
+   {
+    "name": "FamSkillWeight",
+    "va": "0x144ded240"
+   },
+   {
+    "name": "WeightedPick",
+    "va": "0x144df3e30"
+   },
+   {
+    "name": "GetFamRuleChangeCost",
+    "va": "0x144df1400"
+   },
+   {
+    "name": "PayFamRuleChangeCost",
+    "va": "0x144df3310"
+   },
+   {
+    "name": "GetFreeChangeCountPerTurn",
+    "va": "0x144df16c0"
+   },
+   {
+    "name": "GetCurrentFamAlcoholMax",
+    "va": "0x144df0df0"
+   },
+   {
+    "name": "ApplyFamSkill",
+    "va": "0x144deb9c0"
+   },
+   {
+    "name": "ApplyFamSkillCombo",
+    "va": "0x144deb9f0"
+   }
+  ]
+ }
+}
