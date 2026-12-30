@@ -213,6 +213,34 @@ Passing relevant tests include `r06_renderer_unresolved_resource_brushes_and_tex
 sprite/material/ProgressBar real-renderer tests, and the updated overkill-bonus real
 renderer test. `git diff --check` is clean.
 
+### Integration check with agent-29
+
+Merged `origin/agent-37/help-p90` (`cac38f3`) onto `origin/agent-29/help-p90`
+(`a22691d2`) in a detached verification worktree (`C:\dgps4-a37\wt-a37-p90-verify`,
+merge `9807e38`): clean merge, 17 files changed, no conflicts (includes agent-29's
+`d72ba772` 5x7 comment fix and agent-32/29 changes).
+
+```text
+cmake -S src/ui -B C:\dgps4-a37\build-a37-verify -G Ninja -DCMAKE_BUILD_TYPE=Release \
+  -DCMAKE_CXX_COMPILER=C:/mingw64/bin/g++.exe \
+  -DCMAKE_MAKE_PROGRAM=C:/ProgramData/Chocolatey/bin/ninja.exe
+cmake --build C:\dgps4-a37\build-a37-verify -j 8
+# [98/98] Linking CXX executable bin\dg_ui_tests.exe
+dg_ui_tests: passed=114 failed=0 skipped=0 total=114
+ctest --output-on-failure
+# 100% tests passed, 0 tests failed out of 6
+python tools\ci\check_wave5_no_placeholders.py --root . --strict
+# Summary: status=FAIL blockers=3 warnings=0 findings=3 rules_triggered=2/10
+#   files_scanned=273 strict=True
+# [OK] W5-UI-PLACEHOLDER-BLOCKS 0; [OK] W5-UI-5X7-FALLBACK 0
+# remaining 3 only in owner PS4 files: src/main.cpp:139,
+#   src/ps4_app/ps4_runtime_ports.cpp:479 and :1
+```
+
+This confirms the slice composes cleanly with agent-29 and leaves only the 3
+owner-PS4 findings (not edited here); once owner a12's PS4 slice lands, strict
+should reach 0 findings.
+
 ### Demos
 
 ```powershell
