@@ -1,7 +1,9 @@
 #include "gameplay/rules/rules.h"
 
+#include <algorithm>
 #include <cmath>
 #include <cstddef>
+#include <cstdint>
 
 namespace dg::gameplay::rules {
 
@@ -328,21 +330,48 @@ double fam_combo_weight_multiplier(const MainGameRuleData& rule,
     return multiplier;
 }
 
-std::optional<double> fam_combo_effective_weight(const MainGameRuleData& rule,
-                                                 const FamSkillCombo& combo,
-                                                 bool hard_mode) {
-    if (combo.weight_scaling != data::WeightScaling::None) {
-        return std::nullopt; // FamAlcoholHalfDouble formula unresolved.
+// Recovered from native WeightScaling 0x144ded240 (p08). The mode byte is
+// masked with 0xFF and the intermediate ratio is computed in float32.
+double fam_weight_scaling_multiplier(data::WeightScaling scaling,
+                                     int fam_alcohol, int fam_alcohol_max) {
+    const int mode = static_cast<int>(
+        static_cast<std::uint8_t>(static_cast<unsigned int>(scaling)));
+    if (mode == 0) {
+        return 1.0;
     }
-    return combo.weight * fam_combo_weight_multiplier(rule, combo, hard_mode);
+    if (mode == 1) {
+        if (fam_alcohol_max <= 0) {
+            return 0.0;
+        }
+        const float ratio =
+            static_cast<float>(fam_alcohol) / static_cast<float>(fam_alcohol_max);
+        return static_cast<double>(std::min(std::max(ratio, 0.0f), 1.0f));
+    }
+    if (mode == 2) {
+        if (fam_alcohol_max <= 0) {
+            return 1.0;
+        }
+        return static_cast<std::int64_t>(fam_alcohol) * 2 >= fam_alcohol_max
+                   ? 2.0
+                   : 1.0;
+    }
+    return 1.0;
 }
 
-std::optional<double> fam_skill_entry_effective_weight(
-    const data::FamSkillEntry& entry) {
-    if (entry.weight_scaling != data::WeightScaling::None) {
-        return std::nullopt; // FamAlcoholHalfDouble formula unresolved.
-    }
-    return entry.weight;
+double fam_combo_effective_weight(const MainGameRuleData& rule,
+                                  const FamSkillCombo& combo, bool hard_mode,
+                                  int fam_alcohol, int fam_alcohol_max) {
+    return combo.weight *
+           fam_weight_scaling_multiplier(combo.weight_scaling, fam_alcohol,
+                                         fam_alcohol_max) *
+           fam_combo_weight_multiplier(rule, combo, hard_mode);
+}
+
+double fam_skill_entry_effective_weight(const data::FamSkillEntry& entry,
+                                        int fam_alcohol, int fam_alcohol_max) {
+    return entry.weight *
+           fam_weight_scaling_multiplier(entry.weight_scaling, fam_alcohol,
+                                         fam_alcohol_max);
 }
 
 // ---------------------------------------------------------------------------

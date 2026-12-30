@@ -230,19 +230,30 @@ double fam_combo_weight_multiplier(const MainGameRuleData& rule,
                                    const FamSkillCombo& combo,
                                    bool hard_mode);
 
-// [hypothesis] Effective combo weight = Weight * fam_combo_weight_multiplier.
-// WeightScaling::FamAlcoholHalfDouble (skill 0014 and 3 combos per level in
-// levels 03-05) is [unresolved]: the formula is not in the extracted data, so
-// this returns nullopt instead of guessing when that scaling is present.
-std::optional<double> fam_combo_effective_weight(const MainGameRuleData& rule,
-                                                 const FamSkillCombo& combo,
-                                                 bool hard_mode);
+// [confirmed] Fam skill WeightScaling, recovered from native 0x144ded240
+// (p08 analysis/gameplay/fam_runtime_recovered.json):
+//   mode 0 -> 1.0f
+//   mode 1 -> clamp(f32(fam_alcohol) / f32(fam_alcohol_max), 0, 1); 0.0f when
+//             fam_alcohol_max <= 0
+//   mode 2 -> 2.0f when int64(fam_alcohol) * 2 >= fam_alcohol_max and
+//             fam_alcohol_max > 0, else 1.0f
+//   other  -> 1.0f
+// The returned value is the native float32 scale widened to double.
+double fam_weight_scaling_multiplier(data::WeightScaling scaling,
+                                     int fam_alcohol, int fam_alcohol_max);
 
-// [unresolved] FamSkillEntry.WeightScaling::FamAlcoholHalfDouble appears on
-// skill 0014 in levels 03-05. Returns Weight when scaling is None, nullopt
-// when scaling is FamAlcoholHalfDouble.
-std::optional<double> fam_skill_entry_effective_weight(
-    const data::FamSkillEntry& entry);
+// [confirmed] Effective combo weight = Weight * WeightScaling(0x144ded240) *
+// fam_combo_weight_multiplier (hard-mode FamSkillComboWeightMultipliers).
+// WeightScaling::FamAlcoholHalfDouble appears on combo entries in levels 03-05
+// and on single skill 0014; callers supply the live Fam alcohol/max context.
+double fam_combo_effective_weight(const MainGameRuleData& rule,
+                                  const FamSkillCombo& combo, bool hard_mode,
+                                  int fam_alcohol, int fam_alcohol_max);
+
+// [confirmed] Effective single Fam skill entry weight =
+// Weight * WeightScaling(0x144ded240).
+double fam_skill_entry_effective_weight(const data::FamSkillEntry& entry,
+                                        int fam_alcohol, int fam_alcohol_max);
 
 // ---------------------------------------------------------------------------
 // Game levels: rounds, reroll cost, BGM, advance condition, key items
