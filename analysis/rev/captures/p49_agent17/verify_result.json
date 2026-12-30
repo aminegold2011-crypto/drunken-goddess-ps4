@@ -1,0 +1,23 @@
+{
+  "schema": "dgps4.agent17.p49_verify_result/1",
+  "ok": true,
+  "problems": [],
+  "checks": {
+    "trace_records": 1606,
+    "trace_seq_contiguous": true,
+    "exe_sha256_ok": true,
+    "stages_trace_verified": 82,
+    "stages_total": 82,
+    "b64_ok": 19,
+    "b64_total": 19,
+    "golden_remeasured": 13,
+    "extension_anchors_ok": 11,
+    "extension_anchors_required": 11,
+    "extension_anchors_total": 13,
+    "pending_anchors": [
+      "search_talk_page4",
+      "search_bar_choose"
+    ]
+  },
+  "manifest_sha256": "406c87ad8e3c230c1864dac02640b88805ed4ffb6369f0043522a7bcc4fde54d"
+}
