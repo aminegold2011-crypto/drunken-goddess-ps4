@@ -36,6 +36,7 @@ add_executable(dg_event_runtime_tests
   test_event_router.cpp
   test_event_runtime_vm.cpp
   test_event_host_harness.cpp
+  test_recovered_bcs_handlers.cpp
 )
 target_include_directories(dg_event_runtime_tests PRIVATE
   "${CMAKE_CURRENT_SOURCE_DIR}/..")
@@ -60,4 +61,6 @@ if(TARGET dg_eventscript_harness)
            COMMAND dg_eventscript_harness
                    --out "${CMAKE_CURRENT_BINARY_DIR}/eventscript_trace.jsonl")
 endif()
+add_test(NAME event_runtime.recovered_bcs
+         COMMAND dg_event_runtime_tests "--filter=event_bcs_recovered")
 add_test(NAME dg_event_runtime_tests.all COMMAND dg_event_runtime_tests)
