@@ -1,0 +1,120 @@
+{
+  "task": "tam02",
+  "agent": "agent-45",
+  "role": "helper",
+  "status": "partial-wip",
+  "slice": "ArinHonorific, ArinIdleTalk, OrderMenuBuilder (+ 11 more in progress)",
+  "branch": "agent-45/help-tam02",
+  "baseline": {
+    "run_id": 52768422933,
+    "artifacts": {
+      "taming-unity-export": 18249570915,
+      "taming-scripts": 18248389564
+    },
+    "recovered_assembly": {
+      "Assembly-CSharp.dll": 3724800,
+      "sha256": "2b28d3016b0c2fdfa91c6be8b4d6a93bd07c0222724f1fc929c0a7995c6c3f8d",
+      "cpp2il_version": "1.0.11"
+    },
+    "baseline_compile": {
+      "description": "owner tree (raw export 388 files + owner wip_partial + owner overrides)",
+      "errors": 16412,
+      "files_with_errors": 265
+    }
+  },
+  "files": [
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/ArinIdleTalk.cs",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/ArinIdleTalk.cs",
+      "action": "replace",
+      "bytes": 8681,
+      "sha256": "b646b96d5e92204024f03872e77408d7d6e038e512f4712f7e686e387845025a",
+      "source_basis": "Recovered IL from Cpp2IL 1.0.11 Assembly-CSharp.dll (sha256 2b28d301...) plus owner wip_partial context; rewritten to remove Cpp2IL artifacts.",
+      "raw_baseline": {
+        "path": "ExportedProject/Assets/Scripts/Assembly-CSharp/ArinIdleTalk.cs",
+        "bytes": 8784,
+        "sha256": "c23c3e8396feb9e0a14d7a5586db4b997992bd371dd62d9fce372d79a80515a7",
+        "recovery_markers": {
+          "dummy_class": 0,
+          "il_warn": 5,
+          "method_not_found": 11,
+          "note_decompiler_issue": 18,
+          "throw_null": 0
+        }
+      },
+      "override_recovery_markers": {
+        "dummy_class": 0,
+        "il_warn": 5,
+        "method_not_found": 11,
+        "note_decompiler_issue": 18,
+        "throw_null": 2
+      },
+      "compile": {
+        "errors_before": 2,
+        "errors_after": 0
+      }
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/ArinHonorific.cs",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/ArinHonorific.cs",
+      "action": "replace",
+      "bytes": 2868,
+      "sha256": "f84a8a36de6cf84eea439d3de508087397bb450260627ff9f9dc4c203a4a26b3",
+      "source_basis": "Recovered IL from Cpp2IL 1.0.11 Assembly-CSharp.dll (sha256 2b28d301...) plus owner wip_partial context; rewritten to remove Cpp2IL artifacts.",
+      "raw_baseline": {
+        "path": "ExportedProject/Assets/Scripts/Assembly-CSharp/ArinHonorific.cs",
+        "bytes": 7452,
+        "sha256": "ebf63da7af3e797880f9cf8724c888144761fc88453d04ec3dc0582d4b27e21d",
+        "recovery_markers": {
+          "dummy_class": 0,
+          "il_warn": 18,
+          "method_not_found": 4,
+          "note_decompiler_issue": 6,
+          "throw_null": 0
+        }
+      },
+      "override_recovery_markers": {
+        "dummy_class": 0,
+        "il_warn": 0,
+        "method_not_found": 0,
+        "note_decompiler_issue": 0,
+        "throw_null": 0
+      },
+      "compile": {
+        "errors_before": 14,
+        "errors_after": 0
+      }
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/OrderMenuBuilder.cs",
+      "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Controllers/OrderMenuBuilder.cs",
+      "action": "replace",
+      "bytes": 13510,
+      "sha256": "06acf17a68e03d3634c64ce259b56dc93ffcfba74d589ba2a8f1779b3d4b95f6",
+      "source_basis": "Recovered IL from Cpp2IL 1.0.11 Assembly-CSharp.dll (sha256 2b28d301...) plus owner wip_partial context; rewritten to remove Cpp2IL artifacts.",
+      "raw_baseline": {
+        "path": "ExportedProject/Assets/Scripts/Assembly-CSharp/Reception/Controllers/OrderMenuBuilder.cs",
+        "bytes": 13752,
+        "sha256": "1495d52137821291ee9bd46291bc059d406bee82c5bf8fca15a411e8f3947ab6",
+        "recovery_markers": {
+          "dummy_class": 0,
+          "il_warn": 13,
+          "method_not_found": 0,
+          "note_decompiler_issue": 16,
+          "throw_null": 0
+        }
+      },
+      "override_recovery_markers": {
+        "dummy_class": 0,
+        "il_warn": 13,
+        "method_not_found": 0,
+        "note_decompiler_issue": 16,
+        "throw_null": 2
+      },
+      "compile": {
+        "errors_before": 3,
+        "errors_after": 0
+      }
+    }
+  ]
+}
