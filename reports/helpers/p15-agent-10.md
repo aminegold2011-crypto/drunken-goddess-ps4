@@ -161,10 +161,17 @@ Vector breakdown (all 110 pass): `compare_op` 16, `fam_skill_gate` 16,
 `fam_alcohol_state_condition` 6, `snapshot_clear` 4, `halve_activate` 3,
 `halve_snapshot_consumer` 2, `trunc_div2` 1, `combined_runtime_copy` 1.
 
-Failures / limits observed: none in the probe or tests. The repository-wide
-`tools/ci/validate_repo.py --quick` run was started but is very slow on this
-branch and is not part of this slice's gate (no shared/owner files changed).
-No live game breakpoint or Play-In-The-Middle trace was run.
+Repository-wide gate run for context: `python tools\ci\validate_repo.py --quick`
+=> `Summary: 28 passed, 1 failed, 10 skipped (39 checks, 285.0s) RESULT: FAIL`.
+The single failure is pre-existing and unrelated to this slice:
+`repo-hygiene-tests` (`tools/ci/test_audit_repo.py`) fails only
+`test_cli_working_tree_clean` with `AssertionError: 225 != 140`
+(`board/tasks.json` now has 225 tasks after wave-5 `p01`-`p84` were added,
+while the stale test pins 140); `repo-hygiene-audit`, `bar-state-machine`
+validator (870 checks/0 failures), `gen_bar_rules_data.py --check` and
+`verify_bar_rules_recovered.py --check` (24 units 6/14/4, 442 vectors) all
+pass. Failures / limits observed in this slice's own gate: none. No live game
+breakpoint or Play-In-The-Middle trace was run.
 
 ## Handoff / Next steps
 
