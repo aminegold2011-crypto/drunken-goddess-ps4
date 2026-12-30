@@ -1,0 +1,3680 @@
+{
+  "schema": "dgps4.b20.token_evidence.v1",
+  "task": "b20",
+  "title": "Runtime save fields determined from b08 transient tokens (r04 follow-up)",
+  "generated_at": "2026-12-29",
+  "source_policy": "Clean-room analysis of the original Windows Steam build only (C:\\dgps4-cache\\original); no iOS-port artifacts were read; originals are not committed.",
+  "original_artifacts": {
+    "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "utoc_sha256": "6a4290fe24af158daa1630ae76bb4a34b855ae01df088b4e911c7aec40ba89e0",
+    "pak_sha256": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb"
+  },
+  "evidence_sources": {
+    "native_reflection": {
+      "tool": "tools/gameplay/state_probe (dotnet, CUE4Parse Usmap) --dump-mappings",
+      "command": "dotnet run --project tools/gameplay/state_probe -c Release -- --dump-mappings \"<regex>\"",
+      "mappings_types": 11593,
+      "mappings_enums": 2079,
+      "source": "usmap generated from shipping exe payload; native UPROPERTY owner/type facts (no function bodies decompiled)",
+      "classes_checked": 11
+    },
+    "blueprint_kismet": {
+      "tool": "tools/gameplay/state_probe asset/kismet probe",
+      "scope": "267 Bacchus Blueprint packages probed, 267 loaded, 0 failed",
+      "counts": "occurrence counts are substring counts in serialized probe JSON per asset; BP accessor names listed separately where relevant"
+    },
+    "event_scripts_decoded": "analysis/gameplay/event_scripts_decoded.json (BCS_ChobiCondition classes and event script exports)",
+    "state_machine": "analysis/gameplay/state_machine.json",
+    "data_assets": "analysis/gameplay/data_assets.json",
+    "save_schema_b08": "analysis/gameplay/save_schema.json (b08 baseline; 33 confirmed SaveGame fields + 39 hypothesized transient/runtime tokens; offsets re-verified byte-for-byte against the shipping exe)"
+  },
+  "classification_legend": {
+    "required": "Token is a native BCS_SaveGame UPROPERTY or a runtime mirror of a persisted BCS_SaveGame field; the clean-room profile must store the corresponding value (existing field or new schema v2 field).",
+    "not required": "Token is runtime transient, cache, derived value, rule/data-asset config, UI/settings flag, or transient per-win/per-turn state with no BCS_SaveGame backing field; clean-room runtime recomputes/resets it.",
+    "unknown": "Genuinely unresolved after reflection and consumer checks (none in this task)."
+  },
+  "summary": {
+    "total_tokens": 39,
+    "required": 17,
+    "not_required": 22,
+    "unknown": 0,
+    "required_direct_savegame_properties": 7,
+    "required_runtime_mirrors": 10,
+    "required_covered_by_existing_r04_fields": 8,
+    "required_needing_new_or_extended_fields": 9,
+    "new_profile_save_fields": 8,
+    "profile_schema_version_before": 1,
+    "profile_schema_version_after": 2,
+    "migration": "profile v1->v2 deterministic migration fills the 8 new fields with documented defaults; all existing fields preserved",
+    "direct_savegame_properties": [
+      "bHasWonAgainstFam",
+      "bBarDrinkBonusPending",
+      "bFamRoomMorningTalkPending",
+      "LevelWinCount",
+      "SkillItemRanks",
+      "SeenSkillRanks",
+      "bFamInRoom"
+    ],
+    "runtime_mirrors": [
+      "CurrentCoins",
+      "CurrentPlayerLevel",
+      "CurrentTotalXP",
+      "CurrentLevelWinCount",
+      "CurrentGameLevel",
+      "CurrentRunAlcoholConsumed",
+      "ClearedRound",
+      "CurrentEachRoundWinCounts",
+      "SearchAssignments",
+      "CurrentSkillItems"
+    ],
+    "not_required_tokens": [
+      "WasTrickAfterCheerScriptPlayedThisTurn",
+      "WasTrickUsedThisRound",
+      "FirstUsedTrickSkillItemID",
+      "OneNightEndingCount",
+      "KeyItems",
+      "KeyItemCache",
+      "InternalLevel",
+      "FamTableLevel",
+      "LevelRoundIndex",
+      "SkillItemCache",
+      "DrinkCache",
+      "SoulCache",
+      "KeyItemsReturnedThisWin",
+      "KeyItemsSpitThisWin",
+      "UnlockedSkillItems",
+      "RetiredSkillItems",
+      "CurrentSoulCapacity",
+      "CurrentSoulVariety",
+      "bWonCoinFlip",
+      "CurrentTurn",
+      "bLevelAdvancedOnThisStart",
+      "bChooseBorderlessResolution"
+    ],
+    "existing_r04_fields_covering_required_tokens": [
+      {
+        "token": "CurrentCoins",
+        "existing_profile_field": "coins",
+        "json_key": "coins"
+      },
+      {
+        "token": "CurrentPlayerLevel",
+        "existing_profile_field": "player_level",
+        "json_key": "playerLevel"
+      },
+      {
+        "token": "CurrentTotalXP",
+        "existing_profile_field": "total_xp",
+        "json_key": "totalXP"
+      },
+      {
+        "token": "CurrentRunAlcoholConsumed",
+        "existing_profile_field": "run_alcohol_consumed",
+        "json_key": "runAlcoholConsumed"
+      },
+      {
+        "token": "ClearedRound",
+        "existing_profile_field": "clear_round_index",
+        "json_key": "clearRoundIndex"
+      },
+      {
+        "token": "CurrentEachRoundWinCounts",
+        "existing_profile_field": "each_round_win_counts",
+        "json_key": "eachRoundWinCounts"
+      },
+      {
+        "token": "SearchAssignments",
+        "existing_profile_field": "search.soul_assignments",
+        "json_key": "search.soulAssignments"
+      },
+      {
+        "token": "CurrentSkillItems",
+        "existing_profile_field": "current_skill_item_ids",
+        "json_key": "currentSkillItemIDs"
+      }
+    ],
+    "new_profile_fields": [
+      {
+        "cpp_field": "game_level",
+        "json_key": "gameLevel",
+        "type": "int",
+        "default": 0,
+        "native_property": "BCS_SaveGame.GameLevel",
+        "source_tokens": [
+          "CurrentGameLevel"
+        ]
+      },
+      {
+        "cpp_field": "level_win_count",
+        "json_key": "levelWinCount",
+        "type": "int",
+        "default": 0,
+        "native_property": "BCS_SaveGame.LevelWinCount",
+        "source_tokens": [
+          "LevelWinCount",
+          "CurrentLevelWinCount"
+        ]
+      },
+      {
+        "cpp_field": "skill_item_ranks",
+        "json_key": "skillItemRanks",
+        "type": "map<decimal int32 token,int>",
+        "default": {},
+        "native_property": "BCS_SaveGame.SkillItemRanks",
+        "source_tokens": [
+          "SkillItemRanks"
+        ]
+      },
+      {
+        "cpp_field": "seen_skill_ranks",
+        "json_key": "seenSkillRanks",
+        "type": "map<decimal int32 token,int>",
+        "default": {},
+        "native_property": "BCS_SaveGame.SeenSkillRanks",
+        "source_tokens": [
+          "SeenSkillRanks"
+        ]
+      },
+      {
+        "cpp_field": "has_won_against_fam",
+        "json_key": "bHasWonAgainstFam",
+        "type": "bool",
+        "default": false,
+        "native_property": "BCS_SaveGame.bHasWonAgainstFam",
+        "source_tokens": [
+          "bHasWonAgainstFam"
+        ]
+      },
+      {
+        "cpp_field": "bar_drink_bonus_pending",
+        "json_key": "bBarDrinkBonusPending",
+        "type": "bool",
+        "default": false,
+        "native_property": "BCS_SaveGame.bBarDrinkBonusPending",
+        "source_tokens": [
+          "bBarDrinkBonusPending"
+        ]
+      },
+      {
+        "cpp_field": "fam_room_morning_talk_pending",
+        "json_key": "bFamRoomMorningTalkPending",
+        "type": "bool",
+        "default": false,
+        "native_property": "BCS_SaveGame.bFamRoomMorningTalkPending",
+        "source_tokens": [
+          "bFamRoomMorningTalkPending"
+        ]
+      },
+      {
+        "cpp_field": "fam_in_room",
+        "json_key": "bFamInRoom",
+        "type": "bool",
+        "default": false,
+        "native_property": "BCS_SaveGame.bFamInRoom",
+        "source_tokens": [
+          "bFamInRoom"
+        ]
+      }
+    ],
+    "out_of_scope_native_savegame_properties": [
+      "AlcoholMax",
+      "PersistentAlcoholMaxBonus",
+      "LP",
+      "InitialActiveTrickCount",
+      "Difficulty"
+    ]
+  },
+  "native_reflection": {
+    "bcs_savegame": {
+      "own_property_count": 46,
+      "b08_confirmed_field_count": 33,
+      "newly_exposed_count": 13,
+      "newly_exposed": [
+        "GameLevel",
+        "LevelWinCount",
+        "SkillItemRanks",
+        "SeenSkillRanks",
+        "bFamInRoom",
+        "bFamRoomMorningTalkPending",
+        "bHasWonAgainstFam",
+        "AlcoholMax",
+        "PersistentAlcoholMaxBonus",
+        "LP",
+        "InitialActiveTrickCount",
+        "Difficulty",
+        "bBarDrinkBonusPending"
+      ],
+      "newly_exposed_direct_token_properties": [
+        "bHasWonAgainstFam",
+        "bBarDrinkBonusPending",
+        "bFamRoomMorningTalkPending",
+        "LevelWinCount",
+        "SkillItemRanks",
+        "SeenSkillRanks",
+        "bFamInRoom"
+      ],
+      "newly_exposed_mirror_source": [
+        {
+          "native_property": "GameLevel",
+          "token_mirror": "CurrentGameLevel"
+        }
+      ],
+      "newly_exposed_out_of_scope": [
+        "AlcoholMax",
+        "PersistentAlcoholMaxBonus",
+        "LP",
+        "InitialActiveTrickCount",
+        "Difficulty"
+      ],
+      "missing_b08_fields_in_native_reflection": [],
+      "properties": [
+        {
+          "name": "SaveDataVersion",
+          "type": "IntProperty"
+        },
+        {
+          "name": "ClearRoundIndex",
+          "type": "IntProperty"
+        },
+        {
+          "name": "GameLevel",
+          "type": "IntProperty"
+        },
+        {
+          "name": "LevelWinCount",
+          "type": "IntProperty"
+        },
+        {
+          "name": "ChallengeMaxStartedInternalLevel",
+          "type": "IntProperty"
+        },
+        {
+          "name": "ChallengeBattleRound",
+          "type": "IntProperty"
+        },
+        {
+          "name": "bChallengeBattleUsesLevel4",
+          "type": "BoolProperty"
+        },
+        {
+          "name": "ChallengeBGMGameLevel",
+          "type": "IntProperty"
+        },
+        {
+          "name": "EachRoundWinCounts",
+          "type": "MapProperty inner=IntProperty value=IntProperty"
+        },
+        {
+          "name": "UnlockedDrinkIDs",
+          "type": "ArrayProperty inner=IntProperty"
+        },
+        {
+          "name": "CurrentSkillItemIDs",
+          "type": "ArrayProperty inner=IntProperty"
+        },
+        {
+          "name": "SkillItemRanks",
+          "type": "MapProperty inner=IntProperty value=IntProperty"
+        },
+        {
+          "name": "SeenSkillRanks",
+          "type": "MapProperty inner=IntProperty value=IntProperty"
+        },
+        {
+          "name": "AchievedEndingIDs",
+          "type": "ArrayProperty inner=IntProperty"
+        },
+        {
+          "name": "EndingIDsReachedThisRun",
+          "type": "ArrayProperty inner=IntProperty"
+        },
+        {
+          "name": "bHasSeenFamRuleSuggest",
+          "type": "BoolProperty"
+        },
+        {
+          "name": "bHasSeenDrinkDeckHelp",
+          "type": "BoolProperty"
+        },
+        {
+          "name": "bHasSeenFirstPlayHelp",
+          "type": "BoolProperty"
+        },
+        {
+          "name": "bHasSeenLevelHelp",
+          "type": "BoolProperty"
+        },
+        {
+          "name": "bHasSeenFamTrickHelp",
+          "type": "BoolProperty"
+        },
+        {
+          "name": "bHasAcquiredRabbitMemo",
+          "type": "BoolProperty"
+        },
+        {
+          "name": "AcquiredTipIDs",
+          "type": "ArrayProperty inner=NameProperty"
+        },
+        {
+          "name": "ReadTipIDs",
+          "type": "ArrayProperty inner=NameProperty"
+        },
+        {
+          "name": "SeenPaintingIDs",
+          "type": "ArrayProperty inner=NameProperty"
+        },
+        {
+          "name": "bHasPressedChallengeButton",
+          "type": "BoolProperty"
+        },
+        {
+          "name": "bFamInRoom",
+          "type": "BoolProperty"
+        },
+        {
+          "name": "bFamRoomMorningTalkPending",
+          "type": "BoolProperty"
+        },
+        {
+          "name": "OneNightCount",
+          "type": "IntProperty"
+        },
+        {
+          "name": "bHasWonAgainstFam",
+          "type": "BoolProperty"
+        },
+        {
+          "name": "AlcoholMax",
+          "type": "IntProperty"
+        },
+        {
+          "name": "PersistentAlcoholMaxBonus",
+          "type": "IntProperty"
+        },
+        {
+          "name": "Coins",
+          "type": "IntProperty"
+        },
+        {
+          "name": "LP",
+          "type": "IntProperty"
+        },
+        {
+          "name": "InitialActiveTrickCount",
+          "type": "IntProperty"
+        },
+        {
+          "name": "PlayerLevel",
+          "type": "IntProperty"
+        },
+        {
+          "name": "TotalXP",
+          "type": "IntProperty"
+        },
+        {
+          "name": "Difficulty",
+          "type": "EnumProperty enum=EBCS_Difficulty inner=ByteProperty"
+        },
+        {
+          "name": "RunAlcoholConsumed",
+          "type": "IntProperty"
+        },
+        {
+          "name": "bBarDrinkBonusPending",
+          "type": "BoolProperty"
+        },
+        {
+          "name": "LastSavedTime",
+          "type": "StructProperty<DateTime>"
+        },
+        {
+          "name": "AcquiredSoulCounts",
+          "type": "MapProperty inner=NameProperty value=IntProperty"
+        },
+        {
+          "name": "OwnedKeyItemIDs",
+          "type": "ArrayProperty inner=NameProperty"
+        },
+        {
+          "name": "EverAcquiredKeyItemIDs",
+          "type": "ArrayProperty inner=NameProperty"
+        },
+        {
+          "name": "PendingNextRoundSoulIDs",
+          "type": "ArrayProperty inner=NameProperty"
+        },
+        {
+          "name": "RecentAcquiredSoulIDs",
+          "type": "ArrayProperty inner=NameProperty"
+        },
+        {
+          "name": "SearchState",
+          "type": "StructProperty<BCS_SearchSaveState>"
+        }
+      ]
+    },
+    "bcs_search_save_state": {
+      "own_property_count": 12,
+      "properties": [
+        {
+          "name": "bInProgress",
+          "type": "BoolProperty"
+        },
+        {
+          "name": "bWin",
+          "type": "BoolProperty"
+        },
+        {
+          "name": "PlayerAlcohol",
+          "type": "IntProperty"
+        },
+        {
+          "name": "FamAlcohol",
+          "type": "IntProperty"
+        },
+        {
+          "name": "RemainingSearchCount",
+          "type": "IntProperty"
+        },
+        {
+          "name": "MaxSearchCount",
+          "type": "IntProperty"
+        },
+        {
+          "name": "SoulAssignments",
+          "type": "ArrayProperty inner=StructProperty"
+        },
+        {
+          "name": "RabbitSpotName",
+          "type": "NameProperty"
+        },
+        {
+          "name": "bRabbitFound",
+          "type": "BoolProperty"
+        },
+        {
+          "name": "RabbitAssignments",
+          "type": "ArrayProperty inner=StructProperty"
+        },
+        {
+          "name": "bFamRoomDocumentsRead",
+          "type": "BoolProperty"
+        },
+        {
+          "name": "bBarDrinkUsed",
+          "type": "BoolProperty"
+        }
+      ],
+      "nested_structs": {
+        "BCS_SearchSavedSoulAssignment": [
+          {
+            "name": "SpotName",
+            "type": "NameProperty"
+          },
+          {
+            "name": "SoulID",
+            "type": "NameProperty"
+          }
+        ],
+        "BCS_SearchSavedRabbitAssignment": [
+          {
+            "name": "SpotName",
+            "type": "NameProperty"
+          },
+          {
+            "name": "MemoID",
+            "type": "NameProperty"
+          },
+          {
+            "name": "bFound",
+            "type": "BoolProperty"
+          }
+        ]
+      }
+    },
+    "related_classes": {
+      "BCS_PlayerProgressSubsystem": [
+        {
+          "name": "OnCultureChanged",
+          "type": "MulticastDelegateProperty"
+        },
+        {
+          "name": "OnCoinChanged",
+          "type": "MulticastDelegateProperty"
+        },
+        {
+          "name": "OnDrinkUnlocked",
+          "type": "MulticastDelegateProperty"
+        },
+        {
+          "name": "OnSkillItemUnlocked",
+          "type": "MulticastDelegateProperty"
+        },
+        {
+          "name": "OnSaveCompleted",
+          "type": "MulticastDelegateProperty"
+        },
+        {
+          "name": "OnAutoSaveCompleted",
+          "type": "MulticastDelegateProperty"
+        },
+        {
+          "name": "OnLoadCompleted",
+          "type": "MulticastDelegateProperty"
+        },
+        {
+          "name": "OnAlcoholMaxChanged",
+          "type": "MulticastDelegateProperty"
+        },
+        {
+          "name": "OnDirtyStateChanged",
+          "type": "MulticastDelegateProperty"
+        },
+        {
+          "name": "OnLPChanged",
+          "type": "MulticastDelegateProperty"
+        },
+        {
+          "name": "OnEndingAchieved",
+          "type": "MulticastDelegateProperty"
+        },
+        {
+          "name": "OnClearRoundIndexChanged",
+          "type": "MulticastDelegateProperty"
+        },
+        {
+          "name": "OnGameLevelChanged",
+          "type": "MulticastDelegateProperty"
+        },
+        {
+          "name": "OnLevelUp",
+          "type": "MulticastDelegateProperty"
+        },
+        {
+          "name": "OnXPChanged",
+          "type": "MulticastDelegateProperty"
+        },
+        {
+          "name": "OnSkillRankChanged",
+          "type": "MulticastDelegateProperty"
+        },
+        {
+          "name": "OnCurrentSkillItemsChanged",
+          "type": "MulticastDelegateProperty"
+        },
+        {
+          "name": "OnCurrentSkillItemsRearranged",
+          "type": "MulticastDelegateProperty"
+        },
+        {
+          "name": "bStartNewGame",
+          "type": "BoolProperty"
+        },
+        {
+          "name": "bStartFromRetry",
+          "type": "BoolProperty"
+        },
+        {
+          "name": "CurrentGameLevel",
+          "type": "IntProperty"
+        },
+        {
+          "name": "bIsMultipleOfTenRound",
+          "type": "BoolProperty"
+        },
+        {
+          "name": "LastBattleSnapshot",
+          "type": "ObjectProperty"
+        },
+        {
+          "name": "RetryFromSearchSnapshot",
+          "type": "ObjectProperty"
+        },
+        {
+          "name": "SaveSnapshotKeepAlive",
+          "type": "ArrayProperty inner=ObjectProperty"
+        },
+        {
+          "name": "BaseHandLimit",
+          "type": "IntProperty"
+        },
+        {
+          "name": "CurrentCoins",
+          "type": "IntProperty"
+        },
+        {
+          "name": "CurrentAlcoholMax",
+          "type": "IntProperty"
+        },
+        {
+          "name": "PersistentAlcoholMaxBonus",
+          "type": "IntProperty"
+        },
+        {
+          "name": "CurrentLP",
+          "type": "IntProperty"
+        },
+        {
+          "name": "CurrentMaxLP",
+          "type": "IntProperty"
+        },
+        {
+          "name": "CurrentPlayerLevel",
+          "type": "IntProperty"
+        },
+        {
+          "name": "CurrentTotalXP",
+          "type": "IntProperty"
+        },
+        {
+          "name": "CurrentRunAlcoholConsumed",
+          "type": "IntProperty"
+        },
+        {
+          "name": "CurrentSoulCapacity",
+          "type": "IntProperty"
+        },
+        {
+          "name": "CurrentSoulVariety",
+          "type": "IntProperty"
+        },
+        {
+          "name": "CurrentRound",
+          "type": "IntProperty"
+        },
+        {
+          "name": "ClearedRound",
+          "type": "IntProperty"
+        },
+        {
+          "name": "CurrentLevelWinCount",
+          "type": "IntProperty"
+        },
+        {
+          "name": "InitialActiveTrickCount",
+          "type": "IntProperty"
+        },
+        {
+          "name": "InitialActiveTrickCountBonus",
+          "type": "IntProperty"
+        },
+        {
+          "name": "CurrentEachRoundWinCounts",
+          "type": "MapProperty inner=IntProperty value=IntProperty"
+        },
+        {
+          "name": "MainGameRule",
+          "type": "ObjectProperty"
+        },
+        {
+          "name": "PlayerLevelDataTable",
+          "type": "ObjectProperty"
+        },
+        {
+          "name": "UnlockedDrinks",
+          "type": "ArrayProperty inner=ObjectProperty"
+        },
+        {
+          "name": "UnlockedSkillItems",
+          "type": "ArrayProperty inner=ObjectProperty"
+        },
+        {
+          "name": "CurrentSkillItems",
+          "type": "ArrayProperty inner=ObjectProperty"
+        },
+        {
+          "name": "RetiredSkillItems",
+          "type": "ArrayProperty inner=ObjectProperty"
+        },
+        {
+          "name": "LastRemovedTrick",
+          "type": "ObjectProperty"
+        },
+        {
+          "name": "LastRemovedTrickRetiredEvicted",
+          "type": "ObjectProperty"
+        },
+        {
+          "name": "SkillItemRanks",
+          "type": "MapProperty inner=IntProperty value=IntProperty"
+        },
+        {
+          "name": "SeenSkillRanks",
+          "type": "MapProperty inner=IntProperty value=IntProperty"
+        },
+        {
+          "name": "SaveData",
+          "type": "ObjectProperty"
+        },
+        {
+          "name": "NormalSaveData",
+          "type": "ObjectProperty"
+        },
+        {
+          "name": "ChallengeSaveData",
+          "type": "ObjectProperty"
+        },
+        {
+          "name": "DrinkCache",
+          "type": "MapProperty inner=IntProperty value=ObjectProperty"
+        },
+        {
+          "name": "SkillItemCache",
+          "type": "MapProperty inner=IntProperty value=ObjectProperty"
+        }
+      ],
+      "BCS_SoulSubsystem": [
+        {
+          "name": "OnSoulAcquired",
+          "type": "MulticastDelegateProperty"
+        },
+        {
+          "name": "OnKeyItemsChanged",
+          "type": "MulticastDelegateProperty"
+        },
+        {
+          "name": "OnSoulModifiersChanged",
+          "type": "MulticastDelegateProperty"
+        },
+        {
+          "name": "AcquiredSoulCounts",
+          "type": "MapProperty inner=NameProperty value=IntProperty"
+        },
+        {
+          "name": "OwnedKeyItemIDs",
+          "type": "ArrayProperty inner=NameProperty"
+        },
+        {
+          "name": "EverAcquiredKeyItemIDs",
+          "type": "ArrayProperty inner=NameProperty"
+        },
+        {
+          "name": "KeyItemsReturnedThisWin",
+          "type": "ArrayProperty inner=NameProperty"
+        },
+        {
+          "name": "KeyItemsSpitThisWin",
+          "type": "ArrayProperty inner=NameProperty"
+        },
+        {
+          "name": "PendingNextRoundSoulIDs",
+          "type": "ArrayProperty inner=NameProperty"
+        },
+        {
+          "name": "RecentAcquiredSoulIDs",
+          "type": "ArrayProperty inner=NameProperty"
+        },
+        {
+          "name": "LastAcquireTrickChanges",
+          "type": "StructProperty<BCS_SoulAcquireTrickChanges>"
+        },
+        {
+          "name": "SearchAssignments",
+          "type": "MapProperty inner=EnumProperty value=NameProperty"
+        },
+        {
+          "name": "SearchIconBorrower",
+          "type": "ObjectProperty"
+        },
+        {
+          "name": "CachedPassiveTotals",
+          "type": "StructProperty<BCS_SoulModifierTotals>"
+        },
+        {
+          "name": "ActiveRoundTotals",
+          "type": "StructProperty<BCS_SoulModifierTotals>"
+        },
+        {
+          "name": "SoulCache",
+          "type": "MapProperty inner=NameProperty value=ObjectProperty"
+        },
+        {
+          "name": "KeyItemCache",
+          "type": "MapProperty inner=NameProperty value=ObjectProperty"
+        }
+      ],
+      "BCS_GameLevelRoundData": [
+        {
+          "name": "InternalLevel",
+          "type": "IntProperty"
+        },
+        {
+          "name": "FamTableLevel",
+          "type": "IntProperty"
+        },
+        {
+          "name": "FamAlcoholMax",
+          "type": "IntProperty"
+        },
+        {
+          "name": "RerollCostBaseOverride",
+          "type": "IntProperty"
+        }
+      ],
+      "BCS_KeyItemReturnOnWin": [
+        {
+          "name": "LevelWinCount",
+          "type": "IntProperty"
+        },
+        {
+          "name": "KeyItems",
+          "type": "ArrayProperty inner=SoftObjectProperty"
+        }
+      ],
+      "BCS_GameUserSettings": [
+        {
+          "name": "TextSpeedType",
+          "type": "EnumProperty enum=EBCS_TextSpeedType inner=ByteProperty"
+        },
+        {
+          "name": "SoundVolumeMaster",
+          "type": "IntProperty"
+        },
+        {
+          "name": "SoundVolumeBGM",
+          "type": "IntProperty"
+        },
+        {
+          "name": "SoundVolumeSE",
+          "type": "IntProperty"
+        },
+        {
+          "name": "SoundVolumeVoice",
+          "type": "IntProperty"
+        },
+        {
+          "name": "LookSensitivityMouse",
+          "type": "IntProperty"
+        },
+        {
+          "name": "LookSensitivityGamepad",
+          "type": "IntProperty"
+        },
+        {
+          "name": "bSpecialScreenEffect",
+          "type": "BoolProperty"
+        },
+        {
+          "name": "SearchFieldOfView",
+          "type": "IntProperty"
+        },
+        {
+          "name": "SearchMoveSpeedPercent",
+          "type": "IntProperty"
+        },
+        {
+          "name": "bInvertLookYMouse",
+          "type": "BoolProperty"
+        },
+        {
+          "name": "bInvertLookYGamepad",
+          "type": "BoolProperty"
+        },
+        {
+          "name": "MoveKeyPreset",
+          "type": "NameProperty"
+        },
+        {
+          "name": "BorderlessRenderResolution",
+          "type": "StructProperty<IntPoint>"
+        },
+        {
+          "name": "DialogueTextSpeedScale",
+          "type": "FloatProperty"
+        },
+        {
+          "name": "bDialogueIgnoreUserTextSpeed",
+          "type": "BoolProperty"
+        },
+        {
+          "name": "bBacchusDefaultsApplied",
+          "type": "BoolProperty"
+        },
+        {
+          "name": "bMoveKeyPresetInitialized",
+          "type": "BoolProperty"
+        }
+      ],
+      "BCS_MainGameSubsystem": [
+        {
+          "name": "OnChangedFamRuleGauge",
+          "type": "MulticastDelegateProperty"
+        },
+        {
+          "name": "MainGameDirector",
+          "type": "ObjectProperty"
+        },
+        {
+          "name": "Player",
+          "type": "ObjectProperty"
+        },
+        {
+          "name": "Bartender",
+          "type": "ObjectProperty"
+        },
+        {
+          "name": "CurrentPhase",
+          "type": "IntProperty"
+        },
+        {
+          "name": "DrinkDeck",
+          "type": "ArrayProperty inner=ObjectProperty"
+        },
+        {
+          "name": "DrinkDeckOptionMap",
+          "type": "MapProperty inner=EnumProperty value=StructProperty"
+        },
+        {
+          "name": "DrinkDeckTemplates",
+          "type": "ArrayProperty inner=ObjectProperty"
+        },
+        {
+          "name": "DrinkPlacementHandler",
+          "type": "ObjectProperty"
+        },
+        {
+          "name": "GlassPlacementHandler",
+          "type": "ObjectProperty"
+        },
+        {
+          "name": "PlayerDrinkHand",
+          "type": "ArrayProperty inner=ObjectProperty"
+        },
+        {
+          "name": "PlayerDrinksPlayedThisRound",
+          "type": "ArrayProperty inner=ObjectProperty"
+        },
+        {
+          "name": "OnAddedDrinkToPlayerHand",
+          "type": "MulticastDelegateProperty"
+        },
+        {
+          "name": "OnRemovedDrinkToPlayerHand",
+          "type": "MulticastDelegateProperty"
+        },
+        {
+          "name": "SkillItemPlacementHandler",
+          "type": "ObjectProperty"
+        },
+        {
+          "name": "OnChangedCurrentDialogueText",
+          "type": "MulticastDelegateProperty"
+        },
+        {
+          "name": "OnDialogueRequestChanged",
+          "type": "MulticastDelegateProperty"
+        },
+        {
+          "name": "OnDialogueVisibleChanged",
+          "type": "MulticastDelegateProperty"
+        },
+        {
+          "name": "OnFinishDialogueTextAnimation",
+          "type": "MulticastDelegateProperty"
+        },
+        {
+          "name": "OnFinishDialogueTextAnimationForRequest",
+          "type": "MulticastDelegateProperty"
+        },
+        {
+          "name": "OnRequestCompleteDialogueTextReveal",
+          "type": "MulticastDelegateProperty"
+        },
+        {
+          "name": "OnDialogueTextRevealedForRequest",
+          "type": "MulticastDelegateProperty"
+        },
+        {
+          "name": "Board",
+          "type": "ObjectProperty"
+        },
+        {
+          "name": "CurrentFamSkill",
+          "type": "ObjectProperty"
+        },
+        {
+          "name": "CurrentFamSkills",
+          "type": "ArrayProperty inner=ObjectProperty"
+        },
+        {
+          "name": "bIsRecoverCoinFlip",
+          "type": "BoolProperty"
+        },
+        {
+          "name": "bIsReverseGlassSelect",
+          "type": "BoolProperty"
+        },
+        {
+          "name": "MainGameRule",
+          "type": "ObjectProperty"
+        },
+        {
+          "name": "bIsFinished1stCheer",
+          "type": "BoolProperty"
+        },
+        {
+          "name": "CurrentTurn",
+          "type": "IntProperty"
+        },
+        {
+          "name": "OnChangedCurrentTurn",
+          "type": "MulticastDelegateProperty"
+        },
+        {
+          "name": "CoolOffAlcoholOverride",
+          "type": "IntProperty"
+        },
+        {
+          "name": "bWonCoinFlip",
+          "type": "BoolProperty"
+        },
+        {
+          "name": "CoinGainedMultiplier",
+          "type": "FloatProperty"
+        },
+        {
+          "name": "CoinUsedMultiplier",
+          "type": "FloatProperty"
+        },
+        {
+          "name": "FamCoinGainedMultiplier",
+          "type": "FloatProperty"
+        },
+        {
+          "name": "DrinkDrawModifier",
+          "type": "StructProperty<BCS_DrinkDrawModifier>"
+        },
+        {
+          "name": "TemporarilyDrawableDrinkCache",
+          "type": "ArrayProperty inner=ObjectProperty"
+        },
+        {
+          "name": "bIsEventScene",
+          "type": "BoolProperty"
+        },
+        {
+          "name": "bLevelAdvancedOnThisStart",
+          "type": "BoolProperty"
+        },
+        {
+          "name": "OnTrickUseConditionChanged",
+          "type": "MulticastDelegateProperty"
+        },
+        {
+          "name": "TrickUseRestriction",
+          "type": "StructProperty<BCS_TrickUseRestriction>"
+        },
+        {
+          "name": "FirstUsedTrickSkillItemID",
+          "type": "IntProperty"
+        },
+        {
+          "name": "TrickCancelSkillItem",
+          "type": "ObjectProperty"
+        },
+        {
+          "name": "TrickCancelButton",
+          "type": "ObjectProperty"
+        },
+        {
+          "name": "PendingTrickReactionScript",
+          "type": "ObjectProperty"
+        },
+        {
+          "name": "RunningSkillEffects",
+          "type": "ArrayProperty inner=ObjectProperty"
+        },
+        {
+          "name": "FamRuleGauge",
+          "type": "IntProperty"
+        },
+        {
+          "name": "LastSuggestedFamSkill",
+          "type": "ObjectProperty"
+        },
+        {
+          "name": "LastSuggestedFamSkillPartner",
+          "type": "ObjectProperty"
+        },
+        {
+          "name": "PendingNextFamSkill",
+          "type": "ObjectProperty"
+        },
+        {
+          "name": "PendingNextFamSkillPartner",
+          "type": "ObjectProperty"
+        }
+      ],
+      "BCS_MainGameRuleDataAsset": [
+        {
+          "name": "LevelRoundBannerClass",
+          "type": "ClassProperty"
+        },
+        {
+          "name": "AutoSaveToastClass",
+          "type": "ClassProperty"
+        },
+        {
+          "name": "AutoSaveToastZOrder",
+          "type": "IntProperty"
+        },
+        {
+          "name": "HardModifiers",
+          "type": "StructProperty<BCS_DifficultyModifiers>"
+        },
+        {
+          "name": "NegaPulse",
+          "type": "ObjectProperty"
+        },
+        {
+          "name": "LevelLookSrsOutlineMaterial",
+          "type": "SoftObjectProperty"
+        },
+        {
+          "name": "TrickCancelButtonClass",
+          "type": "ClassProperty"
+        },
+        {
+          "name": "TrickCancelButtonOffset",
+          "type": "StructProperty<Vector2D>"
+        },
+        {
+          "name": "TrickCancelButtonZOrder",
+          "type": "IntProperty"
+        },
+        {
+          "name": "InitialCoins",
+          "type": "IntProperty"
+        },
+        {
+          "name": "ChallengeInitialCoins",
+          "type": "IntProperty"
+        },
+        {
+          "name": "MaxCoins",
+          "type": "IntProperty"
+        },
+        {
+          "name": "HandDiscardCoinPerCard",
+          "type": "IntProperty"
+        },
+        {
+          "name": "OverkillAlcoholMargin",
+          "type": "IntProperty"
+        },
+        {
+          "name": "OverkillCoinPerAlcohol",
+          "type": "IntProperty"
+        },
+        {
+          "name": "InitialAlcoholMax",
+          "type": "IntProperty"
+        },
+        {
+          "name": "MaxAlcoholMax",
+          "type": "IntProperty"
+        },
+        {
+          "name": "InitialUnlockedDrinks",
+          "type": "ArrayProperty inner=SoftObjectProperty"
+        },
+        {
+          "name": "InitialCurrentSkillItemCount",
+          "type": "IntProperty"
+        },
+        {
+          "name": "GameLevelDatas",
+          "type": "ArrayProperty inner=SoftObjectProperty"
+        },
+        {
+          "name": "FamAnimationChooserTable",
+          "type": "ObjectProperty"
+        },
+        {
+          "name": "FinalLevelClearedScript",
+          "type": "SoftObjectProperty"
+        },
+        {
+          "name": "PlayerLevelDataTable",
+          "type": "SoftObjectProperty"
+        },
+        {
+          "name": "MaxPlayerLevelOverride",
+          "type": "IntProperty"
+        },
+        {
+          "name": "SpecialDrinkRatePerKind",
+          "type": "IntProperty"
+        },
+        {
+          "name": "WeakSpecialDrinkWeight",
+          "type": "IntProperty"
+        },
+        {
+          "name": "StrongSpecialDrinkWeight",
+          "type": "IntProperty"
+        },
+        {
+          "name": "BaseDrinkMinRate",
+          "type": "IntProperty"
+        },
+        {
+          "name": "DrinkTransformRules",
+          "type": "ArrayProperty inner=StructProperty"
+        },
+        {
+          "name": "DrinkDeckPatterns",
+          "type": "ArrayProperty inner=StructProperty"
+        },
+        {
+          "name": "AlcoholUpdateEffectDuration",
+          "type": "StructProperty<FloatInterval>"
+        },
+        {
+          "name": "FamSkillItemDataAssets",
+          "type": "ArrayProperty inner=SoftObjectProperty"
+        },
+        {
+          "name": "CheckSkillItem",
+          "type": "SoftObjectProperty"
+        },
+        {
+          "name": "FamRuleGaugeMax",
+          "type": "IntProperty"
+        },
+        {
+          "name": "AlcoholUpdateEffectChangeAmountRange",
+          "type": "StructProperty<Int32Interval>"
+        },
+        {
+          "name": "MaxSearchAvailableCount",
+          "type": "IntProperty"
+        },
+        {
+          "name": "SearchAvailableCountDenominator",
+          "type": "IntProperty"
+        },
+        {
+          "name": "RabbitAppearChance",
+          "type": "FloatProperty"
+        },
+        {
+          "name": "RabbitRules",
+          "type": "ArrayProperty inner=StructProperty"
+        },
+        {
+          "name": "CoinRabbitSpots",
+          "type": "ArrayProperty inner=EnumProperty"
+        },
+        {
+          "name": "CoinRabbitChance",
+          "type": "FloatProperty"
+        },
+        {
+          "name": "EscapeSpecialSouls",
+          "type": "ArrayProperty inner=SoftObjectProperty"
+        },
+        {
+          "name": "ChallengeUnlockEndingID",
+          "type": "IntProperty"
+        },
+        {
+          "name": "TripDeathChance",
+          "type": "FloatProperty"
+        },
+        {
+          "name": "TripDeathChanceAfterAchieved",
+          "type": "FloatProperty"
+        },
+        {
+          "name": "TripDeathEndingID",
+          "type": "IntProperty"
+        },
+        {
+          "name": "SelfDestructTrick",
+          "type": "SoftObjectProperty"
+        },
+        {
+          "name": "SelfDestructUseCount",
+          "type": "IntProperty"
+        },
+        {
+          "name": "FamRoomRetreatTrick",
+          "type": "SoftObjectProperty"
+        },
+        {
+          "name": "FamRoomRetreatMinGameLevel",
+          "type": "IntProperty"
+        },
+        {
+          "name": "OneNightEndingCount",
+          "type": "IntProperty"
+        }
+      ]
+    },
+    "r04_discrepancies_and_notes": [
+      "Native BCS_SearchSaveState has 12 UPROPERTYs and does NOT contain LockDrink or bResetGlassLocation; r04 SearchState currently models both from b08 string-cluster evidence. Out of scope for b20 code changes; follow-up should decide whether to remove/keep as clean-room extensions.",
+      "Native BCS_SearchSavedSoulAssignment fields are SpotName (NameProperty) and SoulID (NameProperty); r04 uses clean-room JSON keys spotID/soulID and accepts ID tokens. Native SpotID is not a reflected field.",
+      "Native BCS_SearchSavedRabbitAssignment fields are SpotName (NameProperty), MemoID (NameProperty), bFound (BoolProperty); r04 models spotName/memoID/bFaceDown. Native field is bFound, not bFaceDown.",
+      "Native BCS_SearchSaveState.PlayerAlcohol and FamAlcohol are IntProperty; r04 stores them as JSON number (double) for flexibility. Native RunAlcoholConsumed is IntProperty; r04 stores JSON number.",
+      "Native BCS_SaveGame has 13 properties beyond b08 33: 7 are direct tokens in the b20 list, GameLevel is mirrored by token CurrentGameLevel, and 5 are out-of-scope (AlcoholMax, PersistentAlcoholMaxBonus, LP, InitialActiveTrickCount, Difficulty).",
+      "Native BCS_GameUserSettings has BorderlessRenderResolution StructProperty<IntPoint> and no bChooseBorderlessResolution UPROPERTY; bChooseBorderlessResolution is not in profile save."
+    ]
+  },
+  "tokens": [
+    {
+      "index": 1,
+      "token": "WasTrickAfterCheerScriptPlayedThisTurn",
+      "b08_classification": "hypothesized",
+      "b08_role": "Per-turn trick/cheer script flag (likely transient)",
+      "exe_offsets": [
+        "0x78e0ef0"
+      ],
+      "exe_offset_verified_against_shipping_exe": true,
+      "native_reflection": {
+        "owners": [],
+        "is_savegame_uproperty": false,
+        "source": "usmap generated from shipping exe via tools/gameplay/state_probe --dump-mappings (11593 types / 2079 enums)",
+        "note": "no matching UPROPERTY in usmap dump; name observed only in exe strings (and BP kismet where noted)"
+      },
+      "category": "runtime_transient_or_getter",
+      "classification": "not required",
+      "required_for_save_resume": false,
+      "native_savegame_property": false,
+      "save_or_mirror": "none (no SaveGame property; runtime method/getter on BCS_MainGameSubsystem)",
+      "persistence_need": "not persisted; per-turn runtime predicate reset each turn",
+      "consumer_evidence": {
+        "blueprint_kismet": {
+          "total_occurrences": 14,
+          "assets": [
+            {
+              "asset": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_Cheer.uasset",
+              "occurrences": 14
+            }
+          ],
+          "detail": "CallFunc_WasTrickAfterCheerScriptPlayedThisTurn called on BCS_MainGameSubsystem in the Cheer state graph"
+        },
+        "exe_neighbors": [
+          "PlayTrickAfterCheerScript at exe 0x78d2e80",
+          "NotifyTrickUsed at exe 0x78cdaa0"
+        ],
+        "occurrence_counts": {
+          "blueprint_kismet": 14,
+          "event_scripts_decoded": 0,
+          "event_scripts": 0,
+          "state_machine": 0,
+          "data_assets": 0,
+          "asset_probe": 0,
+          "classes": 0,
+          "cooked_export_manifest": 0
+        },
+        "blueprint_kismet_assets": [
+          {
+            "asset": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_Cheer.uasset",
+            "occurrences": 14
+          }
+        ]
+      },
+      "schema_impact": {
+        "change": "none",
+        "reason": "per-turn cheer/trick guard state; can be recomputed/reset on state entry; not needed to resume a saved profile"
+      },
+      "migration_impact": "none (token is not persisted)",
+      "confidence": "high",
+      "notes": "Name appears in the exe and in Blueprint kismet as a call result, but is absent from the usmap UPROPERTY reflection; it is a runtime method/flag tied to the current turn, not a SaveGame field."
+    },
+    {
+      "index": 2,
+      "token": "WasTrickUsedThisRound",
+      "b08_classification": "hypothesized",
+      "b08_role": "Per-round trick-used flag (likely transient)",
+      "exe_offsets": [
+        "0x78e1c58"
+      ],
+      "exe_offset_verified_against_shipping_exe": true,
+      "native_reflection": {
+        "owners": [],
+        "is_savegame_uproperty": false,
+        "source": "usmap generated from shipping exe via tools/gameplay/state_probe --dump-mappings (11593 types / 2079 enums)",
+        "note": "no matching UPROPERTY in usmap dump; name observed only in exe strings (and BP kismet where noted)"
+      },
+      "category": "runtime_transient_or_getter",
+      "classification": "not required",
+      "required_for_save_resume": false,
+      "native_savegame_property": false,
+      "save_or_mirror": "none (no SaveGame property; no native UPROPERTY in usmap)",
+      "persistence_need": "not persisted; per-round runtime predicate reset each round",
+      "consumer_evidence": {
+        "blueprint_kismet": {
+          "total_occurrences": 0,
+          "assets": []
+        },
+        "exe_neighbors": [
+          "NotifyTrickUsed at exe 0x78cdaa0",
+          "CanUseTrick at exe 0x78e4250",
+          "GetTrickUseCoinCost at exe 0x78f89e8"
+        ],
+        "notes": "exe string near PlayerLevel/TotalXP/RunAlcoholConsumed cluster and trick-use API names; 0 BP kismet hits",
+        "occurrence_counts": {
+          "blueprint_kismet": 0,
+          "event_scripts_decoded": 0,
+          "event_scripts": 0,
+          "state_machine": 0,
+          "data_assets": 0,
+          "asset_probe": 0,
+          "classes": 0,
+          "cooked_export_manifest": 0
+        },
+        "blueprint_kismet_assets": []
+      },
+      "schema_impact": {
+        "change": "none",
+        "reason": "tracks whether a trick was used in the current round; transient trick-use state, not a SaveGame property"
+      },
+      "migration_impact": "none (token is not persisted)",
+      "confidence": "medium",
+      "notes": "No UPROPERTY owner in the usmap dump and no Blueprint kismet hits; exe neighbors are trick-use methods (NotifyTrickUsed/CanUseTrick/GetTrickUseCoinCost), consistent with a non-reflected runtime getter/flag."
+    },
+    {
+      "index": 3,
+      "token": "bHasWonAgainstFam",
+      "b08_classification": "hypothesized",
+      "b08_role": "Run flag: won against fam",
+      "exe_offsets": [
+        "0x78e18d0"
+      ],
+      "exe_offset_verified_against_shipping_exe": true,
+      "native_reflection": {
+        "owners": [
+          {
+            "class": "BCS_SaveGame",
+            "type": "BoolProperty"
+          }
+        ],
+        "is_savegame_uproperty": true,
+        "source": "usmap generated from shipping exe via tools/gameplay/state_probe --dump-mappings (11593 types / 2079 enums)"
+      },
+      "category": "direct_savegame_property",
+      "classification": "required",
+      "required_for_save_resume": true,
+      "native_savegame_property": true,
+      "save_or_mirror": "direct BCS_SaveGame property",
+      "persistence_need": "required; native BCS_SaveGame BoolProperty persists whether the player has beaten the Fam",
+      "consumer_evidence": {
+        "blueprint_kismet": {
+          "total_occurrences": 0,
+          "assets": []
+        },
+        "native_reflection": "BCS_SaveGame : BoolProperty (46 own props)",
+        "occurrence_counts": {
+          "blueprint_kismet": 0,
+          "event_scripts_decoded": 0,
+          "event_scripts": 0,
+          "state_machine": 0,
+          "data_assets": 0,
+          "asset_probe": 0,
+          "classes": 0,
+          "cooked_export_manifest": 0
+        },
+        "blueprint_kismet_assets": []
+      },
+      "schema_impact": {
+        "change": "new_profile_field",
+        "cpp_field": "has_won_against_fam",
+        "json_key": "bHasWonAgainstFam",
+        "type": "bool",
+        "default": false,
+        "native_property": "BCS_SaveGame.bHasWonAgainstFam : BoolProperty"
+      },
+      "migration_impact": "added by profile schema v1->v2 migration with default false; v1 payloads remain loadable",
+      "confidence": "high",
+      "notes": "Resolved by native usmap reflection as a direct BCS_SaveGame UPROPERTY; b08 only had an exe string candidate."
+    },
+    {
+      "index": 4,
+      "token": "bBarDrinkBonusPending",
+      "b08_classification": "hypothesized",
+      "b08_role": "Run flag: bar drink bonus pending",
+      "exe_offsets": [
+        "0x78e1de8"
+      ],
+      "exe_offset_verified_against_shipping_exe": true,
+      "native_reflection": {
+        "owners": [
+          {
+            "class": "BCS_SaveGame",
+            "type": "BoolProperty"
+          }
+        ],
+        "is_savegame_uproperty": true,
+        "source": "usmap generated from shipping exe via tools/gameplay/state_probe --dump-mappings (11593 types / 2079 enums)"
+      },
+      "category": "direct_savegame_property",
+      "classification": "required",
+      "required_for_save_resume": true,
+      "native_savegame_property": true,
+      "save_or_mirror": "direct BCS_SaveGame property",
+      "persistence_need": "required; native BCS_SaveGame BoolProperty persists pending bar drink bonus",
+      "consumer_evidence": {
+        "blueprint_kismet": {
+          "total_occurrences": 0,
+          "assets": []
+        },
+        "native_reflection": "BCS_SaveGame : BoolProperty (46 own props)",
+        "occurrence_counts": {
+          "blueprint_kismet": 0,
+          "event_scripts_decoded": 0,
+          "event_scripts": 0,
+          "state_machine": 0,
+          "data_assets": 0,
+          "asset_probe": 0,
+          "classes": 0,
+          "cooked_export_manifest": 0
+        },
+        "blueprint_kismet_assets": []
+      },
+      "schema_impact": {
+        "change": "new_profile_field",
+        "cpp_field": "bar_drink_bonus_pending",
+        "json_key": "bBarDrinkBonusPending",
+        "type": "bool",
+        "default": false,
+        "native_property": "BCS_SaveGame.bBarDrinkBonusPending : BoolProperty"
+      },
+      "migration_impact": "added by profile schema v1->v2 migration with default false; v1 payloads remain loadable",
+      "confidence": "high",
+      "notes": "Resolved by native usmap reflection as a direct BCS_SaveGame UPROPERTY; pending bonus flag crosses a save boundary."
+    },
+    {
+      "index": 5,
+      "token": "bFamRoomMorningTalkPending",
+      "b08_classification": "hypothesized",
+      "b08_role": "Run flag: fam room morning talk pending",
+      "exe_offsets": [
+        "0x78e1768"
+      ],
+      "exe_offset_verified_against_shipping_exe": true,
+      "native_reflection": {
+        "owners": [
+          {
+            "class": "BCS_SaveGame",
+            "type": "BoolProperty"
+          }
+        ],
+        "is_savegame_uproperty": true,
+        "source": "usmap generated from shipping exe via tools/gameplay/state_probe --dump-mappings (11593 types / 2079 enums)"
+      },
+      "category": "direct_savegame_property",
+      "classification": "required",
+      "required_for_save_resume": true,
+      "native_savegame_property": true,
+      "save_or_mirror": "direct BCS_SaveGame property",
+      "persistence_need": "required; native BCS_SaveGame BoolProperty persists pending Fam room morning talk",
+      "consumer_evidence": {
+        "blueprint_kismet": {
+          "total_occurrences": 0,
+          "assets": []
+        },
+        "native_reflection": "BCS_SaveGame : BoolProperty (46 own props)",
+        "occurrence_counts": {
+          "blueprint_kismet": 0,
+          "event_scripts_decoded": 0,
+          "event_scripts": 0,
+          "state_machine": 0,
+          "data_assets": 0,
+          "asset_probe": 0,
+          "classes": 0,
+          "cooked_export_manifest": 0
+        },
+        "blueprint_kismet_assets": []
+      },
+      "schema_impact": {
+        "change": "new_profile_field",
+        "cpp_field": "fam_room_morning_talk_pending",
+        "json_key": "bFamRoomMorningTalkPending",
+        "type": "bool",
+        "default": false,
+        "native_property": "BCS_SaveGame.bFamRoomMorningTalkPending : BoolProperty"
+      },
+      "migration_impact": "added by profile schema v1->v2 migration with default false; v1 payloads remain loadable",
+      "confidence": "high",
+      "notes": "Resolved by native usmap reflection as a direct BCS_SaveGame UPROPERTY; pending talk flag must survive save/load."
+    },
+    {
+      "index": 6,
+      "token": "FirstUsedTrickSkillItemID",
+      "b08_classification": "hypothesized",
+      "b08_role": "ID of first used trick skill item",
+      "exe_offsets": [
+        "0x78e7ae8"
+      ],
+      "exe_offset_verified_against_shipping_exe": true,
+      "native_reflection": {
+        "owners": [
+          {
+            "class": "BCS_MainGameSubsystem",
+            "type": "IntProperty"
+          }
+        ],
+        "is_savegame_uproperty": false,
+        "source": "usmap generated from shipping exe via tools/gameplay/state_probe --dump-mappings (11593 types / 2079 enums)"
+      },
+      "category": "runtime_transient_or_getter",
+      "classification": "not required",
+      "required_for_save_resume": false,
+      "native_savegame_property": false,
+      "save_or_mirror": "none (BCS_MainGameSubsystem property, not present on BCS_SaveGame)",
+      "persistence_need": "not persisted; per-run/per-round runtime tracking on BCS_MainGameSubsystem",
+      "consumer_evidence": {
+        "blueprint_kismet": {
+          "total_occurrences": 0,
+          "assets": []
+        },
+        "native_reflection": "BCS_MainGameSubsystem : IntProperty (not on BCS_SaveGame)",
+        "occurrence_counts": {
+          "blueprint_kismet": 0,
+          "event_scripts_decoded": 0,
+          "event_scripts": 0,
+          "state_machine": 0,
+          "data_assets": 0,
+          "asset_probe": 0,
+          "classes": 0,
+          "cooked_export_manifest": 0
+        },
+        "blueprint_kismet_assets": []
+      },
+      "schema_impact": {
+        "change": "none",
+        "reason": "runtime first-trick bookkeeping; no SaveGame field and no BP consumer; reset with main-game state"
+      },
+      "migration_impact": "none (token is not persisted)",
+      "confidence": "high",
+      "notes": "Native owner BCS_MainGameSubsystem (world subsystem), not BCS_SaveGame; part of transient main-game state."
+    },
+    {
+      "index": 7,
+      "token": "OneNightEndingCount",
+      "b08_classification": "hypothesized",
+      "b08_role": "Ending count for one-night runs",
+      "exe_offsets": [
+        "0x78e7d90"
+      ],
+      "exe_offset_verified_against_shipping_exe": true,
+      "native_reflection": {
+        "owners": [
+          {
+            "class": "BCS_MainGameRuleDataAsset",
+            "type": "IntProperty"
+          }
+        ],
+        "is_savegame_uproperty": false,
+        "source": "usmap generated from shipping exe via tools/gameplay/state_probe --dump-mappings (11593 types / 2079 enums)"
+      },
+      "category": "rule_or_data_asset_config",
+      "classification": "not required",
+      "required_for_save_resume": false,
+      "native_savegame_property": false,
+      "save_or_mirror": "none (BCS_MainGameRuleDataAsset rule config; persisted counter is OneNightCount)",
+      "persistence_need": "config value; not persisted (separate persisted counter is BCS_SaveGame.OneNightCount)",
+      "consumer_evidence": {
+        "blueprint_kismet": {
+          "total_occurrences": 0,
+          "assets": []
+        },
+        "state_machine": {
+          "occurrences": 3,
+          "detail": "listed in BCS_MainGameRuleDataAsset key properties and ending-logic notes"
+        },
+        "asset_probe": {
+          "occurrences": 1
+        },
+        "event_scripts_decoded": {
+          "occurrences": 0
+        },
+        "native_reflection": "BCS_MainGameRuleDataAsset : IntProperty (not on BCS_SaveGame)",
+        "occurrence_counts": {
+          "blueprint_kismet": 0,
+          "event_scripts_decoded": 0,
+          "event_scripts": 0,
+          "state_machine": 3,
+          "data_assets": 0,
+          "asset_probe": 1,
+          "classes": 0,
+          "cooked_export_manifest": 0
+        },
+        "blueprint_kismet_assets": []
+      },
+      "schema_impact": {
+        "change": "none",
+        "reason": "rule data asset threshold; derived from data assets at runtime; persisted run counter is OneNightCount"
+      },
+      "migration_impact": "none (token is not persisted)",
+      "confidence": "high",
+      "notes": "Native owner is BCS_MainGameRuleDataAsset (rule configuration), and BCS_ChobiCondition_OneNightEnding exists as an event condition; it is not a BCS_SaveGame property. Existing profile field oneNightCount already persists the counter."
+    },
+    {
+      "index": 8,
+      "token": "LevelWinCount",
+      "b08_classification": "hypothesized",
+      "b08_role": "Win count for the current level",
+      "exe_offsets": [
+        "0x78e7f98"
+      ],
+      "exe_offset_verified_against_shipping_exe": true,
+      "native_reflection": {
+        "owners": [
+          {
+            "class": "BCS_KeyItemReturnOnWin",
+            "type": "IntProperty"
+          },
+          {
+            "class": "BCS_SaveGame",
+            "type": "IntProperty"
+          }
+        ],
+        "is_savegame_uproperty": true,
+        "source": "usmap generated from shipping exe via tools/gameplay/state_probe --dump-mappings (11593 types / 2079 enums)"
+      },
+      "category": "direct_savegame_property",
+      "classification": "required",
+      "required_for_save_resume": true,
+      "native_savegame_property": true,
+      "save_or_mirror": "direct BCS_SaveGame property (also read by BCS_KeyItemReturnOnWin condition/data logic)",
+      "persistence_need": "required; native BCS_SaveGame IntProperty tracks wins in the current game level and gates level advance",
+      "consumer_evidence": {
+        "blueprint_kismet": {
+          "total_occurrences": 0,
+          "assets": []
+        },
+        "state_machine": {
+          "occurrences": 2,
+          "detail": "listed in BCS_SaveGame properties and in level AdvanceCondition {RequiredLevelWinCount}"
+        },
+        "native_reflection": "BCS_SaveGame : IntProperty; BCS_KeyItemReturnOnWin : IntProperty",
+        "occurrence_counts": {
+          "blueprint_kismet": 0,
+          "event_scripts_decoded": 0,
+          "event_scripts": 0,
+          "state_machine": 2,
+          "data_assets": 0,
+          "asset_probe": 0,
+          "classes": 0,
+          "cooked_export_manifest": 0
+        },
+        "blueprint_kismet_assets": []
+      },
+      "schema_impact": {
+        "change": "new_profile_field",
+        "cpp_field": "level_win_count",
+        "json_key": "levelWinCount",
+        "type": "int [0, 1000000000]",
+        "default": 0,
+        "native_property": "BCS_SaveGame.LevelWinCount : IntProperty"
+      },
+      "migration_impact": "added by profile schema v1->v2 migration with default 0; v1 payloads remain loadable",
+      "confidence": "high",
+      "notes": "Native BCS_SaveGame IntProperty; runtime mirror CurrentLevelWinCount consumes the same saved value. Also feeds level-advance rule conditions."
+    },
+    {
+      "index": 9,
+      "token": "KeyItems",
+      "b08_classification": "hypothesized",
+      "b08_role": "Runtime key item list/map",
+      "exe_offsets": [
+        "0x78e8018"
+      ],
+      "exe_offset_verified_against_shipping_exe": true,
+      "native_reflection": {
+        "owners": [
+          {
+            "class": "BCS_KeyItemReturnOnWin",
+            "type": "ArrayProperty inner=SoftObjectProperty"
+          }
+        ],
+        "is_savegame_uproperty": false,
+        "source": "usmap generated from shipping exe via tools/gameplay/state_probe --dump-mappings (11593 types / 2079 enums)"
+      },
+      "category": "rule_or_data_asset_config",
+      "classification": "not required",
+      "required_for_save_resume": false,
+      "native_savegame_property": false,
+      "save_or_mirror": "none (BCS_KeyItemReturnOnWin condition array; level data assets define KeyItemsLostOnLevelStart/KeyItemsReturnedOnWin)",
+      "persistence_need": "data-asset/condition list; not persisted; persistent key-item state uses OwnedKeyItemIDs/EverAcquiredKeyItemIDs",
+      "consumer_evidence": {
+        "blueprint_kismet": {
+          "total_occurrences": 0,
+          "assets": []
+        },
+        "event_scripts_decoded": {
+          "occurrences": 32,
+          "detail": "BCS_ChobiCondition_KeyItemsReturnOnWin / KeyItemSpitOnWin condition classes and event script exports"
+        },
+        "data_assets": {
+          "occurrences": 2,
+          "detail": "BCS_GameLevelDataAsset properties KeyItemsLostOnLevelStart, KeyItemsReturnedOnWin"
+        },
+        "native_reflection": "BCS_KeyItemReturnOnWin : ArrayProperty inner=SoftObjectProperty (not on BCS_SaveGame)",
+        "occurrence_counts": {
+          "blueprint_kismet": 0,
+          "event_scripts_decoded": 32,
+          "event_scripts": 45,
+          "state_machine": 1,
+          "data_assets": 2,
+          "asset_probe": 2,
+          "classes": 8,
+          "cooked_export_manifest": 0
+        },
+        "blueprint_kismet_assets": []
+      },
+      "schema_impact": {
+        "change": "none",
+        "reason": "event-condition/data-asset key item list; runtime evaluation of this win/loss uses level config; persisted IDs live in OwnedKeyItemIDs/EverAcquiredKeyItemIDs"
+      },
+      "migration_impact": "none (token is not persisted)",
+      "confidence": "high",
+      "notes": "Native reflection shows KeyItems is a soft-object array on the BCS_KeyItemReturnOnWin event condition, not a SaveGame field. Data assets carry KeyItemsLostOnLevelStart/KeyItemsReturnedOnWin."
+    },
+    {
+      "index": 10,
+      "token": "KeyItemCache",
+      "b08_classification": "hypothesized",
+      "b08_role": "Key item cache map",
+      "exe_offsets": [
+        "0x78f9000",
+        "0x78f9010"
+      ],
+      "exe_offset_verified_against_shipping_exe": true,
+      "native_reflection": {
+        "owners": [
+          {
+            "class": "BCS_SoulSubsystem",
+            "type": "MapProperty inner=NameProperty value=ObjectProperty"
+          }
+        ],
+        "is_savegame_uproperty": false,
+        "source": "usmap generated from shipping exe via tools/gameplay/state_probe --dump-mappings (11593 types / 2079 enums)"
+      },
+      "category": "runtime_cache",
+      "classification": "not required",
+      "required_for_save_resume": false,
+      "native_savegame_property": false,
+      "save_or_mirror": "none (BCS_SoulSubsystem object cache)",
+      "persistence_need": "runtime cache; rebuilt from saved key item IDs/data assets",
+      "consumer_evidence": {
+        "blueprint_kismet": {
+          "total_occurrences": 0,
+          "assets": []
+        },
+        "native_reflection": "BCS_SoulSubsystem : MapProperty<NameProperty, ObjectProperty>",
+        "occurrence_counts": {
+          "blueprint_kismet": 0,
+          "event_scripts_decoded": 0,
+          "event_scripts": 0,
+          "state_machine": 0,
+          "data_assets": 0,
+          "asset_probe": 0,
+          "classes": 0,
+          "cooked_export_manifest": 0
+        },
+        "blueprint_kismet_assets": []
+      },
+      "schema_impact": {
+        "change": "none",
+        "reason": "asset/object cache; deterministic rebuild from IDs; no serialized payload"
+      },
+      "migration_impact": "none (token is not persisted)",
+      "confidence": "high",
+      "notes": "Native BCS_SoulSubsystem cache map of UObject pointers; not a BCS_SaveGame property."
+    },
+    {
+      "index": 11,
+      "token": "CurrentCoins",
+      "b08_classification": "hypothesized",
+      "b08_role": "Runtime current coins mirror",
+      "exe_offsets": [
+        "0x78f7f00"
+      ],
+      "exe_offset_verified_against_shipping_exe": true,
+      "native_reflection": {
+        "owners": [
+          {
+            "class": "BCS_PlayerProgressSubsystem",
+            "type": "IntProperty"
+          }
+        ],
+        "is_savegame_uproperty": false,
+        "source": "usmap generated from shipping exe via tools/gameplay/state_probe --dump-mappings (11593 types / 2079 enums)"
+      },
+      "category": "runtime_mirror_of_saved_field",
+      "classification": "required",
+      "required_for_save_resume": true,
+      "native_savegame_property": false,
+      "save_or_mirror": "runtime mirror -> existing profile field coins (BCS_SaveGame.Coins)",
+      "persistence_need": "required; runtime mirror of persisted BCS_SaveGame.Coins",
+      "consumer_evidence": {
+        "blueprint_kismet": {
+          "total_occurrences": 0,
+          "assets": [],
+          "accessor_occurrences": {
+            "AddCoin": 120,
+            "GetCoin_substring": 104
+          }
+        },
+        "state_machine": {
+          "detail": "BCS_PlayerProgressSubsystem key properties/methods list SaveData, AddCoin"
+        },
+        "native_reflection": "BCS_PlayerProgressSubsystem : IntProperty; source BCS_SaveGame.Coins : IntProperty",
+        "occurrence_counts": {
+          "blueprint_kismet": 0,
+          "event_scripts_decoded": 0,
+          "event_scripts": 0,
+          "state_machine": 0,
+          "data_assets": 0,
+          "asset_probe": 0,
+          "classes": 0,
+          "cooked_export_manifest": 0
+        },
+        "blueprint_kismet_assets": []
+      },
+      "schema_impact": {
+        "change": "none_existing_field",
+        "existing_profile_field": "coins",
+        "json_key": "coins",
+        "native_savegame_property": "BCS_SaveGame.Coins"
+      },
+      "migration_impact": "none (covered by existing r04 profile field coins)",
+      "confidence": "high",
+      "notes": "Native reflection confirms the runtime mirror owner and the SaveGame source; existing coins field already persists it."
+    },
+    {
+      "index": 12,
+      "token": "CurrentPlayerLevel",
+      "b08_classification": "hypothesized",
+      "b08_role": "Runtime current player level mirror",
+      "exe_offsets": [
+        "0x78f80b8"
+      ],
+      "exe_offset_verified_against_shipping_exe": true,
+      "native_reflection": {
+        "owners": [
+          {
+            "class": "BCS_PlayerProgressSubsystem",
+            "type": "IntProperty"
+          }
+        ],
+        "is_savegame_uproperty": false,
+        "source": "usmap generated from shipping exe via tools/gameplay/state_probe --dump-mappings (11593 types / 2079 enums)"
+      },
+      "category": "runtime_mirror_of_saved_field",
+      "classification": "required",
+      "required_for_save_resume": true,
+      "native_savegame_property": false,
+      "save_or_mirror": "runtime mirror -> existing profile field playerLevel (BCS_SaveGame.PlayerLevel)",
+      "persistence_need": "required; runtime mirror of persisted BCS_SaveGame.PlayerLevel",
+      "consumer_evidence": {
+        "blueprint_kismet": {
+          "accessor_occurrences": {
+            "GetPlayerLevel": 31
+          },
+          "assets": [
+            {
+              "asset": "Bacchus/Art/UI/GameOver/WB_GameOver.uasset",
+              "occurrences": 22
+            },
+            {
+              "asset": "Bacchus/Art/UI/GameOver/WB_GameOver_Gauge.uasset",
+              "occurrences": 9
+            }
+          ]
+        },
+        "native_reflection": "BCS_PlayerProgressSubsystem : IntProperty; source BCS_SaveGame.PlayerLevel : IntProperty",
+        "occurrence_counts": {
+          "blueprint_kismet": 0,
+          "event_scripts_decoded": 0,
+          "event_scripts": 0,
+          "state_machine": 0,
+          "data_assets": 0,
+          "asset_probe": 0,
+          "classes": 0,
+          "cooked_export_manifest": 0
+        },
+        "blueprint_kismet_assets": []
+      },
+      "schema_impact": {
+        "change": "none_existing_field",
+        "existing_profile_field": "player_level",
+        "json_key": "playerLevel",
+        "native_savegame_property": "BCS_SaveGame.PlayerLevel"
+      },
+      "migration_impact": "none (covered by existing r04 profile field playerLevel)",
+      "confidence": "high",
+      "notes": "Native reflection confirms runtime mirror and SaveGame source; GameOver UI consumes it via GetPlayerLevel."
+    },
+    {
+      "index": 13,
+      "token": "CurrentTotalXP",
+      "b08_classification": "hypothesized",
+      "b08_role": "Runtime current total XP mirror",
+      "exe_offsets": [
+        "0x78f80f0"
+      ],
+      "exe_offset_verified_against_shipping_exe": true,
+      "native_reflection": {
+        "owners": [
+          {
+            "class": "BCS_PlayerProgressSubsystem",
+            "type": "IntProperty"
+          }
+        ],
+        "is_savegame_uproperty": false,
+        "source": "usmap generated from shipping exe via tools/gameplay/state_probe --dump-mappings (11593 types / 2079 enums)"
+      },
+      "category": "runtime_mirror_of_saved_field",
+      "classification": "required",
+      "required_for_save_resume": true,
+      "native_savegame_property": false,
+      "save_or_mirror": "runtime mirror -> existing profile field totalXP (BCS_SaveGame.TotalXP)",
+      "persistence_need": "required; runtime mirror of persisted BCS_SaveGame.TotalXP",
+      "consumer_evidence": {
+        "blueprint_kismet": {
+          "accessor_occurrences": {
+            "GetTotalXP": 25
+          },
+          "assets": [
+            {
+              "asset": "Bacchus/Art/UI/GameOver/WB_GameOver_Gauge.uasset",
+              "occurrences": 16
+            },
+            {
+              "asset": "Bacchus/Art/UI/GameOver/WB_GameOver.uasset",
+              "occurrences": 9
+            }
+          ]
+        },
+        "native_reflection": "BCS_PlayerProgressSubsystem : IntProperty; source BCS_SaveGame.TotalXP : IntProperty",
+        "occurrence_counts": {
+          "blueprint_kismet": 0,
+          "event_scripts_decoded": 0,
+          "event_scripts": 0,
+          "state_machine": 0,
+          "data_assets": 0,
+          "asset_probe": 0,
+          "classes": 0,
+          "cooked_export_manifest": 0
+        },
+        "blueprint_kismet_assets": []
+      },
+      "schema_impact": {
+        "change": "none_existing_field",
+        "existing_profile_field": "total_xp",
+        "json_key": "totalXP",
+        "native_savegame_property": "BCS_SaveGame.TotalXP"
+      },
+      "migration_impact": "none (covered by existing r04 profile field totalXP)",
+      "confidence": "high",
+      "notes": "Native reflection confirms runtime mirror and SaveGame source; GameOver UI consumes it via GetTotalXP."
+    },
+    {
+      "index": 14,
+      "token": "CurrentLevelWinCount",
+      "b08_classification": "hypothesized",
+      "b08_role": "Runtime current level win count",
+      "exe_offsets": [
+        "0x78f82a8"
+      ],
+      "exe_offset_verified_against_shipping_exe": true,
+      "native_reflection": {
+        "owners": [
+          {
+            "class": "BCS_PlayerProgressSubsystem",
+            "type": "IntProperty"
+          }
+        ],
+        "is_savegame_uproperty": false,
+        "source": "usmap generated from shipping exe via tools/gameplay/state_probe --dump-mappings (11593 types / 2079 enums)"
+      },
+      "category": "runtime_mirror_of_saved_field",
+      "classification": "required",
+      "required_for_save_resume": true,
+      "native_savegame_property": false,
+      "save_or_mirror": "runtime mirror -> new profile field levelWinCount (BCS_SaveGame.LevelWinCount)",
+      "persistence_need": "required; runtime mirror of persisted BCS_SaveGame.LevelWinCount",
+      "consumer_evidence": {
+        "blueprint_kismet": {
+          "total_occurrences": 0,
+          "assets": []
+        },
+        "exe_neighbors": [
+          "GetCurrentLevelWinCount near exe 0x78f5b98; WriteToSaveData exe 0x78f5be0"
+        ],
+        "native_reflection": "BCS_PlayerProgressSubsystem : IntProperty; source BCS_SaveGame.LevelWinCount : IntProperty",
+        "occurrence_counts": {
+          "blueprint_kismet": 0,
+          "event_scripts_decoded": 0,
+          "event_scripts": 0,
+          "state_machine": 0,
+          "data_assets": 0,
+          "asset_probe": 0,
+          "classes": 0,
+          "cooked_export_manifest": 0
+        },
+        "blueprint_kismet_assets": []
+      },
+      "schema_impact": {
+        "change": "covered_by_new_profile_field",
+        "covered_by_token": "LevelWinCount",
+        "cpp_field": "level_win_count",
+        "json_key": "levelWinCount",
+        "native_savegame_property": "BCS_SaveGame.LevelWinCount"
+      },
+      "migration_impact": "added with LevelWinCount by v1->v2 migration (default 0)",
+      "confidence": "high",
+      "notes": "Mirror of the newly confirmed SaveGame LevelWinCount; no separate field needed beyond levelWinCount."
+    },
+    {
+      "index": 15,
+      "token": "CurrentGameLevel",
+      "b08_classification": "hypothesized",
+      "b08_role": "Runtime current game level",
+      "exe_offsets": [
+        "0x78f7ac0"
+      ],
+      "exe_offset_verified_against_shipping_exe": true,
+      "native_reflection": {
+        "owners": [
+          {
+            "class": "BCS_PlayerProgressSubsystem",
+            "type": "IntProperty"
+          }
+        ],
+        "is_savegame_uproperty": false,
+        "source": "usmap generated from shipping exe via tools/gameplay/state_probe --dump-mappings (11593 types / 2079 enums)"
+      },
+      "category": "runtime_mirror_of_saved_field",
+      "classification": "required",
+      "required_for_save_resume": true,
+      "native_savegame_property": false,
+      "save_or_mirror": "runtime mirror -> new profile field gameLevel (BCS_SaveGame.GameLevel, newly exposed by usmap)",
+      "persistence_need": "required; runtime mirror of newly reflected BCS_SaveGame.GameLevel",
+      "consumer_evidence": {
+        "blueprint_kismet": {
+          "total_occurrences": 0,
+          "assets": []
+        },
+        "native_reflection": "BCS_PlayerProgressSubsystem : IntProperty; source BCS_SaveGame.GameLevel : IntProperty (newly exposed native prop)",
+        "occurrence_counts": {
+          "blueprint_kismet": 0,
+          "event_scripts_decoded": 0,
+          "event_scripts": 0,
+          "state_machine": 0,
+          "data_assets": 0,
+          "asset_probe": 0,
+          "classes": 0,
+          "cooked_export_manifest": 0
+        },
+        "blueprint_kismet_assets": []
+      },
+      "schema_impact": {
+        "change": "new_profile_field",
+        "cpp_field": "game_level",
+        "json_key": "gameLevel",
+        "type": "int [0, 1000000000]",
+        "default": 0,
+        "native_property": "BCS_SaveGame.GameLevel : IntProperty"
+      },
+      "migration_impact": "added by profile schema v1->v2 migration with default 0; v1 payloads remain loadable",
+      "confidence": "high",
+      "notes": "This token is a runtime mirror of BCS_SaveGame.GameLevel, which was not in b08 33-field list but is in the 46-prop native SaveGame reflection."
+    },
+    {
+      "index": 16,
+      "token": "InternalLevel",
+      "b08_classification": "hypothesized",
+      "b08_role": "Runtime internal level",
+      "exe_offsets": [
+        "0x78ec180"
+      ],
+      "exe_offset_verified_against_shipping_exe": true,
+      "native_reflection": {
+        "owners": [
+          {
+            "class": "BCS_GameLevelRoundData",
+            "type": "IntProperty"
+          }
+        ],
+        "is_savegame_uproperty": false,
+        "source": "usmap generated from shipping exe via tools/gameplay/state_probe --dump-mappings (11593 types / 2079 enums)"
+      },
+      "category": "rule_or_data_asset_config",
+      "classification": "not required",
+      "required_for_save_resume": false,
+      "native_savegame_property": false,
+      "save_or_mirror": "none (BCS_GameLevelRoundData rule data property)",
+      "persistence_need": "config value on level/round data; not persisted",
+      "consumer_evidence": {
+        "blueprint_kismet": {
+          "total_occurrences": 0,
+          "assets": []
+        },
+        "native_reflection": "BCS_GameLevelRoundData : IntProperty (not on BCS_SaveGame)",
+        "occurrence_counts": {
+          "blueprint_kismet": 0,
+          "event_scripts_decoded": 0,
+          "event_scripts": 0,
+          "state_machine": 0,
+          "data_assets": 0,
+          "asset_probe": 0,
+          "classes": 0,
+          "cooked_export_manifest": 0
+        },
+        "blueprint_kismet_assets": []
+      },
+      "schema_impact": {
+        "change": "none",
+        "reason": "level/round data asset property; selected from current GameLevel and round config, not serialized directly"
+      },
+      "migration_impact": "none (token is not persisted)",
+      "confidence": "high",
+      "notes": "Native owner BCS_GameLevelRoundData (4 props), not BCS_SaveGame; drives BCS_ChobiCondition_GameLevel/LevelAdvanced checks."
+    },
+    {
+      "index": 17,
+      "token": "FamTableLevel",
+      "b08_classification": "hypothesized",
+      "b08_role": "Runtime fam table level",
+      "exe_offsets": [
+        "0x78ec190"
+      ],
+      "exe_offset_verified_against_shipping_exe": true,
+      "native_reflection": {
+        "owners": [
+          {
+            "class": "BCS_GameLevelRoundData",
+            "type": "IntProperty"
+          }
+        ],
+        "is_savegame_uproperty": false,
+        "source": "usmap generated from shipping exe via tools/gameplay/state_probe --dump-mappings (11593 types / 2079 enums)"
+      },
+      "category": "rule_or_data_asset_config",
+      "classification": "not required",
+      "required_for_save_resume": false,
+      "native_savegame_property": false,
+      "save_or_mirror": "none (BCS_GameLevelRoundData rule data property)",
+      "persistence_need": "config value on level/round data; not persisted",
+      "consumer_evidence": {
+        "blueprint_kismet": {
+          "total_occurrences": 0,
+          "assets": []
+        },
+        "event_scripts_decoded": {
+          "occurrences": 42,
+          "detail": "BCS_ChobiCondition_FamTableLevel used across Battle event scripts (Start/Win/Draw/FamRule_CutIn/Bottle_Wait_Select)"
+        },
+        "classes": {
+          "occurrences": 4
+        },
+        "native_reflection": "BCS_GameLevelRoundData : IntProperty (not on BCS_SaveGame)",
+        "occurrence_counts": {
+          "blueprint_kismet": 0,
+          "event_scripts_decoded": 42,
+          "event_scripts": 57,
+          "state_machine": 0,
+          "data_assets": 0,
+          "asset_probe": 0,
+          "classes": 4,
+          "cooked_export_manifest": 0
+        },
+        "blueprint_kismet_assets": []
+      },
+      "schema_impact": {
+        "change": "none",
+        "reason": "level/round data asset property consumed by BCS_ChobiCondition_FamTableLevel events; recomputed from current GameLevel/round"
+      },
+      "migration_impact": "none (token is not persisted)",
+      "confidence": "high",
+      "notes": "Native owner BCS_GameLevelRoundData, not BCS_SaveGame; event-script condition class reads it at runtime."
+    },
+    {
+      "index": 18,
+      "token": "LevelRoundIndex",
+      "b08_classification": "hypothesized",
+      "b08_role": "Runtime level round index",
+      "exe_offsets": [
+        "0x78ee5a0"
+      ],
+      "exe_offset_verified_against_shipping_exe": true,
+      "native_reflection": {
+        "owners": [],
+        "is_savegame_uproperty": false,
+        "source": "usmap generated from shipping exe via tools/gameplay/state_probe --dump-mappings (11593 types / 2079 enums)",
+        "note": "no matching UPROPERTY in usmap dump; name observed only in exe strings (and BP kismet where noted)"
+      },
+      "category": "runtime_transient_or_getter",
+      "classification": "not required",
+      "required_for_save_resume": false,
+      "native_savegame_property": false,
+      "save_or_mirror": "none (no SaveGame property; no native UPROPERTY match in usmap)",
+      "persistence_need": "not persisted; round index is runtime data/derived from ClearRoundIndex and round progression",
+      "consumer_evidence": {
+        "blueprint_kismet": {
+          "total_occurrences": 0,
+          "assets": [],
+          "note": "SetCurrentRoundIndex occurs 2 times in GA_MainGameState_Start.uasset"
+        },
+        "exe_neighbors": [
+          "SetCurrentRoundIndex exe 0x78ee4d8",
+          "GetCurrentLevelRoundIndex exe 0x78f5738",
+          "nearby BCS_GameLevelRoundData cluster (RequiredAlcohol, RankRequiredAlcohol, RankRequiredAlcoholMode, bCanSelect, GetAchievedEndingIDs)"
+        ],
+        "occurrence_counts": {
+          "blueprint_kismet": 0,
+          "event_scripts_decoded": 0,
+          "event_scripts": 0,
+          "state_machine": 0,
+          "data_assets": 0,
+          "asset_probe": 0,
+          "classes": 0,
+          "cooked_export_manifest": 0
+        },
+        "blueprint_kismet_assets": []
+      },
+      "schema_impact": {
+        "change": "none",
+        "reason": "round-index token is not a reflected UPROPERTY; current round progress is derivable from ClearRoundIndex/EachRoundWinCounts and level round tables"
+      },
+      "migration_impact": "none (token is not persisted)",
+      "confidence": "medium",
+      "notes": "No owner in usmap dump; exe neighbors place it in the level-round/UI cluster next to SetCurrentRoundIndex. Not a SaveGame field."
+    },
+    {
+      "index": 19,
+      "token": "CurrentRunAlcoholConsumed",
+      "b08_classification": "hypothesized",
+      "b08_role": "Runtime alcohol consumed this run",
+      "exe_offsets": [
+        "0x78f8150"
+      ],
+      "exe_offset_verified_against_shipping_exe": true,
+      "native_reflection": {
+        "owners": [
+          {
+            "class": "BCS_PlayerProgressSubsystem",
+            "type": "IntProperty"
+          }
+        ],
+        "is_savegame_uproperty": false,
+        "source": "usmap generated from shipping exe via tools/gameplay/state_probe --dump-mappings (11593 types / 2079 enums)"
+      },
+      "category": "runtime_mirror_of_saved_field",
+      "classification": "required",
+      "required_for_save_resume": true,
+      "native_savegame_property": false,
+      "save_or_mirror": "runtime mirror -> existing profile field runAlcoholConsumed (BCS_SaveGame.RunAlcoholConsumed)",
+      "persistence_need": "required; runtime mirror of persisted BCS_SaveGame.RunAlcoholConsumed",
+      "consumer_evidence": {
+        "blueprint_kismet": {
+          "accessor_occurrences": {
+            "GetRunAlcoholConsumed": 9
+          },
+          "assets": [
+            {
+              "asset": "Bacchus/Art/UI/GameOver/WB_GameOver.uasset",
+              "occurrences": 9
+            }
+          ]
+        },
+        "native_reflection": "BCS_PlayerProgressSubsystem : IntProperty; source BCS_SaveGame.RunAlcoholConsumed : IntProperty",
+        "occurrence_counts": {
+          "blueprint_kismet": 0,
+          "event_scripts_decoded": 0,
+          "event_scripts": 0,
+          "state_machine": 0,
+          "data_assets": 0,
+          "asset_probe": 0,
+          "classes": 0,
+          "cooked_export_manifest": 0
+        },
+        "blueprint_kismet_assets": []
+      },
+      "schema_impact": {
+        "change": "none_existing_field",
+        "existing_profile_field": "run_alcohol_consumed",
+        "json_key": "runAlcoholConsumed",
+        "native_savegame_property": "BCS_SaveGame.RunAlcoholConsumed : IntProperty"
+      },
+      "migration_impact": "none (covered by existing r04 profile field runAlcoholConsumed; native type now resolved as IntProperty, clean-room JSON keeps number)",
+      "confidence": "high",
+      "notes": "Native usmap resolves RunAlcoholConsumed and the runtime mirror as IntProperty; GameOver UI reads it via GetRunAlcoholConsumed."
+    },
+    {
+      "index": 20,
+      "token": "ClearedRound",
+      "b08_classification": "hypothesized",
+      "b08_role": "Runtime cleared round mirror (see redirect for subsystem property)",
+      "exe_offsets": [
+        "0x78f8270"
+      ],
+      "exe_offset_verified_against_shipping_exe": true,
+      "native_reflection": {
+        "owners": [
+          {
+            "class": "BCS_PlayerProgressSubsystem",
+            "type": "IntProperty"
+          }
+        ],
+        "is_savegame_uproperty": false,
+        "source": "usmap generated from shipping exe via tools/gameplay/state_probe --dump-mappings (11593 types / 2079 enums)"
+      },
+      "category": "runtime_mirror_of_saved_field",
+      "classification": "required",
+      "required_for_save_resume": true,
+      "native_savegame_property": false,
+      "save_or_mirror": "runtime mirror -> existing profile field clearRoundIndex (BCS_SaveGame.ClearRoundIndex)",
+      "persistence_need": "required; runtime mirror of persisted BCS_SaveGame.ClearRoundIndex",
+      "consumer_evidence": {
+        "blueprint_kismet": {
+          "total_occurrences": 11,
+          "assets": [
+            {
+              "asset": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_Start.uasset",
+              "occurrences": 9
+            },
+            {
+              "asset": "Bacchus/Gameplay/Search/Player/Ability/GA_SearchMode_Player_StartFromWin.uasset",
+              "occurrences": 2
+            }
+          ],
+          "detail": "GetClearedRound 9 occurrences in GA_MainGameState_Start"
+        },
+        "exe_neighbors": [
+          "CoreRedirect ClearRound -> ClearRoundIndex (DefaultEngine.ini:146)"
+        ],
+        "native_reflection": "BCS_PlayerProgressSubsystem : IntProperty; source BCS_SaveGame.ClearRoundIndex : IntProperty",
+        "occurrence_counts": {
+          "blueprint_kismet": 11,
+          "event_scripts_decoded": 0,
+          "event_scripts": 0,
+          "state_machine": 0,
+          "data_assets": 0,
+          "asset_probe": 0,
+          "classes": 0,
+          "cooked_export_manifest": 0
+        },
+        "blueprint_kismet_assets": [
+          {
+            "asset": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_Start.uasset",
+            "occurrences": 9
+          },
+          {
+            "asset": "Bacchus/Gameplay/Search/Player/Ability/GA_SearchMode_Player_StartFromWin.uasset",
+            "occurrences": 2
+          }
+        ]
+      },
+      "schema_impact": {
+        "change": "none_existing_field",
+        "existing_profile_field": "clear_round_index",
+        "json_key": "clearRoundIndex",
+        "native_savegame_property": "BCS_SaveGame.ClearRoundIndex"
+      },
+      "migration_impact": "none (covered by existing r04 profile field clearRoundIndex)",
+      "confidence": "high",
+      "notes": "Native reflection confirms the runtime property name and the redirected SaveGame ClearRoundIndex source; consumed by Start and Search StartFromWin state graphs."
+    },
+    {
+      "index": 21,
+      "token": "CurrentEachRoundWinCounts",
+      "b08_classification": "hypothesized",
+      "b08_role": "Runtime per-round win counts map",
+      "exe_offsets": [
+        "0x78f8420",
+        "0x78f8460"
+      ],
+      "exe_offset_verified_against_shipping_exe": true,
+      "native_reflection": {
+        "owners": [
+          {
+            "class": "BCS_PlayerProgressSubsystem",
+            "type": "MapProperty inner=IntProperty value=IntProperty"
+          }
+        ],
+        "is_savegame_uproperty": false,
+        "source": "usmap generated from shipping exe via tools/gameplay/state_probe --dump-mappings (11593 types / 2079 enums)"
+      },
+      "category": "runtime_mirror_of_saved_field",
+      "classification": "required",
+      "required_for_save_resume": true,
+      "native_savegame_property": false,
+      "save_or_mirror": "runtime mirror -> existing profile field eachRoundWinCounts (BCS_SaveGame.EachRoundWinCounts)",
+      "persistence_need": "required; runtime mirror of persisted BCS_SaveGame.EachRoundWinCounts",
+      "consumer_evidence": {
+        "blueprint_kismet": {
+          "total_occurrences": 0,
+          "assets": []
+        },
+        "native_reflection": "BCS_PlayerProgressSubsystem : MapProperty<IntProperty,IntProperty>; source BCS_SaveGame.EachRoundWinCounts : MapProperty<IntProperty,IntProperty>",
+        "occurrence_counts": {
+          "blueprint_kismet": 0,
+          "event_scripts_decoded": 0,
+          "event_scripts": 0,
+          "state_machine": 0,
+          "data_assets": 0,
+          "asset_probe": 0,
+          "classes": 0,
+          "cooked_export_manifest": 0
+        },
+        "blueprint_kismet_assets": []
+      },
+      "schema_impact": {
+        "change": "none_existing_field",
+        "existing_profile_field": "each_round_win_counts",
+        "json_key": "eachRoundWinCounts",
+        "native_savegame_property": "BCS_SaveGame.EachRoundWinCounts"
+      },
+      "migration_impact": "none (covered by existing r04 profile field eachRoundWinCounts)",
+      "confidence": "high",
+      "notes": "Native reflection gives Map<int32,int32> for both runtime mirror and SaveGame source; clean-room map uses decimal string keys."
+    },
+    {
+      "index": 22,
+      "token": "SearchAssignments",
+      "b08_classification": "hypothesized",
+      "b08_role": "Runtime search assignments map",
+      "exe_offsets": [
+        "0x78f8da8",
+        "0x78f8de0"
+      ],
+      "exe_offset_verified_against_shipping_exe": true,
+      "native_reflection": {
+        "owners": [
+          {
+            "class": "BCS_SoulSubsystem",
+            "type": "MapProperty inner=EnumProperty value=NameProperty"
+          }
+        ],
+        "is_savegame_uproperty": false,
+        "source": "usmap generated from shipping exe via tools/gameplay/state_probe --dump-mappings (11593 types / 2079 enums)"
+      },
+      "category": "runtime_mirror_of_saved_field",
+      "classification": "required",
+      "required_for_save_resume": true,
+      "native_savegame_property": false,
+      "save_or_mirror": "runtime working map -> existing profile field search.soulAssignments (BCS_SaveGame.SearchState.SoulAssignments)",
+      "persistence_need": "required; runtime working map of saved SearchState.SoulAssignments assignments",
+      "consumer_evidence": {
+        "blueprint_kismet": {
+          "total_occurrences": 0,
+          "assets": []
+        },
+        "exe_strings": [
+          "SearchAssignments exe 0x78f8da8",
+          "SearchAssignments_Key exe 0x78f8de0",
+          "BuildSearchAssignments exe 0x78d03c8",
+          "ClearSearchAssignments exe 0x78d1aa8",
+          "GetSearchAssignments exe 0x78e5588"
+        ],
+        "native_reflection": "BCS_SoulSubsystem : MapProperty<EnumProperty,NameProperty>; saved counterpart BCS_SearchSaveState.SoulAssignments : ArrayProperty<StructProperty> of BCS_SearchSavedSoulAssignment {SpotName:Name, SoulID:Name}",
+        "occurrence_counts": {
+          "blueprint_kismet": 0,
+          "event_scripts_decoded": 0,
+          "event_scripts": 0,
+          "state_machine": 0,
+          "data_assets": 0,
+          "asset_probe": 0,
+          "classes": 0,
+          "cooked_export_manifest": 0
+        },
+        "blueprint_kismet_assets": []
+      },
+      "schema_impact": {
+        "change": "none_existing_field",
+        "existing_profile_field": "search.soul_assignments",
+        "json_key": "search.soulAssignments",
+        "native_saved_counterpart": "BCS_SearchSaveState.SoulAssignments"
+      },
+      "migration_impact": "none (covered by existing r04 search.soulAssignments; native struct field names are SpotName/SoulID vs clean-room spotID/soulID; see addendum)",
+      "confidence": "medium",
+      "notes": "Exe methods Build/Clear/GetSearchAssignments show a runtime working map on BCS_SoulSubsystem; native saved counterpart is SearchState.SoulAssignments. Function bodies were not decompiled, so mapping is inferred from names/types and the existing search schema."
+    },
+    {
+      "index": 23,
+      "token": "SkillItemRanks",
+      "b08_classification": "hypothesized",
+      "b08_role": "Runtime skill item ranks map",
+      "exe_offsets": [
+        "0x78f87c0",
+        "0x78f87f8"
+      ],
+      "exe_offset_verified_against_shipping_exe": true,
+      "native_reflection": {
+        "owners": [
+          {
+            "class": "BCS_PlayerProgressSubsystem",
+            "type": "MapProperty inner=IntProperty value=IntProperty"
+          },
+          {
+            "class": "BCS_SaveGame",
+            "type": "MapProperty inner=IntProperty value=IntProperty"
+          }
+        ],
+        "is_savegame_uproperty": true,
+        "source": "usmap generated from shipping exe via tools/gameplay/state_probe --dump-mappings (11593 types / 2079 enums)"
+      },
+      "category": "direct_savegame_property",
+      "classification": "required",
+      "required_for_save_resume": true,
+      "native_savegame_property": true,
+      "save_or_mirror": "direct BCS_SaveGame property (mirrored on BCS_PlayerProgressSubsystem)",
+      "persistence_need": "required; native BCS_SaveGame Map<int32,int32> persists skill item ranks",
+      "consumer_evidence": {
+        "blueprint_kismet": {
+          "total_occurrences": 0,
+          "assets": []
+        },
+        "native_reflection": "BCS_SaveGame : MapProperty<IntProperty,IntProperty>; BCS_PlayerProgressSubsystem : MapProperty<IntProperty,IntProperty>",
+        "occurrence_counts": {
+          "blueprint_kismet": 0,
+          "event_scripts_decoded": 0,
+          "event_scripts": 0,
+          "state_machine": 0,
+          "data_assets": 0,
+          "asset_probe": 0,
+          "classes": 0,
+          "cooked_export_manifest": 0
+        },
+        "blueprint_kismet_assets": []
+      },
+      "schema_impact": {
+        "change": "new_profile_field",
+        "cpp_field": "skill_item_ranks",
+        "json_key": "skillItemRanks",
+        "type": "object canonical decimal ID token -> int [0, 1000000000]",
+        "default": {},
+        "native_property": "BCS_SaveGame.SkillItemRanks : MapProperty<IntProperty,IntProperty>"
+      },
+      "migration_impact": "added by profile schema v1->v2 migration with default {}; v1 payloads remain loadable",
+      "confidence": "high",
+      "notes": "Direct BCS_SaveGame map property plus runtime mirror; exe tokens SkillItemRanks/SkillItemRanks_Key and Save/RestoreSkillItemsToSaveData (exe 0x78d8c70 / 0x78d85a8) corroborate."
+    },
+    {
+      "index": 24,
+      "token": "SeenSkillRanks",
+      "b08_classification": "hypothesized",
+      "b08_role": "Runtime seen skill ranks map",
+      "exe_offsets": [
+        "0x78f88c0",
+        "0x78f8938"
+      ],
+      "exe_offset_verified_against_shipping_exe": true,
+      "native_reflection": {
+        "owners": [
+          {
+            "class": "BCS_PlayerProgressSubsystem",
+            "type": "MapProperty inner=IntProperty value=IntProperty"
+          },
+          {
+            "class": "BCS_SaveGame",
+            "type": "MapProperty inner=IntProperty value=IntProperty"
+          }
+        ],
+        "is_savegame_uproperty": true,
+        "source": "usmap generated from shipping exe via tools/gameplay/state_probe --dump-mappings (11593 types / 2079 enums)"
+      },
+      "category": "direct_savegame_property",
+      "classification": "required",
+      "required_for_save_resume": true,
+      "native_savegame_property": true,
+      "save_or_mirror": "direct BCS_SaveGame property (mirrored on BCS_PlayerProgressSubsystem)",
+      "persistence_need": "required; native BCS_SaveGame Map<int32,int32> persists seen/new skill rank markers",
+      "consumer_evidence": {
+        "blueprint_kismet": {
+          "total_occurrences": 0,
+          "assets": []
+        },
+        "native_reflection": "BCS_SaveGame : MapProperty<IntProperty,IntProperty>; BCS_PlayerProgressSubsystem : MapProperty<IntProperty,IntProperty>",
+        "occurrence_counts": {
+          "blueprint_kismet": 0,
+          "event_scripts_decoded": 0,
+          "event_scripts": 0,
+          "state_machine": 0,
+          "data_assets": 0,
+          "asset_probe": 0,
+          "classes": 0,
+          "cooked_export_manifest": 0
+        },
+        "blueprint_kismet_assets": []
+      },
+      "schema_impact": {
+        "change": "new_profile_field",
+        "cpp_field": "seen_skill_ranks",
+        "json_key": "seenSkillRanks",
+        "type": "object canonical decimal ID token -> int [0, 1000000000]",
+        "default": {},
+        "native_property": "BCS_SaveGame.SeenSkillRanks : MapProperty<IntProperty,IntProperty>"
+      },
+      "migration_impact": "added by profile schema v1->v2 migration with default {}; v1 payloads remain loadable",
+      "confidence": "high",
+      "notes": "Direct BCS_SaveGame map property plus runtime mirror; exe tokens SeenSkillRanks/SeenSkillRanks_Key corroborate; related to SkillItemRanks and MarkAllUnlockedSkillItemsSeen (exe 0x78de400)."
+    },
+    {
+      "index": 25,
+      "token": "SkillItemCache",
+      "b08_classification": "hypothesized",
+      "b08_role": "Runtime skill item cache map",
+      "exe_offsets": [
+        "0x78f8b78",
+        "0x78f8b88"
+      ],
+      "exe_offset_verified_against_shipping_exe": true,
+      "native_reflection": {
+        "owners": [
+          {
+            "class": "BCS_PlayerProgressSubsystem",
+            "type": "MapProperty inner=IntProperty value=ObjectProperty"
+          }
+        ],
+        "is_savegame_uproperty": false,
+        "source": "usmap generated from shipping exe via tools/gameplay/state_probe --dump-mappings (11593 types / 2079 enums)"
+      },
+      "category": "runtime_cache",
+      "classification": "not required",
+      "required_for_save_resume": false,
+      "native_savegame_property": false,
+      "save_or_mirror": "none (BCS_PlayerProgressSubsystem object cache)",
+      "persistence_need": "runtime cache; rebuilt from saved skill item IDs/ranks",
+      "consumer_evidence": {
+        "blueprint_kismet": {
+          "total_occurrences": 0,
+          "assets": []
+        },
+        "native_reflection": "BCS_PlayerProgressSubsystem : MapProperty<IntProperty,ObjectProperty>",
+        "occurrence_counts": {
+          "blueprint_kismet": 0,
+          "event_scripts_decoded": 0,
+          "event_scripts": 0,
+          "state_machine": 0,
+          "data_assets": 0,
+          "asset_probe": 0,
+          "classes": 0,
+          "cooked_export_manifest": 0
+        },
+        "blueprint_kismet_assets": []
+      },
+      "schema_impact": {
+        "change": "none",
+        "reason": "asset/object cache; deterministic rebuild from IDs/ranks; no serialized payload"
+      },
+      "migration_impact": "none (token is not persisted)",
+      "confidence": "high",
+      "notes": "Native BCS_PlayerProgressSubsystem cache map of UObject pointers; not a BCS_SaveGame property."
+    },
+    {
+      "index": 26,
+      "token": "DrinkCache",
+      "b08_classification": "hypothesized",
+      "b08_role": "Runtime drink cache map",
+      "exe_offsets": [
+        "0x78f8a80",
+        "0x78f8ae0"
+      ],
+      "exe_offset_verified_against_shipping_exe": true,
+      "native_reflection": {
+        "owners": [
+          {
+            "class": "BCS_PlayerProgressSubsystem",
+            "type": "MapProperty inner=IntProperty value=ObjectProperty"
+          }
+        ],
+        "is_savegame_uproperty": false,
+        "source": "usmap generated from shipping exe via tools/gameplay/state_probe --dump-mappings (11593 types / 2079 enums)"
+      },
+      "category": "runtime_cache",
+      "classification": "not required",
+      "required_for_save_resume": false,
+      "native_savegame_property": false,
+      "save_or_mirror": "none (BCS_PlayerProgressSubsystem object cache)",
+      "persistence_need": "runtime cache; rebuilt from unlocked drink IDs/data assets",
+      "consumer_evidence": {
+        "blueprint_kismet": {
+          "total_occurrences": 0,
+          "assets": []
+        },
+        "native_reflection": "BCS_PlayerProgressSubsystem : MapProperty<IntProperty,ObjectProperty>",
+        "occurrence_counts": {
+          "blueprint_kismet": 0,
+          "event_scripts_decoded": 0,
+          "event_scripts": 0,
+          "state_machine": 0,
+          "data_assets": 0,
+          "asset_probe": 0,
+          "classes": 0,
+          "cooked_export_manifest": 0
+        },
+        "blueprint_kismet_assets": []
+      },
+      "schema_impact": {
+        "change": "none",
+        "reason": "asset/object cache; deterministic rebuild from IDs; no serialized payload"
+      },
+      "migration_impact": "none (token is not persisted)",
+      "confidence": "high",
+      "notes": "Native BCS_PlayerProgressSubsystem cache map of UObject pointers; not a BCS_SaveGame property."
+    },
+    {
+      "index": 27,
+      "token": "SoulCache",
+      "b08_classification": "hypothesized",
+      "b08_role": "Runtime soul cache map",
+      "exe_offsets": [
+        "0x78f8f28",
+        "0x78f8fa8"
+      ],
+      "exe_offset_verified_against_shipping_exe": true,
+      "native_reflection": {
+        "owners": [
+          {
+            "class": "BCS_SoulSubsystem",
+            "type": "MapProperty inner=NameProperty value=ObjectProperty"
+          }
+        ],
+        "is_savegame_uproperty": false,
+        "source": "usmap generated from shipping exe via tools/gameplay/state_probe --dump-mappings (11593 types / 2079 enums)"
+      },
+      "category": "runtime_cache",
+      "classification": "not required",
+      "required_for_save_resume": false,
+      "native_savegame_property": false,
+      "save_or_mirror": "none (BCS_SoulSubsystem object cache)",
+      "persistence_need": "runtime cache; rebuilt from saved soul IDs/counts",
+      "consumer_evidence": {
+        "blueprint_kismet": {
+          "total_occurrences": 0,
+          "assets": []
+        },
+        "native_reflection": "BCS_SoulSubsystem : MapProperty<NameProperty,ObjectProperty>",
+        "occurrence_counts": {
+          "blueprint_kismet": 0,
+          "event_scripts_decoded": 0,
+          "event_scripts": 0,
+          "state_machine": 0,
+          "data_assets": 0,
+          "asset_probe": 0,
+          "classes": 0,
+          "cooked_export_manifest": 0
+        },
+        "blueprint_kismet_assets": []
+      },
+      "schema_impact": {
+        "change": "none",
+        "reason": "asset/object cache; deterministic rebuild from saved soul collections; no serialized payload"
+      },
+      "migration_impact": "none (token is not persisted)",
+      "confidence": "high",
+      "notes": "Native BCS_SoulSubsystem cache map of UObject pointers; not a BCS_SaveGame property."
+    },
+    {
+      "index": 28,
+      "token": "KeyItemsReturnedThisWin",
+      "b08_classification": "hypothesized",
+      "b08_role": "Runtime key items returned this win",
+      "exe_offsets": [
+        "0x78f8bb8"
+      ],
+      "exe_offset_verified_against_shipping_exe": true,
+      "native_reflection": {
+        "owners": [
+          {
+            "class": "BCS_SoulSubsystem",
+            "type": "ArrayProperty inner=NameProperty"
+          }
+        ],
+        "is_savegame_uproperty": false,
+        "source": "usmap generated from shipping exe via tools/gameplay/state_probe --dump-mappings (11593 types / 2079 enums)"
+      },
+      "category": "runtime_transient_or_getter",
+      "classification": "not required",
+      "required_for_save_resume": false,
+      "native_savegame_property": false,
+      "save_or_mirror": "none (BCS_SoulSubsystem runtime array; not on BCS_SaveGame)",
+      "persistence_need": "not persisted; per-win runtime tracking list on BCS_SoulSubsystem",
+      "consumer_evidence": {
+        "blueprint_kismet": {
+          "total_occurrences": 0,
+          "assets": []
+        },
+        "event_scripts_decoded": {
+          "condition_class": "BCS_ChobiCondition_KeyItemsReturnOnWin",
+          "exact_token_occurrences": 0
+        },
+        "native_reflection": "BCS_SoulSubsystem : ArrayProperty inner=NameProperty (not on BCS_SaveGame)",
+        "occurrence_counts": {
+          "blueprint_kismet": 0,
+          "event_scripts_decoded": 0,
+          "event_scripts": 0,
+          "state_machine": 0,
+          "data_assets": 0,
+          "asset_probe": 0,
+          "classes": 0,
+          "cooked_export_manifest": 0
+        },
+        "blueprint_kismet_assets": []
+      },
+      "schema_impact": {
+        "change": "none",
+        "reason": "per-win transient list consumed by Battle Win scripts/conditions; persistent key-item ownership lives in OwnedKeyItemIDs/EverAcquiredKeyItemIDs"
+      },
+      "migration_impact": "none (token is not persisted)",
+      "confidence": "high",
+      "notes": "Native owner is BCS_SoulSubsystem (runtime array), not BCS_SaveGame; event script CS_Battle_Win checks BCS_ChobiCondition_KeyItemsReturnOnWin."
+    },
+    {
+      "index": 29,
+      "token": "KeyItemsSpitThisWin",
+      "b08_classification": "hypothesized",
+      "b08_role": "Runtime key items spat this win",
+      "exe_offsets": [
+        "0x78f8bd0"
+      ],
+      "exe_offset_verified_against_shipping_exe": true,
+      "native_reflection": {
+        "owners": [
+          {
+            "class": "BCS_SoulSubsystem",
+            "type": "ArrayProperty inner=NameProperty"
+          }
+        ],
+        "is_savegame_uproperty": false,
+        "source": "usmap generated from shipping exe via tools/gameplay/state_probe --dump-mappings (11593 types / 2079 enums)"
+      },
+      "category": "runtime_transient_or_getter",
+      "classification": "not required",
+      "required_for_save_resume": false,
+      "native_savegame_property": false,
+      "save_or_mirror": "none (BCS_SoulSubsystem runtime array; not on BCS_SaveGame)",
+      "persistence_need": "not persisted; per-win runtime tracking list on BCS_SoulSubsystem",
+      "consumer_evidence": {
+        "blueprint_kismet": {
+          "total_occurrences": 0,
+          "assets": []
+        },
+        "event_scripts_decoded": {
+          "condition_class": "BCS_ChobiCondition_KeyItemSpitOnWin",
+          "exact_token_occurrences": 0
+        },
+        "native_reflection": "BCS_SoulSubsystem : ArrayProperty inner=NameProperty (not on BCS_SaveGame)",
+        "occurrence_counts": {
+          "blueprint_kismet": 0,
+          "event_scripts_decoded": 0,
+          "event_scripts": 0,
+          "state_machine": 0,
+          "data_assets": 0,
+          "asset_probe": 0,
+          "classes": 0,
+          "cooked_export_manifest": 0
+        },
+        "blueprint_kismet_assets": []
+      },
+      "schema_impact": {
+        "change": "none",
+        "reason": "per-win transient list consumed by Battle Win scripts/conditions; persistent key-item state lies in SaveGame ID lists"
+      },
+      "migration_impact": "none (token is not persisted)",
+      "confidence": "high",
+      "notes": "Native owner is BCS_SoulSubsystem (runtime array), not BCS_SaveGame; event script CS_Battle_Win checks BCS_ChobiCondition_KeyItemSpitOnWin."
+    },
+    {
+      "index": 30,
+      "token": "UnlockedSkillItems",
+      "b08_classification": "hypothesized",
+      "b08_role": "Runtime unlocked skill item set",
+      "exe_offsets": [
+        "0x78f8580"
+      ],
+      "exe_offset_verified_against_shipping_exe": true,
+      "native_reflection": {
+        "owners": [
+          {
+            "class": "BCS_PlayerProgressSubsystem",
+            "type": "ArrayProperty inner=ObjectProperty"
+          }
+        ],
+        "is_savegame_uproperty": false,
+        "source": "usmap generated from shipping exe via tools/gameplay/state_probe --dump-mappings (11593 types / 2079 enums)"
+      },
+      "category": "runtime_transient_or_getter",
+      "classification": "not required",
+      "required_for_save_resume": false,
+      "native_savegame_property": false,
+      "save_or_mirror": "none (BCS_PlayerProgressSubsystem runtime object list)",
+      "persistence_need": "runtime object list; rebuilt from saved CurrentSkillItemIDs/SkillItemRanks/SeenSkillRanks and data assets",
+      "consumer_evidence": {
+        "blueprint_kismet": {
+          "total_occurrences": 0,
+          "assets": []
+        },
+        "exe_strings": [
+          "GetUnlockedSkillItems exe 0x78d1ac0",
+          "MarkAllUnlockedSkillItemsSeen exe 0x78de400"
+        ],
+        "native_reflection": "BCS_PlayerProgressSubsystem : ArrayProperty inner=ObjectProperty (not on BCS_SaveGame)",
+        "occurrence_counts": {
+          "blueprint_kismet": 0,
+          "event_scripts_decoded": 0,
+          "event_scripts": 0,
+          "state_machine": 0,
+          "data_assets": 0,
+          "asset_probe": 0,
+          "classes": 0,
+          "cooked_export_manifest": 0
+        },
+        "blueprint_kismet_assets": []
+      },
+      "schema_impact": {
+        "change": "none",
+        "reason": "runtime UObject list; no SaveGame array of unlocked skill items; saved data is CurrentSkillItemIDs plus rank maps (now persisted)"
+      },
+      "migration_impact": "none (token is not persisted)",
+      "confidence": "medium",
+      "notes": "No SaveGame backing field and no BP token hits; derived from persisted skill IDs/rank maps and skill data assets. Exact rebuild rule was not decompiled."
+    },
+    {
+      "index": 31,
+      "token": "CurrentSkillItems",
+      "b08_classification": "hypothesized",
+      "b08_role": "Runtime current skill items",
+      "exe_offsets": [
+        "0x78f8618"
+      ],
+      "exe_offset_verified_against_shipping_exe": true,
+      "native_reflection": {
+        "owners": [
+          {
+            "class": "BCS_PlayerProgressSubsystem",
+            "type": "ArrayProperty inner=ObjectProperty"
+          }
+        ],
+        "is_savegame_uproperty": false,
+        "source": "usmap generated from shipping exe via tools/gameplay/state_probe --dump-mappings (11593 types / 2079 enums)"
+      },
+      "category": "runtime_mirror_of_saved_field",
+      "classification": "required",
+      "required_for_save_resume": true,
+      "native_savegame_property": false,
+      "save_or_mirror": "runtime mirror -> existing profile field currentSkillItemIDs (BCS_SaveGame.CurrentSkillItemIDs)",
+      "persistence_need": "required; runtime object list mirroring persisted BCS_SaveGame.CurrentSkillItemIDs",
+      "consumer_evidence": {
+        "blueprint_kismet": {
+          "total_occurrences": 59,
+          "assets": [
+            {
+              "asset": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectTrickCard.uasset",
+              "occurrences": 34
+            },
+            {
+              "asset": "Bacchus/Gameplay/MainGame/SkillItem/BP_SkillItemPlacementHandler.uasset",
+              "occurrences": 14
+            },
+            {
+              "asset": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_DrawCard.uasset",
+              "occurrences": 9
+            },
+            {
+              "asset": "Bacchus/Gameplay/MainGame/SkillItem/Skill/BP_SkillEffect_ChangeOtherCardRandom.uasset",
+              "occurrences": 2
+            }
+          ],
+          "detail": "GetCurrentSkillItems occurs 57 times across SelectTrickCard/PlacementHandler/DrawCard"
+        },
+        "exe_strings": [
+          "SaveCurrentSkillItemsToSaveData exe 0x78eb890",
+          "RestoreCurrentSkillItemsFromSaveData exe 0x78eb760"
+        ],
+        "native_reflection": "BCS_PlayerProgressSubsystem : ArrayProperty inner=ObjectProperty; source BCS_SaveGame.CurrentSkillItemIDs : ArrayProperty inner=IntProperty",
+        "occurrence_counts": {
+          "blueprint_kismet": 59,
+          "event_scripts_decoded": 0,
+          "event_scripts": 0,
+          "state_machine": 0,
+          "data_assets": 0,
+          "asset_probe": 0,
+          "classes": 0,
+          "cooked_export_manifest": 0
+        },
+        "blueprint_kismet_assets": [
+          {
+            "asset": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectTrickCard.uasset",
+            "occurrences": 34
+          },
+          {
+            "asset": "Bacchus/Gameplay/MainGame/SkillItem/BP_SkillItemPlacementHandler.uasset",
+            "occurrences": 14
+          },
+          {
+            "asset": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_DrawCard.uasset",
+            "occurrences": 9
+          },
+          {
+            "asset": "Bacchus/Gameplay/MainGame/SkillItem/Skill/BP_SkillEffect_ChangeOtherCardRandom.uasset",
+            "occurrences": 2
+          }
+        ]
+      },
+      "schema_impact": {
+        "change": "none_existing_field",
+        "existing_profile_field": "current_skill_item_ids",
+        "json_key": "currentSkillItemIDs",
+        "native_savegame_property": "BCS_SaveGame.CurrentSkillItemIDs"
+      },
+      "migration_impact": "none (covered by existing r04 profile field currentSkillItemIDs)",
+      "confidence": "high",
+      "notes": "Main-game skill states consume CurrentSkillItems heavily; exe Save/RestoreCurrentSkillItemsFromSaveData methods and SaveGame CurrentSkillItemIDs confirm persistence."
+    },
+    {
+      "index": 32,
+      "token": "RetiredSkillItems",
+      "b08_classification": "hypothesized",
+      "b08_role": "Runtime retired skill items",
+      "exe_offsets": [
+        "0x78f8658"
+      ],
+      "exe_offset_verified_against_shipping_exe": true,
+      "native_reflection": {
+        "owners": [
+          {
+            "class": "BCS_PlayerProgressSubsystem",
+            "type": "ArrayProperty inner=ObjectProperty"
+          }
+        ],
+        "is_savegame_uproperty": false,
+        "source": "usmap generated from shipping exe via tools/gameplay/state_probe --dump-mappings (11593 types / 2079 enums)"
+      },
+      "category": "runtime_transient_or_getter",
+      "classification": "not required",
+      "required_for_save_resume": false,
+      "native_savegame_property": false,
+      "save_or_mirror": "none (BCS_PlayerProgressSubsystem runtime object list)",
+      "persistence_need": "runtime object list; not persisted (no SaveGame backing field found)",
+      "consumer_evidence": {
+        "blueprint_kismet": {
+          "total_occurrences": 0,
+          "assets": []
+        },
+        "native_reflection": "BCS_PlayerProgressSubsystem : ArrayProperty inner=ObjectProperty (not on BCS_SaveGame)",
+        "occurrence_counts": {
+          "blueprint_kismet": 0,
+          "event_scripts_decoded": 0,
+          "event_scripts": 0,
+          "state_machine": 0,
+          "data_assets": 0,
+          "asset_probe": 0,
+          "classes": 0,
+          "cooked_export_manifest": 0
+        },
+        "blueprint_kismet_assets": []
+      },
+      "schema_impact": {
+        "change": "none",
+        "reason": "runtime retired/evicted skill item list; no SaveGame array; derived from current skill items/ranks and rules"
+      },
+      "migration_impact": "none (token is not persisted)",
+      "confidence": "medium",
+      "notes": "No BCS_SaveGame backing field and no BP token hits; native owner is the same runtime subsystem as UnlockedSkillItems/CurrentSkillItems. Rebuild rule not decompiled."
+    },
+    {
+      "index": 33,
+      "token": "CurrentSoulCapacity",
+      "b08_classification": "hypothesized",
+      "b08_role": "Runtime soul capacity",
+      "exe_offsets": [
+        "0x78f8170"
+      ],
+      "exe_offset_verified_against_shipping_exe": true,
+      "native_reflection": {
+        "owners": [
+          {
+            "class": "BCS_PlayerProgressSubsystem",
+            "type": "IntProperty"
+          }
+        ],
+        "is_savegame_uproperty": false,
+        "source": "usmap generated from shipping exe via tools/gameplay/state_probe --dump-mappings (11593 types / 2079 enums)"
+      },
+      "category": "derived_runtime_value",
+      "classification": "not required",
+      "required_for_save_resume": false,
+      "native_savegame_property": false,
+      "save_or_mirror": "none (BCS_PlayerProgressSubsystem runtime derived value)",
+      "persistence_need": "derived runtime stat; not persisted",
+      "consumer_evidence": {
+        "blueprint_kismet": {
+          "total_occurrences": 0,
+          "assets": []
+        },
+        "native_reflection": "BCS_PlayerProgressSubsystem : IntProperty (not on BCS_SaveGame)",
+        "occurrence_counts": {
+          "blueprint_kismet": 0,
+          "event_scripts_decoded": 0,
+          "event_scripts": 0,
+          "state_machine": 0,
+          "data_assets": 0,
+          "asset_probe": 0,
+          "classes": 0,
+          "cooked_export_manifest": 0
+        },
+        "blueprint_kismet_assets": []
+      },
+      "schema_impact": {
+        "change": "none",
+        "reason": "derived from acquired/owned souls and soul data/config; reconstructed from saved soul collections"
+      },
+      "migration_impact": "none (token is not persisted)",
+      "confidence": "medium",
+      "notes": "Native owner BCS_PlayerProgressSubsystem runtime property; no SaveGame counterpart. Exact derivation not decompiled."
+    },
+    {
+      "index": 34,
+      "token": "CurrentSoulVariety",
+      "b08_classification": "hypothesized",
+      "b08_role": "Runtime soul variety counter",
+      "exe_offsets": [
+        "0x78f81a0"
+      ],
+      "exe_offset_verified_against_shipping_exe": true,
+      "native_reflection": {
+        "owners": [
+          {
+            "class": "BCS_PlayerProgressSubsystem",
+            "type": "IntProperty"
+          }
+        ],
+        "is_savegame_uproperty": false,
+        "source": "usmap generated from shipping exe via tools/gameplay/state_probe --dump-mappings (11593 types / 2079 enums)"
+      },
+      "category": "derived_runtime_value",
+      "classification": "not required",
+      "required_for_save_resume": false,
+      "native_savegame_property": false,
+      "save_or_mirror": "none (BCS_PlayerProgressSubsystem runtime derived value)",
+      "persistence_need": "derived runtime stat; not persisted",
+      "consumer_evidence": {
+        "blueprint_kismet": {
+          "total_occurrences": 0,
+          "assets": []
+        },
+        "native_reflection": "BCS_PlayerProgressSubsystem : IntProperty (not on BCS_SaveGame)",
+        "occurrence_counts": {
+          "blueprint_kismet": 0,
+          "event_scripts_decoded": 0,
+          "event_scripts": 0,
+          "state_machine": 0,
+          "data_assets": 0,
+          "asset_probe": 0,
+          "classes": 0,
+          "cooked_export_manifest": 0
+        },
+        "blueprint_kismet_assets": []
+      },
+      "schema_impact": {
+        "change": "none",
+        "reason": "derived from distinct acquired souls/soul counts; reconstructed from saved soul collections"
+      },
+      "migration_impact": "none (token is not persisted)",
+      "confidence": "medium",
+      "notes": "Native owner BCS_PlayerProgressSubsystem runtime property; no SaveGame counterpart. Exact derivation not decompiled."
+    },
+    {
+      "index": 35,
+      "token": "bWonCoinFlip",
+      "b08_classification": "hypothesized",
+      "b08_role": "Per-run coin flip outcome flag",
+      "exe_offsets": [
+        "0x78e76e8"
+      ],
+      "exe_offset_verified_against_shipping_exe": true,
+      "native_reflection": {
+        "owners": [
+          {
+            "class": "BCS_MainGameSubsystem",
+            "type": "BoolProperty"
+          }
+        ],
+        "is_savegame_uproperty": false,
+        "source": "usmap generated from shipping exe via tools/gameplay/state_probe --dump-mappings (11593 types / 2079 enums)"
+      },
+      "category": "runtime_transient_or_getter",
+      "classification": "not required",
+      "required_for_save_resume": false,
+      "native_savegame_property": false,
+      "save_or_mirror": "none (BCS_MainGameSubsystem property; not on BCS_SaveGame)",
+      "persistence_need": "not persisted; per-battle coin-flip outcome flag",
+      "consumer_evidence": {
+        "blueprint_kismet": {
+          "total_occurrences": 4,
+          "assets": [
+            {
+              "asset": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_CoinFlip.uasset",
+              "occurrences": 4
+            }
+          ]
+        },
+        "native_reflection": "BCS_MainGameSubsystem : BoolProperty (not on BCS_SaveGame)",
+        "occurrence_counts": {
+          "blueprint_kismet": 4,
+          "event_scripts_decoded": 0,
+          "event_scripts": 0,
+          "state_machine": 0,
+          "data_assets": 0,
+          "asset_probe": 0,
+          "classes": 0,
+          "cooked_export_manifest": 0
+        },
+        "blueprint_kismet_assets": [
+          {
+            "asset": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_CoinFlip.uasset",
+            "occurrences": 4
+          }
+        ]
+      },
+      "schema_impact": {
+        "change": "none",
+        "reason": "per-battle coin flip state consumed by GA_MainGameState_CoinFlip; reset each battle and not part of SaveGame"
+      },
+      "migration_impact": "none (token is not persisted)",
+      "confidence": "high",
+      "notes": "Native owner BCS_MainGameSubsystem, not BCS_SaveGame; BP CoinFlip state uses it."
+    },
+    {
+      "index": 36,
+      "token": "CurrentTurn",
+      "b08_classification": "hypothesized",
+      "b08_role": "Runtime current turn",
+      "exe_offsets": [
+        "0x78e75e8"
+      ],
+      "exe_offset_verified_against_shipping_exe": true,
+      "native_reflection": {
+        "owners": [
+          {
+            "class": "BCS_MainGameSubsystem",
+            "type": "IntProperty"
+          }
+        ],
+        "is_savegame_uproperty": false,
+        "source": "usmap generated from shipping exe via tools/gameplay/state_probe --dump-mappings (11593 types / 2079 enums)"
+      },
+      "category": "runtime_transient_or_getter",
+      "classification": "not required",
+      "required_for_save_resume": false,
+      "native_savegame_property": false,
+      "save_or_mirror": "none (BCS_MainGameSubsystem property; not on BCS_SaveGame)",
+      "persistence_need": "not persisted; per-battle turn counter reset on battle start",
+      "consumer_evidence": {
+        "blueprint_kismet": {
+          "total_occurrences": 8,
+          "assets": [
+            {
+              "asset": "Bacchus/Art/UI/MainGame/Round/WB_MainGame_RountTurnCount.uasset",
+              "occurrences": 4
+            },
+            {
+              "asset": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_ReduceAlcohol.uasset",
+              "occurrences": 2
+            },
+            {
+              "asset": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_SuggestChangeRules.uasset",
+              "occurrences": 2
+            }
+          ]
+        },
+        "state_machine": {
+          "occurrences": 6,
+          "detail": "BCS_MainGameSubsystem property and AddCurrentTurn method"
+        },
+        "event_scripts_decoded": {
+          "occurrences": 3,
+          "detail": "BCS_ChobiCondition_CurrentTurn condition class used by CS_Battle_Glass_Wait_Select"
+        },
+        "native_reflection": "BCS_MainGameSubsystem : IntProperty (not on BCS_SaveGame)",
+        "occurrence_counts": {
+          "blueprint_kismet": 8,
+          "event_scripts_decoded": 3,
+          "event_scripts": 6,
+          "state_machine": 6,
+          "data_assets": 0,
+          "asset_probe": 0,
+          "classes": 4,
+          "cooked_export_manifest": 0
+        },
+        "blueprint_kismet_assets": [
+          {
+            "asset": "Bacchus/Art/UI/MainGame/Round/WB_MainGame_RountTurnCount.uasset",
+            "occurrences": 4
+          },
+          {
+            "asset": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_ReduceAlcohol.uasset",
+            "occurrences": 2
+          },
+          {
+            "asset": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_SuggestChangeRules.uasset",
+            "occurrences": 2
+          }
+        ]
+      },
+      "schema_impact": {
+        "change": "none",
+        "reason": "per-battle turn counter on main-game subsystem; persistent progress is ClearRoundIndex/EachRoundWinCounts, not in-battle turn"
+      },
+      "migration_impact": "none (token is not persisted)",
+      "confidence": "high",
+      "notes": "Native owner BCS_MainGameSubsystem; consumed by turn-count UI and in-battle states/conditions; no SaveGame property."
+    },
+    {
+      "index": 37,
+      "token": "bFamInRoom",
+      "b08_classification": "hypothesized",
+      "b08_role": "Per-turn fam-in-room flag",
+      "exe_offsets": [
+        "0x78e1710"
+      ],
+      "exe_offset_verified_against_shipping_exe": true,
+      "native_reflection": {
+        "owners": [
+          {
+            "class": "BCS_SaveGame",
+            "type": "BoolProperty"
+          }
+        ],
+        "is_savegame_uproperty": true,
+        "source": "usmap generated from shipping exe via tools/gameplay/state_probe --dump-mappings (11593 types / 2079 enums)"
+      },
+      "category": "direct_savegame_property",
+      "classification": "required",
+      "required_for_save_resume": true,
+      "native_savegame_property": true,
+      "save_or_mirror": "direct BCS_SaveGame property",
+      "persistence_need": "required; native BCS_SaveGame BoolProperty persists whether the Fam is in the room",
+      "consumer_evidence": {
+        "blueprint_kismet": {
+          "total_occurrences": 0,
+          "assets": []
+        },
+        "event_scripts_decoded": {
+          "detail": "BCS_ChobiCondition_FamInRoom condition appears in CS_Battle_Start/CS_Battle_Win (condition class name, not raw token count)"
+        },
+        "native_reflection": "BCS_SaveGame : BoolProperty (46 own props)",
+        "occurrence_counts": {
+          "blueprint_kismet": 0,
+          "event_scripts_decoded": 0,
+          "event_scripts": 0,
+          "state_machine": 0,
+          "data_assets": 0,
+          "asset_probe": 0,
+          "classes": 0,
+          "cooked_export_manifest": 0
+        },
+        "blueprint_kismet_assets": []
+      },
+      "schema_impact": {
+        "change": "new_profile_field",
+        "cpp_field": "fam_in_room",
+        "json_key": "bFamInRoom",
+        "type": "bool",
+        "default": false,
+        "native_property": "BCS_SaveGame.bFamInRoom : BoolProperty"
+      },
+      "migration_impact": "added by profile schema v1->v2 migration with default false; v1 payloads remain loadable",
+      "confidence": "high",
+      "notes": "Resolved by native usmap reflection as direct BCS_SaveGame UPROPERTY; BCS_ChobiCondition_FamInRoom consumes state in Battle Start/Win scripts."
+    },
+    {
+      "index": 38,
+      "token": "bLevelAdvancedOnThisStart",
+      "b08_classification": "hypothesized",
+      "b08_role": "Run flag: level advanced on this start",
+      "exe_offsets": [
+        "0x78e7a38"
+      ],
+      "exe_offset_verified_against_shipping_exe": true,
+      "native_reflection": {
+        "owners": [
+          {
+            "class": "BCS_MainGameSubsystem",
+            "type": "BoolProperty"
+          }
+        ],
+        "is_savegame_uproperty": false,
+        "source": "usmap generated from shipping exe via tools/gameplay/state_probe --dump-mappings (11593 types / 2079 enums)"
+      },
+      "category": "runtime_transient_or_getter",
+      "classification": "not required",
+      "required_for_save_resume": false,
+      "native_savegame_property": false,
+      "save_or_mirror": "none (BCS_MainGameSubsystem property; not on BCS_SaveGame)",
+      "persistence_need": "not persisted; per-level-start runtime flag",
+      "consumer_evidence": {
+        "blueprint_kismet": {
+          "total_occurrences": 0,
+          "assets": []
+        },
+        "state_machine": {
+          "occurrences": 2,
+          "detail": "BCS_MainGameSubsystem property listing and reset note"
+        },
+        "native_reflection": "BCS_MainGameSubsystem : BoolProperty (not on BCS_SaveGame)",
+        "occurrence_counts": {
+          "blueprint_kismet": 0,
+          "event_scripts_decoded": 0,
+          "event_scripts": 0,
+          "state_machine": 2,
+          "data_assets": 0,
+          "asset_probe": 0,
+          "classes": 0,
+          "cooked_export_manifest": 0
+        },
+        "blueprint_kismet_assets": []
+      },
+      "schema_impact": {
+        "change": "none",
+        "reason": "per-start flag used while starting a game level (BCS_ChobiCondition_LevelAdvanced); recomputed each start"
+      },
+      "migration_impact": "none (token is not persisted)",
+      "confidence": "high",
+      "notes": "Native owner BCS_MainGameSubsystem, not BCS_SaveGame; state_machine documents it as a runtime MainGameSubsystem property."
+    },
+    {
+      "index": 39,
+      "token": "bChooseBorderlessResolution",
+      "b08_classification": "hypothesized",
+      "b08_role": "Settings UI flow flag (may be transient)",
+      "exe_offsets": [
+        "0x78fe100"
+      ],
+      "exe_offset_verified_against_shipping_exe": true,
+      "native_reflection": {
+        "owners": [],
+        "is_savegame_uproperty": false,
+        "source": "usmap generated from shipping exe via tools/gameplay/state_probe --dump-mappings (11593 types / 2079 enums)",
+        "note": "no matching UPROPERTY in usmap dump; name observed only in exe strings (and BP kismet where noted)"
+      },
+      "category": "settings_ui_or_other_system",
+      "classification": "not required",
+      "required_for_save_resume": false,
+      "native_savegame_property": false,
+      "save_or_mirror": "none (no UPROPERTY match anywhere in usmap; related settings field BorderlessRenderResolution lives on BCS_GameUserSettings)",
+      "persistence_need": "not persisted in profile; UI/settings-flow local flag",
+      "consumer_evidence": {
+        "blueprint_kismet": {
+          "total_occurrences": 0,
+          "assets": []
+        },
+        "exe_neighbors": [
+          "near UI method strings GetSkillEffects/OpenTrickList/RequiredSkillItems/GetLevelUpParamDiff (exe 0x78fe0b0..0x78fe258) and RunQualityBenchmark (exe 0x78fe4b0)"
+        ],
+        "native_reflection": "No UPROPERTY match; BCS_GameUserSettings has BorderlessRenderResolution : StructProperty<IntPoint>",
+        "occurrence_counts": {
+          "blueprint_kismet": 0,
+          "event_scripts_decoded": 0,
+          "event_scripts": 0,
+          "state_machine": 0,
+          "data_assets": 0,
+          "asset_probe": 0,
+          "classes": 0,
+          "cooked_export_manifest": 0
+        },
+        "blueprint_kismet_assets": []
+      },
+      "schema_impact": {
+        "change": "none",
+        "reason": "settings UI/flow local flag; no native UPROPERTY; display preference persistence is represented separately by BCS_GameUserSettings.BorderlessRenderResolution (settings schema), not profile save"
+      },
+      "migration_impact": "none (token is not persisted)",
+      "confidence": "medium",
+      "notes": "No matching UPROPERTY in the usmap dump and 0 BP kismet hits; exe placement is near settings/UI strings. BorderlessRenderResolution on BCS_GameUserSettings is the reflected display setting. Byte-check correction: the b08 second offset 0x78fe4b0 points at the neighbor ASCII string RunQualityBenchmark; only 0x78fe100 is an occurrence of bChooseBorderlessResolution.",
+      "exe_neighbor_offsets": [
+        {
+          "offset": "0x78fe4b0",
+          "text": "RunQualityBenchmark",
+          "note": "b08 save_schema.json carried this as the RunQualityBenchmark benchmark neighbor; it is not an occurrence of bChooseBorderlessResolution"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "exe_offsets_checked": 47,
+    "exe_offsets_mismatches": 0,
+    "exe_offset_corrections": [
+      {
+        "token": "bChooseBorderlessResolution",
+        "removed_offset": "0x78fe4b0",
+        "reason": "bytes at 0x78fe4b0 are the neighbor ASCII string RunQualityBenchmark, not bChooseBorderlessResolution",
+        "actual_token_offset": "0x78fe100"
+      }
+    ],
+    "exe_neighbors_checked": 1,
+    "exe_neighbors_mismatches": 0,
+    "mappings": {
+      "command": "tools/gameplay/state_probe/bin/Release/net10.0/StateProbe.exe --dump-mappings \"^(BCS_(SaveGame|SearchSaveState|SearchSavedRabbitAssignment|SearchSavedSoulAssignment|PlayerProgressSubsystem|SoulSubsystem|MainGameSubsystem|KeyItemReturnOnWin|GameLevelRoundData|GameUserSettings|MainGameRuleDataAsset))$\"",
+      "classes_checked": 11,
+      "errors": 0,
+      "token_owner_entries_checked": 38,
+      "tokens_with_owners": 35,
+      "tokens_without_owners": 4
+    },
+    "docs_modified": [
+      "docs/gameplay/save_schema.md",
+      "docs/architecture/save_schema_evidence.md",
+      "docs/architecture/persistence.md"
+    ],
+    "save_schema_json_modified": true,
+    "verifier": "tools/gameplay/verify_b20_token_evidence.py",
+    "host_tests_command": "python tools\\save\\run_host_tests.py --clean",
+    "host_tests_result": "2/2 CTest binaries passed; 31 tests, 1186 checks, 0 failed/0 failed checks (includes new ProfileSaveV1Migration and extended ProfileSaveRoundTripAndValidation)",
+    "code_changes": [
+      "src/save/include/dg/save/gameplay.hpp",
+      "src/save/src/gameplay.cpp",
+      "src/save/tests/test_save.cpp"
+    ]
+  }
+}
