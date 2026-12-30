@@ -1,0 +1,174 @@
+{
+  "ok": true,
+  "preflight_gate": "KNOWN_BLOCKER_4_IL_MARKER_FILES",
+  "schema": "tam07-ci-sim/1",
+  "steps": {
+    "apply_overlay": {
+      "already_missing": 0,
+      "deleted": 6,
+      "deleted_paths": [
+        "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shader",
+        "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shader.meta",
+        "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shader",
+        "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shader.meta",
+        "Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shader",
+        "Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shader.meta"
+      ],
+      "deletions_requested": 6,
+      "files": 420,
+      "returncode": 0,
+      "seconds": 0.54,
+      "stderr": "",
+      "tail": [
+        "overlay: delete Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shader (3473 bytes, sha256 303079f7727397f65a6dd9e4b4135244bd26b427686b4d678f2bcaec7fe43ef2)",
+        "overlay: delete Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shader.meta (243 bytes, sha256 e4a8e401529287468d16c7dfe0fe0a6a924f8b683fe95820d96ae63ba12871c2)",
+        "overlay OK: files=420 bytes=2810463 deletions=6 already_missing=0 dry_run=False manifest=C:\\taming\\sim3\\overlay-manifest.json"
+      ],
+      "total_bytes": 2810463
+    },
+    "apply_overlay_second": {
+      "already_missing": 6,
+      "deleted": 0,
+      "returncode": 0
+    },
+    "overlay_build": {
+      "overlay": {
+        "files": 421,
+        "sha256": "3b6193e3b0f0b52a778a243c1aac978f5559d8fd74ef36fafdf08ddce89f8f41",
+        "total_bytes": 2810867
+      },
+      "stage_overlay_files": 328,
+      "tam02": {
+        "copied": 234,
+        "excluded": [
+          "Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs",
+          "Assets/Scripts/Assembly-CSharp/Properties/AssemblyInfo.cs"
+        ]
+      },
+      "tam04": {
+        "copied": 94,
+        "excluded": [
+          "Assets/Scenes/MassageRoom.unity",
+          "Assets/Scripts/Assembly-CSharp/_PrivateImplementationDetails_.cs.meta"
+        ]
+      },
+      "tam05_changed_files": 64,
+      "tam05_new_files": 28,
+      "tam05_planned": {
+        "create": 28,
+        "remove": 6,
+        "replace": 63,
+        "scene_prune": 1
+      },
+      "tam05_removed_files": [
+        "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shader",
+        "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shader.meta",
+        "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shader",
+        "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shader.meta",
+        "Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shader",
+        "Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shader.meta"
+      ],
+      "tam05_result": {
+        "created": 28,
+        "removed": 6,
+        "scene_written": true,
+        "semantic_materials": 7,
+        "written": 91
+      }
+    },
+    "overlay_source": {
+      "dir": "C:\\taming\\sim3\\overlay-prebuilt",
+      "mode": "built_from_sources",
+      "tree": {
+        "files": 421,
+        "sha256": "3b6193e3b0f0b52a778a243c1aac978f5559d8fd74ef36fafdf08ddce89f8f41",
+        "total_bytes": 2810867
+      }
+    },
+    "preflight": {
+      "counts": {
+        "all_cs": 396,
+        "dummy_class_cs": 0,
+        "dummy_shaders": 2,
+        "firstpass_cs": 9,
+        "hard_marker_files": 4,
+        "hard_marker_occurrences": 5,
+        "missing_cs_meta": 0,
+        "scripts_cs": 386,
+        "zero_byte_cs": []
+      },
+      "errors": [
+        "4 C# file(s) contain unrecovered IL markers that cannot compile: Assets/Scripts/Assembly-CSharp/ActionEntryButton.cs, Assets/Scripts/Assembly-CSharp/ArinNextPanel.cs, Assets/Scripts/Assembly-CSharp/Reception/Controllers/CommandExecutor.cs, Assets/Scripts/Assembly-CSharp/WRMY/Lobby/HStatusPage.cs"
+      ],
+      "hard_marker_files": [
+        "Assets/Scripts/Assembly-CSharp/ActionEntryButton.cs",
+        "Assets/Scripts/Assembly-CSharp/ArinNextPanel.cs",
+        "Assets/Scripts/Assembly-CSharp/Reception/Controllers/CommandExecutor.cs",
+        "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/HStatusPage.cs"
+      ],
+      "hard_markers": {
+        "Assets/Scripts/Assembly-CSharp/ActionEntryButton.cs": [
+          {
+            "line": 469,
+            "text": "/*Error: End of method reached without returning.*/;"
+          }
+        ],
+        "Assets/Scripts/Assembly-CSharp/ArinNextPanel.cs": [
+          {
+            "line": 764,
+            "text": "/*Error: End of method reached without returning.*/;"
+          }
+        ],
+        "Assets/Scripts/Assembly-CSharp/Reception/Controllers/CommandExecutor.cs": [
+          {
+            "line": 10660,
+            "text": "/*Error: End of method reached without returning.*/;"
+          },
+          {
+            "line": 10675,
+            "text": "/*Error: End of method reached without returning.*/;"
+          }
+        ],
+        "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/HStatusPage.cs": [
+          {
+            "line": 1650,
+            "text": "/*Error: End of method reached without returning.*/;"
+          }
+        ]
+      },
+      "known_blocker": true,
+      "returncode": 1,
+      "status": "BLOCKED_KNOWN_4_IL_MARKERS",
+      "warnings": [
+        "2/56 shader(s) are AssetRipper DummyShaderTextExporter stubs"
+      ]
+    },
+    "prepare": {
+      "returncode": 0,
+      "seconds": 9.21,
+      "stderr": "",
+      "tail": [
+        "Prepared UnityProject: 386 scripts, 24 plugin DLLs, 9 scenes, Unity 6000.0.85f1",
+        "prepare_project OK: extracted=7194 dropped=5 plugin_metas_patched=24 library_preserved=False"
+      ]
+    },
+    "verify_overlay": {
+      "counts": {
+        "materials": 54,
+        "overlay_files": 91,
+        "shader_assets_Assets_Shader": 59
+      },
+      "failed_checks": [],
+      "guid_mode": "reexport_project_guids_preserved",
+      "ok": true,
+      "passed_checks": 15,
+      "returncode": 0,
+      "seconds": 1.46,
+      "tail": [
+        "VERIFY PASS (15/15 checks) guid_mode=reexport_project_guids_preserved"
+      ],
+      "total_checks": 15
+    }
+  },
+  "work_dir": "C:\\taming\\sim3"
+}

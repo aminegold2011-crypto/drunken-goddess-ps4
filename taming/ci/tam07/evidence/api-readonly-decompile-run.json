@@ -1,0 +1,145 @@
+{
+  "api_errors": [],
+  "artifacts": [
+    {
+      "archive_download_url": "https://api.github.com/repos/aminegold1970-bot/MyDystopianRobotGirlfriend-Unity-iOS/actions/artifacts/18249781582/zip",
+      "created_at": "2026-12-30T14:39:12Z",
+      "expired": false,
+      "id": 18249781582,
+      "name": "taming-scripts",
+      "size_in_bytes": 3030339
+    },
+    {
+      "archive_download_url": "https://api.github.com/repos/aminegold1970-bot/MyDystopianRobotGirlfriend-Unity-iOS/actions/artifacts/18248449635/zip",
+      "created_at": "2026-12-30T14:39:09Z",
+      "expired": false,
+      "id": 18248449635,
+      "name": "taming-unity-export",
+      "size_in_bytes": 271249542
+    }
+  ],
+  "jobs": [
+    {
+      "completed_at": "2026-12-30T14:39:21Z",
+      "conclusion": "success",
+      "id": 163334756453,
+      "name": "Fetch Windows IL2CPP build, export Unity project and recover scripts",
+      "runner_name": "GitHub Actions 1000002669",
+      "started_at": "2026-12-30T14:32:21Z",
+      "status": "completed",
+      "steps": [
+        {
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Check out repository",
+          "number": 2,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Runner info",
+          "number": 3,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Setup .NET 10",
+          "number": 4,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Build pinned AssetRipper CLI with Cpp2IL IL recovery enabled",
+          "number": 5,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Fetch and decrypt original Windows build",
+          "number": 6,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Inspect game with AssetRipper",
+          "number": 7,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Export full Unity project with Cpp2IL-recovered method bodies",
+          "number": 8,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Summarize export",
+          "number": 9,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Package export",
+          "number": 10,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Upload export artifacts",
+          "number": 11,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Upload small scripts and logs bundle",
+          "number": 12,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Post Setup .NET 10",
+          "number": 23,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Post Check out repository",
+          "number": 24,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 25,
+          "status": "completed"
+        }
+      ]
+    }
+  ],
+  "repo": "aminegold1970-bot/MyDystopianRobotGirlfriend-Unity-iOS",
+  "run": {
+    "conclusion": "success",
+    "created_at": "2026-12-30T14:32:14Z",
+    "display_title": "Taming Massage Parlor - Windows IL2CPP decompile (AssetRipper + Cpp2IL)",
+    "event": "workflow_dispatch",
+    "head_branch": "main",
+    "head_sha": "4fcdb108046176bd626e7ed0981ce727f546e13f",
+    "html_url": "https://github.com/aminegold1970-bot/MyDystopianRobotGirlfriend-Unity-iOS/actions/runs/52770793666",
+    "name": "Taming Massage Parlor - Windows IL2CPP decompile (AssetRipper + Cpp2IL)",
+    "run_attempt": 1,
+    "run_started_at": "2026-12-30T14:32:14Z",
+    "status": "completed",
+    "updated_at": "2026-12-30T14:39:22Z",
+    "workflow_id": 474119945
+  },
+  "run_id": 52770793666,
+  "schema": "tam07-ci-evidence/1",
+  "verdict": "GITHUB_RUN_SUCCESS",
+  "workflow_filter": "taming-decompile.yml",
+  "workflow_warning": "run name 'Taming Massage Parlor - Windows IL2CPP decompile (AssetRipper + Cpp2IL)' does not contain 'taming-decompile.yml'"
+}

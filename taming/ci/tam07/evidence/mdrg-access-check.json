@@ -1,0 +1,51 @@
+{
+  "actions_secrets": {
+    "error": "{\"message\":\"You must have repository read permissions or have the repository secrets fine-grained permission.\",\"documentation_url\":\"https://docs.github.com/rest/actions/secrets#list-repository-secrets",
+    "http": 403,
+    "total_count": null
+  },
+  "checked_utc": "2026-12-30",
+  "export_run_52770793666": {
+    "conclusion": "success",
+    "created_at": "2026-12-30T14:32:14Z",
+    "head_branch": "main",
+    "head_sha": "4fcdb108046176bd626e7ed0981ce727f546e13f",
+    "name": "Taming Massage Parlor - Windows IL2CPP decompile (AssetRipper + Cpp2IL)",
+    "status": "completed"
+  },
+  "export_run_artifacts": [
+    {
+      "expired": false,
+      "id": 18249781582,
+      "name": "taming-scripts",
+      "size_in_bytes": 3030339
+    },
+    {
+      "expired": false,
+      "id": 18248449635,
+      "name": "taming-unity-export",
+      "size_in_bytes": 271249542
+    }
+  ],
+  "repo": "aminegold1970-bot/MyDystopianRobotGirlfriend-Unity-iOS",
+  "repo_default_branch": "main",
+  "repo_permissions": {
+    "admin": false,
+    "maintain": false,
+    "pull": true,
+    "push": false,
+    "triage": false
+  },
+  "schema": "tam07-mdrg-access-check/1",
+  "taming_ios_runs": {
+    "http": 200,
+    "runs": [],
+    "total_count": 0
+  },
+  "taming_ios_workflow": {
+    "http": 200,
+    "name": "Taming Massage Parlor - iOS unsigned IPA (native Unity port)",
+    "path": ".github/workflows/taming-ios.yml",
+    "state": "active"
+  }
+}

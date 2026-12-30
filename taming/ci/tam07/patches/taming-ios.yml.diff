@@ -1,0 +1,72 @@
+--- a/.github/workflows/taming-ios.yml
++++ b/.github/workflows/taming-ios.yml
+@@ -14,11 +14,11 @@
+       export_run_id:
+         description: "Actions run ID that contains the taming-unity-export artifact"
+         required: false
+-        default: "52746669712"
++        default: "52770793666"
+       overlay_revision:
+         description: "Bump when taming-overrides/ changes to invalidate the Unity Library cache"
+         required: false
+-        default: "1"
++        default: "2"
+       bundle_id:
+         description: Bundle identifier
+         required: false
+@@ -56,14 +56,14 @@
+     env:
+       RUNNER_LABEL: ${{ inputs.runner || 'macos-26-intel' }}
+       IOS_MODE: ${{ inputs.mode || 'compile' }}
+-      EXPORT_RUN_ID: ${{ inputs.export_run_id || '52746669712' }}
++      EXPORT_RUN_ID: ${{ inputs.export_run_id || '52770793666' }}
+       IOS_BUNDLE_ID: ${{ inputs.bundle_id || 'com.warumiyo.tamingmassageparlor' }}
+       IOS_BUNDLE_VERSION: ${{ inputs.version || '1.0.0' }}
+       IOS_BUILD_NUMBER: ${{ inputs.build_number || '1' }}
+       IOS_TARGET_OS: "15.0"
+       IOS_PRODUCT_NAME: "The Taming Massage Parlor - Arin Demo"
+       OVERLAY_DIR: "taming-overrides"
+-      OVERLAY_REVISION: ${{ inputs.overlay_revision || '1' }}
++      OVERLAY_REVISION: ${{ inputs.overlay_revision || '2' }}
+ 
+     steps:
+ 
+@@ -115,11 +115,12 @@
+         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+         with:
+           path: UnityProject/Library
++          # Keep fallback scoped to the same export run AND overlay revision:
++          # bumping overlay_revision must not restore a Library imported from an
++          # older overlay, and a new export run must not inherit stale GUID data.
+           key: Library-Taming-iOS-${{ runner.arch }}-${{ env.EXPORT_RUN_ID }}-ov${{ env.OVERLAY_REVISION }}-v2
+           restore-keys: |
+             Library-Taming-iOS-${{ runner.arch }}-${{ env.EXPORT_RUN_ID }}-ov${{ env.OVERLAY_REVISION }}-
+-            Library-Taming-iOS-${{ runner.arch }}-${{ env.EXPORT_RUN_ID }}-
+-            Library-Taming-iOS-${{ runner.arch }}-
+ 
+       - name: Download Unity export artifact
+         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+@@ -146,7 +147,14 @@
+             echo "::error title=Taming repair overlay missing::Create $OVERLAY_DIR/ in this repository with the tam01-tam05 text fixes mirrored as Assets/, Packages/ and ProjectSettings/ (see taming/ci/README.md)."
+             exit 1
+           fi
++          # copies text overlay files and applies optional $OVERLAY_DIR/deletions.json
++          # (tam05's 3 superseded TMP stub .shader files and their .meta files).
+           python3 scripts/taming/apply_taming_overlay.py "$OVERLAY_DIR" UnityProject --manifest overlay-manifest.json 2>&1 | tee overlay.log
++
++      - name: Validate Taming project preflight
++        id: preflight
++        run: |
++          set -euo pipefail
+           python3 scripts/taming/validate_taming_project.py UnityProject --json-out project-preflight.json 2>&1 | tee preflight.log
+ 
+       - name: Check Unity credentials
+@@ -849,7 +857,7 @@
+             echo "- Version: \`$IOS_BUNDLE_VERSION ($IOS_BUILD_NUMBER)\`"
+             echo "- Minimum iOS: \`$IOS_TARGET_OS\`"
+             if [ -f overlay-manifest.json ]; then
+-              echo "- Overlay: \`$(python3 -c 'import json; d=json.load(open("overlay-manifest.json")); print("%d file(s), %d bytes" % (d["files"], d["total_bytes"]))')\`"
++              echo "- Overlay: \`$(python3 -c 'import json; d=json.load(open("overlay-manifest.json")); print("%d file(s), %d bytes, %d deletion(s), %d already missing" % (d["files"], d["total_bytes"], d.get("deleted", 0), d.get("already_missing", 0)))')\`"
+             fi
+             if [ -f project-preflight.json ]; then
+               echo "- Preflight: \`$(python3 -c 'import json; d=json.load(open("project-preflight.json")); c=d["counts"]; print("hard_markers=%d dummy_cs=%d dummy_shaders=%d missing_cs_meta=%d" % (c.get("hard_marker_files",0), c.get("dummy_class_cs",0), c.get("dummy_shaders",0), len(c.get("missing_cs_meta",[]))))')\`"

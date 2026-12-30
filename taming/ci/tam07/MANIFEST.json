@@ -1,0 +1,127 @@
+{
+  "baseline": [
+    {
+      "bundle_file": "taming/ci/tam07/baseline/taming-ios.yml",
+      "bytes": 40339,
+      "note": "exact LF copy of MDRG main 4fcdb10 .github/workflows/taming-ios.yml",
+      "sha256": "c3fb1025958070f6f8f3e0ab0d350bb209ffa7c4fa6637e4c2229bb5393d7b85"
+    },
+    {
+      "bundle_file": "taming/ci/tam07/baseline/apply_taming_overlay.py",
+      "bytes": 6771,
+      "note": "exact LF copy of MDRG main 4fcdb10 scripts/taming/apply_taming_overlay.py",
+      "sha256": "e93dbab11221acc55afbe5de87e2f0074a56612efb9961bc999291abb14ed0e4"
+    }
+  ],
+  "description": "tam07 CI/workflow + overlay deletion support slice for MDRG (agent-9 helper). Install under MDRG repo root; patched apply_taming_overlay.py replaces the tam06 copy and reuses its existing helper API.",
+  "install": [
+    {
+      "action": "replace",
+      "bundle_file": "taming/ci/tam07/files/.github/workflows/taming-ios.yml",
+      "bytes": 40821,
+      "patch": "taming/ci/tam07/patches/taming-ios.yml.diff",
+      "sha256": "e5ff105a46e07ae98231d215d08ae09c410fbddc2e357d2a58802e22f1e3af85",
+      "target_path": ".github/workflows/taming-ios.yml",
+      "upstream_bytes": 40339,
+      "upstream_sha256": "c3fb1025958070f6f8f3e0ab0d350bb209ffa7c4fa6637e4c2229bb5393d7b85"
+    },
+    {
+      "action": "replace",
+      "bundle_file": "taming/ci/tam07/files/scripts/taming/apply_taming_overlay.py",
+      "bytes": 12054,
+      "patch": "taming/ci/tam07/patches/apply_taming_overlay.py.diff",
+      "sha256": "8a82c17e327efec0ad0216e0e9a591d8bb0d280d62835f7cfef29deeb27c88a5",
+      "target_path": "scripts/taming/apply_taming_overlay.py",
+      "upstream_bytes": 6771,
+      "upstream_sha256": "e93dbab11221acc55afbe5de87e2f0074a56612efb9961bc999291abb14ed0e4"
+    },
+    {
+      "action": "add_new",
+      "bundle_file": "taming/ci/tam07/files/taming-overrides/deletions.json",
+      "bytes": 404,
+      "patch": null,
+      "role": "overlay content: optional deletion manifest consumed by patched apply_taming_overlay.py; lists the 6 tam05-superseded TMP stub files (3 .shader + 3 .shader.meta). Merge/keep identical when assembling the pre-baked overlay.",
+      "sha256": "8fa5b9a5b0262f307e13b6edd22d98500062ad61ba15382dd0738425e06e33cd",
+      "target_path": "taming-overrides/deletions.json"
+    }
+  ],
+  "not_in_scope": [
+    "taming-overrides/Assets, Packages, ProjectSettings (assembled by agent-36/agent-52 owner slice; see reports/helpers/tam07-agent-36.md and tam07-agent-52.md)",
+    "scripts/taming/prepare_project.py, scripts/taming/validate_taming_project.py, scripts/taming/iOSBuild.cs (tam03/tam06 pipeline; unchanged here)"
+  ],
+  "schema": "tam07-ci-slice/1",
+  "support_files": [
+    {
+      "bundle_file": "taming/ci/tam07/evidence/api-readonly-decompile-run.json",
+      "bytes": 4476,
+      "sha256": "5902d4ffa1c4398242f19c68bdc69753e9ea8d1c5edd563c955c698c8bbc7051"
+    },
+    {
+      "bundle_file": "taming/ci/tam07/evidence/artifact-download-check.json",
+      "bytes": 597,
+      "sha256": "c5316c801e213ed4ac791b0fac91a3889ff91053b9f11099d66ca4d37c743625"
+    },
+    {
+      "bundle_file": "taming/ci/tam07/evidence/mdrg-access-check.json",
+      "bytes": 1469,
+      "sha256": "ccbd98b0d3da30c6cd8abb095d0515e726c6a1745e77a1379581d3073c9cf279"
+    },
+    {
+      "bundle_file": "taming/ci/tam07/evidence/mdrg-main-file-hashes.json",
+      "bytes": 1528,
+      "sha256": "54aaf6db4dfa6c105b6a9d349e30c2f0e42abe0562f300684b1dde383100e4f1"
+    },
+    {
+      "bundle_file": "taming/ci/tam07/evidence/overlay-manifest.json",
+      "bytes": 125671,
+      "sha256": "8d9b32815d4d5cda91f0f52e3ee4240a485dad7317ba28a7f4243122ee53120b"
+    },
+    {
+      "bundle_file": "taming/ci/tam07/evidence/project-preflight.json",
+      "bytes": 2293,
+      "sha256": "d255c6120ddb016604cd3abb6dc738a2857ceb16aad9b4053f3d13c0975a1288"
+    },
+    {
+      "bundle_file": "taming/ci/tam07/evidence/sim-summary.json",
+      "bytes": 6072,
+      "sha256": "1ad2a0c586ad08492431db10a3765a9c305f73f3fe0e578ee01c08919402111b"
+    },
+    {
+      "bundle_file": "taming/ci/tam07/evidence/verify-overlay.json",
+      "bytes": 9752,
+      "sha256": "80c3074ac254d08bd4095f6e816b1aa5ccf874ac029bf13de06f32bf1a440ca6"
+    },
+    {
+      "bundle_file": "taming/ci/tam07/evidence/workflow-invariants-baseline.json",
+      "bytes": 2540,
+      "sha256": "cce3d5ed41ea22ce4d88e44555eb6d3ef8f24d34e9cad120eea3cdec38810926"
+    },
+    {
+      "bundle_file": "taming/ci/tam07/evidence/workflow-invariants-candidate.json",
+      "bytes": 2521,
+      "sha256": "6f140f824898f084d93c2874d1290370e103e93d178342fa4ce4e798229b560d"
+    },
+    {
+      "bundle_file": "taming/ci/tam07/tests/test_tam07_ci.py",
+      "bytes": 16057,
+      "sha256": "02da7f7c2b43cd47ed1209b13ea35f7ff9e0dcb656e709dd02f5057a872bbdab"
+    },
+    {
+      "bundle_file": "taming/ci/tam07/tools/check_workflow_invariants.py",
+      "bytes": 11825,
+      "sha256": "9629768fa55b025b1fa7f6b254cd539d75c0d87b26c9ca6dcce7f7ef2c436182"
+    },
+    {
+      "bundle_file": "taming/ci/tam07/tools/collect_ci_evidence.py",
+      "bytes": 14545,
+      "sha256": "79d28ad19b954b54f92e95b53f74b574342c3c570bf41b2c1b1ebf1a9259f861"
+    },
+    {
+      "bundle_file": "taming/ci/tam07/tools/simulate_candidate_ci.py",
+      "bytes": 18578,
+      "sha256": "301237ca0d66ccdcbb6b0c897c3ff17bb6ced7951230275c3cecb6d94f288f3f"
+    }
+  ],
+  "upstream_main_sha": "4fcdb108046176bd626e7ed0981ce727f546e13f",
+  "upstream_repo": "aminegold1970-bot/MyDystopianRobotGirlfriend-Unity-iOS"
+}

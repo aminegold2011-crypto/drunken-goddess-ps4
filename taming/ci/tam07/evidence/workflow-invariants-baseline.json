@@ -1,0 +1,64 @@
+{
+  "checks": [
+    {
+      "detail": "parsed taming-ios.yml (40339 bytes)",
+      "id": "yaml_parse",
+      "ok": true
+    },
+    {
+      "detail": "triggers=['workflow_dispatch'] mode.options=['compile', 'build']",
+      "id": "workflow_dispatch_inputs",
+      "ok": true
+    },
+    {
+      "detail": "input default='52746669712' env.EXPORT_RUN_ID=\"${{ inputs.export_run_id || '52746669712' }}\" (expected 52770793666 for successful decompile run)",
+      "id": "export_run_id_default",
+      "ok": false
+    },
+    {
+      "detail": "input default='1' env.OVERLAY_REVISION=\"${{ inputs.overlay_revision || '1' }}\" (expected 2)",
+      "id": "overlay_revision_default",
+      "ok": false
+    },
+    {
+      "detail": "key='Library-Taming-iOS-${{ runner.arch }}-${{ env.EXPORT_RUN_ID }}-ov${{ env.OVERLAY_REVISION }}-v2' restore-keys=3 bad_fallbacks=['Library-Taming-iOS-${{ runner.arch }}-${{ env.EXPORT_RUN_ID }}-', 'Library-Taming-iOS-${{ runner.arch }}-']",
+      "id": "library_cache_key_scoped",
+      "ok": false
+    },
+    {
+      "detail": "steps present: overlay=True preflight=False unity=True",
+      "id": "overlay_before_preflight_before_unity",
+      "ok": false
+    },
+    {
+      "detail": "overlay script apply_taming_overlay.py missing tokens=['DELETIONS_FILENAME = \"deletions.json\"', 'def load_deletions(', 'def plan_deletions(', '\"deletions_requested\"', '\"already_missing\"']",
+      "id": "deletions_support",
+      "ok": false
+    },
+    {
+      "detail": "if='always()' if-no-files-found='ignore' missing_paths=[]",
+      "id": "diagnostics_upload_complete",
+      "ok": true
+    },
+    {
+      "detail": "if=\"always() && steps.prepare.outcome == 'success' && steps.unity-import.outcome == 'success' && steps.library-cache.outputs.cache-hit != 'true'\" key='${{ steps.library-cache.outputs.cache-primary-key }}'",
+      "id": "library_cache_saved_on_success",
+      "ok": true
+    },
+    {
+      "detail": "compile-error grep=error CS[0-9]+|Scripts have compiler errors iOSBuild marker grep=[iOSBuild] Verified configured iOS PlayerSettings. summarize-step=True",
+      "id": "unity_compile_log_gates",
+      "ok": true
+    }
+  ],
+  "failed": 5,
+  "meta": {
+    "deletions_sha256": null,
+    "overlay_script_sha256": "e93dbab11221acc55afbe5de87e2f0074a56612efb9961bc999291abb14ed0e4",
+    "workflow_sha256": "c3fb1025958070f6f8f3e0ab0d350bb209ffa7c4fa6637e4c2229bb5393d7b85"
+  },
+  "ok": false,
+  "passed": 5,
+  "total": 10,
+  "workflow": "C:\\dgps4-a9\\repo\\taming\\ci\\tam07\\baseline\\taming-ios.yml"
+}
