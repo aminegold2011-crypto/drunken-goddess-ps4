@@ -1,0 +1,524 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://drunken-goddess.local/schemas/config/audio_cues.schema.json",
+  "title": "Compiled runtime audio cue config (dg.config.audio_cues/1)",
+  "description": "Canonical runtime audio cue configuration derived from data/audio/audio_cue_manifest.json with predicted x02 asset links. No audio payloads are embedded.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "dataset",
+    "generator",
+    "generator_version",
+    "provenance",
+    "x02_linkage",
+    "assets",
+    "sound_classes",
+    "controls",
+    "cues",
+    "mix",
+    "name_collisions",
+    "bgm_families",
+    "se_numbered_groups",
+    "unresolved",
+    "source_summary",
+    "cross_references"
+  ],
+  "properties": {
+    "schema": { "const": "dg.config.audio_cues/1" },
+    "dataset": { "const": "audio_cues" },
+    "generator": { "const": "tools/assets/compile_config_data.py" },
+    "generator_version": { "const": "1.0.0" },
+    "provenance": { "$ref": "#/$defs/provenance" },
+    "x02_linkage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "x02_artifact_present",
+        "x02_owner_task",
+        "canonical_asset_id",
+        "predicted_x02_asset_id",
+        "predicted_x02_logical_path_rule",
+        "note"
+      ],
+      "properties": {
+        "status": { "const": "predicted_pending_x02" },
+        "x02_artifact_present": { "const": false },
+        "x02_owner_task": { "const": "x02" },
+        "canonical_asset_id": { "type": "string", "minLength": 1 },
+        "predicted_x02_asset_id": { "type": "string", "minLength": 1 },
+        "predicted_x02_logical_path_rule": { "const": "audio/<canonical_asset_id lowercased>" },
+        "note": { "type": "string", "minLength": 1 }
+      }
+    },
+    "assets": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": { "$ref": "#/$defs/asset" }
+    },
+    "sound_classes": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/sound_class" }
+    },
+    "controls": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/control" }
+    },
+    "cues": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": { "$ref": "#/$defs/cue" }
+    },
+    "mix": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sample_rate",
+        "channels",
+        "buses",
+        "bgm_slots",
+        "bgm_fade_in_ms",
+        "bgm_crossfade_ms",
+        "fade_quantum_frames",
+        "se_pool_size",
+        "se_pool_max_size",
+        "se_pool_max_per_cue",
+        "voice_slots",
+        "ducking",
+        "priority_by_extraction"
+      ],
+      "properties": {
+        "sample_rate": { "type": "integer", "minimum": 8000 },
+        "channels": { "type": "integer", "minimum": 1, "maximum": 8 },
+        "buses": {
+          "type": "object",
+          "additionalProperties": { "type": "number", "minimum": 0 }
+        },
+        "bgm_slots": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "bgm_fade_in_ms": { "type": "number", "minimum": 0 },
+        "bgm_crossfade_ms": { "type": "number", "minimum": 0 },
+        "fade_quantum_frames": { "type": "integer", "minimum": 1 },
+        "se_pool_size": { "type": "integer", "minimum": 1 },
+        "se_pool_max_size": { "type": "integer", "minimum": 1 },
+        "se_pool_max_per_cue": { "type": "integer", "minimum": 1 },
+        "voice_slots": { "type": "integer", "minimum": 1 },
+        "ducking": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "trigger", "target", "gain", "attack_ms", "release_ms", "priority"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "trigger": { "type": "string", "minLength": 1 },
+              "target": { "type": "string", "minLength": 1 },
+              "gain": { "type": "number", "minimum": 0 },
+              "attack_ms": { "type": "number", "minimum": 0 },
+              "release_ms": { "type": "number", "minimum": 0 },
+              "priority": { "type": "integer", "minimum": 0 }
+            }
+          }
+        },
+        "priority_by_extraction": {
+          "type": "object",
+          "additionalProperties": { "type": "integer" }
+        }
+      }
+    },
+    "name_collisions": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "minItems": 2,
+        "items": { "type": "string", "minLength": 1 }
+      }
+    },
+    "bgm_families": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": { "type": "string", "minLength": 1 }
+      }
+    },
+    "se_numbered_groups": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": { "type": "string", "minLength": 1 }
+      }
+    },
+    "unresolved": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pending_conversion",
+        "unreferenced_assets",
+        "unresolved_sound_class",
+        "unresolved_sound_class_note",
+        "ambiguous_name_refs",
+        "unresolved_refs",
+        "unmapped_waves"
+      ],
+      "properties": {
+        "pending_conversion": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["task", "converted", "pending", "note"],
+          "properties": {
+            "task": { "type": "string", "minLength": 1 },
+            "converted": { "type": "integer", "minimum": 0 },
+            "pending": { "type": "integer", "minimum": 0 },
+            "note": { "type": "string" }
+          }
+        },
+        "unreferenced_assets": { "$ref": "#/$defs/string_array" },
+        "unresolved_sound_class": { "$ref": "#/$defs/string_array" },
+        "unresolved_sound_class_note": { "type": "string" },
+        "ambiguous_name_refs": { "$ref": "#/$defs/string_array" },
+        "unresolved_refs": { "$ref": "#/$defs/string_array" },
+        "unmapped_waves": { "$ref": "#/$defs/string_array" }
+      }
+    },
+    "source_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "b12_assets",
+        "waves",
+        "waves_by_category",
+        "sound_cues",
+        "controls",
+        "controls_by_kind",
+        "playable_assets",
+        "sc_cues",
+        "cs_cues",
+        "total_cues",
+        "sc_cues_by_category",
+        "cs_cues_by_category",
+        "cs_direct_refs_by_category",
+        "cs_distinct_direct_assets",
+        "cs_distinct_effective_assets",
+        "cs_effective_by_category",
+        "sc_cue_variant_assets",
+        "sc_cue_variants_by_category",
+        "mapped_assets",
+        "mapped_by_category",
+        "unmapped_waves",
+        "unmapped_by_category",
+        "coverage_percent",
+        "unreferenced_assets",
+        "unresolved_sound_class",
+        "name_collisions",
+        "cs_resolution"
+      ],
+      "properties": {
+        "b12_assets": { "type": "integer", "minimum": 0 },
+        "waves": { "type": "integer", "minimum": 0 },
+        "cs_resolution": { "type": "object" },
+        "sound_cues": { "type": "integer", "minimum": 0 },
+        "controls": { "type": "integer", "minimum": 0 },
+        "playable_assets": { "type": "integer", "minimum": 0 },
+        "sc_cues": { "type": "integer", "minimum": 0 },
+        "cs_cues": { "type": "integer", "minimum": 0 },
+        "total_cues": { "type": "integer", "minimum": 0 },
+        "mapped_assets": { "type": "integer", "minimum": 0 },
+        "unmapped_waves": { "type": "integer", "minimum": 0 },
+        "name_collisions": { "type": "integer", "minimum": 0 },
+        "cs_distinct_direct_assets": { "type": "integer", "minimum": 0 },
+        "cs_distinct_effective_assets": { "type": "integer", "minimum": 0 },
+        "sc_cue_variant_assets": { "type": "integer", "minimum": 0 },
+        "coverage_percent": { "type": "number", "minimum": 0, "maximum": 100 },
+        "waves_by_category": { "$ref": "#/$defs/count_map" },
+        "controls_by_kind": { "$ref": "#/$defs/count_map" },
+        "sc_cues_by_category": { "$ref": "#/$defs/count_map" },
+        "cs_cues_by_category": { "$ref": "#/$defs/count_map" },
+        "cs_direct_refs_by_category": { "$ref": "#/$defs/count_map" },
+        "cs_effective_by_category": { "$ref": "#/$defs/count_map" },
+        "sc_cue_variants_by_category": { "$ref": "#/$defs/count_map" },
+        "mapped_by_category": { "$ref": "#/$defs/count_map" },
+        "unmapped_by_category": { "$ref": "#/$defs/count_map" },
+        "unreferenced_assets": { "type": "integer", "minimum": 0 },
+        "unresolved_sound_class": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "cross_references": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "counts",
+        "asset_ids",
+        "cue_ids",
+        "sound_class_ids",
+        "control_ids",
+        "cue_cross_refs",
+        "checks",
+        "unreferenced_manifest_asset_keys"
+      ],
+      "properties": {
+        "counts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "assets",
+            "assets_by_category",
+            "sound_classes",
+            "controls",
+            "cues",
+            "sc_cues",
+            "cs_cues",
+            "direct_asset_refs",
+            "distinct_referenced_assets",
+            "unreferenced_manifest_assets",
+            "cue_cross_refs",
+            "x02_logical_paths",
+            "x02_logical_path_collisions",
+            "source_unresolved_unreferenced_assets"
+          ],
+          "properties": {
+            "assets": { "type": "integer", "minimum": 1 },
+            "assets_by_category": { "$ref": "#/$defs/count_map" },
+            "sound_classes": { "type": "integer", "minimum": 1 },
+            "controls": { "type": "integer", "minimum": 0 },
+            "cues": { "type": "integer", "minimum": 1 },
+            "sc_cues": { "type": "integer", "minimum": 0 },
+            "cs_cues": { "type": "integer", "minimum": 0 },
+            "direct_asset_refs": { "type": "integer", "minimum": 0 },
+            "distinct_referenced_assets": { "type": "integer", "minimum": 0 },
+            "unreferenced_manifest_assets": { "type": "integer", "minimum": 0 },
+            "cue_cross_refs": { "type": "integer", "minimum": 0 },
+            "x02_logical_paths": { "type": "integer", "minimum": 0 },
+            "x02_logical_path_collisions": { "type": "integer", "minimum": 0 },
+            "source_unresolved_unreferenced_assets": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "asset_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/asset_key" }
+        },
+        "cue_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^(SC|CS)_[A-Za-z0-9_]+$" }
+        },
+        "sound_class_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^SC_[A-Za-z0-9_]+$" }
+        },
+        "control_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "cue_cross_refs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["from", "field", "to"],
+            "properties": {
+              "from": { "type": "string", "pattern": "^(SC|CS)_[A-Za-z0-9_]+$" },
+              "field": { "enum": ["cs_refs", "cues"] },
+              "to": { "type": "string", "pattern": "^(SC|CS)_[A-Za-z0-9_]+$" }
+            }
+          }
+        },
+        "checks": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "all_direct_asset_refs_resolve",
+            "all_cue_cross_refs_resolve",
+            "x02_logical_paths_unique",
+            "x02_logical_paths_valid",
+            "x02_logical_paths_match_category_prefix",
+            "unreferenced_manifest_assets_equal_unmapped_waves"
+          ],
+          "properties": {
+            "all_direct_asset_refs_resolve": { "const": true },
+            "all_cue_cross_refs_resolve": { "const": true },
+            "x02_logical_paths_unique": { "const": true },
+            "x02_logical_paths_valid": { "const": true },
+            "x02_logical_paths_match_category_prefix": { "const": true },
+            "unreferenced_manifest_assets_equal_unmapped_waves": { "const": true }
+          }
+        },
+        "unreferenced_manifest_asset_keys": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/asset_key" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "asset_key": {
+      "type": "string",
+      "pattern": "^(bgm|me|se|voice)/[A-Za-z0-9][A-Za-z0-9_.-]*(/[A-Za-z0-9][A-Za-z0-9_.-]*)*$"
+    },
+    "x02_logical_path": {
+      "type": "string",
+      "maxLength": 120,
+      "pattern": "^audio/[a-z0-9][a-z0-9._-]*(/[a-z0-9][a-z0-9._-]*)*$"
+    },
+    "string_array": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "count_map": {
+      "type": "object",
+      "additionalProperties": { "type": "integer", "minimum": 0 }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sources", "notes"],
+      "properties": {
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["path", "bytes", "sha256"],
+            "properties": {
+              "path": { "type": "string", "pattern": "^[A-Za-z0-9._/-]+$" },
+              "bytes": { "type": "integer", "minimum": 1 },
+              "sha256": { "$ref": "#/$defs/sha256" }
+            }
+          }
+        },
+        "notes": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "asset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "asset_id",
+        "x02_asset_id",
+        "x02_logical_path",
+        "x02_link_status",
+        "cat",
+        "fam",
+        "prio",
+        "conf"
+      ],
+      "properties": {
+        "asset_id": { "$ref": "#/$defs/asset_key" },
+        "x02_asset_id": { "$ref": "#/$defs/asset_key" },
+        "x02_logical_path": { "$ref": "#/$defs/x02_logical_path" },
+        "x02_link_status": { "const": "predicted_pending_x02" },
+        "cat": { "enum": ["bgm", "me", "se", "voice"] },
+        "fam": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_]*$" },
+        "prio": { "enum": ["P0", "P1", "P2", "P3"] },
+        "conf": { "enum": ["high", "medium", "none"] },
+        "flags": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" }
+        }
+      }
+    },
+    "sound_class": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["bus", "children", "parent"],
+      "properties": {
+        "bus": { "type": "string", "minLength": 1 },
+        "children": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "parent": { "type": ["string", "null"] }
+      }
+    },
+    "control": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["cat", "kind"],
+      "properties": {
+        "cat": { "type": "string", "minLength": 1 },
+        "kind": { "type": "string", "minLength": 1 }
+      }
+    },
+    "cue": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["src", "cat", "bus", "mode", "variants", "nodes", "switch", "cs_refs"],
+          "properties": {
+            "src": { "const": "SC" },
+            "cat": { "type": "string", "minLength": 1 },
+            "bus": { "type": "string", "minLength": 1 },
+            "mode": { "type": "string", "minLength": 1 },
+            "variants": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "$ref": "#/$defs/asset_key" }
+            },
+            "nodes": { "$ref": "#/$defs/string_array" },
+            "switch": { "$ref": "#/$defs/string_array" },
+            "cs_refs": {
+              "type": "array",
+              "items": { "type": "string", "pattern": "^CS_[A-Za-z0-9_]+$" }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["src", "pkg", "cat", "cats", "refs"],
+          "properties": {
+            "src": { "const": "CS" },
+            "pkg": { "type": "string", "minLength": 1 },
+            "cat": { "type": "string", "minLength": 1 },
+            "cats": { "$ref": "#/$defs/string_array" },
+            "refs": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["bgm", "se", "me", "voice"],
+              "properties": {
+                "bgm": {
+                  "type": "array",
+                  "items": { "$ref": "#/$defs/asset_key" }
+                },
+                "se": {
+                  "type": "array",
+                  "items": { "$ref": "#/$defs/asset_key" }
+                },
+                "me": {
+                  "type": "array",
+                  "items": { "$ref": "#/$defs/asset_key" }
+                },
+                "voice": {
+                  "type": "array",
+                  "items": { "$ref": "#/$defs/asset_key" }
+                }
+              }
+            },
+            "cues": {
+              "type": "array",
+              "items": { "type": "string", "pattern": "^SC_[A-Za-z0-9_]+$" }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
