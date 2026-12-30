@@ -144,6 +144,7 @@ function Load-WatchdogState {
     if (-not $state.ContainsKey($key) -or -not ($state[$key] -is [System.Collections.IDictionary])) { $state[$key] = @{} }
   }
   if (-not $state.ContainsKey("shutdownRequested")) { $state["shutdownRequested"] = $false }
+  if (-not $state.ContainsKey("sessionWaits") -or -not ($state["sessionWaits"] -is [System.Collections.IDictionary])) { $state["sessionWaits"] = @{} }
   $rt = $state["replacementTimes"]
   if ($rt -is [string]) {
     # Single-element JSON arrays arrive here as a scalar string; keep the timestamp.
@@ -528,6 +529,18 @@ function Invoke-TokenLimitShutdown {
   param($Svc, $Event, $State)
   $sid = [string]$Event.Session.id
   $fp = [string]$Event.Fingerprint
+  # Per-session wait gate: after a free-limit probe creates a NEW error message the
+  # fingerprint changes, so without this gate the watchdog would re-detect a fresh
+  # fingerprint every loop and keep sending "complete" instead of waiting.
+  $nowGate = (Get-Date).ToUniversalTime()
+  if ($State.ContainsKey("sessionWaits") -and $State.sessionWaits -and $State.sessionWaits.ContainsKey($sid)) {
+    $sw = $State.sessionWaits[$sid]
+    $swAt = $null
+    try { if ($sw -and $sw.retryAt) { $swAt = [datetime]::Parse([string]$sw.retryAt).ToUniversalTime() } } catch {}
+    if ($swAt -and $nowGate -lt $swAt) { return }
+    $State.sessionWaits.Remove($sid)
+    Save-WatchdogState -State $State
+  }
   $entry = $null
   if ($State.handledErrors.ContainsKey($fp)) { $entry = $State.handledErrors[$fp] }
   if (-not $entry) {
@@ -564,6 +577,7 @@ function Invoke-TokenLimitShutdown {
       $entry.status = "recovered"
       $entry.recoveredAt = (Get-Date).ToUniversalTime().ToString("o")
       $State.handledErrors[$fp] = $entry
+      if ($State.ContainsKey("sessionWaits") -and $State.sessionWaits) { $State.sessionWaits.Remove($sid) }
       Save-WatchdogState -State $State
       Write-Log "Free-limit wait recovered for session $sid; continuing on the same RDP."
       return
@@ -576,6 +590,8 @@ function Invoke-TokenLimitShutdown {
     $entry.retryAt = $nextWaitAt
     $entry.limitStatus = [string]$checkWait.Status
     $State.handledErrors[$fp] = $entry
+    if (-not $State.ContainsKey("sessionWaits") -or -not $State.sessionWaits) { $State.sessionWaits = @{} }
+    $State.sessionWaits[$sid] = @{ session = $sid; retryAt = $nextWaitAt; at = (Get-Date).ToUniversalTime().ToString("o") }
     Save-WatchdogState -State $State
     Write-Log "Still limited for session $sid (status=$($checkWait.Status), retryAfterMs=$retryWaitMs); WAITING on the same RDP until $nextWaitAt."
     return
@@ -619,6 +635,7 @@ function Invoke-TokenLimitShutdown {
       $entry.status = "recovered"
       $entry.recoveredAt = (Get-Date).ToUniversalTime().ToString("o")
       $State.handledErrors[$fp] = $entry
+      if ($State.ContainsKey("sessionWaits") -and $State.sessionWaits) { $State.sessionWaits.Remove($sid) }
       Save-WatchdogState -State $State
       Write-Log "Free-limit recovered for session $sid after 'complete' (status=$($check.Status)); no shutdown."
       return
@@ -642,6 +659,8 @@ function Invoke-TokenLimitShutdown {
   $entry.limitStatus = "free_limit"
   $entry.retryAt = $nextAt
   $State.handledErrors[$fp] = $entry
+  if (-not $State.ContainsKey("sessionWaits") -or -not $State.sessionWaits) { $State.sessionWaits = @{} }
+  $State.sessionWaits[$sid] = @{ session = $sid; retryAt = $nextAt; at = (Get-Date).ToUniversalTime().ToString("o") }
   $State.shutdownRequested = $false
   Save-WatchdogState -State $State
   Write-Log "Free-limit persists on session $sid (retryAfterMs=$limitRetryAfterMs); WAITING on the same RDP until $nextAt instead of replacing the RDP (no VM churn)."
