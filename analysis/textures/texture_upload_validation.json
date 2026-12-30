@@ -1,0 +1,349 @@
+{
+  "schema": "dgps4.texture_upload_validation/1",
+  "ok": true,
+  "errors": [],
+  "manifest_sha256": "2e4720f653ec92861d2d9f07afed606812882a5b48cb08c47b95482b79afd4c8",
+  "golden_checked": true,
+  "golden_shape_count": 203,
+  "counts": {
+    "manifest_entries": 2633,
+    "texture_entries": 1178,
+    "unique_shapes": 203,
+    "plans_checked": 2356,
+    "packs": {
+      "textures": 1047,
+      "ui": 131
+    },
+    "codecs": {
+      "none": 1101,
+      "zlib": 77
+    },
+    "residency": {
+      "ondemand": 1060,
+      "preload": 118
+    },
+    "mip_distribution": {
+      "1": 895,
+      "5": 1,
+      "8": 2,
+      "9": 4,
+      "10": 56,
+      "11": 218,
+      "12": 2
+    }
+  },
+  "formats": {
+    "bc1": {
+      "entries": 169,
+      "srgb": 152,
+      "unorm": 17,
+      "zlib_entries": 0,
+      "none_entries": 169,
+      "min_width": 16,
+      "max_width": 3840,
+      "min_height": 16,
+      "max_height": 2160,
+      "min_mip_count": 1,
+      "max_mip_count": 12,
+      "mip_distribution": {
+        "1": 53,
+        "5": 1,
+        "8": 1,
+        "9": 2,
+        "10": 3,
+        "11": 108,
+        "12": 1
+      },
+      "stored_bytes": 131222752,
+      "tight_bytes": 131222752,
+      "thin1d_bytes": 136236032,
+      "thin2d_bytes": 149081088
+    },
+    "bc3": {
+      "entries": 290,
+      "srgb": 290,
+      "unorm": 0,
+      "zlib_entries": 0,
+      "none_entries": 290,
+      "min_width": 20,
+      "max_width": 3840,
+      "min_height": 8,
+      "max_height": 2160,
+      "min_mip_count": 1,
+      "max_mip_count": 11,
+      "mip_distribution": {
+        "1": 249,
+        "9": 1,
+        "11": 40
+      },
+      "stored_bytes": 385184928,
+      "tight_bytes": 385184928,
+      "thin1d_bytes": 390763520,
+      "thin2d_bytes": 446408704
+    },
+    "bc5": {
+      "entries": 75,
+      "srgb": 0,
+      "unorm": 75,
+      "zlib_entries": 0,
+      "none_entries": 75,
+      "min_width": 32,
+      "max_width": 1024,
+      "min_height": 32,
+      "max_height": 2048,
+      "min_mip_count": 1,
+      "max_mip_count": 12,
+      "mip_distribution": {
+        "1": 1,
+        "8": 1,
+        "9": 1,
+        "10": 1,
+        "11": 70,
+        "12": 1
+      },
+      "stored_bytes": 99726976,
+      "tight_bytes": 99726976,
+      "thin1d_bytes": 100080640,
+      "thin2d_bytes": 100199424
+    },
+    "bc7": {
+      "entries": 509,
+      "srgb": 507,
+      "unorm": 2,
+      "zlib_entries": 0,
+      "none_entries": 509,
+      "min_width": 20,
+      "max_width": 3584,
+      "min_height": 24,
+      "max_height": 4312,
+      "min_mip_count": 1,
+      "max_mip_count": 10,
+      "mip_distribution": {
+        "1": 461,
+        "10": 48
+      },
+      "stored_bytes": 405956512,
+      "tight_bytes": 405956512,
+      "thin1d_bytes": 421361664,
+      "thin2d_bytes": 505626624
+    },
+    "bgra8": {
+      "entries": 54,
+      "srgb": 45,
+      "unorm": 9,
+      "zlib_entries": 0,
+      "none_entries": 54,
+      "min_width": 1,
+      "max_width": 1970,
+      "min_height": 1,
+      "max_height": 660,
+      "min_mip_count": 1,
+      "max_mip_count": 10,
+      "mip_distribution": {
+        "1": 52,
+        "10": 2
+      },
+      "stored_bytes": 36560540,
+      "tight_bytes": 36560540,
+      "thin1d_bytes": 37063168,
+      "thin2d_bytes": 43484160
+    },
+    "r8": {
+      "entries": 4,
+      "srgb": 0,
+      "unorm": 4,
+      "zlib_entries": 0,
+      "none_entries": 4,
+      "min_width": 480,
+      "max_width": 1024,
+      "min_height": 1,
+      "max_height": 1024,
+      "min_mip_count": 1,
+      "max_mip_count": 10,
+      "mip_distribution": {
+        "1": 2,
+        "10": 2
+      },
+      "stored_bytes": 1180222,
+      "tight_bytes": 1180222,
+      "thin1d_bytes": 1195776,
+      "thin2d_bytes": 1384704
+    },
+    "rgba8": {
+      "entries": 77,
+      "srgb": 77,
+      "unorm": 0,
+      "zlib_entries": 77,
+      "none_entries": 0,
+      "min_width": 195,
+      "max_width": 5000,
+      "min_height": 66,
+      "max_height": 7920,
+      "min_mip_count": 1,
+      "max_mip_count": 1,
+      "mip_distribution": {
+        "1": 77
+      },
+      "stored_bytes": 78346199,
+      "tight_bytes": 1495966620,
+      "thin1d_bytes": 1498966272,
+      "thin2d_bytes": 1569095680
+    }
+  },
+  "totals": {
+    "stored_bytes": 1138178129,
+    "raw_bytes": 2555798550,
+    "tight_bytes": 2555798550,
+    "thin1d_bytes": 2585667072,
+    "thin2d_bytes": 2815280384,
+    "thin1d_delta_bytes": 29868522,
+    "thin1d_delta_pct": 1.17,
+    "thin2d_delta_bytes": 259481834,
+    "thin2d_delta_pct": 10.15,
+    "mib": {
+      "stored": 1085.45,
+      "raw": 2437.4,
+      "tight": 2437.4,
+      "thin1d": 2465.88,
+      "thin2d": 2684.86
+    }
+  },
+  "nonzlib": {
+    "tight_bytes": 1059831930,
+    "thin1d_bytes": 1086700800,
+    "thin2d_bytes": 1246184704,
+    "mib": {
+      "tight": 1010.73,
+      "thin1d": 1036.36,
+      "thin2d": 1188.45
+    },
+    "thin1d_delta_pct": 2.54,
+    "thin2d_delta_pct": 17.58
+  },
+  "zlib_rgba8": {
+    "entities": 77,
+    "stored_bytes": 78346199,
+    "tight_bytes": 1495966620,
+    "thin1d_bytes": 1498966272,
+    "thin2d_bytes": 1569095680,
+    "mib": {
+      "stored": 74.72,
+      "tight": 1426.66,
+      "thin1d": 1429.53,
+      "thin2d": 1496.41
+    },
+    "thin1d_delta_pct": 0.2,
+    "thin2d_delta_pct": 4.89
+  },
+  "limits": {
+    "max_dimension": 16384,
+    "max_pitch": 16384,
+    "max_mips": 16,
+    "base_address_alignment_bytes": 256,
+    "open_gnm_pin": "4b295ca54c82c83acf308d1c646a2dfa9ae57350",
+    "open_gnm_patches": [
+      "uncomment block-compressed expansion (BCn 4/8 bpp -> 64/128 bits per block) in sceGpaComputeSurfaceInfo",
+      "restore out->pitch *= expandX in ElemLib::RestoreSurfaceInfo after block-compressed expansion",
+      "propagate expanded tpcopy.bitsperfrag + tpcopy.isblockcompressed=0 into the tpcopy used by surface subfunctions",
+      "use surfinfo.tileinfo / surfinfo.tilemode in sceGpaInitSurfaceContext instead of recomputing with unexpanded bpp",
+      "set pOut->tileinfo.arraymode = expTileMode in ComputeSurfaceInfoMicroTiled so downgraded mip tile info and tp.tilemode agree"
+    ],
+    "open_gnm_numfragments_note": "plans use GnmTextureCreateInfo.numfragments=0 (create: 1<<0=1 sample; sceGnmTexGetNumFragments()=1 for non-MSAA 2D; consistent with sceGnmTexCalcByteSize/sceGnmTexBuildInfo). p60 display-linear spike used numfragments=1; do not reuse that value for tiled plans.",
+    "console_status": "PS4 hardware/console upload remains PENDING (host OpenGNM reference only)"
+  },
+  "unsupported_paths": [
+    {
+      "id": "bc2",
+      "kind": "pixel_format",
+      "status": "unsupported-not-shipped",
+      "evidence": "0 of 1,178 bundle texture entries use bc2; x01 converter emits only bc1/bc3/bc4/bc5/bc7/r8/bgra8/rgba8; pinned OpenGNM has no GNM_FMT_BC2_* macro",
+      "plan": "Reject explicitly. If a future bundle ships BC2, add GNM_DATA_FORMAT_INIT(BC2=0x24, ..., X,Y,Z,W) mapping + golden vectors, and decode/convert path; do not silently treat as BC3."
+    },
+    {
+      "id": "bc6h",
+      "kind": "pixel_format",
+      "status": "unsupported-not-shipped",
+      "evidence": "0 of 1,178 entries use bc6/bc6h; pinned gnm_dataformat.h defines BC6 surface format 0x28 but no GNM_FMT_BC6_* macro and no x01 converter path",
+      "plan": "Reject explicitly. Add format mapping + native golden vectors + sRGB/UNORM decision when a converted payload exists."
+    },
+    {
+      "id": "bc4",
+      "kind": "pixel_format",
+      "status": "helper-only-no-shipped-payload",
+      "evidence": "0 of 1,178 manifest entries and 0 of 1,101 texture_fragment.json entries use bc4; GNM_DATA_FORMAT_INIT(BC4=0x26,UNORM,X,C0,C0,C1) validates in the native probe (bc4 37x21 THIN_1D=1024B, THIN_2D=65536B) but there is no converted corpus payload/size distribution to gate",
+      "plan": "Wire as a shipped format only when a converted bundle actually contains bc4 entries; then enable the corpus golden shapes and add bc4 to the x01 converter output gate. Keep helper-only tests now."
+    },
+    {
+      "id": "rgba8-codec-none",
+      "kind": "codec",
+      "status": "not-shipped",
+      "evidence": "0 of 77 rgba8 entries use codec=none (all 77 are zlib, 78,346,199 B stored -> 1,495,966,620 B raw); validator accepts codec=none generically, but no shipped RGBA8-uncompressed metadata can be validated",
+      "plan": "No action for v1 corpus; if bundle v2 adds uncompressed rgba8, payload validation already handles it and a golden shape will be required."
+    },
+    {
+      "id": "unknown-codec",
+      "kind": "codec",
+      "status": "unsupported",
+      "evidence": "only codec=none (1,101) and codec=zlib (77) appear in the manifest",
+      "plan": "Reject unknown codec with a clear error; add a verified decoder + raw_size/hash rule before accepting a new codec."
+    },
+    {
+      "id": "non-2d-msaa",
+      "kind": "texture_type",
+      "status": "out-of-scope",
+      "evidence": "all 1,178 converted entries are 2D single-sample textures (mip_count 1..12, no arrays/cubemaps/3D/MSAA metadata in the manifest)",
+      "plan": "Tiled planner rejects non-2D / MSAA inputs explicitly; extend only with OpenGNM golden vectors and manifest metadata fields."
+    },
+    {
+      "id": "tilemode-other",
+      "kind": "tilemode",
+      "status": "unsupported",
+      "evidence": "planner covers production THIN_1D_THIN (0xd) and THIN_2D_THIN (0xe) plans; p60 display-linear (0x1f) is a spike reference path and is documented, not a production upload plan",
+      "plan": "Reject other tilemodes; add golden vectors from patched OpenGNM before enabling another tilemode."
+    }
+  ],
+  "texture_fragment": {
+    "entries": 1101,
+    "manifest_non_zlib_entries": 1101,
+    "missing_or_mismatched": 0,
+    "extra_fragment_entries": 0,
+    "metadata_mismatches": 0,
+    "mismatch_examples": [],
+    "path": "C:\\dgps4-a43\\repo\\analysis\\textures\\texture_fragment.json"
+  },
+  "payload": {
+    "bundle_dir": "..\\..\\dgps4-cache\\bundle-uniform720-v1",
+    "entries": 1178,
+    "stored_bytes": 1138178129,
+    "raw_bytes": 2555798550,
+    "zlib_entries": 77,
+    "zlib_stored_bytes": 78346199,
+    "zlib_raw_bytes": 1495966620,
+    "sha256_ok": 1178,
+    "raw_size_ok": 1178,
+    "packs": {
+      "textures": {
+        "id": "textures",
+        "file": "textures.dgpack",
+        "bytes": 1064824576,
+        "sha256": "7806707ccba4a0076285041f707e539558ae687fa253d006a15d9fd16035de94",
+        "sha256_verified": true,
+        "entries": 1047,
+        "stored_bytes": 1064602977,
+        "raw_bytes": 2461363286,
+        "zlib_entries": 64
+      },
+      "ui": {
+        "id": "ui",
+        "file": "ui.dgpack",
+        "bytes": 73603712,
+        "sha256": "cd13831cfc9902cf9383c89086c4ef50b50a8d3c1a2666efcef4783916fc9aab",
+        "sha256_verified": true,
+        "entries": 131,
+        "stored_bytes": 73575152,
+        "raw_bytes": 94435264,
+        "zlib_entries": 13
+      }
+    }
+  }
+}
