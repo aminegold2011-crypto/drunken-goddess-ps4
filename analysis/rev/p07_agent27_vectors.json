@@ -1,0 +1,355 @@
+{
+  "schema": "dgps4.p07_agent27_vectors/1",
+  "task": "p07",
+  "agent": 27,
+  "scope": [
+    "U13",
+    "B3",
+    "U20"
+  ],
+  "exe": {
+    "size": 151393064,
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "image_base": "0x140000000"
+  },
+  "u13": {
+    "get_end_time": {
+      "formula": "float32((double)(end_value * tick_den) / (double)tick_num)",
+      "animation": "Change_INST (display_label Change)",
+      "playback_range_end_ticks": 30001,
+      "tick_resolution": {
+        "numerator": 60000,
+        "denominator": 1
+      },
+      "display_rate": {
+        "numerator": 20,
+        "denominator": 1
+      },
+      "result_float32": 0.5000166893005371,
+      "result_bits_hex": "0x3f000118",
+      "result_decimal_repr": "0.5000166893005371"
+    },
+    "get_start_time": {
+      "playback_range_start_ticks": 0,
+      "result_float32": 0.0,
+      "result_bits_hex": "0x0"
+    },
+    "alcohol_update_effect_duration": {
+      "formula": "lerp(duration_min, duration_max, clamp((count - range_min) / (range_max - range_min), 0, 1)) in binary32 with MINSS/MAXSS NaN->src semantics; shipped defaults duration_min=0.5f, duration_max=1.0f, range_min=1, range_max=5",
+      "defaults": {
+        "duration_min_f32": 0.5,
+        "duration_max_f32": 1.0,
+        "range_min": 1,
+        "range_max": 5
+      }
+    },
+    "count_up_play_rate": {
+      "formula": "1.0 / (((double)duration_float32 / (double)CountUpLength) / (double)endTime_float32) when endTime>0 and CountUpLength>0 and duration>0, else 1.0; then double->float32 for PlaybackSpeed",
+      "equivalent": "CountUpLength * endTime / duration",
+      "shipped_vectors": [
+        {
+          "count_up_length": 0,
+          "duration_float32": 0.5,
+          "duration_bits": 1056964608,
+          "branch": "fallback_1.0",
+          "count_up_called": false,
+          "play_rate_double": 1.0,
+          "playback_speed_float32": 1.0,
+          "playback_speed_bits": 1065353216,
+          "per_step_seconds_at_playback_speed": 0.5000166893005371,
+          "total_seconds_for_count_steps": 0.0
+        },
+        {
+          "count_up_length": 1,
+          "duration_float32": 0.5,
+          "duration_bits": 1056964608,
+          "branch": "computed",
+          "count_up_called": true,
+          "play_rate_double": 1.0000333786010742,
+          "playback_speed_float32": 1.0000333786010742,
+          "playback_speed_bits": 1065353496,
+          "per_step_seconds_at_playback_speed": 0.5,
+          "total_seconds_for_count_steps": 0.5
+        },
+        {
+          "count_up_length": 2,
+          "duration_float32": 0.625,
+          "duration_bits": 1059061760,
+          "branch": "computed",
+          "count_up_called": true,
+          "play_rate_double": 1.6000534057617186,
+          "playback_speed_float32": 1.6000534296035767,
+          "playback_speed_bits": 1070386829,
+          "per_step_seconds_at_playback_speed": 0.3124999953435426,
+          "total_seconds_for_count_steps": 0.6249999906870852
+        },
+        {
+          "count_up_length": 3,
+          "duration_float32": 0.75,
+          "duration_bits": 1061158912,
+          "branch": "computed",
+          "count_up_called": true,
+          "play_rate_double": 2.0000667572021484,
+          "playback_speed_float32": 2.0000667572021484,
+          "playback_speed_bits": 1073742104,
+          "per_step_seconds_at_playback_speed": 0.25,
+          "total_seconds_for_count_steps": 0.75
+        },
+        {
+          "count_up_length": 4,
+          "duration_float32": 0.875,
+          "duration_bits": 1063256064,
+          "branch": "computed",
+          "count_up_called": true,
+          "play_rate_double": 2.285790579659598,
+          "playback_speed_float32": 2.2857906818389893,
+          "playback_speed_bits": 1074940517,
+          "per_step_seconds_at_playback_speed": 0.2187499902214398,
+          "total_seconds_for_count_steps": 0.8749999608857592
+        },
+        {
+          "count_up_length": 5,
+          "duration_float32": 1.0,
+          "duration_bits": 1065353216,
+          "branch": "computed",
+          "count_up_called": true,
+          "play_rate_double": 2.5000834465026855,
+          "playback_speed_float32": 2.5000834465026855,
+          "playback_speed_bits": 1075839326,
+          "per_step_seconds_at_playback_speed": 0.2,
+          "total_seconds_for_count_steps": 1.0
+        },
+        {
+          "count_up_length": 6,
+          "duration_float32": 1.0,
+          "duration_bits": 1065353216,
+          "branch": "computed",
+          "count_up_called": true,
+          "play_rate_double": 3.000100135803223,
+          "playback_speed_float32": 3.0001001358032227,
+          "playback_speed_bits": 1077936548,
+          "per_step_seconds_at_playback_speed": 0.16666666666666666,
+          "total_seconds_for_count_steps": 1.0
+        },
+        {
+          "count_up_length": 10,
+          "duration_float32": 1.0,
+          "duration_bits": 1065353216,
+          "branch": "computed",
+          "count_up_called": true,
+          "play_rate_double": 5.000166893005371,
+          "playback_speed_float32": 5.000166893005371,
+          "playback_speed_bits": 1084227934,
+          "per_step_seconds_at_playback_speed": 0.1,
+          "total_seconds_for_count_steps": 1.0
+        },
+        {
+          "count_up_length": 35,
+          "duration_float32": 1.0,
+          "duration_bits": 1065353216,
+          "branch": "computed",
+          "count_up_called": true,
+          "play_rate_double": 17.5005841255188,
+          "playback_speed_float32": 17.50058364868164,
+          "playback_speed_bits": 1099694386,
+          "per_step_seconds_at_playback_speed": 0.028571429349912254,
+          "total_seconds_for_count_steps": 1.000000027246929
+        },
+        {
+          "count_up_length": 100,
+          "duration_float32": 1.0,
+          "duration_bits": 1065353216,
+          "branch": "computed",
+          "count_up_called": true,
+          "play_rate_double": 50.00166893005371,
+          "playback_speed_float32": 50.001670837402344,
+          "playback_speed_bits": 1112015286,
+          "per_step_seconds_at_playback_speed": 0.00999999961854302,
+          "total_seconds_for_count_steps": 0.999999961854302
+        }
+      ],
+      "fallback_vectors": [
+        {
+          "label": "count_up_length=0",
+          "count_up_length": 0,
+          "branch": "fallback_1.0",
+          "count_up_called": false,
+          "play_rate_double": 1.0,
+          "playback_speed_float32": 1.0,
+          "playback_speed_bits": 1065353216,
+          "per_step_seconds_at_playback_speed": 0.5000166893005371,
+          "total_seconds_for_count_steps": 0.0
+        },
+        {
+          "label": "count_up_length=-1 (not reachable from Abs except INT_MIN)",
+          "count_up_length": -1,
+          "branch": "fallback_1.0",
+          "count_up_called": false,
+          "play_rate_double": 1.0,
+          "playback_speed_float32": 1.0,
+          "playback_speed_bits": 1065353216,
+          "per_step_seconds_at_playback_speed": 0.5000166893005371,
+          "total_seconds_for_count_steps": -0.5000166893005371
+        },
+        {
+          "label": "end_time=0",
+          "count_up_length": 3,
+          "branch": "fallback_1.0",
+          "count_up_called": true,
+          "play_rate_double": 1.0,
+          "playback_speed_float32": 1.0,
+          "playback_speed_bits": 1065353216,
+          "per_step_seconds_at_playback_speed": 0.0,
+          "total_seconds_for_count_steps": 0.0
+        },
+        {
+          "label": "duration=0",
+          "count_up_length": 3,
+          "branch": "fallback_1.0",
+          "count_up_called": true,
+          "play_rate_double": 1.0,
+          "playback_speed_float32": 1.0,
+          "playback_speed_bits": 1065353216,
+          "per_step_seconds_at_playback_speed": 0.5000166893005371,
+          "total_seconds_for_count_steps": 1.5000500679016113
+        }
+      ],
+      "sse_edge_vectors": [
+        {
+          "label": "0/0 range degenerate, count=5",
+          "count": 5,
+          "duration_min": 0.5,
+          "duration_max": 1.0,
+          "range_min": 5,
+          "range_max": 5,
+          "duration_float32": 1.0
+        },
+        {
+          "label": "positive/0 range degenerate, count=6",
+          "count": 6,
+          "duration_min": 0.5,
+          "duration_max": 1.0,
+          "range_min": 5,
+          "range_max": 5,
+          "duration_float32": 1.0
+        },
+        {
+          "label": "negative/0 range degenerate, count=4",
+          "count": 4,
+          "duration_min": 0.5,
+          "duration_max": 1.0,
+          "range_min": 5,
+          "range_max": 5,
+          "duration_float32": 0.5
+        },
+        {
+          "label": "below range_min count=-7",
+          "count": -7,
+          "duration_min": 0.5,
+          "duration_max": 1.0,
+          "range_min": 1,
+          "range_max": 5,
+          "duration_float32": 0.5
+        },
+        {
+          "label": "at range_min count=1",
+          "count": 1,
+          "duration_min": 0.5,
+          "duration_max": 1.0,
+          "range_min": 1,
+          "range_max": 5,
+          "duration_float32": 0.5
+        },
+        {
+          "label": "at range_max count=5",
+          "count": 5,
+          "duration_min": 0.5,
+          "duration_max": 1.0,
+          "range_min": 1,
+          "range_max": 5,
+          "duration_float32": 1.0
+        },
+        {
+          "label": "above range_max count=1000",
+          "count": 1000,
+          "duration_min": 0.5,
+          "duration_max": 1.0,
+          "range_min": 1,
+          "range_max": 5,
+          "duration_float32": 1.0
+        }
+      ]
+    }
+  },
+  "b3": {
+    "retry_button_text_resolver_vectors": [
+      {
+        "label": "ShowGrowthScreen (parent), non-empty command RetryText",
+        "command_class": "BCS_ChobiCommand_ShowGrowthScreen",
+        "b_hide_retry_button_after_command": false,
+        "override_text_after_command": "SYS_05BTN_END_020",
+        "fallback_text": "SYS_05BTN_TTL_000",
+        "resolved": {
+          "source": "override_widget_0x330",
+          "text": "SYS_05BTN_END_020"
+        }
+      },
+      {
+        "label": "ShowGrowthScreen (parent), empty command RetryText",
+        "command_class": "BCS_ChobiCommand_ShowGrowthScreen",
+        "b_hide_retry_button_after_command": false,
+        "override_text_after_command": "",
+        "fallback_text": "SYS_05BTN_TTL_000",
+        "resolved": {
+          "source": "fallback_argument",
+          "text": "SYS_05BTN_TTL_000"
+        }
+      },
+      {
+        "label": "ShowGrowthScreenLeftOnly, command RetryText ignored/overwritten",
+        "command_class": "BCS_ChobiCommand_ShowGrowthScreenLeftOnly",
+        "b_hide_retry_button_after_command": true,
+        "override_text_after_command": "",
+        "fallback_text": "SYS_05BTN_TTL_000",
+        "resolved": {
+          "source": "static_empty_ftext",
+          "text": "",
+          "static_ftext_va": "0x1488121d0"
+        }
+      }
+    ],
+    "wb_gameover_choise": {
+      "Text_Left_key": "SYS_05BTN_END_000",
+      "Text_Right_fallback_key": "SYS_05BTN_TTL_000",
+      "UseMoney_set": false,
+      "bytecode_offset": 3095
+    }
+  },
+  "u20_static_order": {
+    "status": "STATIC_ONLY_RUNTIME_PENDING",
+    "normal_finish_tick_order": [
+      "OnFinishUpdate multicast",
+      "K2_ClearAndInvalidateTimerHandle",
+      "StopManagedSEOfOwner(ProgressBar) [stops ExpGauge_Loop]",
+      "PlayManagedSE(ExpGauge_Stop)"
+    ],
+    "normal_level_up_order": [
+      "OnLevelUp multicast",
+      "PlayAnimation(LevelUp, speed=0.5)",
+      "PlayManagedSE(LevelUp)",
+      "PlayManagedSE(LevelCountUp)"
+    ],
+    "skip_to_end_static_order_when_level_changed": [
+      "SkipStartLevel = CurrentLevel",
+      "CurrentXP = GetTotalXP()",
+      "CurrentLevel = GetPlayerLevel()",
+      "Update Next XP / Update Text",
+      "if SkipStartLevel != CurrentLevel: OnLevelUp(SkipStartLevel, CurrentLevel)",
+      "PlayAnimation(LevelUp, speed=0.5)",
+      "PlayManagedSE(LevelUp)",
+      "PlayManagedSE(LevelCountUp)",
+      "(no ClearTimer, no StopManagedSEOfOwner, no OnFinishUpdate broadcast)",
+      "next ~0.05s Update tick: finish branch -> OnFinishUpdate, ClearTimer, StopManagedSEOfOwner(ProgressBar), PlayManagedSE(ExpGauge_Stop)"
+    ]
+  }
+}

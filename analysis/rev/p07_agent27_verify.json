@@ -1,0 +1,2146 @@
+{
+  "schema": "dgps4.p07_agent27_verify/1",
+  "task": "p07",
+  "agent": 27,
+  "probe_version": "1.1.0",
+  "scope": [
+    "U13",
+    "B3",
+    "U20"
+  ],
+  "all_checks_passed": true,
+  "failures": [],
+  "checks": {
+    "exe_checks_performed": true,
+    "repo_artifacts": {
+      "sources": {
+        "board_layout": {
+          "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/Board/WB_MainGame_Board_Score.json",
+          "bytes": 31752,
+          "sha256": "aa900eba7a2c9efd9811d79a7f0535df4a298f28bb482916e2da8439df95ab9f"
+        },
+        "scoring_json": {
+          "path": "analysis/gameplay/scoring.json",
+          "bytes": 141155,
+          "sha256": "8a051d660d34635203c14cdddace7a36aba369858b7c108bbdb25a8a25b1515c"
+        },
+        "event_command_schema": {
+          "path": "analysis/gameplay/event_command_schema.json",
+          "bytes": 689679,
+          "sha256": "d53eb1efd5288e851e36fd23f90c570bae8dbea51630879dee8689a80b257ed2"
+        },
+        "event_scripts_decoded": {
+          "path": "analysis/gameplay/event_scripts_decoded.json",
+          "bytes": 3447156,
+          "sha256": "4033434e0ee73f341e68dfb9763e86ad9f560c735302889e9608a86a394dd52c"
+        }
+      },
+      "layouts": {
+        "WB_MainGame_Board_Score": {
+          "Change_INST": {
+            "display_label": "Change",
+            "playback_range": {
+              "start_frame": 0,
+              "end_frame": 30001,
+              "start_bound": "Inclusive",
+              "end_bound": "Exclusive"
+            },
+            "display_rate": {
+              "numerator": 20,
+              "denominator": 1
+            },
+            "tick_resolution": {
+              "numerator": 60000,
+              "denominator": 1
+            },
+            "tracks": [
+              [
+                "TextBlock_Score",
+                "RenderOpacity",
+                "MovieSceneFloatTrack"
+              ],
+              [
+                "TextBlock_Score",
+                "RenderTransform",
+                "MovieScene2DTransformTrack"
+              ]
+            ]
+          },
+          "Change_OLD_INST": {
+            "display_label": "Change_OLD",
+            "playback_range": {
+              "start_frame": 0,
+              "end_frame": 30001,
+              "start_bound": "Inclusive",
+              "end_bound": "Exclusive"
+            },
+            "display_rate": {
+              "numerator": 20,
+              "denominator": 1
+            },
+            "tick_resolution": {
+              "numerator": 60000,
+              "denominator": 1
+            },
+            "tracks": [
+              [
+                "TextBlock_Score",
+                "RenderOpacity",
+                "MovieSceneFloatTrack"
+              ]
+            ]
+          }
+        }
+      },
+      "scoring": {
+        "unserialized_property_count": 30,
+        "both_duration_properties_unserialized": true,
+        "fam_rule_gauge_group": [
+          "FamRuleGaugeMax",
+          "AlcoholUpdateEffectDuration",
+          "AlcoholUpdateEffectChangeAmountRange"
+        ],
+        "note": "shipped DA_MainGameRule serializes neither duration property; native CDO defaults apply"
+      },
+      "event_scripts": {
+        "schema_classes": {
+          "parent_super_type": "BCS_ChobiCommand",
+          "parent_own_property_count": 2,
+          "parent_total_property_count": 5,
+          "left_super_type": "BCS_ChobiCommand_ShowGrowthScreen",
+          "left_own_property_count": 0,
+          "left_total_property_count": 5,
+          "left_properties": [
+            "RetryText",
+            "ActiveWidget",
+            "RequiredContextClass",
+            "ActiveInstance",
+            "TimerWorld"
+          ]
+        },
+        "usages": [
+          {
+            "asset_path": "/Game/Bacchus/EventScript/Event/EVENT_100/CS_EVENT_100_00",
+            "export_index": 16,
+            "class_name": "BCS_ChobiCommand_ShowGrowthScreen",
+            "top_level_order": 40,
+            "retry_text_key": "SYS_05BTN_END_020",
+            "retry_text_table": "DA_LocalizeTextData_UI"
+          },
+          {
+            "asset_path": "/Game/Bacchus/EventScript/Event/EVENT_CHALLENGE_100/CS_EVENT_CHALLENGE_100_00",
+            "export_index": 35,
+            "class_name": "BCS_ChobiCommand_ShowGrowthScreenLeftOnly",
+            "top_level_order": 74,
+            "retry_text_key": null,
+            "retry_text_table": null
+          },
+          {
+            "asset_path": "/Game/Bacchus/EventScript/Event/EVENT_END02/CS_EVENT_END02_00",
+            "export_index": 62,
+            "class_name": "BCS_ChobiCommand_ShowGrowthScreen",
+            "top_level_order": null,
+            "retry_text_key": "SYS_05BTN_END_020",
+            "retry_text_table": "DA_LocalizeTextData_UI"
+          },
+          {
+            "asset_path": "/Game/Bacchus/EventScript/Event/EVENT_END03/CS_EVENT_END03_00",
+            "export_index": 33,
+            "class_name": "BCS_ChobiCommand_ShowGrowthScreen",
+            "top_level_order": 77,
+            "retry_text_key": "SYS_05BTN_END_020",
+            "retry_text_table": "DA_LocalizeTextData_UI"
+          },
+          {
+            "asset_path": "/Game/Bacchus/EventScript/Event/EVENT_END05/CS_EVENT_END05_00",
+            "export_index": 16,
+            "class_name": "BCS_ChobiCommand_ShowGrowthScreen",
+            "top_level_order": 41,
+            "retry_text_key": "SYS_05BTN_END_020",
+            "retry_text_table": "DA_LocalizeTextData_UI"
+          },
+          {
+            "asset_path": "/Game/Bacchus/EventScript/Event/EVENT_END06/CS_EVENT_END06_00",
+            "export_index": 25,
+            "class_name": "BCS_ChobiCommand_ShowGrowthScreen",
+            "top_level_order": 57,
+            "retry_text_key": "SYS_05BTN_END_020",
+            "retry_text_table": "DA_LocalizeTextData_UI"
+          },
+          {
+            "asset_path": "/Game/Bacchus/EventScript/Event/EVENT_END07/CS_EVENT_END07_01",
+            "export_index": 39,
+            "class_name": "BCS_ChobiCommand_ShowGrowthScreen",
+            "top_level_order": 86,
+            "retry_text_key": "SYS_05BTN_END_020",
+            "retry_text_table": "DA_LocalizeTextData_UI"
+          },
+          {
+            "asset_path": "/Game/Bacchus/EventScript/Event/EVENT_END08/CS_EVENT_END08_00",
+            "export_index": 42,
+            "class_name": "BCS_ChobiCommand_ShowGrowthScreen",
+            "top_level_order": 76,
+            "retry_text_key": "SYS_05BTN_END_020",
+            "retry_text_table": "DA_LocalizeTextData_UI"
+          },
+          {
+            "asset_path": "/Game/Bacchus/EventScript/Event/EVENT_END09/CS_EVENT_END09_00",
+            "export_index": 35,
+            "class_name": "BCS_ChobiCommand_ShowGrowthScreen",
+            "top_level_order": 87,
+            "retry_text_key": "SYS_05BTN_END_020",
+            "retry_text_table": "DA_LocalizeTextData_UI"
+          },
+          {
+            "asset_path": "/Game/Bacchus/EventScript/Event/EVENT_END10/CS_EVENT_END10_00",
+            "export_index": 46,
+            "class_name": "BCS_ChobiCommand_ShowGrowthScreenLeftOnly",
+            "top_level_order": 105,
+            "retry_text_key": null,
+            "retry_text_table": null
+          }
+        ],
+        "parent_count": 8,
+        "left_only_count": 2
+      }
+    },
+    "models": {
+      "end_time_bits_hex": "0x3f000118",
+      "shipped_vector_count": 10,
+      "sse_edge_checks": 3,
+      "b3_resolver_checks": 4
+    },
+    "exe": {
+      "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+      "size": 151393064,
+      "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+      "image_base": "0x140000000",
+      "machine": "0x8664",
+      "timestamp": 2396626175,
+      "number_of_sections": 8,
+      "size_of_image": 155049984,
+      "checksum": "0x90704a4",
+      "sections": [
+        {
+          "name": ".text",
+          "va": 5368713216,
+          "raw": 1536,
+          "raw_size": 110033920,
+          "virtual_size": 110033836
+        },
+        {
+          "name": ".rdata",
+          "va": 5478748160,
+          "raw": 110035456,
+          "raw_size": 30649856,
+          "virtual_size": 30649836
+        },
+        {
+          "name": ".data",
+          "va": 5509398528,
+          "raw": 140685312,
+          "raw_size": 1881600,
+          "virtual_size": 5535976
+        },
+        {
+          "name": ".pdata",
+          "va": 5514936320,
+          "raw": 142566912,
+          "raw_size": 5504000,
+          "virtual_size": 5503500
+        },
+        {
+          "name": ".msvcjmc",
+          "va": 5520441344,
+          "raw": 148070912,
+          "raw_size": 512,
+          "virtual_size": 8
+        },
+        {
+          "name": "_RDATA",
+          "va": 5520445440,
+          "raw": 148071424,
+          "raw_size": 382464,
+          "virtual_size": 381968
+        },
+        {
+          "name": ".rsrc",
+          "va": 5520830464,
+          "raw": 148453888,
+          "raw_size": 575488,
+          "virtual_size": 575212
+        },
+        {
+          "name": ".reloc",
+          "va": 5521408000,
+          "raw": 149029376,
+          "raw_size": 2348032,
+          "virtual_size": 2347544
+        }
+      ],
+      "anchors": [
+        {
+          "label": "BCS_MainGameRuleDataAsset::GetAlcoholUpdateEffectDuration impl",
+          "va": "0x144de95d0",
+          "expected_prefix_hex": "448b81fc010000412bd08b8100020000f30f1099b8010000412bc0f30f1091bc010000660f6ec2f30f5cd30f5bc0660f6ec80f5bc9f30f5ec10f57c9f30f5d0524cdb301f30f5fc1f30f59c2f30f58c3c3",
+          "observed_prefix_hex": "448b81fc010000412bd08b8100020000f30f1099b8010000412bc0f30f1091bc010000660f6ec2f30f5cd30f5bc0660f6ec80f5bc9f30f5ec10f57c9f30f5d0524cdb301f30f5fc1f30f59c2f30f58c3c3",
+          "window32_sha256": "e33b2ed88ed4e852345c0226ad60c4b997c191beddefa04fc8d5233981c24a2e",
+          "note": "full 81-byte body: reads +0x1fc range_min, +0x200 range_max, +0x1b8/+0x1bc duration min/max; CVTDQ2PS, DIVSS, MINSS(1.0f), MAXSS(0.0f), MULSS, ADDSS; ret",
+          "ok": true
+        },
+        {
+          "label": "GetAlcoholUpdateEffectDuration MINSS constant 1.0f",
+          "va": "0x146926338",
+          "expected_prefix_hex": "0000803f",
+          "observed_prefix_hex": "0000803f",
+          "window32_sha256": "86858100c9918d8f270903cef4efa70f17484d315693213e7b9f3e703b272b03",
+          "note": "RIP-relative operand of MINSS at 0x144de960c (0x144de9614 + 0x1b3cd24)",
+          "ok": true
+        },
+        {
+          "label": "GetAlcoholUpdateEffectDuration exec thunk",
+          "va": "0x144d1e290",
+          "expected_prefix_hex": "48895c240848896c24184889742420574883ec2033ff498bf0897c2438488bda",
+          "observed_prefix_hex": "48895c240848896c24184889742420574883ec2033ff498bf0897c2438488bda",
+          "window32_sha256": "4e7a378561eba4d089e08269af58918a32c16514a47ffef20f8782f510d4c716",
+          "note": "UFunction record 0x147915170 q8 exec thunk",
+          "ok": true
+        },
+        {
+          "label": "BCS_MainGameRuleDataAsset ctor",
+          "va": "0x144de7ff0",
+          "expected_prefix_hex": "488bc4488958104889701848897820554154415541564157488da838fcffff48",
+          "observed_prefix_hex": "488bc4488958104889701848897820554154415541564157488da838fcffff48",
+          "window32_sha256": "88fe9743b04e1b4be64e2e5ab07788ea6d1b32475a3ec3568c8a4fed268c9c19",
+          "note": "CDO default immediates verified separately",
+          "ok": true
+        },
+        {
+          "label": "MainGameRule ctor r14d=5 immediate",
+          "va": "0x144de810b",
+          "expected_prefix_hex": "41be05000000",
+          "observed_prefix_hex": "41be05000000",
+          "window32_sha256": "884cff9601b3dc4707e897c2bcb8dc4c27c016b118405aec5a4088ca0d332a00",
+          "note": "r14d=5 later stored to +0x200 and +0x204",
+          "ok": true
+        },
+        {
+          "label": "MainGameRule ctor +0x1b8=0x3f000000 (0.5f)",
+          "va": "0x144de822c",
+          "expected_prefix_hex": "c787b80100000000003f",
+          "observed_prefix_hex": "c787b80100000000003f",
+          "window32_sha256": "65d822cf5eae43609e0c45784e3e4d61d4752c7b76ae08a2508d7b276e1ad5b9",
+          "note": "AlcoholUpdateEffectDuration min = 0.5f",
+          "ok": true
+        },
+        {
+          "label": "MainGameRule ctor +0x1bc=0x3f800000 (1.0f)",
+          "va": "0x144de8236",
+          "expected_prefix_hex": "c787bc0100000000803f",
+          "observed_prefix_hex": "c787bc0100000000803f",
+          "window32_sha256": "a437c6487cd9bd8b80e994384d8f0f5db407649f4e5ca3b50993fd254eb7e408",
+          "note": "AlcoholUpdateEffectDuration max = 1.0f",
+          "ok": true
+        },
+        {
+          "label": "MainGameRule ctor +0x200=r14d",
+          "va": "0x144de8278",
+          "expected_prefix_hex": "4489b700020000",
+          "observed_prefix_hex": "4489b700020000",
+          "window32_sha256": "5057a7b1e2f9dacc27e1aebcbc3311dcb37e44689e003da18b8af3c802a1c6ed",
+          "note": "range_max at +0x200 = 5",
+          "ok": true
+        },
+        {
+          "label": "MainGameRule ctor ebx=1 immediate",
+          "va": "0x144de828d",
+          "expected_prefix_hex": "bb01000000",
+          "observed_prefix_hex": "bb01000000",
+          "window32_sha256": "0976f2610b360319ad4058d9efa33863f7c5905e5403c2101cefe224943441ee",
+          "note": "ebx=1 later stored to +0x1fc",
+          "ok": true
+        },
+        {
+          "label": "MainGameRule ctor +0x1fc=ebx",
+          "va": "0x144de82ab",
+          "expected_prefix_hex": "899ffc010000",
+          "observed_prefix_hex": "899ffc010000",
+          "window32_sha256": "6259c0a733f0e0a14be267946c6684b04532b176b6edb1b29ebe809a22b482e8",
+          "note": "range_min at +0x1fc = 1",
+          "ok": true
+        },
+        {
+          "label": "UMG GetEndTime exec thunk",
+          "va": "0x143d50e00",
+          "expected_prefix_hex": "488b42204533c94885c0c744240c000000000f57d24d8bd0410f95c14c03c84c894a20488b41684c8b80d0010000488b88c8010000498bd048c1e920894c2408488b44240848c1ea204889442408f30f1044240c0f5ac04863c24863c9480fafc8660f6ecaf30fe6c9f20f59c8f2480f2ad1f20f58d166410f6ec8f30fe6c9f20f5ed1660f5ac2f3410f1102c3",
+          "observed_prefix_hex": "488b42204533c94885c0c744240c000000000f57d24d8bd0410f95c14c03c84c894a20488b41684c8b80d0010000488b88c8010000498bd048c1e920894c2408488b44240848c1ea204889442408f30f1044240c0f5ac04863c24863c9480fafc8660f6ecaf30fe6c9f20f59c8f2480f2ad1f20f58d166410f6ec8f30fe6c9f20f5ed1660f5ac2f3410f1102c3",
+          "window32_sha256": "33ac0650c1e59adea557af344b53d3e9bab5717a80fdcd3e088d6407bbb3d318",
+          "note": "full 141-byte thunk: ms=[widget+0x68]; end=(int32)([ms+0x1c8]>>32); N=low32([ms+0x1d0]); D=high32([ms+0x1d0]); movsxd/imul end*D; cvtsi2sd/addsd/cvtdq2pd/divsd/cvtpd2ps -> float32",
+          "ok": true
+        },
+        {
+          "label": "UMG GetStartTime exec thunk",
+          "va": "0x143d51ce0",
+          "expected_prefix_hex": "488b42204533c94885c0c744240c000000000f57d24d8bd0410f95c14c03c84c894a20488b41684c8b80d0010000488b88c0010000498bd048c1e920894c2408488b44240848c1ea204889442408f30f1044240c0f5ac04863c24863c9480fafc8660f6ecaf30fe6c9f20f59c8f2480f2ad1f20f58d166410f6ec8f30fe6c9f20f5ed1660f5ac2f3410f1102c3",
+          "observed_prefix_hex": "488b42204533c94885c0c744240c000000000f57d24d8bd0410f95c14c03c84c894a20488b41684c8b80d0010000488b88c0010000498bd048c1e920894c2408488b44240848c1ea204889442408f30f1044240c0f5ac04863c24863c9480fafc8660f6ecaf30fe6c9f20f59c8f2480f2ad1f20f58d166410f6ec8f30fe6c9f20f5ed1660f5ac2f3410f1102c3",
+          "window32_sha256": "811f33dd92663d4c845088f70857416eb483781ea084cdbd0f69113ab63c5a64",
+          "note": "full 141-byte thunk identical to GetEndTime but reads [ms+0x1c0] high32 (PlaybackRange start)",
+          "ok": true
+        },
+        {
+          "label": "BCS_ChobiCommand_ShowGrowthScreen ctor",
+          "va": "0x144d86e30",
+          "expected_prefix_hex": "40534883ec20488bd9e8f2f4fcff488d054334b002488d8b98000000488903e8",
+          "observed_prefix_hex": "40534883ec20488bd9e8f2f4fcff488d054334b002488d8b98000000488903e8",
+          "window32_sha256": "3e629a39e4ec9e012b307cbce9a286df9b602240b1b2680a394bb3d8138d3c24",
+          "note": "vtable 0x14788a288; constructs FText at +0x98",
+          "ok": true
+        },
+        {
+          "label": "BCS_ChobiCommand_ShowGrowthScreenLeftOnly ctor",
+          "va": "0x144d87290",
+          "expected_prefix_hex": "40534883ec20488bd9e892fbffff488d052333b002488903488bc34883c4205b",
+          "observed_prefix_hex": "40534883ec20488bd9e892fbffff488d052333b002488903488bc34883c4205b",
+          "window32_sha256": "8297422526a833c364bb8bcc3ce5017d3fab622d7b9f2c331ff831506ff850ca",
+          "note": "vtable 0x14788a5c8; calls parent ctor 0x144d86e30",
+          "ok": true
+        },
+        {
+          "label": "BCS_ChobiCommand_ShowGrowthScreen exec",
+          "va": "0x144d86f30",
+          "expected_prefix_hex": "405355574883ec70488bd933ede85effffff33c94088abb1000000e84072f6ff",
+          "observed_prefix_hex": "405355574883ec70488bd933ede85effffff33c94088abb1000000e84072f6ff",
+          "window32_sha256": "a813bc0100e38831bf02af1fdfceb31c559293b2282da780d9a60a60ab9539ef",
+          "note": "prologue; resolves WB_GameOver widget and checks BCS_GrowthScreenWidget class",
+          "ok": true
+        },
+        {
+          "label": "ShowGrowthScreen exec flag writes and vfunc call site",
+          "va": "0x144d870eb",
+          "expected_prefix_hex": "33d24889bba8000000488bcfe854ee0d00488d9398000000488bcfe855ee0d00488b03488bd7488bcbff90e80200000f",
+          "observed_prefix_hex": "33d24889bba8000000488bcfe854ee0d00488d9398000000488bcfe855ee0d00488b03488bd7488bcbff90e80200000f",
+          "window32_sha256": "a28d970b6ece6f57ded038145e1c2e015ecc3b65664c4b944eb6ae5a99d3d0f4",
+          "note": "ActiveWidget(+0xa8)=widget; 0x144e65f50(widget,0) -> bLevelUpOnly=0; 0x144e65f60(widget,&this+0x98) -> RetryButtonTextOverride=RetryText; call [vtable+0x2e8]",
+          "ok": true
+        },
+        {
+          "label": "ShowGrowthScreen vfunc slot +0x2e8 (parent, no-op)",
+          "va": "0x144479830",
+          "expected_prefix_hex": "c20000cc",
+          "observed_prefix_hex": "c20000cc",
+          "window32_sha256": "81ec465037cdebb71429e8281ec7c451773cf796b29410a97c462cd30f908906",
+          "note": "ret 0; parent vtable 0x14788a288+0x2e8",
+          "ok": true
+        },
+        {
+          "label": "ShowGrowthScreenLeftOnly vfunc slot +0x2e8",
+          "va": "0x144d872c0",
+          "expected_prefix_hex": "40534883ec20488bdae8b28b47fc488bd0488bcbe887ec0d00c68340030000014883c4205bc3",
+          "observed_prefix_hex": "40534883ec20488bdae8b28b47fc488bd0488bcbe887ec0d00c68340030000014883c4205bc3",
+          "window32_sha256": "7df41d223ee741cb125865f797cd8ed2c1e18d705c7cacfc4c773e6831038464",
+          "note": "assigns empty FText into widget+0x330 then sets byte widget+0x340=1",
+          "ok": true
+        },
+        {
+          "label": "FText assign helper (widget+0x330 / +0x338)",
+          "va": "0x144e65f60",
+          "expected_prefix_hex": "48895c24104889742418574883ec20488bd9488bfa488b0a488bb33003000048",
+          "observed_prefix_hex": "48895c24104889742418574883ec20488bd9488bfa488b0a488bb33003000048",
+          "window32_sha256": "ea656a1c942989b5c20184f8a08c59c4b64fa7bf766b0a2393f0a94051c51fd1",
+          "note": "called by ShowGrowthScreen parent with command RetryText, then overwritten by LeftOnly vfunc",
+          "ok": true
+        },
+        {
+          "label": "IsLevelUpOnly setter helper (widget+0x328)",
+          "va": "0x144e65f50",
+          "expected_prefix_hex": "889128030000c3cc",
+          "observed_prefix_hex": "889128030000c3cc",
+          "window32_sha256": "9f39d9e3ec2d14e8fdba14eb06d301e320d2e01bce3d69af0395dc32c3993da7",
+          "note": "ShowGrowthScreen exec passes dl=0",
+          "ok": true
+        },
+        {
+          "label": "BCS_GrowthScreenWidget::IsLevelUpOnly exec thunk",
+          "va": "0x144d23aa0",
+          "expected_prefix_hex": "488b42204533c94885c0410f95c14c03c84c894a20",
+          "observed_prefix_hex": "488b42204533c94885c0410f95c14c03c84c894a20",
+          "window32_sha256": "bb3641445e79fd8eb181c9028f914bdc82b18bc1d22f57dda93f9df53782e0d5",
+          "note": "reads byte [rcx+0x328]",
+          "ok": true
+        },
+        {
+          "label": "RetryButtonText resolver helper",
+          "va": "0x144e65ec0",
+          "expected_prefix_hex": "48895c24084889742410574883ec2080b94003000000498bf0488bda7422e89d9f39fc48c70300000000488bf8488b0848890b4885c97435488b11ff5208eb2d488db930030000488bcfe821fe39fc84c048c70300000000480f45fe488b0f48890b4885c97406488b01ff50088b4708488b742438894308488bc3488b5c24304883c4205fc3",
+          "observed_prefix_hex": "48895c24084889742410574883ec2080b94003000000498bf0488bda7422e89d9f39fc48c70300000000488bf8488b0848890b4885c97435488b11ff5208eb2d488db930030000488bcfe821fe39fc84c048c70300000000480f45fe488b0f48890b4885c97406488b01ff50088b4708488b742438894308488bc3488b5c24304883c4205fc3",
+          "window32_sha256": "0e88aff1cca44b1be5801edd4d386f2cbd7d68432ab27bdab09267f7e47b3b9b",
+          "note": "full 134-byte helper: cmp byte [widget+0x340],0 -> jne static empty FText (0x1411ffe80); else 0x141205d30([widget+0x330]) empty -> cmovne fallback; copies FText + flags",
+          "ok": true
+        },
+        {
+          "label": "BCS_GrowthScreenWidget::ResolveRetryButtonText exec thunk",
+          "va": "0x144d274e0",
+          "expected_prefix_hex": "48895c240848896c24184889742420574883ec40488be9498bf0488d4c242048",
+          "observed_prefix_hex": "48895c240848896c24184889742420574883ec40488be9498bf0488d4c242048",
+          "window32_sha256": "4898bcaa0f99c7cdf09c4d571d336380103c09ca5f38cbe25177652671daeae7",
+          "note": "only caller of 0x144e65ec0 (at 0x144d27570), copies FText to output",
+          "ok": true
+        },
+        {
+          "label": "FText empty check",
+          "va": "0x141205d30",
+          "expected_prefix_hex": "40534883ec20488bd9e8a2730000488b0b488b01ff5028837808010f9ec04883c4205b",
+          "observed_prefix_hex": "40534883ec20488bd9e8a2730000488b0b488b01ff5028837808010f9ec04883c4205b",
+          "window32_sha256": "a72fc9e6108432f8f7e3e9755d113e8bb52707643a0f6e3f84215e881f435148",
+          "note": "returns true when string array count <= 1",
+          "ok": true
+        },
+        {
+          "label": "TLS-guarded function-local static empty FText getter",
+          "va": "0x1411ffe80",
+          "expected_prefix_hex": "4883ec288b0d6634970765488b042558000000ba2c130000488b04c88b040239",
+          "observed_prefix_hex": "4883ec288b0d6634970765488b042558000000ba2c130000488b04c88b040239",
+          "window32_sha256": "37318c0ddf29217d32901dc1c89ee8758917e719aefb616f0f1eaea9e4b127c0",
+          "note": "returns &static FText at 0x1488121d0 (310 callers; FTextData vtable 0x146942860)",
+          "ok": true
+        },
+        {
+          "label": "BCS_GrowthScreenWidget::SetupChallengeGameOver exec thunk",
+          "va": "0x144d29d10",
+          "expected_prefix_hex": "40534883ec20488b42204533c94885c0498bd8410f95c14c03c84c894a20e89d",
+          "observed_prefix_hex": "40534883ec20488b42204533c94885c0498bd8410f95c14c03c84c894a20e89d",
+          "window32_sha256": "6135536ca05f0500a1de0059a4f682e0438ebf3192ea0b0ce4f783ab5b042af5",
+          "note": "calls helper 0x144e65fd0 which sets widget byte +0x341 (separate flag, not bHideRetryButton)",
+          "ok": true
+        },
+        {
+          "label": "BCS_GrowthScreenWidget::GetRetryOpenLevelOptions exec thunk",
+          "va": "0x144d208e0",
+          "expected_prefix_hex": "48895c2408574883ec304c8b4a2033c04d85c9498bf80f95c04903c148894220",
+          "observed_prefix_hex": "48895c2408574883ec304c8b4a2033c04d85c9498bf80f95c04903c148894220",
+          "window32_sha256": "003c4ee02747a9c6469f1f15a2d0cec656f4487bec04744c8826cacb22878cf1",
+          "note": "WB_GameOver On Retry passes returned options to OpenLevelBySoftObjectPtr",
+          "ok": true
+        },
+        {
+          "label": "BCS_GrowthScreenWidget::NotifyGrowthFinished exec thunk",
+          "va": "0x144d24c40",
+          "expected_prefix_hex": "488b42204533c04885c0410f95c04c03c04c894220e926121400cccccccccccc",
+          "observed_prefix_hex": "488b42204533c04885c0410f95c04c03c04c894220e926121400cccccccccccc",
+          "window32_sha256": "8afc70c86316933865ba29b91f6b26db2bab63512458fbb7b4b71b88f4109fc4",
+          "note": "called by WB_GameOver when IsLevelUpOnly() true after OnFinishUpdate delay",
+          "ok": true
+        },
+        {
+          "label": "BCS_ChobiCommand_ShowGrowthScreen ctor thunk",
+          "va": "0x144ce18d0",
+          "expected_prefix_hex": "488b094885c90f8554550a00",
+          "observed_prefix_hex": "488b094885c90f8554550a00",
+          "window32_sha256": "fe28f46bc4f8d172f099ca6f4d7aab0d8955808c69b138d77b383a11e83f296c",
+          "note": "mov rcx,[rcx]; test rcx,rcx; jne 0x144d86e30 (parent ctor)",
+          "ok": true
+        },
+        {
+          "label": "BCS_ChobiCommand_ShowGrowthScreenLeftOnly ctor thunk",
+          "va": "0x144ce18e0",
+          "expected_prefix_hex": "488b094885c90f85a4590a00",
+          "observed_prefix_hex": "488b094885c90f85a4590a00",
+          "window32_sha256": "3af8b35ac97446d74e5d2839af20360353a3c3e315b7dd6854182042fc71c0b0",
+          "note": "mov rcx,[rcx]; test rcx,rcx; jne 0x144d87290 (LeftOnly ctor)",
+          "ok": true
+        },
+        {
+          "label": "BCS_ChobiCommand_ShowGrowthScreen registration wrapper",
+          "va": "0x144ce1200",
+          "expected_prefix_hex": "4c8bdc4883ec7884c90f85a3000000488b05faafe1034885c00f85b900000048",
+          "observed_prefix_hex": "4c8bdc4883ec7884c90f85a3000000488b05faafe1034885c00f85b900000048",
+          "window32_sha256": "70cf2a90f073c2e4366d73fbe48d254dab8cb9a1731f2561f8c9dd57d87b9227",
+          "note": "class registration call at slot 0x148afc210; record 0x147889dd8",
+          "ok": true
+        },
+        {
+          "label": "BCS_ChobiCommand_ShowGrowthScreenLeftOnly registration wrapper",
+          "va": "0x144ce17a0",
+          "expected_prefix_hex": "4c8bdc4883ec7884c90f85a3000000488b055aa1e1034885c00f85b900000048",
+          "observed_prefix_hex": "4c8bdc4883ec7884c90f85a3000000488b055aa1e1034885c00f85b900000048",
+          "window32_sha256": "5337431fe7eec02a06817418f9aa6b4345ad6773004cf3e7a5012e13aabb124d",
+          "note": "class registration call at slot 0x148afb910; record 0x147882330",
+          "ok": true
+        },
+        {
+          "label": "BCS_MainGameRuleDataAsset registration wrapper",
+          "va": "0x144d040b0",
+          "expected_prefix_hex": "4c8bdc4883ec7884c90f85a700000048",
+          "observed_prefix_hex": "4c8bdc4883ec7884c90f85a700000048",
+          "window32_sha256": "a2101c5770f7e5ccc7d7fd82493e1de84d70948536be9a41fce29e9a6e06a670",
+          "note": "class registration call at slot 0x148afded8; record 0x1478e99c8",
+          "ok": true
+        }
+      ],
+      "registration_records": [
+        {
+          "label": "BCS_ChobiCommand_ShowGrowthScreen registration record",
+          "record_va": "0x147889dd8",
+          "q0_wrapper_va": "0x144ce1200",
+          "q1_name_ptr": "0x147889e00",
+          "q1_name_utf16": "UBCS_ChobiCommand_ShowGrowthScreen",
+          "q2_slot_va": "0x148afc210",
+          "ok": true
+        },
+        {
+          "label": "BCS_ChobiCommand_ShowGrowthScreenLeftOnly registration record",
+          "record_va": "0x147882330",
+          "q0_wrapper_va": "0x144ce17a0",
+          "q1_name_ptr": "0x147882350",
+          "q1_name_utf16": "UBCS_ChobiCommand_ShowGrowthScreenLeftOnly",
+          "q2_slot_va": "0x148afb910",
+          "ok": true
+        },
+        {
+          "label": "BCS_MainGameRuleDataAsset registration record",
+          "record_va": "0x1478e99c8",
+          "q0_wrapper_va": "0x144d040b0",
+          "q1_name_ptr": "0x1478e9a40",
+          "q1_name_utf16": "UBCS_MainGameRuleDataAsset",
+          "q2_slot_va": "0x148afded8",
+          "ok": true
+        }
+      ],
+      "ufunction_records": [
+        {
+          "label": "BCS_MainGameRuleDataAsset::GetAlcoholUpdateEffectDuration UFunction record",
+          "record_va": "0x147915170",
+          "name_ptr": "0x1478e5500",
+          "name": "GetAlcoholUpdateEffectDuration",
+          "exec_thunk_va": "0x144d1e290",
+          "ok": true
+        }
+      ],
+      "ufunction_table_entries": [
+        {
+          "label": "UWidgetAnimation::GetEndTime",
+          "slot_va": "0x14737c520",
+          "name_ptr": "0x14736a498",
+          "name": "GetEndTime",
+          "exec_thunk_va": "0x143d50e00",
+          "ok": true
+        },
+        {
+          "label": "UWidgetAnimation::GetStartTime",
+          "slot_va": "0x14737c530",
+          "name_ptr": "0x14736a6e8",
+          "name": "GetStartTime",
+          "exec_thunk_va": "0x143d51ce0",
+          "ok": true
+        }
+      ],
+      "property_blocks": [
+        {
+          "label": "BCS_MainGameRuleDataAsset.AlcoholUpdateEffectDuration",
+          "block_va": "0x1478e68d0",
+          "name_va": "0x1478e83c8",
+          "name": "AlcoholUpdateEffectDuration",
+          "q30_hex": "0x1b80001",
+          "decoded_offset": "0x1b8",
+          "kind": "offset",
+          "note": null,
+          "ok": true
+        },
+        {
+          "label": "BCS_MainGameRuleDataAsset.AlcoholUpdateEffectChangeAmountRange",
+          "block_va": "0x1478e6c70",
+          "name_va": "0x1478e8568",
+          "name": "AlcoholUpdateEffectChangeAmountRange",
+          "q30_hex": "0x1fc0001",
+          "decoded_offset": "0x1fc",
+          "kind": "offset",
+          "note": null,
+          "ok": true
+        },
+        {
+          "label": "UMG MovieScene.PlaybackRange",
+          "block_va": "0x1473eac50",
+          "name_va": "0x1473eb0d8",
+          "name": "PlaybackRange",
+          "q30_hex": "0x1c00001",
+          "decoded_offset": "0x1c0",
+          "kind": "offset",
+          "note": "lower bound value at ms+0x1c4, upper bound at ms+0x1cc (layout JSON: 0 / 30001)",
+          "ok": true
+        },
+        {
+          "label": "UMG MovieScene.TickResolution",
+          "block_va": "0x1473eac90",
+          "name_va": "0x1473cc918",
+          "name": "TickResolution",
+          "q30_hex": "0x1d00001",
+          "decoded_offset": "0x1d0",
+          "kind": "offset",
+          "note": "low32=numerator(60000), high32=denominator(1); GetEndTime reads both halves",
+          "ok": true
+        },
+        {
+          "label": "UMG MovieScene.DisplayRate",
+          "block_va": "0x1473eacd0",
+          "name_va": "0x1473eb0e8",
+          "name": "DisplayRate",
+          "q30_hex": "0x1d80001",
+          "decoded_offset": "0x1d8",
+          "kind": "offset",
+          "note": null,
+          "ok": true
+        },
+        {
+          "label": "BCS_GrowthScreenWidget.RetryButtonTextOverride",
+          "block_va": "0x1478dc330",
+          "name_va": "0x1478dcba8",
+          "name": "RetryButtonTextOverride",
+          "q30_hex": "0x3300001",
+          "decoded_offset": "0x330",
+          "kind": "offset",
+          "note": null,
+          "ok": true
+        },
+        {
+          "label": "BCS_GrowthScreenWidget.bLevelUpOnly",
+          "block_va": "0x1478dc2b0",
+          "name_va": "0x1478dcb70",
+          "name": "bLevelUpOnly",
+          "q30_hex": "0x3b000010001",
+          "decoded_offset": null,
+          "kind": "bool_undecoded",
+          "note": null,
+          "ok": true
+        },
+        {
+          "label": "BCS_GrowthScreenWidget.bHideRetryButton",
+          "block_va": "0x1478dc3b0",
+          "name_va": "0x1478dcc60",
+          "name": "bHideRetryButton",
+          "q30_hex": "0x3b000010001",
+          "decoded_offset": null,
+          "kind": "bool_undecoded",
+          "note": null,
+          "ok": true
+        }
+      ],
+      "vtable_diff": {
+        "parent_vtable_va": "0x14788a288",
+        "left_vtable_va": "0x14788a5c8",
+        "slot_offset": "0x2e8",
+        "parent_slot_va": "0x144479830",
+        "left_slot_va": "0x144d872c0",
+        "differing_qwords_below_slot": [],
+        "compared_qwords": 93,
+        "ok": true
+      },
+      "cdo_immediates": {
+        "AlcoholUpdateEffectDuration_min_float32": 0.5,
+        "AlcoholUpdateEffectDuration_max_float32": 1.0,
+        "AlcoholUpdateEffectChangeAmountRange_min_i32": 1,
+        "AlcoholUpdateEffectChangeAmountRange_max_i32": 5
+      },
+      "u13_native_model": {
+        "get_end_time_float32": 0.5000166893005371,
+        "get_end_time_bits_hex": "0x3f000118",
+        "get_start_time_float32": 0.0,
+        "get_start_time_bits_hex": "0x0",
+        "formula": "GetEndTime: ms=[widget+0x68]; end=(int32)([ms+0x1c8]>>32); N=low32([ms+0x1d0]); D=high32([ms+0x1d0]); return (float)((double)((int64)end*D)/(double)N)",
+        "key_observations": [
+          "PlaybackRange upper bound is read from ms+0x1cc (30001), not DisplayRate",
+          "TickResolution denominator multiplies ticks; numerator divides, so 30001/60000 = 0.5000167 s",
+          "BCS_GrowthScreenWidget::ResolveRetryButtonText exec 0x144d274e0 calls 0x144e65ec0 once at 0x144d27570",
+          "0x1411ffe80 returns address of static FText 0x1488121d0 (default empty FText)"
+        ]
+      },
+      "b3_native": {
+        "parent_vtable_va": "0x14788a288",
+        "left_only_vtable_va": "0x14788a5c8",
+        "parent_vfunc_2e8_va": "0x144479830",
+        "left_only_vfunc_2e8_va": "0x144d872c0",
+        "left_only_vfunc_effect": "assign empty FText to widget+0x330 (RetryButtonTextOverride) then set byte widget+0x340 (bHideRetryButton)=1",
+        "parent_exec_widget_flags": {
+          "bLevelUpOnly_set_to": false,
+          "via_helper_va": "0x144e65f50",
+          "RetryButtonTextOverride_from_command_RetryText_via": "0x144e65f60",
+          "vfunc_call_site": "0x144d87114"
+        },
+        "resolver": {
+          "helper_va": "0x144e65ec0",
+          "exec_thunk_va": "0x144d274e0",
+          "rules": [
+            "if widget+0x340 != 0 -> static empty FText (0x1488121d0)",
+            "else if FText at widget+0x330 is empty (0x141205d30) -> fallback argument",
+            "else -> FText at widget+0x330 (RetryButtonTextOverride)"
+          ],
+          "wb_gameover_call": "WB_GameOver Show Choise UI calls ResolveRetryButtonText(MakeLiteralText(SYS_05BTN_TTL_000)) -> Text_Right"
+        }
+      }
+    },
+    "state_probe": {
+      "provided": true,
+      "sha256": "d6908c8d8b87a99ed33a0b785c214bdea15ae6f79874543a70da7cbfbe4132a2",
+      "bytes": 488093,
+      "schema": "dgps4.state_probe/1",
+      "assets_requested": 3,
+      "assets_loaded": 3,
+      "asset_errors": [],
+      "asset_summary": [
+        {
+          "file": "Bacchus/Art/UI/MainGame/Board/WB_MainGame_Board_Score.uasset",
+          "export_count": 42,
+          "function_count": 10,
+          "exports": 42
+        },
+        {
+          "file": "Bacchus/Art/UI/GameOver/WB_GameOver_Gauge.uasset",
+          "export_count": 62,
+          "function_count": 11,
+          "exports": 62
+        },
+        {
+          "file": "Bacchus/Art/UI/GameOver/WB_GameOver.uasset",
+          "export_count": 62,
+          "function_count": 15,
+          "exports": 62
+        }
+      ],
+      "kismet_checks": {
+        "Board": {
+          "function": "ExecuteUbergraph_WB_MainGame_Board_Score",
+          "statement_count": 98,
+          "checks_total": 26,
+          "checks_passed": 26,
+          "ok": true,
+          "checks": [
+            {
+              "offset": 747,
+              "tokens": [
+                "GetEndTime",
+                "Change"
+              ],
+              "ok": true,
+              "excerpt": "EX_Let<EX_Let>@747 Assignment=EX_Context(ContextExpression=EX_FinalFunction(Parameters=[] StackNode=Class'/Script/UMG.WidgetAnimation:GetEndTime') ObjectExpression=EX_InstanceVariable(Variable={New:{Path:[Change] ResolvedOwner:WidgetBlueprintGeneratedClass'/Ga"
+            },
+            {
+              "offset": 797,
+              "tokens": [
+                "ConversionType={value__:4}",
+                "GetEndTime_ReturnValue"
+              ],
+              "ok": true,
+              "excerpt": "EX_Let<EX_Let>@797 Assignment=EX_Cast(ConversionType={value__:4} Target=EX_LocalVariable(Variable={New:{Path:[CallFunc_GetEndTime_ReturnValue] ResolvedOwner:Function'/Game/Bacchus/Art/UI/MainGame/Board/WB_MainGame_Board_Score.WB_MainGame_Board_Score_C:ExecuteU"
+            },
+            {
+              "offset": 826,
+              "tokens": [
+                "Greater_DoubleDouble",
+                "EX_DoubleConst(Value=0)"
+              ],
+              "ok": true,
+              "excerpt": "EX_LetBool<EX_LetBool>@826 Assignment=EX_CallMath(Parameters=[EX_LocalVariable(Variable={New:{Path:[CallFunc_Greater_DoubleDouble_A_ImplicitCast] ResolvedOwner:Function'/Game/Bacchus/Art/UI/MainGame/Board/WB_MainGame_Board_Score.WB_MainGame_Board_Score_C:Execu"
+            },
+            {
+              "offset": 864,
+              "tokens": [
+                "Greater_IntInt",
+                "CountUp Length"
+              ],
+              "ok": true,
+              "excerpt": "EX_LetBool<EX_LetBool>@864 Assignment=EX_CallMath(Parameters=[EX_InstanceVariable(Variable={New:{Path:[CountUp Length] ResolvedOwner:WidgetBlueprintGeneratedClass'/Game/Bacchus/Art/UI/MainGame/Board/WB_MainGame_Board_Score.WB_MainGame_Board_Score_C'}}), EX_Int"
+            },
+            {
+              "offset": 928,
+              "tokens": [
+                "GetAlcoholUpdateEffectDuration",
+                "CountUp Length"
+              ],
+              "ok": true,
+              "excerpt": "EX_Let<EX_Let>@928 Assignment=EX_Context(ContextExpression=EX_FinalFunction(Parameters=[EX_InstanceVariable(Variable={New:{Path:[CountUp Length] ResolvedOwner:WidgetBlueprintGeneratedClass'/Game/Bacchus/Art/UI/MainGame/Board/WB_MainGame_Board_Score.WB_MainGame"
+            },
+            {
+              "offset": 1009,
+              "tokens": [
+                "ConversionType={value__:4}",
+                "GetAlcoholUpdateEffectDuration_ReturnValue"
+              ],
+              "ok": true,
+              "excerpt": "EX_Let<EX_Let>@1009 Assignment=EX_Cast(ConversionType={value__:4} Target=EX_LocalVariable(Variable={New:{Path:[CallFunc_GetAlcoholUpdateEffectDuration_ReturnValue] ResolvedOwner:Function'/Game/Bacchus/Art/UI/MainGame/Board/WB_MainGame_Board_Score.WB_MainGame_B"
+            },
+            {
+              "offset": 1038,
+              "tokens": [
+                "Greater_DoubleDouble"
+              ],
+              "ok": true,
+              "excerpt": "EX_LetBool<EX_LetBool>@1038 Assignment=EX_CallMath(Parameters=[EX_LocalVariable(Variable={New:{Path:[CallFunc_Greater_DoubleDouble_A_ImplicitCast_1] ResolvedOwner:Function'/Game/Bacchus/Art/UI/MainGame/Board/WB_MainGame_Board_Score.WB_MainGame_Board_Score_C:Ex"
+            },
+            {
+              "offset": 1076,
+              "tokens": [
+                "BooleanAND"
+              ],
+              "ok": true,
+              "excerpt": "EX_LetBool<EX_LetBool>@1076 Assignment=EX_CallMath(Parameters=[EX_LocalVariable(Variable={New:{Path:[CallFunc_Greater_IntInt_ReturnValue_2] ResolvedOwner:Function'/Game/Bacchus/Art/UI/MainGame/Board/WB_MainGame_Board_Score.WB_MainGame_Board_Score_C:ExecuteUber"
+            },
+            {
+              "offset": 1114,
+              "tokens": [
+                "BooleanAND"
+              ],
+              "ok": true,
+              "excerpt": "EX_LetBool<EX_LetBool>@1114 Assignment=EX_CallMath(Parameters=[EX_LocalVariable(Variable={New:{Path:[CallFunc_BooleanAND_ReturnValue] ResolvedOwner:Function'/Game/Bacchus/Art/UI/MainGame/Board/WB_MainGame_Board_Score.WB_MainGame_Board_Score_C:ExecuteUbergraph_"
+            },
+            {
+              "offset": 1152,
+              "tokens": [
+                "JumpIfNot",
+                "CodeOffset=1588"
+              ],
+              "ok": true,
+              "excerpt": "EX_JumpIfNot<EX_JumpIfNot>@1152 BooleanExpression=EX_LocalVariable(Variable={New:{Path:[CallFunc_BooleanAND_ReturnValue_1] ResolvedOwner:Function'/Game/Bacchus/Art/UI/MainGame/Board/WB_MainGame_Board_Score.WB_MainGame_Board_Score_C:ExecuteUbergraph_WB_MainGame"
+            },
+            {
+              "offset": 1166,
+              "tokens": [
+                "Conv_IntToDouble",
+                "CountUp Length"
+              ],
+              "ok": true,
+              "excerpt": "EX_Let<EX_Let>@1166 Assignment=EX_CallMath(Parameters=[EX_InstanceVariable(Variable={New:{Path:[CountUp Length] ResolvedOwner:WidgetBlueprintGeneratedClass'/Game/Bacchus/Art/UI/MainGame/Board/WB_MainGame_Board_Score.WB_MainGame_Board_Score_C'}})] StackNode=Cla"
+            },
+            {
+              "offset": 1203,
+              "tokens": [
+                "GetEndTime"
+              ],
+              "ok": true,
+              "excerpt": "EX_Let<EX_Let>@1203 Assignment=EX_Context(ContextExpression=EX_FinalFunction(Parameters=[] StackNode=Class'/Script/UMG.WidgetAnimation:GetEndTime') ObjectExpression=EX_InstanceVariable(Variable={New:{Path:[Change] ResolvedOwner:WidgetBlueprintGeneratedClass'/G"
+            },
+            {
+              "offset": 1283,
+              "tokens": [
+                "GetAlcoholUpdateEffectDuration",
+                "CountUp Length"
+              ],
+              "ok": true,
+              "excerpt": "EX_Let<EX_Let>@1283 Assignment=EX_Context(ContextExpression=EX_FinalFunction(Parameters=[EX_InstanceVariable(Variable={New:{Path:[CountUp Length] ResolvedOwner:WidgetBlueprintGeneratedClass'/Game/Bacchus/Art/UI/MainGame/Board/WB_MainGame_Board_Score.WB_MainGam"
+            },
+            {
+              "offset": 1364,
+              "tokens": [
+                "ConversionType={value__:4}",
+                "GetAlcoholUpdateEffectDuration_ReturnValue"
+              ],
+              "ok": true,
+              "excerpt": "EX_Let<EX_Let>@1364 Assignment=EX_Cast(ConversionType={value__:4} Target=EX_LocalVariable(Variable={New:{Path:[CallFunc_GetAlcoholUpdateEffectDuration_ReturnValue] ResolvedOwner:Function'/Game/Bacchus/Art/UI/MainGame/Board/WB_MainGame_Board_Score.WB_MainGame_B"
+            },
+            {
+              "offset": 1393,
+              "tokens": [
+                "Divide_DoubleDouble"
+              ],
+              "ok": true,
+              "excerpt": "EX_Let<EX_Let>@1393 Assignment=EX_CallMath(Parameters=[EX_LocalVariable(Variable={New:{Path:[CallFunc_Divide_DoubleDouble_A_ImplicitCast] ResolvedOwner:Function'/Game/Bacchus/Art/UI/MainGame/Board/WB_MainGame_Board_Score.WB_MainGame_Board_Score_C:ExecuteUbergr"
+            },
+            {
+              "offset": 1439,
+              "tokens": [
+                "ConversionType={value__:4}",
+                "GetEndTime_ReturnValue"
+              ],
+              "ok": true,
+              "excerpt": "EX_Let<EX_Let>@1439 Assignment=EX_Cast(ConversionType={value__:4} Target=EX_LocalVariable(Variable={New:{Path:[CallFunc_GetEndTime_ReturnValue] ResolvedOwner:Function'/Game/Bacchus/Art/UI/MainGame/Board/WB_MainGame_Board_Score.WB_MainGame_Board_Score_C:Execute"
+            },
+            {
+              "offset": 1468,
+              "tokens": [
+                "Divide_DoubleDouble"
+              ],
+              "ok": true,
+              "excerpt": "EX_Let<EX_Let>@1468 Assignment=EX_CallMath(Parameters=[EX_LocalVariable(Variable={New:{Path:[CallFunc_Divide_DoubleDouble_ReturnValue] ResolvedOwner:Function'/Game/Bacchus/Art/UI/MainGame/Board/WB_MainGame_Board_Score.WB_MainGame_Board_Score_C:ExecuteUbergraph"
+            },
+            {
+              "offset": 1514,
+              "tokens": [
+                "EX_DoubleConst(Value=1)",
+                "Divide_DoubleDouble"
+              ],
+              "ok": true,
+              "excerpt": "EX_Let<EX_Let>@1514 Assignment=EX_CallMath(Parameters=[EX_DoubleConst(Value=1), EX_LocalVariable(Variable={New:{Path:[CallFunc_Divide_DoubleDouble_ReturnValue_1] ResolvedOwner:Function'/Game/Bacchus/Art/UI/MainGame/Board/WB_MainGame_Board_Score.WB_MainGame_Boa"
+            },
+            {
+              "offset": 1560,
+              "tokens": [
+                "CountUp PlayRate"
+              ],
+              "ok": true,
+              "excerpt": "EX_Let<EX_Let>@1560 Assignment=EX_LocalVariable(Variable={New:{Path:[CallFunc_Divide_DoubleDouble_ReturnValue_2] ResolvedOwner:Function'/Game/Bacchus/Art/UI/MainGame/Board/WB_MainGame_Board_Score.WB_MainGame_Board_Score_C:ExecuteUbergraph_WB_MainGame_Board_Sco"
+            },
+            {
+              "offset": 1588,
+              "tokens": [
+                "EX_DoubleConst(Value=1)",
+                "CountUp PlayRate"
+              ],
+              "ok": true,
+              "excerpt": "EX_Let<EX_Let>@1588 Assignment=EX_DoubleConst(Value=1) Property={New:{Path:[CountUp PlayRate] ResolvedOwner:WidgetBlueprintGeneratedClass'/Game/Bacchus/Art/UI/MainGame/Board/WB_MainGame_Board_Score.WB_MainGame_Board_Score_C'}} Variable=EX_InstanceVariable(Vari"
+            },
+            {
+              "offset": 1680,
+              "tokens": [
+                "Greater_IntInt",
+                "CountUp Length"
+              ],
+              "ok": true,
+              "excerpt": "EX_LetBool<EX_LetBool>@1680 Assignment=EX_CallMath(Parameters=[EX_InstanceVariable(Variable={New:{Path:[CountUp Length] ResolvedOwner:WidgetBlueprintGeneratedClass'/Game/Bacchus/Art/UI/MainGame/Board/WB_MainGame_Board_Score.WB_MainGame_Board_Score_C'}}), EX_In"
+            },
+            {
+              "offset": 1714,
+              "tokens": [
+                "JumpIfNot"
+              ],
+              "ok": true,
+              "excerpt": "EX_JumpIfNot<EX_JumpIfNot>@1714 BooleanExpression=EX_LocalVariable(Variable={New:{Path:[CallFunc_Greater_IntInt_ReturnValue_1] ResolvedOwner:Function'/Game/Bacchus/Art/UI/MainGame/Board/WB_MainGame_Board_Score.WB_MainGame_Board_Score_C:ExecuteUbergraph_WB_Main"
+            },
+            {
+              "offset": 1728,
+              "tokens": [
+                "EX_IntConst(Value=1)",
+                "CountUp Count"
+              ],
+              "ok": true,
+              "excerpt": "EX_Let<EX_Let>@1728 Assignment=EX_IntConst(Value=1) Property={New:{Path:[CountUp Count] ResolvedOwner:WidgetBlueprintGeneratedClass'/Game/Bacchus/Art/UI/MainGame/Board/WB_MainGame_Board_Score.WB_MainGame_Board_Score_C'}} Variable=EX_InstanceVariable(Variable={"
+            },
+            {
+              "offset": 1751,
+              "tokens": [
+                "VirtualFunctionName=CountUp"
+              ],
+              "ok": true,
+              "excerpt": "EX_LocalVirtualFunction<EX_LocalVirtualFunction>@1751 Parameters=[] VirtualFunctionName=CountUp"
+            },
+            {
+              "offset": 2568,
+              "tokens": [
+                "ConversionType={value__:3}",
+                "CountUp PlayRate"
+              ],
+              "ok": true,
+              "excerpt": "EX_Let<EX_Let>@2568 Assignment=EX_Cast(ConversionType={value__:3} Target=EX_InstanceVariable(Variable={New:{Path:[CountUp PlayRate] ResolvedOwner:WidgetBlueprintGeneratedClass'/Game/Bacchus/Art/UI/MainGame/Board/WB_MainGame_Board_Score.WB_MainGame_Board_Score_"
+            },
+            {
+              "offset": 2597,
+              "tokens": [
+                "NewPlayAnimationProxyObject",
+                "Change"
+              ],
+              "ok": true,
+              "excerpt": "EX_LetObj<EX_LetObj>@2597 Assignment=EX_CallMath(Parameters=[EX_LocalVariable(Variable={New:{Path:[CallFunc_NewPlayAnimationProxyObject_Result] ResolvedOwner:Function'/Game/Bacchus/Art/UI/MainGame/Board/WB_MainGame_Board_Score.WB_MainGame_Board_Score_C:Execute"
+            }
+          ]
+        },
+        "Gauge": {
+          "function": "ExecuteUbergraph_WB_GameOver_Gauge",
+          "statement_count": 134,
+          "checks_total": 29,
+          "checks_passed": 29,
+          "ok": true,
+          "checks": [
+            {
+              "offset": 271,
+              "tokens": [
+                "BindDelegate",
+                "FunctionName=Update"
+              ],
+              "ok": true,
+              "excerpt": "EX_BindDelegate<EX_BindDelegate>@271 Delegate=EX_LocalVariable(Variable={New:{Path:[K2Node_CreateDelegate_OutputDelegate] ResolvedOwner:Function'/Game/Bacchus/Art/UI/GameOver/WB_GameOver_Gauge.WB_GameOver_Gauge_C:ExecuteUbergraph_WB_GameOver_Gauge'}}) Function"
+            },
+            {
+              "offset": 294,
+              "tokens": [
+                "K2_SetTimerDelegate",
+                "EX_FloatConst(Value=0.05)"
+              ],
+              "ok": true,
+              "excerpt": "EX_Let<EX_Let>@294 Assignment=EX_CallMath(Parameters=[EX_LocalVariable(Variable={New:{Path:[K2Node_CreateDelegate_OutputDelegate] ResolvedOwner:Function'/Game/Bacchus/Art/UI/GameOver/WB_GameOver_Gauge.WB_GameOver_Gauge_C:ExecuteUbergraph_WB_GameOver_Gauge'}}),"
+            },
+            {
+              "offset": 378,
+              "tokens": [
+                "PlayManagedSE",
+                "ExpGauge_Loop",
+                "ExpGaugeLoop",
+                "ProgressBar"
+              ],
+              "ok": true,
+              "excerpt": "EX_LetObj<EX_LetObj>@378 Assignment=EX_Context(ContextExpression=EX_FinalFunction(Parameters=[EX_ObjectConst(Value=SoundWave'/Game/Bacchus/Audio/SE/ExpGauge_Loop.ExpGauge_Loop'), EX_NameConst(Value=ExpGaugeLoop), EX_InstanceVariable(Variable={New:{Path:[Progre"
+            },
+            {
+              "offset": 552,
+              "tokens": [
+                "InRange_IntInt",
+                "Current Level"
+              ],
+              "ok": true,
+              "excerpt": "EX_LetBool<EX_LetBool>@552 Assignment=EX_CallMath(Parameters=[EX_InstanceVariable(Variable={New:{Path:[Current Level] ResolvedOwner:WidgetBlueprintGeneratedClass'/Game/Bacchus/Art/UI/GameOver/WB_GameOver_Gauge.WB_GameOver_Gauge_C'}}), EX_IntConst(Value=0), EX_"
+            },
+            {
+              "offset": 597,
+              "tokens": [
+                "GetTotalXP"
+              ],
+              "ok": true,
+              "excerpt": "EX_Let<EX_Let>@597 Assignment=EX_Context(ContextExpression=EX_FinalFunction(Parameters=[] StackNode=Class'/Script/Bacchus.BCS_PlayerProgressSubsystem:GetTotalXP') ObjectExpression=EX_LocalVariable(Variable={New:{Path:[CallFunc_GetGameInstanceSubsystem_ReturnVa"
+            },
+            {
+              "offset": 647,
+              "tokens": [
+                "NotEqual_IntInt",
+                "Current XP"
+              ],
+              "ok": true,
+              "excerpt": "EX_LetBool<EX_LetBool>@647 Assignment=EX_CallMath(Parameters=[EX_InstanceVariable(Variable={New:{Path:[Current XP] ResolvedOwner:WidgetBlueprintGeneratedClass'/Game/Bacchus/Art/UI/GameOver/WB_GameOver_Gauge.WB_GameOver_Gauge_C'}}), EX_LocalVariable(Variable={N"
+            },
+            {
+              "offset": 685,
+              "tokens": [
+                "InRange_IntInt",
+                "NotEqual_IntInt",
+                "BooleanAND"
+              ],
+              "ok": true,
+              "excerpt": "EX_LetBool<EX_LetBool>@685 Assignment=EX_CallMath(Parameters=[EX_LocalVariable(Variable={New:{Path:[CallFunc_NotEqual_IntInt_ReturnValue_1] ResolvedOwner:Function'/Game/Bacchus/Art/UI/GameOver/WB_GameOver_Gauge.WB_GameOver_Gauge_C:ExecuteUbergraph_WB_GameOver_"
+            },
+            {
+              "offset": 838,
+              "tokens": [
+                "VirtualFunctionName=Update Text"
+              ],
+              "ok": true,
+              "excerpt": "EX_LocalVirtualFunction<EX_LocalVirtualFunction>@838 Parameters=[] VirtualFunctionName=Update Text"
+            },
+            {
+              "offset": 899,
+              "tokens": [
+                "CallMulticastDelegate",
+                "OnFinishUpdate"
+              ],
+              "ok": true,
+              "excerpt": "EX_CallMulticastDelegate<EX_CallMulticastDelegate>@899 Delegate=EX_InstanceVariable(Variable={New:{Path:[OnFinishUpdate] ResolvedOwner:WidgetBlueprintGeneratedClass'/Game/Bacchus/Art/UI/GameOver/WB_GameOver_Gauge.WB_GameOver_Gauge_C'}}) Parameters=[] StackNode"
+            },
+            {
+              "offset": 918,
+              "tokens": [
+                "K2_ClearAndInvalidateTimerHandle"
+              ],
+              "ok": true,
+              "excerpt": "EX_CallMath<EX_CallMath>@918 Parameters=[EX_Self(), EX_LocalVariable(Variable={New:{Path:[CallFunc_K2_SetTimerDelegate_ReturnValue] ResolvedOwner:Function'/Game/Bacchus/Art/UI/GameOver/WB_GameOver_Gauge.WB_GameOver_Gauge_C:ExecuteUbergraph_WB_GameOver_Gauge'}}"
+            },
+            {
+              "offset": 968,
+              "tokens": [
+                "StopManagedSEOfOwner",
+                "ProgressBar"
+              ],
+              "ok": true,
+              "excerpt": "EX_Context<EX_Context>@968 ContextExpression=EX_FinalFunction(Parameters=[EX_InstanceVariable(Variable={New:{Path:[ProgressBar] ResolvedOwner:WidgetBlueprintGeneratedClass'/Game/Bacchus/Art/UI/GameOver/WB_GameOver_Gauge.WB_GameOver_Gauge_C'}}), EX_FloatConst(V"
+            },
+            {
+              "offset": 1044,
+              "tokens": [
+                "PlayManagedSE",
+                "ExpGauge_Stop"
+              ],
+              "ok": true,
+              "excerpt": "EX_LetObj<EX_LetObj>@1044 Assignment=EX_Context(ContextExpression=EX_FinalFunction(Parameters=[EX_ObjectConst(Value=SoundWave'/Game/Bacchus/Audio/SE/ExpGauge_Stop.ExpGauge_Stop'), EX_NameConst(Value=None), EX_NoObject(), EX_FloatConst(Value=1), EX_FloatConst(V"
+            },
+            {
+              "offset": 1120,
+              "tokens": [
+                "PopExecutionFlow"
+              ],
+              "ok": true,
+              "excerpt": "EX_PopExecutionFlow<EX_PopExecutionFlow>@1120"
+            },
+            {
+              "offset": 1121,
+              "tokens": [
+                "EqualEqual_IntInt",
+                "Current XP",
+                "Need Total XP List"
+              ],
+              "ok": true,
+              "excerpt": "EX_LetBool<EX_LetBool>@1121 Assignment=EX_CallMath(Parameters=[EX_InstanceVariable(Variable={New:{Path:[Current XP] ResolvedOwner:WidgetBlueprintGeneratedClass'/Game/Bacchus/Art/UI/GameOver/WB_GameOver_Gauge.WB_GameOver_Gauge_C'}}), EX_ArrayGetByRef(ArrayIndex"
+            },
+            {
+              "offset": 1319,
+              "tokens": [
+                "Add_IntInt",
+                "Current Level",
+                "EX_IntConst(Value=1)"
+              ],
+              "ok": true,
+              "excerpt": "EX_Let<EX_Let>@1319 Assignment=EX_CallMath(Parameters=[EX_InstanceVariable(Variable={New:{Path:[Current Level] ResolvedOwner:WidgetBlueprintGeneratedClass'/Game/Bacchus/Art/UI/GameOver/WB_GameOver_Gauge.WB_GameOver_Gauge_C'}}), EX_IntConst(Value=1)] StackNode="
+            },
+            {
+              "offset": 1486,
+              "tokens": [
+                "CallMulticastDelegate",
+                "OnLevelUp"
+              ],
+              "ok": true,
+              "excerpt": "EX_CallMulticastDelegate<EX_CallMulticastDelegate>@1486 Delegate=EX_InstanceVariable(Variable={New:{Path:[OnLevelUp] ResolvedOwner:WidgetBlueprintGeneratedClass'/Game/Bacchus/Art/UI/GameOver/WB_GameOver_Gauge.WB_GameOver_Gauge_C'}}) Parameters=[EX_LocalVariabl"
+            },
+            {
+              "offset": 1523,
+              "tokens": [
+                "PlayAnimation",
+                "LevelUp",
+                "EX_FloatConst(Value=0.5)"
+              ],
+              "ok": true,
+              "excerpt": "EX_Let<EX_Let>@1523 Assignment=EX_FinalFunction(Parameters=[EX_InstanceVariable(Variable={New:{Path:[LevelUp] ResolvedOwner:WidgetBlueprintGeneratedClass'/Game/Bacchus/Art/UI/GameOver/WB_GameOver_Gauge.WB_GameOver_Gauge_C'}}), EX_FloatConst(Value=0), EX_IntCon"
+            },
+            {
+              "offset": 1608,
+              "tokens": [
+                "PlayManagedSE",
+                "LevelUp"
+              ],
+              "ok": true,
+              "excerpt": "EX_LetObj<EX_LetObj>@1608 Assignment=EX_Context(ContextExpression=EX_FinalFunction(Parameters=[EX_ObjectConst(Value=SoundWave'/Game/Bacchus/Audio/SE/LevelUp.LevelUp'), EX_NameConst(Value=None), EX_NoObject(), EX_FloatConst(Value=1), EX_FloatConst(Value=0), EX_"
+            },
+            {
+              "offset": 1714,
+              "tokens": [
+                "PlayManagedSE",
+                "LevelCountUp"
+              ],
+              "ok": true,
+              "excerpt": "EX_LetObj<EX_LetObj>@1714 Assignment=EX_Context(ContextExpression=EX_FinalFunction(Parameters=[EX_ObjectConst(Value=SoundWave'/Game/Bacchus/Audio/SE/LevelCountUp.LevelCountUp'), EX_NameConst(Value=None), EX_NoObject(), EX_FloatConst(Value=1), EX_FloatConst(Val"
+            },
+            {
+              "offset": 3508,
+              "tokens": [
+                "PlayManagedSE",
+                "LevelCountUp"
+              ],
+              "ok": true,
+              "excerpt": "EX_LetObj<EX_LetObj>@3508 Assignment=EX_Context(ContextExpression=EX_FinalFunction(Parameters=[EX_ObjectConst(Value=SoundWave'/Game/Bacchus/Audio/SE/LevelCountUp.LevelCountUp'), EX_NameConst(Value=None), EX_NoObject(), EX_FloatConst(Value=1), EX_FloatConst(Val"
+            },
+            {
+              "offset": 3615,
+              "tokens": [
+                "PlayManagedSE",
+                "LevelUp"
+              ],
+              "ok": true,
+              "excerpt": "EX_LetObj<EX_LetObj>@3615 Assignment=EX_Context(ContextExpression=EX_FinalFunction(Parameters=[EX_ObjectConst(Value=SoundWave'/Game/Bacchus/Audio/SE/LevelUp.LevelUp'), EX_NameConst(Value=None), EX_NoObject(), EX_FloatConst(Value=1), EX_FloatConst(Value=0), EX_"
+            },
+            {
+              "offset": 3869,
+              "tokens": [
+                "PopExecutionFlowIfNot"
+              ],
+              "ok": true,
+              "excerpt": "EX_PopExecutionFlowIfNot<EX_PopExecutionFlowIfNot>@3869 BooleanExpression=EX_LocalVariable(Variable={New:{Path:[CallFunc_NotEqual_IntInt_ReturnValue] ResolvedOwner:Function'/Game/Bacchus/Art/UI/GameOver/WB_GameOver_Gauge.WB_GameOver_Gauge_C:ExecuteUbergraph_WB"
+            },
+            {
+              "offset": 3879,
+              "tokens": [
+                "CallMulticastDelegate",
+                "OnLevelUp"
+              ],
+              "ok": true,
+              "excerpt": "EX_CallMulticastDelegate<EX_CallMulticastDelegate>@3879 Delegate=EX_InstanceVariable(Variable={New:{Path:[OnLevelUp] ResolvedOwner:WidgetBlueprintGeneratedClass'/Game/Bacchus/Art/UI/GameOver/WB_GameOver_Gauge.WB_GameOver_Gauge_C'}}) Parameters=[EX_InstanceVari"
+            },
+            {
+              "offset": 3916,
+              "tokens": [
+                "PlayAnimation",
+                "LevelUp",
+                "EX_FloatConst(Value=0.5)"
+              ],
+              "ok": true,
+              "excerpt": "EX_Let<EX_Let>@3916 Assignment=EX_FinalFunction(Parameters=[EX_InstanceVariable(Variable={New:{Path:[LevelUp] ResolvedOwner:WidgetBlueprintGeneratedClass'/Game/Bacchus/Art/UI/GameOver/WB_GameOver_Gauge.WB_GameOver_Gauge_C'}}), EX_FloatConst(Value=0), EX_IntCon"
+            },
+            {
+              "offset": 4088,
+              "tokens": [
+                "SkipStartLevel",
+                "Current Level"
+              ],
+              "ok": true,
+              "excerpt": "EX_Let<EX_Let>@4088 Assignment=EX_InstanceVariable(Variable={New:{Path:[Current Level] ResolvedOwner:WidgetBlueprintGeneratedClass'/Game/Bacchus/Art/UI/GameOver/WB_GameOver_Gauge.WB_GameOver_Gauge_C'}}) Property={New:{Path:[SkipStartLevel] ResolvedOwner:Widget"
+            },
+            {
+              "offset": 4006,
+              "tokens": [
+                "GetTotalXP"
+              ],
+              "ok": true,
+              "excerpt": "EX_Let<EX_Let>@4006 Assignment=EX_Context(ContextExpression=EX_FinalFunction(Parameters=[] StackNode=Class'/Script/Bacchus.BCS_PlayerProgressSubsystem:GetTotalXP') ObjectExpression=EX_LocalVariable(Variable={New:{Path:[CallFunc_GetGameInstanceSubsystem_ReturnV"
+            },
+            {
+              "offset": 4056,
+              "tokens": [
+                "GetTotalXP",
+                "Current XP"
+              ],
+              "ok": true,
+              "excerpt": "EX_Let<EX_Let>@4056 Assignment=EX_LocalVariable(Variable={New:{Path:[CallFunc_GetTotalXP_ReturnValue] ResolvedOwner:Function'/Game/Bacchus/Art/UI/GameOver/WB_GameOver_Gauge.WB_GameOver_Gauge_C:ExecuteUbergraph_WB_GameOver_Gauge'}}) Property={New:{Path:[Current"
+            },
+            {
+              "offset": 3726,
+              "tokens": [
+                "GetPlayerLevel"
+              ],
+              "ok": true,
+              "excerpt": "EX_Let<EX_Let>@3726 Assignment=EX_Context(ContextExpression=EX_FinalFunction(Parameters=[] StackNode=Class'/Script/Bacchus.BCS_PlayerProgressSubsystem:GetPlayerLevel') ObjectExpression=EX_LocalVariable(Variable={New:{Path:[CallFunc_GetGameInstanceSubsystem_Ret"
+            },
+            {
+              "offset": 3776,
+              "tokens": [
+                "GetPlayerLevel",
+                "Current Level"
+              ],
+              "ok": true,
+              "excerpt": "EX_Let<EX_Let>@3776 Assignment=EX_LocalVariable(Variable={New:{Path:[CallFunc_GetPlayerLevel_ReturnValue] ResolvedOwner:Function'/Game/Bacchus/Art/UI/GameOver/WB_GameOver_Gauge.WB_GameOver_Gauge_C:ExecuteUbergraph_WB_GameOver_Gauge'}}) Property={New:{Path:[Cur"
+            }
+          ]
+        },
+        "GameOver": {
+          "function": "ExecuteUbergraph_WB_GameOver",
+          "statement_count": 149,
+          "checks_total": 27,
+          "checks_passed": 27,
+          "ok": true,
+          "checks": [
+            {
+              "offset": 15,
+              "tokens": [
+                "Delay",
+                "EX_FloatConst(Value=0.2)"
+              ],
+              "ok": true,
+              "excerpt": "EX_CallMath<EX_CallMath>@15 Parameters=[EX_Self(), EX_FloatConst(Value=0.2), EX_StructConst(Properties=[EX_SkipOffsetConst(Value=70), EX_IntConst(Value=1628094575), EX_NameConst(Value=ExecuteUbergraph_WB_GameOver), EX_Self()] Struct=Class'/Script/Engine.Latent"
+            },
+            {
+              "offset": 70,
+              "tokens": [
+                "Show Choise UI"
+              ],
+              "ok": true,
+              "excerpt": "EX_LocalVirtualFunction<EX_LocalVirtualFunction>@70 Parameters=[] VirtualFunctionName=Show Choise UI"
+            },
+            {
+              "offset": 85,
+              "tokens": [
+                "Temp_int_Loop_Counter_Variable_1"
+              ],
+              "ok": true,
+              "excerpt": "EX_Let<EX_Let>@85 Assignment=EX_IntConst(Value=0) Property={New:{Path:[Temp_int_Loop_Counter_Variable_1] ResolvedOwner:Function'/Game/Bacchus/Art/UI/GameOver/WB_GameOver.WB_GameOver_C:ExecuteUbergraph_WB_GameOver'}} Variable=EX_LocalVariable(Variable={New:{Pat"
+            },
+            {
+              "offset": 846,
+              "tokens": [
+                "Start Update"
+              ],
+              "ok": true,
+              "excerpt": "EX_Context<EX_Context>@846 ContextExpression=EX_LocalVirtualFunction(Parameters=[] VirtualFunctionName=Start Update) ObjectExpression=EX_InstanceVariable(Variable={New:{Path:[WB_GameOver_Gauge] ResolvedOwner:WidgetBlueprintGeneratedClass'/Game/Bacchus/Art/UI/G"
+            },
+            {
+              "offset": 905,
+              "tokens": [
+                "AddMulticastDelegate",
+                "OnFinishUpdate"
+              ],
+              "ok": true,
+              "excerpt": "EX_AddMulticastDelegate<EX_AddMulticastDelegate>@905 Delegate=EX_Context(ContextExpression=EX_InstanceVariable(Variable={New:{Path:[OnFinishUpdate] ResolvedOwner:WidgetBlueprintGeneratedClass'/Game/Bacchus/Art/UI/GameOver/WB_GameOver_Gauge.WB_GameOver_Gauge_C'"
+            },
+            {
+              "offset": 969,
+              "tokens": [
+                "AddMulticastDelegate",
+                "OnLevelUp"
+              ],
+              "ok": true,
+              "excerpt": "EX_AddMulticastDelegate<EX_AddMulticastDelegate>@969 Delegate=EX_Context(ContextExpression=EX_InstanceVariable(Variable={New:{Path:[OnLevelUp] ResolvedOwner:WidgetBlueprintGeneratedClass'/Game/Bacchus/Art/UI/GameOver/WB_GameOver_Gauge.WB_GameOver_Gauge_C'}}) O"
+            },
+            {
+              "offset": 1040,
+              "tokens": [
+                "AsyncSaveData"
+              ],
+              "ok": true,
+              "excerpt": "EX_LetBool<EX_LetBool>@1040 Assignment=EX_Context(ContextExpression=EX_FinalFunction(Parameters=[] StackNode=Class'/Script/Bacchus.BCS_PlayerProgressSubsystem:AsyncSaveData') ObjectExpression=EX_LocalVariable(Variable={New:{Path:[CallFunc_GetGameInstanceSubsys"
+            },
+            {
+              "offset": 1114,
+              "tokens": [
+                "SetSkipAvailable"
+              ],
+              "ok": true,
+              "excerpt": "EX_Context<EX_Context>@1114 ContextExpression=EX_FinalFunction(Parameters=[EX_True()] StackNode=Class'/Script/Bacchus.BCS_SkipButton:SetSkipAvailable') ObjectExpression=EX_InstanceVariable(Variable={New:{Path:[SkipButton] ResolvedOwner:WidgetBlueprintGenerated"
+            },
+            {
+              "offset": 2771,
+              "tokens": [
+                "WidgetBlueprintLibrary:Create",
+                "WB_Choise"
+              ],
+              "ok": true,
+              "excerpt": "EX_LetObj<EX_LetObj>@2771 Assignment=EX_Context(ContextExpression=EX_FinalFunction(Parameters=[EX_Self(), EX_ObjectConst(Value=WidgetBlueprintGeneratedClass'/Game/Bacchus/Art/UI/Choice/WB_Choise.WB_Choise_C'), EX_NoObject()] StackNode=Class'/Script/UMG.WidgetB"
+            },
+            {
+              "offset": 2824,
+              "tokens": [
+                "SYS_05BTN_END_000",
+                "DA_LocalizeTextData_UI"
+              ],
+              "ok": true,
+              "excerpt": "EX_Let<EX_Let>@2824 Assignment=EX_TextConst(Value={KeyString:EX_StringConst(Value=\"SYS_05BTN_END_000\") TableIdString:EX_StringConst(Value=\"DA_LocalizeTextData_UI\") TextLiteralType:{value__:5}}) Property={New:{Path:[Temp_text_Variable] ResolvedOwner:Function'/G"
+            },
+            {
+              "offset": 2895,
+              "tokens": [
+                "SetTextPropertyByName",
+                "Text_Left"
+              ],
+              "ok": true,
+              "excerpt": "EX_CallMath<EX_CallMath>@2895 Parameters=[EX_LocalVariable(Variable={New:{Path:[CallFunc_Create_ReturnValue_1] ResolvedOwner:Function'/Game/Bacchus/Art/UI/GameOver/WB_GameOver.WB_GameOver_C:ExecuteUbergraph_WB_GameOver'}}), EX_NameConst(Value=Text_Left), EX_Lo"
+            },
+            {
+              "offset": 2936,
+              "tokens": [
+                "MakeLiteralText",
+                "SYS_05BTN_TTL_000"
+              ],
+              "ok": true,
+              "excerpt": "EX_Let<EX_Let>@2936 Assignment=EX_CallMath(Parameters=[EX_TextConst(Value={KeyString:EX_StringConst(Value=\"SYS_05BTN_TTL_000\") TableIdString:EX_StringConst(Value=\"DA_LocalizeTextData_UI\") TextLiteralType:{value__:5}})] StackNode=Class'/Script/Engine.KismetSyst"
+            },
+            {
+              "offset": 3017,
+              "tokens": [
+                "ResolveRetryButtonText",
+                "MakeLiteralText_ReturnValue"
+              ],
+              "ok": true,
+              "excerpt": "EX_Let<EX_Let>@3017 Assignment=EX_FinalFunction(Parameters=[EX_LocalVariable(Variable={New:{Path:[CallFunc_MakeLiteralText_ReturnValue] ResolvedOwner:Function'/Game/Bacchus/Art/UI/GameOver/WB_GameOver.WB_GameOver_C:ExecuteUbergraph_WB_GameOver'}})] StackNode=C"
+            },
+            {
+              "offset": 3054,
+              "tokens": [
+                "SetTextPropertyByName",
+                "Text_Right"
+              ],
+              "ok": true,
+              "excerpt": "EX_CallMath<EX_CallMath>@3054 Parameters=[EX_LocalVariable(Variable={New:{Path:[CallFunc_Create_ReturnValue_1] ResolvedOwner:Function'/Game/Bacchus/Art/UI/GameOver/WB_GameOver.WB_GameOver_C:ExecuteUbergraph_WB_GameOver'}}), EX_NameConst(Value=Text_Right), EX_L"
+            },
+            {
+              "offset": 3095,
+              "tokens": [
+                "SetBoolPropertyByName",
+                "UseMoney",
+                "EX_False"
+              ],
+              "ok": true,
+              "excerpt": "EX_CallMath<EX_CallMath>@3095 Parameters=[EX_LocalVariable(Variable={New:{Path:[CallFunc_Create_ReturnValue_1] ResolvedOwner:Function'/Game/Bacchus/Art/UI/GameOver/WB_GameOver.WB_GameOver_C:ExecuteUbergraph_WB_GameOver'}}), EX_NameConst(Value=UseMoney), EX_Fal"
+            },
+            {
+              "offset": 3170,
+              "tokens": [
+                "OnPressedLeftFast"
+              ],
+              "ok": true,
+              "excerpt": "EX_AddMulticastDelegate<EX_AddMulticastDelegate>@3170 Delegate=EX_Context(ContextExpression=EX_InstanceVariable(Variable={New:{Path:[OnPressedLeftFast] ResolvedOwner:WidgetBlueprintGeneratedClass'/Game/Bacchus/Art/UI/Choice/WB_Choise.WB_Choise_C'}}) ObjectExpr"
+            },
+            {
+              "offset": 3234,
+              "tokens": [
+                "OnPressedRightFast"
+              ],
+              "ok": true,
+              "excerpt": "EX_AddMulticastDelegate<EX_AddMulticastDelegate>@3234 Delegate=EX_Context(ContextExpression=EX_InstanceVariable(Variable={New:{Path:[OnPressedRightFast] ResolvedOwner:WidgetBlueprintGeneratedClass'/Game/Bacchus/Art/UI/Choice/WB_Choise.WB_Choise_C'}}) ObjectExp"
+            },
+            {
+              "offset": 4367,
+              "tokens": [
+                "SetSkipAvailable"
+              ],
+              "ok": true,
+              "excerpt": "EX_Context<EX_Context>@4367 ContextExpression=EX_FinalFunction(Parameters=[EX_False()] StackNode=Class'/Script/Bacchus.BCS_SkipButton:SetSkipAvailable') ObjectExpression=EX_InstanceVariable(Variable={New:{Path:[SkipButton] ResolvedOwner:WidgetBlueprintGenerate"
+            },
+            {
+              "offset": 4400,
+              "tokens": [
+                "Delay",
+                "EX_SkipOffsetConst(Value=1650)"
+              ],
+              "ok": true,
+              "excerpt": "EX_CallMath<EX_CallMath>@4400 Parameters=[EX_Self(), EX_FloatConst(Value=0.2), EX_StructConst(Properties=[EX_SkipOffsetConst(Value=1650), EX_IntConst(Value=66893515), EX_NameConst(Value=ExecuteUbergraph_WB_GameOver), EX_Self()] Struct=Class'/Script/Engine.Late"
+            },
+            {
+              "offset": 1650,
+              "tokens": [
+                "IsLevelUpOnly"
+              ],
+              "ok": true,
+              "excerpt": "EX_LetBool<EX_LetBool>@1650 Assignment=EX_FinalFunction(Parameters=[] StackNode=Class'/Script/Bacchus.BCS_GrowthScreenWidget:IsLevelUpOnly') Variable=EX_LocalVariable(Variable={New:{Path:[CallFunc_IsLevelUpOnly_ReturnValue] ResolvedOwner:Function'/Game/Bacchus"
+            },
+            {
+              "offset": 1684,
+              "tokens": [
+                "NotifyGrowthFinished"
+              ],
+              "ok": true,
+              "excerpt": "EX_FinalFunction<EX_FinalFunction>@1684 Parameters=[] StackNode=Class'/Script/Bacchus.BCS_GrowthScreenWidget:NotifyGrowthFinished'"
+            },
+            {
+              "offset": 1695,
+              "tokens": [
+                "Show Choise UI"
+              ],
+              "ok": true,
+              "excerpt": "EX_LocalVirtualFunction<EX_LocalVirtualFunction>@1695 Parameters=[] VirtualFunctionName=Show Choise UI"
+            },
+            {
+              "offset": 1710,
+              "tokens": [
+                "Fade Out",
+                "WB Choise"
+              ],
+              "ok": true,
+              "excerpt": "EX_Context<EX_Context>@1710 ContextExpression=EX_LocalVirtualFunction(Parameters=[] VirtualFunctionName=Fade Out) ObjectExpression=EX_InstanceVariable(Variable={New:{Path:[WB Choise] ResolvedOwner:WidgetBlueprintGeneratedClass'/Game/Bacchus/Art/UI/GameOver/WB_"
+            },
+            {
+              "offset": 1746,
+              "tokens": [
+                "Delay",
+                "EX_FloatConst(Value=0.6)",
+                "EX_SkipOffsetConst(Value=1594)"
+              ],
+              "ok": true,
+              "excerpt": "EX_CallMath<EX_CallMath>@1746 Parameters=[EX_Self(), EX_FloatConst(Value=0.6), EX_StructConst(Properties=[EX_SkipOffsetConst(Value=1594), EX_IntConst(Value=73496867), EX_NameConst(Value=ExecuteUbergraph_WB_GameOver), EX_Self()] Struct=Class'/Script/Engine.Late"
+            },
+            {
+              "offset": 4276,
+              "tokens": [
+                "Fade Out",
+                "WB Choise"
+              ],
+              "ok": true,
+              "excerpt": "EX_Context<EX_Context>@4276 ContextExpression=EX_LocalVirtualFunction(Parameters=[] VirtualFunctionName=Fade Out) ObjectExpression=EX_InstanceVariable(Variable={New:{Path:[WB Choise] ResolvedOwner:WidgetBlueprintGeneratedClass'/Game/Bacchus/Art/UI/GameOver/WB_"
+            },
+            {
+              "offset": 4312,
+              "tokens": [
+                "Delay",
+                "EX_FloatConst(Value=0.6)",
+                "EX_SkipOffsetConst(Value=1222)"
+              ],
+              "ok": true,
+              "excerpt": "EX_CallMath<EX_CallMath>@4312 Parameters=[EX_Self(), EX_FloatConst(Value=0.6), EX_StructConst(Properties=[EX_SkipOffsetConst(Value=1222), EX_IntConst(Value=93241955), EX_NameConst(Value=ExecuteUbergraph_WB_GameOver), EX_Self()] Struct=Class'/Script/Engine.Late"
+            },
+            {
+              "offset": 4460,
+              "tokens": [
+                "SkipGrowth"
+              ],
+              "ok": true,
+              "excerpt": "EX_LocalVirtualFunction<EX_LocalVirtualFunction>@4460 Parameters=[] VirtualFunctionName=SkipGrowth"
+            }
+          ]
+        }
+      },
+      "function_entry_checks": {
+        "Gauge": [
+          {
+            "function": "Construct",
+            "expected_uroffset": 15,
+            "ok": true
+          },
+          {
+            "function": "Init",
+            "expected_uroffset": 182,
+            "ok": true
+          },
+          {
+            "function": "Start Update",
+            "expected_uroffset": 271,
+            "ok": true
+          },
+          {
+            "function": "Update",
+            "expected_uroffset": 463,
+            "ok": true
+          },
+          {
+            "function": "SkipToEnd",
+            "expected_uroffset": 4088,
+            "ok": true
+          },
+          {
+            "function": "Update Next XP",
+            "expected_uroffset": 1816,
+            "ok": true
+          },
+          {
+            "function": "Update Text",
+            "expected_uroffset": 2139,
+            "ok": true
+          }
+        ],
+        "GameOver": [
+          {
+            "function": "Construct",
+            "expected_uroffset": 2338,
+            "ok": true
+          },
+          {
+            "function": "On Finish Update",
+            "expected_uroffset": 4367,
+            "ok": true
+          },
+          {
+            "function": "On LevelUp",
+            "expected_uroffset": 4455,
+            "ok": true
+          },
+          {
+            "function": "On Title",
+            "expected_uroffset": 4116,
+            "ok": true
+          },
+          {
+            "function": "On Retry",
+            "expected_uroffset": 3956,
+            "ok": true
+          },
+          {
+            "function": "Show Choise UI",
+            "expected_uroffset": 2771,
+            "ok": true
+          }
+        ]
+      },
+      "skip_growth_checks": {
+        "SkipGrowth": {
+          "tokens": [
+            "SkipToEnd",
+            "SetSkipAvailable"
+          ],
+          "ok": true,
+          "excerpt": "EX_Context<EX_Context>@0 ContextExpression=EX_LocalVirtualFunction(Parameters=[] VirtualFunctionName=SkipToEnd) ObjectExpression=EX_InstanceVariable(Variable={New:{Path:[WB_GameOver_Gauge] ResolvedOwner:WidgetBlueprintGeneratedClass'/Game/Bacchus/Art/UI/GameOver/WB_GameOver.WB_GameOver_C'}}) Offset=14 RValuePointer={New:{Path:[]}}\nEX_Context<EX_Context>@36 C"
+        }
+      },
+      "reference_command": ".\\tools\\gameplay\\state_probe\\bin\\Release\\net10.0\\StateProbe.exe --out %TEMP%\\p07_a27_verify_assets.json --assets \\\"Bacchus/Art/UI/MainGame/Board/WB_MainGame_Board_Score.uasset;Bacchus/Art/UI/GameOver/WB_GameOver_Gauge.uasset;Bacchus/Art/UI/GameOver/WB_GameOver.uasset\\\""
+    }
+  },
+  "u13": {
+    "static": {
+      "source": "StateProbe ExecuteUbergraph_WB_MainGame_Board_Score @747..@2597",
+      "formula": "CountUpLength = Abs(AlcoholCurrent - AlcoholPrevious); endTime = float32(GetEndTime(Change)) = float32(30001 / 60000); duration = GetAlcoholUpdateEffectDuration(CountUpLength); if endTime>0 AND CountUpLength>0 AND duration>0: CountUpPlayRate = 1.0 / (((double)duration / (double)CountUpLength) / (double)endTime) else 1.0; PlaybackSpeed = float32(CountUpPlayRate)",
+      "kismet_offsets": {
+        "count_up_length": "@610/@637/@683/@720",
+        "condition": "@747 GetEndTime, @797/@826 endTime>0, @864 CountUpLength>0, @928 duration, @1009/@1038 duration>0, @1076/@1114 AND, @1152 JumpIfNot->1588",
+        "computed_algebra": "@1166..@1560 (double divisions, @1514 1.0/..., @1560 store)",
+        "fallback": "@1588 CountUpPlayRate=1.0",
+        "count_up_guard": "@1680 CountUpLength>0, @1728 CountUpCount=1, @1751 call CountUp",
+        "count_up_loop": "@1766..@2878 (step +/-1, sound cue, SetIntParameter Index, ShakeBoard, TextBlock_Score, @2568 double->float cast, @2597 NewPlayAnimationProxyObject)"
+      },
+      "get_end_time_reads": {
+        "native_thunk_va": "0x143d50e00",
+        "start_time_thunk_va": "0x143d51ce0",
+        "playback_range_upper_divisor": "TickResolution numerator (60000) against denominator (1)",
+        "note": "DisplayRate 20/1 is NOT used by GetEndTime; TickResolution is 60000/1."
+      }
+    },
+    "vectors": {
+      "get_end_time": {
+        "formula": "float32((double)(end_value * tick_den) / (double)tick_num)",
+        "animation": "Change_INST (display_label Change)",
+        "playback_range_end_ticks": 30001,
+        "tick_resolution": {
+          "numerator": 60000,
+          "denominator": 1
+        },
+        "display_rate": {
+          "numerator": 20,
+          "denominator": 1
+        },
+        "result_float32": 0.5000166893005371,
+        "result_bits_hex": "0x3f000118",
+        "result_decimal_repr": "0.5000166893005371"
+      },
+      "get_start_time": {
+        "playback_range_start_ticks": 0,
+        "result_float32": 0.0,
+        "result_bits_hex": "0x0"
+      },
+      "alcohol_update_effect_duration": {
+        "formula": "lerp(duration_min, duration_max, clamp((count - range_min) / (range_max - range_min), 0, 1)) in binary32 with MINSS/MAXSS NaN->src semantics; shipped defaults duration_min=0.5f, duration_max=1.0f, range_min=1, range_max=5",
+        "defaults": {
+          "duration_min_f32": 0.5,
+          "duration_max_f32": 1.0,
+          "range_min": 1,
+          "range_max": 5
+        }
+      },
+      "count_up_play_rate": {
+        "formula": "1.0 / (((double)duration_float32 / (double)CountUpLength) / (double)endTime_float32) when endTime>0 and CountUpLength>0 and duration>0, else 1.0; then double->float32 for PlaybackSpeed",
+        "equivalent": "CountUpLength * endTime / duration",
+        "shipped_vectors": [
+          {
+            "count_up_length": 0,
+            "duration_float32": 0.5,
+            "duration_bits": 1056964608,
+            "branch": "fallback_1.0",
+            "count_up_called": false,
+            "play_rate_double": 1.0,
+            "playback_speed_float32": 1.0,
+            "playback_speed_bits": 1065353216,
+            "per_step_seconds_at_playback_speed": 0.5000166893005371,
+            "total_seconds_for_count_steps": 0.0
+          },
+          {
+            "count_up_length": 1,
+            "duration_float32": 0.5,
+            "duration_bits": 1056964608,
+            "branch": "computed",
+            "count_up_called": true,
+            "play_rate_double": 1.0000333786010742,
+            "playback_speed_float32": 1.0000333786010742,
+            "playback_speed_bits": 1065353496,
+            "per_step_seconds_at_playback_speed": 0.5,
+            "total_seconds_for_count_steps": 0.5
+          },
+          {
+            "count_up_length": 2,
+            "duration_float32": 0.625,
+            "duration_bits": 1059061760,
+            "branch": "computed",
+            "count_up_called": true,
+            "play_rate_double": 1.6000534057617186,
+            "playback_speed_float32": 1.6000534296035767,
+            "playback_speed_bits": 1070386829,
+            "per_step_seconds_at_playback_speed": 0.3124999953435426,
+            "total_seconds_for_count_steps": 0.6249999906870852
+          },
+          {
+            "count_up_length": 3,
+            "duration_float32": 0.75,
+            "duration_bits": 1061158912,
+            "branch": "computed",
+            "count_up_called": true,
+            "play_rate_double": 2.0000667572021484,
+            "playback_speed_float32": 2.0000667572021484,
+            "playback_speed_bits": 1073742104,
+            "per_step_seconds_at_playback_speed": 0.25,
+            "total_seconds_for_count_steps": 0.75
+          },
+          {
+            "count_up_length": 4,
+            "duration_float32": 0.875,
+            "duration_bits": 1063256064,
+            "branch": "computed",
+            "count_up_called": true,
+            "play_rate_double": 2.285790579659598,
+            "playback_speed_float32": 2.2857906818389893,
+            "playback_speed_bits": 1074940517,
+            "per_step_seconds_at_playback_speed": 0.2187499902214398,
+            "total_seconds_for_count_steps": 0.8749999608857592
+          },
+          {
+            "count_up_length": 5,
+            "duration_float32": 1.0,
+            "duration_bits": 1065353216,
+            "branch": "computed",
+            "count_up_called": true,
+            "play_rate_double": 2.5000834465026855,
+            "playback_speed_float32": 2.5000834465026855,
+            "playback_speed_bits": 1075839326,
+            "per_step_seconds_at_playback_speed": 0.2,
+            "total_seconds_for_count_steps": 1.0
+          },
+          {
+            "count_up_length": 6,
+            "duration_float32": 1.0,
+            "duration_bits": 1065353216,
+            "branch": "computed",
+            "count_up_called": true,
+            "play_rate_double": 3.000100135803223,
+            "playback_speed_float32": 3.0001001358032227,
+            "playback_speed_bits": 1077936548,
+            "per_step_seconds_at_playback_speed": 0.16666666666666666,
+            "total_seconds_for_count_steps": 1.0
+          },
+          {
+            "count_up_length": 10,
+            "duration_float32": 1.0,
+            "duration_bits": 1065353216,
+            "branch": "computed",
+            "count_up_called": true,
+            "play_rate_double": 5.000166893005371,
+            "playback_speed_float32": 5.000166893005371,
+            "playback_speed_bits": 1084227934,
+            "per_step_seconds_at_playback_speed": 0.1,
+            "total_seconds_for_count_steps": 1.0
+          },
+          {
+            "count_up_length": 35,
+            "duration_float32": 1.0,
+            "duration_bits": 1065353216,
+            "branch": "computed",
+            "count_up_called": true,
+            "play_rate_double": 17.5005841255188,
+            "playback_speed_float32": 17.50058364868164,
+            "playback_speed_bits": 1099694386,
+            "per_step_seconds_at_playback_speed": 0.028571429349912254,
+            "total_seconds_for_count_steps": 1.000000027246929
+          },
+          {
+            "count_up_length": 100,
+            "duration_float32": 1.0,
+            "duration_bits": 1065353216,
+            "branch": "computed",
+            "count_up_called": true,
+            "play_rate_double": 50.00166893005371,
+            "playback_speed_float32": 50.001670837402344,
+            "playback_speed_bits": 1112015286,
+            "per_step_seconds_at_playback_speed": 0.00999999961854302,
+            "total_seconds_for_count_steps": 0.999999961854302
+          }
+        ],
+        "fallback_vectors": [
+          {
+            "label": "count_up_length=0",
+            "count_up_length": 0,
+            "branch": "fallback_1.0",
+            "count_up_called": false,
+            "play_rate_double": 1.0,
+            "playback_speed_float32": 1.0,
+            "playback_speed_bits": 1065353216,
+            "per_step_seconds_at_playback_speed": 0.5000166893005371,
+            "total_seconds_for_count_steps": 0.0
+          },
+          {
+            "label": "count_up_length=-1 (not reachable from Abs except INT_MIN)",
+            "count_up_length": -1,
+            "branch": "fallback_1.0",
+            "count_up_called": false,
+            "play_rate_double": 1.0,
+            "playback_speed_float32": 1.0,
+            "playback_speed_bits": 1065353216,
+            "per_step_seconds_at_playback_speed": 0.5000166893005371,
+            "total_seconds_for_count_steps": -0.5000166893005371
+          },
+          {
+            "label": "end_time=0",
+            "count_up_length": 3,
+            "branch": "fallback_1.0",
+            "count_up_called": true,
+            "play_rate_double": 1.0,
+            "playback_speed_float32": 1.0,
+            "playback_speed_bits": 1065353216,
+            "per_step_seconds_at_playback_speed": 0.0,
+            "total_seconds_for_count_steps": 0.0
+          },
+          {
+            "label": "duration=0",
+            "count_up_length": 3,
+            "branch": "fallback_1.0",
+            "count_up_called": true,
+            "play_rate_double": 1.0,
+            "playback_speed_float32": 1.0,
+            "playback_speed_bits": 1065353216,
+            "per_step_seconds_at_playback_speed": 0.5000166893005371,
+            "total_seconds_for_count_steps": 1.5000500679016113
+          }
+        ],
+        "sse_edge_vectors": [
+          {
+            "label": "0/0 range degenerate, count=5",
+            "count": 5,
+            "duration_min": 0.5,
+            "duration_max": 1.0,
+            "range_min": 5,
+            "range_max": 5,
+            "duration_float32": 1.0
+          },
+          {
+            "label": "positive/0 range degenerate, count=6",
+            "count": 6,
+            "duration_min": 0.5,
+            "duration_max": 1.0,
+            "range_min": 5,
+            "range_max": 5,
+            "duration_float32": 1.0
+          },
+          {
+            "label": "negative/0 range degenerate, count=4",
+            "count": 4,
+            "duration_min": 0.5,
+            "duration_max": 1.0,
+            "range_min": 5,
+            "range_max": 5,
+            "duration_float32": 0.5
+          },
+          {
+            "label": "below range_min count=-7",
+            "count": -7,
+            "duration_min": 0.5,
+            "duration_max": 1.0,
+            "range_min": 1,
+            "range_max": 5,
+            "duration_float32": 0.5
+          },
+          {
+            "label": "at range_min count=1",
+            "count": 1,
+            "duration_min": 0.5,
+            "duration_max": 1.0,
+            "range_min": 1,
+            "range_max": 5,
+            "duration_float32": 0.5
+          },
+          {
+            "label": "at range_max count=5",
+            "count": 5,
+            "duration_min": 0.5,
+            "duration_max": 1.0,
+            "range_min": 1,
+            "range_max": 5,
+            "duration_float32": 1.0
+          },
+          {
+            "label": "above range_max count=1000",
+            "count": 1000,
+            "duration_min": 0.5,
+            "duration_max": 1.0,
+            "range_min": 1,
+            "range_max": 5,
+            "duration_float32": 1.0
+          }
+        ]
+      }
+    }
+  },
+  "b3": {
+    "classes": {
+      "parent": {
+        "name": "BCS_ChobiCommand_ShowGrowthScreen",
+        "registration_wrapper_va": "0x144ce1200",
+        "class_record_va": "0x147889dd8",
+        "class_slot_va": "0x148afc210",
+        "ctor_thunk_va": "0x144ce18d0",
+        "ctor_va": "0x144d86e30",
+        "exec_va": "0x144d86f30",
+        "vtable_va": "0x14788a288",
+        "vfunc_2e8_va": "0x144479830",
+        "vfunc_2e8": "ret 0 (no-op)",
+        "fields": "FText RetryText +0x98; ActiveWidget +0xa8; bytes +0xb0/+0xb1"
+      },
+      "left_only": {
+        "name": "BCS_ChobiCommand_ShowGrowthScreenLeftOnly",
+        "registration_wrapper_va": "0x144ce17a0",
+        "class_record_va": "0x147882330",
+        "class_slot_va": "0x148afb910",
+        "ctor_thunk_va": "0x144ce18e0",
+        "ctor_va": "0x144d87290",
+        "vtable_va": "0x14788a5c8",
+        "vfunc_2e8_va": "0x144d872c0",
+        "vfunc_2e8": "assigns empty FText (TLS static 0x1488121d0) into widget+0x330 via 0x144e65f60, then sets byte [widget+0x340]=1",
+        "extra_fields": "none (own_property_count=0; ctor = parent ctor 0x144d86e30 + vtable swap)",
+        "class_size": "0xb8"
+      }
+    },
+    "flow": {
+      "ShowGrowthScreen_exec": [
+        "resolve WB_GameOver widget (reject unless BCS_GrowthScreenWidget)",
+        "store ActiveWidget = widget (+0xa8)",
+        "0x144e65f50(widget, 0) -> bLevelUpOnly (+0x328) = false",
+        "0x144e65f60(widget, &this+0x98) -> RetryButtonTextOverride (+0x330) = command RetryText, flags (+0x338)",
+        "call vfunc [vtable+0x2e8](this, widget) -> LeftOnly overrides +0x330 with empty FText and sets +0x340=1",
+        "add/display widget, call 0x144d61bc0(widget, FName ShowGrowthScreen), restore busy flag; cancel path returns true"
+      ],
+      "retry_text_resolution": [
+        "ResolveRetryButtonText exec 0x144d274e0 -> helper 0x144e65ec0(widget, out, fallback)",
+        "if [widget+0x340] != 0 (bHideRetryButton): return static empty FText 0x1488121d0",
+        "else if FText [widget+0x330] empty (0x141205d30): return fallback argument",
+        "else: return FText [widget+0x330]",
+        "WB_GameOver Show Choise UI passes fallback MakeLiteralText(SYS_05BTN_TTL_000) and sets Text_Right"
+      ],
+      "net_effect": "ShowGrowthScreenLeftOnly leaves Text_Right empty (hides retry label) even though WB_GameOver passes SYS_05BTN_TTL_000 fallback; normal ShowGrowthScreen uses RetryText override (SYS_05BTN_END_020 in EVENT_100/END02..END09) or fallback if empty.",
+      "wb_gameover_incidental": "Show Choise UI @3095 sets UseMoney=false (bytecode EX_False); WB_Choise CDO default UseMoney=true is overridden here."
+    },
+    "event_script_usages": [
+      {
+        "asset_path": "/Game/Bacchus/EventScript/Event/EVENT_100/CS_EVENT_100_00",
+        "export_index": 16,
+        "class_name": "BCS_ChobiCommand_ShowGrowthScreen",
+        "top_level_order": 40,
+        "retry_text_key": "SYS_05BTN_END_020",
+        "retry_text_table": "DA_LocalizeTextData_UI"
+      },
+      {
+        "asset_path": "/Game/Bacchus/EventScript/Event/EVENT_CHALLENGE_100/CS_EVENT_CHALLENGE_100_00",
+        "export_index": 35,
+        "class_name": "BCS_ChobiCommand_ShowGrowthScreenLeftOnly",
+        "top_level_order": 74,
+        "retry_text_key": null,
+        "retry_text_table": null
+      },
+      {
+        "asset_path": "/Game/Bacchus/EventScript/Event/EVENT_END02/CS_EVENT_END02_00",
+        "export_index": 62,
+        "class_name": "BCS_ChobiCommand_ShowGrowthScreen",
+        "top_level_order": null,
+        "retry_text_key": "SYS_05BTN_END_020",
+        "retry_text_table": "DA_LocalizeTextData_UI"
+      },
+      {
+        "asset_path": "/Game/Bacchus/EventScript/Event/EVENT_END03/CS_EVENT_END03_00",
+        "export_index": 33,
+        "class_name": "BCS_ChobiCommand_ShowGrowthScreen",
+        "top_level_order": 77,
+        "retry_text_key": "SYS_05BTN_END_020",
+        "retry_text_table": "DA_LocalizeTextData_UI"
+      },
+      {
+        "asset_path": "/Game/Bacchus/EventScript/Event/EVENT_END05/CS_EVENT_END05_00",
+        "export_index": 16,
+        "class_name": "BCS_ChobiCommand_ShowGrowthScreen",
+        "top_level_order": 41,
+        "retry_text_key": "SYS_05BTN_END_020",
+        "retry_text_table": "DA_LocalizeTextData_UI"
+      },
+      {
+        "asset_path": "/Game/Bacchus/EventScript/Event/EVENT_END06/CS_EVENT_END06_00",
+        "export_index": 25,
+        "class_name": "BCS_ChobiCommand_ShowGrowthScreen",
+        "top_level_order": 57,
+        "retry_text_key": "SYS_05BTN_END_020",
+        "retry_text_table": "DA_LocalizeTextData_UI"
+      },
+      {
+        "asset_path": "/Game/Bacchus/EventScript/Event/EVENT_END07/CS_EVENT_END07_01",
+        "export_index": 39,
+        "class_name": "BCS_ChobiCommand_ShowGrowthScreen",
+        "top_level_order": 86,
+        "retry_text_key": "SYS_05BTN_END_020",
+        "retry_text_table": "DA_LocalizeTextData_UI"
+      },
+      {
+        "asset_path": "/Game/Bacchus/EventScript/Event/EVENT_END08/CS_EVENT_END08_00",
+        "export_index": 42,
+        "class_name": "BCS_ChobiCommand_ShowGrowthScreen",
+        "top_level_order": 76,
+        "retry_text_key": "SYS_05BTN_END_020",
+        "retry_text_table": "DA_LocalizeTextData_UI"
+      },
+      {
+        "asset_path": "/Game/Bacchus/EventScript/Event/EVENT_END09/CS_EVENT_END09_00",
+        "export_index": 35,
+        "class_name": "BCS_ChobiCommand_ShowGrowthScreen",
+        "top_level_order": 87,
+        "retry_text_key": "SYS_05BTN_END_020",
+        "retry_text_table": "DA_LocalizeTextData_UI"
+      },
+      {
+        "asset_path": "/Game/Bacchus/EventScript/Event/EVENT_END10/CS_EVENT_END10_00",
+        "export_index": 46,
+        "class_name": "BCS_ChobiCommand_ShowGrowthScreenLeftOnly",
+        "top_level_order": 105,
+        "retry_text_key": null,
+        "retry_text_table": null
+      }
+    ],
+    "usage_counts": {
+      "ShowGrowthScreen": 8,
+      "ShowGrowthScreenLeftOnly": 2
+    }
+  },
+  "u20": {
+    "status": "STATIC_ONLY_RUNTIME_PENDING",
+    "source": "StateProbe ExecuteUbergraph_WB_GameOver_Gauge + ExecuteUbergraph_WB_GameOver (sha256 d6908c8d8b87a99ed33a0b785c214bdea15ae6f79874543a70da7cbfbe4132a2), layout WB_GameOver_Gauge.json / WB_GameOver.json",
+    "gauge_entries": {
+      "Construct": 15,
+      "Init": 182,
+      "Start Update": 271,
+      "Update": 463,
+      "Update Next XP": 1816,
+      "Update Text": 2139,
+      "SkipToEnd": 4088
+    },
+    "start_update_audio_timer": [
+      "@271 BindDelegate(Update)",
+      "@294 K2_SetTimerDelegate(Update, 0.05, looping=true)",
+      "@348 get BCS_AudioSubsystem",
+      "@378 PlayManagedSE(ExpGauge_Loop, Name=ExpGaugeLoop, Owner=ProgressBar, Vol=1, ..., false)"
+    ],
+    "tick_update_true_branch": [
+      "condition = InRange(CurrentLevel, 0, len(NeedTotalXPList)) AND (CurrentXP != GetTotalXP())",
+      "@737 CurrentXP += 1; @838 Update Text; then @1121 level-up check"
+    ],
+    "tick_update_false_finish_branch": [
+      "guarded once (HasBeenInitd/IsClosed) @899 CallMulticastDelegate OnFinishUpdate",
+      "@918 K2_ClearAndInvalidateTimerHandle",
+      "@968 StopManagedSEOfOwner(ProgressBar)",
+      "@1044 PlayManagedSE(ExpGauge_Stop, Name=None, Owner=NoObject, Vol=1, ..., false)",
+      "@1120 PopExecutionFlow -> returns from Update; does NOT fall through to @1121 level-up check"
+    ],
+    "level_up_branch": [
+      "@1121 CurrentXP == NeedTotalXPList[CurrentLevel] AND @1259 InRange(CurrentLevel, 0, MaxPlayerLevel)",
+      "@1319 CurrentLevel += 1; @1415 Update Next XP; @1429 Update Text",
+      "@1486 OnLevelUp(CurrentLevel-1, CurrentLevel) multicast",
+      "@1523 PlayAnimation(LevelUp, start=0, loops=1, mode=0, speed=0.5)",
+      "@1608 PlayManagedSE(LevelUp, Vol=1, ...)",
+      "@1714 PlayManagedSE(LevelCountUp, Vol=1, ...)"
+    ],
+    "skip_to_end": [
+      "@4088 SkipStartLevel = CurrentLevel",
+      "@3976..@4056 CurrentXP = GetTotalXP()",
+      "@3696..@3776 CurrentLevel = GetPlayerLevel()",
+      "@3803 Update Next XP; @3817 Update Text",
+      "@3831 compare SkipStartLevel vs CurrentLevel; @3869 PopExecutionFlowIfNot returns early when equal",
+      "when different, execution order: @3879 OnLevelUp(SkipStartLevel, CurrentLevel) -> @3916 PlayAnimation(LevelUp, speed=0.5) -> @3971 Jump @3585 -> @3615 PlayManagedSE(LevelUp) -> @3691 Jump @3478 -> @3508 PlayManagedSE(LevelCountUp) -> @3584 PopExecutionFlow",
+      "if levels equal: @3869 PopExecutionFlow returns without animation or level-up sounds",
+      "SkipToEnd does NOT clear the 0.05s timer, does NOT stop ExpGauge_Loop, does NOT broadcast OnFinishUpdate",
+      "next timer tick sees CurrentXP == GetTotalXP -> finish branch: OnFinishUpdate broadcast, clear timer, StopManagedSEOfOwner(ProgressBar), PlayManagedSE(ExpGauge_Stop)",
+      "static overlap: LevelUp (2.21875 s) and LevelCountUp (1.53125 s) start immediately; ExpGauge_Stop starts on next ~0.05 s tick while they sound"
+    ],
+    "wb_gameover_flow": [
+      "Construct @2338: SetSkipAvailable(false); if challenge: hide VerticalBox_67/SkipButton, Delay(0.2)->@70 Show Choise UI; else Init(@2471), optional FadeIn proxy 1.0, Delay(0.2)->@85 status-up loop, AddBattleXP(@760), Start Update(@846), bind OnFinishUpdate(@905) and OnLevelUp(@969), AsyncSaveData(@1040), ResetSkip(@1082), SetSkipAvailable(true)(@1114)",
+      "OnFinishUpdate @4367: SetSkipAvailable(false); Delay(0.2) Linkage=1650; then @1650 IsLevelUpOnly? @1684 NotifyGrowthFinished : @1695 Show Choise UI",
+      "Show Choise UI @2771: create WB_Choise; Text_Left=SYS_05BTN_END_000; Text_Right=ResolveRetryButtonText(SYS_05BTN_TTL_000); UseMoney=false; bind OnPressedLeftFast->On Title, OnPressedRightFast->On Retry; AddToPlayerScreen(0)",
+      "SkipGrowth function: WB_GameOver_Gauge.SkipToEnd(); SkipButton.SetSkipAvailable(false)",
+      "SkipButton OnSkipRequested @4460 calls SkipGrowth"
+    ],
+    "audio_order_normal_finish": [
+      "finish tick: OnFinishUpdate broadcast -> WB_GameOver sets skip unavailable and schedules 0.2s latent check",
+      "same tick after broadcast: ClearTimer -> StopManagedSEOfOwner(ProgressBar) stops ExpGauge_Loop -> PlayManagedSE(ExpGauge_Stop)",
+      "level-up case ends with PlayAnimation(LevelUp, 0.5), then PlayManagedSE(LevelUp), then PlayManagedSE(LevelCountUp)",
+      "note: LevelUp sound is issued BEFORE LevelCountUp, both with no owner; durations overlap 2.21875s vs 1.53125s"
+    ],
+    "discrepancies_vs_docs_gameplay_scoring_md": [
+      "scoring_recovered.md line 333 (U20 summary) says skip path '@3478 plays LevelCountUp then LevelUp'; actual bytecode execution order is PlayManagedSE(LevelUp) @3615 -> Jump @3691 to @3478 -> PlayManagedSE(LevelCountUp) @3508, i.e. LevelUp then LevelCountUp (same order as the normal level-up branch)",
+      "scoring.md line 86 says finish path 'then reaches the same level-up check'; bytecode @833 Push(1121)/@852 Pop serves the tick-true branch, while the finish branch @853 Push(873)..@1044 ends with @1120 PopExecutionFlow (returns from Update), so the finish tick does NOT fall through to @1121",
+      "scoring.md line 109 says Show Choise UI sets UseMoney=true; bytecode @3095 SetBoolPropertyByName UseMoney EX_False, i.e. UseMoney=false (scoring_recovered.md line 341 already has UseMoney=false)",
+      "scoring.md line 90 describes SkipToEnd playing LevelUp/LevelCountUp 'before returning' unconditionally; @3831 compares SkipStartLevel vs CurrentLevel and @3869 PopExecutionFlowIfNot returns early when equal (no OnLevelUp/animation/SEs)",
+      "scoring.md lines 85-88 do not mention that SkipToEnd leaves the 0.05s Update timer and ExpGauge_Loop running; the next Update tick takes the finish branch and runs StopManagedSEOfOwner(ProgressBar)+PlayManagedSE(ExpGauge_Stop) while LevelUp/LevelCountUp may still be sounding",
+      "scoring_recovered.md U20 row still lists B_AUDIO_ORDER; static bytecode order is proven by this artifact, only live mixer/output timing remains runtime-PENDING (agent-24 slice)"
+    ],
+    "runtime_blocker": "Live mixer/audio event ordering, whether the next timer tick after SkipToEnd is observed before SkipButton stops, and actual overlap/priority on PS4/Orbis remain runtime-PENDING (agent-24 live capture slice)."
+  },
+  "notes": [
+    "Owner deliverables live on branch agent-25/p07 (not merged to main when this artifact was generated); this helper artifact is self-contained on origin/main.",
+    "U13 (B_BOARD_DURATION) and B_SHOW_GROWTH_LEFT are fully resolved statically here; U20 static bytecode order is resolved while live audio mixing stays runtime-PENDING."
+  ],
+  "blockers": [
+    "U20 live audio/mixer ordering (normal finish LevelUp/LevelCountUp overlap with ExpGauge_Stop; SkipToEnd overlap) is runtime-PENDING; static bytecode order only is proven here (agent-24 owns live capture).",
+    "FBoolProperty offset encoding in property descriptor blocks (+0x30 qword 0x3b000010001) is not decoded; bLevelUpOnly (+0x328) and bHideRetryButton (+0x340) offsets are proven from code reads/writes, not metadata.",
+    "Whether the next 0.05s timer tick after SkipToEnd always runs before SkipButton becomes unavailable / app teardown is runtime-PENDING."
+  ]
+}
