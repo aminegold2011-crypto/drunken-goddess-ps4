@@ -671,6 +671,14 @@ def check_input_manifest_unittest(ctx: Context) -> CheckResult:
     )
 
 
+def check_parity_trace_unittest(ctx: Context) -> CheckResult:
+    return _cmd_check(
+        ctx,
+        ["tests/parity/test_trace_contract.py", "-v"],
+        detail_fn=detail_unittest,
+    )
+
+
 def check_device_selftest(ctx: Context) -> CheckResult:
     return _cmd_check(
         ctx,
@@ -1251,6 +1259,7 @@ def build_checks() -> List[Check]:
         Check("iostore-utoc-selftest", "python", "tools/iostore/utoc_parser.py selftest (BLAKE3)", check_iostore_utoc_selftest),
         Check("decompress-probe-selftest", "python", "tools/ue5/decompress_probe.py self-test", check_decompress_probe_selftest),
         Check("input-manifest-unittest", "python", "tools/input/test_extract_manifest.py unittest", check_input_manifest_unittest),
+        Check("parity-trace-unittest", "python", "tests/parity/test_trace_contract.py contract/samples/schema tests", check_parity_trace_unittest),
         Check("device-helper-selftest", "python", "scripts/ps4/device/selftest.py loopback integration", check_device_selftest),
         # Original-cache-dependent verifiers
         Check("steaminput-manifest-check", "original", "extract_steaminput_manifest.py --check (needs originals)", check_steaminput_manifest),

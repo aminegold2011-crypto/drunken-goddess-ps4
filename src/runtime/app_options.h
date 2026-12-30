@@ -33,6 +33,10 @@ struct AppOptions {
   double fixed_dt = 1.0 / 60.0;
   std::string script_path;
   std::string trace_path;
+  std::string jsonl_trace_path;    // emit dg-parity-trace-v1 JSONL trace
+  std::string scenario = "adhoc";  // parity trace scenario label
+  std::uint64_t seed = 0;          // parity RNG probe seed (not gameplay RNG yet)
+  std::uint64_t rng_probe = 0;     // emit N seeded probe draws (schema/plumbing test)
   std::string golden_path;         // emit canonical golden key=value file
   std::string verify_golden_path;  // compare this run against a golden file
 

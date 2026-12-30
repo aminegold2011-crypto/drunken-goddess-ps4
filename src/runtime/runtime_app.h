@@ -116,8 +116,12 @@ struct RuntimeRunResult {
   // Artifacts.
   std::string trace_text;
   std::string trace_sha256;
+  std::string jsonl_trace_text;
+  std::string jsonl_trace_sha256;
+  std::uint64_t jsonl_records = 0;
   std::string golden_text;
   bool trace_written = false;
+  bool jsonl_trace_written = false;
   bool golden_written = false;
   bool golden_verified = false;
   bool golden_mismatch = false;

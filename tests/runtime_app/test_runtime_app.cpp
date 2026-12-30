@@ -258,6 +258,12 @@ DG_TEST(options_full_parse_contract) {
       "Hello",
       "--skip-splash",
       "--replay-boot-flow",
+      "--jsonl-trace",
+      "parity.jsonl",
+      "--scenario=parity_full",
+      "--seed",
+      "1234567890123456789",
+      "--rng-probe=7",
       "--system-language",
       "ja",
       "--log-level",
@@ -293,6 +299,10 @@ DG_TEST(options_full_parse_contract) {
     DG_CHECK_EQ(o.window_title, std::string("Hello"));
     DG_CHECK(o.skip_splash);
     DG_CHECK(o.replay_boot_flow);
+    DG_CHECK_EQ(o.jsonl_trace_path, std::string("parity.jsonl"));
+    DG_CHECK_EQ(o.scenario, std::string("parity_full"));
+    DG_CHECK_EQ(o.seed, std::uint64_t{1234567890123456789ull});
+    DG_CHECK_EQ(o.rng_probe, std::uint64_t{7});
     DG_CHECK_EQ(o.system_language, std::string("ja"));
     DG_CHECK_EQ(o.log_level, std::string("warn"));
     DG_CHECK_EQ(o.log_file, std::string("app.log"));
@@ -337,6 +347,10 @@ DG_TEST(options_reject_invalid_combinations) {
       {{"--fixed-dt", "0"}, "invalid --fixed-dt"},
       {{"--fixed-dt", "nan"}, "invalid --fixed-dt"},
       {{"--fixed-dt", "1.5"}, "invalid --fixed-dt"},
+      {{"--scenario", ""}, "--scenario must be"},
+      {{"--scenario", "bad scenario"}, "--scenario may only contain"},
+      {{"--seed", "not-a-number"}, "invalid --seed"},
+      {{"--rng-probe", "100001"}, "invalid --rng-probe"},
       {{"--backend", "vulkan"}, "--backend must be"},
       {{"--width", "0"}, "invalid --width"},
       {{"--width", "20000"}, "invalid --width"},
@@ -350,6 +364,8 @@ DG_TEST(options_reject_invalid_combinations) {
        "requires --backend software"},
       {{"--verify-replay-golden", "--trace", "t.txt"},
        "cannot be combined with --trace"},
+      {{"--verify-replay-golden", "--jsonl-trace", "t.jsonl"},
+       "cannot be combined with --jsonl-trace"},
       {{"--asset-probe", "id"}, "requires --assets"},
       {{"--strict-assets"}, "requires --assets"},
       {{"--cache-dir", "c"}, "requires --save-dir"},
@@ -419,6 +435,97 @@ DG_TEST(input_script_dsl) {
   DG_CHECK(*script_key_from_name("ESCAPE") == dg::input::Key::Escape);
   DG_CHECK(*script_key_from_name("z") == dg::input::Key::Z);
   DG_CHECK(!script_key_from_name("nope").has_value());
+}
+
+DG_TEST(input_script_pad_dsl) {
+  const InputScriptResult parsed = parse_input_script_text(
+      "# DS4 controls and mixed keyboard/pad lines\n"
+      "idle\n"
+      "pad cross dpad_right\n"
+      "pad none\n"
+      "keys left cross\n"
+      "padhold options 2\n"
+      "padpress circle\n"
+      "press Up\n"
+      "press triangle\n"
+      "stick left 0.5 -0.25 2\n"
+      "stick right -1 1\n"
+      "trigger l2 0.25 2\n"
+      "trigger r2 1\n"
+      "hold l1 2\n");
+  DG_CHECK(parsed.ok);
+  if (!parsed.ok) {
+    std::fprintf(stderr, "    script error: %s\n", parsed.error.c_str());
+    return;
+  }
+  DG_CHECK_EQ(parsed.frames.size(), std::size_t{20});
+  const auto cross_mask =
+      dg::input::pad_button_mask(dg::input::PadButton::ButtonA);
+  const auto dpad_right_mask =
+      dg::input::pad_button_mask(dg::input::PadButton::DpadEast);
+  DG_CHECK(!parsed.frames[0].gamepad.connected);
+  DG_CHECK(parsed.frames[1].gamepad.connected);
+  DG_CHECK_EQ(parsed.frames[1].gamepad.buttons,
+              cross_mask | dpad_right_mask);
+  DG_CHECK(!parsed.frames[2].gamepad.connected);
+  DG_CHECK_EQ(parsed.frames[3].keyboard.bits,
+              dg::input::key_bit(dg::input::Key::Left));
+  DG_CHECK_EQ(parsed.frames[3].gamepad.buttons, cross_mask);
+  // padhold options 2 -> frames 4,5 (ButtonEscape).
+  const auto options_mask =
+      dg::input::pad_button_mask(dg::input::PadButton::ButtonEscape);
+  DG_CHECK_EQ(parsed.frames[4].gamepad.buttons, options_mask);
+  DG_CHECK_EQ(parsed.frames[5].gamepad.buttons, options_mask);
+  // padpress circle -> down frame then neutral.
+  DG_CHECK_EQ(parsed.frames[6].gamepad.buttons,
+              dg::input::pad_button_mask(dg::input::PadButton::ButtonB));
+  DG_CHECK(!parsed.frames[7].gamepad.connected);
+  // press Up (keyboard) then press triangle (pad).
+  DG_CHECK_EQ(parsed.frames[8].keyboard.bits,
+              dg::input::key_bit(dg::input::Key::Up));
+  DG_CHECK(!parsed.frames[8].gamepad.connected);
+  DG_CHECK_EQ(parsed.frames[10].gamepad.buttons,
+              dg::input::pad_button_mask(dg::input::PadButton::ButtonY));
+  // stick left 0.5 -0.25 2 -> frames 12,13.
+  DG_CHECK(parsed.frames[12].gamepad.connected);
+  DG_CHECK_NEAR(parsed.frames[12].gamepad.left_stick.x, 0.5f, 1e-6f);
+  DG_CHECK_NEAR(parsed.frames[12].gamepad.left_stick.y, -0.25f, 1e-6f);
+  DG_CHECK_NEAR(parsed.frames[13].gamepad.left_stick.x, 0.5f, 1e-6f);
+  // stick right -1 1 -> frame 14.
+  DG_CHECK_NEAR(parsed.frames[14].gamepad.right_stick.x, -1.0f, 1e-6f);
+  DG_CHECK_NEAR(parsed.frames[14].gamepad.right_stick.y, 1.0f, 1e-6f);
+  // trigger l2 0.25 2 -> frames 15,16; r2 1 -> frame 17.
+  DG_CHECK_NEAR(parsed.frames[15].gamepad.left_trigger, 0.25f, 1e-6f);
+  DG_CHECK_NEAR(parsed.frames[16].gamepad.left_trigger, 0.25f, 1e-6f);
+  DG_CHECK_NEAR(parsed.frames[17].gamepad.right_trigger, 1.0f, 1e-6f);
+  // hold l1 2 -> frames 18,19.
+  const auto l1_mask =
+      dg::input::pad_button_mask(dg::input::PadButton::LeftBumper);
+  DG_CHECK_EQ(parsed.frames[18].gamepad.buttons, l1_mask);
+  DG_CHECK_EQ(parsed.frames[19].gamepad.buttons, l1_mask);
+
+  DG_CHECK(*script_pad_control_from_name("CROSS") ==
+           ScriptPadControl::Cross);
+  DG_CHECK(*script_pad_control_from_name("dpad-up") ==
+           ScriptPadControl::DpadUp);
+  DG_CHECK(!script_pad_control_from_name("touchpad").has_value());
+  DG_CHECK(!script_pad_control_from_name("share").has_value());
+  DG_CHECK_EQ(std::string(script_pad_control_name(ScriptPadControl::Options)),
+              std::string("options"));
+
+  DG_CHECK(!parse_input_script_text("pad touchpad\n").ok);
+  DG_CHECK(!parse_input_script_text("press share\n").ok);
+  DG_CHECK(!parse_input_script_text("pad Up\n").ok);
+  DG_CHECK(!parse_input_script_text("padhold options 0\n").ok);
+  DG_CHECK(!parse_input_script_text("padpress\n").ok);
+  DG_CHECK(!parse_input_script_text("stick middle 0 0\n").ok);
+  DG_CHECK(!parse_input_script_text("stick left 2 0\n").ok);
+  DG_CHECK(!parse_input_script_text("stick left nan 0\n").ok);
+  DG_CHECK(!parse_input_script_text("stick left 0 0 0\n").ok);
+  DG_CHECK(!parse_input_script_text("trigger l2 1.5\n").ok);
+  DG_CHECK(!parse_input_script_text("trigger l2 -0.1\n").ok);
+  DG_CHECK(!parse_input_script_text("trigger l3 0.5\n").ok);
+  DG_CHECK(!parse_input_script_text("trigger r2 0.5 0\n").ok);
 }
 
 // ---------------------------------------------------------------------------
@@ -683,6 +790,125 @@ DG_TEST(script_drives_boot_gameplay_pause_settings) {
   DG_CHECK_EQ(res2.score, std::uint64_t{40});
   DG_CHECK(res2.trace_sha256 != res.trace_sha256);
   DG_CHECK_EQ(res2.framebuffer_sha256 != res.framebuffer_sha256, true);
+}
+
+DG_TEST(parity_jsonl_trace_contract_and_rng_probe) {
+  const TempDir tmp("parity");
+  const std::string script_path = tmp.file("ds4.script");
+  const std::string script =
+      "idle 3\n"
+      "padpress cross\n"     // tick 5: title -> gameplay
+      "idle 1\n"
+      "stick left 0.5 -0.25 2\n"
+      "trigger r2 0.75 2\n"
+      "padhold l1 2\n"
+      "press cross\n"        // tick 13: gameplay confirm -> score 10
+      "padpress options\n"   // tick 15: gameplay -> pause
+      "padpress circle\n"    // tick 17: pause cancel -> gameplay
+      "padpress cross\n"     // tick 19: gameplay confirm -> score 20
+      "idle 20\n";
+  DG_CHECK(write_text(script_path, script));
+
+  AppOptions options = fast_session_options();
+  options.ticks = 30;
+  options.script_path = script_path;
+  options.jsonl_trace_path = tmp.file("trace.jsonl");
+  options.scenario = "parity_jsonl_contract";
+  options.seed = 42;
+  options.rng_probe = 3;
+  const RuntimeRunResult first = run_runtime_session(options);
+  DG_CHECK(first.ok);
+  if (!first.ok) {
+    std::fprintf(stderr, "    session error: %s\n", first.error.c_str());
+    return;
+  }
+  DG_CHECK(first.jsonl_trace_written);
+  DG_CHECK_EQ(read_text(options.jsonl_trace_path), first.jsonl_trace_text);
+  DG_CHECK_EQ(first.jsonl_trace_sha256,
+              dg::runtime::sha256Hex(first.jsonl_trace_text));
+  DG_CHECK_EQ(count_occurrences(first.jsonl_trace_text, "\n"),
+              first.jsonl_records);
+  DG_CHECK(first.jsonl_records > 40);
+  DG_CHECK(first.jsonl_trace_text.rfind(
+               "{\"backend\":\"software\",\"fixed_dt\":0.016667,\"height\":90,"
+               "\"input_script_frames\":40,",
+               0) == 0);
+  DG_CHECK(first.jsonl_trace_text.find(
+               "\"input_script_sha256\":\"-\"") == std::string::npos);
+  DG_CHECK(first.jsonl_trace_text.find(
+               "\"scenario\":\"parity_jsonl_contract\"") != std::string::npos);
+  DG_CHECK(first.jsonl_trace_text.find("\"seed\":42") != std::string::npos);
+  DG_CHECK(first.jsonl_trace_text.find("\"source\":\"host\"") != std::string::npos);
+  DG_CHECK(first.jsonl_trace_text.find("\"synthetic\":true") != std::string::npos);
+  DG_CHECK(first.jsonl_trace_text.find(
+               "{\"draw\":1,\"schema\":\"dg-parity-trace-v1\",\"seq\":1,"
+               "\"stream\":\"parity_probe\",\"tick\":0,\"type\":\"rng\","
+               "\"value\":\"13679457532755275413\"}") != std::string::npos);
+  DG_CHECK(first.jsonl_trace_text.find(
+               "{\"draw\":2,\"schema\":\"dg-parity-trace-v1\",\"seq\":2,"
+               "\"stream\":\"parity_probe\",\"tick\":0,\"type\":\"rng\","
+               "\"value\":\"2949826092126892291\"}") != std::string::npos);
+  DG_CHECK(first.jsonl_trace_text.find(
+               "{\"draw\":3,\"schema\":\"dg-parity-trace-v1\",\"seq\":3,"
+               "\"stream\":\"parity_probe\",\"tick\":0,\"type\":\"rng\","
+               "\"value\":\"5139283748462763858\"}") != std::string::npos);
+  DG_CHECK(first.jsonl_trace_text.find(
+               "\"pad_buttons\":[\"cross\"],\"repeated\":[]") !=
+           std::string::npos);
+  DG_CHECK(first.jsonl_trace_text.find("\"left_stick\":[0.5,-0.25]") !=
+           std::string::npos);
+  DG_CHECK(first.jsonl_trace_text.find("\"triggers\":[0,0.75]") !=
+           std::string::npos);
+  DG_CHECK(first.jsonl_trace_text.find("\"pad_buttons\":[\"l1\"]") !=
+           std::string::npos);
+  DG_CHECK(first.jsonl_trace_text.find(
+               "\"cue\":\"ui_confirm\"") != std::string::npos);
+  DG_CHECK(first.jsonl_trace_text.find(
+               "\"cue\":\"ui_cancel\"") != std::string::npos);
+  DG_CHECK(first.jsonl_trace_text.find(
+               "\"type\":\"state_transition\"") != std::string::npos);
+  DG_CHECK(first.jsonl_trace_text.find("\"type\":\"screen\"") !=
+           std::string::npos);
+  DG_CHECK(first.jsonl_trace_text.find(
+               "\"type\":\"score\",\"value\":10}") != std::string::npos);
+  DG_CHECK(first.jsonl_trace_text.find(
+               "\"type\":\"score\",\"value\":20}") != std::string::npos);
+  DG_CHECK(first.jsonl_trace_text.find(
+               "\"final_state\":\"gameplay\"") != std::string::npos);
+  DG_CHECK(first.jsonl_trace_text.find("\"type\":\"summary\"") !=
+           std::string::npos);
+  DG_CHECK(first.jsonl_trace_text.find("\"rng_draws\":3") != std::string::npos);
+  DG_CHECK(first.jsonl_trace_text.find("\"record_counts\":{\"audio_cue\":") !=
+           std::string::npos);
+
+  // Same options produce byte-identical JSONL; a different seed changes the
+  // probe draws and therefore the hash.
+  AppOptions again = options;
+  again.jsonl_trace_path = tmp.file("trace2.jsonl");
+  const RuntimeRunResult second = run_runtime_session(again);
+  DG_CHECK(second.ok);
+  DG_CHECK(second.jsonl_trace_written);
+  DG_CHECK_EQ(read_text(again.jsonl_trace_path), first.jsonl_trace_text);
+  DG_CHECK_EQ(second.jsonl_trace_text, first.jsonl_trace_text);
+  DG_CHECK_EQ(second.jsonl_trace_sha256, first.jsonl_trace_sha256);
+
+  AppOptions reseeded = options;
+  reseeded.jsonl_trace_path = tmp.file("trace3.jsonl");
+  reseeded.seed = 43;
+  const RuntimeRunResult third = run_runtime_session(reseeded);
+  DG_CHECK(third.ok);
+  DG_CHECK(third.jsonl_trace_written);
+  DG_CHECK(third.jsonl_trace_sha256 != first.jsonl_trace_sha256);
+  DG_CHECK(third.jsonl_trace_text.find("13679457532755275413") ==
+           std::string::npos);
+
+  // Without --jsonl-trace no JSONL document is produced.
+  AppOptions disabled = fast_session_options();
+  disabled.ticks = 2;
+  const RuntimeRunResult none = run_runtime_session(disabled);
+  DG_CHECK(none.ok);
+  DG_CHECK(none.jsonl_trace_text.empty());
+  DG_CHECK_EQ(none.jsonl_records, std::uint64_t{0});
 }
 
 DG_TEST(software_vs_null_backend_and_framebuffer) {

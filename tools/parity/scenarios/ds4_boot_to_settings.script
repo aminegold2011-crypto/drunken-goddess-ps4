@@ -1,0 +1,38 @@
+# Synthetic host-runtime DS4 replay script (dg-parity-scenarios v1).
+# Drives the current host runtime through the full boot sequence:
+#   boot_checks -> loading -> boot_notice -> boot_logo (video/save cues) ->
+#   language_select -> title -> gameplay (score) -> pause -> settings ->
+#   pause -> gameplay (score) -> cancel.
+# The host runtime is still the wave-4 clean-room shell: the resulting trace is
+# a synthetic plumbing sample, NOT an original-game golden capture.
+idle 46
+padpress cross
+idle 82
+padpress cross
+idle 26
+padpress cross
+idle 3
+padpress cross
+idle 2
+padpress cross
+idle 2
+stick left 0.5 -0.25 2
+trigger r2 0.75 2
+padhold l1 2
+idle 2
+padpress options
+idle 2
+padpress dpad_down
+idle 2
+padpress cross
+idle 2
+padpress dpad_down
+idle 2
+padpress circle
+idle 2
+padpress options
+idle 2
+padpress cross
+idle 2
+padpress circle
+idle 5

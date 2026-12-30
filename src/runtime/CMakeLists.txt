@@ -77,6 +77,7 @@ if(NOT DG_TARGET_PS4 AND _dg_runtime_app_have_deps)
     app_audio.cpp
     app_scene.cpp
     app_window.cpp
+    parity_trace.cpp
     runtime_app.cpp
     app_selftest.cpp
   )

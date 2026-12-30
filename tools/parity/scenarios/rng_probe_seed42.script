@@ -1,0 +1,6 @@
+# Synthetic host-runtime RNG-probe replay script (dg-parity-scenarios v1).
+# Run with --skip-boot-flow --skip-splash --rng-probe 3 --seed 42.
+# Exercises the tick-0 pre-roll `rng` record stream ("parity_probe") through
+# dg::gameplay::bar::DeterministicRng. This is a schema/plumbing probe only:
+# the current host gameplay is not yet wired to recovered RNG draws.
+idle 8
