@@ -1,0 +1,4181 @@
+{
+ "builder": "tools/gameplay/gen_bcs_handler_vectors.py",
+ "ctor_defaults": [
+  {
+   "class_name": "BCS_ChobiCommand_WaitNext",
+   "ctor_va": "0x144d754a0",
+   "evidence": "capstone disassembly of shipping constructor 0x144d754a0; writes vtable 0x147892cc8",
+   "fields": [],
+   "provenance": "agent39_disasm"
+  },
+  {
+   "class_name": "BCS_ChobiCommand_WaitConfirm",
+   "ctor_va": "0x144d8d320",
+   "evidence": "capstone disassembly of shipping constructor 0x144d8d320; writes vtable 0x147892018",
+   "fields": [
+    {
+     "encoding": "empty FText (0x1411e5940)",
+     "offset": "0x98",
+     "property": "Message",
+     "value": "empty"
+    },
+    {
+     "encoding": "zero-initialised instanced struct (0x14115eda0)",
+     "offset": "0xa8",
+     "property": "Widget",
+     "value": "None"
+    },
+    {
+     "encoding": "null object pointer (qwords 0xb8..0xe0 zeroed)",
+     "offset": "0xb8",
+     "property": "ActiveDialog",
+     "value": "None"
+    }
+   ],
+   "provenance": "agent39_disasm"
+  },
+  {
+   "class_name": "BCS_ChobiCommand_WaitChoice",
+   "ctor_va": "0x144d8c690",
+   "evidence": "capstone disassembly of shipping constructor 0x144d8c690; writes vtable 0x147891970",
+   "fields": [
+    {
+     "encoding": "empty TArray (+0x98 data, +0xa0 count)",
+     "offset": "0x98",
+     "property": "Choices",
+     "value": "[]"
+    },
+    {
+     "encoding": "zero-initialised instanced struct (0x14115eda0)",
+     "offset": "0xa8",
+     "property": "Widget",
+     "value": "None"
+    },
+    {
+     "encoding": "float32 0x00000000",
+     "offset": "0xb8",
+     "property": "MaxWaitSeconds",
+     "value": "0.0"
+    },
+    {
+     "encoding": "null object pointer (qword 0xc0 zeroed)",
+     "offset": "0xc0",
+     "property": "ActiveWidget",
+     "value": "None"
+    }
+   ],
+   "provenance": "agent39_disasm"
+  },
+  {
+   "class_name": "BCS_ChobiCommand_WaitChoiceWithHelp",
+   "ctor_va": "0x144d8d0c0",
+   "evidence": "capstone disassembly of shipping constructor 0x144d8d0c0; writes vtable 0x147891cc0",
+   "fields": [
+    {
+     "encoding": "empty TArray (+0xe8 data, +0xf0 count)",
+     "offset": "0xe8",
+     "property": "Help",
+     "value": "[]"
+    }
+   ],
+   "provenance": "agent39_disasm"
+  },
+  {
+   "class_name": "BCS_ChobiCommand_WaitEvent",
+   "ctor_va": "0x144d74d60",
+   "evidence": "capstone disassembly of shipping constructor 0x144d74d60; writes vtable 0x147892340",
+   "fields": [
+    {
+     "encoding": "zero-initialised instanced struct (qword 0x98 zeroed)",
+     "offset": "0x98",
+     "property": "Tag",
+     "value": "None"
+    },
+    {
+     "encoding": "float32 0x00000000 at native offset 0xa0 (schema 0xa8)",
+     "offset": "0xa0",
+     "property": "MaxWaitSeconds",
+     "value": "0.0"
+    }
+   ],
+   "provenance": "agent39_disasm"
+  },
+  {
+   "class_name": "BCS_ChobiCommand_WaitScriptTime",
+   "ctor_va": "0x144d7a700",
+   "evidence": "capstone disassembly of shipping constructor 0x144d7a700; writes vtable 0x147893378",
+   "fields": [
+    {
+     "encoding": "float32 0x00000000",
+     "offset": "0x98",
+     "property": "Seconds",
+     "value": "0.0"
+    }
+   ],
+   "provenance": "agent39_disasm"
+  },
+  {
+   "class_name": "BCS_ChobiCommand_WaitMovieTime",
+   "ctor_va": "0x144d8e8b0",
+   "evidence": "capstone disassembly of shipping constructor 0x144d8e8b0; writes vtable 0x1478929a0",
+   "fields": [
+    {
+     "encoding": "float32 0x00000000",
+     "offset": "0x98",
+     "property": "Seconds",
+     "value": "0.0"
+    },
+    {
+     "encoding": "float32 0x41200000",
+     "offset": "0x9c",
+     "property": "MaxWaitSeconds",
+     "value": "10.0"
+    }
+   ],
+   "provenance": "agent39_disasm"
+  },
+  {
+   "class_name": "BCS_ChobiCommand_WaitPickKeyItems",
+   "ctor_va": "0x144d76870",
+   "evidence": "capstone disassembly of shipping constructor 0x144d76870; writes vtable 0x147892fe8",
+   "fields": [
+    {
+     "encoding": "empty TArray (+0x98 data, +0xa0 count)",
+     "offset": "0x98",
+     "property": "Items",
+     "value": "[]"
+    },
+    {
+     "encoding": "float32 0x3eb33333",
+     "offset": "0xa8",
+     "property": "MoveTime",
+     "value": "0.35"
+    },
+    {
+     "encoding": "float32 0x3f933333",
+     "offset": "0xac",
+     "property": "HoverScale",
+     "value": "1.15"
+    },
+    {
+     "encoding": "float32 0x3f8ccccd",
+     "offset": "0xb0",
+     "property": "AppearTime",
+     "value": "1.1"
+    },
+    {
+     "encoding": "zeroed 16-byte struct (qwords 0xb8,0xc0)",
+     "offset": "0xb8",
+     "property": "AppearOffset",
+     "value": "zeroed"
+    },
+    {
+     "encoding": "float32 0x00000000; hidden float -2.5f at 0xcc",
+     "offset": "0xc8",
+     "property": "AppearStartScale",
+     "value": "0.0"
+    },
+    {
+     "encoding": "FName via 0x141304720('O') at native 0xd4; extra float 1.0f at 0xd0; schema 0xd0",
+     "offset": "0xd4",
+     "property": "AppearFadeParameter",
+     "value": "O"
+    },
+    {
+     "encoding": "float32 0x3e19999a at native 0xdc; schema 0xd8",
+     "offset": "0xdc",
+     "property": "AppearInterval",
+     "value": "0.15"
+    },
+    {
+     "encoding": "byte 0 at 0xe0",
+     "offset": "0xe0",
+     "property": "DropHeight",
+     "value": "0"
+    },
+    {
+     "encoding": "float32 0x41033333",
+     "offset": "0xe4",
+     "property": "DropHoldTime",
+     "value": "8.2"
+    },
+    {
+     "encoding": "float32 0x3daaaaab; hidden float 0.0f at 0xec",
+     "offset": "0xe8",
+     "property": "DropTime",
+     "value": "0.083333336"
+    },
+    {
+     "encoding": "64-bit constants 1.0 (0x3ff0000000000000), 0.88 (0x3fec28f5c0000000)",
+     "offset": "0xf0",
+     "property": "DropStretch",
+     "value": "1.0,0.88"
+    },
+    {
+     "encoding": "64-bit constants 1.04 (0x3ff0a3d700000000), 1.0 (0x3ff0000000000000)",
+     "offset": "0x100",
+     "property": "LandSquash",
+     "value": "1.04,1.0"
+    },
+    {
+     "encoding": "64-bit constants 1.08 (0x3ff147ae20000000), 0.95 (0x3fee666660000000)",
+     "offset": "0x110",
+     "property": "LandSquashTime",
+     "value": "1.08,0.95"
+    },
+    {
+     "encoding": "byte 1 at native 0x138; schema 0x128",
+     "offset": "0x138",
+     "property": "ShowInfo",
+     "value": "true"
+    }
+   ],
+   "provenance": "agent39_disasm"
+  },
+  {
+   "class_name": "BCS_ChobiCommand_WaitSelectGlass",
+   "ctor_va": "0x144d6def0",
+   "evidence": "capstone disassembly of shipping constructor 0x144d6def0; writes vtable 0x1478936a0",
+   "fields": [
+    {
+     "encoding": "byte 0",
+     "offset": "0x98",
+     "property": "Remove",
+     "value": "false"
+    },
+    {
+     "encoding": "null object pointer (qword 0xa0 zeroed)",
+     "offset": "0xa0",
+     "property": "PlacementHandler",
+     "value": "None"
+    },
+    {
+     "encoding": "null object pointer (qword 0xa8 zeroed)",
+     "offset": "0xa8",
+     "property": "SelectionSubsystem",
+     "value": "None"
+    },
+    {
+     "encoding": "null object pointer (qword 0xb0 zeroed)",
+     "offset": "0xb0",
+     "property": "GlassSelectInputOwner",
+     "value": "None"
+    },
+    {
+     "encoding": "empty TArray (+0xb8 data, +0xc0 count)",
+     "offset": "0xb8",
+     "property": "CandidateGlasses",
+     "value": "[]"
+    }
+   ],
+   "provenance": "agent39_disasm"
+  },
+  {
+   "class_name": "BCS_ChobiCommand_WaitCameraFade",
+   "ctor_va": "0x144d68ac0",
+   "evidence": "capstone disassembly of shipping constructor 0x144d68ac0; writes vtable 0x147891648",
+   "fields": [
+    {
+     "encoding": "float32 0x41200000",
+     "offset": "0x98",
+     "property": "MaxWaitSeconds",
+     "value": "10.0"
+    }
+   ],
+   "provenance": "agent39_disasm"
+  },
+  {
+   "class_name": "BCS_ChobiCommand_WaitFullscreenMovie",
+   "ctor_va": "0x144d8e590",
+   "evidence": "capstone disassembly of shipping constructor 0x144d8e590; writes vtable 0x147892668",
+   "fields": [
+    {
+     "encoding": "float32 0x41700000",
+     "offset": "0x98",
+     "property": "MaxWaitSeconds",
+     "value": "15.0"
+    }
+   ],
+   "provenance": "agent39_disasm"
+  },
+  {
+   "class_name": "BCS_ChobiCommand_Dialogue",
+   "ctor_va": "0x144d7bee0",
+   "evidence": "capstone disassembly of shipping constructor 0x144d7bee0; writes vtable 0x147860f98",
+   "fields": [
+    {
+     "encoding": "float32 0x00000000",
+     "offset": "0x98",
+     "property": "WaitTimeAfterFinishTextAnimation",
+     "value": "0.0"
+    },
+    {
+     "encoding": "byte 0",
+     "offset": "0x9c",
+     "property": "Auto",
+     "value": "false"
+    },
+    {
+     "encoding": "float32 0x41f00000",
+     "offset": "0xa0",
+     "property": "MaxWaitSeconds",
+     "value": "30.0"
+    },
+    {
+     "encoding": "float32 0x3f800000",
+     "offset": "0xa4",
+     "property": "TextSpeed",
+     "value": "1.0"
+    },
+    {
+     "encoding": "byte 0 (enum)",
+     "offset": "0xa8",
+     "property": "Style",
+     "value": "0"
+    },
+    {
+     "encoding": "zero-initialised instanced struct (0x14115eda0)",
+     "offset": "0xb0",
+     "property": "Voice",
+     "value": "None"
+    },
+    {
+     "encoding": "null object pointer (qword 0xc0 zeroed)",
+     "offset": "0xc0",
+     "property": "VoiceComponent",
+     "value": "None"
+    }
+   ],
+   "provenance": "agent39_disasm"
+  },
+  {
+   "class_name": "BCS_ChobiCommand_DialogueNoVoice",
+   "ctor_va": "0x144d7e720",
+   "evidence": "capstone disassembly of shipping constructor 0x144d7e720; writes vtable 0x147860f98",
+   "fields": [],
+   "provenance": "agent39_disasm"
+  },
+  {
+   "class_name": "BCS_ChobiCommand_VoiceSyncDialogue",
+   "ctor_va": "0x144d8c660",
+   "evidence": "capstone disassembly of shipping constructor 0x144d8c660; writes vtable 0x147891320",
+   "fields": [],
+   "provenance": "agent39_disasm"
+  },
+  {
+   "class_name": "BCS_ChobiCommand_ChoiceDialogue",
+   "ctor_va": "0x144d7b440",
+   "evidence": "capstone disassembly of shipping constructor 0x144d7b440; writes vtable 0x147861278",
+   "fields": [],
+   "provenance": "agent39_disasm"
+  },
+  {
+   "class_name": "BCS_ChobiCommand_AcceptDialogue",
+   "ctor_va": "0x144d7b410",
+   "evidence": "capstone disassembly of shipping constructor 0x144d7b410; writes vtable 0x147861570",
+   "fields": [],
+   "provenance": "agent39_disasm"
+  },
+  {
+   "class_name": "BCS_ChobiCommand_PlaySE",
+   "ctor_va": "0x144d64c20",
+   "evidence": "capstone disassembly of shipping constructor 0x144d64c20; writes vtable 0x1478748a0",
+   "fields": [
+    {
+     "encoding": "zero-initialised instanced struct (0x14115eda0)",
+     "offset": "0x98",
+     "property": "Sound",
+     "value": "None"
+    },
+    {
+     "encoding": "float32 0x3f800000",
+     "offset": "0xa8",
+     "property": "Volume",
+     "value": "1.0"
+    },
+    {
+     "encoding": "FName None (8 bytes; schema 0xb0)",
+     "offset": "0xac",
+     "property": "Name",
+     "value": "None"
+    },
+    {
+     "encoding": "byte 0 (schema 0xb8)",
+     "offset": "0xb4",
+     "property": "Loop",
+     "value": "false"
+    },
+    {
+     "encoding": "float32 0x00000000 (schema 0xbc)",
+     "offset": "0xb8",
+     "property": "FadeInTime",
+     "value": "0.0"
+    },
+    {
+     "encoding": "byte 0 (schema 0xc0)",
+     "offset": "0xbc",
+     "property": "bKeepAfterScriptEnd",
+     "value": "false"
+    }
+   ],
+   "provenance": "agent39_disasm"
+  },
+  {
+   "class_name": "BCS_ChobiCommand_StopSE",
+   "ctor_va": "0x144d657d0",
+   "evidence": "capstone disassembly of shipping constructor 0x144d657d0; writes vtable 0x147890658",
+   "fields": [
+    {
+     "encoding": "FName None (qword zeroed)",
+     "offset": "0x98",
+     "property": "Name",
+     "value": "None"
+    },
+    {
+     "encoding": "float32 0x3f000000",
+     "offset": "0xa0",
+     "property": "FadeOutTime",
+     "value": "0.5"
+    }
+   ],
+   "provenance": "agent39_disasm"
+  },
+  {
+   "class_name": "BCS_ChobiCommand_PlayBGM",
+   "ctor_va": "0x144d646d0",
+   "evidence": "exe ctor disassembly; writes vtable 0x147872510",
+   "fields": [
+    {
+     "encoding": "float32 0x3f800000",
+     "offset": "0xa8",
+     "property": "FadeInTime",
+     "value": "1.0"
+    },
+    {
+     "encoding": "float32 0x3f800000",
+     "offset": "0xac",
+     "property": "FadeOutTime",
+     "value": "1.0"
+    },
+    {
+     "encoding": "byte 0",
+     "offset": "0xb0",
+     "property": "bKeepAfterScriptEnd",
+     "value": "false"
+    }
+   ],
+   "provenance": "p09"
+  },
+  {
+   "class_name": "BCS_ChobiCommand_StopBGM",
+   "ctor_va": "0x144d65760",
+   "evidence": "capstone disassembly of shipping constructor 0x144d65760; writes vtable 0x14788f2f8",
+   "fields": [
+    {
+     "encoding": "float32 0x3f800000",
+     "offset": "0x98",
+     "property": "FadeOutTime",
+     "value": "1.0"
+    }
+   ],
+   "provenance": "agent39_disasm"
+  },
+  {
+   "class_name": "BCS_ChobiCommand_SetBGMVolume",
+   "ctor_va": "0x144d65230",
+   "evidence": "capstone disassembly of shipping constructor 0x144d65230; writes vtable 0x14787b1f8",
+   "fields": [
+    {
+     "encoding": "float32 0x3f800000",
+     "offset": "0x98",
+     "property": "Volume",
+     "value": "1.0"
+    },
+    {
+     "encoding": "float32 0x3f000000",
+     "offset": "0x9c",
+     "property": "Duration",
+     "value": "0.5"
+    },
+    {
+     "encoding": "byte 0",
+     "offset": "0xa0",
+     "property": "Wait",
+     "value": "false"
+    }
+   ],
+   "provenance": "agent39_disasm"
+  },
+  {
+   "class_name": "BCS_ChobiCommand_PlayFamAnim",
+   "ctor_va": "0x144d6a120",
+   "evidence": "capstone disassembly of shipping constructor 0x144d6a120; writes vtable 0x147872b68",
+   "fields": [
+    {
+     "encoding": "zero-initialised instanced struct (0x14115eda0)",
+     "offset": "0x98",
+     "property": "Anim",
+     "value": "None"
+    },
+    {
+     "encoding": "byte 1",
+     "offset": "0xa8",
+     "property": "Wait",
+     "value": "true"
+    },
+    {
+     "encoding": "float32 0x41f00000",
+     "offset": "0xac",
+     "property": "MaxWaitSeconds",
+     "value": "30.0"
+    },
+    {
+     "encoding": "float32 0x00000000",
+     "offset": "0xb0",
+     "property": "HoldFirstFrame",
+     "value": "0.0"
+    },
+    {
+     "encoding": "null object pointer (qword 0xb8 zeroed)",
+     "offset": "0xb8",
+     "property": "AnimationProxy",
+     "value": "None"
+    }
+   ],
+   "provenance": "agent39_disasm"
+  },
+  {
+   "class_name": "BCS_ChobiCommand_PlayFamAnimNoVoice",
+   "ctor_va": "0x144d6b7c0",
+   "evidence": "capstone disassembly of shipping constructor 0x144d6b7c0; writes vtable 0x147872ec0",
+   "fields": [
+    {
+     "encoding": "byte 0",
+     "offset": "0xc8",
+     "property": "NoAnimationObjects",
+     "value": "false"
+    },
+    {
+     "encoding": "zero-initialised instanced struct (0x14115eda0)",
+     "offset": "0xd0",
+     "property": "PlayerAnim",
+     "value": "None"
+    },
+    {
+     "encoding": "int32 0",
+     "offset": "0xe0",
+     "property": "PlayerAnimMaxFrame",
+     "value": "0"
+    },
+    {
+     "encoding": "byte 1 (word 0xe4=0x0001)",
+     "offset": "0xe4",
+     "property": "PlayerAnimAutoRemove",
+     "value": "true"
+    },
+    {
+     "encoding": "byte 0",
+     "offset": "0xe5",
+     "property": "CameraOffsetOnPlay",
+     "value": "false"
+    },
+    {
+     "encoding": "zeroed 16-byte struct (0x14862d270, 16 zero bytes)",
+     "offset": "0xe8",
+     "property": "CameraOffset",
+     "value": "zeroed"
+    },
+    {
+     "encoding": "zero-initialised struct (0x14862d280 zero, 0x14115eda0 at +0x100, word 0x110=0)",
+     "offset": "0xf8",
+     "property": "Script",
+     "value": "None"
+    }
+   ],
+   "provenance": "agent39_disasm"
+  },
+  {
+   "class_name": "BCS_ChobiCommand_PlayFamAnimKeepCamera",
+   "ctor_va": "0x144d6a900",
+   "evidence": "capstone disassembly of shipping constructor 0x144d6a900; writes vtable 0x1478731b8",
+   "fields": [],
+   "provenance": "agent39_disasm"
+  },
+  {
+   "class_name": "BCS_ChobiCommand_PlaySearchFamAnim",
+   "ctor_va": "0x144d6c510",
+   "evidence": "capstone disassembly of shipping constructor 0x144d6c510; writes vtable 0x147874bb8",
+   "fields": [],
+   "provenance": "agent39_disasm"
+  },
+  {
+   "class_name": "BCS_ChobiCommand_FadeIn",
+   "ctor_va": "0x144d65ed0",
+   "evidence": "exe ctor disassembly; writes vtable 0x147864cf8",
+   "fields": [
+    {
+     "encoding": "float32 0x3f800000",
+     "offset": "0x98",
+     "property": "Duration",
+     "value": "1.0"
+    },
+    {
+     "encoding": "byte 1",
+     "offset": "0x9c",
+     "property": "Wait",
+     "value": "true"
+    }
+   ],
+   "provenance": "p09"
+  },
+  {
+   "class_name": "BCS_ChobiCommand_FadeOut",
+   "ctor_va": "0x144d661b0",
+   "evidence": "exe ctor disassembly; writes vtable 0x147865010",
+   "fields": [
+    {
+     "encoding": "float32 0x3f800000",
+     "offset": "0x98",
+     "property": "Duration",
+     "value": "1.0"
+    },
+    {
+     "encoding": "dword 0xff000000 copied from 0x146945604 (opaque black)",
+     "offset": "0x9c",
+     "property": "Color",
+     "value": "4278190080"
+    },
+    {
+     "encoding": "byte 1",
+     "offset": "0xa0",
+     "property": "Wait",
+     "value": "true"
+    }
+   ],
+   "provenance": "p09"
+  },
+  {
+   "class_name": "BCS_ChobiCommand_StartMainGame",
+   "ctor_va": "0x144d74a60",
+   "evidence": "capstone disassembly of shipping constructor 0x144d74a60; writes vtable 0x14788ec98",
+   "fields": [
+    {
+     "encoding": "byte 0",
+     "offset": "0x98",
+     "property": "EventScene",
+     "value": "false"
+    }
+   ],
+   "provenance": "agent39_disasm"
+  },
+  {
+   "class_name": "BCS_ChobiCommand_StartSearchMode",
+   "ctor_va": "0x144d74ad0",
+   "evidence": "capstone disassembly of shipping constructor 0x144d74ad0; writes vtable 0x14788efc0",
+   "fields": [
+    {
+     "encoding": "byte 1",
+     "offset": "0x98",
+     "property": "Win",
+     "value": "true"
+    },
+    {
+     "encoding": "byte 0",
+     "offset": "0x99",
+     "property": "EventScene",
+     "value": "false"
+    }
+   ],
+   "provenance": "agent39_disasm"
+  }
+ ],
+ "evidence_refs": [
+  {
+   "name": "bcs_arm_wait_timer",
+   "summary": "Clears completion byte +0x90, cancels old timer, if maxWait>0 and world valid binds weak world+0x88 and timer handle+0x80.",
+   "va": "0x144d563d0"
+  },
+  {
+   "name": "bcs_cancel_wait_timer",
+   "summary": "Cancels timer handle +0x80 when present and clears weak timer world/owner storage.",
+   "va": "0x144d56560"
+  },
+  {
+   "name": "bcs_complete_wait",
+   "summary": "First call sets completion byte +0x90, cancels timer and tail-calls 0x144486980; later calls only cancel.",
+   "va": "0x144d56700"
+  },
+  {
+   "name": "bcs_command_context",
+   "summary": "Tail-jump to 0x144d616a0 command context lookup.",
+   "va": "0x144d56740"
+  },
+  {
+   "name": "bcs_wait_skip_requested",
+   "summary": "Returns command context != null && byte[ctx+0x135] != 0.",
+   "va": "0x144d56750"
+  },
+  {
+   "name": "WaitChoice_Reset",
+   "summary": "WaitChoice reset helper invoked at handler entry and cleanup branches.",
+   "va": "0x144d8c7b0"
+  },
+  {
+   "name": "WaitConfirm_Reset",
+   "summary": "WaitConfirm reset helper.",
+   "va": "0x144d8d4a0"
+  },
+  {
+   "name": "Dialogue_Reset",
+   "summary": "Dialogue reset helper called with tag 'R'; 'N'/'F' used on failure/finish paths.",
+   "va": "0x144d7c2a0"
+  },
+  {
+   "name": "PlayFamAnim_Reset",
+   "summary": "PlayFamAnim handler reset helper.",
+   "va": "0x144d6a1e0"
+  },
+  {
+   "name": "WaitPickKeyItems_Reset",
+   "summary": "WaitPickKeyItems reset helper.",
+   "va": "0x144d77540"
+  },
+  {
+   "name": "WaitSelectGlass_Reset",
+   "summary": "WaitSelectGlass reset helper.",
+   "va": "0x144d6df80"
+  },
+  {
+   "name": "WaitMovieTime_Reset",
+   "summary": "WaitMovieTime reset helper.",
+   "va": "0x144d8e920"
+  },
+  {
+   "name": "color_non_black",
+   "summary": "Returns true when any RGB byte (bits 0..23) of packed color is non-zero; alpha ignored.",
+   "va": "0x144d5d300"
+  },
+  {
+   "name": "fade_object_valid",
+   "summary": "Returns [fade_object+0x48] != 0.",
+   "va": "0x144d5d1f0"
+  },
+  {
+   "name": "opaque_black_constant",
+   "summary": "Packed dword 0xff000000 copied by FadeOut constructor.",
+   "va": "0x146945604"
+  },
+  {
+   "name": "movie_tick_to_seconds",
+   "summary": "Float64 constant 1e-7 used to convert WaitMovieTime ticks to seconds.",
+   "va": "0x1469262f8"
+  },
+  {
+   "name": "camera_offset_zero_constants",
+   "summary": "PlayFamAnimNoVoice constructor copies 16 zero bytes to +0xe8 and 8 zero bytes to +0xf8.",
+   "va": "0x14862d270"
+  },
+  {
+   "name": "instanced_struct_empty_init",
+   "summary": "Empty instanced-struct initializer used by several constructors.",
+   "va": "0x14115eda0"
+  },
+  {
+   "name": "ChoiceDialogue_Execute",
+   "summary": "Shared ChoiceDialogue/AcceptDialogue handler acquiring target then tail-jumping to Dialogue.",
+   "va": "0x144d7b470"
+  },
+  {
+   "name": "Dialogue_Execute",
+   "summary": "Shared Dialogue/DialogueNoVoice/VoiceSyncDialogue handler.",
+   "va": "0x144d7c790"
+  },
+  {
+   "name": "WaitChoice_Execute",
+   "summary": "Shared WaitChoice/WaitChoiceWithHelp handler.",
+   "va": "0x144d8cbb0"
+  },
+  {
+   "name": "PlayFamAnim_Execute",
+   "summary": "Shared PlayFamAnim/PlayFamAnimNoVoice/PlayFamAnimKeepCamera handler.",
+   "va": "0x144d6a3b0"
+  },
+  {
+   "name": "PlaySearchFamAnim_Execute",
+   "summary": "Prechecks search-anim subsystem then tail-jumps to 0x144d6a3b0.",
+   "va": "0x144d6c540"
+  }
+ ],
+ "handler_vector_counts_by_handler": {
+  "AcceptDialogue": 1,
+  "ChoiceDialogue": 5,
+  "Dialogue": 8,
+  "DialogueNoVoice": 1,
+  "FadeIn": 8,
+  "FadeOut": 9,
+  "PlayBGM": 5,
+  "PlayFamAnim": 6,
+  "PlayFamAnimKeepCamera": 1,
+  "PlayFamAnimNoVoice": 1,
+  "PlaySE": 7,
+  "PlaySearchFamAnim": 4,
+  "SetBGMVolume": 5,
+  "StartMainGame": 2,
+  "StartSearchMode": 2,
+  "StopBGM": 2,
+  "StopSE": 2,
+  "VoiceSyncDialogue": 1,
+  "WaitCameraFade": 6,
+  "WaitChoice": 11,
+  "WaitChoiceWithHelp": 1,
+  "WaitConfirm": 9,
+  "WaitEvent": 5,
+  "WaitFullscreenMovie": 4,
+  "WaitMovieTime": 7,
+  "WaitNext": 5,
+  "WaitPickKeyItems": 6,
+  "WaitScriptTime": 3,
+  "WaitSelectGlass": 8
+ },
+ "handlers": [
+  {
+   "callbacks": [
+    "sub_144d759c0",
+    "sub_144d74ec0"
+   ],
+   "category": "wait",
+   "class_name": "BCS_ChobiCommand_WaitNext",
+   "class_size": 256,
+   "ctor_va": "0x144d754a0",
+   "decoded_exports": 34,
+   "event_kind": "wait_next",
+   "evidence": "exe handler 0x144d75640 size 888, ctor 0x144d754a0, vtable 0x147892cc8, slot84 0x147892f68; p09 contract + agent-39 capstone disassembly",
+   "execute_size": 888,
+   "execute_va": "0x144d75640",
+   "fully_reversed": true,
+   "group": "wait",
+   "handler_note": "Resets R, rejects skip, validates ctx/world/widget, subscribes W delegate, requires 32-byte payload dword at +0xa8, resolves target at +0xf0, arms wait max 0.0f and returns true; failure paths return false.",
+   "in_schema": true,
+   "parent_class": "BCS_ChobiCommand",
+   "return_contract": "void_or_unspecified",
+   "return_contract_code": "void",
+   "schema_fields": [
+    {
+     "inherited": true,
+     "name": "RequiredContextClass",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "ClassProperty"
+    },
+    {
+     "inherited": true,
+     "name": "ActiveInstance",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "WeakObjectProperty"
+    },
+    {
+     "inherited": true,
+     "name": "TimerWorld",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "WeakObjectProperty"
+    }
+   ],
+   "shared_handler_group": "",
+   "shared_with": [],
+   "short_name": "WaitNext",
+   "slot84_offset": "0x2a0",
+   "slot84_va": "0x147892f68",
+   "vtable_va": "0x147892cc8"
+  },
+  {
+   "callbacks": [
+    "sub_144d8d160"
+   ],
+   "category": "wait",
+   "class_name": "BCS_ChobiCommand_WaitConfirm",
+   "class_size": 256,
+   "ctor_va": "0x144d8d320",
+   "decoded_exports": 1,
+   "event_kind": "wait_confirm",
+   "evidence": "exe handler 0x144d8d600 size 2615, ctor 0x144d8d320, vtable 0x147892018, slot84 0x1478922b8; p09 contract + agent-39 capstone disassembly",
+   "execute_size": 2615,
+   "execute_va": "0x144d8d600",
+   "fully_reversed": false,
+   "group": "wait",
+   "handler_note": "Top-level tree recovered (reset, ctx/world/ActiveDialog class checks, widget flag, delegate bind, wait arm 0.0f, confirm/cancel/timer branches); nested dialog-widget cleanup helper internals are only partially modeled.",
+   "in_schema": true,
+   "parent_class": "BCS_ChobiCommand",
+   "return_contract": "returns_true_and_false",
+   "return_contract_code": "truefalse",
+   "schema_fields": [
+    {
+     "inherited": false,
+     "name": "Message",
+     "native_offset": "0x98",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0x98",
+     "type": "TextProperty"
+    },
+    {
+     "inherited": false,
+     "name": "Widget",
+     "native_offset": "0xa8",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xa8",
+     "type": "StructProperty(InstancedStruct)"
+    },
+    {
+     "inherited": false,
+     "name": "ActiveDialog",
+     "native_offset": "0xb8",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xb8",
+     "type": "ObjectProperty"
+    },
+    {
+     "inherited": true,
+     "name": "RequiredContextClass",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "ClassProperty"
+    },
+    {
+     "inherited": true,
+     "name": "ActiveInstance",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "WeakObjectProperty"
+    },
+    {
+     "inherited": true,
+     "name": "TimerWorld",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "WeakObjectProperty"
+    }
+   ],
+   "shared_handler_group": "",
+   "shared_with": [],
+   "short_name": "WaitConfirm",
+   "slot84_offset": "0x2a0",
+   "slot84_va": "0x1478922b8",
+   "vtable_va": "0x147892018"
+  },
+  {
+   "callbacks": [
+    "sub_144d5c070"
+   ],
+   "category": "wait",
+   "class_name": "BCS_ChobiCommand_WaitChoice",
+   "class_size": 232,
+   "ctor_va": "0x144d8c690",
+   "decoded_exports": 22,
+   "event_kind": "wait_choice",
+   "evidence": "exe handler 0x144d8cbb0 size 822, ctor 0x144d8c690, vtable 0x147891970, slot84 0x147891c10; p09 contract + agent-39 capstone disassembly",
+   "execute_size": 822,
+   "execute_va": "0x144d8cbb0",
+   "fully_reversed": true,
+   "group": "wait",
+   "handler_note": "Resets, checks ctx/world/choices, optionally selects skip or default choice index, resolves widget class, binds choice delegate, arms MaxWaitSeconds timer, invokes virtual +0x2f8 and branches on selected/canceled/timer/widget-result/owner notify.",
+   "in_schema": true,
+   "parent_class": "BCS_ChobiCommand",
+   "return_contract": "returns_true_and_false",
+   "return_contract_code": "truefalse",
+   "schema_fields": [
+    {
+     "inherited": false,
+     "name": "Choices",
+     "native_offset": "0x98",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0x98",
+     "type": "ArrayProperty<TextProperty>"
+    },
+    {
+     "inherited": false,
+     "name": "Widget",
+     "native_offset": "0xa8",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xa8",
+     "type": "StructProperty(InstancedStruct)"
+    },
+    {
+     "inherited": false,
+     "name": "MaxWaitSeconds",
+     "native_offset": "0xb8",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xb8",
+     "type": "FloatProperty"
+    },
+    {
+     "inherited": false,
+     "name": "ActiveWidget",
+     "native_offset": "0xc0",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xc0",
+     "type": "ObjectProperty"
+    },
+    {
+     "inherited": true,
+     "name": "RequiredContextClass",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "ClassProperty"
+    },
+    {
+     "inherited": true,
+     "name": "ActiveInstance",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "WeakObjectProperty"
+    },
+    {
+     "inherited": true,
+     "name": "TimerWorld",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "WeakObjectProperty"
+    }
+   ],
+   "shared_handler_group": "WaitChoice",
+   "shared_with": [
+    "BCS_ChobiCommand_WaitChoiceWithHelp"
+   ],
+   "short_name": "WaitChoice",
+   "slot84_offset": "0x2a0",
+   "slot84_va": "0x147891c10",
+   "vtable_va": "0x147891970"
+  },
+  {
+   "callbacks": [
+    "sub_144d5c070"
+   ],
+   "category": "wait",
+   "class_name": "BCS_ChobiCommand_WaitChoiceWithHelp",
+   "class_size": 248,
+   "ctor_va": "0x144d8d0c0",
+   "decoded_exports": 11,
+   "event_kind": "wait_choice",
+   "evidence": "exe handler 0x144d8cbb0 size 822, ctor 0x144d8d0c0, vtable 0x147891cc0, slot84 0x147891f60; p09 contract + agent-39 capstone disassembly",
+   "execute_size": 822,
+   "execute_va": "0x144d8cbb0",
+   "fully_reversed": true,
+   "group": "wait",
+   "handler_note": "Shares Execute 0x144d8cbb0 with WaitChoice; adds schema Help array at 0xe8; constructor chains WaitChoice and zeroes Help storage.",
+   "in_schema": true,
+   "parent_class": "BCS_ChobiCommand_WaitChoice",
+   "return_contract": "returns_true_and_false",
+   "return_contract_code": "truefalse",
+   "schema_fields": [
+    {
+     "inherited": false,
+     "name": "Help",
+     "native_offset": "0xe8",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xe8",
+     "type": "ArrayProperty<EnumProperty<ByteProperty>>"
+    },
+    {
+     "inherited": true,
+     "name": "Choices",
+     "native_offset": "0x98",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0x98",
+     "type": "ArrayProperty<TextProperty>"
+    },
+    {
+     "inherited": true,
+     "name": "Widget",
+     "native_offset": "0xa8",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xa8",
+     "type": "StructProperty(InstancedStruct)"
+    },
+    {
+     "inherited": true,
+     "name": "MaxWaitSeconds",
+     "native_offset": "0xb8",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xb8",
+     "type": "FloatProperty"
+    },
+    {
+     "inherited": true,
+     "name": "ActiveWidget",
+     "native_offset": "0xc0",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xc0",
+     "type": "ObjectProperty"
+    },
+    {
+     "inherited": true,
+     "name": "RequiredContextClass",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "ClassProperty"
+    },
+    {
+     "inherited": true,
+     "name": "ActiveInstance",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "WeakObjectProperty"
+    },
+    {
+     "inherited": true,
+     "name": "TimerWorld",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "WeakObjectProperty"
+    }
+   ],
+   "shared_handler_group": "WaitChoice",
+   "shared_with": [
+    "BCS_ChobiCommand_WaitChoice"
+   ],
+   "short_name": "WaitChoiceWithHelp",
+   "slot84_offset": "0x2a0",
+   "slot84_va": "0x147891f60",
+   "vtable_va": "0x147891cc0"
+  },
+  {
+   "callbacks": [],
+   "category": "wait",
+   "class_name": "BCS_ChobiCommand_WaitEvent",
+   "class_size": 208,
+   "ctor_va": "0x144d74d60",
+   "decoded_exports": 1,
+   "event_kind": "wait_event",
+   "evidence": "exe handler 0x144d75010 size 881, ctor 0x144d74d60, vtable 0x147892340, slot84 0x1478925e0; p09 contract + agent-39 capstone disassembly",
+   "execute_size": 881,
+   "execute_va": "0x144d75010",
+   "fully_reversed": true,
+   "group": "wait",
+   "handler_note": "Requires context and Tag, requires event object (vtable +0x2e8), subscribes delegate, requires event flag dword +0xb8, sets byte +0xc8, arms timer with native MaxWaitSeconds at +0xa0 and returns true; earlier failures return false.",
+   "in_schema": true,
+   "parent_class": "BCS_ChobiCommand",
+   "return_contract": "void_or_unspecified",
+   "return_contract_code": "void",
+   "schema_fields": [
+    {
+     "inherited": false,
+     "name": "Tag",
+     "native_offset": "0x98",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0x98",
+     "type": "StructProperty(GameplayTag)"
+    },
+    {
+     "inherited": false,
+     "name": "MaxWaitSeconds",
+     "native_offset": "0xa0",
+     "note": "Execute reads float MaxWaitSeconds at cmd+0xa0; schema places it at 0xa8.",
+     "offset_conflict": true,
+     "schema_offset": "0xa8",
+     "type": "FloatProperty"
+    },
+    {
+     "inherited": true,
+     "name": "RequiredContextClass",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "ClassProperty"
+    },
+    {
+     "inherited": true,
+     "name": "ActiveInstance",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "WeakObjectProperty"
+    },
+    {
+     "inherited": true,
+     "name": "TimerWorld",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "WeakObjectProperty"
+    }
+   ],
+   "shared_handler_group": "",
+   "shared_with": [],
+   "short_name": "WaitEvent",
+   "slot84_offset": "0x2a0",
+   "slot84_va": "0x1478925e0",
+   "vtable_va": "0x147892340"
+  },
+  {
+   "callbacks": [],
+   "category": "wait",
+   "class_name": "BCS_ChobiCommand_WaitScriptTime",
+   "class_size": 160,
+   "ctor_va": "0x144d7a700",
+   "decoded_exports": 12,
+   "event_kind": "wait_script_time",
+   "evidence": "exe handler 0x144d7a730 size 131, ctor 0x144d7a700, vtable 0x147893378, slot84 0x147893618; p09 contract + agent-39 capstone disassembly",
+   "execute_size": 131,
+   "execute_va": "0x144d7a730",
+   "fully_reversed": true,
+   "group": "wait",
+   "handler_note": "Returns (float)(Seconds@0x98 - (world+0x858 - (double)context+0x12c)) > 0.0f after ctx/world guard; notifies 0x144486710 on the true branch.",
+   "in_schema": true,
+   "parent_class": "BCS_ChobiCommand",
+   "return_contract": "returns_true_and_false",
+   "return_contract_code": "truefalse",
+   "schema_fields": [
+    {
+     "inherited": false,
+     "name": "Seconds",
+     "native_offset": "0x98",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0x98",
+     "type": "FloatProperty"
+    },
+    {
+     "inherited": true,
+     "name": "RequiredContextClass",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "ClassProperty"
+    },
+    {
+     "inherited": true,
+     "name": "ActiveInstance",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "WeakObjectProperty"
+    },
+    {
+     "inherited": true,
+     "name": "TimerWorld",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "WeakObjectProperty"
+    }
+   ],
+   "shared_handler_group": "",
+   "shared_with": [],
+   "short_name": "WaitScriptTime",
+   "slot84_offset": "0x2a0",
+   "slot84_va": "0x147893618",
+   "vtable_va": "0x147893378"
+  },
+  {
+   "callbacks": [
+    "sub_144d8ec40"
+   ],
+   "category": "wait",
+   "class_name": "BCS_ChobiCommand_WaitMovieTime",
+   "class_size": 192,
+   "ctor_va": "0x144d8e8b0",
+   "decoded_exports": 2,
+   "event_kind": "wait_movie_time",
+   "evidence": "exe handler 0x144d8e9c0 size 600, ctor 0x144d8e8b0, vtable 0x1478929a0, slot84 0x147892c40; p09 contract + agent-39 capstone disassembly",
+   "execute_size": 600,
+   "execute_va": "0x144d8e9c0",
+   "fully_reversed": true,
+   "group": "wait",
+   "handler_note": "Resets and cancels old timer, rejects skip, validates movie object/player/ticking, rejects elapsed ticks*1e-7 >= Seconds, requires world, arms MaxWaitSeconds timer and binds timer delegate.",
+   "in_schema": true,
+   "parent_class": "BCS_ChobiCommand",
+   "return_contract": "returns_true_and_false",
+   "return_contract_code": "truefalse",
+   "schema_fields": [
+    {
+     "inherited": false,
+     "name": "Seconds",
+     "native_offset": "0x98",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0x98",
+     "type": "FloatProperty"
+    },
+    {
+     "inherited": false,
+     "name": "MaxWaitSeconds",
+     "native_offset": "0x9c",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0x9c",
+     "type": "FloatProperty"
+    },
+    {
+     "inherited": true,
+     "name": "RequiredContextClass",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "ClassProperty"
+    },
+    {
+     "inherited": true,
+     "name": "ActiveInstance",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "WeakObjectProperty"
+    },
+    {
+     "inherited": true,
+     "name": "TimerWorld",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "WeakObjectProperty"
+    }
+   ],
+   "shared_handler_group": "",
+   "shared_with": [],
+   "short_name": "WaitMovieTime",
+   "slot84_offset": "0x2a0",
+   "slot84_va": "0x147892c40",
+   "vtable_va": "0x1478929a0"
+  },
+  {
+   "callbacks": [
+    "sub_144d78790"
+   ],
+   "category": "wait",
+   "class_name": "BCS_ChobiCommand_WaitPickKeyItems",
+   "class_size": 440,
+   "ctor_va": "0x144d76870",
+   "decoded_exports": 2,
+   "event_kind": "wait_pick_key_items",
+   "evidence": "exe handler 0x144d77b90 size 2895, ctor 0x144d76870, vtable 0x147892fe8, slot84 0x147893288; p09 contract + agent-39 capstone disassembly",
+   "execute_size": 2895,
+   "execute_va": "0x144d77b90",
+   "fully_reversed": false,
+   "group": "wait",
+   "handler_note": "Top-level reset/world/selection-subsystem/item-resolution branches recovered; item-entry animation/selection subobject internals and shifted native layout above 0xd0 are only partially modeled.",
+   "in_schema": true,
+   "parent_class": "BCS_ChobiCommand",
+   "return_contract": "void_or_unspecified",
+   "return_contract_code": "void",
+   "schema_fields": [
+    {
+     "inherited": false,
+     "name": "Items",
+     "native_offset": "0x98",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0x98",
+     "type": "ArrayProperty<StructProperty(BCS_ChobiPickKeyItemEntry)>"
+    },
+    {
+     "inherited": false,
+     "name": "MoveTime",
+     "native_offset": "0xa8",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xa8",
+     "type": "FloatProperty"
+    },
+    {
+     "inherited": false,
+     "name": "HoverScale",
+     "native_offset": "0xac",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xac",
+     "type": "FloatProperty"
+    },
+    {
+     "inherited": false,
+     "name": "AppearTime",
+     "native_offset": "0xb0",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xb0",
+     "type": "FloatProperty"
+    },
+    {
+     "inherited": false,
+     "name": "AppearOffset",
+     "native_offset": "0xb8",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xb8",
+     "type": "StructProperty(Vector)"
+    },
+    {
+     "inherited": false,
+     "name": "AppearStartScale",
+     "native_offset": "0xc8",
+     "note": "0.0f at 0xc8; high dword 0xcc holds hidden float -2.5f.",
+     "offset_conflict": false,
+     "schema_offset": "0xc8",
+     "type": "FloatProperty"
+    },
+    {
+     "inherited": false,
+     "name": "AppearFadeParameter",
+     "native_offset": "0xd4",
+     "note": "Constructor writes FName 'O' at 0xd4; schema says 0xd0; extra float 1.0f is written at 0xd0.",
+     "offset_conflict": true,
+     "schema_offset": "0xd0",
+     "type": "NameProperty"
+    },
+    {
+     "inherited": false,
+     "name": "AppearInterval",
+     "native_offset": "0xdc",
+     "note": "Constructor writes float 0.15f at 0xdc; schema says 0xd8.",
+     "offset_conflict": true,
+     "schema_offset": "0xd8",
+     "type": "FloatProperty"
+    },
+    {
+     "inherited": false,
+     "name": "AppearStyle",
+     "native_offset": "0xdc",
+     "note": "Schema offset 0xdc overlaps the float 0.15f written by the constructor; native enum value not established.",
+     "offset_conflict": true,
+     "schema_offset": "0xdc",
+     "type": "EnumProperty<ByteProperty>"
+    },
+    {
+     "inherited": false,
+     "name": "DropHeight",
+     "native_offset": "0xe0",
+     "note": "Constructor writes byte 0 at 0xe0; full float width not established.",
+     "offset_conflict": false,
+     "schema_offset": "0xe0",
+     "type": "FloatProperty"
+    },
+    {
+     "inherited": false,
+     "name": "DropHoldTime",
+     "native_offset": "0xe4",
+     "note": "float 8.2f at 0xe4.",
+     "offset_conflict": false,
+     "schema_offset": "0xe4",
+     "type": "FloatProperty"
+    },
+    {
+     "inherited": false,
+     "name": "DropTime",
+     "native_offset": "0xe8",
+     "note": "float 1/12 (0x3daaaaab) at 0xe8; hidden float 0.0f at 0xec.",
+     "offset_conflict": false,
+     "schema_offset": "0xe8",
+     "type": "FloatProperty"
+    },
+    {
+     "inherited": false,
+     "name": "DropStretch",
+     "native_offset": "0xf0",
+     "note": "64-bit constants 1.0 (0xf0) and 0.88 (0xf8).",
+     "offset_conflict": false,
+     "schema_offset": "0xf0",
+     "type": "StructProperty(Vector)"
+    },
+    {
+     "inherited": false,
+     "name": "LandSquash",
+     "native_offset": "0x100",
+     "note": "64-bit constants 1.04 (0x100) and 1.0 (0x108).",
+     "offset_conflict": false,
+     "schema_offset": "0x100",
+     "type": "StructProperty(Vector)"
+    },
+    {
+     "inherited": false,
+     "name": "LandSquashTime",
+     "native_offset": "0x110",
+     "note": "64-bit constants 1.08 (0x110) and 0.95 (0x118).",
+     "offset_conflict": false,
+     "schema_offset": "0x110",
+     "type": "FloatProperty"
+    },
+    {
+     "inherited": false,
+     "name": "DropSE",
+     "native_offset": "0x118",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0x118",
+     "type": "StructProperty(InstancedStruct)"
+    },
+    {
+     "inherited": false,
+     "name": "ShowInfo",
+     "native_offset": "0x138",
+     "note": "Constructor writes byte 1 at native 0x138; schema places ShowInfo at 0x128 (which receives 0x14115eda0 in the constructor).",
+     "offset_conflict": true,
+     "schema_offset": "0x128",
+     "type": "BoolProperty"
+    },
+    {
+     "inherited": false,
+     "name": "PickSE",
+     "native_offset": "0x130",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0x130",
+     "type": "StructProperty(InstancedStruct)"
+    },
+    {
+     "inherited": false,
+     "name": "SelectionSubsystem",
+     "native_offset": "0x140",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0x140",
+     "type": "ObjectProperty"
+    },
+    {
+     "inherited": false,
+     "name": "ResolvedPickSE",
+     "native_offset": "0x148",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0x148",
+     "type": "ObjectProperty"
+    },
+    {
+     "inherited": false,
+     "name": "ResolvedDropSE",
+     "native_offset": "0x150",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0x150",
+     "type": "ObjectProperty"
+    },
+    {
+     "inherited": false,
+     "name": "KeyInfoWidget",
+     "native_offset": "0x158",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0x158",
+     "type": "ObjectProperty"
+    },
+    {
+     "inherited": true,
+     "name": "RequiredContextClass",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "ClassProperty"
+    },
+    {
+     "inherited": true,
+     "name": "ActiveInstance",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "WeakObjectProperty"
+    },
+    {
+     "inherited": true,
+     "name": "TimerWorld",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "WeakObjectProperty"
+    }
+   ],
+   "shared_handler_group": "",
+   "shared_with": [],
+   "short_name": "WaitPickKeyItems",
+   "slot84_offset": "0x2a0",
+   "slot84_va": "0x147893288",
+   "vtable_va": "0x147892fe8"
+  },
+  {
+   "callbacks": [],
+   "category": "wait",
+   "class_name": "BCS_ChobiCommand_WaitSelectGlass",
+   "class_size": 208,
+   "ctor_va": "0x144d6def0",
+   "decoded_exports": 4,
+   "event_kind": "wait_select_glass",
+   "evidence": "exe handler 0x144d6e4e0 size 1662, ctor 0x144d6def0, vtable 0x1478936a0, slot84 0x147893940; p09 contract + agent-39 capstone disassembly",
+   "execute_size": 1662,
+   "execute_va": "0x144d6e4e0",
+   "fully_reversed": false,
+   "group": "wait",
+   "handler_note": "Top-level reset/ctx/subsystem/PlacementHandler class checks, arm wait, candidate-list and selection invocation branches recovered; selection subsystem internals are partially modeled.",
+   "in_schema": true,
+   "parent_class": "BCS_ChobiCommand",
+   "return_contract": "returns_true_and_false",
+   "return_contract_code": "truefalse",
+   "schema_fields": [
+    {
+     "inherited": false,
+     "name": "Remove",
+     "native_offset": "0x98",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0x98",
+     "type": "BoolProperty"
+    },
+    {
+     "inherited": false,
+     "name": "PlacementHandler",
+     "native_offset": "0xa0",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xa0",
+     "type": "ObjectProperty"
+    },
+    {
+     "inherited": false,
+     "name": "SelectionSubsystem",
+     "native_offset": "0xa8",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xa8",
+     "type": "ObjectProperty"
+    },
+    {
+     "inherited": false,
+     "name": "GlassSelectInputOwner",
+     "native_offset": "0xb0",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xb0",
+     "type": "ObjectProperty"
+    },
+    {
+     "inherited": false,
+     "name": "CandidateGlasses",
+     "native_offset": "0xb8",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xb8",
+     "type": "ArrayProperty<ObjectProperty>"
+    },
+    {
+     "inherited": true,
+     "name": "RequiredContextClass",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "ClassProperty"
+    },
+    {
+     "inherited": true,
+     "name": "ActiveInstance",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "WeakObjectProperty"
+    },
+    {
+     "inherited": true,
+     "name": "TimerWorld",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "WeakObjectProperty"
+    }
+   ],
+   "shared_handler_group": "",
+   "shared_with": [],
+   "short_name": "WaitSelectGlass",
+   "slot84_offset": "0x2a0",
+   "slot84_va": "0x147893940",
+   "vtable_va": "0x1478936a0"
+  },
+  {
+   "callbacks": [
+    "sub_144d68de0"
+   ],
+   "category": "wait",
+   "class_name": "BCS_ChobiCommand_WaitCameraFade",
+   "class_size": 184,
+   "ctor_va": "0x144d68ac0",
+   "decoded_exports": 3,
+   "event_kind": "wait_camera_fade",
+   "evidence": "exe handler 0x144d68bc0 size 511, ctor 0x144d68ac0, vtable 0x147891648, slot84 0x1478918e8; p09 contract + agent-39 capstone disassembly",
+   "execute_size": 511,
+   "execute_va": "0x144d68bc0",
+   "fully_reversed": true,
+   "group": "wait",
+   "handler_note": "Requires viewport, rejects skip, requires fade-layer flag &8 and active fade value >0, arms MaxWaitSeconds timer; world-null path completes wait immediately, otherwise binds timer delegate and returns true.",
+   "in_schema": true,
+   "parent_class": "BCS_ChobiCommand",
+   "return_contract": "returns_true_and_false",
+   "return_contract_code": "truefalse",
+   "schema_fields": [
+    {
+     "inherited": false,
+     "name": "MaxWaitSeconds",
+     "native_offset": "0x98",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0x98",
+     "type": "FloatProperty"
+    },
+    {
+     "inherited": true,
+     "name": "RequiredContextClass",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "ClassProperty"
+    },
+    {
+     "inherited": true,
+     "name": "ActiveInstance",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "WeakObjectProperty"
+    },
+    {
+     "inherited": true,
+     "name": "TimerWorld",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "WeakObjectProperty"
+    }
+   ],
+   "shared_handler_group": "",
+   "shared_with": [],
+   "short_name": "WaitCameraFade",
+   "slot84_offset": "0x2a0",
+   "slot84_va": "0x1478918e8",
+   "vtable_va": "0x147891648"
+  },
+  {
+   "callbacks": [
+    "sub_144d8e800"
+   ],
+   "category": "wait",
+   "class_name": "BCS_ChobiCommand_WaitFullscreenMovie",
+   "class_size": 184,
+   "ctor_va": "0x144d8e590",
+   "decoded_exports": 4,
+   "event_kind": "wait_fullscreen_movie",
+   "evidence": "exe handler 0x144d8e6a0 size 402, ctor 0x144d8e590, vtable 0x147892668, slot84 0x147892908; p09 contract + agent-39 capstone disassembly",
+   "execute_size": 402,
+   "execute_va": "0x144d8e6a0",
+   "fully_reversed": true,
+   "group": "wait",
+   "handler_note": "Requires world and world+0x9e8 movie object, rejects zero movie id, stores weak references, binds callback sub_144d8e800, arms MaxWaitSeconds timer (default 15.0f) and returns true.",
+   "in_schema": true,
+   "parent_class": "BCS_ChobiCommand",
+   "return_contract": "returns_true_and_false",
+   "return_contract_code": "truefalse",
+   "schema_fields": [
+    {
+     "inherited": false,
+     "name": "MaxWaitSeconds",
+     "native_offset": "0x98",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0x98",
+     "type": "FloatProperty"
+    },
+    {
+     "inherited": true,
+     "name": "RequiredContextClass",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "ClassProperty"
+    },
+    {
+     "inherited": true,
+     "name": "ActiveInstance",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "WeakObjectProperty"
+    },
+    {
+     "inherited": true,
+     "name": "TimerWorld",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "WeakObjectProperty"
+    }
+   ],
+   "shared_handler_group": "",
+   "shared_with": [],
+   "short_name": "WaitFullscreenMovie",
+   "slot84_offset": "0x2a0",
+   "slot84_va": "0x147892908",
+   "vtable_va": "0x147892668"
+  },
+  {
+   "callbacks": [
+    "HandleTextAnimationFinished",
+    "HandleTextRevealed"
+   ],
+   "category": "dialogue",
+   "class_name": "BCS_ChobiCommand_Dialogue",
+   "class_size": 336,
+   "ctor_va": "0x144d7bee0",
+   "decoded_exports": 978,
+   "event_kind": "dialogue",
+   "evidence": "exe handler 0x144d7c790 size 3639, ctor 0x144d7bee0, vtable 0x147860f98, slot84 0x147861238; p09 contract + agent-39 capstone disassembly",
+   "execute_size": 3639,
+   "execute_va": "0x144d7c790",
+   "fully_reversed": false,
+   "group": "dialogue",
+   "handler_note": "Top-level reset R, global/skip cleanup fallback, ctx/widget-context/speech-parameter/text-object checks, callbacks and start branches recovered; full 3639-byte handler text-animation/voice subpaths remain partially modeled.",
+   "in_schema": true,
+   "parent_class": "CBS_Command_Dialogue",
+   "return_contract": "void_or_unspecified",
+   "return_contract_code": "void",
+   "schema_fields": [
+    {
+     "inherited": false,
+     "name": "WaitTimeAfterFinishTextAnimation",
+     "native_offset": "0x98",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0x98",
+     "type": "FloatProperty"
+    },
+    {
+     "inherited": false,
+     "name": "Auto",
+     "native_offset": "0x9c",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0x9c",
+     "type": "BoolProperty"
+    },
+    {
+     "inherited": false,
+     "name": "MaxWaitSeconds",
+     "native_offset": "0xa0",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xa0",
+     "type": "FloatProperty"
+    },
+    {
+     "inherited": false,
+     "name": "TextSpeed",
+     "native_offset": "0xa4",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xa4",
+     "type": "FloatProperty"
+    },
+    {
+     "inherited": false,
+     "name": "Style",
+     "native_offset": "0xa8",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xa8",
+     "type": "EnumProperty<ByteProperty>"
+    },
+    {
+     "inherited": false,
+     "name": "Voice",
+     "native_offset": "0xb0",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xb0",
+     "type": "StructProperty(InstancedStruct)"
+    },
+    {
+     "inherited": false,
+     "name": "VoiceComponent",
+     "native_offset": "0xc0",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xc0",
+     "type": "ObjectProperty"
+    },
+    {
+     "inherited": true,
+     "name": "Speaker",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "NameProperty"
+    },
+    {
+     "inherited": true,
+     "name": "Text",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "TextProperty"
+    },
+    {
+     "inherited": true,
+     "name": "RequiredContextClass",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "ClassProperty"
+    },
+    {
+     "inherited": true,
+     "name": "ActiveInstance",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "WeakObjectProperty"
+    },
+    {
+     "inherited": true,
+     "name": "TimerWorld",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "WeakObjectProperty"
+    }
+   ],
+   "shared_handler_group": "Dialogue",
+   "shared_with": [
+    "BCS_ChobiCommand_DialogueNoVoice",
+    "BCS_ChobiCommand_VoiceSyncDialogue"
+   ],
+   "short_name": "Dialogue",
+   "slot84_offset": "0x2a0",
+   "slot84_va": "0x147861238",
+   "vtable_va": "0x147860f98"
+  },
+  {
+   "callbacks": [
+    "HandleTextAnimationFinished",
+    "HandleTextRevealed"
+   ],
+   "category": "dialogue",
+   "class_name": "BCS_ChobiCommand_DialogueNoVoice",
+   "class_size": 336,
+   "ctor_va": "0x144d7e720",
+   "decoded_exports": 42,
+   "event_kind": "dialogue",
+   "evidence": "exe handler 0x144d7c790 size 3639, ctor 0x144d7e720, vtable 0x147860f98, slot84 0x147861238; p09 contract + agent-39 capstone disassembly",
+   "execute_size": 3639,
+   "execute_va": "0x144d7c790",
+   "fully_reversed": false,
+   "group": "dialogue",
+   "handler_note": "Shares Dialogue Execute 0x144d7c790; constructor chains Dialogue and sets native byte +0xc0=1 (no p09 own properties).",
+   "in_schema": true,
+   "parent_class": "BCS_ChobiCommand_Dialogue",
+   "return_contract": "void_or_unspecified",
+   "return_contract_code": "void",
+   "schema_fields": [
+    {
+     "inherited": true,
+     "name": "WaitTimeAfterFinishTextAnimation",
+     "native_offset": "0x98",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0x98",
+     "type": "FloatProperty"
+    },
+    {
+     "inherited": true,
+     "name": "Auto",
+     "native_offset": "0x9c",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0x9c",
+     "type": "BoolProperty"
+    },
+    {
+     "inherited": true,
+     "name": "MaxWaitSeconds",
+     "native_offset": "0xa0",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xa0",
+     "type": "FloatProperty"
+    },
+    {
+     "inherited": true,
+     "name": "TextSpeed",
+     "native_offset": "0xa4",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xa4",
+     "type": "FloatProperty"
+    },
+    {
+     "inherited": true,
+     "name": "Style",
+     "native_offset": "0xa8",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xa8",
+     "type": "EnumProperty<ByteProperty>"
+    },
+    {
+     "inherited": true,
+     "name": "Voice",
+     "native_offset": "0xb0",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xb0",
+     "type": "StructProperty(InstancedStruct)"
+    },
+    {
+     "inherited": true,
+     "name": "VoiceComponent",
+     "native_offset": "0xc0",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xc0",
+     "type": "ObjectProperty"
+    },
+    {
+     "inherited": true,
+     "name": "Speaker",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "NameProperty"
+    },
+    {
+     "inherited": true,
+     "name": "Text",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "TextProperty"
+    },
+    {
+     "inherited": true,
+     "name": "RequiredContextClass",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "ClassProperty"
+    },
+    {
+     "inherited": true,
+     "name": "ActiveInstance",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "WeakObjectProperty"
+    },
+    {
+     "inherited": true,
+     "name": "TimerWorld",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "WeakObjectProperty"
+    }
+   ],
+   "shared_handler_group": "Dialogue",
+   "shared_with": [
+    "BCS_ChobiCommand_Dialogue",
+    "BCS_ChobiCommand_VoiceSyncDialogue"
+   ],
+   "short_name": "DialogueNoVoice",
+   "slot84_offset": "0x2a0",
+   "slot84_va": "0x147861238",
+   "vtable_va": "0x147860f98"
+  },
+  {
+   "callbacks": [
+    "HandleTextAnimationFinished",
+    "HandleTextRevealed"
+   ],
+   "category": "dialogue",
+   "class_name": "BCS_ChobiCommand_VoiceSyncDialogue",
+   "class_size": 336,
+   "ctor_va": "0x144d8c660",
+   "decoded_exports": 12,
+   "event_kind": "dialogue",
+   "evidence": "exe handler 0x144d7c790 size 3639, ctor 0x144d8c660, vtable 0x147891320, slot84 0x1478915c0; p09 contract + agent-39 capstone disassembly",
+   "execute_size": 3639,
+   "execute_va": "0x144d7c790",
+   "fully_reversed": false,
+   "group": "dialogue",
+   "handler_note": "Shares Dialogue Execute 0x144d7c790; constructor chains DialogueNoVoice and sets native byte +0xc1=1 (no p09 own properties).",
+   "in_schema": true,
+   "parent_class": "BCS_ChobiCommand_DialogueNoVoice",
+   "return_contract": "void_or_unspecified",
+   "return_contract_code": "void",
+   "schema_fields": [
+    {
+     "inherited": true,
+     "name": "WaitTimeAfterFinishTextAnimation",
+     "native_offset": "0x98",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0x98",
+     "type": "FloatProperty"
+    },
+    {
+     "inherited": true,
+     "name": "Auto",
+     "native_offset": "0x9c",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0x9c",
+     "type": "BoolProperty"
+    },
+    {
+     "inherited": true,
+     "name": "MaxWaitSeconds",
+     "native_offset": "0xa0",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xa0",
+     "type": "FloatProperty"
+    },
+    {
+     "inherited": true,
+     "name": "TextSpeed",
+     "native_offset": "0xa4",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xa4",
+     "type": "FloatProperty"
+    },
+    {
+     "inherited": true,
+     "name": "Style",
+     "native_offset": "0xa8",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xa8",
+     "type": "EnumProperty<ByteProperty>"
+    },
+    {
+     "inherited": true,
+     "name": "Voice",
+     "native_offset": "0xb0",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xb0",
+     "type": "StructProperty(InstancedStruct)"
+    },
+    {
+     "inherited": true,
+     "name": "VoiceComponent",
+     "native_offset": "0xc0",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xc0",
+     "type": "ObjectProperty"
+    },
+    {
+     "inherited": true,
+     "name": "Speaker",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "NameProperty"
+    },
+    {
+     "inherited": true,
+     "name": "Text",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "TextProperty"
+    },
+    {
+     "inherited": true,
+     "name": "RequiredContextClass",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "ClassProperty"
+    },
+    {
+     "inherited": true,
+     "name": "ActiveInstance",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "WeakObjectProperty"
+    },
+    {
+     "inherited": true,
+     "name": "TimerWorld",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "WeakObjectProperty"
+    }
+   ],
+   "shared_handler_group": "Dialogue",
+   "shared_with": [
+    "BCS_ChobiCommand_Dialogue",
+    "BCS_ChobiCommand_DialogueNoVoice"
+   ],
+   "short_name": "VoiceSyncDialogue",
+   "slot84_offset": "0x2a0",
+   "slot84_va": "0x1478915c0",
+   "vtable_va": "0x147891320"
+  },
+  {
+   "callbacks": [],
+   "category": "dialogue",
+   "class_name": "BCS_ChobiCommand_ChoiceDialogue",
+   "class_size": 336,
+   "ctor_va": "0x144d7b440",
+   "decoded_exports": 1,
+   "event_kind": "dialogue",
+   "evidence": "exe handler 0x144d7b470 size 188, ctor 0x144d7b440, vtable 0x147861278, slot84 0x147861518; p09 contract + agent-39 capstone disassembly",
+   "execute_size": 188,
+   "execute_va": "0x144d7b470",
+   "fully_reversed": false,
+   "group": "dialogue",
+   "handler_note": "Acquires ctx+0x80 weak target with class check, rejects 0x141205d60 != 0, stores resolved object, then tail-jumps to Dialogue (0x144d7c790); nested dialogue internals partially modeled.",
+   "in_schema": true,
+   "parent_class": "BCS_ChobiCommand_Dialogue",
+   "return_contract": "returns_false_or_dynamic",
+   "return_contract_code": "falsedyn",
+   "schema_fields": [
+    {
+     "inherited": true,
+     "name": "WaitTimeAfterFinishTextAnimation",
+     "native_offset": "0x98",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0x98",
+     "type": "FloatProperty"
+    },
+    {
+     "inherited": true,
+     "name": "Auto",
+     "native_offset": "0x9c",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0x9c",
+     "type": "BoolProperty"
+    },
+    {
+     "inherited": true,
+     "name": "MaxWaitSeconds",
+     "native_offset": "0xa0",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xa0",
+     "type": "FloatProperty"
+    },
+    {
+     "inherited": true,
+     "name": "TextSpeed",
+     "native_offset": "0xa4",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xa4",
+     "type": "FloatProperty"
+    },
+    {
+     "inherited": true,
+     "name": "Style",
+     "native_offset": "0xa8",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xa8",
+     "type": "EnumProperty<ByteProperty>"
+    },
+    {
+     "inherited": true,
+     "name": "Voice",
+     "native_offset": "0xb0",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xb0",
+     "type": "StructProperty(InstancedStruct)"
+    },
+    {
+     "inherited": true,
+     "name": "VoiceComponent",
+     "native_offset": "0xc0",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xc0",
+     "type": "ObjectProperty"
+    },
+    {
+     "inherited": true,
+     "name": "Speaker",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "NameProperty"
+    },
+    {
+     "inherited": true,
+     "name": "Text",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "TextProperty"
+    },
+    {
+     "inherited": true,
+     "name": "RequiredContextClass",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "ClassProperty"
+    },
+    {
+     "inherited": true,
+     "name": "ActiveInstance",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "WeakObjectProperty"
+    },
+    {
+     "inherited": true,
+     "name": "TimerWorld",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "WeakObjectProperty"
+    }
+   ],
+   "shared_handler_group": "ChoiceDialogue",
+   "shared_with": [
+    "BCS_ChobiCommand_AcceptDialogue"
+   ],
+   "short_name": "ChoiceDialogue",
+   "slot84_offset": "0x2a0",
+   "slot84_va": "0x147861518",
+   "vtable_va": "0x147861278"
+  },
+  {
+   "callbacks": [],
+   "category": "dialogue",
+   "class_name": "BCS_ChobiCommand_AcceptDialogue",
+   "class_size": 336,
+   "ctor_va": "0x144d7b410",
+   "decoded_exports": 3,
+   "event_kind": "dialogue",
+   "evidence": "exe handler 0x144d7b470 size 188, ctor 0x144d7b410, vtable 0x147861570, slot84 0x147861810; p09 contract + agent-39 capstone disassembly",
+   "execute_size": 188,
+   "execute_va": "0x144d7b470",
+   "fully_reversed": false,
+   "group": "dialogue",
+   "handler_note": "Shares Execute 0x144d7b470 with ChoiceDialogue; constructor chains Dialogue base and writes its own vtable.",
+   "in_schema": true,
+   "parent_class": "BCS_ChobiCommand_ChoiceDialogue",
+   "return_contract": "returns_false_or_dynamic",
+   "return_contract_code": "falsedyn",
+   "schema_fields": [
+    {
+     "inherited": true,
+     "name": "WaitTimeAfterFinishTextAnimation",
+     "native_offset": "0x98",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0x98",
+     "type": "FloatProperty"
+    },
+    {
+     "inherited": true,
+     "name": "Auto",
+     "native_offset": "0x9c",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0x9c",
+     "type": "BoolProperty"
+    },
+    {
+     "inherited": true,
+     "name": "MaxWaitSeconds",
+     "native_offset": "0xa0",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xa0",
+     "type": "FloatProperty"
+    },
+    {
+     "inherited": true,
+     "name": "TextSpeed",
+     "native_offset": "0xa4",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xa4",
+     "type": "FloatProperty"
+    },
+    {
+     "inherited": true,
+     "name": "Style",
+     "native_offset": "0xa8",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xa8",
+     "type": "EnumProperty<ByteProperty>"
+    },
+    {
+     "inherited": true,
+     "name": "Voice",
+     "native_offset": "0xb0",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xb0",
+     "type": "StructProperty(InstancedStruct)"
+    },
+    {
+     "inherited": true,
+     "name": "VoiceComponent",
+     "native_offset": "0xc0",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xc0",
+     "type": "ObjectProperty"
+    },
+    {
+     "inherited": true,
+     "name": "Speaker",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "NameProperty"
+    },
+    {
+     "inherited": true,
+     "name": "Text",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "TextProperty"
+    },
+    {
+     "inherited": true,
+     "name": "RequiredContextClass",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "ClassProperty"
+    },
+    {
+     "inherited": true,
+     "name": "ActiveInstance",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "WeakObjectProperty"
+    },
+    {
+     "inherited": true,
+     "name": "TimerWorld",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "WeakObjectProperty"
+    }
+   ],
+   "shared_handler_group": "ChoiceDialogue",
+   "shared_with": [
+    "BCS_ChobiCommand_ChoiceDialogue"
+   ],
+   "short_name": "AcceptDialogue",
+   "slot84_offset": "0x2a0",
+   "slot84_va": "0x147861810",
+   "vtable_va": "0x147861570"
+  },
+  {
+   "callbacks": [],
+   "category": "audio",
+   "class_name": "BCS_ChobiCommand_PlaySE",
+   "class_size": 192,
+   "ctor_va": "0x144d64c20",
+   "decoded_exports": 116,
+   "event_kind": "play_se",
+   "evidence": "exe handler 0x144d64e40 size 550, ctor 0x144d64c20, vtable 0x1478748a0, slot84 0x147874b40; p09 contract + agent-39 capstone disassembly",
+   "execute_size": 550,
+   "execute_va": "0x144d64e40",
+   "fully_reversed": true,
+   "group": "external",
+   "handler_note": "Resolves Sound struct, checks type, applies skip no-op/simple/advanced audio paths, validates audio and handle, issues play and handle cleanup; always returns false.",
+   "in_schema": true,
+   "parent_class": "BCS_ChobiCommand",
+   "return_contract": "returns_false",
+   "return_contract_code": "false",
+   "schema_fields": [
+    {
+     "inherited": false,
+     "name": "Sound",
+     "native_offset": "0x98",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0x98",
+     "type": "StructProperty(InstancedStruct)"
+    },
+    {
+     "inherited": false,
+     "name": "Volume",
+     "native_offset": "0xa8",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xa8",
+     "type": "FloatProperty"
+    },
+    {
+     "inherited": false,
+     "name": "Name",
+     "native_offset": "0xac",
+     "note": "Execute reads FName Name at 0xac; schema says 0xb0.",
+     "offset_conflict": true,
+     "schema_offset": "0xb0",
+     "type": "NameProperty"
+    },
+    {
+     "inherited": false,
+     "name": "Loop",
+     "native_offset": "0xb4",
+     "note": "Execute reads byte Loop at 0xb4; schema says 0xb8.",
+     "offset_conflict": true,
+     "schema_offset": "0xb8",
+     "type": "BoolProperty"
+    },
+    {
+     "inherited": false,
+     "name": "FadeInTime",
+     "native_offset": "0xb8",
+     "note": "Execute reads float FadeInTime at 0xb8; schema says 0xbc.",
+     "offset_conflict": true,
+     "schema_offset": "0xbc",
+     "type": "FloatProperty"
+    },
+    {
+     "inherited": false,
+     "name": "bKeepAfterScriptEnd",
+     "native_offset": "0xbc",
+     "note": "Execute reads byte keep flag at 0xbc; schema says 0xc0.",
+     "offset_conflict": true,
+     "schema_offset": "0xc0",
+     "type": "BoolProperty"
+    },
+    {
+     "inherited": true,
+     "name": "RequiredContextClass",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "ClassProperty"
+    },
+    {
+     "inherited": true,
+     "name": "ActiveInstance",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "WeakObjectProperty"
+    },
+    {
+     "inherited": true,
+     "name": "TimerWorld",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "WeakObjectProperty"
+    }
+   ],
+   "shared_handler_group": "",
+   "shared_with": [],
+   "short_name": "PlaySE",
+   "slot84_offset": "0x2a0",
+   "slot84_va": "0x147874b40",
+   "vtable_va": "0x1478748a0"
+  },
+  {
+   "callbacks": [],
+   "category": "audio",
+   "class_name": "BCS_ChobiCommand_StopSE",
+   "class_size": 168,
+   "ctor_va": "0x144d657d0",
+   "decoded_exports": 4,
+   "event_kind": "stop_se",
+   "evidence": "exe handler 0x144d65810 size 95, ctor 0x144d657d0, vtable 0x147890658, slot84 0x1478908f8; p09 contract + agent-39 capstone disassembly",
+   "execute_size": 95,
+   "execute_va": "0x144d65810",
+   "fully_reversed": true,
+   "group": "external",
+   "handler_note": "If audio manager exists, binds command handle and calls 0x144d4fe20 with Name@0x98 and FadeOutTime@0xa0; always returns false.",
+   "in_schema": true,
+   "parent_class": "BCS_ChobiCommand",
+   "return_contract": "returns_false",
+   "return_contract_code": "false",
+   "schema_fields": [
+    {
+     "inherited": false,
+     "name": "Name",
+     "native_offset": "0x98",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0x98",
+     "type": "NameProperty"
+    },
+    {
+     "inherited": false,
+     "name": "FadeOutTime",
+     "native_offset": "0xa0",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xa0",
+     "type": "FloatProperty"
+    },
+    {
+     "inherited": true,
+     "name": "RequiredContextClass",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "ClassProperty"
+    },
+    {
+     "inherited": true,
+     "name": "ActiveInstance",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "WeakObjectProperty"
+    },
+    {
+     "inherited": true,
+     "name": "TimerWorld",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "WeakObjectProperty"
+    }
+   ],
+   "shared_handler_group": "",
+   "shared_with": [],
+   "short_name": "StopSE",
+   "slot84_offset": "0x2a0",
+   "slot84_va": "0x1478908f8",
+   "vtable_va": "0x147890658"
+  },
+  {
+   "callbacks": [],
+   "category": "audio",
+   "class_name": "BCS_ChobiCommand_PlayBGM",
+   "class_size": 184,
+   "ctor_va": "0x144d646d0",
+   "decoded_exports": 38,
+   "event_kind": "play_bgm",
+   "evidence": "exe handler 0x144d64890 size 436, ctor 0x144d646d0, vtable 0x147872510, slot84 0x1478727b0; p09 contract + agent-39 capstone disassembly",
+   "execute_size": 436,
+   "execute_va": "0x144d64890",
+   "fully_reversed": true,
+   "group": "external",
+   "handler_note": "Validates audio manager and Sound resolution, clamps FadeIn/FadeOut to >=0 with skip->0, validates handle unless keep, calls 0x144d4f700 and returns false.",
+   "in_schema": true,
+   "parent_class": "BCS_ChobiCommand",
+   "return_contract": "returns_false",
+   "return_contract_code": "false",
+   "schema_fields": [
+    {
+     "inherited": false,
+     "name": "Sound",
+     "native_offset": "0x98",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0x98",
+     "type": "StructProperty(InstancedStruct)"
+    },
+    {
+     "inherited": false,
+     "name": "FadeInTime",
+     "native_offset": "0xa8",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xa8",
+     "type": "FloatProperty"
+    },
+    {
+     "inherited": false,
+     "name": "FadeOutTime",
+     "native_offset": "0xac",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xac",
+     "type": "FloatProperty"
+    },
+    {
+     "inherited": false,
+     "name": "bKeepAfterScriptEnd",
+     "native_offset": "0xb0",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xb0",
+     "type": "BoolProperty"
+    },
+    {
+     "inherited": true,
+     "name": "RequiredContextClass",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "ClassProperty"
+    },
+    {
+     "inherited": true,
+     "name": "ActiveInstance",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "WeakObjectProperty"
+    },
+    {
+     "inherited": true,
+     "name": "TimerWorld",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "WeakObjectProperty"
+    }
+   ],
+   "shared_handler_group": "",
+   "shared_with": [],
+   "short_name": "PlayBGM",
+   "slot84_offset": "0x2a0",
+   "slot84_va": "0x1478727b0",
+   "vtable_va": "0x147872510"
+  },
+  {
+   "callbacks": [],
+   "category": "audio",
+   "class_name": "BCS_ChobiCommand_StopBGM",
+   "class_size": 160,
+   "ctor_va": "0x144d65760",
+   "decoded_exports": 24,
+   "event_kind": "stop_bgm",
+   "evidence": "exe handler 0x144d65790 size 55, ctor 0x144d65760, vtable 0x14788f2f8, slot84 0x14788f598; p09 contract + agent-39 capstone disassembly",
+   "execute_size": 55,
+   "execute_va": "0x144d65790",
+   "fully_reversed": true,
+   "group": "external",
+   "handler_note": "If audio manager exists, calls 0x144d4d070(1,max(FadeOutTime@0x98,0),0); always returns false.",
+   "in_schema": true,
+   "parent_class": "BCS_ChobiCommand",
+   "return_contract": "returns_false",
+   "return_contract_code": "false",
+   "schema_fields": [
+    {
+     "inherited": false,
+     "name": "FadeOutTime",
+     "native_offset": "0x98",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0x98",
+     "type": "FloatProperty"
+    },
+    {
+     "inherited": true,
+     "name": "RequiredContextClass",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "ClassProperty"
+    },
+    {
+     "inherited": true,
+     "name": "ActiveInstance",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "WeakObjectProperty"
+    },
+    {
+     "inherited": true,
+     "name": "TimerWorld",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "WeakObjectProperty"
+    }
+   ],
+   "shared_handler_group": "",
+   "shared_with": [],
+   "short_name": "StopBGM",
+   "slot84_offset": "0x2a0",
+   "slot84_va": "0x14788f598",
+   "vtable_va": "0x14788f2f8"
+  },
+  {
+   "callbacks": [],
+   "category": "audio",
+   "class_name": "BCS_ChobiCommand_SetBGMVolume",
+   "class_size": 168,
+   "ctor_va": "0x144d65230",
+   "decoded_exports": 59,
+   "event_kind": "set_bgm_volume",
+   "evidence": "exe handler 0x144d653e0 size 269, ctor 0x144d65230, vtable 0x14787b1f8, slot84 0x14787b498; p09 contract + agent-39 capstone disassembly",
+   "execute_size": 269,
+   "execute_va": "0x144d653e0",
+   "fully_reversed": true,
+   "group": "external",
+   "handler_note": "Validates audio/handle, binds handle, duration = skip ? 0 : Duration@0x9c, calls 0x144d4fae0, arms Duration timer and returns true only when Wait@0xa0 and duration>0; otherwise false.",
+   "in_schema": true,
+   "parent_class": "BCS_ChobiCommand",
+   "return_contract": "returns_true_and_false",
+   "return_contract_code": "truefalse",
+   "schema_fields": [
+    {
+     "inherited": false,
+     "name": "Volume",
+     "native_offset": "0x98",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0x98",
+     "type": "FloatProperty"
+    },
+    {
+     "inherited": false,
+     "name": "Duration",
+     "native_offset": "0x9c",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0x9c",
+     "type": "FloatProperty"
+    },
+    {
+     "inherited": false,
+     "name": "Wait",
+     "native_offset": "0xa0",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xa0",
+     "type": "BoolProperty"
+    },
+    {
+     "inherited": true,
+     "name": "RequiredContextClass",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "ClassProperty"
+    },
+    {
+     "inherited": true,
+     "name": "ActiveInstance",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "WeakObjectProperty"
+    },
+    {
+     "inherited": true,
+     "name": "TimerWorld",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "WeakObjectProperty"
+    }
+   ],
+   "shared_handler_group": "",
+   "shared_with": [],
+   "short_name": "SetBGMVolume",
+   "slot84_offset": "0x2a0",
+   "slot84_va": "0x14787b498",
+   "vtable_va": "0x14787b1f8"
+  },
+  {
+   "callbacks": [],
+   "category": "animation",
+   "class_name": "BCS_ChobiCommand_PlayFamAnim",
+   "class_size": 200,
+   "ctor_va": "0x144d6a120",
+   "decoded_exports": 95,
+   "event_kind": "play_fam_anim",
+   "evidence": "exe handler 0x144d6a3b0 size 539, ctor 0x144d6a120, vtable 0x147872b68, slot84 0x147872e08; p09 contract + agent-39 capstone disassembly",
+   "execute_size": 539,
+   "execute_va": "0x144d6a3b0",
+   "fully_reversed": true,
+   "group": "external",
+   "handler_note": "Resets, validates ctx/anim subsystem/Anim struct, sets up class or special anim handle, binds HandlePlayed/HandleFinished delegates, arms wait with (Wait&&Max>0 ? max(HoldFirstFrame,0)+Max : Max), calls handle virtual +0x2a0 and returns true.",
+   "in_schema": true,
+   "parent_class": "BCS_ChobiCommand",
+   "return_contract": "returns_true_and_false",
+   "return_contract_code": "truefalse",
+   "schema_fields": [
+    {
+     "inherited": false,
+     "name": "Anim",
+     "native_offset": "0x98",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0x98",
+     "type": "StructProperty(InstancedStruct)"
+    },
+    {
+     "inherited": false,
+     "name": "Wait",
+     "native_offset": "0xa8",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xa8",
+     "type": "BoolProperty"
+    },
+    {
+     "inherited": false,
+     "name": "MaxWaitSeconds",
+     "native_offset": "0xac",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xac",
+     "type": "FloatProperty"
+    },
+    {
+     "inherited": false,
+     "name": "HoldFirstFrame",
+     "native_offset": "0xb0",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xb0",
+     "type": "FloatProperty"
+    },
+    {
+     "inherited": false,
+     "name": "AnimationProxy",
+     "native_offset": "0xb8",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xb8",
+     "type": "ObjectProperty"
+    },
+    {
+     "inherited": true,
+     "name": "RequiredContextClass",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "ClassProperty"
+    },
+    {
+     "inherited": true,
+     "name": "ActiveInstance",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "WeakObjectProperty"
+    },
+    {
+     "inherited": true,
+     "name": "TimerWorld",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "WeakObjectProperty"
+    }
+   ],
+   "shared_handler_group": "PlayFamAnim",
+   "shared_with": [
+    "BCS_ChobiCommand_PlayFamAnimKeepCamera",
+    "BCS_ChobiCommand_PlayFamAnimNoVoice"
+   ],
+   "short_name": "PlayFamAnim",
+   "slot84_offset": "0x2a0",
+   "slot84_va": "0x147872e08",
+   "vtable_va": "0x147872b68"
+  },
+  {
+   "callbacks": [],
+   "category": "animation",
+   "class_name": "BCS_ChobiCommand_PlayFamAnimNoVoice",
+   "class_size": 280,
+   "ctor_va": "0x144d6b7c0",
+   "decoded_exports": 6,
+   "event_kind": "play_fam_anim",
+   "evidence": "exe handler 0x144d6a3b0 size 539, ctor 0x144d6b7c0, vtable 0x147872ec0, slot84 0x147873160; p09 contract + agent-39 capstone disassembly",
+   "execute_size": 539,
+   "execute_va": "0x144d6a3b0",
+   "fully_reversed": true,
+   "group": "external",
+   "handler_note": "Shares PlayFamAnim Execute 0x144d6a3b0; adds player-anim/camera/script schema fields and constructor defaults.",
+   "in_schema": true,
+   "parent_class": "BCS_ChobiCommand_PlayFamAnim",
+   "return_contract": "returns_true_and_false",
+   "return_contract_code": "truefalse",
+   "schema_fields": [
+    {
+     "inherited": false,
+     "name": "NoAnimationObjects",
+     "native_offset": "0xc8",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xc8",
+     "type": "BoolProperty"
+    },
+    {
+     "inherited": false,
+     "name": "PlayerAnim",
+     "native_offset": "0xd0",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xd0",
+     "type": "StructProperty(InstancedStruct)"
+    },
+    {
+     "inherited": false,
+     "name": "PlayerAnimMaxFrame",
+     "native_offset": "0xe0",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xe0",
+     "type": "IntProperty"
+    },
+    {
+     "inherited": false,
+     "name": "PlayerAnimAutoRemove",
+     "native_offset": "0xe4",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xe4",
+     "type": "BoolProperty"
+    },
+    {
+     "inherited": false,
+     "name": "CameraOffsetOnPlay",
+     "native_offset": "0xe5",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xe5",
+     "type": "BoolProperty"
+    },
+    {
+     "inherited": false,
+     "name": "CameraOffset",
+     "native_offset": "0xe8",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xe8",
+     "type": "StructProperty(Vector)"
+    },
+    {
+     "inherited": false,
+     "name": "Script",
+     "native_offset": "0xf8",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xf8",
+     "type": "StructProperty(InstancedStruct)"
+    },
+    {
+     "inherited": true,
+     "name": "Anim",
+     "native_offset": "0x98",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0x98",
+     "type": "StructProperty(InstancedStruct)"
+    },
+    {
+     "inherited": true,
+     "name": "Wait",
+     "native_offset": "0xa8",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xa8",
+     "type": "BoolProperty"
+    },
+    {
+     "inherited": true,
+     "name": "MaxWaitSeconds",
+     "native_offset": "0xac",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xac",
+     "type": "FloatProperty"
+    },
+    {
+     "inherited": true,
+     "name": "HoldFirstFrame",
+     "native_offset": "0xb0",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xb0",
+     "type": "FloatProperty"
+    },
+    {
+     "inherited": true,
+     "name": "AnimationProxy",
+     "native_offset": "0xb8",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xb8",
+     "type": "ObjectProperty"
+    },
+    {
+     "inherited": true,
+     "name": "RequiredContextClass",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "ClassProperty"
+    },
+    {
+     "inherited": true,
+     "name": "ActiveInstance",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "WeakObjectProperty"
+    },
+    {
+     "inherited": true,
+     "name": "TimerWorld",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "WeakObjectProperty"
+    }
+   ],
+   "shared_handler_group": "PlayFamAnim",
+   "shared_with": [
+    "BCS_ChobiCommand_PlayFamAnim",
+    "BCS_ChobiCommand_PlayFamAnimKeepCamera"
+   ],
+   "short_name": "PlayFamAnimNoVoice",
+   "slot84_offset": "0x2a0",
+   "slot84_va": "0x147873160",
+   "vtable_va": "0x147872ec0"
+  },
+  {
+   "callbacks": [],
+   "category": "animation",
+   "class_name": "BCS_ChobiCommand_PlayFamAnimKeepCamera",
+   "class_size": 304,
+   "ctor_va": "0x144d6a900",
+   "decoded_exports": 2,
+   "event_kind": "play_fam_anim",
+   "evidence": "exe handler 0x144d6a3b0 size 539, ctor 0x144d6a900, vtable 0x1478731b8, slot84 0x147873458; p09 contract + agent-39 capstone disassembly",
+   "execute_size": 539,
+   "execute_va": "0x144d6a3b0",
+   "fully_reversed": true,
+   "group": "external",
+   "handler_note": "Shares PlayFamAnim Execute 0x144d6a3b0; constructor chains PlayFamAnimNoVoice and writes hidden zero qwords at 0x118/0x120/0x128.",
+   "in_schema": true,
+   "parent_class": "BCS_ChobiCommand_PlayFamAnimNoVoice",
+   "return_contract": "returns_true_and_false",
+   "return_contract_code": "truefalse",
+   "schema_fields": [
+    {
+     "inherited": true,
+     "name": "NoAnimationObjects",
+     "native_offset": "0xc8",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xc8",
+     "type": "BoolProperty"
+    },
+    {
+     "inherited": true,
+     "name": "PlayerAnim",
+     "native_offset": "0xd0",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xd0",
+     "type": "StructProperty(InstancedStruct)"
+    },
+    {
+     "inherited": true,
+     "name": "PlayerAnimMaxFrame",
+     "native_offset": "0xe0",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xe0",
+     "type": "IntProperty"
+    },
+    {
+     "inherited": true,
+     "name": "PlayerAnimAutoRemove",
+     "native_offset": "0xe4",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xe4",
+     "type": "BoolProperty"
+    },
+    {
+     "inherited": true,
+     "name": "CameraOffsetOnPlay",
+     "native_offset": "0xe5",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xe5",
+     "type": "BoolProperty"
+    },
+    {
+     "inherited": true,
+     "name": "CameraOffset",
+     "native_offset": "0xe8",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xe8",
+     "type": "StructProperty(Vector)"
+    },
+    {
+     "inherited": true,
+     "name": "Script",
+     "native_offset": "0xf8",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xf8",
+     "type": "StructProperty(InstancedStruct)"
+    },
+    {
+     "inherited": true,
+     "name": "Anim",
+     "native_offset": "0x98",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0x98",
+     "type": "StructProperty(InstancedStruct)"
+    },
+    {
+     "inherited": true,
+     "name": "Wait",
+     "native_offset": "0xa8",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xa8",
+     "type": "BoolProperty"
+    },
+    {
+     "inherited": true,
+     "name": "MaxWaitSeconds",
+     "native_offset": "0xac",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xac",
+     "type": "FloatProperty"
+    },
+    {
+     "inherited": true,
+     "name": "HoldFirstFrame",
+     "native_offset": "0xb0",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xb0",
+     "type": "FloatProperty"
+    },
+    {
+     "inherited": true,
+     "name": "AnimationProxy",
+     "native_offset": "0xb8",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xb8",
+     "type": "ObjectProperty"
+    },
+    {
+     "inherited": true,
+     "name": "RequiredContextClass",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "ClassProperty"
+    },
+    {
+     "inherited": true,
+     "name": "ActiveInstance",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "WeakObjectProperty"
+    },
+    {
+     "inherited": true,
+     "name": "TimerWorld",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "WeakObjectProperty"
+    }
+   ],
+   "shared_handler_group": "PlayFamAnim",
+   "shared_with": [
+    "BCS_ChobiCommand_PlayFamAnim",
+    "BCS_ChobiCommand_PlayFamAnimNoVoice"
+   ],
+   "short_name": "PlayFamAnimKeepCamera",
+   "slot84_offset": "0x2a0",
+   "slot84_va": "0x147873458",
+   "vtable_va": "0x1478731b8"
+  },
+  {
+   "callbacks": [],
+   "category": "animation",
+   "class_name": "BCS_ChobiCommand_PlaySearchFamAnim",
+   "class_size": 200,
+   "ctor_va": "0x144d6c510",
+   "decoded_exports": 309,
+   "event_kind": "play_fam_anim",
+   "evidence": "exe handler 0x144d6c540 size 52, ctor 0x144d6c510, vtable 0x147874bb8, slot84 0x147874e58; p09 contract + agent-39 capstone disassembly",
+   "execute_size": 52,
+   "execute_va": "0x144d6c540",
+   "fully_reversed": true,
+   "group": "external",
+   "handler_note": "Own precheck requires ctx and search-anim subsystem (0x144d573c0), then tail-jumps to PlayFamAnim Execute 0x144d6a3b0; failure returns 0.",
+   "in_schema": true,
+   "parent_class": "BCS_ChobiCommand_PlayFamAnim",
+   "return_contract": "returns_true_and_false",
+   "return_contract_code": "truefalse",
+   "schema_fields": [
+    {
+     "inherited": true,
+     "name": "Anim",
+     "native_offset": "0x98",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0x98",
+     "type": "StructProperty(InstancedStruct)"
+    },
+    {
+     "inherited": true,
+     "name": "Wait",
+     "native_offset": "0xa8",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xa8",
+     "type": "BoolProperty"
+    },
+    {
+     "inherited": true,
+     "name": "MaxWaitSeconds",
+     "native_offset": "0xac",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xac",
+     "type": "FloatProperty"
+    },
+    {
+     "inherited": true,
+     "name": "HoldFirstFrame",
+     "native_offset": "0xb0",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xb0",
+     "type": "FloatProperty"
+    },
+    {
+     "inherited": true,
+     "name": "AnimationProxy",
+     "native_offset": "0xb8",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0xb8",
+     "type": "ObjectProperty"
+    },
+    {
+     "inherited": true,
+     "name": "RequiredContextClass",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "ClassProperty"
+    },
+    {
+     "inherited": true,
+     "name": "ActiveInstance",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "WeakObjectProperty"
+    },
+    {
+     "inherited": true,
+     "name": "TimerWorld",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "WeakObjectProperty"
+    }
+   ],
+   "shared_handler_group": "PlaySearchFamAnim",
+   "shared_with": [],
+   "short_name": "PlaySearchFamAnim",
+   "slot84_offset": "0x2a0",
+   "slot84_va": "0x147874e58",
+   "vtable_va": "0x147874bb8"
+  },
+  {
+   "callbacks": [],
+   "category": "fade",
+   "class_name": "BCS_ChobiCommand_FadeIn",
+   "class_size": 160,
+   "ctor_va": "0x144d65ed0",
+   "decoded_exports": 247,
+   "event_kind": "fade_in",
+   "evidence": "exe handler 0x144d65f10 size 538, ctor 0x144d65ed0, vtable 0x147864cf8, slot84 0x147864f98; p09 contract + agent-39 capstone disassembly",
+   "execute_size": 538,
+   "execute_va": "0x144d65f10",
+   "fully_reversed": true,
+   "group": "external",
+   "handler_note": "Requires ctx/viewport; updates fade object if valid; fade-layer path starts fade, notifies owner if needed, returns false when Wait=0, else arms Duration timer and returns true; zero duration path calls immediate world fade and returns false.",
+   "in_schema": true,
+   "parent_class": "BCS_ChobiCommand",
+   "return_contract": "returns_true_and_false",
+   "return_contract_code": "truefalse",
+   "schema_fields": [
+    {
+     "inherited": false,
+     "name": "Duration",
+     "native_offset": "0x98",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0x98",
+     "type": "FloatProperty"
+    },
+    {
+     "inherited": false,
+     "name": "Wait",
+     "native_offset": "0x9c",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0x9c",
+     "type": "BoolProperty"
+    },
+    {
+     "inherited": true,
+     "name": "RequiredContextClass",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "ClassProperty"
+    },
+    {
+     "inherited": true,
+     "name": "ActiveInstance",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "WeakObjectProperty"
+    },
+    {
+     "inherited": true,
+     "name": "TimerWorld",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "WeakObjectProperty"
+    }
+   ],
+   "shared_handler_group": "",
+   "shared_with": [],
+   "short_name": "FadeIn",
+   "slot84_offset": "0x2a0",
+   "slot84_va": "0x147864f98",
+   "vtable_va": "0x147864cf8"
+  },
+  {
+   "callbacks": [],
+   "category": "fade",
+   "class_name": "BCS_ChobiCommand_FadeOut",
+   "class_size": 168,
+   "ctor_va": "0x144d661b0",
+   "decoded_exports": 74,
+   "event_kind": "fade_out",
+   "evidence": "exe handler 0x144d661f0 size 849, ctor 0x144d661b0, vtable 0x147865010, slot84 0x1478652b0; p09 contract + agent-39 capstone disassembly",
+   "execute_size": 849,
+   "execute_va": "0x144d661f0",
+   "fully_reversed": true,
+   "group": "external",
+   "handler_note": "Requires ctx/viewport; RGB-nonzero color requires fade object and arms only when duration>0 && Wait; black color updates fade object, starts fade, notifies owner if needed, handles immediate duration<=0 or arms Duration timer when Wait.",
+   "in_schema": true,
+   "parent_class": "BCS_ChobiCommand",
+   "return_contract": "returns_true_and_false",
+   "return_contract_code": "truefalse",
+   "schema_fields": [
+    {
+     "inherited": false,
+     "name": "Duration",
+     "native_offset": "0x98",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0x98",
+     "type": "FloatProperty"
+    },
+    {
+     "inherited": false,
+     "name": "Color",
+     "native_offset": "0x9c",
+     "note": "Execute and constructor use packed dword Color at 0x9c; schema says 0xa0.",
+     "offset_conflict": true,
+     "schema_offset": "0xa0",
+     "type": "StructProperty(Color)"
+    },
+    {
+     "inherited": false,
+     "name": "Wait",
+     "native_offset": "0xa0",
+     "note": "Execute and constructor use byte Wait at 0xa0; schema says 0xb0.",
+     "offset_conflict": true,
+     "schema_offset": "0xb0",
+     "type": "BoolProperty"
+    },
+    {
+     "inherited": true,
+     "name": "RequiredContextClass",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "ClassProperty"
+    },
+    {
+     "inherited": true,
+     "name": "ActiveInstance",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "WeakObjectProperty"
+    },
+    {
+     "inherited": true,
+     "name": "TimerWorld",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "WeakObjectProperty"
+    }
+   ],
+   "shared_handler_group": "",
+   "shared_with": [],
+   "short_name": "FadeOut",
+   "slot84_offset": "0x2a0",
+   "slot84_va": "0x1478652b0",
+   "vtable_va": "0x147865010"
+  },
+  {
+   "callbacks": [],
+   "category": "flow",
+   "class_name": "BCS_ChobiCommand_StartMainGame",
+   "class_size": 160,
+   "ctor_va": "0x144d74a60",
+   "decoded_exports": 18,
+   "event_kind": "start_main_game",
+   "evidence": "exe handler 0x144d74a90 size 63, ctor 0x144d74a60, vtable 0x14788ec98, slot84 0x14788ef38; p09 contract + agent-39 capstone disassembly",
+   "execute_size": 63,
+   "execute_va": "0x144d74a90",
+   "fully_reversed": true,
+   "group": "external",
+   "handler_note": "Requires ctx and main-game subsystem 0x144d56ca0, then calls 0x144df81f0(sub, EventScene@0x98); always returns false.",
+   "in_schema": true,
+   "parent_class": "BCS_ChobiCommand",
+   "return_contract": "returns_false",
+   "return_contract_code": "false",
+   "schema_fields": [
+    {
+     "inherited": false,
+     "name": "EventScene",
+     "native_offset": "0x98",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0x98",
+     "type": "BoolProperty"
+    },
+    {
+     "inherited": true,
+     "name": "RequiredContextClass",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "ClassProperty"
+    },
+    {
+     "inherited": true,
+     "name": "ActiveInstance",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "WeakObjectProperty"
+    },
+    {
+     "inherited": true,
+     "name": "TimerWorld",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "WeakObjectProperty"
+    }
+   ],
+   "shared_handler_group": "",
+   "shared_with": [],
+   "short_name": "StartMainGame",
+   "slot84_offset": "0x2a0",
+   "slot84_va": "0x14788ef38",
+   "vtable_va": "0x14788ec98"
+  },
+  {
+   "callbacks": [],
+   "category": "flow",
+   "class_name": "BCS_ChobiCommand_StartSearchMode",
+   "class_size": 160,
+   "ctor_va": "0x144d74ad0",
+   "decoded_exports": 6,
+   "event_kind": "start_search_mode",
+   "evidence": "exe handler 0x144d74b00 size 71, ctor 0x144d74ad0, vtable 0x14788efc0, slot84 0x14788f260; p09 contract + agent-39 capstone disassembly",
+   "execute_size": 71,
+   "execute_va": "0x144d74b00",
+   "fully_reversed": true,
+   "group": "external",
+   "handler_note": "Requires ctx and search subsystem 0x144d56dc0, then calls 0x144e200f0(sub, Win@0x98, EventScene@0x99); always returns false.",
+   "in_schema": true,
+   "parent_class": "BCS_ChobiCommand",
+   "return_contract": "returns_false",
+   "return_contract_code": "false",
+   "schema_fields": [
+    {
+     "inherited": false,
+     "name": "Win",
+     "native_offset": "0x98",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0x98",
+     "type": "BoolProperty"
+    },
+    {
+     "inherited": false,
+     "name": "EventScene",
+     "native_offset": "0x99",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "0x99",
+     "type": "BoolProperty"
+    },
+    {
+     "inherited": true,
+     "name": "RequiredContextClass",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "ClassProperty"
+    },
+    {
+     "inherited": true,
+     "name": "ActiveInstance",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "WeakObjectProperty"
+    },
+    {
+     "inherited": true,
+     "name": "TimerWorld",
+     "native_offset": "",
+     "note": "",
+     "offset_conflict": false,
+     "schema_offset": "",
+     "type": "WeakObjectProperty"
+    }
+   ],
+   "shared_handler_group": "",
+   "shared_with": [],
+   "short_name": "StartSearchMode",
+   "slot84_offset": "0x2a0",
+   "slot84_va": "0x14788f260",
+   "vtable_va": "0x14788efc0"
+  }
+ ],
+ "limitations": [
+  {
+   "class_name": "BCS_ChobiCommand_WaitConfirm",
+   "fully_reversed": false,
+   "handler_note": "Top-level tree recovered (reset, ctx/world/ActiveDialog class checks, widget flag, delegate bind, wait arm 0.0f, confirm/cancel/timer branches); nested dialog-widget cleanup helper internals are only partially modeled.",
+   "short_name": "WaitConfirm"
+  },
+  {
+   "class_name": "BCS_ChobiCommand_WaitPickKeyItems",
+   "fully_reversed": false,
+   "handler_note": "Top-level reset/world/selection-subsystem/item-resolution branches recovered; item-entry animation/selection subobject internals and shifted native layout above 0xd0 are only partially modeled.",
+   "short_name": "WaitPickKeyItems"
+  },
+  {
+   "class_name": "BCS_ChobiCommand_WaitSelectGlass",
+   "fully_reversed": false,
+   "handler_note": "Top-level reset/ctx/subsystem/PlacementHandler class checks, arm wait, candidate-list and selection invocation branches recovered; selection subsystem internals are partially modeled.",
+   "short_name": "WaitSelectGlass"
+  },
+  {
+   "class_name": "BCS_ChobiCommand_Dialogue",
+   "fully_reversed": false,
+   "handler_note": "Top-level reset R, global/skip cleanup fallback, ctx/widget-context/speech-parameter/text-object checks, callbacks and start branches recovered; full 3639-byte handler text-animation/voice subpaths remain partially modeled.",
+   "short_name": "Dialogue"
+  },
+  {
+   "class_name": "BCS_ChobiCommand_DialogueNoVoice",
+   "fully_reversed": false,
+   "handler_note": "Shares Dialogue Execute 0x144d7c790; constructor chains Dialogue and sets native byte +0xc0=1 (no p09 own properties).",
+   "short_name": "DialogueNoVoice"
+  },
+  {
+   "class_name": "BCS_ChobiCommand_VoiceSyncDialogue",
+   "fully_reversed": false,
+   "handler_note": "Shares Dialogue Execute 0x144d7c790; constructor chains DialogueNoVoice and sets native byte +0xc1=1 (no p09 own properties).",
+   "short_name": "VoiceSyncDialogue"
+  },
+  {
+   "class_name": "BCS_ChobiCommand_ChoiceDialogue",
+   "fully_reversed": false,
+   "handler_note": "Acquires ctx+0x80 weak target with class check, rejects 0x141205d60 != 0, stores resolved object, then tail-jumps to Dialogue (0x144d7c790); nested dialogue internals partially modeled.",
+   "short_name": "ChoiceDialogue"
+  },
+  {
+   "class_name": "BCS_ChobiCommand_AcceptDialogue",
+   "fully_reversed": false,
+   "handler_note": "Shares Execute 0x144d7b470 with ChoiceDialogue; constructor chains Dialogue base and writes its own vtable.",
+   "short_name": "AcceptDialogue"
+  }
+ ],
+ "provenance": {
+  "class_scope": "29 BCS_ChobiCommand classes: 11 wait, 5 dialogue, 13 external-block audio/animation/fade/flow",
+  "executable": {
+   "image_base": "0x140000000",
+   "path": "C:/dgps4-cache/original/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+   "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+  },
+  "method": [
+   "p09 contract metadata (classes, schema, handler VAs, exports) cross-checked against analysis/gameplay/eventscript_vm_recovered.json",
+   "capstone disassembly of 29 Execute bodies, 29 constructors and shared wait helpers from the original shipping exe",
+   "126 decoded EventScripts scanned for family class usage and export counts"
+  ],
+  "vector_model": "Function-level host evaluation vectors encode recovered branch order using explicit presence/outcome fields for engine subsystems; they are not reconstructed UE object memory layouts."
+ },
+ "schema": "dgps4.bcs_family_recovered/1",
+ "schema_native_conflicts": [
+  {
+   "class_name": "BCS_ChobiCommand_WaitEvent",
+   "native_offset": "0xa0",
+   "note": "Execute reads float MaxWaitSeconds at cmd+0xa0; schema places it at 0xa8.",
+   "property": "MaxWaitSeconds",
+   "schema_offset": "0xa8",
+   "short_name": "WaitEvent"
+  },
+  {
+   "class_name": "BCS_ChobiCommand_WaitPickKeyItems",
+   "native_offset": "0xd4",
+   "note": "Constructor writes FName 'O' at 0xd4; schema says 0xd0; extra float 1.0f is written at 0xd0.",
+   "property": "AppearFadeParameter",
+   "schema_offset": "0xd0",
+   "short_name": "WaitPickKeyItems"
+  },
+  {
+   "class_name": "BCS_ChobiCommand_WaitPickKeyItems",
+   "native_offset": "0xdc",
+   "note": "Constructor writes float 0.15f at 0xdc; schema says 0xd8.",
+   "property": "AppearInterval",
+   "schema_offset": "0xd8",
+   "short_name": "WaitPickKeyItems"
+  },
+  {
+   "class_name": "BCS_ChobiCommand_WaitPickKeyItems",
+   "native_offset": "0xdc",
+   "note": "Schema offset 0xdc overlaps the float 0.15f written by the constructor; native enum value not established.",
+   "property": "AppearStyle",
+   "schema_offset": "0xdc",
+   "short_name": "WaitPickKeyItems"
+  },
+  {
+   "class_name": "BCS_ChobiCommand_WaitPickKeyItems",
+   "native_offset": "0x138",
+   "note": "Constructor writes byte 1 at native 0x138; schema places ShowInfo at 0x128 (which receives 0x14115eda0 in the constructor).",
+   "property": "ShowInfo",
+   "schema_offset": "0x128",
+   "short_name": "WaitPickKeyItems"
+  },
+  {
+   "class_name": "BCS_ChobiCommand_PlaySE",
+   "native_offset": "0xac",
+   "note": "Execute reads FName Name at 0xac; schema says 0xb0.",
+   "property": "Name",
+   "schema_offset": "0xb0",
+   "short_name": "PlaySE"
+  },
+  {
+   "class_name": "BCS_ChobiCommand_PlaySE",
+   "native_offset": "0xb4",
+   "note": "Execute reads byte Loop at 0xb4; schema says 0xb8.",
+   "property": "Loop",
+   "schema_offset": "0xb8",
+   "short_name": "PlaySE"
+  },
+  {
+   "class_name": "BCS_ChobiCommand_PlaySE",
+   "native_offset": "0xb8",
+   "note": "Execute reads float FadeInTime at 0xb8; schema says 0xbc.",
+   "property": "FadeInTime",
+   "schema_offset": "0xbc",
+   "short_name": "PlaySE"
+  },
+  {
+   "class_name": "BCS_ChobiCommand_PlaySE",
+   "native_offset": "0xbc",
+   "note": "Execute reads byte keep flag at 0xbc; schema says 0xc0.",
+   "property": "bKeepAfterScriptEnd",
+   "schema_offset": "0xc0",
+   "short_name": "PlaySE"
+  },
+  {
+   "class_name": "BCS_ChobiCommand_FadeOut",
+   "native_offset": "0x9c",
+   "note": "Execute and constructor use packed dword Color at 0x9c; schema says 0xa0.",
+   "property": "Color",
+   "schema_offset": "0xa0",
+   "short_name": "FadeOut"
+  },
+  {
+   "class_name": "BCS_ChobiCommand_FadeOut",
+   "native_offset": "0xa0",
+   "note": "Execute and constructor use byte Wait at 0xa0; schema says 0xb0.",
+   "property": "Wait",
+   "schema_offset": "0xb0",
+   "short_name": "FadeOut"
+  }
+ ],
+ "source_hashes": {
+  "algorithm": "sha256",
+  "builder": {
+   "bytes": 73668,
+   "path": "tools/gameplay/gen_bcs_handler_vectors.py",
+   "sha256": "3be8bd7b1989f4f15d3de7c262dfc480a843cb3054e2d156e970259cf9ebe3ff"
+  },
+  "committed_inputs": {
+   "analysis/gameplay/event_scripts_decoded.json": {
+    "bytes": 3447156,
+    "sha256": "4033434e0ee73f341e68dfb9763e86ad9f560c735302889e9608a86a394dd52c"
+   },
+   "analysis/gameplay/eventscript_vm_recovered.json": {
+    "bytes": 2510589,
+    "sha256": "c12451a6f23266ac68e058e393e118b43916abac222693e89b5c2d08f0d66642"
+   }
+  }
+ },
+ "summary": {
+  "agent39_disasm_ctor_classes": 26,
+  "classes": 29,
+  "ctor_default_classes": 29,
+  "ctor_default_fields": 77,
+  "decoded_exports_total": 2130,
+  "fully_reversed_false": 8,
+  "fully_reversed_true": 21,
+  "groups": {
+   "dialogue": 5,
+   "external": 13,
+   "wait": 11
+  },
+  "handler_vectors": 135,
+  "p09_ctor_classes": 3,
+  "return_contracts": {
+   "returns_false": 6,
+   "returns_false_or_dynamic": 2,
+   "returns_true_and_false": 15,
+   "void_or_unspecified": 6
+  },
+  "schema_native_offset_conflicts": 11,
+  "schema_properties_total": 236,
+  "wait_op_vectors": 9,
+  "wait_skip_vectors": 4
+ },
+ "task": "p17",
+ "title": "Recovered BCS wait/dialogue/external command family (29 classes) from the shipping UE 5.8 executable",
+ "unknowns": [
+  "U6: CDO/native default object values are not available from cooked assets; constructor defaults below are shipping ctor writes, not CDO values.",
+  "U8: downstream callees of several bound delegates (e.g. 0x144d759c0, 0x144d74ec0, 0x144d8ec40, 0x144d68de0, 0x144d8e800) are invoked by engine callbacks after Execute returns and are not evaluated by handler vectors.",
+  "U11: base CBS_Command_Dialogue / BCS_ChobiCommand_SubLevelBase properties remain the owner of agent-2's exe-side closure task; this slice records only the p09 schema view and observed native offsets in these 29 classes.",
+  "Partial handlers (8 classes): WaitConfirm, WaitPickKeyItems, WaitSelectGlass, Dialogue, DialogueNoVoice, VoiceSyncDialogue, ChoiceDialogue and AcceptDialogue have fully_reversed=false with explicit limitation notes.",
+  "WaitChoice outcome fields (choices_selected, choice_canceled, cancel_reason, widget_call_true) model state produced between handler entry and the widget virtual call; they are vector inputs, not serialized command properties.",
+  "PlayFamAnim closure delegates bound on the animation handle (+0x30/+0x58) are documented but their downstream code is outside Execute."
+ ],
+ "validation_126_scripts": {
+  "all_checks_passed": true,
+  "decoded_counts": {
+   "assets": 126,
+   "errors": 0,
+   "exports_decoded": 6547,
+   "exports_failed": 0,
+   "exports_total": 6547,
+   "properties_decoded": 6541,
+   "trailing_4_zero_bytes_ok": 6547,
+   "trailing_bytes_stripped": 26188
+  },
+  "family_exports_total": 2130,
+  "p09_counts": {
+   "command_exports": 6054,
+   "condition_exports": 367,
+   "expected_from_p54": {
+    "command_exports": 6054,
+    "condition_exports": 367,
+    "exports_total": 6547,
+    "properties_total": 6541,
+    "root_exports": 126,
+    "scripts": 126,
+    "subobjects": 3364,
+    "top_level_nodes": 3057
+   },
+   "exports_total": 6547,
+   "properties_total": 6541,
+   "root_exports": 126,
+   "scripts": 126,
+   "subobjects": 3364,
+   "top_level_nodes": 3057
+  },
+  "per_class_usage": {
+   "BCS_ChobiCommand_AcceptDialogue": {
+    "decoded_exports": 3,
+    "scripts": 3
+   },
+   "BCS_ChobiCommand_ChoiceDialogue": {
+    "decoded_exports": 1,
+    "scripts": 1
+   },
+   "BCS_ChobiCommand_Dialogue": {
+    "decoded_exports": 978,
+    "scripts": 80
+   },
+   "BCS_ChobiCommand_DialogueNoVoice": {
+    "decoded_exports": 42,
+    "scripts": 7
+   },
+   "BCS_ChobiCommand_FadeIn": {
+    "decoded_exports": 247,
+    "scripts": 42
+   },
+   "BCS_ChobiCommand_FadeOut": {
+    "decoded_exports": 74,
+    "scripts": 38
+   },
+   "BCS_ChobiCommand_PlayBGM": {
+    "decoded_exports": 38,
+    "scripts": 24
+   },
+   "BCS_ChobiCommand_PlayFamAnim": {
+    "decoded_exports": 95,
+    "scripts": 29
+   },
+   "BCS_ChobiCommand_PlayFamAnimKeepCamera": {
+    "decoded_exports": 2,
+    "scripts": 1
+   },
+   "BCS_ChobiCommand_PlayFamAnimNoVoice": {
+    "decoded_exports": 6,
+    "scripts": 5
+   },
+   "BCS_ChobiCommand_PlaySE": {
+    "decoded_exports": 116,
+    "scripts": 49
+   },
+   "BCS_ChobiCommand_PlaySearchFamAnim": {
+    "decoded_exports": 309,
+    "scripts": 7
+   },
+   "BCS_ChobiCommand_SetBGMVolume": {
+    "decoded_exports": 59,
+    "scripts": 29
+   },
+   "BCS_ChobiCommand_StartMainGame": {
+    "decoded_exports": 18,
+    "scripts": 9
+   },
+   "BCS_ChobiCommand_StartSearchMode": {
+    "decoded_exports": 6,
+    "scripts": 4
+   },
+   "BCS_ChobiCommand_StopBGM": {
+    "decoded_exports": 24,
+    "scripts": 10
+   },
+   "BCS_ChobiCommand_StopSE": {
+    "decoded_exports": 4,
+    "scripts": 3
+   },
+   "BCS_ChobiCommand_VoiceSyncDialogue": {
+    "decoded_exports": 12,
+    "scripts": 3
+   },
+   "BCS_ChobiCommand_WaitCameraFade": {
+    "decoded_exports": 3,
+    "scripts": 3
+   },
+   "BCS_ChobiCommand_WaitChoice": {
+    "decoded_exports": 22,
+    "scripts": 12
+   },
+   "BCS_ChobiCommand_WaitChoiceWithHelp": {
+    "decoded_exports": 11,
+    "scripts": 4
+   },
+   "BCS_ChobiCommand_WaitConfirm": {
+    "decoded_exports": 1,
+    "scripts": 1
+   },
+   "BCS_ChobiCommand_WaitEvent": {
+    "decoded_exports": 1,
+    "scripts": 1
+   },
+   "BCS_ChobiCommand_WaitFullscreenMovie": {
+    "decoded_exports": 4,
+    "scripts": 4
+   },
+   "BCS_ChobiCommand_WaitMovieTime": {
+    "decoded_exports": 2,
+    "scripts": 1
+   },
+   "BCS_ChobiCommand_WaitNext": {
+    "decoded_exports": 34,
+    "scripts": 17
+   },
+   "BCS_ChobiCommand_WaitPickKeyItems": {
+    "decoded_exports": 2,
+    "scripts": 2
+   },
+   "BCS_ChobiCommand_WaitScriptTime": {
+    "decoded_exports": 12,
+    "scripts": 1
+   },
+   "BCS_ChobiCommand_WaitSelectGlass": {
+    "decoded_exports": 4,
+    "scripts": 4
+   }
+  },
+  "scripts_with_family_commands": 107
+ },
+ "wait_helpers": {
+  "arm_wait": {
+   "semantics": "completion_flag=false; cancel old timer; if max_wait_seconds>0 && world_valid: timer_armed=true, timer_seconds=max_wait_seconds, world_bound=true",
+   "va": "0x144d563d0"
+  },
+  "cancel_wait": {
+   "semantics": "timer_armed=false; timer_seconds=0; world_bound=false",
+   "va": "0x144d56560"
+  },
+  "complete_wait": {
+   "semantics": "if completion_flag already set: cancel and return false; else completion_flag=true, cancel, completion_notified=true, return true",
+   "va": "0x144d56700"
+  },
+  "skip_requested": {
+   "semantics": "context_present && skip_requested",
+   "va": "0x144d56750"
+  }
+ }
+}

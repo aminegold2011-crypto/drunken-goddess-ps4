@@ -1,0 +1,3367 @@
+{
+ "schema": "dgps4.p17_agent38_golden/1",
+ "generator": "tools/gameplay/p17_agent38_conformance.py",
+ "sources": {
+  "eventscript_vm_recovered.json": "c12451a6f23266ac68e058e393e118b43916abac222693e89b5c2d08f0d66642",
+  "event_scripts_decoded.json": "4033434e0ee73f341e68dfb9763e86ad9f560c735302889e9608a86a394dd52c",
+  "eventscript_vm_vectors.json": "9d7793311fce4c665160cfc376263a9719bbf4a8e1fa7a9a5dad431202b91837",
+  "story_bundle.json": "07185bc0632f4bceee3849624b2385bfb8a5233f96ec7f51a8c7437f9c444e70"
+ },
+ "counts": {
+  "commands": 173,
+  "typed_commands": 165,
+  "silent_commands": 4,
+  "bp_commands": 4,
+  "conditions": 53,
+  "conditions_used": 41,
+  "conditions_unused": 12,
+  "vectors_total": 481,
+  "behavioral_vectors": 48,
+  "scripts": 126,
+  "exports_total": 6547,
+  "command_exports": 6054,
+  "condition_exports": 367,
+  "run_script_exports": 153,
+  "unresolved_run_script_exports": 1,
+  "bp_command_exports": 17
+ },
+ "vector_counts": {
+  "vm_core": 39,
+  "commands": 173,
+  "conditions": 53,
+  "opcode_total": 226,
+  "serialization": 42,
+  "behavioral": 48,
+  "scripts": 126,
+  "total": 481
+ },
+ "behavioral_vector_ids": [
+  "vm.slot84_false_runs_post_exec",
+  "vm.slot84_true_yields_waiting",
+  "vm.nested_frame_keeps_active",
+  "vm.wait_helper_sets_wait_flag",
+  "vm.jump_registers_ctx_target",
+  "vm.leaf_returns_false",
+  "vm.post_exec_guard",
+  "vm.async_cb_guard",
+  "vm.abort_entry",
+  "vm.stop_run_idempotent",
+  "cond.negate_wrapper_xor",
+  "cond.negate_wrapper_xor_true",
+  "cond.array_empty_false",
+  "cond.array_and_short_circuit",
+  "cond.compare_ops",
+  "cond.cbs_argbool_missing_false",
+  "cond.cbs_argbool_true",
+  "cond.cbs_argint_equal",
+  "cond.cbs_resultindex_default_eq_1",
+  "cond.cbs_resulttag_equal",
+  "cond.cbs_argtag_absent_inverted",
+  "cond.cbs_random_threshold",
+  "cond.switch_match_true",
+  "cond.switch_match_false",
+  "cond.switch_match_aborted",
+  "cbs.if_empty_conditions_true",
+  "cbs.if_false_picks_else",
+  "cbs.if_abort_generation",
+  "cbs.switch_first_match_wins",
+  "cbs.switch_default_empty_conditions",
+  "cbs.switch_no_match_completes",
+  "cbs.case_weight_push_commands",
+  "cbs.random_weighted_selection",
+  "cbs.random_no_positive_weights",
+  "cbs.runscript_success_pushes_frame",
+  "cbs.runscript_missing_target_defect",
+  "cbs.runscript_self_recursion_guard",
+  "cbs.callfunction_void_completes",
+  "bp.addcoinbattlewin_program",
+  "bp.hidecoinui_program",
+  "bp.selectglassguide_show_hide",
+  "bp.unused_letterbox_programs",
+  "scripts.all_126_validate",
+  "scripts.runscript_counts",
+  "scripts.cs_event_060_00_absent_no_alias",
+  "scripts.object_reference_integrity",
+  "scripts.switch_inventory_and_anomalies",
+  "scripts.backward_jumps"
+ ],
+ "dangling_run_script": {
+  "script": "/Game/Bacchus/EventScript/Search/CS_Serach_ConfirmFinishSearch",
+  "export_index": 44,
+  "target": "/Game/Bacchus/EventScript/Event/EVENT_060/CS_EVENT_060_00.CS_EVENT_060_00"
+ },
+ "commands": [
+  {
+   "class": "BCS_ChobiCommand_AcceptDialogue",
+   "dispatch": "typed_event",
+   "event_kind": "dialogue",
+   "category": "dialogue",
+   "family": "BCS",
+   "decoded_exports": 3
+  },
+  {
+   "class": "BCS_ChobiCommand_AchieveEnding",
+   "dispatch": "typed_event",
+   "event_kind": "achieve_ending",
+   "category": "save",
+   "family": "BCS",
+   "decoded_exports": 11
+  },
+  {
+   "class": "BCS_ChobiCommand_Achievement",
+   "dispatch": "typed_event",
+   "event_kind": "achievement",
+   "category": "save",
+   "family": "BCS",
+   "decoded_exports": 2
+  },
+  {
+   "class": "BCS_ChobiCommand_AddCoin",
+   "dispatch": "typed_event",
+   "event_kind": "add_coin",
+   "category": "gameplay",
+   "family": "BCS",
+   "decoded_exports": 1
+  },
+  {
+   "class": "BCS_ChobiCommand_AddGlass",
+   "dispatch": "typed_event",
+   "event_kind": "add_glass",
+   "category": "glass",
+   "family": "BCS",
+   "decoded_exports": 4
+  },
+  {
+   "class": "BCS_ChobiCommand_AdvanceChallengeRounds",
+   "dispatch": "typed_event",
+   "event_kind": "advance_challenge_rounds",
+   "category": "gameplay",
+   "family": "BCS",
+   "decoded_exports": 4
+  },
+  {
+   "class": "BCS_ChobiCommand_ApplyBattleStartBonus",
+   "dispatch": "typed_event",
+   "event_kind": "apply_battle_start_bonus",
+   "category": "gameplay",
+   "family": "BCS",
+   "decoded_exports": 1
+  },
+  {
+   "class": "BCS_ChobiCommand_ApproveLevelAdvance",
+   "dispatch": "typed_event",
+   "event_kind": "approve_level_advance",
+   "category": "gameplay",
+   "family": "BCS",
+   "decoded_exports": 1
+  },
+  {
+   "class": "BCS_ChobiCommand_ArrangeGlassesSymmetric",
+   "dispatch": "typed_event",
+   "event_kind": "arrange_glasses_symmetric",
+   "category": "glass",
+   "family": "BCS",
+   "decoded_exports": 1
+  },
+  {
+   "class": "BCS_ChobiCommand_BoardEndFaceToCamera",
+   "dispatch": "typed_event",
+   "event_kind": "board_end_face_to_camera",
+   "category": "board",
+   "family": "BCS",
+   "decoded_exports": 2
+  },
+  {
+   "class": "BCS_ChobiCommand_BoardFaceToCamera",
+   "dispatch": "typed_event",
+   "event_kind": "board_face_to_camera",
+   "category": "board",
+   "family": "BCS",
+   "decoded_exports": 2
+  },
+  {
+   "class": "BCS_ChobiCommand_BreakAllGlasses",
+   "dispatch": "typed_event",
+   "event_kind": "break_all_glasses",
+   "category": "glass",
+   "family": "BCS",
+   "decoded_exports": 1
+  },
+  {
+   "class": "BCS_ChobiCommand_CameraShake",
+   "dispatch": "typed_event",
+   "event_kind": "camera_shake",
+   "category": "camera",
+   "family": "BCS",
+   "decoded_exports": 8
+  },
+  {
+   "class": "BCS_ChobiCommand_ChangeComicImage",
+   "dispatch": "typed_event",
+   "event_kind": "change_comic_image",
+   "category": "comic",
+   "family": "BCS",
+   "decoded_exports": 58
+  },
+  {
+   "class": "BCS_ChobiCommand_ChoiceDialogue",
+   "dispatch": "typed_event",
+   "event_kind": "dialogue",
+   "category": "dialogue",
+   "family": "BCS",
+   "decoded_exports": 1
+  },
+  {
+   "class": "BCS_ChobiCommand_ClearFamRoomMorningTalk",
+   "dispatch": "typed_event",
+   "event_kind": "clear_fam_room_morning_talk",
+   "category": "gameplay",
+   "family": "BCS",
+   "decoded_exports": 1
+  },
+  {
+   "class": "BCS_ChobiCommand_ClearVoiceEffect",
+   "dispatch": "typed_event",
+   "event_kind": "clear_voice_effect",
+   "category": "audio",
+   "family": "BCS",
+   "decoded_exports": 4
+  },
+  {
+   "class": "BCS_ChobiCommand_ComicBlackOut",
+   "dispatch": "typed_event",
+   "event_kind": "comic_black_out",
+   "category": "fade",
+   "family": "BCS",
+   "decoded_exports": 31
+  },
+  {
+   "class": "BCS_ChobiCommand_CountUpFamAlcoholMax",
+   "dispatch": "typed_event",
+   "event_kind": "count_up_fam_alcohol_max",
+   "category": "board",
+   "family": "BCS",
+   "decoded_exports": 3
+  },
+  {
+   "class": "BCS_ChobiCommand_DestroyActor",
+   "dispatch": "typed_event",
+   "event_kind": "destroy_actor",
+   "category": "actor",
+   "family": "BCS",
+   "decoded_exports": 3
+  },
+  {
+   "class": "BCS_ChobiCommand_Dialogue",
+   "dispatch": "typed_event",
+   "event_kind": "dialogue",
+   "category": "dialogue",
+   "family": "BCS",
+   "decoded_exports": 978
+  },
+  {
+   "class": "BCS_ChobiCommand_DialogueNoVoice",
+   "dispatch": "typed_event",
+   "event_kind": "dialogue",
+   "category": "dialogue",
+   "family": "BCS",
+   "decoded_exports": 42
+  },
+  {
+   "class": "BCS_ChobiCommand_DisablePlayerControl",
+   "dispatch": "typed_event",
+   "event_kind": "disable_player_control",
+   "category": "input",
+   "family": "BCS",
+   "decoded_exports": 1
+  },
+  {
+   "class": "BCS_ChobiCommand_EnableDrunkEffect",
+   "dispatch": "typed_event",
+   "event_kind": "enable_drunk_effect",
+   "category": "gameplay",
+   "family": "BCS",
+   "decoded_exports": 9
+  },
+  {
+   "class": "BCS_ChobiCommand_EnablePlayerControl",
+   "dispatch": "typed_event",
+   "event_kind": "enable_player_control",
+   "category": "input",
+   "family": "BCS",
+   "decoded_exports": 5
+  },
+  {
+   "class": "BCS_ChobiCommand_EndBoardDrinkPreview",
+   "dispatch": "typed_event",
+   "event_kind": "end_board_drink_preview",
+   "category": "board",
+   "family": "BCS",
+   "decoded_exports": 2
+  },
+  {
+   "class": "BCS_ChobiCommand_EndComic",
+   "dispatch": "typed_event",
+   "event_kind": "end_comic",
+   "category": "comic",
+   "family": "BCS",
+   "decoded_exports": 4
+  },
+  {
+   "class": "BCS_ChobiCommand_EndMainGame",
+   "dispatch": "typed_event",
+   "event_kind": "end_main_game",
+   "category": "flow",
+   "family": "BCS",
+   "decoded_exports": 1
+  },
+  {
+   "class": "BCS_ChobiCommand_FadeIn",
+   "dispatch": "typed_event",
+   "event_kind": "fade_in",
+   "category": "fade",
+   "family": "BCS",
+   "decoded_exports": 247
+  },
+  {
+   "class": "BCS_ChobiCommand_FadeOut",
+   "dispatch": "typed_event",
+   "event_kind": "fade_out",
+   "category": "fade",
+   "family": "BCS",
+   "decoded_exports": 74
+  },
+  {
+   "class": "BCS_ChobiCommand_HideBoard",
+   "dispatch": "typed_event",
+   "event_kind": "hide_board",
+   "category": "board",
+   "family": "BCS",
+   "decoded_exports": 7
+  },
+  {
+   "class": "BCS_ChobiCommand_HideComicBlackOut",
+   "dispatch": "typed_event",
+   "event_kind": "hide_comic_black_out",
+   "category": "fade",
+   "family": "BCS",
+   "decoded_exports": 11
+  },
+  {
+   "class": "BCS_ChobiCommand_HideDeathCall",
+   "dispatch": "typed_event",
+   "event_kind": "hide_death_call",
+   "category": "ui",
+   "family": "BCS",
+   "decoded_exports": 1
+  },
+  {
+   "class": "BCS_ChobiCommand_HideEnding",
+   "dispatch": "typed_event",
+   "event_kind": "hide_ending",
+   "category": "ui",
+   "family": "BCS",
+   "decoded_exports": 11
+  },
+  {
+   "class": "BCS_ChobiCommand_HideFrame",
+   "dispatch": "typed_event",
+   "event_kind": "hide_frame",
+   "category": "ui",
+   "family": "BCS",
+   "decoded_exports": 10
+  },
+  {
+   "class": "BCS_ChobiCommand_HideFullscreenMovie",
+   "dispatch": "typed_event",
+   "event_kind": "hide_fullscreen_movie",
+   "category": "movie",
+   "family": "BCS",
+   "decoded_exports": 3
+  },
+  {
+   "class": "BCS_ChobiCommand_HideGlowImages",
+   "dispatch": "typed_event",
+   "event_kind": "hide_glow_images",
+   "category": "ui",
+   "family": "BCS",
+   "decoded_exports": 1
+  },
+  {
+   "class": "BCS_ChobiCommand_HideInputGuide",
+   "dispatch": "typed_event",
+   "event_kind": "hide_input_guide",
+   "category": "ui",
+   "family": "BCS",
+   "decoded_exports": 1
+  },
+  {
+   "class": "BCS_ChobiCommand_HideNoise",
+   "dispatch": "typed_event",
+   "event_kind": "hide_noise",
+   "category": "ui",
+   "family": "BCS",
+   "decoded_exports": 2
+  },
+  {
+   "class": "BCS_ChobiCommand_HideOverkillBonus",
+   "dispatch": "typed_event",
+   "event_kind": "hide_overkill_bonus",
+   "category": "ui",
+   "family": "BCS",
+   "decoded_exports": 2
+  },
+  {
+   "class": "BCS_ChobiCommand_HidePlayerAnim",
+   "dispatch": "typed_event",
+   "event_kind": "hide_player_anim",
+   "category": "animation",
+   "family": "BCS",
+   "decoded_exports": 2
+  },
+  {
+   "class": "BCS_ChobiCommand_HideScreenImage",
+   "dispatch": "typed_event",
+   "event_kind": "hide_screen_image",
+   "category": "ui",
+   "family": "BCS",
+   "decoded_exports": 2
+  },
+  {
+   "class": "BCS_ChobiCommand_HideSearchFam",
+   "dispatch": "typed_event",
+   "event_kind": "hide_search_fam",
+   "category": "gameplay",
+   "family": "BCS",
+   "decoded_exports": 17
+  },
+  {
+   "class": "BCS_ChobiCommand_HideSubLevel",
+   "dispatch": "typed_event",
+   "event_kind": "hide_sub_level",
+   "category": "level",
+   "family": "BCS",
+   "decoded_exports": 12
+  },
+  {
+   "class": "BCS_ChobiCommand_HideWhiteOut",
+   "dispatch": "typed_event",
+   "event_kind": "hide_white_out",
+   "category": "fade",
+   "family": "BCS",
+   "decoded_exports": 8
+  },
+  {
+   "class": "BCS_ChobiCommand_LockInput",
+   "dispatch": "typed_event",
+   "event_kind": "lock_input",
+   "category": "input",
+   "family": "BCS",
+   "decoded_exports": 2
+  },
+  {
+   "class": "BCS_ChobiCommand_MarkPaintingSeen",
+   "dispatch": "typed_event",
+   "event_kind": "mark_painting_seen",
+   "category": "save",
+   "family": "BCS",
+   "decoded_exports": 3
+  },
+  {
+   "class": "BCS_ChobiCommand_MarkTipAcquired",
+   "dispatch": "typed_event",
+   "event_kind": "mark_tip_acquired",
+   "category": "save",
+   "family": "BCS",
+   "decoded_exports": 4
+  },
+  {
+   "class": "BCS_ChobiCommand_MoveComicImage",
+   "dispatch": "typed_event",
+   "event_kind": "move_comic_image",
+   "category": "comic",
+   "family": "BCS",
+   "decoded_exports": 6
+  },
+  {
+   "class": "BCS_ChobiCommand_PauseMovie",
+   "dispatch": "typed_event",
+   "event_kind": "pause_movie",
+   "category": "movie",
+   "family": "BCS",
+   "decoded_exports": 1
+  },
+  {
+   "class": "BCS_ChobiCommand_PlayBGM",
+   "dispatch": "typed_event",
+   "event_kind": "play_bgm",
+   "category": "audio",
+   "family": "BCS",
+   "decoded_exports": 38
+  },
+  {
+   "class": "BCS_ChobiCommand_PlayFamAnim",
+   "dispatch": "typed_event",
+   "event_kind": "play_fam_anim",
+   "category": "animation",
+   "family": "BCS",
+   "decoded_exports": 95
+  },
+  {
+   "class": "BCS_ChobiCommand_PlayFamAnimKeepCamera",
+   "dispatch": "typed_event",
+   "event_kind": "play_fam_anim",
+   "category": "animation",
+   "family": "BCS",
+   "decoded_exports": 2
+  },
+  {
+   "class": "BCS_ChobiCommand_PlayFamAnimNoVoice",
+   "dispatch": "typed_event",
+   "event_kind": "play_fam_anim",
+   "category": "animation",
+   "family": "BCS",
+   "decoded_exports": 6
+  },
+  {
+   "class": "BCS_ChobiCommand_PlayFamTrickCutIn",
+   "dispatch": "typed_event",
+   "event_kind": "play_fam_trick_cut_in",
+   "category": "animation",
+   "family": "BCS",
+   "decoded_exports": 1
+  },
+  {
+   "class": "BCS_ChobiCommand_PlayFullscreenFlipbook",
+   "dispatch": "typed_event",
+   "event_kind": "play_fullscreen_flipbook",
+   "category": "animation",
+   "family": "BCS",
+   "decoded_exports": 1
+  },
+  {
+   "class": "BCS_ChobiCommand_PlayFullscreenMovie",
+   "dispatch": "typed_event",
+   "event_kind": "play_fullscreen_movie",
+   "category": "movie",
+   "family": "BCS",
+   "decoded_exports": 9
+  },
+  {
+   "class": "BCS_ChobiCommand_PlayMovie",
+   "dispatch": "typed_event",
+   "event_kind": "play_movie",
+   "category": "movie",
+   "family": "BCS",
+   "decoded_exports": 13
+  },
+  {
+   "class": "BCS_ChobiCommand_PlayPlayerAnim",
+   "dispatch": "typed_event",
+   "event_kind": "play_player_anim",
+   "category": "animation",
+   "family": "BCS",
+   "decoded_exports": 11
+  },
+  {
+   "class": "BCS_ChobiCommand_PlaySE",
+   "dispatch": "typed_event",
+   "event_kind": "play_se",
+   "category": "audio",
+   "family": "BCS",
+   "decoded_exports": 116
+  },
+  {
+   "class": "BCS_ChobiCommand_PlaySearchFamAnim",
+   "dispatch": "typed_event",
+   "event_kind": "play_fam_anim",
+   "category": "animation",
+   "family": "BCS",
+   "decoded_exports": 309
+  },
+  {
+   "class": "BCS_ChobiCommand_PlaySequence",
+   "dispatch": "typed_event",
+   "event_kind": "play_sequence",
+   "category": "animation",
+   "family": "BCS",
+   "decoded_exports": 1
+  },
+  {
+   "class": "BCS_ChobiCommand_PlaySkillMovie",
+   "dispatch": "typed_event",
+   "event_kind": "play_skill_movie",
+   "category": "movie",
+   "family": "BCS",
+   "decoded_exports": 2
+  },
+  {
+   "class": "BCS_ChobiCommand_PlayStaffRoll",
+   "dispatch": "typed_event",
+   "event_kind": "play_staff_roll",
+   "category": "ui",
+   "family": "BCS",
+   "decoded_exports": 2
+  },
+  {
+   "class": "BCS_ChobiCommand_PreloadClass",
+   "dispatch": "typed_event",
+   "event_kind": "preload_class",
+   "category": "system",
+   "family": "BCS",
+   "decoded_exports": 2
+  },
+  {
+   "class": "BCS_ChobiCommand_PreloadFamAnim",
+   "dispatch": "typed_event",
+   "event_kind": "preload_fam_anim",
+   "category": "animation",
+   "family": "BCS",
+   "decoded_exports": 2
+  },
+  {
+   "class": "BCS_ChobiCommand_PreloadFamTrickCutIn",
+   "dispatch": "typed_event",
+   "event_kind": "preload_fam_trick_cut_in",
+   "category": "animation",
+   "family": "BCS",
+   "decoded_exports": 1
+  },
+  {
+   "class": "BCS_ChobiCommand_PreloadMovie",
+   "dispatch": "typed_event",
+   "event_kind": "preload_movie",
+   "category": "movie",
+   "family": "BCS",
+   "decoded_exports": 2
+  },
+  {
+   "class": "BCS_ChobiCommand_PrepareBoardDrinkPreview",
+   "dispatch": "typed_event",
+   "event_kind": "prepare_board_drink_preview",
+   "category": "board",
+   "family": "BCS",
+   "decoded_exports": 2
+  },
+  {
+   "class": "BCS_ChobiCommand_RadialBlur",
+   "dispatch": "typed_event",
+   "event_kind": "radial_blur",
+   "category": "camera",
+   "family": "BCS",
+   "decoded_exports": 1
+  },
+  {
+   "class": "BCS_ChobiCommand_RecordOneNight",
+   "dispatch": "typed_event",
+   "event_kind": "record_one_night",
+   "category": "save",
+   "family": "BCS",
+   "decoded_exports": 2
+  },
+  {
+   "class": "BCS_ChobiCommand_ReleaseWinCamera",
+   "dispatch": "typed_event",
+   "event_kind": "release_win_camera",
+   "category": "camera",
+   "family": "BCS",
+   "decoded_exports": 6
+  },
+  {
+   "class": "BCS_ChobiCommand_RemoveAllGlasses",
+   "dispatch": "typed_event",
+   "event_kind": "remove_all_glasses",
+   "category": "glass",
+   "family": "BCS",
+   "decoded_exports": 8
+  },
+  {
+   "class": "BCS_ChobiCommand_ResetCameraOffset",
+   "dispatch": "typed_event",
+   "event_kind": "reset_camera_offset",
+   "category": "camera",
+   "family": "BCS",
+   "decoded_exports": 4
+  },
+  {
+   "class": "BCS_ChobiCommand_ResetDepthOfField",
+   "dispatch": "typed_event",
+   "event_kind": "reset_depth_of_field",
+   "category": "camera",
+   "family": "BCS",
+   "decoded_exports": 34
+  },
+  {
+   "class": "BCS_ChobiCommand_ResetScreenDark",
+   "dispatch": "typed_event",
+   "event_kind": "reset_screen_dark",
+   "category": "fade",
+   "family": "BCS",
+   "decoded_exports": 1
+  },
+  {
+   "class": "BCS_ChobiCommand_ResetVignette",
+   "dispatch": "typed_event",
+   "event_kind": "reset_vignette",
+   "category": "camera",
+   "family": "BCS",
+   "decoded_exports": 10
+  },
+  {
+   "class": "BCS_ChobiCommand_RestartMainGame",
+   "dispatch": "typed_event",
+   "event_kind": "restart_main_game",
+   "category": "flow",
+   "family": "BCS",
+   "decoded_exports": 1
+  },
+  {
+   "class": "BCS_ChobiCommand_ResumeSearchMode",
+   "dispatch": "typed_event",
+   "event_kind": "resume_search_mode",
+   "category": "flow",
+   "family": "BCS",
+   "decoded_exports": 1
+  },
+  {
+   "class": "BCS_ChobiCommand_RetryFromLastBattleOnRetry",
+   "dispatch": "typed_event",
+   "event_kind": "retry_from_last_battle_on_retry",
+   "category": "save",
+   "family": "BCS",
+   "decoded_exports": 1
+  },
+  {
+   "class": "BCS_ChobiCommand_RetryFromPreviousSearchOnRetry",
+   "dispatch": "typed_event",
+   "event_kind": "retry_from_previous_search_on_retry",
+   "category": "save",
+   "family": "BCS",
+   "decoded_exports": 2
+  },
+  {
+   "class": "BCS_ChobiCommand_RetryFromSearchOnRetry",
+   "dispatch": "typed_event",
+   "event_kind": "retry_from_search_on_retry",
+   "category": "save",
+   "family": "BCS",
+   "decoded_exports": 6
+  },
+  {
+   "class": "BCS_ChobiCommand_SetActorTexture",
+   "dispatch": "typed_event",
+   "event_kind": "set_actor_texture",
+   "category": "actor",
+   "family": "BCS",
+   "decoded_exports": 1
+  },
+  {
+   "class": "BCS_ChobiCommand_SetBGMVolume",
+   "dispatch": "typed_event",
+   "event_kind": "set_bgm_volume",
+   "category": "audio",
+   "family": "BCS",
+   "decoded_exports": 59
+  },
+  {
+   "class": "BCS_ChobiCommand_SetCameraFOV",
+   "dispatch": "typed_event",
+   "event_kind": "set_camera_fov",
+   "category": "camera",
+   "family": "BCS",
+   "decoded_exports": 6
+  },
+  {
+   "class": "BCS_ChobiCommand_SetCameraOffset",
+   "dispatch": "typed_event",
+   "event_kind": "set_camera_offset",
+   "category": "camera",
+   "family": "BCS",
+   "decoded_exports": 65
+  },
+  {
+   "class": "BCS_ChobiCommand_SetChallengeBGMLevel",
+   "dispatch": "typed_event",
+   "event_kind": "set_challenge_bgm_level",
+   "category": "audio",
+   "family": "BCS",
+   "decoded_exports": 5
+  },
+  {
+   "class": "BCS_ChobiCommand_SetComicDialoguePosition",
+   "dispatch": "typed_event",
+   "event_kind": "set_comic_dialogue_position",
+   "category": "comic",
+   "family": "BCS",
+   "decoded_exports": 24
+  },
+  {
+   "class": "BCS_ChobiCommand_SetDepthOfField",
+   "dispatch": "typed_event",
+   "event_kind": "set_depth_of_field",
+   "category": "camera",
+   "family": "BCS",
+   "decoded_exports": 8
+  },
+  {
+   "class": "BCS_ChobiCommand_SetDrunkEffectLevel",
+   "dispatch": "typed_event",
+   "event_kind": "set_drunk_effect_level",
+   "category": "gameplay",
+   "family": "BCS",
+   "decoded_exports": 9
+  },
+  {
+   "class": "BCS_ChobiCommand_SetFamInRoom",
+   "dispatch": "typed_event",
+   "event_kind": "set_fam_in_room",
+   "category": "gameplay",
+   "family": "BCS",
+   "decoded_exports": 5
+  },
+  {
+   "class": "BCS_ChobiCommand_SetFamRoomDocumentsRead",
+   "dispatch": "typed_event",
+   "event_kind": "set_fam_room_documents_read",
+   "category": "save",
+   "family": "BCS",
+   "decoded_exports": 1
+  },
+  {
+   "class": "BCS_ChobiCommand_SetGlassLabel",
+   "dispatch": "typed_event",
+   "event_kind": "set_glass_label",
+   "category": "glass",
+   "family": "BCS",
+   "decoded_exports": 3
+  },
+  {
+   "class": "BCS_ChobiCommand_SetGoddessFragmentDisplayHidden",
+   "dispatch": "typed_event",
+   "event_kind": "set_goddess_fragment_display_hidden",
+   "category": "gameplay",
+   "family": "BCS",
+   "decoded_exports": 1
+  },
+  {
+   "class": "BCS_ChobiCommand_SetKeyItemDisplayHidden",
+   "dispatch": "typed_event",
+   "event_kind": "set_key_item_display_hidden",
+   "category": "gameplay",
+   "family": "BCS",
+   "decoded_exports": 9
+  },
+  {
+   "class": "BCS_ChobiCommand_SetPlayerInFamRoom",
+   "dispatch": "typed_event",
+   "event_kind": "set_player_in_fam_room",
+   "category": "gameplay",
+   "family": "BCS",
+   "decoded_exports": 3
+  },
+  {
+   "class": "BCS_ChobiCommand_SetPlayerLocation",
+   "dispatch": "typed_event",
+   "event_kind": "set_player_location",
+   "category": "gameplay",
+   "family": "BCS",
+   "decoded_exports": 10
+  },
+  {
+   "class": "BCS_ChobiCommand_SetPlayerRotation",
+   "dispatch": "typed_event",
+   "event_kind": "set_player_rotation",
+   "category": "gameplay",
+   "family": "BCS",
+   "decoded_exports": 10
+  },
+  {
+   "class": "BCS_ChobiCommand_SetPresentationLevel",
+   "dispatch": "typed_event",
+   "event_kind": "set_presentation_level",
+   "category": "gameplay",
+   "family": "BCS",
+   "decoded_exports": 2
+  },
+  {
+   "class": "BCS_ChobiCommand_SetScreenDark",
+   "dispatch": "typed_event",
+   "event_kind": "set_screen_dark",
+   "category": "fade",
+   "family": "BCS",
+   "decoded_exports": 2
+  },
+  {
+   "class": "BCS_ChobiCommand_SetVignette",
+   "dispatch": "typed_event",
+   "event_kind": "set_vignette",
+   "category": "camera",
+   "family": "BCS",
+   "decoded_exports": 9
+  },
+  {
+   "class": "BCS_ChobiCommand_SetVoiceEffect",
+   "dispatch": "typed_event",
+   "event_kind": "set_voice_effect",
+   "category": "audio",
+   "family": "BCS",
+   "decoded_exports": 4
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowBlackBelt",
+   "dispatch": "typed_event",
+   "event_kind": "show_black_belt",
+   "category": "ui",
+   "family": "BCS",
+   "decoded_exports": 8
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowBoard",
+   "dispatch": "typed_event",
+   "event_kind": "show_board",
+   "category": "board",
+   "family": "BCS",
+   "decoded_exports": 5
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowBoardDrinkPreview",
+   "dispatch": "typed_event",
+   "event_kind": "show_board_drink_preview",
+   "category": "board",
+   "family": "BCS",
+   "decoded_exports": 1
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowBoardPlayerAlcoholMaxPreview",
+   "dispatch": "typed_event",
+   "event_kind": "show_board_player_alcohol_max_preview",
+   "category": "board",
+   "family": "BCS",
+   "decoded_exports": 1
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowComicChromaKey",
+   "dispatch": "typed_event",
+   "event_kind": "show_comic_chroma_key",
+   "category": "comic",
+   "family": "BCS",
+   "decoded_exports": 3
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowComicFlipbook",
+   "dispatch": "typed_event",
+   "event_kind": "show_comic_flipbook",
+   "category": "comic",
+   "family": "BCS",
+   "decoded_exports": 3
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowComicImageOverlay",
+   "dispatch": "typed_event",
+   "event_kind": "show_comic_image_overlay",
+   "category": "comic",
+   "family": "BCS",
+   "decoded_exports": 2
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowDeathCall",
+   "dispatch": "typed_event",
+   "event_kind": "show_death_call",
+   "category": "ui",
+   "family": "BCS",
+   "decoded_exports": 1
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowEnding",
+   "dispatch": "typed_event",
+   "event_kind": "show_ending",
+   "category": "ui",
+   "family": "BCS",
+   "decoded_exports": 11
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowGlowImage",
+   "dispatch": "typed_event",
+   "event_kind": "show_glow_image",
+   "category": "ui",
+   "family": "BCS",
+   "decoded_exports": 3
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowGrowthScreen",
+   "dispatch": "typed_event",
+   "event_kind": "show_growth_screen",
+   "category": "ui",
+   "family": "BCS",
+   "decoded_exports": 8
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowGrowthScreenLeftOnly",
+   "dispatch": "typed_event",
+   "event_kind": "show_growth_screen_left_only",
+   "category": "ui",
+   "family": "BCS",
+   "decoded_exports": 2
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowInputGuide",
+   "dispatch": "typed_event",
+   "event_kind": "show_input_guide",
+   "category": "ui",
+   "family": "BCS",
+   "decoded_exports": 1
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowItemGet",
+   "dispatch": "typed_event",
+   "event_kind": "show_item_get",
+   "category": "ui",
+   "family": "BCS",
+   "decoded_exports": 6
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowLevelRoundBanner",
+   "dispatch": "typed_event",
+   "event_kind": "show_level_round_banner",
+   "category": "ui",
+   "family": "BCS",
+   "decoded_exports": 1
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowLevelUp",
+   "dispatch": "typed_event",
+   "event_kind": "show_level_up",
+   "category": "ui",
+   "family": "BCS",
+   "decoded_exports": 3
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowMainGameHud",
+   "dispatch": "typed_event",
+   "event_kind": "show_main_game_hud",
+   "category": "ui",
+   "family": "BCS",
+   "decoded_exports": 2
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowNoise",
+   "dispatch": "typed_event",
+   "event_kind": "show_noise",
+   "category": "ui",
+   "family": "BCS",
+   "decoded_exports": 2
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowOverkillBonus",
+   "dispatch": "typed_event",
+   "event_kind": "show_overkill_bonus",
+   "category": "ui",
+   "family": "BCS",
+   "decoded_exports": 3
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowRabbitMemo",
+   "dispatch": "typed_event",
+   "event_kind": "show_rabbit_memo",
+   "category": "ui",
+   "family": "BCS",
+   "decoded_exports": 1
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowScreenImage",
+   "dispatch": "typed_event",
+   "event_kind": "show_screen_image",
+   "category": "ui",
+   "family": "BCS",
+   "decoded_exports": 2
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowSearchFam",
+   "dispatch": "typed_event",
+   "event_kind": "show_search_fam",
+   "category": "gameplay",
+   "family": "BCS",
+   "decoded_exports": 6
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowSoulResult",
+   "dispatch": "typed_event",
+   "event_kind": "show_soul_result",
+   "category": "ui",
+   "family": "BCS",
+   "decoded_exports": 1
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowSubLevel",
+   "dispatch": "typed_event",
+   "event_kind": "show_sub_level",
+   "category": "level",
+   "family": "BCS",
+   "decoded_exports": 10
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowTipsList",
+   "dispatch": "typed_event",
+   "event_kind": "show_tips_list",
+   "category": "ui",
+   "family": "BCS",
+   "decoded_exports": 1
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowTutorial",
+   "dispatch": "typed_event",
+   "event_kind": "show_tutorial",
+   "category": "ui",
+   "family": "BCS",
+   "decoded_exports": 6
+  },
+  {
+   "class": "BCS_ChobiCommand_SpawnActor",
+   "dispatch": "typed_event",
+   "event_kind": "spawn_actor",
+   "category": "actor",
+   "family": "BCS",
+   "decoded_exports": 5
+  },
+  {
+   "class": "BCS_ChobiCommand_SpawnEffect",
+   "dispatch": "typed_event",
+   "event_kind": "spawn_effect",
+   "category": "effect",
+   "family": "BCS",
+   "decoded_exports": 8
+  },
+  {
+   "class": "BCS_ChobiCommand_StartComic",
+   "dispatch": "typed_event",
+   "event_kind": "start_comic",
+   "category": "comic",
+   "family": "BCS",
+   "decoded_exports": 16
+  },
+  {
+   "class": "BCS_ChobiCommand_StartComicNoSkip",
+   "dispatch": "typed_event",
+   "event_kind": "start_comic_no_skip",
+   "category": "comic",
+   "family": "BCS",
+   "decoded_exports": 2
+  },
+  {
+   "class": "BCS_ChobiCommand_StartMainGame",
+   "dispatch": "typed_event",
+   "event_kind": "start_main_game",
+   "category": "flow",
+   "family": "BCS",
+   "decoded_exports": 18
+  },
+  {
+   "class": "BCS_ChobiCommand_StartSearchMode",
+   "dispatch": "typed_event",
+   "event_kind": "start_search_mode",
+   "category": "flow",
+   "family": "BCS",
+   "decoded_exports": 6
+  },
+  {
+   "class": "BCS_ChobiCommand_StopBGM",
+   "dispatch": "typed_event",
+   "event_kind": "stop_bgm",
+   "category": "audio",
+   "family": "BCS",
+   "decoded_exports": 24
+  },
+  {
+   "class": "BCS_ChobiCommand_StopEffect",
+   "dispatch": "typed_event",
+   "event_kind": "stop_effect",
+   "category": "effect",
+   "family": "BCS",
+   "decoded_exports": 5
+  },
+  {
+   "class": "BCS_ChobiCommand_StopEffectImmediate",
+   "dispatch": "typed_event",
+   "event_kind": "stop_effect_immediate",
+   "category": "effect",
+   "family": "BCS",
+   "decoded_exports": 4
+  },
+  {
+   "class": "BCS_ChobiCommand_StopFullscreenFlipbook",
+   "dispatch": "typed_event",
+   "event_kind": "stop_fullscreen_flipbook",
+   "category": "animation",
+   "family": "BCS",
+   "decoded_exports": 1
+  },
+  {
+   "class": "BCS_ChobiCommand_StopMovie",
+   "dispatch": "typed_event",
+   "event_kind": "stop_movie",
+   "category": "movie",
+   "family": "BCS",
+   "decoded_exports": 1
+  },
+  {
+   "class": "BCS_ChobiCommand_StopSE",
+   "dispatch": "typed_event",
+   "event_kind": "stop_se",
+   "category": "audio",
+   "family": "BCS",
+   "decoded_exports": 4
+  },
+  {
+   "class": "BCS_ChobiCommand_TiltBoard",
+   "dispatch": "typed_event",
+   "event_kind": "tilt_board",
+   "category": "board",
+   "family": "BCS",
+   "decoded_exports": 5
+  },
+  {
+   "class": "BCS_ChobiCommand_UseBarDrink",
+   "dispatch": "typed_event",
+   "event_kind": "use_bar_drink",
+   "category": "glass",
+   "family": "BCS",
+   "decoded_exports": 1
+  },
+  {
+   "class": "BCS_ChobiCommand_VanishActor",
+   "dispatch": "typed_event",
+   "event_kind": "vanish_actor",
+   "category": "actor",
+   "family": "BCS",
+   "decoded_exports": 1
+  },
+  {
+   "class": "BCS_ChobiCommand_VoiceSyncDialogue",
+   "dispatch": "typed_event",
+   "event_kind": "dialogue",
+   "category": "dialogue",
+   "family": "BCS",
+   "decoded_exports": 12
+  },
+  {
+   "class": "BCS_ChobiCommand_WaitCameraFade",
+   "dispatch": "typed_event",
+   "event_kind": "wait_camera_fade",
+   "category": "wait",
+   "family": "BCS",
+   "decoded_exports": 3
+  },
+  {
+   "class": "BCS_ChobiCommand_WaitChoice",
+   "dispatch": "typed_event",
+   "event_kind": "wait_choice",
+   "category": "wait",
+   "family": "BCS",
+   "decoded_exports": 22
+  },
+  {
+   "class": "BCS_ChobiCommand_WaitChoiceWithHelp",
+   "dispatch": "typed_event",
+   "event_kind": "wait_choice",
+   "category": "wait",
+   "family": "BCS",
+   "decoded_exports": 11
+  },
+  {
+   "class": "BCS_ChobiCommand_WaitConfirm",
+   "dispatch": "typed_event",
+   "event_kind": "wait_confirm",
+   "category": "wait",
+   "family": "BCS",
+   "decoded_exports": 1
+  },
+  {
+   "class": "BCS_ChobiCommand_WaitEvent",
+   "dispatch": "typed_event",
+   "event_kind": "wait_event",
+   "category": "wait",
+   "family": "BCS",
+   "decoded_exports": 1
+  },
+  {
+   "class": "BCS_ChobiCommand_WaitFullscreenMovie",
+   "dispatch": "typed_event",
+   "event_kind": "wait_fullscreen_movie",
+   "category": "wait",
+   "family": "BCS",
+   "decoded_exports": 4
+  },
+  {
+   "class": "BCS_ChobiCommand_WaitMovieTime",
+   "dispatch": "typed_event",
+   "event_kind": "wait_movie_time",
+   "category": "wait",
+   "family": "BCS",
+   "decoded_exports": 2
+  },
+  {
+   "class": "BCS_ChobiCommand_WaitNext",
+   "dispatch": "typed_event",
+   "event_kind": "wait_next",
+   "category": "wait",
+   "family": "BCS",
+   "decoded_exports": 34
+  },
+  {
+   "class": "BCS_ChobiCommand_WaitPickKeyItems",
+   "dispatch": "typed_event",
+   "event_kind": "wait_pick_key_items",
+   "category": "wait",
+   "family": "BCS",
+   "decoded_exports": 2
+  },
+  {
+   "class": "BCS_ChobiCommand_WaitScriptTime",
+   "dispatch": "typed_event",
+   "event_kind": "wait_script_time",
+   "category": "wait",
+   "family": "BCS",
+   "decoded_exports": 12
+  },
+  {
+   "class": "BCS_ChobiCommand_WaitSelectGlass",
+   "dispatch": "typed_event",
+   "event_kind": "wait_select_glass",
+   "category": "wait",
+   "family": "BCS",
+   "decoded_exports": 4
+  },
+  {
+   "class": "BCS_ChobiCommand_WarpPlayer",
+   "dispatch": "typed_event",
+   "event_kind": "warp_player",
+   "category": "gameplay",
+   "family": "BCS",
+   "decoded_exports": 5
+  },
+  {
+   "class": "BCS_ChobiCommand_WhiteOut",
+   "dispatch": "typed_event",
+   "event_kind": "white_out",
+   "category": "fade",
+   "family": "BCS",
+   "decoded_exports": 8
+  },
+  {
+   "class": "BP_ChobiCommand_AddCoinBattleWin_C",
+   "dispatch": "bp_blueprint",
+   "event_kind": "bp_addcoinbattlewin",
+   "category": "ui",
+   "family": "BP",
+   "decoded_exports": 4
+  },
+  {
+   "class": "BP_ChobiCommand_HideCoinUI_C",
+   "dispatch": "bp_blueprint",
+   "event_kind": "bp_hidecoinui",
+   "category": "ui",
+   "family": "BP",
+   "decoded_exports": 6
+  },
+  {
+   "class": "BP_ChobiCommand_HideSelectGlassGuide_C",
+   "dispatch": "bp_blueprint",
+   "event_kind": "bp_hideselectglassguide",
+   "category": "ui",
+   "family": "BP",
+   "decoded_exports": 4
+  },
+  {
+   "class": "BP_ChobiCommand_ShowSelectGlassGuide_C",
+   "dispatch": "bp_blueprint",
+   "event_kind": "bp_showselectglassguide",
+   "category": "ui",
+   "family": "BP",
+   "decoded_exports": 3
+  },
+  {
+   "class": "CBS_Command_CallFunction",
+   "dispatch": "typed_event",
+   "event_kind": "call_function",
+   "category": "control",
+   "family": "CBS",
+   "decoded_exports": 13
+  },
+  {
+   "class": "CBS_Command_Case",
+   "dispatch": "silent_control",
+   "event_kind": null,
+   "category": "control",
+   "family": "CBS",
+   "decoded_exports": 262
+  },
+  {
+   "class": "CBS_Command_Comment",
+   "dispatch": "silent_control",
+   "event_kind": null,
+   "category": "control",
+   "family": "CBS",
+   "decoded_exports": 1547
+  },
+  {
+   "class": "CBS_Command_If",
+   "dispatch": "typed_event",
+   "event_kind": "if",
+   "category": "control",
+   "family": "CBS",
+   "decoded_exports": 71
+  },
+  {
+   "class": "CBS_Command_Jump",
+   "dispatch": "typed_event",
+   "event_kind": "jump",
+   "category": "control",
+   "family": "CBS",
+   "decoded_exports": 65
+  },
+  {
+   "class": "CBS_Command_Label",
+   "dispatch": "silent_control",
+   "event_kind": null,
+   "category": "control",
+   "family": "CBS",
+   "decoded_exports": 27
+  },
+  {
+   "class": "CBS_Command_Log",
+   "dispatch": "typed_event",
+   "event_kind": "log",
+   "category": "control",
+   "family": "CBS",
+   "decoded_exports": 2
+  },
+  {
+   "class": "CBS_Command_Random",
+   "dispatch": "typed_event",
+   "event_kind": "random",
+   "category": "control",
+   "family": "CBS",
+   "decoded_exports": 82
+  },
+  {
+   "class": "CBS_Command_RunScript",
+   "dispatch": "typed_event",
+   "event_kind": "run_script",
+   "category": "control",
+   "family": "CBS",
+   "decoded_exports": 153
+  },
+  {
+   "class": "CBS_Command_Switch",
+   "dispatch": "typed_event",
+   "event_kind": "switch",
+   "category": "control",
+   "family": "CBS",
+   "decoded_exports": 57
+  },
+  {
+   "class": "CBS_Command_Wait",
+   "dispatch": "typed_event",
+   "event_kind": "wait",
+   "category": "control",
+   "family": "CBS",
+   "decoded_exports": 429
+  },
+  {
+   "class": "CBS_Command_Weight",
+   "dispatch": "silent_control",
+   "event_kind": null,
+   "category": "control",
+   "family": "CBS",
+   "decoded_exports": 475
+  }
+ ],
+ "conditions": [
+  {
+   "class": "BCS_ChobiCondition_AdvanceConditionMetOnWin",
+   "dispatch": "runtime_bcs",
+   "family": "BCS",
+   "used": true,
+   "decoded_exports": 2
+  },
+  {
+   "class": "BCS_ChobiCondition_AfterRetry",
+   "dispatch": "runtime_bcs",
+   "family": "BCS",
+   "used": true,
+   "decoded_exports": 1
+  },
+  {
+   "class": "BCS_ChobiCondition_BarDrinkUsed",
+   "dispatch": "runtime_bcs",
+   "family": "BCS",
+   "used": true,
+   "decoded_exports": 15
+  },
+  {
+   "class": "BCS_ChobiCondition_CanResumeSearch",
+   "dispatch": "runtime_bcs",
+   "family": "BCS",
+   "used": true,
+   "decoded_exports": 1
+  },
+  {
+   "class": "BCS_ChobiCondition_ChallengeBGMLevel",
+   "dispatch": "runtime_bcs",
+   "family": "BCS",
+   "used": true,
+   "decoded_exports": 3
+  },
+  {
+   "class": "BCS_ChobiCondition_ChallengeCanAdvance10",
+   "dispatch": "runtime_bcs",
+   "family": "BCS",
+   "used": true,
+   "decoded_exports": 2
+  },
+  {
+   "class": "BCS_ChobiCondition_ChallengeCanAdvance5",
+   "dispatch": "runtime_bcs",
+   "family": "BCS",
+   "used": true,
+   "decoded_exports": 2
+  },
+  {
+   "class": "BCS_ChobiCondition_ChallengeMode",
+   "dispatch": "runtime_bcs",
+   "family": "BCS",
+   "used": true,
+   "decoded_exports": 23
+  },
+  {
+   "class": "BCS_ChobiCondition_CurrentPhase",
+   "dispatch": "runtime_bcs",
+   "family": "BCS",
+   "used": true,
+   "decoded_exports": 30
+  },
+  {
+   "class": "BCS_ChobiCondition_CurrentRound",
+   "dispatch": "unused_no_schema",
+   "family": "BCS",
+   "used": false,
+   "decoded_exports": 0
+  },
+  {
+   "class": "BCS_ChobiCondition_CurrentTurn",
+   "dispatch": "runtime_bcs",
+   "family": "BCS",
+   "used": true,
+   "decoded_exports": 1
+  },
+  {
+   "class": "BCS_ChobiCondition_DemoBuild",
+   "dispatch": "runtime_bcs",
+   "family": "BCS",
+   "used": true,
+   "decoded_exports": 13
+  },
+  {
+   "class": "BCS_ChobiCondition_EndingAchieved",
+   "dispatch": "runtime_bcs",
+   "family": "BCS",
+   "used": true,
+   "decoded_exports": 6
+  },
+  {
+   "class": "BCS_ChobiCondition_EndingReachedThisRun",
+   "dispatch": "runtime_bcs",
+   "family": "BCS",
+   "used": true,
+   "decoded_exports": 8
+  },
+  {
+   "class": "BCS_ChobiCondition_EverAcquiredKey",
+   "dispatch": "runtime_bcs",
+   "family": "BCS",
+   "used": true,
+   "decoded_exports": 4
+  },
+  {
+   "class": "BCS_ChobiCondition_FamAlcoholPercent",
+   "dispatch": "runtime_bcs",
+   "family": "BCS",
+   "used": true,
+   "decoded_exports": 1
+  },
+  {
+   "class": "BCS_ChobiCondition_FamAlcoholState",
+   "dispatch": "unused_no_schema",
+   "family": "BCS",
+   "used": false,
+   "decoded_exports": 0
+  },
+  {
+   "class": "BCS_ChobiCondition_FamDefeatSealedOnCheer",
+   "dispatch": "runtime_bcs",
+   "family": "BCS",
+   "used": true,
+   "decoded_exports": 1
+  },
+  {
+   "class": "BCS_ChobiCondition_FamInRoom",
+   "dispatch": "runtime_bcs",
+   "family": "BCS",
+   "used": true,
+   "decoded_exports": 7
+  },
+  {
+   "class": "BCS_ChobiCondition_FamOverkill",
+   "dispatch": "runtime_bcs",
+   "family": "BCS",
+   "used": true,
+   "decoded_exports": 6
+  },
+  {
+   "class": "BCS_ChobiCondition_FamRetreatOnWin",
+   "dispatch": "runtime_bcs",
+   "family": "BCS",
+   "used": true,
+   "decoded_exports": 5
+  },
+  {
+   "class": "BCS_ChobiCondition_FamRoomDocumentsRead",
+   "dispatch": "unused_no_schema",
+   "family": "BCS",
+   "used": false,
+   "decoded_exports": 0
+  },
+  {
+   "class": "BCS_ChobiCondition_FamRoomMorningTalk",
+   "dispatch": "runtime_bcs",
+   "family": "BCS",
+   "used": true,
+   "decoded_exports": 1
+  },
+  {
+   "class": "BCS_ChobiCondition_FamTableLevel",
+   "dispatch": "runtime_bcs",
+   "family": "BCS",
+   "used": true,
+   "decoded_exports": 14
+  },
+  {
+   "class": "BCS_ChobiCondition_FamTrickCutIn",
+   "dispatch": "runtime_bcs",
+   "family": "BCS",
+   "used": true,
+   "decoded_exports": 4
+  },
+  {
+   "class": "BCS_ChobiCondition_FirstCheer",
+   "dispatch": "unused_no_schema",
+   "family": "BCS",
+   "used": false,
+   "decoded_exports": 0
+  },
+  {
+   "class": "BCS_ChobiCondition_GameLevel",
+   "dispatch": "runtime_bcs",
+   "family": "BCS",
+   "used": true,
+   "decoded_exports": 31
+  },
+  {
+   "class": "BCS_ChobiCondition_HasEscapeSpecialSoul",
+   "dispatch": "runtime_bcs",
+   "family": "BCS",
+   "used": true,
+   "decoded_exports": 5
+  },
+  {
+   "class": "BCS_ChobiCondition_HasKey",
+   "dispatch": "runtime_bcs",
+   "family": "BCS",
+   "used": true,
+   "decoded_exports": 8
+  },
+  {
+   "class": "BCS_ChobiCondition_KeyItemSpitOnWin",
+   "dispatch": "runtime_bcs",
+   "family": "BCS",
+   "used": true,
+   "decoded_exports": 5
+  },
+  {
+   "class": "BCS_ChobiCondition_KeyItemsReturnOnWin",
+   "dispatch": "runtime_bcs",
+   "family": "BCS",
+   "used": true,
+   "decoded_exports": 8
+  },
+  {
+   "class": "BCS_ChobiCondition_Language",
+   "dispatch": "unused_no_schema",
+   "family": "BCS",
+   "used": false,
+   "decoded_exports": 0
+  },
+  {
+   "class": "BCS_ChobiCondition_LevelAdvanced",
+   "dispatch": "runtime_bcs",
+   "family": "BCS",
+   "used": true,
+   "decoded_exports": 4
+  },
+  {
+   "class": "BCS_ChobiCondition_LoseSearch",
+   "dispatch": "runtime_bcs",
+   "family": "BCS",
+   "used": true,
+   "decoded_exports": 3
+  },
+  {
+   "class": "BCS_ChobiCondition_NewGame",
+   "dispatch": "unused_no_schema",
+   "family": "BCS",
+   "used": false,
+   "decoded_exports": 0
+  },
+  {
+   "class": "BCS_ChobiCondition_OneNightEnding",
+   "dispatch": "runtime_bcs",
+   "family": "BCS",
+   "used": true,
+   "decoded_exports": 1
+  },
+  {
+   "class": "BCS_ChobiCondition_PlayerGoesFirst",
+   "dispatch": "unused_no_schema",
+   "family": "BCS",
+   "used": false,
+   "decoded_exports": 0
+  },
+  {
+   "class": "BCS_ChobiCondition_RabbitHasMemo",
+   "dispatch": "runtime_bcs",
+   "family": "BCS",
+   "used": true,
+   "decoded_exports": 1
+  },
+  {
+   "class": "BCS_ChobiCondition_RabbitMemoAcquired",
+   "dispatch": "unused_no_schema",
+   "family": "BCS",
+   "used": false,
+   "decoded_exports": 0
+  },
+  {
+   "class": "BCS_ChobiCondition_RemainLife",
+   "dispatch": "runtime_bcs",
+   "family": "BCS",
+   "used": true,
+   "decoded_exports": 6
+  },
+  {
+   "class": "BCS_ChobiCondition_SearchResumed",
+   "dispatch": "runtime_bcs",
+   "family": "BCS",
+   "used": true,
+   "decoded_exports": 2
+  },
+  {
+   "class": "BCS_ChobiCondition_SeenFirstPlayHelp",
+   "dispatch": "runtime_bcs",
+   "family": "BCS",
+   "used": true,
+   "decoded_exports": 1
+  },
+  {
+   "class": "BCS_ChobiCondition_SoulEnduresRecall",
+   "dispatch": "runtime_bcs",
+   "family": "BCS",
+   "used": true,
+   "decoded_exports": 1
+  },
+  {
+   "class": "BCS_ChobiCondition_TipAcquired",
+   "dispatch": "runtime_bcs",
+   "family": "BCS",
+   "used": true,
+   "decoded_exports": 9
+  },
+  {
+   "class": "BCS_ChobiCondition_TrickOveruse",
+   "dispatch": "runtime_bcs",
+   "family": "BCS",
+   "used": true,
+   "decoded_exports": 1
+  },
+  {
+   "class": "BCS_ChobiCondition_TripDeath",
+   "dispatch": "runtime_bcs",
+   "family": "BCS",
+   "used": true,
+   "decoded_exports": 1
+  },
+  {
+   "class": "CBS_Condition_ArgBool",
+   "dispatch": "native_cbs",
+   "family": "CBS",
+   "used": true,
+   "decoded_exports": 1
+  },
+  {
+   "class": "CBS_Condition_ArgInt",
+   "dispatch": "native_cbs",
+   "family": "CBS",
+   "used": true,
+   "decoded_exports": 59
+  },
+  {
+   "class": "CBS_Condition_ArgTag",
+   "dispatch": "unused_no_schema",
+   "family": "CBS",
+   "used": false,
+   "decoded_exports": 0
+  },
+  {
+   "class": "CBS_Condition_Bool",
+   "dispatch": "unused_no_schema",
+   "family": "CBS",
+   "used": false,
+   "decoded_exports": 0
+  },
+  {
+   "class": "CBS_Condition_Random",
+   "dispatch": "unused_no_schema",
+   "family": "CBS",
+   "used": false,
+   "decoded_exports": 0
+  },
+  {
+   "class": "CBS_Condition_ResultIndex",
+   "dispatch": "native_cbs",
+   "family": "CBS",
+   "used": true,
+   "decoded_exports": 70
+  },
+  {
+   "class": "CBS_Condition_ResultTag",
+   "dispatch": "unused_no_schema",
+   "family": "CBS",
+   "used": false,
+   "decoded_exports": 0
+  }
+ ],
+ "scripts": [
+  {
+   "path": "/Game/Bacchus/EventScript/Battle/CS_Battle_Bottle_Cancel",
+   "category": "Battle",
+   "status": "valid",
+   "exports": 42,
+   "commands": 38,
+   "conditions": 3,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "154bc2b01b345ad55bae1de127688cd064543558353af073db4b5dc9fb9f098a"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Battle/CS_Battle_Bottle_Confirm",
+   "category": "Battle",
+   "status": "valid",
+   "exports": 42,
+   "commands": 38,
+   "conditions": 3,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "2dc334708bfd16738a656d7cf48673210cace6b044418a12841154d4610cdf6d"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Battle/CS_Battle_Bottle_Wait_Select",
+   "category": "Battle",
+   "status": "valid",
+   "exports": 214,
+   "commands": 194,
+   "conditions": 19,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "4f8b4f189effccdc2c2512a1797517cc09464c0f00c11c8e91c4368732ff6674"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Battle/CS_Battle_Cheers",
+   "category": "Battle",
+   "status": "valid",
+   "exports": 54,
+   "commands": 49,
+   "conditions": 4,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "91733f18b5cd11b0a6c0faf99d01c5f5b6022793a2f5a903c0a6d6f4afc7a761"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Battle/CS_Battle_Draw",
+   "category": "Battle",
+   "status": "valid_with_resolved_bp_command",
+   "exports": 64,
+   "commands": 62,
+   "conditions": 1,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 2,
+   "asset_sha256": "bb30bd72e94a37661547ac31d764aed7338b877b26edab978116f368c3e147b4"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Battle/CS_Battle_Drink_High",
+   "category": "Battle",
+   "status": "valid",
+   "exports": 33,
+   "commands": 30,
+   "conditions": 2,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "5660a8cf4709d469adfb3a9ee3ee21805017f487c959d25ef703192684b69e91"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Battle/CS_Battle_Drink_Low",
+   "category": "Battle",
+   "status": "valid",
+   "exports": 27,
+   "commands": 24,
+   "conditions": 2,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "e0bb0d401ce93ae77c938ba8e4fb62082145edd8f9fa395d99a647fe9ca8162b"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Battle/CS_Battle_FamRule_CutIn",
+   "category": "Battle",
+   "status": "valid",
+   "exports": 37,
+   "commands": 30,
+   "conditions": 6,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "5aef681a35cf1bba80ef3f2333f2745ca7100792efcc1ddddbc19f7146f5675b"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Battle/CS_Battle_FamRule_Suggest",
+   "category": "Battle",
+   "status": "valid",
+   "exports": 161,
+   "commands": 140,
+   "conditions": 20,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "a40738983855ba9d6782146edc0492200041056e95e13426457fc4f0ff54c341"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Battle/CS_Battle_GameOver",
+   "category": "Battle",
+   "status": "valid",
+   "exports": 20,
+   "commands": 19,
+   "conditions": 0,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "a51b7fc1ab617be527586e40814daa1804cac29752e67af5eb469ae01615b614"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Battle/CS_Battle_Glass_Selected",
+   "category": "Battle",
+   "status": "valid",
+   "exports": 6,
+   "commands": 5,
+   "conditions": 0,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "d2e1c3cf8b286f935c34b0f28ca466ec22551b6fad34e21a2d1c6c2b20a11fc5"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Battle/CS_Battle_Glass_Wait_Select",
+   "category": "Battle",
+   "status": "valid",
+   "exports": 29,
+   "commands": 25,
+   "conditions": 3,
+   "run_script_exports": 1,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "a6d8bdbdbc8fe2d0b5f6c7d12c4802c31c0bdef4adc9a09ff608d406211f878f"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Battle/CS_Battle_Judge_Start",
+   "category": "Battle",
+   "status": "valid",
+   "exports": 6,
+   "commands": 5,
+   "conditions": 0,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "e986476fa577b811aac599a1552644d065ec91f13d42f2d4d45108343778db50"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Battle/CS_Battle_Lose",
+   "category": "Battle",
+   "status": "valid",
+   "exports": 42,
+   "commands": 38,
+   "conditions": 3,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "e7182fd0fe5b5161204ed7ad3f284dcb9fb3a3a0da830695d517a1b366b0a2ba"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Battle/CS_Battle_Pose",
+   "category": "Battle",
+   "status": "valid",
+   "exports": 16,
+   "commands": 15,
+   "conditions": 0,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "f8c89d04f25bd5151d58c3073cd2fc3dabc708ac3278deb388bfa1667cf34763"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Battle/CS_Battle_Start",
+   "category": "Battle",
+   "status": "valid",
+   "exports": 39,
+   "commands": 27,
+   "conditions": 11,
+   "run_script_exports": 4,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "117f788225e3ea5247bc0804fbf067d87fd2bf3966c52715937074de1333bf5a"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Battle/CS_Battle_Trick_PukeyKiss_AfterCheer",
+   "category": "Battle",
+   "status": "valid",
+   "exports": 9,
+   "commands": 8,
+   "conditions": 0,
+   "run_script_exports": 1,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "2b432bca0c228a5c5370ccf7c16e7a7d7991bade43a8400df8b106469f92eacb"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Battle/CS_Battle_Trick_Select_End",
+   "category": "Battle",
+   "status": "valid",
+   "exports": 5,
+   "commands": 4,
+   "conditions": 0,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "02bf4b612028de6e9a63ffbe637d0826681d23bef38dc475414cb332080ca591"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Battle/CS_Battle_Trick_Wait_Select",
+   "category": "Battle",
+   "status": "valid",
+   "exports": 44,
+   "commands": 40,
+   "conditions": 3,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "5a05f9371ee945068f25e08c61bf3f74018b5342668c7f62b17cb6b9494481ba"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Battle/CS_Battle_Win",
+   "category": "Battle",
+   "status": "valid_with_resolved_bp_command",
+   "exports": 325,
+   "commands": 280,
+   "conditions": 44,
+   "run_script_exports": 7,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 2,
+   "asset_sha256": "3aec1bd9a087d2c96709f0594077b39f3704dce043a0f127a4aa15625c359a0f"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Comic/CS_Comic_Enter",
+   "category": "Comic",
+   "status": "valid",
+   "exports": 6,
+   "commands": 5,
+   "conditions": 0,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "2ed98fa753e488f848dc1af8a65e61ed2cbd68f10709264b1e6a77677f3b5a74"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Comic/CS_Comic_EnterToMovie",
+   "category": "Comic",
+   "status": "valid",
+   "exports": 7,
+   "commands": 6,
+   "conditions": 0,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "249edbb756ab31d70a4a5c3227d02ac433b756dae945c7e0a3c1a778d58f492f"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Comic/CS_Comic_Exit",
+   "category": "Comic",
+   "status": "valid",
+   "exports": 10,
+   "commands": 9,
+   "conditions": 0,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "849e66d2f670c35693db1872b3ae4d2123b4c52d156bf4439e12e72f8d01a369"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Comic/CS_Comic_ExitToSetup",
+   "category": "Comic",
+   "status": "valid",
+   "exports": 8,
+   "commands": 7,
+   "conditions": 0,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "180316f1bee0be537d134dbae2d1f8c84b18eebed8daac8f3405f33d3276b477"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Comic/CS_Comic_ImageIn",
+   "category": "Comic",
+   "status": "valid",
+   "exports": 4,
+   "commands": 3,
+   "conditions": 0,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "4e8b2bc0cb7f6f37f905b2d66050773d23f3a4a852959da0b85e35c8d1e0e23c"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Comic/CS_Comic_ImageOut",
+   "category": "Comic",
+   "status": "valid",
+   "exports": 9,
+   "commands": 8,
+   "conditions": 0,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "dc195bdfb5a5cc00ccedf1bb7ed6c1adbf6b02ac13107c246c9a1fe0659644ac"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Comic/CS_Comic_ImageOutToMovie",
+   "category": "Comic",
+   "status": "valid",
+   "exports": 8,
+   "commands": 7,
+   "conditions": 0,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "64504776cc60bc0ad0a2328d377b74b2bf274945dbaeb22ca399cf3cb468f0d7"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Comic/CS_Comic_MovieOut",
+   "category": "Comic",
+   "status": "valid",
+   "exports": 9,
+   "commands": 8,
+   "conditions": 0,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "a1852f8d7083660d2f4ed31bc347d39d9154e72c72a98852f2a93663d16c9ccb"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Comic/CS_Comic_MovieToMovie",
+   "category": "Comic",
+   "status": "valid",
+   "exports": 7,
+   "commands": 6,
+   "conditions": 0,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "f6d62a49773d62f79b0bea6ede2c3b2d3d79a7288262704b4c7ae91d81e16196"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Event/EVENT_000/CS_EVENT_000_00",
+   "category": "Event",
+   "status": "valid",
+   "exports": 77,
+   "commands": 74,
+   "conditions": 2,
+   "run_script_exports": 6,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "843c6cbe5470af457cb62cd66dca37c5ad8895e7984c10b48d26d2b5856e3043"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Event/EVENT_000/CS_EVENT_000_01",
+   "category": "Event",
+   "status": "valid_with_resolved_bp_command",
+   "exports": 150,
+   "commands": 147,
+   "conditions": 2,
+   "run_script_exports": 9,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 2,
+   "asset_sha256": "316e383d8907e895927a5f7dd418691a82db200ac7fe31f350aeb0abcaa76f84"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Event/EVENT_010/CS_EVENT_010_00",
+   "category": "Event",
+   "status": "valid_with_resolved_bp_command",
+   "exports": 61,
+   "commands": 59,
+   "conditions": 1,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 3,
+   "asset_sha256": "2dea5e56e5c718c66133954e92ab65e01745a4841d4855eede16fd9d3b0456b3"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Event/EVENT_010/CS_EVENT_010_01",
+   "category": "Event",
+   "status": "valid",
+   "exports": 9,
+   "commands": 8,
+   "conditions": 0,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "a6e60d2120bb29711abfebbae1cb75eafdc7defdff38c0737c5ea799708f809c"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Event/EVENT_020/CS_EVENT_020_00",
+   "category": "Event",
+   "status": "valid",
+   "exports": 64,
+   "commands": 63,
+   "conditions": 0,
+   "run_script_exports": 8,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "52f95179d803b72a893f3e98c81dcc68349b9efe7fa25ff4816bdba638615497"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Event/EVENT_020/CS_EVENT_020_Vomit",
+   "category": "Event",
+   "status": "valid",
+   "exports": 10,
+   "commands": 9,
+   "conditions": 0,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "f15613503a3da61c72e7f3537160280cbddecf6356bc8163dcd2d6f34d3bb13c"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Event/EVENT_030/CS_EVENT_030_00",
+   "category": "Event",
+   "status": "valid",
+   "exports": 51,
+   "commands": 48,
+   "conditions": 2,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "b667690b5bb85d528da57ad491fd2f4507101722c0a0dc81073d48085eb8048a"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Event/EVENT_040/CS_EVENT_040_00",
+   "category": "Event",
+   "status": "valid",
+   "exports": 62,
+   "commands": 57,
+   "conditions": 4,
+   "run_script_exports": 1,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "40bfe9e7a60d96aba5ce3c7fb2082daf175508685829d75ddfbccf4c9a4fc638"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Event/EVENT_040/CS_EVENT_040_01",
+   "category": "Event",
+   "status": "valid",
+   "exports": 24,
+   "commands": 23,
+   "conditions": 0,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "18b4724f7809f9baf20d28fa4000573ec3fa6ea9dade3ee308d140cd5e6bb53e"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Event/EVENT_050/CS_EVENT_050_00",
+   "category": "Event",
+   "status": "valid",
+   "exports": 38,
+   "commands": 37,
+   "conditions": 0,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "264ead298622a42ebdbd2f622fc5456e2c4d4872ff40e13da4fc4a563abad432"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Event/EVENT_060/CS_EVENT_060_01",
+   "category": "Event",
+   "status": "valid",
+   "exports": 33,
+   "commands": 32,
+   "conditions": 0,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "8177f04e1638ab576c19b7cd3e4a96b466496db5a7a52f9a3a2745ab9c879205"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Event/EVENT_070/CS_EVENT_070_00",
+   "category": "Event",
+   "status": "valid",
+   "exports": 53,
+   "commands": 48,
+   "conditions": 4,
+   "run_script_exports": 2,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "ee2dd378ddacd75061266707cda940c4cbf31d68270c406e95fcf61673381f11"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Event/EVENT_070/CS_EVENT_070_01",
+   "category": "Event",
+   "status": "valid",
+   "exports": 16,
+   "commands": 15,
+   "conditions": 0,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "d5d41e65c024337ccb707e631ed031efc1a805d6d53a1e59edab6510770a113d"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Event/EVENT_080/CS_EVENT_080_00",
+   "category": "Event",
+   "status": "valid",
+   "exports": 21,
+   "commands": 20,
+   "conditions": 0,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "81614022174ef627b5aedebb1e938f40db2240c6d0da6e672874947bbb6a60ef"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Event/EVENT_090/CS_EVENT_090_00",
+   "category": "Event",
+   "status": "valid",
+   "exports": 101,
+   "commands": 97,
+   "conditions": 3,
+   "run_script_exports": 8,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "0b47334e75e1a162ab4a8ecbfad44dfc06b64c953fa4760eefa7529c1b3010e0"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Event/EVENT_090/CS_EVENT_090_01",
+   "category": "Event",
+   "status": "valid",
+   "exports": 33,
+   "commands": 32,
+   "conditions": 0,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "436a18ff78477d031b0f14639e54828d311d9e6f1268354693341e7957ded100"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Event/EVENT_100/CS_EVENT_100_00",
+   "category": "Event",
+   "status": "valid",
+   "exports": 42,
+   "commands": 41,
+   "conditions": 0,
+   "run_script_exports": 2,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "94baf9ed08879a927111c50e1fe2557ccff292233728895a91b985088786616d"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Event/EVENT_110/CS_EVENT_110_00",
+   "category": "Event",
+   "status": "valid_with_resolved_bp_command",
+   "exports": 90,
+   "commands": 88,
+   "conditions": 1,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 1,
+   "asset_sha256": "e6276d92b176a4a5f1c38bc5b4e5171e3b7214c3357555283dc8d14bff55f6b9"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Event/EVENT_110/CS_EVENT_110_01",
+   "category": "Event",
+   "status": "valid",
+   "exports": 44,
+   "commands": 39,
+   "conditions": 4,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "bdee6f19602865cc9036df8762d7129c4cadbb90be1efff2df2aa816444de763"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Event/EVENT_110/CS_EVENT_110_03",
+   "category": "Event",
+   "status": "valid",
+   "exports": 15,
+   "commands": 14,
+   "conditions": 0,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "e3284c7e098be67500ca86a8a2c750f9c6ddfd2d6d46de0ac6809d0f8409b3bb"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Event/EVENT_120/CS_EVENT_120_00",
+   "category": "Event",
+   "status": "valid",
+   "exports": 243,
+   "commands": 205,
+   "conditions": 37,
+   "run_script_exports": 3,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "7b4aac8d08cf5083ad3ac9c7a80177051e33aa4813dd8787130f7a28b5ece4fe"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Event/EVENT_200/CS_EVENT_200_00",
+   "category": "Event",
+   "status": "valid",
+   "exports": 85,
+   "commands": 83,
+   "conditions": 1,
+   "run_script_exports": 3,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "d87e5fbb9cabc5aee6cccaed08b57433c80d853bb9c6dab41b9ed1b8002cb200"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Event/EVENT_220/CS_EVENT_220_00",
+   "category": "Event",
+   "status": "valid",
+   "exports": 80,
+   "commands": 76,
+   "conditions": 3,
+   "run_script_exports": 2,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "fb98daa1cfd7d32e54882affdda6eeb36979069519024188425aee13ff9f1c87"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Event/EVENT_220/CS_EVENT_220_01",
+   "category": "Event",
+   "status": "valid",
+   "exports": 20,
+   "commands": 19,
+   "conditions": 0,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "07e87f5627a17a2e4c0f148ec1eb5115d11edeeb94b6542967022e9207daaa70"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Event/EVENT_230/CS_EVENT_230_00",
+   "category": "Event",
+   "status": "valid_with_resolved_bp_command",
+   "exports": 142,
+   "commands": 137,
+   "conditions": 4,
+   "run_script_exports": 2,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 2,
+   "asset_sha256": "75b79267c38ff131e3b399c4cb47af954814c3390fe35c4387bf95040ce69219"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Event/EVENT_CHALLENGE_000/CS_EVENT_CHALLENGE_000_00",
+   "category": "Event",
+   "status": "valid",
+   "exports": 7,
+   "commands": 6,
+   "conditions": 0,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "6210711ab3b1102c797331cf17afa5bb0dd9224a408e48959da5094c92dfcaff"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Event/EVENT_CHALLENGE_100/CS_EVENT_CHALLENGE_100_00",
+   "category": "Event",
+   "status": "valid",
+   "exports": 76,
+   "commands": 75,
+   "conditions": 0,
+   "run_script_exports": 1,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "15540fbb4fbaca17f4b3b15eb842508428c9b5cbb2b3cf21467055bb4a3a276a"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Event/EVENT_END02/CS_EVENT_END02_00",
+   "category": "Event",
+   "status": "valid",
+   "exports": 154,
+   "commands": 152,
+   "conditions": 1,
+   "run_script_exports": 20,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "359db692495ea15eaf7c65074f24ce5d9227e4bcbe6740d3bb47f03f0e9995a0"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Event/EVENT_END03/CS_EVENT_END03_00",
+   "category": "Event",
+   "status": "valid",
+   "exports": 79,
+   "commands": 78,
+   "conditions": 0,
+   "run_script_exports": 9,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "fe782a33f716b1a64016a417ac091070196bf3ff3f59d82e2386ddbe3dbab87d"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Event/EVENT_END05/CS_EVENT_END05_00",
+   "category": "Event",
+   "status": "valid",
+   "exports": 43,
+   "commands": 42,
+   "conditions": 0,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "923d22fbc477ee2999472e76b122b33397b3760ad3167c7f3e0ae72226c67ab3"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Event/EVENT_END06/CS_EVENT_END06_00",
+   "category": "Event",
+   "status": "valid_with_resolved_bp_command",
+   "exports": 59,
+   "commands": 58,
+   "conditions": 0,
+   "run_script_exports": 3,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 1,
+   "asset_sha256": "1bc98184bf4423688cb42139a0bd5bd62d784919df8822a1b6b511f5b95e60f0"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Event/EVENT_END07/CS_EVENT_END07_00",
+   "category": "Event",
+   "status": "valid",
+   "exports": 38,
+   "commands": 37,
+   "conditions": 0,
+   "run_script_exports": 3,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "a559b8f698979cdf8ec833757f97dfae336c097ead03d22594b401b95bba5ab7"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Event/EVENT_END07/CS_EVENT_END07_01",
+   "category": "Event",
+   "status": "valid",
+   "exports": 88,
+   "commands": 87,
+   "conditions": 0,
+   "run_script_exports": 3,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "b18386ea9e4c0ecfe049a953fb16d8cb93499a321c4d623ce31ba7c2e8d2954e"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Event/EVENT_END08/CS_EVENT_END08_00",
+   "category": "Event",
+   "status": "valid",
+   "exports": 78,
+   "commands": 77,
+   "conditions": 0,
+   "run_script_exports": 4,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "14fe980dd9a3ce6fa483915a0680d85d75ce956e6b238171e0e95933bc9cf7fa"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Event/EVENT_END09/CS_EVENT_END09_00",
+   "category": "Event",
+   "status": "valid",
+   "exports": 89,
+   "commands": 88,
+   "conditions": 0,
+   "run_script_exports": 7,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "22827c2952b272e9614503ed6692be2d26d3927807bb3e4ad122c5b0706e2138"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Event/EVENT_END10/CS_EVENT_END10_00",
+   "category": "Event",
+   "status": "valid",
+   "exports": 107,
+   "commands": 106,
+   "conditions": 0,
+   "run_script_exports": 11,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "0cde34a010045af555f9846ac96fc5c5a6dc40d852bdf48886d4c02cd66820d2"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Event/EVENT_GoddessFragment/CS_EVENT_GoddessFragment_00",
+   "category": "Event",
+   "status": "valid",
+   "exports": 55,
+   "commands": 50,
+   "conditions": 4,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "acff5460c4e6d1ec5cd483ca2e68238819b8df87c31464854e11b9b1f8ebe665"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/FamAnim/CS_FamAnim_Drink_Final_C_00",
+   "category": "FamAnim",
+   "status": "valid",
+   "exports": 8,
+   "commands": 7,
+   "conditions": 0,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "e2e9bff9ec7aeb4a6236edfb8c81b50c911516feb99aa7f66f7f530023c381b1"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/FamAnim/CS_FamAnim_Drink_Strong_A_00",
+   "category": "FamAnim",
+   "status": "valid",
+   "exports": 5,
+   "commands": 4,
+   "conditions": 0,
+   "run_script_exports": 1,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "d09ac2160aca30dc6dd15de7a126c91eb55c4eaaead0652c40e5a97eed4e00f0"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/FamAnim/CS_FamAnim_Drink_Strong_B_00",
+   "category": "FamAnim",
+   "status": "valid",
+   "exports": 5,
+   "commands": 4,
+   "conditions": 0,
+   "run_script_exports": 1,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "3a27eeed57ff850b50dab63d387c23c564cb4c9fd3d7868d2289bb84b138a0c9"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/FamAnim/CS_FamAnim_Drink_Strong_C_00",
+   "category": "FamAnim",
+   "status": "valid",
+   "exports": 5,
+   "commands": 4,
+   "conditions": 0,
+   "run_script_exports": 1,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "c1f7423319c72f27cd0c1deb05021fb32ea7850148c2e0e3a91ac6e381510019"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/FamAnim/CS_FamAnim_Drink_Weak_A_00",
+   "category": "FamAnim",
+   "status": "valid",
+   "exports": 5,
+   "commands": 4,
+   "conditions": 0,
+   "run_script_exports": 1,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "ce84bba42eada67dde7d676976a69e4c4b83aa98461742c6359a84c5302a6b16"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/FamAnim/CS_FamAnim_Drink_Weak_B_00",
+   "category": "FamAnim",
+   "status": "valid",
+   "exports": 5,
+   "commands": 4,
+   "conditions": 0,
+   "run_script_exports": 1,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "c326c6ce960039ed72ea15816059bb554028b6edc786bcea9fcf2e013dae5e5e"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/FamAnim/CS_FamAnim_Drink_Weak_C_00",
+   "category": "FamAnim",
+   "status": "valid",
+   "exports": 5,
+   "commands": 4,
+   "conditions": 0,
+   "run_script_exports": 1,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "6df765ab3c687c46ac5b3ab183c6cb89154b76e34f91bac5e0f8fb3e3565296c"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/FamAnim/CS_FamAnim_Win_00",
+   "category": "FamAnim",
+   "status": "valid",
+   "exports": 6,
+   "commands": 5,
+   "conditions": 0,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "30b36e1597c2a9029d836f65baccf9078a60cc208aa5cad2de05949d662eaf71"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Menu/CS_Menu_Exit",
+   "category": "Menu",
+   "status": "valid",
+   "exports": 17,
+   "commands": 16,
+   "conditions": 0,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "88d88b65c56a003ad560fe82f858e69796af1c3222383a449b4da7facade8be6"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Search/CS_Search_AcquireSoul",
+   "category": "Search",
+   "status": "valid",
+   "exports": 25,
+   "commands": 24,
+   "conditions": 0,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "bea1407bdc4708064966434b9cd9a433c5746c54597c47815a91bf14b06c0487"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Search/CS_Search_BarDrink",
+   "category": "Search",
+   "status": "valid_with_resolved_bp_command",
+   "exports": 97,
+   "commands": 96,
+   "conditions": 0,
+   "run_script_exports": 1,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 2,
+   "asset_sha256": "36e1325423eb9a2c05843ac408c193b8d88be6ea851def2ec9fd85a9354ede78"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Search/CS_Search_BarDrink_CheersVoice",
+   "category": "Search",
+   "status": "valid",
+   "exports": 31,
+   "commands": 26,
+   "conditions": 4,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "62cb012a6e873dccc14885e72698f50ee9995f2ee35505379e839dfd7f08fc06"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Search/CS_Search_BarDrink_DrinkVoice",
+   "category": "Search",
+   "status": "valid",
+   "exports": 46,
+   "commands": 39,
+   "conditions": 6,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "7bb2eb15e7d4609afa5f76d255023c45514e7dab43fe649e314391acf3e1f991"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Search/CS_Search_BarDrinkTalk",
+   "category": "Search",
+   "status": "valid",
+   "exports": 1249,
+   "commands": 1223,
+   "conditions": 25,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "e96c04f2aeb7a584364446a2a7a27fce6206cde519b844c6eb80c12ad39f56f9"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Search/CS_Search_Continue",
+   "category": "Search",
+   "status": "valid",
+   "exports": 20,
+   "commands": 17,
+   "conditions": 2,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "08540c6960ce12553351a497500f08ee2e89e3a43c347200c867e7172e20314a"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Search/CS_Search_DoorToBar",
+   "category": "Search",
+   "status": "valid",
+   "exports": 77,
+   "commands": 70,
+   "conditions": 6,
+   "run_script_exports": 1,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "85ea9db4a78aee9a7fa63b3e4d65dfbbabcc9179f9f3e6eedf92691b0e36d1b1"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Search/CS_Search_DoorToToilet",
+   "category": "Search",
+   "status": "valid",
+   "exports": 5,
+   "commands": 4,
+   "conditions": 0,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "6c014a1d84b99a42c23f17d6964c355b819f3d344a69af70e387ce44df70800f"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Search/FamRoom/CS_Search_FamRoomDocuments",
+   "category": "Search",
+   "status": "valid",
+   "exports": 10,
+   "commands": 8,
+   "conditions": 1,
+   "run_script_exports": 1,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "c64fbddfc3ff84c9b417f70e1c68f0b83802caa14dd08787a5adeeddecde0678"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Search/FamRoom/CS_Search_FamRoomDoor",
+   "category": "Search",
+   "status": "valid",
+   "exports": 38,
+   "commands": 33,
+   "conditions": 4,
+   "run_script_exports": 1,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "ee6bfc81a05e04a8524ac917f4fbe02cab3e218e40bc303c84355f4f50396fb6"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Search/FamRoom/CS_Search_FamRoomExit",
+   "category": "Search",
+   "status": "valid",
+   "exports": 23,
+   "commands": 20,
+   "conditions": 2,
+   "run_script_exports": 1,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "fc86cb1d1d29aa4ccc80f4a05a0c46c2460e00f76ccca0a84ed5799819dc42e4"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Search/FamRoom/CS_Search_FamRoomMemo",
+   "category": "Search",
+   "status": "valid",
+   "exports": 6,
+   "commands": 5,
+   "conditions": 0,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "e34cf6fbd20da3e43248d223a0a498947f97967760710cd1efa75fc3d2469a75"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Search/CS_Search_FamTalk_Normal",
+   "category": "Search",
+   "status": "valid",
+   "exports": 321,
+   "commands": 266,
+   "conditions": 54,
+   "run_script_exports": 5,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "2d5e2e84dd4f21df82aeadb58ace5b66b866bc745c108567555fd90876d491ec"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Search/CS_Search_GetKey_Gold",
+   "category": "Search",
+   "status": "valid_with_resolved_bp_command",
+   "exports": 93,
+   "commands": 91,
+   "conditions": 1,
+   "run_script_exports": 1,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 1,
+   "asset_sha256": "7f6566563268d897c58bed539802a117f3f94b9a50e8c1534c5f2eb62510a79c"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Search/CS_Search_GetKey_Silver",
+   "category": "Search",
+   "status": "valid_with_resolved_bp_command",
+   "exports": 83,
+   "commands": 82,
+   "conditions": 0,
+   "run_script_exports": 1,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 1,
+   "asset_sha256": "53f1649b82ee461f81819ae820565fc7b0905939cb2e5343657406d50f5c0276"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Search/CS_Search_InteractSoul",
+   "category": "Search",
+   "status": "valid",
+   "exports": 9,
+   "commands": 8,
+   "conditions": 0,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "0bc8a9c5409c84394ae55508e15fa962b24db39abae9d9ce67ddc12a904d40cd"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Search/CS_Search_KeyItem_GoddessFragment",
+   "category": "Search",
+   "status": "valid",
+   "exports": 7,
+   "commands": 6,
+   "conditions": 0,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "150a4942278936562498c9914086f58baae155fcbb926d20d40aef21cbe1f1ca"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Search/CS_Search_KeyItem_Gold",
+   "category": "Search",
+   "status": "valid",
+   "exports": 6,
+   "commands": 5,
+   "conditions": 0,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "1607a6caaa3ec28ad39edf9a50142031efffb90f6a98757d980ec28eb9504095"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Search/CS_Search_KeyItem_Silver",
+   "category": "Search",
+   "status": "valid",
+   "exports": 6,
+   "commands": 5,
+   "conditions": 0,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "6155c06957c783fda482b13d6e46c073193a9896ed3b461e6811929cf2c555ea"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Search/Painting/CS_Search_Painting_Bar",
+   "category": "Search",
+   "status": "valid",
+   "exports": 48,
+   "commands": 44,
+   "conditions": 3,
+   "run_script_exports": 4,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "367b529ad4421e3a6a0aadeeadf1125e852d82f80caf65a588d364f23841fe5f"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Search/Painting/CS_Search_Painting_FamRoom",
+   "category": "Search",
+   "status": "valid",
+   "exports": 52,
+   "commands": 48,
+   "conditions": 3,
+   "run_script_exports": 3,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "9f93804c0d8337a7d22a8d796bfd5a825704ab5c660ce801be53c7bd32afe084"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Search/Painting/CS_Search_Painting_Toilet",
+   "category": "Search",
+   "status": "valid",
+   "exports": 55,
+   "commands": 49,
+   "conditions": 5,
+   "run_script_exports": 3,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "db696e057b02419c451ed67bfecc4bce3b850bfd71dc2440087d83131c3ba1b0"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Search/CS_Search_Rabbit",
+   "category": "Search",
+   "status": "valid",
+   "exports": 26,
+   "commands": 23,
+   "conditions": 2,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "6311790ab410fb2fb46bf6a1b77fe4746a35ca1f1ebf76fbef521d85c9747436"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Search/CS_Search_StartFromLose",
+   "category": "Search",
+   "status": "valid",
+   "exports": 29,
+   "commands": 26,
+   "conditions": 2,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "d8119d5876119d5040621fe9bb13cd8982cc6eb71ff36e720d0554679a2e8bd4"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Search/CS_Search_StartFromWin",
+   "category": "Search",
+   "status": "valid",
+   "exports": 3,
+   "commands": 2,
+   "conditions": 0,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "6956fa0d7e070cbfbf0fb613b8b3bf053d4f5958505900e85b2e4c4ae65e7795"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Search/CS_Search_Tips",
+   "category": "Search",
+   "status": "valid",
+   "exports": 5,
+   "commands": 4,
+   "conditions": 0,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "f3288d30fac8268ca5f90c85eb07c13aacf00842fb571ddb9e7b7b1e2787fd2c"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Search/CS_Serach_ConfirmFinishSearch",
+   "category": "Search",
+   "status": "valid_with_dangling_run_script_target",
+   "exports": 51,
+   "commands": 40,
+   "conditions": 10,
+   "run_script_exports": 5,
+   "unresolved_run_script_exports": 1,
+   "bp_command_exports": 0,
+   "asset_sha256": "03bee82c398f5b67e68ed1ad3b9af9ed93280259659543c6d109eeb2424957be"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Title/CS_Title_Continue",
+   "category": "Title",
+   "status": "valid",
+   "exports": 12,
+   "commands": 11,
+   "conditions": 0,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "1aff2c892ffd5ea61f82f6138f5d6251041cebbb318c703c26ecd7eea1276e61"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Title/CS_Title_Exit",
+   "category": "Title",
+   "status": "valid",
+   "exports": 14,
+   "commands": 13,
+   "conditions": 0,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "5723f84a458126bbe8685cbfc772dfcc9f830987dd2b5b8e2cb90e9c1aa0434d"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Title/CS_Title_NewGame",
+   "category": "Title",
+   "status": "valid",
+   "exports": 3,
+   "commands": 2,
+   "conditions": 0,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "863be9894449e34dff4f105f332a7a423f0f3c141d05090ae94493d9bd3953d2"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Title/CS_Title_Settings",
+   "category": "Title",
+   "status": "valid",
+   "exports": 13,
+   "commands": 12,
+   "conditions": 0,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "3a51bd23d7b649d61b5953260171a7d5571c55fbaa7679e61240a205da7530ea"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Trick/CS_Trick_Breakthrough",
+   "category": "Trick",
+   "status": "valid",
+   "exports": 9,
+   "commands": 8,
+   "conditions": 0,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "7e2d331b8cfed82817ac49b186e1c302a23603d5b50fad3b689ba0d8979d20c0"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Trick/CS_Trick_Breakthrough_Reaction",
+   "category": "Trick",
+   "status": "valid",
+   "exports": 20,
+   "commands": 15,
+   "conditions": 4,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "89baf8e30d7b1c7fdd4870e7597a16076665bbf9c7a79adc14c0fa5cd0ba8392"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Trick/CS_Trick_Check",
+   "category": "Trick",
+   "status": "valid",
+   "exports": 6,
+   "commands": 5,
+   "conditions": 0,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "c72474801327ed18a7f74d8a7161fed37fbac58f66da5efe3bca610823227a8a"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Trick/CS_Trick_Check_Reaction",
+   "category": "Trick",
+   "status": "valid",
+   "exports": 20,
+   "commands": 15,
+   "conditions": 4,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "178ebe9f6aafc60b424cb83c126ebeb3f74d44158d5042b7cf606321c7496493"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Trick/CS_Trick_CoolDown",
+   "category": "Trick",
+   "status": "valid",
+   "exports": 6,
+   "commands": 5,
+   "conditions": 0,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "7b9dec0b5d8f88d8ac225123f3670a1a4081a4fcb4e3b6e6c86ae63c5c00c67e"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Trick/CS_Trick_CoolDown_Reaction",
+   "category": "Trick",
+   "status": "valid",
+   "exports": 20,
+   "commands": 15,
+   "conditions": 4,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "d8ac7e000cc34c54cc1e5c4331edcb7d40130322aafbc39a766815b93870d958"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Trick/CS_Trick_DemonBlessing",
+   "category": "Trick",
+   "status": "valid",
+   "exports": 6,
+   "commands": 5,
+   "conditions": 0,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "9129005e65ba9b5735fdd97987bee1e05e49b4ce54178e654ad60be94bd25774"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Trick/CS_Trick_DemonBlessing_Reaction",
+   "category": "Trick",
+   "status": "valid",
+   "exports": 20,
+   "commands": 15,
+   "conditions": 4,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "fba1bb531830a5567043a60d82773845e23946a0116ef2e02f699c48317629cb"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Trick/CS_Trick_Doping",
+   "category": "Trick",
+   "status": "valid",
+   "exports": 6,
+   "commands": 5,
+   "conditions": 0,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "d261501663a0b5ee66c55183fa5a6959317ba5dd2828f9c445bf6198541287a2"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Trick/CS_Trick_Doping_Reaction",
+   "category": "Trick",
+   "status": "valid",
+   "exports": 20,
+   "commands": 15,
+   "conditions": 4,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "3e0df6361b087982d41028c5bb3468ec550d3ddfe307a47a59bdbfd1c0bf451a"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Trick/CS_Trick_HeavenHell",
+   "category": "Trick",
+   "status": "valid",
+   "exports": 6,
+   "commands": 5,
+   "conditions": 0,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "bfbc7ab114773fc216c871cbfd48cdd071e30ae652e48c211a8bb9731dbf369d"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Trick/CS_Trick_HeavenHell_Reaction",
+   "category": "Trick",
+   "status": "valid",
+   "exports": 20,
+   "commands": 15,
+   "conditions": 4,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "c37d222f45b473768a2053f05a4e890922324be6939b7a88f94adcffeeb1606d"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Trick/CS_Trick_MadnessBell",
+   "category": "Trick",
+   "status": "valid",
+   "exports": 6,
+   "commands": 5,
+   "conditions": 0,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "10c03569e47f006e8ba04332089f1016c0c591b93f83186c45c1d9b2fca3d20e"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Trick/CS_Trick_MadnessBell_Reaction",
+   "category": "Trick",
+   "status": "valid",
+   "exports": 28,
+   "commands": 23,
+   "conditions": 4,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "afa5bc0fc6ed8a56c84710de07e1cd64b30f3fcb8d806dc1c58554c59dc7c093"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Trick/CS_Trick_PukeyKiss",
+   "category": "Trick",
+   "status": "valid",
+   "exports": 51,
+   "commands": 46,
+   "conditions": 4,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "1022faa238734dec73beb32a50cb3e708777f34d96b07078aba80b7c341714b0"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Trick/CS_Trick_PukeyKiss_Reaction",
+   "category": "Trick",
+   "status": "valid",
+   "exports": 7,
+   "commands": 6,
+   "conditions": 0,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "2fa5bd88e6a8cf745e7db07f0e308fd877b195482aedd4f6d8ea5ae030042d0a"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Trick/CS_Trick_ResetShot",
+   "category": "Trick",
+   "status": "valid",
+   "exports": 6,
+   "commands": 5,
+   "conditions": 0,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "cabdd1598e958a691e17dd77bf9bdbf1895b6ea2f9587b00c9a6593bddd9933d"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Trick/CS_Trick_ResetShot_Reaction",
+   "category": "Trick",
+   "status": "valid",
+   "exports": 20,
+   "commands": 15,
+   "conditions": 4,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "57b7784119a32589327ba3d0f29aa4a5e05fde936dcb9e2e095ba97a805a3e1e"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Trick/CS_Trick_TwoHand",
+   "category": "Trick",
+   "status": "valid",
+   "exports": 6,
+   "commands": 5,
+   "conditions": 0,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "7ffd3164e5eab2af282b84950ab69c74ec2b5c9f3731b63758eace4015befbaa"
+  },
+  {
+   "path": "/Game/Bacchus/EventScript/Trick/CS_Trick_TwoHand_Reaction",
+   "category": "Trick",
+   "status": "valid",
+   "exports": 20,
+   "commands": 15,
+   "conditions": 4,
+   "run_script_exports": 0,
+   "unresolved_run_script_exports": 0,
+   "bp_command_exports": 0,
+   "asset_sha256": "bbfdc6a298bb6494ec75016cc4e7b4250771e541dc2bfe2094d9103de2d6d9ce"
+  }
+ ],
+ "content_sha256": "bad38eef9f771d41e456c48811da868560197be4f82a08fa985642161867837a"
+}
