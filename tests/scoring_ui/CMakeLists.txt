@@ -31,3 +31,18 @@ set_target_properties(dg_scoring_ui_tests PROPERTIES CXX_EXTENSIONS OFF)
 if(NOT DG_TARGET_PS4)
   add_test(NAME gameplay.scoring_ui COMMAND dg_scoring_ui_tests)
 endif()
+
+# p16 helper agent-48: vector-driven tests for recovered result composition.
+add_executable(dg_scoring_ui_recovered_tests test_p16_agent48_result_composition.cpp)
+target_include_directories(dg_scoring_ui_recovered_tests
+  PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/..")
+target_compile_definitions(dg_scoring_ui_recovered_tests PRIVATE
+  "DG_SCORING_UI_REPO_ROOT=\"${CMAKE_CURRENT_SOURCE_DIR}/../..\"")
+target_link_libraries(dg_scoring_ui_recovered_tests
+  PRIVATE dg_scoring_ui dg_gameplay_data dg_warnings)
+target_compile_features(dg_scoring_ui_recovered_tests PRIVATE cxx_std_17)
+set_target_properties(dg_scoring_ui_recovered_tests PROPERTIES CXX_EXTENSIONS OFF)
+
+if(NOT DG_TARGET_PS4)
+  add_test(NAME gameplay.scoring_ui_recovered COMMAND dg_scoring_ui_recovered_tests)
+endif()

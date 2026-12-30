@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <string>
+#include <type_traits>
 #include <utility>
 
 namespace dg::scoring_ui {
@@ -9,6 +10,27 @@ namespace dg::scoring_ui {
 namespace {
 
 using ui::Visibility;
+
+// U16 hide byte (+0x340) is carried by agent-36's recovered scoring.h as
+// GrowthTransitionInput::hide_retry_button / ChoiceDialogModel::hide_retry_button.
+// The detection keeps the adapter compiling against the pre-merge scoring.h too.
+template <typename T, typename = void>
+struct HasHideRetryButton : std::false_type {};
+
+template <typename T>
+struct HasHideRetryButton<T, std::void_t<decltype(std::declval<T>().hide_retry_button)>>
+    : std::true_type {};
+
+template <typename T>
+bool hide_retry_flag(const T& value)
+{
+    if constexpr (HasHideRetryButton<T>::value) {
+        return value.hide_retry_button;
+    } else {
+        (void)value;
+        return false;
+    }
+}
 
 void fail(BindingReport& report, const std::string& path)
 {
@@ -330,8 +352,16 @@ bool bind_choice_dialog(ui::ScreenRuntime& choice_rt, const ScoringUiBinder& tex
         "/Overlay_UseCoin_Right/SizeBox_UseCoin_Right/VerticalBox_UseCoin_Right";
 
     const std::string left_text = texts.resolve_key(choice.left_text_key, choice.left_text_en);
-    const std::string right_text = texts.resolve_key(choice.right_text_key, choice.right_text_en);
+    const std::string right_base_text =
+        texts.resolve_key(choice.right_text_key, choice.right_text_en);
+    // U16 ResolveRetryButtonText hide byte (+0x340) -> empty right label.
+    const bool hide_retry = hide_retry_flag(choice);
+    const std::string right_text = recovered::resolve_retry_button_text(
+        hide_retry, right_base_text, right_base_text);
     const std::string count_text = std::to_string(use_money_count);
+    // Coin gating only checks GetCoin() < UseMoneyCount to disable; no deduction.
+    const recovered::ChoiceGating gating =
+        recovered::evaluate_choice_gating(0, choice.use_money, use_money_count);
 
     bind_text(choice_rt, local, left_switcher + "/TextBox_Left", left_text);
     bind_text(choice_rt, local, left_coin + "/FitScale_UseCoin_Left/TextBox_UseCoin_Left_00",
@@ -343,7 +373,7 @@ bool bind_choice_dialog(ui::ScreenRuntime& choice_rt, const ScoringUiBinder& tex
     bind_text(choice_rt, local, right_coin + "/TextBox_UseCoin_Right_00", right_text);
     bind_text(choice_rt, local,
               right_coin + "/HorizontalBox_UseCoin_Right/TextBox_UseCoin_Right_01", count_text);
-    const int index = choice.use_money ? 1 : 0;
+    const int index = gating.use_money ? 1 : 0;
     bind_switcher(choice_rt, local, left_switcher, index);
     bind_switcher(choice_rt, local, right_switcher, index);
     // HandCheckButton is an embedded WB_MainGame_HandCheckButton_C that is not
@@ -367,6 +397,38 @@ GrowthUiResult bind_game_over(ui::ScreenRuntime& rt, ui::ScreenRuntime* choice_r
     result.transition =
         scoring::simulate_growth_transition(scoring::default_catalog(), input, hooks);
     report.events = result.transition.events;
+
+    // p07 U16 WB_GameOver constructs WB_Choise with UseMoney=false and resolves
+    // the right label through ResolveRetryButtonText(SYS_05BTN_TTL_000):
+    // hide byte -> empty, nonempty override key -> override, else default.
+    result.transition.choice.use_money = recovered::kGameOverChoiceUseMoney;
+    const bool hide_retry = hide_retry_flag(input);
+    const std::string default_retry_key = "SYS_05BTN_TTL_000";
+    std::string right_key;
+    if (hooks.resolve_retry_text) {
+        right_key = std::string(hooks.resolve_retry_text(input.retry_text_override_key,
+                                                         default_retry_key));
+        if (hide_retry) {
+            right_key.clear();
+        }
+    } else {
+        right_key = recovered::resolve_retry_button_text(
+            hide_retry, input.retry_text_override_key, default_retry_key);
+    }
+    result.transition.choice.retry_text_resolved = true;
+    if (result.transition.choice.right_text_key != right_key) {
+        result.transition.choice.right_text_key = right_key;
+        if (right_key.empty()) {
+            result.transition.choice.right_text_en.clear();
+        } else {
+            result.transition.choice.right_text_en =
+                texts.resolve_key(right_key, scoring::localized_text(right_key));
+            if (result.transition.choice.right_text_en.empty()) {
+                result.transition.choice.right_text_en = right_key;
+            }
+        }
+    }
+
     const scoring::ResultScreenLayout& layout = result.transition.layout;
 
     // Confirmed WB_GameOver Construct bytecode: bChallengeChoiceOnly collapses
@@ -441,6 +503,34 @@ DeckBonusUiResult bind_deck_bonus(ui::ScreenRuntime& rt, const ScoringUiBinder& 
     DeckBonusUiResult result;
     BindingReport& report = result.bind;
     result.display = scoring::build_deck_bonus_display(inputs, hooks);
+    // U09: OutBonusResult is recovered natively (CalcDrinkDeckBonus). The
+    // scoring layer only resolves it when the legacy hook is provided, so fill
+    // the recovered value while preserving hook/format override precedence.
+    const bool scored_resolved = result.display.bonus_resolved;
+    if (!scored_resolved) {
+        const recovered::DeckBonusTotals totals = recovered::calc_drink_deck_bonus_aggregate(
+            inputs.sum_alcohol, inputs.special_drink_count, inputs.same_alcohol_count);
+        result.display.bonus_result = totals.bonus;
+        result.display.bonus_resolved = true;
+        if (hooks.format_signed_number) {
+            result.display.bonus_text = hooks.format_signed_number(result.display.bonus_result);
+        } else {
+            result.display.bonus_text =
+                recovered::make_signed_number_text(result.display.bonus_result);
+        }
+        // Mirror the g02 event trace for a resolved OutBonusResult.
+        result.display.events.push_back(scoring::make_event(
+            scoring::EventType::DeckBonusDisplayed, "g02.deck.challenge",
+            result.display.bonus_result, 1, 0));
+        result.display.events.push_back(scoring::make_event(
+            scoring::EventType::DeckBonusDisplayed, "g02.number_format",
+            result.display.bonus_result, 0, 0));
+    } else if (!hooks.format_signed_number) {
+        result.display.bonus_text =
+            recovered::make_signed_number_text(result.display.bonus_result);
+    } else if (result.display.bonus_text.empty()) {
+        result.display.bonus_text = hooks.format_signed_number(result.display.bonus_result);
+    }
     report.events = result.display.events;
 
     const std::string base = "CanvasPanel_54/Overlay_85/VerticalBox_26";
@@ -456,13 +546,11 @@ DeckBonusUiResult bind_deck_bonus(ui::ScreenRuntime& rt, const ScoringUiBinder& 
     bind_text(rt, report, base + "/HorizontalBox_57/VerticalBox/TextBlock_SameAlcohol",
               result.display.same_alcohol_line);
 
-    // U09: OutBonusResult is native/unresolved; the extracted "+28" default is
-    // only a placeholder and must not be rendered until the hook resolves it.
+    // U09: MakeSignedNumberText(OutBonusResult) overwrites the extracted CDO
+    // "+28" placeholder; HorizontalBox_59 is shown with the signed bonus.
     const std::string coin_row = base + "/HorizontalBox_57/HorizontalBox_59";
-    bind_vis(rt, report, coin_row,
-             result.display.bonus_resolved ? Visibility::Visible : Visibility::Collapsed);
-    bind_text(rt, report, coin_row + "/TextBlock_CoinBonus",
-              result.display.bonus_resolved ? result.display.bonus_text : std::string());
+    bind_vis(rt, report, coin_row, Visibility::Visible);
+    bind_text(rt, report, coin_row + "/TextBlock_CoinBonus", result.display.bonus_text);
 
     result.ok = report.ok();
     return result;
@@ -492,6 +580,20 @@ CoinUiResult bind_coin_change(ui::ScreenRuntime& rt, int old_coin, int new_coin,
 {
     CoinUiResult result;
     result.plan = scoring::plan_coin_change(old_coin, new_coin, widget_visible, hooks);
+    // U12 recovered WB_Coin: IsLose is cur > goal, step = max(1,
+    // (abs(goal-cur)+24)/25), timer 0.02 s, gain label "+{value}".
+    const recovered::CoinAnimationConstants& coin_constants =
+        recovered::coin_animation_constants();
+    result.plan.is_lose = old_coin > new_coin;
+    result.plan.step = recovered::wb_coin_step(old_coin, new_coin);
+    result.plan.timer_interval_seconds = coin_constants.timer_interval_seconds;
+    const std::int64_t diff64 =
+        static_cast<std::int64_t>(new_coin) - static_cast<std::int64_t>(old_coin);
+    result.plan.label_diff = static_cast<int>(
+        std::clamp<std::int64_t>(diff64, -2147483647LL - 1, 2147483647LL));
+    if (result.plan.widget_visible && !hooks.format_signed_number) {
+        result.plan.change_label = recovered::make_signed_number_text(result.plan.label_diff);
+    }
     result.bind.events = result.plan.events;
     bind_coin_state(rt, old_coin, result.plan.widget_visible, result.plan.change_label,
                     result.plan.play_show_change_value, &result.bind);
@@ -505,6 +607,14 @@ BoardScoreUiResult bind_board_score(ui::ScreenRuntime& rt, int previous, int cur
 {
     BoardScoreUiResult result;
     result.plan = scoring::plan_board_score_count(previous, current, hooks);
+    // U13 fallback: CountUpPlayRate = CountUpLength * EndTime / Duration with
+    // 1.0 when Duration is not positive. AlcoholUpdateEffectDuration's value
+    // is unresolved (B_BOARD_DURATION), so Duration is treated as 0 here and
+    // hooks.board_play_rate (or bind_board_score_timed) supplies a real rate.
+    if (!result.plan.play_rate_resolved) {
+        result.plan.play_rate = recovered::board_count_up_play_rate(
+            static_cast<double>(result.plan.length), 1.0, 0.0);
+    }
     result.bind.events = result.plan.events;
     bind_text(rt, result.bind, "Overlay_Score/VerticalBox/TextBlock_Name", std::string(name));
     bind_text(rt, result.bind, "Overlay_Score/VerticalBox/TextBlock_Score",
@@ -512,6 +622,22 @@ BoardScoreUiResult bind_board_score(ui::ScreenRuntime& rt, int previous, int cur
     bind_text(rt, result.bind, "Overlay_Score/VerticalBox/TextBlock_MAX",
               std::to_string(current_max));
     result.ok = result.bind.ok();
+    return result;
+}
+
+BoardScoreUiResult bind_board_score_timed(ui::ScreenRuntime& rt, int previous, int current,
+                                          int current_max, double end_time_seconds,
+                                          double duration_seconds,
+                                          std::string_view name,
+                                          const scoring::ScoringHooks& hooks)
+{
+    BoardScoreUiResult result =
+        bind_board_score(rt, previous, current, current_max, name, hooks);
+    if (!hooks.board_play_rate) {
+        result.plan.play_rate = recovered::board_count_up_play_rate(
+            static_cast<double>(result.plan.length), end_time_seconds, duration_seconds);
+        result.plan.play_rate_resolved = true;
+    }
     return result;
 }
 
@@ -530,11 +656,42 @@ OverkillUiResult bind_overkill(const ScoringUiBinder& texts, int intoxication, i
                                const scoring::ScoringHooks& hooks)
 {
     OverkillUiResult result;
-    result.evaluation = scoring::evaluate_overkill(intoxication, alcohol_max, hooks);
+    result.evaluation.intoxication = intoxication;
+    result.evaluation.alcohol_max = alcohol_max;
+    result.evaluation.excess = recovered::get_excess_alcohol(true, intoxication, alcohol_max);
+    result.evaluation.reference_margin = 10;
+    result.evaluation.widget_text_key = recovered::kOverkillTextKey;
+    // H9/U10 IsFamOverkill: excess >= max(1, rule margin) and player status
+    // byte_0x120 == 0. Default rule margin 10; fam and status present.
+    recovered::OverkillPredicateInput predicate;
+    predicate.fam_component_present = true;
+    predicate.fam_alcohol = intoxication;
+    predicate.fam_alcohol_max = alcohol_max;
+    predicate.player_status_present = true;
+    predicate.player_status_byte_0x120 = 0;
+    predicate.rule_present = true;
+    predicate.overkill_margin = 10;
+    const bool reference_overkill = recovered::is_fam_overkill(predicate);
+    if (hooks.overkill_predicate) {
+        result.evaluation.overkill =
+            hooks.overkill_predicate(intoxication, alcohol_max, reference_overkill);
+        result.evaluation.resolved = true;
+    } else {
+        result.evaluation.overkill = reference_overkill;
+        result.evaluation.resolved = false;
+    }
+    result.evaluation.events.push_back(scoring::make_event(
+        scoring::EventType::OverkillEvaluated, "g02.overkill", intoxication, alcohol_max,
+        result.evaluation.excess));
     result.widget_text_key = std::string(result.evaluation.widget_text_key);
     result.widget_text = texts.resolve_key(result.widget_text_key, "Overkill Bonus");
     const ui::CatalogPackage* pkg = texts.catalog().find_package(screens::kOverkill);
     result.runtime_bindable = pkg != nullptr && pkg->widgets > 0;
+    result.widget_layout = recovered::overkill_layout();
+    const auto& children = recovered::overkill_children();
+    for (std::size_t i = 0; i < children.size() && i < result.child_names.size(); ++i) {
+        result.child_names[i] = children[i].name;
+    }
     return result;
 }
 
