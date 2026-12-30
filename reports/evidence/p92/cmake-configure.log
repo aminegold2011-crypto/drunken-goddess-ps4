@@ -1,0 +1,19 @@
+-- PS4 toolchain root: C:/dgps4-a48/toolchain/OpenOrbis/PS4Toolchain
+-- PS4 tools: clang=C:/Program Files/LLVM/bin/clang.exe clang++=C:/Program Files/LLVM/bin/clang++.exe ld=C:/Program Files/LLVM/bin/ld.lld.exe ar=C:/Program Files/LLVM/bin/llvm-ar.exe
+-- PS4 toolchain root: C:/dgps4-a48/toolchain/OpenOrbis/PS4Toolchain
+-- PS4 tools: clang=C:/Program Files/LLVM/bin/clang.exe clang++=C:/Program Files/LLVM/bin/clang++.exe ld=C:/Program Files/LLVM/bin/ld.lld.exe ar=C:/Program Files/LLVM/bin/llvm-ar.exe
+-- The CXX compiler identification is Clang 20.1.8
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: C:/Program Files/LLVM/bin/clang++.exe - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- dg::platform: PS4 backend using OpenOrbis headers from C:/dgps4-a48/toolchain/OpenOrbis/PS4Toolchain/include
+-- dg_video: OpenOrbis VideoOut backend enabled (C:/dgps4-a48/toolchain/OpenOrbis/PS4Toolchain)
+-- dg_ui: d04 renderer adapter enabled (C:/dgps4-a48/repo/src/ui/../render)
+-- dg_ui: wave-5 real-asset renderer enabled (dgpack + font atlas)
+-- dg_runtime_app: skipped (host app shell requires the full root module set)
+-- drunken_goddess 0.1.0: cxx_std=20 target_ps4=ON tests=OFF
+-- Configuring done (1.6s)
+-- Generating done (0.2s)
+-- Build files have been written to: C:/dgps4-a48/p92-work/build-final/cmake-build

@@ -1,0 +1,55 @@
+SPIR-V WARNING:
+    In file src/compiler/spirv/spirv_to_nir.c:5650
+    Unsupported SPIR-V capability: SpvCapabilityShader (1)
+    20 bytes into the SPIR-V binary
+psbc: set 0 binding 0: uniform buffer x1 at offset 0, 16 bytes each
+psbc: set 0 size 16 bytes
+SPIR-V WARNING:
+    In file src/compiler/spirv/spirv_to_nir.c:5650
+    Unsupported SPIR-V capability: SpvCapabilityShader (1)
+    20 bytes into the SPIR-V binary
+SPIR-V WARNING:
+    In file src/compiler/spirv/spirv_to_nir.c:5650
+    Unsupported SPIR-V capability: SpvCapabilityShader (1)
+    20 bytes into the SPIR-V binary
+psbc: set 0 binding 0: combined image sampler x1 at offset 0, 48 bytes each
+psbc: set 0 size 48 bytes
+SPIR-V WARNING:
+    In file src/compiler/spirv/spirv_to_nir.c:5650
+    Unsupported SPIR-V capability: SpvCapabilityShader (1)
+    20 bytes into the SPIR-V binary
+SPIR-V WARNING:
+    In file src/compiler/spirv/spirv_to_nir.c:5650
+    Unsupported SPIR-V capability: SpvCapabilityShader (1)
+    20 bytes into the SPIR-V binary
+SPIR-V WARNING:
+    In file src/compiler/spirv/spirv_to_nir.c:5650
+    Unsupported SPIR-V capability: SpvCapabilityShader (1)
+    20 bytes into the SPIR-V binary
+psbc: set 0 binding 0: uniform buffer x1 at offset 0, 16 bytes each
+psbc: set 0 size 16 bytes
+SPIR-V WARNING:
+    In file src/compiler/spirv/spirv_to_nir.c:5650
+    Unsupported SPIR-V capability: SpvCapabilityShader (1)
+    20 bytes into the SPIR-V binary
+psbc: set 0 binding 0: combined image sampler x1 at offset 0, 48 bytes each
+psbc: set 0 binding 12: uniform buffer x1 at offset 768, 16 bytes each
+psbc: set 0 size 784 bytes
++ C:/dgps4-a48/toolchain/glslang/bin/glslang.exe -V --quiet -S vert -o 'C:/dgps4-a48/p92-work/build-final/shaders/spv\triangle.vert.spv' 'C:\dgps4-a48\repo\src\render\ps4\shaders\triangle.vert.glsl'
++ C:/dgps4-a48/toolchain/glslang/bin/glslang.exe -V --quiet -S frag -o 'C:/dgps4-a48/p92-work/build-final/shaders/spv\triangle.frag.spv' 'C:\dgps4-a48\repo\src\render\ps4\shaders\triangle.frag.glsl'
++ C:/dgps4-a48/toolchain/glslang/bin/glslang.exe -V --quiet -S vert -o 'C:/dgps4-a48/p92-work/build-final/shaders/spv\ui.vert.spv' 'C:\dgps4-a48\repo\src\render\ps4\shaders\ui.vert.glsl'
++ C:/dgps4-a48/toolchain/glslang/bin/glslang.exe -V --quiet -S frag -o 'C:/dgps4-a48/p92-work/build-final/shaders/spv\ui.frag.spv' 'C:\dgps4-a48\repo\src\render\ps4\shaders\ui.frag.glsl'
++ C:/dgps4-a48/toolchain/glslang/bin/glslang.exe -V --quiet -S frag -o 'C:/dgps4-a48/p92-work/build-final/shaders/spv\clear.frag.spv' 'C:\dgps4-a48\repo\src\render\ps4\shaders\clear.frag.glsl'
++ C:/dgps4-a48/toolchain/glslang/bin/glslang.exe -V --quiet -S vert -o 'C:/dgps4-a48/p92-work/build-final/shaders/spv\dg_2d.vert.spv' 'C:\dgps4-a48\repo\src\render\ps4\shaders\dg_2d.vert.glsl'
++ C:/dgps4-a48/toolchain/glslang/bin/glslang.exe -V --quiet -S frag -o 'C:/dgps4-a48/p92-work/build-final/shaders/spv\dg_2d.frag.spv' 'C:\dgps4-a48\repo\src\render\ps4\shaders\dg_2d.frag.glsl'
++ C:/dgps4-a48/toolchain/glslang/bin/glslang.exe -V --quiet -S vert -o 'C:/dgps4-a48/p92-work/build-final/shaders/spv\tri_static.vert.spv' 'C:\dgps4-a48\repo\src\render\ps4\shaders\tri_static.vert.glsl'
++ C:/dgps4-a48/toolchain/glslang/bin/glslang.exe -V --quiet -S frag -o 'C:/dgps4-a48/p92-work/build-final/shaders/spv\tri_static.frag.spv' 'C:\dgps4-a48\repo\src\render\ps4\shaders\tri_static.frag.glsl'
++ C:/dgps4-a48/toolchain/glslang/bin/glslang.exe -V --quiet -S vert -o 'C:/dgps4-a48/p92-work/build-final/shaders/spv\dg_scene3d.vert.spv' 'C:\dgps4-a48\repo\src\render\ps4\shaders\dg_scene3d.vert.glsl'
++ C:/dgps4-a48/toolchain/glslang/bin/glslang.exe -V --quiet -S frag -o 'C:/dgps4-a48/p92-work/build-final/shaders/spv\dg_scene3d.frag.spv' 'C:\dgps4-a48\repo\src\render\ps4\shaders\dg_scene3d.frag.glsl'
++ C:/dgps4-a48/toolchain/psbc-dist/opengnm-psbc.exe -s fragment -f 'C:/dgps4-a48/p92-work/build-final/shaders/spv\clear.frag.spv' -o 'C:/dgps4-a48/p92-work/build-final/shaders/sb\clear.frag.sb' -4
++ C:/dgps4-a48/toolchain/psbc-dist/opengnm-psbc.exe -s vertex -f 'C:/dgps4-a48/p92-work/build-final/shaders/spv\dg_2d.vert.spv' -o 'C:/dgps4-a48/p92-work/build-final/shaders/sb\dg_2d.vert.sb' -4
++ C:/dgps4-a48/toolchain/psbc-dist/opengnm-psbc.exe -s fragment -f 'C:/dgps4-a48/p92-work/build-final/shaders/spv\dg_2d.frag.spv' -o 'C:/dgps4-a48/p92-work/build-final/shaders/sb\dg_2d.frag.sb' -4
++ C:/dgps4-a48/toolchain/psbc-dist/opengnm-psbc.exe -s vertex -f 'C:/dgps4-a48/p92-work/build-final/shaders/spv\tri_static.vert.spv' -o 'C:/dgps4-a48/p92-work/build-final/shaders/sb\tri_static.vert.sb' -4
++ C:/dgps4-a48/toolchain/psbc-dist/opengnm-psbc.exe -s fragment -f 'C:/dgps4-a48/p92-work/build-final/shaders/spv\tri_static.frag.spv' -o 'C:/dgps4-a48/p92-work/build-final/shaders/sb\tri_static.frag.sb' -4
++ C:/dgps4-a48/toolchain/psbc-dist/opengnm-psbc.exe -s vertex -f 'C:/dgps4-a48/p92-work/build-final/shaders/spv\dg_scene3d.vert.spv' -o 'C:/dgps4-a48/p92-work/build-final/shaders/sb\dg_scene3d.vert.sb' -4
++ C:/dgps4-a48/toolchain/psbc-dist/opengnm-psbc.exe -s fragment -f 'C:/dgps4-a48/p92-work/build-final/shaders/spv\dg_scene3d.frag.spv' -o 'C:/dgps4-a48/p92-work/build-final/shaders/sb\dg_scene3d.frag.sb' -4
