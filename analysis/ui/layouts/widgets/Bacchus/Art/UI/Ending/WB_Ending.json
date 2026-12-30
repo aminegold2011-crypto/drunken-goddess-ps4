@@ -1,0 +1,783 @@
+{
+  "schema": "dgps4.ui_widget_layout/1",
+  "package": "/Game/Bacchus/Art/UI/Ending/WB_Ending",
+  "file": "Bacchus/Art/UI/Ending/WB_Ending.uasset",
+  "asset_name": "WB_Ending",
+  "counts": {
+    "exports": 26,
+    "widgets": 12,
+    "widgets_reachable": 12,
+    "slot_exports": 11,
+    "widget_slots": 11,
+    "texts": 3,
+    "animations": 0,
+    "asset_refs": 2,
+    "unresolved_refs": 0,
+    "issues": 0
+  },
+  "class_hierarchy": [
+    "WB_Ending_C",
+    "BCS_EndingWidget",
+    "UserWidget",
+    "Widget",
+    "Visual",
+    "Object"
+  ],
+  "widget_blueprint": {
+    "class_export": "WB_Ending_C",
+    "class_export_index": 24,
+    "parent_class": "BCS_EndingWidget",
+    "class_hierarchy": [
+      "WB_Ending_C",
+      "BCS_EndingWidget",
+      "UserWidget",
+      "Widget",
+      "Visual",
+      "Object"
+    ],
+    "widget_tree_export": "WidgetTree",
+    "widget_tree_export_index": 25,
+    "root_widget_export": "RootCanvas",
+    "animation_names": [],
+    "dynamic_binding_objects": [],
+    "cooked_property_guids": {},
+    "default_class_object_export": "Default__WB_Ending_C",
+    "default_class_object_export_index": 23,
+    "defaults": {
+      "bHasScriptImplementedTick": false,
+      "bHasScriptImplementedPaint": false
+    },
+    "b_class_requires_native_tick": true,
+    "extra_properties": {
+      "bCanCallInitializedWithoutPlayerContext": true
+    }
+  },
+  "root_widget": "RootCanvas",
+  "widgets": [
+    {
+      "path": "RootCanvas",
+      "name": "RootCanvas",
+      "export_index": 0,
+      "class": "CanvasPanel",
+      "class_hierarchy": [
+        "CanvasPanel",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": null,
+      "depth": 0,
+      "reachable_from_root": true,
+      "slot": null,
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [
+        "RootCanvas/BK",
+        "RootCanvas/PictureSizeBox",
+        "RootCanvas/FullPictureScaleBox",
+        "RootCanvas/FullVoiceBand",
+        "RootCanvas/FullVoiceText",
+        "RootCanvas/FullNameBand",
+        "RootCanvas/NameText",
+        "RootCanvas/CommonFrame"
+      ],
+      "children_count": 8
+    },
+    {
+      "path": "RootCanvas/BK",
+      "name": "BK",
+      "export_index": 9,
+      "class": "Image",
+      "class_hierarchy": [
+        "Image",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "RootCanvas",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "CanvasPanelSlot_0",
+        "export_index": 1,
+        "class": "CanvasPanelSlot",
+        "order": 0,
+        "layout_data": {
+          "anchors": {
+            "min": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "max": {
+              "x": 1.0,
+              "y": 1.0
+            }
+          },
+          "offsets": {
+            "left": 0.0,
+            "top": 0.0,
+            "right": 0.0,
+            "bottom": 0.0
+          },
+          "alignment": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        "auto_size": false,
+        "z_order": 0
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Brush": {
+          "TintColor": {
+            "SpecifiedColor": {
+              "r": 0.0,
+              "g": 0.0,
+              "b": 0.0,
+              "a": 1.0,
+              "hex": "000000"
+            }
+          }
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "RootCanvas/PictureSizeBox",
+      "name": "PictureSizeBox",
+      "export_index": 18,
+      "class": "SizeBox",
+      "class_hierarchy": [
+        "SizeBox",
+        "ContentWidget",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "RootCanvas",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "CanvasPanelSlot_1",
+        "export_index": 2,
+        "class": "CanvasPanelSlot",
+        "order": 1,
+        "layout_data": {
+          "anchors": {
+            "min": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "max": {
+              "x": 0.5,
+              "y": 0.5
+            }
+          },
+          "offsets": {
+            "left": 0.0,
+            "top": -2.0,
+            "right": 812.0,
+            "bottom": 475.0
+          },
+          "alignment": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        "auto_size": false,
+        "z_order": 0
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "WidthOverride": 812.0,
+        "HeightOverride": 475.0,
+        "bOverride_WidthOverride": true,
+        "bOverride_HeightOverride": true
+      },
+      "children": [
+        "RootCanvas/PictureSizeBox/PictureScaleBox"
+      ],
+      "children_count": 1
+    },
+    {
+      "path": "RootCanvas/PictureSizeBox/PictureScaleBox",
+      "name": "PictureScaleBox",
+      "export_index": 15,
+      "class": "ScaleBox",
+      "class_hierarchy": [
+        "ScaleBox",
+        "ContentWidget",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "RootCanvas/PictureSizeBox",
+      "depth": 2,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "SizeBoxSlot_0",
+        "export_index": 19,
+        "class": "SizeBoxSlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [
+        "RootCanvas/PictureSizeBox/PictureScaleBox/PictureImage"
+      ],
+      "children_count": 1
+    },
+    {
+      "path": "RootCanvas/PictureSizeBox/PictureScaleBox/PictureImage",
+      "name": "PictureImage",
+      "export_index": 13,
+      "class": "Image",
+      "class_hierarchy": [
+        "Image",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "RootCanvas/PictureSizeBox/PictureScaleBox",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "ScaleBoxSlot_0",
+        "export_index": 17,
+        "class": "ScaleBoxSlot",
+        "order": 0,
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Brush": {
+          "ImageSize": {
+            "x": 2560.0,
+            "y": 1452.0
+          }
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "RootCanvas/FullPictureScaleBox",
+      "name": "FullPictureScaleBox",
+      "export_index": 14,
+      "class": "ScaleBox",
+      "class_hierarchy": [
+        "ScaleBox",
+        "ContentWidget",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "RootCanvas",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "CanvasPanelSlot_3",
+        "export_index": 4,
+        "class": "CanvasPanelSlot",
+        "order": 2,
+        "layout_data": {
+          "anchors": {
+            "min": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "max": {
+              "x": 0.5,
+              "y": 0.5
+            }
+          },
+          "offsets": {
+            "left": 1.0,
+            "top": 5.0,
+            "right": 1662.0,
+            "bottom": 794.0
+          },
+          "alignment": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        "auto_size": false,
+        "z_order": 0
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Collapsed",
+      "render_opacity": 1.0,
+      "properties": {
+        "Stretch": "EStretch::ScaleToFill",
+        "Clipping": "EWidgetClipping::ClipToBounds"
+      },
+      "children": [
+        "RootCanvas/FullPictureScaleBox/FullPictureImage"
+      ],
+      "children_count": 1
+    },
+    {
+      "path": "RootCanvas/FullPictureScaleBox/FullPictureImage",
+      "name": "FullPictureImage",
+      "export_index": 11,
+      "class": "Image",
+      "class_hierarchy": [
+        "Image",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "RootCanvas/FullPictureScaleBox",
+      "depth": 2,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "ScaleBoxSlot_0",
+        "export_index": 16,
+        "class": "ScaleBoxSlot",
+        "order": 0,
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "RootCanvas/FullVoiceBand",
+      "name": "FullVoiceBand",
+      "export_index": 12,
+      "class": "Image",
+      "class_hierarchy": [
+        "Image",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "RootCanvas",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "CanvasPanelSlot_4",
+        "export_index": 5,
+        "class": "CanvasPanelSlot",
+        "order": 3,
+        "layout_data": {
+          "anchors": {
+            "min": {
+              "x": 0.5,
+              "y": 0.0
+            },
+            "max": {
+              "x": 0.5,
+              "y": 0.0
+            }
+          },
+          "offsets": {
+            "left": 1.0,
+            "top": 148.0,
+            "right": 1662.0,
+            "bottom": 138.0
+          },
+          "alignment": {
+            "x": 0.5,
+            "y": 0.0
+          }
+        },
+        "auto_size": false,
+        "z_order": 0
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Collapsed",
+      "render_opacity": 1.0,
+      "properties": {
+        "Brush": {
+          "TintColor": {
+            "SpecifiedColor": {
+              "r": 0.0,
+              "g": 0.0,
+              "b": 0.0,
+              "a": 0.7,
+              "hex": "B3000000"
+            }
+          }
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "RootCanvas/FullVoiceText",
+      "name": "FullVoiceText",
+      "export_index": 20,
+      "class": "TextBlock",
+      "class_hierarchy": [
+        "TextBlock",
+        "TextLayoutWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "RootCanvas",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "CanvasPanelSlot_7",
+        "export_index": 8,
+        "class": "CanvasPanelSlot",
+        "order": 4,
+        "layout_data": {
+          "anchors": {
+            "min": {
+              "x": 0.5,
+              "y": 0.0
+            },
+            "max": {
+              "x": 0.5,
+              "y": 0.0
+            }
+          },
+          "offsets": {
+            "left": 1.0,
+            "top": 221.0,
+            "right": 0.0,
+            "bottom": 0.0
+          },
+          "alignment": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        "auto_size": true,
+        "z_order": 0
+      },
+      "b_is_variable": true,
+      "visibility": "ESlateVisibility::Collapsed",
+      "render_opacity": 1.0,
+      "font": {
+        "FontObject": {
+          "name": "Font_Main",
+          "class": "Font",
+          "path": "/Game/Bacchus/Gameplay/Font/Composite/Font_Main.Font_Main",
+          "kind": "import"
+        },
+        "TypefaceFontName": "Main"
+      },
+      "properties": {
+        "Justification": "ETextJustify::Center"
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "RootCanvas/FullNameBand",
+      "name": "FullNameBand",
+      "export_index": 10,
+      "class": "Image",
+      "class_hierarchy": [
+        "Image",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "RootCanvas",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "CanvasPanelSlot_5",
+        "export_index": 6,
+        "class": "CanvasPanelSlot",
+        "order": 5,
+        "layout_data": {
+          "anchors": {
+            "min": {
+              "x": 0.5,
+              "y": 0.0
+            },
+            "max": {
+              "x": 0.5,
+              "y": 0.0
+            }
+          },
+          "offsets": {
+            "left": 0.0,
+            "top": 850.0,
+            "right": 1400.0,
+            "bottom": 72.0
+          },
+          "alignment": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        "auto_size": false,
+        "z_order": 0
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Collapsed",
+      "render_opacity": 1.0,
+      "properties": {
+        "Brush": {
+          "TintColor": {
+            "SpecifiedColor": {
+              "r": 0.0,
+              "g": 0.0,
+              "b": 0.0,
+              "a": 1.0,
+              "hex": "000000"
+            }
+          }
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "RootCanvas/NameText",
+      "name": "NameText",
+      "export_index": 21,
+      "class": "TextBlock",
+      "class_hierarchy": [
+        "TextBlock",
+        "TextLayoutWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "RootCanvas",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "CanvasPanelSlot_6",
+        "export_index": 7,
+        "class": "CanvasPanelSlot",
+        "order": 6,
+        "layout_data": {
+          "anchors": {
+            "min": {
+              "x": 0.5,
+              "y": 0.0
+            },
+            "max": {
+              "x": 0.5,
+              "y": 0.0
+            }
+          },
+          "offsets": {
+            "left": 0.0,
+            "top": 850.0,
+            "right": 1400.0,
+            "bottom": 80.0
+          },
+          "alignment": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        "auto_size": false,
+        "z_order": 0
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "text": {
+        "history_type": "Base",
+        "flags": "0",
+        "text": "PERDITION",
+        "key": "1D1E51BC45F98A1FB7B1D5A8BF833423",
+        "namespace": "",
+        "source_string": "PERDITION",
+        "localized_string": "PERDITION"
+      },
+      "font": {
+        "FontObject": {
+          "name": "Font_Heading",
+          "class": "Font",
+          "path": "/Game/Bacchus/Gameplay/Font/Composite/Font_Heading.Font_Heading",
+          "kind": "import"
+        },
+        "TypefaceFontName": "Main",
+        "Size": 44.0,
+        "LetterSpacing": 40
+      },
+      "properties": {
+        "ColorAndOpacity": {
+          "SpecifiedColor": {
+            "r": 0.0,
+            "g": 0.434,
+            "b": 0.078,
+            "a": 1.0,
+            "hex": "00B04F"
+          }
+        },
+        "Justification": "ETextJustify::Center"
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "RootCanvas/CommonFrame",
+      "name": "CommonFrame",
+      "export_index": 22,
+      "class": "WB_Common_Frame_C",
+      "class_hierarchy": [
+        "WB_Common_Frame_C",
+        "BCS_CommonFrameWidget",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "RootCanvas",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "CanvasPanelSlot_2",
+        "export_index": 3,
+        "class": "CanvasPanelSlot",
+        "order": 7,
+        "layout_data": {
+          "anchors": {
+            "min": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "max": {
+              "x": 1.0,
+              "y": 1.0
+            }
+          },
+          "offsets": {
+            "left": 0.0,
+            "top": 0.0,
+            "right": 0.0,
+            "bottom": 0.0
+          },
+          "alignment": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        "auto_size": false,
+        "z_order": 0
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "bAutoPlayFadeIn": false,
+        "HeadingText": {
+          "history_type": "Base",
+          "flags": "0",
+          "text": "BAD END",
+          "key": "B4F55EC14B61463802EAAF9B73C0AA29",
+          "namespace": "",
+          "source_string": "BAD END",
+          "localized_string": "BAD END"
+        },
+        "HeadingSerifText": {
+          "history_type": "Base",
+          "flags": "0",
+          "text": "「これで永遠に一緒だね？」",
+          "key": "CC060B764B25602EF572089368A34079",
+          "namespace": "",
+          "source_string": "「これで永遠に一緒だね？」",
+          "localized_string": "「これで永遠に一緒だね？」"
+        }
+      },
+      "children": [],
+      "children_count": 0
+    }
+  ],
+  "orphan_widget_paths": [],
+  "texts": [
+    {
+      "location": "widget:RootCanvas/NameText.Text",
+      "history_type": "Base",
+      "flags": "0",
+      "text": "PERDITION",
+      "key": "1D1E51BC45F98A1FB7B1D5A8BF833423",
+      "namespace": "",
+      "source_string": "PERDITION",
+      "localized_string": "PERDITION"
+    },
+    {
+      "location": "widget:RootCanvas/CommonFrame.HeadingText",
+      "history_type": "Base",
+      "flags": "0",
+      "text": "BAD END",
+      "key": "B4F55EC14B61463802EAAF9B73C0AA29",
+      "namespace": "",
+      "source_string": "BAD END",
+      "localized_string": "BAD END"
+    },
+    {
+      "location": "widget:RootCanvas/CommonFrame.HeadingSerifText",
+      "history_type": "Base",
+      "flags": "0",
+      "text": "「これで永遠に一緒だね？」",
+      "key": "CC060B764B25602EF572089368A34079",
+      "namespace": "",
+      "source_string": "「これで永遠に一緒だね？」",
+      "localized_string": "「これで永遠に一緒だね？」"
+    }
+  ],
+  "animations": [],
+  "asset_refs": [
+    {
+      "name": "Font_Heading",
+      "class": "Font",
+      "path": "/Game/Bacchus/Gameplay/Font/Composite/Font_Heading.Font_Heading",
+      "kind": "object_ref",
+      "referenced_by": [
+        "widget:RootCanvas/NameText.Font.FontObject"
+      ]
+    },
+    {
+      "name": "Font_Main",
+      "class": "Font",
+      "path": "/Game/Bacchus/Gameplay/Font/Composite/Font_Main.Font_Main",
+      "kind": "object_ref",
+      "referenced_by": [
+        "widget:RootCanvas/FullVoiceText.Font.FontObject"
+      ]
+    }
+  ],
+  "unresolved_refs": [],
+  "issues": [],
+  "screens": {
+    "primary": "ending",
+    "groups": [
+      "ending",
+      "result"
+    ]
+  }
+}
