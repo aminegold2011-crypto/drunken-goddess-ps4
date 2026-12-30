@@ -114,7 +114,7 @@ Verified in `src/ps4_app/runtime_engine.h` and `.cpp` on `f964d46c`:
 
 Branch `agent-17/help-p91`, base `origin/agent-15/help-p91 @ f964d46c`:
 
-- **New** `tests/ps4_app/test_runtime_engine_host.cpp` (38,027 bytes, 858 lines,
+- **New** `tests/ps4_app/test_runtime_engine_host.cpp` (38,027 bytes, 934 lines,
   sha256 `3416F9CFC608D9F157E39FB04832E89ECA0902F0283706A757B902B393868AD9`):
   independent host integration test for `RuntimeEngine` ported from
   `origin/agent-17/help-p28 @ eb0f6713` with LF line endings and the p95
