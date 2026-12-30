@@ -718,7 +718,6 @@ def check_device_selftest(ctx: Context) -> CheckResult:
     )
 
 
-<<<<<<< HEAD
 def detail_parity_gate(output: str) -> str:
     status = "FAIL"
     entries = None
@@ -767,7 +766,10 @@ def check_parity_gate(ctx: Context) -> CheckResult:
             "tools/parity/goldens/manifest.json",
         ],
         detail_fn=detail_parity_gate,
-=======
+        timeout=300,
+    )
+
+
 def detail_placeholder_gate(output: str) -> str:
     current = re.search(
         r"(?m)^\s*current:\s+(\d+) findings across (\d+) files", output
@@ -806,7 +808,6 @@ def check_placeholder_gate(ctx: Context) -> CheckResult:
             "analysis/placeholder_scan.json",
         ],
         detail_fn=detail_placeholder_gate,
->>>>>>> origin/agent-9/p77
         timeout=300,
     )
 
@@ -1395,13 +1396,10 @@ def build_checks() -> List[Check]:
         Check("input-manifest-unittest", "python", "tools/input/test_extract_manifest.py unittest", check_input_manifest_unittest),
         Check("ui-recovery-validate", "python", "tools/ui/validate_ui_recovery.py schema + coverage + determinism gate", check_ui_recovery),
         Check("device-helper-selftest", "python", "scripts/ps4/device/selftest.py loopback integration", check_device_selftest),
-<<<<<<< HEAD
         Check("parity-harness-tests", "python", "tests/parity p14 schema/diff/golden/runner unit tests", check_parity_harness_tests),
         Check("parity-gate", "python", "tools/parity/run_parity.py gate synthetic seed corpus + manifest", check_parity_gate),
-=======
         Check("placeholder-scan-tests", "python", "tools/qa/test_placeholder_scan.py rule/allowlist/gate tests", check_placeholder_scan_tests),
         Check("placeholder-gate", "python", "tools/qa/placeholder_scan.py --gate --strict-stale against analysis/placeholder_scan.json", check_placeholder_gate),
->>>>>>> origin/agent-9/p77
         # Original-cache-dependent verifiers
         Check("steaminput-manifest-check", "original", "extract_steaminput_manifest.py --check (needs originals)", check_steaminput_manifest),
         Check("iostore-package-index-verify", "original", "verify_package_index.py against source TOCs (needs originals)", check_iostore_verify_package_index),
