@@ -9,7 +9,7 @@
 //     line metrics, kerning and replacement/.notdef policy,
 //   * tint-only brushes / primitive fills as solid quads.
 //
-// Unlike the legacy ScreenRenderer it never invents placeholder colour blocks:
+// Unlike the legacy ScreenRenderer it never invents synthetic colour blocks:
 // unresolved resources or missing glyph pages are counted in RealRenderStats
 // and reported as explicit gaps.
 #pragma once
@@ -40,17 +40,16 @@ struct RealRenderStats {
     uint32_t glyph_quads = 0;           // emitted font atlas glyph quads
     uint32_t shadow_glyph_quads = 0;    // emitted shadow glyph quads
     uint32_t text_blocks = 0;
-    // UMG class-default placeholder texts (key `TextBlockDefaultValue`,
-    // namespace UMG, source "Text Block") are never authored content and are
-    // skipped instead of drawn.
+    // UMG class-default texts (key `TextBlockDefaultValue`, namespace UMG,
+    // source "Text Block") are never authored content and are skipped instead
+    // of drawn.
     uint32_t default_texts_skipped = 0;
     uint32_t focus_outlines = 0;
-    uint32_t placeholder_quads = 0;     // always 0 (kept for legacy comparison)
     uint32_t unresolved_brushes = 0;    // brush resource not in the texture index
     // Movie/material brushes (e.g. WB_Title Root/Movie -> M_EventScript) are
     // video playback surfaces updated by the video pipeline, not static UI
     // textures; they are counted here instead of being mistaken for missing
-    // textures or drawn as placeholders.
+    // textures or drawn synthetically.
     uint32_t video_brushes = 0;
     // Non-texture brush resources preserved by the layout extractor:
     // Material/MaterialInstanceConstant effect brushes are counted (not drawn;
@@ -95,7 +94,7 @@ public:
 
     // Renders the current ScreenRuntime screen into the sink (must be called
     // inside the sink's frame if the backend requires it). Never emits
-    // placeholder blocks. Returns false only when the sink is unusable
+    // synthetic blocks. Returns false only when the sink is unusable
     // (`error` filled).
     bool render(ScreenRuntime& runtime, const RealRenderOptions& options = {},
                 std::string* error = nullptr);

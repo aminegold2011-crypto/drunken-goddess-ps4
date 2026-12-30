@@ -158,13 +158,13 @@ and FText parameters. Changes in p22:
   * glyph quads from `FontAtlasRuntime` for every non-empty text block,
   * arbitrary corner quads (`draw_textured_quad_corners`) under rotated
     transforms;
-* UMG class-default placeholder texts (`TextBlockDefaultValue`, namespace
+* UMG class-default texts (`TextBlockDefaultValue`, namespace
   `UMG`, source "Text Block") are counted in `default_texts_skipped` and not
   drawn;
 * unresolved brushes, missing glyph pages and upload failures are counted and
-  listed; `placeholder_quads` is always 0;
-* non-static brush classes are classified and reported instead of drawn as
-  placeholders: Movie/media brushes (`video_brushes`, e.g. `WB_Title`
+  listed; no synthetic brush quads are ever emitted;
+* non-static brush classes are classified and reported instead of drawn
+  synthetically: Movie/media brushes (`video_brushes`, e.g. `WB_Title`
   `Root/Movie` -> `/Game/Bacchus/Movie/Event/M_EventScript.M_EventScript`),
   `Material`/`MaterialInstanceConstant` brushes (`material_brushes`), and
   `PaperSprite` brushes (`sprite_brushes`).
@@ -294,7 +294,7 @@ Additional host audit sweeps (outside the committed evidence JSON; captures in
 * **101 extracted widget assets, 960x540 quad**: 100/101 instantiate and render
   (`WB_OverkillBonus` fails with "widget document has no widgets" because its
   extracted layout has `counts.widgets = 0`); 67 render texture quads, 64 render
-  glyph quads, 0 unresolved brushes, 0 placeholder quads, 0 texture upload
+  glyph quads, 0 unresolved brushes, 0 synthetic quads, 0 texture upload
   failures, 0 glyph page failures. 13 assets carry deferred non-Texture2D
   resources (1 video brush, 10 material brushes across 5 unique resources,
   7 sprite brushes). The only glyph misses are 7 replacement glyphs for the

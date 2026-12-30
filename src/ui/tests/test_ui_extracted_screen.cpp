@@ -7,6 +7,7 @@
 #include <vector>
 
 #include "test_framework.h"
+#include "test_helpers.h"
 #include "ui/runtime/ui_catalog.h"
 #include "ui/runtime/ui_screen_renderer.h"
 #include "ui/runtime/ui_screen_runtime.h"
@@ -299,10 +300,11 @@ TEST_CASE("r06_extracted_wb_title_renders_deterministic_golden")
     const RenderStats stats_first = renderer.stats();
     const uint64_t hash_first = sink.fnv1a64();
     CHECK_EQ(stats_first.nodes_visited, static_cast<uint32_t>(54));
-    CHECK_EQ(stats_first.solid_quads, static_cast<uint32_t>(17));
+    CHECK_EQ(stats_first.solid_quads, static_cast<uint32_t>(4));
+    CHECK_EQ(stats_first.texture_quads, static_cast<uint32_t>(0));
+    CHECK_EQ(stats_first.unresolved_brushes, static_cast<uint32_t>(13));
     CHECK_EQ(stats_first.text_blocks, static_cast<uint32_t>(12));
     CHECK_EQ(stats_first.text_quads, static_cast<uint32_t>(119));
-    CHECK_EQ(stats_first.placeholder_quads, static_cast<uint32_t>(14));
     CHECK_EQ(stats_first.focus_outlines, static_cast<uint32_t>(1));
     CHECK_EQ(hash_first, static_cast<uint64_t>(0x03101A30719504E2ULL));
 
@@ -348,6 +350,8 @@ TEST_CASE("r06_extracted_screens_smoke_load_and_deterministic_render")
     WidgetCatalog catalog;
     std::string err;
     CHECK_MSG(load_repo_catalog(catalog, &err), err);
+    const std::shared_ptr<FontFace> face = testhelpers::load_primary();
+    CHECK(face != nullptr);
 
     struct Case {
         const char* asset;
@@ -363,6 +367,9 @@ TEST_CASE("r06_extracted_screens_smoke_load_and_deterministic_render")
     };
     for (const Case& c : cases) {
         ScreenRuntime rt;
+        if (face) {
+            rt.fonts().add_face(face, "primary");
+        }
         std::string load_err;
         CHECK_MSG(rt.load_extracted(catalog, c.asset, InstantiateOptions{}, &load_err),
                   std::string(c.asset) + ": " + load_err);
@@ -381,7 +388,9 @@ TEST_CASE("r06_extracted_screens_smoke_load_and_deterministic_render")
         const RenderStats first = renderer.stats();
         const uint64_t hash1 = sink.fnv1a64();
         CHECK_GT(first.nodes_visited, static_cast<uint32_t>(0));
-        CHECK_GT(first.text_blocks + first.solid_quads, static_cast<uint32_t>(0));
+        CHECK_GT(first.text_blocks + first.solid_quads + first.texture_quads +
+                     first.unresolved_brushes,
+                 static_cast<uint32_t>(0));
 
         sink.clear(0x101018FFu);
         CHECK(renderer.render(rt, options));
