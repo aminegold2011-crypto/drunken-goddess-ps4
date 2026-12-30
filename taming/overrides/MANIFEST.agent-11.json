@@ -2,7 +2,7 @@
   "task": "tam02",
   "agent": "agent-11",
   "role": "helper",
-  "slice": "Reception/Utils/ReceptionSfxManager.cs (11 diagnostics -> 0)",
+  "slice": "Reception/Utils/ReceptionSfxManager.cs (11->0), LockerMiniGame/LockerFlow.cs (2->0), Reception/UI/LocalizedImage.cs (2->0), Reception/Controllers/OngoingCommandRunner.cs (3->0)",
   "branch": "agent-11/help-tam02",
   "baseline": {
     "description": "new IL-recovery export run 52768422933 artifact 18248389564; overlaid on owner branch agent-59/tam02 @ 720b2fe (newpass7 + 123 committed overrides)",
@@ -11,6 +11,18 @@
         "bytes": 3724800,
         "sha256": "2b28d3016b0c2fdfa91c6be8b4d6a93bd07c0222724f1fc929c0a7995c6c3f8d"
       }
+    },
+    "integrated_compile": {
+      "sources": 388,
+      "errors": 16858,
+      "warnings": 11409,
+      "files_with_errors": 294
+    },
+    "with_agent11_overrides": {
+      "sources": 388,
+      "errors": 16840,
+      "warnings": 11398,
+      "files_with_errors": 290
     }
   },
   "files": [
@@ -19,7 +31,7 @@
       "action": "replace",
       "bytes": 10671,
       "sha256": "2c75e173c30bbc612196e22f3617f3abb3d6df302671225c86291261c22f7d76",
-      "source_basis": "Repaired Cpp2IL 1.0.11 / ILSpy export using recovered Assembly-CSharp.dll IL (ilspycmd 11.3.0.10298 -il) for ReceptionSfxManager and nested PlayAfterRoutine coroutine. Fixed artifact loop counters ((UnityEngine.Object)(obj+1)), pointer/object casts, bool/object '&' in ConsumeStrainSuccess/PlayOrderMurmurWithReaction/PlayClothesOnOff, and AudioSource.set_clip calls flagged as decompiler issue in SyncLoop. PlayMyDick body (IL lost: Invalid instruction note) inferred as PlayOne(myDickSfx) from sibling one-shot pattern; medium confidence.",
+      "source_basis": "Repaired Cpp2IL 1.0.11 / ILSpy export using recovered Assembly-CSharp.dll IL (ilspycmd 11.3.0.10298 -il) for ReceptionSfxManager and nested PlayAfterRoutine coroutine. Fixed artifact loop counters ((UnityEngine.Object)(obj+1)), pointer/object casts, bool/object '&' in ConsumeStrainSuccess/PlayOrderMurmurWithReaction/PlayClothesOnOff, and AudioSource.set_clip calls flagged as decompiler issue in SyncLoop (IL RVA 0xcd4b4). PlayMyDick body (IL lost: Invalid instruction note) inferred as PlayOne(myDickSfx) from sibling one-shot pattern.",
       "confidence": "high; PlayMyDick medium (documented)",
       "raw_baseline": {
         "path": "ExportedProject/Assets/Scripts/Assembly-CSharp/Reception/Utils/ReceptionSfxManager.cs",
@@ -30,7 +42,9 @@
           "il_warn": 12,
           "method_not_found": 4,
           "note_decompiler_issue": 5,
-          "invalid_instruction": 1
+          "invalid_instruction": 1,
+          "unmanaged_memory_load": 0,
+          "indirect_call": 0
         }
       },
       "override_recovery_markers": {
@@ -38,7 +52,105 @@
         "il_warn": 0,
         "method_not_found": 0,
         "note_decompiler_issue": 0,
-        "invalid_instruction": 0
+        "invalid_instruction": 0,
+        "unmanaged_memory_load": 0,
+        "indirect_call": 0
+      },
+      "compile": "0 errors / 0 warnings in full 388-script Roslyn compile of integrated tree"
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerFlow.cs",
+      "action": "replace",
+      "bytes": 378,
+      "sha256": "322decb6ca9640438b4a3bc4df71f5af27a232506b61d54b49188222c211f39f",
+      "source_basis": "IsAloneDay from recovered IL (RVA 0x13a74c): calendarDay & 0x80000003 with signed-modulo negative fixup ((n-1)|-4)+1 then (n-1)==0, i.e. calendarDay % 4 == 1.",
+      "confidence": "high",
+      "raw_baseline": {
+        "path": "ExportedProject/Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerFlow.cs",
+        "bytes": 790,
+        "sha256": "1c36d11ba6aae93851572f8ce619f195633805262c8dcc61d66afea24188d672",
+        "recovery_markers": {
+          "dummy_class": 0,
+          "il_warn": 7,
+          "method_not_found": 0,
+          "note_decompiler_issue": 0,
+          "invalid_instruction": 0,
+          "unmanaged_memory_load": 0,
+          "indirect_call": 0
+        }
+      },
+      "override_recovery_markers": {
+        "dummy_class": 0,
+        "il_warn": 0,
+        "method_not_found": 0,
+        "note_decompiler_issue": 0,
+        "invalid_instruction": 0,
+        "unmanaged_memory_load": 0,
+        "indirect_call": 0
+      },
+      "compile": "0 errors / 0 warnings in full 388-script Roslyn compile of integrated tree"
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/UI/LocalizedImage.cs",
+      "action": "replace",
+      "bytes": 1573,
+      "sha256": "a7efe838eaf594e4926db587215cbcf191d81a18b368f789a2973c15719310ef",
+      "source_basis": "Refresh from recovered IL (RVA 0xd8f98): reads LangManager <CurrentLanguage>k__BackingField (+0x2C, confirmed by ilspycmd decompile field order), bounds check 0 <= index < spritesByLanguage.Length, assigns array[index] when non-null. OnDisable/TrySubscribe verbose event locals simplified to method-group -=/+= Refresh.",
+      "confidence": "high",
+      "raw_baseline": {
+        "path": "ExportedProject/Assets/Scripts/Assembly-CSharp/Reception/UI/LocalizedImage.cs",
+        "bytes": 1823,
+        "sha256": "c8cbf878f1ad389c29756c8d7f2be07e33d85f36d99b294a82c2387e5b6a00cf",
+        "recovery_markers": {
+          "dummy_class": 0,
+          "il_warn": 1,
+          "method_not_found": 0,
+          "note_decompiler_issue": 3,
+          "invalid_instruction": 0,
+          "unmanaged_memory_load": 3,
+          "indirect_call": 0
+        }
+      },
+      "override_recovery_markers": {
+        "dummy_class": 0,
+        "il_warn": 0,
+        "method_not_found": 0,
+        "note_decompiler_issue": 0,
+        "invalid_instruction": 0,
+        "unmanaged_memory_load": 0,
+        "indirect_call": 0
+      },
+      "compile": "0 errors / 0 warnings in full 388-script Roslyn compile of integrated tree"
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/OngoingCommandRunner.cs",
+      "action": "replace",
+      "bytes": 3927,
+      "sha256": "9ae07752226adf10be6b2c5c8d7a43785a19c537d478835608268685e590440b",
+      "source_basis": "Recovered IL for IsRunning/StartOngoing/Stop (RVA 0x1138d8/0x113930/0x113a50) shows plain null checks on runningCoroutine (Cpp2IL rendered them as (nint)Coroutine <= 0 / < 0), repaired to == null / != null. Nested <RunCoroutine>d__16.MoveNext (RVA 0x2064f4): locals[9] = onTick Action, null-checked; delegate invoke call target was lost by Cpp2IL during recovery - repaired to action(); loop body is yield WaitForSeconds(5f) then invoke. Reset throws NotSupportedException.",
+      "confidence": "high; delegate invoke medium (single lost call, structurally determined)",
+      "raw_baseline": {
+        "path": "ExportedProject/Assets/Scripts/Assembly-CSharp/Reception/Controllers/OngoingCommandRunner.cs",
+        "bytes": 4301,
+        "sha256": "20db6235bfbb962fe19746f5fd2d1a55d16f2721eede458911042c69d20447b2",
+        "recovery_markers": {
+          "dummy_class": 0,
+          "il_warn": 2,
+          "method_not_found": 2,
+          "note_decompiler_issue": 3,
+          "invalid_instruction": 0,
+          "unmanaged_memory_load": 0,
+          "indirect_call": 1
+        }
+      },
+      "override_recovery_markers": {
+        "dummy_class": 0,
+        "il_warn": 0,
+        "method_not_found": 0,
+        "note_decompiler_issue": 0,
+        "invalid_instruction": 0,
+        "unmanaged_memory_load": 0,
+        "indirect_call": 0
       },
       "compile": "0 errors / 0 warnings in full 388-script Roslyn compile of integrated tree"
     }
