@@ -585,7 +585,10 @@ def render_checklist(record: dict) -> str:
             "- [ ] Screenshot captured and pulled via `ps4_ftp.py pull-latest`.",
             "- [ ] `telemetry_check.py` passes for the selected startup profile.",
             "- [ ] GNM first-light run produces `first-light: RESULT PASS` and a valid capture.",
-            "- [ ] UI 2D, audio, video, pad, saves markers recorded (pending harness wiring).",
+            "- [ ] Canonical markers recorded: `ui_2d: RESULT PASS` + `captures/ui_2d.png`; "
+            "audio keys `open=true running=true sampleRate=48000 channels=2 deviceErrors=0`; "
+            "`video: RESULT PASS` + `captures/video*`; `pad: RESULT PASS`; "
+            "`saves: RESULT PASS` (or `save: RESULT PASS`).",
             "- [ ] Fatal injection, console CLI commands and cleanup recorded.",
             "- [ ] `evidence_manifest.py` created and `--verify` passes.",
             "- [ ] `device_run.py evaluate` reports pass and `signoff` rendered.",
@@ -869,7 +872,7 @@ def evaluate_run(
         fail_patterns=[r"ui_2d:\s*RESULT FAIL", r"ui_2d:.*failed"],
         capture_patterns=["captures/ui_2d.png", "captures/ui_2d.jpg", "captures/ui_2d.jpeg"],
         trigger_patterns=[r"ui_2d:"],
-        pending_reason="no UI 2D device evidence yet (harness wiring pending)",
+        pending_reason="no UI 2D device evidence yet (dg_ps4_ui2d on-console run pending)",
     )
 
     # ---- audio (native telemetry key contract)

@@ -6,6 +6,13 @@ pipeline was run locally in full. PS4 hardware install/launch is **Unverified**
 application shell) had not landed when s12 was delivered; section 6 documents
 the binding seam that keeps this entry point ready for r11.
 
+Wave-5 note (p28/p29): this document records the **s12 runtime baseline**. The
+wave-5 real faithful port replaces the s12 service shell/Software renderer with
+the real recovered game flow and GNM rendering (p28) and wires the device
+markers/telemetry/fatal path into the same PS4 ELF entry (p29); until those
+land, the s12 shell behaviour below is the current code and all console results
+remain **PENDING**.
+
 ## 1. Components and CMake wiring
 
 | File | Target | Notes |
@@ -59,7 +66,7 @@ records and asserts the ELF's dynamic dependencies, undefined imports and the
 |---|---|---|
 | `initializePlatform` | `dg::platform::initialize()`, `resolveAppPaths({appName="DrunkenGoddessReflux"})`, `ensureAppDirectories()`, logs save/cache/log paths (directory failure is a warning). Failure aborts startup. | `PlatformReady` |
 | `preparePackage` | Creates `PersistenceService::for_platform({app_name})`, calls `ensure_directories()` and `bootstrap()` (warnings on failure); creates `AssetRegistry` and `mount({asset_root="/app0/assets"})` (warning and continue if manifest missing/rejected). | `PackageReady` |
-| `prepareTitle` | Initializes `Renderer` (`Software` 1280x720 default, `Null` when `software_renderer=false`; failure aborts). Opens PS4 audio (`Ps4AudioRuntime::openWithMixer`, 48000 Hz stereo, `Mixer` 48000/64 voices) and starts it (warning on failure). Creates `make_ps4_runtime_input()` and starts it (warning/null tolerated). Creates `VideoService` (`app0Root=/app0`, `app0Mount=/app0`, backend `Auto`, audio sync `AudioMaster`, optional `Ps4VideoOutUploader` + renderer when `DG_VIDEO_PS4_ORBIS`) and probes movie manifests (warning/idle if none). | `TitleReady` |
+| `prepareTitle` | Initializes `Renderer`: the s12 baseline selects `Software` 1280x720 by default (`Null` when `software_renderer=false`; failure aborts) — the wave-5 real GNM renderer flow is **PENDING (p28)**. Opens PS4 audio (`Ps4AudioRuntime::openWithMixer`, 48000 Hz stereo, `Mixer` 48000/64 voices) and starts it (warning on failure). Creates `make_ps4_runtime_input()` and starts it (warning/null tolerated). Creates `VideoService` (`app0Root=/app0`, `app0Mount=/app0`, backend `Auto`, audio sync `AudioMaster`, optional `Ps4VideoOutUploader` + renderer when `DG_VIDEO_PS4_ORBIS`) and probes movie manifests (warning/idle if none). | `TitleReady` |
 | `enterInteractive` | Logs `has_game_save` from persistence and `interactive ready`. | `InteractiveReady`, `StartupComplete` |
 
 Frame loop (`RuntimeFacade::pump`):
@@ -83,18 +90,18 @@ Frame loop (`RuntimeFacade::pump`):
 | `/app0/eboot.bin` | platform | Packaged executable path reported by `platformExecutablePath()`; no relative paths on PS4. |
 | `/app0/assets` | `AssetRegistry::mount` | Default asset root; expects `/app0/assets/manifest.json` (schema `dg.asset-manifest/1`, see `docs/ps4/asset_pipeline.md`). Missing/invalid manifest logs a warning and startup continues with assets unmounted. |
 | `/app0/movies/prepared_movies_manifest.json` | `VideoService` | First probe. Fallbacks: `/app0/assets/prepared_movies_manifest.json`, `/app0/prepared_movies_manifest.json`; an explicit `movies_manifest_path` overrides the probe list. |
-| `/data/DrunkenGoddessReflux/save` | persistence | Platform default save root for `appName="DrunkenGoddessReflux"` (`resolveAppPaths`). `save_root_override` can replace it in `Ps4RuntimeConfig`. |
-| root-relative persistence files | `PersistencePaths` | `PersistencePaths` joins `save/profile.sav`, `save/challenge.sav`, `save/system.sav`, `save/slots/slot_0..15.sav`, `config/settings.sav`, `config/achievements.sav`, `config/benchmark_in_progress.txt` under the resolved root. With the default PS4 root, the `save/...` entries therefore resolve one level deeper (`/data/DrunkenGoddessReflux/save/save/...`) and config entries under `/data/DrunkenGoddessReflux/save/config/...`. This is inherited from the existing persistence/platform path composition; verify on hardware or change via the existing persistence path options. |
+| `/data/DrunkenGoddessReflux/save` | persistence | Platform default save root for `appName="DrunkenGoddessReflux"` (`resolveAppPaths`). `save_root_override` can replace it in `Ps4RuntimeConfig`. This is the runtime root to verify on console; the separate `dg::save` DGRS helpers use `/data/DGR-PS4`. |
+| root-relative persistence files | `PersistencePaths` | `PersistencePaths` joins `save/profile.sav`, `save/challenge.sav`, `save/system.sav`, `save/slots/slot_0..15.sav`, `config/settings.sav`, `config/achievements.sav`, `config/benchmark_in_progress.txt` under the resolved root. With the default PS4 root, the `save/...` entries therefore resolve one level deeper (`/data/DrunkenGoddessReflux/save/save/...`) and config entries under `/data/DrunkenGoddessReflux/save/config/...`. **Unresolved**: inherited from the existing persistence/platform path composition; p27/p28 settle the canonical root and `save/save` composition, then verify on hardware. |
 | `/data/drunken-goddess-reflux` | persistence | Default read-only legacy d09 migration source on PS4 (`legacy_root`); skipped if empty. |
 | `/temp0/DrunkenGoddessReflux/cache` | platform | Regenerable cache root; log directory is `<cacheDir>/logs`, so default telemetry is `/temp0/DrunkenGoddessReflux/cache/logs/telemetry.log`. |
 
 The `ps4-runtime` job packages only `eboot.bin`, `sce_sys/param.sfo`,
 `sce_sys/icon0.png` and the `sce_module` stubs; it does **not** stage
 `/app0/assets` or movie manifests. The runtime tolerates that (warnings, idle
-video, empty asset registry). Asset-enabled builds need the full clean-room
+video, empty asset registry). Asset-enabled builds need the full wave-5
 package pipeline (`docs/ps4/packaging.md` and the `ps4-full-package` job).
 
-## 4. Cross-built binary layout and imports (local evidence)
+## 4. Cross-built binary layout and imports (s12 baseline local evidence)
 
 Built locally on Windows with Git Bash using OpenOrbis v0.5.4
 (`C:/Users/RDP/AppData/Local/Temp/opencode/openorbis`), Clang 20.1.8, LLD
@@ -166,8 +173,11 @@ symbols with 0 unresolved.
   `poll`, `pthread_create`, `pthread_mutex_*`, `sce` wrappers are resolved by
   the OpenOrbis stub libraries at link time (the s09 cross-compile audit allows
   these six libraries). `sceGnmSubmitDone` is referenced by the PS4 video flip
-  path (`src/video/ps4_videoout.cpp`); the GNM renderer backend remains OFF by
-  default (`DG_RENDER_PS4_GNM=OFF`) and the shell uses the Software renderer.
+  path (`src/video/ps4_videoout.cpp`); the s12 `ps4-runtime` CI script pins
+  `-DDG_RENDER_PS4_GNM=OFF` and the shell uses the Software renderer. PS4
+  targets default `DG_RENDER_PS4_GNM=ON` in `src/render/CMakeLists.txt`; the
+  wave-5 runtime rebuilds with GNM ON + real assets (p28/p29), after which the
+  artifact sizes/hashes/imports above must be re-recorded.
 
 ## 5. Console run steps
 
@@ -185,14 +195,18 @@ Follow `docs/ps4/packaging.md` sections 4.1-4.2 (hardware steps are
    the enabler patches install/launch checks.
 4. Launch "Drunken Goddess Reflux" from the PS4 home screen. The process starts
    at `main`, initializes platform/persistence/assets/renderer/audio/input/video,
-   writes `startup_complete` and subsequent telemetry, and enters the 60 Hz
-   loop (it does not exit on its own; terminate from the system UI or debugger).
+   emits all six built-in milestones through `RuntimeFacade` (`process_start`,
+   `platform_ready`, `package_ready`, `title_ready`, `interactive_ready`,
+   `startup_complete`), writes subsequent telemetry, and enters the 60 Hz loop
+   (it does not exit on its own; terminate from the system UI or debugger).
+   Device marker wiring (`ui_2d`, audio keys, `video`, `pad`, `saves`,
+   `console_commands`, PS4-ELF fatal path) is PENDING p29.
 5. Inspect GoldHEN Klog (TCP 3232) or FTP (2121), or pull
-   `/temp0/DrunkenGoddessReflux/cache/logs/telemetry.log` if writable, to verify
-   the milestones (`PlatformReady` through `StartupComplete`) and frame
+   `/temp0/DrunkenGoddessReflux/cache/logs/telemetry.log` if writable, and run
+   `telemetry_check.py --full-startup` to verify the six milestones and frame
    telemetry. Missing `/app0/assets` or movie manifests are expected with the
-   skeleton runtime PKG and appear as warnings; asset-enabled testing requires
-   the full package pipeline with staged clean-room assets.
+   s12 shell PKG and appear as warnings; asset-enabled testing requires the
+   wave-5 package pipeline with staged real game assets.
 6. Record console model, firmware, GoldHEN/exploit hash, install route, launch
    result and Klog output in the device test report.
 

@@ -1,9 +1,12 @@
 # PS4 hardware bring-up, testing and telemetry runbook
 
-Status: **c12 workflow baseline, hardened by `q06` and `s15`; offline-verified only (no physical
-PS4 executed any step yet).** All scripts/selftests pass on the host, including the standalone
-`dg_ps4_probe` payload, offline runner and tests; every console action below is marked
-**PENDING** until run on a real test kit.
+Status: **c12 workflow baseline, hardened by `q06` and `s15`; wave-5 marker/telemetry
+reconciliation (`p29`) applied; offline-verified only (no physical PS4 executed any step yet).**
+All scripts/selftests pass on the host, including the standalone `dg_ps4_probe` payload,
+offline runner and tests; every console action below is marked **PENDING** until run on a real
+test kit. This runbook targets the real wave-5 PS4 ELF (original UE 5.8 logic/assets + recovered
+game logic, OpenOrbis/OpenGNM) and the 12 hardware gates in
+[`release_signoff.md`](release_signoff.md).
 
 Companion files:
 
@@ -49,7 +52,7 @@ update or downgrade the console firmware to match a workflow.
 | 18 | Recovery expectations | Hard power cycle/safe mode/re-jailbreak may be needed after a crash | Confirm reboot/recovery is allowed and how to re-apply exploit |
 | 19 | Evidence sharing/privacy rules | Logs/captures may contain IPs, MACs, serials, account names | Agree text summaries + hashes in git vs external raw evidence |
 | 20 | Runtime `<logDir>/telemetry.log` console path | Telemetry is appended to `<paths.logDir>/telemetry.log`; default on PS4 is under `/temp0/...` (**CONFIRM** exact path) | Run once and `ps4_ftp.py ls` probable paths, or rely on Klog echo fallback |
-| 21 | Save directory writability | Proposed fallback save roots `/data/DGR-PS4` and legacy `/data/drunken-goddess-reflux` | `ps4_ftp.py mkdir`/`ls` after first run; confirm `sceSaveData` availability |
+| 21 | Save directory writability | Runtime persistence resolves `/data/DrunkenGoddessReflux/save` (appName `DrunkenGoddessReflux`); legacy read-only source `/data/drunken-goddess-reflux`; separate `dg::save` DGRS helper root `/data/DGR-PS4`; inherited `save/save` composition (`.../save/save/...`) is unresolved (p27/p28) | `ps4_ftp.py mkdir`/`ls` after first run; confirm which root the runtime writes and whether `save/save` is settled; `sceSaveData` availability |
 | 22 | Package Installer debug setting | GoldHEN Debug Settings > Package Installer (`/data/pkg` internal install) vs XMB USB install | Confirm exact menu path on console; never enter Debug Settings > System > IDU Mode |
 
 ## 2. Public knowledge, formats and readiness
@@ -79,8 +82,13 @@ update or downgrade the console firmware to match a workflow.
 ### 2.2 Build artifacts and fake PKG metadata (OFFLINE-VERIFIED in repo)
 
 The Linux CI job `ps4-runtime` (`.github/workflows/build-ps4.yml` ->
-`scripts/ps4/ci/build-ps4-runtime.sh`) builds the clean-room runtime with OpenOrbis v0.5.4, LLVM
-clang/lld, and packages a fake PKG. Artifact name: `ps4-runtime-<run_id>-<run_attempt>`.
+`scripts/ps4/ci/build-ps4-runtime.sh`) builds the `drunken_goddess` PS4 runtime ELF with OpenOrbis
+v0.5.4, LLVM clang/lld, and packages a fake PKG. Artifact name:
+`ps4-runtime-<run_id>-<run_attempt>`. The s12 `ps4-runtime` script pins
+`-DDG_RENDER_PS4_GNM=OFF` and still links the software-shell runtime; the wave-5 real
+GNM/game-flow runtime replaces it (p28), while the `ps4-gnm` job
+(`scripts/ps4/ci/build-ps4-gnm.sh`) builds the GNM smoke drivers `dg_ps4_firstlight`,
+`dg_ps4_ui2d` and `dg_ps4_video_smoke`.
 
 | Artifact / field | Value |
 | --- | --- |
@@ -96,8 +104,10 @@ The fake PKG is unsigned homebrew built with LibOrbisPkg's public fake keyset; i
 requires a homebrew enabler (GoldHEN). Golden GNm first-light driver `dg_ps4_firstlight.elf`
 (`src/render/ps4/ps4_firstlight_main.cpp`) is built separately and needs PSBC shader binaries
 (`clear.frag.sb`, `dg_2d.vert.sb`, `dg_2d.frag.sb` under `/app0/assets/shaders/`). PSBC `.sb`
-generation is **PENDING** (no `opengnm-psbc` build yet). The runtime `drunken_goddess` ELF
-currently runs the runtime skeleton (`src/main.cpp`), not a game boot.
+generation is **PENDING** (no `opengnm-psbc` build yet). The `drunken_goddess` PS4 ELF entry is
+`src/ps4_app/ps4_entry.cpp` (`RuntimeFacade` + `Ps4RuntimePorts`), not host `src/main.cpp`; the
+current s12 port code still selects the Software 1280x720 shell and loads no game flow, and the
+wave-5 real GNM runtime flow is **PENDING (p28)**.
 
 ### 2.3 Telemetry grammar and budgets (PUBLIC / repo contract)
 
@@ -134,11 +144,15 @@ Memory hard caps checked per category (MiB; from `docs/ps4/runtime_constraints.m
 `MEMORY_TOTAL` default cap 2496 MiB (`--memory-cap-mib` override).
 
 Runtime CLI flags (`docs/architecture/telemetry.md` section 5): telemetry is on by default,
-appends to `<logDir>/telemetry.log`, echoes telemetry records to stderr/Klog, installs the fatal
-handler, and emits `process_start`, `platform_ready`, `startup_complete`; `--telemetry-file PATH`,
-`--no-telemetry` (conflicts with `--telemetry-file`), `--log-file PATH`, `--version`, `--help`,
-`--self-test`. `dg_telemetry_demo --fatal --out PATH` exercises `[FATAL] crash: FATAL
-message=simulated fatal: demo crash path`.
+appends to `<logDir>/telemetry.log`, echoes telemetry records to stderr/Klog and installs the
+fatal handler; `--telemetry-file PATH`, `--no-telemetry` (conflicts with `--telemetry-file`),
+`--log-file PATH`, `--version`, `--help`, `--self-test`. The host skeleton binary (`src/main.cpp`)
+emits three milestones (`process_start`, `platform_ready`, `startup_complete`); the PS4 ELF
+(`src/ps4_app/ps4_entry.cpp` via `RuntimeFacade`/`RuntimePorts`) emits all six built-in
+milestones on normal startup (`process_start`, `platform_ready`, `package_ready`, `title_ready`,
+`interactive_ready`, `startup_complete`) and `FRAME_STATS` every 300 frames. Host-only
+`dg_telemetry_demo --fatal --out PATH` exercises `[FATAL] crash: FATAL message=simulated fatal:
+demo crash path`; it is not valid PS4 console fatal evidence.
 
 `telemetry_check.py` evaluates the **last launch session** in an append-only log (starting at the
 last `MILESTONE name=process_start`), ignoring previous sessions; non-telemetry Klog lines are
@@ -149,15 +163,15 @@ requires `process_start`, `platform_ready`, `startup_complete`.
 
 | Area | Repo status (offline) | On-console status |
 | --- | --- | --- |
-| Boot/telemetry skeleton | `drunken_goddess` emits 3 milestones; `dg_telemetry_demo` emits all 6 + fatal demo; host CTests exist | **PENDING**: install PKG, run on console, capture Klog/telemetry.log |
-| GNM first-light | `dg_ps4_firstlight` host-built/linked (`reports/tasks/s06.md`); SPIR-V compile passes; PSBC `.sb` binaries not generated; exit 0/2/3; prints `first-light: RESULT PASS` | **PENDING**: build PSBC shaders, run `dg_ps4_firstlight` on console, capture frame |
-| UI 2D render/text | Host implementations/tests (`docs/architecture/ui_text.md`, d04/d05) | **PENDING**: device UI harness/wiring + marker/capture |
-| Audio (PS4 `sceAudioOut`) | `Ps4AudioRuntime`/`Ps4AudioOutBackend` compiled/linked host smoke (`reports/tasks/s11.md`); verification steps in `docs/audio/ps4_audio_runtime.md` | **PENDING**: wire into PS4 ELF, run 48 kHz stereo tone tests |
-| Video (FFmpeg + `sceVideoOut`) | Host backend building blocks (`docs/ps4/video_backend.md`); needs real Orbis FFmpeg build and integration | **PENDING**: section 7 checklist in `video_backend.md` |
-| DualShock 4 input | Host tests + OpenOrbis compile/link smoke (`docs/input_ps4_hookup.md`); root CMake wiring pending | **PENDING**: wire into PS4 ELF, physical mapping/deadzone test |
-| Saves | Host save store/tests; PS4 roots `/data/DGR-PS4` and legacy `/data/drunken-goddess-reflux`; `sceSaveData` mount details unknown | **PENDING**: PS4 save path round-trip/recovery test |
-| Console CLI commands | Host CTests for `--version`, `--help`, `--self-test`, `--telemetry-file`, `--no-telemetry`, `--log-file` | **PENDING**: run on console |
-| Standalone device probe (`dg_ps4_probe`) | Host offline mode + fakes + tests; PS4 device backends compiled when targeting Orbis; registered in cross-compile matrix (s15); `probe_run.py` offline/plan/parse/ingest/selftest | **PENDING**: build ELF, deploy, run `--mode device`, capture Klog + screenshot |
+| Boot/telemetry | PS4 ELF (`ps4_entry.cpp` + `RuntimeFacade`) emits all six milestones and `FRAME_STATS` every 300 frames; host `src/main.cpp` skeleton emits 3; `dg_telemetry_demo` emits 6 + fatal demo; host CTests exist | **PENDING**: install PKG, run on console, capture Klog/telemetry.log (`--full-startup` for release) |
+| GNM first-light | `dg_ps4_firstlight` host-built/linked (`reports/tasks/s06.md`); SPIR-V compile passes; PSBC `.sb` binaries not generated; exit 0/2/3; prints canonical `first-light: RESULT PASS` / `FAIL` | **PENDING**: build PSBC shaders, run `dg_ps4_firstlight` on console, capture frame |
+| UI 2D render/text | `dg_ps4_ui2d` (PS4 GNM smoke driver, `src/ui/ps4/ps4_ui2d_main.cpp`) prints canonical `ui_2d: RESULT PASS` / `RESULT FAIL` / `ui_2d: ... failed`; host implementations/tests (`docs/architecture/ui_text.md`, d04/d05) | **PENDING**: run `dg_ps4_ui2d` (or runtime UI path) on console and capture `captures/ui_2d.png` |
+| Audio (PS4 `sceAudioOut`) | `Ps4RuntimePorts::prepareTitle` opens/starts `Ps4AudioRuntime` 48 kHz stereo; `Ps4AudioOutBackend` host smoke (`reports/tasks/s11.md`); canonical audio keys emitted by `dg_ps4_probe --mode device` only | **PENDING**: push canonical audio key line from the runtime/probe path, run 48 kHz stereo tone tests |
+| Video (FFmpeg + `sceVideoOut`) | `dg_ps4_video_smoke` now prints canonical `video:` markers (incl. `video: RESULT FAIL`); `dg_ps4_probe --mode device` emits `video: RESULT PASS`; host backend building blocks (`docs/ps4/video_backend.md`); needs real Orbis FFmpeg build and runtime integration | **PENDING**: section 7 checklist in `video_backend.md`, run on console and capture `captures/video*` |
+| DualShock 4 input | Host tests + OpenOrbis compile/link smoke (`docs/input_ps4_hookup.md`); `prepareTitle` creates `make_ps4_runtime_input()`; `pad: RESULT PASS` emitted by `dg_ps4_probe --mode device` only | **PENDING**: runtime pad marker + user id/Pad module wiring, physical mapping/deadzone test |
+| Saves | Host save store/tests; runtime default root `/data/DrunkenGoddessReflux/save` (inherited `save/save` composition unresolved, p27/p28); legacy read-only `/data/drunken-goddess-reflux`; DGRS helper root `/data/DGR-PS4`; no `saves:` marker emitter in the ELF yet | **PENDING**: settle root, emit `saves: RESULT PASS`, PS4 save round-trip/recovery test |
+| Console CLI commands | Host CTests for `--version`, `--help`, `--self-test`, `--telemetry-file`, `--no-telemetry`, `--log-file` (also wired in `ps4_entry.cpp`, which exits before services for help/version/self-test); no `console_commands:` marker emitter yet | **PENDING**: run on console and emit `console_commands: RESULT PASS` |
+| Standalone device probe (`dg_ps4_probe`) | Host offline mode + fakes + tests; PS4 device backends compiled when targeting Orbis; registered in cross-compile matrix (s15); `probe_run.py` offline/plan/parse/ingest/selftest; device mode emits canonical `audio:` keys, `pad:`, `video:`, `cleanup:` markers | **PENDING**: build ELF, deploy, run `--mode device`, capture Klog + screenshot |
 | Capture/cleanup helpers | All helpers + dry-run + verify + workflow offline-tested (90/90 selftests) | **PENDING**: execute on console |
 
 ## 3. Pre-flight checklist (offline workstation + console services)
@@ -363,22 +377,34 @@ alpha-blended RGB triangle (red/green/blue vertices). Marker/capture failure is 
 
 ### Phase 7 - Per-subsystem checks (UI 2D, audio, video, pad, saves)
 
-The device harnesses for these subsystems are **PENDING** wiring; the evaluator's evidence
-contract is fixed so results can be recorded consistently once harnesses exist. Write each
-harness/test output to `logs/<name>.log` (or combine in `klog.log`) and save screenshots under
-`captures/` with the canonical names. Required markers/keys are listed per subsystem in section 5
-(API/log fields come from the existing docs: audio telemetry keys from
-`docs/audio/ps4_audio_runtime.md`, DS4 mapping from `docs/input_ps4_hookup.md`, video checks from
-`docs/ps4/video_backend.md` section 7, save roots from `src/save/include/dg/save/paths.hpp` and
-`docs/ps4/runtime_constraints.md` section 6.2).
+The evaluator's evidence contract is fixed (canonical marker namespaces `ui_2d:`, `video:`,
+`saves:`/`save:`, `console_commands:`, `cleanup:` and the audio key line). Canonical emitters
+that exist on this branch:
+
+* `dg_ps4_ui2d` (`src/ui/ps4/ps4_ui2d_main.cpp`): `ui_2d: RESULT PASS` / `ui_2d: RESULT FAIL`
+  plus `ui_2d: ... failed` diagnostics;
+* `dg_ps4_video_smoke` (`src/render/ps4/ps4_video_smoke_main.cpp`): `video: RESULT PASS` /
+  `video: RESULT FAIL` plus `video: ... failed` diagnostics;
+* `dg_ps4_probe --mode device` (`src/probe/ps4_probe_core.cpp`): `audio:` keys
+  (`open=true running=true sampleRate=48000 channels=2 deviceErrors=0`), `pad: RESULT PASS`,
+  `video: RESULT PASS`, `cleanup: RESULT PASS`.
+
+Runtime-ELF emitters for `ui_2d`, the audio key line, `video`, `pad`, `saves` and
+`console_commands`, plus a PS4-ELF fatal-injection path, are still **PENDING wiring** in
+`ps4_entry.cpp`/`ps4_runtime_ports.cpp` (p29). Write each harness/test output to
+`logs/<name>.log` (or combine in `klog.log`) and save screenshots under `captures/` with the
+canonical names. Required markers/keys are listed per subsystem in section 5 (API/log fields
+come from the existing docs: audio telemetry keys from `docs/audio/ps4_audio_runtime.md`, DS4
+mapping from `docs/input_ps4_hookup.md`, video checks from `docs/ps4/video_backend.md` section 7,
+save roots from `src/persistence/include/dg/persistence/paths.hpp`,
+`src/save/include/dg/save/paths.hpp` and `docs/ps4/runtime_constraints.md` section 6.2).
 
 ### Phase 8 - Fatal path, console commands, cleanup and sign-off
 
-**Fatal path** (PENDING on console): run `dg_telemetry_demo --fatal --out <path>` (or trigger the
-platform fatal handler on the runtime) and copy/pull the resulting log to
-`logs/fatal_injection.log`; it must contain `[FATAL] crash: FATAL message=simulated fatal: demo
-crash path` (or another `[FATAL] crash: FATAL message=` record). Normal `logs/telemetry.log` must
-have zero FATAL records.
+**Fatal path** (PENDING on console): trigger the PS4 ELF fatal-injection path (p29 wiring in the
+real PS4 ELF; the host-only `dg_telemetry_demo --fatal` binary cannot run on a PS4 and is **not**
+console evidence) and copy/pull the resulting log to `logs/fatal_injection.log`; it must contain a
+`[FATAL] crash: FATAL message=` record. Normal `logs/telemetry.log` must have zero FATAL records.
 
 **Console CLI commands** (PENDING on console): run `drunken_goddess --version`, `--help`,
 `--self-test`, `--telemetry-file /data/<run>/telemetry.log`, `--no-telemetry`, and `--log-file
@@ -430,24 +456,27 @@ missing manifest).
 | `boot` | `logs/telemetry.log` (or `logs/klog.log` fallback) | Telemetry parses; skeleton: `process_start`, `platform_ready`, `startup_complete` (with `--full-startup`: all 6 built-ins) in order; `seq`/`delta_ms`/`t_ms` consistent; no FATAL; no milestone budget violation | Missing milestones, order/seq/delta error, FATAL record, milestone `over_budget=1`/WARN or hard-cap exceeded, zero telemetry records | PENDING hardware |
 | `telemetry_fatal` | same telemetry file (+ optional `logs/fatal_injection.log`) | Telemetry parses; 0 FATAL records; no milestone or frame budget violations (`--strict-frames` optional); `MEMORY_TOTAL` peak <= 2496 MiB and category caps; if `fatal_injection.log` exists it contains `[FATAL] crash: FATAL message=` | FATAL record, budget/memory violation, parse error, invalid fatal-injection file | PENDING hardware |
 | `gnm_firstlight` | `logs/firstlight.log` (or any log) + `captures/gnm_firstlight.png|jpg` valid image | `first-light: RESULT PASS` and at least one `first-light: frame N presented ... rejected=0`; valid PNG/JPEG capture | `first-light: ... failed` / `stats check failed` / `RESULT FAIL`, missing marker/frame line, missing/invalid capture | PENDING (PSBC + console run) |
-| `ui_2d` | log marker + `captures/ui_2d.png|jpg` valid image | `ui_2d: RESULT PASS` + valid capture | `ui_2d: RESULT FAIL`/`ui_2d: ... failed`, missing marker or capture | PENDING harness wiring |
-| `audio` | logs/telemetry text | `open=true`, `running=true`, `sampleRate=48000`, `channels=2`, `deviceErrors=0`; no non-zero `deviceErrors`; no `audio: RESULT FAIL` | Non-zero `deviceErrors`, failure marker, any missing key | PENDING wiring + tone tests |
-| `video` | log marker + `captures/video*.png|jpg|mp4|webm|mkv` valid capture | `video: RESULT PASS` + valid capture | `video: RESULT FAIL`/`video: ... failed`, missing marker or valid capture | PENDING FFmpeg/VideoOut integration |
-| `pad` | logs | `pad: RESULT PASS` | `pad: RESULT FAIL`/`pad: ... failed` | PENDING wiring + physical mapping |
-| `saves` | logs | `saves: RESULT PASS` or `save: RESULT PASS` | `saves: RESULT FAIL` / `save: ... failed` | PENDING PS4 save path check |
-| `console_commands` | logs | `console_commands: RESULT PASS` | `console_commands: RESULT FAIL`/`... failed` | PENDING console run |
-| `cleanup` | logs | `cleanup: RESULT PASS` | `cleanup: RESULT FAIL`/`... failed` | PENDING after first hardware run |
+| `ui_2d` | log marker (`dg_ps4_ui2d` or runtime) + `captures/ui_2d.png|jpg` valid image | `ui_2d: RESULT PASS` + valid capture | `ui_2d: RESULT FAIL`/`ui_2d: ... failed`, missing marker or capture | PENDING console run (`dg_ps4_ui2d` emitter canonical; runtime marker pending) |
+| `audio` | logs/telemetry text | `open=true`, `running=true`, `sampleRate=48000`, `channels=2`, `deviceErrors=0`; no non-zero `deviceErrors`; no `audio: RESULT FAIL` | Non-zero `deviceErrors`, failure marker, any missing key | PENDING console run (probe emits keys; runtime key line pending) |
+| `video` | log marker (`dg_ps4_video_smoke`/probe/runtime) + `captures/video*.png|jpg|mp4|webm|mkv` valid capture | `video: RESULT PASS` + valid capture | `video: RESULT FAIL`/`video: ... failed`, missing marker or valid capture | PENDING console run (smoke/probe emitters canonical; runtime FFmpeg/VideoOut integration pending) |
+| `pad` | logs | `pad: RESULT PASS` | `pad: RESULT FAIL`/`pad: ... failed` | PENDING console run (probe emits; runtime marker + physical mapping pending) |
+| `saves` | logs | `saves: RESULT PASS` or `save: RESULT PASS` | `saves: RESULT FAIL` / `save: ... failed` | PENDING console run (no `saves:` emitter in the ELF yet; root to verify) |
+| `console_commands` | logs | `console_commands: RESULT PASS` | `console_commands: RESULT FAIL`/`... failed` | PENDING console run (no emitter yet) |
+| `cleanup` | logs | `cleanup: RESULT PASS` | `cleanup: RESULT FAIL`/`... failed` | PENDING console run (probe emits; staging cleanup/restore operator steps pending) |
 
 ### 5.1 Boot and startup criteria detail
 
-* Skeleton runtime (`src/main.cpp`) emits `process_start`, `platform_ready` (after platform init),
-  app log lines (`drunken_goddess <ver> starting`, `runtime skeleton ready (no game content
-  loaded)`, `startup complete`), then `startup_complete`. Use the default `skeleton` profile.
-* Full boot profile (`--full-startup`) is for when package/boot/title/game-loop tasks call
-  `package_ready`, `title_ready` and `interactive_ready` milestones (as `dg_telemetry_demo`
-  already does); until then a full-profile run is expected to fail boot with missing milestones.
-* Startup times measured against targets/hard caps in section 2.3; any `over_budget=1`/WARN or
-  hard-cap exceed is a failure until budgets are re-validated on hardware and docs updated.
+* Host skeleton (`src/main.cpp`, host CTests only, not the PS4 ELF) emits `process_start`,
+  `platform_ready` (after platform init), app log lines (`drunken_goddess <ver> starting`,
+  `runtime skeleton ready (no game content loaded)`, `startup complete`), then
+  `startup_complete`; that is the `skeleton` profile (bring-up only).
+* The PS4 ELF (`src/ps4_app/ps4_entry.cpp` + `RuntimeFacade`/`Ps4RuntimePorts`) emits all six
+  built-in milestones: `process_start`, `platform_ready`, `package_ready`, `title_ready`,
+  `interactive_ready`, `startup_complete` on a normal startup. Release sign-off requires
+  `--full-startup`; `dg_telemetry_demo` and `dg_headless_loop` also emit all six on the host.
+* Startup times are measured against the `[ASSUMED]` targets/hard caps in section 2.3; any
+  `over_budget=1`/WARN or hard-cap exceed is a failure until budgets are re-validated on
+  hardware and docs updated.
 * Correlate capture start/stop UTC with telemetry timestamps and ps4debug notification markers.
 
 ### 5.2 GNM first-light criteria detail
@@ -503,12 +532,16 @@ directions, L1→TabLeft, R1→TabRight, OPTIONS→Menu, left stick D-pad in `Ga
 
 ### 5.6 Save criteria detail
 
-PENDING on hardware: verify `/data/DGR-PS4` and legacy `/data/drunken-goddess-reflux` save roots
-(and `$DG_SAVE_DIR` override) are writable under GoldHEN, `sceSaveData` mount/unmount behavior
-(OpenOrbis struct details partly unknown), atomic temp+rename + CRC32 round-trip, corrupt/old
-save fallback/migration, permissions and recovery, save size <= 1 MiB target (8 MiB cap).
-Record `saves: RESULT PASS` in logs after a save → exit → relaunch → load round-trip and a
-corrupt-save recovery test.
+PENDING on hardware: verify the runtime save root `/data/DrunkenGoddessReflux/save` (from
+`resolveAppPaths`/`PersistencePaths`) is writable under GoldHEN and settle the inherited
+`save/save` composition (`/data/DrunkenGoddessReflux/save/save/...` vs single root; p27/p28);
+the legacy read-only migration source `/data/drunken-goddess-reflux` is skipped when empty; the
+separate `dg::save` DGRS helpers use `/data/DGR-PS4` (`$DG_SAVE_DIR` overrides that helper path,
+not `PersistencePaths`). Also verify `sceSaveData` mount/unmount behavior (OpenOrbis struct
+details partly unknown), atomic temp+rename + CRC32 round-trip, corrupt/old save
+fallback/migration, permissions and recovery, save size <= 1 MiB target (8 MiB cap). Record
+`saves: RESULT PASS` (or `save: RESULT PASS`) in logs after a save → exit → relaunch → load
+round-trip and a corrupt-save recovery test; no source emits this marker yet (p29).
 
 ## 6. Capture, telemetry protocol and evidence rules
 
@@ -621,21 +654,24 @@ hardware validation (all **PENDING**, no PS4 was contacted for q06):
 3. Install `IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg` via confirmed Package Installer route and
    launch from XMB; confirm title/icon and any loader warnings.
 4. Capture Klog/telemetry before launch, collect screenshot, pull `telemetry.log` if `<logDir>`
-   path is confirmed; run `telemetry_check.py` and `device_run.py evaluate` on the skeleton boot.
+   path is confirmed; run `telemetry_check.py --full-startup` and `device_run.py evaluate
+   --full-startup --strict-frames` on the real PS4 ELF run.
 5. Build PSBC shaders (`opengnm-psbc`) and package `dg_ps4_firstlight` + shaders; run on console;
    capture `first-light: RESULT PASS` and `captures/gnm_firstlight.png`; evaluate.
-6. Wire/run UI 2D device harness; record `ui_2d: RESULT PASS` + `captures/ui_2d.png`.
-7. Wire `Ps4AudioRuntime` into the PS4 ELF and run the 9 console audio checks in section 5.3;
-   record telemetry keys (`open=true running=true sampleRate=48000 channels=2 deviceErrors=0`).
+6. Run the UI 2D path (`dg_ps4_ui2d` or the runtime UI path); record `ui_2d: RESULT PASS` +
+   `captures/ui_2d.png`.
+7. Wire `Ps4AudioRuntime` into the PS4 ELF marker path and run the 9 console audio checks in
+   section 5.3; record telemetry keys (`open=true running=true sampleRate=48000 channels=2
+   deviceErrors=0`).
 8. Complete `docs/ps4/video_backend.md` section 7 items (real Orbis FFmpeg build, VideoOut
-   integration, on-device decode/color/timing/seek/fail-closed) and record `video: RESULT PASS` +
-   capture.
+   integration, on-device decode/color/timing/seek/fail-closed); run `dg_ps4_video_smoke` / the
+   runtime video path and record `video: RESULT PASS` + capture.
 9. Wire `src/input` into root PS4 build, resolve user id/Pad module, verify DS4 mapping/deadzones
    and `scePadReadState` vs `scePadRead` analog behavior; record `pad: RESULT PASS`.
-10. Run save/load round-trip + corrupt-save recovery on `/data/DGR-PS4` (and legacy path);
-    record `saves: RESULT PASS`.
-11. Run fatal-path check (`dg_telemetry_demo --fatal --out ...`) and console CLI commands; record
-    `logs/fatal_injection.log`, `console_commands: RESULT PASS`.
+10. Run save/load round-trip + corrupt-save recovery on `/data/DrunkenGoddessReflux/save` (settle
+    `save/save`, legacy path read-only); record `saves: RESULT PASS`.
+11. Run the PS4 ELF fatal-injection path (not host `dg_telemetry_demo --fatal`) and console CLI
+    commands; record `logs/fatal_injection.log`, `console_commands: RESULT PASS`.
 12. Clean up `/data/pkg/<pkg>` / staging, restore XMB, record `cleanup: RESULT PASS`; create
     manifest, verify, evaluate and render strict sign-off; update
     [`docs/ps4/release_signoff.md`](release_signoff.md) with verified run evidence.

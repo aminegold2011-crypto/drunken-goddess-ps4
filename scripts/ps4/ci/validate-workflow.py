@@ -243,7 +243,7 @@ def validate(root: Path) -> list[str]:
             "--require-psbc",
             "/app0/assets/shaders",
             "dg_ps4_video_smoke",
-            "video-smoke: RESULT PASS",
+            "video: RESULT PASS",
             "DGOD00004",
         ):
             if needle not in gnm_text:

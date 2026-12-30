@@ -39,7 +39,7 @@ backend is part of the main `dg_render` target in `src/render/CMakeLists.txt`.
 | `gnm_videoout_ps4.cpp` | VideoOut open / tiled `A8B8G8R8_SRGB` buffer registration / flip-event queue shim (OpenOrbis build only). |
 | `ps4_firstlight_main.cpp` | `dg_ps4_firstlight` executable: drives `dg::render::Renderer` with `BackendKind::Ps4Gcm` for a clear + one textured/tinted RGB triangle per frame. |
 | `ps4_video_presenter.h/.cpp` | s10 unified presenter (`dg::render::ps4::Ps4VideoPresenter`): `VideoFrameUploader` for RGBA8/YUV420p/NV12 via `dg_video::videoFrameToRgba8`, aspect-fit RGBA8 movie draw through `Renderer`, shared `Ps4FramePacer` with audio/explicit/wall clock priority, optional overlay callback, stats/report. Never opens VideoOut. |
-| `ps4_video_smoke_main.cpp` | s10 `dg_ps4_video_smoke` executable (PS4 GNM build): synthetic color-bar movie + software overlay through `Ps4VideoPresenter`, prints `video-smoke: RESULT PASS`. |
+| `ps4_video_smoke_main.cpp` | s10 `dg_ps4_video_smoke` executable (PS4 GNM build): synthetic color-bar movie + software overlay through `Ps4VideoPresenter`, prints `video: RESULT PASS`. |
 | `shaders/dg_2d.vert.glsl`, `shaders/dg_2d.frag.glsl` | GLSL 450 2D shader pair compiled to `.spv` and then PSBC `.sb`: VS takes NDC position, UV and RGBA colour from 3 vertex buffers; FS samples `sampler2D` and multiplies by vertex colour. No constant buffer. |
 | `scripts/compile_shaders.py` | Updated: includes `dg_2d.*`, passes PS4 target flag `-4` (base GFX7, default) or `-n` (Neo GFX8) to PSBC via `--ps4-target base|neo`. |
 | `../CMakeLists.txt` | `dg_render` links `dg_video` (PUBLIC) and always compiles `ps4_gnm_backend.cpp` + `ps4_gnm_device_ps4.cpp` + `ps4_video_presenter.cpp`; PS4 targets replace `ps4_gcm_hooks.cpp` with `gnm_videoout_ps4.cpp`, define `DG_PS4_GNM=1`, link OpenGNM + `SceGnmDriver` + `SceVideoOut`, and add `dg_ps4_firstlight` + `dg_ps4_video_smoke`. |
@@ -392,7 +392,7 @@ bitmap fallback font (two glyph-atlas uploads on frame 0, none afterwards).
 Per frame it issues 45 draw calls / 90 triangles and verifies 2 texture and 2
 pipeline creates/destroys, 0 rejected commands and 0 sink failures. Exit
 codes: 0 success, 1 usage error, 2 renderer init failure, 3 scene/frame/stat
-verification failure. Successful output ends with `ui2d: RESULT PASS`.
+verification failure. Successful output ends with `ui_2d: RESULT PASS`.
 
 ### Verification status
 
@@ -426,7 +426,7 @@ are packaged as fake PKGs with `/app0/assets/shaders/*.sb` staged.
    flip pacing, and that `dg_ps4_firstlight` prints `RESULT PASS`.
 3. For `dg_ps4_ui2d`, confirm the backdrop, checker panel, tinted quad and two
    bitmap-font text lines described in `docs/ps4/shaders.md`, and that the
-   driver prints `ui2d: RESULT PASS`.
+   driver prints `ui_2d: RESULT PASS`.
 4. First suspects if the screen is wrong: PSBC target flag (`-4` vs `-n`),
    fetch-shader/USER_DATA slot offsets, sRGB encode, and viewport Y sign
    (all documented in `docs/ps4/renderer_plan.md` section 11).
