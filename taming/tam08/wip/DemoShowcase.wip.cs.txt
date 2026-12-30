@@ -1,0 +1,4568 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
+using Cpp2ILInjected;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
+public class DemoShowcase : MonoBehaviour
+{
+	[Serializable]
+	public class Slide
+	{
+		[Tooltip("Capture per language: 0 Japanese, 1 English, 2 Korean, 3 Chinese Traditional, 4 Chinese Simplified. Empty slots use Korean, then English")]
+		public Sprite[] images;
+
+		[Tooltip("More captures (e.g. pose 2, pose 3) shown in turn after the first one, crossfading. Same language order")]
+		public List<Shot> morePoses;
+
+		public string titleKey;
+
+		public string captionKey;
+
+		public Sprite GetImage()
+		{
+			return PickLanguage(images);
+		}
+
+		public unsafe List<Sprite> GetImages()
+		{
+			//IL_00a0: Expected Obj, but got I
+			List<Sprite> list = new List<Sprite>();
+			Sprite val = PickLanguage(images);
+			if ((Object)(object)val != (Object)null)
+			{
+				list.Add(val);
+			}
+			if (morePoses != null)
+			{
+				Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18101C140");
+				List<object>.Enumerator enumerator = default;
+				object obj = default;
+				while (enumerator.MoveNext())
+				{
+					Sprite val3;
+					if (obj != null)
+					{
+						Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v221 @ stack_-30+10]");
+						Sprite val2 = PickLanguage((Sprite[])0);
+						val3 = val2;
+					}
+					else
+					{
+						val3 = null;
+					}
+					if ((Object)(object)val3 != (Object)null)
+					{
+						if (list == null)
+						{
+							throw new NullReferenceException();
+						}
+						list.Add(val3);
+					}
+				}
+				((List<Shot>.Enumerator*)(&enumerator))->Dispose();
+			}
+			return list;
+		}
+
+		public Slide()
+		{
+			Sprite[] array = new Sprite[5];
+			images = array;
+			List<Shot> list = new List<Shot>();
+			list..ctor();
+			morePoses = list;
+			Cpp2ILHelpers.NoteDecompilerIssue("Method not found @1803F2F90");
+		}
+	}
+
+	[Serializable]
+	public class Shot
+	{
+		public Sprite[] images;
+
+		public Shot()
+		{
+			Sprite[] array = new Sprite[5];
+			images = array;
+			Cpp2ILHelpers.NoteDecompilerIssue("Method not found @1803F2F90");
+		}
+	}
+
+	[Serializable]
+	public class Link
+	{
+		public string label;
+
+		public string url;
+	}
+
+	private class ButtonFx : MonoBehaviour, IPointerEnterHandler, IEventSystemHandler, IPointerExitHandler, IPointerDownHandler, IPointerUpHandler
+	{
+		private float hoverScale;
+
+		private Graphic fill;
+
+		private Color fillNormal;
+
+		private Color fillHover;
+
+		private Text label;
+
+		private Color textNormal;
+
+		private Color textHover;
+
+		private bool hovering;
+
+		private bool pressing;
+
+		private float k;
+
+		public void Setup(float scale, Graphic fillGraphic, Color normal, Color hover, Text text, Color textColorNormal, Color textColorHover)
+		{
+			//IL_0015: Unknown result type (might be due to invalid IL or missing references)
+			//IL_001e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0032: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0041: Unknown result type (might be due to invalid IL or missing references)
+			//IL_004b: Unknown result type (might be due to invalid IL or missing references)
+			hoverScale = scale;
+			fill = fillGraphic;
+			fillNormal = (Color)normal.r;
+			Text val = default;
+			label = val;
+			object obj = default;
+			fillHover = (Color)obj;
+			object obj2 = default;
+			textNormal = (Color)obj2;
+			object obj3 = default;
+			textHover = (Color)obj3;
+		}
+
+		public void OnPointerEnter(PointerEventData eventData)
+		{
+			hovering = true;
+		}
+
+		public void OnPointerExit(PointerEventData eventData)
+		{
+			hovering = false;
+		}
+
+		public void OnPointerDown(PointerEventData eventData)
+		{
+			pressing = true;
+		}
+
+		public void OnPointerUp(PointerEventData eventData)
+		{
+			pressing = false;
+		}
+
+		private void Update()
+		{
+			//IL_0035: Expected F4, but got I4
+			//IL_0267: Unknown result type (might be due to invalid IL or missing references)
+			//IL_026c: Expected Obj, but got Unknown
+			//IL_0274: Invalid comparison between F4 and Obj
+			//IL_00b5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ba: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0116: Unknown result type (might be due to invalid IL or missing references)
+			//IL_011b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0181: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0185: Unknown result type (might be due to invalid IL or missing references)
+			float num = ((!hovering) ? 0f : 1f);
+			float unscaledDeltaTime = Time.unscaledDeltaTime;
+			float num2 = unscaledDeltaTime * 7f;
+			float num3 = num - k;
+			Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [181F44CD0]");
+			object obj = num3 & 0;
+			if (System.Runtime.CompilerServices.Unsafe.As<object, UIntPtr>(ref (object)num2) < System.Runtime.CompilerServices.Unsafe.As<object, UIntPtr>(ref obj))
+			{
+				float num4 = num - k;
+				float num5 = ((num4 < 0f) ? (-1f) : 1f);
+				float num6 = num5 * num2;
+				num = num6 + k;
+			}
+			float num7 = num + num;
+			k = num;
+			float num8 = num * num;
+			float num9 = 3f - num7;
+			float num10 = num8 * num9;
+			if (0f > num10 || !(num10 > 1f))
+			{
+			}
+			if (pressing)
+			{
+			}
+			Transform transform = ((Component)this).transform;
+			Transform transform2 = ((Component)this).transform;
+			Vector3 localScale = transform2.localScale;
+			float unscaledDeltaTime2 = Time.unscaledDeltaTime;
+			float num11 = unscaledDeltaTime2 * 18f;
+			if (0f > num11 || num11 > 1f)
+			{
+			}
+			float num12 = default;
+			transform.localScale = Vector3.one;
+			bool flag = (Object)(object)fill != (Object)null;
+			bool flag2 = !flag;
+			Vector3 val = Vector3.oneVector;
+			if (!flag2)
+			{
+				if (0f > num10 || !(num10 > 1f))
+				{
+				}
+				fill.color = fillNormal;
+				Vector3 val2 = default;
+				val = val2;
+			}
+			if ((Object)(object)label != (Object)null)
+			{
+				if (0f > num10 || num10 > 1f)
+				{
+				}
+				((Graphic)label).color = textNormal;
+			}
+		}
+	}
+
+	[CompilerGenerated]
+	private sealed class _003C_003Ec__DisplayClass64_0
+	{
+		public string url;
+
+		internal void _003CShowCard_003Eb__0()
+		{
+			Application.OpenURL(url);
+		}
+	}
+
+	[CompilerGenerated]
+	private sealed class _003CFade_003Ed__57 : IEnumerator<object>, IEnumerator, IDisposable
+	{
+		private int _003C_003E1__state;
+
+		private object _003C_003E2__current;
+
+		public float seconds;
+
+		public DemoShowcase _003C_003E4__this;
+
+		public CanvasGroup group;
+
+		public float to;
+
+		private float _003Cfrom_003E5__2;
+
+		private float _003Ct_003E5__3;
+
+		object IEnumerator<object>.Current
+		{
+			[DebuggerHidden]
+			get
+			{
+				return _003C_003E2__current;
+			}
+		}
+
+		object IEnumerator.Current
+		{
+			[DebuggerHidden]
+			get
+			{
+				return _003C_003E2__current;
+			}
+		}
+
+		[DebuggerHidden]
+		public _003CFade_003Ed__57(int _003C_003E1__state)
+		{
+			((IDisposable)this).Dispose();
+			this._003C_003E1__state = _003C_003E1__state;
+		}
+
+		[DebuggerHidden]
+		void IDisposable.Dispose()
+		{
+		}
+
+		private bool MoveNext()
+		{
+			//IL_0031: Expected I4, but got I8
+			//IL_00eb: Expected I4, but got I8
+			//IL_0229: Expected I4, but got Obj
+			//IL_017c: Expected F4, but got I4
+			if (_003C_003E1__state == 0)
+			{
+				_003C_003E1__state = -1;
+				if (0f > seconds)
+				{
+					DemoShowcase demoShowcase = _003C_003E4__this;
+					if (_003C_003E4__this == null)
+					{
+						goto IL_021b;
+					}
+					seconds = demoShowcase.fadeSeconds;
+				}
+				if (group == null)
+				{
+					goto IL_021b;
+				}
+				float alpha = group.alpha;
+				_003Cfrom_003E5__2 = alpha;
+				_003Ct_003E5__3 = 0f;
+			}
+			else
+			{
+				if (_003C_003E1__state != 1)
+				{
+					goto IL_0215;
+				}
+				_003C_003E1__state = -1;
+				float unscaledDeltaTime = Time.unscaledDeltaTime;
+				float num = unscaledDeltaTime + _003Ct_003E5__3;
+				_003Ct_003E5__3 = num;
+			}
+			if (seconds > _003Ct_003E5__3)
+			{
+				float num2 = _003Ct_003E5__3 / seconds;
+				if (!(0f > num2))
+				{
+					if (num2 > 1f)
+					{
+						num2 = 1f;
+					}
+				}
+				else
+				{
+					num2 = 0f;
+				}
+				if (group != null)
+				{
+					float num3 = to - _003Cfrom_003E5__2;
+					float num4 = num3 * num2;
+					float alpha2 = num4 + _003Cfrom_003E5__2;
+					group.alpha = alpha2;
+					_003C_003E2__current = null;
+					_003C_003E1__state = 1;
+					return true;
+				}
+			}
+			else if (group != null)
+			{
+				group.alpha = to;
+				goto IL_0215;
+			}
+			goto IL_021b;
+			IL_0215:
+			return false;
+			IL_021b:
+			NullReferenceException ex = new NullReferenceException();
+			return (byte)(int)ex != 0;
+		}
+
+		bool IEnumerator.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			return this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		void IEnumerator.Reset()
+		{
+			Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032C750");
+			NotSupportedException ex = new NotSupportedException();
+			Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032C750");
+			throw ex;
+		}
+	}
+
+	[CompilerGenerated]
+	private sealed class _003CHoldOrClick_003Ed__54 : IEnumerator<object>, IEnumerator, IDisposable
+	{
+		private int _003C_003E1__state;
+
+		private object _003C_003E2__current;
+
+		public float seconds;
+
+		private float _003Ct_003E5__2;
+
+		object IEnumerator<object>.Current
+		{
+			[DebuggerHidden]
+			get
+			{
+				return _003C_003E2__current;
+			}
+		}
+
+		object IEnumerator.Current
+		{
+			[DebuggerHidden]
+			get
+			{
+				return _003C_003E2__current;
+			}
+		}
+
+		[DebuggerHidden]
+		public _003CHoldOrClick_003Ed__54(int _003C_003E1__state)
+		{
+			((IDisposable)this).Dispose();
+			this._003C_003E1__state = _003C_003E1__state;
+		}
+
+		[DebuggerHidden]
+		void IDisposable.Dispose()
+		{
+		}
+
+		private bool MoveNext()
+		{
+			//IL_0135: Expected I4, but got I8
+			//IL_002f: Expected Obj, but got I4
+			//IL_00a4: Expected I4, but got I8
+			//IL_006c: Expected I4, but got I8
+			bool flag = _003C_003E1__state == 0;
+			if (!flag)
+			{
+				object obj = _003C_003E1__state - 1;
+				if (!flag)
+				{
+					if ((nint)obj != 1)
+					{
+						goto IL_0120;
+					}
+					_003C_003E1__state = -1;
+					float unscaledDeltaTime = Time.unscaledDeltaTime;
+					float num = unscaledDeltaTime + _003Ct_003E5__2;
+					_003Ct_003E5__2 = num;
+				}
+				else
+				{
+					_003C_003E1__state = -1;
+					_003Ct_003E5__2 = 0f;
+				}
+				if (seconds > _003Ct_003E5__2 && !Input.GetMouseButtonDown(0) && !Input.GetKeyDownInt((KeyCode)32) && !Input.GetKeyDownInt((KeyCode)13))
+				{
+					_003C_003E2__current = null;
+					_003C_003E1__state = 2;
+					return true;
+				}
+				goto IL_0120;
+			}
+			_003C_003E1__state = -1;
+			_003C_003E2__current = null;
+			_003C_003E1__state = 1;
+			return true;
+			IL_0120:
+			return false;
+		}
+
+		bool IEnumerator.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			return this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		void IEnumerator.Reset()
+		{
+			Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032C750");
+			NotSupportedException ex = new NotSupportedException();
+			Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032C750");
+			throw ex;
+		}
+	}
+
+	[CompilerGenerated]
+	private sealed class _003CPlayRoutine_003Ed__53 : IEnumerator<object>, IEnumerator, IDisposable
+	{
+		private int _003C_003E1__state;
+
+		private object _003C_003E2__current;
+
+		public DemoShowcase _003C_003E4__this;
+
+		public bool isS;
+
+		public bool showChapter;
+
+		private List<(List<Slide> route, Color accent)> _003Cpages_003E5__2;
+
+		private List<(List<Slide> route, Color accent)>.Enumerator _003C_003E7__wrap2;
+
+		private List<Sprite> _003Cshots_003E5__4;
+
+		object IEnumerator<object>.Current
+		{
+			[DebuggerHidden]
+			get
+			{
+				return _003C_003E2__current;
+			}
+		}
+
+		object IEnumerator.Current
+		{
+			[DebuggerHidden]
+			get
+			{
+				return _003C_003E2__current;
+			}
+		}
+
+		[DebuggerHidden]
+		public _003CPlayRoutine_003Ed__53(int _003C_003E1__state)
+		{
+			this._003C_003E1__state = _003C_003E1__state;
+		}
+
+		[DebuggerHidden]
+		unsafe void IDisposable.Dispose()
+		{
+			//IL_0065: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006a: Expected VT, but got Unknown
+			//IL_0073: Expected Ref, but got VT
+			//IL_002f: Expected Obj, but got I4
+			if (_003C_003E1__state != -3)
+			{
+				object obj = _003C_003E1__state + -7;
+				if ((nint)obj > 2)
+				{
+					return;
+				}
+			}
+			_ = 4294967295L;
+			object obj2 = default;
+			List<(List<Slide>, Color)>.Enumerator enumerator = (List<(List<Slide>, Color)>.Enumerator)(obj2 + 56);
+			((List<(List<Slide>, Color)>.Enumerator*)enumerator)->Dispose();
+		}
+
+		private bool MoveNext()
+		{
+			//IL_004b: Expected Obj, but got I
+			//IL_0012: Expected Obj, but got I8
+			//IL_002c: Expected Obj, but got I8
+			Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v47 @ stack_8_v2+10]");
+			object obj = 0;
+			Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v47 @ stack_8_v2+10]");
+			if ((nint)0 <= (nint)11)
+			{
+				object obj2 = 6442450944L;
+				Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v68 @ r8_v1+41C600+v50 @ rax_v4*4]");
+				object obj3 = 0 + 6442450944L;
+				Cpp2ILHelpers.NoteDecompilerIssue("Indirect jump: v70 @ rcx_v3 (should have been resolved before IL gen)");
+			}
+			return false;
+		}
+
+		bool IEnumerator.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			return this.MoveNext();
+		}
+
+		private unsafe void _003C_003Em__Finally1()
+		{
+			//IL_0014: Expected I4, but got I8
+			//IL_001a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_001f: Expected VT, but got Unknown
+			//IL_0028: Expected Ref, but got VT
+			_003C_003E1__state = -1;
+			List<(List<Slide>, Color)>.Enumerator enumerator = (List<(List<Slide>, Color)>.Enumerator)(this + 56);
+			((List<(List<Slide>, Color)>.Enumerator*)enumerator)->Dispose();
+		}
+
+		[DebuggerHidden]
+		void IEnumerator.Reset()
+		{
+			Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032C750");
+			NotSupportedException ex = new NotSupportedException();
+			Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032C750");
+			throw ex;
+		}
+	}
+
+	[CompilerGenerated]
+	private sealed class _003CScaleLine_003Ed__56 : IEnumerator<object>, IEnumerator, IDisposable
+	{
+		private int _003C_003E1__state;
+
+		private object _003C_003E2__current;
+
+		public RectTransform line;
+
+		public float from;
+
+		public float to;
+
+		public float seconds;
+
+		private float _003Ct_003E5__2;
+
+		object IEnumerator<object>.Current
+		{
+			[DebuggerHidden]
+			get
+			{
+				return _003C_003E2__current;
+			}
+		}
+
+		object IEnumerator.Current
+		{
+			[DebuggerHidden]
+			get
+			{
+				return _003C_003E2__current;
+			}
+		}
+
+		[DebuggerHidden]
+		public _003CScaleLine_003Ed__56(int _003C_003E1__state)
+		{
+			((IDisposable)this).Dispose();
+			this._003C_003E1__state = _003C_003E1__state;
+		}
+
+		[DebuggerHidden]
+		void IDisposable.Dispose()
+		{
+		}
+
+		private bool MoveNext()
+		{
+			//IL_0031: Expected I4, but got I8
+			//IL_003d: Expected F4, but got I4
+			//IL_0073: Expected I4, but got I8
+			//IL_01a1: Expected I4, but got Obj
+			//IL_0104: Expected F4, but got I4
+			if (_003C_003E1__state == 0)
+			{
+				_003C_003E1__state = -1;
+				_003Ct_003E5__2 = _003C_003E1__state;
+			}
+			else
+			{
+				if (_003C_003E1__state != 1)
+				{
+					goto IL_018d;
+				}
+				_003C_003E1__state = -1;
+				float unscaledDeltaTime = Time.unscaledDeltaTime;
+				float num = unscaledDeltaTime + _003Ct_003E5__2;
+				_003Ct_003E5__2 = num;
+			}
+			object obj = default;
+			if (seconds > _003Ct_003E5__2)
+			{
+				float num2 = _003Ct_003E5__2 / seconds;
+				if (!(0f > num2))
+				{
+					if (num2 > 1f)
+					{
+						num2 = 1f;
+					}
+				}
+				else
+				{
+					num2 = 0f;
+				}
+				float num3 = num2 * -2f;
+				float num4 = num2 * 3f;
+				float num5 = num3 * num2;
+				float num6 = num4 * num2;
+				float num7 = num5 * num2;
+				float num8 = num7 + num6;
+				float num9 = 1f - num8;
+				float num10 = num9 * 0f;
+				float num11 = num10 + num8;
+				if (0f > num11 || num11 > 1f)
+				{
+				}
+				if (line != null)
+				{
+					((Transform)line).localScale = Vector3.one;
+					_003C_003E2__current = null;
+					_003C_003E1__state = 1;
+					return true;
+				}
+			}
+			else if (line != null)
+			{
+				((Transform)line).localScale = Vector3.one;
+				goto IL_018d;
+			}
+			NullReferenceException ex = new NullReferenceException();
+			return (byte)(int)ex != 0;
+			IL_018d:
+			return false;
+		}
+
+		bool IEnumerator.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			return this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		void IEnumerator.Reset()
+		{
+			Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032C750");
+			NotSupportedException ex = new NotSupportedException();
+			Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032C750");
+			throw ex;
+		}
+	}
+
+	[CompilerGenerated]
+	private sealed class _003CShowChapter_003Ed__55 : IEnumerator<object>, IEnumerator, IDisposable
+	{
+		private int _003C_003E1__state;
+
+		private object _003C_003E2__current;
+
+		public DemoShowcase _003C_003E4__this;
+
+		private RectTransform _003Cline_003E5__2;
+
+		private Coroutine _003Cdraw_003E5__3;
+
+		private Coroutine _003Cshrink_003E5__4;
+
+		object IEnumerator<object>.Current
+		{
+			[DebuggerHidden]
+			get
+			{
+				return _003C_003E2__current;
+			}
+		}
+
+		object IEnumerator.Current
+		{
+			[DebuggerHidden]
+			get
+			{
+				return _003C_003E2__current;
+			}
+		}
+
+		[DebuggerHidden]
+		public _003CShowChapter_003Ed__55(int _003C_003E1__state)
+		{
+			((IDisposable)this).Dispose();
+			this._003C_003E1__state = _003C_003E1__state;
+		}
+
+		[DebuggerHidden]
+		void IDisposable.Dispose()
+		{
+		}
+
+		private bool MoveNext()
+		{
+			//IL_0012: Expected Obj, but got I8
+			//IL_002c: Expected Obj, but got I8
+			while (true)
+			{
+				int num = _003C_003E1__state;
+				if (_003C_003E1__state <= 8)
+				{
+					object obj = 6442450944L;
+					Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v52 @ rdx_v1+41D08C+v31 @ rax_v2 (System.Int32)*4]");
+					object obj2 = 0 + 6442450944L;
+					Cpp2ILHelpers.NoteDecompilerIssue("Indirect jump: v54 @ rcx_v3 (should have been resolved before IL gen)");
+					continue;
+				}
+				break;
+			}
+			return false;
+		}
+
+		bool IEnumerator.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			return this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		void IEnumerator.Reset()
+		{
+			Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032C750");
+			NotSupportedException ex = new NotSupportedException();
+			Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032C750");
+			throw ex;
+		}
+	}
+
+	[CompilerGenerated]
+	private sealed class _003CShowShots_003Ed__58 : IEnumerator<object>, IEnumerator, IDisposable
+	{
+		private int _003C_003E1__state;
+
+		private object _003C_003E2__current;
+
+		public DemoShowcase _003C_003E4__this;
+
+		public List<Sprite> shots;
+
+		private int _003Cindex_003E5__2;
+
+		private int _003Clast_003E5__3;
+
+		private float _003Ctimer_003E5__4;
+
+		private float _003Cshown_003E5__5;
+
+		private float _003Ct_003E5__6;
+
+		object IEnumerator<object>.Current
+		{
+			[DebuggerHidden]
+			get
+			{
+				return _003C_003E2__current;
+			}
+		}
+
+		object IEnumerator.Current
+		{
+			[DebuggerHidden]
+			get
+			{
+				return _003C_003E2__current;
+			}
+		}
+
+		[DebuggerHidden]
+		public _003CShowShots_003Ed__58(int _003C_003E1__state)
+		{
+			((IDisposable)this).Dispose();
+			this._003C_003E1__state = _003C_003E1__state;
+		}
+
+		[DebuggerHidden]
+		void IDisposable.Dispose()
+		{
+		}
+
+		private bool MoveNext()
+		{
+			//IL_04dd: Expected I4, but got I8
+			//IL_061c: Expected I4, but got Obj
+			//IL_0015: Expected Obj, but got I4
+			//IL_006e: Expected I4, but got I8
+			//IL_002c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0031: Expected Obj, but got Unknown
+			//IL_013b: Expected I4, but got I8
+			//IL_05ac: Expected I4, but got I8
+			//IL_02a9: Expected I4, but got I8
+			DemoShowcase demoShowcase = _003C_003E4__this;
+			bool flag = _003C_003E1__state == 0;
+			object obj3 = default;
+			int num5;
+			if (!flag)
+			{
+				object obj = _003C_003E1__state - 1;
+				if (!flag)
+				{
+					object obj2 = obj - 1;
+					if (flag)
+					{
+						_003C_003E1__state = -1;
+						float unscaledDeltaTime = Time.unscaledDeltaTime;
+						float num = unscaledDeltaTime + _003Ct_003E5__6;
+						_003Ct_003E5__6 = num;
+						if (_003C_003E4__this == null)
+						{
+							goto IL_060e;
+						}
+						goto IL_0667;
+					}
+					if ((nint)obj2 != 1)
+					{
+						goto IL_01d9;
+					}
+				}
+				_003C_003E1__state = -1;
+				float unscaledDeltaTime2 = Time.unscaledDeltaTime;
+				float num2 = unscaledDeltaTime2 + _003Ctimer_003E5__4;
+				_003Ctimer_003E5__4 = num2;
+				float unscaledDeltaTime3 = Time.unscaledDeltaTime;
+				float num3 = unscaledDeltaTime3 + _003Cshown_003E5__5;
+				bool flag2 = num3 < 3f;
+				_003Cshown_003E5__5 = num3;
+				bool flag3 = !flag2;
+				if (_003C_003E4__this != null)
+				{
+					if (flag3)
+					{
+						float num4 = num3 * 3f;
+						Cpp2ILHelpers.NoteDecompilerIssue("Method not found @1803B1560");
+					}
+					if (demoShowcase.clickHint != null)
+					{
+						((Graphic)demoShowcase.clickHint).color = Color.white;
+						if (flag3 && ClickedOutside(demoShowcase.dotRow))
+						{
+							goto IL_01d9;
+						}
+						if (demoShowcase.requestedShot < 0)
+						{
+							if (_003Cindex_003E5__2 < _003Clast_003E5__3)
+							{
+								bool flag4 = _003Ctimer_003E5__4 < demoShowcase.poseSeconds;
+								if (!(_003Ctimer_003E5__4 < demoShowcase.poseSeconds))
+								{
+									num5 = _003Cindex_003E5__2 + 1;
+									if (!flag4)
+									{
+										goto IL_06a9;
+									}
+								}
+							}
+							goto IL_0692;
+						}
+						num5 = demoShowcase.requestedShot;
+						demoShowcase.requestedShot = -1;
+						goto IL_06a9;
+					}
+				}
+			}
+			else
+			{
+				_003C_003E1__state = -1;
+				if (_003C_003E4__this != null)
+				{
+					string text = UIText.Get("ui.demo.click");
+					if (demoShowcase.clickHint != null)
+					{
+						demoShowcase.clickHint.text = text;
+						List<Sprite> list = shots;
+						_003Cindex_003E5__2 = 0;
+						if (shots != null)
+						{
+							int num6 = list._size - 1;
+							_003Ctimer_003E5__4 = 0f;
+							_003Clast_003E5__3 = num6;
+							demoShowcase.requestedShot = -1;
+							_003C_003E4__this.SetDots(shots, _003Cindex_003E5__2);
+							if (demoShowcase.clickHint != null)
+							{
+								((Graphic)demoShowcase.clickHint).color = Color.white;
+								_003C_003E2__current = null;
+								_003C_003E1__state = 1;
+								goto IL_06c7;
+							}
+						}
+					}
+				}
+			}
+			goto IL_060e;
+			IL_06a9:
+			if (num5 != _003Cindex_003E5__2)
+			{
+				_003Cindex_003E5__2 = num5;
+				_003C_003E4__this.SetDots(shots, num5);
+				if (shots != null)
+				{
+					Sprite sprite = shots[_003Cindex_003E5__2];
+					if (demoShowcase.slideImageNext != null)
+					{
+						demoShowcase.slideImageNext.sprite = sprite;
+						if (demoShowcase.slideImageNext != null)
+						{
+							GameObject gameObject = ((Component)demoShowcase.slideImageNext).gameObject;
+							if (gameObject != null)
+							{
+								gameObject.SetActive(true);
+								_003Ct_003E5__6 = 0f;
+								object obj4 = default;
+								obj3 = obj4;
+								goto IL_0667;
+							}
+						}
+					}
+				}
+				goto IL_060e;
+			}
+			goto IL_0692;
+			IL_060e:
+			NullReferenceException ex = new NullReferenceException();
+			return (byte)(int)ex != 0;
+			IL_0692:
+			_003C_003E2__current = null;
+			_003C_003E1__state = 3;
+			goto IL_06c7;
+			IL_06c7:
+			return true;
+			IL_01d9:
+			return false;
+			IL_0667:
+			if (demoShowcase.poseFadeSeconds > _003Ct_003E5__6)
+			{
+				if (demoShowcase.slideImageNext != null)
+				{
+					((Graphic)demoShowcase.slideImageNext).color = Color.white;
+					_003C_003E2__current = null;
+					_003C_003E1__state = 2;
+					goto IL_06c7;
+				}
+			}
+			else if (shots != null)
+			{
+				Sprite sprite2 = shots[_003Cindex_003E5__2];
+				if (demoShowcase.slideImage != null)
+				{
+					demoShowcase.slideImage.sprite = sprite2;
+					if (demoShowcase.slideImageNext != null)
+					{
+						GameObject gameObject2 = ((Component)demoShowcase.slideImageNext).gameObject;
+						if (gameObject2 != null)
+						{
+							gameObject2.SetActive(false);
+							_003Ctimer_003E5__4 = 0f;
+							goto IL_0692;
+						}
+					}
+				}
+			}
+			goto IL_060e;
+		}
+
+		bool IEnumerator.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			return this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		void IEnumerator.Reset()
+		{
+			Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032C750");
+			NotSupportedException ex = new NotSupportedException();
+			Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032C750");
+			throw ex;
+		}
+	}
+
+	[CompilerGenerated]
+	private sealed class _003CWaitClick_003Ed__63 : IEnumerator<object>, IEnumerator, IDisposable
+	{
+		private int _003C_003E1__state;
+
+		private object _003C_003E2__current;
+
+		public DemoShowcase _003C_003E4__this;
+
+		public string hintKey;
+
+		public float lockSeconds;
+
+		public RectTransform except;
+
+		private float _003Cshown_003E5__2;
+
+		private float _003Ct_003E5__3;
+
+		object IEnumerator<object>.Current
+		{
+			[DebuggerHidden]
+			get
+			{
+				return _003C_003E2__current;
+			}
+		}
+
+		object IEnumerator.Current
+		{
+			[DebuggerHidden]
+			get
+			{
+				return _003C_003E2__current;
+			}
+		}
+
+		[DebuggerHidden]
+		public _003CWaitClick_003Ed__63(int _003C_003E1__state)
+		{
+			((IDisposable)this).Dispose();
+			this._003C_003E1__state = _003C_003E1__state;
+		}
+
+		[DebuggerHidden]
+		void IDisposable.Dispose()
+		{
+		}
+
+		private bool MoveNext()
+		{
+			//IL_00cd: Expected I4, but got I8
+			//IL_0297: Expected I4, but got Obj
+			//IL_0039: Expected Obj, but got I4
+			//IL_0095: Expected I4, but got I8
+			//IL_0132: Expected I, but got Obj
+			//IL_0081: Expected I4, but got I8
+			//IL_018f: Expected I, but got Obj
+			//IL_01b5: Expected Obj, but got I4
+			DemoShowcase demoShowcase = _003C_003E4__this;
+			bool flag = _003C_003E1__state == 0;
+			if (!flag)
+			{
+				object obj = _003C_003E1__state - 1;
+				if (!flag)
+				{
+					if ((nint)obj != 1)
+					{
+						goto IL_0064;
+					}
+					_003C_003E1__state = -1;
+					goto IL_029c;
+				}
+				_003C_003E1__state = -1;
+				float unscaledDeltaTime = Time.unscaledDeltaTime;
+				float num = unscaledDeltaTime + _003Ct_003E5__3;
+				_003Ct_003E5__3 = num;
+				goto IL_02b9;
+			}
+			_003C_003E1__state = -1;
+			object obj2 = default;
+			if (_003C_003E4__this != null)
+			{
+				Text clickHint = demoShowcase.clickHint;
+				string text = UIText.Get(hintKey);
+				if (demoShowcase.clickHint != null)
+				{
+					nint num2 = (nint)clickHint;
+					demoShowcase.clickHint.text = text;
+					_003C_003E4__this.SetFont(demoShowcase.clickHint);
+					Text clickHint2 = demoShowcase.clickHint;
+					if (demoShowcase.clickHint != null)
+					{
+						nint num3 = (nint)clickHint2;
+						((Graphic)demoShowcase.clickHint).color = Color.white;
+						_003Ct_003E5__3 = 0f;
+						obj2 = 0;
+						goto IL_02b9;
+					}
+				}
+			}
+			goto IL_0289;
+			IL_02b9:
+			if (lockSeconds > _003Ct_003E5__3)
+			{
+				_003C_003E2__current = null;
+				_003C_003E1__state = 1;
+				goto IL_02dc;
+			}
+			_003Cshown_003E5__2 = 0f;
+			goto IL_029c;
+			IL_0289:
+			NullReferenceException ex = new NullReferenceException();
+			return (byte)(int)ex != 0;
+			IL_029c:
+			if (ClickedOutside(except))
+			{
+				goto IL_0064;
+			}
+			float unscaledDeltaTime2 = Time.unscaledDeltaTime;
+			float num4 = (_003Cshown_003E5__2 = unscaledDeltaTime2 + _003Cshown_003E5__2);
+			if (_003C_003E4__this != null)
+			{
+				float num5 = num4 * 3f;
+				Cpp2ILHelpers.NoteDecompilerIssue("Method not found @1803B1560");
+				if (demoShowcase.clickHint != null)
+				{
+					((Graphic)demoShowcase.clickHint).color = Color.white;
+					_003C_003E2__current = null;
+					_003C_003E1__state = 2;
+					goto IL_02dc;
+				}
+			}
+			goto IL_0289;
+			IL_0064:
+			return false;
+			IL_02dc:
+			return true;
+		}
+
+		bool IEnumerator.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			return this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		void IEnumerator.Reset()
+		{
+			Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032C750");
+			NotSupportedException ex = new NotSupportedException();
+			Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032C750");
+			throw ex;
+		}
+	}
+
+	[CompilerGenerated]
+	private static DemoShowcase _003CInstance_003Ek__BackingField;
+
+	[Header("Slides (S route / M route). Each route shows as one page: title and caption of its first slide, then every capture of all its slides in turn")]
+	[SerializeField]
+	private List<Slide> sSlides;
+
+	[SerializeField]
+	private List<Slide> mSlides;
+
+	[Header("Ending")]
+	[SerializeField]
+	private List<Link> links;
+
+	[SerializeField]
+	private string titleSceneName;
+
+	[Tooltip("When a demo save that already chose a route is loaded in the lobby, show this again (the demo can't go further)")]
+	[SerializeField]
+	private bool showOnLoadAfterChoice;
+
+	[Header("Look")]
+	[SerializeField]
+	private float fadeSeconds;
+
+	[Tooltip("Seconds each capture stays before crossfading to the next one (a click moves on at once; the last one waits for a click)")]
+	[SerializeField]
+	private float poseSeconds;
+
+	[SerializeField]
+	private float poseFadeSeconds;
+
+	[SerializeField]
+	private Color backgroundColor;
+
+	[SerializeField]
+	private Color frameColor;
+
+	[SerializeField]
+	private Color textColor;
+
+	[SerializeField]
+	private Color subTextColor;
+
+	[SerializeField]
+	private Color sColor;
+
+	[SerializeField]
+	private Color mColor;
+
+	[SerializeField]
+	private Color chapterColor;
+
+	[Tooltip("Seconds the chapter screen stays before moving on (a click skips it)")]
+	[SerializeField]
+	private float chapterHoldSeconds;
+
+	[SerializeField]
+	private float chapterFadeSeconds;
+
+	[CompilerGenerated]
+	private bool _003CIsPlaying_003Ek__BackingField;
+
+	private CanvasGroup rootGroup;
+
+	private CanvasGroup cardGroup;
+
+	private Text cardTitle;
+
+	private Text cardSub;
+
+	private RectTransform linkRow;
+
+	private RectTransform cardContent;
+
+	private CanvasGroup slideGroup;
+
+	private RectTransform zoomRoot;
+
+	private Image slideImage;
+
+	private Image slideImageNext;
+
+	private Image slideAccent;
+
+	private Text slideTitle;
+
+	private Text slideCaption;
+
+	private RectTransform dotRow;
+
+	private Text clickHint;
+
+	private CanvasGroup chapterGroup;
+
+	private Text chapterLabel;
+
+	private Image chapterLine;
+
+	private Text chapterName;
+
+	private Font font;
+
+	private int requestedShot;
+
+	public static DemoShowcase Instance
+	{
+		[CompilerGenerated]
+		get
+		{
+			return _003CInstance_003Ek__BackingField;
+		}
+		[CompilerGenerated]
+		private set
+		{
+			_003CInstance_003Ek__BackingField = value;
+		}
+	}
+
+	public bool IsPlaying
+	{
+		[CompilerGenerated]
+		get
+		{
+			return _003CIsPlaying_003Ek__BackingField;
+		}
+		[CompilerGenerated]
+		private set
+		{
+			_003CIsPlaying_003Ek__BackingField = value;
+		}
+	}
+
+	private static Sprite PickLanguage(Sprite[] images)
+	{
+		//IL_00a8: Expected Obj, but got I4
+		//IL_00b2: Expected Obj, but got I4
+		//IL_023b: Expected Obj, but got I4
+		//IL_00c9: Expected Obj, but got I4
+		//IL_014e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0153: Expected Obj, but got Unknown
+		//IL_01a4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01af: Expected Obj, but got Unknown
+		//IL_01ca: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01cf: Expected Obj, but got Unknown
+		//IL_01dc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01e5: Expected Obj, but got Unknown
+		//IL_0126: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0131: Expected Obj, but got Unknown
+		//IL_0168: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0171: Expected Obj, but got Unknown
+		if (images != null && images.Length != 0)
+		{
+			int[] array = new int[3];
+			int language = UIText.Language;
+			if (array == null)
+			{
+				return (Sprite)(object)new NullReferenceException();
+			}
+			array[0] = language;
+			array[1] = 2;
+			array[2] = 1;
+			object obj = 0;
+			object obj2 = 0;
+			object obj3;
+			while (true)
+			{
+				bool flag = (nint)obj2 >= array.Length;
+				obj3 = 0;
+				if (flag)
+				{
+					break;
+				}
+				object obj4 = array[obj];
+				if (array[obj] < 0 || array[obj] >= images.Length || (Object)(object)images[obj4] == (Object)null)
+				{
+					obj++;
+					obj2 = obj;
+					continue;
+				}
+				return images[obj4];
+			}
+			while ((nint)obj3 < images.Length)
+			{
+				if ((Object)(object)images[obj3] == (Object)null)
+				{
+					obj3++;
+					continue;
+				}
+				return images[obj3];
+			}
+		}
+		return null;
+	}
+
+	private void Awake()
+	{
+		_003CInstance_003Ek__BackingField = this;
+	}
+
+	private void OnDestroy()
+	{
+		if ((Object)(object)_003CInstance_003Ek__BackingField == (Object)(object)this)
+		{
+			_003CInstance_003Ek__BackingField = null;
+		}
+	}
+
+	private void Start()
+	{
+		//IL_00e9: Expected Obj, but got I4
+		PlayerData playerData;
+		if (!((Object)(object)DataManager.instance != (Object)null))
+		{
+			playerData = null;
+		}
+		else
+		{
+			DataManager instance = DataManager.instance;
+			playerData = instance.nowPlayer;
+		}
+		if (showOnLoadAfterChoice && DataManager.IsDemo && playerData != null && playerData.smChoice != 0 && !_003CIsPlaying_003Ek__BackingField)
+		{
+			object obj = playerData.smChoice - 1;
+			bool isS = obj == null;
+			_003CPlayRoutine_003Ed__53 obj2 = new _003CPlayRoutine_003Ed__53(0);
+			obj2._003C_003E1__state = 0;
+			obj2._003C_003E4__this = this;
+			obj2.isS = isS;
+			obj2.showChapter = false;
+			Coroutine val = ((MonoBehaviour)this).StartCoroutine((IEnumerator)obj2);
+		}
+	}
+
+	public void Play(bool isS, bool showChapter = false)
+	{
+		if (!_003CIsPlaying_003Ek__BackingField)
+		{
+			_003CPlayRoutine_003Ed__53 obj = new _003CPlayRoutine_003Ed__53(0);
+			obj._003C_003E1__state = 0;
+			obj._003C_003E4__this = this;
+			obj.isS = isS;
+			obj.showChapter = showChapter;
+			Coroutine val = ((MonoBehaviour)this).StartCoroutine((IEnumerator)obj);
+		}
+	}
+
+	[IteratorStateMachine(typeof(_003CPlayRoutine_003Ed__53))]
+	private IEnumerator PlayRoutine(bool isS, bool showChapter)
+	{
+		_003CPlayRoutine_003Ed__53 obj = new _003CPlayRoutine_003Ed__53(0);
+		obj._003C_003E1__state = 0;
+		obj._003C_003E4__this = this;
+		obj.isS = isS;
+		obj.showChapter = showChapter;
+		return obj;
+	}
+
+	[IteratorStateMachine(typeof(_003CHoldOrClick_003Ed__54))]
+	private static IEnumerator HoldOrClick(float seconds)
+	{
+		_003CHoldOrClick_003Ed__54 obj = new _003CHoldOrClick_003Ed__54(0);
+		obj.seconds = seconds;
+		obj._003C_003E1__state = 0;
+		return obj;
+	}
+
+	[IteratorStateMachine(typeof(_003CShowChapter_003Ed__55))]
+	private IEnumerator ShowChapter()
+	{
+		_003CShowChapter_003Ed__55 obj = new _003CShowChapter_003Ed__55(0);
+		obj._003C_003E1__state = 0;
+		obj._003C_003E4__this = this;
+		return obj;
+	}
+
+	[IteratorStateMachine(typeof(_003CScaleLine_003Ed__56))]
+	private static IEnumerator ScaleLine(RectTransform line, float from, float to, float seconds)
+	{
+		_003CScaleLine_003Ed__56 obj = new _003CScaleLine_003Ed__56(0);
+		obj._003C_003E1__state = 0;
+		obj.line = line;
+		obj.from = from;
+		obj.to = to;
+		obj.seconds = seconds;
+		return obj;
+	}
+
+	[IteratorStateMachine(typeof(_003CFade_003Ed__57))]
+	private IEnumerator Fade(CanvasGroup group, float to, float seconds = -1f)
+	{
+		_003CFade_003Ed__57 obj = new _003CFade_003Ed__57(0);
+		obj._003C_003E1__state = 0;
+		obj._003C_003E4__this = this;
+		obj.group = group;
+		obj.to = to;
+		obj.seconds = seconds;
+		return obj;
+	}
+
+	[IteratorStateMachine(typeof(_003CShowShots_003Ed__58))]
+	private IEnumerator ShowShots(List<Sprite> shots)
+	{
+		_003CShowShots_003Ed__58 obj = new _003CShowShots_003Ed__58(0);
+		obj._003C_003E1__state = 0;
+		obj._003C_003E4__this = this;
+		obj.shots = shots;
+		return obj;
+	}
+
+	private static bool ClickedOutside(RectTransform except)
+	{
+		//IL_01bd: Expected I4, but got Obj
+		//IL_012e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0133: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0137: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0140: Invalid comparison between Unknown and I4
+		//IL_01d9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01de: Unknown result type (might be due to invalid IL or missing references)
+		//IL_017f: Unknown result type (might be due to invalid IL or missing references)
+		if (!Input.GetKeyDownInt((KeyCode)32) && !Input.GetKeyDownInt((KeyCode)13))
+		{
+			if (!Input.GetMouseButtonDown(0))
+			{
+				return false;
+			}
+			if ((Object)(object)except != (Object)null)
+			{
+				if (except != null)
+				{
+					GameObject gameObject = ((Component)except).gameObject;
+					if (gameObject != null)
+					{
+						if (!gameObject.activeInHierarchy)
+						{
+							goto IL_01a9;
+						}
+						Canvas componentInParent = ((Component)except).GetComponentInParent<Canvas>();
+						if (componentInParent != null)
+						{
+							Canvas rootCanvas = componentInParent.rootCanvas;
+							if (rootCanvas != null)
+							{
+								RenderMode renderMode = rootCanvas.renderMode;
+								Camera val;
+								if ((int)renderMode == 0)
+								{
+									val = null;
+								}
+								else
+								{
+									Camera worldCamera = rootCanvas.worldCamera;
+									val = worldCamera;
+								}
+								Vector3 mousePosition = Input.mousePosition;
+								Vector2 val2 = default;
+								bool flag = RectTransformUtility.RectangleContainsScreenPoint(except, val2, val);
+								return (byte)((flag ? 1u : 0u) ^ 1u) != 0;
+							}
+						}
+					}
+				}
+				NullReferenceException ex = new NullReferenceException();
+				return (byte)(int)ex != 0;
+			}
+		}
+		goto IL_01a9;
+		IL_01a9:
+		return true;
+	}
+
+	private Color Breathing(float t)
+	{
+		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
+		float num = t * 3f;
+		Cpp2ILHelpers.NoteDecompilerIssue("Method not found @1803B1560");
+		Color val = default;
+		float r = default;
+		val.r = r;
+		return val;
+	}
+
+	private unsafe void SetDots(List<Sprite> shots, int index)
+	{
+		//IL_0288: Expected Obj, but got Ref
+		//IL_02a4: Expected Obj, but got Ref
+		//IL_0304: Expected Obj, but got I4
+		//IL_0324: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0329: Expected I4, but got Unknown
+		//IL_04ee: Expected I, but got Obj
+		//IL_04ac: Expected Obj, but got I4
+		//IL_017b: Expected I, but got Obj
+		//IL_018b: Expected Obj, but got I
+		//IL_01b7: Expected I, but got Obj
+		//IL_012f: Expected Obj, but got I4
+		//IL_0145: Expected Obj, but got I
+		//IL_015c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0161: Expected Obj, but got Unknown
+		//IL_03f9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03fe: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0547: Unknown result type (might be due to invalid IL or missing references)
+		//IL_054b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01d5: Expected Obj, but got I
+		//IL_0202: Expected I, but got Obj
+		//IL_0231: Expected I, but got Obj
+		//IL_027b: Expected I, but got Obj
+		IEnumerator enumerator = ((Transform)dotRow).GetEnumerator();
+		object obj = default;
+		object obj2 = default;
+		object obj12 = default;
+		int num7;
+		int num8;
+		object obj14 = default;
+		Transform val2 = default;
+		while (true)
+		{
+			nint num;
+			object obj9;
+			if (obj != null)
+			{
+				Cpp2ILHelpers.NoteDecompilerIssue("Method not found @180002430");
+				if (obj2 != null)
+				{
+					bool flag = obj == null;
+					Transform val = null;
+					if (flag)
+					{
+						goto IL_047e;
+					}
+					object obj3 = obj;
+					Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v296 @ r10_v5+12E]");
+					if ((nint)0 >= (nint)0)
+					{
+						goto IL_00fd;
+					}
+					Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v296 @ r10_v5+B0]");
+					num = 0;
+					int num2 = 0;
+					while (true)
+					{
+						object obj4 = num2 + num2;
+						Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v579 @ r8_v15 (Il2CppClass<UnityEngine.Transform>)+v536 @ rax_v58*8]");
+						if (0 == (nint)typeof(IEnumerator))
+						{
+							break;
+						}
+						num2++;
+						int num3 = num2;
+						Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v296 @ r10_v5+12E]");
+						if ((nint)num3 < (nint)0)
+						{
+							continue;
+						}
+						goto IL_00fd;
+					}
+					object obj5 = num2 + num2;
+					Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v579 @ r8_v15 (Il2CppClass<UnityEngine.Transform>)+8+v572 @ rcx_v40*8]");
+					object obj6 = (nint)0 + (nint)1;
+					object obj7 = obj6 << 4;
+					object obj8 = obj7 + 312;
+					obj9 = obj8 + obj3;
+					goto IL_04d6;
+				}
+				object obj10 = (object)(&obj);
+				Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032B9C0");
+				Cpp2ILHelpers.NoteDecompilerIssue("Not implemented instruction: \"psrldq xmm6,8\"");
+				object obj11 = (object)(&obj);
+				obj11 = obj12;
+				if (obj12 != null)
+				{
+					Cpp2ILHelpers.NoteDecompilerIssue("Method not found @180002430");
+				}
+				GameObject gameObject = ((Component)dotRow).gameObject;
+				object obj13 = shots._size - 1;
+				int num4 = shots._size ^ 1;
+				int num5 = shots._size ^ obj13;
+				int num6 = num4 & num5;
+				bool flag2 = num6 < 0;
+				bool flag3 = (nint)obj13 < 0;
+				bool flag4 = obj13 == null;
+				bool flag5 = flag3 == flag2;
+				bool flag6 = !flag4;
+				bool active = flag6 & flag5;
+				gameObject.SetActive(active);
+				num7 = 0;
+				num8 = 0;
+				break;
+			}
+			throw new NullReferenceException();
+			IL_047e:
+			throw new NullReferenceException();
+			IL_00fd:
+			Cpp2ILHelpers.NoteDecompilerIssue("Method not found @180335080");
+			num = 1;
+			obj9 = obj14;
+			goto IL_04d6;
+			IL_04d6:
+			Cpp2ILHelpers.NoteDecompilerIssue("Indirect call: [v580 @ rdx_v22] (should have been resolved before IL gen)");
+			nint num9 = (nint)typeof(Transform);
+			nint num10 = (nint)val2;
+			Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v598 @ rdx_v24 (Il2CppClass<UnityEngine.Transform>)+130]");
+			object obj15 = 0;
+			Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v624 @ r8_v16 (Il2CppClass<UnityEngine.Transform>)+130]");
+			nint num11 = 0;
+			Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v598 @ rdx_v24 (Il2CppClass<UnityEngine.Transform>)+130]");
+			bool flag7 = num11 < 0;
+			nint num12 = (nint)typeof(Transform);
+			if (!flag7)
+			{
+				Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v624 @ r8_v16 (Il2CppClass<UnityEngine.Transform>)+C8]");
+				object obj16 = 0;
+				Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v655 @ rax_v47+FFFFFFF8+v611 @ rax_v46*8]");
+				bool flag8 = 0 != (nint)typeof(Transform);
+				num12 = (nint)typeof(Transform);
+				if (!flag8)
+				{
+					GameObject gameObject2 = ((Component)val2).gameObject;
+					bool flag9 = gameObject2 == null;
+					num12 = unchecked((nint)null);
+					if (!flag9)
+					{
+						gameObject2.SetActive(false);
+						GameObject gameObject3 = ((Component)val2).gameObject;
+						Object.Destroy((Object)(object)gameObject3);
+						nint num13 = (nint)typeof(IEnumerator);
+						continue;
+					}
+					throw new NullReferenceException();
+				}
+			}
+			Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032B9E0");
+			goto IL_047e;
+		}
+		object obj17 = default;
+		Color normal = default;
+		Color hover = default;
+		Action onClick = default;
+		while (num8 < shots._size)
+		{
+			int shot = num7;
+			if (num7 != (nint)obj17)
+			{
+				Color val3 = subTextColor;
+			}
+			Action action = () =>
+			{
+				DemoShowcase demoShowcase = this;
+				demoShowcase.requestedShot = shot;
+			};
+			Text val4 = NewTextButton((Transform)(object)dotRow, "?", 22, normal, hover, onClick);
+			GameObject gameObject4 = ((Component)val4).gameObject;
+			LayoutElement val5 = gameObject4.AddComponent<LayoutElement>();
+			val5.minHeight = 36f;
+			val5.minWidth = 36f;
+			num7++;
+			nint num13 = 22;
+			num8 = num7;
+		}
+	}
+
+	[IteratorStateMachine(typeof(_003CWaitClick_003Ed__63))]
+	private IEnumerator WaitClick(string hintKey, float lockSeconds, RectTransform except = null)
+	{
+		_003CWaitClick_003Ed__63 obj = new _003CWaitClick_003Ed__63(0);
+		obj._003C_003E1__state = 0;
+		obj._003C_003E4__this = this;
+		obj.hintKey = hintKey;
+		obj.lockSeconds = lockSeconds;
+		obj.except = except;
+		return obj;
+	}
+
+	private unsafe void ShowCard(string title, string sub, bool ending)
+	{
+		//IL_014f: Expected F4, but got I4
+		//IL_015a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03d8: Expected Obj, but got Ref
+		//IL_03f4: Expected Obj, but got Ref
+		//IL_05f4: Expected I, but got Obj
+		//IL_0216: Expected Obj, but got I4
+		//IL_02cb: Expected I, but got Obj
+		//IL_02db: Expected Obj, but got I
+		//IL_0307: Expected I, but got Obj
+		//IL_0295: Expected Obj, but got I
+		//IL_02ac: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02b1: Expected Obj, but got Unknown
+		//IL_0224: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0229: Expected Obj, but got Unknown
+		//IL_0325: Expected Obj, but got I
+		//IL_0352: Expected I, but got Obj
+		//IL_0381: Expected I, but got Obj
+		//IL_04d5: Expected Obj, but got I
+		//IL_03cb: Expected I4, but got Obj
+		//IL_052b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_052f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_053c: Expected Obj, but got I
+		GameObject gameObject = ((Component)slideGroup).gameObject;
+		gameObject.SetActive(false);
+		GameObject gameObject2 = ((Component)cardGroup).gameObject;
+		gameObject2.SetActive(true);
+		cardTitle.text = title;
+		cardSub.text = sub;
+		SetFont(cardTitle);
+		SetFont(cardSub);
+		GameObject gameObject3 = ((Component)clickHint).gameObject;
+		gameObject3.SetActive(true);
+		GameObject gameObject4 = ((Component)dotRow).gameObject;
+		gameObject4.SetActive(false);
+		cardGroup.blocksRaycasts = ending;
+		cardGroup.interactable = ending;
+		if (ending)
+		{
+			float num = 52f;
+		}
+		else
+		{
+			float num = 0f;
+		}
+		Vector2 anchoredPosition = default;
+		cardContent.anchoredPosition = anchoredPosition;
+		IEnumerator enumerator = ((Transform)linkRow).GetEnumerator();
+		bool flag = ending;
+		object obj = default;
+		object obj2 = default;
+		object obj14 = default;
+		object obj15 = default;
+		Transform val2 = default;
+		while (true)
+		{
+			nint num2;
+			object obj11;
+			if (obj != null)
+			{
+				Cpp2ILHelpers.NoteDecompilerIssue("Method not found @180002430");
+				if (obj2 != null)
+				{
+					bool flag2 = obj == null;
+					Transform val = null;
+					if (flag2)
+					{
+						goto IL_056d;
+					}
+					object obj3 = obj;
+					Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v518 @ r10_v7+12E]");
+					if ((nint)0 >= (nint)0)
+					{
+						goto IL_024d;
+					}
+					Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v518 @ r10_v7+B0]");
+					num2 = 0;
+					object obj4 = 0;
+					while (true)
+					{
+						object obj5 = obj4 + obj4;
+						Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v823 @ r8_v28 (Il2CppClass<UnityEngine.Transform>)+v780 @ rax_v79*8]");
+						if (0 == (nint)typeof(IEnumerator))
+						{
+							break;
+						}
+						obj4++;
+						object obj6 = obj4;
+						Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v518 @ r10_v7+12E]");
+						if ((nint)obj6 < 0)
+						{
+							continue;
+						}
+						goto IL_024d;
+					}
+					object obj7 = obj4 + obj4;
+					Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v823 @ r8_v28 (Il2CppClass<UnityEngine.Transform>)+8+v816 @ rcx_v58*8]");
+					object obj8 = (nint)0 + (nint)1;
+					object obj9 = obj8 << 4;
+					object obj10 = obj9 + 312;
+					obj11 = obj10 + obj3;
+					goto IL_05dc;
+				}
+				object obj12 = (object)(&obj);
+				Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032B9C0");
+				Cpp2ILHelpers.NoteDecompilerIssue("Not implemented instruction: \"psrldq xmm6,8\"");
+				object obj13 = (object)(&obj);
+				obj13 = obj14;
+				if (obj14 != null)
+				{
+					Cpp2ILHelpers.NoteDecompilerIssue("Method not found @180002430");
+				}
+				GameObject gameObject5 = ((Component)linkRow).gameObject;
+				gameObject5.SetActive(ending);
+				if (ending)
+				{
+					Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18101C140");
+					break;
+				}
+				return;
+			}
+			throw new NullReferenceException();
+			IL_056d:
+			throw new NullReferenceException();
+			IL_024d:
+			Cpp2ILHelpers.NoteDecompilerIssue("Method not found @180335080");
+			num2 = 1;
+			obj11 = obj15;
+			goto IL_05dc;
+			IL_05dc:
+			Cpp2ILHelpers.NoteDecompilerIssue("Indirect call: [v824 @ rdx_v40] (should have been resolved before IL gen)");
+			nint num3 = (nint)typeof(Transform);
+			nint num4 = (nint)val2;
+			Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v842 @ rdx_v42 (Il2CppClass<UnityEngine.Transform>)+130]");
+			object obj16 = 0;
+			Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v868 @ r8_v29 (Il2CppClass<UnityEngine.Transform>)+130]");
+			nint num5 = 0;
+			Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v842 @ rdx_v42 (Il2CppClass<UnityEngine.Transform>)+130]");
+			bool flag3 = num5 < 0;
+			nint num6 = (nint)typeof(Transform);
+			if (!flag3)
+			{
+				Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v868 @ r8_v29 (Il2CppClass<UnityEngine.Transform>)+C8]");
+				object obj17 = 0;
+				Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v900 @ rax_v68+FFFFFFF8+v855 @ rax_v67*8]");
+				bool flag4 = 0 != (nint)typeof(Transform);
+				num6 = (nint)typeof(Transform);
+				if (!flag4)
+				{
+					GameObject gameObject6 = ((Component)val2).gameObject;
+					bool flag5 = gameObject6 == null;
+					num6 = unchecked((nint)null);
+					if (!flag5)
+					{
+						gameObject6.SetActive(false);
+						GameObject gameObject7 = ((Component)val2).gameObject;
+						Object.Destroy((Object)(object)gameObject7);
+						flag = (byte)(int)typeof(IEnumerator) != 0;
+						continue;
+					}
+					throw new NullReferenceException();
+				}
+			}
+			Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032B9E0");
+			goto IL_056d;
+		}
+		List<object>.Enumerator enumerator2 = default;
+		object obj18 = default;
+		Color normal = default;
+		Color hover = default;
+		Action onClick = default;
+		while (true)
+		{
+			if (enumerator2.MoveNext())
+			{
+				_003C_003Ec__DisplayClass64_0 CS_003C_003E8__locals4 = new _003C_003Ec__DisplayClass64_0();
+				if (obj18 != null)
+				{
+					if (CS_003C_003E8__locals4 == null)
+					{
+						break;
+					}
+					Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v955 @ stack_-98+18]");
+					CS_003C_003E8__locals4.url = (string)0;
+					if (!string.IsNullOrEmpty(CS_003C_003E8__locals4.url))
+					{
+						Action action = () =>
+						{
+							Application.OpenURL(CS_003C_003E8__locals4.url);
+						};
+						RectTransform parent = linkRow;
+						Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v955 @ stack_-98+10]");
+						Text val3 = NewTextButton((Transform)(object)parent, (string)0, 32, normal, hover, onClick);
+						flag = true;
+					}
+					continue;
+				}
+				throw new NullReferenceException();
+			}
+			((List<Link>.Enumerator*)(&enumerator2))->Dispose();
+			return;
+		}
+		throw new NullReferenceException();
+	}
+
+	private void ShowSlide(Slide slide, Color accent, List<Sprite> shots)
+	{
+		GameObject gameObject = ((Component)cardGroup).gameObject;
+		gameObject.SetActive(false);
+		GameObject gameObject2 = ((Component)slideGroup).gameObject;
+		gameObject2.SetActive(true);
+		GameObject gameObject3 = ((Component)clickHint).gameObject;
+		gameObject3.SetActive(true);
+		Sprite val2;
+		if (shots._size > 0)
+		{
+			Sprite val = shots[0];
+			val2 = val;
+		}
+		else
+		{
+			val2 = null;
+		}
+		slideImage.sprite = val2;
+		if ((Object)(object)val2 != (Object)null)
+		{
+		}
+		Vector3 val3 = default;
+		((Graphic)slideImage).color = Color.white;
+		GameObject gameObject4 = ((Component)slideImageNext).gameObject;
+		gameObject4.SetActive(false);
+		((Transform)zoomRoot).localScale = Vector3.one;
+		((Graphic)slideAccent).color = accent;
+		string text = UIText.Get(slide.titleKey);
+		slideTitle.text = text;
+		float num = default;
+		((Graphic)slideTitle).color = textColor;
+		string text2 = UIText.Get(slide.captionKey);
+		slideCaption.text = text2;
+		SetFont(slideTitle);
+		SetFont(slideCaption);
+	}
+
+	private void GoToTitle()
+	{
+		cardGroup.interactable = false;
+		if (!((Object)(object)FadeInOut._003CInstance_003Ek__BackingField != (Object)null))
+		{
+			SceneManager.LoadScene(titleSceneName);
+		}
+		else
+		{
+			FadeInOut._003CInstance_003Ek__BackingField.FadeOutAndLoadScene(titleSceneName);
+		}
+	}
+
+	private unsafe void Build()
+	{
+		//IL_0008: Expected Obj, but got Ref
+		//IL_0284: Expected VT, but got Obj
+		//IL_02a4: Expected I, but got Obj
+		//IL_02d4: Expected I, but got Obj
+		//IL_0091: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009b: Invalid comparison between Unknown and I4
+		//IL_02f8: Expected I, but got Obj
+		//IL_00cf: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ed: Expected I, but got Obj
+		//IL_00f5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00fe: Expected Obj, but got Unknown
+		//IL_03b5: Expected VT, but got Obj
+		//IL_0248: Unknown result type (might be due to invalid IL or missing references)
+		//IL_024d: Expected Obj, but got Unknown
+		//IL_03d2: Expected I, but got Obj
+		//IL_0114: Unknown result type (might be due to invalid IL or missing references)
+		//IL_013e: Expected I, but got Obj
+		//IL_0146: Unknown result type (might be due to invalid IL or missing references)
+		//IL_014f: Expected Obj, but got Unknown
+		//IL_03f6: Expected I, but got Obj
+		//IL_0161: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0166: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0494: Expected VT, but got Obj
+		//IL_0195: Expected I, but got Obj
+		//IL_04b1: Expected I, but got Obj
+		//IL_01ac: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01b1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04d5: Expected I, but got Obj
+		//IL_01d8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01e0: Expected I, but got Unknown
+		//IL_01e0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01e8: Expected Obj, but got Unknown
+		//IL_056d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0576: Expected Obj, but got Unknown
+		//IL_0590: Unknown result type (might be due to invalid IL or missing references)
+		//IL_05a5: Expected I, but got Obj
+		//IL_01fe: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0229: Expected I, but got Obj
+		//IL_0262: Unknown result type (might be due to invalid IL or missing references)
+		//IL_026b: Expected Obj, but got Unknown
+		//IL_2ab1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_2acb: Expected I, but got Obj
+		//IL_0666: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0674: Expected I, but got Obj
+		//IL_2f56: Unknown result type (might be due to invalid IL or missing references)
+		//IL_2f5f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_2f6b: Expected Obj, but got F4
+		//IL_06ab: Unknown result type (might be due to invalid IL or missing references)
+		//IL_06b9: Expected I, but got Obj
+		//IL_06f3: Expected I, but got Obj
+		//IL_06fd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0702: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0707: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0717: Unknown result type (might be due to invalid IL or missing references)
+		//IL_072b: Expected Obj, but got I
+		//IL_072c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0736: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0897: Expected VT, but got Obj
+		//IL_08af: Expected I, but got Obj
+		//IL_08df: Expected I, but got Obj
+		//IL_083a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0855: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0867: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0903: Expected I, but got Obj
+		//IL_09b1: Expected VT, but got Obj
+		//IL_09ce: Expected I, but got Obj
+		//IL_09f2: Expected I, but got Obj
+		//IL_0a9a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0aa3: Expected Obj, but got Unknown
+		//IL_0abd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0ad2: Expected I, but got Obj
+		//IL_0b09: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0b23: Expected I, but got Obj
+		//IL_2b5d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_2b77: Expected I, but got Obj
+		//IL_0ba9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0bb2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0bbe: Expected Obj, but got F4
+		//IL_0bc6: Expected I, but got Obj
+		//IL_0c20: Expected VT, but got Obj
+		//IL_0c44: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0c4d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0c5b: Expected I, but got Obj
+		//IL_0c8b: Expected I, but got Obj
+		//IL_0d40: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0d49: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0caf: Expected I, but got Obj
+		//IL_0cef: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0cf8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0d83: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0d8c: Expected Obj, but got Unknown
+		//IL_0dad: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0db6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0dcb: Expected I, but got Obj
+		//IL_0e1a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0e23: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0e37: Expected I, but got Obj
+		//IL_2fd8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_2fee: Unknown result type (might be due to invalid IL or missing references)
+		//IL_2ff6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_2ffa: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0e69: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0e7f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0e87: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0e8b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0eba: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0ec3: Expected F4, but got Unknown
+		//IL_0ef3: Expected VT, but got Obj
+		//IL_0f20: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0f28: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0f34: Expected Obj, but got F4
+		//IL_0f39: Expected I, but got Obj
+		//IL_0f69: Expected I, but got Obj
+		//IL_1032: Unknown result type (might be due to invalid IL or missing references)
+		//IL_103a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_1046: Expected Obj, but got F4
+		//IL_0f8d: Expected I, but got Obj
+		//IL_0fd6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0fde: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0fea: Expected Obj, but got F4
+		//IL_107d: Expected VT, but got Obj
+		//IL_109a: Expected I, but got Obj
+		//IL_1163: Unknown result type (might be due to invalid IL or missing references)
+		//IL_116b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_1177: Expected Obj, but got F4
+		//IL_10be: Expected I, but got Obj
+		//IL_1107: Unknown result type (might be due to invalid IL or missing references)
+		//IL_110f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_111b: Expected Obj, but got F4
+		//IL_11a8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_11b1: Expected Obj, but got Unknown
+		//IL_11db: Unknown result type (might be due to invalid IL or missing references)
+		//IL_11e4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_11f9: Expected I, but got Obj
+		//IL_1240: Unknown result type (might be due to invalid IL or missing references)
+		//IL_1249: Unknown result type (might be due to invalid IL or missing references)
+		//IL_1263: Expected I, but got Obj
+		//IL_2c16: Unknown result type (might be due to invalid IL or missing references)
+		//IL_2c1f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_2c39: Expected I, but got Obj
+		//IL_12fc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_1305: Unknown result type (might be due to invalid IL or missing references)
+		//IL_1311: Expected Obj, but got F4
+		//IL_1319: Expected I, but got Obj
+		//IL_1357: Unknown result type (might be due to invalid IL or missing references)
+		//IL_136b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_1373: Unknown result type (might be due to invalid IL or missing references)
+		//IL_1377: Unknown result type (might be due to invalid IL or missing references)
+		//IL_1394: Unknown result type (might be due to invalid IL or missing references)
+		//IL_13ab: Unknown result type (might be due to invalid IL or missing references)
+		//IL_13f7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_13ff: Unknown result type (might be due to invalid IL or missing references)
+		//IL_140b: Expected Obj, but got F4
+		//IL_1413: Expected I, but got Obj
+		//IL_1455: Unknown result type (might be due to invalid IL or missing references)
+		//IL_145d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_1469: Expected Obj, but got F4
+		//IL_146e: Expected I, but got Obj
+		//IL_14b0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_14b8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_14c9: Expected I, but got F4
+		//IL_1515: Unknown result type (might be due to invalid IL or missing references)
+		//IL_151d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_152b: Expected I, but got Obj
+		//IL_1552: Unknown result type (might be due to invalid IL or missing references)
+		//IL_1566: Unknown result type (might be due to invalid IL or missing references)
+		//IL_156e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_1572: Unknown result type (might be due to invalid IL or missing references)
+		//IL_15be: Expected VT, but got Obj
+		//IL_15eb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_15f3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_1601: Expected I, but got Obj
+		//IL_1631: Expected I, but got Obj
+		//IL_16ef: Unknown result type (might be due to invalid IL or missing references)
+		//IL_16f7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_1655: Expected I, but got Obj
+		//IL_169e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_16a6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_172f: Expected VT, but got Obj
+		//IL_174c: Expected I, but got Obj
+		//IL_180a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_1812: Unknown result type (might be due to invalid IL or missing references)
+		//IL_1770: Expected I, but got Obj
+		//IL_17b9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_17c1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_1844: Unknown result type (might be due to invalid IL or missing references)
+		//IL_184d: Expected Obj, but got Unknown
+		//IL_1877: Unknown result type (might be due to invalid IL or missing references)
+		//IL_1880: Unknown result type (might be due to invalid IL or missing references)
+		//IL_1895: Expected I, but got Obj
+		//IL_18dc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_18e5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_18ff: Expected I, but got Obj
+		//IL_2cb2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_2cbb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_2cd5: Expected I, but got Obj
+		//IL_198e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_1997: Unknown result type (might be due to invalid IL or missing references)
+		//IL_19a3: Expected Obj, but got F4
+		//IL_19ab: Expected I, but got Obj
+		//IL_1a05: Expected VT, but got Obj
+		//IL_1a32: Unknown result type (might be due to invalid IL or missing references)
+		//IL_1a3b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_1a49: Expected I, but got Obj
+		//IL_1a79: Expected I, but got Obj
+		//IL_1b40: Unknown result type (might be due to invalid IL or missing references)
+		//IL_1b49: Unknown result type (might be due to invalid IL or missing references)
+		//IL_1a9d: Expected I, but got Obj
+		//IL_1ae6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_1aef: Unknown result type (might be due to invalid IL or missing references)
+		//IL_1b83: Unknown result type (might be due to invalid IL or missing references)
+		//IL_1b8c: Expected Obj, but got Unknown
+		//IL_1bb6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_1bbf: Unknown result type (might be due to invalid IL or missing references)
+		//IL_1bd4: Expected I, but got Obj
+		//IL_1c1b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_1c24: Unknown result type (might be due to invalid IL or missing references)
+		//IL_1c3e: Expected I, but got Obj
+		//IL_2d2d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_2d36: Unknown result type (might be due to invalid IL or missing references)
+		//IL_2d50: Expected I, but got Obj
+		//IL_30a1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_30b8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_30fd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_3106: Unknown result type (might be due to invalid IL or missing references)
+		//IL_3117: Expected I, but got Obj
+		//IL_1cef: Unknown result type (might be due to invalid IL or missing references)
+		//IL_1cf8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_1d06: Expected I, but got Obj
+		//IL_1d4e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_1d57: Unknown result type (might be due to invalid IL or missing references)
+		//IL_1dba: Expected VT, but got Obj
+		//IL_1de8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_1df1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_1dff: Expected I, but got Obj
+		//IL_1e2f: Expected I, but got Obj
+		//IL_1ef8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_1f01: Unknown result type (might be due to invalid IL or missing references)
+		//IL_1e53: Expected I, but got Obj
+		//IL_1e9d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_1ea6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_1f41: Expected VT, but got Obj
+		//IL_1f5e: Expected I, but got Obj
+		//IL_2027: Unknown result type (might be due to invalid IL or missing references)
+		//IL_2030: Unknown result type (might be due to invalid IL or missing references)
+		//IL_1f82: Expected I, but got Obj
+		//IL_1fcc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_1fd5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_2070: Expected VT, but got Obj
+		//IL_208d: Expected I, but got Obj
+		//IL_2156: Unknown result type (might be due to invalid IL or missing references)
+		//IL_215f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_20b1: Expected I, but got Obj
+		//IL_20fb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_2104: Unknown result type (might be due to invalid IL or missing references)
+		//IL_2199: Unknown result type (might be due to invalid IL or missing references)
+		//IL_21a2: Expected Obj, but got Unknown
+		//IL_21cd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_21d6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_21eb: Expected I, but got Obj
+		//IL_2233: Unknown result type (might be due to invalid IL or missing references)
+		//IL_223c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_2dd7: Expected I, but got Obj
+		//IL_2e09: Unknown result type (might be due to invalid IL or missing references)
+		//IL_2e12: Unknown result type (might be due to invalid IL or missing references)
+		//IL_2e2c: Expected I, but got Obj
+		//IL_22f5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_22fe: Unknown result type (might be due to invalid IL or missing references)
+		//IL_232b: Expected I, but got Obj
+		//IL_2335: Unknown result type (might be due to invalid IL or missing references)
+		//IL_2345: Unknown result type (might be due to invalid IL or missing references)
+		//IL_2362: Unknown result type (might be due to invalid IL or missing references)
+		//IL_2376: Expected Obj, but got I
+		//IL_237a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_23a0: Expected VT, but got Obj
+		//IL_23cf: Expected I, but got Obj
+		//IL_23ff: Expected I, but got Obj
+		//IL_2423: Expected I, but got Obj
+		//IL_24e0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_24ee: Unknown result type (might be due to invalid IL or missing references)
+		//IL_24f7: Expected Obj, but got Unknown
+		//IL_2523: Unknown result type (might be due to invalid IL or missing references)
+		//IL_2538: Expected I, but got Obj
+		//IL_2e8d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_2ea7: Expected I, but got Obj
+		//IL_2587: Expected I, but got Obj
+		//IL_2636: Unknown result type (might be due to invalid IL or missing references)
+		//IL_25f3: Expected I, but got Obj
+		//IL_2edb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_2ef5: Expected I, but got Obj
+		//IL_2609: Expected I, but got Obj
+		//IL_31cd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_3209: Unknown result type (might be due to invalid IL or missing references)
+		//IL_3246: Unknown result type (might be due to invalid IL or missing references)
+		//IL_324e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_325a: Expected Obj, but got F4
+		//IL_3262: Expected I, but got Obj
+		//IL_26a6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_26ae: Unknown result type (might be due to invalid IL or missing references)
+		//IL_26ba: Expected Obj, but got F4
+		//IL_26bf: Expected I, but got Obj
+		//IL_26e6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_26fd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_2749: Unknown result type (might be due to invalid IL or missing references)
+		//IL_2751: Unknown result type (might be due to invalid IL or missing references)
+		//IL_275d: Expected Obj, but got F4
+		//IL_2765: Expected I, but got Obj
+		//IL_27a6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_27ae: Unknown result type (might be due to invalid IL or missing references)
+		//IL_27ba: Expected Obj, but got F4
+		//IL_27bf: Expected I, but got Obj
+		//IL_280a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_2812: Unknown result type (might be due to invalid IL or missing references)
+		//IL_2823: Expected I, but got F4
+		//IL_2864: Unknown result type (might be due to invalid IL or missing references)
+		//IL_286c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_287a: Expected I, but got Obj
+		//IL_2896: Unknown result type (might be due to invalid IL or missing references)
+		//IL_28aa: Unknown result type (might be due to invalid IL or missing references)
+		//IL_28b2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_28b6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_28f8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_2900: Unknown result type (might be due to invalid IL or missing references)
+		//IL_2914: Expected I, but got Obj
+		//IL_293d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_2951: Unknown result type (might be due to invalid IL or missing references)
+		//IL_2959: Unknown result type (might be due to invalid IL or missing references)
+		//IL_295d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_298a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_2993: Expected F4, but got Unknown
+		//IL_29a7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_29bb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_29c3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_29c7: Unknown result type (might be due to invalid IL or missing references)
+		object obj2 = default;
+		object obj = (object)(&obj2);
+		Canvas[] array = Object.FindObjectsByType<Canvas>((FindObjectsSortMode)0);
+		bool flag = array == null;
+		nint num = 0;
+		Graphic val = null;
+		Type[] array3 = default;
+		Type[] array2 = array3;
+		Transform val2 = null;
+		nint num2 = 0;
+		Transform val3 = null;
+		Graphic val4 = null;
+		if (!flag)
+		{
+			object obj3 = default;
+			float num8 = default;
+			Vector2 val20 = default;
+			int size = default;
+			Color color2 = default;
+			TextAnchor alignment = default;
+			while (true)
+			{
+				bool flag2 = (nint)val3 >= array.Length;
+				Object val5 = null;
+				Canvas[] array4;
+				if (!flag2)
+				{
+					bool flag3 = (nint)val2 >= array.Length;
+					array4 = array;
+					if (flag3)
+					{
+						goto IL_29e4;
+					}
+					bool flag4 = (int)array[(object)val2] == 0;
+					array3 = array2;
+					num = num2;
+					val = val4;
+					if (flag4)
+					{
+						break;
+					}
+					bool isRootCanvas = array[(object)val2].isRootCanvas;
+					bool flag5 = !isRootCanvas;
+					num2 = unchecked((nint)null);
+					val4 = (Graphic)(object)array[(object)val2];
+					if (flag5)
+					{
+						goto IL_023f;
+					}
+					GameObject gameObject = ((Component)array[(object)val2]).gameObject;
+					bool flag6 = gameObject == null;
+					array3 = array2;
+					num = unchecked((nint)null);
+					val = (Graphic)(object)array[(object)val2];
+					if (flag6)
+					{
+						break;
+					}
+					Scene scene = gameObject.scene;
+					GameObject gameObject2 = ((Component)this).gameObject;
+					bool flag7 = gameObject2 == null;
+					array3 = array2;
+					num = unchecked((nint)null);
+					val = (Graphic)(object)this;
+					if (flag7)
+					{
+						break;
+					}
+					Scene scene2 = gameObject2.scene;
+					Cpp2ILHelpers.NoteDecompilerIssue("Method not found @181B8AB00");
+					bool flag8 = obj3 == null;
+					array2 = null;
+					num2 = (nint)scene2;
+					val4 = (Graphic)scene;
+					if (flag8)
+					{
+						goto IL_023f;
+					}
+					CanvasScaler component = ((Component)array[(object)val2]).GetComponent<CanvasScaler>();
+					bool flag9 = (Object)(object)component == (Object)null;
+					array2 = null;
+					num2 = unchecked((nint)null);
+					val4 = (Graphic)(object)component;
+					if (flag9)
+					{
+						goto IL_023f;
+					}
+					val5 = (Object)(object)array[(object)val2];
+					array2 = null;
+				}
+				Type[] array5 = new Type[3];
+				Type typeFromHandle = Type.GetTypeFromHandle((RuntimeTypeHandle)typeof(RectTransform));
+				bool flag10 = array5 == null;
+				array3 = array2;
+				num = unchecked((nint)null);
+				val = (Graphic)(object)typeof(RectTransform);
+				if (flag10)
+				{
+					break;
+				}
+				bool flag11 = (object)typeFromHandle == null;
+				nint num3 = unchecked((nint)null);
+				Graphic val6 = (Graphic)(object)typeof(RectTransform);
+				if (!flag11)
+				{
+					nint num4 = (nint)array5;
+					Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v1655 @ rdx_v249 (Il2CppClass<System.Type[]>)+40]");
+					num3 = 0;
+					Canvas[] array6 = Object.FindObjectsByType<Canvas>((FindObjectsSortMode)typeFromHandle);
+					bool flag12 = array6 == null;
+					val6 = (Graphic)(object)typeFromHandle;
+					array4 = array;
+					Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v1655 @ rdx_v249 (Il2CppClass<System.Type[]>)+40]");
+					num2 = 0;
+					val4 = (Graphic)(object)typeFromHandle;
+					if (flag12)
+					{
+						Canvas[] array7 = Object.FindObjectsByType<Canvas>((FindObjectsSortMode)val4);
+						throw array7;
+					}
+				}
+				bool flag13 = array5.Length <= 0;
+				array4 = array;
+				num2 = num3;
+				val4 = val6;
+				Transform val9;
+				Transform val30;
+				Transform val37;
+				Canvas[] array41;
+				float num14;
+				float num9;
+				Vector2 val10;
+				Vector2 val8;
+				if (!flag13)
+				{
+					array5[0] = typeFromHandle;
+					Type typeFromHandle2 = Type.GetTypeFromHandle((RuntimeTypeHandle)typeof(Image));
+					bool flag14 = (object)typeFromHandle2 == null;
+					num2 = unchecked((nint)null);
+					val4 = (Graphic)(object)typeof(Image);
+					if (!flag14)
+					{
+						nint num5 = (nint)array5;
+						Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v1923 @ rdx_v247 (Il2CppClass<System.Type[]>)+40]");
+						num2 = 0;
+						Canvas[] array8 = Object.FindObjectsByType<Canvas>((FindObjectsSortMode)typeFromHandle2);
+						bool flag15 = array8 == null;
+						val4 = (Graphic)(object)typeFromHandle2;
+						array4 = array;
+						Canvas[] array9 = (Canvas[])(object)typeFromHandle2;
+						if (flag15)
+						{
+							Canvas[] array10 = Object.FindObjectsByType<Canvas>((FindObjectsSortMode)array9);
+							throw array10;
+						}
+					}
+					bool flag16 = array5.Length <= 1;
+					array4 = array;
+					if (!flag16)
+					{
+						array5[1] = typeFromHandle2;
+						Type typeFromHandle3 = Type.GetTypeFromHandle((RuntimeTypeHandle)typeof(CanvasGroup));
+						bool flag17 = (object)typeFromHandle3 == null;
+						num2 = unchecked((nint)null);
+						val4 = (Graphic)(object)typeof(CanvasGroup);
+						if (!flag17)
+						{
+							nint num6 = (nint)array5;
+							Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v2143 @ rdx_v245 (Il2CppClass<System.Type[]>)+40]");
+							num2 = 0;
+							Canvas[] array11 = Object.FindObjectsByType<Canvas>((FindObjectsSortMode)typeFromHandle3);
+							bool flag18 = array11 == null;
+							val4 = (Graphic)(object)typeFromHandle3;
+							array4 = array;
+							Type type = typeFromHandle3;
+							if (flag18)
+							{
+								Canvas[] array12 = Object.FindObjectsByType<Canvas>((FindObjectsSortMode)type);
+								throw array12;
+							}
+						}
+						bool flag19 = array5.Length <= 2;
+						array4 = array;
+						if (!flag19)
+						{
+							array5[2] = typeFromHandle3;
+							GameObject val7 = new GameObject("DemoShowcase", array5);
+							bool flag20 = val7 == null;
+							val8 = (Vector2)0;
+							array3 = array5;
+							num = unchecked((nint)"DemoShowcase");
+							val = (Graphic)(object)val7;
+							if (flag20)
+							{
+								break;
+							}
+							Transform transform = val7.transform;
+							bool flag21 = transform == null;
+							val9 = null;
+							if (!flag21)
+							{
+								bool flag22 = (object)((object)transform).GetType() != typeof(RectTransform);
+								val9 = null;
+								if (!flag22)
+								{
+									val9 = transform;
+								}
+								bool flag23 = val9 == null;
+								val8 = (Vector2)0;
+								array3 = array5;
+								nint num7 = (nint)typeof(RectTransform);
+								if (flag23)
+								{
+									goto IL_2f12;
+								}
+							}
+							if (val5 != (Object)null)
+							{
+								bool flag24 = val5 == null;
+								val8 = (Vector2)0;
+								array3 = null;
+								num = unchecked((nint)null);
+								val = (Graphic)(object)val5;
+								if (flag24)
+								{
+									break;
+								}
+								Transform transform2 = ((Component)val5).transform;
+								bool flag25 = val9 == null;
+								val8 = (Vector2)0;
+								array3 = null;
+								num = unchecked((nint)null);
+								val = (Graphic)(object)val5;
+								if (flag25)
+								{
+									break;
+								}
+								val9.SetParent(transform2, false);
+							}
+							Stretch((RectTransform)(object)val9, (Vector2)num8, (Vector2)num8);
+							Image component2 = val7.GetComponent<Image>();
+							bool flag26 = component2 == null;
+							num9 = num8;
+							val10 = (Vector2)num8;
+							val8 = (Vector2)0;
+							array3 = (Type[])num8;
+							num = 0;
+							val = (Graphic)(object)val7;
+							if (flag26)
+							{
+								break;
+							}
+							nint num10 = (nint)component2;
+							Color color = backgroundColor;
+							val10 = (Vector2)backgroundColor;
+							Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v2851 @ r8_v31 (Il2CppClass<UnityEngine.UI.Image>)+2A8]");
+							val8 = (Vector2)0;
+							Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v2851 @ r8_v31 (Il2CppClass<UnityEngine.UI.Image>)+2B0]");
+							array3 = (Type[])0;
+							_ = backgroundColor;
+							((Graphic)component2).color = color;
+							Canvas val11 = val7.AddComponent<Canvas>();
+							bool flag27 = val11 == null;
+							num9 = num8;
+							num = 0;
+							val = (Graphic)(object)val7;
+							if (flag27)
+							{
+								break;
+							}
+							val11.overrideSorting = true;
+							val11.sortingOrder = 500;
+							bool flag28 = val5 == (Object)null;
+							bool flag29 = !flag28;
+							num9 = num8;
+							array3 = null;
+							if (!flag29)
+							{
+								val11.renderMode = (RenderMode)0;
+								CanvasScaler val12 = val7.AddComponent<CanvasScaler>();
+								bool flag30 = val12 == null;
+								num9 = num8;
+								array3 = null;
+								num = 0;
+								val = (Graphic)(object)val7;
+								if (flag30)
+								{
+									break;
+								}
+								val12.m_UiScaleMode = (ScaleMode)1;
+								val12.referenceResolution = (Vector2)num8;
+								val12.m_ScreenMatchMode = (ScreenMatchMode)1;
+								num9 = 1080f;
+								val10 = (Vector2)num8;
+								array3 = null;
+							}
+							GraphicRaycaster val13 = val7.AddComponent<GraphicRaycaster>();
+							CanvasGroup component3 = val7.GetComponent<CanvasGroup>();
+							rootGroup = component3;
+							Type[] array13 = new Type[2];
+							Type typeFromHandle4 = Type.GetTypeFromHandle((RuntimeTypeHandle)typeof(RectTransform));
+							bool flag31 = array13 == null;
+							num = unchecked((nint)null);
+							val = (Graphic)(object)typeof(RectTransform);
+							if (flag31)
+							{
+								break;
+							}
+							bool flag32 = (object)typeFromHandle4 == null;
+							num2 = unchecked((nint)null);
+							val4 = (Graphic)(object)typeof(RectTransform);
+							if (!flag32)
+							{
+								nint num11 = (nint)array13;
+								Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v3247 @ rdx_v238 (Il2CppClass<System.Type[]>)+40]");
+								num2 = 0;
+								Canvas[] array14 = Object.FindObjectsByType<Canvas>((FindObjectsSortMode)typeFromHandle4);
+								bool flag33 = array14 == null;
+								val4 = (Graphic)(object)typeFromHandle4;
+								array2 = array3;
+								array4 = array;
+								Type type2 = typeFromHandle4;
+								if (flag33)
+								{
+									Canvas[] array15 = Object.FindObjectsByType<Canvas>((FindObjectsSortMode)type2);
+									throw array15;
+								}
+							}
+							bool flag34 = array13.Length <= 0;
+							array2 = array3;
+							array4 = array;
+							if (!flag34)
+							{
+								array13[0] = typeFromHandle4;
+								Type typeFromHandle5 = Type.GetTypeFromHandle((RuntimeTypeHandle)typeof(CanvasGroup));
+								bool flag35 = (object)typeFromHandle5 == null;
+								num2 = unchecked((nint)null);
+								val4 = (Graphic)(object)typeof(CanvasGroup);
+								if (!flag35)
+								{
+									nint num12 = (nint)array13;
+									Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v3288 @ rdx_v236 (Il2CppClass<System.Type[]>)+40]");
+									num2 = 0;
+									Canvas[] array16 = Object.FindObjectsByType<Canvas>((FindObjectsSortMode)typeFromHandle5);
+									bool flag36 = array16 == null;
+									val4 = (Graphic)(object)typeFromHandle5;
+									array2 = array3;
+									array4 = array;
+									Type type3 = typeFromHandle5;
+									if (flag36)
+									{
+										Canvas[] array17 = Object.FindObjectsByType<Canvas>((FindObjectsSortMode)type3);
+										throw array17;
+									}
+								}
+								bool flag37 = array13.Length <= 1;
+								array2 = array3;
+								array4 = array;
+								if (!flag37)
+								{
+									array13[1] = typeFromHandle5;
+									GameObject val14 = new GameObject("Card", array13);
+									bool flag38 = val14 == null;
+									val8 = (Vector2)0;
+									array3 = array13;
+									num = unchecked((nint)"Card");
+									val = (Graphic)(object)val14;
+									if (flag38)
+									{
+										break;
+									}
+									Transform transform3 = val14.transform;
+									bool flag39 = transform3 == null;
+									val8 = (Vector2)0;
+									array3 = array13;
+									num = (nint)typeof(RectTransform);
+									val = (Graphic)(object)val14;
+									if (flag39)
+									{
+										break;
+									}
+									bool flag40 = (object)((object)transform3).GetType() != typeof(RectTransform);
+									Transform val15 = null;
+									if (!flag40)
+									{
+										val15 = transform3;
+									}
+									bool flag41 = val15 == null;
+									val8 = (Vector2)0;
+									array3 = array13;
+									nint num7 = (nint)typeof(RectTransform);
+									if (flag41)
+									{
+										goto IL_2f87;
+									}
+									val15.SetParent(val9, false);
+									Stretch((RectTransform)(object)val15, (Vector2)num8, (Vector2)num8);
+									CanvasGroup val16 = (cardGroup = val14.GetComponent<CanvasGroup>());
+									bool flag42 = cardGroup == null;
+									num9 = num8;
+									val10 = (Vector2)num8;
+									val8 = (Vector2)0;
+									array3 = (Type[])num8;
+									num = (nint)val16;
+									val = (Graphic)(object)cardGroup;
+									if (flag42)
+									{
+										break;
+									}
+									cardGroup.blocksRaycasts = false;
+									cardGroup.interactable = false;
+									Type[] array18 = new Type[1];
+									Type typeFromHandle6 = Type.GetTypeFromHandle((RuntimeTypeHandle)typeof(RectTransform));
+									bool flag43 = array18 == null;
+									num9 = num8;
+									val10 = (Vector2)num8;
+									val8 = (Vector2)0;
+									array3 = null;
+									num = unchecked((nint)null);
+									val = (Graphic)(object)typeof(RectTransform);
+									if (flag43)
+									{
+										break;
+									}
+									bool flag44 = (object)typeFromHandle6 == null;
+									num2 = unchecked((nint)null);
+									val4 = (Graphic)(object)typeof(RectTransform);
+									if (!flag44)
+									{
+										nint num13 = (nint)array18;
+										Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v3386 @ rdx_v234 (Il2CppClass<System.Type[]>)+40]");
+										num2 = 0;
+										Canvas[] array19 = Object.FindObjectsByType<Canvas>((FindObjectsSortMode)typeFromHandle6);
+										bool flag45 = array19 == null;
+										val4 = (Graphic)(object)typeFromHandle6;
+										num9 = num8;
+										val10 = (Vector2)num8;
+										val8 = (Vector2)0;
+										array2 = null;
+										array4 = (Canvas[])(object)typeFromHandle6;
+										Type type4 = typeFromHandle6;
+										if (flag45)
+										{
+											Canvas[] array20 = Object.FindObjectsByType<Canvas>((FindObjectsSortMode)type4);
+											throw array20;
+										}
+									}
+									bool flag46 = array18.Length <= 0;
+									num9 = num8;
+									val10 = (Vector2)num8;
+									val8 = (Vector2)0;
+									array2 = null;
+									array4 = (Canvas[])(object)typeFromHandle6;
+									if (!flag46)
+									{
+										array18[0] = typeFromHandle6;
+										GameObject val17 = new GameObject("Content", array18);
+										bool flag47 = val17 == null;
+										num9 = num8;
+										val10 = (Vector2)num8;
+										val8 = (Vector2)0;
+										array3 = array18;
+										num = unchecked((nint)"Content");
+										val = (Graphic)(object)val17;
+										if (flag47)
+										{
+											break;
+										}
+										RectTransform val18 = (cardContent = val17.GetComponent<RectTransform>());
+										bool flag48 = cardContent == null;
+										num9 = num8;
+										val10 = (Vector2)num8;
+										val8 = (Vector2)0;
+										array3 = array18;
+										num = (nint)val18;
+										val = (Graphic)(object)cardContent;
+										if (flag48)
+										{
+											break;
+										}
+										((Transform)cardContent).SetParent(val15, false);
+										Stretch(cardContent, (Vector2)num8, (Vector2)num8);
+										_ = textColor;
+										Text val19 = NewText("Title", (Transform)(object)cardContent, (Vector2)num8, val20, size, color2, alignment);
+										cardTitle = val19;
+										_ = subTextColor;
+										Text val21 = NewText("Sub", (Transform)(object)cardContent, (Vector2)num8, val20, size, color2, alignment);
+										cardSub = val21;
+										RectTransform val22 = NewRow("Links", (Transform)(object)cardContent, (Vector2)num8, (Vector2)num8, (float)val20);
+										linkRow = val22;
+										Type[] array21 = new Type[2];
+										Type typeFromHandle7 = Type.GetTypeFromHandle((RuntimeTypeHandle)typeof(RectTransform));
+										bool flag49 = array21 == null;
+										num14 = 0.33f;
+										num9 = num8;
+										val10 = (Vector2)num8;
+										val8 = (Vector2)num8;
+										array3 = (Type[])num8;
+										num = unchecked((nint)null);
+										val = (Graphic)(object)typeof(RectTransform);
+										if (flag49)
+										{
+											break;
+										}
+										bool flag50 = (object)typeFromHandle7 == null;
+										num2 = unchecked((nint)null);
+										val4 = (Graphic)(object)typeof(RectTransform);
+										if (!flag50)
+										{
+											nint num15 = (nint)array21;
+											Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v3547 @ rdx_v232 (Il2CppClass<System.Type[]>)+40]");
+											num2 = 0;
+											Canvas[] array22 = Object.FindObjectsByType<Canvas>((FindObjectsSortMode)typeFromHandle7);
+											bool flag51 = array22 == null;
+											val4 = (Graphic)(object)typeFromHandle7;
+											num14 = 0.33f;
+											num9 = num8;
+											val10 = (Vector2)num8;
+											val8 = (Vector2)num8;
+											array2 = (Type[])num8;
+											array4 = (Canvas[])(object)val17;
+											Type type5 = typeFromHandle7;
+											if (flag51)
+											{
+												Canvas[] array23 = Object.FindObjectsByType<Canvas>((FindObjectsSortMode)type5);
+												throw array23;
+											}
+										}
+										bool flag52 = array21.Length <= 0;
+										num14 = 0.33f;
+										num9 = num8;
+										val10 = (Vector2)num8;
+										val8 = (Vector2)num8;
+										array2 = (Type[])num8;
+										array4 = (Canvas[])(object)val17;
+										if (!flag52)
+										{
+											array21[0] = typeFromHandle7;
+											Type typeFromHandle8 = Type.GetTypeFromHandle((RuntimeTypeHandle)typeof(CanvasGroup));
+											bool flag53 = (object)typeFromHandle8 == null;
+											num2 = unchecked((nint)null);
+											val4 = (Graphic)(object)typeof(CanvasGroup);
+											if (!flag53)
+											{
+												nint num16 = (nint)array21;
+												Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v3575 @ rdx_v230 (Il2CppClass<System.Type[]>)+40]");
+												num2 = 0;
+												Canvas[] array24 = Object.FindObjectsByType<Canvas>((FindObjectsSortMode)typeFromHandle8);
+												bool flag54 = array24 == null;
+												val4 = (Graphic)(object)typeFromHandle8;
+												num14 = 0.33f;
+												num9 = num8;
+												val10 = (Vector2)num8;
+												val8 = (Vector2)num8;
+												array2 = (Type[])num8;
+												array4 = (Canvas[])(object)val17;
+												Type type6 = typeFromHandle8;
+												if (flag54)
+												{
+													Canvas[] array25 = Object.FindObjectsByType<Canvas>((FindObjectsSortMode)type6);
+													throw array25;
+												}
+											}
+											bool flag55 = array21.Length <= 1;
+											num14 = 0.33f;
+											num9 = num8;
+											val10 = (Vector2)num8;
+											val8 = (Vector2)num8;
+											array2 = (Type[])num8;
+											array4 = (Canvas[])(object)val17;
+											if (!flag55)
+											{
+												array21[1] = typeFromHandle8;
+												GameObject val23 = new GameObject("Chapter", array21);
+												bool flag56 = val23 == null;
+												num14 = 0.33f;
+												num9 = num8;
+												val10 = (Vector2)num8;
+												val8 = (Vector2)0;
+												array3 = array21;
+												num = unchecked((nint)"Chapter");
+												val = (Graphic)(object)val23;
+												if (flag56)
+												{
+													break;
+												}
+												Transform transform4 = val23.transform;
+												bool flag57 = transform4 == null;
+												num14 = 0.33f;
+												num9 = num8;
+												val10 = (Vector2)num8;
+												val8 = (Vector2)0;
+												array3 = array21;
+												num = (nint)typeof(RectTransform);
+												val = (Graphic)(object)val23;
+												if (flag57)
+												{
+													break;
+												}
+												bool flag58 = (object)((object)transform4).GetType() != typeof(RectTransform);
+												Transform val24 = null;
+												if (!flag58)
+												{
+													val24 = transform4;
+												}
+												bool flag59 = val24 == null;
+												num14 = 0.33f;
+												num9 = num8;
+												val10 = (Vector2)num8;
+												val8 = (Vector2)0;
+												array3 = array21;
+												num7 = (nint)typeof(RectTransform);
+												if (flag59)
+												{
+													goto IL_3016;
+												}
+												val24.SetParent(val9, false);
+												Stretch((RectTransform)(object)val24, (Vector2)num8, (Vector2)num8);
+												CanvasGroup val25 = (chapterGroup = val23.GetComponent<CanvasGroup>());
+												array4 = (Canvas[])(object)chapterGroup;
+												bool flag60 = chapterGroup == null;
+												num14 = 0.33f;
+												num9 = num8;
+												val10 = (Vector2)num8;
+												val8 = (Vector2)0;
+												array3 = (Type[])num8;
+												num = (nint)val25;
+												val = (Graphic)(object)chapterGroup;
+												if (flag60)
+												{
+													break;
+												}
+												chapterGroup.blocksRaycasts = false;
+												chapterGroup.interactable = false;
+												_ = chapterColor;
+												Text val26 = NewText("Label", val24, (Vector2)num8, val20, size, color2, alignment);
+												chapterLabel = val26;
+												_ = chapterColor;
+												Image val27 = (chapterLine = NewImage("ChapterLine", val9, (Vector2)num8, (Vector2)num8, (Color)val20));
+												val = (Graphic)(object)chapterLine;
+												bool flag61 = chapterLine == null;
+												num14 = 0.585f;
+												num9 = num8;
+												val10 = (Vector2)num8;
+												val8 = (Vector2)num8;
+												array3 = (Type[])num8;
+												num = (nint)val27;
+												if (flag61)
+												{
+													break;
+												}
+												RectTransform rectTransform = ((Graphic)chapterLine).rectTransform;
+												bool flag62 = rectTransform == null;
+												num14 = 0.585f;
+												num9 = 3f;
+												val10 = (Vector2)num8;
+												val8 = (Vector2)num8;
+												array3 = (Type[])num8;
+												num = unchecked((nint)null);
+												if (flag62)
+												{
+													break;
+												}
+												rectTransform.sizeDelta = (Vector2)num8;
+												bool flag63 = chapterLine == null;
+												num14 = 0.585f;
+												num9 = 3f;
+												val10 = (Vector2)num8;
+												val8 = (Vector2)num8;
+												array3 = null;
+												num = (nint)num8;
+												val = (Graphic)(object)chapterLine;
+												if (flag63)
+												{
+													break;
+												}
+												GameObject gameObject3 = ((Component)chapterLine).gameObject;
+												bool flag64 = gameObject3 == null;
+												num14 = 0.585f;
+												num9 = 3f;
+												val10 = (Vector2)num8;
+												val8 = (Vector2)num8;
+												array3 = null;
+												num = unchecked((nint)null);
+												val = (Graphic)(object)chapterLine;
+												if (flag64)
+												{
+													break;
+												}
+												gameObject3.SetActive(false);
+												_ = textColor;
+												Text val28 = NewText("Title", val24, (Vector2)num8, val20, size, color2, alignment);
+												chapterName = val28;
+												val23.SetActive(false);
+												Type[] array26 = new Type[2];
+												Type typeFromHandle9 = Type.GetTypeFromHandle((RuntimeTypeHandle)typeof(RectTransform));
+												bool flag65 = array26 == null;
+												num14 = 0.42f;
+												num9 = num8;
+												val10 = (Vector2)num8;
+												val8 = (Vector2)num8;
+												array3 = null;
+												num = unchecked((nint)null);
+												val = (Graphic)(object)typeof(RectTransform);
+												if (flag65)
+												{
+													break;
+												}
+												bool flag66 = (object)typeFromHandle9 == null;
+												num2 = unchecked((nint)null);
+												val4 = (Graphic)(object)typeof(RectTransform);
+												if (!flag66)
+												{
+													nint num17 = (nint)array26;
+													Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v3734 @ rdx_v228 (Il2CppClass<System.Type[]>)+40]");
+													num2 = 0;
+													Canvas[] array27 = Object.FindObjectsByType<Canvas>((FindObjectsSortMode)typeFromHandle9);
+													bool flag67 = array27 == null;
+													val4 = (Graphic)(object)typeFromHandle9;
+													num14 = 0.42f;
+													num9 = num8;
+													val10 = (Vector2)num8;
+													val8 = (Vector2)num8;
+													array2 = null;
+													Type type7 = typeFromHandle9;
+													if (flag67)
+													{
+														Canvas[] array28 = Object.FindObjectsByType<Canvas>((FindObjectsSortMode)type7);
+														throw array28;
+													}
+												}
+												bool flag68 = array26.Length <= 0;
+												num14 = 0.42f;
+												num9 = num8;
+												val10 = (Vector2)num8;
+												val8 = (Vector2)num8;
+												array2 = null;
+												if (!flag68)
+												{
+													array26[0] = typeFromHandle9;
+													Type typeFromHandle10 = Type.GetTypeFromHandle((RuntimeTypeHandle)typeof(CanvasGroup));
+													bool flag69 = (object)typeFromHandle10 == null;
+													num2 = unchecked((nint)null);
+													val4 = (Graphic)(object)typeof(CanvasGroup);
+													if (!flag69)
+													{
+														nint num18 = (nint)array26;
+														Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v3762 @ rdx_v226 (Il2CppClass<System.Type[]>)+40]");
+														num2 = 0;
+														Canvas[] array29 = Object.FindObjectsByType<Canvas>((FindObjectsSortMode)typeFromHandle10);
+														bool flag70 = array29 == null;
+														val4 = (Graphic)(object)typeFromHandle10;
+														num14 = 0.42f;
+														num9 = num8;
+														val10 = (Vector2)num8;
+														val8 = (Vector2)num8;
+														array2 = null;
+														Type type8 = typeFromHandle10;
+														if (flag70)
+														{
+															Canvas[] array30 = Object.FindObjectsByType<Canvas>((FindObjectsSortMode)type8);
+															throw array30;
+														}
+													}
+													bool flag71 = array26.Length <= 1;
+													num14 = 0.42f;
+													num9 = num8;
+													val10 = (Vector2)num8;
+													val8 = (Vector2)num8;
+													array2 = null;
+													if (!flag71)
+													{
+														array26[1] = typeFromHandle10;
+														GameObject val29 = new GameObject("Slide", array26);
+														bool flag72 = val29 == null;
+														num14 = 0.42f;
+														num9 = num8;
+														val10 = (Vector2)num8;
+														val8 = (Vector2)0;
+														array3 = array26;
+														num = unchecked((nint)"Slide");
+														val = (Graphic)(object)val29;
+														if (flag72)
+														{
+															break;
+														}
+														Transform transform5 = val29.transform;
+														bool flag73 = transform5 == null;
+														num14 = 0.42f;
+														num9 = num8;
+														val10 = (Vector2)num8;
+														val8 = (Vector2)0;
+														array3 = array26;
+														num = (nint)typeof(RectTransform);
+														val = (Graphic)(object)val29;
+														if (flag73)
+														{
+															break;
+														}
+														bool flag74 = (object)((object)transform5).GetType() != typeof(RectTransform);
+														val30 = null;
+														if (!flag74)
+														{
+															val30 = transform5;
+														}
+														bool flag75 = val30 == null;
+														num14 = 0.42f;
+														num9 = num8;
+														val10 = (Vector2)num8;
+														val8 = (Vector2)0;
+														array3 = array26;
+														num7 = (nint)typeof(RectTransform);
+														if (flag75)
+														{
+															goto IL_3053;
+														}
+														val30.SetParent(val9, false);
+														Stretch((RectTransform)(object)val30, (Vector2)num8, (Vector2)num8);
+														CanvasGroup val31 = (slideGroup = val29.GetComponent<CanvasGroup>());
+														bool flag76 = slideGroup == null;
+														num14 = 0.42f;
+														num9 = num8;
+														val10 = (Vector2)num8;
+														val8 = (Vector2)0;
+														array3 = (Type[])num8;
+														num = (nint)val31;
+														val = (Graphic)(object)slideGroup;
+														if (flag76)
+														{
+															break;
+														}
+														slideGroup.blocksRaycasts = true;
+														slideGroup.interactable = true;
+														Type[] array31 = new Type[1];
+														Type typeFromHandle11 = Type.GetTypeFromHandle((RuntimeTypeHandle)typeof(RectTransform));
+														bool flag77 = array31 == null;
+														num14 = 0.42f;
+														num9 = num8;
+														val10 = (Vector2)num8;
+														val8 = (Vector2)0;
+														array3 = null;
+														num = unchecked((nint)null);
+														val = (Graphic)(object)typeof(RectTransform);
+														if (flag77)
+														{
+															break;
+														}
+														bool flag78 = (object)typeFromHandle11 == null;
+														num2 = unchecked((nint)null);
+														val4 = (Graphic)(object)typeof(RectTransform);
+														if (!flag78)
+														{
+															nint num19 = (nint)array31;
+															Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v3860 @ rdx_v224 (Il2CppClass<System.Type[]>)+40]");
+															num2 = 0;
+															Canvas[] array32 = Object.FindObjectsByType<Canvas>((FindObjectsSortMode)typeFromHandle11);
+															bool flag79 = array32 == null;
+															val4 = (Graphic)(object)typeFromHandle11;
+															num14 = 0.42f;
+															num9 = num8;
+															val10 = (Vector2)num8;
+															val8 = (Vector2)0;
+															array2 = null;
+															array4 = (Canvas[])(object)typeFromHandle11;
+															Type type9 = typeFromHandle11;
+															if (flag79)
+															{
+																Canvas[] array33 = Object.FindObjectsByType<Canvas>((FindObjectsSortMode)type9);
+																throw array33;
+															}
+														}
+														bool flag80 = array31.Length <= 0;
+														num14 = 0.42f;
+														num9 = num8;
+														val10 = (Vector2)num8;
+														val8 = (Vector2)0;
+														array2 = null;
+														array4 = (Canvas[])(object)typeFromHandle11;
+														if (!flag80)
+														{
+															array31[0] = typeFromHandle11;
+															GameObject val32 = new GameObject("CaptureArea", array31);
+															bool flag81 = val32 == null;
+															num14 = 0.42f;
+															num9 = num8;
+															val10 = (Vector2)num8;
+															val8 = (Vector2)0;
+															array3 = array31;
+															num = unchecked((nint)"CaptureArea");
+															val = (Graphic)(object)val32;
+															if (flag81)
+															{
+																break;
+															}
+															Transform transform6 = val32.transform;
+															bool flag82 = transform6 == null;
+															num14 = 0.42f;
+															num9 = num8;
+															val10 = (Vector2)num8;
+															val8 = (Vector2)0;
+															array3 = array31;
+															num = (nint)typeof(RectTransform);
+															val = (Graphic)(object)val32;
+															if (flag82)
+															{
+																break;
+															}
+															bool flag83 = (object)((object)transform6).GetType() != typeof(RectTransform);
+															Transform val33 = null;
+															if (!flag83)
+															{
+																val33 = transform6;
+															}
+															bool flag84 = val33 == null;
+															num14 = 0.42f;
+															num9 = num8;
+															val10 = (Vector2)num8;
+															val8 = (Vector2)0;
+															array3 = array31;
+															num7 = (nint)typeof(RectTransform);
+															if (flag84)
+															{
+																goto IL_3090;
+															}
+															val33.SetParent(val30, false);
+															Stretch((RectTransform)(object)val33, (Vector2)num8, (Vector2)num8);
+															_ = frameColor;
+															Image val34 = NewImage("Frame", val33, (Vector2)num8, (Vector2)num8, (Color)val20);
+															RoundedSprite.Apply(val34, 8f);
+															bool flag85 = val34 == null;
+															num14 = 0.245f;
+															num9 = 8f;
+															val10 = (Vector2)num8;
+															val8 = (Vector2)0;
+															array3 = null;
+															num = (nint)val33;
+															val = (Graphic)(object)val34;
+															if (flag85)
+															{
+																break;
+															}
+															GameObject gameObject4 = ((Component)val34).gameObject;
+															bool flag86 = gameObject4 == null;
+															num14 = 0.245f;
+															num9 = 8f;
+															val10 = (Vector2)num8;
+															val8 = (Vector2)0;
+															array3 = null;
+															num = unchecked((nint)null);
+															val = (Graphic)(object)val34;
+															if (flag86)
+															{
+																break;
+															}
+															AspectRatioFitter val35 = gameObject4.AddComponent<AspectRatioFitter>();
+															bool flag87 = val35 == null;
+															num14 = 0.245f;
+															num9 = 8f;
+															val10 = (Vector2)num8;
+															val8 = (Vector2)0;
+															array3 = null;
+															num = 0;
+															val = (Graphic)(object)gameObject4;
+															if (flag87)
+															{
+																break;
+															}
+															val35.aspectMode = (AspectMode)3;
+															val35.aspectRatio = 1.7777778f;
+															Type[] array34 = new Type[3];
+															Type typeFromHandle12 = Type.GetTypeFromHandle((RuntimeTypeHandle)typeof(RectTransform));
+															bool flag88 = array34 == null;
+															num14 = 0.245f;
+															num9 = 1.7777778f;
+															val10 = (Vector2)num8;
+															val8 = (Vector2)0;
+															array3 = null;
+															num = unchecked((nint)null);
+															val = (Graphic)(object)typeof(RectTransform);
+															if (flag88)
+															{
+																break;
+															}
+															bool flag89 = (object)typeFromHandle12 == null;
+															num2 = unchecked((nint)null);
+															val4 = (Graphic)(object)typeof(RectTransform);
+															if (!flag89)
+															{
+																nint num20 = (nint)array34;
+																Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v3977 @ rdx_v222 (Il2CppClass<System.Type[]>)+40]");
+																num2 = 0;
+																Canvas[] array35 = Object.FindObjectsByType<Canvas>((FindObjectsSortMode)typeFromHandle12);
+																bool flag90 = array35 == null;
+																val4 = (Graphic)(object)typeFromHandle12;
+																num14 = 0.245f;
+																num9 = 1.7777778f;
+																val10 = (Vector2)num8;
+																val8 = (Vector2)0;
+																array2 = null;
+																array4 = (Canvas[])(object)val34;
+																Type type10 = typeFromHandle12;
+																if (flag90)
+																{
+																	Canvas[] array36 = Object.FindObjectsByType<Canvas>((FindObjectsSortMode)type10);
+																	throw array36;
+																}
+															}
+															bool flag91 = array34.Length <= 0;
+															num14 = 0.245f;
+															num9 = 1.7777778f;
+															val10 = (Vector2)num8;
+															val8 = (Vector2)0;
+															array2 = null;
+															array4 = (Canvas[])(object)val34;
+															if (!flag91)
+															{
+																array34[0] = typeFromHandle12;
+																Type typeFromHandle13 = Type.GetTypeFromHandle((RuntimeTypeHandle)typeof(RectMask2D));
+																bool flag92 = (object)typeFromHandle13 == null;
+																num2 = unchecked((nint)null);
+																val4 = (Graphic)(object)typeof(RectMask2D);
+																if (!flag92)
+																{
+																	nint num21 = (nint)array34;
+																	Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v4005 @ rdx_v220 (Il2CppClass<System.Type[]>)+40]");
+																	num2 = 0;
+																	Canvas[] array37 = Object.FindObjectsByType<Canvas>((FindObjectsSortMode)typeFromHandle13);
+																	bool flag93 = array37 == null;
+																	val4 = (Graphic)(object)typeFromHandle13;
+																	num14 = 0.245f;
+																	num9 = 1.7777778f;
+																	val10 = (Vector2)num8;
+																	val8 = (Vector2)0;
+																	array2 = null;
+																	array4 = (Canvas[])(object)val34;
+																	Type type11 = typeFromHandle13;
+																	if (flag93)
+																	{
+																		Canvas[] array38 = Object.FindObjectsByType<Canvas>((FindObjectsSortMode)type11);
+																		throw array38;
+																	}
+																}
+																bool flag94 = array34.Length <= 1;
+																num14 = 0.245f;
+																num9 = 1.7777778f;
+																val10 = (Vector2)num8;
+																val8 = (Vector2)0;
+																array2 = null;
+																array4 = (Canvas[])(object)val34;
+																if (!flag94)
+																{
+																	array34[1] = typeFromHandle13;
+																	Type typeFromHandle14 = Type.GetTypeFromHandle((RuntimeTypeHandle)typeof(Image));
+																	bool flag95 = (object)typeFromHandle14 == null;
+																	num2 = unchecked((nint)null);
+																	val4 = (Graphic)(object)typeof(Image);
+																	if (!flag95)
+																	{
+																		nint num22 = (nint)array34;
+																		Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v4033 @ rdx_v218 (Il2CppClass<System.Type[]>)+40]");
+																		num2 = 0;
+																		Canvas[] array39 = Object.FindObjectsByType<Canvas>((FindObjectsSortMode)typeFromHandle14);
+																		bool flag96 = array39 == null;
+																		val4 = (Graphic)(object)typeFromHandle14;
+																		num14 = 0.245f;
+																		num9 = 1.7777778f;
+																		val10 = (Vector2)num8;
+																		val8 = (Vector2)0;
+																		array2 = null;
+																		array4 = (Canvas[])(object)val34;
+																		Type type12 = typeFromHandle14;
+																		if (flag96)
+																		{
+																			Canvas[] array40 = Object.FindObjectsByType<Canvas>((FindObjectsSortMode)type12);
+																			throw array40;
+																		}
+																	}
+																	bool flag97 = array34.Length <= 2;
+																	num14 = 0.245f;
+																	num9 = 1.7777778f;
+																	val10 = (Vector2)num8;
+																	val8 = (Vector2)0;
+																	array2 = null;
+																	array4 = (Canvas[])(object)val34;
+																	if (!flag97)
+																	{
+																		array34[2] = typeFromHandle14;
+																		GameObject val36 = new GameObject("View", array34);
+																		bool flag98 = val36 == null;
+																		num14 = 0.245f;
+																		num9 = 1.7777778f;
+																		val10 = (Vector2)num8;
+																		val8 = (Vector2)0;
+																		array3 = array34;
+																		num = unchecked((nint)"View");
+																		val = (Graphic)(object)val36;
+																		if (flag98)
+																		{
+																			break;
+																		}
+																		Transform transform7 = val36.transform;
+																		bool flag99 = transform7 == null;
+																		num14 = 0.245f;
+																		num9 = 1.7777778f;
+																		val10 = (Vector2)num8;
+																		val8 = (Vector2)0;
+																		array2 = array34;
+																		array4 = (Canvas[])(object)val34;
+																		if (!flag99)
+																		{
+																			bool flag100 = (object)((object)transform7).GetType() != typeof(RectTransform);
+																			val37 = null;
+																			if (!flag100)
+																			{
+																				val37 = transform7;
+																			}
+																			bool flag101 = val37 == null;
+																			num14 = 0.245f;
+																			num9 = 1.7777778f;
+																			val10 = (Vector2)num8;
+																			val8 = (Vector2)0;
+																			array3 = array34;
+																			num7 = (nint)typeof(RectTransform);
+																			if (!flag101)
+																			{
+																				RectTransform rectTransform2 = ((Graphic)val34).rectTransform;
+																				val37.SetParent((Transform)(object)rectTransform2, false);
+																				Stretch((RectTransform)(object)val37, (Vector2)num8, (Vector2)num8);
+																				((RectTransform)val37).offsetMin = (Vector2)num8;
+																				((RectTransform)val37).offsetMax = (Vector2)num8;
+																				Image component4 = val36.GetComponent<Image>();
+																				bool flag102 = component4 == null;
+																				num14 = 0.245f;
+																				num9 = -4f;
+																				val10 = (Vector2)num8;
+																				val8 = (Vector2)0;
+																				array3 = null;
+																				num = 0;
+																				val = (Graphic)(object)val36;
+																				if (flag102)
+																				{
+																					break;
+																				}
+																				nint num23 = (nint)component4;
+																				Color color3 = backgroundColor;
+																				Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [181F44AA0]");
+																				val10 = (Vector2)0;
+																				Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [181F44AA0]");
+																				_ = 0;
+																				Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v4133 @ r8_v76 (Il2CppClass<UnityEngine.UI.Image>)+2A8]");
+																				val8 = (Vector2)0;
+																				Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v4133 @ r8_v76 (Il2CppClass<UnityEngine.UI.Image>)+2B0]");
+																				array3 = (Type[])0;
+																				((Graphic)component4).color = color3;
+																				array41 = (Canvas[])(object)new Type[1];
+																				Type typeFromHandle15 = Type.GetTypeFromHandle((RuntimeTypeHandle)typeof(RectTransform));
+																				bool flag103 = array41 == null;
+																				num14 = 0.245f;
+																				num9 = -4f;
+																				num = unchecked((nint)null);
+																				val = (Graphic)(object)typeof(RectTransform);
+																				if (flag103)
+																				{
+																					break;
+																				}
+																				bool flag104 = (object)typeFromHandle15 == null;
+																				num2 = unchecked((nint)null);
+																				val4 = (Graphic)(object)typeof(RectTransform);
+																				if (!flag104)
+																				{
+																					nint num24 = (nint)array41;
+																					Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v4150 @ rdx_v216 (Il2CppClass<UnityEngine.Canvas[]>)+40]");
+																					num2 = 0;
+																					Canvas[] array42 = Object.FindObjectsByType<Canvas>((FindObjectsSortMode)typeFromHandle15);
+																					bool flag105 = array42 == null;
+																					val4 = (Graphic)(object)typeFromHandle15;
+																					num14 = 0.245f;
+																					num9 = -4f;
+																					Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v4150 @ rdx_v216 (Il2CppClass<UnityEngine.Canvas[]>)+40]");
+																					num = 0;
+																					val = (Graphic)(object)typeFromHandle15;
+																					if (flag105)
+																					{
+																						Canvas[] array43 = Object.FindObjectsByType<Canvas>((FindObjectsSortMode)val);
+																						throw array43;
+																					}
+																				}
+																				bool flag106 = array41.Length <= 0;
+																				num14 = 0.245f;
+																				num9 = -4f;
+																				array2 = array3;
+																				array4 = array41;
+																				if (flag106)
+																				{
+																					goto IL_29e4;
+																				}
+																				array41[0] = (Canvas)(object)typeFromHandle15;
+																				GameObject val38 = new GameObject("Zoom", (Type[])(object)array41);
+																				bool flag107 = val38 == null;
+																				num14 = 0.245f;
+																				num9 = -4f;
+																				val8 = (Vector2)0;
+																				array3 = (Type[])(object)array41;
+																				num = unchecked((nint)"Zoom");
+																				val = (Graphic)(object)val38;
+																				if (flag107)
+																				{
+																					break;
+																				}
+																				Transform transform8 = val38.transform;
+																				if (transform8 == null)
+																				{
+																					zoomRoot = null;
+																					num = unchecked((nint)null);
+																					goto IL_260e;
+																				}
+																				bool flag108 = (object)((object)transform8).GetType() != typeof(RectTransform);
+																				Transform val39 = null;
+																				if (!flag108)
+																				{
+																					val39 = transform8;
+																				}
+																				bool flag109 = val39 == null;
+																				num14 = 0.245f;
+																				num9 = -4f;
+																				val8 = (Vector2)0;
+																				array3 = (Type[])(object)array41;
+																				num7 = (nint)typeof(RectTransform);
+																				if (!flag109)
+																				{
+																					zoomRoot = (RectTransform)(object)val39;
+																					bool flag110 = (object)((object)transform8).GetType() != typeof(RectTransform);
+																					num = unchecked((nint)null);
+																					if (!flag110)
+																					{
+																						num = (nint)transform8;
+																					}
+																					bool flag111 = num == 0;
+																					num14 = 0.245f;
+																					num9 = -4f;
+																					val8 = (Vector2)0;
+																					array3 = (Type[])(object)array41;
+																					nint num25 = (nint)typeof(RectTransform);
+																					if (!flag111)
+																					{
+																						goto IL_260e;
+																					}
+																					Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032B9E0");
+																					num7 = num25;
+																				}
+																				Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032B9E0");
+																			}
+																			Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032B9E0");
+																			goto IL_3090;
+																		}
+																		RectTransform rectTransform3 = ((Graphic)array4).rectTransform;
+																		array3 = array2;
+																		num = unchecked((nint)null);
+																		val = (Graphic)(object)array4;
+																		break;
+																	}
+																}
+															}
+														}
+													}
+												}
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+				goto IL_29e4;
+				IL_023f:
+				val2 = (Transform)(object)(val2 + 1);
+				val3 = val2;
+				continue;
+				IL_2f87:
+				Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032B9E0");
+				goto IL_2f12;
+				IL_260e:
+				bool flag112 = zoomRoot == null;
+				num14 = 0.245f;
+				num9 = -4f;
+				val8 = (Vector2)0;
+				array3 = (Type[])(object)array41;
+				val = (Graphic)(object)zoomRoot;
+				if (flag112)
+				{
+					break;
+				}
+				((Transform)zoomRoot).SetParent(val37, false);
+				Stretch(zoomRoot, (Vector2)num8, (Vector2)num8);
+				Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [181F44CC0]");
+				_ = 0;
+				Image val40 = NewImage("Capture", (Transform)(object)zoomRoot, (Vector2)num8, (Vector2)num8, (Color)val20);
+				slideImage = val40;
+				Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [181F44CC0]");
+				_ = 0;
+				Image val41 = (slideImageNext = NewImage("CaptureNext", (Transform)(object)zoomRoot, (Vector2)num8, (Vector2)num8, (Color)val20));
+				bool flag113 = slideImageNext == null;
+				num14 = 0.245f;
+				num9 = num8;
+				val10 = (Vector2)num8;
+				val8 = (Vector2)num8;
+				array3 = (Type[])num8;
+				num = (nint)val41;
+				val = (Graphic)(object)slideImageNext;
+				if (flag113)
+				{
+					break;
+				}
+				GameObject gameObject5 = ((Component)slideImageNext).gameObject;
+				bool flag114 = gameObject5 == null;
+				num14 = 0.245f;
+				num9 = num8;
+				val10 = (Vector2)num8;
+				val8 = (Vector2)num8;
+				array3 = (Type[])num8;
+				num = unchecked((nint)null);
+				val = (Graphic)(object)slideImageNext;
+				if (flag114)
+				{
+					break;
+				}
+				gameObject5.SetActive(false);
+				_ = sColor;
+				Image val42 = (slideAccent = NewImage("Accent", val30, (Vector2)num8, (Vector2)num8, (Color)val20));
+				val = (Graphic)(object)slideAccent;
+				bool flag115 = slideAccent == null;
+				num14 = 0.165f;
+				num9 = num8;
+				val10 = (Vector2)num8;
+				val8 = (Vector2)num8;
+				array3 = (Type[])num8;
+				num = (nint)val42;
+				if (flag115)
+				{
+					break;
+				}
+				RectTransform rectTransform4 = ((Graphic)slideAccent).rectTransform;
+				bool flag116 = rectTransform4 == null;
+				num14 = 0.165f;
+				num9 = num8;
+				val10 = (Vector2)num8;
+				val8 = (Vector2)num8;
+				array3 = (Type[])num8;
+				num = unchecked((nint)null);
+				if (flag116)
+				{
+					break;
+				}
+				rectTransform4.pivot = (Vector2)num8;
+				val = (Graphic)(object)slideAccent;
+				bool flag117 = slideAccent == null;
+				num14 = 0.165f;
+				num9 = num8;
+				val10 = (Vector2)num8;
+				val8 = (Vector2)num8;
+				array3 = null;
+				num = (nint)num8;
+				if (flag117)
+				{
+					break;
+				}
+				RectTransform rectTransform5 = ((Graphic)slideAccent).rectTransform;
+				bool flag118 = rectTransform5 == null;
+				num14 = 0.165f;
+				num9 = num8;
+				val10 = (Vector2)num8;
+				val8 = (Vector2)num8;
+				array3 = null;
+				num = unchecked((nint)null);
+				if (flag118)
+				{
+					break;
+				}
+				rectTransform5.sizeDelta = (Vector2)num8;
+				_ = sColor;
+				Text val43 = (slideTitle = NewText("Title", val30, (Vector2)num8, val20, size, color2, alignment));
+				bool flag119 = slideTitle == null;
+				num14 = 0.165f;
+				num9 = num8;
+				val10 = (Vector2)num8;
+				val8 = (Vector2)num8;
+				array3 = (Type[])(object)val30;
+				num = (nint)val43;
+				val = (Graphic)(object)slideTitle;
+				if (flag119)
+				{
+					break;
+				}
+				slideTitle.fontStyle = (FontStyle)1;
+				_ = textColor;
+				Text val44 = NewText("Caption", val30, (Vector2)num8, val20, size, color2, alignment);
+				slideCaption = val44;
+				RectTransform val45 = NewRow("Dots", val30, (Vector2)num8, (Vector2)num8, (float)val20);
+				dotRow = val45;
+				_ = subTextColor;
+				Text val46 = NewText("ClickHint", val9, (Vector2)num8, val20, size, color2, alignment);
+				clickHint = val46;
+				return;
+				IL_3090:
+				Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032B9E0");
+				goto IL_3053;
+				IL_2f12:
+				Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032B9E0");
+				return;
+				IL_3053:
+				Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032B9E0");
+				goto IL_3016;
+				IL_29e4:
+				throw new IndexOutOfRangeException();
+				IL_3016:
+				Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032B9E0");
+				goto IL_2f87;
+			}
+		}
+		throw new NullReferenceException();
+	}
+
+	private static RectTransform NewRow(string name, Transform parent, Vector2 anchorMin, Vector2 anchorMax, float spacing)
+	{
+		//IL_0014: Expected VT, but got Obj
+		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0033: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004a: Expected VT, but got Obj
+		//IL_007d: Expected I, but got Obj
+		//IL_008d: Expected Obj, but got I
+		//IL_00a6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00aa: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ae: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00be: Expected VT, but got Obj
+		//IL_010f: Expected VT, but got Obj
+		//IL_013d: Expected I, but got Obj
+		//IL_014d: Expected Obj, but got I
+		//IL_0166: Unknown result type (might be due to invalid IL or missing references)
+		//IL_016a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_016e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0172: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01c8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01d1: Expected Obj, but got Unknown
+		//IL_01ea: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01f3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0207: Expected VT, but got Obj
+		//IL_0235: Unknown result type (might be due to invalid IL or missing references)
+		//IL_023e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0258: Expected VT, but got Obj
+		//IL_0402: Unknown result type (might be due to invalid IL or missing references)
+		//IL_040b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_041d: Expected I, but got Obj
+		//IL_02b8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02bc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02e6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02ea: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02f3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02fd: Expected Obj, but got I
+		//IL_0305: Expected VT, but got Obj
+		Type[] array = new Type[2];
+		Type typeFromHandle = Type.GetTypeFromHandle((RuntimeTypeHandle)typeof(RectTransform));
+		bool flag = array == null;
+		Vector2 val = anchorMin;
+		Vector2 val2 = anchorMax;
+		string text = null;
+		RuntimeTypeHandle runtimeTypeHandle = (RuntimeTypeHandle)typeof(RectTransform);
+		if (flag)
+		{
+			goto IL_037a;
+		}
+		if ((object)typeFromHandle != null)
+		{
+			nint num = (nint)array;
+			Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v164 @ rdx_v28 (Il2CppClass<System.Type[]>)+40]");
+			text = (string)0;
+			Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032B9C0");
+			object obj = default;
+			bool flag2 = obj == null;
+			val = anchorMin;
+			val2 = anchorMax;
+			runtimeTypeHandle = (RuntimeTypeHandle)typeFromHandle;
+			if (flag2)
+			{
+				Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032C370");
+				Type type = default;
+				throw type;
+			}
+		}
+		if (array.Length > 0)
+		{
+			array[0] = typeFromHandle;
+			Type typeFromHandle2 = Type.GetTypeFromHandle((RuntimeTypeHandle)typeof(HorizontalLayoutGroup));
+			if ((object)typeFromHandle2 != null)
+			{
+				nint num2 = (nint)array;
+				Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v330 @ rdx_v26 (Il2CppClass<System.Type[]>)+40]");
+				object obj2 = 0;
+				Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032B9C0");
+				object obj3 = default;
+				bool flag3 = obj3 == null;
+				val = anchorMin;
+				val2 = anchorMax;
+				Type type2 = typeFromHandle2;
+				if (flag3)
+				{
+					Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032C370");
+					object obj4 = default;
+					throw obj4;
+				}
+			}
+			if (array.Length > 1)
+			{
+				array[1] = typeFromHandle2;
+				GameObject val3 = new GameObject(name, array);
+				bool flag4 = val3 == null;
+				val = (Vector2)array;
+				val2 = (Vector2)0;
+				text = name;
+				runtimeTypeHandle = (RuntimeTypeHandle)val3;
+				if (!flag4)
+				{
+					Transform transform = val3.transform;
+					bool flag5 = transform == null;
+					val = (Vector2)array;
+					val2 = (Vector2)0;
+					text = (string)(object)typeof(RectTransform);
+					runtimeTypeHandle = (RuntimeTypeHandle)val3;
+					if (!flag5)
+					{
+						bool flag6 = (object)((object)transform).GetType() != typeof(RectTransform);
+						Transform val4 = null;
+						if (!flag6)
+						{
+							val4 = transform;
+						}
+						bool flag7 = val4 == null;
+						val = (Vector2)array;
+						val2 = (Vector2)0;
+						nint num3 = (nint)typeof(RectTransform);
+						if (flag7)
+						{
+							Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032B9E0");
+							goto IL_03bf;
+						}
+						val4.SetParent(parent, false);
+						Stretch((RectTransform)(object)val4, anchorMin, anchorMax);
+						HorizontalLayoutGroup component = val3.GetComponent<HorizontalLayoutGroup>();
+						bool flag8 = component == null;
+						val = anchorMax;
+						val2 = (Vector2)0;
+						text = (string)0;
+						runtimeTypeHandle = (RuntimeTypeHandle)val3;
+						if (!flag8)
+						{
+							float spacing2 = default;
+							((HorizontalOrVerticalLayoutGroup)component).spacing = spacing2;
+							((LayoutGroup)component).childAlignment = (TextAnchor)4;
+							((HorizontalOrVerticalLayoutGroup)component).childControlHeight = true;
+							((HorizontalOrVerticalLayoutGroup)component).childControlWidth = true;
+							((HorizontalOrVerticalLayoutGroup)component).childForceExpandHeight = false;
+							((HorizontalOrVerticalLayoutGroup)component).childForceExpandWidth = false;
+							return (RectTransform)(object)val4;
+						}
+					}
+				}
+				goto IL_037a;
+			}
+		}
+		goto IL_03bf;
+		IL_037a:
+		throw new NullReferenceException();
+		IL_03bf:
+		return (RectTransform)(object)new IndexOutOfRangeException();
+	}
+
+	private Text NewTextButton(Transform parent, string label, int size, Color normal, Color hover, Action onClick)
+	{
+		// ILSpy could not decompile this member: Error decompiling @06000110 DemoShowcase.NewTextButton: Index was outside the bounds of the array.
+		// Please report the exception below,
+		// along with the assembly it came from, at https://github.com/icsharpcode/ILSpy/issues/new
+		// Error decompiling @06000110 DemoShowcase.NewTextButton
+		// in assembly "C:\taming\dll\Assembly-CSharp.dll"
+		//  ---> System.IndexOutOfRangeException: Index was outside the bounds of the array.
+		//    at Internal.Runtime.CompilerHelpers.ThrowHelpers.ThrowIndexOutOfRangeException() + 0x24
+		//    at ICSharpCode.Decompiler.Util.BitSet.get_Item(Int32) + 0x2b
+		//    at ICSharpCode.Decompiler.IL.ILReader.ReadBlock(ILReader.ImportedBlock, CancellationToken) + 0x1e1
+		//    at ICSharpCode.Decompiler.IL.ILReader.ReadInstructions(CancellationToken) + 0xa7
+		//    at ICSharpCode.Decompiler.IL.ILReader.ReadIL(MethodDefinitionHandle, MethodBodyBlock, GenericContext, ILFunctionKind, CancellationToken) + 0x54
+		//    at ICSharpCode.Decompiler.IL.Transforms.DelegateConstruction.TransformDelegateConstruction(ILInstruction, IMethod, ILInstruction, IType) + 0x226
+		//    at ICSharpCode.Decompiler.IL.Transforms.DelegateConstruction.ICSharpCode.Decompiler.IL.Transforms.IILTransform.Run(ILFunction, ILTransformContext) + 0x188
+		//    at ICSharpCode.Decompiler.IL.ILFunction.RunTransforms(IEnumerable`1, ILTransformContext) + 0x75
+		//    at ICSharpCode.Decompiler.CSharp.CSharpDecompiler.DecompileBody(IMethod, EntityDeclaration, DecompileRun, ITypeResolveContext, ExtensionInfo) + 0x3b9
+		// -- continuing with outer exception (ICSharpCode.Decompiler.DecompilerException) --
+		// 
+	}
+
+	private Text NewText(string name, Transform parent, Vector2 anchorMin, Vector2 anchorMax, int size, Color color, TextAnchor alignment)
+	{
+		//IL_0014: Expected VT, but got Obj
+		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0033: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004a: Expected VT, but got Obj
+		//IL_007d: Expected I, but got Obj
+		//IL_008d: Expected Obj, but got I
+		//IL_00ae: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00be: Expected VT, but got Obj
+		//IL_010f: Expected VT, but got Obj
+		//IL_013d: Expected I, but got Obj
+		//IL_014d: Expected Obj, but got I
+		//IL_016e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0172: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01c8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01d1: Expected Obj, but got Unknown
+		//IL_01f3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0207: Expected VT, but got Obj
+		//IL_023e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0258: Expected VT, but got Obj
+		//IL_0421: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0433: Expected I, but got Obj
+		//IL_02b8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02bc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02e6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02ee: Expected Obj, but got Unknown
+		//IL_02f3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02fd: Expected Obj, but got I
+		//IL_0305: Expected VT, but got Obj
+		//IL_0331: Unknown result type (might be due to invalid IL or missing references)
+		Type[] array = new Type[2];
+		Type typeFromHandle = Type.GetTypeFromHandle((RuntimeTypeHandle)typeof(RectTransform));
+		bool flag = array == null;
+		Transform val = parent;
+		Vector2 val2 = anchorMin;
+		string text = null;
+		RuntimeTypeHandle runtimeTypeHandle = (RuntimeTypeHandle)typeof(RectTransform);
+		if (flag)
+		{
+			goto IL_0390;
+		}
+		if ((object)typeFromHandle != null)
+		{
+			nint num = (nint)array;
+			Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v162 @ rdx_v31 (Il2CppClass<System.Type[]>)+40]");
+			text = (string)0;
+			Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032B9C0");
+			object obj = default;
+			bool flag2 = obj == null;
+			val = parent;
+			val2 = anchorMin;
+			runtimeTypeHandle = (RuntimeTypeHandle)typeFromHandle;
+			if (flag2)
+			{
+				Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032C370");
+				Type type = default;
+				throw type;
+			}
+		}
+		if (array.Length > 0)
+		{
+			array[0] = typeFromHandle;
+			Type typeFromHandle2 = Type.GetTypeFromHandle((RuntimeTypeHandle)typeof(Text));
+			if ((object)typeFromHandle2 != null)
+			{
+				nint num2 = (nint)array;
+				Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v329 @ rdx_v29 (Il2CppClass<System.Type[]>)+40]");
+				object obj2 = 0;
+				Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032B9C0");
+				object obj3 = default;
+				bool flag3 = obj3 == null;
+				val = parent;
+				val2 = anchorMin;
+				Type type2 = typeFromHandle2;
+				if (flag3)
+				{
+					Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032C370");
+					object obj4 = default;
+					throw obj4;
+				}
+			}
+			if (array.Length > 1)
+			{
+				array[1] = typeFromHandle2;
+				GameObject val3 = new GameObject(name, array);
+				bool flag4 = val3 == null;
+				val = (Transform)(object)array;
+				val2 = (Vector2)0;
+				text = name;
+				runtimeTypeHandle = (RuntimeTypeHandle)val3;
+				if (!flag4)
+				{
+					Transform transform = val3.transform;
+					bool flag5 = transform == null;
+					val = (Transform)(object)array;
+					val2 = (Vector2)0;
+					text = (string)(object)typeof(RectTransform);
+					runtimeTypeHandle = (RuntimeTypeHandle)val3;
+					if (!flag5)
+					{
+						bool flag6 = (object)((object)transform).GetType() != typeof(RectTransform);
+						Transform val4 = null;
+						if (!flag6)
+						{
+							val4 = transform;
+						}
+						bool flag7 = val4 == null;
+						val = (Transform)(object)array;
+						val2 = (Vector2)0;
+						nint num3 = (nint)typeof(RectTransform);
+						if (flag7)
+						{
+							Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032B9E0");
+							goto IL_03d5;
+						}
+						val4.SetParent(parent, false);
+						Vector2 val5 = default;
+						Stretch((RectTransform)(object)val4, anchorMin, val5);
+						Text component = val3.GetComponent<Text>();
+						bool flag8 = component == null;
+						val = (Transform)val5;
+						val2 = (Vector2)0;
+						text = (string)0;
+						runtimeTypeHandle = (RuntimeTypeHandle)val3;
+						if (!flag8)
+						{
+							component.fontSize = size;
+							object obj5 = default;
+							((Graphic)component).color = color;
+							component.alignment = alignment;
+							component.supportRichText = true;
+							component.horizontalOverflow = (HorizontalWrapMode)0;
+							component.verticalOverflow = (VerticalWrapMode)1;
+							((Graphic)component).raycastTarget = false;
+							SetFont(component);
+							return component;
+						}
+					}
+				}
+				goto IL_0390;
+			}
+		}
+		goto IL_03d5;
+		IL_0390:
+		throw new NullReferenceException();
+		IL_03d5:
+		return (Text)(object)new IndexOutOfRangeException();
+	}
+
+	private static Image NewImage(string name, Transform parent, Vector2 anchorMin, Vector2 anchorMax, Color color)
+	{
+		//IL_0014: Expected VT, but got Obj
+		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0033: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004a: Expected VT, but got Obj
+		//IL_007d: Expected I, but got Obj
+		//IL_008d: Expected Obj, but got I
+		//IL_00a6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00aa: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ae: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00be: Expected VT, but got Obj
+		//IL_010f: Expected VT, but got Obj
+		//IL_013d: Expected I, but got Obj
+		//IL_014d: Expected Obj, but got I
+		//IL_0166: Unknown result type (might be due to invalid IL or missing references)
+		//IL_016a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_016e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0172: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01c8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01d1: Expected Obj, but got Unknown
+		//IL_01ea: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01f3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0207: Expected VT, but got Obj
+		//IL_0235: Unknown result type (might be due to invalid IL or missing references)
+		//IL_023e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0258: Expected VT, but got Obj
+		//IL_03bb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03c4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03d6: Expected I, but got Obj
+		//IL_02b8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02bc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02e6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02ea: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02f3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02fd: Expected Obj, but got I
+		//IL_0305: Expected VT, but got Obj
+		Type[] array = new Type[2];
+		Type typeFromHandle = Type.GetTypeFromHandle((RuntimeTypeHandle)typeof(RectTransform));
+		bool flag = array == null;
+		Vector2 val = anchorMin;
+		Vector2 val2 = anchorMax;
+		string text = null;
+		RuntimeTypeHandle runtimeTypeHandle = (RuntimeTypeHandle)typeof(RectTransform);
+		if (flag)
+		{
+			goto IL_0333;
+		}
+		if ((object)typeFromHandle != null)
+		{
+			nint num = (nint)array;
+			Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v162 @ rdx_v25 (Il2CppClass<System.Type[]>)+40]");
+			text = (string)0;
+			Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032B9C0");
+			object obj = default;
+			bool flag2 = obj == null;
+			val = anchorMin;
+			val2 = anchorMax;
+			runtimeTypeHandle = (RuntimeTypeHandle)typeFromHandle;
+			if (flag2)
+			{
+				Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032C370");
+				Type type = default;
+				throw type;
+			}
+		}
+		if (array.Length > 0)
+		{
+			array[0] = typeFromHandle;
+			Type typeFromHandle2 = Type.GetTypeFromHandle((RuntimeTypeHandle)typeof(Image));
+			if ((object)typeFromHandle2 != null)
+			{
+				nint num2 = (nint)array;
+				Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v329 @ rdx_v23 (Il2CppClass<System.Type[]>)+40]");
+				object obj2 = 0;
+				Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032B9C0");
+				object obj3 = default;
+				bool flag3 = obj3 == null;
+				val = anchorMin;
+				val2 = anchorMax;
+				Type type2 = typeFromHandle2;
+				if (flag3)
+				{
+					Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032C370");
+					object obj4 = default;
+					throw obj4;
+				}
+			}
+			if (array.Length > 1)
+			{
+				array[1] = typeFromHandle2;
+				GameObject val3 = new GameObject(name, array);
+				bool flag4 = val3 == null;
+				val = (Vector2)array;
+				val2 = (Vector2)0;
+				text = name;
+				runtimeTypeHandle = (RuntimeTypeHandle)val3;
+				if (!flag4)
+				{
+					Transform transform = val3.transform;
+					bool flag5 = transform == null;
+					val = (Vector2)array;
+					val2 = (Vector2)0;
+					text = (string)(object)typeof(RectTransform);
+					runtimeTypeHandle = (RuntimeTypeHandle)val3;
+					if (!flag5)
+					{
+						bool flag6 = (object)((object)transform).GetType() != typeof(RectTransform);
+						Transform val4 = null;
+						if (!flag6)
+						{
+							val4 = transform;
+						}
+						bool flag7 = val4 == null;
+						val = (Vector2)array;
+						val2 = (Vector2)0;
+						nint num3 = (nint)typeof(RectTransform);
+						if (flag7)
+						{
+							Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032B9E0");
+							goto IL_0378;
+						}
+						val4.SetParent(parent, false);
+						Stretch((RectTransform)(object)val4, anchorMin, anchorMax);
+						Image component = val3.GetComponent<Image>();
+						bool flag8 = component == null;
+						val = anchorMax;
+						val2 = (Vector2)0;
+						text = (string)0;
+						runtimeTypeHandle = (RuntimeTypeHandle)val3;
+						if (!flag8)
+						{
+							object obj5 = default;
+							((Graphic)component).color = color;
+							((Graphic)component).raycastTarget = false;
+							return component;
+						}
+					}
+				}
+				goto IL_0333;
+			}
+		}
+		goto IL_0378;
+		IL_0333:
+		throw new NullReferenceException();
+		IL_0378:
+		return (Image)(object)new IndexOutOfRangeException();
+	}
+
+	private void SetFont(Text text)
+	{
+		if ((Object)(object)font == (Object)null)
+		{
+			Font builtinResource = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+			font = builtinResource;
+		}
+		text.font = font;
+	}
+
+	private static void Stretch(RectTransform rect, Vector2 anchorMin, Vector2 anchorMax)
+	{
+		//IL_0004: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0011: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003a: Unknown result type (might be due to invalid IL or missing references)
+		rect.anchorMin = anchorMin;
+		rect.anchorMax = anchorMax;
+		Vector2 val = default;
+		rect.offsetMin = val;
+		rect.offsetMax = val;
+	}
+
+	private static Color WithAlpha(Color color, float alpha)
+	{
+		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000d: Unknown result type (might be due to invalid IL or missing references)
+		Color val = default;
+		float r = default;
+		val.r = r;
+		return val;
+	}
+
+	public DemoShowcase()
+	{
+		//IL_095f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0963: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0973: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0977: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0987: Unknown result type (might be due to invalid IL or missing references)
+		//IL_098b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_099b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_099f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_09af: Unknown result type (might be due to invalid IL or missing references)
+		//IL_09b3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_09c3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_09c7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_09f1: Expected I4, but got I8
+		//IL_09f2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_09f6: Unknown result type (might be due to invalid IL or missing references)
+		List<Slide> list = new List<Slide>();
+		Slide slide = new Slide();
+		slide..ctor();
+		slide.titleKey = "ui.demo.s_normal.title";
+		slide.captionKey = "ui.demo.s_normal.caption";
+		int version = list._version + 1;
+		list._version = version;
+		Slide[] items = list._items;
+		if (list._size >= items.Length)
+		{
+			((List<object>)(object)list).AddWithResize((object)slide);
+		}
+		else
+		{
+			int size = list._size + 1;
+			list._size = size;
+			int num = default;
+			items[num] = slide;
+		}
+		Slide slide2 = new Slide
+		{
+			titleKey = "ui.demo.s1.title",
+			captionKey = "ui.demo.s1.caption"
+		};
+		List<Shot> list2 = new List<Shot>();
+		Shot shot = new Shot();
+		Sprite[] images = new Sprite[5];
+		shot.images = images;
+		int version2 = list2._version + 1;
+		list2._version = version2;
+		Shot[] items2 = list2._items;
+		if (list2._size >= items2.Length)
+		{
+			((List<object>)(object)list2).AddWithResize((object)shot);
+		}
+		else
+		{
+			int size2 = list2._size + 1;
+			list2._size = size2;
+			int num2 = default;
+			items2[num2] = shot;
+		}
+		Shot shot2 = new Shot();
+		Sprite[] images2 = new Sprite[5];
+		shot2.images = images2;
+		int version3 = list2._version + 1;
+		list2._version = version3;
+		Shot[] items3 = list2._items;
+		if (list2._size >= items3.Length)
+		{
+			((List<object>)(object)list2).AddWithResize((object)shot2);
+		}
+		else
+		{
+			int size3 = list2._size + 1;
+			list2._size = size3;
+			int num3 = default;
+			items3[num3] = shot2;
+		}
+		slide2.morePoses = list2;
+		int version4 = list._version + 1;
+		list._version = version4;
+		Slide[] items4 = list._items;
+		if (list._size >= items4.Length)
+		{
+			((List<object>)(object)list).AddWithResize((object)slide2);
+		}
+		else
+		{
+			int size4 = list._size + 1;
+			list._size = size4;
+			int num4 = default;
+			items4[num4] = slide2;
+		}
+		sSlides = list;
+		List<Slide> list3 = new List<Slide>();
+		Slide slide3 = new Slide
+		{
+			titleKey = "ui.demo.m_normal.title",
+			captionKey = "ui.demo.m_normal.caption"
+		};
+		int version5 = list3._version + 1;
+		list3._version = version5;
+		Slide[] items5 = list3._items;
+		if (list3._size >= items5.Length)
+		{
+			((List<object>)(object)list3).AddWithResize((object)slide3);
+		}
+		else
+		{
+			int size5 = list3._size + 1;
+			list3._size = size5;
+			int num5 = default;
+			items5[num5] = slide3;
+		}
+		Slide slide4 = new Slide
+		{
+			titleKey = "ui.demo.m1.title",
+			captionKey = "ui.demo.m1.caption"
+		};
+		List<Shot> list4 = new List<Shot>();
+		Shot shot3 = new Shot();
+		Sprite[] images3 = new Sprite[5];
+		shot3.images = images3;
+		int version6 = list4._version + 1;
+		list4._version = version6;
+		Shot[] items6 = list4._items;
+		if (list4._size >= items6.Length)
+		{
+			((List<object>)(object)list4).AddWithResize((object)shot3);
+		}
+		else
+		{
+			int size6 = list4._size + 1;
+			list4._size = size6;
+			int num6 = default;
+			items6[num6] = shot3;
+		}
+		Shot shot4 = new Shot();
+		Sprite[] images4 = new Sprite[5];
+		shot4.images = images4;
+		int version7 = list4._version + 1;
+		list4._version = version7;
+		Shot[] items7 = list4._items;
+		if (list4._size >= items7.Length)
+		{
+			((List<object>)(object)list4).AddWithResize((object)shot4);
+		}
+		else
+		{
+			int size7 = list4._size + 1;
+			list4._size = size7;
+			int num7 = default;
+			items7[num7] = shot4;
+		}
+		slide4.morePoses = list4;
+		int version8 = list3._version + 1;
+		list3._version = version8;
+		Slide[] items8 = list3._items;
+		if (list3._size >= items8.Length)
+		{
+			((List<object>)(object)list3).AddWithResize((object)slide4);
+		}
+		else
+		{
+			int size8 = list3._size + 1;
+			list3._size = size8;
+			int num8 = default;
+			items8[num8] = slide4;
+		}
+		mSlides = list3;
+		List<Link> list5 = new List<Link>();
+		Link link = new Link
+		{
+			label = "Patreon",
+			url = "https://www.patreon.com/c/WMGames/home"
+		};
+		int version9 = list5._version + 1;
+		list5._version = version9;
+		Link[] items9 = list5._items;
+		if (list5._size >= items9.Length)
+		{
+			((List<object>)(object)list5).AddWithResize((object)link);
+		}
+		else
+		{
+			int size9 = list5._size + 1;
+			list5._size = size9;
+			int num9 = default;
+			items9[num9] = link;
+		}
+		Link link2 = new Link
+		{
+			label = "Ci-en",
+			url = "https://ci-en.dlsite.com/creator/16763"
+		};
+		int version10 = list5._version + 1;
+		list5._version = version10;
+		Link[] items10 = list5._items;
+		if (list5._size >= items10.Length)
+		{
+			((List<object>)(object)list5).AddWithResize((object)link2);
+		}
+		else
+		{
+			int size10 = list5._size + 1;
+			list5._size = size10;
+			int num10 = default;
+			items10[num10] = link2;
+		}
+		Link link3 = new Link
+		{
+			label = "X",
+			url = "https://x.com/wrmy_"
+		};
+		int version11 = list5._version + 1;
+		list5._version = version11;
+		Link[] items11 = list5._items;
+		if (list5._size >= items11.Length)
+		{
+			((List<object>)(object)list5).AddWithResize((object)link3);
+		}
+		else
+		{
+			int size11 = list5._size + 1;
+			list5._size = size11;
+			int num11 = default;
+			items11[num11] = link3;
+		}
+		links = list5;
+		titleSceneName = "Scenes/StartMenu";
+		_ = 4278848270L;
+		showOnLoadAfterChoice = true;
+		fadeSeconds = 0.5f;
+		poseSeconds = 3.5f;
+		poseFadeSeconds = 0.8f;
+		_ = 4289647336L;
+		Color val = default;
+		backgroundColor = val;
+		_ = 4292405491L;
+		frameColor = val;
+		_ = 4288063929L;
+		textColor = val;
+		_ = 4284633841L;
+		subTextColor = val;
+		_ = 4291850295L;
+		sColor = val;
+		_ = 4285448934L;
+		mColor = val;
+		chapterHoldSeconds = 2.5f;
+		chapterFadeSeconds = 0.8f;
+		requestedShot = -1;
+		chapterColor = val;
+		((MonoBehaviour)this)..ctor();
+	}
+}
