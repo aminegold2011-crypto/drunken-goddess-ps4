@@ -1,0 +1,927 @@
+{
+  "cooked_boost_flow": {
+    "all_effect_souls_snapshot": {
+      "coin_gained_multiplier": 2.0,
+      "coin_gained_multiplier_bits": 1073741824,
+      "dword_0": 0,
+      "dword_4": 0,
+      "dword_8": 0,
+      "dword_c": 0,
+      "lookups_bits": {
+        "0": 1065353216,
+        "10": 1065353216,
+        "100": 1073741824,
+        "110": 1073741824,
+        "120": 1065353216,
+        "50": 1073741824,
+        "60": 1073741824,
+        "70": 1073741824,
+        "80": 1073741824,
+        "90": 1073741824
+      },
+      "special_drink_rate_bits": {
+        "100": 1073741824,
+        "110": 1073741824,
+        "50": 1073741824,
+        "60": 1073741824,
+        "70": 1073741824,
+        "80": 1073741824,
+        "90": 1073741824
+      }
+    },
+    "boost_only_snapshot": {
+      "coin_gained_multiplier": 1.0,
+      "coin_gained_multiplier_bits": 1065353216,
+      "dword_0": 0,
+      "dword_4": 0,
+      "dword_8": 0,
+      "dword_c": 0,
+      "lookups_bits": {
+        "0": 1065353216,
+        "10": 1065353216,
+        "100": 1073741824,
+        "110": 1073741824,
+        "120": 1065353216,
+        "50": 1073741824,
+        "60": 1073741824,
+        "70": 1073741824,
+        "80": 1073741824,
+        "90": 1073741824
+      },
+      "special_drink_rate_bits": {
+        "100": 1073741824,
+        "110": 1073741824,
+        "50": 1073741824,
+        "60": 1073741824,
+        "70": 1073741824,
+        "80": 1073741824,
+        "90": 1073741824
+      }
+    },
+    "boost_souls": [
+      "DA_Soul_Common_Envy05",
+      "DA_Soul_Common_Gluttony05",
+      "DA_Soul_Common_Greed05",
+      "DA_Soul_Common_Lust05",
+      "DA_Soul_Common_Pride05",
+      "DA_Soul_Common_Sloth05",
+      "DA_Soul_Common_Wrath05"
+    ],
+    "expected_boost_lookup_bits": {
+      "0": 1065353216,
+      "10": 1065353216,
+      "100": 1073741824,
+      "110": 1073741824,
+      "120": 1065353216,
+      "50": 1073741824,
+      "60": 1073741824,
+      "70": 1073741824,
+      "80": 1073741824,
+      "90": 1073741824
+    },
+    "lookup_keys": [
+      0,
+      10,
+      50,
+      60,
+      70,
+      80,
+      90,
+      100,
+      110,
+      120
+    ],
+    "next_round_effect_souls": [
+      "DA_Soul_Common_Blessed01",
+      "DA_Soul_Common_Drunkard01",
+      "DA_Soul_Common_Envy05",
+      "DA_Soul_Common_Gluttony05",
+      "DA_Soul_Common_Greed05",
+      "DA_Soul_Common_Lust05",
+      "DA_Soul_Common_Miser01",
+      "DA_Soul_Common_Pride05",
+      "DA_Soul_Common_Rejection01",
+      "DA_Soul_Common_Sloth05",
+      "DA_Soul_Common_Wrath05"
+    ],
+    "pass": true
+  },
+  "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "generated_by": "tools/rev/p06_agent34_probe.py",
+  "lookup_0x144e2e120": [
+    {
+      "description": "Num==FreeCount==0 returns 1.0f before reading buckets/elements",
+      "emulated_bits": 1065353216,
+      "emulated_float": 1.0,
+      "emulator_matches_expected": true,
+      "expected_bits": 1065353216,
+      "expected_float": 1.0,
+      "id": "empty_map_default",
+      "key_u32": 70,
+      "map": {
+        "bucket_mode": "inline",
+        "buckets": [],
+        "elements": [],
+        "free_count": 0,
+        "hash_size": 0,
+        "num": 0
+      },
+      "model_bits": 1065353216,
+      "model_matches_expected": true,
+      "pass": true
+    },
+    {
+      "description": "Num==FreeCount>0 returns 1.0f even with stale elements/buckets",
+      "emulated_bits": 1065353216,
+      "emulated_float": 1.0,
+      "emulator_matches_expected": true,
+      "expected_bits": 1065353216,
+      "expected_float": 1.0,
+      "id": "all_free_stale_map_default",
+      "key_u32": 70,
+      "map": {
+        "bucket_mode": "external",
+        "buckets": [],
+        "elements": [
+          {
+            "key": 70,
+            "next": -1,
+            "value_bits": 1082130432
+          }
+        ],
+        "free_count": 2,
+        "hash_size": 8,
+        "num": 2
+      },
+      "model_bits": 1065353216,
+      "model_matches_expected": true,
+      "pass": true
+    },
+    {
+      "description": "single entry key 100 returns stored 2.0f",
+      "emulated_bits": 1073741824,
+      "emulated_float": 2.0,
+      "emulator_matches_expected": true,
+      "expected_bits": 1073741824,
+      "expected_float": 2.0,
+      "id": "single_hit_external_bucket",
+      "key_u32": 100,
+      "map": {
+        "bucket_mode": "external",
+        "buckets": [
+          -1,
+          -1,
+          -1,
+          -1,
+          0,
+          -1,
+          -1,
+          -1
+        ],
+        "elements": [
+          {
+            "key": 100,
+            "next": -1,
+            "value_bits": 1073741824
+          }
+        ],
+        "free_count": 0,
+        "hash_size": 8,
+        "num": 1
+      },
+      "model_bits": 1073741824,
+      "model_matches_expected": true,
+      "pass": true
+    },
+    {
+      "description": "bucket maps to key 100; lookup key 101 returns default 1.0f",
+      "emulated_bits": 1065353216,
+      "emulated_float": 1.0,
+      "emulator_matches_expected": true,
+      "expected_bits": 1065353216,
+      "expected_float": 1.0,
+      "id": "single_miss_external_bucket",
+      "key_u32": 101,
+      "map": {
+        "bucket_mode": "external",
+        "buckets": [
+          -1,
+          -1,
+          -1,
+          -1,
+          0,
+          -1,
+          -1,
+          -1
+        ],
+        "elements": [
+          {
+            "key": 100,
+            "next": -1,
+            "value_bits": 1073741824
+          }
+        ],
+        "free_count": 0,
+        "hash_size": 8,
+        "num": 1
+      },
+      "model_bits": 1065353216,
+      "model_matches_expected": true,
+      "pass": true
+    },
+    {
+      "description": "key 13 is bucket head and returns 3.5f",
+      "emulated_bits": 1080033280,
+      "emulated_float": 3.5,
+      "emulator_matches_expected": true,
+      "expected_bits": 1080033280,
+      "expected_float": 3.5,
+      "id": "collision_chain_head_hit",
+      "key_u32": 13,
+      "map": {
+        "bucket_mode": "external",
+        "buckets": [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          1,
+          -1,
+          -1
+        ],
+        "elements": [
+          {
+            "key": 5,
+            "next": -1,
+            "value_bits": 1074790400
+          },
+          {
+            "key": 13,
+            "next": 0,
+            "value_bits": 1080033280
+          }
+        ],
+        "free_count": 0,
+        "hash_size": 8,
+        "num": 2
+      },
+      "model_bits": 1080033280,
+      "model_matches_expected": true,
+      "pass": true
+    },
+    {
+      "description": "key 5 is second in chain via next=0 and returns 2.25f",
+      "emulated_bits": 1074790400,
+      "emulated_float": 2.25,
+      "emulator_matches_expected": true,
+      "expected_bits": 1074790400,
+      "expected_float": 2.25,
+      "id": "collision_chain_tail_hit",
+      "key_u32": 5,
+      "map": {
+        "bucket_mode": "external",
+        "buckets": [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          1,
+          -1,
+          -1
+        ],
+        "elements": [
+          {
+            "key": 5,
+            "next": -1,
+            "value_bits": 1074790400
+          },
+          {
+            "key": 13,
+            "next": 0,
+            "value_bits": 1080033280
+          }
+        ],
+        "free_count": 0,
+        "hash_size": 8,
+        "num": 2
+      },
+      "model_bits": 1074790400,
+      "model_matches_expected": true,
+      "pass": true
+    },
+    {
+      "description": "key 21 hashes to same bucket but is absent in chain -> 1.0f",
+      "emulated_bits": 1065353216,
+      "emulated_float": 1.0,
+      "emulator_matches_expected": true,
+      "expected_bits": 1065353216,
+      "expected_float": 1.0,
+      "id": "collision_chain_miss",
+      "key_u32": 21,
+      "map": {
+        "bucket_mode": "external",
+        "buckets": [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          1,
+          -1,
+          -1
+        ],
+        "elements": [
+          {
+            "key": 5,
+            "next": -1,
+            "value_bits": 1074790400
+          },
+          {
+            "key": 13,
+            "next": 0,
+            "value_bits": 1080033280
+          }
+        ],
+        "free_count": 0,
+        "hash_size": 8,
+        "num": 2
+      },
+      "model_bits": 1065353216,
+      "model_matches_expected": true,
+      "pass": true
+    },
+    {
+      "description": "stored value bits 0xbf800001 are returned bit-exactly",
+      "emulated_bits": 3212836865,
+      "emulated_float": -1.0000001192092896,
+      "emulator_matches_expected": true,
+      "expected_bits": 3212836865,
+      "expected_float": -1.0000001192092896,
+      "id": "exact_float_bits_passthrough",
+      "key_u32": 7,
+      "map": {
+        "bucket_mode": "external",
+        "buckets": [
+          -1,
+          -1,
+          -1,
+          0
+        ],
+        "elements": [
+          {
+            "key": 7,
+            "next": -1,
+            "value_bits": 3212836865
+          }
+        ],
+        "free_count": 0,
+        "hash_size": 4,
+        "num": 1
+      },
+      "model_bits": 3212836865,
+      "model_matches_expected": true,
+      "pass": true
+    },
+    {
+      "description": "bucket ptr null selects inline +0x300 array; key 70 -> 4.0f",
+      "emulated_bits": 1082130432,
+      "emulated_float": 4.0,
+      "emulator_matches_expected": true,
+      "expected_bits": 1082130432,
+      "expected_float": 4.0,
+      "id": "inline_bucket_hit",
+      "key_u32": 70,
+      "map": {
+        "bucket_mode": "inline",
+        "buckets": [
+          0,
+          -1
+        ],
+        "elements": [
+          {
+            "key": 70,
+            "next": -1,
+            "value_bits": 1082130432
+          }
+        ],
+        "free_count": 0,
+        "hash_size": 2,
+        "num": 1
+      },
+      "model_bits": 1082130432,
+      "model_matches_expected": true,
+      "pass": true
+    },
+    {
+      "description": "inline bucket 1 is -1 for key 71 -> default 1.0f",
+      "emulated_bits": 1065353216,
+      "emulated_float": 1.0,
+      "emulator_matches_expected": true,
+      "expected_bits": 1065353216,
+      "expected_float": 1.0,
+      "id": "inline_bucket_miss",
+      "key_u32": 71,
+      "map": {
+        "bucket_mode": "inline",
+        "buckets": [
+          0,
+          -1
+        ],
+        "elements": [
+          {
+            "key": 70,
+            "next": -1,
+            "value_bits": 1082130432
+          }
+        ],
+        "free_count": 0,
+        "hash_size": 2,
+        "num": 1
+      },
+      "model_bits": 1065353216,
+      "model_matches_expected": true,
+      "pass": true
+    },
+    {
+      "description": "key 0 can be stored and found (merge skips ID 0, getter does not)",
+      "emulated_bits": 1077936128,
+      "emulated_float": 3.0,
+      "emulator_matches_expected": true,
+      "expected_bits": 1077936128,
+      "expected_float": 3.0,
+      "id": "key_zero_hit",
+      "key_u32": 0,
+      "map": {
+        "bucket_mode": "external",
+        "buckets": [
+          0,
+          -1,
+          -1,
+          -1
+        ],
+        "elements": [
+          {
+            "key": 0,
+            "next": -1,
+            "value_bits": 1077936128
+          }
+        ],
+        "free_count": 0,
+        "hash_size": 4,
+        "num": 1
+      },
+      "model_bits": 1077936128,
+      "model_matches_expected": true,
+      "pass": true
+    },
+    {
+      "description": "mov r9d,edx zero-extends key; 0xfffffffe & 7 = bucket 6 -> 1.5f",
+      "emulated_bits": 1069547520,
+      "emulated_float": 1.5,
+      "emulator_matches_expected": true,
+      "expected_bits": 1069547520,
+      "expected_float": 1.5,
+      "id": "u32_high_bit_key",
+      "key_u32": 4294967294,
+      "map": {
+        "bucket_mode": "external",
+        "buckets": [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          0,
+          -1
+        ],
+        "elements": [
+          {
+            "key": 4294967294,
+            "next": -1,
+            "value_bits": 1069547520
+          }
+        ],
+        "free_count": 0,
+        "hash_size": 8,
+        "num": 1
+      },
+      "model_bits": 1069547520,
+      "model_matches_expected": true,
+      "pass": true
+    }
+  ],
+  "predicate_0x144e36370": [
+    {
+      "description": "coin 1.0f, dwords 0, draw count 0, boosts empty",
+      "effect": {},
+      "emulated": true,
+      "emulator_matches_expected": true,
+      "expected": true,
+      "id": "default_noop",
+      "model": true,
+      "model_matches_expected": true,
+      "pass": true
+    },
+    {
+      "description": "CoinGainedMultiplier 2.0f is not within 1e-8f of 1.0f",
+      "effect": {
+        "coin_bits": 1073741824
+      },
+      "emulated": false,
+      "emulator_matches_expected": true,
+      "expected": false,
+      "id": "coin_multiplier_2x",
+      "model": false,
+      "model_matches_expected": true,
+      "pass": true
+    },
+    {
+      "description": "next f32 above 1.0f (0x3f800001) fails epsilon check",
+      "effect": {
+        "coin_bits": 1065353217
+      },
+      "emulated": false,
+      "emulator_matches_expected": true,
+      "expected": false,
+      "id": "coin_nextafter_1p0",
+      "model": false,
+      "model_matches_expected": true,
+      "pass": true
+    },
+    {
+      "description": "next f32 below 1.0f (0x3f7fffff) fails epsilon check",
+      "effect": {
+        "coin_bits": 1065353215
+      },
+      "emulated": false,
+      "emulator_matches_expected": true,
+      "expected": false,
+      "id": "coin_prev_1p0",
+      "model": false,
+      "model_matches_expected": true,
+      "pass": true
+    },
+    {
+      "description": "dword +0x04 nonzero -> not default",
+      "effect": {
+        "dword_4": 1
+      },
+      "emulated": false,
+      "emulator_matches_expected": true,
+      "expected": false,
+      "id": "dword4_nonzero",
+      "model": false,
+      "model_matches_expected": true,
+      "pass": true
+    },
+    {
+      "description": "dword +0x08 nonzero -> not default",
+      "effect": {
+        "dword_8": 1
+      },
+      "emulated": false,
+      "emulator_matches_expected": true,
+      "expected": false,
+      "id": "dword8_nonzero",
+      "model": false,
+      "model_matches_expected": true,
+      "pass": true
+    },
+    {
+      "description": "dword +0x0c nonzero -> not default",
+      "effect": {
+        "dword_c": 1
+      },
+      "emulated": false,
+      "emulator_matches_expected": true,
+      "expected": false,
+      "id": "dwordc_nonzero",
+      "model": false,
+      "model_matches_expected": true,
+      "pass": true
+    },
+    {
+      "description": "DrawSkillItemCount 0 -> default",
+      "effect": {
+        "draw_skill_item_count": 0
+      },
+      "emulated": true,
+      "emulator_matches_expected": true,
+      "expected": true,
+      "id": "draw_count_zero_explicit",
+      "model": true,
+      "model_matches_expected": true,
+      "pass": true
+    },
+    {
+      "description": "DrawSkillItemCount 1 -> not default",
+      "effect": {
+        "draw_skill_item_count": 1
+      },
+      "emulated": false,
+      "emulator_matches_expected": true,
+      "expected": false,
+      "id": "draw_count_positive",
+      "model": false,
+      "model_matches_expected": true,
+      "pass": true
+    },
+    {
+      "description": "signed cmp jg: -1 <= 0 passes",
+      "effect": {
+        "draw_skill_item_count": -1
+      },
+      "emulated": true,
+      "emulator_matches_expected": true,
+      "expected": true,
+      "id": "draw_count_negative",
+      "model": true,
+      "model_matches_expected": true,
+      "pass": true
+    },
+    {
+      "description": "SpecialDrinkRateBoosts Num=1 -> not default",
+      "effect": {
+        "boosts": [
+          {
+            "drink_id": 70,
+            "rate_bits": 1073741824
+          }
+        ]
+      },
+      "emulated": false,
+      "emulator_matches_expected": true,
+      "expected": false,
+      "id": "boost_present_rate_2x",
+      "model": false,
+      "model_matches_expected": true,
+      "pass": true
+    },
+    {
+      "description": "predicate checks boost count only; count=1 -> not default even if rate=1.0f",
+      "effect": {
+        "boosts": [
+          {
+            "drink_id": 70,
+            "rate_bits": 1065353216
+          }
+        ]
+      },
+      "emulated": false,
+      "emulator_matches_expected": true,
+      "expected": false,
+      "id": "boost_present_identity_rate",
+      "model": false,
+      "model_matches_expected": true,
+      "pass": true
+    },
+    {
+      "description": "predicate never reads candidate array count at +0x20; still default when count<=0 and boosts empty",
+      "effect": {
+        "draw_candidates_count": 3,
+        "draw_skill_item_count": 0
+      },
+      "emulated": true,
+      "emulator_matches_expected": true,
+      "expected": true,
+      "id": "candidates_count_ignored",
+      "model": true,
+      "model_matches_expected": true,
+      "pass": true
+    }
+  ],
+  "schema": "p06_agent34_u04_vectors_v1",
+  "summary": {
+    "all_passed": true,
+    "cooked_boost_flow_pass": true,
+    "lookup_vectors_passed": 12,
+    "lookup_vectors_total": 12,
+    "predicate_vectors_passed": 13,
+    "predicate_vectors_total": 13,
+    "totals_vectors_passed": 4,
+    "totals_vectors_total": 4
+  },
+  "totals_reset_merge": [
+    {
+      "expected": {
+        "coin_bits": 1065353216,
+        "dword_0": 0,
+        "dword_4": 0,
+        "dword_8": 0,
+        "dword_c": 0,
+        "lookup_bits": {
+          "70": 1065353216
+        },
+        "map_bits": {}
+      },
+      "id": "reset_clears_dirty_totals_and_map",
+      "lookup_keys": [
+        70
+      ],
+      "observed": {
+        "coin_bits": 1065353216,
+        "dword_0": 0,
+        "dword_4": 0,
+        "dword_8": 0,
+        "dword_c": 0,
+        "lookup_bits": {
+          "70": 1065353216
+        },
+        "map_bits": {}
+      },
+      "pass": true,
+      "steps": [
+        {
+          "coin_bits": 1077936128,
+          "dword_0": 11,
+          "dword_4": 22,
+          "dword_8": 33,
+          "dword_c": 44,
+          "map_bits": {
+            "70": 1073741824
+          },
+          "op": "seed_dirty"
+        },
+        {
+          "op": "reset"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "coin_bits": 1073741824,
+        "dword_0": 5,
+        "dword_4": 3,
+        "dword_8": 0,
+        "dword_c": 7,
+        "lookup_bits": {},
+        "map_bits": {}
+      },
+      "id": "merge_scalar_fields_and_coin_multiplier",
+      "lookup_keys": [],
+      "observed": {
+        "coin_bits": 1073741824,
+        "dword_0": 5,
+        "dword_4": 3,
+        "dword_8": 0,
+        "dword_c": 7,
+        "lookup_bits": {},
+        "map_bits": {}
+      },
+      "pass": true,
+      "steps": [
+        {
+          "op": "reset"
+        },
+        {
+          "coin_bits": 1073741824,
+          "dword_4": 3,
+          "dword_8": 5,
+          "dword_c": 7,
+          "op": "merge"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "coin_bits": 1077936128,
+        "dword_0": 7,
+        "dword_4": 5,
+        "dword_8": 0,
+        "dword_c": 9,
+        "lookup_bits": {
+          "100": 1075838976,
+          "50": 1065353216,
+          "70": 1086324736
+        },
+        "map_bits": {
+          "100": 1075838976,
+          "70": 1086324736
+        }
+      },
+      "id": "merge_two_effects_and_boost_stacking",
+      "lookup_keys": [
+        50,
+        70,
+        100
+      ],
+      "observed": {
+        "coin_bits": 1077936128,
+        "dword_0": 7,
+        "dword_4": 5,
+        "dword_8": 0,
+        "dword_c": 9,
+        "lookup_bits": {
+          "100": 1075838976,
+          "50": 1065353216,
+          "70": 1086324736
+        },
+        "map_bits": {
+          "100": 1075838976,
+          "70": 1086324736
+        }
+      },
+      "pass": true,
+      "steps": [
+        {
+          "op": "reset"
+        },
+        {
+          "boosts": [
+            {
+              "drink_id": 70,
+              "rate_bits": 1073741824
+            }
+          ],
+          "coin_bits": 1073741824,
+          "dword_4": 1,
+          "dword_8": 2,
+          "dword_c": 3,
+          "op": "merge"
+        },
+        {
+          "boosts": [
+            {
+              "drink_id": 70,
+              "rate_bits": 1077936128
+            },
+            {
+              "drink_id": 100,
+              "rate_bits": 1075838976
+            }
+          ],
+          "coin_bits": 1069547520,
+          "dword_4": 4,
+          "dword_8": 5,
+          "dword_c": 6,
+          "op": "merge"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "coin_bits": 1065353216,
+        "dword_0": 0,
+        "dword_4": 0,
+        "dword_8": 0,
+        "dword_c": 0,
+        "lookup_bits": {
+          "0": 1065353216,
+          "100": 1073741824,
+          "70": 1065353216
+        },
+        "map_bits": {
+          "100": 1073741824
+        }
+      },
+      "id": "merge_skips_drink_id_zero_and_unresolved",
+      "lookup_keys": [
+        0,
+        70,
+        100
+      ],
+      "observed": {
+        "coin_bits": 1065353216,
+        "dword_0": 0,
+        "dword_4": 0,
+        "dword_8": 0,
+        "dword_c": 0,
+        "lookup_bits": {
+          "0": 1065353216,
+          "100": 1073741824,
+          "70": 1065353216
+        },
+        "map_bits": {
+          "100": 1073741824
+        }
+      },
+      "pass": true,
+      "steps": [
+        {
+          "op": "reset"
+        },
+        {
+          "boosts": [
+            {
+              "drink_id": 0,
+              "rate_bits": 1073741824
+            },
+            {
+              "drink_id": 70,
+              "rate_bits": 1073741824,
+              "resolved": false
+            },
+            {
+              "drink_id": 100,
+              "rate_bits": 1073741824
+            }
+          ],
+          "op": "merge"
+        }
+      ]
+    }
+  ]
+}

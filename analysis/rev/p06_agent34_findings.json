@@ -1,0 +1,2006 @@
+{
+  "console_status": "Host-side analysis only; PS4/Orbis hardware execution is console-PENDING and not claimed.",
+  "cooked_boost_flow": {
+    "all_effect_souls_snapshot": {
+      "coin_gained_multiplier": 2.0,
+      "coin_gained_multiplier_bits": 1073741824,
+      "dword_0": 0,
+      "dword_4": 0,
+      "dword_8": 0,
+      "dword_c": 0,
+      "lookups_bits": {
+        "0": 1065353216,
+        "10": 1065353216,
+        "100": 1073741824,
+        "110": 1073741824,
+        "120": 1065353216,
+        "50": 1073741824,
+        "60": 1073741824,
+        "70": 1073741824,
+        "80": 1073741824,
+        "90": 1073741824
+      },
+      "special_drink_rate_bits": {
+        "100": 1073741824,
+        "110": 1073741824,
+        "50": 1073741824,
+        "60": 1073741824,
+        "70": 1073741824,
+        "80": 1073741824,
+        "90": 1073741824
+      }
+    },
+    "boost_only_snapshot": {
+      "coin_gained_multiplier": 1.0,
+      "coin_gained_multiplier_bits": 1065353216,
+      "dword_0": 0,
+      "dword_4": 0,
+      "dword_8": 0,
+      "dword_c": 0,
+      "lookups_bits": {
+        "0": 1065353216,
+        "10": 1065353216,
+        "100": 1073741824,
+        "110": 1073741824,
+        "120": 1065353216,
+        "50": 1073741824,
+        "60": 1073741824,
+        "70": 1073741824,
+        "80": 1073741824,
+        "90": 1073741824
+      },
+      "special_drink_rate_bits": {
+        "100": 1073741824,
+        "110": 1073741824,
+        "50": 1073741824,
+        "60": 1073741824,
+        "70": 1073741824,
+        "80": 1073741824,
+        "90": 1073741824
+      }
+    },
+    "boost_souls": [
+      "DA_Soul_Common_Envy05",
+      "DA_Soul_Common_Gluttony05",
+      "DA_Soul_Common_Greed05",
+      "DA_Soul_Common_Lust05",
+      "DA_Soul_Common_Pride05",
+      "DA_Soul_Common_Sloth05",
+      "DA_Soul_Common_Wrath05"
+    ],
+    "expected_boost_lookup_bits": {
+      "0": 1065353216,
+      "10": 1065353216,
+      "100": 1073741824,
+      "110": 1073741824,
+      "120": 1065353216,
+      "50": 1073741824,
+      "60": 1073741824,
+      "70": 1073741824,
+      "80": 1073741824,
+      "90": 1073741824
+    },
+    "next_round_effect_souls": [
+      "DA_Soul_Common_Blessed01",
+      "DA_Soul_Common_Drunkard01",
+      "DA_Soul_Common_Envy05",
+      "DA_Soul_Common_Gluttony05",
+      "DA_Soul_Common_Greed05",
+      "DA_Soul_Common_Lust05",
+      "DA_Soul_Common_Miser01",
+      "DA_Soul_Common_Pride05",
+      "DA_Soul_Common_Rejection01",
+      "DA_Soul_Common_Sloth05",
+      "DA_Soul_Common_Wrath05"
+    ],
+    "pass": true
+  },
+  "cooked_cross_check": {
+    "appear_condition": {
+      "allowed_game_levels": {
+        "soul_count": 2,
+        "souls": {
+          "DA_Soul_Special_Gold01": [
+            2
+          ],
+          "DA_Soul_Special_Silver01": [
+            1
+          ]
+        }
+      },
+      "min_game_level": {
+        "soul_count": 7,
+        "souls": {
+          "DA_Soul_Special_Gold01": 2,
+          "DA_Soul_Unique_Courage01": 5,
+          "DA_Soul_Unique_Faith01": 3,
+          "DA_Soul_Unique_Hope01": 2,
+          "DA_Soul_Unique_Justice01": 4,
+          "DA_Soul_Unique_Order01": 5,
+          "DA_Soul_Unique_Prudence01": 4
+        },
+        "value_histogram": {
+          "2": 2,
+          "3": 1,
+          "4": 2,
+          "5": 2
+        }
+      },
+      "property_soul_counts": {
+        "AllowedGameLevels": 2,
+        "MinGameLevel": 7,
+        "RequiredLevelWinCount": 2,
+        "RequiredSoulIDs": 32,
+        "RequiredTipID": 5,
+        "RequiredUnlockedSpecialDrinkCount": 1
+      },
+      "required_level_win_count": {
+        "soul_count": 2,
+        "souls": {
+          "DA_Soul_Special_Gold01": 3,
+          "DA_Soul_Special_Silver01": 3
+        }
+      },
+      "required_soul_ids": {
+        "all_references_resolve_to_known_soul_ids": true,
+        "list_length_histogram": {
+          "1": 32
+        },
+        "reference_count": 32,
+        "soul_count": 32,
+        "souls": {
+          "DA_Soul_Common_Envy05": [
+            "SOULS_UNIQUE_ENVY04"
+          ],
+          "DA_Soul_Common_Gluttony05": [
+            "SOULS_UNIQUE_GLUTTONY04"
+          ],
+          "DA_Soul_Common_Greed05": [
+            "SOULS_UNIQUE_GREED04"
+          ],
+          "DA_Soul_Common_Lust05": [
+            "SOULS_UNIQUE_LUST04"
+          ],
+          "DA_Soul_Common_Pride05": [
+            "SOULS_UNIQUE_PRIDE04"
+          ],
+          "DA_Soul_Common_Sloth05": [
+            "SOULS_UNIQUE_SLOTH04"
+          ],
+          "DA_Soul_Common_Wrath05": [
+            "SOULS_UNIQUE_WRATH04"
+          ],
+          "DA_Soul_Unique_Dareka02": [
+            "SOULS_UNIQUE_DAREKA01"
+          ],
+          "DA_Soul_Unique_Dareka03": [
+            "SOULS_UNIQUE_DAREKA02"
+          ],
+          "DA_Soul_Unique_Envy02": [
+            "SOULS_UNIQUE_ENVY01"
+          ],
+          "DA_Soul_Unique_Envy03": [
+            "SOULS_UNIQUE_ENVY02"
+          ],
+          "DA_Soul_Unique_Envy04": [
+            "SOULS_UNIQUE_ENVY03"
+          ],
+          "DA_Soul_Unique_Gluttony02": [
+            "SOULS_UNIQUE_GLUTTONY01"
+          ],
+          "DA_Soul_Unique_Gluttony03": [
+            "SOULS_UNIQUE_GLUTTONY02"
+          ],
+          "DA_Soul_Unique_Gluttony04": [
+            "SOULS_UNIQUE_GLUTTONY03"
+          ],
+          "DA_Soul_Unique_Greed02": [
+            "SOULS_UNIQUE_GREED01"
+          ],
+          "DA_Soul_Unique_Greed03": [
+            "SOULS_UNIQUE_GREED02"
+          ],
+          "DA_Soul_Unique_Greed04": [
+            "SOULS_UNIQUE_GREED03"
+          ],
+          "DA_Soul_Unique_Ice02": [
+            "SOULS_UNIQUE_ICE01"
+          ],
+          "DA_Soul_Unique_Ice03": [
+            "SOULS_UNIQUE_ICE02"
+          ],
+          "DA_Soul_Unique_Lust02": [
+            "SOULS_UNIQUE_LUST01"
+          ],
+          "DA_Soul_Unique_Lust03": [
+            "SOULS_UNIQUE_LUST02"
+          ],
+          "DA_Soul_Unique_Lust04": [
+            "SOULS_UNIQUE_LUST03"
+          ],
+          "DA_Soul_Unique_Pride02": [
+            "SOULS_UNIQUE_PRIDE01"
+          ],
+          "DA_Soul_Unique_Pride03": [
+            "SOULS_UNIQUE_PRIDE02"
+          ],
+          "DA_Soul_Unique_Pride04": [
+            "SOULS_UNIQUE_PRIDE03"
+          ],
+          "DA_Soul_Unique_Sloth02": [
+            "SOULS_UNIQUE_SLOTH01"
+          ],
+          "DA_Soul_Unique_Sloth03": [
+            "SOULS_UNIQUE_SLOTH02"
+          ],
+          "DA_Soul_Unique_Sloth04": [
+            "SOULS_UNIQUE_SLOTH03"
+          ],
+          "DA_Soul_Unique_Wrath02": [
+            "SOULS_UNIQUE_WRATH01"
+          ],
+          "DA_Soul_Unique_Wrath03": [
+            "SOULS_UNIQUE_WRATH02"
+          ],
+          "DA_Soul_Unique_Wrath04": [
+            "SOULS_UNIQUE_WRATH03"
+          ]
+        }
+      },
+      "required_tip_id": {
+        "soul_count": 5,
+        "souls": {
+          "DA_Soul_Common_Lust05": "LustSoul",
+          "DA_Soul_Unique_Lust01": "LustSoul",
+          "DA_Soul_Unique_Lust02": "LustSoul",
+          "DA_Soul_Unique_Lust03": "LustSoul",
+          "DA_Soul_Unique_Lust04": "LustSoul"
+        }
+      },
+      "required_unlocked_special_drink_count": {
+        "runtime_enforcement": "UNRESOLVED_IN_THIS_SLICE",
+        "soul_count": 1,
+        "souls": {
+          "DA_Soul_Unique_Envy01": 4
+        }
+      },
+      "soul_count": 42
+    },
+    "drinks": {
+      "asset_count": 12,
+      "boostable_special_ids": [
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        110
+      ],
+      "ids_unique": true,
+      "nonboostable_special_ids": [
+        120
+      ],
+      "special_count": 8,
+      "special_drinks": [
+        {
+          "alcohol": 1,
+          "asset": "DA_Drink_0050",
+          "b_alcohol_follows_bartender": false,
+          "b_draw_only_by_transform": false,
+          "drink_id": 50
+        },
+        {
+          "alcohol": 1,
+          "asset": "DA_Drink_0060",
+          "b_alcohol_follows_bartender": false,
+          "b_draw_only_by_transform": false,
+          "drink_id": 60
+        },
+        {
+          "alcohol": 1,
+          "asset": "DA_Drink_0070",
+          "b_alcohol_follows_bartender": false,
+          "b_draw_only_by_transform": false,
+          "drink_id": 70
+        },
+        {
+          "alcohol": 5,
+          "asset": "DA_Drink_0080",
+          "b_alcohol_follows_bartender": false,
+          "b_draw_only_by_transform": false,
+          "drink_id": 80
+        },
+        {
+          "alcohol": 5,
+          "asset": "DA_Drink_0090",
+          "b_alcohol_follows_bartender": false,
+          "b_draw_only_by_transform": false,
+          "drink_id": 90
+        },
+        {
+          "alcohol": 5,
+          "asset": "DA_Drink_0100",
+          "b_alcohol_follows_bartender": false,
+          "b_draw_only_by_transform": false,
+          "drink_id": 100
+        },
+        {
+          "alcohol": 5,
+          "asset": "DA_Drink_0110",
+          "b_alcohol_follows_bartender": false,
+          "b_draw_only_by_transform": false,
+          "drink_id": 110
+        },
+        {
+          "alcohol": 1,
+          "asset": "DA_Drink_0120",
+          "b_alcohol_follows_bartender": true,
+          "b_draw_only_by_transform": true,
+          "drink_id": 120
+        }
+      ],
+      "special_ids": [
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        110,
+        120
+      ]
+    },
+    "next_round_effect": {
+      "property_soul_counts": {
+        "AlcoholMaxBonus": 1,
+        "CoinGainedMultiplier": 1,
+        "DrawSkillItemCandidates": 1,
+        "DrawSkillItemCount": 1,
+        "FreeChangeCountBonus": 1,
+        "RequiredAlcoholOffset": 1,
+        "SpecialDrinkRateBoosts": 7
+      },
+      "soul_count": 11
+    },
+    "normalized_54_souls_match": true,
+    "soul_count": 54,
+    "soul_ids_unique": true,
+    "soul_sets_match": true,
+    "sources": {
+      "drinks_json": {
+        "bytes": 8848,
+        "path": "analysis/gameplay/extracted/data/drinks.json",
+        "sha256": "78c42ba460970092e323acad9ccd6416222fe85465aa26d0d3f6b61d26562c4e"
+      },
+      "search_mode_json": {
+        "bytes": 1358834,
+        "path": "analysis/gameplay/search_mode.json",
+        "sha256": "c01d12ea01316188477fbea66c5810819da440b4541fcd19596ee76ff21af7a6"
+      },
+      "souls_json": {
+        "bytes": 56694,
+        "path": "analysis/gameplay/extracted/data/souls.json",
+        "sha256": "2def7b5edf0fa03bafd4a7f20f8527a10cc2db496df7e483d0405d596d79ab25"
+      }
+    },
+    "special_drink_boost_links": [
+      {
+        "alcohol": 5,
+        "drink_asset": "DA_Drink_0100",
+        "drink_id": 100,
+        "is_special": true,
+        "paired_unlocker_soul": "DA_Soul_Unique_Envy01",
+        "paired_unlocker_unlocks_same_drink": true,
+        "rate_multiplier": 2.0,
+        "rate_multiplier_bits": 1073741824,
+        "school": "Envy",
+        "soul": "DA_Soul_Common_Envy05"
+      },
+      {
+        "alcohol": 5,
+        "drink_asset": "DA_Drink_0110",
+        "drink_id": 110,
+        "is_special": true,
+        "paired_unlocker_soul": "DA_Soul_Unique_Gluttony01",
+        "paired_unlocker_unlocks_same_drink": true,
+        "rate_multiplier": 2.0,
+        "rate_multiplier_bits": 1073741824,
+        "school": "Gluttony",
+        "soul": "DA_Soul_Common_Gluttony05"
+      },
+      {
+        "alcohol": 5,
+        "drink_asset": "DA_Drink_0090",
+        "drink_id": 90,
+        "is_special": true,
+        "paired_unlocker_soul": "DA_Soul_Unique_Greed01",
+        "paired_unlocker_unlocks_same_drink": true,
+        "rate_multiplier": 2.0,
+        "rate_multiplier_bits": 1073741824,
+        "school": "Greed",
+        "soul": "DA_Soul_Common_Greed05"
+      },
+      {
+        "alcohol": 1,
+        "drink_asset": "DA_Drink_0070",
+        "drink_id": 70,
+        "is_special": true,
+        "paired_unlocker_soul": "DA_Soul_Unique_Lust01",
+        "paired_unlocker_unlocks_same_drink": true,
+        "rate_multiplier": 2.0,
+        "rate_multiplier_bits": 1073741824,
+        "school": "Lust",
+        "soul": "DA_Soul_Common_Lust05"
+      },
+      {
+        "alcohol": 1,
+        "drink_asset": "DA_Drink_0050",
+        "drink_id": 50,
+        "is_special": true,
+        "paired_unlocker_soul": "DA_Soul_Unique_Pride01",
+        "paired_unlocker_unlocks_same_drink": true,
+        "rate_multiplier": 2.0,
+        "rate_multiplier_bits": 1073741824,
+        "school": "Pride",
+        "soul": "DA_Soul_Common_Pride05"
+      },
+      {
+        "alcohol": 1,
+        "drink_asset": "DA_Drink_0060",
+        "drink_id": 60,
+        "is_special": true,
+        "paired_unlocker_soul": "DA_Soul_Unique_Sloth01",
+        "paired_unlocker_unlocks_same_drink": true,
+        "rate_multiplier": 2.0,
+        "rate_multiplier_bits": 1073741824,
+        "school": "Sloth",
+        "soul": "DA_Soul_Common_Sloth05"
+      },
+      {
+        "alcohol": 5,
+        "drink_asset": "DA_Drink_0080",
+        "drink_id": 80,
+        "is_special": true,
+        "paired_unlocker_soul": "DA_Soul_Unique_Wrath01",
+        "paired_unlocker_unlocks_same_drink": true,
+        "rate_multiplier": 2.0,
+        "rate_multiplier_bits": 1073741824,
+        "school": "Wrath",
+        "soul": "DA_Soul_Common_Wrath05"
+      }
+    ],
+    "unlock_drink_links": [
+      {
+        "drink_asset": "DA_Drink_0100",
+        "drink_id": 100,
+        "is_special": true,
+        "soul": "DA_Soul_Unique_Envy01"
+      },
+      {
+        "drink_asset": "DA_Drink_0110",
+        "drink_id": 110,
+        "is_special": true,
+        "soul": "DA_Soul_Unique_Gluttony01"
+      },
+      {
+        "drink_asset": "DA_Drink_0090",
+        "drink_id": 90,
+        "is_special": true,
+        "soul": "DA_Soul_Unique_Greed01"
+      },
+      {
+        "drink_asset": "DA_Drink_0070",
+        "drink_id": 70,
+        "is_special": true,
+        "soul": "DA_Soul_Unique_Lust01"
+      },
+      {
+        "drink_asset": "DA_Drink_0050",
+        "drink_id": 50,
+        "is_special": true,
+        "soul": "DA_Soul_Unique_Pride01"
+      },
+      {
+        "drink_asset": "DA_Drink_0060",
+        "drink_id": 60,
+        "is_special": true,
+        "soul": "DA_Soul_Unique_Sloth01"
+      },
+      {
+        "drink_asset": "DA_Drink_0080",
+        "drink_id": 80,
+        "is_special": true,
+        "soul": "DA_Soul_Unique_Wrath01"
+      }
+    ]
+  },
+  "emulation": {
+    "lookup_0x144e2e120": {
+      "vectors_passed": 12,
+      "vectors_total": 12
+    },
+    "predicate_0x144e36370": {
+      "vectors_passed": 13,
+      "vectors_total": 13
+    }
+  },
+  "exe": {
+    "expected_sha256_ok": true,
+    "expected_size_ok": true,
+    "file_name": "PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "image_base_hex": "0x140000000",
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "size_bytes": 151393064
+  },
+  "generated_by": "tools/rev/p06_agent34_probe.py",
+  "model_totals_vectors": {
+    "vectors_passed": 4,
+    "vectors_total": 4
+  },
+  "recovered_runtime": {
+    "corrections": [
+      {
+        "detail": "Neither 0x144e2d9e0 nor 0x144e2a6d0 calls GetSpecialDrinkRateMultiplier 0x144e2e120. Both call 0x144e2dc40 and 0x144e0ab30 and read float at [0x144e0ab30(...)+0x40] (fallback 1.0f) as the coin multiplier. Prior dossier summaries conflating this with the special-drink map are incorrect.",
+        "status": "CONFIRMED_CORRECTION",
+        "topic": "GetEffectiveRequiredCoin / CanAcquireSoul multiplier"
+      },
+      {
+        "detail": "AcquireSoul passes soul_asset+0x1d8 to 0x144e36370, the same address merged by 0x144e36190. It gates whether a soul's next-round effect is queued.",
+        "status": "CONFIRMED",
+        "topic": "0x144e36370 argument is BCS_SoulNextRoundEffect, not BCS_SoulModifierTotals"
+      },
+      {
+        "detail": "Cooked DA_Soul_Unique_Envy01 AppearCondition contains RequiredUnlockedSpecialDrinkCount=4 in both search_mode.json and souls.json. Owner U04 pseudocode for 0x144e2f600 does not show this check; runtime enforcement is not decoded in this slice.",
+        "status": "CONFIRMED_COOKED_FIELD_RUNTIME_UNRESOLVED",
+        "topic": "RequiredUnlockedSpecialDrinkCount"
+      },
+      {
+        "detail": "drinks.json marks 8 drinks bIsSpecial=true: IDs 50,60,70,80,90,100,110,120. Seven IDs 50..110 are boostable by the 7 cooked SpecialDrinkRateBoosts; ID 120 is special but has no soul boost/unlock entry.",
+        "status": "CONFIRMED_COOKED_FIELD",
+        "topic": "Special drink count"
+      }
+    ],
+    "lookup_0x144e2e120": {
+      "arguments": "rcx = SoulSubsystem*, edx = drink ID",
+      "direct_callers": [
+        {
+          "caller": "wrapper 0x144d218a0",
+          "site": "0x144d21916"
+        },
+        {
+          "caller": "unidentified result helper 0x144dee180 (drink ID from [rbx+0x34])",
+          "site": "0x144deeba3"
+        }
+      ],
+      "pseudocode": [
+        "if u32[rcx+0x2d0] == u32[rcx+0x2fc]: return 1.0f",
+        "buckets = qword[rcx+0x308] ?: lea rcx+0x300",
+        "idx = u32(edx) & (u32[rcx+0x310] - 1)",
+        "head = i32[buckets + idx*4]; if head == -1 return 1.0f",
+        "loop element = data + head*0x10",
+        "if u32[element+0] == key return f32[element+4]",
+        "head = i32[element+8]; if head != -1 repeat; else return 1.0f"
+      ]
+    },
+    "map_element_layout": {
+      "bucket_index_rule": "u32(key) & (HashSize - 1)",
+      "bucket_sentinel": -1,
+      "default_value_bits": "0x3f800000 (1.0f)",
+      "empty_rule": "Num (+0x08 from map base) == FreeCount (+0x34)",
+      "key_u32_offset": 0,
+      "next_i32_offset": 8,
+      "stride_bytes": 16,
+      "value_f32_offset": 4
+    },
+    "merge_0x144e36190": {
+      "arguments": "rcx = BCS_SoulModifierTotals*, rdx = BCS_SoulNextRoundEffect* (soul_asset+0x1d8)",
+      "boost_semantics": [
+        "iterate effect TArray data at +0x28, count at +0x30, stride 0x30",
+        "skip entry if qword[entry+0x08] == 0",
+        "resolve soft object ptr at entry+0x00 via 0x1414ae5b0",
+        "if null call 0x1414d5a90(entry+0x08,0,0) then resolve again; skip if null",
+        "validate object class against BCS_DrinkDataAsset UClass from 0x144cecea0",
+        "drink_id = u32[drink_object+0x34]; skip if 0",
+        "map find-or-add key=drink_id default value 1.0f; add via 0x141d97970",
+        "map[drink_id] f32 = f32(entry[+0x28] * existing_or_default_1.0f)"
+      ],
+      "only_caller_verified": "0x144e29c56 in round rebuild 0x144e29b90",
+      "scalar_semantics": [
+        "totals[+0x00] u32 += effect[+0x08] u32",
+        "totals[+0x0c] u32 += effect[+0x0c] u32",
+        "totals[+0x04] u32 += effect[+0x04] u32",
+        "totals[+0x10] f32 = f32(effect[+0x00] * totals[+0x10])"
+      ]
+    },
+    "next_round_effect_is_default_call_site": {
+      "argument": "rcx = r13 + 0x1d8 (soul asset NextRoundEffect)",
+      "branch": "al==1 jumps to 0x144e29af5 (skips append); al==0 appends qword from [rbp+0x88] to TArray at this+0x108",
+      "caller": "AcquireSoul 0x144e293e0",
+      "site": "0x144e29aa1"
+    },
+    "next_round_effect_layout": {
+      "coin_gained_multiplier_f32": "+0x00 (default 1.0f)",
+      "draw_skill_item_candidates_tarray": {
+        "data": "+0x18",
+        "max": "+0x24",
+        "num": "+0x20"
+      },
+      "draw_skill_item_count_s32": "+0x10",
+      "dword_fields": [
+        "+0x04",
+        "+0x08",
+        "+0x0c"
+      ],
+      "dword_name_mapping_status": "HYPOTHESIS",
+      "held_at_soul_asset_offset": "0x1d8",
+      "size_bytes": 56,
+      "special_drink_rate_boosts_tarray": {
+        "data": "+0x28",
+        "element_rate_multiplier_f32": "+0x28",
+        "element_soft_object_ptr": "+0x00",
+        "element_stride_bytes": 48,
+        "max": "+0x34",
+        "num": "+0x30",
+        "resolved_drink_id_u32_on_drink_asset": "+0x34"
+      }
+    },
+    "predicate_0x144e36370": {
+      "argument": "pointer to BCS_SoulNextRoundEffect (soul_asset+0x1d8)",
+      "conditions": [
+        "abs(f32[+0x00] - 1.0f) <= 1e-8f (comiss+ja; NaN passes)",
+        "u32[+0x04] == 0",
+        "u32[+0x08] == 0",
+        "u32[+0x0c] == 0",
+        "s32[+0x10] <= 0",
+        "u32[+0x30] (SpecialDrinkRateBoosts.Num) == 0"
+      ],
+      "constants": {
+        "abs_mask_va": "0x146926520",
+        "epsilon_f32_va": "0x14693de04",
+        "one_f32_va": "0x146926338"
+      },
+      "not_checked": "u32[+0x20] DrawSkillItemCandidates.Num",
+      "return_true_meaning": "effect is default/no-op; AcquireSoul skips appending the soul to pending next-round list at this+0x108"
+    },
+    "reset_0x144e365b0": {
+      "arguments": "rcx = BCS_SoulModifierTotals*",
+      "callers_verified": [
+        "0x144e29bc9 (round rebuild 0x144e29b90)",
+        "0x144e2cd40 (helper 0x144e2cd30)",
+        "0x144e32436 (save-read helper 0x144e31ec0)",
+        "0x144e346c7 (save/load helper 0x144e344b0)"
+      ],
+      "map_default_template_observed": {
+        "map_0x2c": "0x80 (from const 0x14692ab90)",
+        "map_0x30": "0xffffffff (from const 0x14692ab90)",
+        "map_bucket_ptr": 0,
+        "map_data": 0,
+        "map_free_count": 0,
+        "map_hash_size": 0,
+        "map_inline_buckets": 0,
+        "map_max": 0,
+        "map_num": 0
+      },
+      "writes": [
+        "u64[+0x00] = 0; u64[+0x08] = 0 (four dwords zero)",
+        "f32[+0x10] = 1.0f (mov dword [rcx+0x10], 0x3f800000)",
+        "TMap at +0x18 reset to empty default template"
+      ]
+    },
+    "round_rebuild_0x144e29b90": {
+      "caller": "0x144debbcb in 0x144debb90",
+      "key_call_sites": {
+        "candidate_array_copy": "0x144e29d05 via 0x144d30cd0",
+        "merge": "0x144e29c56",
+        "reset": "0x144e29bc9",
+        "soul_lookup_map": "0x144e29c2f"
+      },
+      "summary": "zeroes output TArray, calls reset 0x144e365b0 on this+0x2b0, loops pending soul IDs at this+0x108/+0x110, resolves each soul asset via 0x144c67fe0(this+0x320,id), calls merge 0x144e36190 on soul_asset+0x1d8, then if DrawSkillItemCount (+0x10) > 0 copies DrawSkillItemCandidates into out entry"
+    },
+    "soul_subsystem_offsets": {
+      "map_base": "0x2c8",
+      "map_bucket_ptr": "0x308 (null => inline +0x300)",
+      "map_data_ptr": "0x2c8",
+      "map_free_count": "0x2fc",
+      "map_hash_size": "0x310",
+      "map_inline_buckets": "0x300",
+      "map_max": "0x2d4",
+      "map_num": "0x2d0",
+      "totals_inline_base": "0x2b0",
+      "totals_size_bytes": 104
+    }
+  },
+  "schema": "p06_agent34_u04_findings_v1",
+  "slice": "U04 asset-side closure: BCS_SoulModifierTotals reset/merge/map lookup, BCS_SoulNextRoundEffect predicate/layout, cooked soul AppearCondition and SpecialDrinkRateBoosts cross-check",
+  "static_verification": {
+    "all_passed": true,
+    "call_edges": [
+      {
+        "caller": "UFUNCTION wrapper 0x144d218a0",
+        "decoded": "call 0x144e2e120",
+        "match": true,
+        "site_hex": "0x144d21916",
+        "target_hex": "0x144e2e120"
+      },
+      {
+        "caller": "unidentified result helper 0x144dee180",
+        "decoded": "call 0x144e2e120",
+        "match": true,
+        "site_hex": "0x144deeba3",
+        "target_hex": "0x144e2e120"
+      },
+      {
+        "caller": "round rebuild 0x144e29b90",
+        "decoded": "call 0x144e36190",
+        "match": true,
+        "site_hex": "0x144e29c56",
+        "target_hex": "0x144e36190"
+      },
+      {
+        "caller": "round rebuild 0x144e29b90",
+        "decoded": "call 0x144e365b0",
+        "match": true,
+        "site_hex": "0x144e29bc9",
+        "target_hex": "0x144e365b0"
+      },
+      {
+        "caller": "totals clear helper 0x144e2cd30",
+        "decoded": "call 0x144e365b0",
+        "match": true,
+        "site_hex": "0x144e2cd40",
+        "target_hex": "0x144e365b0"
+      },
+      {
+        "caller": "save read helper 0x144e31ec0",
+        "decoded": "call 0x144e365b0",
+        "match": true,
+        "site_hex": "0x144e32436",
+        "target_hex": "0x144e365b0"
+      },
+      {
+        "caller": "save/load helper 0x144e344b0",
+        "decoded": "call 0x144e365b0",
+        "match": true,
+        "site_hex": "0x144e346c7",
+        "target_hex": "0x144e365b0"
+      },
+      {
+        "caller": "AcquireSoul 0x144e293e0",
+        "decoded": "call 0x144e36370",
+        "match": true,
+        "site_hex": "0x144e29aa1",
+        "target_hex": "0x144e36370"
+      },
+      {
+        "caller": "GetEffectiveRequiredCoin 0x144e2d9e0",
+        "decoded": "call 0x144e2dc40",
+        "match": true,
+        "site_hex": "0x144e2d9fb",
+        "target_hex": "0x144e2dc40"
+      },
+      {
+        "caller": "GetEffectiveRequiredCoin 0x144e2d9e0",
+        "decoded": "call 0x144e0ab30",
+        "match": true,
+        "site_hex": "0x144e2da08",
+        "target_hex": "0x144e0ab30"
+      },
+      {
+        "caller": "CanAcquireSoul 0x144e2a6d0",
+        "decoded": "call 0x144e2dc40",
+        "match": true,
+        "site_hex": "0x144e2a72d",
+        "target_hex": "0x144e2dc40"
+      },
+      {
+        "caller": "CanAcquireSoul 0x144e2a6d0",
+        "decoded": "call 0x144e2dc40",
+        "match": true,
+        "site_hex": "0x144e2a75f",
+        "target_hex": "0x144e2dc40"
+      },
+      {
+        "caller": "CanAcquireSoul 0x144e2a6d0",
+        "decoded": "call 0x144e0ab30",
+        "match": true,
+        "site_hex": "0x144e2a76c",
+        "target_hex": "0x144e0ab30"
+      }
+    ],
+    "checks": [
+      {
+        "detail": "observed=151393064 expected=151393064",
+        "name": "exe_size",
+        "pass": true
+      },
+      {
+        "detail": "observed=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 expected=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+        "name": "exe_sha256",
+        "pass": true
+      },
+      {
+        "detail": "observed=0x140000000 expected=0x140000000",
+        "name": "pe_image_base",
+        "pass": true
+      },
+      {
+        "detail": "0x144e2e120..0x144e2e1a7 size=135 observed=8fbf2df8cfb8a9c5c3e48ee8cf5b4cf09ee8434570aa0f5ad07510aa0097c459 expected=8fbf2df8cfb8a9c5c3e48ee8cf5b4cf09ee8434570aa0f5ad07510aa0097c459",
+        "name": "function_sha256:soul_GetSpecialDrinkRateMultiplier_impl",
+        "pass": true
+      },
+      {
+        "detail": "0x144e36190..0x144e3634d size=445 observed=4f36c55f590b049a1a409a5390718ee26ff65a6205597c032f7c1fcd6ba9f1c7 expected=4f36c55f590b049a1a409a5390718ee26ff65a6205597c032f7c1fcd6ba9f1c7",
+        "name": "function_sha256:soul_merge_next_round_effect",
+        "pass": true
+      },
+      {
+        "detail": "0x144e36370..0x144e363b0 size=64 observed=1dd812a1ea90b0701170333be09941a513567ffc24ccdf0182a45c96776940a2 expected=1dd812a1ea90b0701170333be09941a513567ffc24ccdf0182a45c96776940a2",
+        "name": "function_sha256:soul_next_round_effect_is_default",
+        "pass": true
+      },
+      {
+        "detail": "0x144e365b0..0x144e36789 size=473 observed=c148c90c3584a59ef3dfd6edaafe0445f3612474aceb0a7a4671fa40397eda73 expected=c148c90c3584a59ef3dfd6edaafe0445f3612474aceb0a7a4671fa40397eda73",
+        "name": "function_sha256:soul_reset_modifier_totals",
+        "pass": true
+      },
+      {
+        "detail": "0x144e29b90..0x144e29d9b size=523 observed=99f3ad1fff665e6ec0955cd51cfc29c15011f85e5f2c857db7dfdd94b1a65b8e expected=99f3ad1fff665e6ec0955cd51cfc29c15011f85e5f2c857db7dfdd94b1a65b8e",
+        "name": "function_sha256:soul_round_rebuild_with_pending_effects",
+        "pass": true
+      },
+      {
+        "detail": "0x144e2d9e0..0x144e2da78 size=152 observed=ec0b68a2489f84b008b08f7c59549f93c16ae51f2829627e7c78bf7c7c1817f1 expected=ec0b68a2489f84b008b08f7c59549f93c16ae51f2829627e7c78bf7c7c1817f1",
+        "name": "function_sha256:soul_GetEffectiveRequiredCoin_impl",
+        "pass": true
+      },
+      {
+        "detail": "0x144e293e0..0x144e29b7a size=1946 observed=a3a5a89746e5a77bc6dd3983dfb925894d68a5bfed8d8f163b6d6843052c3a31 expected=a3a5a89746e5a77bc6dd3983dfb925894d68a5bfed8d8f163b6d6843052c3a31",
+        "name": "function_sha256:soul_AcquireSoul_impl",
+        "pass": true
+      },
+      {
+        "detail": "0x144e2e120 8b81d0020000",
+        "name": "raw_bytes:lookup_entry_mov_eax_rcx_2d0",
+        "pass": true
+      },
+      {
+        "detail": "0x144e36370 f30f1001",
+        "name": "raw_bytes:predicate_entry_movss_xmm0_rcx",
+        "pass": true
+      },
+      {
+        "detail": "0x144e36624 c741100000803f",
+        "name": "raw_bytes:reset_sets_totals_coin_multiplier_1p0f",
+        "pass": true
+      },
+      {
+        "detail": "0x144e36199 8b42084c8bf101018b420c01410c8b4204014104f30f1002f30f594110f30f114110",
+        "name": "raw_bytes:merge_accumulators_and_coin_multiplier_sequence",
+        "pass": true
+      },
+      {
+        "detail": "0x144e36277 c74424700000803f",
+        "name": "raw_bytes:merge_default_map_value_1p0f",
+        "pass": true
+      },
+      {
+        "detail": "0x144e36312 f30f104320f30f594004f30f114004",
+        "name": "raw_bytes:merge_boost_multiply_existing_value",
+        "pass": true
+      },
+      {
+        "detail": "0x146926338 0000803f",
+        "name": "constant:lookup_default_1p0f",
+        "pass": true
+      },
+      {
+        "detail": "0x14693de04 77cc2b32",
+        "name": "constant:predicate_epsilon_1e_8f",
+        "pass": true
+      },
+      {
+        "detail": "0x146926520 ffffff7fffffff7fffffff7fffffff7f",
+        "name": "constant:predicate_abs_mask_16b",
+        "pass": true
+      },
+      {
+        "detail": "0x14692ab90 0000000080000000ffffffff00000000",
+        "name": "constant:reset_template_constant_16b",
+        "pass": true
+      },
+      {
+        "detail": "decoded='call 0x144e2e120' caller=UFUNCTION wrapper 0x144d218a0",
+        "name": "call_edge:0x144d21916->0x144e2e120",
+        "pass": true
+      },
+      {
+        "detail": "decoded='call 0x144e2e120' caller=unidentified result helper 0x144dee180",
+        "name": "call_edge:0x144deeba3->0x144e2e120",
+        "pass": true
+      },
+      {
+        "detail": "decoded='call 0x144e36190' caller=round rebuild 0x144e29b90",
+        "name": "call_edge:0x144e29c56->0x144e36190",
+        "pass": true
+      },
+      {
+        "detail": "decoded='call 0x144e365b0' caller=round rebuild 0x144e29b90",
+        "name": "call_edge:0x144e29bc9->0x144e365b0",
+        "pass": true
+      },
+      {
+        "detail": "decoded='call 0x144e365b0' caller=totals clear helper 0x144e2cd30",
+        "name": "call_edge:0x144e2cd40->0x144e365b0",
+        "pass": true
+      },
+      {
+        "detail": "decoded='call 0x144e365b0' caller=save read helper 0x144e31ec0",
+        "name": "call_edge:0x144e32436->0x144e365b0",
+        "pass": true
+      },
+      {
+        "detail": "decoded='call 0x144e365b0' caller=save/load helper 0x144e344b0",
+        "name": "call_edge:0x144e346c7->0x144e365b0",
+        "pass": true
+      },
+      {
+        "detail": "decoded='call 0x144e36370' caller=AcquireSoul 0x144e293e0",
+        "name": "call_edge:0x144e29aa1->0x144e36370",
+        "pass": true
+      },
+      {
+        "detail": "decoded='call 0x144e2dc40' caller=GetEffectiveRequiredCoin 0x144e2d9e0",
+        "name": "call_edge:0x144e2d9fb->0x144e2dc40",
+        "pass": true
+      },
+      {
+        "detail": "decoded='call 0x144e0ab30' caller=GetEffectiveRequiredCoin 0x144e2d9e0",
+        "name": "call_edge:0x144e2da08->0x144e0ab30",
+        "pass": true
+      },
+      {
+        "detail": "decoded='call 0x144e2dc40' caller=CanAcquireSoul 0x144e2a6d0",
+        "name": "call_edge:0x144e2a72d->0x144e2dc40",
+        "pass": true
+      },
+      {
+        "detail": "decoded='call 0x144e2dc40' caller=CanAcquireSoul 0x144e2a6d0",
+        "name": "call_edge:0x144e2a75f->0x144e2dc40",
+        "pass": true
+      },
+      {
+        "detail": "decoded='call 0x144e0ab30' caller=CanAcquireSoul 0x144e2a6d0",
+        "name": "call_edge:0x144e2a76c->0x144e0ab30",
+        "pass": true
+      },
+      {
+        "detail": [],
+        "name": "lookup_is_leaf_no_calls",
+        "pass": true
+      },
+      {
+        "detail": [],
+        "name": "predicate_is_leaf_no_calls",
+        "pass": true
+      },
+      {
+        "detail": [
+          {
+            "mnemonic": "call",
+            "site": 5450719741,
+            "site_hex": "0x144e361fd",
+            "target": 5390394800,
+            "target_hex": "0x1414ae5b0"
+          },
+          {
+            "mnemonic": "call",
+            "site": 5450719771,
+            "site_hex": "0x144e3621b",
+            "target": 5390555792,
+            "target_hex": "0x1414d5a90"
+          },
+          {
+            "mnemonic": "call",
+            "site": 5450719780,
+            "site_hex": "0x144e36224",
+            "target": 5390394800,
+            "target_hex": "0x1414ae5b0"
+          },
+          {
+            "mnemonic": "call",
+            "site": 5450719799,
+            "site_hex": "0x144e36237",
+            "target": 5449371296,
+            "target_hex": "0x144cecea0"
+          },
+          {
+            "mnemonic": "jmp",
+            "site": 5450719943,
+            "site_hex": "0x144e362c7",
+            "target": 5450719963,
+            "target_hex": "0x144e362db"
+          },
+          {
+            "mnemonic": "call",
+            "site": 5450720000,
+            "site_hex": "0x144e36300",
+            "target": 5399738736,
+            "target_hex": "0x141d97970"
+          }
+        ],
+        "name": "merge_expected_direct_calls",
+        "pass": true
+      },
+      {
+        "detail": [
+          {
+            "mnemonic": "call",
+            "site": 5450720836,
+            "site_hex": "0x144e36644",
+            "target": 5387338800,
+            "target_hex": "0x1411c4430"
+          },
+          {
+            "mnemonic": "call",
+            "site": 5450720903,
+            "site_hex": "0x144e36687",
+            "target": 5387338800,
+            "target_hex": "0x1411c4430"
+          },
+          {
+            "mnemonic": "call",
+            "site": 5450720987,
+            "site_hex": "0x144e366db",
+            "target": 5387338800,
+            "target_hex": "0x1411c4430"
+          },
+          {
+            "mnemonic": "call",
+            "site": 5450721059,
+            "site_hex": "0x144e36723",
+            "target": 5386797264,
+            "target_hex": "0x1411400d0"
+          },
+          {
+            "mnemonic": "call",
+            "site": 5450721107,
+            "site_hex": "0x144e36753",
+            "target": 5386867040,
+            "target_hex": "0x141151160"
+          },
+          {
+            "mnemonic": "call",
+            "site": 5450721121,
+            "site_hex": "0x144e36761",
+            "target": 5387338800,
+            "target_hex": "0x1411c4430"
+          },
+          {
+            "mnemonic": "call",
+            "site": 5450721135,
+            "site_hex": "0x144e3676f",
+            "target": 5387338800,
+            "target_hex": "0x1411c4430"
+          },
+          {
+            "mnemonic": "call",
+            "site": 5450721147,
+            "site_hex": "0x144e3677b",
+            "target": 5477540944,
+            "target_hex": "0x1467ca450"
+          }
+        ],
+        "name": "reset_expected_direct_calls",
+        "pass": true
+      },
+      {
+        "detail": [
+          {
+            "mnemonic": "call",
+            "site": 5450669001,
+            "site_hex": "0x144e29bc9",
+            "target": 5450720688,
+            "target_hex": "0x144e365b0"
+          },
+          {
+            "mnemonic": "call",
+            "site": 5450669075,
+            "site_hex": "0x144e29c13",
+            "target": 5440538240,
+            "target_hex": "0x144480680"
+          },
+          {
+            "mnemonic": "call",
+            "site": 5450669088,
+            "site_hex": "0x144e29c20",
+            "target": 5450669472,
+            "target_hex": "0x144e29da0"
+          },
+          {
+            "mnemonic": "call",
+            "site": 5450669103,
+            "site_hex": "0x144e29c2f",
+            "target": 5448826848,
+            "target_hex": "0x144c67fe0"
+          },
+          {
+            "mnemonic": "call",
+            "site": 5450669142,
+            "site_hex": "0x144e29c56",
+            "target": 5450719632,
+            "target_hex": "0x144e36190"
+          },
+          {
+            "mnemonic": "call",
+            "site": 5450669179,
+            "site_hex": "0x144e29c7b",
+            "target": 5386793824,
+            "target_hex": "0x14113f360"
+          },
+          {
+            "mnemonic": "call",
+            "site": 5450669212,
+            "site_hex": "0x144e29c9c",
+            "target": 5450659184,
+            "target_hex": "0x144e27570"
+          },
+          {
+            "mnemonic": "call",
+            "site": 5450669241,
+            "site_hex": "0x144e29cb9",
+            "target": 5449377664,
+            "target_hex": "0x144cee780"
+          },
+          {
+            "mnemonic": "jmp",
+            "site": 5450669274,
+            "site_hex": "0x144e29cda",
+            "target": 5450669322,
+            "target_hex": "0x144e29d0a"
+          },
+          {
+            "mnemonic": "call",
+            "site": 5450669303,
+            "site_hex": "0x144e29cf7",
+            "target": 5386917152,
+            "target_hex": "0x14115d520"
+          },
+          {
+            "mnemonic": "call",
+            "site": 5450669317,
+            "site_hex": "0x144e29d05",
+            "target": 5449649360,
+            "target_hex": "0x144d30cd0"
+          },
+          {
+            "mnemonic": "call",
+            "site": 5450669430,
+            "site_hex": "0x144e29d76",
+            "target": 5386797264,
+            "target_hex": "0x1411400d0"
+          },
+          {
+            "mnemonic": "call",
+            "site": 5450669451,
+            "site_hex": "0x144e29d8b",
+            "target": 5405421232,
+            "target_hex": "0x142302eb0"
+          }
+        ],
+        "name": "round_rebuild_expected_direct_calls",
+        "pass": true
+      },
+      {
+        "detail": [
+          {
+            "mnemonic": "call",
+            "site": 5450684923,
+            "site_hex": "0x144e2d9fb",
+            "target": 5450685504,
+            "target_hex": "0x144e2dc40"
+          },
+          {
+            "mnemonic": "call",
+            "site": 5450684936,
+            "site_hex": "0x144e2da08",
+            "target": 5450541872,
+            "target_hex": "0x144e0ab30"
+          },
+          {
+            "mnemonic": "jmp",
+            "site": 5450684946,
+            "site_hex": "0x144e2da12",
+            "target": 5450684956,
+            "target_hex": "0x144e2da1c"
+          }
+        ],
+        "name": "get_effective_required_coin_calls_0x144e2dc40_and_0x144e0ab30_not_lookup",
+        "pass": true
+      },
+      {
+        "detail": [
+          {
+            "mnemonic": "call",
+            "site": 5450671850,
+            "site_hex": "0x144e2a6ea",
+            "target": 5450683456,
+            "target_hex": "0x144e2d440"
+          },
+          {
+            "mnemonic": "call",
+            "site": 5450671889,
+            "site_hex": "0x144e2a711",
+            "target": 5394035920,
+            "target_hex": "0x1418274d0"
+          },
+          {
+            "mnemonic": "call",
+            "site": 5450671917,
+            "site_hex": "0x144e2a72d",
+            "target": 5450685504,
+            "target_hex": "0x144e2dc40"
+          },
+          {
+            "mnemonic": "call",
+            "site": 5450671940,
+            "site_hex": "0x144e2a744",
+            "target": 5450683456,
+            "target_hex": "0x144e2d440"
+          },
+          {
+            "mnemonic": "call",
+            "site": 5450671967,
+            "site_hex": "0x144e2a75f",
+            "target": 5450685504,
+            "target_hex": "0x144e2dc40"
+          },
+          {
+            "mnemonic": "call",
+            "site": 5450671980,
+            "site_hex": "0x144e2a76c",
+            "target": 5450541872,
+            "target_hex": "0x144e0ab30"
+          },
+          {
+            "mnemonic": "jmp",
+            "site": 5450671990,
+            "site_hex": "0x144e2a776",
+            "target": 5450672000,
+            "target_hex": "0x144e2a780"
+          },
+          {
+            "mnemonic": "jmp",
+            "site": 5450672089,
+            "site_hex": "0x144e2a7d9",
+            "target": 5450672093,
+            "target_hex": "0x144e2a7dd"
+          },
+          {
+            "mnemonic": "call",
+            "site": 5450672144,
+            "site_hex": "0x144e2a810",
+            "target": 5450683456,
+            "target_hex": "0x144e2d440"
+          },
+          {
+            "mnemonic": "call",
+            "site": 5450672173,
+            "site_hex": "0x144e2a82d",
+            "target": 5394035920,
+            "target_hex": "0x1418274d0"
+          },
+          {
+            "mnemonic": "jmp",
+            "site": 5450672325,
+            "site_hex": "0x144e2a8c5",
+            "target": 5450672398,
+            "target_hex": "0x144e2a90e"
+          },
+          {
+            "mnemonic": "call",
+            "site": 5450672364,
+            "site_hex": "0x144e2a8ec",
+            "target": 5386917152,
+            "target_hex": "0x14115d520"
+          },
+          {
+            "mnemonic": "call",
+            "site": 5450672384,
+            "site_hex": "0x144e2a900",
+            "target": 5477590325,
+            "target_hex": "0x1467d6535"
+          },
+          {
+            "mnemonic": "call",
+            "site": 5450672430,
+            "site_hex": "0x144e2a92e",
+            "target": 5450548768,
+            "target_hex": "0x144e0c620"
+          },
+          {
+            "mnemonic": "call",
+            "site": 5450672445,
+            "site_hex": "0x144e2a93d",
+            "target": 5450545248,
+            "target_hex": "0x144e0b860"
+          },
+          {
+            "mnemonic": "call",
+            "site": 5450672497,
+            "site_hex": "0x144e2a971",
+            "target": 5450659920,
+            "target_hex": "0x144e27850"
+          },
+          {
+            "mnemonic": "call",
+            "site": 5450672540,
+            "site_hex": "0x144e2a99c",
+            "target": 5387338800,
+            "target_hex": "0x1411c4430"
+          }
+        ],
+        "name": "can_acquire_soul_calls_0x144e2dc40_and_0x144e0ab30_not_lookup",
+        "pass": true
+      },
+      {
+        "detail": {
+          "soul_count": 54,
+          "sources": {
+            "drinks_json": {
+              "bytes": 8848,
+              "path": "analysis/gameplay/extracted/data/drinks.json",
+              "sha256": "78c42ba460970092e323acad9ccd6416222fe85465aa26d0d3f6b61d26562c4e"
+            },
+            "search_mode_json": {
+              "bytes": 1358834,
+              "path": "analysis/gameplay/search_mode.json",
+              "sha256": "c01d12ea01316188477fbea66c5810819da440b4541fcd19596ee76ff21af7a6"
+            },
+            "souls_json": {
+              "bytes": 56694,
+              "path": "analysis/gameplay/extracted/data/souls.json",
+              "sha256": "2def7b5edf0fa03bafd4a7f20f8527a10cc2db496df7e483d0405d596d79ab25"
+            }
+          }
+        },
+        "name": "cooked_souls_54_and_sources_match",
+        "pass": true
+      },
+      {
+        "detail": {
+          "boostable_special_ids": [
+            50,
+            60,
+            70,
+            80,
+            90,
+            100,
+            110
+          ],
+          "special_ids": [
+            50,
+            60,
+            70,
+            80,
+            90,
+            100,
+            110,
+            120
+          ]
+        },
+        "name": "cooked_special_drink_table",
+        "pass": true
+      },
+      {
+        "detail": "12/12 passed",
+        "name": "unicorn_lookup_vectors",
+        "pass": true
+      },
+      {
+        "detail": "13/13 passed",
+        "name": "unicorn_predicate_vectors",
+        "pass": true
+      },
+      {
+        "detail": "4/4 passed",
+        "name": "totals_reset_merge_vectors",
+        "pass": true
+      },
+      {
+        "detail": {
+          "all_effect_snapshot": {
+            "coin_gained_multiplier": 2.0,
+            "coin_gained_multiplier_bits": 1073741824,
+            "dword_0": 0,
+            "dword_4": 0,
+            "dword_8": 0,
+            "dword_c": 0,
+            "lookups_bits": {
+              "0": 1065353216,
+              "10": 1065353216,
+              "100": 1073741824,
+              "110": 1073741824,
+              "120": 1065353216,
+              "50": 1073741824,
+              "60": 1073741824,
+              "70": 1073741824,
+              "80": 1073741824,
+              "90": 1073741824
+            },
+            "special_drink_rate_bits": {
+              "100": 1073741824,
+              "110": 1073741824,
+              "50": 1073741824,
+              "60": 1073741824,
+              "70": 1073741824,
+              "80": 1073741824,
+              "90": 1073741824
+            }
+          },
+          "boost_snapshot": {
+            "coin_gained_multiplier": 1.0,
+            "coin_gained_multiplier_bits": 1065353216,
+            "dword_0": 0,
+            "dword_4": 0,
+            "dword_8": 0,
+            "dword_c": 0,
+            "lookups_bits": {
+              "0": 1065353216,
+              "10": 1065353216,
+              "100": 1073741824,
+              "110": 1073741824,
+              "120": 1065353216,
+              "50": 1073741824,
+              "60": 1073741824,
+              "70": 1073741824,
+              "80": 1073741824,
+              "90": 1073741824
+            },
+            "special_drink_rate_bits": {
+              "100": 1073741824,
+              "110": 1073741824,
+              "50": 1073741824,
+              "60": 1073741824,
+              "70": 1073741824,
+              "80": 1073741824,
+              "90": 1073741824
+            }
+          },
+          "boost_soul_count": 7,
+          "next_round_effect_soul_count": 11
+        },
+        "name": "cooked_boost_flow_through_model",
+        "pass": true
+      }
+    ],
+    "checks_passed": 46,
+    "checks_total": 46,
+    "constant_checks": [
+      {
+        "expected_hex": "0000803f",
+        "label": "lookup_default_1p0f",
+        "match": true,
+        "observed_hex": "0000803f",
+        "va_hex": "0x0x146926338"
+      },
+      {
+        "expected_hex": "77cc2b32",
+        "label": "predicate_epsilon_1e_8f",
+        "match": true,
+        "observed_hex": "77cc2b32",
+        "va_hex": "0x0x14693de04"
+      },
+      {
+        "expected_hex": "ffffff7fffffff7fffffff7fffffff7f",
+        "label": "predicate_abs_mask_16b",
+        "match": true,
+        "observed_hex": "ffffff7fffffff7fffffff7fffffff7f",
+        "va_hex": "0x0x146926520"
+      },
+      {
+        "expected_hex": "0000000080000000ffffffff00000000",
+        "label": "reset_template_constant_16b",
+        "match": true,
+        "observed_hex": "0000000080000000ffffffff00000000",
+        "va_hex": "0x0x14692ab90"
+      }
+    ],
+    "direct_call_scans": {
+      "can_acquire_soul_0x144e2a6d0_pdata_chunks": [
+        {
+          "mnemonic": "call",
+          "site": 5450671850,
+          "site_hex": "0x144e2a6ea",
+          "target": 5450683456,
+          "target_hex": "0x144e2d440"
+        },
+        {
+          "mnemonic": "call",
+          "site": 5450671889,
+          "site_hex": "0x144e2a711",
+          "target": 5394035920,
+          "target_hex": "0x1418274d0"
+        },
+        {
+          "mnemonic": "call",
+          "site": 5450671917,
+          "site_hex": "0x144e2a72d",
+          "target": 5450685504,
+          "target_hex": "0x144e2dc40"
+        },
+        {
+          "mnemonic": "call",
+          "site": 5450671940,
+          "site_hex": "0x144e2a744",
+          "target": 5450683456,
+          "target_hex": "0x144e2d440"
+        },
+        {
+          "mnemonic": "call",
+          "site": 5450671967,
+          "site_hex": "0x144e2a75f",
+          "target": 5450685504,
+          "target_hex": "0x144e2dc40"
+        },
+        {
+          "mnemonic": "call",
+          "site": 5450671980,
+          "site_hex": "0x144e2a76c",
+          "target": 5450541872,
+          "target_hex": "0x144e0ab30"
+        },
+        {
+          "mnemonic": "jmp",
+          "site": 5450671990,
+          "site_hex": "0x144e2a776",
+          "target": 5450672000,
+          "target_hex": "0x144e2a780"
+        },
+        {
+          "mnemonic": "jmp",
+          "site": 5450672089,
+          "site_hex": "0x144e2a7d9",
+          "target": 5450672093,
+          "target_hex": "0x144e2a7dd"
+        },
+        {
+          "mnemonic": "call",
+          "site": 5450672144,
+          "site_hex": "0x144e2a810",
+          "target": 5450683456,
+          "target_hex": "0x144e2d440"
+        },
+        {
+          "mnemonic": "call",
+          "site": 5450672173,
+          "site_hex": "0x144e2a82d",
+          "target": 5394035920,
+          "target_hex": "0x1418274d0"
+        },
+        {
+          "mnemonic": "jmp",
+          "site": 5450672325,
+          "site_hex": "0x144e2a8c5",
+          "target": 5450672398,
+          "target_hex": "0x144e2a90e"
+        },
+        {
+          "mnemonic": "call",
+          "site": 5450672364,
+          "site_hex": "0x144e2a8ec",
+          "target": 5386917152,
+          "target_hex": "0x14115d520"
+        },
+        {
+          "mnemonic": "call",
+          "site": 5450672384,
+          "site_hex": "0x144e2a900",
+          "target": 5477590325,
+          "target_hex": "0x1467d6535"
+        },
+        {
+          "mnemonic": "call",
+          "site": 5450672430,
+          "site_hex": "0x144e2a92e",
+          "target": 5450548768,
+          "target_hex": "0x144e0c620"
+        },
+        {
+          "mnemonic": "call",
+          "site": 5450672445,
+          "site_hex": "0x144e2a93d",
+          "target": 5450545248,
+          "target_hex": "0x144e0b860"
+        },
+        {
+          "mnemonic": "call",
+          "site": 5450672497,
+          "site_hex": "0x144e2a971",
+          "target": 5450659920,
+          "target_hex": "0x144e27850"
+        },
+        {
+          "mnemonic": "call",
+          "site": 5450672540,
+          "site_hex": "0x144e2a99c",
+          "target": 5387338800,
+          "target_hex": "0x1411c4430"
+        }
+      ],
+      "get_effective_required_coin_0x144e2d9e0": [
+        {
+          "mnemonic": "call",
+          "site": 5450684923,
+          "site_hex": "0x144e2d9fb",
+          "target": 5450685504,
+          "target_hex": "0x144e2dc40"
+        },
+        {
+          "mnemonic": "call",
+          "site": 5450684936,
+          "site_hex": "0x144e2da08",
+          "target": 5450541872,
+          "target_hex": "0x144e0ab30"
+        },
+        {
+          "mnemonic": "jmp",
+          "site": 5450684946,
+          "site_hex": "0x144e2da12",
+          "target": 5450684956,
+          "target_hex": "0x144e2da1c"
+        }
+      ],
+      "lookup_0x144e2e120": [],
+      "merge_0x144e36190": [
+        {
+          "mnemonic": "call",
+          "site": 5450719741,
+          "site_hex": "0x144e361fd",
+          "target": 5390394800,
+          "target_hex": "0x1414ae5b0"
+        },
+        {
+          "mnemonic": "call",
+          "site": 5450719771,
+          "site_hex": "0x144e3621b",
+          "target": 5390555792,
+          "target_hex": "0x1414d5a90"
+        },
+        {
+          "mnemonic": "call",
+          "site": 5450719780,
+          "site_hex": "0x144e36224",
+          "target": 5390394800,
+          "target_hex": "0x1414ae5b0"
+        },
+        {
+          "mnemonic": "call",
+          "site": 5450719799,
+          "site_hex": "0x144e36237",
+          "target": 5449371296,
+          "target_hex": "0x144cecea0"
+        },
+        {
+          "mnemonic": "jmp",
+          "site": 5450719943,
+          "site_hex": "0x144e362c7",
+          "target": 5450719963,
+          "target_hex": "0x144e362db"
+        },
+        {
+          "mnemonic": "call",
+          "site": 5450720000,
+          "site_hex": "0x144e36300",
+          "target": 5399738736,
+          "target_hex": "0x141d97970"
+        }
+      ],
+      "predicate_0x144e36370": [],
+      "reset_0x144e365b0": [
+        {
+          "mnemonic": "call",
+          "site": 5450720836,
+          "site_hex": "0x144e36644",
+          "target": 5387338800,
+          "target_hex": "0x1411c4430"
+        },
+        {
+          "mnemonic": "call",
+          "site": 5450720903,
+          "site_hex": "0x144e36687",
+          "target": 5387338800,
+          "target_hex": "0x1411c4430"
+        },
+        {
+          "mnemonic": "call",
+          "site": 5450720987,
+          "site_hex": "0x144e366db",
+          "target": 5387338800,
+          "target_hex": "0x1411c4430"
+        },
+        {
+          "mnemonic": "call",
+          "site": 5450721059,
+          "site_hex": "0x144e36723",
+          "target": 5386797264,
+          "target_hex": "0x1411400d0"
+        },
+        {
+          "mnemonic": "call",
+          "site": 5450721107,
+          "site_hex": "0x144e36753",
+          "target": 5386867040,
+          "target_hex": "0x141151160"
+        },
+        {
+          "mnemonic": "call",
+          "site": 5450721121,
+          "site_hex": "0x144e36761",
+          "target": 5387338800,
+          "target_hex": "0x1411c4430"
+        },
+        {
+          "mnemonic": "call",
+          "site": 5450721135,
+          "site_hex": "0x144e3676f",
+          "target": 5387338800,
+          "target_hex": "0x1411c4430"
+        },
+        {
+          "mnemonic": "call",
+          "site": 5450721147,
+          "site_hex": "0x144e3677b",
+          "target": 5477540944,
+          "target_hex": "0x1467ca450"
+        }
+      ],
+      "round_rebuild_0x144e29b90": [
+        {
+          "mnemonic": "call",
+          "site": 5450669001,
+          "site_hex": "0x144e29bc9",
+          "target": 5450720688,
+          "target_hex": "0x144e365b0"
+        },
+        {
+          "mnemonic": "call",
+          "site": 5450669075,
+          "site_hex": "0x144e29c13",
+          "target": 5440538240,
+          "target_hex": "0x144480680"
+        },
+        {
+          "mnemonic": "call",
+          "site": 5450669088,
+          "site_hex": "0x144e29c20",
+          "target": 5450669472,
+          "target_hex": "0x144e29da0"
+        },
+        {
+          "mnemonic": "call",
+          "site": 5450669103,
+          "site_hex": "0x144e29c2f",
+          "target": 5448826848,
+          "target_hex": "0x144c67fe0"
+        },
+        {
+          "mnemonic": "call",
+          "site": 5450669142,
+          "site_hex": "0x144e29c56",
+          "target": 5450719632,
+          "target_hex": "0x144e36190"
+        },
+        {
+          "mnemonic": "call",
+          "site": 5450669179,
+          "site_hex": "0x144e29c7b",
+          "target": 5386793824,
+          "target_hex": "0x14113f360"
+        },
+        {
+          "mnemonic": "call",
+          "site": 5450669212,
+          "site_hex": "0x144e29c9c",
+          "target": 5450659184,
+          "target_hex": "0x144e27570"
+        },
+        {
+          "mnemonic": "call",
+          "site": 5450669241,
+          "site_hex": "0x144e29cb9",
+          "target": 5449377664,
+          "target_hex": "0x144cee780"
+        },
+        {
+          "mnemonic": "jmp",
+          "site": 5450669274,
+          "site_hex": "0x144e29cda",
+          "target": 5450669322,
+          "target_hex": "0x144e29d0a"
+        },
+        {
+          "mnemonic": "call",
+          "site": 5450669303,
+          "site_hex": "0x144e29cf7",
+          "target": 5386917152,
+          "target_hex": "0x14115d520"
+        },
+        {
+          "mnemonic": "call",
+          "site": 5450669317,
+          "site_hex": "0x144e29d05",
+          "target": 5449649360,
+          "target_hex": "0x144d30cd0"
+        },
+        {
+          "mnemonic": "call",
+          "site": 5450669430,
+          "site_hex": "0x144e29d76",
+          "target": 5386797264,
+          "target_hex": "0x1411400d0"
+        },
+        {
+          "mnemonic": "call",
+          "site": 5450669451,
+          "site_hex": "0x144e29d8b",
+          "target": 5405421232,
+          "target_hex": "0x142302eb0"
+        }
+      ]
+    },
+    "functions": [
+      {
+        "end_hex": "0x144e2e1a7",
+        "expected_sha256": "8fbf2df8cfb8a9c5c3e48ee8cf5b4cf09ee8434570aa0f5ad07510aa0097c459",
+        "match": true,
+        "name": "soul_GetSpecialDrinkRateMultiplier_impl",
+        "pdata": null,
+        "role": "exact special-drink sparse-map lookup; default 1.0f",
+        "sha256": "8fbf2df8cfb8a9c5c3e48ee8cf5b4cf09ee8434570aa0f5ad07510aa0097c459",
+        "size_bytes": 135,
+        "start_hex": "0x144e2e120"
+      },
+      {
+        "end_hex": "0x144e3634d",
+        "expected_sha256": "4f36c55f590b049a1a409a5390718ee26ff65a6205597c032f7c1fcd6ba9f1c7",
+        "match": true,
+        "name": "soul_merge_next_round_effect",
+        "pdata": "0x14818f410",
+        "role": "merge NextRoundEffect into BCS_SoulModifierTotals",
+        "sha256": "4f36c55f590b049a1a409a5390718ee26ff65a6205597c032f7c1fcd6ba9f1c7",
+        "size_bytes": 445,
+        "start_hex": "0x144e36190"
+      },
+      {
+        "end_hex": "0x144e363b0",
+        "expected_sha256": "1dd812a1ea90b0701170333be09941a513567ffc24ccdf0182a45c96776940a2",
+        "match": true,
+        "name": "soul_next_round_effect_is_default",
+        "pdata": null,
+        "role": "is-default predicate for BCS_SoulNextRoundEffect",
+        "sha256": "1dd812a1ea90b0701170333be09941a513567ffc24ccdf0182a45c96776940a2",
+        "size_bytes": 64,
+        "start_hex": "0x144e36370"
+      },
+      {
+        "end_hex": "0x144e36789",
+        "expected_sha256": "c148c90c3584a59ef3dfd6edaafe0445f3612474aceb0a7a4671fa40397eda73",
+        "match": true,
+        "name": "soul_reset_modifier_totals",
+        "pdata": "0x1484c215c",
+        "role": "reset BCS_SoulModifierTotals + map",
+        "sha256": "c148c90c3584a59ef3dfd6edaafe0445f3612474aceb0a7a4671fa40397eda73",
+        "size_bytes": 473,
+        "start_hex": "0x144e365b0"
+      },
+      {
+        "end_hex": "0x144e29d9b",
+        "expected_sha256": "99f3ad1fff665e6ec0955cd51cfc29c15011f85e5f2c857db7dfdd94b1a65b8e",
+        "match": true,
+        "name": "soul_round_rebuild_with_pending_effects",
+        "pdata": "0x1481a7234",
+        "role": "reset totals, loop pending soul IDs, merge each +0x1d8 effect",
+        "sha256": "99f3ad1fff665e6ec0955cd51cfc29c15011f85e5f2c857db7dfdd94b1a65b8e",
+        "size_bytes": 523,
+        "start_hex": "0x144e29b90"
+      },
+      {
+        "end_hex": "0x144e2da78",
+        "expected_sha256": "ec0b68a2489f84b008b08f7c59549f93c16ae51f2829627e7c78bf7c7c1817f1",
+        "match": true,
+        "name": "soul_GetEffectiveRequiredCoin_impl",
+        "pdata": "0x1484c16bc",
+        "role": "coin requirement; uses 0x144e0ab30+0x40, NOT 0x144e2e120",
+        "sha256": "ec0b68a2489f84b008b08f7c59549f93c16ae51f2829627e7c78bf7c7c1817f1",
+        "size_bytes": 152,
+        "start_hex": "0x144e2d9e0"
+      },
+      {
+        "end_hex": "0x144e29b7a",
+        "expected_sha256": "a3a5a89746e5a77bc6dd3983dfb925894d68a5bfed8d8f163b6d6843052c3a31",
+        "match": true,
+        "name": "soul_AcquireSoul_impl",
+        "pdata": "0x1484c16ec",
+        "role": "acquire flow; predicate at 0x144e29aa1 appends pending next-round soul",
+        "sha256": "a3a5a89746e5a77bc6dd3983dfb925894d68a5bfed8d8f163b6d6843052c3a31",
+        "size_bytes": 1946,
+        "start_hex": "0x144e293e0"
+      }
+    ],
+    "raw_byte_checks": [
+      {
+        "expected_hex": "8b81d0020000",
+        "label": "lookup_entry_mov_eax_rcx_2d0",
+        "match": true,
+        "observed_hex": "8b81d0020000",
+        "va_hex": "0x0x144e2e120"
+      },
+      {
+        "expected_hex": "f30f1001",
+        "label": "predicate_entry_movss_xmm0_rcx",
+        "match": true,
+        "observed_hex": "f30f1001",
+        "va_hex": "0x0x144e36370"
+      },
+      {
+        "expected_hex": "c741100000803f",
+        "label": "reset_sets_totals_coin_multiplier_1p0f",
+        "match": true,
+        "observed_hex": "c741100000803f",
+        "va_hex": "0x0x144e36624"
+      },
+      {
+        "expected_hex": "8b42084c8bf101018b420c01410c8b4204014104f30f1002f30f594110f30f114110",
+        "label": "merge_accumulators_and_coin_multiplier_sequence",
+        "match": true,
+        "observed_hex": "8b42084c8bf101018b420c01410c8b4204014104f30f1002f30f594110f30f114110",
+        "va_hex": "0x0x144e36199"
+      },
+      {
+        "expected_hex": "c74424700000803f",
+        "label": "merge_default_map_value_1p0f",
+        "match": true,
+        "observed_hex": "c74424700000803f",
+        "va_hex": "0x0x144e36277"
+      },
+      {
+        "expected_hex": "f30f104320f30f594004f30f114004",
+        "label": "merge_boost_multiply_existing_value",
+        "match": true,
+        "observed_hex": "f30f104320f30f594004f30f114004",
+        "va_hex": "0x0x144e36312"
+      }
+    ]
+  },
+  "unresolved": [
+    {
+      "evidence": "Direct call at 0x144deeba3 passes drink ID [rbx+0x34] and this pointer to 0x144e2e120; result goes to xmm7. Function 0x144dee180 has 0xfb6 bytes across 3 pdata chunks (0x144dee180, 0x144deeb7b, 0x144deec7d) and is not yet matched to a named UObject method.",
+      "id": "U04-34-A",
+      "next_probe": "Identify 0x144dee180 via callers 0x144def8c0/0x144df10e0 and vtable/reflection records, then decode how multiplier xmm7 is applied to result/round fields.",
+      "status": "UNRESOLVED",
+      "topic": "0x144dee180 class identity and exact formula consuming 0x144e2e120 result"
+    },
+    {
+      "evidence": "Merge destinations and arithmetic are confirmed, but the cooked names FreeChangeCountBonus / RequiredAlcoholOffset / AlcoholMaxBonus are not yet paired one-to-one with the three raw dword offsets.",
+      "id": "U04-34-B",
+      "next_probe": "Trace consumers of BCS_SoulModifierTotals +0x2b0/+0x2b4/0x2b8/+0x2bc (e.g. GetRoundTotals 0x144d209a0 per owner U03/agent-46) to name each accumulator.",
+      "status": "HYPOTHESIS",
+      "topic": "NextRoundEffect +0x04/+0x08/+0x0c cooked field-name mapping"
+    },
+    {
+      "evidence": "Cooked field exists on DA_Soul_Unique_Envy01 (=4); both exports agree. Owner U04 recovered eligibility pseudocode does not include this check; 0x144e2f600 body was not decoded here (avoided overlap with agent-39/owner).",
+      "id": "U04-34-C",
+      "next_probe": "Decode the special-drink-unlock-count branch inside 0x144e2f600 (and/or BCS_SoulAppearCondition field offset) and add eligibility vectors asserting Envy01 unlocks only when at least 4 distinct special drinks are unlocked.",
+      "status": "UNRESOLVED_IN_THIS_SLICE",
+      "topic": "RequiredUnlockedSpecialDrinkCount runtime enforcement"
+    },
+    {
+      "evidence": "GetEffectiveRequiredCoin and CanAcquireSoul use 0x144e2dc40 -> 0x144e0ab30 -> float[+0x40] for the coin multiplier; exact class/dataasset identity is not fully named in this slice.",
+      "id": "U04-34-D",
+      "next_probe": "Resolve 0x142f057b0/0x144cfba40/0x142f072e0 class descriptors and 0x144de61c0 default object to name the coin-rate data asset.",
+      "status": "UNRESOLVED",
+      "topic": "Identity of 0x144e2dc40 return object and 0x144e0ab30 asset"
+    }
+  ]
+}
