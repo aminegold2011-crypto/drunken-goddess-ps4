@@ -1,0 +1,368 @@
+{
+  "schema": "dgps4.ui_widget_layout/1",
+  "package": "/Game/Bacchus/Art/UI/MainGame/CoinFlip/WB_CoinFlip",
+  "file": "Bacchus/Art/UI/MainGame/CoinFlip/WB_CoinFlip.uasset",
+  "asset_name": "WB_CoinFlip",
+  "counts": {
+    "exports": 21,
+    "widgets": 4,
+    "widgets_reachable": 4,
+    "slot_exports": 3,
+    "widget_slots": 3,
+    "texts": 0,
+    "animations": 0,
+    "asset_refs": 0,
+    "unresolved_refs": 0,
+    "issues": 0
+  },
+  "class_hierarchy": [
+    "WB_CoinFlip_C",
+    "UserWidget",
+    "Widget",
+    "Visual",
+    "Object"
+  ],
+  "widget_blueprint": {
+    "class_export": "WB_CoinFlip_C",
+    "class_export_index": 19,
+    "parent_class": "UserWidget",
+    "class_hierarchy": [
+      "WB_CoinFlip_C",
+      "UserWidget",
+      "Widget",
+      "Visual",
+      "Object"
+    ],
+    "widget_tree_export": "WidgetTree",
+    "widget_tree_export_index": 20,
+    "root_widget_export": "CanvasPanel_30",
+    "animation_names": [],
+    "dynamic_binding_objects": [
+      {
+        "export": "ComponentDelegateBinding_0",
+        "export_index": 5,
+        "class": "ComponentDelegateBinding",
+        "properties": {
+          "ComponentDelegateBindings": [
+            {
+              "ComponentPropertyName": "Button_24",
+              "DelegatePropertyName": "OnUnhovered",
+              "FunctionNameToBind": "BndEvt__WB_CoinFlip_Button_24_K2Node_ComponentBoundEvent_2_OnButtonHoverEvent__DelegateSignature"
+            },
+            {
+              "ComponentPropertyName": "Button_24",
+              "DelegatePropertyName": "OnHovered",
+              "FunctionNameToBind": "BndEvt__WB_CoinFlip_Button_24_K2Node_ComponentBoundEvent_1_OnButtonHoverEvent__DelegateSignature"
+            },
+            {
+              "ComponentPropertyName": "Button_24",
+              "DelegatePropertyName": "OnPressed",
+              "FunctionNameToBind": "BndEvt__WB_CoinFlip_Button_24_K2Node_ComponentBoundEvent_0_OnButtonPressedEvent__DelegateSignature"
+            }
+          ]
+        }
+      }
+    ],
+    "cooked_property_guids": {
+      "Button_24": "C537864540A877663BD5D89E01804793",
+      "CoinFlipAnimation": "087CCB35496CB023F8AD7B812255BD74",
+      "OnPressed": "01437CC04B0049FF54CABBB64826A578",
+      "WB_PaperFlipbook_C_0": "2B14552E4BAF89813D5EB79D4BC95615",
+      "bFallbackFront": "E380E8BC426F811E7378CEA2E81147C9",
+      "bUseFallbackResult": "FDBD2EB04FB58C712F3980833C84E8A5"
+    },
+    "default_class_object_export": "Default__WB_CoinFlip_C",
+    "default_class_object_export_index": 17,
+    "defaults": {
+      "UberGraphFrame": {},
+      "OnPressed": [],
+      "bHasScriptImplementedTick": false,
+      "bHasScriptImplementedPaint": false
+    },
+    "uber_graph_function": {
+      "name": "ExecuteUbergraph_WB_CoinFlip",
+      "class": "Function",
+      "path": "/Game/Bacchus/Art/UI/MainGame/CoinFlip/WB_CoinFlip.WB_CoinFlip_C:ExecuteUbergraph_WB_CoinFlip",
+      "kind": "export",
+      "export_index": 11
+    }
+  },
+  "root_widget": "CanvasPanel_30",
+  "widgets": [
+    {
+      "path": "CanvasPanel_30",
+      "name": "CanvasPanel_30",
+      "export_index": 2,
+      "class": "CanvasPanel",
+      "class_hierarchy": [
+        "CanvasPanel",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": null,
+      "depth": 0,
+      "reachable_from_root": true,
+      "slot": null,
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [
+        "CanvasPanel_30/Image_36",
+        "CanvasPanel_30/Button_24"
+      ],
+      "children_count": 2
+    },
+    {
+      "path": "CanvasPanel_30/Image_36",
+      "name": "Image_36",
+      "export_index": 16,
+      "class": "Image",
+      "class_hierarchy": [
+        "Image",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_30",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "CanvasPanelSlot_2",
+        "export_index": 4,
+        "class": "CanvasPanelSlot",
+        "order": 0,
+        "layout_data": {
+          "anchors": {
+            "min": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "max": {
+              "x": 1.0,
+              "y": 1.0
+            }
+          },
+          "offsets": {
+            "left": 0.0,
+            "top": 0.0,
+            "right": 0.0,
+            "bottom": 0.0
+          },
+          "alignment": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        "auto_size": false,
+        "z_order": 0
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "ColorAndOpacity": {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 0.5,
+          "hex": "7F000000"
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_30/Button_24",
+      "name": "Button_24",
+      "export_index": 0,
+      "class": "Button",
+      "class_hierarchy": [
+        "Button",
+        "ContentWidget",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_30",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "CanvasPanelSlot_0",
+        "export_index": 3,
+        "class": "CanvasPanelSlot",
+        "order": 1,
+        "layout_data": {
+          "anchors": {
+            "min": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "max": {
+              "x": 0.5,
+              "y": 0.5
+            }
+          },
+          "offsets": {
+            "left": 0.0,
+            "top": -50.0,
+            "right": 0.0,
+            "bottom": 0.0
+          },
+          "alignment": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        "auto_size": true,
+        "z_order": 0
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::HitTestInvisible",
+      "render_opacity": 1.0,
+      "properties": {
+        "WidgetStyle": {
+          "Normal": {
+            "TintColor": {
+              "SpecifiedColor": {
+                "r": 0.4955,
+                "g": 0.4955,
+                "b": 0.4955,
+                "a": 0.0,
+                "hex": "BBBBBB"
+              }
+            },
+            "OutlineSettings": {
+              "CornerRadii": {
+                "x": 500.0,
+                "y": 500.0,
+                "z": 500.0,
+                "w": 500.0
+              }
+            }
+          },
+          "Hovered": {
+            "TintColor": {
+              "SpecifiedColor": {
+                "r": 0.7243,
+                "g": 0.7243,
+                "b": 0.7243,
+                "a": 0.0,
+                "hex": "DEDEDE"
+              }
+            },
+            "OutlineSettings": {
+              "CornerRadii": {
+                "x": 500.0,
+                "y": 500.0,
+                "z": 500.0,
+                "w": 500.0
+              },
+              "Color": {
+                "SpecifiedColor": {
+                  "r": 0.7243,
+                  "g": 0.7243,
+                  "b": 0.7243,
+                  "a": 0.5,
+                  "hex": "7FDEDEDE"
+                }
+              }
+            }
+          },
+          "Pressed": {
+            "TintColor": {
+              "SpecifiedColor": {
+                "r": 0.3843,
+                "g": 0.3843,
+                "b": 0.3843,
+                "a": 0.0,
+                "hex": "A7A7A7"
+              }
+            },
+            "OutlineSettings": {
+              "CornerRadii": {
+                "x": 500.0,
+                "y": 500.0,
+                "z": 500.0,
+                "w": 500.0
+              }
+            }
+          },
+          "Disabled": {
+            "TintColor": {
+              "SpecifiedColor": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 0.0,
+                "hex": "FFFFFF"
+              }
+            }
+          }
+        }
+      },
+      "children": [
+        "CanvasPanel_30/Button_24/WB_PaperFlipbook_C_0"
+      ],
+      "children_count": 1
+    },
+    {
+      "path": "CanvasPanel_30/Button_24/WB_PaperFlipbook_C_0",
+      "name": "WB_PaperFlipbook_C_0",
+      "export_index": 18,
+      "class": "WB_PaperFlipbook_C",
+      "class_hierarchy": [
+        "WB_PaperFlipbook_C",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_30/Button_24",
+      "depth": 2,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "ButtonSlot_1",
+        "export_index": 1,
+        "class": "ButtonSlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Size": {
+          "x": 512.0,
+          "y": 512.0
+        },
+        "bOverride_Cursor": true,
+        "Clipping": "EWidgetClipping::ClipToBounds"
+      },
+      "children": [],
+      "children_count": 0
+    }
+  ],
+  "orphan_widget_paths": [],
+  "texts": [],
+  "animations": [],
+  "asset_refs": [],
+  "unresolved_refs": [],
+  "issues": [],
+  "screens": {
+    "primary": "main_hud",
+    "groups": [
+      "main_hud"
+    ]
+  }
+}
