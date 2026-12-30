@@ -98,7 +98,14 @@ def cmd_ensure_clone(args):
     ensure_repo(cwd)
     if not existed:
         fetch_all(cwd)
-        git(["checkout", "-q", "-B", "main", "refs/remotes/origin/main"], cwd=cwd)
+        # .git is excluded from checkpoints, so a restored workspace can contain the
+        # repo worktree files without a .git directory. A plain checkout then fails
+        # with "untracked working tree files would be overwritten". Force checkout and
+        # clean restored untracked files in the repo clone directory if needed.
+        co = git(["checkout", "-q", "-f", "-B", "main", "refs/remotes/origin/main"], cwd=cwd, check=False)
+        if co.returncode != 0:
+            git(["clean", "-fd"], cwd=cwd, check=False)
+            git(["checkout", "-q", "-f", "-B", "main", "refs/remotes/origin/main"], cwd=cwd)
         print(f"Cloned {repo_slug()} into {cwd} (main)")
     else:
         fetch_all(cwd)

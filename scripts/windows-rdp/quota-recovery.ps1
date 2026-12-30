@@ -7,8 +7,8 @@ param([switch]$FunctionsOnly)
 # - On idle: validates the pushed branch/report; if valid records done/helper-done and
 #   moves to the next board task; otherwise nudges the agent with exact validation errors.
 # - Periodically checkpoints workspace + OpenCode DB to the runner repo release agent-state.
-# - On free-limit: sends "complete", checkpoints, dispatches a replacement RDP run for the
-#   same agent number, then shuts this run down (storm guard 2 replacements / 30 min).
+# - On free-limit: sends "complete", then WAITS on the same RDP until the provider
+#   retry window passes (no replacement RDP, no VM churn) and re-probes the same session.
 # - On a new RDP after checkpoint restore: any restored session that is already at the
 #   free limit is removed (API DELETE) and a fresh session is started on this RDP instead
 #   of immediately failing/looping replacements.
@@ -540,12 +540,45 @@ function Invoke-TokenLimitShutdown {
   }
   if ([string]$entry.status -eq "shutdown_requested") { return }
   if ([string]$entry.status -eq "recovered") { return }
+  $nowWait = (Get-Date).ToUniversalTime()
   if ([string]$entry.status -eq "waiting_limit") {
-    # Checkpoint restored from the old wait-in-runner watchdog: proceed straight to
-    # checkpoint + replacement RDP instead of returning and staying parked.
-    $entry.status = "checkpointing"
+    # Stay on THIS RDP until the free-limit window passes; replacing the RDP just
+    # creates a fresh session that gets the same provider free-limit in seconds and
+    # churns VMs. Re-probe the same session when retryAt is reached.
+    $retryAt = $null
+    try { if ($entry.retryAt) { $retryAt = [datetime]::Parse([string]$entry.retryAt).ToUniversalTime() } } catch {}
+    if ($retryAt -and $nowWait -lt $retryAt) { return }
+    Write-Log "Free-limit wait elapsed for session $sid; retrying on the same RDP (no replacement)."
+    $waitTask = Get-CurrentTask
+    try {
+      if ($waitTask) {
+        Send-TaskNudge -Svc $Svc -SessionId $sid -Task $waitTask -Reason "free-limit wait elapsed; resume task now"
+      } else {
+        $null = Send-OpenCodePrompt -Svc $Svc -SessionId $sid -Text "The free usage limit wait window has passed. Continue your current task now."
+      }
+    } catch {
+      Write-Log "Retry prompt failed for session ${sid}: $($_.Exception.Message)"
+    }
+    $checkWait = Test-SessionReply -Svc $Svc -SessionId $sid -TimeoutSeconds $script:ProbeWaitSeconds
+    if ($checkWait.Status -eq "ok") {
+      $entry.status = "recovered"
+      $entry.recoveredAt = (Get-Date).ToUniversalTime().ToString("o")
+      $State.handledErrors[$fp] = $entry
+      Save-WatchdogState -State $State
+      Write-Log "Free-limit wait recovered for session $sid; continuing on the same RDP."
+      return
+    }
+    $retryWaitMs = [long]$checkWait.RetryAfterMs
+    if ($retryWaitMs -le 0) { $retryWaitMs = 300000 }
+    if ($retryWaitMs -lt 120000) { $retryWaitMs = 120000 }
+    $jitterWaitMs = [long](($script:AgentNumber * 47) % 300) * 1000
+    $nextWaitAt = (Get-Date).ToUniversalTime().AddMilliseconds($retryWaitMs + $jitterWaitMs).ToString("o")
+    $entry.retryAt = $nextWaitAt
+    $entry.limitStatus = [string]$checkWait.Status
     $State.handledErrors[$fp] = $entry
     Save-WatchdogState -State $State
+    Write-Log "Still limited for session $sid (status=$($checkWait.Status), retryAfterMs=$retryWaitMs); WAITING on the same RDP until $nextWaitAt."
+    return
   }
   $limitRetryAfterMs = [long]0
 
@@ -590,62 +623,28 @@ function Invoke-TokenLimitShutdown {
       Write-Log "Free-limit recovered for session $sid after 'complete' (status=$($check.Status)); no shutdown."
       return
     }
-    $entry.status = "checkpointing"
-    $entry.limitStatus = [string]$check.Status
-    $State.handledErrors[$fp] = $entry
-    Save-WatchdogState -State $State
-    Write-Log "Session $sid still limited (status=$($check.Status)); saving final checkpoint before replacement."
     $limitRetryAfterMs = Get-LimitRetryAfterMs -Check $check -Event $Event
   }
 
-  # Free-limit -> new RDP (user directive 2026-12-27): do NOT sit waiting in this
-  # runner for retryAfterMs (~60 min) while the agent appears removed from the fleet.
-  # Save the checkpoint and dispatch a replacement windows-rdp run for this agent right
-  # away; the replacement opens a FRESH OpenCode session on a new RDP and continues the
-  # same task. (The previous wait-in-runner change left all 8 active wave-4 agents
-  # parked in "limit" for ~1 hour.)
-  Write-Log "Free-limit persists on session $sid (retryAfterMs=$limitRetryAfterMs); saving checkpoint and dispatching replacement RDP now."
-
-  # Replacement storm guard: on 2026-12-26 the free gateway rejected fresh runners
-  # immediately, and each replacement spawned another replacement. Allow at most
-  # 2 automatic replacements per agent per 30 minutes; after that just stop and
-  # let the phone-side dispatcher decide when to retry. The counter is written
-  # BEFORE the checkpoint so the next runner restores it.
-  $nowUtc = (Get-Date).ToUniversalTime()
-  $cutoff = $nowUtc.AddMinutes(-30)
-  $recent = @()
-  foreach ($t in @($State["replacementTimes"])) {
-    if (-not $t) { continue }
-    try {
-      $dt = [datetime]::Parse([string]$t).ToUniversalTime()
-      if ($dt -gt $cutoff) { $recent += $dt.ToString("o") }
-    } catch {}
-  }
-  $allowReplace = ($recent.Count -lt 2)
-  if ($allowReplace) { $recent += $nowUtc.ToString("o") }
-  $State["replacementTimes"] = $recent
-  Save-WatchdogState -State $State
-
-  # Mark the fingerprint handled BEFORE saving the checkpoint so the replacement RDP
-  # cannot re-detect this same limit message and immediately replace itself in seconds.
-  $entry.status = "shutdown_requested"
-  $entry.shutdownAt = (Get-Date).ToUniversalTime().ToString("o")
+  # Free-limit -> WAIT ON THE SAME RDP (user directive 2026-12-30: stop creating and
+  # shutting off RDPs every few minutes). Fresh sessions on replacement RDPs get the
+  # SAME provider FreeUsageLimitError within seconds, so replacing the RDP cannot
+  # recover the agent; it only churns VMs. Park this RDP until the provider retry
+  # window passes, then re-probe the same session. If the workflow later nears its
+  # job time limit, the normal job_time_limit path handles the replacement.
+  $prevStatus = [string]$entry.status
+  if ($limitRetryAfterMs -le 0) { $limitRetryAfterMs = 900000 }
+  if ($limitRetryAfterMs -lt 120000) { $limitRetryAfterMs = 120000 }
+  $jitterMs = [long](($script:AgentNumber * 47) % 300) * 1000
+  $nextAt = (Get-Date).ToUniversalTime().AddMilliseconds($limitRetryAfterMs + $jitterMs).ToString("o")
+  $entry.status = "waiting_limit"
+  $entry.priorStatus = $prevStatus
+  $entry.limitStatus = "free_limit"
+  $entry.retryAt = $nextAt
   $State.handledErrors[$fp] = $entry
-  $State.shutdownRequested = $true
+  $State.shutdownRequested = $false
   Save-WatchdogState -State $State
-
-  $saved = Invoke-CheckpointSave -Reason "token_limit" -Retries 3
-  if (-not $saved) {
-    Write-Log "Final checkpoint failed after retries; dispatching replacement anyway so the limited runner is not left stranded."
-  }
-
-  if ($allowReplace) {
-    [void](Request-ReplacementRun)
-  } else {
-    Write-Log "Replacement storm guard: $($recent.Count) automatic replacements for agent-$($script:AgentNumber) in last 30m; NOT dispatching another."
-  }
-  Request-Shutdown -Reason "token_limit"
-  $script:StopWatchdog = $true
+  Write-Log "Free-limit persists on session $sid (retryAfterMs=$limitRetryAfterMs); WAITING on the same RDP until $nextAt instead of replacing the RDP (no VM churn)."
 }
 
 function Get-CompletedIdleEvent {
