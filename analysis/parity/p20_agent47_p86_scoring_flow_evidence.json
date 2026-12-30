@@ -4,7 +4,8 @@
   "slice": "scoring/result transition verification in host playthrough trace; verify p86 scoring evidence matches p20 flow",
   "tool": "tools/parity/p20_agent47_scoring_flow_audit.py",
   "tool_audit_version": "p20-agent47-scoring-flow-v1",
-  "tool_tests": "tests/parity/test_p20_agent47_scoring_flow_audit.py (9 unittest cases, 79 checks on valid synthetic post-p86 trace)",
+  "tool_tests": "tests/parity/test_p20_agent47_scoring_flow_audit.py (10 unittest cases, 79 checks on valid synthetic p20+p86 post-p86 trace)",
+  "historical_note": "This manifest records the first-pass pre-p86 audit (owner WIP 486a7c4) and the p86-branch-standalone expectations. After merging p86 into p20 the merged golden differs: default r15 hash f142f4eacaa64e57, seed 12345 hash 9e84f08d4bc2958c (559 entries), because p20 also carries p15/p16/p71 session updates. The p86 standalone 9b591e95711a7b4e / 547 / 2107e5fbaadcf063 values are stale for p20. See analysis/parity/p20_agent47_post_p86_integration_evidence.json and analysis/parity/p20_agent47_post_p86_scoring_flow_audit.json.",
   "p86_reference": {
     "branch": "origin/agent-5/p86",
     "sha": "3249452b2fa56f4ab10db2e13459453a72c566f4",
@@ -98,5 +99,6 @@
     "score_coins": "delta=0 value=0 (or omitted if zero-delta score records are skipped)",
     "trace_sha256": "changes after p86 merge; must be regenerated and re-audited with tools/parity/p20_agent47_scoring_flow_audit.py"
   },
-  "status": "pre-p86 owner WIP trace fails audit; awaiting owner merge of origin/agent-5/p86 and pushed sha for post-merge re-audit"
+  "status": "HISTORICAL (pre-p86 owner WIP trace audit). The p86 expectation values above were p86-branch-standalone (pre-p15/p16 base) and are NOT valid for the merged p20+p86 tree; see analysis/parity/p20_agent47_post_p86_integration_evidence.json and analysis/parity/p20_agent47_post_p86_scoring_flow_audit.json for the verified post-p86 merged values (session_trace_hash f142f4eacaa64e57, seed 12345 9e84f08d4bc2958c).",
+  "superseded_by": "analysis/parity/p20_agent47_post_p86_integration_evidence.json"
 }

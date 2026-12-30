@@ -53,9 +53,9 @@ or asset was consulted; no original game files are committed.
 | `tests/gameplay/test_main_game_session_evidence.cpp` | JSON cross-check of states/transitions, names/enums/factories, parser, services, policies, title helpers, trace hash |
 | `tests/gameplay/test_main_game_session_flow.cpp` | Map entry, install, PlayDrinkToBoard, Shuffle/Trick/Glass, Bartender branches, SelectedGlassBoth/Cheer, SuggestChangeRules, DrawCard/ChoiseSkillItem |
 | `tests/gameplay/test_main_game_session_results.cpp` | ReduceAlcohol, CustomDeck/1stCheers, CoinFlip T18/T19, Cheer bust routing, BustPlayer T23/T24/T25, BustBoth T27, GameOver G10/G11, Ending family, pause/menu blocking |
-| `tests/gameplay/test_main_game_session_scenario.cpp` | Deterministic full-round golden (`559` trace entries, `32` ticks, hash `1b08c7f87df23b21`, other seed `2e1c9e514393f1cd`) |
+| `tests/gameplay/test_main_game_session_scenario.cpp` | Deterministic full-round golden (`559` trace entries, `32` ticks, merged p20+p86 hash `f142f4eacaa64e57`, other seed `9e84f08d4bc2958c`) |
 | `tests/gameplay/test_game_menu_flow.cpp` / `test_native_script_effects.cpp` | Q6 12/12 and Q8 17/17 helper tests |
-| `analysis/gameplay/r15_full_round_trace.txt` | Retained **legacy r15** reference trace (547 entries, hash `ae59211c19d6af4e`, 31,960 bytes LF); current p15 golden is asserted by `test_main_game_session_scenario.cpp` |
+| `analysis/gameplay/r15_full_round_trace.txt` | Merged p20+p86 golden reference trace (559 entries, hash `f142f4eacaa64e57`, 33,221 bytes LF, sha256 `7662038d4acb948beee98780554befd166f233385a714f372ceadff3ed398107`); matches `test_main_game_session_scenario.cpp` |
 
 Root `CMakeLists.txt` keeps `dg_gameplay_session`/`dg_gameplay_session_tests`
 in `_dg_required_targets`; `tests/gameplay/CMakeLists.txt` registers the
@@ -306,41 +306,50 @@ G08 cleanly. Boot/title paths G01-G05/G12/G13 stay in r11.
 
 `run_full_round_scenario(seed)` drives map entry `From=NewGame?` -> G09 ->
 Start -> six turn loops (six safe/drink rounds covering T12/T13, T14,
-BustBartender T21/T26 with host victory-coin hook 100, BustPlayer T25 with LP
-remaining, BustPlayer T23 with LP 0) -> GameOver -> Retry G10 clear. The host
-scenario policy takes T12 fast path when `cheer_count % 3 != 0`, forcing T13
-main path after the third Cheer; the host victory-coin hook supplies 100 coins.
+BustBartender T21/T26, BustPlayer T25 with LP remaining, BustPlayer T23 with
+LP 0) -> GameOver -> Retry G10 clear. The host scenario policy takes the T12
+fast path when `cheer_count % 3 != 0`, forcing the T13 main path after the
+third Cheer. p86 removed the synthetic host `victory_coin_reward = 100` hook;
+BustBartender now uses the recovered p07 U08 reward default (the scenario
+context has zero battle alcohol/overkill), so `victory_coin` records
+`base=0 coins=0 resolved=true unresolved=` and `add_coin` records
+`amount=0 coin=0->0`.
 
-Reference command from repo root (build dir `C:\dgps4-a20\build-p15`):
+Reference command from repo root (merged p20+p86 build dir `build-p20`):
 
 ```powershell
-..\build-p15\bin\dg_gameplay_session_trace.exe full_round > $env:TEMP\p15_trace.txt
+..\build-p20\bin\dg_gameplay_session_trace.exe full_round > $env:TEMP\p20_trace.txt
 ```
 
-Observed p15 output (LF bytes, header `scenario=full_round` + 559 entries +
-trailers):
+Observed merged p20+p86 output (LF bytes, header `scenario=full_round` + 559
+entries + trailers):
 
 | Metric | Value |
 | --- | --- |
 | Trace entries | 559 (`format_trace` lines) |
 | Ticks | 32 |
-| Trace hash (FNV-1a 64) | `1b08c7f87df23b21` |
-| CLI file size / SHA-256 | 33,225 bytes / `f5cfea99ff775c53d9d9c9e2c70563dcf8ef7406bff31c0d2e94f293a87d080f` |
-| Seed 12345 hash | `2e1c9e514393f1cd` (same 559 entries/32 ticks, different text/hash) |
+| Trace hash (FNV-1a 64) | `f142f4eacaa64e57` |
+| CLI file size / SHA-256 | 33,221 bytes / `7662038d4acb948beee98780554befd166f233385a714f372ceadff3ed398107` |
+| Seed 12345 hash | `9e84f08d4bc2958c` (same 559 entries/32 ticks, different text/hash) |
 | Visited states (first visit) | `MapEntry, Start, PlayDrinkToBoard, ShuffleDrinksOnBoard, SelectTrickCard, SelectGlassPlayer, SelectGlassBartender, SelectedGlassBoth, Cheer, DrawCard, SuggestChangeRules, BustBartender, ChoiseSkillItem, BustPlayer, GameOver` |
 | Transition entries | 57 total: T01=1, T02=6, T03=6, T04=6, T05=6, T07=6, T09=3, T10=6, T11=3, T12=4, T13=1, T14=2, T20=2, T21=1, T23=1, T25=1, T26=1, G10=1 |
 | Map-entry marker (first lines) | `from_option ... From=NewGame branch=NewGame`, `script CS_EVENT_000_00 async`, `clear_start_new_game ... bStartNewGame=false`, `start_game_phase ... StartGamePhase 0x144dd6b90 -> OnStartGamePhase(+0x38) -> GA_MainGameState_Start Level=0` |
 
-`analysis/gameplay/r15_full_round_trace.txt` remains the older r15 golden
-(547 entries, hash `ae59211c19d6af4e`) for historical comparison; do not use it
-for p15 behavior checks.
+`analysis/gameplay/r15_full_round_trace.txt` is the merged p20+p86 golden
+reference trace (559 entries, hash `f142f4eacaa64e57`, 33,221 bytes LF, sha256
+`7662038d4acb948beee98780554befd166f233385a714f372ceadff3ed398107`), matching
+`test_main_game_session_scenario.cpp`. The p86-standalone reference
+(547 entries, hash `9b591e95711a7b4e`) predates p15/p16 and is stale for p20.
 
 ## 10. Tests and verification
 
-- `ctest --test-dir build-p15 -j 8`: **143/143 passed** (full host suite).
-- Session target `dg_gameplay_session_tests`: **28/28** tests; evidence,
+- Merged p20+p86 host suite (`ctest --test-dir build-p20 -C Release -j 4`):
+  **185/185 passed** (0 failed, 20.91 s; owner head `48388701`).
+- `ctest --test-dir build-p15 -j 8`: **143/143 passed** (historical p15 baseline).
+- Session target `dg_gameplay_session_tests`: **29/29** tests; evidence,
   flow, results, and scenario golden with 559 entries/32 ticks/hash
-  `1b08c7f87df23b21`, seed sensitivity, all 57 transition counts.
+  `f142f4eacaa64e57`, seed sensitivity (`9e84f08d4bc2958c`), all 57 transition
+  counts.
 - Helper targets: `dg_game_menu_flow_tests` **12/12**,
   `dg_native_script_effects_tests` **17/17**, `dg_bar_rules_tests` **19/19**,
   `dg_bar_runtime_tests` **7/7**.

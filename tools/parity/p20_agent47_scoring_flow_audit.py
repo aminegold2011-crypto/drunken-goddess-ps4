@@ -7,13 +7,13 @@ against the recovered p86 evidence:
 * difficulty select stage (``WB_DifficultySelect`` + ``bind_difficulty_select``):
   recovered Normal preview values (alcohol_max 15, lp 0, initial_hand 0,
   hand_limit 2, level 1, max_level 20) and real localized English labels.
-* bar round session golden: ``run_full_round_scenario(20261229)`` must match
-  p86 recovered pins (559 entries, 32 ticks, trace hash 9b591e95711a7b4e,
-  seed 12345 => 547 entries / 2107e5fbaadcf063). On the merged agent-44/p20
-  branch (which also carries the p15/p71 session updates + recovered U01
-  classification) the r15 golden is 559 entries / 32 ticks with trace hash
-  f142f4eacaa64e57 (seed 12345 => 559 / 9e84f08d4bc2958c); pass
-  ``--session-trace-hash f142f4eacaa64e57`` for that merged baseline.
+* bar round session golden: on the merged agent-44/p20 branch (which carries
+  the p15/p71 session updates + recovered U01 classification + the p86 coin
+  hook removal) the r15 golden is 559 entries / 32 ticks / trace hash
+  f142f4eacaa64e57 (seed 12345 => 559 / 9e84f08d4bc2958c). The p86 branch
+  standalone pins (9b591e95711a7b4e; seed 12345 => 547 / 2107e5fbaadcf063)
+  predate the p15/p16 recovery and are stale for p20. Use
+  ``--session-trace-hash`` only when auditing a different baseline.
 * BustBartender victory coin reward: p86 removed the synthetic
   ``victory_coin_reward = 100`` host hook; the recovered p07 U08 default yields
   ``base=0 coins=0 resolved=true unresolved=`` and ``add_coin amount=0
@@ -28,7 +28,9 @@ against the recovered p86 evidence:
 
 The audit is intentionally strict: the pre-p86 base (origin/agent-44/p20
 @486a7c4) produces status_rows=6, victory_coin base=100/coins=200
-unresolved=U08 and session hash 18ab32864d7c9869, all of which fail here.
+unresolved=U08 and session hash 18ab32864d7c9869; the pre-p20 p86 standalone
+slice produced 9b591e95711a7b4e. Both stale hashes and all pre-p86 scoring
+values fail here.
 
 Usage:
     python tools/parity/p20_agent47_scoring_flow_audit.py --trace trace.jsonl \
@@ -47,18 +49,24 @@ from pathlib import Path
 
 AUDIT_VERSION = "p20-agent47-scoring-flow-v1"
 
-# Recovered p86 expectations. Sources:
-#  * tools + analysis/gameplay/r15_full_round_trace.txt (origin/agent-5/p86
-#    @3249452b, sha256 6100d6d0c920eed9bab6f8609f7510b27f18146237ee8326ca44c5e3a7d80131)
+# Recovered p20+p86 merged expectations. Sources:
+#  * tools + analysis/gameplay/r15_full_round_trace.txt (merged p20+p86
+#    regenerated golden from origin/agent-44/p20 @48388701: 559 entries,
+#    32 ticks, hash f142f4eacaa64e57; seed 12345 => 559 /
+#    9e84f08d4bc2958c; 33,221 bytes LF, sha256
+#    7662038d4acb948beee98780554befd166f233385a714f372ceadff3ed398107)
 #  * tests/gameplay/test_scoring.cpp (lv1 level_stat_rows == 4 descriptors)
 #  * tests/scoring_ui/test_scoring_ui.cpp (bind_game_over status_rows == 4)
 #  * tests/gameplay/test_main_game_session_scenario.cpp (559 entries, 32 ticks,
-#    trace_hash 9b591e95711a7b4e; seed 12345 -> 547 / 2107e5fbaadcf063)
-P86_SESSION_TRACE_HASH = "9b591e95711a7b4e"
+#    trace_hash f142f4eacaa64e57; seed 12345 -> 559 / 9e84f08d4bc2958c)
+#  * the p86 standalone slice (origin/agent-5/p86 @3249452b, pre-p15/p16 base)
+#    pinned 9b591e95711a7b4e / seed 12345 547 / 2107e5fbaadcf063; those stale
+#    values are rejected by the tests, not used as defaults.
+P86_SESSION_TRACE_HASH = "f142f4eacaa64e57"
 P86_SESSION_ENTRIES = 559
 P86_SESSION_TICKS = 32
-P86_SEED12345_HASH = "2107e5fbaadcf063"
-P86_SEED12345_ENTRIES = 547
+P86_SEED12345_HASH = "9e84f08d4bc2958c"
+P86_SEED12345_ENTRIES = 559
 
 DIFFICULTY_SELECTED = {
     "difficulty": "normal",
@@ -478,9 +486,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--quiet", action="store_true", help="only print failures")
     parser.add_argument(
         "--session-trace-hash", default=P86_SESSION_TRACE_HASH,
-        help="expected r15 session trace hash (default: p86 branch constant; "
-             "pass the merged agent-44/p20 golden f142f4eacaa64e57 when the "
-             "p20 branch carries the p15/p71 session updates)")
+        help="expected r15 session trace hash (default: merged p20+p86 golden "
+             "f142f4eacaa64e57; override only for an alternate baseline)")
     args = parser.parse_args(argv)
     try:
         result = audit_file(args.trace, session_trace_hash=args.session_trace_hash)

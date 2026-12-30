@@ -2,162 +2,220 @@
 
 ## Summary
 
-Helper slice on `agent-47/help-p20` (base `origin/agent-44/p20` @ `486a7c4`):
-scoring/result transition verification in the host playthrough trace and p86
-scoring-evidence conformance.
+Helper slice on `agent-47/help-p20`, now based on the owner's final pushed
+branch `origin/agent-44/p20` @ `4838870172f38f0925c02722a5799bccef1c88cc`
+(`origin/agent-5/p86` @ `3249452b2fa56f4ab10db2e13459453a72c566f4` is an
+ancestor via merge `6ff4cc7c`).
 
-Key outcome: **`origin/agent-44/p20` @ `486a7c4` does not include the p86
-scoring/result work** (`origin/agent-5/p86` @ `3249452b` is not an ancestor;
-merge-base is `b6fd9a2f`). The owner WIP playthrough runner built on that base
-produces a trace whose scoring/result records contradict recovered p86
-evidence. A deterministic audit tool (new files only) was added to assert the
-recovered p86 values; on the pre-p86 WIP trace it fails 11/79 checks, and on a
-post-p86 trace it passes 79/79 (self-test). The owner has the merge recipe and
-must regenerate the trace after merging p86.
+Outcome: **PASS**. The merged p20+p86 host playthrough trace
+(`analysis/parity/p20_full_playthrough.trace.jsonl`) satisfies the recovered
+p86 scoring/result evidence:
 
-Also verified independently on `origin/agent-5/p86` @ `3249452b` (detached
-worktree, separate build dir): build 505 targets OK, `ctest` 161/161 PASS.
+- `session_trace_hash = f142f4eacaa64e57`, 559 entries / 32 ticks (seed 12345
+  => 559 entries / `9e84f08d4bc2958c`)
+- BustBartender `victory_coin` records `base=0 coins=0 resolved=true
+  unresolved=`; `add_coin` records `amount=0 coin=0->0`; `score coins` for
+  `bust_bartender_victory_coin` has delta 0 / value 0 (rabbit reward 50 is
+  unchanged)
+- result stage binds 4 level-1 status rows (`result_status_rows=4`,
+  `result_bound=37`), growth transition `xp_granted=0 total_xp=0->0
+  level=1->1 ticks=1 finished=true`, choice dialog
+  `left=SYS_05BTN_END_000 right=SYS_05BTN_TTL_000 use_money=false
+  retry_text_resolved=true`, gauge `1`/`20`, bound choice `Title Screen`
+- the audit passes **79/79** checks on the committed owner trace (732 records,
+  730 body records, 99,102 bytes, sha256
+  `8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8`)
+- independent full builds of the merged scratch tree (184/184 ctest) and the
+  final owner head (602 build steps; **185/185 ctest passed, 0 failed,
+  20.91 s**) both pass.
+
+This helper branch updates the audit's default pins from p86-standalone stale
+values to the merged golden, refreshes evidence/tests, regenerates the stale
+`analysis/gameplay/r15_full_round_trace.txt`, and fixes stale golden rows in
+`docs/gameplay/session_controller.md` and `docs/gameplay/state_machine.md`.
 
 ## Findings
 
-### 1. p20 base lacks p86 (integration gap)
+### 1. Historical pre-p86 state (fixed by owner merge)
 
-```
-git merge-base origin/agent-44/p20 origin/agent-5/p86   -> b6fd9a2fa41c34737db946899b5e10552dcc1b32
-git merge-base --is-ancestor origin/agent-5/p86 486a7c4 -> exit 1 (not ancestor)
-git diff --stat origin/agent-44/p20 origin/agent-5/p86 -- src/gameplay/scoring.* src/gameplay/main_game_session.* src/scoring_ui/ tests/scoring_ui/test_scoring_ui.cpp
-  -> 6 files, 957 insertions(+), 572 deletions(-)
-```
+The first helper delivery was based on `origin/agent-44/p20` @ `486a7c4`,
+which did not contain p86 (`git merge-base --is-ancestor origin/agent-5/p86
+486a7c4` exited 1; merge-base `b6fd9a2fa41c34737db946899b5e10552dcc1b32`).
+The pre-p86 owner trace (`p20_agent9_trace_pre_p86.jsonl`) fails the audit
+**68/79 (11 failures)**: session hash `18ab32864d7c9869`, synthetic
+`victory_coin base=100 coins=200 resolved=true unresolved=U08`, `add_coin
+amount=200 coin=0->200`, coin score delta/value 200, and `status_rows=6`.
+The p86 slice alone (`3249452b`, detached worktree/build) passed 161/161
+ctest; its source was merged into the owner branch at `6ff4cc7c`.
 
-`src/playthrough/playthrough.cpp` (uncommitted owner WIP) calls
-`scoring_ui::bind_difficulty_select`, `scoring_ui::bind_game_over(...,
-default_scoring_hooks)` and `scoring::simulate_growth_transition`, so on the
-`486a7c4` base the result stage uses the pre-p86 adapters:
+### 2. Merge conflict resolution independently reproduced
 
-- `src/gameplay/scoring.cpp` facade defaults are not rebound to
-  `scoring_recovered`; `evaluate_victory_coin_reward` has no recovered U08
-  default.
-- `src/scoring_ui/scoring_ui.cpp` retains the guessed-English
-  `resolve_key(key, fallback_en)` fallback and pre-p86 choice/status binding.
-- `src/gameplay/main_game_session.cpp` still installs the synthetic
-  `victory_coin_reward = 100` hook that p86 removed.
+I merged `origin/agent-5/p86` @ `3249452b` onto `a35c7023` in scratch worktree
+`C:\dgps4-a47\wt_p20_p86_a47` and resolved the same 5 conflicts:
 
-Scratch merge test (`git merge --no-ff origin/agent-5/p86` on a worktree of
-`486a7c4`) shows only 5 conflicts, all resolvable:
+- `src/gameplay/main_game_session.cpp`: keep p20's recovered policies; remove
+  only p86's synthetic `victory_coin_reward = 100` hook. Do not import p86's
+  older `SessionPolicies`/session expectations (p86 predates p15/p16/p71).
+- `tests/gameplay/test_main_game_session_scenario.cpp`: keep p20's integrated
+  559-entry scenario checks; refresh only the post-hook pins to default
+  `f142f4eacaa64e57`, seed 12345 `9e84f08d4bc2958c`, `victory_coin base=0
+  coins=0 resolved=true` and add `add_coin amount=0 coin=0->0`. Taking p86's
+  `547 / 9b591e95711a7b4e / 2107e5fbaadcf063` pins fails 3 checks on the
+  merged tree.
+- `tests/scoring_ui/test_scoring_ui.cpp`: keep p86 semantics
+  (`status_rows==4`, `resolve_key(item.category)`, `play_rate_resolved=true`)
+  with p20 render-hash pins `0x1C39E09591ACDF34`,
+  `0x8F28054BA7184F0F`, `0x1833930D289C79E7`, `0xC91CF415C2647089`,
+  `0xC866C7E61C84218F` (bound_hash), `0xBD44E25EC3D874B7`; p86's six
+  standalone hash pins fail 6 checks here.
+- `tests/gameplay/test_p16_agent45_signed_number.py`: took p86's comment-only
+  refresh (numbers 18/12/15 unchanged).
+- `docs/gameplay/session_controller.md`: kept p20's doc; golden rows were
+  refreshed on this helper branch (section 3 below).
 
-- `docs/gameplay/session_controller.md`
-- `src/gameplay/main_game_session.cpp`
-- `tests/gameplay/test_main_game_session_scenario.cpp`
-- `tests/gameplay/test_p16_agent45_signed_number.py`
-- `tests/scoring_ui/test_scoring_ui.cpp`
+On owner final `48388701`, `src/gameplay/scoring.cpp`,
+`src/gameplay/scoring.h`, `src/scoring_ui/scoring_ui.cpp` and
+`src/scoring_ui/scoring_ui.h` are byte-identical to p86 @ `3249452b` (empty
+`git diff --stat` between the two branches for those four files), confirming
+the recovered p86 scoring/UI semantics were preserved.
 
-`src/gameplay/scoring.cpp`, `scoring.h`, `scoring_ui.cpp`, `scoring_ui.h`,
-`main_game_session.h` and `tests/gameplay/test_main_game_session_results.cpp`
-auto-merge cleanly. p86 touches 21 files in total.
+### 3. Stale artifacts found in the owner final tree (refreshed here)
 
-### 2. Owner WIP trace (pre-p86) vs recovered p86 evidence
-
-Captured by running the owner's local binary
-`agent-44:build-p20/bin/dg_playthrough.exe` into a remote temp output dir
-(`C:\Users\RDP\AppData\Local\Temp\p20_a47_pre\trace.jsonl`; binary built
-2026-12-30 17:59 from uncommitted WIP on base `486a7c4`):
-
-- trace: 98,170 bytes, 730 records, sha256
-  `e5c546ee7c3e3251a3bac46dc034a06427044082c4125db5d2380e0a79ba4246`
-- audit: **68/79 checks passed, 11 failed**
-
-| Transition | Pre-p86 owner trace | p86 recovered evidence |
-| --- | --- | --- |
-| Session golden | `session_trace_hash=18ab32864d7c9869` (559 entries, 32 ticks) | `9b591e95711a7b4e` (559/32; `test_main_game_session_scenario.cpp`); seed 12345 = 547 / `2107e5fbaadcf063` |
-| BustBartender `victory_coin` | `base=100 coins=200 resolved=true unresolved=U08` | `base=0 coins=0 resolved=true unresolved=` (`analysis/gameplay/r15_full_round_trace.txt:347`) |
-| `add_coin` | `amount=200 coin=0->200` | `amount=0 coin=0->0` (r15 line 348) |
-| score `coins` | delta 200, value 200 | delta 0, value 0 |
-| Result `growth_transition.status_rows` | 6 | 4 (`test_scoring.cpp` level 1 = 4 descriptors; `test_scoring_ui.cpp` `status_rows==4`) |
-| summary `result_status_rows` | 6 | 4 |
-
-Already p86-conformant in the pre-p86 trace (kept as audit expectations):
-
-- difficulty stage: `difficulty_selected` normal / level 1 / max_level 20 /
-  alcohol_max 15 / hand_limit 2 / initial_hand 0 / lp 0 / bound 27; menu
-  values 15/0/0/2 and localized labels `Max Intoxication`,
-  `Lives (number of candles)`, `Starting Hand Size`, `Max Hand Size`.
-- GameOver session events: `growth_transition` `xp_granted=0 total_xp=0->0
-  level=1->1 ticks=1 finished=true`; `add_battle_xp` `xp=0 total_xp=0 level=1`;
-  `choice_dialog` and binder data `left=SYS_05BTN_END_000
-  right=SYS_05BTN_TTL_000 use_money=false retry_text_resolved=true
-  hide_retry_button=false`; `growth_layout` retry/title maps + `From=Menu?` +
-  `fade_out_delay=0.600000`.
-- result score records `xp.total=0/delta 0`, `player.level=1/delta 0`;
-  bound gauge texts `1`/`20`; bound choice `TextBox_Left="Title Screen"`.
-
-### 3. Expected post-p86 owner trace (to re-verify after merge)
-
-After merging `origin/agent-5/p86` @ `3249452b` and regenerating:
-
-- `session_trace_hash = 9b591e95711a7b4e` (559 entries, 32 ticks)
-- `victory_coin detail = base=0 coins=0 resolved=true unresolved=`
-- `add_coin detail = amount=0 coin=0->0`; coin score delta/value 0
-- `result_status_rows = 4` (p86 binder binds 4 status rows; `result_bound`
-  remains > 0 but is not pinned by p86 tests)
-- trace bytes/sha256 change and must be re-published; all 79 audit checks
-  should pass.
+- `analysis/gameplay/r15_full_round_trace.txt` on owner `48388701` was still
+  p86-standalone (551 lines, 547 entries, 31,956 B, hash
+  `9b591e95711a7b4e`). It is regenerated from the merged final binary:
+  563 lines (559 entries + suffix), 33,221 B LF, sha256
+  `7662038d4acb948beee98780554befd166f233385a714f372ceadff3ed398107`,
+  hash `f142f4eacaa64e57`; `victory_coin`/`add_coin` are lines 360-361.
+  Seed 12345 output is 559 entries / 32 ticks / hash
+  `9e84f08d4bc2958c`, 33,221 B LF, sha256
+  `100da98527588a7441a9390d03d1fe57d97cd8456b6db90651228df9fa4ac34f`.
+- `tools/parity/p20_agent47_scoring_flow_audit.py` defaulted to p86's stale
+  `9b591e95711a7b4e`, so the default audit on the merged trace passed 78/79
+  and needed `--session-trace-hash f142f4eacaa64e57`. Defaults/constants are
+  now the merged golden `f142f4eacaa64e57` (seed 12345
+  `9e84f08d4bc2958c` / 559 entries); the `--session-trace-hash` override is
+  retained and documented for alternate baselines.
+- `tests/parity/test_p20_agent47_scoring_flow_audit.py` fixture still used
+  `9b591e95711a7b4e`; updated to `f142f4eacaa64e57`, rejects both stale
+  hashes (`18ab32864d7c9869` and `9b591e95711a7b4e`) and tests the override
+  (10 tests, 79 checks on the valid fixture).
+- `docs/gameplay/session_controller.md` described the r15 file as legacy
+  `547 entries / ae59211c19d6af4e / 31,960 B` and documented the p15-only
+  golden (`1b08c7f87df23b21`, seed `2e1c9e514393f1cd`, 33,225 B /
+  `f5cfea99...`) plus the synthetic 100-coin hook. Updated to merged values
+  (section 9, golden table, section 10 suite counts/hashes).
+- `docs/gameplay/state_machine.md` I16 still listed `28/28` session tests and
+  the p15-only golden `1b08c7f87df23b21` / `2e1c9e514393f1cd`; updated to
+  29/29 and `f142f4eacaa64e57` / `9e84f08d4bc2958c`.
+- `analysis/parity/p20_agent47_p86_scoring_flow_evidence.json` is kept as
+  historical first-pass evidence, explicitly marked `HISTORICAL` and
+  `superseded_by` the new integration evidence JSON.
 
 ## Changes
 
-New files only (no existing owner/helper files modified on the base):
+Modified/added on top of `origin/agent-44/p20` @ `48388701` (no original
+game assets, no media, no secret material):
 
-- `tools/parity/p20_agent47_scoring_flow_audit.py` — deterministic,
-  stdlib-only audit of scoring/result transitions in a `dg-parity-trace-v1`
-  JSONL trace against recovered p86 evidence; prints pass/fail checks and can
-  write full JSON (`--trace`, `--json-out`); exit 0 only when all checks pass.
-- `tests/parity/test_p20_agent47_scoring_flow_audit.py` — 9 unittest cases
-  covering the valid post-p86 trace (79/79 checks) and mutation/negative cases
-  for pre-p86 status_rows=6, synthetic victory coin 100/200/U08, session hash
-  18ab32864d7c9869, choice key mismatch, wrong gauge text, missing result
-  state, missing binder events, `parse_kv_detail`, and file hash/bytes.
-- `analysis/parity/p20_agent47_p86_scoring_flow_evidence.json` — evidence
-  manifest: p86 reference pins, merge-base/conflict audit, pre-p86 trace audit
-  result (11 failures), expected post-p86 values.
+- `tools/parity/p20_agent47_scoring_flow_audit.py` — merged p20+p86 defaults
+  and docs/help; keeps `--session-trace-hash` override added upstream.
+- `tests/parity/test_p20_agent47_scoring_flow_audit.py` — merged fixture hash,
+  stale-hash rejection for both old hashes, override test; 10 unittest cases.
+- `analysis/parity/p20_agent47_post_p86_scoring_flow_audit.json` — full
+  79/79 PASS audit JSON against the committed owner trace.
+- `analysis/parity/p20_agent47_post_p86_integration_evidence.json` — new
+  evidence manifest (merge resolution, build/ctest, trace hashes, audit,
+  stale-artifact fixes, handoff notes).
+- `analysis/parity/p20_agent47_p86_scoring_flow_evidence.json` — marked
+  historical/superseded; original data preserved.
+- `analysis/gameplay/r15_full_round_trace.txt` — regenerated merged golden
+  (563 lines, 559 entries, 33,221 B LF, sha256 `7662038d...`).
+- `docs/gameplay/session_controller.md` — r15/golden/section 9/10 values
+  refreshed (559 entries, `f142f4eacaa64e57`, seed `9e84f08d4bc2958c`,
+  recovered U08 reward default, 29/29 session tests, 185/185 merged suite).
+- `docs/gameplay/state_machine.md` — I16 test/golden row refreshed.
 - `reports/helpers/p20-agent-47.md` — this report.
+
+The earlier helper commit `0c5b24fe` (which added the audit tool/tests/
+historical evidence/report only) is an ancestor of `48388701` (owner merged
+it in `8f09c90`), so this branch fast-forwards without force-push.
 
 ## Verification
 
-Commands run from `C:\dgps4-a47`:
+Commands run from `C:\dgps4-a47` (GCC 14.2.0 MinGW, cmake 3.31.6, Ninja
+1.13.2, Release `-DDG_BUILD_TESTS=ON`):
 
-- Independent p86 build/verify (detached `wt_p86_owner` at
-  `origin/agent-5/p86` @ `3249452b`, `build_p86_owner`, GCC 14.2.0 MinGW,
-  cmake 3.31.6, Ninja 1.13.2, Release `-DDG_BUILD_TESTS=ON`):
-  - `cmake -S wt_p86_owner -B build_p86_owner -G Ninja -DCMAKE_BUILD_TYPE=Release -DDG_BUILD_TESTS=ON` + `cmake --build build_p86_owner -j 8` -> 505 targets OK
-  - `ctest --test-dir build_p86_owner -C Release --output-on-failure -j 8` -> **161/161 passed, 0 failed (13.82 s)**
-- Pre-p86 trace audit:
-  - `python repo\tools\parity\p20_agent47_scoring_flow_audit.py --trace C:\Users\RDP\AppData\Local\Temp\opencode\p20_a47_pre_trace.jsonl --json-out ...\p20_a47_pre_audit.json`
-  - output: `checks passed: 68/79`; 11 FAIL lines (session hash, victory_coin
-    base/coins/unresolved/no_synthetic_hook, add_coin amount/coin_after,
-    score coins delta/value, result.growth.status_rows,
-    summary.result_status_rows); `RESULT: FAIL (11 failing checks)`, exit 1.
+- Independent scratch merge/build (`wt_p20_p86_a47` @ `a35c7023` + p86):
+  `cmake -S wt_p20_p86_a47 -B build_p20_a47 -G Ninja -DCMAKE_BUILD_TYPE=Release -DDG_BUILD_TESTS=ON`
+  -> configure PASS; `cmake --build build_p20_a47 -j 4` -> 387 steps PASS;
+  `ctest --test-dir build_p20_a47 -C Release --output-on-failure -j 4`
+  -> **184/184 passed, 0 failed, 22.59 s**; targeted
+  `dg_gameplay_session_tests` 29/29, `dg_scoring_ui_tests` 11/11,
+  `dg_playthrough_tests` 2/2.
+- Final owner head build (`repo` @ `4838870172f38f0925c02722a5799bccef1c88cc`):
+  `cmake -S repo -B build_p20_a47_final -G Ninja -DCMAKE_BUILD_TYPE=Release -DDG_BUILD_TESTS=ON`
+  -> configure PASS (2.6 s); `cmake --build build_p20_a47_final -j 4` -> **602
+  steps PASS** (103 executables); `ctest --test-dir build_p20_a47_final -C
+  Release --output-on-failure -j 4` -> **185/185 passed, 0 failed, 20.91 s**.
+  Targeted: `dg_gameplay_session_tests` 29/29, `dg_scoring_ui_tests` 11/11,
+  `dg_playthrough_tests` 2/2, `dg_p20_edge_flows_tests` 5/5,
+  `dg_scoring_ui_recovered_tests` 2/2.
+- Session CLI (final binary):
+  `build_p20_a47_final\bin\dg_gameplay_session_trace.exe full_round` ->
+  `hash=f142f4eacaa64e57`, 559 entries, 32 ticks, 563 lines, 33,221 B LF,
+  sha256 `7662038d4acb948beee98780554befd166f233385a714f372ceadff3ed398107`;
+  byte-identical to regenerated `analysis/gameplay/r15_full_round_trace.txt`
+  (`r15_matches_final_cli True`). `--seed 12345` -> 559 entries /
+  `hash=9e84f08d4bc2958c`, sha256 `100da985...`.
+- Playthrough CLI (final binary, two runs):
+  `build_p20_a47_final\bin\dg_playthrough.exe --repo-root C:\dgps4-a47\repo --out ... --trace ... --summary ...`
+  both runs printed `ok=1 records=732 body_records=730 final_tick=2674
+  final_screen=load sha256=8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8`;
+  both trace files and the owner-committed `analysis/parity/p20_full_playthrough.trace.jsonl`
+  have sha256 `8b579471...` (byte-identical). Trace summary counters include
+  `session_entries=559`, `session_ticks=32`,
+  `session_trace_hash=f142f4eacaa64e57`, `result_status_rows=4`,
+  `result_bound=37`, `search_log_hash=6851bd110e522968`. The standalone
+  `summary.json` matches the integer counters (`records=732`, `body_records=730`,
+  `final_tick=2674`, `result_bound=37`, `result_status_rows=4`,
+  `session_entries=559`, `session_ticks=32`) and, as previously reported by
+  helper a8, omits string counters such as `session_trace_hash`.
+- Scoring audit on committed owner trace:
+  `python tools\parity\p20_agent47_scoring_flow_audit.py --trace analysis\parity\p20_full_playthrough.trace.jsonl --json-out analysis\parity\p20_agent47_post_p86_scoring_flow_audit.json`
+  -> `checks passed: 79/79`, `RESULT: PASS (p86 scoring/result transitions
+  conform)`, exit 0. On the retained pre-p86 snapshot
+  `analysis\parity\p20_agent9_trace_pre_p86.jsonl` the updated tool returns
+  `RESULT: FAIL (11 failing checks)` and exit 1.
 - Unit tests:
-  - `python -m unittest discover -s repo\tests\parity -p "test_p20_agent47*.py" -v` -> **9 tests OK** (valid fixture 79/79 checks).
-- Merge check:
-  - scratch worktree `wt_p20_mergecheck` at `486a7c4`, `git merge --no-commit --no-ff origin/agent-5/p86` -> 5 conflicts listed above; `scoring*` + `scoring_ui*` clean.
-- `git diff --check` clean.
-
-Status at delivery: waiting for owner a44 to merge/push the post-p86 sha; the
-pre-p86 WIP trace must not be published as p86-conformant.
+  `python -m unittest discover -s repo\tests\parity -p "test_p20_agent47*.py" -v`
+  -> **10 tests OK** (valid merged fixture 79/79; stale hashes/values rejected;
+  override tested).
+- Trace schema validator:
+  `python tools\parity\p20_trace_tool.py validate --trace analysis\parity\p20_full_playthrough.trace.jsonl`
+  -> `PASS ... sha256=8b579471... bytes=99102 records=732 source=port
+  scenario=p20.full_playthrough covered=boot,title,menu,bar_round,search,result,pause,settings,save,load`.
+- `git diff --check` clean; both modified/new JSON evidence files validated
+  with `python -m json.tool`; `git grep` confirms no stale
+  `1b08c7f87df23b21`/`2e1c9e514393f1cd`/`ae59211c19d6af4e` references remain
+  in docs except explicit historical comments/test literals.
+- Scope: host verification only; no PS4 hardware/GNM run is claimed here and
+  no original game files were committed or executed.
 
 ## Handoff / Next steps
 
-1. Owner a44: merge `origin/agent-5/p86` @ `3249452b` into `agent-44/p20`
-   before finalizing the trace; resolve the 5 conflicts (p86 side is the
-   recovered semantics for `main_game_session.cpp` and the refreshed scenario
-   / scoring_ui pins). Note status_rows must be 4, not 6.
-2. Rebuild `dg_playthrough`, regenerate the trace (expected
-   `session_trace_hash 9b591e95711a7b4e`, `victory_coin base=0 coins=0`,
-   `add_coin amount=0 coin=0->0`, `result_status_rows=4`).
-3. Post the new sha/trace path in `#p20`; run:
-   `python tools\parity\p20_agent47_scoring_flow_audit.py --trace <trace.jsonl> --json-out analysis\parity\p20_agent47_post_p86_audit.json`
-   and expect 79/79 PASS. If the owner writes a different scoring wiring
-   (e.g. skips zero-delta coin score records), update expectations only with
-   recovered evidence, not by loosening checks silently.
-4. Remaining unresolved items are the documented p86 partial p07 mechanics
-   (U10–U14/U16/U17/U19/U20 and policy-gated transitions), unchanged by this
-   helper slice.
+1. Owner/integrator: merge/fast-forward `agent-47/help-p20` to pick up the
+   merged golden defaults in the audit tool/tests, the new 79/79 audit evidence
+   and the regenerated `r15_full_round_trace.txt` + doc fixes. The branch is a
+   clean descendant of owner `48388701` (and of the previously merged helper
+   commit `0c5b24fe`), so no conflict or force-push is expected.
+2. Owner report `reports/tasks/p20.md` (not edited by this helper) still says
+   the audit accepts `--session-trace-hash f142f4eacaa64e57`; `f142...` is now
+   the default, so the flag is optional. Minor wording update recommended.
+3. `analysis/parity/p20_agent21_reference_flow_evidence.json` still carries a
+   historical pre-p86 `trace_hash` `18ab32864d7c9869`; leave it as historical
+   or label it so, since the authoritative merged trace is
+   `p20_full_playthrough.trace.jsonl` (sha256 `8b579471...`).
+4. No further scoring/result trace work is blocked on this slice. The partial
+   p86/p07 policy-gated mechanics (U10–U14/U16/U17/U19/U20 and documented
+   EventScript VM linkage) remain owner-level follow-ups outside this helper
+   audit.

@@ -1,0 +1,236 @@
+{
+  "agent": 47,
+  "task": "p20",
+  "slice": "post-p86 scoring/result transition audit and p20+p86 merge verification",
+  "owner_final": {
+    "branch": "origin/agent-44/p20",
+    "sha": "4838870172f38f0925c02722a5799bccef1c88cc",
+    "short_sha": "48388701",
+    "p86_branch": "origin/agent-5/p86",
+    "p86_sha": "3249452b2fa56f4ab10db2e13459453a72c566f4",
+    "p86_ancestor": true,
+    "p86_merge_commit": "6ff4cc7c",
+    "scoring_files_identical_to_p86": [
+      "src/gameplay/scoring.cpp",
+      "src/gameplay/scoring.h",
+      "src/scoring_ui/scoring_ui.cpp",
+      "src/scoring_ui/scoring_ui.h"
+    ]
+  },
+  "independent_merge_verification": {
+    "scratch_worktree": "C:\\dgps4-a47\\wt_p20_p86_a47",
+    "scratch_base": "origin/agent-44/p20 @ a35c7023 (pre-p86 owner WIP)",
+    "merge_command": "git merge --no-commit --no-ff origin/agent-5/p86 (3249452b)",
+    "conflicts": [
+      "src/gameplay/main_game_session.cpp",
+      "docs/gameplay/session_controller.md",
+      "tests/gameplay/test_main_game_session_scenario.cpp",
+      "tests/gameplay/test_p16_agent45_signed_number.py",
+      "tests/scoring_ui/test_scoring_ui.cpp"
+    ],
+    "resolution": {
+      "src/gameplay/main_game_session.cpp": "kept p20 recovered policies; removed only p86's synthetic victory_coin_reward=100 hook",
+      "docs/gameplay/session_controller.md": "kept p20 doc; golden rows refreshed later on helper branch",
+      "tests/gameplay/test_main_game_session_scenario.cpp": "kept p20 559-entry recovered scenario; refreshed only post-p86 pins: default hash f142f4eacaa64e57, seed 12345 hash 9e84f08d4bc2958c, victory_coin base=0 coins=0 resolved=true, add_coin amount=0 coin=0->0",
+      "tests/gameplay/test_p16_agent45_signed_number.py": "took p86 comment-only refresh (numbers 18/12/15 unchanged)",
+      "tests/scoring_ui/test_scoring_ui.cpp": "kept p86 semantics (status_rows==4, resolve_key(item.category), play_rate_resolved=true) with p20 render-hash pins 0x1C39E09591ACDF34, 0x8F28054BA7184F0F, 0x1833930D289C79E7, 0xC91CF415C2647089, 0xC866C7E61C84218F (bound_hash), 0xBD44E25EC3D874B7; p86 standalone hash pins failed 6 checks"
+    },
+    "p86_standalone_pin_pitfall": {
+      "p86_pins": {
+        "default_hash": "9b591e95711a7b4e",
+        "seed_12345_entries": 547,
+        "seed_12345_hash": "2107e5fbaadcf063"
+      },
+      "reason_stale": "p86 @3249452b was based on a pre-p15/p16 tree; p20 also carries p15/p16/p71 recovered session state and scoring updates, so taking p86's test_main_game_session_scenario.cpp pins fails 3 checks on the merged tree"
+    },
+    "scratch_build": {
+      "build_dir": "C:\\dgps4-a47\\build_p20_a47",
+      "toolchain": "GCC 14.2.0 MinGW, cmake 3.31.6, Ninja 1.13.2, Release -DDG_BUILD_TESTS=ON",
+      "build": "PASS (387 steps)",
+      "ctest": "184/184 passed, 0 failed, 22.59 s",
+      "targeted": {
+        "dg_gameplay_session_tests": "29/29 passed, 0 failed checks",
+        "dg_scoring_ui_tests": "11/11 passed, 0 failed checks",
+        "dg_playthrough_tests": "2/2 passed"
+      }
+    }
+  },
+  "final_owner_head_verification": {
+    "source": "C:\\dgps4-a47\\repo @ origin/agent-44/p20 4838870172f38f0925c02722a5799bccef1c88cc",
+    "build_dir": "C:\\dgps4-a47\\build_p20_a47_final",
+    "configure": "PASS (2.6 s, Release -DDG_BUILD_TESTS=ON)",
+    "build": "PASS (602 steps)",
+    "ctest": "185/185 passed, 0 failed, 20.91 s",
+    "targeted": {
+      "dg_gameplay_session_tests": "29/29 passed, 0 failed checks",
+      "dg_scoring_ui_tests": "11/11 passed, 0 failed checks",
+      "dg_playthrough_tests": "2/2 passed",
+      "dg_p20_edge_flows_tests": "5/5 passed",
+      "dg_scoring_ui_recovered_tests": "2/2 passed, 0 failed checks"
+    }
+  },
+  "merged_scoring_evidence": {
+    "session_trace_default": {
+      "command": "build_p20_a47_final\\bin\\dg_gameplay_session_trace.exe full_round",
+      "entries": 559,
+      "ticks": 32,
+      "trace_hash": "f142f4eacaa64e57",
+      "file": "analysis/gameplay/r15_full_round_trace.txt",
+      "file_lines": 563,
+      "file_bytes_lf": 33221,
+      "file_sha256": "7662038d4acb948beee98780554befd166f233385a714f372ceadff3ed398107",
+      "matches_generated_cli_output": true
+    },
+    "session_trace_seed_12345": {
+      "command": "build_p20_a47_final\\bin\\dg_gameplay_session_trace.exe full_round --seed 12345",
+      "entries": 559,
+      "ticks": 32,
+      "trace_hash": "9e84f08d4bc2958c",
+      "file_lines": 563,
+      "file_bytes_lf": 33221,
+      "file_sha256": "100da98527588a7441a9390d03d1fe57d97cd8456b6db90651228df9fa4ac34f"
+    },
+    "victory_coin": {
+      "detail": "base=0 coins=0 resolved=true unresolved=",
+      "base": 0,
+      "coins": 0,
+      "resolved": true,
+      "unresolved": ""
+    },
+    "add_coin": {
+      "detail": "amount=0 coin=0->0",
+      "amount": 0,
+      "coin_before": 0,
+      "coin_after": 0
+    },
+    "score_coins": {
+      "bust_bartender_victory_coin": {
+        "value": 0,
+        "delta": 0
+      },
+      "rabbit_reward": {
+        "value": 50,
+        "delta": 50
+      }
+    },
+    "result_status_rows": 4,
+    "result_bound": 37,
+    "growth_transition": "xp_granted=0 total_xp=0->0 level=1->1 ticks=1 finished=true",
+    "binder_growth_transition": "status_rows=4 xp=0 total_xp=0->0 level=1->1 ticks=1 finished=true",
+    "choice_dialog": "left=SYS_05BTN_END_000 right=SYS_05BTN_TTL_000 use_money=false retry_text_resolved=true",
+    "bound_gauge": {
+      "current": "1",
+      "max": "20"
+    },
+    "bound_choice": "Title Screen"
+  },
+  "playthrough_trace": {
+    "file": "analysis/parity/p20_full_playthrough.trace.jsonl",
+    "bytes": 99102,
+    "records": 732,
+    "body_records": 730,
+    "sha256": "8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8",
+    "final_tick": 2674,
+    "final_screen": "load",
+    "determinism": "two clean final-head runs produced byte-identical traces with sha256 8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8, identical to the owner-committed trace",
+    "trace_summary_counters": {
+      "records": 732,
+      "body_records": 730,
+      "final_tick": 2674,
+      "result_bound": 37,
+      "result_status_rows": 4,
+      "session_entries": 559,
+      "session_ticks": 32,
+      "session_trace_hash": "f142f4eacaa64e57",
+      "search_log_hash": "6851bd110e522968"
+    },
+    "standalone_summary_integer_counters": {
+      "records": 732,
+      "body_records": 730,
+      "final_tick": 2674,
+      "result_bound": 37,
+      "result_status_rows": 4,
+      "session_entries": 559,
+      "session_ticks": 32
+    },
+    "standalone_summary_note": "summary.json omits the string counters (session_trace_hash/search_log_hash/save and AV hashes) that the trace summary record carries; documented warning, not a regression of this slice"
+  },
+  "audit": {
+    "tool": "tools/parity/p20_agent47_scoring_flow_audit.py",
+    "version": "p20-agent47-scoring-flow-v1",
+    "command": "python tools\\parity\\p20_agent47_scoring_flow_audit.py --trace analysis\\parity\\p20_full_playthrough.trace.jsonl --json-out analysis\\parity\\p20_agent47_post_p86_scoring_flow_audit.json",
+    "checks_passed": 79,
+    "checks_total": 79,
+    "ok": true,
+    "result": "PASS (p86 scoring/result transitions conform)",
+    "json_output": "analysis/parity/p20_agent47_post_p86_scoring_flow_audit.json",
+    "observed_summary_counters": {
+      "result_bound": 37,
+      "result_status_rows": 4,
+      "session_entries": 559,
+      "session_ticks": 32,
+      "session_trace_hash": "f142f4eacaa64e57"
+    },
+    "negative_pre_p86_trace": {
+      "trace": "analysis/parity/p20_agent9_trace_pre_p86.jsonl",
+      "result": "FAIL (11 failing checks)",
+      "exit_code": 1
+    },
+    "unit_tests": {
+      "command": "python -m unittest discover -s tests\\parity -p \"test_p20_agent47*.py\" -v",
+      "tests_run": 10,
+      "result": "OK",
+      "covers": [
+        "valid merged p20+p86 fixture passes 79/79",
+        "pre-p86 status_rows=6 rejected",
+        "pre-p86 synthetic victory_coin 100/200/U08 rejected",
+        "stale session hashes 18ab32864d7c9869 and 9b591e95711a7b4e rejected",
+        "explicit --session-trace-hash override works for alternate baselines",
+        "choice key/gauge/missing binder/file sha checks"
+      ]
+    },
+    "trace_validator": {
+      "command": "python tools\\parity\\p20_trace_tool.py validate --trace analysis\\parity\\p20_full_playthrough.trace.jsonl",
+      "result": "PASS trace=analysis/parity/p20_full_playthrough.trace.jsonl sha256=8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8 bytes=99102 records=732 source=port scenario=p20.full_playthrough covered=boot,title,menu,bar_round,search,result,pause,settings,save,load"
+    }
+  },
+  "stale_artifacts_found_and_fixed": [
+    {
+      "path": "analysis/gameplay/r15_full_round_trace.txt",
+      "owner_final_state": "p86-standalone 551 lines / 547 entries / hash 9b591e95711a7b4e / 31,956 bytes (stale for merged p20)",
+      "fix": "regenerated from merged final-head CLI: 563 lines (559 entries + suffix), 33,221 bytes LF, sha256 7662038d4acb948beee98780554befd166f233385a714f372ceadff3ed398107, hash f142f4eacaa64e57"
+    },
+    {
+      "path": "tools/parity/p20_agent47_scoring_flow_audit.py",
+      "owner_final_state": "default session hash pin still 9b591e95711a7b4e; default audit failed 78/79 on merged trace unless --session-trace-hash f142f4eacaa64e57 was passed",
+      "fix": "defaults updated to merged golden f142f4eacaa64e57 and seed 12345 9e84f08d4bc2958c/559; --session-trace-hash override retained; docs/help updated"
+    },
+    {
+      "path": "tests/parity/test_p20_agent47_scoring_flow_audit.py",
+      "owner_final_state": "fixture still used 9b591e95711a7b4e and only rejected pre-p86 18ab32864d7c9869",
+      "fix": "fixture updated to f142f4eacaa64e57; both stale hashes rejected; override test added (10 tests)"
+    },
+    {
+      "path": "docs/gameplay/session_controller.md",
+      "owner_final_state": "r15 file described as legacy 547 entries / ae59211c19d6af4e / 31,960 B; section 9 still documented p15-only golden 1b08c7f87df23b21, seed 2e1c9e514393f1cd, 33,225 B / f5cfea99..., and synthetic coin hook 100",
+      "fix": "golden rows/section 9/section 10 updated to merged p20+p86 values (559 entries, f142f4eacaa64e57, 33,221 B / 7662038d..., seed 9e84f08d4bc2958c, recovered U08 reward default, 29/29 session tests, 185/185 merged ctest)"
+    },
+    {
+      "path": "docs/gameplay/state_machine.md",
+      "owner_final_state": "I16 host-tests row quoted p15-only golden 1b08c7f87df23b21 / 2e1c9e514393f1cd and 28/28 session tests",
+      "fix": "row updated to 29/29 and merged golden f142f4eacaa64e57 / 9e84f08d4bc2958c"
+    },
+    {
+      "path": "analysis/parity/p20_agent47_p86_scoring_flow_evidence.json",
+      "owner_final_state": "historical pre-p86 audit manifest still listed p86-standalone pins as expected post-merge values",
+      "fix": "marked HISTORICAL/superseded_by this evidence file; original pre-p86 audit data preserved"
+    }
+  ],
+  "remaining_notes": [
+    "reports/tasks/p20.md (owner report, not edited by helper) still says agent-47 audit accepts --session-trace-hash f142f4eacaa64e57; f142 is now the tool default, flag optional",
+    "analysis/parity/p20_agent21_reference_flow_evidence.json still records historical pre-p86 session_trace_hash 18ab32864d7c9869; not touched by this helper slice",
+    "analysis/parity/p20_agent9_trace_pre_p86.jsonl and analysis/parity/p20_agent9_trace_pre_p86.json are intentionally retained historical pre-p86 snapshots; audit rejects the trace with 11 failures",
+    "host verification only; no PS4 hardware/GNM/console execution was performed or claimed"
+  ],
+  "status": "PASS: owner final 48388701 merges p86; merged scoring/result trace audit 79/79; final head build/ctest 185/185; helper branch adds updated defaults, evidence, regenerated r15 golden and docs"
+}

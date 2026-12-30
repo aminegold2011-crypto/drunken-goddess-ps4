@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Tests for tools/parity/p20_agent47_scoring_flow_audit.py.
 
-Pure standard library. Builds a minimal post-p86 host playthrough trace that
-satisfies every audit check, then mutates it into the known pre-p86 486a7c4
-failure modes to prove the audit rejects them.
+Pure standard library. Builds a minimal p20+p86 merged post-p86 host
+playthrough trace that satisfies every audit check, then mutates it into the
+known pre-p86 486a7c4 failure modes (and the pre-p20 p86 standalone session
+hash) to prove the audit rejects them.
 """
 from __future__ import annotations
 
@@ -108,7 +109,7 @@ def make_valid_trace():
         "type": "summary", "result": "ok", "tick": 2673, "final_screen": "load",
         "counters": {
             "session_entries": 559, "session_ticks": 32,
-            "session_trace_hash": "9b591e95711a7b4e",
+            "session_trace_hash": "f142f4eacaa64e57",
             "result_status_rows": 4, "result_bound": 41,
         },
     }
@@ -155,11 +156,22 @@ class AuditTests(unittest.TestCase):
                       "score.coins.delta", "score.coins.value"):
             self.assertIn(check, failures)
 
-    def test_pre_p86_session_hash_rejected(self):
+    def test_stale_session_hashes_rejected(self):
+        for stale in ("18ab32864d7c9869",   # pre-p86 p20 base
+                      "9b591e95711a7b4e"):  # pre-p20 p86 standalone slice
+            records = make_valid_trace()
+            records[-1]["counters"]["session_trace_hash"] = stale
+            failures = ids_of(audit.audit_records(records))
+            self.assertIn("session.trace_hash", failures, msg=stale)
+
+    def test_session_trace_hash_override_for_alternate_baseline(self):
         records = make_valid_trace()
-        records[-1]["counters"]["session_trace_hash"] = "18ab32864d7c9869"
-        failures = ids_of(audit.audit_records(records))
-        self.assertIn("session.trace_hash", failures)
+        records[-1]["counters"]["session_trace_hash"] = "9b591e95711a7b4e"
+        self.assertIn("session.trace_hash", ids_of(audit.audit_records(records)))
+        overridden = audit.audit_records(
+            records, session_trace_hash="9b591e95711a7b4e")
+        self.assertTrue(overridden["ok"],
+                        msg=json.dumps(overridden["failures"], indent=2))
 
     def test_choice_key_mismatch_rejected(self):
         records = make_valid_trace()
