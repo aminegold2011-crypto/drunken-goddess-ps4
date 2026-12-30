@@ -70,7 +70,7 @@ Clean MinGW-w64 g++ 14.2.0 / CMake 3.31.6 / Ninja 1.13.2 configure+build of
 `C:\Users\RDP\AppData\Local\Temp\opencode\p28-audit\owner` (checkout of
 `origin/agent-13/p28` @ `20ad5406`, Release, `-DDG_BUILD_TESTS=ON`):
 **162/162 CTest tests passed** in 43.53 s (log:
-`reports/evidence/p28-agent2/host_ctest_owner_20ad5406.log`). The ps4_app tests
+`reports/evidence/p28-agent2/host_ctest_owner_20ad5406.txt`). The ps4_app tests
 are only `dg_ps4_app_tests`, `dg_replay_runtime_input_tests`,
 `dg_ps4_paths_tests`, `dg_ps4_window_fallback_tests`,
 `dg_ps4_state_telemetry_tests` (all unit-level; no real-flow test, and no
