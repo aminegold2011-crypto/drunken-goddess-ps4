@@ -264,8 +264,12 @@ Python builders; CMake configure + Ninja build with
 
 - ELF64 x86-64 DYN, `DT_NEEDED`: `libkernel.so`, `libSceGnmDriver.so`,
   `libSceVideoOut.so`; 96 undefined symbols of which 35 are `sce*`
-  (kernel/VideoOut/GNM). Strings present: `video-smoke: RESULT PASS`,
-  `ps4-openh264-software-decode`, `--movie`, `clear.frag.sb`, `dg_2d.vert.sb`,
+  (kernel/VideoOut/GNM). Strings present in the p25-built ELF:
+  `video-smoke: RESULT PASS` (historical p25 marker; the current p28/p90
+  driver emits the canonical `video: RESULT PASS` checked by
+  `scripts/ps4/ci/build-ps4-gnm.sh`, so these p25 artifact hashes/sizes must
+  be refreshed on the next console/CI rebuild), `ps4-openh264-software-decode`,
+  `--movie`, `clear.frag.sb`, `dg_2d.vert.sb`,
   `dg_2d.frag.sb`. PKG staged `movie_00.mp4` (SHA-256
   `2d677fa41f4a842f33502b3148766037e22ea1be4867f6e41b6a7b8b89925275`) at
   `/app0/assets/video/movie_00.mp4`, the 5 validated `.sb` shaders, OpenOrbis
@@ -283,7 +287,9 @@ Python builders; CMake configure + Ninja build with
 **Console-PENDING (not executed on PS4 hardware):**
 
 1. Install/launch the `DGOD00004` package or ELF payload on a PS4, capture
-   Klog; confirm exit 0 and `video-smoke: RESULT PASS` for the synthetic run.
+   Klog; confirm exit 0 and the canonical `video: RESULT PASS` marker for the
+   synthetic run (rebuild the smoke ELF from the current tree first; the p25
+   hashes above predate the canonical `video:` marker rename).
 2. Run `dg_ps4_video_smoke ... --movie /app0/assets/video/movie_00.mp4` on
    console: confirm real H.264 decode of the staged prepared movie, visible
    movie + overlay output, and capture a frame; repeat with movie_51

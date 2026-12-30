@@ -157,6 +157,7 @@ std::string app_usage_text(const std::string& program_name) {
      << "  --width <w> --height <h>   framebuffer size (default 320x180, max 16384)\n"
      << "  --windowed                 open a native platform window and pump events\n"
      << "  --window-title <title>     native window title\n"
+     << "  --font <file[#face_index]> real TTF/OTF font for UI text (repeatable; default system fonts)\n"
      << "  --verify-replay-golden[=<entry>]  verify the r07 golden corpus and exit\n"
      << "  --replay-golden-manifest <file>   override the golden manifest path\n"
      << "  --log-level <level>        trace|debug|info|warn|error|fatal|off\n"
@@ -374,6 +375,13 @@ AppParseResult parse_app_options(const std::vector<std::string>& args) {
       opt.windowed = true;
     } else if (arg == "--window-title") {
       if (!take_value(opt.window_title)) return result;
+    } else if (arg == "--font") {
+      std::string value;
+      if (!take_value(value)) return result;
+      if (value.empty()) {
+        return fail("--font requires a non-empty FILE[#FACE_INDEX] value");
+      }
+      opt.fonts.push_back(value);
     } else if (arg == "--skip-splash") {
       if (reject_inline()) return result;
       opt.skip_splash = true;

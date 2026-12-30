@@ -62,6 +62,9 @@ struct AppOptions {
   std::string framebuffer_path;  // final framebuffer screenshot (.ppm/.png, software backend)
   bool windowed = false;
   std::string window_title = "Drunken Goddess Reflux";
+  // Real TrueType/OpenType faces for the app shell text renderer:
+  // --font FILE[#FACE_INDEX] (repeatable). Empty => host system fonts.
+  std::vector<std::string> fonts;
 
   // BootFlow switches.
   bool skip_splash = false;
