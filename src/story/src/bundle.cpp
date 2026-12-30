@@ -71,8 +71,8 @@ constexpr std::size_t kLocalizationRefs = 1108;
 constexpr std::size_t kLocalizationKeys = 774;
 constexpr std::size_t kLocalizationTables = 9;
 constexpr std::size_t kLocalizationBaseRefs = 1;
-constexpr std::size_t kOracleVmEvents = 3182;
-constexpr std::size_t kOracleVmCommands = 4699;
+constexpr std::size_t kOracleVmEvents = 3200;
+constexpr std::size_t kOracleVmCommands = 4784;
 
 const std::map<std::string, std::string, std::less<>>& typed_event_kinds() {
   static const std::map<std::string, std::string, std::less<>> kinds = {
@@ -1985,11 +1985,12 @@ BundleReport verify_bundle_text_impl(std::string_view bundle_text,
     }
     if (smoke.events != kOracleVmEvents) {
       err(std::string(label) + " VM events " + std::to_string(smoke.events) +
-          " != 3182");
+          " != " + std::to_string(kOracleVmEvents));
     }
     if (smoke.commands != kOracleVmCommands) {
       err(std::string(label) + " VM commands " +
-          std::to_string(smoke.commands) + " != 4699");
+          std::to_string(smoke.commands) + " != " +
+          std::to_string(kOracleVmCommands));
     }
     if (smoke.diagnostics == 0) {
       err(std::string(label) + " VM diagnostics must be > 0");

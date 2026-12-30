@@ -234,6 +234,10 @@ bool evaluate_condition(const Export& condition, const ConditionContext& context
     const double roll =
         clamp_unit(static_cast<double>(rand15) * kRandomRollScale);
     result = roll < probability;
+  } else if (cls == "BCS_ChobiCondition_DemoBuild") {
+    // Native 0x144d90f80 decodes the DemoBuild argument and then tail-jumps
+    // to the 3-byte `xor al,al; ret` leaf 0x144480680: always false.
+    result = false;
   } else {
     // Remaining BCS Chobi conditions are host-provided game predicates; the
     // callback returns the raw predicate and bNegate is applied below.

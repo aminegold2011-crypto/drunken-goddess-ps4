@@ -413,8 +413,7 @@ TEST_CASE("event_harness.synthetic_all_classes_and_unknown_contract") {
   CHECK_EQ(default_run.result.finished, 1);
   CHECK_EQ(default_run.result.faulted, 0);
   CHECK_EQ(default_run.result.commands_executed, 173);
-  CHECK_EQ(default_run.result.unknown_commands, 4);
-  CHECK(default_run.result.diagnostics >= 4);
+  CHECK_EQ(default_run.result.unknown_commands, 0);
   CHECK_EQ(static_cast<int>(default_run.records.size()),
            default_run.result.events + default_run.result.diagnostics + 2);
 
@@ -422,28 +421,15 @@ TEST_CASE("event_harness.synthetic_all_classes_and_unknown_contract") {
   CHECK_EQ(record_type(*suite), std::string("suite_summary"));
   const Json* unknown_classes = suite->find("unknown_classes");
   REQUIRE(unknown_classes != nullptr && unknown_classes->is_object());
-  CHECK_EQ(unknown_classes->as_object().size(), std::size_t(4));
-  CHECK_EQ(unknown_classes->find("BP_ChobiCommand_AddCoinBattleWin_C")
-               ->as_int(),
-           int64_t(1));
-  CHECK_EQ(unknown_classes->find("BP_ChobiCommand_HideCoinUI_C")->as_int(),
-           int64_t(1));
-  CHECK_EQ(unknown_classes->find("BP_ChobiCommand_HideSelectGlassGuide_C")
-               ->as_int(),
-           int64_t(1));
-  CHECK_EQ(unknown_classes->find("BP_ChobiCommand_ShowSelectGlassGuide_C")
-               ->as_int(),
-           int64_t(1));
+  // All 173 command classes are recovered, including the 4 BP command classes
+  // whose Kismet ubergraphs were decoded in p09; none is an unknown command.
+  CHECK(unknown_classes->as_object().empty());
 
   const std::set<std::string> silent_controls = {
       "CBS_Command_Case", "CBS_Command_Comment", "CBS_Command_Label",
       "CBS_Command_Weight"};
-  const std::set<std::string> generic_classes = {
-      "BP_ChobiCommand_AddCoinBattleWin_C",
-      "BP_ChobiCommand_HideCoinUI_C",
-      "BP_ChobiCommand_HideSelectGlassGuide_C",
-      "BP_ChobiCommand_ShowSelectGlassGuide_C"};
   std::set<std::string> observed_classes;
+  int bp_events = 0;
   int generic_events = 0;
   for (const Json& record : default_run.records) {
     if (record_type(record) != "event") {
@@ -456,20 +442,21 @@ TEST_CASE("event_harness.synthetic_all_classes_and_unknown_contract") {
     observed_classes.insert(cls);
     const Json* payload = record.find("payload");
     REQUIRE(payload != nullptr && payload->is_object());
-    const Json* schema_mapped = payload->find("schema_mapped");
-    if (record_string(record, "kind") == "command") {
+    const std::string kind = record_string(record, "kind");
+    if (kind == "command") {
       ++generic_events;
-      CHECK(generic_classes.count(cls) == 1);
-      CHECK(schema_mapped != nullptr && schema_mapped->is_bool() &&
-            !schema_mapped->as_bool());
-      CHECK_EQ(record_string(*payload, "category"), std::string("unknown"));
-      CHECK(!record_string(*payload, "unknown_reason").empty());
-    } else {
-      CHECK(generic_classes.count(cls) == 0);
-      CHECK(schema_mapped == nullptr);
+    }
+    if (cls.rfind("BP_ChobiCommand_", 0) == 0) {
+      ++bp_events;
+      CHECK(kind.rfind("bp_", 0) == 0);
+      CHECK_EQ(record_string(*payload, "category"), std::string("ui"));
+      CHECK(payload->find("schema_mapped") == nullptr);
     }
   }
-  CHECK_EQ(generic_events, 4);
+  // AddCoinBattleWin emits its synchronous event plus its 0.5s latent resume
+  // event; each of the other 3 BP classes emits one event.
+  CHECK_EQ(bp_events, 5);
+  CHECK_EQ(generic_events, 0);
   for (const std::string& cls : command_classes) {
     if (silent_controls.count(cls) == 1) {
       CHECK(observed_classes.count(cls) == 0);
@@ -478,35 +465,21 @@ TEST_CASE("event_harness.synthetic_all_classes_and_unknown_contract") {
     }
   }
 
-  // Strict unknown handling: the first generic class emits its explicit event
-  // and then faults; remaining commands are not executed.
+  // Strict unknown handling: every class in this synthetic script is now
+  // recovered, so a strict run completes with zero unknown commands.
   er::HarnessOptions strict;
   strict.vm.strict_unknown_commands = true;
   const HarnessRun strict_run = run_harness(library, {script_path}, strict);
-  CHECK(!strict_run.result.ok);
+  CHECK(strict_run.result.ok);
   CHECK_EQ(strict_run.result.scripts, 1);
-  CHECK_EQ(strict_run.result.finished, 0);
-  CHECK_EQ(strict_run.result.faulted, 1);
-  CHECK_EQ(strict_run.result.unknown_commands, 1);
-  REQUIRE(!strict_run.result.script_summaries.empty());
-  const er::ScriptTraceSummary& strict_summary =
-      strict_run.result.script_summaries[0];
-  CHECK(strict_summary.faulted);
-  CHECK(!strict_summary.finished);
-  CHECK_EQ(strict_summary.unknown_commands, 1);
-  CHECK(strict_summary.first_error.find("unknown command class: BP_") == 0);
-  CHECK_EQ(strict_run.records.back().find("strict_unknown_commands")->as_bool(),
-           true);
-  // All 165 typed command classes executed before the first BP class; the
-  // faulting generic command event is still in the trace.
-  const Json* fault_event =
-      find_event_record(strict_run.records, "command", "BP_ChobiCommand_AddCoinBattleWin_C");
-  REQUIRE(fault_event != nullptr);
-  const Json* strict_payload = fault_event->find("payload");
-  REQUIRE(strict_payload != nullptr);
-  const Json* strict_schema = strict_payload->find("schema_mapped");
-  CHECK(strict_schema != nullptr && strict_schema->is_bool() &&
-        !strict_schema->as_bool());
+  CHECK_EQ(strict_run.result.finished, 1);
+  CHECK_EQ(strict_run.result.faulted, 0);
+  CHECK_EQ(strict_run.result.unknown_commands, 0);
+  REQUIRE(!strict_run.records.empty());
+  const Json* strict_flag =
+      strict_run.records.back().find("strict_unknown_commands");
+  REQUIRE(strict_flag != nullptr && strict_flag->is_bool());
+  CHECK(strict_flag->as_bool());
 }
 
 TEST_CASE("event_harness.unlisted_command_class_is_explicit_unknown") {
@@ -611,9 +584,8 @@ TEST_CASE("event_harness.missing_targets_and_jump_resolution") {
     bool saw_diagnostic = false;
     for (const Json& record : run.records) {
       if (record_type(record) == "diagnostic" &&
-          record_string(record, "message").find(
-              "RunScript target not found: /Game/Test/Missing.CS_Missing") !=
-              std::string::npos) {
+          record_string(record, "message") ==
+              "the script asset could not be resolved") {
         saw_diagnostic = true;
       }
     }
@@ -631,7 +603,8 @@ TEST_CASE("event_harness.missing_targets_and_jump_resolution") {
     const er::ScriptTraceSummary& summary = run.result.script_summaries[0];
     CHECK(summary.faulted);
     CHECK(!summary.finished);
-    CHECK(summary.first_error.find("RunScript target not found:") == 0);
+    CHECK_EQ(summary.first_error,
+             std::string("the script asset could not be resolved"));
     CHECK_EQ(summary.missing_targets.size(), std::size_t(1));
   }
   {
@@ -861,22 +834,15 @@ TEST_CASE("event_harness.real_suite_jsonl_determinism") {
     CHECK_EQ(result_a.scripts, 126);
     CHECK_EQ(result_a.finished, 126);
     CHECK_EQ(result_a.faulted, 0);
-    CHECK_EQ(result_a.events, 3217);
-    CHECK_EQ(result_a.diagnostics, 60);
-    CHECK_EQ(result_a.commands_executed, 4735);
-    CHECK_EQ(result_a.unknown_commands, 18);
-    CHECK_EQ(result_a.unknown_classes.size(), std::size_t(4));
-    CHECK_EQ(result_a.unknown_classes.at("BP_ChobiCommand_AddCoinBattleWin_C"),
-             3);
-    CHECK_EQ(result_a.unknown_classes.at("BP_ChobiCommand_HideCoinUI_C"), 6);
-    CHECK_EQ(result_a.unknown_classes.at("BP_ChobiCommand_HideSelectGlassGuide_C"),
-             5);
-    CHECK_EQ(result_a.unknown_classes.at("BP_ChobiCommand_ShowSelectGlassGuide_C"),
-             4);
+    CHECK_EQ(result_a.events, 3235);
+    CHECK_EQ(result_a.diagnostics, 30);
+    CHECK_EQ(result_a.commands_executed, 4835);
+    CHECK_EQ(result_a.unknown_commands, 0);
+    CHECK(result_a.unknown_classes.empty());
     CHECK_EQ(result_a.records_sha256,
-             std::string("72d40e77d7725c9f5f84f68dc603f84cdbce706e5f1267f9309211fdfe224c37"));
+             std::string("c2fa2917d0c0f4ac6b281c29416605ded5705747b936c7081c4c4324cb5716ae"));
     CHECK_EQ(story::trace_hash_hex(result_a.suite_trace_hash),
-             std::string("9638c7a5c062f99a"));
+             std::string("e696e05817b276ce"));
     CHECK_EQ(result_a.script_summaries.size(), std::size_t(126));
 
     std::vector<Json> records;
@@ -908,7 +874,7 @@ TEST_CASE("event_harness.real_suite_jsonl_determinism") {
     CHECK_EQ(summary_events, result_a.events);
     CHECK_EQ(summary_diagnostics, result_a.diagnostics);
     CHECK_EQ(summary_commands, result_a.commands_executed);
-    CHECK_EQ(summary_unknown, 18);
+    CHECK_EQ(summary_unknown, 0);
 
     // Suite summary echoes options, config and the records SHA-256 computed
     // over every non-suite record line.
@@ -917,8 +883,8 @@ TEST_CASE("event_harness.real_suite_jsonl_determinism") {
              std::string(er::kTraceSchema));
     CHECK_EQ(suite.find("scripts")->as_int(), int64_t(126));
     CHECK_EQ(suite.find("finished")->as_int(), int64_t(126));
-    CHECK_EQ(suite.find("events")->as_int(), int64_t(3217));
-    CHECK_EQ(suite.find("unknown_commands")->as_int(), int64_t(18));
+    CHECK_EQ(suite.find("events")->as_int(), int64_t(3235));
+    CHECK_EQ(suite.find("unknown_commands")->as_int(), int64_t(0));
     CHECK_EQ(record_string(suite, "records_sha256"),
              result_a.records_sha256);
     CHECK_EQ(suite.find("isolated")->as_bool(), true);
@@ -926,7 +892,7 @@ TEST_CASE("event_harness.real_suite_jsonl_determinism") {
     CHECK_EQ(suite.find("strict_unknown_commands")->as_bool(), false);
     CHECK_EQ(suite.find("stop_on_missing_script")->as_bool(), false);
     CHECK_EQ(record_string(suite, "bundle_sha256"), std::string("test-bundle"));
-    CHECK_EQ(suite.find("conditions_handled")->as_int(), int64_t(228));
+    CHECK_EQ(suite.find("conditions_handled")->as_int(), int64_t(216));
     CHECK_EQ(suite.find("conditions_unhandled")->as_int(), int64_t(0));
 
     // Recompute records SHA-256 from the JSONL records before suite_summary.
@@ -983,29 +949,22 @@ TEST_CASE("event_harness.real_suite_jsonl_determinism") {
     CHECK_EQ(result_a.scripts, 126);
     CHECK_EQ(result_a.finished, 126);
     CHECK_EQ(result_a.faulted, 0);
-    CHECK_EQ(result_a.events, 3137);
-    CHECK_EQ(result_a.diagnostics, 60);
-    CHECK_EQ(result_a.commands_executed, 4624);
-    CHECK_EQ(result_a.unknown_commands, 18);
-    CHECK_EQ(result_a.unknown_classes.size(), std::size_t(4));
-    CHECK_EQ(result_a.unknown_classes.at("BP_ChobiCommand_AddCoinBattleWin_C"),
-             3);
-    CHECK_EQ(result_a.unknown_classes.at("BP_ChobiCommand_HideCoinUI_C"), 6);
-    CHECK_EQ(result_a.unknown_classes.at("BP_ChobiCommand_HideSelectGlassGuide_C"),
-             5);
-    CHECK_EQ(result_a.unknown_classes.at("BP_ChobiCommand_ShowSelectGlassGuide_C"),
-             4);
+    CHECK_EQ(result_a.events, 3155);
+    CHECK_EQ(result_a.diagnostics, 30);
+    CHECK_EQ(result_a.commands_executed, 4724);
+    CHECK_EQ(result_a.unknown_commands, 0);
+    CHECK(result_a.unknown_classes.empty());
     CHECK_EQ(result_a.records_sha256,
-             std::string("e2051d27ae2d42f4adc6f223aab2185c08dd26c6ccfa8e9f015422c31655276e"));
+             std::string("a8f64b3554295d8bfa48d7947640d66c21d8db37928ded533fa8b834be942cb1"));
     CHECK_EQ(story::trace_hash_hex(result_a.suite_trace_hash),
-             std::string("3b719ad0f943002a"));
+             std::string("e506efa8af532404"));
 
     std::vector<Json> records;
     std::string parse_error;
     REQUIRE(parse_jsonl(out_a.str(), records, parse_error));
     const Json& suite = records.back();
     CHECK_EQ(suite.find("isolated")->as_bool(), false);
-    CHECK_EQ(suite.find("conditions_handled")->as_int(), int64_t(229));
+    CHECK_EQ(suite.find("conditions_handled")->as_int(), int64_t(217));
     CHECK_EQ(suite.find("conditions_unhandled")->as_int(), int64_t(0));
 
     // Static corpus vs execution: CS_Serach_ConfirmFinishSearch references
