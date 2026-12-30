@@ -1,0 +1,3522 @@
+{
+ "schema": "dgps4.eventscript_exe_links/1",
+ "generator": "tools/gameplay/build_eventscript_exe_links.py",
+ "description": "Derived exe evidence links for EventScript command/condition classes: native handler addresses, vtables and constructor/registration addresses. No exe bytes are included.",
+ "sources": {
+  "handler_index": {
+   "label": "p38 interim handler index (agent-7 work/p38, 2026-12-30, not yet merged to main)",
+   "sha256": "986d1e3293ac9f8d6aca8dc58af242c81a338f8218c60a40a719d4083ca757f7"
+  },
+  "p09_vtables": {
+   "label": "p09 interim event_vtables_fixed.json (agent-4 work/p09, 2026-12-30, not yet merged to main)",
+   "sha256": "69bae640497b89384cce79dea779c2e3ac121d657421b857284c15583363979c"
+  },
+  "classes_json": {
+   "path": "analysis/gameplay/classes.json",
+   "bytes": 1370392,
+   "sha256": "1eaae5b1b572f6af8754ac15df00aec944e850d3719b5c56dd2ac0bb40b21b36"
+  },
+  "executable": {
+   "name": "PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+   "bytes": 151393064,
+   "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+  }
+ },
+ "validation": {
+  "slot84_offset": "0x2a0",
+  "slot84_checked": 255,
+  "slot84_matches_handler_index": 255,
+  "slot84_mismatches": [],
+  "ctor_vtable_lea_checked": 255,
+  "ctor_vtable_lea_matches": 255,
+  "ctor_vtable_lea_mismatches": [],
+  "registration_checked_against_classes_json": 255,
+  "registration_matches_classes_json": 255,
+  "registration_mismatch_count": 0,
+  "classes_not_in_classes_json": [],
+  "p09_interim_comparison": {
+   "classes_in_both": 255,
+   "execute_va_agree": 249,
+   "execute_va_differ": 6,
+   "disagreements": [
+    {
+     "name": "BCS_ChobiCommand_BoardFaceToCamera",
+     "exe": "0x144d72b40",
+     "p09": "0x144d72b10"
+    },
+    {
+     "name": "BCS_ChobiCommand_Dialogue",
+     "exe": "0x144d7c790",
+     "p09": "0x144d622b0"
+    },
+    {
+     "name": "BCS_ChobiCommand_DialogueNoVoice",
+     "exe": "0x144d7c790",
+     "p09": "0x144d622b0"
+    },
+    {
+     "name": "BCS_ChobiCommand_ShowOverkillBonus",
+     "exe": "0x144d8a290",
+     "p09": "0x144d8a200"
+    },
+    {
+     "name": "BCS_ChobiCommand_ShowTutorial",
+     "exe": "0x144d8b940",
+     "p09": "0x144d8b330"
+    },
+    {
+     "name": "BCS_ChobiCommand_SubLevelBase",
+     "exe": "0x144486700",
+     "p09": "0x144d65810"
+    }
+   ]
+  }
+ },
+ "vm_core": [
+  {
+   "name": "vm_tick_loop",
+   "va": "0x144488b70",
+   "evidence": "decomp_vm/loop.c",
+   "summary": "Re-entrancy guarded (+0x131/+0x132) tick loop; while context state byte (+0x110) == 1 calls pump 0x14448b2d0."
+  },
+  {
+   "name": "vm_pump",
+   "va": "0x14448b2d0",
+   "evidence": "p38 summary (not re-read by agent-33)",
+   "summary": "Dispatches the current command from the active frame: resets transient fields (0x144486310), calls vtable slot +0x2a0 (slot84 Execute), then post-exec bookkeeping."
+  },
+  {
+   "name": "vm_post_exec",
+   "va": "0x14448a1d0",
+   "evidence": "decomp_vm/post_exec.c",
+   "summary": "Bookkeeping after Execute: when command still matches generation (+0x114), marks command done (+0x4c=1), resets transient fields, clears +0xc8, sets context state +0x110=1, drains stack dispatcher 0x144489b50, then honours jump target +0xb8 (relocation 0x144488c50)."
+  },
+  {
+   "name": "vm_condition_stack_dispatch",
+   "va": "0x144489b50",
+   "evidence": "decomp_vm/dispatch.c",
+   "summary": "Iterates pending condition/action stack entries backwards calling virtual +0x50; false result sets completion flag; cleans up entries via virtual +0x28."
+  },
+  {
+   "name": "vm_frame_push",
+   "va": "0x144486e60",
+   "evidence": "decomp_vm/frame_push.c",
+   "summary": "Pushes a nested command frame through 0x14448a790 with completion callback 0x144486980 (used by If/Case/Weight/RunScript branches)."
+  },
+  {
+   "name": "vm_nested_run",
+   "va": "0x14448a790",
+   "evidence": "decomp_vm/nested_run.c",
+   "summary": "Validates parent context is current (generation +0x114, sequence +0x118, current command +0xc8, state 1 or 2) before invoking 0x14448ad50 for a nested command array."
+  },
+  {
+   "name": "vm_cmd_reset_fields",
+   "va": "0x144486310",
+   "evidence": "decomp_vm/cmd_init.c, cmd_reset_thunk.c",
+   "summary": "Clears transient CBS_Command fields (wait flag +0x4d, weak object +0x38/+0x50, timer struct +0x58..+0x60, delegate +0x68..+0x78); called before Execute and after completion. Thunk 0x1444862c0 jumps here."
+  },
+  {
+   "name": "vm_jump_register",
+   "va": "0x14448aa80",
+   "evidence": "decomp_vm/jump_register.c",
+   "summary": "Registers a jump target at context +0xb8 when command +0xc8 == context, generation +0x114 matches, state +0x110 is not 3/4 and sequence +0x44/+0x118 matches."
+  },
+  {
+   "name": "vm_wait_timer",
+   "va": "0x144486710",
+   "evidence": "decomp_vm/wait_helper.c",
+   "summary": "Clears transient command fields, sets wait flag +0x4d=1, registers a latent timer for max(0, seconds) (forced to 0 when context +0x135 is set); returns void. CBS_Command_Wait::Execute passes its +0x80 float to this helper."
+  },
+  {
+   "name": "condition_array_and",
+   "va": "0x1444afbb0",
+   "evidence": "decomp_vm/cond_array.c",
+   "summary": "Evaluates an array of condition pointers (+0x50 count +0x58) via each condition's vtable slot +0x2a0 and returns the minimum byte (logical AND); an empty array returns 0 (false)."
+  },
+  {
+   "name": "condition_wrapper",
+   "va": "0x144486ff0",
+   "evidence": "decomp_vm/cond_wrap.c",
+   "summary": "Binds the evaluation context (+0x2c), calls condition evaluate 0x144480730 and XORs the result with 1 when bNegate (+0x28) is set."
+  },
+  {
+   "name": "condition_eval",
+   "va": "0x144480730",
+   "evidence": "decomp_vm/cond_eval.c",
+   "summary": "Resolves the evaluation context's flags (+0xd8): when bit 0x80 is clear calls condition virtual +0x250 with a scratch result byte, otherwise falls back to vtable slot +0x2a0."
+  },
+  {
+   "name": "bp_command_vtable_absent",
+   "va": null,
+   "evidence": "p38 handler_index.json",
+   "summary": "The four BP_ChobiCommand_*_C classes instantiated by scripts have no native vtable/string in the executable; they are cooked BlueprintGeneratedClass assets evaluated from K2 bytecode."
+  }
+ ],
+ "ctor_defaults": [
+  {
+   "class": "CBS_Command_Wait",
+   "ctor_va": "0x14448f1b0",
+   "fields": [
+    {
+     "property": "Seconds",
+     "offset": "0x80",
+     "value": 0.0,
+     "encoding": "float32 0x00000000"
+    }
+   ],
+   "evidence": "exe ctor disassembly; writes vtable 0x147564a20"
+  },
+  {
+   "class": "CBS_Command_Weight",
+   "ctor_va": "0x14448f210",
+   "fields": [
+    {
+     "property": "Weight",
+     "offset": "0x80",
+     "value": 1.0,
+     "encoding": "float32 0x3f800000"
+    },
+    {
+     "property": "Commands",
+     "offset": "0x88",
+     "value": [],
+     "encoding": "empty TArray (+0x88 data, +0x90 count)"
+    }
+   ],
+   "evidence": "exe ctor disassembly; writes vtable 0x147564d28"
+  },
+  {
+   "class": "CBS_Command_Jump",
+   "ctor_va": "0x14448e430",
+   "fields": [
+    {
+     "property": "Label",
+     "offset": "0x80",
+     "value": "",
+     "encoding": "FName None (0)"
+    },
+    {
+     "property": "TargetPath",
+     "offset": "0x88",
+     "value": [],
+     "encoding": "empty TArray"
+    },
+    {
+     "property": "bBackward",
+     "offset": "0x98",
+     "value": false,
+     "encoding": "byte 0"
+    }
+   ],
+   "evidence": "exe ctor disassembly; writes vtable 0x1475637f0"
+  },
+  {
+   "class": "CBS_Command_If",
+   "ctor_va": "0x14448e230",
+   "fields": [
+    {
+     "property": "Conditions",
+     "offset": "0x80",
+     "value": [],
+     "encoding": "empty TArray"
+    },
+    {
+     "property": "ThenCommands",
+     "offset": "0x90",
+     "value": [],
+     "encoding": "empty TArray"
+    },
+    {
+     "property": "ElseCommands",
+     "offset": "0xa0",
+     "value": [],
+     "encoding": "empty TArray"
+    }
+   ],
+   "evidence": "exe ctor disassembly; writes vtable 0x1475634f0"
+  },
+  {
+   "class": "CBS_Command_Switch",
+   "ctor_va": "0x14448efe0",
+   "fields": [
+    {
+     "property": "Cases",
+     "offset": "0x80",
+     "value": [],
+     "encoding": "empty TArray"
+    },
+    {
+     "property": "SelectedCase",
+     "offset": "0x90",
+     "value": [],
+     "encoding": "empty TArray"
+    }
+   ],
+   "evidence": "exe ctor disassembly; writes vtable 0x147564718"
+  },
+  {
+   "class": "CBS_Command_Case",
+   "ctor_va": "0x14448e100",
+   "fields": [
+    {
+     "property": "Conditions",
+     "offset": "0x80",
+     "value": [],
+     "encoding": "empty TArray"
+    },
+    {
+     "property": "Commands",
+     "offset": "0x90",
+     "value": [],
+     "encoding": "empty TArray"
+    }
+   ],
+   "evidence": "exe ctor disassembly; writes vtable 0x147562bd0"
+  },
+  {
+   "class": "CBS_Command_Random",
+   "ctor_va": "0x14448e5d0",
+   "fields": [
+    {
+     "property": "Candidates",
+     "offset": "0x80",
+     "value": [],
+     "encoding": "empty TArray"
+    },
+    {
+     "property": "SelectedCandidate",
+     "offset": "0x90",
+     "value": [],
+     "encoding": "empty TArray"
+    }
+   ],
+   "evidence": "exe ctor disassembly; writes vtable 0x147564100"
+  },
+  {
+   "class": "CBS_Command_CallFunction",
+   "ctor_va": "0x14448d3a0",
+   "fields": [
+    {
+     "property": "FunctionName",
+     "offset": "0x80",
+     "value": "",
+     "encoding": "FName None (0)"
+    },
+    {
+     "property": "Args",
+     "offset": "0x88",
+     "value": [],
+     "encoding": "empty TArray"
+    }
+   ],
+   "evidence": "exe ctor disassembly; writes vtable 0x1475628b8"
+  },
+  {
+   "class": "CBS_Command_RunScript",
+   "ctor_va": "0x14448ea30",
+   "fields": [
+    {
+     "property": "Script",
+     "offset": "0x80",
+     "value": null,
+     "encoding": "zero-initialised instanced struct"
+    },
+    {
+     "property": "SubCommands",
+     "offset": "0x90",
+     "value": [],
+     "encoding": "empty TArray"
+    }
+   ],
+   "evidence": "exe ctor disassembly; writes vtable 0x147564408"
+  },
+  {
+   "class": "CBS_Command_Label",
+   "ctor_va": "0x14448e500",
+   "fields": [
+    {
+     "property": "Name",
+     "offset": "0x80",
+     "value": "",
+     "encoding": "FName None (0)"
+    }
+   ],
+   "evidence": "exe ctor disassembly; writes vtable 0x147563af8"
+  },
+  {
+   "class": "CBS_Command_Log",
+   "ctor_va": "0x14448e590",
+   "fields": [
+    {
+     "property": "Verbosity",
+     "offset": "0x80",
+     "value": 0,
+     "encoding": "byte 0 (ECBS_LogVerbosity::Log)"
+    }
+   ],
+   "evidence": "exe ctor disassembly; writes vtable 0x147563e00"
+  },
+  {
+   "class": "CBS_Condition_ArgBool",
+   "ctor_va": "0x14448f260",
+   "fields": [
+    {
+     "property": "Key",
+     "offset": "0x38",
+     "value": "",
+     "encoding": "FName None (0)"
+    }
+   ],
+   "evidence": "exe ctor disassembly; writes vtable 0x147565330"
+  },
+  {
+   "class": "CBS_Condition_ArgInt",
+   "ctor_va": "0x14448f390",
+   "fields": [
+    {
+     "property": "Key",
+     "offset": "0x38",
+     "value": "",
+     "encoding": "FName None (0)"
+    },
+    {
+     "property": "Op",
+     "offset": "0x40",
+     "value": 0,
+     "encoding": "byte 0 (ECBS_CompareOp::Equal)"
+    },
+    {
+     "property": "Value",
+     "offset": "0x44",
+     "value": 0,
+     "encoding": "int32 0"
+    }
+   ],
+   "evidence": "exe ctor disassembly; writes vtable 0x147565610"
+  },
+  {
+   "class": "CBS_Condition_ResultIndex",
+   "ctor_va": "0x14448f6f0",
+   "fields": [
+    {
+     "property": "Op",
+     "offset": "0x38",
+     "value": 0,
+     "encoding": "byte 0 (ECBS_CompareOp::Equal)"
+    },
+    {
+     "property": "Value",
+     "offset": "0x3c",
+     "value": 1,
+     "encoding": "int32 1"
+    }
+   ],
+   "evidence": "exe ctor disassembly; writes vtable 0x147566188"
+  },
+  {
+   "class": "BCS_ChobiCommand_FadeIn",
+   "ctor_va": "0x144d65ed0",
+   "fields": [
+    {
+     "property": "Duration",
+     "offset": "0x98",
+     "value": 1.0,
+     "encoding": "float32 0x3f800000"
+    },
+    {
+     "property": "Wait",
+     "offset": "0x9c",
+     "value": true,
+     "encoding": "byte 1"
+    }
+   ],
+   "evidence": "exe ctor disassembly; writes vtable 0x147864cf8"
+  },
+  {
+   "class": "BCS_ChobiCommand_FadeOut",
+   "ctor_va": "0x144d661b0",
+   "fields": [
+    {
+     "property": "Duration",
+     "offset": "0x98",
+     "value": 1.0,
+     "encoding": "float32 0x3f800000"
+    },
+    {
+     "property": "Color",
+     "offset": "0x9c",
+     "value": 4278190080,
+     "encoding": "dword 0xff000000 copied from 0x146945604 (opaque black)"
+    },
+    {
+     "property": "Wait",
+     "offset": "0xa0",
+     "value": true,
+     "encoding": "byte 1"
+    }
+   ],
+   "evidence": "exe ctor disassembly; writes vtable 0x147865010"
+  },
+  {
+   "class": "BCS_ChobiCommand_HideComicBlackOut",
+   "ctor_va": "0x144d7eab0",
+   "fields": [
+    {
+     "property": "Duration",
+     "offset": "0x98",
+     "value": 0.5,
+     "encoding": "float32 0x3f000000"
+    },
+    {
+     "property": "Wait",
+     "offset": "0x9c",
+     "value": false,
+     "encoding": "byte 0"
+    }
+   ],
+   "evidence": "exe ctor disassembly; writes vtable 0x147865968"
+  },
+  {
+   "class": "BCS_ChobiCommand_PlayBGM",
+   "ctor_va": "0x144d646d0",
+   "fields": [
+    {
+     "property": "FadeInTime",
+     "offset": "0xa8",
+     "value": 1.0,
+     "encoding": "float32 0x3f800000"
+    },
+    {
+     "property": "FadeOutTime",
+     "offset": "0xac",
+     "value": 1.0,
+     "encoding": "float32 0x3f800000"
+    },
+    {
+     "property": "bKeepAfterScriptEnd",
+     "offset": "0xb0",
+     "value": false,
+     "encoding": "byte 0"
+    }
+   ],
+   "evidence": "exe ctor disassembly; writes vtable 0x147872510"
+  }
+ ],
+ "commands": {
+  "BCS_ChobiCommand_AcceptDialogue": {
+   "name": "BCS_ChobiCommand_AcceptDialogue",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand_ChoiceDialogue",
+   "vtable": "0x147861570",
+   "slot84_va": "0x147861810",
+   "execute_va": "0x144d7b470",
+   "ctor_va": "0x144d7b410",
+   "registration_func_va": "0x144cc4f00",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_AchieveEnding": {
+   "name": "BCS_ChobiCommand_AchieveEnding",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x14785e2c8",
+   "slot84_va": "0x14785e568",
+   "execute_va": "0x144d72190",
+   "ctor_va": "0x144d72160",
+   "registration_func_va": "0x144cbf500",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_Achievement": {
+   "name": "BCS_ChobiCommand_Achievement",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x14785e5f0",
+   "slot84_va": "0x14785e890",
+   "execute_va": "0x144d723e0",
+   "ctor_va": "0x144d723b0",
+   "registration_func_va": "0x144cbf9a0",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_AddCoin": {
+   "name": "BCS_ChobiCommand_AddCoin",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x14785e918",
+   "slot84_va": "0x14785ebb8",
+   "execute_va": "0x144d724e0",
+   "ctor_va": "0x144d724b0",
+   "registration_func_va": "0x144cbffa0",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_AddGlass": {
+   "name": "BCS_ChobiCommand_AddGlass",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x14785ec38",
+   "slot84_va": "0x14785eed8",
+   "execute_va": "0x144d6cc20",
+   "ctor_va": "0x144d6cbe0",
+   "registration_func_va": "0x144cc0480",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_AddPlayerRotation": {
+   "name": "BCS_ChobiCommand_AddPlayerRotation",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x14785ef58",
+   "slot84_va": "0x14785f1f8",
+   "execute_va": "0x144d703e0",
+   "ctor_va": "0x144d703a0",
+   "registration_func_va": "0x144cc0de0",
+   "in_schema": false,
+   "in_handlers": false
+  },
+  "BCS_ChobiCommand_AdvanceChallengeRounds": {
+   "name": "BCS_ChobiCommand_AdvanceChallengeRounds",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x14785f288",
+   "slot84_va": "0x14785f528",
+   "execute_va": "0x144d72570",
+   "ctor_va": "0x144d72540",
+   "registration_func_va": "0x144cc1200",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_ApplyBattleStartBonus": {
+   "name": "BCS_ChobiCommand_ApplyBattleStartBonus",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x14785f5c0",
+   "slot84_va": "0x14785f860",
+   "execute_va": "0x144d72600",
+   "ctor_va": "0x144d725d0",
+   "registration_func_va": "0x144cc1660",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_ApproveLevelAdvance": {
+   "name": "BCS_ChobiCommand_ApproveLevelAdvance",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x14785f900",
+   "slot84_va": "0x14785fba0",
+   "execute_va": "0x144d72660",
+   "ctor_va": "0x144d72630",
+   "registration_func_va": "0x144cc1ce0",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_ArrangeGlassesSymmetric": {
+   "name": "BCS_ChobiCommand_ArrangeGlassesSymmetric",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x14785fc40",
+   "slot84_va": "0x14785fee0",
+   "execute_va": "0x144d6cd10",
+   "ctor_va": "0x144d6cce0",
+   "registration_func_va": "0x144cc24c0",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_BoardEndFaceToCamera": {
+   "name": "BCS_ChobiCommand_BoardEndFaceToCamera",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147860270",
+   "slot84_va": "0x147860510",
+   "execute_va": "0x144d72b10",
+   "ctor_va": "0x144d72710",
+   "registration_func_va": "0x144cc2a40",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_BoardFaceToCamera": {
+   "name": "BCS_ChobiCommand_BoardFaceToCamera",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x14785ff88",
+   "slot84_va": "0x147860228",
+   "execute_va": "0x144d72b40",
+   "ctor_va": "0x144d72740",
+   "registration_func_va": "0x144cc2960",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_BreakAllGlasses": {
+   "name": "BCS_ChobiCommand_BreakAllGlasses",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147860600",
+   "slot84_va": "0x1478608a0",
+   "execute_va": "0x144d6ce20",
+   "ctor_va": "0x144d6cdc0",
+   "registration_func_va": "0x144cc3180",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_CameraShake": {
+   "name": "BCS_ChobiCommand_CameraShake",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147860938",
+   "slot84_va": "0x147860bd8",
+   "execute_va": "0x144d65b00",
+   "ctor_va": "0x144d65870",
+   "registration_func_va": "0x144cc3cf0",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_ChangeComicImage": {
+   "name": "BCS_ChobiCommand_ChangeComicImage",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147860c60",
+   "slot84_va": "0x147860f00",
+   "execute_va": "0x144d7ad20",
+   "ctor_va": "0x144d7a7c0",
+   "registration_func_va": "0x144cc40f0",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_ChoiceDialogue": {
+   "name": "BCS_ChobiCommand_ChoiceDialogue",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand_Dialogue",
+   "vtable": "0x147861278",
+   "slot84_va": "0x147861518",
+   "execute_va": "0x144d7b470",
+   "ctor_va": "0x144d7b440",
+   "registration_func_va": "0x144cc4e20",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_ClearFamRoomMorningTalk": {
+   "name": "BCS_ChobiCommand_ClearFamRoomMorningTalk",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x1478618f0",
+   "slot84_va": "0x147861b90",
+   "execute_va": "0x144d72ba0",
+   "ctor_va": "0x144d72b70",
+   "registration_func_va": "0x144cc52f0",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_ClearVoiceEffect": {
+   "name": "BCS_ChobiCommand_ClearVoiceEffect",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147861c38",
+   "slot84_va": "0x147861ed8",
+   "execute_va": "0x144d64420",
+   "ctor_va": "0x144d643f0",
+   "registration_func_va": "0x144cc55b0",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_ComicBlackOut": {
+   "name": "BCS_ChobiCommand_ComicBlackOut",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147861f68",
+   "slot84_va": "0x147862208",
+   "execute_va": "0x144d7b680",
+   "ctor_va": "0x144d7b590",
+   "registration_func_va": "0x144cc5930",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_ContinueGame": {
+   "name": "BCS_ChobiCommand_ContinueGame",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147862290",
+   "slot84_va": "0x147862530",
+   "execute_va": "0x144d72c20",
+   "ctor_va": "0x144d72bf0",
+   "registration_func_va": "0x144cc5d30",
+   "in_schema": false,
+   "in_handlers": false
+  },
+  "BCS_ChobiCommand_ContinueToGameLevelOnRetry": {
+   "name": "BCS_ChobiCommand_ContinueToGameLevelOnRetry",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x1478625b8",
+   "slot84_va": "0x147862858",
+   "execute_va": "0x144d72e00",
+   "ctor_va": "0x144d72dd0",
+   "registration_func_va": "0x144cc6110",
+   "in_schema": false,
+   "in_handlers": false
+  },
+  "BCS_ChobiCommand_CountUpFamAlcoholMax": {
+   "name": "BCS_ChobiCommand_CountUpFamAlcoholMax",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x1478628f8",
+   "slot84_va": "0x147862b98",
+   "execute_va": "0x144d69520",
+   "ctor_va": "0x144d69380",
+   "registration_func_va": "0x144cc66f0",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_CountUpFamAlcoholMaxToLevel": {
+   "name": "BCS_ChobiCommand_CountUpFamAlcoholMaxToLevel",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand_CountUpFamAlcoholMax",
+   "vtable": "0x147862c40",
+   "slot84_va": "0x147862ee0",
+   "execute_va": "0x144d69520",
+   "ctor_va": "0x144d69e80",
+   "registration_func_va": "0x144cc7210",
+   "in_schema": false,
+   "in_handlers": false
+  },
+  "BCS_ChobiCommand_DestroyActor": {
+   "name": "BCS_ChobiCommand_DestroyActor",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147862f90",
+   "slot84_va": "0x147863230",
+   "execute_va": "0x144d622b0",
+   "ctor_va": "0x144d62280",
+   "registration_func_va": "0x144cc7810",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_Dialogue": {
+   "name": "BCS_ChobiCommand_Dialogue",
+   "family": "BCS",
+   "parent": "CBS_Command_Dialogue",
+   "vtable": "0x147860f98",
+   "slot84_va": "0x147861238",
+   "execute_va": "0x144d7c790",
+   "ctor_va": "0x144d7bee0",
+   "registration_func_va": "0x144cc4a00",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_DialogueNoVoice": {
+   "name": "BCS_ChobiCommand_DialogueNoVoice",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand_Dialogue",
+   "vtable": "0x147860f98",
+   "slot84_va": "0x147861238",
+   "execute_va": "0x144d7c790",
+   "ctor_va": "0x144d7e720",
+   "registration_func_va": "0x144cbf0d0",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_DisableGameMenu": {
+   "name": "BCS_ChobiCommand_DisableGameMenu",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147863368",
+   "slot84_va": "0x147863608",
+   "execute_va": "0x144d7e780",
+   "ctor_va": "0x144d7e750",
+   "registration_func_va": "0x144cbf3f0",
+   "in_schema": false,
+   "in_handlers": false
+  },
+  "BCS_ChobiCommand_DisablePlayerControl": {
+   "name": "BCS_ChobiCommand_DisablePlayerControl",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147863698",
+   "slot84_va": "0x147863938",
+   "execute_va": "0x144d70810",
+   "ctor_va": "0x144d707e0",
+   "registration_func_va": "0x144cbf7a0",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_EnableDrunkEffect": {
+   "name": "BCS_ChobiCommand_EnableDrunkEffect",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x1478639d0",
+   "slot84_va": "0x147863c70",
+   "execute_va": "0x144d65e30",
+   "ctor_va": "0x144d65e00",
+   "registration_func_va": "0x144cbfe60",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_EnableGameMenu": {
+   "name": "BCS_ChobiCommand_EnableGameMenu",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147863d08",
+   "slot84_va": "0x147863fa8",
+   "execute_va": "0x144d7e810",
+   "ctor_va": "0x144d7e7e0",
+   "registration_func_va": "0x144cc0340",
+   "in_schema": false,
+   "in_handlers": false
+  },
+  "BCS_ChobiCommand_EnablePlayerControl": {
+   "name": "BCS_ChobiCommand_EnablePlayerControl",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147864030",
+   "slot84_va": "0x1478642d0",
+   "execute_va": "0x144d708f0",
+   "ctor_va": "0x144d708c0",
+   "registration_func_va": "0x144cc0bc0",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_EndBoardDrinkPreview": {
+   "name": "BCS_ChobiCommand_EndBoardDrinkPreview",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147864370",
+   "slot84_va": "0x147864610",
+   "execute_va": "0x144d709d0",
+   "ctor_va": "0x144d709a0",
+   "registration_func_va": "0x144cc0f60",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_EndComic": {
+   "name": "BCS_ChobiCommand_EndComic",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x1478646b0",
+   "slot84_va": "0x147864950",
+   "execute_va": "0x144d7e8a0",
+   "ctor_va": "0x144d7e870",
+   "registration_func_va": "0x144cc1430",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_EndMainGame": {
+   "name": "BCS_ChobiCommand_EndMainGame",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x1478649d0",
+   "slot84_va": "0x147864c70",
+   "execute_va": "0x144d72f20",
+   "ctor_va": "0x144d72ef0",
+   "registration_func_va": "0x144cc1ab0",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_FadeIn": {
+   "name": "BCS_ChobiCommand_FadeIn",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147864cf8",
+   "slot84_va": "0x147864f98",
+   "execute_va": "0x144d65f10",
+   "ctor_va": "0x144d65ed0",
+   "registration_func_va": "0x144cc2140",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_FadeOut": {
+   "name": "BCS_ChobiCommand_FadeOut",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147865010",
+   "slot84_va": "0x1478652b0",
+   "execute_va": "0x144d661f0",
+   "ctor_va": "0x144d661b0",
+   "registration_func_va": "0x144cc2630",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_Flash": {
+   "name": "BCS_ChobiCommand_Flash",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147865330",
+   "slot84_va": "0x1478655d0",
+   "execute_va": "0x144d66700",
+   "ctor_va": "0x144d666c0",
+   "registration_func_va": "0x144cc2dc0",
+   "in_schema": false,
+   "in_handlers": false
+  },
+  "BCS_ChobiCommand_HideBoard": {
+   "name": "BCS_ChobiCommand_HideBoard",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147865648",
+   "slot84_va": "0x1478658e8",
+   "execute_va": "0x144d72f90",
+   "ctor_va": "0x144d72f60",
+   "registration_func_va": "0x144cc3040",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_HideComicBlackOut": {
+   "name": "BCS_ChobiCommand_HideComicBlackOut",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147865968",
+   "slot84_va": "0x147865c08",
+   "execute_va": "0x144d7eb50",
+   "ctor_va": "0x144d7eab0",
+   "registration_func_va": "0x144cc3400",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_HideDeathCall": {
+   "name": "BCS_ChobiCommand_HideDeathCall",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147865c98",
+   "slot84_va": "0x147865f38",
+   "execute_va": "0x144d7ee70",
+   "ctor_va": "0x144d7ee30",
+   "registration_func_va": "0x144cc35f0",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_HideEnding": {
+   "name": "BCS_ChobiCommand_HideEnding",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147865fc0",
+   "slot84_va": "0x147866260",
+   "execute_va": "0x144d7f010",
+   "ctor_va": "0x144d7ef80",
+   "registration_func_va": "0x144cc3ac0",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_HideFam": {
+   "name": "BCS_ChobiCommand_HideFam",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x14786ebf8",
+   "slot84_va": "0x14786ee98",
+   "execute_va": "0x144d6a050",
+   "ctor_va": "0x144d6a020",
+   "registration_func_va": "0x144cd5610",
+   "in_schema": false,
+   "in_handlers": false
+  },
+  "BCS_ChobiCommand_HideFrame": {
+   "name": "BCS_ChobiCommand_HideFrame",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x14786ef18",
+   "slot84_va": "0x14786f1b8",
+   "execute_va": "0x144d7f270",
+   "ctor_va": "0x144d7f240",
+   "registration_func_va": "0x144cd5a70",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_HideFullscreenMovie": {
+   "name": "BCS_ChobiCommand_HideFullscreenMovie",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x14786f238",
+   "slot84_va": "0x14786f4d8",
+   "execute_va": "0x144d7f430",
+   "ctor_va": "0x144d7f400",
+   "registration_func_va": "0x144cd5d20",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_HideGlowImages": {
+   "name": "BCS_ChobiCommand_HideGlowImages",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x14786f570",
+   "slot84_va": "0x14786f810",
+   "execute_va": "0x144d7f500",
+   "ctor_va": "0x144d7f4d0",
+   "registration_func_va": "0x144cd5fc0",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_HideInputGuide": {
+   "name": "BCS_ChobiCommand_HideInputGuide",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x14786f8a0",
+   "slot84_va": "0x14786fb40",
+   "execute_va": "0x144d7f610",
+   "ctor_va": "0x144d7f5e0",
+   "registration_func_va": "0x144cd6340",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_HideNoise": {
+   "name": "BCS_ChobiCommand_HideNoise",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x14786fbd0",
+   "slot84_va": "0x14786fe70",
+   "execute_va": "0x144d7f830",
+   "ctor_va": "0x144d7f800",
+   "registration_func_va": "0x144cd6650",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_HideOverkillBonus": {
+   "name": "BCS_ChobiCommand_HideOverkillBonus",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x14788c240",
+   "slot84_va": "0x14788c4e0",
+   "execute_va": "0x144d8a200",
+   "ctor_va": "0x144d8a1a0",
+   "registration_func_va": "0x144ce0550",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_HidePlayerAnim": {
+   "name": "BCS_ChobiCommand_HidePlayerAnim",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x14786fef0",
+   "slot84_va": "0x147870190",
+   "execute_va": "0x144d70a30",
+   "ctor_va": "0x144d70a00",
+   "registration_func_va": "0x144cd69e0",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_HideScreenImage": {
+   "name": "BCS_ChobiCommand_HideScreenImage",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147870220",
+   "slot84_va": "0x1478704c0",
+   "execute_va": "0x144d7f940",
+   "ctor_va": "0x144d7f910",
+   "registration_func_va": "0x144cd6ce0",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_HideSearchFam": {
+   "name": "BCS_ChobiCommand_HideSearchFam",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147870558",
+   "slot84_va": "0x1478707f8",
+   "execute_va": "0x144d6a0d0",
+   "ctor_va": "0x144d6a0a0",
+   "registration_func_va": "0x144cd6f80",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_HideStaffRoll": {
+   "name": "BCS_ChobiCommand_HideStaffRoll",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147870880",
+   "slot84_va": "0x147870b20",
+   "execute_va": "0x144d7fa50",
+   "ctor_va": "0x144d7fa20",
+   "registration_func_va": "0x144cd7220",
+   "in_schema": false,
+   "in_handlers": false
+  },
+  "BCS_ChobiCommand_HideSubLevel": {
+   "name": "BCS_ChobiCommand_HideSubLevel",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand_SubLevelBase",
+   "vtable": "0x147870ba8",
+   "slot84_va": "0x147870e48",
+   "execute_va": "0x144d6f6b0",
+   "ctor_va": "0x144d6f680",
+   "registration_func_va": "0x144cd4810",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_HideWhiteOut": {
+   "name": "BCS_ChobiCommand_HideWhiteOut",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147870ed8",
+   "slot84_va": "0x147871178",
+   "execute_va": "0x144d7fb60",
+   "ctor_va": "0x144d7fb30",
+   "registration_func_va": "0x144cd4ab0",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_LockInput": {
+   "name": "BCS_ChobiCommand_LockInput",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147871200",
+   "slot84_va": "0x1478714a0",
+   "execute_va": "0x144d70bd0",
+   "ctor_va": "0x144d70ba0",
+   "registration_func_va": "0x144cd4d50",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_MarkPaintingSeen": {
+   "name": "BCS_ChobiCommand_MarkPaintingSeen",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147871520",
+   "slot84_va": "0x1478717c0",
+   "execute_va": "0x144d73060",
+   "ctor_va": "0x144d73030",
+   "registration_func_va": "0x144cd4ff0",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_MarkRabbitMemoAcquired": {
+   "name": "BCS_ChobiCommand_MarkRabbitMemoAcquired",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147871858",
+   "slot84_va": "0x147871af8",
+   "execute_va": "0x144d73100",
+   "ctor_va": "0x144d730d0",
+   "registration_func_va": "0x144cd5290",
+   "in_schema": false,
+   "in_handlers": false
+  },
+  "BCS_ChobiCommand_MarkTipAcquired": {
+   "name": "BCS_ChobiCommand_MarkTipAcquired",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147871b90",
+   "slot84_va": "0x147871e30",
+   "execute_va": "0x144d73160",
+   "ctor_va": "0x144d73130",
+   "registration_func_va": "0x144cd5530",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_MoveComicImage": {
+   "name": "BCS_ChobiCommand_MoveComicImage",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147871ec8",
+   "slot84_va": "0x147872168",
+   "execute_va": "0x144d7fc90",
+   "ctor_va": "0x144d7fc40",
+   "registration_func_va": "0x144cd58b0",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_PauseMovie": {
+   "name": "BCS_ChobiCommand_PauseMovie",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x1478721f0",
+   "slot84_va": "0x147872490",
+   "execute_va": "0x144d800b0",
+   "ctor_va": "0x144d80080",
+   "registration_func_va": "0x144cd5e00",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_PlayBGM": {
+   "name": "BCS_ChobiCommand_PlayBGM",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147872510",
+   "slot84_va": "0x1478727b0",
+   "execute_va": "0x144d64890",
+   "ctor_va": "0x144d646d0",
+   "registration_func_va": "0x144cd6180",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_PlayCameraOffset": {
+   "name": "BCS_ChobiCommand_PlayCameraOffset",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147872830",
+   "slot84_va": "0x147872ad0",
+   "execute_va": "0x144d66a80",
+   "ctor_va": "0x144d66a40",
+   "registration_func_va": "0x144cd6500",
+   "in_schema": false,
+   "in_handlers": false
+  },
+  "BCS_ChobiCommand_PlayFamAnim": {
+   "name": "BCS_ChobiCommand_PlayFamAnim",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147872b68",
+   "slot84_va": "0x147872e08",
+   "execute_va": "0x144d6a3b0",
+   "ctor_va": "0x144d6a120",
+   "registration_func_va": "0x144cd6730",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_PlayFamAnimKeepCamera": {
+   "name": "BCS_ChobiCommand_PlayFamAnimKeepCamera",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand_PlayFamAnimNoVoice",
+   "vtable": "0x1478731b8",
+   "slot84_va": "0x147873458",
+   "execute_va": "0x144d6a3b0",
+   "ctor_va": "0x144d6a900",
+   "registration_func_va": "0x144cd75c0",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_PlayFamAnimNoVoice": {
+   "name": "BCS_ChobiCommand_PlayFamAnimNoVoice",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand_PlayFamAnim",
+   "vtable": "0x147872ec0",
+   "slot84_va": "0x147873160",
+   "execute_va": "0x144d6a3b0",
+   "ctor_va": "0x144d6b7c0",
+   "registration_func_va": "0x144cd7400",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_PlayFamFlipbook": {
+   "name": "BCS_ChobiCommand_PlayFamFlipbook",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147873558",
+   "slot84_va": "0x1478737f8",
+   "execute_va": "0x144d6bde0",
+   "ctor_va": "0x144d6bda0",
+   "registration_func_va": "0x144cd7cb0",
+   "in_schema": false,
+   "in_handlers": false
+  },
+  "BCS_ChobiCommand_PlayFamTrickCutIn": {
+   "name": "BCS_ChobiCommand_PlayFamTrickCutIn",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147873888",
+   "slot84_va": "0x147873b28",
+   "execute_va": "0x144d6c2b0",
+   "ctor_va": "0x144d6c0e0",
+   "registration_func_va": "0x144cd7f50",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_PlayFullscreenFlipbook": {
+   "name": "BCS_ChobiCommand_PlayFullscreenFlipbook",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147873bb8",
+   "slot84_va": "0x147873e58",
+   "execute_va": "0x144d809c0",
+   "ctor_va": "0x144d804d0",
+   "registration_func_va": "0x144cd8200",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_PlayFullscreenMovie": {
+   "name": "BCS_ChobiCommand_PlayFullscreenMovie",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147873ef0",
+   "slot84_va": "0x147874190",
+   "execute_va": "0x144d812a0",
+   "ctor_va": "0x144d80f90",
+   "registration_func_va": "0x144cd84d0",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_PlayMovie": {
+   "name": "BCS_ChobiCommand_PlayMovie",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147874230",
+   "slot84_va": "0x1478744d0",
+   "execute_va": "0x144d81860",
+   "ctor_va": "0x144d81600",
+   "registration_func_va": "0x144cd8940",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_PlayPlayerAnim": {
+   "name": "BCS_ChobiCommand_PlayPlayerAnim",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147874570",
+   "slot84_va": "0x147874810",
+   "execute_va": "0x144d70cb0",
+   "ctor_va": "0x144d70c60",
+   "registration_func_va": "0x144cd3600",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_PlaySE": {
+   "name": "BCS_ChobiCommand_PlaySE",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x1478748a0",
+   "slot84_va": "0x147874b40",
+   "execute_va": "0x144d64e40",
+   "ctor_va": "0x144d64c20",
+   "registration_func_va": "0x144cd38a0",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_PlaySearchFamAnim": {
+   "name": "BCS_ChobiCommand_PlaySearchFamAnim",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand_PlayFamAnim",
+   "vtable": "0x147874bb8",
+   "slot84_va": "0x147874e58",
+   "execute_va": "0x144d6c540",
+   "ctor_va": "0x144d6c510",
+   "registration_func_va": "0x144cd3c40",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_PlaySequence": {
+   "name": "BCS_ChobiCommand_PlaySequence",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147874ef8",
+   "slot84_va": "0x147875198",
+   "execute_va": "0x144d673b0",
+   "ctor_va": "0x144d66ba0",
+   "registration_func_va": "0x144cd3ef0",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_PlaySkillMovie": {
+   "name": "BCS_ChobiCommand_PlaySkillMovie",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147875230",
+   "slot84_va": "0x1478754d0",
+   "execute_va": "0x144d81e90",
+   "ctor_va": "0x144d81d30",
+   "registration_func_va": "0x144cd4650",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_PlayStaffRoll": {
+   "name": "BCS_ChobiCommand_PlayStaffRoll",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147875560",
+   "slot84_va": "0x147875800",
+   "execute_va": "0x144d82ad0",
+   "ctor_va": "0x144d828e0",
+   "registration_func_va": "0x144cd7300",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_PreloadClass": {
+   "name": "BCS_ChobiCommand_PreloadClass",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147875888",
+   "slot84_va": "0x147875b28",
+   "execute_va": "0x144d731e0",
+   "ctor_va": "0x144d731a0",
+   "registration_func_va": "0x144cd7790",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_PreloadFamAnim": {
+   "name": "BCS_ChobiCommand_PreloadFamAnim",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147875bb0",
+   "slot84_va": "0x147875e50",
+   "execute_va": "0x144d6c720",
+   "ctor_va": "0x144d6c580",
+   "registration_func_va": "0x144cd7a90",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_PreloadFamTrickCutIn": {
+   "name": "BCS_ChobiCommand_PreloadFamTrickCutIn",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147875ef0",
+   "slot84_va": "0x147876190",
+   "execute_va": "0x144d6c8e0",
+   "ctor_va": "0x144d6c8b0",
+   "registration_func_va": "0x144cd7d90",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_PreloadMovie": {
+   "name": "BCS_ChobiCommand_PreloadMovie",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147876230",
+   "slot84_va": "0x1478764d0",
+   "execute_va": "0x144d83600",
+   "ctor_va": "0x144d834e0",
+   "registration_func_va": "0x144cd8030",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_PrepareBoardDrinkPreview": {
+   "name": "BCS_ChobiCommand_PrepareBoardDrinkPreview",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147876568",
+   "slot84_va": "0x147876808",
+   "execute_va": "0x144d70fb0",
+   "ctor_va": "0x144d70f80",
+   "registration_func_va": "0x144cd83f0",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_QuitGame": {
+   "name": "BCS_ChobiCommand_QuitGame",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x1478768a8",
+   "slot84_va": "0x147876b48",
+   "execute_va": "0x144d73350",
+   "ctor_va": "0x144d73320",
+   "registration_func_va": "0x144cd8690",
+   "in_schema": false,
+   "in_handlers": false
+  },
+  "BCS_ChobiCommand_RadialBlur": {
+   "name": "BCS_ChobiCommand_RadialBlur",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147876bc8",
+   "slot84_va": "0x147876e68",
+   "execute_va": "0x144d67660",
+   "ctor_va": "0x144d675f0",
+   "registration_func_va": "0x144cd8860",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_RecordOneNight": {
+   "name": "BCS_ChobiCommand_RecordOneNight",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147876ee8",
+   "slot84_va": "0x147877188",
+   "execute_va": "0x144d733c0",
+   "ctor_va": "0x144d73390",
+   "registration_func_va": "0x144cd8b10",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_ReleaseWinCamera": {
+   "name": "BCS_ChobiCommand_ReleaseWinCamera",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147877210",
+   "slot84_va": "0x1478774b0",
+   "execute_va": "0x144d67920",
+   "ctor_va": "0x144d678f0",
+   "registration_func_va": "0x144cd3520",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_RemoveAllGlasses": {
+   "name": "BCS_ChobiCommand_RemoveAllGlasses",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147877548",
+   "slot84_va": "0x1478777e8",
+   "execute_va": "0x144d6d3d0",
+   "ctor_va": "0x144d6d3a0",
+   "registration_func_va": "0x144cd37c0",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_RemoveKeyItem": {
+   "name": "BCS_ChobiCommand_RemoveKeyItem",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147877878",
+   "slot84_va": "0x147877b18",
+   "execute_va": "0x144d73440",
+   "ctor_va": "0x144d73410",
+   "registration_func_va": "0x144cd3b60",
+   "in_schema": false,
+   "in_handlers": false
+  },
+  "BCS_ChobiCommand_RemoveRandomGlass": {
+   "name": "BCS_ChobiCommand_RemoveRandomGlass",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147877ba0",
+   "slot84_va": "0x147877e40",
+   "execute_va": "0x144d6d5b0",
+   "ctor_va": "0x144d6d580",
+   "registration_func_va": "0x144cd3e10",
+   "in_schema": false,
+   "in_handlers": false
+  },
+  "BCS_ChobiCommand_ResetCameraOffset": {
+   "name": "BCS_ChobiCommand_ResetCameraOffset",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147877ed8",
+   "slot84_va": "0x147878178",
+   "execute_va": "0x144d67a60",
+   "ctor_va": "0x144d67a20",
+   "registration_func_va": "0x144cd41a0",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_ResetDepthOfField": {
+   "name": "BCS_ChobiCommand_ResetDepthOfField",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147878208",
+   "slot84_va": "0x1478784a8",
+   "execute_va": "0x144d67b70",
+   "ctor_va": "0x144d67b30",
+   "registration_func_va": "0x144cd4480",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_ResetRadialBlur": {
+   "name": "BCS_ChobiCommand_ResetRadialBlur",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147878538",
+   "slot84_va": "0x1478787d8",
+   "execute_va": "0x144d67c50",
+   "ctor_va": "0x144d67c10",
+   "registration_func_va": "0x144cd4730",
+   "in_schema": false,
+   "in_handlers": false
+  },
+  "BCS_ChobiCommand_ResetScreenDark": {
+   "name": "BCS_ChobiCommand_ResetScreenDark",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147878868",
+   "slot84_va": "0x147878b08",
+   "execute_va": "0x144d67d50",
+   "ctor_va": "0x144d67d10",
+   "registration_func_va": "0x144cd49d0",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_ResetVignette": {
+   "name": "BCS_ChobiCommand_ResetVignette",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147878b98",
+   "slot84_va": "0x147878e38",
+   "execute_va": "0x144d67e30",
+   "ctor_va": "0x144d67df0",
+   "registration_func_va": "0x144cd4c70",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_RestartMainGame": {
+   "name": "BCS_ChobiCommand_RestartMainGame",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147878ec0",
+   "slot84_va": "0x147879160",
+   "execute_va": "0x144d735c0",
+   "ctor_va": "0x144d73590",
+   "registration_func_va": "0x144cd4f10",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_ResumeSearchMode": {
+   "name": "BCS_ChobiCommand_ResumeSearchMode",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x1478791f8",
+   "slot84_va": "0x147879498",
+   "execute_va": "0x144d73630",
+   "ctor_va": "0x144d73600",
+   "registration_func_va": "0x144cd51b0",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_RetryFromLastBattleOnRetry": {
+   "name": "BCS_ChobiCommand_RetryFromLastBattleOnRetry",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147879528",
+   "slot84_va": "0x1478797c8",
+   "execute_va": "0x144d736a0",
+   "ctor_va": "0x144d73670",
+   "registration_func_va": "0x144cd5370",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_RetryFromPreviousSearchOnRetry": {
+   "name": "BCS_ChobiCommand_RetryFromPreviousSearchOnRetry",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147879868",
+   "slot84_va": "0x147879b08",
+   "execute_va": "0x144d73790",
+   "ctor_va": "0x144d73760",
+   "registration_func_va": "0x144cd56f0",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_RetryFromSearchOnRetry": {
+   "name": "BCS_ChobiCommand_RetryFromSearchOnRetry",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147879bb0",
+   "slot84_va": "0x147879e50",
+   "execute_va": "0x144d73880",
+   "ctor_va": "0x144d73850",
+   "registration_func_va": "0x144cd5990",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_ReturnToTitle": {
+   "name": "BCS_ChobiCommand_ReturnToTitle",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147879ef0",
+   "slot84_va": "0x14787a190",
+   "execute_va": "0x144d73970",
+   "ctor_va": "0x144d73940",
+   "registration_func_va": "0x144cd5c40",
+   "in_schema": false,
+   "in_handlers": false
+  },
+  "BCS_ChobiCommand_RotatePlayer": {
+   "name": "BCS_ChobiCommand_RotatePlayer",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x14787a218",
+   "slot84_va": "0x14787a4b8",
+   "execute_va": "0x144d71020",
+   "ctor_va": "0x144d70fe0",
+   "registration_func_va": "0x144cd60a0",
+   "in_schema": false,
+   "in_handlers": false
+  },
+  "BCS_ChobiCommand_RunSkillEffect": {
+   "name": "BCS_ChobiCommand_RunSkillEffect",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x14787a540",
+   "slot84_va": "0x14787a7e0",
+   "execute_va": "0x144d83a10",
+   "ctor_va": "0x144d83910",
+   "registration_func_va": "0x144cd6420",
+   "in_schema": false,
+   "in_handlers": false
+  },
+  "BCS_ChobiCommand_SendEvent": {
+   "name": "BCS_ChobiCommand_SendEvent",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x14787a870",
+   "slot84_va": "0x14787ab10",
+   "execute_va": "0x144d73b60",
+   "ctor_va": "0x144d73b30",
+   "registration_func_va": "0x144cd6900",
+   "in_schema": false,
+   "in_handlers": false
+  },
+  "BCS_ChobiCommand_SetActorLocation": {
+   "name": "BCS_ChobiCommand_SetActorLocation",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x14787ab98",
+   "slot84_va": "0x14787ae38",
+   "execute_va": "0x144d626c0",
+   "ctor_va": "0x144d62670",
+   "registration_func_va": "0x144cd6b20",
+   "in_schema": false,
+   "in_handlers": false
+  },
+  "BCS_ChobiCommand_SetActorTexture": {
+   "name": "BCS_ChobiCommand_SetActorTexture",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x14787aec8",
+   "slot84_va": "0x14787b168",
+   "execute_va": "0x144d62b00",
+   "ctor_va": "0x144d62ab0",
+   "registration_func_va": "0x144cd6dc0",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_SetBGMVolume": {
+   "name": "BCS_ChobiCommand_SetBGMVolume",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x14787b1f8",
+   "slot84_va": "0x14787b498",
+   "execute_va": "0x144d653e0",
+   "ctor_va": "0x144d65230",
+   "registration_func_va": "0x144cd7060",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_SetCameraFOV": {
+   "name": "BCS_ChobiCommand_SetCameraFOV",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x14787b520",
+   "slot84_va": "0x14787b7c0",
+   "execute_va": "0x144d67f00",
+   "ctor_va": "0x144d67ed0",
+   "registration_func_va": "0x144cd74e0",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_SetCameraOffset": {
+   "name": "BCS_ChobiCommand_SetCameraOffset",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x14787b848",
+   "slot84_va": "0x14787bae8",
+   "execute_va": "0x144d68000",
+   "ctor_va": "0x144d67f80",
+   "registration_func_va": "0x144cd7870",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_SetChallengeBGMLevel": {
+   "name": "BCS_ChobiCommand_SetChallengeBGMLevel",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x14787bb78",
+   "slot84_va": "0x14787be18",
+   "execute_va": "0x144d73c10",
+   "ctor_va": "0x144d73be0",
+   "registration_func_va": "0x144cd79b0",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_SetComicDialoguePosition": {
+   "name": "BCS_ChobiCommand_SetComicDialoguePosition",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x14787beb0",
+   "slot84_va": "0x14787c150",
+   "execute_va": "0x144d83f60",
+   "ctor_va": "0x144d83f20",
+   "registration_func_va": "0x144cd7ba0",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_SetDepthOfField": {
+   "name": "BCS_ChobiCommand_SetDepthOfField",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x14787c1f8",
+   "slot84_va": "0x14787c498",
+   "execute_va": "0x144d68120",
+   "ctor_va": "0x144d680d0",
+   "registration_func_va": "0x144cd7e70",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_SetDialogueVisible": {
+   "name": "BCS_ChobiCommand_SetDialogueVisible",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x14787c528",
+   "slot84_va": "0x14787c7c8",
+   "execute_va": "0x144d84170",
+   "ctor_va": "0x144d84130",
+   "registration_func_va": "0x144cd8120",
+   "in_schema": false,
+   "in_handlers": false
+  },
+  "BCS_ChobiCommand_SetDrunkEffectLevel": {
+   "name": "BCS_ChobiCommand_SetDrunkEffectLevel",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x14787c858",
+   "slot84_va": "0x14787caf8",
+   "execute_va": "0x144d68570",
+   "ctor_va": "0x144d68540",
+   "registration_func_va": "0x144cd8310",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_SetFamInRoom": {
+   "name": "BCS_ChobiCommand_SetFamInRoom",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x14787cb90",
+   "slot84_va": "0x14787ce30",
+   "execute_va": "0x144d73c80",
+   "ctor_va": "0x144d73c50",
+   "registration_func_va": "0x144cd85b0",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_SetFamRoomDocumentsRead": {
+   "name": "BCS_ChobiCommand_SetFamRoomDocumentsRead",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x14787ceb8",
+   "slot84_va": "0x14787d158",
+   "execute_va": "0x144d73d10",
+   "ctor_va": "0x144d73ce0",
+   "registration_func_va": "0x144cd8780",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_SetGlassLabel": {
+   "name": "BCS_ChobiCommand_SetGlassLabel",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x14787d1f8",
+   "slot84_va": "0x14787d498",
+   "execute_va": "0x144d6d800",
+   "ctor_va": "0x144d6d7c0",
+   "registration_func_va": "0x144cd8a30",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_SetGoddessFragmentDisplayHidden": {
+   "name": "BCS_ChobiCommand_SetGoddessFragmentDisplayHidden",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x14787d520",
+   "slot84_va": "0x14787d7c0",
+   "execute_va": "0x144d73d80",
+   "ctor_va": "0x144d73d50",
+   "registration_func_va": "0x144cd3440",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_SetKeyItemDisplayHidden": {
+   "name": "BCS_ChobiCommand_SetKeyItemDisplayHidden",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x14787d878",
+   "slot84_va": "0x14787db18",
+   "execute_va": "0x144d742d0",
+   "ctor_va": "0x144d74100",
+   "registration_func_va": "0x144cd36e0",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_SetPlayerInFamRoom": {
+   "name": "BCS_ChobiCommand_SetPlayerInFamRoom",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x14787dbb8",
+   "slot84_va": "0x14787de58",
+   "execute_va": "0x144d74720",
+   "ctor_va": "0x144d746f0",
+   "registration_func_va": "0x144cd3980",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_SetPlayerLocation": {
+   "name": "BCS_ChobiCommand_SetPlayerLocation",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x14787dee8",
+   "slot84_va": "0x14787e188",
+   "execute_va": "0x144d71460",
+   "ctor_va": "0x144d71420",
+   "registration_func_va": "0x144cd3d20",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_SetPlayerRotation": {
+   "name": "BCS_ChobiCommand_SetPlayerRotation",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x14787e218",
+   "slot84_va": "0x14787e4b8",
+   "execute_va": "0x144d714f0",
+   "ctor_va": "0x144d714b0",
+   "registration_func_va": "0x144cd40c0",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_SetPresentationLevel": {
+   "name": "BCS_ChobiCommand_SetPresentationLevel",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x14787e548",
+   "slot84_va": "0x14787e7e8",
+   "execute_va": "0x144d6f7b0",
+   "ctor_va": "0x144d6f780",
+   "registration_func_va": "0x144cd4370",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_SetRadialBlur": {
+   "name": "BCS_ChobiCommand_SetRadialBlur",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x14787e880",
+   "slot84_va": "0x14787eb20",
+   "execute_va": "0x144d68670",
+   "ctor_va": "0x144d68610",
+   "registration_func_va": "0x144cd4570",
+   "in_schema": false,
+   "in_handlers": false
+  },
+  "BCS_ChobiCommand_SetScreenDark": {
+   "name": "BCS_ChobiCommand_SetScreenDark",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x14787eba8",
+   "slot84_va": "0x14787ee48",
+   "execute_va": "0x144d68940",
+   "ctor_va": "0x144d68900",
+   "registration_func_va": "0x144cd48f0",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_SetVignette": {
+   "name": "BCS_ChobiCommand_SetVignette",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x14787eed0",
+   "slot84_va": "0x14787f170",
+   "execute_va": "0x144d68a20",
+   "ctor_va": "0x144d689e0",
+   "registration_func_va": "0x144cd4b90",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_SetVoiceEffect": {
+   "name": "BCS_ChobiCommand_SetVoiceEffect",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x14787f1f8",
+   "slot84_va": "0x14787f498",
+   "execute_va": "0x144d655b0",
+   "ctor_va": "0x144d65570",
+   "registration_func_va": "0x144cd4e30",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_ShakeComicImage": {
+   "name": "BCS_ChobiCommand_ShakeComicImage",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x14787f520",
+   "slot84_va": "0x14787f7c0",
+   "execute_va": "0x144d84230",
+   "ctor_va": "0x144d841f0",
+   "registration_func_va": "0x144cd50d0",
+   "in_schema": false,
+   "in_handlers": false
+  },
+  "BCS_ChobiCommand_ShowBlackBelt": {
+   "name": "BCS_ChobiCommand_ShowBlackBelt",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x14787f858",
+   "slot84_va": "0x14787faf8",
+   "execute_va": "0x144d84450",
+   "ctor_va": "0x144d84420",
+   "registration_func_va": "0x144cd5450",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_ShowBoard": {
+   "name": "BCS_ChobiCommand_ShowBoard",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x14787fb80",
+   "slot84_va": "0x14787fe20",
+   "execute_va": "0x144d74790",
+   "ctor_va": "0x144d74760",
+   "registration_func_va": "0x144cd57d0",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_ShowBoardDrinkPreview": {
+   "name": "BCS_ChobiCommand_ShowBoardDrinkPreview",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x14787fea0",
+   "slot84_va": "0x147880140",
+   "execute_va": "0x144d71670",
+   "ctor_va": "0x144d71640",
+   "registration_func_va": "0x144cd5b50",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_ShowBoardPlayerAlcoholMaxPreview": {
+   "name": "BCS_ChobiCommand_ShowBoardPlayerAlcoholMaxPreview",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x1478801e0",
+   "slot84_va": "0x147880480",
+   "execute_va": "0x144d717a0",
+   "ctor_va": "0x144d716a0",
+   "registration_func_va": "0x144cd5ee0",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_ShowComicChromaKey": {
+   "name": "BCS_ChobiCommand_ShowComicChromaKey",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147880538",
+   "slot84_va": "0x1478807d8",
+   "execute_va": "0x144d84820",
+   "ctor_va": "0x144d84600",
+   "registration_func_va": "0x144cd6260",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_ShowComicFlipbook": {
+   "name": "BCS_ChobiCommand_ShowComicFlipbook",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147880868",
+   "slot84_va": "0x147880b08",
+   "execute_va": "0x144d84fc0",
+   "ctor_va": "0x144d84f60",
+   "registration_func_va": "0x144cd6820",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_ShowComicImageOverlay": {
+   "name": "BCS_ChobiCommand_ShowComicImageOverlay",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147880b98",
+   "slot84_va": "0x147880e38",
+   "execute_va": "0x144d852b0",
+   "ctor_va": "0x144d85250",
+   "registration_func_va": "0x144cd6c00",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_ShowComicOverlay": {
+   "name": "BCS_ChobiCommand_ShowComicOverlay",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147880ed0",
+   "slot84_va": "0x147881170",
+   "execute_va": "0x144d855a0",
+   "ctor_va": "0x144d85540",
+   "registration_func_va": "0x144cd6ea0",
+   "in_schema": false,
+   "in_handlers": false
+  },
+  "BCS_ChobiCommand_ShowDeathCall": {
+   "name": "BCS_ChobiCommand_ShowDeathCall",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147881208",
+   "slot84_va": "0x1478814a8",
+   "execute_va": "0x144d85c10",
+   "ctor_va": "0x144d859f0",
+   "registration_func_va": "0x144cd7140",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_ShowDemoEnd": {
+   "name": "BCS_ChobiCommand_ShowDemoEnd",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147881530",
+   "slot84_va": "0x1478817d0",
+   "execute_va": "0x144d861a0",
+   "ctor_va": "0x144d860e0",
+   "registration_func_va": "0x144cd76b0",
+   "in_schema": false,
+   "in_handlers": false
+  },
+  "BCS_ChobiCommand_ShowEnding": {
+   "name": "BCS_ChobiCommand_ShowEnding",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147881858",
+   "slot84_va": "0x147881af8",
+   "execute_va": "0x144d86610",
+   "ctor_va": "0x144d86520",
+   "registration_func_va": "0x144cd3a70",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_ShowFam": {
+   "name": "BCS_ChobiCommand_ShowFam",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147881b78",
+   "slot84_va": "0x147881e18",
+   "execute_va": "0x144d6caa0",
+   "ctor_va": "0x144d6ca70",
+   "registration_func_va": "0x144cd3fe0",
+   "in_schema": false,
+   "in_handlers": false
+  },
+  "BCS_ChobiCommand_ShowFrame": {
+   "name": "BCS_ChobiCommand_ShowFrame",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147881e98",
+   "slot84_va": "0x147882138",
+   "execute_va": "0x144d869c0",
+   "ctor_va": "0x144d86990",
+   "registration_func_va": "0x144cd4290",
+   "in_schema": false,
+   "in_handlers": false
+  },
+  "BCS_ChobiCommand_ShowGlowImage": {
+   "name": "BCS_ChobiCommand_ShowGlowImage",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147889f60",
+   "slot84_va": "0x14788a200",
+   "execute_va": "0x144d86c60",
+   "ctor_va": "0x144d86bd0",
+   "registration_func_va": "0x144ce0be0",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_ShowGrowthScreen": {
+   "name": "BCS_ChobiCommand_ShowGrowthScreen",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x14788a288",
+   "slot84_va": "0x14788a528",
+   "execute_va": "0x144d86f30",
+   "ctor_va": "0x144d86e30",
+   "registration_func_va": "0x144ce1200",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_ShowGrowthScreenLeftOnly": {
+   "name": "BCS_ChobiCommand_ShowGrowthScreenLeftOnly",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand_ShowGrowthScreen",
+   "vtable": "0x14788a5c8",
+   "slot84_va": "0x14788a868",
+   "execute_va": "0x144d86f30",
+   "ctor_va": "0x144d87290",
+   "registration_func_va": "0x144ce17a0",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_ShowImage": {
+   "name": "BCS_ChobiCommand_ShowImage",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x14788a918",
+   "slot84_va": "0x14788abb8",
+   "execute_va": "0x144d87400",
+   "ctor_va": "0x144d872f0",
+   "registration_func_va": "0x144cdbf60",
+   "in_schema": false,
+   "in_handlers": false
+  },
+  "BCS_ChobiCommand_ShowInputGuide": {
+   "name": "BCS_ChobiCommand_ShowInputGuide",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x14788ac38",
+   "slot84_va": "0x14788aed8",
+   "execute_va": "0x144d87750",
+   "ctor_va": "0x144d87710",
+   "registration_func_va": "0x144cdc690",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_ShowItemGet": {
+   "name": "BCS_ChobiCommand_ShowItemGet",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x14788af60",
+   "slot84_va": "0x14788b200",
+   "execute_va": "0x144d87c10",
+   "ctor_va": "0x144d87990",
+   "registration_func_va": "0x144cdf390",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_ShowLevelRoundBanner": {
+   "name": "BCS_ChobiCommand_ShowLevelRoundBanner",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x14788b298",
+   "slot84_va": "0x14788b538",
+   "execute_va": "0x144d886f0",
+   "ctor_va": "0x144d88600",
+   "registration_func_va": "0x144cdf8c0",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_ShowLevelUp": {
+   "name": "BCS_ChobiCommand_ShowLevelUp",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x14788b5d0",
+   "slot84_va": "0x14788b870",
+   "execute_va": "0x144d890b0",
+   "ctor_va": "0x144d88850",
+   "registration_func_va": "0x144cdfb60",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_ShowMainGameHud": {
+   "name": "BCS_ChobiCommand_ShowMainGameHud",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x14788b908",
+   "slot84_va": "0x14788bba8",
+   "execute_va": "0x144d89e00",
+   "ctor_va": "0x144d89dc0",
+   "registration_func_va": "0x144ce00f0",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_ShowNoise": {
+   "name": "BCS_ChobiCommand_ShowNoise",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x14788bc38",
+   "slot84_va": "0x14788bed8",
+   "execute_va": "0x144d8a090",
+   "ctor_va": "0x144d8a050",
+   "registration_func_va": "0x144ce02b0",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_ShowOverkillBonus": {
+   "name": "BCS_ChobiCommand_ShowOverkillBonus",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x14788bf58",
+   "slot84_va": "0x14788c1f8",
+   "execute_va": "0x144d8a290",
+   "ctor_va": "0x144d8a1d0",
+   "registration_func_va": "0x144ce0470",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_ShowRabbitMemo": {
+   "name": "BCS_ChobiCommand_ShowRabbitMemo",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand_ShowTutorial",
+   "vtable": "0x14788c8b8",
+   "slot84_va": "0x14788cb58",
+   "execute_va": "0x144d74860",
+   "ctor_va": "0x144d74830",
+   "registration_func_va": "0x144ce0a20",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_ShowScreenImage": {
+   "name": "BCS_ChobiCommand_ShowScreenImage",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x14788cbf0",
+   "slot84_va": "0x14788ce90",
+   "execute_va": "0x144d8a530",
+   "ctor_va": "0x144d8a4d0",
+   "registration_func_va": "0x144ce0e80",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_ShowSearchFam": {
+   "name": "BCS_ChobiCommand_ShowSearchFam",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x14788cf28",
+   "slot84_va": "0x14788d1c8",
+   "execute_va": "0x144d6cb20",
+   "ctor_va": "0x144d6caf0",
+   "registration_func_va": "0x144ce12e0",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_ShowSoulResult": {
+   "name": "BCS_ChobiCommand_ShowSoulResult",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x14788d250",
+   "slot84_va": "0x14788d4f0",
+   "execute_va": "0x144d8a870",
+   "ctor_va": "0x144d8a6c0",
+   "registration_func_va": "0x144ce1680",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_ShowSubLevel": {
+   "name": "BCS_ChobiCommand_ShowSubLevel",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand_SubLevelBase",
+   "vtable": "0x14788d948",
+   "slot84_va": "0x14788dbe8",
+   "execute_va": "0x144d6f8a0",
+   "ctor_va": "0x144d6f870",
+   "registration_func_va": "0x144cdc4d0",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_ShowTipsList": {
+   "name": "BCS_ChobiCommand_ShowTipsList",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x14788dc78",
+   "slot84_va": "0x14788df18",
+   "execute_va": "0x144d8b330",
+   "ctor_va": "0x144d8b110",
+   "registration_func_va": "0x144cdc850",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_ShowTutorial": {
+   "name": "BCS_ChobiCommand_ShowTutorial",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x14788c5c8",
+   "slot84_va": "0x14788c868",
+   "execute_va": "0x144d8b940",
+   "ctor_va": "0x144d8b6f0",
+   "registration_func_va": "0x144ce0850",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_SpawnActor": {
+   "name": "BCS_ChobiCommand_SpawnActor",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x14788e000",
+   "slot84_va": "0x14788e2a0",
+   "execute_va": "0x144d62fa0",
+   "ctor_va": "0x144d62f00",
+   "registration_func_va": "0x144cdcfc0",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_SpawnEffect": {
+   "name": "BCS_ChobiCommand_SpawnEffect",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x14788e320",
+   "slot84_va": "0x14788e5c0",
+   "execute_va": "0x144d69000",
+   "ctor_va": "0x144d68f80",
+   "registration_func_va": "0x144cdd420",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_StartComic": {
+   "name": "BCS_ChobiCommand_StartComic",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x14788e648",
+   "slot84_va": "0x14788e8e8",
+   "execute_va": "0x144d8be60",
+   "ctor_va": "0x144d8be30",
+   "registration_func_va": "0x144cdd960",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_StartComicNoSkip": {
+   "name": "BCS_ChobiCommand_StartComicNoSkip",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand_StartComic",
+   "vtable": "0x14788e968",
+   "slot84_va": "0x14788ec08",
+   "execute_va": "0x144d8c0e0",
+   "ctor_va": "0x144d8c0b0",
+   "registration_func_va": "0x144cdddc0",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_StartMainGame": {
+   "name": "BCS_ChobiCommand_StartMainGame",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x14788ec98",
+   "slot84_va": "0x14788ef38",
+   "execute_va": "0x144d74a90",
+   "ctor_va": "0x144d74a60",
+   "registration_func_va": "0x144cde220",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_StartSearchMode": {
+   "name": "BCS_ChobiCommand_StartSearchMode",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x14788efc0",
+   "slot84_va": "0x14788f260",
+   "execute_va": "0x144d74b00",
+   "ctor_va": "0x144d74ad0",
+   "registration_func_va": "0x144cde530",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_StopBGM": {
+   "name": "BCS_ChobiCommand_StopBGM",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x14788f2f8",
+   "slot84_va": "0x14788f598",
+   "execute_va": "0x144d65790",
+   "ctor_va": "0x144d65760",
+   "registration_func_va": "0x144cde8d0",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_StopEffect": {
+   "name": "BCS_ChobiCommand_StopEffect",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x14788f618",
+   "slot84_va": "0x14788f8b8",
+   "execute_va": "0x144d69160",
+   "ctor_va": "0x144d69130",
+   "registration_func_va": "0x144cdeb70",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_StopEffectImmediate": {
+   "name": "BCS_ChobiCommand_StopEffectImmediate",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand_StopEffect",
+   "vtable": "0x14788f618",
+   "slot84_va": "0x14788f8b8",
+   "execute_va": "0x144d69160",
+   "ctor_va": "0x144d69350",
+   "registration_func_va": "0x144cded30",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_StopFamFlipbook": {
+   "name": "BCS_ChobiCommand_StopFamFlipbook",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x14788f990",
+   "slot84_va": "0x14788fc30",
+   "execute_va": "0x144d6cba0",
+   "ctor_va": "0x144d6cb70",
+   "registration_func_va": "0x144cdefa0",
+   "in_schema": false,
+   "in_handlers": false
+  },
+  "BCS_ChobiCommand_StopFullscreenFlipbook": {
+   "name": "BCS_ChobiCommand_StopFullscreenFlipbook",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x14788fcc8",
+   "slot84_va": "0x14788ff68",
+   "execute_va": "0x144d8c290",
+   "ctor_va": "0x144d8c130",
+   "registration_func_va": "0x144cdf160",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_StopInteractAura": {
+   "name": "BCS_ChobiCommand_StopInteractAura",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147890000",
+   "slot84_va": "0x1478902a0",
+   "execute_va": "0x144d74b80",
+   "ctor_va": "0x144d74b50",
+   "registration_func_va": "0x144cdf240",
+   "in_schema": false,
+   "in_handlers": false
+  },
+  "BCS_ChobiCommand_StopMovie": {
+   "name": "BCS_ChobiCommand_StopMovie",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147890338",
+   "slot84_va": "0x1478905d8",
+   "execute_va": "0x144d8c510",
+   "ctor_va": "0x144d8c4e0",
+   "registration_func_va": "0x144cdf4f0",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_StopSE": {
+   "name": "BCS_ChobiCommand_StopSE",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147890658",
+   "slot84_va": "0x1478908f8",
+   "execute_va": "0x144d65810",
+   "ctor_va": "0x144d657d0",
+   "registration_func_va": "0x144cdf630",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_SubLevelBase": {
+   "name": "BCS_ChobiCommand_SubLevelBase",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x14788d590",
+   "slot84_va": "0x14788d830",
+   "execute_va": "0x144486700",
+   "ctor_va": "0x144d6fb20",
+   "registration_func_va": "0x144cdc230",
+   "in_schema": false,
+   "in_handlers": false
+  },
+  "BCS_ChobiCommand_TiltBoard": {
+   "name": "BCS_ChobiCommand_TiltBoard",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x1478909b0",
+   "slot84_va": "0x147890c50",
+   "execute_va": "0x144d74c60",
+   "ctor_va": "0x144d74c30",
+   "registration_func_va": "0x144cdf7e0",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_UseBarDrink": {
+   "name": "BCS_ChobiCommand_UseBarDrink",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147890cd0",
+   "slot84_va": "0x147890f70",
+   "execute_va": "0x144d74ce0",
+   "ctor_va": "0x144d74cb0",
+   "registration_func_va": "0x144cdf9a0",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_VanishActor": {
+   "name": "BCS_ChobiCommand_VanishActor",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147890ff8",
+   "slot84_va": "0x147891298",
+   "execute_va": "0x144d639b0",
+   "ctor_va": "0x144d632b0",
+   "registration_func_va": "0x144cdfd30",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_VoiceSyncDialogue": {
+   "name": "BCS_ChobiCommand_VoiceSyncDialogue",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand_DialogueNoVoice",
+   "vtable": "0x147891320",
+   "slot84_va": "0x1478915c0",
+   "execute_va": "0x144d7c790",
+   "ctor_va": "0x144d8c660",
+   "registration_func_va": "0x144ce0b00",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_WaitCameraFade": {
+   "name": "BCS_ChobiCommand_WaitCameraFade",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147891648",
+   "slot84_va": "0x1478918e8",
+   "execute_va": "0x144d68bc0",
+   "ctor_va": "0x144d68ac0",
+   "registration_func_va": "0x144ce0f60",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_WaitChoice": {
+   "name": "BCS_ChobiCommand_WaitChoice",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147891970",
+   "slot84_va": "0x147891c10",
+   "execute_va": "0x144d8cbb0",
+   "ctor_va": "0x144d8c690",
+   "registration_func_va": "0x144ce13c0",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_WaitChoiceWithHelp": {
+   "name": "BCS_ChobiCommand_WaitChoiceWithHelp",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand_WaitChoice",
+   "vtable": "0x147891cc0",
+   "slot84_va": "0x147891f60",
+   "execute_va": "0x144d8cbb0",
+   "ctor_va": "0x144d8d0c0",
+   "registration_func_va": "0x144cdc150",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_WaitConfirm": {
+   "name": "BCS_ChobiCommand_WaitConfirm",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147892018",
+   "slot84_va": "0x1478922b8",
+   "execute_va": "0x144d8d600",
+   "ctor_va": "0x144d8d320",
+   "registration_func_va": "0x144cdcb30",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_WaitEvent": {
+   "name": "BCS_ChobiCommand_WaitEvent",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147892340",
+   "slot84_va": "0x1478925e0",
+   "execute_va": "0x144d75010",
+   "ctor_va": "0x144d74d60",
+   "registration_func_va": "0x144cdd180",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_WaitFullscreenMovie": {
+   "name": "BCS_ChobiCommand_WaitFullscreenMovie",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147892668",
+   "slot84_va": "0x147892908",
+   "execute_va": "0x144d8e6a0",
+   "ctor_va": "0x144d8e590",
+   "registration_func_va": "0x144cdd5e0",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_WaitMovieTime": {
+   "name": "BCS_ChobiCommand_WaitMovieTime",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x1478929a0",
+   "slot84_va": "0x147892c40",
+   "execute_va": "0x144d8e9c0",
+   "ctor_va": "0x144d8e8b0",
+   "registration_func_va": "0x144cddb20",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_WaitNext": {
+   "name": "BCS_ChobiCommand_WaitNext",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147892cc8",
+   "slot84_va": "0x147892f68",
+   "execute_va": "0x144d75640",
+   "ctor_va": "0x144d754a0",
+   "registration_func_va": "0x144cde140",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_WaitPickKeyItems": {
+   "name": "BCS_ChobiCommand_WaitPickKeyItems",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147892fe8",
+   "slot84_va": "0x147893288",
+   "execute_va": "0x144d77b90",
+   "ctor_va": "0x144d76870",
+   "registration_func_va": "0x144cde610",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_WaitScriptTime": {
+   "name": "BCS_ChobiCommand_WaitScriptTime",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147893378",
+   "slot84_va": "0x147893618",
+   "execute_va": "0x144d7a730",
+   "ctor_va": "0x144d7a700",
+   "registration_func_va": "0x144cdfc50",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_WaitSelectGlass": {
+   "name": "BCS_ChobiCommand_WaitSelectGlass",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x1478936a0",
+   "slot84_va": "0x147893940",
+   "execute_va": "0x144d6e4e0",
+   "ctor_va": "0x144d6def0",
+   "registration_func_va": "0x144cdff20",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_WarpPlayer": {
+   "name": "BCS_ChobiCommand_WarpPlayer",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x1478939f8",
+   "slot84_va": "0x147893c98",
+   "execute_va": "0x144d71e90",
+   "ctor_va": "0x144d71e60",
+   "registration_func_va": "0x144ce0cc0",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "BCS_ChobiCommand_WhiteOut": {
+   "name": "BCS_ChobiCommand_WhiteOut",
+   "family": "BCS",
+   "parent": "BCS_ChobiCommand",
+   "vtable": "0x147893d18",
+   "slot84_va": "0x147893fb8",
+   "execute_va": "0x144d8ef70",
+   "ctor_va": "0x144d8eed0",
+   "registration_func_va": "0x144ce1040",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "CBS_Command_CallFunction": {
+   "name": "CBS_Command_CallFunction",
+   "family": "CBS",
+   "parent": "CBS_Command",
+   "vtable": "0x1475628b8",
+   "slot84_va": "0x147562b58",
+   "execute_va": "0x14448da90",
+   "ctor_va": "0x14448d3a0",
+   "registration_func_va": "0x144478970",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "CBS_Command_Case": {
+   "name": "CBS_Command_Case",
+   "family": "CBS",
+   "parent": "CBS_Command",
+   "vtable": "0x147562bd0",
+   "slot84_va": "0x147562e70",
+   "execute_va": "0x14448e150",
+   "ctor_va": "0x14448e100",
+   "registration_func_va": "0x144479520",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "CBS_Command_Comment": {
+   "name": "CBS_Command_Comment",
+   "family": "CBS",
+   "parent": "CBS_Command",
+   "vtable": "0x147562ed8",
+   "slot84_va": "0x147563178",
+   "execute_va": "0x144480680",
+   "ctor_va": "0x14448e190",
+   "registration_func_va": "0x144479cb0",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "CBS_Command_Dialogue": {
+   "name": "CBS_Command_Dialogue",
+   "family": "CBS",
+   "parent": "CBS_Command",
+   "vtable": "0x1475631e0",
+   "slot84_va": "0x147563480",
+   "execute_va": "0x144486700",
+   "ctor_va": "0x14448e1e0",
+   "registration_func_va": "0x144479ee0",
+   "in_schema": false,
+   "in_handlers": false
+  },
+  "CBS_Command_If": {
+   "name": "CBS_Command_If",
+   "family": "CBS",
+   "parent": "CBS_Command",
+   "vtable": "0x1475634f0",
+   "slot84_va": "0x147563790",
+   "execute_va": "0x14448e340",
+   "ctor_va": "0x14448e230",
+   "registration_func_va": "0x14447a0b0",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "CBS_Command_Jump": {
+   "name": "CBS_Command_Jump",
+   "family": "CBS",
+   "parent": "CBS_Command",
+   "vtable": "0x1475637f0",
+   "slot84_va": "0x147563a90",
+   "execute_va": "0x14448e4d0",
+   "ctor_va": "0x14448e430",
+   "registration_func_va": "0x14447a360",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "CBS_Command_Label": {
+   "name": "CBS_Command_Label",
+   "family": "CBS",
+   "parent": "CBS_Command",
+   "vtable": "0x147563af8",
+   "slot84_va": "0x147563d98",
+   "execute_va": "0x144480680",
+   "ctor_va": "0x14448e500",
+   "registration_func_va": "0x14447a720",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "CBS_Command_Log": {
+   "name": "CBS_Command_Log",
+   "family": "CBS",
+   "parent": "CBS_Command",
+   "vtable": "0x147563e00",
+   "slot84_va": "0x1475640a0",
+   "execute_va": "0x144480680",
+   "ctor_va": "0x14448e590",
+   "registration_func_va": "0x14447a9e0",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "CBS_Command_Random": {
+   "name": "CBS_Command_Random",
+   "family": "CBS",
+   "parent": "CBS_Command",
+   "vtable": "0x147564100",
+   "slot84_va": "0x1475643a0",
+   "execute_va": "0x14448e6b0",
+   "ctor_va": "0x14448e5d0",
+   "registration_func_va": "0x14447ad90",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "CBS_Command_RunScript": {
+   "name": "CBS_Command_RunScript",
+   "family": "CBS",
+   "parent": "CBS_Command",
+   "vtable": "0x147564408",
+   "slot84_va": "0x1475646a8",
+   "execute_va": "0x14448eb60",
+   "ctor_va": "0x14448ea30",
+   "registration_func_va": "0x14447c820",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "CBS_Command_Switch": {
+   "name": "CBS_Command_Switch",
+   "family": "CBS",
+   "parent": "CBS_Command",
+   "vtable": "0x147564718",
+   "slot84_va": "0x1475649b8",
+   "execute_va": "0x14448f070",
+   "ctor_va": "0x14448efe0",
+   "registration_func_va": "0x14447c930",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "CBS_Command_Wait": {
+   "name": "CBS_Command_Wait",
+   "family": "CBS",
+   "parent": "CBS_Command",
+   "vtable": "0x147564a20",
+   "slot84_va": "0x147564cc0",
+   "execute_va": "0x14448f1f0",
+   "ctor_va": "0x14448f1b0",
+   "registration_func_va": "0x14447cf20",
+   "in_schema": true,
+   "in_handlers": true
+  },
+  "CBS_Command_Weight": {
+   "name": "CBS_Command_Weight",
+   "family": "CBS",
+   "parent": "CBS_Command",
+   "vtable": "0x147564d28",
+   "slot84_va": "0x147564fc8",
+   "execute_va": "0x14448e150",
+   "ctor_va": "0x14448f210",
+   "registration_func_va": "0x14447c570",
+   "in_schema": true,
+   "in_handlers": true
+  }
+ },
+ "conditions": {
+  "BCS_ChobiCondition_AdvanceConditionMetOnWin": {
+   "name": "BCS_ChobiCondition_AdvanceConditionMetOnWin",
+   "family": "BCS",
+   "parent": "BCS_ChobiCondition",
+   "vtable": "0x147894320",
+   "slot84_va": "0x1478945c0",
+   "evaluate_va": "0x144d90820",
+   "ctor_va": "0x144d907f0",
+   "registration_func_va": "0x144cdbe80",
+   "in_schema": true
+  },
+  "BCS_ChobiCondition_AfterRetry": {
+   "name": "BCS_ChobiCondition_AfterRetry",
+   "family": "BCS",
+   "parent": "BCS_ChobiCondition",
+   "vtable": "0x147894628",
+   "slot84_va": "0x1478948c8",
+   "evaluate_va": "0x144d90910",
+   "ctor_va": "0x144d908e0",
+   "registration_func_va": "0x144cdc310",
+   "in_schema": true
+  },
+  "BCS_ChobiCondition_BarDrinkUsed": {
+   "name": "BCS_ChobiCondition_BarDrinkUsed",
+   "family": "BCS",
+   "parent": "BCS_ChobiCondition",
+   "vtable": "0x147894918",
+   "slot84_va": "0x147894bb8",
+   "evaluate_va": "0x144d90970",
+   "ctor_va": "0x144d90940",
+   "registration_func_va": "0x144cdc5b0",
+   "in_schema": true
+  },
+  "BCS_ChobiCondition_CanResumeSearch": {
+   "name": "BCS_ChobiCondition_CanResumeSearch",
+   "family": "BCS",
+   "parent": "BCS_ChobiCondition",
+   "vtable": "0x147894c10",
+   "slot84_va": "0x147894eb0",
+   "evaluate_va": "0x144d909e0",
+   "ctor_va": "0x144d909b0",
+   "registration_func_va": "0x144cdc940",
+   "in_schema": true
+  },
+  "BCS_ChobiCondition_ChallengeBGMLevel": {
+   "name": "BCS_ChobiCondition_ChallengeBGMLevel",
+   "family": "BCS",
+   "parent": "BCS_ChobiCondition",
+   "vtable": "0x147894f08",
+   "slot84_va": "0x1478951a8",
+   "evaluate_va": "0x144d90a60",
+   "ctor_va": "0x144d90a20",
+   "registration_func_va": "0x144cdcc10",
+   "in_schema": true
+  },
+  "BCS_ChobiCondition_ChallengeCanAdvance10": {
+   "name": "BCS_ChobiCondition_ChallengeCanAdvance10",
+   "family": "BCS",
+   "parent": "BCS_ChobiCondition",
+   "vtable": "0x147895210",
+   "slot84_va": "0x1478954b0",
+   "evaluate_va": "0x144d90b70",
+   "ctor_va": "0x144d90b40",
+   "registration_func_va": "0x144cdce00",
+   "in_schema": true
+  },
+  "BCS_ChobiCondition_ChallengeCanAdvance5": {
+   "name": "BCS_ChobiCondition_ChallengeCanAdvance5",
+   "family": "BCS",
+   "parent": "BCS_ChobiCondition",
+   "vtable": "0x147895518",
+   "slot84_va": "0x1478957b8",
+   "evaluate_va": "0x144d90be0",
+   "ctor_va": "0x144d90bb0",
+   "registration_func_va": "0x144cdd260",
+   "in_schema": true
+  },
+  "BCS_ChobiCondition_ChallengeMode": {
+   "name": "BCS_ChobiCondition_ChallengeMode",
+   "family": "BCS",
+   "parent": "BCS_ChobiCondition",
+   "vtable": "0x147895820",
+   "slot84_va": "0x147895ac0",
+   "evaluate_va": "0x144d90c50",
+   "ctor_va": "0x144d90c20",
+   "registration_func_va": "0x144cdd6c0",
+   "in_schema": true
+  },
+  "BCS_ChobiCondition_CurrentPhase": {
+   "name": "BCS_ChobiCondition_CurrentPhase",
+   "family": "BCS",
+   "parent": "BCS_ChobiCondition",
+   "vtable": "0x147895b18",
+   "slot84_va": "0x147895db8",
+   "evaluate_va": "0x144d90cd0",
+   "ctor_va": "0x144d90c90",
+   "registration_func_va": "0x144cdda40",
+   "in_schema": true
+  },
+  "BCS_ChobiCondition_CurrentRound": {
+   "name": "BCS_ChobiCondition_CurrentRound",
+   "family": "BCS",
+   "parent": "BCS_ChobiCondition",
+   "vtable": "0x147895e10",
+   "slot84_va": "0x1478960b0",
+   "evaluate_va": "0x144d90d60",
+   "ctor_va": "0x144d90d20",
+   "registration_func_va": "0x144cddea0",
+   "in_schema": false
+  },
+  "BCS_ChobiCondition_CurrentTurn": {
+   "name": "BCS_ChobiCondition_CurrentTurn",
+   "family": "BCS",
+   "parent": "BCS_ChobiCondition",
+   "vtable": "0x147896100",
+   "slot84_va": "0x1478963a0",
+   "evaluate_va": "0x144d90f00",
+   "ctor_va": "0x144d90ec0",
+   "registration_func_va": "0x144cde300",
+   "in_schema": true
+  },
+  "BCS_ChobiCondition_DemoBuild": {
+   "name": "BCS_ChobiCondition_DemoBuild",
+   "family": "BCS",
+   "parent": "BCS_ChobiCondition",
+   "vtable": "0x1478963f0",
+   "slot84_va": "0x147896690",
+   "evaluate_va": "0x144d90f80",
+   "ctor_va": "0x144d90f50",
+   "registration_func_va": "0x144cde7f0",
+   "in_schema": true
+  },
+  "BCS_ChobiCondition_EndingAchieved": {
+   "name": "BCS_ChobiCondition_EndingAchieved",
+   "family": "BCS",
+   "parent": "BCS_ChobiCondition",
+   "vtable": "0x1478966e0",
+   "slot84_va": "0x147896980",
+   "evaluate_va": "0x144d90fd0",
+   "ctor_va": "0x144d90f90",
+   "registration_func_va": "0x144cdea90",
+   "in_schema": true
+  },
+  "BCS_ChobiCondition_EndingReachedThisRun": {
+   "name": "BCS_ChobiCondition_EndingReachedThisRun",
+   "family": "BCS",
+   "parent": "BCS_ChobiCondition",
+   "vtable": "0x1478969d8",
+   "slot84_va": "0x147896c78",
+   "evaluate_va": "0x144d910e0",
+   "ctor_va": "0x144d910a0",
+   "registration_func_va": "0x144cdec50",
+   "in_schema": true
+  },
+  "BCS_ChobiCondition_EverAcquiredKey": {
+   "name": "BCS_ChobiCondition_EverAcquiredKey",
+   "family": "BCS",
+   "parent": "BCS_ChobiCondition",
+   "vtable": "0x147896ce0",
+   "slot84_va": "0x147896f80",
+   "evaluate_va": "0x144d911f0",
+   "ctor_va": "0x144d911b0",
+   "registration_func_va": "0x144cdeec0",
+   "in_schema": true
+  },
+  "BCS_ChobiCondition_FamAlcoholPercent": {
+   "name": "BCS_ChobiCondition_FamAlcoholPercent",
+   "family": "BCS",
+   "parent": "BCS_ChobiCondition",
+   "vtable": "0x147896fd8",
+   "slot84_va": "0x147897278",
+   "evaluate_va": "0x144d91310",
+   "ctor_va": "0x144d912d0",
+   "registration_func_va": "0x144cdf080",
+   "in_schema": true
+  },
+  "BCS_ChobiCondition_FamAlcoholState": {
+   "name": "BCS_ChobiCondition_FamAlcoholState",
+   "family": "BCS",
+   "parent": "BCS_ChobiCondition",
+   "vtable": "0x1478972e0",
+   "slot84_va": "0x147897580",
+   "evaluate_va": "0x144d913f0",
+   "ctor_va": "0x144d913b0",
+   "registration_func_va": "0x144cdcee0",
+   "in_schema": false
+  },
+  "BCS_ChobiCondition_FamDefeatSealedOnCheer": {
+   "name": "BCS_ChobiCondition_FamDefeatSealedOnCheer",
+   "family": "BCS",
+   "parent": "BCS_ChobiCondition",
+   "vtable": "0x1478975d8",
+   "slot84_va": "0x147897878",
+   "evaluate_va": "0x144d914a0",
+   "ctor_va": "0x144d91470",
+   "registration_func_va": "0x144cdd340",
+   "in_schema": true
+  },
+  "BCS_ChobiCondition_FamInRoom": {
+   "name": "BCS_ChobiCondition_FamInRoom",
+   "family": "BCS",
+   "parent": "BCS_ChobiCondition",
+   "vtable": "0x1478978e8",
+   "slot84_va": "0x147897b88",
+   "evaluate_va": "0x144d914e0",
+   "ctor_va": "0x144d914b0",
+   "registration_func_va": "0x144cdd7a0",
+   "in_schema": true
+  },
+  "BCS_ChobiCondition_FamOverkill": {
+   "name": "BCS_ChobiCondition_FamOverkill",
+   "family": "BCS",
+   "parent": "BCS_ChobiCondition",
+   "vtable": "0x147897bd8",
+   "slot84_va": "0x147897e78",
+   "evaluate_va": "0x144d91550",
+   "ctor_va": "0x144d91520",
+   "registration_func_va": "0x144cddc00",
+   "in_schema": true
+  },
+  "BCS_ChobiCondition_FamRetreatOnWin": {
+   "name": "BCS_ChobiCondition_FamRetreatOnWin",
+   "family": "BCS",
+   "parent": "BCS_ChobiCondition",
+   "vtable": "0x147897ec8",
+   "slot84_va": "0x147898168",
+   "evaluate_va": "0x144d915c0",
+   "ctor_va": "0x144d91590",
+   "registration_func_va": "0x144cddf80",
+   "in_schema": true
+  },
+  "BCS_ChobiCondition_FamRoomDocumentsRead": {
+   "name": "BCS_ChobiCondition_FamRoomDocumentsRead",
+   "family": "BCS",
+   "parent": "BCS_ChobiCondition",
+   "vtable": "0x1478981c8",
+   "slot84_va": "0x147898468",
+   "evaluate_va": "0x144d91630",
+   "ctor_va": "0x144d91600",
+   "registration_func_va": "0x144cde3e0",
+   "in_schema": false
+  },
+  "BCS_ChobiCondition_FamRoomMorningTalk": {
+   "name": "BCS_ChobiCondition_FamRoomMorningTalk",
+   "family": "BCS",
+   "parent": "BCS_ChobiCondition",
+   "vtable": "0x1478984d0",
+   "slot84_va": "0x147898770",
+   "evaluate_va": "0x144d916a0",
+   "ctor_va": "0x144d91670",
+   "registration_func_va": "0x144cde710",
+   "in_schema": true
+  },
+  "BCS_ChobiCondition_FamTableLevel": {
+   "name": "BCS_ChobiCondition_FamTableLevel",
+   "family": "BCS",
+   "parent": "BCS_ChobiCondition",
+   "vtable": "0x1478987d0",
+   "slot84_va": "0x147898a70",
+   "evaluate_va": "0x144d91720",
+   "ctor_va": "0x144d916e0",
+   "registration_func_va": "0x144cde9b0",
+   "in_schema": true
+  },
+  "BCS_ChobiCondition_FamTrickCutIn": {
+   "name": "BCS_ChobiCondition_FamTrickCutIn",
+   "family": "BCS",
+   "parent": "BCS_ChobiCondition",
+   "vtable": "0x147898ac8",
+   "slot84_va": "0x147898d68",
+   "evaluate_va": "0x144d91840",
+   "ctor_va": "0x144d91800",
+   "registration_func_va": "0x144cdfa80",
+   "in_schema": true
+  },
+  "BCS_ChobiCondition_FirstCheer": {
+   "name": "BCS_ChobiCondition_FirstCheer",
+   "family": "BCS",
+   "parent": "BCS_ChobiCondition",
+   "vtable": "0x147898dc8",
+   "slot84_va": "0x147899068",
+   "evaluate_va": "0x144d918f0",
+   "ctor_va": "0x144d918c0",
+   "registration_func_va": "0x144cdfe10",
+   "in_schema": false
+  },
+  "BCS_ChobiCondition_GameLevel": {
+   "name": "BCS_ChobiCondition_GameLevel",
+   "family": "BCS",
+   "parent": "BCS_ChobiCondition",
+   "vtable": "0x1478990b8",
+   "slot84_va": "0x147899358",
+   "evaluate_va": "0x144d91970",
+   "ctor_va": "0x144d91930",
+   "registration_func_va": "0x144ce0010",
+   "in_schema": true
+  },
+  "BCS_ChobiCondition_HasEscapeSpecialSoul": {
+   "name": "BCS_ChobiCondition_HasEscapeSpecialSoul",
+   "family": "BCS",
+   "parent": "BCS_ChobiCondition",
+   "vtable": "0x1478993a8",
+   "slot84_va": "0x147899648",
+   "evaluate_va": "0x144d91a70",
+   "ctor_va": "0x144d91a40",
+   "registration_func_va": "0x144ce01d0",
+   "in_schema": true
+  },
+  "BCS_ChobiCondition_HasKey": {
+   "name": "BCS_ChobiCondition_HasKey",
+   "family": "BCS",
+   "parent": "BCS_ChobiCondition",
+   "vtable": "0x1478996b0",
+   "slot84_va": "0x147899950",
+   "evaluate_va": "0x144d91cb0",
+   "ctor_va": "0x144d91c70",
+   "registration_func_va": "0x144ce0390",
+   "in_schema": true
+  },
+  "BCS_ChobiCondition_KeyItemSpitOnWin": {
+   "name": "BCS_ChobiCondition_KeyItemSpitOnWin",
+   "family": "BCS",
+   "parent": "BCS_ChobiCondition",
+   "vtable": "0x147899998",
+   "slot84_va": "0x147899c38",
+   "evaluate_va": "0x144d91dc0",
+   "ctor_va": "0x144d91d90",
+   "registration_func_va": "0x144ce0630",
+   "in_schema": true
+  },
+  "BCS_ChobiCondition_KeyItemsReturnOnWin": {
+   "name": "BCS_ChobiCondition_KeyItemsReturnOnWin",
+   "family": "BCS",
+   "parent": "BCS_ChobiCondition",
+   "vtable": "0x147899c98",
+   "slot84_va": "0x147899f38",
+   "evaluate_va": "0x144d921a0",
+   "ctor_va": "0x144d92170",
+   "registration_func_va": "0x144ce0770",
+   "in_schema": true
+  },
+  "BCS_ChobiCondition_Language": {
+   "name": "BCS_ChobiCondition_Language",
+   "family": "BCS",
+   "parent": "BCS_ChobiCondition",
+   "vtable": "0x147899fa0",
+   "slot84_va": "0x14789a240",
+   "evaluate_va": "0x144d922a0",
+   "ctor_va": "0x144d92260",
+   "registration_func_va": "0x144ce0940",
+   "in_schema": false
+  },
+  "BCS_ChobiCondition_LevelAdvanced": {
+   "name": "BCS_ChobiCondition_LevelAdvanced",
+   "family": "BCS",
+   "parent": "BCS_ChobiCondition",
+   "vtable": "0x14789a288",
+   "slot84_va": "0x14789a528",
+   "evaluate_va": "0x144d92410",
+   "ctor_va": "0x144d923e0",
+   "registration_func_va": "0x144ce0da0",
+   "in_schema": true
+  },
+  "BCS_ChobiCondition_LoseSearch": {
+   "name": "BCS_ChobiCondition_LoseSearch",
+   "family": "BCS",
+   "parent": "BCS_ChobiCondition",
+   "vtable": "0x14789a588",
+   "slot84_va": "0x14789a828",
+   "evaluate_va": "0x144d92470",
+   "ctor_va": "0x144d92440",
+   "registration_func_va": "0x144ce1120",
+   "in_schema": true
+  },
+  "BCS_ChobiCondition_NewGame": {
+   "name": "BCS_ChobiCondition_NewGame",
+   "family": "BCS",
+   "parent": "BCS_ChobiCondition",
+   "vtable": "0x14789a878",
+   "slot84_va": "0x14789ab18",
+   "evaluate_va": "0x144d924e0",
+   "ctor_va": "0x144d924b0",
+   "registration_func_va": "0x144ce14b0",
+   "in_schema": false
+  },
+  "BCS_ChobiCondition_OneNightEnding": {
+   "name": "BCS_ChobiCondition_OneNightEnding",
+   "family": "BCS",
+   "parent": "BCS_ChobiCondition",
+   "vtable": "0x14789ab60",
+   "slot84_va": "0x14789ae00",
+   "evaluate_va": "0x144d92540",
+   "ctor_va": "0x144d92510",
+   "registration_func_va": "0x144cdbda0",
+   "in_schema": true
+  },
+  "BCS_ChobiCondition_PlayerGoesFirst": {
+   "name": "BCS_ChobiCondition_PlayerGoesFirst",
+   "family": "BCS",
+   "parent": "BCS_ChobiCondition",
+   "vtable": "0x14789ae58",
+   "slot84_va": "0x14789b0f8",
+   "evaluate_va": "0x144d925e0",
+   "ctor_va": "0x144d925b0",
+   "registration_func_va": "0x144cdc070",
+   "in_schema": false
+  },
+  "BCS_ChobiCondition_RabbitHasMemo": {
+   "name": "BCS_ChobiCondition_RabbitHasMemo",
+   "family": "BCS",
+   "parent": "BCS_ChobiCondition",
+   "vtable": "0x14789b158",
+   "slot84_va": "0x14789b3f8",
+   "evaluate_va": "0x144d92640",
+   "ctor_va": "0x144d92610",
+   "registration_func_va": "0x144cdc3f0",
+   "in_schema": true
+  },
+  "BCS_ChobiCondition_RabbitMemoAcquired": {
+   "name": "BCS_ChobiCondition_RabbitMemoAcquired",
+   "family": "BCS",
+   "parent": "BCS_ChobiCondition",
+   "vtable": "0x14789b458",
+   "slot84_va": "0x14789b6f8",
+   "evaluate_va": "0x144d92700",
+   "ctor_va": "0x144d926d0",
+   "registration_func_va": "0x144cdc770",
+   "in_schema": false
+  },
+  "BCS_ChobiCondition_RemainLife": {
+   "name": "BCS_ChobiCondition_RemainLife",
+   "family": "BCS",
+   "parent": "BCS_ChobiCondition",
+   "vtable": "0x14789b760",
+   "slot84_va": "0x14789ba00",
+   "evaluate_va": "0x144d92780",
+   "ctor_va": "0x144d92740",
+   "registration_func_va": "0x144cdca20",
+   "in_schema": true
+  },
+  "BCS_ChobiCondition_SearchResumed": {
+   "name": "BCS_ChobiCondition_SearchResumed",
+   "family": "BCS",
+   "parent": "BCS_ChobiCondition",
+   "vtable": "0x14789ba50",
+   "slot84_va": "0x14789bcf0",
+   "evaluate_va": "0x144d92880",
+   "ctor_va": "0x144d92850",
+   "registration_func_va": "0x144cdcd20",
+   "in_schema": true
+  },
+  "BCS_ChobiCondition_SeenFirstPlayHelp": {
+   "name": "BCS_ChobiCondition_SeenFirstPlayHelp",
+   "family": "BCS",
+   "parent": "BCS_ChobiCondition",
+   "vtable": "0x14789bd48",
+   "slot84_va": "0x14789bfe8",
+   "evaluate_va": "0x144d928f0",
+   "ctor_va": "0x144d928c0",
+   "registration_func_va": "0x144cdd0a0",
+   "in_schema": true
+  },
+  "BCS_ChobiCondition_SoulEnduresRecall": {
+   "name": "BCS_ChobiCondition_SoulEnduresRecall",
+   "family": "BCS",
+   "parent": "BCS_ChobiCondition",
+   "vtable": "0x14789c050",
+   "slot84_va": "0x14789c2f0",
+   "evaluate_va": "0x144d92950",
+   "ctor_va": "0x144d92920",
+   "registration_func_va": "0x144cdd500",
+   "in_schema": true
+  },
+  "BCS_ChobiCondition_TipAcquired": {
+   "name": "BCS_ChobiCondition_TipAcquired",
+   "family": "BCS",
+   "parent": "BCS_ChobiCondition",
+   "vtable": "0x14789c350",
+   "slot84_va": "0x14789c5f0",
+   "evaluate_va": "0x144d92a70",
+   "ctor_va": "0x144d92a30",
+   "registration_func_va": "0x144cdd880",
+   "in_schema": true
+  },
+  "BCS_ChobiCondition_TrickOveruse": {
+   "name": "BCS_ChobiCondition_TrickOveruse",
+   "family": "BCS",
+   "parent": "BCS_ChobiCondition",
+   "vtable": "0x14789c640",
+   "slot84_va": "0x14789c8e0",
+   "evaluate_va": "0x144d92ae0",
+   "ctor_va": "0x144d92ab0",
+   "registration_func_va": "0x144cddce0",
+   "in_schema": true
+  },
+  "BCS_ChobiCondition_TripDeath": {
+   "name": "BCS_ChobiCondition_TripDeath",
+   "family": "BCS",
+   "parent": "BCS_ChobiCondition",
+   "vtable": "0x14789c930",
+   "slot84_va": "0x14789cbd0",
+   "evaluate_va": "0x144d92b70",
+   "ctor_va": "0x144d92b40",
+   "registration_func_va": "0x144cde060",
+   "in_schema": true
+  },
+  "CBS_Condition_ArgBool": {
+   "name": "CBS_Condition_ArgBool",
+   "family": "CBS",
+   "parent": "CBS_Condition",
+   "vtable": "0x147565330",
+   "slot84_va": "0x1475655d0",
+   "evaluate_va": "0x14448f2a0",
+   "ctor_va": "0x14448f260",
+   "registration_func_va": "0x144478710",
+   "in_schema": true
+  },
+  "CBS_Condition_ArgInt": {
+   "name": "CBS_Condition_ArgInt",
+   "family": "CBS",
+   "parent": "CBS_Condition",
+   "vtable": "0x147565610",
+   "slot84_va": "0x1475658b0",
+   "evaluate_va": "0x14448f3d0",
+   "ctor_va": "0x14448f390",
+   "registration_func_va": "0x144478ac0",
+   "in_schema": true
+  },
+  "CBS_Condition_ArgTag": {
+   "name": "CBS_Condition_ArgTag",
+   "family": "CBS",
+   "parent": "CBS_Condition",
+   "vtable": "0x1475658f0",
+   "slot84_va": "0x147565b90",
+   "evaluate_va": "0x14448f510",
+   "ctor_va": "0x14448f4d0",
+   "registration_func_va": "0x144478ea0",
+   "in_schema": false
+  },
+  "CBS_Condition_Bool": {
+   "name": "CBS_Condition_Bool",
+   "family": "CBS",
+   "parent": "CBS_Condition",
+   "vtable": "0x147565bd0",
+   "slot84_va": "0x147565e70",
+   "evaluate_va": "0x14448f650",
+   "ctor_va": "0x14448f620",
+   "registration_func_va": "0x144478fe0",
+   "in_schema": false
+  },
+  "CBS_Condition_Random": {
+   "name": "CBS_Condition_Random",
+   "family": "CBS",
+   "parent": "CBS_Condition",
+   "vtable": "0x147565ea8",
+   "slot84_va": "0x147566148",
+   "evaluate_va": "0x14448f6a0",
+   "ctor_va": "0x14448f660",
+   "registration_func_va": "0x144479440",
+   "in_schema": false
+  },
+  "CBS_Condition_ResultIndex": {
+   "name": "CBS_Condition_ResultIndex",
+   "family": "CBS",
+   "parent": "CBS_Condition",
+   "vtable": "0x147566188",
+   "slot84_va": "0x147566428",
+   "evaluate_va": "0x14448f730",
+   "ctor_va": "0x14448f6f0",
+   "registration_func_va": "0x144479600",
+   "in_schema": true
+  },
+  "CBS_Condition_ResultTag": {
+   "name": "CBS_Condition_ResultTag",
+   "family": "CBS",
+   "parent": "CBS_Condition",
+   "vtable": "0x147566470",
+   "slot84_va": "0x147566710",
+   "evaluate_va": "0x14448f7d0",
+   "ctor_va": "0x14448f790",
+   "registration_func_va": "0x1444796e0",
+   "in_schema": false
+  }
+ },
+ "bp_unknown_no_native_handler": [
+  "BP_ChobiCommand_AddCoinBattleWin_C",
+  "BP_ChobiCommand_HideCoinUI_C",
+  "BP_ChobiCommand_HideSelectGlassGuide_C",
+  "BP_ChobiCommand_ShowSelectGlassGuide_C"
+ ]
+}

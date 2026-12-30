@@ -1,0 +1,3059 @@
+{
+  "schema": "dgps4.bp_command_bytecode/1",
+  "tool": "tools/ue5/event_schema_dump --bp-out",
+  "cue4parse_version": "1.2.2.202612",
+  "egame": "GAME_UE5_8",
+  "mapping_source": "generated_from_shipping_executable",
+  "usmap_sha256": "d43af4f51953947968efc9240a9eb132e35e58495910d6eb671f879fc08ad0de",
+  "filter": "EventScript/Command/BP_ChobiCommand_",
+  "package_count": 6,
+  "function_count": 12,
+  "bytecode_expression_count": 121,
+  "packages": [
+    {
+      "file": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/EventScript/Command/BP_ChobiCommand_AddCoinBattleWin.uasset",
+      "exports": [
+        {
+          "index": 0,
+          "name": "BP_ChobiCommand_AddCoinBattleWin_C",
+          "type": "BlueprintGeneratedClass",
+          "class": "BlueprintGeneratedClass",
+          "properties": [
+            {
+              "name": "UberGraphFunction",
+              "tag_type": "ObjectProperty",
+              "value": "Function'/Game/Bacchus/EventScript/Command/BP_ChobiCommand_AddCoinBattleWin.BP_ChobiCommand_AddCoinBattleWin_C:ExecuteUbergraph_BP_ChobiCommand_AddCoinBattleWin'"
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "name": "Default__BP_ChobiCommand_AddCoinBattleWin_C",
+          "type": "BP_ChobiCommand_AddCoinBattleWin_C",
+          "class": "BP_ChobiCommand_AddCoinBattleWin_C",
+          "properties": [
+            {
+              "name": "UberGraphFrame",
+              "tag_type": "StructProperty",
+              "value": "CUE4Parse.UE4.Assets.Objects.FStructFallback (FStructFallback)"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "name": "Execute",
+          "type": "Function",
+          "class": "Function",
+          "properties": [],
+          "function_fields": {
+            "UFunction.EventGraphCallOffset": "0",
+            "UFunction.EventGraphFunction": "0",
+            "UFunction.FunctionFlags": "FUNC_Event, FUNC_Public, FUNC_BlueprintEvent",
+            "UObject.Outer": "BlueprintGeneratedClass'/Game/Bacchus/EventScript/Command/BP_ChobiCommand_AddCoinBattleWin.BP_ChobiCommand_AddCoinBattleWin_C'",
+            "UStruct.ChildProperties": {
+              "count": 0,
+              "items": []
+            },
+            "UStruct.Children": {
+              "count": 0,
+              "items": []
+            },
+            "UStruct.SuperStruct": "Class'/Script/ChobiScript.CBS_Command:Execute'"
+          },
+          "bytecode_count": 3,
+          "bytecode": [
+            {
+              "Token": "EX_LocalFinalFunction",
+              "Function": {
+                "ObjectName": "Function'BP_ChobiCommand_AddCoinBattleWin_C:ExecuteUbergraph_BP_ChobiCommand_AddCoinBattleWin'",
+                "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_AddCoinBattleWin.3"
+              },
+              "Parameters": [
+                {
+                  "Token": "EX_IntConst",
+                  "Value": 182
+                }
+              ],
+              "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_AddCoinBattleWin.ExecuteUbergraph_BP_ChobiCommand_AddCoinBattleWin[182]"
+            },
+            {
+              "Token": "EX_Return",
+              "Expression": {
+                "Token": "EX_Nothing"
+              }
+            },
+            {
+              "Token": "EX_EndOfScript"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "name": "ExecuteUbergraph_BP_ChobiCommand_AddCoinBattleWin",
+          "type": "Function",
+          "class": "Function",
+          "properties": [],
+          "function_fields": {
+            "UFunction.EventGraphCallOffset": "0",
+            "UFunction.EventGraphFunction": "0",
+            "UFunction.FunctionFlags": "FUNC_Final, FUNC_UbergraphFunction, FUNC_HasDefaults",
+            "UObject.Outer": "BlueprintGeneratedClass'/Game/Bacchus/EventScript/Command/BP_ChobiCommand_AddCoinBattleWin.BP_ChobiCommand_AddCoinBattleWin_C'",
+            "UStruct.ChildProperties": {
+              "count": 6,
+              "items": [
+                "EntryPoint",
+                "CallFunc_GetAllWidgetsOfClass_FoundWidgets",
+                "CallFunc_GetWorldSubsystem_ReturnValue",
+                "CallFunc_Array_Get_Item",
+                "CallFunc_CalcVictoryCoinReward_ReturnValue",
+                "CallFunc_GetGameInstanceSubsystem_ReturnValue"
+              ]
+            },
+            "UStruct.Children": {
+              "count": 0,
+              "items": []
+            },
+            "UStruct.SuperStruct": "0"
+          },
+          "bytecode_count": 18,
+          "bytecode": [
+            {
+              "Token": "EX_PushExecutionFlow",
+              "PushingAddress": 401,
+              "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_AddCoinBattleWin.ExecuteUbergraph_BP_ChobiCommand_AddCoinBattleWin[401]"
+            },
+            {
+              "Token": "EX_ComputedJump",
+              "CodeOffsetExpression": {
+                "Token": "EX_LocalVariable",
+                "Variable": {
+                  "Owner": {
+                    "ObjectName": "Function'BP_ChobiCommand_AddCoinBattleWin_C:ExecuteUbergraph_BP_ChobiCommand_AddCoinBattleWin'",
+                    "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_AddCoinBattleWin.3"
+                  },
+                  "Property": {
+                    "Type": "IntProperty",
+                    "Name": "EntryPoint",
+                    "ElementSize": 4,
+                    "PropertyFlags": "BlueprintVisible | BlueprintReadOnly | Parm"
+                  }
+                }
+              }
+            },
+            {
+              "Token": "EX_FinalFunction",
+              "Function": {
+                "ObjectName": "Class'CBS_Command:FinishExecute'",
+                "ObjectPath": "/Script/ChobiScript"
+              },
+              "Parameters": []
+            },
+            {
+              "Token": "EX_PopExecutionFlow"
+            },
+            {
+              "Token": "EX_LetObj",
+              "Variable": {
+                "Token": "EX_LocalVariable",
+                "Variable": {
+                  "Owner": {
+                    "ObjectName": "Function'BP_ChobiCommand_AddCoinBattleWin_C:ExecuteUbergraph_BP_ChobiCommand_AddCoinBattleWin'",
+                    "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_AddCoinBattleWin.3"
+                  },
+                  "Property": {
+                    "Type": "ObjectProperty",
+                    "Name": "CallFunc_GetWorldSubsystem_ReturnValue",
+                    "ElementSize": 8,
+                    "PropertyClass": {
+                      "ObjectName": "Class'BCS_MainGameSubsystem'",
+                      "ObjectPath": "/Script/Bacchus"
+                    }
+                  }
+                }
+              },
+              "Expression": {
+                "Token": "EX_CallMath",
+                "Function": {
+                  "ObjectName": "Class'SubsystemBlueprintLibrary:GetWorldSubsystem'",
+                  "ObjectPath": "/Script/Engine"
+                },
+                "Parameters": [
+                  {
+                    "Token": "EX_Self"
+                  },
+                  {
+                    "Token": "EX_ObjectConst",
+                    "Value": {
+                      "ObjectName": "Class'BCS_MainGameSubsystem'",
+                      "ObjectPath": "/Script/Bacchus"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "Token": "EX_Let",
+              "Variable": {
+                "Token": "EX_LocalVariable",
+                "Variable": {
+                  "Owner": {
+                    "ObjectName": "Function'BP_ChobiCommand_AddCoinBattleWin_C:ExecuteUbergraph_BP_ChobiCommand_AddCoinBattleWin'",
+                    "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_AddCoinBattleWin.3"
+                  },
+                  "Property": {
+                    "Type": "IntProperty",
+                    "Name": "CallFunc_CalcVictoryCoinReward_ReturnValue",
+                    "ElementSize": 4
+                  }
+                }
+              },
+              "Expression": {
+                "Token": "EX_Context",
+                "ObjectExpression": {
+                  "Token": "EX_LocalVariable",
+                  "Variable": {
+                    "Owner": {
+                      "ObjectName": "Function'BP_ChobiCommand_AddCoinBattleWin_C:ExecuteUbergraph_BP_ChobiCommand_AddCoinBattleWin'",
+                      "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_AddCoinBattleWin.3"
+                    },
+                    "Property": {
+                      "Type": "ObjectProperty",
+                      "Name": "CallFunc_GetWorldSubsystem_ReturnValue",
+                      "ElementSize": 8,
+                      "PropertyClass": {
+                        "ObjectName": "Class'BCS_MainGameSubsystem'",
+                        "ObjectPath": "/Script/Bacchus"
+                      }
+                    }
+                  }
+                },
+                "Offset": 10,
+                "RValuePointer": {
+                  "Owner": {
+                    "ObjectName": "Function'BP_ChobiCommand_AddCoinBattleWin_C:ExecuteUbergraph_BP_ChobiCommand_AddCoinBattleWin'",
+                    "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_AddCoinBattleWin.3"
+                  },
+                  "Property": {
+                    "Type": "IntProperty",
+                    "Name": "CallFunc_CalcVictoryCoinReward_ReturnValue",
+                    "ElementSize": 4
+                  }
+                },
+                "ContextExpression": {
+                  "Token": "EX_FinalFunction",
+                  "Function": {
+                    "ObjectName": "Class'BCS_MainGameSubsystem:CalcVictoryCoinReward'",
+                    "ObjectPath": "/Script/Bacchus"
+                  },
+                  "Parameters": []
+                }
+              }
+            },
+            {
+              "Token": "EX_LetObj",
+              "Variable": {
+                "Token": "EX_LocalVariable",
+                "Variable": {
+                  "Owner": {
+                    "ObjectName": "Function'BP_ChobiCommand_AddCoinBattleWin_C:ExecuteUbergraph_BP_ChobiCommand_AddCoinBattleWin'",
+                    "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_AddCoinBattleWin.3"
+                  },
+                  "Property": {
+                    "Type": "ObjectProperty",
+                    "Name": "CallFunc_GetGameInstanceSubsystem_ReturnValue",
+                    "ElementSize": 8,
+                    "PropertyClass": {
+                      "ObjectName": "Class'BCS_PlayerProgressSubsystem'",
+                      "ObjectPath": "/Script/Bacchus"
+                    }
+                  }
+                }
+              },
+              "Expression": {
+                "Token": "EX_CallMath",
+                "Function": {
+                  "ObjectName": "Class'SubsystemBlueprintLibrary:GetGameInstanceSubsystem'",
+                  "ObjectPath": "/Script/Engine"
+                },
+                "Parameters": [
+                  {
+                    "Token": "EX_Self"
+                  },
+                  {
+                    "Token": "EX_ObjectConst",
+                    "Value": {
+                      "ObjectName": "Class'BCS_PlayerProgressSubsystem'",
+                      "ObjectPath": "/Script/Bacchus"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "Token": "EX_Context",
+              "ObjectExpression": {
+                "Token": "EX_LocalVariable",
+                "Variable": {
+                  "Owner": {
+                    "ObjectName": "Function'BP_ChobiCommand_AddCoinBattleWin_C:ExecuteUbergraph_BP_ChobiCommand_AddCoinBattleWin'",
+                    "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_AddCoinBattleWin.3"
+                  },
+                  "Property": {
+                    "Type": "ObjectProperty",
+                    "Name": "CallFunc_GetGameInstanceSubsystem_ReturnValue",
+                    "ElementSize": 8,
+                    "PropertyClass": {
+                      "ObjectName": "Class'BCS_PlayerProgressSubsystem'",
+                      "ObjectPath": "/Script/Bacchus"
+                    }
+                  }
+                }
+              },
+              "Offset": 19,
+              "RValuePointer": null,
+              "ContextExpression": {
+                "Token": "EX_FinalFunction",
+                "Function": {
+                  "ObjectName": "Class'BCS_PlayerProgressSubsystem:AddCoin'",
+                  "ObjectPath": "/Script/Bacchus"
+                },
+                "Parameters": [
+                  {
+                    "Token": "EX_LocalVariable",
+                    "Variable": {
+                      "Owner": {
+                        "ObjectName": "Function'BP_ChobiCommand_AddCoinBattleWin_C:ExecuteUbergraph_BP_ChobiCommand_AddCoinBattleWin'",
+                        "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_AddCoinBattleWin.3"
+                      },
+                      "Property": {
+                        "Type": "IntProperty",
+                        "Name": "CallFunc_CalcVictoryCoinReward_ReturnValue",
+                        "ElementSize": 4
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "Token": "EX_Jump",
+              "CodeOffset": 15,
+              "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_AddCoinBattleWin.ExecuteUbergraph_BP_ChobiCommand_AddCoinBattleWin[15]"
+            },
+            {
+              "Token": "EX_FinalFunction",
+              "Function": {
+                "ObjectName": "Class'CBS_Command:Execute'",
+                "ObjectPath": "/Script/ChobiScript"
+              },
+              "Parameters": []
+            },
+            {
+              "Token": "EX_SetArray",
+              "AssigningProperty": {
+                "Token": "EX_LocalVariable",
+                "Variable": {
+                  "Owner": {
+                    "ObjectName": "Function'BP_ChobiCommand_AddCoinBattleWin_C:ExecuteUbergraph_BP_ChobiCommand_AddCoinBattleWin'",
+                    "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_AddCoinBattleWin.3"
+                  },
+                  "Property": {
+                    "Type": "ArrayProperty",
+                    "Name": "CallFunc_GetAllWidgetsOfClass_FoundWidgets",
+                    "ElementSize": 16,
+                    "PropertyFlags": "ReferenceParm | ContainsInstancedReference",
+                    "Inner": {
+                      "Type": "ObjectProperty",
+                      "Name": "CallFunc_GetAllWidgetsOfClass_FoundWidgets",
+                      "ElementSize": 8,
+                      "PropertyFlags": "InstancedReference",
+                      "PropertyClass": {
+                        "ObjectName": "WidgetBlueprintGeneratedClass'WB_MainGame_C'",
+                        "ObjectPath": "/Game/Bacchus/Art/UI/MainGame/WB_MainGame.22"
+                      }
+                    }
+                  }
+                }
+              },
+              "Elements": []
+            },
+            {
+              "Token": "EX_Context",
+              "ObjectExpression": {
+                "Token": "EX_ObjectConst",
+                "Value": {
+                  "ObjectName": "Class'Default__WidgetBlueprintLibrary'",
+                  "ObjectPath": "/Script/UMG"
+                }
+              },
+              "Offset": 30,
+              "RValuePointer": null,
+              "ContextExpression": {
+                "Token": "EX_FinalFunction",
+                "Function": {
+                  "ObjectName": "Class'WidgetBlueprintLibrary:GetAllWidgetsOfClass'",
+                  "ObjectPath": "/Script/UMG"
+                },
+                "Parameters": [
+                  {
+                    "Token": "EX_Self"
+                  },
+                  {
+                    "Token": "EX_LocalVariable",
+                    "Variable": {
+                      "Owner": {
+                        "ObjectName": "Function'BP_ChobiCommand_AddCoinBattleWin_C:ExecuteUbergraph_BP_ChobiCommand_AddCoinBattleWin'",
+                        "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_AddCoinBattleWin.3"
+                      },
+                      "Property": {
+                        "Type": "ArrayProperty",
+                        "Name": "CallFunc_GetAllWidgetsOfClass_FoundWidgets",
+                        "ElementSize": 16,
+                        "PropertyFlags": "ReferenceParm | ContainsInstancedReference",
+                        "Inner": {
+                          "Type": "ObjectProperty",
+                          "Name": "CallFunc_GetAllWidgetsOfClass_FoundWidgets",
+                          "ElementSize": 8,
+                          "PropertyFlags": "InstancedReference",
+                          "PropertyClass": {
+                            "ObjectName": "WidgetBlueprintGeneratedClass'WB_MainGame_C'",
+                            "ObjectPath": "/Game/Bacchus/Art/UI/MainGame/WB_MainGame.22"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "Token": "EX_ObjectConst",
+                    "Value": {
+                      "ObjectName": "WidgetBlueprintGeneratedClass'WB_MainGame_C'",
+                      "ObjectPath": "/Game/Bacchus/Art/UI/MainGame/WB_MainGame.22"
+                    }
+                  },
+                  {
+                    "Token": "EX_True"
+                  }
+                ]
+              }
+            },
+            {
+              "Token": "EX_Context",
+              "ObjectExpression": {
+                "Token": "EX_ObjectConst",
+                "Value": {
+                  "ObjectName": "Class'Default__KismetArrayLibrary'",
+                  "ObjectPath": "/Script/Engine"
+                }
+              },
+              "Offset": 33,
+              "RValuePointer": null,
+              "ContextExpression": {
+                "Token": "EX_FinalFunction",
+                "Function": {
+                  "ObjectName": "Class'KismetArrayLibrary:Array_Get'",
+                  "ObjectPath": "/Script/Engine"
+                },
+                "Parameters": [
+                  {
+                    "Token": "EX_LocalVariable",
+                    "Variable": {
+                      "Owner": {
+                        "ObjectName": "Function'BP_ChobiCommand_AddCoinBattleWin_C:ExecuteUbergraph_BP_ChobiCommand_AddCoinBattleWin'",
+                        "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_AddCoinBattleWin.3"
+                      },
+                      "Property": {
+                        "Type": "ArrayProperty",
+                        "Name": "CallFunc_GetAllWidgetsOfClass_FoundWidgets",
+                        "ElementSize": 16,
+                        "PropertyFlags": "ReferenceParm | ContainsInstancedReference",
+                        "Inner": {
+                          "Type": "ObjectProperty",
+                          "Name": "CallFunc_GetAllWidgetsOfClass_FoundWidgets",
+                          "ElementSize": 8,
+                          "PropertyFlags": "InstancedReference",
+                          "PropertyClass": {
+                            "ObjectName": "WidgetBlueprintGeneratedClass'WB_MainGame_C'",
+                            "ObjectPath": "/Game/Bacchus/Art/UI/MainGame/WB_MainGame.22"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "Token": "EX_IntConst",
+                    "Value": 0
+                  },
+                  {
+                    "Token": "EX_LocalVariable",
+                    "Variable": {
+                      "Owner": {
+                        "ObjectName": "Function'BP_ChobiCommand_AddCoinBattleWin_C:ExecuteUbergraph_BP_ChobiCommand_AddCoinBattleWin'",
+                        "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_AddCoinBattleWin.3"
+                      },
+                      "Property": {
+                        "Type": "ObjectProperty",
+                        "Name": "CallFunc_Array_Get_Item",
+                        "ElementSize": 8,
+                        "PropertyFlags": "InstancedReference",
+                        "PropertyClass": {
+                          "ObjectName": "WidgetBlueprintGeneratedClass'WB_MainGame_C'",
+                          "ObjectPath": "/Game/Bacchus/Art/UI/MainGame/WB_MainGame.22"
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "Token": "EX_Context",
+              "ObjectExpression": {
+                "Token": "EX_LocalVariable",
+                "Variable": {
+                  "Owner": {
+                    "ObjectName": "Function'BP_ChobiCommand_AddCoinBattleWin_C:ExecuteUbergraph_BP_ChobiCommand_AddCoinBattleWin'",
+                    "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_AddCoinBattleWin.3"
+                  },
+                  "Property": {
+                    "Type": "ObjectProperty",
+                    "Name": "CallFunc_Array_Get_Item",
+                    "ElementSize": 8,
+                    "PropertyFlags": "InstancedReference",
+                    "PropertyClass": {
+                      "ObjectName": "WidgetBlueprintGeneratedClass'WB_MainGame_C'",
+                      "ObjectPath": "/Game/Bacchus/Art/UI/MainGame/WB_MainGame.22"
+                    }
+                  }
+                }
+              },
+              "Offset": 14,
+              "RValuePointer": null,
+              "ContextExpression": {
+                "Token": "EX_LocalVirtualFunction",
+                "Function": "Pop Coin UI",
+                "Parameters": []
+              }
+            },
+            {
+              "Token": "EX_CallMath",
+              "Function": {
+                "ObjectName": "Class'KismetSystemLibrary:Delay'",
+                "ObjectPath": "/Script/Engine"
+              },
+              "Parameters": [
+                {
+                  "Token": "EX_Self"
+                },
+                {
+                  "Token": "EX_FloatConst",
+                  "Value": 0.5
+                },
+                {
+                  "Token": "EX_StructConst",
+                  "Struct": {
+                    "ObjectName": "Class'LatentActionInfo'",
+                    "ObjectPath": "/Script/Engine"
+                  },
+                  "Properties": [
+                    {
+                      "Token": "EX_SkipOffsetConst",
+                      "Value": 26
+                    },
+                    {
+                      "Token": "EX_IntConst",
+                      "Value": 1224517412
+                    },
+                    {
+                      "Token": "EX_NameConst",
+                      "Value": "ExecuteUbergraph_BP_ChobiCommand_AddCoinBattleWin"
+                    },
+                    {
+                      "Token": "EX_Self"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "Token": "EX_PopExecutionFlow"
+            },
+            {
+              "Token": "EX_Return",
+              "Expression": {
+                "Token": "EX_Nothing"
+              }
+            },
+            {
+              "Token": "EX_EndOfScript"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/EventScript/Command/BP_ChobiCommand_HideCoinUI.uasset",
+      "exports": [
+        {
+          "index": 0,
+          "name": "BP_ChobiCommand_HideCoinUI_C",
+          "type": "BlueprintGeneratedClass",
+          "class": "BlueprintGeneratedClass",
+          "properties": [
+            {
+              "name": "UberGraphFunction",
+              "tag_type": "ObjectProperty",
+              "value": "Function'/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideCoinUI.BP_ChobiCommand_HideCoinUI_C:ExecuteUbergraph_BP_ChobiCommand_HideCoinUI'"
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "name": "Default__BP_ChobiCommand_HideCoinUI_C",
+          "type": "BP_ChobiCommand_HideCoinUI_C",
+          "class": "BP_ChobiCommand_HideCoinUI_C",
+          "properties": [
+            {
+              "name": "UberGraphFrame",
+              "tag_type": "StructProperty",
+              "value": "CUE4Parse.UE4.Assets.Objects.FStructFallback (FStructFallback)"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "name": "Execute",
+          "type": "Function",
+          "class": "Function",
+          "properties": [],
+          "function_fields": {
+            "UFunction.EventGraphCallOffset": "0",
+            "UFunction.EventGraphFunction": "0",
+            "UFunction.FunctionFlags": "FUNC_Event, FUNC_Public, FUNC_BlueprintEvent",
+            "UObject.Outer": "BlueprintGeneratedClass'/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideCoinUI.BP_ChobiCommand_HideCoinUI_C'",
+            "UStruct.ChildProperties": {
+              "count": 0,
+              "items": []
+            },
+            "UStruct.Children": {
+              "count": 0,
+              "items": []
+            },
+            "UStruct.SuperStruct": "Class'/Script/ChobiScript.CBS_Command:Execute'"
+          },
+          "bytecode_count": 3,
+          "bytecode": [
+            {
+              "Token": "EX_LocalFinalFunction",
+              "Function": {
+                "ObjectName": "Function'BP_ChobiCommand_HideCoinUI_C:ExecuteUbergraph_BP_ChobiCommand_HideCoinUI'",
+                "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideCoinUI.3"
+              },
+              "Parameters": [
+                {
+                  "Token": "EX_IntConst",
+                  "Value": 279
+                }
+              ],
+              "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideCoinUI.ExecuteUbergraph_BP_ChobiCommand_HideCoinUI[279]"
+            },
+            {
+              "Token": "EX_Return",
+              "Expression": {
+                "Token": "EX_Nothing"
+              }
+            },
+            {
+              "Token": "EX_EndOfScript"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "name": "ExecuteUbergraph_BP_ChobiCommand_HideCoinUI",
+          "type": "Function",
+          "class": "Function",
+          "properties": [],
+          "function_fields": {
+            "UFunction.EventGraphCallOffset": "0",
+            "UFunction.EventGraphFunction": "0",
+            "UFunction.FunctionFlags": "FUNC_Final, FUNC_UbergraphFunction, FUNC_HasDefaults",
+            "UObject.Outer": "BlueprintGeneratedClass'/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideCoinUI.BP_ChobiCommand_HideCoinUI_C'",
+            "UStruct.ChildProperties": {
+              "count": 4,
+              "items": [
+                "EntryPoint",
+                "CallFunc_GetAllWidgetsOfClass_FoundWidgets",
+                "CallFunc_Array_Get_Item",
+                "CallFunc_Array_IsNotEmpty_ReturnValue"
+              ]
+            },
+            "UStruct.Children": {
+              "count": 0,
+              "items": []
+            },
+            "UStruct.SuperStruct": "0"
+          },
+          "bytecode_count": 17,
+          "bytecode": [
+            {
+              "Token": "EX_ComputedJump",
+              "CodeOffsetExpression": {
+                "Token": "EX_LocalVariable",
+                "Variable": {
+                  "Owner": {
+                    "ObjectName": "Function'BP_ChobiCommand_HideCoinUI_C:ExecuteUbergraph_BP_ChobiCommand_HideCoinUI'",
+                    "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideCoinUI.3"
+                  },
+                  "Property": {
+                    "Type": "IntProperty",
+                    "Name": "EntryPoint",
+                    "ElementSize": 4,
+                    "PropertyFlags": "BlueprintVisible | BlueprintReadOnly | Parm"
+                  }
+                }
+              }
+            },
+            {
+              "Token": "EX_FinalFunction",
+              "Function": {
+                "ObjectName": "Class'CBS_Command:FinishExecute'",
+                "ObjectPath": "/Script/ChobiScript"
+              },
+              "Parameters": []
+            },
+            {
+              "Token": "EX_Jump",
+              "CodeOffset": 284,
+              "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideCoinUI.ExecuteUbergraph_BP_ChobiCommand_HideCoinUI[284]"
+            },
+            {
+              "Token": "EX_SetArray",
+              "AssigningProperty": {
+                "Token": "EX_LocalVariable",
+                "Variable": {
+                  "Owner": {
+                    "ObjectName": "Function'BP_ChobiCommand_HideCoinUI_C:ExecuteUbergraph_BP_ChobiCommand_HideCoinUI'",
+                    "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideCoinUI.3"
+                  },
+                  "Property": {
+                    "Type": "ArrayProperty",
+                    "Name": "CallFunc_GetAllWidgetsOfClass_FoundWidgets",
+                    "ElementSize": 16,
+                    "PropertyFlags": "ReferenceParm | ContainsInstancedReference",
+                    "Inner": {
+                      "Type": "ObjectProperty",
+                      "Name": "CallFunc_GetAllWidgetsOfClass_FoundWidgets",
+                      "ElementSize": 8,
+                      "PropertyFlags": "InstancedReference",
+                      "PropertyClass": {
+                        "ObjectName": "WidgetBlueprintGeneratedClass'WB_MainGame_C'",
+                        "ObjectPath": "/Game/Bacchus/Art/UI/MainGame/WB_MainGame.22"
+                      }
+                    }
+                  }
+                }
+              },
+              "Elements": []
+            },
+            {
+              "Token": "EX_Context",
+              "ObjectExpression": {
+                "Token": "EX_ObjectConst",
+                "Value": {
+                  "ObjectName": "Class'Default__WidgetBlueprintLibrary'",
+                  "ObjectPath": "/Script/UMG"
+                }
+              },
+              "Offset": 30,
+              "RValuePointer": null,
+              "ContextExpression": {
+                "Token": "EX_FinalFunction",
+                "Function": {
+                  "ObjectName": "Class'WidgetBlueprintLibrary:GetAllWidgetsOfClass'",
+                  "ObjectPath": "/Script/UMG"
+                },
+                "Parameters": [
+                  {
+                    "Token": "EX_Self"
+                  },
+                  {
+                    "Token": "EX_LocalVariable",
+                    "Variable": {
+                      "Owner": {
+                        "ObjectName": "Function'BP_ChobiCommand_HideCoinUI_C:ExecuteUbergraph_BP_ChobiCommand_HideCoinUI'",
+                        "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideCoinUI.3"
+                      },
+                      "Property": {
+                        "Type": "ArrayProperty",
+                        "Name": "CallFunc_GetAllWidgetsOfClass_FoundWidgets",
+                        "ElementSize": 16,
+                        "PropertyFlags": "ReferenceParm | ContainsInstancedReference",
+                        "Inner": {
+                          "Type": "ObjectProperty",
+                          "Name": "CallFunc_GetAllWidgetsOfClass_FoundWidgets",
+                          "ElementSize": 8,
+                          "PropertyFlags": "InstancedReference",
+                          "PropertyClass": {
+                            "ObjectName": "WidgetBlueprintGeneratedClass'WB_MainGame_C'",
+                            "ObjectPath": "/Game/Bacchus/Art/UI/MainGame/WB_MainGame.22"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "Token": "EX_ObjectConst",
+                    "Value": {
+                      "ObjectName": "WidgetBlueprintGeneratedClass'WB_MainGame_C'",
+                      "ObjectPath": "/Game/Bacchus/Art/UI/MainGame/WB_MainGame.22"
+                    }
+                  },
+                  {
+                    "Token": "EX_True"
+                  }
+                ]
+              }
+            },
+            {
+              "Token": "EX_LetBool",
+              "Variable": {
+                "Token": "EX_LocalVariable",
+                "Variable": {
+                  "Owner": {
+                    "ObjectName": "Function'BP_ChobiCommand_HideCoinUI_C:ExecuteUbergraph_BP_ChobiCommand_HideCoinUI'",
+                    "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideCoinUI.3"
+                  },
+                  "Property": {
+                    "Type": "BoolProperty",
+                    "Name": "CallFunc_Array_IsNotEmpty_ReturnValue",
+                    "ElementSize": 1,
+                    "FieldSize": 1,
+                    "ByteOffset": 0,
+                    "ByteMask": 1,
+                    "FieldMask": 255,
+                    "BoolSize": 1,
+                    "bIsNativeBool": true
+                  }
+                }
+              },
+              "Expression": {
+                "Token": "EX_Context",
+                "ObjectExpression": {
+                  "Token": "EX_ObjectConst",
+                  "Value": {
+                    "ObjectName": "Class'Default__KismetArrayLibrary'",
+                    "ObjectPath": "/Script/Engine"
+                  }
+                },
+                "Offset": 19,
+                "RValuePointer": {
+                  "Owner": {
+                    "ObjectName": "Function'BP_ChobiCommand_HideCoinUI_C:ExecuteUbergraph_BP_ChobiCommand_HideCoinUI'",
+                    "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideCoinUI.3"
+                  },
+                  "Property": {
+                    "Type": "BoolProperty",
+                    "Name": "CallFunc_Array_IsNotEmpty_ReturnValue",
+                    "ElementSize": 1,
+                    "FieldSize": 1,
+                    "ByteOffset": 0,
+                    "ByteMask": 1,
+                    "FieldMask": 255,
+                    "BoolSize": 1,
+                    "bIsNativeBool": true
+                  }
+                },
+                "ContextExpression": {
+                  "Token": "EX_FinalFunction",
+                  "Function": {
+                    "ObjectName": "Class'KismetArrayLibrary:Array_IsNotEmpty'",
+                    "ObjectPath": "/Script/Engine"
+                  },
+                  "Parameters": [
+                    {
+                      "Token": "EX_LocalVariable",
+                      "Variable": {
+                        "Owner": {
+                          "ObjectName": "Function'BP_ChobiCommand_HideCoinUI_C:ExecuteUbergraph_BP_ChobiCommand_HideCoinUI'",
+                          "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideCoinUI.3"
+                        },
+                        "Property": {
+                          "Type": "ArrayProperty",
+                          "Name": "CallFunc_GetAllWidgetsOfClass_FoundWidgets",
+                          "ElementSize": 16,
+                          "PropertyFlags": "ReferenceParm | ContainsInstancedReference",
+                          "Inner": {
+                            "Type": "ObjectProperty",
+                            "Name": "CallFunc_GetAllWidgetsOfClass_FoundWidgets",
+                            "ElementSize": 8,
+                            "PropertyFlags": "InstancedReference",
+                            "PropertyClass": {
+                              "ObjectName": "WidgetBlueprintGeneratedClass'WB_MainGame_C'",
+                              "ObjectPath": "/Game/Bacchus/Art/UI/MainGame/WB_MainGame.22"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "Token": "EX_JumpIfNot",
+              "CodeOffset": 249,
+              "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideCoinUI.ExecuteUbergraph_BP_ChobiCommand_HideCoinUI[249]",
+              "BooleanExpression": {
+                "Token": "EX_LocalVariable",
+                "Variable": {
+                  "Owner": {
+                    "ObjectName": "Function'BP_ChobiCommand_HideCoinUI_C:ExecuteUbergraph_BP_ChobiCommand_HideCoinUI'",
+                    "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideCoinUI.3"
+                  },
+                  "Property": {
+                    "Type": "BoolProperty",
+                    "Name": "CallFunc_Array_IsNotEmpty_ReturnValue",
+                    "ElementSize": 1,
+                    "FieldSize": 1,
+                    "ByteOffset": 0,
+                    "ByteMask": 1,
+                    "FieldMask": 255,
+                    "BoolSize": 1,
+                    "bIsNativeBool": true
+                  }
+                }
+              }
+            },
+            {
+              "Token": "EX_Context",
+              "ObjectExpression": {
+                "Token": "EX_ObjectConst",
+                "Value": {
+                  "ObjectName": "Class'Default__KismetArrayLibrary'",
+                  "ObjectPath": "/Script/Engine"
+                }
+              },
+              "Offset": 33,
+              "RValuePointer": null,
+              "ContextExpression": {
+                "Token": "EX_FinalFunction",
+                "Function": {
+                  "ObjectName": "Class'KismetArrayLibrary:Array_Get'",
+                  "ObjectPath": "/Script/Engine"
+                },
+                "Parameters": [
+                  {
+                    "Token": "EX_LocalVariable",
+                    "Variable": {
+                      "Owner": {
+                        "ObjectName": "Function'BP_ChobiCommand_HideCoinUI_C:ExecuteUbergraph_BP_ChobiCommand_HideCoinUI'",
+                        "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideCoinUI.3"
+                      },
+                      "Property": {
+                        "Type": "ArrayProperty",
+                        "Name": "CallFunc_GetAllWidgetsOfClass_FoundWidgets",
+                        "ElementSize": 16,
+                        "PropertyFlags": "ReferenceParm | ContainsInstancedReference",
+                        "Inner": {
+                          "Type": "ObjectProperty",
+                          "Name": "CallFunc_GetAllWidgetsOfClass_FoundWidgets",
+                          "ElementSize": 8,
+                          "PropertyFlags": "InstancedReference",
+                          "PropertyClass": {
+                            "ObjectName": "WidgetBlueprintGeneratedClass'WB_MainGame_C'",
+                            "ObjectPath": "/Game/Bacchus/Art/UI/MainGame/WB_MainGame.22"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "Token": "EX_IntConst",
+                    "Value": 0
+                  },
+                  {
+                    "Token": "EX_LocalVariable",
+                    "Variable": {
+                      "Owner": {
+                        "ObjectName": "Function'BP_ChobiCommand_HideCoinUI_C:ExecuteUbergraph_BP_ChobiCommand_HideCoinUI'",
+                        "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideCoinUI.3"
+                      },
+                      "Property": {
+                        "Type": "ObjectProperty",
+                        "Name": "CallFunc_Array_Get_Item",
+                        "ElementSize": 8,
+                        "PropertyFlags": "InstancedReference",
+                        "PropertyClass": {
+                          "ObjectName": "WidgetBlueprintGeneratedClass'WB_MainGame_C'",
+                          "ObjectPath": "/Game/Bacchus/Art/UI/MainGame/WB_MainGame.22"
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "Token": "EX_Context",
+              "ObjectExpression": {
+                "Token": "EX_LocalVariable",
+                "Variable": {
+                  "Owner": {
+                    "ObjectName": "Function'BP_ChobiCommand_HideCoinUI_C:ExecuteUbergraph_BP_ChobiCommand_HideCoinUI'",
+                    "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideCoinUI.3"
+                  },
+                  "Property": {
+                    "Type": "ObjectProperty",
+                    "Name": "CallFunc_Array_Get_Item",
+                    "ElementSize": 8,
+                    "PropertyFlags": "InstancedReference",
+                    "PropertyClass": {
+                      "ObjectName": "WidgetBlueprintGeneratedClass'WB_MainGame_C'",
+                      "ObjectPath": "/Game/Bacchus/Art/UI/MainGame/WB_MainGame.22"
+                    }
+                  }
+                }
+              },
+              "Offset": 14,
+              "RValuePointer": null,
+              "ContextExpression": {
+                "Token": "EX_LocalVirtualFunction",
+                "Function": "Out Coin UI",
+                "Parameters": []
+              }
+            },
+            {
+              "Token": "EX_Jump",
+              "CodeOffset": 10,
+              "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideCoinUI.ExecuteUbergraph_BP_ChobiCommand_HideCoinUI[10]"
+            },
+            {
+              "Token": "EX_FinalFunction",
+              "Function": {
+                "ObjectName": "Class'CBS_Command:FinishExecute'",
+                "ObjectPath": "/Script/ChobiScript"
+              },
+              "Parameters": []
+            },
+            {
+              "Token": "EX_Jump",
+              "CodeOffset": 284,
+              "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideCoinUI.ExecuteUbergraph_BP_ChobiCommand_HideCoinUI[284]"
+            },
+            {
+              "Token": "EX_FinalFunction",
+              "Function": {
+                "ObjectName": "Class'CBS_Command:Execute'",
+                "ObjectPath": "/Script/ChobiScript"
+              },
+              "Parameters": []
+            },
+            {
+              "Token": "EX_Jump",
+              "CodeOffset": 25,
+              "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideCoinUI.ExecuteUbergraph_BP_ChobiCommand_HideCoinUI[25]"
+            },
+            {
+              "Token": "EX_Jump",
+              "CodeOffset": 264,
+              "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideCoinUI.ExecuteUbergraph_BP_ChobiCommand_HideCoinUI[264]"
+            },
+            {
+              "Token": "EX_Return",
+              "Expression": {
+                "Token": "EX_Nothing"
+              }
+            },
+            {
+              "Token": "EX_EndOfScript"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/EventScript/Command/BP_ChobiCommand_HideLetterBox.uasset",
+      "exports": [
+        {
+          "index": 0,
+          "name": "BP_ChobiCommand_HideLetterBox_C",
+          "type": "BlueprintGeneratedClass",
+          "class": "BlueprintGeneratedClass",
+          "properties": [
+            {
+              "name": "UberGraphFunction",
+              "tag_type": "ObjectProperty",
+              "value": "Function'/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideLetterBox.BP_ChobiCommand_HideLetterBox_C:ExecuteUbergraph_BP_ChobiCommand_HideLetterBox'"
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "name": "Default__BP_ChobiCommand_HideLetterBox_C",
+          "type": "BP_ChobiCommand_HideLetterBox_C",
+          "class": "BP_ChobiCommand_HideLetterBox_C",
+          "properties": [
+            {
+              "name": "UberGraphFrame",
+              "tag_type": "StructProperty",
+              "value": "CUE4Parse.UE4.Assets.Objects.FStructFallback (FStructFallback)"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "name": "Execute",
+          "type": "Function",
+          "class": "Function",
+          "properties": [],
+          "function_fields": {
+            "UFunction.EventGraphCallOffset": "0",
+            "UFunction.EventGraphFunction": "0",
+            "UFunction.FunctionFlags": "FUNC_Event, FUNC_Public, FUNC_BlueprintEvent",
+            "UObject.Outer": "BlueprintGeneratedClass'/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideLetterBox.BP_ChobiCommand_HideLetterBox_C'",
+            "UStruct.ChildProperties": {
+              "count": 0,
+              "items": []
+            },
+            "UStruct.Children": {
+              "count": 0,
+              "items": []
+            },
+            "UStruct.SuperStruct": "Class'/Script/ChobiScript.CBS_Command:Execute'"
+          },
+          "bytecode_count": 3,
+          "bytecode": [
+            {
+              "Token": "EX_LocalFinalFunction",
+              "Function": {
+                "ObjectName": "Function'BP_ChobiCommand_HideLetterBox_C:ExecuteUbergraph_BP_ChobiCommand_HideLetterBox'",
+                "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideLetterBox.3"
+              },
+              "Parameters": [
+                {
+                  "Token": "EX_IntConst",
+                  "Value": 262
+                }
+              ],
+              "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideLetterBox.ExecuteUbergraph_BP_ChobiCommand_HideLetterBox[262]"
+            },
+            {
+              "Token": "EX_Return",
+              "Expression": {
+                "Token": "EX_Nothing"
+              }
+            },
+            {
+              "Token": "EX_EndOfScript"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "name": "ExecuteUbergraph_BP_ChobiCommand_HideLetterBox",
+          "type": "Function",
+          "class": "Function",
+          "properties": [],
+          "function_fields": {
+            "UFunction.EventGraphCallOffset": "0",
+            "UFunction.EventGraphFunction": "0",
+            "UFunction.FunctionFlags": "FUNC_Final, FUNC_UbergraphFunction, FUNC_HasDefaults",
+            "UObject.Outer": "BlueprintGeneratedClass'/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideLetterBox.BP_ChobiCommand_HideLetterBox_C'",
+            "UStruct.ChildProperties": {
+              "count": 4,
+              "items": [
+                "EntryPoint",
+                "CallFunc_GetAllWidgetsOfClass_FoundWidgets",
+                "CallFunc_Array_Get_Item",
+                "CallFunc_Array_IsNotEmpty_ReturnValue"
+              ]
+            },
+            "UStruct.Children": {
+              "count": 0,
+              "items": []
+            },
+            "UStruct.SuperStruct": "0"
+          },
+          "bytecode_count": 17,
+          "bytecode": [
+            {
+              "Token": "EX_PushExecutionFlow",
+              "PushingAddress": 267,
+              "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideLetterBox.ExecuteUbergraph_BP_ChobiCommand_HideLetterBox[267]"
+            },
+            {
+              "Token": "EX_ComputedJump",
+              "CodeOffsetExpression": {
+                "Token": "EX_LocalVariable",
+                "Variable": {
+                  "Owner": {
+                    "ObjectName": "Function'BP_ChobiCommand_HideLetterBox_C:ExecuteUbergraph_BP_ChobiCommand_HideLetterBox'",
+                    "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideLetterBox.3"
+                  },
+                  "Property": {
+                    "Type": "IntProperty",
+                    "Name": "EntryPoint",
+                    "ElementSize": 4,
+                    "PropertyFlags": "BlueprintVisible | BlueprintReadOnly | Parm"
+                  }
+                }
+              }
+            },
+            {
+              "Token": "EX_PushExecutionFlow",
+              "PushingAddress": 236,
+              "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideLetterBox.ExecuteUbergraph_BP_ChobiCommand_HideLetterBox[236]"
+            },
+            {
+              "Token": "EX_SetArray",
+              "AssigningProperty": {
+                "Token": "EX_LocalVariable",
+                "Variable": {
+                  "Owner": {
+                    "ObjectName": "Function'BP_ChobiCommand_HideLetterBox_C:ExecuteUbergraph_BP_ChobiCommand_HideLetterBox'",
+                    "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideLetterBox.3"
+                  },
+                  "Property": {
+                    "Type": "ArrayProperty",
+                    "Name": "CallFunc_GetAllWidgetsOfClass_FoundWidgets",
+                    "ElementSize": 16,
+                    "PropertyFlags": "ReferenceParm | ContainsInstancedReference",
+                    "Inner": {
+                      "Type": "ObjectProperty",
+                      "Name": "CallFunc_GetAllWidgetsOfClass_FoundWidgets",
+                      "ElementSize": 8,
+                      "PropertyFlags": "InstancedReference",
+                      "PropertyClass": {
+                        "ObjectName": "WidgetBlueprintGeneratedClass'WB_SharedDialogue_C'",
+                        "ObjectPath": "/Game/Bacchus/Art/UI/Common/WB_SharedDialogue.14"
+                      }
+                    }
+                  }
+                }
+              },
+              "Elements": []
+            },
+            {
+              "Token": "EX_Context",
+              "ObjectExpression": {
+                "Token": "EX_ObjectConst",
+                "Value": {
+                  "ObjectName": "Class'Default__WidgetBlueprintLibrary'",
+                  "ObjectPath": "/Script/UMG"
+                }
+              },
+              "Offset": 30,
+              "RValuePointer": null,
+              "ContextExpression": {
+                "Token": "EX_FinalFunction",
+                "Function": {
+                  "ObjectName": "Class'WidgetBlueprintLibrary:GetAllWidgetsOfClass'",
+                  "ObjectPath": "/Script/UMG"
+                },
+                "Parameters": [
+                  {
+                    "Token": "EX_Self"
+                  },
+                  {
+                    "Token": "EX_LocalVariable",
+                    "Variable": {
+                      "Owner": {
+                        "ObjectName": "Function'BP_ChobiCommand_HideLetterBox_C:ExecuteUbergraph_BP_ChobiCommand_HideLetterBox'",
+                        "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideLetterBox.3"
+                      },
+                      "Property": {
+                        "Type": "ArrayProperty",
+                        "Name": "CallFunc_GetAllWidgetsOfClass_FoundWidgets",
+                        "ElementSize": 16,
+                        "PropertyFlags": "ReferenceParm | ContainsInstancedReference",
+                        "Inner": {
+                          "Type": "ObjectProperty",
+                          "Name": "CallFunc_GetAllWidgetsOfClass_FoundWidgets",
+                          "ElementSize": 8,
+                          "PropertyFlags": "InstancedReference",
+                          "PropertyClass": {
+                            "ObjectName": "WidgetBlueprintGeneratedClass'WB_SharedDialogue_C'",
+                            "ObjectPath": "/Game/Bacchus/Art/UI/Common/WB_SharedDialogue.14"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "Token": "EX_ObjectConst",
+                    "Value": {
+                      "ObjectName": "WidgetBlueprintGeneratedClass'WB_SharedDialogue_C'",
+                      "ObjectPath": "/Game/Bacchus/Art/UI/Common/WB_SharedDialogue.14"
+                    }
+                  },
+                  {
+                    "Token": "EX_True"
+                  }
+                ]
+              }
+            },
+            {
+              "Token": "EX_LetBool",
+              "Variable": {
+                "Token": "EX_LocalVariable",
+                "Variable": {
+                  "Owner": {
+                    "ObjectName": "Function'BP_ChobiCommand_HideLetterBox_C:ExecuteUbergraph_BP_ChobiCommand_HideLetterBox'",
+                    "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideLetterBox.3"
+                  },
+                  "Property": {
+                    "Type": "BoolProperty",
+                    "Name": "CallFunc_Array_IsNotEmpty_ReturnValue",
+                    "ElementSize": 1,
+                    "FieldSize": 1,
+                    "ByteOffset": 0,
+                    "ByteMask": 1,
+                    "FieldMask": 255,
+                    "BoolSize": 1,
+                    "bIsNativeBool": true
+                  }
+                }
+              },
+              "Expression": {
+                "Token": "EX_Context",
+                "ObjectExpression": {
+                  "Token": "EX_ObjectConst",
+                  "Value": {
+                    "ObjectName": "Class'Default__KismetArrayLibrary'",
+                    "ObjectPath": "/Script/Engine"
+                  }
+                },
+                "Offset": 19,
+                "RValuePointer": {
+                  "Owner": {
+                    "ObjectName": "Function'BP_ChobiCommand_HideLetterBox_C:ExecuteUbergraph_BP_ChobiCommand_HideLetterBox'",
+                    "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideLetterBox.3"
+                  },
+                  "Property": {
+                    "Type": "BoolProperty",
+                    "Name": "CallFunc_Array_IsNotEmpty_ReturnValue",
+                    "ElementSize": 1,
+                    "FieldSize": 1,
+                    "ByteOffset": 0,
+                    "ByteMask": 1,
+                    "FieldMask": 255,
+                    "BoolSize": 1,
+                    "bIsNativeBool": true
+                  }
+                },
+                "ContextExpression": {
+                  "Token": "EX_FinalFunction",
+                  "Function": {
+                    "ObjectName": "Class'KismetArrayLibrary:Array_IsNotEmpty'",
+                    "ObjectPath": "/Script/Engine"
+                  },
+                  "Parameters": [
+                    {
+                      "Token": "EX_LocalVariable",
+                      "Variable": {
+                        "Owner": {
+                          "ObjectName": "Function'BP_ChobiCommand_HideLetterBox_C:ExecuteUbergraph_BP_ChobiCommand_HideLetterBox'",
+                          "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideLetterBox.3"
+                        },
+                        "Property": {
+                          "Type": "ArrayProperty",
+                          "Name": "CallFunc_GetAllWidgetsOfClass_FoundWidgets",
+                          "ElementSize": 16,
+                          "PropertyFlags": "ReferenceParm | ContainsInstancedReference",
+                          "Inner": {
+                            "Type": "ObjectProperty",
+                            "Name": "CallFunc_GetAllWidgetsOfClass_FoundWidgets",
+                            "ElementSize": 8,
+                            "PropertyFlags": "InstancedReference",
+                            "PropertyClass": {
+                              "ObjectName": "WidgetBlueprintGeneratedClass'WB_SharedDialogue_C'",
+                              "ObjectPath": "/Game/Bacchus/Art/UI/Common/WB_SharedDialogue.14"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "Token": "EX_PopExecutionFlowIfNot",
+              "BooleanExpression": {
+                "Token": "EX_LocalVariable",
+                "Variable": {
+                  "Owner": {
+                    "ObjectName": "Function'BP_ChobiCommand_HideLetterBox_C:ExecuteUbergraph_BP_ChobiCommand_HideLetterBox'",
+                    "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideLetterBox.3"
+                  },
+                  "Property": {
+                    "Type": "BoolProperty",
+                    "Name": "CallFunc_Array_IsNotEmpty_ReturnValue",
+                    "ElementSize": 1,
+                    "FieldSize": 1,
+                    "ByteOffset": 0,
+                    "ByteMask": 1,
+                    "FieldMask": 255,
+                    "BoolSize": 1,
+                    "bIsNativeBool": true
+                  }
+                }
+              }
+            },
+            {
+              "Token": "EX_Context",
+              "ObjectExpression": {
+                "Token": "EX_ObjectConst",
+                "Value": {
+                  "ObjectName": "Class'Default__KismetArrayLibrary'",
+                  "ObjectPath": "/Script/Engine"
+                }
+              },
+              "Offset": 33,
+              "RValuePointer": null,
+              "ContextExpression": {
+                "Token": "EX_FinalFunction",
+                "Function": {
+                  "ObjectName": "Class'KismetArrayLibrary:Array_Get'",
+                  "ObjectPath": "/Script/Engine"
+                },
+                "Parameters": [
+                  {
+                    "Token": "EX_LocalVariable",
+                    "Variable": {
+                      "Owner": {
+                        "ObjectName": "Function'BP_ChobiCommand_HideLetterBox_C:ExecuteUbergraph_BP_ChobiCommand_HideLetterBox'",
+                        "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideLetterBox.3"
+                      },
+                      "Property": {
+                        "Type": "ArrayProperty",
+                        "Name": "CallFunc_GetAllWidgetsOfClass_FoundWidgets",
+                        "ElementSize": 16,
+                        "PropertyFlags": "ReferenceParm | ContainsInstancedReference",
+                        "Inner": {
+                          "Type": "ObjectProperty",
+                          "Name": "CallFunc_GetAllWidgetsOfClass_FoundWidgets",
+                          "ElementSize": 8,
+                          "PropertyFlags": "InstancedReference",
+                          "PropertyClass": {
+                            "ObjectName": "WidgetBlueprintGeneratedClass'WB_SharedDialogue_C'",
+                            "ObjectPath": "/Game/Bacchus/Art/UI/Common/WB_SharedDialogue.14"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "Token": "EX_IntConst",
+                    "Value": 0
+                  },
+                  {
+                    "Token": "EX_LocalVariable",
+                    "Variable": {
+                      "Owner": {
+                        "ObjectName": "Function'BP_ChobiCommand_HideLetterBox_C:ExecuteUbergraph_BP_ChobiCommand_HideLetterBox'",
+                        "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideLetterBox.3"
+                      },
+                      "Property": {
+                        "Type": "ObjectProperty",
+                        "Name": "CallFunc_Array_Get_Item",
+                        "ElementSize": 8,
+                        "PropertyFlags": "InstancedReference",
+                        "PropertyClass": {
+                          "ObjectName": "WidgetBlueprintGeneratedClass'WB_SharedDialogue_C'",
+                          "ObjectPath": "/Game/Bacchus/Art/UI/Common/WB_SharedDialogue.14"
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "Token": "EX_Context",
+              "ObjectExpression": {
+                "Token": "EX_LocalVariable",
+                "Variable": {
+                  "Owner": {
+                    "ObjectName": "Function'BP_ChobiCommand_HideLetterBox_C:ExecuteUbergraph_BP_ChobiCommand_HideLetterBox'",
+                    "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideLetterBox.3"
+                  },
+                  "Property": {
+                    "Type": "ObjectProperty",
+                    "Name": "CallFunc_Array_Get_Item",
+                    "ElementSize": 8,
+                    "PropertyFlags": "InstancedReference",
+                    "PropertyClass": {
+                      "ObjectName": "WidgetBlueprintGeneratedClass'WB_SharedDialogue_C'",
+                      "ObjectPath": "/Game/Bacchus/Art/UI/Common/WB_SharedDialogue.14"
+                    }
+                  }
+                }
+              },
+              "Offset": 14,
+              "RValuePointer": null,
+              "ContextExpression": {
+                "Token": "EX_LocalVirtualFunction",
+                "Function": "HideLetterBox",
+                "Parameters": []
+              }
+            },
+            {
+              "Token": "EX_PopExecutionFlow"
+            },
+            {
+              "Token": "EX_FinalFunction",
+              "Function": {
+                "ObjectName": "Class'CBS_Command:FinishExecute'",
+                "ObjectPath": "/Script/ChobiScript"
+              },
+              "Parameters": []
+            },
+            {
+              "Token": "EX_PopExecutionFlow"
+            },
+            {
+              "Token": "EX_FinalFunction",
+              "Function": {
+                "ObjectName": "Class'CBS_Command:Execute'",
+                "ObjectPath": "/Script/ChobiScript"
+              },
+              "Parameters": []
+            },
+            {
+              "Token": "EX_Jump",
+              "CodeOffset": 15,
+              "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideLetterBox.ExecuteUbergraph_BP_ChobiCommand_HideLetterBox[15]"
+            },
+            {
+              "Token": "EX_Jump",
+              "CodeOffset": 247,
+              "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideLetterBox.ExecuteUbergraph_BP_ChobiCommand_HideLetterBox[247]"
+            },
+            {
+              "Token": "EX_Return",
+              "Expression": {
+                "Token": "EX_Nothing"
+              }
+            },
+            {
+              "Token": "EX_EndOfScript"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/EventScript/Command/BP_ChobiCommand_HideSelectGlassGuide.uasset",
+      "exports": [
+        {
+          "index": 0,
+          "name": "BP_ChobiCommand_HideSelectGlassGuide_C",
+          "type": "BlueprintGeneratedClass",
+          "class": "BlueprintGeneratedClass",
+          "properties": [
+            {
+              "name": "UberGraphFunction",
+              "tag_type": "ObjectProperty",
+              "value": "Function'/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideSelectGlassGuide.BP_ChobiCommand_HideSelectGlassGuide_C:ExecuteUbergraph_BP_ChobiCommand_HideSelectGlassGuide'"
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "name": "Default__BP_ChobiCommand_HideSelectGlassGuide_C",
+          "type": "BP_ChobiCommand_HideSelectGlassGuide_C",
+          "class": "BP_ChobiCommand_HideSelectGlassGuide_C",
+          "properties": [
+            {
+              "name": "UberGraphFrame",
+              "tag_type": "StructProperty",
+              "value": "CUE4Parse.UE4.Assets.Objects.FStructFallback (FStructFallback)"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "name": "Execute",
+          "type": "Function",
+          "class": "Function",
+          "properties": [],
+          "function_fields": {
+            "UFunction.EventGraphCallOffset": "0",
+            "UFunction.EventGraphFunction": "0",
+            "UFunction.FunctionFlags": "FUNC_Event, FUNC_Public, FUNC_BlueprintEvent",
+            "UObject.Outer": "BlueprintGeneratedClass'/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideSelectGlassGuide.BP_ChobiCommand_HideSelectGlassGuide_C'",
+            "UStruct.ChildProperties": {
+              "count": 0,
+              "items": []
+            },
+            "UStruct.Children": {
+              "count": 0,
+              "items": []
+            },
+            "UStruct.SuperStruct": "Class'/Script/ChobiScript.CBS_Command:Execute'"
+          },
+          "bytecode_count": 3,
+          "bytecode": [
+            {
+              "Token": "EX_LocalFinalFunction",
+              "Function": {
+                "ObjectName": "Function'BP_ChobiCommand_HideSelectGlassGuide_C:ExecuteUbergraph_BP_ChobiCommand_HideSelectGlassGuide'",
+                "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideSelectGlassGuide.3"
+              },
+              "Parameters": [
+                {
+                  "Token": "EX_IntConst",
+                  "Value": 301
+                }
+              ],
+              "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideSelectGlassGuide.ExecuteUbergraph_BP_ChobiCommand_HideSelectGlassGuide[301]"
+            },
+            {
+              "Token": "EX_Return",
+              "Expression": {
+                "Token": "EX_Nothing"
+              }
+            },
+            {
+              "Token": "EX_EndOfScript"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "name": "ExecuteUbergraph_BP_ChobiCommand_HideSelectGlassGuide",
+          "type": "Function",
+          "class": "Function",
+          "properties": [],
+          "function_fields": {
+            "UFunction.EventGraphCallOffset": "0",
+            "UFunction.EventGraphFunction": "0",
+            "UFunction.FunctionFlags": "FUNC_Final, FUNC_UbergraphFunction, FUNC_HasDefaults",
+            "UObject.Outer": "BlueprintGeneratedClass'/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideSelectGlassGuide.BP_ChobiCommand_HideSelectGlassGuide_C'",
+            "UStruct.ChildProperties": {
+              "count": 4,
+              "items": [
+                "EntryPoint",
+                "CallFunc_GetAllWidgetsOfClass_FoundWidgets",
+                "CallFunc_Array_Get_Item",
+                "CallFunc_Array_IsNotEmpty_ReturnValue"
+              ]
+            },
+            "UStruct.Children": {
+              "count": 0,
+              "items": []
+            },
+            "UStruct.SuperStruct": "0"
+          },
+          "bytecode_count": 17,
+          "bytecode": [
+            {
+              "Token": "EX_ComputedJump",
+              "CodeOffsetExpression": {
+                "Token": "EX_LocalVariable",
+                "Variable": {
+                  "Owner": {
+                    "ObjectName": "Function'BP_ChobiCommand_HideSelectGlassGuide_C:ExecuteUbergraph_BP_ChobiCommand_HideSelectGlassGuide'",
+                    "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideSelectGlassGuide.3"
+                  },
+                  "Property": {
+                    "Type": "IntProperty",
+                    "Name": "EntryPoint",
+                    "ElementSize": 4,
+                    "PropertyFlags": "BlueprintVisible | BlueprintReadOnly | Parm"
+                  }
+                }
+              }
+            },
+            {
+              "Token": "EX_FinalFunction",
+              "Function": {
+                "ObjectName": "Class'CBS_Command:FinishExecute'",
+                "ObjectPath": "/Script/ChobiScript"
+              },
+              "Parameters": []
+            },
+            {
+              "Token": "EX_Jump",
+              "CodeOffset": 306,
+              "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideSelectGlassGuide.ExecuteUbergraph_BP_ChobiCommand_HideSelectGlassGuide[306]"
+            },
+            {
+              "Token": "EX_SetArray",
+              "AssigningProperty": {
+                "Token": "EX_LocalVariable",
+                "Variable": {
+                  "Owner": {
+                    "ObjectName": "Function'BP_ChobiCommand_HideSelectGlassGuide_C:ExecuteUbergraph_BP_ChobiCommand_HideSelectGlassGuide'",
+                    "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideSelectGlassGuide.3"
+                  },
+                  "Property": {
+                    "Type": "ArrayProperty",
+                    "Name": "CallFunc_GetAllWidgetsOfClass_FoundWidgets",
+                    "ElementSize": 16,
+                    "PropertyFlags": "ReferenceParm | ContainsInstancedReference",
+                    "Inner": {
+                      "Type": "ObjectProperty",
+                      "Name": "CallFunc_GetAllWidgetsOfClass_FoundWidgets",
+                      "ElementSize": 8,
+                      "PropertyFlags": "InstancedReference",
+                      "PropertyClass": {
+                        "ObjectName": "WidgetBlueprintGeneratedClass'WB_MainGame_C'",
+                        "ObjectPath": "/Game/Bacchus/Art/UI/MainGame/WB_MainGame.22"
+                      }
+                    }
+                  }
+                }
+              },
+              "Elements": []
+            },
+            {
+              "Token": "EX_Context",
+              "ObjectExpression": {
+                "Token": "EX_ObjectConst",
+                "Value": {
+                  "ObjectName": "Class'Default__WidgetBlueprintLibrary'",
+                  "ObjectPath": "/Script/UMG"
+                }
+              },
+              "Offset": 30,
+              "RValuePointer": null,
+              "ContextExpression": {
+                "Token": "EX_FinalFunction",
+                "Function": {
+                  "ObjectName": "Class'WidgetBlueprintLibrary:GetAllWidgetsOfClass'",
+                  "ObjectPath": "/Script/UMG"
+                },
+                "Parameters": [
+                  {
+                    "Token": "EX_Self"
+                  },
+                  {
+                    "Token": "EX_LocalVariable",
+                    "Variable": {
+                      "Owner": {
+                        "ObjectName": "Function'BP_ChobiCommand_HideSelectGlassGuide_C:ExecuteUbergraph_BP_ChobiCommand_HideSelectGlassGuide'",
+                        "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideSelectGlassGuide.3"
+                      },
+                      "Property": {
+                        "Type": "ArrayProperty",
+                        "Name": "CallFunc_GetAllWidgetsOfClass_FoundWidgets",
+                        "ElementSize": 16,
+                        "PropertyFlags": "ReferenceParm | ContainsInstancedReference",
+                        "Inner": {
+                          "Type": "ObjectProperty",
+                          "Name": "CallFunc_GetAllWidgetsOfClass_FoundWidgets",
+                          "ElementSize": 8,
+                          "PropertyFlags": "InstancedReference",
+                          "PropertyClass": {
+                            "ObjectName": "WidgetBlueprintGeneratedClass'WB_MainGame_C'",
+                            "ObjectPath": "/Game/Bacchus/Art/UI/MainGame/WB_MainGame.22"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "Token": "EX_ObjectConst",
+                    "Value": {
+                      "ObjectName": "WidgetBlueprintGeneratedClass'WB_MainGame_C'",
+                      "ObjectPath": "/Game/Bacchus/Art/UI/MainGame/WB_MainGame.22"
+                    }
+                  },
+                  {
+                    "Token": "EX_True"
+                  }
+                ]
+              }
+            },
+            {
+              "Token": "EX_LetBool",
+              "Variable": {
+                "Token": "EX_LocalVariable",
+                "Variable": {
+                  "Owner": {
+                    "ObjectName": "Function'BP_ChobiCommand_HideSelectGlassGuide_C:ExecuteUbergraph_BP_ChobiCommand_HideSelectGlassGuide'",
+                    "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideSelectGlassGuide.3"
+                  },
+                  "Property": {
+                    "Type": "BoolProperty",
+                    "Name": "CallFunc_Array_IsNotEmpty_ReturnValue",
+                    "ElementSize": 1,
+                    "FieldSize": 1,
+                    "ByteOffset": 0,
+                    "ByteMask": 1,
+                    "FieldMask": 255,
+                    "BoolSize": 1,
+                    "bIsNativeBool": true
+                  }
+                }
+              },
+              "Expression": {
+                "Token": "EX_Context",
+                "ObjectExpression": {
+                  "Token": "EX_ObjectConst",
+                  "Value": {
+                    "ObjectName": "Class'Default__KismetArrayLibrary'",
+                    "ObjectPath": "/Script/Engine"
+                  }
+                },
+                "Offset": 19,
+                "RValuePointer": {
+                  "Owner": {
+                    "ObjectName": "Function'BP_ChobiCommand_HideSelectGlassGuide_C:ExecuteUbergraph_BP_ChobiCommand_HideSelectGlassGuide'",
+                    "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideSelectGlassGuide.3"
+                  },
+                  "Property": {
+                    "Type": "BoolProperty",
+                    "Name": "CallFunc_Array_IsNotEmpty_ReturnValue",
+                    "ElementSize": 1,
+                    "FieldSize": 1,
+                    "ByteOffset": 0,
+                    "ByteMask": 1,
+                    "FieldMask": 255,
+                    "BoolSize": 1,
+                    "bIsNativeBool": true
+                  }
+                },
+                "ContextExpression": {
+                  "Token": "EX_FinalFunction",
+                  "Function": {
+                    "ObjectName": "Class'KismetArrayLibrary:Array_IsNotEmpty'",
+                    "ObjectPath": "/Script/Engine"
+                  },
+                  "Parameters": [
+                    {
+                      "Token": "EX_LocalVariable",
+                      "Variable": {
+                        "Owner": {
+                          "ObjectName": "Function'BP_ChobiCommand_HideSelectGlassGuide_C:ExecuteUbergraph_BP_ChobiCommand_HideSelectGlassGuide'",
+                          "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideSelectGlassGuide.3"
+                        },
+                        "Property": {
+                          "Type": "ArrayProperty",
+                          "Name": "CallFunc_GetAllWidgetsOfClass_FoundWidgets",
+                          "ElementSize": 16,
+                          "PropertyFlags": "ReferenceParm | ContainsInstancedReference",
+                          "Inner": {
+                            "Type": "ObjectProperty",
+                            "Name": "CallFunc_GetAllWidgetsOfClass_FoundWidgets",
+                            "ElementSize": 8,
+                            "PropertyFlags": "InstancedReference",
+                            "PropertyClass": {
+                              "ObjectName": "WidgetBlueprintGeneratedClass'WB_MainGame_C'",
+                              "ObjectPath": "/Game/Bacchus/Art/UI/MainGame/WB_MainGame.22"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "Token": "EX_JumpIfNot",
+              "CodeOffset": 271,
+              "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideSelectGlassGuide.ExecuteUbergraph_BP_ChobiCommand_HideSelectGlassGuide[271]",
+              "BooleanExpression": {
+                "Token": "EX_LocalVariable",
+                "Variable": {
+                  "Owner": {
+                    "ObjectName": "Function'BP_ChobiCommand_HideSelectGlassGuide_C:ExecuteUbergraph_BP_ChobiCommand_HideSelectGlassGuide'",
+                    "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideSelectGlassGuide.3"
+                  },
+                  "Property": {
+                    "Type": "BoolProperty",
+                    "Name": "CallFunc_Array_IsNotEmpty_ReturnValue",
+                    "ElementSize": 1,
+                    "FieldSize": 1,
+                    "ByteOffset": 0,
+                    "ByteMask": 1,
+                    "FieldMask": 255,
+                    "BoolSize": 1,
+                    "bIsNativeBool": true
+                  }
+                }
+              }
+            },
+            {
+              "Token": "EX_Context",
+              "ObjectExpression": {
+                "Token": "EX_ObjectConst",
+                "Value": {
+                  "ObjectName": "Class'Default__KismetArrayLibrary'",
+                  "ObjectPath": "/Script/Engine"
+                }
+              },
+              "Offset": 33,
+              "RValuePointer": null,
+              "ContextExpression": {
+                "Token": "EX_FinalFunction",
+                "Function": {
+                  "ObjectName": "Class'KismetArrayLibrary:Array_Get'",
+                  "ObjectPath": "/Script/Engine"
+                },
+                "Parameters": [
+                  {
+                    "Token": "EX_LocalVariable",
+                    "Variable": {
+                      "Owner": {
+                        "ObjectName": "Function'BP_ChobiCommand_HideSelectGlassGuide_C:ExecuteUbergraph_BP_ChobiCommand_HideSelectGlassGuide'",
+                        "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideSelectGlassGuide.3"
+                      },
+                      "Property": {
+                        "Type": "ArrayProperty",
+                        "Name": "CallFunc_GetAllWidgetsOfClass_FoundWidgets",
+                        "ElementSize": 16,
+                        "PropertyFlags": "ReferenceParm | ContainsInstancedReference",
+                        "Inner": {
+                          "Type": "ObjectProperty",
+                          "Name": "CallFunc_GetAllWidgetsOfClass_FoundWidgets",
+                          "ElementSize": 8,
+                          "PropertyFlags": "InstancedReference",
+                          "PropertyClass": {
+                            "ObjectName": "WidgetBlueprintGeneratedClass'WB_MainGame_C'",
+                            "ObjectPath": "/Game/Bacchus/Art/UI/MainGame/WB_MainGame.22"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "Token": "EX_IntConst",
+                    "Value": 0
+                  },
+                  {
+                    "Token": "EX_LocalVariable",
+                    "Variable": {
+                      "Owner": {
+                        "ObjectName": "Function'BP_ChobiCommand_HideSelectGlassGuide_C:ExecuteUbergraph_BP_ChobiCommand_HideSelectGlassGuide'",
+                        "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideSelectGlassGuide.3"
+                      },
+                      "Property": {
+                        "Type": "ObjectProperty",
+                        "Name": "CallFunc_Array_Get_Item",
+                        "ElementSize": 8,
+                        "PropertyFlags": "InstancedReference",
+                        "PropertyClass": {
+                          "ObjectName": "WidgetBlueprintGeneratedClass'WB_MainGame_C'",
+                          "ObjectPath": "/Game/Bacchus/Art/UI/MainGame/WB_MainGame.22"
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "Token": "EX_Context",
+              "ObjectExpression": {
+                "Token": "EX_Context",
+                "ObjectExpression": {
+                  "Token": "EX_LocalVariable",
+                  "Variable": {
+                    "Owner": {
+                      "ObjectName": "Function'BP_ChobiCommand_HideSelectGlassGuide_C:ExecuteUbergraph_BP_ChobiCommand_HideSelectGlassGuide'",
+                      "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideSelectGlassGuide.3"
+                    },
+                    "Property": {
+                      "Type": "ObjectProperty",
+                      "Name": "CallFunc_Array_Get_Item",
+                      "ElementSize": 8,
+                      "PropertyFlags": "InstancedReference",
+                      "PropertyClass": {
+                        "ObjectName": "WidgetBlueprintGeneratedClass'WB_MainGame_C'",
+                        "ObjectPath": "/Game/Bacchus/Art/UI/MainGame/WB_MainGame.22"
+                      }
+                    }
+                  }
+                },
+                "Offset": 9,
+                "RValuePointer": {
+                  "Owner": {
+                    "ObjectName": "WidgetBlueprintGeneratedClass'WB_MainGame_C'",
+                    "ObjectPath": "/Game/Bacchus/Art/UI/MainGame/WB_MainGame.22"
+                  },
+                  "Property": {
+                    "Type": "ObjectProperty",
+                    "Name": "SelectGlassGuide",
+                    "ElementSize": 8,
+                    "PropertyFlags": "BlueprintVisible | ExportObject | BlueprintReadOnly | DisableEditOnInstance | InstancedReference | RepSkip | PersistentInstance",
+                    "PropertyClass": {
+                      "ObjectName": "WidgetBlueprintGeneratedClass'WB_MainGame_SelectGlassGuide_C'",
+                      "ObjectPath": "/Game/Bacchus/Art/UI/MainGame/SelectGlass/WB_MainGame_SelectGlassGuide.23"
+                    }
+                  }
+                },
+                "ContextExpression": {
+                  "Token": "EX_InstanceVariable",
+                  "Variable": {
+                    "Owner": {
+                      "ObjectName": "WidgetBlueprintGeneratedClass'WB_MainGame_C'",
+                      "ObjectPath": "/Game/Bacchus/Art/UI/MainGame/WB_MainGame.22"
+                    },
+                    "Property": {
+                      "Type": "ObjectProperty",
+                      "Name": "SelectGlassGuide",
+                      "ElementSize": 8,
+                      "PropertyFlags": "BlueprintVisible | ExportObject | BlueprintReadOnly | DisableEditOnInstance | InstancedReference | RepSkip | PersistentInstance",
+                      "PropertyClass": {
+                        "ObjectName": "WidgetBlueprintGeneratedClass'WB_MainGame_SelectGlassGuide_C'",
+                        "ObjectPath": "/Game/Bacchus/Art/UI/MainGame/SelectGlass/WB_MainGame_SelectGlassGuide.23"
+                      }
+                    }
+                  }
+                }
+              },
+              "Offset": 14,
+              "RValuePointer": null,
+              "ContextExpression": {
+                "Token": "EX_LocalVirtualFunction",
+                "Function": "StartOut",
+                "Parameters": []
+              }
+            },
+            {
+              "Token": "EX_Jump",
+              "CodeOffset": 10,
+              "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideSelectGlassGuide.ExecuteUbergraph_BP_ChobiCommand_HideSelectGlassGuide[10]"
+            },
+            {
+              "Token": "EX_FinalFunction",
+              "Function": {
+                "ObjectName": "Class'CBS_Command:FinishExecute'",
+                "ObjectPath": "/Script/ChobiScript"
+              },
+              "Parameters": []
+            },
+            {
+              "Token": "EX_Jump",
+              "CodeOffset": 306,
+              "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideSelectGlassGuide.ExecuteUbergraph_BP_ChobiCommand_HideSelectGlassGuide[306]"
+            },
+            {
+              "Token": "EX_FinalFunction",
+              "Function": {
+                "ObjectName": "Class'CBS_Command:Execute'",
+                "ObjectPath": "/Script/ChobiScript"
+              },
+              "Parameters": []
+            },
+            {
+              "Token": "EX_Jump",
+              "CodeOffset": 25,
+              "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideSelectGlassGuide.ExecuteUbergraph_BP_ChobiCommand_HideSelectGlassGuide[25]"
+            },
+            {
+              "Token": "EX_Jump",
+              "CodeOffset": 286,
+              "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideSelectGlassGuide.ExecuteUbergraph_BP_ChobiCommand_HideSelectGlassGuide[286]"
+            },
+            {
+              "Token": "EX_Return",
+              "Expression": {
+                "Token": "EX_Nothing"
+              }
+            },
+            {
+              "Token": "EX_EndOfScript"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/EventScript/Command/BP_ChobiCommand_ShowLetterBox.uasset",
+      "exports": [
+        {
+          "index": 0,
+          "name": "BP_ChobiCommand_ShowLetterBox_C",
+          "type": "BlueprintGeneratedClass",
+          "class": "BlueprintGeneratedClass",
+          "properties": [
+            {
+              "name": "UberGraphFunction",
+              "tag_type": "ObjectProperty",
+              "value": "Function'/Game/Bacchus/EventScript/Command/BP_ChobiCommand_ShowLetterBox.BP_ChobiCommand_ShowLetterBox_C:ExecuteUbergraph_BP_ChobiCommand_ShowLetterBox'"
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "name": "Default__BP_ChobiCommand_ShowLetterBox_C",
+          "type": "BP_ChobiCommand_ShowLetterBox_C",
+          "class": "BP_ChobiCommand_ShowLetterBox_C",
+          "properties": [
+            {
+              "name": "UberGraphFrame",
+              "tag_type": "StructProperty",
+              "value": "CUE4Parse.UE4.Assets.Objects.FStructFallback (FStructFallback)"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "name": "Execute",
+          "type": "Function",
+          "class": "Function",
+          "properties": [],
+          "function_fields": {
+            "UFunction.EventGraphCallOffset": "0",
+            "UFunction.EventGraphFunction": "0",
+            "UFunction.FunctionFlags": "FUNC_Event, FUNC_Public, FUNC_BlueprintEvent",
+            "UObject.Outer": "BlueprintGeneratedClass'/Game/Bacchus/EventScript/Command/BP_ChobiCommand_ShowLetterBox.BP_ChobiCommand_ShowLetterBox_C'",
+            "UStruct.ChildProperties": {
+              "count": 0,
+              "items": []
+            },
+            "UStruct.Children": {
+              "count": 0,
+              "items": []
+            },
+            "UStruct.SuperStruct": "Class'/Script/ChobiScript.CBS_Command:Execute'"
+          },
+          "bytecode_count": 3,
+          "bytecode": [
+            {
+              "Token": "EX_LocalFinalFunction",
+              "Function": {
+                "ObjectName": "Function'BP_ChobiCommand_ShowLetterBox_C:ExecuteUbergraph_BP_ChobiCommand_ShowLetterBox'",
+                "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_ShowLetterBox.3"
+              },
+              "Parameters": [
+                {
+                  "Token": "EX_IntConst",
+                  "Value": 262
+                }
+              ],
+              "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_ShowLetterBox.ExecuteUbergraph_BP_ChobiCommand_ShowLetterBox[262]"
+            },
+            {
+              "Token": "EX_Return",
+              "Expression": {
+                "Token": "EX_Nothing"
+              }
+            },
+            {
+              "Token": "EX_EndOfScript"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "name": "ExecuteUbergraph_BP_ChobiCommand_ShowLetterBox",
+          "type": "Function",
+          "class": "Function",
+          "properties": [],
+          "function_fields": {
+            "UFunction.EventGraphCallOffset": "0",
+            "UFunction.EventGraphFunction": "0",
+            "UFunction.FunctionFlags": "FUNC_Final, FUNC_UbergraphFunction, FUNC_HasDefaults",
+            "UObject.Outer": "BlueprintGeneratedClass'/Game/Bacchus/EventScript/Command/BP_ChobiCommand_ShowLetterBox.BP_ChobiCommand_ShowLetterBox_C'",
+            "UStruct.ChildProperties": {
+              "count": 4,
+              "items": [
+                "EntryPoint",
+                "CallFunc_GetAllWidgetsOfClass_FoundWidgets",
+                "CallFunc_Array_Get_Item",
+                "CallFunc_Array_IsNotEmpty_ReturnValue"
+              ]
+            },
+            "UStruct.Children": {
+              "count": 0,
+              "items": []
+            },
+            "UStruct.SuperStruct": "0"
+          },
+          "bytecode_count": 17,
+          "bytecode": [
+            {
+              "Token": "EX_PushExecutionFlow",
+              "PushingAddress": 267,
+              "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_ShowLetterBox.ExecuteUbergraph_BP_ChobiCommand_ShowLetterBox[267]"
+            },
+            {
+              "Token": "EX_ComputedJump",
+              "CodeOffsetExpression": {
+                "Token": "EX_LocalVariable",
+                "Variable": {
+                  "Owner": {
+                    "ObjectName": "Function'BP_ChobiCommand_ShowLetterBox_C:ExecuteUbergraph_BP_ChobiCommand_ShowLetterBox'",
+                    "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_ShowLetterBox.3"
+                  },
+                  "Property": {
+                    "Type": "IntProperty",
+                    "Name": "EntryPoint",
+                    "ElementSize": 4,
+                    "PropertyFlags": "BlueprintVisible | BlueprintReadOnly | Parm"
+                  }
+                }
+              }
+            },
+            {
+              "Token": "EX_SetArray",
+              "AssigningProperty": {
+                "Token": "EX_LocalVariable",
+                "Variable": {
+                  "Owner": {
+                    "ObjectName": "Function'BP_ChobiCommand_ShowLetterBox_C:ExecuteUbergraph_BP_ChobiCommand_ShowLetterBox'",
+                    "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_ShowLetterBox.3"
+                  },
+                  "Property": {
+                    "Type": "ArrayProperty",
+                    "Name": "CallFunc_GetAllWidgetsOfClass_FoundWidgets",
+                    "ElementSize": 16,
+                    "PropertyFlags": "ReferenceParm | ContainsInstancedReference",
+                    "Inner": {
+                      "Type": "ObjectProperty",
+                      "Name": "CallFunc_GetAllWidgetsOfClass_FoundWidgets",
+                      "ElementSize": 8,
+                      "PropertyFlags": "InstancedReference",
+                      "PropertyClass": {
+                        "ObjectName": "WidgetBlueprintGeneratedClass'WB_SharedDialogue_C'",
+                        "ObjectPath": "/Game/Bacchus/Art/UI/Common/WB_SharedDialogue.14"
+                      }
+                    }
+                  }
+                }
+              },
+              "Elements": []
+            },
+            {
+              "Token": "EX_Context",
+              "ObjectExpression": {
+                "Token": "EX_ObjectConst",
+                "Value": {
+                  "ObjectName": "Class'Default__WidgetBlueprintLibrary'",
+                  "ObjectPath": "/Script/UMG"
+                }
+              },
+              "Offset": 30,
+              "RValuePointer": null,
+              "ContextExpression": {
+                "Token": "EX_FinalFunction",
+                "Function": {
+                  "ObjectName": "Class'WidgetBlueprintLibrary:GetAllWidgetsOfClass'",
+                  "ObjectPath": "/Script/UMG"
+                },
+                "Parameters": [
+                  {
+                    "Token": "EX_Self"
+                  },
+                  {
+                    "Token": "EX_LocalVariable",
+                    "Variable": {
+                      "Owner": {
+                        "ObjectName": "Function'BP_ChobiCommand_ShowLetterBox_C:ExecuteUbergraph_BP_ChobiCommand_ShowLetterBox'",
+                        "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_ShowLetterBox.3"
+                      },
+                      "Property": {
+                        "Type": "ArrayProperty",
+                        "Name": "CallFunc_GetAllWidgetsOfClass_FoundWidgets",
+                        "ElementSize": 16,
+                        "PropertyFlags": "ReferenceParm | ContainsInstancedReference",
+                        "Inner": {
+                          "Type": "ObjectProperty",
+                          "Name": "CallFunc_GetAllWidgetsOfClass_FoundWidgets",
+                          "ElementSize": 8,
+                          "PropertyFlags": "InstancedReference",
+                          "PropertyClass": {
+                            "ObjectName": "WidgetBlueprintGeneratedClass'WB_SharedDialogue_C'",
+                            "ObjectPath": "/Game/Bacchus/Art/UI/Common/WB_SharedDialogue.14"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "Token": "EX_ObjectConst",
+                    "Value": {
+                      "ObjectName": "WidgetBlueprintGeneratedClass'WB_SharedDialogue_C'",
+                      "ObjectPath": "/Game/Bacchus/Art/UI/Common/WB_SharedDialogue.14"
+                    }
+                  },
+                  {
+                    "Token": "EX_True"
+                  }
+                ]
+              }
+            },
+            {
+              "Token": "EX_LetBool",
+              "Variable": {
+                "Token": "EX_LocalVariable",
+                "Variable": {
+                  "Owner": {
+                    "ObjectName": "Function'BP_ChobiCommand_ShowLetterBox_C:ExecuteUbergraph_BP_ChobiCommand_ShowLetterBox'",
+                    "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_ShowLetterBox.3"
+                  },
+                  "Property": {
+                    "Type": "BoolProperty",
+                    "Name": "CallFunc_Array_IsNotEmpty_ReturnValue",
+                    "ElementSize": 1,
+                    "FieldSize": 1,
+                    "ByteOffset": 0,
+                    "ByteMask": 1,
+                    "FieldMask": 255,
+                    "BoolSize": 1,
+                    "bIsNativeBool": true
+                  }
+                }
+              },
+              "Expression": {
+                "Token": "EX_Context",
+                "ObjectExpression": {
+                  "Token": "EX_ObjectConst",
+                  "Value": {
+                    "ObjectName": "Class'Default__KismetArrayLibrary'",
+                    "ObjectPath": "/Script/Engine"
+                  }
+                },
+                "Offset": 19,
+                "RValuePointer": {
+                  "Owner": {
+                    "ObjectName": "Function'BP_ChobiCommand_ShowLetterBox_C:ExecuteUbergraph_BP_ChobiCommand_ShowLetterBox'",
+                    "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_ShowLetterBox.3"
+                  },
+                  "Property": {
+                    "Type": "BoolProperty",
+                    "Name": "CallFunc_Array_IsNotEmpty_ReturnValue",
+                    "ElementSize": 1,
+                    "FieldSize": 1,
+                    "ByteOffset": 0,
+                    "ByteMask": 1,
+                    "FieldMask": 255,
+                    "BoolSize": 1,
+                    "bIsNativeBool": true
+                  }
+                },
+                "ContextExpression": {
+                  "Token": "EX_FinalFunction",
+                  "Function": {
+                    "ObjectName": "Class'KismetArrayLibrary:Array_IsNotEmpty'",
+                    "ObjectPath": "/Script/Engine"
+                  },
+                  "Parameters": [
+                    {
+                      "Token": "EX_LocalVariable",
+                      "Variable": {
+                        "Owner": {
+                          "ObjectName": "Function'BP_ChobiCommand_ShowLetterBox_C:ExecuteUbergraph_BP_ChobiCommand_ShowLetterBox'",
+                          "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_ShowLetterBox.3"
+                        },
+                        "Property": {
+                          "Type": "ArrayProperty",
+                          "Name": "CallFunc_GetAllWidgetsOfClass_FoundWidgets",
+                          "ElementSize": 16,
+                          "PropertyFlags": "ReferenceParm | ContainsInstancedReference",
+                          "Inner": {
+                            "Type": "ObjectProperty",
+                            "Name": "CallFunc_GetAllWidgetsOfClass_FoundWidgets",
+                            "ElementSize": 8,
+                            "PropertyFlags": "InstancedReference",
+                            "PropertyClass": {
+                              "ObjectName": "WidgetBlueprintGeneratedClass'WB_SharedDialogue_C'",
+                              "ObjectPath": "/Game/Bacchus/Art/UI/Common/WB_SharedDialogue.14"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "Token": "EX_PopExecutionFlowIfNot",
+              "BooleanExpression": {
+                "Token": "EX_LocalVariable",
+                "Variable": {
+                  "Owner": {
+                    "ObjectName": "Function'BP_ChobiCommand_ShowLetterBox_C:ExecuteUbergraph_BP_ChobiCommand_ShowLetterBox'",
+                    "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_ShowLetterBox.3"
+                  },
+                  "Property": {
+                    "Type": "BoolProperty",
+                    "Name": "CallFunc_Array_IsNotEmpty_ReturnValue",
+                    "ElementSize": 1,
+                    "FieldSize": 1,
+                    "ByteOffset": 0,
+                    "ByteMask": 1,
+                    "FieldMask": 255,
+                    "BoolSize": 1,
+                    "bIsNativeBool": true
+                  }
+                }
+              }
+            },
+            {
+              "Token": "EX_Context",
+              "ObjectExpression": {
+                "Token": "EX_ObjectConst",
+                "Value": {
+                  "ObjectName": "Class'Default__KismetArrayLibrary'",
+                  "ObjectPath": "/Script/Engine"
+                }
+              },
+              "Offset": 33,
+              "RValuePointer": null,
+              "ContextExpression": {
+                "Token": "EX_FinalFunction",
+                "Function": {
+                  "ObjectName": "Class'KismetArrayLibrary:Array_Get'",
+                  "ObjectPath": "/Script/Engine"
+                },
+                "Parameters": [
+                  {
+                    "Token": "EX_LocalVariable",
+                    "Variable": {
+                      "Owner": {
+                        "ObjectName": "Function'BP_ChobiCommand_ShowLetterBox_C:ExecuteUbergraph_BP_ChobiCommand_ShowLetterBox'",
+                        "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_ShowLetterBox.3"
+                      },
+                      "Property": {
+                        "Type": "ArrayProperty",
+                        "Name": "CallFunc_GetAllWidgetsOfClass_FoundWidgets",
+                        "ElementSize": 16,
+                        "PropertyFlags": "ReferenceParm | ContainsInstancedReference",
+                        "Inner": {
+                          "Type": "ObjectProperty",
+                          "Name": "CallFunc_GetAllWidgetsOfClass_FoundWidgets",
+                          "ElementSize": 8,
+                          "PropertyFlags": "InstancedReference",
+                          "PropertyClass": {
+                            "ObjectName": "WidgetBlueprintGeneratedClass'WB_SharedDialogue_C'",
+                            "ObjectPath": "/Game/Bacchus/Art/UI/Common/WB_SharedDialogue.14"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "Token": "EX_IntConst",
+                    "Value": 0
+                  },
+                  {
+                    "Token": "EX_LocalVariable",
+                    "Variable": {
+                      "Owner": {
+                        "ObjectName": "Function'BP_ChobiCommand_ShowLetterBox_C:ExecuteUbergraph_BP_ChobiCommand_ShowLetterBox'",
+                        "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_ShowLetterBox.3"
+                      },
+                      "Property": {
+                        "Type": "ObjectProperty",
+                        "Name": "CallFunc_Array_Get_Item",
+                        "ElementSize": 8,
+                        "PropertyFlags": "InstancedReference",
+                        "PropertyClass": {
+                          "ObjectName": "WidgetBlueprintGeneratedClass'WB_SharedDialogue_C'",
+                          "ObjectPath": "/Game/Bacchus/Art/UI/Common/WB_SharedDialogue.14"
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "Token": "EX_Context",
+              "ObjectExpression": {
+                "Token": "EX_LocalVariable",
+                "Variable": {
+                  "Owner": {
+                    "ObjectName": "Function'BP_ChobiCommand_ShowLetterBox_C:ExecuteUbergraph_BP_ChobiCommand_ShowLetterBox'",
+                    "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_ShowLetterBox.3"
+                  },
+                  "Property": {
+                    "Type": "ObjectProperty",
+                    "Name": "CallFunc_Array_Get_Item",
+                    "ElementSize": 8,
+                    "PropertyFlags": "InstancedReference",
+                    "PropertyClass": {
+                      "ObjectName": "WidgetBlueprintGeneratedClass'WB_SharedDialogue_C'",
+                      "ObjectPath": "/Game/Bacchus/Art/UI/Common/WB_SharedDialogue.14"
+                    }
+                  }
+                }
+              },
+              "Offset": 14,
+              "RValuePointer": null,
+              "ContextExpression": {
+                "Token": "EX_LocalVirtualFunction",
+                "Function": "ShowLetterBox",
+                "Parameters": []
+              }
+            },
+            {
+              "Token": "EX_PopExecutionFlow"
+            },
+            {
+              "Token": "EX_FinalFunction",
+              "Function": {
+                "ObjectName": "Class'CBS_Command:Execute'",
+                "ObjectPath": "/Script/ChobiScript"
+              },
+              "Parameters": []
+            },
+            {
+              "Token": "EX_PushExecutionFlow",
+              "PushingAddress": 251,
+              "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_ShowLetterBox.ExecuteUbergraph_BP_ChobiCommand_ShowLetterBox[251]"
+            },
+            {
+              "Token": "EX_Jump",
+              "CodeOffset": 15,
+              "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_ShowLetterBox.ExecuteUbergraph_BP_ChobiCommand_ShowLetterBox[15]"
+            },
+            {
+              "Token": "EX_FinalFunction",
+              "Function": {
+                "ObjectName": "Class'CBS_Command:FinishExecute'",
+                "ObjectPath": "/Script/ChobiScript"
+              },
+              "Parameters": []
+            },
+            {
+              "Token": "EX_PopExecutionFlow"
+            },
+            {
+              "Token": "EX_Jump",
+              "CodeOffset": 231,
+              "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_ShowLetterBox.ExecuteUbergraph_BP_ChobiCommand_ShowLetterBox[231]"
+            },
+            {
+              "Token": "EX_Return",
+              "Expression": {
+                "Token": "EX_Nothing"
+              }
+            },
+            {
+              "Token": "EX_EndOfScript"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/EventScript/Command/BP_ChobiCommand_ShowSelectGlassGuide.uasset",
+      "exports": [
+        {
+          "index": 0,
+          "name": "BP_ChobiCommand_ShowSelectGlassGuide_C",
+          "type": "BlueprintGeneratedClass",
+          "class": "BlueprintGeneratedClass",
+          "properties": [
+            {
+              "name": "UberGraphFunction",
+              "tag_type": "ObjectProperty",
+              "value": "Function'/Game/Bacchus/EventScript/Command/BP_ChobiCommand_ShowSelectGlassGuide.BP_ChobiCommand_ShowSelectGlassGuide_C:ExecuteUbergraph_BP_ChobiCommand_ShowSelectGlassGuide'"
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "name": "Default__BP_ChobiCommand_ShowSelectGlassGuide_C",
+          "type": "BP_ChobiCommand_ShowSelectGlassGuide_C",
+          "class": "BP_ChobiCommand_ShowSelectGlassGuide_C",
+          "properties": [
+            {
+              "name": "UberGraphFrame",
+              "tag_type": "StructProperty",
+              "value": "CUE4Parse.UE4.Assets.Objects.FStructFallback (FStructFallback)"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "name": "Execute",
+          "type": "Function",
+          "class": "Function",
+          "properties": [],
+          "function_fields": {
+            "UFunction.EventGraphCallOffset": "0",
+            "UFunction.EventGraphFunction": "0",
+            "UFunction.FunctionFlags": "FUNC_Event, FUNC_Public, FUNC_BlueprintEvent",
+            "UObject.Outer": "BlueprintGeneratedClass'/Game/Bacchus/EventScript/Command/BP_ChobiCommand_ShowSelectGlassGuide.BP_ChobiCommand_ShowSelectGlassGuide_C'",
+            "UStruct.ChildProperties": {
+              "count": 0,
+              "items": []
+            },
+            "UStruct.Children": {
+              "count": 0,
+              "items": []
+            },
+            "UStruct.SuperStruct": "Class'/Script/ChobiScript.CBS_Command:Execute'"
+          },
+          "bytecode_count": 3,
+          "bytecode": [
+            {
+              "Token": "EX_LocalFinalFunction",
+              "Function": {
+                "ObjectName": "Function'BP_ChobiCommand_ShowSelectGlassGuide_C:ExecuteUbergraph_BP_ChobiCommand_ShowSelectGlassGuide'",
+                "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_ShowSelectGlassGuide.3"
+              },
+              "Parameters": [
+                {
+                  "Token": "EX_IntConst",
+                  "Value": 301
+                }
+              ],
+              "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_ShowSelectGlassGuide.ExecuteUbergraph_BP_ChobiCommand_ShowSelectGlassGuide[301]"
+            },
+            {
+              "Token": "EX_Return",
+              "Expression": {
+                "Token": "EX_Nothing"
+              }
+            },
+            {
+              "Token": "EX_EndOfScript"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "name": "ExecuteUbergraph_BP_ChobiCommand_ShowSelectGlassGuide",
+          "type": "Function",
+          "class": "Function",
+          "properties": [],
+          "function_fields": {
+            "UFunction.EventGraphCallOffset": "0",
+            "UFunction.EventGraphFunction": "0",
+            "UFunction.FunctionFlags": "FUNC_Final, FUNC_UbergraphFunction, FUNC_HasDefaults",
+            "UObject.Outer": "BlueprintGeneratedClass'/Game/Bacchus/EventScript/Command/BP_ChobiCommand_ShowSelectGlassGuide.BP_ChobiCommand_ShowSelectGlassGuide_C'",
+            "UStruct.ChildProperties": {
+              "count": 4,
+              "items": [
+                "EntryPoint",
+                "CallFunc_GetAllWidgetsOfClass_FoundWidgets",
+                "CallFunc_Array_Get_Item",
+                "CallFunc_Array_IsNotEmpty_ReturnValue"
+              ]
+            },
+            "UStruct.Children": {
+              "count": 0,
+              "items": []
+            },
+            "UStruct.SuperStruct": "0"
+          },
+          "bytecode_count": 17,
+          "bytecode": [
+            {
+              "Token": "EX_ComputedJump",
+              "CodeOffsetExpression": {
+                "Token": "EX_LocalVariable",
+                "Variable": {
+                  "Owner": {
+                    "ObjectName": "Function'BP_ChobiCommand_ShowSelectGlassGuide_C:ExecuteUbergraph_BP_ChobiCommand_ShowSelectGlassGuide'",
+                    "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_ShowSelectGlassGuide.3"
+                  },
+                  "Property": {
+                    "Type": "IntProperty",
+                    "Name": "EntryPoint",
+                    "ElementSize": 4,
+                    "PropertyFlags": "BlueprintVisible | BlueprintReadOnly | Parm"
+                  }
+                }
+              }
+            },
+            {
+              "Token": "EX_FinalFunction",
+              "Function": {
+                "ObjectName": "Class'CBS_Command:FinishExecute'",
+                "ObjectPath": "/Script/ChobiScript"
+              },
+              "Parameters": []
+            },
+            {
+              "Token": "EX_Jump",
+              "CodeOffset": 306,
+              "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_ShowSelectGlassGuide.ExecuteUbergraph_BP_ChobiCommand_ShowSelectGlassGuide[306]"
+            },
+            {
+              "Token": "EX_SetArray",
+              "AssigningProperty": {
+                "Token": "EX_LocalVariable",
+                "Variable": {
+                  "Owner": {
+                    "ObjectName": "Function'BP_ChobiCommand_ShowSelectGlassGuide_C:ExecuteUbergraph_BP_ChobiCommand_ShowSelectGlassGuide'",
+                    "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_ShowSelectGlassGuide.3"
+                  },
+                  "Property": {
+                    "Type": "ArrayProperty",
+                    "Name": "CallFunc_GetAllWidgetsOfClass_FoundWidgets",
+                    "ElementSize": 16,
+                    "PropertyFlags": "ReferenceParm | ContainsInstancedReference",
+                    "Inner": {
+                      "Type": "ObjectProperty",
+                      "Name": "CallFunc_GetAllWidgetsOfClass_FoundWidgets",
+                      "ElementSize": 8,
+                      "PropertyFlags": "InstancedReference",
+                      "PropertyClass": {
+                        "ObjectName": "WidgetBlueprintGeneratedClass'WB_MainGame_C'",
+                        "ObjectPath": "/Game/Bacchus/Art/UI/MainGame/WB_MainGame.22"
+                      }
+                    }
+                  }
+                }
+              },
+              "Elements": []
+            },
+            {
+              "Token": "EX_Context",
+              "ObjectExpression": {
+                "Token": "EX_ObjectConst",
+                "Value": {
+                  "ObjectName": "Class'Default__WidgetBlueprintLibrary'",
+                  "ObjectPath": "/Script/UMG"
+                }
+              },
+              "Offset": 30,
+              "RValuePointer": null,
+              "ContextExpression": {
+                "Token": "EX_FinalFunction",
+                "Function": {
+                  "ObjectName": "Class'WidgetBlueprintLibrary:GetAllWidgetsOfClass'",
+                  "ObjectPath": "/Script/UMG"
+                },
+                "Parameters": [
+                  {
+                    "Token": "EX_Self"
+                  },
+                  {
+                    "Token": "EX_LocalVariable",
+                    "Variable": {
+                      "Owner": {
+                        "ObjectName": "Function'BP_ChobiCommand_ShowSelectGlassGuide_C:ExecuteUbergraph_BP_ChobiCommand_ShowSelectGlassGuide'",
+                        "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_ShowSelectGlassGuide.3"
+                      },
+                      "Property": {
+                        "Type": "ArrayProperty",
+                        "Name": "CallFunc_GetAllWidgetsOfClass_FoundWidgets",
+                        "ElementSize": 16,
+                        "PropertyFlags": "ReferenceParm | ContainsInstancedReference",
+                        "Inner": {
+                          "Type": "ObjectProperty",
+                          "Name": "CallFunc_GetAllWidgetsOfClass_FoundWidgets",
+                          "ElementSize": 8,
+                          "PropertyFlags": "InstancedReference",
+                          "PropertyClass": {
+                            "ObjectName": "WidgetBlueprintGeneratedClass'WB_MainGame_C'",
+                            "ObjectPath": "/Game/Bacchus/Art/UI/MainGame/WB_MainGame.22"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "Token": "EX_ObjectConst",
+                    "Value": {
+                      "ObjectName": "WidgetBlueprintGeneratedClass'WB_MainGame_C'",
+                      "ObjectPath": "/Game/Bacchus/Art/UI/MainGame/WB_MainGame.22"
+                    }
+                  },
+                  {
+                    "Token": "EX_True"
+                  }
+                ]
+              }
+            },
+            {
+              "Token": "EX_LetBool",
+              "Variable": {
+                "Token": "EX_LocalVariable",
+                "Variable": {
+                  "Owner": {
+                    "ObjectName": "Function'BP_ChobiCommand_ShowSelectGlassGuide_C:ExecuteUbergraph_BP_ChobiCommand_ShowSelectGlassGuide'",
+                    "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_ShowSelectGlassGuide.3"
+                  },
+                  "Property": {
+                    "Type": "BoolProperty",
+                    "Name": "CallFunc_Array_IsNotEmpty_ReturnValue",
+                    "ElementSize": 1,
+                    "FieldSize": 1,
+                    "ByteOffset": 0,
+                    "ByteMask": 1,
+                    "FieldMask": 255,
+                    "BoolSize": 1,
+                    "bIsNativeBool": true
+                  }
+                }
+              },
+              "Expression": {
+                "Token": "EX_Context",
+                "ObjectExpression": {
+                  "Token": "EX_ObjectConst",
+                  "Value": {
+                    "ObjectName": "Class'Default__KismetArrayLibrary'",
+                    "ObjectPath": "/Script/Engine"
+                  }
+                },
+                "Offset": 19,
+                "RValuePointer": {
+                  "Owner": {
+                    "ObjectName": "Function'BP_ChobiCommand_ShowSelectGlassGuide_C:ExecuteUbergraph_BP_ChobiCommand_ShowSelectGlassGuide'",
+                    "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_ShowSelectGlassGuide.3"
+                  },
+                  "Property": {
+                    "Type": "BoolProperty",
+                    "Name": "CallFunc_Array_IsNotEmpty_ReturnValue",
+                    "ElementSize": 1,
+                    "FieldSize": 1,
+                    "ByteOffset": 0,
+                    "ByteMask": 1,
+                    "FieldMask": 255,
+                    "BoolSize": 1,
+                    "bIsNativeBool": true
+                  }
+                },
+                "ContextExpression": {
+                  "Token": "EX_FinalFunction",
+                  "Function": {
+                    "ObjectName": "Class'KismetArrayLibrary:Array_IsNotEmpty'",
+                    "ObjectPath": "/Script/Engine"
+                  },
+                  "Parameters": [
+                    {
+                      "Token": "EX_LocalVariable",
+                      "Variable": {
+                        "Owner": {
+                          "ObjectName": "Function'BP_ChobiCommand_ShowSelectGlassGuide_C:ExecuteUbergraph_BP_ChobiCommand_ShowSelectGlassGuide'",
+                          "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_ShowSelectGlassGuide.3"
+                        },
+                        "Property": {
+                          "Type": "ArrayProperty",
+                          "Name": "CallFunc_GetAllWidgetsOfClass_FoundWidgets",
+                          "ElementSize": 16,
+                          "PropertyFlags": "ReferenceParm | ContainsInstancedReference",
+                          "Inner": {
+                            "Type": "ObjectProperty",
+                            "Name": "CallFunc_GetAllWidgetsOfClass_FoundWidgets",
+                            "ElementSize": 8,
+                            "PropertyFlags": "InstancedReference",
+                            "PropertyClass": {
+                              "ObjectName": "WidgetBlueprintGeneratedClass'WB_MainGame_C'",
+                              "ObjectPath": "/Game/Bacchus/Art/UI/MainGame/WB_MainGame.22"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "Token": "EX_JumpIfNot",
+              "CodeOffset": 271,
+              "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_ShowSelectGlassGuide.ExecuteUbergraph_BP_ChobiCommand_ShowSelectGlassGuide[271]",
+              "BooleanExpression": {
+                "Token": "EX_LocalVariable",
+                "Variable": {
+                  "Owner": {
+                    "ObjectName": "Function'BP_ChobiCommand_ShowSelectGlassGuide_C:ExecuteUbergraph_BP_ChobiCommand_ShowSelectGlassGuide'",
+                    "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_ShowSelectGlassGuide.3"
+                  },
+                  "Property": {
+                    "Type": "BoolProperty",
+                    "Name": "CallFunc_Array_IsNotEmpty_ReturnValue",
+                    "ElementSize": 1,
+                    "FieldSize": 1,
+                    "ByteOffset": 0,
+                    "ByteMask": 1,
+                    "FieldMask": 255,
+                    "BoolSize": 1,
+                    "bIsNativeBool": true
+                  }
+                }
+              }
+            },
+            {
+              "Token": "EX_Context",
+              "ObjectExpression": {
+                "Token": "EX_ObjectConst",
+                "Value": {
+                  "ObjectName": "Class'Default__KismetArrayLibrary'",
+                  "ObjectPath": "/Script/Engine"
+                }
+              },
+              "Offset": 33,
+              "RValuePointer": null,
+              "ContextExpression": {
+                "Token": "EX_FinalFunction",
+                "Function": {
+                  "ObjectName": "Class'KismetArrayLibrary:Array_Get'",
+                  "ObjectPath": "/Script/Engine"
+                },
+                "Parameters": [
+                  {
+                    "Token": "EX_LocalVariable",
+                    "Variable": {
+                      "Owner": {
+                        "ObjectName": "Function'BP_ChobiCommand_ShowSelectGlassGuide_C:ExecuteUbergraph_BP_ChobiCommand_ShowSelectGlassGuide'",
+                        "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_ShowSelectGlassGuide.3"
+                      },
+                      "Property": {
+                        "Type": "ArrayProperty",
+                        "Name": "CallFunc_GetAllWidgetsOfClass_FoundWidgets",
+                        "ElementSize": 16,
+                        "PropertyFlags": "ReferenceParm | ContainsInstancedReference",
+                        "Inner": {
+                          "Type": "ObjectProperty",
+                          "Name": "CallFunc_GetAllWidgetsOfClass_FoundWidgets",
+                          "ElementSize": 8,
+                          "PropertyFlags": "InstancedReference",
+                          "PropertyClass": {
+                            "ObjectName": "WidgetBlueprintGeneratedClass'WB_MainGame_C'",
+                            "ObjectPath": "/Game/Bacchus/Art/UI/MainGame/WB_MainGame.22"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "Token": "EX_IntConst",
+                    "Value": 0
+                  },
+                  {
+                    "Token": "EX_LocalVariable",
+                    "Variable": {
+                      "Owner": {
+                        "ObjectName": "Function'BP_ChobiCommand_ShowSelectGlassGuide_C:ExecuteUbergraph_BP_ChobiCommand_ShowSelectGlassGuide'",
+                        "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_ShowSelectGlassGuide.3"
+                      },
+                      "Property": {
+                        "Type": "ObjectProperty",
+                        "Name": "CallFunc_Array_Get_Item",
+                        "ElementSize": 8,
+                        "PropertyFlags": "InstancedReference",
+                        "PropertyClass": {
+                          "ObjectName": "WidgetBlueprintGeneratedClass'WB_MainGame_C'",
+                          "ObjectPath": "/Game/Bacchus/Art/UI/MainGame/WB_MainGame.22"
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "Token": "EX_Context",
+              "ObjectExpression": {
+                "Token": "EX_Context",
+                "ObjectExpression": {
+                  "Token": "EX_LocalVariable",
+                  "Variable": {
+                    "Owner": {
+                      "ObjectName": "Function'BP_ChobiCommand_ShowSelectGlassGuide_C:ExecuteUbergraph_BP_ChobiCommand_ShowSelectGlassGuide'",
+                      "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_ShowSelectGlassGuide.3"
+                    },
+                    "Property": {
+                      "Type": "ObjectProperty",
+                      "Name": "CallFunc_Array_Get_Item",
+                      "ElementSize": 8,
+                      "PropertyFlags": "InstancedReference",
+                      "PropertyClass": {
+                        "ObjectName": "WidgetBlueprintGeneratedClass'WB_MainGame_C'",
+                        "ObjectPath": "/Game/Bacchus/Art/UI/MainGame/WB_MainGame.22"
+                      }
+                    }
+                  }
+                },
+                "Offset": 9,
+                "RValuePointer": {
+                  "Owner": {
+                    "ObjectName": "WidgetBlueprintGeneratedClass'WB_MainGame_C'",
+                    "ObjectPath": "/Game/Bacchus/Art/UI/MainGame/WB_MainGame.22"
+                  },
+                  "Property": {
+                    "Type": "ObjectProperty",
+                    "Name": "SelectGlassGuide",
+                    "ElementSize": 8,
+                    "PropertyFlags": "BlueprintVisible | ExportObject | BlueprintReadOnly | DisableEditOnInstance | InstancedReference | RepSkip | PersistentInstance",
+                    "PropertyClass": {
+                      "ObjectName": "WidgetBlueprintGeneratedClass'WB_MainGame_SelectGlassGuide_C'",
+                      "ObjectPath": "/Game/Bacchus/Art/UI/MainGame/SelectGlass/WB_MainGame_SelectGlassGuide.23"
+                    }
+                  }
+                },
+                "ContextExpression": {
+                  "Token": "EX_InstanceVariable",
+                  "Variable": {
+                    "Owner": {
+                      "ObjectName": "WidgetBlueprintGeneratedClass'WB_MainGame_C'",
+                      "ObjectPath": "/Game/Bacchus/Art/UI/MainGame/WB_MainGame.22"
+                    },
+                    "Property": {
+                      "Type": "ObjectProperty",
+                      "Name": "SelectGlassGuide",
+                      "ElementSize": 8,
+                      "PropertyFlags": "BlueprintVisible | ExportObject | BlueprintReadOnly | DisableEditOnInstance | InstancedReference | RepSkip | PersistentInstance",
+                      "PropertyClass": {
+                        "ObjectName": "WidgetBlueprintGeneratedClass'WB_MainGame_SelectGlassGuide_C'",
+                        "ObjectPath": "/Game/Bacchus/Art/UI/MainGame/SelectGlass/WB_MainGame_SelectGlassGuide.23"
+                      }
+                    }
+                  }
+                }
+              },
+              "Offset": 14,
+              "RValuePointer": null,
+              "ContextExpression": {
+                "Token": "EX_LocalVirtualFunction",
+                "Function": "StartIn",
+                "Parameters": []
+              }
+            },
+            {
+              "Token": "EX_Jump",
+              "CodeOffset": 10,
+              "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_ShowSelectGlassGuide.ExecuteUbergraph_BP_ChobiCommand_ShowSelectGlassGuide[10]"
+            },
+            {
+              "Token": "EX_FinalFunction",
+              "Function": {
+                "ObjectName": "Class'CBS_Command:FinishExecute'",
+                "ObjectPath": "/Script/ChobiScript"
+              },
+              "Parameters": []
+            },
+            {
+              "Token": "EX_Jump",
+              "CodeOffset": 306,
+              "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_ShowSelectGlassGuide.ExecuteUbergraph_BP_ChobiCommand_ShowSelectGlassGuide[306]"
+            },
+            {
+              "Token": "EX_FinalFunction",
+              "Function": {
+                "ObjectName": "Class'CBS_Command:Execute'",
+                "ObjectPath": "/Script/ChobiScript"
+              },
+              "Parameters": []
+            },
+            {
+              "Token": "EX_Jump",
+              "CodeOffset": 25,
+              "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_ShowSelectGlassGuide.ExecuteUbergraph_BP_ChobiCommand_ShowSelectGlassGuide[25]"
+            },
+            {
+              "Token": "EX_Jump",
+              "CodeOffset": 286,
+              "ObjectPath": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_ShowSelectGlassGuide.ExecuteUbergraph_BP_ChobiCommand_ShowSelectGlassGuide[286]"
+            },
+            {
+              "Token": "EX_Return",
+              "Expression": {
+                "Token": "EX_Nothing"
+              }
+            },
+            {
+              "Token": "EX_EndOfScript"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

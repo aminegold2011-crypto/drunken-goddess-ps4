@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Reflection;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
@@ -66,6 +67,7 @@ internal static class Program
         string mappingsPath = null;
         string gameName = DefaultGame;
         string onlyAsset = null;
+        string bpOutPath = null;
 
         for (int i = 0; i < args.Length; i++)
         {
@@ -81,6 +83,7 @@ internal static class Program
                 case "--mappings": mappingsPath = Path.GetFullPath(Next()); break;
                 case "--game": gameName = Next(); break;
                 case "--asset": onlyAsset = Next(); break;
+                case "--bp-out": bpOutPath = Path.GetFullPath(Next()); break;
                 default:
                     Console.Error.WriteLine($"Unknown argument: {a}");
                     PrintUsage();
@@ -182,6 +185,11 @@ internal static class Program
         {
             string rel = RelPath(key);
             relToKey.TryAdd(rel, key);
+        }
+
+        if (bpOutPath != null)
+        {
+            DumpBpCommandBytecode(provider, bpOutPath, game, mappingSource, mappingSha);
         }
 
         var classSchemas = new SortedDictionary<string, Dictionary<string, object>>(StringComparer.Ordinal);
@@ -689,9 +697,147 @@ internal static class Program
         return Convert.ToHexString(sha.ComputeHash(data)).ToLowerInvariant();
     }
 
+    // Optional probe (--bp-out): dumps the 6 cooked EventScript/Command/BP_ChobiCommand_*
+    // BlueprintGeneratedClass packages, including each UFunction's K2 script bytecode.
+    // These packages carry the four unmapped BP_ChobiCommand_*_C command classes
+    // instantiated by the 126 scripts plus the unused Hide/ShowLetterBox commands.
+    private static void DumpBpCommandBytecode(
+        DefaultFileProvider provider,
+        string outputPath,
+        EGame game,
+        string mappingSource,
+        string mappingSha)
+    {
+        const string filter = "EventScript/Command/BP_ChobiCommand_";
+        var keys = provider.Files.Keys
+            .Where(k => k.Contains(filter, StringComparison.OrdinalIgnoreCase)
+                        && k.EndsWith(".uasset", StringComparison.OrdinalIgnoreCase))
+            .OrderBy(k => k, StringComparer.Ordinal)
+            .ToList();
+        var packages = new List<Dictionary<string, object>>();
+        int functionCount = 0;
+        int bytecodeCount = 0;
+        foreach (var key in keys)
+        {
+            var pkg = provider.LoadPackage(key);
+            var exportsOut = new List<Dictionary<string, object>>();
+            int exportIndex = 0;
+            foreach (var e in pkg.GetExports())
+            {
+                var ed = new Dictionary<string, object>
+                {
+                    ["index"] = exportIndex,
+                    ["name"] = e.Name,
+                    ["type"] = e.ExportType,
+                    ["class"] = e.Class?.Name.Text,
+                };
+                var props = new List<Dictionary<string, object>>();
+                foreach (var p in e.Properties)
+                {
+                    props.Add(new Dictionary<string, object>
+                    {
+                        ["name"] = p.Name.Text,
+                        ["tag_type"] = p.Tag?.GetType().Name,
+                        ["value"] = SafeString(p.Tag?.GenericValue),
+                    });
+                }
+                ed["properties"] = props;
+                if (e is UFunction f)
+                {
+                    functionCount++;
+                    ed["function_fields"] = FunctionFields(f);
+                    var bytecodeJson = Newtonsoft.Json.JsonConvert.SerializeObject(f.ScriptBytecode);
+                    using var parsed = JsonDocument.Parse(bytecodeJson);
+                    ed["bytecode_count"] = f.ScriptBytecode?.Length ?? 0;
+                    ed["bytecode"] = parsed.RootElement.Clone();
+                    bytecodeCount += f.ScriptBytecode?.Length ?? 0;
+                }
+                exportsOut.Add(ed);
+                exportIndex++;
+            }
+            packages.Add(new Dictionary<string, object>
+            {
+                ["file"] = key,
+                ["exports"] = exportsOut,
+            });
+        }
+        var doc = new Dictionary<string, object>
+        {
+            ["schema"] = "dgps4.bp_command_bytecode/1",
+            ["tool"] = "tools/ue5/event_schema_dump --bp-out",
+            ["cue4parse_version"] = Cue4ParseVersion,
+            ["egame"] = game.ToString(),
+            ["mapping_source"] = mappingSource,
+            ["usmap_sha256"] = mappingSha,
+            ["filter"] = filter,
+            ["package_count"] = packages.Count,
+            ["function_count"] = functionCount,
+            ["bytecode_expression_count"] = bytecodeCount,
+            ["packages"] = packages,
+        };
+        // Normalize to LF so the committed derived JSON has the same bytes on every platform.
+        var json = JsonSerializer.Serialize(doc, JsonOpts).Replace("\r\n", "\n");
+        var outDir = Path.GetDirectoryName(outputPath);
+        if (!string.IsNullOrEmpty(outDir)) Directory.CreateDirectory(outDir);
+        File.WriteAllText(outputPath, json, new UTF8Encoding(false));
+        Console.WriteLine($"[bp] packages={packages.Count} functions={functionCount} bytecode_exprs={bytecodeCount} wrote {outputPath} ({json.Length} chars, sha256={Sha256Hex(Encoding.UTF8.GetBytes(json))})");
+    }
+
+    private static readonly HashSet<string> BpFunctionFieldAllowlist = new(StringComparer.Ordinal)
+    {
+        "UFunction.FunctionFlags",
+        "UFunction.EventGraphFunction",
+        "UFunction.EventGraphCallOffset",
+        "UStruct.SuperStruct",
+        "UStruct.Children",
+        "UStruct.ChildProperties",
+        "UObject.Outer",
+    };
+
+    private static Dictionary<string, object> FunctionFields(UFunction f)
+    {
+        var fields = new SortedDictionary<string, object>(StringComparer.Ordinal);
+        Type bt = f.GetType();
+        while (bt != null && bt != typeof(object))
+        {
+            foreach (var fi in bt.GetFields(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.DeclaredOnly)
+                                   .OrderBy(x => x.Name, StringComparer.Ordinal))
+            {
+                string key = bt.Name + "." + fi.Name;
+                if (!BpFunctionFieldAllowlist.Contains(key)) continue;
+                object v;
+                try { v = fi.GetValue(f); } catch (Exception ex) { v = "ERR:" + ex.Message; }
+                var summarized = SafeString(v);
+                if (summarized != null) fields[key] = summarized;
+            }
+            bt = bt.BaseType;
+        }
+        return new Dictionary<string, object>(fields);
+    }
+
+    private static object SafeString(object v)
+    {
+        if (v == null) return null;
+        if (v is string s) return s;
+        if (v is byte[] b) return new Dictionary<string, object> { ["bytes"] = b.Length, ["hex"] = Convert.ToHexString(b) };
+        if (v is System.Collections.IEnumerable en)
+        {
+            var items = new List<object>();
+            foreach (var x in en)
+            {
+                items.Add(x is byte bx ? (object)bx : SafeString(x));
+                if (items.Count >= 32) break;
+            }
+            return new Dictionary<string, object> { ["count"] = items.Count, ["items"] = items };
+        }
+        var vt = v.GetType();
+        if (vt.IsPrimitive || v is decimal || vt.IsEnum) return v.ToString();
+        return v.ToString();
+    }
+
     private static void PrintUsage()
     {
-        Console.WriteLine("Usage: EventSchemaDump [--paks <dir>] [--inventory <event_scripts.json>] [--out <json>] [--schema-out <json>] [--exe <shipping.exe>] [--mappings <file.usmap>] [--game <EGame>] [--asset <substring>]");
+        Console.WriteLine("Usage: EventSchemaDump [--paks <dir>] [--inventory <event_scripts.json>] [--out <json>] [--schema-out <json>] [--exe <shipping.exe>] [--mappings <file.usmap>] [--game <EGame>] [--asset <substring>] [--bp-out <bp_bytecode.json>]");
     }
 
     private sealed class CollectSink : ILogEventSink
