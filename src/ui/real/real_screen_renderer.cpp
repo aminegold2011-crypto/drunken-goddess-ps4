@@ -525,7 +525,7 @@ private:
                          const WidgetNode* button_ctx, bool button_active)
     {
         (void)idx;
-        // UMG's class-default TextBlock placeholder ("Text Block", key
+        // UMG's class-default TextBlock text ("Text Block", key
         // TextBlockDefaultValue, namespace UMG) is not authored widget text:
         // custom TextBlock-derived classes (BCS_ButtonGuideGlyph, dynamic
         // labels, ...) receive their real text from game code at runtime.

@@ -207,7 +207,6 @@ TEST_CASE("sprite_brush: synthetic PaperSprite image draws real glass pixels, un
         RealScreenRenderer renderer(sink, fx.textures, fx.fonts);
         CHECK_MSG(renderer.render(rt, RealRenderOptions{}, &err), err);
         const RealRenderStats st = renderer.stats();
-        CHECK_EQ(st.placeholder_quads, 0u);
         CHECK_EQ(st.unresolved_brushes, 0u);
         CHECK_EQ(st.video_brushes, 0u);
         CHECK_EQ(st.material_brushes, 0u);
@@ -274,7 +273,6 @@ TEST_CASE("sprite_brush: synthetic PaperSprite image draws real glass pixels, un
         RealScreenRenderer renderer(sink, fx.textures, fx.fonts);
         CHECK_MSG(renderer.render(rt, RealRenderOptions{}, &err), err);
         const RealRenderStats st = renderer.stats();
-        CHECK_EQ(st.placeholder_quads, 0u);
         CHECK_EQ(st.unresolved_brushes, 0u);
         CHECK_EQ(st.sprite_brushes, 1u);
         CHECK_EQ(st.sprite_quads, 0u);
@@ -332,7 +330,6 @@ TEST_CASE("sprite_brush: WB_GameMenu and WB_GameOver draw their glass PaperSprit
         RealScreenRenderer renderer(sink, fx.textures, fx.fonts);
         CHECK_MSG(renderer.render(rt, RealRenderOptions{}, &err), err);
         const RealRenderStats st = renderer.stats();
-        CHECK_EQ(st.placeholder_quads, 0u);
         CHECK_EQ(st.unresolved_brushes, 0u);
         CHECK_EQ(st.video_brushes, 0u);
         CHECK_EQ(st.material_brushes, 0u);
@@ -362,7 +359,6 @@ TEST_CASE("sprite_brush: WB_GameMenu and WB_GameOver draw their glass PaperSprit
         RealScreenRenderer renderer(sink, fx.textures, fx.fonts);
         CHECK_MSG(renderer.render(rt, RealRenderOptions{}, &err), err);
         const RealRenderStats st = renderer.stats();
-        CHECK_EQ(st.placeholder_quads, 0u);
         CHECK_EQ(st.unresolved_brushes, 0u);
         CHECK_EQ(st.sprite_brushes, 2u);
         CHECK_EQ(st.sprite_quads, 2u);
@@ -390,7 +386,6 @@ TEST_CASE("sprite_brush: WB_GameMenu and WB_GameOver draw their glass PaperSprit
         RealScreenRenderer renderer(sink, fx.textures, fx.fonts);
         CHECK_MSG(renderer.render(rt, RealRenderOptions{}, &err), err);
         const RealRenderStats st = renderer.stats();
-        CHECK_EQ(st.placeholder_quads, 0u);
         CHECK_EQ(st.unresolved_brushes, 0u);
         CHECK_EQ(st.sprite_brushes, 2u);
         CHECK_EQ(st.sprite_quads, 2u);

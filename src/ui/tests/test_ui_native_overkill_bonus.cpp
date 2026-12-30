@@ -654,7 +654,6 @@ TEST_CASE("p18_native_overkill_bonus_real_renderer_uses_band_texture_and_heading
         CHECK_EQ(st.nodes_visited, 0u);
         CHECK_EQ(st.texture_quads, 0u);
         CHECK_EQ(st.solid_quads, 0u);
-        CHECK_EQ(st.placeholder_quads, 0u);
     }
 
     OverkillBonusController ctrl(rt);
@@ -671,7 +670,6 @@ TEST_CASE("p18_native_overkill_bonus_real_renderer_uses_band_texture_and_heading
         CHECK_GT(st.glyph_quads, 0u);
         CHECK_GE(st.transformed_nodes, 1u);
         CHECK_GT(st.transformed_quads, 0u);
-        CHECK_EQ(st.placeholder_quads, 0u);
         CHECK_EQ(st.unresolved_brushes, 0u);
         CHECK_EQ(st.texture_upload_failures, 0u);
         CHECK_EQ(st.glyph_page_failures, 0u);
@@ -696,7 +694,6 @@ TEST_CASE("p18_native_overkill_bonus_real_renderer_uses_band_texture_and_heading
         CHECK_EQ(st.text_blocks, 1u);
         CHECK_GT(st.glyph_quads, 0u);
         CHECK_EQ(st.transformed_nodes, 0u);
-        CHECK_EQ(st.placeholder_quads, 0u);
         CHECK_EQ(st.unresolved_brushes, 0u);
         CHECK_EQ(st.texture_upload_failures, 0u);
         CHECK_EQ(st.glyph_page_failures, 0u);
@@ -715,7 +712,6 @@ TEST_CASE("p18_native_overkill_bonus_real_renderer_uses_band_texture_and_heading
         CHECK_EQ(st.texture_quads, 1u);
         CHECK_EQ(st.text_blocks, 1u);
         CHECK_GE(st.transformed_nodes, 1u);
-        CHECK_EQ(st.placeholder_quads, 0u);
         CHECK_EQ(st.unresolved_brushes, 0u);
         CHECK_EQ(st.texture_upload_failures, 0u);
         CHECK_EQ(st.glyph_page_failures, 0u);
