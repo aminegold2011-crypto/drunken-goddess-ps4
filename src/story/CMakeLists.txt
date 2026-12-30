@@ -9,6 +9,7 @@ add_library(dg_story STATIC
   src/recovered_vm.cpp
   src/recovered_bcs_state_handlers.cpp
   src/recovered_cbs_control.cpp
+  src/recovered_bcs_presentation_handlers.cpp
 )
 add_library(dg::story ALIAS dg_story)
 

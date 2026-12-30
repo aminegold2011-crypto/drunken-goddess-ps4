@@ -1,0 +1,7034 @@
+{
+ "agent": 10,
+ "builder": "tools/gameplay/p17_agent10_presentation_probe.py",
+ "count": 116,
+ "handler_count": 20,
+ "oracle": "independent Python mirror of Execute semantics; canonical trace shared with test_p17_agent10_presentation.cpp",
+ "schema": "p17_agent10_presentation_vectors/v1",
+ "task": "p17",
+ "vectors": [
+  {
+   "class": "BCS_ChobiCommand_HideFrame",
+   "expect": {
+    "trace": [
+     "call 0x144cee190 [u32:0x0] -> 0x10",
+     "load64 h:0x10 +0x118 -> 0x20",
+     "load64 h:0x10 +0x118 -> 0x20",
+     "call 0x144b64f60 [local+0x48, f:h:0x20+0x1d0] -> 0x0",
+     "call 0x144d61f60 [local+0x88, local+0x48, str:0x147938fb8:\"HideFrame\"] -> 0x81",
+     "stack64 +0x60 -> 0x0",
+     "stack64 +0x88 -> 0x60",
+     "call 0x143dbe0a0 [u32:0x0] -> 0x50",
+     "weak h:0x60 h:0x50 -> true",
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x144d61d40 [h:0x30, local+0x90, str:0x147938fb8:\"HideFrame\"] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x143dbe0a0": 80,
+     "0x144cee190": 16,
+     "0x144cf5330": 0,
+     "0x144cf5500": 0,
+     "0x144d0c9b0": 81,
+     "0x144d61bc0": 1,
+     "0x144d61c90": 144,
+     "0x144d61d40": 0,
+     "0x144d61e60": 1,
+     "0x144d61ee0": 1,
+     "0x144d61f60": 129,
+     "0x144e4bb80": 0,
+     "0x144e4bd20": 0,
+     "0x144e4bd30": 0,
+     "0x144e762c0": 0,
+     "0x144e76320": 0,
+     "0x144e76380": 0,
+     "vcmd:170": 48,
+     "weak:60:50": 1,
+     "weak:60:51": 1
+    },
+    "stack32": {},
+    "stack64": {
+     "0x88": 96
+    },
+    "u32": {},
+    "u64": {
+     "10:118": 32
+    },
+    "u8": {}
+   },
+   "id": "HideFrame__lookup_null",
+   "short": "HideFrame"
+  },
+  {
+   "class": "BCS_ChobiCommand_HideFrame",
+   "expect": {
+    "trace": [
+     "call 0x144cee190 [u32:0x0] -> 0x10",
+     "load64 h:0x10 +0x118 -> 0x20",
+     "load64 h:0x10 +0x118 -> 0x20",
+     "call 0x144b64f60 [local+0x48, f:h:0x20+0x1d0] -> 0x0",
+     "call 0x144d61f60 [local+0x88, local+0x48, str:0x147938fb8:\"HideFrame\"] -> 0x81",
+     "stack64 +0x60 -> 0x0",
+     "stack64 +0x88 -> 0x60",
+     "call 0x143dbe0a0 [u32:0x0] -> 0x50",
+     "weak h:0x60 h:0x50 -> true",
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x144d61d40 [h:0x30, local+0x90, str:0x147938fb8:\"HideFrame\"] -> 0x90",
+     "call 0x144d61e60 [h:0x90, str:0x1478a7128:\"ChobiPlayOut\"] -> 0x1",
+     "call 0x144cf5330 [h:0x90] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x143dbe0a0": 80,
+     "0x144cee190": 16,
+     "0x144cf5330": 0,
+     "0x144cf5500": 0,
+     "0x144d0c9b0": 81,
+     "0x144d61bc0": 1,
+     "0x144d61c90": 144,
+     "0x144d61d40": 144,
+     "0x144d61e60": 1,
+     "0x144d61ee0": 1,
+     "0x144d61f60": 129,
+     "0x144e4bb80": 0,
+     "0x144e4bd20": 0,
+     "0x144e4bd30": 0,
+     "0x144e762c0": 0,
+     "0x144e76320": 0,
+     "0x144e76380": 0,
+     "vcmd:170": 48,
+     "weak:60:50": 1,
+     "weak:60:51": 1
+    },
+    "stack32": {},
+    "stack64": {
+     "0x88": 96
+    },
+    "u32": {},
+    "u64": {
+     "10:118": 32
+    },
+    "u8": {}
+   },
+   "id": "HideFrame__ok_playout",
+   "short": "HideFrame"
+  },
+  {
+   "class": "BCS_ChobiCommand_HideFrame",
+   "expect": {
+    "trace": [
+     "call 0x144cee190 [u32:0x0] -> 0x10",
+     "load64 h:0x10 +0x118 -> 0x20",
+     "load64 h:0x10 +0x118 -> 0x20",
+     "call 0x144b64f60 [local+0x48, f:h:0x20+0x1d0] -> 0x0",
+     "call 0x144d61f60 [local+0x88, local+0x48, str:0x147938fb8:\"HideFrame\"] -> 0x81",
+     "stack64 +0x60 -> 0x0",
+     "stack64 +0x88 -> 0x60",
+     "call 0x143dbe0a0 [u32:0x0] -> 0x50",
+     "weak h:0x60 h:0x50 -> true",
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x144d61d40 [h:0x30, local+0x90, str:0x147938fb8:\"HideFrame\"] -> 0x90",
+     "call 0x144d61e60 [h:0x90, str:0x1478a7128:\"ChobiPlayOut\"] -> 0x0",
+     "vcall h:0x90 0x2c0 [] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x143dbe0a0": 80,
+     "0x144cee190": 16,
+     "0x144cf5330": 0,
+     "0x144cf5500": 0,
+     "0x144d0c9b0": 81,
+     "0x144d61bc0": 1,
+     "0x144d61c90": 144,
+     "0x144d61d40": 144,
+     "0x144d61e60": 0,
+     "0x144d61ee0": 1,
+     "0x144d61f60": 129,
+     "0x144e4bb80": 0,
+     "0x144e4bd20": 0,
+     "0x144e4bd30": 0,
+     "0x144e762c0": 0,
+     "0x144e76320": 0,
+     "0x144e76380": 0,
+     "vcmd:170": 48,
+     "weak:60:50": 1,
+     "weak:60:51": 1
+    },
+    "stack32": {},
+    "stack64": {
+     "0x88": 96
+    },
+    "u32": {},
+    "u64": {
+     "10:118": 32
+    },
+    "u8": {}
+   },
+   "id": "HideFrame__ok_vcall",
+   "short": "HideFrame"
+  },
+  {
+   "class": "BCS_ChobiCommand_HideFrame",
+   "expect": {
+    "trace": [
+     "call 0x144cee190 [u32:0x0] -> 0x10",
+     "load64 h:0x10 +0x118 -> 0x0",
+     "call 0x1413ee610 [h:0x10] -> 0x0",
+     "load64 h:0x10 +0x118 -> 0x0",
+     "call 0x141178c10 [local+0x20] -> 0x0",
+     "call 0x144d61f60 [local+0x88, local+0x20, str:0x147938fb8:\"HideFrame\"] -> 0x81",
+     "stack64 +0x38 -> 0x44",
+     "call 0x1411c4430 [h:0x44] -> 0x0",
+     "stack64 +0x88 -> 0x60",
+     "call 0x143dbe0a0 [u32:0x0] -> 0x50",
+     "weak h:0x60 h:0x50 -> true",
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x144d61d40 [h:0x30, local+0x90, str:0x147938fb8:\"HideFrame\"] -> 0x90",
+     "call 0x144d61e60 [h:0x90, str:0x1478a7128:\"ChobiPlayOut\"] -> 0x1",
+     "call 0x144cf5330 [h:0x90] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x143dbe0a0": 80,
+     "0x144cee190": 16,
+     "0x144cf5330": 0,
+     "0x144cf5500": 0,
+     "0x144d0c9b0": 81,
+     "0x144d61bc0": 1,
+     "0x144d61c90": 144,
+     "0x144d61d40": 144,
+     "0x144d61e60": 1,
+     "0x144d61ee0": 1,
+     "0x144d61f60": 129,
+     "0x144e4bb80": 0,
+     "0x144e4bd20": 0,
+     "0x144e4bd30": 0,
+     "0x144e762c0": 0,
+     "0x144e76320": 0,
+     "0x144e76380": 0,
+     "vcmd:170": 48,
+     "weak:60:50": 1,
+     "weak:60:51": 1
+    },
+    "stack32": {},
+    "stack64": {
+     "0x38": 68,
+     "0x60": 0,
+     "0x88": 96
+    },
+    "u32": {},
+    "u64": {},
+    "u8": {}
+   },
+   "id": "HideFrame__slow",
+   "short": "HideFrame"
+  },
+  {
+   "class": "BCS_ChobiCommand_HideFrame",
+   "expect": {
+    "trace": [
+     "call 0x144cee190 [u32:0x0] -> 0x10",
+     "load64 h:0x10 +0x118 -> 0x20",
+     "load64 h:0x10 +0x118 -> 0x20",
+     "call 0x144b64f60 [local+0x48, f:h:0x20+0x1d0] -> 0x0",
+     "call 0x144d61f60 [local+0x88, local+0x48, str:0x147938fb8:\"HideFrame\"] -> 0x81",
+     "stack64 +0x60 -> 0x0",
+     "stack64 +0x88 -> 0x60",
+     "call 0x143dbe0a0 [u32:0x0] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x143dbe0a0": 0,
+     "0x144cee190": 16,
+     "0x144cf5330": 0,
+     "0x144cf5500": 0,
+     "0x144d0c9b0": 81,
+     "0x144d61bc0": 1,
+     "0x144d61c90": 144,
+     "0x144d61d40": 144,
+     "0x144d61e60": 1,
+     "0x144d61ee0": 1,
+     "0x144d61f60": 129,
+     "0x144e4bb80": 0,
+     "0x144e4bd20": 0,
+     "0x144e4bd30": 0,
+     "0x144e762c0": 0,
+     "0x144e76320": 0,
+     "0x144e76380": 0,
+     "vcmd:170": 48,
+     "weak:60:50": 1,
+     "weak:60:51": 1
+    },
+    "stack32": {},
+    "stack64": {
+     "0x88": 96
+    },
+    "u32": {},
+    "u64": {
+     "10:118": 32
+    },
+    "u8": {}
+   },
+   "id": "HideFrame__weak_fail",
+   "short": "HideFrame"
+  },
+  {
+   "class": "BCS_ChobiCommand_HideGlowImages",
+   "expect": {
+    "trace": [
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x144ce4b10 [u32:0x0] -> 0x40",
+     "call 0x144ce4b10 [u32:0x0] -> 0x40",
+     "weak h:0x40 h:0x40 -> true",
+     "call 0x142f072e0 [f:h:0x30+0x9e8, h:0x40] -> 0x70",
+     "call 0x144d56750 [cmd] -> 0x0",
+     "call 0x144d5c910 [h:0x70, f32:0x00000000] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x142f072e0": 112,
+     "0x144ce4b10": 64,
+     "0x144d56750": 0,
+     "0x144d5c910": 0,
+     "0x144d5c920": 0,
+     "0x144d5c930": 0,
+     "0x144d5c940": 0,
+     "0x144d5c9e0": 0,
+     "0x144d5dd20": 0,
+     "0x144d5dd50": 0,
+     "vcmd:170": 48,
+     "weak:40:40": 1
+    },
+    "stack32": {},
+    "stack64": {},
+    "u32": {},
+    "u64": {},
+    "u8": {}
+   },
+   "id": "HideGlowImages__ok",
+   "short": "HideGlowImages"
+  },
+  {
+   "class": "BCS_ChobiCommand_HideGlowImages",
+   "expect": {
+    "trace": [
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x144ce4b10 [u32:0x0] -> 0x40",
+     "call 0x144ce4b10 [u32:0x0] -> 0x40",
+     "weak h:0x40 h:0x40 -> true",
+     "call 0x142f072e0 [f:h:0x30+0x9e8, h:0x40] -> 0x70",
+     "call 0x144d56750 [cmd] -> 0x1",
+     "call 0x144d5c910 [h:0x70, f32:0x00000000] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x142f072e0": 112,
+     "0x144ce4b10": 64,
+     "0x144d56750": 1,
+     "0x144d5c910": 0,
+     "0x144d5c920": 0,
+     "0x144d5c930": 0,
+     "0x144d5c940": 0,
+     "0x144d5c9e0": 0,
+     "0x144d5dd20": 0,
+     "0x144d5dd50": 0,
+     "vcmd:170": 48,
+     "weak:40:40": 1
+    },
+    "stack32": {},
+    "stack64": {},
+    "u32": {},
+    "u64": {},
+    "u8": {}
+   },
+   "id": "HideGlowImages__wait_true",
+   "short": "HideGlowImages"
+  },
+  {
+   "class": "BCS_ChobiCommand_HideInputGuide",
+   "expect": {
+    "trace": [
+     "call 0x144cee190 [u32:0x0] -> 0x10",
+     "load64 h:0x10 +0x118 -> 0x20",
+     "load64 h:0x10 +0x118 -> 0x20",
+     "call 0x144b64f60 [local+0x48, f:h:0x20+0x1f8] -> 0x0",
+     "call 0x144d61f60 [local+0x88, local+0x48, str:0x147938fd0:\"HideInputGuide\"] -> 0x81",
+     "stack64 +0x60 -> 0x0",
+     "stack64 +0x88 -> 0x60",
+     "call 0x143dbe0a0 [u32:0x0] -> 0x50",
+     "weak h:0x60 h:0x50 -> true",
+     "stack64 +0x88 -> 0x60",
+     "call 0x143dbe0a0 [u32:0x0] -> 0x50",
+     "weak h:0x60 h:0x50 -> true",
+     "call 0x144d0c9b0 [u32:0x0] -> 0x51",
+     "weak h:0x60 h:0x51 -> true",
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x144d61d40 [h:0x30, local+0x90, str:0x147938fd0:\"HideInputGuide\"] -> 0x90",
+     "call 0x144e4bb80 [h:0x90] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x143dbe0a0": 80,
+     "0x144cee190": 16,
+     "0x144cf5330": 0,
+     "0x144cf5500": 0,
+     "0x144d0c9b0": 81,
+     "0x144d61bc0": 1,
+     "0x144d61c90": 144,
+     "0x144d61d40": 144,
+     "0x144d61e60": 1,
+     "0x144d61ee0": 1,
+     "0x144d61f60": 129,
+     "0x144e4bb80": 0,
+     "0x144e4bd20": 0,
+     "0x144e4bd30": 0,
+     "0x144e762c0": 0,
+     "0x144e76320": 0,
+     "0x144e76380": 0,
+     "vcmd:170": 48,
+     "weak:60:50": 1,
+     "weak:60:51": 1
+    },
+    "stack32": {},
+    "stack64": {
+     "0x88": 96
+    },
+    "u32": {},
+    "u64": {
+     "10:118": 32
+    },
+    "u8": {}
+   },
+   "id": "HideInputGuide__fast_ok",
+   "short": "HideInputGuide"
+  },
+  {
+   "class": "BCS_ChobiCommand_HideInputGuide",
+   "expect": {
+    "trace": [
+     "call 0x144cee190 [u32:0x0] -> 0x10",
+     "load64 h:0x10 +0x118 -> 0x20",
+     "load64 h:0x10 +0x118 -> 0x20",
+     "call 0x144b64f60 [local+0x48, f:h:0x20+0x1f8] -> 0x0",
+     "call 0x144d61f60 [local+0x88, local+0x48, str:0x147938fd0:\"HideInputGuide\"] -> 0x81",
+     "stack64 +0x60 -> 0x99",
+     "call 0x1411c4430 [h:0x99] -> 0x0",
+     "stack64 +0x88 -> 0x60",
+     "call 0x143dbe0a0 [u32:0x0] -> 0x50",
+     "weak h:0x60 h:0x50 -> true",
+     "stack64 +0x88 -> 0x60",
+     "call 0x143dbe0a0 [u32:0x0] -> 0x50",
+     "weak h:0x60 h:0x50 -> true",
+     "call 0x144d0c9b0 [u32:0x0] -> 0x51",
+     "weak h:0x60 h:0x51 -> true",
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x144d61d40 [h:0x30, local+0x90, str:0x147938fd0:\"HideInputGuide\"] -> 0x90",
+     "call 0x144e4bb80 [h:0x90] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x143dbe0a0": 80,
+     "0x144cee190": 16,
+     "0x144cf5330": 0,
+     "0x144cf5500": 0,
+     "0x144d0c9b0": 81,
+     "0x144d61bc0": 1,
+     "0x144d61c90": 144,
+     "0x144d61d40": 144,
+     "0x144d61e60": 1,
+     "0x144d61ee0": 1,
+     "0x144d61f60": 129,
+     "0x144e4bb80": 0,
+     "0x144e4bd20": 0,
+     "0x144e4bd30": 0,
+     "0x144e762c0": 0,
+     "0x144e76320": 0,
+     "0x144e76380": 0,
+     "vcmd:170": 48,
+     "weak:60:50": 1,
+     "weak:60:51": 1
+    },
+    "stack32": {},
+    "stack64": {
+     "0x60": 153,
+     "0x88": 96
+    },
+    "u32": {},
+    "u64": {
+     "10:118": 32
+    },
+    "u8": {}
+   },
+   "id": "HideInputGuide__fast_temp_freed",
+   "short": "HideInputGuide"
+  },
+  {
+   "class": "BCS_ChobiCommand_HideInputGuide",
+   "expect": {
+    "trace": [
+     "call 0x144cee190 [u32:0x0] -> 0x10",
+     "load64 h:0x10 +0x118 -> 0x20",
+     "load64 h:0x10 +0x118 -> 0x20",
+     "call 0x144b64f60 [local+0x48, f:h:0x20+0x1f8] -> 0x0",
+     "call 0x144d61f60 [local+0x88, local+0x48, str:0x147938fd0:\"HideInputGuide\"] -> 0x81",
+     "stack64 +0x60 -> 0x0",
+     "stack64 +0x88 -> 0x60",
+     "call 0x143dbe0a0 [u32:0x0] -> 0x50",
+     "weak h:0x60 h:0x50 -> true",
+     "stack64 +0x88 -> 0x60",
+     "call 0x143dbe0a0 [u32:0x0] -> 0x50",
+     "weak h:0x60 h:0x50 -> true",
+     "call 0x144d0c9b0 [u32:0x0] -> 0x51",
+     "weak h:0x60 h:0x51 -> true",
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x144d61d40 [h:0x30, local+0x90, str:0x147938fd0:\"HideInputGuide\"] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x143dbe0a0": 80,
+     "0x144cee190": 16,
+     "0x144cf5330": 0,
+     "0x144cf5500": 0,
+     "0x144d0c9b0": 81,
+     "0x144d61bc0": 1,
+     "0x144d61c90": 144,
+     "0x144d61d40": 0,
+     "0x144d61e60": 1,
+     "0x144d61ee0": 1,
+     "0x144d61f60": 129,
+     "0x144e4bb80": 0,
+     "0x144e4bd20": 0,
+     "0x144e4bd30": 0,
+     "0x144e762c0": 0,
+     "0x144e76320": 0,
+     "0x144e76380": 0,
+     "vcmd:170": 48,
+     "weak:60:50": 1,
+     "weak:60:51": 1
+    },
+    "stack32": {},
+    "stack64": {
+     "0x88": 96
+    },
+    "u32": {},
+    "u64": {
+     "10:118": 32
+    },
+    "u8": {}
+   },
+   "id": "HideInputGuide__lookup_null",
+   "short": "HideInputGuide"
+  },
+  {
+   "class": "BCS_ChobiCommand_HideInputGuide",
+   "expect": {
+    "trace": [
+     "call 0x144cee190 [u32:0x0] -> 0x10",
+     "load64 h:0x10 +0x118 -> 0x0",
+     "call 0x1413ee610 [h:0x10] -> 0x0",
+     "load64 h:0x10 +0x118 -> 0x0",
+     "call 0x141178c10 [local+0x20] -> 0x0",
+     "call 0x144d61f60 [local+0x88, local+0x20, str:0x147938fd0:\"HideInputGuide\"] -> 0x81",
+     "stack64 +0x38 -> 0x77",
+     "call 0x1411c4430 [h:0x77] -> 0x0",
+     "stack64 +0x88 -> 0x60",
+     "call 0x143dbe0a0 [u32:0x0] -> 0x50",
+     "weak h:0x60 h:0x50 -> true",
+     "stack64 +0x88 -> 0x60",
+     "call 0x143dbe0a0 [u32:0x0] -> 0x50",
+     "weak h:0x60 h:0x50 -> true",
+     "call 0x144d0c9b0 [u32:0x0] -> 0x51",
+     "weak h:0x60 h:0x51 -> true",
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x144d61d40 [h:0x30, local+0x90, str:0x147938fd0:\"HideInputGuide\"] -> 0x90",
+     "call 0x144e4bb80 [h:0x90] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x143dbe0a0": 80,
+     "0x144cee190": 16,
+     "0x144cf5330": 0,
+     "0x144cf5500": 0,
+     "0x144d0c9b0": 81,
+     "0x144d61bc0": 1,
+     "0x144d61c90": 144,
+     "0x144d61d40": 144,
+     "0x144d61e60": 1,
+     "0x144d61ee0": 1,
+     "0x144d61f60": 129,
+     "0x144e4bb80": 0,
+     "0x144e4bd20": 0,
+     "0x144e4bd30": 0,
+     "0x144e762c0": 0,
+     "0x144e76320": 0,
+     "0x144e76380": 0,
+     "vcmd:170": 48,
+     "weak:60:50": 1,
+     "weak:60:51": 1
+    },
+    "stack32": {},
+    "stack64": {
+     "0x38": 119,
+     "0x60": 0,
+     "0x88": 96
+    },
+    "u32": {},
+    "u64": {},
+    "u8": {}
+   },
+   "id": "HideInputGuide__slow_init_ok",
+   "short": "HideInputGuide"
+  },
+  {
+   "class": "BCS_ChobiCommand_HideInputGuide",
+   "expect": {
+    "trace": [
+     "call 0x144cee190 [u32:0x0] -> 0x10",
+     "load64 h:0x10 +0x118 -> 0x20",
+     "load64 h:0x10 +0x118 -> 0x20",
+     "call 0x144b64f60 [local+0x48, f:h:0x20+0x1f8] -> 0x0",
+     "call 0x144d61f60 [local+0x88, local+0x48, str:0x147938fd0:\"HideInputGuide\"] -> 0x81",
+     "stack64 +0x60 -> 0x0",
+     "stack64 +0x88 -> 0x60",
+     "call 0x143dbe0a0 [u32:0x0] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x143dbe0a0": 0,
+     "0x144cee190": 16,
+     "0x144d61f60": 129
+    },
+    "stack32": {},
+    "stack64": {
+     "0x88": 96
+    },
+    "u32": {},
+    "u64": {
+     "10:118": 32
+    },
+    "u8": {}
+   },
+   "id": "HideInputGuide__weak1_fail",
+   "short": "HideInputGuide"
+  },
+  {
+   "class": "BCS_ChobiCommand_HideInputGuide",
+   "expect": {
+    "trace": [
+     "call 0x144cee190 [u32:0x0] -> 0x10",
+     "load64 h:0x10 +0x118 -> 0x20",
+     "load64 h:0x10 +0x118 -> 0x20",
+     "call 0x144b64f60 [local+0x48, f:h:0x20+0x1f8] -> 0x0",
+     "call 0x144d61f60 [local+0x88, local+0x48, str:0x147938fd0:\"HideInputGuide\"] -> 0x81",
+     "stack64 +0x60 -> 0x0",
+     "stack64 +0x88 -> 0x60",
+     "call 0x143dbe0a0 [u32:0x0] -> 0x50",
+     "weak h:0x60 h:0x50 -> false"
+    ],
+    "yield": false
+   },
+   "fields": [],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x143dbe0a0": 80,
+     "0x144cee190": 16,
+     "0x144cf5330": 0,
+     "0x144cf5500": 0,
+     "0x144d0c9b0": 81,
+     "0x144d61bc0": 1,
+     "0x144d61c90": 144,
+     "0x144d61d40": 144,
+     "0x144d61e60": 1,
+     "0x144d61ee0": 1,
+     "0x144d61f60": 129,
+     "0x144e4bb80": 0,
+     "0x144e4bd20": 0,
+     "0x144e4bd30": 0,
+     "0x144e762c0": 0,
+     "0x144e76320": 0,
+     "0x144e76380": 0,
+     "vcmd:170": 48,
+     "weak:60:50": 0,
+     "weak:60:51": 1
+    },
+    "stack32": {},
+    "stack64": {
+     "0x88": 96
+    },
+    "u32": {},
+    "u64": {
+     "10:118": 32
+    },
+    "u8": {}
+   },
+   "id": "HideInputGuide__weak2_match_false",
+   "short": "HideInputGuide"
+  },
+  {
+   "class": "BCS_ChobiCommand_HideInputGuide",
+   "expect": {
+    "trace": [
+     "call 0x144cee190 [u32:0x0] -> 0x10",
+     "load64 h:0x10 +0x118 -> 0x20",
+     "load64 h:0x10 +0x118 -> 0x20",
+     "call 0x144b64f60 [local+0x48, f:h:0x20+0x1f8] -> 0x0",
+     "call 0x144d61f60 [local+0x88, local+0x48, str:0x147938fd0:\"HideInputGuide\"] -> 0x81",
+     "stack64 +0x60 -> 0x0",
+     "stack64 +0x88 -> 0x60",
+     "call 0x143dbe0a0 [u32:0x0] -> 0x50",
+     "weak h:0x60 h:0x50 -> true",
+     "stack64 +0x88 -> 0x60",
+     "call 0x143dbe0a0 [u32:0x0] -> 0x50",
+     "weak h:0x60 h:0x50 -> true",
+     "call 0x144d0c9b0 [u32:0x0] -> 0x51",
+     "weak h:0x60 h:0x51 -> false"
+    ],
+    "yield": false
+   },
+   "fields": [],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x143dbe0a0": 80,
+     "0x144cee190": 16,
+     "0x144cf5330": 0,
+     "0x144cf5500": 0,
+     "0x144d0c9b0": 81,
+     "0x144d61bc0": 1,
+     "0x144d61c90": 144,
+     "0x144d61d40": 144,
+     "0x144d61e60": 1,
+     "0x144d61ee0": 1,
+     "0x144d61f60": 129,
+     "0x144e4bb80": 0,
+     "0x144e4bd20": 0,
+     "0x144e4bd30": 0,
+     "0x144e762c0": 0,
+     "0x144e76320": 0,
+     "0x144e76380": 0,
+     "vcmd:170": 48,
+     "weak:60:50": 1,
+     "weak:60:51": 0
+    },
+    "stack32": {},
+    "stack64": {
+     "0x88": 96
+    },
+    "u32": {},
+    "u64": {
+     "10:118": 32
+    },
+    "u8": {}
+   },
+   "id": "HideInputGuide__weak3_match_false",
+   "short": "HideInputGuide"
+  },
+  {
+   "class": "BCS_ChobiCommand_HideNoise",
+   "expect": {
+    "trace": [
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x144ce4b10 [u32:0x0] -> 0x40",
+     "call 0x144ce4b10 [u32:0x0] -> 0x40",
+     "weak h:0x40 h:0x40 -> true",
+     "call 0x142f072e0 [f:h:0x30+0x9e8, h:0x40] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x142f072e0": 0,
+     "0x144ce4b10": 64,
+     "0x144d56750": 0,
+     "0x144d5c910": 0,
+     "0x144d5c920": 0,
+     "0x144d5c930": 0,
+     "0x144d5c940": 0,
+     "0x144d5c9e0": 0,
+     "0x144d5dd20": 0,
+     "0x144d5dd50": 0,
+     "vcmd:170": 48,
+     "weak:40:40": 1
+    },
+    "stack32": {},
+    "stack64": {},
+    "u32": {},
+    "u64": {},
+    "u8": {}
+   },
+   "id": "HideNoise__component_null",
+   "short": "HideNoise"
+  },
+  {
+   "class": "BCS_ChobiCommand_HideNoise",
+   "expect": {
+    "trace": [
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x144ce4b10 [u32:0x0] -> 0x40",
+     "call 0x144ce4b10 [u32:0x0] -> 0x40",
+     "weak h:0x40 h:0x40 -> true",
+     "call 0x142f072e0 [f:h:0x30+0x9e8, h:0x40] -> 0x70",
+     "call 0x144d56750 [cmd] -> 0x0",
+     "call 0x144d5c920 [h:0x70, f32:0x00000000] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x142f072e0": 112,
+     "0x144ce4b10": 64,
+     "0x144d56750": 0,
+     "0x144d5c910": 0,
+     "0x144d5c920": 0,
+     "0x144d5c930": 0,
+     "0x144d5c940": 0,
+     "0x144d5c9e0": 0,
+     "0x144d5dd20": 0,
+     "0x144d5dd50": 0,
+     "vcmd:170": 48,
+     "weak:40:40": 1
+    },
+    "stack32": {},
+    "stack64": {},
+    "u32": {},
+    "u64": {},
+    "u8": {}
+   },
+   "id": "HideNoise__ok",
+   "short": "HideNoise"
+  },
+  {
+   "class": "BCS_ChobiCommand_HideNoise",
+   "expect": {
+    "trace": [
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x144ce4b10 [u32:0x0] -> 0x40",
+     "call 0x144ce4b10 [u32:0x0] -> 0x40",
+     "weak h:0x40 h:0x40 -> true",
+     "call 0x142f072e0 [f:h:0x30+0x9e8, h:0x40] -> 0x70",
+     "call 0x144d56750 [cmd] -> 0x1",
+     "call 0x144d5c920 [h:0x70, f32:0x00000000] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x142f072e0": 112,
+     "0x144ce4b10": 64,
+     "0x144d56750": 1,
+     "0x144d5c910": 0,
+     "0x144d5c920": 0,
+     "0x144d5c930": 0,
+     "0x144d5c940": 0,
+     "0x144d5c9e0": 0,
+     "0x144d5dd20": 0,
+     "0x144d5dd50": 0,
+     "vcmd:170": 48,
+     "weak:40:40": 1
+    },
+    "stack32": {},
+    "stack64": {},
+    "u32": {},
+    "u64": {},
+    "u8": {}
+   },
+   "id": "HideNoise__wait_true",
+   "short": "HideNoise"
+  },
+  {
+   "class": "BCS_ChobiCommand_HideOverkillBonus",
+   "expect": {
+    "trace": [
+     "call 0x144d0a140 [u32:0x0] -> 0x52",
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x144d61d40 [h:0x30, local+0x30, str:0x1479396d0:\"HideOverkillBonus\"] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x144d0a140": 82,
+     "0x144d61d40": 0,
+     "0x144e76320": 0,
+     "vcmd:170": 48,
+     "weak:91:52": 1
+    },
+    "stack32": {},
+    "stack64": {},
+    "u32": {},
+    "u64": {
+     "90:10": 145
+    },
+    "u8": {}
+   },
+   "id": "HideOverkillBonus__obj_null",
+   "short": "HideOverkillBonus"
+  },
+  {
+   "class": "BCS_ChobiCommand_HideOverkillBonus",
+   "expect": {
+    "trace": [
+     "call 0x144d0a140 [u32:0x0] -> 0x52",
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x144d61d40 [h:0x30, local+0x30, str:0x1479396d0:\"HideOverkillBonus\"] -> 0x90",
+     "call 0x144d0a140 [u32:0x0] -> 0x52",
+     "load64 h:0x90 +0x10 -> 0x91",
+     "weak h:0x91 h:0x52 -> true",
+     "call 0x144e76320 [h:0x90] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x144d0a140": 82,
+     "0x144d61d40": 144,
+     "0x144e76320": 0,
+     "vcmd:170": 48,
+     "weak:91:52": 1
+    },
+    "stack32": {},
+    "stack64": {},
+    "u32": {},
+    "u64": {
+     "90:10": 145
+    },
+    "u8": {}
+   },
+   "id": "HideOverkillBonus__ok",
+   "short": "HideOverkillBonus"
+  },
+  {
+   "class": "BCS_ChobiCommand_HideOverkillBonus",
+   "expect": {
+    "trace": [
+     "call 0x144d0a140 [u32:0x0] -> 0x0",
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x144d61d40 [h:0x30, local+0x30, str:0x1479396d0:\"HideOverkillBonus\"] -> 0x90",
+     "call 0x144d0a140 [u32:0x0] -> 0x0",
+     "load64 h:0x90 +0x10 -> 0x91",
+     "weak h:0x91 h:0x0 -> false"
+    ],
+    "yield": false
+   },
+   "fields": [],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x144d0a140": 0,
+     "0x144d61d40": 144,
+     "vcmd:170": 48
+    },
+    "stack32": {},
+    "stack64": {},
+    "u32": {},
+    "u64": {
+     "90:10": 145
+    },
+    "u8": {}
+   },
+   "id": "HideOverkillBonus__weak2_null",
+   "short": "HideOverkillBonus"
+  },
+  {
+   "class": "BCS_ChobiCommand_HideOverkillBonus",
+   "expect": {
+    "trace": [
+     "call 0x144d0a140 [u32:0x0] -> 0x52",
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x144d61d40 [h:0x30, local+0x30, str:0x1479396d0:\"HideOverkillBonus\"] -> 0x90",
+     "call 0x144d0a140 [u32:0x0] -> 0x52",
+     "load64 h:0x90 +0x10 -> 0x91",
+     "weak h:0x91 h:0x52 -> false"
+    ],
+    "yield": false
+   },
+   "fields": [],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x144d0a140": 82,
+     "0x144d61d40": 144,
+     "0x144e76320": 0,
+     "vcmd:170": 48,
+     "weak:91:52": 0
+    },
+    "stack32": {},
+    "stack64": {},
+    "u32": {},
+    "u64": {
+     "90:10": 145
+    },
+    "u8": {}
+   },
+   "id": "HideOverkillBonus__weak_mismatch",
+   "short": "HideOverkillBonus"
+  },
+  {
+   "class": "BCS_ChobiCommand_HideScreenImage",
+   "expect": {
+    "trace": [
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x144ce6800 [u32:0x0] -> 0x40",
+     "call 0x144ce6800 [u32:0x0] -> 0x40",
+     "weak h:0x40 h:0x40 -> true",
+     "call 0x142f072e0 [f:h:0x30+0x9e8, h:0x40] -> 0x70",
+     "call 0x144d56750 [cmd] -> 0x0",
+     "call 0x144d5dd20 [h:0x70, f32:0x00000000] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x142f072e0": 112,
+     "0x144ce6800": 64,
+     "0x144d56750": 0,
+     "0x144d5c910": 0,
+     "0x144d5c920": 0,
+     "0x144d5c930": 0,
+     "0x144d5c940": 0,
+     "0x144d5c9e0": 0,
+     "0x144d5dd20": 0,
+     "0x144d5dd50": 0,
+     "vcmd:170": 48,
+     "weak:40:40": 1
+    },
+    "stack32": {},
+    "stack64": {},
+    "u32": {},
+    "u64": {},
+    "u8": {}
+   },
+   "id": "HideScreenImage__ok",
+   "short": "HideScreenImage"
+  },
+  {
+   "class": "BCS_ChobiCommand_HideScreenImage",
+   "expect": {
+    "trace": [
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x144ce6800 [u32:0x0] -> 0x40",
+     "call 0x144ce6800 [u32:0x0] -> 0x40",
+     "weak h:0x40 h:0x40 -> true",
+     "call 0x142f072e0 [f:h:0x30+0x9e8, h:0x40] -> 0x70",
+     "call 0x144d56750 [cmd] -> 0x1",
+     "call 0x144d5dd20 [h:0x70, f32:0x00000000] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x142f072e0": 112,
+     "0x144ce6800": 64,
+     "0x144d56750": 1,
+     "0x144d5c910": 0,
+     "0x144d5c920": 0,
+     "0x144d5c930": 0,
+     "0x144d5c940": 0,
+     "0x144d5c9e0": 0,
+     "0x144d5dd20": 0,
+     "0x144d5dd50": 0,
+     "vcmd:170": 48,
+     "weak:40:40": 1
+    },
+    "stack32": {},
+    "stack64": {},
+    "u32": {},
+    "u64": {},
+    "u8": {}
+   },
+   "id": "HideScreenImage__wait_true",
+   "short": "HideScreenImage"
+  },
+  {
+   "class": "BCS_ChobiCommand_HideSubLevel",
+   "expect": {
+    "trace": [
+     "call 0x144d6fc40 [cmd] -> 0x0",
+     "call 0x144d702e0 [cmd, str:0x1479389a8:\"HideSubLevel\"] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [
+    {
+     "kind": "u8",
+     "offset": "0xa8",
+     "value": 1
+    }
+   ],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x1429fb590": 5,
+     "0x142a06b30": 0,
+     "0x144d6fbd0": 0,
+     "0x144d6fc40": 0,
+     "0x144d702e0": 0,
+     "vc:90:2e0:0": 0
+    },
+    "stack32": {},
+    "stack64": {},
+    "u32": {},
+    "u64": {},
+    "u8": {}
+   },
+   "id": "HideSubLevel__obj_null",
+   "short": "HideSubLevel"
+  },
+  {
+   "class": "BCS_ChobiCommand_HideSubLevel",
+   "expect": {
+    "trace": [
+     "call 0x144d6fc40 [cmd] -> 0x0",
+     "call 0x144d702e0 [cmd, str:0x1479389a8:\"HideSubLevel\"] -> 0x90",
+     "call 0x142a06b30 [h:0x90, u8:0x0] -> 0x0",
+     "vcall h:0x90 0x2c0 [u8:0x0] -> 0x0",
+     "vcall h:0x90 0x2e0 [] -> 0x0",
+     "vcall h:0x90 0x2d8 [] -> 0x0",
+     "call 0x1429fb590 [h:0x90] -> 0x4"
+    ],
+    "yield": false
+   },
+   "fields": [
+    {
+     "kind": "u8",
+     "offset": "0xa8",
+     "value": 1
+    }
+   ],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x1429fb590": 4,
+     "0x142a06b30": 0,
+     "0x144d6fbd0": 0,
+     "0x144d6fc40": 0,
+     "0x144d702e0": 144,
+     "vc:90:2e0:0": 0
+    },
+    "stack32": {},
+    "stack64": {},
+    "u32": {},
+    "u64": {},
+    "u8": {}
+   },
+   "id": "HideSubLevel__state4_no_yield",
+   "short": "HideSubLevel"
+  },
+  {
+   "class": "BCS_ChobiCommand_HideSubLevel",
+   "expect": {
+    "trace": [
+     "call 0x144d6fc40 [cmd] -> 0x0",
+     "call 0x144d702e0 [cmd, str:0x1479389a8:\"HideSubLevel\"] -> 0x90",
+     "call 0x142a06b30 [h:0x90, u8:0x0] -> 0x0",
+     "vcall h:0x90 0x2c0 [u8:0x0] -> 0x0",
+     "vcall h:0x90 0x2e0 [] -> 0x0",
+     "vcall h:0x90 0x2d8 [] -> 0x0",
+     "call 0x1429fb590 [h:0x90] -> 0x5",
+     "call 0x144d6fbd0 [cmd, h:0x90] -> 0x0"
+    ],
+    "yield": true
+   },
+   "fields": [
+    {
+     "kind": "u8",
+     "offset": "0xa8",
+     "value": 1
+    }
+   ],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x1429fb590": 5,
+     "0x142a06b30": 0,
+     "0x144d6fbd0": 0,
+     "0x144d6fc40": 0,
+     "0x144d702e0": 144,
+     "vc:90:2e0:0": 0
+    },
+    "stack32": {},
+    "stack64": {},
+    "u32": {},
+    "u64": {},
+    "u8": {}
+   },
+   "id": "HideSubLevel__state5_yield",
+   "short": "HideSubLevel"
+  },
+  {
+   "class": "BCS_ChobiCommand_HideSubLevel",
+   "expect": {
+    "trace": [
+     "call 0x144d6fc40 [cmd] -> 0x0",
+     "call 0x144d702e0 [cmd, str:0x1479389a8:\"HideSubLevel\"] -> 0x90",
+     "call 0x142a06b30 [h:0x90, u8:0x0] -> 0x0",
+     "vcall h:0x90 0x2c0 [u8:0x0] -> 0x0",
+     "vcall h:0x90 0x2e0 [] -> 0x0",
+     "vcall h:0x90 0x2d8 [] -> 0x0",
+     "call 0x1429fb590 [h:0x90] -> 0x8"
+    ],
+    "yield": false
+   },
+   "fields": [
+    {
+     "kind": "u8",
+     "offset": "0xa8",
+     "value": 1
+    }
+   ],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x1429fb590": 8,
+     "0x142a06b30": 0,
+     "0x144d6fbd0": 0,
+     "0x144d6fc40": 0,
+     "0x144d702e0": 144,
+     "vc:90:2e0:0": 0
+    },
+    "stack32": {},
+    "stack64": {},
+    "u32": {},
+    "u64": {},
+    "u8": {}
+   },
+   "id": "HideSubLevel__state8_yield",
+   "short": "HideSubLevel"
+  },
+  {
+   "class": "BCS_ChobiCommand_HideSubLevel",
+   "expect": {
+    "trace": [
+     "call 0x144d6fc40 [cmd] -> 0x0",
+     "call 0x144d702e0 [cmd, str:0x1479389a8:\"HideSubLevel\"] -> 0x90",
+     "call 0x142a06b30 [h:0x90, u8:0x0] -> 0x0",
+     "vcall h:0x90 0x2c0 [u8:0x0] -> 0x0",
+     "vcall h:0x90 0x2e0 [] -> 0x1"
+    ],
+    "yield": false
+   },
+   "fields": [
+    {
+     "kind": "u8",
+     "offset": "0xa8",
+     "value": 1
+    }
+   ],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x1429fb590": 5,
+     "0x142a06b30": 0,
+     "0x144d6fbd0": 0,
+     "0x144d6fc40": 0,
+     "0x144d702e0": 144,
+     "vc:90:2e0:0": 1
+    },
+    "stack32": {},
+    "stack64": {},
+    "u32": {},
+    "u64": {},
+    "u8": {}
+   },
+   "id": "HideSubLevel__vcall_2e0_true",
+   "short": "HideSubLevel"
+  },
+  {
+   "class": "BCS_ChobiCommand_HideSubLevel",
+   "expect": {
+    "trace": [
+     "call 0x144d6fc40 [cmd] -> 0x0",
+     "call 0x144d702e0 [cmd, str:0x1479389a8:\"HideSubLevel\"] -> 0x90",
+     "call 0x142a06b30 [h:0x90, u8:0x0] -> 0x0",
+     "vcall h:0x90 0x2c0 [u8:0x0] -> 0x0",
+     "vcall h:0x90 0x2e0 [] -> 0x0",
+     "vcall h:0x90 0x2d8 [] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [
+    {
+     "kind": "u8",
+     "offset": "0xa8",
+     "value": 0
+    }
+   ],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x1429fb590": 5,
+     "0x142a06b30": 0,
+     "0x144d6fbd0": 0,
+     "0x144d6fc40": 0,
+     "0x144d702e0": 144,
+     "vc:90:2e0:0": 0
+    },
+    "stack32": {},
+    "stack64": {},
+    "u32": {},
+    "u64": {},
+    "u8": {}
+   },
+   "id": "HideSubLevel__wait_byte0",
+   "short": "HideSubLevel"
+  },
+  {
+   "class": "BCS_ChobiCommand_HideWhiteOut",
+   "expect": {
+    "trace": [
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x144ce4b10 [u32:0x0] -> 0x40",
+     "call 0x144ce4b10 [u32:0x0] -> 0x40",
+     "weak h:0x40 h:0x40 -> true",
+     "call 0x142f072e0 [f:h:0x30+0x9e8, h:0x40] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x142f072e0": 0,
+     "0x144ce4b10": 64,
+     "0x144d56750": 0,
+     "0x144d5c910": 0,
+     "0x144d5c920": 0,
+     "0x144d5c930": 0,
+     "0x144d5c940": 0,
+     "0x144d5c9e0": 0,
+     "0x144d5dd20": 0,
+     "0x144d5dd50": 0,
+     "vcmd:170": 48,
+     "weak:40:40": 1
+    },
+    "stack32": {},
+    "stack64": {},
+    "u32": {},
+    "u64": {},
+    "u8": {}
+   },
+   "id": "HideWhiteOut__component_null",
+   "short": "HideWhiteOut"
+  },
+  {
+   "class": "BCS_ChobiCommand_HideWhiteOut",
+   "expect": {
+    "trace": [
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x144ce4b10 [u32:0x0] -> 0x40",
+     "call 0x144ce4b10 [u32:0x0] -> 0x40",
+     "weak h:0x40 h:0x40 -> true",
+     "call 0x142f072e0 [f:h:0x30+0x9e8, h:0x40] -> 0x70",
+     "call 0x144d56750 [cmd] -> 0x0",
+     "call 0x144d5c930 [h:0x70, f32:0x00000000] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x142f072e0": 112,
+     "0x144ce4b10": 64,
+     "0x144d56750": 0,
+     "0x144d5c910": 0,
+     "0x144d5c920": 0,
+     "0x144d5c930": 0,
+     "0x144d5c940": 0,
+     "0x144d5c9e0": 0,
+     "0x144d5dd20": 0,
+     "0x144d5dd50": 0,
+     "vcmd:170": 48,
+     "weak:40:40": 1
+    },
+    "stack32": {},
+    "stack64": {},
+    "u32": {},
+    "u64": {},
+    "u8": {}
+   },
+   "id": "HideWhiteOut__ok",
+   "short": "HideWhiteOut"
+  },
+  {
+   "class": "BCS_ChobiCommand_HideWhiteOut",
+   "expect": {
+    "trace": [
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x144ce4b10 [u32:0x0] -> 0x40",
+     "call 0x144ce4b10 [u32:0x0] -> 0x40",
+     "weak h:0x40 h:0x40 -> true",
+     "call 0x142f072e0 [f:h:0x30+0x9e8, h:0x40] -> 0x70",
+     "call 0x144d56750 [cmd] -> 0x1",
+     "call 0x144d5c930 [h:0x70, f32:0x00000000] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x142f072e0": 112,
+     "0x144ce4b10": 64,
+     "0x144d56750": 1,
+     "0x144d5c910": 0,
+     "0x144d5c920": 0,
+     "0x144d5c930": 0,
+     "0x144d5c940": 0,
+     "0x144d5c9e0": 0,
+     "0x144d5dd20": 0,
+     "0x144d5dd50": 0,
+     "vcmd:170": 48,
+     "weak:40:40": 1
+    },
+    "stack32": {},
+    "stack64": {},
+    "u32": {},
+    "u64": {},
+    "u8": {}
+   },
+   "id": "HideWhiteOut__wait_true",
+   "short": "HideWhiteOut"
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowBlackBelt",
+   "expect": {
+    "trace": [
+     "call 0x144cee190 [u32:0x0] -> 0x10",
+     "load64 h:0x10 +0x118 -> 0x20",
+     "load64 h:0x10 +0x118 -> 0x20",
+     "call 0x144b64f60 [local+0x48, f:h:0x20+0x158] -> 0x0",
+     "call 0x144d61f60 [local+0x88, local+0x48, str:0x147939270:\"ShowBlackBelt\"] -> 0x81",
+     "stack64 +0x60 -> 0x0",
+     "stack64 +0x88 -> 0x60",
+     "call 0x143dbe0a0 [u32:0x0] -> 0x50",
+     "weak h:0x60 h:0x50 -> true",
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x144d61c90 [h:0x30, local+0x90, str:0x147939270:\"ShowBlackBelt\"] -> 0x90",
+     "call 0x144d61ee0 [h:0x90, str:0x147939270:\"ShowBlackBelt\", str:0x147939290:\"WB_MessageBlackBelt\", str:0x1478a8a10:\"ChobiSetText\"] -> 0x1",
+     "call 0x144cf5500 [h:0x90, cmd+0x98] -> 0x0",
+     "call 0x144d61bc0 [h:0x90, str:0x147939270:\"ShowBlackBelt\"] -> 0x1"
+    ],
+    "yield": false
+   },
+   "fields": [],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x143dbe0a0": 80,
+     "0x144cee190": 16,
+     "0x144cf5330": 0,
+     "0x144cf5500": 0,
+     "0x144d0c9b0": 81,
+     "0x144d61bc0": 1,
+     "0x144d61c90": 144,
+     "0x144d61d40": 144,
+     "0x144d61e60": 1,
+     "0x144d61ee0": 1,
+     "0x144d61f60": 129,
+     "0x144e4bb80": 0,
+     "0x144e4bd20": 0,
+     "0x144e4bd30": 0,
+     "0x144e762c0": 0,
+     "0x144e76320": 0,
+     "0x144e76380": 0,
+     "vcmd:170": 48,
+     "weak:60:50": 1,
+     "weak:60:51": 1
+    },
+    "stack32": {},
+    "stack64": {
+     "0x88": 96
+    },
+    "u32": {},
+    "u64": {
+     "10:118": 32
+    },
+    "u8": {}
+   },
+   "id": "ShowBlackBelt__ok",
+   "short": "ShowBlackBelt"
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowBlackBelt",
+   "expect": {
+    "trace": [
+     "call 0x144cee190 [u32:0x0] -> 0x10",
+     "load64 h:0x10 +0x118 -> 0x20",
+     "load64 h:0x10 +0x118 -> 0x20",
+     "call 0x144b64f60 [local+0x48, f:h:0x20+0x158] -> 0x0",
+     "call 0x144d61f60 [local+0x88, local+0x48, str:0x147939270:\"ShowBlackBelt\"] -> 0x81",
+     "stack64 +0x60 -> 0x0",
+     "stack64 +0x88 -> 0x60",
+     "call 0x143dbe0a0 [u32:0x0] -> 0x50",
+     "weak h:0x60 h:0x50 -> true",
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x144d61c90 [h:0x30, local+0x90, str:0x147939270:\"ShowBlackBelt\"] -> 0x90",
+     "call 0x144d61ee0 [h:0x90, str:0x147939270:\"ShowBlackBelt\", str:0x147939290:\"WB_MessageBlackBelt\", str:0x1478a8a10:\"ChobiSetText\"] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x143dbe0a0": 80,
+     "0x144cee190": 16,
+     "0x144cf5330": 0,
+     "0x144cf5500": 0,
+     "0x144d0c9b0": 81,
+     "0x144d61bc0": 1,
+     "0x144d61c90": 144,
+     "0x144d61d40": 144,
+     "0x144d61e60": 1,
+     "0x144d61ee0": 0,
+     "0x144d61f60": 129,
+     "0x144e4bb80": 0,
+     "0x144e4bd20": 0,
+     "0x144e4bd30": 0,
+     "0x144e762c0": 0,
+     "0x144e76320": 0,
+     "0x144e76380": 0,
+     "vcmd:170": 48,
+     "weak:60:50": 1,
+     "weak:60:51": 1
+    },
+    "stack32": {},
+    "stack64": {
+     "0x88": 96
+    },
+    "u32": {},
+    "u64": {
+     "10:118": 32
+    },
+    "u8": {}
+   },
+   "id": "ShowBlackBelt__settext_false",
+   "short": "ShowBlackBelt"
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowBlackBelt",
+   "expect": {
+    "trace": [
+     "call 0x144cee190 [u32:0x0] -> 0x10",
+     "load64 h:0x10 +0x118 -> 0x0",
+     "call 0x1413ee610 [h:0x10] -> 0x0",
+     "load64 h:0x10 +0x118 -> 0x0",
+     "call 0x141178c10 [local+0x20] -> 0x0",
+     "call 0x144d61f60 [local+0x88, local+0x20, str:0x147939270:\"ShowBlackBelt\"] -> 0x81",
+     "stack64 +0x38 -> 0x33",
+     "call 0x1411c4430 [h:0x33] -> 0x0",
+     "stack64 +0x88 -> 0x60",
+     "call 0x143dbe0a0 [u32:0x0] -> 0x50",
+     "weak h:0x60 h:0x50 -> true",
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x144d61c90 [h:0x30, local+0x90, str:0x147939270:\"ShowBlackBelt\"] -> 0x90",
+     "call 0x144d61ee0 [h:0x90, str:0x147939270:\"ShowBlackBelt\", str:0x147939290:\"WB_MessageBlackBelt\", str:0x1478a8a10:\"ChobiSetText\"] -> 0x1",
+     "call 0x144cf5500 [h:0x90, cmd+0x98] -> 0x0",
+     "call 0x144d61bc0 [h:0x90, str:0x147939270:\"ShowBlackBelt\"] -> 0x1"
+    ],
+    "yield": false
+   },
+   "fields": [],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x143dbe0a0": 80,
+     "0x144cee190": 16,
+     "0x144cf5330": 0,
+     "0x144cf5500": 0,
+     "0x144d0c9b0": 81,
+     "0x144d61bc0": 1,
+     "0x144d61c90": 144,
+     "0x144d61d40": 144,
+     "0x144d61e60": 1,
+     "0x144d61ee0": 1,
+     "0x144d61f60": 129,
+     "0x144e4bb80": 0,
+     "0x144e4bd20": 0,
+     "0x144e4bd30": 0,
+     "0x144e762c0": 0,
+     "0x144e76320": 0,
+     "0x144e76380": 0,
+     "vcmd:170": 48,
+     "weak:60:50": 1,
+     "weak:60:51": 1
+    },
+    "stack32": {},
+    "stack64": {
+     "0x38": 51,
+     "0x60": 0,
+     "0x88": 96
+    },
+    "u32": {},
+    "u64": {},
+    "u8": {}
+   },
+   "id": "ShowBlackBelt__slow",
+   "short": "ShowBlackBelt"
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowBlackBelt",
+   "expect": {
+    "trace": [
+     "call 0x144cee190 [u32:0x0] -> 0x10",
+     "load64 h:0x10 +0x118 -> 0x20",
+     "load64 h:0x10 +0x118 -> 0x20",
+     "call 0x144b64f60 [local+0x48, f:h:0x20+0x158] -> 0x0",
+     "call 0x144d61f60 [local+0x88, local+0x48, str:0x147939270:\"ShowBlackBelt\"] -> 0x81",
+     "stack64 +0x60 -> 0x0",
+     "stack64 +0x88 -> 0x60",
+     "call 0x143dbe0a0 [u32:0x0] -> 0x50",
+     "weak h:0x60 h:0x50 -> true",
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x144d61c90 [h:0x30, local+0x90, str:0x147939270:\"ShowBlackBelt\"] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x143dbe0a0": 80,
+     "0x144cee190": 16,
+     "0x144cf5330": 0,
+     "0x144cf5500": 0,
+     "0x144d0c9b0": 81,
+     "0x144d61bc0": 1,
+     "0x144d61c90": 0,
+     "0x144d61d40": 144,
+     "0x144d61e60": 1,
+     "0x144d61ee0": 1,
+     "0x144d61f60": 129,
+     "0x144e4bb80": 0,
+     "0x144e4bd20": 0,
+     "0x144e4bd30": 0,
+     "0x144e762c0": 0,
+     "0x144e76320": 0,
+     "0x144e76380": 0,
+     "vcmd:170": 48,
+     "weak:60:50": 1,
+     "weak:60:51": 1
+    },
+    "stack32": {},
+    "stack64": {
+     "0x88": 96
+    },
+    "u32": {},
+    "u64": {
+     "10:118": 32
+    },
+    "u8": {}
+   },
+   "id": "ShowBlackBelt__target_null",
+   "short": "ShowBlackBelt"
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowGlowImage",
+   "expect": {
+    "trace": [
+     "call 0x142f1e400 [u32:0x0] -> 0x60",
+     "call 0x144484390 [cmd+0x98, cmd, h:0x60] -> 0x80",
+     "call 0x142f1e400 [u32:0x0] -> 0x60",
+     "load64 h:0x80 +0x10 -> 0x81",
+     "weak h:0x81 h:0x60 -> true",
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x144ce4b10 [u32:0x0] -> 0x40",
+     "call 0x144ce4b10 [u32:0x0] -> 0x40",
+     "weak h:0x40 h:0x40 -> true",
+     "call 0x142f072e0 [f:h:0x30+0x9e8, h:0x40] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [
+    {
+     "kind": "f32bits",
+     "offset": "0xb8",
+     "value": 1112014848
+    },
+    {
+     "kind": "f32bits",
+     "offset": "0xbc",
+     "value": 1056964608
+    },
+    {
+     "kind": "u64",
+     "offset": "0xa8",
+     "value": 4632233691727265792
+    },
+    {
+     "kind": "u64",
+     "offset": "0xb0",
+     "value": 4632233691727265792
+    },
+    {
+     "kind": "u64",
+     "offset": "0xc0",
+     "value": 4564848585086074880
+    },
+    {
+     "kind": "u64",
+     "offset": "0xc8",
+     "value": 4575657222465388544
+    },
+    {
+     "kind": "f32bits",
+     "offset": "0xd0",
+     "value": 1067030938
+    },
+    {
+     "kind": "f32bits",
+     "offset": "0xd4",
+     "value": 1056964608
+    }
+   ],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x142f072e0": 0,
+     "0x142f1e400": 96,
+     "0x144484390": 128,
+     "0x144ce4b10": 64,
+     "0x144d56750": 0,
+     "0x144d5c940": 0,
+     "vcmd:170": 48,
+     "weak:40:40": 1,
+     "weak:81:60": 1
+    },
+    "stack32": {},
+    "stack64": {},
+    "u32": {},
+    "u64": {
+     "80:10": 129
+    },
+    "u8": {}
+   },
+   "id": "ShowGlowImage__component_null",
+   "short": "ShowGlowImage"
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowGlowImage",
+   "expect": {
+    "trace": [
+     "call 0x142f1e400 [u32:0x0] -> 0x60",
+     "call 0x144484390 [cmd+0x98, cmd, h:0x60] -> 0x80",
+     "call 0x142f1e400 [u32:0x0] -> 0x60",
+     "load64 h:0x80 +0x10 -> 0x81",
+     "weak h:0x81 h:0x60 -> true"
+    ],
+    "yield": false
+   },
+   "fields": [
+    {
+     "kind": "f32bits",
+     "offset": "0xb8",
+     "value": 0
+    }
+   ],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x142f072e0": 112,
+     "0x142f1e400": 96,
+     "0x144484390": 128,
+     "0x144ce4b10": 64,
+     "0x144d56750": 0,
+     "0x144d5c940": 0,
+     "vcmd:170": 48,
+     "weak:40:40": 1,
+     "weak:81:60": 1
+    },
+    "stack32": {},
+    "stack64": {},
+    "u32": {},
+    "u64": {
+     "80:10": 129
+    },
+    "u8": {}
+   },
+   "id": "ShowGlowImage__height_zero",
+   "short": "ShowGlowImage"
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowGlowImage",
+   "expect": {
+    "trace": [
+     "call 0x142f1e400 [u32:0x0] -> 0x60",
+     "call 0x144484390 [cmd+0x98, cmd, h:0x60] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [
+    {
+     "kind": "f32bits",
+     "offset": "0xb8",
+     "value": 1112014848
+    },
+    {
+     "kind": "f32bits",
+     "offset": "0xbc",
+     "value": 1056964608
+    },
+    {
+     "kind": "u64",
+     "offset": "0xa8",
+     "value": 4632233691727265792
+    },
+    {
+     "kind": "u64",
+     "offset": "0xb0",
+     "value": 4632233691727265792
+    },
+    {
+     "kind": "u64",
+     "offset": "0xc0",
+     "value": 4564848585086074880
+    },
+    {
+     "kind": "u64",
+     "offset": "0xc8",
+     "value": 4575657222465388544
+    },
+    {
+     "kind": "f32bits",
+     "offset": "0xd0",
+     "value": 1067030938
+    },
+    {
+     "kind": "f32bits",
+     "offset": "0xd4",
+     "value": 1056964608
+    }
+   ],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x142f072e0": 112,
+     "0x142f1e400": 96,
+     "0x144484390": 0,
+     "0x144ce4b10": 64,
+     "0x144d56750": 0,
+     "0x144d5c940": 0,
+     "vcmd:170": 48,
+     "weak:40:40": 1,
+     "weak:81:60": 1
+    },
+    "stack32": {},
+    "stack64": {},
+    "u32": {},
+    "u64": {
+     "80:10": 129
+    },
+    "u8": {}
+   },
+   "id": "ShowGlowImage__instanced_null",
+   "short": "ShowGlowImage"
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowGlowImage",
+   "expect": {
+    "trace": [
+     "call 0x142f1e400 [u32:0x0] -> 0x60",
+     "call 0x144484390 [cmd+0x98, cmd, h:0x60] -> 0x80",
+     "call 0x142f1e400 [u32:0x0] -> 0x60",
+     "load64 h:0x80 +0x10 -> 0x81",
+     "weak h:0x81 h:0x60 -> true",
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x144ce4b10 [u32:0x0] -> 0x40",
+     "call 0x144ce4b10 [u32:0x0] -> 0x40",
+     "weak h:0x40 h:0x40 -> true",
+     "call 0x142f072e0 [f:h:0x30+0x9e8, h:0x40] -> 0x70",
+     "call 0x144d56750 [cmd] -> 0x0",
+     "call 0x144d5c940 [h:0x70, h:0x80, bt:16:00000000000049400000000000004940, f32:0x42480000, f32:0x3f000000, bt:16:0000803f9a99593f0000003f0000803f, f32:0x3f99999a, f32:0x3f000000] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [
+    {
+     "kind": "f32bits",
+     "offset": "0xb8",
+     "value": 1112014848
+    },
+    {
+     "kind": "f32bits",
+     "offset": "0xbc",
+     "value": 1056964608
+    },
+    {
+     "kind": "u64",
+     "offset": "0xa8",
+     "value": 4632233691727265792
+    },
+    {
+     "kind": "u64",
+     "offset": "0xb0",
+     "value": 4632233691727265792
+    },
+    {
+     "kind": "u64",
+     "offset": "0xc0",
+     "value": 4564848585086074880
+    },
+    {
+     "kind": "u64",
+     "offset": "0xc8",
+     "value": 4575657222465388544
+    },
+    {
+     "kind": "f32bits",
+     "offset": "0xd0",
+     "value": 1067030938
+    },
+    {
+     "kind": "f32bits",
+     "offset": "0xd4",
+     "value": 1056964608
+    }
+   ],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x142f072e0": 112,
+     "0x142f1e400": 96,
+     "0x144484390": 128,
+     "0x144ce4b10": 64,
+     "0x144d56750": 0,
+     "0x144d5c940": 0,
+     "vcmd:170": 48,
+     "weak:40:40": 1,
+     "weak:81:60": 1
+    },
+    "stack32": {},
+    "stack64": {},
+    "u32": {},
+    "u64": {
+     "80:10": 129
+    },
+    "u8": {}
+   },
+   "id": "ShowGlowImage__ok",
+   "short": "ShowGlowImage"
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowGlowImage",
+   "expect": {
+    "trace": [
+     "call 0x142f1e400 [u32:0x0] -> 0x60",
+     "call 0x144484390 [cmd+0x98, cmd, h:0x60] -> 0x80",
+     "call 0x142f1e400 [u32:0x0] -> 0x60",
+     "load64 h:0x80 +0x10 -> 0x81",
+     "weak h:0x81 h:0x60 -> false"
+    ],
+    "yield": false
+   },
+   "fields": [
+    {
+     "kind": "f32bits",
+     "offset": "0xb8",
+     "value": 1112014848
+    },
+    {
+     "kind": "f32bits",
+     "offset": "0xbc",
+     "value": 1056964608
+    },
+    {
+     "kind": "u64",
+     "offset": "0xa8",
+     "value": 4632233691727265792
+    },
+    {
+     "kind": "u64",
+     "offset": "0xb0",
+     "value": 4632233691727265792
+    },
+    {
+     "kind": "u64",
+     "offset": "0xc0",
+     "value": 4564848585086074880
+    },
+    {
+     "kind": "u64",
+     "offset": "0xc8",
+     "value": 4575657222465388544
+    },
+    {
+     "kind": "f32bits",
+     "offset": "0xd0",
+     "value": 1067030938
+    },
+    {
+     "kind": "f32bits",
+     "offset": "0xd4",
+     "value": 1056964608
+    }
+   ],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x142f072e0": 112,
+     "0x142f1e400": 96,
+     "0x144484390": 128,
+     "0x144ce4b10": 64,
+     "0x144d56750": 0,
+     "0x144d5c940": 0,
+     "vcmd:170": 48,
+     "weak:40:40": 1,
+     "weak:81:60": 0
+    },
+    "stack32": {},
+    "stack64": {},
+    "u32": {},
+    "u64": {
+     "80:10": 129
+    },
+    "u8": {}
+   },
+   "id": "ShowGlowImage__type_check_fail",
+   "short": "ShowGlowImage"
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowGlowImage",
+   "expect": {
+    "trace": [
+     "call 0x142f1e400 [u32:0x0] -> 0x60",
+     "call 0x144484390 [cmd+0x98, cmd, h:0x60] -> 0x80",
+     "call 0x142f1e400 [u32:0x0] -> 0x60",
+     "load64 h:0x80 +0x10 -> 0x81",
+     "weak h:0x81 h:0x60 -> true",
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x144ce4b10 [u32:0x0] -> 0x40",
+     "call 0x144ce4b10 [u32:0x0] -> 0x40",
+     "weak h:0x40 h:0x40 -> true",
+     "call 0x142f072e0 [f:h:0x30+0x9e8, h:0x40] -> 0x70",
+     "call 0x144d56750 [cmd] -> 0x1",
+     "call 0x144d5c940 [h:0x70, h:0x80, bt:16:00000000000049400000000000004940, f32:0x42480000, f32:0x3f000000, bt:16:0000803f9a99593f0000003f0000803f, f32:0x3f99999a, f32:0x00000000] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [
+    {
+     "kind": "f32bits",
+     "offset": "0xb8",
+     "value": 1112014848
+    },
+    {
+     "kind": "f32bits",
+     "offset": "0xbc",
+     "value": 1056964608
+    },
+    {
+     "kind": "u64",
+     "offset": "0xa8",
+     "value": 4632233691727265792
+    },
+    {
+     "kind": "u64",
+     "offset": "0xb0",
+     "value": 4632233691727265792
+    },
+    {
+     "kind": "u64",
+     "offset": "0xc0",
+     "value": 4564848585086074880
+    },
+    {
+     "kind": "u64",
+     "offset": "0xc8",
+     "value": 4575657222465388544
+    },
+    {
+     "kind": "f32bits",
+     "offset": "0xd0",
+     "value": 1067030938
+    },
+    {
+     "kind": "f32bits",
+     "offset": "0xd4",
+     "value": 1056964608
+    }
+   ],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x142f072e0": 112,
+     "0x142f1e400": 96,
+     "0x144484390": 128,
+     "0x144ce4b10": 64,
+     "0x144d56750": 1,
+     "0x144d5c940": 0,
+     "vcmd:170": 48,
+     "weak:40:40": 1,
+     "weak:81:60": 1
+    },
+    "stack32": {},
+    "stack64": {},
+    "u32": {},
+    "u64": {
+     "80:10": 129
+    },
+    "u8": {}
+   },
+   "id": "ShowGlowImage__wait_true",
+   "short": "ShowGlowImage"
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowGlowImage",
+   "expect": {
+    "trace": [
+     "call 0x142f1e400 [u32:0x0] -> 0x60",
+     "call 0x144484390 [cmd+0x98, cmd, h:0x60] -> 0x80",
+     "call 0x142f1e400 [u32:0x0] -> 0x60",
+     "load64 h:0x80 +0x10 -> 0x81",
+     "weak h:0x81 h:0x60 -> true",
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x144ce4b10 [u32:0x0] -> 0x40",
+     "call 0x144ce4b10 [u32:0x0] -> 0x40",
+     "weak h:0x40 h:0x40 -> false",
+     "call 0x142f072e0 [f:h:0x30+0x9e8, h:0x0] -> 0x70",
+     "call 0x144d56750 [cmd] -> 0x0",
+     "call 0x144d5c940 [h:0x70, h:0x80, bt:16:00000000000049400000000000004940, f32:0x42480000, f32:0x3f000000, bt:16:0000803f9a99593f0000003f0000803f, f32:0x3f99999a, f32:0x3f000000] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [
+    {
+     "kind": "f32bits",
+     "offset": "0xb8",
+     "value": 1112014848
+    },
+    {
+     "kind": "f32bits",
+     "offset": "0xbc",
+     "value": 1056964608
+    },
+    {
+     "kind": "u64",
+     "offset": "0xa8",
+     "value": 4632233691727265792
+    },
+    {
+     "kind": "u64",
+     "offset": "0xb0",
+     "value": 4632233691727265792
+    },
+    {
+     "kind": "u64",
+     "offset": "0xc0",
+     "value": 4564848585086074880
+    },
+    {
+     "kind": "u64",
+     "offset": "0xc8",
+     "value": 4575657222465388544
+    },
+    {
+     "kind": "f32bits",
+     "offset": "0xd0",
+     "value": 1067030938
+    },
+    {
+     "kind": "f32bits",
+     "offset": "0xd4",
+     "value": 1056964608
+    }
+   ],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x142f072e0": 112,
+     "0x142f1e400": 96,
+     "0x144484390": 128,
+     "0x144ce4b10": 64,
+     "0x144d56750": 0,
+     "0x144d5c940": 0,
+     "vcmd:170": 48,
+     "weak:40:40": 0,
+     "weak:81:60": 1
+    },
+    "stack32": {},
+    "stack64": {},
+    "u32": {},
+    "u64": {
+     "80:10": 129
+    },
+    "u8": {}
+   },
+   "id": "ShowGlowImage__weak_mismatch",
+   "short": "ShowGlowImage"
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowGlowImage",
+   "expect": {
+    "trace": [
+     "call 0x142f1e400 [u32:0x0] -> 0x60",
+     "call 0x144484390 [cmd+0x98, cmd, h:0x60] -> 0x80",
+     "call 0x142f1e400 [u32:0x0] -> 0x60",
+     "load64 h:0x80 +0x10 -> 0x81",
+     "weak h:0x81 h:0x60 -> true",
+     "vcmd 0x170 [] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [
+    {
+     "kind": "f32bits",
+     "offset": "0xb8",
+     "value": 1112014848
+    },
+    {
+     "kind": "f32bits",
+     "offset": "0xbc",
+     "value": 1056964608
+    },
+    {
+     "kind": "u64",
+     "offset": "0xa8",
+     "value": 4632233691727265792
+    },
+    {
+     "kind": "u64",
+     "offset": "0xb0",
+     "value": 4632233691727265792
+    },
+    {
+     "kind": "u64",
+     "offset": "0xc0",
+     "value": 4564848585086074880
+    },
+    {
+     "kind": "u64",
+     "offset": "0xc8",
+     "value": 4575657222465388544
+    },
+    {
+     "kind": "f32bits",
+     "offset": "0xd0",
+     "value": 1067030938
+    },
+    {
+     "kind": "f32bits",
+     "offset": "0xd4",
+     "value": 1056964608
+    }
+   ],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x142f072e0": 112,
+     "0x142f1e400": 96,
+     "0x144484390": 128,
+     "0x144ce4b10": 64,
+     "0x144d56750": 0,
+     "0x144d5c940": 0,
+     "vcmd:170": 0,
+     "weak:40:40": 1,
+     "weak:81:60": 1
+    },
+    "stack32": {},
+    "stack64": {},
+    "u32": {},
+    "u64": {
+     "80:10": 129
+    },
+    "u8": {}
+   },
+   "id": "ShowGlowImage__world_null",
+   "short": "ShowGlowImage"
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowInputGuide",
+   "expect": {
+    "trace": [
+     "call 0x144cee190 [u32:0x0] -> 0x10",
+     "load64 h:0x10 +0x118 -> 0x20",
+     "load64 h:0x10 +0x118 -> 0x20",
+     "call 0x144b64f60 [local+0x48, f:h:0x20+0x1f8] -> 0x0",
+     "call 0x144d61f60 [local+0x98, local+0x48, str:0x147939480:\"ShowInputGuide\"] -> 0x81",
+     "stack64 +0x60 -> 0x0",
+     "stack64 +0x98 -> 0x60",
+     "call 0x143dbe0a0 [u32:0x0] -> 0x50",
+     "weak h:0x60 h:0x50 -> true",
+     "stack64 +0x98 -> 0x60",
+     "call 0x143dbe0a0 [u32:0x0] -> 0x50",
+     "weak h:0x60 h:0x50 -> true",
+     "call 0x144d0c9b0 [u32:0x0] -> 0x51",
+     "weak h:0x60 h:0x51 -> true",
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x144d61d40 [h:0x30, local+0xa0, str:0x147939480:\"ShowInputGuide\"] -> 0x0",
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x144d61c90 [h:0x30, local+0xa0, str:0x147939480:\"ShowInputGuide\"] -> 0x90",
+     "call 0x144d61bc0 [h:0x90, str:0x147939480:\"ShowInputGuide\"] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [
+    {
+     "kind": "u8",
+     "offset": "0x98",
+     "value": 2
+    },
+    {
+     "kind": "u8",
+     "offset": "0xb0",
+     "value": 1
+    }
+   ],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x143dbe0a0": 80,
+     "0x144cee190": 16,
+     "0x144cf5330": 0,
+     "0x144cf5500": 0,
+     "0x144d0c9b0": 81,
+     "0x144d61bc0": 0,
+     "0x144d61c90": 144,
+     "0x144d61d40": 0,
+     "0x144d61e60": 1,
+     "0x144d61ee0": 1,
+     "0x144d61f60": 129,
+     "0x144e4bb80": 0,
+     "0x144e4bd20": 0,
+     "0x144e4bd30": 0,
+     "0x144e762c0": 0,
+     "0x144e76320": 0,
+     "0x144e76380": 0,
+     "vcmd:170": 48,
+     "weak:60:50": 1,
+     "weak:60:51": 1
+    },
+    "stack32": {},
+    "stack64": {
+     "0x98": 96
+    },
+    "u32": {},
+    "u64": {
+     "10:118": 32
+    },
+    "u8": {}
+   },
+   "id": "ShowInputGuide__fallback_alive_false",
+   "short": "ShowInputGuide"
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowInputGuide",
+   "expect": {
+    "trace": [
+     "call 0x144cee190 [u32:0x0] -> 0x10",
+     "load64 h:0x10 +0x118 -> 0x20",
+     "load64 h:0x10 +0x118 -> 0x20",
+     "call 0x144b64f60 [local+0x48, f:h:0x20+0x1f8] -> 0x0",
+     "call 0x144d61f60 [local+0x98, local+0x48, str:0x147939480:\"ShowInputGuide\"] -> 0x81",
+     "stack64 +0x60 -> 0x0",
+     "stack64 +0x98 -> 0x60",
+     "call 0x143dbe0a0 [u32:0x0] -> 0x50",
+     "weak h:0x60 h:0x50 -> true",
+     "stack64 +0x98 -> 0x60",
+     "call 0x143dbe0a0 [u32:0x0] -> 0x50",
+     "weak h:0x60 h:0x50 -> true",
+     "call 0x144d0c9b0 [u32:0x0] -> 0x51",
+     "weak h:0x60 h:0x51 -> true",
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x144d61d40 [h:0x30, local+0xa0, str:0x147939480:\"ShowInputGuide\"] -> 0x0",
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x144d61c90 [h:0x30, local+0xa0, str:0x147939480:\"ShowInputGuide\"] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [
+    {
+     "kind": "u8",
+     "offset": "0x98",
+     "value": 2
+    },
+    {
+     "kind": "u8",
+     "offset": "0xb0",
+     "value": 1
+    }
+   ],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x143dbe0a0": 80,
+     "0x144cee190": 16,
+     "0x144cf5330": 0,
+     "0x144cf5500": 0,
+     "0x144d0c9b0": 81,
+     "0x144d61bc0": 1,
+     "0x144d61c90": 0,
+     "0x144d61d40": 0,
+     "0x144d61e60": 1,
+     "0x144d61ee0": 1,
+     "0x144d61f60": 129,
+     "0x144e4bb80": 0,
+     "0x144e4bd20": 0,
+     "0x144e4bd30": 0,
+     "0x144e762c0": 0,
+     "0x144e76320": 0,
+     "0x144e76380": 0,
+     "vcmd:170": 48,
+     "weak:60:50": 1,
+     "weak:60:51": 1
+    },
+    "stack32": {},
+    "stack64": {
+     "0x98": 96
+    },
+    "u32": {},
+    "u64": {
+     "10:118": 32
+    },
+    "u8": {}
+   },
+   "id": "ShowInputGuide__fallback_null",
+   "short": "ShowInputGuide"
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowInputGuide",
+   "expect": {
+    "trace": [
+     "call 0x144cee190 [u32:0x0] -> 0x10",
+     "load64 h:0x10 +0x118 -> 0x20",
+     "load64 h:0x10 +0x118 -> 0x20",
+     "call 0x144b64f60 [local+0x48, f:h:0x20+0x1f8] -> 0x0",
+     "call 0x144d61f60 [local+0x98, local+0x48, str:0x147939480:\"ShowInputGuide\"] -> 0x81",
+     "stack64 +0x60 -> 0x0",
+     "stack64 +0x98 -> 0x60",
+     "call 0x143dbe0a0 [u32:0x0] -> 0x50",
+     "weak h:0x60 h:0x50 -> true",
+     "stack64 +0x98 -> 0x60",
+     "call 0x143dbe0a0 [u32:0x0] -> 0x50",
+     "weak h:0x60 h:0x50 -> true",
+     "call 0x144d0c9b0 [u32:0x0] -> 0x51",
+     "weak h:0x60 h:0x51 -> true",
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x144d61d40 [h:0x30, local+0xa0, str:0x147939480:\"ShowInputGuide\"] -> 0x0",
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x144d61c90 [h:0x30, local+0xa0, str:0x147939480:\"ShowInputGuide\"] -> 0x90",
+     "call 0x144d61bc0 [h:0x90, str:0x147939480:\"ShowInputGuide\"] -> 0x1",
+     "call 0x144e4bd30 [h:0x90, u8:0x2, cmd+0xa0] -> 0x0",
+     "call 0x144e4bd20 [h:0x90, u8:0x1] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [
+    {
+     "kind": "u8",
+     "offset": "0x98",
+     "value": 2
+    },
+    {
+     "kind": "u8",
+     "offset": "0xb0",
+     "value": 1
+    }
+   ],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x143dbe0a0": 80,
+     "0x144cee190": 16,
+     "0x144cf5330": 0,
+     "0x144cf5500": 0,
+     "0x144d0c9b0": 81,
+     "0x144d61bc0": 1,
+     "0x144d61c90": 144,
+     "0x144d61d40": 0,
+     "0x144d61e60": 1,
+     "0x144d61ee0": 1,
+     "0x144d61f60": 129,
+     "0x144e4bb80": 0,
+     "0x144e4bd20": 0,
+     "0x144e4bd30": 0,
+     "0x144e762c0": 0,
+     "0x144e76320": 0,
+     "0x144e76380": 0,
+     "vcmd:170": 48,
+     "weak:60:50": 1,
+     "weak:60:51": 1
+    },
+    "stack32": {},
+    "stack64": {
+     "0x98": 96
+    },
+    "u32": {},
+    "u64": {
+     "10:118": 32
+    },
+    "u8": {}
+   },
+   "id": "ShowInputGuide__fallback_ok",
+   "short": "ShowInputGuide"
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowInputGuide",
+   "expect": {
+    "trace": [
+     "call 0x144cee190 [u32:0x0] -> 0x10",
+     "load64 h:0x10 +0x118 -> 0x20",
+     "load64 h:0x10 +0x118 -> 0x20",
+     "call 0x144b64f60 [local+0x48, f:h:0x20+0x1f8] -> 0x0",
+     "call 0x144d61f60 [local+0x98, local+0x48, str:0x147939480:\"ShowInputGuide\"] -> 0x81",
+     "stack64 +0x60 -> 0x0",
+     "stack64 +0x98 -> 0x60",
+     "call 0x143dbe0a0 [u32:0x0] -> 0x50",
+     "weak h:0x60 h:0x50 -> true",
+     "stack64 +0x98 -> 0x60",
+     "call 0x143dbe0a0 [u32:0x0] -> 0x50",
+     "weak h:0x60 h:0x50 -> true",
+     "call 0x144d0c9b0 [u32:0x0] -> 0x51",
+     "weak h:0x60 h:0x51 -> true",
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x144d61d40 [h:0x30, local+0xa0, str:0x147939480:\"ShowInputGuide\"] -> 0x90",
+     "call 0x144e4bd30 [h:0x90, u8:0x2, cmd+0xa0] -> 0x0",
+     "call 0x144e4bd20 [h:0x90, u8:0x1] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [
+    {
+     "kind": "u8",
+     "offset": "0x98",
+     "value": 2
+    },
+    {
+     "kind": "u8",
+     "offset": "0xb0",
+     "value": 1
+    }
+   ],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x143dbe0a0": 80,
+     "0x144cee190": 16,
+     "0x144cf5330": 0,
+     "0x144cf5500": 0,
+     "0x144d0c9b0": 81,
+     "0x144d61bc0": 1,
+     "0x144d61c90": 144,
+     "0x144d61d40": 144,
+     "0x144d61e60": 1,
+     "0x144d61ee0": 1,
+     "0x144d61f60": 129,
+     "0x144e4bb80": 0,
+     "0x144e4bd20": 0,
+     "0x144e4bd30": 0,
+     "0x144e762c0": 0,
+     "0x144e76320": 0,
+     "0x144e76380": 0,
+     "vcmd:170": 48,
+     "weak:60:50": 1,
+     "weak:60:51": 1
+    },
+    "stack32": {},
+    "stack64": {
+     "0x98": 96
+    },
+    "u32": {},
+    "u64": {
+     "10:118": 32
+    },
+    "u8": {}
+   },
+   "id": "ShowInputGuide__fast_ok",
+   "short": "ShowInputGuide"
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowInputGuide",
+   "expect": {
+    "trace": [
+     "call 0x144cee190 [u32:0x0] -> 0x10",
+     "load64 h:0x10 +0x118 -> 0x0",
+     "call 0x1413ee610 [h:0x10] -> 0x0",
+     "load64 h:0x10 +0x118 -> 0x0",
+     "call 0x141178c10 [local+0x20] -> 0x0",
+     "call 0x144d61f60 [local+0x98, local+0x20, str:0x147939480:\"ShowInputGuide\"] -> 0x81",
+     "stack64 +0x38 -> 0x55",
+     "call 0x1411c4430 [h:0x55] -> 0x0",
+     "stack64 +0x98 -> 0x60",
+     "call 0x143dbe0a0 [u32:0x0] -> 0x50",
+     "weak h:0x60 h:0x50 -> true",
+     "stack64 +0x98 -> 0x60",
+     "call 0x143dbe0a0 [u32:0x0] -> 0x50",
+     "weak h:0x60 h:0x50 -> true",
+     "call 0x144d0c9b0 [u32:0x0] -> 0x51",
+     "weak h:0x60 h:0x51 -> true",
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x144d61d40 [h:0x30, local+0xa0, str:0x147939480:\"ShowInputGuide\"] -> 0x90",
+     "call 0x144e4bd30 [h:0x90, u8:0x2, cmd+0xa0] -> 0x0",
+     "call 0x144e4bd20 [h:0x90, u8:0x1] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [
+    {
+     "kind": "u8",
+     "offset": "0x98",
+     "value": 2
+    },
+    {
+     "kind": "u8",
+     "offset": "0xb0",
+     "value": 1
+    }
+   ],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x143dbe0a0": 80,
+     "0x144cee190": 16,
+     "0x144cf5330": 0,
+     "0x144cf5500": 0,
+     "0x144d0c9b0": 81,
+     "0x144d61bc0": 1,
+     "0x144d61c90": 144,
+     "0x144d61d40": 144,
+     "0x144d61e60": 1,
+     "0x144d61ee0": 1,
+     "0x144d61f60": 129,
+     "0x144e4bb80": 0,
+     "0x144e4bd20": 0,
+     "0x144e4bd30": 0,
+     "0x144e762c0": 0,
+     "0x144e76320": 0,
+     "0x144e76380": 0,
+     "vcmd:170": 48,
+     "weak:60:50": 1,
+     "weak:60:51": 1
+    },
+    "stack32": {},
+    "stack64": {
+     "0x38": 85,
+     "0x60": 0,
+     "0x98": 96
+    },
+    "u32": {},
+    "u64": {},
+    "u8": {}
+   },
+   "id": "ShowInputGuide__slow_temp_freed",
+   "short": "ShowInputGuide"
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowInputGuide",
+   "expect": {
+    "trace": [
+     "call 0x144cee190 [u32:0x0] -> 0x10",
+     "load64 h:0x10 +0x118 -> 0x20",
+     "load64 h:0x10 +0x118 -> 0x20",
+     "call 0x144b64f60 [local+0x48, f:h:0x20+0x1f8] -> 0x0",
+     "call 0x144d61f60 [local+0x98, local+0x48, str:0x147939480:\"ShowInputGuide\"] -> 0x81",
+     "stack64 +0x60 -> 0x0",
+     "stack64 +0x98 -> 0x60",
+     "call 0x143dbe0a0 [u32:0x0] -> 0x50",
+     "weak h:0x60 h:0x50 -> false"
+    ],
+    "yield": false
+   },
+   "fields": [
+    {
+     "kind": "u8",
+     "offset": "0x98",
+     "value": 2
+    },
+    {
+     "kind": "u8",
+     "offset": "0xb0",
+     "value": 1
+    }
+   ],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x143dbe0a0": 80,
+     "0x144cee190": 16,
+     "0x144cf5330": 0,
+     "0x144cf5500": 0,
+     "0x144d0c9b0": 81,
+     "0x144d61bc0": 1,
+     "0x144d61c90": 144,
+     "0x144d61d40": 144,
+     "0x144d61e60": 1,
+     "0x144d61ee0": 1,
+     "0x144d61f60": 129,
+     "0x144e4bb80": 0,
+     "0x144e4bd20": 0,
+     "0x144e4bd30": 0,
+     "0x144e762c0": 0,
+     "0x144e76320": 0,
+     "0x144e76380": 0,
+     "vcmd:170": 48,
+     "weak:60:50": 0,
+     "weak:60:51": 1
+    },
+    "stack32": {},
+    "stack64": {
+     "0x98": 96
+    },
+    "u32": {},
+    "u64": {
+     "10:118": 32
+    },
+    "u8": {}
+   },
+   "id": "ShowInputGuide__weak1_match_false",
+   "short": "ShowInputGuide"
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowInputGuide",
+   "expect": {
+    "trace": [
+     "call 0x144cee190 [u32:0x0] -> 0x10",
+     "load64 h:0x10 +0x118 -> 0x20",
+     "load64 h:0x10 +0x118 -> 0x20",
+     "call 0x144b64f60 [local+0x48, f:h:0x20+0x1f8] -> 0x0",
+     "call 0x144d61f60 [local+0x98, local+0x48, str:0x147939480:\"ShowInputGuide\"] -> 0x81",
+     "stack64 +0x60 -> 0x0",
+     "stack64 +0x98 -> 0x60",
+     "call 0x143dbe0a0 [u32:0x0] -> 0x50",
+     "weak h:0x60 h:0x50 -> true",
+     "stack64 +0x98 -> 0x60",
+     "call 0x143dbe0a0 [u32:0x0] -> 0x50",
+     "weak h:0x60 h:0x50 -> true",
+     "call 0x144d0c9b0 [u32:0x0] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [
+    {
+     "kind": "u8",
+     "offset": "0x98",
+     "value": 2
+    },
+    {
+     "kind": "u8",
+     "offset": "0xb0",
+     "value": 1
+    }
+   ],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x143dbe0a0": 80,
+     "0x144cee190": 16,
+     "0x144cf5330": 0,
+     "0x144cf5500": 0,
+     "0x144d0c9b0": 0,
+     "0x144d61bc0": 1,
+     "0x144d61c90": 144,
+     "0x144d61d40": 144,
+     "0x144d61e60": 1,
+     "0x144d61ee0": 1,
+     "0x144d61f60": 129,
+     "0x144e4bb80": 0,
+     "0x144e4bd20": 0,
+     "0x144e4bd30": 0,
+     "0x144e762c0": 0,
+     "0x144e76320": 0,
+     "0x144e76380": 0,
+     "vcmd:170": 48,
+     "weak:60:50": 1,
+     "weak:60:51": 1
+    },
+    "stack32": {},
+    "stack64": {
+     "0x98": 96
+    },
+    "u32": {},
+    "u64": {
+     "10:118": 32
+    },
+    "u8": {}
+   },
+   "id": "ShowInputGuide__weak3_fail",
+   "short": "ShowInputGuide"
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowInputGuide",
+   "expect": {
+    "trace": [
+     "call 0x144cee190 [u32:0x0] -> 0x10",
+     "load64 h:0x10 +0x118 -> 0x20",
+     "load64 h:0x10 +0x118 -> 0x20",
+     "call 0x144b64f60 [local+0x48, f:h:0x20+0x1f8] -> 0x0",
+     "call 0x144d61f60 [local+0x98, local+0x48, str:0x147939480:\"ShowInputGuide\"] -> 0x81",
+     "stack64 +0x60 -> 0x0",
+     "stack64 +0x98 -> 0x60",
+     "call 0x143dbe0a0 [u32:0x0] -> 0x50",
+     "weak h:0x60 h:0x50 -> true",
+     "stack64 +0x98 -> 0x60",
+     "call 0x143dbe0a0 [u32:0x0] -> 0x50",
+     "weak h:0x60 h:0x50 -> true",
+     "call 0x144d0c9b0 [u32:0x0] -> 0x51",
+     "weak h:0x60 h:0x51 -> false"
+    ],
+    "yield": false
+   },
+   "fields": [
+    {
+     "kind": "u8",
+     "offset": "0x98",
+     "value": 2
+    },
+    {
+     "kind": "u8",
+     "offset": "0xb0",
+     "value": 1
+    }
+   ],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x143dbe0a0": 80,
+     "0x144cee190": 16,
+     "0x144cf5330": 0,
+     "0x144cf5500": 0,
+     "0x144d0c9b0": 81,
+     "0x144d61bc0": 1,
+     "0x144d61c90": 144,
+     "0x144d61d40": 144,
+     "0x144d61e60": 1,
+     "0x144d61ee0": 1,
+     "0x144d61f60": 129,
+     "0x144e4bb80": 0,
+     "0x144e4bd20": 0,
+     "0x144e4bd30": 0,
+     "0x144e762c0": 0,
+     "0x144e76320": 0,
+     "0x144e76380": 0,
+     "vcmd:170": 48,
+     "weak:60:50": 1,
+     "weak:60:51": 0
+    },
+    "stack32": {},
+    "stack64": {
+     "0x98": 96
+    },
+    "u32": {},
+    "u64": {
+     "10:118": 32
+    },
+    "u8": {}
+   },
+   "id": "ShowInputGuide__weak3_match_false",
+   "short": "ShowInputGuide"
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowMainGameHud",
+   "expect": {
+    "trace": [
+     "call 0x143dbe0a0 [u32:0x0] -> 0x0",
+     "vcall h:0x300 0x8 [h:0x0] -> 0x90",
+     "call 0x143dbe0a0 [u32:0x0] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [
+    {
+     "kind": "u64",
+     "offset": "0xa0",
+     "value": 768
+    },
+    {
+     "kind": "u32",
+     "offset": "0xa8",
+     "value": 3
+    }
+   ],
+   "host": {
+    "array64": {
+     "200:0": 513,
+     "200:1": 514
+    },
+    "fname": {
+     "0x5": 270532608,
+     "0x6": 270532608
+    },
+    "returns": {
+     "0x1411c4430": 0,
+     "0x1413e9c20": 176,
+     "0x143dbe0a0": 0,
+     "0x143dc4f40": 0,
+     "0x143dcc070": 0,
+     "0x144d61c90": 160,
+     "vc:300:8:0": 144,
+     "vcmd:170": 48,
+     "weak:90:50": 1
+    },
+    "stack32": {
+     "0x28": 2
+    },
+    "stack64": {
+     "0x20": 512
+    },
+    "u32": {
+     "200:c": 9,
+     "201:c": 5,
+     "202:c": 6
+    },
+    "u64": {},
+    "u8": {
+     "b0:b4": 0
+    }
+   },
+   "id": "ShowMainGameHud__created_weak_fail",
+   "short": "ShowMainGameHud"
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowMainGameHud",
+   "expect": {
+    "trace": [
+     "call 0x143dbe0a0 [u32:0x0] -> 0x50",
+     "vcall h:0x300 0x8 [h:0x50] -> 0x90",
+     "call 0x143dbe0a0 [u32:0x0] -> 0x50",
+     "weak h:0x90 h:0x50 -> true",
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x143dcc070 [h:0x30, local+0x20, local+0x40, u8:0x1] -> 0x0",
+     "stack64 +0x20 -> 0x200",
+     "stack32 +0x28 -> u32:0x2",
+     "array64 h:0x200 [0x0] -> 0x201",
+     "load32 h:0x201 +0xc -> u32:0x5",
+     "fname 0x5 -> flags 0x10200000",
+     "array64 h:0x200 [0x1] -> 0x202",
+     "load32 h:0x202 +0xc -> u32:0x6",
+     "fname 0x6 -> flags 0x10200000",
+     "call 0x144d61c90 [h:0x30, local+0x40, str:0x147939688:\"ShowMainGameHud\"] -> 0x0",
+     "call 0x1411c4430 [h:0x200] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [
+    {
+     "kind": "u64",
+     "offset": "0xa0",
+     "value": 768
+    },
+    {
+     "kind": "u32",
+     "offset": "0xa8",
+     "value": 3
+    }
+   ],
+   "host": {
+    "array64": {
+     "200:0": 513,
+     "200:1": 514
+    },
+    "fname": {
+     "0x5": 270532608,
+     "0x6": 270532608
+    },
+    "returns": {
+     "0x1411c4430": 0,
+     "0x1413e9c20": 176,
+     "0x143dbe0a0": 80,
+     "0x143dc4f40": 0,
+     "0x143dcc070": 0,
+     "0x144d61c90": 0,
+     "vc:300:8:0": 144,
+     "vcmd:170": 48,
+     "weak:90:50": 1
+    },
+    "stack32": {
+     "0x28": 2
+    },
+    "stack64": {
+     "0x20": 512
+    },
+    "u32": {
+     "200:c": 9,
+     "201:c": 5,
+     "202:c": 6
+    },
+    "u64": {},
+    "u8": {
+     "b0:b4": 0
+    }
+   },
+   "id": "ShowMainGameHud__hud_null",
+   "short": "ShowMainGameHud"
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowMainGameHud",
+   "expect": {
+    "trace": [
+     "call 0x143dbe0a0 [u32:0x0] -> 0x50",
+     "vcall h:0x300 0x8 [h:0x50] -> 0x90",
+     "call 0x143dbe0a0 [u32:0x0] -> 0x50",
+     "weak h:0x90 h:0x50 -> true",
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x143dcc070 [h:0x30, local+0x20, local+0x40, u8:0x1] -> 0x0",
+     "stack64 +0x20 -> 0x200",
+     "stack32 +0x28 -> u32:0x2",
+     "array64 h:0x200 [0x0] -> 0x201",
+     "load32 h:0x201 +0xc -> u32:0x5",
+     "fname 0x5 -> flags 0x10200000",
+     "array64 h:0x200 [0x1] -> 0x202",
+     "load32 h:0x202 +0xc -> u32:0x6",
+     "fname 0x6 -> flags 0x10200000",
+     "call 0x143dbe0a0 [u32:0x0] -> 0x50",
+     "weak h:0x90 h:0x50 -> true",
+     "call 0x1413e9c20 [h:0x90, u64:0x1234, u32:0x1] -> 0xb0",
+     "load8 h:0xb0 +0xb4 -> u8:0x1",
+     "call 0x1411c4430 [h:0x200] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [
+    {
+     "kind": "u64",
+     "offset": "0xa0",
+     "value": 768
+    },
+    {
+     "kind": "u32",
+     "offset": "0xa8",
+     "value": 3
+    },
+    {
+     "kind": "u64",
+     "offset": "0xac",
+     "value": 4660
+    }
+   ],
+   "host": {
+    "array64": {
+     "200:0": 513,
+     "200:1": 514
+    },
+    "fname": {
+     "0x5": 270532608,
+     "0x6": 270532608
+    },
+    "returns": {
+     "0x1411c4430": 0,
+     "0x1413e9c20": 176,
+     "0x143dbe0a0": 80,
+     "0x143dc4f40": 0,
+     "0x143dcc070": 0,
+     "0x144d61c90": 160,
+     "vc:300:8:0": 144,
+     "vcmd:170": 48,
+     "weak:90:50": 1
+    },
+    "stack32": {
+     "0x28": 2
+    },
+    "stack64": {
+     "0x20": 512
+    },
+    "u32": {
+     "200:c": 9,
+     "201:c": 5,
+     "202:c": 6
+    },
+    "u64": {},
+    "u8": {
+     "b0:b4": 1
+    }
+   },
+   "id": "ShowMainGameHud__init_b4_nonzero",
+   "short": "ShowMainGameHud"
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowMainGameHud",
+   "expect": {
+    "trace": [
+     "call 0x143dbe0a0 [u32:0x0] -> 0x50",
+     "vcall h:0x300 0x8 [h:0x50] -> 0x90",
+     "call 0x143dbe0a0 [u32:0x0] -> 0x50",
+     "weak h:0x90 h:0x50 -> true",
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x143dcc070 [h:0x30, local+0x20, local+0x40, u8:0x1] -> 0x0",
+     "stack64 +0x20 -> 0x200",
+     "stack32 +0x28 -> u32:0x2",
+     "array64 h:0x200 [0x0] -> 0x201",
+     "load32 h:0x201 +0xc -> u32:0x5",
+     "fname 0x5 -> flags 0x10200000",
+     "array64 h:0x200 [0x1] -> 0x202",
+     "load32 h:0x202 +0xc -> u32:0x6",
+     "fname 0x6 -> flags 0x10200000",
+     "call 0x143dbe0a0 [u32:0x0] -> 0x50",
+     "weak h:0x90 h:0x50 -> true",
+     "call 0x1413e9c20 [h:0x90, u64:0x1234, u32:0x1] -> 0x0",
+     "call 0x1411c4430 [h:0x200] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [
+    {
+     "kind": "u64",
+     "offset": "0xa0",
+     "value": 768
+    },
+    {
+     "kind": "u32",
+     "offset": "0xa8",
+     "value": 3
+    },
+    {
+     "kind": "u64",
+     "offset": "0xac",
+     "value": 4660
+    }
+   ],
+   "host": {
+    "array64": {
+     "200:0": 513,
+     "200:1": 514
+    },
+    "fname": {
+     "0x5": 270532608,
+     "0x6": 270532608
+    },
+    "returns": {
+     "0x1411c4430": 0,
+     "0x1413e9c20": 0,
+     "0x143dbe0a0": 80,
+     "0x143dc4f40": 0,
+     "0x143dcc070": 0,
+     "0x144d61c90": 160,
+     "vc:300:8:0": 144,
+     "vcmd:170": 48,
+     "weak:90:50": 1
+    },
+    "stack32": {
+     "0x28": 2
+    },
+    "stack64": {
+     "0x20": 512
+    },
+    "u32": {
+     "200:c": 9,
+     "201:c": 5,
+     "202:c": 6
+    },
+    "u64": {},
+    "u8": {
+     "b0:b4": 0
+    }
+   },
+   "id": "ShowMainGameHud__init_created_null",
+   "short": "ShowMainGameHud"
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowMainGameHud",
+   "expect": {
+    "trace": [
+     "call 0x143dbe0a0 [u32:0x0] -> 0x50",
+     "vcall h:0x300 0x8 [h:0x50] -> 0x90",
+     "call 0x143dbe0a0 [u32:0x0] -> 0x50",
+     "weak h:0x90 h:0x50 -> true",
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x143dcc070 [h:0x30, local+0x20, local+0x40, u8:0x1] -> 0x0",
+     "stack64 +0x20 -> 0x200",
+     "stack32 +0x28 -> u32:0x2",
+     "array64 h:0x200 [0x0] -> 0x201",
+     "load32 h:0x201 +0xc -> u32:0x5",
+     "fname 0x5 -> flags 0x10200000",
+     "array64 h:0x200 [0x1] -> 0x202",
+     "load32 h:0x202 +0xc -> u32:0x6",
+     "fname 0x6 -> flags 0x10200000",
+     "call 0x144d61c90 [h:0x30, local+0x40, str:0x147939688:\"ShowMainGameHud\"] -> 0xa0",
+     "call 0x143dc4f40 [h:0xa0, u32:0x3] -> 0x0",
+     "call 0x1411c4430 [h:0x200] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [
+    {
+     "kind": "u64",
+     "offset": "0xa0",
+     "value": 768
+    },
+    {
+     "kind": "u32",
+     "offset": "0xa8",
+     "value": 3
+    }
+   ],
+   "host": {
+    "array64": {
+     "200:0": 513,
+     "200:1": 514
+    },
+    "fname": {
+     "0x5": 270532608,
+     "0x6": 270532608
+    },
+    "returns": {
+     "0x1411c4430": 0,
+     "0x1413e9c20": 176,
+     "0x143dbe0a0": 80,
+     "0x143dc4f40": 0,
+     "0x143dcc070": 0,
+     "0x144d61c90": 160,
+     "vc:300:8:0": 144,
+     "vcmd:170": 48,
+     "weak:90:50": 1
+    },
+    "stack32": {
+     "0x28": 2
+    },
+    "stack64": {
+     "0x20": 512
+    },
+    "u32": {
+     "200:c": 9,
+     "201:c": 5,
+     "202:c": 6
+    },
+    "u64": {},
+    "u8": {
+     "b0:b4": 0
+    }
+   },
+   "id": "ShowMainGameHud__ok_no_init",
+   "short": "ShowMainGameHud"
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowMainGameHud",
+   "expect": {
+    "trace": [
+     "call 0x143dbe0a0 [u32:0x0] -> 0x50",
+     "vcall h:0x300 0x8 [h:0x50] -> 0x90",
+     "call 0x143dbe0a0 [u32:0x0] -> 0x50",
+     "weak h:0x90 h:0x50 -> true",
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x143dcc070 [h:0x30, local+0x20, local+0x40, u8:0x1] -> 0x0",
+     "stack64 +0x20 -> 0x200",
+     "stack32 +0x28 -> u32:0x2",
+     "array64 h:0x200 [0x0] -> 0x201",
+     "load32 h:0x201 +0xc -> u32:0x5",
+     "fname 0x5 -> flags 0x10200000",
+     "array64 h:0x200 [0x1] -> 0x202",
+     "load32 h:0x202 +0xc -> u32:0x6",
+     "fname 0x6 -> flags 0x10200000",
+     "call 0x143dbe0a0 [u32:0x0] -> 0x50",
+     "weak h:0x90 h:0x50 -> true",
+     "call 0x1413e9c20 [h:0x90, u64:0x1234, u32:0x1] -> 0xb0",
+     "load8 h:0xb0 +0xb4 -> u8:0x0",
+     "call 0x144d61c90 [h:0x30, local+0x40, str:0x147939688:\"ShowMainGameHud\"] -> 0xa0",
+     "vcall h:0xa0 0x250 [h:0xb0, u32:0x0] -> 0x0",
+     "call 0x143dc4f40 [h:0xa0, u32:0x3] -> 0x0",
+     "call 0x1411c4430 [h:0x200] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [
+    {
+     "kind": "u64",
+     "offset": "0xa0",
+     "value": 768
+    },
+    {
+     "kind": "u32",
+     "offset": "0xa8",
+     "value": 3
+    },
+    {
+     "kind": "u64",
+     "offset": "0xac",
+     "value": 4660
+    }
+   ],
+   "host": {
+    "array64": {
+     "200:0": 513,
+     "200:1": 514
+    },
+    "fname": {
+     "0x5": 270532608,
+     "0x6": 270532608
+    },
+    "returns": {
+     "0x1411c4430": 0,
+     "0x1413e9c20": 176,
+     "0x143dbe0a0": 80,
+     "0x143dc4f40": 0,
+     "0x143dcc070": 0,
+     "0x144d61c90": 160,
+     "vc:300:8:0": 144,
+     "vcmd:170": 48,
+     "weak:90:50": 1
+    },
+    "stack32": {
+     "0x28": 2
+    },
+    "stack64": {
+     "0x20": 512
+    },
+    "u32": {
+     "200:c": 9,
+     "201:c": 5,
+     "202:c": 6
+    },
+    "u64": {},
+    "u8": {
+     "b0:b4": 0
+    }
+   },
+   "id": "ShowMainGameHud__ok_with_init",
+   "short": "ShowMainGameHud"
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowMainGameHud",
+   "expect": {
+    "trace": [
+     "call 0x143dbe0a0 [u32:0x0] -> 0x50",
+     "vcall h:0x300 0x8 [h:0x50] -> 0x90",
+     "call 0x143dbe0a0 [u32:0x0] -> 0x50",
+     "weak h:0x90 h:0x50 -> true",
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x143dcc070 [h:0x30, local+0x20, local+0x40, u8:0x1] -> 0x0",
+     "stack64 +0x20 -> 0x200",
+     "stack32 +0x28 -> u32:0x2",
+     "array64 h:0x200 [0x0] -> 0x201",
+     "load32 h:0x201 +0xc -> u32:0x5",
+     "fname 0x5 -> flags 0x10200000",
+     "array64 h:0x200 [0x1] -> 0x202",
+     "load32 h:0x202 +0xc -> u32:0x6",
+     "fname 0x6 -> flags 0x00000000",
+     "call 0x1411c4430 [h:0x200] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [
+    {
+     "kind": "u64",
+     "offset": "0xa0",
+     "value": 768
+    },
+    {
+     "kind": "u32",
+     "offset": "0xa8",
+     "value": 3
+    }
+   ],
+   "host": {
+    "array64": {
+     "200:0": 513,
+     "200:1": 514
+    },
+    "fname": {
+     "0x5": 270532608,
+     "0x6": 0
+    },
+    "returns": {
+     "0x1411c4430": 0,
+     "0x1413e9c20": 176,
+     "0x143dbe0a0": 80,
+     "0x143dc4f40": 0,
+     "0x143dcc070": 0,
+     "0x144d61c90": 160,
+     "vc:300:8:0": 144,
+     "vcmd:170": 48,
+     "weak:90:50": 1
+    },
+    "stack32": {
+     "0x28": 2
+    },
+    "stack64": {
+     "0x20": 512
+    },
+    "u32": {
+     "200:c": 9,
+     "201:c": 5,
+     "202:c": 6
+    },
+    "u64": {},
+    "u8": {
+     "b0:b4": 0
+    }
+   },
+   "id": "ShowMainGameHud__out_bad_flag",
+   "short": "ShowMainGameHud"
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowMainGameHud",
+   "expect": {
+    "trace": [
+     "call 0x143dbe0a0 [u32:0x0] -> 0x50",
+     "vcall h:0x300 0x8 [h:0x50] -> 0x90",
+     "call 0x143dbe0a0 [u32:0x0] -> 0x50",
+     "weak h:0x90 h:0x50 -> true",
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x143dcc070 [h:0x30, local+0x20, local+0x40, u8:0x1] -> 0x0",
+     "stack64 +0x20 -> 0x0",
+     "stack32 +0x28 -> u32:0x0",
+     "call 0x144d61c90 [h:0x30, local+0x40, str:0x147939688:\"ShowMainGameHud\"] -> 0xa0",
+     "call 0x143dc4f40 [h:0xa0, u32:0x3] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [
+    {
+     "kind": "u64",
+     "offset": "0xa0",
+     "value": 768
+    },
+    {
+     "kind": "u32",
+     "offset": "0xa8",
+     "value": 3
+    }
+   ],
+   "host": {
+    "array64": {
+     "200:0": 513,
+     "200:1": 514
+    },
+    "fname": {
+     "0x5": 270532608,
+     "0x6": 270532608
+    },
+    "returns": {
+     "0x1411c4430": 0,
+     "0x1413e9c20": 176,
+     "0x143dbe0a0": 80,
+     "0x143dc4f40": 0,
+     "0x143dcc070": 0,
+     "0x144d61c90": 160,
+     "vc:300:8:0": 144,
+     "vcmd:170": 48,
+     "weak:90:50": 1
+    },
+    "stack32": {
+     "0x28": 0
+    },
+    "stack64": {
+     "0x20": 0
+    },
+    "u32": {
+     "200:c": 9,
+     "201:c": 5,
+     "202:c": 6
+    },
+    "u64": {},
+    "u8": {
+     "b0:b4": 0
+    }
+   },
+   "id": "ShowMainGameHud__out_ptr_null",
+   "short": "ShowMainGameHud"
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowMainGameHud",
+   "expect": {
+    "trace": [
+     "call 0x143dbe0a0 [u32:0x0] -> 0x50",
+     "vcall h:0x300 0x8 [h:0x50] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [
+    {
+     "kind": "u64",
+     "offset": "0xa0",
+     "value": 768
+    },
+    {
+     "kind": "u32",
+     "offset": "0xa8",
+     "value": 3
+    }
+   ],
+   "host": {
+    "array64": {
+     "200:0": 513,
+     "200:1": 514
+    },
+    "fname": {
+     "0x5": 270532608,
+     "0x6": 270532608
+    },
+    "returns": {
+     "0x1411c4430": 0,
+     "0x1413e9c20": 176,
+     "0x143dbe0a0": 80,
+     "0x143dc4f40": 0,
+     "0x143dcc070": 0,
+     "0x144d61c90": 160,
+     "vc:300:8:0": 0,
+     "vcmd:170": 48,
+     "weak:90:50": 1
+    },
+    "stack32": {
+     "0x28": 2
+    },
+    "stack64": {
+     "0x20": 512
+    },
+    "u32": {
+     "200:c": 9,
+     "201:c": 5,
+     "202:c": 6
+    },
+    "u64": {},
+    "u8": {
+     "b0:b4": 0
+    }
+   },
+   "id": "ShowMainGameHud__vcall_null",
+   "short": "ShowMainGameHud"
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowMainGameHud",
+   "expect": {
+    "trace": [],
+    "yield": false
+   },
+   "fields": [],
+   "host": {
+    "array64": {
+     "200:0": 513,
+     "200:1": 514
+    },
+    "fname": {
+     "0x5": 270532608,
+     "0x6": 270532608
+    },
+    "returns": {
+     "0x1411c4430": 0,
+     "0x1413e9c20": 176,
+     "0x143dbe0a0": 80,
+     "0x143dc4f40": 0,
+     "0x143dcc070": 0,
+     "0x144d61c90": 160,
+     "vc:300:8:0": 144,
+     "vcmd:170": 48,
+     "weak:90:50": 1
+    },
+    "stack32": {
+     "0x28": 2
+    },
+    "stack64": {
+     "0x20": 512
+    },
+    "u32": {
+     "200:c": 9,
+     "201:c": 5,
+     "202:c": 6
+    },
+    "u64": {},
+    "u8": {
+     "b0:b4": 0
+    }
+   },
+   "id": "ShowMainGameHud__widget_null",
+   "short": "ShowMainGameHud"
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowMainGameHud",
+   "expect": {
+    "trace": [
+     "call 0x143dbe0a0 [u32:0x0] -> 0x50",
+     "vcall h:0x300 0x8 [h:0x50] -> 0x90",
+     "call 0x143dbe0a0 [u32:0x0] -> 0x50",
+     "weak h:0x90 h:0x50 -> true",
+     "vcmd 0x170 [] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [
+    {
+     "kind": "u64",
+     "offset": "0xa0",
+     "value": 768
+    },
+    {
+     "kind": "u32",
+     "offset": "0xa8",
+     "value": 3
+    }
+   ],
+   "host": {
+    "array64": {
+     "200:0": 513,
+     "200:1": 514
+    },
+    "fname": {
+     "0x5": 270532608,
+     "0x6": 270532608
+    },
+    "returns": {
+     "0x1411c4430": 0,
+     "0x1413e9c20": 176,
+     "0x143dbe0a0": 80,
+     "0x143dc4f40": 0,
+     "0x143dcc070": 0,
+     "0x144d61c90": 160,
+     "vc:300:8:0": 144,
+     "vcmd:170": 0,
+     "weak:90:50": 1
+    },
+    "stack32": {
+     "0x28": 2
+    },
+    "stack64": {
+     "0x20": 512
+    },
+    "u32": {
+     "200:c": 9,
+     "201:c": 5,
+     "202:c": 6
+    },
+    "u64": {},
+    "u8": {
+     "b0:b4": 0
+    }
+   },
+   "id": "ShowMainGameHud__world_null",
+   "short": "ShowMainGameHud"
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowNoise",
+   "expect": {
+    "trace": [
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x144ce4b10 [u32:0x0] -> 0x40",
+     "call 0x144ce4b10 [u32:0x0] -> 0x40",
+     "weak h:0x40 h:0x40 -> true",
+     "call 0x142f072e0 [f:h:0x30+0x9e8, h:0x40] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x142f072e0": 0,
+     "0x144ce4b10": 64,
+     "0x144d56750": 0,
+     "0x144d5c910": 0,
+     "0x144d5c920": 0,
+     "0x144d5c930": 0,
+     "0x144d5c940": 0,
+     "0x144d5c9e0": 0,
+     "0x144d5dd20": 0,
+     "0x144d5dd50": 0,
+     "vcmd:170": 48,
+     "weak:40:40": 1
+    },
+    "stack32": {},
+    "stack64": {},
+    "u32": {},
+    "u64": {},
+    "u8": {}
+   },
+   "id": "ShowNoise__component_null",
+   "short": "ShowNoise"
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowNoise",
+   "expect": {
+    "trace": [
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x144ce4b10 [u32:0x0] -> 0x40",
+     "call 0x144ce4b10 [u32:0x0] -> 0x40",
+     "weak h:0x40 h:0x40 -> true",
+     "call 0x142f072e0 [f:h:0x30+0x9e8, h:0x40] -> 0x70",
+     "call 0x144d56750 [cmd] -> 0x0",
+     "call 0x144d5c9e0 [h:0x70, f32:0x3dcccccd, f32:0x3f000000, f32:0x41c00000] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [
+    {
+     "kind": "f32bits",
+     "offset": "0x98",
+     "value": 1036831949
+    },
+    {
+     "kind": "f32bits",
+     "offset": "0x9c",
+     "value": 1056964608
+    },
+    {
+     "kind": "f32bits",
+     "offset": "0xa0",
+     "value": 1103101952
+    }
+   ],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x142f072e0": 112,
+     "0x144ce4b10": 64,
+     "0x144d56750": 0,
+     "0x144d5c910": 0,
+     "0x144d5c920": 0,
+     "0x144d5c930": 0,
+     "0x144d5c940": 0,
+     "0x144d5c9e0": 0,
+     "0x144d5dd20": 0,
+     "0x144d5dd50": 0,
+     "vcmd:170": 48,
+     "weak:40:40": 1
+    },
+    "stack32": {},
+    "stack64": {},
+    "u32": {},
+    "u64": {},
+    "u8": {}
+   },
+   "id": "ShowNoise__ok_wait_false",
+   "short": "ShowNoise"
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowNoise",
+   "expect": {
+    "trace": [
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x144ce4b10 [u32:0x0] -> 0x40",
+     "call 0x144ce4b10 [u32:0x0] -> 0x40",
+     "weak h:0x40 h:0x40 -> true",
+     "call 0x142f072e0 [f:h:0x30+0x9e8, h:0x40] -> 0x70",
+     "call 0x144d56750 [cmd] -> 0x1",
+     "call 0x144d5c9e0 [h:0x70, f32:0x00000000, f32:0x3f000000, f32:0x41c00000] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [
+    {
+     "kind": "f32bits",
+     "offset": "0x98",
+     "value": 1036831949
+    },
+    {
+     "kind": "f32bits",
+     "offset": "0x9c",
+     "value": 1056964608
+    },
+    {
+     "kind": "f32bits",
+     "offset": "0xa0",
+     "value": 1103101952
+    }
+   ],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x142f072e0": 112,
+     "0x144ce4b10": 64,
+     "0x144d56750": 1,
+     "0x144d5c910": 0,
+     "0x144d5c920": 0,
+     "0x144d5c930": 0,
+     "0x144d5c940": 0,
+     "0x144d5c9e0": 0,
+     "0x144d5dd20": 0,
+     "0x144d5dd50": 0,
+     "vcmd:170": 48,
+     "weak:40:40": 1
+    },
+    "stack32": {},
+    "stack64": {},
+    "u32": {},
+    "u64": {},
+    "u8": {}
+   },
+   "id": "ShowNoise__wait_true_zero_duration",
+   "short": "ShowNoise"
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowNoise",
+   "expect": {
+    "trace": [
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x144ce4b10 [u32:0x0] -> 0x40",
+     "call 0x144ce4b10 [u32:0x0] -> 0x40",
+     "weak h:0x40 h:0x40 -> false",
+     "call 0x142f072e0 [f:h:0x30+0x9e8, h:0x0] -> 0x70",
+     "call 0x144d56750 [cmd] -> 0x0",
+     "call 0x144d5c9e0 [h:0x70, f32:0x3dcccccd, f32:0x00000000, f32:0x00000000] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [
+    {
+     "kind": "f32bits",
+     "offset": "0x98",
+     "value": 1036831949
+    }
+   ],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x142f072e0": 112,
+     "0x144ce4b10": 64,
+     "0x144d56750": 0,
+     "0x144d5c910": 0,
+     "0x144d5c920": 0,
+     "0x144d5c930": 0,
+     "0x144d5c940": 0,
+     "0x144d5c9e0": 0,
+     "0x144d5dd20": 0,
+     "0x144d5dd50": 0,
+     "vcmd:170": 48,
+     "weak:40:40": 0
+    },
+    "stack32": {},
+    "stack64": {},
+    "u32": {},
+    "u64": {},
+    "u8": {}
+   },
+   "id": "ShowNoise__weak_mismatch_uses_zero",
+   "short": "ShowNoise"
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowNoise",
+   "expect": {
+    "trace": [
+     "vcmd 0x170 [] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "vcmd:170": 0
+    },
+    "stack32": {},
+    "stack64": {},
+    "u32": {},
+    "u64": {},
+    "u8": {}
+   },
+   "id": "ShowNoise__world_null",
+   "short": "ShowNoise"
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowOverkillBonus",
+   "expect": {
+    "trace": [
+     "call 0x144cee190 [u32:0x0] -> 0x10",
+     "load64 h:0x10 +0x118 -> 0x20",
+     "load64 h:0x10 +0x118 -> 0x20",
+     "call 0x144b64f60 [local+0x48, f:h:0x20+0x180] -> 0x0",
+     "call 0x144d61f60 [local+0x98, local+0x48, str:0x1479396a8:\"ShowOverkillBonus\"] -> 0x81",
+     "stack64 +0x60 -> 0x0",
+     "stack64 +0x98 -> 0x90",
+     "call 0x143dbe0a0 [u32:0x0] -> 0x50",
+     "weak h:0x90 h:0x50 -> true",
+     "stack64 +0x98 -> 0x90",
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x144d61d40 [h:0x30, local+0xa0, str:0x1479396a8:\"ShowOverkillBonus\"] -> 0x0",
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x144d61c90 [h:0x30, local+0xa8, str:0x1479396a8:\"ShowOverkillBonus\"] -> 0xa0",
+     "call 0x144d0a140 [u32:0x0] -> 0x52",
+     "load64 h:0xa0 +0x10 -> 0xa1",
+     "weak h:0xa1 h:0x52 -> true",
+     "call 0x144d61bc0 [h:0xa0, str:0x1479396a8:\"ShowOverkillBonus\"] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x143dbe0a0": 80,
+     "0x144cee190": 16,
+     "0x144d0a140": 82,
+     "0x144d61bc0": 0,
+     "0x144d61c90": 160,
+     "0x144d61d40": 0,
+     "0x144d61f60": 129,
+     "0x144e762c0": 0,
+     "0x144e76320": 0,
+     "0x144e76380": 0,
+     "vcmd:170": 48,
+     "weak:90:50": 1,
+     "weak:91:52": 1,
+     "weak:a1:52": 1
+    },
+    "stack32": {},
+    "stack64": {
+     "0x98": 144
+    },
+    "u32": {},
+    "u64": {
+     "10:118": 32,
+     "90:10": 145,
+     "a0:10": 161
+    },
+    "u8": {
+     "90:4a1": 1
+    }
+   },
+   "id": "ShowOverkillBonus__fallback_alive_false",
+   "short": "ShowOverkillBonus"
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowOverkillBonus",
+   "expect": {
+    "trace": [
+     "call 0x144cee190 [u32:0x0] -> 0x10",
+     "load64 h:0x10 +0x118 -> 0x20",
+     "load64 h:0x10 +0x118 -> 0x20",
+     "call 0x144b64f60 [local+0x48, f:h:0x20+0x180] -> 0x0",
+     "call 0x144d61f60 [local+0x98, local+0x48, str:0x1479396a8:\"ShowOverkillBonus\"] -> 0x81",
+     "stack64 +0x60 -> 0x0",
+     "stack64 +0x98 -> 0x90",
+     "call 0x143dbe0a0 [u32:0x0] -> 0x50",
+     "weak h:0x90 h:0x50 -> true",
+     "stack64 +0x98 -> 0x90",
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x144d61d40 [h:0x30, local+0xa0, str:0x1479396a8:\"ShowOverkillBonus\"] -> 0x0",
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x144d61c90 [h:0x30, local+0xa8, str:0x1479396a8:\"ShowOverkillBonus\"] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x143dbe0a0": 80,
+     "0x144cee190": 16,
+     "0x144d0a140": 82,
+     "0x144d61bc0": 1,
+     "0x144d61c90": 0,
+     "0x144d61d40": 0,
+     "0x144d61f60": 129,
+     "0x144e762c0": 0,
+     "0x144e76320": 0,
+     "0x144e76380": 0,
+     "vcmd:170": 48,
+     "weak:90:50": 1,
+     "weak:91:52": 1,
+     "weak:a1:52": 1
+    },
+    "stack32": {},
+    "stack64": {
+     "0x98": 144
+    },
+    "u32": {},
+    "u64": {
+     "10:118": 32,
+     "90:10": 145,
+     "a0:10": 161
+    },
+    "u8": {
+     "90:4a1": 1
+    }
+   },
+   "id": "ShowOverkillBonus__fallback_null",
+   "short": "ShowOverkillBonus"
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowOverkillBonus",
+   "expect": {
+    "trace": [
+     "call 0x144cee190 [u32:0x0] -> 0x10",
+     "load64 h:0x10 +0x118 -> 0x20",
+     "load64 h:0x10 +0x118 -> 0x20",
+     "call 0x144b64f60 [local+0x48, f:h:0x20+0x180] -> 0x0",
+     "call 0x144d61f60 [local+0x98, local+0x48, str:0x1479396a8:\"ShowOverkillBonus\"] -> 0x81",
+     "stack64 +0x60 -> 0x0",
+     "stack64 +0x98 -> 0x90",
+     "call 0x143dbe0a0 [u32:0x0] -> 0x50",
+     "weak h:0x90 h:0x50 -> true",
+     "stack64 +0x98 -> 0x90",
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x144d61d40 [h:0x30, local+0xa0, str:0x1479396a8:\"ShowOverkillBonus\"] -> 0x0",
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x144d61c90 [h:0x30, local+0xa8, str:0x1479396a8:\"ShowOverkillBonus\"] -> 0xa0",
+     "call 0x144d0a140 [u32:0x0] -> 0x52",
+     "load64 h:0xa0 +0x10 -> 0xa1",
+     "weak h:0xa1 h:0x52 -> false"
+    ],
+    "yield": false
+   },
+   "fields": [],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x143dbe0a0": 80,
+     "0x144cee190": 16,
+     "0x144d0a140": 82,
+     "0x144d61bc0": 1,
+     "0x144d61c90": 160,
+     "0x144d61d40": 0,
+     "0x144d61f60": 129,
+     "0x144e762c0": 0,
+     "0x144e76320": 0,
+     "0x144e76380": 0,
+     "vcmd:170": 48,
+     "weak:90:50": 1,
+     "weak:91:52": 1,
+     "weak:a1:52": 0
+    },
+    "stack32": {},
+    "stack64": {
+     "0x98": 144
+    },
+    "u32": {},
+    "u64": {
+     "10:118": 32,
+     "90:10": 145,
+     "a0:10": 161
+    },
+    "u8": {
+     "90:4a1": 1
+    }
+   },
+   "id": "ShowOverkillBonus__fallback_weak_fail",
+   "short": "ShowOverkillBonus"
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowOverkillBonus",
+   "expect": {
+    "trace": [
+     "call 0x144cee190 [u32:0x0] -> 0x10",
+     "load64 h:0x10 +0x118 -> 0x20",
+     "load64 h:0x10 +0x118 -> 0x20",
+     "call 0x144b64f60 [local+0x48, f:h:0x20+0x180] -> 0x0",
+     "call 0x144d61f60 [local+0x98, local+0x48, str:0x1479396a8:\"ShowOverkillBonus\"] -> 0x81",
+     "stack64 +0x60 -> 0x0",
+     "stack64 +0x98 -> 0x90",
+     "call 0x143dbe0a0 [u32:0x0] -> 0x50",
+     "weak h:0x90 h:0x50 -> true",
+     "stack64 +0x98 -> 0x90",
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x144d61d40 [h:0x30, local+0xa0, str:0x1479396a8:\"ShowOverkillBonus\"] -> 0x90",
+     "call 0x144d0a140 [u32:0x0] -> 0x52",
+     "load64 h:0x90 +0x10 -> 0x91",
+     "weak h:0x91 h:0x52 -> true",
+     "load8 h:0x90 +0x4a1 -> u8:0x0",
+     "call 0x144e76380 [h:0x90, cmd+0x98] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x143dbe0a0": 80,
+     "0x144cee190": 16,
+     "0x144d0a140": 82,
+     "0x144d61bc0": 1,
+     "0x144d61c90": 160,
+     "0x144d61d40": 144,
+     "0x144d61f60": 129,
+     "0x144e762c0": 0,
+     "0x144e76320": 0,
+     "0x144e76380": 0,
+     "vcmd:170": 48,
+     "weak:90:50": 1,
+     "weak:91:52": 1,
+     "weak:a1:52": 1
+    },
+    "stack32": {},
+    "stack64": {
+     "0x98": 144
+    },
+    "u32": {},
+    "u64": {
+     "10:118": 32,
+     "90:10": 145,
+     "a0:10": 161
+    },
+    "u8": {
+     "90:4a1": 0
+    }
+   },
+   "id": "ShowOverkillBonus__fast_4a1_false",
+   "short": "ShowOverkillBonus"
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowOverkillBonus",
+   "expect": {
+    "trace": [
+     "call 0x144cee190 [u32:0x0] -> 0x10",
+     "load64 h:0x10 +0x118 -> 0x20",
+     "load64 h:0x10 +0x118 -> 0x20",
+     "call 0x144b64f60 [local+0x48, f:h:0x20+0x180] -> 0x0",
+     "call 0x144d61f60 [local+0x98, local+0x48, str:0x1479396a8:\"ShowOverkillBonus\"] -> 0x81",
+     "stack64 +0x60 -> 0x0",
+     "stack64 +0x98 -> 0x90",
+     "call 0x143dbe0a0 [u32:0x0] -> 0x50",
+     "weak h:0x90 h:0x50 -> true",
+     "stack64 +0x98 -> 0x90",
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x144d61d40 [h:0x30, local+0xa0, str:0x1479396a8:\"ShowOverkillBonus\"] -> 0x90",
+     "call 0x144d0a140 [u32:0x0] -> 0x52",
+     "load64 h:0x90 +0x10 -> 0x91",
+     "weak h:0x91 h:0x52 -> true",
+     "load8 h:0x90 +0x4a1 -> u8:0x1",
+     "call 0x144e762c0 [h:0x90] -> 0x0",
+     "call 0x144e76380 [h:0x90, cmd+0x98] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x143dbe0a0": 80,
+     "0x144cee190": 16,
+     "0x144d0a140": 82,
+     "0x144d61bc0": 1,
+     "0x144d61c90": 160,
+     "0x144d61d40": 144,
+     "0x144d61f60": 129,
+     "0x144e762c0": 0,
+     "0x144e76320": 0,
+     "0x144e76380": 0,
+     "vcmd:170": 48,
+     "weak:90:50": 1,
+     "weak:91:52": 1,
+     "weak:a1:52": 1
+    },
+    "stack32": {},
+    "stack64": {
+     "0x98": 144
+    },
+    "u32": {},
+    "u64": {
+     "10:118": 32,
+     "90:10": 145,
+     "a0:10": 161
+    },
+    "u8": {
+     "90:4a1": 1
+    }
+   },
+   "id": "ShowOverkillBonus__fast_4a1_true",
+   "short": "ShowOverkillBonus"
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowOverkillBonus",
+   "expect": {
+    "trace": [
+     "call 0x144cee190 [u32:0x0] -> 0x10",
+     "load64 h:0x10 +0x118 -> 0x20",
+     "load64 h:0x10 +0x118 -> 0x20",
+     "call 0x144b64f60 [local+0x48, f:h:0x20+0x180] -> 0x0",
+     "call 0x144d61f60 [local+0x98, local+0x48, str:0x1479396a8:\"ShowOverkillBonus\"] -> 0x81",
+     "stack64 +0x60 -> 0x0",
+     "stack64 +0x98 -> 0x90",
+     "call 0x143dbe0a0 [u32:0x0] -> 0x50",
+     "weak h:0x90 h:0x50 -> true",
+     "stack64 +0x98 -> 0x90",
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x144d61d40 [h:0x30, local+0xa0, str:0x1479396a8:\"ShowOverkillBonus\"] -> 0x0",
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x144d61c90 [h:0x30, local+0xa8, str:0x1479396a8:\"ShowOverkillBonus\"] -> 0xa0",
+     "call 0x144d0a140 [u32:0x0] -> 0x52",
+     "load64 h:0xa0 +0x10 -> 0xa1",
+     "weak h:0xa1 h:0x52 -> true",
+     "call 0x144d61bc0 [h:0xa0, str:0x1479396a8:\"ShowOverkillBonus\"] -> 0x1",
+     "call 0x144e762c0 [h:0xa0] -> 0x0",
+     "call 0x144e76380 [h:0xa0, cmd+0x98] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x143dbe0a0": 80,
+     "0x144cee190": 16,
+     "0x144d0a140": 82,
+     "0x144d61bc0": 1,
+     "0x144d61c90": 160,
+     "0x144d61d40": 0,
+     "0x144d61f60": 129,
+     "0x144e762c0": 0,
+     "0x144e76320": 0,
+     "0x144e76380": 0,
+     "vcmd:170": 48,
+     "weak:90:50": 1,
+     "weak:91:52": 1,
+     "weak:a1:52": 1
+    },
+    "stack32": {},
+    "stack64": {
+     "0x98": 144
+    },
+    "u32": {},
+    "u64": {
+     "10:118": 32,
+     "90:10": 145,
+     "a0:10": 161
+    },
+    "u8": {
+     "90:4a1": 1
+    }
+   },
+   "id": "ShowOverkillBonus__fast_null_fallback_ok",
+   "short": "ShowOverkillBonus"
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowOverkillBonus",
+   "expect": {
+    "trace": [
+     "call 0x144cee190 [u32:0x0] -> 0x10",
+     "load64 h:0x10 +0x118 -> 0x20",
+     "load64 h:0x10 +0x118 -> 0x20",
+     "call 0x144b64f60 [local+0x48, f:h:0x20+0x180] -> 0x0",
+     "call 0x144d61f60 [local+0x98, local+0x48, str:0x1479396a8:\"ShowOverkillBonus\"] -> 0x81",
+     "stack64 +0x60 -> 0x0",
+     "stack64 +0x98 -> 0x90",
+     "call 0x143dbe0a0 [u32:0x0] -> 0x50",
+     "weak h:0x90 h:0x50 -> true",
+     "stack64 +0x98 -> 0x90",
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x144d61d40 [h:0x30, local+0xa0, str:0x1479396a8:\"ShowOverkillBonus\"] -> 0x90",
+     "call 0x144d0a140 [u32:0x0] -> 0x52",
+     "load64 h:0x90 +0x10 -> 0x91",
+     "weak h:0x91 h:0x52 -> false",
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x144d61c90 [h:0x30, local+0xa8, str:0x1479396a8:\"ShowOverkillBonus\"] -> 0xa0",
+     "call 0x144d0a140 [u32:0x0] -> 0x52",
+     "load64 h:0xa0 +0x10 -> 0xa1",
+     "weak h:0xa1 h:0x52 -> true",
+     "call 0x144d61bc0 [h:0xa0, str:0x1479396a8:\"ShowOverkillBonus\"] -> 0x1",
+     "call 0x144e762c0 [h:0xa0] -> 0x0",
+     "call 0x144e76380 [h:0xa0, cmd+0x98] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x143dbe0a0": 80,
+     "0x144cee190": 16,
+     "0x144d0a140": 82,
+     "0x144d61bc0": 1,
+     "0x144d61c90": 160,
+     "0x144d61d40": 144,
+     "0x144d61f60": 129,
+     "0x144e762c0": 0,
+     "0x144e76320": 0,
+     "0x144e76380": 0,
+     "vcmd:170": 48,
+     "weak:90:50": 1,
+     "weak:91:52": 0,
+     "weak:a1:52": 1
+    },
+    "stack32": {},
+    "stack64": {
+     "0x98": 144
+    },
+    "u32": {},
+    "u64": {
+     "10:118": 32,
+     "90:10": 145,
+     "a0:10": 161
+    },
+    "u8": {
+     "90:4a1": 1
+    }
+   },
+   "id": "ShowOverkillBonus__fast_weak_mismatch_fallback",
+   "short": "ShowOverkillBonus"
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowOverkillBonus",
+   "expect": {
+    "trace": [
+     "call 0x144cee190 [u32:0x0] -> 0x10",
+     "load64 h:0x10 +0x118 -> 0x20",
+     "load64 h:0x10 +0x118 -> 0x20",
+     "call 0x144b64f60 [local+0x48, f:h:0x20+0x180] -> 0x0",
+     "call 0x144d61f60 [local+0x98, local+0x48, str:0x1479396a8:\"ShowOverkillBonus\"] -> 0x81",
+     "stack64 +0x60 -> 0x0",
+     "stack64 +0x98 -> 0x90",
+     "call 0x143dbe0a0 [u32:0x0] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x143dbe0a0": 0,
+     "0x144cee190": 16,
+     "0x144d0a140": 82,
+     "0x144d61bc0": 1,
+     "0x144d61c90": 160,
+     "0x144d61d40": 144,
+     "0x144d61f60": 129,
+     "0x144e762c0": 0,
+     "0x144e76320": 0,
+     "0x144e76380": 0,
+     "vcmd:170": 48,
+     "weak:90:50": 1,
+     "weak:91:52": 1,
+     "weak:a1:52": 1
+    },
+    "stack32": {},
+    "stack64": {
+     "0x98": 144
+    },
+    "u32": {},
+    "u64": {
+     "10:118": 32,
+     "90:10": 145,
+     "a0:10": 161
+    },
+    "u8": {
+     "90:4a1": 1
+    }
+   },
+   "id": "ShowOverkillBonus__resolved_alive_fail",
+   "short": "ShowOverkillBonus"
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowOverkillBonus",
+   "expect": {
+    "trace": [
+     "call 0x144cee190 [u32:0x0] -> 0x10",
+     "load64 h:0x10 +0x118 -> 0x0",
+     "call 0x1413ee610 [h:0x10] -> 0x0",
+     "load64 h:0x10 +0x118 -> 0x0",
+     "call 0x141178c10 [local+0x20] -> 0x0",
+     "call 0x144d61f60 [local+0x98, local+0x20, str:0x1479396a8:\"ShowOverkillBonus\"] -> 0x81",
+     "stack64 +0x38 -> 0x0",
+     "stack64 +0x98 -> 0x90",
+     "call 0x143dbe0a0 [u32:0x0] -> 0x50",
+     "weak h:0x90 h:0x50 -> true",
+     "stack64 +0x98 -> 0x90",
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x144d61d40 [h:0x30, local+0xa0, str:0x1479396a8:\"ShowOverkillBonus\"] -> 0x0",
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x144d61c90 [h:0x30, local+0xa8, str:0x1479396a8:\"ShowOverkillBonus\"] -> 0xa0",
+     "call 0x144d0a140 [u32:0x0] -> 0x52",
+     "load64 h:0xa0 +0x10 -> 0xa1",
+     "weak h:0xa1 h:0x52 -> true",
+     "call 0x144d61bc0 [h:0xa0, str:0x1479396a8:\"ShowOverkillBonus\"] -> 0x1",
+     "call 0x144e762c0 [h:0xa0] -> 0x0",
+     "call 0x144e76380 [h:0xa0, cmd+0x98] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x143dbe0a0": 80,
+     "0x144cee190": 16,
+     "0x144d0a140": 82,
+     "0x144d61bc0": 1,
+     "0x144d61c90": 160,
+     "0x144d61d40": 0,
+     "0x144d61f60": 129,
+     "0x144e762c0": 0,
+     "0x144e76320": 0,
+     "0x144e76380": 0,
+     "vcmd:170": 48,
+     "weak:90:50": 1,
+     "weak:91:52": 1,
+     "weak:a1:52": 1
+    },
+    "stack32": {},
+    "stack64": {
+     "0x98": 144
+    },
+    "u32": {},
+    "u64": {
+     "90:10": 145,
+     "a0:10": 161
+    },
+    "u8": {
+     "90:4a1": 1
+    }
+   },
+   "id": "ShowOverkillBonus__slow_ok",
+   "short": "ShowOverkillBonus"
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowOverkillBonus",
+   "expect": {
+    "trace": [
+     "call 0x144cee190 [u32:0x0] -> 0x10",
+     "load64 h:0x10 +0x118 -> 0x20",
+     "load64 h:0x10 +0x118 -> 0x20",
+     "call 0x144b64f60 [local+0x48, f:h:0x20+0x180] -> 0x0",
+     "call 0x144d61f60 [local+0x98, local+0x48, str:0x1479396a8:\"ShowOverkillBonus\"] -> 0x81",
+     "stack64 +0x60 -> 0x0",
+     "stack64 +0x98 -> 0x90",
+     "call 0x143dbe0a0 [u32:0x0] -> 0x50",
+     "weak h:0x90 h:0x50 -> true",
+     "stack64 +0x98 -> 0x90",
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x144d61d40 [h:0x30, local+0xa0, str:0x1479396a8:\"ShowOverkillBonus\"] -> 0x90",
+     "call 0x144d0a140 [u32:0x0] -> 0x0",
+     "load64 h:0x90 +0x10 -> 0x91",
+     "weak h:0x91 h:0x0 -> false",
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x144d61c90 [h:0x30, local+0xa8, str:0x1479396a8:\"ShowOverkillBonus\"] -> 0xa0",
+     "call 0x144d0a140 [u32:0x0] -> 0x0",
+     "load64 h:0xa0 +0x10 -> 0xa1",
+     "weak h:0xa1 h:0x0 -> false"
+    ],
+    "yield": false
+   },
+   "fields": [],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x143dbe0a0": 80,
+     "0x144cee190": 16,
+     "0x144d0a140": 0,
+     "0x144d61bc0": 1,
+     "0x144d61c90": 160,
+     "0x144d61d40": 144,
+     "0x144d61f60": 129,
+     "0x144e762c0": 0,
+     "0x144e76320": 0,
+     "0x144e76380": 0,
+     "vcmd:170": 48,
+     "weak:90:50": 1,
+     "weak:91:52": 1,
+     "weak:a1:52": 1
+    },
+    "stack32": {},
+    "stack64": {
+     "0x98": 144
+    },
+    "u32": {},
+    "u64": {
+     "10:118": 32,
+     "90:10": 145,
+     "a0:10": 161
+    },
+    "u8": {
+     "90:4a1": 1
+    }
+   },
+   "id": "ShowOverkillBonus__weak_zero",
+   "short": "ShowOverkillBonus"
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowScreenImage",
+   "expect": {
+    "trace": [
+     "call 0x142f1e400 [u32:0x0] -> 0x60",
+     "call 0x144484390 [cmd+0x98, cmd, h:0x60] -> 0x80",
+     "call 0x142f1e400 [u32:0x0] -> 0x60",
+     "load64 h:0x80 +0x10 -> 0x81",
+     "weak h:0x81 h:0x60 -> true",
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x144ce6800 [u32:0x0] -> 0x40",
+     "call 0x144ce6800 [u32:0x0] -> 0x40",
+     "weak h:0x40 h:0x40 -> true",
+     "call 0x142f072e0 [f:h:0x30+0x9e8, h:0x40] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [
+    {
+     "kind": "f32bits",
+     "offset": "0xb8",
+     "value": 1112014848
+    },
+    {
+     "kind": "f32bits",
+     "offset": "0xbc",
+     "value": 1056964608
+    },
+    {
+     "kind": "u64",
+     "offset": "0xa8",
+     "value": 4632233691727265792
+    },
+    {
+     "kind": "u64",
+     "offset": "0xb0",
+     "value": 4632233691727265792
+    },
+    {
+     "kind": "f32bits",
+     "offset": "0xc0",
+     "value": 1050253722
+    }
+   ],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x142f072e0": 0,
+     "0x142f1e400": 96,
+     "0x144484390": 128,
+     "0x144ce6800": 64,
+     "0x144d56750": 0,
+     "0x144d5dd50": 0,
+     "vcmd:170": 48,
+     "weak:40:40": 1,
+     "weak:81:60": 1
+    },
+    "stack32": {},
+    "stack64": {},
+    "u32": {},
+    "u64": {
+     "80:10": 129
+    },
+    "u8": {}
+   },
+   "id": "ShowScreenImage__component_null",
+   "short": "ShowScreenImage"
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowScreenImage",
+   "expect": {
+    "trace": [],
+    "yield": false
+   },
+   "fields": [
+    {
+     "kind": "f32bits",
+     "offset": "0xb8",
+     "value": 0
+    }
+   ],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x142f072e0": 112,
+     "0x142f1e400": 96,
+     "0x144484390": 128,
+     "0x144ce6800": 64,
+     "0x144d56750": 0,
+     "0x144d5dd50": 0,
+     "vcmd:170": 48,
+     "weak:40:40": 1,
+     "weak:81:60": 1
+    },
+    "stack32": {},
+    "stack64": {},
+    "u32": {},
+    "u64": {
+     "80:10": 129
+    },
+    "u8": {}
+   },
+   "id": "ShowScreenImage__height_zero",
+   "short": "ShowScreenImage"
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowScreenImage",
+   "expect": {
+    "trace": [
+     "call 0x142f1e400 [u32:0x0] -> 0x60",
+     "call 0x144484390 [cmd+0x98, cmd, h:0x60] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [
+    {
+     "kind": "f32bits",
+     "offset": "0xb8",
+     "value": 1112014848
+    },
+    {
+     "kind": "f32bits",
+     "offset": "0xbc",
+     "value": 1056964608
+    },
+    {
+     "kind": "u64",
+     "offset": "0xa8",
+     "value": 4632233691727265792
+    },
+    {
+     "kind": "u64",
+     "offset": "0xb0",
+     "value": 4632233691727265792
+    },
+    {
+     "kind": "f32bits",
+     "offset": "0xc0",
+     "value": 1050253722
+    }
+   ],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x142f072e0": 112,
+     "0x142f1e400": 96,
+     "0x144484390": 0,
+     "0x144ce6800": 64,
+     "0x144d56750": 0,
+     "0x144d5dd50": 0,
+     "vcmd:170": 48,
+     "weak:40:40": 1,
+     "weak:81:60": 1
+    },
+    "stack32": {},
+    "stack64": {},
+    "u32": {},
+    "u64": {
+     "80:10": 129
+    },
+    "u8": {}
+   },
+   "id": "ShowScreenImage__instanced_null",
+   "short": "ShowScreenImage"
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowScreenImage",
+   "expect": {
+    "trace": [
+     "call 0x142f1e400 [u32:0x0] -> 0x60",
+     "call 0x144484390 [cmd+0x98, cmd, h:0x60] -> 0x80",
+     "call 0x142f1e400 [u32:0x0] -> 0x60",
+     "load64 h:0x80 +0x10 -> 0x81",
+     "weak h:0x81 h:0x60 -> true",
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x144ce6800 [u32:0x0] -> 0x40",
+     "call 0x144ce6800 [u32:0x0] -> 0x40",
+     "weak h:0x40 h:0x40 -> true",
+     "call 0x142f072e0 [f:h:0x30+0x9e8, h:0x40] -> 0x70",
+     "call 0x144d56750 [cmd] -> 0x0",
+     "call 0x144d5dd50 [h:0x70, h:0x80, bt:16:00000000000049400000000000004940, f32:0x42480000, f32:0x3f000000, f32:0x3e99999a] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [
+    {
+     "kind": "f32bits",
+     "offset": "0xb8",
+     "value": 1112014848
+    },
+    {
+     "kind": "f32bits",
+     "offset": "0xbc",
+     "value": 1056964608
+    },
+    {
+     "kind": "u64",
+     "offset": "0xa8",
+     "value": 4632233691727265792
+    },
+    {
+     "kind": "u64",
+     "offset": "0xb0",
+     "value": 4632233691727265792
+    },
+    {
+     "kind": "f32bits",
+     "offset": "0xc0",
+     "value": 1050253722
+    }
+   ],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x142f072e0": 112,
+     "0x142f1e400": 96,
+     "0x144484390": 128,
+     "0x144ce6800": 64,
+     "0x144d56750": 0,
+     "0x144d5dd50": 0,
+     "vcmd:170": 48,
+     "weak:40:40": 1,
+     "weak:81:60": 1
+    },
+    "stack32": {},
+    "stack64": {},
+    "u32": {},
+    "u64": {
+     "80:10": 129
+    },
+    "u8": {}
+   },
+   "id": "ShowScreenImage__ok",
+   "short": "ShowScreenImage"
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowScreenImage",
+   "expect": {
+    "trace": [
+     "call 0x142f1e400 [u32:0x0] -> 0x60",
+     "call 0x144484390 [cmd+0x98, cmd, h:0x60] -> 0x80",
+     "call 0x142f1e400 [u32:0x0] -> 0x60",
+     "load64 h:0x80 +0x10 -> 0x81",
+     "weak h:0x81 h:0x60 -> false"
+    ],
+    "yield": false
+   },
+   "fields": [
+    {
+     "kind": "f32bits",
+     "offset": "0xb8",
+     "value": 1112014848
+    },
+    {
+     "kind": "f32bits",
+     "offset": "0xbc",
+     "value": 1056964608
+    },
+    {
+     "kind": "u64",
+     "offset": "0xa8",
+     "value": 4632233691727265792
+    },
+    {
+     "kind": "u64",
+     "offset": "0xb0",
+     "value": 4632233691727265792
+    },
+    {
+     "kind": "f32bits",
+     "offset": "0xc0",
+     "value": 1050253722
+    }
+   ],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x142f072e0": 112,
+     "0x142f1e400": 96,
+     "0x144484390": 128,
+     "0x144ce6800": 64,
+     "0x144d56750": 0,
+     "0x144d5dd50": 0,
+     "vcmd:170": 48,
+     "weak:40:40": 1,
+     "weak:81:60": 0
+    },
+    "stack32": {},
+    "stack64": {},
+    "u32": {},
+    "u64": {
+     "80:10": 129
+    },
+    "u8": {}
+   },
+   "id": "ShowScreenImage__type_check_fail",
+   "short": "ShowScreenImage"
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowScreenImage",
+   "expect": {
+    "trace": [
+     "call 0x142f1e400 [u32:0x0] -> 0x60",
+     "call 0x144484390 [cmd+0x98, cmd, h:0x60] -> 0x80",
+     "call 0x142f1e400 [u32:0x0] -> 0x60",
+     "load64 h:0x80 +0x10 -> 0x81",
+     "weak h:0x81 h:0x60 -> true",
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x144ce6800 [u32:0x0] -> 0x40",
+     "call 0x144ce6800 [u32:0x0] -> 0x40",
+     "weak h:0x40 h:0x40 -> true",
+     "call 0x142f072e0 [f:h:0x30+0x9e8, h:0x40] -> 0x70",
+     "call 0x144d56750 [cmd] -> 0x1",
+     "call 0x144d5dd50 [h:0x70, h:0x80, bt:16:00000000000049400000000000004940, f32:0x42480000, f32:0x3f000000, f32:0x00000000] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [
+    {
+     "kind": "f32bits",
+     "offset": "0xb8",
+     "value": 1112014848
+    },
+    {
+     "kind": "f32bits",
+     "offset": "0xbc",
+     "value": 1056964608
+    },
+    {
+     "kind": "u64",
+     "offset": "0xa8",
+     "value": 4632233691727265792
+    },
+    {
+     "kind": "u64",
+     "offset": "0xb0",
+     "value": 4632233691727265792
+    },
+    {
+     "kind": "f32bits",
+     "offset": "0xc0",
+     "value": 1050253722
+    }
+   ],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x142f072e0": 112,
+     "0x142f1e400": 96,
+     "0x144484390": 128,
+     "0x144ce6800": 64,
+     "0x144d56750": 1,
+     "0x144d5dd50": 0,
+     "vcmd:170": 48,
+     "weak:40:40": 1,
+     "weak:81:60": 1
+    },
+    "stack32": {},
+    "stack64": {},
+    "u32": {},
+    "u64": {
+     "80:10": 129
+    },
+    "u8": {}
+   },
+   "id": "ShowScreenImage__wait_true",
+   "short": "ShowScreenImage"
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowScreenImage",
+   "expect": {
+    "trace": [
+     "call 0x142f1e400 [u32:0x0] -> 0x60",
+     "call 0x144484390 [cmd+0x98, cmd, h:0x60] -> 0x80",
+     "call 0x142f1e400 [u32:0x0] -> 0x60",
+     "load64 h:0x80 +0x10 -> 0x81",
+     "weak h:0x81 h:0x60 -> true",
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x144ce6800 [u32:0x0] -> 0x40",
+     "call 0x144ce6800 [u32:0x0] -> 0x40",
+     "weak h:0x40 h:0x40 -> false",
+     "call 0x142f072e0 [f:h:0x30+0x9e8, h:0x0] -> 0x70",
+     "call 0x144d56750 [cmd] -> 0x0",
+     "call 0x144d5dd50 [h:0x70, h:0x80, bt:16:00000000000049400000000000004940, f32:0x42480000, f32:0x3f000000, f32:0x3e99999a] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [
+    {
+     "kind": "f32bits",
+     "offset": "0xb8",
+     "value": 1112014848
+    },
+    {
+     "kind": "f32bits",
+     "offset": "0xbc",
+     "value": 1056964608
+    },
+    {
+     "kind": "u64",
+     "offset": "0xa8",
+     "value": 4632233691727265792
+    },
+    {
+     "kind": "u64",
+     "offset": "0xb0",
+     "value": 4632233691727265792
+    },
+    {
+     "kind": "f32bits",
+     "offset": "0xc0",
+     "value": 1050253722
+    }
+   ],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x142f072e0": 112,
+     "0x142f1e400": 96,
+     "0x144484390": 128,
+     "0x144ce6800": 64,
+     "0x144d56750": 0,
+     "0x144d5dd50": 0,
+     "vcmd:170": 48,
+     "weak:40:40": 0,
+     "weak:81:60": 1
+    },
+    "stack32": {},
+    "stack64": {},
+    "u32": {},
+    "u64": {
+     "80:10": 129
+    },
+    "u8": {}
+   },
+   "id": "ShowScreenImage__weak_mismatch",
+   "short": "ShowScreenImage"
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowScreenImage",
+   "expect": {
+    "trace": [
+     "call 0x142f1e400 [u32:0x0] -> 0x60",
+     "call 0x144484390 [cmd+0x98, cmd, h:0x60] -> 0x80",
+     "call 0x142f1e400 [u32:0x0] -> 0x60",
+     "load64 h:0x80 +0x10 -> 0x81",
+     "weak h:0x81 h:0x60 -> true",
+     "vcmd 0x170 [] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [
+    {
+     "kind": "f32bits",
+     "offset": "0xb8",
+     "value": 1112014848
+    },
+    {
+     "kind": "f32bits",
+     "offset": "0xbc",
+     "value": 1056964608
+    },
+    {
+     "kind": "u64",
+     "offset": "0xa8",
+     "value": 4632233691727265792
+    },
+    {
+     "kind": "u64",
+     "offset": "0xb0",
+     "value": 4632233691727265792
+    },
+    {
+     "kind": "f32bits",
+     "offset": "0xc0",
+     "value": 1050253722
+    }
+   ],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x142f072e0": 112,
+     "0x142f1e400": 96,
+     "0x144484390": 128,
+     "0x144ce6800": 64,
+     "0x144d56750": 0,
+     "0x144d5dd50": 0,
+     "vcmd:170": 0,
+     "weak:40:40": 1,
+     "weak:81:60": 1
+    },
+    "stack32": {},
+    "stack64": {},
+    "u32": {},
+    "u64": {
+     "80:10": 129
+    },
+    "u8": {}
+   },
+   "id": "ShowScreenImage__world_null",
+   "short": "ShowScreenImage"
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowSubLevel",
+   "expect": {
+    "trace": [
+     "call 0x144d6fc40 [cmd] -> 0x0",
+     "call 0x144d702e0 [cmd, str:0x1479389c8:\"ShowSubLevel\"] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [
+    {
+     "kind": "u8",
+     "offset": "0xa8",
+     "value": 1
+    }
+   ],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x1429fb590": 4,
+     "0x142a06b30": 0,
+     "0x144d6fbd0": 0,
+     "0x144d6fc40": 0,
+     "0x144d702e0": 0,
+     "vcmd:2e8": 0
+    },
+    "stack32": {},
+    "stack64": {},
+    "u32": {},
+    "u64": {},
+    "u8": {}
+   },
+   "id": "ShowSubLevel__obj_null",
+   "short": "ShowSubLevel"
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowSubLevel",
+   "expect": {
+    "trace": [
+     "call 0x144d6fc40 [cmd] -> 0x0",
+     "call 0x144d702e0 [cmd, str:0x1479389c8:\"ShowSubLevel\"] -> 0x90",
+     "vcall h:0x90 0x2c0 [u8:0x1] -> 0x0",
+     "call 0x142a06b30 [h:0x90, u8:0x1] -> 0x0",
+     "call 0x1429fb590 [h:0x90] -> 0x4",
+     "vcmd 0x2e8 [u8:0x4, local+0x38] -> 0x0",
+     "call 0x144d6fbd0 [cmd, h:0x90] -> 0x0"
+    ],
+    "yield": true
+   },
+   "fields": [
+    {
+     "kind": "u8",
+     "offset": "0xa8",
+     "value": 1
+    }
+   ],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x1429fb590": 4,
+     "0x142a06b30": 0,
+     "0x144d6fbd0": 0,
+     "0x144d6fc40": 0,
+     "0x144d702e0": 144,
+     "vcmd:2e8": 0
+    },
+    "stack32": {},
+    "stack64": {},
+    "u32": {},
+    "u64": {},
+    "u8": {}
+   },
+   "id": "ShowSubLevel__ok_yield",
+   "short": "ShowSubLevel"
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowSubLevel",
+   "expect": {
+    "trace": [
+     "call 0x144d6fc40 [cmd] -> 0x0",
+     "call 0x144d702e0 [cmd, str:0x1479389c8:\"ShowSubLevel\"] -> 0x90",
+     "vcall h:0x90 0x2c0 [u8:0x1] -> 0x0",
+     "call 0x142a06b30 [h:0x90, u8:0x1] -> 0x0",
+     "call 0x1429fb590 [h:0x90] -> 0x4",
+     "vcmd 0x2e8 [u8:0x4, local+0x38] -> 0x1"
+    ],
+    "yield": false
+   },
+   "fields": [
+    {
+     "kind": "u8",
+     "offset": "0xa8",
+     "value": 1
+    }
+   ],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x1429fb590": 4,
+     "0x142a06b30": 0,
+     "0x144d6fbd0": 0,
+     "0x144d6fc40": 0,
+     "0x144d702e0": 144,
+     "vcmd:2e8": 1
+    },
+    "stack32": {},
+    "stack64": {},
+    "u32": {},
+    "u64": {},
+    "u8": {}
+   },
+   "id": "ShowSubLevel__pred_true_no_yield",
+   "short": "ShowSubLevel"
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowSubLevel",
+   "expect": {
+    "trace": [
+     "call 0x144d6fc40 [cmd] -> 0x0",
+     "call 0x144d702e0 [cmd, str:0x1479389c8:\"ShowSubLevel\"] -> 0x90",
+     "vcall h:0x90 0x2c0 [u8:0x1] -> 0x0",
+     "call 0x142a06b30 [h:0x90, u8:0x1] -> 0x0",
+     "call 0x1429fb590 [h:0x90] -> 0x6"
+    ],
+    "yield": false
+   },
+   "fields": [
+    {
+     "kind": "u8",
+     "offset": "0xa8",
+     "value": 1
+    }
+   ],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x1429fb590": 6,
+     "0x142a06b30": 0,
+     "0x144d6fbd0": 0,
+     "0x144d6fc40": 0,
+     "0x144d702e0": 144,
+     "vcmd:2e8": 0
+    },
+    "stack32": {},
+    "stack64": {},
+    "u32": {},
+    "u64": {},
+    "u8": {}
+   },
+   "id": "ShowSubLevel__state6_no_yield",
+   "short": "ShowSubLevel"
+  },
+  {
+   "class": "BCS_ChobiCommand_ShowSubLevel",
+   "expect": {
+    "trace": [
+     "call 0x144d6fc40 [cmd] -> 0x0",
+     "call 0x144d702e0 [cmd, str:0x1479389c8:\"ShowSubLevel\"] -> 0x90",
+     "vcall h:0x90 0x2c0 [u8:0x1] -> 0x0",
+     "call 0x142a06b30 [h:0x90, u8:0x1] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [
+    {
+     "kind": "u8",
+     "offset": "0xa8",
+     "value": 0
+    }
+   ],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x1429fb590": 4,
+     "0x142a06b30": 0,
+     "0x144d6fbd0": 0,
+     "0x144d6fc40": 0,
+     "0x144d702e0": 144,
+     "vcmd:2e8": 0
+    },
+    "stack32": {},
+    "stack64": {},
+    "u32": {},
+    "u64": {},
+    "u8": {}
+   },
+   "id": "ShowSubLevel__wait_byte0_no_yield",
+   "short": "ShowSubLevel"
+  },
+  {
+   "class": "BCS_ChobiCommand_SpawnEffect",
+   "expect": {
+    "trace": [
+     "call 0x1447e33d0 [u32:0x0] -> 0x60",
+     "call 0x144484390 [cmd+0x98, cmd, h:0x60] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [
+    {
+     "kind": "u64",
+     "offset": "0xa8",
+     "value": 1229782938247303441
+    },
+    {
+     "kind": "u64",
+     "offset": "0xb0",
+     "value": 2459565876494606882
+    },
+    {
+     "kind": "u64",
+     "offset": "0xb8",
+     "value": 3689348814741910323
+    },
+    {
+     "kind": "u64",
+     "offset": "0xc0",
+     "value": 4919131752989213764
+    },
+    {
+     "kind": "u64",
+     "offset": "0xc8",
+     "value": 6148914691236517205
+    },
+    {
+     "kind": "u64",
+     "offset": "0xd0",
+     "value": 7378697629483820646
+    },
+    {
+     "kind": "u64",
+     "offset": "0xd8",
+     "value": 8608480567731124087
+    }
+   ],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x1412bc710": 0,
+     "0x144484390": 0,
+     "0x14475d590": 144,
+     "0x1447e33d0": 96,
+     "weak:81:60": 1
+    },
+    "stack32": {},
+    "stack64": {},
+    "u32": {},
+    "u64": {
+     "80:10": 129
+    },
+    "u8": {}
+   },
+   "id": "SpawnEffect__instanced_null",
+   "short": "SpawnEffect"
+  },
+  {
+   "class": "BCS_ChobiCommand_SpawnEffect",
+   "expect": {
+    "trace": [
+     "call 0x1447e33d0 [u32:0x0] -> 0x60",
+     "call 0x144484390 [cmd+0x98, cmd, h:0x60] -> 0x80",
+     "call 0x1447e33d0 [u32:0x0] -> 0x60",
+     "load64 h:0x80 +0x10 -> 0x81",
+     "weak h:0x81 h:0x60 -> true",
+     "call 0x14475d590 [cmd, h:0x80, bt:24:111111111111111122222222222222223333333333333333, bt:24:444444444444444455555555555555556666666666666666, bt:24:000000000000f03f000000000000f03f000000000000f03f, u8:0x1, u8:0x1, u8:0x0, u8:0x1] -> 0x90"
+    ],
+    "yield": false
+   },
+   "fields": [
+    {
+     "kind": "u64",
+     "offset": "0xa8",
+     "value": 1229782938247303441
+    },
+    {
+     "kind": "u64",
+     "offset": "0xb0",
+     "value": 2459565876494606882
+    },
+    {
+     "kind": "u64",
+     "offset": "0xb8",
+     "value": 3689348814741910323
+    },
+    {
+     "kind": "u64",
+     "offset": "0xc0",
+     "value": 4919131752989213764
+    },
+    {
+     "kind": "u64",
+     "offset": "0xc8",
+     "value": 6148914691236517205
+    },
+    {
+     "kind": "u64",
+     "offset": "0xd0",
+     "value": 7378697629483820646
+    },
+    {
+     "kind": "u64",
+     "offset": "0xd8",
+     "value": 0
+    }
+   ],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x1412bc710": 0,
+     "0x144484390": 128,
+     "0x14475d590": 144,
+     "0x1447e33d0": 96,
+     "weak:81:60": 1
+    },
+    "stack32": {},
+    "stack64": {},
+    "u32": {},
+    "u64": {
+     "80:10": 129
+    },
+    "u8": {}
+   },
+   "id": "SpawnEffect__ok_no_name",
+   "short": "SpawnEffect"
+  },
+  {
+   "class": "BCS_ChobiCommand_SpawnEffect",
+   "expect": {
+    "trace": [
+     "call 0x1447e33d0 [u32:0x0] -> 0x60",
+     "call 0x144484390 [cmd+0x98, cmd, h:0x60] -> 0x80",
+     "call 0x1447e33d0 [u32:0x0] -> 0x60",
+     "load64 h:0x80 +0x10 -> 0x81",
+     "weak h:0x81 h:0x60 -> true",
+     "call 0x14475d590 [cmd, h:0x80, bt:24:111111111111111122222222222222223333333333333333, bt:24:444444444444444455555555555555556666666666666666, bt:24:000000000000f03f000000000000f03f000000000000f03f, u8:0x1, u8:0x1, u8:0x0, u8:0x1] -> 0x90",
+     "call 0x1412bc710 [f:h:0x90+0x68, cmd+0xd8] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [
+    {
+     "kind": "u64",
+     "offset": "0xa8",
+     "value": 1229782938247303441
+    },
+    {
+     "kind": "u64",
+     "offset": "0xb0",
+     "value": 2459565876494606882
+    },
+    {
+     "kind": "u64",
+     "offset": "0xb8",
+     "value": 3689348814741910323
+    },
+    {
+     "kind": "u64",
+     "offset": "0xc0",
+     "value": 4919131752989213764
+    },
+    {
+     "kind": "u64",
+     "offset": "0xc8",
+     "value": 6148914691236517205
+    },
+    {
+     "kind": "u64",
+     "offset": "0xd0",
+     "value": 7378697629483820646
+    },
+    {
+     "kind": "u64",
+     "offset": "0xd8",
+     "value": 8608480567731124087
+    }
+   ],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x1412bc710": 0,
+     "0x144484390": 128,
+     "0x14475d590": 144,
+     "0x1447e33d0": 96,
+     "weak:81:60": 1
+    },
+    "stack32": {},
+    "stack64": {},
+    "u32": {},
+    "u64": {
+     "80:10": 129
+    },
+    "u8": {}
+   },
+   "id": "SpawnEffect__ok_with_name",
+   "short": "SpawnEffect"
+  },
+  {
+   "class": "BCS_ChobiCommand_SpawnEffect",
+   "expect": {
+    "trace": [
+     "call 0x1447e33d0 [u32:0x0] -> 0x60",
+     "call 0x144484390 [cmd+0x98, cmd, h:0x60] -> 0x80",
+     "call 0x1447e33d0 [u32:0x0] -> 0x60",
+     "load64 h:0x80 +0x10 -> 0x81",
+     "weak h:0x81 h:0x60 -> true",
+     "call 0x14475d590 [cmd, h:0x80, bt:24:111111111111111122222222222222223333333333333333, bt:24:444444444444444455555555555555556666666666666666, bt:24:000000000000f03f000000000000f03f000000000000f03f, u8:0x1, u8:0x1, u8:0x0, u8:0x1] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [
+    {
+     "kind": "u64",
+     "offset": "0xa8",
+     "value": 1229782938247303441
+    },
+    {
+     "kind": "u64",
+     "offset": "0xb0",
+     "value": 2459565876494606882
+    },
+    {
+     "kind": "u64",
+     "offset": "0xb8",
+     "value": 3689348814741910323
+    },
+    {
+     "kind": "u64",
+     "offset": "0xc0",
+     "value": 4919131752989213764
+    },
+    {
+     "kind": "u64",
+     "offset": "0xc8",
+     "value": 6148914691236517205
+    },
+    {
+     "kind": "u64",
+     "offset": "0xd0",
+     "value": 7378697629483820646
+    },
+    {
+     "kind": "u64",
+     "offset": "0xd8",
+     "value": 8608480567731124087
+    }
+   ],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x1412bc710": 0,
+     "0x144484390": 128,
+     "0x14475d590": 0,
+     "0x1447e33d0": 96,
+     "weak:81:60": 1
+    },
+    "stack32": {},
+    "stack64": {},
+    "u32": {},
+    "u64": {
+     "80:10": 129
+    },
+    "u8": {}
+   },
+   "id": "SpawnEffect__spawn_null",
+   "short": "SpawnEffect"
+  },
+  {
+   "class": "BCS_ChobiCommand_SpawnEffect",
+   "expect": {
+    "trace": [
+     "call 0x1447e33d0 [u32:0x0] -> 0x60",
+     "call 0x144484390 [cmd+0x98, cmd, h:0x60] -> 0x80",
+     "call 0x1447e33d0 [u32:0x0] -> 0x60",
+     "load64 h:0x80 +0x10 -> 0x81",
+     "weak h:0x81 h:0x60 -> false"
+    ],
+    "yield": false
+   },
+   "fields": [
+    {
+     "kind": "u64",
+     "offset": "0xa8",
+     "value": 1229782938247303441
+    },
+    {
+     "kind": "u64",
+     "offset": "0xb0",
+     "value": 2459565876494606882
+    },
+    {
+     "kind": "u64",
+     "offset": "0xb8",
+     "value": 3689348814741910323
+    },
+    {
+     "kind": "u64",
+     "offset": "0xc0",
+     "value": 4919131752989213764
+    },
+    {
+     "kind": "u64",
+     "offset": "0xc8",
+     "value": 6148914691236517205
+    },
+    {
+     "kind": "u64",
+     "offset": "0xd0",
+     "value": 7378697629483820646
+    },
+    {
+     "kind": "u64",
+     "offset": "0xd8",
+     "value": 8608480567731124087
+    }
+   ],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x1412bc710": 0,
+     "0x144484390": 128,
+     "0x14475d590": 144,
+     "0x1447e33d0": 96,
+     "weak:81:60": 0
+    },
+    "stack32": {},
+    "stack64": {},
+    "u32": {},
+    "u64": {
+     "80:10": 129
+    },
+    "u8": {}
+   },
+   "id": "SpawnEffect__type_check_fail",
+   "short": "SpawnEffect"
+  },
+  {
+   "class": "BCS_ChobiCommand_StopEffectImmediate",
+   "expect": {
+    "trace": [
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x141474ff0 [] -> 0x1234",
+     "call 0x14462c410 [u32:0x0] -> 0x40",
+     "call 0x1414f3910 [h:0x40, local+0x30, u8:0x1, u32:0x10, u32:0x90021234] -> 0x0",
+     "stack32 +0x40 -> u32:0xffffffff",
+     "stack32 +0x38 -> u32:0x0",
+     "stack64 +0x30 -> 0x0",
+     "stackstore32 +0x40 = u32:0x0"
+    ],
+    "yield": false
+   },
+   "fields": [
+    {
+     "kind": "u64",
+     "offset": "0x98",
+     "value": 30583
+    }
+   ],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x141474ff0": 4660,
+     "0x14462c410": 64,
+     "vcmd:170": 48
+    },
+    "stack32": {
+     "0x38": 0,
+     "0x40": 4294967295
+    },
+    "stack64": {
+     "0x30": 0
+    },
+    "u32": {},
+    "u64": {},
+    "u8": {}
+   },
+   "id": "StopEffectImmediate__array_null",
+   "short": "StopEffectImmediate"
+  },
+  {
+   "class": "BCS_ChobiCommand_StopEffectImmediate",
+   "expect": {
+    "trace": [],
+    "yield": false
+   },
+   "fields": [
+    {
+     "kind": "u64",
+     "offset": "0x98",
+     "value": 0
+    }
+   ],
+   "host": {
+    "array64": {
+     "30:0": 256,
+     "30:1": 0,
+     "30:10": 0,
+     "30:11": 0,
+     "30:12": 0,
+     "30:13": 0,
+     "30:14": 0,
+     "30:15": 0,
+     "30:2": 0,
+     "30:3": 0,
+     "30:4": 0,
+     "30:5": 0,
+     "30:6": 0,
+     "30:7": 0,
+     "30:8": 0,
+     "30:9": 0,
+     "30:a": 0,
+     "30:b": 0,
+     "30:c": 0,
+     "30:d": 0,
+     "30:e": 0,
+     "30:f": 0
+    },
+    "fname": {
+     "0x1": 270532608,
+     "0x2": 270532608,
+     "0x3": 270532608,
+     "0x4": 270532608,
+     "0x5": 270532608
+    },
+    "returns": {
+     "0x1411c4430": 0,
+     "0x141474ff0": 4660,
+     "0x1414f3910": 0,
+     "0x1423f3900": 1,
+     "0x142629a30": 48,
+     "0x14462c410": 64,
+     "vcmd:170": 48
+    },
+    "stack32": {
+     "0x38": 22,
+     "0x40": 4294967295
+    },
+    "stack64": {
+     "0x30": 48
+    },
+    "u32": {
+     "101:c": 1,
+     "102:c": 2,
+     "103:c": 3,
+     "104:c": 4,
+     "105:c": 5
+    },
+    "u64": {
+     "101:b0": 48,
+     "102:68": 1536,
+     "103:b0": 49,
+     "104:68": 1537,
+     "104:a8": 1792,
+     "105:b0": 0
+    },
+    "u8": {}
+   },
+   "id": "StopEffectImmediate__name_zero",
+   "short": "StopEffectImmediate"
+  },
+  {
+   "class": "BCS_ChobiCommand_StopEffectImmediate",
+   "expect": {
+    "trace": [
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x141474ff0 [] -> 0x1234",
+     "call 0x14462c410 [u32:0x0] -> 0x40",
+     "call 0x1414f3910 [h:0x40, local+0x30, u8:0x1, u32:0x10, u32:0x90021234] -> 0x0",
+     "stack32 +0x40 -> u32:0xffffffff",
+     "stack32 +0x38 -> u32:0x3",
+     "stack64 +0x30 -> 0x30",
+     "stackstore32 +0x40 = u32:0x0",
+     "array64 h:0x30 [0x0] -> 0x0",
+     "stackstore32 +0x40 = u32:0x1",
+     "array64 h:0x30 [0x1] -> 0x0",
+     "stackstore32 +0x40 = u32:0x2",
+     "array64 h:0x30 [0x2] -> 0x104",
+     "array64 h:0x30 [0x2] -> 0x104",
+     "load32 h:0x104 +0xc -> u32:0x4",
+     "fname 0x4 -> flags 0x10200000",
+     "stack32 +0x40 -> u32:0x2",
+     "stack32 +0x38 -> u32:0x3",
+     "stack64 +0x30 -> 0x30",
+     "stackstore32 +0x40 = u32:0x3",
+     "call 0x1411c4430 [h:0x30] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [
+    {
+     "kind": "u64",
+     "offset": "0x98",
+     "value": 30583
+    }
+   ],
+   "host": {
+    "array64": {
+     "30:0": 0,
+     "30:1": 0,
+     "30:2": 260
+    },
+    "fname": {
+     "0x1": 270532608,
+     "0x2": 270532608,
+     "0x3": 270532608,
+     "0x4": 270532608,
+     "0x5": 270532608
+    },
+    "returns": {
+     "0x1411c4430": 0,
+     "0x141474ff0": 4660,
+     "0x1414f3910": 0,
+     "0x1423f3900": 1,
+     "0x142629a30": 48,
+     "0x14462c410": 64,
+     "vcmd:170": 48
+    },
+    "stack32": {
+     "0x38": 3,
+     "0x40": 4294967295
+    },
+    "stack64": {
+     "0x30": 48
+    },
+    "u32": {
+     "101:c": 1,
+     "102:c": 2,
+     "103:c": 3,
+     "104:c": 4,
+     "105:c": 5
+    },
+    "u64": {
+     "101:b0": 48,
+     "102:68": 1536,
+     "103:b0": 49,
+     "104:68": 1537,
+     "104:a8": 1792,
+     "105:b0": 0
+    },
+    "u8": {}
+   },
+   "id": "StopEffectImmediate__r9_match",
+   "short": "StopEffectImmediate"
+  },
+  {
+   "class": "BCS_ChobiCommand_StopEffectImmediate",
+   "expect": {
+    "trace": [
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x141474ff0 [] -> 0x1234",
+     "call 0x14462c410 [u32:0x0] -> 0x40",
+     "call 0x1414f3910 [h:0x40, local+0x30, u8:0x1, u32:0x10, u32:0x90021234] -> 0x0",
+     "stack32 +0x40 -> u32:0xffffffff",
+     "stack32 +0x38 -> u32:0x6",
+     "stack64 +0x30 -> 0x30",
+     "stackstore32 +0x40 = u32:0x0",
+     "array64 h:0x30 [0x0] -> 0x100",
+     "array64 h:0x30 [0x0] -> 0x100",
+     "load32 h:0x100 +0xc -> u32:0x0",
+     "fname 0x0 -> flags 0x00000000",
+     "load64 h:0x100 +0xb0 -> 0x0",
+     "call 0x142629a30 [h:0x100] -> 0x30",
+     "load64 h:0x100 +0x68 -> 0x0",
+     "load32 h:0x100 +0x70 -> u32:0x0",
+     "load64 h:0x100 +0xa8 -> 0x0",
+     "stack32 +0x40 -> u32:0x0",
+     "stack32 +0x38 -> u32:0x6",
+     "stack64 +0x30 -> 0x30",
+     "stackstore32 +0x40 = u32:0x1",
+     "array64 h:0x30 [0x1] -> 0x101",
+     "array64 h:0x30 [0x1] -> 0x101",
+     "load32 h:0x101 +0xc -> u32:0x1",
+     "fname 0x1 -> flags 0x10200000",
+     "stack32 +0x40 -> u32:0x1",
+     "stack32 +0x38 -> u32:0x6",
+     "stack64 +0x30 -> 0x30",
+     "stackstore32 +0x40 = u32:0x2",
+     "array64 h:0x30 [0x2] -> 0x0",
+     "stackstore32 +0x40 = u32:0x3",
+     "array64 h:0x30 [0x3] -> 0x102",
+     "array64 h:0x30 [0x3] -> 0x102",
+     "load32 h:0x102 +0xc -> u32:0x2",
+     "fname 0x2 -> flags 0x00000000",
+     "load64 h:0x102 +0xb0 -> 0x0",
+     "call 0x142629a30 [h:0x102] -> 0x30",
+     "load64 h:0x102 +0x68 -> 0x0",
+     "load32 h:0x102 +0x70 -> u32:0x0",
+     "load64 h:0x102 +0xa8 -> 0x0",
+     "stack32 +0x40 -> u32:0x3",
+     "stack32 +0x38 -> u32:0x6",
+     "stack64 +0x30 -> 0x30",
+     "stackstore32 +0x40 = u32:0x4",
+     "array64 h:0x30 [0x4] -> 0x103",
+     "array64 h:0x30 [0x4] -> 0x103",
+     "load32 h:0x103 +0xc -> u32:0x3",
+     "fname 0x3 -> flags 0x10200000",
+     "stack32 +0x40 -> u32:0x4",
+     "stack32 +0x38 -> u32:0x6",
+     "stack64 +0x30 -> 0x30",
+     "stackstore32 +0x40 = u32:0x5",
+     "array64 h:0x30 [0x5] -> 0x0",
+     "stackstore32 +0x40 = u32:0x6",
+     "call 0x1411c4430 [h:0x30] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [
+    {
+     "kind": "u64",
+     "offset": "0x98",
+     "value": 30583
+    }
+   ],
+   "host": {
+    "array64": {
+     "30:0": 256,
+     "30:1": 257,
+     "30:2": 0,
+     "30:3": 258,
+     "30:4": 259,
+     "30:5": 0,
+     "600:0": 30583
+    },
+    "fname": {
+     "0x1": 270532608,
+     "0x2": 0,
+     "0x3": 270532608,
+     "0x4": 270532608,
+     "0x5": 270532608
+    },
+    "returns": {
+     "0x1411c4430": 0,
+     "0x141474ff0": 4660,
+     "0x1414f3910": 0,
+     "0x1423f3900": 1,
+     "0x142629a30": 48,
+     "0x14462c410": 64,
+     "vcmd:170": 48
+    },
+    "stack32": {
+     "0x38": 6,
+     "0x40": 4294967295
+    },
+    "stack64": {
+     "0x30": 48
+    },
+    "u32": {
+     "101:70": 1,
+     "101:c": 1,
+     "102:70": 0,
+     "102:c": 2,
+     "103:c": 3,
+     "104:c": 4,
+     "105:c": 5
+    },
+    "u64": {
+     "101:68": 1536,
+     "101:a8": 0,
+     "101:b0": 48,
+     "102:68": 0,
+     "103:b0": 49,
+     "104:68": 1537,
+     "104:a8": 1792,
+     "105:b0": 0
+    },
+    "u8": {}
+   },
+   "id": "StopEffectImmediate__trigger",
+   "short": "StopEffectImmediate"
+  },
+  {
+   "class": "BCS_ChobiCommand_StopEffect",
+   "expect": {
+    "trace": [
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x141474ff0 [] -> 0x1234",
+     "call 0x14462c410 [u32:0x0] -> 0x40",
+     "call 0x1414f3910 [h:0x40, local+0x30, u8:0x1, u32:0x10, u32:0x90021234] -> 0x0",
+     "stack32 +0x40 -> u32:0xffffffff",
+     "stack32 +0x38 -> u32:0x0",
+     "stack64 +0x30 -> 0x30",
+     "stackstore32 +0x40 = u32:0x0",
+     "call 0x1411c4430 [h:0x30] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [
+    {
+     "kind": "u64",
+     "offset": "0x98",
+     "value": 30583
+    }
+   ],
+   "host": {
+    "array64": {},
+    "fname": {
+     "0x1": 270532608,
+     "0x2": 270532608,
+     "0x3": 270532608,
+     "0x4": 270532608,
+     "0x5": 270532608
+    },
+    "returns": {
+     "0x1411c4430": 0,
+     "0x141474ff0": 4660,
+     "0x1414f3910": 0,
+     "0x1423f3900": 1,
+     "0x142629a30": 48,
+     "0x14462c410": 64,
+     "vcmd:170": 48
+    },
+    "stack32": {
+     "0x38": 0,
+     "0x40": 4294967295
+    },
+    "stack64": {
+     "0x30": 48
+    },
+    "u32": {
+     "101:c": 1,
+     "102:c": 2,
+     "103:c": 3,
+     "104:c": 4,
+     "105:c": 5
+    },
+    "u64": {
+     "101:b0": 48,
+     "102:68": 1536,
+     "103:b0": 49,
+     "104:68": 1537,
+     "104:a8": 1792,
+     "105:b0": 0
+    },
+    "u8": {}
+   },
+   "id": "StopEffect__empty_array",
+   "short": "StopEffect"
+  },
+  {
+   "class": "BCS_ChobiCommand_StopEffect",
+   "expect": {
+    "trace": [
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x141474ff0 [] -> 0x1234",
+     "call 0x14462c410 [u32:0x0] -> 0x40",
+     "call 0x1414f3910 [h:0x40, local+0x30, u8:0x1, u32:0x10, u32:0x90021234] -> 0x0",
+     "stack32 +0x40 -> u32:0xffffffff",
+     "stack32 +0x38 -> u32:0x6",
+     "stack64 +0x30 -> 0x30",
+     "stackstore32 +0x40 = u32:0x0",
+     "array64 h:0x30 [0x0] -> 0x100",
+     "array64 h:0x30 [0x0] -> 0x100",
+     "load32 h:0x100 +0xc -> u32:0x0",
+     "fname 0x0 -> flags 0x00000000",
+     "load64 h:0x100 +0xb0 -> 0x0",
+     "call 0x142629a30 [h:0x100] -> 0x30",
+     "load64 h:0x100 +0x68 -> 0x0",
+     "load32 h:0x100 +0x70 -> u32:0x0",
+     "load64 h:0x100 +0xa8 -> 0x0",
+     "stack32 +0x40 -> u32:0x0",
+     "stack32 +0x38 -> u32:0x6",
+     "stack64 +0x30 -> 0x30",
+     "stackstore32 +0x40 = u32:0x1",
+     "array64 h:0x30 [0x1] -> 0x101",
+     "array64 h:0x30 [0x1] -> 0x101",
+     "load32 h:0x101 +0xc -> u32:0x1",
+     "fname 0x1 -> flags 0x10200000",
+     "stack32 +0x40 -> u32:0x1",
+     "stack32 +0x38 -> u32:0x6",
+     "stack64 +0x30 -> 0x30",
+     "stackstore32 +0x40 = u32:0x2",
+     "array64 h:0x30 [0x2] -> 0x0",
+     "stackstore32 +0x40 = u32:0x3",
+     "array64 h:0x30 [0x3] -> 0x102",
+     "array64 h:0x30 [0x3] -> 0x102",
+     "load32 h:0x102 +0xc -> u32:0x2",
+     "fname 0x2 -> flags 0x00000000",
+     "load64 h:0x102 +0xb0 -> 0x0",
+     "call 0x142629a30 [h:0x102] -> 0x30",
+     "load64 h:0x102 +0x68 -> 0x0",
+     "load32 h:0x102 +0x70 -> u32:0x0",
+     "load64 h:0x102 +0xa8 -> 0x0",
+     "stack32 +0x40 -> u32:0x3",
+     "stack32 +0x38 -> u32:0x6",
+     "stack64 +0x30 -> 0x30",
+     "stackstore32 +0x40 = u32:0x4",
+     "array64 h:0x30 [0x4] -> 0x103",
+     "array64 h:0x30 [0x4] -> 0x103",
+     "load32 h:0x103 +0xc -> u32:0x3",
+     "fname 0x3 -> flags 0x10200000",
+     "stack32 +0x40 -> u32:0x4",
+     "stack32 +0x38 -> u32:0x6",
+     "stack64 +0x30 -> 0x30",
+     "stackstore32 +0x40 = u32:0x5",
+     "array64 h:0x30 [0x5] -> 0x0",
+     "stackstore32 +0x40 = u32:0x6",
+     "call 0x1411c4430 [h:0x30] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [
+    {
+     "kind": "u64",
+     "offset": "0x98",
+     "value": 30583
+    }
+   ],
+   "host": {
+    "array64": {
+     "30:0": 256,
+     "30:1": 257,
+     "30:2": 0,
+     "30:3": 258,
+     "30:4": 259,
+     "30:5": 0,
+     "600:0": 30583
+    },
+    "fname": {
+     "0x1": 270532608,
+     "0x2": 0,
+     "0x3": 270532608,
+     "0x4": 270532608,
+     "0x5": 270532608
+    },
+    "returns": {
+     "0x1411c4430": 0,
+     "0x141474ff0": 4660,
+     "0x1414f3910": 0,
+     "0x1423f3900": 1,
+     "0x142629a30": 48,
+     "0x14462c410": 64,
+     "vcmd:170": 48
+    },
+    "stack32": {
+     "0x38": 6,
+     "0x40": 4294967295
+    },
+    "stack64": {
+     "0x30": 48
+    },
+    "u32": {
+     "101:70": 1,
+     "101:c": 1,
+     "102:70": 0,
+     "102:c": 2,
+     "103:c": 3,
+     "104:c": 4,
+     "105:c": 5
+    },
+    "u64": {
+     "101:68": 1536,
+     "101:a8": 0,
+     "101:b0": 48,
+     "102:68": 0,
+     "103:b0": 49,
+     "104:68": 1537,
+     "104:a8": 1792,
+     "105:b0": 0
+    },
+    "u8": {}
+   },
+   "id": "StopEffect__mixed_entries",
+   "short": "StopEffect"
+  },
+  {
+   "class": "BCS_ChobiCommand_StopEffect",
+   "expect": {
+    "trace": [],
+    "yield": false
+   },
+   "fields": [
+    {
+     "kind": "u64",
+     "offset": "0x98",
+     "value": 0
+    }
+   ],
+   "host": {
+    "array64": {
+     "30:0": 256,
+     "30:1": 0,
+     "30:10": 0,
+     "30:11": 0,
+     "30:12": 0,
+     "30:13": 0,
+     "30:14": 0,
+     "30:15": 0,
+     "30:2": 0,
+     "30:3": 0,
+     "30:4": 0,
+     "30:5": 0,
+     "30:6": 0,
+     "30:7": 0,
+     "30:8": 0,
+     "30:9": 0,
+     "30:a": 0,
+     "30:b": 0,
+     "30:c": 0,
+     "30:d": 0,
+     "30:e": 0,
+     "30:f": 0
+    },
+    "fname": {
+     "0x1": 270532608,
+     "0x2": 270532608,
+     "0x3": 270532608,
+     "0x4": 270532608,
+     "0x5": 270532608
+    },
+    "returns": {
+     "0x1411c4430": 0,
+     "0x141474ff0": 4660,
+     "0x1414f3910": 0,
+     "0x1423f3900": 1,
+     "0x142629a30": 48,
+     "0x14462c410": 64,
+     "vcmd:170": 48
+    },
+    "stack32": {
+     "0x38": 22,
+     "0x40": 4294967295
+    },
+    "stack64": {
+     "0x30": 48
+    },
+    "u32": {
+     "101:c": 1,
+     "102:c": 2,
+     "103:c": 3,
+     "104:c": 4,
+     "105:c": 5
+    },
+    "u64": {
+     "101:b0": 48,
+     "102:68": 1536,
+     "103:b0": 49,
+     "104:68": 1537,
+     "104:a8": 1792,
+     "105:b0": 0
+    },
+    "u8": {}
+   },
+   "id": "StopEffect__name_zero",
+   "short": "StopEffect"
+  },
+  {
+   "class": "BCS_ChobiCommand_StopEffect",
+   "expect": {
+    "trace": [
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x141474ff0 [] -> 0x1234",
+     "call 0x14462c410 [u32:0x0] -> 0x40",
+     "call 0x1414f3910 [h:0x40, local+0x30, u8:0x1, u32:0x10, u32:0x90021234] -> 0x0",
+     "stack32 +0x40 -> u32:0xffffffff",
+     "stack32 +0x38 -> u32:0x2",
+     "stack64 +0x30 -> 0x30",
+     "stackstore32 +0x40 = u32:0x0",
+     "array64 h:0x30 [0x0] -> 0x0",
+     "stackstore32 +0x40 = u32:0x1",
+     "array64 h:0x30 [0x1] -> 0x103",
+     "array64 h:0x30 [0x1] -> 0x103",
+     "load32 h:0x103 +0xc -> u32:0x3",
+     "fname 0x3 -> flags 0x10200000",
+     "stack32 +0x40 -> u32:0x1",
+     "stack32 +0x38 -> u32:0x2",
+     "stack64 +0x30 -> 0x30",
+     "stackstore32 +0x40 = u32:0x2",
+     "call 0x1411c4430 [h:0x30] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [
+    {
+     "kind": "u64",
+     "offset": "0x98",
+     "value": 30583
+    }
+   ],
+   "host": {
+    "array64": {
+     "30:0": 0,
+     "30:1": 259
+    },
+    "fname": {
+     "0x1": 270532608,
+     "0x2": 270532608,
+     "0x3": 270532608,
+     "0x4": 270532608,
+     "0x5": 270532608
+    },
+    "returns": {
+     "0x1411c4430": 0,
+     "0x141474ff0": 4660,
+     "0x1414f3910": 0,
+     "0x1423f3900": 1,
+     "0x142629a30": 48,
+     "0x14462c410": 64,
+     "vcmd:170": 48
+    },
+    "stack32": {
+     "0x38": 2,
+     "0x40": 4294967295
+    },
+    "stack64": {
+     "0x30": 48
+    },
+    "u32": {
+     "101:c": 1,
+     "102:c": 2,
+     "103:c": 3,
+     "104:c": 4,
+     "105:c": 5
+    },
+    "u64": {
+     "101:b0": 48,
+     "102:68": 1536,
+     "103:b0": 49,
+     "104:68": 1537,
+     "104:a8": 1792,
+     "105:b0": 0
+    },
+    "u8": {}
+   },
+   "id": "StopEffect__owner_mismatch",
+   "short": "StopEffect"
+  },
+  {
+   "class": "BCS_ChobiCommand_StopEffect",
+   "expect": {
+    "trace": [
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x141474ff0 [] -> 0x1234",
+     "call 0x14462c410 [u32:0x0] -> 0x40",
+     "call 0x1414f3910 [h:0x40, local+0x30, u8:0x1, u32:0x10, u32:0x90021234] -> 0x0",
+     "stack32 +0x40 -> u32:0xffffffff",
+     "stack32 +0x38 -> u32:0x2",
+     "stack64 +0x30 -> 0x30",
+     "stackstore32 +0x40 = u32:0x0",
+     "array64 h:0x30 [0x0] -> 0x0",
+     "stackstore32 +0x40 = u32:0x1",
+     "array64 h:0x30 [0x1] -> 0x105",
+     "array64 h:0x30 [0x1] -> 0x105",
+     "load32 h:0x105 +0xc -> u32:0x5",
+     "fname 0x5 -> flags 0x10200000",
+     "stack32 +0x40 -> u32:0x1",
+     "stack32 +0x38 -> u32:0x2",
+     "stack64 +0x30 -> 0x30",
+     "stackstore32 +0x40 = u32:0x2",
+     "call 0x1411c4430 [h:0x30] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [
+    {
+     "kind": "u64",
+     "offset": "0x98",
+     "value": 30583
+    }
+   ],
+   "host": {
+    "array64": {
+     "30:0": 0,
+     "30:1": 261,
+     "600:0": 39321
+    },
+    "fname": {
+     "0x1": 270532608,
+     "0x2": 270532608,
+     "0x3": 270532608,
+     "0x4": 270532608,
+     "0x5": 270532608
+    },
+    "returns": {
+     "0x1411c4430": 0,
+     "0x141474ff0": 4660,
+     "0x1414f3910": 0,
+     "0x1423f3900": 1,
+     "0x142629a30": 48,
+     "0x14462c410": 64,
+     "vcmd:170": 48
+    },
+    "stack32": {
+     "0x38": 2,
+     "0x40": 4294967295
+    },
+    "stack64": {
+     "0x30": 48
+    },
+    "u32": {
+     "101:c": 1,
+     "102:c": 2,
+     "103:c": 3,
+     "104:c": 4,
+     "105:70": 1,
+     "105:c": 5
+    },
+    "u64": {
+     "101:b0": 48,
+     "102:68": 1536,
+     "103:b0": 49,
+     "104:68": 1537,
+     "104:a8": 1792,
+     "105:68": 1536,
+     "105:a8": 0,
+     "105:b0": 0
+    },
+    "u8": {}
+   },
+   "id": "StopEffect__owner_null_name_no_match",
+   "short": "StopEffect"
+  },
+  {
+   "class": "BCS_ChobiCommand_StopEffect",
+   "expect": {
+    "trace": [
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x141474ff0 [] -> 0x1234",
+     "call 0x14462c410 [u32:0x0] -> 0x40",
+     "call 0x1414f3910 [h:0x40, local+0x30, u8:0x1, u32:0x10, u32:0x90021234] -> 0x0",
+     "stack32 +0x40 -> u32:0xffffffff",
+     "stack32 +0x38 -> u32:0x3",
+     "stack64 +0x30 -> 0x30",
+     "stackstore32 +0x40 = u32:0x0",
+     "array64 h:0x30 [0x0] -> 0x0",
+     "stackstore32 +0x40 = u32:0x1",
+     "array64 h:0x30 [0x1] -> 0x0",
+     "stackstore32 +0x40 = u32:0x2",
+     "array64 h:0x30 [0x2] -> 0x104",
+     "array64 h:0x30 [0x2] -> 0x104",
+     "load32 h:0x104 +0xc -> u32:0x4",
+     "fname 0x4 -> flags 0x10200000",
+     "stack32 +0x40 -> u32:0x2",
+     "stack32 +0x38 -> u32:0x3",
+     "stack64 +0x30 -> 0x30",
+     "stackstore32 +0x40 = u32:0x3",
+     "call 0x1411c4430 [h:0x30] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [
+    {
+     "kind": "u64",
+     "offset": "0x98",
+     "value": 30583
+    }
+   ],
+   "host": {
+    "array64": {
+     "30:0": 0,
+     "30:1": 0,
+     "30:2": 260
+    },
+    "fname": {
+     "0x1": 270532608,
+     "0x2": 270532608,
+     "0x3": 270532608,
+     "0x4": 270532608,
+     "0x5": 270532608
+    },
+    "returns": {
+     "0x1411c4430": 0,
+     "0x141474ff0": 4660,
+     "0x1414f3910": 0,
+     "0x1423f3900": 0,
+     "0x142629a30": 48,
+     "0x14462c410": 64,
+     "vcmd:170": 48
+    },
+    "stack32": {
+     "0x38": 3,
+     "0x40": 4294967295
+    },
+    "stack64": {
+     "0x30": 48
+    },
+    "u32": {
+     "101:c": 1,
+     "102:c": 2,
+     "103:c": 3,
+     "104:c": 4,
+     "105:c": 5
+    },
+    "u64": {
+     "101:b0": 48,
+     "102:68": 1536,
+     "103:b0": 49,
+     "104:68": 1537,
+     "104:a8": 1792,
+     "105:b0": 0
+    },
+    "u8": {}
+   },
+   "id": "StopEffect__r9_false",
+   "short": "StopEffect"
+  },
+  {
+   "class": "BCS_ChobiCommand_StopEffect",
+   "expect": {
+    "trace": [
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x141474ff0 [] -> 0x1234",
+     "call 0x14462c410 [u32:0x0] -> 0x40",
+     "call 0x1414f3910 [h:0x40, local+0x30, u8:0x1, u32:0x10, u32:0x90021234] -> 0x0",
+     "stack32 +0x40 -> u32:0xffffffff",
+     "stack32 +0x38 -> u32:0x3",
+     "stack64 +0x30 -> 0x30",
+     "stackstore32 +0x40 = u32:0x0",
+     "array64 h:0x30 [0x0] -> 0x0",
+     "stackstore32 +0x40 = u32:0x1",
+     "array64 h:0x30 [0x1] -> 0x0",
+     "stackstore32 +0x40 = u32:0x2",
+     "array64 h:0x30 [0x2] -> 0x104",
+     "array64 h:0x30 [0x2] -> 0x104",
+     "load32 h:0x104 +0xc -> u32:0x4",
+     "fname 0x4 -> flags 0x10200000",
+     "stack32 +0x40 -> u32:0x2",
+     "stack32 +0x38 -> u32:0x3",
+     "stack64 +0x30 -> 0x30",
+     "stackstore32 +0x40 = u32:0x3",
+     "call 0x1411c4430 [h:0x30] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [
+    {
+     "kind": "u64",
+     "offset": "0x98",
+     "value": 30583
+    }
+   ],
+   "host": {
+    "array64": {
+     "30:0": 0,
+     "30:1": 0,
+     "30:2": 260
+    },
+    "fname": {
+     "0x1": 270532608,
+     "0x2": 270532608,
+     "0x3": 270532608,
+     "0x4": 270532608,
+     "0x5": 270532608
+    },
+    "returns": {
+     "0x1411c4430": 0,
+     "0x141474ff0": 4660,
+     "0x1414f3910": 0,
+     "0x1423f3900": 1,
+     "0x142629a30": 48,
+     "0x14462c410": 64,
+     "vcmd:170": 48
+    },
+    "stack32": {
+     "0x38": 3,
+     "0x40": 4294967295
+    },
+    "stack64": {
+     "0x30": 48
+    },
+    "u32": {
+     "101:c": 1,
+     "102:c": 2,
+     "103:c": 3,
+     "104:c": 4,
+     "105:c": 5
+    },
+    "u64": {
+     "101:b0": 48,
+     "102:68": 1536,
+     "103:b0": 49,
+     "104:68": 1537,
+     "104:a8": 1792,
+     "105:b0": 0
+    },
+    "u8": {}
+   },
+   "id": "StopEffect__r9_match",
+   "short": "StopEffect"
+  },
+  {
+   "class": "BCS_ChobiCommand_StopEffect",
+   "expect": {
+    "trace": [
+     "vcmd 0x170 [] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [
+    {
+     "kind": "u64",
+     "offset": "0x98",
+     "value": 30583
+    }
+   ],
+   "host": {
+    "array64": {
+     "30:0": 256,
+     "30:1": 0,
+     "30:10": 0,
+     "30:11": 0,
+     "30:12": 0,
+     "30:13": 0,
+     "30:14": 0,
+     "30:15": 0,
+     "30:2": 0,
+     "30:3": 0,
+     "30:4": 0,
+     "30:5": 0,
+     "30:6": 0,
+     "30:7": 0,
+     "30:8": 0,
+     "30:9": 0,
+     "30:a": 0,
+     "30:b": 0,
+     "30:c": 0,
+     "30:d": 0,
+     "30:e": 0,
+     "30:f": 0
+    },
+    "fname": {
+     "0x1": 270532608,
+     "0x2": 270532608,
+     "0x3": 270532608,
+     "0x4": 270532608,
+     "0x5": 270532608
+    },
+    "returns": {
+     "0x1411c4430": 0,
+     "0x141474ff0": 4660,
+     "0x1414f3910": 0,
+     "0x1423f3900": 1,
+     "0x142629a30": 48,
+     "0x14462c410": 64,
+     "vcmd:170": 0
+    },
+    "stack32": {
+     "0x38": 22,
+     "0x40": 4294967295
+    },
+    "stack64": {
+     "0x30": 48
+    },
+    "u32": {
+     "101:c": 1,
+     "102:c": 2,
+     "103:c": 3,
+     "104:c": 4,
+     "105:c": 5
+    },
+    "u64": {
+     "101:b0": 48,
+     "102:68": 1536,
+     "103:b0": 49,
+     "104:68": 1537,
+     "104:a8": 1792,
+     "105:b0": 0
+    },
+    "u8": {}
+   },
+   "id": "StopEffect__world_null",
+   "short": "StopEffect"
+  },
+  {
+   "class": "BCS_ChobiCommand_WhiteOut",
+   "expect": {
+    "trace": [
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x144d8ee50 [h:0x30] -> 0x40",
+     "call 0x144d56750 [cmd] -> 0x0",
+     "call 0x144d563d0 [cmd] -> 0x0",
+     "call 0x141166460 [u32:0x28, local+0x20] -> 0x0",
+     "call 0x144d5ca30 [h:0x40, f32:0x3f800000, u32:0xffffffff, local+0x20] -> 0x1"
+    ],
+    "yield": true
+   },
+   "fields": [
+    {
+     "kind": "f32bits",
+     "offset": "0x98",
+     "value": 1065353216
+    },
+    {
+     "kind": "u32",
+     "offset": "0x9c",
+     "value": 4294967295
+    },
+    {
+     "kind": "u8",
+     "offset": "0xa0",
+     "value": 1
+    }
+   ],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x141166460": 0,
+     "0x141168230": 204,
+     "0x141502df0": 0,
+     "0x144d563d0": 0,
+     "0x144d56700": 0,
+     "0x144d56750": 0,
+     "0x144d5ca30": 1,
+     "0x144d8ee50": 64,
+     "vcmd:170": 48
+    },
+    "stack32": {},
+    "stack64": {},
+    "u32": {},
+    "u64": {},
+    "u8": {}
+   },
+   "id": "WhiteOut__armed_delegate_null",
+   "short": "WhiteOut"
+  },
+  {
+   "class": "BCS_ChobiCommand_WhiteOut",
+   "expect": {
+    "trace": [
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x144d8ee50 [h:0x30] -> 0x40",
+     "call 0x144d56750 [cmd] -> 0x0",
+     "call 0x144d563d0 [cmd] -> 0x0",
+     "call 0x141166460 [u32:0x28, local+0x20] -> 0xb0",
+     "call 0x141168230 [] -> 0xcc",
+     "store64 h:0xb0 +0x10 = 0xcc",
+     "store64 h:0xb0 +0x18 = 0x0",
+     "call 0x141502df0 [f:h:0xb0+0x18, local+0x60] -> 0x0",
+     "store64 h:0xb0 +0x20 = 0x144d56700",
+     "call 0x144d5ca30 [h:0x40, f32:0x3f800000, u32:0xffffffff, local+0x20] -> 0x0",
+     "call 0x144d56700 [cmd] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [
+    {
+     "kind": "f32bits",
+     "offset": "0x98",
+     "value": 1065353216
+    },
+    {
+     "kind": "u32",
+     "offset": "0x9c",
+     "value": 4294967295
+    },
+    {
+     "kind": "u8",
+     "offset": "0xa0",
+     "value": 1
+    }
+   ],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x141166460": 176,
+     "0x141168230": 204,
+     "0x141502df0": 0,
+     "0x144d563d0": 0,
+     "0x144d56700": 0,
+     "0x144d56750": 0,
+     "0x144d5ca30": 0,
+     "0x144d8ee50": 64,
+     "vcmd:170": 48
+    },
+    "stack32": {},
+    "stack64": {},
+    "u32": {},
+    "u64": {},
+    "u8": {}
+   },
+   "id": "WhiteOut__armed_no_yield",
+   "short": "WhiteOut"
+  },
+  {
+   "class": "BCS_ChobiCommand_WhiteOut",
+   "expect": {
+    "trace": [
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x144d8ee50 [h:0x30] -> 0x40",
+     "call 0x144d56750 [cmd] -> 0x0",
+     "call 0x144d563d0 [cmd] -> 0x0",
+     "call 0x141166460 [u32:0x28, local+0x20] -> 0xb0",
+     "call 0x141168230 [] -> 0xcc",
+     "store64 h:0xb0 +0x10 = 0xcc",
+     "store64 h:0xb0 +0x18 = 0x0",
+     "call 0x141502df0 [f:h:0xb0+0x18, local+0x60] -> 0x0",
+     "store64 h:0xb0 +0x20 = 0x144d56700",
+     "call 0x144d5ca30 [h:0x40, f32:0x3f800000, u32:0xffffffff, local+0x20] -> 0x1"
+    ],
+    "yield": true
+   },
+   "fields": [
+    {
+     "kind": "f32bits",
+     "offset": "0x98",
+     "value": 1065353216
+    },
+    {
+     "kind": "u32",
+     "offset": "0x9c",
+     "value": 4294967295
+    },
+    {
+     "kind": "u8",
+     "offset": "0xa0",
+     "value": 1
+    }
+   ],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x141166460": 176,
+     "0x141168230": 204,
+     "0x141502df0": 0,
+     "0x144d563d0": 0,
+     "0x144d56700": 0,
+     "0x144d56750": 0,
+     "0x144d5ca30": 1,
+     "0x144d8ee50": 64,
+     "vcmd:170": 48
+    },
+    "stack32": {},
+    "stack64": {},
+    "u32": {},
+    "u64": {},
+    "u8": {}
+   },
+   "id": "WhiteOut__armed_yield",
+   "short": "WhiteOut"
+  },
+  {
+   "class": "BCS_ChobiCommand_WhiteOut",
+   "expect": {
+    "trace": [
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x144d8ee50 [h:0x30] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [
+    {
+     "kind": "f32bits",
+     "offset": "0x98",
+     "value": 1065353216
+    },
+    {
+     "kind": "u32",
+     "offset": "0x9c",
+     "value": 4294967295
+    },
+    {
+     "kind": "u8",
+     "offset": "0xa0",
+     "value": 1
+    }
+   ],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x141166460": 176,
+     "0x141168230": 204,
+     "0x141502df0": 0,
+     "0x144d563d0": 0,
+     "0x144d56700": 0,
+     "0x144d56750": 0,
+     "0x144d5ca30": 0,
+     "0x144d8ee50": 0,
+     "vcmd:170": 48
+    },
+    "stack32": {},
+    "stack64": {},
+    "u32": {},
+    "u64": {},
+    "u8": {}
+   },
+   "id": "WhiteOut__component_null",
+   "short": "WhiteOut"
+  },
+  {
+   "class": "BCS_ChobiCommand_WhiteOut",
+   "expect": {
+    "trace": [
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x144d8ee50 [h:0x30] -> 0x40",
+     "call 0x144d56750 [cmd] -> 0x0",
+     "call 0x144d5ca30 [h:0x40, f32:0x00000000, u32:0x0, local+0x20] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [
+    {
+     "kind": "f32bits",
+     "offset": "0x98",
+     "value": 0
+    },
+    {
+     "kind": "u8",
+     "offset": "0xa0",
+     "value": 1
+    }
+   ],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x141166460": 176,
+     "0x141168230": 204,
+     "0x141502df0": 0,
+     "0x144d563d0": 0,
+     "0x144d56700": 0,
+     "0x144d56750": 0,
+     "0x144d5ca30": 0,
+     "0x144d8ee50": 64,
+     "vcmd:170": 48
+    },
+    "stack32": {},
+    "stack64": {},
+    "u32": {},
+    "u64": {},
+    "u8": {}
+   },
+   "id": "WhiteOut__duration_zero_else",
+   "short": "WhiteOut"
+  },
+  {
+   "class": "BCS_ChobiCommand_WhiteOut",
+   "expect": {
+    "trace": [
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x144d8ee50 [h:0x30] -> 0x40",
+     "call 0x144d56750 [cmd] -> 0x0",
+     "call 0x144d5ca30 [h:0x40, f32:0x3f800000, u32:0x0, local+0x20] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [
+    {
+     "kind": "f32bits",
+     "offset": "0x98",
+     "value": 1065353216
+    },
+    {
+     "kind": "u8",
+     "offset": "0xa0",
+     "value": 0
+    }
+   ],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x141166460": 176,
+     "0x141168230": 204,
+     "0x141502df0": 0,
+     "0x144d563d0": 0,
+     "0x144d56700": 0,
+     "0x144d56750": 0,
+     "0x144d5ca30": 0,
+     "0x144d8ee50": 64,
+     "vcmd:170": 48
+    },
+    "stack32": {},
+    "stack64": {},
+    "u32": {},
+    "u64": {},
+    "u8": {}
+   },
+   "id": "WhiteOut__wait_byte0_else",
+   "short": "WhiteOut"
+  },
+  {
+   "class": "BCS_ChobiCommand_WhiteOut",
+   "expect": {
+    "trace": [
+     "vcmd 0x170 [] -> 0x30",
+     "call 0x144d8ee50 [h:0x30] -> 0x40",
+     "call 0x144d56750 [cmd] -> 0x1",
+     "call 0x144d5ca30 [h:0x40, f32:0x00000000, u32:0xffffffff, local+0x20] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [
+    {
+     "kind": "f32bits",
+     "offset": "0x98",
+     "value": 1065353216
+    },
+    {
+     "kind": "u32",
+     "offset": "0x9c",
+     "value": 4294967295
+    },
+    {
+     "kind": "u8",
+     "offset": "0xa0",
+     "value": 1
+    }
+   ],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x141166460": 176,
+     "0x141168230": 204,
+     "0x141502df0": 0,
+     "0x144d563d0": 0,
+     "0x144d56700": 0,
+     "0x144d56750": 1,
+     "0x144d5ca30": 0,
+     "0x144d8ee50": 64,
+     "vcmd:170": 48
+    },
+    "stack32": {},
+    "stack64": {},
+    "u32": {},
+    "u64": {},
+    "u8": {}
+   },
+   "id": "WhiteOut__wait_pred_true_else",
+   "short": "WhiteOut"
+  },
+  {
+   "class": "BCS_ChobiCommand_WhiteOut",
+   "expect": {
+    "trace": [
+     "vcmd 0x170 [] -> 0x0"
+    ],
+    "yield": false
+   },
+   "fields": [
+    {
+     "kind": "f32bits",
+     "offset": "0x98",
+     "value": 1065353216
+    },
+    {
+     "kind": "u32",
+     "offset": "0x9c",
+     "value": 4294967295
+    },
+    {
+     "kind": "u8",
+     "offset": "0xa0",
+     "value": 1
+    }
+   ],
+   "host": {
+    "array64": {},
+    "fname": {},
+    "returns": {
+     "0x141166460": 176,
+     "0x141168230": 204,
+     "0x141502df0": 0,
+     "0x144d563d0": 0,
+     "0x144d56700": 0,
+     "0x144d56750": 0,
+     "0x144d5ca30": 0,
+     "0x144d8ee50": 64,
+     "vcmd:170": 0
+    },
+    "stack32": {},
+    "stack64": {},
+    "u32": {},
+    "u64": {},
+    "u8": {}
+   },
+   "id": "WhiteOut__world_null",
+   "short": "WhiteOut"
+  }
+ ]
+}

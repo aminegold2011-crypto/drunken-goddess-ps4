@@ -1,0 +1,1017 @@
+{
+ "agent": 10,
+ "constants": {
+  "0x146945600": "ffffffff",
+  "0x14862d270": "00000000000000000000000000000000",
+  "0x14862d280": "0000000000000000",
+  "0x14862d388": "00000000000000000000000000000000",
+  "0x14862d398": "0000000000000000"
+ },
+ "handlers": [
+  {
+   "class_name": "BCS_ChobiCommand_HideFrame",
+   "ctor_calls": [
+    "0x144d56330"
+   ],
+   "ctor_immediate_stores": [],
+   "ctor_sha256": "c2fb157fe4d0b7dc0977eee9a4e51b5cfffce461d5aa2163741418220f85e8d0",
+   "ctor_size": 33,
+   "ctor_va": "0x144d7f240",
+   "direct_calls": [
+    "0x141178c10",
+    "0x1411c4430",
+    "0x1413ee610",
+    "0x14141a2a0",
+    "0x143dbe0a0",
+    "0x144b64f60",
+    "0x144cee190",
+    "0x144cf5330",
+    "0x144d61d40",
+    "0x144d61e60",
+    "0x144d61f60"
+   ],
+   "execute_sha256": "627c16d708e01a63f8f90e69a20b3d796b0abebab436ee13d0d5bd6bdd38342c",
+   "execute_size": 390,
+   "execute_va": "0x144d7f270",
+   "p09_execute_size": null,
+   "p09_size_matches_cfg": null,
+   "pdata_end": "0x144d7f3f6",
+   "required_calls": [
+    "0x144cee190",
+    "0x143dbe0a0",
+    "0x144d61d40",
+    "0x144d61e60",
+    "0x144cf5330"
+   ],
+   "return_contract": "constant_false",
+   "schema_mismatches": [],
+   "semantics_id": "registry_hide_frame",
+   "short_name": "HideFrame",
+   "strings": [
+    {
+     "text": "HideFrame",
+     "va": "0x147938fb8"
+    },
+    {
+     "text": "ChobiPlayOut",
+     "va": "0x1478a7128"
+    }
+   ]
+  },
+  {
+   "class_name": "BCS_ChobiCommand_HideGlowImages",
+   "ctor_calls": [
+    "0x144d56330"
+   ],
+   "ctor_immediate_stores": [
+    {
+     "offset": "0x98",
+     "value": "0x3e99999a",
+     "width": 4
+    }
+   ],
+   "ctor_sha256": "c5e483126c46f7d25a09b620cc4c30822ad93737e36362418afcef20178edd69",
+   "ctor_size": 43,
+   "ctor_va": "0x144d7f4d0",
+   "direct_calls": [
+    "0x14141a2a0",
+    "0x142f072e0",
+    "0x144ce4b10",
+    "0x144d56750",
+    "0x144d5c910"
+   ],
+   "execute_sha256": "edca2dcf454417921e25e6b2053b417b45fa5fb7d6572bdf477baeaf6879dc23",
+   "execute_size": 213,
+   "execute_va": "0x144d7f500",
+   "p09_execute_size": null,
+   "p09_size_matches_cfg": null,
+   "pdata_end": "0x144d7f5d5",
+   "required_calls": [
+    "0x142f072e0",
+    "0x144d56750",
+    "0x144d5c910"
+   ],
+   "return_contract": "constant_false",
+   "schema_mismatches": [],
+   "semantics_id": "ui_component_fade_hide_0x144d5c910",
+   "short_name": "HideGlowImages",
+   "strings": []
+  },
+  {
+   "class_name": "BCS_ChobiCommand_HideInputGuide",
+   "ctor_calls": [
+    "0x144d56330"
+   ],
+   "ctor_immediate_stores": [],
+   "ctor_sha256": "7165645d2ea4e883097904bb6503be5a59b5356075f918d9fa36602d7b89e3e8",
+   "ctor_size": 33,
+   "ctor_va": "0x144d7f5e0",
+   "direct_calls": [
+    "0x141178c10",
+    "0x1411c4430",
+    "0x1413ee610",
+    "0x14141a2a0",
+    "0x143dbe0a0",
+    "0x144b64f60",
+    "0x144cee190",
+    "0x144d0c9b0",
+    "0x144d61d40",
+    "0x144d61f60",
+    "0x144e4bb80"
+   ],
+   "execute_sha256": "50592616ea5fae440554aa14578149234614bf10f1216c7c4da0b689d79d186b",
+   "execute_size": 482,
+   "execute_va": "0x144d7f610",
+   "p09_execute_size": null,
+   "p09_size_matches_cfg": null,
+   "pdata_end": "0x144d7f7f2",
+   "required_calls": [
+    "0x144cee190",
+    "0x144d61f60",
+    "0x143dbe0a0",
+    "0x144d0c9b0",
+    "0x144d61d40",
+    "0x144e4bb80"
+   ],
+   "return_contract": "constant_false",
+   "schema_mismatches": [],
+   "semantics_id": "registry_input_guide_hide",
+   "short_name": "HideInputGuide",
+   "strings": [
+    {
+     "text": "HideInputGuide",
+     "va": "0x147938fd0"
+    }
+   ]
+  },
+  {
+   "class_name": "BCS_ChobiCommand_HideNoise",
+   "ctor_calls": [
+    "0x144d56330"
+   ],
+   "ctor_immediate_stores": [
+    {
+     "offset": "0x98",
+     "value": "0x3dcccccd",
+     "width": 4
+    }
+   ],
+   "ctor_sha256": "4f6da763b8408138fd0ae69297fd217fe0e3b672c24061cefccd1690316525ea",
+   "ctor_size": 43,
+   "ctor_va": "0x144d7f800",
+   "direct_calls": [
+    "0x14141a2a0",
+    "0x142f072e0",
+    "0x144ce4b10",
+    "0x144d56750",
+    "0x144d5c920"
+   ],
+   "execute_sha256": "b27c1ad92789e4a4c48d32f5aee76d5a6078caf9cb146bc43b7809b901502205",
+   "execute_size": 213,
+   "execute_va": "0x144d7f830",
+   "p09_execute_size": null,
+   "p09_size_matches_cfg": null,
+   "pdata_end": "0x144d7f905",
+   "required_calls": [
+    "0x142f072e0",
+    "0x144d56750",
+    "0x144d5c920"
+   ],
+   "return_contract": "constant_false",
+   "schema_mismatches": [
+    "p09 top metadata lists default FadeSeconds 0.2; exe ctor writes 0.1f (0x3dcccccd)"
+   ],
+   "semantics_id": "ui_component_fade_hide_0x144d5c920",
+   "short_name": "HideNoise",
+   "strings": []
+  },
+  {
+   "class_name": "BCS_ChobiCommand_HideOverkillBonus",
+   "ctor_calls": [
+    "0x144d56330"
+   ],
+   "ctor_immediate_stores": [],
+   "ctor_sha256": "e84a9b740388d381adc2444d02fe5aae8376219cb548edc4482a4a2d44278b02",
+   "ctor_size": 33,
+   "ctor_va": "0x144d8a1a0",
+   "direct_calls": [
+    "0x14141a2a0",
+    "0x144d0a140",
+    "0x144d61d40",
+    "0x144e76320"
+   ],
+   "execute_sha256": "5247ad4f0a8c0a2ad16bc663286a3e9af3f6ae2c496cb5f6cbe14111e436edbe",
+   "execute_size": 136,
+   "execute_va": "0x144d8a200",
+   "p09_execute_size": null,
+   "p09_size_matches_cfg": null,
+   "pdata_end": "0x144d8a288",
+   "required_calls": [
+    "0x144d0a140",
+    "0x144d61d40",
+    "0x144e76320"
+   ],
+   "return_contract": "constant_false",
+   "schema_mismatches": [],
+   "semantics_id": "registry_overkill_hide",
+   "short_name": "HideOverkillBonus",
+   "strings": [
+    {
+     "text": "HideOverkillBonus",
+     "va": "0x1479396d0"
+    }
+   ]
+  },
+  {
+   "class_name": "BCS_ChobiCommand_HideScreenImage",
+   "ctor_calls": [
+    "0x144d56330"
+   ],
+   "ctor_immediate_stores": [
+    {
+     "offset": "0x98",
+     "value": "0x3e4ccccd",
+     "width": 4
+    }
+   ],
+   "ctor_sha256": "b34f813d7ac827a38498e23a4fb6a7f5b43fddc1651fac89c9f6057383e41b18",
+   "ctor_size": 43,
+   "ctor_va": "0x144d7f910",
+   "direct_calls": [
+    "0x14141a2a0",
+    "0x142f072e0",
+    "0x144ce6800",
+    "0x144d56750",
+    "0x144d5dd20"
+   ],
+   "execute_sha256": "cdef1599deb2c695771a4bdf5a179a8d4241afcb1e7b2d506875fbe6e1c304ff",
+   "execute_size": 213,
+   "execute_va": "0x144d7f940",
+   "p09_execute_size": null,
+   "p09_size_matches_cfg": null,
+   "pdata_end": "0x144d7fa15",
+   "required_calls": [
+    "0x142f072e0",
+    "0x144d56750",
+    "0x144d5dd20"
+   ],
+   "return_contract": "constant_false",
+   "schema_mismatches": [],
+   "semantics_id": "ui_component_fade_hide_0x144d5dd20",
+   "short_name": "HideScreenImage",
+   "strings": []
+  },
+  {
+   "class_name": "BCS_ChobiCommand_HideSubLevel",
+   "ctor_calls": [
+    "0x144d6fb20"
+   ],
+   "ctor_immediate_stores": [],
+   "ctor_sha256": "804b536447b77c0378888e7567c93f0b4a2e81d1fc57fdf89e1ac90aeef1cbe3",
+   "ctor_size": 33,
+   "ctor_va": "0x144d6f680",
+   "direct_calls": [
+    "0x1429fb590",
+    "0x142a06b30",
+    "0x144d6fbd0",
+    "0x144d6fc40",
+    "0x144d702e0"
+   ],
+   "execute_sha256": "0411f4f2e0884287c2eb503a6c2765f0d40e74623856cf8af633a4cf887a7ed9",
+   "execute_size": 160,
+   "execute_va": "0x144d6f6b0",
+   "p09_execute_size": null,
+   "p09_size_matches_cfg": null,
+   "pdata_end": "0x144d6f750",
+   "required_calls": [
+    "0x144d6fc40",
+    "0x144d702e0",
+    "0x142a06b30",
+    "0x1429fb590",
+    "0x144d6fbd0"
+   ],
+   "return_contract": "conditional_yield",
+   "schema_mismatches": [],
+   "semantics_id": "sublevel_hide",
+   "short_name": "HideSubLevel",
+   "strings": [
+    {
+     "text": "HideSubLevel",
+     "va": "0x1479389a8"
+    }
+   ]
+  },
+  {
+   "class_name": "BCS_ChobiCommand_HideWhiteOut",
+   "ctor_calls": [
+    "0x144d56330"
+   ],
+   "ctor_immediate_stores": [
+    {
+     "offset": "0x98",
+     "value": "0x3f000000",
+     "width": 4
+    }
+   ],
+   "ctor_sha256": "5ea0ae9438ca365bfbe654c2c1794bb1238d589a19c3f4f791fa432c13fb4b14",
+   "ctor_size": 43,
+   "ctor_va": "0x144d7fb30",
+   "direct_calls": [
+    "0x14141a2a0",
+    "0x142f072e0",
+    "0x144ce4b10",
+    "0x144d56750",
+    "0x144d5c930"
+   ],
+   "execute_sha256": "d545523bd2dbb87de70085607be3d97698625120d1f32e8d20b4ba29ad4ecc6d",
+   "execute_size": 213,
+   "execute_va": "0x144d7fb60",
+   "p09_execute_size": null,
+   "p09_size_matches_cfg": null,
+   "pdata_end": "0x144d7fc35",
+   "required_calls": [
+    "0x142f072e0",
+    "0x144d56750",
+    "0x144d5c930"
+   ],
+   "return_contract": "constant_false",
+   "schema_mismatches": [],
+   "semantics_id": "ui_component_fade_hide_0x144d5c930",
+   "short_name": "HideWhiteOut",
+   "strings": []
+  },
+  {
+   "class_name": "BCS_ChobiCommand_ShowBlackBelt",
+   "ctor_calls": [
+    "0x1411e5940",
+    "0x144d56330"
+   ],
+   "ctor_immediate_stores": [],
+   "ctor_sha256": "2fe9f61fcb3982c56adc07f85e3698ae64d7ffb6b7dbc922ef5f6829b7c8912a",
+   "ctor_size": 45,
+   "ctor_va": "0x144d84420",
+   "direct_calls": [
+    "0x141178c10",
+    "0x1411c4430",
+    "0x1413ee610",
+    "0x14141a2a0",
+    "0x143dbe0a0",
+    "0x144b64f60",
+    "0x144cee190",
+    "0x144cf5500",
+    "0x144d61bc0",
+    "0x144d61c90",
+    "0x144d61ee0",
+    "0x144d61f60"
+   ],
+   "execute_sha256": "c3b4468525e39c6735579a8f3e9e566c36dc1f7c563838572c7b6a38fc4108ab",
+   "execute_size": 423,
+   "execute_va": "0x144d84450",
+   "p09_execute_size": null,
+   "p09_size_matches_cfg": null,
+   "pdata_end": "0x144d845f7",
+   "required_calls": [
+    "0x144cee190",
+    "0x143dbe0a0",
+    "0x144d61c90",
+    "0x144d61ee0",
+    "0x144cf5500",
+    "0x144d61bc0"
+   ],
+   "return_contract": "constant_false",
+   "schema_mismatches": [],
+   "semantics_id": "registry_black_belt_set_text",
+   "short_name": "ShowBlackBelt",
+   "strings": [
+    {
+     "text": "ShowBlackBelt",
+     "va": "0x147939270"
+    },
+    {
+     "text": "WB_MessageBlackBelt",
+     "va": "0x147939290"
+    },
+    {
+     "text": "ChobiSetText",
+     "va": "0x1478a8a10"
+    }
+   ]
+  },
+  {
+   "class_name": "BCS_ChobiCommand_ShowGlowImage",
+   "ctor_calls": [
+    "0x14115eda0",
+    "0x144d56330"
+   ],
+   "ctor_immediate_stores": [
+    {
+     "offset": "0xa8",
+     "value": "0x4049000000000000",
+     "width": 8
+    },
+    {
+     "offset": "0xb0",
+     "value": "0x4049000000000000",
+     "width": 8
+    },
+    {
+     "offset": "0xb8",
+     "value": "0x42480000",
+     "width": 8
+    },
+    {
+     "offset": "0xc0",
+     "value": "0x3f800000",
+     "width": 4
+    },
+    {
+     "offset": "0xc4",
+     "value": "0x3f59999a",
+     "width": 4
+    },
+    {
+     "offset": "0xc8",
+     "value": "0x3f000000",
+     "width": 4
+    },
+    {
+     "offset": "0xcc",
+     "value": "0x3f800000",
+     "width": 4
+    },
+    {
+     "offset": "0xd0",
+     "value": "0x3f99999a",
+     "width": 4
+    },
+    {
+     "offset": "0xd4",
+     "value": "0x3f000000",
+     "width": 4
+    }
+   ],
+   "ctor_sha256": "95b9ee80be8d11bc72538adc9f20eef697674bd975ef618492aa0d258bceffe7",
+   "ctor_size": 140,
+   "ctor_va": "0x144d86bd0",
+   "direct_calls": [
+    "0x14141a2a0",
+    "0x142f072e0",
+    "0x142f1e400",
+    "0x144484390",
+    "0x144ce4b10",
+    "0x144d56750",
+    "0x144d5c940"
+   ],
+   "execute_sha256": "bf56502c0a15a2d698ed42fb12704bb7267e3d580c78ab9ae769a98408d4a7d6",
+   "execute_size": 451,
+   "execute_va": "0x144d86c60",
+   "p09_execute_size": null,
+   "p09_size_matches_cfg": null,
+   "pdata_end": "0x144d86e23",
+   "required_calls": [
+    "0x142f1e400",
+    "0x144484390",
+    "0x144d56750",
+    "0x144d5c940",
+    "0x142f072e0"
+   ],
+   "return_contract": "constant_false",
+   "schema_mismatches": [],
+   "semantics_id": "instanced_show_glow_image",
+   "short_name": "ShowGlowImage",
+   "strings": []
+  },
+  {
+   "class_name": "BCS_ChobiCommand_ShowInputGuide",
+   "ctor_calls": [
+    "0x1411e5940",
+    "0x144d56330"
+   ],
+   "ctor_immediate_stores": [
+    {
+     "offset": "0x98",
+     "value": "0x4",
+     "width": 1
+    },
+    {
+     "offset": "0xb0",
+     "value": "0x0",
+     "width": 1
+    }
+   ],
+   "ctor_sha256": "077bef1968815b22d98df03d3cb665c16f23020738b7f535a498f916ce488369",
+   "ctor_size": 59,
+   "ctor_va": "0x144d87710",
+   "direct_calls": [
+    "0x141178c10",
+    "0x1411c4430",
+    "0x1413ee610",
+    "0x14141a2a0",
+    "0x143dbe0a0",
+    "0x144b64f60",
+    "0x144cee190",
+    "0x144d0c9b0",
+    "0x144d61bc0",
+    "0x144d61c90",
+    "0x144d61d40",
+    "0x144d61f60",
+    "0x144e4bd20",
+    "0x144e4bd30"
+   ],
+   "execute_sha256": "172283af8f0c40af43bd0f20f6cdfe8200fa35ca8bbe9b843d0a185520a562fd",
+   "execute_size": 561,
+   "execute_va": "0x144d87750",
+   "p09_execute_size": null,
+   "p09_size_matches_cfg": null,
+   "pdata_end": "0x144d87981",
+   "required_calls": [
+    "0x144cee190",
+    "0x144d61f60",
+    "0x143dbe0a0",
+    "0x144d0c9b0",
+    "0x144d61d40",
+    "0x144d61c90",
+    "0x144d61bc0",
+    "0x144e4bd30",
+    "0x144e4bd20"
+   ],
+   "return_contract": "constant_false",
+   "schema_mismatches": [
+    "p09 schema has fields at 0x98/0xa0/0xb0 as expected; exe ctor writes byte 0x98=4 and calls 0x1411e5940 on +0xa0"
+   ],
+   "semantics_id": "registry_input_guide_show",
+   "short_name": "ShowInputGuide",
+   "strings": [
+    {
+     "text": "ShowInputGuide",
+     "va": "0x147939480"
+    }
+   ]
+  },
+  {
+   "class_name": "BCS_ChobiCommand_ShowMainGameHud",
+   "ctor_calls": [
+    "0x14115eda0",
+    "0x144d56330"
+   ],
+   "ctor_immediate_stores": [
+    {
+     "offset": "0xa8",
+     "value": "0x0",
+     "width": 8
+    },
+    {
+     "offset": "0xb0",
+     "value": "0x0",
+     "width": 4
+    }
+   ],
+   "ctor_sha256": "3e533062aefadf0406e7396c68858c4d462c8eb33adae619a81d567013073f0d",
+   "ctor_size": 60,
+   "ctor_va": "0x144d89dc0",
+   "direct_calls": [
+    "0x1411c4430",
+    "0x1413e9c20",
+    "0x14141a2a0",
+    "0x143dbe0a0",
+    "0x143dc4f40",
+    "0x143dcc070",
+    "0x144d61c90"
+   ],
+   "execute_sha256": "77ece98368d352381fc5a2d208eb360601f036c183cd28d7d5415bd557264e83",
+   "execute_size": 591,
+   "execute_va": "0x144d89e00",
+   "p09_execute_size": null,
+   "p09_size_matches_cfg": null,
+   "pdata_end": "0x144d8a04f",
+   "required_calls": [
+    "0x143dbe0a0",
+    "0x143dcc070",
+    "0x1413e9c20",
+    "0x143dc4f40"
+   ],
+   "return_contract": "constant_false",
+   "schema_mismatches": [
+    "p09 schema names InitFunction NameProperty at 0xb0; exe Execute reads an 8-byte value at unaligned 0xac (overlapping 0xa8..0xb3) and passes it to 0x1413e9c20"
+   ],
+   "semantics_id": "instanced_widget_main_game_hud",
+   "short_name": "ShowMainGameHud",
+   "strings": [
+    {
+     "text": "ShowMainGameHud",
+     "va": "0x147939688"
+    }
+   ]
+  },
+  {
+   "class_name": "BCS_ChobiCommand_ShowNoise",
+   "ctor_calls": [
+    "0x144d56330"
+   ],
+   "ctor_immediate_stores": [
+    {
+     "offset": "0x98",
+     "value": "0x3dcccccd",
+     "width": 4
+    },
+    {
+     "offset": "0x9c",
+     "value": "0x3f800000",
+     "width": 4
+    },
+    {
+     "offset": "0xa0",
+     "value": "0x41c00000",
+     "width": 4
+    }
+   ],
+   "ctor_sha256": "f9b24b0ebab9e9f03fd07dbea5031d58a90357467a2251971d7fefa620bbd2ac",
+   "ctor_size": 63,
+   "ctor_va": "0x144d8a050",
+   "direct_calls": [
+    "0x14141a2a0",
+    "0x142f072e0",
+    "0x144ce4b10",
+    "0x144d56750",
+    "0x144d5c9e0"
+   ],
+   "execute_sha256": "4e100f7840895f069c1b084ce4f04d120df82dc552f96b71022c0e535e6d913f",
+   "execute_size": 271,
+   "execute_va": "0x144d8a090",
+   "p09_execute_size": null,
+   "p09_size_matches_cfg": null,
+   "pdata_end": "0x144d8a19f",
+   "required_calls": [
+    "0x142f072e0",
+    "0x144d56750",
+    "0x144d5c9e0",
+    "0x144ce4b10"
+   ],
+   "return_contract": "constant_false",
+   "schema_mismatches": [],
+   "semantics_id": "ui_component_noise_show",
+   "short_name": "ShowNoise",
+   "strings": []
+  },
+  {
+   "class_name": "BCS_ChobiCommand_ShowOverkillBonus",
+   "ctor_calls": [
+    "0x1411e5940",
+    "0x144d56330"
+   ],
+   "ctor_immediate_stores": [],
+   "ctor_sha256": "37e46292dcefe89343d196a703e256f60913a9ac37a33bf76a6bd3bdf42c711a",
+   "ctor_size": 45,
+   "ctor_va": "0x144d8a1d0",
+   "direct_calls": [
+    "0x141178c10",
+    "0x1411c4430",
+    "0x1413ee610",
+    "0x14141a2a0",
+    "0x143dbe0a0",
+    "0x144b64f60",
+    "0x144cee190",
+    "0x144d0a140",
+    "0x144d61bc0",
+    "0x144d61c90",
+    "0x144d61d40",
+    "0x144d61f60",
+    "0x144e762c0",
+    "0x144e76380"
+   ],
+   "execute_sha256": "3364d60147b9380bd3f5944bac702da5f751291891befb3bf7a988b5f67d567b",
+   "execute_size": 566,
+   "execute_va": "0x144d8a290",
+   "p09_execute_size": null,
+   "p09_size_matches_cfg": null,
+   "pdata_end": "0x144d8a4c6",
+   "required_calls": [
+    "0x144cee190",
+    "0x143dbe0a0",
+    "0x144d61d40",
+    "0x144d61c90",
+    "0x144e762c0",
+    "0x144e76380",
+    "0x144d0a140"
+   ],
+   "return_contract": "constant_false",
+   "schema_mismatches": [],
+   "semantics_id": "registry_overkill_show",
+   "short_name": "ShowOverkillBonus",
+   "strings": [
+    {
+     "text": "ShowOverkillBonus",
+     "va": "0x1479396a8"
+    }
+   ]
+  },
+  {
+   "class_name": "BCS_ChobiCommand_ShowScreenImage",
+   "ctor_calls": [
+    "0x14115eda0",
+    "0x144d56330"
+   ],
+   "ctor_immediate_stores": [
+    {
+     "offset": "0xa8",
+     "value": "0x4049000000000000",
+     "width": 8
+    },
+    {
+     "offset": "0xb0",
+     "value": "0x4049000000000000",
+     "width": 8
+    },
+    {
+     "offset": "0xb8",
+     "value": "0x42480000",
+     "width": 8
+    },
+    {
+     "offset": "0xc0",
+     "value": "0x3e99999a",
+     "width": 4
+    }
+   ],
+   "ctor_sha256": "d7bea99bfe0693d6870b94ee239b15992d7e8b3f437f1cb058ac2884e0107c73",
+   "ctor_size": 90,
+   "ctor_va": "0x144d8a4d0",
+   "direct_calls": [
+    "0x14141a2a0",
+    "0x142f072e0",
+    "0x142f1e400",
+    "0x144484390",
+    "0x144ce6800",
+    "0x144d56750",
+    "0x144d5dd50"
+   ],
+   "execute_sha256": "d4e1c48d8bd47a2ac870fc8d0892955b0a4145b568fb09104543de41526fdef1",
+   "execute_size": 395,
+   "execute_va": "0x144d8a530",
+   "p09_execute_size": null,
+   "p09_size_matches_cfg": null,
+   "pdata_end": "0x144d8a6bb",
+   "required_calls": [
+    "0x142f1e400",
+    "0x144484390",
+    "0x144d5dd50",
+    "0x144ce6800"
+   ],
+   "return_contract": "constant_false",
+   "schema_mismatches": [],
+   "semantics_id": "instanced_show_screen_image",
+   "short_name": "ShowScreenImage",
+   "strings": []
+  },
+  {
+   "class_name": "BCS_ChobiCommand_ShowSubLevel",
+   "ctor_calls": [
+    "0x144d6fb20"
+   ],
+   "ctor_immediate_stores": [],
+   "ctor_sha256": "f61f0a4195d9e7171c066b93e557396005c5fe5b5aa2c4d81892133bc67139e9",
+   "ctor_size": 33,
+   "ctor_va": "0x144d6f870",
+   "direct_calls": [
+    "0x1429fb590",
+    "0x142a06b30",
+    "0x144d6fbd0",
+    "0x144d6fc40",
+    "0x144d702e0"
+   ],
+   "execute_sha256": "a434002884804fe211dbb01345fb9dc8640c30fc54c19381684de78557aee00d",
+   "execute_size": 160,
+   "execute_va": "0x144d6f8a0",
+   "p09_execute_size": null,
+   "p09_size_matches_cfg": null,
+   "pdata_end": "0x144d6f940",
+   "required_calls": [
+    "0x144d6fc40",
+    "0x144d702e0",
+    "0x142a06b30",
+    "0x1429fb590",
+    "0x144d6fbd0"
+   ],
+   "return_contract": "conditional_yield",
+   "schema_mismatches": [
+    "p09 presets list ShowSubLevel Wait default false/MaxWait 5.0 and HideSubLevel MaxWait 3.0; exe base ctor 0x144d6fb20 writes Wait=1 at 0xa8 and MaxWaitSeconds=20.0f at 0xac"
+   ],
+   "semantics_id": "sublevel_show",
+   "short_name": "ShowSubLevel",
+   "strings": [
+    {
+     "text": "ShowSubLevel",
+     "va": "0x1479389c8"
+    }
+   ]
+  },
+  {
+   "class_name": "BCS_ChobiCommand_SpawnEffect",
+   "ctor_calls": [
+    "0x14115eda0",
+    "0x144d56330"
+   ],
+   "ctor_immediate_stores": [
+    {
+     "offset": "0xd8",
+     "value": "0x0",
+     "width": 8
+    }
+   ],
+   "ctor_sha256": "5924be0406332d0de20c75df65e2c735de8796b2a4043747a9531765676741cb",
+   "ctor_size": 114,
+   "ctor_va": "0x144d68f80",
+   "direct_calls": [
+    "0x1412bc710",
+    "0x144484390",
+    "0x14475d590",
+    "0x1447e33d0"
+   ],
+   "execute_sha256": "cf3948a8d11eda085d6ad06324d53d93660917e74c91bdd6a2f5f62faeaf587e",
+   "execute_size": 304,
+   "execute_va": "0x144d69000",
+   "p09_execute_size": null,
+   "p09_size_matches_cfg": null,
+   "pdata_end": "0x144d69130",
+   "required_calls": [
+    "0x1447e33d0",
+    "0x144484390",
+    "0x14475d590",
+    "0x1412bc710"
+   ],
+   "return_contract": "constant_false",
+   "schema_mismatches": [
+    "p09 schema places Rotation at 0xb8 and Name at 0xc8; exe ctor zeroes Location 24 bytes at 0xa8, Rotation 24 bytes at 0xc0, Name qword at 0xd8"
+   ],
+   "semantics_id": "spawn_effect",
+   "short_name": "SpawnEffect",
+   "strings": []
+  },
+  {
+   "class_name": "BCS_ChobiCommand_StopEffect",
+   "ctor_calls": [
+    "0x144d56330"
+   ],
+   "ctor_immediate_stores": [
+    {
+     "offset": "0x98",
+     "value": "0x0",
+     "width": 8
+    }
+   ],
+   "ctor_sha256": "43c3173df5499a1f64c409eb312d655fcf0112c66fb997a2398018760a6e3c57",
+   "ctor_size": 48,
+   "ctor_va": "0x144d69130",
+   "direct_calls": [
+    "0x1411c4430",
+    "0x141474ff0",
+    "0x1414f3910",
+    "0x1423f3900",
+    "0x142629a30",
+    "0x14462c410"
+   ],
+   "execute_sha256": "247d333e9351e0369640d5674a1b211074ef23e3c4b20124d7036ab2006d0285",
+   "execute_size": 485,
+   "execute_va": "0x144d69160",
+   "p09_execute_size": null,
+   "p09_size_matches_cfg": null,
+   "pdata_end": "0x144d69345",
+   "required_calls": [
+    "0x141474ff0",
+    "0x14462c410",
+    "0x1414f3910",
+    "0x142629a30",
+    "0x1423f3900"
+   ],
+   "return_contract": "constant_false",
+   "schema_mismatches": [],
+   "semantics_id": "stop_effect",
+   "short_name": "StopEffect",
+   "strings": []
+  },
+  {
+   "class_name": "BCS_ChobiCommand_StopEffectImmediate",
+   "ctor_calls": [
+    "0x144d69130"
+   ],
+   "ctor_immediate_stores": [
+    {
+     "offset": "0xa0",
+     "value": "0x1",
+     "width": 1
+    }
+   ],
+   "ctor_sha256": "6ef370e88a2095e2ab6008204e292b5f3ee821ba4a9af41e76d267c6c310f0da",
+   "ctor_size": 40,
+   "ctor_va": "0x144d69350",
+   "direct_calls": [
+    "0x1411c4430",
+    "0x141474ff0",
+    "0x1414f3910",
+    "0x1423f3900",
+    "0x142629a30",
+    "0x14462c410"
+   ],
+   "execute_sha256": "247d333e9351e0369640d5674a1b211074ef23e3c4b20124d7036ab2006d0285",
+   "execute_size": 485,
+   "execute_va": "0x144d69160",
+   "p09_execute_size": null,
+   "p09_size_matches_cfg": null,
+   "pdata_end": "0x144d69345",
+   "required_calls": [
+    "0x141474ff0",
+    "0x14462c410",
+    "0x1414f3910",
+    "0x142629a30",
+    "0x1423f3900"
+   ],
+   "return_contract": "constant_false",
+   "schema_mismatches": [],
+   "semantics_id": "stop_effect_immediate",
+   "short_name": "StopEffectImmediate",
+   "strings": []
+  },
+  {
+   "class_name": "BCS_ChobiCommand_WhiteOut",
+   "ctor_calls": [
+    "0x144d56330"
+   ],
+   "ctor_immediate_stores": [
+    {
+     "offset": "0x98",
+     "value": "0x3f800000",
+     "width": 4
+    },
+    {
+     "offset": "0xa0",
+     "value": "0x1",
+     "width": 1
+    }
+   ],
+   "ctor_sha256": "f5042f2f88805dbe7dac1ad2c321b47f77636ee78e087f82026c4008d6c53437",
+   "ctor_size": 62,
+   "ctor_va": "0x144d8eed0",
+   "direct_calls": [
+    "0x141166460",
+    "0x141168230",
+    "0x14141a2a0",
+    "0x141502df0",
+    "0x144d563d0",
+    "0x144d56700",
+    "0x144d56750",
+    "0x144d5ca30",
+    "0x144d8ee50"
+   ],
+   "execute_sha256": "0656f248f6fc2ff1bc29e90c4cca5040c920e7cbc52acd902093f475b6a0ed3d",
+   "execute_size": 386,
+   "execute_va": "0x144d8ef70",
+   "p09_execute_size": null,
+   "p09_size_matches_cfg": null,
+   "pdata_end": "0x144d8f0f2",
+   "required_calls": [
+    "0x144d56750",
+    "0x144d563d0",
+    "0x141166460",
+    "0x141168230",
+    "0x141502df0",
+    "0x144d5ca30",
+    "0x144d56700"
+   ],
+   "return_contract": "conditional_yield",
+   "schema_mismatches": [
+    "p09 schema lists Color struct at 0xa0 and Wait bool at 0xb0; exe ctor writes f32 Duration at 0x98, u32 Color at 0x9c (global 0x146945600=0xffffffff) and byte Wait at 0xa0"
+   ],
+   "semantics_id": "fade_whiteout",
+   "short_name": "WhiteOut",
+   "strings": []
+  }
+ ],
+ "schema": "p17_agent10_bcs_presentation_handlers/v1",
+ "scope": {
+  "already_modeled_by_agent36": [
+   "BCS_ChobiCommand_SetScreenDark",
+   "BCS_ChobiCommand_ResetScreenDark",
+   "BCS_ChobiCommand_SetVignette",
+   "BCS_ChobiCommand_ResetVignette"
+  ],
+  "claimed_elsewhere": [
+   "BCS_ChobiCommand_EnableDrunkEffect",
+   "BCS_ChobiCommand_SetDrunkEffectLevel",
+   "BCS_ChobiCommand_SetPresentationLevel",
+   "BCS_ChobiCommand_SetKeyItemDisplayHidden"
+  ],
+  "modeled": 20,
+  "presentation_classes_in_p17": 24
+ },
+ "slice": "presentation/UI/fade/effect/sublevel/stop-effect unique 20 classes",
+ "source_exe": {
+  "path_hint": "C:/dgps4-cache/original/PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+  "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+ },
+ "task": "p17",
+ "verification": {
+  "checks_run": 317,
+  "failures": 0,
+  "method": "PE section/pdata/CFG extent, Execute byte sha256, call target membership, rip-relative UTF-16 string references, ctor base-call and immediate-store decode, rdata zero/global-0xffffffff checks"
+ }
+}
