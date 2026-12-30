@@ -1,0 +1,2188 @@
+{
+  "schema": "p45_agent50_savesettings_decode_v1",
+  "task": "p45",
+  "agent": "agent-50",
+  "slice": "p45-o2",
+  "title": "Static decode of BCS_GameUserSettings SaveSettings/LoadSettings/ValidateSettings and vtable overrides",
+  "exe": {
+    "path_hint": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "size": 151393064,
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "image_base": "0x140000000"
+  },
+  "probe": {
+    "script": "tools/rev/p45_agent50_probe.py",
+    "stdlib_only": true,
+    "anchor_count": 224,
+    "rel32_target_count": 58,
+    "rip_relative_ea_count": 31,
+    "string_anchor_count": 28,
+    "constant_anchor_count": 6,
+    "function_range_count": 31,
+    "expected_checks_without_ini": 14,
+    "expected_checks_with_canonical_ini": 24
+  },
+  "vtables": {
+    "bcs": {
+      "va": "0x147906290",
+      "overrides_and_inherited": {
+        "+0x2a0": "0x144d18570",
+        "+0x2a8": "0x144db6f80",
+        "+0x2d8": "0x144db8e50",
+        "+0x2e0": "0x142890ae0",
+        "+0x2e8": "0x144d19b70",
+        "+0x318": "0x14289c640",
+        "+0x348": "0x14288e8a0",
+        "+0x350": "0x1428a1d50",
+        "+0x358": "0x144db75b0"
+      }
+    },
+    "base": {
+      "va": "0x146f10d60",
+      "slots": {
+        "+0x2a0": "0x142875ca0",
+        "+0x2a8": "0x1428751a0",
+        "+0x2d8": "0x1428a1f90",
+        "+0x2e0": "0x142890ae0",
+        "+0x2e8": "0x14289afd0",
+        "+0x318": "0x14289c640",
+        "+0x348": "0x14288e8a0",
+        "+0x350": "0x1428a1d50",
+        "+0x358": "0x142883420"
+      }
+    },
+    "bcs_overrides": [
+      "+0x2a0=0x144d18570",
+      "+0x2a8=0x144db6f80",
+      "+0x2d8=0x144db8e50",
+      "+0x2e8=0x144d19b70",
+      "+0x358=0x144db75b0"
+    ]
+  },
+  "functions": [
+    {
+      "va": "0x144d19b70",
+      "end": "0x144d19b8f",
+      "size": 31,
+      "role": "BCS SaveSettings override (vtable +0x2e8)",
+      "confidence": "confirmed static + live capture",
+      "calls": [
+        {
+          "at": "0x144d19b79",
+          "target": "0x14289afd0",
+          "note": "base UGameUserSettings::SaveSettings"
+        },
+        {
+          "at": "0x144d19b8a",
+          "target": "0x14118e5b0",
+          "note": "tail-jump array cleanup/compaction on this+0x1a8"
+        }
+      ],
+      "pseudocode": [
+        "call base UGameUserSettings::SaveSettings(this)",
+        "tail-jump 0x14118e5b0(&this->field_1a8)  // TArray-like cleanup/compaction helper"
+      ]
+    },
+    {
+      "va": "0x144d18570",
+      "end": "0x144d1858f",
+      "size": 31,
+      "role": "BCS +0x2a0 override (pre-save/refresh wrapper)",
+      "confidence": "confirmed static; base 0x142875ca0 partially decoded",
+      "calls": [
+        {
+          "at": "0x144d18579",
+          "target": "0x142875ca0",
+          "note": "base +0x2a0"
+        },
+        {
+          "at": "0x144d1858a",
+          "target": "0x14118e5b0",
+          "note": "tail-jump array cleanup/compaction on this+0x1a8"
+        }
+      ],
+      "pseudocode": [
+        "call 0x142875ca0(this)",
+        "tail-jump 0x14118e5b0(&this->field_1a8)"
+      ]
+    },
+    {
+      "va": "0x144db6f80",
+      "end": "0x144db6fa0",
+      "size": 32,
+      "role": "BCS +0x2a8 override (borderless resolution percentage update)",
+      "confidence": "confirmed",
+      "calls": [
+        {
+          "at": "0x144db6f89",
+          "target": "0x144db7b40",
+          "note": "compute borderless resolution percentage"
+        },
+        {
+          "at": "0x144db6f9b",
+          "target": "0x1428751a0",
+          "note": "tail-jump base +0x2a8 apply-display/validate helper"
+        }
+      ],
+      "pseudocode": [
+        "xmm0 = 0x144db7b40(this)",
+        "this->float_30 = xmm0   // first dword of quality-levels area (ResolutionQuality slot)",
+        "tail-jump base 0x1428751a0(this)"
+      ]
+    },
+    {
+      "va": "0x144db8e50",
+      "end": "0x144db92ce",
+      "size": 1150,
+      "role": "BCS ValidateSettings override (vtable +0x2d8)",
+      "confidence": "confirmed static; static 48-byte hook block purpose unresolved",
+      "calls": [
+        {
+          "at": "0x144db8e76",
+          "target": "0x1428a1f90",
+          "note": "base UGameUserSettings::ValidateSettings"
+        },
+        {
+          "at": "0x144db8f35",
+          "target": "IAT 0x1468f21c8",
+          "note": "USER32!GetKeyboardLayout(0)"
+        },
+        {
+          "at": "0x144db8f76",
+          "target": "IAT 0x1468f22a0",
+          "note": "USER32!MapVirtualKeyExW(scan, 1, layout)"
+        },
+        {
+          "at": "0x144db8f88",
+          "target": "IAT 0x1468f22a0",
+          "note": "USER32!MapVirtualKeyExW(vk, 2, layout)"
+        },
+        {
+          "at": "0x144db8fb1",
+          "target": "0x141161b40",
+          "note": "append wchar to FString"
+        },
+        {
+          "at": "0x144db8ff1",
+          "target": "0x1411c4430",
+          "note": "free FString buffer on failure"
+        },
+        {
+          "at": "0x144db8ff8",
+          "target": "0x144cec630",
+          "note": "get Bacchus profile subsystem"
+        },
+        {
+          "at": "0x144db9021",
+          "target": "0x144db3ce0",
+          "note": "resolve MoveKeyPreset FName against profile table"
+        },
+        {
+          "at": "0x144db905e",
+          "target": "0x144cec630",
+          "note": "get Bacchus profile subsystem"
+        },
+        {
+          "at": "0x144db9099",
+          "target": "0x14289b550",
+          "note": "SetFullscreenMode"
+        },
+        {
+          "at": "0x144db90d6",
+          "target": "0x14289c970",
+          "note": "SetVSyncEnabled"
+        },
+        {
+          "at": "0x144db90e1",
+          "target": "0x14289b540",
+          "note": "SetFrameRateLimit"
+        },
+        {
+          "at": "0x144db9161",
+          "target": "0x144db8c90",
+          "note": "apply profile quality index / refresh +0x50,+0x30"
+        },
+        {
+          "at": "0x144db9176",
+          "target": "0x142d90c00",
+          "note": "apply scalability quality levels from this+0x30"
+        },
+        {
+          "at": "0x144db9199",
+          "target": "0x142883420",
+          "note": "GetFrameRateLimit"
+        },
+        {
+          "at": "0x144db91a4",
+          "target": "0x14136ccc0",
+          "note": "GetVSyncEnabled"
+        },
+        {
+          "at": "0x144db9203",
+          "target": "0x144db7b40",
+          "note": "compute borderless percentage"
+        },
+        {
+          "at": "0x144db920f",
+          "target": "0x142d800f0",
+          "note": "build current quality-levels snapshot"
+        },
+        {
+          "at": "0x144db9281",
+          "target": "0x142d90c00",
+          "note": "apply scalability quality levels from this+0x30"
+        }
+      ],
+      "pseudocode": [
+        "call base UGameUserSettings::ValidateSettings(this)",
+        "// static 48-byte block at 0x148af9cc0/0x148af9cd0/0x148af9ce0; old qwords 0..5 saved to stack",
+        "// new block = { 0x144db7220, stack-uninit, 0x14793a988 (slot holds 0x144db7240), 0x144db6900, stack-uninit, 0 }",
+        "if (old.qword[0] != 0) { target = (old.qword[5] != 0) ? old.qword[5] : old.qword[2]; target->vtable[+0x10](); }",
+        "if (this->byte_202 == 0) {   // bMoveKeyPresetInitialized",
+        "  layout = GetKeyboardLayout(0);",
+        "  scans = [0x11, 0x1e, 0x1f, 0x20]   // W, A, S, D scan codes",
+        "  for scan in scans:",
+        "    vk = MapVirtualKeyExW(scan, 1, layout); if (vk == 0) fail;",
+        "    ch = MapVirtualKeyExW(vk, 2, layout); if (ch == 0 || ch < 0 || ch > 0x7f) fail;",
+        "    if ((uint16)(ch - 0x61) < 0x1a) ch -= 0x20   // ASCII a-z -> A-Z",
+        "    append ch to local FString (0x141161b40)",
+        "  on fail: free partial FString and use empty FString",
+        "  this->MoveKeyPreset(+0x1ec) = *0x144db3ce0(profile, &out, &FString)",
+        "  word[this+0x202] = 0x0101   // +0x202=1 initialized, +0x203=1",
+        "}",
+        "if (this->byte_201 == 0) {   // bBacchusDefaultsApplied",
+        "  profile = (*0x144cec630(0))->field_118; if null 0x1413ee610(subsystem)",
+        "  mode = profile->dword_b8: 0 -> 2; 1 -> 0; other -> 1;  SetFullscreenMode(this, mode)",
+        "  profile->dword_bc: 0 -> SetVSync(0), SetFrameRateLimit(30.0f)",
+        "                     2 -> SetVSync(1), SetFrameRateLimit(0.0f)",
+        "                     other (incl. 1) -> SetVSync(1), SetFrameRateLimit(60.0f)",
+        "  this->byte_1c0 = clamp(profile->dword_d0, 0, 3)        // TextSpeedType",
+        "  dword[this+0x1c4..0x1d0] = profile->dword_138 x4       // master/BGM/SE/voice volumes",
+        "  dword[this+0x1d4] = dword[this+0x1d8] = clamp(profile->dword_f8, 1, 10) // mouse/gamepad sensitivity",
+        "  if ((int)profile->dword_48 in [0, profile->count_40)): 0x144db8c90(this, profile->dword_48)",
+        "  this->byte_204 = profile->byte_4c",
+        "  0x142d90c00(this+0x30, 0)   // apply scalability quality levels",
+        "  this->byte_201 = 1; this->byte_203 = 1",
+        "} else {",
+        "  limit = GetFrameRateLimit(this)   // 0x142883420",
+        "  if (!GetVSyncEnabled(this) && fabs(limit - 60.0f) <= 1e-8f) { SetVSyncEnabled(this, 1); byte_203 = 1; }",
+        "  profile = ...->field_118; esi = profile->dword_84",
+        "  pct = 0x144db7b40(this); ref = *(float*)0x142d800f0(&local); free 2 local FStrings",
+        "  changed = fabs(ref - pct) > 0.01f || fabs(this->float_30 - pct) > 0.01f",
+        "  if (this->dword_50 != esi || changed) {",
+        "    this->float_30 = pct; this->dword_50 = esi; 0x142d90c00(this+0x30, 0);",
+        "    if (changed) this->byte_203 = 1;",
+        "  }",
+        "}"
+      ]
+    },
+    {
+      "va": "0x144db75b0",
+      "end": "0x144db77ea",
+      "size": 570,
+      "role": "BCS +0x358 override (frame-rate limit override / monitor refresh rate)",
+      "confidence": "confirmed",
+      "calls": [
+        {
+          "at": "0x144db75e0",
+          "target": "0x14136ccc0",
+          "note": "GetVSyncEnabled(this)"
+        },
+        {
+          "at": "0x144db75f0",
+          "target": "0x142883420",
+          "note": "GetFrameRateLimit(this)"
+        },
+        {
+          "at": "0x144db7623",
+          "target": "0x14282da60",
+          "note": "world lookup for GEngine singleton world list check"
+        },
+        {
+          "at": "0x144db768b",
+          "target": "0x1416ec400",
+          "note": "resolve viewport/window object (with flags 4/8)"
+        },
+        {
+          "at": "0x144db76ab",
+          "target": "vtable +0xc0",
+          "note": "obtain HWND from viewport/window object"
+        },
+        {
+          "at": "0x144db76fc",
+          "target": "IAT 0x1468f2418",
+          "note": "USER32!MonitorFromWindow(hwnd, 1)"
+        },
+        {
+          "at": "0x144db774b",
+          "target": "IAT 0x1468f2410",
+          "note": "USER32!GetMonitorInfoW(monitor, &mi(0x68))"
+        },
+        {
+          "at": "0x144db7767",
+          "target": "0x1467d6541 thunk",
+          "note": "VCRUNTIME140!memset(&dm, 0, 0xdc)"
+        },
+        {
+          "at": "0x144db7786",
+          "target": "IAT 0x1468f2428",
+          "note": "USER32!EnumDisplaySettingsW(L\"\", -1, &dm)"
+        },
+        {
+          "at": "0x144db77bc",
+          "target": "0x142883420",
+          "note": "GetFrameRateLimit(this) on early return paths"
+        },
+        {
+          "at": "0x144db77cc",
+          "target": "0x1467ca450",
+          "note": "__security_check_cookie"
+        }
+      ],
+      "pseudocode": [
+        "if (!GetVSyncEnabled(this)) return GetFrameRateLimit(this);",
+        "if (GetFrameRateLimit(this) > 0.0f) return GetFrameRateLimit(this);",
+        "// VSync on AND FrameRateLimit <= 0.0f: detect current monitor refresh rate",
+        "xmm6 = 0.0f; hwnd = 0;",
+        "if (singleton 0x1489a1348 != null) {",
+        "  world = 0x14282da60(0);",
+        "  if (world in singleton->world_list(+0x10: data +0x30, count +0x38)) {",
+        "    // shared ref singleton+0x13e0/+0x13e8: lock cmpxchg +1 on dword[+8]",
+        "    // 0x1416ec400(view, &a); 0x1416ec400(view, &b); rax=[b]; rcx=[rax]; [rcx.vtable+0xc0]() -> hwnd",
+        "    // 0x141151540 releases temporaries",
+        "  }",
+        "}",
+        "monitor = MonitorFromWindow(hwnd, 1 /*MONITOR_DEFAULTTOPRIMARY*/);",
+        "if (monitor) {",
+        "  MONITORINFOEXW mi = {0}; mi.cbSize = 0x68;",
+        "  if (GetMonitorInfoW(monitor, &mi)) {",
+        "    DEVMODEW dm = {0}; dm.dmSize = 0xdc; WCHAR device[?] = L\"\";",
+        "    if (EnumDisplaySettingsW(device, -1 /*ENUM_CURRENT_SETTINGS*/, &dm) && dm.dmDisplayFrequency > 1)",
+        "      xmm6 = (float)(uint32)dm.dmDisplayFrequency;   // dm.dmDisplayFrequency at dm+0xb8 (rsp+0x178)",
+        "  }",
+        "}",
+        "// release temp; return xmm6 as float"
+      ]
+    },
+    {
+      "va": "0x144db7b40",
+      "end": "0x144db7bb3",
+      "size": 115,
+      "role": "borderless render resolution percentage helper",
+      "confidence": "confirmed",
+      "calls": [
+        {
+          "at": "0x144db7b49",
+          "target": "0x1428838a0",
+          "note": "normalize FullscreenMode(+0xb0)"
+        },
+        {
+          "at": "0x144db7b5a",
+          "target": "0x144cec630",
+          "note": "get Bacchus profile subsystem"
+        },
+        {
+          "at": "0x144db7b6f",
+          "target": "0x1413ee610",
+          "note": "lazy-init subsystem->field_118"
+        },
+        {
+          "at": "0x144db7b83",
+          "target": "0x1428832a0",
+          "note": "display resolution metrics"
+        },
+        {
+          "at": "0x144db7b95",
+          "target": "0x144db3aa0",
+          "note": "percentage helper(profile, this->qword_1f4, displayRes)"
+        }
+      ],
+      "pseudocode": [
+        "if (0x1428838a0(this) != 1) return 100.0f;   // only when normalized fullscreen mode == 1",
+        "profile = (*0x144cec630(0))->field_118 (lazy init 0x1413ee610)",
+        "0x1428832a0(this, &metrics);   // rax = &metrics; display = *(uint64*)rax",
+        "return 0x144db3aa0(profile, *(uint64*)(this+0x1f4) /*BorderlessRenderResolution*/, display)"
+      ]
+    },
+    {
+      "va": "0x144db3aa0",
+      "end": "0x144db3af3",
+      "size": 83,
+      "role": "percent helper: clamp(100*width(borderless)/width(display), 0, 100)",
+      "confidence": "confirmed",
+      "pseudocode": [
+        "// rcx unused, rdx=BorderlessRenderResolution qword (X|Y<<32), r8=display resolution qword",
+        "if (low32(r8)<=0 || high32(r8)<=0 || low32(rdx)<=0 || high32(rdx)<=0 || high32(rdx) >= high32(r8)) return 100.0f;",
+        "// i.e. both resolutions have positive X/Y and borderless Y < display Y",
+        "return clamp((float)low32(rdx) * 100.0f / (float)low32(r8), 0.0f, 100.0f);"
+      ]
+    },
+    {
+      "va": "0x144db3ce0",
+      "end": "0x144db3d95",
+      "size": 181,
+      "role": "MoveKeyPreset FName resolver (profile entry table vs candidate string)",
+      "confidence": "confirmed",
+      "pseudocode": [
+        "// rcx=profile, rdx=out FName*, r8=candidate FString-like {data +0, Num +8}",
+        "if (in->Num <= 1) goto fallback;",
+        "for (entry = profile->table_128; entry != table_128 + profile->count_130*0x58; entry += 0x58):",
+        "  a = entry->fname_50.Num; b = in->Num;",
+        "  if (a <= 1) continue;",
+        "  eq = (a == b) ? (0x1411a8eb0(entry->ptr_48, in->data) == 0) : (a + b == 1);",
+        "  if (eq) { *out = *(uint64*)entry /* FName at entry+0x00 */; return out; }",
+        "fallback:",
+        "  *out = (profile->count_130 == 0) ? 0 : *(uint64*)(profile->table_128);",
+        "  return out;"
+      ]
+    },
+    {
+      "va": "0x144db6fa0",
+      "end": "0x144db70ef",
+      "size": 335,
+      "role": "internal display/resolution refresh helper (NOT the +0x2a8 vtable target)",
+      "confidence": "confirmed static; callers not traced",
+      "calls": [
+        {
+          "at": "0x144db6fad",
+          "target": "0x144cec630",
+          "note": "get profile subsystem"
+        },
+        {
+          "at": "0x144db6fc2",
+          "target": "0x1413ee610",
+          "note": "lazy-init subsystem->field_118"
+        },
+        {
+          "at": "0x144db7009",
+          "target": "vtable +0x2c0",
+          "note": "apply profile->table_38[0]"
+        },
+        {
+          "at": "0x144db701f",
+          "target": "0x144db7b40",
+          "note": "borderless percentage"
+        },
+        {
+          "at": "0x144db702d",
+          "target": "0x14289c970",
+          "note": "SetVSyncEnabled(0)"
+        },
+        {
+          "at": "0x144db703d",
+          "target": "0x14289b540",
+          "note": "SetFrameRateLimit(30.0f)"
+        },
+        {
+          "at": "0x144db7045",
+          "target": "0x1428838a0",
+          "note": "normalize FullscreenMode"
+        },
+        {
+          "at": "0x144db7057",
+          "target": "0x1428832a0",
+          "note": "display resolution metrics"
+        },
+        {
+          "at": "0x144db7069",
+          "target": "0x144db39e0",
+          "note": "profile resolution adjustment helper"
+        },
+        {
+          "at": "0x144db7094",
+          "target": "0x144db7b40",
+          "note": "borderless percentage"
+        },
+        {
+          "at": "0x144db70a2",
+          "target": "0x142d90c00",
+          "note": "apply scalability quality levels"
+        },
+        {
+          "at": "0x144db70ad",
+          "target": "vtable +0x2a8",
+          "note": "invoke +0x2a8 override (0x144db6f80)"
+        },
+        {
+          "at": "0x144db70b6",
+          "target": "0x1428838a0",
+          "note": "normalize FullscreenMode"
+        },
+        {
+          "at": "0x144db70c8",
+          "target": "0x1428832a0",
+          "note": "display resolution metrics"
+        },
+        {
+          "at": "0x144db70d0",
+          "target": "0x144db7b40",
+          "note": "borderless percentage"
+        },
+        {
+          "at": "0x144db70e2",
+          "target": "0x142884f00",
+          "note": "alternative display metrics helper"
+        }
+      ],
+      "pseudocode": [
+        "profile = (*0x144cec630(0))->field_118; if null 0x1413ee610(subsystem)",
+        "rdi = &this->field_30;",
+        "if (profile->count_40 > 0) {",
+        "  vtable[+0x2c0](this, *(int32*)profile->table_38 /* [profile+0x38] -> first dword */);",
+        "  this->dword_50 = profile->dword_84;",
+        "  this->float_30 = 0x144db7b40(this);",
+        "}",
+        "SetVSyncEnabled(this, 0); SetFrameRateLimit(this, 30.0f);",
+        "if (0x1428838a0(this) == 1) {",
+        "  0x1428832a0(this, &res); 0x144db39e0(profile, &out, res.qword);",
+        "  this->qword_1f4 = (out.xy == res.xy) ? *(uint64*)0x14891f288 /* BSS default */ : out.qword;",
+        "}",
+        "this->float_30 = 0x144db7b40(this); 0x142d90c00(this+0x30, 0);",
+        "vtable[+0x2a8](this);",
+        "if (0x1428838a0(this) == 1) { 0x1428832a0(this, &res); return 0x144db7b40(this); }",
+        "else { 0x142884f00(this, &res); return; }"
+      ]
+    },
+    {
+      "va": "0x144db8c90",
+      "end": "0x144db8d0a",
+      "size": 122,
+      "role": "apply profile quality index and refresh +0x50/+0x30",
+      "confidence": "confirmed",
+      "calls": [
+        {
+          "at": "0x144db8ca7",
+          "target": "0x144cec630",
+          "note": "get profile subsystem"
+        },
+        {
+          "at": "0x144db8cbc",
+          "target": "0x1413ee610",
+          "note": "lazy-init subsystem->field_118"
+        },
+        {
+          "at": "0x144db8cde",
+          "target": "vtable +0x2c0",
+          "note": "apply profile->table_38[idx]"
+        },
+        {
+          "at": "0x144db8cf0",
+          "target": "0x144db7b40",
+          "note": "borderless percentage"
+        }
+      ],
+      "pseudocode": [
+        "profile = (*0x144cec630(0))->field_118; if null 0x1413ee610(subsystem)",
+        "if ((int)edx >= 0 && (int)edx < profile->count_40) {",
+        "  vtable[+0x2c0](this, *(int32*)(profile->table_38 + edx*4));",
+        "  this->dword_50 = profile->dword_84;",
+        "  this->float_30 = 0x144db7b40(this);",
+        "}  // invalid index: returns without modifying this"
+      ]
+    },
+    {
+      "va": "0x14289afd0",
+      "end": "0x14289b208",
+      "size": 568,
+      "role": "base UGameUserSettings::SaveSettings (vtable +0x2e8)",
+      "confidence": "confirmed static + live capture",
+      "calls": [
+        {
+          "at": "0x14289afff",
+          "target": "0x142d8e980",
+          "note": "if byte[this+0x15d]!=0: write ScalabilityGroups (12 sg.* keys)"
+        },
+        {
+          "at": "0x14289b01e",
+          "target": "0x141303e40",
+          "note": "FName from len=0xf string 'WindowPositions'"
+        },
+        {
+          "at": "0x14289b029",
+          "target": "0x141474750",
+          "note": "FindPropertyByName(Class, WindowPositions)"
+        },
+        {
+          "at": "0x14289b03f",
+          "target": "0x14288fbd0",
+          "note": "config migration pass (arg 0)"
+        },
+        {
+          "at": "0x14289b065",
+          "target": "0x14145a6c0",
+          "note": "LoadConfig property wrapper (flags 9) for WindowPositions"
+        },
+        {
+          "at": "0x14289b090",
+          "target": "0x14145e770",
+          "note": "SaveConfig wrapper (flags=0x4000, GConfig, true)"
+        },
+        {
+          "at": "0x14289b0b5",
+          "target": "vtable +0x30",
+          "note": "query [this+0x170] interface"
+        },
+        {
+          "at": "0x14289b0cb",
+          "target": "0x14115eb50",
+          "note": "FString '.ini'"
+        },
+        {
+          "at": "0x14289b0db",
+          "target": "0x14115eb50",
+          "note": "FString '/'"
+        },
+        {
+          "at": "0x14289b0eb",
+          "target": "0x14115eb50",
+          "note": "FString 'Windows'"
+        },
+        {
+          "at": "0x14289b0f4",
+          "target": "0x1412c9030",
+          "note": "AppendBaseDir"
+        },
+        {
+          "at": "0x14289b104",
+          "target": "0x141163f00",
+          "note": "concatenate base dir + 'Windows'"
+        },
+        {
+          "at": "0x14289b115",
+          "target": "0x141163f00",
+          "note": "concatenate + '/'"
+        },
+        {
+          "at": "0x14289b129",
+          "target": "0x141163fa0",
+          "note": "concatenate + static FString 0x148842fd0"
+        },
+        {
+          "at": "0x14289b13a",
+          "target": "0x141163f00",
+          "note": "concatenate + '.ini'"
+        },
+        {
+          "at": "0x14289b1b1",
+          "target": "0x14115ec10",
+          "note": "construct FString from built path buffer or L\"\""
+        },
+        {
+          "at": "0x14289b1d0",
+          "target": "virtual [vtable+0x48]",
+          "note": "invoke on [this+0x170] with path when [this+0x178]!=0"
+        }
+      ],
+      "pseudocode": [
+        "if (this->byte_15d != 0) 0x142d8e980(&staticFString_0x148842fd0);  // thunk sets section L\\\"ScalabilityGroups\\\"",
+        "class = this->Class(+0x10);",
+        "fname = 0x141303e40(len=0xf, \"WindowPositions\", 1);",
+        "prop = 0x141474750(class, fname);",
+        "if (prop) {",
+        "  0x14288fbd0(0);",
+        "  filename = (*(int*)0x148842fd8 != 0) ? staticFString_0x148842fd0 : L\"\";",
+        "  0x14145a6c0(this, class, filename, 0 /*flags*/, prop);   // inside: or r9d,9 -> LoadConfig",
+        "}",
+        "filename = (*(int*)0x148842fd8 != 0) ? staticFString_0x148842fd0 : L\"\";",
+        "0x14145e770(this, 0x4000, filename, *(void**)0x148838da8 /*GConfig*/, 1);  // SaveConfig",
+        "if (*(int*)(this+0x178) == 0) return;",
+        "if (*(void**)(this+0x170) == 0 || ![*(void**)(this+0x170).vtable+0x30]()) return;",
+        "path = AppendBaseDir() + \"Windows\" + \"/\" + staticFString_0x148842fd0 + \".ini\";",
+        "if (path.Num == 0) path = L\"\";",
+        "virtual[+0x48](*(void**)(this+0x170), path);"
+      ]
+    },
+    {
+      "va": "0x142890ae0",
+      "end": "0x142890df0",
+      "size": 784,
+      "role": "base UGameUserSettings::LoadSettings (vtable +0x2e0)",
+      "confidence": "confirmed static + live capture",
+      "calls": [
+        {
+          "at": "0x142890b32",
+          "target": "vtable +0x30",
+          "note": "query [this+0x160] interface"
+        },
+        {
+          "at": "0x142890b48/0x142890b58/0x142890b68",
+          "target": "0x14115eb50",
+          "note": "FString '.ini', '/', 'Windows'"
+        },
+        {
+          "at": "0x142890b72",
+          "target": "0x1412c9030",
+          "note": "AppendBaseDir"
+        },
+        {
+          "at": "0x142890b83/0x142890b96/0x142890bac/0x142890bbf",
+          "target": "0x141163f00/0x141163fa0",
+          "note": "build base/Windows/GameUserSettings.ini path"
+        },
+        {
+          "at": "0x142890c3d",
+          "target": "0x14115ec10",
+          "note": "construct path FString"
+        },
+        {
+          "at": "0x142890c5d",
+          "target": "virtual [vtable+0x48]",
+          "note": "invoke on [this+0x160] with path when bForceReload && +0x168 && +0x160 && vtable+0x30"
+        },
+        {
+          "at": "0x142890c82",
+          "target": "0x14288fbd0",
+          "note": "config migration pass with bForceReload"
+        },
+        {
+          "at": "0x142890cad",
+          "target": "0x141457c90",
+          "note": "LoadConfig wrapper from shared GConfig (flags 0)"
+        },
+        {
+          "at": "0x142890cb6",
+          "target": "0x142d800f0",
+          "note": "build current quality-levels snapshot"
+        },
+        {
+          "at": "0x142890cc2",
+          "target": "0x142872c90",
+          "note": "move snapshot into this+0x30 (14 dwords + 2 FStrings)"
+        },
+        {
+          "at": "0x142890cfb",
+          "target": "0x1428791f0",
+          "note": "vtable +0x2b8 fallback when +0x88 or +0x8c == 0"
+        },
+        {
+          "at": "0x142890d2c",
+          "target": "vtable +0xe0",
+          "note": "GEngine FindConsoleVariable(L\"r.FullScreenMode\", true)"
+        },
+        {
+          "at": "0x142890d49",
+          "target": "0x141f7d680",
+          "note": "apply cvar value = dword[this+0xb8] with flags 0x3000000"
+        },
+        {
+          "at": "0x142890d9e",
+          "target": "0x14113f800",
+          "note": "allocate 8-byte element for WindowPositions TArray(+0xa0) if Num==0"
+        },
+        {
+          "at": "0x142890dd3",
+          "target": "0x14145e770",
+          "note": "SaveConfig flush (flags 0x4000, GConfig, true) when not both -1"
+        }
+      ],
+      "pseudocode": [
+        "if (bForceReload) {",
+        "  if (*(int*)(this+0x168)!=0 && *(void**)(this+0x160)!=0 && [*(void**)(this+0x160).vtable+0x30]()) {",
+        "    path = AppendBaseDir() + \"Windows\" + \"/\" + staticFString_0x148842fd0 + \".ini\";",
+        "    virtual[+0x48](*(void**)(this+0x160), path);",
+        "  }",
+        "  0x14288fbd0(1);",
+        "}",
+        "0x141457c90(this, this->Class(+0x10), staticFString_0x148842fd0 or L\"\", 0, 0, 0);  // LoadConfig",
+        "0x142872c90(this+0x30, 0x142d800f0(&tmp));   // move 0x58-byte quality-levels struct",
+        "if (*(int*)(this+0x88)==0 || *(int*)(this+0x8c)==0) virtual[+0x2b8](this);",
+        "rcx = GEngine 0x148808418; if (rcx==0) { 0x1411a80a0(); rcx=GEngine; }",
+        "cvar = GEngine->vtable[+0xe0](L\"r.FullScreenMode\", 1);",
+        "if (cvar) 0x141f7d680(cvar, *(int*)(this+0xb8), 0x3000000, 0);",
+        "x = *(int*)(this+0x98); y = *(int*)(this+0x9c);",
+        "if (x != -1 || y != -1) {",
+        "  TArray* arr = this+0xa0;",
+        "  if (arr->Num == 0) 0x14113f800(arr, 8, 4, 1, &arr->Num, &arr->Max);",
+        "  *(uint64*)arr->Data = ((uint64)(uint32)y << 32) | (uint32)x;",
+        "  filename = (*(int*)0x148842fd8 != 0) ? staticFString_0x148842fd0 : L\"\";",
+        "  0x14145e770(this, 0x4000, filename, GConfig, 1);  // flush",
+        "}"
+      ]
+    },
+    {
+      "va": "0x1428a1f90",
+      "end": "0x1428a220a",
+      "size": 634,
+      "role": "base UGameUserSettings::ValidateSettings (vtable +0x2d8)",
+      "confidence": "confirmed static + owner dossier",
+      "calls": [
+        {
+          "at": "0x1428a1fa1",
+          "target": "vtable +0x348 (0x14288e8a0)",
+          "note": "Version==5 check"
+        },
+        {
+          "at": "0x1428a1fb9",
+          "target": "vtable +0x2e0",
+          "note": "LoadSettings(1)"
+        },
+        {
+          "at": "0x1428a1fc5",
+          "target": "vtable +0x348",
+          "note": "Version==5 check"
+        },
+        {
+          "at": "0x1428a1fde",
+          "target": "vtable +0x318 (0x14289c640)",
+          "note": "SetToDefaults"
+        },
+        {
+          "at": "0x1428a2046",
+          "target": "0x141304350",
+          "note": "FName 'GameUserSettings'"
+        },
+        {
+          "at": "0x1428a205a",
+          "target": "0x141280120",
+          "note": "resolve config section (GConfig, name)"
+        },
+        {
+          "at": "0x1428a2074",
+          "target": "0x14127d890",
+          "note": "register/use section"
+        },
+        {
+          "at": "0x1428a2081",
+          "target": "vtable +0x2e0",
+          "note": "LoadSettings(1)"
+        },
+        {
+          "at": "0x1428a20b8",
+          "target": "0x14289bd50",
+          "note": "display/resolution fallback when +0x88/+0x8c <= 0"
+        },
+        {
+          "at": "0x1428a20ff",
+          "target": "0x1411624c0",
+          "note": "copy TArray +0xc0 -> +0xd8 count max(0,Num-1)"
+        },
+        {
+          "at": "0x1428a2126",
+          "target": "0x1428832a0",
+          "note": "display resolution metrics"
+        },
+        {
+          "at": "0x1428a213c",
+          "target": "0x1428832a0",
+          "note": "display resolution metrics (second call if mode still 1)"
+        },
+        {
+          "at": "0x1428a2168",
+          "target": "vtable +0x340",
+          "note": "conditionally clear byte +0x14c"
+        },
+        {
+          "at": "0x1428a218f",
+          "target": "vtable +0x350 (0x1428a1d50)",
+          "note": "tail-jump set Version=5"
+        },
+        {
+          "at": "0x1428a21d3",
+          "target": "0x1411a80a0",
+          "note": "lazy GEngine init in TLS slow path"
+        },
+        {
+          "at": "0x1428a21ec",
+          "target": "vtable +0xe0",
+          "note": "GEngine FindConsoleVariable(L\"r.VSync\", true)"
+        }
+      ],
+      "pseudocode": [
+        "if (virtual[+0x348](this)) return;   // Version==5 already",
+        "virtual[+0x2e0](this, 1);            // LoadSettings(1)",
+        "if (virtual[+0x348](this)) return;",
+        "virtual[+0x318](this);               // SetToDefaults",
+        "// TLS-lazy global: guard 0x148970820 (TLS slot 0x132c via 0x148b732f0) caches r.VSync state in 0x148970818;",
+        "// slow path via 0x1467caa68/0x1467ca9fc, GEngine(0x148808418)->vtable[+0xe0](L\"r.VSync\",1)->vtable[+0x68]()",
+        "this->byte_28 = (*(int*)0x148970818 != 0);",
+        "if (singleton 0x1489a1348 != 0) this->byte_29 = *(byte*)(singleton+0x1099);",
+        "name = FName(\"GameUserSettings\"); 0x141280120(GConfig, name, &local); 0x14127d890(section);",
+        "virtual[+0x2e0](this, 1);",
+        "if (dword[this+0x88] <= 0 || dword[this+0x8c] <= 0) 0x14289bd50(this, *(uint64*)0x1486d0138);",
+        "dword[+0xb4] = dword[+0xb0];",
+        "dword[+0x90] = dword[+0x88]; dword[+0x94] = dword[+0x8c];",
+        "0x1411624c0(&this+0xd8, this+0xc0.Data, (this+0xc0.Num>0)? this+0xc0.Num-1 : 0);",
+        "dword[+0xe8] = dword[+0xd0];",
+        "if (dword[+0xb0] == 1) { 0x1428832a0(this,&tmp); if (dword[+0xb0]==1) 0x1428832a0(this,&tmp); }",
+        "dword[+0x110] = dword[+0x104]; dword[+0x114] = dword[+0x10c];",
+        "if (byte[+0x14c] != 0 && !virtual[+0x340](this)) byte[+0x14c] = 0;",
+        "dword[+0xf4] = dword[+0xf0];",
+        "tail-jump virtual[+0x350](this)   // 0x1428a1d50: dword[+0xec] = 5"
+      ]
+    },
+    {
+      "va": "0x14288e8a0",
+      "end": "0x14288e8ab",
+      "size": 11,
+      "role": "leaf: Version==5 predicate",
+      "confidence": "confirmed",
+      "pseudocode": [
+        "return this->dword_ec == 5;"
+      ]
+    },
+    {
+      "va": "0x1428a1d50",
+      "end": "0x1428a1d5b",
+      "size": 11,
+      "role": "leaf: set Version=5",
+      "confidence": "confirmed",
+      "pseudocode": [
+        "this->dword_ec = 5;"
+      ]
+    },
+    {
+      "va": "0x14289b540",
+      "end": "0x14289b549",
+      "size": 9,
+      "role": "leaf: SetFrameRateLimit",
+      "confidence": "confirmed",
+      "pseudocode": [
+        "this->float_f8 = xmm1;"
+      ]
+    },
+    {
+      "va": "0x14289c970",
+      "end": "0x14289c974",
+      "size": 4,
+      "role": "leaf: SetVSyncEnabled",
+      "confidence": "confirmed",
+      "pseudocode": [
+        "this->byte_28 = dl;"
+      ]
+    },
+    {
+      "va": "0x1428838a0",
+      "end": "0x1428838be",
+      "size": 30,
+      "role": "normalize FullscreenMode(+0xb0)",
+      "confidence": "confirmed",
+      "pseudocode": [
+        "edx=this->dword_b0; if edx==0 return 0; if edx==1 return 1; return 2;"
+      ]
+    },
+    {
+      "va": "0x142883420",
+      "end": "0x142883429",
+      "size": 9,
+      "role": "leaf: GetFrameRateLimit",
+      "confidence": "confirmed",
+      "pseudocode": [
+        "return this->float_f8;"
+      ]
+    },
+    {
+      "va": "0x14136ccc0",
+      "end": "0x14136ccc5",
+      "size": 5,
+      "role": "leaf: GetVSyncEnabled",
+      "confidence": "confirmed",
+      "pseudocode": [
+        "return this->byte_28 != 0;"
+      ]
+    },
+    {
+      "va": "0x142875ca0",
+      "end": "0x142875d2e",
+      "size": 142,
+      "role": "base +0x2a0 (pre-save/refresh wrapper)",
+      "confidence": "partially decoded",
+      "calls": [
+        {
+          "at": "0x142875cca",
+          "target": "0x142613c10",
+          "note": "construct scoped local object"
+        },
+        {
+          "at": "0x142875cd5",
+          "target": "0x142875bb0",
+          "note": "call helper(this, dl)"
+        },
+        {
+          "at": "0x142875ce0",
+          "target": "vtable +0x2a8",
+          "note": "invoke overridden +0x2a8"
+        },
+        {
+          "at": "0x142875ceb",
+          "target": "0x142615740",
+          "note": "destroy scoped local"
+        },
+        {
+          "at": "0x142875cfc",
+          "target": "0x142302eb0",
+          "note": "helper(this+0x198, &struct)"
+        },
+        {
+          "at": "0x142875d07",
+          "target": "vtable +0x2e8",
+          "note": "invoke SaveSettings"
+        },
+        {
+          "at": "0x142875d18",
+          "target": "0x1467ca450",
+          "note": "__security_check_cookie"
+        }
+      ],
+      "pseudocode": [
+        "0x142613c10(&local);",
+        "0x142875bb0(this, dl);",
+        "this->vtable[+0x2a8](this);",
+        "0x142615740(&local);",
+        "0x142302eb0(this+0x198, &stack_struct);",
+        "this->vtable[+0x2e8](this);   // SaveSettings",
+        "return;"
+      ]
+    },
+    {
+      "va": "0x1428751a0",
+      "end": "0x142875472",
+      "size": 722,
+      "role": "base +0x2a8 (apply display/vsync/frame-rate settings to engine)",
+      "confidence": "confirmed structure; some helper symbols unresolved",
+      "calls": [
+        {
+          "at": "0x1428751ba",
+          "target": "vtable +0x2d8",
+          "note": "ValidateSettings first"
+        },
+        {
+          "at": "0x1428751cc",
+          "target": "0x14115eb50",
+          "note": "FString 'SystemSettings'"
+        },
+        {
+          "at": "0x142875206",
+          "target": "0x141285720",
+          "note": "GConfig string query: section 'SystemSettings' (or empty fallback), key L\"r.Vsync\" at 0x146f116b0, out FString, 5th arg BSS global 0x148842f10"
+        },
+        {
+          "at": "0x142875298",
+          "target": "cvar vtable +0xa8",
+          "note": "r.VSync cvar format/convert helper (fallback path when GConfig query fails)"
+        },
+        {
+          "at": "0x1428752b8",
+          "target": "cvar vtable +0xb0",
+          "note": "set r.VSync string L\"1\"/L\"0\" (strings at 0x146927adc/0x146952578) from this->byte_28 (fallback path only)"
+        },
+        {
+          "at": "0x1428752db",
+          "target": "vtable +0x2b0",
+          "note": "invoke +0x2b0 on this; base 0x14288dbe0 returns byte[this+0x29]"
+        },
+        {
+          "at": "0x1428752e1",
+          "target": "singleton 0x1489a1348",
+          "note": "store al at +0x1099"
+        },
+        {
+          "at": "0x1428752ee",
+          "target": "0x14305bcd0",
+          "note": "engine refresh helper"
+        },
+        {
+          "at": "0x1428752f9",
+          "target": "vtable +0x358",
+          "note": "effective frame-rate limit (BCS override 0x144db75b0 detects monitor refresh when VSync on and limit<=0)"
+        },
+        {
+          "at": "0x142875313",
+          "target": "singleton 0x1489a1348 vtable +0x308",
+          "note": "apply frame-rate limit max(0, xmm0)"
+        },
+        {
+          "at": "0x142875323",
+          "target": "vtable +0x2b0",
+          "note": "re-evaluate +0x2b0 on this"
+        },
+        {
+          "at": "0x14287533d",
+          "target": "0x142d90c00",
+          "note": "if (+0x2b0(this) && byte[this+0x15d]!=0): apply scalability levels from this+0x30"
+        },
+        {
+          "at": "0x14287534e",
+          "target": "0x143049640",
+          "note": "engine state query into stack struct"
+        },
+        {
+          "at": "0x142875358",
+          "target": "0x1414716a0",
+          "note": "predicate on queried state"
+        },
+        {
+          "at": "0x142875361",
+          "target": "0x14255cbc0",
+          "note": "get object; if null path calls object vtable[+0x7a0]"
+        },
+        {
+          "at": "0x142875382",
+          "target": "0x142565fc0",
+          "note": "helper with local value"
+        },
+        {
+          "at": "0x1428753c3",
+          "target": "0x1411a80a0",
+          "note": "lazy GEngine init 0x148808418"
+        },
+        {
+          "at": "0x1428753d2",
+          "target": "GEngine vtable +0x78",
+          "note": "engine call"
+        },
+        {
+          "at": "0x1428753d5",
+          "target": "0x1430c7c80",
+          "note": "predicate"
+        },
+        {
+          "at": "0x1428753fb",
+          "target": "0x14287e260",
+          "note": "0x14287e260(this, dl, dword[this+0x150], 1)"
+        },
+        {
+          "at": "0x142875405",
+          "target": "0x142578850",
+          "note": "cleanup local"
+        },
+        {
+          "at": "0x142875421",
+          "target": "vtable +0xe0",
+          "note": "r.VSync cvar lookup in TLS slow path"
+        }
+      ],
+      "pseudocode": [
+        "this->vtable[+0x2d8](this);   // ValidateSettings",
+        "sec = FString(\"SystemSettings\");",
+        "ok = 0x141285720(GConfig, sec or empty fallback, L\"r.Vsync\", &out, 0x148842f10);",
+        "if (!ok) {",
+        "  // lazily resolve r.VSync cvar (TLS guard/cached ptr at 0x148970830/0x148970828)",
+        "  // via GEngine(0x148808418)->vtable[+0xe0](L\"r.VSync\",1)",
+        "  // cvar vtable[+0xa8](...) then vtable[+0xb0](..., L\"1\" if byte[this+0x28] else L\"0\")",
+        "}",
+        "al = this->vtable[+0x2b0](this);          // base 0x14288dbe0 returns this->byte_29",
+        "*(byte*)(0x1489a1348 + 0x1099) = al;      // BSS singleton 0x1489a1348, runtime-populated",
+        "0x14305bcd0();",
+        "xmm0 = this->vtable[+0x358](this); xmm0 = max(xmm0, 0.0f);",
+        "singleton_0x1489a1348->vtable[+0x308](xmm0);   // apply frame-rate limit",
+        "if (this->vtable[+0x2b0](this) && byte[this+0x15d] != 0) 0x142d90c00(this+0x30, 0);",
+        "0x143049640(0x1489a1348, &tmp);",
+        "if (0x1414716a0(&tmp)) { obj = 0x14255cbc0(); if (obj->ptr) { obj->ptr->vtable[+8](); ... vtable[+0x10](&local); } else ... }",
+        "if (GEngine 0x148808418 == 0) 0x1411a80a0();",
+        "GEngine->vtable[+0x78]();",
+        "enabled = 0x1430c7c80() && byte[this+0x14c] != 0;",
+        "0x14287e260(this, enabled, dword[this+0x150], 1);",
+        "0x142578850(&tmp);"
+      ]
+    },
+    {
+      "va": "0x141457c90",
+      "end": "0x141457d16",
+      "size": 134,
+      "role": "LoadConfig wrapper",
+      "confidence": "confirmed structure",
+      "calls": [
+        {
+          "at": "0x141457ccc",
+          "target": "0x14115f9e0",
+          "note": "init local FConfig context"
+        },
+        {
+          "at": "0x141457cf7",
+          "target": "0x141457720",
+          "note": "LoadConfig core"
+        },
+        {
+          "at": "0x141457d06",
+          "target": "0x1411c4430",
+          "note": "free temp FString"
+        }
+      ],
+      "pseudocode": [
+        "init local context (0x14115f9e0)",
+        "call 0x141457720(this, Class, filename, flags, out, 0, 0)",
+        "free temp FString; return"
+      ]
+    },
+    {
+      "va": "0x14145e770",
+      "end": "0x14145e8ca",
+      "size": 346,
+      "role": "SaveConfig wrapper",
+      "confidence": "confirmed structure; flags=0x4000 corresponds to CPF_Config",
+      "calls": [
+        {
+          "at": "0x14145e7fa",
+          "target": "0x14115f9e0",
+          "note": "init local FConfig context"
+        },
+        {
+          "at": "0x14145e811",
+          "target": "0x14145d230",
+          "note": "SaveConfig core"
+        },
+        {
+          "at": "0x14145e85b",
+          "target": "0x1411400d0",
+          "note": "cleanup local array"
+        },
+        {
+          "at": "0x14145e883",
+          "target": "0x141151160",
+          "note": "cleanup local helper"
+        },
+        {
+          "at": "0x14145e81f/0x14145e830/0x14145e891/0x14145e89f/0x14145e8ad",
+          "target": "0x1411c4430",
+          "note": "free temp strings"
+        },
+        {
+          "at": "0x14145e8b9",
+          "target": "0x1467ca450",
+          "note": "__security_check_cookie"
+        }
+      ],
+      "pseudocode": [
+        "init local FConfigFile/context (0x14115f9e0); set flags 0x4000, filename, GConfig, bool arg",
+        "call 0x14145d230(this, &ctx, filename)",
+        "cleanup temps; return"
+      ]
+    },
+    {
+      "va": "0x14145a6c0",
+      "end": "0x14145a6e5",
+      "size": 37,
+      "role": "LoadConfig property wrapper (used for WindowPositions)",
+      "confidence": "confirmed",
+      "calls": [
+        {
+          "at": "0x14145a6db",
+          "target": "0x141457c90",
+          "note": "LoadConfig wrapper"
+        }
+      ],
+      "pseudocode": [
+        "or r9d, 9",
+        "call 0x141457c90(this, Class, filename, r9d, ..., prop)"
+      ]
+    },
+    {
+      "va": "0x14145d230",
+      "end": "0x14145e761",
+      "size": 5425,
+      "role": "SaveConfig core (FField walk and GConfig writes)",
+      "confidence": "confirmed structure; per-key merge loop not fully decoded",
+      "calls": [],
+      "pseudocode": [
+        "checks class flags ([class+0xd8] & 4 /*CLASS_Config*/); walks class property chain using FField::GetFName/GetName (debug strings 0x14697d7e8/0x1469845a8)",
+        "emits config properties to GConfig / local FConfigFile context; array properties use L\"__ClearArray__\", L\"%s[%i]\", L\"!%s\"",
+        "builds user config path template L\"%sUnreal Engine/Engine/Config/User%s.ini\"",
+        "call graph includes 0x141285f70, 0x1412950d0, 0x141295300, 0x141292a90, 0x141294de0/0x1412927c0, 0x1412952xx writer family"
+      ]
+    },
+    {
+      "va": "0x141457720",
+      "end": "0x141457c87",
+      "size": 1383,
+      "role": "LoadConfig core (GConfig cache -> UObject properties)",
+      "confidence": "confirmed structure; per-key merge loop not fully decoded",
+      "calls": [],
+      "pseudocode": [
+        "reads GConfig sections/values through 0x141456480, 0x141459a30, 0x141458a50, 0x14145e010, 0x141181070, 0x141454450, 0x141458cd0, 0x141459280, 0x141459830",
+        "applies values via FProperty metadata; 0x1411624c0 copies arrays; L\"None\" 0x146925790 used for empty/default names"
+      ]
+    },
+    {
+      "va": "0x14118e5b0",
+      "end": "0x14118e6b8",
+      "size": 264,
+      "role": "16-byte-element array cleanup/compaction helper called on BCS+0x1a8",
+      "confidence": "array mechanics confirmed; element type unresolved",
+      "calls": [
+        {
+          "at": "0x141151930",
+          "target": "0x141151930",
+          "note": "remove element at index (TArray::RemoveAt-like)"
+        },
+        {
+          "at": "virtual +0x50",
+          "target": "virtual",
+          "note": "predicate per live element pointer"
+        },
+        {
+          "at": "virtual +0x28",
+          "target": "virtual",
+          "note": "secondary predicate during compaction"
+        }
+      ],
+      "pseudocode": [
+        "// rcx = TArray-like header: Data(+0), Num(+8), Max(+0xc), counter(+0x14)",
+        "inc dword[rcx+0x14]; any=0;",
+        "for (i = Num-1; i >= 0; --i) { elem = Data + i*0x10; if (elem->dword_8 != 0 && elem->ptr != 0 && !elem->ptr->vtable[+0x50](...)) any=1; }",
+        "dec dword[rcx+0x14];",
+        "if (any && counter == 0) { compact: remove elements with elem->dword_8 == 0 or !elem->ptr->vtable[+0x28](...) via 0x141151930; adjust Max = max(2*Num, 2) via 0x1411400d0; }"
+      ]
+    },
+    {
+      "va": "0x142d8e980",
+      "end": "0x142d8ed91",
+      "size": 1041,
+      "role": "ScalabilityGroups writer thunk (12 sg.* keys)",
+      "confidence": "confirmed",
+      "calls": [
+        {
+          "at": "0x142d8e987",
+          "target": "0x142d8e990",
+          "note": "tail-jump body (lea rdx, L\"ScalabilityGroups\")"
+        }
+      ],
+      "pseudocode": [
+        "0x142d8e980: rdx = L\"ScalabilityGroups\"; jmp 0x142d8e990",
+        "0x142d8e990: calls 0x142d800f0(&quality) to get current quality levels;",
+        "  uses GConfig 0x148838da8 and static config filename 0x148842fd0;",
+        "  calls 0x141295030 once for L\"sg.ResolutionQuality\" (float) and 0x141295260 11 times for",
+        "  sg.ViewDistanceQuality, sg.AntiAliasingQuality, sg.ShadowQuality, sg.GlobalIlluminationQuality,",
+        "  sg.ReflectionQuality, sg.PostProcessQuality, sg.TextureQuality, sg.EffectsQuality,",
+        "  sg.FoliageQuality, sg.ShadingQuality, sg.LandscapeQuality (ints)"
+      ]
+    },
+    {
+      "va": "0x142d800f0",
+      "end": "0x142d803be",
+      "size": 718,
+      "role": "builds scalability quality-levels snapshot struct (12 dwords + 2 floats + 2 FStrings)",
+      "confidence": "confirmed structure; engine symbol unresolved",
+      "calls": [
+        {
+          "at": "0x142d80122",
+          "target": "0x142d901a0",
+          "note": "scalability init/query helper"
+        },
+        {
+          "at": "0x142d80396",
+          "target": "0x14138fc30",
+          "note": "copy FString from global 0x1486c64b8"
+        },
+        {
+          "at": "0x142d803a6",
+          "target": "0x14138fc30",
+          "note": "copy FString from global 0x1486c64c8"
+        }
+      ],
+      "pseudocode": [
+        "mov dword[out+0x30], -1.0f; mov dword[out+0x34], -1.0f; zero FStrings out+0x38/out+0x48",
+        "0x142d901a0();",
+        "if (byte[0x148991244] != 0) {  // cached snapshot path",
+        "  out[0..0x2c] = globals 0x1486c6480..0x1486c64ac (14 dwords); out+0x30 = [0x1486c64b0]; out+0x34 = [0x1486c64b4];",
+        "  copy FStrings from 0x1486c64b8 and 0x1486c64c8; return out;",
+        "}",
+        "out+0x00 (float) = *(float*)0x148990388 or object 0x148990380->vtable[+0xd0]()  // ResolutionQuality",
+        "out+0x04..0x2c = 11 int levels, each from global override ptr or per-group object->vtable[+0xc8]()",
+        "return out;   // +0x30/+0x34 stay -1.0f, FStrings empty"
+      ]
+    },
+    {
+      "va": "0x142872c90",
+      "end": "0x142872d8a",
+      "size": 250,
+      "role": "move 0x58-byte quality-levels struct into this+0x30",
+      "confidence": "confirmed",
+      "calls": [
+        {
+          "at": "0x142872d19",
+          "target": "0x1411c4430",
+          "note": "free old destination FString"
+        },
+        {
+          "at": "0x142872d4e",
+          "target": "0x1411c4430",
+          "note": "free old destination FString"
+        }
+      ],
+      "pseudocode": [
+        "copy 14 dwords [src+0x00..0x34] -> [dst+0x00..0x34]",
+        "if (dst+0x38 != src+0x38): free dst FString at +0x38; steal ptr/Num/Max from src+0x38; zero src+0x38",
+        "if (dst+0x48 != src+0x48): free dst FString at +0x48; steal ptr/Num/Max from src+0x48; zero src+0x48",
+        "return dst"
+      ]
+    }
+  ],
+  "auxiliary_functions": [
+    {
+      "va": "0x142d90c00",
+      "role": "scalability quality-levels apply helper (candidate Scalability::SetQualityLevels)",
+      "confidence": "confirmed call graph/structure; exact engine symbol unresolved",
+      "notes": [
+        "takes rcx = pointer to 12-dword quality-levels area (this+0x30) and dl flag",
+        "clamps 11 int levels against per-group global max objects; calls 0x142d697f0 11 times with per-group objects 0x148990338, 0x1489901b0, 0x1489903d8, ...",
+        "broadcasts/compacts a 16-byte-element global TArray at 0x1486c6468 (virtual +0x50/+0x28, 0x141151930, 0x1411400d0)",
+        "called from BCS ValidateSettings 0x144db9176/0x144db9281, 0x144db6fa0, and base +0x2a8 0x14287533d"
+      ]
+    },
+    {
+      "va": "0x14289bd50",
+      "role": "display/resolution fallback helper called by base ValidateSettings when +0x88 or +0x8c <= 0",
+      "confidence": "call site confirmed; body not decoded in this slice",
+      "notes": [
+        "called at 0x1428a20b8 with rdx = qword from 0x1486d0138 (two dwords)",
+        "calls vtable+0x320, vtable+0xee0, 0x1414d5770, 0x143dbe0a0, 0x141500b40, 0x1425796e0, 0x143dc7b50, 0x14289c100, etc."
+      ]
+    },
+    {
+      "va": "0x14288fbd0",
+      "role": "Windows user-config migration/path pass (callsite-confirmed; exact engine symbol unresolved)",
+      "confidence": "partial",
+      "notes": [
+        "called from base SaveSettings 0x14289b03f (arg 0, only when WindowPositions property exists) and LoadSettings 0x142890c82 (arg bForceReload)",
+        "references L\"%sINI=\", L\"ini\", L\"%s%s/%s.ini\", L\"Windows\", \"GameUserSettings\", L\"AutomigrateUserDataToLowIntegrity\", L\"SaveToUserDir\", L\"ExpectLowIntegrityLevel\", L\"ExpectMediumIntegrityLevel\"",
+        "calls 0x1412c9030, 0x141285090, 0x14132b100/0x14132b280 (integrity checks), 0x14126f790, 0x14128b0d0, 0x1412d8070"
+      ]
+    },
+    {
+      "va": "0x1428832a0",
+      "role": "display resolution metrics getter",
+      "confidence": "call graph confirmed",
+      "notes": [
+        "called by 0x144db7b40, 0x144db6fa0, base ValidateSettings, base LoadSettings indirect helpers",
+        "calls 0x148946490/0x141605890 or 0x1415b5ff0, copies two ints, 0x1415aa060, 0x14159e000; returns pointer to output pair (X,Y)"
+      ]
+    }
+  ],
+  "anchors": {
+    "bytes": {
+      "0x14118e5b0": "48895c2408",
+      "0x14136ccc0": "0fb64128",
+      "0x141457720": "4c8bdc",
+      "0x141457c90": "4c8bdc",
+      "0x141457cf7": "e824faffff",
+      "0x14145a6c0": "4883ec38",
+      "0x14145a6c9": "4183c909",
+      "0x14145a6db": "e8b0d5ffff",
+      "0x14145d230": "4c8bdc",
+      "0x14145d266": "488b4910",
+      "0x14145d272": "f681d800000004",
+      "0x14145d488": "488d15f1905505",
+      "0x14145e0fc": "488d1555794f05",
+      "0x14145e38b": "488d159e815505",
+      "0x14145e770": "4055",
+      "0x14145e811": "e81aeaffff",
+      "0x142872c90": "48895c2408",
+      "0x142872caa": "8b02",
+      "0x1428751a0": "488bc4",
+      "0x1428751ba": "ff90d8020000",
+      "0x1428751c0": "488d15d9c46904",
+      "0x14287520d": "e80e05a1fe",
+      "0x1428752db": "ff90b0020000",
+      "0x1428752f9": "ff9058030000",
+      "0x1428753fb": "e8608e0000",
+      "0x142875ca0": "48895c2410",
+      "0x142875cd5": "e8d6feffff",
+      "0x142875ce0": "ff90a8020000",
+      "0x142875d07": "ff90e8020000",
+      "0x142883420": "f30f1081f8000000",
+      "0x1428838a0": "8b91b0000000",
+      "0x14288e8a0": "83b9ec00000005",
+      "0x142890ae0": "48895c2410",
+      "0x142890b0a": "84d2",
+      "0x142890b12": "4439b168010000",
+      "0x142890cad": "e8de6fbcfe",
+      "0x142890cb6": "e835f44e00",
+      "0x142890cc2": "e8c91ffeff",
+      "0x142890ce3": "4439b388000000",
+      "0x142890cfb": "ff90b8020000",
+      "0x142890d22": "488d15afda0904",
+      "0x142890d49": "e832c96eff",
+      "0x142890d4e": "8b8398000000",
+      "0x142890d60": "83f8ff",
+      "0x142890d9e": "e85dea8afe",
+      "0x142890db4": "488901",
+      "0x142890dd3": "e898d9bcfe",
+      "0x14289afd0": "48895c2410",
+      "0x14289afec": "80b95d01000000",
+      "0x14289aff8": "488d0dd17ffa05",
+      "0x14289afff": "e87c394f00",
+      "0x14289b004": "488b5f10",
+      "0x14289b008": "4c8d0509806504",
+      "0x14289b01e": "e81d8ea6fe",
+      "0x14289b029": "e82297bdfe",
+      "0x14289b03f": "e88c4bffff",
+      "0x14289b044": "833d8d7ffa0500",
+      "0x14289b065": "e856f6bbfe",
+      "0x14289b074": "4c8b0d2dddf905",
+      "0x14289b07b": "ba00400000",
+      "0x14289b090": "e8db36bcfe",
+      "0x14289b095": "83bf7801000000",
+      "0x14289b0c0": "488d15adad0b04",
+      "0x14289b0d0": "488d15cdec0904",
+      "0x14289b0e0": "488d1539290a04",
+      "0x14289b0f4": "e837dfa2fe",
+      "0x14289b11a": "4c8d05af7efa05",
+      "0x14289b1d0": "ff5048",
+      "0x14289b540": "f30f1189f8000000",
+      "0x14289b550": "4053",
+      "0x14289c970": "885128",
+      "0x1428a1d50": "c781ec00000005000000",
+      "0x1428a1f90": "4053",
+      "0x1428a1fa1": "ff9048030000",
+      "0x1428a1fb9": "ff90e0020000",
+      "0x1428a1fc5": "ff9048030000",
+      "0x1428a1fde": "ff9018030000",
+      "0x1428a2030": "488d1519410b04",
+      "0x1428a2046": "e80523a6fe",
+      "0x1428a205a": "e8c1e09dfe",
+      "0x1428a2074": "e817b89dfe",
+      "0x1428a2081": "ff90e0020000",
+      "0x1428a20b8": "e8939cffff",
+      "0x1428a20ff": "e8bc038cfe",
+      "0x1428a2126": "e87511feff",
+      "0x1428a2168": "ff9040030000",
+      "0x1428a218f": "48ffa050030000",
+      "0x142d8e980": "488d15a9613104",
+      "0x142d8e990": "48895c2408",
+      "0x142d8ebe3": "4c8d0546a12f04",
+      "0x142d8ebf5": "e8366450fe",
+      "0x142d8ec13": "e8486650fe",
+      "0x142d8ed4f": "e80c6550fe",
+      "0x144d0e3f0": "4053",
+      "0x144d0e3f6": "488b19",
+      "0x144d0e40d": "488d057c7ebf02",
+      "0x144d0e414": "c783c401000064000000",
+      "0x144d0e41e": "488903",
+      "0x144d0e42a": "48c783b801000002000000",
+      "0x144d0e43c": "488983a8010000",
+      "0x144d0e44a": "668983e8010000",
+      "0x144d0e451": "c683c001000001",
+      "0x144d0e458": "c783c801000064000000",
+      "0x144d0e462": "c783cc01000064000000",
+      "0x144d0e46c": "c783d001000064000000",
+      "0x144d0e476": "c783d401000005000000",
+      "0x144d0e480": "c783d801000005000000",
+      "0x144d0e48a": "c683dc01000001",
+      "0x144d0e491": "c783e001000050000000",
+      "0x144d0e49b": "c783e401000064000000",
+      "0x144d0e4a5": "e876625ffc",
+      "0x144d0e4aa": "488b05d70dc103",
+      "0x144d0e4b1": "488983f4010000",
+      "0x144d0e4b8": "48c783fc0100000000803f",
+      "0x144d0e4c3": "c6830402000000",
+      "0x144d18570": "4053",
+      "0x144d18572": "4883ec20",
+      "0x144d18576": "488bd9",
+      "0x144d18579": "e822d7b5fd",
+      "0x144d1857e": "488d8ba8010000",
+      "0x144d18585": "4883c420",
+      "0x144d18589": "5b",
+      "0x144d1858a": "e9216047fc",
+      "0x144d19b70": "4053",
+      "0x144d19b72": "4883ec20",
+      "0x144d19b76": "488bd9",
+      "0x144d19b79": "e85214b8fd",
+      "0x144d19b7e": "488d8ba8010000",
+      "0x144d19b85": "4883c420",
+      "0x144d19b89": "5b",
+      "0x144d19b8a": "e9214a47fc",
+      "0x144db3aa0": "4585c0",
+      "0x144db3abf": "660f6ec2",
+      "0x144db3acb": "f30f59051d29b701",
+      "0x144db3ad6": "f30f5ec1",
+      "0x144db3add": "f30f5d050b29b701",
+      "0x144db3ae5": "f30f5fc1",
+      "0x144db3aea": "f30f1005fe28b701",
+      "0x144db3ce0": "48895c2408",
+      "0x144db6f80": "4053",
+      "0x144db6f82": "4883ec20",
+      "0x144db6f86": "488bd9",
+      "0x144db6f89": "e8b20b0000",
+      "0x144db6f91": "f30f114330",
+      "0x144db6f96": "4883c420",
+      "0x144db6f9b": "e900e2abfd",
+      "0x144db6fa0": "4053",
+      "0x144db75b0": "48895c2420",
+      "0x144db75e0": "e8db565bfc",
+      "0x144db75e7": "0f84cc010000",
+      "0x144db75f0": "e82bbeacfd",
+      "0x144db75f5": "0f57f6",
+      "0x144db75fb": "0f87b8010000",
+      "0x144db76fc": "ff1516adb301",
+      "0x144db774b": "ff15bfacb301",
+      "0x144db7767": "e8d5eda101",
+      "0x144db7786": "ff159cacb301",
+      "0x144db778c": "85c0",
+      "0x144db7790": "8b842478010000",
+      "0x144db7797": "83f801",
+      "0x144db779f": "f3480f2af0",
+      "0x144db77b9": "488bcb",
+      "0x144db77bc": "e85fbcacfd",
+      "0x144db7b40": "4057",
+      "0x144db7b49": "e852bdacfd",
+      "0x144db7b4e": "83f801",
+      "0x144db7b83": "e818b7acfd",
+      "0x144db7b95": "e806bfffff",
+      "0x144db7b9a": "488b5c2430",
+      "0x144db7ba5": "f30f100543e8b601",
+      "0x144db8c90": "48895c2408",
+      "0x144db8e50": "4055",
+      "0x144db8f26": "4438b302020000",
+      "0x144db8f33": "33c9",
+      "0x144db8f35": "ff158d92b301",
+      "0x144db8f3b": "b911000000",
+      "0x144db8f73": "418bd4",
+      "0x144db8f76": "ff152493b301",
+      "0x144db8fb1": "e88a8b3afc",
+      "0x144db8fdf": "488b4c2420",
+      "0x144db8ff6": "33c9",
+      "0x144db9011": "488b8f18010000",
+      "0x144db9021": "e8baacffff",
+      "0x144db9029": "48898bec010000",
+      "0x144db9034": "66c783020200000101",
+      "0x144db9047": "0f29b424d0000000",
+      "0x144db904f": "4438b301020000",
+      "0x144db905e": "e8cd35f3ff",
+      "0x144db907e": "8b8fb8000000",
+      "0x144db9093": "418bd7",
+      "0x144db9099": "e8b224aefd",
+      "0x144db90bb": "f30f1035d15cb901",
+      "0x144db90c9": "f30f10354f9eb901",
+      "0x144db90d6": "e89538aefd",
+      "0x144db90e1": "e85a24aefd",
+      "0x144db9104": "4488b3c0010000",
+      "0x144db9111": "8983c4010000",
+      "0x144db913b": "8b87f8000000",
+      "0x144db9161": "e82afbffff",
+      "0x144db9170": "888304020000",
+      "0x144db9176": "e8857afdfd",
+      "0x144db917b": "c6830102000001",
+      "0x144db9182": "c6830302000001",
+      "0x144db918e": "488bcb",
+      "0x144db9199": "e882a2acfd",
+      "0x144db91a4": "e8173b5bfc",
+      "0x144db91ad": "f30f5c35df5bb901",
+      "0x144db91bc": "0f2f35414cb801",
+      "0x144db91cc": "e89f37aefd",
+      "0x144db91d8": "33c9",
+      "0x144db91fd": "8bb084000000",
+      "0x144db9203": "e838e9ffff",
+      "0x144db920f": "e8dc6efcfd",
+      "0x144db9218": "f30f1030",
+      "0x144db9234": "660f6f0de4d2b601",
+      "0x144db923c": "f30f5cf7",
+      "0x144db9248": "0f54f1",
+      "0x144db924b": "0f2ff2",
+      "0x144db9266": "410fb6fc",
+      "0x144db926a": "397350",
+      "0x144db9278": "33d2",
+      "0x144db9281": "e87a79fdfd",
+      "0x144db928b": "4488a303020000",
+      "0x144db92cd": "c3"
+    },
+    "rel32_targets": {
+      "0x141457cf7": "0x141457720",
+      "0x14145a6db": "0x141457c90",
+      "0x14145e811": "0x14145d230",
+      "0x14287520d": "0x141285720",
+      "0x1428753fb": "0x14287e260",
+      "0x142875cd5": "0x142875bb0",
+      "0x142890cad": "0x141457c90",
+      "0x142890cb6": "0x142d800f0",
+      "0x142890cc2": "0x142872c90",
+      "0x142890d49": "0x141f7d680",
+      "0x142890d9e": "0x14113f800",
+      "0x142890dd3": "0x14145e770",
+      "0x14289afff": "0x142d8e980",
+      "0x14289b01e": "0x141303e40",
+      "0x14289b029": "0x141474750",
+      "0x14289b03f": "0x14288fbd0",
+      "0x14289b065": "0x14145a6c0",
+      "0x14289b090": "0x14145e770",
+      "0x14289b0f4": "0x1412c9030",
+      "0x1428a2046": "0x141304350",
+      "0x1428a205a": "0x141280120",
+      "0x1428a2074": "0x14127d890",
+      "0x1428a20b8": "0x14289bd50",
+      "0x1428a20ff": "0x1411624c0",
+      "0x1428a2126": "0x1428832a0",
+      "0x142d8ebf5": "0x141295030",
+      "0x142d8ec13": "0x141295260",
+      "0x142d8ed4f": "0x141295260",
+      "0x144d0e4a5": "0x141304720",
+      "0x144d18579": "0x142875ca0",
+      "0x144d1858a": "0x14118e5b0",
+      "0x144d19b79": "0x14289afd0",
+      "0x144d19b8a": "0x14118e5b0",
+      "0x144db6f89": "0x144db7b40",
+      "0x144db6f9b": "0x1428751a0",
+      "0x144db75e0": "0x14136ccc0",
+      "0x144db75e7": "0x144db77b9",
+      "0x144db75f0": "0x142883420",
+      "0x144db75fb": "0x144db77b9",
+      "0x144db7767": "0x1467d6541",
+      "0x144db77bc": "0x142883420",
+      "0x144db7b49": "0x1428838a0",
+      "0x144db7b83": "0x1428832a0",
+      "0x144db7b95": "0x144db3aa0",
+      "0x144db8fb1": "0x141161b40",
+      "0x144db9021": "0x144db3ce0",
+      "0x144db905e": "0x144cec630",
+      "0x144db9099": "0x14289b550",
+      "0x144db90d6": "0x14289c970",
+      "0x144db90e1": "0x14289b540",
+      "0x144db9161": "0x144db8c90",
+      "0x144db9176": "0x142d90c00",
+      "0x144db9199": "0x142883420",
+      "0x144db91a4": "0x14136ccc0",
+      "0x144db91cc": "0x14289c970",
+      "0x144db9203": "0x144db7b40",
+      "0x144db920f": "0x142d800f0",
+      "0x144db9281": "0x142d90c00"
+    },
+    "rip_relative_ea": {
+      "0x14145d488": "0x1469b6580",
+      "0x14145e0fc": "0x146955a58",
+      "0x14145e38b": "0x1469b6530",
+      "0x1428751c0": "0x146f116a0",
+      "0x142890d22": "0x14692e7d8",
+      "0x14289aff8": "0x148842fd0",
+      "0x14289b008": "0x146ef3018",
+      "0x14289b074": "0x148838da8",
+      "0x14289b0c0": "0x146955e74",
+      "0x14289b0d0": "0x146939da4",
+      "0x14289b0e0": "0x14693da20",
+      "0x14289b11a": "0x148842fd0",
+      "0x1428a2030": "0x146956150",
+      "0x142d8e980": "0x1470a4b30",
+      "0x142d8ebe3": "0x147088d30",
+      "0x144d0e40d": "0x147906290",
+      "0x144d0e4aa": "0x14891f288",
+      "0x144db3acb": "0x1469263f0",
+      "0x144db3add": "0x1469263f0",
+      "0x144db3aea": "0x1469263f0",
+      "0x144db76fc": "0x1468f2418",
+      "0x144db774b": "0x1468f2410",
+      "0x144db7786": "0x1468f2428",
+      "0x144db7ba5": "0x1469263f0",
+      "0x144db8f35": "0x1468f21c8",
+      "0x144db8f76": "0x1468f22a0",
+      "0x144db90bb": "0x14694ed94",
+      "0x144db90c9": "0x146952f20",
+      "0x144db91ad": "0x14694ed94",
+      "0x144db91bc": "0x14693de04",
+      "0x144db9234": "0x146926520"
+    },
+    "strings": [
+      {
+        "va": "0x1470a4b30",
+        "bytes_hex": "5300630061006c006100620069006c00690074007900470072006f007500700073000000000000005300630065006e00650000000000000047657d4601000000",
+        "label": "wide ScalabilityGroups"
+      },
+      {
+        "va": "0x146f116a0",
+        "bytes_hex": "53797374656d53657474696e6773000072002e005600730079006e00630000004100750074006f006d0069006700720061007400650055007300650072004400",
+        "label": "ascii SystemSettings"
+      },
+      {
+        "va": "0x146f116b0",
+        "bytes_hex": "72002e005600730079006e00630000004100750074006f006d006900670072006100740065005500730065007200440061007400610054006f004c006f007700",
+        "label": "wide r.Vsync"
+      },
+      {
+        "va": "0x146930f38",
+        "bytes_hex": "72002e005600530079006e0063000000000000000000000030003a00200044006f0020006e006f007400200073006b0069007000200074006800650020005000",
+        "label": "wide r.VSync"
+      },
+      {
+        "va": "0x14692e7d8",
+        "bytes_hex": "72002e00460075006c006c00530063007200650065006e004d006f0064006500000000000000000044006500660069006e006500730020007400680065002000",
+        "label": "wide r.FullScreenMode"
+      },
+      {
+        "va": "0x146963618",
+        "bytes_hex": "470061006d0065005500730065007200530065007400740069006e00670073000000000000000000460069006c0065006e0061006d0065000000000000000000",
+        "label": "wide GameUserSettings"
+      },
+      {
+        "va": "0x146956150",
+        "bytes_hex": "47616d655573657253657474696e677300000000000000005363616c6162696c697479000000000052756e74696d654f7074696f6e730000496e7374616c6c42",
+        "label": "ascii GameUserSettings"
+      },
+      {
+        "va": "0x146957c18",
+        "bytes_hex": "560065007200730069006f006e0000004d0061006e006900660065007300740000000000000000002f005300630072006900700074002f0055006e0072006500",
+        "label": "wide Version"
+      },
+      {
+        "va": "0x146955e74",
+        "bytes_hex": "2e696e690000000000000000460069006e0064004200720061006e006300680000000000460069006e00640043006f006e00660069006700460069006c006500",
+        "label": "ascii .ini"
+      },
+      {
+        "va": "0x146939da4",
+        "bytes_hex": "2f0000002e002e000000000043006c006f00750064002f0000000000500065007200730069007300740065006e00740044006f0077006e006c006f0061006400",
+        "label": "ascii /"
+      },
+      {
+        "va": "0x14693da20",
+        "bytes_hex": "57696e646f777300d00b16410100000010cb13410100000010cb13410100000010cb134101000000a0ca134101000000b0ca13410100000030cb134101000000",
+        "label": "ascii Windows"
+      },
+      {
+        "va": "0x146922a20",
+        "bytes_hex": "00000000000000002b002b005500450035002b00520065006c0065006100730065002d0035002e0038000000000000004f006300740020002000360020003200",
+        "label": "empty TCHAR fallback"
+      },
+      {
+        "va": "0x1469b6580",
+        "bytes_hex": "2500730055006e007200650061006c00200045006e00670069006e0065002f0045006e00670069006e0065002f0043006f006e006600690067002f0055007300",
+        "label": "wide UserConfig template"
+      },
+      {
+        "va": "0x14697d7e8",
+        "bytes_hex": "464669656c643a3a476574464e616d65000000000000000060623a4101000000e00a3b410100000080713a410100000090953a4101000000f0983a4101000000",
+        "label": "ascii FField::GetFName"
+      },
+      {
+        "va": "0x1469845a8",
+        "bytes_hex": "464669656c643a3a4765744e616d650046004f0062006a0065006300740052006500610064006500720000000000000046004f0062006a006500630074005700",
+        "label": "ascii FField::GetName"
+      },
+      {
+        "va": "0x146955a58",
+        "bytes_hex": "5f005f0043006c00650061007200410072007200610079005f005f00000000006e006f007700720069007400650000004d0075006c0074006900700072006f00",
+        "label": "wide __ClearArray__"
+      },
+      {
+        "va": "0x1469b6530",
+        "bytes_hex": "250073005b00250069005d00000000002100250073000000250073002f0025007300250073002e0069006e006900000025007300440065006600610075006c00",
+        "label": "wide %s[%i]"
+      },
+      {
+        "va": "0x1469b6540",
+        "bytes_hex": "2100250073000000250073002f0025007300250073002e0069006e006900000025007300440065006600610075006c007400250073002e0069006e0069000000",
+        "label": "wide !%s"
+      },
+      {
+        "va": "0x1469560f8",
+        "bytes_hex": "2500730049004e0049003d000000000069006e006900000025007300250073002f00250073002e0069006e0069000000456e67696e65000047616d6500000000",
+        "label": "wide %sINI="
+      },
+      {
+        "va": "0x146956110",
+        "bytes_hex": "25007300250073002f00250073002e0069006e0069000000456e67696e65000047616d6500000000496e70757400000044657669636550726f66696c65730000",
+        "label": "wide %s%s/%s.ini"
+      },
+      {
+        "va": "0x146956108",
+        "bytes_hex": "69006e006900000025007300250073002f00250073002e0069006e0069000000456e67696e65000047616d6500000000496e7075740000004465766963655072",
+        "label": "wide ini"
+      },
+      {
+        "va": "0x1469560f8",
+        "bytes_hex": "2500730049004e0049003d000000000069006e006900000025007300250073002f00250073002e0069006e0069000000456e67696e65000047616d6500000000",
+        "label": "wide %sINI="
+      },
+      {
+        "va": "0x146f116c0",
+        "bytes_hex": "4100750074006f006d006900670072006100740065005500730065007200440061007400610054006f004c006f00770049006e00740065006700720069007400",
+        "label": "wide AutomigrateUserDataToLowIntegrity"
+      },
+      {
+        "va": "0x14695b818",
+        "bytes_hex": "530061007600650054006f00550073006500720044006900720000000000000043006f006d006d006f006e000000000043006f006e00740065006e0074002f00",
+        "label": "wide SaveToUserDir"
+      },
+      {
+        "va": "0x146969818",
+        "bytes_hex": "4500780070006500630074004c006f00770049006e0074006500670072006900740079004c006500760065006c0000004500780070006500630074004d006500",
+        "label": "wide ExpectLowIntegrityLevel"
+      },
+      {
+        "va": "0x146969848",
+        "bytes_hex": "4500780070006500630074004d0065006400690075006d0049006e0074006500670072006900740079004c006500760065006c00000000005365745468726561",
+        "label": "wide ExpectMediumIntegrityLevel"
+      },
+      {
+        "va": "0x146955ef0",
+        "bytes_hex": "470065007400530065006300740069006f006e0000000000250073003d002500730000000000000044006f0065007300530065006300740069006f006e004500",
+        "label": "wide GetSection"
+      },
+      {
+        "va": "0x146925790",
+        "bytes_hex": "4e006f006e0065000000000000000000250073000a0041007200670075006d0065006e0074007300200061007200650020007400680072006500650020006300",
+        "label": "wide None"
+      }
+    ],
+    "constants": [
+      {
+        "va": "0x1469263f0",
+        "bytes_hex": "0000c84200000000",
+        "label": "100.0f (42c80000)"
+      },
+      {
+        "va": "0x14694ed94",
+        "bytes_hex": "0000704200007c42",
+        "label": "60.0f (42700000)"
+      },
+      {
+        "va": "0x14693de04",
+        "bytes_hex": "77cc2b3200008035",
+        "label": "1e-8f (322bcc77)"
+      },
+      {
+        "va": "0x1469262c8",
+        "bytes_hex": "0ad7233ce6ae253d",
+        "label": "0.01f (3c23d70a)"
+      },
+      {
+        "va": "0x146926520",
+        "bytes_hex": "ffffff7fffffff7f",
+        "label": "abs mask (7fffffff x2)"
+      },
+      {
+        "va": "0x146952f20",
+        "bytes_hex": "0000f041e02e6542",
+        "label": "30.0f (41f00000)"
+      }
+    ],
+    "bss_statics": [
+      {
+        "va": "0x148842fd0",
+        "label": "static FString GameUserSettings (runtime-initialised)"
+      },
+      {
+        "va": "0x148842fd8",
+        "label": "static FString GameUserSettings Num dword"
+      },
+      {
+        "va": "0x148838da8",
+        "label": "GConfig (FConfigCacheIni*)"
+      },
+      {
+        "va": "0x148808418",
+        "label": "GEngine"
+      },
+      {
+        "va": "0x14891f288",
+        "label": "default borderless render resolution global"
+      },
+      {
+        "va": "0x148970834",
+        "label": "config migration lazy flag"
+      },
+      {
+        "va": "0x148970838",
+        "label": "config migration lazy guard"
+      },
+      {
+        "va": "0x148af9cc0",
+        "label": "BCS ValidateSettings static 3-pointer hook block"
+      }
+    ],
+    "iat": {
+      "0x1468f21c8": "GetKeyboardLayout",
+      "0x1468f22a0": "MapVirtualKeyExW",
+      "0x1468f2400": "MapVirtualKeyW",
+      "0x1468f2410": "GetMonitorInfoW",
+      "0x1468f2418": "MonitorFromWindow",
+      "0x1468f2428": "EnumDisplaySettingsW",
+      "0x1468f2450": "memset"
+    }
+  },
+  "runtime_bss_globals": [
+    {
+      "va": "0x148808418",
+      "note": "GEngine pointer (zero in file image; .data virtual tail beyond raw data)"
+    },
+    {
+      "va": "0x148838da8",
+      "note": "GConfig / FConfigCacheIni* (zero in file image)"
+    },
+    {
+      "va": "0x148842f10",
+      "note": "runtime-initialised global passed as 5th arg to 0x141285720 (r.Vsync GConfig query); likely FString filename; zero in file image"
+    },
+    {
+      "va": "0x148842fd0",
+      "note": "static FString 'GameUserSettings' data pointer (Num at +8 = 0x148842fd8); runtime-initialised"
+    },
+    {
+      "va": "0x14891f288",
+      "note": "default BorderlessRenderResolution global loaded in 0x144db6fa0 when adjusted resolution equals display resolution; zero in file image"
+    },
+    {
+      "va": "0x148970818",
+      "note": "cached r.VSync state (guard at 0x148970820) used by base ValidateSettings"
+    },
+    {
+      "va": "0x148970828",
+      "note": "cached r.VSync cvar pointer (guard at 0x148970830) used by base +0x2a8"
+    },
+    {
+      "va": "0x1489a1348",
+      "note": "engine singleton pointer dereferenced in base ValidateSettings (+0x1099) and base +0x2a8 (vtable +0x308/+0x2b0); zero in file image"
+    },
+    {
+      "va": "0x148af9cc0",
+      "note": "48-byte static hook block touched by BCS ValidateSettings (three xmmwords at +0x0/+0x10/+0x20)"
+    }
+  ],
+  "key_order": {
+    "capture": {
+      "source": "agent-12 live capture analysis/rev/p45_agent12_capture/GameUserSettings.ini (read from origin/agent-12/help-p45; not committed by agent-50)",
+      "size": 1932,
+      "sha256": "f438d2f362ed80b8a241dd9f55c06b0f3bc50960372c22af940ad368450cdda7",
+      "line_ending": "CRLF",
+      "sections": [
+        "ScalabilityGroups",
+        "/Script/Bacchus.BCS_GameUserSettings",
+        "/Script/Engine.GameUserSettings",
+        "/Script/Bacchus.BCS_UserSettingsSubsystem"
+      ],
+      "scalability_keys": [
+        "sg.ResolutionQuality",
+        "sg.ViewDistanceQuality",
+        "sg.AntiAliasingQuality",
+        "sg.ShadowQuality",
+        "sg.GlobalIlluminationQuality",
+        "sg.ReflectionQuality",
+        "sg.PostProcessQuality",
+        "sg.TextureQuality",
+        "sg.EffectsQuality",
+        "sg.FoliageQuality",
+        "sg.ShadingQuality",
+        "sg.LandscapeQuality"
+      ],
+      "bcs_keys": [
+        "TextSpeedType",
+        "SoundVolumeMaster",
+        "SoundVolumeBGM",
+        "SoundVolumeSE",
+        "SoundVolumeVoice",
+        "LookSensitivityMouse",
+        "LookSensitivityGamepad",
+        "bSpecialScreenEffect",
+        "SearchFieldOfView",
+        "SearchMoveSpeedPercent",
+        "bInvertLookYMouse",
+        "bInvertLookYGamepad",
+        "MoveKeyPreset",
+        "BorderlessRenderResolution",
+        "bBacchusDefaultsApplied",
+        "bMoveKeyPresetInitialized"
+      ],
+      "inherited_engine_keys": [
+        "bUseVSync",
+        "bUseDynamicResolution",
+        "ResolutionSizeX",
+        "ResolutionSizeY",
+        "LastUserConfirmedResolutionSizeX",
+        "LastUserConfirmedResolutionSizeY",
+        "FullscreenMode",
+        "LastConfirmedFullscreenMode",
+        "PreferredFullscreenMode",
+        "DisplayID",
+        "DisplayIndex",
+        "LastUserConfirmedDisplayID",
+        "LastUserConfirmedDisplayIndex",
+        "Version",
+        "AudioQualityLevel",
+        "LastConfirmedAudioQualityLevel",
+        "FrameRateLimit",
+        "DynamicResolutionFrameTarget",
+        "DesiredScreenWidth",
+        "DesiredScreenHeight",
+        "LastUserConfirmedDesiredScreenWidth",
+        "LastUserConfirmedDesiredScreenHeight",
+        "LastRecommendedScreenWidth",
+        "LastRecommendedScreenHeight",
+        "LastCPUBenchmarkResult",
+        "LastGPUBenchmarkResult",
+        "LastGPUBenchmarkMultiplier",
+        "bUseHDRDisplayOutput",
+        "bUseHDRDisplayCalibration",
+        "HDRDisplayOutputNits",
+        "HDRPaperWhiteNits",
+        "HDRUILuminanceNits",
+        "bIsHDRUILuminanceSeparate"
+      ],
+      "engine_section_keys": [
+        "bUseDesiredScreenHeight"
+      ],
+      "subsystem_section_keys": [
+        "LastWindowTitle"
+      ],
+      "version_position_index_in_bcs_section": 29,
+      "bcs_extra_non_config_fields": [
+        "DialogueTextSpeedScale",
+        "bDialogueIgnoreUserTextSpeed"
+      ]
+    },
+    "static_explanation": [
+      "ScalabilityGroups: 12 keys are written explicitly by 0x142d8e980 before SaveConfig when byte[this+0x15d]!=0 (base SaveSettings 0x14289aff8..0x14289afff); the 12 sg.* names are literal anchors inside 0x142d8e980.",
+      "BCS section: 16 BCS config properties precede 33 inherited UGameUserSettings config properties in the live capture; two BCS fields (DialogueTextSpeedScale +0x1fc, bDialogueIgnoreUserTextSpeed +0x200) are non-config and absent from the INI.",
+      "Version=5 sits at index 29 (16 BCS + 14th inherited key; 1-based key 30 of 49) because it is declared after LastUserConfirmedDisplayIndex in UGameUserSettings.",
+      "Engine.GameUserSettings section has the single key bUseDesiredScreenHeight; subsystem section LastWindowTitle is emitted by BCS_UserSettingsSubsystem config object, not by SaveSettings.",
+      "Exact per-key emission walk is inside the 5425-byte core 0x14145d230 (FField walk); static anchors confirm class flag 0x4 and FField::GetFName/GetName usage, while per-key order is confirmed by the pinned live capture SHA-256."
+    ]
+  },
+  "config_cache_semantics": {
+    "confirmed_static": [
+      "GConfig global pointer at 0x148838da8 lives in the .data BSS tail (zero-initialised in the file image, runtime-populated) and is passed as FConfigCacheIni* to the SaveConfig wrapper 0x14145e770 and read by 0x142d8e980 / LoadConfig wrapper 0x141457c90.",
+      "Base SaveSettings calls 0x14145e770(this, 0x4000, filename, GConfig, 1) at 0x14289b090 with 0x4000=CPF_Config; LoadSettings calls the same wrapper only when WindowPositions != (-1,-1) at 0x142890dd3.",
+      "Static filename FString at 0x148842fd0 (Num at 0x148842fd8) is zero-initialised BSS, runtime-populated; code uses it when Num!=0 else empty L\"\" at 0x146922a20.",
+      "LoadConfig core 0x141457720 runs on the shared GConfig cache; LoadSettings has no separate parser. SaveConfig core 0x14145d230 checks class flag byte [class+0xd8] & 4 (CLASS_Config) before emitting properties.",
+      "LoadSettings calls 0x14288fbd0(bForceReload); SaveSettings calls 0x14288fbd0(0) only when the WindowPositions FProperty exists. 0x14288fbd0 references '%sINI=', '%s%s/%s.ini', 'Windows', 'AutomigrateUserDataToLowIntegrity', 'SaveToUserDir' and integrity-level strings (Windows user-config migration/legacy-path handling).",
+      "Base SaveSettings first writes ScalabilityGroups explicitly via 0x142d8e980 when byte[this+0x15d]!=0 (0x14289aff8..0x14289afff), before SaveConfig.",
+      "Base SaveSettings validates/loads the WindowPositions property via 0x14145a6c0 (LoadConfig property wrapper, flags 9) only when the class has that FProperty; normal SaveConfig uses flags 0x4000."
+    ],
+    "inferred_cross_checked_with_live_capture": [
+      "Unknown keys and duplicates are preserved in place, missing known keys are appended at section end, a read-only file is unchanged, BOM is stripped and invalid UTF-8 lines are dropped. These are live-observed in agent-12's capture matrix and are consistent with LoadConfig/SaveConfig operating on the shared FConfigFile/GConfig cache rather than rebuilding the file, but the exact merge loop inside 0x14145d230/0x141457720 is not proven line-by-line in this slice.",
+      "BCS first-run defaults follow BCS ValidateSettings 0x144db8e50: when byte[+0x201]==0 (bBacchusDefaultsApplied) the values are seeded from the Bacchus profile (fullscreen mode, VSync/frame-limit, text speed, four volumes, mouse/gamepad sensitivity, quality selection, profile byte+0x4c); when byte[+0x202]==0 (bMoveKeyPresetInitialized) MoveKeyPreset is derived from the keyboard layout W/A/S/D characters and resolved through 0x144db3ce0. Base ValidateSettings 0x1428a1f90 runs a Version==5 gate (0x14288e8a0 / 0x1428a1d50) and SetToDefaults 0x14289c640 on mismatch.",
+      "VSync/FrameRateLimit interplay: live behavior 'FrameRateLimit=60 + VSync=False forces VSync True' matches the BCS ValidateSettings else-branch at 0x144db9199..0x144db91d1: if !GetVSyncEnabled(this) && fabs(limit-60.0f) <= 1e-8f then SetVSyncEnabled(this,1) and byte[+0x203]=1."
+    ],
+    "not_proven_statically_in_this_slice": [
+      "Per-property merge order and duplicate-handling algorithm inside SaveConfig core 0x14145d230 (5425 B) and LoadConfig core 0x141457720 (1383 B); only structural anchors and call graph decoded here.",
+      "Exact semantic type/name of the TArray at BCS+0x1a8 cleaned by 0x14118e5b0 (16-byte elements consisting of pointer + dword; Num=0/Max=2 after ctor 0x144d0e3f0).",
+      "Purpose of the 48-byte static hook block at 0x148af9cc0/0x148af9cd0/0x148af9ce0 installed in BCS ValidateSettings (refs 0x14793a988, 0x144db6900, 0x144db7220); exact callback semantics unresolved.",
+      "Caller and purpose of 0x144db6fa0 (335 B internal display/resolution refresh helper, not a vtable override).",
+      "Exact engine symbol and full field semantics of the 0x58-byte struct built by 0x142d800f0 (first dword float ResolutionQuality-like value plus 11 int levels read via global CVar-like objects; compared against 0x144db7b40 in BCS ValidateSettings) and applied by 0x142d90c00.",
+      "Exact identity of 0x14288fbd0 (Windows user-config migration helper) and full role of 0x14289bd50 (display/resolution fallback called from base ValidateSettings).",
+      "Runtime values of BSS statics (FString 0x148842fd0, GConfig 0x148838da8, GEngine 0x148808418, 0x14891f288, 0x1489a1348) in the static file image."
+    ]
+  },
+  "unresolved": [
+    {
+      "id": "p45-o2-u1",
+      "item": "0x14118e5b0 element type at BCS+0x1a8",
+      "next_probe": "trace one SaveSettings call under x64dbg and dump this+0x1a8 before/after 0x14118e5b0; inspect RTTI/vtable of [elem+0]."
+    },
+    {
+      "id": "p45-o2-u2",
+      "item": "0x14288fbd0 exact function identity (Windows migration pass) and whether SaveSettings 0x14289b03f correlates with live key preservation",
+      "next_probe": "breakpoint 0x14288fbd0 with edited INI under isolated LOCALAPPDATA (bDeleteSaves/readonly) to observe write/read calls."
+    },
+    {
+      "id": "p45-o2-u3",
+      "item": "SaveConfig/LoadConfig core per-key merge loop and exact ConfigCache ordering",
+      "next_probe": "decompile 0x14145d230 and 0x141457720 with Ghidra/IDA or trace FConfigCacheIni SetString/GetString calls for duplicate/unknown keys."
+    },
+    {
+      "id": "p45-o2-u4",
+      "item": "BCS ValidateSettings static 48-byte block 0x148af9cc0: new block {0x144db7220, stack-uninit, 0x14793a988->0x144db7240, 0x144db6900, stack-uninit, 0}; callback on old qword[5] else old qword[2]; purpose unresolved",
+      "next_probe": "xref each callback and dump the 48-byte block at 0x148af9cc0 at runtime before/after ValidateSettings."
+    },
+    {
+      "id": "p45-o2-u5",
+      "item": "0x144db6fa0 caller and purpose",
+      "next_probe": "xref callers of 0x144db6fa0 across .text."
+    },
+    {
+      "id": "p45-o2-u6",
+      "item": "0x142d800f0/0x142d90c00 struct exact engine identity and field semantics",
+      "next_probe": "breakpoint 0x142d800f0 return and dump 0x58-byte struct alongside scalability CVars; xref 0x142d90c00 callers."
+    },
+    {
+      "id": "p45-o2-u7",
+      "item": "0x14289bd50 display/resolution fallback body",
+      "next_probe": "decompile 0x14289bd50 and xref its callees 0x143dbe0a0/0x143dc7b50/0x14289c100."
+    }
+  ]
+}
