@@ -349,14 +349,18 @@ _D05_PPM_GEN = (
     "(or --backend d04 --out docs/artifacts/d05_sample_text_d04.ppm)"
 )
 _R06_PPM_REASON = (
-    "Deterministic UI extracted-screen runtime golden frame emitted by dg_ui_tests "
+    "Historical UI extracted-screen runtime golden frame emitted by dg_ui_tests "
     "(test r06_extracted_wb_title_renders_deterministic_golden; 960x540 P6, "
     "1,555,215 bytes) from the committed extracted WB_Title layout dataset; "
-    "not an extracted game image."
+    "not an extracted game image. It is the pre-p90 frame rendered with the "
+    "embedded 5x7 bitmap fallback; exact byte comparison was retired because "
+    "current frames use host sfnt fonts whose pixels differ across hosts."
 )
 _R06_PPM_GEN = (
-    "dg_ui_tests --out-dir <build>/ui_test_output (writes r06_title_golden.ppm); "
-    "ctest -R dg_ui_title_golden_match compares it to docs/artifacts/r06_title_golden.ppm"
+    "Historical artifact only (pre-p90 5x7-font frame). dg_ui_tests --out-dir "
+    "<build>/ui_test_output writes a fresh host-font r06_title_golden.ppm whose "
+    "dimensions are checked by ctest -R dg_ui_title_golden_ppm_check; in-process "
+    "repeatability and independent-runtime parity are asserted by the test."
 )
 _MB_SOURCE_GEN = (
     "python tools/assets/check_manifest_builder_fixtures.py --check "
