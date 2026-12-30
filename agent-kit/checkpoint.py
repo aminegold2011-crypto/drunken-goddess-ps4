@@ -31,6 +31,7 @@ RELEASE_NAME = "Agent state checkpoints"
 STATE_KEY = "state/opencode/opencode.db"
 PART_TARGET = 192 * 1024 * 1024          # target size per uploaded part
 MAX_PART = 1900 * 1024 * 1024             # GitHub release asset hard limit (~2 GB)
+MAX_RESTORE_MEMBER = 128 * 1024 * 1024     # skip oversized build/staging artifacts on restore
 KEEP_LAST = 3                             # manifests kept per agent (fallback if newest is corrupt)
 
 
@@ -838,6 +839,13 @@ def _try_restore_manifest(store, work, agent, assets, ts, man_asset, tmp_base):
         files = {k: v for k, v in raw_files.items() if k != STATE_KEY}
         if len(files) != len(raw_files):
             _log("Ignoring restored OpenCode session database (fresh session per RDP)")
+        oversized = {k: v for k, v in files.items()
+                     if int(v.get("size", 0) or 0) > MAX_RESTORE_MEMBER}
+        if oversized:
+            files = {k: v for k, v in files.items() if k not in oversized}
+            big_mb = sum(int(v.get("size", 0) or 0) for v in oversized.values()) / (1024 * 1024)
+            _log(f"Skipping {len(oversized)} oversized checkpoint file(s) ({big_mb:.0f} MiB; "
+                 "build/staging artifacts are regenerated locally so restore stays bounded)")
         deleted = manifest.get("deleted", [])
         assets_by_name = {a.get("name"): a for a in assets}
         parts_needed = sorted({info["part"] for info in files.values()})
