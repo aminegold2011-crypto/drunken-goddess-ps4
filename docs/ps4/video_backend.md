@@ -136,7 +136,7 @@ Struct mirrors in `src/video/ps4_videoout.h` are verified by
 
 | File | Responsibility |
 | --- | --- |
-| `ps4_decode_hook.{h,cpp}` | `Ps4VideoDecodeHook` contract, host stub, `queryPs4VideoBackendAvailability()`, selection overload, `Ps4VideoDecodeSource` adapter |
+| `ps4_decode_hook.{h,cpp}` | `Ps4VideoDecodeHook` contract, default decoder resolution, `queryPs4VideoBackendAvailability()`, selection overload, `Ps4VideoDecodeSource` adapter |
 | `ps4_video_decoder_selection.{h,cpp}` | c09 policy: Auto/Hardware/Software/AvPlayer resolution and fallback rules |
 | `ps4_ffmpeg_hook.{h,cpp}` | Optional libavformat/libavcodec/libswscale software decoder producing tightly packed RGBA8; frame-index seek/cache, PTS validation, error propagation; compiled only with `DG_VIDEO_ENABLE_FFMPEG=ON` |
 | `ps4_timing.{h,cpp}` | Rational fps, frame/time and stream PTS conversions, `FramePtsSchedule` monotonicity check |
@@ -147,17 +147,22 @@ Struct mirrors in `src/video/ps4_videoout.h` are verified by
 
 ### 3.1 Decode-hook behavior
 
-- On host builds `createPs4VideoDecodeHook()` still returns the existing
-  deterministic diagnostic stub (`ps4-decode-hook-stub`, open error
-  `not configured`, readFrame error `not open`), preserving the d11 tests and
-  `DGPS4_PLATFORM_PS4` capability detail.
-- On PS4 macro builds (`__ORBIS__`, `__PS4__`, or `DG_TARGET_PS4`) it routes
-  through `createPs4VideoDecodeHook(Ps4DecodeBackend::Auto, true)`: FFmpeg
-  software decode when compiled in, otherwise an explicit
-  `ps4-decode-hook-unavailable` hook whose `open()` fails with the selection
-  reason. Hardware decode is not advertised, so `Auto` never selects it.
-- `queryPs4VideoBackendAvailability()` reports `softwareFfmpeg` iff
-  `DG_VIDEO_ENABLE_FFMPEG=ON`, `hardwareVideodec2 = false` and `avPlayer = false`
+- `createPs4VideoDecodeHook()` resolves through
+  `selectPs4DecodeBackend(Ps4DecodeBackend::Auto, availability, true)` on both
+  host and PS4 builds: it returns the real FFmpeg software decode hook when
+  compiled in, otherwise `nullptr` (no object that cannot decode any frame).
+  Callers inspect `queryPs4VideoBackendAvailability()` or the factory error
+  when no decoder is compiled. Hardware decode is not advertised, so `Auto`
+  never selects it.
+- `createPs4VideoDecodeHook(requested, allowSoftwareFallback)` returns the
+  selected FFmpeg hook when available. When no backend resolves it returns a
+  non-null error-reporting hook (`ps4-decode-hook-unresolved`) whose `open()`
+  fails with the selection reason (e.g. sceAvPlayer rejection, hardware
+  without fallback, or no compiled decoder).
+- `queryPs4VideoBackendAvailability()` reports `softwareFfmpeg` iff the FFmpeg
+  hook was compiled in (`DG_VIDEO_ENABLE_FFMPEG=ON` and FFmpeg development
+  files found at configure time); its false detail says the hook was not
+  compiled in this build. `hardwareVideodec2 = false` and `avPlayer = false`
   with the c09 reasons.
 - `selectPs4DecodeBackend()` implements: Auto prefers hardware if ever
   advertised else software; explicit `HardwareVideodec2` falls back to software
@@ -190,12 +195,12 @@ Struct mirrors in `src/video/ps4_videoout.h` are verified by
 
 | Option | Default | Requirement |
 | --- | --- | --- |
-| `DG_VIDEO_ENABLE_FFMPEG` | `OFF` | `DG_FFMPEG_INCLUDE_DIR` (contains `libavcodec/avcodec.h`), `DG_FFMPEG_LIBRARY_DIR` (finds `avformat`, `avcodec`, `swscale`, `avutil`), optional `DG_FFMPEG_EXTRA_LINK_LIBRARIES` for static dependency flags |
-| `DG_VIDEO_PS4_ORBIS` | `OFF` | `DG_OPENORBIS_INCLUDE_DIR` (contains `orbis/VideoOut.h`) or `OPENORBIS_INCLUDE_DIR` |
+| `DG_VIDEO_ENABLE_FFMPEG` | `ON` | `DG_FFMPEG_INCLUDE_DIR` (contains `libavcodec/avcodec.h`), `DG_FFMPEG_LIBRARY_DIR` (finds `avformat`, `avcodec`, `swscale`, `avutil`), optional `DG_FFMPEG_EXTRA_LINK_LIBRARIES` for static dependency flags. When FFmpeg files are not found the hook is skipped with a configure status message so dependency-free host builds still work; passing explicit `DG_FFMPEG_INCLUDE_DIR`/`DG_FFMPEG_LIBRARY_DIR` with missing files fails configure loudly. |
+| `DG_VIDEO_PS4_ORBIS` | `OFF` (auto-`ON` for PS4 targets with OpenOrbis headers) | `DG_OPENORBIS_INCLUDE_DIR` (contains `orbis/VideoOut.h`) or `OPENORBIS_INCLUDE_DIR` |
 
-Both default `OFF`, so the host build stays dependency-free and passes the
-existing `dg_video_tests` plus the new `dg_video_ps4_tests`. Configure fails
-loudly if a requested backend's headers/libraries are missing.
+`dg_video_tests` and `dg_video_ps4_tests` pass with FFmpeg enabled or absent;
+configure fails loudly if an explicitly requested backend's headers/libraries
+are missing.
 
 ## 5. Host test coverage
 
@@ -206,7 +211,7 @@ loudly if a requested backend's headers/libraries are missing.
 `ps4_videoout_layout_packing`, `ps4_videoout_basic_and_hold`,
 `ps4_videoout_validation`, `ps4_videoout_open_validation_cleanup`,
 `ps4_videoout_fail_closed`, `ps4_videoout_queue_bound_polling`,
-`ps4_decoder_selection_policy`, `ps4_decode_hook_selection_stub`,
+`ps4_decoder_selection_policy`, `ps4_decode_hook_selection_fallback`,
 `ps4_ffmpeg_hook_config_contract`, `ps4_heap_allocator`,
 `ps4_videoout_openorbis_abi_mirror`, `ps4_videoout_uploader_lifecycle`,
 `ps4_videoout_uploader_fail_closed_options`.

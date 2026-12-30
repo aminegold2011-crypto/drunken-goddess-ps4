@@ -17,7 +17,7 @@ option(DG_VIDEO_PS4_ORBIS
 set(DG_OPENORBIS_INCLUDE_DIR "" CACHE PATH
     "OpenOrbis include/ directory (contains orbis/VideoOut.h)")
 option(DG_VIDEO_ENABLE_FFMPEG
-       "Compile the FFmpeg software video decode hook" OFF)
+       "Compile the FFmpeg software video decode hook when FFmpeg is found" ON)
 set(DG_FFMPEG_INCLUDE_DIR "" CACHE PATH
     "FFmpeg include directory (contains libavcodec/avcodec.h)")
 set(DG_FFMPEG_LIBRARY_DIR "" CACHE PATH

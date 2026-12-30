@@ -249,11 +249,12 @@ section 5 for why full 1080p raw frame sequences are not the PS4 delivery path.
 - `Ps4VideoDecodeSource`: `VideoSource` adapter that sets
   `config.streamUri = uri`, validates returned `VideoInfo`, checks exact frame
   byte counts, and forwards `isHardwareAccelerated()` from capabilities.
-- `createPs4VideoDecodeHook()`: platform factory. On host builds it returns
-  `Ps4DecodeHookStub`, whose `queryCapabilities()` reports no decoder and whose
-  `open()` fails with an actionable message (no fake decoding). The real PS4
-  implementation belongs behind the same factory guarded by
-  `DGPS4_PLATFORM_PS4` once tasks `c01`/`c02` define the platform macro.
+- `createPs4VideoDecodeHook()`: platform factory. It resolves the c09
+  selection policy and returns the real FFmpeg software decode hook when it
+  is compiled in, otherwise `nullptr` (no fake decoding).
+  `queryPs4VideoBackendAvailability()` reports which decoder was built; the
+  explicit selection overload returns a non-null error-reporting hook whose
+  `open()` fails with the selection reason when no backend resolves.
 
 `VideoPlayer` stays unchanged on PS4:
 
@@ -373,8 +374,8 @@ free) covers:
 - audio-clock master timing, drift stats, stop/start fallback, unavailable clock,
   seek notify, positive drift, audio-driven end;
 - audio stall timeout fallback and disabled stall guard;
-- PS4 stub diagnostics and fake hardware hook adapter end-to-end (including
-  invalid info and wrong frame size rejection);
+- missing-decoder diagnostics and fake hardware hook adapter end-to-end
+  (including invalid info and wrong frame size rejection);
 - upload/decode failure retries without advancing time and uploader close hook;
 - open option/source validation, reopen reset, factory errors;
 - deterministic timing scenarios written to the timing report
@@ -383,8 +384,9 @@ free) covers:
 ## 7. Limitations and follow-ups
 
 - Real PS4 decode and GCM/Vulkan texture upload are not implemented in this
-  host task; `Ps4DecodeHookStub` fails explicitly. Hook implementation depends
-  on `c09` findings and `d04` renderer backend.
+  host task; the default factory returns `nullptr` when no software decoder is
+  compiled in and callers report the missing backend. Hook implementation
+  depends on `c09` findings and `d04` renderer backend.
 - Audio clock integration with the real mixer (`d06`) and asset pack references
   (`d03`/`d12`) are follow-ups; host `AudioClock`/`HostAudioClock` contract is
   ready.

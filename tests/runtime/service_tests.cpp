@@ -1090,7 +1090,7 @@ void testServiceErrorsAndPs4Backend() {
     CHECK(svc.currentMovie() == nullptr);
   }
 
-  // --- Ps4Decode backend: default host stub fails clearly, fake hook works --
+  // --- Ps4Decode backend: missing default decoder fails clearly, fake hook works --
   {
     MemoryFrameUploader mem;
     VideoServiceConfig cfg;

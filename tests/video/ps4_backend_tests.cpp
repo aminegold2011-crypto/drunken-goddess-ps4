@@ -186,35 +186,41 @@ void testPs4DecoderSelectionPolicy() {
   CHECK(sel.reason == "invalid decode backend request");
 }
 
-void testPs4DecodeHookSelectionAndStub() {
+void testPs4DecodeHookSelectionAndFallback() {
   const bool ffmpeg = ps4FfmpegHookCompiled();
 
-  // The default host factory keeps returning the deterministic stub expected by
-  // the existing test suite (video_tests.cpp testPs4DecodeHook).
-  std::unique_ptr<Ps4VideoDecodeHook> stub = createPs4VideoDecodeHook();
-  CHECK(stub != nullptr);
-  if (stub != nullptr) {
-    CHECK(std::string(stub->backendName()) == "ps4-decode-hook-stub");
-    const Ps4DecodeCapabilities caps = stub->queryCapabilities();
-    CHECK(!caps.hardwareDecodeAvailable);
-    CHECK(!caps.softwareDecodeAvailable);
-    CHECK(!caps.supportsSeek);
-    CHECK(caps.outputsRgba8);
-    CHECK(contains(caps.detail, "DGPS4_PLATFORM_PS4"));
-    CHECK(!stub->isOpen());
-    Ps4DecoderConfig config;
-    config.streamUri = "asset://Movies/intro.dgfv";
-    VideoInfo info;
-    info.width = 99;
-    std::string error;
-    CHECK(!stub->open(config, &info, &error));
-    CHECK(info.width == 0u);
-    CHECK(contains(error, "not configured"));
-    std::vector<uint8_t> rgba;
-    CHECK(!stub->readFrame(0, rgba, &error));
-    CHECK(contains(error, "not open"));
-    stub->close();
-    CHECK(!stub->isOpen());
+  // Without a compiled software decoder the default factory returns nullptr
+  // (no hook object that cannot decode). When FFmpeg is compiled in, the
+  // default factory resolves through the selection policy to that real
+  // software decoder.
+  std::unique_ptr<Ps4VideoDecodeHook> defaultHook = createPs4VideoDecodeHook();
+  if (!ffmpeg) {
+    CHECK(defaultHook == nullptr);
+  } else {
+    CHECK(defaultHook != nullptr);
+    if (defaultHook != nullptr) {
+      CHECK(std::string(defaultHook->backendName()) ==
+            "ps4-ffmpeg-software-decode");
+      const Ps4DecodeCapabilities caps = defaultHook->queryCapabilities();
+      CHECK(!caps.hardwareDecodeAvailable);
+      CHECK(caps.softwareDecodeAvailable);
+      CHECK(caps.supportsSeek);
+      CHECK(caps.outputsRgba8);
+      CHECK(!defaultHook->isOpen());
+      Ps4DecoderConfig config;
+      config.streamUri = "asset://Movies/intro.dgfv";
+      VideoInfo info;
+      info.width = 99;
+      std::string error;
+      CHECK(!defaultHook->open(config, &info, &error));
+      CHECK(info.width == 0u);
+      CHECK(contains(error, "asset://"));
+      std::vector<uint8_t> rgba;
+      CHECK(!defaultHook->readFrame(0, rgba, &error));
+      CHECK(contains(error, "not open"));
+      defaultHook->close();
+      CHECK(!defaultHook->isOpen());
+    }
   }
 
   const Ps4VideoBackendAvailability availability =
@@ -226,7 +232,8 @@ void testPs4DecodeHookSelectionAndStub() {
     CHECK(contains(availability.softwareDetail, "FFmpeg"));
     CHECK(contains(availability.softwareDetail, "DG_VIDEO_ENABLE_FFMPEG=ON"));
   } else {
-    CHECK(contains(availability.softwareDetail, "DG_VIDEO_ENABLE_FFMPEG=OFF"));
+    CHECK(contains(availability.softwareDetail, "FFmpeg"));
+    CHECK(contains(availability.softwareDetail, "not compiled"));
   }
   CHECK(contains(availability.hardwareDetail, "sceVideodec2"));
   CHECK(contains(availability.hardwareDetail, "GoldHEN"));
@@ -239,7 +246,7 @@ void testPs4DecodeHookSelectionAndStub() {
         createPs4VideoDecodeHook(Ps4DecodeBackend::AvPlayer, true);
     CHECK(hook != nullptr);
     if (hook != nullptr) {
-      CHECK(std::string(hook->backendName()) == "ps4-decode-hook-unavailable");
+      CHECK(std::string(hook->backendName()) == "ps4-decode-hook-unresolved");
       const Ps4DecodeCapabilities caps = hook->queryCapabilities();
       CHECK(!caps.hardwareDecodeAvailable);
       CHECK(!caps.softwareDecodeAvailable);
@@ -269,7 +276,7 @@ void testPs4DecodeHookSelectionAndStub() {
         createPs4VideoDecodeHook(Ps4DecodeBackend::HardwareVideodec2, false);
     CHECK(hook != nullptr);
     if (hook != nullptr) {
-      CHECK(std::string(hook->backendName()) == "ps4-decode-hook-unavailable");
+      CHECK(std::string(hook->backendName()) == "ps4-decode-hook-unresolved");
       CHECK(contains(hook->queryCapabilities().detail,
                      "hardware-videodec2 unavailable/unproven"));
       if (ffmpeg) {
@@ -298,7 +305,7 @@ void testPs4DecodeHookSelectionAndStub() {
         CHECK(contains(caps.detail, "FFmpeg"));
       } else {
         CHECK(std::string(hook->backendName()) ==
-              "ps4-decode-hook-unavailable");
+              "ps4-decode-hook-unresolved");
         CHECK(contains(hook->queryCapabilities().detail,
                        "software-ffmpeg is not available"));
       }
@@ -313,7 +320,7 @@ void testPs4DecodeHookSelectionAndStub() {
     if (sw != nullptr) {
       CHECK(std::string(sw->backendName()) ==
             (ffmpeg ? "ps4-ffmpeg-software-decode"
-                    : "ps4-decode-hook-unavailable"));
+                    : "ps4-decode-hook-unresolved"));
       if (!ffmpeg) {
         CHECK(contains(sw->queryCapabilities().detail,
                        "not built/available"));
@@ -325,7 +332,7 @@ void testPs4DecodeHookSelectionAndStub() {
     if (automatic != nullptr) {
       CHECK(std::string(automatic->backendName()) ==
             (ffmpeg ? "ps4-ffmpeg-software-decode"
-                    : "ps4-decode-hook-unavailable"));
+                    : "ps4-decode-hook-unresolved"));
       if (!ffmpeg) {
         CHECK(contains(automatic->queryCapabilities().detail,
                        "no PS4 decode backend available"));
@@ -336,7 +343,7 @@ void testPs4DecodeHookSelectionAndStub() {
     CHECK(invalid != nullptr);
     if (invalid != nullptr) {
       CHECK(std::string(invalid->backendName()) ==
-            "ps4-decode-hook-unavailable");
+            "ps4-decode-hook-unresolved");
       CHECK(contains(invalid->queryCapabilities().detail,
                      "invalid decode backend request"));
     }

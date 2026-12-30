@@ -19,7 +19,7 @@ void testPs4VideoOutFailClosed();
 void testPs4VideoOutQueueBoundAndPolling();
 
 void testPs4DecoderSelectionPolicy();
-void testPs4DecodeHookSelectionAndStub();
+void testPs4DecodeHookSelectionAndFallback();
 void testPs4FfmpegHookConfigContract();
 void testPs4HeapAllocator();
 void testPs4VideoOutOpenOrbisAbiMirror();
@@ -53,8 +53,8 @@ int main() {
           testPs4VideoOutQueueBoundAndPolling);
 
   runTest("ps4_decoder_selection_policy", testPs4DecoderSelectionPolicy);
-  runTest("ps4_decode_hook_selection_stub",
-          testPs4DecodeHookSelectionAndStub);
+  runTest("ps4_decode_hook_selection_fallback",
+          testPs4DecodeHookSelectionAndFallback);
   runTest("ps4_ffmpeg_hook_config_contract", testPs4FfmpegHookConfigContract);
   runTest("ps4_heap_allocator", testPs4HeapAllocator);
   runTest("ps4_videoout_openorbis_abi_mirror",

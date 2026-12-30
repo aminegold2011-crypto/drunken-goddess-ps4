@@ -10,11 +10,15 @@
 #                          OpenOrbis toolchain file (PS4_TOOLCHAIN/include has
 #                          orbis/VideoOut.h), matching the platform/audio/input
 #                          PS4 backend auto-selection; stays OFF on host builds.
-#   DG_VIDEO_ENABLE_FFMPEG=ON
+#   DG_VIDEO_ENABLE_FFMPEG (default ON)
 #                          compiles the FFmpeg software decode hook
-#                          (ps4_ffmpeg_hook.cpp). Requires
-#                          DG_FFMPEG_INCLUDE_DIR and DG_FFMPEG_LIBRARY_DIR (plus
-#                          DG_FFMPEG_EXTRA_LINK_LIBRARIES for static FFmpeg).
+#                          (ps4_ffmpeg_hook.cpp) when FFmpeg development files
+#                          are found: explicit DG_FFMPEG_INCLUDE_DIR and
+#                          DG_FFMPEG_LIBRARY_DIR (plus
+#                          DG_FFMPEG_EXTRA_LINK_LIBRARIES for static FFmpeg) or
+#                          a system FFmpeg installation. When FFmpeg is absent
+#                          the hook is left out with a configure status message
+#                          so dependency-free host builds keep working.
 set(_dg_video_ps4_orbis_default OFF)
 if(CMAKE_SYSTEM_NAME STREQUAL "Orbis" OR CMAKE_SYSTEM_NAME STREQUAL "PS4" OR DG_TARGET_PS4)
   if((PS4_TOOLCHAIN AND EXISTS "${PS4_TOOLCHAIN}/include/orbis/VideoOut.h") OR
@@ -28,8 +32,9 @@ option(DG_VIDEO_PS4_ORBIS
        "Compile the OpenOrbis VideoOut/direct-memory bindings" ${_dg_video_ps4_orbis_default})
 set(DG_OPENORBIS_INCLUDE_DIR "" CACHE PATH
     "OpenOrbis include/ directory (contains orbis/VideoOut.h)")
-option(DG_VIDEO_ENABLE_FFMPEG
-       "Compile the FFmpeg software video decode hook" OFF)
+set(_dg_video_enable_ffmpeg_default ON)
+set(DG_VIDEO_ENABLE_FFMPEG ${_dg_video_enable_ffmpeg_default} CACHE BOOL
+    "Compile the FFmpeg software video decode hook when FFmpeg is found")
 set(DG_FFMPEG_INCLUDE_DIR "" CACHE PATH
     "FFmpeg include directory (contains libavcodec/avcodec.h)")
 set(DG_FFMPEG_LIBRARY_DIR "" CACHE PATH
@@ -107,29 +112,45 @@ if (DG_VIDEO_ENABLE_FFMPEG)
   find_path(DG_FFMPEG_AVCODEC_INCLUDE_DIR
     NAMES libavcodec/avcodec.h
     HINTS "${DG_FFMPEG_INCLUDE_DIR}")
+  set(_dg_ffmpeg_missing "")
   if (NOT DG_FFMPEG_AVCODEC_INCLUDE_DIR)
-    message(FATAL_ERROR
-      "DG_VIDEO_ENABLE_FFMPEG=ON requires -DDG_FFMPEG_INCLUDE_DIR=<FFmpeg include dir>")
+    list(APPEND _dg_ffmpeg_missing "libavcodec/avcodec.h")
   endif()
   foreach(_dg_fflib avformat avcodec swscale avutil)
     find_library(DG_FFMPEG_${_dg_fflib}_LIBRARY
       NAMES ${_dg_fflib}
       HINTS "${DG_FFMPEG_LIBRARY_DIR}")
     if (NOT DG_FFMPEG_${_dg_fflib}_LIBRARY)
-      message(FATAL_ERROR
-        "DG_VIDEO_ENABLE_FFMPEG=ON could not find ${_dg_fflib}; set -DDG_FFMPEG_LIBRARY_DIR=<FFmpeg lib dir>")
+      list(APPEND _dg_ffmpeg_missing "${_dg_fflib}")
     endif()
   endforeach()
-  target_compile_definitions(dg_video PRIVATE DG_VIDEO_ENABLE_FFMPEG=1)
-  target_include_directories(dg_video SYSTEM PRIVATE "${DG_FFMPEG_AVCODEC_INCLUDE_DIR}")
-  target_link_libraries(dg_video PRIVATE
-    "${DG_FFMPEG_avformat_LIBRARY}"
-    "${DG_FFMPEG_avcodec_LIBRARY}"
-    "${DG_FFMPEG_swscale_LIBRARY}"
-    "${DG_FFMPEG_avutil_LIBRARY}")
-  if (DG_FFMPEG_EXTRA_LINK_LIBRARIES)
-    separate_arguments(_dg_ffmpeg_extra NATIVE_COMMAND "${DG_FFMPEG_EXTRA_LINK_LIBRARIES}")
-    target_link_libraries(dg_video PRIVATE ${_dg_ffmpeg_extra})
+  set(_dg_video_ffmpeg_found OFF)
+  if (_dg_ffmpeg_missing)
+    if (DG_FFMPEG_INCLUDE_DIR OR DG_FFMPEG_LIBRARY_DIR)
+      message(FATAL_ERROR
+        "DG_VIDEO_ENABLE_FFMPEG could not find FFmpeg under the supplied "
+        "DG_FFMPEG_INCLUDE_DIR/DG_FFMPEG_LIBRARY_DIR (missing: ${_dg_ffmpeg_missing}); "
+        "point both at a complete FFmpeg development tree.")
+    endif()
+    message(STATUS
+      "dg_video: FFmpeg development files not found (missing: ${_dg_ffmpeg_missing}); "
+      "the FFmpeg software decode hook is not compiled. Install FFmpeg development "
+      "files or pass -DDG_FFMPEG_INCLUDE_DIR=... and -DDG_FFMPEG_LIBRARY_DIR=... to enable it.")
+  else()
+    set(_dg_video_ffmpeg_found ON)
   endif()
-  message(STATUS "dg_video: FFmpeg software decode hook enabled (${DG_FFMPEG_AVCODEC_INCLUDE_DIR})")
+  if (_dg_video_ffmpeg_found)
+    target_compile_definitions(dg_video PRIVATE DG_VIDEO_ENABLE_FFMPEG=1)
+    target_include_directories(dg_video SYSTEM PRIVATE "${DG_FFMPEG_AVCODEC_INCLUDE_DIR}")
+    target_link_libraries(dg_video PRIVATE
+      "${DG_FFMPEG_avformat_LIBRARY}"
+      "${DG_FFMPEG_avcodec_LIBRARY}"
+      "${DG_FFMPEG_swscale_LIBRARY}"
+      "${DG_FFMPEG_avutil_LIBRARY}")
+    if (DG_FFMPEG_EXTRA_LINK_LIBRARIES)
+      separate_arguments(_dg_ffmpeg_extra NATIVE_COMMAND "${DG_FFMPEG_EXTRA_LINK_LIBRARIES}")
+      target_link_libraries(dg_video PRIVATE ${_dg_ffmpeg_extra})
+    endif()
+    message(STATUS "dg_video: FFmpeg software decode hook enabled (${DG_FFMPEG_AVCODEC_INCLUDE_DIR})")
+  endif()
 endif()
