@@ -1,0 +1,145 @@
+{
+  "schema": "dgps4.ui_widget_layout/1",
+  "package": "/Game/Bacchus/Art/UI/GameMenu/WB_GameMenu_QuitDialogue",
+  "file": "Bacchus/Art/UI/GameMenu/WB_GameMenu_QuitDialogue.uasset",
+  "asset_name": "WB_GameMenu_QuitDialogue",
+  "counts": {
+    "exports": 6,
+    "widgets": 2,
+    "widgets_reachable": 2,
+    "slot_exports": 1,
+    "widget_slots": 1,
+    "texts": 0,
+    "animations": 0,
+    "asset_refs": 0,
+    "unresolved_refs": 0,
+    "issues": 0
+  },
+  "class_hierarchy": [
+    "WB_GameMenu_QuitDialogue_C",
+    "UserWidget",
+    "Widget",
+    "Visual",
+    "Object"
+  ],
+  "widget_blueprint": {
+    "class_export": "WB_GameMenu_QuitDialogue_C",
+    "class_export_index": 4,
+    "parent_class": "UserWidget",
+    "class_hierarchy": [
+      "WB_GameMenu_QuitDialogue_C",
+      "UserWidget",
+      "Widget",
+      "Visual",
+      "Object"
+    ],
+    "widget_tree_export": "WidgetTree",
+    "widget_tree_export_index": 5,
+    "root_widget_export": "Root",
+    "animation_names": [],
+    "dynamic_binding_objects": [],
+    "cooked_property_guids": {},
+    "default_class_object_export": "Default__WB_GameMenu_QuitDialogue_C",
+    "default_class_object_export_index": 2,
+    "defaults": {
+      "bHasScriptImplementedTick": false,
+      "bHasScriptImplementedPaint": false
+    },
+    "extra_properties": {
+      "bCanCallInitializedWithoutPlayerContext": true
+    }
+  },
+  "root_widget": "Root",
+  "widgets": [
+    {
+      "path": "Root",
+      "name": "Root",
+      "export_index": 0,
+      "class": "CanvasPanel",
+      "class_hierarchy": [
+        "CanvasPanel",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": null,
+      "depth": 0,
+      "reachable_from_root": true,
+      "slot": null,
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [
+        "Root/WB_MainGame_DialogueText"
+      ],
+      "children_count": 1
+    },
+    {
+      "path": "Root/WB_MainGame_DialogueText",
+      "name": "WB_MainGame_DialogueText",
+      "export_index": 3,
+      "class": "WB_MainGame_DialogueText_C",
+      "class_hierarchy": [
+        "WB_MainGame_DialogueText_C",
+        "BCS_DialogueTextWidget",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "CanvasPanelSlot_0",
+        "export_index": 1,
+        "class": "CanvasPanelSlot",
+        "order": 0,
+        "layout_data": {
+          "anchors": {
+            "min": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "max": {
+              "x": 1.0,
+              "y": 0.0
+            }
+          },
+          "offsets": {
+            "left": 0.0,
+            "top": 150.0,
+            "right": 0.0,
+            "bottom": 0.0
+          },
+          "alignment": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        "auto_size": false,
+        "z_order": 0
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [],
+      "children_count": 0
+    }
+  ],
+  "orphan_widget_paths": [],
+  "texts": [],
+  "animations": [],
+  "asset_refs": [],
+  "unresolved_refs": [],
+  "issues": [],
+  "screens": {
+    "primary": "game_menu",
+    "groups": [
+      "game_menu"
+    ]
+  }
+}
