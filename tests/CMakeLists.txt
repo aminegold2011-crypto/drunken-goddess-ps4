@@ -219,3 +219,25 @@ target_compile_definitions(dg_fam_integration_tests PRIVATE
 if(NOT DG_TARGET_PS4)
   add_test(NAME dg_fam_integration_tests COMMAND dg_fam_integration_tests)
 endif()
+
+# p16 agent-59 independent FAM edge/negative-control JSONL conformance harness.
+# Additive helper slice: reads the generated vector file, links the recovered
+# Fam runtime, and reports native-pass vs known-open divergences.
+if(TARGET dg_fam_runtime)
+  add_executable(dg_p16_agent59_fam_conformance
+    gameplay/p16_agent59/p16_agent59_fam_conformance.cpp
+  )
+  target_include_directories(dg_p16_agent59_fam_conformance PRIVATE
+    "${CMAKE_SOURCE_DIR}/src"
+  )
+  target_link_libraries(dg_p16_agent59_fam_conformance PRIVATE
+    dg_fam_runtime
+    dg_warnings
+  )
+  target_compile_features(dg_p16_agent59_fam_conformance PRIVATE cxx_std_17)
+  if(NOT DG_TARGET_PS4)
+    add_test(NAME gameplay.p16_agent59_fam_conformance
+      COMMAND dg_p16_agent59_fam_conformance
+        "${CMAKE_SOURCE_DIR}/analysis/gameplay/p16_agent59_fam_edge_vectors.json")
+  endif()
+endif()
