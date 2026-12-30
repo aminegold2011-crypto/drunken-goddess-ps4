@@ -1,0 +1,14 @@
+143/190 Test #138: gameplay.scoring_ui ..............................................***Failed    0.97 sec
+    FAIL C:/dgps4-a48/p93work/src_ef7b/tests/scoring_ui/test_scoring_ui.cpp:456: res.status_rows >= 6
+    FAIL C:/dgps4-a48/p93work/src_ef7b/tests/scoring_ui/test_scoring_ui.cpp:496: bound_hash == 0xC63C7FC25AED5837ULL (got 14440449046344901007 vs 14284432590838257719)
+    FAIL C:/dgps4-a48/p93work/src_ef7b/tests/scoring_ui/test_scoring_ui.cpp:942: !up.plan.play_rate_resolved
+[ RUN  ] game_over_growth_and_choice
+[ FAIL ] game_over_growth_and_choice (2 failed checks)
+[ RUN  ] board_score_bindings_and_count_steps
+[ FAIL ] board_score_bindings_and_count_steps (1 failed checks)
+Summary: 9/11 tests passed, 3 failed checks
+99% tests passed, 1 tests failed out of 190
+Label Time Summary:
+Total Test time (real) =  30.82 sec
+The following tests FAILED:
+	138 - gameplay.scoring_ui (Failed)
