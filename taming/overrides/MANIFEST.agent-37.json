@@ -1,0 +1,199 @@
+{
+  "agent": 37,
+  "task": "tam02",
+  "role": "helper",
+  "branch": "agent-37/help-tam02",
+  "status": "partial-pushed-in-progress",
+  "baseline": {
+    "export_run": "52768422933",
+    "source_dir": "C:\\taming\\scripts\\inner\\Assets\\Scripts\\Assembly-CSharp",
+    "recovered_dll": "Assembly-CSharp.dll",
+    "recovered_dll_sha256": "2B28D3016B0C2FDFA91C6BE8B4D6A93BD07C0222724F1FC929C0A7995C6C3F8D",
+    "working_baseline": "agent-36 newpass7",
+    "compile_harness": "C:\\taming\\tools\\compile_acs.py (Roslyn csc 10.0.405, -langversion:9.0 -unsafe+ -nostdlib+)",
+    "file_count": 388,
+    "ref_count": 168,
+    "errors": 17031,
+    "files_with_errors": 282
+  },
+  "harness": {
+    "unity_refs": "C:\\Unity6000\\Editor\\Data\\Managed (Unity 6000.0.85f1)",
+    "plugins": "C:\\taming\\scripts\\inner\\Assets\\Plugins",
+    "aux_assemblies": "C:\\taming\\export\\extracted\\taming\\AuxiliaryFiles\\GameAssemblies",
+    "extra_refs": "C:\\taming\\refs\\System.Runtime.CompilerServices.Unsafe.dll",
+    "slice_3_result": {
+      "errors": 16960,
+      "files_with_errors": 263,
+      "exit_code": 1,
+      "seconds": 5.8
+    }
+  },
+  "override_root": "taming/overrides/Assets/Scripts/Assembly-CSharp",
+  "overrides": [
+    {
+      "file": "VibrationAnimation.cs",
+      "baseline_errors": 2,
+      "after_errors": 0,
+      "confidence": "high",
+      "methods": ["Update-loop modulo/NullRef terminal", "Reset"],
+      "summary": "Replaced object-modulo artifact with int modulo; restored terminal NullReferenceException throw and cleaned Reset throw/IL markers."
+    },
+    {
+      "file": "LogoVoice.cs",
+      "baseline_errors": 2,
+      "after_errors": 0,
+      "confidence": "high",
+      "methods": ["Awake/PlayIntro coroutine", "Reset"],
+      "summary": "Restored delay WaitForSeconds(delay) and AudioClip load field use from IL; terminal NullRef -> throw; cleaned Reset."
+    },
+    {
+      "file": "LockerMiniGame/LockerOutOfOrderSign.cs",
+      "baseline_errors": 2,
+      "after_errors": 0,
+      "confidence": "high",
+      "methods": ["Refresh"],
+      "summary": "Restored int arithmetic lockerFoundDay - daysSinceArinArrived, obj < 0 test, xor/bool conjunction from IL."
+    },
+    {
+      "file": "Reception/Utils/PingPongLoop.cs",
+      "baseline_errors": 2,
+      "after_errors": 0,
+      "confidence": "high",
+      "methods": ["coroutine loop", "Reset", "IsRunning"],
+      "summary": "Restored terminal NullRef throw, Reset NotSupportedException, and IsRunning null check; removed IL markers."
+    },
+    {
+      "file": "Reception/UI/GuestInfoTable.cs",
+      "baseline_errors": 5,
+      "after_errors": 0,
+      "confidence": "high",
+      "methods": ["loop over rows"],
+      "summary": "Changed loop index local from object to int so indexing/addressing compiles as in IL."
+    },
+    {
+      "file": "MassageStateManager.cs",
+      "baseline_errors": 5,
+      "after_errors": 0,
+      "confidence": "high",
+      "methods": ["Awake"],
+      "summary": "Restored singleton init, new MassageState(), ApplyLateStart() sequence from IL; removed decompiler-injected broken access."
+    },
+    {
+      "file": "TMPro/Examples/ShaderPropAnimator.cs",
+      "baseline_errors": 2,
+      "after_errors": 0,
+      "confidence": "high",
+      "source": "stock TextMeshPro Examples & Extras.unitypackage, verified against recovered IL method-by-method",
+      "summary": "Restored stock example using m_Renderer.material."
+    },
+    {
+      "file": "TMPro/TMP_DigitValidator.cs",
+      "baseline_errors": 3,
+      "after_errors": 0,
+      "confidence": "high",
+      "source": "stock TextMeshPro Examples & Extras.unitypackage, verified against recovered IL",
+      "summary": "Restored stock TMP_TextValidator subclass character validation callback."
+    },
+    {
+      "file": "TMPro/Examples/TMP_ExampleScript_01.cs",
+      "baseline_errors": 3,
+      "after_errors": 0,
+      "confidence": "high",
+      "source": "stock TextMeshPro Examples & Extras.unitypackage, verified against recovered IL",
+      "summary": "Restored stock example script."
+    },
+    {
+      "file": "TMPro/Examples/TextMeshSpawner.cs",
+      "baseline_errors": 5,
+      "after_errors": 0,
+      "confidence": "high",
+      "source": "stock TextMeshPro Examples & Extras.unitypackage, verified against recovered IL",
+      "summary": "Restored stock TextMeshSpawner example."
+    },
+    {
+      "file": "TMPro/Examples/TMPro_InstructionOverlay.cs",
+      "baseline_errors": 4,
+      "after_errors": 0,
+      "confidence": "high",
+      "source": "stock TextMeshPro Examples & Extras.unitypackage, verified against recovered IL",
+      "summary": "Restored stock TMPro_InstructionOverlay example."
+    },
+    {
+      "file": "TargetGroupFader.cs",
+      "baseline_errors": 2,
+      "after_errors": 0,
+      "confidence": "high",
+      "methods": ["terminal NullRef guards", "Reset"],
+      "summary": "Replaced NullRef terminal blocks with throw; Reset -> NotSupportedException; removed IL comments/using."
+    },
+    {
+      "file": "PointerOver.cs",
+      "baseline_errors": 6,
+      "after_errors": 0,
+      "confidence": "medium-high (hoverScale xref only ctor default 1.2f; struct multiplication reconstructed from IL)",
+      "methods": ["Start", "OnPointerEnter", "OnPointerExit", "OnDisable"],
+      "summary": "Restored originalScale = transform.localScale; interactable via Selectable property; hover scales localScale = originalScale * hoverScale; restore on exit/disable."
+    },
+    {
+      "file": "PointerOver2.cs",
+      "baseline_errors": 5,
+      "after_errors": 0,
+      "confidence": "medium-high (same pattern as PointerOver.cs)",
+      "methods": ["Start", "OnPointerEnter", "OnPointerExit", "OnDisable"],
+      "summary": "Restored originalScale/localScale hover-scale logic and Selectable.interactable check."
+    },
+    {
+      "file": "PointerOver4.cs",
+      "baseline_errors": 6,
+      "after_errors": 0,
+      "confidence": "medium-high (same pattern as PointerOver.cs)",
+      "methods": ["Start", "OnPointerEnter", "OnPointerExit", "OnDisable"],
+      "summary": "Restored originalScale/localScale hover-scale logic and Selectable.interactable check."
+    },
+    {
+      "file": "LockerMiniGame/LockerTexts.cs",
+      "baseline_errors": 4,
+      "after_errors": 0,
+      "confidence": "high",
+      "methods": ["Language", "EnsureLoaded", "Get"],
+      "summary": "Restored PlayerPrefs 'Language' read, list/table counts, TryGetValue fallback, language column bounds with EnglishColumn fallback, newline unescape."
+    },
+    {
+      "file": "Reception/Controllers/OngoingCommandRunner.cs",
+      "baseline_errors": 3,
+      "after_errors": 0,
+      "confidence": "high",
+      "methods": ["MoveNext", "Reset", "IsRunning", "StartOngoing", "Stop"],
+      "summary": "Replaced indirect call with onTick(); Reset -> NotSupportedException; IsRunning/Start/Stop coroutine null checks restored from IL."
+    },
+    {
+      "file": "MSGInfoController.cs",
+      "baseline_errors": 5,
+      "after_errors": 0,
+      "confidence": "medium-high (enum switch lowering reconstructed; anchoredPosition uses fixedPosition; direction param unused in recovered IL)",
+      "methods": ["Awake", "Show", "Hide", "GetInfoFor", "SetActiveInfo"],
+      "summary": "Restored fixedPosition (355,-137), pose-kind switch including head_ special case, Spine animation key 'info/'+actionKey, LocalizedText SetKey('action_'+actionKey,''), active info toggling."
+    },
+    {
+      "file": "LockerMiniGame/FitOneLine.cs",
+      "baseline_errors": 5,
+      "after_errors": 0,
+      "confidence": "high",
+      "methods": ["Add", "LateUpdate"],
+      "summary": "Restored text width fitting: cache text/font/width with epsilon early-out, resizeTextForBestFit base size, preferredWidth ratio floor and minSize clamp."
+    }
+  ],
+  "unresolved_claimed": [
+    "LanguageSettings.cs",
+    "ProfileManager.cs",
+    "WRMY/Legal/TitleLanguageSelector.cs",
+    "LockerMiniGame/LockerUiFx.cs",
+    "Reception/UI/ExpFullPulse.cs",
+    "RoundedSprite.cs",
+    "GambleRoulette.cs"
+  ],
+  "scope_exclusions": [
+    "PointerOver3.cs (not in agent-37 claim slice)",
+    "LanguageManager.cs (owned by another helper per chat)"
+  ]
+}
