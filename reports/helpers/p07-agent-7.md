@@ -74,9 +74,11 @@ Intoxication 15". `ApplyLevelRow` also clamps `TrickCount` to `[0,5]`,
 `0x144e05f0a`) and stores it directly into both `state+0x248` (max LP) and
 `state+0x244` (current LP) with no base or offset (`0x144e05f04`, `0x144e05f0d`).
 Because `ClearRunInit` applies row 1, a fresh run starts at `LP=0`, `maxLP=0`.
-`SetLP` `0x144e12ae0` clamps `value` to `[0, maxLP]`; `AddLPThunk` saturates
-`s32(lp)+s32(delta)` before `SetLP`; `ResetLPThunk` sets LP to `maxLP`;
-`DecreaseLPThunk` subtracts 1 and clears byte `+0x199`. Static blocker resolved;
+`SetLP` `0x144e12ae0` clamps `value` to `[0, maxLP]`; `AddLPThunk` computes
+`s32(s32(lp)+s32(delta))`, i.e. wrapping int32 addition before `SetLP` (vector
+`lp.add_int32_wrap`: `2147483640+100` wraps negative and clamps to `0`);
+`ResetLPThunk` sets LP to `maxLP`; `DecreaseLPThunk` subtracts 1 (wrapping) and
+clears byte `+0x199`. Static blocker resolved;
 runtime fresh-save LP capture remains a confirmation (agent-24 GVAS saves omit
 default zero LP).
 
@@ -109,7 +111,7 @@ modifier block; Hard uses `rule+0x40` inline `BCS_DifficultyModifiers` and reads
 float32 `+0x44` (`rule+0x84`), replacing non-finite/negative with `1.0f`;
 `raw=max(0,s32[+0x250])`; result `= clamp(floor(double(raw)*double(mult)),0,
 INT_MAX)`. Shipped Hard omits `XPMultiplier`, so ctor default `1.0f` applies
-(verified also in default block `0x14874f600`, seven `1.0f` at `+0x30..+0x48`).
+(verified also in default block `0x14874f600`, seven `1.0f` at `+0x30..+0x4b`, including the `+0x44` multiplier field).
 `GetMaxPlayerLevel` `0x144e0b670`: table null -> 20, else row count clamped >=1,
 then `MaxPlayerLevelOverride>=1` caps. `CalcLevelForXP` `0x144e07fb0` sums per-row
 XP (`XPToThisLevelHard` iff difficulty==1 and value>=0, else `XPToThisLevel`) and
@@ -126,8 +128,8 @@ The probe re-verifies all 20 shipped rows by SHA-256
   run alcohol != 0 and dirty==0); `raw=min(INT_MAX, s64(raw)+delta)`; emits
   `+0x158{effective}`; level-up applies row, carries LP via
   `max(0,min(newMaxLP, oldLP+max(0,newMaxLP-oldMaxLP)))`, emits `+0xc0` on change
-  and `+0x148{old,new}`, calls `MakeLevelUpParamDiff` `0x144e03bf0` only when an
-  old row exists; final `+0xb0{1}` iff dirty==0. Live TotalXP=26 stays level 1
+  and `+0x148{old,new}`, calls param-diff helper `0x144e03bf0` only when both the
+  old and new level rows exist; final `+0xb0{1}` iff dirty==0. Live TotalXP=26 stays level 1
   (Normal boundary 30) and 30 XP -> level 2 (row 2: AlcoholMax 16, HandLimit 3).
 * `ClearRunInit` `0x144e08ae0` emits `[+0xb0,1], [+0x178], [+0xb0,0], [+0xa0,0,15]`
   for the default state and sets coins=100, base alcohol=15, player level=1,
@@ -138,8 +140,8 @@ The probe re-verifies all 20 shipped rows by SHA-256
   when old>0 && new==0 (both require the message service); dirty `+0xb0{1}` once.
   `AddCoinWrapper` `0x144d1b310` saturates `s64(coins)+signext(delta)` to int32
   then tail-calls `SetCoinWrapper(notify=true)`.
-* `SetRunAlcoholConsumed`/`AddRunAlcoholConsumed` `0x144e05ae0`: delta<=0 no-op;
-  saturating int32 add; dirty event once.
+* `AddRunAlcoholConsumed` `0x144e05ae0`: delta<=0 no-op; saturating int32 add;
+  dirty event once.
 
 ### 7. Unresolved items / explicit blockers (in `unresolved_or_notes`, 18 entries)
 
@@ -147,15 +149,15 @@ The probe re-verifies all 20 shipped rows by SHA-256
    opaque helper `0x144e0e090` not modeled beyond the dispatch head
    (`mode==1` delegates to `SetupChallenge`; `+0x418/+0x419` abort; active run
    clears `+0x1b0/+0x1b6/+0x1b8/+0x1c8`). Next probe: full disassembly/dataflow.
-2. `PrepNormalContinuation` `0x144e0e300` + callees `0x144e0e13420`/`0x144e0de70`
+2. `PrepNormalContinuation` `0x144e0e300` + callees `0x144e13420`/`0x144e0de70`
    modeled only at call boundary (`mode1_prep_ok`).
 3. `SetupChallenge` opaque helpers `0x144e04bc0(save+0x280, 0x100-zero)` and
    `0x144e09d30(this)` side effects; sensitivity vector for dirty flag included.
 4. `ClearRunInit` virtual cleanup `[vtable+0x170]`, `0x144d49b10 -> 0x144dee0d0`,
    `0x144e0b870` soul object and array resets modeled only as invocation markers
    plus confirmed scalar fields.
-5. `MakeLevelUpParamDiff` returned TArray content opaque (agent-56's later slice
-   covers the 4-descriptor builder `0x144e03c10`).
+5. Param-diff helper `0x144e03bf0` returned TArray content opaque (agent-56's
+   later slice covers the 4-descriptor builder `0x144e03c10`).
 6. Coin notification message payload objects at `0x14793cbd8`/`0x14793cbf0` not
    decoded (only call condition/argument modeled).
 7. `BCS_SaveGame.Difficulty` GVAS writer not located (`B_DIFFICULTY_SAVE`);
