@@ -1,5 +1,6 @@
 // Wave-5 real UI flow runtime (task p18). See ui_flow_runtime.h.
 #include "ui/flow/ui_flow_runtime.h"
+#include "ui/flow/ui_title_state_agent12.h"
 
 #include <algorithm>
 #include <cctype>
@@ -93,6 +94,24 @@ std::string focus_with_descendant_fallback(ScreenRuntime& rt, const std::string&
         }
     }
     return {};
+}
+
+// Re-applies the recovered WB_Title state projection (has_save ->
+// Button_Continue enabled; challenge_unlocked/challenge_new -> Button_Challenge
+// + ChallengeNewBadge visibility) to every mounted layer after a state change.
+void apply_title_state_to_layers_agent12(UiFlowRuntime& flow)
+{
+    const auto lookup = [&flow](const std::string& name) {
+        const auto& states = flow.states();
+        const auto it = states.find(name);
+        return it == states.end() ? StateValue::make_null() : it->second;
+    };
+    const agent12::TitleStateSnapshot snapshot = agent12::read_title_state(lookup);
+    for (int i = 0; i < flow.stack_size(); ++i) {
+        if (ScreenRuntime* rt = flow.layer(i)) {
+            agent12::apply_title_state(*rt, snapshot);
+        }
+    }
 }
 
 // ---------------------------------------------------------------------------
@@ -713,6 +732,13 @@ bool UiFlowRuntime::mount_layer(const std::string& screen_or_asset, Layer* out,
     for (const auto& kv : state_) {
         runtime->set_state(kv.first, kv.second);
     }
+    {
+        const auto lookup = [this](const std::string& name) {
+            const auto it = state_.find(name);
+            return it == state_.end() ? StateValue::make_null() : it->second;
+        };
+        agent12::apply_title_state(*runtime, agent12::read_title_state(lookup));
+    }
 
     Layer layer;
     layer.screen_id = screen_id;
@@ -779,6 +805,7 @@ void UiFlowRuntime::set_state(const std::string& name, const StateValue& value)
             l.runtime->set_state(name, value);
         }
     }
+    apply_title_state_to_layers_agent12(*this);
 }
 
 void UiFlowRuntime::set_state_json(const std::string& name, const JsonValue& value)
@@ -813,6 +840,7 @@ void UiFlowRuntime::clear_state(const std::string& name)
             l.runtime->set_state(name, reset);
         }
     }
+    apply_title_state_to_layers_agent12(*this);
 }
 
 bool UiFlowRuntime::eval_guard(const std::string& expr, std::string* error) const
@@ -1886,6 +1914,9 @@ FlowDispatchResult UiFlowRuntime::dispatch(const std::string& event, const std::
                 result.reason = "action_failed";
             }
         }
+        // Re-apply WB_Title state rules after accepted actions (e.g.
+        // flow_09.yes clear_state has_save/has_challenge_save then pop).
+        apply_title_state_to_layers_agent12(*this);
         result.stack_after = stack_screens();
         dispatch_log_.push_back(result);
         return result;

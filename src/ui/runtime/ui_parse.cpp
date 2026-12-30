@@ -439,6 +439,33 @@ void parse_brush_state_map(const JsonValue& style, Brush* normal, Brush* hovered
     }
 }
 
+bool parse_button_disabled_foreground(const JsonValue& style, Color* out)
+{
+    if (!out || !style.is_object()) {
+        return false;
+    }
+    const JsonValue* value = style.find("DisabledForeground");
+    if (value == nullptr) {
+        return false;
+    }
+    if (value->is_object()) {
+        const JsonValue* rule = value->find("ColorUseRule");
+        if (rule != nullptr && rule->is_string()) {
+            // Only an explicitly specified color overrides the label color;
+            // UseColor_Foreground means "inherit the foreground", not FF00FF.
+            if (enum_suffix(rule->string_value) != "UseColor_Specified") {
+                return false;
+            }
+        }
+    }
+    Color color;
+    if (!parse_color_value(*value, &color)) {
+        return false;
+    }
+    *out = color;
+    return true;
+}
+
 void parse_ftext_object(const JsonValue& value, TextSpec* spec)
 {
     if (!spec || !value.is_object()) {

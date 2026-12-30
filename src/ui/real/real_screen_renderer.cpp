@@ -157,7 +157,7 @@ public:
         if (!runtime_.ready() || white_ == kInvalidTexture) {
             return;
         }
-        draw_subtree(0, nullptr, false, Affine2D{});
+        draw_subtree(0, nullptr, false, false, Affine2D{});
         std::sort(stats_->unresolved_resources.begin(), stats_->unresolved_resources.end());
         std::sort(stats_->video_brush_resources.begin(), stats_->video_brush_resources.end());
         std::sort(stats_->material_brush_resources.begin(), stats_->material_brush_resources.end());
@@ -522,7 +522,8 @@ private:
 
     void draw_text_block(int idx, const WidgetNode& node, const UIRect& design_rect,
                          const UIRect& clip_screen, const Affine2D& xf,
-                         const WidgetNode* button_ctx, bool button_active)
+                         const WidgetNode* button_ctx, bool button_active,
+                         bool button_disabled)
     {
         (void)idx;
         // UMG's class-default TextBlock placeholder ("Text Block", key
@@ -553,7 +554,11 @@ private:
 
         Color color = node.text.has_color ? node.text.color : Color{1.0f, 1.0f, 1.0f, 1.0f};
         if (button_ctx != nullptr) {
-            if (button_active && button_ctx->has_text_nav_color) {
+            if (button_disabled && button_ctx->has_text_disabled_color) {
+                // FButtonStyle::DisabledForeground (explicit UseColor_Specified
+                // colors only; the magenta template placeholder is ignored).
+                color = button_ctx->text_disabled_color;
+            } else if (button_active && button_ctx->has_text_nav_color) {
                 color = button_ctx->text_nav_color;
             } else if (!node.text.has_color && button_ctx->has_text_default_color) {
                 color = button_ctx->text_default_color;
@@ -670,8 +675,15 @@ private:
             break;
         case WidgetKind::Button: {
             const Brush* chosen = &node.brush;
-            const bool active = runtime_.focused() == idx || runtime_.hovered() == idx;
-            if (runtime_.pressed() == idx && brush_defined(node.brush_pressed)) {
+            const bool disabled = !runtime_.node_enabled(idx);
+            const bool active =
+                !disabled && (runtime_.focused() == idx || runtime_.hovered() == idx);
+            if (disabled) {
+                // Disabled buttons never show hover/pressed/focus styling.
+                if (brush_defined(node.brush_disabled)) {
+                    chosen = &node.brush_disabled;
+                }
+            } else if (runtime_.pressed() == idx && brush_defined(node.brush_pressed)) {
                 chosen = &node.brush_pressed;
             } else if (active && brush_defined(node.brush_hovered)) {
                 chosen = &node.brush_hovered;
@@ -758,7 +770,7 @@ private:
     }
 
     void draw_subtree(int idx, const WidgetNode* button_ctx, bool button_active,
-                      const Affine2D& parent_xf)
+                      bool button_disabled, const Affine2D& parent_xf)
     {
         if (!runtime_.is_drawn(idx)) {
             return;
@@ -775,17 +787,23 @@ private:
 
         const WidgetNode* child_button_ctx = button_ctx;
         bool child_button_active = button_active;
+        bool child_button_disabled = button_disabled;
         if (node.kind == WidgetKind::Button) {
-            const bool active =
-                runtime_.focused() == idx || runtime_.hovered() == idx || runtime_.pressed() == idx;
-            if (active || node.has_text_default_color || node.has_text_nav_color) {
+            const bool disabled = !runtime_.node_enabled(idx);
+            const bool active = !disabled && (runtime_.focused() == idx ||
+                                              runtime_.hovered() == idx ||
+                                              runtime_.pressed() == idx);
+            if (active || disabled || node.has_text_default_color || node.has_text_nav_color ||
+                node.has_text_disabled_color) {
                 child_button_ctx = &node;
                 child_button_active = active;
+                child_button_disabled = disabled;
             }
         }
 
         if (node.kind == WidgetKind::TextBlock) {
-            draw_text_block(idx, node, rect, clip_screen, xf, button_ctx, button_active);
+            draw_text_block(idx, node, rect, clip_screen, xf, button_ctx, button_active,
+                            button_disabled);
         } else {
             draw_self(idx, node, rect, clip_screen, xf);
         }
@@ -807,12 +825,13 @@ private:
                        runtime_.model().nodes[static_cast<std::size_t>(b)].slot.z_order;
             });
             for (int c : ordered) {
-                draw_subtree(c, child_button_ctx, child_button_active, xf);
+                draw_subtree(c, child_button_ctx, child_button_active, child_button_disabled, xf);
             }
         } else {
             for (int c : node.children) {
                 if (runtime_.is_drawn(c)) {
-                    draw_subtree(c, child_button_ctx, child_button_active, xf);
+                    draw_subtree(c, child_button_ctx, child_button_active, child_button_disabled,
+                                 xf);
                 }
             }
         }
