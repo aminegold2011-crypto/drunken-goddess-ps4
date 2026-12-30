@@ -2,7 +2,7 @@
   "task": "tam02",
   "agent": "agent-24",
   "role": "helper",
-  "slice": "Reception UI/debug/sequence/controllers scripts (10 files)",
+  "slice": "Reception UI/debug/sequence/controllers scripts + raw-marker cleanup (LanguageSetting, LanguageDefault, TMP_PhoneNumberValidator)",
   "branch": "agent-24/help-tam02",
   "baseline": {
     "description": "NEW IL-recovery export (Cpp2IL + ILSpy 11.3) from GitHub Actions run 52768422933; IL evidence from ilspycmd -il on recovered Assembly-CSharp.dll",
@@ -82,8 +82,8 @@
     {
       "path": "Assets/Scripts/Assembly-CSharp/Reception/Utils/ReceptionSfxManager.cs",
       "action": "replace",
-      "bytes": 12891,
-      "sha256": "081dde87e1c69265ad351c058db174d8b29c6dddfe9022fedc13f072a170e79b",
+      "bytes": 12293,
+      "sha256": "09bdc40307ef3fe6e05e58e70f532f4aeedb58840956196d5ea58196152584fa",
       "source_basis": "Recovered IL Reception.Utils.ReceptionSfxManager: fixed Awake loops, SyncLoop clip assignment (set_clip missing in IL notes), coroutine MoveNext state machine, bool condition boxing in PlayOrderMurmurWithReaction/PlayClothesOnOff; PlayMyDick body (PlayOne(myDickSfx)) inferred from identical sibling one-shot methods because IL block has invalid jump target (documented).",
       "raw_baseline": {
         "errors": 11,
@@ -123,20 +123,76 @@
         "errors": 0,
         "markers": 0
       }
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/LanguageSetting.cs",
+      "action": "replace",
+      "bytes": 205,
+      "sha256": "5d3cd6b09838e64de8814ab7e2d6972d20b63e2edc69deb8a7633b5c9fb27e41",
+      "source_basis": "Recovered old-generation clean script (C:\\taming\\old_scripts ... LanguageSetting.cs, run 52746669712) cross-checked against recovered IL LanguageSetting.Start: if (!PlayerPrefs.HasKey(\"Language\")) { PlayerPrefs.SetInt(\"Language\", 1); PlayerPrefs.Save(); }; unmanaged-memory-load marker was a dead metadata-init artifact, no behavioural branch lost.",
+      "raw_baseline": {
+        "errors": 0,
+        "markers": 1
+      },
+      "after": {
+        "errors": 0,
+        "markers": 0
+      }
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/LanguageDefault.cs",
+      "action": "replace",
+      "bytes": 467,
+      "sha256": "01c3f4e9c3b4e74b064cbbed4654530dd516c52094b636bbfcc5115f7640c83a",
+      "source_basis": "Recovered IL LanguageDefault.Ensure: if PlayerPrefs.HasKey(\"Language\") { int num = PlayerPrefs.GetInt(\"Language\", 0); if (num <= 4) return; } PlayerPrefs.SetInt(\"Language\", 0); PlayerPrefs.Save(); constants Key=\"Language\", Default=0, Count=5 confirmed in IL fields; dead metadata-init marker removed.",
+      "raw_baseline": {
+        "errors": 0,
+        "markers": 1
+      },
+      "after": {
+        "errors": 0,
+        "markers": 0
+      }
+    },
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/TMPro/TMP_PhoneNumberValidator.cs",
+      "action": "replace",
+      "bytes": 3518,
+      "sha256": "f54a5bb973001bc40879ed330e0744c004b72f279acc8f309f751d0ba28eb983",
+      "source_basis": "Stock TextMesh Pro example script restored verbatim from official com.unity.textmeshpro-3.2.0-pre.15.tgz (Package Resources/TMP Examples & Extras.unitypackage, guid 83680ab1a69f4102ac67d1459fe76e1f), matching recovered method signature, [Serializable] TMP_InputValidator, Debug.Log(\"Trying to validate...\") and phone-format logic; same TMP-example restoration method accepted for agent-28 files.",
+      "raw_baseline": {
+        "errors": 0,
+        "markers": 3
+      },
+      "after": {
+        "errors": 0,
+        "markers": 0
+      }
     }
   ],
   "verification": {
-    "method": "Roslyn csc (.NET SDK 10.0.405) compile of full 388-file Assembly-CSharp tree with owner overrides + CreateAssetMenuAttribute shim; slice files overlaid on baseline tree; 0 new/raised diagnostics in other files",
-    "baseline_errors": 17286,
-    "baseline_files_with_errors": 266,
-    "after_errors": 17213,
-    "after_files_with_errors": 259,
-    "delta_errors": -73,
-    "no_new_errors_other_files": true,
-    "unity_editor_compile": "PENDING (Unity 6000.0.85f1 editor not available on this VM; owner/CI to run Unity import)",
+    "method": "Roslyn csc (.NET SDK 10.0.405) full 388-file tree via owner taming/tam02/compile_real.py against 240 Unity 6000.0.85f1/recovered refs + real System.Runtime.CompilerServices.Unsafe.dll; baseline = owner FINAL 39551715 raw388 + owner overrides + wip_partial (C:\\taming\\verify24, reproduced independently in verify24_verification.json); after = same tree + our 3 new overrides (C:\\taming\\verify24b_compile.json).",
+    "baseline_errors": 13936,
+    "baseline_files_with_errors": 139,
+    "baseline_files_zero_error": 249,
+    "baseline_files_zero_error_zero_markers": 226,
+    "baseline_total_markers": 27540,
+    "after_errors": 13936,
+    "after_files_with_errors": 139,
+    "after_files_zero_error": 249,
+    "after_files_zero_error_zero_markers": 229,
+    "after_total_markers": 27535,
+    "delta_errors": 0,
+    "delta_markers": -5,
+    "no_new_or_changed_diagnostics_other_files": true,
+    "first_7_overrides_in_owner_final": true,
+    "unity_editor_compile": "PENDING (Unity 6000.0.85f1 editor not available on this VM; owner/CI to run Unity import). Roslyn compile is the accepted evidence.",
     "evidence": "taming/tam02/agent-24/verification.json"
   },
   "resolved": [
+    "LanguageDefault.cs",
+    "LanguageSetting.cs",
+    "TMPro/TMP_PhoneNumberValidator.cs",
     "Reception/Controllers/ReceptionDebugInitializer.cs",
     "Reception/Controllers/TurnManager.cs",
     "Reception/UI/GuestInfoRow.cs",
@@ -146,8 +202,65 @@
     "Reception/Utils/TurnManagerDebugUI.cs"
   ],
   "unresolved": [
-    "Reception/Data/GameState.cs",
-    "Reception/Controllers/ReceptionInitializer.cs",
-    "PlayerManager.cs"
+    {
+      "path": "PCManager.cs",
+      "errors": 0,
+      "markers": 2,
+      "blocker": "Recovered IL UpdateIcons contains 'Method not found @1804EC260' in the DataManager.IsDemo branch (bool result local never stored). No native GameAssembly.dll/global-metadata in artifacts to resolve call target; left raw rather than inventing unlock flag."
+    },
+    {
+      "path": "Reception/UI/FirstVisitGuideUI.cs",
+      "errors": 0,
+      "markers": 6,
+      "blocker": "Recovered IL Start/Update/Close each contain 'Method not found @180482B60' guarded by PlayerActionSequencer.Instance != null; exact target/argument not recoverable from managed DLL alone. Plausibly SetBusy(true/false) but not fabricated."
+    },
+    {
+      "path": "Reception/Data/TouchPermissionTable.cs",
+      "errors": 0,
+      "markers": 5,
+      "blocker": "Cpp2IL lost unmanaged jump table [v16 @ r8_v1+45260C+(tier-1)*4] and indirect jump; 6-tier TouchPermission matrix unrecoverable without native binary/runtime capture. Not invented."
+    },
+    {
+      "path": "Reception/Data/TouchEffectTable.cs",
+      "errors": 0,
+      "markers": 8,
+      "blocker": "Cpp2IL lost unmanaged jump tables at +4524A4 (Get, cat*4) and +452524 (OrgasmSuccess, cat*4); exact TouchEffect constants unrecoverable without native binary/runtime capture. Not invented."
+    },
+    {
+      "path": "Reception/Data/TouchPoseTable.cs",
+      "errors": 0,
+      "markers": 17,
+      "blocker": "Cpp2IL lost string-switch hash dispatch (@180552BE0 x5), constructor helper (@1803F2F90) and several object constructions (result=null placeholders) across the per-pose touch table; mangled table entries cannot be trusted without native binary/runtime capture."
+    },
+    {
+      "path": "Reception/UI/StatusHeartsUI.cs",
+      "errors": 0,
+      "markers": 40,
+      "blocker": "Cpp2IL emitted 40 markers: unmanaged metadata loads [1829A697D..81], unresolved calls @1803EDE40, il2cpp_value_box unknowns and IL type mismatches in Update and lambdas; owner report also flags standalone-dependency caveat. Left raw."
+    }
+  ],
+  "owner_final_baseline": {
+    "branch": "agent-59/tam02",
+    "commit": "39551715bed737a42d06e4d385fa250ab33c1438",
+    "note": "Owner FINAL branch extracted to C:\\taming\\owner and verified independently; our first 7 overrides are already present hash-identical in it. New 3 overrides apply cleanly on top of it."
+  },
+  "covered_elsewhere_in_owner_final": [
+    {
+      "path": "Reception/Controllers/ReceptionInitializer.cs",
+      "note": "Owner FINAL 39551715 has clean override (also on tam02/27); resolved by another helper."
+    },
+    {
+      "path": "PlayerManager.cs",
+      "note": "Owner FINAL 39551715 has clean override (also on tam02/46); resolved by another helper."
+    },
+    {
+      "path": "Reception/Data/GameState.cs",
+      "note": "STILL unresolved_unmodified (17 errors/55 markers) in owner FINAL 39551715, but clean 0-marker override exists on tam02/46 @3edc924 (sha256 to be merged by owner). Flagged to owner."
+    }
+  ],
+  "review_findings": [
+    "Independent run of owner verify_overrides.py on FINAL 39551715 reproduces compile counts exactly (13,936 errors/139 files/249 zero-error/226 clean) but returns pass=false with 7 sha256 mismatches vs evidence/manifest.json: MassageState.cs, Reception/UI/ChoiceUI.cs, Reception/UI/SystemLogEntry.cs, Reception/Utils/Sequence.cs, SleepCutActionTable.cs, TMPro/TMP_TextEventHandler.cs, WRMY/Lobby/BlockedSpotLink.cs (manifest hashes stale after in-place edits; 0 status/count errors).",
+    "Owner FINAL 39551715 does not include agent-23 @4bd6aafe clean overrides for 11 raw_zero_error_with_markers files (LockerMiniGame/SkillPathSet.cs, Reception/Controllers/DanaBikuBlink.cs, PoseOutfitMapper.cs, SfxManager.cs, Reception/Data/CommandDefinition.cs, MenuDefinition.cs, TMPro/Examples/SimpleScript.cs, WRMY/GameVersion.cs, WRMY/Lobby/ChatStageCast.cs, ChatStageSettings.cs, ChatState.cs).",
+    "Owner FINAL 39551715 does not include agent-46 @3edc924 clean Reception/Data/GameState.cs."
   ]
 }

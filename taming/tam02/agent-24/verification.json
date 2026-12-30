@@ -1,62 +1,129 @@
 {
   "agent": "agent-24",
   "task": "tam02",
-  "compiler": "dotnet SDK 10.0.405 Roslyn csc.dll",
+  "status": "helper_delivery_partial",
+  "compiler": "dotnet SDK 10.0.405 Roslyn csc.dll; owner harness taming/tam02/compile_real.py; 388 sources, 240 refs (real Unsafe 19256 B)",
   "baseline": {
-    "errors": 17286,
-    "files_with_errors": 266,
-    "files_zero_error": 122,
-    "files_zero_error_zero_markers": 94
+    "description": "owner FINAL agent-59/tam02 39551715 raw388 + owner overrides + wip_partial (C:\\taming\\verify24)",
+    "errors": 13936,
+    "files_with_errors": 139,
+    "files_zero_error": 249,
+    "files_zero_error_zero_markers": 226,
+    "total_markers": 27540
   },
   "after": {
-    "errors": 17213,
-    "files_with_errors": 259,
-    "files_zero_error": 129,
-    "files_zero_error_zero_markers": 101
+    "description": "owner FINAL tree + agent-24 3 new overrides (C:\\taming\\verify24b)",
+    "errors": 13936,
+    "files_with_errors": 139,
+    "files_zero_error": 249,
+    "files_zero_error_zero_markers": 229,
+    "total_markers": 27535
   },
+  "delta": {
+    "errors": 0,
+    "files_with_errors": 0,
+    "files_zero_error": 0,
+    "files_zero_error_zero_markers": 3,
+    "total_markers": -5
+  },
+  "other_file_diagnostics_changed": [],
   "per_file": {
     "Reception/Controllers/ReceptionDebugInitializer.cs": {
       "raw_errors": 15,
       "raw_markers": 31,
       "new_errors": 0,
-      "new_markers": 0
+      "new_markers": 0,
+      "sha256": "e2810eb13c10489997eced20720c2c5183d0f68b59942eadde31c48a76500502",
+      "owner_final_tree_errors": 0,
+      "owner_final_tree_markers": 0
     },
     "Reception/Controllers/TurnManager.cs": {
       "raw_errors": 10,
       "raw_markers": 101,
       "new_errors": 0,
-      "new_markers": 0
+      "new_markers": 0,
+      "sha256": "316427279d71db29c4d50dad61d6efde4660241c0a549ef7ed3ace48a850c1f7",
+      "owner_final_tree_errors": 0,
+      "owner_final_tree_markers": 0
     },
     "Reception/UI/GuestInfoRow.cs": {
       "raw_errors": 14,
       "raw_markers": 53,
       "new_errors": 0,
-      "new_markers": 0
+      "new_markers": 0,
+      "sha256": "aeffcf3573f1c8050b4f65ebbd3cbc7c49dfbb1a43e3ac9d48c5a156cd4d3a4d",
+      "owner_final_tree_errors": 0,
+      "owner_final_tree_markers": 0
     },
     "Reception/UI/TopInfoUI.cs": {
       "raw_errors": 13,
       "raw_markers": 40,
       "new_errors": 0,
-      "new_markers": 0
+      "new_markers": 0,
+      "sha256": "c418c3f596c8eff4c4e2a1615779bb8b30faca8e81b442a82c87102d2418fcfb",
+      "owner_final_tree_errors": 0,
+      "owner_final_tree_markers": 0
     },
     "Reception/Utils/ReceptionSfxManager.cs": {
       "raw_errors": 11,
       "raw_markers": 21,
       "new_errors": 0,
-      "new_markers": 0
+      "new_markers": 0,
+      "sha256": "081dde87e1c69265ad351c058db174d8b29c6dddfe9022fedc13f072a170e79b",
+      "owner_final_tree_errors": 0,
+      "owner_final_tree_markers": 0
     },
     "Reception/Utils/SequenceDemo.cs": {
       "raw_errors": 2,
       "raw_markers": 14,
       "new_errors": 0,
-      "new_markers": 0
+      "new_markers": 0,
+      "sha256": "b1541f6c8d177d47b8f8e917fdb927c6a9a20500c629b2fa5af80b71786af43c",
+      "owner_final_tree_errors": 0,
+      "owner_final_tree_markers": 0
     },
     "Reception/Utils/TurnManagerDebugUI.cs": {
       "raw_errors": 8,
       "raw_markers": 27,
       "new_errors": 0,
-      "new_markers": 0
+      "new_markers": 0,
+      "sha256": "8ac75a5af6d1840295466ee25ddba56245719cc529d279f09b59a41d43aa2aaa",
+      "owner_final_tree_errors": 0,
+      "owner_final_tree_markers": 0
+    },
+    "LanguageSetting.cs": {
+      "raw_errors": 0,
+      "raw_markers": 1,
+      "new_errors": 0,
+      "new_markers": 0,
+      "sha256": "5d3cd6b09838e64de8814ab7e2d6972d20b63e2edc69deb8a7633b5c9fb27e41",
+      "owner_final_tree_errors": 0,
+      "owner_final_tree_markers": 1
+    },
+    "LanguageDefault.cs": {
+      "raw_errors": 0,
+      "raw_markers": 1,
+      "new_errors": 0,
+      "new_markers": 0,
+      "sha256": "01c3f4e9c3b4e74b064cbbed4654530dd516c52094b636bbfcc5115f7640c83a",
+      "owner_final_tree_errors": 0,
+      "owner_final_tree_markers": 1
+    },
+    "TMPro/TMP_PhoneNumberValidator.cs": {
+      "raw_errors": 0,
+      "raw_markers": 3,
+      "new_errors": 0,
+      "new_markers": 0,
+      "sha256": "f54a5bb973001bc40879ed330e0744c004b72f279acc8f309f751d0ba28eb983",
+      "owner_final_tree_errors": 0,
+      "owner_final_tree_markers": 3
     }
   },
-  "unity_editor_status": "PENDING - no Unity 6000.0.85f1 editor on this VM"
+  "owner_final_independent_check": {
+    "verification_file": "C:\\taming\\verify24_verification.json",
+    "compile_counts_match_owner_manifest": true,
+    "pass": false,
+    "reason": "7 sha256 mismatches between overrides/ files and owner evidence/manifest.json (MassageState.cs, Reception/UI/ChoiceUI.cs, Reception/UI/SystemLogEntry.cs, Reception/Utils/Sequence.cs, SleepCutActionTable.cs, TMPro/TMP_TextEventHandler.cs, WRMY/Lobby/BlockedSpotLink.cs); 0 status/count errors."
+  },
+  "unity_editor_status": "PENDING - no licensed Unity 6000.0.85f1 editor on this VM; Roslyn compile is accepted evidence"
 }
