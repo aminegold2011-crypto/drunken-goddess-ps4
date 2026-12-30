@@ -64,6 +64,11 @@ struct Ps4RuntimeConfig {
   // (console replay / deterministic bring-up, --replay PATH). Invalid replay
   // files fail prepareTitle(); reaching the end of the replay requests exit.
   std::string replay_path;
+  // Optional engine/entry exit query polled by exitRequested() after every
+  // frame. The real-flow engine returns true when the game quit or failed so
+  // the RuntimeFacade pump stops; a fatal frame error or finished/errored
+  // replay still requests exit independently.
+  std::function<bool()> exit_requested;
   // Optional dg_core Telemetry binding for the real-flow state observer
   // (STATE / STATE_SUMMARY records). May be bound later with attachTelemetry();
   // the caller must keep the Telemetry alive while bound, or detach first.
@@ -130,6 +135,11 @@ class Ps4RuntimePorts final : public RuntimePorts {
   // failure). Empty when none; once set, exitRequested() returns true so the
   // pump stops and the entry point can report a non-zero exit code.
   const std::string& fatalError() const noexcept;
+  // Result of the most recent presented frame (true before the first frame or
+  // when presentation succeeded). False after a frame/overlay failure.
+  bool lastFrameOk() const noexcept;
+  // Most recent frame/presentation error (empty when the last frame was ok).
+  const std::string& lastError() const noexcept;
 
  private:
   struct Impl;
