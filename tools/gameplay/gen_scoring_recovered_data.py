@@ -14,7 +14,9 @@ normalised tables extracted from the committed analysis data:
 Everything is serialised to JSON string literals (ASCII escapes) so the C++
 runtime loads the exact same values through dg::gameplay::data::JsonValue as
 the p07 reference validator.  Deterministic: rerunning must reproduce the file
-byte-for-byte (`--check` verifies).
+byte-for-byte (`--check` verifies).  Payloads longer than 12,000 bytes are
+emitted as adjacent raw string literals (concatenated at translation phase 6)
+so no single literal token exceeds MSVC's 16,384-byte C2026 limit.
 
 Run:  python tools/gameplay/gen_scoring_recovered_data.py [--check]
 """
@@ -41,8 +43,60 @@ def dump(value: Any) -> str:
                       separators=(",", ":"))
 
 
+# MSVC cl 19.29/19.44 rejects any single narrow string-literal token longer
+# than 16,384 bytes with C2026 ("string too big, trailing characters
+# truncated").  Adjacent string literals are concatenated at translation
+# phase 6, so large payloads (kLevelsJson is 22,229 bytes) are emitted as a
+# sequence of raw literals whose content is at most MAX_RAW_CHUNK bytes each.
+RAW_LITERAL_OPEN = 'R"DGJSON('
+RAW_LITERAL_CLOSE = ')DGJSON"'
+MSVC_SINGLE_LITERAL_LIMIT = 16384
+MSVC_MAX_CONCATENATED_LITERAL = 65535
+MAX_RAW_CHUNK = 12000
+assert (len(RAW_LITERAL_OPEN) + MAX_RAW_CHUNK + len(RAW_LITERAL_CLOSE)
+        <= MSVC_SINGLE_LITERAL_LIMIT)
+
+
+def raw_chunks(text: str, chunk_size: int = MAX_RAW_CHUNK) -> list[str]:
+    """Split a raw-string payload into adjacent-literal chunks.
+
+    The concatenation of the returned chunks is byte-identical to ``text``;
+    verification of the joined literal is performed by the generator guard
+    test (tests/gameplay/test_p16_agent52_generated_data_literals.py).
+    """
+    if chunk_size <= 0:
+        raise ValueError("chunk_size must be positive")
+    if RAW_LITERAL_CLOSE in text:
+        raise ValueError("payload contains the raw string terminator sequence")
+    if len(text.encode("ascii")) > MSVC_MAX_CONCATENATED_LITERAL:
+        raise ValueError(
+            f"payload is {len(text.encode('ascii'))} bytes; exceeds MSVC "
+            f"concatenated literal limit {MSVC_MAX_CONCATENATED_LITERAL}")
+    if not text:
+        return [""]
+    return [text[i:i + chunk_size] for i in range(0, len(text), chunk_size)]
+
+
 def raw(name: str, text: str) -> str:
-    return f'inline constexpr const char* {name} = R"DGJSON({text})DGJSON";'
+    chunks = raw_chunks(text)
+    if len(chunks) == 1:
+        return (f"inline constexpr const char* {name} = "
+                f"{RAW_LITERAL_OPEN}{chunks[0]}{RAW_LITERAL_CLOSE};")
+    lines = [f"inline constexpr const char* {name} ="]
+    for index, chunk in enumerate(chunks):
+        tail = ";" if index == len(chunks) - 1 else ""
+        lines.append(
+            f"    {RAW_LITERAL_OPEN}{chunk}{RAW_LITERAL_CLOSE}{tail}")
+    return "\n".join(lines)
+
+
+def validate_generated(text: str) -> None:
+    """Fail generation if any emitted line would trip MSVC C2026."""
+    for lineno, line in enumerate(text.splitlines(), 1):
+        if len(line.encode("ascii")) > MSVC_SINGLE_LITERAL_LIMIT:
+            raise ValueError(
+                f"generated line {lineno} is {len(line)} bytes; exceeds MSVC "
+                f"single-literal limit {MSVC_SINGLE_LITERAL_LIMIT}")
 
 
 def build() -> str:
@@ -102,7 +156,9 @@ def build() -> str:
         "} // namespace dg::gameplay::scoring::recovered::data",
         "",
     ]
-    return "\n".join(lines)
+    text = "\n".join(lines)
+    validate_generated(text)
+    return text
 
 
 def main(argv: list[str]) -> int:
