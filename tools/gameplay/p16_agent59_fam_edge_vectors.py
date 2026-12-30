@@ -896,28 +896,30 @@ def build_cases(repo: Path):
     rr("epoch_mismatch_resets_delta", cache_epoch=1, current_epoch=2,
        change=4, cached_max=1,
        explicit={"cost": 0, "cached_epoch": 2, "cached_max": 4})
+    # D1 (p87 agent-11): the native same-epoch count>=cached_max branch
+    # computes delta but skips both cache stores, so cached_max is unchanged.
     rr("same_epoch_delta2", cache_epoch=0, current_epoch=0, change=3,
        cached_max=1, base=10,
-       explicit={"cost": 20, "cached_epoch": 0, "cached_max": 3})
+       explicit={"cost": 20, "cached_epoch": 0, "cached_max": 1})
     rr("same_epoch_below_cached_max", change=3, cached_max=5,
        explicit={"cost": 0, "cached_epoch": 0, "cached_max": 3})
     rr("same_epoch_equal_cached_max", change=3, cached_max=3,
        explicit={"cost": 0, "cached_epoch": 0, "cached_max": 3})
     rr("free_count_covers_delta", change=3, cached_max=1, free=2,
-       explicit={"cost": 0, "cached_epoch": 0, "cached_max": 3})
+       explicit={"cost": 0, "cached_epoch": 0, "cached_max": 1})
     rr("free_count_partial", change=3, cached_max=1, free=1,
-       explicit={"cost": 10, "cached_epoch": 0, "cached_max": 3})
+       explicit={"cost": 10, "cached_epoch": 0, "cached_max": 1})
     rr("negative_free_count_clamped0", change=3, cached_max=1, free=-5,
-       explicit={"cost": 20, "cached_epoch": 0, "cached_max": 3})
+       explicit={"cost": 20, "cached_epoch": 0, "cached_max": 1})
     rr("negative_base_clamped0", base=-10, change=3, cached_max=1,
-       explicit={"cost": 0, "cached_epoch": 0, "cached_max": 3})
+       explicit={"cost": 0, "cached_epoch": 0, "cached_max": 1})
     rr("cached_max_minus1_delta1", change=0, cached_max=-1, base=10,
-       explicit={"cost": 10, "cached_epoch": 0, "cached_max": 0})
+       explicit={"cost": 10, "cached_epoch": 0, "cached_max": -1})
     rr("epoch_mismatch_negative_cached", change=0, cache_epoch=0,
        current_epoch=2, cached_max=-50,
        explicit={"cost": 0, "cached_epoch": 2, "cached_max": 0})
     rr("change_count_neg2_clamped0", change=-2, cached_max=-1, base=10,
-       explicit={"cost": 10, "cached_epoch": 0, "cached_max": 0})
+       explicit={"cost": 10, "cached_epoch": 0, "cached_max": -1})
     rr("change_equal_cached5", change=5, cached_max=5, base=10,
        explicit={"cost": 0, "cached_epoch": 0, "cached_max": 5})
 
@@ -1152,6 +1154,13 @@ def build_cases(repo: Path):
          O.run_gauge({"gauge": 0, "overflow": 0, "max_field": 3},
                      [{"op": "add", "value": 2}, {"op": "add", "value": 2},
                       {"op": "add", "value": 2}])["overflow"]),
+        ("reroll_d1_jge_no_cache_store", 1,
+         O.run_reroll_cost({
+             "base_cost": 10, "change_count": 3,
+             "cache_epoch": 0, "current_epoch": 0,
+             "cached_max": 1, "free_count": 0,
+             "price_scale_bits": O.hex64(O.f64_bits(1.0)),
+             "reroll_mult_bits": O.hex64(O.f64_bits(1.0))})["cached_max"]),
     ]
     for name, want, got in checks:
         if want != got:

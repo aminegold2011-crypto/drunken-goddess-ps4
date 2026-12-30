@@ -32,7 +32,8 @@
 //   0x144dd57a6..0x144dd57af passes [rbx+0x4e8] (amount) to 0x144deb260.
 // The earlier p08 fam_runtime_recovered.json runtime_model.femme summary and
 // 0x144dd55f0 semantics inverted this as "only apply when playerAcc>famAcc";
-// p16 agent-21 corrected both (dossier sha256 86e603aa...6760d70, 136,997 B)
+// p16 agent-21 corrected both (dossier sha256 86e603aa...6760d70, 136,997 B;
+// p87 D1/D2 errata updated it to cd39ced1...4f34e8, 137,106 B)
 // to match the disassembly and SYS_01RUL_17_01 ("Unless you drink alcohol
 // stronger than Femme's ..."), which agree on <=.
 #pragma once
