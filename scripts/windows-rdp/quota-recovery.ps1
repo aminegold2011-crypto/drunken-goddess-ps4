@@ -9,9 +9,13 @@ param([switch]$FunctionsOnly)
 # - Periodically checkpoints workspace + OpenCode DB to the runner repo release agent-state.
 # - On free-limit: sends "complete", checkpoints, dispatches a replacement RDP run for the
 #   same agent number, then shuts this run down (storm guard 2 replacements / 30 min).
+# - On a new RDP after checkpoint restore: any restored session that is already at the
+#   free limit is removed (API DELETE) and a fresh session is started on this RDP instead
+#   of immediately failing/looping replacements.
 # - Before the 350-minute workflow limit, checkpoints + dispatches replacement + shuts down.
 # - When no work exists yet, waits on standby and polls the board so new tasks are picked up.
-# - When every board task is done, shuts down cleanly. Never deletes OpenCode sessions.
+# - When every board task is done, shuts down cleanly. Removes restored limited sessions
+#   on a new RDP and starts a fresh session there.
 
 $ErrorActionPreference = "Continue"
 $ProgressPreference = "SilentlyContinue"
@@ -412,6 +416,67 @@ function Mark-PreexistingEventsHandled {
   Save-WatchdogState -State $State
 }
 
+function Remove-OpenCodeSession {
+  param($Svc, [string]$SessionId, [string]$Reason = "")
+  if (-not $SessionId) { return $false }
+  try {
+    $null = Invoke-OpenCodeApi -Svc $Svc -Path ("/api/session/" + $SessionId) -Method "Delete" -TimeoutSec 15
+    Write-Log "Removed OpenCode session $SessionId ($Reason)."
+    return $true
+  } catch {
+    Write-Log "Could not remove OpenCode session $SessionId via API ($Reason): $($_.Exception.Message)"
+    return $false
+  }
+}
+
+function Get-SessionLatestLimitMessage {
+  param($Svc, [string]$SessionId)
+  foreach ($m in @(Get-MessageList -Svc $Svc -SessionId $SessionId -Limit 4)) {
+    if (-not $m) { continue }
+    if ([string]$m.type -eq "user") { break }
+    if ([string]$m.type -notin @("idle", "assistant")) { continue }
+    if (-not $m.error) { break }
+    $errJson = $m.error | ConvertTo-Json -Compress -Depth 6
+    if (Test-LimitErrorText -Text $errJson) {
+      return @{ Message = $m; Fingerprint = ($SessionId + "|" + [string]$m.id) }
+    }
+    break
+  }
+  return $null
+}
+
+function Remove-LimitedRestoredSessions {
+  param($Svc, $State)
+  $removed = 0
+  foreach ($s in @(Get-OpenCodeSessions -Svc $Svc -Limit 30)) {
+    if (-not $s -or -not $s.id) { continue }
+    $sid = [string]$s.id
+    $lim = Get-SessionLatestLimitMessage -Svc $Svc -SessionId $sid
+    if (-not $lim) { continue }
+    $fp = [string]$lim.Fingerprint
+    $mid = [string]$lim.Message.id
+    $prior = ""
+    if ($State.handledErrors.ContainsKey($fp)) { $prior = [string]$State.handledErrors[$fp].status }
+    [void](Remove-OpenCodeSession -Svc $Svc -SessionId $sid -Reason "restored session already at free-limit; removing it to start fresh on this RDP")
+    $State.handledErrors[$fp] = @{
+      status = "superseded"
+      session = $sid
+      message = $mid
+      priorStatus = $prior
+      reason = "restored_limit_removed_start_fresh"
+      at = (Get-Date).ToUniversalTime().ToString("o")
+    }
+    $removed += 1
+  }
+  if ($removed -gt 0) {
+    Save-WatchdogState -State $State
+    try { Remove-Item -LiteralPath $script:SessionPath -Force -ErrorAction SilentlyContinue } catch {}
+    $script:CurrentSessionId = ""
+    Write-Log "Removed $removed restored limited session(s) after checkpoint restore; starting a fresh OpenCode session on this RDP."
+  }
+  return $removed
+}
+
 function Get-ActiveSessionIds {
   param($Svc)
   $ids = @()
@@ -561,6 +626,14 @@ function Invoke-TokenLimitShutdown {
   $State["replacementTimes"] = $recent
   Save-WatchdogState -State $State
 
+  # Mark the fingerprint handled BEFORE saving the checkpoint so the replacement RDP
+  # cannot re-detect this same limit message and immediately replace itself in seconds.
+  $entry.status = "shutdown_requested"
+  $entry.shutdownAt = (Get-Date).ToUniversalTime().ToString("o")
+  $State.handledErrors[$fp] = $entry
+  $State.shutdownRequested = $true
+  Save-WatchdogState -State $State
+
   $saved = Invoke-CheckpointSave -Reason "token_limit" -Retries 3
   if (-not $saved) {
     Write-Log "Final checkpoint failed after retries; dispatching replacement anyway so the limited runner is not left stranded."
@@ -571,11 +644,6 @@ function Invoke-TokenLimitShutdown {
   } else {
     Write-Log "Replacement storm guard: $($recent.Count) automatic replacements for agent-$($script:AgentNumber) in last 30m; NOT dispatching another."
   }
-  $entry.status = "shutdown_requested"
-  $entry.shutdownAt = (Get-Date).ToUniversalTime().ToString("o")
-  $State.handledErrors[$fp] = $entry
-  $State.shutdownRequested = $true
-  Save-WatchdogState -State $State
   Request-Shutdown -Reason "token_limit"
   $script:StopWatchdog = $true
 }
@@ -1124,6 +1192,7 @@ if ($script:Cfg.workDir) { Set-WorkPaths -WorkDir ([string]$script:Cfg.workDir) 
 $script:CurrentSessionId = ""
 $script:StopWatchdog = $false
 $script:Initialized = $false
+$script:CleanedRestoredSessions = $false
 $script:WaitingForWork = $false
 $script:LastBoardPoll = [DateTime]::MinValue
 $script:StartedAt = Get-Date
@@ -1206,6 +1275,11 @@ while (-not $script:StopWatchdog) {
     }
     $serviceMissingSince = $null
 
+    if (-not $script:CleanedRestoredSessions) {
+      $script:CleanedRestoredSessions = $true
+      [void](Remove-LimitedRestoredSessions -Svc $svc -State $state)
+    }
+
     $sessions = @(Get-OpenCodeSessions -Svc $svc -Limit 12)
     Approve-PendingPermissions -Svc $svc -Sessions $sessions
 
@@ -1253,8 +1327,19 @@ while (-not $script:StopWatchdog) {
     $limitSessions = if ($activeIds.Count -gt 0) { @($sessions | Where-Object { $activeIds -contains [string]$_.id }) } else { $sessions }
     $limitEvent = Get-ActiveLimitEvent -Svc $svc -Sessions $limitSessions -State $state
     if ($limitEvent) {
-      Invoke-TokenLimitShutdown -Svc $svc -Event $limitEvent -State $state
-      if ($script:StopWatchdog) { break }
+      $evtSid = [string]$limitEvent.Session.id
+      $curSid = [string]$script:CurrentSessionId
+      if ($curSid -ne $evtSid) {
+        # A restored/old session's limit error must not shut down the fresh session/RDP.
+        $fp = [string]$limitEvent.Fingerprint
+        [void](Remove-OpenCodeSession -Svc $svc -SessionId $evtSid -Reason "stale limit from old session; current=$curSid")
+        $State.handledErrors[$fp] = @{ status = "superseded"; session = $evtSid; message = [string]$limitEvent.Message.id; reason = "stale_session_limit_removed"; at = (Get-Date).ToUniversalTime().ToString("o") }
+        Save-WatchdogState -State $State
+        Write-Log "Ignored stale free-limit event from old session $evtSid (current session=$curSid); removed old session and continuing with fresh session."
+      } else {
+        Invoke-TokenLimitShutdown -Svc $svc -Event $limitEvent -State $state
+        if ($script:StopWatchdog) { break }
+      }
     }
 
     Invoke-TaskCompletionCheck -Svc $svc -State $state

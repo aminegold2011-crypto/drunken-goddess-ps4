@@ -334,6 +334,15 @@ def _scan_changes(work, baseline):
 # ---------------------------------------------------------------------------
 # GitHub release asset store
 # ---------------------------------------------------------------------------
+class GitHubHttpError(RuntimeError):
+    def __init__(self, code, reason, body="", retry_after=""):
+        self.code = code
+        self.reason = reason
+        self.body = body
+        self.retry_after = retry_after
+        super().__init__(f"HTTP {code} {reason}: {body}" if body else f"HTTP {code} {reason}")
+
+
 class GitHubReleaseStore:
     def __init__(self, repo, token):
         self.repo = repo
@@ -356,17 +365,24 @@ class GitHubReleaseStore:
         data = json.dumps(payload).encode() if payload is not None else None
         headers = self._headers({"Content-Type": "application/json"} if data is not None else None)
         req = urllib.request.Request(url, data=data, method=method, headers=headers)
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            body = r.read()
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                body = r.read()
+        except urllib.error.HTTPError as e:
+            try:
+                body = e.read().decode("utf-8", "ignore")[:300]
+            except Exception:
+                body = ""
+            raise GitHubHttpError(e.code, str(e.reason), body, e.headers.get("Retry-After", "")) from e
         return json.loads(body) if body else None
 
-    def get_release(self, create=False):
-        if self.release is not None:
+    def get_release(self, create=False, refresh=False):
+        if self.release is not None and not refresh:
             return self.release
         url = f"{self.api}/repos/{self.repo}/releases/tags/{RELEASE_TAG}"
         try:
             rel = self._json("GET", url)
-        except urllib.error.HTTPError as e:
+        except GitHubHttpError as e:
             if e.code != 404:
                 raise
             if not create:
@@ -377,7 +393,7 @@ class GitHubReleaseStore:
                     {"tag_name": RELEASE_TAG, "name": RELEASE_NAME, "prerelease": True,
                      "body": "Automatic periodic checkpoints of agent workspaces/downloads "
                              "(used by agent.yml / action_runner.py)."})
-            except urllib.error.HTTPError as e2:
+            except GitHubHttpError as e2:
                 if e2.code == 422:
                     rel = self._json("GET", url)
                 else:
@@ -385,10 +401,16 @@ class GitHubReleaseStore:
         self.release = rel
         return rel
 
-    def list_assets(self):
-        rel = self.get_release(create=False)
+    def list_assets(self, fresh=False):
+        rel = self.get_release(create=False, refresh=fresh)
         if not rel:
             return []
+        # Release responses embed the complete asset list in a single API call
+        # (verified >500 assets); paginating /releases/{id}/assets (5+ calls per
+        # restore) contributed to GitHub secondary rate limits / 403s.
+        embedded = rel.get("assets")
+        if isinstance(embedded, list):
+            return embedded
         out = []
         page = 1
         while True:
@@ -419,7 +441,10 @@ class GitHubReleaseStore:
                     })
                     req = urllib.request.Request(url, data=f, method="POST", headers=headers)
                     with urllib.request.urlopen(req, timeout=900) as r:
-                        return json.loads(r.read())
+                        asset = json.loads(r.read())
+                if self.release is not None and isinstance(self.release.get("assets"), list):
+                    self.release["assets"].append(asset)
+                return asset
             except urllib.error.HTTPError as e:
                 body = ""
                 try:
@@ -436,33 +461,49 @@ class GitHubReleaseStore:
         raise RuntimeError(f"upload {name} failed: {last_err}")
 
     def download_asset(self, asset, dest):
-        url = asset.get("url") or asset.get("browser_download_url")
-        headers = {
-            "Authorization": "Bearer " + self.token,
-            "Accept": "application/octet-stream",
-            "User-Agent": "dg-agent-checkpoint",
-        }
-        last_err = None
-        for attempt in range(1, 4):
-            try:
-                req = urllib.request.Request(url, headers=headers)
-                with urllib.request.urlopen(req, timeout=900) as r, open(dest, "wb") as f:
-                    shutil.copyfileobj(r, f, 1024 * 1024)
-                return
-            except urllib.error.HTTPError as e:
-                last_err = f"HTTP {e.code}"
-                if e.code in (401, 403, 404):
-                    raise RuntimeError(f"download {asset.get('name')} failed: {last_err}")
-            except Exception as e:
-                last_err = str(e)
-            _log(f"download {asset.get('name')} attempt {attempt} failed: {last_err}; retrying")
-            time.sleep(2 * attempt)
+        # Prefer the public browser download URL: it redirects straight to the
+        # asset CDN and does not consume the 1000 req/hour GITHUB_TOKEN API quota
+        # (60 fleet runners calling the API asset endpoint triggered 403s).
+        browser = asset.get("browser_download_url")
+        api_url = asset.get("url")
+        candidates = []
+        if browser:
+            candidates.append((browser, {"User-Agent": "dg-agent-checkpoint"}))
+        if api_url:
+            candidates.append((api_url, {
+                "Authorization": "Bearer " + self.token,
+                "Accept": "application/octet-stream",
+                "User-Agent": "dg-agent-checkpoint",
+            }))
+        last_err = ""
+        for url, headers in candidates:
+            for attempt in range(1, 4):
+                try:
+                    req = urllib.request.Request(url, headers=headers)
+                    with urllib.request.urlopen(req, timeout=900) as r, open(dest, "wb") as f:
+                        shutil.copyfileobj(r, f, 1024 * 1024)
+                    return
+                except urllib.error.HTTPError as e:
+                    try:
+                        body = e.read().decode("utf-8", "ignore")[:200]
+                    except Exception:
+                        body = ""
+                    last_err = f"HTTP {e.code} {body}"
+                    if e.code in (401, 403, 404):
+                        break
+                except Exception as e:
+                    last_err = str(e)
+                _log(f"download {asset.get('name')} attempt {attempt} failed via "
+                     f"{'browser' if url == browser else 'api'}: {last_err}; retrying")
+                time.sleep(2 * attempt)
         raise RuntimeError(f"download {asset.get('name')} failed: {last_err}")
 
     def delete_asset(self, asset_id):
         try:
             self._json("DELETE",
                        f"{self.api}/repos/{self.repo}/releases/assets/{asset_id}", timeout=60)
+            if self.release is not None and isinstance(self.release.get("assets"), list):
+                self.release["assets"] = [a for a in self.release["assets"] if a.get("id") != asset_id]
             return True
         except Exception as e:
             _log(f"delete asset {asset_id} failed: {e}")
@@ -703,7 +744,7 @@ class Checkpointer:
             # was recorded, so they are unreferenced.
             _log(f"checkpoint failed, cleaning up: {e}")
             try:
-                assets = {a.get("name"): a for a in self.store.list_assets()}
+                assets = {a.get("name"): a for a in self.store.list_assets(fresh=True)}
                 for pn in parts_used_names(part_names):
                     a = assets.get(pn)
                     if a:
@@ -721,7 +762,7 @@ class Checkpointer:
 
     def _prune(self, ts, manifest_name, referenced_parts):
         try:
-            assets = self.store.list_assets()
+            assets = self.store.list_assets(fresh=True)
         except Exception as e:
             _log(f"prune list failed: {e}")
             return
@@ -980,6 +1021,9 @@ def restore_latest(work, agent, repo, token):
         return {"restored": False, "error": True, "fresh": False, "reason": last_err}
     except Exception as e:
         _log(f"restore failed for {agent}: {e}")
+        if isinstance(e, GitHubHttpError) and e.code in (403, 429):
+            return {"restored": False, "fresh": True,
+                    "reason": f"checkpoint API rate-limited/unavailable ({e}); starting fresh"}
         return {"restored": False, "error": True, "fresh": False, "reason": str(e)}
 
 

@@ -183,7 +183,8 @@ jobs:
           & $py project/agent-kit/checkpoint.py restore --work $work --agent $agent
           $restoreRc = $LASTEXITCODE
           if ($restoreRc -eq 3) {{
-            Write-Warning "All saved checkpoints for $agent failed integrity verification; workspace was left untouched, starting fresh (no partial restore)."
+            Write-Warning "Checkpoint restore failed/unavailable for $agent (integrity, rate-limit or API error); workspace was left untouched, starting fresh (no partial restore)."
+            $global:LASTEXITCODE = 0
           }} elseif ($restoreRc -ne 0) {{
             throw "checkpoint restore failed ($restoreRc)"
           }}
@@ -195,6 +196,7 @@ jobs:
           }} else {{
             Write-Host "No restored OpenCode DB for $agent; a fresh session will be created (workspace=$work)"
           }}
+          $global:LASTEXITCODE = 0
 
       - name: Refresh fleet helpers after checkpoint restore
         shell: pwsh
