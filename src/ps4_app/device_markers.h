@@ -103,6 +103,9 @@ struct SavesMarkerObservation {
 bool saves_marker_passed(const SavesMarkerObservation& observation) noexcept;
 // Payload without the "saves: " category prefix.
 std::string format_saves_marker(const SavesMarkerObservation& observation);
+// Full canonical line including the "saves: " prefix (identical to the log
+// record emitted with category "saves" and the payload above).
+std::string format_saves_line(const SavesMarkerObservation& observation);
 
 // ---- console_commands (gate 9) --------------------------------------------
 // Full canonical line: "console_commands: RESULT PASS --version --help

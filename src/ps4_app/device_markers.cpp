@@ -214,11 +214,9 @@ bool saves_marker_passed(const SavesMarkerObservation& observation) noexcept {
          observation.recovery_ok;
 }
 
-std::string format_saves_marker(const SavesMarkerObservation& observation) {
-  std::ostringstream out;
+std::string format_saves_line(const SavesMarkerObservation& observation) {
   if (saves_marker_passed(observation)) {
-    out << "RESULT PASS roundtrip=ok recovery=ok";
-    return out.str();
+    return "saves: RESULT PASS roundtrip=ok recovery=ok";
   }
   std::string reason = observation.fail_reason;
   if (reason.empty()) {
@@ -230,29 +228,34 @@ std::string format_saves_marker(const SavesMarkerObservation& observation) {
       reason = "saves-check-failed";
     }
   }
-  out << "RESULT FAIL reason=" << sanitize_marker_reason(reason)
-      << " roundtrip=" << (observation.roundtrip_ok ? "ok" : "fail")
-      << " recovery=" << (observation.recovery_ok ? "ok" : "fail");
-  return out.str();
+  return "saves: RESULT FAIL reason=" + sanitize_marker_reason(reason) +
+         " roundtrip=" + (observation.roundtrip_ok ? "ok" : "fail") +
+         " recovery=" + (observation.recovery_ok ? "ok" : "fail");
+}
+
+std::string format_saves_marker(const SavesMarkerObservation& observation) {
+  constexpr std::string_view kCategoryPrefix = "saves: ";
+  const std::string line = format_saves_line(observation);
+  return line.substr(kCategoryPrefix.size());
 }
 
 // ---- console_commands ------------------------------------------------------
 
-std::string format_console_commands_payload(bool passed,
-                                            std::string_view reason) {
-  if (passed) {
-    return "RESULT PASS --version --help --self-test --telemetry-file "
-           "--no-telemetry --log-file";
-  }
-  const std::string safe =
-      sanitize_marker_reason(reason.empty() ? "check-failed" : reason);
-  return "RESULT FAIL reason=" + safe;
-}
-
 std::string format_console_commands_line(bool passed,
                                          std::string_view reason) {
-  return std::string(kConsoleCommandsMarkerCategory) + ": " +
-         format_console_commands_payload(passed, reason);
+  if (passed) {
+    return "console_commands: RESULT PASS --version --help --self-test "
+           "--telemetry-file --no-telemetry --log-file";
+  }
+  return "console_commands: RESULT FAIL reason=" +
+         sanitize_marker_reason(reason.empty() ? "check-failed" : reason);
+}
+
+std::string format_console_commands_payload(bool passed,
+                                            std::string_view reason) {
+  constexpr std::string_view kCategoryPrefix = "console_commands: ";
+  const std::string line = format_console_commands_line(passed, reason);
+  return line.substr(kCategoryPrefix.size());
 }
 
 // ---- cleanup ---------------------------------------------------------------

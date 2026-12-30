@@ -211,6 +211,8 @@ void test_saves_and_cleanup_markers() {
   CHECK(saves_marker_passed(saves_pass));
   CHECK_EQ(format_saves_marker(saves_pass),
            std::string("RESULT PASS roundtrip=ok recovery=ok"));
+  CHECK_EQ(format_saves_line(saves_pass),
+           std::string("saves: RESULT PASS roundtrip=ok recovery=ok"));
 
   SavesMarkerObservation saves_fail;
   saves_fail.roundtrip_ok = true;
@@ -219,6 +221,11 @@ void test_saves_and_cleanup_markers() {
   const std::string saves_fail_payload = format_saves_marker(saves_fail);
   CHECK(contains(saves_fail_payload, "RESULT FAIL reason=recovery-check-failed"));
   CHECK(contains(saves_fail_payload, "roundtrip=ok recovery=fail"));
+  const std::string saves_fail_line = format_saves_line(saves_fail);
+  CHECK_EQ(saves_fail_line,
+           std::string("saves: RESULT FAIL reason=recovery-check-failed "
+                       "roundtrip=ok recovery=fail"));
+  CHECK(contains(saves_fail_line, "saves: RESULT FAIL reason="));
 
   CleanupMarkerObservation cleanup_pass;
   cleanup_pass.audio_closed = true;
