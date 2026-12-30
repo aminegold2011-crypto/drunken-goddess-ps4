@@ -657,9 +657,10 @@ DG_TEST(bar_runtime_hooks_rng_and_event_log) {
     DG_CHECK_EQ(plain.event_hash(), bar::hash_event_log(plain.state().event_log));
   }
 
-  // Hooks U02..U14 are passed through to g01 untouched.
-  int divide_num = -1;
-  int divide_den = -1;
+  // Remaining hooks are passed through to g01 untouched. Double-Fist halving
+  // is proven (multiply_alcohol_result, no hook); the only U04 hook left is
+  // the unproven Fam 0006 activation halving.
+  int halve_arg = -1;
   int weight_skill = -1;
   int weight_copies = -1;
   int weight_hand = -1;
@@ -669,10 +670,9 @@ DG_TEST(bar_runtime_hooks_rng_and_event_log) {
   int base_reference = -1;
 
   bar::RuleHooks hooks = classify_hooks();
-  hooks.divide_round = [&](int numerator, int denominator) {
-    divide_num = numerator;
-    divide_den = denominator;
-    return numerator / denominator + 1;
+  hooks.fam_activation_halve = [&](int fam_intoxication) {
+    halve_arg = fam_intoxication;
+    return fam_intoxication / 2 + 1;
   };
   hooks.draw_weight = [&](const bar::SkillItemDef& skill, int copies,
                           int hand_size, double reference) {
@@ -695,8 +695,7 @@ DG_TEST(bar_runtime_hooks_rng_and_event_log) {
   rt.state().ctx.fam_intoxication = 9;
   std::size_t before = rt.state().event_log.size();
   const bar::FamActivationResult act = rt.activate_fam_rule(6);
-  DG_CHECK_EQ(divide_num, 9);
-  DG_CHECK_EQ(divide_den, 2);
+  DG_CHECK_EQ(halve_arg, 9);
   DG_CHECK_EQ(act.fam_intoxication_after, 5);
   DG_CHECK_EQ(rt.state().active_fam_rule_id, 6);
   DG_CHECK_EQ(rt.state().ctx.fam_intoxication, 5);
