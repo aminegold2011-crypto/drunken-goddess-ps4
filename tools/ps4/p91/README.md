@@ -61,6 +61,26 @@ coverage, missing=none, current).
 ELF64 header (ET_DYN, EM_X86_64, entry != 0) and defined-symbol groups:
 boot, gameplay, ui and story_event are critical; at least 9/10 groups required.
 
+## Host telemetry capture probe
+
+`p91_telemetry_probe.cpp` is a small host-only program that drives the real
+`RuntimeStateTelemetry` + `dg::core::AppTelemetry` file log through the nine
+canonical states and emits `STATE`/`STATE_SUMMARY` lines into a real
+`telemetry.log`. After a host build tree exists (for example
+`build-host` with `lib/libdg_ps4_app.a`, `libdg_core.a`, `libdg_platform.a`):
+
+```powershell
+g++ -std=c++20 -O2 -I repo/src -I repo/src/ps4_app \
+  repo/tools/ps4/p91/p91_telemetry_probe.cpp -o build-host/p91_telemetry_probe.exe \
+  -L build-host/lib -ldg_ps4_app -ldg_core -ldg_platform
+.\build-host\p91_telemetry_probe.exe telemetry.log
+python repo/tools/ps4/p91/verify_p91_entry.py telemetry --log telemetry.log
+```
+
+Captured evidence from the p28 observer implementation (20ad5406):
+`reports/evidence/p91-agent49/telemetry_probe.log` and
+`telemetry_probe_telemetry_audit.json` (5/5 checks).
+
 ## Baseline
 
 On `origin/main` @ `3adb269a` the tool reports `1/12` wiring checks (only
