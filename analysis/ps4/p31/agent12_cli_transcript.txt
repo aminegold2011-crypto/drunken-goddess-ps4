@@ -1,0 +1,112 @@
+# p31 helper agent-12 CLI transcript (2026-12-30 UTC)
+# All outputs below were observed on agent-12 (Windows Server, Python 3.12.10).
+# Raw owner run-dir copy and worktree paths are temporary and outside git.
+
+## 1. Agent-12 network interfaces (ipconfig /all, selected lines)
+Ethernet adapter Ethernet 3:
+   IPv4 Address. . . . . . . . . . . : 10.1.0.5(Preferred)
+   Subnet Mask . . . . . . . . . . . : 255.255.240.0
+   Default Gateway . . . . . . . . . : 10.1.0.1
+Unknown adapter Tailscale:
+   IPv4 Address. . . . . . . . . . . : 100.84.39.91(Preferred)
+   Subnet Mask . . . . . . . . . . . : 255.255.255.255
+Ethernet adapter vEthernet (nat):
+   IPv4 Address. . . . . . . . . . . : 172.30.224.1(Preferred)
+   Subnet Mask . . . . . . . . . . . : 255.255.240.0
+
+## 2. Independent reachability scan (owner tool from agent-7/p31 @58e74e5)
+$ python tools/ps4/p31_console_reachability.py --out analysis/ps4/p31/console_reachability_agent12.json --json
+{
+  "schema": "dgps4.p31_console_reachability.v1",
+  "started_at": "2026-12-30T13:54:28Z",
+  "finished_at": "2026-12-30T13:54:51Z",
+  "duration_s": 23.49,
+  "cidrs": ["10.1.0.0/20", "172.30.224.0/20"],
+  "ports": [2121, 9090, 3232, 744],
+  "local_ips": ["10.1.0.5", "100.84.39.91", "172.30.224.1"],
+  "skipped_interfaces": ["100.84.39.91/32 (host route)"],
+  "hosts_scanned": 8186,
+  "connect_attempts": 32744,
+  "timeout_s": 0.35,
+  "concurrency": 512,
+  "method": "TCP connect-only; no bytes sent; no authentication attempted",
+  "open_endpoints": [],
+  "console_reachable": false
+}
+EXIT=0
+# On-disk Windows output was 672 bytes CRLF sha256 a03e8ee89a2a432e6fcf8bbe2a35188d0d1d767b25c7c7fd748393b0523d8b93.
+# Committed JSON is normalized to LF per .gitattributes: 641 bytes sha256 f54afbdece3f3edefd25bbce2971de8fdbcf647bb1def481eebbeecf06f44933.
+
+## 3. Owner reachability tool unit tests (owner branch worktree)
+$ python -m unittest discover -s tools/ps4 -p "test_p31_console_reachability.py" -v
+test_derive_cidrs_skips_host_routes_specials_and_wide_networks ... ok
+test_invalid_port_returns_usage_error ... ok
+test_scan_closed_localhost_port_reports_no_endpoint ... ok
+test_scan_finds_listening_localhost_port ... ok
+Ran 4 tests in 0.327s
+OK
+
+## 4. Device workflow offline selftest (owner branch worktree)
+$ python scripts/ps4/device/selftest.py
+... (90 PASS lines) ...
+SELFTEST 90/90 checks passed
+
+## 5. Independent inspection of owner run dir on agent-7 via Tailscale SSH
+$ ssh agent-7 "cmd /c dir /s /b C:\dgps4-cache\device-evidence\run-p31-20261230"
+captures/ (empty), logs/ (empty), checklist.md, console_plan.json, console_reachability.json,
+evidence_manifest.json, host_attempts_summary.json, run_record.json, signoff.md
+$ ssh agent-7 "certutil -hashfile ...evidence_manifest.json SHA256" -> 8dc8e561a61d7d87c1ccfa9709f1d0fcc7f388d08e2c8cc8929d9af535b10776
+$ ssh agent-7 "certutil -hashfile ...run_record.json SHA256"       -> 175af4c3a8a57d250d743d919647e23c633caa3d8f6e10201123a37cf0e295c1
+$ ssh agent-7 "certutil -hashfile ...signoff.md SHA256"            -> 0f6e480c92887e447559537cbf8bbba2db76df69c7efd874c4f1afd9e8ae643b
+$ ssh agent-7 Get-ChildItem C:\dgps4-cache\device-evidence\p31-emulator -File | sha256
+Sampled output observed: console_reachability.json 9a46eaae... (671 B),
+host_attempts_summary.json 8d3168ce... (11446 B), and attempt logs incl.
+firstlight_v001.out 40562ced... (2574 B), runtime_retry1.out 8772eaea... (3213 B),
+runtime_retry2.out 2de57971... (3486 B), runtime_retry2.err 9485ce67... (1872 B),
+pkg_direct.out 95d7d1f4... (243 B), pkg_direct.err c188a7a8... (126 B);
+empty .err logs hash to e3b0c442... (SHA-256 of empty file).
+(A later SSH attempt to agent-7 timed out, so the full 18-file listing was not re-captured;
+the authoritative list of referenced log hashes is in host_attempts_summary.json.)
+$ ssh agent-7 Get-ChildItem C:\dgps4-cache\p31\artifacts\ps4-runtime-52607217864-1 -File | sha256
+Sampled: drunken_goddess.eboot.bin 6c87d559044c25bc99a0ee08ecd9c04981b728c7f82e2a7782265fe80150d8d1 2991904
+drunken_goddess.elf 9dcf76946daee925efc0b4ef94ecacc87b617d42ab53e34970b0d19351774bfa 4033008
+(eboot/elf match console_plan.json and host_attempts_summary.json)
+
+## 6. Owner run-dir copy on agent-12 (scp, outside git)
+$ scp -r agent-7:C:/dgps4-cache/device-evidence/run-p31-20261230 <temp>/a12-p31-run
+$ python scripts/ps4/device/evidence_manifest.py <copy> --verify --json
+{"schema":"dgps4.evidence.v1","ok":true,"checked":3,"missing":[],"mismatched":[],"extra":[],"errors":[]}
+VERIFY_EXIT=0
+$ python scripts/ps4/device/device_run.py evaluate <copy> --full-startup --strict-frames --require-manifest --no-write --json
+overall=pending, summary={"pass":0,"fail":0,"pending":10,"total":10},
+manifest={"status":"ok","checked":3,"sha256":"8dc8e561a61d7d87c1ccfa9709f1d0fcc7f388d08e2c8cc8929d9af535b10776"}
+EVAL_EXIT=3
+$ python scripts/ps4/device/device_run.py signoff <copy> --out <temp>/a12-p31-signoff.md --strict
+SIGNOFF ... overall=PENDING
+SIGNOFF_EXIT=3
+regenerated signoff sha256 0f6e480c92887e447559537cbf8bbba2db76df69c7efd874c4f1afd9e8ae643b == run-dir signoff.md
+
+## 7. Agent-12 deterministic audit tool
+$ python tools/ps4/p31_verify_agent12.py --run-dir <copy> --gate-status <owner gate_status.json> \
+    --reachability analysis/ps4/p31/console_reachability_agent12.json \
+    --out analysis/ps4/p31/agent12_verification.json
+AUDIT OK checks=9/9 gates=PENDING(12) console_reachable=False run_files=7 manifest_sha256=8dc8e561a61d7d87c1ccfa9709f1d0fcc7f388d08e2c8cc8929d9af535b10776
+PASS reachability.no_console_found
+PASS gates.all_12_pending
+PASS manifest.entries_verified
+PASS manifest.sha256_matches_run_record
+PASS evidence.logs_and_captures_empty
+PASS run_record.pending_10_of_10
+PASS signoff.pending_matches_manifest
+PASS host_attempts.non_evidence_disclaimer
+PASS gate_status.key_hashes_match_run_dir
+AUDIT_EXIT=0
+$ python -m py_compile tools/ps4/p31_verify_agent12.py
+PY_COMPILE_EXIT=0
+
+## 8. Note on owner committed copy line endings
+Owner branch analysis/ps4/p31/console_reachability.json is LF-normalized (640 B, sha256
+68d3a0997bb2a8338bd45d553038cb2bed306b5ee88e96a54f497892e28fb7d8) while the raw run-dir
+file is CRLF (671 B, sha256 9a46eaae7473620b324db9cfa39fa09020ab0b87d909b6bf1d4b64cdc8eda4e2);
+JSON content is identical (Compare-Object produced no differences). Owner key_hashes/run-dir
+manifest correctly pin the raw run-dir hash. Not a gate or manifest failure.

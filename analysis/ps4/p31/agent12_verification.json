@@ -1,0 +1,141 @@
+{
+  "agent": 12,
+  "audit_ok": true,
+  "check_count": 9,
+  "checks": [
+    {
+      "detail": "hosts=8186 attempts=32744 open=0 cidrs=['10.1.0.0/20', '172.30.224.0/20'] console_reachable=False",
+      "id": "reachability.no_console_found",
+      "ok": true
+    },
+    {
+      "detail": "count=12 statuses=['PENDING'] totals={'PASS': 0, 'PENDING': 12, 'FAIL': 0}",
+      "id": "gates.all_12_pending",
+      "ok": true
+    },
+    {
+      "detail": "checked=3 total_bytes=23845 extras=[] manifest_sha256=8dc8e561a61d7d87c1ccfa9709f1d0fcc7f388d08e2c8cc8929d9af535b10776",
+      "id": "manifest.entries_verified",
+      "ok": true
+    },
+    {
+      "detail": "manifest=8dc8e561a61d7d87c1ccfa9709f1d0fcc7f388d08e2c8cc8929d9af535b10776",
+      "id": "manifest.sha256_matches_run_record",
+      "ok": true
+    },
+    {
+      "detail": "logs=[] captures=[]",
+      "id": "evidence.logs_and_captures_empty",
+      "ok": true
+    },
+    {
+      "detail": "overall=pending summary={'pass': 0, 'fail': 0, 'pending': 10, 'total': 10} subsystems_pending=10",
+      "id": "run_record.pending_10_of_10",
+      "ok": true
+    },
+    {
+      "detail": "signoff_sha256=0f6e480c92887e447559537cbf8bbba2db76df69c7efd874c4f1afd9e8ae643b",
+      "id": "signoff.pending_matches_manifest",
+      "ok": true
+    },
+    {
+      "detail": "host_only=True hardware_evidence=False attempts=8",
+      "id": "host_attempts.non_evidence_disclaimer",
+      "ok": true
+    },
+    {
+      "detail": "mismatches=[]",
+      "id": "gate_status.key_hashes_match_run_dir",
+      "ok": true
+    }
+  ],
+  "checks_passed": 9,
+  "gate_status": {
+    "file_sha256": "103b30222611ec54eddf11a6ab5b474b56c4b0f8c82e1af4751180d2455c2317",
+    "gate_totals": {
+      "FAIL": 0,
+      "PASS": 0,
+      "PENDING": 12
+    },
+    "release_ready": false,
+    "signed_off": false,
+    "statuses": [
+      "PENDING",
+      "PENDING",
+      "PENDING",
+      "PENDING",
+      "PENDING",
+      "PENDING",
+      "PENDING",
+      "PENDING",
+      "PENDING",
+      "PENDING",
+      "PENDING",
+      "PENDING"
+    ]
+  },
+  "hardware_evidence": false,
+  "hardware_gates_note": "No PS4 console was reachable from agent-12 (or owner); all 12 release gates remain PENDING. This audit only verifies the blocked-attempt record is truthful and internally consistent.",
+  "hardware_gates_summary": {
+    "FAIL": 0,
+    "PASS": 0,
+    "PENDING": 12
+  },
+  "reachability": {
+    "cidrs": [
+      "10.1.0.0/20",
+      "172.30.224.0/20"
+    ],
+    "connect_attempts": 32744,
+    "console_reachable": false,
+    "duration_s": 23.49,
+    "file_sha256": "f54afbdece3f3edefd25bbce2971de8fdbcf647bb1def481eebbeecf06f44933",
+    "hosts_scanned": 8186,
+    "local_ips": [
+      "10.1.0.5",
+      "100.84.39.91",
+      "172.30.224.1"
+    ],
+    "open_endpoints": [],
+    "ports": [
+      2121,
+      9090,
+      3232,
+      744
+    ],
+    "schema": "dgps4.p31_console_reachability.v1"
+  },
+  "role": "helper",
+  "run_dir_files": {
+    "checklist.md": {
+      "bytes": 3891,
+      "sha256": "9b70a94de6fe39a150d6db6641d2cc59fe8cba62714e97672f4e1fab1083ab47"
+    },
+    "console_plan.json": {
+      "bytes": 11728,
+      "sha256": "06c1f4f961716bfbc766d08b184864d77e08d80dd50582a386c51d7c090ed202"
+    },
+    "console_reachability.json": {
+      "bytes": 671,
+      "sha256": "9a46eaae7473620b324db9cfa39fa09020ab0b87d909b6bf1d4b64cdc8eda4e2"
+    },
+    "evidence_manifest.json": {
+      "bytes": 827,
+      "sha256": "8dc8e561a61d7d87c1ccfa9709f1d0fcc7f388d08e2c8cc8929d9af535b10776"
+    },
+    "host_attempts_summary.json": {
+      "bytes": 11446,
+      "sha256": "8d3168ce9c64da18ad3f76407bc653636a2defe58fd52dd6da79317dff1ca8c6"
+    },
+    "run_record.json": {
+      "bytes": 2259,
+      "sha256": "175af4c3a8a57d250d743d919647e23c633caa3d8f6e10201123a37cf0e295c1"
+    },
+    "signoff.md": {
+      "bytes": 1446,
+      "sha256": "0f6e480c92887e447559537cbf8bbba2db76df69c7efd874c4f1afd9e8ae643b"
+    }
+  },
+  "schema": "dgps4.p31_agent12_audit.v1",
+  "task": "p31"
+}
