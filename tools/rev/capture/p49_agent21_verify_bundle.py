@@ -74,7 +74,38 @@ STAGE_THRESHOLDS = {
     # "How about a combo like this?". Layout/scoreboard are identical; only the
     # random digits and hint text differ (measured b4=0.1229).
     "bar_round_idle": 0.15,
+    # ---- seeded-save Continue late-flow driver (p49_agent21_continue_driver.py)
+    # thresholds == the gates the driver actually accepts/records the stage on
+    # (near(ref, thr) in the driver source); measured b4 is always reported.
+    "seed_title_continue": 0.15,
+    "title_after_autosave": 0.15,
+    "continue_bar_round1": 0.22,
+    "continue_bar_round1_b": 0.22,
+    "bar_resumed": 0.22,
+    "drink_select": 0.18,
+    "ingame_pause_menu": 0.12,
+    "post_round_pause": 0.12,
+    "ingame_settings_general": 0.12,
+    "ingame_settings_language": 0.12,
+    "deception_cards": 0.06,
+    "explore_deception_cards": 0.06,
+    "to_title_confirm": 0.06,
+    "level_popup": 0.06,
+    "level_stats_screen": 0.06,
+    "post_round_explore": 0.18,
+    "continue_explore": 0.12,
+    "final_explore": 0.18,
+    "search_talk": 0.15,
+    "search_talk_c4": 0.10,
+    "search_bar_choose5": 0.15,
+    "explore_walk_w3": 0.15,
+    "turn2_viewhand": 0.25,
 }
+# stage names that only exist in the seeded-save Continue late-flow driver
+LATE_STAGE_NAMES = (
+    "seed_title_continue", "continue_bar_round1", "ingame_pause_menu",
+    "level_popup", "level_stats_screen", "search_talk",
+)
 SCHEMA_MANIFEST = "dgps4.agent21.p49_verify/1"
 SCHEMA_VERIFY = "dgps4.agent21.p49_verify_result/1"
 
@@ -102,7 +133,8 @@ BRIEF_CATEGORIES = [
     {
         "id": "boot_to_title",
         "title": "boot -> title (language select, legal, boot video, title)",
-        "stages": ["boot_black", "language_select", "boot_video_and_title"],
+        "stages": ["boot_black", "language_select", "boot_video_and_title",
+                   "seed_title_continue", "title_after_autosave"],
     },
     {
         "id": "language_select",
@@ -122,22 +154,33 @@ BRIEF_CATEGORIES = [
                    "drink_view_status", "drink_choose", "drink_click_middle_glass",
                    "drink_zoom_settled", "drink_back_to_choose", "drink_glass_selected",
                    "drink_selected_glass", "turn2_view_hand", "turn2_view_hand_back",
-                   "turn2_pick_a_shot"],
+                   "turn2_pick_a_shot",
+                   # seeded-save Continue late-flow route
+                   "continue_bar_round1", "continue_bar_round1_b", "bar_resumed",
+                   "drink_select", "turn2_board_ready", "turn2_viewhand",
+                   "turn2_after_viewhand_back"],
     },
     {
         "id": "search_branch",
         "title": "search branch (explore, Fam talk, bar drink, result)",
-        "stages": ["search_explore", "search_fam_talk", "search_bar_drink", "search_bar_result"],
+        "stages": ["search_explore", "search_fam_talk", "search_bar_drink", "search_bar_result",
+                   "post_round_explore", "continue_explore", "explore_deception_cards",
+                   "explore_walk_w3", "search_talk", "search_talk_c4",
+                   "search_bar_choose5", "final_explore"],
     },
     {
         "id": "result_screen",
         "title": "result screen (level tutorial + LEVEL result)",
-        "stages": ["level_tutorial", "result_level", "bust_puke"],
+        "stages": ["level_tutorial", "result_level", "bust_puke",
+                   "level_popup", "level_stats_screen"],
     },
     {
         "id": "pause_settings",
         "title": "pause / settings (in-game pause, settings, to-title dialog)",
-        "stages": ["pause_menu", "ingame_settings", "to_title_dialog"],
+        "stages": ["pause_menu", "ingame_settings", "to_title_dialog",
+                   "ingame_pause_menu", "ingame_settings_general", "ingame_settings_sound",
+                   "ingame_settings_language", "back_to_pause", "pause_closed",
+                   "post_round_pause", "deception_cards", "to_title_confirm"],
     },
     {
         "id": "cutscene_video",
@@ -204,6 +247,35 @@ STAGE_META = {
     "search_fam_talk": ("search_mode", "search_fam_talk_dialogue"),
     "search_bar_drink": ("search_mode", "search_bar_drink_one_drink_one_chat"),
     "search_bar_result": ("search_mode", "search_bar_drink_result"),
+    # ---- seeded-save Continue late-flow driver stages
+    "seed_title_continue": ("boot_title", "title_main_menu_continue_lit_seeded"),
+    "continue_bar_round1": ("bar_round", "continue_load_bar_round1_turn1"),
+    "continue_bar_round1_b": ("bar_round", "bar_round1_turn1_board_settled"),
+    "ingame_pause_menu": ("pause_settings", "ingame_pause_menu_overlay"),
+    "ingame_settings_general": ("pause_settings", "ingame_settings_general_tab"),
+    "ingame_settings_sound": ("pause_settings", "ingame_settings_sound_tab"),
+    "ingame_settings_language": ("pause_settings", "ingame_settings_language_tab"),
+    "back_to_pause": ("pause_settings", "settings_back_to_pause"),
+    "pause_closed": ("pause_settings", "pause_closed_bar_resumed"),
+    "bar_resumed": ("bar_round", "bar_round1_turn1_resumed"),
+    "drink_select": ("bar_round", "drink_select_three_glasses"),
+    "turn2_board_ready": ("bar_round", "after_first_drink_turn2_or_pickshot"),
+    "turn2_viewhand": ("bar_round", "turn2_view_hand_overlay"),
+    "turn2_after_viewhand_back": ("bar_round", "turn2_bar_after_viewhand_back"),
+    "level_popup": ("result_screen", "level_tutorial_autosave_popup"),
+    "level_stats_screen": ("result_screen", "level_stats_result_screen"),
+    "post_round_explore": ("search_mode", "post_round_exploration"),
+    "post_round_pause": ("pause_settings", "post_round_pause_menu"),
+    "deception_cards": ("pause_settings", "drunken_deception_card_grid"),
+    "to_title_confirm": ("pause_settings", "return_to_title_confirm"),
+    "title_after_autosave": ("boot_title", "title_main_menu_after_save"),
+    "continue_explore": ("search_mode", "continue_post_round_explore"),
+    "explore_deception_cards": ("search_mode", "explore_deception_card_grid"),
+    "explore_walk_w3": ("search_mode", "exploration_walk_search_spot"),
+    "search_talk": ("search_mode", "search_e_talk_dialogue"),
+    "search_talk_c4": ("search_mode", "search_talk_dialogue_advance"),
+    "search_bar_choose5": ("search_mode", "search_bar_choose_final"),
+    "final_explore": ("search_mode", "exploration_after_search"),
 }
 
 
@@ -517,6 +589,16 @@ def cmd_publish(a):
     for ent in entries:
         if not ent.get("golden_tag") and ent.get("golden_ref"):
             ent["golden_tag"] = ref_name_to_tag.get(Path(ent["golden_ref"]).name)
+    is_late = any(ent["stage"] in LATE_STAGE_NAMES for ent in entries)
+    route = "seeded_continue_late" if is_late else "fresh_launch_replay"
+    if a.description:
+        description = a.description
+    elif is_late:
+        description = ("independent seeded-save Continue state-checked late-flow capture of the original "
+                       "UE 5.8 shipping exe under D3D11 WARP (960x540), text-only bundle")
+    else:
+        description = ("independent fresh-launch state-checked replay capture of the original UE 5.8 "
+                       "shipping exe under D3D11 WARP (960x540), text-only bundle")
     bank = ImageBank()
     problems = []
     warnings = []
@@ -656,9 +738,10 @@ def cmd_publish(a):
                 problems.append(msg)
             else:
                 warnings.append(msg)
-    # boot video frames evidence (not in state stages list)
+    # boot video frames evidence (not in state stages list; fresh-launch runs only)
     boot_video = [e for e in out_entries if e["stage"].startswith("boot_video_frame")]
-    check("boot_video_frames_captured", len(boot_video) >= 1, f"frames={len(boot_video)}")
+    if not is_late:
+        check("boot_video_frames_captured", len(boot_video) >= 1, f"frames={len(boot_video)}")
     cov_count = sum(1 for c in coverage if c["covered"])
     coverage_complete = cov_count == len(coverage)
     checks.append({"check": "brief_categories_covered", "ok": coverage_complete,
@@ -693,17 +776,22 @@ def cmd_publish(a):
                             "png_sha256": e["sha256"], "png_bytes": e["bytes"],
                             "png_width": e["width"], "png_height": e["height"]})
 
-    # copy text artifacts
+    # copy text artifacts, normalized to LF before hashing/writing: repo
+    # .gitattributes enforces eol=lf on checkout, and a CRLF-hashed trace would
+    # never match the committed bytes (the same defect agent-42 found in the
+    # owner's pre_run_sha256; caught here by verify after a fresh checkout).
     for name in ("trace.jsonl", "env.json", "driver_log.jsonl"):
         if (raw / name).exists():
-            (bundle / name).write_bytes((raw / name).read_bytes())
+            blob = (raw / name).read_bytes().replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+            (bundle / name).write_bytes(blob)
     (bundle / "driver_state.json").write_text(json.dumps(state, indent=1) + "\n", encoding="utf-8", newline="\n")
 
     manifest = {
         "schema": SCHEMA_MANIFEST,
         "task": "p49",
         "helper": "agent-21",
-        "description": "independent fresh-launch state-checked replay capture of the original UE 5.8 shipping exe under D3D11 WARP (960x540), text-only bundle",
+        "route": route,
+        "description": description,
         "session": {
             "host": env.get("host"),
             "user": env.get("user"),
@@ -944,6 +1032,55 @@ def cmd_compare(a):
     return 0
 
 
+def cmd_union(a):
+    """Union the p49 brief coverage matrix across >= 2 bundles/raw runs."""
+    bundles = [Path(b).resolve() for b in a.bundles]
+    cwd = Path.cwd().resolve()
+    manifests = []
+    for b in bundles:
+        mp = b / "manifest.json"
+        if not mp.exists():
+            print(f"FAIL missing manifest.json in {b}")
+            return 1
+        try:
+            label = b.relative_to(cwd).as_posix()
+        except ValueError:
+            label = str(b)
+        manifests.append((label, json.loads(mp.read_text(encoding="utf-8"))))
+    cats = []
+    for cat in BRIEF_CATEGORIES:
+        covered_by = []
+        stages = []
+        for name, m in manifests:
+            row = next((c for c in m.get("brief_coverage", []) if c["id"] == cat["id"]), None)
+            if row and row.get("covered"):
+                covered_by.append(name)
+                stages.extend(row.get("matched_stages", []))
+        cats.append({"id": cat["id"], "title": cat["title"], "covered": bool(covered_by),
+                     "covered_by": covered_by, "matched_stages": sorted(set(stages))})
+    covered = sum(1 for c in cats if c["covered"])
+    out = {
+        "schema": "dgps4.agent21.p49_union_coverage/1",
+        "bundles": [{"path": n, "route": m.get("route"), "description": m.get("description"),
+                     "stages_curated": m.get("counts", {}).get("stages_curated"),
+                     "stages_matched": m.get("counts", {}).get("stages_matched"),
+                     "coverage": f"{sum(1 for c in m.get('brief_coverage', []) if c.get('covered'))}/{len(m.get('brief_coverage', []))}"}
+                    for n, m in manifests],
+        "covered_categories": covered,
+        "total_categories": len(cats),
+        "complete": covered == len(cats),
+        "uncovered_categories": [c["id"] for c in cats if not c["covered"]],
+        "categories": cats,
+    }
+    text = json.dumps(out, indent=1, ensure_ascii=False)
+    if a.out:
+        Path(a.out).write_text(text + "\n", encoding="utf-8", newline="\n")
+    print(json.dumps({"covered": f"{covered}/{len(cats)}", "complete": out["complete"],
+                      "uncovered": out["uncovered_categories"],
+                      "categories": {c["id"]: c["covered_by"] for c in cats}}, indent=1))
+    return 0 if out["complete"] else 1
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="agent-21 p49 text-only evidence publisher/verifier/coverage")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -959,6 +1096,7 @@ def main(argv=None) -> int:
     p.add_argument("--require-all-matched", action="store_true",
                    help="fail publish if any golden-ref stage's independently measured b4 exceeds its threshold")
     p.add_argument("--b64-stages", default="")
+    p.add_argument("--description", default="")
     p.add_argument("--no-b64", action="store_true")
     p.set_defaults(func=cmd_publish)
     v = sub.add_parser("verify")
@@ -971,6 +1109,10 @@ def main(argv=None) -> int:
     c.add_argument("--b", required=True)
     c.add_argument("--out", default="")
     c.set_defaults(func=cmd_compare)
+    u = sub.add_parser("union")
+    u.add_argument("--bundles", nargs="+", required=True)
+    u.add_argument("--out", default="")
+    u.set_defaults(func=cmd_union)
     a = ap.parse_args(argv)
     return a.func(a)
 

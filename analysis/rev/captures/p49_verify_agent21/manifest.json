@@ -18,8 +18,8 @@
  },
  "trace": {
   "file": "trace.jsonl",
-  "sha256": "56f0613992663a3dfff343a0a2a88808ef99f9ee3d593cec15fb63914170f63f",
-  "bytes": 251330,
+  "sha256": "03bf94a4bd9d0fa7cdb7931ac3086acfa362323dc508a519c43bbd49201b6c06",
+  "bytes": 250371,
   "record_count": 959,
   "record_type_counts": {
    "ctl_step": 243,
@@ -36,7 +36,8 @@
   },
   "input_count": 120,
   "first_ts_utc": "2026-12-30T09:12:01.952Z",
-  "last_ts_utc": "2026-12-30T10:33:55.646Z"
+  "last_ts_utc": "2026-12-30T10:33:55.646Z",
+  "line_endings": "LF (normalized from raw CRLF at publish time; .gitattributes eol=lf)"
  },
  "golden_manifest": {
   "file": "analysis/rev/captures/golden_manifest.json (p02 branch agent-6/p02)",

@@ -1,0 +1,1537 @@
+{
+ "schema": "dgps4.agent21.p49_verify/1",
+ "task": "p49",
+ "helper": "agent-21",
+ "route": "seeded_continue_late",
+ "description": "independent seeded-save Continue state-checked late-flow capture of the original UE 5.8 shipping exe under D3D11 WARP (960x540), text-only bundle",
+ "session": {
+  "host": "runnervm4wwbs",
+  "user": "runneradmin",
+  "windows": "Windows-2022Server-10.0.20348-SP0",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "exe": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+  "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "exe_bytes": 151393064,
+  "game_args": "-windowed -ResX=960 -ResY=540 -d3d11 -AllowSoftwareRendering -nosplash",
+  "captured_utc": "2026-12-30T11:09:28.421Z",
+  "input_mode": "auto",
+  "trace_schema": "dgps4.capture_trace/1"
+ },
+ "trace": {
+  "file": "trace.jsonl",
+  "sha256": "aba80e8f03d4c9fc12f16bd9191abaed00f1de9e790e56d61f83ae635b72d6f8",
+  "bytes": 250515,
+  "record_count": 1015,
+  "record_type_counts": {
+   "ctl_step": 262,
+   "input": 105,
+   "marker": 4,
+   "process_launch": 1,
+   "screenshot": 121,
+   "session_start": 2,
+   "step_begin": 259,
+   "step_end": 259,
+   "window_found": 1,
+   "window_positioned": 1
+  },
+  "input_count": 105,
+  "first_ts_utc": "2026-12-30T11:09:28.701Z",
+  "last_ts_utc": "2026-12-30T11:52:11.432Z"
+ },
+ "golden_manifest": {
+  "file": "analysis/rev/captures/golden_manifest.json (p02 branch agent-6/p02)",
+  "sha256": "83376820c78163e21629d0cc1ca2f01eb91c244b9dbf2211b32901c494e5841f",
+  "match_threshold_b4": 0.1,
+  "metric_block": "4x4 block mean luma, |dluma|>12 changed-block fraction (p02 classifier)",
+  "metric_grid": "16x9 cell mean luma MAD"
+ },
+ "counts": {
+  "stages_curated": 27,
+  "stages_matched": 20,
+  "distinct_states": 26,
+  "distinct_frame_sha256": 27,
+  "curated_total_png_bytes": 15383221,
+  "boot_video_frames": 0,
+  "b64_shots": 14
+ },
+ "coverage": {
+  "covered_categories": 5,
+  "total_categories": 8,
+  "complete": false,
+  "scope": "slice",
+  "uncovered_categories": [
+   "language_select",
+   "new_game_menu_nav",
+   "cutscene_video"
+  ]
+ },
+ "warnings": [
+  "brief category not covered by this run: language_select",
+  "brief category not covered by this run: new_game_menu_nav",
+  "brief category not covered by this run: cutscene_video"
+ ],
+ "brief_coverage": [
+  {
+   "id": "boot_to_title",
+   "title": "boot -> title (language select, legal, boot video, title)",
+   "covered": true,
+   "matched_stages": [
+    "seed_title_continue",
+    "title_after_autosave"
+   ],
+   "present_stages": [
+    "seed_title_continue",
+    "title_after_autosave"
+   ],
+   "missing_stages": [
+    "boot_black",
+    "language_select",
+    "boot_video_and_title"
+   ],
+   "evidence": [
+    {
+     "stage": "seed_title_continue",
+     "state": "title_main_menu_continue_lit",
+     "file": "shots/013_title_wait_13.png",
+     "ref_score_b4": 0.0195,
+     "grid16x9_mad": 0.944,
+     "matched": true
+    },
+    {
+     "stage": "title_after_autosave",
+     "state": "title_after_autosave",
+     "file": "shots/092_title_after_autosave_01.png",
+     "ref_score_b4": 0.069,
+     "grid16x9_mad": 3.215,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "id": "language_select",
+   "title": "language select",
+   "covered": false,
+   "matched_stages": [],
+   "present_stages": [],
+   "missing_stages": [
+    "language_select"
+   ],
+   "evidence": []
+  },
+  {
+   "id": "new_game_menu_nav",
+   "title": "new game / menu navigation (title settings, difficulty)",
+   "covered": false,
+   "matched_stages": [],
+   "present_stages": [],
+   "missing_stages": [
+    "title_settings_general",
+    "title_settings_language",
+    "newgame_difficulty"
+   ],
+   "evidence": []
+  },
+  {
+   "id": "bar_round",
+   "title": "one bar round: drink / skill / deck / Fam",
+   "covered": true,
+   "matched_stages": [
+    "continue_bar_round1",
+    "continue_bar_round1_b",
+    "bar_resumed",
+    "drink_select"
+   ],
+   "present_stages": [
+    "continue_bar_round1",
+    "continue_bar_round1_b",
+    "bar_resumed",
+    "drink_select",
+    "turn2_board_ready",
+    "turn2_viewhand",
+    "turn2_after_viewhand_back"
+   ],
+   "missing_stages": [
+    "tutorial_drink_event",
+    "bar_round_idle",
+    "bar_round_idle_followup",
+    "bar_viewhand_click1",
+    "bar_hand_area_click",
+    "bar_change_click",
+    "drink_view_status",
+    "drink_choose",
+    "drink_click_middle_glass",
+    "drink_zoom_settled",
+    "drink_back_to_choose",
+    "drink_glass_selected",
+    "drink_selected_glass",
+    "turn2_view_hand",
+    "turn2_view_hand_back",
+    "turn2_pick_a_shot"
+   ],
+   "evidence": [
+    {
+     "stage": "continue_bar_round1",
+     "state": "bar_round1_turn1",
+     "file": "shots/023_continue_bar2_01.png",
+     "ref_score_b4": 0.0808,
+     "grid16x9_mad": 3.528,
+     "matched": true
+    },
+    {
+     "stage": "continue_bar_round1_b",
+     "state": "bar_round1_turn1",
+     "file": "shots/024_continue_bar_round1_b.png",
+     "ref_score_b4": 0.1406,
+     "grid16x9_mad": 5.438,
+     "matched": true
+    },
+    {
+     "stage": "bar_resumed",
+     "state": "bar_resumed",
+     "file": "shots/033_bar_resumed_01.png",
+     "ref_score_b4": 0.1326,
+     "grid16x9_mad": 5.396,
+     "matched": true
+    },
+    {
+     "stage": "drink_select",
+     "state": "drink_select",
+     "file": "shots/043_drink_select_01.png",
+     "ref_score_b4": 0.0684,
+     "grid16x9_mad": 1.597,
+     "matched": true
+    },
+    {
+     "stage": "turn2_board_ready",
+     "state": "turn2_turn2_board",
+     "file": "shots/048_after_drink_pre_01.png",
+     "ref_score_b4": null,
+     "grid16x9_mad": null,
+     "matched": false
+    },
+    {
+     "stage": "turn2_viewhand",
+     "state": "turn2_view_hand",
+     "file": "shots/049_turn2_viewhand_probe.png",
+     "ref_score_b4": null,
+     "grid16x9_mad": null,
+     "matched": false
+    },
+    {
+     "stage": "turn2_after_viewhand_back",
+     "state": "turn2_bar",
+     "file": "shots/051_after_viewhand_back.png",
+     "ref_score_b4": null,
+     "grid16x9_mad": null,
+     "matched": false
+    }
+   ]
+  },
+  {
+   "id": "search_branch",
+   "title": "search branch (explore, Fam talk, bar drink, result)",
+   "covered": true,
+   "matched_stages": [
+    "post_round_explore",
+    "continue_explore",
+    "explore_deception_cards",
+    "explore_walk_w3",
+    "search_talk",
+    "search_talk_c4"
+   ],
+   "present_stages": [
+    "post_round_explore",
+    "continue_explore",
+    "explore_deception_cards",
+    "explore_walk_w3",
+    "search_talk",
+    "search_talk_c4",
+    "search_bar_choose5"
+   ],
+   "missing_stages": [
+    "search_explore",
+    "search_fam_talk",
+    "search_bar_drink",
+    "search_bar_result",
+    "final_explore"
+   ],
+   "evidence": [
+    {
+     "stage": "post_round_explore",
+     "state": "post_round_explore",
+     "file": "shots/081_post_explore_03.png",
+     "ref_score_b4": 0.1118,
+     "grid16x9_mad": 7.562,
+     "matched": true
+    },
+    {
+     "stage": "continue_explore",
+     "state": "continue_explore",
+     "file": "shots/094_continue_explore_02.png",
+     "ref_score_b4": 0.0209,
+     "grid16x9_mad": 1.931,
+     "matched": true
+    },
+    {
+     "stage": "explore_deception_cards",
+     "state": "explore_deception_cards",
+     "file": "shots/098_explore_deception_01.png",
+     "ref_score_b4": 0.0007,
+     "grid16x9_mad": 0.056,
+     "matched": true
+    },
+    {
+     "stage": "explore_walk_w3",
+     "state": "explore_walk",
+     "file": "shots/103_explore_w3.png",
+     "ref_score_b4": 0.0271,
+     "grid16x9_mad": 2.201,
+     "matched": true
+    },
+    {
+     "stage": "search_talk",
+     "state": "search_talk",
+     "file": "shots/107_search_talk_01.png",
+     "ref_score_b4": 0.0719,
+     "grid16x9_mad": 0.951,
+     "matched": true
+    },
+    {
+     "stage": "search_talk_c4",
+     "state": "search_talk_c4",
+     "file": "shots/111_search_talk_c4.png",
+     "ref_score_b4": 0.0177,
+     "grid16x9_mad": 1.215,
+     "matched": true
+    },
+    {
+     "stage": "search_bar_choose5",
+     "state": "search_bar_choose",
+     "file": "shots/116_search_bar_choose5.png",
+     "ref_score_b4": null,
+     "grid16x9_mad": null,
+     "matched": false
+    }
+   ]
+  },
+  {
+   "id": "result_screen",
+   "title": "result screen (level tutorial + LEVEL result)",
+   "covered": true,
+   "matched_stages": [
+    "level_popup",
+    "level_stats_screen"
+   ],
+   "present_stages": [
+    "level_popup",
+    "level_stats_screen"
+   ],
+   "missing_stages": [
+    "level_tutorial",
+    "result_level",
+    "bust_puke"
+   ],
+   "evidence": [
+    {
+     "stage": "level_popup",
+     "state": "level_popup",
+     "file": "shots/075_finish_puke_b.png",
+     "ref_score_b4": 0.0,
+     "grid16x9_mad": 0.0,
+     "matched": true
+    },
+    {
+     "stage": "level_stats_screen",
+     "state": "level_stats_screen",
+     "file": "shots/077_level_stats_01.png",
+     "ref_score_b4": 0.0112,
+     "grid16x9_mad": 0.292,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "id": "pause_settings",
+   "title": "pause / settings (in-game pause, settings, to-title dialog)",
+   "covered": true,
+   "matched_stages": [
+    "ingame_pause_menu",
+    "ingame_settings_general",
+    "ingame_settings_language",
+    "post_round_pause",
+    "deception_cards",
+    "to_title_confirm"
+   ],
+   "present_stages": [
+    "ingame_pause_menu",
+    "ingame_settings_general",
+    "ingame_settings_sound",
+    "ingame_settings_language",
+    "back_to_pause",
+    "pause_closed",
+    "post_round_pause",
+    "deception_cards",
+    "to_title_confirm"
+   ],
+   "missing_stages": [
+    "pause_menu",
+    "ingame_settings",
+    "to_title_dialog"
+   ],
+   "evidence": [
+    {
+     "stage": "ingame_pause_menu",
+     "state": "ingame_pause_menu",
+     "file": "shots/027_pause_02.png",
+     "ref_score_b4": 0.0507,
+     "grid16x9_mad": 1.812,
+     "matched": true
+    },
+    {
+     "stage": "ingame_settings_general",
+     "state": "ingame_settings_general",
+     "file": "shots/028_settings_gen_01.png",
+     "ref_score_b4": 0.0346,
+     "grid16x9_mad": 1.174,
+     "matched": true
+    },
+    {
+     "stage": "ingame_settings_sound",
+     "state": "ingame_settings_sound",
+     "file": "shots/029_settings_sound.png",
+     "ref_score_b4": null,
+     "grid16x9_mad": null,
+     "matched": false
+    },
+    {
+     "stage": "ingame_settings_language",
+     "state": "ingame_settings_language",
+     "file": "shots/030_settings_lang_01.png",
+     "ref_score_b4": 0.0526,
+     "grid16x9_mad": 1.729,
+     "matched": true
+    },
+    {
+     "stage": "back_to_pause",
+     "state": "back_to_pause",
+     "file": "shots/031_back_to_pause.png",
+     "ref_score_b4": null,
+     "grid16x9_mad": null,
+     "matched": false
+    },
+    {
+     "stage": "pause_closed",
+     "state": "pause_closed",
+     "file": "shots/032_pause_closed.png",
+     "ref_score_b4": null,
+     "grid16x9_mad": null,
+     "matched": false
+    },
+    {
+     "stage": "post_round_pause",
+     "state": "post_round_pause",
+     "file": "shots/084_post_pause_01.png",
+     "ref_score_b4": 0.0068,
+     "grid16x9_mad": 0.292,
+     "matched": true
+    },
+    {
+     "stage": "deception_cards",
+     "state": "deception_cards",
+     "file": "shots/086_deception_cards_01.png",
+     "ref_score_b4": 0.0007,
+     "grid16x9_mad": 0.431,
+     "matched": true
+    },
+    {
+     "stage": "to_title_confirm",
+     "state": "to_title_confirm",
+     "file": "shots/089_to_title_02.png",
+     "ref_score_b4": 0.001,
+     "grid16x9_mad": 0.028,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "id": "cutscene_video",
+   "title": "cutscene / video (boot logo video, story cutscene, skip dialog)",
+   "covered": false,
+   "matched_stages": [],
+   "present_stages": [],
+   "missing_stages": [
+    "story_cutscene_1",
+    "story_skip_dialog",
+    "boot_video_frame_1",
+    "boot_video_frame_2",
+    "boot_video_frame_3"
+   ],
+   "evidence": []
+  }
+ ],
+ "stages": [
+  {
+   "stage": "seed_title_continue",
+   "segment": "boot_title",
+   "state": "title_main_menu_continue_lit",
+   "file": "shots/013_title_wait_13.png",
+   "trace_seq": 13,
+   "ts_utc": "2026-12-30T11:14:15.163Z",
+   "t_ms": 286979,
+   "width": 960,
+   "height": 540,
+   "bytes": 570635,
+   "sha256": "64857791ac3bd2d4c276299e26bc6f30921b363dde82f01fcc771d1d1ba40bdf",
+   "frame_sha256": "92eb3f66d1ee55752a85af5f8cc9e5c987984864e16b7e0e97d33e2e18525731",
+   "stats": {
+    "mean_luma": 40.332,
+    "std_luma": 35.092,
+    "lit_ratio": 0.66913,
+    "sample_step": 2
+   },
+   "golden_tag": "title_after_save_b",
+   "golden_ref": "139_title_after_save_b.png",
+   "driver_match": true,
+   "driver_score": 0.0195,
+   "adopted_from_diag": false,
+   "ref_file": "139_title_after_save_b.png",
+   "ref_sha256": "85575c7d5d6b3427130bc15cd50bb8ead9fa2e292224f7a8c5371d666a51b002",
+   "match_threshold_b4": 0.15,
+   "ref_score_b4_measured": 0.0195,
+   "ref_grid16x9_mad_measured": 0.944,
+   "ref_pixel_measured": {
+    "same_dims": true,
+    "sample_step": 2,
+    "samples": 129600,
+    "mean_abs_rgb_diff": 2.552,
+    "pct_pixels_changed_gt16": 1.84
+   },
+   "ref_match_measured": true
+  },
+  {
+   "stage": "continue_bar_round1",
+   "segment": "bar_round",
+   "state": "bar_round1_turn1",
+   "file": "shots/023_continue_bar2_01.png",
+   "trace_seq": 23,
+   "ts_utc": "2026-12-30T11:16:56.518Z",
+   "t_ms": 448334,
+   "width": 960,
+   "height": 540,
+   "bytes": 701128,
+   "sha256": "d5a7aa29353c5e57c60a8cd979a4f11b8530505f1de203e81f269689cc039899",
+   "frame_sha256": "be14bacc5f3e916302273b6a5517c3ce36ff31b7e2a924c951afae29bd3fd8c3",
+   "stats": {
+    "mean_luma": 65.958,
+    "std_luma": 66.65,
+    "lit_ratio": 0.65573,
+    "sample_step": 2
+   },
+   "golden_tag": "bar_viewhand",
+   "golden_ref": "058_bar_viewhand.png",
+   "driver_match": true,
+   "driver_score": 0.0808,
+   "adopted_from_diag": false,
+   "ref_file": "058_bar_viewhand.png",
+   "ref_sha256": "df1e5abd02bf3abda99a76abdb6ad4e79abddeadaa540ab7b49995939f2d72cb",
+   "match_threshold_b4": 0.22,
+   "ref_score_b4_measured": 0.0808,
+   "ref_grid16x9_mad_measured": 3.528,
+   "ref_pixel_measured": {
+    "same_dims": true,
+    "sample_step": 2,
+    "samples": 129600,
+    "mean_abs_rgb_diff": 6.869,
+    "pct_pixels_changed_gt16": 8.79
+   },
+   "ref_match_measured": true
+  },
+  {
+   "stage": "continue_bar_round1_b",
+   "segment": "bar_round",
+   "state": "bar_round1_turn1",
+   "file": "shots/024_continue_bar_round1_b.png",
+   "trace_seq": 24,
+   "ts_utc": "2026-12-30T11:17:13.535Z",
+   "t_ms": 465351,
+   "width": 960,
+   "height": 540,
+   "bytes": 678703,
+   "sha256": "e65454f4348b4bde8705dc2fec7c1578c758bc90e150b85424e6676a7b556388",
+   "frame_sha256": "8416dbe5869017d041a55b0a6a0735488804049e63d3bd8a08a5364225486d63",
+   "stats": {
+    "mean_luma": 63.307,
+    "std_luma": 65.706,
+    "lit_ratio": 0.64333,
+    "sample_step": 2
+   },
+   "golden_tag": "bar_idle_1",
+   "golden_ref": "057_bar_idle_1.png",
+   "driver_match": true,
+   "driver_score": 0.1406,
+   "adopted_from_diag": false,
+   "ref_file": "057_bar_idle_1.png",
+   "ref_sha256": "d60cbdb9dd69fc0286256bc49845b799efe33178846e99170f217855d34e3b10",
+   "match_threshold_b4": 0.22,
+   "ref_score_b4_measured": 0.1406,
+   "ref_grid16x9_mad_measured": 5.438,
+   "ref_pixel_measured": {
+    "same_dims": true,
+    "sample_step": 2,
+    "samples": 129600,
+    "mean_abs_rgb_diff": 9.374,
+    "pct_pixels_changed_gt16": 16.67
+   },
+   "ref_match_measured": true
+  },
+  {
+   "stage": "ingame_pause_menu",
+   "segment": "pause_settings",
+   "state": "ingame_pause_menu",
+   "file": "shots/027_pause_02.png",
+   "trace_seq": 27,
+   "ts_utc": "2026-12-30T11:17:56.348Z",
+   "t_ms": 508164,
+   "width": 960,
+   "height": 540,
+   "bytes": 426455,
+   "sha256": "0348614612ff74ef87998e6c8a9836f8c565a9d86becb6240e48c37928f7b2fa",
+   "frame_sha256": "4005a78a91aef08bb7c35c24b0fd838f53dedef102fc8958efa51e6598317922",
+   "stats": {
+    "mean_luma": 41.469,
+    "std_luma": 43.317,
+    "lit_ratio": 0.59142,
+    "sample_step": 2
+   },
+   "golden_tag": "ingame_pause4",
+   "golden_ref": "127_ingame_pause4.png",
+   "driver_match": true,
+   "driver_score": 0.0507,
+   "adopted_from_diag": false,
+   "ref_file": "127_ingame_pause4.png",
+   "ref_sha256": "adb42c5c3869806f4c76e5765707fc5c0858ab899732843c238d25637a4e47d3",
+   "match_threshold_b4": 0.12,
+   "ref_score_b4_measured": 0.0507,
+   "ref_grid16x9_mad_measured": 1.812,
+   "ref_pixel_measured": {
+    "same_dims": true,
+    "sample_step": 2,
+    "samples": 129600,
+    "mean_abs_rgb_diff": 2.942,
+    "pct_pixels_changed_gt16": 4.81
+   },
+   "ref_match_measured": true
+  },
+  {
+   "stage": "ingame_settings_general",
+   "segment": "pause_settings",
+   "state": "ingame_settings_general",
+   "file": "shots/028_settings_gen_01.png",
+   "trace_seq": 28,
+   "ts_utc": "2026-12-30T11:18:14.699Z",
+   "t_ms": 526515,
+   "width": 960,
+   "height": 540,
+   "bytes": 372539,
+   "sha256": "7125fe8f561a2c2fd84d727cf52f34855f8a162c7f75974084bd599831e67deb",
+   "frame_sha256": "93bdd8e0c75e8d97701e5ed4bdcda478822c2f595d2ab5e12f6d889149f47bf1",
+   "stats": {
+    "mean_luma": 35.098,
+    "std_luma": 44.939,
+    "lit_ratio": 0.44451,
+    "sample_step": 2
+   },
+   "golden_tag": "ingame_settings2",
+   "golden_ref": "129_ingame_settings2.png",
+   "driver_match": true,
+   "driver_score": 0.0346,
+   "adopted_from_diag": false,
+   "ref_file": "129_ingame_settings2.png",
+   "ref_sha256": "ce47b5be797a127ad1a9c89e902e170f1002c1b3198f4d02a4c167b02e58b612",
+   "match_threshold_b4": 0.12,
+   "ref_score_b4_measured": 0.0346,
+   "ref_grid16x9_mad_measured": 1.174,
+   "ref_pixel_measured": {
+    "same_dims": true,
+    "sample_step": 2,
+    "samples": 129600,
+    "mean_abs_rgb_diff": 1.58,
+    "pct_pixels_changed_gt16": 3.48
+   },
+   "ref_match_measured": true
+  },
+  {
+   "stage": "ingame_settings_sound",
+   "segment": "pause_settings",
+   "state": "ingame_settings_sound",
+   "file": "shots/029_settings_sound.png",
+   "trace_seq": 29,
+   "ts_utc": "2026-12-30T11:18:33.803Z",
+   "t_ms": 545619,
+   "width": 960,
+   "height": 540,
+   "bytes": 392083,
+   "sha256": "f1de9cef0564ffcc2a1b559a9ea64a939d7cc7c2c26fd9665c00cc1c042fa3cc",
+   "frame_sha256": "6407db32f55bc4e04c9536a97211dceb166787b297bfc387f4b19ed3ec7ed786",
+   "stats": {
+    "mean_luma": 38.761,
+    "std_luma": 39.224,
+    "lit_ratio": 0.57267,
+    "sample_step": 2
+   },
+   "golden_tag": null,
+   "golden_ref": null,
+   "driver_match": null,
+   "driver_score": 0.2257,
+   "adopted_from_diag": false
+  },
+  {
+   "stage": "ingame_settings_language",
+   "segment": "pause_settings",
+   "state": "ingame_settings_language",
+   "file": "shots/030_settings_lang_01.png",
+   "trace_seq": 30,
+   "ts_utc": "2026-12-30T11:18:52.199Z",
+   "t_ms": 564016,
+   "width": 960,
+   "height": 540,
+   "bytes": 438088,
+   "sha256": "cb9e9dbfc1eef700eacc303a844555f2ca1c93068d31854cb37b2bc72c5dec83",
+   "frame_sha256": "9554f149b0ef2e166736db12561ab8d561bdde796976beb054d1885abf86a67b",
+   "stats": {
+    "mean_luma": 41.844,
+    "std_luma": 39.131,
+    "lit_ratio": 0.61341,
+    "sample_step": 2
+   },
+   "golden_tag": "settings_language",
+   "golden_ref": "012_settings_language.png",
+   "driver_match": true,
+   "driver_score": 0.0526,
+   "adopted_from_diag": false,
+   "ref_file": "012_settings_language.png",
+   "ref_sha256": "1912b7ed80a5b3efde27ce688624f2d8d336dc62682977e78137651858e7f980",
+   "match_threshold_b4": 0.12,
+   "ref_score_b4_measured": 0.0526,
+   "ref_grid16x9_mad_measured": 1.729,
+   "ref_pixel_measured": {
+    "same_dims": true,
+    "sample_step": 2,
+    "samples": 129600,
+    "mean_abs_rgb_diff": 2.057,
+    "pct_pixels_changed_gt16": 5.45
+   },
+   "ref_match_measured": true
+  },
+  {
+   "stage": "back_to_pause",
+   "segment": "pause_settings",
+   "state": "back_to_pause",
+   "file": "shots/031_back_to_pause.png",
+   "trace_seq": 31,
+   "ts_utc": "2026-12-30T11:19:10.373Z",
+   "t_ms": 582192,
+   "width": 960,
+   "height": 540,
+   "bytes": 444280,
+   "sha256": "7d561377b321cee0a2012278c055985da46dd02f5378aff0fe79b6935965e343",
+   "frame_sha256": "dfcc348cf60776da23b34b7e701cef921547913d6ee0d434f611474f16b398e3",
+   "stats": {
+    "mean_luma": 41.444,
+    "std_luma": 38.514,
+    "lit_ratio": 0.61314,
+    "sample_step": 2
+   },
+   "golden_tag": null,
+   "golden_ref": null,
+   "driver_match": null,
+   "driver_score": 0.061,
+   "adopted_from_diag": false
+  },
+  {
+   "stage": "pause_closed",
+   "segment": "pause_settings",
+   "state": "pause_closed",
+   "file": "shots/032_pause_closed.png",
+   "trace_seq": 32,
+   "ts_utc": "2026-12-30T11:19:29.715Z",
+   "t_ms": 601531,
+   "width": 960,
+   "height": 540,
+   "bytes": 713854,
+   "sha256": "dedbe45391b02f332b1daf7835d66459487cf823285b30ffbfbc31cfbb06b4a4",
+   "frame_sha256": "697fe72ef035762756f226414a89af8a293f3d0c3e6019dbd10467ee2253e162",
+   "stats": {
+    "mean_luma": 66.622,
+    "std_luma": 65.53,
+    "lit_ratio": 0.68215,
+    "sample_step": 2
+   },
+   "golden_tag": null,
+   "golden_ref": null,
+   "driver_match": null,
+   "driver_score": 0.0846,
+   "adopted_from_diag": false
+  },
+  {
+   "stage": "bar_resumed",
+   "segment": "bar_round",
+   "state": "bar_resumed",
+   "file": "shots/033_bar_resumed_01.png",
+   "trace_seq": 33,
+   "ts_utc": "2026-12-30T11:19:43.866Z",
+   "t_ms": 615682,
+   "width": 960,
+   "height": 540,
+   "bytes": 679321,
+   "sha256": "c53591652d6dee6e90265b65e100427cf6d9eb04e2582208c833c44fa6a94215",
+   "frame_sha256": "da92af7158905a119ed4e4d5c74d0711d4b4bb33660e5ea6a8aeaf3c82816764",
+   "stats": {
+    "mean_luma": 63.042,
+    "std_luma": 65.334,
+    "lit_ratio": 0.64374,
+    "sample_step": 2
+   },
+   "golden_tag": "bar_idle_1",
+   "golden_ref": "057_bar_idle_1.png",
+   "driver_match": true,
+   "driver_score": 0.1326,
+   "adopted_from_diag": false,
+   "ref_file": "057_bar_idle_1.png",
+   "ref_sha256": "d60cbdb9dd69fc0286256bc49845b799efe33178846e99170f217855d34e3b10",
+   "match_threshold_b4": 0.22,
+   "ref_score_b4_measured": 0.1326,
+   "ref_grid16x9_mad_measured": 5.396,
+   "ref_pixel_measured": {
+    "same_dims": true,
+    "sample_step": 2,
+    "samples": 129600,
+    "mean_abs_rgb_diff": 8.548,
+    "pct_pixels_changed_gt16": 14.95
+   },
+   "ref_match_measured": true
+  },
+  {
+   "stage": "drink_select",
+   "segment": "bar_round",
+   "state": "drink_select",
+   "file": "shots/043_drink_select_01.png",
+   "trace_seq": 43,
+   "ts_utc": "2026-12-30T11:22:42.708Z",
+   "t_ms": 794556,
+   "width": 960,
+   "height": 540,
+   "bytes": 748944,
+   "sha256": "c8144460f1e0fd0952a79470cdfa9f06feca614fb683f7f5b13aefbe49ec4165",
+   "frame_sha256": "77dd17f5547d0cc1f61b14eb3a4dac53a22d6c38f4792665b8945595ed809aa7",
+   "stats": {
+    "mean_luma": 55.037,
+    "std_luma": 59.913,
+    "lit_ratio": 0.55824,
+    "sample_step": 2
+   },
+   "golden_tag": "drink_choose_mid",
+   "golden_ref": "086_drink_choose_mid.png",
+   "driver_match": true,
+   "driver_score": 0.0684,
+   "adopted_from_diag": false,
+   "ref_file": "086_drink_choose_mid.png",
+   "ref_sha256": "1a74a2e13eff49accaedfaea8c9bad9752813c5d0bb935cdf531d42ac77849f0",
+   "match_threshold_b4": 0.18,
+   "ref_score_b4_measured": 0.0684,
+   "ref_grid16x9_mad_measured": 1.597,
+   "ref_pixel_measured": {
+    "same_dims": true,
+    "sample_step": 2,
+    "samples": 129600,
+    "mean_abs_rgb_diff": 5.362,
+    "pct_pixels_changed_gt16": 7.36
+   },
+   "ref_match_measured": true
+  },
+  {
+   "stage": "turn2_board_ready",
+   "segment": "bar_round",
+   "state": "turn2_turn2_board",
+   "file": "shots/048_after_drink_pre_01.png",
+   "trace_seq": 48,
+   "ts_utc": "2026-12-30T11:24:16.850Z",
+   "t_ms": 888667,
+   "width": 960,
+   "height": 540,
+   "bytes": 734615,
+   "sha256": "fdf93c2bbf8bec8d8d4df52f9aae395fd998db9314eb3bb6013039e3d14d5e05",
+   "frame_sha256": "25a5d70627c8d45012ad44246d51493054a3780f1bf2d130e8b69e7a0f96d2d0",
+   "stats": {
+    "mean_luma": 71.504,
+    "std_luma": 68.888,
+    "lit_ratio": 0.68684,
+    "sample_step": 2
+   },
+   "golden_tag": null,
+   "golden_ref": null,
+   "driver_match": null,
+   "driver_score": 0.1325,
+   "adopted_from_diag": false
+  },
+  {
+   "stage": "turn2_viewhand",
+   "segment": "bar_round",
+   "state": "turn2_view_hand",
+   "file": "shots/049_turn2_viewhand_probe.png",
+   "trace_seq": 49,
+   "ts_utc": "2026-12-30T11:30:39.747Z",
+   "t_ms": 1271563,
+   "width": 960,
+   "height": 540,
+   "bytes": 848884,
+   "sha256": "d43f92aba585e066fb1282da3d7dd1b16a80c62f02e622a423c61e888c548c99",
+   "frame_sha256": "494b700cf7ccc3ba2fc6b42e51fca2ea527964e003beab5a8e707826e02260f9",
+   "stats": {
+    "mean_luma": 56.265,
+    "std_luma": 48.743,
+    "lit_ratio": 0.72785,
+    "sample_step": 2
+   },
+   "golden_tag": null,
+   "golden_ref": null,
+   "driver_match": null,
+   "driver_score": 0.4672,
+   "adopted_from_diag": false
+  },
+  {
+   "stage": "turn2_after_viewhand_back",
+   "segment": "bar_round",
+   "state": "turn2_bar",
+   "file": "shots/051_after_viewhand_back.png",
+   "trace_seq": 51,
+   "ts_utc": "2026-12-30T11:31:15.330Z",
+   "t_ms": 1307151,
+   "width": 960,
+   "height": 540,
+   "bytes": 753854,
+   "sha256": "5a638cb23fecf31381c5b6be4616ff506abd23cddbe24cc2a64b3c2ea031afbb",
+   "frame_sha256": "597ee5aa1d896c9e66ba7e4ac0832b993fa6318b67df8571b4676151042b197b",
+   "stats": {
+    "mean_luma": 64.635,
+    "std_luma": 63.58,
+    "lit_ratio": 0.65347,
+    "sample_step": 2
+   },
+   "golden_tag": null,
+   "golden_ref": null,
+   "driver_match": null,
+   "driver_score": 0.2407,
+   "adopted_from_diag": false
+  },
+  {
+   "stage": "level_popup",
+   "segment": "result",
+   "state": "level_popup",
+   "file": "shots/075_finish_puke_b.png",
+   "trace_seq": 75,
+   "ts_utc": "2026-12-30T11:38:23.723Z",
+   "t_ms": 1735539,
+   "width": 960,
+   "height": 540,
+   "bytes": 174063,
+   "sha256": "cc000a9cad9c616931fc56daf6fcecd44615272bad64d148a3617b103e7bc57c",
+   "frame_sha256": "47dfb63df54a43c0fd1dbb1f666b852aa315bbbb5043c0a4e02643ab7d75c6c2",
+   "stats": {
+    "mean_luma": 12.164,
+    "std_luma": 32.607,
+    "lit_ratio": 0.12387,
+    "sample_step": 2
+   },
+   "golden_tag": "after_fade",
+   "golden_ref": "118_after_fade.png",
+   "driver_match": true,
+   "driver_score": 0.0,
+   "adopted_from_diag": false,
+   "ref_file": "118_after_fade.png",
+   "ref_sha256": "61ec609e7319d26db5d8e887beb1929e22680f3003d2b9635d33dc169eae6d98",
+   "match_threshold_b4": 0.06,
+   "ref_score_b4_measured": 0.0,
+   "ref_grid16x9_mad_measured": 0.0,
+   "ref_pixel_measured": {
+    "same_dims": true,
+    "sample_step": 2,
+    "samples": 129600,
+    "mean_abs_rgb_diff": 0.001,
+    "pct_pixels_changed_gt16": 0.0
+   },
+   "ref_match_measured": true
+  },
+  {
+   "stage": "level_stats_screen",
+   "segment": "result",
+   "state": "level_stats_screen",
+   "file": "shots/077_level_stats_01.png",
+   "trace_seq": 77,
+   "ts_utc": "2026-12-30T11:38:55.605Z",
+   "t_ms": 1767421,
+   "width": 960,
+   "height": 540,
+   "bytes": 224494,
+   "sha256": "5486a12aca5deb4b251a287e2fae04a2a120bd1fae3bad276988ec3f3e036a99",
+   "frame_sha256": "86b58cbbdbc43d1b066a6eb432c320e2eec493cd04baf95d59fc29467a96bff8",
+   "stats": {
+    "mean_luma": 16.807,
+    "std_luma": 30.642,
+    "lit_ratio": 0.26853,
+    "sample_step": 2
+   },
+   "golden_tag": "after_level_ok2",
+   "golden_ref": "121_after_level_ok2.png",
+   "driver_match": true,
+   "driver_score": 0.0112,
+   "adopted_from_diag": false,
+   "ref_file": "121_after_level_ok2.png",
+   "ref_sha256": "f3c64c477abfc2ab846bb71a0a3d648e80fc32e6096da4e188a20f1c04c69683",
+   "match_threshold_b4": 0.06,
+   "ref_score_b4_measured": 0.0112,
+   "ref_grid16x9_mad_measured": 0.292,
+   "ref_pixel_measured": {
+    "same_dims": true,
+    "sample_step": 2,
+    "samples": 129600,
+    "mean_abs_rgb_diff": 0.461,
+    "pct_pixels_changed_gt16": 1.13
+   },
+   "ref_match_measured": true
+  },
+  {
+   "stage": "post_round_explore",
+   "segment": "search",
+   "state": "post_round_explore",
+   "file": "shots/081_post_explore_03.png",
+   "trace_seq": 81,
+   "ts_utc": "2026-12-30T11:39:54.654Z",
+   "t_ms": 1826470,
+   "width": 960,
+   "height": 540,
+   "bytes": 788879,
+   "sha256": "2f60730f953038e2488f2c6bdbd9810c190a5484e82321ed27507b31fc653d43",
+   "frame_sha256": "e7c3284a52786af70f7523d917805b49af3eaf246016e5655e520202067187da",
+   "stats": {
+    "mean_luma": 38.243,
+    "std_luma": 49.418,
+    "lit_ratio": 0.50715,
+    "sample_step": 2
+   },
+   "golden_tag": "continue_load3",
+   "golden_ref": "142_continue_load3.png",
+   "driver_match": true,
+   "driver_score": 0.1118,
+   "adopted_from_diag": false,
+   "ref_file": "142_continue_load3.png",
+   "ref_sha256": "a162abb702c35f38d84456f1f3679c37f9583977f811c29939c574e01937f9e5",
+   "match_threshold_b4": 0.18,
+   "ref_score_b4_measured": 0.1118,
+   "ref_grid16x9_mad_measured": 7.562,
+   "ref_pixel_measured": {
+    "same_dims": true,
+    "sample_step": 2,
+    "samples": 129600,
+    "mean_abs_rgb_diff": 10.206,
+    "pct_pixels_changed_gt16": 17.77
+   },
+   "ref_match_measured": true
+  },
+  {
+   "stage": "post_round_pause",
+   "segment": "pause_settings",
+   "state": "post_round_pause",
+   "file": "shots/084_post_pause_01.png",
+   "trace_seq": 84,
+   "ts_utc": "2026-12-30T11:40:46.831Z",
+   "t_ms": 1878647,
+   "width": 960,
+   "height": 540,
+   "bytes": 420868,
+   "sha256": "f94c1d388877c56d0f7ac22a5c2a140a142675830cc104d716f51e4f3b0fc5f2",
+   "frame_sha256": "6bebb0870fc4f1f40cc29508c4b9639a09e5e8dcc7b8b4236c060e7e98dd3a59",
+   "stats": {
+    "mean_luma": 40.648,
+    "std_luma": 44.138,
+    "lit_ratio": 0.57133,
+    "sample_step": 2
+   },
+   "golden_tag": "ingame_pause4",
+   "golden_ref": "127_ingame_pause4.png",
+   "driver_match": true,
+   "driver_score": 0.0068,
+   "adopted_from_diag": false,
+   "ref_file": "127_ingame_pause4.png",
+   "ref_sha256": "adb42c5c3869806f4c76e5765707fc5c0858ab899732843c238d25637a4e47d3",
+   "match_threshold_b4": 0.12,
+   "ref_score_b4_measured": 0.0068,
+   "ref_grid16x9_mad_measured": 0.292,
+   "ref_pixel_measured": {
+    "same_dims": true,
+    "sample_step": 2,
+    "samples": 129600,
+    "mean_abs_rgb_diff": 0.751,
+    "pct_pixels_changed_gt16": 0.52
+   },
+   "ref_match_measured": true
+  },
+  {
+   "stage": "deception_cards",
+   "segment": "pause_settings",
+   "state": "deception_cards",
+   "file": "shots/086_deception_cards_01.png",
+   "trace_seq": 86,
+   "ts_utc": "2026-12-30T11:41:19.863Z",
+   "t_ms": 1911679,
+   "width": 960,
+   "height": 540,
+   "bytes": 494270,
+   "sha256": "ecf65d8f4a1241bb692554c0241c71f2b90898c016ab0ef33ebb6da60b70e6fc",
+   "frame_sha256": "b2965beb53b43e3209007997350714fca392692910710a89aae3c12c69b3c0e2",
+   "stats": {
+    "mean_luma": 37.129,
+    "std_luma": 28.011,
+    "lit_ratio": 0.59328,
+    "sample_step": 2
+   },
+   "golden_tag": "deception_click_b",
+   "golden_ref": "144_deception_click_b.png",
+   "driver_match": true,
+   "driver_score": 0.0007,
+   "adopted_from_diag": false,
+   "ref_file": "144_deception_click_b.png",
+   "ref_sha256": "7b8e3eb13266dc648f7966478ba82f72214cc039d31f8273c376469b32775772",
+   "match_threshold_b4": 0.06,
+   "ref_score_b4_measured": 0.0007,
+   "ref_grid16x9_mad_measured": 0.431,
+   "ref_pixel_measured": {
+    "same_dims": true,
+    "sample_step": 2,
+    "samples": 129600,
+    "mean_abs_rgb_diff": 0.435,
+    "pct_pixels_changed_gt16": 0.08
+   },
+   "ref_match_measured": true
+  },
+  {
+   "stage": "to_title_confirm",
+   "segment": "title",
+   "state": "to_title_confirm",
+   "file": "shots/089_to_title_02.png",
+   "trace_seq": 89,
+   "ts_utc": "2026-12-30T11:42:14.392Z",
+   "t_ms": 1966209,
+   "width": 960,
+   "height": 540,
+   "bytes": 175387,
+   "sha256": "7e8459a8d56dd8447149359adb56cecaee7f3309afa75930750b906a12713b86",
+   "frame_sha256": "6a6e2a5172c076e93e65574826d2d6d0c13bcfec54a424aadd649ea16f100a8c",
+   "stats": {
+    "mean_luma": 12.267,
+    "std_luma": 31.419,
+    "lit_ratio": 0.11128,
+    "sample_step": 2
+   },
+   "golden_tag": "to_title_dlg_b",
+   "golden_ref": "137_to_title_dlg_b.png",
+   "driver_match": true,
+   "driver_score": 0.001,
+   "adopted_from_diag": false,
+   "ref_file": "137_to_title_dlg_b.png",
+   "ref_sha256": "7ebafdd1e276025ddfc72ec6758be4091b0d61db326500f1bc184e67d8099adf",
+   "match_threshold_b4": 0.06,
+   "ref_score_b4_measured": 0.001,
+   "ref_grid16x9_mad_measured": 0.028,
+   "ref_pixel_measured": {
+    "same_dims": true,
+    "sample_step": 2,
+    "samples": 129600,
+    "mean_abs_rgb_diff": 0.075,
+    "pct_pixels_changed_gt16": 0.19
+   },
+   "ref_match_measured": true
+  },
+  {
+   "stage": "title_after_autosave",
+   "segment": "title",
+   "state": "title_after_autosave",
+   "file": "shots/092_title_after_autosave_01.png",
+   "trace_seq": 92,
+   "ts_utc": "2026-12-30T11:43:14.954Z",
+   "t_ms": 2026770,
+   "width": 960,
+   "height": 540,
+   "bytes": 558137,
+   "sha256": "0cc01ac4ba5d6b9418b8c845aa317d8a18dbc2739a6d432b4bcfe2e7617686cb",
+   "frame_sha256": "f9b1ded6b41547867e0fdc4c287170ace09f8c3ce06fc8ba3da3b91b2bd60214",
+   "stats": {
+    "mean_luma": 40.331,
+    "std_luma": 34.34,
+    "lit_ratio": 0.68833,
+    "sample_step": 2
+   },
+   "golden_tag": "title_after_save_b",
+   "golden_ref": "139_title_after_save_b.png",
+   "driver_match": true,
+   "driver_score": 0.069,
+   "adopted_from_diag": false,
+   "ref_file": "139_title_after_save_b.png",
+   "ref_sha256": "85575c7d5d6b3427130bc15cd50bb8ead9fa2e292224f7a8c5371d666a51b002",
+   "match_threshold_b4": 0.15,
+   "ref_score_b4_measured": 0.069,
+   "ref_grid16x9_mad_measured": 3.215,
+   "ref_pixel_measured": {
+    "same_dims": true,
+    "sample_step": 2,
+    "samples": 129600,
+    "mean_abs_rgb_diff": 3.841,
+    "pct_pixels_changed_gt16": 8.58
+   },
+   "ref_match_measured": true
+  },
+  {
+   "stage": "continue_explore",
+   "segment": "search",
+   "state": "continue_explore",
+   "file": "shots/094_continue_explore_02.png",
+   "trace_seq": 94,
+   "ts_utc": "2026-12-30T11:43:50.580Z",
+   "t_ms": 2062396,
+   "width": 960,
+   "height": 540,
+   "bytes": 684117,
+   "sha256": "48305281306c2680960fb1f83700d4b5d2ee71a90c4534d89c9c02c044d5fb20",
+   "frame_sha256": "431526905d4e6a51dc844756ffe6af9988a0b0e996bf5f5294d97f8b40a64521",
+   "stats": {
+    "mean_luma": 37.224,
+    "std_luma": 48.596,
+    "lit_ratio": 0.42352,
+    "sample_step": 2
+   },
+   "golden_tag": "continue_load3",
+   "golden_ref": "142_continue_load3.png",
+   "driver_match": true,
+   "driver_score": 0.0209,
+   "adopted_from_diag": false,
+   "ref_file": "142_continue_load3.png",
+   "ref_sha256": "a162abb702c35f38d84456f1f3679c37f9583977f811c29939c574e01937f9e5",
+   "match_threshold_b4": 0.12,
+   "ref_score_b4_measured": 0.0209,
+   "ref_grid16x9_mad_measured": 1.931,
+   "ref_pixel_measured": {
+    "same_dims": true,
+    "sample_step": 2,
+    "samples": 129600,
+    "mean_abs_rgb_diff": 2.345,
+    "pct_pixels_changed_gt16": 2.37
+   },
+   "ref_match_measured": true
+  },
+  {
+   "stage": "explore_deception_cards",
+   "segment": "search",
+   "state": "explore_deception_cards",
+   "file": "shots/098_explore_deception_01.png",
+   "trace_seq": 98,
+   "ts_utc": "2026-12-30T11:45:12.482Z",
+   "t_ms": 2144299,
+   "width": 960,
+   "height": 540,
+   "bytes": 489170,
+   "sha256": "e8cd264c18d665c3c29a1f677eb5e288aa6835dd813b2ecc0eef8cff5cabc176",
+   "frame_sha256": "3517806cc169744719a2fd2f3d7beffda09aea891c89c53e8a2ff5b8748e4465",
+   "stats": {
+    "mean_luma": 36.76,
+    "std_luma": 28.023,
+    "lit_ratio": 0.58841,
+    "sample_step": 2
+   },
+   "golden_tag": "deception_click_b",
+   "golden_ref": "144_deception_click_b.png",
+   "driver_match": true,
+   "driver_score": 0.0007,
+   "adopted_from_diag": false,
+   "ref_file": "144_deception_click_b.png",
+   "ref_sha256": "7b8e3eb13266dc648f7966478ba82f72214cc039d31f8273c376469b32775772",
+   "match_threshold_b4": 0.06,
+   "ref_score_b4_measured": 0.0007,
+   "ref_grid16x9_mad_measured": 0.056,
+   "ref_pixel_measured": {
+    "same_dims": true,
+    "sample_step": 2,
+    "samples": 129600,
+    "mean_abs_rgb_diff": 0.06,
+    "pct_pixels_changed_gt16": 0.09
+   },
+   "ref_match_measured": true
+  },
+  {
+   "stage": "explore_walk_w3",
+   "segment": "search",
+   "state": "explore_walk",
+   "file": "shots/103_explore_w3.png",
+   "trace_seq": 103,
+   "ts_utc": "2026-12-30T11:46:47.359Z",
+   "t_ms": 2239175,
+   "width": 960,
+   "height": 540,
+   "bytes": 735485,
+   "sha256": "c23d73fb7cbb6d0dff72173cc31ec4af5f89290f658a28f44764761a6c959918",
+   "frame_sha256": "16960026eb607eb21f4ff5992a5fb71a6bfb7f71d21cbbfb43960d316817a274",
+   "stats": {
+    "mean_luma": 42.658,
+    "std_luma": 54.187,
+    "lit_ratio": 0.46309,
+    "sample_step": 2
+   },
+   "golden_tag": "explore_w3",
+   "golden_ref": "149_explore_w3.png",
+   "driver_match": true,
+   "driver_score": 0.0271,
+   "adopted_from_diag": false,
+   "ref_file": "149_explore_w3.png",
+   "ref_sha256": "51cd61fa9f645a4b5809169d844e2462ad2e2beabedc05d5d56a06f570f383c5",
+   "match_threshold_b4": 0.15,
+   "ref_score_b4_measured": 0.0271,
+   "ref_grid16x9_mad_measured": 2.201,
+   "ref_pixel_measured": {
+    "same_dims": true,
+    "sample_step": 2,
+    "samples": 129600,
+    "mean_abs_rgb_diff": 2.77,
+    "pct_pixels_changed_gt16": 3.01
+   },
+   "ref_match_measured": true
+  },
+  {
+   "stage": "search_talk",
+   "segment": "search",
+   "state": "search_talk",
+   "file": "shots/107_search_talk_01.png",
+   "trace_seq": 107,
+   "ts_utc": "2026-12-30T11:47:54.344Z",
+   "t_ms": 2306160,
+   "width": 960,
+   "height": 540,
+   "bytes": 709549,
+   "sha256": "10d2cb3e8d542efa41de164c6a501e08de288fc399bb988a77eec29e900e1a38",
+   "frame_sha256": "77fc409432cc3eed69ac5ccde768c9eaf9e2febc1f93cb233424644ed432c3a0",
+   "stats": {
+    "mean_luma": 72.476,
+    "std_luma": 67.628,
+    "lit_ratio": 0.5912,
+    "sample_step": 2
+   },
+   "golden_tag": "search_talk_d1",
+   "golden_ref": "152_search_talk_d1.png",
+   "driver_match": true,
+   "driver_score": 0.0719,
+   "adopted_from_diag": false,
+   "ref_file": "152_search_talk_d1.png",
+   "ref_sha256": "c10788a53cbc3f99aa0bf9a9e8c1cb028ce0299b0d2fdabaef466249e640a15d",
+   "match_threshold_b4": 0.15,
+   "ref_score_b4_measured": 0.0719,
+   "ref_grid16x9_mad_measured": 0.951,
+   "ref_pixel_measured": {
+    "same_dims": true,
+    "sample_step": 2,
+    "samples": 129600,
+    "mean_abs_rgb_diff": 3.759,
+    "pct_pixels_changed_gt16": 6.96
+   },
+   "ref_match_measured": true
+  },
+  {
+   "stage": "search_talk_c4",
+   "segment": "search",
+   "state": "search_talk_c4",
+   "file": "shots/111_search_talk_c4.png",
+   "trace_seq": 111,
+   "ts_utc": "2026-12-30T11:49:07.084Z",
+   "t_ms": 2378900,
+   "width": 960,
+   "height": 540,
+   "bytes": 687209,
+   "sha256": "524d27f148a1dd63c5c25ad4bf43e9c2f772aa2d48c0a005bd9eedaa8629b294",
+   "frame_sha256": "ef7934f3c9c686c83a1ffdae67a58237b2d237ea0d2e2b771f71e0f920eacb97",
+   "stats": {
+    "mean_luma": 45.47,
+    "std_luma": 47.317,
+    "lit_ratio": 0.62782,
+    "sample_step": 2
+   },
+   "golden_tag": "search_talk_c4",
+   "golden_ref": "157_search_talk_c4.png",
+   "driver_match": true,
+   "driver_score": 0.0177,
+   "adopted_from_diag": false,
+   "ref_file": "157_search_talk_c4.png",
+   "ref_sha256": "249d2e67f5604632f76e0ce4c082c9f7ccfec5e184792c665fb1dc3bd7f3811d",
+   "match_threshold_b4": 0.1,
+   "ref_score_b4_measured": 0.0177,
+   "ref_grid16x9_mad_measured": 1.215,
+   "ref_pixel_measured": {
+    "same_dims": true,
+    "sample_step": 2,
+    "samples": 129600,
+    "mean_abs_rgb_diff": 1.756,
+    "pct_pixels_changed_gt16": 1.96
+   },
+   "ref_match_measured": true
+  },
+  {
+   "stage": "search_bar_choose5",
+   "segment": "search",
+   "state": "search_bar_choose",
+   "file": "shots/116_search_bar_choose5.png",
+   "trace_seq": 116,
+   "ts_utc": "2026-12-30T11:50:44.340Z",
+   "t_ms": 2476156,
+   "width": 960,
+   "height": 540,
+   "bytes": 738210,
+   "sha256": "bb15366f315b289077ad933f659c3f4f46fca42c322d5bd0224fc31eaff116bf",
+   "frame_sha256": "f04c0bd892fd1b77232e3b34003e18d01369c2ea9b841e8ec13a96b40d8949fb",
+   "stats": {
+    "mean_luma": 72.275,
+    "std_luma": 67.538,
+    "lit_ratio": 0.59062,
+    "sample_step": 2
+   },
+   "golden_tag": null,
+   "golden_ref": null,
+   "driver_match": null,
+   "driver_score": 0.0268,
+   "adopted_from_diag": false
+  }
+ ],
+ "b64_shots": [
+  {
+   "stage": "seed_title_continue",
+   "source_file": "shots/013_title_wait_13.png",
+   "b64_file": "shots_b64/13_seed_title_continue.png.b64",
+   "png_sha256": "64857791ac3bd2d4c276299e26bc6f30921b363dde82f01fcc771d1d1ba40bdf",
+   "png_bytes": 570635,
+   "png_width": 960,
+   "png_height": 540
+  },
+  {
+   "stage": "continue_bar_round1_b",
+   "source_file": "shots/024_continue_bar_round1_b.png",
+   "b64_file": "shots_b64/24_continue_bar_round1_b.png.b64",
+   "png_sha256": "e65454f4348b4bde8705dc2fec7c1578c758bc90e150b85424e6676a7b556388",
+   "png_bytes": 678703,
+   "png_width": 960,
+   "png_height": 540
+  },
+  {
+   "stage": "ingame_pause_menu",
+   "source_file": "shots/027_pause_02.png",
+   "b64_file": "shots_b64/27_ingame_pause_menu.png.b64",
+   "png_sha256": "0348614612ff74ef87998e6c8a9836f8c565a9d86becb6240e48c37928f7b2fa",
+   "png_bytes": 426455,
+   "png_width": 960,
+   "png_height": 540
+  },
+  {
+   "stage": "ingame_settings_general",
+   "source_file": "shots/028_settings_gen_01.png",
+   "b64_file": "shots_b64/28_ingame_settings_general.png.b64",
+   "png_sha256": "7125fe8f561a2c2fd84d727cf52f34855f8a162c7f75974084bd599831e67deb",
+   "png_bytes": 372539,
+   "png_width": 960,
+   "png_height": 540
+  },
+  {
+   "stage": "ingame_settings_language",
+   "source_file": "shots/030_settings_lang_01.png",
+   "b64_file": "shots_b64/30_ingame_settings_language.png.b64",
+   "png_sha256": "cb9e9dbfc1eef700eacc303a844555f2ca1c93068d31854cb37b2bc72c5dec83",
+   "png_bytes": 438088,
+   "png_width": 960,
+   "png_height": 540
+  },
+  {
+   "stage": "drink_select",
+   "source_file": "shots/043_drink_select_01.png",
+   "b64_file": "shots_b64/43_drink_select.png.b64",
+   "png_sha256": "c8144460f1e0fd0952a79470cdfa9f06feca614fb683f7f5b13aefbe49ec4165",
+   "png_bytes": 748944,
+   "png_width": 960,
+   "png_height": 540
+  },
+  {
+   "stage": "level_popup",
+   "source_file": "shots/075_finish_puke_b.png",
+   "b64_file": "shots_b64/75_level_popup.png.b64",
+   "png_sha256": "cc000a9cad9c616931fc56daf6fcecd44615272bad64d148a3617b103e7bc57c",
+   "png_bytes": 174063,
+   "png_width": 960,
+   "png_height": 540
+  },
+  {
+   "stage": "level_stats_screen",
+   "source_file": "shots/077_level_stats_01.png",
+   "b64_file": "shots_b64/77_level_stats_screen.png.b64",
+   "png_sha256": "5486a12aca5deb4b251a287e2fae04a2a120bd1fae3bad276988ec3f3e036a99",
+   "png_bytes": 224494,
+   "png_width": 960,
+   "png_height": 540
+  },
+  {
+   "stage": "post_round_explore",
+   "source_file": "shots/081_post_explore_03.png",
+   "b64_file": "shots_b64/81_post_round_explore.png.b64",
+   "png_sha256": "2f60730f953038e2488f2c6bdbd9810c190a5484e82321ed27507b31fc653d43",
+   "png_bytes": 788879,
+   "png_width": 960,
+   "png_height": 540
+  },
+  {
+   "stage": "deception_cards",
+   "source_file": "shots/086_deception_cards_01.png",
+   "b64_file": "shots_b64/86_deception_cards.png.b64",
+   "png_sha256": "ecf65d8f4a1241bb692554c0241c71f2b90898c016ab0ef33ebb6da60b70e6fc",
+   "png_bytes": 494270,
+   "png_width": 960,
+   "png_height": 540
+  },
+  {
+   "stage": "title_after_autosave",
+   "source_file": "shots/092_title_after_autosave_01.png",
+   "b64_file": "shots_b64/92_title_after_autosave.png.b64",
+   "png_sha256": "0cc01ac4ba5d6b9418b8c845aa317d8a18dbc2739a6d432b4bcfe2e7617686cb",
+   "png_bytes": 558137,
+   "png_width": 960,
+   "png_height": 540
+  },
+  {
+   "stage": "explore_walk_w3",
+   "source_file": "shots/103_explore_w3.png",
+   "b64_file": "shots_b64/103_explore_walk_w3.png.b64",
+   "png_sha256": "c23d73fb7cbb6d0dff72173cc31ec4af5f89290f658a28f44764761a6c959918",
+   "png_bytes": 735485,
+   "png_width": 960,
+   "png_height": 540
+  },
+  {
+   "stage": "search_talk",
+   "source_file": "shots/107_search_talk_01.png",
+   "b64_file": "shots_b64/107_search_talk.png.b64",
+   "png_sha256": "10d2cb3e8d542efa41de164c6a501e08de288fc399bb988a77eec29e900e1a38",
+   "png_bytes": 709549,
+   "png_width": 960,
+   "png_height": 540
+  },
+  {
+   "stage": "search_talk_c4",
+   "source_file": "shots/111_search_talk_c4.png",
+   "b64_file": "shots_b64/111_search_talk_c4.png.b64",
+   "png_sha256": "524d27f148a1dd63c5c25ad4bf43e9c2f772aa2d48c0a005bd9eedaa8629b294",
+   "png_bytes": 687209,
+   "png_width": 960,
+   "png_height": 540
+  }
+ ]
+}
