@@ -20,9 +20,9 @@ Evidence levels used in this document and in the JSON:
 
 | Artifact | Bytes | SHA-256 |
 | --- | ---: | --- |
-| `analysis/gameplay/fam_runtime_recovered.json` (`dgps4.fam-runtime-recovered.v1`) | 136,636 | `eeeb9a50d289a86eb28467c1acb44d281eb4408c0d12c4510178395845afe8da` |
-| `analysis/gameplay/fam_runtime_probe.json` (`dgps4.fam-recovery-probe.v1`) | 112,744 | `5ff2c7ca069a4cce00817f8aa5c53942d2f9149dd24ebce4380e13b9e2956927` |
-| `tools/gameplay/fam_runtime_model.py` (stdlib reference model) | 19,652 | `fae8ec840d6df8f4d99425d212327b9f8fd01dd939e2fbd2def058c3b2320466` |
+| `analysis/gameplay/fam_runtime_recovered.json` (`dgps4.fam-runtime-recovered.v1`) | 136,997 | `86e603aac6f08e456c4cb07d07b152d1d7ec55aeabe93b5f65b2ea8eb6760d70` |
+| `analysis/gameplay/fam_runtime_probe.json` (`dgps4.fam-recovery-probe.v1`) | 112,744 | `2d9c8ad80a831f9ed47a473b3598084594f9050d48761edeedb1ddd9d3f321b1` |
+| `tools/gameplay/fam_runtime_model.py` (stdlib reference model) | 21,087 | `be985f23071a3879119b6982264244a1595c03b8be3ff11c04a39a1a4cfffaef` |
 | `tools/gameplay/fam_recovery_probe.py` (stdlib probe + test runner) | 94,044 | `88acfc75a5628a276e6249e69a14ee17280651184ffe32fdcc005c7cc171a323` |
 
 Original executable metadata (confirmed by raw PE parse):
@@ -206,9 +206,14 @@ set/clear flag `+0x460`; `OnBartenderDrinkedForBlessing` is the drink callback.
 
 ### 4.9 Femme trick max-down (`ApplyPlayerMaxDownUnlessStronger`) — `0x144dd55f0`, shims `0x144dd5090/0x144dd50a0`, accumulator `0x144deb260`
 
-Epoch-reset per `+0x37c/+0x4fc`; mode 1 adds to player accumulator `+0x500`,
-mode 0 to Fam accumulator `+0x504`; both latch flags `+0x50a`; the effect
-applies only when `playerAcc > famAcc`. Mode 0 may call Bust `0x144da9860`
+Epoch-reset per `+0x37c/+0x4fc`; the latch `+0x50a` returns early once set.
+Mode 1 adds to player accumulator `+0x500` and sets `+0x508`; mode 0 adds to
+Fam accumulator `+0x504` and sets `+0x509`. When both flags are set, `+0x50a`
+is latched and the max-down helper `0x144deb260` is called only when
+`playerAcc <= famAcc` (disassembly `0x144dd5791..0x144dd57a4`:
+`mov eax,[rbx+0x504]` / `cmp [rbx+0x500],eax` / `jg skip`, so a tie
+triggers). Corrigendum (p16 agent-21): earlier dossier/JSON revisions inverted
+this predicate as `playerAcc > famAcc`. Mode 0 may call Bust `0x144da9860`
 when `drinker[+0x120]==0 && drinker[+0x124] >= drinker[+0x12c]`. Exact
 amount/flags require a runtime trace (see `open_blockers` / gap 6/20 notes);
 marked probable.
@@ -419,9 +424,9 @@ recovered rules are static native/data evidence plus deterministic model tests.
 `python tools/gameplay/fam_recovery_probe.py` result:
 
 - `checks=530/530 failed=0`; committed report bytes 112,744, sha256
-  `5ff2c7ca069a4cce00817f8aa5c53942d2f9149dd24ebce4380e13b9e2956927`.
-- `native functions=73 bytes=22050 wrappers=33 class_table=109 vas_mapped=153`.
+  `2d9c8ad80a831f9ed47a473b3598084594f9050d48761edeedb1ddd9d3f321b1`.
+- `native functions=73 bytes=22050 wrappers=33 class_table=109 vas_mapped=154`.
 - `data sources=11 gaps=20 blockers=10 cutins=9`.
-- `vectors=136/136 groups=14`, `recovered_sha256=5d908cc6…`.
+- `vectors=136/136 groups=14`, `recovered_sha256=86e603aac6f08e456c4cb07d07b152d1d7ec55aeabe93b5f65b2ea8eb6760d70`.
 - Two consecutive `--write` runs produce byte-identical reports; default mode
   compares against the committed report and fails if stale.

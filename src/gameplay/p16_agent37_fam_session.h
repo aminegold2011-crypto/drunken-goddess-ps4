@@ -30,10 +30,11 @@
 //     jg  skip                    ; skip iff playerAcc > famAcc
 //   => trigger iff playerAcc <= famAcc (tie and zero/zero inclusive).
 //   0x144dd57a6..0x144dd57af passes [rbx+0x4e8] (amount) to 0x144deb260.
-// This contradicts the terse "only apply when playerAcc>famAcc" note in the
-// p08 fam_runtime_recovered.json runtime_model.femme summary; the disassembly
-// and SYS_01RUL_17_01 ("Unless you drink alcohol stronger than Femme's ...")
-// agree on <=.
+// The earlier p08 fam_runtime_recovered.json runtime_model.femme summary and
+// 0x144dd55f0 semantics inverted this as "only apply when playerAcc>famAcc";
+// p16 agent-21 corrected both (dossier sha256 86e603aa...6760d70, 136,997 B)
+// to match the disassembly and SYS_01RUL_17_01 ("Unless you drink alcohol
+// stronger than Femme's ..."), which agree on <=.
 #pragma once
 
 #include <functional>
