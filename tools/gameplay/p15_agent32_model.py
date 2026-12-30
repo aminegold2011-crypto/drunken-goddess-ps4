@@ -73,7 +73,8 @@ Unresolved items are deliberately NOT invented in this model:
     `extras_owners` list (None = preconditions not met / no filter applied);
     what populates world+0x228 -> +0x300 is not resolved.
   * 0x144dab130(status, otherStatus) computes the flag passed by 0x144da9a40;
-    its result is exposed as `dab130_flag` rather than guessing the tag match.
+    its result is exposed as `apply_effects_flag` rather than guessing the tag
+    match.
   * AddAlcohol post-apply world/subsystem tail when OwnerSkillItem a4 <= 0 is not
     modelled beyond the decrement.
 """
