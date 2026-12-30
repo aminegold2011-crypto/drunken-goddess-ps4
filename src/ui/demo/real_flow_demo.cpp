@@ -9,7 +9,7 @@
 // textures + prebaked font atlas. Optional `--events` replays flow events
 // (e.g. `title.setting@0.0,settings.back@0.5`) before rendering.
 //
-// Never falls back to placeholder blocks or the 5x7 bitmap font: unresolved
+// Never falls back to placeholder blocks or legacy bitmap fonts: unresolved
 // resources are counted and reported explicitly.
 #include <cstddef>
 #include <cstdio>

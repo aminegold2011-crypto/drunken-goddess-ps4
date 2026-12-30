@@ -291,31 +291,56 @@ TEST_CASE("text: tint color blending and alpha")
     CHECK_GT(pure_white, 1000);  // background outside the glyph stays white
 }
 
-TEST_CASE("text: missing glyph and bitmap fallback counters")
+TEST_CASE("text: empty stack emits zero quads and non-empty stack counts misses")
 {
+    // There is no implicit fallback font: an empty stack lays out codepoints
+    // as missing with zero advances, zero metrics, no atlas pages and no
+    // quads/textures.
     FontStack empty_stack;
     TextRenderer renderer;
     TextStyle style;
     style.pixel_size = 16.0f;
-    const TextMetrics bm = renderer.measure(empty_stack, "AB\xE4\xB8\xAD", style);
-    CHECK_EQ(bm.glyph_count, 3u);
-    CHECK_EQ(bm.missing_glyph_count, 1u);
-    CHECK_EQ(bm.bitmap_fallback_count, 3u);
-    CHECK_EQ(bm.quad_count, 3u);
+    const TextMetrics em = renderer.measure(empty_stack, "AB\xE4\xB8\xAD", style);
+    CHECK_EQ(em.glyph_count, 3u);
+    CHECK_EQ(em.missing_glyph_count, 3u);
+    CHECK_EQ(em.quad_count, 0u);
+    CHECK_NEAR(em.width, 0.0f, 0.0001f);
+    CHECK_NEAR(em.line_height, 0.0f, 0.0001f);
+    CHECK_NEAR(em.height, 0.0f, 0.0001f);
+    CHECK_NEAR(em.ascent, 0.0f, 0.0001f);
+    CHECK_NEAR(em.descent, 0.0f, 0.0001f);
+    CHECK_EQ(renderer.atlas().pages().size(), static_cast<std::size_t>(0));
+
+    SoftwareQuadSink sink(160, 80, 0x000000FFu);
+    testhelpers::RecordingSink rec(sink);
+    const TextMetrics ed =
+        renderer.draw(rec, empty_stack, "AB\xE4\xB8\xAD", style, RectF{10.0f, 10.0f, 0.0f, 0.0f});
+    CHECK_EQ(ed.quad_count, 0u);
+    CHECK_EQ(ed.missing_glyph_count, 3u);
+    CHECK(rec.quads.empty());
+    CHECK_EQ(rec.creates, 0);
+    CHECK_EQ(rec.updates, 0);
+    CHECK_EQ(ed.texture_upload_count, 0u);
 
     auto face = testhelpers::load_primary();
     if (face) {
         FontStack latin;
         latin.add_face(face, "latin");
         if (!face->has_codepoint(0x4E2D)) {
-            const TextMetrics lat = renderer.measure(latin, "A\xE4\xB8\xAD" "B", style);
+            TextRenderer real_renderer;
+            const TextMetrics lat = real_renderer.measure(latin, "A\xE4\xB8\xAD" "B", style);
             CHECK_EQ(lat.glyph_count, 3u);
             CHECK_EQ(lat.missing_glyph_count, 1u);
-            CHECK_EQ(lat.quad_count, 3u);
             if (face->has_codepoint(0xFFFD)) {
-                CHECK_EQ(lat.bitmap_fallback_count, 0u);
+                // Missing glyph draws U+FFFD from the real face.
+                CHECK_EQ(lat.quad_count, 3u);
+                const GlyphSlot slot = real_renderer.atlas().ensure(latin, 0x4E2D, 16.0f);
+                CHECK(slot.missing);
+                CHECK_EQ(slot.face_index, 0u);
+                CHECK_EQ(slot.render_codepoint, 0xFFFDu);
             } else {
-                CHECK_EQ(lat.bitmap_fallback_count, 1u);
+                // No replacement glyph in the face: missing codepoint emits no quad.
+                CHECK_EQ(lat.quad_count, 2u);
             }
         }
     }
@@ -352,9 +377,9 @@ TEST_CASE("text: atlas reset forces texture destruction and re-upload")
     renderer.release_textures(rec);
 }
 
-TEST_CASE("text: deterministic embedded-font frame and golden FNV-1a hash")
+TEST_CASE("text: empty-stack frame is deterministic and blank")
 {
-    FontStack bitmap_only;
+    FontStack empty_stack;
     TextRenderer renderer;
     TextStyle style;
     style.pixel_size = 24.0f;
@@ -365,24 +390,27 @@ TEST_CASE("text: deterministic embedded-font frame and golden FNV-1a hash")
     SoftwareQuadSink a(480, 120, 0x101828FFu);
     SoftwareQuadSink b(480, 120, 0x101828FFu);
     TextRenderer r2;
-    const TextMetrics ma = renderer.draw(a, bitmap_only, text, style, RectF{12.0f, 14.0f, 0.0f, 0.0f}, opts);
-    r2.draw(b, bitmap_only, text, style, RectF{12.0f, 14.0f, 0.0f, 0.0f}, opts);
-    CHECK_EQ(ma.missing_glyph_count, 0u);
-    CHECK_EQ(ma.bitmap_fallback_count, 27u);  // 27 non-space characters
-    CHECK_EQ(ma.quad_count, 27u);
+    const TextMetrics ma =
+        renderer.draw(a, empty_stack, text, style, RectF{12.0f, 14.0f, 0.0f, 0.0f}, opts);
+    const TextMetrics mb =
+        r2.draw(b, empty_stack, text, style, RectF{12.0f, 14.0f, 0.0f, 0.0f}, opts);
+    CHECK_EQ(ma.missing_glyph_count, 31u);  // 31 codepoints incl. 4 spaces
+    CHECK_EQ(ma.quad_count, 0u);
+    CHECK_EQ(mb.quad_count, 0u);
     CHECK_EQ(a.fnv1a64(), b.fnv1a64());
     CHECK_EQ(a.pixels(), b.pixels());
-
-    std::printf("         [note] embedded-bitmap frame fnv1a64=%016llx\n",
-                static_cast<unsigned long long>(a.fnv1a64()));
-    // Golden constant for the deterministic embedded bitmap render (see report).
-    const uint64_t golden = 0xA0741F41BC73D5E5ull;  // verified on host (MingGW g++ 14.2, x64)
-    if (golden != 0) {
-        CHECK_EQ(a.fnv1a64(), golden);
+    CHECK_EQ(a.draw_calls(), static_cast<uint64_t>(0));
+    CHECK_EQ(renderer.atlas().pages().size(), static_cast<std::size_t>(0));
+    // Only the background colour remains: no glyph pixels were drawn.
+    const auto& px = a.pixels();
+    for (std::size_t i = 0; i < px.size(); i += 4) {
+        CHECK_EQ(px[i + 0], static_cast<uint8_t>(0x10));
+        CHECK_EQ(px[i + 1], static_cast<uint8_t>(0x18));
+        CHECK_EQ(px[i + 2], static_cast<uint8_t>(0x28));
+        CHECK_EQ(px[i + 3], static_cast<uint8_t>(0xFF));
     }
-
     if (!testfw::out_dir().empty()) {
-        const std::string ppm = testfw::out_dir() + "/d05_unit_bitmap.ppm";
+        const std::string ppm = testfw::out_dir() + "/d05_unit_empty_stack.ppm";
         CHECK(a.write_ppm(ppm));
         CHECK_EQ(file_size(ppm), static_cast<std::size_t>(480 * 120 * 3 + 15));
         CHECK_GT(file_size(ppm), static_cast<std::size_t>(0));

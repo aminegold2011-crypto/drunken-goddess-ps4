@@ -5,7 +5,6 @@ file(MAKE_DIRECTORY ${DG_UI_TEST_OUTPUT_DIR})
 set(DG_UI_TEST_SOURCES
     ui_tests_main.cpp
     test_utf8.cpp
-    test_bitmap_font.cpp
     test_font_face.cpp
     test_font_stack.cpp
     test_glyph_atlas.cpp

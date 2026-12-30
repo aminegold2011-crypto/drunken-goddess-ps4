@@ -144,8 +144,9 @@ unexpanded.
   - `ScrollBox`: stacks children vertically and clips to the scroll rect
     (no scrolling offset yet).
   - Desired text size comes from `TextRenderer::measure` using the runtime
-    `FontStack`; an empty `FontStack` uses the embedded deterministic 5x7
-    bitmap font. Font sizes from UMG points are converted with `px = pt * 4/3`.
+    `FontStack`; an empty `FontStack` has zero metrics and draws no glyph quads
+    (no embedded fallback font; the runtime must load real font faces). Font
+    sizes from UMG points are converted with `px = pt * 4/3`.
 
 `ViewTransform` maps design space to the viewport: `Fit` uses uniform
 `scale = min(vw/dw, vh/dh)` centered with letterbox offsets; `Stretch` uses
@@ -200,9 +201,11 @@ runtime paint order, respects per-node opacity and inherited clips, and draws:
 `RenderStats` reports `nodes_visited`, `solid_quads`, `text_blocks`,
 `text_quads`, `placeholder_quads` and `focus_outlines`.
 
-Host font note: `ScreenRuntime::fonts()` starts empty, selecting the
-deterministic 5x7 bitmap fallback (used for the golden frame). The demo's
-`--font-system` option loads a system Latin font for visual inspection only.
+Host font note: `ScreenRuntime::fonts()` starts empty, which now means zero
+text metrics and zero text quads (no fallback font). `dg_ui_screen_demo` loads
+discovered host system fonts (Latin + CJK/symbol fallback) by default, or the
+real font files passed with `--font FILE[#FACE_INDEX]`, and fails explicitly
+when no real font can be loaded.
 
 ## Widget coverage vs gaps
 
@@ -236,8 +239,9 @@ Other known gaps / evidence needed:
 - **Animations**: e06 extracted 77 WidgetAnimations across 33 packages; they
   are not evaluated (state is explicit via `set_state`/API calls).
 - **Textures/fonts**: no uasset/PNG decoding in this runtime; `Image` uses
-  hash-colored placeholders and text uses `FontStack` (host system font or 5x7
-  fallback). Shipped font faces are a separate asset-pipeline task.
+  hash-colored placeholders and text uses `FontStack` (host system font or
+  explicit real font files; no fallback font). Shipped font faces are a
+  separate asset-pipeline task.
 - **Button events/data binding**: e06 layout JSON omits bound function names;
   extracted buttons emit click events with empty `action` unless the game layer
   maps paths/state itself. `visible_when` bindings are runtime state, not UMG
@@ -270,12 +274,7 @@ Screen demo:
 .\build\ui-host\bin\dg_ui_screen_demo.exe --screen WB_Setting --lang ja
 ```
 
-Golden artifact: `docs/artifacts/r06_title_golden.ppm` is the focused
-`WB_Title` render at 960x540 with the deterministic 5x7 fallback font.
-
-- File: 1,555,215 bytes, P6 `960 540 255`
-- Pixel buffer FNV-1a 64: `0x03101A30719504E2`
-- File bytes FNV-1a 64: `0x735AA32F805FCE32`
-- SHA-256: `02c3fce4ba0c30d4bd125fae99589c4077916077aa4f47efc2c380b8311e1745`
-- Render stats: visited 54, solid_quads 17, text_blocks 12, text_quads 119,
-  placeholders 14, focus_outlines 1, draw_calls 136
+The synthetic r06 golden frame depended on the removed 5x7 fallback font. In
+p90 the owner (agent-12) replaces it with the real-asset path
+(`dg_ui_real_demo` / `RealScreenRenderer` + `FontAtlasRuntime`) as the r06
+rendering evidence; this helper branch does not touch that golden or its tests.

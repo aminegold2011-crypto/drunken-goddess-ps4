@@ -8,7 +8,7 @@
 // GPU path samples natively); a PS4 build uses the same RealScreenRenderer +
 // FontAtlasRuntime + DgTextureLibrary on D04RenderSink over GNM.
 //
-// Never falls back to placeholder blocks or the 5x7 bitmap font: unresolved
+// Never falls back to placeholder blocks or legacy bitmap fonts: unresolved
 // resources are counted and reported explicitly.
 #include <cstdio>
 #include <cstdlib>
