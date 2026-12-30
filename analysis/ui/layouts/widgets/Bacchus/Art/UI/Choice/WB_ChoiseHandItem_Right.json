@@ -1,0 +1,1812 @@
+{
+  "schema": "dgps4.ui_widget_layout/1",
+  "package": "/Game/Bacchus/Art/UI/Choice/WB_ChoiseHandItem_Right",
+  "file": "Bacchus/Art/UI/Choice/WB_ChoiseHandItem_Right.uasset",
+  "asset_name": "WB_ChoiseHandItem_Right",
+  "counts": {
+    "exports": 70,
+    "widgets": 12,
+    "widgets_reachable": 12,
+    "slot_exports": 11,
+    "widget_slots": 11,
+    "texts": 2,
+    "animations": 4,
+    "asset_refs": 4,
+    "unresolved_refs": 0,
+    "issues": 0
+  },
+  "class_hierarchy": [
+    "WB_ChoiseHandItem_Right_C",
+    "UINavComponent",
+    "UserWidget",
+    "Widget",
+    "Visual",
+    "Object"
+  ],
+  "widget_blueprint": {
+    "class_export": "WB_ChoiseHandItem_Right_C",
+    "class_export_index": 65,
+    "parent_class": "UINavComponent",
+    "class_hierarchy": [
+      "WB_ChoiseHandItem_Right_C",
+      "UINavComponent",
+      "UserWidget",
+      "Widget",
+      "Visual",
+      "Object"
+    ],
+    "widget_tree_export": "WidgetTree",
+    "widget_tree_export_index": 69,
+    "root_widget_export": "Overlay_19",
+    "animation_names": [
+      "Focus_INST",
+      "FadeIn_INST",
+      "Yes_INST",
+      "FadeOut_INST"
+    ],
+    "dynamic_binding_objects": [
+      {
+        "export": "ComponentDelegateBinding_0",
+        "export_index": 1,
+        "class": "ComponentDelegateBinding",
+        "properties": {
+          "ComponentDelegateBindings": [
+            {
+              "ComponentPropertyName": "NavButton",
+              "DelegatePropertyName": "OnPressed",
+              "FunctionNameToBind": "BndEvt__WB_ChoiseHandItem_Right_NavButton_K2Node_ComponentBoundEvent_0_OnButtonPressedEvent__DelegateSignature"
+            }
+          ]
+        }
+      }
+    ],
+    "cooked_property_guids": {
+      "FadeIn": "E2CB05064AE2E58A3419DCAB95C374E5",
+      "FadeOut": "ECD3D2224D07A6BBCE529C8AC3066D47",
+      "Focus": "ED4727CF446AE64CA49D0DB8B82935F8",
+      "Focused": "6CDE96D94DD03AD212C943B3DCE82DAF",
+      "Hand_R": "F45697C6460D1937F71C7880D7612372",
+      "Obi_Right_1W": "08A3C1DE4C4FD54BA77D7A916D4F47F4",
+      "Obi_Right_2W": "DB2E9B354EF57A0B44385B87C32583B8",
+      "OnPressedRight": "B564DCDE4E813D16CA53D08142C88025",
+      "OnPressedRightFast": "57BCEEB0453E8364006F44BE17A5F0B5",
+      "Root_Hand_Right": "6A71A8FC4869EF06A78DB5ABEE070DD4",
+      "TextBox_Right": "2B827987421377378277BEBA5CC4D277",
+      "Text_Right": "4C54D0A44F9D63B72B227BA25493CCD7",
+      "WidgetSwitcher_Image_Right": "12FBC4D94114D0724B1BA39920DF7F03",
+      "Yes": "1430A0BC473982DCF4C1688195AE4AB9"
+    },
+    "default_class_object_export": "Default__WB_ChoiseHandItem_Right_C",
+    "default_class_object_export_index": 59,
+    "defaults": {
+      "UberGraphFrame": {},
+      "Text_Right": {
+        "history_type": "Base",
+        "flags": "0",
+        "text": "XXXXXX",
+        "key": "005F04E047D062A225E16EB9242D552A",
+        "namespace": "",
+        "source_string": "XXXXXX",
+        "localized_string": "XXXXXX"
+      },
+      "OnPressedRight": [],
+      "OnPressedRightFast": [],
+      "bHasScriptImplementedTick": false,
+      "bHasScriptImplementedPaint": false
+    },
+    "b_class_requires_native_tick": true,
+    "uber_graph_function": {
+      "name": "ExecuteUbergraph_WB_ChoiseHandItem_Right",
+      "class": "Function",
+      "path": "/Game/Bacchus/Art/UI/Choice/WB_ChoiseHandItem_Right.WB_ChoiseHandItem_Right_C:ExecuteUbergraph_WB_ChoiseHandItem_Right",
+      "kind": "export",
+      "export_index": 5
+    }
+  },
+  "root_widget": "Overlay_19",
+  "widgets": [
+    {
+      "path": "Overlay_19",
+      "name": "Overlay_19",
+      "export_index": 43,
+      "class": "Overlay",
+      "class_hierarchy": [
+        "Overlay",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": null,
+      "depth": 0,
+      "reachable_from_root": true,
+      "slot": null,
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [
+        "Overlay_19/SizeBox_0",
+        "Overlay_19/Root_Hand_Right",
+        "Overlay_19/NavButton"
+      ],
+      "children_count": 3
+    },
+    {
+      "path": "Overlay_19/SizeBox_0",
+      "name": "SizeBox_0",
+      "export_index": 56,
+      "class": "SizeBox",
+      "class_hierarchy": [
+        "SizeBox",
+        "ContentWidget",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Overlay_19",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "OverlaySlot_0",
+        "export_index": 48,
+        "class": "OverlaySlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "WidthOverride": 1920.0,
+        "HeightOverride": 1080.0,
+        "MinDesiredWidth": 1920.0,
+        "MinDesiredHeight": 1080.0,
+        "MinAspectRatio": 1.7778,
+        "MaxAspectRatio": 1.7778,
+        "bOverride_WidthOverride": true,
+        "bOverride_HeightOverride": true,
+        "bOverride_MinAspectRatio": true,
+        "bOverride_MaxAspectRatio": true
+      },
+      "children": [
+        "Overlay_19/SizeBox_0/Hand_R"
+      ],
+      "children_count": 1
+    },
+    {
+      "path": "Overlay_19/SizeBox_0/Hand_R",
+      "name": "Hand_R",
+      "export_index": 60,
+      "class": "WB_PlayerAnimation_C",
+      "class_hierarchy": [
+        "WB_PlayerAnimation_C",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Overlay_19/SizeBox_0",
+      "depth": 2,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "SizeBoxSlot_0",
+        "export_index": 57,
+        "class": "SizeBoxSlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Texture2DArray": {
+          "name": "T2DArray_Choise_Wait",
+          "class": "Texture2DArray",
+          "path": "/Game/Bacchus/Art/Character/Player/Media/T2DArray_Choise_Wait.T2DArray_Choise_Wait",
+          "kind": "import"
+        },
+        "Loop": true
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Overlay_19/Root_Hand_Right",
+      "name": "Root_Hand_Right",
+      "export_index": 46,
+      "class": "Overlay",
+      "class_hierarchy": [
+        "Overlay",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Overlay_19",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "OverlaySlot_1",
+        "export_index": 49,
+        "class": "OverlaySlot",
+        "order": 1,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": true,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [
+        "Overlay_19/Root_Hand_Right/Root_Hand_text_Right"
+      ],
+      "children_count": 1
+    },
+    {
+      "path": "Overlay_19/Root_Hand_Right/Root_Hand_text_Right",
+      "name": "Root_Hand_text_Right",
+      "export_index": 47,
+      "class": "Overlay",
+      "class_hierarchy": [
+        "Overlay",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Overlay_19/Root_Hand_Right",
+      "depth": 2,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "OverlaySlot_2",
+        "export_index": 53,
+        "class": "OverlaySlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::HitTestInvisible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [
+        "Overlay_19/Root_Hand_Right/Root_Hand_text_Right/WidgetSwitcher_Image_Right",
+        "Overlay_19/Root_Hand_Right/Root_Hand_text_Right/TextBox_Right"
+      ],
+      "children_count": 2
+    },
+    {
+      "path": "Overlay_19/Root_Hand_Right/Root_Hand_text_Right/WidgetSwitcher_Image_Right",
+      "name": "WidgetSwitcher_Image_Right",
+      "export_index": 66,
+      "class": "WidgetSwitcher",
+      "class_hierarchy": [
+        "WidgetSwitcher",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Overlay_19/Root_Hand_Right/Root_Hand_text_Right",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "OverlaySlot_2",
+        "export_index": 54,
+        "class": "OverlaySlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "render_transform": {
+        "Translation": {
+          "x": 0.0,
+          "y": -150.0
+        }
+      },
+      "properties": {},
+      "children": [
+        "Overlay_19/Root_Hand_Right/Root_Hand_text_Right/WidgetSwitcher_Image_Right/Root_1W_Right",
+        "Overlay_19/Root_Hand_Right/Root_Hand_text_Right/WidgetSwitcher_Image_Right/Root_2W_Right"
+      ],
+      "children_count": 2
+    },
+    {
+      "path": "Overlay_19/Root_Hand_Right/Root_Hand_text_Right/WidgetSwitcher_Image_Right/Root_1W_Right",
+      "name": "Root_1W_Right",
+      "export_index": 44,
+      "class": "Overlay",
+      "class_hierarchy": [
+        "Overlay",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Overlay_19/Root_Hand_Right/Root_Hand_text_Right/WidgetSwitcher_Image_Right",
+      "depth": 4,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "WidgetSwitcherSlot_0",
+        "export_index": 67,
+        "class": "WidgetSwitcherSlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [
+        "Overlay_19/Root_Hand_Right/Root_Hand_text_Right/WidgetSwitcher_Image_Right/Root_1W_Right/Obi_Right_1W"
+      ],
+      "children_count": 1
+    },
+    {
+      "path": "Overlay_19/Root_Hand_Right/Root_Hand_text_Right/WidgetSwitcher_Image_Right/Root_1W_Right/Obi_Right_1W",
+      "name": "Obi_Right_1W",
+      "export_index": 13,
+      "class": "Image",
+      "class_hierarchy": [
+        "Image",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Overlay_19/Root_Hand_Right/Root_Hand_text_Right/WidgetSwitcher_Image_Right/Root_1W_Right",
+      "depth": 5,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "OverlaySlot_0",
+        "export_index": 51,
+        "class": "OverlaySlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::HitTestInvisible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Brush": {
+          "ImageType": "ESlateBrushImageType::FullColor",
+          "ImageSize": {
+            "x": 496.0,
+            "y": 113.0
+          },
+          "ResourceObject": {
+            "name": "Bacchus_GUI_06_HandUI_OK-Cancel-01_normal_Hand_normal_obi_1W_Dup_0",
+            "class": "Texture2D",
+            "path": "/Game/Bacchus/Art/UI/Daialogue/Bacchus_GUI_06_HandUI_OK-Cancel-01_normal_psd/Bacchus_GUI_06_HandUI_OK-Cancel-01_normal_Hand_normal_obi_1W_Dup_0.Bacchus_GUI_06_HandUI_OK-Cancel-01_normal_Hand_normal_obi_1W_Dup_0",
+            "kind": "import"
+          }
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Overlay_19/Root_Hand_Right/Root_Hand_text_Right/WidgetSwitcher_Image_Right/Root_2W_Right",
+      "name": "Root_2W_Right",
+      "export_index": 45,
+      "class": "Overlay",
+      "class_hierarchy": [
+        "Overlay",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Overlay_19/Root_Hand_Right/Root_Hand_text_Right/WidgetSwitcher_Image_Right",
+      "depth": 4,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "WidgetSwitcherSlot_1",
+        "export_index": 68,
+        "class": "WidgetSwitcherSlot",
+        "order": 1,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [
+        "Overlay_19/Root_Hand_Right/Root_Hand_text_Right/WidgetSwitcher_Image_Right/Root_2W_Right/Obi_Right_2W"
+      ],
+      "children_count": 1
+    },
+    {
+      "path": "Overlay_19/Root_Hand_Right/Root_Hand_text_Right/WidgetSwitcher_Image_Right/Root_2W_Right/Obi_Right_2W",
+      "name": "Obi_Right_2W",
+      "export_index": 14,
+      "class": "Image",
+      "class_hierarchy": [
+        "Image",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Overlay_19/Root_Hand_Right/Root_Hand_text_Right/WidgetSwitcher_Image_Right/Root_2W_Right",
+      "depth": 5,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "OverlaySlot_0",
+        "export_index": 52,
+        "class": "OverlaySlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::HitTestInvisible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Brush": {
+          "ImageType": "ESlateBrushImageType::FullColor",
+          "ImageSize": {
+            "x": 504.0,
+            "y": 174.5
+          },
+          "ResourceObject": {
+            "name": "Bacchus_GUI_06_HandUI_OK-Cancel-01_normal_Hand_normal_obi_2W_Dup_1",
+            "class": "Texture2D",
+            "path": "/Game/Bacchus/Art/UI/Daialogue/Bacchus_GUI_06_HandUI_OK-Cancel-01_normal_psd/Bacchus_GUI_06_HandUI_OK-Cancel-01_normal_Hand_normal_obi_2W_Dup_1.Bacchus_GUI_06_HandUI_OK-Cancel-01_normal_Hand_normal_obi_2W_Dup_1",
+            "kind": "import"
+          }
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Overlay_19/Root_Hand_Right/Root_Hand_text_Right/TextBox_Right",
+      "name": "TextBox_Right",
+      "export_index": 58,
+      "class": "TextBlock",
+      "class_hierarchy": [
+        "TextBlock",
+        "TextLayoutWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Overlay_19/Root_Hand_Right/Root_Hand_text_Right",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "OverlaySlot_3",
+        "export_index": 55,
+        "class": "OverlaySlot",
+        "order": 1,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center"
+      },
+      "b_is_variable": true,
+      "visibility": "ESlateVisibility::SelfHitTestInvisible",
+      "render_opacity": 1.0,
+      "render_transform": {
+        "Translation": {
+          "x": -40.0,
+          "y": -150.0
+        },
+        "Angle": -4.0
+      },
+      "text": {
+        "history_type": "Base",
+        "flags": "0",
+        "text": "XXXXXXXX",
+        "key": "854A4CC54B7207984327329B1BD19D44",
+        "namespace": "",
+        "source_string": "XXXXXXXX",
+        "localized_string": "XXXXXXXX"
+      },
+      "font": {
+        "FontObject": {
+          "name": "Font_Main",
+          "class": "Font",
+          "path": "/Game/Bacchus/Gameplay/Font/Composite/Font_Main.Font_Main",
+          "kind": "import"
+        },
+        "TypefaceFontName": "Main",
+        "Size": 27.0
+      },
+      "properties": {},
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Overlay_19/NavButton",
+      "name": "NavButton",
+      "export_index": 0,
+      "class": "Button",
+      "class_hierarchy": [
+        "Button",
+        "ContentWidget",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Overlay_19",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "OverlaySlot_4",
+        "export_index": 50,
+        "class": "OverlaySlot",
+        "order": 2,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "WidgetStyle": {
+          "Normal": {
+            "DrawAs": "ESlateBrushDrawType::NoDrawType",
+            "ImageSize": {
+              "x": 600.0,
+              "y": 780.0
+            }
+          },
+          "Hovered": {
+            "DrawAs": "ESlateBrushDrawType::NoDrawType",
+            "ImageSize": {
+              "x": 600.0,
+              "y": 780.0
+            }
+          },
+          "Pressed": {
+            "DrawAs": "ESlateBrushDrawType::NoDrawType",
+            "ImageSize": {
+              "x": 600.0,
+              "y": 780.0
+            }
+          }
+        }
+      },
+      "children": [],
+      "children_count": 0
+    }
+  ],
+  "orphan_widget_paths": [],
+  "texts": [
+    {
+      "location": "widget:Overlay_19/Root_Hand_Right/Root_Hand_text_Right/TextBox_Right.Text",
+      "history_type": "Base",
+      "flags": "0",
+      "text": "XXXXXXXX",
+      "key": "854A4CC54B7207984327329B1BD19D44",
+      "namespace": "",
+      "source_string": "XXXXXXXX",
+      "localized_string": "XXXXXXXX"
+    },
+    {
+      "location": "default:Default__WB_ChoiseHandItem_Right_C.Text_Right",
+      "history_type": "Base",
+      "flags": "0",
+      "text": "XXXXXX",
+      "key": "005F04E047D062A225E16EB9242D552A",
+      "namespace": "",
+      "source_string": "XXXXXX",
+      "localized_string": "XXXXXX"
+    }
+  ],
+  "animations": [
+    {
+      "name": "Focus_INST",
+      "export_index": 63,
+      "display_label": "Focus",
+      "signature": "7D1DE71541333DA97DD4DFA07D51364C",
+      "movie_scene": {
+        "export": "Focus",
+        "export_index": 17
+      },
+      "animation_bindings": [
+        {
+          "widget_name": "Hand_R",
+          "slot_widget_name": null,
+          "animation_guid": "F97E311E4795AA878C664E956F9B9AB7",
+          "is_root_widget": false,
+          "dynamic_binding": {
+            "function": null,
+            "resolve_params_property": {
+              "path": [],
+              "resolved_owner": null
+            }
+          }
+        },
+        {
+          "widget_name": "Root_Hand_Right",
+          "slot_widget_name": null,
+          "animation_guid": "FA79745A4F4C9B873CFED3A55504B4C4",
+          "is_root_widget": false,
+          "dynamic_binding": {
+            "function": null,
+            "resolve_params_property": {
+              "path": [],
+              "resolved_owner": null
+            }
+          }
+        }
+      ],
+      "playback_range": {
+        "start_frame": 0,
+        "end_frame": 15000,
+        "start_bound": "Inclusive",
+        "end_bound": "Exclusive"
+      },
+      "display_rate": {
+        "numerator": 20,
+        "denominator": 1
+      },
+      "possessables": [
+        {
+          "name": "Hand_R",
+          "guid": "F97E311E4795AA878C664E956F9B9AB7",
+          "parent_guid": "00000000000000000000000000000000",
+          "tags": []
+        },
+        {
+          "name": "Root_Hand_Right",
+          "guid": "FA79745A4F4C9B873CFED3A55504B4C4",
+          "parent_guid": "00000000000000000000000000000000",
+          "tags": []
+        }
+      ],
+      "bindings": [
+        {
+          "object_guid": "F97E311E4795AA878C664E956F9B9AB7",
+          "widget_name": "Hand_R",
+          "track_count": 1,
+          "tracks": [
+            {
+              "export": "MovieScene2DTransformTrack_1",
+              "export_index": 25,
+              "class": "MovieScene2DTransformTrack",
+              "property_binding": {
+                "property_name": "RenderTransform",
+                "property_path": "RenderTransform",
+                "use_class_lookup": true
+              },
+              "section_count": 1,
+              "sections": [
+                {
+                  "export": "MovieScene2DTransformSection_0",
+                  "export_index": 21,
+                  "class": "MovieScene2DTransformSection",
+                  "range": {
+                    "start_frame": 0,
+                    "end_frame": 15000,
+                    "start_bound": "Inclusive",
+                    "end_bound": "Exclusive"
+                  },
+                  "easing": {
+                    "ease_in": {
+                      "name": "EaseInFunction",
+                      "class": "MovieSceneBuiltInEasingFunction",
+                      "path": "/Game/Bacchus/Art/UI/Choice/WB_ChoiseHandItem_Right.WB_ChoiseHandItem_Right_C:Focus_INST.Focus.MovieScene2DTransformTrack_1.MovieScene2DTransformSection_0.EaseInFunction",
+                      "kind": "export",
+                      "export_index": 33
+                    },
+                    "ease_out": {
+                      "name": "EaseOutFunction",
+                      "class": "MovieSceneBuiltInEasingFunction",
+                      "path": "/Game/Bacchus/Art/UI/Choice/WB_ChoiseHandItem_Right.WB_ChoiseHandItem_Right_C:Focus_INST.Focus.MovieScene2DTransformTrack_1.MovieScene2DTransformSection_0.EaseOutFunction",
+                      "kind": "export",
+                      "export_index": 34
+                    }
+                  },
+                  "channels": {
+                    "Translation": [
+                      {
+                        "pre_infinity_extrap": "RCCE_Constant",
+                        "post_infinity_extrap": "RCCE_Constant",
+                        "keys": [
+                          {
+                            "frame": 0,
+                            "value": 0.0,
+                            "interp_mode": "RCIM_Cubic",
+                            "tangent_mode": "RCTM_Auto"
+                          }
+                        ],
+                        "default_value": 0.0,
+                        "has_default_value": false,
+                        "tick_resolution": {
+                          "numerator": 60000,
+                          "denominator": 1
+                        }
+                      },
+                      {
+                        "pre_infinity_extrap": "RCCE_Constant",
+                        "post_infinity_extrap": "RCCE_Constant",
+                        "keys": [
+                          {
+                            "frame": 0,
+                            "value": 0.0,
+                            "interp_mode": "RCIM_Cubic",
+                            "tangent_mode": "RCTM_Auto"
+                          },
+                          {
+                            "frame": 15000,
+                            "value": -60.0,
+                            "interp_mode": "RCIM_Cubic",
+                            "tangent_mode": "RCTM_Auto"
+                          }
+                        ],
+                        "default_value": 0.0,
+                        "has_default_value": false,
+                        "tick_resolution": {
+                          "numerator": 60000,
+                          "denominator": 1
+                        }
+                      }
+                    ],
+                    "Rotation": [
+                      {
+                        "pre_infinity_extrap": "RCCE_Constant",
+                        "post_infinity_extrap": "RCCE_Constant",
+                        "keys": [
+                          {
+                            "frame": 0,
+                            "value": 0.0,
+                            "interp_mode": "RCIM_Cubic",
+                            "tangent_mode": "RCTM_Auto"
+                          }
+                        ],
+                        "default_value": 0.0,
+                        "has_default_value": false,
+                        "tick_resolution": {
+                          "numerator": 60000,
+                          "denominator": 1
+                        }
+                      }
+                    ],
+                    "Scale": [
+                      {
+                        "pre_infinity_extrap": "RCCE_Constant",
+                        "post_infinity_extrap": "RCCE_Constant",
+                        "keys": [
+                          {
+                            "frame": 0,
+                            "value": 1.0,
+                            "interp_mode": "RCIM_Cubic",
+                            "tangent_mode": "RCTM_Auto"
+                          }
+                        ],
+                        "default_value": 0.0,
+                        "has_default_value": false,
+                        "tick_resolution": {
+                          "numerator": 60000,
+                          "denominator": 1
+                        }
+                      },
+                      {
+                        "pre_infinity_extrap": "RCCE_Constant",
+                        "post_infinity_extrap": "RCCE_Constant",
+                        "keys": [
+                          {
+                            "frame": 0,
+                            "value": 1.0,
+                            "interp_mode": "RCIM_Cubic",
+                            "tangent_mode": "RCTM_Auto"
+                          }
+                        ],
+                        "default_value": 0.0,
+                        "has_default_value": false,
+                        "tick_resolution": {
+                          "numerator": 60000,
+                          "denominator": 1
+                        }
+                      }
+                    ],
+                    "Shear": [
+                      {
+                        "pre_infinity_extrap": "RCCE_Constant",
+                        "post_infinity_extrap": "RCCE_Constant",
+                        "keys": [
+                          {
+                            "frame": 0,
+                            "value": 0.0,
+                            "interp_mode": "RCIM_Cubic",
+                            "tangent_mode": "RCTM_Auto"
+                          }
+                        ],
+                        "default_value": 0.0,
+                        "has_default_value": false,
+                        "tick_resolution": {
+                          "numerator": 60000,
+                          "denominator": 1
+                        }
+                      },
+                      {
+                        "pre_infinity_extrap": "RCCE_Constant",
+                        "post_infinity_extrap": "RCCE_Constant",
+                        "keys": [
+                          {
+                            "frame": 0,
+                            "value": 0.0,
+                            "interp_mode": "RCIM_Cubic",
+                            "tangent_mode": "RCTM_Auto"
+                          }
+                        ],
+                        "default_value": 0.0,
+                        "has_default_value": false,
+                        "tick_resolution": {
+                          "numerator": 60000,
+                          "denominator": 1
+                        }
+                      }
+                    ]
+                  },
+                  "properties": {
+                    "TransformMask": {
+                      "Mask": 2
+                    }
+                  },
+                  "signature": "90AD1F534C818931BC6C94B50C1EF213"
+                }
+              ],
+              "signature": "D08B782A4BBC6D1ABD7CABAB59D52DFF"
+            }
+          ]
+        },
+        {
+          "object_guid": "FA79745A4F4C9B873CFED3A55504B4C4",
+          "widget_name": "Root_Hand_Right",
+          "track_count": 1,
+          "tracks": [
+            {
+              "export": "MovieScene2DTransformTrack_0",
+              "export_index": 24,
+              "class": "MovieScene2DTransformTrack",
+              "property_binding": {
+                "property_name": "RenderTransform",
+                "property_path": "RenderTransform",
+                "use_class_lookup": true
+              },
+              "section_count": 1,
+              "sections": [
+                {
+                  "export": "MovieScene2DTransformSection_0",
+                  "export_index": 20,
+                  "class": "MovieScene2DTransformSection",
+                  "range": {
+                    "start_frame": 0,
+                    "end_frame": 15000,
+                    "start_bound": "Inclusive",
+                    "end_bound": "Exclusive"
+                  },
+                  "easing": {
+                    "ease_in": {
+                      "name": "EaseInFunction",
+                      "class": "MovieSceneBuiltInEasingFunction",
+                      "path": "/Game/Bacchus/Art/UI/Choice/WB_ChoiseHandItem_Right.WB_ChoiseHandItem_Right_C:Focus_INST.Focus.MovieScene2DTransformTrack_0.MovieScene2DTransformSection_0.EaseInFunction",
+                      "kind": "export",
+                      "export_index": 31
+                    },
+                    "ease_out": {
+                      "name": "EaseOutFunction",
+                      "class": "MovieSceneBuiltInEasingFunction",
+                      "path": "/Game/Bacchus/Art/UI/Choice/WB_ChoiseHandItem_Right.WB_ChoiseHandItem_Right_C:Focus_INST.Focus.MovieScene2DTransformTrack_0.MovieScene2DTransformSection_0.EaseOutFunction",
+                      "kind": "export",
+                      "export_index": 32
+                    }
+                  },
+                  "channels": {
+                    "Translation": [
+                      {
+                        "pre_infinity_extrap": "RCCE_Constant",
+                        "post_infinity_extrap": "RCCE_Constant",
+                        "keys": [
+                          {
+                            "frame": 0,
+                            "value": 0.0,
+                            "interp_mode": "RCIM_Cubic",
+                            "tangent_mode": "RCTM_Auto"
+                          }
+                        ],
+                        "default_value": 0.0,
+                        "has_default_value": false,
+                        "tick_resolution": {
+                          "numerator": 60000,
+                          "denominator": 1
+                        }
+                      },
+                      {
+                        "pre_infinity_extrap": "RCCE_Constant",
+                        "post_infinity_extrap": "RCCE_Constant",
+                        "keys": [
+                          {
+                            "frame": 0,
+                            "value": 0.0,
+                            "interp_mode": "RCIM_Cubic",
+                            "tangent_mode": "RCTM_Auto"
+                          },
+                          {
+                            "frame": 15000,
+                            "value": -60.0,
+                            "interp_mode": "RCIM_Cubic",
+                            "tangent_mode": "RCTM_Auto"
+                          }
+                        ],
+                        "default_value": 0.0,
+                        "has_default_value": false,
+                        "tick_resolution": {
+                          "numerator": 60000,
+                          "denominator": 1
+                        }
+                      }
+                    ],
+                    "Rotation": [
+                      {
+                        "pre_infinity_extrap": "RCCE_Constant",
+                        "post_infinity_extrap": "RCCE_Constant",
+                        "keys": [
+                          {
+                            "frame": 0,
+                            "value": 0.0,
+                            "interp_mode": "RCIM_Cubic",
+                            "tangent_mode": "RCTM_Auto"
+                          }
+                        ],
+                        "default_value": 0.0,
+                        "has_default_value": false,
+                        "tick_resolution": {
+                          "numerator": 60000,
+                          "denominator": 1
+                        }
+                      }
+                    ],
+                    "Scale": [
+                      {
+                        "pre_infinity_extrap": "RCCE_Constant",
+                        "post_infinity_extrap": "RCCE_Constant",
+                        "keys": [
+                          {
+                            "frame": 0,
+                            "value": 1.0,
+                            "interp_mode": "RCIM_Cubic",
+                            "tangent_mode": "RCTM_Auto"
+                          }
+                        ],
+                        "default_value": 0.0,
+                        "has_default_value": false,
+                        "tick_resolution": {
+                          "numerator": 60000,
+                          "denominator": 1
+                        }
+                      },
+                      {
+                        "pre_infinity_extrap": "RCCE_Constant",
+                        "post_infinity_extrap": "RCCE_Constant",
+                        "keys": [
+                          {
+                            "frame": 0,
+                            "value": 1.0,
+                            "interp_mode": "RCIM_Cubic",
+                            "tangent_mode": "RCTM_Auto"
+                          }
+                        ],
+                        "default_value": 0.0,
+                        "has_default_value": false,
+                        "tick_resolution": {
+                          "numerator": 60000,
+                          "denominator": 1
+                        }
+                      }
+                    ],
+                    "Shear": [
+                      {
+                        "pre_infinity_extrap": "RCCE_Constant",
+                        "post_infinity_extrap": "RCCE_Constant",
+                        "keys": [
+                          {
+                            "frame": 0,
+                            "value": 0.0,
+                            "interp_mode": "RCIM_Cubic",
+                            "tangent_mode": "RCTM_Auto"
+                          }
+                        ],
+                        "default_value": 0.0,
+                        "has_default_value": false,
+                        "tick_resolution": {
+                          "numerator": 60000,
+                          "denominator": 1
+                        }
+                      },
+                      {
+                        "pre_infinity_extrap": "RCCE_Constant",
+                        "post_infinity_extrap": "RCCE_Constant",
+                        "keys": [
+                          {
+                            "frame": 0,
+                            "value": 0.0,
+                            "interp_mode": "RCIM_Cubic",
+                            "tangent_mode": "RCTM_Auto"
+                          }
+                        ],
+                        "default_value": 0.0,
+                        "has_default_value": false,
+                        "tick_resolution": {
+                          "numerator": 60000,
+                          "denominator": 1
+                        }
+                      }
+                    ]
+                  },
+                  "properties": {
+                    "TransformMask": {
+                      "Mask": 2
+                    }
+                  },
+                  "signature": "F55606CC4BBAA2A5925E5A97D2773615"
+                }
+              ],
+              "signature": "B527B5A34B0651EA0E1AD191961BA281"
+            }
+          ]
+        }
+      ],
+      "counts": {
+        "animation_bindings": 2,
+        "possessables": 2,
+        "bindings": 2,
+        "tracks": 2
+      }
+    },
+    {
+      "name": "FadeIn_INST",
+      "export_index": 61,
+      "display_label": "FadeIn",
+      "signature": "B4A619BE41A3F8F7F08480A801C6EE3E",
+      "movie_scene": {
+        "export": "FadeIn",
+        "export_index": 15
+      },
+      "animation_bindings": [
+        {
+          "widget_name": "Overlay_19",
+          "slot_widget_name": null,
+          "animation_guid": "026AA6AF47591F3A79A1E191F26C2EC3",
+          "is_root_widget": false,
+          "dynamic_binding": {
+            "function": null,
+            "resolve_params_property": {
+              "path": [],
+              "resolved_owner": null
+            }
+          }
+        }
+      ],
+      "playback_range": {
+        "start_frame": 0,
+        "end_frame": 30001,
+        "start_bound": "Inclusive",
+        "end_bound": "Exclusive"
+      },
+      "display_rate": {
+        "numerator": 20,
+        "denominator": 1
+      },
+      "possessables": [
+        {
+          "name": "Overlay_19",
+          "guid": "026AA6AF47591F3A79A1E191F26C2EC3",
+          "parent_guid": "00000000000000000000000000000000",
+          "tags": []
+        }
+      ],
+      "bindings": [
+        {
+          "object_guid": "026AA6AF47591F3A79A1E191F26C2EC3",
+          "widget_name": "Overlay_19",
+          "track_count": 1,
+          "tracks": [
+            {
+              "export": "MovieScene2DTransformTrack_1",
+              "export_index": 23,
+              "class": "MovieScene2DTransformTrack",
+              "property_binding": {
+                "property_name": "RenderTransform",
+                "property_path": "RenderTransform",
+                "use_class_lookup": true
+              },
+              "section_count": 1,
+              "sections": [
+                {
+                  "export": "MovieScene2DTransformSection_0",
+                  "export_index": 19,
+                  "class": "MovieScene2DTransformSection",
+                  "range": {
+                    "start_frame": 0,
+                    "end_frame": 30000,
+                    "start_bound": "Inclusive",
+                    "end_bound": "Inclusive"
+                  },
+                  "easing": {
+                    "ease_in": {
+                      "name": "EaseInFunction",
+                      "class": "MovieSceneBuiltInEasingFunction",
+                      "path": "/Game/Bacchus/Art/UI/Choice/WB_ChoiseHandItem_Right.WB_ChoiseHandItem_Right_C:FadeIn_INST.FadeIn.MovieScene2DTransformTrack_1.MovieScene2DTransformSection_0.EaseInFunction",
+                      "kind": "export",
+                      "export_index": 27
+                    },
+                    "ease_out": {
+                      "name": "EaseOutFunction",
+                      "class": "MovieSceneBuiltInEasingFunction",
+                      "path": "/Game/Bacchus/Art/UI/Choice/WB_ChoiseHandItem_Right.WB_ChoiseHandItem_Right_C:FadeIn_INST.FadeIn.MovieScene2DTransformTrack_1.MovieScene2DTransformSection_0.EaseOutFunction",
+                      "kind": "export",
+                      "export_index": 28
+                    }
+                  },
+                  "channels": {
+                    "Translation": [
+                      {
+                        "pre_infinity_extrap": "RCCE_Constant",
+                        "post_infinity_extrap": "RCCE_Constant",
+                        "keys": [
+                          {
+                            "frame": 0,
+                            "value": 0.0,
+                            "interp_mode": "RCIM_Cubic",
+                            "tangent_mode": "RCTM_Auto"
+                          }
+                        ],
+                        "default_value": 0.0,
+                        "has_default_value": false,
+                        "tick_resolution": {
+                          "numerator": 60000,
+                          "denominator": 1
+                        }
+                      },
+                      {
+                        "pre_infinity_extrap": "RCCE_Constant",
+                        "post_infinity_extrap": "RCCE_Constant",
+                        "keys": [
+                          {
+                            "frame": 0,
+                            "value": 400.0,
+                            "interp_mode": "RCIM_Cubic",
+                            "tangent_mode": "RCTM_Auto"
+                          },
+                          {
+                            "frame": 30000,
+                            "value": 0.0,
+                            "interp_mode": "RCIM_Cubic",
+                            "tangent_mode": "RCTM_Auto"
+                          }
+                        ],
+                        "default_value": 0.0,
+                        "has_default_value": false,
+                        "tick_resolution": {
+                          "numerator": 60000,
+                          "denominator": 1
+                        }
+                      }
+                    ],
+                    "Rotation": [
+                      {
+                        "pre_infinity_extrap": "RCCE_Constant",
+                        "post_infinity_extrap": "RCCE_Constant",
+                        "keys": [
+                          {
+                            "frame": 0,
+                            "value": 0.0,
+                            "interp_mode": "RCIM_Cubic",
+                            "tangent_mode": "RCTM_Auto"
+                          }
+                        ],
+                        "default_value": 0.0,
+                        "has_default_value": false,
+                        "tick_resolution": {
+                          "numerator": 60000,
+                          "denominator": 1
+                        }
+                      }
+                    ],
+                    "Scale": [
+                      {
+                        "pre_infinity_extrap": "RCCE_Constant",
+                        "post_infinity_extrap": "RCCE_Constant",
+                        "keys": [
+                          {
+                            "frame": 0,
+                            "value": 1.0,
+                            "interp_mode": "RCIM_Cubic",
+                            "tangent_mode": "RCTM_Auto"
+                          }
+                        ],
+                        "default_value": 0.0,
+                        "has_default_value": false,
+                        "tick_resolution": {
+                          "numerator": 60000,
+                          "denominator": 1
+                        }
+                      },
+                      {
+                        "pre_infinity_extrap": "RCCE_Constant",
+                        "post_infinity_extrap": "RCCE_Constant",
+                        "keys": [
+                          {
+                            "frame": 0,
+                            "value": 1.0,
+                            "interp_mode": "RCIM_Cubic",
+                            "tangent_mode": "RCTM_Auto"
+                          }
+                        ],
+                        "default_value": 0.0,
+                        "has_default_value": false,
+                        "tick_resolution": {
+                          "numerator": 60000,
+                          "denominator": 1
+                        }
+                      }
+                    ],
+                    "Shear": [
+                      {
+                        "pre_infinity_extrap": "RCCE_Constant",
+                        "post_infinity_extrap": "RCCE_Constant",
+                        "keys": [
+                          {
+                            "frame": 0,
+                            "value": 0.0,
+                            "interp_mode": "RCIM_Cubic",
+                            "tangent_mode": "RCTM_Auto"
+                          }
+                        ],
+                        "default_value": 0.0,
+                        "has_default_value": false,
+                        "tick_resolution": {
+                          "numerator": 60000,
+                          "denominator": 1
+                        }
+                      },
+                      {
+                        "pre_infinity_extrap": "RCCE_Constant",
+                        "post_infinity_extrap": "RCCE_Constant",
+                        "keys": [
+                          {
+                            "frame": 0,
+                            "value": 0.0,
+                            "interp_mode": "RCIM_Cubic",
+                            "tangent_mode": "RCTM_Auto"
+                          }
+                        ],
+                        "default_value": 0.0,
+                        "has_default_value": false,
+                        "tick_resolution": {
+                          "numerator": 60000,
+                          "denominator": 1
+                        }
+                      }
+                    ]
+                  },
+                  "properties": {
+                    "TransformMask": {
+                      "Mask": 2
+                    }
+                  },
+                  "signature": "741DB9174FC25DE2FCF135B6414E2F02"
+                }
+              ],
+              "signature": "DD8109F047AA75820FA3BD83BB9BAC93"
+            }
+          ]
+        }
+      ],
+      "counts": {
+        "animation_bindings": 1,
+        "possessables": 1,
+        "bindings": 1,
+        "tracks": 1
+      }
+    },
+    {
+      "name": "Yes_INST",
+      "export_index": 64,
+      "display_label": "Yes",
+      "signature": "56EF8169478B4446BAA33DB80820F019",
+      "movie_scene": {
+        "export": "Yes",
+        "export_index": 18
+      },
+      "animation_bindings": [
+        {
+          "widget_name": "Root_Hand_text_Right",
+          "slot_widget_name": null,
+          "animation_guid": "B0166C0943E230999F3DC1A491D414BC",
+          "is_root_widget": false,
+          "dynamic_binding": {
+            "function": null,
+            "resolve_params_property": {
+              "path": [],
+              "resolved_owner": null
+            }
+          }
+        }
+      ],
+      "playback_range": {
+        "start_frame": 0,
+        "end_frame": 39001,
+        "start_bound": "Inclusive",
+        "end_bound": "Exclusive"
+      },
+      "display_rate": {
+        "numerator": 20,
+        "denominator": 1
+      },
+      "possessables": [
+        {
+          "name": "Root_Hand_text_Right",
+          "guid": "B0166C0943E230999F3DC1A491D414BC",
+          "parent_guid": "00000000000000000000000000000000",
+          "tags": []
+        }
+      ],
+      "bindings": [
+        {
+          "object_guid": "B0166C0943E230999F3DC1A491D414BC",
+          "widget_name": "Root_Hand_text_Right",
+          "track_count": 1,
+          "tracks": [
+            {
+              "export": "MovieScene2DTransformTrack_1",
+              "export_index": 26,
+              "class": "MovieScene2DTransformTrack",
+              "property_binding": {
+                "property_name": "RenderTransform",
+                "property_path": "RenderTransform",
+                "use_class_lookup": true
+              },
+              "section_count": 1,
+              "sections": [
+                {
+                  "export": "MovieScene2DTransformSection_0",
+                  "export_index": 22,
+                  "class": "MovieScene2DTransformSection",
+                  "range": {
+                    "start_frame": 0,
+                    "end_frame": 39000,
+                    "start_bound": "Inclusive",
+                    "end_bound": "Inclusive"
+                  },
+                  "easing": {
+                    "ease_in": {
+                      "name": "EaseInFunction",
+                      "class": "MovieSceneBuiltInEasingFunction",
+                      "path": "/Game/Bacchus/Art/UI/Choice/WB_ChoiseHandItem_Right.WB_ChoiseHandItem_Right_C:Yes_INST.Yes.MovieScene2DTransformTrack_1.MovieScene2DTransformSection_0.EaseInFunction",
+                      "kind": "export",
+                      "export_index": 35
+                    },
+                    "ease_out": {
+                      "name": "EaseOutFunction",
+                      "class": "MovieSceneBuiltInEasingFunction",
+                      "path": "/Game/Bacchus/Art/UI/Choice/WB_ChoiseHandItem_Right.WB_ChoiseHandItem_Right_C:Yes_INST.Yes.MovieScene2DTransformTrack_1.MovieScene2DTransformSection_0.EaseOutFunction",
+                      "kind": "export",
+                      "export_index": 36
+                    }
+                  },
+                  "channels": {
+                    "Translation": [
+                      {
+                        "pre_infinity_extrap": "RCCE_Constant",
+                        "post_infinity_extrap": "RCCE_Constant",
+                        "keys": [
+                          {
+                            "frame": 12000,
+                            "value": 0.0,
+                            "interp_mode": "RCIM_Cubic",
+                            "tangent_mode": "RCTM_Auto"
+                          },
+                          {
+                            "frame": 33000,
+                            "value": 800.0,
+                            "interp_mode": "RCIM_Cubic",
+                            "tangent_mode": "RCTM_Auto"
+                          }
+                        ],
+                        "default_value": 0.0,
+                        "has_default_value": false,
+                        "tick_resolution": {
+                          "numerator": 60000,
+                          "denominator": 1
+                        }
+                      },
+                      {
+                        "pre_infinity_extrap": "RCCE_Constant",
+                        "post_infinity_extrap": "RCCE_Constant",
+                        "keys": [
+                          {
+                            "frame": 12000,
+                            "value": 0.0,
+                            "interp_mode": "RCIM_Cubic",
+                            "tangent_mode": "RCTM_Auto"
+                          },
+                          {
+                            "frame": 33000,
+                            "value": -100.0,
+                            "interp_mode": "RCIM_Cubic",
+                            "tangent_mode": "RCTM_Auto"
+                          }
+                        ],
+                        "default_value": 0.0,
+                        "has_default_value": false,
+                        "tick_resolution": {
+                          "numerator": 60000,
+                          "denominator": 1
+                        }
+                      }
+                    ],
+                    "Rotation": [
+                      {
+                        "pre_infinity_extrap": "RCCE_Constant",
+                        "post_infinity_extrap": "RCCE_Constant",
+                        "keys": [
+                          {
+                            "frame": 0,
+                            "value": 0.0,
+                            "interp_mode": "RCIM_Cubic",
+                            "tangent_mode": "RCTM_Auto"
+                          }
+                        ],
+                        "default_value": 0.0,
+                        "has_default_value": false,
+                        "tick_resolution": {
+                          "numerator": 60000,
+                          "denominator": 1
+                        }
+                      }
+                    ],
+                    "Scale": [
+                      {
+                        "pre_infinity_extrap": "RCCE_Constant",
+                        "post_infinity_extrap": "RCCE_Constant",
+                        "keys": [
+                          {
+                            "frame": 0,
+                            "value": 1.0,
+                            "interp_mode": "RCIM_Cubic",
+                            "tangent_mode": "RCTM_Auto"
+                          }
+                        ],
+                        "default_value": 0.0,
+                        "has_default_value": false,
+                        "tick_resolution": {
+                          "numerator": 60000,
+                          "denominator": 1
+                        }
+                      },
+                      {
+                        "pre_infinity_extrap": "RCCE_Constant",
+                        "post_infinity_extrap": "RCCE_Constant",
+                        "keys": [
+                          {
+                            "frame": 0,
+                            "value": 1.0,
+                            "interp_mode": "RCIM_Cubic",
+                            "tangent_mode": "RCTM_Auto"
+                          }
+                        ],
+                        "default_value": 0.0,
+                        "has_default_value": false,
+                        "tick_resolution": {
+                          "numerator": 60000,
+                          "denominator": 1
+                        }
+                      }
+                    ],
+                    "Shear": [
+                      {
+                        "pre_infinity_extrap": "RCCE_Constant",
+                        "post_infinity_extrap": "RCCE_Constant",
+                        "keys": [
+                          {
+                            "frame": 0,
+                            "value": 0.0,
+                            "interp_mode": "RCIM_Cubic",
+                            "tangent_mode": "RCTM_Auto"
+                          }
+                        ],
+                        "default_value": 0.0,
+                        "has_default_value": false,
+                        "tick_resolution": {
+                          "numerator": 60000,
+                          "denominator": 1
+                        }
+                      },
+                      {
+                        "pre_infinity_extrap": "RCCE_Constant",
+                        "post_infinity_extrap": "RCCE_Constant",
+                        "keys": [
+                          {
+                            "frame": 0,
+                            "value": 0.0,
+                            "interp_mode": "RCIM_Cubic",
+                            "tangent_mode": "RCTM_Auto"
+                          }
+                        ],
+                        "default_value": 0.0,
+                        "has_default_value": false,
+                        "tick_resolution": {
+                          "numerator": 60000,
+                          "denominator": 1
+                        }
+                      }
+                    ]
+                  },
+                  "properties": {
+                    "TransformMask": {
+                      "Mask": 3
+                    }
+                  },
+                  "signature": "3C439BD747050A942ACE01AD36429760"
+                }
+              ],
+              "signature": "8CDCBF224D495021D881C58AD11841B9"
+            }
+          ]
+        }
+      ],
+      "counts": {
+        "animation_bindings": 1,
+        "possessables": 1,
+        "bindings": 1,
+        "tracks": 1
+      }
+    },
+    {
+      "name": "FadeOut_INST",
+      "export_index": 62,
+      "display_label": "FadeOut",
+      "signature": "9DC12DB34648983F741308963846DA37",
+      "movie_scene": {
+        "export": "FadeOut",
+        "export_index": 16
+      },
+      "animation_bindings": [
+        {
+          "widget_name": "Overlay_19",
+          "slot_widget_name": null,
+          "animation_guid": "1250509B4F22ED66310EE0B27813C356",
+          "is_root_widget": false,
+          "dynamic_binding": {
+            "function": null,
+            "resolve_params_property": {
+              "path": [],
+              "resolved_owner": null
+            }
+          }
+        }
+      ],
+      "playback_range": {
+        "start_frame": 0,
+        "end_frame": 18001,
+        "start_bound": "Inclusive",
+        "end_bound": "Exclusive"
+      },
+      "display_rate": {
+        "numerator": 20,
+        "denominator": 1
+      },
+      "possessables": [
+        {
+          "name": "Overlay_19",
+          "guid": "1250509B4F22ED66310EE0B27813C356",
+          "parent_guid": "00000000000000000000000000000000",
+          "tags": []
+        }
+      ],
+      "bindings": [
+        {
+          "object_guid": "1250509B4F22ED66310EE0B27813C356",
+          "widget_name": "Overlay_19",
+          "track_count": 1,
+          "tracks": [
+            {
+              "export": "MovieSceneFloatTrack_1",
+              "export_index": 42,
+              "class": "MovieSceneFloatTrack",
+              "property_binding": {
+                "property_name": "RenderOpacity",
+                "property_path": "RenderOpacity",
+                "use_class_lookup": true
+              },
+              "section_count": 1,
+              "sections": [
+                {
+                  "export": "MovieSceneFloatSection_0",
+                  "export_index": 41,
+                  "class": "MovieSceneFloatSection",
+                  "range": {
+                    "start_frame": 0,
+                    "end_frame": 18000,
+                    "start_bound": "Inclusive",
+                    "end_bound": "Inclusive"
+                  },
+                  "easing": {
+                    "ease_in": {
+                      "name": "EaseInFunction",
+                      "class": "MovieSceneBuiltInEasingFunction",
+                      "path": "/Game/Bacchus/Art/UI/Choice/WB_ChoiseHandItem_Right.WB_ChoiseHandItem_Right_C:FadeOut_INST.FadeOut.MovieSceneFloatTrack_1.MovieSceneFloatSection_0.EaseInFunction",
+                      "kind": "export",
+                      "export_index": 29
+                    },
+                    "ease_out": {
+                      "name": "EaseOutFunction",
+                      "class": "MovieSceneBuiltInEasingFunction",
+                      "path": "/Game/Bacchus/Art/UI/Choice/WB_ChoiseHandItem_Right.WB_ChoiseHandItem_Right_C:FadeOut_INST.FadeOut.MovieSceneFloatTrack_1.MovieSceneFloatSection_0.EaseOutFunction",
+                      "kind": "export",
+                      "export_index": 30
+                    }
+                  },
+                  "channels": {
+                    "FloatCurve": [
+                      {
+                        "pre_infinity_extrap": "RCCE_Constant",
+                        "post_infinity_extrap": "RCCE_Constant",
+                        "keys": [
+                          {
+                            "frame": 0,
+                            "value": 1.0,
+                            "interp_mode": "RCIM_Cubic",
+                            "tangent_mode": "RCTM_Auto"
+                          },
+                          {
+                            "frame": 18000,
+                            "value": 0.0,
+                            "interp_mode": "RCIM_Cubic",
+                            "tangent_mode": "RCTM_Auto"
+                          }
+                        ],
+                        "default_value": 0.0,
+                        "has_default_value": false,
+                        "tick_resolution": {
+                          "numerator": 60000,
+                          "denominator": 1
+                        }
+                      }
+                    ]
+                  },
+                  "properties": {},
+                  "signature": "F66611774FE0AC34559112A7FC4EAA3A"
+                }
+              ],
+              "signature": "665004B9421BC668219219B94DC7639C"
+            }
+          ]
+        }
+      ],
+      "counts": {
+        "animation_bindings": 1,
+        "possessables": 1,
+        "bindings": 1,
+        "tracks": 1
+      }
+    }
+  ],
+  "asset_refs": [
+    {
+      "name": "T2DArray_Choise_Wait",
+      "class": "Texture2DArray",
+      "path": "/Game/Bacchus/Art/Character/Player/Media/T2DArray_Choise_Wait.T2DArray_Choise_Wait",
+      "kind": "object_ref",
+      "referenced_by": [
+        "widget:Overlay_19/SizeBox_0/Hand_R.Texture2DArray"
+      ]
+    },
+    {
+      "name": "Bacchus_GUI_06_HandUI_OK-Cancel-01_normal_Hand_normal_obi_1W_Dup_0",
+      "class": "Texture2D",
+      "path": "/Game/Bacchus/Art/UI/Daialogue/Bacchus_GUI_06_HandUI_OK-Cancel-01_normal_psd/Bacchus_GUI_06_HandUI_OK-Cancel-01_normal_Hand_normal_obi_1W_Dup_0.Bacchus_GUI_06_HandUI_OK-Cancel-01_normal_Hand_normal_obi_1W_Dup_0",
+      "kind": "object_ref",
+      "referenced_by": [
+        "widget:Overlay_19/Root_Hand_Right/Root_Hand_text_Right/WidgetSwitcher_Image_Right/Root_1W_Right/Obi_Right_1W.Brush.ResourceObject"
+      ]
+    },
+    {
+      "name": "Bacchus_GUI_06_HandUI_OK-Cancel-01_normal_Hand_normal_obi_2W_Dup_1",
+      "class": "Texture2D",
+      "path": "/Game/Bacchus/Art/UI/Daialogue/Bacchus_GUI_06_HandUI_OK-Cancel-01_normal_psd/Bacchus_GUI_06_HandUI_OK-Cancel-01_normal_Hand_normal_obi_2W_Dup_1.Bacchus_GUI_06_HandUI_OK-Cancel-01_normal_Hand_normal_obi_2W_Dup_1",
+      "kind": "object_ref",
+      "referenced_by": [
+        "widget:Overlay_19/Root_Hand_Right/Root_Hand_text_Right/WidgetSwitcher_Image_Right/Root_2W_Right/Obi_Right_2W.Brush.ResourceObject"
+      ]
+    },
+    {
+      "name": "Font_Main",
+      "class": "Font",
+      "path": "/Game/Bacchus/Gameplay/Font/Composite/Font_Main.Font_Main",
+      "kind": "object_ref",
+      "referenced_by": [
+        "widget:Overlay_19/Root_Hand_Right/Root_Hand_text_Right/TextBox_Right.Font.FontObject"
+      ]
+    }
+  ],
+  "unresolved_refs": [],
+  "issues": [],
+  "screens": {
+    "primary": "choice",
+    "groups": [
+      "choice",
+      "bar_drink"
+    ]
+  }
+}

@@ -1,0 +1,456 @@
+{
+  "schema": "dgps4.ui_widget_layout/1",
+  "package": "/Game/Bacchus/Art/UI/MainGame/SelectSkillItem/WB_MainGame_SelectSkillItem",
+  "file": "Bacchus/Art/UI/MainGame/SelectSkillItem/WB_MainGame_SelectSkillItem.uasset",
+  "asset_name": "WB_MainGame_SelectSkillItem",
+  "counts": {
+    "exports": 23,
+    "widgets": 8,
+    "widgets_reachable": 8,
+    "slot_exports": 7,
+    "widget_slots": 7,
+    "texts": 2,
+    "animations": 0,
+    "asset_refs": 1,
+    "unresolved_refs": 0,
+    "issues": 0
+  },
+  "class_hierarchy": [
+    "WB_MainGame_SelectSkillItem_C",
+    "UserWidget",
+    "Widget",
+    "Visual",
+    "Object"
+  ],
+  "widget_blueprint": {
+    "class_export": "WB_MainGame_SelectSkillItem_C",
+    "class_export_index": 21,
+    "parent_class": "UserWidget",
+    "class_hierarchy": [
+      "WB_MainGame_SelectSkillItem_C",
+      "UserWidget",
+      "Widget",
+      "Visual",
+      "Object"
+    ],
+    "widget_tree_export": "WidgetTree",
+    "widget_tree_export_index": 22,
+    "root_widget_export": "Overlay_15",
+    "animation_names": [],
+    "dynamic_binding_objects": [
+      {
+        "export": "ComponentDelegateBinding_0",
+        "export_index": 0,
+        "class": "ComponentDelegateBinding",
+        "properties": {
+          "ComponentDelegateBindings": [
+            {
+              "ComponentPropertyName": "ButtonCancel",
+              "DelegatePropertyName": "OnPressed",
+              "FunctionNameToBind": "BndEvt__WB_MainGame_SelectSkillItem_ButtonCancel_K2Node_ComponentBoundEvent_0_OnPressed__DelegateSignature"
+            }
+          ]
+        }
+      }
+    ],
+    "cooked_property_guids": {
+      "ButtonCancel": "B23B12F0417208E6C049E09AAA3877CA",
+      "Button_Accept": "EB7F312A4429DCB51B87C3A1590A3A26",
+      "Dialogue": "1C2A873646E7725A02C2659D87180E0D",
+      "Icon": "BC98B42049CC40CC984BC89570E326F4",
+      "Skill Item Data": "3B0EA70A4129CE8E5BE7129E0F3088EC"
+    },
+    "default_class_object_export": "Default__WB_MainGame_SelectSkillItem_C",
+    "default_class_object_export_index": 20,
+    "defaults": {
+      "UberGraphFrame": {},
+      "Skill Item Data": {
+        "name": "DA_SkillItemV2_0001",
+        "class": "BCS_SkillItemDataAsset",
+        "path": "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0001.DA_SkillItemV2_0001",
+        "kind": "import"
+      },
+      "bHasScriptImplementedTick": false,
+      "bHasScriptImplementedPaint": false
+    },
+    "uber_graph_function": {
+      "name": "ExecuteUbergraph_WB_MainGame_SelectSkillItem",
+      "class": "Function",
+      "path": "/Game/Bacchus/Art/UI/MainGame/SelectSkillItem/WB_MainGame_SelectSkillItem.WB_MainGame_SelectSkillItem_C:ExecuteUbergraph_WB_MainGame_SelectSkillItem",
+      "kind": "export",
+      "export_index": 3
+    }
+  },
+  "root_widget": "Overlay_15",
+  "widgets": [
+    {
+      "path": "Overlay_15",
+      "name": "Overlay_15",
+      "export_index": 11,
+      "class": "Overlay",
+      "class_hierarchy": [
+        "Overlay",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": null,
+      "depth": 0,
+      "reachable_from_root": true,
+      "slot": null,
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [
+        "Overlay_15/Image_54",
+        "Overlay_15/Dialogue",
+        "Overlay_15/Icon",
+        "Overlay_15/HorizontalBox_0"
+      ],
+      "children_count": 4
+    },
+    {
+      "path": "Overlay_15/Image_54",
+      "name": "Image_54",
+      "export_index": 10,
+      "class": "Image",
+      "class_hierarchy": [
+        "Image",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Overlay_15",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "OverlaySlot_3",
+        "export_index": 14,
+        "class": "OverlaySlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "ColorAndOpacity": {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 0.5,
+          "hex": "7F000000"
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Overlay_15/Dialogue",
+      "name": "Dialogue",
+      "export_index": 19,
+      "class": "WB_CommonDialogue_C",
+      "class_hierarchy": [
+        "WB_CommonDialogue_C",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Overlay_15",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "OverlaySlot_0",
+        "export_index": 12,
+        "class": "OverlaySlot",
+        "order": 1,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Overlay_15/Icon",
+      "name": "Icon",
+      "export_index": 9,
+      "class": "Image",
+      "class_hierarchy": [
+        "Image",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Overlay_15",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "OverlaySlot_1",
+        "export_index": 13,
+        "class": "OverlaySlot",
+        "order": 2,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 200.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Overlay_15/HorizontalBox_0",
+      "name": "HorizontalBox_0",
+      "export_index": 5,
+      "class": "HorizontalBox",
+      "class_hierarchy": [
+        "HorizontalBox",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Overlay_15",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "OverlaySlot_4",
+        "export_index": 15,
+        "class": "OverlaySlot",
+        "order": 3,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 50.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Bottom"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [
+        "Overlay_15/HorizontalBox_0/Button_Accept",
+        "Overlay_15/HorizontalBox_0/Spacer_26",
+        "Overlay_15/HorizontalBox_0/ButtonCancel"
+      ],
+      "children_count": 3
+    },
+    {
+      "path": "Overlay_15/HorizontalBox_0/Button_Accept",
+      "name": "Button_Accept",
+      "export_index": 17,
+      "class": "WB_CommonButton_C",
+      "class_hierarchy": [
+        "WB_CommonButton_C",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Overlay_15/HorizontalBox_0",
+      "depth": 2,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "HorizontalBoxSlot_0",
+        "export_index": 6,
+        "class": "HorizontalBoxSlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "In Text": {
+          "history_type": "Base",
+          "flags": "0",
+          "text": "獲得",
+          "key": "5BB158EF45C79200A5F4C7A002F85CEB",
+          "namespace": "",
+          "source_string": "獲得",
+          "localized_string": "獲得"
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Overlay_15/HorizontalBox_0/Spacer_26",
+      "name": "Spacer_26",
+      "export_index": 16,
+      "class": "Spacer",
+      "class_hierarchy": [
+        "Spacer",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Overlay_15/HorizontalBox_0",
+      "depth": 2,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "HorizontalBoxSlot_2",
+        "export_index": 8,
+        "class": "HorizontalBoxSlot",
+        "order": 1,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Size": {
+          "x": 50.0,
+          "y": 1.0
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Overlay_15/HorizontalBox_0/ButtonCancel",
+      "name": "ButtonCancel",
+      "export_index": 18,
+      "class": "WB_CommonButton_C",
+      "class_hierarchy": [
+        "WB_CommonButton_C",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Overlay_15/HorizontalBox_0",
+      "depth": 2,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "HorizontalBoxSlot_1",
+        "export_index": 7,
+        "class": "HorizontalBoxSlot",
+        "order": 2,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "In Text": {
+          "history_type": "Base",
+          "flags": "0",
+          "text": "もどる",
+          "key": "69ED88EB45635C09333FAE88DEFDC376",
+          "namespace": "",
+          "source_string": "もどる",
+          "localized_string": "もどる"
+        }
+      },
+      "children": [],
+      "children_count": 0
+    }
+  ],
+  "orphan_widget_paths": [],
+  "texts": [
+    {
+      "location": "widget:Overlay_15/HorizontalBox_0/Button_Accept.In Text",
+      "history_type": "Base",
+      "flags": "0",
+      "text": "獲得",
+      "key": "5BB158EF45C79200A5F4C7A002F85CEB",
+      "namespace": "",
+      "source_string": "獲得",
+      "localized_string": "獲得"
+    },
+    {
+      "location": "widget:Overlay_15/HorizontalBox_0/ButtonCancel.In Text",
+      "history_type": "Base",
+      "flags": "0",
+      "text": "もどる",
+      "key": "69ED88EB45635C09333FAE88DEFDC376",
+      "namespace": "",
+      "source_string": "もどる",
+      "localized_string": "もどる"
+    }
+  ],
+  "animations": [],
+  "asset_refs": [
+    {
+      "name": "DA_SkillItemV2_0001",
+      "class": "BCS_SkillItemDataAsset",
+      "path": "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0001.DA_SkillItemV2_0001",
+      "kind": "object_ref",
+      "referenced_by": [
+        "default:Default__WB_MainGame_SelectSkillItem_C.Skill Item Data"
+      ]
+    }
+  ],
+  "unresolved_refs": [],
+  "issues": [],
+  "screens": {
+    "primary": "main_hud",
+    "groups": [
+      "main_hud"
+    ]
+  }
+}
