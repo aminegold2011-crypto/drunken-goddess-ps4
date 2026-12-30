@@ -42,8 +42,12 @@ struct AppOptions {
   std::string manifest_name = "manifest.json";
   bool strict_assets = false;
   std::string asset_probe;  // optional AssetRegistry entry id to load and hash
-  std::string save_dir;     // disk persistence root (empty => in-memory boot save store)
-  std::string cache_dir;    // optional cache override with --save-dir
+  std::string save_dir;     // BCS save root override (SystemData.sav etc.; empty => in-memory store)
+  std::string cache_dir;    // legacy option accepted with --save-dir (unused by BCS store)
+  std::string config_dir;   // GameUserSettings.ini directory override (recovered BCS settings)
+  std::string local_app_data;  // recovered host LOCALAPPDATA root for BCS paths (enables disk mode)
+  std::string audio_manifest;  // audio cue manifest override (default <data-root>/data/audio/audio_cue_manifest.json)
+  std::string audio_assets;    // converted PCM root (<asset_id>.wav) for CueAssetProvider
   std::string video_manifest;  // optional r21 prepared movies manifest to validate
   std::string video_root;      // optional /app0 payload root for --video-manifest
 
@@ -64,6 +68,12 @@ struct AppOptions {
   // Replay golden verification (--verify-replay-golden[=ENTRY]).
   std::string replay_golden_entry;
   std::string replay_golden_manifest;
+
+  // Runtime DGRP v1 record/replay wiring (record raw input frames and replay
+  // them through the same recovered input/cue runtime; verified by the trace
+  // digest stored in header.expected_trace_hash).
+  std::string record_replay_path;  // --record-replay <file.dgrp|.json>
+  std::string replay_path;         // --replay <file.dgrp|.json>
 
   // Core-compatible logging / telemetry switches.
   std::string log_level = "info";

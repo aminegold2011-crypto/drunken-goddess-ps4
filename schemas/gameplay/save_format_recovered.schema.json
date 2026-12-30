@@ -1,0 +1,515 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://drunken-goddess-ps4.local/schemas/gameplay/save_format_recovered.schema.json",
+  "title": "Drunken Goddess Reflux save/profile/settings format analysis (p12)",
+  "description": "Schema for analysis/gameplay/save_format_recovered.json: recovered GVAS container, BCS save schemas, GameUserSettings.ini model, paths/slots and pinned test vectors.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "format",
+    "version",
+    "task",
+    "agent",
+    "title",
+    "generated_by",
+    "confidence_legend",
+    "original_binary",
+    "gvas_header",
+    "property_grammar",
+    "enums",
+    "schemas",
+    "serialization_rules",
+    "validation_policy",
+    "settings_ini",
+    "paths_and_slots",
+    "vectors",
+    "exe_anchors",
+    "probe_evidence_from_p73",
+    "open_items",
+    "reproduction"
+  ],
+  "properties": {
+    "$schema": { "type": "string" },
+    "format": { "const": "dgr-save-format-analysis" },
+    "version": { "const": 1 },
+    "task": { "const": "p12" },
+    "agent": { "const": 52 },
+    "title": { "type": "string", "minLength": 1 },
+    "generated_by": { "const": "tools/gameplay/build_save_format_analysis.py" },
+    "confidence_legend": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["confirmed", "probable", "hypothesis", "policy", "console-PENDING"],
+      "properties": {
+        "confirmed": { "type": "string" },
+        "probable": { "type": "string" },
+        "hypothesis": { "type": "string" },
+        "policy": { "type": "string" },
+        "console-PENDING": { "type": "string" }
+      }
+    },
+    "original_binary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path", "image_base", "size_bytes", "sha256", "engine_version",
+        "engine_changelist", "engine_branch", "p12_tools"
+      ],
+      "properties": {
+        "path": { "type": "string", "pattern": "Win64-Shipping\\.exe$" },
+        "image_base": { "const": "0x140000000" },
+        "size_bytes": { "type": "integer", "minimum": 1 },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "engine_version": { "type": "string" },
+        "engine_changelist": { "type": "integer" },
+        "engine_branch": { "type": "string" },
+        "p12_tools": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        }
+      }
+    },
+    "gvas_header": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["magic_ascii", "magic_le_dword", "writer_defaults", "layout", "custom_versions", "fstring_wire"],
+      "properties": {
+        "magic_ascii": { "const": "GVAS" },
+        "magic_le_dword": { "const": "0x53415647" },
+        "writer_defaults": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "file_version", "ue4_version", "ue5_version", "engine_major", "engine_minor",
+            "engine_patch", "engine_changelist", "engine_branch", "custom_version_format",
+            "custom_version_count", "default_class_name"
+          ],
+          "properties": {
+            "file_version": { "const": 3 },
+            "ue4_version": { "const": 522 },
+            "ue5_version": { "const": 1018 },
+            "engine_major": { "const": 5 },
+            "engine_minor": { "const": 8 },
+            "engine_patch": { "const": 4 },
+            "engine_changelist": { "const": 58902052 },
+            "engine_branch": { "const": "++UE5+Release-5.8" },
+            "custom_version_format": { "const": 3 },
+            "custom_version_count": { "const": 83 },
+            "default_class_name": { "const": "/Script/Bacchus.BCS_SaveGame" }
+          }
+        },
+        "layout": {
+          "type": "array",
+          "minItems": 15,
+          "items": {
+            "type": "object",
+            "required": ["offset", "size", "field", "type", "value", "evidence"],
+            "properties": {
+              "offset": { "type": "integer", "minimum": 0 },
+              "size": { "oneOf": [{ "type": "integer", "minimum": 0 }, { "const": "variable" }] },
+              "field": { "type": "string" },
+              "type": { "type": "string" },
+              "value": {},
+              "evidence": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "custom_versions": {
+          "type": "array",
+          "minItems": 83,
+          "maxItems": 83,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["index", "guid", "version"],
+            "properties": {
+              "index": { "type": "integer", "minimum": 0, "maximum": 82 },
+              "guid": { "type": "string", "pattern": "^[0-9a-f]{32}$" },
+              "version": { "type": "integer" }
+            }
+          }
+        },
+        "fstring_wire": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["length", "zero", "positive", "negative", "byte_exact"],
+          "properties": {
+            "length": { "const": "i32" },
+            "zero": { "type": "string" },
+            "positive": { "type": "string" },
+            "negative": { "type": "string" },
+            "byte_exact": { "type": "string" }
+          }
+        }
+      }
+    },
+    "property_grammar": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["property_list", "property", "terminator", "trailer", "property_kinds", "unknown_properties"],
+      "properties": {
+        "property_list": { "type": "string" },
+        "property": {
+          "type": "array",
+          "minItems": 5,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["field", "type"],
+            "properties": {
+              "field": { "type": "string" },
+              "type": { "type": "string" }
+            }
+          }
+        },
+        "terminator": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "value", "wire_hex"],
+          "properties": {
+            "type": { "const": "FString" },
+            "value": { "const": "None" },
+            "wire_hex": { "const": "050000004e6f6e6500" }
+          }
+        },
+        "trailer": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "value_hex", "semantics"],
+          "properties": {
+            "type": { "type": "string" },
+            "value_hex": { "type": "string" },
+            "semantics": { "type": "string" }
+          }
+        },
+        "property_kinds": {
+          "type": "array",
+          "minItems": 14,
+          "items": {
+            "type": "object",
+            "required": ["kind", "payload", "confidence"],
+            "properties": {
+              "kind": { "type": "string" },
+              "payload": { "type": "string" },
+              "confidence": { "type": "string" }
+            }
+          }
+        },
+        "unknown_properties": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["generic", "typed", "nested"],
+          "properties": {
+            "generic": { "type": "string" },
+            "typed": { "type": "string" },
+            "nested": { "type": "string" }
+          }
+        }
+      }
+    },
+    "enums": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["EBCS_Difficulty", "EBCS_TextSpeedType"],
+      "properties": {
+        "EBCS_Difficulty": { "$ref": "#/$defs/enum_spec" },
+        "EBCS_TextSpeedType": { "$ref": "#/$defs/enum_spec" }
+      }
+    },
+    "schemas": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "BCS_SaveGame", "BCS_SearchSaveState", "BCS_SearchSavedSoulAssignment",
+        "BCS_SearchSavedRabbitAssignment", "BCS_SystemSaveGame", "BCS_GameUserSettings"
+      ],
+      "properties": {
+        "BCS_SaveGame": { "$ref": "#/$defs/struct_schema", "description": "46 properties" },
+        "BCS_SearchSaveState": { "$ref": "#/$defs/struct_schema" },
+        "BCS_SearchSavedSoulAssignment": { "$ref": "#/$defs/struct_schema" },
+        "BCS_SearchSavedRabbitAssignment": { "$ref": "#/$defs/struct_schema" },
+        "BCS_SystemSaveGame": { "$ref": "#/$defs/struct_schema" },
+        "BCS_GameUserSettings": { "$ref": "#/$defs/struct_schema" }
+      }
+    },
+    "serialization_rules": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "typed_savegame", "bool_wire", "native_struct_tags", "default_property_tag",
+        "bwin_default_true", "roundtrip"
+      ],
+      "properties": {
+        "typed_savegame": { "type": "array", "items": { "type": "string" } },
+        "bool_wire": {
+          "type": "object",
+          "required": ["true_tag", "false_tag", "payload_size"],
+          "properties": {
+            "true_tag": { "const": "0x10" },
+            "false_tag": { "const": "0x00" },
+            "payload_size": { "const": 0 }
+          }
+        },
+        "native_struct_tags": { "type": "object" },
+        "default_property_tag": { "const": "0x00" },
+        "bwin_default_true": { "type": "string" },
+        "roundtrip": { "type": "string" }
+      }
+    },
+    "validation_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["strict_policy", "tolerant_policy", "rows", "error_codes"],
+      "properties": {
+        "strict_policy": { "type": "object" },
+        "tolerant_policy": { "type": "object" },
+        "rows": {
+          "type": "array",
+          "minItems": 20,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["situation", "original_loader", "strict_host", "tolerant_host"],
+            "properties": {
+              "situation": { "type": "string" },
+              "original_loader": { "type": "string" },
+              "strict_host": { "type": "string" },
+              "tolerant_host": { "type": "string" }
+            }
+          }
+        },
+        "error_codes": {
+          "type": "array",
+          "const": ["INVALID_ENVELOPE", "UNSUPPORTED_VERSION", "PARSE_ERROR", "KIND_MISMATCH", "VALIDATION_FAILED"]
+        }
+      }
+    },
+    "settings_ini": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "observed_windows_path", "path_confidence", "section", "section_header_line",
+        "observed_keys_in_order", "gvas_only_keys", "encoding", "value_encoding",
+        "read_rules", "write_rules"
+      ],
+      "properties": {
+        "observed_windows_path": { "type": "string", "pattern": "GameUserSettings\\.ini$" },
+        "path_confidence": { "type": "string" },
+        "section": { "const": "/Script/Bacchus.BCS_GameUserSettings" },
+        "section_header_line": { "const": "[/Script/Bacchus.BCS_GameUserSettings]" },
+        "observed_keys_in_order": {
+          "type": "array",
+          "minItems": 16,
+          "maxItems": 16,
+          "uniqueItems": true,
+          "items": { "type": "string" }
+        },
+        "gvas_only_keys": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": { "type": "string" }
+        },
+        "encoding": { "type": "object" },
+        "value_encoding": { "type": "object" },
+        "read_rules": { "type": "array", "items": { "type": "string" } },
+        "write_rules": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "paths_and_slots": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "windows", "slots", "slot_validation_host", "legacy_candidates_order", "ps4_host_policy"
+      ],
+      "properties": {
+        "windows": { "type": "object" },
+        "slots": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "schema", "evidence"],
+            "properties": {
+              "name": { "type": "string" },
+              "schema": { "type": "string" },
+              "evidence": { "type": "string" }
+            }
+          }
+        },
+        "slot_validation_host": { "type": "string" },
+        "legacy_candidates_order": { "type": "array", "items": { "type": "string" } },
+        "ps4_host_policy": {
+          "type": "object",
+          "required": ["save_root", "settings_path", "confidence"],
+          "properties": {
+            "save_root": { "const": "/data/DrunkenGoddessReflux" },
+            "settings_path": { "type": "string" },
+            "confidence": { "type": "string", "pattern": "console-PENDING" }
+          }
+        }
+      }
+    },
+    "vectors": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "manifest", "generator", "codec", "count", "total_bytes",
+        "pinned_spec_hashes_matched", "provenance_summary", "files"
+      ],
+      "properties": {
+        "manifest": { "const": "tests/gameplay/save_vectors/manifest.json" },
+        "generator": { "const": "tools/gameplay/gen_save_vectors.py" },
+        "codec": { "const": "tools/gameplay/bcs_save_codec.py" },
+        "count": { "type": "integer", "minimum": 20 },
+        "total_bytes": { "type": "integer", "minimum": 1 },
+        "pinned_spec_hashes_matched": { "const": 11 },
+        "provenance_summary": {
+          "type": "object",
+          "required": ["capture_identical_sav", "synthetic_sav", "synthetic_ini"],
+          "properties": {
+            "capture_identical_sav": { "const": 8 },
+            "synthetic_sav": { "type": "integer", "minimum": 3 },
+            "synthetic_ini": { "type": "integer", "minimum": 1 }
+          }
+        },
+        "files": {
+          "type": "array",
+          "minItems": 20,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "bytes", "sha256", "provenance", "description"],
+            "properties": {
+              "name": { "type": "string" },
+              "bytes": { "type": "integer", "minimum": 1 },
+              "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+              "provenance": { "enum": ["capture-identical", "synthetic"] },
+              "description": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      }
+    },
+    "exe_anchors": {
+      "type": "array",
+      "minItems": 10,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["va", "name", "role", "p12_evidence", "confidence"],
+        "properties": {
+          "va": { "type": "string", "pattern": "^0x1[0-9a-f]{8}$" },
+          "name": { "type": "string", "minLength": 1 },
+          "role": { "type": "string", "minLength": 1 },
+          "p12_evidence": { "type": "string", "minLength": 1 },
+          "confidence": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "probe_evidence_from_p73": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["note", "observations"],
+      "properties": {
+        "note": { "type": "string" },
+        "observations": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+      }
+    },
+    "open_items": {
+      "type": "array",
+      "minItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "label", "statement", "next_probe"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^p12-open-[0-9]+$" },
+          "label": {
+            "enum": [
+              "hypothesis", "confirmed-with-policy-gap", "not-probed",
+              "unresolved-class", "console-PENDING", "probe-provenance"
+            ]
+          },
+          "statement": { "type": "string" },
+          "next_probe": { "type": "string" }
+        }
+      }
+    },
+    "reproduction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["commands", "expected"],
+      "properties": {
+        "commands": { "type": "array", "minItems": 3, "items": { "type": "string" } },
+        "expected": { "type": "string" }
+      }
+    }
+  },
+  "$defs": {
+    "enum_spec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "values", "valid_members", "sentinel", "gvas_value_form",
+        "ini_value_form", "ini_value_confirmed", "sentinel_rejected"
+      ],
+      "properties": {
+        "values": { "type": "object", "additionalProperties": { "type": "integer" } },
+        "valid_members": { "type": "array", "items": { "type": "string" } },
+        "sentinel": { "type": "string" },
+        "gvas_value_form": { "type": "string" },
+        "ini_value_form": { "type": "string" },
+        "ini_value_confirmed": { "type": "boolean" },
+        "sentinel_rejected": { "const": true }
+      }
+    },
+    "type_tree_node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": { "type": "string" },
+        "children": { "type": "array", "items": { "$ref": "#/$defs/type_tree_node" } }
+      }
+    },
+    "property_row": {
+      "type": "object",
+      "required": ["index", "name", "type", "type_tree", "default"],
+      "properties": {
+        "index": { "type": "integer", "minimum": 0 },
+        "name": { "type": "string" },
+        "type": {
+          "oneOf": [
+            { "type": "string" },
+            { "type": "object" }
+          ]
+        },
+        "type_tree": { "$ref": "#/$defs/type_tree_node" },
+        "default": {},
+        "observed_in_ini": { "type": "boolean" },
+        "ini_gvas_only": { "type": "boolean" }
+      }
+    },
+    "struct_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "class_name", "property_count", "properties"],
+      "properties": {
+        "name": { "type": "string" },
+        "class_name": { "type": ["string", "null"] },
+        "property_count": { "type": "integer", "minimum": 1 },
+        "slot": { "type": "string" },
+        "note": { "type": "string" },
+        "properties": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/property_row" }
+        }
+      }
+    }
+  }
+}

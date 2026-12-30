@@ -1,0 +1,2388 @@
+{
+  "schema": "dgps4.av-cue-exe-verification/1",
+  "task": "p47",
+  "tool": {
+    "name": "tools/rev/verify_av_cue_exe.py",
+    "version": "1.0.0"
+  },
+  "tooling": {
+    "python": "3.12.10",
+    "pefile": "2024.8.26",
+    "capstone": "5.0.9"
+  },
+  "source_exe": {
+    "relative_path": "PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "expected_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "expected_size_bytes": 151393064,
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "size_bytes": 151393064,
+    "image_base": "0x140000000",
+    "identity_ok": true
+  },
+  "checks": {
+    "sections": [
+      {
+        "name": ".text",
+        "va": "0x140001000",
+        "virtual_size": 110033836,
+        "raw_size": 110033920,
+        "characteristics": "0x60000020"
+      },
+      {
+        "name": ".rdata",
+        "va": "0x1468f1000",
+        "virtual_size": 30649836,
+        "raw_size": 30649856,
+        "characteristics": "0x40000040"
+      },
+      {
+        "name": ".data",
+        "va": "0x14862c000",
+        "virtual_size": 5535976,
+        "raw_size": 1881600,
+        "characteristics": "0xc0000040"
+      },
+      {
+        "name": ".pdata",
+        "va": "0x148b74000",
+        "virtual_size": 5503500,
+        "raw_size": 5504000,
+        "characteristics": "0x40000040"
+      },
+      {
+        "name": ".msvcjmc",
+        "va": "0x1490b4000",
+        "virtual_size": 8,
+        "raw_size": 512,
+        "characteristics": "0xc0000040"
+      },
+      {
+        "name": "_RDATA",
+        "va": "0x1490b5000",
+        "virtual_size": 381968,
+        "raw_size": 382464,
+        "characteristics": "0x40000040"
+      },
+      {
+        "name": ".rsrc",
+        "va": "0x149113000",
+        "virtual_size": 575212,
+        "raw_size": 575488,
+        "characteristics": "0x40000040"
+      },
+      {
+        "name": ".reloc",
+        "va": "0x1491a0000",
+        "virtual_size": 2347544,
+        "raw_size": 2348032,
+        "characteristics": "0x42000040"
+      }
+    ],
+    "pdata_runtime_functions": 458625,
+    "functions": {
+      "total": 147,
+      "in_text": 147,
+      "pdata_starts": 133,
+      "non_pdata_whitelisted": 14,
+      "non_pdata_labels": [
+        "aud_clear_voice_effect",
+        "aud_get_audio_subsystem",
+        "fs_is_active",
+        "fs_is_same",
+        "media_is_paused",
+        "media_is_playing",
+        "media_open",
+        "media_player_a",
+        "media_player_b",
+        "media_preload_check",
+        "media_time_compare",
+        "movie_widget_get",
+        "vid_fs_finish",
+        "vid_media_pause"
+      ],
+      "ok_count": 147,
+      "failed": []
+    },
+    "pseudocode_integrity": {
+      "total": 147,
+      "ok_count": 147,
+      "failed": []
+    },
+    "vtables": {
+      "total_vtables": 24,
+      "slots_per_vtable": 6,
+      "slot_checks": 144,
+      "slot_ok": 144,
+      "failed": [],
+      "detail": [
+        {
+          "label": "accept_ctor",
+          "vtable_va": "0x147861570",
+          "slots": [
+            {
+              "slot": "0x2a0",
+              "target": "0x144d7b470",
+              "ok": true
+            },
+            {
+              "slot": "0x2a8",
+              "target": "0x144d7c000",
+              "ok": true
+            },
+            {
+              "slot": "0x2b0",
+              "target": "0x144d7dd20",
+              "ok": true
+            },
+            {
+              "slot": "0x2b8",
+              "target": "0x144480680",
+              "ok": true
+            },
+            {
+              "slot": "0x2c0",
+              "target": "0x144479830",
+              "ok": true
+            },
+            {
+              "slot": "0x2c8",
+              "target": "0x144486b30",
+              "ok": true
+            }
+          ]
+        },
+        {
+          "label": "choice_ctor",
+          "vtable_va": "0x147861278",
+          "slots": [
+            {
+              "slot": "0x2a0",
+              "target": "0x144d7b470",
+              "ok": true
+            },
+            {
+              "slot": "0x2a8",
+              "target": "0x144d7c000",
+              "ok": true
+            },
+            {
+              "slot": "0x2b0",
+              "target": "0x144d7dd20",
+              "ok": true
+            },
+            {
+              "slot": "0x2b8",
+              "target": "0x144480680",
+              "ok": true
+            },
+            {
+              "slot": "0x2c0",
+              "target": "0x144479830",
+              "ok": true
+            },
+            {
+              "slot": "0x2c8",
+              "target": "0x144486b30",
+              "ok": true
+            }
+          ]
+        },
+        {
+          "label": "cmd_base_ctor",
+          "vtable_va": "0x14785dfa8",
+          "slots": [
+            {
+              "slot": "0x2a0",
+              "target": "0x144486700",
+              "ok": true
+            },
+            {
+              "slot": "0x2a8",
+              "target": "0x144d563a0",
+              "ok": true
+            },
+            {
+              "slot": "0x2b0",
+              "target": "0x144486d60",
+              "ok": true
+            },
+            {
+              "slot": "0x2b8",
+              "target": "0x144480680",
+              "ok": true
+            },
+            {
+              "slot": "0x2c0",
+              "target": "0x144479830",
+              "ok": true
+            },
+            {
+              "slot": "0x2c8",
+              "target": "0x144486b30",
+              "ok": true
+            }
+          ]
+        },
+        {
+          "label": "cmd_clearvoiceeffect_ctor",
+          "vtable_va": "0x147861c38",
+          "slots": [
+            {
+              "slot": "0x2a0",
+              "target": "0x144d64420",
+              "ok": true
+            },
+            {
+              "slot": "0x2a8",
+              "target": "0x144d563a0",
+              "ok": true
+            },
+            {
+              "slot": "0x2b0",
+              "target": "0x144486d60",
+              "ok": true
+            },
+            {
+              "slot": "0x2b8",
+              "target": "0x144480680",
+              "ok": true
+            },
+            {
+              "slot": "0x2c0",
+              "target": "0x144479830",
+              "ok": true
+            },
+            {
+              "slot": "0x2c8",
+              "target": "0x144486b30",
+              "ok": true
+            }
+          ]
+        },
+        {
+          "label": "cmd_hidefullscreen_ctor",
+          "vtable_va": "0x14786f238",
+          "slots": [
+            {
+              "slot": "0x2a0",
+              "target": "0x144d7f430",
+              "ok": true
+            },
+            {
+              "slot": "0x2a8",
+              "target": "0x144d563a0",
+              "ok": true
+            },
+            {
+              "slot": "0x2b0",
+              "target": "0x144486d60",
+              "ok": true
+            },
+            {
+              "slot": "0x2b8",
+              "target": "0x144480680",
+              "ok": true
+            },
+            {
+              "slot": "0x2c0",
+              "target": "0x144479830",
+              "ok": true
+            },
+            {
+              "slot": "0x2c8",
+              "target": "0x144486b30",
+              "ok": true
+            }
+          ]
+        },
+        {
+          "label": "cmd_pausemovie_ctor",
+          "vtable_va": "0x1478721f0",
+          "slots": [
+            {
+              "slot": "0x2a0",
+              "target": "0x144d800b0",
+              "ok": true
+            },
+            {
+              "slot": "0x2a8",
+              "target": "0x144d563a0",
+              "ok": true
+            },
+            {
+              "slot": "0x2b0",
+              "target": "0x144486d60",
+              "ok": true
+            },
+            {
+              "slot": "0x2b8",
+              "target": "0x144480680",
+              "ok": true
+            },
+            {
+              "slot": "0x2c0",
+              "target": "0x144479830",
+              "ok": true
+            },
+            {
+              "slot": "0x2c8",
+              "target": "0x144486b30",
+              "ok": true
+            }
+          ]
+        },
+        {
+          "label": "cmd_playbgm_ctor",
+          "vtable_va": "0x147872510",
+          "slots": [
+            {
+              "slot": "0x2a0",
+              "target": "0x144d64890",
+              "ok": true
+            },
+            {
+              "slot": "0x2a8",
+              "target": "0x144d563a0",
+              "ok": true
+            },
+            {
+              "slot": "0x2b0",
+              "target": "0x144486d60",
+              "ok": true
+            },
+            {
+              "slot": "0x2b8",
+              "target": "0x144480680",
+              "ok": true
+            },
+            {
+              "slot": "0x2c0",
+              "target": "0x144479830",
+              "ok": true
+            },
+            {
+              "slot": "0x2c8",
+              "target": "0x144486b30",
+              "ok": true
+            }
+          ]
+        },
+        {
+          "label": "cmd_playfullscreen_ctor",
+          "vtable_va": "0x147873ef0",
+          "slots": [
+            {
+              "slot": "0x2a0",
+              "target": "0x144d812a0",
+              "ok": true
+            },
+            {
+              "slot": "0x2a8",
+              "target": "0x144d80ff0",
+              "ok": true
+            },
+            {
+              "slot": "0x2b0",
+              "target": "0x144486d60",
+              "ok": true
+            },
+            {
+              "slot": "0x2b8",
+              "target": "0x144480680",
+              "ok": true
+            },
+            {
+              "slot": "0x2c0",
+              "target": "0x144479830",
+              "ok": true
+            },
+            {
+              "slot": "0x2c8",
+              "target": "0x144486b30",
+              "ok": true
+            }
+          ]
+        },
+        {
+          "label": "cmd_playmovie_ctor",
+          "vtable_va": "0x147874230",
+          "slots": [
+            {
+              "slot": "0x2a0",
+              "target": "0x144d81860",
+              "ok": true
+            },
+            {
+              "slot": "0x2a8",
+              "target": "0x144d81660",
+              "ok": true
+            },
+            {
+              "slot": "0x2b0",
+              "target": "0x144486d60",
+              "ok": true
+            },
+            {
+              "slot": "0x2b8",
+              "target": "0x144480680",
+              "ok": true
+            },
+            {
+              "slot": "0x2c0",
+              "target": "0x144479830",
+              "ok": true
+            },
+            {
+              "slot": "0x2c8",
+              "target": "0x144486b30",
+              "ok": true
+            }
+          ]
+        },
+        {
+          "label": "cmd_playse_ctor",
+          "vtable_va": "0x1478748a0",
+          "slots": [
+            {
+              "slot": "0x2a0",
+              "target": "0x144d64e40",
+              "ok": true
+            },
+            {
+              "slot": "0x2a8",
+              "target": "0x144d563a0",
+              "ok": true
+            },
+            {
+              "slot": "0x2b0",
+              "target": "0x144486d60",
+              "ok": true
+            },
+            {
+              "slot": "0x2b8",
+              "target": "0x144480680",
+              "ok": true
+            },
+            {
+              "slot": "0x2c0",
+              "target": "0x144479830",
+              "ok": true
+            },
+            {
+              "slot": "0x2c8",
+              "target": "0x144486b30",
+              "ok": true
+            }
+          ]
+        },
+        {
+          "label": "cmd_playsequence_ctor",
+          "vtable_va": "0x147874ef8",
+          "slots": [
+            {
+              "slot": "0x2a0",
+              "target": "0x144d673b0",
+              "ok": true
+            },
+            {
+              "slot": "0x2a8",
+              "target": "0x144d66bf0",
+              "ok": true
+            },
+            {
+              "slot": "0x2b0",
+              "target": "0x144486d60",
+              "ok": true
+            },
+            {
+              "slot": "0x2b8",
+              "target": "0x144480680",
+              "ok": true
+            },
+            {
+              "slot": "0x2c0",
+              "target": "0x144479830",
+              "ok": true
+            },
+            {
+              "slot": "0x2c8",
+              "target": "0x144486b30",
+              "ok": true
+            }
+          ]
+        },
+        {
+          "label": "cmd_playskillmovie_ctor",
+          "vtable_va": "0x147875230",
+          "slots": [
+            {
+              "slot": "0x2a0",
+              "target": "0x144d81e90",
+              "ok": true
+            },
+            {
+              "slot": "0x2a8",
+              "target": "0x144d81d90",
+              "ok": true
+            },
+            {
+              "slot": "0x2b0",
+              "target": "0x144486d60",
+              "ok": true
+            },
+            {
+              "slot": "0x2b8",
+              "target": "0x144480680",
+              "ok": true
+            },
+            {
+              "slot": "0x2c0",
+              "target": "0x144479830",
+              "ok": true
+            },
+            {
+              "slot": "0x2c8",
+              "target": "0x144486b30",
+              "ok": true
+            }
+          ]
+        },
+        {
+          "label": "cmd_preloadmovie_ctor",
+          "vtable_va": "0x147876230",
+          "slots": [
+            {
+              "slot": "0x2a0",
+              "target": "0x144d83600",
+              "ok": true
+            },
+            {
+              "slot": "0x2a8",
+              "target": "0x144d83530",
+              "ok": true
+            },
+            {
+              "slot": "0x2b0",
+              "target": "0x144486d60",
+              "ok": true
+            },
+            {
+              "slot": "0x2b8",
+              "target": "0x144480680",
+              "ok": true
+            },
+            {
+              "slot": "0x2c0",
+              "target": "0x144479830",
+              "ok": true
+            },
+            {
+              "slot": "0x2c8",
+              "target": "0x144486b30",
+              "ok": true
+            }
+          ]
+        },
+        {
+          "label": "cmd_setbgmvolume_ctor",
+          "vtable_va": "0x14787b1f8",
+          "slots": [
+            {
+              "slot": "0x2a0",
+              "target": "0x144d653e0",
+              "ok": true
+            },
+            {
+              "slot": "0x2a8",
+              "target": "0x144d65270",
+              "ok": true
+            },
+            {
+              "slot": "0x2b0",
+              "target": "0x144d654f0",
+              "ok": true
+            },
+            {
+              "slot": "0x2b8",
+              "target": "0x144480680",
+              "ok": true
+            },
+            {
+              "slot": "0x2c0",
+              "target": "0x144479830",
+              "ok": true
+            },
+            {
+              "slot": "0x2c8",
+              "target": "0x144486b30",
+              "ok": true
+            }
+          ]
+        },
+        {
+          "label": "cmd_setchallengebgmlevel_ctor",
+          "vtable_va": "0x14787bb78",
+          "slots": [
+            {
+              "slot": "0x2a0",
+              "target": "0x144d73c10",
+              "ok": true
+            },
+            {
+              "slot": "0x2a8",
+              "target": "0x144d563a0",
+              "ok": true
+            },
+            {
+              "slot": "0x2b0",
+              "target": "0x144486d60",
+              "ok": true
+            },
+            {
+              "slot": "0x2b8",
+              "target": "0x144480680",
+              "ok": true
+            },
+            {
+              "slot": "0x2c0",
+              "target": "0x144479830",
+              "ok": true
+            },
+            {
+              "slot": "0x2c8",
+              "target": "0x144486b30",
+              "ok": true
+            }
+          ]
+        },
+        {
+          "label": "cmd_setvoiceeffect_ctor",
+          "vtable_va": "0x14787f1f8",
+          "slots": [
+            {
+              "slot": "0x2a0",
+              "target": "0x144d655b0",
+              "ok": true
+            },
+            {
+              "slot": "0x2a8",
+              "target": "0x144d563a0",
+              "ok": true
+            },
+            {
+              "slot": "0x2b0",
+              "target": "0x144486d60",
+              "ok": true
+            },
+            {
+              "slot": "0x2b8",
+              "target": "0x144480680",
+              "ok": true
+            },
+            {
+              "slot": "0x2c0",
+              "target": "0x144479830",
+              "ok": true
+            },
+            {
+              "slot": "0x2c8",
+              "target": "0x144486b30",
+              "ok": true
+            }
+          ]
+        },
+        {
+          "label": "cmd_stopbgm_ctor",
+          "vtable_va": "0x14788f2f8",
+          "slots": [
+            {
+              "slot": "0x2a0",
+              "target": "0x144d65790",
+              "ok": true
+            },
+            {
+              "slot": "0x2a8",
+              "target": "0x144d563a0",
+              "ok": true
+            },
+            {
+              "slot": "0x2b0",
+              "target": "0x144486d60",
+              "ok": true
+            },
+            {
+              "slot": "0x2b8",
+              "target": "0x144480680",
+              "ok": true
+            },
+            {
+              "slot": "0x2c0",
+              "target": "0x144479830",
+              "ok": true
+            },
+            {
+              "slot": "0x2c8",
+              "target": "0x144486b30",
+              "ok": true
+            }
+          ]
+        },
+        {
+          "label": "cmd_stopmovie_ctor",
+          "vtable_va": "0x147890338",
+          "slots": [
+            {
+              "slot": "0x2a0",
+              "target": "0x144d8c510",
+              "ok": true
+            },
+            {
+              "slot": "0x2a8",
+              "target": "0x144d563a0",
+              "ok": true
+            },
+            {
+              "slot": "0x2b0",
+              "target": "0x144486d60",
+              "ok": true
+            },
+            {
+              "slot": "0x2b8",
+              "target": "0x144480680",
+              "ok": true
+            },
+            {
+              "slot": "0x2c0",
+              "target": "0x144479830",
+              "ok": true
+            },
+            {
+              "slot": "0x2c8",
+              "target": "0x144486b30",
+              "ok": true
+            }
+          ]
+        },
+        {
+          "label": "cmd_stopse_ctor",
+          "vtable_va": "0x147890658",
+          "slots": [
+            {
+              "slot": "0x2a0",
+              "target": "0x144d65810",
+              "ok": true
+            },
+            {
+              "slot": "0x2a8",
+              "target": "0x144d563a0",
+              "ok": true
+            },
+            {
+              "slot": "0x2b0",
+              "target": "0x144486d60",
+              "ok": true
+            },
+            {
+              "slot": "0x2b8",
+              "target": "0x144480680",
+              "ok": true
+            },
+            {
+              "slot": "0x2c0",
+              "target": "0x144479830",
+              "ok": true
+            },
+            {
+              "slot": "0x2c8",
+              "target": "0x144486b30",
+              "ok": true
+            }
+          ]
+        },
+        {
+          "label": "cmd_waitfullscreen_ctor",
+          "vtable_va": "0x147892668",
+          "slots": [
+            {
+              "slot": "0x2a0",
+              "target": "0x144d8e6a0",
+              "ok": true
+            },
+            {
+              "slot": "0x2a8",
+              "target": "0x144d8e5e0",
+              "ok": true
+            },
+            {
+              "slot": "0x2b0",
+              "target": "0x144486d60",
+              "ok": true
+            },
+            {
+              "slot": "0x2b8",
+              "target": "0x144480680",
+              "ok": true
+            },
+            {
+              "slot": "0x2c0",
+              "target": "0x144479830",
+              "ok": true
+            },
+            {
+              "slot": "0x2c8",
+              "target": "0x144486b30",
+              "ok": true
+            }
+          ]
+        },
+        {
+          "label": "cmd_waitmovietime_ctor",
+          "vtable_va": "0x1478929a0",
+          "slots": [
+            {
+              "slot": "0x2a0",
+              "target": "0x144d8e9c0",
+              "ok": true
+            },
+            {
+              "slot": "0x2a8",
+              "target": "0x144d8e900",
+              "ok": true
+            },
+            {
+              "slot": "0x2b0",
+              "target": "0x144486d60",
+              "ok": true
+            },
+            {
+              "slot": "0x2b8",
+              "target": "0x144480680",
+              "ok": true
+            },
+            {
+              "slot": "0x2c0",
+              "target": "0x144479830",
+              "ok": true
+            },
+            {
+              "slot": "0x2c8",
+              "target": "0x144486b30",
+              "ok": true
+            }
+          ]
+        },
+        {
+          "label": "dialogue_ctor",
+          "vtable_va": "0x147860f98",
+          "slots": [
+            {
+              "slot": "0x2a0",
+              "target": "0x144d7c790",
+              "ok": true
+            },
+            {
+              "slot": "0x2a8",
+              "target": "0x144d7c000",
+              "ok": true
+            },
+            {
+              "slot": "0x2b0",
+              "target": "0x144d7dd20",
+              "ok": true
+            },
+            {
+              "slot": "0x2b8",
+              "target": "0x144480680",
+              "ok": true
+            },
+            {
+              "slot": "0x2c0",
+              "target": "0x144479830",
+              "ok": true
+            },
+            {
+              "slot": "0x2c8",
+              "target": "0x144486b30",
+              "ok": true
+            }
+          ]
+        },
+        {
+          "label": "dialoguenovoice_ctor",
+          "vtable_va": "0x147860f98",
+          "slots": [
+            {
+              "slot": "0x2a0",
+              "target": "0x144d7c790",
+              "ok": true
+            },
+            {
+              "slot": "0x2a8",
+              "target": "0x144d7c000",
+              "ok": true
+            },
+            {
+              "slot": "0x2b0",
+              "target": "0x144d7dd20",
+              "ok": true
+            },
+            {
+              "slot": "0x2b8",
+              "target": "0x144480680",
+              "ok": true
+            },
+            {
+              "slot": "0x2c0",
+              "target": "0x144479830",
+              "ok": true
+            },
+            {
+              "slot": "0x2c8",
+              "target": "0x144486b30",
+              "ok": true
+            }
+          ]
+        },
+        {
+          "label": "voicesyncdialogue_ctor",
+          "vtable_va": "0x147891320",
+          "slots": [
+            {
+              "slot": "0x2a0",
+              "target": "0x144d7c790",
+              "ok": true
+            },
+            {
+              "slot": "0x2a8",
+              "target": "0x144d7c000",
+              "ok": true
+            },
+            {
+              "slot": "0x2b0",
+              "target": "0x144d7dd20",
+              "ok": true
+            },
+            {
+              "slot": "0x2b8",
+              "target": "0x144480680",
+              "ok": true
+            },
+            {
+              "slot": "0x2c0",
+              "target": "0x144479830",
+              "ok": true
+            },
+            {
+              "slot": "0x2c8",
+              "target": "0x144486b30",
+              "ok": true
+            }
+          ]
+        }
+      ]
+    },
+    "constructors": {
+      "commands": 23,
+      "ctor_entry_checks": 23,
+      "call_checks": 24,
+      "vtable_store_checks": 23,
+      "store_checks": 65,
+      "failed": [],
+      "detail": [
+        {
+          "command": "PlayBGM",
+          "ctor_va": "0x144d646d0",
+          "instruction_count": 15,
+          "direct_calls": [
+            "0x14115eda0",
+            "0x144d56330"
+          ],
+          "calls_ok": true,
+          "call_checks": [
+            {
+              "target": "0x144d56330",
+              "ok": true
+            }
+          ],
+          "vtable_stored_ok": true,
+          "expected_vtable": "0x147872510",
+          "store_checks": [
+            {
+              "width": 4,
+              "offset": "0xa8",
+              "value": "0x3f800000",
+              "ok": true
+            },
+            {
+              "width": 4,
+              "offset": "0xac",
+              "value": "0x3f800000",
+              "ok": true
+            },
+            {
+              "width": 1,
+              "offset": "0xb0",
+              "value": 0,
+              "ok": true
+            }
+          ],
+          "stores_ok": true,
+          "observed_this_stores": 4
+        },
+        {
+          "command": "PlaySE",
+          "ctor_va": "0x144d64c20",
+          "instruction_count": 18,
+          "direct_calls": [
+            "0x14115eda0",
+            "0x144d56330"
+          ],
+          "calls_ok": true,
+          "call_checks": [
+            {
+              "target": "0x144d56330",
+              "ok": true
+            }
+          ],
+          "vtable_stored_ok": true,
+          "expected_vtable": "0x1478748a0",
+          "store_checks": [
+            {
+              "width": 8,
+              "offset": "0xa8",
+              "value": "0x3f800000",
+              "ok": true
+            },
+            {
+              "width": 4,
+              "offset": "0xb0",
+              "value": 0,
+              "ok": true
+            },
+            {
+              "width": 1,
+              "offset": "0xb4",
+              "value": 0,
+              "ok": true
+            },
+            {
+              "width": 4,
+              "offset": "0xb8",
+              "value": 0,
+              "ok": true
+            },
+            {
+              "width": 1,
+              "offset": "0xbc",
+              "value": 0,
+              "ok": true
+            }
+          ],
+          "stores_ok": true,
+          "observed_this_stores": 6
+        },
+        {
+          "command": "StopBGM",
+          "ctor_va": "0x144d65760",
+          "instruction_count": 11,
+          "direct_calls": [
+            "0x144d56330"
+          ],
+          "calls_ok": true,
+          "call_checks": [
+            {
+              "target": "0x144d56330",
+              "ok": true
+            }
+          ],
+          "vtable_stored_ok": true,
+          "expected_vtable": "0x14788f2f8",
+          "store_checks": [
+            {
+              "width": 4,
+              "offset": "0x98",
+              "value": "0x3f800000",
+              "ok": true
+            }
+          ],
+          "stores_ok": true,
+          "observed_this_stores": 2
+        },
+        {
+          "command": "StopSE",
+          "ctor_va": "0x144d657d0",
+          "instruction_count": 13,
+          "direct_calls": [
+            "0x144d56330"
+          ],
+          "calls_ok": true,
+          "call_checks": [
+            {
+              "target": "0x144d56330",
+              "ok": true
+            }
+          ],
+          "vtable_stored_ok": true,
+          "expected_vtable": "0x147890658",
+          "store_checks": [
+            {
+              "width": 8,
+              "offset": "0x98",
+              "value": 0,
+              "ok": true
+            },
+            {
+              "width": 4,
+              "offset": "0xa0",
+              "value": "0x3f000000",
+              "ok": true
+            }
+          ],
+          "stores_ok": true,
+          "observed_this_stores": 3
+        },
+        {
+          "command": "SetBGMVolume",
+          "ctor_va": "0x144d65230",
+          "instruction_count": 13,
+          "direct_calls": [
+            "0x144d56330"
+          ],
+          "calls_ok": true,
+          "call_checks": [
+            {
+              "target": "0x144d56330",
+              "ok": true
+            }
+          ],
+          "vtable_stored_ok": true,
+          "expected_vtable": "0x14787b1f8",
+          "store_checks": [
+            {
+              "width": 4,
+              "offset": "0x98",
+              "value": "0x3f800000",
+              "ok": true
+            },
+            {
+              "width": 4,
+              "offset": "0x9c",
+              "value": "0x3f000000",
+              "ok": true
+            },
+            {
+              "width": 1,
+              "offset": "0xa0",
+              "value": 0,
+              "ok": true
+            }
+          ],
+          "stores_ok": true,
+          "observed_this_stores": 4
+        },
+        {
+          "command": "SetChallengeBGMLevel",
+          "ctor_va": "0x144d73be0",
+          "instruction_count": 11,
+          "direct_calls": [
+            "0x144d56330"
+          ],
+          "calls_ok": true,
+          "call_checks": [
+            {
+              "target": "0x144d56330",
+              "ok": true
+            }
+          ],
+          "vtable_stored_ok": true,
+          "expected_vtable": "0x14787bb78",
+          "store_checks": [
+            {
+              "width": 4,
+              "offset": "0x98",
+              "value": 0,
+              "ok": true
+            }
+          ],
+          "stores_ok": true,
+          "observed_this_stores": 2
+        },
+        {
+          "command": "SetVoiceEffect",
+          "ctor_va": "0x144d65570",
+          "instruction_count": 14,
+          "direct_calls": [
+            "0x144d56330"
+          ],
+          "calls_ok": true,
+          "call_checks": [
+            {
+              "target": "0x144d56330",
+              "ok": true
+            }
+          ],
+          "vtable_stored_ok": true,
+          "expected_vtable": "0x14787f1f8",
+          "store_checks": [
+            {
+              "width": 8,
+              "offset": "0x98",
+              "value": 0,
+              "ok": true
+            },
+            {
+              "width": 8,
+              "offset": "0xa0",
+              "value": 0,
+              "ok": true
+            },
+            {
+              "width": 4,
+              "offset": "0xa8",
+              "value": "0xbf800000",
+              "ok": true
+            }
+          ],
+          "stores_ok": true,
+          "observed_this_stores": 4
+        },
+        {
+          "command": "ClearVoiceEffect",
+          "ctor_va": "0x144d643f0",
+          "instruction_count": 11,
+          "direct_calls": [
+            "0x144d56330"
+          ],
+          "calls_ok": true,
+          "call_checks": [
+            {
+              "target": "0x144d56330",
+              "ok": true
+            }
+          ],
+          "vtable_stored_ok": true,
+          "expected_vtable": "0x147861c38",
+          "store_checks": [
+            {
+              "width": 4,
+              "offset": "0x98",
+              "value": "0xbf800000",
+              "ok": true
+            }
+          ],
+          "stores_ok": true,
+          "observed_this_stores": 2
+        },
+        {
+          "command": "PlayMovie",
+          "ctor_va": "0x144d81600",
+          "instruction_count": 19,
+          "direct_calls": [
+            "0x14115eda0",
+            "0x144d56330"
+          ],
+          "calls_ok": true,
+          "call_checks": [
+            {
+              "target": "0x144d56330",
+              "ok": true
+            }
+          ],
+          "vtable_stored_ok": true,
+          "expected_vtable": "0x147874230",
+          "store_checks": [
+            {
+              "width": 1,
+              "offset": "0xa8",
+              "value": 1,
+              "ok": true
+            },
+            {
+              "width": 4,
+              "offset": "0xac",
+              "value": "0x41200000",
+              "ok": true
+            },
+            {
+              "width": 8,
+              "offset": "0xb0",
+              "value": 0,
+              "ok": true
+            },
+            {
+              "width": 8,
+              "offset": "0xb8",
+              "value": 0,
+              "ok": true
+            },
+            {
+              "width": 8,
+              "offset": "0xc0",
+              "value": 0,
+              "ok": true
+            },
+            {
+              "width": 1,
+              "offset": "0xc8",
+              "value": 0,
+              "ok": true
+            }
+          ],
+          "stores_ok": true,
+          "observed_this_stores": 7
+        },
+        {
+          "command": "PlayFullscreenMovie",
+          "ctor_va": "0x144d80f90",
+          "instruction_count": 19,
+          "direct_calls": [
+            "0x14115eda0",
+            "0x144d56330"
+          ],
+          "calls_ok": true,
+          "call_checks": [
+            {
+              "target": "0x144d56330",
+              "ok": true
+            }
+          ],
+          "vtable_stored_ok": true,
+          "expected_vtable": "0x147873ef0",
+          "store_checks": [
+            {
+              "width": 2,
+              "offset": "0xa8",
+              "value": 1,
+              "ok": true
+            },
+            {
+              "width": 1,
+              "offset": "0xaa",
+              "value": 0,
+              "ok": true
+            },
+            {
+              "width": 8,
+              "offset": "0xac",
+              "value": "0x41700000",
+              "ok": true
+            },
+            {
+              "width": 4,
+              "offset": "0xb4",
+              "value": 0,
+              "ok": true
+            },
+            {
+              "width": 8,
+              "offset": "0xb8",
+              "value": 0,
+              "ok": true
+            },
+            {
+              "width": 4,
+              "offset": "0xc0",
+              "value": 0,
+              "ok": true
+            }
+          ],
+          "stores_ok": true,
+          "observed_this_stores": 7
+        },
+        {
+          "command": "PlaySkillMovie",
+          "ctor_va": "0x144d81d30",
+          "instruction_count": 46,
+          "direct_calls": [
+            "0x14115eda0",
+            "0x144c5a0f0",
+            "0x144d56330",
+            "0x144d56560",
+            "0x144d81e10"
+          ],
+          "calls_ok": true,
+          "call_checks": [
+            {
+              "target": "0x144d56330",
+              "ok": true
+            }
+          ],
+          "vtable_stored_ok": true,
+          "expected_vtable": "0x147875230",
+          "store_checks": [
+            {
+              "width": 4,
+              "offset": "0xb8",
+              "value": "0x41700000",
+              "ok": true
+            },
+            {
+              "width": 8,
+              "offset": "0xc0",
+              "value": 0,
+              "ok": true
+            },
+            {
+              "width": 8,
+              "offset": "0xc8",
+              "value": 0,
+              "ok": true
+            },
+            {
+              "width": 2,
+              "offset": "0xd0",
+              "value": 0,
+              "ok": true
+            },
+            {
+              "width": 1,
+              "offset": "0xd2",
+              "value": 0,
+              "ok": true
+            }
+          ],
+          "stores_ok": true,
+          "observed_this_stores": 10
+        },
+        {
+          "command": "PreloadMovie",
+          "ctor_va": "0x144d834e0",
+          "instruction_count": 17,
+          "direct_calls": [
+            "0x14115eda0",
+            "0x144d56330"
+          ],
+          "calls_ok": true,
+          "call_checks": [
+            {
+              "target": "0x144d56330",
+              "ok": true
+            }
+          ],
+          "vtable_stored_ok": true,
+          "expected_vtable": "0x147876230",
+          "store_checks": [
+            {
+              "width": 1,
+              "offset": "0xa8",
+              "value": 0,
+              "ok": true
+            },
+            {
+              "width": 8,
+              "offset": "0xac",
+              "value": "0x41200000",
+              "ok": true
+            },
+            {
+              "width": 4,
+              "offset": "0xb4",
+              "value": 0,
+              "ok": true
+            },
+            {
+              "width": 1,
+              "offset": "0xb8",
+              "value": 0,
+              "ok": true
+            }
+          ],
+          "stores_ok": true,
+          "observed_this_stores": 5
+        },
+        {
+          "command": "PauseMovie",
+          "ctor_va": "0x144d80080",
+          "instruction_count": 10,
+          "direct_calls": [
+            "0x144d56330"
+          ],
+          "calls_ok": true,
+          "call_checks": [
+            {
+              "target": "0x144d56330",
+              "ok": true
+            }
+          ],
+          "vtable_stored_ok": true,
+          "expected_vtable": "0x1478721f0",
+          "store_checks": [],
+          "stores_ok": true,
+          "observed_this_stores": 1
+        },
+        {
+          "command": "StopMovie",
+          "ctor_va": "0x144d8c4e0",
+          "instruction_count": 10,
+          "direct_calls": [
+            "0x144d56330"
+          ],
+          "calls_ok": true,
+          "call_checks": [
+            {
+              "target": "0x144d56330",
+              "ok": true
+            }
+          ],
+          "vtable_stored_ok": true,
+          "expected_vtable": "0x147890338",
+          "store_checks": [],
+          "stores_ok": true,
+          "observed_this_stores": 1
+        },
+        {
+          "command": "HideFullscreenMovie",
+          "ctor_va": "0x144d7f400",
+          "instruction_count": 10,
+          "direct_calls": [
+            "0x144d56330"
+          ],
+          "calls_ok": true,
+          "call_checks": [
+            {
+              "target": "0x144d56330",
+              "ok": true
+            }
+          ],
+          "vtable_stored_ok": true,
+          "expected_vtable": "0x14786f238",
+          "store_checks": [],
+          "stores_ok": true,
+          "observed_this_stores": 1
+        },
+        {
+          "command": "WaitFullscreenMovie",
+          "ctor_va": "0x144d8e590",
+          "instruction_count": 15,
+          "direct_calls": [
+            "0x144d56330"
+          ],
+          "calls_ok": true,
+          "call_checks": [
+            {
+              "target": "0x144d56330",
+              "ok": true
+            }
+          ],
+          "vtable_stored_ok": true,
+          "expected_vtable": "0x147892668",
+          "store_checks": [
+            {
+              "width": 8,
+              "offset": "0x98",
+              "value": "0x41700000",
+              "ok": true
+            },
+            {
+              "width": 4,
+              "offset": "0xa0",
+              "value": 0,
+              "ok": true
+            },
+            {
+              "width": 8,
+              "offset": "0xa8",
+              "value": 0,
+              "ok": true
+            },
+            {
+              "width": 4,
+              "offset": "0xb0",
+              "value": 0,
+              "ok": true
+            }
+          ],
+          "stores_ok": true,
+          "observed_this_stores": 5
+        },
+        {
+          "command": "WaitMovieTime",
+          "ctor_va": "0x144d8e8b0",
+          "instruction_count": 17,
+          "direct_calls": [
+            "0x144d56330"
+          ],
+          "calls_ok": true,
+          "call_checks": [
+            {
+              "target": "0x144d56330",
+              "ok": true
+            }
+          ],
+          "vtable_stored_ok": true,
+          "expected_vtable": "0x1478929a0",
+          "store_checks": [
+            {
+              "width": 4,
+              "offset": "0x98",
+              "value": 0,
+              "ok": true
+            },
+            {
+              "width": 8,
+              "offset": "0x9c",
+              "value": "0x41200000",
+              "ok": true
+            },
+            {
+              "width": 8,
+              "offset": "0xa4",
+              "value": 0,
+              "ok": true
+            },
+            {
+              "width": 4,
+              "offset": "0xac",
+              "value": 0,
+              "ok": true
+            },
+            {
+              "width": 8,
+              "offset": "0xb0",
+              "value": 0,
+              "ok": true
+            },
+            {
+              "width": 1,
+              "offset": "0xb8",
+              "value": 0,
+              "ok": true
+            }
+          ],
+          "stores_ok": true,
+          "observed_this_stores": 7
+        },
+        {
+          "command": "PlaySequence",
+          "ctor_va": "0x144d66ba0",
+          "instruction_count": 17,
+          "direct_calls": [
+            "0x14115eda0",
+            "0x144d56330"
+          ],
+          "calls_ok": true,
+          "call_checks": [
+            {
+              "target": "0x144d56330",
+              "ok": true
+            }
+          ],
+          "vtable_stored_ok": true,
+          "expected_vtable": "0x147874ef8",
+          "store_checks": [
+            {
+              "width": 2,
+              "offset": "0xa8",
+              "value": 0,
+              "ok": true
+            },
+            {
+              "width": 8,
+              "offset": "0xb0",
+              "value": 0,
+              "ok": true
+            },
+            {
+              "width": 8,
+              "offset": "0xb8",
+              "value": 0,
+              "ok": true
+            },
+            {
+              "width": 1,
+              "offset": "0xc0",
+              "value": 0,
+              "ok": true
+            }
+          ],
+          "stores_ok": true,
+          "observed_this_stores": 5
+        },
+        {
+          "command": "Dialogue",
+          "ctor_va": "0x144d7bee0",
+          "instruction_count": 51,
+          "direct_calls": [
+            "0x14115eda0",
+            "0x14141a2a0",
+            "0x14448e1e0",
+            "0x144ce7f70"
+          ],
+          "calls_ok": true,
+          "call_checks": [
+            {
+              "target": "0x14448e1e0",
+              "ok": true
+            },
+            {
+              "target": "0x144ce7f70",
+              "ok": true
+            }
+          ],
+          "vtable_stored_ok": true,
+          "expected_vtable": "0x147860f98",
+          "store_checks": [
+            {
+              "width": 4,
+              "offset": "0x98",
+              "value": 0,
+              "ok": true
+            },
+            {
+              "width": 1,
+              "offset": "0x9c",
+              "value": 0,
+              "ok": true
+            },
+            {
+              "width": 4,
+              "offset": "0xa0",
+              "value": "0x41f00000",
+              "ok": true
+            },
+            {
+              "width": 4,
+              "offset": "0xa4",
+              "value": "0x3f800000",
+              "ok": true
+            },
+            {
+              "width": 1,
+              "offset": "0xa8",
+              "value": 0,
+              "ok": true
+            },
+            {
+              "width": 2,
+              "offset": "0xc0",
+              "value": 0,
+              "ok": true
+            },
+            {
+              "width": 4,
+              "offset": "0x140",
+              "value": "0xffffffff",
+              "ok": true
+            },
+            {
+              "width": 4,
+              "offset": "0x148",
+              "value": 256,
+              "ok": true
+            },
+            {
+              "width": 8,
+              "offset": "0x120",
+              "value": "0x146922a20",
+              "ok": true
+            }
+          ],
+          "stores_ok": true,
+          "observed_this_stores": 27
+        },
+        {
+          "command": "DialogueNoVoice",
+          "ctor_va": "0x144d7e720",
+          "instruction_count": 11,
+          "direct_calls": [
+            "0x144d7bee0"
+          ],
+          "calls_ok": true,
+          "call_checks": [
+            {
+              "target": "0x144d7bee0",
+              "ok": true
+            }
+          ],
+          "vtable_stored_ok": true,
+          "expected_vtable": "0x147860f98",
+          "store_checks": [
+            {
+              "width": 1,
+              "offset": "0xc0",
+              "value": 1,
+              "ok": true
+            }
+          ],
+          "stores_ok": true,
+          "observed_this_stores": 2
+        },
+        {
+          "command": "VoiceSyncDialogue",
+          "ctor_va": "0x144d8c660",
+          "instruction_count": 11,
+          "direct_calls": [
+            "0x144d7e720"
+          ],
+          "calls_ok": true,
+          "call_checks": [
+            {
+              "target": "0x144d7e720",
+              "ok": true
+            }
+          ],
+          "vtable_stored_ok": true,
+          "expected_vtable": "0x147891320",
+          "store_checks": [
+            {
+              "width": 1,
+              "offset": "0xc1",
+              "value": 1,
+              "ok": true
+            }
+          ],
+          "stores_ok": true,
+          "observed_this_stores": 2
+        },
+        {
+          "command": "AcceptDialogue",
+          "ctor_va": "0x144d7b410",
+          "instruction_count": 10,
+          "direct_calls": [
+            "0x144d7bee0"
+          ],
+          "calls_ok": true,
+          "call_checks": [
+            {
+              "target": "0x144d7bee0",
+              "ok": true
+            }
+          ],
+          "vtable_stored_ok": true,
+          "expected_vtable": "0x147861570",
+          "store_checks": [],
+          "stores_ok": true,
+          "observed_this_stores": 1
+        },
+        {
+          "command": "ChoiceDialogue",
+          "ctor_va": "0x144d7b440",
+          "instruction_count": 10,
+          "direct_calls": [
+            "0x144d7bee0"
+          ],
+          "calls_ok": true,
+          "call_checks": [
+            {
+              "target": "0x144d7bee0",
+              "ok": true
+            }
+          ],
+          "vtable_stored_ok": true,
+          "expected_vtable": "0x147861278",
+          "store_checks": [],
+          "stores_ok": true,
+          "observed_this_stores": 1
+        }
+      ]
+    },
+    "executor_calls": {
+      "commands": 23,
+      "call_checks": 105,
+      "failed": [],
+      "detail": [
+        {
+          "command": "PlayBGM",
+          "execute_va": "0x144d64890",
+          "ok": true,
+          "required_calls": [
+            "0x144d4dc20",
+            "0x144484390",
+            "0x144d56750",
+            "0x144d64500",
+            "0x144d4f700"
+          ],
+          "missing": [],
+          "direct_call_count": 10
+        },
+        {
+          "command": "PlaySE",
+          "execute_va": "0x144d64e40",
+          "ok": true,
+          "required_calls": [
+            "0x144484390",
+            "0x144d4dc20",
+            "0x144d4ec80",
+            "0x144d4e820",
+            "0x144d64a50",
+            "0x144d56750"
+          ],
+          "missing": [],
+          "direct_call_count": 11
+        },
+        {
+          "command": "StopBGM",
+          "execute_va": "0x144d65790",
+          "ok": true,
+          "required_calls": [
+            "0x144d4dc20",
+            "0x144d4d070"
+          ],
+          "missing": [],
+          "direct_call_count": 2
+        },
+        {
+          "command": "StopSE",
+          "execute_va": "0x144d65810",
+          "ok": true,
+          "required_calls": [
+            "0x144d4dc20",
+            "0x144d4fe20"
+          ],
+          "missing": [],
+          "direct_call_count": 4
+        },
+        {
+          "command": "SetBGMVolume",
+          "execute_va": "0x144d653e0",
+          "ok": true,
+          "required_calls": [
+            "0x144d4dc20",
+            "0x144d65070",
+            "0x144d56750",
+            "0x144d4fae0",
+            "0x144d563d0"
+          ],
+          "missing": [],
+          "direct_call_count": 9
+        },
+        {
+          "command": "SetChallengeBGMLevel",
+          "execute_va": "0x144d73c10",
+          "ok": true,
+          "required_calls": [
+            "0x144d56740",
+            "0x144d56d30",
+            "0x144e12700"
+          ],
+          "missing": [],
+          "direct_call_count": 3
+        },
+        {
+          "command": "SetVoiceEffect",
+          "execute_va": "0x144d655b0",
+          "ok": true,
+          "required_calls": [
+            "0x144d528c0",
+            "0x141304720"
+          ],
+          "missing": [],
+          "direct_call_count": 8
+        },
+        {
+          "command": "ClearVoiceEffect",
+          "execute_va": "0x144d64420",
+          "ok": true,
+          "required_calls": [
+            "0x144d51c90",
+            "0x144d56750"
+          ],
+          "missing": [],
+          "direct_call_count": 5
+        },
+        {
+          "command": "PlayMovie",
+          "execute_va": "0x144d81860",
+          "ok": true,
+          "required_calls": [
+            "0x144d816a0",
+            "0x144d56c10",
+            "0x144484390",
+            "0x144d55c10",
+            "0x144daf700",
+            "0x144d563d0",
+            "0x144d56700"
+          ],
+          "missing": [],
+          "direct_call_count": 20
+        },
+        {
+          "command": "PlayFullscreenMovie",
+          "execute_va": "0x144d812a0",
+          "ok": true,
+          "required_calls": [
+            "0x143c1d6a0",
+            "0x144484390",
+            "0x144d5a180",
+            "0x144d563d0",
+            "0x144d80150",
+            "0x144d80dc0"
+          ],
+          "missing": [],
+          "direct_call_count": 14
+        },
+        {
+          "command": "PlaySkillMovie",
+          "execute_va": "0x144d81e90",
+          "ok": true,
+          "required_calls": [
+            "0x144d81e10",
+            "0x144d56560",
+            "0x144d61f60",
+            "0x144d61c90",
+            "0x144e7d8c0",
+            "0x144d61bc0",
+            "0x144d563d0"
+          ],
+          "missing": [],
+          "direct_call_count": 26
+        },
+        {
+          "command": "PreloadMovie",
+          "execute_va": "0x144d83600",
+          "ok": true,
+          "required_calls": [
+            "0x144d56740",
+            "0x144d55c10",
+            "0x144d55af0",
+            "0x144d5b380",
+            "0x144d5bcd0",
+            "0x144d563d0"
+          ],
+          "missing": [],
+          "direct_call_count": 16
+        },
+        {
+          "command": "PauseMovie",
+          "execute_va": "0x144d800b0",
+          "ok": true,
+          "required_calls": [
+            "0x144d56740",
+            "0x144d56c10",
+            "0x144d4a1c0",
+            "0x143c2dd20",
+            "0x143c2ef70"
+          ],
+          "missing": [],
+          "direct_call_count": 7
+        },
+        {
+          "command": "StopMovie",
+          "execute_va": "0x144d8c510",
+          "ok": true,
+          "required_calls": [
+            "0x144d56740",
+            "0x144d56c10",
+            "0x144d4a1c0",
+            "0x144da49f0"
+          ],
+          "missing": [],
+          "direct_call_count": 6
+        },
+        {
+          "command": "HideFullscreenMovie",
+          "execute_va": "0x144d7f430",
+          "ok": true,
+          "required_calls": [
+            "0x144d5a0c0"
+          ],
+          "missing": [],
+          "direct_call_count": 4
+        },
+        {
+          "command": "WaitFullscreenMovie",
+          "execute_va": "0x144d8e6a0",
+          "ok": true,
+          "required_calls": [
+            "0x144d8e640",
+            "0x144d80150",
+            "0x144d563d0"
+          ],
+          "missing": [],
+          "direct_call_count": 9
+        },
+        {
+          "command": "WaitMovieTime",
+          "execute_va": "0x144d8e9c0",
+          "ok": true,
+          "required_calls": [
+            "0x144d8e920",
+            "0x144d56560",
+            "0x144d56750",
+            "0x144d56740",
+            "0x144d55c10",
+            "0x143c2dd20",
+            "0x143c2dd10",
+            "0x143c2cbd0",
+            "0x144d563d0"
+          ],
+          "missing": [],
+          "direct_call_count": 19
+        },
+        {
+          "command": "PlaySequence",
+          "execute_va": "0x144d673b0",
+          "ok": true,
+          "required_calls": [
+            "0x144d66e10",
+            "0x144d67060",
+            "0x144d56740",
+            "0x144484390",
+            "0x1443b7df0",
+            "0x144d563d0",
+            "0x143ec2d40"
+          ],
+          "missing": [],
+          "direct_call_count": 11
+        },
+        {
+          "command": "Dialogue",
+          "execute_va": "0x144d7c790",
+          "ok": true,
+          "required_calls": [
+            "0x144d7c2a0",
+            "0x141205d30",
+            "0x144d56c90",
+            "0x144de36c0",
+            "0x144d7dec0",
+            "0x144d7e3a0",
+            "0x144d8f910",
+            "0x144de29b0",
+            "0x144de2ce0"
+          ],
+          "missing": [],
+          "direct_call_count": 52
+        },
+        {
+          "command": "DialogueNoVoice",
+          "execute_va": "0x144d7c790",
+          "ok": true,
+          "required_calls": [
+            "0x144d7c2a0",
+            "0x144d7dec0",
+            "0x144d7e3a0",
+            "0x144d8f910"
+          ],
+          "missing": [],
+          "direct_call_count": 52
+        },
+        {
+          "command": "VoiceSyncDialogue",
+          "execute_va": "0x144d7c790",
+          "ok": true,
+          "required_calls": [
+            "0x144d7c2a0",
+            "0x144d7dec0",
+            "0x144d7e3a0",
+            "0x144d8f910"
+          ],
+          "missing": [],
+          "direct_call_count": 52
+        },
+        {
+          "command": "AcceptDialogue",
+          "execute_va": "0x144d7b470",
+          "ok": true,
+          "required_calls": [
+            "0x144d616a0",
+            "0x144d04390",
+            "0x1411e85c0"
+          ],
+          "missing": [],
+          "direct_call_count": 5
+        },
+        {
+          "command": "ChoiceDialogue",
+          "execute_va": "0x144d7b470",
+          "ok": true,
+          "required_calls": [
+            "0x144d616a0",
+            "0x144d04390",
+            "0x1411e85c0"
+          ],
+          "missing": [],
+          "direct_call_count": 5
+        }
+      ]
+    },
+    "semantics_mapping": {
+      "commands": 23,
+      "checks": 69,
+      "ok_count": 69,
+      "failed": []
+    },
+    "literals": {
+      "total": 24,
+      "ok_count": 24,
+      "failed": [],
+      "detail": [
+        {
+          "va": "0x146925790",
+          "encoding": "utf16le",
+          "text": "None",
+          "ok": true,
+          "byte_length": 10
+        },
+        {
+          "va": "0x146922a20",
+          "encoding": "ascii",
+          "text": "",
+          "ok": true,
+          "byte_length": 1
+        },
+        {
+          "va": "0x147939150",
+          "encoding": "utf16le",
+          "text": "PlaySkillMovie",
+          "ok": true,
+          "byte_length": 30
+        },
+        {
+          "va": "0x1479391a8",
+          "encoding": "utf16le",
+          "text": "PreloadMovie",
+          "ok": true,
+          "byte_length": 26
+        },
+        {
+          "va": "0x147939190",
+          "encoding": "ascii",
+          "text": "HandleOpenFinished",
+          "ok": true,
+          "byte_length": 19
+        },
+        {
+          "va": "0x147939838",
+          "encoding": "utf16le",
+          "text": "WaitMovieTime",
+          "ok": true,
+          "byte_length": 28
+        },
+        {
+          "va": "0x147938720",
+          "encoding": "ascii",
+          "text": "HandleSequenceEnded",
+          "ok": true,
+          "byte_length": 20
+        },
+        {
+          "va": "0x1479386a8",
+          "encoding": "utf16le",
+          "text": "StopSE",
+          "ok": true,
+          "byte_length": 14
+        },
+        {
+          "va": "0x147939138",
+          "encoding": "utf16le",
+          "text": "PlayMovie",
+          "ok": true,
+          "byte_length": 20
+        },
+        {
+          "va": "0x147939118",
+          "encoding": "ascii",
+          "text": "HandlePlayMovie",
+          "ok": true,
+          "byte_length": 16
+        },
+        {
+          "va": "0x147939128",
+          "encoding": "ascii",
+          "text": "HandleFinished",
+          "ok": true,
+          "byte_length": 15
+        },
+        {
+          "va": "0x147938ed8",
+          "encoding": "ascii",
+          "text": "HandleAudioFinished",
+          "ok": true,
+          "byte_length": 20
+        },
+        {
+          "va": "0x147938ea0",
+          "encoding": "ascii",
+          "text": "HandleTextAnimationFinished",
+          "ok": true,
+          "byte_length": 28
+        },
+        {
+          "va": "0x147938ec0",
+          "encoding": "ascii",
+          "text": "HandleTextRevealed",
+          "ok": true,
+          "byte_length": 19
+        },
+        {
+          "va": "0x147938ef0",
+          "encoding": "utf16le",
+          "text": "NoWorld",
+          "ok": true,
+          "byte_length": 16
+        },
+        {
+          "va": "0x14734dc98",
+          "encoding": "utf16le",
+          "text": "Reset",
+          "ok": true,
+          "byte_length": 12
+        },
+        {
+          "va": "0x146eb0a98",
+          "encoding": "utf16le",
+          "text": "Dialogue",
+          "ok": true,
+          "byte_length": 18
+        },
+        {
+          "va": "0x146926f50",
+          "encoding": "utf16le",
+          "text": "Timeout",
+          "ok": true,
+          "byte_length": 16
+        },
+        {
+          "va": "0x146970048",
+          "encoding": "utf16le",
+          "text": "Hidden",
+          "ok": true,
+          "byte_length": 14
+        },
+        {
+          "va": "0x146aa13c8",
+          "encoding": "utf16le",
+          "text": "Failed",
+          "ok": true,
+          "byte_length": 14
+        },
+        {
+          "va": "0x147937bf8",
+          "encoding": "utf16le",
+          "text": "Replaced",
+          "ok": true,
+          "byte_length": 18
+        },
+        {
+          "va": "0x147937f30",
+          "encoding": "ascii",
+          "text": "HandleEndReached",
+          "ok": true,
+          "byte_length": 17
+        },
+        {
+          "va": "0x147937f48",
+          "encoding": "ascii",
+          "text": "HandleMediaOpenFailed",
+          "ok": true,
+          "byte_length": 22
+        },
+        {
+          "va": "0x146ea4358",
+          "encoding": "utf16le",
+          "text": "Abort",
+          "ok": true,
+          "byte_length": 12
+        }
+      ]
+    }
+  },
+  "summary": {
+    "passed": true,
+    "total_checks": 774,
+    "passed_checks": 774,
+    "failed_checks": 0,
+    "failed_groups": []
+  },
+  "failures": []
+}
