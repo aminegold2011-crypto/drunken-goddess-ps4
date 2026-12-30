@@ -1,0 +1,45 @@
+{
+  "contract": "dg-replay-golden",
+  "version": 1,
+  "entries": [
+    {
+      "id": "placeholder_demo",
+      "kind": "replay",
+      "scenario": "placeholder_demo",
+      "input": "placeholder_demo.replay.json",
+      "regenerate": "placeholder_demo",
+      "expected_hash": "9effc228382729f0a78446cf5cb8a55446559b3adfad7df335afb91e5db4dc93",
+      "expected_metrics": {
+        "frames": 33,
+        "events": 54,
+        "ticks": 45,
+        "events_dispatched": 5,
+        "transitions": 7,
+        "renders": 27,
+        "quit": 1,
+        "stack_empty": 1
+      }
+    },
+    {
+      "id": "avsync_manual_scheduler",
+      "kind": "avsync",
+      "scenario": "avsync_manual_scheduler",
+      "expected_hash": "92342fcab34cb0dbc93b6eea80a9d8bb4da5eade302a736066dbd454fe8180b4",
+      "expected_metrics": {
+        "ticks": 90,
+        "running_ticks": 86,
+        "paused_ticks": 4,
+        "stalled_ticks": 10,
+        "underrun_ticks": 4,
+        "clock_updates": 90,
+        "audio_driven_updates": 76,
+        "platform_fallback_updates": 10,
+        "stall_fallbacks": 1,
+        "hard_resyncs": 1,
+        "rendered_frames": 27992,
+        "sim_ticks_run": 83,
+        "sim_ticks_dropped": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,313 @@
+{
+  "schema": "dgps4.localization_extracts.reference_comparison/1",
+  "task": "e07",
+  "scope": "Cross-checks of live-extracted records against committed reference artifacts in the repo",
+  "reference_files": {
+    "analysis/gameplay/extracted/text/DA_LocalizeTextData_BarTalk.json": {
+      "path": "analysis/gameplay/extracted/text/DA_LocalizeTextData_BarTalk.json",
+      "bytes": 257369,
+      "sha256": "73c19b6b63e549d44ec86c9e7e4f4c8c97c6899fe0832f0c9d8399afb6c0e721"
+    },
+    "analysis/gameplay/extracted/text/DA_LocalizeTextData_Bar_Femme.json": {
+      "path": "analysis/gameplay/extracted/text/DA_LocalizeTextData_Bar_Femme.json",
+      "bytes": 47418,
+      "sha256": "469c200fcedd5f0d371a8bc90cc3698d6c43f995e9e34443f6226939d529e1eb"
+    },
+    "analysis/gameplay/extracted/text/DA_LocalizeTextData_Bar_Souls.json": {
+      "path": "analysis/gameplay/extracted/text/DA_LocalizeTextData_Bar_Souls.json",
+      "bytes": 216460,
+      "sha256": "03a421672da4e20e24b343aeb80f421a649b47b395a0c93073766217dc584c27"
+    },
+    "analysis/gameplay/extracted/text/DA_LocalizeTextData_Battle.json": {
+      "path": "analysis/gameplay/extracted/text/DA_LocalizeTextData_Battle.json",
+      "bytes": 146073,
+      "sha256": "43f10e2a6df60a15bb83cb7bfc1cc94a32895b34b4c21937cff5fa08727d8e65"
+    },
+    "analysis/gameplay/extracted/text/DA_LocalizeTextData_DEMO.json": {
+      "path": "analysis/gameplay/extracted/text/DA_LocalizeTextData_DEMO.json",
+      "bytes": 4540,
+      "sha256": "84c3dd82718c0b6cf3d7febcf81e617108c93f6ee9ebcb1827b074e393c59984"
+    },
+    "analysis/gameplay/extracted/text/DA_LocalizeTextData_Drink.json": {
+      "path": "analysis/gameplay/extracted/text/DA_LocalizeTextData_Drink.json",
+      "bytes": 4813,
+      "sha256": "81c92dd367e84ab83a5fbdcd27c91d0dace24540159926d70ff01bf3b7d79494"
+    },
+    "analysis/gameplay/extracted/text/DA_LocalizeTextData_EndingCall.json": {
+      "path": "analysis/gameplay/extracted/text/DA_LocalizeTextData_EndingCall.json",
+      "bytes": 14940,
+      "sha256": "6df9d4be1569c434e95d84248682dd83eddaccccec9319ddd7da8c5d7d8d9f4b"
+    },
+    "analysis/gameplay/extracted/text/DA_LocalizeTextData_Event.json": {
+      "path": "analysis/gameplay/extracted/text/DA_LocalizeTextData_Event.json",
+      "bytes": 228397,
+      "sha256": "6bcc4e6320b7b4fda57f55816943168c5c15d017c6cfa03faa9b9ea371ab0a14"
+    },
+    "analysis/gameplay/extracted/text/DA_LocalizeTextData_FamRule.json": {
+      "path": "analysis/gameplay/extracted/text/DA_LocalizeTextData_FamRule.json",
+      "bytes": 40828,
+      "sha256": "3cd3d8ee8277aa3c5345e6c9894bbe69482ce3a0b45ecd159925064be6ef686d"
+    },
+    "analysis/gameplay/extracted/text/DA_LocalizeTextData_Help.json": {
+      "path": "analysis/gameplay/extracted/text/DA_LocalizeTextData_Help.json",
+      "bytes": 25734,
+      "sha256": "8356adbb464612837e7e610d350fdc998084cef0d14533d3a5000e5b3fffa8f9"
+    },
+    "analysis/gameplay/extracted/text/DA_LocalizeTextData_Item.json": {
+      "path": "analysis/gameplay/extracted/text/DA_LocalizeTextData_Item.json",
+      "bytes": 63066,
+      "sha256": "b00bb15b9e6585df3f7eaaa026fd0790102c70badae3f1e2c25ba92e59066207"
+    },
+    "analysis/gameplay/extracted/text/DA_LocalizeTextData_Past.json": {
+      "path": "analysis/gameplay/extracted/text/DA_LocalizeTextData_Past.json",
+      "bytes": 41450,
+      "sha256": "9e28cebe0f1e1165236b855ab1a073a49a6032cde125248d786180f851f31674"
+    },
+    "analysis/gameplay/extracted/text/DA_LocalizeTextData_SoulsSkill.json": {
+      "path": "analysis/gameplay/extracted/text/DA_LocalizeTextData_SoulsSkill.json",
+      "bytes": 132850,
+      "sha256": "05ec5b5b31537959876153d0ded1a2e0f132143e98c264960cc5dbd0ebc9d262"
+    },
+    "analysis/gameplay/extracted/text/DA_LocalizeTextData_System.json": {
+      "path": "analysis/gameplay/extracted/text/DA_LocalizeTextData_System.json",
+      "bytes": 22549,
+      "sha256": "b4c3582c4426274ca431ec32c9cc253e5aeae2154b95c1734b76b447abf39f4a"
+    },
+    "analysis/gameplay/extracted/text/DA_LocalizeTextData_Trick.json": {
+      "path": "analysis/gameplay/extracted/text/DA_LocalizeTextData_Trick.json",
+      "bytes": 110136,
+      "sha256": "6094d64640ae969043ba50d46cb16fe593fe997eca3e1161478888215ed02515"
+    },
+    "analysis/gameplay/extracted/text/DA_LocalizeTextData_Trophy.json": {
+      "path": "analysis/gameplay/extracted/text/DA_LocalizeTextData_Trophy.json",
+      "bytes": 45200,
+      "sha256": "7561a4bca48747b5ba7ccf7bd57159c9d485cb30011061368e67bd11eb2d830f"
+    },
+    "analysis/gameplay/extracted/text/DA_LocalizeTextData_UI.json": {
+      "path": "analysis/gameplay/extracted/text/DA_LocalizeTextData_UI.json",
+      "bytes": 98405,
+      "sha256": "8597dcdc42094e83526af9441d7fca476b102d121fb623166719be3cdb636be6"
+    },
+    "analysis/gameplay/extracted/text/index.json": {
+      "path": "analysis/gameplay/extracted/text/index.json",
+      "bytes": 2790,
+      "sha256": "664984afed5cd559fe5cca91e042081819410b5aa6db412cb73e7350b7cfbf39"
+    },
+    "analysis/text/localization_map.json": {
+      "path": "analysis/text/localization_map.json",
+      "bytes": 937486,
+      "sha256": "dd8b441cf019c900e478a63c702e0d80e757e2d041b15323a996356225d90429"
+    },
+    "analysis/text/text_catalog.json": {
+      "path": "analysis/text/text_catalog.json",
+      "bytes": 258612,
+      "sha256": "4dca0e6c7141ea16ad45e225ba1488032917c37d7bcd65ac41b451a319b58752"
+    }
+  },
+  "checks": {
+    "e08_text_extracts": {
+      "available": true,
+      "directory": "analysis/gameplay/extracted/text",
+      "files_compared": 17,
+      "values_compared": 21705,
+      "value_mismatches": 0,
+      "value_mismatch_examples": [],
+      "key_mismatch_count": 0,
+      "language_mismatch_count": 0,
+      "index_total_keys": 1447,
+      "tables": [
+        {
+          "table": "BarTalk",
+          "file": "DA_LocalizeTextData_BarTalk.json",
+          "sha256": "73c19b6b63e549d44ec86c9e7e4f4c8c97c6899fe0832f0c9d8399afb6c0e721",
+          "keys": 200,
+          "languages": 15,
+          "values_compared": 3000
+        },
+        {
+          "table": "Bar_Femme",
+          "file": "DA_LocalizeTextData_Bar_Femme.json",
+          "sha256": "469c200fcedd5f0d371a8bc90cc3698d6c43f995e9e34443f6226939d529e1eb",
+          "keys": 36,
+          "languages": 15,
+          "values_compared": 540
+        },
+        {
+          "table": "Bar_Souls",
+          "file": "DA_LocalizeTextData_Bar_Souls.json",
+          "sha256": "03a421672da4e20e24b343aeb80f421a649b47b395a0c93073766217dc584c27",
+          "keys": 162,
+          "languages": 15,
+          "values_compared": 2430
+        },
+        {
+          "table": "Battle",
+          "file": "DA_LocalizeTextData_Battle.json",
+          "sha256": "43f10e2a6df60a15bb83cb7bfc1cc94a32895b34b4c21937cff5fa08727d8e65",
+          "keys": 235,
+          "languages": 15,
+          "values_compared": 3525
+        },
+        {
+          "table": "DEMO",
+          "file": "DA_LocalizeTextData_DEMO.json",
+          "sha256": "84c3dd82718c0b6cf3d7febcf81e617108c93f6ee9ebcb1827b074e393c59984",
+          "keys": 5,
+          "languages": 15,
+          "values_compared": 75
+        },
+        {
+          "table": "Drink",
+          "file": "DA_LocalizeTextData_Drink.json",
+          "sha256": "81c92dd367e84ab83a5fbdcd27c91d0dace24540159926d70ff01bf3b7d79494",
+          "keys": 12,
+          "languages": 15,
+          "values_compared": 180
+        },
+        {
+          "table": "EndingCall",
+          "file": "DA_LocalizeTextData_EndingCall.json",
+          "sha256": "6df9d4be1569c434e95d84248682dd83eddaccccec9319ddd7da8c5d7d8d9f4b",
+          "keys": 26,
+          "languages": 15,
+          "values_compared": 390
+        },
+        {
+          "table": "Event",
+          "file": "DA_LocalizeTextData_Event.json",
+          "sha256": "6bcc4e6320b7b4fda57f55816943168c5c15d017c6cfa03faa9b9ea371ab0a14",
+          "keys": 200,
+          "languages": 15,
+          "values_compared": 3000
+        },
+        {
+          "table": "FamRule",
+          "file": "DA_LocalizeTextData_FamRule.json",
+          "sha256": "3cd3d8ee8277aa3c5345e6c9894bbe69482ce3a0b45ecd159925064be6ef686d",
+          "keys": 38,
+          "languages": 15,
+          "values_compared": 570
+        },
+        {
+          "table": "Help",
+          "file": "DA_LocalizeTextData_Help.json",
+          "sha256": "8356adbb464612837e7e610d350fdc998084cef0d14533d3a5000e5b3fffa8f9",
+          "keys": 14,
+          "languages": 15,
+          "values_compared": 210
+        },
+        {
+          "table": "Item",
+          "file": "DA_LocalizeTextData_Item.json",
+          "sha256": "b00bb15b9e6585df3f7eaaa026fd0790102c70badae3f1e2c25ba92e59066207",
+          "keys": 38,
+          "languages": 15,
+          "values_compared": 570
+        },
+        {
+          "table": "Past",
+          "file": "DA_LocalizeTextData_Past.json",
+          "sha256": "9e28cebe0f1e1165236b855ab1a073a49a6032cde125248d786180f851f31674",
+          "keys": 26,
+          "languages": 15,
+          "values_compared": 390
+        },
+        {
+          "table": "SoulsSkill",
+          "file": "DA_LocalizeTextData_SoulsSkill.json",
+          "sha256": "05ec5b5b31537959876153d0ded1a2e0f132143e98c264960cc5dbd0ebc9d262",
+          "keys": 108,
+          "languages": 15,
+          "values_compared": 1620
+        },
+        {
+          "table": "System",
+          "file": "DA_LocalizeTextData_System.json",
+          "sha256": "b4c3582c4426274ca431ec32c9cc253e5aeae2154b95c1734b76b447abf39f4a",
+          "keys": 33,
+          "languages": 15,
+          "values_compared": 495
+        },
+        {
+          "table": "Trick",
+          "file": "DA_LocalizeTextData_Trick.json",
+          "sha256": "6094d64640ae969043ba50d46cb16fe593fe997eca3e1161478888215ed02515",
+          "keys": 72,
+          "languages": 15,
+          "values_compared": 1080
+        },
+        {
+          "table": "Trophy",
+          "file": "DA_LocalizeTextData_Trophy.json",
+          "sha256": "7561a4bca48747b5ba7ccf7bd57159c9d485cb30011061368e67bd11eb2d830f",
+          "keys": 70,
+          "languages": 15,
+          "values_compared": 1050
+        },
+        {
+          "table": "UI",
+          "file": "DA_LocalizeTextData_UI.json",
+          "sha256": "8597dcdc42094e83526af9441d7fca476b102d121fb623166719be3cdb636be6",
+          "keys": 172,
+          "languages": 15,
+          "values_compared": 2580
+        }
+      ],
+      "passed": true
+    },
+    "b13_localization_map": {
+      "available": true,
+      "map_schema": "dgps4.localization_map/1",
+      "keys_compared": 1447,
+      "missing_keys": 0,
+      "extra_keys": 0,
+      "key_table_or_namespace_mismatches": 0,
+      "table_metadata_mismatches": 0,
+      "language_aggregate_mismatches": 0,
+      "namespace_count_mismatches": 0,
+      "namespaces_compared": 105,
+      "source_stats_from_map": {
+        "keys_with_refs": 1226,
+        "keys_without_refs": 221,
+        "ref_pair_total_including_self": 2015,
+        "summary": {
+          "keys_with_non_self_ref": 1226,
+          "keys_with_non_audio_ref": 1215,
+          "keys_with_audio_token_ref": 660,
+          "keys_only_audio_token_ref": 11,
+          "keys_table_only": 221,
+          "non_self_ref_pairs": 2015,
+          "non_self_audio_ref_pairs": 664,
+          "non_self_non_audio_ref_pairs": 1351,
+          "namespaces": 105,
+          "locres_files": 49,
+          "locmeta_files": 4,
+          "font_faces": 24,
+          "composite_fonts": 2
+        }
+      },
+      "passed": true
+    },
+    "a12_text_catalog": {
+      "available": true,
+      "catalog_schema": "dgps4.text_catalog.v1",
+      "game_text_totals_compared": 8,
+      "game_text_per_language_compared": 15,
+      "game_text_assets_compared": 17,
+      "game_text_mismatches": 0,
+      "locres_files_compared": 49,
+      "locmeta_files_compared": 4,
+      "locres_mismatches": 0,
+      "passed": true
+    },
+    "e02_font_inventory": {
+      "available": true,
+      "live_fonts": 48,
+      "expected_fonts": 48,
+      "matched_fonts": 48,
+      "mismatch_count": 0,
+      "passed": true
+    }
+  },
+  "passed": true
+}
