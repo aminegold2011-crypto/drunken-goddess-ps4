@@ -1,0 +1,42 @@
+{
+  "schema": "dg.asset-fragment/1",
+  "producer": "e01-textures/1.0",
+  "notes": "synthetic fixture texture payloads (not game content)",
+  "entries": [
+    {
+      "path": "textures/ui/title_bg",
+      "type": "texture",
+      "format": "rgba8",
+      "source": "../source/textures/ui_title_bg.bin",
+      "residency": "preload",
+      "priority": 10,
+      "gpu_direct": true,
+      "meta": {
+        "width": 8,
+        "height": 8,
+        "pixel_format": "rgba8",
+        "srgb": true,
+        "mip_count": 1
+      }
+    },
+    {
+      "path": "textures/chara/fam_albedo",
+      "type": "texture",
+      "format": "bc7",
+      "source": "../source/textures/chara_fam_albedo.bin",
+      "residency": "ondemand",
+      "priority": 150,
+      "gpu_direct": true,
+      "deps": [
+        "shaders/gnm_fullscreen"
+      ],
+      "meta": {
+        "width": 16,
+        "height": 16,
+        "pixel_format": "bc7",
+        "srgb": true,
+        "mip_count": 1
+      }
+    }
+  ]
+}
