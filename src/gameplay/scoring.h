@@ -605,7 +605,7 @@ class GrowthGauge {
   const ScoringCatalog* catalog_ = nullptr;
   Difficulty difficulty_ = Difficulty::Normal;
   std::vector<int> need_total_xp_;
-  bool cumulative_hypothesis_ = true;
+  bool cumulative_hypothesis_ = false;
   int max_level_ = 20;
   int current_level_ = 0;
   int current_xp_ = 0;

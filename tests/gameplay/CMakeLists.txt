@@ -94,6 +94,16 @@ target_link_libraries(dg_scoring_recovered_tests PRIVATE
   dg_gameplay_data
   dg_warnings)
 
+# p16 agent-47 additive parity tests: legacy scoring facade default paths vs
+# the recovered scoring runtime (gameplay/scoring_recovered.{h,cpp}).
+add_executable(dg_p16_agent47_scoring_facade_tests
+  test_p16_agent47_scoring_facade.cpp)
+target_include_directories(dg_p16_agent47_scoring_facade_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/..")
+target_link_libraries(dg_p16_agent47_scoring_facade_tests PRIVATE
+  dg_scoring
+  dg_gameplay_data
+  dg_warnings)
+
 # p16 agent-5 independent scoring conformance harness: thin JSONL adapter over
 # the public scoring_vector_runner API; differential comparison is performed by
 # tools/gameplay/p16_agent5_scoring_conformance.py (new files only).
@@ -294,6 +304,8 @@ if(NOT DG_TARGET_PS4)
   endif()
   add_test(NAME gameplay.scoring COMMAND dg_scoring_tests)
   add_test(NAME gameplay.scoring_recovered COMMAND dg_scoring_recovered_tests)
+  add_test(NAME gameplay.p16_agent47_scoring_facade
+    COMMAND dg_p16_agent47_scoring_facade_tests)
   find_package(Python3 COMPONENTS Interpreter QUIET)
   if(Python3_Interpreter_FOUND)
     add_test(NAME gameplay.p16_agent5_scoring_conformance
