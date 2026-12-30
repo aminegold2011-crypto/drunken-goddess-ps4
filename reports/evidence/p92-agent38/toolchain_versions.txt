@@ -1,0 +1,15 @@
+p92 helper agent-38 toolchain and environment (UTC 2026-12-30)
+host: Windows RDP agent-38, Git Bash MINGW64_NT-10.0-20348 3.6.12-d25c02bd.x86_64
+OpenOrbis PS4Toolchain: v0.5.4 tree copied from agent-59 (C:\dgps4-a38\p92-toolchain\OpenOrbis\PS4Toolchain; no .dgps4-openorbis-ci marker -> build-info reports openorbis_version=unknown)
+clang: clang version 20.1.8 (C:\Program Files\LLVM\bin\clang.exe)
+lld: LLD 20.1.8 (compatible with GNU linkers) (ld.lld.exe)
+cmake: cmake version 3.31.6 (generator Ninja 1.13.2)
+python: Python 3.12.10
+glslang: Glslang Version 11:16.7.0 (C:\dgps4-a38\p92-toolchain\glslang\bin\glslang.exe)
+opengnm-psbc: pinned 28697f007862427ebec54388ec972ce6e3545912; built binary psbc_bytes=91374197 sha256=c5716cecbf1ad60d77c2450fa97ad797ddeb00994fe21704b7bc60d1e4f57775
+opengnm: pinned 4b295ca54c82c83acf308d1c646a2dfa9ae57350; libopengnm.a bytes=440932 sha256=fd82adff011490d6e279b05736dfbb92153c6a0fec82696b27ff31716f5f749f
+SPIRV-Headers: pinned ce4f29cd5a7b810166292fcf2bb0f7fb9918c60e
+Vulkan-Headers: pinned b32b336a4e540ca06c830c48deee337b6f5bca20
+readelf: GNU readelf (GNU Binutils) 2.44
+sha256sum: GNU coreutils 9.0
+host build: MinGW g++ 14.2.0 + Ninja (C:\dgps4-a38\build-p92, DG_BUILD_TESTS=ON)

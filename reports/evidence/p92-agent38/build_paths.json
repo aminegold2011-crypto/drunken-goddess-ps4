@@ -1,0 +1,92 @@
+{
+  "tool": "tools/ps4/p92/agent38/verify_build_paths.py",
+  "repo_root": "C:\\dgps4-a38\\repo",
+  "gnm_on_dir": "C:\\dgps4-a38\\p92-work\\gnm-out",
+  "gnm_off_dir": "C:\\dgps4-a38\\p92-work\\gnm-off-out",
+  "gnm_on_elf_sha256": "277b75e170ae039b78419cc4c40b9b083cd8cd45b801aef1e16086085fcaf478",
+  "gnm_on_elf_bytes": 8422760,
+  "gnm_off_elf_sha256": "528508481f4240156409b1ada23ffdef4a14c61e07f67162533731c35acd76c6",
+  "gnm_off_elf_bytes": 8129304,
+  "passed": true,
+  "checks_passed": 14,
+  "checks_total": 14,
+  "checks": [
+    {
+      "id": "static_bash_syntax",
+      "passed": true,
+      "detail": "bash -n 3 CI scripts rc=0 stderr="
+    },
+    {
+      "id": "static_validate_workflow",
+      "passed": true,
+      "detail": "rc=0 validate-workflow: OK"
+    },
+    {
+      "id": "static_gnm_shader_set_7",
+      "passed": true,
+      "detail": "GNM_SHADER_SET count=7 missing=[]"
+    },
+    {
+      "id": "static_compile_shaders_7",
+      "passed": true,
+      "detail": "compile_shaders entries=7/7 glsl_sources=7/7"
+    },
+    {
+      "id": "static_gnm_switch",
+      "passed": true,
+      "detail": "build-ps4-runtime.sh PS4_RENDER_PS4_GNM default ON, OFF branch -> nullptr GCM hook stub, -DDG_RENDER_PS4_GNM=$RENDER_GNM"
+    },
+    {
+      "id": "gnm_on_build_info",
+      "passed": true,
+      "detail": "render_ps4_gnm=ON gnm_backend=opengnm shader_sb_count=7 elf_bytes=8422760 elf_sha256=277b75e170ae039b..."
+    },
+    {
+      "id": "gnm_on_shader_manifest",
+      "passed": true,
+      "detail": "entries=7 staged=7 target=base manifest_sha256=8cfd506e4228032e... matching_sha=True"
+    },
+    {
+      "id": "gnm_on_sha256sums",
+      "passed": true,
+      "detail": "entries=23 bad=[] missing_required=[]"
+    },
+    {
+      "id": "gnm_on_pkg_validate",
+      "passed": true,
+      "detail": "pkg_validate [OK]=28 [FAIL]=0 in gnm-build.log"
+    },
+    {
+      "id": "gnm_on_elf_imports_header",
+      "passed": true,
+      "detail": "NEEDED missing=[] sceGnm_imports=14 e_type=DYN machine=x86-64"
+    },
+    {
+      "id": "gnm_off_build_info",
+      "passed": true,
+      "detail": "render_ps4_gnm=OFF gnm_backend=nullptr-hook elf_bytes=8129304 elf_sha256=528508481f424015..."
+    },
+    {
+      "id": "gnm_off_no_gnm_backend_symbols",
+      "passed": true,
+      "detail": "opengnm/Ps4GnmBackend/Ps4GnmDevice symbols in OFF ELF=0"
+    },
+    {
+      "id": "gnm_off_no_shader_staging",
+      "passed": true,
+      "detail": "app0_dir_exists=False OFF sceGnm_imports=1"
+    },
+    {
+      "id": "gnm_off_pkg_validate",
+      "passed": true,
+      "detail": "pkg_validate [OK]=28 [FAIL]=0 in gnm-off-build.log"
+    }
+  ],
+  "observations": [
+    "GNM-ON toolchain: compiler=clang version 20.1.8, linker=LLD 20.1.8 (compatible with GNU linkers), cmake=cmake version 3.31.6, openorbis_version=unknown, openorbis_sha256=unknown",
+    "psbc_sha256=c5716cecbf1ad60d77c2450fa97ad797ddeb00994fe21704b7bc60d1e4f57775 libopengnm_sha256=fd82adff011490d6e279b05736dfbb92153c6a0fec82696b27ff31716f5f749f shader_manifest_sha256=8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2",
+    "OELF/eboot/PKG hashes are non-deterministic across hosts; ELF hash is deterministic.",
+    "opengnm-psbc pinned 28697f00..., opengnm pinned 4b295ca5..., SPIRV-Headers ce4f29cd..., Vulkan-Headers b32b336a...",
+    "Toolchain copy lacks .dgps4-openorbis-ci marker: build-info reports openorbis_version=unknown/openorbis_sha256=unknown (same as a54); PS4Toolchain binaries are the copied v0.5.4 tree."
+  ]
+}

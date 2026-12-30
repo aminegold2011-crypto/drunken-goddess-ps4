@@ -1,0 +1,225 @@
+{
+  "tool": "tools/ps4/p92/agent38/verify_elf_wiring.py",
+  "elf": "C:\\dgps4-a38\\p92-work\\gnm-out\\drunken_goddess.elf",
+  "elf_bytes": 8422760,
+  "elf_sha256": "277b75e170ae039b78419cc4c40b9b083cd8cd45b801aef1e16086085fcaf478",
+  "passed": true,
+  "checks_passed": 26,
+  "checks_total": 26,
+  "checks": [
+    {
+      "id": "entry_main_symbol",
+      "passed": true,
+      "detail": "main=@0x20 type=T"
+    },
+    {
+      "id": "entry_flow_router_symbols",
+      "passed": true,
+      "detail": "6/6 entry router symbols"
+    },
+    {
+      "id": "runtime_engine_symbols",
+      "passed": true,
+      "detail": "14/14 RuntimeEngine symbols"
+    },
+    {
+      "id": "scoring_core_symbols",
+      "passed": true,
+      "detail": "3/3 scoring core symbols"
+    },
+    {
+      "id": "scoring_recovered_symbols",
+      "passed": true,
+      "detail": "recovered_fns=146 scoring_core_fns=134"
+    },
+    {
+      "id": "session_symbols",
+      "passed": true,
+      "detail": "9/9 MainGameSession/session symbols"
+    },
+    {
+      "id": "telemetry_symbols",
+      "passed": true,
+      "detail": "4/4 RuntimeStateTelemetry symbols"
+    },
+    {
+      "id": "device_marker_and_p29_symbols",
+      "passed": true,
+      "detail": "13/13 device markers/p29 symbols"
+    },
+    {
+      "id": "xref_entry_to_router",
+      "passed": true,
+      "detail": "dispatchEntryFlowInput <- 1 caller(s); match=main::$_; callers=['std::__1::__function::__func<main::$_3, std::__1::allocator<main::$_3>, bool (dg::render::Rende']"
+    },
+    {
+      "id": "xref_router_to_beginNewGame",
+      "passed": true,
+      "detail": "RuntimeEngine::beginNewGame <- 1 caller(s); match=dispatchEntryFlowInput; callers=['dg::ps4app::dispatchEntryFlowInput(dg::ps4app::RuntimeEngine&, dg::input::FrameState const&, bo']"
+    },
+    {
+      "id": "xref_router_to_launchGameplay",
+      "passed": true,
+      "detail": "RuntimeEngine::launchGameplay <- 1 caller(s); match=dispatchEntryFlowInput; callers=['dg::ps4app::dispatchEntryFlowInput(dg::ps4app::RuntimeEngine&, dg::input::FrameState const&, bo']"
+    },
+    {
+      "id": "xref_router_to_openSearch",
+      "passed": true,
+      "detail": "RuntimeEngine::openSearch <- 1 caller(s); match=dispatchEntryFlowInput; callers=['dg::ps4app::dispatchEntryFlowInput(dg::ps4app::RuntimeEngine&, dg::input::FrameState const&, bo']"
+    },
+    {
+      "id": "xref_router_to_completeSearch",
+      "passed": true,
+      "detail": "RuntimeEngine::completeSearch <- 1 caller(s); match=dispatchEntryFlowInput; callers=['dg::ps4app::dispatchEntryFlowInput(dg::ps4app::RuntimeEngine&, dg::input::FrameState const&, bo']"
+    },
+    {
+      "id": "xref_router_to_pauseGame",
+      "passed": true,
+      "detail": "RuntimeEngine::pauseGame <- 1 caller(s); match=dispatchEntryFlowInput; callers=['dg::ps4app::dispatchEntryFlowInput(dg::ps4app::RuntimeEngine&, dg::input::FrameState const&, bo']"
+    },
+    {
+      "id": "xref_router_to_openSettings",
+      "passed": true,
+      "detail": "RuntimeEngine::openSettings <- 1 caller(s); match=dispatchEntryFlowInput; callers=['dg::ps4app::dispatchEntryFlowInput(dg::ps4app::RuntimeEngine&, dg::input::FrameState const&, bo']"
+    },
+    {
+      "id": "xref_router_to_openSaveLoad",
+      "passed": true,
+      "detail": "RuntimeEngine::openSaveLoad <- 1 caller(s); match=dispatchEntryFlowInput; callers=['dg::ps4app::dispatchEntryFlowInput(dg::ps4app::RuntimeEngine&, dg::input::FrameState const&, bo']"
+    },
+    {
+      "id": "router_callees_complete",
+      "passed": true,
+      "detail": "dispatchEntryFlowInput direct callees=12"
+    },
+    {
+      "id": "xref_launch_to_session",
+      "passed": true,
+      "detail": "run_full_round_scenario <- 1 caller(s); match=RuntimeEngine::Impl::launch_gameplay; callers=['dg::ps4app::RuntimeEngine::Impl::launch_gameplay(std::__1::basic_string<char, std::__1::char_tr']"
+    },
+    {
+      "id": "xref_launch_to_scoring",
+      "passed": true,
+      "detail": "evaluate_victory_coin_reward <- 1 caller(s); match=BustBartenderState::on_enter; callers=['dg::gameplay::session::(anonymous namespace)::BustBartenderState::on_enter(dg::core::StateMachi']"
+    },
+    {
+      "id": "xref_launch_to_main_game_session",
+      "passed": true,
+      "detail": "MainGameSession::ctor <- 1 caller(s); match=run_full_round_scenario; callers=['dg::gameplay::session::run_full_round_scenario(unsigned long)']"
+    },
+    {
+      "id": "xref_launch_to_session_enter",
+      "passed": true,
+      "detail": "MainGameSession::enter_from_map <- 1 caller(s); match=run_full_round_scenario; callers=['dg::gameplay::session::run_full_round_scenario(unsigned long)']"
+    },
+    {
+      "id": "xref_launch_to_session_hash",
+      "passed": true,
+      "detail": "MainGameSession::hash_trace <- 1 caller(s); match=run_full_round_scenario; callers=['dg::gameplay::session::run_full_round_scenario(unsigned long)']"
+    },
+    {
+      "id": "xref_engine_state_telemetry",
+      "passed": true,
+      "detail": "RuntimeStateTelemetry::enter <- 9 callers, 8 RuntimeEngine::Impl state transitions: ['begin_new_game', 'complete_search', 'launch_gameplay', 'open_save_load', 'open_search', 'open_settings', 'pause_game', 'run_boot_to_title']"
+    },
+    {
+      "id": "xref_markers_in_ports",
+      "passed": true,
+      "detail": "format_audio_marker=yes(1) format_pad_marker=yes(3) format_video_marker=yes(1) format_saves_marker=yes(1) format_cleanup_marker=yes(1)"
+    },
+    {
+      "id": "xref_scoring_recovered_chain",
+      "passed": true,
+      "detail": "scoring_recovered::apply_level_row <- 1 caller(s); match=add_battle_xp; callers=['dg::gameplay::scoring::recovered::add_battle_xp(dg::gameplay::scoring::recovered::PlayerState&,']"
+    },
+    {
+      "id": "xref_scoring_recovered_ranks",
+      "passed": true,
+      "detail": "build_rank_thresholds <- ['dg::gameplay::scoring::recovered::get_effective_trick_rank', 'dg::gameplay::scoring::recovered::get_effective_trick_required_alcohol', 'dg::gameplay::scoring::trick_rank_thresholds']"
+    }
+  ],
+  "callers": {
+    "dispatchEntryFlowInput": [
+      "std::__1::__function::__func<main::$_3, std::__1::allocator<main::$_3>, bool (dg::render::Renderer&, dg::render::ps4::Ps4VideoPresentContext const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)>::operator()(dg::render::Renderer&, dg::render::ps4::Ps4VideoPresentContext const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*&&)"
+    ],
+    "RuntimeStateTelemetry::enter": [
+      "dg::ps4app::RuntimeEngine::Impl::begin_new_game(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)",
+      "dg::ps4app::RuntimeEngine::Impl::complete_search(bool, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)",
+      "dg::ps4app::RuntimeEngine::Impl::launch_gameplay(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)",
+      "dg::ps4app::RuntimeEngine::Impl::open_save_load(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)",
+      "dg::ps4app::RuntimeEngine::Impl::open_search(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)",
+      "dg::ps4app::RuntimeEngine::Impl::open_settings(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)",
+      "dg::ps4app::RuntimeEngine::Impl::pause_game(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)",
+      "dg::ps4app::RuntimeEngine::Impl::run_boot_to_title(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)",
+      "dg::ps4app::RuntimeEngine::enter(dg::ps4app::RuntimeFlowState, std::__1::basic_string_view<char, std::__1::char_traits<char>>, std::__1::basic_string_view<char, std::__1::char_traits<char>>)"
+    ],
+    "run_full_round_scenario": [
+      "dg::ps4app::RuntimeEngine::Impl::launch_gameplay(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)"
+    ],
+    "Impl::launch_gameplay": [
+      "dg::ps4app::RuntimeEngine::Impl::run_full_flow(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)",
+      "dg::ps4app::RuntimeEngine::launchGameplay(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)"
+    ],
+    "RuntimeEngine::beginNewGame": [
+      "dg::ps4app::dispatchEntryFlowInput(dg::ps4app::RuntimeEngine&, dg::input::FrameState const&, bool*, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)"
+    ],
+    "RuntimeEngine::pauseGame": [
+      "dg::ps4app::dispatchEntryFlowInput(dg::ps4app::RuntimeEngine&, dg::input::FrameState const&, bool*, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)"
+    ],
+    "RuntimeEngine::openSearch": [
+      "dg::ps4app::dispatchEntryFlowInput(dg::ps4app::RuntimeEngine&, dg::input::FrameState const&, bool*, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)"
+    ],
+    "RuntimeEngine::completeSearch": [
+      "dg::ps4app::dispatchEntryFlowInput(dg::ps4app::RuntimeEngine&, dg::input::FrameState const&, bool*, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)"
+    ],
+    "RuntimeEngine::launchGameplay": [
+      "dg::ps4app::dispatchEntryFlowInput(dg::ps4app::RuntimeEngine&, dg::input::FrameState const&, bool*, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)"
+    ],
+    "RuntimeEngine::openSettings": [
+      "dg::ps4app::dispatchEntryFlowInput(dg::ps4app::RuntimeEngine&, dg::input::FrameState const&, bool*, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)"
+    ],
+    "RuntimeEngine::openSaveLoad": [
+      "dg::ps4app::dispatchEntryFlowInput(dg::ps4app::RuntimeEngine&, dg::input::FrameState const&, bool*, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)"
+    ],
+    "format_pad_marker": [
+      "dg::ps4app::Ps4RuntimePorts::prepareTitle(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)",
+      "dg::ps4app::Ps4RuntimePorts::shutdownTitle()",
+      "dg::ps4app::Ps4RuntimePorts::stepFrame(double)"
+    ],
+    "format_cleanup_marker": [
+      "dg::ps4app::Ps4RuntimePorts::shutdownTitle()"
+    ],
+    "format_audio_marker": [
+      "dg::ps4app::Ps4RuntimePorts::prepareTitle(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)"
+    ],
+    "format_saves_marker": [
+      "dg::ps4app::Ps4RuntimePorts::enterInteractive(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)"
+    ],
+    "format_video_marker": [
+      "dg::ps4app::Ps4RuntimePorts::stepFrame(double)"
+    ],
+    "MainGameSession::ctor": [
+      "dg::gameplay::session::run_full_round_scenario(unsigned long)"
+    ],
+    "MainGameSession::enter_from_map": [
+      "dg::gameplay::session::run_full_round_scenario(unsigned long)"
+    ],
+    "MainGameSession::hash_trace": [
+      "dg::gameplay::session::run_full_round_scenario(unsigned long)"
+    ],
+    "evaluate_victory_coin_reward": [
+      "dg::gameplay::session::(anonymous namespace)::BustBartenderState::on_enter(dg::core::StateMachine&)"
+    ],
+    "scoring_recovered::build_rank_thresholds": [
+      "dg::gameplay::scoring::recovered::get_effective_trick_rank(bool, dg::gameplay::scoring::recovered::SkillItem const*, long long, bool, bool, bool, bool, bool, bool, long long, long long, double, long long, bool, long long, bool)",
+      "dg::gameplay::scoring::recovered::get_effective_trick_required_alcohol(bool, dg::gameplay::scoring::recovered::SkillItem const*, long long, bool, bool, bool, bool, bool, bool, long long, long long, double, long long, bool, long long, bool)",
+      "dg::gameplay::scoring::trick_rank_thresholds(int, int, dg::gameplay::scoring::ScoringCatalog const&, dg::gameplay::scoring::ScoringHooks const&)"
+    ],
+    "scoring_recovered::apply_level_row": [
+      "dg::gameplay::scoring::recovered::add_battle_xp(dg::gameplay::scoring::recovered::PlayerState&, long long, std::__1::vector<dg::gameplay::scoring::recovered::PlayerLevelRow, std::__1::allocator<dg::gameplay::scoring::recovered::PlayerLevelRow>> const*, dg::gameplay::scoring::recovered::Rule const*, bool, long long)"
+    ]
+  },
+  "observations": [
+    "dg_scoring_ui (scoring_ui.cpp + recovered_result_composition.cpp) has 0 symbols in this ELF: not in drunken_goddess link closure (separate CMake target dg_scoring_ui, linked only by scoring_ui tests/tools). Runtime scoring/session wiring in this ELF goes through dg_scoring (scoring.cpp + scoring_recovered.cpp) via run_full_round_scenario; recovered_result_composition is not exercised on the console ELF."
+  ]
+}
