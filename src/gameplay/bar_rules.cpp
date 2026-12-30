@@ -598,11 +598,11 @@ const std::vector<EvidenceRef>& evidence_table() {
        "Halving rounding isolated in U04; activation emits FamRuleActivated with coin/ABV "
        "multipliers from typed EventMagnitude."},
       {"FAM-GAUGE",
-       "LOC-HELP HELP_040 + LOC-FAMRULE SYS_01RUL_01_01/02_01",
-       "advance_fam_rule_gauge(): threshold 3 glasses, 0001 doubles progress, 0002 next turn",
-       Confidence::Medium,
-       "Threshold 3 comes from HELP_040 ('every 3 glasses she drinks'); step/remainder/trigger "
-       "boundaries are isolated in U12."},
+       "DATA-FAM MultiplyGlassAlcohol + 0x144dd4630/0x144df7260/0x144df2fa0 + LOC-HELP HELP_040",
+       "advance_fam_rule_gauge(): threshold 3 glasses, gauge step scaled by MultiplyGlassAlcohol magnitude (0001 x2, 0002 x3), 0002 next turn",
+       Confidence::High,
+       "Native handler 0x144dd4630 installs +0x638 = round(2*mag+0.5)>>1 (min 1) and weak ptr +0x63c; "
+       "0x144df2fa0 multiplies non-null drinks by +0x638. Threshold 3 is GetFamRuleGaugeMax fallback."},
       {"FAM-COINS",
        "LOC-FAMRULE SYS_01RUL_01_00/02_00 + DATA-FAM magnitudes",
        "adjust_coin_amount(): 0001 x2, 0002 x3, others x1",
@@ -839,13 +839,15 @@ const std::vector<UnresolvedMechanic>& unresolved_mechanics() {
        "which ABV values are compared.",
        {"FEMME-BLESSING"}},
       {"U12", "Fam rule gauge policy",
-       "HELP_040 says Femme changes rules every 3 glasses she drinks; typed 0001 doubles gauge "
-       "progress and 0002 triggers next turn, but step application per glass vs per turn, "
-       "remainder carry, and reset values are not traced.",
-       "Reference adds (0001 ? 2 : 1) * glasses to progress, triggers at >= 3 with remainder "
-       "carry (progress -= 3); result is passed to RuleHooks::fam_rule_trigger.",
-       "Trace GA_MainGameState_* gauge updates (FamGauge / FemmeRuleCount) and the Double/Triple "
-       "rule ability hooks.",
+       "Resolved in p87: HELP_040 says Femme changes rules every 3 glasses she drinks; native "
+       "0x144dd4630 MultiplyGlassAlcohol installs gauge multiplier (+0x638) from the shipped "
+       "magnitude (0001 -> 2, 0002 -> 3) and 0x144df2fa0 scales the non-null Fam drinks count "
+       "by it; 0x144deb110/0x144df71f0 clamp at GetFamRuleGaugeMax (fallback 3) and carry the "
+       "remainder. Rule 0002's next-turn trigger remains caller policy.",
+       "Reference adds gauge_multiplier(rule) * glasses to progress, triggers at >= 3 with "
+       "remainder carry (progress -= 3); result is passed to RuleHooks::fam_rule_trigger.",
+       "Per-glass vs per-turn call cadence remains caller policy; trace GA_MainGameState_* "
+       "gauge updates if a full round trace becomes available.",
        {"FAM-GAUGE"}},
       {"U13", "Intoxication floor clamp",
        "Whether intoxication is clamped at 0 immediately after each delta (Water -3, Cool Off "
@@ -1242,7 +1244,11 @@ FamGaugeResult advance_fam_rule_gauge(const RulesCatalog& catalog, int progress_
   const int clamped_before = std::max(0, progress_before);
   const int glasses = std::max(0, glasses_drunk_by_fam);
   const FamRuleBehavior behavior = describe_fam_rule(catalog, active_fam_rule_id);
-  const int step_multiplier = behavior.valid && behavior.doubles_gauge_progress ? 2 : 1;
+  // 0x144dd4630 MultiplyGlassAlcohol handler installs the gauge multiplier
+  // (+0x638) from the shipped EventMagnitude (0001 -> 2, 0002 -> 3); the
+  // drink-gauge handler 0x144df2fa0 scales the non-null drinks count by it.
+  const int step_multiplier =
+      behavior.valid && behavior.abv_multiplier > 0 ? behavior.abv_multiplier : 1;
   const int raw = clamped_before + glasses * step_multiplier;
 
   FamGaugeOutput reference;

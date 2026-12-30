@@ -918,10 +918,14 @@ DG_TEST(bar_runtime_bar_flow) {
 
   rt.activate_fam_rule(2);
   rt.state().fam_gauge_progress = 0;
+  before = rt.state().event_log.size();
   gauge = rt.advance_fam_rule_gauge(1);
-  DG_CHECK_EQ(gauge.progress_after, 1);
+  // Rule 0002 ships MultiplyGlassAlcohol 3.0: 0 + 1*3 = 3 -> trigger.
+  DG_CHECK_EQ(gauge.progress_after, 0);
+  DG_CHECK(gauge.trigger_due);
   DG_CHECK(gauge.forced_next_turn);
-  DG_CHECK_EQ(rt.state().fam_gauge_progress, 1);
+  DG_CHECK_EQ(rt.state().fam_gauge_progress, 0);
+  expect_logged_exactly(rt, before, gauge.events);
 
   // resolve_glass uses state's active rule and buff cards, overriding caller
   // supplied stale copies.
