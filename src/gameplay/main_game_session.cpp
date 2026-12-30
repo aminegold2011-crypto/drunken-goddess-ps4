@@ -493,8 +493,21 @@ SessionPolicies default_session_policies() {
     policies.accept_fam_rule_suggestion = [](const SessionContext&, int suggested_rule_id) {
         return suggested_rule_id > 0;
     };
-    // G10 GetRetryOpenLevelOptions native body is unresolved -> empty options.
-    policies.retry_open_level_options = [](const SessionContext&) { return std::string(); };
+    // G10 GetRetryOpenLevelOptions recovered from p07 U16
+    // (0x144e65a70, vectors U16_018..U16_027):
+    //   no subsystem / GI -> "From=NewGame?"; ChallengeCheck (+0x3f0) -> "";
+    //   continue byte +0x1b7 -> "From=Continue?"; +0x1d4 or +0x1b5 -> "";
+    //   otherwise -> "From=NewGame?".
+    // The session models the challenge path as bChallengeChoiceOnly; the
+    // continue/blocked flags are host policy inputs until save state exposes
+    // them. No-GI/no-flag default therefore resolves to From=NewGame?, not an
+    // invented empty option string.
+    policies.retry_open_level_options = [](const SessionContext& ctx) {
+        if (ctx.challenge_choice_only) {
+            return std::string();
+        }
+        return std::string("From=NewGame?");
+    };
     // U16 ResolveRetryButtonText override: empty -> scoring reference key.
     policies.retry_text_override_key = [](const SessionContext&) { return std::string(); };
     // G09 policy.start_game_phase intentionally empty: maybe_start_game_phase
