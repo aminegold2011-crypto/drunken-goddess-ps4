@@ -15,6 +15,8 @@ set(DG_UI_TEST_SOURCES
     test_ui_extracted_screen.cpp
     test_ui_screens.cpp
     test_ui_real_renderer.cpp
+    test_ui_navigation.cpp
+    test_ui_flow_runtime.cpp
 )
 if(DG_UI_D04_AVAILABLE)
     list(APPEND DG_UI_TEST_SOURCES test_d04_render_sink.cpp test_ui2d_scene.cpp)
@@ -49,6 +51,13 @@ if(DG_UI_REAL_ASSETS_AVAILABLE)
     target_compile_definitions(dg_ui_real_demo PRIVATE DG_UI_REPO_ROOT="${DG_UI_REPO_ROOT}")
     if(MSVC)
         target_compile_options(dg_ui_real_demo PRIVATE /utf-8)
+    endif()
+
+    add_executable(dg_ui_real_flow_demo ${CMAKE_CURRENT_SOURCE_DIR}/../demo/real_flow_demo.cpp)
+    target_link_libraries(dg_ui_real_flow_demo PRIVATE dg_ui)
+    target_compile_definitions(dg_ui_real_flow_demo PRIVATE DG_UI_REPO_ROOT="${DG_UI_REPO_ROOT}")
+    if(MSVC)
+        target_compile_options(dg_ui_real_flow_demo PRIVATE /utf-8)
     endif()
 endif()
 

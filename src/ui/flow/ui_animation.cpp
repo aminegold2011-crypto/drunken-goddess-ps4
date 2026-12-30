@@ -469,7 +469,7 @@ void apply_animation_state(ScreenRuntime& runtime,
             if (state.opacity_scale.find(kv.first) == state.opacity_scale.end()) {
                 const std::string path = resolve_path(kv.first);
                 if (!path.empty()) {
-                    runtime.clear_opacity_scale(path);
+                    runtime.clear_opacity_override(path);
                 }
             }
         }
@@ -507,7 +507,7 @@ void apply_animation_state(ScreenRuntime& runtime,
             note_unresolved(kv.first);
             continue;
         }
-        runtime.set_opacity_scale(path, kv.second);
+        runtime.set_opacity_override(path, kv.second);
     }
     for (const auto& kv : state.transforms) {
         const std::string path = resolve_path(kv.first);

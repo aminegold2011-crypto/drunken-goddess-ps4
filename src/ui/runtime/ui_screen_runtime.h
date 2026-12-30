@@ -11,6 +11,7 @@
 #include <vector>
 
 #include "ui/font_stack.h"
+#include "ui/flow/ui_navigation.h"
 #include "ui/render_sink.h"
 #include "ui/runtime/ui_catalog.h"
 #include "ui/runtime/ui_layout_engine.h"
@@ -18,8 +19,6 @@
 #include "ui/text_renderer.h"
 
 namespace dg::ui {
-
-enum class NavDirection { Up, Down, Left, Right };
 
 enum class PointerButton { Primary, Secondary };
 
@@ -92,6 +91,11 @@ public:
     // Both are saved/restored like the other runtime overrides.
     bool set_opacity_scale(const std::string& path, float scale);
     bool clear_opacity_scale(const std::string& path);
+    // Absolute RenderOpacity override (UMG animation tracks replace the
+    // widget's authored RenderOpacity instead of scaling it, so widgets whose
+    // base RenderOpacity is 0.0 can fade in).
+    bool set_opacity_override(const std::string& path, float opacity);
+    bool clear_opacity_override(const std::string& path);
     bool set_render_transform(const std::string& path, const RenderTransformData& transform);
     bool clear_render_transform(const std::string& path);
     void refresh();
@@ -142,6 +146,19 @@ public:
     bool move_focus(NavDirection dir);
     bool activate();
 
+    // ---- Recovered widget navigation rules (p44 ui_nav_rules.json) --------
+    // Optional extracted UWidgetNavigation rules + runtime
+    // SetNavigationRuleExplicit overrides that drive move_focus(). Loading a
+    // new screen resets the attached rules; attach after load_*().
+    bool load_navigation_rules(const std::string& path, std::string* error = nullptr);
+    void set_navigation_rules(NavigationRules rules);
+    void clear_navigation_rules();
+    bool has_navigation_rules() const { return has_navigation_rules_; }
+    const NavigationRules& navigation_rules() const { return navigation_rules_; }
+    // Trace of the most recent move_focus() call (rule owner/source/target,
+    // outcome) for diagnostics and tests.
+    const NavigationTrace& last_navigation() const { return last_navigation_; }
+
     int hit_test(float screen_x, float screen_y) const;
     void pointer_move(float screen_x, float screen_y);
     bool pointer_down(float screen_x, float screen_y,
@@ -184,6 +201,7 @@ private:
     std::unordered_map<int, Visibility> original_visibility_;
     std::unordered_map<int, float> original_percent_;
     std::unordered_map<int, float> opacity_scale_;
+    std::unordered_map<int, float> opacity_override_;
     std::unordered_map<int, RenderTransformData> original_transform_;
     std::unordered_map<int, std::vector<std::pair<int, int>>> appended_ranges_;
     std::vector<int> paint_order_;
@@ -194,6 +212,9 @@ private:
     std::vector<ClickEvent> clicks_;
     std::vector<std::string> actions_;
     int update_depth_ = 0;
+    NavigationRules navigation_rules_;
+    bool has_navigation_rules_ = false;
+    NavigationTrace last_navigation_;
 };
 
 }  // namespace dg::ui

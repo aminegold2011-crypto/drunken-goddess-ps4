@@ -71,6 +71,7 @@ void ScreenRuntime::reset_transient_state()
     original_visibility_.clear();
     original_percent_.clear();
     opacity_scale_.clear();
+    opacity_override_.clear();
     original_transform_.clear();
     appended_ranges_.clear();
     focused_ = -1;
@@ -80,6 +81,9 @@ void ScreenRuntime::reset_transient_state()
     clicks_.clear();
     actions_.clear();
     update_depth_ = 0;
+    navigation_rules_ = NavigationRules{};
+    has_navigation_rules_ = false;
+    last_navigation_ = NavigationTrace{};
 }
 
 void ScreenRuntime::recompute_view()
@@ -342,10 +346,16 @@ int ScreenRuntime::append_template_child(const std::string& parent_path, WidgetC
     const int temp_root_depth = temp.nodes[0].depth;
     const std::string temp_root_prefix = temp.nodes[0].path + "/";
 
+    const std::string root_leaf = root_path.substr(parent_path.size() + 1);
     std::vector<WidgetNode> appended;
     appended.reserve(temp.nodes.size());
     for (std::size_t i = 0; i < temp.nodes.size(); ++i) {
         WidgetNode n = temp.nodes[i];
+        if (i == 0) {
+            // Keep node.name consistent with the mounted path leaf (the
+            // template root is exposed under the requested child name).
+            n.name = root_leaf;
+        }
         const int old_parent = n.parent;
         std::string rel;
         if (i != 0) {
@@ -421,6 +431,7 @@ int ScreenRuntime::clear_appended_children(const std::string& parent_path)
         trim(original_visibility_);
         trim(original_percent_);
         trim(opacity_scale_);
+        trim(opacity_override_);
         trim(original_transform_);
     }
     if (ranges.empty()) {
@@ -473,6 +484,28 @@ bool ScreenRuntime::clear_opacity_scale(const std::string& path)
         return false;
     }
     opacity_scale_.erase(idx);
+    request_recompute();
+    return true;
+}
+
+bool ScreenRuntime::set_opacity_override(const std::string& path, float opacity)
+{
+    const int idx = find_node(path);
+    if (idx < 0) {
+        return false;
+    }
+    opacity_override_[idx] = std::clamp(opacity, 0.0f, 1.0f);
+    request_recompute();
+    return true;
+}
+
+bool ScreenRuntime::clear_opacity_override(const std::string& path)
+{
+    const int idx = find_node(path);
+    if (idx < 0) {
+        return false;
+    }
+    opacity_override_.erase(idx);
     request_recompute();
     return true;
 }
@@ -636,8 +669,13 @@ void ScreenRuntime::recompute()
             if (scale_it != opacity_scale_.end()) {
                 scale = scale_it->second;
             }
+            float base_opacity = node.render_opacity;
+            const auto override_it = opacity_override_.find(static_cast<int>(i));
+            if (override_it != opacity_override_.end()) {
+                base_opacity = override_it->second;
+            }
             opacity[i] = std::clamp(
-                parent_opacity * clamp01(clamp01(node.render_opacity) * scale), 0.0f, 1.0f);
+                parent_opacity * clamp01(clamp01(base_opacity) * scale), 0.0f, 1.0f);
 
             const bool parent_draw_ok =
                 p < 0 ? true : (p < static_cast<int>(n) && draw_ok[static_cast<std::size_t>(p)] != 0);
@@ -728,13 +766,75 @@ bool ScreenRuntime::clear_focus()
     return had;
 }
 
+bool ScreenRuntime::load_navigation_rules(const std::string& path, std::string* error)
+{
+    NavigationRules rules;
+    if (!rules.load_file(path, error)) {
+        return false;
+    }
+    set_navigation_rules(std::move(rules));
+    return true;
+}
+
+void ScreenRuntime::set_navigation_rules(NavigationRules rules)
+{
+    navigation_rules_ = std::move(rules);
+    has_navigation_rules_ = !navigation_rules_.empty();
+}
+
+void ScreenRuntime::clear_navigation_rules()
+{
+    navigation_rules_ = NavigationRules{};
+    has_navigation_rules_ = false;
+}
+
 bool ScreenRuntime::move_focus(NavDirection dir)
 {
+    last_navigation_ = NavigationTrace{};
+    last_navigation_.direction = dir;
+    last_navigation_.from_node = focused_;
     if (!ready()) {
         return false;
     }
     if (focused_ < 0 || !can_focus(focused_)) {
-        return focus_first();
+        const bool ok = focus_first();
+        if (ok) {
+            last_navigation_.outcome = NavigationOutcome::MovedFirst;
+            last_navigation_.to_node = focused_;
+        }
+        return ok;
+    }
+    if (has_navigation_rules_) {
+        const auto can_focus_query = [this](int idx) { return this->can_focus(idx); };
+        const auto rect_query = [this](int idx) { return this->node_rect(idx); };
+        NavigationResolution resolution = resolve_navigation(
+            model_, focused_, dir, navigation_rules_, can_focus_query, rect_query);
+        last_navigation_ = resolution.trace;
+        switch (resolution.kind) {
+        case NavigationResolution::Kind::Move:
+            if (resolution.target_node >= 0 && resolution.target_node != focused_) {
+                focused_ = resolution.target_node;
+                last_navigation_.to_node = focused_;
+                last_navigation_.outcome =
+                    last_navigation_.rule == UINavigationRule::Wrap
+                        ? NavigationOutcome::MovedWrap
+                        : NavigationOutcome::MovedExplicit;
+                return true;
+            }
+            last_navigation_.outcome = NavigationOutcome::Stopped;
+            return false;
+        case NavigationResolution::Kind::Stop:
+            last_navigation_.outcome = NavigationOutcome::Stopped;
+            return false;
+        case NavigationResolution::Kind::CustomBlocked:
+            last_navigation_.outcome = NavigationOutcome::CustomBlocked;
+            return false;
+        case NavigationResolution::Kind::TargetUnavailable:
+            last_navigation_.outcome = NavigationOutcome::TargetUnavailable;
+            return false;
+        case NavigationResolution::Kind::Unhandled:
+            break;
+        }
     }
     const WidgetNode& current = model_.nodes[static_cast<std::size_t>(focused_)];
     const std::string* override_path = nullptr;
@@ -748,9 +848,14 @@ bool ScreenRuntime::move_focus(NavDirection dir)
         const int target = model_.find_node(*override_path);
         if (target >= 0 && can_focus(target)) {
             if (target == focused_) {
+                last_navigation_.outcome = NavigationOutcome::Stopped;
                 return false;
             }
             focused_ = target;
+            last_navigation_.outcome = NavigationOutcome::MovedModelOverride;
+            last_navigation_.rule_source = "model";
+            last_navigation_.target = *override_path;
+            last_navigation_.to_node = focused_;
             return true;
         }
     }
@@ -810,9 +915,13 @@ bool ScreenRuntime::move_focus(NavDirection dir)
         }
     }
     if (best < 0) {
+        last_navigation_.outcome = NavigationOutcome::None;
         return false;
     }
     focused_ = best;
+    last_navigation_.outcome = NavigationOutcome::MovedGeometric;
+    last_navigation_.rule_source = "geometric";
+    last_navigation_.to_node = focused_;
     return true;
 }
 
