@@ -13,9 +13,10 @@ agent-16 audit (tools/ps4/p28/agent16/entry_audit.py) and adds p91-specific
 negative checks:
 
   wiring     ps4_app code wiring contract:
-               - RuntimeEngine module exists (runtime_engine.{h,cpp}), declares
-                 an engine type + frame advance method, is compiled into
-                 dg_ps4_app, and has no placeholder markers;
+               - a flow-driver module exists (runtime_engine.{h,cpp} or owner
+                 equivalent e.g. ps4_real_flow.{h,cpp}), declares a class
+                 *Engine + frame advance method, is compiled into dg_ps4_app,
+                 and has no placeholder markers;
                - ps4_entry.cpp includes/hooks RuntimeEngine and advances it;
                - all nine canonical flow states are entered from non-telemetry
                  ps4_app flow code (`enter(RuntimeFlowState::X`);
@@ -456,67 +457,120 @@ def audit_wiring(repo_root: Path) -> dict:
     ports_code = code.get("ps4_runtime_ports.cpp", "")
     details["flow_files"] = flow_names
 
-    # 1. RuntimeEngine module exists, declares an engine + frame advance API,
-    #    is compiled into dg_ps4_app and has no placeholder markers.
-    engine_h_path = app_dir / "runtime_engine.h"
-    engine_cpp_path = app_dir / "runtime_engine.cpp"
-    engine_h = strip_cpp_comments(read_text(engine_h_path)) if engine_h_path.is_file() else ""
-    engine_cpp = strip_cpp_comments(read_text(engine_cpp_path)) if engine_cpp_path.is_file() else ""
+    # 1. A dedicated flow-driver module exists (p28 runtime_engine.{h,cpp} or
+    #    the p91 owner's equivalent e.g. ps4_real_flow.{h,cpp}), declares an
+    #    engine type + frame advance API, is compiled into dg_ps4_app and has
+    #    no placeholder markers.
     ps4_cmake = strip_cpp_comments(read_text(app_dir / "CMakeLists.txt")) if (app_dir / "CMakeLists.txt").is_file() else ""
-    engine_type = re.search(r"\b(?:class|struct)\s+(?:RuntimeEngine|RealRuntimeEngine|RuntimeSession)\b", engine_h)
-    engine_advance_decl = re.search(
-        r"\b(?:tick|update|step|advance|runFrame|onFrame)\s*\(", engine_h
-    )
-    engine_in_cmake = "runtime_engine.cpp" in ps4_cmake
-    engine_placeholder_hits = [
-        f"{name}:{lineno}"
-        for name, blob in (("runtime_engine.h", engine_h), ("runtime_engine.cpp", engine_cpp))
-        for lineno, line in enumerate(blob.splitlines(), 1)
-        if PLACEHOLDER_RE.search(line)
+    engine_candidates: list[dict] = []
+    declared_types: list[str] = []
+    preferred = ("runtime_engine", "ps4_real_flow", "runtime_flow", "real_flow_engine")
+    stems = [
+        p.stem
+        for p in sorted(app_dir.glob("*.h"))
+        if p.stem in preferred
     ]
-    engine_ok = (
-        engine_h_path.is_file()
-        and engine_cpp_path.is_file()
-        and engine_type is not None
-        and engine_advance_decl is not None
-        and engine_in_cmake
-        and not engine_placeholder_hits
-    )
+    for h_path in sorted(app_dir.glob("*.h")):
+        if h_path.stem in stems:
+            continue
+        h_code = strip_cpp_comments(read_text(h_path))
+        if re.search(r"\b(?:class|struct)\s+\w*Engine\b", h_code):
+            stems.append(h_path.stem)
+    for stem in stems:
+        h_path = app_dir / f"{stem}.h"
+        cpp_path = app_dir / f"{stem}.cpp"
+        h_code = strip_cpp_comments(read_text(h_path)) if h_path.is_file() else ""
+        cpp_code = strip_cpp_comments(read_text(cpp_path)) if cpp_path.is_file() else ""
+        type_match = re.search(r"\b(?:class|struct)\s+(\w*Engine)\b", h_code)
+        advance_decl = re.search(
+            r"\b(?:tick|update|step|advance|runFrame|onFrame)\s*\(", h_code
+        )
+        in_cmake = f"{stem}.cpp" in ps4_cmake
+        ph_hits = [
+            f"{name}:{lineno}"
+            for name, blob in ((f"{stem}.h", h_code), (f"{stem}.cpp", cpp_code))
+            for lineno, line in enumerate(blob.splitlines(), 1)
+            if PLACEHOLDER_RE.search(line)
+        ]
+        ok = (
+            h_path.is_file()
+            and cpp_path.is_file()
+            and type_match is not None
+            and advance_decl is not None
+            and in_cmake
+            and not ph_hits
+        )
+        if type_match:
+            declared_types.append(type_match.group(1))
+        engine_candidates.append(
+            {
+                "stem": stem,
+                "header_exists": h_path.is_file(),
+                "source_exists": cpp_path.is_file(),
+                "type": type_match.group(1) if type_match else None,
+                "advance_declared": bool(advance_decl),
+                "compiled_in_cmake": in_cmake,
+                "placeholder_hits": ph_hits,
+                "ok": ok,
+            }
+        )
+    chosen_engine = next((c for c in engine_candidates if c["ok"]), None)
+    if chosen_engine is None and engine_candidates:
+        chosen_engine = engine_candidates[0]
+    engine_ok = chosen_engine is not None and bool(chosen_engine["ok"])
     details["runtime_engine"] = {
-        "header_exists": engine_h_path.is_file(),
-        "source_exists": engine_cpp_path.is_file(),
-        "type_declared": engine_type.group(0) if engine_type else None,
-        "advance_declared": bool(engine_advance_decl),
-        "compiled_in_cmake": engine_in_cmake,
-        "placeholder_hits": engine_placeholder_hits,
+        "candidates": [
+            {k: v for k, v in c.items() if k != "ok"} for c in engine_candidates
+        ],
+        "chosen": chosen_engine["stem"] if chosen_engine else None,
+        "ok": engine_ok,
     }
-    append_check(
-        checks,
-        "runtime_engine_module",
-        engine_ok,
-        f"header={engine_h_path.is_file()} source={engine_cpp_path.is_file()} "
-        f"type={engine_type.group(0) if engine_type else 'none'} "
-        f"advance_decl={bool(engine_advance_decl)} cmake={engine_in_cmake} "
-        f"placeholder_hits={len(engine_placeholder_hits)}",
-    )
+    if chosen_engine:
+        append_check(
+            checks,
+            "runtime_engine_module",
+            engine_ok,
+            f"module={chosen_engine['stem']} "
+            f"header={chosen_engine['header_exists']} "
+            f"source={chosen_engine['source_exists']} "
+            f"type={chosen_engine['type'] or 'none'} "
+            f"advance_decl={chosen_engine['advance_declared']} "
+            f"cmake={chosen_engine['compiled_in_cmake']} "
+            f"placeholder_hits={len(chosen_engine['placeholder_hits'])}",
+        )
+    else:
+        append_check(
+            checks,
+            "runtime_engine_module",
+            False,
+            "no engine module found (expected runtime_engine.{h,cpp} or a "
+            "ps4_app header declaring class *Engine + tick/update/step/advance)",
+        )
 
     # 2. ps4_entry.cpp hooks the real engine (include + constructor + tick).
+    engine_type_names = list(dict.fromkeys(declared_types + [
+        "RuntimeEngine", "RealRuntimeEngine", "RuntimeSession", "RealFlowEngine",
+    ]))
+    type_alt = "|".join(re.escape(n) for n in engine_type_names)
     entry_includes_engine = bool(
-        re.search(r'#\s*include\s*["<][^">]*runtime_engine\.h[">]', entry_code)
-        or re.search(r"\bRuntimeEngine\b|\bRealRuntimeEngine\b", entry_code)
+        re.search(
+            r'#\s*include\s*["<][^">]*(?:runtime_engine|ps4_real_flow|runtime_flow|engine)\.h[">]',
+            entry_code,
+        )
+        or re.search(r"\b(?:" + type_alt + r")\b", entry_code)
     )
     entry_constructs_engine = bool(
         re.search(
-            r"\b(?:RuntimeEngine|RealRuntimeEngine|RuntimeSession)\b\s*[A-Za-z_]\w*\s*[;({]",
+            r"\b(?:" + type_alt + r")\b\s*[A-Za-z_]\w*\s*[;({]", entry_code
+        )
+        or re.search(
+            r"\b(?:make_unique|make_shared|create)\s*<\s*(?:"
+            + type_alt
+            + r")\s*>",
             entry_code,
         )
         or re.search(
-            r"\b(?:make_unique|make_shared|create)\s*<\s*(?:RuntimeEngine|RealRuntimeEngine)\s*>",
-            entry_code,
-        )
-        or re.search(
-            r"\b(?:RuntimeEngine|RealRuntimeEngine)\s+[A-Za-z_]\w*\s*\(",
-            entry_code,
+            r"\b(?:" + type_alt + r")\s+[A-Za-z_]\w*\s*\(", entry_code
         )
     )
     entry_hooks = sorted(
@@ -540,7 +594,8 @@ def audit_wiring(repo_root: Path) -> dict:
     # 3. Engine/session frame advance call exists in non-telemetry flow code.
     advance_hits = ADVANCE_RE.findall(flow_code)
     engine_advance_calls = re.findall(
-        r"\b\w*engine\w*\s*(?:\.|->)\s*(?:tick|update|step|advance|runFrame)\s*\(",
+        r"\b\w*(?:engine|runtime|session|flow)\w*\s*(?:\.|->)\s*"
+        r"(?:tick|update|step|advance|runFrame)\s*\(",
         flow_code,
         flags=re.IGNORECASE,
     )

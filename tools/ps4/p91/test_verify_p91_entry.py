@@ -524,6 +524,31 @@ class WiringAuditTests(unittest.TestCase):
             cm = check_map(v.audit_wiring(Path(tmp)))
             self.assertFalse(cm["host_flow_test_registered"])
 
+    def test_real_flow_engine_naming_accepted(self):
+        files = good_tree_files()
+        files["src/ps4_app/ps4_real_flow.h"] = files.pop(
+            "src/ps4_app/runtime_engine.h"
+        ).replace("RuntimeEngine", "RealFlowEngine")
+        files["src/ps4_app/ps4_real_flow.cpp"] = files.pop(
+            "src/ps4_app/runtime_engine.cpp"
+        ).replace("RuntimeEngine", "RealFlowEngine").replace(
+            "runtime_engine.h", "ps4_real_flow.h"
+        )
+        files["src/ps4_app/ps4_entry.cpp"] = files[
+            "src/ps4_app/ps4_entry.cpp"
+        ].replace("runtime_engine.h", "ps4_real_flow.h").replace(
+            "RuntimeEngine", "RealFlowEngine"
+        )
+        files["src/ps4_app/CMakeLists.txt"] = files[
+            "src/ps4_app/CMakeLists.txt"
+        ].replace("runtime_engine.cpp", "ps4_real_flow.cpp")
+        with make_tree(files) as tmp:
+            result = v.audit_wiring(Path(tmp))
+            self.assertTrue(result["passed"], result["checks"])
+            self.assertEqual(
+                result["details"]["runtime_engine"]["chosen"], "ps4_real_flow"
+            )
+
     def test_engine_module_requires_cmake_and_advance_decl(self):
         files = good_tree_files()
         files["src/ps4_app/CMakeLists.txt"] = GOOD_CMAKE.replace(

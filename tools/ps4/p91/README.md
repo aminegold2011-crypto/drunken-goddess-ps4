@@ -35,8 +35,8 @@ still written), `1` usage/IO/parse error.
 
 | check | contract |
 | --- | --- |
-| `runtime_engine_module` | `src/ps4_app/runtime_engine.{h,cpp}` exists, declares `RuntimeEngine` + frame advance, compiled in `src/ps4_app/CMakeLists.txt`, no placeholder markers |
-| `entry_wires_runtime_engine` | `ps4_entry.cpp` includes/names and constructs `RuntimeEngine` |
+| `runtime_engine_module` | a flow-driver module in `src/ps4_app` (`runtime_engine.{h,cpp}` or owner equivalent e.g. `ps4_real_flow.{h,cpp}`) declares a `class *Engine` + frame advance method, is compiled in `src/ps4_app/CMakeLists.txt`, no placeholder markers |
+| `entry_wires_runtime_engine` | `ps4_entry.cpp` includes/names and constructs the engine type |
 | `engine_frame_advance` | non-telemetry `ps4_app` flow code calls `engine.tick/update/step/advance/runFrame(` |
 | `flow_states_entered_in_flow_code` | all 9 states entered via `enter(RuntimeFlowState::X` outside telemetry-only files |
 | `all_subsystems_wired` | 10 groups referenced (runtime_boot, story_event, gameplay, ui, render, audio, input, video, persistence, assets) |
