@@ -1,0 +1,28 @@
+{
+  "agent": 40,
+  "task": "tam02",
+  "branch": "agent-40/help-tam02",
+  "tool_versions": {
+    "ilspycmd": "11.3.0.10298",
+    "roslyn": "10.0.405",
+    "unsafe": "6.0.0 netstandard2.0 (18024 B)",
+    "unity_refs": "6000.0.85f1 (239 refs)"
+  },
+  "baseline": {
+    "errors": 15964,
+    "files_with_errors": 223,
+    "zero_error_files": 165,
+    "zero_error_zero_markers": 136
+  },
+  "after": {
+    "errors": 15913,
+    "files_with_errors": 221,
+    "zero_error_files": 167,
+    "zero_error_zero_markers": 138
+  },
+  "per_file": {
+    "SMPointsBox.cs": {"errors_before": 27, "errors_after": 0, "bytes": 1888, "sha256": "6b275e2fcae62f2c05bcd0fa9ddc5cb09cbba5aed0c868c6a895dcda81e30ff4"},
+    "LobbyUIManager.cs": {"errors_before": 24, "errors_after": 0, "bytes": 3950, "sha256": "cfbbc50226babcbe1314da7d0f0c554175842ee07e4b5ae7a8843cd3ed4ad633"}
+  },
+  "other_files_changed_diagnostics": 0
+}

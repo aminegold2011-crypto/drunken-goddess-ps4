@@ -1,0 +1,59 @@
+{
+  "agent": 40,
+  "task": "tam02",
+  "role": "helper",
+  "branch": "agent-40/help-tam02",
+  "status": "partial",
+  "baseline": {
+    "export_run": "52768422933",
+    "export_artifact": "18249570915",
+    "scripts_artifact": "18248389564",
+    "raw_source_count": 388,
+    "recovered_dll": "Assembly-CSharp.dll",
+    "recovered_dll_sha256": "2b28d3016b0c2fdfa91c6be8b4d6a93bd07c0222724f1fc929c0a7995c6c3f8d",
+    "compile_harness": "C:\\taming\\compile_real.py (Roslyn csc 10.0.405, C# 9, 239 refs: Unity 6000.0.85f1 + GameAssemblies + Plugins + Unsafe 6.0.0)"
+  },
+  "tree_verification": {
+    "base": "checkpoint-3 integration + 9 pushed helper branches through 15:52Z",
+    "before_errors": 15964,
+    "before_files_with_errors": 223,
+    "before_zero_error_files": 165,
+    "before_zero_error_zero_markers": 136,
+    "after_errors": 15913,
+    "after_files_with_errors": 221,
+    "after_zero_error_files": 167,
+    "after_zero_error_zero_markers": 138,
+    "other_files_changed_diagnostics": 0
+  },
+  "overrides": [
+    {
+      "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/SMPointsBox.cs",
+      "source_rel": "SMPointsBox.cs",
+      "bytes": 1888,
+      "sha256": "6b275e2fcae62f2c05bcd0fa9ddc5cb09cbba5aed0c868c6a895dcda81e30ff4",
+      "errors_before": 27,
+      "errors_after": 0,
+      "markers_after": 0,
+      "evidence": "ILSpy IL type SMPointsBox (RVA 0x1be48 family): Awake creates Image/Points(Text), RoundedSprite.Apply, Text config, subscribes Refresh to LanguageManager.OnLanguageChanged; OnDestroy unsubscribes; SetPoints stores and refreshes; Refresh uses LanguageManager.GetCurrentFont and $\\\"{points} pt\\\".",
+      "hypotheses": [
+        "RectTransform insets reconstructed with serialized textPadding (20 default) because lifted IL shares one zero Vector2 local across anchor/offset setters.",
+        "Serialized Color defaults lost in ctor; left to Unity serialization/struct defaults."
+      ]
+    },
+    {
+      "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/LobbyUIManager.cs",
+      "source_rel": "LobbyUIManager.cs",
+      "bytes": 3950,
+      "sha256": "cfbbc50226babcbe1314da7d0f0c554175842ee07e4b5ae7a8843cd3ed4ad633",
+      "errors_before": 24,
+      "errors_after": 0,
+      "markers_after": 0,
+      "evidence": "ILSpy IL type LobbyUIManager: Start/UpdateAllUI call OnBarChanged+OnCalendarChanged and load BGM/SE/Voice prefs (default 0.5) into sliders; SoundSliderUpdate loads same prefs; OnBarChanged computes affection level, Lv.{n}, clamps floored progress to [0,span], sets fillAmount and {0}/{1} or Max; FitToWidth scales font down to floor 8; OnCalendarChanged applies languageFonts[lang]/GetCurrentFont fallback, LockerTexts.Format(\\\"lobby.visit\\\", arinVisitCount), FitToWidth(dayText), and UIText ui.date.month_day with ui.month.<currentMonth> and currentDay.",
+      "hypotheses": [
+        "Boxed numeric operand types for {0}/{1} were lost; integral double values render identically with integer operands.",
+        "FitToWidth inlined by Cpp2IL in OnCalendarChanged; reconstructed as the same private helper call."
+      ]
+    }
+  ],
+  "markers_checked": ["NoteDecompilerIssue", "//IL_", "Cpp2IL", "Method not found", "Unmanaged memory"]
+}
