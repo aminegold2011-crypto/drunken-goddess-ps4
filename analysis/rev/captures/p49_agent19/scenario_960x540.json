@@ -1,0 +1,69 @@
+{
+  "schema": "dgps4.capture_plan/1",
+  "name": "p49_agent19_boot_to_cutscene_960x540",
+  "description": "Fresh-launch scripted capture of the original Drunken Goddess Reflux Windows UE 5.8 build under D3D11 WARP at 960x540: Language Select -> hover/click Confirm -> legal notice -> ENTER -> Alliance Arts boot splash -> Skip -> title -> Settings (General/Sound/Language) -> Back -> New Game -> Difficulty -> Confirm -> opening quote -> SPACE -> opening cutscene. Requires a fresh userdata reset (--fresh-userdata): without it the saved SystemData.sav skips Language Select and the first screen is the legal notice. Coordinates are client-area pixels at 960x540; input is real SendInput when the window has foreground focus (auto mode). Screen transitions are gated by 16x9 luma-signature MAD (wait_change thresholds are above the measured ambience flicker of the Language Select and Title screens, <= ~2.4 luma MAD, and below the measured inter-screen MAD, >= ~4.5).",
+  "resolution": [960, 540],
+  "game_args": "-windowed -ResX=960 -ResY=540 -WinX=0 -WinY=0 -d3d11 -AllowSoftwareRendering -nosplash",
+  "steps": [
+    {"op": "launch"},
+    {"op": "wait_window", "timeout": 120, "position": true, "x": 0, "y": 0},
+    {"op": "wait_nonblack", "min_lit": 0.02, "timeout": 200, "interval": 2.0},
+    {"op": "sleep", "ms": 1500},
+    {"op": "shot", "tag": "01_lang_select", "state": "lang_select", "note": "Language Selection screen (fresh launch, 960x540, no hover)"},
+
+    {"op": "hover", "x": 400, "y": 367},
+    {"op": "wait_color", "x": 400, "y": 367, "r": 224, "g": 27, "b": 97, "tol": 45, "radius": 4, "timeout": 12, "interval": 0.4},
+    {"op": "sleep", "ms": 400},
+    {"op": "shot", "tag": "02_lang_select_confirm_hover", "state": "lang_select_hover", "note": "Language Selection with Confirm hovered (pink highlight)"},
+
+    {"op": "click", "x": 480, "y": 367, "wait_ms": 300, "settle_ms": 120},
+    {"op": "sleep", "ms": 2500},
+    {"op": "shot", "tag": "03_legal_notice", "state": "legal_notice", "note": "A Request from Hell's Bar legal notice"},
+
+    {"op": "key", "key": "ENTER", "hold_ms": 120, "wait_ms": 300},
+    {"op": "wait_change", "threshold": 20.0, "timeout": 15, "interval": 0.25, "settle_ms": 0},
+    {"op": "shot", "tag": "04_splash_alliance", "state": "splash_alliance", "note": "Alliance Arts boot splash (white logo card) captured immediately at the luma jump"},
+    {"op": "wait_change", "threshold": 40.0, "timeout": 10, "interval": 0.25, "settle_ms": 300},
+    {"op": "shot", "tag": "04b_boot_video_card", "state": "boot_video_card", "note": "Boot video caption card (red, 'So, you know... shall we say cheers?') with Skip button"},
+
+    {"op": "click", "x": 878, "y": 514, "wait_ms": 300, "settle_ms": 120},
+    {"op": "wait_change", "threshold": 20.0, "timeout": 20, "interval": 0.4, "settle_ms": 1500},
+    {"op": "sleep", "ms": 800},
+    {"op": "shot", "tag": "05_title", "state": "title", "note": "Title screen (New Game, Continue disabled, Settings, Quit Game)"},
+
+    {"op": "click", "x": 480, "y": 388, "wait_ms": 300, "settle_ms": 120},
+    {"op": "wait_change", "threshold": 8.0, "timeout": 12, "interval": 0.4, "settle_ms": 1000},
+    {"op": "sleep", "ms": 2000},
+    {"op": "shot", "tag": "06_settings_general", "state": "settings_general", "note": "Settings dialog - General Settings tab"},
+
+    {"op": "click", "x": 480, "y": 156, "wait_ms": 300, "settle_ms": 120},
+    {"op": "wait_change", "threshold": 3.0, "timeout": 12, "interval": 0.4, "settle_ms": 900},
+    {"op": "sleep", "ms": 1300},
+    {"op": "shot", "tag": "07_settings_sound", "state": "settings_sound", "note": "Settings dialog - Sound Settings tab"},
+
+    {"op": "click", "x": 750, "y": 156, "wait_ms": 300, "settle_ms": 120},
+    {"op": "wait_change", "threshold": 3.0, "timeout": 12, "interval": 0.4, "settle_ms": 900},
+    {"op": "sleep", "ms": 1300},
+    {"op": "shot", "tag": "08_settings_language", "state": "settings_language", "note": "Settings dialog - Language Settings tab (15 languages, English selected)"},
+
+    {"op": "click", "x": 810, "y": 450, "wait_ms": 300, "settle_ms": 120},
+    {"op": "wait_change", "threshold": 8.0, "timeout": 12, "interval": 0.4, "settle_ms": 1000},
+    {"op": "sleep", "ms": 700},
+    {"op": "shot", "tag": "09_title_after_settings", "state": "title", "note": "Title screen after Back from Settings"},
+
+    {"op": "click", "x": 480, "y": 323, "wait_ms": 300, "settle_ms": 120},
+    {"op": "wait_change", "threshold": 8.0, "timeout": 15, "interval": 0.4, "settle_ms": 1500},
+    {"op": "sleep", "ms": 1000},
+    {"op": "shot", "tag": "10_difficulty", "state": "difficulty", "note": "Difficulty prompt after New Game (Straight selected, Level 1/20)"},
+
+    {"op": "click", "x": 461, "y": 424, "wait_ms": 300, "settle_ms": 120},
+    {"op": "wait_change", "threshold": 6.0, "timeout": 15, "interval": 0.4, "settle_ms": 1500},
+    {"op": "sleep", "ms": 3000},
+    {"op": "shot", "tag": "11_opening_quote", "state": "opening_quote", "note": "Opening quote: Abandon all despair, ye who enter here."},
+
+    {"op": "key", "key": "SPACE", "hold_ms": 120, "wait_ms": 300},
+    {"op": "wait_change", "threshold": 5.0, "timeout": 15, "interval": 0.4, "settle_ms": 1500},
+    {"op": "sleep", "ms": 2000},
+    {"op": "shot", "tag": "12_opening_cutscene", "state": "opening_cutscene", "note": "Opening cutscene page (I love you. I love you) with Skip button"}
+  ]
+}
