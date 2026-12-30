@@ -1,0 +1,353 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://drunken-goddess.local/schemas/ui/widget_assets_map.schema.json",
+  "title": "UI/UMG widget asset map with real package paths, payload hashes and derived artifact links (dgps4.widget_assets_map/1, task p53)",
+  "description": "Every package referenced by the 101 cooked widget Blueprints (layout asset_refs + Kismet object/soft constants) plus the widget packages themselves, joined to committed derived inventories (textures, fonts, audio, video). No original game binaries or media are embedded.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "tool",
+    "version",
+    "hash_method",
+    "summary",
+    "script_modules",
+    "assets",
+    "unresolved",
+    "warnings",
+    "gaps"
+  ],
+  "properties": {
+    "schema": { "const": "dgps4.widget_assets_map/1" },
+    "tool": { "const": "tools/ue5/build_recovered_ui.py" },
+    "version": { "const": "1.0" },
+    "hash_method": { "type": "string", "minLength": 40 },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total_assets",
+        "widget_packages",
+        "referenced_packages",
+        "hashed_packages",
+        "total_package_payload_bytes",
+        "by_role",
+        "by_class",
+        "derived",
+        "layout_reference_edges",
+        "layout_reference_occurrences",
+        "kismet_reference_edges",
+        "unresolved_count",
+        "gap_count",
+        "b06_external_reference_packages",
+        "b06_overlap_with_layout_refs",
+        "layout_refs_also_widget_packages"
+      ],
+      "properties": {
+        "total_assets": { "type": "integer", "minimum": 1 },
+        "widget_packages": { "type": "integer", "minimum": 0 },
+        "referenced_packages": { "type": "integer", "minimum": 0 },
+        "hashed_packages": { "type": "integer", "minimum": 0 },
+        "total_package_payload_bytes": { "type": "integer", "minimum": 0 },
+        "by_role": { "$ref": "#/$defs/int_map" },
+        "by_class": { "$ref": "#/$defs/int_map" },
+        "derived": { "$ref": "#/$defs/int_map" },
+        "layout_reference_edges": { "type": "integer", "minimum": 0 },
+        "layout_reference_occurrences": { "type": "integer", "minimum": 0 },
+        "kismet_reference_edges": { "type": "integer", "minimum": 0 },
+        "unresolved_count": { "type": "integer", "minimum": 0 },
+        "gap_count": { "type": "integer", "minimum": 0 },
+        "b06_external_reference_packages": { "type": "integer", "minimum": 0 },
+        "b06_overlap_with_layout_refs": { "type": "integer", "minimum": 0 },
+        "layout_refs_also_widget_packages": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "script_modules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["module", "hint", "script_paths", "script_path_count"],
+        "properties": {
+          "module": { "type": "string", "minLength": 1 },
+          "hint": { "type": "string" },
+          "script_paths": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+          "script_path_count": { "type": "integer", "minimum": 1 }
+        }
+      }
+    },
+    "assets": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/asset" }
+    },
+    "unresolved": {
+      "type": "array",
+      "items": { "type": "object", "additionalProperties": true }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["package", "classes", "notes"],
+        "properties": {
+          "package": { "type": "string", "minLength": 1 },
+          "classes": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+          "notes": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+        }
+      }
+    },
+    "gaps": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/gap" }
+    }
+  },
+  "$defs": {
+    "int_map": {
+      "type": "object",
+      "additionalProperties": { "type": "integer", "minimum": 0 }
+    },
+    "hash_entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sha256",
+        "size",
+        "pak_path",
+        "package_type",
+        "container_file",
+        "container_id",
+        "package_id",
+        "chunk_count"
+      ],
+      "properties": {
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "size": { "type": "integer", "minimum": 0 },
+        "pak_path": { "type": "string", "minLength": 1 },
+        "package_type": { "type": "string", "minLength": 1 },
+        "container_file": { "type": "string", "minLength": 1 },
+        "container_id": { "type": "string", "minLength": 1 },
+        "package_id": { "type": "string", "minLength": 1 },
+        "chunk_count": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "gap": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "summary", "evidence", "next_step"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+        "summary": { "type": "string", "minLength": 1 },
+        "evidence": { "type": "object", "additionalProperties": true },
+        "next_step": { "type": "string", "minLength": 1 }
+      }
+    },
+    "widget_counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "exports",
+        "widgets",
+        "widgets_reachable",
+        "slot_exports",
+        "widget_slots",
+        "texts",
+        "animations",
+        "asset_refs",
+        "unresolved_refs",
+        "issues"
+      ],
+      "properties": {
+        "exports": { "type": "integer", "minimum": 0 },
+        "widgets": { "type": "integer", "minimum": 0 },
+        "widgets_reachable": { "type": "integer", "minimum": 0 },
+        "slot_exports": { "type": "integer", "minimum": 0 },
+        "widget_slots": { "type": "integer", "minimum": 0 },
+        "texts": { "type": "integer", "minimum": 0 },
+        "animations": { "type": "integer", "minimum": 0 },
+        "asset_refs": { "type": "integer", "minimum": 0 },
+        "unresolved_refs": { "type": "integer", "minimum": 0 },
+        "issues": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "widget_info": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "file",
+        "widget_output",
+        "class",
+        "parent_class",
+        "root_widget",
+        "screen_primary",
+        "screen_groups",
+        "counts"
+      ],
+      "properties": {
+        "file": { "type": "string", "minLength": 1 },
+        "widget_output": { "type": "string", "minLength": 1 },
+        "class": { "type": "string", "minLength": 1 },
+        "parent_class": { "type": ["string", "null"] },
+        "root_widget": { "type": ["string", "null"] },
+        "screen_primary": { "type": ["string", "null"] },
+        "screen_groups": { "type": "array", "items": { "type": "string" } },
+        "counts": { "$ref": "#/$defs/widget_counts" }
+      }
+    },
+    "layout_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "widget_package",
+        "widget_asset_name",
+        "reference_name",
+        "object_path",
+        "class",
+        "raw_class",
+        "kind",
+        "referenced_by"
+      ],
+      "properties": {
+        "widget_package": { "type": "string" },
+        "widget_asset_name": { "type": "string" },
+        "reference_name": { "type": "string" },
+        "object_path": { "type": "string" },
+        "class": { "type": ["string", "null"] },
+        "raw_class": { "type": ["string", "null"] },
+        "kind": { "type": "string" },
+        "referenced_by": { "type": "array", "items": { "type": "string" } },
+        "class_inferred": { "type": "string" }
+      }
+    },
+    "kismet_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "widget_package",
+        "widget_asset_name",
+        "object_class",
+        "object_path",
+        "usages",
+        "usage_count"
+      ],
+      "properties": {
+        "widget_package": { "type": "string" },
+        "widget_asset_name": { "type": "string" },
+        "object_class": { "type": "string" },
+        "object_path": { "type": "string" },
+        "usages": { "type": "array", "items": { "type": "string" } },
+        "usage_count": { "type": "integer", "minimum": 0 },
+        "kind": { "type": "string" }
+      }
+    },
+    "derived": {
+      "type": "object",
+      "additionalProperties": true,
+      "anyOf": [
+        { "required": ["inventory_match"] },
+        { "required": ["manifest_match"] }
+      ],
+      "properties": {
+        "inventory_match": { "type": "boolean" },
+        "manifest_match": { "type": "boolean" },
+        "inventory_source": { "type": "string" },
+        "manifest_source": { "type": "string" },
+        "role": { "type": "string" },
+        "wrapper": { "type": "string" },
+        "kind": { "type": "string" },
+        "status": { "type": "string" },
+        "asset_class": { "type": "string" },
+        "export_class": { "type": "string" },
+        "width": { "type": ["integer", "null"] },
+        "height": { "type": ["integer", "null"] },
+        "slices": { "type": ["integer", "null"] },
+        "mip_count": { "type": ["integer", "null"] },
+        "converted_file_count": { "type": "integer", "minimum": 0 },
+        "converted_bytes_total": { "type": ["integer", "null"], "minimum": 0 },
+        "subtypeface_count": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "asset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "package",
+        "asset_name",
+        "roles",
+        "classes",
+        "observed_classes",
+        "class_evidence",
+        "hash",
+        "references",
+        "widget_packages",
+        "widget",
+        "derived",
+        "notes",
+        "reference_count"
+      ],
+      "properties": {
+        "package": { "type": "string", "pattern": "^/(Game|Engine|CommonUI)/" },
+        "asset_name": { "type": "string", "minLength": 1 },
+        "roles": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "widget",
+              "widget_class_ref",
+              "texture",
+              "texture_array",
+              "font",
+              "sound_wave",
+              "sound_cue",
+              "material",
+              "material_instance",
+              "media_texture",
+              "media_player",
+              "media_source",
+              "niagara_system",
+              "paper_sprite",
+              "data_table",
+              "data_asset",
+              "script_asset",
+              "class_ref",
+              "soft_object_ref",
+              "other"
+            ]
+          }
+        },
+        "classes": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "observed_classes": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "class_evidence": {
+          "type": "object",
+          "additionalProperties": { "type": "string", "minLength": 1 }
+        },
+        "hash": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/hash_entry" }] },
+        "references": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["layout", "kismet"],
+          "properties": {
+            "layout": { "type": "array", "items": { "$ref": "#/$defs/layout_ref" } },
+            "kismet": { "type": "array", "items": { "$ref": "#/$defs/kismet_ref" } }
+          }
+        },
+        "widget_packages": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string" }
+        },
+        "widget": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/widget_info" }] },
+        "derived": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/derived" }] },
+        "notes": { "type": "array", "items": { "type": "string" } },
+        "reference_count": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}
