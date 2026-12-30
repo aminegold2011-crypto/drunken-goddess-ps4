@@ -123,6 +123,30 @@
       "command": "signoff <run> --strict on handcrafted pending run_record lacking new strict_frames/memory_cap_mib/require_manifest fields",
       "exit_code": 3,
       "result": "PENDING (compatible with pre-hardening pending records; no false FAIL)"
+    },
+    "p82_unmerged_marker_selftest_compat": {
+      "source_ref": "origin/agent-32/p82@26ee996 (unmerged; device_markers.py, marker_selftest.py, device_markers.json)",
+      "command": "python scripts/ps4/device/marker_selftest.py (temp tree: main + p82 device files + p36 hardened device_run/evidence_manifest/selftest)",
+      "exit_code": 1,
+      "result": "MARKER-SELFTEST 105/118 checks passed",
+      "failed": 13,
+      "failed_ids": [
+        "spec.validate_live_ok",
+        "cli.validate_spec",
+        "emit.full_strict_require_manifest_pass",
+        "emit.skeleton_pass",
+        "cli.check_run_pass_exit0",
+        "cli.evaluate_pass_exit0",
+        "cli.signoff_strict_pass_exit0",
+        "gnm.jpeg_capture_accepted",
+        "gnm.capture_matched_by_basename_in_subdir",
+        "video.mp4_capture_accepted",
+        "manifest.missing_without_require_is_pending",
+        "manifest.missing_with_require_is_fail",
+        "manifest.rebuild_after_edit_ok"
+      ],
+      "cause": "p82 synthetic captures are magic-only: device_markers.PNG_BYTES=89PNG+24 zeros; marker_selftest JPEG=ffd8ffe0+16 zeros; MP4=ftypmp42+16 zeros; emitted runs use PNG_BYTES for 3 captures so strict evaluate marks gnm/ui_2d/video fail",
+      "disposition": "fixture bug in unmerged p82 branch, not p36; agent-32 notified in #p82/#lobby with exact failures and valid fixture builders; p82 must update fixtures before/with merge; p36 validation not weakened"
     }
   },
   "console_reachability_recheck": {
